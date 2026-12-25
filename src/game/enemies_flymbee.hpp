@@ -70,7 +70,7 @@ void __t8safe_ptr1Z6CActor(ActorPtr*);
 void link__t8safe_ptr1Z6CActorP6CActor(ActorPtr*, ActorBase*);
 int sym_CCreature_SetMode(Creature*, int);
 int fn_800D2424(const ActorBase*);
-int fn_800D3F30(Creature*, int, int);
+int HandleMessage__6CActorFP6CActoriPCvPCv(Creature*, int, int);
 void fn_80195D9C(Creature*, Creature*, int);
 int fn_801C6828(Creature*);
 void fn_801CB964(Creature*);

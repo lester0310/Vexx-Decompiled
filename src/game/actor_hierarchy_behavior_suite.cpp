@@ -59,7 +59,7 @@ extern vector3 lbl_8030A020;  // INFERRED: speed that the base update adds
 void fn_800D8D98(void* grid, CActorArray&, const vector3&, int);
 void FindRegions__6CLevelCFR20CActorList_7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(CLevel*, RegionList&, const vector3&, CCollisionSubspace&, CActor*);
 void fn_80042504(CGame*, int);  // CGame::SetGlobalRenderFlags
-int fn_800D54F8(const CActor*, const vector3&);
+int ApplyPosition__22CLinkEventToSpawnActorCFR7vector3PC6CActor(const CActor*, const vector3&);
 void fn_80013D7C(int count, const vector3*, const CVertexColor* colors, const vector2*, const vector3*);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 extern CGame* _g_Game;
@@ -72,7 +72,7 @@ void MoveWithoutStepping__6CActorFR18CCollisionSubspace(CActor*, CCollisionSubsp
 void GetShoved__6CActorFRC7vector3P6CActorPC7vector3(CActor*, const vector3&, CActor*, const vector3*);
 void fn_800C8630(int, const vector3&, float, float);
 void DrawShadowAsMesh__FRC6CActorP9CGeometryRC7vector3PC10CCollisionff(const CActor&, CShadowMesh*, const vector3&, const CCollision*, float, float);
-void fn_800C8D08(CActor*, float);
+void RenderShadow__6CActorFf(CActor*, float);
 void fn_800C9084(CActor*);
 }
 struct RenderStatistics { char field0[24]; int checks; };
@@ -138,8 +138,8 @@ SpinResult fn_800C23E4(CActor& self, CActor& other, const vector3& point, const 
 // CActor::BounceBack
 // Returns what the physics returns, or -1 when this actor cannot be pushed (the callers in fn_80175a7c use the value).
 // `factor` holds the friction of the material first and that of this actor later: retail keeps the two in one register (f0),
-// apart from `friction` (f1). Same lever as fn_800C13C0.
-float fn_800C2B9C(CActor* self, CActor& other, const CCollision& collision) {
+// apart from `friction` (f1). Same lever as Nudge__6CActorFR6CActorRC10CCollisioni.
+float BounceBack__6CActorFR6CActorRC10CCollision(CActor* self, CActor& other, const CCollision& collision) {
     float result = -1.0f;
     if (self->physics && self->physics->inverseMass != 0.0f) {
         float friction;
@@ -155,7 +155,7 @@ float fn_800C2B9C(CActor* self, CActor& other, const CCollision& collision) {
 }
 
 // CActor::HandleEntryByActor
-void fn_800C2C60(CActor* self, CActor& actor) {
+void HandleEntryByActor__6CActorFR6CActor(CActor* self, CActor& actor) {
     if (self->active) {
         self->HandleEvent(11, &actor, 0);
         if (self->active && actor.HasOptions(8)) self->HandleEvent(12, &actor, 0);
@@ -165,7 +165,7 @@ void fn_800C2C60(CActor* self, CActor& actor) {
 }
 
 // CActor::UseStep
-void fn_800C2D8C(CActor* self, int use) {
+void UseStep__6CActorFi(CActor* self, int use) {
     if (use && !self->HasStep()) self->Specialties()->step.Set(new CStepInfo);
     if (self->HasStep()) self->StepPart()->used = use;
 }
@@ -190,7 +190,7 @@ static inline int NormalizeHorizontal(vector3& v) {
 }
 
 // CActor::HandleFailedStep
-int fn_800C2F34(CActor*, int tries, const CCollision& collision, vector3& move) {
+int HandleFailedStep__6CActorFiRC10CCollisionR7vector3(CActor*, int tries, const CCollision& collision, vector3& move) {
     int again = 0;
     if (tries <= 2) {
         vector3 normal = collision.normal;
@@ -967,7 +967,7 @@ static inline float Distance(const vector3& a, const vector3& b) {
 }
 
 // CActor::Render
-void fn_800C812C(CActor* self) {
+void Render__6CActorFv(CActor* self) {
     CGame* game = _g_Game;
     CGeometry* geometry = self->Geometry();
     CActor* camera = self->level->camera;
@@ -1037,8 +1037,8 @@ void fn_800C812C(CActor* self) {
     if (hasAlpha) game->SetAlpha(oldAlpha);
     if (self->HasShadow() && self->HasSettings(16) && !self->HasFlags(0x10000) && self->HasFlags(0x200000) && lbl_8030A8BC.shadows) {
         int drawn = 0;
-        if (distance <= _g_Game->drawing->shadowDistance && fn_800D54F8(camera, self->position)) {
-            fn_800C8D08(self, distance);
+        if (distance <= _g_Game->drawing->shadowDistance && ApplyPosition__22CLinkEventToSpawnActorCFR7vector3PC6CActor(camera, self->position)) {
+            RenderShadow__6CActorFf(self, distance);
             drawn = 1;
         }
         lbl_8030AB20.Add(drawn);
@@ -1106,7 +1106,7 @@ void DrawShadowAsMesh__FRC6CActorP9CGeometryRC7vector3PC10CCollisionff(const CAc
 }
 
 // CActor::RenderShadow
-void fn_800C8D08(CActor* self, float distance) {
+void RenderShadow__6CActorFf(CActor* self, float distance) {
     CGame* game = _g_Game;
     CActorShadow* shadow = self->HasShadow();
     CCollision collision;
@@ -1137,7 +1137,7 @@ void fn_800C8D08(CActor* self, float distance) {
 }
 
 // CActor::RenderMatrix
-const matrix4& fn_800C8F28(const CActor* self, matrix4& out) {
+const matrix4& RenderMatrix__6CActorCFR7matrix4(const CActor* self, matrix4& out) {
     const matrix4* result;
     if (self->pivotHeight == 0.0f) result = &self->world;
     else {
@@ -1178,7 +1178,7 @@ extern CActorSpin lbl_80309EF8 __asm__("lbl_80309EF8");
 extern int lbl_80309F74;
 int fn_80152B44(void (*)());  // atexit
 void fn_800D3AE0();           // destroys lbl_80309E5C
-int fn_800CCEB0(CActor*, int);  // CActor::AddCounters
+int AddCounters__6CActorFi(CActor*, int);  // CActor::AddCounters
 void AddTimers__6CActorFv(CActor*);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
 void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
@@ -1211,7 +1211,7 @@ extern const CProperty lbl_80267910[] = {
 };
 
 // 0x800C9194 (6636 bytes): CActor::ParseProperty
-int fn_800C9194(CActor* self, CTextFileParser& file) {
+int ParseProperty__6CActorFR15CTextFileParser(CActor* self, CTextFileParser& file) {
     int handled = 0;
     int value = 0;
     int flag = 0;
@@ -1259,7 +1259,7 @@ int fn_800C9194(CActor* self, CTextFileParser& file) {
         self->ignoreMask = value;
     } else if (file.GetInt("Counters", value)) {
         handled = 1;
-        fn_800CCEB0(self, value);
+        AddCounters__6CActorFi(self, value);
     } else if (file.GetFloat("SpinX", number)) {
         handled = 1;
         if (number != 0.0f) self->Specialties()->Spin()->x = number;

@@ -185,7 +185,7 @@ static inline bool IsFinished(StageActor* held, StageActor* player) {
         if (!held->IsDead() && held == player->actor672) {
             if (held != player->actor856)
                 held->Associate()->V55();
-            fn_800CB864(held, 1, 1, lbl_8027D93C);
+            SetHealth__6CActorFfii(held, 1, 1, lbl_8027D93C);
         }
         bool done = false;
         if (fn_8019EA50(player))

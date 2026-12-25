@@ -468,7 +468,7 @@ void __ct__7CPortalFPCcPCcPCcP14CPortalManager(Result___nw__FUi*, int, int, int,
 void fn_800E73B8(int, int, int);
 void fn_800E7514(Argument0_fn_801F7768_140*, int, int);
 int fn_800E7B78(int);
-void fn_800E7D18(int);
+void RenderCrossPortalActors__14CPortalManagerFv(int);
 void __ct__20CPortalManagerHelperFP14CPortalManagerP6CLevel(Argument0_fn_801F7660*, int, int);
 void __dt__20CPortalManagerHelperFv(Argument0_fn_801F76AC*, int);
 void __dt__5CMeshFv(Argument0_fn_801FA7FC*, int);
@@ -1374,7 +1374,7 @@ void readS16__3IffFPsi(struct Iff*, short*, int);
 void sceSifLoadStartModule(struct Iff*, char*, int);
 void fn_8000D220(void*, int);
 void* Bitmap__12CBaseTextureFi(struct AnimatedTexture*, int);
-float fn_800F9D24(const struct TextureTimer*, float);
+float GetFrame__10CAnimTimerCFf(const struct TextureTimer*, float);
 float fn_800FA2F0(const struct TextureTimer*, float);
 double fn_801363D8(double);
 extern int lbl_8031ED6C;
@@ -1415,7 +1415,7 @@ int BBoxInView__4viewFRC7vector3RC7vector3(const void*, const Vector3&, const Ve
 void GetXFOV__C4viewRf(const view*, float&);
 float x_tan__Ff(float);
 void SetRendered__6CActorFi(void*, int);
-void fn_800C812C(void*);
+void Render__6CActorFv(void*);
 void fn_8002EAD0(unsigned char);
 void fn_800297F8();
 void fn_80028DE8(int, int);

@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8019b77c
 // Address: 0x8019B77C - 0x8019B7D4 (size 0x58)
-// Symbol: fn_8019B77C (fn_8019B77C)
+// Symbol: End__13CStateMachineFv (End__13CStateMachineFv)
 
 extern "C" {
 void End__6CActorFv(void *actor);
@@ -11,7 +11,7 @@ struct ActorEndCallbackVTableEntry {
     void (*callback)(void *object, void *actor);
 };
 
-void fn_8019B77C(void *actor) {
+void End__13CStateMachineFv(void *actor) {
     void *relatedObject = *(void **)((char *)actor + 0x26C);
 
     if (relatedObject != 0) {

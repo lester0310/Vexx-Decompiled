@@ -155,7 +155,7 @@ int HasRecentVictim__20CRecentPlayerAttacksP6CActor(CRecentPlayerAttacks*, CActo
 void AddRecentVictim__20CRecentPlayerAttacksP6CActor(CRecentPlayerAttacks*, CActor*);
 void Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(CCollision*, int, int);
 CActor* Next__6CActorCFv(const CActor*);
-void fn_801268A8(CActorInstanceValues*, CActor*, CLevel*, int);
+void SetValue__20CActorInstanceValuesFUiRC6CLevelUc(CActorInstanceValues*, CActor*, CLevel*, int);
 void CActorInstanceValues_SetValue(CActorInstanceValues*, CActor*, int);
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const SafeActorPtr*);
 void fn_80165884(CPlayerAttack*, CActor*, CActor*, const vector3*);
@@ -213,7 +213,7 @@ extern "C" void fn_8016527C(CPlayerAttack* self, CActor* victim, const vector3* 
     if (isCreature) {
         if (creature->IsDead()) {
             if (creature->m_spawner == 0) {
-                fn_801268A8(_g_JinxedGame->m_values, Next__6CActorCFv(creature), level, 1);
+                SetValue__20CActorInstanceValuesFUiRC6CLevelUc(_g_JinxedGame->m_values, Next__6CActorCFv(creature), level, 1);
             } else {
                 CActorInstanceValues_SetValue(_g_JinxedGame->m_values, creature, 1);
             }

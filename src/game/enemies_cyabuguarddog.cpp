@@ -13,10 +13,10 @@ void fn_802551F8(ActorList*, Creature*);
 void fn_802552E4(ActorList*, Creature*);
 void fn_801CF4F0(Creature*, int);
 extern int lbl_802A7D04;
-void fn_800C01BC(CCreature*, float);
+void UpdateMode__6CActorFf(CCreature*, float);
 int fn_800D01BC(Creature*);
 int fn_800D5944(Creature*, int);
-void fn_800D5428(Creature*);
+void HandleBeingRemovedFromLevel__6CActorFv(Creature*);
 int fn_800518A4(Level*, const Vec3*);
 void HandleEntryIntoWater__9CCreatureFv(Creature*);
 extern int lbl_802A7D10;
@@ -38,7 +38,7 @@ void fn_801CD88C(Creature* self) { fn_801CF4F0(self, 0); }
 
 void CCreature::UpdateMode(float dt) {
     if (!lbl_802A7D04)
-        fn_800C01BC(this, dt);
+        UpdateMode__6CActorFf(this, dt);
 }
 
 extern "C" {
@@ -58,7 +58,7 @@ int fn_801CD8E0(Creature* self) {
 bool fn_801CD944(Creature* self) { return self->ModeId() == 5; }
 
 void fn_801CD968(Creature* self) {
-    fn_800D5428(self);
+    HandleBeingRemovedFromLevel__6CActorFv(self);
     fn_802551F8(&self->level->chasers, self);
     fn_802551F8(&self->level->targets, self);
 }

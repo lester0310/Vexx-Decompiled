@@ -1,10 +1,10 @@
 // Vexx (GJXP51)
 extern "C" {
-void fn_800D25A0(void* self, void* portal);
+void HandleImpendingPortalCrossing__6CActorFP7CPortal(void* self, void* portal);
 int InterLevelPortal__7CPortalCFv(void* portal);
 
 void fn_8019807C(char* self, void* portal) {
-    fn_800D25A0(self, portal);
+    HandleImpendingPortalCrossing__6CActorFP7CPortal(self, portal);
     if (InterLevelPortal__7CPortalCFv(portal) != 0) {
         *(int*)(self + 0x1D4) = 0;
     }

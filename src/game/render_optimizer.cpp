@@ -10,7 +10,7 @@ extern const char lbl_80269BB8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp"
 extern const char lbl_80269BE4[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80269C00[] = "Filename not saved in release builds.";
 
-void fn_80244F2C(RenderEntry**, void*);
+void erase__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp(RenderEntry**, void*);
 void fn_800EBD7C(RenderGrid*, void*);
 
 RenderOptimizer* fn_800EC8A8(RenderOptimizer* self) {
@@ -21,7 +21,7 @@ void RemoveProp__16CRenderOptimizerFR5CPropRPCv(RenderOptimizer* self, void* pro
     unsigned key = *placement;
     if (key && self->enabled) {
         RenderGrid* grid = self->grids->at((key >> 24) - 1);
-        fn_80244F2C(grid->cells + (key & 0xffffff), prop);
+        erase__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp(grid->cells + (key & 0xffffff), prop);
         *placement = 0;
     }
 }

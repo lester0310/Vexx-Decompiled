@@ -10,7 +10,7 @@ extern const float lbl_802831A4;
 extern const float lbl_80281578;
 
 int fn_801CC82C(float);
-float fn_800EB5F4(void*, void*);
+float SignedDistanceToBoundary__7CRegionCFRC7vector3(void*, void*);
 
 void fn_801AF5FC(char* self) {
     if (fn_801CC82C(lbl_802831A4) != 0) {
@@ -25,7 +25,7 @@ void fn_801AF5FC(char* self) {
         diff.y = dy;
         diff.z = dz;
         float dist_sq = dz * dz + (dx * dx + dy * dy);
-        float r = fn_800EB5F4(other, pos_self);
+        float r = SignedDistanceToBoundary__7CRegionCFRC7vector3(other, pos_self);
         float denom = r * r + dist_sq;
         float ratio = dist_sq / denom;
         typedef void (*Fn)(void*, int);

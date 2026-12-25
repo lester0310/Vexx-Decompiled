@@ -1,7 +1,7 @@
 #include "actor_lifecycle.hpp"
 
 extern "C" {
-int fn_800D3F30() { return 0; }
+int HandleMessage__6CActorFP6CActoriPCvPCv() { return 0; }
 
 void EndFollowingParticles__6CActorFv(LifeActor*);
 void EndActor__6CLevelFP6CActor(void*, LifeActor*);
@@ -17,14 +17,14 @@ void End__6CActorFv(LifeActor* a) {
 }
 
 void AddTimers__6CActorFv(LifeActor*);
-void fn_800D3F98(LifeActor* a, float value) {
+void SetTimer__6CActorFf(LifeActor* a, float value) {
     if (!a->timers) AddTimers__6CActorFv(a);
     a->timers->timer = value;
 }
 
 // Both retail hooks return immediately.
-void fn_800D3FE4() {}
-void fn_800D3FE8() {}
+void HandleTimer__6CActorFv() {}
+void HandleTimerN__6CActorFi() {}
 
 void* __ct__6CLinksFv(void*);
 void __dt__6CLinksFv(void*, int);

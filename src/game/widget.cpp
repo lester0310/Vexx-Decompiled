@@ -93,7 +93,7 @@ Actor* __ct__6CActorFPCcPCcPCc_800BA2D4(Actor*, const char*, const char*, const 
 void __dt__6CActorFv(Actor*, int);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(Actor*, int);
 void Setup__6CActorFv(Actor*);
-int fn_800C9194(Actor*, Parser*);
+int ParseProperty__6CActorFR15CTextFileParser(Actor*, Parser*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const void*);
 void* __nw__FUi(unsigned);
 void __as__Q25x_std6stringFPCc(String*, const char*);
@@ -1175,7 +1175,7 @@ bool CWidget::ParseProperty(Parser* parser) {
             if (self->field27C & 2) self->state |= 0x800000;
             else self->state &= ~0x800000;
         }
-    } else if (fn_800C9194((Actor*)self, parser)) parsed = true;
+    } else if (ParseProperty__6CActorFR15CTextFileParser((Actor*)self, parser)) parsed = true;
     else if (fn_800827C4(&self->textId, parser, "w_tmf", "w_tmn")) parsed = true;
     else if (fn_80083B38(parser)) {
         if (fn_80083AB0(parser)) {

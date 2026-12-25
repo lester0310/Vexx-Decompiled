@@ -2,7 +2,7 @@
 extern "C" {
 extern const float lbl_80281EA4;
 void* __cl__Ct8safe_ptr1Z6CActor(void*);
-float fn_800EB5F4(void*, void*);
+float SignedDistanceToBoundary__7CRegionCFRC7vector3(void*, void*);
 void CCreature_SetMode_safe(void*, int);
 
 void fn_801B37B8(char* self, int mode) {
@@ -15,7 +15,7 @@ void fn_801B37B8(char* self, int mode) {
         if (m != 15) {
             const float* thresh = &lbl_80281EA4;
             void* actor = __cl__Ct8safe_ptr1Z6CActor(self + 0x580);
-            if (fn_800EB5F4(actor, self + 0x48) > *thresh) {
+            if (SignedDistanceToBoundary__7CRegionCFRC7vector3(actor, self + 0x48) > *thresh) {
                 mode = 15;
             }
         }

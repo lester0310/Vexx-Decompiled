@@ -10,9 +10,9 @@ void LogWarning__5CGameFPCce(void*, const char*, ...);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const void*, void*);
 void* fn_800F07F0(void*);
 int x_strlen__FPCc(const char*);
-void fn_800D3F98(void*, float);
+void SetTimer__6CActorFf(void*, float);
 
-void fn_80161D70(void* self, void* owner, void* actor) {
+void AdjustCreditTextTimer__21CSpecialCaseLinkEventCFR6CActorR6CActor(void* self, void* owner, void* actor) {
     (void)self;
     void* widget;
     if (actor != 0) {
@@ -58,6 +58,6 @@ void fn_80161D70(void* self, void* owner, void* actor) {
 
     char* text = static_cast<char*>(fn_800F07F0(widget));
     delay = delay + static_cast<float>(x_strlen__FPCc(text)) / lbl_80276528;
-    fn_800D3F98(owner, delay);
+    SetTimer__6CActorFf(owner, delay);
 }
 }

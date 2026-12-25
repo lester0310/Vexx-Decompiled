@@ -46,8 +46,8 @@ void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(ActorBase*, int);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(ActorBase*, int);
 void fn_801C5934(Creature*);
 CameraActor* Camera__6CLevelCFi(Level*, int);
-int fn_800D54F8(CameraActor*, const Vec3*);
-void fn_800C8D08(Creature*, float);
+int ApplyPosition__22CLinkEventToSpawnActorCFR7vector3PC6CActor(CameraActor*, const Vec3*);
+void RenderShadow__6CActorFf(Creature*, float);
 void addToCounter(Counter*, int);
 }
 
@@ -64,7 +64,7 @@ void fn_801CC6C8(Whisper* self) {
         const Vec3& position = self->position;
         bool rendered = false;
         CameraActor* camera = Camera__6CLevelCFi(self->level, 0);
-        if (fn_800D54F8(camera, &position)) {
+        if (ApplyPosition__22CLinkEventToSpawnActorCFR7vector3PC6CActor(camera, &position)) {
             rendered = true;
             float length = x_sqrt__Ff(distanceSquared(position, camera->position));
             self->flags68 |= 0x10;
@@ -73,7 +73,7 @@ void fn_801CC6C8(Whisper* self) {
             float nearFade = view->nearFade;
             float farFade = view->farFade;
             view->SetFade(1.0f, 1.0f);
-            fn_800C8D08(self, length);
+            RenderShadow__6CActorFf(self, length);
             view->SetFade(nearFade, farFade);
         }
         addToCounter(&lbl_8030AB20, rendered);

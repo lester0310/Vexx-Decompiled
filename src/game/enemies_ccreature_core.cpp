@@ -129,12 +129,12 @@ void CCreature_CopyStateFrom(Creature* self, const Creature* other) {
 }
 
 void CCreature_HandleEntryIntoWater(Creature*);
-void fn_800D3870(Creature*, ActorBase*);
+void HandleEntryIntoRegion__6CActorFR7CRegion(Creature*, ActorBase*);
 
 void fn_801CE400(Creature* self, ActorBase* water) {
     if (!self->InWater() && water->FloatingDepth() > 0.0f)
         CCreature_HandleEntryIntoWater(self);
-    fn_800D3870(self, water);
+    HandleEntryIntoRegion__6CActorFR7CRegion(self, water);
 }
 
 extern int lbl_802A7A00;
@@ -218,12 +218,12 @@ int fn_801CE608(Creature* self, int kind) {
 }
 
 void fn_801C9EF0(Creature*, int, ActorBase*);
-void fn_800C2F34(Creature*, int, ActorBase*, int);
+void HandleFailedStep__6CActorFiRC10CCollisionR7vector3(Creature*, int, ActorBase*, int);
 
 void CCreature_HandleFailedStep(Creature* self, int step, ActorBase* actor, int flags) {
     if (self->reportsFailedSteps)
         fn_801C9EF0(self, actor->kinds, actor);
-    fn_800C2F34(self, step, actor, flags);
+    HandleFailedStep__6CActorFiRC10CCollisionR7vector3(self, step, actor, flags);
 }
 
 int fn_801CE720(Creature*) { return 0; }
@@ -364,14 +364,14 @@ void fn_801CED88(Creature* self) {
 }
 
 int fn_800D5944(Creature*, int);
-float fn_800D65D8(Creature*);
+float AnimationMultiplier__6CActorCFv(Creature*);
 void setAnimationMultiplier(ActorBase*, int, float);
 
 void fn_801CEE40(Creature* self) {
     const float fast = 2.0f;
     fn_801CB6F0(self);
     fn_800D5944(self, 8);
-    self->savedAnimationSpeed = fn_800D65D8(self);
+    self->savedAnimationSpeed = AnimationMultiplier__6CActorCFv(self);
     setAnimationMultiplier(self, 1, fast);
     self->timer776 = -1.0f;
 }
@@ -474,11 +474,11 @@ int fn_801CF488(Creature*) { return 0; }
 int fn_801CF490(Creature*) { return 0; }
 int fn_801CF498(Creature*) { return 0; }
 
-void fn_8020D00C(Overlay*, int);
+void __dt__16CSimpleAnimationFv(Overlay*, int);
 
 inline void setOverlay(Creature* self, Overlay* overlay) {
     if (self->overlay)
-        fn_8020D00C(self->overlay, 3);
+        __dt__16CSimpleAnimationFv(self->overlay, 3);
     self->overlay = overlay;
 }
 
@@ -520,12 +520,12 @@ bool fn_801CF50C(Creature* self, int animation, float blend, int flags) {
 
 int fn_801CF5EC(Creature*) { return 1; }
 
-void fn_800D09F8(Creature*, const Vec3*);
+void HandleRootTranslate__6CActorFRC7vector3(Creature*, const Vec3*);
 
 void fn_801CF5F4(Creature* self, const Vec3& push) {
     Vec3 scaled = push;
     scaled *= self->pushScale;
-    fn_800D09F8(self, &scaled);
+    HandleRootTranslate__6CActorFRC7vector3(self, &scaled);
 }
 
 void fn_801CF660(Creature* self, float time) {

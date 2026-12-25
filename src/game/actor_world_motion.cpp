@@ -26,11 +26,11 @@ void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
 void SuppressParticles__6CActorFi(void*, int);
 void __dt__9CAutoSpinFv(void*, int);
 
-int fn_800D3868() { return 1; }
-void fn_800D3870() {}
+int HandleCollisionFromParticle__6CActorFR9CParticleRC10CCollision() { return 1; }
+void HandleEntryIntoRegion__6CActorFR7CRegion() {}
 void HandleExitFromRegion__6CActorFR7CRegion(void*, void*) {}
 
-void fn_800D3878(unsigned char* self, unsigned nudge, float) {
+void HandleNudge__6CActorFUif(unsigned char* self, unsigned nudge, float) {
     if (nudge) self[110] = 1;
 }
 
@@ -56,7 +56,7 @@ WorldVector UpwardInWorld__6CActorCFv(const void* self) {
     return UnscaledWorldDirection__6CActorCFRC7vector3(self, lbl_80309FDC);
 }
 
-void fn_800D39A8(char* self, void* argument) {
+void HandleExitByActor__6CActorFR6CActor(char* self, void* argument) {
     if (self[46]) {
         ActorEventTable* table = *reinterpret_cast<ActorEventTable**>(self + 608);
         table->send(self + table->offset, 13, argument, 0);
@@ -77,8 +77,8 @@ void fn_800D3A48(char* self) {
     shove->x = shove->y = shove->z = lbl_80267C74;
 }
 
-void fn_800D3A64() {}
-void fn_800D3A68() {}
+void HandleBeingCrushed__6CActorFP6CActor() {}
+void HandleCrushingOther__6CActorFR6CActor() {}
 
 static inline int hasSetting(char* self, unsigned mask) {
     return (*reinterpret_cast<unsigned*>(self + 68) & mask) ? 1 : 0;

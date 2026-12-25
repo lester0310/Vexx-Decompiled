@@ -21,7 +21,7 @@ void fn_801C3A0C(void* self);
 void link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
 float x_frand__Fff(float min, float max);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float& a, const float& b);
-void fn_800D11F8(void* self);
+void RefreshCollisionGeometry__6CActorFv(void* self);
 
 static inline float GetHP(const char* self) {
     const char* p200 = *(const char* const*)(self + 0x200);
@@ -72,6 +72,6 @@ void fn_801B8A18(char* self) {
         v->y *= s;
         v->z *= s;
     }
-    fn_800D11F8(self);
+    RefreshCollisionGeometry__6CActorFv(self);
 }
 }

@@ -29,7 +29,7 @@ struct GridResults { GridActor **begin, **current, **end; };
 extern "C" {
 void eraseCollision(GridActor**, GridActor*);
 void eraseRender(GridActor**, GridActor*);
-void fn_8023F85C(GridActor**, GridActor*);
+void erase__62CSimpleInlineFrontList_6CActor_28CActorsInSameUpdateGridLinks_FRP6CActorP6CActor(GridActor**, GridActor*);
 void fn_8023F99C(GridSet*, const GridAllocator&);
 
 void RemoveActor__20CActorCollisionGridsFR6CActorRPCv(GridSet* grids, GridActor* actor, void*& entry) {
@@ -39,35 +39,35 @@ void RemoveActor__20CActorCollisionGridsFR6CActorRPCv(GridSet* grids, GridActor*
     }
 }
 
-void fn_800D7084(ActorGrid*, GridResults*, const void*, void* options);
+void ListCollidingActors__10CActorGridCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(ActorGrid*, GridResults*, const void*, void* options);
 void fn_800D8D38(GridSet* grids, GridResults* results, const void* bounds, void* options) {
     ActorGrid** end = grids->end;
     for (ActorGrid** it = grids->begin; it != end; ++it)
-        fn_800D7084(*it, results, bounds, options);
+        ListCollidingActors__10CActorGridCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(*it, results, bounds, options);
 }
 
-void fn_800D739C(ActorGrid*, GridResults*, const void*, void* options);
+void ListCollidingActors__10CActorGridCFR22CQuickVector_P6CActor_RC7vector3i(ActorGrid*, GridResults*, const void*, void* options);
 void fn_800D8D98(GridSet* grids, GridResults* results, const void* bounds, void* options) {
     ActorGrid** end = grids->end;
     for (ActorGrid** it = grids->begin; it != end; ++it)
-        fn_800D739C(*it, results, bounds, options);
+        ListCollidingActors__10CActorGridCFR22CQuickVector_P6CActor_RC7vector3i(*it, results, bounds, options);
 }
 
 void RemoveActor__17CActorUpdateGridsFR6CActorRPCv(GridSet* grids, GridActor* actor, void*& entry) {
     if (entry && grids->context) {
-        fn_8023F85C(grids->cell(reinterpret_cast<unsigned>(entry)), actor);
+        erase__62CSimpleInlineFrontList_6CActor_28CActorsInSameUpdateGridLinks_FRP6CActorP6CActor(grids->cell(reinterpret_cast<unsigned>(entry)), actor);
         entry = 0;
     }
 }
 
-void fn_800D7630(ActorGrid*, GridResults*, const void*);
-void fn_800D8E60(GridSet* grids, GridResults* results, const void* bounds) {
+void ListUpdatingActors__10CActorGridCFR22CQuickVector_P6CActor_RC7vector3(ActorGrid*, GridResults*, const void*);
+void ListUpdatingActors__17CActorUpdateGridsCFR22CQuickVector_P6CActor_RC7vector3(GridSet* grids, GridResults* results, const void* bounds) {
     ActorGrid** end = grids->end;
     for (ActorGrid** it = grids->begin; it != end; ++it)
-        fn_800D7630(*it, results, bounds);
+        ListUpdatingActors__10CActorGridCFR22CQuickVector_P6CActor_RC7vector3(*it, results, bounds);
 }
 
-GridSet* fn_800D8EB8(GridSet* grids, void* context) {
+GridSet* __ct__17CActorRenderGridsFP6CLevel(GridSet* grids, void* context) {
     fn_8023F99C(grids, GridAllocator());
     grids->context = context;
     grids->overflow = 0;
@@ -83,25 +83,25 @@ void RemoveActor__17CActorRenderGridsFR6CActorRPCv(GridSet* grids, GridActor* ac
     }
 }
 
-void fn_800D7B8C(ActorGrid*, GridResults*, const void*, void* options);
+void ListNearPortalRenderingActors__10CActorGridCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(ActorGrid*, GridResults*, const void*, void* options);
 void fn_800D8F80(GridSet* grids, GridResults* results, const void* bounds, void* options) {
     ActorGrid** end = grids->end;
     for (ActorGrid** it = grids->begin; it != end; ++it)
-        fn_800D7B8C(*it, results, bounds, options);
+        ListNearPortalRenderingActors__10CActorGridCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(*it, results, bounds, options);
 }
 
-void fn_800D7F0C(ActorGrid*, GridResults*, const void*, void* options);
+void ListFarPortalRenderingActors__10CActorGridCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(ActorGrid*, GridResults*, const void*, void* options);
 void fn_800D8FE0(GridSet* grids, GridResults* results, const void* bounds, void* options) {
     ActorGrid** end = grids->end;
     for (ActorGrid** it = grids->begin; it != end; ++it)
-        fn_800D7F0C(*it, results, bounds, options);
+        ListFarPortalRenderingActors__10CActorGridCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(*it, results, bounds, options);
 }
 
 void InsertByRenderOrder__FR22CQuickVector_P6CActor_P6CActor(GridResults*, GridActor*);
 extern void* _g_Game;
 extern const char lbl_80267EAC[];
 void LogWarning__5CGameFPCce(void*, const char*, ...);
-void fn_800D9040(GridSet* grids, GridResults* results) {
+void ListOverlayActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_(GridSet* grids, GridResults* results) {
     for (GridActor* actor = grids->overflow; actor; actor = *actor->renderLink()) {
         if (results->current < results->end) InsertByRenderOrder__FR22CQuickVector_P6CActor_P6CActor(results, actor);
         else LogWarning__5CGameFPCce(_g_Game, lbl_80267EAC, results->end - results->begin);

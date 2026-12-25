@@ -16,7 +16,7 @@ extern const float lbl_80281594;
 
 void* Player__6CLevelCFi(void*, int);
 extern vector3 m_ZeroVector__6CActor;
-float fn_800EB5F4(void*, const vector3*);
+float SignedDistanceToBoundary__7CRegionCFRC7vector3(void*, const vector3*);
 void SetActive__6CActorFi(void*, int);
 void SetPosition__6CActorFRC7vector3(void*, const vector3*);
 void fn_801D3550(void*, const vector3*);
@@ -43,12 +43,12 @@ void fn_801AF708(char* self) {
         predicted = *origin;
         predicted.y = *(float*)(self + 76);
         predicted += vel;
-        float height = fn_800EB5F4(*(void**)(self + 1412), &predicted);
+        float height = SignedDistanceToBoundary__7CRegionCFRC7vector3(*(void**)(self + 1412), &predicted);
         float limit = *threshold;
         if (height < limit) {
             pos = predicted;
             fallback = 0;
-        } else if (fn_800EB5F4(*(void**)(self + 1412), origin) < limit) {
+        } else if (SignedDistanceToBoundary__7CRegionCFRC7vector3(*(void**)(self + 1412), origin) < limit) {
             fallback = 0;
             pos = *origin;
         }

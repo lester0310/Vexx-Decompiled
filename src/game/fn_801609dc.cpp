@@ -44,7 +44,7 @@ static inline void UnpackColour(Colour* out, unsigned int raw) {
     *out = c;
 }
 
-int fn_801609DC(void* thisPtr, void* parser) {
+int ParseProperty__30CLinkEventToDisplayJinxMessageFR15CTextFileParser(void* thisPtr, void* parser) {
     char* self = (char*)thisPtr;
     int ret = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, thisPtr, lbl_80275FDC) != 0) {

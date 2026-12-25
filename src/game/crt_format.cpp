@@ -38,12 +38,12 @@ void fn_8003A7D4(unsigned int number, char* out, int base) { unsigned int negati
 }
 
 extern "C" {
-// 0x8003A850 (1152 bytes): ENG_SetActiveView__FRC4view
+// 0x8003A850 (1152 bytes): fn_8003A850
 extern char* lbl_80320618 __attribute__((section(".sbss")));
 double fn_8003CB98(double);
 double fn_8003C6E0(double, double);
 
-char* ENG_SetActiveView__FRC4view(char* out, double value, int precision, int format, int trim) {
+char* fn_8003A850(char* out, double value, int precision, int format, int trim) {
     int remaining = precision;
     int count = 0;
     int digit;
@@ -285,7 +285,7 @@ reswitch:
                 trim = 1;
             }
             if (flags & 1) { if (prec == 0) prec = 1; trim = 0; }
-            cp = ENG_SetActiveView__FRC4view(lbl_80303858, value, prec, (signed char)ch, trim);
+            cp = fn_8003A850(lbl_80303858, value, prec, (signed char)ch, trim);
             size = fn_8003C47C(cp);
             break;
         }

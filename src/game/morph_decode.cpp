@@ -3,7 +3,7 @@
 extern "C" {
 struct BitReader { char state[24]; };
 void __ct__12CBitInStreamFPCUci(BitReader*, char*, int);
-void fn_800F94A4(BitReader*, int, short*);
+void DecompressS16__19AnimationCompressorFR12CBitInStreamiPs(BitReader*, int, short*);
 
 void fn_800FC658(MorphStream* stream, int block, float* out) {
     BitReader reader;
@@ -18,7 +18,7 @@ void fn_800FC658(MorphStream* stream, int block, float* out) {
     int bits = (offsets[block + 1] - offsets[block]) << 3;
     __ct__12CBitInStreamFPCUci(&reader, stream->bytes + start, bits);
     for (int i = 0; i < stream->count; ++i) {
-        fn_800F94A4(&reader, frames, values);
+        DecompressS16__19AnimationCompressorFR12CBitInStreamiPs(&reader, frames, values);
         float* dst = out + i;
         short* src = values;
         for (int j = 0; j < frames; ++j) {

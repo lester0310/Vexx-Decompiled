@@ -354,7 +354,7 @@ void Spawn__19CTextMessageHandlerFPCc5colorP6CActoriiifPC5color(CActor*, const c
 void fn_80168304(CPlayerObject*);
 int HealthInHistory__13CPlayerObject(CPlayerObject*);
 const int& fn_80225DFC(const int&, const int&); // max
-void fn_800CB864(CPlayerObject*, int, int, float);
+void SetHealth__6CActorFfii(CPlayerObject*, int, int, float);
 void SetHealthInHistory__13CPlayerObjecti(CPlayerObject*, int);
 }
 
@@ -439,7 +439,7 @@ extern "C" void Setup__13CPlayerObjectFv(CPlayerObject* self) {
         fn_80197AB0(self)->PlayerStarted(self, 1, 0, 1);
     } else {
         int health = fn_80225DFC(HealthInHistory__13CPlayerObject(self), 1);
-        fn_800CB864(self, 1, 1, (float)health);
+        SetHealth__6CActorFfii(self, 1, 1, (float)health);
         SetHealthInHistory__13CPlayerObjecti(self, health);
     }
     game->m_276 = 0;

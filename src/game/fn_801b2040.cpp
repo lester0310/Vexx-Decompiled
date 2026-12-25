@@ -19,7 +19,7 @@ extern const float lbl_80281A28; // 10000.0f
 extern const float lbl_80281A2C; // 0.0f
 extern float lbl_80281A30; // 1e-25f
 
-void fn_800C2D8C(void* self, int arg);
+void UseStep__6CActorFi(void* self, int arg);
 void* Player__6CLevelCFi(void* level, int index);
 float x_1oversqrt__Ff(float x);
 void fn_801D3550(void* sub, const Vec3* vec);
@@ -32,7 +32,7 @@ static inline int HasPtr(const void* p) {
 }
 
 void fn_801B2040(char* self) {
-    fn_800C2D8C(self, 0);
+    UseStep__6CActorFi(self, 0);
     *(float*)(self + 0x388) = *(float*)(self + 0x5BC);
 
     char* mode = *(char**)(self + 0x144);

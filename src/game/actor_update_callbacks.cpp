@@ -175,7 +175,7 @@ void fn_800D3670(UpdateActor* a, int active) {
 }
 
 void SuppressParticles__6CActorFi(UpdateActor*, int);
-void fn_800D3740(UpdateActor* a, int active) {
+void HandleChangeInRenderStatus__6CActorFi(UpdateActor* a, int active) {
     int suppress = 0;
     if (!active && !a->keepParticles()) suppress = 1;
     SuppressParticles__6CActorFi(a, suppress);
@@ -190,7 +190,7 @@ inline int contactType(const UpdateActor* a, int flagged, int normal) {
     return a->hasContactFlag() ? flagged : normal;
 }
 
-int fn_800D378C(void*, void*, UpdateActor* a, const ActorContact* contact) {
+int DetermineCollisionStatus__6CActorFRC6CActorRC6CActorRC10CCollision(void*, void*, UpdateActor* a, const ActorContact* contact) {
     int result = 0;
     float y = contact->normalY;
     float faceY = FaceNormal__10CCollisionCFv(contact).y;

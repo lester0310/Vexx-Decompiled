@@ -95,7 +95,7 @@ inline matrix4& matrix4::operator*=(const matrix4& b) {
 
 class CSkeleton {
 public:
-    void GetBindMatrix(int bone, matrix4& out) const __asm__("fn_800F4260");
+    void GetBindMatrix(int bone, matrix4& out) const __asm__("GetBindMatrix__Q24Anim9CSkeletonCFiR7matrix4");
 };
 
 class CActor {

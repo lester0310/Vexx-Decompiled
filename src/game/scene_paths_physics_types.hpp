@@ -462,7 +462,7 @@ void reserve__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FUi(
 void push_back__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FRCP9CPathNode(PathNodes*, PathNode* const&);
 void CalculateSplineCoefficients__9CBasePathCFv(const Path*);
 void fn_80078CB0(Path*);
-PathNode* fn_800799C4(Parser*);
+PathNode* CreateByParsing__9CPathNodeFR15CTextFileParser(Parser*);
 float x_sqrt__Ff(float);
 void x_sincos__FfRfRf(float, float&, float&);
 float Length__10quaternionCFv(const quaternion*);

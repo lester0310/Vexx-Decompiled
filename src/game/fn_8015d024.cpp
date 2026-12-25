@@ -8,7 +8,7 @@ extern void* lbl_802B2EF0;
 void fn_8015C578(void*, const char*);
 void SetPosition__13CScreenSpriteFff(void*, float, float);
 
-char* fn_8015D024(char* self) {
+char* __ct__13CHeartCounterFv(char* self) {
     fn_8015C578(self, lbl_80274340);
 
     float a = lbl_802754E8;

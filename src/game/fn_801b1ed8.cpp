@@ -6,7 +6,7 @@ extern const float lbl_802831A4;
 void *Player__6CLevelCFi(void *level, int index);
 int fn_80198354(void *player);
 void *__cl__Ct8safe_ptr1Z6CActor(void *sp);
-float fn_800EB5F4(void *target, const void *pos);
+float SignedDistanceToBoundary__7CRegionCFRC7vector3(void *target, const void *pos);
 int fn_801B1A48(void *self, float arg);
 int fn_801CC82C(void *self, float arg);
 inline static int IsExpired(const float *timer)
@@ -35,7 +35,7 @@ void fn_801B1ED8(char *self)
     {
       void *target = __cl__Ct8safe_ptr1Z6CActor(sp);
       char *player = (char *) Player__6CLevelCFi(*((void **) (self + 0x58)), 0);
-      if (fn_800EB5F4(target, player + 0x48) > lbl_80281A24)
+      if (SignedDistanceToBoundary__7CRegionCFRC7vector3(target, player + 0x48) > lbl_80281A24)
       {
         farAway = 1;
       }

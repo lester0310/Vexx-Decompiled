@@ -56,18 +56,18 @@ struct LinkIterator {
 extern "C" {
 void fn_800D0570(LinkActor*, const LinkValue&);
 void fn_8005E3B4(LinkValue*, int);
-void fn_800D5FD4(LinkActor*);
+void ReleaseJoystick__6CActorFv(LinkActor*);
 LinkValue* fn_800D5F80(LinkActor* a) { return &a->state->value; }
 const LinkValue* fn_800D5F8C(const LinkActor* a) { return &a->state->value; }
-void fn_800D5F98(LinkActor* a, int id) {
-    if (!id) fn_800D5FD4(a);
+void SetJoystickNumber__6CActorFi(LinkActor* a, int id) {
+    if (!id) ReleaseJoystick__6CActorFv(a);
     else {
         LinkValue value;
         value.data = id - 1;
         fn_800D0570(a, value);
     }
 }
-void fn_800D5FD4(LinkActor* a) {
+void ReleaseJoystick__6CActorFv(LinkActor* a) {
     if (a->state) {
         a->state->enabled = 0;
         LinkValue value;
@@ -93,14 +93,14 @@ void fn_800D6044(LinkActor* a) {
 extern void* _g_Game;
 extern const char lbl_80267AE0[], lbl_80267B08[];
 void LogWarning__5CGameFPCce(void*, const char*, ...);
-const char* fn_800D60E0(void*, const char* name) {
+const char* ChooseActorTypeName__6CActorFPCc(void*, const char* name) {
     if (name && name[0] == '<') {
         LogWarning__5CGameFPCce(_g_Game, lbl_80267AE0, name);
         name = 0;
     }
     return name;
 }
-const char* fn_800D6130(void*, const char* name) {
+const char* ChooseParticleName__6CActorFPCc(void*, const char* name) {
     if (name && name[0] == '<') {
         LogWarning__5CGameFPCce(_g_Game, lbl_80267B08, name);
         name = 0;
@@ -116,7 +116,7 @@ void* fn_800D6180(const LinkActor* a) {
 
 int Begin__18CLinkCauseIteratorFPC6CLinkss(LinkIterator*, void*, short);
 void __pp__18CLinkCauseIteratorFv(LinkIterator*);
-int fn_800D61AC(const LinkActor* a, short cause, LinkIterator& it) {
+int FindFirstCause__6CActorCFsR18CLinkCauseIterator(const LinkActor* a, short cause, LinkIterator& it) {
     void* links = a->links;
     void* fallback = a->typeLinks();
     if (!Begin__18CLinkCauseIteratorFPC6CLinkss(&it, links, cause))

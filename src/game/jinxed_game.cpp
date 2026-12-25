@@ -361,7 +361,7 @@ CActor* fn_801E2D14(const char*, const char*, const char*);
 CActor* fn_801E38C4(const char*, const char*, const char*);
 CActor* fn_801E4CEC(const char*, const char*, const char*);
 CActor* __ct__9CHudProxyFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_800E1C88(const char*, const char*, const char*);
+CActor* Make__10CLightningFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801E524C(const char*, const char*, const char*);
 CActor* fn_8024F08C(const char*, const char*, const char*);
 CActor* fn_8019C7C4(const char*, const char*, const char*);
@@ -1318,7 +1318,7 @@ CActor* fn_801E2D14(const char*, const char*, const char*);
 CActor* fn_801E38C4(const char*, const char*, const char*);
 CActor* fn_801E4CEC(const char*, const char*, const char*);
 CActor* __ct__9CHudProxyFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_800E1C88(const char*, const char*, const char*);
+CActor* Make__10CLightningFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801E524C(const char*, const char*, const char*);
 CActor* fn_8024F08C(const char*, const char*, const char*);
 CActor* fn_8019C7C4(const char*, const char*, const char*);
@@ -1390,7 +1390,7 @@ extern const CreationInfo lbl_802734BC[] = {
     {"Creature: YabuGuard", fn_801E38C4},
     {"Generator", fn_801E4CEC},
     {"Hud proxy", __ct__9CHudProxyFPCcPCcPCc},
-    {"Lightning", fn_800E1C88},
+    {"Lightning", Make__10CLightningFPCcPCcPCc},
     {"LineMonitor", fn_801E524C},
     {"Meteor", fn_8024F08C},
     {"MiniGame: FallAwayPlatform", fn_8019C7C4},

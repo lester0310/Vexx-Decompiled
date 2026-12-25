@@ -79,7 +79,7 @@ extern "C" { void* __ct__8CNavNodeFv(void*); }
 extern "C" { void* __ct__8CNavDataFv(void*); }
 extern "C" { void* __ct__9CMaterialFPCc(void*, void*); }
 extern "C" { void* fn_800D9314(unsigned int); }
-extern "C" { void* fn_800D92B4(void*); }
+extern "C" { void* __ct__17CActorModeDetailsFv(void*); }
 extern "C" { void fn_8015971C(); }
 extern "C" { void fn_80057438(void*); void fn_80059030(void*); void fn_800578E8(void*); void fn_80050268(void*, int); void fn_802222A4(void*); }
 
@@ -923,7 +923,7 @@ int Load__5CGameFPCc(void* object, const char* filename) {
 extern "C" {
 // 0x800412DC (496 bytes): Begin__5CGameFP13CGameSettings
 char* __ct__13CGameSettingsFv(void*);
-void fn_80126744(void*, int, int);
+void Reserve__20CActorInstanceValuesFii(void*, int, int);
 void Clear__19CIndexedStringGroupFv(void*);
 void FinishInitialization__16CMaterialManagerFv(void*);
 void fn_80124484(void*, const char*);
@@ -947,7 +947,7 @@ void Begin__5CGameFP13CGameSettings(char* self, char* config) {
         table[1].call(old + table[1].offset, 3);
     }
     ((GameLayout*)self)->config = config;
-    fn_80126744(((GameLayout*)self)->values, ((GameConfigLayout*)config)->width, ((GameConfigLayout*)config)->height);
+    Reserve__20CActorInstanceValuesFii(((GameLayout*)self)->values, ((GameConfigLayout*)config)->width, ((GameConfigLayout*)config)->height);
     Clear__19CIndexedStringGroupFv(((GameLayout*)self)->system);
     RecoveryGameLevels* game = (RecoveryGameLevels*)self;
     while (game->levels()->end > game->levels()->begin) ((CGame*)self)->PopLevel();
@@ -1698,7 +1698,7 @@ void* CreateMaterial__5CGameFPCc(void*, void* value) {
 extern "C" {
 // 0x800435EC (40 bytes): CreateActorModeDetails__5CGameCFv
 void* CreateActorModeDetails__5CGameCFv() {
-    return fn_800D92B4(fn_800D9314(20));
+    return __ct__17CActorModeDetailsFv(fn_800D9314(20));
 }
 }
 

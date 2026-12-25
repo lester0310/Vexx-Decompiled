@@ -401,7 +401,7 @@ void CSounds_UnSuppressSound(Sounds*);
 void Apply__4CFogCFv(const Fog*);
 void SetNonCollidingFaceFlags__15CollisionOctreeUc(unsigned char);
 void fn_800D8B98(ActorGrid*, Level*, const char* name, float, float);
-void fn_800D8E60(ActorGrid*, QuickVector<CActor*>*, const Vector3&);
+void ListUpdatingActors__17CActorUpdateGridsCFR22CQuickVector_P6CActor_RC7vector3(ActorGrid*, QuickVector<CActor*>*, const Vector3&);
 void Update__15CLevelFragmentsFv(FragmentList*);
 void CParticleContainer_Update(Particles*);
 void CParticleContainer_Render(Particles*, int);
@@ -409,7 +409,7 @@ void fn_8008646C(int, int, float, float);   // CInputManager::RumblePlay
 void fn_800E7994(Portals*, Camera*);
 void fn_800E7A5C(Portals*, Camera*);
 void fn_800E7B0C(Portals*, Camera*);
-void fn_800E7B10(Portals*, Camera*);
+void PostPostRender__14CPortalManagerFR7CCamera(Portals*, Camera*);
 void fn_80084650(void*, Level*);
 
 void AddMinutes__13CGeneralClockFi(GeneralClock*, int minutes);       // CGeneralClock::AddMinutes
@@ -461,12 +461,12 @@ void fn_800D8D38(ActorGrid*, QuickVector<CActor*>&, const Box&, int kinds);
 void fn_800D8D98(ActorGrid*, QuickVector<Region*>*, const Vector3&, int kinds);
 void fn_800D8F80(ActorGrid*, QuickVector<CActor*>* normal, QuickVector<CActor*>* special, const Vector3&);
 void fn_800D8FE0(ActorGrid*, QuickVector<CActor*>* normal, QuickVector<CActor*>* special, const Vector3&);
-void fn_800D9040(ActorGrid*, QuickVector<CActor*>*);
+void ListOverlayActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_(ActorGrid*, QuickVector<CActor*>*);
 int ContainsPoint__7CRegionCFRC7vector3(const Region*, const Vector3&);
 int fn_80226034(RegionList*, Region*);
 void fn_80225428(RegionList*, Region*);
 int FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3f(CActor*, Collision*, const Vector3&, const Vector3&, float);
-int fn_800D3C0C(CActor*, Collision*, const Vector3&, const Vector3&, float, int);
+int FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3fUi(CActor*, Collision*, const Vector3&, const Vector3&, float, int);
 void Enclose__Q212Intersection4CBoxFRC6sphereRC7vector3(Box*, const Sphere&, const Vector3& motion);
 int FindClosestBlockingPartCollisionToActor__6CActorCFR10CCollisionRC6CActorRC7vector3(const CActor&, Collision&, const CActor& other, const Vector3& motion);
 int FindPartCollisionToActor__6CActorCFR10CCollisioniiiRC6CActorRC7vector3(const CActor&, Collision&, int part, int ghost, int solid, const CActor& other,
@@ -1688,7 +1688,7 @@ void fn_8004AAF8(Level* level, const float* times) {
     lbl_802A4A68 = 1;
     Vector3 point;
     if (Exists(level->updateGrid) && level->updateGrid->cells.Size() > 0 && fn_8004A5D4(level, point))
-        fn_800D8E60(level->updateGrid, &lbl_80303A38, point);
+        ListUpdatingActors__17CActorUpdateGridsCFR22CQuickVector_P6CActor_RC7vector3(level->updateGrid, &lbl_80303A38, point);
     else if (!level->settings.flags)
         ListAllUpdatingActors__6CLevelCFR22CQuickVector_P6CActor_(level, lbl_80303A38);
     const QuickVector<CActor*>& actors = lbl_80303A38;
@@ -1823,7 +1823,7 @@ void fn_8004B7E8(Level* level, Camera* camera) {
         fn_800515D8(level, camera);
         fn_800E7B0C(level->portals, camera);
         fn_80051568(level, camera);
-        fn_800E7B10(level->portals, camera);
+        PostPostRender__14CPortalManagerFR7CCamera(level->portals, camera);
     }
     level->currentCamera = previous;
     level->renderCamera = 0;
@@ -1958,7 +1958,7 @@ void CLevel_RenderOverlays(Level* level, Camera*) {
     if (_g_pFogManager)
         _g_pFogManager->TurnOff();
     lbl_80303A38.Clear();
-    fn_800D9040(level->renderGrid, &lbl_80303A38);
+    ListOverlayActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_(level->renderGrid, &lbl_80303A38);
     CActor** first = lbl_80303A38.first;
     CActor** end = lbl_80303A38.last;
     if (first != end) {
@@ -2289,7 +2289,7 @@ int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7v
                 box.Touches(actor->Bounds())) {
                 Collision collision;
                 actor->collisionTest = level->collisionTest;
-                if (fn_800D3C0C(actor, &collision, from, to, radius, flags) && (!found || collision < closest)) {
+                if (FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3fUi(actor, &collision, from, to, radius, flags) && (!found || collision < closest)) {
                     closest = collision;
                     found = 1;
                 }

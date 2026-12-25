@@ -2,17 +2,17 @@
 // Address: 0x8012E68C - 0x8012E87C, 6 functions.
 
 extern "C" {
-extern void* fn_8012E68C(void*, void*, void*);
+extern void* __ct__13CEventCounterFPCcP13CEventCounter(void*, void*, void*);
 extern void fn_8012E6E4(void*, unsigned int);
 extern void __builtin_delete(void*);
 extern int x_stricmp__FPCcT0(const char*, const char*);
-extern void fn_8012E77C(void*);
+extern void Reset__13CEventCounterFv(void*);
 extern void* lbl_802A6608;
 
-// 0x8012E68C (88 bytes): fn_8012E68C — save the current head of the
+// 0x8012E68C (88 bytes): __ct__13CEventCounterFPCcP13CEventCounter — save the current head of the
 // lbl_802A6608 list into self+20, clear the fields, link self as the
-// new head, then call fn_8012E77C; return self.
-void* fn_8012E68C(void* self, void* a, void* b) {
+// new head, then call Reset__13CEventCounterFv; return self.
+void* __ct__13CEventCounterFPCcP13CEventCounter(void* self, void* a, void* b) {
     void* old = lbl_802A6608;
     *(void**)((char*)self + 4) = a;
     *(void**)((char*)self + 8) = b;
@@ -21,7 +21,7 @@ void* fn_8012E68C(void* self, void* a, void* b) {
     *(int*)self = 0;
     *(void**)((char*)self + 20) = old;
     lbl_802A6608 = self;
-    fn_8012E77C(self);
+    Reset__13CEventCounterFv(self);
     return self;
 }
 extern void fn_8012E724(void*);
@@ -59,11 +59,11 @@ void fn_8012E724(void* self) {
     }
 }
 
-// 0x8012E77C (28 bytes): fn_8012E77C — field-order int stores (f[6]=0,
+// 0x8012E77C (28 bytes): Reset__13CEventCounterFv — field-order int stores (f[6]=0,
 // f[7]=0, f[8]=-1, f[9]=0). ProDG's non-volatile store scheduler emits
 // retail's 0x24,0x20,0x18,0x1c sequence, and inlining -1 (no named temp)
 // keeps retail's constant registers (0->r0, -1->r9).
-void fn_8012E77C(void* self) {
+void Reset__13CEventCounterFv(void* self) {
     int* f = (int*)self;
     f[6] = 0;
     f[7] = 0;

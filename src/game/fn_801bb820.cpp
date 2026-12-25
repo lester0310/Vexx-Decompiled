@@ -5,7 +5,7 @@ extern void* lbl_802A7C9C;
 
 void* __cl__Ct8safe_ptr1Z6CActor(void* sp);
 void* __rf__17safe_ptrCFv(void* sp);
-void fn_800CB864(void* actor, int a, int b, float hp);
+void SetHealth__6CActorFfii(void* actor, int a, int b, float hp);
 void* Player__6CLevelCFi(void* level, int index);
 void fn_801CE478(void* self, void* player);
 void fn_801C88B8(void* self, void* a1, void* a2, void* a3);
@@ -41,7 +41,7 @@ void fn_801BB820(char* self, char* a1, void* a2, void* a3) {
                     char* vt = *(char**)(t2 + 0x260);
                     ((VFn)*(void**)(vt + 0x264))(t2 + *(short*)(vt + 0x260), 24);
                 }
-                fn_800CB864(t2, 1, 1, newHp);
+                SetHealth__6CActorFfii(t2, 1, 1, newHp);
             }
         }
     } else if (HasFlag8(a1) != 0) {

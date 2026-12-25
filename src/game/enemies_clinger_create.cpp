@@ -24,7 +24,7 @@ void fn_801D5658() {
 int fn_801D565C(Clinger* self, int a, int event) {
     int handled;
     if (event != 6) {
-        handled = fn_800D3F30(self, a, event);
+        handled = HandleMessage__6CActorFP6CActoriPCvPCv(self, a, event);
     } else {
         __rf__17safe_ptrCFv(&self->joint)->V55();
         link__t8safe_ptr1Z6CActorP6CActor(&self->joint, 0);

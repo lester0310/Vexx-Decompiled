@@ -67,7 +67,7 @@ void fn_801E2778(Ghost* self, DamageInfo* damage, int argument2, int argument3) 
 void fn_801E281C(Creature* self, Attacker* player) {
     if (player->bounceKind == 2) {
         self->dying = 1;
-        fn_800CB864(self, 1, 1, 0.0f);
+        SetHealth__6CActorFfii(self, 1, 1, 0.0f);
     } else if (self->V99()) {
         fn_801CE478(self, player);
         self->V76(19);

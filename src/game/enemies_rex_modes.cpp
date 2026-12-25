@@ -64,7 +64,7 @@ int fn_801DB5B4(Creature* self, TextFileParser* parser) {
 void fn_801DB61C(Creature* self, Attacker* attacker) {
     if (reinterpret_cast<Attacker*>(Player(self))->bounceKind == 2) {
         self->dying = 1;
-        fn_800CB864(self, 1, 1, 0.0f);
+        SetHealth__6CActorFfii(self, 1, 1, 0.0f);
     } else if (self->ModeId() == 5) {
         fn_801CE478(self, attacker);
     }

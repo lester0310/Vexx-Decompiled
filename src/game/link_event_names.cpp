@@ -90,7 +90,7 @@ CLinkEvent* fn_8006B950();
 CLinkEvent* fn_8006B978();
 CLinkEvent* fn_8006B9A0();
 CLinkEvent* fn_8006B9C8();
-CLinkEvent* fn_80070094();
+CLinkEvent* Make__25CLinkEventLightningStrikeFv();
 
 typedef CPredefined<CLinkEvent, unsigned char> PredefinedEvent;
 
@@ -124,7 +124,7 @@ extern const PredefinedEvent lbl_8025BFF4[84] = {
     {"KeySeq.", 29, fn_8006B810},
     {"Language.", 30, fn_8006B950},
     {"Level", 31, fn_8006B630},
-    {"LtngTrig", 32, fn_80070094},
+    {"LtngTrig", 32, Make__25CLinkEventLightningStrikeFv},
     {"MachConn", 1, fn_8006B2E8},
     {"Mat", 33, fn_8006B770},
     {"MemU.", 34, fn_8006B928},

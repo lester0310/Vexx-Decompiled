@@ -395,9 +395,9 @@ inline void readCompressed(void* const to, const char* from, const int size) {
     delete[] buffer;
 }
 extern "C" {
-int fn_800F7AF0(SkeletonStream* self, IffChunk& file);
+int LoadPackedDOF__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file);
 int fn_800F7EE4(SkeletonStream* self, IffChunk& file);
-int fn_800F9750(BitInStream&, int bones, int translated, int frames, float, float, const unsigned char* tracks, Quaternion*, Vector3*);
+int DecompressBlock__19AnimationCompressorFR12CBitInStreamiiiffPCUcP10quaternionP7vector3(BitInStream&, int bones, int translated, int frames, float, float, const unsigned char* tracks, Quaternion*, Vector3*);
 void fn_800F9300(SkeletonStream* self, int block, MemoryPool& pool, CacheMissInfo& info);
 void fn_800FD594(int manager, int id, int block, int frame, int bones, int translated, void (*miss)(SkeletonStream*, int, MemoryPool&, CacheMissInfo&), const SkeletonStream*, UncompressedFrame&);
 int fn_800F9428(const SkeletonStream* self);
@@ -416,7 +416,7 @@ void __dt__Q24Anim9CSkeletonFv(Skeleton* self, int flags) {
 }
 
 // 0x800F4260 Anim::CSkeleton::GetBindMatrix
-void fn_800F4260(const Skeleton* self, int bone, Matrix16& result) {
+void GetBindMatrix__Q24Anim9CSkeletonCFiR7matrix4(const Skeleton* self, int bone, Matrix16& result) {
     const Bone* at = (const Bone*)lbl_802A7E48->resolve(self->bones);
     at += bone;
     result = at->getInverseBind();
@@ -424,7 +424,7 @@ void fn_800F4260(const Skeleton* self, int bone, Matrix16& result) {
 }
 
 // 0x800F452C Anim::CSkeleton::Load
-int fn_800F452C(Skeleton* self, IffChunk& file) {
+int Load__Q24Anim9CSkeletonFR3Iff(Skeleton* self, IffChunk& file) {
     float version;
     seekForm__3IffFPCci(file, g_kSkelId__4Anim, 0);
     seekChunk__3IffFPCci(file, lbl_8026AA60, 0);
@@ -516,7 +516,7 @@ void fn_800F4B08(const Skeleton* self, Vector3& position, Quaternion& rotation, 
 }
 
 // 0x800F5454 Anim::CSkeleton::Evaluate
-void fn_800F5454(const Skeleton* self, Matrix16* out, const Matrix16& base, int count, const SkeletonStream** streams, const StreamData** datas, EvaluatedStream* local, const EvaluatedStream* previous, float t, const BoneCallback* callbacks) {
+void Evaluate__Q24Anim9CSkeletonCFP7matrix4RC7matrix4iPPCQ24Anim15CSkeletonStreamPPCQ24Anim11CStreamDataPQ24Anim16CEvaluatedStreamPQ24Anim16CEvaluatedStreamfPQ24Anim13CBoneOverride(const Skeleton* self, Matrix16* out, const Matrix16& base, int count, const SkeletonStream** streams, const StreamData** datas, EvaluatedStream* local, const EvaluatedStream* previous, float t, const BoneCallback* callbacks) {
     const Bone* bones = (const Bone*)lbl_802A7E48->resolve(self->bones);
     SMEM_StackPushMarker__Fv();
     Quaternion a, b;
@@ -733,7 +733,7 @@ void fn_800F6FA8(const Skeleton* self, Matrix16* out, const Matrix16& base) {
 }
 
 // 0x800F78C8 Anim::CSkeletonStream::LoadHeaderInformation
-int fn_800F78C8(SkeletonStream* self, IffChunk& file) {
+int LoadHeaderInformation__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file) {
     float version;
     int format;
     ++lbl_802A6340;
@@ -757,7 +757,7 @@ int fn_800F78C8(SkeletonStream* self, IffChunk& file) {
         if (!fn_800F7EE4(self, file)) return 0;
         break;
     case 1:
-        if (!fn_800F7AF0(self, file)) return 0;
+        if (!LoadPackedDOF__Q24Anim15CSkeletonStreamFR3Iff(self, file)) return 0;
         break;
     default:
         fn_801FC040("Skeleton Stream (%s) has unknown compression type %d\n", file.name, self->format);
@@ -772,7 +772,7 @@ int fn_800F78C8(SkeletonStream* self, IffChunk& file) {
 }
 
 // 0x800F7AF0 Anim::CSkeletonStream::LoadPackedDOF
-int fn_800F7AF0(SkeletonStream* self, IffChunk& file) {
+int LoadPackedDOF__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file) {
     SMEM_StackPushMarker__Fv();
     int bits = self->bones * 3;
     int size = (bits + 7) >> 3;
@@ -850,7 +850,7 @@ int fn_800F807C(SkeletonStream* self, IffChunk& file) {
 }
 
 // 0x800F8288 Anim::CSkeletonStream::LoadDeltaCompressed
-int fn_800F8288(SkeletonStream* self, IffChunk& file) {
+int LoadDeltaCompressed__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file) {
     seekChunk__3IffFPCci(file, lbl_8026AA8C, 0);
     readS16__3IffFPsi(file, &self->blockFrames, 1);
     readS16__3IffFPsi(file, &self->compressed, 1);
@@ -897,12 +897,12 @@ void fn_800F8400(const SkeletonStream* self, int block, Quaternion* rotations, V
     fn_80143AA4(buffer, aligned, bytes);
     BitInStream stream;
     __ct__12CBitInStreamFPCUci(&stream, buffer + offset, bits);
-    fn_800F9750(stream, self->bones, self->translated, frames, self->rotationScale, self->translationScale, self->tracks, rotations, translations);
+    DecompressBlock__19AnimationCompressorFR12CBitInStreamiiiffPCUcP10quaternionP7vector3(stream, self->bones, self->translated, frames, self->rotationScale, self->translationScale, self->tracks, rotations, translations);
     SMEM_StackPopToMarker__Fv();
 }
 
 // 0x800F8548 Anim::CSkeletonStream::UpdateTime
-int fn_800F8548(const SkeletonStream* self, StreamData& data, float seconds) {
+int UpdateTime__Q24Anim15CSkeletonStreamCFRQ24Anim11CStreamDataf(const SkeletonStream* self, StreamData& data, float seconds) {
     int event = 0;
     if (self->frames > 1) {
         seconds *= data.speed;
@@ -1027,7 +1027,7 @@ void fn_800F8BA8(const SkeletonStream* self, int bone, int frame, Vector3& resul
 }
 
 // 0x800F8DA0 Anim::CSkeletonStream::EvaluateRoot
-void fn_800F8DA0(const SkeletonStream* self, Quaternion& rotation, Vector3& position, const StreamData& data) {
+void EvaluateRoot__Q24Anim15CSkeletonStreamCFR10quaternionR7vector3RCQ24Anim11CStreamData(const SkeletonStream* self, Quaternion& rotation, Vector3& position, const StreamData& data) {
     Quaternion a, b;
     fn_800F873C(self, 0, data.first, a);
     fn_800F873C(self, 0, data.second, b);
@@ -1041,9 +1041,9 @@ void fn_800F8DA0(const SkeletonStream* self, Quaternion& rotation, Vector3& posi
 }
 
 // 0x800F8F8C Anim::CSkeleton::TransformByBindMatrix
-Vector3 fn_800F8F8C(const Skeleton* self, int bone, const Vector3& position) {
+Vector3 TransformByBindMatrix__Q24Anim9CSkeletonCFiRC7vector3(const Skeleton* self, int bone, const Vector3& position) {
     Matrix16 matrix;
-    fn_800F4260(self, bone, matrix);
+    GetBindMatrix__Q24Anim9CSkeletonCFiR7matrix4(self, bone, matrix);
     return matrix.transform(position);
 }
 
@@ -1133,15 +1133,15 @@ int fn_800F919C(SkeletonStream* self, char* data) {
 }
 
 // 0x800F9274 Anim::CSkeletonStream::Load
-int fn_800F78C8(SkeletonStream* self, IffChunk& file);
+int LoadHeaderInformation__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file);
 int fn_800F807C(SkeletonStream* self, IffChunk& file);
-int fn_800F8288(SkeletonStream* self, IffChunk& file);
-int fn_800F9274(SkeletonStream* self, IffChunk& file) {
-    int result = fn_800F78C8(self, file);
+int LoadDeltaCompressed__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file);
+int Load__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file) {
+    int result = LoadHeaderInformation__Q24Anim15CSkeletonStreamFR3Iff(self, file);
     if (result == 1) {
         switch (self->format) {
         case 0: return fn_800F807C(self, file);
-        case 1: return fn_800F8288(self, file);
+        case 1: return LoadDeltaCompressed__Q24Anim15CSkeletonStreamFR3Iff(self, file);
         default:
             fn_801FC040("Skeleton Stream (%s) has unknown compression type %d\n", file.name, self->format);
             return 0;

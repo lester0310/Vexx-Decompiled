@@ -250,8 +250,8 @@ public:
     char unknown28[36];
 
     CAnimTimer() __asm__("fn_800F9F5C");
-    CAnimTimer(const CAnimTimer& other) __asm__("fn_800F9FE8");
-    float GetFrame(float time) const __asm__("fn_800F9D24");
+    CAnimTimer(const CAnimTimer& other) __asm__("__ct__10CAnimTimerFRC10CAnimTimer");
+    float GetFrame(float time) const __asm__("GetFrame__10CAnimTimerCFf");
     float GetNextFrame(float time) const __asm__("fn_800FA2F0");
     void UpdateDuration() __asm__("fn_800FA260");
     void SetFrameCount(int count) {

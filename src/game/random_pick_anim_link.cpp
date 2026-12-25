@@ -28,9 +28,9 @@ static inline float RandomUnit() {
     return (float)x_rand__Fv() * scale;
 }
 
-// 0x8013031C (336 bytes): fn_8013031C — select element from vector at self+0xc
+// 0x8013031C (336 bytes): GetNext__9CAnimLinkFv — select element from vector at self+0xc
 // according to mode at self+0 (0=fixed, 1=random, 2=sequential wrap).
-void* fn_8013031C(void* self) {
+void* GetNext__9CAnimLinkFv(void* self) {
     RandomPick* s = (RandomPick*)self;
     void* result = 0;
     if (s->mode == 0) {
@@ -52,12 +52,12 @@ void* fn_8013031C(void* self) {
     }
     return result;
 }
-// 0x8013046C (28 bytes): fn_8013046C — self-return keeps the destination
+// 0x8013046C (28 bytes): __ct__14CAnimLinkTokenFv — self-return keeps the destination
 // pseudo live so ProDG emits retail's mr r11,r3 base copy; stores go through
 // r11 in retail order [4] (lbl_802B1730) then [0].
 extern const char lbl_802B1730[];
 
-void* fn_8013046C(void* self) {
+void* __ct__14CAnimLinkTokenFv(void* self) {
     char* base = (char*)self;
     *(void**)(base + 4) = (void*)lbl_802B1730;
     *(int*)base = 0;
@@ -65,10 +65,10 @@ void* fn_8013046C(void* self) {
 }
 extern void fn_801305D4(void*, int);
 
-// 0x80130488 (92 bytes): fn_80130488 — install lbl_802B1730 at +4,
+// 0x80130488 (92 bytes): __dt__14CAnimLinkTokenFv — install lbl_802B1730 at +4,
 // release the link at +0 via fn_801305D4(link, 3), then delete self
 // when flag & 1.
-void fn_80130488(void* self, unsigned int flag) {
+void __dt__14CAnimLinkTokenFv(void* self, unsigned int flag) {
     *(void**)((char*)self + 4) = (void*)lbl_802B1730;
     void* link = *(void**)self;
     if (link != 0) {
@@ -79,21 +79,21 @@ void fn_80130488(void* self, unsigned int flag) {
     }
 }
 
-// 0x801304E4 (12 bytes): fn_801304E4 — li r0, 0; stw r0, 0(r3)
-void fn_801304E4(void* self) {
+// 0x801304E4 (12 bytes): Init__14CAnimLinkTokenFv — li r0, 0; stw r0, 0(r3)
+void Init__14CAnimLinkTokenFv(void* self) {
     *(int*)self = 0;
 }
-extern void* fn_8013058C(void*);
-extern int fn_801306B4(void*, void*, int);
+extern void* __ct__9CAnimLinkFv(void*);
+extern int AddLink__9CAnimLinkFP14CAnimLinkTokenUi(void*, void*, int);
 
-// 0x801304F0 (88 bytes): fn_801304F0 — lazily allocate/construct the
-// object at self[0] (28 bytes, fn_8013058C), then fn_801306B4(obj,
+// 0x801304F0 (88 bytes): AddLink__14CAnimLinkTokenFP14CAnimLinkToken — lazily allocate/construct the
+// object at self[0] (28 bytes, __ct__9CAnimLinkFv), then AddLink__9CAnimLinkFP14CAnimLinkTokenUi(obj,
 // arg, 100).
-void fn_801304F0(void* self, void* arg) {
+void AddLink__14CAnimLinkTokenFP14CAnimLinkToken(void* self, void* arg) {
     if (*(void**)self == 0) {
-        *(void**)self = fn_8013058C(__nw__FUi(28));
+        *(void**)self = __ct__9CAnimLinkFv(__nw__FUi(28));
     }
-    fn_801306B4(*(void**)self, arg, 100);
+    AddLink__9CAnimLinkFP14CAnimLinkTokenUi(*(void**)self, arg, 100);
 }
 
 // 0x80130548 (68 bytes): fn_80130548 — when the link at self[0] is non-null,
@@ -116,10 +116,10 @@ struct AnimLink {
     int list[4];
 };
 
-// 0x8013058C (72 bytes): fn_8013058C — CAnimLink ctor (suggested name): zero
+// 0x8013058C (72 bytes): __ct__9CAnimLinkFv — CAnimLink ctor (suggested name): zero
 // self[0], self[4] and self[8], then construct the container at self+12 with
 // fn_8024B72C (a constructor, so it returns its object); returns self.
-void* fn_8013058C(void* self) {
+void* __ct__9CAnimLinkFv(void* self) {
     AnimLink* link = (AnimLink*)self;
     char allocator;
     link->field0 = 0;
@@ -129,19 +129,19 @@ void* fn_8013058C(void* self) {
     return self;
 }
 extern void fn_8024B56C(void*, int);
-extern void fn_80130620(void*);
+extern void RemoveLinks__9CAnimLinkFv(void*);
 
 // 0x801305D4 (76 bytes): fn_801305D4 — CAnimLink dtor (suggested name):
-// fn_80130620(self), release the container at self+12 via fn_8024B56C(self+12,
+// RemoveLinks__9CAnimLinkFv(self), release the container at self+12 via fn_8024B56C(self+12,
 // 2), then delete self when the low bit of the flag argument is set.
 void fn_801305D4(void* self, int flags) {
-    fn_80130620(self);
+    RemoveLinks__9CAnimLinkFv(self);
     fn_8024B56C((char*)self + 12, 2);
     if (flags & 1) {
         __builtin_delete(self);
     }
 }
-extern void fn_80130790(void*);
+extern void ClearCircularLinks__9CAnimLinkFv(void*);
 extern void fn_8024B754(void*);
 
 struct VecHdr {
@@ -158,11 +158,11 @@ struct GraphNodeHeader {
     VecHdr edges;
 };
 
-// 0x80130620 (148 bytes): fn_80130620 — if bit 1 of self[8] is set call
-// fn_80130790, then virtual-delete and pop every item in vector at self+12.
-void fn_80130620(void* self) {
+// 0x80130620 (148 bytes): RemoveLinks__9CAnimLinkFv — if bit 1 of self[8] is set call
+// ClearCircularLinks__9CAnimLinkFv, then virtual-delete and pop every item in vector at self+12.
+void RemoveLinks__9CAnimLinkFv(void* self) {
     if (*(int*)((char*)self + 8) & 2) {
-        fn_80130790(self);
+        ClearCircularLinks__9CAnimLinkFv(self);
     }
     while (((GraphNodeHeader*)self)->edges.End() > ((GraphNodeHeader*)self)->edges.Begin()) {
         void*** end = ((GraphNodeHeader*)self)->edges.End();
@@ -176,46 +176,46 @@ void fn_80130620(void* self) {
         fn_8024B754(&((GraphNodeHeader*)self)->edges);
     }
 }
-extern void fn_80130710(void*);
+extern void CheckForCircularLinks__9CAnimLinkFv(void*);
 extern void push_back__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__FRCP14CAnimLinkToken(void*, void*);
 
-// 0x801306B4 (92 bytes): fn_801306B4 — when arg is non-null, insert it
-// into the vector at self+12 via push_back__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__FRCP14CAnimLinkToken, then fn_80130710 and
+// 0x801306B4 (92 bytes): AddLink__9CAnimLinkFP14CAnimLinkTokenUi — when arg is non-null, insert it
+// into the vector at self+12 via push_back__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__FRCP14CAnimLinkToken, then CheckForCircularLinks__9CAnimLinkFv and
 // return (end - start) >> 2.
-int fn_801306B4(void* self, void* arg, int count) {
+int AddLink__9CAnimLinkFP14CAnimLinkTokenUi(void* self, void* arg, int count) {
     void* tmp = arg;
     if (arg != 0) {
         push_back__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__FRCP14CAnimLinkToken((char*)self + 12, &tmp);
     }
-    fn_80130710(self);
+    CheckForCircularLinks__9CAnimLinkFv(self);
     char* base = (char*)self + 12;
     return (*(int*)(base + 8) - *(int*)(base + 4)) >> 2;
 }
-extern int fn_80130810(void*, void*);
+extern int FindLink__9CAnimLinkFPC9CAnimLink(void*, void*);
 
-// 0x80130710 (128 bytes): fn_80130710 — clear bit 1 at +8, scan the
+// 0x80130710 (128 bytes): CheckForCircularLinks__9CAnimLinkFv — clear bit 1 at +8, scan the
 // word vector at +12; set bit 1 and stop at the first entry whose
-// field 0 is self or for which fn_80130810 returns non-zero.
-void fn_80130710(void* self) {
+// field 0 is self or for which FindLink__9CAnimLinkFPC9CAnimLink returns non-zero.
+void CheckForCircularLinks__9CAnimLinkFv(void* self) {
     *(int*)((char*)self + 8) &= ~2;
     VecHdr* vec = &((GraphNodeHeader*)self)->edges;
     void*** p = vec->Begin();
     while (p != ((GraphNodeHeader*)self)->edges.End()) {
         void** entry = *p;
         void* node = *entry;
-        if (node == self || fn_80130810(node, self) != 0) {
+        if (node == self || FindLink__9CAnimLinkFPC9CAnimLink(node, self) != 0) {
             *(int*)((char*)self + 8) |= 2;
             break;
         }
         p++;
     }
 }
-extern void fn_801308C0(void*, void*);
+extern void BreakLink__9CAnimLinkFPC9CAnimLink(void*, void*);
 
-// 0x80130790 (128 bytes): fn_80130790 — walk the word vector at +12,
-// zeroing entries whose field 0 is self and calling fn_801308C0 on
+// 0x80130790 (128 bytes): ClearCircularLinks__9CAnimLinkFv — walk the word vector at +12,
+// zeroing entries whose field 0 is self and calling BreakLink__9CAnimLinkFPC9CAnimLink on
 // the rest, then clear bit 1 at +8.
-void fn_80130790(void* self) {
+void ClearCircularLinks__9CAnimLinkFv(void* self) {
     VecHdr* vec = &((GraphNodeHeader*)self)->edges;
     void*** p = vec->Begin();
     while (p != ((GraphNodeHeader*)self)->edges.End()) {
@@ -224,16 +224,16 @@ void fn_80130790(void* self) {
         if (node == self) {
             *entry = 0;
         } else {
-            fn_801308C0(node, self);
+            BreakLink__9CAnimLinkFPC9CAnimLink(node, self);
         }
         p++;
     }
     *(int*)((char*)self + 8) &= ~2;
 }
 
-// 0x80130810 (176 bytes): fn_80130810 — recursive reachability test for target
+// 0x80130810 (176 bytes): FindLink__9CAnimLinkFPC9CAnimLink — recursive reachability test for target
 // guarded by visited bit 0 in self[8].
-int fn_80130810(void* self, void* target) {
+int FindLink__9CAnimLinkFPC9CAnimLink(void* self, void* target) {
     unsigned int flags = *(unsigned int*)((char*)self + 8);
     int result = 0;
     if (flags & 1) {
@@ -248,7 +248,7 @@ int fn_80130810(void* self, void* target) {
         if (it != ((GraphNodeHeader*)self)->edges.End()) {
             do {
                 void** entry = *it++;
-                result = fn_80130810(*entry, target);
+                result = FindLink__9CAnimLinkFPC9CAnimLink(*entry, target);
                 if (result != 0) {
                     break;
                 }
@@ -259,9 +259,9 @@ int fn_80130810(void* self, void* target) {
     return result;
 }
 
-// 0x801308C0 (152 bytes): fn_801308C0 — recursive unlink of target from graph
+// 0x801308C0 (152 bytes): BreakLink__9CAnimLinkFPC9CAnimLink — recursive unlink of target from graph
 // nodes guarded by visited bit 0 in self[8].
-void fn_801308C0(void* self, void* target) {
+void BreakLink__9CAnimLinkFPC9CAnimLink(void* self, void* target) {
     unsigned int flags = *(unsigned int*)((char*)self + 8);
     if ((flags & 1) == 0) {
         *(unsigned int*)((char*)self + 8) = flags | 1;
@@ -272,7 +272,7 @@ void fn_801308C0(void* self, void* target) {
             if (*entry == target) {
                 *entry = 0;
             } else {
-                fn_801308C0(*entry, target);
+                BreakLink__9CAnimLinkFPC9CAnimLink(*entry, target);
             }
             it++;
         }

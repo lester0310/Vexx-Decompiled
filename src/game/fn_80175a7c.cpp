@@ -5,13 +5,13 @@ struct Vec3 {
 extern "C" {
 extern const float lbl_8027A4BC;
 extern const struct Vec3 m_ZeroVector__6CActor;
-float fn_800C2B9C(void*, void*, void*);
+float BounceBack__6CActorFR6CActorRC10CCollision(void*, void*, void*);
 void AddPhysics__6CActorFv(void* self);
 
 float fn_80175A7C(char* self, void* a1, char* a2) {
     float result = lbl_8027A4BC;
     if (!*(int*)(self + 2128)) {
-        result = fn_800C2B9C(self, a1, a2);
+        result = BounceBack__6CActorFR6CActorRC10CCollision(self, a1, a2);
     } else {
         int* m2;
         int* m = *(int**)(self + 324);
@@ -52,7 +52,7 @@ float fn_80175A7C(char* self, void* a1, char* a2) {
                 p->y -= proj.y;
                 p->z -= proj.z;
             }
-            return fn_800C2B9C(self, a1, a2);
+            return BounceBack__6CActorFR6CActorRC10CCollision(self, a1, a2);
         }
     }
     return result;

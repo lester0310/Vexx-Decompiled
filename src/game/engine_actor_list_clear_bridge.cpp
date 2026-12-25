@@ -156,8 +156,8 @@ void fn_8023EC28(ParticleList* self, int flags) {
 }
 
 extern "C" {
-// 0x8023ECD0 (192 bytes): fn_8023ECD0
-void fn_8023ECD0(char* self, int destroyActors) {
+// 0x8023ECD0 (192 bytes): clear__41CInlineList_6CActor_18CActorSiblingLinks_Fb
+void clear__41CInlineList_6CActor_18CActorSiblingLinks_Fb(char* self, int destroyActors) {
     if (destroyActors) {
         while (*(int*)(self + 8) != 0) {
             char* actor = *(char**)self;

@@ -69,11 +69,11 @@ void fn_801DB0B8(Rex* self) {
         static float nearest = Square(6.0f);
         Vec3 velocity = Velocity(player);
         velocity.y = 0.0f;
-        if (fn_800D65D8(self) <= 0.0f || FlatDistanceSquared(self, player) < nearest) {
+        if (AnimationMultiplier__6CActorCFv(self) <= 0.0f || FlatDistanceSquared(self, player) < nearest) {
             self->V76(19);
         } else {
             const float step = 0.015f;
-            sym_CActor_SetAnimationMultiplier(self, 1, maxFloat(fn_800D65D8(self) - step, 0.0f));
+            sym_CActor_SetAnimationMultiplier(self, 1, maxFloat(AnimationMultiplier__6CActorCFv(self) - step, 0.0f));
             fn_801CF960(self);
         }
     } else {

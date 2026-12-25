@@ -16,7 +16,7 @@ char* __cl__Ct8safe_ptr1Z6CActor(const void* sp);
 void ForwardInWorld__6CActorCFv(Vec3* out, const void* self);
 float x_sqrt__Ff(float x);
 float x_acos__Ff(float x);
-float fn_800EB5F4(void* actor, const Vec3* pos);
+float SignedDistanceToBoundary__7CRegionCFRC7vector3(void* actor, const Vec3* pos);
 
 void fn_801B63FC(char* self) {
     typedef void (*VFn)(void*, int);
@@ -78,7 +78,7 @@ void fn_801B63FC(char* self) {
 
     if (angle > lbl_8028210C) {
         values = &lbl_80282110;
-        if (fn_800EB5F4(__cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48), pos) > *values) {
+        if (SignedDistanceToBoundary__7CRegionCFRC7vector3(__cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48), pos) > *values) {
             char* vt = *(char**)(self + 0x260);
             ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 7);
         }

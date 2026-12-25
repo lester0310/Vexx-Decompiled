@@ -88,8 +88,8 @@ public:
 
 extern "C" {
 int fn_800AAC5C(CGeometryResourceManager* self, unsigned int index, CArgsLink& args);
-CArgsLink* fn_800AAD34(CArgsLink* self, unsigned int index, int argument, signed char flag);
-CArgsLink* fn_800AAD48(CArgsLink* self);
+CArgsLink* __ct__Q224CGeometryResourceManager9CArgsLinkFUiiSc(CArgsLink* self, unsigned int index, int argument, signed char flag);
+CArgsLink* __ct__Q224CGeometryResourceManager9CArgsLinkFv(CArgsLink* self);
 CMesh* fn_800AAD5C(Iff* iff, int argument, signed char flag);
 void fn_800AA970(unsigned int index, void* handle, int bytes);
 }
@@ -109,7 +109,7 @@ void CGeometryResourceManager::AsyncCallback(const char* data, int size, unsigne
     if (seekForm__3IffFPCci(&iff, "FILE", 0)) {
         if (seekForm__3IffFPCci(&iff, "MESH", 0)) {
             CArgsLink args;
-            fn_800AAD48(&args);
+            __ct__Q224CGeometryResourceManager9CArgsLinkFv(&args);
             fn_800AAC5C(lbl_802A6280, index, args);
             resource->mesh = fn_800AAD5C(&iff, args.argument, args.flag);
             exitForm__3IffPointer(&iff);
@@ -210,7 +210,7 @@ void _PreserveArgs__24CGeometryResourceManagerFUiiSc(CGeometryResourceManager* s
     ArgsIterator found = fn_8023AE38(fn_8023AE1C(&self->arguments), fn_8023AE2C(&self->arguments), index);
     if (found == fn_8023AE2C(&self->arguments)) {
         CArgsLink args;
-        fn_800AAD34(&args, index, argument, flag);
+        __ct__Q224CGeometryResourceManager9CArgsLinkFUiiSc(&args, index, argument, flag);
         fn_8023AE88(&self->arguments, args);
     }
 }
@@ -226,7 +226,7 @@ int fn_800AAC5C(CGeometryResourceManager* self, unsigned int index, CArgsLink& a
 }
 
 // 0x800AAD34 (20 bytes): __ct__Q224CGeometryResourceManager9CArgsLinkFUiiSc
-CArgsLink* fn_800AAD34(CArgsLink* self, unsigned int index, int argument, signed char flag) {
+CArgsLink* __ct__Q224CGeometryResourceManager9CArgsLinkFUiiSc(CArgsLink* self, unsigned int index, int argument, signed char flag) {
     self->index = index;
     self->argument = argument;
     self->flag = flag;
@@ -234,7 +234,7 @@ CArgsLink* fn_800AAD34(CArgsLink* self, unsigned int index, int argument, signed
 }
 
 // 0x800AAD48 (20 bytes): __ct__Q224CGeometryResourceManager9CArgsLinkFv
-CArgsLink* fn_800AAD48(CArgsLink* self) {
+CArgsLink* __ct__Q224CGeometryResourceManager9CArgsLinkFv(CArgsLink* self) {
     self->index = 0;
     self->flag = 0;
     return self;

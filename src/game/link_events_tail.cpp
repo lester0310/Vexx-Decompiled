@@ -59,7 +59,7 @@ void SetRendered__6CActorFi(CActor*, int);
 void SetCollides__6CActorFi(CActor*, int);
 void SetPosition__6CActorFRC7vector3(CActor*, const LinkVector3*);
 void SetHideTime__6CActorFf(CActor*, float seconds); // hides the actor
-void fn_800D3F98(CActor*, float seconds); // CActor::SetTimer
+void SetTimer__6CActorFf(CActor*, float seconds); // CActor::SetTimer
 void fn_800D3EC8(CActor*, CActor*, int, void*, void*);
 void fn_800CFCE4(CActor*, int, int, int, int, int, float, float);
 
@@ -78,58 +78,58 @@ extern const char lbl_802A9368[], lbl_802A9998[], lbl_802A99C8[], lbl_802A99F8[]
 // Allocation and constructor entry points used by the link factories below.
 extern "C" {
 void* fn_80070698(void* memory);
-void* fn_8006C578(void* memory);
-void* fn_8006C640(void* memory);
-void* fn_8006C758(void* memory);
-void* fn_8006C918(void* memory);
-void* fn_8006CB84(void* memory, int);
-void* fn_8006CD10(void* memory);
-void* fn_80070358(void* memory);
-void* fn_8006CDF4(void* memory);
-void* fn_8006CEAC(void* memory);
+void* __ct__22CLinkEventToChangeModeFv(void* memory);
+void* __ct__23CLinkEventToTriggerNameFv(void* memory);
+void* __ct__31CLinkEventToSetShadowParametersFv(void* memory);
+void* __ct__26CLinkEventToDisplayMessageFv(void* memory);
+void* __ct__22CLinkEventToChangeMeshFPCc(void* memory, int);
+void* __ct__25CLinkEventToChangeCounterFv(void* memory);
+void* __ct__23CInstanceValueLinkEventFv(void* memory);
+void* __ct__27CLinkEventToChangeTimeOfDayFv(void* memory);
+void* __ct__17CLinkEventToMergeFv(void* memory);
 void* fn_8006D014(void* memory);
 void* fn_8006D140(void* memory);
-void* fn_8006D1F8(void* memory);
+void* __ct__18CLinkEventToAttachFv(void* memory);
 void* fn_8006D2F8(void* memory);
 void* fn_8006D3C0(void* memory);
 void* fn_8006D510(void* memory);
 void* fn_8006D610(void* memory);
 void* fn_8006D7FC(void* memory);
 void* fn_8006D978(void* memory);
-void* fn_8006DA18(void* memory);
-void* fn_8006DAD4(void* memory);
-void* fn_8006DCB4(void* memory);
-void* fn_8006DE7C(void* memory);
-void* fn_8006E01C(void* memory);
-void* fn_8006E1DC(void* memory);
+void* __ct__18CLinkEventToDamageFv(void* memory);
+void* __ct__23CLinkEventToFlashScreenFv(void* memory);
+void* __ct__24CLinkEventToForceImpulseFv(void* memory);
+void* __ct__23CLinkEventToSetHotPointFv(void* memory);
+void* __ct__25CLinkEventToChangeTextureFv(void* memory);
+void* __ct__21CCopyHistoryLinkEventFv(void* memory);
 void* fn_8006E2D4(void* memory);
 void* fn_8006E3B0(void* memory);
-void* fn_8006E560(void* memory);
-void* fn_8006E6DC(void* memory);
-void* fn_8006E8C8(void* memory);
-void* fn_8006EA94(void* memory);
-void* fn_8006EB84(void* memory);
-void* fn_8006ED00(void* memory);
-void* fn_8006EE1C(void* memory);
-void* fn_8006EF74(void* memory);
-void* fn_8006F030(void* memory);
-void* fn_8006F0E4(void* memory);
-void* fn_8006F36C(void* memory);
-void* fn_8006F538(void* memory);
-void* fn_8006F698(void* memory);
-void* fn_8006F808(void* memory);
+void* __ct__18CLinkEventToFingerFv(void* memory);
+void* __ct__18CLinkEventToNotifyFv(void* memory);
+void* __ct__22CLinkEventToChangePathFv(void* memory);
+void* __ct__16CPortalLinkEventFv(void* memory);
+void* __ct__23CLinkEventToChangeLevelFv(void* memory);
+void* __ct__20CActorGroupLinkEventFv(void* memory);
+void* __ct__18CTimeWarpLinkEventFv(void* memory);
+void* __ct__28CLinkEventToChangeControllerFv(void* memory);
+void* __ct__15CFocusLinkEventFv(void* memory);
+void* __ct__16CLinkEventToMoveFv(void* memory);
+void* __ct__16CLinkEventToTurnFv(void* memory);
+void* __ct__24CPublicSettingsLinkEventFv(void* memory);
+void* __ct__18CMaterialLinkEventFv(void* memory);
+void* __ct__21CLinkEventToChangeFogFv(void* memory);
 void* fn_8006F8C4(void* memory);
 void* fn_8006F978(void* memory);
-void* fn_8006FA88(void* memory);
-void* fn_8006FB34(void* memory);
-void* fn_8006FC50(void* memory);
-void* fn_8006FD0C(void* memory);
-void* fn_8006F210(void* memory);
+void* __ct__29CLinkEventToChangeKeySequenceFv(void* memory);
+void* __ct__33CLinkEventRegisterToSpringManagerFv(void* memory);
+void* __ct__21CVideoStreamLinkEventFv(void* memory);
+void* __ct__20CCalculatorLinkEventFv(void* memory);
+void* __ct__18CVelocityLinkEventFv(void* memory);
 void* fn_8006FEA8(void* memory);
-void* fn_8006FD6C(void* memory);
+void* __ct__20CMemoryUnitLinkEventFv(void* memory);
 void* fn_800701EC(void* memory);
 void* fn_80070438(void* memory);
-void* fn_80070604(void* memory);
+void* __ct__25CLinkEventMorphExpressionFv(void* memory);
 void* fn_800707DC(void* memory);
 void* fn_8006165C(void* memory);
 void* fn_80064774(void* memory);
@@ -146,8 +146,8 @@ struct CTimerLinkEvent;
 
 extern "C" {
 CLinkEvent* fn_8006C338(CLinkEvent*);
-CLinkEventToPlayAnimation* fn_8006C3D0(CLinkEventToPlayAnimation*, int);
-CTimerLinkEvent* fn_8006BE90(CTimerLinkEvent*);
+CLinkEventToPlayAnimation* __ct__25CLinkEventToPlayAnimationFi(CLinkEventToPlayAnimation*, int);
+CTimerLinkEvent* __ct__15CTimerLinkEventFv(CTimerLinkEvent*);
 }
 
 struct CLinkEventToChangeCamera;
@@ -196,7 +196,7 @@ void* fn_8006B060() {
 extern "C" {
 // 0x8006B088 (40 bytes): fn_8006B088
 void* fn_8006B088() {
-    return fn_8006BE90(static_cast<CTimerLinkEvent*>(__nw__19CGameClassAllocatorUi(0x34)));
+    return __ct__15CTimerLinkEventFv(static_cast<CTimerLinkEvent*>(__nw__19CGameClassAllocatorUi(0x34)));
 }
 }
 
@@ -210,7 +210,7 @@ void* fn_8006B0B0() {
 extern "C" {
 // 0x8006B0D8 (44 bytes): fn_8006B0D8
 void* fn_8006B0D8() {
-    return fn_8006C3D0(static_cast<CLinkEventToPlayAnimation*>(__nw__19CGameClassAllocatorUi(0x30)), -1);
+    return __ct__25CLinkEventToPlayAnimationFi(static_cast<CLinkEventToPlayAnimation*>(__nw__19CGameClassAllocatorUi(0x30)), -1);
 }
 }
 
@@ -224,63 +224,63 @@ void* fn_8006B104() {
 extern "C" {
 // 0x8006B12C (40 bytes): fn_8006B12C
 void* fn_8006B12C() {
-    return fn_8006C578(__nw__19CGameClassAllocatorUi(0x40));
+    return __ct__22CLinkEventToChangeModeFv(__nw__19CGameClassAllocatorUi(0x40));
 }
 }
 
 extern "C" {
 // 0x8006B154 (40 bytes): fn_8006B154
 void* fn_8006B154() {
-    return fn_8006C640(__nw__19CGameClassAllocatorUi(0x30));
+    return __ct__23CLinkEventToTriggerNameFv(__nw__19CGameClassAllocatorUi(0x30));
 }
 }
 
 extern "C" {
 // 0x8006B17C (40 bytes): fn_8006B17C
 void* fn_8006B17C() {
-    return fn_8006C758(__nw__19CGameClassAllocatorUi(0x38));
+    return __ct__31CLinkEventToSetShadowParametersFv(__nw__19CGameClassAllocatorUi(0x38));
 }
 }
 
 extern "C" {
 // 0x8006B1A4 (40 bytes): fn_8006B1A4
 void* fn_8006B1A4() {
-    return fn_8006C918(__nw__19CGameClassAllocatorUi(0x4C));
+    return __ct__26CLinkEventToDisplayMessageFv(__nw__19CGameClassAllocatorUi(0x4C));
 }
 }
 
 extern "C" {
 // 0x8006B1CC (44 bytes): fn_8006B1CC
 void* fn_8006B1CC() {
-    return fn_8006CB84(__nw__19CGameClassAllocatorUi(0x30), 0);
+    return __ct__22CLinkEventToChangeMeshFPCc(__nw__19CGameClassAllocatorUi(0x30), 0);
 }
 }
 
 extern "C" {
 // 0x8006B1F8 (40 bytes): fn_8006B1F8
 void* fn_8006B1F8() {
-    return fn_8006CD10(__nw__19CGameClassAllocatorUi(0x38));
+    return __ct__25CLinkEventToChangeCounterFv(__nw__19CGameClassAllocatorUi(0x38));
 }
 }
 
 extern "C" {
 // 0x8006B220 (40 bytes): fn_8006B220
 void* fn_8006B220() {
-    return fn_80070358(__nw__19CGameClassAllocatorUi(0x34));
+    return __ct__23CInstanceValueLinkEventFv(__nw__19CGameClassAllocatorUi(0x34));
 }
 }
 
 extern "C" {
 // 0x8006B248 (40 bytes): fn_8006B248
 void* fn_8006B248() {
-    return fn_8006CDF4(__nw__19CGameClassAllocatorUi(0x40));
+    return __ct__27CLinkEventToChangeTimeOfDayFv(__nw__19CGameClassAllocatorUi(0x40));
 }
 }
 
 extern "C" {
 // 0x8006B270 (40 bytes): fn_8006B270
 void* fn_8006B270() {
-    return fn_8006CEAC(__nw__19CGameClassAllocatorUi(0x30));
+    return __ct__17CLinkEventToMergeFv(__nw__19CGameClassAllocatorUi(0x30));
 }
 }
 
@@ -301,7 +301,7 @@ void* fn_8006B2C0() {
 extern "C" {
 // 0x8006B2E8 (40 bytes): fn_8006B2E8
 void* fn_8006B2E8() {
-    return fn_8006D1F8(__nw__19CGameClassAllocatorUi(0x40));
+    return __ct__18CLinkEventToAttachFv(__nw__19CGameClassAllocatorUi(0x40));
 }
 }
 
@@ -357,42 +357,42 @@ void* fn_8006B400() {
 extern "C" {
 // 0x8006B428 (40 bytes): fn_8006B428
 void* fn_8006B428() {
-    return fn_8006DA18(__nw__19CGameClassAllocatorUi(0x48));
+    return __ct__18CLinkEventToDamageFv(__nw__19CGameClassAllocatorUi(0x48));
 }
 }
 
 extern "C" {
 // 0x8006B450 (40 bytes): fn_8006B450
 void* fn_8006B450() {
-    return fn_8006DAD4(__nw__19CGameClassAllocatorUi(0x50));
+    return __ct__23CLinkEventToFlashScreenFv(__nw__19CGameClassAllocatorUi(0x50));
 }
 }
 
 extern "C" {
 // 0x8006B478 (40 bytes): fn_8006B478
 void* fn_8006B478() {
-    return fn_8006DCB4(__nw__19CGameClassAllocatorUi(0x58));
+    return __ct__24CLinkEventToForceImpulseFv(__nw__19CGameClassAllocatorUi(0x58));
 }
 }
 
 extern "C" {
 // 0x8006B4A0 (40 bytes): fn_8006B4A0
 void* fn_8006B4A0() {
-    return fn_8006DE7C(__nw__19CGameClassAllocatorUi(0x34));
+    return __ct__23CLinkEventToSetHotPointFv(__nw__19CGameClassAllocatorUi(0x34));
 }
 }
 
 extern "C" {
 // 0x8006B4C8 (40 bytes): fn_8006B4C8
 void* fn_8006B4C8() {
-    return fn_8006E01C(__nw__19CGameClassAllocatorUi(0x2C));
+    return __ct__25CLinkEventToChangeTextureFv(__nw__19CGameClassAllocatorUi(0x2C));
 }
 }
 
 extern "C" {
 // 0x8006B4F0 (40 bytes): fn_8006B4F0
 void* fn_8006B4F0() {
-    return fn_8006E1DC(__nw__19CGameClassAllocatorUi(0x40));
+    return __ct__21CCopyHistoryLinkEventFv(__nw__19CGameClassAllocatorUi(0x40));
 }
 }
 
@@ -413,21 +413,21 @@ void* fn_8006B540() {
 extern "C" {
 // 0x8006B568 (40 bytes): fn_8006B568
 void* fn_8006B568() {
-    return fn_8006E560(__nw__19CGameClassAllocatorUi(0x3C));
+    return __ct__18CLinkEventToFingerFv(__nw__19CGameClassAllocatorUi(0x3C));
 }
 }
 
 extern "C" {
 // 0x8006B590 (40 bytes): fn_8006B590
 void* fn_8006B590() {
-    return fn_8006E6DC(__nw__19CGameClassAllocatorUi(0x38));
+    return __ct__18CLinkEventToNotifyFv(__nw__19CGameClassAllocatorUi(0x38));
 }
 }
 
 extern "C" {
 // 0x8006B5B8 (40 bytes): fn_8006B5B8
 void* fn_8006B5B8() {
-    return fn_8006E8C8(__nw__19CGameClassAllocatorUi(0x38));
+    return __ct__22CLinkEventToChangePathFv(__nw__19CGameClassAllocatorUi(0x38));
 }
 }
 
@@ -441,77 +441,77 @@ void* fn_8006B5E0() {
 extern "C" {
 // 0x8006B608 (40 bytes): fn_8006B608
 void* fn_8006B608() {
-    return fn_8006EA94(__nw__19CGameClassAllocatorUi(0x30));
+    return __ct__16CPortalLinkEventFv(__nw__19CGameClassAllocatorUi(0x30));
 }
 }
 
 extern "C" {
 // 0x8006B630 (40 bytes): fn_8006B630
 void* fn_8006B630() {
-    return fn_8006EB84(__nw__19CGameClassAllocatorUi(0x44));
+    return __ct__23CLinkEventToChangeLevelFv(__nw__19CGameClassAllocatorUi(0x44));
 }
 }
 
 extern "C" {
 // 0x8006B658 (40 bytes): fn_8006B658
 void* fn_8006B658() {
-    return fn_8006ED00(__nw__19CGameClassAllocatorUi(0x34));
+    return __ct__20CActorGroupLinkEventFv(__nw__19CGameClassAllocatorUi(0x34));
 }
 }
 
 extern "C" {
 // 0x8006B680 (40 bytes): fn_8006B680
 void* fn_8006B680() {
-    return fn_8006EE1C(__nw__19CGameClassAllocatorUi(0x38));
+    return __ct__18CTimeWarpLinkEventFv(__nw__19CGameClassAllocatorUi(0x38));
 }
 }
 
 extern "C" {
 // 0x8006B6A8 (40 bytes): fn_8006B6A8
 void* fn_8006B6A8() {
-    return fn_8006EF74(__nw__19CGameClassAllocatorUi(0x38));
+    return __ct__28CLinkEventToChangeControllerFv(__nw__19CGameClassAllocatorUi(0x38));
 }
 }
 
 extern "C" {
 // 0x8006B6D0 (40 bytes): fn_8006B6D0
 void* fn_8006B6D0() {
-    return fn_8006F030(__nw__19CGameClassAllocatorUi(0x3C));
+    return __ct__15CFocusLinkEventFv(__nw__19CGameClassAllocatorUi(0x3C));
 }
 }
 
 extern "C" {
 // 0x8006B6F8 (40 bytes): fn_8006B6F8
 void* fn_8006B6F8() {
-    return fn_8006F0E4(__nw__19CGameClassAllocatorUi(0x5C));
+    return __ct__16CLinkEventToMoveFv(__nw__19CGameClassAllocatorUi(0x5C));
 }
 }
 
 extern "C" {
 // 0x8006B720 (40 bytes): fn_8006B720
 void* fn_8006B720() {
-    return fn_8006F36C(__nw__19CGameClassAllocatorUi(0x58));
+    return __ct__16CLinkEventToTurnFv(__nw__19CGameClassAllocatorUi(0x58));
 }
 }
 
 extern "C" {
 // 0x8006B748 (40 bytes): fn_8006B748
 void* fn_8006B748() {
-    return fn_8006F538(__nw__19CGameClassAllocatorUi(0x34));
+    return __ct__24CPublicSettingsLinkEventFv(__nw__19CGameClassAllocatorUi(0x34));
 }
 }
 
 extern "C" {
 // 0x8006B770 (40 bytes): fn_8006B770
 void* fn_8006B770() {
-    return fn_8006F698(__nw__19CGameClassAllocatorUi(0x3C));
+    return __ct__18CMaterialLinkEventFv(__nw__19CGameClassAllocatorUi(0x3C));
 }
 }
 
 extern "C" {
 // 0x8006B798 (40 bytes): fn_8006B798
 void* fn_8006B798() {
-    return fn_8006F808(__nw__19CGameClassAllocatorUi(0x64));
+    return __ct__21CLinkEventToChangeFogFv(__nw__19CGameClassAllocatorUi(0x64));
 }
 }
 
@@ -532,35 +532,35 @@ void* fn_8006B7E8() {
 extern "C" {
 // 0x8006B810 (40 bytes): fn_8006B810
 void* fn_8006B810() {
-    return fn_8006FA88(__nw__19CGameClassAllocatorUi(0x34));
+    return __ct__29CLinkEventToChangeKeySequenceFv(__nw__19CGameClassAllocatorUi(0x34));
 }
 }
 
 extern "C" {
 // 0x8006B838 (40 bytes): fn_8006B838
 void* fn_8006B838() {
-    return fn_8006FB34(__nw__19CGameClassAllocatorUi(0x38));
+    return __ct__33CLinkEventRegisterToSpringManagerFv(__nw__19CGameClassAllocatorUi(0x38));
 }
 }
 
 extern "C" {
 // 0x8006B860 (40 bytes): fn_8006B860
 void* fn_8006B860() {
-    return fn_8006FC50(__nw__19CGameClassAllocatorUi(0x3C));
+    return __ct__21CVideoStreamLinkEventFv(__nw__19CGameClassAllocatorUi(0x3C));
 }
 }
 
 extern "C" {
 // 0x8006B888 (40 bytes): fn_8006B888
 void* fn_8006B888() {
-    return fn_8006FD0C(__nw__19CGameClassAllocatorUi(0x48));
+    return __ct__20CCalculatorLinkEventFv(__nw__19CGameClassAllocatorUi(0x48));
 }
 }
 
 extern "C" {
 // 0x8006B8B0 (40 bytes): fn_8006B8B0
 void* fn_8006B8B0() {
-    return fn_8006F210(__nw__19CGameClassAllocatorUi(0x54));
+    return __ct__18CVelocityLinkEventFv(__nw__19CGameClassAllocatorUi(0x54));
 }
 }
 
@@ -581,7 +581,7 @@ void* fn_8006B900() {
 extern "C" {
 // 0x8006B928 (40 bytes): fn_8006B928
 void* fn_8006B928() {
-    return fn_8006FD6C(__nw__19CGameClassAllocatorUi(0x44));
+    return __ct__20CMemoryUnitLinkEventFv(__nw__19CGameClassAllocatorUi(0x44));
 }
 }
 
@@ -602,7 +602,7 @@ void* fn_8006B978() {
 extern "C" {
 // 0x8006B9A0 (40 bytes): fn_8006B9A0
 void* fn_8006B9A0() {
-    return fn_80070604(__nw__19CGameClassAllocatorUi(0x4C));
+    return __ct__25CLinkEventMorphExpressionFv(__nw__19CGameClassAllocatorUi(0x4C));
 }
 }
 
@@ -693,8 +693,8 @@ void fn_8006BBF8(const CLinkEvent*, CActor*, CActor*, CActor* target) {
 }
 
 extern "C" {
-// 0x8006BC8C (60 bytes): fn_8006BC8C
-void fn_8006BC8C(const char* self, void* particle) {
+// 0x8006BC8C (60 bytes): Apply__19CLinkEventToDestroyCFP9CParticle
+void Apply__19CLinkEventToDestroyCFP9CParticle(const char* self, void* particle) {
     if (*reinterpret_cast<const unsigned int*>(self + 0x2C) & 1) {
         SetIsAlive__9CParticleFi(particle, 0);
     } else {
@@ -705,7 +705,7 @@ void fn_8006BC8C(const char* self, void* particle) {
 
 extern "C" {
 // 0x8006BCC8 (100 bytes): CLinkEventToIntroduce::Apply
-void fn_8006BCC8(const CLinkEvent*, CActor*, CActor* source, CActor* target) {
+void Apply__21CLinkEventToIntroduceCFP6CActorP6CActorP6CActor(const CLinkEvent*, CActor*, CActor* source, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D5C0, source->name);
     fn_800D3EC8(source, target, 2, 0, 0);
 }
@@ -718,7 +718,7 @@ struct CLinkEventToStartOrStopTimer : CLinkEvent {
 
 extern "C" {
 // 0x8006BD2C (80 bytes): CLinkEventToStartOrStopTimer::CLinkEventToStartOrStopTimer
-CLinkEventToStartOrStopTimer* fn_8006BD2C(CLinkEventToStartOrStopTimer* self, int start) {
+CLinkEventToStartOrStopTimer* __ct__28CLinkEventToStartOrStopTimerFi(CLinkEventToStartOrStopTimer* self, int start) {
     __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A9B48;
     self->start = start;
@@ -731,7 +731,7 @@ inline float LargerOf(const float& a, const float& b) { return a >= b ? a : b; }
 
 extern "C" {
 // 0x8006BD7C (184 bytes): CLinkEventToStartOrStopTimer::Apply
-void fn_8006BD7C(const CLinkEventToStartOrStopTimer* self, CActor*, CActor*, CActor* target) {
+void Apply__28CLinkEventToStartOrStopTimerCFP6CActorP6CActorP6CActor(const CLinkEventToStartOrStopTimer* self, CActor*, CActor*, CActor* target) {
     float seconds = 0.0f;
     if (self->start) {
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D5D4, self->seconds);
@@ -739,13 +739,13 @@ void fn_8006BD7C(const CLinkEventToStartOrStopTimer* self, CActor*, CActor*, CAc
     } else {
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D5E8);
     }
-    fn_800D3F98(target, seconds);
+    SetTimer__6CActorFf(target, seconds);
 }
 }
 
 extern "C" {
 // 0x8006BE34 (92 bytes): CLinkEventToStartOrStopTimer::ParseProperty
-int fn_8006BE34(CLinkEventToStartOrStopTimer* self, CTextFileParser* parser) {
+int ParseProperty__28CLinkEventToStartOrStopTimerFR15CTextFileParser(CLinkEventToStartOrStopTimer* self, CTextFileParser* parser) {
     int parsed = 0;
     if (ParseProperty__10CLinkEventFR15CTextFileParser(self, parser)) {
         parsed = 1;
@@ -766,7 +766,7 @@ struct CTimerLinkEvent : CLinkEvent {
 
 extern "C" {
 // 0x8006BE90 (80 bytes): CTimerLinkEvent::CTimerLinkEvent
-CTimerLinkEvent* fn_8006BE90(CTimerLinkEvent* self) {
+CTimerLinkEvent* __ct__15CTimerLinkEventFv(CTimerLinkEvent* self) {
     __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A9AE8;
     self->action = 0;
@@ -776,9 +776,9 @@ CTimerLinkEvent* fn_8006BE90(CTimerLinkEvent* self) {
 }
 
 extern "C" {
-// 0x8006BEE0 (92 bytes): fn_8006BEE0
+// 0x8006BEE0 (92 bytes): ParseProperty__15CTimerLinkEventFR15CTextFileParser
 
-int fn_8006BEE0(void* self, CTextFileParser* parser) {
+int ParseProperty__15CTimerLinkEventFR15CTextFileParser(void* self, CTextFileParser* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025D5FC) != 0) {
         result = 1;
@@ -797,7 +797,7 @@ struct CLinkEventToActivate : CLinkEvent {
 
 extern "C" {
 // 0x8006BF3C (88 bytes): CLinkEventToActivate::CLinkEventToActivate
-CLinkEventToActivate* fn_8006BF3C(CLinkEventToActivate* self, int activate) {
+CLinkEventToActivate* __ct__20CLinkEventToActivateFi(CLinkEventToActivate* self, int activate) {
     __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A9AB8;
     self->activate = activate;
@@ -809,7 +809,7 @@ CLinkEventToActivate* fn_8006BF3C(CLinkEventToActivate* self, int activate) {
 
 extern "C" {
 // 0x8006BF94 (176 bytes): CLinkEventToActivate::ParseProperty
-int fn_8006BF94(CLinkEventToActivate* self, CTextFileParser* parser) {
+int ParseProperty__20CLinkEventToActivateFR15CTextFileParser(CLinkEventToActivate* self, CTextFileParser* parser) {
     int parsed;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025D6B4)) {
         parsed = 1;
@@ -826,7 +826,7 @@ int fn_8006BF94(CLinkEventToActivate* self, CTextFileParser* parser) {
 
 extern "C" {
 // 0x8006C044 (176 bytes): CLinkEventToActivate::Apply
-void fn_8006C044(const CLinkEventToActivate* self, CActor*, CActor*, CActor* target) {
+void Apply__20CLinkEventToActivateCFP6CActorP6CActorP6CActor(const CLinkEventToActivate* self, CActor*, CActor*, CActor* target) {
     if (self->activate) {
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D738);
         SetActive__6CActorFi(target, 1);
@@ -847,7 +847,7 @@ struct CLinkEventToChangeVisibilityData : CLinkEvent {
 
 extern "C" {
 // 0x8006C0F4 (68 bytes): CLinkEventToChangeVisibilityData::CLinkEventToChangeVisibilityData
-CLinkEventToChangeVisibilityData* fn_8006C0F4(CLinkEventToChangeVisibilityData* self, int visible) {
+CLinkEventToChangeVisibilityData* __ct__28CLinkEventToChangeVisibilityFi(CLinkEventToChangeVisibilityData* self, int visible) {
     __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A9A88;
     self->visible = visible;
@@ -901,7 +901,7 @@ struct CLinkEventToTurnOnOrOff : CLinkEvent {
 
 extern "C" {
 // 0x8006C254 (68 bytes): CLinkEventToTurnOnOrOff::CLinkEventToTurnOnOrOff
-CLinkEventToTurnOnOrOff* fn_8006C254(CLinkEventToTurnOnOrOff* self, int on) {
+CLinkEventToTurnOnOrOff* __ct__23CLinkEventToTurnOnOrOffFi(CLinkEventToTurnOnOrOff* self, int on) {
     __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A9A28;
     self->on = on;
@@ -911,7 +911,7 @@ CLinkEventToTurnOnOrOff* fn_8006C254(CLinkEventToTurnOnOrOff* self, int on) {
 
 extern "C" {
 // 0x8006C298 (160 bytes): CLinkEventToTurnOnOrOff::Apply
-void fn_8006C298(const CLinkEventToTurnOnOrOff* self, CActor*, CActor*, CActor* target) {
+void Apply__23CLinkEventToTurnOnOrOffCFP6CActorP6CActorP6CActor(const CLinkEventToTurnOnOrOff* self, CActor*, CActor*, CActor* target) {
     if (self->on) {
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D780);
         target->TurnOn();
@@ -933,7 +933,7 @@ CLinkEvent* fn_8006C338(CLinkEvent* self) {
 
 extern "C" {
 // 0x8006C374 (92 bytes): CLinkEventToReset::Apply
-void fn_8006C374(const CLinkEvent*, CActor*, CActor*, CActor* target) {
+void Apply__17CLinkEventToResetCFP6CActorP6CActorP6CActor(const CLinkEvent*, CActor*, CActor*, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D788);
     target->Reset();
 }
@@ -945,7 +945,7 @@ struct CLinkEventToPlayAnimation : CLinkEvent {
 
 extern "C" {
 // 0x8006C3D0 (68 bytes): CLinkEventToPlayAnimation::CLinkEventToPlayAnimation
-CLinkEventToPlayAnimation* fn_8006C3D0(CLinkEventToPlayAnimation* self, int animation) {
+CLinkEventToPlayAnimation* __ct__25CLinkEventToPlayAnimationFi(CLinkEventToPlayAnimation* self, int animation) {
     __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A99C8;
     self->animation = animation;
@@ -955,7 +955,7 @@ CLinkEventToPlayAnimation* fn_8006C3D0(CLinkEventToPlayAnimation* self, int anim
 
 extern "C" {
 // 0x8006C414 (120 bytes): CLinkEventToPlayAnimation::Apply
-void fn_8006C414(const CLinkEventToPlayAnimation* self, CActor*, CActor*, CActor* target) {
+void Apply__25CLinkEventToPlayAnimationCFP6CActorP6CActorP6CActor(const CLinkEventToPlayAnimation* self, CActor*, CActor*, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D790, self->animation);
     fn_800CFCE4(target, self->animation, 0, 0, 0, 0, 1.0f, 0.0f);
 }
@@ -963,7 +963,7 @@ void fn_8006C414(const CLinkEventToPlayAnimation* self, CActor*, CActor*, CActor
 
 extern "C" {
 // 0x8006C48C (108 bytes): CLinkEventToPlayAnimation::ParseProperty
-int fn_8006C48C(CLinkEventToPlayAnimation* self, CTextFileParser* parser) {
+int ParseProperty__25CLinkEventToPlayAnimationFR15CTextFileParser(CLinkEventToPlayAnimation* self, CTextFileParser* parser) {
     int parsed = 0;
     if (parser->GetInteger(lbl_8025D7A4, &self->animation)) {
         parsed = 1;

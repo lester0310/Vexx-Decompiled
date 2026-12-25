@@ -401,7 +401,7 @@ Path* CreateByParsing__5CPathFR15CTextFileParser(Parser* parser) {
             reserve__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FUi(&path->nodes, parser->IntValue());
             parser->Next();
         } else if (parser->Is("Node")) {
-            PathNode* node = fn_800799C4(parser);
+            PathNode* node = CreateByParsing__9CPathNodeFR15CTextFileParser(parser);
             if (node)
                 path->AddNode(node);
         } else if (path->ParseProperty(parser)) {
@@ -544,7 +544,7 @@ int GetNextPosition__13CPathFollowerCFfP7vector3P10quaternionP7vector3(const Pat
     return GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(self, time, position, self->hasTurns ? rotation : 0, self->hasScales ? scale : 0);
 }
 
-int fn_80079484(Path* self, Parser* parser) {
+int ParseProperty__5CPathFR15CTextFileParser(Path* self, Parser* parser) {
     return ParsePathProperty(self, parser);
 }
 

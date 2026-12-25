@@ -36,7 +36,7 @@ CSimpleAnimations** sym_CTestPathFollower_Stop(CSimpleAnimations** self) {
 // 0x801CFA54 (80 bytes)
 void fn_801CFA54(CSimpleAnimations** self, int flags) {
     if (*self)
-        fn_8020D0B0(*self, 3);
+        __dt__17CSimpleAnimationsFv(*self, 3);
     if (flags & 1)
         operator delete(self);
 }
@@ -46,18 +46,18 @@ int fn_801CFAA4(CSimpleAnimations** self, int actor, int animation, float speed,
     if (!*self) {
         CSimpleAnimations* animations = __ct__17CSimpleAnimationsFv(operator new(32));
         if (*self)
-            fn_8020D0B0(*self, 3);
+            __dt__17CSimpleAnimationsFv(*self, 3);
         *self = animations;
         sym_CSimpleAnimations_Reserve(animations, 19);
         for (int i = 1; i <= 19; i++)
-            fn_8020D174(*self, lbl_802A7D20[i].id, lbl_802A7D20[i].animation);
+            Add__17CSimpleAnimationsFiPCc(*self, lbl_802A7D20[i].id, lbl_802A7D20[i].animation);
     }
-    return fn_8020CEB0(*self, animation, actor, speed, flags);
+    return Start__17CSimpleAnimationsFiR16CSimpleAnimationfQ24Anim9ePlayMode(*self, animation, actor, speed, flags);
 }
 
 // 0x801CFB68 (344 bytes)
 void fn_801CFB68(Creature* self, Projectile* projectile) {
-    fn_800D52C0(self, projectile);
+    HandleSpawnedActor__6CActorFR6CActor(self, projectile);
     if (!x_strcmp__FPCcT0(projectile->name, "flemshot")) {
         float gravity = -Gravity(projectile) * self->level->gravity;
         Vec3 way = Player(self)->position;

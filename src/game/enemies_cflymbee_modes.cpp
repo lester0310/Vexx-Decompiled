@@ -208,7 +208,7 @@ int fn_801D309C() {
 int fn_801D30DC(Creature* self, int argument, int event) {
     int result;
     if (event != 8) {
-        result = fn_800D3F30(self, argument, event);
+        result = HandleMessage__6CActorFP6CActoriPCvPCv(self, argument, event);
     } else {
         fn_801D319C(self);
         result = 0;

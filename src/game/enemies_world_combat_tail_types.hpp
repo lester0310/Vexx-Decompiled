@@ -1028,7 +1028,7 @@ public:
     CMorphTargetsBase() : unknown0(0), unknown4(0), targetCount(0), unknown12(0) {}
     virtual ~CMorphTargetsBase();
     virtual int LoadTargetData(Iff& iff) = 0;
-    int Load(Iff& iff) __asm__("fn_800FBDA0");
+    int Load(Iff& iff) __asm__("Load__Q25Morph17CMorphTargetsBaseFR3Iff");
 };
 class CMorphTargets : public CMorphTargetsBase {
 public:
@@ -1052,7 +1052,7 @@ public:
         unknown12 = 0;
     }
     ~CSkeleton();
-    void Load(Iff& iff) __asm__("fn_800F452C");
+    void Load(Iff& iff) __asm__("Load__Q24Anim9CSkeletonFR3Iff");
 };
 struct MorphHandles {
     int words[4];

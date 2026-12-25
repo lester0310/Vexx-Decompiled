@@ -2,7 +2,7 @@
 // Address: 0x801236B8 - 0x80123B10, 3 functions.
 
 extern "C" {
-extern void* fn_8012E68C(void*, void*, void*);
+extern void* __ct__13CEventCounterFPCcP13CEventCounter(void*, void*, void*);
 extern void fn_8012E6E4(void*, unsigned int);
 extern char lbl_8030A468[], lbl_8030A490[], lbl_8030A4B8[], lbl_8030A4E0[];
 extern char lbl_8030A508[], lbl_8030A530[], lbl_8030A558[], lbl_8030A580[];
@@ -23,30 +23,30 @@ void fn_801236B8(int init, int prio) {
         return;
     }
     if (init != 0) {
-        fn_8012E68C(lbl_8030A468, lbl_8026E48C, 0);
-        fn_8012E68C(lbl_8030A490, lbl_8026E498, lbl_8030A468);
-        fn_8012E68C(lbl_8030A4B8, lbl_8026E4A4, lbl_8030A490);
-        fn_8012E68C(lbl_8030A4E0, lbl_8026E4B8, lbl_8030A490);
-        fn_8012E68C(lbl_8030A508, lbl_8026E4C8, lbl_8030A490);
-        fn_8012E68C(lbl_8030A530, lbl_8026E4E0, lbl_8030A490);
-        fn_8012E68C(lbl_8030A558, lbl_8026E4F0, lbl_8030A490);
-        fn_8012E68C(lbl_8030A580, lbl_8026E4FC, lbl_8030A490);
-        fn_8012E68C(lbl_8030A5A8, lbl_8026E510, lbl_8030A468);
-        fn_8012E68C(lbl_8030A5D0, lbl_8026E518, lbl_8030A490);
-        fn_8012E68C(lbl_8030A5F8, lbl_8026E530, lbl_8030A5A8);
-        fn_8012E68C(lbl_8030A620, lbl_8026E544, lbl_8030A5A8);
-        fn_8012E68C(lbl_8030A648, lbl_8026E554, lbl_8030A5A8);
-        fn_8012E68C(lbl_8030A670, lbl_8026E568, lbl_8030A5A8);
-        fn_8012E68C(lbl_8030A698, lbl_8026E578, lbl_8030A5A8);
-        fn_8012E68C(lbl_8030A6C0, lbl_8026E590, lbl_8030A5A8);
-        fn_8012E68C(lbl_8030A6E8, lbl_8026E5A4, lbl_8030A5A8);
-        fn_8012E68C(lbl_8030A710, lbl_8026E5B4, lbl_8030A468);
-        fn_8012E68C(lbl_8030A738, lbl_8026E5C0, lbl_8030A710);
-        fn_8012E68C(lbl_8030A760, lbl_8026E5D4, lbl_8030A710);
-        fn_8012E68C(lbl_8030A788, lbl_8026E5E4, lbl_8030A710);
-        fn_8012E68C(lbl_8030A7B0, lbl_8026E5F4, lbl_8030A710);
-        fn_8012E68C(lbl_8030A7D8, lbl_8026E604, lbl_8030A710);
-        fn_8012E68C(lbl_8030A800, lbl_8026E614, lbl_8030A710);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A468, lbl_8026E48C, 0);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A490, lbl_8026E498, lbl_8030A468);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A4B8, lbl_8026E4A4, lbl_8030A490);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A4E0, lbl_8026E4B8, lbl_8030A490);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A508, lbl_8026E4C8, lbl_8030A490);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A530, lbl_8026E4E0, lbl_8030A490);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A558, lbl_8026E4F0, lbl_8030A490);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A580, lbl_8026E4FC, lbl_8030A490);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A5A8, lbl_8026E510, lbl_8030A468);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A5D0, lbl_8026E518, lbl_8030A490);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A5F8, lbl_8026E530, lbl_8030A5A8);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A620, lbl_8026E544, lbl_8030A5A8);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A648, lbl_8026E554, lbl_8030A5A8);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A670, lbl_8026E568, lbl_8030A5A8);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A698, lbl_8026E578, lbl_8030A5A8);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A6C0, lbl_8026E590, lbl_8030A5A8);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A6E8, lbl_8026E5A4, lbl_8030A5A8);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A710, lbl_8026E5B4, lbl_8030A468);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A738, lbl_8026E5C0, lbl_8030A710);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A760, lbl_8026E5D4, lbl_8030A710);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A788, lbl_8026E5E4, lbl_8030A710);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A7B0, lbl_8026E5F4, lbl_8030A710);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A7D8, lbl_8026E604, lbl_8030A710);
+        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A800, lbl_8026E614, lbl_8030A710);
     } else {
         fn_8012E6E4(lbl_8030A800, 2);
         fn_8012E6E4(lbl_8030A7D8, 2);

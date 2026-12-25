@@ -35,7 +35,7 @@ extern "C" {
 struct ViewStatus;
 ViewStatus* Player__6CLevelCFi(const CLevel*, int);
 
-// 0x800614B8 (420 bytes): fn_800614B8
+// 0x800614B8 (420 bytes): Apply__15CTimerLinkEventCFP6CActorP6CActorP6CActor
 struct CLinkEventToSetTimer : CLinkEvent {
     int action;                     // 0x2C
     float seconds;                  // 0x30
@@ -44,7 +44,7 @@ struct CLinkEventToSetTimer : CLinkEvent {
 static inline float RemainingTime(const CauseTarget* actor) { return actor->timer ? actor->timer->remaining : 0.0f; }
 
 // CTimerLinkEvent::Apply
-void fn_800614B8(const CLinkEventToSetTimer* self, CActor*, CActor*, CActor* target) {
+void Apply__15CTimerLinkEventCFP6CActorP6CActorP6CActor(const CLinkEventToSetTimer* self, CActor*, CActor*, CActor* target) {
     const CauseTarget* actor = reinterpret_cast<const CauseTarget*>(target);
     const float shortest = 0.0001f;     // `float(...)` below gives each call its own copy, as in retail
     float current = RemainingTime(actor);
@@ -75,7 +75,7 @@ void fn_800614B8(const CLinkEventToSetTimer* self, CActor*, CActor*, CActor* tar
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Timer at most-> %6.2f", seconds);
         break;
     }
-    fn_800D3F98(target, seconds);
+    SetTimer__6CActorFf(target, seconds);
 }
 }
 
@@ -195,7 +195,7 @@ int fn_80082084(void* sounds, int slot, const LinkVector3* position);
 int fn_80082190(void* sounds, const SoundInfo*, int distance, int special);
 int fn_80082228(void* sounds, int slot, int distance, int special);
 int fn_8007F2B4(void* sounds, const SoundInfo*, int slot, int);
-int fn_800D4410(CActor*, const SoundInfo*, int slot);
+int LoadSound__6CActorFRC10CSoundInfoi(CActor*, const SoundInfo*, int slot);
 int FindHotPointIndex__14CActorTypeInfoCFPCc(const void*, const char*);
 void GetHotPoint__6CActorCFiR7matrix4(const CActor*, int, LinkMatrix*);
 void fn_802256C0(CActor**);                                              // CActorTree::CDeepIterator::operator++
@@ -270,7 +270,7 @@ void fn_80061730(const CSoundLinkEvent* self, CActor*, CActor*, CActor* target) 
     switch (self->owner) {
     case 0: {
         if ((self->actions & 0x1001) && !lbl_8030A96C.disabled) {
-            fn_800D4410(target, &self->sound, self->slot);
+            LoadSound__6CActorFRC10CSoundInfoi(target, &self->sound, self->slot);
             if (!CanPlay(target, self->sound))
                 return;
             PLACE_SOUND(target->sounds, &position)
@@ -694,7 +694,7 @@ int fn_80062D04(CSoundLinkEvent* self, CTextFileParser* parser) {
 }
 
 extern "C" {
-// 0x80062E80 (568 bytes): fn_80062E80
+// 0x80062E80 (568 bytes): Apply__22CLinkEventToChangeModeCFP6CActorP6CActorP6CActor
 struct CModeLinkEvent : CLinkEvent {
     int who;                        // 0x2C: 2 selects the first player
     LinkString oldMode;             // 0x30
@@ -705,8 +705,8 @@ struct CModeLinkEvent : CLinkEvent {
 extern int lbl_802A4AC0;            // how many more times each warning appears
 extern int lbl_802A4AC4;
 extern int lbl_802A4AC8;
-void* fn_800D25C0(CActor*);
-void* fn_800D4800(CActor*, const char*);
+void* DrivingMachinePart__6CActorCFv(CActor*);
+void* ModeInfo__6CActorCFPCc(CActor*, const char*);
 
 static inline void* DefaultMode(const CActor* actor) {
     void* mode = 0;
@@ -714,10 +714,10 @@ static inline void* DefaultMode(const CActor* actor) {
         mode = *actor->defaultMode;
     return mode;
 }
-static inline bool HasMode(CActor* actor, const char* name) { return fn_800D4800(actor, name) != 0; }
+static inline bool HasMode(CActor* actor, const char* name) { return ModeInfo__6CActorCFPCc(actor, name) != 0; }
 
 // CModeLinkEvent::Apply
-void fn_80062E80(const CModeLinkEvent* self, CActor*, CActor*, CActor* target) {
+void Apply__22CLinkEventToChangeModeCFP6CActorP6CActorP6CActor(const CModeLinkEvent* self, CActor*, CActor*, CActor* target) {
     switch (self->who) {
     case 0:
     case 1:
@@ -740,7 +740,7 @@ void fn_80062E80(const CModeLinkEvent* self, CActor*, CActor*, CActor* target) {
         }
     } else {
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Change mode");
-        void* child = fn_800D25C0(target);
+        void* child = DrivingMachinePart__6CActorCFv(target);
         if (child) {
             const char* mode = self->defaultMode.data;
             if (HasMode(target, fn_800D4518(child)))
@@ -807,7 +807,7 @@ extern const char lbl_8025DD28[] = "Fi";
 }
 
 extern "C" {
-// 0x800630B8 (772 bytes): fn_800630B8
+// 0x800630B8 (772 bytes): Apply__25CLinkEventToChangeCounterCFP6CActorP6CActorP6CActor
 struct CCounterLinkEvent : CLinkEvent {
     int action;                     // 0x2C
     int counter;                    // 0x30: 0 selects all counters
@@ -817,12 +817,12 @@ void fn_800CD06C(CActor*, int counter, int value);
 void fn_800CCF8C(CActor*, int counter, int value);
 void fn_800CD154(CActor*, int counter);
 void fn_800D4900(CActor*, int counter);
-void fn_800D4954(CActor*, int counter);
+void ReleaseCounter__6CActorFi(CActor*, int counter);
 
 static inline int RoundToInt(float value) { return static_cast<int>(value < 0.0f ? value - 0.5f : value + 0.5f); }
 
 // CCounterLinkEvent::Apply
-void fn_800630B8(const CCounterLinkEvent* self, CActor*, CActor*, CActor* target) {
+void Apply__25CLinkEventToChangeCounterCFP6CActorP6CActorP6CActor(const CCounterLinkEvent* self, CActor*, CActor*, CActor* target) {
     if (!target->Counters())
         return;
     const LinkTimerCounters* counters = target->Counters();
@@ -853,7 +853,7 @@ void fn_800630B8(const CCounterLinkEvent* self, CActor*, CActor*, CActor* target
         break;
     case 5:
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Counter %i: release %i", number);
-        fn_800D4954(target, self->counter);
+        ReleaseCounter__6CActorFi(target, self->counter);
         break;
     case 6:
     case 7:
@@ -976,7 +976,7 @@ struct MachineConnection {
 };
 int fn_800D4F28(const CActor*);                                      // how many connections
 MachineConnection* ChannelConnection__6CActorFi(CActor*, int);
-void fn_800D4F68(CActor*, int);                                      // removes a connection
+void RemoveChannelConnection__6CActorFi(CActor*, int);                                      // removes a connection
 int fn_800D508C(const CActor*);                                      // how many actors connect to this one
 CActor* fn_800D50C4(CActor*, int);
 
@@ -985,7 +985,7 @@ static inline void RemoveConnections(CActor* from, CActor* to, int channel) {
         MachineConnection* connection = ChannelConnection__6CActorFi(from, i);
         if ((to == 0 || __opP6CActor__Ct8safe_ptr1Z6CActor(connection->target) == to) &&
             (channel == 0 || connection->channel == channel)) {
-            fn_800D4F68(from, i);
+            RemoveChannelConnection__6CActorFi(from, i);
             i--;
         }
     }

@@ -506,7 +506,7 @@ void SetPosition__6CActorFRC7vector3(StageActor* self, const Vec3& position);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(StageActor* self, int setting);
 void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(StageActor* self, int setting);
 int x_strcmp__FPCcT0(const char* a, const char* b);
-void fn_800CB864(StageActor* self, int a, int b, float time);
+void SetHealth__6CActorFfii(StageActor* self, int a, int b, float time);
 int fn_8019EA50(StageActor* self);
 StageActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const void* link);
 void Delete__Q25x_std6stringFv(void* self);

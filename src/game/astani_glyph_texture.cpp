@@ -4,7 +4,7 @@ void* fn_80208E2C(void*);
 void __t8safe_ptr1Z6CActor(void*);
 void Initialize__8CGameHUD(void*);
 void* __nw__FUi(unsigned int);
-void* fn_8015D024(void*);
+void* __ct__13CHeartCounterFv(void*);
 void* fn_8015CF2C(void*);
 void* fn_8015CE34(void*);
 void* fn_8015AB70(void*);
@@ -25,7 +25,7 @@ void* fn_8015A148(void* self) {
     Initialize__8CGameHUD(self);
 
     void* m1 = __nw__FUi(0x8C);
-    *(void**)(p + 0x284) = fn_8015D024(m1);
+    *(void**)(p + 0x284) = __ct__13CHeartCounterFv(m1);
 
     void* m2 = __nw__FUi(0x8C);
     *(void**)(p + 0x288) = fn_8015CF2C(m2);

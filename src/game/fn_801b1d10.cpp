@@ -10,7 +10,7 @@ void* Player__6CLevelCFi(void* level, int index);
 void fn_801CF914(void* self, void* player);
 int x_rand2__Fii(int lo, int hi);
 void* __cl__Ct8safe_ptr1Z6CActor(void* sp);
-float fn_800EB5F4(void* actor, const void* pos);
+float SignedDistanceToBoundary__7CRegionCFRC7vector3(void* actor, const void* pos);
 float fn_801D3288(void* sub);
 int fn_801B18CC(void* self);
 
@@ -26,7 +26,7 @@ void fn_801B1D10(char* self) {
         (*(int*)(self + 0x5C0) > 0 && x_rand2__Fii(0, 99) <= *(int*)(self + 0x5C0))) {
         const float* pLim = &lbl_80281A0C;
         void* actor = __cl__Ct8safe_ptr1Z6CActor(self + 0x580);
-        float dist = fn_800EB5F4(actor, self + 0x48);
+        float dist = SignedDistanceToBoundary__7CRegionCFRC7vector3(actor, self + 0x48);
         if (dist > *pLim) {
             char* sub = self + 0x5E4;
             float val = *(float*)(sub + 0xC);

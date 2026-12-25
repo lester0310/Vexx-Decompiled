@@ -13,7 +13,7 @@
 ![Compiler](https://img.shields.io/badge/Compiler-SN%20ProDG%203.9.3-8a2be2?style=flat-square)
 ![Language](https://img.shields.io/badge/Language-C%2B%2B98-00599c?style=flat-square&logo=cplusplus&logoColor=white)
 
-![Names](https://img.shields.io/badge/Functions%20with%20a%20name-3335%20%2F%2010715%20(31.1%25)-d29922?style=flat-square)
+![Names](https://img.shields.io/badge/Functions%20with%20a%20name-3778%20%2F%2010715%20(35.3%25)-d29922?style=flat-square)
 ![Units](https://img.shields.io/badge/Game%20units-2453%20%2F%202461%20(99.7%25)-2ea44f?style=flat-square)
 ![Functions](https://img.shields.io/badge/Game%20functions-10698%20%2F%2010713%20(99.9%25)-3fb950?style=flat-square)
 ![Code](https://img.shields.io/badge/Game%20code-98.6%25-3fb950?style=flat-square)
@@ -185,7 +185,7 @@ Game code (`src/game/`) figures, matching the
 | Code bytes (ObjDiff matched) | 2,406,876 | 2,440,332 | 98.6% |
 | `main.dol` SHA-1 | — | — | OK |
 
-Naming phase: 3,335 of 10,715 functions of the whole DOL have a name instead of an address (31.1%).
+Naming phase: 3,778 of 10,715 functions of the whole DOL have a name instead of an address (35.3%).
 
 These cover the game code only. Counting the whole DOL, including the SDK and runtime
 libraries, the report has 2,912 units, 10,717 functions and 2,440,732 code bytes.

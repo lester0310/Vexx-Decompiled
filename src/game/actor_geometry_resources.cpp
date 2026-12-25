@@ -47,13 +47,13 @@ void EndFollowingParticles__6CActorFv(GeometryActor*);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(void*);
 extern void (*lbl_802A6758)();
 void fn_800D26A0(GeometryActor*);
-void fn_800D2724(GeometryActor*);
+void RemoveComplexCollisionGeometry__6CActorFv(GeometryActor*);
 ActorGeometry* __ct__9CGeometryFP6CActorPCcPC20CStreamFileNamesList(void*, GeometryActor*, const char*, void*);
 void fn_800D18A0(GeometryActor*, ActorGeometry*);
 int ResourcesAreLoaded__6CActorCFv(GeometryActor*);
 const char* GeometryFileName__6CActorCFv(GeometryActor*);
 void RemovePart__18CCollisionGeometryFi(CollisionGeometry*, int);
-void fn_800D11F8(GeometryActor*);
+void RefreshCollisionGeometry__6CActorFv(GeometryActor*);
 void RefreshWorldSphere__6CActorFv(GeometryActor*);
 void* fn_800D2ACC(GeometryActor*);
 void* fn_800D680C(GeometryActor*);
@@ -61,7 +61,7 @@ void fn_800FB380(void*, void*);
 void AddComplexCollisionGeometry__6CActorFv(GeometryActor*);
 int ActorCanSkipTurningCollisions__FRC6CActor(GeometryActor*);
 void fn_800D5340(GeometryActor*);
-void fn_800CF758(GeometryActor*);
+void CreateAnimationTransitions__6CActorFv(GeometryActor*);
 void fn_800CF90C(GeometryActor*);
 void fn_800D6524(GeometryActor*);
 void SetGridPlacements__6CActorFv(GeometryActor*);
@@ -71,7 +71,7 @@ void setDefaultHistory(GeometryActor* self, void* history) {
     SetHistoryItem__12CHistoryItemFUi(self->specialties + 24, history);
 }
 
-void* fn_800D2518(const char* a, const char* b, const char* c) {
+void* Make__6CActorFPCcPCcPCc(const char* a, const char* b, const char* c) {
     return __ct__6CActorFPCcPCcPCc_800BA2D4(__nw__FUi(616), a, b, c);
 }
 
@@ -81,11 +81,11 @@ void HandlePortalCrossed__6CActorFP7CPortalP6CActor(GeometryActor* self, void*, 
         clear__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(self->associates + 60);
 }
 
-void fn_800D25A0(GeometryActor* self) {
+void HandleImpendingPortalCrossing__6CActorFP7CPortal(GeometryActor* self) {
     EndFollowingParticles__6CActorFv(self);
 }
 
-void* fn_800D25C0(GeometryActor* self) {
+void* DrivingMachinePart__6CActorCFv(GeometryActor* self) {
     if (self->following) return __opP6CActor__Ct8safe_ptr1Z6CActor(self->following + 4);
     return 0;
 }
@@ -101,7 +101,7 @@ void fn_800D25F8(GeometryActor* self, const char* name, int wait) {
 
 void fn_800D26A0(GeometryActor* self) {
     if (self->geometry) {
-        fn_800D2724(self);
+        RemoveComplexCollisionGeometry__6CActorFv(self);
         fn_800D18A0(self, 0);
     }
 }
@@ -111,17 +111,17 @@ int ResourcesAreLoaded__6CActorCFv(GeometryActor* self) {
     return !*GeometryFileName__6CActorCFv(self);
 }
 
-void fn_800D2724(GeometryActor* self) {
+void RemoveComplexCollisionGeometry__6CActorFv(GeometryActor* self) {
     int hasCollision = self->collision ? 1 : 0;
     if (hasCollision) {
         for (int i = self->collision->parts.size() - 1; i >= 0; --i)
             if (self->collision->parts.at(i)->type == 4) RemovePart__18CCollisionGeometryFi(self->collision, i);
-        fn_800D11F8(self);
+        RefreshCollisionGeometry__6CActorFv(self);
         RefreshWorldSphere__6CActorFv(self);
     }
 }
 
-void fn_800D27C4(GeometryActor* self, ActorGeometry* geometry) {
+void HandleMeshLoaded__6CActorFP9CGeometry(GeometryActor* self, ActorGeometry* geometry) {
     fn_800D18A0(self, geometry);
     if (fn_800D2ACC(self)) {
         void* resource = fn_800D680C(self);
@@ -132,16 +132,16 @@ void fn_800D27C4(GeometryActor* self, ActorGeometry* geometry) {
     fn_800D5340(self);
 }
 
-void fn_800D284C(GeometryActor* self, ActorGeometry* geometry) {
+void HandleAnimationsLoaded__6CActorFP9CGeometry(GeometryActor* self, ActorGeometry* geometry) {
     fn_800D18A0(self, geometry);
-    fn_800CF758(self);
+    CreateAnimationTransitions__6CActorFv(self);
     fn_800CF90C(self);
 }
 
-void fn_800D2888(GeometryActor* self, ActorGeometry* geometry) {
+void HandleAllResourcesLoaded__6CActorFP9CGeometry(GeometryActor* self, ActorGeometry* geometry) {
     fn_800D18A0(self, geometry);
     fn_800D6524(self);
-    fn_800D11F8(self);
+    RefreshCollisionGeometry__6CActorFv(self);
     RefreshWorldSphere__6CActorFv(self);
     SetGridPlacements__6CActorFv(self);
 }

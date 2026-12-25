@@ -46,28 +46,28 @@ DirectionVector LocalPosition__6CActorCFRC7vector3(const DirectionActor*, const 
 DirectionVector UnscaledWorldDirection__6CActorCFRC7vector3(const DirectionActor*, const DirectionVector&);
 float fn_800D55C8(const DirectionActor*, float, float);
 float fn_800D56A0(const DirectionActor*, float, float);
-float fn_800D57CC(const DirectionActor*, const DirectionVector&);
+float WorldPitchTo__6CActorCFRC7vector3(const DirectionActor*, const DirectionVector&);
 float x_MinAngleDiff__Fff(float, float);
 float x_atan2__Fff(float, float);
 float x_sqrt__Ff(float);
 
-void fn_800D53E4(DirectionActor* a) {
+void HandleEndOfAnimation__6CActorFv(DirectionActor* a) {
     a->methods->event(reinterpret_cast<char*>(a) + a->methods->eventOffset, 16, 0, 0);
 }
-void fn_800D5424() {}
-void fn_800D5428(DirectionActor* a) { fn_800D6524(a); }
+void HandleBeingAddedToLevel__6CActorFv() {}
+void HandleBeingRemovedFromLevel__6CActorFv(DirectionActor* a) { fn_800D6524(a); }
 
-int fn_800D5448(void*, DirectionActor* a, int first, int second) {
+int CanFacilitateNavigationLink__6CActorCFRC6CActorRC8CNavLinki(void*, DirectionActor* a, int first, int second) {
     return a->methods->apply(reinterpret_cast<char*>(a) + a->methods->offset, first, second);
 }
-int fn_800D5488() { return 0; }
+int CanCrossNavigationLink__6CActorCFRC8CNavLinki() { return 0; }
 int fn_800D5490(void*, void* other) { return Update__18CMachineConnectionFv(other); }
 
-int fn_800D54B4(const DirectionActor* a, const DirectionVector& point) {
+int IsFacing__6CActorCFRC7vector3(const DirectionActor* a, const DirectionVector& point) {
     return LocalPosition__6CActorCFRC7vector3(a, point).z < lbl_80267CA0;
 }
 
-int fn_800D54F8(const DirectionActor* a, const DirectionVector& point) {
+int ApplyPosition__22CLinkEventToSpawnActorCFR7vector3PC6CActor(const DirectionActor* a, const DirectionVector& point) {
     DirectionVector forward = UnscaledWorldDirection__6CActorCFRC7vector3(a, lbl_80309FAC);
     forward.y = lbl_80267CA4;
     return forward.dot(point - a->getPosition()) > lbl_80267CA4;
@@ -90,12 +90,12 @@ float fn_800D56A0(const DirectionActor* a, float x, float z) {
     return x_atan2__Fff(a->getPosition().x - x, a->getPosition().z - z);
 }
 float fn_800D56D0(const DirectionActor* a, const DirectionVector& point) {
-    return x_MinAngleDiff__Fff(fn_800D57CC(a, point), a->getAngles().x);
+    return x_MinAngleDiff__Fff(WorldPitchTo__6CActorCFRC7vector3(a, point), a->getAngles().x);
 }
 float fn_800D574C(const DirectionActor* a, const DirectionActor* target) {
-    return x_MinAngleDiff__Fff(fn_800D57CC(a, target->position), a->getAngles().x);
+    return x_MinAngleDiff__Fff(WorldPitchTo__6CActorCFRC7vector3(a, target->position), a->getAngles().x);
 }
-float fn_800D57CC(const DirectionActor* a, const DirectionVector& point) {
+float WorldPitchTo__6CActorCFRC7vector3(const DirectionActor* a, const DirectionVector& point) {
     float dx = point.x - a->getPosition().x;
     float dy = point.y - a->getPosition().y;
     float dz = point.z - a->getPosition().z;

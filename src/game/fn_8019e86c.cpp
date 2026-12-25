@@ -2,7 +2,7 @@
 extern "C" {
 void* Player__6CLevelCFi(void* level, int index);
 void* fn_80198314(void* player);
-void fn_800D5428(void* self);
+void HandleBeingRemovedFromLevel__6CActorFv(void* self);
 
 void fn_8019E86C(char* self) {
     for (int i = 0; i < *(int*)(self + 0x2ac) + 1; i++) {
@@ -26,6 +26,6 @@ void fn_8019E86C(char* self) {
         Method m = *(Method*)(vtable + 0x35c);
         m(self + offset);
     }
-    fn_800D5428(self);
+    HandleBeingRemovedFromLevel__6CActorFv(self);
 }
 }

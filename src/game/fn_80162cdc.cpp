@@ -76,7 +76,7 @@ static inline bool IsKindOf(const CActor* actor) {
 template <class T, const TypeInfo* Type>
 static inline T* ActorCast(CActor* actor) { return actor && IsKindOf<Type>(actor) ? (T*)actor : 0; }
 
-extern "C" void fn_80162CDC(const CCommandLinkEvent* self, CActor*, CActor* source, CActor* target) {
+extern "C" void Apply__17CCommandLinkEventCFP6CActorP6CActorP6CActor(const CCommandLinkEvent* self, CActor*, CActor* source, CActor* target) {
     CPlayerObject* player; // shared by both cases
 
     switch (self->m_target) {

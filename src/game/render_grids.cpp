@@ -37,8 +37,8 @@ const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 const int& fn_80225DFC(const int&, const int&);  // x_max
 float x_sqrt__Ff(float);
 void x_printf__FPCce(const char*, ...);
-void fn_80244F2C(Prop**, Prop*);  // erase
-void fn_80244F5C(Prop**, Prop*);  // push_front
+void erase__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp(Prop**, Prop*);  // erase
+void push_front__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp(Prop**, Prop*);  // push_front
 extern int lbl_802A6320;          // INFERRED: bytes used by the prop grids
 extern Game* _g_Game;
 }
@@ -230,8 +230,8 @@ void AddProp__16CRenderOptimizerFR5CPropRPCv(RenderOptimizer* self, Prop* prop, 
         unsigned number = grid->id << 24;
         int key = number | fn_80244E74(grid, column, row);
         if (key != old) {
-            if (old) fn_80244F2C(&self->grids->cell(old)->first, prop);
-            fn_80244F5C(&grid->cells[key & 0xffffff].first, prop);
+            if (old) erase__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp(&self->grids->cell(old)->first, prop);
+            push_front__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp(&grid->cells[key & 0xffffff].first, prop);
             entry = key;
         }
     }

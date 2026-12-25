@@ -62,7 +62,7 @@ struct MorphSystem {
 extern "C" {
 void fn_800FC658(MorphStream*, int, float*);
 float* fn_800FCC7C(MorphStream*, int);
-void fn_800FBF80(MorphTable*, MorphSubstream*, MorphTargets*, float, int);
+void Add__Q25Morph11CMorphTableFRCQ25Morph15CMorphSubstreamRCQ25Morph17CMorphTargetsBasefi(MorphTable*, MorphSubstream*, MorphTargets*, float, int);
 }
 
 #endif

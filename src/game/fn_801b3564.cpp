@@ -6,7 +6,7 @@ extern "C" {
 extern const float lbl_80281E90;
 
 void fn_801C3A0C(void*);
-void fn_800C2D8C(void*, int);
+void UseStep__6CActorFi(void*, int);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
 
 void fn_801B3564(void* self) {
@@ -20,7 +20,7 @@ void fn_801B3564(void* self) {
     fn_801C3A0C(p);
     *(char*)(p + 943) = 0;
     *(float*)(p + 900) = lbl_80281E90;
-    fn_800C2D8C(p, 0);
+    UseStep__6CActorFi(p, 0);
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(p, 32);
 }
 }

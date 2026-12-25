@@ -32,7 +32,7 @@ int fn_801D4824(Creature* self, TextFileParser* parser) {
 void fn_801D488C(Creature* self) {
     if (self->ModeTime() > 0.1f) {
         self->dying = 1;
-        fn_800CB864(self, 1, 1, 0.0f);
+        SetHealth__6CActorFfii(self, 1, 1, 0.0f);
         self->V141();
     }
 }

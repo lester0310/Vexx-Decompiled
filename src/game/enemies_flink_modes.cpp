@@ -125,7 +125,7 @@ void fn_801E3B30(Creature* self, Attacker* player) {
         fn_801C84A0(self, player);
     } else if (player->bounceKind == 2) {
         self->dying = 1;
-        fn_800CB864(self, 1, 1, 0.0f);
+        SetHealth__6CActorFfii(self, 1, 1, 0.0f);
     }
 }
 

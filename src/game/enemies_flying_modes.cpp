@@ -14,7 +14,7 @@ void fn_801D05E8(Creature* self) {
 void fn_801D0618(Creature* self, Attacker* player) {
     if (player->bounceKind == 2) {
         self->dying = 1;
-        fn_800CB864(self, 1, 1, 0.0f);
+        SetHealth__6CActorFfii(self, 1, 1, 0.0f);
     } else {
         const float shortest = 0.15f;
         if (ModeNumber(self) == 19) {

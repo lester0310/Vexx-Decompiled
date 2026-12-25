@@ -5,9 +5,9 @@
 
 
 extern "C" {
-void fn_800CBFD4(void *self);
+void TurnOn__6CActorFv(void *self);
 
 void fn_801AC348(void *self) {
-    fn_800CBFD4(self);
+    TurnOn__6CActorFv(self);
 }
 }

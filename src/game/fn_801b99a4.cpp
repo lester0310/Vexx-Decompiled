@@ -32,7 +32,7 @@ struct ActorObj {
 
 extern "C" {
 int x_strcmp__FPCcT0(const char*, const char*);
-void fn_800CB864(void*, int, int, float);
+void SetHealth__6CActorFfii(void*, int, int, float);
 void GetHotPoint__6CActorCFiR7matrix4(void*, int, matrix4*);
 void* SpawnActor__6CActorFPCcPCcPC7vector3PC7vector3(void*, const char*, const char*, const vector3*, const vector3*);
 void SetPosition__6CActorFRC7vector3(void*, const vector3*);
@@ -76,7 +76,7 @@ void fn_801B99A4(void* self, void* r4, void* r5, const char* name, float f1) {
                         char* vtbl = *(char**)((char*)self + 608);
                         char* adj = (char*)self + *(short*)(vtbl + 608);
                         (*(void (**)(void*, int))(vtbl + 612))(adj, 33);
-                        fn_800CB864(self, 1, 1, newH);
+                        SetHealth__6CActorFfii(self, 1, 1, newH);
                         *(char*)((char*)self + 940) = 1;
                         *(float*)((char*)self + 936) = lbl_802829A4;
             }

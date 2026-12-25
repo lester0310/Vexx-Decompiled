@@ -752,7 +752,7 @@ float fn_801D3288(EnemyIn1664*);
 void fn_801D3518(void*, Result_Player__6CLevelCFi*);
 void fn_801D3550(void*, int);
 int fn_801DA548(Enemy*, int);
-void fn_8020D00C(int, int);
+void __dt__16CSimpleAnimationFv(int, int);
 int fn_80254E8C(void*);
 void link__t8safe_ptr1Z6CActorP6CActor(Data_lbl_8031EB58*, int);
 }
@@ -1543,7 +1543,7 @@ void fn_801BF6A8(Enemy* self) {
     if (self->Get324_0Of() == 7) {
         if (self->field1688 > 2.5f) {
             if (self->field1216 != 0) {
-                fn_8020D00C(self->field1216, 3);
+                __dt__16CSimpleAnimationFv(self->field1216, 3);
             }
             self->field1216 = 0;
         } else {

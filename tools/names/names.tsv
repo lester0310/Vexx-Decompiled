@@ -24,7 +24,6 @@ address	name	evidence	confidence	date	note
 0x80015058	substr__Q25x_std6stringCFUiUi	PS2	high	2026-12-25	source name; code agrees: other callees, 4 of 4 callers, 66% of 3 constants, size 3.0
 0x80015294	compare__Q25x_std6stringCFUiUiPCc	PS2	high	2026-12-25	source and matcher agree; code unclear: 75% of 4 constants
 0x800219BC	DVDClose	INFERRED	high	2026-12-25	library function; calls to it use this name
-0x8003A850	ENG_SetActiveView__FRC4view	PS2	high	2026-12-25	matcher (global), strong; code: 28% of 14 constants
 0x8003E360	__main	INFERRED	high	2026-12-25	library function; calls to it use this name
 0x8003EF84	__udivdi3	INFERRED	high	2026-12-25	library function; calls to it use this name
 0x8003F49C	__umoddi3	INFERRED	high	2026-12-25	library function; calls to it use this name
@@ -200,7 +199,209 @@ address	name	evidence	confidence	date	note
 0x8005A154	MakeEventToHold__Fv	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
 0x8005A198	MakeEventToRelease__Fv	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
 0x8005A368	MakeEventToChangeHistory__Fv	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees
+0x8005A6B4	Start__28CSuckHolePostEffectLinkEventCFR6CLevel	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 7 of 7 callees, 23% of 13 constants
+0x8005A90C	Apply__30CFullScreenPostEffectLinkEventCFP6CActorP6CActorP6CActor	PS2	medium	2026-12-25	matcher (table), fair; code: 0% of 3 constants, size 2.8
+0x8005A944	Apply__30CFullScreenPostEffectLinkEventCFP9CParticle	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
+0x8005AD04	ParseProperty__30CRadialBlurPostEffectLinkEventFR15CTextFileParser	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees, 16% of 6 constants
+0x8005AEE4	ParseProperty__34CPrismEdgedBlurPostEffectLinkEventFR15CTextFileParser	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees, 16% of 6 constants
+0x8005B020	Start__30CMotionBlurPostEffectLinkEventCFR6CLevel	PS2	medium	2026-12-25	matcher (string), fair; code: 1 texts, 3 of 4 callees, 0% of 6 constants
+0x8005B178	ParseProperty__30CMotionBlurPostEffectLinkEventFR15CTextFileParser	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees
+0x8005B1F0	EffectClassName__34CGaussianFilterPostEffectLinkEventCFv	PS2	medium	2026-12-25	matcher (string), fair; code: 1 texts
+0x8005B260	Start__34CGaussianFilterPostEffectLinkEventCFR6CLevel	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x8005B2FC	ParseProperty__34CGaussianFilterPostEffectLinkEventFR15CTextFileParser	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees
+0x8005B48C	ParseProperty__29CWaterWarpPostEffectLinkEventFR15CTextFileParser	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees, 16% of 6 constants
+0x8005B678	ParseProperty__28CSuckHolePostEffectLinkEventFR15CTextFileParser	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees
+0x8005BB60	ConditionIsTrue__26CHistoryItemValueLinkCauseCFPC6CActorPC6CActorPCv	PS2	high	2026-12-25	matcher (table), strong; code: 50% of 18 constants
+0x8005BD80	ParseProperty__26CControllerButtonLinkCauseFR15CTextFileParser	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 2 of 2 callees, 50% of 18 constants
+0x8005C248	ConditionIsTrue__26CControllerButtonLinkCauseCFPC6CActorPC6CActorPCv	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 6 of 6 callees, 50% of 10 constants
+0x8005CFA0	ConditionIsTrue__27CRegionEntryOrExitLinkCauseCFPC6CActorPC6CActorPCv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 66% of 9 constants
+0x8005D160	ConditionIsTrue__21CEmbarkationLinkCauseCFPC6CActorPC6CActorPCv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 66% of 9 constants
+0x8005D320	ConditionIsTrue__22CActorSpawnedLinkCauseCFPC6CActorPC6CActorPCv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 70% of 10 constants
+0x8005D4F4	ConditionIsTrue__14CDropLinkCauseCFPC6CActorPC6CActorPCv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 55% of 9 constants
+0x8005DC08	ParseProperty__14CTimeLinkCauseFR15CTextFileParser	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x8005DC70	ConditionIsTrue__14CTimeLinkCauseCFPC6CActorPC6CActorPCv	PS2	medium	2026-12-25	matcher (caller), fair; code: 5 of 5 callees
+0x8005DE44	__ct__24CTimeOfDayRangeLinkCauseFv	PS2	medium	2026-12-25	matcher (order-aligned), fair; code: 1 of 1 callees, 88% of 9 constants
+0x8005DF28	__ct__26CHistoryItemValueLinkCauseFv	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 2 of 2 callees, 50% of 4 constants
+0x8005DF80	ParseProperty__26CHistoryItemValueLinkCauseFR15CTextFileParser	PS2	high	2026-12-25	matcher (caller-order), strong; code: 1 texts, 3 of 3 callees
+0x8005E114	ParseProperty__26CPerformanceEndedLinkCauseFR15CTextFileParser	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 5 of 5 callees, 33% of 3 constants
+0x8005E1E0	ConditionIsTrue__26CPerformanceEndedLinkCauseCFPC6CActorPC6CActorPCv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
+0x8005E2B0	__ct__26CControllerButtonLinkCauseFv	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 83% of 6 constants
+0x8005E34C	ParseProperty__20CControllerLinkCauseFR15CTextFileParser	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x8005E59C	ParseProperty__20CModeChangeLinkCauseFR15CTextFileParser	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x8005E604	ConditionIsTrue__20CModeChangeLinkCauseCFPC6CActorPC6CActorPCv	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 2 of 2 callees, 75% of 4 constants
+0x8005E6E0	ConditionIsTrue__26CParentModeChangeLinkCauseCFPC6CActorPC6CActorPCv	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 2 of 2 callees, 75% of 4 constants
+0x8005EE90	ParseProperty__21CVideoStreamLinkCauseFR15CTextFileParser	PS2	medium	2026-12-25	matcher (global), fair; code: 5 of 5 callees, 33% of 3 constants
+0x8005EF5C	ConditionIsTrue__21CVideoStreamLinkCauseCFPC6CActorPC6CActorPCv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
+0x8005F1DC	ParseProperty__18CTestPathLinkCauseFR15CTextFileParser	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x8005FF24	MinutesInHHMM__FPCc	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 77% of 9 constants
+0x80060020	ParseProperty__25CTimeOfDayLinkConditionalFR15CTextFileParser	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 4 of 4 callees, 52% of 21 constants
+0x80060A64	IsTrue__25CActorModeLinkConditionalCFR6CActorP6CActorP6CActor	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 3 of 3 callees, 50% of 4 constants
+0x80060E14	__ct__23CHistoryLinkConditionalFv	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 2 of 2 callees, 60% of 5 constants
+0x800614B8	Apply__15CTimerLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 6 texts, 2 of 3 callees, 57% of 14 constants
+0x80062E80	Apply__22CLinkEventToChangeModeCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 4 texts, 7 of 7 callees, 40% of 25 constants
+0x800630B8	Apply__25CLinkEventToChangeCounterCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 7 texts, 6 of 6 callees, 40% of 32 constants
+0x80063C30	DoAdditionalSpawnedActorSetup__22CLinkEventToSpawnActorCFP6CActorPC6CActorPC6CActor	PS2	medium	2026-12-25	matcher (callee), fair; code: 4 of 4 callees, 2 of 2 callers, 0% of 23 constants
+0x80063D60	ApplyVelocity__22CLinkEventToSpawnActorCFR7vector3PC6CActorPC6CActorPC6CActor	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers, 73% of 49 constants
+0x80063FB8	ApplyRotation__22CLinkEventToSpawnActorCFR7radian3PC6CActorPC6CActor	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 1 of 1 callers, 61% of 47 constants
+0x80064184	Apply__22CLinkEventToSpawnActorCFP6CActorP6CActorP6CActor	PS2	medium	2026-12-25	matcher (string), fair; code: 3 texts, 7 of 9 callees, 36% of 44 constants
+0x800644D0	Apply__22CLinkEventToSpawnActorCFP9CParticle	PS2	medium	2026-12-25	matcher (string), fair; code: 3 texts, 10 of 10 callees, 23% of 26 constants
+0x80064820	Apply__25CLinkEventToSpawnParticleCFP6CActorP6CActorP6CActor	PS2	medium	2026-12-25	matcher (caller), fair; code: 8 of 8 callees, 40% of 49 constants
+0x80064AF4	Apply__25CLinkEventToSpawnParticleCFP9CParticle	PS2	high	2026-12-25	matcher (caller), strong; code: 17 of 17 callees, 51% of 72 constants
+0x80065668	Apply__18CLinkEventToRumbleCFP9CParticle	PS2	high	2026-12-25	matcher (order-aligned), strong; code: 1 texts, 4 of 4 callees, 46% of 13 constants
+0x8006588C	Apply__18CLinkEventToDamageCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 7 of 7 callees, 52% of 38 constants
+0x80065C4C	Apply__18CLinkEventToDamageCFP9CParticle	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 5 of 5 callees, 38% of 34 constants
+0x80065FE8	Apply__24CLinkEventToForceImpulseCFP6CActorP6CLevelRC7vector3	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 2 of 2 callers, 29% of 68 constants
+0x80066590	Apply__29CLinkEventToChangeHistoryItemCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 11 texts, 8 of 8 callees, 25% of 28 constants
+0x80066B00	Apply__21CCopyHistoryLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 3 of 3 callees, 50% of 6 constants
+0x80066BF4	Apply__18CLinkEventToFingerCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 5 texts, 5 of 5 callees, 50% of 18 constants
+0x80066DE4	Apply__22CLinkEventToChangePathCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 3 of 3 callees, 22% of 31 constants
+0x800674D4	Apply__16CPortalLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (caller), strong; code: 1 texts, 3 of 3 callees, 33% of 9 constants
+0x80067660	Apply__23CLinkEventToChangeLevelCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 26 texts, 24 of 26 callees, 57% of 64 constants
+0x8006827C	Apply__20CActorGroupLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 5 of 5 callees, 22% of 9 constants
+0x800683A0	Apply__28CLinkEventToChangeControllerCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 12 texts, 14 of 14 callees, 31% of 22 constants
+0x80068790	Apply__15CFocusLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 3 texts, 15 of 15 callees, 45% of 42 constants
+0x80068CE0	Apply__16CLinkEventToMoveCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 9 of 9 callees, 62% of 8 constants
+0x80068E1C	Apply__18CVelocityLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 3 texts, 10 of 10 callees, 33% of 90 constants
+0x80069708	Apply__29CLinkEventToChangeKeySequenceCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 6 of 6 callees, 56% of 16 constants
+0x80069864	Apply__21CVideoStreamLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 5 of 5 callees, 25% of 12 constants
+0x800699CC	Apply__20CCalculatorLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 4 of 4 callees, 52% of 17 constants
+0x80069B3C	ParseProperty__20CCalculatorLinkEventFR15CTextFileParser	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 4 of 4 callees, 50% of 6 constants
+0x8006A300	Apply__20CMemoryUnitLinkEventCFP6CActorP6CActorP6CActor	PS2	medium	2026-12-25	matcher (caller), fair; code: 10 of 11 callees, 68% of 44 constants
+0x8006A884	Apply__25CLinkEventLightningStrikeCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 13 of 13 callees, 62% of 27 constants
+0x8006ABC8	ParseProperty__25CLinkEventMorphExpressionFR15CTextFileParser	PS2	medium	2026-12-25	matcher (global), fair; code: 2 of 2 callees, 45% of 20 constants
+0x8006ADC4	Apply__25CLinkEventMorphExpressionCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 6 texts, 4 of 4 callees, 40% of 27 constants
+0x8006BC8C	Apply__19CLinkEventToDestroyCFP9CParticle	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x8006BCC8	Apply__21CLinkEventToIntroduceCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 1 of 1 callees
+0x8006BD2C	__ct__28CLinkEventToStartOrStopTimerFi	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 2 of 2 callers, 66% of 3 constants
+0x8006BD7C	Apply__28CLinkEventToStartOrStopTimerCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 2 of 2 callees, 40% of 5 constants
+0x8006BE34	ParseProperty__28CLinkEventToStartOrStopTimerFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 75% of 4 constants
+0x8006BE90	__ct__15CTimerLinkEventFv	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees, 66% of 3 constants
+0x8006BEE0	ParseProperty__15CTimerLinkEventFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
+0x8006BF3C	__ct__20CLinkEventToActivateFi	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 2 of 2 callers, 50% of 4 constants
+0x8006BF94	ParseProperty__20CLinkEventToActivateFR15CTextFileParser	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 3 of 3 callees, 33% of 3 constants
+0x8006C044	Apply__20CLinkEventToActivateCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 2 of 2 callees, 50% of 4 constants
+0x8006C0F4	__ct__28CLinkEventToChangeVisibilityFi	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees, 2 of 2 callers
+0x8006C254	__ct__23CLinkEventToTurnOnOrOffFi	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 2 of 2 callers
+0x8006C298	Apply__23CLinkEventToTurnOnOrOffCFP6CActorP6CActorP6CActor	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees, 0% of 3 constants
+0x8006C374	Apply__17CLinkEventToResetCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 1 of 1 callees
+0x8006C3D0	__ct__25CLinkEventToPlayAnimationFi	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees
+0x8006C414	Apply__25CLinkEventToPlayAnimationCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 2 of 2 callees, 50% of 4 constants
+0x8006C48C	ParseProperty__25CLinkEventToPlayAnimationFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 1 texts, 1 of 1 callees
+0x8006C578	__ct__22CLinkEventToChangeModeFv	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees, 83% of 6 constants
+0x8006C5E4	ParseProperty__22CLinkEventToChangeModeFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees
+0x8006C640	__ct__23CLinkEventToTriggerNameFv	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees
+0x8006C688	Apply__23CLinkEventToTriggerNameCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 1 of 1 callees, 33% of 3 constants
+0x8006C6FC	ParseProperty__23CLinkEventToTriggerNameFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees
+0x8006C758	__ct__31CLinkEventToSetShadowParametersFv	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 50% of 4 constants
+0x8006C7AC	Apply__31CLinkEventToSetShadowParametersCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 4 texts, 1 of 1 callees, 30% of 10 constants
+0x8006C8BC	ParseProperty__31CLinkEventToSetShadowParametersFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees
+0x8006C918	__ct__26CLinkEventToDisplayMessageFv	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees, 37% of 8 constants
+0x8006C994	Apply__26CLinkEventToDisplayMessageCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 4 of 4 callees, 25% of 12 constants
+0x8006CABC	ParseProperty__26CLinkEventToDisplayMessageFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 1 texts, 3 of 3 callees, 33% of 6 constants
+0x8006CB84	__ct__22CLinkEventToChangeMeshFPCc	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees
+0x8006CCA4	ParseProperty__22CLinkEventToChangeMeshFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees
+0x8006CD10	__ct__25CLinkEventToChangeCounterFv	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 75% of 4 constants
+0x8006CD5C	ParseProperty__25CLinkEventToChangeCounterFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees, 25% of 4 constants
+0x8006CDF4	__ct__27CLinkEventToChangeTimeOfDayFv	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 83% of 6 constants
+0x8006CE50	ParseProperty__27CLinkEventToChangeTimeOfDayFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees
+0x8006CEAC	__ct__17CLinkEventToMergeFv	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees
+0x8006CEF0	Apply__17CLinkEventToMergeCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 1 of 1 callees, 0% of 4 constants
+0x8006CF90	ParseProperty__17CLinkEventToMergeFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 1 texts, 1 of 1 callees, 33% of 3 constants
+0x8006D1F8	__ct__18CLinkEventToAttachFv	PS2	high	2026-12-25	matcher (fingerprint), strong; code: 1 of 1 callees, 83% of 6 constants
+0x8006D458	ParseProperty__22CLinkEventToSpawnActorFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order-aligned), fair; code: 2 of 2 callees
+0x8006D4B4	ParseProperty__25CLinkEventToSpawnParticleFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order-aligned), fair; code: 2 of 2 callees
+0x8006D55C	Apply__26CLinkEventToBounceParticleCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x8006D560	Apply__26CLinkEventToBounceParticleCFP9CParticle	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 33% of 3 constants
+0x8006D5B4	ParseProperty__26CLinkEventToBounceParticleFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees
+0x8006D680	Apply__23CLinkEventToShakeScreenCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 2 of 2 callees, 50% of 10 constants
+0x8006D700	Apply__23CLinkEventToShakeScreenCFP9CParticle	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 3 of 3 callees, 50% of 10 constants
+0x8006D7A0	ParseProperty__23CLinkEventToShakeScreenFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order-aligned), fair; code: 2 of 2 callees
+0x8006D84C	Apply__18CLinkEventToRumbleCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (order-aligned), strong; code: 1 texts, 2 of 2 callees, 50% of 12 constants
+0x8006D91C	ParseProperty__18CLinkEventToRumbleFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order-aligned), fair; code: 2 of 2 callees
+0x8006D9BC	ParseProperty__27CLinkEventToActivateRumblesFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order-aligned), fair; code: 2 of 2 callees
+0x8006DA18	__ct__18CLinkEventToDamageFv	PS2	medium	2026-12-25	matcher (order-aligned), fair; code: 1 of 1 callees, 60% of 5 constants
+0x8006DA78	ParseProperty__18CLinkEventToDamageFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order-aligned), fair; code: 2 of 2 callees
+0x8006DAD4	__ct__23CLinkEventToFlashScreenFv	PS2	medium	2026-12-25	matcher (order-aligned), fair; code: 1 of 1 callees, 57% of 7 constants
+0x8006DB38	Apply__23CLinkEventToFlashScreenCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 2 of 2 callees, 77% of 9 constants
+0x8006DBB8	Apply__23CLinkEventToFlashScreenCFP9CParticle	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 3 of 3 callees, 77% of 9 constants
+0x8006DC58	ParseProperty__23CLinkEventToFlashScreenFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees
+0x8006DCB4	__ct__24CLinkEventToForceImpulseFv	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees, 36% of 11 constants
+0x8006DD98	Apply__24CLinkEventToForceImpulseCFP9CParticle	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 3 of 3 callees
+0x8006DE20	ParseProperty__24CLinkEventToForceImpulseFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees
+0x8006DE7C	__ct__23CLinkEventToSetHotPointFv	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees
+0x8006DEC4	Apply__23CLinkEventToSetHotPointCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 6 of 6 callees, 42% of 7 constants
+0x8006DFC0	ParseProperty__23CLinkEventToSetHotPointFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees
+0x8006E01C	__ct__25CLinkEventToChangeTextureFv	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees
+0x8006E058	Apply__25CLinkEventToChangeTextureCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 2 of 2 callees
+0x8006E0AC	ParseProperty__25CLinkEventToChangeTextureFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees
+0x8006E108	__ct__29CLinkEventToChangeHistoryItemFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 1 of 1 callers, 25% of 4 constants
+0x8006E15C	ParseProperty__29CLinkEventToChangeHistoryItemFR15CTextFileParser	PS2	high	2026-12-25	matcher (caller-order), strong; code: 1 texts, 3 of 3 callees
+0x8006E1DC	__ct__21CCopyHistoryLinkEventFv	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 2 of 2 callees
+0x8006E230	ParseProperty__21CCopyHistoryLinkEventFR15CTextFileParser	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 3 of 3 callees
+0x8006E400	__dt__26CPerformanceGroupLinkEventFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees
+0x8006E470	Apply__26CPerformanceGroupLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 3 of 3 callees, 16% of 6 constants
+0x8006E504	ParseProperty__26CPerformanceGroupLinkEventFR15CTextFileParser	PS2	high	2026-12-25	matcher (vtable), strong; code: 2 of 2 callees
+0x8006E560	__ct__18CLinkEventToFingerFv	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 80% of 5 constants
+0x8006E5B8	__dt__18CLinkEventToFingerFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 33% of 3 constants
+0x8006E640	ParseProperty__18CLinkEventToFingerFR15CTextFileParser	PS2	high	2026-12-25	matcher (vtable), strong; code: 3 of 3 callees
+0x8006E6DC	__ct__18CLinkEventToNotifyFv	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 50% of 4 constants
+0x8006E738	__dt__18CLinkEventToNotifyFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees
+0x8006E7A8	Apply__18CLinkEventToNotifyCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 2 of 2 callees, 33% of 6 constants
+0x8006E86C	ParseProperty__18CLinkEventToNotifyFR15CTextFileParser	PS2	high	2026-12-25	matcher (vtable), strong; code: 2 of 2 callees
+0x8006E8C8	__ct__22CLinkEventToChangePathFv	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 75% of 4 constants
+0x8006E91C	__dt__22CLinkEventToChangePathFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees
+0x8006E98C	ParseProperty__22CLinkEventToChangePathFR15CTextFileParser	PS2	high	2026-12-25	matcher (vtable), strong; code: 2 of 2 callees
+0x8006EA94	__ct__16CPortalLinkEventFv	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees
+0x8006EAD8	__dt__16CPortalLinkEventFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x8006EB28	ParseProperty__16CPortalLinkEventFR15CTextFileParser	PS2	high	2026-12-25	matcher (vtable), strong; code: 2 of 2 callees
+0x8006EB84	__ct__23CLinkEventToChangeLevelFv	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 80% of 5 constants
+0x8006EBDC	__dt__23CLinkEventToChangeLevelFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 33% of 3 constants
+0x8006EC64	ParseProperty__23CLinkEventToChangeLevelFR15CTextFileParser	PS2	high	2026-12-25	matcher (vtable), strong; code: 3 of 3 callees
+0x8006ED00	__ct__20CActorGroupLinkEventFv	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees, 66% of 3 constants
+0x8006ED50	__dt__20CActorGroupLinkEventFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees
+0x8006EDC0	ParseProperty__20CActorGroupLinkEventFR15CTextFileParser	PS2	high	2026-12-25	matcher (vtable), strong; code: 2 of 2 callees
+0x8006EE1C	__ct__18CTimeWarpLinkEventFv	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees, 25% of 4 constants
+0x8006EE6C	__dt__18CTimeWarpLinkEventFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x8006EEBC	Apply__18CTimeWarpLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 2 of 2 callees, 50% of 4 constants
+0x8006EF18	ParseProperty__18CTimeWarpLinkEventFR15CTextFileParser	PS2	high	2026-12-25	matcher (vtable), strong; code: 2 of 2 callees
+0x8006EF74	__ct__28CLinkEventToChangeControllerFv	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 75% of 4 constants
+0x8006EFC0	ParseProperty__28CLinkEventToChangeControllerFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees, 0% of 3 constants
+0x8006F030	__ct__15CFocusLinkEventFv	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 60% of 5 constants
+0x8006F088	ParseProperty__15CFocusLinkEventFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees
+0x8006F0E4	__ct__16CLinkEventToMoveFv	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees
+0x8006F134	__dt__16CLinkEventToMoveFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees
+0x8006F1A4	ParseProperty__16CLinkEventToMoveFR15CTextFileParser	PS2	high	2026-12-25	matcher (vtable), strong; code: 2 of 2 callees
+0x8006F210	__ct__18CVelocityLinkEventFv	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees, 50% of 10 constants
+0x8006F284	__dt__18CVelocityLinkEventFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x8006F2D4	ParseProperty__18CVelocityLinkEventFR15CTextFileParser	PS2	high	2026-12-25	matcher (vtable), strong; code: 2 of 2 callees, 25% of 4 constants
+0x8006F36C	__ct__16CLinkEventToTurnFv	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees
+0x8006F3B0	__dt__16CLinkEventToTurnFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x8006F400	Apply__16CLinkEventToTurnCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 6 of 6 callees, 66% of 3 constants
+0x8006F4CC	ParseProperty__16CLinkEventToTurnFR15CTextFileParser	PS2	high	2026-12-25	matcher (vtable), strong; code: 2 of 2 callees
+0x8006F538	__ct__24CPublicSettingsLinkEventFv	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees
+0x8006F574	__dt__24CPublicSettingsLinkEventFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x8006F63C	ParseProperty__24CPublicSettingsLinkEventFR15CTextFileParser	PS2	high	2026-12-25	matcher (vtable), strong; code: 2 of 2 callees
+0x8006F698	__ct__18CMaterialLinkEventFv	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 60% of 5 constants
+0x8006F6F8	Apply__18CMaterialLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 5 of 5 callees, 28% of 7 constants
+0x8006F7AC	ParseProperty__18CMaterialLinkEventFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees
+0x8006F808	__ct__21CLinkEventToChangeFogFv	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees
+0x8006F854	ParseProperty__21CLinkEventToChangeFogFR15CTextFileParser	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 3 of 3 callees
+0x8006FA88	__ct__29CLinkEventToChangeKeySequenceFv	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees, 66% of 3 constants
+0x8006FAD8	ParseProperty__29CLinkEventToChangeKeySequenceFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees
+0x8006FB34	__ct__33CLinkEventRegisterToSpringManagerFv	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 80% of 5 constants
+0x8006FB90	Apply__33CLinkEventRegisterToSpringManagerCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 2 of 2 callees, 33% of 3 constants
+0x8006FBF4	ParseProperty__33CLinkEventRegisterToSpringManagerFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees
+0x8006FC50	__ct__21CVideoStreamLinkEventFv	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 60% of 5 constants
+0x8006FCB0	ParseProperty__21CVideoStreamLinkEventFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees
+0x8006FD0C	__ct__20CCalculatorLinkEventFv	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 2 of 2 callees, 40% of 5 constants
+0x8006FD6C	__ct__20CMemoryUnitLinkEventFv	PS2	high	2026-12-25	matcher (caller-order), strong; code: 2 of 2 callees, 60% of 5 constants
+0x8006FE28	ParseProperty__20CMemoryUnitLinkEventFR15CTextFileParser	PS2	high	2026-12-25	matcher (global), strong; code: 3 of 3 callees
+0x80070094	Make__25CLinkEventLightningStrikeFv	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
+0x800700BC	__ct__25CLinkEventLightningStrikeFv	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 1 of 1 callers, 85% of 20 constants
+0x80070190	ParseProperty__25CLinkEventLightningStrikeFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees
+0x80070358	__ct__23CInstanceValueLinkEventFv	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees, 66% of 3 constants
+0x800703A0	ParseProperty__23CInstanceValueLinkEventFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees, 25% of 4 constants
+0x80070604	__ct__25CLinkEventMorphExpressionFv	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 54% of 11 constants
 0x800708D8	__ct__21CAmbientVolumeManagerFv	PS2	medium	2026-12-25	read: the source calls this class CLightManager, but it is the ambient volume; order and size as in the PS2 build
 0x800709E0	DefaultVolume__21CAmbientVolumeManagerFv	PS2	medium	2026-12-25	read: the source calls this class CLightManager, but it is the ambient volume; order and size as in the PS2 build
 0x80070AF8	__dt__21CAmbientVolumeManagerFv	PS2	medium	2026-12-25	read: the source calls this class CLightManager, but it is the ambient volume; order and size as in the PS2 build
@@ -311,6 +512,9 @@ address	name	evidence	confidence	date	note
 0x80076F7C	SetPosition__8CNavNodeFfff	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callers, 66% of 3 constants
 0x80076F94	ClearPathfindData__8CNavNodeFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callers, 44% of 9 constants
 0x8007934C	__ct__9CPathNodeFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x80079484	ParseProperty__5CPathFR15CTextFileParser	PS2	high	2026-12-25	matcher (string), strong; code: 4 texts, 1 of 1 callees, 46% of 13 constants
+0x800799C4	CreateByParsing__9CPathNodeFR15CTextFileParser	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 1 of 1 callers, 42% of 21 constants
+0x80079C30	ParseProperty__9CPathNodeFR15CTextFileParser	PS2	medium	2026-12-25	matcher (string), fair; code: 2 texts, 1 of 1 callees, 50% of 4 constants
 0x80079E48	Update__17CPerformanceGroupFf	PS2	high	2026-12-25	matcher (caller), strong; code: 3 of 3 callees, 1 of 1 callers, 46% of 15 constants
 0x8007A248	PlayGroup__18CPerformanceGroupsFiR6CLevel	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 3 of 3 callees, 1 of 1 callers, 11% of 9 constants
 0x8007A564	FindFileName__18CPerformanceGroupsCFPCc	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 2 of 2 callers, 40% of 5 constants
@@ -551,9 +755,14 @@ address	name	evidence	confidence	date	note
 0x800A9A88	RenderSwooshes__13CSwooshSystemFR7matrix4	PS2	high	2026-12-25	matcher (caller), strong; code: 5 of 5 callees, 1 of 1 callers, 90% of 10 constants
 0x800A9B98	RenderSegment__7CSwooshFiR8CPosTypeR8CPosTypefUi	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 94% of 17 constants
 0x800A9CEC	GetSegUV__7CSwooshFiRfRfffUi	PS2	high	2026-12-25	matcher (caller), strong; code: 1 of 1 callees, 1 of 1 callers, 71% of 28 constants
+0x800A9EDC	AsyncCallback__25CAnimationResourceManagerFPCvUiPv	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 9 of 9 callees, 37% of 8 constants
+0x800AA02C	LoadAndParsePAKFile__25CAnimationResourceManagerFPcUiUi	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 7 of 9 callees, 73% of 15 constants
 0x800AAA24	__dt__24CGeometryResourceManagerFv	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callees
 0x800AAA80	LoadResources__24CGeometryResourceManagerFPCciScb	PS2	high	2026-12-25	matcher (callee), strong; code: 7 of 7 callees, 4 of 4 callers, 57% of 7 constants
 0x800AABA4	_PreserveArgs__24CGeometryResourceManagerFUiiSc	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers
+0x800AAD34	__ct__Q224CGeometryResourceManager9CArgsLinkFUiiSc	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callers, 100% of 3 constants
+0x800AAD48	__ct__Q224CGeometryResourceManager9CArgsLinkFv	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callers
+0x800ABAD4	AsyncCallback__21CMorphResourceManagerFPCvUiPv	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 10 of 10 callees, 60% of 10 constants
 0x800ABF2C	RegisterTextureResource__21CResourceCacheManagerFUi	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees, 33% of 3 constants
 0x800AC014	RegisterGeometryResource__21CResourceCacheManagerFUi	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees, 33% of 3 constants
 0x800AC0FC	RegisterAnimationResource__21CResourceCacheManagerFUi	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees, 33% of 3 constants
@@ -764,14 +973,130 @@ address	name	evidence	confidence	date	note
 0x800BCA4C	MoveAlongPath__6CActorFf	PS2	high	2026-12-25	matcher (table), strong; code: 38% of 36 constants; replaces our own name UpdatePath__6CActorFf
 0x800BCCFC	Begin__6CActorFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 2 of 2 callees, 16% of 12 constants
 0x800BD7D8	ReduceMemory__6CActorFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800C01BC	UpdateMode__6CActorFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callers, 61% of 18 constants
 0x800C0294	ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision	PS2	high	2026-12-25	source and matcher agree; code unclear: 58% of 17 constants
 0x800C0D70	HandleCollisionFromActor__6CActorFR6CActorRC10CCollision	PS2	high	2026-12-25	source and matcher agree; code agrees: 4 of 4 callees, 34% of 35 constants
+0x800C13C0	Nudge__6CActorFR6CActorRC10CCollisioni	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 7 of 7 callees, 1 of 1 callers, 52% of 59 constants
+0x800C2B9C	BounceBack__6CActorFR6CActorRC10CCollision	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 1 of 1 callees, 1 of 1 callers, 50% of 14 constants
+0x800C2C60	HandleEntryByActor__6CActorFR6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 23% of 17 constants
+0x800C2D8C	UseStep__6CActorFi	PS2	high	2026-12-25	matcher (callee), strong; code: 4 of 4 callees, 11 of 12 callers, 40% of 10 constants
+0x800C2F34	HandleFailedStep__6CActorFiRC10CCollisionR7vector3	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 1 of 1 callers, 80% of 31 constants
 0x800C77F8	EstimateDepth__FRC7vector3PCPC6CActorPCPC6CActor	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees, 1 of 1 callers, 44% of 25 constants
+0x800C812C	Render__6CActorFv	PS2	high	2026-12-25	matcher (callee), strong; code: 6 of 6 callees, 9 of 9 callers, 29% of 57 constants
 0x800C898C	DrawShadowAsMesh__FRC6CActorP9CGeometryRC7vector3PC10CCollisionff	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callees, 1 of 1 callers, 66% of 15 constants
+0x800C8D08	RenderShadow__6CActorFf	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 6 of 6 callees, 1 of 1 callers, 40% of 22 constants
+0x800C8F28	RenderMatrix__6CActorCFR7matrix4	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callers, 87% of 24 constants
+0x800C9194	ParseProperty__6CActorFR15CTextFileParser	PS2	high	2026-12-25	matcher (string), strong; code: 21 texts, 70 of 77 callees, 13 of 13 callers, 65% of 243 constants
+0x800CB534	TakeLinksFrom__6CActorFR6CActor	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees, 1 of 1 callers, 42% of 14 constants
+0x800CB864	SetHealth__6CActorFfii	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 14 of 18 callers, 57% of 14 constants
+0x800CB9A0	HandleDamage__6CActorFR11CDamageInfoi	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees, 2 of 2 callers, 55% of 27 constants
+0x800CBBA0	Hold__6CActorFf	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 3 callees, 3 of 3 callers, 55% of 18 constants
+0x800CBFD4	TurnOn__6CActorFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 3 of 3 callers, 20% of 15 constants
+0x800CC4C8	SetModeFromInfo__6CActorFPC14CActorModeInfo	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 2 callees, 1 of 1 callers, 58% of 24 constants
+0x800CC758	SetMode__6CActorFii	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 5 callees, 45% of 22 constants
+0x800CCB48	HandleModeChange__6CActorFPCc	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 36% of 19 constants
+0x800CCEB0	AddCounters__6CActorFi	PS2	high	2026-12-25	matcher (caller), strong; code: 5 of 5 callees, 2 of 2 callers, 33% of 12 constants
+0x800CD740	AddChannelConnection__6CActorFP18CMachineConnection	PS2	high	2026-12-25	matcher (caller), strong; code: 8 of 8 callees, 1 of 1 callers, 60% of 15 constants
+0x800CF758	CreateAnimationTransitions__6CActorFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 55% of 29 constants
+0x800CFB38	DriveMachineParts__6CActorFf	PS2	high	2026-12-25	matcher (callee), strong; code: 4 of 4 callees, 1 of 1 callers, 66% of 18 constants
+0x800D0284	SetPath__6CActorFPC5CPath	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 1 of 1 callers, 50% of 10 constants
+0x800D0350	SetPathFollower__6CActorFP13CPathFollower	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 1 of 1 callers, 31% of 16 constants
+0x800D0454	SetupPath__6CActorFPC5CPath	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 1 of 1 callers, 17% of 23 constants
+0x800D09F8	HandleRootTranslate__6CActorFRC7vector3	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 2 of 2 callers, 30% of 13 constants
+0x800D11F8	RefreshCollisionGeometry__6CActorFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 3 of 3 callees, 6 of 6 callers, 18% of 11 constants
+0x800D1C28	HandleForceEvent__6CActorFiP6CActorRC7vector3	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 41% of 31 constants
+0x800D2518	Make__6CActorFPCcPCcPCc	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
+0x800D25A0	HandleImpendingPortalCrossing__6CActorFP7CPortal	PS2	medium	2026-12-25	matcher (table), fair; code: 1 of 1 callers, size 4.0
+0x800D25C0	DrivingMachinePart__6CActorCFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 10 of 10 callers
+0x800D2724	RemoveComplexCollisionGeometry__6CActorFv	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 3 of 3 callees, 1 of 1 callers, 57% of 7 constants
+0x800D27C4	HandleMeshLoaded__6CActorFP9CGeometry	PS2	high	2026-12-25	matcher (table), strong; code: 6 of 6 callees
+0x800D284C	HandleAnimationsLoaded__6CActorFP9CGeometry	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x800D2888	HandleAllResourcesLoaded__6CActorFP9CGeometry	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 2 of 2 callers
+0x800D2B40	RootOwner__6CActorCFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
+0x800D3740	HandleChangeInRenderStatus__6CActorFi	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D378C	DetermineCollisionStatus__6CActorFRC6CActorRC6CActorRC10CCollision	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 71% of 7 constants
+0x800D3868	HandleCollisionFromParticle__6CActorFR9CParticleRC10CCollision	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D3870	HandleEntryIntoRegion__6CActorFR7CRegion	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callers
+0x800D3878	HandleNudge__6CActorFUif	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callers
+0x800D39A8	HandleExitByActor__6CActorFR6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 25% of 4 constants
+0x800D3A64	HandleBeingCrushed__6CActorFP6CActor	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D3A68	HandleCrushingOther__6CActorFR6CActor	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D3C0C	FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3fUi	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees, 3 of 3 callers, 14% of 7 constants
+0x800D3DC0	ClosestPartWhichIntersectsSphere__6CActorCFR7vector3RC7vector3fUi	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees, 3 of 3 callers, 0% of 9 constants
+0x800D3F30	HandleMessage__6CActorFP6CActoriPCvPCv	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 5 callers
+0x800D3F98	SetTimer__6CActorFf	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 5 of 5 callers, 66% of 3 constants
+0x800D3FE4	HandleTimer__6CActorFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D3FE8	HandleTimerN__6CActorFi	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D4128	HandleTriggeredLinkEvent__6CActorFUcP6CActor	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D412C	HandleDeath__6CActorFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callers, 33% of 3 constants
+0x800D416C	GainHealth__6CActorFfiPC10CCollision	PS2	high	2026-12-25	matcher (table), strong; code: 44% of 9 constants
+0x800D4264	CanBePickedUp__6CActorCFRC6CActor	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D42A8	CanPickUp__6CActorCFRC6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callers
+0x800D42EC	PickUp__6CActorFR6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 4 constants
+0x800D4350	HandlePickUp__6CActorFR6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 33% of 3 constants
+0x800D4390	HandleBeingPickedUp__6CActorFR6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 33% of 3 constants
+0x800D43D0	HandleNotBeingPickedUp__6CActorFR6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 33% of 3 constants
+0x800D4410	LoadSound__6CActorFRC10CSoundInfoi	PS2	high	2026-12-25	matcher (callee), strong; code: 4 of 4 callees, 2 of 2 callers, 66% of 6 constants
+0x800D449C	HandlePlayedSound__6CActorFRC10CSoundInfoiii	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
+0x800D44D4	ModeHierarchy__6CActorCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D4620	SetModeTaskList__6CActorFPCPFR6CActor_i	PS2	medium	2026-12-25	matcher (callee), fair; code: 3 of 3 callers, 50% of 4 constants
+0x800D4634	SetMode__6CActorFi	PS2	medium	2026-12-25	matcher (table), fair; code: 2 of 2 callers, size 2.8
+0x800D466C	SetMode__6CActorFPCc	PS2	medium	2026-12-25	matcher (table), fair; code: size 2.8
+0x800D46A4	SetMode__6CActorFPCci	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 33% of 3 constants
+0x800D4800	ModeInfo__6CActorCFPCc	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 3 of 3 callers, 60% of 10 constants
+0x800D4954	ReleaseCounter__6CActorFi	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 1 of 1 callers, 33% of 3 constants
+0x800D4ACC	RemoveAllPassengers__6CActorFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 33% of 3 constants
+0x800D4B30	CheckForSpecialCarrier__6CActorCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D4B38	HandleCarrierChange__6CActorFP6CActorP6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 5 constants
+0x800D4D5C	AddDrivenMachinePart__6CActorFP18CMachineConnection	PS2	high	2026-12-25	matcher (order), strong; code: 4 of 4 callees, 1 of 1 callers, 66% of 6 constants
+0x800D4DD4	FindMachineConnection__6CActorCFP6CActor	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 5 of 5 callers, 66% of 6 constants
+0x800D4E6C	RemoveDrivenMachinePart__6CActorFP6CActor	PS2	high	2026-12-25	matcher (caller), strong; code: 3 of 3 callees, 2 of 2 callers, 71% of 7 constants
+0x800D4F68	RemoveChannelConnection__6CActorFi	PS2	high	2026-12-25	matcher (caller), strong; code: 5 of 5 callees, 1 of 1 callers, 50% of 4 constants
+0x800D5184	Summarize__6CActorCFPci	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D5198	ShouldCollideWith__6CActorCFRC6CActor	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D52C0	HandleSpawnedActor__6CActorFR6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callers, 14% of 7 constants
+0x800D533C	HandleBeingSpawned__6CActorFR6CActor	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D53E4	HandleEndOfAnimation__6CActorFv	PS2	high	2026-12-25	matcher (table), strong; code: 33% of 3 constants
+0x800D5424	HandleBeingAddedToLevel__6CActorFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D5428	HandleBeingRemovedFromLevel__6CActorFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
+0x800D5448	CanFacilitateNavigationLink__6CActorCFRC6CActorRC8CNavLinki	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D5488	CanCrossNavigationLink__6CActorCFRC8CNavLinki	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D54B4	IsFacing__6CActorCFRC7vector3	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
+0x800D54F8	ApplyPosition__22CLinkEventToSpawnActorCFR7vector3PC6CActor	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, other callers, 77% of 9 constants
+0x800D57CC	WorldPitchTo__6CActorCFRC7vector3	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 50% of 6 constants
+0x800D59F4	GetAnimationTransitionInfo__6CActorCFiiRQ25CMesh10eBlendTypeRfRiRi	PS2	high	2026-12-25	matcher (table), strong; code: 78% of 28 constants
+0x800D5C7C	HandleFingeredActor__6CActorFP6CActor	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D5CB4	ArrivalNode__6CActorCFv	PS2	high	2026-12-25	matcher (table), strong; code: 25% of 4 constants
+0x800D5CF4	DepartureNode__6CActorCFv	PS2	high	2026-12-25	matcher (table), strong; code: 25% of 4 constants
+0x800D5D34	RecentArrivalNode__6CActorCFv	PS2	high	2026-12-25	matcher (table), strong; code: 25% of 4 constants
+0x800D5D74	RecentDepartureNode__6CActorCFv	PS2	high	2026-12-25	matcher (table), strong; code: 25% of 4 constants
+0x800D5F98	SetJoystickNumber__6CActorFi	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 3 of 4 callers
+0x800D5FD4	ReleaseJoystick__6CActorFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 5 of 5 callers, 60% of 5 constants
+0x800D60E0	ChooseActorTypeName__6CActorFPCc	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 1 of 1 callees
+0x800D6130	ChooseParticleName__6CActorFPCc	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 1 of 1 callees
+0x800D61AC	FindFirstCause__6CActorCFsR18CLinkCauseIterator	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 2 of 2 callers, 50% of 4 constants
+0x800D65D8	AnimationMultiplier__6CActorCFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 10 of 10 callers
+0x800D6784	Strength__6CActorCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D6790	SetStrength__6CActorFf	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800D6794	Color__6CActorCFv	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 5 constants
+0x800D6808	SetColor__6CActorFRC7fcolor3	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x800D6BA4	IsDamagedByKind__6CActorCFi	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x800D6E6C	GetInformationAboutSoundToBePlayed__6CActorCFRUiR7vector3RC10CSoundInfo	PS2	high	2026-12-25	matcher (table), strong; code: 41% of 12 constants
+0x800D6F20	UpdateDuringPerformance__6CActorFf	PS2	medium	2026-12-25	matcher (table), fair; code: 1 of 1 callers, size 4.0
+0x800D7084	ListCollidingActors__10CActorGridCFR22CQuickVector<P6CActor>RCQ212Intersection4CBoxi	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 78% of 37 constants
+0x800D739C	ListCollidingActors__10CActorGridCFR22CQuickVector<P6CActor>RC7vector3i	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 78% of 23 constants
+0x800D7630	ListUpdatingActors__10CActorGridCFR22CQuickVector<P6CActor>RC7vector3	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 1 of 1 callees, 1 of 1 callers, 79% of 34 constants
 0x800D79A0	InsertByRenderOrder__FR22CQuickVector<P6CActor>P6CActor	PS2	medium	2026-12-25	matcher (callee), fair; code: 3 of 3 callers, 68% of 29 constants
+0x800D7B8C	ListNearPortalRenderingActors__10CActorGridCFR22CQuickVector<P6CActor>R22CQuickVector<P6CActor>RC7vector3	PS2	high	2026-12-25	matcher (caller-order), strong; code: 2 texts, 2 of 2 callees, 1 of 1 callers, 82% of 34 constants
+0x800D7F0C	ListFarPortalRenderingActors__10CActorGridCFR22CQuickVector<P6CActor>R22CQuickVector<P6CActor>RC7vector3	PS2	high	2026-12-25	matcher (caller-order), strong; code: 2 texts, 2 of 2 callees, 1 of 1 callers, 82% of 34 constants
 0x800D8ACC	__dt__13CActorGridSetFv	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 1 of 1 callers; the source calls it __dt__4GridFv
+0x800D8E60	ListUpdatingActors__17CActorUpdateGridsCFR22CQuickVector<P6CActor>RC7vector3	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 1 of 1 callers, 66% of 3 constants
+0x800D8EB8	__ct__17CActorRenderGridsFP6CLevel	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees, 1 of 1 callers
+0x800D9040	ListOverlayActors__17CActorRenderGridsCFR22CQuickVector<P6CActor>	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 2 of 2 callees, 1 of 1 callers, 80% of 5 constants
+0x800D90D4	__ct__18CActorJoystickInfoFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 80% of 5 constants
 0x800D90F8	__dt__18CActorJoystickInfoFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
+0x800D9174	ParseProperty__17CActorModeDetailsFR15CTextFileParser	PS2	high	2026-12-25	matcher (string), strong; code: 3 texts, 1 of 1 callees, 60% of 10 constants
+0x800D92B4	__ct__17CActorModeDetailsFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 100% of 6 constants
 0x800D94D0	__ct__14CActorTypeInfoFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 1 of 1 callers, 34% of 26 constants
 0x800D9878	__dt__14CActorTypeInfoFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 10 of 10 callees, 2 of 2 callers, 35% of 45 constants
 0x800DA540	LoadGeometry__14CActorTypeInfoFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 texts, 3 of 3 callees, 58% of 12 constants
@@ -803,14 +1128,38 @@ address	name	evidence	confidence	date	note
 0x800E0D24	__ct__10CLightningFPCcPCcPCc	PS2	high	2026-12-25	source and matcher agree; code agrees: 4 of 5 callees, 40% of 27 constants
 0x800E1BA4	__ct__Q310CLightning7CBranch11CBranchNodeFv	PS2	medium	2026-12-25	source name, read; code differs: 9% of 11 constants
 0x800E1BF0	__dt__10CLightningFv	PS2	high	2026-12-25	source name; code agrees: 2 of 2 callees
+0x800E1C88	Make__10CLightningFPCcPCcPCc	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers
+0x800E1CD0	ParseProperty__10CLightningFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees
+0x800E1D38	Begin__10CLightningFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees
+0x800E1E9C	SetActors__10CLightningFP6CActorP6CActor	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers
+0x800E1EDC	SetSpawnedBranchLifetimeRange__10CLightningFii	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers
 0x800E2220	ParticleFollow__FPC18CSpawnParticleVarsR7vector3R7matrix4	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callees, 2 of 2 callers, 31% of 22 constants
 0x800E25E4	__dt__7CPortalFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 4 of 4 callees, 14% of 14 constants
+0x800E276C	FindTargetActor__7CPortalCFv	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 3 of 3 callees, 1 of 1 callers, 25% of 8 constants
+0x800E337C	Setup__7CPortalFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 texts, 4 of 4 callees, 53% of 15 constants
 0x800E3870	BuildMirrorMatrix__FR7matrix4RC7vector3RC7vector3	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 88% of 42 constants
 0x800E7198	__ct__7CPortalFPCcPCcPCcP14CPortalManager	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 30% of 10 constants
+0x800E7308	HandleFingeredActor__7CPortalFP6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 6 of 7 callees
+0x800E766C	PostProcess__7CPortalFUc	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800E7670	RigForCrossPortalActors__7CPortalFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x800E7874	__ct__14CPortalManagerFP6CLevel	PS2	high	2026-12-25	source and matcher agree; code agrees: other texts, 1 of 1 callees, 66% of 3 constants
 0x800E78E4	__dt__14CPortalManagerFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers, 33% of 3 constants
+0x800E7AA4	Render__14CPortalManagerFR7CCamera	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 33% of 3 constants
+0x800E7B10	PostPostRender__14CPortalManagerFR7CCamera	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 66% of 3 constants
+0x800E7D18	RenderCrossPortalActors__14CPortalManagerFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 3 of 3 callers, 33% of 3 constants
 0x800E7DD0	__ct__20CPortalManagerHelperFP14CPortalManagerP6CLevel	PS2	high	2026-12-25	source and matcher agree; code unclear: 2 of 2 callees, 0% of 3 constants
 0x800E7E2C	__dt__20CPortalManagerHelperFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 57% of 7 constants
+0x800E82EC	ParseProperty__5CPropFR15CTextFileParser	PS2	high	2026-12-25	matcher (string), strong; code: 3 texts, 2 of 2 callees, 63% of 46 constants
+0x800E8790	__dt__5CPropFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x800E88FC	LoadGeometry__5CPropFv	PS2	high	2026-12-25	matcher (caller), strong; code: 1 of 1 callees, 1 of 1 callers
+0x800E892C	RemoveActorTypeInfo__5CPropFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 1 of 1 callers
+0x800EB20C	__dt__7CRegionFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x800EB310	Strength__7CRegionCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800EB318	SetStrength__7CRegionFf	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800EB414	__ct__Q27CRegion17CRegionPathEffectFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 50% of 4 constants
+0x800EB44C	ParseProperty__7CRegionFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees
+0x800EB5F4	SignedDistanceToBoundary__7CRegionCFRC7vector3	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 8 of 8 callers
+0x800EB638	FirstFluidRegion__7CRegionFRC23CQuickVector<P7CRegion>	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 57% of 7 constants
 0x800EBF8C	__ct__18CSquareRenderGridsFRC7vector3RC7vector3f	PS2	high	2026-12-25	matcher (string); code agrees: 1 texts, 2 of 2 callees, 100% of 10 constants; the source calls it __ct__17SquareRenderGridsFRC7Vector3RC7Vector3f
 0x800EC6C0	AddProp__16CRenderOptimizerFR5CPropRPCv	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees, 84% of 19 constants
 0x800EC8BC	RemoveProp__16CRenderOptimizerFR5CPropRPCv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 83% of 6 constants
@@ -820,9 +1169,37 @@ address	name	evidence	confidence	date	note
 0x800ED340	__ct__12CScreenShakeFfUiUiffffff	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers
 0x800ED404	__dt__12CScreenShakeFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x800ED434	Initialize__12CScreenShakeFfUiUiffffff	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 62% of 24 constants
+0x800EEEC4	Setup__11CVideoActorFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 28% of 7 constants
+0x800EEF94	HandleEndOfVideoStream__11CVideoActorFi	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees, 2 of 2 callers, 25% of 12 constants
+0x800EF0DC	__ct__11CVideoActorFPCcPCcPCc	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees
+0x800EF12C	__dt__11CVideoActorFv	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees
+0x800EF1E4	Begin__11CVideoActorFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 texts, 2 of 2 callees, 50% of 6 constants
+0x800EF4FC	HandleCollisionFromActor__11CWaterActorFR6CActorRC10CCollision	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 64% of 28 constants
+0x800EF670	Make__11CWaterActorFPCcPCcPCc	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees
+0x800EF6B8	__ct__11CWaterActorFPCcPCcPCc	PS2	high	2026-12-25	matcher (global), strong; code: 3 of 3 callees, 1 of 1 callers, 37% of 8 constants
+0x800EF734	__dt__11CWaterActorFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 0% of 5 constants
+0x800EF79C	ParseProperty__11CWaterActorFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
 0x800EF9AC	__ct__7CWidgetFUiPCc	PS2	high	2026-12-25	matcher (callee); code agrees: 4 of 4 callees, 30% of 20 constants; the source calls it __ct__12WidgetObjectFUiPCc
 0x800EFAD4	__ct__7CWidgetFPCcPCcPCc	PS2	high	2026-12-25	matcher (callee); code agrees: 3 of 3 callees, 0% of 4 constants; the source calls it __ct__12WidgetObjectFPCcPCcPCc
 0x800F413C	__dt__Q24Anim9CSkeletonFv	PS2	medium	2026-12-25	class and method from the source, outer class from the matcher
+0x800F4260	GetBindMatrix__Q24Anim9CSkeletonCFiR7matrix4	PS2	high	2026-12-25	matcher (order), strong; code: 3 of 3 callers, 70% of 50 constants
+0x800F452C	Load__Q24Anim9CSkeletonFR3Iff	PS2	high	2026-12-25	matcher (string), strong; code: 5 texts, 7 of 9 callees, 1 of 1 callers, 56% of 48 constants
+0x800F5454	Evaluate__Q24Anim9CSkeletonCFP7matrix4RC7matrix4iPPCQ24Anim15CSkeletonStreamPPCQ24Anim11CStreamDataPQ24Anim16CEvaluatedStreamPQ24Anim16CEvaluatedStreamfPQ24Anim13CBoneOverride	PS2	medium	2026-12-25	matcher (callee), fair; code: 4 of 4 callees, 2 of 2 callers, 61% of 190 constants
+0x800F78C8	LoadHeaderInformation__Q24Anim15CSkeletonStreamFR3Iff	PS2	medium	2026-12-25	matcher (callee), fair; code: 4 texts, 5 of 8 callees, 2 of 2 callers, 25% of 8 constants
+0x800F7AF0	LoadPackedDOF__Q24Anim15CSkeletonStreamFR3Iff	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 8 of 9 callees, 1 of 1 callers, 25% of 47 constants
+0x800F8288	LoadDeltaCompressed__Q24Anim15CSkeletonStreamFR3Iff	PS2	medium	2026-12-25	matcher (string), fair; code: 4 texts, 3 of 6 callees, 1 of 1 callers, 53% of 13 constants
+0x800F8548	UpdateTime__Q24Anim15CSkeletonStreamCFRQ24Anim11CStreamDataf	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callers, 71% of 42 constants
+0x800F8DA0	EvaluateRoot__Q24Anim15CSkeletonStreamCFR10quaternionR7vector3RCQ24Anim11CStreamData	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 2 of 2 callers, 83% of 18 constants
+0x800F8F8C	TransformByBindMatrix__Q24Anim9CSkeletonCFiRC7vector3	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 100% of 6 constants
+0x800F9274	Load__Q24Anim15CSkeletonStreamFR3Iff	PS2	high	2026-12-25	matcher (callee), strong; code: 1 texts, 3 of 4 callees, 1 of 1 callers
+0x800F94A4	DecompressS16__19AnimationCompressorFR12CBitInStreamiPs	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callers, 87% of 48 constants
+0x800F9750	DecompressBlock__19AnimationCompressorFR12CBitInStreamiiiffPCUcP10quaternionP7vector3	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 94% of 53 constants
+0x800F9D24	GetFrame__10CAnimTimerCFf	PS2	high	2026-12-25	matcher (callee), strong; code: 6 of 6 callees, 2 of 2 callers, 53% of 28 constants
+0x800F9FE8	__ct__10CAnimTimerFRC10CAnimTimer	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callers, 60% of 30 constants
+0x800FA078	__dt__10CAnimTimerFv	PS2	high	2026-12-25	matcher (vtable), strong; code: 2 of 2 callees
+0x800FA0D0	Init__10CAnimTimerFv	PS2	high	2026-12-25	matcher (vtable), strong; code: 0% of 3 constants
+0x800FA194	AddLink__10CAnimTimerFP14CAnimLinkToken	PS2	high	2026-12-25	matcher (vtable), strong; code: 2 of 3 callees, 40% of 5 constants
+0x800FA248	LoopAtFrame__10CAnimTimerFi	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 50% of 4 constants
 0x800FA5FC	__ct__9CGeometryFPCciScPC20CStreamFileNamesList	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code agrees: 1 of 1 callees, 1 of 1 callers, 33% of 6 constants
 0x800FA6AC	__ct__9CGeometryFP6CActorPCcPC20CStreamFileNamesList	PS2	medium	2026-12-25	matcher (order), fair; code: 4 of 4 callees, 1 of 1 callers, 37% of 8 constants
 0x800FA784	__dt__9CGeometryFv	PS2	high	2026-12-25	matcher (vtable), strong; code: 4 of 4 callees, 25% of 4 constants
@@ -840,6 +1217,7 @@ address	name	evidence	confidence	date	note
 0x800FABAC	ActivateOverrideBone__9CGeometryCFi	PS2	high	2026-12-25	matcher (vtable), strong; code: 0% of 3 constants
 0x800FABEC	IsOverrideBoneActive__9CGeometryCFi	PS2	high	2026-12-25	matcher (vtable), strong; code: 0% of 3 constants
 0x800FAD28	SetAnimation__9CGeometryFRC9CAnimData	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 50% of 22 constants
+0x800FADE0	Load__Q25CMesh11CAnimationsFPC20CStreamFileNamesListP5CMesh	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 16 of 16 callees, 1 of 1 callers, 50% of 34 constants
 0x800FB14C	__ct__5CMeshFP13CMeshResource	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code agrees: 1 of 1 callees, 1 of 1 callers, 12% of 8 constants
 0x800FB240	LoadStreams__5CMeshFPC20CStreamFileNamesList	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 5 callees, 85% of 7 constants
 0x800FB484	__ct__5CMeshFv	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callees, 1 of 1 callers
@@ -856,7 +1234,13 @@ address	name	evidence	confidence	date	note
 0x800FBB38	SetMaterialPlayAndHoldAtFrame__5CMeshFii	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers
 0x800FBCA4	LoadedATexture__13CMeshResourceFv	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 1 of 1 callees, 66% of 6 constants
 0x800FBD14	SetReadyCallback__13CMeshResourceFPFUiUiUi_vUiUiUi	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 1 of 1 callees, 1 of 1 callers, 66% of 6 constants
+0x800FBDA0	Load__Q25Morph17CMorphTargetsBaseFR3Iff	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 6 of 7 callees, 1 of 1 callers, 60% of 15 constants
+0x800FBF80	Add__Q25Morph11CMorphTableFRCQ25Morph15CMorphSubstreamRCQ25Morph17CMorphTargetsBasefi	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callers, 50% of 24 constants
+0x800FC198	Load__Q25Morph12CMorphStreamFR3Iff	PS2	high	2026-12-25	matcher (string), strong; code: 9 texts, 9 of 13 callees, 1 of 1 callers, 56% of 32 constants
+0x800FC780	Update__Q25Morph10CLayerDataFf	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 86% of 15 constants
 0x800FC824	__dt__Q25Morph17CMorphTargetsBaseFv	PS2	medium	2026-12-25	class and method from the source, outer class from the matcher
+0x800FC904	Reset__Q25Morph11CMorphTableFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 100% of 5 constants
+0x800FCA10	Evaluate__Q25Morph12CMorphStreamCFRQ25Morph11CMorphTableRCQ25Morph17CMorphTargetsBaseRCQ24Anim11CStreamDatai	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees, 1 of 1 callers, 61% of 13 constants
 0x800FD0CC	GetPlaneByName__16CSplittingPlanesCFPCc	PS2	medium	2026-12-25	matcher (fingerprint), fair; code: 1 of 1 callees, 1 of 1 callers, 100% of 4 constants
 0x800FD460	SetCurrentAnimationLinks__11CTimeEventsFUi	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 50% of 8 constants
 0x800FE04C	__ct__24CActorChannelConnectionsFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
@@ -963,6 +1347,7 @@ address	name	evidence	confidence	date	note
 0x8010DEF4	ParseProperty__19CMachinePartFormulaFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 texts, 1 of 1 callees, 75% of 8 constants
 0x8010DFB4	SourceConnectPoint__18CMachineConnectionCFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 3 of 3 callers, 25% of 4 constants
 0x8010E08C	TargetConnectPoint__18CMachineConnectionCFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 3 of 3 callers, 25% of 4 constants
+0x8010E164	Destination__Q214CMoveBehaviour9CMoveInfoCFRC6CActorPC6CActori	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 3 of 3 callers, 19% of 31 constants
 0x8010E344	GetActors__Q214CMoveBehaviour9CMoveInfoCFRP6CActorRP6CActorP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 69% of 26 constants; the source calls it GetActors__9CMoveInfoCFRP6CActorRP6CActorP6CActorP6CActorP6CActor
 0x8010E4E8	__ct__14CMoveBehaviourFRCQ214CMoveBehaviour9CMoveInfoP6CActorP6CActori	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code agrees: 5 of 5 callees, 50% of 72 constants
 0x8010E9B8	Update__14CMoveBehaviourFf	PS2	high	2026-12-25	source and matcher agree; code agrees: 5 of 5 callees, 40% of 135 constants
@@ -1063,8 +1448,12 @@ address	name	evidence	confidence	date	note
 0x80126548	SetColor__11CFogManagerF5color	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
 0x80126554	Post__11CFogManagerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
 0x80126558	__dt__11CFogManagerFv	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callers
+0x8012658C	AddLevel__20CActorInstanceValuesFRC6CLevel	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 4 of 4 callees, 2 of 2 callers, 66% of 15 constants
+0x80126744	Reserve__20CActorInstanceValuesFii	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers
+0x801268A8	SetValue__20CActorInstanceValuesFUiRC6CLevelUc	PS2	high	2026-12-25	matcher (caller), strong; code: 1 of 1 callees, 1 of 1 callers, 66% of 6 constants
 0x80126960	__ct__9CTreeFileFPCc	PS2	high	2026-12-25	matcher (caller), strong; code: 3 of 3 callees, 1 of 1 callers, 75% of 4 constants
 0x80126EAC	__ct__10CActorTreeFv	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 100% of 7 constants; the source calls it __ct__15ActorTreeObjectFv
+0x80126F20	__dt__10CActorTreeFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 2 callees, 2 of 2 callers, 50% of 6 constants
 0x80127294	__ct__9CHotPointFiRC7vector3	PS2	high	2026-12-25	source and matcher agree; code unclear: 25% of 8 constants
 0x801272C8	__ct__10CHotPointsFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
 0x801272FC	__dt__10CHotPointsFv	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callers
@@ -1095,6 +1484,8 @@ address	name	evidence	confidence	date	note
 0x8012C0B4	SplitNode__24CDefraggingMemoryManagerFQ35x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>8iteratorUiPCci	PS2	medium	2026-12-25	matcher (order-aligned), fair; code: 1 of 1 callees, 1 of 1 callers, 100% of 29 constants
 0x8012C2C8	Report__24CDefraggingMemoryManagerCFv	PS2	medium	2026-12-25	matcher (order-aligned), fair; code: 7 texts, 1 of 2 callees, 50% of 4 constants
 0x8012D97C	__ct__12CBitInStreamFPCUci	PS2	medium	2026-12-25	matcher (callee), fair; code: 3 of 3 callers, 100% of 5 constants
+0x8012E68C	__ct__13CEventCounterFPCcP13CEventCounter	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 100% of 6 constants
+0x8012E77C	Reset__13CEventCounterFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 100% of 4 constants
 0x8012E9EC	GetFloat__7CParserFRPCcRf	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 65% of 32 constants
 0x8012F590	__ct__20CNamedItemSearchTreeFPFPvPCv_PCcPCv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 71% of 7 constants
 0x8012FF64	__ct__13CScreenSpriteFi	PS2	medium	2026-12-25	matcher (callee), fair; code: 3 of 3 callees, 8 of 9 callers
@@ -1106,6 +1497,18 @@ address	name	evidence	confidence	date	note
 0x80130270	SetScale__13CScreenSpriteFff	PS2	high	2026-12-25	matcher (vtable), strong; code: nothing to compare
 0x8013027C	SetRectangle__13CScreenSpriteFffff	PS2	high	2026-12-25	matcher (vtable), strong; code: 0% of 4 constants
 0x801302F4	SetUV__13CScreenSpriteFffff	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callers, 75% of 4 constants
+0x8013031C	GetNext__9CAnimLinkFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 58% of 17 constants
+0x8013046C	__ct__14CAnimLinkTokenFv	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callers
+0x80130488	__dt__14CAnimLinkTokenFv	PS2	high	2026-12-25	matcher (vtable), strong; code: 1 of 2 callees, 1 of 1 callers
+0x801304E4	Init__14CAnimLinkTokenFv	PS2	high	2026-12-25	matcher (vtable), strong; code: nothing to compare
+0x801304F0	AddLink__14CAnimLinkTokenFP14CAnimLinkToken	PS2	high	2026-12-25	matcher (vtable), strong; code: 3 of 3 callees, 20% of 5 constants
+0x8013058C	__ct__9CAnimLinkFv	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees, 1 of 1 callers, 100% of 3 constants
+0x80130620	RemoveLinks__9CAnimLinkFv	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees, 1 of 1 callers, 57% of 7 constants
+0x801306B4	AddLink__9CAnimLinkFP14CAnimLinkTokenUi	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 2 of 2 callers
+0x80130710	CheckForCircularLinks__9CAnimLinkFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 75% of 8 constants
+0x80130790	ClearCircularLinks__9CAnimLinkFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 62% of 8 constants
+0x80130810	FindLink__9CAnimLinkFPC9CAnimLink	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 2 of 2 callers, 66% of 9 constants
+0x801308C0	BreakLink__9CAnimLinkFPC9CAnimLink	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 2 of 2 callers, 70% of 10 constants
 0x80134084	__dt__8x_bitmapFv	PS2	high	2026-12-25	source name; code agrees: 1 of 1 callees, 3 of 3 callers, 100% of 5 constants
 0x8013468C	Load__8x_bitmapFPv	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callers, 100% of 7 constants
 0x801375D8	AllocateBlock__FP11s_mem_blockPUciPCci	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callers, 89% of 49 constants
@@ -1214,6 +1617,8 @@ address	name	evidence	confidence	date	note
 0x8015A9F4	TurnOff__9CHudProxyFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x8015AA14	__ct__9CHudProxyFPCcPCcPCc	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callees
 0x8015AE28	LoadTextures__12CHealthMeterFv	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 2 of 2 callees, 1 of 1 callers, 24% of 29 constants
+0x8015C6A8	Update__17CInventoryCounterFf	PS2	high	2026-12-25	matcher (table), strong; code: 38% of 44 constants
+0x8015D024	__ct__13CHeartCounterFv	PS2	medium	2026-12-25	matcher (string), fair; code: 1 texts, 1 of 1 callees, 1 of 1 callers, 33% of 9 constants
 0x8015D128	__ct__14CLetterBoxBarsFPCc	PS2	medium	2026-12-25	matcher (string), fair; code: 1 texts, 1 of 1 callees, 1 of 1 callers, 40% of 15 constants
 0x8015D264	Render__14CLetterBoxBarsFv	PS2	high	2026-12-25	matcher (caller), strong; code: 5 of 5 callees, 69% of 26 constants
 0x8015D4C4	__dt__14CLetterBoxBarsFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -1241,9 +1646,32 @@ address	name	evidence	confidence	date	note
 0x8015F8CC	ParseProperty__15CHitByVexxCauseFR15CTextFileParser	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x8015F928	__ct__19CHitByCreatureCauseFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 75% of 4 constants
 0x8015F974	ParseProperty__19CHitByCreatureCauseFR15CTextFileParser	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x801609DC	ParseProperty__30CLinkEventToDisplayJinxMessageFR15CTextFileParser	PS2	high	2026-12-25	matcher (string), strong; code: 4 texts, 3 of 3 callees, 40% of 20 constants
+0x80160B68	Apply__21CSpecialCaseLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 3 texts, 8 of 8 callees, 46% of 32 constants
 0x80161050	NotifyHeartActors__FR6CLevelPCcPCciif	PS2	high	2026-12-25	matcher (string), strong; code: 4 texts, 3 of 3 callees, 1 of 1 callers, 30% of 13 constants
+0x80161D70	AdjustCreditTextTimer__21CSpecialCaseLinkEventCFR6CActorR6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 4 of 4 callees, 1 of 1 callers, 50% of 8 constants
+0x801624F8	Apply__21CRespawnGameLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 3 texts, 13 of 14 callees, 30% of 39 constants
+0x80162CDC	Apply__17CCommandLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 4 of 4 callees, 53% of 13 constants
+0x8016301C	__ct__28CLinkEventToApplyJinxImpulseFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
+0x801630B4	__ct__30CLinkEventToDisplayJinxMessageFv	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers
+0x8016312C	__ct__33CLinkEventToLockoutJinxAirControlFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 33% of 3 constants
+0x80163174	Apply__33CLinkEventToLockoutJinxAirControlCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 3 of 3 callees
+0x801631D0	ParseProperty__33CLinkEventToLockoutJinxAirControlFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
+0x8016322C	__ct__26CJinxNotificationLinkEventFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
+0x801632FC	ParseProperty__26CJinxNotificationLinkEventFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
+0x801638E4	__ct__21CRespawnGameLinkEventFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 75% of 4 constants
+0x80163938	ParseProperty__21CRespawnGameLinkEventFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 4 of 4 callees, 66% of 3 constants
+0x801639EC	__ct__13CHudLinkEventFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 66% of 3 constants
+0x80163A3C	ParseProperty__13CHudLinkEventFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
+0x80163A98	__ct__23CLinkEventXBOXDashboardFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
+0x80163B5C	__ct__28CSpawnOnLevelReloadLinkEventFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 1 of 1 callers
+0x80163BAC	ParseProperty__28CSpawnOnLevelReloadLinkEventFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 3 of 3 callees
+0x80163C2C	__ct__28CLinkEventToCheckSavedHeartsFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
+0x80163CEC	__ct__17CCommandLinkEventFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
 0x80163EFC	__ct__13CGameMaterialFPCc	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 1 of 1 callers
 0x80163F44	ParseProperty__13CGameMaterialFR15CTextFileParser	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees
+0x8019B6E4	Update__13CStateMachineFf	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 1 of 1 callers, 16% of 6 constants
+0x8019B77C	End__13CStateMachineFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 33% of 3 constants
 0x8019B9F0	Begin__11CBaseVexxAIFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 0% of 4 constants
 0x8019BBC0	CanCrossNavigationLink__11CBaseVexxAICFRC8CNavLinki	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801A3E30	Formula_1__Fv	PS2	high	2026-12-25	matcher (vtable), strong; code: nothing to compare
@@ -1405,6 +1833,8 @@ address	name	evidence	confidence	date	note
 0x801F57DC	Alloc__26CWaterWarpFullscreenEffectFv	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers
 0x801F58E4	PreRender__29CWaterWarpFullscreenEffectPS2Fv	PS2	high	2026-12-25	matcher (table), strong; code: 25% of 4 constants
 0x801F5904	PostRender__29CWaterWarpFullscreenEffectPS2Fv	PS2	high	2026-12-25	matcher (table), strong; code: 25% of 4 constants
+0x801F7654	RigForCrossPortalActors__10CPS2PortalFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801F780C	__ct__10CPS2PortalFPCcPCcPCcP14CPortalManager	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees
 0x801F7AA8	CreateWater__11CMeshLoaderFv	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers, 66% of 3 constants
 0x801F9264	LoadNode__19CStaticMeshResourceFP3IffPQ219CStaticMeshResource11OctTreeNode	PS2	high	2026-12-25	matcher (string), strong; code: 4 texts, 8 of 11 callees, 1 of 2 callers, 65% of 23 constants
 0x801FA5A4	__ct__19CStaticMeshResourceFv	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callees
@@ -1538,7 +1968,12 @@ address	name	evidence	confidence	date	note
 0x8020C82C	SetMorphLayerAnimation__16CDynamicMeshBaseFRC20CMorphExpressionData	PS2	high	2026-12-25	matcher (table), strong; code: 64% of 17 constants
 0x8020C8C0	GetMorphSampleRate__16CDynamicMeshBaseCFi	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x8020C94C	__ct__16CSimpleAnimationFv	PS2	medium	2026-12-25	source name, read; code differs: 16% of 25 constants
+0x8020C9EC	Setup__16CSimpleAnimationFPCQ24Anim9CSkeletonPCQ24Anim15CSkeletonStreamfQ24Anim9ePlayMode	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 1 of 1 callers, 38% of 49 constants
+0x8020CEB0	Start__17CSimpleAnimationsFiR16CSimpleAnimationfQ24Anim9ePlayMode	PS2	high	2026-12-25	matcher (caller), strong; code: 4 of 4 callees, 71% of 14 constants
+0x8020D00C	__dt__16CSimpleAnimationFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 5 of 5 callers
 0x8020D034	__ct__17CSimpleAnimationsFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x8020D0B0	__dt__17CSimpleAnimationsFv	PS2	high	2026-12-25	matcher (order), strong; code: 5 of 6 callees, 2 of 2 callers, 57% of 7 constants
+0x8020D174	Add__17CSimpleAnimationsFiPCc	PS2	medium	2026-12-25	matcher (order), fair; code: 7 of 7 callees, 1 of 1 callers, 20% of 5 constants
 0x8020D2E4	SetMaterialVisibility__15CStaticMeshBaseFif	PS2	high	2026-12-25	matcher (table), strong; code: 53% of 13 constants
 0x8020D410	__ct__15CStaticMeshBaseFP13CMeshResource	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees
 0x8020D454	GetLocalMaterialIndexByName__15CStaticMeshBaseCFPCc	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees
@@ -1675,11 +2110,14 @@ address	name	evidence	confidence	date	note
 0x8023C054	erase__Q25x_std86vector<26TResourceHandle<8x_bitmap>,Q25x_std39allocator<26TResourceHandle<8x_bitmap>>>FP26TResourceHandle<8x_bitmap>	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 3 of 3 callers
 0x8023C094	erase__Q25x_std108vector<37TResourceHandle<18CGeometryResources>,Q25x_std50allocator<37TResourceHandle<18CGeometryResources>>>FP37TResourceHandle<18CGeometryResources>	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 3 of 3 callers
 0x8023EAEC	__dt__22safe_ptr_base<6CActor>Fv	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 100% of 3 constants; the source calls it __dt__13SafePtrTargetFv
+0x8023ECD0	clear__41CInlineList<6CActor,18CActorSiblingLinks>Fb	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 71% of 7 constants
 0x8023EF0C	push_back__Q25x_std72vector<P18CMachineConnection,Q25x_std32allocator<P18CMachineConnection>>FRCP18CMachineConnection	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 2 of 2 callers, 55% of 9 constants
 0x8023F044	__ct__17safe_ptr<6CActor>FP6CActor	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callers
 0x8023F078	push_back__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>FRC17safe_ptr<6CActor>	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 2 of 2 callers, 87% of 8 constants
 0x8023F120	__dt__Q25x_std84vector<25CAnimationStreamFileNames,Q25x_std38allocator<25CAnimationStreamFileNames>>Fv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code unclear: 1 of 1 callers
 0x8023F1A0	__ct__Q25x_std84vector<25CAnimationStreamFileNames,Q25x_std38allocator<25CAnimationStreamFileNames>>FRCQ25x_std38allocator<25CAnimationStreamFileNames>	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 1 of 1 callers, 66% of 3 constants
+0x8023F85C	erase__62CSimpleInlineFrontList<6CActor,28CActorsInSameUpdateGridLinks>FRP6CActorP6CActor	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callers, 66% of 6 constants
+0x8023F8B8	push_front__62CSimpleInlineFrontList<6CActor,28CActorsInSameUpdateGridLinks>FRP6CActorP6CActor	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callers, 66% of 6 constants
 0x8023F9D4	__dt__Q25x_std104vector<PQ214CActorTypeInfo16CModeInformation,Q25x_std48allocator<PQ214CActorTypeInfo16CModeInformation>>Fv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code unclear: 1 of 1 callers
 0x8023FA70	__dt__Q25x_std94vector<PQ214CActorTypeInfo11CTransition,Q25x_std43allocator<PQ214CActorTypeInfo11CTransition>>Fv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code unclear: 1 of 1 callers
 0x8023FB0C	__dt__Q25x_std82vector<PQ214CActorTypeInfo6CMorph,Q25x_std37allocator<PQ214CActorTypeInfo6CMorph>>Fv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code unclear: 1 of 1 callers
@@ -1701,6 +2139,8 @@ address	name	evidence	confidence	date	note
 0x80244E84	__ct__Q25x_std70vector<P17CSquareRenderGrid,Q25x_std31allocator<P17CSquareRenderGrid>>FRCQ25x_std31allocator<P17CSquareRenderGrid>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it a stand-in
 0x80244EAC	push_back__Q25x_std70vector<P17CSquareRenderGrid,Q25x_std31allocator<P17CSquareRenderGrid>>FRCP17CSquareRenderGrid	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 55% of 9 constants
 0x80244F1C	pop_back__Q25x_std48vector<P7CPortal,Q25x_std20allocator<P7CPortal>>Fv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80244F2C	erase__53CSimpleInlineFrontList<5CProp,20CPropRenderGridLinks>FRP5CPropP5CProp	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callers, 100% of 6 constants
+0x80244F5C	push_front__53CSimpleInlineFrontList<5CProp,20CPropRenderGridLinks>FRP5CPropP5CProp	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 100% of 6 constants
 0x80244F84	begin__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>Fv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
 0x80245098	push_front__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>FRCPQ214CSpringManager16CRegisteredActor	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 81% of 11 constants
 0x80245128	insert__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>FQ35x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>8iteratorRCPQ214CSpringManager16CRegisteredActor	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 83% of 12 constants
@@ -1721,6 +2161,9 @@ address	name	evidence	confidence	date	note
 0x80247C40	push_back__Q25x_std44vector<P5CFont,Q25x_std18allocator<P5CFont>>FRCP5CFont	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 2 of 2 callers, 55% of 9 constants
 0x80247DC0	reserve__Q25x_std106vector<Q220CActorInstanceValues12CLevelLookup,Q25x_std49allocator<Q220CActorInstanceValues12CLevelLookup>>FUi	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callers, 77% of 9 constants
 0x802483BC	push_back__Q25x_std106vector<Q220CActorInstanceValues12CLevelLookup,Q25x_std49allocator<Q220CActorInstanceValues12CLevelLookup>>FRCQ220CActorInstanceValues12CLevelLookup	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 46% of 13 constants
+0x80248AE8	erase__41CInlineList<6CActor,18CActorSiblingLinks>FQ241CInlineList<6CActor,18CActorSiblingLinks>8iteratorb	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 80% of 10 constants
+0x80248B94	__ct__34CNamedTypedItemSearchTree<6CActor>FPFPC6CActor_PCc	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
+0x80248C18	pop_back__41CInlineList<6CActor,18CActorSiblingLinks>Fv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 87% of 8 constants
 0x80248E84	push_back__Q25x_std52vector<P9CHotPoint,Q25x_std22allocator<P9CHotPoint>>FRCP9CHotPoint	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 55% of 9 constants
 0x80249068	push_back__Q25x_std98vector<Q213CMaterialList15CImplementation,Q25x_std45allocator<Q213CMaterialList15CImplementation>>FRCQ213CMaterialList15CImplementation	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 40% of 15 constants
 0x80249264	push_back__Q25x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>FRC11CEffectItem	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 88% of 9 constants

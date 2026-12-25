@@ -55,8 +55,8 @@ extern float lbl_8031EC8C, lbl_8031EC90;    // squares of 5 and 6
 
 void fillWords(int* begin, int* end, const int& value) __asm__("fn_80255410");
 void sym_CCreature_EnterReturnMode(Creature*);
-int fn_800D378C(Creature*, Creature*, DamageInfo*, int);
-float fn_800D65D8(const ActorBase*);
+int DetermineCollisionStatus__6CActorFRC6CActorRC6CActorRC10CCollision(Creature*, Creature*, DamageInfo*, int);
+float AnimationMultiplier__6CActorCFv(const ActorBase*);
 int fn_801C6BAC(Creature*);
 int fn_801C9B84(Creature*);
 void fn_801CE038(int, int);

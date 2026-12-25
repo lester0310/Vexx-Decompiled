@@ -17,7 +17,7 @@ char* x_strstr__FPCcT0(const char*, const char*);
 void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
 float* fn_800D231C(void*);
 int fn_80043CC8(void*, void*);
-void fn_800CB9A0(void*, void*, int);
+void HandleDamage__6CActorFR11CDamageInfoi(void*, void*, int);
 int FollowBehavior__13CJinxedCameraCFv(void*);
 void fn_8017E6E0(void*);
 void fn_80197860(void*, int);
@@ -185,7 +185,7 @@ extern "C" void fn_80175BFC(char* self, CDamageInfo* info, int arg2) {
     }
 
     if (amount < lbl_8027A4D0) {
-        fn_800CB9A0(self, info, arg2);
+        HandleDamage__6CActorFR11CDamageInfoi(self, info, arg2);
     } else if (ignore == 0) {
         int handled = 0;
         tmp = lbl_8027A4D0;
@@ -211,7 +211,7 @@ extern "C" void fn_80175BFC(char* self, CDamageInfo* info, int arg2) {
             *(int*)(self + 640) = handled;
             fn_80197860(self, anim);
             info->amount = amount;
-            fn_800CB9A0(self, info, arg2);
+            HandleDamage__6CActorFR11CDamageInfoi(self, info, arg2);
             fn_80197860(self, 0);
 
             if (!IsDead(self)) {

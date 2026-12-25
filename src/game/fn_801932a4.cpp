@@ -5,13 +5,13 @@
 extern "C" {
 extern void* _g_pMaterialManager;
 
-void fn_800D2888(void*);
+void HandleAllResourcesLoaded__6CActorFP9CGeometry(void*);
 void fn_801847CC(void*);
 void* fn_800D2ACC(void*);
 void* GetBaseRenderStageFromMaterial__16CMaterialManagerCFii(void*, void*, int);
 
 void fn_801932A4(void* self) {
-    fn_800D2888(self);
+    HandleAllResourcesLoaded__6CActorFP9CGeometry(self);
     fn_801847CC(self);
     void* res = fn_800D2ACC(self);
 

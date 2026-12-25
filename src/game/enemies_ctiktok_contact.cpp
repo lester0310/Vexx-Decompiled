@@ -13,7 +13,7 @@ extern "C" {
 void fn_801E11D0(Creature* self, Player* other) {
     if (other->suit == 2) {
         self->dying = 1;
-        fn_800CB864(self, 1, 1, 0.0f);
+        SetHealth__6CActorFfii(self, 1, 1, 0.0f);
     } else if (self->ModeId() == 5 && ((other->flags ^ 0x2000) & 0x2000) != 0) {
         if (!fn_801C80E4(self, other)) {
             fn_801C9414(self, other);

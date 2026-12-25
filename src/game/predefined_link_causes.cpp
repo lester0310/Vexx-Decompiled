@@ -242,7 +242,7 @@ bool fn_8005B898(const CTimeOfDayRangeLinkCause* self, const CauseActor*, const 
 }
 
 // 0x8005BB60 (304 bytes): CHistoryItemValueLinkCause::ConditionIsTrue
-bool fn_8005BB60(const CHistoryItemValueLinkCause* self, const CauseActor*, const CauseActor* actor, const HistoryChange* change) {
+bool ConditionIsTrue__26CHistoryItemValueLinkCauseCFPC6CActorPC6CActorPCv(const CHistoryItemValueLinkCause* self, const CauseActor*, const CauseActor* actor, const HistoryChange* change) {
     int item = self->item;
     bool result = true;
     if (item == 0)

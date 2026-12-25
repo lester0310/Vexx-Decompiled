@@ -16,30 +16,30 @@ extern const char lbl_802AF3B8[], lbl_802AF430[], lbl_802AF390[], lbl_802B1730[]
 extern "C" {
 void __dl__19CGameClassAllocatorPv(void*);
 void* __nw__19CGameClassAllocatorUi(unsigned);
-void fn_8013046C(AnimTimer*);
-void fn_80130488(AnimTimer*, int);
-void fn_801304E4(AnimTimer*);
+void __ct__14CAnimLinkTokenFv(AnimTimer*);
+void __dt__14CAnimLinkTokenFv(AnimTimer*, int);
+void Init__14CAnimLinkTokenFv(AnimTimer*);
 void fn_80130548(AnimTimer*);
-void fn_801306B4(AnimTimer*, AnimLinkToken*, int);
+void AddLink__9CAnimLinkFP14CAnimLinkTokenUi(AnimTimer*, AnimLinkToken*, int);
 float x_sqrt__Ff(float);
 }
 static inline float larger(float a, float b) { return b >= a ? b : a; }
 extern "C" {
-AnimTimer* fn_8013031C(AnimTimer* link);
+AnimTimer* GetNext__9CAnimLinkFv(AnimTimer* link);
 float x_sin__Ff(float);
 float x_fmod__Fff(float, float);
 int x_rand__Fv();
 void fn_800FA144(AnimTimer* self);
 
 // 0x800F9D24 CAnimTimer::GetFrame
-float fn_800F9D24(const AnimTimer* self, float seconds) {
+float GetFrame__10CAnimTimerCFf(const AnimTimer* self, float seconds) {
     int flags = self->looping ? self->loopStart : self->frame;
     float time = seconds - self->field3C;
     if (self->field14 > 0.0f && time > self->field14) {
         if (self->next) {
-            AnimTimer* next = fn_8013031C(self->next);
+            AnimTimer* next = GetNext__9CAnimLinkFv(self->next);
             if (next) {
-                float frame = fn_800F9D24(next, time - self->field14);
+                float frame = GetFrame__10CAnimTimerCFf(next, time - self->field14);
                 return frame;
             }
         }
@@ -72,7 +72,7 @@ float fn_800F9D24(const AnimTimer* self, float seconds) {
 
 // 0x800F9F5C CAnimTimer::CAnimTimer
 AnimTimer* fn_800F9F5C(AnimTimer* self) {
-    fn_8013046C(self);
+    __ct__14CAnimLinkTokenFv(self);
     self->methods = lbl_802AF390;
     self->frame = 0;
     self->rate = 24.0f;
@@ -91,7 +91,7 @@ AnimTimer* fn_800F9F5C(AnimTimer* self) {
 }
 
 // 0x800F9FE8 CAnimTimer::CAnimTimer
-AnimTimer* fn_800F9FE8(AnimTimer* self, const AnimTimer* other) {
+AnimTimer* __ct__10CAnimTimerFRC10CAnimTimer(AnimTimer* self, const AnimTimer* other) {
     self->methods = lbl_802B1730;
     self->next = other->next;
     self->methods = lbl_802AF390;
@@ -112,15 +112,15 @@ AnimTimer* fn_800F9FE8(AnimTimer* self, const AnimTimer* other) {
 }
 
 // 0x800FA078 CAnimTimer::~CAnimTimer
-void fn_800FA078(AnimTimer* self, int flags) {
+void __dt__10CAnimTimerFv(AnimTimer* self, int flags) {
     self->methods = lbl_802AF390;
     fn_800FA144(self);
-    fn_80130488(self, 0);
+    __dt__14CAnimLinkTokenFv(self, 0);
     if (flags & 1) __dl__19CGameClassAllocatorPv(self);
 }
 
 // 0x800FA0D0 CAnimTimer::Init
-void fn_800FA0D0(AnimTimer* self) {
+void Init__10CAnimTimerFv(AnimTimer* self) {
     self->frame = 0;
     self->rate = 24.0f;
     self->frameCount = 0;
@@ -134,7 +134,7 @@ void fn_800FA0D0(AnimTimer* self) {
     self->looping = 0;
     self->loopFrame = 0;
     self->loopStart = 0;
-    fn_801304E4(self);
+    Init__14CAnimLinkTokenFv(self);
 }
 
 // 0x800FA144 CAnimTimer::Clear
@@ -152,7 +152,7 @@ void fn_800FA144(AnimTimer* self) {
 
 // 0x800FA194 CAnimTimer::AddLink
 static inline void construct(AnimTimer* self) {
-    fn_8013046C(self);
+    __ct__14CAnimLinkTokenFv(self);
     self->methods = lbl_802AF390;
     self->frame = 0;
     self->rate = 24.0f;
@@ -168,17 +168,17 @@ static inline void construct(AnimTimer* self) {
     self->field38 = 0.0f;
     self->field3C = 0.0f;
 }
-void fn_800FA194(AnimTimer* self, AnimLinkToken* link) {
+void AddLink__10CAnimTimerFP14CAnimLinkToken(AnimTimer* self, AnimLinkToken* link) {
     if (!self->next) {
         AnimTimer* timer = (AnimTimer*)__nw__19CGameClassAllocatorUi(sizeof(AnimTimer));
         construct(timer);
         self->next = timer;
     }
-    fn_801306B4(self->next, link, 100);
+    AddLink__9CAnimLinkFP14CAnimLinkTokenUi(self->next, link, 100);
 }
 
 // 0x800FA248 CAnimTimer::LoopAtFrame
-void fn_800FA248(void* part, void* value) {
+void LoopAtFrame__10CAnimTimerFi(void* part, void* value) {
     void** fields = static_cast<void**>(part);
     void* previous = fields[3];
     fields[10] = value;
@@ -203,5 +203,5 @@ void fn_800FA260(AnimTimer* self) {
 extern const float lbl_8026AB74[] = {0.0001f, 0.0f};
 
 // 0x800FA2F0 fn_800FA2F0
-float fn_800FA2F0(const AnimTimer* self, float time) { return fn_800F9D24(self, time - self->time); }
+float fn_800FA2F0(const AnimTimer* self, float time) { return GetFrame__10CAnimTimerCFf(self, time - self->time); }
 }

@@ -25,7 +25,7 @@ struct Vec40 {
 
 extern "C" {
 Vec3 WorldDirection__6CActorCFRC7vector3(const void* actor, const Vec3& dir);
-int fn_800D3C0C(void* obj, void* arg1, const Vec3* origin, const Vec3* delta, int flags, float radius);
+int FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3fUi(void* obj, void* arg1, const Vec3* origin, const Vec3* delta, int flags, float radius);
 
 Entry40* fn_80167288(const Vec40* vec, void* arg1, const void* actor, const Vec3* pos, void* obj) {
     Entry40* found = 0;
@@ -46,7 +46,7 @@ Entry40* fn_80167288(const Vec40* vec, void* arg1, const void* actor, const Vec3
         delta.y = dy;
         delta.z = dz;
 
-        if (fn_800D3C0C(obj, arg1, origin, &delta, 64, it->m_04->radius) != 0) {
+        if (FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3fUi(obj, arg1, origin, &delta, 64, it->m_04->radius) != 0) {
             found = it;
         }
         it++;

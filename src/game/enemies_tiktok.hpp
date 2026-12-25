@@ -196,7 +196,7 @@ void AddGoalNode__8CNavDataFi(NavData*, int);
 int DoAStarPathfind__8CNavDataFiP6CActor(NavData*, int, CreatureCore*);
 void FillPathfindList__8CNavDataFPii(NavData*, int*, int);
 
-void fn_800CB864(ActorBase*, int, int, float);
+void SetHealth__6CActorFfii(ActorBase*, int, int, float);
 float fn_80196D34(PlayerActor*);
 void fn_801CE478(CreatureCore*, PlayerActor*);
 void fn_8019945C(PlayerActor*, const Vec3&, int, float);

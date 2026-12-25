@@ -42,7 +42,7 @@ public:
         : field0(0), field2(0), field4(0.0f), field8(0), field12(0), field16(0), field20(0), field24(0), field36(0.0f), field40(0), field42(0),
           field44(0), field48(0) {}
     virtual ~CMorph();  // 52: table of virtual functions
-    void Load(Iff* file) __asm__("fn_800FC198");
+    void Load(Iff* file) __asm__("Load__Q25Morph12CMorphStreamFR3Iff");
 };
 
 extern "C" {
@@ -77,7 +77,7 @@ void fn_800ABE8C(CMorphPAKFileData* self);
 CResourceManager* fn_800ABD68(void* self, CMemoryManager* memory);
 
 // AsyncCallback
-void fn_800ABAD4(const char* data, int size, int index) {
+void AsyncCallback__21CMorphResourceManagerFPCvUiPv(const char* data, int size, int index) {
     CMemoryManager* memory = lbl_802A6288->memory;
     memory->BeginCount();
     void* handle = memory->Allocate(sizeof(CMorph));
@@ -118,7 +118,7 @@ void fn_800ABD10() {
 // Constructor
 CResourceManager* fn_800ABD68(void* storage, CMemoryManager* memory) {
     ManagerWords* self = static_cast<ManagerWords*>(storage);
-    fn_8023B950(self, memory, 1000, fn_800ABAD4);
+    fn_8023B950(self, memory, 1000, AsyncCallback__21CMorphResourceManagerFPCvUiPv);
     self->table = lbl_802AA920;
     return reinterpret_cast<CResourceManager*>(self);
 }

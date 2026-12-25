@@ -12,7 +12,7 @@ struct Target {
     void* s1;
 };
 
-void* fn_801638E4(Target* self) {
+void* __ct__21CRespawnGameLinkEventFv(Target* self) {
     __ct__10CLinkEventFv(self);
     self->vtable = &lbl_802B3C80;
     self->s2 = m_EmptyData__Q25x_std6string;

@@ -133,7 +133,7 @@ void fn_801C3900(BaseCreatureTable* self, int flags) {
     destroyPointer(&self->target.actor, 2);
     destroyPointer(&self->target1312.actor, 2);
     if (self->overlay)
-        fn_8020D00C(self->overlay, 3);
+        __dt__16CSimpleAnimationFv(self->overlay, 3);
     delete self->heightTask;
     delete self->depthTask;
     destroyPointer(&self->actor1196, 2);
@@ -200,7 +200,7 @@ void fn_801C3A0C(BaseCreature* self) {
         UseGroundInfo__6CActorFi(self, 1);
         float reach = self->animation->value36;
         if (reach > 0.0f) {
-            fn_800C2D8C(self, 1);
+            UseStep__6CActorFi(self, 1);
             StepNow(self)->reach = reach;
             StepNow(self)->height = reach;
         }
@@ -318,7 +318,7 @@ int sym_CCreature_SetMode(BaseCreature* self, int mode) {
         if (again || self->countdown.expired || (self->times.stun.IsUnlimited() && self->animationDone) || self->V155(mode)) {
             SetModeFinished(self, 0);
             if (again)
-                fn_800D4634(self, 0);
+                SetMode__6CActorFi(self, 0);
         } else
             return 0;
         if (mode != 8 && mode != 9 && mode != 10)
@@ -329,12 +329,12 @@ int sym_CCreature_SetMode(BaseCreature* self, int mode) {
     }
     if (self->Setting(8) && mode == 2)
         return self->V126();
-    return fn_800D4634(self, mode);
+    return SetMode__6CActorFi(self, mode);
 }
 
 // 0x801C4A18 (2668 bytes)
 void fn_801C4A18(BaseCreature* self, float time) {
-    fn_800C2D8C(self, StepOf(self) && GroundOf(self) && GroundOf(self)->kind && !IsOnGround(self));
+    UseStep__6CActorFi(self, StepOf(self) && GroundOf(self) && GroundOf(self)->kind && !IsOnGround(self));
     bool over = false;
     Animation* animation = self->animation;
     if (self->timer928 > 0.0f) {
@@ -394,7 +394,7 @@ void fn_801C4A18(BaseCreature* self, float time) {
     Add(self->push, movement);
     if (Exists(self->overlay) && self->overlay->IsSetup()) {
         Turning turn;
-        if (updateAnimation(self->overlay, movement, turn, fn_800D65D8(self) * time) == 3)
+        if (updateAnimation(self->overlay, movement, turn, AnimationMultiplier__6CActorCFv(self) * time) == 3)
             self->V149();
         else
             Add(self->push, WorldDirection__6CActorCFRC7vector3(self, movement));
@@ -476,7 +476,7 @@ void fn_801C5484(BaseCreature* self, float time) {
             if (IsDead(self))
                 self->V60();
             else
-                fn_800CB864(self, 1, 1, 0.0f);
+                SetHealth__6CActorFfii(self, 1, 1, 0.0f);
         } else
             self->fallTime += time;
     }
@@ -493,12 +493,12 @@ void sym_CCreature_HandleEntryIntoWater(BaseCreature* self) {
         self->V60();
     } else if (Mode(self) == 10 || Mode(self) == 9) {
         const float slower = 0.3f;
-        fn_800CB864(self, 1, 0, 0.0f);
+        SetHealth__6CActorFfii(self, 1, 0, 0.0f);
         self->dying = 1;
-        sym_CActor_SetAnimationMultiplier(self, 1, fn_800D65D8(self) * slower);
+        sym_CActor_SetAnimationMultiplier(self, 1, AnimationMultiplier__6CActorCFv(self) * slower);
     } else {
         self->dying = 1;
-        fn_800CB864(self, 1, 1, 0.0f);
+        SetHealth__6CActorFfii(self, 1, 1, 0.0f);
     }
     BaseSlots* player = __opP6CActor__Ct8safe_ptr1Z6CActor(&LevelOf(self)->player);
     if (player)
@@ -517,7 +517,7 @@ void fn_801C5934(BaseCreature* self) {
             model->SetTexture(-1);
         self->textured = !self->textured;
     }
-    fn_800C812C(self);
+    Render__6CActorFv(self);
 }
 
 // 0x801C5A20 (176 bytes)

@@ -12,7 +12,7 @@ struct Base {
     char item[4];
 };
 
-void* fn_80163B5C(Base* self) {
+void* __ct__28CSpawnOnLevelReloadLinkEventFv(Base* self) {
     __ct__10CLinkEventFv(self);
     self->str = m_EmptyData__Q25x_std6string;
     self->vtable = &lbl_802B3BF0;

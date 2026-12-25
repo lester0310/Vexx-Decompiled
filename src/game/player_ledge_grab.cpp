@@ -257,8 +257,8 @@ int fn_800449D4(const Controllers*);
 void fn_800D0570(UpdatedPlayer*, const CJoystick&);
 int fn_800D2424(UpdatedPlayer*);
 void fn_800D4588(UpdatedPlayer*, int);
-void fn_800D5F98(UpdatedPlayer*, int);
-void fn_800D5FD4(UpdatedPlayer*);
+void SetJoystickNumber__6CActorFi(UpdatedPlayer*, int);
+void ReleaseJoystick__6CActorFv(UpdatedPlayer*);
 void fn_80166250(void*, float, Level*);
 void fn_801667E0(void*, float);
 void fn_80168B1C(UpdatedPlayer*, float);
@@ -320,7 +320,7 @@ inline Vec3 AnglesOf(const Rotation& r) {
 inline void SetController(UpdatedPlayer* self, int number) {
     fn_800D0570(self, CJoystick(number));
     self->joystick = CJoystick(number);
-    fn_800D5F98(self, number + 1);
+    SetJoystickNumber__6CActorFi(self, number + 1);
     CJoystick unused(number);
 }
 
@@ -338,7 +338,7 @@ void fn_801690A8(UpdatedPlayer* self, float dt) {
             else
                 SetController(self, number);
             if (!wasControlled)
-                fn_800D5FD4(self);
+                ReleaseJoystick__6CActorFv(self);
         }
     }
 

@@ -21,7 +21,7 @@ any other function, still fails the gate.
 | `fn_80203244` | `0x80203244` | `src/game/enemies_world_combat_tail.cpp` | 70 of 165 | Paired-single skinning, one bone for each vertex |
 | `fn_802034D8` | `0x802034D8` | `src/game/enemies_world_combat_tail.cpp` | 130 of 251 | The same with two bones |
 | `fn_802038C4` | `0x802038C4` | `src/game/enemies_world_combat_tail.cpp` | 205 of 331 | The same with three bones |
-| `fn_800F5454` | `0x800F5454` | `src/game/skeleton.cpp` | 150 of 1749 | Paired-single matrix product, one inline helper of 50 instructions used three times |
+| `Evaluate__Q24Anim9CSkeletonCFP7matrix4RC7matrix4iPPCQ24Anim15CSkeletonStreamPPCQ24Anim11CStreamDataPQ24Anim16CEvaluatedStreamPQ24Anim16CEvaluatedStreamfPQ24Anim13CBoneOverride` | `0x800F5454` | `src/game/skeleton.cpp` | 150 of 1749 | Paired-single matrix product, one inline helper of 50 instructions used three times |
 
 Everything else in these functions is C++. The square roots live in two inline
 helpers, `PairedSqrtEstimate` and `PairedInvSqrt`. The four skinning functions were approved on 2026-12-24 by the coordinating
@@ -223,7 +223,7 @@ approved these eight functions on 2026-12-22. Every function is assembly in full
   at `0x80136A24`. It is not a valid PowerPC instruction, so it stops the console.
 - No C++ statement compiles to it. It is reached only when the size drops to zero.
 
-### Bone matrices (`fn_800F5454`)
+### Bone matrices (`Evaluate__Q24Anim9CSkeletonCFP7matrix4RC7matrix4iPPCQ24Anim15CSkeletonStreamPPCQ24Anim11CStreamDataPQ24Anim16CEvaluatedStreamPQ24Anim16CEvaluatedStreamfPQ24Anim13CBoneOverride`)
 
 - The same 50 instructions stand in three places of the function, in the same order and on the same registers `f0`-`f13`. The compiler does not repeat its
   register choice like that in different surroundings.

@@ -26,7 +26,7 @@ typedef CPredefined<CLinkEvent, unsigned char> PredefinedEvent;
 extern const PredefinedEvent lbl_8025BFF4[84];  // in link_event_names.cpp
 
 void fn_800CBEBC(CActor* actor);  // Fall__6CActorFv
-void fn_800CBBA0(CActor* actor);
+void Hold__6CActorFf(CActor* actor);
 void Release__6CActorFv(CActor* actor);
 
 const char* x_strchr__FPCcc(const char* text, char character);
@@ -36,17 +36,17 @@ int fn_800D6180(const CActor* actor);
 
 CLinkEvent* fn_8006B9F0(void* memory, const CActorCall* descriptor);
 CLinkEvent* fn_8006BA44(void* memory, const CActorCall* descriptor);
-CLinkEvent* fn_8006BD2C(void* memory, int);
-CLinkEvent* fn_8006BF3C(void* memory, int);
-CLinkEvent* fn_8006C0F4(void* memory, int);
+CLinkEvent* __ct__28CLinkEventToStartOrStopTimerFi(void* memory, int);
+CLinkEvent* __ct__20CLinkEventToActivateFi(void* memory, int);
+CLinkEvent* __ct__28CLinkEventToChangeVisibilityFi(void* memory, int);
 CLinkEvent* fn_8006C1A4(void* memory, int);
-CLinkEvent* fn_8006C254(void* memory, int);
-CLinkEvent* fn_8006E108(void* memory);
+CLinkEvent* __ct__23CLinkEventToTurnOnOrOffFi(void* memory, int);
+CLinkEvent* __ct__29CLinkEventToChangeHistoryItemFv(void* memory);
 
 // The first constants of the file in retail
 extern const char lbl_8025B9D4[] = "";
 extern const CActorCall lbl_8025B9D8 = {0, -1, fn_800CBEBC};
-extern const CActorCall lbl_8025B9E0 = {0, -1, fn_800CBBA0};
+extern const CActorCall lbl_8025B9E0 = {0, -1, Hold__6CActorFf};
 extern const CActorCall lbl_8025B9E8 = {0, -1, Release__6CActorFv};
 
 // 0x80058134 (284 bytes): writes one text for each "<...>" part, without the other "<...>" parts
@@ -607,7 +607,7 @@ inline CLinkEvent* MakeEventToFall__Fv() {
 
 // 0x8005A128 (44 bytes): fn_8005A128
 inline CLinkEvent* fn_8005A128() {
-    return fn_8006BF3C(__nw__19CGameClassAllocatorUi(0x38), 0);
+    return __ct__20CLinkEventToActivateFi(__nw__19CGameClassAllocatorUi(0x38), 0);
 }
 
 // 0x8005A154 (68 bytes): MakeEventToHold__Fv
@@ -624,17 +624,17 @@ inline CLinkEvent* MakeEventToRelease__Fv() {
 
 // 0x8005A1DC (44 bytes): fn_8005A1DC
 inline CLinkEvent* fn_8005A1DC() {
-    return fn_8006BD2C(__nw__19CGameClassAllocatorUi(0x34), 1);
+    return __ct__28CLinkEventToStartOrStopTimerFi(__nw__19CGameClassAllocatorUi(0x34), 1);
 }
 
 // 0x8005A208 (44 bytes): fn_8005A208
 inline CLinkEvent* fn_8005A208() {
-    return fn_8006BD2C(__nw__19CGameClassAllocatorUi(0x34), 0);
+    return __ct__28CLinkEventToStartOrStopTimerFi(__nw__19CGameClassAllocatorUi(0x34), 0);
 }
 
 // 0x8005A234 (44 bytes): fn_8005A234
 inline CLinkEvent* fn_8005A234() {
-    return fn_8006C0F4(__nw__19CGameClassAllocatorUi(0x30), 0);
+    return __ct__28CLinkEventToChangeVisibilityFi(__nw__19CGameClassAllocatorUi(0x30), 0);
 }
 
 // 0x8005A260 (44 bytes): fn_8005A260
@@ -644,7 +644,7 @@ inline CLinkEvent* fn_8005A260() {
 
 // 0x8005A28C (44 bytes): fn_8005A28C
 inline CLinkEvent* fn_8005A28C() {
-    return fn_8006C254(__nw__19CGameClassAllocatorUi(0x30), 0);
+    return __ct__23CLinkEventToTurnOnOrOffFi(__nw__19CGameClassAllocatorUi(0x30), 0);
 }
 
 // 0x8005A2B8 (44 bytes): fn_8005A2B8
@@ -654,22 +654,22 @@ inline CLinkEvent* fn_8005A2B8() {
 
 // 0x8005A2E4 (44 bytes): fn_8005A2E4
 inline CLinkEvent* fn_8005A2E4() {
-    return fn_8006C254(__nw__19CGameClassAllocatorUi(0x30), 1);
+    return __ct__23CLinkEventToTurnOnOrOffFi(__nw__19CGameClassAllocatorUi(0x30), 1);
 }
 
 // 0x8005A310 (44 bytes): fn_8005A310
 inline CLinkEvent* fn_8005A310() {
-    return fn_8006C0F4(__nw__19CGameClassAllocatorUi(0x30), 1);
+    return __ct__28CLinkEventToChangeVisibilityFi(__nw__19CGameClassAllocatorUi(0x30), 1);
 }
 
 // 0x8005A33C (44 bytes): fn_8005A33C
 inline CLinkEvent* fn_8005A33C() {
-    return fn_8006BF3C(__nw__19CGameClassAllocatorUi(0x38), 1);
+    return __ct__20CLinkEventToActivateFi(__nw__19CGameClassAllocatorUi(0x38), 1);
 }
 
 // 0x8005A368 (40 bytes): MakeEventToChangeHistory__Fv
 inline CLinkEvent* MakeEventToChangeHistory__Fv() {
-    return fn_8006E108(__nw__19CGameClassAllocatorUi(0x40));
+    return __ct__29CLinkEventToChangeHistoryItemFv(__nw__19CGameClassAllocatorUi(0x40));
 }
 
 // 0x8005A390 (44 bytes): fn_8005A390

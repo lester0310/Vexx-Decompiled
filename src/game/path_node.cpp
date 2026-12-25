@@ -43,7 +43,7 @@ void fn_800797D4(Argument0_fn_800796C4* argument0, float x, float y, float z) {
     self->orientation.SetAngles(angles);
 }
 
-PathNode* fn_800799C4(Parser* parser) {
+PathNode* CreateByParsing__9CPathNodeFR15CTextFileParser(Parser* parser) {
     PathNode* node = _g_Game->CreatePathNode();
     Print__7CDebugIFiPCce(lbl_80309C16, 0, "Loading path node...\n");
     int depth = parser->Depth();
@@ -143,7 +143,7 @@ void SetTime__9CPathNodeFf(PathNode* argument0, float number1) {
     argument0->duration = number1;
 }
 
-int fn_80079C30(PathNode* self, Parser* parser) {
+int ParseProperty__9CPathNodeFR15CTextFileParser(PathNode* self, Parser* parser) {
     int isUsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80261388)) {
         isUsed = 1;

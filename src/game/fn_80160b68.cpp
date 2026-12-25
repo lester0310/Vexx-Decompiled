@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_80160b68
 // Address: 0x80160B68 - 0x80161050 (size 0x4E8)
-// Symbol: fn_80160B68 (fn_80160B68)
+// Symbol: Apply__21CSpecialCaseLinkEventCFP6CActorP6CActorP6CActor (Apply__21CSpecialCaseLinkEventCFP6CActorP6CActorP6CActor)
 // Suggested PS2 name: CSpecialCaseLinkEvent::Apply(CActor*, CActor*, CActor*) const
 
 struct dynamic_cast_info_type {
@@ -131,7 +131,7 @@ void DeterminePauseMenuHintText(const CSpecialCaseLinkEvent* self, CActor* a1, C
 void fn_801986D8(CActor*);
 void LogWarning__5CGameFPCce(void* game, const char* msg, ...);
 void CorrectWorldAndHeartCounters(const CSpecialCaseLinkEvent* self, CActor* actor, bool flag);
-void fn_80161D70(const CSpecialCaseLinkEvent* self, CActor* a1, CActor* a2);
+void AdjustCreditTextTimer__21CSpecialCaseLinkEventCFR6CActorR6CActor(const CSpecialCaseLinkEvent* self, CActor* a1, CActor* a2);
 void SetGlobalFingerToSelectedHeartActor(const CSpecialCaseLinkEvent* self, CActor* a1, int mode);
 void SetHideTime__6CActorFf(CActor* actor, float val);
 void fn_8024FD70(void*);
@@ -142,7 +142,7 @@ char* FindLevelByFileName__5CGameCFPCc(void* game, const char* filename);
 void fn_80043490(void* game, char* level);
 }
 
-extern "C" void fn_80160B68(const CSpecialCaseLinkEvent* self, CActor* unused, CActor* source, CActor* target) {
+extern "C" void Apply__21CSpecialCaseLinkEventCFP6CActorP6CActorP6CActor(const CSpecialCaseLinkEvent* self, CActor* unused, CActor* source, CActor* target) {
     void* game = _g_JinxedGame;
     char* level = target->m_level;
 
@@ -181,7 +181,7 @@ extern "C" void fn_80160B68(const CSpecialCaseLinkEvent* self, CActor* unused, C
         break;
 
     case 5:
-        fn_80161D70(self, source, target);
+        AdjustCreditTextTimer__21CSpecialCaseLinkEventCFR6CActorR6CActor(self, source, target);
         break;
 
     case 6:

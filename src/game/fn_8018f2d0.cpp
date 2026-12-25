@@ -13,7 +13,7 @@ extern float lbl_8027C4DC;   // 0.5f
 extern float lbl_8027C4E0;   // 0.08f
 
 extern "C" {
-    matrix4* fn_800C8F28(void*, matrix4*);
+    matrix4* RenderMatrix__6CActorCFR7matrix4(void*, matrix4*);
     float x_cos__Ff(float);
     float x_sin__Ff(float);
 }
@@ -45,7 +45,7 @@ static inline void scaleRows(matrix4* m, float x, const float* p, const float* q
 extern "C" {
     matrix4* fn_8018F2D0(void* self, matrix4* out) {
         matrix4 mat;
-        *out = *fn_800C8F28(self, &mat);
+        *out = *RenderMatrix__6CActorCFR7matrix4(self, &mat);
 
         float val = *(float*)((char*)self + 3484);
         if (val > lbl_8027C4D0) {

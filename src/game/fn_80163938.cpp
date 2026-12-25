@@ -9,7 +9,7 @@ const char* DataFileName__5CGameCFPCc(void*, const char*);
 void __as__Q25x_std6stringFPCc(void*, const char*);
 void RemovePathLead__5CGameFRQ25x_std6string(void*);
 
-int fn_80163938(char* self, char* parser) {
+int ParseProperty__21CRespawnGameLinkEventFR15CTextFileParser(char* self, char* parser) {
     int ret;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802767C4)) {
         char* vtbl = *(char**)parser;

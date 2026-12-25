@@ -1,12 +1,12 @@
 
 extern "C" {
 void fn_80168B1C(void*);
-void fn_800D6F20(void*, float);
+void UpdateDuringPerformance__6CActorFf(void*, float);
 
 
 void fn_8019854C(void* self, float dt) {
     fn_80168B1C(self);
-    fn_800D6F20(self, dt);
+    UpdateDuringPerformance__6CActorFf(self, dt);
 }
 
 }

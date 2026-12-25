@@ -292,7 +292,7 @@ struct Widget {
     WidgetMethods* call() { return (WidgetMethods*)this; }
 };
 extern "C" {
-void fn_800D3F98(Actor*, float);
+void SetTimer__6CActorFf(Actor*, float);
 extern const char lbl_802ADCE8[], lbl_802AE630[];
 }
 struct TextMessageList { int allocator; Widget **first, **last, **capacity; };
@@ -308,7 +308,7 @@ void* __ct__7CWidgetFUiPCc(void*, unsigned, const char*);
 Widget* fn_800EEB20(Widget* self, const char* text, float seconds, float scale, int color, float x, int horizontal, float y, int vertical) {
     __ct__7CWidgetFUiPCc(self, 0x400000, text);
     self->methods = lbl_802AE630;
-    if (seconds >= 0.0f) fn_800D3F98((Actor*)self, seconds);
+    if (seconds >= 0.0f) SetTimer__6CActorFf((Actor*)self, seconds);
     float across, down;
     switch (horizontal) {
     case 0:

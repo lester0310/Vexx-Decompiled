@@ -118,7 +118,7 @@ struct CMelee {
 extern "C" {
 extern DebugFlag lbl_8030A908;
 
-int fn_800D3DC0(CActor*, vector3*, void*, float, int);
+int ClosestPartWhichIntersectsSphere__6CActorCFR7vector3RC7vector3fUi(CActor*, vector3*, void*, float, int);
 void Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(CCollision*, int, int);
 void fn_80165884(CMelee*, CActor*, CActor*, void*);
 
@@ -135,7 +135,7 @@ void fn_80165618(CMelee* self, void* segment, CActor* attacker, CActor* target) 
         return;
     }
     vector3 position;
-    int bone = fn_800D3DC0(target, &position, segment, radius, 64);
+    int bone = ClosestPartWhichIntersectsSphere__6CActorCFR7vector3RC7vector3fUi(target, &position, segment, radius, 64);
     if (bone < 0) {
         return;
     }

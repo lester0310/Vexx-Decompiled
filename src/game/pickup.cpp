@@ -37,7 +37,7 @@ extern const char lbl_80268D28[] = "";
 void* __nw__FUi(unsigned);
 Actor* __ct__6CActorFPCcPCcPCc_800BA2D4(Actor*, const char*, const char*, const char*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const CProperty*);
-int fn_800C9194(Actor*, Parser*);
+int ParseProperty__6CActorFR15CTextFileParser(Actor*, Parser*);
 Actor* fn_800E2520(Actor* self, const char* name, const char* type, const char* tag);
 void fn_800E2564(Actor* self);
 extern const char lbl_802AC338[];
@@ -65,7 +65,7 @@ extern const CProperty lbl_80268D2C[] = {
 int fn_800E257C(Actor* self, Parser* parser) {
     int found = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80268D2C)) found = 1;
-    else if (fn_800C9194(self, parser)) found = 1;
+    else if (ParseProperty__6CActorFR15CTextFileParser(self, parser)) found = 1;
     return found;
 }
 

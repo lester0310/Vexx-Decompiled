@@ -34,7 +34,7 @@ void sym_CCreature_PlayerBounceOffOfHeadEffect(Creature* self, PlayerActor* play
 void fn_801C84A0(Creature* self, PlayerActor* player) {
     if (player->bounceKind == 2 && !IsKind(self, 64)) {
         self->dying = 1;
-        fn_800CB864(self, 1, 1, 0.0f);
+        SetHealth__6CActorFfii(self, 1, 1, 0.0f);
         return;
     }
     float feet = player->Position().y - fn_80196D34(player);
@@ -65,7 +65,7 @@ void fn_801C88B8(Creature* self, Creature* other, ActorContact* contact, void* r
     if (contact->surface && (contact->surface->flags & 8) && contact->surface->damage > 0.0f && !IsKind(self, 64)) {
         self->dying = 1;
         if (!IsDead(self))
-            fn_800CB864(self, 1, 1, 0.0f);
+            SetHealth__6CActorFfii(self, 1, 1, 0.0f);
         else
             self->V60();
         return;
@@ -209,7 +209,7 @@ void fn_801C9754(Creature* self, Hit* hit, int b) {
             self->dying = self->HealthPoints() - damage <= 0.0f && !self->V211(kind);
         float before = self->HealthPoints();
         hit->damage = damage;
-        fn_800CB9A0(self, hit, b);
+        HandleDamage__6CActorFR11CDamageInfoi(self, hit, b);
         hurt = self->HealthPoints() < before;
         if (hurt) {
             self->contactTimer = self->contactInterval;
@@ -227,7 +227,7 @@ void fn_801C9A50(Creature* self) {
     if (self->dying && !self->byte942) {
         SetModeFinished(self, 0);
         self->V141();
-        fn_800D412C(self);
+        HandleDeath__6CActorFv(self);
         self->byte942 = 1;
         if (!IsKind(self, 64) && IsKind(self, 32)) {
             Creature* listener = static_cast<Creature*>(__opP6CActor__Ct8safe_ptr1Z6CActor(&reinterpret_cast<const ListeningLevel*>(self->level)->listener));

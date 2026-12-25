@@ -49,7 +49,7 @@ void fn_801CA94C(Creature* self) {
 void fn_801CAAA4(Creature* self) {
     self->StartCountdown(self->range704.Pick());
     CopyTarget(self->target, self->target1312);
-    fn_800D4620(self, lbl_802843EC);
+    SetModeTaskList__6CActorFPCPFR6CActor_i(self, lbl_802843EC);
     self->bodyScale = 1.0f;
     void* effect = self->V153();
     if (effect)
@@ -65,7 +65,7 @@ void fn_801CAC00(Creature* self) {
     self->StartCountdown(self->range712.Pick());
     fn_801CF914(self, player);
     CopyTarget(self->target, self->target1312);
-    fn_800D4620(self, lbl_80284400);
+    SetModeTaskList__6CActorFPCPFR6CActor_i(self, lbl_80284400);
     self->bodyScale = 1.0f;
     void* effect = self->V151();
     if (effect)
@@ -222,7 +222,7 @@ void fn_801CBA50(Creature* self, float time) {
             self->V60();
         } else if (self->AnimationHas(0x180)) {
             self->dying = 1;
-            fn_800CB864(self, 1, 1, 0.0f);
+            SetHealth__6CActorFfii(self, 1, 1, 0.0f);
         } else {
             self->V108();
         }
@@ -312,14 +312,14 @@ void fn_801CC0F8(Creature* self) {
 const Matrix4& fn_801CC2F4(Creature* self, Matrix4& matrix) {
     if (self->value1284 <= 0.5f) {
         Matrix4 space;
-        matrix = fn_800C8F28(self, space);
+        matrix = RenderMatrix__6CActorCFR7matrix4(self, space);
         float height = (x_cos__Ff(2.0f * self->value1284 * 6.2831855f) + 1.0f) * 0.5f * (1.0f - self->value1288) + self->value1288;
         float width = 1.0f - height + 1.0f;
         Vec3 scale(width, height, width);
         Stretch(matrix, scale);
         return matrix;
     } else {
-        return fn_800C8F28(self, matrix);
+        return RenderMatrix__6CActorCFR7matrix4(self, matrix);
     }
 }
 }

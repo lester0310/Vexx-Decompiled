@@ -7,7 +7,7 @@ extern const float lbl_8026B008, lbl_8026B00C, lbl_8026B018, lbl_8026B01C, lbl_8
 void __builtin_vec_delete(void*);
 void __builtin_delete(void*);
 
-void fn_800FC780(MorphLayer* layer, float delta) {
+void Update__Q25Morph10CLayerDataFf(MorphLayer* layer, float delta) {
     layer->time += delta;
     if (layer->time <= lbl_8026B008 || layer->time > layer->fadeIn + layer->hold + layer->fadeOut) {
         layer->weight = lbl_8026B008;
@@ -42,7 +42,7 @@ void __dt__Q25Morph17CMorphTargetsBaseFv(MorphTargets* self, int flags) {
     if (flags & 1) __builtin_delete(self);
 }
 
-void fn_800FC904(MorphTable* table) {
+void Reset__Q25Morph11CMorphTableFv(MorphTable* table) {
     for (int i = 0; i < table->count; ++i) {
         table->entries[i].count = 0;
         for (int j = 0; j < 4; ++j)
@@ -65,7 +65,7 @@ void fn_800FC968(MorphStream* stream, StreamData* data, float time) {
     }
 }
 
-void fn_800FCA10(MorphStream* stream, MorphTable* table, MorphTargets* targets, StreamData* data, int layer) {
+void Evaluate__Q25Morph12CMorphStreamCFRQ25Morph11CMorphTableRCQ25Morph17CMorphTargetsBaseRCQ24Anim11CStreamDatai(MorphStream* stream, MorphTable* table, MorphTargets* targets, StreamData* data, int layer) {
     float* first = 0;
     float* second = 0;
     MorphSubstream* sub = stream->streams;
@@ -86,7 +86,7 @@ void fn_800FCA10(MorphStream* stream, MorphTable* table, MorphTargets* targets, 
         a *= data->weight;
         float weight = a;
         if (weight >= lbl_8026B01C)
-            fn_800FBF80(table, sub, targets, weight, layer);
+            Add__Q25Morph11CMorphTableFRCQ25Morph15CMorphSubstreamRCQ25Morph17CMorphTargetsBasefi(table, sub, targets, weight, layer);
     }
 }
 
@@ -94,7 +94,7 @@ void fn_800FCB20(MorphStream* stream, MorphTable* table, MorphTargets* targets, 
     MorphSubstream* sub = stream->streams;
     for (int i = 0; i < stream->count; ++i, ++sub) {
         if (weight >= lbl_8026B020)
-            fn_800FBF80(table, sub, targets, weight, layer);
+            Add__Q25Morph11CMorphTableFRCQ25Morph15CMorphSubstreamRCQ25Morph17CMorphTargetsBasefi(table, sub, targets, weight, layer);
     }
 }
 }

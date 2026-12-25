@@ -73,7 +73,7 @@ void fn_800D4900(CarrierActor* a) {
     void* component = missing ? 0 : a->specialties->getBehaviour();
     if (component) Hold__9CCountersFi(a->behaviour());
 }
-void fn_800D4954(CarrierActor* a) {
+void ReleaseCounter__6CActorFi(CarrierActor* a) {
     int missing = a->noSpecialties();
     void* component = missing ? 0 : a->specialties->getBehaviour();
     if (component) Release__9CCountersFi(a->behaviour());
@@ -108,7 +108,7 @@ void SetCarrier__6CActorFP6CActor(CarrierActor* a, CarrierActor* next) {
     }
 }
 
-void fn_800D4ACC(CarrierActor* a) {
+void RemoveAllPassengers__6CActorFv(CarrierActor* a) {
     for (;;) {
         int missing = a->noAssociates();
         CarrierActor* first = missing ? 0 : a->associates->passenger();
@@ -116,9 +116,9 @@ void fn_800D4ACC(CarrierActor* a) {
         RemovePassenger__6CActorFP6CActor(a, a->passenger());
     }
 }
-int fn_800D4B30() { return 0; }
+int CheckForSpecialCarrier__6CActorCFv() { return 0; }
 
-void fn_800D4B38(CarrierActor* a, CarrierActor* old, CarrierActor* next) {
+void HandleCarrierChange__6CActorFP6CActorP6CActor(CarrierActor* a, CarrierActor* old, CarrierActor* next) {
     if (old != next) {
         if (old) old->methods->disembark.invoke(reinterpret_cast<char*>(old) + old->methods->disembark.offset, a);
         if (next && (next->flags & 1024))

@@ -20,7 +20,7 @@ struct TargetClass {
     float field_54;    // 0x54
 };
 
-TargetClass* fn_801630B4(TargetClass* self) {
+TargetClass* __ct__30CLinkEventToDisplayJinxMessageFv(TargetClass* self) {
     __ct__10CLinkEventFv(self);
     self->vtable = &lbl_802B3E00;
     self->str_data = m_EmptyData__Q25x_std6string;

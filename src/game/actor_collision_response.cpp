@@ -980,9 +980,9 @@ void fn_800C00D4(CActor& self, float time) {
 }
 
 extern "C" {
-// 0x800C01BC (216 bytes): fn_800C01BC
+// 0x800C01BC (216 bytes): UpdateMode__6CActorFf
 // Runs the functions of the current mode.
-void fn_800C01BC(CActor& self, float time) {
+void UpdateMode__6CActorFf(CActor& self, float time) {
     ModeState* state = self.State();
     if (state) {
         self.m_mode->m_time += time;
@@ -1029,7 +1029,7 @@ int CActor::ShouldBeCarriedBy(const CActor& other, const CCollision& collision) 
 extern "C" {
 extern float s_floorSlope __asm__("lbl_8030A040"); // the height of the normal of a floor
 extern float s_steepSlope __asm__("lbl_8030A044");
-float fn_800C13C0(CActor& self, CActor& other, const CCollision& collision, int flag);
+float Nudge__6CActorFR6CActorRC10CCollisioni(CActor& self, CActor& other, const CCollision& collision, int flag);
 }
 inline int HitsHollowPart(const CActor& self, const CActor& other, const CCollision& collision) {
     int result = 0;
@@ -1088,7 +1088,7 @@ void CActor::HandleCollisionToActor(CActor& other, CCollision& collision, CColli
         if (response.m_movesLeft) {
             // INFERRED: the test after the impact stands in both branches. The compiler merged the ends.
             if (response.m_flag || HasKind(other.m_mask540)) {
-                if (fn_800C13C0(*this, other, collision, response.m_flag) > 0.0f)
+                if (Nudge__6CActorFR6CActorRC10CCollisioni(*this, other, collision, response.m_flag) > 0.0f)
                     movesLeft = 1;
                 else {
                     vector3 movement = collision.LeftOverMovement();
@@ -1190,7 +1190,7 @@ vector3 CActor::ZAxisInWorld() const {
 }
 
 extern "C" {
-// 0x800C13C0 (1832 bytes): fn_800C13C0
+// 0x800C13C0 (1832 bytes): Nudge__6CActorFR6CActorRC10CCollisioni
 float BounceBack__13CBasicPhysicsFPC13CBasicPhysicsRC7vector3ff(CPhysics* pushed, const CPhysics* other, const vector3& normal, float friction, float elasticity);
 float Nudge__13CBasicPhysicsFR13CBasicPhysicsRC7vector3ff(CPhysics* physics, CPhysics* other, const vector3& normal, float friction, float elasticity);
 // What a collision with a spinning object did
@@ -1202,7 +1202,7 @@ SpinResult fn_800C1AE8(CActor& self, CActor& other, const vector3& position, con
 SpinResult fn_800C23E4(CActor& self, CActor& other, const vector3& position, const vector3& normal, int flag);
 
 // Lets two actors act on each other after a collision
-float fn_800C13C0(CActor& self, CActor& other, const CCollision& collision, int flag) {
+float Nudge__6CActorFR6CActorRC10CCollisioni(CActor& self, CActor& other, const CCollision& collision, int flag) {
     float result = 0.0f;
     // One variable holds the friction of the material and then that of `self`: retail keeps both in f0 and
     // copies the first to `friction` (f1). With two values the compiler loads the first straight into f1.

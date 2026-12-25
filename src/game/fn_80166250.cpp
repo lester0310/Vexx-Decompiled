@@ -141,7 +141,7 @@ extern CDebugFlags lbl_8030A908;
 void fn_80166104(void* self, CBox* box);
 void fn_8004FE84(void* level, CQuickVector* actors, CBox* box, int mask);
 CActor* Player__6CLevelCFi(void* level, int index);
-int fn_800D3DC0(CActor* actor, vector3* hit, const vector3* pos, float radius, int mask);
+int ClosestPartWhichIntersectsSphere__6CActorCFR7vector3RC7vector3fUi(CActor* actor, vector3* hit, const vector3* pos, float radius, int mask);
 CActor** fn_80250748(CActor** first, CActor** last, CActor* const* value);
 void fn_8016527C(CPlayerAttack* attack, CActor* victim, vector3* hit, int bone, CPlayerObject* owner);
 CRecentAttack* fn_80250488(void* list, CRecentAttack* it);
@@ -208,7 +208,7 @@ extern "C" void fn_80166250(CRecentPlayerAttacks* self, float dt, void* level) {
                 if (!CanCollide(actor, player))
                     continue;
 
-                int bone = fn_800D3DC0(actor, &delta, &pos, radius, 0x40);
+                int bone = ClosestPartWhichIntersectsSphere__6CActorCFR7vector3RC7vector3fUi(actor, &delta, &pos, radius, 0x40);
                 if (bone < 0)
                     continue;
 

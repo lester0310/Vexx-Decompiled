@@ -13,7 +13,7 @@ void __dt_t8safe_ptr1Z6CActor(void*, int);
 short link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
 extern void* _g_JinxedGame;
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, int, int, int, int, int, int);
-void fn_800D3F30(void*);
+void HandleMessage__6CActorFP6CActoriPCvPCv(void*);
 }
 
 extern "C" int fn_80197484(char* self, void* arg2, int arg3) {
@@ -38,7 +38,7 @@ extern "C" int fn_80197484(char* self, void* arg2, int arg3) {
         break;
     }
     default:
-        fn_800D3F30(self);
+        HandleMessage__6CActorFP6CActoriPCvPCv(self);
         break;
     }
     return 0;

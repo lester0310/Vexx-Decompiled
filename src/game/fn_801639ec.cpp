@@ -11,7 +11,7 @@ struct Base {
     void* str;
 };
 
-void* fn_801639EC(Base* self) {
+void* __ct__13CHudLinkEventFv(Base* self) {
     __ct__10CLinkEventFv(self);
     self->str = m_EmptyData__Q25x_std6string;
     self->vtable = &lbl_802B3C50;

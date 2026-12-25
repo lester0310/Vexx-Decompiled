@@ -301,7 +301,7 @@ void Update__6CActorFf(CActor*, float);
 void End__6CActorFv(CActor*);
 void Begin__6CActorFv(CActor*);
 void fn_800D3670(CActor*, int);
-int fn_800C9194(CActor*, CTextFileParser&);
+int ParseProperty__6CActorFR15CTextFileParser(CActor*, CTextFileParser&);
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser&, void*, const CProperty*);
 CParticle* SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7vector3RC7radian3iUi(
     CActor*, const char* name, int relationship, int, int, int, int, const vector3& position, const vector3& angles, int, unsigned int);
@@ -516,20 +516,20 @@ inline CLightning::~CLightning() { instances.remove(this); }
 
 extern "C" {
 // 0x800E1C88 (72 bytes): Make__10CLightningFPCcPCcPCc
-inline CLightning* fn_800E1C88(const char* name, const char* type, const char* tag) { return new CLightning(name, type, tag); }
+inline CLightning* Make__10CLightningFPCcPCcPCc(const char* name, const char* type, const char* tag) { return new CLightning(name, type, tag); }
 
 // 0x800E1CD0 (104 bytes): ParseProperty__10CLightningFR15CTextFileParser
-inline int fn_800E1CD0(CLightning* self, CTextFileParser& parser) {
+inline int ParseProperty__10CLightningFR15CTextFileParser(CLightning* self, CTextFileParser& parser) {
     int found = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80268AF0))
         found = 1;
-    else if (fn_800C9194(self, parser))
+    else if (ParseProperty__6CActorFR15CTextFileParser(self, parser))
         found = 1;
     return found;
 }
 
 // 0x800E1D38 (64 bytes): Begin__10CLightningFv
-inline void fn_800E1D38(CLightning* self) {
+inline void Begin__10CLightningFv(CLightning* self) {
     Begin__6CActorFv(self);
     SetPosition__6CActorFRC7vector3(self, self->from->position);
 }
@@ -553,13 +553,13 @@ inline CLightning* fn_800E1DFC(CActor* actor) {
 }
 
 // 0x800E1E9C (64 bytes): SetActors__10CLightningFP6CActorP6CActor
-inline void fn_800E1E9C(CLightning* self, CActor* from, CActor* to) {
+inline void SetActors__10CLightningFP6CActorP6CActor(CLightning* self, CActor* from, CActor* to) {
     self->from.link(from);
     self->to.link(to);
 }
 
 // 0x800E1EDC (12 bytes): SetSpawnedBranchLifetimeRange__10CLightningFii
-inline void fn_800E1EDC(CLightning* self, int low, int high) {
+inline void SetSpawnedBranchLifetimeRange__10CLightningFii(CLightning* self, int low, int high) {
     self->minLifetime = low;
     self->maxLifetime = high;
 }

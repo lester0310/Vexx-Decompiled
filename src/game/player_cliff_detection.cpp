@@ -96,13 +96,13 @@ extern CFlashTexture lbl_8031CFD8[3];
 extern safe_ptr lbl_8031EAFC;
 
 int fn_801555B4(CGame*);
-CActor* fn_800D25C0(const CActor*);                                    // DrivingMachinePart
-CMachineConnection* fn_800D4DD4(const CActor*, const CActor*);         // FindMachineConnection
+CActor* DrivingMachinePart__6CActorCFv(const CActor*);                                    // DrivingMachinePart
+CMachineConnection* FindMachineConnection__6CActorCFP6CActor(const CActor*, const CActor*);         // FindMachineConnection
 void GetHotPoint__6CActorCFiR7matrix4(const CActor*, int, matrix4&);
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const safe_ptr*);
 const vector3& fn_800D2394(const CActor*);                             // scale
 void SetObjectToWorld__6CActorFRC7matrix4(CActor*, const matrix4&);                             // SetObjectToWorld
-void fn_800C812C(CActor*);                                             // CActor::Render
+void Render__6CActorFv(CActor*);                                             // CActor::Render
 void fn_80011B20(const matrix4*, const matrix4*);                      // DRAW_SetL2W
 }
 
@@ -172,9 +172,9 @@ static inline const CFlashTexture& FlashTexture(int i) { return lbl_8031CFD8[i];
 // Player Render: rides the hot point of the machine the player drives, flashes the texture while
 // invulnerable, then draws the actor.
 extern "C" void fn_8016859C(CPlayerObject* self) {
-    if (fn_800D25C0(self)) {
-        CActor* machine = fn_800D25C0(self);
-        CMachineConnection* link = fn_800D4DD4(machine, self);
+    if (DrivingMachinePart__6CActorCFv(self)) {
+        CActor* machine = DrivingMachinePart__6CActorCFv(self);
+        CMachineConnection* link = FindMachineConnection__6CActorCFP6CActor(machine, self);
         if (link && link->m_seat >= 0 && link->m_hotPoint >= 0) {
             matrix4 world;
             GetHotPoint__6CActorCFiR7matrix4(machine, link->m_hotPoint, world);
@@ -221,5 +221,5 @@ extern "C" void fn_8016859C(CPlayerObject* self) {
         }
     }
     CDrawScope scope;
-    fn_800C812C(self);
+    Render__6CActorFv(self);
 }

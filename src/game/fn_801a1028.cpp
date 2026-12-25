@@ -47,7 +47,7 @@ void fn_800D29A0(CActor*, CActor*);         // CActor::AddChild
 void fn_800D29F4(CActor*, CActor*);         // CActor::RemoveChild
 int fn_800D2424(CActor*);                   // CActor::JoystickIsActive
 int fn_800D247C(CActor*);
-void fn_800D5FD4(CActor*);                  // CActor::ReleaseJoystick
+void ReleaseJoystick__6CActorFv(CActor*);                  // CActor::ReleaseJoystick
 void fn_800D6044(CActor*);                  // CActor::RestoreJoystick
 CActor* Player__6CLevelCFi(const CLevel*, int);
 CActor* __rf__17safe_ptrCFv(const CActorLink*);
@@ -206,7 +206,7 @@ extern "C" void fn_801A1028(CTextMessageHandler* self, float elapsed) {
                     if (Player__6CLevelCFi(self->m_level, 0)->HasControl()) {
                         self->m_message->m_restoresJoystick = 1;
                     }
-                    fn_800D5FD4(Player__6CLevelCFi(self->m_level, 0));
+                    ReleaseJoystick__6CActorFv(Player__6CLevelCFi(self->m_level, 0));
                     fn_801A2EF8(self);
                 }
                 fn_80253484(m_Messages, m_Messages->begin());
@@ -251,7 +251,7 @@ extern "C" void fn_801A1028(CTextMessageHandler* self, float elapsed) {
                             if (Player__6CLevelCFi(self->m_level, 0)->HasControl()) {
                                 self->m_message->m_restoresJoystick = 1;
                             }
-                            fn_800D5FD4(Player__6CLevelCFi(self->m_level, 0));
+                            ReleaseJoystick__6CActorFv(Player__6CLevelCFi(self->m_level, 0));
                             fn_801A2EF8(self);
                         }
                     }

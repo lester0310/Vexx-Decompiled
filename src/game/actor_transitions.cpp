@@ -95,7 +95,7 @@ int fn_800D5944(TransitionActor* a, int id) {
     return anim ? 1 : 0;
 }
 
-void fn_800D59F4(TransitionActor* a, int source, int target, int* kind, float* duration, int* first, int* second) {
+void GetAnimationTransitionInfo__6CActorCFiiRQ25CMesh10eBlendTypeRfRiRi(TransitionActor* a, int source, int target, int* kind, float* duration, int* first, int* second) {
     if (a->type->custom) {
         *kind = a->type->kind;
         *duration = a->type->duration;

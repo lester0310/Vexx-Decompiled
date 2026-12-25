@@ -4,7 +4,7 @@ extern const float lbl_802820EC;
 
 void* __cl__Ct8safe_ptr1Z6CActor(void*);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
-void fn_800CB864(void*, int, int, float);
+void SetHealth__6CActorFfii(void*, int, int, float);
 void fn_801CE574(void*, void*, int, void*);
 
 void fn_801B60E4(void* self, void* a, int b, void* c) {
@@ -50,7 +50,7 @@ void fn_801B60E4(void* self, void* a, int b, void* c) {
         float f0 = (p2 != 0) ? p2[2] : lbl_802820E8;
         float& diff = frame.difference;
         diff = f13 - f0;
-        fn_800CB864(s, 1, 1, max__H1Zf_5x_stdRCX01T1_RCX01(*ref31, diff));
+        SetHealth__6CActorFfii(s, 1, 1, max__H1Zf_5x_stdRCX01T1_RCX01(*ref31, diff));
     }
 
 exit:

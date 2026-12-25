@@ -640,8 +640,8 @@ void* fn_80248AC8(void* self, const char* name) { return Remove__20CNamedItemSea
 }
 
 extern "C" {
-// 0x80248AE8 (172 bytes): fn_80248AE8
-ActorChainIterator fn_80248AE8(ActorChain* self, ActorChainIterator it, int destroy) {
+// 0x80248AE8 (172 bytes): erase__41CInlineList_6CActor_18CActorSiblingLinks_FQ241CInlineList_6CActor_18CActorSiblingLinks_8iteratorb
+ActorChainIterator erase__41CInlineList_6CActor_18CActorSiblingLinks_FQ241CInlineList_6CActor_18CActorSiblingLinks_8iteratorb(ActorChain* self, ActorChainIterator it, int destroy) {
     ChainedActor* actor = it.actor;
     if (actor) {
         ChainedActor* next = actor->next;
@@ -659,8 +659,8 @@ ActorChainIterator fn_80248AE8(ActorChain* self, ActorChainIterator it, int dest
 }
 
 extern "C" {
-// 0x80248B94 (68 bytes): fn_80248B94
-int fn_80248B94(Argument0_fn_80248B94* argument0, int argument1) {
+// 0x80248B94 (68 bytes): __ct__34CNamedTypedItemSearchTree_6CActor_FPFPC6CActor_PCc
+int __ct__34CNamedTypedItemSearchTree_6CActor_FPFPC6CActor_PCc(Argument0_fn_80248B94* argument0, int argument1) {
     __ct__20CNamedItemSearchTreeFPFPvPCv_PCcPCv(argument0, reinterpret_cast<int>(fn_80248C64), &argument0->field12);
     argument0->field12 = argument1;
     return reinterpret_cast<int>(argument0);
@@ -681,8 +681,8 @@ int Add_pointer__20CNamedItemSearchTreeFPCcRb(int argument0, int argument1, int 
 }
 
 extern "C" {
-// 0x80248C18 (76 bytes): fn_80248C18
-ChainedActor* fn_80248C18(ActorChain* self) {
+// 0x80248C18 (76 bytes): pop_back__41CInlineList_6CActor_18CActorSiblingLinks_Fv
+ChainedActor* pop_back__41CInlineList_6CActor_18CActorSiblingLinks_Fv(ActorChain* self) {
     ActorChain* none = 0;
     ChainedActor* actor = self->last;
     ChainedActor* previous = *(actor ? &actor->previous : &none->last);

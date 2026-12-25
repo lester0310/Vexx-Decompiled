@@ -3,7 +3,7 @@
 // Symbol: fn_801995AC (fn_801995AC)
 
 extern "C" {
-int fn_800D42A8();
+int CanPickUp__6CActorCFRC6CActor();
 extern const float lbl_8027CFB4;
 
 int fn_801995AC(void* self) {
@@ -14,7 +14,7 @@ int fn_801995AC(void* self) {
         cond = 1;
     }
     if (cond == 0) {
-        if (fn_800D42A8() != 0) {
+        if (CanPickUp__6CActorCFRC6CActor() != 0) {
             ret = 1;
         }
     }

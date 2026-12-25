@@ -71,7 +71,7 @@ void* x_memset__FPvii(void*, int, int);
 void Update__6CActorFf(CActor*, float);
 void SetRendered__6CActorFi(CActor*, int);
 void fn_800CC3E0(CActor*);                                      // CActor::TurnOff
-int fn_800C9194(CActor*, CTextFileParser*);                     // CActor::ParseProperty
+int ParseProperty__6CActorFR15CTextFileParser(CActor*, CTextFileParser*);                     // CActor::ParseProperty
 CActor* Player__6CLevelCFi(const CLevel*, int);
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const CProperty*);
 void ChangeToDataFileName__5CGameCFRQ25x_std6string(CGame*, String&);
@@ -100,7 +100,7 @@ void fn_800E3290(CPortal*);
 void fn_800E56F4(CPortal*);
 void UpdateNearbyActors__7CPortalFf(CPortal*, float);
 void fn_800E771C(CPortal*);
-void fn_800E7D18(CPortalManager*);
+void RenderCrossPortalActors__14CPortalManagerFv(CPortalManager*);
 void setupManager(CPortalManager*);
 void ClearCrossPortalActors__14CPortalManagerFv(CPortalManager*);
 int Add__20CPortalManagerHelperFP7CPortal(CPortalManagerHelper*, CPortal*);
@@ -314,7 +314,7 @@ CPortal::~CPortal() {
     }
 }
 
-extern "C" CActor* fn_800E276C(CPortal* self) {
+extern "C" CActor* FindTargetActor__7CPortalCFv(CPortal* self) {
     CGame* game = _g_Game;
     CActor* found = 0;
     CLevel* level;
@@ -422,7 +422,7 @@ extern "C" void fn_800E29F4(CPortal* self, float) {
     case CAutomaticPortalState::kClosed:
         if (self->isUpdated && lbl_802A630C && near) {
             if (!self->targetLevel.Length()) {
-                CActor* target = fn_800E276C(self);
+                CActor* target = FindTargetActor__7CPortalCFv(self);
                 if (target) {
                     state.Set(CAutomaticPortalState::kOpen);
                     self->OpenAutomaticPortal(target);
@@ -439,7 +439,7 @@ extern "C" void fn_800E29F4(CPortal* self, float) {
             const String& fileName = self->targetLevel;
             CLevel* targetLevel = FindLevelByFileName__5CGameCFPCc(game, fileName.data);
             if (targetLevel) {
-                CActor* target = fn_800E276C(self);
+                CActor* target = FindTargetActor__7CPortalCFv(self);
                 if (target) {
                     state.Set(CAutomaticPortalState::kOpen);
                     SetUpdated__6CLevelFi(targetLevel, 0);
@@ -577,7 +577,7 @@ extern "C" void fn_800E3290(CPortal* self) {
     self->automaticHigh = 0.0f;
 }
 
-extern "C" void fn_800E337C(CPortal* self) {
+extern "C" void Setup__7CPortalFv(CPortal* self) {
     self->XFOV *= 0.017453292f;
     self->YFOV *= 0.017453292f;
     Setup__6CActorFv(self);
@@ -781,7 +781,7 @@ int VRAM_GetRenderTargetBitmapFormat__Fv();
 void SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(CSnapshotTexture*, int format, int width, int height);
 void VRAM_RegisterRenderTarget__FR8x_bitmapi(CSnapshotTexture*, int);
 CSnapshotEffect* fn_801F4644(CSnapshotTexture*);                // CSnapshotEffect::Alloc
-void fn_800C812C(CActor*);
+void Render__6CActorFv(CActor*);
 void fn_800145E8(int);
 void fn_8004C7D0(CLevel*, CCamera*);                            // INFERRED: CLevel::BeginRender
 void fn_800517F8(CLevel*, CCamera*);                            // CLevel::EndRender
@@ -887,7 +887,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
                 }
                 if (_g_pMaterialManager)
                     CMaterialManager_DeferredPreRender(_g_pMaterialManager);
-                fn_800C812C(self);
+                Render__6CActorFv(self);
                 if (_g_pMaterialManager)
                     _g_pMaterialManager->DeferredRender(1, 1);
             }
@@ -933,7 +933,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
             if (_g_pMaterialManager)
                 CMaterialManager_DeferredPreRender(_g_pMaterialManager);
             self->snapshot->BeginGeometry();
-            fn_800C812C(self);
+            Render__6CActorFv(self);
             if (_g_pMaterialManager)
                 _g_pMaterialManager->DeferredRender(1, 1);
             self->snapshot->EndGeometry();
@@ -1030,7 +1030,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
         __rf__17safe_ptrCFv(&self->targets.front())->level->Render(&camera);
         fn_800517F8(__rf__17safe_ptrCFv(&self->targets.front())->level, &camera);
         self->RigForCrossPortalActors();
-        fn_800E7D18(self->manager);
+        RenderCrossPortalActors__14CPortalManagerFv(self->manager);
         self->UnRigForCrossPortalActors();
         camera.renderKind = 0;
         camera.SetPortalPosition(vector3(0.0f, 0.0f, 0.0f));
@@ -1321,7 +1321,7 @@ inline void fn_800E72C4(CPortal* self) {
         fn_800CC3E0(self);
 }
 
-inline void fn_800E7308(CPortal* self, CActor* actor) {
+inline void HandleFingeredActor__7CPortalFP6CActor(CPortal* self, CActor* actor) {
     if (actor == self) {
         clearTargets(&self->targets);
         fn_80244584(&self->nearbyActors);
@@ -1369,8 +1369,8 @@ inline int fn_800E75C4(CPortal* self) {
 }
 
 inline int fn_800E7664(const CPortal* self) { return self->Snapshot; }
-inline void fn_800E766C(CPortal*) {}
-inline void fn_800E7670(CPortal*) {}
+inline void PostProcess__7CPortalFUc(CPortal*) {}
+inline void RigForCrossPortalActors__7CPortalFv(CPortal*) {}
 
 inline int CPortal_ParseProperty(CPortal* self, CTextFileParser* parser) {
     int found = 0;
@@ -1378,7 +1378,7 @@ inline int CPortal_ParseProperty(CPortal* self, CTextFileParser* parser) {
         found = 1;
         if (parser->Is("po_l"))
             ChangeToDataFileName__5CGameCFRQ25x_std6string(_g_Game, self->targetLevel);
-    } else if (fn_800C9194(self, parser)) {
+    } else if (ParseProperty__6CActorFR15CTextFileParser(self, parser)) {
         found = 1;
     }
     return found;
@@ -1438,7 +1438,7 @@ inline int fn_800E7994(CPortalManager* self, CCamera& camera) {
     if (self->helper) {
         rendered = self->helper->PreRender(camera);
         if (rendered == 1)
-            fn_800E7D18(self);
+            RenderCrossPortalActors__14CPortalManagerFv(self);
     }
     return rendered;
 }
@@ -1452,24 +1452,24 @@ inline int fn_800E7A60(CPortalManager* self) {
     return result;
 }
 
-inline int fn_800E7AA4(CPortalManager* self, CCamera& camera) {
+inline int Render__14CPortalManagerFR7CCamera(CPortalManager* self, CCamera& camera) {
     int rendered = 0;
     if (self->helper) {
         rendered = self->helper->Render(camera);
         if (rendered == 1)
-            fn_800E7D18(self);
+            RenderCrossPortalActors__14CPortalManagerFv(self);
     }
     return rendered;
 }
 
 inline void fn_800E7B0C(CPortalManager*, CCamera&) {}
 
-inline int fn_800E7B10(CPortalManager* self, CCamera& camera) {
+inline int PostPostRender__14CPortalManagerFR7CCamera(CPortalManager* self, CCamera& camera) {
     int rendered = 0;
     if (self->helper) {
         rendered = self->helper->PostPostRender(camera);
         if (rendered == 1)
-            fn_800E7D18(self);
+            RenderCrossPortalActors__14CPortalManagerFv(self);
     }
     return rendered;
 }
@@ -1503,7 +1503,7 @@ inline void ClearCrossPortalActors__14CPortalManagerFv(CPortalManager* self) {
         fn_802442F8(&self->crossActors);
 }
 
-inline void fn_800E7D18(CPortalManager* self) {
+inline void RenderCrossPortalActors__14CPortalManagerFv(CPortalManager* self) {
     CMaterialManager_DeferredPreRender(_g_pMaterialManager);
     for (ActorPtr* i = self->crossActors.begin(); i != self->crossActors.end(); i++) {
         CActor* actor = *i;

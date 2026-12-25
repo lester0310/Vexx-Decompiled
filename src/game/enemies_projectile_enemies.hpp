@@ -53,15 +53,15 @@ void* __opP6CActor__Ct8safe_ptr1Z6CActor(const ActorPtr*);
 void AddPhysics__6CActorFv(ActorBase*);
 int FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(Vec3* velocity, const Vec3& way, float, float, float gravity);     // did it find one?
 void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(Vec3* velocity, const Vec3& way, float time, float gravity);
-void fn_800D52C0(ActorBase*, ActorBase*);
+void HandleSpawnedActor__6CActorFR6CActor(ActorBase*, ActorBase*);
 float fn_800D56A0(const ActorBase*, float x, float z);
 void fn_801CB4E0(Creature*, float);
 void fn_801CC948(int, unsigned short);
 void fn_801CF280(Creature*);
 CSimpleAnimations* __ct__17CSimpleAnimationsFv(void*);
-void fn_8020D0B0(CSimpleAnimations*, int);
-void fn_8020D174(CSimpleAnimations*, int, int);
-int fn_8020CEB0(CSimpleAnimations*, int, int, float, int);
+void __dt__17CSimpleAnimationsFv(CSimpleAnimations*, int);
+void Add__17CSimpleAnimationsFiPCc(CSimpleAnimations*, int, int);
+int Start__17CSimpleAnimationsFiR16CSimpleAnimationfQ24Anim9ePlayMode(CSimpleAnimations*, int, int, float, int);
 void sym_CSimpleAnimations_Reserve(CSimpleAnimations*, int);
 CreatureTable* fn_801D00A8(CreatureTable*, int, int, int);
 }

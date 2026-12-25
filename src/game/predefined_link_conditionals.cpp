@@ -246,7 +246,7 @@ int MinutesInHHMM__FPCc(const char* text) {
 }
 
 extern "C" {
-// 0x80060020 (440 bytes): fn_80060020
+// 0x80060020 (440 bytes): ParseProperty__25CTimeOfDayLinkConditionalFR15CTextFileParser
 struct TimeOfDayConditional {
     char unknown00[0x1C];
     int test;                       // 0x1C
@@ -254,7 +254,7 @@ struct TimeOfDayConditional {
     int second;                     // 0x24
 };
 
-int fn_80060020(TimeOfDayConditional* self, CTextFileParser* parser) {
+int ParseProperty__25CTimeOfDayLinkConditionalFR15CTextFileParser(TimeOfDayConditional* self, CTextFileParser* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D2A0)) {
         result = 1;
@@ -468,7 +468,7 @@ void* fn_8006086C() {
 extern "C" {
 // 0x80060894 (40 bytes): fn_80060894
 void* fn_80060894() {
-    return fn_80060E14(__nw__19CGameClassAllocatorUi(0x34));
+    return __ct__23CHistoryLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x34));
 }
 }
 
@@ -541,7 +541,7 @@ int fn_800609FC(void* self, void* parser) {
 }
 
 extern "C" {
-// 0x80060A64 (144 bytes): fn_80060A64
+// 0x80060A64 (144 bytes): IsTrue__25CActorModeLinkConditionalCFR6CActorP6CActorP6CActor
 struct AnimationConditional {
     char unknown00[0x1C];
     int test;                       // 0x1C
@@ -550,7 +550,7 @@ struct AnimationConditional {
 
 static inline bool SameText(const char* a, const char* b) { return x_stricmp__FPCcT0(a, b) == 0; }
 
-int fn_80060A64(const AnimationConditional* self, CActor* target) {
+int IsTrue__25CActorModeLinkConditionalCFR6CActorP6CActorP6CActor(const AnimationConditional* self, CActor* target) {
     int result = CLinkConditional_IsTrue(self, target);
     if (result) {
         switch (self->test) {
@@ -684,8 +684,8 @@ int fn_80060DAC(void* self, void* parser) {
 }
 
 extern "C" {
-// 0x80060E14 (88 bytes): fn_80060E14
-void* fn_80060E14(void* memory) {
+// 0x80060E14 (88 bytes): __ct__23CHistoryLinkConditionalFv
+void* __ct__23CHistoryLinkConditionalFv(void* memory) {
     char* self = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(self);
     *reinterpret_cast<const void**>(self + 0x18) = lbl_802A8DC8;

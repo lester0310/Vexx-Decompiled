@@ -14,7 +14,7 @@ char* __rf__17safe_ptrCFv(void* sp);
 void ForwardInWorld__6CActorCFv(Vec3* out, const void* self);
 float x_1oversqrt__Ff(float x);
 void* __cl__Ct8safe_ptr1Z6CActor(void* sp);
-float fn_800EB5F4(void* actor, const void* pos);
+float SignedDistanceToBoundary__7CRegionCFRC7vector3(void* actor, const void* pos);
 
 int fn_801B1A48(char* self, float minVal) {
     if (lbl_8031EAE8 == 0) {
@@ -62,7 +62,7 @@ int fn_801B1A48(char* self, float minVal) {
 
     // Keep the two rejection paths separate in ProDG.
     do {} while (0);
-    if (fn_800EB5F4(__cl__Ct8safe_ptr1Z6CActor(sp), pos) < minVal)
+    if (SignedDistanceToBoundary__7CRegionCFRC7vector3(__cl__Ct8safe_ptr1Z6CActor(sp), pos) < minVal)
         return 0;
     return 1;
 }

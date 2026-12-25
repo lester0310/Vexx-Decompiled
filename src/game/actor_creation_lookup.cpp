@@ -35,7 +35,7 @@ struct CreationInfo {
 };
 
 extern "C" {
-int fn_800D6E6C(const CreationActor* a, int& value, CreationVector& offset) {
+int GetInformationAboutSoundToBePlayed__6CActorCFRUiR7vector3RC10CSoundInfo(const CreationActor* a, int& value, CreationVector& offset) {
     int found = 0;
     CreationTarget* target = a->specialties ? a->specialties->target : 0;
     if (target && target->enabled) {
@@ -50,7 +50,7 @@ void Update__6CActorFf(CreationActor*, float);
 void SetUpdateGridPlacement__6CActorFv(CreationActor*);
 void __dt__7CSoundsFv(void*, int);
 void fn_800D20B0(int, int);
-void fn_800D6F20(CreationActor* a, float dt) { Update__6CActorFf(a, dt); }
+void UpdateDuringPerformance__6CActorFf(CreationActor* a, float dt) { Update__6CActorFf(a, dt); }
 void SetNeverUpdates__6CActorFi(CreationActor* a, int never) {
     if (never) a->flags |= 0x4000;
     else a->flags &= ~0x4000;

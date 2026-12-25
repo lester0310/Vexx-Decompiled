@@ -14,9 +14,9 @@ extern void push_back__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_
 extern int fn_800524D4(void*);
 extern void fn_80248324(void*, unsigned int, int);
 
-// 0x8012658C (292 bytes): fn_8012658C — append actor definition entry to
+// 0x8012658C (292 bytes): AddLevel__20CActorInstanceValuesFRC6CLevel — append actor definition entry to
 // CActorInstanceValues and resize byte value buffer.
-void* fn_8012658C(void* self, void* def) {
+void* AddLevel__20CActorInstanceValuesFRC6CLevel(void* self, void* def) {
     char* s = (char*)self;
     struct ValueEntry { int id, begin, end; };
     int size = (*(ValueEntry**)(s + 8) - *(ValueEntry**)(s + 4));
@@ -67,10 +67,10 @@ void fn_801266F0(void* self, int flag) {
     }
 }
 
-// 0x80126744 (60 bytes): fn_80126744 — two-call wrapper: reserve__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FUi(this,
+// 0x80126744 (60 bytes): Reserve__20CActorInstanceValuesFii — two-call wrapper: reserve__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FUi(this,
 // arg2, arg3) then fn_80247F00(this+0x10, arg3). ProDG saves arg3 in r29 and
 // self in r30 across the calls (stmw r29-r31 frame).
-void fn_80126744(void* self, void* arg2, void* arg3) {
+void Reserve__20CActorInstanceValuesFii(void* self, void* arg2, void* arg3) {
     reserve__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FUi(self, arg2, arg3);
     fn_80247F00((char*)self + 0x10, arg3);
 }
@@ -105,7 +105,7 @@ void safe_actor_instance_values_set_value(void* self, void* actor, unsigned char
         int key = *(int*)((char*)def + 48);
         void* it = fn_80248568(*(void**)((char*)self + 4), end, &key);
         if (it == end) {
-            it = fn_8012658C(self, def);
+            it = AddLevel__20CActorInstanceValuesFRC6CLevel(self, def);
         }
         int idx = *(int*)((char*)it + 4) + *(int*)((char*)actor + 468);
         if (idx < *(int*)((char*)it + 8)) {
@@ -114,14 +114,14 @@ void safe_actor_instance_values_set_value(void* self, void* actor, unsigned char
     }
 }
 
-// 0x801268A8 (132 bytes): fn_801268A8 — set actor instance byte value.
-void fn_801268A8(void* self, int offset, void* def, unsigned char val) {
+// 0x801268A8 (132 bytes): SetValue__20CActorInstanceValuesFUiRC6CLevelUc — set actor instance byte value.
+void SetValue__20CActorInstanceValuesFUiRC6CLevelUc(void* self, int offset, void* def, unsigned char val) {
     if (offset != 0) {
         void* end = *(void**)((char*)self + 8);
         int key = *(int*)((char*)def + 48);
         void* it = fn_80248568(*(void**)((char*)self + 4), end, &key);
         if (it == end) {
-            it = fn_8012658C(self, def);
+            it = AddLevel__20CActorInstanceValuesFRC6CLevel(self, def);
         }
         int idx = *(int*)((char*)it + 4) + offset;
         if (idx < *(int*)((char*)it + 8)) {

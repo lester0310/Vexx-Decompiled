@@ -141,7 +141,7 @@ void __dt__6CActorFv(Actor*, int);
 void Update__6CActorFf(Actor*, float);
 void* __nw__FUi(unsigned);
 void __builtin_delete(void*);
-int fn_800C9194(Actor*, Parser*);
+int ParseProperty__6CActorFR15CTextFileParser(Actor*, Parser*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const CProperty*);
 void fn_800DDCA0(Light*);
 extern const char lbl_802AB9F0[];
@@ -211,7 +211,7 @@ int ParseProperty__6CLightFR15CTextFileParser(Light* self, Parser* parser) {
         self->specular.set((value & 0xff) / 255.0f, ((value >> 8) & 0xff) / 255.0f, ((value >> 16) & 0xff) / 255.0f);
         self->calculateColors();
         found = 1;
-    } else if (fn_800C9194(self, parser)) found = 1;
+    } else if (ParseProperty__6CActorFR15CTextFileParser(self, parser)) found = 1;
     if (self->dynamicOnly) self->flags = 261;
     return found;
 }

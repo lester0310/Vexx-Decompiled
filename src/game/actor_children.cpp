@@ -106,7 +106,7 @@ void* fn_800D2AFC(ChildActor* self) {
     return result;
 }
 
-ChildActor* fn_800D2B40(ChildActor* self) {
+ChildActor* RootOwner__6CActorCFv(ChildActor* self) {
     while (self->parent) self = self->parent;
     return self;
 }

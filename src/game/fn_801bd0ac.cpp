@@ -8,7 +8,7 @@ extern const float lbl_80282D20;
 
 void fn_801DB530(void* self);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void* self, int type);
-void fn_800CB864(void* self, int a, int b, float value);
+void SetHealth__6CActorFfii(void* self, int a, int b, float value);
 
 void fn_801BD0AC(void* self)
 {
@@ -24,7 +24,7 @@ void fn_801BD0AC(void* self)
         }
 
         *(unsigned char*)((char*)self + 941) = 1;
-        fn_800CB864(self, 1, 1, lbl_80282D20);
+        SetHealth__6CActorFfii(self, 1, 1, lbl_80282D20);
     }
 }
 }

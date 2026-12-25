@@ -3,12 +3,12 @@
 // Symbol: fn_801B4018 (fn_801B4018)
 
 extern "C" {
-void fn_800C2D8C(void*, int);
+void UseStep__6CActorFi(void*, int);
 void* __rf__17safe_ptrCFv(void*);
 void fn_801D3550(void*, void*);
 
 void fn_801B4018(void* self) {
-    fn_800C2D8C(self, 0);
+    UseStep__6CActorFi(self, 0);
 
     if (*(int*)((char*)self + 0x518) != 0) {
         *(int*)((char*)self + 0x638) = 1;

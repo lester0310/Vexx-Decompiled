@@ -62,7 +62,7 @@ void AddPhysics__6CActorFv(CActor* self);
 void SetMass__13CBasicPhysicsFf(CPhysics* self, float mass);
 int Move__6CActorFRC7vector3P18CCollisionSubspacei(CActor* self, const vector3& step, void* subspace, int a);
 void AddSphereParts__18CCollisionGeometryFif(CActorCollision* self, int a, float b);
-void fn_800C812C(CActor* self);
+void Render__6CActorFv(CActor* self);
 void fn_80247410(CCameraPoints* self, int flags); // destructor
 int Setup__20CCosineInterpolationFfff(CCosineInterpolation* self, float from, float to, float duration);
 vector3 LinearVector3Blend__FRC7vector3RC7vector3fi(float part, const vector3& from, const vector3& to, int steps); // blend of two vectors
@@ -504,7 +504,7 @@ void fn_80115498(CBlendedCamera* self, int flags) {
     __dt__7CCameraFv(self, flags);
 }
 
-void fn_801154F4(CBlendedCamera* self) { fn_800C812C(self); }
+void fn_801154F4(CBlendedCamera* self) { Render__6CActorFv(self); }
 
 void fn_80115514(CBlendedCamera* self, const vector3& position, float weight, int priority, int isNew, const char* name) {
     if (!self->Ignores(isNew)) {

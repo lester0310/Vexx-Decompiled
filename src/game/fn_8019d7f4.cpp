@@ -2,7 +2,7 @@ extern "C" {
 extern char *m_EmptyData__Q25x_std6string;
 extern const char lbl_8027D890[];
 void Delete__Q25x_std6stringFv(void *object);
-void fn_800C812C();
+void Render__6CActorFv();
 int fn_8019EA50(void*);
 void* Player__6CLevelCFi(void*, int);
 void* fn_8019ECF0(void*, void*);
@@ -26,7 +26,7 @@ public:
 extern "C" {
 void fn_8019D7F4(void* thisPtr) {
     char* p = (char*)thisPtr;
-    fn_800C812C();
+    Render__6CActorFv();
     if (*(int*)(p + 0x2C4) != 0 && fn_8019EA50(thisPtr) == 0) {
         for (int i = 0; i < *(int*)(p + 0x2AC) + 1; ++i) {
             void* level = *(void**)(p + 0x58);

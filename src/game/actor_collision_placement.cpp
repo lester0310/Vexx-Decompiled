@@ -104,7 +104,7 @@ float fn_800FAD20(PlacementGeometry*);
 void setAnimationMultiplier(PlacementActor* a, float rate) {
     if (a->geometry) fn_800FACCC(a->geometry, rate);
 }
-float fn_800D65D8(const PlacementActor* a) {
+float AnimationMultiplier__6CActorCFv(const PlacementActor* a) {
     if (a->geometry) return fn_800FAD20(a->geometry);
     return lbl_80267CAC;
 }
@@ -139,21 +139,21 @@ void SetMaterialPlayAndHoldAtFrame__5CMeshFii(PlacementMesh*, int, void*);
 void fn_800D6730(PlacementActor* a, int index, void* value) {
     if (a->mesh()) SetMaterialPlayAndHoldAtFrame__5CMeshFii(a->mesh(), index, value);
 }
-float fn_800D6784() { return lbl_80267CB8; }
-void fn_800D6790() {}
+float Strength__6CActorCFv() { return lbl_80267CB8; }
+void SetStrength__6CActorFf() {}
 
 struct PlacementValue { int fields[3]; };
 extern PlacementValue lbl_80309F78;
 extern int lbl_80309F84;
 void fn_8023F274(PlacementValue*, int);
-PlacementValue fn_800D6794() {
+PlacementValue Color__6CActorCFv() {
     if (!lbl_80309F84) {
         fn_8023F274(&lbl_80309F78, 0);
         lbl_80309F84 = 1;
     }
     return lbl_80309F78;
 }
-void fn_800D6808() {}
+void SetColor__6CActorFRC7fcolor3() {}
 void* fn_800D680C(PlacementActor* a) {
     void* result = 0;
     if (a->type) result = a->type + 188;

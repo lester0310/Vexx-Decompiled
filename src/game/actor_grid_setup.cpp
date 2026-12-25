@@ -196,13 +196,13 @@ void eraseCollision(GridActor**, GridActor*);
 void pushCollision(GridActor**, GridActor*);
 void eraseRender(GridActor**, GridActor*);
 void pushRender(GridActor**, GridActor*);
-void fn_8023F85C(GridActor**, GridActor*);
-void fn_8023F8B8(GridActor**, GridActor*);
+void erase__62CSimpleInlineFrontList_6CActor_28CActorsInSameUpdateGridLinks_FRP6CActorP6CActor(GridActor**, GridActor*);
+void push_front__62CSimpleInlineFrontList_6CActor_28CActorsInSameUpdateGridLinks_FRP6CActorP6CActor(GridActor**, GridActor*);
 ActorGrid* GridForRadius__13CActorGridSetFf(const GridSet*, float);
 void fn_800D8B18(GridSet*);
 
 // CActorGrid::ListCollidingActors(CQuickVector<CActor*>&, const Intersection::CBox&, int) const
-void fn_800D7084(const ActorGrid* grid, GridResults* results, const Box* box, unsigned mask) {
+void ListCollidingActors__10CActorGridCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(const ActorGrid* grid, GridResults* results, const Box* box, unsigned mask) {
     int left, top, right, bottom;
     grid->locate(box->low.x - grid->cellSize, box->low.z - grid->cellSize, left, top);
     grid->locate(box->high.x + grid->cellSize, box->high.z + grid->cellSize, right, bottom);
@@ -223,7 +223,7 @@ void fn_800D7084(const ActorGrid* grid, GridResults* results, const Box* box, un
 }
 
 // CActorGrid::ListCollidingActors(CQuickVector<CActor*>&, const vector3&, int) const
-void fn_800D739C(const ActorGrid* grid, GridResults* results, const Vector3* point, unsigned mask) {
+void ListCollidingActors__10CActorGridCFR22CQuickVector_P6CActor_RC7vector3i(const ActorGrid* grid, GridResults* results, const Vector3* point, unsigned mask) {
     int left, top, right, bottom;
     grid->locate(point->x - grid->cellSize, point->z - grid->cellSize, left, top);
     grid->locate(point->x + grid->cellSize, point->z + grid->cellSize, right, bottom);
@@ -247,7 +247,7 @@ struct ActorStatistics { char field0[24]; int updateChecks; };
 extern ActorStatistics lbl_8030A5F8;
 extern void* _g_Game;
 void LogWarning__5CGameFPCce(void*, const char*, ...);
-void fn_800D7630(const ActorGrid* grid, GridResults* results, const Vector3* point) {
+void ListUpdatingActors__10CActorGridCFR22CQuickVector_P6CActor_RC7vector3(const ActorGrid* grid, GridResults* results, const Vector3* point) {
     int left, top, right, bottom;
     grid->locate(point->x - grid->cellSize, point->z - grid->cellSize, left, top);
     grid->locate(point->x + grid->cellSize, point->z + grid->cellSize, right, bottom);
@@ -317,7 +317,7 @@ void InsertByRenderOrder__FR22CQuickVector_P6CActor_P6CActor(GridResults* result
 struct RenderStatistics { char field0[24]; int checks; };
 extern RenderStatistics lbl_8030A648;
 // CActorGrid::ListNearPortalRenderingActors(CQuickVector<CActor*>&, CQuickVector<CActor*>&, const vector3&) const
-void fn_800D7B8C(const ActorGrid* grid, GridResults* normal, GridResults* special, const Vector3* point) {
+void ListNearPortalRenderingActors__10CActorGridCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(const ActorGrid* grid, GridResults* normal, GridResults* special, const Vector3* point) {
     int left, top, right, bottom;
     grid->locate(point->x - grid->cellSize, point->z - grid->cellSize, left, top);
     grid->locate(point->x + grid->cellSize, point->z + grid->cellSize, right, bottom);
@@ -347,7 +347,7 @@ void fn_800D7B8C(const ActorGrid* grid, GridResults* normal, GridResults* specia
 }
 
 // CActorGrid::ListFarPortalRenderingActors(CQuickVector<CActor*>&, CQuickVector<CActor*>&, const vector3&) const
-void fn_800D7F0C(const ActorGrid* grid, GridResults* normal, GridResults* special, const Vector3* point) {
+void ListFarPortalRenderingActors__10CActorGridCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(const ActorGrid* grid, GridResults* normal, GridResults* special, const Vector3* point) {
     int left, top, right, bottom;
     grid->locate(point->x - grid->cellSize, point->z - grid->cellSize, left, top);
     grid->locate(point->x + grid->cellSize, point->z + grid->cellSize, right, bottom);
@@ -419,8 +419,8 @@ void AddActor__17CActorUpdateGridsFR6CActorfRPCv(GridSet* grids, GridActor* acto
         ActorGrid* grid = GridForRadius__13CActorGridSetFf(grids, radius);
         int key = keyFor(grid, actor->bounds);
         if (key != old) {
-            if (old) fn_8023F85C(grids->cell(old), actor);
-            fn_8023F8B8(&grid->cells[key & 0xffffff].first, actor);
+            if (old) erase__62CSimpleInlineFrontList_6CActor_28CActorsInSameUpdateGridLinks_FRP6CActorP6CActor(grids->cell(old), actor);
+            push_front__62CSimpleInlineFrontList_6CActor_28CActorsInSameUpdateGridLinks_FRP6CActorP6CActor(&grid->cells[key & 0xffffff].first, actor);
             entry = key;
         }
     }
@@ -494,7 +494,7 @@ void __dt__13CActorGridSetFv(GridSet* grids, int flags) {
 // CActorGridSet::Clear
 void fn_800D8B18(GridSet* grids) { clear(grids); }
 
-// Text of fn_800D9040 in actor_grid_traversal.cpp: retail stores it before the constants of Setup.
+// Text of ListOverlayActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_ in actor_grid_traversal.cpp: retail stores it before the constants of Setup.
 extern const char lbl_80267EAC[] = "Too many overlay actors: at most %i were expected";
 // Left by functions that the linker removed.
 extern const char lbl_80267EE0[] = "Blocking on an async load for CRC=%x.\n";

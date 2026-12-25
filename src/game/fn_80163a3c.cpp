@@ -3,7 +3,7 @@ extern void *lbl_8027685C;
 int GetProperty__15CTextFileParserFPvPC9CProperty(void *, void *, void *);
 int ParseProperty__10CLinkEventFR15CTextFileParser(void *, void *);
 
-int fn_80163A3C(void *self, void *parser) {
+int ParseProperty__13CHudLinkEventFR15CTextFileParser(void *self, void *parser) {
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8027685C)) {
         return 1;
     }

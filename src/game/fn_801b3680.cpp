@@ -3,9 +3,9 @@
 // Symbol: fn_801B3680
 
 extern "C" {
-void fn_800D412C(void* self);
+void HandleDeath__6CActorFv(void* self);
 
 void fn_801B3680(void* self) {
-    fn_800D412C(self);
+    HandleDeath__6CActorFv(self);
 }
 }

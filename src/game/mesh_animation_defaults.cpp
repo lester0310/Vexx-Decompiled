@@ -64,7 +64,7 @@ extern const float lbl_8026ACF0, lbl_8026ACF4, lbl_8026ACF8, lbl_8026ACFC;
 extern const float lbl_8026AD00, lbl_8026AD04, lbl_8026AD08;
 extern float lbl_8026AD0C[];
 MeshResourceEntry* GetResourceEntry__27TResourceManagerCFUi(MeshManager*, unsigned);
-void fn_800FA248(void*, void*);
+void LoopAtFrame__10CAnimTimerFi(void*, void*);
 }
 
 extern "C" {
@@ -413,6 +413,6 @@ void SetMaterialPlayAndHoldAtFrame__5CMeshFii(CMesh* self, int index, void* valu
     if (index < 0) return;
     MeshParts& parts = self->parts;
     if (index < parts.end - parts.begin && parts.at(index))
-        fn_800FA248(parts.at(index), value);
+        LoopAtFrame__10CAnimTimerFi(parts.at(index), value);
 }
 }

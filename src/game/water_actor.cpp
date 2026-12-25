@@ -84,7 +84,7 @@ void __dt__6CActorFv(Actor*, int);
 void SetCollision__6CActorFfi(Actor*, float, int);
 void SetCollides__6CActorFi(Actor*, int);
 void Setup__6CActorFv(Actor*);
-int fn_800C9194(Actor*, Parser*);
+int ParseProperty__6CActorFR15CTextFileParser(Actor*, Parser*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const void*);
 void* __nw__FUi(unsigned);
 extern const char lbl_802AE000[], lbl_802AE318[], lbl_802AE9B8[], lbl_802AECD0[];
@@ -115,7 +115,7 @@ inline void Actor::refreshMatrix() {
     }
 }
 extern "C" {
-Actor* fn_800EF6B8(WaterActor* self, const char* name, const char* a, const char* b);
+Actor* __ct__11CWaterActorFPCcPCcPCc(WaterActor* self, const char* name, const char* a, const char* b);
 
 // Strings of the inline functions in x_debug.hpp.
 extern const char lbl_8026A1B8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
@@ -151,7 +151,7 @@ void fn_800EF35C(WaterActor* self) {
 // String of the inline functions that wait for a resource.
 extern const char lbl_8026A2DC[] = "Blocking on an async load for CRC=%x.\n";
 
-// 0x800EF4FC fn_800EF4FC
+// 0x800EF4FC HandleCollisionFromActor__11CWaterActorFR6CActorRC10CCollision
 static inline void transform(const float* m, const Vector3* from, Vector3* to, int count) {
     float m00 = m[0], m10 = m[4], m20 = m[8], m30 = m[12];
     float m01 = m[1], m11 = m[5], m21 = m[9], m31 = m[13];
@@ -165,7 +165,7 @@ static inline void transform(const float* m, const Vector3* from, Vector3* to, i
         to[i].set(a, b, c);
     }
 }
-int fn_800EF4FC(WaterActor* self, int, const Contact* contact) {
+int HandleCollisionFromActor__11CWaterActorFR6CActorRC10CCollision(WaterActor* self, int, const Contact* contact) {
     Mesh* mesh = fn_800D2ACC(self);
     if (mesh && *(int*)mesh->field0 == 3) {
         Vector3 point;
@@ -181,12 +181,12 @@ int fn_800EF4FC(WaterActor* self, int, const Contact* contact) {
 char* fn_800EF664() { return lbl_802A6330; }
 
 // 0x800EF670 CWaterActor::Make
-Actor* fn_800EF670(const char* name, const char* a, const char* b) {
-    return fn_800EF6B8((WaterActor*)__nw__FUi(640), name, a, b);
+Actor* Make__11CWaterActorFPCcPCcPCc(const char* name, const char* a, const char* b) {
+    return __ct__11CWaterActorFPCcPCcPCc((WaterActor*)__nw__FUi(640), name, a, b);
 }
 
 // 0x800EF6B8 CWaterActor::CWaterActor
-Actor* fn_800EF6B8(WaterActor* self, const char* name, const char* a, const char* b) {
+Actor* __ct__11CWaterActorFPCcPCcPCc(WaterActor* self, const char* name, const char* a, const char* b) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, a, b);
     self->methods = lbl_802AECD0;
     self->mesh = 0;
@@ -201,7 +201,7 @@ Actor* fn_800EF6B8(WaterActor* self, const char* name, const char* a, const char
 }
 
 // 0x800EF734 CWaterActor::~CWaterActor
-void fn_800EF734(WaterActor* self, int flags) {
+void __dt__11CWaterActorFv(WaterActor* self, int flags) {
     self->methods = lbl_802AECD0;
     if (self->mesh) {
         fn_801F7AD8(self->geometry->mesh);
@@ -211,7 +211,7 @@ void fn_800EF734(WaterActor* self, int flags) {
 }
 
 // 0x800EF79C CWaterActor::ParseProperty
-bool fn_800EF79C(WaterActor* self, Parser* parser) {
-    return GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026A270) || fn_800C9194(self, parser);
+bool ParseProperty__11CWaterActorFR15CTextFileParser(WaterActor* self, Parser* parser) {
+    return GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026A270) || ParseProperty__6CActorFR15CTextFileParser(self, parser);
 }
 }

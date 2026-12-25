@@ -550,7 +550,7 @@ void SavePerformerSettings__12CPerformanceFv(void* object) {
     self->hasSpeeds = self->actor->Speeds() != 0 && self->actor->Speeds()->field4 != 0;
 }
 extern void link_safe_ptr_actor_801282e4(void*, void*) __asm__("link__t8safe_ptr1Z6CActorP6CActor");
-extern void fn_800C2D8C(void*, int);
+extern void UseStep__6CActorFi(void*, int);
 extern void SetPosition__6CActorFRC7vector3(void*, void*);
 extern void SetRotations__6CActorFRC7radian3(void*, void*);
 extern void fn_800D4588(void*, int);
@@ -606,12 +606,12 @@ void fn_801282E4(void* self, void* actor) {
                 perf_flags_bit0(*(char**)((char*)__rf__17safe_ptrCFv(s + 0x1C) + 0x1F4))) {
                 disablePhysics = 0;
                 if (c->actor->Speeds() == 0) {
-                    fn_800C2D8C(c->actor.operator->(), 1);
+                    UseStep__6CActorFi(c->actor.operator->(), 1);
                     c->actor->Movement()->field8 = c->actor->config->walkSpeed;
                     c->actor->Movement()->fieldC =
                         (*(PerfActorPtr*)(s + 0x1C))->config->walkSpeed;
                 } else if (c->actor->Speeds()->field4 == 0) {
-                    fn_800C2D8C(__rf__17safe_ptrCFv(s + 0x1C), 1);
+                    UseStep__6CActorFi(__rf__17safe_ptrCFv(s + 0x1C), 1);
                 }
             }
             break;
@@ -632,14 +632,14 @@ void fn_801282E4(void* self, void* actor) {
         fn_800D4588(__rf__17safe_ptrCFv(sp), 0);
         SetNeverUpdates__6CActorFi(__rf__17safe_ptrCFv(sp), 1);
         if (disablePhysics != 0) {
-            fn_800C2D8C(__rf__17safe_ptrCFv(sp), 0);
+            UseStep__6CActorFi(__rf__17safe_ptrCFv(sp), 0);
             SetGravityEffect__6CActorf(__rf__17safe_ptrCFv(sp), 0.0f);
             *(unsigned int*)((char*)__rf__17safe_ptrCFv(sp) + 0x21C) &= ~2u;
         }
     }
 }
 extern void fn_800D45D4(void*, int);
-extern void fn_800CBBA0(void*, float);
+extern void Hold__6CActorFf(void*, float);
 
 static inline bool safe_ptr_valid(void* sp) {
     return *(void**)((char*)sp + 8) != 0;
@@ -657,9 +657,9 @@ void fn_801285B8(void* self) {
             SetNeverUpdates__6CActorFi(__rf__17safe_ptrCFv(sp), *(int*)(s + 0x98) == 0);
             SetGravityEffect__6CActorf(__rf__17safe_ptrCFv(sp), *(float*)(s + 0xa4));
             *(int*)((char*)__rf__17safe_ptrCFv(sp) + 0x21c) = *(int*)(s + 0xa8);
-            fn_800CBBA0(__rf__17safe_ptrCFv(sp), *(float*)(s + 0xac));
+            Hold__6CActorFf(__rf__17safe_ptrCFv(sp), *(float*)(s + 0xac));
             if (*(int*)(s + 0xb0) != 0) {
-                fn_800C2D8C(__rf__17safe_ptrCFv(sp), *(int*)(s + 0xb0));
+                UseStep__6CActorFi(__rf__17safe_ptrCFv(sp), *(int*)(s + 0xb0));
             }
             *(unsigned int*)((char*)__rf__17safe_ptrCFv(sp) + 0x44) &= ~0x00040000u;
         }
@@ -857,7 +857,7 @@ int AdvancePlaying__12CPerformanceFf(void* self, float dt) {
             if (is_ptr_nonzero_801280fc(*(void**)(sp + 8))) {
                 fn_800D4588(__rf__17safe_ptrCFv(sp), 0);
                 SetNeverUpdates__6CActorFi(__rf__17safe_ptrCFv(sp), 1);
-                fn_800C2D8C(__rf__17safe_ptrCFv(sp), 0);
+                UseStep__6CActorFi(__rf__17safe_ptrCFv(sp), 0);
                 SetGravityEffect__6CActorf(__rf__17safe_ptrCFv(sp), 0.0f);
                 *(unsigned int*)((char*)__rf__17safe_ptrCFv(sp) + 0x21C) &= ~2u;
             }

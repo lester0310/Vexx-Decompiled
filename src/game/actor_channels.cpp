@@ -51,7 +51,7 @@ ChannelActor* DrivenMachinePart__6CActorCFi(const ChannelActor* a, int index) {
     return __opP6CActor__Ct8safe_ptr1Z6CActor(&a->connections->parts.at(index)->actor);
 }
 
-void fn_800D4D5C(ChannelActor* a, MachineConnection* part) {
+void AddDrivenMachinePart__6CActorFP18CMachineConnection(ChannelActor* a, MachineConnection* part) {
     if (part) {
         if (!a->connections) {
             ActorChannels* list = __ct__24CActorChannelConnectionsFv(__nw__19CGameClassAllocatorUi(sizeof(ActorChannels)));
@@ -62,7 +62,7 @@ void fn_800D4D5C(ChannelActor* a, MachineConnection* part) {
     }
 }
 
-MachineConnection* fn_800D4DD4(ChannelActor* a, const ChannelActor* target) {
+MachineConnection* FindMachineConnection__6CActorCFP6CActor(ChannelActor* a, const ChannelActor* target) {
     MachineConnection* result = 0;
     if (a->hasConnections()) {
         for (MachineConnection** it = a->connections->parts.first();
@@ -73,7 +73,7 @@ MachineConnection* fn_800D4DD4(ChannelActor* a, const ChannelActor* target) {
     return result;
 }
 
-int fn_800D4E6C(ChannelActor* a, const ChannelActor* target) {
+int RemoveDrivenMachinePart__6CActorFP6CActor(ChannelActor* a, const ChannelActor* target) {
     int removed = 0;
     if (a->hasConnections()) {
         MachineConnection** it = a->connections->parts.first();
@@ -101,7 +101,7 @@ MachineConnection* ChannelConnection__6CActorFi(ChannelActor* a, int index) {
     return a->connections->channels.at(index);
 }
 
-void fn_800D4F68(ChannelActor* a, int index) {
+void RemoveChannelConnection__6CActorFi(ChannelActor* a, int index) {
     MachineConnection** it = a->connections->channels.first() + index;
     MachineConnection* connection = *it;
     ChannelActor* target = __opP6CActor__Ct8safe_ptr1Z6CActor(&connection->actor);

@@ -21,16 +21,16 @@ void* x_memset__FPvii(void*, int, int);
 void SetRadius__18CCollisionGeometryFv(void*);                               // CCollisionGeometry::SetRadius
 int link__t8safe_ptr1Z6CActorP6CActor(safe_ptr*, CActor*);
 void reserve__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FUi(void*, unsigned);                     // vector<PendingButtonPress>::reserve
-void fn_800C2D8C(CActor*, int);                        // CActor::UseStep
+void UseStep__6CActorFi(CActor*, int);                        // CActor::UseStep
 int fn_800449D4(CGameControllers*);                    // CGameControllers::FindController
 void fn_800D0570(CActor*, const CJoystick&);           // CActor::SetJoystick
-void fn_800D5F98(CActor*, int);                        // CActor::SetJoystickNumber
+void SetJoystickNumber__6CActorFi(CActor*, int);                        // CActor::SetJoystickNumber
 }
 
 static inline void SetController(CPlayerObject* self, int number) {
     fn_800D0570(self, CJoystick(number));
     self->controls.SetJoystick(CJoystick(number));
-    fn_800D5F98(self, number + 1);
+    SetJoystickNumber__6CActorFi(self, number + 1);
     CJoystick unused(number);
 }
 
@@ -151,7 +151,7 @@ extern "C" void fn_80182988(CPlayerObject* self) {
     self->field2832 = 1;
     self->hasClaws = 1;
     self->field2828 = 0;
-    fn_800C2D8C(self, 0);
+    UseStep__6CActorFi(self, 0);
     self->field2192 = 1;
     self->field620 = 1;
     self->field3452 = 0.0f;

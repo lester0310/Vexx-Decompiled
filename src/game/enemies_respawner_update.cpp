@@ -12,15 +12,15 @@ void fn_801E4174() {
 // 0x801E41A0 (128 bytes)
 void fn_801E41A0(ActorBase* self) {
     Matrix place;
-    GuardedActor* owner = fn_800D25C0(self);
+    GuardedActor* owner = DrivingMachinePart__6CActorCFv(self);
     if (owner) {
-        GuardedActor* part = fn_800D4DD4(owner, self);
+        GuardedActor* part = FindMachineConnection__6CActorCFP6CActor(owner, self);
         if (part && part->bone >= 0 && part->hotPoint >= 0) {
             GetHotPoint__6CActorCFiR7matrix4(owner, part->hotPoint, place);
             SetObjectToWorld__6CActorFRC7matrix4(self, place);
         }
     }
-    fn_800C812C(self);
+    Render__6CActorFv(self);
 }
 
 // 0x801E4220 (92 bytes)

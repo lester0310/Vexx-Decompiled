@@ -17,7 +17,7 @@ void fn_801DFE54(Creature* self, int a) {
     Bounds* bounds = reinterpret_cast<Bounded*>(self)->bounds;
     if (bounds)
         bounds->scale *= 1.1f;
-    fn_800D11F8(self);
+    RefreshCollisionGeometry__6CActorFv(self);
     self->V76(19);
     fn_800D62B8(self, 5, fn_801DEBBC, self, 0);
     fn_800D62B8(self, 12, fn_801DEBBC, self, 0);

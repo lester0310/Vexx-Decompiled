@@ -227,9 +227,9 @@ void Enclose__Q212Intersection4CBoxFRC7vector3fRC7vector3(CBox*, const vector3& 
 // CLevel::ListCollidingActors
 void fn_8004FE84(const CLevel*, CQuickVector&, const CBox&, int groups);
 // CActor::ClosestPartWhichIntersectsSphere
-int fn_800D3DC0(const CActor*, vector3& hit, const vector3& center, float radius, u32 mask);
+int ClosestPartWhichIntersectsSphere__6CActorCFR7vector3RC7vector3fUi(const CActor*, vector3& hit, const vector3& center, float radius, u32 mask);
 // CActor::FindClosestBlockingCollisionFromSphere, with a mask
-int fn_800D3C0C(const CActor*, CCollision&, const vector3& start, const vector3& delta, float radius, u32 mask);
+int FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3fUi(const CActor*, CCollision&, const vector3& start, const vector3& delta, float radius, u32 mask);
 // CPlayerAttack::ApplyPlayerAttack for one actor
 void fn_8016527C(const CPlayerAttack*, CActor*, const vector3& hit, int bone, CPlayerObject*);
 // CPlayerAttack::BouncePlayerBack
@@ -290,7 +290,7 @@ extern "C" void fn_80164168(const CPlayerAttack* self, const vector3& position, 
             vector3 hit = actor->GetPosition() - point;
             if (!(hit.SquaredLength() < x_sqr(actor->m_Radius + radius)))
                 continue;
-            int bone = fn_800D3DC0(actor, hit, point, radius, 0x40);
+            int bone = ClosestPartWhichIntersectsSphere__6CActorCFR7vector3RC7vector3fUi(actor, hit, point, radius, 0x40);
             if (bone < 0)
                 continue;
             if (HasRecentVictim__20CRecentPlayerAttacksP6CActor(&player->m_RecentAttacks, actor))
@@ -362,7 +362,7 @@ extern "C" void fn_80164168(const CPlayerAttack* self, const vector3& position, 
             vector3 hit = actor->GetPosition() - position;
             if (!(hit.SquaredLength() < x_sqr(actor->m_Radius + radius)))
                 continue;
-            int bone = fn_800D3DC0(actor, hit, position, radius, 0x40);
+            int bone = ClosestPartWhichIntersectsSphere__6CActorCFR7vector3RC7vector3fUi(actor, hit, position, radius, 0x40);
             if (bone < 0)
                 continue;
             if (IsDebugOn()) {
@@ -392,7 +392,7 @@ extern "C" void fn_80164168(const CPlayerAttack* self, const vector3& position, 
                 continue;
             if (!CanCollide(actor, player))
                 continue;
-            if (fn_800D3C0C(actor, collision, start, delta, radius, 0x40)) {
+            if (FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3fUi(actor, collision, start, delta, radius, 0x40)) {
                 if (IsDebugOn()) {
                     xcolor color(255, 255, 255, 255);
                 }

@@ -5,9 +5,9 @@
 
 
 extern "C" {
-void fn_8019B77C(void *self);
+void End__13CStateMachineFv(void *self);
 
 void fn_8019E930(void *self) {
-    fn_8019B77C(self);
+    End__13CStateMachineFv(self);
 }
 }

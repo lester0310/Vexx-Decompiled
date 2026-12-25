@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8019b6e4
 // Address: 0x8019B6E4 - 0x8019B77C (size 0x98)
-// Symbol: fn_8019B6E4 (fn_8019B6E4)
+// Symbol: Update__13CStateMachineFf (Update__13CStateMachineFf)
 
 extern "C" {
 void Update__6CActorFf(void *actor, float delta);
@@ -18,7 +18,7 @@ struct RelatedObjectUpdateVTableEntry {
     void *(*callback)(void *object, void *actor, float delta);
 };
 
-void fn_8019B6E4(void *actor, float delta) {
+void Update__13CStateMachineFf(void *actor, float delta) {
     Update__6CActorFf(actor, delta);
 
     if (*(void **)((char *)actor + 0x26C) != 0) {

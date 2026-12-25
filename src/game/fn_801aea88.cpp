@@ -23,7 +23,7 @@ extern "C" {
     void fn_801AEF60(void*);
     float x_1oversqrt__Ff(float);
     int fn_801CD650(void*, const vector3*, float, float, float, float);
-    float fn_800EB5F4(void*, const vector3*);
+    float SignedDistanceToBoundary__7CRegionCFRC7vector3(void*, const vector3*);
 }
 
 extern "C" void fn_801AEA88(void* self, float dt) {
@@ -108,7 +108,7 @@ extern "C" void fn_801AEA88(void* self, float dt) {
     if (fn_801CD650(self, dir, dt, zero, extent, lbl_80281534)) {
         void* bounds = *(void**)((char*)self + 1412);
         const float* threshold = &lbl_80281538;
-        float res = fn_800EB5F4(bounds, pos);
+        float res = SignedDistanceToBoundary__7CRegionCFRC7vector3(bounds, pos);
         if (res > *threshold) {
             char* vtbl = *(char**)((char*)self + 608);
             char* desc = vtbl + 608;

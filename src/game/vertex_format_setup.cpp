@@ -52,7 +52,7 @@ void Update__18CTimedDebugMessageFf(void* self, float dt) {
     fn_800F054C(self);
 }
 extern void __ct__7CWidgetFUiPCc(void*, int, void*);
-extern void fn_800D3F98(void*, float);
+extern void SetTimer__6CActorFf(void*, float);
 extern int lbl_802B11A0[];
 extern const float lbl_8026E8E0;
 extern const float lbl_8026E8E4;
@@ -61,11 +61,11 @@ extern const float lbl_8026E8EC;
 extern const float lbl_8026E8F0;
 
 // 0x80124208 (156 bytes): fn_80124208 — ctor calling base __ct__7CWidgetFUiPCc +
-// fn_800D3F98, installing vtable lbl_802B11A0 at +608, initializing 6 floats.
+// SetTimer__6CActorFf, installing vtable lbl_802B11A0 at +608, initializing 6 floats.
 void* fn_80124208(void* self, void* a2, float f) {
     __ct__7CWidgetFUiPCc(self, 0x400000, a2);
     *(void**)((char*)self + 608) = lbl_802B11A0;
-    fn_800D3F98(self, f);
+    SetTimer__6CActorFf(self, f);
     *(float*)((char*)self + 664) = lbl_8026E8E0;
     *(float*)((char*)self + 668) = lbl_8026E8E4;
     *(float*)((char*)self + 672) = lbl_8026E8E8;

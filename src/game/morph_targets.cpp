@@ -30,7 +30,7 @@ static inline void* allocateTargets(unsigned count) {
 }
 
 // Morph::CMorphTargetsBase::Load
-int fn_800FBDA0(MorphTargets* targets, void* iff) {
+int Load__Q25Morph17CMorphTargetsBaseFR3Iff(MorphTargets* targets, void* iff) {
     int indices, ranges;
     seekChunk__3IffFPCci(iff, g_kTargetsId__5Morph, 0);
     readS32_pointer(iff, &targets->count, 1);
@@ -53,7 +53,7 @@ int fn_800FBDA0(MorphTargets* targets, void* iff) {
 }
 
 // Morph::CMorphTable::Add
-void fn_800FBF80(MorphTable* table, MorphSubstream* sub, MorphTargets* targets, float weight, int layer) {
+void Add__Q25Morph11CMorphTableFRCQ25Morph15CMorphSubstreamRCQ25Morph17CMorphTargetsBasefi(MorphTable* table, MorphSubstream* sub, MorphTargets* targets, float weight, int layer) {
     int target = sub->target;
     short* base;
     if (target >= 0 && target < targets->count)

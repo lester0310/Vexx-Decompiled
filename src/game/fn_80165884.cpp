@@ -104,7 +104,7 @@ int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_ty
 void AddPhysics__6CActorFv(CActor*);
 const vector3& YAxis__6CLevelFv();
 vector3 ForwardInWorld__6CActorCFv(const CActor*);
-int fn_800D54B4(const CActor*, const vector3&);    // IsFacing
+int IsFacing__6CActorCFRC7vector3(const CActor*, const vector3&);    // IsFacing
 void fn_80182870(CActor*);                         // HandleKnocked
 float fn_801CC9CC(const CCreature*, int attack);   // push factor
 float fn_801CCA40(const CCreature*, int attack);   // lift factor
@@ -223,7 +223,7 @@ extern "C" void fn_80165884(const CPlayerAttack* self, CActor* victim, const CAc
                 break;
             case 1:
                 direction = ForwardInWorld__6CActorCFv(attacker);
-                if (!fn_800D54B4(attacker, victim->m_position)) {
+                if (!IsFacing__6CActorCFRC7vector3(attacker, victim->m_position)) {
                     direction.Negate();
                 }
                 break;

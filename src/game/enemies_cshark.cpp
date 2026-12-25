@@ -20,7 +20,7 @@ void* __nw__FUi(unsigned int size);
 void fn_801BC018(void*, void*, void*, void*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(void* parser, void* target, const void* props);
 int fn_801CDF4C(void*, void*);
-void fn_800D52C0(void*, void*);
+void HandleSpawnedActor__6CActorFR6CActor(void*, void*);
 extern char* lbl_802A7CE8;
 int x_strcmp__FPCcT0(const char* a, const char* b);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
@@ -108,7 +108,7 @@ bool fn_801C09F0(void* self, void* parser) {
 }
 
 void fn_801C0AB0(void* self, void* actor) {
-    fn_800D52C0(self, actor);
+    HandleSpawnedActor__6CActorFR6CActor(self, actor);
     if (x_strcmp__FPCcT0(lbl_802A7CE8, *(char**)((char*)actor + 0x74)) == 0) {
         link__t8safe_ptr1Z6CActorP6CActor((char*)self + 0x628, actor);
     }

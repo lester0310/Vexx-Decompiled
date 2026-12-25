@@ -12,7 +12,7 @@ extern const float lbl_8028136C; // 0.1f
 
 void fn_801D3518(void* ptr, int a);
 char* Player__6CLevelCFi(void* level, int idx);
-float fn_800EB5F4(void* target, const Vec3* pos);
+float SignedDistanceToBoundary__7CRegionCFRC7vector3(void* target, const Vec3* pos);
 void SetPosition__6CActorFRC7vector3(void* self, const Vec3* pos);
 float x_1oversqrt__Ff(float x);
 
@@ -48,7 +48,7 @@ void fn_801AE710(char* self, float dt) {
         char* player = Player__6CLevelCFi(*(void**)(self + 0x58), 0);
         *pt = *(const Vec3*)(player + 0x48);
 
-        if (fn_800EB5F4(*(void**)(self + 0x584), pt) < *pneg5) {
+        if (SignedDistanceToBoundary__7CRegionCFRC7vector3(*(void**)(self + 0x584), pt) < *pneg5) {
             loc.targetPos.y = *(float*)(self + 0x4C);
             SetPosition__6CActorFRC7vector3(self, pt);
             return;

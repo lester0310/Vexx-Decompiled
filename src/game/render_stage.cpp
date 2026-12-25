@@ -18,13 +18,13 @@ void fn_801FC1FC(AnimatedTexture* self, int stage, float time, const TextureTime
         if (self->bitmapCount > 1) {
             if (timer) {
                 flags = timer->flags;
-                position = fn_800F9D24(timer, time);
+                position = GetFrame__10CAnimTimerCFf(timer, time);
                 if (isBlended) nextPosition = fn_800FA2F0(timer, time);
                 fraction = self->bitmapCount * nextPosition;
                 fraction -= static_cast<float>(fn_801363D8(fraction));
             } else if (self->timer) {
                 flags = self->timer->flags;
-                position = fn_800F9D24(self->timer, time);
+                position = GetFrame__10CAnimTimerCFf(self->timer, time);
                 if (isBlended) nextPosition = fn_800FA2F0(self->timer, time);
                 fraction = self->bitmapCount * nextPosition;
                 fraction -= static_cast<float>(fn_801363D8(fraction));

@@ -44,7 +44,7 @@ void pop_back__Q25x_std48vector_P7CPortal_Q25x_std20allocator_P7CPortal__Fv(Poin
 
 extern "C" {
 // 0x80244F2C (48 bytes)
-void fn_80244F2C(LinkNode* self, LinkNode* arg) {
+void erase__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp(LinkNode* self, LinkNode* arg) {
     LinkNode* next = arg->next;
     LinkNode* prev = arg->prev;
     if (arg == self->next)
@@ -58,7 +58,7 @@ void fn_80244F2C(LinkNode* self, LinkNode* arg) {
 
 extern "C" {
 // 0x80244F5C (40 bytes)
-void fn_80244F5C(LinkNode* self, LinkNode* arg) {
+void push_front__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp(LinkNode* self, LinkNode* arg) {
     if (self->next)
         self->next->prev = arg;
     arg->next = self->next;

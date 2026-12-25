@@ -1,6 +1,6 @@
-// Vexx (GJXP51) - Span Area 1: fn_80163174
+// Vexx (GJXP51) - Span Area 1: Apply__33CLinkEventToLockoutJinxAirControlCFP6CActorP6CActorP6CActor
 // Address: 0x80163174 - 0x801631D0 (size 0x5C)
-// Symbol: fn_80163174 (fn_80163174)
+// Symbol: Apply__33CLinkEventToLockoutJinxAirControlCFP6CActorP6CActorP6CActor (Apply__33CLinkEventToLockoutJinxAirControlCFP6CActorP6CActorP6CActor)
 
 
 
@@ -21,7 +21,7 @@ struct EventData {
     float field_2c;
 };
 
-void fn_80163174(EventData* self, CActor* a, CActor* b, CActor* target) {
+void Apply__33CLinkEventToLockoutJinxAirControlCFP6CActorP6CActorP6CActor(EventData* self, CActor* a, CActor* b, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8027607C,
                                      self->field_2c);
     fn_801935F4(Player__11CJinxedGameCFv(_g_JinxedGame), self->field_2c);

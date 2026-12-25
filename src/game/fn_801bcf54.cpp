@@ -4,7 +4,7 @@
 
 extern "C" {
 void* Player__6CLevelCFi(void*, int);
-void fn_800D412C(void*);
+void HandleDeath__6CActorFv(void*);
 
 void fn_801BCF54(void* self) {
     char* p = (char*)self;
@@ -18,7 +18,7 @@ void fn_801BCF54(void* self) {
         short delta = *(short*)(vtbl + 0x468);
         void (*fn)(void*) = *(void (**)(void*))(vtbl + 0x46C);
         fn(p + delta);
-        fn_800D412C(self);
+        HandleDeath__6CActorFv(self);
         *(unsigned char*)(p + 0x3AE) = 1;
     } else {
         char* player = (char*)Player__6CLevelCFi(*(void**)(p + 0x58), 0);

@@ -620,7 +620,7 @@ struct Property { int words[4]; };
 extern "C" {
 Creature* Player__6CLevelCFi(Level*, int);
 int GetProperty__15CTextFileParserFPvPC9CProperty(TextFileParser*, void*, const Property*);
-int fn_800C9194(Creature*, TextFileParser*);
+int ParseProperty__6CActorFR15CTextFileParser(Creature*, TextFileParser*);
 extern const Property lbl_80283B54, lbl_802831B8, lbl_80283218, lbl_80283354;
 }
 
@@ -650,7 +650,7 @@ inline bool parseCreature(Creature* self, TextFileParser* parser) {
         || parseProperty(parser, self->property640, &lbl_802831B8)
         || parseProperty(parser, &self->range, &lbl_80283218)
         || parseProperty(parser, &self->waitTime, &lbl_80283354)
-        || fn_800C9194(self, parser);
+        || ParseProperty__6CActorFR15CTextFileParser(self, parser);
 }
 
 #endif

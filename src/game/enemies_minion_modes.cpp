@@ -29,7 +29,7 @@ void fn_801DCCB0(Creature* self) {
             part->V55();
         else
             LogWarning__5CGameFPCce(_g_JinxedGame, lbl_80285B00);
-        fn_800D4E6C(self, part);
+        RemoveDrivenMachinePart__6CActorFP6CActor(self, part);
     }
     End__6CActorFv(self);
 }

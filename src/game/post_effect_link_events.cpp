@@ -289,8 +289,8 @@ extern const CProperty lbl_8025C5FC[5] = {
 }
 
 extern "C" {
-// 0x8005A6B4 (360 bytes): fn_8005A6B4
-void fn_8005A6B4(CSuckHolePostEffectLinkEvent* self, PostEffectLevel* level) {
+// 0x8005A6B4 (360 bytes): Start__28CSuckHolePostEffectLinkEventCFR6CLevel
+void Start__28CSuckHolePostEffectLinkEventCFR6CLevel(CSuckHolePostEffectLinkEvent* self, PostEffectLevel* level) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Post effect: start suck-hole");
     FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
     if (!effect) {
@@ -356,8 +356,8 @@ void* fn_8005A8E4() {
 }
 
 extern "C" {
-// 0x8005A90C (56 bytes): fn_8005A90C
-void fn_8005A90C(char* self, void*, void*, const char* particle) {
+// 0x8005A90C (56 bytes): Apply__30CFullScreenPostEffectLinkEventCFP6CActorP6CActorP6CActor
+void Apply__30CFullScreenPostEffectLinkEventCFP6CActorP6CActorP6CActor(char* self, void*, void*, const char* particle) {
     const SceneVirtualEntryArg& entry =
         (*reinterpret_cast<const SceneVirtualEntryArg**>(self + 0x28))[5];
     entry.call(self + entry.adjustment, *reinterpret_cast<void* const*>(particle + 0x58));
@@ -365,10 +365,10 @@ void fn_8005A90C(char* self, void*, void*, const char* particle) {
 }
 
 extern "C" {
-// 0x8005A944 (76 bytes): fn_8005A944
+// 0x8005A944 (76 bytes): Apply__30CFullScreenPostEffectLinkEventCFP9CParticle
 void* Level__9CParticle(void* particle);
 
-void fn_8005A944(char* self, void* particle) {
+void Apply__30CFullScreenPostEffectLinkEventCFP9CParticle(char* self, void* particle) {
     void* level = Level__9CParticle(particle);
     const SceneVirtualEntryArg& entry =
         (*reinterpret_cast<const SceneVirtualEntryArg**>(self + 0x28))[5];
@@ -503,8 +503,8 @@ void fn_8005AC6C(char* self) {
 }
 
 extern "C" {
-// 0x8005AD04 (216 bytes): fn_8005AD04
-int fn_8005AD04(CColorPostEffectLinkEvent* self, CPostEffectParser* parser) {
+// 0x8005AD04 (216 bytes): ParseProperty__30CRadialBlurPostEffectLinkEventFR15CTextFileParser
+int ParseProperty__30CRadialBlurPostEffectLinkEventFR15CTextFileParser(CColorPostEffectLinkEvent* self, CPostEffectParser* parser) {
     int result = 0;
     unsigned int color = result;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C494)) {
@@ -565,8 +565,8 @@ void fn_8005AE4C(char* self) {
 }
 
 extern "C" {
-// 0x8005AEE4 (216 bytes): fn_8005AEE4
-int fn_8005AEE4(CColorPostEffectLinkEvent* self, CPostEffectParser* parser) {
+// 0x8005AEE4 (216 bytes): ParseProperty__34CPrismEdgedBlurPostEffectLinkEventFR15CTextFileParser
+int ParseProperty__34CPrismEdgedBlurPostEffectLinkEventFR15CTextFileParser(CColorPostEffectLinkEvent* self, CPostEffectParser* parser) {
     int result = 0;
     unsigned int color = result;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C4C8)) {
@@ -606,8 +606,8 @@ void* fn_8005AFC8(void* memory) {
 }
 
 extern "C" {
-// 0x8005B020 (192 bytes): fn_8005B020
-void fn_8005B020(CMotionBlurPostEffectLinkEvent* self, PostEffectLevel* level) {
+// 0x8005B020 (192 bytes): Start__30CMotionBlurPostEffectLinkEventCFR6CLevel
+void Start__30CMotionBlurPostEffectLinkEventCFR6CLevel(CMotionBlurPostEffectLinkEvent* self, PostEffectLevel* level) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025C520);
     FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
     if (!effect) {
@@ -643,8 +643,8 @@ void fn_8005B0E0(char* self) {
 }
 
 extern "C" {
-// 0x8005B178 (120 bytes): fn_8005B178
-int fn_8005B178(void* self, void* parser) {
+// 0x8005B178 (120 bytes): ParseProperty__30CMotionBlurPostEffectLinkEventFR15CTextFileParser
+int ParseProperty__30CMotionBlurPostEffectLinkEventFR15CTextFileParser(void* self, void* parser) {
     int result;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C500) != 0 ||
         GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464) != 0) {
@@ -657,8 +657,8 @@ int fn_8005B178(void* self, void* parser) {
 }
 
 extern "C" {
-// 0x8005B1F0 (12 bytes): fn_8005B1F0
-const char* fn_8005B1F0() {
+// 0x8005B1F0 (12 bytes): EffectClassName__34CGaussianFilterPostEffectLinkEventCFv
+const char* EffectClassName__34CGaussianFilterPostEffectLinkEventCFv() {
     return lbl_8025C540;
 }
 }
@@ -680,8 +680,8 @@ void* fn_8005B1FC(void* memory) {
 }
 
 extern "C" {
-// 0x8005B260 (4 bytes): fn_8005B260
-void fn_8005B260() {
+// 0x8005B260 (4 bytes): Start__34CGaussianFilterPostEffectLinkEventCFR6CLevel
+void Start__34CGaussianFilterPostEffectLinkEventCFR6CLevel() {
 }
 }
 
@@ -706,8 +706,8 @@ void fn_8005B264(char* self) {
 }
 
 extern "C" {
-// 0x8005B2FC (120 bytes): fn_8005B2FC
-int fn_8005B2FC(void* self, void* parser) {
+// 0x8005B2FC (120 bytes): ParseProperty__34CGaussianFilterPostEffectLinkEventFR15CTextFileParser
+int ParseProperty__34CGaussianFilterPostEffectLinkEventFR15CTextFileParser(void* self, void* parser) {
     int result;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C550) != 0 ||
         GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464) != 0) {
@@ -766,8 +766,8 @@ void fn_8005B3F4(char* self) {
 }
 
 extern "C" {
-// 0x8005B48C (216 bytes): fn_8005B48C
-int fn_8005B48C(CColorPostEffectLinkEvent* self, CPostEffectParser* parser) {
+// 0x8005B48C (216 bytes): ParseProperty__29CWaterWarpPostEffectLinkEventFR15CTextFileParser
+int ParseProperty__29CWaterWarpPostEffectLinkEventFR15CTextFileParser(CColorPostEffectLinkEvent* self, CPostEffectParser* parser) {
     int result = 0;
     unsigned int color = result;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C598)) {
@@ -833,8 +833,8 @@ void fn_8005B5E0(char* self) {
 }
 
 extern "C" {
-// 0x8005B678 (120 bytes): fn_8005B678
-int fn_8005B678(void* self, void* parser) {
+// 0x8005B678 (120 bytes): ParseProperty__28CSuckHolePostEffectLinkEventFR15CTextFileParser
+int ParseProperty__28CSuckHolePostEffectLinkEventFR15CTextFileParser(void* self, void* parser) {
     int result;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C5FC) != 0 ||
         GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464) != 0) {

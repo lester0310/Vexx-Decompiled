@@ -89,7 +89,7 @@ void fn_80127714(void* self, int flag) {
 
 // 0x80127768 (60 bytes): fn_80127768 — two-call wrapper: reserve__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FUi(this,
 // arg2) then fn_80248F2C(this+0x10, arg2). Same stmw r29-r31 shape as
-// fn_80126744.
+// Reserve__20CActorInstanceValuesFii.
 void fn_80127768(void* self, void* arg2) {
     reserve__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FUi(self, arg2);
     fn_80248F2C((char*)self + 0x10, arg2);

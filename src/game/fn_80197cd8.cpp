@@ -2,7 +2,7 @@ extern "C" {
 extern const float lbl_8027CEF8;
 extern const float lbl_8027CEFC;
 
-void fn_800D3878(void*, int);
+void HandleNudge__6CActorFUif(void*, int);
 
 typedef void (*VFn)(void*, int);
 struct Entry { short delta; short pad; VFn fn; };
@@ -10,7 +10,7 @@ struct Entry { short delta; short pad; VFn fn; };
 void fn_80197CD8(char* self, int flags, float f) {
     char stack_pad[6];
     (void)stack_pad;
-    fn_800D3878(self, flags);
+    HandleNudge__6CActorFUif(self, flags);
 
     char* vtable;
     int mode;

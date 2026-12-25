@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - fn_801624f8
 // Address: 0x801624F8 - 0x8016296C (size 0x474)
-// Symbol: fn_801624F8
+// Symbol: Apply__21CRespawnGameLinkEventCFP6CActorP6CActorP6CActor
 //
 // Respawn event. Owns .rodata 0x80276854-0x8027685C, so the float constants must stay literals.
 // Member names are descriptive.
@@ -44,7 +44,7 @@ void SetNumberOfReincarnationsLeft__8CCreatureFi(CCreature*, int);
 void* fn_801CF880(const CCreature*);
 void* __nw__FUi(unsigned int);
 void fn_801E4D70(void*, CCreature*, CCreature*);
-void fn_800CB534(CActor*, CActor*);
+void TakeLinksFrom__6CActorFR6CActor(CActor*, CActor*);
 void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
 void SetRotations__6CActorFRC7radian3(CActor*, const vector3&);
 void SpawnActor__6CLevelFP6CActorP6CActor(CLevel*, CActor*, CActor* parent);
@@ -287,7 +287,7 @@ static inline T* ActorCast(CActor* actor) {
 // Replaces a creature with a new one of the given type, or of its own type when none is given.
 // Flags: 1 respawn at the start position, 2 wrap it in a delayed respawner, 4 do nothing when the
 // source already has the type in m_skip.
-extern "C" void fn_801624F8(const CRespawnGameLinkEvent* self, CActor*, CActor*, CActor* source) {
+extern "C" void Apply__21CRespawnGameLinkEventCFP6CActorP6CActorP6CActor(const CRespawnGameLinkEvent* self, CActor*, CActor*, CActor* source) {
     CLevel* level = source->m_level;
     CCreature* creature = ActorCast<CCreature, &lbl_802A7D00>(source);
     NarrateLink__5CGameFP6CActorPCce(_g_Game, source, lbl_802767F4);
@@ -357,7 +357,7 @@ extern "C" void fn_801624F8(const CRespawnGameLinkEvent* self, CActor*, CActor*,
                 actor->m_rotation.Angles() = creature->m_startAngles;
             }
             if (respawned) {
-                fn_800CB534(respawned, creature);
+                TakeLinksFrom__6CActorFR6CActor(respawned, creature);
                 respawned->CopyFrom(creature);
             }
         }

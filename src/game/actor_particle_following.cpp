@@ -58,32 +58,32 @@ ParticleActor* fn_800D5BB0(const ParticleActor* a, int index) {
 }
 char* AddAssociatesIntermediate(ParticleActor*);
 int link__t8safe_ptr1Z6CActorP6CActor(void*, ParticleActor*);
-void fn_800D5C7C(ParticleActor* a, ParticleActor* other) {
+void HandleFingeredActor__6CActorFP6CActor(ParticleActor* a, ParticleActor* other) {
     link__t8safe_ptr1Z6CActorP6CActor(AddAssociatesIntermediate(a) + 36, other);
 }
 
-int fn_800D5CB4(const ParticleActor* a) {
+int ArrivalNode__6CActorCFv(const ParticleActor* a) {
     int missing = a->missing();
     ParticleProperties* p = missing ? 0 : a->specialties->properties;
     if (p) return a->properties()->values[0];
     return -1;
 }
 
-int fn_800D5CF4(const ParticleActor* a) {
+int DepartureNode__6CActorCFv(const ParticleActor* a) {
     int missing = a->missing();
     ParticleProperties* p = missing ? 0 : a->specialties->properties;
     if (p) return a->properties()->values[1];
     return -1;
 }
 
-int fn_800D5D34(const ParticleActor* a) {
+int RecentArrivalNode__6CActorCFv(const ParticleActor* a) {
     int missing = a->missing();
     ParticleProperties* p = missing ? 0 : a->specialties->properties;
     if (p) return a->properties()->values[2];
     return -1;
 }
 
-int fn_800D5D74(const ParticleActor* a) {
+int RecentDepartureNode__6CActorCFv(const ParticleActor* a) {
     int missing = a->missing();
     ParticleProperties* p = missing ? 0 : a->specialties->properties;
     if (p) return a->properties()->values[3];

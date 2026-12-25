@@ -3,7 +3,7 @@
 // Symbol: fn_80196F8C (fn_80196F8C)
 
 extern "C" {
-void fn_800C2D8C(void *self, int flag);
+void UseStep__6CActorFi(void *self, int flag);
 
 void *fn_80196F8C(void *self, int enabled, float first, float second) {
     // Unused 16-byte local: forces the retail 0x30 frame (stfd f30/f31 + stmw r30).
@@ -23,7 +23,7 @@ void *fn_80196F8C(void *self, int enabled, float first, float second) {
 
     // The enabled flag is passed through in r4; cse folds both argument copies,
     // which lets the scheduler emit `mr r30,r4` before `mr r31,r3`.
-    fn_800C2D8C(self, enabled);
+    UseStep__6CActorFi(self, enabled);
 
     if (enabled != 0) {
         container = *(void **)((char *)self + 0x20C);

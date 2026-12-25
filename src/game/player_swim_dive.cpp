@@ -8,7 +8,7 @@ extern const float lbl_8027A564;
 int fn_8017FD6C(char*);
 void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3*, const void*);
 void AddFloatingPhysics__6CActor(void*);
-void fn_800D412C(void*);
+void HandleDeath__6CActorFv(void*);
 
 void fn_80177FFC(char* self) {
     Vec3 rot;
@@ -48,6 +48,6 @@ void fn_80177FFC(char* self) {
     p = *(char**)(self + 324);
     bool valid = p != 0;
     if (valid) *(int*)(p + 36) = 1;
-    fn_800D412C(self);
+    HandleDeath__6CActorFv(self);
 }
 }

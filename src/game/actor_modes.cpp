@@ -51,7 +51,7 @@ extern "C" {
 void Reset__10CActorModeFv(ModeState*);
 void fn_800D19F8(ModeActor*);
 int x_stricmp__FPCcT0(const char*, const char*);
-ModeEntry* fn_800D4800(ModeActor*, const char*);
+ModeEntry* ModeInfo__6CActorCFPCc(ModeActor*, const char*);
 
 void ResetModeInfo__6CActorFv(ModeActor* a) {
     if (a->hasMode()) Reset__10CActorModeFv(a->mode);
@@ -89,23 +89,23 @@ void fn_800D45D4(ModeActor* a, int option) {
     mode->option = option;
 }
 
-void fn_800D4620(ModeActor* a, int id) {
+void SetModeTaskList__6CActorFPCPFR6CActor_i(ModeActor* a, int id) {
     a->mode->first = id;
     a->mode->second = id;
 }
 
-int fn_800D4634(ModeActor* a, int id) {
+int SetMode__6CActorFi(ModeActor* a, int id) {
     return a->methods->set(reinterpret_cast<char*>(a) + a->methods->setOffset, id, 0);
 }
 
-int fn_800D466C(ModeActor* a, int id) {
+int SetMode__6CActorFPCc(ModeActor* a, int id) {
     return a->methods->change(reinterpret_cast<char*>(a) + a->methods->changeOffset, id, 0);
 }
 
-int fn_800D46A4(ModeActor* a, const char* name, int option) {
+int SetMode__6CActorFPCci(ModeActor* a, const char* name, int option) {
     int result = 0;
     if (name) {
-        ModeEntry* entry = fn_800D4800(a, name);
+        ModeEntry* entry = ModeInfo__6CActorCFPCc(a, name);
         if (entry) result = a->methods->set(reinterpret_cast<char*>(a) + a->methods->setOffset, entry->id, option);
     }
     return result;
@@ -133,7 +133,7 @@ ModeEntry* fn_800D4710(ModeActor* a, int id) {
     return result;
 }
 
-ModeEntry* fn_800D4800(ModeActor* a, const char* name) {
+ModeEntry* ModeInfo__6CActorCFPCc(ModeActor* a, const char* name) {
     ModeEntry* result = 0;
     ModeTable* table = a->methods->tables(reinterpret_cast<char*>(a) + a->methods->tablesOffset);
     ModeEntry* entry;

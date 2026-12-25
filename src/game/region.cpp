@@ -13,11 +13,11 @@ void End__6CActorFv(CActor*);
 void SetCollision__6CActorFfi(CActor*, float, int);
 void SetCollides__6CActorFi(CActor*, int);
 void fn_800D2FEC(CActor*, float, float, float);
-void fn_800D0284(CActor*, int);
-void fn_800D0350(CActor*, int);
-void fn_800D0454(CActor*, const CPath*);
+void SetPath__6CActorFPC5CPath(CActor*, int);
+void SetPathFollower__6CActorFP13CPathFollower(CActor*, int);
+void SetupPath__6CActorFPC5CPath(CActor*, const CPath*);
 void fn_800785A0(CPath*);
-int fn_800C9194(CActor*, CTextFileParser*);
+int ParseProperty__6CActorFR15CTextFileParser(CActor*, CTextFileParser*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const CProperty*);
 vector3 LocalPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
 vector3 UnscaledLocalPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
@@ -60,7 +60,7 @@ CRegion* fn_800EBC18(CRegion*, const char*, const char*, const char*);
 void fn_800EB278(CRegion*);
 CRegionScalarEffect* fn_800EB3B4(CRegionScalarEffect*);
 CRegionSpatialEffect* fn_800EB3D8(CRegionSpatialEffect*);
-CRegionPathEffect* fn_800EB414(CRegionPathEffect*);
+CRegionPathEffect* __ct__Q27CRegion17CRegionPathEffectFv(CRegionPathEffect*);
 }
 
 RegionCount lbl_8030A0A0;
@@ -76,7 +76,7 @@ static inline void ConstructRegion(CRegion* self, const char* name, const char* 
     fn_800EB3D8(&self->axial);
     fn_800EB3D8(&self->planar);
     fn_800EB3D8(&self->circular);
-    fn_800EB414(&self->path);
+    __ct__Q27CRegion17CRegionPathEffectFv(&self->path);
     fn_800EB278(self);
     lbl_8030A0A0.Increment();
 }
@@ -94,7 +94,7 @@ inline CRegion* fn_800EB184(const char* name, const char* a, const char* b) { re
 inline CRegion* fn_800EB1CC(const char* name, const char* a) { return fn_800EB8F4((CRegion*)__nw__FUi(sizeof(CRegion)), name, a); }
 
 // CRegion::~CRegion
-inline void fn_800EB20C(CRegion* self, int flags) {
+inline void __dt__7CRegionFv(CRegion* self, int flags) {
     self->methods = lbl_802AD9C8;
     lbl_8030A0A0.Decrement();
     fn_80244840(&self->positive, 2);
@@ -119,10 +119,10 @@ inline void fn_800EB278(CRegion* self) {
 }
 
 // CRegion::Strength
-inline float fn_800EB310(const CRegion* self) { return self->strength; }
+inline float Strength__7CRegionCFv(const CRegion* self) { return self->strength; }
 
 // CRegion::SetStrength
-inline void fn_800EB318(CRegion* self, float strength) { self->strength = strength; }
+inline void SetStrength__7CRegionFf(CRegion* self, float strength) { self->strength = strength; }
 
 // CRegion::End
 inline void fn_800EB320(CRegion* self) {
@@ -158,7 +158,7 @@ inline CRegionSpatialEffect* fn_800EB3D8(CRegionSpatialEffect* self) {
 }
 
 // CRegion::CRegionPathEffect::CRegionPathEffect
-inline CRegionPathEffect* fn_800EB414(CRegionPathEffect* self) {
+inline CRegionPathEffect* __ct__Q27CRegion17CRegionPathEffectFv(CRegionPathEffect* self) {
     ConstructScalarEffect(self);
     self->path = 0;
     self->inField = 0.0f;
@@ -221,10 +221,10 @@ extern const CProperty lbl_80269704[] = {
 };
 
 // CRegion::ParseProperty
-inline int fn_800EB44C(CRegion* self, CTextFileParser* parser) {
+inline int ParseProperty__7CRegionFR15CTextFileParser(CRegion* self, CTextFileParser* parser) {
     int found = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80269704)) found = 1;
-    else if (fn_800C9194(self, parser)) found = 1;
+    else if (ParseProperty__6CActorFR15CTextFileParser(self, parser)) found = 1;
     return found;
 }
 
@@ -232,10 +232,10 @@ inline int fn_800EB44C(CRegion* self, CTextFileParser* parser) {
 inline void CRegion_SetupPath(CRegion* self, CPath* path) {
     if (self->path.type) {
         self->path.path = path;
-        fn_800D0284(self, 0);
-        fn_800D0350(self, 0);
+        SetPath__6CActorFPC5CPath(self, 0);
+        SetPathFollower__6CActorFP13CPathFollower(self, 0);
         fn_800785A0(self->path.path);
-    } else fn_800D0454(self, path);
+    } else SetupPath__6CActorFPC5CPath(self, path);
 }
 
 // CRegion::Setup
@@ -262,12 +262,12 @@ inline int fn_800EB584(CRegion* self, CActor& actor, int negative) {
 }
 
 // CRegion::SignedDistanceToBoundary
-inline float fn_800EB5F4(const CRegion* self, const vector3& point) {
+inline float SignedDistanceToBoundary__7CRegionCFRC7vector3(const CRegion* self, const vector3& point) {
     return SignedDistanceToBoundary__18CCollisionGeometryCFRC7vector3(self->collision, LocalPosition__6CActorCFRC7vector3(self, point));
 }
 
 // CRegion::FirstFluidRegion
-inline CRegion* fn_800EB638(const RegionQuickVector& regions) {
+inline CRegion* FirstFluidRegion__7CRegionFRC23CQuickVector_P7CRegion_(const RegionQuickVector& regions) {
     CRegion* fluid = 0;
     for (CRegion** region = regions.first; !fluid && region != regions.last; ++region) {
         CRegion* candidate = *region;

@@ -282,7 +282,7 @@ void NarrateLink__5CGameFP6CActorPCce(CGame*, CActor*, const char* format, ...);
 int ScreenWidth__5CGameCFv(const CGame*);
 int ScreenHeight__5CGameCFv(const CGame*);
 void DrawTexture__13CScreenSpriteFf(CScreenSprite*, float alpha);
-int fn_800D4410(void*, CSoundInfo*, int);
+int LoadSound__6CActorFRC10CSoundInfoi(void*, CSoundInfo*, int);
 int fn_80082190(void* sounds, CSoundInfo*, int, int);
 int fn_80080E28(void* sounds, CSoundInfo*, int);
 

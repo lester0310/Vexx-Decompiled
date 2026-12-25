@@ -108,7 +108,7 @@ void fn_80245D2C(void* vector, const Allocator&);
 void pop_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(void* vector);
 void reserve__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FUi(void* vector, unsigned count);
 void push_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FRCP10CAnimTimer(void* vector, AnimTimer* const& timer);
-AnimTimer* fn_800F9FE8(AnimTimer* self, const AnimTimer* other);
+AnimTimer* __ct__10CAnimTimerFRC10CAnimTimer(AnimTimer* self, const AnimTimer* other);
 }
 inline MeshBuilder::~MeshBuilder() { __dt__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(this, 2); }
 inline void MeshBuilder::popBack() { pop_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(this); }
@@ -159,7 +159,7 @@ struct AnimationRequest {
 };
 struct MorphRequest { MeshState* mesh; int index; MorphRequest(MeshState* m, int i) : mesh(m), index(i) {} };
 extern "C" {
-int fn_800FADE0(MeshAnimations* self, const StreamNames* names, MeshState* mesh);
+int Load__Q25CMesh11CAnimationsFPC20CStreamFileNamesListP5CMesh(MeshAnimations* self, const StreamNames* names, MeshState* mesh);
 void fn_800FB650(StreamRequest* self);
 void fn_800FB78C(FileToken* self);
 extern int lbl_802A6288;
@@ -182,7 +182,7 @@ inline int MorphVector::size() const { return last - first; }
 inline const MorphToken& MorphVector::back() const { return last[-1]; }
 static inline int fileExists(const char* name) { return _STDIO_FileExists(name); }
 static inline bool same(const StreamToken& a, const StreamToken& b) { return a.reference == b.reference && a.file == b.file; }
-int fn_800FADE0(MeshAnimations* self, const StreamNames* names, MeshState* mesh) {
+int Load__Q25CMesh11CAnimationsFPC20CStreamFileNamesListP5CMesh(MeshAnimations* self, const StreamNames* names, MeshState* mesh) {
     if (names && names->size()) {
         self->count = names->size();
         fn_802291C0(&self->streams, self->count);
@@ -231,7 +231,7 @@ MeshObject::MeshObject(const MeshResource* resource) {
     list.reserve(count);
     for (unsigned i = 0; i < count; ++i) {
         AnimTimer* timer = resource->timers[i];
-        if (timer) list.pushBack(fn_800F9FE8((AnimTimer*)__nw__19CGameClassAllocatorUi(64), timer));
+        if (timer) list.pushBack(__ct__10CAnimTimerFRC10CAnimTimer((AnimTimer*)__nw__19CGameClassAllocatorUi(64), timer));
         else list.pushBack((AnimTimer*)timer);
     }
 }
@@ -245,7 +245,7 @@ static inline void clearAnimations(MeshState* self) {
 void LoadStreams__5CMeshFPC20CStreamFileNamesList(MeshState* self, const StreamNames* streams) {
     clearAnimations(self);
     self->animations = new MeshAnimations;
-    fn_800FADE0(self->animations, streams, self);
+    Load__Q25CMesh11CAnimationsFPC20CStreamFileNamesListP5CMesh(self->animations, streams, self);
     if (self->animations && !self->animations->loaded()) self->ready = 0;
 }
 

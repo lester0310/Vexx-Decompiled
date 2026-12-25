@@ -216,7 +216,7 @@ void EndFollowingParticles__6CActorFv(Actor* self) {
 }
 
 // 0x800CB534 (232 bytes): CActor::TakeLinksFrom(CActor&)
-void fn_800CB534(Actor* self, Actor& other) {
+void TakeLinksFrom__6CActorFR6CActor(Actor* self, Actor& other) {
     CLinks* links = other.links.object;
     other.links.object = 0;
     self->links.Set(links);
@@ -251,7 +251,7 @@ void SetAnimationLinksList__6CActorFP19CAnimationLinksList(Actor* self, Animatio
 }
 
 // 0x800CB864 (316 bytes): CActor::SetHealth(float, int, int)
-void fn_800CB864(Actor* self, float value, int isLimited, int notify) {
+void SetHealth__6CActorFfii(Actor* self, float value, int isLimited, int notify) {
     if (!self->health) self->AddHealthInfo();
     Health* health = self->health;
     int wasDead = self->IsDead();
@@ -263,7 +263,7 @@ void fn_800CB864(Actor* self, float value, int isLimited, int notify) {
 inline int CanBeDamaged(const Actor* self) { return !(self->settings & 0x2000); }
 
 // 0x800CB9A0 (512 bytes): CActor::HandleDamage(CDamageInfo&, int)
-void fn_800CB9A0(Actor* self, DamageInfo& damage, int notify) {
+void HandleDamage__6CActorFR11CDamageInfoi(Actor* self, DamageInfo& damage, int notify) {
     float amount = damage.amount;
     if (self->active && self->health) {
         if (amount < 0.0f) {
@@ -290,7 +290,7 @@ void fn_800CB9A0(Actor* self, DamageInfo& damage, int notify) {
 }
 
 // 0x800CBBA0 (536 bytes): CActor::Hold(float)
-void fn_800CBBA0(Actor* self, float time) {
+void Hold__6CActorFf(Actor* self, float time) {
     int wasHeld = self->IsHeld();
     if (time == 0.0f) {
         self->Release();
@@ -325,7 +325,7 @@ void fn_800CBEBC(Actor* self) {
 }
 
 // 0x800CBFD4 (232 bytes): CActor::TurnOn()
-void fn_800CBFD4(Actor* self) {
+void TurnOn__6CActorFv(Actor* self) {
     if (self->ReadCounters()) self->GetCounters()->Enable(0);
     if (self->ReadFollower()) self->GetFollower()->TurnOn();
     if (!self->isOn) {
@@ -384,8 +384,8 @@ void fn_800CC3E0(Actor* self) {
     if (self->ReadFollower()) self->GetFollower()->TurnOff();
 }
 
-// 0x800CC4C8 (312 bytes): fn_800CC4C8
-void fn_800CC4C8(Actor* self, const ModeInfo* info) {
+// 0x800CC4C8 (312 bytes): SetModeFromInfo__6CActorFPC14CActorModeInfo
+void SetModeFromInfo__6CActorFPC14CActorModeInfo(Actor* self, const ModeInfo* info) {
     int before = self->CurrentMode();
     if (self->HasMode()) self->mode->Reset();
     if (info) {
@@ -434,8 +434,8 @@ const ModeAnimation* fn_800CC600(const Actor* self, const ModeInfo* info) {
     return result;
 }
 
-// 0x800CC758 (1008 bytes): fn_800CC758
-int fn_800CC758(Actor* self, int mode, int checksPriority) {
+// 0x800CC758 (1008 bytes): SetMode__6CActorFii
+int SetMode__6CActorFii(Actor* self, int mode, int checksPriority) {
     int isSet = 0;
     int isSame = 0;
     const char* previous = self->ModeName();
@@ -446,7 +446,7 @@ int fn_800CC758(Actor* self, int mode, int checksPriority) {
     } else if (!self->IsModeLocked()) {
         if (mode == 0) {
             if (leave && self->CallsModeFunctions()) leave(self);
-            fn_800CC4C8(self, 0);
+            SetModeFromInfo__6CActorFPC14CActorModeInfo(self, 0);
             isSet = 1;
         } else {
             const ModeInfo* info = self->FindMode(mode);
@@ -465,7 +465,7 @@ int fn_800CC758(Actor* self, int mode, int checksPriority) {
                             ++it;
                         }
                     }
-                    fn_800CC4C8(self, info);
+                    SetModeFromInfo__6CActorFPC14CActorModeInfo(self, info);
                     self->HandleNewMode();
                     ModeFunction enter = self->Enter();
                     if (enter && self->CallsModeFunctions()) enter(self);
@@ -481,8 +481,8 @@ int fn_800CC758(Actor* self, int mode, int checksPriority) {
     return isSet;
 }
 
-// 0x800CCB48 (372 bytes): fn_800CCB48
-void fn_800CCB48(Actor* self, const void* data) {
+// 0x800CCB48 (372 bytes): HandleModeChange__6CActorFPCc
+void HandleModeChange__6CActorFPCc(Actor* self, const void* data) {
     self->HandleEvent(5, 0, data);
     ChildIterator it = self->children.begin();
     for (it = self->children.begin(); it != self->children.end(); it.node = static_cast<SiblingLinks*>(it.node)->next)
@@ -534,7 +534,7 @@ void fn_800CCDC0(Actor* self, Inventory* inventory) {
 }
 
 // 0x800CCEB0 (220 bytes): CActor::AddCounters(int)
-void fn_800CCEB0(Actor* self, int count) {
+void AddCounters__6CActorFi(Actor* self, int count) {
     if (!count) {
         if (self->ReadCounters()) self->EditSpecialties()->counters.Set(0);
     } else {
@@ -641,7 +641,7 @@ void fn_800CD5C8(Actor* self, Actor* part) {
 ActorRef* fn_8023F010(ActorRef* first, ActorRef* last, Actor* const& actor);  // find
 
 // 0x800CD740 (292 bytes): CActor::AddChannelConnection(CMachineConnection*)
-void fn_800CD740(Actor* self, CMachineConnection* connection) {
+void AddChannelConnection__6CActorFP18CMachineConnection(Actor* self, CMachineConnection* connection) {
     if (connection) {
         self->EditConnections()->formulas.push_back(connection);
         Actor* other = connection->other;
@@ -848,7 +848,7 @@ void CreateModeTableLookup__6CActorFv(Actor* self) {
 }
 
 // 0x800CF758 (436 bytes): CActor::CreateAnimationTransitions()
-void fn_800CF758(Actor* self) {
+void CreateAnimationTransitions__6CActorFv(Actor* self) {
     ActorTypeInfo* type = const_cast<ActorTypeInfo*>(self->type);
     ModeTable* table = self->ModeTables();
     ModeInfo* mode;
@@ -922,7 +922,7 @@ void fn_800CFA18(Actor* self) {
 inline void Destroy(CMachineConnection* connection) { delete connection; }
 
 // 0x800CFB38 (428 bytes): CActor::DriveMachineParts(float)
-void fn_800CFB38(Actor* self, float time) {
+void DriveMachineParts__6CActorFf(Actor* self, float time) {
     if (self->HasConnections() && self->connections->channels.IsFilled()) {
         CMachineConnection** it = self->connections->channels.begin();
         while (it != self->connections->channels.end()) {
@@ -998,7 +998,7 @@ int fn_800D01BC(Actor* self) {
 }
 
 // 0x800D0284 (204 bytes): CActor::SetPath(const CPath*)
-void fn_800D0284(Actor* self, const Path* path) {
+void SetPath__6CActorFPC5CPath(Actor* self, const Path* path) {
     if (!path) {
         if (self->HasSpecialties()) self->EditSpecialties()->path = path;
     } else {
@@ -1008,7 +1008,7 @@ void fn_800D0284(Actor* self, const Path* path) {
 }
 
 // 0x800D0350 (260 bytes): CActor::SetPathFollower(CPathFollower*)
-void fn_800D0350(Actor* self, PathFollower* follower) {
+void SetPathFollower__6CActorFP13CPathFollower(Actor* self, PathFollower* follower) {
     if (!follower) {
         if (self->HasSpecialties()) self->EditSpecialties()->follower.Set(follower);
     } else {
@@ -1018,7 +1018,7 @@ void fn_800D0350(Actor* self, PathFollower* follower) {
 }
 
 // 0x800D0454 (284 bytes): CActor::SetupPath(const CPath*)
-void fn_800D0454(Actor* self, const Path* path) {
+void SetupPath__6CActorFPC5CPath(Actor* self, const Path* path) {
     self->HandleNewPath(path);
     if (path) {
         if (!self->ReadFollower()) self->EditSpecialties()->follower.Set(new DefaultPathFollower);
@@ -1055,8 +1055,8 @@ void fn_800D0878(Actor* self) {
     self->ShowJoystickChange();
 }
 
-// 0x800D09F8 (344 bytes): fn_800D09F8
-void fn_800D09F8(Actor* self, const Vector3& step) {
+// 0x800D09F8 (344 bytes): HandleRootTranslate__6CActorFRC7vector3
+void HandleRootTranslate__6CActorFRC7vector3(Actor* self, const Vector3& step) {
     if (self->FindMesh()) {
         Vector3 worldStep = step;
         self->TurnToWorld(worldStep);
@@ -1141,7 +1141,7 @@ void RefreshWorldSphere__6CActorFv(Actor* self) {
 }
 
 // 0x800D11F8 (240 bytes): CActor::RefreshCollisionGeometry()
-void fn_800D11F8(Actor* self) {
+void RefreshCollisionGeometry__6CActorFv(Actor* self) {
     if (self->HasCollision()) {
         self->collision->Refresh();
         if (self->IsPrivate(0x100000) && self->type) {
@@ -1259,7 +1259,7 @@ void SetActorTypeInfo__6CActorFPC14CActorTypeInfo(Actor* self, const ActorTypeIn
 
 // 0x800D1C28 (476 bytes): CActor::HandleForceEvent(int, CActor*, const vector3&)
 inline const Vector3& Velocity(const Actor* actor) { return actor->physics ? actor->physics->velocity : m_ZeroVector__6CActor; }
-void fn_800D1C28(Actor* self, int kind, Actor*, const Vector3& force) {
+void HandleForceEvent__6CActorFiP6CActorRC7vector3(Actor* self, int kind, Actor*, const Vector3& force) {
     switch (kind) {
     case 0: {
         self->EditVelocity() = Velocity(self) + force;

@@ -111,7 +111,7 @@ void SetRendered__6CActorFi(Actor*, int);
 void SetCollision__6CActorFfi(Actor*, float, int);
 void SetCollides__6CActorFi(Actor*, int);
 void Setup__6CActorFv(Actor*);
-int fn_800C9194(Actor*, Parser*);
+int ParseProperty__6CActorFR15CTextFileParser(Actor*, Parser*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const void*);
 void* __nw__FUi(unsigned);
 void* fn_80244FA8(void*, const Allocator&);
@@ -320,7 +320,7 @@ void fn_800EDFA0(SpringManager* self) {
 bool fn_800EE030(SpringManager* self, Parser* parser) {
     bool parsed = false;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80269E1C)) parsed = true;
-    else if (fn_800C9194(self, parser)) parsed = true;
+    else if (ParseProperty__6CActorFR15CTextFileParser(self, parser)) parsed = true;
     return parsed;
 }
 

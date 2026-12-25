@@ -244,7 +244,7 @@ void fn_801D9B54(Predator* self, float time) {
     }
     static float near = Square(7.56f);
     if (distanceSquared(Player(self)->Position(), self->mouth) < near) {
-        fn_800CB864(Player(self), 1, 1, 0.0f);
+        SetHealth__6CActorFfii(Player(self), 1, 1, 0.0f);
         SetRendered__6CActorFi(Player(self), 0);
     }
 }

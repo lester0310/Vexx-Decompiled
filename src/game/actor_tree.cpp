@@ -92,10 +92,10 @@ static inline DeepNode* FirstChild(const DeepNode* n) {
 }
 
 extern "C" {
-extern void fn_80248AE8(void*, void*, const ActorTreeIter*, int, ...);
+extern void erase__41CInlineList_6CActor_18CActorSiblingLinks_FQ241CInlineList_6CActor_18CActorSiblingLinks_8iteratorb(void*, void*, const ActorTreeIter*, int, ...);
 
 // 0x80126D38 (220 bytes): RemoveActor__10CActorTreeFP6CActor — walk sibling
-// list starting at *(void**)self; remove matching actor via fn_80248AE8.
+// list starting at *(void**)self; remove matching actor via erase__41CInlineList_6CActor_18CActorSiblingLinks_FQ241CInlineList_6CActor_18CActorSiblingLinks_8iteratorb.
 void RemoveActor__10CActorTreeFP6CActor(void* self, void* actor) {
     int found = 0;
     // Keep the by-value erase argument separate from the current iterator.
@@ -119,7 +119,7 @@ void RemoveActor__10CActorTreeFP6CActor(void* self, void* actor) {
         if (walk.it.node == actor) {
             found = 1;
             walk.arg = walk.it;
-            fn_80248AE8(&walk.next, self, &walk.arg, 0);
+            erase__41CInlineList_6CActor_18CActorSiblingLinks_FQ241CInlineList_6CActor_18CActorSiblingLinks_8iteratorb(&walk.next, self, &walk.arg, 0);
             walk.it = walk.next;
         } else {
             void* nextPtr = walk.it.node ? (char*)walk.it.node + 0x20 : 0;
@@ -154,7 +154,7 @@ void __pp__Q210CActorTree18CConstDeepIteratorFv(DeepIterator* self) {
         }
     }
 }
-extern void fn_80248B94(void*, void*);
+extern void __ct__34CNamedTypedItemSearchTree_6CActor_FPFPC6CActor_PCc(void*, void*);
 extern int fn_801270EC(void*);
 extern const char* fn_801270F4(const char*);
 
@@ -166,7 +166,7 @@ struct ActorList {
 };
 
 // 0x80126EAC (116 bytes): CActorTree::CActorTree — clear the actor list, allocate two
-// 16-byte sub-objects via __nw__FUi and initialize each with fn_80248B94;
+// 16-byte sub-objects via __nw__FUi and initialize each with __ct__34CNamedTypedItemSearchTree_6CActor_FPFPC6CActor_PCc;
 // store them at +12 and +16; return self.
 void* __ct__10CActorTreeFv(void* self) {
     char* s = (char*)self;
@@ -175,22 +175,22 @@ void* __ct__10CActorTreeFv(void* self) {
     list->tail = 0;
     list->count = 0;
     void* first = __nw__FUi(16);
-    fn_80248B94(first, (void*)&fn_801270EC);
+    __ct__34CNamedTypedItemSearchTree_6CActor_FPFPC6CActor_PCc(first, (void*)&fn_801270EC);
     *(void**)(s + 12) = first;
     void* second = __nw__FUi(16);
-    fn_80248B94(second, (void*)&fn_801270F4);
+    __ct__34CNamedTypedItemSearchTree_6CActor_FPFPC6CActor_PCc(second, (void*)&fn_801270F4);
     *(void**)(s + 16) = second;
     return self;
 }
-extern void* fn_80248C18(void*);
+extern void* pop_back__41CInlineList_6CActor_18CActorSiblingLinks_Fv(void*);
 extern void fn_80248BD8(void*, int);
 
-// 0x80126F20 (160 bytes): fn_80126F20 — CActorTree dtor: pop and virtual-delete
+// 0x80126F20 (160 bytes): __dt__10CActorTreeFv — CActorTree dtor: pop and virtual-delete
 // actors while self[8] != 0, delete child trees at +12 and +16, then
 // conditionally __builtin_delete(self).
-void fn_80126F20(void* self, int flags) {
+void __dt__10CActorTreeFv(void* self, int flags) {
     while (*(int*)((char*)self + 8) != 0) {
-        char* actor = (char*)fn_80248C18(self);
+        char* actor = (char*)pop_back__41CInlineList_6CActor_18CActorSiblingLinks_Fv(self);
         if (actor != 0) {
             char* vt = *(char**)(actor + 608);
             short delta = *(short*)(vt + 728);

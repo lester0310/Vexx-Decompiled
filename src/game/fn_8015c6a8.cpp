@@ -3,7 +3,7 @@ extern const float lbl_80275454; // 0.0f
 extern const float lbl_80275458; // 1.0f
 extern const float lbl_8027545C; // 0.4f
 
-void fn_8015C6A8(char* self, float dt) {
+void Update__17CInventoryCounterFf(char* self, float dt) {
     typedef int (*VFn)(void*);
     char* vt = *(char**)(self + 0x4C);
     int newVal = ((VFn)*(void**)(vt + 0x54))(self + *(short*)(vt + 0x50));

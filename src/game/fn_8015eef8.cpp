@@ -5,9 +5,9 @@
 
 
 extern "C" {
-void fn_800C8F28(void *self, void *output);
+void RenderMatrix__6CActorCFR7matrix4(void *self, void *output);
 
 void RenderMatrix__12CScreenSlashCFR7matrix4(void *self, void *output) {
-    fn_800C8F28(self, output);
+    RenderMatrix__6CActorCFR7matrix4(self, output);
 }
 }

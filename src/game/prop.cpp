@@ -171,7 +171,7 @@ extern const CProperty lbl_80269304[] = {
     {0, 0, 0, 0},
 };
 
-int fn_800E82EC(CProp* self, Parser* parser) {
+int ParseProperty__5CPropFR15CTextFileParser(CProp* self, Parser* parser) {
     int found = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80269304)) {
         found = 1;
@@ -215,18 +215,18 @@ static void fn_800E8754(int initialize, int priority) {
 
 const char* fn_800E8784() { return lbl_802A6318; }
 
-void fn_800E892C(CProp* self);
-void fn_800E8790(CProp* self, int flags) {
+void RemoveActorTypeInfo__5CPropFv(CProp* self);
+void __dt__5CPropFv(CProp* self, int flags) {
     self->methods = lbl_802AC9F0;
-    fn_800E892C(self);
+    RemoveActorTypeInfo__5CPropFv(self);
     m_TotalCount__5CProp.decrement();
     if (flags & 1) __dl__19CGameClassAllocatorPv(self);
 }
-void fn_800E88FC(CProp* self);
+void LoadGeometry__5CPropFv(CProp* self);
 }
 
 void CProp::Setup() {
-    fn_800E88FC(this);
+    LoadGeometry__5CPropFv(this);
     Vector3 scale = typeInfo->scale;
     world.scale(scale);
 }
@@ -237,12 +237,12 @@ extern const char lbl_80269364[] = "Blocking on an async load for CRC=%x.\n";
 // A constant that no function here reads: it belongs to a function that the original linker removed.
 extern const float lbl_8026938C[] = {1e28f};
 
-void fn_800E88FC(CProp* self) {
+void LoadGeometry__5CPropFv(CProp* self) {
     ActorTypeInfo* typeInfo = self->typeInfo;
     if (!typeInfo->mesh) LoadGeometry__14CActorTypeInfoFv(typeInfo);
 }
 
-void fn_800E892C(CProp* self) {
+void RemoveActorTypeInfo__5CPropFv(CProp* self) {
     if (self->typeInfo) {
         RemoveReference__14CActorTypeInfoCFv(self->typeInfo);
         self->typeInfo = 0;

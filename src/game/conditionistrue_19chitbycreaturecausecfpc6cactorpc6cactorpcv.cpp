@@ -7,7 +7,7 @@ struct CLinkCauseIterator {
 };
 
 extern "C" {
-void fn_800D61AC(const CActor*, short, CLinkCauseIterator*);
+void FindFirstCause__6CActorCFsR18CLinkCauseIterator(const CActor*, short, CLinkCauseIterator*);
 void FindNextCause__6CActorCFR18CLinkCauseIterator(const CActor*, CLinkCauseIterator*);
 
 int ConditionIsTrue__19CHitByCreatureCauseCFPC6CActorPC6CActorPCv(const void* thisPtr, const CActor* a1, const CActor* a2, const void* a3) {
@@ -36,7 +36,7 @@ int ConditionIsTrue__19CHitByCreatureCauseCFPC6CActorPC6CActorPCv(const void* th
             CLinkCauseIterator* it_ptr = &it;
             it.pad = 0;
             it_ptr->m_node = 0;
-            fn_800D61AC(a1, *(short*)(self + 0xC), it_ptr);
+            FindFirstCause__6CActorCFsR18CLinkCauseIterator(a1, *(short*)(self + 0xC), it_ptr);
             if (it_ptr->m_node != 0) {
                 CLinkCauseIterator* q;
                 do {

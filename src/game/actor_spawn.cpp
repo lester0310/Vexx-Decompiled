@@ -39,10 +39,10 @@ struct SpawnActor {
     SpawnMesh* mesh() { if (geometry) return geometry->get(); return 0; }
 };
 extern "C" {
-int fn_800D5184(void*, int value) { return value; }
+int Summarize__6CActorCFPci(void*, int value) { return value; }
 extern const char lbl_80267608[];
 const char* actorIdText() { return lbl_80267608; }
-int fn_800D5198() { return 1; }
+int ShouldCollideWith__6CActorCFRC6CActor() { return 1; }
 
 SpawnVector WorldDirection__6CActorCFRC7vector3(SpawnActor*, const SpawnVector&);
 SpawnActor* SpawnActor__6CLevelFPCvPCcPCcRC7vector3P6CActor(void*, const void*, const char*, const char*, const SpawnVector&, SpawnActor*);
@@ -60,12 +60,12 @@ SpawnActor* SpawnActor__6CActorFPCcPCcPC7vector3PC7vector3(SpawnActor* a, const 
 struct SpawnAssociates { char field0[48]; char owner[12]; };
 SpawnAssociates* AddAssociatesIntermediate(SpawnActor*);
 int link__t8safe_ptr1Z6CActorP6CActor(void*, SpawnActor*);
-void fn_800D52C0(SpawnActor* a, SpawnActor* owner) {
+void HandleSpawnedActor__6CActorFR6CActor(SpawnActor* a, SpawnActor* owner) {
     link__t8safe_ptr1Z6CActorP6CActor(AddAssociatesIntermediate(a)->owner, owner);
     a->methods->event(reinterpret_cast<char*>(a) + a->methods->eventOffset, 41, a, 0);
     owner->methods->owner.invoke(reinterpret_cast<char*>(owner) + owner->methods->owner.offset, a);
 }
-void fn_800D533C() {}
+void HandleBeingSpawned__6CActorFR6CActor() {}
 
 int HotPointCount__14CActorTypeInfoCFv(SpawnType*);
 void fn_800D5340(SpawnActor* a) {

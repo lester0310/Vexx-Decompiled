@@ -7,7 +7,7 @@ void* __nw__FUi(unsigned int);
 void __ct__6CActorFPCcPCcPCc_800BA2D4(void*, const char*, const char*, const char*);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
 int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const void*);
-int fn_800C9194(void*, void*);
+int ParseProperty__6CActorFR15CTextFileParser(void*, void*);
 void Setup__6CActorFv(void*);
 
 void* fn_800841C4(void*, const char*, const char*, const char*);
@@ -32,7 +32,7 @@ void fn_80084208(void* self) {
 int fn_8008422C(void* self, void* parser) {
     int ret=0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser,self,lbl_80262988) != 0) ret=1;
-    else if (fn_800C9194(self,parser) != 0) ret=1;
+    else if (ParseProperty__6CActorFR15CTextFileParser(self,parser) != 0) ret=1;
     return ret;
 }
 

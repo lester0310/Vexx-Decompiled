@@ -922,7 +922,7 @@ struct CSchizoRotation {
 class CChildren {
 public:
     CChildren() : m_first(0), m_last(0), m_count(0) {}
-    void clear(bool deletes) __asm__("fn_8023ECD0");
+    void clear(bool deletes) __asm__("clear__41CInlineList_6CActor_18CActorSiblingLinks_Fb");
     unsigned int Count() const { return m_count; }
     CActor* First() const { return m_count ? m_first : 0; }
 
@@ -1010,7 +1010,7 @@ public:
     void SetActorTypeInfo(const CActorTypeInfo* info) __asm__("SetActorTypeInfo__6CActorFPC14CActorTypeInfo");
     void SetCarrier(CActor* carrier) __asm__("SetCarrier__6CActorFP6CActor");
     void GetShoved(const vector3& movement, CActor* source, const vector3* normal) __asm__("GetShoved__6CActorFRC7vector3P6CActorPC7vector3");
-    void RemoveAllPassengers() __asm__("fn_800D4ACC");
+    void RemoveAllPassengers() __asm__("RemoveAllPassengers__6CActorFv");
     void RemoveAllRegions() __asm__("fn_800D6524");
     void SetParent(CActor* parent) __asm__("fn_800D18A0");
     void SetInventory(void* inventory) __asm__("fn_800CCDC0");
@@ -1019,7 +1019,7 @@ public:
     void ForceRefresh() __asm__("ForceRefresh__6CActorFv");
     void ResetScale() __asm__("ResetScale__6CActorFv");
     void SetCollision(float radius, int sphere) __asm__("SetCollision__6CActorFfi");
-    void RefreshCollisionGeometry() __asm__("fn_800D11F8");
+    void RefreshCollisionGeometry() __asm__("RefreshCollisionGeometry__6CActorFv");
     void SetPosition(const vector3& position) __asm__("SetPosition__6CActorFRC7vector3");
     void SuppressParticles(int suppress) __asm__("SuppressParticles__6CActorFi");
     void AddPublicSetting(int setting) __asm__("AddPublicSetting__6CActorFQ26CActor17PublicSettingType");
@@ -1028,9 +1028,9 @@ public:
     int HasState(int state) const __asm__("fn_800D2358");
     int IsLive() const { return !HasState(0x4000) && m_isActive; }
     void UseGroundInfo(int use) __asm__("UseGroundInfo__6CActorFi");
-    void UseItem8(int use) __asm__("fn_800C2D8C");
-    int FindCause(short cause, CLinkCauseIterator& links) const __asm__("fn_800D61AC");
-    void Hold(float time) __asm__("fn_800CBBA0");
+    void UseItem8(int use) __asm__("UseStep__6CActorFi");
+    int FindCause(short cause, CLinkCauseIterator& links) const __asm__("FindFirstCause__6CActorCFsR18CLinkCauseIterator");
+    void Hold(float time) __asm__("Hold__6CActorFf");
     void RemovePassenger(CActor* passenger) __asm__("RemovePassenger__6CActorFP6CActor");
     void MoveWithStepping(CCollisionSubspace& subspace) __asm__("MoveWithStepping__6CActorFR18CCollisionSubspace");
     void MoveWithoutStepping(CCollisionSubspace& subspace) __asm__("MoveWithoutStepping__6CActorFR18CCollisionSubspace");
@@ -1039,7 +1039,7 @@ public:
         __asm__("Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi");
     void AddAssociates() __asm__("AddAssociates__6CActor");
     void UpdateChildren(float time) __asm__("fn_800C7EBC");
-    void UpdateConnections(float time) __asm__("fn_800CFB38");
+    void UpdateConnections(float time) __asm__("DriveMachineParts__6CActorFf");
     void UpdateRegions(CCollisionSubspace& subspace) __asm__("fn_800C7A0C");
     void AddTimers() __asm__("AddTimers__6CActorFv");
     void AddPhysics() __asm__("AddPhysics__6CActorFv");

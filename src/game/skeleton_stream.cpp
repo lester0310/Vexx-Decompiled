@@ -43,7 +43,7 @@ struct BitInStream {
         remaining -= bits;
         position &= 7;
     }
-    // Skips any number of bits. The step over whole bytes is INFERRED (exception approved on 2026-12-23): in fn_800F94A4 retail shows
+    // Skips any number of bits. The step over whole bytes is INFERRED (exception approved on 2026-12-23): in DecompressS16__19AnimationCompressorFR12CBitInStreamiPs retail shows
     // that something was compiled away before the skip, but not what. With 4 bits the loop does nothing, so a port can call skip().
     void skipAny(int bits) {
         while (bits >= 8) {
@@ -119,7 +119,7 @@ int fn_800F9464(const SkeletonStream* self, int block) {
 }
 
 // 0x800F94A4 AnimationCompressor::DecompressS16
-int fn_800F94A4(BitInStream& stream, int count, short* out) {
+int DecompressS16__19AnimationCompressorFR12CBitInStreamiPs(BitInStream& stream, int count, short* out) {
     short value = fn_80245BF4(&stream, 16);
     short delta = 0;
     int i;
@@ -155,7 +155,7 @@ int fn_800F94A4(BitInStream& stream, int count, short* out) {
 }
 
 // 0x800F9750 AnimationCompressor::DecompressBlock
-int fn_800F9750(BitInStream& stream, int bones, int translated, int frames, float rotationScale, float translationScale, const unsigned char* tracks, Quaternion* rotations, Vector3* translations) {
+int DecompressBlock__19AnimationCompressorFR12CBitInStreamiiiffPCUcP10quaternionP7vector3(BitInStream& stream, int bones, int translated, int frames, float rotationScale, float translationScale, const unsigned char* tracks, Quaternion* rotations, Vector3* translations) {
     short first[64], second[64], third[64];
     short flags[64];
     int track = 0;
@@ -163,9 +163,9 @@ int fn_800F9750(BitInStream& stream, int bones, int translated, int frames, floa
     for (int i = 0; i < bones; ++i) {
         short* to = flags;
         for (int j = 0; j < frames; ++j) *to++ = stream.read3();
-        fn_800F94A4(stream, frames, first);
-        fn_800F94A4(stream, frames, second);
-        fn_800F94A4(stream, frames, third);
+        DecompressS16__19AnimationCompressorFR12CBitInStreamiPs(stream, frames, first);
+        DecompressS16__19AnimationCompressorFR12CBitInStreamiPs(stream, frames, second);
+        DecompressS16__19AnimationCompressorFR12CBitInStreamiPs(stream, frames, third);
         Quaternion* q = &rotations[i];
         int j;
         for (j = 0; j < frames; ++j) {
@@ -229,9 +229,9 @@ int fn_800F9750(BitInStream& stream, int bones, int translated, int frames, floa
             q += bones;
         }
         if (*next & 4) {
-            fn_800F94A4(stream, frames, first);
-            fn_800F94A4(stream, frames, second);
-            fn_800F94A4(stream, frames, third);
+            DecompressS16__19AnimationCompressorFR12CBitInStreamiPs(stream, frames, first);
+            DecompressS16__19AnimationCompressorFR12CBitInStreamiPs(stream, frames, second);
+            DecompressS16__19AnimationCompressorFR12CBitInStreamiPs(stream, frames, third);
             const short *nextX = first, *nextY = second, *nextZ = third;
             Vector3* v = &translations[track];
             for (j = 0; j < frames; ++j) {

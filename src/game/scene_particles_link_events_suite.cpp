@@ -350,8 +350,8 @@ struct AttachOptions {
 };
 void __ct__19CMachinePartFormulaFv(AttachOptions*);
 void ConnectMachineParts__18CMachineConnectionFR6CActorR6CActoriiQ218CMachineConnection14ConnectionTypeRC19CMachinePartFormula(CActor*, CActor*, int sourceHotPoint, int targetHotPoint, int mode, const AttachOptions*);
-CActor* fn_800D25C0(CActor*);                                            // the parent
-int fn_800D4E6C(CActor* parent, CActor*);
+CActor* DrivingMachinePart__6CActorCFv(CActor*);                                            // the parent
+int RemoveDrivenMachinePart__6CActorFP6CActor(CActor* parent, CActor*);
 void fn_800CD5C8(CActor*, int);
 
 void CLinkEventToAttach_Apply(const CAttachLinkEvent* self, CActor*, CActor* source, CActor* target) {
@@ -394,8 +394,8 @@ void CLinkEventToAttach_Apply(const CAttachLinkEvent* self, CActor*, CActor* sou
     case 1:
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Detach");
         if (target) {
-            CActor* parent = fn_800D25C0(target);
-            if (parent && fn_800D4E6C(parent, target))
+            CActor* parent = DrivingMachinePart__6CActorCFv(target);
+            if (parent && RemoveDrivenMachinePart__6CActorFP6CActor(parent, target))
                 fn_800CD5C8(target, 0);
         }
         break;
@@ -515,7 +515,7 @@ extern const CProperty lbl_8025E0E0[16] = {
 };
 }
 
-// 0x80063C30 (304 bytes): fn_80063C30
+// 0x80063C30 (304 bytes): DoAdditionalSpawnedActorSetup__22CLinkEventToSpawnActorCFP6CActorPC6CActorPC6CActor
 struct CSpawnLinkEvent : CLinkEvent {
     int offsetKind;                 // 0x2C: 0 add, 1 add in the space of the source, 2 absolute
     LinkVector3 offset;             // 0x30
@@ -527,18 +527,18 @@ struct CSpawnLinkEvent : CLinkEvent {
     LinkString actor;               // 0x60
     unsigned int options;           // 0x64: 1 at the camera, 2 the angles of the particle surface
 };
-void fn_80063FB8(const CSpawnLinkEvent*, LinkVector3& angles, const CActor* source, const CActor* target);
-void fn_80063D60(const CSpawnLinkEvent*, LinkVector3& velocity, const CActor* source, const CActor* target, const CActor* spawned);
+void ApplyRotation__22CLinkEventToSpawnActorCFR7radian3PC6CActorPC6CActor(const CSpawnLinkEvent*, LinkVector3& angles, const CActor* source, const CActor* target);
+void ApplyVelocity__22CLinkEventToSpawnActorCFR7vector3PC6CActorPC6CActorPC6CActor(const CSpawnLinkEvent*, LinkVector3& velocity, const CActor* source, const CActor* target, const CActor* spawned);
 
 // Turns a new actor and gives it its first velocity.
-void fn_80063C30(const CSpawnLinkEvent* self, CActor* spawned, CActor* source, CActor* target) {
+void DoAdditionalSpawnedActorSetup__22CLinkEventToSpawnActorCFP6CActorPC6CActorPC6CActor(const CSpawnLinkEvent* self, CActor* spawned, CActor* source, CActor* target) {
     {
         Vector angles(0.0f, 0.0f, 0.0f);
-        fn_80063FB8(self, angles, source, target);
+        ApplyRotation__22CLinkEventToSpawnActorCFR7radian3PC6CActorPC6CActor(self, angles, source, target);
         EditAngles(spawned) = angles;
     }
     Vector velocity(0.0f, 0.0f, 0.0f);
-    fn_80063D60(self, velocity, source, target, spawned);
+    ApplyVelocity__22CLinkEventToSpawnActorCFR7vector3PC6CActorPC6CActorPC6CActor(self, velocity, source, target, spawned);
     if (!spawned->physics)
         AddPhysics__6CActorFv(spawned);
     spawned->physics->velocity += velocity;
@@ -546,9 +546,9 @@ void fn_80063C30(const CSpawnLinkEvent* self, CActor* spawned, CActor* source, C
 }
 
 extern "C" {
-// 0x80063D60 (600 bytes): fn_80063D60
+// 0x80063D60 (600 bytes): ApplyVelocity__22CLinkEventToSpawnActorCFR7vector3PC6CActorPC6CActorPC6CActor
 
-void fn_80063D60(const CSpawnLinkEvent* self, LinkVector3& velocity, const CActor* source, const CActor* target,
+void ApplyVelocity__22CLinkEventToSpawnActorCFR7vector3PC6CActorPC6CActorPC6CActor(const CSpawnLinkEvent* self, LinkVector3& velocity, const CActor* source, const CActor* target,
                  const CActor* spawned) {
     switch (self->velocityKind) {
     case 0:
@@ -585,8 +585,8 @@ void fn_80063D60(const CSpawnLinkEvent* self, LinkVector3& velocity, const CActo
 }
 
 extern "C" {
-// 0x80063FB8 (460 bytes): fn_80063FB8
-void fn_80063FB8(const CSpawnLinkEvent* self, LinkVector3& angles, const CActor* source, const CActor* target) {
+// 0x80063FB8 (460 bytes): ApplyRotation__22CLinkEventToSpawnActorCFR7radian3PC6CActorPC6CActor
+void ApplyRotation__22CLinkEventToSpawnActorCFR7radian3PC6CActorPC6CActor(const CSpawnLinkEvent* self, LinkVector3& angles, const CActor* source, const CActor* target) {
     switch (self->angleKind) {
     case 0:
         if (source) {
@@ -612,7 +612,7 @@ void fn_80063FB8(const CSpawnLinkEvent* self, LinkVector3& angles, const CActor*
 }
 
 extern "C" {
-// 0x80064184 (844 bytes): fn_80064184
+// 0x80064184 (844 bytes): Apply__22CLinkEventToSpawnActorCFP6CActorP6CActorP6CActor
 struct ActorHotPoint {
     char unknown00[8];
     int bone;                       // 0x08
@@ -643,7 +643,7 @@ static inline const char* SpawnedName(CActor* target, const char* name) {
 }
 
 // The spawn event
-void fn_80064184(const CSpawnLinkEvent* self, CActor*, CActor* source, CActor* target) {
+void Apply__22CLinkEventToSpawnActorCFP6CActorP6CActorP6CActor(const CSpawnLinkEvent* self, CActor*, CActor* source, CActor* target) {
     CActor* place = target ? target : source;
     const char* name = SpawnedName(target, self->actor.data);
     if (!name || !*name)
@@ -683,7 +683,7 @@ void fn_80064184(const CSpawnLinkEvent* self, CActor*, CActor* source, CActor* t
     CActor* spawned =
         SpawnActor__6CLevelFPCvPCcPCcRC7vector3P6CActor(level, SpawnedType(target), nickname, self->actor.data, position, 0);
     if (spawned) {
-        fn_80063C30(self, spawned, source, target);
+        DoAdditionalSpawnedActorSetup__22CLinkEventToSpawnActorCFP6CActorPC6CActorPC6CActor(self, spawned, source, target);
         target->ActorSpawned(spawned);
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Actor spawn: %s", name);
     } else {
@@ -694,7 +694,7 @@ void fn_80064184(const CSpawnLinkEvent* self, CActor*, CActor* source, CActor* t
 }
 
 extern "C" {
-// 0x800644D0 (676 bytes): fn_800644D0
+// 0x800644D0 (676 bytes): Apply__22CLinkEventToSpawnActorCFP9CParticle
 const void* GetTrackingId__9CParticleCFv(const CParticle*);
 int Direction__9CParticleFR7vector3(const CParticle*, LinkVector3* normal);
 
@@ -707,7 +707,7 @@ static inline void SetAngles(CActor* actor, float x, float y, float z) {
 
 static inline void Assign(LinkVector3& a, const LinkVector3& b) { a = b; }
 // The spawn event for a particle
-void fn_800644D0(const CSpawnLinkEvent* self, CParticle* particle) {
+void Apply__22CLinkEventToSpawnActorCFP9CParticle(const CSpawnLinkEvent* self, CParticle* particle) {
     LinkVector3 start = particle->Position();
     LinkVector3 position = start;
     CLevel* level = Level__9CParticle(particle);
@@ -731,7 +731,7 @@ void fn_800644D0(const CSpawnLinkEvent* self, CParticle* particle) {
     }
     CActor* spawned = SpawnActor__6CLevelFPCvPCcPCcRC7vector3P6CActor(level, GetTrackingId__9CParticleCFv(particle), nickname, name, position, 0);
     if (spawned) {
-        fn_80063C30(self, spawned, 0, 0);
+        DoAdditionalSpawnedActorSetup__22CLinkEventToSpawnActorCFP6CActorPC6CActorPC6CActor(self, spawned, 0, 0);
         if (self->options & 2) {
             LinkVector3 normal;
             if (Direction__9CParticleFR7vector3(particle, &normal)) {
@@ -824,7 +824,7 @@ void* fn_80064774(void* memory) {
 }
 
 extern "C" {
-// 0x80064820 (724 bytes): fn_80064820
+// 0x80064820 (724 bytes): Apply__25CLinkEventToSpawnParticleCFP6CActorP6CActorP6CActor
 void SpawnParticle__18CParticleContainerFPCvPCcRC7vector3(void* particles, const void* type, const char* name, const LinkVector3* position);
 CParticle* SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7vector3RC7radian3iUi(
     CActor*, const char* name, int relationship, int, int, int, int, const LinkVector3& offset, const LinkVector3& angles, int hotPoint,
@@ -835,7 +835,7 @@ void AddVelocity__5CEmitFRC7vector3(CParticle*, const LinkVector3& velocity);
 void CParticle_AddVelocity(CParticle*, const LinkVector3& velocity);
 
 // The particle event
-void fn_80064820(CParticleSpawnLinkEvent* self, CActor*, CActor* source, CActor* target) {
+void Apply__25CLinkEventToSpawnParticleCFP6CActorP6CActorP6CActor(CParticleSpawnLinkEvent* self, CActor*, CActor* source, CActor* target) {
     CActor* original = target;
     if (!target)
         target = source;
@@ -918,7 +918,7 @@ struct ParticleWorld {
     CActor* player;                 // 0x4314
 };
 extern "C" {
-// 0x80064AF4 (2932 bytes): fn_80064AF4
+// 0x80064AF4 (2932 bytes): Apply__25CLinkEventToSpawnParticleCFP9CParticle
 void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
 CParticle* SpawnParticle__18CParticleContainerFPCciRC7matrix4PC18CSpawnParticleVars(void* particles, const char* name, int,
                                                                                const LinkMatrix4&, const SpawnParticleVars*);
@@ -941,7 +941,7 @@ static inline void ScaleBy(LinkVector3& v, float scale) {
 static inline Vector Way(const LinkVector3& to, const LinkVector3& from) { return Vector(to.x - from.x, to.y - from.y, to.z - from.z); }
 
 // The particle event for a particle
-void fn_80064AF4(const CParticleSpawnLinkEvent* self, CParticle* particle) {
+void Apply__25CLinkEventToSpawnParticleCFP9CParticle(const CParticleSpawnLinkEvent* self, CParticle* particle) {
     CActor* owner = particle->Owner();
     const char* name = ParticleNameFor(owner, self->particle.data);
     if (!name || !*name)
@@ -1054,7 +1054,7 @@ extern const CProperty lbl_8025E588[6] = {
 extern const char lbl_8025E5E8[] = "Rumble";
 }
 
-// 0x80065668 (256 bytes): fn_80065668
+// 0x80065668 (256 bytes): Apply__18CLinkEventToRumbleCFP9CParticle
 struct CShakeLinkEvent : CLinkEvent {
     float magnitude;                // 0x2C
     float seconds;                  // 0x30
@@ -1068,7 +1068,7 @@ void fn_80051CC4(CLevel*, int player, float seconds, float magnitude);
 void fn_800D0B50(CActor*, float seconds, float magnitude);
 
 // The rumble event for a particle
-void fn_80065668(const CShakeLinkEvent* self, CParticle* particle) {
+void Apply__18CLinkEventToRumbleCFP9CParticle(const CShakeLinkEvent* self, CParticle* particle) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, &lbl_8025E5E8[0]);
     if (!particle)
         return;
@@ -1156,7 +1156,7 @@ extern const CProperty lbl_8025E694[8] = {
 };
 }
 
-// 0x8006588C (960 bytes): fn_8006588C
+// 0x8006588C (960 bytes): Apply__18CLinkEventToDamageCFP6CActorP6CActorP6CActor
 struct CDamageLinkEvent : CLinkEvent {
     float damage;                   // 0x2C
     float edgeDamage;               // 0x30
@@ -1177,7 +1177,7 @@ static inline bool CanBeDamaged(const CActor* actor) { return (actor->state & 0x
 static inline bool IsActive(const CActor* actor) { return HasAny(actor->state, 2); }
 
 // The damage event
-void fn_8006588C(const CDamageLinkEvent* self, CActor*, CActor* source, CActor* target) {
+void Apply__18CLinkEventToDamageCFP6CActorP6CActorP6CActor(const CDamageLinkEvent* self, CActor*, CActor* source, CActor* target) {
     CActor* attacker = source;
     if (!attacker)
         attacker = target;
@@ -1245,9 +1245,9 @@ void fn_8006588C(const CDamageLinkEvent* self, CActor*, CActor* source, CActor* 
 }
 
 extern "C" {
-// 0x80065C4C (924 bytes): fn_80065C4C
+// 0x80065C4C (924 bytes): Apply__18CLinkEventToDamageCFP9CParticle
 // The damage event for a particle
-void fn_80065C4C(const CDamageLinkEvent* self, CParticle* particle) {
+void Apply__18CLinkEventToDamageCFP9CParticle(const CDamageLinkEvent* self, CParticle* particle) {
     CActor* only = 0;
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Damage (particle)");
     if (!particle)
@@ -1339,7 +1339,7 @@ extern const CProperty lbl_8025E898[12] = {
 };
 }
 
-// 0x80065FE8 (1448 bytes): fn_80065FE8
+// 0x80065FE8 (1448 bytes): Apply__24CLinkEventToForceImpulseCFP6CActorP6CLevelRC7vector3
 struct CForceLinkEvent : CLinkEvent {
     float forward;                  // 0x2C: along the line from the center
     float up;                       // 0x30
@@ -1391,7 +1391,7 @@ static inline bool Normalize(LinkVector3& v) {
 }
 
 // Pushes the actors around a point. Used by the force events of actors and of particles.
-void fn_80065FE8(const CForceLinkEvent* self, CActor* source, const CLevel* level, const LinkVector3& center) {
+void Apply__24CLinkEventToForceImpulseCFP6CActorP6CLevelRC7vector3(const CForceLinkEvent* self, CActor* source, const CLevel* level, const LinkVector3& center) {
     float limit = self->radius * self->radius;
     for (LinkActorIterator it(level); it.HasMore(); ++it) {
         CActor* actor = *it;
@@ -1463,7 +1463,7 @@ extern const CProperty lbl_8025EA38[4] = {
 };
 }
 
-// 0x80066590 (1004 bytes): fn_80066590
+// 0x80066590 (1004 bytes): Apply__29CLinkEventToChangeHistoryItemCFP6CActorP6CActorP6CActor
 struct CHistoryLinkEvent : CLinkEvent {
     int action;                     // 0x2C: 0 set, 1 add, 2 clear, 3 to 12 copy, 13 set the default item, 14 reset
     LinkHistoryId history;          // 0x30: 0 for the item of the target
@@ -1479,7 +1479,7 @@ void CActor_SetDefaultHistory(CActor*, unsigned int id);
 static inline int RoundToInt(float value) { return static_cast<int>(value < 0.0f ? value - 0.5f : value + 0.5f); }
 
 // The history event
-void fn_80066590(const CHistoryLinkEvent* self, CActor*, CActor* source, CActor* target) {
+void Apply__29CLinkEventToChangeHistoryItemCFP6CActorP6CActorP6CActor(const CHistoryLinkEvent* self, CActor*, CActor* source, CActor* target) {
     unsigned int id = self->history.value;
     if (id == 0)
         id = target->HistoryId();
@@ -1602,7 +1602,7 @@ extern const CProperty lbl_8025ECA8[2] = {
 };
 }
 
-// 0x80066B00 (244 bytes): fn_80066B00
+// 0x80066B00 (244 bytes): Apply__21CCopyHistoryLinkEventCFP6CActorP6CActorP6CActor
 struct CHistoryCopyLinkEvent : CLinkEvent {
     LinkHistoryId first;            // 0x2C
     int unknown30;
@@ -1613,7 +1613,7 @@ struct CHistoryCopyLinkEvent : CLinkEvent {
 static inline unsigned short Next(unsigned short number) { return number + 1; }
 
 // Copies a range of history items.
-void fn_80066B00(const CHistoryCopyLinkEvent* self, CActor*, CActor*, CActor* target) {
+void Apply__21CCopyHistoryLinkEventCFP6CActorP6CActorP6CActor(const CHistoryCopyLinkEvent* self, CActor*, CActor*, CActor* target) {
     CGame* game = _g_Game;
     void* histories = game->histories;
     unsigned int first = self->first.value;
@@ -1654,7 +1654,7 @@ extern const CProperty lbl_8025ED48[3] = {
 };
 }
 
-// 0x80066BF4 (496 bytes): fn_80066BF4
+// 0x80066BF4 (496 bytes): Apply__18CLinkEventToFingerCFP6CActorP6CActorP6CActor
 struct CFingerLinkEvent : CLinkEvent {
     int action;                     // 0x2C: 0 fingers the actor, 1 to 5 make it a special actor of the level
     unsigned int options;           // 0x30: 1 the other way round
@@ -1668,7 +1668,7 @@ ActorTreeIterator FirstActorByName__10CActorTreeCFPCc(void* actors, const char* 
 void fn_80052204(CLevel*, int which, CActor*);
 
 // Fingers an actor, also one of another level.
-void fn_80066BF4(const CFingerLinkEvent* self, CActor*, CActor* source, CActor* target) {
+void Apply__18CLinkEventToFingerCFP6CActorP6CActorP6CActor(const CFingerLinkEvent* self, CActor*, CActor* source, CActor* target) {
     if (!self->actor.IsEmpty() || !self->level.IsEmpty()) {
         if (self->actor.IsEmpty())
             LogWarning__5CGameFPCce(_g_Game, "Finger (cross-level): missing actor name");
@@ -1727,7 +1727,7 @@ extern const CProperty lbl_8025EEA0[4] = {
 };
 }
 
-// 0x80066DE4 (468 bytes): fn_80066DE4
+// 0x80066DE4 (468 bytes): Apply__22CLinkEventToChangePathCFP6CActorP6CActorP6CActor
 struct CPathLinkEvent : CLinkEvent {
     unsigned int actions;           // 0x2C: 2 changes the path, the rest moves the actor along it
     int node;                       // 0x30: -1 for the last one
@@ -1736,7 +1736,7 @@ struct CPathLinkEvent : CLinkEvent {
 void* fn_80079078(void* paths, const char* name);
 
 // The path event
-void fn_80066DE4(const CPathLinkEvent* self, CActor*, CActor*, CActor* target) {
+void Apply__22CLinkEventToChangePathCFP6CActorP6CActorP6CActor(const CPathLinkEvent* self, CActor*, CActor*, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Path");
     unsigned int actions = self->actions;
     CPathFollower* found;
@@ -2003,7 +2003,7 @@ extern const CProperty lbl_8025F240[2] = {
 };
 }
 
-// 0x800674D4 (396 bytes): fn_800674D4
+// 0x800674D4 (396 bytes): Apply__16CPortalLinkEventCFP6CActorP6CActorP6CActor
 struct CPortalLinkEvent : CLinkEvent {
     unsigned int actions;           // 0x2C
 };
@@ -2018,7 +2018,7 @@ static inline CPortal* AsPortal(CActor* actor) {
 }
 
 // The portal event
-void fn_800674D4(const CPortalLinkEvent* self, CActor* actor, CActor*, CActor* target) {
+void Apply__16CPortalLinkEventCFP6CActorP6CActorP6CActor(const CPortalLinkEvent* self, CActor* actor, CActor*, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Portal");
     if (self->actions & 1)
         fn_800E7BF4(actor->level->portals, actor);
@@ -2037,7 +2037,7 @@ void fn_800674D4(const CPortalLinkEvent* self, CActor* actor, CActor*, CActor* t
 }
 
 extern "C" {
-// 0x80067660 (3100 bytes): fn_80067660
+// 0x80067660 (3100 bytes): Apply__23CLinkEventToChangeLevelCFP6CActorP6CActorP6CActor
 struct CLevelLinkEvent : CLinkEvent {
     unsigned int actions;           // 0x2C
     LinkString level;               // 0x30
@@ -2105,7 +2105,7 @@ void SetUpdated__6CLevelFi(CLevel*, int);
 void CLevel_SetRendered(CLevel*, int);
 
 // The level event
-void fn_80067660(const CLevelLinkEvent* self, CActor*, CActor*, CActor* target) {
+void Apply__23CLinkEventToChangeLevelCFP6CActorP6CActorP6CActor(const CLevelLinkEvent* self, CActor*, CActor*, CActor* target) {
     CGame* game = _g_Game;
     CLevel* current = target->level;
     int option2000 = (self->options & 0x2000) != 0;
@@ -2305,7 +2305,7 @@ extern const CProperty lbl_8025F5BC[7] = {
 };
 }
 
-// 0x8006827C (292 bytes): fn_8006827C
+// 0x8006827C (292 bytes): Apply__20CActorGroupLinkEventCFP6CActorP6CActorP6CActor
 struct CFragmentLinkEvent : CLinkEvent {
     unsigned int actions;           // 0x2C: 1 and 4 update, 2 and 8 stop, 1 and 16 show, 2 and 32 hide, 64, 128
     LinkString fragment;            // 0x30: the name of the target when empty
@@ -2317,7 +2317,7 @@ void SetRendered__14CLevelFragmentFi(CLevelFragment*, int);
 void fn_80052A14(CLevelFragment*);
 void Unload__14CLevelFragmentFv(CLevelFragment*);
 
-void fn_8006827C(const CFragmentLinkEvent* self, CActor*, CActor*, CActor* target) {
+void Apply__20CActorGroupLinkEventCFP6CActorP6CActorP6CActor(const CFragmentLinkEvent* self, CActor*, CActor*, CActor* target) {
     const char* name = self->fragment.data;
     CLevel* level = target->level;
     if (self->fragment.IsEmpty())
@@ -2371,7 +2371,7 @@ extern const CProperty lbl_8025F6D8[4] = {
 };
 }
 
-// 0x800683A0 (1008 bytes): fn_800683A0
+// 0x800683A0 (1008 bytes): Apply__28CLinkEventToChangeControllerCFP6CActorP6CActorP6CActor
 struct CControllerLinkEvent : CLinkEvent {
     int action;                     // 0x2C
     int playerAction;               // 0x30
@@ -2385,8 +2385,8 @@ int fn_800D247C(const CActor*);                                          // list
 int fn_800D24B4(const CActor*);                                          // the number of its controller, 8 for none
 void fn_800D06F8(CActor*);                                               // listen to any controller
 void fn_800D0878(CActor*);                                               // listen to the controllers in use
-void fn_800D5F98(CActor*, int controller);                               // listen to one controller
-void fn_800D5FD4(CActor*);                                               // listen to none
+void SetJoystickNumber__6CActorFi(CActor*, int controller);                               // listen to one controller
+void ReleaseJoystick__6CActorFv(CActor*);                                               // listen to none
 void fn_800D6044(CActor*);                                               // listen to the one before
 int fn_800449D4(void* controllers);                                      // CGameControllers::FindController
 void fn_800447DC(void* controllers, int number, int use);                // CGameControllers::SetUsed
@@ -2404,7 +2404,7 @@ static inline bool UsesOneController(const CActor* actor) {
     return uses;
 }
 
-void fn_800683A0(const CControllerLinkEvent* self, CActor*, CActor*, CActor* target) {
+void Apply__28CLinkEventToChangeControllerCFP6CActorP6CActorP6CActor(const CControllerLinkEvent* self, CActor*, CActor*, CActor* target) {
     CGame* game = _g_Game;
     CActor* player = Player__6CLevelCFi(target->level, 0);
     int number;
@@ -2426,11 +2426,11 @@ void fn_800683A0(const CControllerLinkEvent* self, CActor*, CActor*, CActor* tar
         if (number < 0)
             fn_800D06F8(target);
         else
-            fn_800D5F98(target, number);
+            SetJoystickNumber__6CActorFi(target, number);
         break;
     case 2:
         NarrateLink__5CGameFP6CActorPCce(game, target, "Controller: release");
-        fn_800D5FD4(target);
+        ReleaseJoystick__6CActorFv(target);
         break;
     case 3:
         NarrateLink__5CGameFP6CActorPCce(game, target, "Controller: restore");
@@ -2482,11 +2482,11 @@ void fn_800683A0(const CControllerLinkEvent* self, CActor*, CActor*, CActor* tar
             break;
         case 1:
             NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Controller: player use #%i", number);
-            fn_800D5F98(player, number);
+            SetJoystickNumber__6CActorFi(player, number);
             break;
         case 2:
             NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Controller: player release");
-            fn_800D5FD4(player);
+            ReleaseJoystick__6CActorFv(player);
             break;
         case 3:
             NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Controller: player restore");
@@ -2508,7 +2508,7 @@ extern const CProperty lbl_8025F88C[5] = {
 };
 }
 
-// 0x80068790 (1360 bytes): fn_80068790
+// 0x80068790 (1360 bytes): Apply__15CFocusLinkEventCFP6CActorP6CActorP6CActor
 struct CFocusLinkEvent : CLinkEvent {
     int action;                     // 0x2C: 0 focus, 1 no focus, 2-5 above, below, left, right, 6 and 7 the state
     unsigned int options;           // 0x30: 1 keep the controller, 2 wrap, 4 a focus for each controller
@@ -2573,7 +2573,7 @@ static inline bool UsesControllersInUse(const CActor* actor) {
 }
 static inline CWidget* AsWidget(CActor* actor) { return actor && IsWidget(actor) ? static_cast<CWidget*>(actor) : 0; }
 
-void fn_80068790(const CFocusLinkEvent* self, CActor*, CActor*, CActor* target) {
+void Apply__15CFocusLinkEventCFP6CActorP6CActorP6CActor(const CFocusLinkEvent* self, CActor*, CActor*, CActor* target) {
     CLevel* level = target->level;
     CActor* focus = __opP6CActor__Ct8safe_ptr1Z6CActor(&level->focus[0]);
     bool multiple = (self->options & 4) != 0;
@@ -2660,20 +2660,20 @@ void fn_80068790(const CFocusLinkEvent* self, CActor*, CActor*, CActor* target) 
             if (UsesOneController(old)) {
                 if (!controller)
                     controller = old->input->number + 1;
-                fn_800D5FD4(old);
+                ReleaseJoystick__6CActorFv(old);
             } else if (UsesAnyController(old)) {
                 if (!controller)
                     controller = -1;
-                fn_800D5FD4(old);
+                ReleaseJoystick__6CActorFv(old);
             } else if (UsesControllersInUse(old)) {
                 if (!controller)
                     controller = -2;
-                fn_800D5FD4(old);
+                ReleaseJoystick__6CActorFv(old);
             }
         }
         if (focus) {
             if (controller > 0)
-                fn_800D5F98(focus, controller);
+                SetJoystickNumber__6CActorFi(focus, controller);
             else if (controller == -1)
                 fn_800D06F8(focus);
             else if (controller == -2)
@@ -2688,7 +2688,7 @@ void fn_80068790(const CFocusLinkEvent* self, CActor*, CActor*, CActor* target) 
 }
 
 extern "C" {
-// 0x80068CE0 (316 bytes): fn_80068CE0
+// 0x80068CE0 (316 bytes): Apply__16CLinkEventToMoveCFP6CActorP6CActorP6CActor
 // Who moves, to what, and how.
 struct CMoveInfo {
     char unknown00[0xC];
@@ -2703,11 +2703,11 @@ struct CMoveLinkEvent : CLinkEvent {
 };
 struct MoveBehaviour;
 void GetActors__Q214CMoveBehaviour9CMoveInfoCFRP6CActorRP6CActorP6CActorP6CActorP6CActor(const CMoveInfo*, CActor** who, CActor** target, CActor* self, CActor* sender, CActor* receiver); // CMoveInfo::GetActors
-LinkVector3 fn_8010E164(const CMoveInfo*, const CActor* who, const CActor* target, int hotPoint);                 // CMoveInfo::PositionToMoveTo
+LinkVector3 Destination__Q214CMoveBehaviour9CMoveInfoCFRC6CActorPC6CActori(const CMoveInfo*, const CActor* who, const CActor* target, int hotPoint);                 // CMoveInfo::PositionToMoveTo
 ChannelBehaviour* __ct__14CMoveBehaviourFRCQ214CMoveBehaviour9CMoveInfoP6CActorP6CActori(void* memory, const CMoveInfo*, CActor* who, CActor* target, int hotPoint);         // CMoveBehaviour::CMoveBehaviour
 void SetPosition__6CActorFRC7vector3(CActor*, const LinkVector3&);
 
-void fn_80068CE0(const CMoveLinkEvent* self, CActor* actor, CActor* source, CActor* receiver) {
+void Apply__16CLinkEventToMoveCFP6CActorP6CActorP6CActor(const CMoveLinkEvent* self, CActor* actor, CActor* source, CActor* receiver) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, receiver, "Move");
     int hotPoint = -1;
     CActor* who;
@@ -2720,7 +2720,7 @@ void fn_80068CE0(const CMoveLinkEvent* self, CActor* actor, CActor* source, CAct
     }
     if (who) {
         if (self->move.time <= 0.0f && self->move.speed == 0.0f) {
-            LinkVector3 position = fn_8010E164(&self->move, who, target, hotPoint);
+            LinkVector3 position = Destination__Q214CMoveBehaviour9CMoveInfoCFRC6CActorPC6CActori(&self->move, who, target, hotPoint);
             SetPosition__6CActorFRC7vector3(who, position);
         } else {
             ChannelBehaviour* behaviour = __ct__14CMoveBehaviourFRCQ214CMoveBehaviour9CMoveInfoP6CActorP6CActori(__nw__19CGameClassAllocatorUi(0x90), &self->move, who, target, hotPoint);
@@ -2738,7 +2738,7 @@ extern const CProperty lbl_8025F9A0[2] = {
 };
 }
 
-// 0x80068E1C (1636 bytes): fn_80068E1C
+// 0x80068E1C (1636 bytes): Apply__18CVelocityLinkEventCFP6CActorP6CActorP6CActor
 struct CVelocityLinkEvent : CLinkEvent {
     int who;                        // 0x2C: see SelectActor
     int target;                     // 0x30
@@ -2799,7 +2799,7 @@ static inline LinkVector3& EditVelocity(CActor* actor) {
 static inline float GravityEffect(const CActor* actor) { return actor->physics ? actor->physics->gravityEffect : 0.0f; }
 static inline const LinkVector3& Gravity(const CLevel* level) { return level->gravity; }
 
-void fn_80068E1C(const CVelocityLinkEvent* self, CActor* actor, CActor* source, CActor* target) {
+void Apply__18CVelocityLinkEventCFP6CActorP6CActorP6CActor(const CVelocityLinkEvent* self, CActor* actor, CActor* source, CActor* target) {
     CLevel* level = target->level;
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Velocity");
     CActor* who = SelectActor(self->who, level, actor, source, target);
@@ -3019,7 +3019,7 @@ extern const CProperty lbl_8025FC80[4] = {
 extern const char lbl_8025FCC0[] = "Cound not Change sound property: ID=%d; Var=%d; Val=%d (return code = %d)";
 }
 
-// 0x80069708 (348 bytes): fn_80069708
+// 0x80069708 (348 bytes): Apply__29CLinkEventToChangeKeySequenceCFP6CActorP6CActorP6CActor
 struct CLinkEventToChangeKeySequence : CLinkEvent {
     unsigned int changes;
     LinkString sequence;
@@ -3031,7 +3031,7 @@ void AddToTriggerSequence__17CActorKeySequenceFPCc(void* keys, const char*); // 
 void SetTriggerSequence__17CActorKeySequenceFPCc(void* keys, const char*); // CActorKeySequence::SetTriggerSequence
 
 // CLinkEventToChangeKeySequence::Apply
-void fn_80069708(const CLinkEventToChangeKeySequence* self, CActor* source, CActor*, CActor* target) {
+void Apply__29CLinkEventToChangeKeySequenceCFP6CActorP6CActorP6CActor(const CLinkEventToChangeKeySequence* self, CActor* source, CActor*, CActor* target) {
     void* found;
     if (target->specialties.target)
         found = target->specialties->keySequence;
@@ -3090,7 +3090,7 @@ extern const CProperty lbl_8025FDA0[4] = {
 extern const char lbl_8025FDE0[] = "Spring manager";
 }
 
-// 0x80069864 (360 bytes): fn_80069864
+// 0x80069864 (360 bytes): Apply__21CVideoStreamLinkEventCFP6CActorP6CActorP6CActor
 struct CVideoStreamLinkEvent : CLinkEvent {
     int action;
     LinkString fileName;
@@ -3117,7 +3117,7 @@ void fn_80084544(CStreamingVideoManager*);
 void fn_800520A0(CLevel*); // CLevel::SetHandlerForEndOfVideoStream
 
 // CVideoStreamLinkEvent::Apply
-void fn_80069864(const CVideoStreamLinkEvent* self, CActor*, CActor*, CActor* target) {
+void Apply__21CVideoStreamLinkEventCFP6CActorP6CActorP6CActor(const CVideoStreamLinkEvent* self, CActor*, CActor*, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Video");
     CStreamingVideoManager* videos = lbl_802A4B48;
     if (videos == 0) {
@@ -3159,7 +3159,7 @@ extern const CProperty lbl_8025FE1C[5] = {
 };
 }
 
-// 0x800699CC (368 bytes): fn_800699CC
+// 0x800699CC (368 bytes): Apply__20CCalculatorLinkEventCFP6CActorP6CActorP6CActor
 struct CCompiledCalculation {
     char unknown00[8];
 };
@@ -3177,7 +3177,7 @@ void Calculate__11CCalculatorFRCQ211CCalculator20CCompiledCalculationf(CCalculat
 float ChannelValue__19CMachinePartFormulaFRC6CActorQ219CMachinePartFormula16InputChannelType(const CActor*, int channel);                                 // CMachinePartFormula::ChannelValue
 
 // CCalculatorLinkEvent::Apply
-void fn_800699CC(const CCalculatorLinkEvent* self, CActor*, CActor*, CActor* target) {
+void Apply__20CCalculatorLinkEventCFP6CActorP6CActorP6CActor(const CCalculatorLinkEvent* self, CActor*, CActor*, CActor* target) {
     CCalculator* calculator = target->level->calculator;
     float input;
     switch (self->input) {
@@ -3237,12 +3237,12 @@ extern const char lbl_8025FF14[] = "hf";
 extern const char lbl_8025FF18[] = "hi";
 }
 
-// 0x80069B3C (288 bytes): fn_80069B3C
+// 0x80069B3C (288 bytes): ParseProperty__20CCalculatorLinkEventFR15CTextFileParser
 int ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(void* item, CTextFileParser*, const char* fileKey, const char* itemKey); // CHistoryItem::ParseProperty
 int AddOpcodesAndConstants(CCompiledCalculation*, const char* text);
 
 // CCalculatorLinkEvent::ParseProperty
-int fn_80069B3C(CCalculatorLinkEvent* self, CTextFileParser* parser) {
+int ParseProperty__20CCalculatorLinkEventFR15CTextFileParser(CCalculatorLinkEvent* self, CTextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025FEB4)) {
         parsed = 1;
@@ -3412,7 +3412,7 @@ int fn_80069FCC(CWidgetLinkEvent* self, CTextFileParser* parser) {
 }
 
 extern "C" {
-// 0x8006A300 (892 bytes): fn_8006A300
+// 0x8006A300 (892 bytes): Apply__20CMemoryUnitLinkEventCFP6CActorP6CActorP6CActor
 struct CMemoryUnitLinkEvent : CLinkEvent {
     int source;                     // 0x2C: 0 the unit below, 1 the value of a history
     int action;                     // 0x30
@@ -3486,7 +3486,7 @@ int fn_80085C68(void* units, const CMemoryUnitRequest*, MemoryUnitCallback, Memo
 int fn_80085D00(void* units, const CMemoryUnitRequest*, MemoryUnitCallback, MemoryUnitCall*);
 void fn_8006A67C(CMemoryUnitRequest*, MemoryUnitCall*);
 
-void fn_8006A300(const CMemoryUnitLinkEvent* self, CActor*, CActor*, CActor* target) {
+void Apply__20CMemoryUnitLinkEventCFP6CActorP6CActorP6CActor(const CMemoryUnitLinkEvent* self, CActor*, CActor*, CActor* target) {
     if (reinterpret_cast<const LinkMemoryUnits*>(_g_Game->memoryUnits)->isReady) {
         int unit = 0;
         switch (self->source) {
@@ -3637,7 +3637,7 @@ extern const CProperty lbl_80260168[16] = {
 };
 }
 
-// 0x8006A884 (524 bytes): fn_8006A884
+// 0x8006A884 (524 bytes): Apply__25CLinkEventLightningStrikeCFP6CActorP6CActorP6CActor
 struct CLightningLinkEvent : CLinkEvent {
     LinkString sourceHotPoint;      // 0x2C
     LinkString targetHotPoint;      // 0x30
@@ -3692,16 +3692,16 @@ struct LightningIterator {
 extern char lbl_8030A060[];                                              // CLightning::instances
 void begin__Q25x_std54list_P10CLightning_Q25x_std24allocator_P10CLightning__Fv(LightningIterator*, ...);                               // x_std::list::begin
 void end__Q25x_std54list_P10CLightning_Q25x_std24allocator_P10CLightning__Fv(LightningIterator*, ...);                               // x_std::list::end
-CLightning* fn_800E1C88(const char* name, const char* type, const char* tag);
-void fn_800E1E9C(CLightning*, CActor* from, CActor* to);                 // CLightning::SetActors
-void fn_800E1EDC(CLightning*, int low, int high);                        // CLightning::SetSpawnedBranchLifetimeRange
+CLightning* Make__10CLightningFPCcPCcPCc(const char* name, const char* type, const char* tag);
+void SetActors__10CLightningFP6CActorP6CActor(CLightning*, CActor* from, CActor* to);                 // CLightning::SetActors
+void SetSpawnedBranchLifetimeRange__10CLightningFii(CLightning*, int low, int high);                        // CLightning::SetSpawnedBranchLifetimeRange
 void CLightning_SetSpawnedBranchNumSegmentRange(CLightning*, int low, int high);
 LightningBranch* fn_0x8022DBA8(void* branches);                          // x_std::list::front
 void SpawnActor__6CLevelFP6CActorP6CActor(CLevel*, CActor*, CActor*);
 
 inline void CLightning::SetLifetime(int lifetime) { fn_0x8022DBA8(branches)->lifetime = lifetime; }
 
-void fn_8006A884(const CLightningLinkEvent* self, CActor*, CActor* source, CActor* target) {
+void Apply__25CLinkEventLightningStrikeCFP6CActorP6CActorP6CActor(const CLightningLinkEvent* self, CActor*, CActor* source, CActor* target) {
     if (source && target) {
         if (!self->start) {
             LightningIterator it, end;
@@ -3727,8 +3727,8 @@ void fn_8006A884(const CLightningLinkEvent* self, CActor*, CActor* source, CActo
                 fromHotPoint = FindHotPointIndex__14CActorTypeInfoCFPCc(source->typeInfo, self->sourceHotPoint.data);
             if (!self->targetHotPoint.IsEmpty() && target->typeInfo)
                 toHotPoint = FindHotPointIndex__14CActorTypeInfoCFPCc(target->typeInfo, self->targetHotPoint.data);
-            CLightning* lightning = fn_800E1C88("Lightning", "Lightning", 0);
-            fn_800E1E9C(lightning, source, target);
+            CLightning* lightning = Make__10CLightningFPCcPCcPCc("Lightning", "Lightning", 0);
+            SetActors__10CLightningFP6CActorP6CActor(lightning, source, target);
             lightning->fromHotPoint = fromHotPoint;
             lightning->toHotPoint = toHotPoint;
             __as__Q25x_std6stringFRCQ25x_std6string(&lightning->swooshName, self->swoosh);
@@ -3738,7 +3738,7 @@ void fn_8006A884(const CLightningLinkEvent* self, CActor*, CActor* source, CActo
             lightning->lengthSpread = self->lengthSpread;
             lightning->minSteps = self->minSteps;
             lightning->SetLifetime(self->lifetime);
-            fn_800E1EDC(lightning, self->minLifetime, self->maxLifetime);
+            SetSpawnedBranchLifetimeRange__10CLightningFii(lightning, self->minLifetime, self->maxLifetime);
             CLightning_SetSpawnedBranchNumSegmentRange(lightning, self->minNodes, self->maxNodes);
             lightning->spawnBranches = self->spawnBranches;
             SpawnActor__6CLevelFP6CActorP6CActor(source->level, lightning, 0);
@@ -3812,7 +3812,7 @@ extern const CProperty lbl_802603AC[3] = {
 };
 }
 
-// 0x8006ABC8 (508 bytes): fn_8006ABC8
+// 0x8006ABC8 (508 bytes): ParseProperty__25CLinkEventMorphExpressionFR15CTextFileParser
 struct CMorphLinkEvent : CLinkEvent {
     int isPrepared;                 // 0x2C: the index is known and the times are in seconds
     LinkString morph;               // 0x30
@@ -3825,7 +3825,7 @@ extern const char lbl_8025D5F4[];
 extern const char lbl_8025DE68[];
 
 // CMorphLinkEvent::ParseProperty
-int fn_8006ABC8(CMorphLinkEvent* self, CTextFileParser* parser) {
+int ParseProperty__25CLinkEventMorphExpressionFR15CTextFileParser(CMorphLinkEvent* self, CTextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_802603AC)) {
         parsed = 1;
@@ -3870,12 +3870,12 @@ int fn_8006ABC8(CMorphLinkEvent* self, CTextFileParser* parser) {
 
 extern "C" {
 extern const float lbl_80260620;   // 1
-// 0x8006ADC4 (484 bytes): fn_8006ADC4
+// 0x8006ADC4 (484 bytes): Apply__25CLinkEventMorphExpressionCFP6CActorP6CActorP6CActor
 int fn_800D590C(const CActor*, const char* morph);                       // the index of a morph, or -1
 int fn_800D5878(CActor*, const int* morph);
 CMesh* fn_800D2AE4(const CActor*);
 
-void fn_8006ADC4(CMorphLinkEvent* self, CActor*, CActor*, CActor* target) {
+void Apply__25CLinkEventMorphExpressionCFP6CActorP6CActorP6CActor(CMorphLinkEvent* self, CActor*, CActor*, CActor* target) {
     if (target) {
         if (self->isPrepared) {
             if (!fn_800D5878(target, &self->index))

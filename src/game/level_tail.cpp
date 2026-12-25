@@ -104,7 +104,7 @@ void CMaterialManager_DeferredPreRender(MaterialManager*);
 int FollowBehavior__13CJinxedCameraCFv(const Level*);   // CLevel::Flags, the same code
 void fn_800F3DD0(void*);
 void fn_800F3E14(void*);
-void fn_800E7AA4(Portals*, Camera*);        // CPortalManager::Render
+void Render__14CPortalManagerFR7CCamera(Portals*, Camera*);        // CPortalManager::Render
 void CParticleContainer_Render(Particles*, int);
 void TurnOnAllEffects__12CPostEffectsFv(PostEffects*);             // CPostEffects::TurnOnAllEffects
 void TurnOffAllEffects__12CPostEffectsFv(PostEffects*);             // CPostEffects::TurnOffAllEffects
@@ -116,7 +116,7 @@ void DisplayAfterOverlays__15CPostProcessingFv(PostProcessing*);          // CPo
 void Clear__15CPostProcessingFv(PostProcessing*);          // CPostProcessing::Clear
 void fn_800DDB60(Camera*, Matrix4*);
 int FindRegions__6CLevelCFR23CQuickVector_P7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(const Level*, QuickVector<Region*>&, const Vector3&, const void*, const CActor*);   // CLevel::FindRegions
-Region* fn_800EB638(const QuickVector<Region*>&);   // CRegion::FirstFluidRegion
+Region* FirstFluidRegion__7CRegionFRC23CQuickVector_P7CRegion_(const QuickVector<Region*>&);   // CRegion::FirstFluidRegion
 CActor* __ct__12CScreenShakeFfUiUiffffff(void*, float, unsigned int, unsigned int, float, float, float, float, float, float);
 CActor* __ct__12CScreenFlashFffffffffPC7CCamera(void*, float, float, float, float, float, float, float, float, const Camera*);
 void fn_8004F234(Level*, float, float, float, float, const Vector3&);   // CLevel::ActivateRumble
@@ -165,7 +165,7 @@ inline Region* FluidRegionAt(const Level* level, const Vector3& position) {
     QuickVector<Region*> regions(buffer, 40);
     Region* region = 0;
     if (FindRegions__6CLevelCFR23CQuickVector_P7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(level, regions, position, 0, 0) > 0)
-        region = fn_800EB638(regions);
+        region = FirstFluidRegion__7CRegionFRC23CQuickVector_P7CRegion_(regions);
     return region;
 }
 inline void SendEvent(const ActorPtr& to, int event, const void* sender, const int& data) {
@@ -513,7 +513,7 @@ void RenderPortals__6CLevelFP7CCamera(Level* level, Camera* camera) {
     if (camera) {
         if (lbl_8030A0B4)
             fn_800F3DD0(lbl_8030A0B4);
-        fn_800E7AA4(level->portals, camera);
+        Render__14CPortalManagerFR7CCamera(level->portals, camera);
         if (lbl_8030A0B4)
             fn_800F3E14(lbl_8030A0B4);
     }

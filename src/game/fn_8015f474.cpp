@@ -6,7 +6,7 @@ struct CLinkCauseIterator {
 };
 
 extern "C" {
-void fn_800D61AC(void* actor, short id, CLinkCauseIterator* it);
+void FindFirstCause__6CActorCFsR18CLinkCauseIterator(void* actor, short id, CLinkCauseIterator* it);
 void FindNextCause__6CActorCFR18CLinkCauseIterator(void* actor, CLinkCauseIterator* it);
 
 int ConditionIsTrue__15CHitByVexxCauseCFPC6CActorPC6CActorPCv(char* self, void* actor, void* unused, const int* ctx) {
@@ -42,7 +42,7 @@ int ConditionIsTrue__15CHitByVexxCauseCFPC6CActorPC6CActorPCv(char* self, void* 
                     CLinkCauseIterator* scan = p;
                     it.f00 = 0;
                     p->m_cause = 0;
-                    fn_800D61AC(actor, *(short*)(self + 0x0C), p);
+                    FindFirstCause__6CActorCFsR18CLinkCauseIterator(actor, *(short*)(self + 0x0C), p);
                     do {} while (0); // Keep the initial cause test separate from the scan.
                     if (p->m_cause != 0) {
                         do {
@@ -71,7 +71,7 @@ int ConditionIsTrue__15CHitByVexxCauseCFPC6CActorPC6CActorPCv(char* self, void* 
                 CLinkCauseIterator* scan = p2;
                 it.f00 = 0;
                 p2->m_cause = 0;
-                fn_800D61AC(actor, *(short*)(self + 0x0C), p2);
+                FindFirstCause__6CActorCFsR18CLinkCauseIterator(actor, *(short*)(self + 0x0C), p2);
                 do {} while (0); // Keep the initial cause test separate from the scan.
                 if (p2->m_cause != 0) {
                     do {

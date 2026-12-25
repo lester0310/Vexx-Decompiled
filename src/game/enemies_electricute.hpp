@@ -106,7 +106,7 @@ void fn_801CD790(Creature*, int);
 int fn_801CE170(Creature*);
 bool fn_801CF50C(Creature*, int animation, float blend, int flags);
 float fn_801D3288(PlayerAngle*);
-void fn_8020D00C(Overlay*, int);
+void __dt__16CSimpleAnimationFv(Overlay*, int);
 int fn_80254E8C(WordList*);
 void fn_80254F64(PointerRange*, int);
 void removeActor(ActorList*, ActorBase*) __asm__("fn_80255000");
@@ -139,7 +139,7 @@ inline float AngleOf(PlayerAngle& view) { return view.angle < 0.0f ? fn_801D3288
 
 inline void StopOverlay(Creature* self) {
     if (self->overlay)
-        fn_8020D00C(self->overlay, 3);
+        __dt__16CSimpleAnimationFv(self->overlay, 3);
     self->overlay = 0;
 }
 

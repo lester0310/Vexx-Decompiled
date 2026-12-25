@@ -40,9 +40,9 @@ int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7v
     CLevel* level, CCollision& collision, const CActor* actor, int mask, const vector3& start, const vector3& motion, float radius);
 void __ct__6CActorFPCcPCcPCc_800BA2D4(CActor* self, const char* a, const char* b, const char* c);
 void End__6CActorFv(CActor* self);
-int fn_800C9194(CActor* self, CTextFileParser* parser);                       // CActor::ParseProperty
-int fn_800D3F30(CActor* self, CActor* sender, int message, const float* value); // CActor: receives a message
-void fn_800CBFD4(CActor* self);                                               // CActor::TurnOn
+int ParseProperty__6CActorFR15CTextFileParser(CActor* self, CTextFileParser* parser);                       // CActor::ParseProperty
+int HandleMessage__6CActorFP6CActoriPCvPCv(CActor* self, CActor* sender, int message, const float* value); // CActor: receives a message
+void TurnOn__6CActorFv(CActor* self);                                               // CActor::TurnOn
 void fn_800CC3E0(CActor* self);                                               // CActor::TurnOff
 int Setup__20CCosineInterpolationFfff(CCosineInterpolation* self, float from, float to, float duration);
 void fn_80116FC0(CCameraBehavior* self);
@@ -278,7 +278,7 @@ int fn_80116B10(CCameraBehavior* self, CActor* sender, int message, const float*
     if (message == 1)
         self->m_weight = *value;
     else
-        fn_800D3F30(self, sender, message, value);
+        HandleMessage__6CActorFP6CActoriPCvPCv(self, sender, message, value);
     return 0;
 }
 
@@ -286,7 +286,7 @@ int fn_80116B48(void* object, CTextFileParser* parser) {
     int found = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, object, lbl_8026D514))
         found = 1;
-    else if (fn_800C9194(static_cast<CActor*>(object), parser))
+    else if (ParseProperty__6CActorFR15CTextFileParser(static_cast<CActor*>(object), parser))
         found = 1;
     return found;
 }
@@ -304,7 +304,7 @@ void fn_80116BB0(CCameraBehavior* self) {
         self->m_flags |= 8;
     self->m_flags &= ~6;
     fn_80116FC0(self);
-    fn_800CBFD4(self);
+    TurnOn__6CActorFv(self);
 }
 
 // Turns off; the next update does the work.

@@ -3,9 +3,9 @@
 // Symbol: fn_801AC580
 
 extern "C" {
-void fn_800C2B9C(void* self);
+void BounceBack__6CActorFR6CActorRC10CCollision(void* self);
 
 void fn_801AC580(void* self) {
-    fn_800C2B9C(self);
+    BounceBack__6CActorFR6CActorRC10CCollision(self);
 }
 }

@@ -22,7 +22,7 @@ extern const char lbl_80267F44[] = "OS HALTED in DebugHalt()\n";
 
 void __builtin_delete(void*);
 
-JoystickInfo* fn_800D90D4(JoystickInfo* self) {
+JoystickInfo* __ct__18CActorJoystickInfoFv(JoystickInfo* self) {
     return new (self) JoystickInfo;
 }
 

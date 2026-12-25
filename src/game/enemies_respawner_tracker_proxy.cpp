@@ -31,7 +31,7 @@ int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_ty
 void fn_801CF8A4(void*, void*);
 unsigned int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(void*);
 void* fn_801E4518(void*, void*);
-void* fn_800C9194(void*, void*);
+void* ParseProperty__6CActorFR15CTextFileParser(void*, void*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const void*);
 float x_frand__Fff(float, float);
 void* fn_801E4B2C(void*);
@@ -54,15 +54,15 @@ void* fn_80081104(void*, int);
 void* fn_800D2424(void*);
 void* fn_800D5F8C(void*);
 float fn_800863AC(void*, int);
-void* fn_800D25C0(void*);
-void* fn_800D4DD4(void*, void*);
+void* DrivingMachinePart__6CActorCFv(void*);
+void* FindMachineConnection__6CActorCFP6CActor(void*, void*);
 void GetHotPoint__6CActorCFiR7matrix4(void*, int, void*);
 void SetObjectToWorld__6CActorFRC7matrix4(void*, void*);
-void fn_800C812C(void*);
-void fn_800D449C(void*, void*, int);
+void Render__6CActorFv(void*);
+void HandlePlayedSound__6CActorFRC10CSoundInfoiii(void*, void*, int);
 void fn_800CC3E0(void*);
-void fn_800CBFD4(void*);
-void fn_800CC758(void*);
+void TurnOn__6CActorFv(void*);
+void SetMode__6CActorFii(void*);
 void CDebugI_PrintToScreen_802269B0(void*, const char*, float, float, ...);
 void Print__7CDebugIFiPCce(void*, int, const char*, ...);
 float x_sqrt__Ff(float);
@@ -368,7 +368,7 @@ int fn_801E4AC4(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_802869FC) != 0) {
         result = 1;
-    } else if (fn_800C9194(self, parser) != 0) {
+    } else if (ParseProperty__6CActorFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -599,7 +599,7 @@ void fn_801E533C(char* self) {
     end.x += pos.x;
     end.y += pos.y;
     end.z += pos.z;
-    fn_800CBFD4(self);
+    TurnOn__6CActorFv(self);
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
 }
 
@@ -660,7 +660,7 @@ void fn_801E5550(void* actor) {
 }
 
 void fn_801E5698(char* self) {
-    fn_800CBFD4(self);
+    TurnOn__6CActorFv(self);
     Vector3& scale = *(Vector3*)(self + 148);
     if (scale.x != scale.y || scale.x != scale.z) {
         Vector3 pos = *(Vector3*)(self + 72);
@@ -750,7 +750,7 @@ int fn_801E5A8C(void* self, void* parser) {
     int handled = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80286ED8))
         handled = 1;
-    else if (fn_800C9194(self, parser))
+    else if (ParseProperty__6CActorFR15CTextFileParser(self, parser))
         handled = 1;
     return handled;
 }
@@ -781,14 +781,14 @@ void fn_801E5BDC(char* self) {
 }
 
 void fn_801E5BE8(void* self) {
-    fn_800CC758(self);
+    SetMode__6CActorFii(self);
 }
 
 int fn_801E5C08(void* self, void* parser) {
     int handled = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80286FBC))
         handled = 1;
-    else if (fn_800C9194(self, parser))
+    else if (ParseProperty__6CActorFR15CTextFileParser(self, parser))
         handled = 1;
     return handled;
 }
@@ -843,14 +843,14 @@ void Initialize__8CTracker(void* self) {
 
 extern "C" {
 void fn_801E5DF4(void* self) {
-    fn_800CC758(self);
+    SetMode__6CActorFii(self);
 }
 
 int fn_801E5E14(void* self, void* parser) {
     int handled = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80286FCC))
         handled = 1;
-    else if (fn_800C9194(self, parser))
+    else if (ParseProperty__6CActorFR15CTextFileParser(self, parser))
         handled = 1;
     return handled;
 }
@@ -878,7 +878,7 @@ void fn_801E5E7C(char* self, float dt) {
 void fn_801E5F44(char* self, void* actor, int type) {
     if (type == 5)
         *(int*)(self + 616) = 1;
-    fn_800D449C(self, actor, type);
+    HandlePlayedSound__6CActorFRC10CSoundInfoiii(self, actor, type);
 }
 
 void fn_801E5F74(char* self, void* flags) {
@@ -906,13 +906,13 @@ int fn_801E600C(void* self, void* parser) {
     int handled = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80286FDC))
         handled = 1;
-    else if (fn_800C9194(self, parser))
+    else if (ParseProperty__6CActorFR15CTextFileParser(self, parser))
         handled = 1;
     return handled;
 }
 
 void fn_801E6074(void* self, void* actor, int type) {
-    fn_800D449C(self, actor, type);
+    HandlePlayedSound__6CActorFRC10CSoundInfoiii(self, actor, type);
     if (type == 5) {
         char* level = (char*)fn_800438AC(_g_Game, 2, 0, 0);
         char* target;
@@ -1040,7 +1040,7 @@ int fn_801E6570(void* self, void* parser) {
     int handled = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8028709C))
         handled = 1;
-    else if (fn_800C9194(self, parser))
+    else if (ParseProperty__6CActorFR15CTextFileParser(self, parser))
         handled = 1;
     return handled;
 }
@@ -1219,7 +1219,7 @@ void fn_801E69A0(FadeActor* self, float dt) {
 
 void fn_801E6B1C(FadeActor* self) {
     if (!fn_801555B4(_g_JinxedGame)) {
-        fn_800C812C(self);
+        Render__6CActorFv(self);
         float x0 = self->startX, x1 = self->endX;
         float x = x0 + (lbl_80287244 - x_cos__Ff(self->blend * lbl_80287240)) * lbl_80287248 * (x1 - x0);
         float y0 = self->startY, y1 = self->endY;
@@ -1235,16 +1235,16 @@ void* fn_801E6C38() {
 }
 
 void fn_801E6C44(void* self) {
-    void* parent = fn_800D25C0(self);
+    void* parent = DrivingMachinePart__6CActorCFv(self);
     if (parent) {
-        char* link = (char*)fn_800D4DD4(parent, self);
+        char* link = (char*)FindMachineConnection__6CActorCFP6CActor(parent, self);
         if (link && *(int*)(link + 236) >= 0 && *(int*)(link + 232) >= 0) {
             float matrix[16];
             GetHotPoint__6CActorCFiR7matrix4(parent, *(int*)(link + 232), matrix);
             SetObjectToWorld__6CActorFRC7matrix4(self, matrix);
         }
     }
-    fn_800C812C(self);
+    Render__6CActorFv(self);
 }
 
 void* fn_801E6CC4(const char* a, const char* b, const char* c) {

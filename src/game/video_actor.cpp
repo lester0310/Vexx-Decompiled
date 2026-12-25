@@ -98,8 +98,8 @@ extern "C" {
 Actor* __ct__6CActorFPCcPCcPCc_800BA2D4(Actor*, const char*, const char*, const char*);
 void __dt__6CActorFv(Actor*, int);
 void Setup__6CActorFv(Actor*);
-int fn_800C9194(Actor*, Parser*);
-void fn_800C812C(Actor*);
+int ParseProperty__6CActorFR15CTextFileParser(Actor*, Parser*);
+void Render__6CActorFv(Actor*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const void*);
 void* __nw__FUi(unsigned);
 void __as__Q25x_std6stringFPCc(String*, const char*);
@@ -245,7 +245,7 @@ struct Parser {
 extern "C" {
 const char* ClassName__6CActorCFv(const void*);
 void GetDataFileName__5CGameCFPCcPc(void*, const char*, char*);
-Actor* fn_800EF0DC(VideoActor* self, const char* name, const char* a, const char* b);
+Actor* __ct__11CVideoActorFPCcPCcPCc(VideoActor* self, const char* name, const char* a, const char* b);
 bool fn_800EF2A0(const VideoActor* self);
 }
 
@@ -263,7 +263,7 @@ extern const CProperty lbl_8026A0D4[] = {
 int CVideoActor::ParseProperty(Parser* parser) {
     VideoActor* self = (VideoActor*)this;
     int parsed = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026A0D4);
-    if (!parsed) parsed = fn_800C9194(self, parser);
+    if (!parsed) parsed = ParseProperty__6CActorFR15CTextFileParser(self, parser);
     else if (parser->is("v_ord")) {
         int priority = self->priority;
         if (priority < -128 || priority > 126) {
@@ -285,7 +285,7 @@ extern "C" {
 
 // 0x800EEEC4 CVideoActor::Setup
 struct PlayerMethods { char field0[300]; virtual void p1(); virtual void prepare(int on); };
-void fn_800EEEC4(VideoActor* self) {
+void Setup__11CVideoActorFv(VideoActor* self) {
     Setup__6CActorFv(self);
     if (lbl_802A4B48 && _g_pMaterialManager && self->geometry && self->geometry->mesh) {
         ((PlayerMethods*)lbl_802A4B48)->prepare(1);
@@ -298,7 +298,7 @@ extern const char lbl_8026A16C[] = "Could not play video: %s";
 
 // 0x800EEF94 CVideoActor::Begin
 void fn_800EF274(Actor*);
-void fn_800EEF94(VideoActor* self, int stop) {
+void HandleEndOfVideoStream__11CVideoActorFi(VideoActor* self, int stop) {
     if (fn_800EF2A0(self) && lbl_802A4B48) {
         if (!stop && (self->field270 == -1 || --self->field270 >= 0)) {
             Play__22CStreamingVideoManagerFPCcf(lbl_802A4B48, self->fileName.data, 1.0f);
@@ -315,14 +315,14 @@ void fn_800EEF94(VideoActor* self, int stop) {
 
 // 0x800EF094 CVideoActor::Make
 Actor* fn_800EF094(const char* name, const char* a, const char* b) {
-    return fn_800EF0DC((VideoActor*)__nw__FUi(632), name, a, b);
+    return __ct__11CVideoActorFPCcPCcPCc((VideoActor*)__nw__FUi(632), name, a, b);
 }
 
 // String of the inline functions that wait for a resource.
 extern const char lbl_8026A18C[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x800EF0DC CVideoActor::CVideoActor
-Actor* fn_800EF0DC(VideoActor* self, const char* name, const char* a, const char* b) {
+Actor* __ct__11CVideoActorFPCcPCcPCc(VideoActor* self, const char* name, const char* a, const char* b) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, a, b);
     self->methods = lbl_802AE9B8;
     self->fileName.data = m_EmptyData__Q25x_std6string;
@@ -331,10 +331,10 @@ Actor* fn_800EF0DC(VideoActor* self, const char* name, const char* a, const char
 }
 
 // 0x800EF12C CVideoActor::~CVideoActor
-void fn_800EEF94(VideoActor* self, int flag);
-void fn_800EF12C(VideoActor* self, int flags) {
+void HandleEndOfVideoStream__11CVideoActorFi(VideoActor* self, int flag);
+void __dt__11CVideoActorFv(VideoActor* self, int flags) {
     self->methods = lbl_802AE9B8;
-    fn_800EEF94(self, 1);
+    HandleEndOfVideoStream__11CVideoActorFi(self, 1);
     ((CVideoActor*)self)->Initialize();
     self->fileName.destroy();
     __dt__6CActorFv(self, flags);
@@ -352,7 +352,7 @@ void CVideoActor::Initialize() {
 extern "C" {
 
 // 0x800EF1E4 CVideoActor::HandleEndOfVideoStream
-void fn_800EF1E4(VideoActor* self) {
+void Begin__11CVideoActorFv(VideoActor* self) {
     if (self->fileName.length()) {
         if (lbl_802A4B48 && Play__22CStreamingVideoManagerFPCcf(lbl_802A4B48, self->fileName.data, 1.0f)) {
             lbl_802A4B48->finished = fn_800EF274;
@@ -363,7 +363,7 @@ void fn_800EF1E4(VideoActor* self) {
 
 // 0x800EF274 fn_800EF274
 void fn_800EF274(Actor* self) {
-    if (self) fn_800EEF94((VideoActor*)self, 0);
+    if (self) HandleEndOfVideoStream__11CVideoActorFi((VideoActor*)self, 0);
 }
 
 // 0x800EF2A0 fn_800EF2A0
@@ -382,5 +382,5 @@ bool fn_800EF2A0(const VideoActor* self) {
 // 0x800EF304 CVideoActor::Render
 void CVideoActor::Render() {
     VideoActor* self = (VideoActor*)this;
-    if (lbl_802A4B48 && lbl_802A4B48->state == 1 && (self->fileName.length() || lbl_802A4B48->field10)) fn_800C812C(self);
+    if (lbl_802A4B48 && lbl_802A4B48->state == 1 && (self->fileName.length() || lbl_802A4B48->field10)) Render__6CActorFv(self);
 }

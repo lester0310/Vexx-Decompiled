@@ -155,7 +155,7 @@ struct MeshResource {
 };
 
 extern "C" {
-int fn_800F4260(void* skeleton, int bone, matrix4& out);
+int GetBindMatrix__Q24Anim9CSkeletonCFiR7matrix4(void* skeleton, int bone, matrix4& out);
 int find__Q25x_std7stringsCFPCci(void* mesh, const char* name, int start);
 }
 
@@ -258,7 +258,7 @@ void SetHotPoints__16CDynamicMeshBaseFPC17CHotPointResourcei(CDynamicMeshBase* s
 }
 
 // 0x8020C2A4
-int GetBindMatrix__16CDynamicMeshBaseCFiR7matrix4(CDynamicMeshBase* self, int bone, matrix4& out) { return fn_800F4260(self->resource->skeleton, bone, out); }
+int GetBindMatrix__16CDynamicMeshBaseCFiR7matrix4(CDynamicMeshBase* self, int bone, matrix4& out) { return GetBindMatrix__Q24Anim9CSkeletonCFiR7matrix4(self->resource->skeleton, bone, out); }
 
 // 0x8020C2CC: starts one animation on each channel
 void SetAnimationPair__16CDynamicMeshBaseFRC9CAnimDataRC9CAnimData(CDynamicMeshBase* self, const AnimationRequest& first, const AnimationRequest& second) {
@@ -436,8 +436,8 @@ struct StreamControl {
 extern "C" {
 extern quaternion lbl_8031F484;
 extern ResourceTable* _gAnimResourceManager;
-int fn_800F8548(const void* stream, StreamControl& control, float time);
-void fn_800F8DA0(const void* stream, quaternion& rotation, vector3& translation, const StreamControl& control);
+int UpdateTime__Q24Anim15CSkeletonStreamCFRQ24Anim11CStreamDataf(const void* stream, StreamControl& control, float time);
+void EvaluateRoot__Q24Anim15CSkeletonStreamCFR10quaternionR7vector3RCQ24Anim11CStreamData(const void* stream, quaternion& rotation, vector3& translation, const StreamControl& control);
 void LoadResource__42TResourceManager_Q24Anim15CSkeletonStream_FPCc(AnimationHandle*, ResourceTable*, const char*);
 }
 
@@ -466,12 +466,12 @@ CSimpleAnimation::CSimpleAnimation() {
 
 extern "C" {
 // 0x8020C9EC: Setup
-void fn_8020C9EC(CSimpleAnimation* self, const void* skeleton, const void* stream, float speed, int mode) {
+void Setup__16CSimpleAnimationFPCQ24Anim9CSkeletonPCQ24Anim15CSkeletonStreamfQ24Anim9ePlayMode(CSimpleAnimation* self, const void* skeleton, const void* stream, float speed, int mode) {
     self->skeleton = skeleton;
     self->stream = stream;
     self->control = StreamControl();
     self->control.mode = mode;
-    fn_800F8DA0(self->stream, self->rotation, self->translation, self->control);
+    EvaluateRoot__Q24Anim15CSkeletonStreamCFR10quaternionR7vector3RCQ24Anim11CStreamData(self->stream, self->rotation, self->translation, self->control);
     self->rotation = lbl_8031F484 * self->rotation;
     self->speed = speed;
 }
@@ -484,8 +484,8 @@ int CSimpleAnimation::Update(vector3& movement, quaternion& turn, float time) {
     if (IsSetup()) {
         quaternion newRotation;
         vector3 newTranslation;
-        result = fn_800F8548(stream, control, time);
-        fn_800F8DA0(stream, newRotation, newTranslation, control);
+        result = UpdateTime__Q24Anim15CSkeletonStreamCFRQ24Anim11CStreamDataf(stream, control, time);
+        EvaluateRoot__Q24Anim15CSkeletonStreamCFR10quaternionR7vector3RCQ24Anim11CStreamData(stream, newRotation, newTranslation, control);
         newRotation = lbl_8031F484 * newRotation;
         movement = newTranslation;
         movement -= translation;
@@ -557,7 +557,7 @@ void fn_802564B0(AnimationInfos*, unsigned int);
 CAnimationInfo* fn_8020D270(CAnimationInfo* self, const char* name);
 
 // 0x8020CEB0: Start
-int fn_8020CEB0(CSimpleAnimations* self, int index, CSimpleAnimation& animation, float speed, int mode) {
+int Start__17CSimpleAnimationsFiR16CSimpleAnimationfQ24Anim9ePlayMode(CSimpleAnimations* self, int index, CSimpleAnimation& animation, float speed, int mode) {
     int result = 0;
     if (self->Has(index)) {
         CAnimationInfo* info = Item(self->animations, index);
@@ -567,7 +567,7 @@ int fn_8020CEB0(CSimpleAnimations* self, int index, CSimpleAnimation& animation,
                 LoadResource__42TResourceManager_Q24Anim15CSkeletonStream_FPCc(&loaded, _gAnimResourceManager, info->name.data);
                 info->handle = loaded;
             }
-            fn_8020C9EC(&animation, self, info->handle.Get(), speed, mode);
+            Setup__16CSimpleAnimationFPCQ24Anim9CSkeletonPCQ24Anim15CSkeletonStreamfQ24Anim9ePlayMode(&animation, self, info->handle.Get(), speed, mode);
             result = 1;
         }
     }
@@ -585,7 +585,7 @@ void fn_8020CFC8(int initialize, int priority) {
 }
 
 // 0x8020D00C: destructor of CSimpleAnimation
-void fn_8020D00C(CSimpleAnimation* self, int flags) {
+void __dt__16CSimpleAnimationFv(CSimpleAnimation* self, int flags) {
     if (flags & 1)
         __builtin_delete(self);
 }
@@ -601,7 +601,7 @@ CSimpleAnimations::CSimpleAnimations() : animations(x_std::allocator()) {
 
 extern "C" {
 // 0x8020D0B0: destructor
-void fn_8020D0B0(CSimpleAnimations* self, int flags) {
+void __dt__17CSimpleAnimationsFv(CSimpleAnimations* self, int flags) {
     while (!IsEmpty(self->animations)) {
         delete Back(self->animations);
         fn_802565FC(&self->animations);
@@ -613,7 +613,7 @@ void fn_8020D0B0(CSimpleAnimations* self, int flags) {
 }
 
 // 0x8020D174: Add
-void fn_8020D174(CSimpleAnimations* self, unsigned int index, const char* name) {
+void Add__17CSimpleAnimationsFiPCc(CSimpleAnimations* self, unsigned int index, const char* name) {
     AnimationName path;
     path.Assign(DataFileName__5CGameCFPCc(_g_Game, name));
     AnimationInfos& list = self->animations;

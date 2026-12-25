@@ -13,7 +13,7 @@ void SetPosition__6CActorFRC7vector3(void* actor, const Vec3* pos);
 char* __cl__Ct8safe_ptr1Z6CActor(const void* sp);
 void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* out, const void* quat);
 float x_atan2__Fff(float y, float x);
-void fn_800CB864(void* self, int a, int b, float f);
+void SetHealth__6CActorFfii(void* self, int a, int b, float f);
 
 void fn_801B81B0(char* self) {
     struct {
@@ -61,7 +61,7 @@ void fn_801B81B0(char* self) {
     Vec3* rot = (Vec3*)(obj + 0x108);
     rot->y = x_atan2__Fff(loc.diff.x, loc.diff.z);
     *(unsigned char*)(self + 0x3AD) = 1;
-    fn_800CB864(self, 1, 1, zero);
+    SetHealth__6CActorFfii(self, 1, 1, zero);
 
     char* other = __rf__17safe_ptrCFv(self + 0x610);
     typedef void (*VFn0)(void*);

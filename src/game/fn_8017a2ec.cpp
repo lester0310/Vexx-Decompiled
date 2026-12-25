@@ -1,7 +1,7 @@
 extern "C" {
 void EndAttack__13CPlayerObject(void* self);
 extern void* _g_JinxedGame;
-int fn_800D4634(void*, int);
+int SetMode__6CActorFi(void*, int);
 void Clear__20CRecentPlayerAttacks(void*);
 int fn_80196EDC(void*, int);
 void fn_80196F14(void*, int);
@@ -28,7 +28,7 @@ int fn_8017A2EC(void* player, int attackId) {
         }
     }
 
-    if (fn_800D4634(player, attackId)) {
+    if (SetMode__6CActorFi(player, attackId)) {
         *(int*)(p + 0xA34) = 0;
         Clear__20CRecentPlayerAttacks(p + 0x7C8);
         int mode = fn_80196EDC(player, attackId);

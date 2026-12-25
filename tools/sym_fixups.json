@@ -218,6 +218,10 @@
   [
    "__dt__22safe_ptr_base_6CActor_Fv",
    "__dt__22safe_ptr_base<6CActor>Fv"
+  ],
+  [
+   "clear__41CInlineList_6CActor_18CActorSiblingLinks_Fb",
+   "clear__41CInlineList<6CActor,18CActorSiblingLinks>Fb"
   ]
  ],
  "enemies_csliph_modes.o": [
@@ -328,6 +332,18 @@
   [
    "push_back__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRC11CEffectItem",
    "push_back__Q25x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>FRC11CEffectItem"
+  ],
+  [
+   "erase__41CInlineList_6CActor_18CActorSiblingLinks_FQ241CInlineList_6CActor_18CActorSiblingLinks_8iteratorb",
+   "erase__41CInlineList<6CActor,18CActorSiblingLinks>FQ241CInlineList<6CActor,18CActorSiblingLinks>8iteratorb"
+  ],
+  [
+   "__ct__34CNamedTypedItemSearchTree_6CActor_FPFPC6CActor_PCc",
+   "__ct__34CNamedTypedItemSearchTree<6CActor>FPFPC6CActor_PCc"
+  ],
+  [
+   "pop_back__41CInlineList_6CActor_18CActorSiblingLinks_Fv",
+   "pop_back__41CInlineList<6CActor,18CActorSiblingLinks>Fv"
   ]
  ],
  "engine_audio_containers_suite.o": [
@@ -779,7 +795,7 @@
   ],
   [
    "_._15ActorTreeObject",
-   "fn_80126F20"
+   "__dt__10CActorTreeFv"
   ],
   [
    "__15ActorTreeObject",
@@ -815,7 +831,7 @@
   ],
   [
    "__13RenderingGridP5Level",
-   "fn_800D8EB8"
+   "__ct__17CActorRenderGridsFP6CLevel"
   ],
   [
    "_._5Paths",
@@ -1012,6 +1028,14 @@
   [
    "erase__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FPQ26CLevel9CTaskInfo",
    "erase__Q25x_std68vector<Q26CLevel9CTaskInfo,Q25x_std30allocator<Q26CLevel9CTaskInfo>>FPQ26CLevel9CTaskInfo"
+  ],
+  [
+   "ListUpdatingActors__17CActorUpdateGridsCFR22CQuickVector_P6CActor_RC7vector3",
+   "ListUpdatingActors__17CActorUpdateGridsCFR22CQuickVector<P6CActor>RC7vector3"
+  ],
+  [
+   "ListOverlayActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_",
+   "ListOverlayActors__17CActorRenderGridsCFR22CQuickVector<P6CActor>"
   ]
  ],
  "ps2_material_and_shadow_managers.o": [
@@ -3766,6 +3790,38 @@
   [
    "InsertByRenderOrder__FR22CQuickVector_P6CActor_P6CActor",
    "InsertByRenderOrder__FR22CQuickVector<P6CActor>P6CActor"
+  ],
+  [
+   "ListCollidingActors__10CActorGridCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi",
+   "ListCollidingActors__10CActorGridCFR22CQuickVector<P6CActor>RCQ212Intersection4CBoxi"
+  ],
+  [
+   "ListCollidingActors__10CActorGridCFR22CQuickVector_P6CActor_RC7vector3i",
+   "ListCollidingActors__10CActorGridCFR22CQuickVector<P6CActor>RC7vector3i"
+  ],
+  [
+   "ListUpdatingActors__10CActorGridCFR22CQuickVector_P6CActor_RC7vector3",
+   "ListUpdatingActors__10CActorGridCFR22CQuickVector<P6CActor>RC7vector3"
+  ],
+  [
+   "ListNearPortalRenderingActors__10CActorGridCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3",
+   "ListNearPortalRenderingActors__10CActorGridCFR22CQuickVector<P6CActor>R22CQuickVector<P6CActor>RC7vector3"
+  ],
+  [
+   "ListFarPortalRenderingActors__10CActorGridCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3",
+   "ListFarPortalRenderingActors__10CActorGridCFR22CQuickVector<P6CActor>R22CQuickVector<P6CActor>RC7vector3"
+  ],
+  [
+   "ListUpdatingActors__17CActorUpdateGridsCFR22CQuickVector_P6CActor_RC7vector3",
+   "ListUpdatingActors__17CActorUpdateGridsCFR22CQuickVector<P6CActor>RC7vector3"
+  ],
+  [
+   "ListOverlayActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_",
+   "ListOverlayActors__17CActorRenderGridsCFR22CQuickVector<P6CActor>"
+  ],
+  [
+   "erase__62CSimpleInlineFrontList_6CActor_28CActorsInSameUpdateGridLinks_FRP6CActorP6CActor",
+   "erase__62CSimpleInlineFrontList<6CActor,28CActorsInSameUpdateGridLinks>FRP6CActorP6CActor"
   ]
  ],
  "actor_collision_placement.o": [
@@ -4634,6 +4690,18 @@
   [
    "safe_inline_list_push_back_actor",
    "push_back__41CInlineList<6CActor,18CActorSiblingLinks>FP6CActor"
+  ],
+  [
+   "erase__41CInlineList_6CActor_18CActorSiblingLinks_FQ241CInlineList_6CActor_18CActorSiblingLinks_8iteratorb",
+   "erase__41CInlineList<6CActor,18CActorSiblingLinks>FQ241CInlineList<6CActor,18CActorSiblingLinks>8iteratorb"
+  ],
+  [
+   "__ct__34CNamedTypedItemSearchTree_6CActor_FPFPC6CActor_PCc",
+   "__ct__34CNamedTypedItemSearchTree<6CActor>FPFPC6CActor_PCc"
+  ],
+  [
+   "pop_back__41CInlineList_6CActor_18CActorSiblingLinks_Fv",
+   "pop_back__41CInlineList<6CActor,18CActorSiblingLinks>Fv"
   ]
  ],
  "material_list.o": [
@@ -6386,6 +6454,10 @@
   [
    "__dt__22safe_ptr_base_6CActor_Fv",
    "__dt__22safe_ptr_base<6CActor>Fv"
+  ],
+  [
+   "clear__41CInlineList_6CActor_18CActorSiblingLinks_Fb",
+   "clear__41CInlineList<6CActor,18CActorSiblingLinks>Fb"
   ]
  ],
  "cspecialcaselinkevent_determinepausemenuhinttext.o": [
@@ -6584,11 +6656,11 @@
   ],
   [
    "erase__t22CSimpleInlineFrontList2Z6CActorZ22CActorsInSameZoneLinksRP6CActorP6CActor",
-   "fn_8023F85C"
+   "erase__62CSimpleInlineFrontList<6CActor,28CActorsInSameUpdateGridLinks>FRP6CActorP6CActor"
   ],
   [
    "push_front__t22CSimpleInlineFrontList2Z6CActorZ22CActorsInSameZoneLinksRP6CActorP6CActor",
-   "fn_8023F8B8"
+   "push_front__62CSimpleInlineFrontList<6CActor,28CActorsInSameUpdateGridLinks>FRP6CActorP6CActor"
   ],
   [
    "erase__t22CSimpleInlineFrontList2Z6CActorZ28CActorsInSameRenderGridLinksRP6CActorP6CActor",
@@ -6617,6 +6689,14 @@
   [
    "reserve__Q25x_stdt6vector2ZPQ25x_std13TTag_8023F74CZQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F74CUi",
    "fn_8023F618"
+  ],
+  [
+   "erase__62CSimpleInlineFrontList_6CActor_28CActorsInSameUpdateGridLinks_FRP6CActorP6CActor",
+   "erase__62CSimpleInlineFrontList<6CActor,28CActorsInSameUpdateGridLinks>FRP6CActorP6CActor"
+  ],
+  [
+   "push_front__62CSimpleInlineFrontList_6CActor_28CActorsInSameUpdateGridLinks_FRP6CActorP6CActor",
+   "push_front__62CSimpleInlineFrontList<6CActor,28CActorsInSameUpdateGridLinks>FRP6CActorP6CActor"
   ]
  ],
  "actor_type_inlines.o": [
@@ -7027,6 +7107,14 @@
   [
    "push_back__Q25x_std70vector_P17CSquareRenderGrid_Q25x_std31allocator_P17CSquareRenderGrid__FRCP17CSquareRenderGrid",
    "push_back__Q25x_std70vector<P17CSquareRenderGrid,Q25x_std31allocator<P17CSquareRenderGrid>>FRCP17CSquareRenderGrid"
+  ],
+  [
+   "erase__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp",
+   "erase__53CSimpleInlineFrontList<5CProp,20CPropRenderGridLinks>FRP5CPropP5CProp"
+  ],
+  [
+   "push_front__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp",
+   "push_front__53CSimpleInlineFrontList<5CProp,20CPropRenderGridLinks>FRP5CPropP5CProp"
   ]
  ],
  "spring_manager_inlines.o": [
@@ -11084,6 +11172,14 @@
   [
    "push_back__Q25x_std70vector_P17CSquareRenderGrid_Q25x_std31allocator_P17CSquareRenderGrid__FRCP17CSquareRenderGrid",
    "push_back__Q25x_std70vector<P17CSquareRenderGrid,Q25x_std31allocator<P17CSquareRenderGrid>>FRCP17CSquareRenderGrid"
+  ],
+  [
+   "erase__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp",
+   "erase__53CSimpleInlineFrontList<5CProp,20CPropRenderGridLinks>FRP5CPropP5CProp"
+  ],
+  [
+   "push_front__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp",
+   "push_front__53CSimpleInlineFrontList<5CProp,20CPropRenderGridLinks>FRP5CPropP5CProp"
   ]
  ],
  "actor_grid_setup.o": [
@@ -11118,6 +11214,34 @@
   [
    "InsertByRenderOrder__FR22CQuickVector_P6CActor_P6CActor",
    "InsertByRenderOrder__FR22CQuickVector<P6CActor>P6CActor"
+  ],
+  [
+   "ListCollidingActors__10CActorGridCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi",
+   "ListCollidingActors__10CActorGridCFR22CQuickVector<P6CActor>RCQ212Intersection4CBoxi"
+  ],
+  [
+   "ListCollidingActors__10CActorGridCFR22CQuickVector_P6CActor_RC7vector3i",
+   "ListCollidingActors__10CActorGridCFR22CQuickVector<P6CActor>RC7vector3i"
+  ],
+  [
+   "ListUpdatingActors__10CActorGridCFR22CQuickVector_P6CActor_RC7vector3",
+   "ListUpdatingActors__10CActorGridCFR22CQuickVector<P6CActor>RC7vector3"
+  ],
+  [
+   "ListNearPortalRenderingActors__10CActorGridCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3",
+   "ListNearPortalRenderingActors__10CActorGridCFR22CQuickVector<P6CActor>R22CQuickVector<P6CActor>RC7vector3"
+  ],
+  [
+   "ListFarPortalRenderingActors__10CActorGridCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3",
+   "ListFarPortalRenderingActors__10CActorGridCFR22CQuickVector<P6CActor>R22CQuickVector<P6CActor>RC7vector3"
+  ],
+  [
+   "erase__62CSimpleInlineFrontList_6CActor_28CActorsInSameUpdateGridLinks_FRP6CActorP6CActor",
+   "erase__62CSimpleInlineFrontList<6CActor,28CActorsInSameUpdateGridLinks>FRP6CActorP6CActor"
+  ],
+  [
+   "push_front__62CSimpleInlineFrontList_6CActor_28CActorsInSameUpdateGridLinks_FRP6CActorP6CActor",
+   "push_front__62CSimpleInlineFrontList<6CActor,28CActorsInSameUpdateGridLinks>FRP6CActorP6CActor"
   ]
  ],
  "level_tail.o": [
@@ -11220,6 +11344,10 @@
   [
    "push_back__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FRCQ26CLevel9CTaskInfo",
    "push_back__Q25x_std68vector<Q26CLevel9CTaskInfo,Q25x_std30allocator<Q26CLevel9CTaskInfo>>FRCQ26CLevel9CTaskInfo"
+  ],
+  [
+   "FirstFluidRegion__7CRegionFRC23CQuickVector_P7CRegion_",
+   "FirstFluidRegion__7CRegionFRC23CQuickVector<P7CRegion>"
   ]
  ],
  "nav_data.o": [
@@ -12618,6 +12746,10 @@
   [
    "push_back__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FRCP7CRegion",
    "push_back__Q25x_std48vector<P7CRegion,Q25x_std20allocator<P7CRegion>>FRCP7CRegion"
+  ],
+  [
+   "FirstFluidRegion__7CRegionFRC23CQuickVector_P7CRegion_",
+   "FirstFluidRegion__7CRegionFRC23CQuickVector<P7CRegion>"
   ]
  ],
  "prop.o": [
@@ -12831,7 +12963,7 @@
   ],
   [
    "PositionToMoveTo__C9CMoveInfoRC6CActorPC6CActori",
-   "fn_8010E164"
+   "Destination__Q214CMoveBehaviour9CMoveInfoCFRC6CActorPC6CActori"
   ],
   [
    "GetActors__C9CMoveInfoRP6CActorT1P6CActorN23",
@@ -17519,6 +17651,22 @@
   [
    "FindResource__40TResourceManager_Q25Morph12CMorphStream_CFPCc",
    "FindResource__40TResourceManager<Q25Morph12CMorphStream>CFPCc"
+  ],
+  [
+   "erase__62CSimpleInlineFrontList_6CActor_28CActorsInSameUpdateGridLinks_FRP6CActorP6CActor",
+   "erase__62CSimpleInlineFrontList<6CActor,28CActorsInSameUpdateGridLinks>FRP6CActorP6CActor"
+  ],
+  [
+   "push_front__62CSimpleInlineFrontList_6CActor_28CActorsInSameUpdateGridLinks_FRP6CActorP6CActor",
+   "push_front__62CSimpleInlineFrontList<6CActor,28CActorsInSameUpdateGridLinks>FRP6CActorP6CActor"
+  ],
+  [
+   "erase__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp",
+   "erase__53CSimpleInlineFrontList<5CProp,20CPropRenderGridLinks>FRP5CPropP5CProp"
+  ],
+  [
+   "push_front__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp",
+   "push_front__53CSimpleInlineFrontList<5CProp,20CPropRenderGridLinks>FRP5CPropP5CProp"
   ]
  ],
  "nav_data_traversal.o": [
@@ -17745,6 +17893,18 @@
   [
    "push_back__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__FRCP14CAnimLinkToken",
    "push_back__Q25x_std64vector<P14CAnimLinkToken,Q25x_std28allocator<P14CAnimLinkToken>>FRCP14CAnimLinkToken"
+  ],
+  [
+   "erase__41CInlineList_6CActor_18CActorSiblingLinks_FQ241CInlineList_6CActor_18CActorSiblingLinks_8iteratorb",
+   "erase__41CInlineList<6CActor,18CActorSiblingLinks>FQ241CInlineList<6CActor,18CActorSiblingLinks>8iteratorb"
+  ],
+  [
+   "__ct__34CNamedTypedItemSearchTree_6CActor_FPFPC6CActor_PCc",
+   "__ct__34CNamedTypedItemSearchTree<6CActor>FPFPC6CActor_PCc"
+  ],
+  [
+   "pop_back__41CInlineList_6CActor_18CActorSiblingLinks_Fv",
+   "pop_back__41CInlineList<6CActor,18CActorSiblingLinks>Fv"
   ]
  ],
  "world_effects_front.o": [
@@ -17865,6 +18025,18 @@
   [
    "push_back__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FRCQ213CPlayerObject18PendingButtonPress",
    "push_back__Q25x_std104vector<Q213CPlayerObject18PendingButtonPress,Q25x_std48allocator<Q213CPlayerObject18PendingButtonPress>>FRCQ213CPlayerObject18PendingButtonPress"
+  ]
+ ],
+ "actor_spatial_grid_morph_suite.o": [
+  [
+   "FirstFluidRegion__7CRegionFRC23CQuickVector_P7CRegion_",
+   "FirstFluidRegion__7CRegionFRC23CQuickVector<P7CRegion>"
+  ]
+ ],
+ "render_optimizer.o": [
+  [
+   "erase__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp",
+   "erase__53CSimpleInlineFrontList<5CProp,20CPropRenderGridLinks>FRP5CPropP5CProp"
   ]
  ]
 }

@@ -21,7 +21,7 @@ void fn_801DA3B8() {
 void fn_801DA3E4(Creature* self, DamageInfo* damage, int part, int last) {
     const float soonest = 0.1f;
     fn_801C88B8(self, damage, part, last);
-    if (IsStrike(damage) && ModeNumber(self) == 5 && ModeAge(self) > soonest && (fn_800D378C(self, self, damage, part) & 1)) {
+    if (IsStrike(damage) && ModeNumber(self) == 5 && ModeAge(self) > soonest && (DetermineCollisionStatus__6CActorFRC6CActorRC6CActorRC10CCollision(self, self, damage, part) & 1)) {
         if (Player(self)->InvulnerableTime() > 0.0f || Player(self)->IsDead())
             self->V212();
         else

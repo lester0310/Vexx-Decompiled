@@ -41,7 +41,7 @@ static inline MorphSubstream* allocateStreams(unsigned n) {
     return streams;
 }
 
-int fn_800FC198(MorphStream* stream, MorphIff* iff) {
+int Load__Q25Morph12CMorphStreamFR3Iff(MorphStream* stream, MorphIff* iff) {
     float version;
     int platform;
     seekForm__3IffFPCci(iff, lbl_8026AE44, 0);

@@ -5,9 +5,9 @@
 
 
 extern "C" {
-void fn_800C812C(void *self);
+void Render__6CActorFv(void *self);
 
 void Render__12CScreenSlashFv(void *self) {
-    fn_800C812C(self);
+    Render__6CActorFv(self);
 }
 }

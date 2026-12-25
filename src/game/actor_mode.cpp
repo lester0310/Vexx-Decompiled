@@ -89,7 +89,7 @@ extern const CProperty lbl_80267FB0[] = {
 };
 
 static const int modeFlags[] = {0, 8, 2, 1, 4, 0x400, 0x800, 0x1000, 0x2000, 0x10, 0x40, 0x80};
-int fn_800D9174(ActorModeDetails* self, Parser* parser) {
+int ParseProperty__17CActorModeDetailsFR15CTextFileParser(ActorModeDetails* self, Parser* parser) {
     int found = 0;
     int value = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80267FB0)) found = 1;
@@ -106,7 +106,7 @@ int fn_800D9174(ActorModeDetails* self, Parser* parser) {
     return found;
 }
 
-ActorModeType* fn_800D92B4(ActorModeType* self) {
+ActorModeType* __ct__17CActorModeDetailsFv(ActorModeType* self) {
     return new (self) ActorModeType;
 }
 

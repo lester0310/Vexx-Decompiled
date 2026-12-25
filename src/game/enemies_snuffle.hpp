@@ -303,13 +303,13 @@ BlockingTask* constructTask(void*) __asm__("fn_80218D2C");
 int FindRegions__6CLevelCFR23CQuickVector_P7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(const Level*, QuickVector<Region*>&, const Vec3&, const void*, const ActorBase*);
 void AddExpensiveTask__6CLevelFP11CSimpleTaskiP6CActor(Level*, Task*, int, ActorBase*);
 void Begin__6CActorFv(ActorBase*);
-void fn_800C2D8C(ActorBase*, int);
-void fn_800C812C(ActorBase*);
+void UseStep__6CActorFi(ActorBase*, int);
+void Render__6CActorFv(ActorBase*);
 Tuning* fn_800D231C(ActorBase*);
-int fn_800D4634(ActorBase*, int);
+int SetMode__6CActorFi(ActorBase*, int);
 void* fn_800D4710(ActorBase*, int mode);
 int fn_800D5944(ActorBase*, int);
-float fn_800D65D8(const ActorBase*);
+float AnimationMultiplier__6CActorCFv(const ActorBase*);
 void fn_800D6C58(ActorBase*, float);
 void fn_800D6D0C(ActorBase*, float);
 void fn_800D6DC0(ActorBase*, float);
@@ -324,7 +324,7 @@ void fn_801CF50C(ActorBase*, int animation, float speed, int flags);
 unsigned char fn_801CF750();
 void fn_801CFA54(CreatureAnimations*, int);
 ActorTarget* fn_801D3410(ActorTarget*);
-void fn_8020D00C(SimpleAnimation*, int);
+void __dt__16CSimpleAnimationFv(SimpleAnimation*, int);
 void fn_80219054(BlockingTask*, Level*, ActorBase* from, const Vec3&, ActorBase* to, const Vec3&, float radius, int flags);
 void fn_80226014(float* first, float* last, const float& value);
 void fn_802553F0(int* first, int* last, const int& value);
@@ -383,7 +383,7 @@ inline float Approach(float value, const float& wanted, float step) {
 }
 inline void SetOverlay(BaseCreature* self, SimpleAnimation* overlay) {
     if (self->overlay)
-        fn_8020D00C(self->overlay, 3);
+        __dt__16CSimpleAnimationFv(self->overlay, 3);
     self->overlay = overlay;
 }
 inline void SetTask(BlockingTask*& place, BlockingTask* task) {

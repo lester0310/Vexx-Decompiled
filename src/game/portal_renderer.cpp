@@ -11,7 +11,7 @@ void fn_801F6E0C(void* actor) {
     if (MATERIALS) MATERIALS->DeferredRender(1, 1);
     if (MATERIALS) sym_CMaterialManager_DeferredPreRender(MATERIALS);
     SetRendered__6CActorFi(actor, 1);
-    fn_800C812C(actor);
+    Render__6CActorFv(actor);
     if (MATERIALS) MATERIALS->DeferredRender(1, 1);
     SetRendered__6CActorFi(actor, 0);
     MATERIALS->ActivateMaterial(MATERIALS->defaultMaterial, 0, 0, 0.0f);
@@ -62,7 +62,7 @@ int fn_801F6F68(PortalRenderer* self, SceneActor* camera) {
                 portal->RenderPass(camera, fn_800E7B78(self->manager));
                 if (!fn_800E7664(portal)) {
                     portal->Slot105();
-                    fn_800E7D18(self->manager);
+                    RenderCrossPortalActors__14CPortalManagerFv(self->manager);
                     portal->Slot106();
                     fn_800E7464(portal, camera, fn_800E7B78(self->manager));
                     self->active = portal;
@@ -91,7 +91,7 @@ void fn_801F75D4() {
 void fn_801F7650() {
 }
 
-void fn_801F7654() {
+void RigForCrossPortalActors__10CPS2PortalFv() {
 }
 
 void fn_801F7658() {
@@ -141,14 +141,14 @@ int fn_801F7768(Argument0_fn_801F7768* argument0, int argument1) {
             int value34 = argument0->field12;
             fn_800E7514(value28, argument1, fn_800E7B78(value34));
             argument0->field140->Slot105();
-            fn_800E7D18(argument0->field12);
+            RenderCrossPortalActors__14CPortalManagerFv(argument0->field12);
             argument0->field140->Slot106();
         }
     }
     return 0;
 }
 
-int fn_801F780C(Argument0_fn_801F780C* argument0, int argument1, int argument2, int argument3) {
+int __ct__10CPS2PortalFPCcPCcPCcP14CPortalManager(Argument0_fn_801F780C* argument0, int argument1, int argument2, int argument3) {
     Result___nw__FUi* value24 = static_cast<Result___nw__FUi*>(operator new(904));
     __ct__7CPortalFPCcPCcPCcP14CPortalManager(value24, argument1, argument2, argument3, argument0->field12);
     value24->field888 = 0;
