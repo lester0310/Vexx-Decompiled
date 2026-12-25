@@ -123,13 +123,13 @@ void HandleDamage__4CRexFR11CDamageInfoi(Creature* self, Hit* hit, int kind) {
 }
 
 // 0x801DA1FC (4 bytes)
-void HandleAttackFromPlayer__4CRexFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf() {
+void HandleBeingHurt__4CRexFv() {
 }
 
 // 0x801DA200 (48 bytes)
-void fn_801DA200(Creature* self, int kind, int value, float* damage) {
+void HandleAttackFromPlayer__4CRexFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(Creature* self, int kind, int value, float* damage) {
     *damage = 0.0f;
-    fn_801CE574(self, kind, value, damage);
+    HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(self, kind, value, damage);
 }
 
 // 0x801DA230 (4 bytes)

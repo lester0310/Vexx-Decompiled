@@ -585,11 +585,11 @@ void fn_801FA854(StaticMesh* self, int argument1, float argument2) {
     }
 }
 
-void fn_801FA8F8(Argument0_fn_801FA8F8* argument0, int argument1, int argument2) {
+void ShowSubspaces__11CStaticMeshFiPCi(Argument0_fn_801FA8F8* argument0, int argument1, int argument2) {
     fn_801FA940(reinterpret_cast<Argument0_fn_801FA940*>(argument0->field92), argument1, argument2);
 }
 
-void fn_801FA91C(Argument0_fn_801FA91C* argument0, int argument1, int argument2) {
+void HideSubspaces__11CStaticMeshFiPCi(Argument0_fn_801FA91C* argument0, int argument1, int argument2) {
     fn_801FA970(reinterpret_cast<Argument0_fn_801FA970*>(argument0->field92), argument1, argument2);
 }
 

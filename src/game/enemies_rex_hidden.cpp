@@ -19,7 +19,7 @@ RexTable* fn_801DBC58(int type, int name, int file) {
 }
 
 // 0x801DBD0C (148 bytes)
-int fn_801DBD0C(Creature* self, TextFileParser* parser) {
+int ParseProperty__12CShadowCreepFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802858B4) || ParseRex(self, parser))
         parsed = 1;
@@ -42,20 +42,20 @@ int TurnTowardsTarget__12CShadowCreepFf(Rex* self) {
 }
 
 // 0x801DBE68 (72 bytes)
-void fn_801DBE68(Creature* self, int a, int b, float* value) {
+void HandleAttackFromPlayer__12CShadowCreepFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(Creature* self, int a, int b, float* value) {
     if (self->ModeId() == 21)
         *value = 0.0f;
-    fn_801CE574(self, a, b, value);
+    HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(self, a, b, value);
 }
 
 // 0x801DBEB0 (28 bytes)
-void fn_801DBEB0(Creature* self) {
+void TurnOnCollisionWithPlayer__12CShadowCreepFv(Creature* self) {
     self->kinds |= 1;
     self->collisionKinds |= 8;
 }
 
 // 0x801DBECC (28 bytes)
-void TurnOnCollisionWithPlayer__12CShadowCreepFv(Creature* self) {
+void TurnOffCollisionWithPlayer__12CShadowCreepFf(Creature* self) {
     self->kinds &= ~1;
     self->collisionKinds &= ~8;
 }

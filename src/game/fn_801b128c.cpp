@@ -1,5 +1,5 @@
 // MATCHING: 73/73 instructions (100%)
-// Symbol: fn_801B128C
+// Symbol: HandleCollisionWithPlayer__Q26Bosses5CSumoFR6CActorRC10CCollision
 
 extern "C" {
 int __cl__Ct8safe_ptr1Z6CActor(void*);
@@ -29,7 +29,7 @@ static inline void w16_call1(char* self, int slot, int arg)
     fn(self + off, arg);
 }
 
-extern "C" void fn_801B128C(char* self, int arg)
+extern "C" void HandleCollisionWithPlayer__Q26Bosses5CSumoFR6CActorRC10CCollision(char* self, int arg)
 {
     if (!__cl__Ct8safe_ptr1Z6CActor(self + 1408))
         return;

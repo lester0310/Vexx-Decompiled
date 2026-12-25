@@ -51,7 +51,7 @@ void HandleChangeInUpdateStatus__9CBlastBugFi(Electricute* self, int entering) {
 }
 
 // 0x801C22A4 (100 bytes)
-void End__9CCreatureFv(Electricute* self) {
+void End__9CBlastBugFv(Electricute* self) {
     if (IsSet(self->partner))
         BreakFromBuddy__9CBlastBugFv(self);
     removeActor(Electricutes(self->level), self);
@@ -59,7 +59,7 @@ void End__9CCreatureFv(Electricute* self) {
 }
 
 // 0x801C2308 (104 bytes)
-int fn_801C2308(Creature* self, TextFileParser* parser) {
+int ParseProperty__9CBlastBugFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80282ED4) != 0)
         parsed = 1;
@@ -105,7 +105,7 @@ void fn_801C2424(Electricute* self) {
 void HandleAttackFromPlayer__9CBlastBugFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(Electricute* self, int a, int kind, float* value) {
     if (kind != 8 && AngleOf(self->view) < 1.5707964f)
         *value = 0.0f;
-    fn_801CE574(self, a, kind, value);
+    HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(self, a, kind, value);
 }
 
 // 0x801C255C (148 bytes)
@@ -135,16 +135,16 @@ void BreakFromBuddy__9CBlastBugFv(Electricute* self) {
 }
 
 // 0x801C26C4 (8 bytes)
-int fn_801C26C4() {
+int EnterFlankOrNextBestMode__9CBlastBugFv() {
     return 0;
 }
 
 // 0x801C26CC (72 bytes)
-int fn_801C26CC(Electricute* self) {
+int EnterAttackOrNextBestMode__9CBlastBugFv(Electricute* self) {
     int paired = IsSet(self->partner);
     int result = 0;
     if (!paired)
-        result = fn_801C5EF8(self);
+        result = EnterAttackOrNextBestMode__9CCreatureFv(self);
     return result;
 }
 

@@ -100,7 +100,7 @@ void DetectAndTargetPlayer__6CSliphFv(Creature* self) {
     if (ModeNumber(self) != 5 && ModeNumber(self) != 23 && ModeNumber(self) != 24 && ModeNumber(self) != 25
         && ModeNumber(self) != 26 && ModeNumber(self) != 27 && ModeNumber(self) != 28 && ModeNumber(self) != 29 && ModeNumber(self) != 30 && PreviousMode(self) != 30) {
         self->scale908 = 1.0f;
-        fn_801C693C(self);
+        DetectAndTargetPlayer__9CCreatureFv(self);
     } else {
         self->scale908 = 0.0f;
     }

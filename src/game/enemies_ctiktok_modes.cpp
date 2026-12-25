@@ -17,7 +17,7 @@ CreatureTable* Make__7CTikTokFPCcPCcPCc(int type, int name, int file) {
 }
 
 // 0x801E1500 (104 bytes)
-int fn_801E1500(Creature* self, TextFileParser* parser) {
+int ParseProperty__7CTikTokFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802863A0) != 0)
         parsed = 1;
@@ -27,7 +27,7 @@ int fn_801E1500(Creature* self, TextFileParser* parser) {
 }
 
 // 0x801E1568 (116 bytes)
-void fn_801E1568(Creature* self) {
+void EnterApproachOrNextBestMode__7CTikTokFv(Creature* self) {
     if (self->ModeId() != 18)
         self->V103();
     else
@@ -35,10 +35,10 @@ void fn_801E1568(Creature* self) {
 }
 
 // 0x801E15DC (72 bytes)
-void fn_801E15DC(Creature* self, int kind, int value, float* damage) {
+void HandleAttackFromPlayer__7CTikTokFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(Creature* self, int kind, int value, float* damage) {
     if (self->ModeId() != 12)
         *damage = 0.0f;
-    fn_801CE574(self, kind, value, damage);
+    HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(self, kind, value, damage);
 }
 
 // 0x801E1624 (72 bytes)
@@ -63,7 +63,7 @@ void fn_801E168C(Creature* self) {
 void fn_801E16D4(Creature*) {}
 
 // 0x801E16D8 (56 bytes)
-void fn_801E16D8(Creature* self) {
+void EnterAlertOrNextBestMode__7CTikTokFv(Creature* self) {
     self->V76(19);
 }
 

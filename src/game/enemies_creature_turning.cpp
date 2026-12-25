@@ -24,7 +24,7 @@ int DetectPlayer__9CCreatureFv(CreatureCore* self) {
 }
 
 // 0x801C693C (212 bytes)
-void fn_801C693C(CreatureCore* self) {
+void DetectAndTargetPlayer__9CCreatureFv(CreatureCore* self) {
     if (!lbl_802A7D04) {
         if (self->V120())
             self->V121(0);

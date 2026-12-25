@@ -1501,7 +1501,7 @@
   ],
   [
    "SetTarget__17CPS2ShadowManageriP12ShadowTarget",
-   "SetTarget__17CPS2ShadowManagerFiP12ShadowTarget"
+   "SetupFrustumShadowCamera__17CPS2ShadowManagerFP13CLightManagerP7CCamera"
   ],
   [
    "_._17CPS2ShadowManager",
@@ -1509,15 +1509,15 @@
   ],
   [
    "End__17CPS2ShadowManager",
-   "End__17CPS2ShadowManagerFv"
+   "ResetRenderToTexture__17CPS2ShadowManagerFv"
   ],
   [
    "CreateBitmap__17CPS2ShadowManager",
-   "CreateBitmap__17CPS2ShadowManagerFv"
+   "InitShadowRenderTarget__17CPS2ShadowManagerFv"
   ],
   [
    "DestroyBitmap__17CPS2ShadowManager",
-   "DestroyBitmap__17CPS2ShadowManagerFv"
+   "ReleaseShadowRenderTarget__17CPS2ShadowManagerFv"
   ],
   [
    "unused9__17CPS2ShadowManager",
@@ -2143,7 +2143,7 @@
   ],
   [
    "Update__26CWaterWarpFullscreenEffect",
-   "Update__26CWaterWarpFullscreenEffectFv"
+   "Simulation__26CWaterWarpFullscreenEffectFv"
   ],
   [
    "_._4view",
@@ -2631,7 +2631,7 @@
   ],
   [
    "sym_CSnicker_EnterSwoopAttack",
-   "CSnicker::EnterSwoopAttack"
+   "EnterApproachMode__Q26Bosses12CMonsterYabuFv"
   ],
   [
    "sym_CActor_SetAnimationMultiplier",
@@ -3930,6 +3930,14 @@
   [
    "Exit__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFP13CStateMachine",
    "Exit__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHoldFP13CStateMachine"
+  ],
+  [
+   "Setup__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFP13CStateMachine",
+   "Setup__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHoldFP13CStateMachine"
+  ],
+  [
+   "Update__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFfP13CStateMachine",
+   "Update__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHoldFfP13CStateMachine"
   ]
  ],
  "minigame_camera_list_copies.o": [
@@ -8849,6 +8857,10 @@
   [
    "DelReference__42TResourceManager_Q24Anim15CSkeletonStream_FUi",
    "DelReference__42TResourceManager<Q24Anim15CSkeletonStream>FUi"
+  ],
+  [
+   "Unload__27TResourceManager_8x_bitmap_FUi",
+   "Unload__27TResourceManager<8x_bitmap>FUi"
   ]
  ],
  "engine_bucket_allocator_bridge.o": [
@@ -9545,10 +9557,6 @@
   [
    "__17AnimationInfoListRCQ25x_std9allocator",
    "fn_802565D4"
-  ],
-  [
-   "fn_8020C804",
-   "CLevel::AddActorInstancesFromType"
   ],
   [
    "fn_8020D248",
@@ -10713,6 +10721,10 @@
   [
    "__dt__Q25x_std40vector_PFv_v_Q25x_std16allocator_PFv_v__Fv",
    "__dt__Q25x_std40vector<PFv_v,Q25x_std16allocator<PFv_v>>Fv"
+  ],
+  [
+   "PrepareLevelSelectionList__11CJinxedGameFRQ25x_std80vector_Q25CGame15CPrelistedLevel_Q25x_std36allocator_Q25CGame15CPrelistedLevel__",
+   "PrepareLevelSelectionList__11CJinxedGameFRQ25x_std80vector<Q25CGame15CPrelistedLevel,Q25x_std36allocator<Q25CGame15CPrelistedLevel>>"
   ]
  ],
  "audio_item_instance_pairs.o": [
@@ -15016,6 +15028,10 @@
   [
    "Update__20CCosineInterpolationf",
    "Interpolate__20CCosineInterpolationFf"
+  ],
+  [
+   "MapLinear__Ffffff",
+   "LineValueAtGivenX__Ffffff"
   ]
  ],
  "follow_camera_parameters.o": [
@@ -15373,7 +15389,7 @@
   ],
   [
    "SetDefaults__20CPrecisePathFollower",
-   "SetDefaults__20CPrecisePathFollowerFv"
+   "Initialize__20CPrecisePathFollowerFv"
   ],
   [
    "SetTime__20CPrecisePathFollowerf",
@@ -21921,6 +21937,12 @@
   [
    "__ct__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___FRCQ25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__",
    "__ct__Q25x_std192list<Q25x_std72pair<17safe_ptr<6CActor>,Q223CMiniGameCameraBehavior17ActorToFollowInfo>,Q25x_std93allocator<Q25x_std72pair<17safe_ptr<6CActor>,Q223CMiniGameCameraBehavior17ActorToFollowInfo>>>FRCQ25x_std93allocator<Q25x_std72pair<17safe_ptr<6CActor>,Q223CMiniGameCameraBehavior17ActorToFollowInfo>>"
+  ]
+ ],
+ "jinxed_game_level_suite.o": [
+  [
+   "PrepareLevelSelectionList__11CJinxedGameFRQ25x_std80vector_Q25CGame15CPrelistedLevel_Q25x_std36allocator_Q25CGame15CPrelistedLevel__",
+   "PrepareLevelSelectionList__11CJinxedGameFRQ25x_std80vector<Q25CGame15CPrelistedLevel,Q25x_std36allocator<Q25CGame15CPrelistedLevel>>"
   ]
  ]
 }

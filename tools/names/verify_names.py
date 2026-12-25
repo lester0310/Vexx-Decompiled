@@ -163,6 +163,55 @@ def compare(gc, ps2):
     return "unclear", ", ".join(why) or "nothing to compare"
 
 
+def slot_conflicts(tables, names):
+    """Find names that cannot be right, from the GameCube method tables alone.
+
+    Two tables that share a function in slot n belong to related classes, so their slots up to n mean the same
+    method. Return [(slot, name, name)] for the slots where the names say two different methods.
+    `names` maps a function to its name; functions without a name are left out.
+    """
+    def method(x):
+        name = names.get(x)
+        if name is None or matcher.UNK.match(name):
+            return None
+        return name.split("::")[-1] if "::" in name else mangle.split(name)[1] if mangle.split(name)[0] else None
+
+    # Every class without a body for a method has the same placeholder there, so it says nothing.
+    slots = collections.defaultdict(set)
+    for table in tables:
+        for i, x in enumerate(table):
+            slots[x].add(i)
+    where = collections.defaultdict(list)
+    for t, table in enumerate(tables):
+        for i, x in enumerate(table):
+            if x is not None and len(slots[x]) == 1:
+                where[i, x].append(t)
+    last = {}  # pair of tables -> the last slot that they share
+    for (i, _), users in where.items():
+        for a in range(len(users)):
+            for b in users[a + 1:]:
+                last[users[a], b] = max(i, last.get((users[a], b), -1))
+    found = set()
+    for (a, b), end in last.items():
+        for i in range(end):
+            x, y = tables[a][i], tables[b][i]
+            if x != y and x is not None and y is not None:
+                m, n = method(x), method(y)
+                if m and n and m != n:
+                    found.add((i,) + tuple(sorted((names[x], names[y]))))
+    return sorted(found)
+
+
+def named_tables():
+    """The GameCube method tables, and the names of all functions."""
+    symbols = ROOT / "config/GJXP51/symbols.txt"
+    dol, _ = matcher.load_dol(ROOT / "orig/GJXP51/sys/main.dol")
+    side = type("Side", (), {})()
+    functions = matcher.read_gc_syms(symbols)
+    side.addr = {address: i for i, (address, _, _) in enumerate(functions)}
+    return matcher.gc_method_tables(symbols, dol, side), {i: f[2] for i, f in enumerate(functions)}
+
+
 def suggestions():
     """Yield (address, old name, new name, method, trust, reason) for every function without a recovered name:
     `fn_...`, or an INFERRED row of names.tsv, which a real name should replace. The rows of rejected.tsv are left out."""
@@ -192,6 +241,7 @@ def suggestions():
     # Callers and callees count as equal when they are a pair, also when one has no name yet.
     label_gc = {g: p for g, (p, _) in pairs.items()}
     label_ps2 = {p: p for p in label_gc.values()}
+    gc_tables, ps2_tables = matcher.in_tables(gc), matcher.in_tables(ps2)
     for g, (p, method) in sorted(pairs.items()):
         address, _, old = gc.f[g]
         name = ps2.f[p][2]
@@ -209,6 +259,8 @@ def suggestions():
         trust = judge(method, a, b, relation, extra, name.startswith(("__ct__", "__dt__")))
         if name.startswith("__ct__") and allocates(gc, g) and not allocates(ps2, p):
             trust = "weak"  # a factory (Make...) with the constructor inlined
+        if matcher.inherited_differently(g, p, gc_tables, ps2_tables):
+            trust = "weak"  # an override that shows the name of the base class
         yield address, old, name, method, trust, compare(a, b)[1]
 
 
@@ -280,8 +332,13 @@ def main():
     ap.add_argument("pair", nargs="*", metavar="ADDRESS NAME")
     ap.add_argument("--table", type=Path, default=NAMES)
     ap.add_argument("--measure", action="store_true")
+    ap.add_argument("--slots", action="store_true", help="names that contradict the method tables of the game")
     ap.add_argument("--suggest", action="store_true", help="run the matcher and print its suggestions with a grade of trust")
     a = ap.parse_args()
+    if a.slots:
+        for slot, one, two in slot_conflicts(*named_tables()):
+            print("slot %d\t%s\t%s" % (slot, one, two))
+        return 0
     if a.suggest:
         for address, old, name, method, trust, why in suggestions():
             print("0x%08X\t%s\t%s\t%s\t%s\t%s" % (address, trust, method, old, name, why))

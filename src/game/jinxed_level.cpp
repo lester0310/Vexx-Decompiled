@@ -430,7 +430,7 @@ void Setup__12CJinxedLevelFv(CJinxedLevel* self) {
 }
 
 // CJinxedLevel::Update
-void fn_801576BC(CJinxedLevel* self, float dt) {
+void Update__12CJinxedLevelFf(CJinxedLevel* self, float dt) {
     if (self->mustPreparePlayer) {
         self->mustPreparePlayer = 0;
         CJinxedLevel__PrepareForPlayerEntry(self);
@@ -555,7 +555,7 @@ static inline void ResetState(CJinxedLevel* self) {
 }
 
 // CJinxedLevel::Reload
-void fn_80157FA8(CJinxedLevel* self, int argument) {
+void Reload__12CJinxedLevelFv(CJinxedLevel* self, int argument) {
     CActor* actor = fn_8015936C(_g_JinxedGame->worldActor);
     if (actor && actor->level == self) RemoveActor__6CLevelFP6CActor(self, actor);
     ResetState(self);

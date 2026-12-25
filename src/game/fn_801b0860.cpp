@@ -3,9 +3,9 @@
 // Symbol: fn_801B0860
 
 extern "C" {
-void fn_801B0B8C(void* self);
+void ExitLockedOnMode__Q26Bosses10CMummyBallFv(void* self);
 
 void fn_801B0860(void* self) {
-    fn_801B0B8C(self);
+    ExitLockedOnMode__Q26Bosses10CMummyBallFv(self);
 }
 }

@@ -1,10 +1,10 @@
 // Vexx (GJXP51)
 extern "C" {
 extern const float lbl_8028162C;
-void fn_801CE574(void*, void*, void*, void*);
+void HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(void*, void*, void*, void*);
 
-void fn_801B09C0(void* a, void* b, void* c, float* d) {
+void HandleAttackFromPlayer__Q26Bosses10CMummyBallFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(void* a, void* b, void* c, float* d) {
     *d = lbl_8028162C;
-    fn_801CE574(a, b, c, d);
+    HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(a, b, c, d);
 }
 }

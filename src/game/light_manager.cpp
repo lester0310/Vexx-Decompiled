@@ -809,7 +809,7 @@ Light* MakeDynamicDirectionalLight__6CLightFPCcPCcPCc(const char* name, const ch
 
 float Strength__6CLightCFv(const Light* self) { return self->intensity; }
 
-void fn_800E09F8(Light* self, float intensity) {
+void SetStrength__6CLightFf(Light* self, float intensity) {
     self->intensity = intensity;
     self->calculateColors();
 }

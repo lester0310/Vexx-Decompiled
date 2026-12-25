@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801F43F8 (272 bytes)
-void fn_801F43F8() {
+void SetupToUseMaterial__18CSnapshotEffectPS2Fv() {
     beginMaterials();
     fn_8002E6E8(1);
     fn_8002CE7C(ScreenCopies::Get()->Screen(), 0);

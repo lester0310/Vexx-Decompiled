@@ -4,7 +4,7 @@ extern const float lbl_80281C64;
 extern const float lbl_80281C68;
 float ComputeAngleBetween__13CAngleBetweenCFv(void*);
 void DoBellyBounce__Q26Bosses5CSumoFv(void*);
-void HandleCollisionWithPlayer__Q26Bosses5CSumoFR6CActorRC10CCollision(char* self) {
+void EnterModeAfterCollisionWithPlayer__Q26Bosses6CSumo1FR6CActor(char* self) {
 
     Mode* m = *(Mode**)(self + 0x144);
     int isNull = (m == 0);

@@ -3,9 +3,9 @@
 // Symbol: fn_8019696C
 
 extern "C" {
-void fn_801978E4(void* self, int arg);
+void AddPendingButtonPress__13CPlayerObjectFQ213CPlayerObject13ePlayerAction(void* self, int arg);
 
 void fn_8019696C(void* self) {
-    fn_801978E4(self, 13);
+    AddPendingButtonPress__13CPlayerObjectFQ213CPlayerObject13ePlayerAction(self, 13);
 }
 }

@@ -10,14 +10,14 @@ void fn_801C27C8() {
 }
 
 // 0x801C27F4 (272 bytes)
-void EnterReturnOrNextBestMode__9CCreatureFv(Creature* self, int a, int kind, float* value) {
+void HandleAttackFromPlayer__14CBoulderDasherFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(Creature* self, int a, int kind, float* value) {
     bool jumping = ModeNumber(self) == 21 || ModeNumber(self) == 8;
     if (!jumping || kind != 8) {
         *value = 0.0f;
         if (ModeNumber(self) == 2 || ModeNumber(self) == 15 || ModeNumber(self) == 1)
             self->V76(4);
     }
-    fn_801CE574(self, a, kind, value);
+    HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(self, a, kind, value);
 }
 
 // 0x801C2904 (204 bytes)

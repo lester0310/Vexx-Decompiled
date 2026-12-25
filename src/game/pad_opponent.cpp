@@ -9,7 +9,7 @@ extern "C" {
 int fn_801F0538(PadOpponent* self) {
     ClimbingPlayer* player = self->player;
     const float shortest = 0.45f;
-    if (player && fn_8019ED20(self->level->player, player) && player->ModeTime() > shortest && x_rand2__Fii(0, 29) == 0) {
+    if (player && IsPlayerStunned__Q28MiniGame16CMiniGameRefereeCFP6CActor(self->level->player, player) && player->ModeTime() > shortest && x_rand2__Fii(0, 29) == 0) {
         TimedActions& actions = self->actions;
         if (!actions.IsEmpty())
             actions.Clear();

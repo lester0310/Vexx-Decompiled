@@ -521,7 +521,7 @@ void Render__9CCreatureFv(BaseCreature* self) {
 }
 
 // 0x801C5A20 (176 bytes)
-int BounceAndDamagePlayerOnCollision__9CCreatureCFv(BaseCreature* self) {
+int EnterIdleOrNextBestMode__9CCreatureFv(BaseCreature* self) {
     int result = 0;
     if (++lbl_802A7D10 > 5)
         result = self->V126();
@@ -536,7 +536,7 @@ int BounceAndDamagePlayerOnCollision__9CCreatureCFv(BaseCreature* self) {
 }
 
 // 0x801C5AD0 (192 bytes)
-int EnterIdleOrNextBestMode__9CCreatureFv(BaseCreature* self) {
+int EnterPatrolOrNextBestMode__9CCreatureFv(BaseCreature* self) {
     int result = 0;
     if (++lbl_802A7D10 > 5)
         result = self->V126();
@@ -566,7 +566,7 @@ int EnterAlertOrNextBestMode__9CCreatureFv(BaseCreature* self) {
 }
 
 // 0x801C5C48 (308 bytes)
-int EnterFlankOrNextBestMode__9CCreatureFv(BaseCreature* self) {
+int EnterApproachOrNextBestMode__9CCreatureFv(BaseCreature* self) {
     int result = 0;
     if (++lbl_802A7D10 > 5)
         result = self->V126();
@@ -585,7 +585,7 @@ int EnterFlankOrNextBestMode__9CCreatureFv(BaseCreature* self) {
 }
 
 // 0x801C5D7C (380 bytes)
-int EnterEvadeOrNextBestMode__9CCreatureFv(BaseCreature* self) {
+int EnterFlankOrNextBestMode__9CCreatureFv(BaseCreature* self) {
     int result = 0;
     ActorBase* enemy = TargetActor(self->target1312);
     if (++lbl_802A7D10 > 5)
@@ -607,7 +607,7 @@ int EnterEvadeOrNextBestMode__9CCreatureFv(BaseCreature* self) {
 }
 
 // 0x801C5EF8 (396 bytes)
-int fn_801C5EF8(BaseCreature* self) {
+int EnterAttackOrNextBestMode__9CCreatureFv(BaseCreature* self) {
     int result = 0;
     ActorBase* enemy = TargetActor(self->target1312);
     if (++lbl_802A7D10 > 5)
@@ -633,7 +633,7 @@ int fn_801C5EF8(BaseCreature* self) {
 }
 
 // 0x801C6084 (880 bytes)
-int EnterAttackOrNextBestMode__9CCreatureFv(BaseCreature* self) {
+int EnterStunnedOrNextBestMode__9CCreatureFv(BaseCreature* self) {
     int result = 0;
     if (++lbl_802A7D10 > 5)
         result = self->V126();

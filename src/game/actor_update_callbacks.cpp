@@ -162,7 +162,7 @@ void actorTimeUpdate(UpdateActor& a, float dt) {
 
 void unsuppressSound(void*);
 void SuppressSound__7CSoundsFQ27CSounds19eSoundSuppressState(void*, int);
-void fn_800D3670(UpdateActor* a, int active) {
+void HandleChangeInUpdateStatus__6CActorFi(UpdateActor* a, int active) {
     if (active) {
         if (a->hasSounds()) unsuppressSound(a->sounds);
         int value = 1;

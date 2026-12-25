@@ -64,6 +64,6 @@ struct LoadedBlocks {
 typedef void (*LoadBlocks)(void*, unsigned, CacheManager*, LoadedBlocks*);
 
 extern "C" AnimationCache* lbl_802A6348;
-extern "C" char* fn_800FD858(AnimationCache*, void*, unsigned, LoadBlocks, void*);
+extern "C" char* GetUncompressedData__Q221UncompressedAnimation6CCacheCFUiiPFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo_vPv(AnimationCache*, void*, unsigned, LoadBlocks, void*);
 
 #endif

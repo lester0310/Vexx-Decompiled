@@ -4,11 +4,11 @@
 #include "game/enemies_brutes.hpp"
 
 extern "C" {
-void fn_801C84A0(Creature*, Attacker*);
+void HandleCollisionWithPlayer__9CCreatureFR6CActorRC10CCollision(Creature*, Attacker*);
 // 0x801D6128 (536 bytes)
 void HandleCollisionWithPlayer__6CKrunkFR6CActorRC10CCollision(Creature* self, Attacker* player) {
     if (self->ModeId() != 5) {
-        fn_801C84A0(self, player);
+        HandleCollisionWithPlayer__9CCreatureFR6CActorRC10CCollision(self, player);
     } else if (player->bounceKind == 2) {
         self->dying = 1;
         SetHealth__6CActorFfii(self, 1, 1, 0.0f);
@@ -26,7 +26,7 @@ void HandleCollisionWithPlayer__6CKrunkFR6CActorRC10CCollision(Creature* self, A
 }
 
 // 0x801D6340 (552 bytes)
-void fn_801D6340(Creature* self, float time) {
+void AdvanceApproachMode__6CKrunkFf(Creature* self, float time) {
     self->bodyScale = 1.0f;
     if (FlatDistanceSquared(self, Player(self)) < self->reach864 * self->reach864) {
         static float minimumCosine = x_cos__Ff(1.0471976f);

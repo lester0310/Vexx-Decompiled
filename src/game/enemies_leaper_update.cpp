@@ -23,13 +23,13 @@ void Update__14CBoulderDasherFf(Creature* self, float time) {
 }
 
 // 0x801C2E60 (60 bytes)
-void fn_801C2E60(Creature* self) {
+void DetectAndTargetPlayer__14CBoulderDasherFv(Creature* self) {
     if (self->ModeId() != 5)
-        fn_801C693C(self);
+        DetectAndTargetPlayer__9CCreatureFv(self);
 }
 
 // 0x801C2E9C (104 bytes)
-int fn_801C2E9C(Creature* self, TextFileParser* parser) {
+int ParseProperty__14CBoulderDasherFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8028309C) != 0)
         parsed = 1;
@@ -39,12 +39,12 @@ int fn_801C2E9C(Creature* self, TextFileParser* parser) {
 }
 
 // 0x801C2F04 (36 bytes)
-int fn_801C2F04(Creature* self) {
+int BounceAndDamagePlayerOnCollision__14CBoulderDasherCFv(Creature* self) {
     return self->ModeId() == 20;
 }
 
 // 0x801C2F28 (4 bytes)
-void fn_801C2F28() {
+void EnterModeAfterCollisionWithPlayer__14CBoulderDasherFR6CActor() {
 }
 
 // 0x801C2F2C (68 bytes)
@@ -53,7 +53,7 @@ int ShouldIgnoreObstacleHandling__14CBoulderDasherCFv(Creature* self) {
 }
 
 // 0x801C2F70 (4 bytes)
-void HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf() {
+void HandleBeingHurt__14CBoulderDasherFv() {
 }
 
 // 0x801C2F74 (148 bytes)

@@ -7,7 +7,7 @@ extern "C" {
 // 0x801D3F34 (392 bytes)
 // A deadly attack: two small ones come out of it, but only one when there are many in the level.
 void sym_CGooBeast_HandleAttackFromPlayer(GooBeast* self, int a, int b, float* damage) {
-    fn_801CE574(self, a, b, damage);
+    HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(self, a, b, damage);
     if (self->HealthPoints() - *damage <= 0.0f) {
         Level* level = self->level;
         if (sym_CJinxedLevel_NumberOfSpawnedGooBeasts(level) <= 4) {

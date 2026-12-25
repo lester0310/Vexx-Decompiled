@@ -130,16 +130,16 @@ void fn_801DCB90() {
 
 // 0x801DCBB0 (32 bytes)
 void fn_801DCBB0() {
-    fn_801DD4B8();
+    EnterIdleAttackMode__13CShadowMinionFv();
 }
 
 // 0x801DCBD0 (32 bytes)
 void fn_801DCBD0(Creature* self) {
-    fn_801DD4BC(self);
+    AdvanceIdleAttackMode__13CShadowMinionFf(self);
 }
 
 // 0x801DCBF0 (32 bytes)
 void fn_801DCBF0() {
-    fn_801DD570();
+    ExitIdleAttackMode__13CShadowMinionFv();
 }
 }

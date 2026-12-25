@@ -9,7 +9,7 @@ struct Obj {
 
 extern "C" {
 int IsFlinching__13CPlayerObjectFv(Obj*);
-int fn_8019ED20(void* dummy, Obj* obj) {
+int IsPlayerStunned__Q28MiniGame16CMiniGameRefereeCFP6CActor(void* dummy, Obj* obj) {
     int ret = 0;
     int c = IsFlinching__13CPlayerObjectFv(obj);
     Sub* s2 = (Sub*)c;

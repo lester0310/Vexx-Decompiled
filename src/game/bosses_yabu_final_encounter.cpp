@@ -593,10 +593,10 @@ inline int ParseYabu(Enemy* self, Parser* parser) {
 
 extern "C" {
 int ParseProperty__Q26Bosses15CBaseNormalYabuFR15CTextFileParser(Enemy* self, Parser* parser);
-int fn_801BE1F0(Enemy* self, Parser* parser);
+int ParseProperty__Q36Bosses12CNormalYabu118CYabuShadowWraith2FR15CTextFileParser(Enemy* self, Parser* parser);
 int ParseProperty__Q26Bosses12CMonsterYabuFR15CTextFileParser(Enemy* self, Parser* parser);
 int ParseProperty__Q26Bosses12CNormalYabu1FR15CTextFileParser(Enemy* self, Parser* parser);
-void fn_801BD884(Enemy* self, int kind, int value, float* damage);
+void HandleAttackFromPlayer__Q26Bosses15CBaseNormalYabuFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(Enemy* self, int kind, int value, float* damage);
 void __dt__Q36Bosses12CNormalYabu118CYabuShadowWraith2Fv(Enemy* self, int flags);
 void fn_801BE3AC(Enemy* self, int flags);
 void sym_CSnicker_EnterSwoopAttack(Enemy* self);
@@ -605,10 +605,10 @@ void StartSpawnApproachTimers__Q26Bosses15CBaseNormalYabuFv(Enemy* self);
 void fn_801BEDA8(Enemy* self);
 void fn_801BDF34(Enemy* self);
 void AdvanceIdle2Mode__Q26Bosses15CBaseNormalYabuFf(Enemy* self);
-void fn_801BDBAC(Enemy* self, float seconds);
+void AdvanceDisappearMode__Q26Bosses15CBaseNormalYabuFf(Enemy* self, float seconds);
 void AdvanceDisappearMode__Q26Bosses12CNormalYabu1Ff(Enemy* self, float seconds);
 void EnterScreamMode__Q26Bosses15CBaseNormalYabuFv(Enemy* self);
-Enemy* fn_801BE168(int type, int name, int level);
+Enemy* Make__Q36Bosses12CNormalYabu118CYabuShadowWraith2FPCcPCcPCc(int type, int name, int level);
 void AdvanceAttackMode__Q36Bosses12CNormalYabu118CYabuShadowWraith2Ff(Enemy* self, float seconds);
 void __dt__Q26Bosses12CNormalYabu1Fv(Enemy* self, int flags);
 void HandleSummonDefeat__Q26Bosses12CNormalYabu1Fv(Enemy* self);
@@ -629,7 +629,7 @@ extern float lbl_8031EB6C, lbl_8031EB70;
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const Table*);
 int ParseProperty__9CCreatureFR15CTextFileParser(Enemy*, Parser*);
 int ParseProperty__17CBaseShadowWraithFR15CTextFileParser(Enemy*, Parser*);
-void fn_801CE574(Enemy*, int, int, float*);
+void HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(Enemy*, int, int, float*);
 void __dt__17CBaseShadowWraithFv(Enemy*, int);
 void fn_801CF850(Enemy*, int);
 void fn_80254E9C(void*, int);
@@ -742,7 +742,7 @@ void fn_801C04CC(int);
 void fn_801C04DC(int);
 void ExitJumpTurnMode__Q26Bosses12CMonsterYabuFv(int);
 void ExitHitReactionMode__Q26Bosses12CMonsterYabuFv();
-void fn_801C84A0(Enemy*, int);
+void HandleCollisionWithPlayer__9CCreatureFR6CActorRC10CCollision(Enemy*, int);
 void HandleAllResourcesLoaded__9CCreatureFP9CGeometry(Enemy*, int);
 void EnterDieMode__9CCreatureFv(Enemy*);
 void PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(Enemy*, int, int, float);
@@ -795,9 +795,9 @@ void HandleAllResourcesLoaded__Q26Bosses15CBaseNormalYabuFP9CGeometry(Enemy* sel
     self->Slot76(1);
 }
 
-void fn_801BD884(Enemy* self, int kind, int value, float* damage) {
+void HandleAttackFromPlayer__Q26Bosses15CBaseNormalYabuFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(Enemy* self, int kind, int value, float* damage) {
     *damage = 0.0f;
-    fn_801CE574(self, kind, value, damage);
+    HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(self, kind, value, damage);
 }
 
 int AllYabuSpawnDead__Q26Bosses15CBaseNormalYabuCFv(Enemy* self) {
@@ -865,7 +865,7 @@ void fn_801BDB50(Enemy* self) {
     self->field1548 = 0;
 }
 
-void fn_801BDBAC(Enemy* self, float seconds) {
+void AdvanceDisappearMode__Q26Bosses15CBaseNormalYabuFf(Enemy* self, float seconds) {
     if (self->field108) {
         SetRendered__6CActorFi(self, 0);
         self->field548 |= 40;
@@ -1000,7 +1000,7 @@ void __dt__Q36Bosses12CNormalYabu118CYabuShadowWraith2Fv(Enemy* self, int flags)
     __dt__17CBaseShadowWraithFv(self, flags);
 }
 
-Enemy* fn_801BE168(int type, int name, int level) {
+Enemy* Make__Q36Bosses12CNormalYabu118CYabuShadowWraith2FPCcPCcPCc(int type, int name, int level) {
     Enemy* self = static_cast<Enemy*>(__nw__FUi(1448));
     __ct__17CBaseShadowWraithFPCcPCcPCc(self, type, name, level);
     *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802C0038;
@@ -1012,7 +1012,7 @@ Enemy* fn_801BE168(int type, int name, int level) {
     return self;
 }
 
-int fn_801BE1F0(Enemy* self, Parser* parser) {
+int ParseProperty__Q36Bosses12CNormalYabu118CYabuShadowWraith2FR15CTextFileParser(Enemy* self, Parser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80282390) || ParseGhost(self, parser))
         parsed = 1;
@@ -1557,9 +1557,9 @@ int BounceAndDamagePlayerOnCollision__Q26Bosses12CMonsterYabuCFv() {
     return 0;
 }
 
-void fn_801BF760(Enemy* self, int argument1) {
+void HandleCollisionWithPlayer__Q26Bosses12CMonsterYabuFR6CActorRC10CCollision(Enemy* self, int argument1) {
     if (self->Get324_0Of() != 32) {
-        fn_801C84A0(self, argument1);
+        HandleCollisionWithPlayer__9CCreatureFR6CActorRC10CCollision(self, argument1);
     }
 }
 
@@ -1626,7 +1626,7 @@ void ExitApproachMode__Q26Bosses12CMonsterYabuFv(int argument0) {
     sym_CActor_SetAnimationMultiplier(argument0, 1, 1.0f);
 }
 
-void fn_801BFA64(Enemy* self) {
+void EnterFlankMode__Q26Bosses12CMonsterYabuFv(Enemy* self) {
     if (self->field1688 < 0.0f) {
         self->field1688 = 0.0f;
         self->field1684 = 8;

@@ -80,32 +80,32 @@ bool BounceAndDamagePlayerOnCollision__6CGhostCFv(Creature* self) {
 }
 
 // 0x801E2938 (116 bytes)
-void fn_801E2938(Creature* self, int kind, int value, float* damage) {
+void HandleAttackFromPlayer__6CGhostFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(Creature* self, int kind, int value, float* damage) {
     if (!self->V99())
         *damage = 0.0f;
-    fn_801CE574(self, kind, value, damage);
+    HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(self, kind, value, damage);
 }
 
 // 0x801E29AC (4 bytes)
-void fn_801E29AC() {
+void HandleBeingHurt__6CGhostFv() {
 }
 
 // 0x801E29B0 (4 bytes)
-void fn_801E29B0() {
+void EnterModeAfterCollisionWithPlayer__6CGhostFR6CActor() {
 }
 
 // 0x801E29B4 (4 bytes)
-void fn_801E29B4() {
+void DetectAndTargetPlayer__6CGhostFv() {
 }
 
 // 0x801E29B8 (28 bytes)
-void EnterModeAfterCollisionWithPlayer__6CGhostFR6CActor(Creature* self) {
+void TurnOnCollisionWithPlayer__6CGhostFv(Creature* self) {
     self->settings548 &= ~8;
     self->collisionMask |= 10;
 }
 
 // 0x801E29D4 (32 bytes)
-void TurnOnCollisionWithPlayer__6CGhostFv(Creature* self) {
+void TurnOffCollisionWithPlayer__6CGhostFf(Creature* self) {
     self->collisionMask &= ~8;
     self->collisionMask &= ~2;
     self->settings548 |= 8;
@@ -170,13 +170,13 @@ const char* ModeHierarchy__8CWhisperCFv() {
 }
 
 // 0x801E2CE4 (48 bytes)
-void __ct__8CSnickerFPCcPCcPCc(CreatureTable* self) {
+void __dt__8CWhisperFv(CreatureTable* self) {
     self->table = lbl_802CD588;
     __dt__9CCreatureFv(self);
 }
 
 // 0x801E2D14 (100 bytes)
-LungerTable* fn_801E2D14(int type, int name, int file) {
+LungerTable* Make__8CWhisperFPCcPCcPCc(int type, int name, int file) {
     LungerTable* enemy = static_cast<LungerTable*>(operator new(1408));
     fn_801C3840(reinterpret_cast<CreatureTable*>(enemy), type, name, file);
     enemy->word1400 = 0;
@@ -185,7 +185,7 @@ LungerTable* fn_801E2D14(int type, int name, int file) {
 }
 
 // 0x801E2D78 (104 bytes)
-int fn_801E2D78(Creature* self, TextFileParser* parser) {
+int ParseProperty__8CWhisperFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80286528) != 0)
         parsed = 1;

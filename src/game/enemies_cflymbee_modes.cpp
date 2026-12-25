@@ -100,7 +100,7 @@ int EnterApproachOrNextBestMode__8CFlymbeeFv(Creature* self) {
     int mode = self->ModeId();
     int result = 0;
     if (mode != 7)
-        result = EnterFlankOrNextBestMode__9CCreatureFv(self);
+        result = EnterApproachOrNextBestMode__9CCreatureFv(self);
     return result;
 }
 
@@ -140,7 +140,7 @@ void ExitFlankMode__8CFlymbeeFv(Flymbee* self) {
 }
 
 // 0x801D2E80 (40 bytes)
-void fn_801D2E80(Flymbee* self) {
+void ExitEvadeMode__8CFlymbeeFv(Flymbee* self) {
     self->stopped = 0;
     ExitEvadeMode__9CCreatureFv(self);
 }

@@ -5,7 +5,7 @@ extern const float lbl_802820EC;
 void* __cl__Ct8safe_ptr1Z6CActor(void*);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 void SetHealth__6CActorFfii(void*, int, int, float);
-void fn_801CE574(void*, void*, int, void*);
+void HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(void*, void*, int, void*);
 
 void HandleAttackFromPlayer__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(void* self, void* a, int b, void* c) {
     char* s = (char*)self;
@@ -54,6 +54,6 @@ void HandleAttackFromPlayer__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFR13CP
     }
 
 exit:
-    fn_801CE574(s, a, b, c);
+    HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(s, a, b, c);
 }
 }

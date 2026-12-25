@@ -166,7 +166,7 @@ void __dt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBeh
     __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(self, flags);
 }
 
-void fn_80252D20(void*, StageActor* actor) {
+void Setup__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFP13CStateMachine(void*, StageActor* actor) {
     StageActor* held = actor->held;
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(held, 8192);
     if (x_strcmp__FPCcT0(lbl_8027D734, held->name) == 0)
@@ -197,7 +197,7 @@ static inline bool IsFinished(StageActor* held, StageActor* player) {
     return false;
 }
 
-int fn_80252DE4(void*, StageActor* actor) {
+int Update__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFfP13CStateMachine(void*, StageActor* actor) {
     StageActor* held = actor->held;
     StageActor* player = actor->level->player;
     held->GetPhysics()->velocity.x = lbl_8027D93C;
@@ -212,7 +212,7 @@ int fn_80252DE4(void*, StageActor* actor) {
 
 void Exit__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFP13CStateMachine() {}
 
-void fn_80252FA4(WaitingActor* self) {
+void Setup__Q28MiniGame13CRumbleGameAIFv(WaitingActor* self) {
     fn_801F068C(self);
     StateOwner* state = static_cast<StateOwner*>(__nw__FUi(sizeof(StateOwner)));
     state->table = lbl_802B6FE8;

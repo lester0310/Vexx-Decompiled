@@ -68,8 +68,8 @@ void LoopAtFrame__10CAnimTimerFi(void*, void*);
 }
 
 extern "C" {
-// 0x800FB89C (4 bytes): fn_800FB89C
-void fn_800FB89C() {
+// 0x800FB89C (4 bytes): Update__5CMeshFfPfPf
+void Update__5CMeshFfPfPf() {
 }
 }
 

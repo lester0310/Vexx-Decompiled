@@ -4,7 +4,7 @@
 #include "game/enemies_ghost_guard.hpp"
 
 extern "C" {
-void fn_801C84A0(Creature*, Attacker*);
+void HandleCollisionWithPlayer__9CCreatureFR6CActorRC10CCollision(Creature*, Attacker*);
 void HandleDamage__9CCreatureFR11CDamageInfoi(Creature*);     // INFERRED: takes more parameters; they pass through here
 
 // 0x801E3794 (40 bytes)
@@ -25,32 +25,32 @@ const char* ModeHierarchy__10CYabuGuardCFv() {
 
 // 0x801E37D4 (32 bytes)
 void fn_801E37D4(Flink* self) {
-    fn_801E3C94(self);
+    EnterSwingAxeMode__10CYabuGuardFv(self);
 }
 
 // 0x801E37F4 (32 bytes)
 void fn_801E37F4(Flink* self, float time) {
-    fn_801E3D08(self, time);
+    AdvanceSwingAxeMode__10CYabuGuardFf(self, time);
 }
 
 // 0x801E3814 (32 bytes)
 void fn_801E3814(Creature* self) {
-    fn_801E3DD4(self);
+    ExitSwingAxeMode__10CYabuGuardFv(self);
 }
 
 // 0x801E3834 (32 bytes)
 void fn_801E3834(Creature* self) {
-    fn_801E3DD8(self);
+    EnterPullAxeMode__10CYabuGuardFv(self);
 }
 
 // 0x801E3854 (32 bytes)
 void fn_801E3854(Creature* self) {
-    fn_801E3DDC(self);
+    AdvancePullAxeMode__10CYabuGuardFf(self);
 }
 
 // 0x801E3874 (32 bytes)
 void fn_801E3874(Creature* self) {
-    fn_801E3EB0(self);
+    ExitPullAxeMode__10CYabuGuardFv(self);
 }
 
 // 0x801E3894 (48 bytes)
@@ -122,7 +122,7 @@ void DoAttack__10CYabuGuardFv(Flink* self) {
 // 0x801E3B30 (116 bytes)
 void HandleCollisionWithPlayer__10CYabuGuardFR6CActorRC10CCollision(Creature* self, Attacker* player) {
     if (self->ModeId() != 6) {
-        fn_801C84A0(self, player);
+        HandleCollisionWithPlayer__9CCreatureFR6CActorRC10CCollision(self, player);
     } else if (player->bounceKind == 2) {
         self->dying = 1;
         SetHealth__6CActorFfii(self, 1, 1, 0.0f);
@@ -140,7 +140,7 @@ int MovesTowardsTargetDuringAttack__10CYabuGuardCFv() {
 }
 
 // 0x801E3BB4 (168 bytes)
-void fn_801E3BB4(Creature* self) {
+void EnterRecoverOrNextBestMode__10CYabuGuardFv(Creature* self) {
     if (self->ModeId() == 8) {
         ChangeMode(self, 6);
     } else if (x_rand2(0, 99) > 69) {
@@ -152,12 +152,12 @@ void fn_801E3BB4(Creature* self) {
 }
 
 // 0x801E3C5C (56 bytes)
-void fn_801E3C5C(Creature* self) {
+void EnterRetreatOrNextBestMode__10CYabuGuardFv(Creature* self) {
     self->V76(1);
 }
 
 // 0x801E3C94 (116 bytes)
-void fn_801E3C94(Flink* self) {
+void EnterSwingAxeMode__10CYabuGuardFv(Flink* self) {
     self->modeElapsed = 0.0f;
     self->bodyScale = 1.0f;
     self->target.kind = self->target1312.kind;
@@ -166,7 +166,7 @@ void fn_801E3C94(Flink* self) {
 }
 
 // 0x801E3D08 (204 bytes)
-void fn_801E3D08(Flink* self, float time) {
+void AdvanceSwingAxeMode__10CYabuGuardFf(Flink* self, float time) {
     void* target = TargetActor(self->target1312);
     self->bodyScale = 1.0f;
     if (!target) {
@@ -181,15 +181,15 @@ void fn_801E3D08(Flink* self, float time) {
 }
 
 // 0x801E3DD4 (4 bytes)
-void fn_801E3DD4(Creature*) {
+void ExitSwingAxeMode__10CYabuGuardFv(Creature*) {
 }
 
 // 0x801E3DD8 (4 bytes)
-void fn_801E3DD8(Creature*) {
+void EnterPullAxeMode__10CYabuGuardFv(Creature*) {
 }
 
 // 0x801E3DDC (212 bytes)
-void fn_801E3DDC(Creature* self) {
+void AdvancePullAxeMode__10CYabuGuardFf(Creature* self) {
     Creature* target = static_cast<Creature*>(TargetActor(self->target1312));
     self->bodyScale = 1.0f;
     if (!target) {
@@ -203,7 +203,7 @@ void fn_801E3DDC(Creature* self) {
 }
 
 // 0x801E3EB0 (4 bytes)
-void fn_801E3EB0(Creature*) {
+void ExitPullAxeMode__10CYabuGuardFv(Creature*) {
 }
 
 // 0x801E3EB4 (128 bytes)

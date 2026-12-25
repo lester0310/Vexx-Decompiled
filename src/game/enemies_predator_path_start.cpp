@@ -5,14 +5,14 @@
 
 extern "C" {
 // 0x801D763C (144 bytes)
-int fn_801D763C(Creature* self, Creature* other) {
+int EnterModeAfterCollisionWithPlayer__8CPodlingFR6CActor(Creature* self, Creature* other) {
     if (self->ModeId() == 5 && other->InvulnerableTime() > 0.0f)
         return self->V76(13);
-    return HandleCollisionWithPlayer__9CCreatureFR6CActorRC10CCollision(self, other);
+    return EnterModeAfterCollisionWithPlayer__9CCreatureFR6CActor(self, other);
 }
 
 // 0x801D76CC (8 bytes)
-int fn_801D76CC() {
+int BounceAndDamagePlayerOnCollision__8CPodlingCFv() {
     return 0;
 }
 

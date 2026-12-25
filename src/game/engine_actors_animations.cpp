@@ -280,7 +280,7 @@ void SetAnimationPair__16CDynamicMeshBaseFRC9CAnimDataRC9CAnimData(CDynamicMeshB
 }
 
 // 0x8020C3A4: changes the blend between the two channels
-void fn_8020C3A4(CDynamicMeshBase* self, float blend) {
+void SetAnimationPairDelta__16CDynamicMeshBaseFf(CDynamicMeshBase* self, float blend) {
     if (self->blending && self->blend != blend) {
         int second = blend < 0.5f ? 0 : 1;
         int wasSecond = self->blend < 0.5f ? 0 : 1;
@@ -374,7 +374,7 @@ void ActivateOverrideBone__16CDynamicMeshBaseCFi(CDynamicMeshBase* self, int ind
 int IsOverrideBoneActive__16CDynamicMeshBaseCFi(const CDynamicMeshBase* self, int index) { return self->overrides[index].enabled; }
 
 // 0x8020C804
-int fn_8020C804(CDynamicMeshBase* self, const char* name) {
+int GetLocalMaterialIndexByName__16CDynamicMeshBaseCFPCc(CDynamicMeshBase* self, const char* name) {
     return find__Q25x_std7stringsCFPCci(self->resource, name, 0);
 }
 

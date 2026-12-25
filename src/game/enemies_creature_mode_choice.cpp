@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801C63F4 (196 bytes)
-int EnterRecoverOrNextBestMode__9CCreatureFv(CreatureCore* self) {
+int EnterTauntOrNextBestMode__9CCreatureFv(CreatureCore* self) {
     int result = 0;
     if (++lbl_802A7D10 > 5)
         result = self->V126();
@@ -20,7 +20,7 @@ int EnterRecoverOrNextBestMode__9CCreatureFv(CreatureCore* self) {
 }
 
 // 0x801C64B8 (200 bytes)
-int fn_801C64B8(CreatureCore* self) {
+int EnterRecoverOrNextBestMode__9CCreatureFv(CreatureCore* self) {
     int result = 0;
     if (++lbl_802A7D10 > 5)
         result = self->V126();
@@ -35,7 +35,7 @@ int fn_801C64B8(CreatureCore* self) {
 }
 
 // 0x801C6580 (400 bytes)
-int EnterTauntOrNextBestMode__9CCreatureFv(CreatureCore* self) {
+int EnterRetreatOrNextBestMode__9CCreatureFv(CreatureCore* self) {
     int result = 0;
     if (++lbl_802A7D10 > 5)
         result = self->V126();
@@ -53,7 +53,7 @@ int EnterTauntOrNextBestMode__9CCreatureFv(CreatureCore* self) {
 }
 
 // 0x801C6710 (280 bytes)
-int EnterRetreatOrNextBestMode__9CCreatureFv(CreatureCore* self) {
+int EnterReturnOrNextBestMode__9CCreatureFv(CreatureCore* self) {
     int result = 0;
     lbl_802A7D10++;
     ActorBase* enemy = TargetActor(self->target1312);

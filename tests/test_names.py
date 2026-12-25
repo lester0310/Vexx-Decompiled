@@ -228,6 +228,11 @@ class MethodTables(unittest.TestCase):
         ps2 = Side("abcdef", [[0, 1, 2, 3, 4], [5, 5, 5]])
         self.assertEqual(matcher.table_pass(gc, ps2, {0: 0, 2: 2, 4: 4}), {1: 1, 3: 3})
 
+    def test_an_override_does_not_get_the_name_of_the_base_class(self):
+        gc = Side(["fn_%08X" % i for i in range(6)], [[0, 1, 2], [0, 3, 2], [0, 4, 2]])
+        ps2 = Side("abcdef", [[0, 1, 2], [0, 1, 2], [0, 1, 2]])
+        self.assertEqual(matcher.table_pass(gc, ps2, {0: 0, 2: 2}), {})
+
     def test_a_gap_of_another_length_gives_nothing(self):
         gc = Side(["fn_%08X" % i for i in range(6)], [[0, 1, 2]])
         ps2 = Side("abcdef", [[0, 1, 3, 2]])
@@ -285,6 +290,27 @@ class Comments(unittest.TestCase):
     def test_the_sources_are_up_to_date(self):
         new, lost = mark_inferred.run(ROOT)
         self.assertEqual(([str(p.relative_to(ROOT)) for p in new], lost), ([], []))
+
+
+class Slots(unittest.TestCase):
+    NAMES = {0: "Go__1AFv", 1: "Stop__1AFv", 2: "End__1AFv", 3: "Stop__1BFv", 4: "Go__1BFv", 5: "fn_80001234"}
+
+    def conflicts(self, *tables):
+        return verify_names.slot_conflicts(tables, self.NAMES)
+
+    def test_related_tables_agree(self):
+        self.assertEqual(self.conflicts([0, 1, 2], [4, 3, 2], [5, 1, 2]), [])
+        self.assertEqual(self.conflicts([0, 1, 2], [0, 4, 2]), [(1, "Go__1BFv", "Stop__1AFv")])
+
+    def test_a_placeholder_does_not_relate_classes(self):
+        self.assertEqual(self.conflicts([0, 5, 5], [1, 5, 5]), [])
+
+    def test_other_branches_are_not_compared(self):
+        self.assertEqual(self.conflicts([2, 0], [2, 1]), [])  # after the last shared slot each class goes its own way
+
+    @unittest.skipUnless((ROOT / "orig/GJXP51/sys/main.dol").exists(), "needs the game")
+    def test_the_names_agree_with_the_method_tables_of_the_game(self):
+        self.assertEqual(verify_names.slot_conflicts(*verify_names.named_tables()), [])
 
 
 class Table(unittest.TestCase):

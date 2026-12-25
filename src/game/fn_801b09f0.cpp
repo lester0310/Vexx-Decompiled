@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b09f0
 // Address: 0x801B09F0 - 0x801B0A98 (size 0xA8)
-// Symbol: fn_801B09F0
+// Symbol: HandleCollisionWithPlayer__Q26Bosses10CMummyBallFR6CActorRC10CCollision
 
 extern "C" {
 extern const float lbl_80281630;
@@ -8,7 +8,7 @@ extern const float lbl_80281630;
 void BounceAndDamage__9CCreatureFR6CActor(void* self);
 void TransformBackIntoMummy__Q26Bosses10CMummyBallFv(void* self);
 
-void fn_801B09F0(void* self)
+void HandleCollisionWithPlayer__Q26Bosses10CMummyBallFR6CActorRC10CCollision(void* self)
 {
     int state = 0;
     void* owner = *(void**)((char*)self + 324);

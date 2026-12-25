@@ -314,6 +314,16 @@ def common_slots(a, b, known):
     while k is not None: chain.append(points[k]); k = back[k]
     return chain[::-1]
 
+def inherited_differently(g, p, gc_tables, ps2_tables):
+    """True when one side has the function in a single class and the other in three or more. A subclass of one
+    build can override a method that the other only inherits; its slot then shows the name of the base class."""
+    a, b = gc_tables.get(g, 0), ps2_tables.get(p, 0)
+    return min(a, b) == 1 and max(a, b) >= 3
+
+def in_tables(side):
+    """Map function -> number of method tables that contain it."""
+    return collections.Counter(x for t in side.methods for x in set(t) if x is not None)
+
 def table_pass(G, P, known):
     """Pair method tables that share two or more known methods without a contradiction, and read
     the unknown slots between known ones when both sides have equally many. Return {g: p}."""
@@ -342,9 +352,10 @@ def table_pass(G, P, known):
             per.append(got)
         for g in set.intersection(*map(set, per)):      # tables that fit equally well must agree
             if len({got[g] for got in per}) == 1: votes[g][per[0][g]] += 1
-    out = {}; used = set(known.values())
+    out = {}; used = set(known.values()); gc_tables, ps2_tables = in_tables(G), in_tables(P)
     for g, c in votes.items():
         (p, n), *rest = c.most_common()
+        if inherited_differently(g, p, gc_tables, ps2_tables): continue
         if g not in known and p not in used and not (rest and rest[0][1] * 4 > n) and size_ok(g, p, G, P, 0.25, 4.0): out[g] = p
     twice = collections.Counter(out.values())
     return {g: p for g, p in out.items() if twice[p] == 1}

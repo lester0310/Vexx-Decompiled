@@ -735,7 +735,7 @@ void fn_8020E638(CWaterMeshBase* self, const matrix4& world, float alpha) {
 }
 
 // 0x8020E67C: Update
-void fn_8020E67C(CWaterMeshBase* self) {
+void Update__14CWaterMeshBaseFfPfPf(CWaterMeshBase* self) {
     if (self->resource)
         self->resource->Update();
 }
@@ -1515,7 +1515,7 @@ vector3 ZAxisInWorld__6CActorCFv(const CActor*);
 const vector3& fn_800D22FC(const CActor*);
 vector3 SourcePosition__10CCollisionCFv(const CCollision*);
 vector3 RotateAboutPosition__15CCameraBehaviorCFRC7vector3RC7vector3RCf(const CActor*, const vector3& position, const vector3& pivot, const float& angle);  // RotateAboutPosition
-float MapLinear__Ffffff(float x0, float y0, float x1, float y1, float x);     // LineValueAtGivenX
+float LineValueAtGivenX__Ffffff(float x0, float y0, float x1, float y1, float x);     // LineValueAtGivenX
 extern const vector3 m_ZeroVector__6CActor;
 extern const float lbl_8026D6B8;                    // time of one frame
 
@@ -1673,12 +1673,12 @@ float DesiredPositionVerticalBlendSpeed__25CFreeFollowCameraBehaviorCFf(const CF
         if (static_cast<CActor*>(GetThirdPersonCamera__15CCameraBehaviorCFv(self)->focusActor)->Velocity().LengthSquared() > 0.01f) {
             if (difference > self->unknown1200) {
                 if (difference < lbl_8030A0DC.unknown36)
-                    speed = MapLinear__Ffffff(self->unknown1200, lbl_8030A0DC.unknown28, lbl_8030A0DC.unknown36, lbl_8030A0DC.unknown40, difference);
+                    speed = LineValueAtGivenX__Ffffff(self->unknown1200, lbl_8030A0DC.unknown28, lbl_8030A0DC.unknown36, lbl_8030A0DC.unknown40, difference);
                 else
                     speed = lbl_8030A0DC.unknown40;
             } else if (difference < self->unknown1196) {
                 if (difference > lbl_8030A0DC.unknown48)
-                    speed = MapLinear__Ffffff(self->unknown1196, lbl_8030A0DC.unknown28, lbl_8030A0DC.unknown48, lbl_8030A0DC.unknown52, difference);
+                    speed = LineValueAtGivenX__Ffffff(self->unknown1196, lbl_8030A0DC.unknown28, lbl_8030A0DC.unknown48, lbl_8030A0DC.unknown52, difference);
                 else
                     speed = lbl_8030A0DC.unknown52;
             }

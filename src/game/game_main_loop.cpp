@@ -1958,20 +1958,20 @@ char* PrelistedLevelName__5CGameCFi(void** self, int index) { char** q=(char**)s
 }
 
 extern "C" {
-// 0x8004414C (4 bytes): fn_8004414C
-void fn_8004414C() {
+// 0x8004414C (4 bytes): AssignMemoryUnitData__5CGameFR15CMemoryUnitData
+void AssignMemoryUnitData__5CGameFR15CMemoryUnitData() {
 }
 }
 
 extern "C" {
-// 0x80044150 (4 bytes): fn_80044150
-void fn_80044150() {
+// 0x80044150 (4 bytes): HandleSaveDataComplete__5CGameFR15CMemoryUnitData
+void HandleSaveDataComplete__5CGameFR15CMemoryUnitData() {
 }
 }
 
 extern "C" {
-// 0x80044154 (4 bytes): fn_80044154
-void fn_80044154() {
+// 0x80044154 (4 bytes): HandleLoadDataComplete__5CGameFR15CMemoryUnitData
+void HandleLoadDataComplete__5CGameFR15CMemoryUnitData() {
 }
 }
 
@@ -1988,8 +1988,8 @@ void fn_8004415C() {
 }
 
 extern "C" {
-// 0x80044160 (4 bytes): fn_80044160
-void fn_80044160() {
+// 0x80044160 (4 bytes): HandleCheckAvailableSpaceComplete__5CGameFR15CMemoryUnitData
+void HandleCheckAvailableSpaceComplete__5CGameFR15CMemoryUnitData() {
 }
 }
 

@@ -44,7 +44,7 @@ int BounceAndDamagePlayerOnCollision__6CSliphCFv() {
 }
 
 // 0x801E0048 (96 bytes)
-void fn_801E0048(Creature* self) {
+void EnterStunnedOrNextBestMode__6CSliphFv(Creature* self) {
     self->V76(0);
     self->V76(21);
 }

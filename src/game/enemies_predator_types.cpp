@@ -57,13 +57,13 @@ void AdvanceApproachMode__8CPodlingFf(Creature* self, float time) {
 }
 
 // 0x801D7264 (176 bytes)
-int fn_801D7264(Creature* self) {
+int EnterRecoverOrNextBestMode__8CPodlingFv(Creature* self) {
     int changed = 0;
     if (ModeNumber(self) != 19) {
         if (ModeNumber(self) == 8 || ModeNumber(self) == 9 || ModeNumber(self) == 10)
             changed = self->V76(19);
         else
-            changed = fn_801C64B8(self);
+            changed = EnterRecoverOrNextBestMode__9CCreatureFv(self);
     }
     return changed;
 }
@@ -145,7 +145,7 @@ void Update__8CPodlingFf(Creature* self, float time) {
 }
 
 // 0x801D75D4 (104 bytes)
-int fn_801D75D4(Creature* self, TextFileParser* parser) {
+int ParseProperty__8CPodlingFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8028524C) != 0)
         parsed = 1;

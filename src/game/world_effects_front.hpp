@@ -1353,7 +1353,7 @@ int fn_800E3998(SceneActor*, SceneActor*);
 void fn_800E3468(SceneActor*, SceneActor*, int);
 void fn_800E35E8(SceneActor*, SceneActor*, int);
 void fn_800E7464(SceneActor*, SceneActor*, int);
-void Update__26CWaterWarpFullscreenEffectFv(struct WaterWarp*);
+void Simulation__26CWaterWarpFullscreenEffectFv(struct WaterWarp*);
 void fn_8002E6E8(unsigned char);
 void fn_8002CE7C(const void*, int);
 void fn_8002A56C(unsigned char);

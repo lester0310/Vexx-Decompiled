@@ -16,7 +16,7 @@ extern const float lbl_802819D4; // 4.18879f
 float x_frand__Fff(float lo, float hi);
 float ComputeAngleBetween__13CAngleBetweenCFv(void* sub);
 void DoBellyBounce__Q26Bosses5CSumoFv(void* self);
-void fn_801CE574(void* self, void* arg1, int arg2, void* arg3);
+void HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(void* self, void* arg1, int arg2, void* arg3);
 
 static inline void ResetTimer(Timer16* t, float& tmp) {
     float j = t->jitter;
@@ -109,6 +109,6 @@ void HandleAttackFromPlayer__Q26Bosses5CSumoFR13CPlayerObjectQ213CPlayerAttack16
         }
     }
 
-    fn_801CE574(self, arg1, arg2, arg3);
+    HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(self, arg1, arg2, arg3);
 }
 }

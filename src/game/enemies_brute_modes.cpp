@@ -30,7 +30,7 @@ void __dt__6CKrunkFv(CreatureTable* self) {
 }
 
 // 0x801D6958 (92 bytes)
-CreatureTable* __ct__6CKrunkFPCcPCcPCc(int type, int name, int file) {
+CreatureTable* Make__6CKrunkFPCcPCcPCc(int type, int name, int file) {
     CreatureTable* enemy = static_cast<CreatureTable*>(operator new(1400));
     fn_801C3840(enemy, type, name, file);
     enemy->table = lbl_802C7168;
@@ -45,7 +45,7 @@ void Setup__6CKrunkFv(Creature* self) {
 }
 
 // 0x801D69F4 (104 bytes)
-int fn_801D69F4(Creature* self, TextFileParser* parser) {
+int ParseProperty__6CKrunkFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285020) != 0)
         parsed = 1;
@@ -55,20 +55,20 @@ int fn_801D69F4(Creature* self, TextFileParser* parser) {
 }
 
 // 0x801D6A5C (60 bytes)
-void fn_801D6A5C(Creature* self) {
+void DetectAndTargetPlayer__6CKrunkFv(Creature* self) {
     if (self->ModeId() != 5)
-        fn_801C693C(self);
+        DetectAndTargetPlayer__9CCreatureFv(self);
 }
 
 // 0x801D6A98 (160 bytes)
-int fn_801D6A98(Creature* self) {
+int EnterAlertOrNextBestMode__6CKrunkFv(Creature* self) {
     if (self->ModeId() == 3 || Player(self)->InvulnerableTime() != 0.0f)
         return 0;
     return self->V76(3);
 }
 
 // 0x801D6B38 (148 bytes)
-int EnterAlertOrNextBestMode__6CKrunkFv(Creature* self) {
+int EnterApproachOrNextBestMode__6CKrunkFv(Creature* self) {
     int result;
     if (sym_CGeneralAi_CTarget_operator(&self->target1312) == 0)
         result = self->V100();
@@ -80,7 +80,7 @@ int EnterAlertOrNextBestMode__6CKrunkFv(Creature* self) {
 }
 
 // 0x801D6BCC (56 bytes)
-void fn_801D6BCC(Creature* self) {
+void EnterRecoverOrNextBestMode__6CKrunkFv(Creature* self) {
     self->V76(1);
 }
 

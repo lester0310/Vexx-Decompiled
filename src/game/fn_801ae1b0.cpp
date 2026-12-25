@@ -1,6 +1,6 @@
 extern "C" {
 extern const float lbl_8028131C;
-void fn_801CE574(void* self, void* a1, void* a2, float* out);
+void HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(void* self, void* a1, void* a2, float* out);
 
 static inline bool HasPtr(const void* p) {
     return p != 0;
@@ -37,6 +37,6 @@ void HandleAttackFromPlayer__Q26Bosses6CMummyFR13CPlayerObjectQ213CPlayerAttack1
         *out = lbl_8028131C;
     }
 
-    fn_801CE574(self, a1, a2, out);
+    HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(self, a1, a2, out);
 }
 }

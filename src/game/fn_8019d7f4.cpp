@@ -24,7 +24,7 @@ public:
 }
 
 extern "C" {
-void Render__Q28MiniGame17CRingsGameRefereeFv(void* thisPtr) {
+void Render__Q28MiniGame16CMiniGameRefereeFv(void* thisPtr) {
     char* p = (char*)thisPtr;
     Render__6CActorFv();
     if (*(int*)(p + 0x2C4) != 0 && fn_8019EA50(thisPtr) == 0) {

@@ -154,7 +154,7 @@ struct CYabuBigFireball : CActor {
     unsigned char m_1429;
 };
 
-extern "C" void fn_801CE574(CActor*, CPlayerObject*, int);
+extern "C" void HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(CActor*, CPlayerObject*, int);
 
 static inline float Square(float v) { return v * v; }
 
@@ -168,7 +168,7 @@ static inline float FlatDistanceSquared(const CActor* a, const CActor* b) {
 // Otherwise the ball gets a target 100 times as far on the player's side, turned by 30 degrees.
 // The float& parameter of the PS2 version is not used here.
 extern "C" void HandleAttackFromPlayer__Q36Bosses12CNormalYabu216CYabuBigFireballFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(CYabuBigFireball* self, CPlayerObject* player, int attack) {
-    fn_801CE574(self, player, attack);
+    HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(self, player, attack);
     if (attack == 8) {
         self->OnEvent(6, self, lbl_802A7C9C);
         return;

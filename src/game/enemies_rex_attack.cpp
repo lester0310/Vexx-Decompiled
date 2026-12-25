@@ -34,7 +34,7 @@ void AdvanceIdleMode__12CShadowCreepFf(Rex* self) {
 
 // 0x801DAEE8 (212 bytes)
 int fn_801DAEE8(Creature* self) {
-    int changed = EnterFlankOrNextBestMode__9CCreatureFv(self);
+    int changed = EnterApproachOrNextBestMode__9CCreatureFv(self);
     if (!changed && self->ModeId() == 18) {
         self->value1308 = self->attackTime.Pick();
         changed = self->V76(19);

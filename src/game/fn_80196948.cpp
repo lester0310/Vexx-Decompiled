@@ -5,9 +5,9 @@
 
 
 extern "C" {
-void fn_801978E4(void *self, unsigned int selector);
+void AddPendingButtonPress__13CPlayerObjectFQ213CPlayerObject13ePlayerAction(void *self, unsigned int selector);
 
 void fn_80196948(void *self) {
-    fn_801978E4(self, 7);
+    AddPendingButtonPress__13CPlayerObjectFQ213CPlayerObject13ePlayerAction(self, 7);
 }
 }

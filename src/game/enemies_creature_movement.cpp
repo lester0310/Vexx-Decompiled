@@ -231,7 +231,7 @@ int IgnoreThisTarget__9CCreatureCFRC6CActor(CreatureCore* self, ActorBase* other
 }
 
 // 0x801C8264 (260 bytes)
-void HandleCollisionWithPlayer__9CCreatureFR6CActorRC10CCollision(CreatureCore* self) {
+void EnterModeAfterCollisionWithPlayer__9CCreatureFR6CActor(CreatureCore* self) {
     switch (self->ModeId()) {
     case 4:
         self->V109();

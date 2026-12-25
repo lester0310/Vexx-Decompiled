@@ -106,6 +106,10 @@ address	name	evidence	confidence	date	note
 0x80043FEC	PushPendingLevel__5CGameFPCcii	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 3 of 4 callees, 1 of 1 callers, 75% of 4 constants
 0x80044104	PrelistedLevelCount__5CGameCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callers, 66% of 3 constants
 0x80044120	PrelistedLevelName__5CGameCFi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 100% of 3 constants
+0x8004414C	AssignMemoryUnitData__5CGameFR15CMemoryUnitData	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (table): nothing to compare
+0x80044150	HandleSaveDataComplete__5CGameFR15CMemoryUnitData	PS2	high	2026-12-25	slot of the method table: the same slot is HandleSaveDataComplete in related classes; class from the tables that hold the function; this PS2 function exists
+0x80044154	HandleLoadDataComplete__5CGameFR15CMemoryUnitData	PS2	high	2026-12-25	slot of the method table: the same slot is HandleLoadDataComplete in related classes; class from the tables that hold the function; this PS2 function exists
+0x80044160	HandleCheckAvailableSpaceComplete__5CGameFR15CMemoryUnitData	PS2	high	2026-12-25	slot of the method table: the same slot is HandleCheckAvailableSpaceComplete in related classes; class from the tables that hold the function; this PS2 function exists
 0x80044164	HandleFormatComplete__5CGameFR15CMemoryUnitData	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x80044168	HandleCheckFileExistComplete__5CGameFR15CMemoryUnitData	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x80044180	DestroyLoadingScreen__5CGameFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callers
@@ -843,7 +847,7 @@ address	name	evidence	confidence	date	note
 0x8007DE70	__ct__26CWaterWarpFullscreenEffectFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 58% of 41 constants
 0x8007E188	PreRender__26CWaterWarpFullscreenEffectFv	PS2	high	2026-12-25	source name; code agrees: 3 of 3 callees, 54% of 48 constants, size 0.3
 0x8007E390	PostRender__26CWaterWarpFullscreenEffectFv	PS2	high	2026-12-25	source name; code agrees: 3 of 3 callees, 58% of 41 constants, size 0.3
-0x8007E588	Update__26CWaterWarpFullscreenEffectFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x8007E588	Simulation__26CWaterWarpFullscreenEffectFv	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (callee): 1 of 1 callers, 26% of 23 constants; replaces our own name Update__26CWaterWarpFullscreenEffectFv
 0x8007E70C	__dt__26CWaterWarpFullscreenEffectFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 66% of 15 constants
 0x8007E7E4	Clear__26CWaterWarpFullscreenEffectFv	PS2	medium	2026-12-25	source and matcher agree; code differs in 20% of 5 constants
 0x8007E9D4	__ct__10CSoundInfoFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 4 callers, 12% of 8 constants
@@ -1454,6 +1458,7 @@ address	name	evidence	confidence	date	note
 0x800D2B40	RootOwner__6CActorCFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x800D2FEC	SetScale__6CActorFfff	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees, 7 of 8 callers, 62% of 8 constants
 0x800D33E4	UpdateActorMode__6CActorFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 20% of 5 constants
+0x800D3670	HandleChangeInUpdateStatus__6CActorFi	PS2	high	2026-12-25	slot of the method table: the same slot is HandleChangeInUpdateStatus in related classes; class from the tables that hold the function; this PS2 function exists
 0x800D3740	HandleChangeInRenderStatus__6CActorFi	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x800D378C	DetermineCollisionStatus__6CActorFRC6CActorRC6CActorRC10CCollision	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 71% of 7 constants
 0x800D3868	HandleCollisionFromParticle__6CActorFR9CParticleRC10CCollision	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -1627,6 +1632,7 @@ address	name	evidence	confidence	date	note
 0x800E0918	MakeDynamicPointLight__6CLightFPCcPCcPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees, 25% of 4 constants
 0x800E0984	MakeDynamicDirectionalLight__6CLightFPCcPCcPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees, 25% of 4 constants
 0x800E09F0	Strength__6CLightCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800E09F8	SetStrength__6CLightFf	PS2	high	2026-12-25	slot of the method table: the same slot is SetStrength in related classes; class from the tables that hold the function; this PS2 function exists
 0x800E0A48	Color__6CLightCFv	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 6 constants
 0x800E0A6C	SetColor__6CLightFRC7fcolor3	PS2	medium	2026-12-25	matcher (table), fair; code: 0% of 6 constants, size 3.9
 0x800E0B4C	__dt__13CLightManagerFv	PS2	high	2026-12-25	matcher (caller); code agrees: 3 of 3 callees, 1 of 1 callers, 0% of 4 constants; the source calls it __dt__11LightObjectFv
@@ -1847,6 +1853,7 @@ address	name	evidence	confidence	date	note
 0x800FB484	__ct__5CMeshFv	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callees, 1 of 1 callers
 0x800FB4DC	__dt__5CMeshFv	PS2	high	2026-12-25	matcher (caller); code agrees: 2 of 2 callees, 37% of 8 constants; the source calls it __dt__10MeshObjectFv
 0x800FB5E4	Initialize__5CMeshFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callers, 35% of 17 constants
+0x800FB89C	Update__5CMeshFfPfPf	PS2	high	2026-12-25	slot of the method table: the same slot is Update in related classes; class from the tables that hold the function; this PS2 function exists
 0x800FB970	SetAnimation__5CMeshFRCQ25x_std50vector<9CAnimData,Q25x_std21allocator<9CAnimData>>	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x800FB974	SetAnimationPair__5CMeshFRC9CAnimDataRC9CAnimData	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x800FB978	SetAnimationPairDelta__5CMeshFf	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -1906,6 +1913,8 @@ address	name	evidence	confidence	date	note
 0x800FCCF8	GetBlockBufferSize__Q25Morph12CMorphStreamCFi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x800FD0CC	GetPlaneByName__16CSplittingPlanesCFPCc	PS2	medium	2026-12-25	matcher (fingerprint), fair; code: 1 of 1 callees, 1 of 1 callers, 100% of 4 constants
 0x800FD460	SetCurrentAnimationLinks__11CTimeEventsFUi	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 50% of 8 constants
+0x800FD594	GetUncompressedFrame__Q221UncompressedAnimation6CCacheCFUiiiiiPFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo_vPvRQ221UncompressedAnimation18CUncompressedFrame	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 74% of 43 constants
+0x800FD858	GetUncompressedData__Q221UncompressedAnimation6CCacheCFUiiPFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo_vPv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 84% of 26 constants
 0x800FDD28	Remove__21UncompressedAnimationFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees, 1 of 1 callers
 0x800FDE60	__dt__Q221UncompressedAnimation6CCacheFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): other callees, 60% of 15 constants
 0x800FE04C	__ct__24CActorChannelConnectionsFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
@@ -2049,7 +2058,7 @@ address	name	evidence	confidence	date	note
 0x801111B4	SetForward__13CPathFollowerFi	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare; replaces our own name SetDirection__13CPathFollowerFi
 0x801111BC	WarpToNode__13CPathFollowerFi	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 28% of 14 constants; replaces our own name GoToNode__13CPathFollowerFi
 0x80111260	__ct__20CPrecisePathFollowerFv	PS2	medium	2026-12-25	source name, read; code differs: size 2.7
-0x80111300	SetDefaults__20CPrecisePathFollowerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80111300	Initialize__20CPrecisePathFollowerFv	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (callee): 1 of 1 callers, 40% of 10 constants; replaces our own name SetDefaults__20CPrecisePathFollowerFv
 0x80111340	SetTime__20CPrecisePathFollowerFf	PS2	high	2026-12-25	source name; code agrees: 60% of 10 constants
 0x801113C0	IsEmpty__20CPrecisePathFollowerCFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
 0x801113D0	IsProperty__20CPrecisePathFollowerFRC15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
@@ -2111,7 +2120,7 @@ address	name	evidence	confidence	date	note
 0x80116FC0	ClearStandbyState__15CCameraBehaviorFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callers
 0x801171C0	LinearVector3Blend__FRC7vector3RC7vector3fi	PS2	medium	2026-12-25	matcher (callee), fair; code: 9 of 9 callers, 53% of 26 constants
 0x80117300	Interpolate__20CCosineInterpolationFf	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 100% of 14 constants; the source calls it Update__20CCosineInterpolationFf
-0x801173FC	MapLinear__Ffffff	INFERRED	medium	2026-12-25	name from our source
+0x801173FC	LineValueAtGivenX__Ffffff	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (callee): 1 of 1 callers; replaces our own name MapLinear__Ffffff
 0x80117414	FloatBlend__FffRffi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 11 of 12 callers, 100% of 3 constants
 0x8011750C	FloatCosBlend__Fffff	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 3 of 3 callers, 100% of 4 constants
 0x801175B0	Setup__20CCosineInterpolationFfff	PS2	high	2026-12-25	matcher (callee), strong; code: 6 of 6 callers, 100% of 7 constants
@@ -2452,20 +2461,25 @@ address	name	evidence	confidence	date	note
 0x801566B0	SetVexxPowerOn__11CJinxedGameFi	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 2 of 2 callers
 0x80156708	SetVexxPowerLevel__11CJinxedGameFi	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callers, 50% of 6 constants
 0x8015682C	SetTotalHeartsCollected__11CJinxedGameFi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 40% of 5 constants
+0x80156978	OnHistoryChanged__11CJinxedGameFv	PS2	high	2026-12-25	slot of the method table: the same slot is OnHistoryChanged in related classes; class from the tables that hold the function; this PS2 function exists
 0x80156A6C	HandleSaveDataComplete__11CJinxedGameFR15CMemoryUnitData	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees, 33% of 3 constants
 0x80156AE8	HandleCheckFileExistComplete__11CJinxedGameFR15CMemoryUnitData	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x80156AEC	SetSaveGamesHeartsChecked__11CJinxedGameFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 texts, 2 of 2 callees, 1 of 1 callers
 0x80156B54	ShadowMaterial__11CJinxedGameCFi	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x80156B74	ShadowMesh__11CJinxedGameCFi	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x80156C88	DestroyLoadingScreen__11CJinxedGameFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
+0x80156CC0	LevelDebugDisplayName__11CJinxedGameCFPCc	PS2	high	2026-12-25	slot of the method table: the same slot is LevelDebugDisplayName in related classes; class from the tables that hold the function; this PS2 function exists
+0x80156CC8	PrepareLevelSelectionList__11CJinxedGameFRQ25x_std80vector<Q25CGame15CPrelistedLevel,Q25x_std36allocator<Q25CGame15CPrelistedLevel>>	PS2	high	2026-12-25	slot of the method table: the same slot is PrepareLevelSelectionList in related classes; class from the tables that hold the function; this PS2 function exists
 0x80156CCC	SetLevelEntryTasks__11CJinxedGameFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees, 1 of 1 callers, 0% of 6 constants
 0x80156D2C	CreateDeity__11CJinxedGameFPCcPCcPCc	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x80156D98	ExecutePreUpdateTasks__11CJinxedGameFv	PS2	high	2026-12-25	matcher (caller), strong; code: 3 of 3 callees, 1 of 1 callers, 33% of 3 constants
 0x80156E84	EnableParticleSystem__12CJinxedLevelFv	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 1 of 2 callees, 70% of 17 constants
+0x801576BC	Update__12CJinxedLevelFf	PS2	high	2026-12-25	slot of the method table: the same slot is Update in related classes; class from the tables that hold the function; this PS2 function exists
 0x80157DC0	__ct__12CJinxedLevelFPCc	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees
 0x80157E3C	__dt__12CJinxedLevelFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees
 0x80157EEC	Initialize__12CJinxedLevelFv	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers
 0x80157F1C	Reset__12CJinxedLevelFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 1 of 1 callers, 0% of 7 constants
+0x80157FA8	Reload__12CJinxedLevelFv	PS2	high	2026-12-25	slot of the method table: the same slot is Reload in related classes; class from the tables that hold the function; this PS2 function exists
 0x80158074	SetupMicrophone__12CJinxedLevelFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 texts, 4 of 4 callees, 1 of 1 callers
 0x8015811C	Render__12CJinxedLevelFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees, 0% of 4 constants
 0x8015832C	__dt__15CLevelEntryTaskFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 1 of 1 callers
@@ -2848,6 +2862,7 @@ address	name	evidence	confidence	date	note
 0x801965B8	SmartBombSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees, 33% of 6 constants
 0x80196720	IsFlinching__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 80% of 5 constants
 0x80196A38	BattleCamOff__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 0% of 3 constants
+0x80196A78	Summarize__13CPlayerObjectCFPci	PS2	high	2026-12-25	slot of the method table: the same slot is Summarize in related classes; class from the tables that hold the function; this PS2 function exists
 0x80196A80	PlayerPrintDebugInfo__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x80196A84	IsOnWaterSurface__13CPlayerObjectCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 80% of 5 constants
 0x80196B10	WasInWater__13CPlayerObjectCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 80% of 5 constants
@@ -2877,6 +2892,8 @@ address	name	evidence	confidence	date	note
 0x801976A0	GetLiftActorRotationForTime__13CPlayerObjectFf	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 50% of 4 constants
 0x80197770	UpdateTimeSinceLastLanding__13CPlayerObjectFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x80197860	SetSuggestedDeathMode__13CPlayerObjectF13eMascotAIMode	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
+0x8019787C	ParseProperty__13CPlayerObjectFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
+0x801978E4	AddPendingButtonPress__13CPlayerObjectFQ213CPlayerObject13ePlayerAction	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (order): 1 of 1 callees, 1 of 1 callers
 0x80197920	AttemptToHandleFlareKick__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 33% of 3 constants
 0x80197980	AttemptToHandleSwanDive__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 33% of 3 constants
 0x80197A34	ZeroPitchAndRoll__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 7 of 7 callers, 0% of 3 constants
@@ -2944,7 +2961,7 @@ address	name	evidence	confidence	date	note
 0x8019A414	ModeTable__12CPlayerProxyCFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x8019A434	Update__12CPlayerProxyFf	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x8019A4DC	__dt__14CRecentVictimsFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 1 of 1 callers
-0x8019A564	Update__11CBaseVexxAIFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 1 of 2 callees, 50% of 14 constants
+0x8019A564	Update__Q28MiniGame17CJinxedMiniGameAIFf	PS2	high	2026-12-25	slot of the method table: the same slot is Update in related classes; class from the tables that hold the function; this PS2 function exists
 0x8019B670	__dt__13CStateMachineFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 25% of 4 constants
 0x8019B6E4	Update__13CStateMachineFf	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 1 of 1 callers, 16% of 6 constants
 0x8019B77C	End__13CStateMachineFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 33% of 3 constants
@@ -2972,8 +2989,9 @@ address	name	evidence	confidence	date	note
 0x8019CEC0	Setup__Q28MiniGame16CMiniGameRefereeFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 texts, 11 of 13 callees, 1 of 1 callers, 11% of 61 constants
 0x8019D450	Begin__Q28MiniGame16CMiniGameRefereeFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): other texts, 6 of 7 callees, 1 of 1 callers, 31% of 16 constants
 0x8019D5DC	Update__Q28MiniGame16CMiniGameRefereeFf	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 3 callees, 2 of 2 callers, 0% of 25 constants
-0x8019D7F4	Render__Q28MiniGame17CRingsGameRefereeFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 4 of 4 callees, 0% of 5 constants
+0x8019D7F4	Render__Q28MiniGame16CMiniGameRefereeFv	PS2	medium	2026-12-25	three method tables share it, so it belongs to the base class; in the PS2 build the code is in CRingsGameReferee
 0x8019DA14	NotifyOfPlayerDamage__Q28MiniGame16CMiniGameRefereeFP13CPlayerObjectfiP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (table): 4 of 4 callees, 1 of 1 callers, 45% of 48 constants
+0x8019DE8C	KnockPlayerBack__Q28MiniGame16CMiniGameRefereeCFP13CPlayerObjectPC6CActori	PS2	medium	2026-12-25	read: the code does what the name says; matcher (table): 4 of 4 callees, 21% of 19 constants
 0x8019DFF0	RenderTextOverActor__Q28MiniGame17CRingsGameRefereeFP6CActorPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 4 of 4 callees, 1 of 1 callers, 36% of 33 constants
 0x8019E768	__dt__Q28MiniGame16CMiniGameRefereeFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 2 of 2 callers
 0x8019E804	ParseProperty__Q28MiniGame16CMiniGameRefereeFR15CTextFileParser	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 2 of 2 callers
@@ -2982,7 +3000,8 @@ address	name	evidence	confidence	date	note
 0x8019EB9C	NotifyOfActionButtonPress__Q28MiniGame16CMiniGameRefereeFP13CPlayerObject	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x8019EBA4	NoCollisionWith__Q28MiniGame16CMiniGameRefereeCFPC13CPlayerObjectPC6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 50% of 4 constants
 0x8019EC00	NotifyOfAttackToOtherPlayer__Q28MiniGame16CMiniGameRefereeFP13CPlayerObjectfiP13CPlayerObject	PS2	medium	2026-12-25	read: the code does what the name says; matcher (table): 1 of 1 callees
-0x8019EC54	DamageMultiplier__Q28MiniGame17CRingsGameRefereeCFPC6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (table): nothing to compare
+0x8019EC54	DamageMultiplier__Q28MiniGame16CMiniGameRefereeCFPC6CActor	PS2	medium	2026-12-25	three method tables share it, so it belongs to the base class
+0x8019ED20	IsPlayerStunned__Q28MiniGame16CMiniGameRefereeCFP6CActor	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (caller): 1 of 1 callees, 85% of 7 constants
 0x8019EDB4	IsPlayerKnockedBack__Q28MiniGame16CMiniGameRefereeCFP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x8019EDD8	DetermineAttackResult__Q28MiniGame16CMiniGameRefereeCFP13CPlayerObjectP13CPlayerObject	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
 0x8019EE44	AttackModeToAttackStrLevel__Q28MiniGame16CMiniGameRefereeCFPC13CPlayerObject	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 60% of 5 constants
@@ -3001,6 +3020,7 @@ address	name	evidence	confidence	date	note
 0x801A02D0	ScatterPlayerRings__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjectf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers
 0x801A0390	PlayerLosesRings__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjecti	PS2	high	2026-12-25	matcher (caller-order), strong; code: 1 texts, 3 of 3 callees, 1 of 1 callers
 0x801A049C	SpawnAI__Q28MiniGame17CRingsGameRefereeCFv	PS2	medium	2026-12-25	matcher, fair; matcher (caller): 2 of 2 callees
+0x801A04C4	ResetHistoryToStartOfGame__Q28MiniGame17CRingsGameRefereeCFv	PS2	high	2026-12-25	slot of the method table: the same slot is ResetHistoryToStartOfGame in related classes; class from the tables that hold the function; this PS2 function exists
 0x801A0528	__ct__Q28MiniGame19CSubtractRingPickupFPCcPCcPCc	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees
 0x801A0564	__dt__Q28MiniGame19CSubtractRingPickupFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801A0998	BuildTextIdList__13CTextIteratorFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 5 of 5 callees, 2 of 2 callers, 22% of 9 constants
@@ -3275,11 +3295,13 @@ address	name	evidence	confidence	date	note
 0x801AC0F8	__ct__13CJinxedCameraFPCcPCcPCc	PS2	high	2026-12-25	source and matcher agree; code differs in 0% of 3 constants
 0x801AC184	__dt__13CJinxedCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 5 callees
 0x801AC20C	Initialize__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 1 of 1 callers, 25% of 4 constants
+0x801AC27C	Begin__13CJinxedCameraFv	PS2	high	2026-12-25	slot of the method table: the same slot is Begin in related classes; class from the tables that hold the function; this PS2 function exists
 0x801AC2B8	EndBehaviors__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 1 of 1 callers, 0% of 4 constants
 0x801AC348	TurnOn__13CJinxedCameraFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x801AC39C	HandleCameraChaseJustStarted__13CJinxedCameraFff	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees, 33% of 6 constants
 0x801AC468	FirstPersonOn__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees, 1 of 1 callers, 40% of 5 constants
 0x801AC4D0	Render__13CJinxedCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 28% of 7 constants
+0x801AC580	BounceBack__13CJinxedCameraFR6CActorRC10CCollision	PS2	high	2026-12-25	slot of the method table: the same slot is BounceBack in related classes; class from the tables that hold the function; this PS2 function exists
 0x801AC5A0	SetFollowRadii__13CJinxedCameraFffff	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801AC620	SetFollowLookatYBlendOverride__13CJinxedCameraFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x801AC720	DoResetFollowCoordinates__13CJinxedCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -3324,12 +3346,15 @@ address	name	evidence	confidence	date	note
 0x801AFC98	Update__Q26Bosses10CBaseMummyFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 texts, 5 of 6 callees, 12% of 8 constants
 0x801AFD84	DetectAndTargetPlayer__Q26Bosses10CBaseMummyFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
 0x801AFD88	HandleHey__Q26Bosses10CBaseMummyFR6CActorP6CActorPCcf	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees, 0% of 3 constants
+0x801AFE40	EnterModeAfterCollisionWithPlayer__Q26Bosses10CBaseMummyFR6CActor	PS2	high	2026-12-25	method from the slot in the method table (EnterModeAfterCollisionWithPlayer), class from the tables that share it; this PS2 function exists
+0x801AFE44	HandleBeingHurt__Q26Bosses10CBaseMummyFv	PS2	high	2026-12-25	method from the slot in the method table (HandleBeingHurt), class from the tables that share it; this PS2 function exists
 0x801AFFC8	__dt__Q26Bosses6CMummyFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801AFFF8	ParseProperty__Q26Bosses6CMummyFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
 0x801B0060	ModeTable__Q26Bosses6CMummyCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801B006C	ModeHierarchy__Q26Bosses6CMummyCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801B0078	Make__Q26Bosses6CMummyFPCcPCcPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 2 callees
 0x801B0108	Setup__Q26Bosses6CMummyFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (string): 2 texts, 3 of 4 callees, 20% of 10 constants
+0x801B023C	BounceAndDamagePlayerOnCollision__Q26Bosses6CMummyCFv	PS2	high	2026-12-25	slot 98 of the method table is BounceAndDamagePlayerOnCollision, class from the table; this PS2 function exists
 0x801B0244	HandleDeath__Q26Bosses6CMummyFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 18% of 11 constants
 0x801B02D0	AdvanceIdleMode__Q26Bosses6CMummyFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 45% of 11 constants
 0x801B038C	AdvanceRecoverMode__Q26Bosses6CMummyFf	PS2	high	2026-12-25	matcher (table), strong; code: 50% of 6 constants
@@ -3339,21 +3364,26 @@ address	name	evidence	confidence	date	note
 0x801B04F8	EnterStunnedMode__Q26Bosses6CMummyFv	PS2	medium	2026-12-25	matcher (table), fair; code: 0% of 5 constants, size 2.6
 0x801B0540	AdvanceStunnedMode__Q26Bosses6CMummyFf	PS2	high	2026-12-25	matcher (table), strong; code: 20% of 5 constants
 0x801B0590	ExitStunnedMode__Q26Bosses6CMummyFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
-0x801B0880	__ct__Q26Bosses6CMummyFPCcPCcPCc	PS2	high	2026-12-25	matcher (global), strong; code: nothing to compare
+0x801B0880	__dt__Q26Bosses10CMummyBallFv	PS2	high	2026-12-25	method from the slot in the method table (dt), class from the tables that share it; this PS2 function exists
+0x801B08B0	ParseProperty__Q26Bosses10CMummyBallFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
 0x801B0918	ModeTable__Q26Bosses10CMummyBallCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801B0924	ModeHierarchy__Q26Bosses10CMummyBallCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801B0930	Begin__Q26Bosses10CMummyBallFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 44% of 9 constants
-0x801B0A98	EnterModeAfterCollisionWithPlayer__Q26Bosses10CBaseMummyFR6CActor	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
-0x801B0AA8	TurnOnCollisionWithPlayer__Q26Bosses10CMummyBallFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801B09C0	HandleAttackFromPlayer__Q26Bosses10CMummyBallFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	high	2026-12-25	method from the slot in the method table (HandleAttackFromPlayer), class from the tables that share it; this PS2 function exists
+0x801B09F0	HandleCollisionWithPlayer__Q26Bosses10CMummyBallFR6CActorRC10CCollision	PS2	high	2026-12-25	method from the slot in the method table (HandleCollisionWithPlayer), class from the tables that share it; this PS2 function exists
+0x801B0A98	TurnOnCollisionWithPlayer__Q26Bosses10CMummyBallFv	PS2	high	2026-12-25	method from the slot in the method table (TurnOnCollisionWithPlayer), class from the tables that share it; this PS2 function exists
+0x801B0AA8	TurnOffCollisionWithPlayer__Q26Bosses10CMummyBallFf	PS2	high	2026-12-25	method from the slot in the method table (TurnOffCollisionWithPlayer), class from the tables that share it; this PS2 function exists
 0x801B0AB8	TurningSpeed__Q26Bosses10CMummyBallCFv	PS2	high	2026-12-25	matcher (table), strong; code: 50% of 4 constants
 0x801B0B20	MovingSpeed__Q26Bosses10CMummyBallCFv	PS2	high	2026-12-25	matcher (table), strong; code: 50% of 4 constants
 0x801B0B88	ExitAttackMode__Q26Bosses10CMummyBallFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801B0B8C	ExitLockedOnMode__Q26Bosses10CMummyBallFv	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (order): nothing to compare
 0x801B0B90	ExitBounceMode__Q26Bosses10CMummyBallFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 4 of 4 callees, 25% of 4 constants
 0x801B0C0C	AdvanceDieMode__Q26Bosses10CMummyBallFf	PS2	medium	2026-12-25	matcher (table), fair; code: size 3.2
 0x801B0C6C	__ct__Q26Bosses5CSumoFPCcPCcPCc	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callees, 0% of 30 constants
 0x801B0D64	InitializeData__Q26Bosses5CSumoFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 2 callees, 2 of 2 callers, 6% of 31 constants
 0x801B0EDC	Update__Q26Bosses5CSumoFf	PS2	medium	2026-12-25	matcher (string), fair; code: 1 texts, 7 of 9 callees, 30% of 30 constants
 0x801B118C	End__Q26Bosses5CSumoFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees, 50% of 4 constants
+0x801B128C	HandleCollisionWithPlayer__Q26Bosses5CSumoFR6CActorRC10CCollision	PS2	high	2026-12-25	slot 113 of the method table is HandleCollisionWithPlayer, class from the table; this PS2 function exists
 0x801B13B0	HandleAttackFromPlayer__Q26Bosses5CSumoFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): other texts, 3 of 4 callees, 26% of 41 constants
 0x801B1644	HandleHey__Q26Bosses5CSumoFR6CActorP6CActorPCcf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (table): other texts, 4 of 5 callees, 1 of 1 callers, 27% of 29 constants
 0x801B18CC	DoBellyBounce__Q26Bosses5CSumoFv	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callees, 3 of 3 callers, 36% of 22 constants
@@ -3363,7 +3393,7 @@ address	name	evidence	confidence	date	note
 0x801B1ED8	AdvancePatrolMode__Q26Bosses5CSumoFf	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 4 callees, 40% of 15 constants
 0x801B2040	EnterAttackMode__Q26Bosses5CSumoFv	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 6% of 49 constants
 0x801B21E0	AdvanceTauntMode__Q26Bosses5CSumoFf	PS2	high	2026-12-25	matcher (table), strong; code: 18% of 16 constants
-0x801B263C	HandleCollisionWithPlayer__Q26Bosses5CSumoFR6CActorRC10CCollision	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees, 30% of 13 constants
+0x801B263C	EnterModeAfterCollisionWithPlayer__Q26Bosses6CSumo1FR6CActor	PS2	high	2026-12-25	slot 114 of the method table is EnterModeAfterCollisionWithPlayer, class from the table; this PS2 function exists
 0x801B2708	HandleHey__Q26Bosses6CSumo1FR6CActorP6CActorPCcf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (table): 7 of 7 callees, 14% of 63 constants
 0x801B2C84	IsSummoning__Q26Bosses6CSumo1CFv	PS2	medium	2026-12-25	matcher, strong; matcher (table): 88% of 9 constants
 0x801B3508	__dt__Q26Bosses5CSumoFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees
@@ -3401,6 +3431,7 @@ address	name	evidence	confidence	date	note
 0x801B472C	__dt__Q26Bosses6CSumo1Fv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801B47AC	Make__Q26Bosses6CSumo1FPCcPCcPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 3 callees
 0x801B4850	InitializeData__Q26Bosses6CSumo1Fv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees, 0% of 5 constants
+0x801B4898	ParseProperty__Q26Bosses6CSumo1FR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
 0x801B492C	ModeTable__Q26Bosses6CSumo1CFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801B4938	ModeHierarchy__Q26Bosses6CSumo1CFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801B49C8	HandleMessage__Q26Bosses6CSumo1FP6CActoriPCvPCv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 25% of 12 constants
@@ -3439,6 +3470,7 @@ address	name	evidence	confidence	date	note
 0x801B9E0C	AttemptAttack__Q26Bosses12CMonsterYabuFv	PS2	high	2026-12-25	matcher (callee), strong; code: 9 of 9 callees, 1 of 1 callers, 30% of 65 constants
 0x801BA230	DoFireballAttack__Q26Bosses12CMonsterYabuFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 28% of 14 constants
 0x801BA304	DetectPlayerAttack__Q26Bosses12CMonsterYabuFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 31% of 16 constants
+0x801BA418	AdvanceApproachMode__Q26Bosses12CMonsterYabuFf	PS2	high	2026-12-25	slot of the method table: the same slot is AdvanceApproachMode in related classes; class from the tables that hold the function; this PS2 function exists
 0x801BA544	AdvanceFlankMode__Q26Bosses12CMonsterYabuFf	PS2	medium	2026-12-25	matcher (table), fair; code: 3 of 4 callees, 60% of 10 constants, size 3.0
 0x801BAE68	EnterJumpTurnMode__Q26Bosses12CMonsterYabuFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 11 of 11 callees, 22% of 44 constants
 0x801BB0E4	AdvanceJumpTurnMode__Q26Bosses12CMonsterYabuFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 4 callees, 23% of 43 constants
@@ -3449,6 +3481,9 @@ address	name	evidence	confidence	date	note
 0x801BC8A8	EnterReappearMode__Q26Bosses12CNormalYabu2Fv	PS2	high	2026-12-25	matcher (table), strong; code: 7 of 7 callees, 12% of 31 constants
 0x801BCB5C	ModeTable__Q26Bosses9CBaseYabuCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BCB68	ModeHierarchy__Q26Bosses9CBaseYabuCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801BCBDC	EnterModeAfterCollisionWithPlayer__Q26Bosses9CBaseYabuFR6CActor	PS2	high	2026-12-25	method from the slot in the method table (EnterModeAfterCollisionWithPlayer), class from the tables that share it; this PS2 function exists
+0x801BCC10	HandleBeingHurt__Q26Bosses9CBaseYabuFv	PS2	high	2026-12-25	method from the slot in the method table (HandleBeingHurt), class from the tables that share it; this PS2 function exists
+0x801BCC14	DetectAndTargetPlayer__Q26Bosses9CBaseYabuFv	PS2	high	2026-12-25	method from the slot in the method table (DetectAndTargetPlayer), class from the tables that share it; this PS2 function exists
 0x801BCC18	ShouldIgnoreObstacleHandling__Q26Bosses9CBaseYabuCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BCC20	ModeTable__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraithCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BCC2C	ModeHierarchy__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraithCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -3465,6 +3500,7 @@ address	name	evidence	confidence	date	note
 0x801BCDB4	ModeTable__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BCDC0	ModeHierarchy__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BCDCC	__dt__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801BD018	ParseProperty__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
 0x801BD0AC	Update__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFf	PS2	medium	2026-12-25	matcher (table), fair; code: 2 of 2 callees, size 3.3
 0x801BD14C	EnterPatrolOrNextBestMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFv	PS2	medium	2026-12-25	matcher (table), fair; code: 33% of 3 constants, size 2.8
 0x801BD184	AdvanceIdleMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFf	PS2	high	2026-12-25	matcher (table), strong; code: 42% of 7 constants
@@ -3475,6 +3511,7 @@ address	name	evidence	confidence	date	note
 0x801BD74C	__dt__Q26Bosses15CBaseNormalYabuFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BD7A8	ParseProperty__Q26Bosses15CBaseNormalYabuFR15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees
 0x801BD83C	HandleAllResourcesLoaded__Q26Bosses15CBaseNormalYabuFP9CGeometry	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
+0x801BD884	HandleAttackFromPlayer__Q26Bosses15CBaseNormalYabuFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	high	2026-12-25	slot 111 of the method table is HandleAttackFromPlayer, class from the table; this PS2 function exists
 0x801BD8B4	AllYabuSpawnDead__Q26Bosses15CBaseNormalYabuCFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801BD9CC	EnterIdleMode__Q26Bosses15CBaseNormalYabuFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x801BD9EC	AdvanceIdleMode__Q26Bosses15CBaseNormalYabuFf	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -3484,6 +3521,7 @@ address	name	evidence	confidence	date	note
 0x801BDA40	EnterIdle2Mode__Q26Bosses15CBaseNormalYabuFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801BDA84	AdvanceIdle2Mode__Q26Bosses15CBaseNormalYabuFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 33% of 15 constants
 0x801BDB4C	ExitIdle2Mode__Q26Bosses15CBaseNormalYabuFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801BDBAC	AdvanceDisappearMode__Q26Bosses15CBaseNormalYabuFf	PS2	high	2026-12-25	slot of the method table: the same slot is AdvanceDisappearMode in related classes; class from the tables that hold the function; this PS2 function exists
 0x801BDCCC	ExitDisappearMode__Q26Bosses15CBaseNormalYabuFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 75% of 4 constants
 0x801BDD18	EnterVictoryMode__Q26Bosses15CBaseNormalYabuFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BDD1C	AdvanceVictoryMode__Q26Bosses15CBaseNormalYabuFf	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -3501,6 +3539,8 @@ address	name	evidence	confidence	date	note
 0x801BE100	ModeTable__Q36Bosses12CNormalYabu118CYabuShadowWraith2CFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BE10C	ModeHierarchy__Q36Bosses12CNormalYabu118CYabuShadowWraith2CFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BE118	__dt__Q36Bosses12CNormalYabu118CYabuShadowWraith2Fv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801BE168	Make__Q36Bosses12CNormalYabu118CYabuShadowWraith2FPCcPCcPCc	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (order): 1 of 1 callees
+0x801BE1F0	ParseProperty__Q36Bosses12CNormalYabu118CYabuShadowWraith2FR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
 0x801BE284	EnterPatrolOrNextBestMode__Q36Bosses12CNormalYabu118CYabuShadowWraith2Fv	PS2	medium	2026-12-25	matcher (table), fair; code: 33% of 3 constants, size 2.8
 0x801BE2BC	EnterApproachMode__Q36Bosses12CNormalYabu118CYabuShadowWraith2Fv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BE2C0	AdvanceApproachMode__Q36Bosses12CNormalYabu118CYabuShadowWraith2Ff	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 20% of 5 constants
@@ -3529,6 +3569,7 @@ address	name	evidence	confidence	date	note
 0x801BF5B8	ParseProperty__Q26Bosses12CMonsterYabuFR15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees
 0x801BF6A8	HandleEndOfAnimationOverlay__Q26Bosses12CMonsterYabuFv	PS2	medium	2026-12-25	matcher (table), fair; code: 1 of 1 callees, size 3.7
 0x801BF758	BounceAndDamagePlayerOnCollision__Q26Bosses12CMonsterYabuCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): nothing to compare
+0x801BF760	HandleCollisionWithPlayer__Q26Bosses12CMonsterYabuFR6CActorRC10CCollision	PS2	high	2026-12-25	slot 113 of the method table is HandleCollisionWithPlayer, class from the table; this PS2 function exists
 0x801BF79C	IsAbleToLeaveStunModeToEnter__Q26Bosses12CMonsterYabuCFi	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BF7CC	AttemptSlapAttack__Q26Bosses12CMonsterYabuFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 1 of 1 callers, 22% of 9 constants
 0x801BF8A4	AttemptStabAttack__Q26Bosses12CMonsterYabuFv	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 30% of 10 constants
@@ -3536,7 +3577,9 @@ address	name	evidence	confidence	date	note
 0x801BF9D0	EnterIdleMode__Q26Bosses12CMonsterYabuFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x801BF9F0	AdvanceIdleMode__Q26Bosses12CMonsterYabuFf	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BF9F4	ExitIdleMode__Q26Bosses12CMonsterYabuFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801BF9F8	EnterApproachMode__Q26Bosses12CMonsterYabuFv	PS2	high	2026-12-25	method from the slot in the method table (EnterApproachMode), class from the tables that share it; this PS2 function exists
 0x801BFA38	ExitApproachMode__Q26Bosses12CMonsterYabuFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801BFA64	EnterFlankMode__Q26Bosses12CMonsterYabuFv	PS2	high	2026-12-25	slot of the method table: the same slot is EnterFlankMode in related classes; class from the tables that hold the function; this PS2 function exists
 0x801BFAB4	ExitFlankMode__Q26Bosses12CMonsterYabuFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801BFAE0	EnterStunnedMode__Q26Bosses12CMonsterYabuFv	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 3 constants
 0x801BFAFC	AdvanceStunnedMode__Q26Bosses12CMonsterYabuFf	PS2	high	2026-12-25	matcher (table), strong; code: 44% of 9 constants
@@ -3573,12 +3616,14 @@ address	name	evidence	confidence	date	note
 0x801C1864	AttemptToFormCircuit__9CBlastBugFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 6 of 7 callees, 46% of 28 constants
 0x801C1AE8	LightningCollidedWithPlayer__9CBlastBugCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callees, 1 of 1 callers, 7% of 27 constants
 0x801C1C78	AdvanceApproachMode__9CBlastBugFf	PS2	medium	2026-12-25	matcher, strong; matcher (table): 3 of 3 callees, 30% of 20 constants
+0x801C1DC8	EnterFlankMode__9CBlastBugFv	PS2	high	2026-12-25	slot of the method table: the same slot is EnterFlankMode in related classes; class from the tables that hold the function; this PS2 function exists
 0x801C1EE0	AdvanceAttackMode__9CBlastBugFf	PS2	medium	2026-12-25	matcher, strong; matcher (table): 5 of 6 callees, 21% of 19 constants
 0x801C20CC	__dt__9CBlastBugFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 2 of 2 callees
 0x801C2134	Make__9CBlastBugFPCcPCcPCc	PS2	high	2026-12-25	read: allocates the object first, so it is the factory with the constructor inlined; the matcher took it for __ct__9CBlastBugFPCcPCcPCc
 0x801C21E0	Setup__9CBlastBugFv	PS2	medium	2026-12-25	matcher, strong; matcher (table): 1 of 2 callees
 0x801C2228	HandleChangeInUpdateStatus__9CBlastBugFi	PS2	medium	2026-12-25	matcher, strong; matcher (table): 2 of 2 callees
-0x801C22A4	End__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x801C22A4	End__9CBlastBugFv	PS2	medium	2026-12-25	read: leaves its partner and removes itself from the list; only this class has it in its method table
+0x801C2308	ParseProperty__9CBlastBugFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
 0x801C2370	ModeTable__9CBlastBugCFv	PS2	medium	2026-12-25	matcher, strong; matcher (table): nothing to compare
 0x801C237C	ModeHierarchy__9CBlastBugCFv	PS2	medium	2026-12-25	matcher, strong; matcher (table): nothing to compare
 0x801C2388	IsOutsideLeashRange__9CBlastBugCFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees, 0% of 3 constants
@@ -3586,9 +3631,11 @@ address	name	evidence	confidence	date	note
 0x801C255C	BounceAndDamagePlayerOnCollision__9CBlastBugCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees, 75% of 8 constants
 0x801C25F0	ShouldIgnoreObstacleHandling__9CBlastBugCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 50% of 4 constants
 0x801C2638	BreakFromBuddy__9CBlastBugFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 1 of 1 callers
+0x801C26C4	EnterFlankOrNextBestMode__9CBlastBugFv	PS2	high	2026-12-25	slot 104 of the method table is EnterFlankOrNextBestMode, class from the table; this PS2 function exists
+0x801C26CC	EnterAttackOrNextBestMode__9CBlastBugFv	PS2	high	2026-12-25	slot 105 of the method table is EnterAttackOrNextBestMode, class from the table; this PS2 function exists
 0x801C2714	AdvanceFlankMode__9CBlastBugFf	PS2	medium	2026-12-25	matcher, strong; matcher (table): 40% of 5 constants
 0x801C278C	EnterDieMode__9CBlastBugFv	PS2	medium	2026-12-25	matcher, strong; matcher (table): 1 of 1 callees
-0x801C27F4	EnterReturnOrNextBestMode__9CCreatureFv	PS2	medium	2026-12-25	matcher, strong; matcher (table): 20% of 15 constants
+0x801C27F4	HandleAttackFromPlayer__14CBoulderDasherFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	medium	2026-12-25	read: same parameters and use of the attack kind, first function of this class; only this class has it in its method table
 0x801C2904	AdvanceApproachMode__14CBoulderDasherFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 20% of 10 constants
 0x801C29D0	EnterAttackMode__14CBoulderDasherFv	PS2	high	2026-12-25	matcher (table), strong; code: 6 of 6 callees, 42% of 28 constants
 0x801C2B20	AdvanceAttackMode__14CBoulderDasherFf	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 45% of 11 constants
@@ -3598,8 +3645,12 @@ address	name	evidence	confidence	date	note
 0x801C2D38	Make__14CBoulderDasherFPCcPCcPCc	PS2	high	2026-12-25	read: allocates the object first, so it is the factory with the constructor inlined; the matcher took it for __ct__14CBoulderDasherFPCcPCcPCc
 0x801C2D94	Setup__14CBoulderDasherFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 0% of 4 constants
 0x801C2DD0	Update__14CBoulderDasherFf	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 0% of 4 constants
+0x801C2E60	DetectAndTargetPlayer__14CBoulderDasherFv	PS2	high	2026-12-25	slot 117 of the method table is DetectAndTargetPlayer, class from the table; this PS2 function exists
+0x801C2E9C	ParseProperty__14CBoulderDasherFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
+0x801C2F04	BounceAndDamagePlayerOnCollision__14CBoulderDasherCFv	PS2	high	2026-12-25	slot 98 of the method table is BounceAndDamagePlayerOnCollision, class from the table; this PS2 function exists
+0x801C2F28	EnterModeAfterCollisionWithPlayer__14CBoulderDasherFR6CActor	PS2	high	2026-12-25	slot 114 of the method table is EnterModeAfterCollisionWithPlayer, class from the table; this PS2 function exists
 0x801C2F2C	ShouldIgnoreObstacleHandling__14CBoulderDasherCFv	PS2	high	2026-12-25	matcher (table), strong; code: 80% of 5 constants
-0x801C2F70	HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	medium	2026-12-25	matcher (table), fair; code: size 0.2
+0x801C2F70	HandleBeingHurt__14CBoulderDasherFv	PS2	high	2026-12-25	slot 112 of the method table is HandleBeingHurt, class from the table; this PS2 function exists
 0x801C2F74	AdvanceIdleMode__14CBoulderDasherFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 0% of 6 constants
 0x801C3008	EnterApproachOrNextBestMode__14CBoulderDasherFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 2 callees, 25% of 4 constants
 0x801C309C	EnterAttackOrNextBestMode__14CBoulderDasherFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
@@ -3624,16 +3675,19 @@ address	name	evidence	confidence	date	note
 0x801C4A18	Update__9CCreatureFf	PS2	high	2026-12-25	matcher (table), strong; code: 11 of 12 callees, 25 of 26 callers, 23% of 156 constants
 0x801C5484	UpdateOutsideOfLeashBehavior__9CCreatureFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (string): 1 texts, 2 of 3 callees, 1 of 1 callers, 26% of 46 constants
 0x801C5934	Render__9CCreatureFv	PS2	medium	2026-12-25	matcher (table), fair; code: 2 of 2 callees, 1 of 1 callers, size 3.9
-0x801C5A20	BounceAndDamagePlayerOnCollision__9CCreatureCFv	PS2	medium	2026-12-25	matcher (table), fair; code: 75% of 4 constants, size 2.8
-0x801C5AD0	EnterIdleOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 9% of 11 constants
+0x801C5A20	EnterIdleOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	slot 99 of the method table is EnterIdleOrNextBestMode, class from the table; this PS2 function exists
+0x801C5AD0	EnterPatrolOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	slot 100 of the method table is EnterPatrolOrNextBestMode, class from the table; this PS2 function exists
 0x801C5B90	EnterAlertOrNextBestMode__9CCreatureFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 16% of 12 constants
-0x801C5C48	EnterFlankOrNextBestMode__9CCreatureFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 12% of 25 constants
-0x801C5D7C	EnterEvadeOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 8 constants
-0x801C6084	EnterAttackOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 17% of 29 constants
-0x801C63F4	EnterRecoverOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 8% of 12 constants
-0x801C6580	EnterTauntOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 7% of 13 constants
-0x801C6710	EnterRetreatOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 10% of 10 constants
+0x801C5C48	EnterApproachOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	slot 102 of the method table is EnterApproachOrNextBestMode, class from the table; this PS2 function exists
+0x801C5D7C	EnterFlankOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	slot 104 of the method table is EnterFlankOrNextBestMode, class from the table; this PS2 function exists
+0x801C5EF8	EnterAttackOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	slot 105 of the method table is EnterAttackOrNextBestMode, class from the table; this PS2 function exists
+0x801C6084	EnterStunnedOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	slot 106 of the method table is EnterStunnedOrNextBestMode, class from the table; this PS2 function exists
+0x801C63F4	EnterTauntOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	slot 108 of the method table is EnterTauntOrNextBestMode, class from the table; this PS2 function exists
+0x801C64B8	EnterRecoverOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	slot 107 of the method table is EnterRecoverOrNextBestMode, class from the table; this PS2 function exists
+0x801C6580	EnterRetreatOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	slot 109 of the method table is EnterRetreatOrNextBestMode, class from the table; this PS2 function exists
+0x801C6710	EnterReturnOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	slot 110 of the method table is EnterReturnOrNextBestMode, class from the table; this PS2 function exists
 0x801C6828	DetectPlayer__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 1 of 1 callers, 42% of 7 constants
+0x801C693C	DetectAndTargetPlayer__9CCreatureFv	PS2	high	2026-12-25	slot 117 of the method table is DetectAndTargetPlayer, class from the table; this PS2 function exists
 0x801C6A10	DetectPlayerAttack__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 26% of 23 constants
 0x801C6BAC	TurnTowardsTarget__9CCreatureFf	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 1 of 1 callers, 10% of 28 constants
 0x801C6DAC	PitchTowardsTarget__9CCreatureFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 7 of 7 callees, 1 of 1 callers, 25% of 31 constants
@@ -3644,7 +3698,8 @@ address	name	evidence	confidence	date	note
 0x801C7CC8	PickNewPatrolTarget__9CCreatureFPC7vector3	PS2	medium	2026-12-25	matcher (order), fair; code: 4 of 4 callees, 38% of 18 constants
 0x801C7FD0	IgnoresTargetOutsideLeashRange__9CCreatureCFRC6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callers, 20% of 15 constants
 0x801C80E4	IgnoreThisTarget__9CCreatureCFRC6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 23 of 24 callers, 33% of 15 constants
-0x801C8264	HandleCollisionWithPlayer__9CCreatureFR6CActorRC10CCollision	PS2	medium	2026-12-25	matcher (table), fair; code: 3% of 27 constants, size 0.3
+0x801C8264	EnterModeAfterCollisionWithPlayer__9CCreatureFR6CActor	PS2	high	2026-12-25	slot 114 of the method table is EnterModeAfterCollisionWithPlayer, class from the table; this PS2 function exists
+0x801C84A0	HandleCollisionWithPlayer__9CCreatureFR6CActorRC10CCollision	PS2	high	2026-12-25	slot 113 of the method table is HandleCollisionWithPlayer, class from the table; this PS2 function exists
 0x801C88B8	HandleCollisionToActor__9CCreatureFR6CActorR10CCollisionR18CCollisionResponse	PS2	high	2026-12-25	matcher (table), strong; code: 7 of 8 callees, 3 of 3 callers, 38% of 164 constants
 0x801C9414	BounceThisAndPlayer__9CCreatureFR6CActor	PS2	medium	2026-12-25	matcher (callee), fair; code: 4 of 4 callees, 3 of 3 callers, 12% of 57 constants
 0x801C9754	HandleDamage__9CCreatureFR11CDamageInfoi	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 3 of 3 callers, 35% of 39 constants
@@ -3681,7 +3736,8 @@ address	name	evidence	confidence	date	note
 0x801CD650	CliffCheckSphereCast__9CCreatureCFRC7vector3ffff	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 3 of 3 callers, 21% of 23 constants
 0x801CD790	HandleChangeInUpdateStatus__9CCreatureFi	PS2	medium	2026-12-25	matcher, strong; matcher (table): 1 of 1 callers
 0x801CD8E0	PlayAnyModeAnimation__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 80% of 5 constants
-0x801CD9B4	DetectAndTargetPlayer__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 6 constants
+0x801CD944	BounceAndDamagePlayerOnCollision__9CCreatureCFv	PS2	high	2026-12-25	slot 98 of the method table is BounceAndDamagePlayerOnCollision, class from the table; this PS2 function exists
+0x801CD9B4	DoInfrequentUpdate__9CCreatureFv	PS2	high	2026-12-25	slot 97 of the method table is DoInfrequentUpdate, class from the table; this PS2 function exists
 0x801CDA44	DoIdle__9CCreatureFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 2.8
 0x801CDA7C	DoPatrol__9CCreatureFv	PS2	medium	2026-12-25	matcher (table), fair; code: 33% of 3 constants, size 2.8
 0x801CDAB4	DoApproach__9CCreatureFv	PS2	medium	2026-12-25	matcher (table), fair; code: 33% of 3 constants, size 2.8
@@ -3698,7 +3754,7 @@ address	name	evidence	confidence	date	note
 0x801CDD1C	DoRetreat__9CCreatureFv	PS2	medium	2026-12-25	matcher (table), fair; code: 33% of 3 constants, size 2.8
 0x801CDD54	DoReturn__9CCreatureFv	PS2	medium	2026-12-25	matcher (table), fair; code: 33% of 3 constants, size 2.8
 0x801CDD8C	DoDie__9CCreatureFv	PS2	medium	2026-12-25	matcher (table), fair; code: 33% of 3 constants, size 2.8
-0x801CDDC4	EnterApproachOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 11 constants
+0x801CDDC4	EnterEvadeOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	slot 103 of the method table is EnterEvadeOrNextBestMode, class from the table; this PS2 function exists
 0x801CDE5C	CheckPatrolTarget__9CCreatureFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 3 of 3 callees
 0x801CDED4	CheckRetreatTarget__9CCreatureFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 3 of 3 callees
 0x801CDF4C	ParseProperty__9CCreatureFR15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 16 of 16 callers
@@ -3714,7 +3770,10 @@ address	name	evidence	confidence	date	note
 0x801CE400	HandleEntryIntoRegion__9CCreatureFR7CRegion	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 40% of 5 constants
 0x801CE478	BounceAndDamage__9CCreatureFR6CActor	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 6 of 7 callers, 75% of 4 constants
 0x801CE4FC	ApplyTouchDamageToPlayer__9CCreatureFR6CActori	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 16% of 6 constants
-0x801CE5E8	TurnOnCollisionWithPlayer__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 80% of 5 constants
+0x801CE574	HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	high	2026-12-25	slot 111 of the method table is HandleAttackFromPlayer, class from the table; this PS2 function exists
+0x801CE57C	HandleBeingHurt__9CCreatureFv	PS2	high	2026-12-25	slot 112 of the method table is HandleBeingHurt, class from the table; this PS2 function exists
+0x801CE5C0	TurnOnCollisionWithPlayer__9CCreatureFv	PS2	high	2026-12-25	slot 115 of the method table is TurnOnCollisionWithPlayer, class from the table; this PS2 function exists
+0x801CE5E8	TurnOffCollisionWithPlayer__9CCreatureFf	PS2	high	2026-12-25	slot 116 of the method table is TurnOffCollisionWithPlayer, class from the table; this PS2 function exists
 0x801CE608	IgnoreDeath__9CCreatureCFQ213CPlayerAttack16PlayerAttackType	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 69% of 13 constants
 0x801CE720	ShouldIgnoreObstacleHandling__9CCreatureCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801CE728	IsAbleToLeaveStunModeToEnter__9CCreatureCFi	PS2	high	2026-12-25	matcher (table), strong; code: 33% of 3 constants
@@ -3790,6 +3849,7 @@ address	name	evidence	confidence	date	note
 0x801D0538	EnterAlertOrNextBestMode__13CFlemblossom2Fv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 0% of 4 constants
 0x801D059C	EnterAttackOrNextBestMode__13CFlemblossom2Fv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 0% of 3 constants
 0x801D05E8	EnterDieMode__13CFlemblossom2Fv	PS2	medium	2026-12-25	matcher (table), fair; code: size 3.0
+0x801D0618	HandleCollisionWithPlayer__8CFlopperFR6CActorRC10CCollision	PS2	high	2026-12-25	slot 113 of the method table is HandleCollisionWithPlayer, class from the table; this PS2 function exists
 0x801D0700	AdvanceAttackMode__8CFlopperFf	PS2	high	2026-12-25	matcher (table), strong; code: 6 of 6 callees, 31% of 61 constants
 0x801D0B28	EnterDiveMode__8CFlopperFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 6 of 6 callees, 11% of 42 constants
 0x801D12F0	ModeTable__8CFlopperCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -3799,11 +3859,12 @@ address	name	evidence	confidence	date	note
 0x801D15CC	Update__8CFlopperFf	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 0% of 3 constants
 0x801D1640	ParseProperty__8CFlopperFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
 0x801D16A8	Make__8CFlopperFPCcPCcPCc	PS2	high	2026-12-25	read: allocates the object first, so it is the factory with the constructor inlined; the matcher took it for __ct__8CFlopperFPCcPCcPCc
+0x801D172C	EnterModeAfterCollisionWithPlayer__8CFlopperFR6CActor	PS2	high	2026-12-25	slot 114 of the method table is EnterModeAfterCollisionWithPlayer, class from the table; this PS2 function exists
 0x801D1730	ShouldIgnoreObstacleHandling__8CFlopperCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801D1738	HandleAttackFromPlayer__8CFlopperFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 33% of 6 constants
 0x801D178C	SetMode__8CFlopperFi	PS2	high	2026-12-25	matcher (caller), strong; code: 1 of 1 callees, 85% of 7 constants
-0x801D17F4	EnterModeAfterCollisionWithPlayer__8CFlopperFR6CActor	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
-0x801D1804	TurnOnCollisionWithPlayer__8CFlopperFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801D17F4	TurnOnCollisionWithPlayer__8CFlopperFv	PS2	high	2026-12-25	slot 115 of the method table is TurnOnCollisionWithPlayer, class from the table; this PS2 function exists
+0x801D1804	TurnOffCollisionWithPlayer__8CFlopperFf	PS2	high	2026-12-25	slot 116 of the method table is TurnOffCollisionWithPlayer, class from the table; this PS2 function exists
 0x801D1814	EnterPatrolOrNextBestMode__8CFlopperFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 2.8
 0x801D184C	ExitAttackMode__8CFlopperFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801D1A9C	EnterStunHighMode__8CFlopperFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees
@@ -3830,6 +3891,7 @@ address	name	evidence	confidence	date	note
 0x801D2D8C	SetMode__8CFlymbeeFi	PS2	high	2026-12-25	matcher (table), strong; code: 25% of 4 constants
 0x801D2DD4	EnterApproachMode__8CFlymbeeFv	PS2	high	2026-12-25	matcher (table), strong; code: 40% of 5 constants
 0x801D2E4C	ExitFlankMode__8CFlymbeeFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
+0x801D2E80	ExitEvadeMode__8CFlymbeeFv	PS2	high	2026-12-25	slot of the method table: the same slot is ExitEvadeMode in related classes; class from the tables that hold the function; this PS2 function exists
 0x801D2EA8	ModeTable__6CFlinkCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801D2EB4	ModeHierarchy__6CFlinkCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801D2EC0	__ct__6CFlinkFPCcPCcPCc	PS2	high	2026-12-25	matcher (global), strong; code: 0% of 7 constants
@@ -3895,14 +3957,19 @@ address	name	evidence	confidence	date	note
 0x801D5FF8	AdvanceStunnedMode__5CHulkFf	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 3 constants
 0x801D603C	Update__6CKrunkFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 2 of 2 callees, 58% of 12 constants
 0x801D6128	HandleCollisionWithPlayer__6CKrunkFR6CActorRC10CCollision	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 4 of 5 callees, 40% of 20 constants
+0x801D6340	AdvanceApproachMode__6CKrunkFf	PS2	high	2026-12-25	slot of the method table: the same slot is AdvanceApproachMode in related classes; class from the tables that hold the function; this PS2 function exists
 0x801D6568	EnterAttackMode__6CKrunkFv	PS2	medium	2026-12-25	matcher, strong; matcher (table): 3 of 3 callees, 21% of 14 constants
 0x801D6710	AdvanceAttackMode__6CKrunkFf	PS2	medium	2026-12-25	matcher, strong; matcher (table): 5 of 5 callees, 35% of 20 constants
 0x801D6910	ModeTable__6CKrunkCFv	PS2	medium	2026-12-25	matcher, strong; matcher (table): nothing to compare
 0x801D691C	ModeHierarchy__6CKrunkCFv	PS2	medium	2026-12-25	matcher, strong; matcher (table): nothing to compare
 0x801D6928	__dt__6CKrunkFv	PS2	medium	2026-12-25	matcher, strong; matcher (table): 1 of 1 callees
-0x801D6958	__ct__6CKrunkFPCcPCcPCc	PS2	medium	2026-12-25	matcher, strong; matcher (global): nothing to compare
+0x801D6958	Make__6CKrunkFPCcPCcPCc	PS2	medium	2026-12-25	read: allocates the object first, so it is the factory with the constructor inlined
 0x801D69B4	Setup__6CKrunkFv	PS2	medium	2026-12-25	matcher, strong; matcher (table): 1 of 1 callees
-0x801D6B38	EnterAlertOrNextBestMode__6CKrunkFv	PS2	medium	2026-12-25	matcher, strong; matcher (table): 10% of 10 constants
+0x801D69F4	ParseProperty__6CKrunkFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
+0x801D6A5C	DetectAndTargetPlayer__6CKrunkFv	PS2	high	2026-12-25	slot 117 of the method table is DetectAndTargetPlayer, class from the table; this PS2 function exists
+0x801D6A98	EnterAlertOrNextBestMode__6CKrunkFv	PS2	high	2026-12-25	slot 101 of the method table is EnterAlertOrNextBestMode, class from the table; this PS2 function exists
+0x801D6B38	EnterApproachOrNextBestMode__6CKrunkFv	PS2	high	2026-12-25	slot 102 of the method table is EnterApproachOrNextBestMode, class from the table; this PS2 function exists
+0x801D6BCC	EnterRecoverOrNextBestMode__6CKrunkFv	PS2	high	2026-12-25	slot 107 of the method table is EnterRecoverOrNextBestMode, class from the table; this PS2 function exists
 0x801D6C04	EnterAlertMode__6CKrunkFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees
 0x801D6C3C	AdvanceAlertMode__6CKrunkFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees, 20% of 5 constants
 0x801D6CA8	ExitAlertMode__6CKrunkFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees
@@ -3910,6 +3977,7 @@ address	name	evidence	confidence	date	note
 0x801D6CE4	AdvanceRecoverMode__6CKrunkFf	PS2	medium	2026-12-25	matcher, strong; matcher (table): 2 of 2 callees, 20% of 10 constants
 0x801D7064	TargetIsWithinAttackRange__8CPodlingCFf	PS2	medium	2026-12-25	matcher (caller), fair; code: 4 of 4 callees, 40% of 5 constants
 0x801D7170	AdvanceApproachMode__8CPodlingFf	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 41% of 12 constants
+0x801D7264	EnterRecoverOrNextBestMode__8CPodlingFv	PS2	high	2026-12-25	slot 107 of the method table is EnterRecoverOrNextBestMode, class from the table; this PS2 function exists
 0x801D7384	ModeTable__8CPodlingCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801D7390	ModeHierarchy__8CPodlingCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801D73FC	__ct__8CPodlingFPCcPCcPCc	PS2	high	2026-12-25	matcher (global), strong; code: nothing to compare
@@ -3917,6 +3985,9 @@ address	name	evidence	confidence	date	note
 0x801D7468	ChooseFlankAnimationOverlay__8CPodlingFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801D74A8	ChooseEvadeAnimationOverlay__8CPodlingFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801D74E8	Update__8CPodlingFf	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 3 callees, 20% of 5 constants
+0x801D75D4	ParseProperty__8CPodlingFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
+0x801D763C	EnterModeAfterCollisionWithPlayer__8CPodlingFR6CActor	PS2	high	2026-12-25	slot 114 of the method table is EnterModeAfterCollisionWithPlayer, class from the table; this PS2 function exists
+0x801D76CC	BounceAndDamagePlayerOnCollision__8CPodlingCFv	PS2	high	2026-12-25	slot 98 of the method table is BounceAndDamagePlayerOnCollision, class from the table; this PS2 function exists
 0x801D774C	AdvanceAttackMode__7CPuggleFf	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 5 callees, 26% of 19 constants
 0x801D796C	EnterChargeMode__7CPuggleFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 2 of 2 callees, 23% of 13 constants
 0x801D7A58	AdvanceChargeMode__7CPuggleFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 5 of 5 callees, 37% of 16 constants
@@ -3961,7 +4032,8 @@ address	name	evidence	confidence	date	note
 0x801DA064	HandleAllResourcesLoaded__4CRexFP9CGeometry	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801DA0AC	HandleCollisionWithPlayer__4CRexFR6CActorRC10CCollision	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 45% of 11 constants
 0x801DA154	HandleDamage__4CRexFR11CDamageInfoi	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 44% of 9 constants
-0x801DA1FC	HandleAttackFromPlayer__4CRexFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801DA1FC	HandleBeingHurt__4CRexFv	PS2	high	2026-12-25	slot 112 of the method table is HandleBeingHurt, class from the table; this PS2 function exists
+0x801DA200	HandleAttackFromPlayer__4CRexFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	high	2026-12-25	slot 111 of the method table is HandleAttackFromPlayer, class from the table; this PS2 function exists
 0x801DA270	GuardRoom__4CRexFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callees, 1 of 1 callers, 23% of 13 constants
 0x801DA364	AdvanceStunnedMode__4CRexFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 25% of 4 constants
 0x801DA3E4	HandleCollisionToActor__17CBaseShadowWraithFR6CActorR10CCollisionR18CCollisionResponse	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 3 of 3 callees, 58% of 17 constants
@@ -3987,13 +4059,20 @@ address	name	evidence	confidence	date	note
 0x801DB794	ModeTable__13CShadowWraithCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801DB7A0	ModeHierarchy__13CShadowWraithCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801DB7AC	__dt__13CShadowWraithFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801DB7DC	Make__13CShadowWraithFPCcPCcPCc	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (order): 1 of 1 callees
+0x801DB88C	HandleSuccessfulAttack__13CShadowWraithFv	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (order): 1 of 1 callees, 37% of 8 constants
+0x801DB938	ParseProperty__13CShadowWraithFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
+0x801DB9CC	HandleBeingHurt__13CShadowWraithFv	PS2	high	2026-12-25	slot 112 of the method table is HandleBeingHurt, class from the table; this PS2 function exists
 0x801DB9D0	TargetPlayer__13CShadowWraithFP6CActor	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x801DB9F0	EnterAttackOrNextBestMode__13CShadowWraithFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees
 0x801DBA30	ModeTable__12CShadowCreepCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801DBA3C	ModeHierarchy__12CShadowCreepCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801DBC28	__dt__12CShadowCreepFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801DBD0C	ParseProperty__12CShadowCreepFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
 0x801DBE30	TurnTowardsTarget__12CShadowCreepFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
-0x801DBECC	TurnOnCollisionWithPlayer__12CShadowCreepFv	PS2	high	2026-12-25	matcher (table), strong; code: 50% of 4 constants
+0x801DBE68	HandleAttackFromPlayer__12CShadowCreepFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	high	2026-12-25	slot 111 of the method table is HandleAttackFromPlayer, class from the table; this PS2 function exists
+0x801DBEB0	TurnOnCollisionWithPlayer__12CShadowCreepFv	PS2	high	2026-12-25	slot 115 of the method table is TurnOnCollisionWithPlayer, class from the table; this PS2 function exists
+0x801DBECC	TurnOffCollisionWithPlayer__12CShadowCreepFf	PS2	high	2026-12-25	slot 116 of the method table is TurnOffCollisionWithPlayer, class from the table; this PS2 function exists
 0x801DBEE8	ShouldIgnoreObstacleHandling__12CShadowCreepCFv	PS2	high	2026-12-25	matcher (table), strong; code: 80% of 5 constants
 0x801DBFC4	AdvanceHideMode__12CShadowCreepFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 1 of 2 callees, 0% of 13 constants
 0x801DC104	AdvanceRecoverMode__12CShadowCreepFf	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 4 constants
@@ -4010,9 +4089,12 @@ address	name	evidence	confidence	date	note
 0x801DCC10	__dt__13CShadowMinionFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801DCC40	Make__13CShadowMinionFPCcPCcPCc	PS2	high	2026-12-25	read: allocates the object first, so it is the factory with the constructor inlined; the matcher took it for __ct__13CShadowMinionFPCcPCcPCc
 0x801DCCB0	End__13CShadowMinionFv	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 4 of 5 callees
-0x801DCDF8	HandleAttackFromPlayer__13CShadowMinionFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	high	2026-12-25	matcher (table), strong; code: 66% of 3 constants
+0x801DCD48	ParseProperty__13CShadowMinionFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
+0x801DCDB0	HandleAttackFromPlayer__13CShadowMinionFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	high	2026-12-25	slot 111 of the method table is HandleAttackFromPlayer, class from the table; this PS2 function exists
+0x801DCDF8	HandleBeingHurt__13CShadowMinionFv	PS2	high	2026-12-25	slot 112 of the method table is HandleBeingHurt, class from the table; this PS2 function exists
 0x801DCE34	BounceAndDamagePlayerOnCollision__13CShadowMinionCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): nothing to compare
 0x801DCE3C	ShouldIgnoreObstacleHandling__13CShadowMinionCFv	PS2	high	2026-12-25	matcher (table), strong; code: 85% of 7 constants
+0x801DCE98	EnterRecoverOrNextBestMode__13CShadowMinionFv	PS2	high	2026-12-25	slot 107 of the method table is EnterRecoverOrNextBestMode, class from the table; this PS2 function exists
 0x801DCED0	DoIdle__13CShadowMinionFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 50% of 4 constants
 0x801DCF2C	AdvanceIdleMode__13CShadowMinionFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 20% of 5 constants
 0x801DCFA0	EnterApproachMode__13CShadowMinionFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 37% of 8 constants
@@ -4020,6 +4102,10 @@ address	name	evidence	confidence	date	note
 0x801DD3D8	DisableWeaponPlayerCollision__13CShadowMinionFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 2 callees
 0x801DD438	AdvanceEvadeMode__13CShadowMinionFf	PS2	high	2026-12-25	matcher (table), strong; code: 33% of 3 constants
 0x801DD47C	ExitEvadeMode__13CShadowMinionFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
+0x801DD4B8	EnterIdleAttackMode__13CShadowMinionFv	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (order): nothing to compare
+0x801DD4BC	AdvanceIdleAttackMode__13CShadowMinionFf	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (order): 1 of 1 callees, 37% of 8 constants
+0x801DD570	ExitIdleAttackMode__13CShadowMinionFv	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (order): nothing to compare
+0x801DD574	EnterAttackOrNextBestMode__13CShadowMinionFv	PS2	high	2026-12-25	slot 105 of the method table is EnterAttackOrNextBestMode, class from the table; this PS2 function exists
 0x801DD5FC	Make__6CSharkFPCcPCcPCc	PS2	high	2026-12-25	read: allocates the object first, so it is the factory with the constructor inlined; the matcher took it for __ct__6CSharkFPCcPCcPCc
 0x801DD6F4	HeadTrackCallBack__6CSharkFPC7matrix4PC7matrix4RC7vector3iPv	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 7 of 7 callees, 60% of 66 constants
 0x801DE078	EnterRecoverMode__6CSharkFv	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 5 callees, 25% of 20 constants
@@ -4030,9 +4116,10 @@ address	name	evidence	confidence	date	note
 0x801DE3D4	Update__6CSharkFf	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 25% of 4 constants
 0x801DE468	ParseProperty__6CSharkFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
 0x801DE4D0	HandleAllResourcesLoaded__6CSharkFP9CGeometry	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 50% of 4 constants
-0x801DE534	HandleBeingHurt__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 3 constants
-0x801DE5A8	TurnOnCollisionWithPlayer__6CSharkFv	PS2	high	2026-12-25	matcher (table), strong; code: 80% of 5 constants
-0x801DE5C8	HandleCollisionWithPlayer__6CSharkFR6CActorRC10CCollision	PS2	medium	2026-12-25	matcher (table), fair; code: 0% of 3 constants, size 3.3
+0x801DE534	HandleCollisionWithPlayer__6CSharkFR6CActorRC10CCollision	PS2	high	2026-12-25	slot 113 of the method table is HandleCollisionWithPlayer, class from the table; this PS2 function exists
+0x801DE580	TurnOnCollisionWithPlayer__6CSharkFv	PS2	high	2026-12-25	slot 115 of the method table is TurnOnCollisionWithPlayer, class from the table; this PS2 function exists
+0x801DE5A8	TurnOffCollisionWithPlayer__6CSharkFf	PS2	high	2026-12-25	slot 116 of the method table is TurnOffCollisionWithPlayer, class from the table; this PS2 function exists
+0x801DE5C8	EnterModeAfterCollisionWithPlayer__6CSharkFR6CActor	PS2	high	2026-12-25	slot 114 of the method table is EnterModeAfterCollisionWithPlayer, class from the table; this PS2 function exists
 0x801DE690	EnterRecoverOrNextBestMode__6CSharkFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): nothing to compare
 0x801DE698	AdvanceRecoverMode__6CSharkFf	PS2	high	2026-12-25	matcher (table), strong; code: 40% of 5 constants
 0x801DE6EC	AdvanceDieMode__6CSharkFf	PS2	medium	2026-12-25	matcher (table), fair; code: size 3.2
@@ -4050,6 +4137,7 @@ address	name	evidence	confidence	date	note
 0x801DFF20	Make__6CSliphFPCcPCcPCc	PS2	high	2026-12-25	read: allocates the object first, so it is the factory with the constructor inlined; the matcher took it for __ct__6CSliphFPCcPCcPCc
 0x801DFFD8	ParseProperty__6CSliphFR15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 2 of 2 callees
 0x801E0040	BounceAndDamagePlayerOnCollision__6CSliphCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): nothing to compare
+0x801E0048	EnterStunnedOrNextBestMode__6CSliphFv	PS2	high	2026-12-25	slot 106 of the method table is EnterStunnedOrNextBestMode, class from the table; this PS2 function exists
 0x801E00A8	AdvanceIdleMode__6CSliphFf	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 28% of 7 constants
 0x801E01B4	EnterHideMode__6CSliphFv	PS2	medium	2026-12-25	matcher (order), fair; code: 3 of 3 callees, 37% of 8 constants
 0x801E0244	AdvanceHideMode__6CSliphFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 2 callees, 20% of 10 constants
@@ -4065,19 +4153,24 @@ address	name	evidence	confidence	date	note
 0x801E0490	ExitExitHoleMode__6CSliphFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
 0x801E0494	DoIdle__6CSliphFv	PS2	high	2026-12-25	matcher (table), strong; code: 33% of 6 constants
 0x801E04F4	AdvanceRecoverMode__6CSliphFf	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 3 constants
-0x801E0F0C	DoInfrequentUpdate__9CCreatureFv	PS2	medium	2026-12-25	matcher, strong; matcher (table): 0% of 7 constants
 0x801E10D0	Update__7CTikTokFf	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 62% of 16 constants
-0x801E11D0	HandleBeingHurt__7CTikTokFv	PS2	high	2026-12-25	matcher (table), strong; code: 13% of 15 constants
-0x801E1308	HandleAttackFromPlayer__7CTikTokFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	medium	2026-12-25	matcher (table), fair; code: 60% of 5 constants, size 2.8
+0x801E11D0	HandleCollisionWithPlayer__7CTikTokFR6CActorRC10CCollision	PS2	high	2026-12-25	slot 113 of the method table is HandleCollisionWithPlayer, class from the table; this PS2 function exists
+0x801E1308	HandleBeingHurt__7CTikTokFv	PS2	high	2026-12-25	slot 112 of the method table is HandleBeingHurt, class from the table; this PS2 function exists
 0x801E13D8	ModeTable__7CTikTokCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801E13E4	ModeHierarchy__7CTikTokCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801E1450	__dt__7CTikTokFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801E1480	Make__7CTikTokFPCcPCcPCc	PS2	high	2026-12-25	read: allocates the object first, so it is the factory with the constructor inlined; the matcher took it for __ct__7CTikTokFPCcPCcPCc
+0x801E1500	ParseProperty__7CTikTokFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
+0x801E1568	EnterApproachOrNextBestMode__7CTikTokFv	PS2	high	2026-12-25	slot 102 of the method table is EnterApproachOrNextBestMode, class from the table; this PS2 function exists
+0x801E15DC	HandleAttackFromPlayer__7CTikTokFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	high	2026-12-25	slot 111 of the method table is HandleAttackFromPlayer, class from the table; this PS2 function exists
 0x801E1624	IgnoresTargetOutsideLeashRange__7CTikTokCFRC6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 66% of 3 constants
+0x801E16D8	EnterAlertOrNextBestMode__7CTikTokFv	PS2	high	2026-12-25	slot 101 of the method table is EnterAlertOrNextBestMode, class from the table; this PS2 function exists
 0x801E1710	ExitAttackMode__7CTikTokFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x801E1730	EnterRecoverMode__7CTikTokFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x801E17C4	AdvancePatrolMode__6CGhostFf	PS2	high	2026-12-25	matcher (table), strong; code: 10 of 10 callees, 27% of 51 constants
+0x801E1C94	EnterAttackMode__8CWhisperFv	PS2	high	2026-12-25	slot of the method table: the same slot is EnterAttackMode in related classes; class from the tables that hold the function; this PS2 function exists
 0x801E1D64	Update__8CSnickerFf	PS2	high	2026-12-25	matcher (table), strong; code: 6 of 8 callees, 25% of 68 constants
+0x801E2198	BounceAndDamagePlayerOnCollision__8CSnickerCFv	PS2	high	2026-12-25	slot of the method table: the same slot is BounceAndDamagePlayerOnCollision in related classes; class from the tables that hold the function; this PS2 function exists
 0x801E223C	AdvanceAttackMode__8CSnickerFf	PS2	high	2026-12-25	matcher (table), strong; code: 6 of 6 callees, 34% of 26 constants
 0x801E261C	ModeTable__6CGhostCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801E2628	ModeHierarchy__6CGhostCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -4086,8 +4179,12 @@ address	name	evidence	confidence	date	note
 0x801E2778	HandleCollisionToActor__6CGhostFR6CActorR10CCollisionR18CCollisionResponse	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 33% of 9 constants
 0x801E281C	HandleCollisionWithPlayer__6CGhostFR6CActorRC10CCollision	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees, 20% of 5 constants
 0x801E28BC	BounceAndDamagePlayerOnCollision__6CGhostCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 1 of 1 callees, 83% of 6 constants
-0x801E29B8	EnterModeAfterCollisionWithPlayer__6CGhostFR6CActor	PS2	medium	2026-12-25	matcher (table), fair; code: size 3.5
-0x801E29D4	TurnOnCollisionWithPlayer__6CGhostFv	PS2	high	2026-12-25	matcher (table), strong; code: 100% of 4 constants
+0x801E2938	HandleAttackFromPlayer__6CGhostFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	high	2026-12-25	method from the slot in the method table (HandleAttackFromPlayer), class from the tables that share it; this PS2 function exists
+0x801E29AC	HandleBeingHurt__6CGhostFv	PS2	high	2026-12-25	method from the slot in the method table (HandleBeingHurt), class from the tables that share it; this PS2 function exists
+0x801E29B0	EnterModeAfterCollisionWithPlayer__6CGhostFR6CActor	PS2	high	2026-12-25	method from the slot in the method table (EnterModeAfterCollisionWithPlayer), class from the tables that share it; this PS2 function exists
+0x801E29B4	DetectAndTargetPlayer__6CGhostFv	PS2	high	2026-12-25	method from the slot in the method table (DetectAndTargetPlayer), class from the tables that share it; this PS2 function exists
+0x801E29B8	TurnOnCollisionWithPlayer__6CGhostFv	PS2	high	2026-12-25	method from the slot in the method table (TurnOnCollisionWithPlayer), class from the tables that share it; this PS2 function exists
+0x801E29D4	TurnOffCollisionWithPlayer__6CGhostFf	PS2	high	2026-12-25	method from the slot in the method table (TurnOffCollisionWithPlayer), class from the tables that share it; this PS2 function exists
 0x801E29F4	EnterAlertMode__6CGhostFv	PS2	high	2026-12-25	matcher (table), strong; code: 33% of 3 constants
 0x801E2A38	AdvanceAlertMode__6CGhostFf	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 25% of 8 constants
 0x801E2AE8	ExitAttackMode__6CGhostFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -4097,7 +4194,9 @@ address	name	evidence	confidence	date	note
 0x801E2C88	AdvanceDieMode__6CGhostFf	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 3 constants
 0x801E2CCC	ModeTable__8CWhisperCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): nothing to compare
 0x801E2CD8	ModeHierarchy__8CWhisperCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): nothing to compare
-0x801E2CE4	__ct__8CSnickerFPCcPCcPCc	PS2	high	2026-12-25	matcher (global), strong; code: nothing to compare
+0x801E2CE4	__dt__8CWhisperFv	PS2	high	2026-12-25	method from the slot in the method table (dt), class from the tables that share it; this PS2 function exists
+0x801E2D14	Make__8CWhisperFPCcPCcPCc	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (order): 1 of 1 callees
+0x801E2D78	ParseProperty__8CWhisperFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
 0x801E2E54	DoAttack__8CWhisperFv	PS2	medium	2026-12-25	matcher, fair; matcher (table): 33% of 3 constants, size 2.8
 0x801E2E8C	AdvanceAttackMode__8CWhisperFf	PS2	medium	2026-12-25	matcher, strong; matcher (table): 1 of 1 callees, 16% of 6 constants
 0x801E2EF4	ModeTable__8CSnickerCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -4128,6 +4227,14 @@ address	name	evidence	confidence	date	note
 0x801E3B30	HandleCollisionWithPlayer__10CYabuGuardFR6CActorRC10CCollision	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 50% of 4 constants
 0x801E3BA4	BounceAndDamagePlayerOnCollision__10CYabuGuardCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
 0x801E3BAC	MovesTowardsTargetDuringAttack__10CYabuGuardCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801E3BB4	EnterRecoverOrNextBestMode__10CYabuGuardFv	PS2	high	2026-12-25	slot 107 of the method table is EnterRecoverOrNextBestMode, class from the table; this PS2 function exists
+0x801E3C5C	EnterRetreatOrNextBestMode__10CYabuGuardFv	PS2	high	2026-12-25	slot 109 of the method table is EnterRetreatOrNextBestMode, class from the table; this PS2 function exists
+0x801E3C94	EnterSwingAxeMode__10CYabuGuardFv	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (order): 1 of 1 callees, 0% of 8 constants
+0x801E3D08	AdvanceSwingAxeMode__10CYabuGuardFf	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (order): 1 of 1 callees, 15% of 13 constants
+0x801E3DD4	ExitSwingAxeMode__10CYabuGuardFv	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (order): nothing to compare
+0x801E3DD8	EnterPullAxeMode__10CYabuGuardFv	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (order): nothing to compare
+0x801E3DDC	AdvancePullAxeMode__10CYabuGuardFf	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (order): 1 of 1 callees, 33% of 12 constants
+0x801E3EB0	ExitPullAxeMode__10CYabuGuardFv	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (order): nothing to compare
 0x801E3EB4	AdvanceEvadeMode__10CYabuGuardFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 14% of 7 constants
 0x801E3F34	AdvanceFlankMode__10CYabuGuardFf	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 0% of 7 constants
 0x801E3FD8	EnterRecoverMode__10CYabuGuardFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
@@ -4154,7 +4261,10 @@ address	name	evidence	confidence	date	note
 0x801E5A34	TurnOff__23CPlayerProximityMonitorFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x801E5A74	HandleTriggeredLinkEvent__23CPlayerProximityMonitorFUcP6CActor	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801E5A84	Strength__23CPlayerProximityMonitorCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801E5A8C	ParseProperty__23CPlayerProximityMonitorFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
 0x801E5D54	__dt__8CTrackerFv	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees
+0x801E5E14	ParseProperty__8CTrackerFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
+0x801E5E7C	Update__8CTrackerFf	PS2	high	2026-12-25	slot of the method table: the same slot is Update in related classes; class from the tables that hold the function; this PS2 function exists
 0x801E5F74	__dt__12CPlayerProxyFv	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees
 0x801E6600	Update__9CWindShipFf	PS2	medium	2026-12-25	matcher (fingerprint), fair; code: 4 of 4 callees, 75% of 4 constants
 0x801E6690	Make__9CWindShipFPCcPCcPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees
@@ -4256,10 +4366,18 @@ address	name	evidence	confidence	date	note
 0x801F314C	__dt__30CRadialBlurFullscreenEffectPS2Fv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees
 0x801F31BC	PreRender__30CRadialBlurFullscreenEffectPS2Fv	PS2	high	2026-12-25	matcher (table), strong; code: 25% of 4 constants
 0x801F31DC	PostRender__30CRadialBlurFullscreenEffectPS2Fv	PS2	high	2026-12-25	matcher (table), strong; code: 25% of 4 constants
+0x801F3208	PostRender__17CShimmerEffectPS2Fv	PS2	high	2026-12-25	slot of the method table: the same slot is PostRender in related classes; class from the tables that hold the function; this PS2 function exists
+0x801F3A50	PostRenderAfterOverlays__17CShimmerEffectPS2Fv	PS2	high	2026-12-25	slot of the method table: the same slot is PostRenderAfterOverlays in related classes; class from the tables that hold the function; this PS2 function exists
 0x801F4344	__dt__17CShimmerEffectPS2Fv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 2 callees
+0x801F43CC	PreRender__17CShimmerEffectPS2Fv	PS2	high	2026-12-25	slot of the method table: the same slot is PreRender in related classes; class from the tables that hold the function; this PS2 function exists
+0x801F43F8	SetupToUseMaterial__18CSnapshotEffectPS2Fv	PS2	high	2026-12-25	slot of the method table: the same slot is SetupToUseMaterial in related classes; class from the tables that hold the function; this PS2 function exists
 0x801F4644	Alloc__15CSnapshotEffectFP8x_bitmap	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers
 0x801F4698	__ct__18CSnapshotEffectPS2FP8x_bitmap	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 1 of 1 callers
 0x801F46D4	__dt__18CSnapshotEffectPS2Fv	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees
+0x801F4704	PreRender__18CSnapshotEffectPS2Fv	PS2	high	2026-12-25	slot of the method table: the same slot is PreRender in related classes; class from the tables that hold the function; this PS2 function exists
+0x801F4708	PostRender__18CSnapshotEffectPS2Fv	PS2	high	2026-12-25	slot of the method table: the same slot is PostRender in related classes; class from the tables that hold the function; this PS2 function exists
+0x801F470C	SetTextureForRender__18CSnapshotEffectPS2FP8x_bitmap	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (order): nothing to compare
+0x801F4710	FinishUsingMaterial__18CSnapshotEffectPS2Fv	PS2	high	2026-12-25	slot of the method table: the same slot is FinishUsingMaterial in related classes; class from the tables that hold the function; this PS2 function exists
 0x801F47A8	Alloc__25CSuckHoleFullscreenEffectFff	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers
 0x801F47F0	__ct__28CSuckHoleFullscreenEffectPS2Fff	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 1 of 1 callers
 0x801F482C	__dt__28CSuckHoleFullscreenEffectPS2Fv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
@@ -4285,6 +4403,8 @@ address	name	evidence	confidence	date	note
 0x801FA5E8	__dt__19CStaticMeshResourceFv	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callees
 0x801FA638	Initialize__19CStaticMeshResourceFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 40% of 5 constants
 0x801FA7FC	__dt__11CStaticMeshFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 of 1 callees
+0x801FA8F8	ShowSubspaces__11CStaticMeshFiPCi	PS2	high	2026-12-25	slot of the method table: the same slot is ShowSubspaces in related classes; class from the tables that hold the function; this PS2 function exists
+0x801FA91C	HideSubspaces__11CStaticMeshFiPCi	PS2	high	2026-12-25	slot of the method table: the same slot is HideSubspaces in related classes; class from the tables that hold the function; this PS2 function exists
 0x801FAAC8	RenderSwooshTable__FR18CRenderSwooshTable	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 100% of 4 constants
 0x801FBA90	Render__18CWaterMeshResourceFPC7matrix4fPCQ25x_std56vector<P10CAnimTimer,Q25x_std24allocator<P10CAnimTimer>>	PS2	high	2026-12-25	matcher (vtable), strong; code: 3 of 3 callees, 60% of 75 constants
 0x801FBD2C	__ct__10CWaterMeshFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees, 1 of 1 callers, 33% of 3 constants
@@ -4311,16 +4431,17 @@ address	name	evidence	confidence	date	note
 0x8020084C	CreateNewTexture__19CPS2MaterialManagerFP13CMeshResource	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
 0x802008A0	CreateNewMaterial__19CPS2MaterialManagerFv	PS2	high	2026-12-25	source and matcher agree; code differs in 1 of 1 callees, 16% of 6 constants
 0x80200958	NewMaterialFromBitmap__19CPS2MaterialManagerFP8x_bitmapP8x_bitmap22MaterialFromBitmapType	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 4 of 4 callees, 0% of 6 constants
+0x80200A34	Light__19CPS2MaterialManagerFPC7matrix49mesh_typeP7vector4P7vector4	PS2	high	2026-12-25	slot of the method table: the same slot is Light in related classes; class from the tables that hold the function; this PS2 function exists
 0x80200A9C	ActivateMaterial__19CPS2MaterialManagerFiifPC10CAnimTimer	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
 0x80200B18	SetupLights__19CPS2MaterialManagerFPC6Matrixi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
 0x80200B78	SetMaterialAlpha__19CPS2MaterialManagerFif	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
 0x80200C80	__ct__17CPS2ShadowManagerFv	PS2	medium	2026-12-25	source name, read; the matcher suggested PS2_RegisterMicroCode__FPCcPvPvPv
 0x802011EC	InitRenderToTexture__17CPS2ShadowManagerFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 12% of 8 constants
-0x80201714	SetTarget__17CPS2ShadowManagerFiP12ShadowTarget	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80201714	SetupFrustumShadowCamera__17CPS2ShadowManagerFP13CLightManagerP7CCamera	INFERRED	high	2026-12-25	override: the slot in the method table gives the method, but the PS2 build has it only in the base class
 0x80201C18	__dt__17CPS2ShadowManagerFv	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callees
-0x80201C60	End__17CPS2ShadowManagerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
-0x80201D24	CreateBitmap__17CPS2ShadowManagerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
-0x80201DDC	DestroyBitmap__17CPS2ShadowManagerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80201C60	ResetRenderToTexture__17CPS2ShadowManagerFv	INFERRED	high	2026-12-25	override: the slot in the method table gives the method, but the PS2 build has it only in the base class
+0x80201D24	InitShadowRenderTarget__17CPS2ShadowManagerFv	PS2	high	2026-12-25	method from the slot in the method table; the PS2 build has this function for this class; replaces our own name CreateBitmap__17CPS2ShadowManagerFv
+0x80201DDC	ReleaseShadowRenderTarget__17CPS2ShadowManagerFv	PS2	high	2026-12-25	method from the slot in the method table; the PS2 build has this function for this class; replaces our own name DestroyBitmap__17CPS2ShadowManagerFv
 0x80201E54	WasVisible__17CPS2ShadowManagerFP5CMeshP6CActor	PS2	medium	2026-12-25	class and method from the source, argument types from the matcher; code differs in 16% of 6 constants
 0x80201FD8	CreateMaterialManager__7CSystemFv	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers
 0x8020204C	CreateFogManager__7CSystemFv	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers
@@ -4430,6 +4551,7 @@ address	name	evidence	confidence	date	note
 0x8020C1BC	SetHotPoints__16CDynamicMeshBaseFPC17CHotPointResourcei	PS2	high	2026-12-25	matcher (table), strong; code: other callees, 0% of 9 constants
 0x8020C2A4	GetBindMatrix__16CDynamicMeshBaseCFiR7matrix4	PS2	medium	2026-12-25	matcher (table), fair; code: size 3.3
 0x8020C2CC	SetAnimationPair__16CDynamicMeshBaseFRC9CAnimDataRC9CAnimData	PS2	high	2026-12-25	matcher (table), strong; code: 42% of 40 constants
+0x8020C3A4	SetAnimationPairDelta__16CDynamicMeshBaseFf	PS2	high	2026-12-25	slot of the method table: the same slot is SetAnimationPairDelta in related classes; class from the tables that hold the function; this PS2 function exists
 0x8020C4B4	GetTranslationMasks__16CDynamicMeshBaseFUiR7vector3R7vector3	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 100% of 18 constants
 0x8020C578	EvaluateHotPoints__16CDynamicMeshBaseFRC7matrix4PC7matrix4	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 50% of 10 constants
 0x8020C63C	GetBlendEval__16CDynamicMeshBaseCFQ25CMesh10eBlendType	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callers, 100% of 3 constants
@@ -4440,6 +4562,7 @@ address	name	evidence	confidence	date	note
 0x8020C7CC	DeactivateOverrideBone__16CDynamicMeshBaseCFi	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x8020C7E0	ActivateOverrideBone__16CDynamicMeshBaseCFi	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x8020C7F4	IsOverrideBoneActive__16CDynamicMeshBaseCFi	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x8020C804	GetLocalMaterialIndexByName__16CDynamicMeshBaseCFPCc	PS2	high	2026-12-25	method from the slot in the method table (GetLocalMaterialIndexByName), class from the tables that share it; this PS2 function exists
 0x8020C82C	SetMorphLayerAnimation__16CDynamicMeshBaseFRC20CMorphExpressionData	PS2	high	2026-12-25	matcher (table), strong; code: 64% of 17 constants
 0x8020C8C0	GetMorphSampleRate__16CDynamicMeshBaseCFi	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x8020C94C	__ct__16CSimpleAnimationFv	PS2	medium	2026-12-25	source name, read; code differs: 16% of 25 constants
@@ -4460,6 +4583,7 @@ address	name	evidence	confidence	date	note
 0x8020E47C	__ct__14CWaterMeshBaseFv	PS2	high	2026-12-25	matcher (caller), strong; code: 1 of 1 callees, 1 of 1 callers
 0x8020E4C0	__dt__14CWaterMeshBaseFv	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees, 1 of 1 callers, 50% of 8 constants
 0x8020E554	SetProperties__14CWaterMeshBaseFPC6CActorii	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 23% of 17 constants
+0x8020E67C	Update__14CWaterMeshBaseFfPfPf	PS2	high	2026-12-25	slot of the method table: the same slot is Update in related classes; class from the tables that hold the function; this PS2 function exists
 0x8020E7C0	__ct__22CWaterMeshBaseResourceFP3IffP14CWaterMeshBase	PS2	medium	2026-12-25	class and method from the source, argument types from the matcher; code differs in 0% of 3 constants
 0x8020E830	__ct__22CWaterMeshBaseResourceFP14CWaterMeshBase	PS2	medium	2026-12-25	class and method from the source, argument types from the matcher; code differs in 0% of 3 constants
 0x8020E8A0	__dt__22CWaterMeshBaseResourceFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
@@ -4623,6 +4747,7 @@ address	name	evidence	confidence	date	note
 0x80226424	reserve__Q25x_std64vector<P14CLevelFragment,Q25x_std28allocator<P14CLevelFragment>>FUi	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 71% of 7 constants
 0x80226890	resize__Q25x_std64vector<P14CLevelFragment,Q25x_std28allocator<P14CLevelFragment>>FUiP14CLevelFragment	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers
 0x80226934	__ct__Q25x_std64vector<P14CLevelFragment,Q25x_std28allocator<P14CLevelFragment>>FRCQ25x_std28allocator<P14CLevelFragment>	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 1 of 1 callers, 66% of 3 constants
+0x80226BF0	Unload__27TResourceManager<8x_bitmap>FUi	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (caller): 1 of 1 callees, 41% of 24 constants
 0x80226DE0	erase__Q25x_std86vector<26TResourceHandle<8x_bitmap>,Q25x_std39allocator<26TResourceHandle<8x_bitmap>>>FUiUi	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 84% of 13 constants
 0x80226F2C	Unload__38TResourceManager<18CGeometryResources>FUi	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (caller): 1 of 1 callees, 41% of 24 constants
 0x8022711C	erase__Q25x_std108vector<37TResourceHandle<18CGeometryResources>,Q25x_std50allocator<37TResourceHandle<18CGeometryResources>>>FUiUi	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 84% of 13 constants
@@ -5041,7 +5166,10 @@ address	name	evidence	confidence	date	note
 0x80252B9C	Setup__Q28MiniGame12CRingsGameAIFv	PS2	medium	2026-12-25	matcher, strong; matcher (table): 2 of 3 callees
 0x80252BEC	__dt__Q28MiniGame12CRingsGameAIFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 1 of 1 callees
 0x80252CF0	__dt__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHoldFv	PS2	medium	2026-12-25	matcher, strong; matcher (vtable): 1 of 1 callees
+0x80252D20	Setup__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHoldFP13CStateMachine	PS2	high	2026-12-25	slot of the method table: the same slot is Setup in related classes; class from the tables that hold the function; this PS2 function exists
+0x80252DE4	Update__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHoldFfP13CStateMachine	PS2	high	2026-12-25	slot of the method table: the same slot is Update in related classes; class from the tables that hold the function; this PS2 function exists
 0x80252FA0	Exit__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHoldFP13CStateMachine	PS2	medium	2026-12-25	matcher, strong; matcher (vtable): nothing to compare
+0x80252FA4	Setup__Q28MiniGame13CRumbleGameAIFv	PS2	high	2026-12-25	slot of the method table: the same slot is Setup in related classes; class from the tables that hold the function; this PS2 function exists
 0x80252FF4	__dt__Q28MiniGame13CRumbleGameAIFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 1 of 1 callees
 0x80254108	__dt__Q25x_std182vector<Q257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatus,Q25x_std87allocator<Q257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatus>>Fv	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): other callees, 1 of 1 callers
 0x80254174	__ct__57CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>Fv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 62% of 8 constants

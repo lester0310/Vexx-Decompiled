@@ -8,7 +8,7 @@ public:
 };
 
 extern "C" {
-void fn_800D3670(Creature*, int);
+void HandleChangeInUpdateStatus__6CActorFi(Creature*, int);
 void fn_802551F8(ActorList*, Creature*);
 void fn_802552E4(ActorList*, Creature*);
 void SetAnimationOverlayPlayListNext__9CCreatureFPCQ226CCreatureAnimationOverlays13CPlayListItem(Creature*, int);
@@ -23,7 +23,7 @@ extern int lbl_802A7D10;
 
 // 0x801CD790: add or remove this creature from the level's chaser list.
 void HandleChangeInUpdateStatus__9CCreatureFi(Creature* self, int leaving) {
-    fn_800D3670(self, leaving);
+    HandleChangeInUpdateStatus__6CActorFi(self, leaving);
     Level* level = self->level;
     if (!leaving)
         fn_802551F8(&level->chasers, self);
@@ -55,7 +55,7 @@ int PlayAnyModeAnimation__9CCreatureFv(Creature* self) {
     return handled;
 }
 
-bool fn_801CD944(Creature* self) { return self->ModeId() == 5; }
+bool BounceAndDamagePlayerOnCollision__9CCreatureCFv(Creature* self) { return self->ModeId() == 5; }
 
 void fn_801CD968(Creature* self) {
     HandleBeingRemovedFromLevel__6CActorFv(self);
@@ -63,7 +63,7 @@ void fn_801CD968(Creature* self) {
     fn_802551F8(&self->level->targets, self);
 }
 
-void DetectAndTargetPlayer__9CCreatureFv(Creature* self) {
+void DoInfrequentUpdate__9CCreatureFv(Creature* self) {
     if (!self->IsDead() && !self->InWater() && !(self->flags & 0x20) && fn_800518A4(self->level, &self->position))
         HandleEntryIntoWater__9CCreatureFv(self);
 }
@@ -86,7 +86,7 @@ void DoReturn__9CCreatureFv(Creature* self) { self->V76(15); }
 void DoDie__9CCreatureFv(Creature* self) { self->V76(16); }
 
 // 0x801CDDC4: choose the next mode; the counter stops endless recursion.
-void EnterApproachOrNextBestMode__9CCreatureFv(Creature* self) {
+void EnterEvadeOrNextBestMode__9CCreatureFv(Creature* self) {
     if (++lbl_802A7D10 > 5)
         self->V126();
     else if (self->surrendered)

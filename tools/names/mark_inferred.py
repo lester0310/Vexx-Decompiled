@@ -42,6 +42,8 @@ def comment(row):
     note = row["note"]
     if note.startswith("library function"):
         return LIBRARY
+    if note.startswith("override:"):
+        return INFERRED + "method from the method table; the PS2 build has it only in the base class."
     if note.startswith("class is in the PS2 build") or "class is in the PS2 build" in note:
         return INFERRED + "class from the PS2 build, method name is ours."
     if note.startswith("class and method are in the PS2 build"):
@@ -81,10 +83,16 @@ def definitions(texts):
     return found
 
 
-def place(row, found, texts, objects):
+def place(row, found, texts, objects, spelled):
     """Return the possible definitions of the row as a sorted list of (path, offset)."""
     name, address = row["name"], row["address"]
-    hits = [h for n in source_names(name) for h in found.get(n, ())]
+    written = source_names(name)
+    for own in spelled.get(name, ()):  # our source can call it something else: see its pair
+        try:
+            written |= source_names(mangle.convert(own))
+        except mangle.Unsupported:
+            written.add(own)
+    hits = [h for n in sorted(written) for h in found.get(n, ())]
     if len(hits) > 1:  # the address in the comment above it, then the file with the pair, then the parameters
         near = [h for h in hits if (ADDRESS.findall(texts[h[0]][max(0, h[1] - 600):h[1]]) or [""])[-1].lower() == address.lower()]
         hits = near or hits
@@ -99,16 +107,17 @@ def place(row, found, texts, objects):
 
 def update(rows, texts, fixups):
     """Return ({path: new text}, [names without a single definition]). Only marker lines differ."""
-    objects = {}
+    objects, spelled = {}, {}
     for obj, entries in fixups.items():
         for entry in entries:
             objects.setdefault(entry[1], set()).add(obj)
+            spelled.setdefault(entry[1], set()).add(entry[0])
     clean = {path: MARK.sub("", text) if "// Name " in text else text for path, text in texts.items()}
     found = definitions(clean)
     lines, lost, groups = {}, [], {}
     for row in sorted(rows, key=lambda r: r["address"]):
         if row["evidence"] == "INFERRED":
-            groups.setdefault(tuple(place(row, found, clean, objects)), []).append(row)
+            groups.setdefault(tuple(place(row, found, clean, objects, spelled)), []).append(row)
     for spots, group in groups.items():
         if len(spots) == len(group):  # as many overloads as definitions: they stand in the order of the addresses
             for spot, row in zip(spots, group):

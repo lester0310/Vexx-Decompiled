@@ -23,7 +23,7 @@ void ForwardInWorld__6CActorCFv(Vec3* out, const void* actor);
 void AddPhysics__6CActorFv(void* actor);
 void HandleKnocked__13CPlayerObjectFv(void* actor);
 
-void fn_8019DE8C(char* self, char* target, void* a3, int mode) {
+void KnockPlayerBack__Q28MiniGame16CMiniGameRefereeCFP13CPlayerObjectPC6CActori(char* self, char* target, void* a3, int mode) {
     Vec3 fwd;
     ForwardInWorld__6CActorCFv(&fwd, a3);
     fwd.Normalise();

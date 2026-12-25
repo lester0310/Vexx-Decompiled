@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801E1C94 (208 bytes)
-void fn_801E1C94(Creature* self) {
+void EnterAttackMode__8CWhisperFv(Creature* self) {
     AimBeyondPlayer(self, 15.0f);
 }
 }

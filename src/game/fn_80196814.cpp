@@ -4,7 +4,7 @@ extern const float lbl_8027CE24;
 
 int IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(void*, int);
 void* fn_802519C4(void*, void*);
-void fn_801978E4(void*, unsigned int);
+void AddPendingButtonPress__13CPlayerObjectFQ213CPlayerObject13ePlayerAction(void*, unsigned int);
 
 struct CVector { int unk; char* begin; char* end; };
 
@@ -38,7 +38,7 @@ void fn_80196814(void* actor)
     }
 
 end:
-    fn_801978E4(actor, selector);
+    AddPendingButtonPress__13CPlayerObjectFQ213CPlayerObject13ePlayerAction(actor, selector);
     *reinterpret_cast<float*>(p + 0xA74) = lbl_8027CE24;
 }
 }

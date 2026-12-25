@@ -746,7 +746,7 @@ float Strength__23CPlayerProximityMonitorCFv(char* self) {
     return *(float*)(self + 624);
 }
 
-int fn_801E5A8C(void* self, void* parser) {
+int ParseProperty__23CPlayerProximityMonitorFR15CTextFileParser(void* self, void* parser) {
     int handled = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80286ED8))
         handled = 1;
@@ -846,7 +846,7 @@ void fn_801E5DF4(void* self) {
     SetMode__6CActorFii(self);
 }
 
-int fn_801E5E14(void* self, void* parser) {
+int ParseProperty__8CTrackerFR15CTextFileParser(void* self, void* parser) {
     int handled = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80286FCC))
         handled = 1;
@@ -855,7 +855,7 @@ int fn_801E5E14(void* self, void* parser) {
     return handled;
 }
 
-void fn_801E5E7C(char* self, float dt) {
+void Update__8CTrackerFf(char* self, float dt) {
     int advance = 0;
     if (*(int*)(self + 616)) {
         void* list = *(void**)(self + 504);

@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801F3208 (2120 bytes)
-void fn_801F3208(ShimmerEffect* self) {
+void PostRender__17CShimmerEffectPS2Fv(ShimmerEffect* self) {
     if (!self->IsActive())
         return;
     ScreenBitmap* target = getRenderTarget();
@@ -105,7 +105,7 @@ void fn_801F3208(ShimmerEffect* self) {
 }
 
 // 0x801F3A50 (2100 bytes)
-void fn_801F3A50(ShimmerEffect* self) {
+void PostRenderAfterOverlays__17CShimmerEffectPS2Fv(ShimmerEffect* self) {
     if (!self->IsActive())
         return;
     ScreenBitmap* target = getRenderTarget();

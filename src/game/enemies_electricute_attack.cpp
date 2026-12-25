@@ -18,7 +18,7 @@ void AdvanceApproachMode__9CBlastBugFf(Electricute* self) {
 }
 
 // 0x801C1DC8 (280 bytes)
-void fn_801C1DC8(Electricute* self) {
+void EnterFlankMode__9CBlastBugFv(Electricute* self) {
     if (self->chargeTime < 0.0f) {
         self->chargeTime = 0.0f;
         self->chargeAnimation = 12;

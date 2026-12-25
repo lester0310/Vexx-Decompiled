@@ -11,7 +11,7 @@ void EnterDieMode__13CFlemblossom2Fv(Creature* self) {
 }
 
 // 0x801D0618 (232 bytes)
-void fn_801D0618(Creature* self, Attacker* player) {
+void HandleCollisionWithPlayer__8CFlopperFR6CActorRC10CCollision(Creature* self, Attacker* player) {
     if (player->bounceKind == 2) {
         self->dying = 1;
         SetHealth__6CActorFfii(self, 1, 1, 0.0f);

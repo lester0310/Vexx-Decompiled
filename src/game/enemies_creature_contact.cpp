@@ -31,7 +31,7 @@ void sym_CCreature_PlayerBounceOffOfHeadEffect(Creature* self, PlayerActor* play
 
 // 0x801C84A0 (1048 bytes)
 // The player touches the creature: bounce off its head, be hurt, or be pushed away.
-void fn_801C84A0(Creature* self, PlayerActor* player) {
+void HandleCollisionWithPlayer__9CCreatureFR6CActorRC10CCollision(Creature* self, PlayerActor* player) {
     if (player->bounceKind == 2 && !IsKind(self, 64)) {
         self->dying = 1;
         SetHealth__6CActorFfii(self, 1, 1, 0.0f);

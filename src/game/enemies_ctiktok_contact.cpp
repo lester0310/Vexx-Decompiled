@@ -10,7 +10,7 @@ struct Player : Creature {
 
 extern "C" {
 // 0x801E11D0 (312 bytes)
-void HandleBeingHurt__7CTikTokFv(Creature* self, Player* other) {
+void HandleCollisionWithPlayer__7CTikTokFR6CActorRC10CCollision(Creature* self, Player* other) {
     if (other->suit == 2) {
         self->dying = 1;
         SetHealth__6CActorFfii(self, 1, 1, 0.0f);
@@ -25,7 +25,7 @@ void HandleBeingHurt__7CTikTokFv(Creature* self, Player* other) {
 }
 
 // 0x801E1308 (168 bytes)
-void HandleAttackFromPlayer__7CTikTokFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(Creature* self) {
+void HandleBeingHurt__7CTikTokFv(Creature* self) {
     if (Mode(self) == 12)
         self->V107();
     else if (Mode(self) != 5 && Mode(self) != 19)

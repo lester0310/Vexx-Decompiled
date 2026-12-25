@@ -11,7 +11,7 @@ void fn_801D3518(void* sub, void* player);
 float ComputeAngleBetween__13CAngleBetweenCFv(void* sub);
 void AttemptAttack__Q26Bosses12CMonsterYabuFv(void* self);
 
-void fn_801BA418(char* self) {
+void AdvanceApproachMode__Q26Bosses12CMonsterYabuFf(char* self) {
     if (lbl_8031EB1C == 0) {
         float* pDst = &lbl_8031EB18;
         float r = lbl_802829F4;

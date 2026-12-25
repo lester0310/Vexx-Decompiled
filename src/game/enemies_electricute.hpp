@@ -100,7 +100,7 @@ void End__6CActorFv(ActorBase*);
 void fn_801BC54C(Creature*);
 void fn_801BCA50(int, int);
 ActorBase* FindFirstInstance__10CLightningFPC6CActor(ActorBase*);
-int fn_801C5EF8(Creature*);
+int EnterAttackOrNextBestMode__9CCreatureFv(Creature*);
 void CommonStunSetup__9CCreatureFv(Creature*);
 void HandleChangeInUpdateStatus__9CCreatureFi(Creature*, int);
 int IsOutsideLeashRange__9CCreatureCFv(Creature*);

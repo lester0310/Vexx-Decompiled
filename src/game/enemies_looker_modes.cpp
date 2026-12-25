@@ -4,7 +4,7 @@
 #include "game/enemies_stalkers.hpp"
 
 extern "C" {
-void fn_801C84A0(Creature*, Attacker*);
+void HandleCollisionWithPlayer__9CCreatureFR6CActorRC10CCollision(Creature*, Attacker*);
 // 0x801DE38C (12 bytes)
 const void* ModeTable__6CSharkCFv() {
     return lbl_80285C28;
@@ -50,27 +50,27 @@ void HandleAllResourcesLoaded__6CSharkFP9CGeometry(Creature* self, int a) {
 }
 
 // 0x801DE534 (76 bytes)
-void HandleBeingHurt__9CCreatureFv(Creature* self, Attacker* attacker) {
-    fn_801C84A0(self, attacker);
+void HandleCollisionWithPlayer__6CSharkFR6CActorRC10CCollision(Creature* self, Attacker* attacker) {
+    HandleCollisionWithPlayer__9CCreatureFR6CActorRC10CCollision(self, attacker);
     self->V117(1.0f);
 }
 
 // 0x801DE580 (40 bytes)
-void fn_801DE580(Creature* self) {
+void TurnOnCollisionWithPlayer__6CSharkFv(Creature* self) {
     self->collisionKinds |= 8;
     self->settings548 &= ~8;
     self->value928 = 0.0f;
 }
 
 // 0x801DE5A8 (32 bytes)
-void TurnOnCollisionWithPlayer__6CSharkFv(Creature* self, float value) {
+void TurnOffCollisionWithPlayer__6CSharkFf(Creature* self, float value) {
     self->value928 = value;
     self->collisionKinds &= ~8;
     self->settings548 |= 8;
 }
 
 // 0x801DE5C8 (200 bytes)
-void HandleCollisionWithPlayer__6CSharkFR6CActorRC10CCollision(Creature* self) {
+void EnterModeAfterCollisionWithPlayer__6CSharkFR6CActor(Creature* self) {
     if (self->ModeId() == 5) {
         self->value1308 = self->attackTime.Pick();
         self->V76(12);

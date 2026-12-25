@@ -15,16 +15,16 @@ void __dt__18CSnapshotEffectPS2Fv(Argument0_fn_801F46D4* argument0, int argument
     __dt__15CSnapshotEffectFv(argument0, argument1);
 }
 
-void fn_801F4704() {
+void PreRender__18CSnapshotEffectPS2Fv() {
 }
 
-void fn_801F4708() {
+void PostRender__18CSnapshotEffectPS2Fv() {
 }
 
-void fn_801F470C() {
+void SetTextureForRender__18CSnapshotEffectPS2FP8x_bitmap() {
 }
 
-void fn_801F4710() {
+void FinishUsingMaterial__18CSnapshotEffectPS2Fv() {
     if (lbl_802A7E40 == 0) {
         fn_801F6D08();
     }

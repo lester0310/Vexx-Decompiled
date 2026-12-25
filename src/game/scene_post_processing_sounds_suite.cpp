@@ -875,7 +875,6 @@ void CWaterWarpFullscreenEffect::PostRender() {
 }
 
 // 0x8007E588: moves the ripples
-// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CWaterWarpFullscreenEffect::Update() {
     if (state == StateOn || !users.empty()) {
         int count = (columns + 1) * (rows + 1);

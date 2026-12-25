@@ -96,7 +96,7 @@ That test has a limit: it cannot see mistakes in a family of functions that has 
 These checks are part of the grade now. About 50 random names were also read against our source. None contradicted the code. 70 functions named `__dt__...` have the hidden parameter that GCC gives a
 destructor: a second proof for them.
 
-**Left out on purpose:** the 1,726 `weak` suggestions (about 90% right in the test, too low), file initialisers (`__sinit_...`, step 6), names with PS2 hardware types for classes that the GameCube has of its own
+**Left out on purpose at first:** the 1,726 `weak` suggestions (about 90% right in the test; see the next section), file initialisers (`__sinit_...`, step 6), names with PS2 hardware types for classes that the GameCube has of its own
 (`PS2MemoryUnitManager`, `CPs2Joystick`), and `PermuteText`, which was suggested twice.
 
 **Found on the way:** a start-up stub is called `_GLOBAL_.I.<first symbol of the file>`, so its pair must change with that symbol. `rename.py` does this now. Before, the link failed with code 99.
@@ -105,12 +105,29 @@ destructor: a second proof for them.
 `// Name from the official library, ...` for the six library functions. The owner asked for it on 2026-12-25, so that a port does not take our names for the original ones.
 `mark_inferred.py` writes these lines from `names.tsv`; `rename.py` calls it, and `tests/test_names.py` fails when a line is missing or out of date.
 
+## Result of the weak suggestions (2026-12-25)
+
+All 1,726 weak suggestions were read, and the matcher was run again after them. **It has converged: it has no open suggestion left.** Now 6,695 of 10,715 functions
+have a real name (62%); 4,020 still have an address. `main.dol` equals retail after every batch, and the 10,698 exact functions are unchanged.
+
+- **How they were read:** for each function its parameters, our comment, its first lines, its texts and calls, next to the suggested name. Functions with a doubt were opened.
+  This is less than a full comparison with the PS2 code, so these rows are `medium` in `names.tsv`.
+- **Neighbours help.** A weak suggestion whose neighbours are also neighbours in the PS2 build was right in 97% of the test cases, without that in about 70%.
+- **Container functions** (`x_std::vector`, `list`, `TResourceManager`) have the same code for every element type, so reading cannot settle the type. Placed by their callers they were
+  right in 149 of 149 tests. They were accepted when our code does the same operation.
+- **Turned down: 374.** `tools/names/rejected.tsv` has each one with its reason, and `verify_names.py --suggest` leaves them out. Do not check them again without new evidence.
+- **Method tables of the game as a check.** In related classes the same slot is the same method. This showed that `DetectAndTargetPlayer` sits in slot 97 of the PS2 enemy tables but in slot 117 of
+  ours, so that 20 names of `CCreature` and its subclasses were one slot off, and that a subclass that overrides a method had the name of the base class. All are corrected.
+  `verify_names.py --slots` finds such names, and a test runs it. The slots also gave 106 new names: the method from the slot, the class from the table, and exactly that function in the PS2 build.
+- **Reading found names that the matcher had put one function off:** the constructors of three camera behaviours, `CCollisionTestTask::Set`, and `NewParticle`, `NewEmitter` and `NewEmitterSimple`,
+  of which one was wrong since before the naming phase.
+
 ### What comes next
 
-1. The `weak` suggestions need reading, function by function. Most are right. The list is in `analysis-notes/runs/ps2-name-suggestions-2026-12-25.tsv` (not in Git; `verify_names.py --suggest` makes it again).
-2. Step 7, by the owner's wish of 2026-12-25: first recover all names that the PS2 build can give. After that, the remaining functions get a name that describes what they do instead of
-   `fn_XXXXXXXX`, marked as `INFERRED` with the comment above.
-3. Step 5 (classes, fields, data) needs the owner's go-ahead. It can change registers, so every file needs its matching check.
+1. The 4,020 functions without a name have no usable counterpart in the PS2 build, or it was turned down. For about 240 of them the method is known from the slot
+   in the method table, also where the PS2 build has no such override: use that name first. By the owner's wish of 2026-12-25 they get a name that describes what they do instead
+   of `fn_XXXXXXXX` (step 7), marked as `INFERRED` with the comment above. It starts only with the owner's go-ahead.
+2. Step 5 (classes, fields, data) also needs the go-ahead. It can change registers, so every file needs its matching check.
 
 ## Where we are (measured on 2026-12-24)
 

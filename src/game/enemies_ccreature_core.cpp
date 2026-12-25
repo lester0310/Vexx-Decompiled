@@ -167,20 +167,20 @@ void ApplyTouchDamageToPlayer__9CCreatureFR6CActori(Creature* self, Creature* ot
     }
 }
 
-void fn_801CE574(Creature* self, int, int value) { self->word916 = value; }
+void HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(Creature* self, int, int value) { self->word916 = value; }
 
-void fn_801CE57C(Creature* self) {
+void HandleBeingHurt__9CCreatureFv(Creature* self) {
     if (!self->dying)
         self->V107();
 }
 
-void fn_801CE5C0(Creature* self) {
+void TurnOnCollisionWithPlayer__9CCreatureFv(Creature* self) {
     self->collisionKinds |= 8;
     self->collisionMask &= ~8;
     self->value928 = 0.0f;
 }
 
-void TurnOnCollisionWithPlayer__9CCreatureFv(Creature* self, float value) {
+void TurnOffCollisionWithPlayer__9CCreatureFf(Creature* self, float value) {
     self->value928 = value;
     self->collisionKinds &= ~8;
     self->collisionMask |= 8;

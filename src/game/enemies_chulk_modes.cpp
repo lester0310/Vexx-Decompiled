@@ -68,7 +68,7 @@ int BounceAndDamagePlayerOnCollision__5CHulkCFv() {
 int EnterApproachOrNextBestMode__5CHulkFv(Creature* self) {
     Creature* player = Player(self);
     if (!IgnoreThisTarget__9CCreatureCFRC6CActor(self, player) && player->InvulnerableTime() < 0.0001f)
-        return EnterFlankOrNextBestMode__9CCreatureFv(self);
+        return EnterApproachOrNextBestMode__9CCreatureFv(self);
     return self->V76(2);
 }
 

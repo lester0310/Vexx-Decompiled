@@ -92,7 +92,7 @@ void fn_80226AA8(ActorOwner* self) {
 
 DEFINE_RESOURCE_WAIT(fn_80226AF0, lbl_8025B0AC)
 
-DEFINE_RESOURCE_UNLOAD(fn_80226BF0, fn_80226AF0, __dt__8x_bitmapFv)
+DEFINE_RESOURCE_UNLOAD(Unload__27TResourceManager_8x_bitmap_FUi, fn_80226AF0, __dt__8x_bitmapFv)
 
 void erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FUiUi(x_std::vector<HandleA>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 

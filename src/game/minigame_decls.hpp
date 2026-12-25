@@ -308,10 +308,10 @@ void Display__30CRadialBlurFullscreenEffectPS2Fv(TintedBlurEffect* self);
 void Display__30CMotionBlurFullscreenEffectPS2Fffffffff(MotionBlurEffect* self, float u0, float v0, float u1, float v1, float width, float height, float x, float y);
 void Display__34CPrismEdgedBlurFullscreenEffectPS2Fffffffff(TintedBlurEffect* self, float u0, float v0, float u1, float v1, float width, float height, float x, float y);
 void fn_801F2BAC(TintedBlurEffect* self, float u0, float v0, float u1, float v1, float width, float height, float x, float y);
-void fn_801F3208(ShimmerEffect* self);
-void fn_801F3A50(ShimmerEffect* self);
-void fn_801F43CC(SnapshotEffect* self);
-void fn_801F43F8();
+void PostRender__17CShimmerEffectPS2Fv(ShimmerEffect* self);
+void PostRenderAfterOverlays__17CShimmerEffectPS2Fv(ShimmerEffect* self);
+void PreRender__17CShimmerEffectPS2Fv(SnapshotEffect* self);
+void SetupToUseMaterial__18CSnapshotEffectPS2Fv();
 void fn_801F4508(SnapshotEffect* self);
 }
 

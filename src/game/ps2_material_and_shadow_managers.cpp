@@ -514,7 +514,7 @@ extern "C" int NewMaterialFromBitmap__19CPS2MaterialManagerFP8x_bitmapP8x_bitmap
 }
 
 // 0x80200A34 (104 bytes): Light
-extern "C" int fn_80200A34(CPS2MaterialManager* self, const Matrix* world, int type) {
+extern "C" int Light__19CPS2MaterialManagerFPC7matrix49mesh_typeP7vector4P7vector4(CPS2MaterialManager* self, const Matrix* world, int type) {
     int visible = 1;
     if (self->Shadows())
         visible = self->Shadows()->IsDrawing() == 0;
@@ -703,7 +703,7 @@ void fn_802013F8(CPS2ShadowManager* self) {
 }
 
 // 0x80201714 (1284 bytes): points the view of the light at the middle of what the camera sees
-// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+// Name INFERRED (not recovered): method from the method table; the PS2 build has it only in the base class.
 void CPS2ShadowManager::SetTarget(int, ShadowTarget* camera) {
     if (camera->changed) {
         camera->Follow(camera->GetActor());
@@ -760,7 +760,7 @@ void CPS2ShadowManager::SetTarget(int, ShadowTarget* camera) {
 CPS2ShadowManager::~CPS2ShadowManager() { DestroyBitmap(); }
 
 // 0x80201C60 (196 bytes)
-// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+// Name INFERRED (not recovered): method from the method table; the PS2 build has it only in the base class.
 void CPS2ShadowManager::End() {
     if (disabled == 0) {
         int left, top, right, bottom;
@@ -778,7 +778,6 @@ void CPS2ShadowManager::End() {
 }
 
 // 0x80201D24 (184 bytes)
-// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CPS2ShadowManager::CreateBitmap() {
     bitmap = new ShadowBitmap;
     int size = GXGetTexBufferSize(width, height, 0, 0, 0);
@@ -788,7 +787,6 @@ void CPS2ShadowManager::CreateBitmap() {
 }
 
 // 0x80201DDC (84 bytes)
-// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CPS2ShadowManager::DestroyBitmap() {
     if (bitmap) {
         VRAM_UnRegister__FR8x_bitmap(bitmap);

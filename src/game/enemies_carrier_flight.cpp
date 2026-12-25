@@ -8,7 +8,7 @@ extern "C" {
 void DetectAndTargetPlayer__6CFlinkFv(Creature* self) {
     if (self->ModeId() != 5 && IsAttackable(Player(self))) {
         if (DropPoint(self))
-            fn_801C693C(self);
+            DetectAndTargetPlayer__9CCreatureFv(self);
         else
             LogWarning__5CGameFPCce(_g_JinxedGame, "No specified drop-point actor for Flink. You should be using the FlinkAndDropPoint actor Group");
     }

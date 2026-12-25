@@ -35,7 +35,7 @@ void End__13CShadowMinionFv(Creature* self) {
 }
 
 // 0x801DCD48 (104 bytes)
-int fn_801DCD48(Creature* self, TextFileParser* parser) {
+int ParseProperty__13CShadowMinionFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285B20))
         parsed = 1;
@@ -45,16 +45,16 @@ int fn_801DCD48(Creature* self, TextFileParser* parser) {
 }
 
 // 0x801DCDB0 (72 bytes)
-void fn_801DCDB0(Creature* self, int a, int b, float* speed) {
+void HandleAttackFromPlayer__13CShadowMinionFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(Creature* self, int a, int b, float* speed) {
     if (self->ModeId() == 6)
         *speed = 0.0f;
-    fn_801CE574(self, a, b, speed);
+    HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(self, a, b, speed);
 }
 
 // 0x801DCDF8 (60 bytes)
-void HandleAttackFromPlayer__13CShadowMinionFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(Creature* self) {
+void HandleBeingHurt__13CShadowMinionFv(Creature* self) {
     if (self->ModeId() != 6)
-        fn_801CE57C(self);
+        HandleBeingHurt__9CCreatureFv(self);
 }
 
 // 0x801DCE34 (8 bytes)
@@ -68,7 +68,7 @@ bool ShouldIgnoreObstacleHandling__13CShadowMinionCFv(Creature* self) {
 }
 
 // 0x801DCE98 (56 bytes)
-void fn_801DCE98(Creature* self) {
+void EnterRecoverOrNextBestMode__13CShadowMinionFv(Creature* self) {
     self->V76(6);
 }
 
@@ -198,11 +198,11 @@ void ExitEvadeMode__13CShadowMinionFv(Creature* self) {
 }
 
 // 0x801DD4B8 (4 bytes)
-void fn_801DD4B8() {
+void EnterIdleAttackMode__13CShadowMinionFv() {
 }
 
 // 0x801DD4BC (180 bytes)
-void fn_801DD4BC(Creature* self) {
+void AdvanceIdleAttackMode__13CShadowMinionFf(Creature* self) {
     if (Player(self)->InvulnerableTime() == 0.0f) {
         if (self->V120())
             self->V103();
@@ -212,13 +212,13 @@ void fn_801DD4BC(Creature* self) {
 }
 
 // 0x801DD570 (4 bytes)
-void fn_801DD570() {
+void ExitIdleAttackMode__13CShadowMinionFv() {
 }
 
 // 0x801DD574 (136 bytes)
-void fn_801DD574(Creature* self) {
+void EnterAttackOrNextBestMode__13CShadowMinionFv(Creature* self) {
     if (!(Player(self)->InvulnerableTime() > 0.0f))
-        fn_801C5EF8(self);
+        EnterAttackOrNextBestMode__9CCreatureFv(self);
     else
         self->V76(23);
 }

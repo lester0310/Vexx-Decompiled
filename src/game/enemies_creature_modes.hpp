@@ -67,7 +67,7 @@ float fn_801CC9C4(Creature*);
 bool fn_801CD7E8(Creature*);
 int ParseProperty__9CCreatureFR15CTextFileParser(Creature*, TextFileParser*);
 void ApplyTouchDamageToPlayer__9CCreatureFR6CActori(Creature*, Creature*, int);
-void fn_801CE574(Creature*, int, int, float*);
+void HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(Creature*, int, int, float*);
 void EnterRecoverMode__9CCreatureFv(Creature*);
 void ResetTargets__10CGeneralAiFv(Creature*);
 void fn_801D3518(ActorTarget*, Creature*);

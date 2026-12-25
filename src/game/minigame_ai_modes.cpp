@@ -12,7 +12,7 @@ int fn_801F08D8(AiChaseMode* self, MinigameAi* ai) {
     if (fn_80198354(ai->body)) {
         clearSteps(ai->steps);
         AiSteps_Add(&ai->steps, AiStep(0, 0.1f));
-    } else if (!fn_801F0538(ai) && !fn_8019ED20(game, ai->body)) {
+    } else if (!fn_801F0538(ai) && !IsPlayerStunned__Q28MiniGame16CMiniGameRefereeCFP6CActor(game, ai->body)) {
         AiBody* body = ai->body;
         if (!body->isIt)
             return 0;

@@ -22,7 +22,7 @@ void UncompressedCacheMiss__Q25Morph12CMorphStreamFiR14CMemoryManagerRQ221Uncomp
 float* GetUncompressedFrame__Q25Morph12CMorphStreamCFi(MorphStream* stream, int frame) {
     int block = frame / stream->blockFrames;
     frame -= block * stream->blockFrames;
-    char* data = fn_800FD858(lbl_802A6348, GetCacheID__Q25Morph12CMorphStreamCFv(stream), block, fn_800FCBC4, stream);
+    char* data = GetUncompressedData__Q221UncompressedAnimation6CCacheCFUiiPFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo_vPv(lbl_802A6348, GetCacheID__Q25Morph12CMorphStreamCFv(stream), block, fn_800FCBC4, stream);
     return reinterpret_cast<float*>(data) + frame * stream->count;
 }
 

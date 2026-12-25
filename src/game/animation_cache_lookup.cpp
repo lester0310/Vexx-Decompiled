@@ -31,7 +31,7 @@ static inline int reserveEntry(AnimationCache* cache) {
     return slot;
 }
 
-extern "C" void fn_800FD594(AnimationCache* cache, void* key, unsigned index,
+extern "C" void GetUncompressedFrame__Q221UncompressedAnimation6CCacheCFUiiiiiPFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo_vPvRQ221UncompressedAnimation18CUncompressedFrame(AnimationCache* cache, void* key, unsigned index,
     int frame, int rotations, int translations, LoadBlocks load, void* context, AnimationFrame* out) {
     ++cache->requests;
     CacheEntry* entry = findEntry(cache, key, index);
@@ -63,7 +63,7 @@ extern "C" void fn_800FD594(AnimationCache* cache, void* key, unsigned index,
     cache->recent = entry;
 }
 
-extern "C" char* fn_800FD858(AnimationCache* cache, void* key, unsigned index,
+extern "C" char* GetUncompressedData__Q221UncompressedAnimation6CCacheCFUiiPFPviR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo_vPv(AnimationCache* cache, void* key, unsigned index,
     LoadBlocks load, void* context) {
     ++cache->requests;
     CacheEntry* entry = findEntry(cache, key, index);

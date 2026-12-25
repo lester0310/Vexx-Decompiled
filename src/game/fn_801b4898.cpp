@@ -16,7 +16,7 @@ static inline int parse_base(void* self, void* parser) {
     return res;
 }
 
-extern "C" int fn_801B4898(void* self, void* parser) {
+extern "C" int ParseProperty__Q26Bosses6CSumo1FR15CTextFileParser(void* self, void* parser) {
     int res = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80281BF0)) {
         res = 1;

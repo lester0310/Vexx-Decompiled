@@ -32,7 +32,7 @@ void Update__8CSnickerFf(Creature* self, float time) {
 }
 
 // 0x801E2198 (164 bytes)
-bool fn_801E2198(Creature* self) {
+bool BounceAndDamagePlayerOnCollision__8CSnickerCFv(Creature* self) {
     bool result = false;
     if (Mode(self) == 20 || IsDangerous(self))
         result = true;

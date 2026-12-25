@@ -2,7 +2,7 @@ extern "C" {
 extern const float lbl_8027CE28[20];
 
 int IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(void*, int);
-void fn_801978E4(void*, unsigned int);
+void AddPendingButtonPress__13CPlayerObjectFQ213CPlayerObject13ePlayerAction(void*, unsigned int);
 
 void fn_801968D4(void* actor)
 {
@@ -17,6 +17,6 @@ void fn_801968D4(void* actor)
         selector = 2;
     }
 
-    fn_801978E4(actor, selector);
+    AddPendingButtonPress__13CPlayerObjectFQ213CPlayerObject13ePlayerAction(actor, selector);
 }
 }

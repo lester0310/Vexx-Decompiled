@@ -111,12 +111,12 @@ void fn_801E3794(int, unsigned short);
 void EnterSwoopAttackMode__8CSnickerFv(Creature*);
 void AdvanceSwoopAttackMode__8CSnickerFf(Creature*);
 void ExitSwoopAttackMode__8CSnickerFv(Creature*);
-void fn_801E3C94(Flink*);
-void fn_801E3D08(Flink*, float);
-void fn_801E3DD4(Creature*);
-void fn_801E3DD8(Creature*);
-void fn_801E3DDC(Creature*);
-void fn_801E3EB0(Creature*);
+void EnterSwingAxeMode__10CYabuGuardFv(Flink*);
+void AdvanceSwingAxeMode__10CYabuGuardFf(Flink*, float);
+void ExitSwingAxeMode__10CYabuGuardFv(Creature*);
+void EnterPullAxeMode__10CYabuGuardFv(Creature*);
+void AdvancePullAxeMode__10CYabuGuardFf(Creature*);
+void ExitPullAxeMode__10CYabuGuardFv(Creature*);
 }
 
 // Brings an actor back when the camera does not see its place any more.

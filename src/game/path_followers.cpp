@@ -633,7 +633,6 @@ void CPathFollower::GoToNode(int node) {
 
 CPrecisePathFollower::CPrecisePathFollower() { SetDefaults(); }
 
-// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CPrecisePathFollower::SetDefaults() {
     m_value60 = 0;
     m_useCenter = 0;

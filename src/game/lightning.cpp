@@ -300,7 +300,7 @@ void GetHotPoint__6CActorCFiR7matrix4(const CActor*, int, matrix4&);
 void Update__6CActorFf(CActor*, float);
 void End__6CActorFv(CActor*);
 void Begin__6CActorFv(CActor*);
-void fn_800D3670(CActor*, int);
+void HandleChangeInUpdateStatus__6CActorFi(CActor*, int);
 int ParseProperty__6CActorFR15CTextFileParser(CActor*, CTextFileParser&);
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser&, void*, const CProperty*);
 CParticle* SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7vector3RC7radian3iUi(
@@ -585,6 +585,6 @@ extern "C" {
 inline void fn_800E1F44(CLightning* self, int active) {
     if (!active)
         x_std::for_each(self->branches.begin(), self->branches.end(), CLightning::KillSwoosh);
-    fn_800D3670(self, active);
+    HandleChangeInUpdateStatus__6CActorFi(self, active);
 }
 }

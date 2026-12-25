@@ -84,7 +84,7 @@ void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
 float fn_800D55A0(CActor*, const vector3&); // angle to turn to face a point
 void fn_801936B4(CPlayerObject*, int);
 int fn_80198354(CPlayerObject*);
-void Update__11CBaseVexxAIFf(CActor*, float);
+void Update__Q28MiniGame17CJinxedMiniGameAIFf(CActor*, float);
 void fn_802524F0(CTimerList*, const CTimer&);
 CActor* __cl__Ct8safe_ptr1Z6CActor(const safe_ptr*);
 }
@@ -174,7 +174,7 @@ struct CPlayerMover : CActor {
 extern "C" void fn_8019B070(CPlayerMover* self, float dt) {
     CPlayerObject* player = self->m_player;
     SetPosition__6CActorFRC7vector3(self, player->Position());
-    Update__11CBaseVexxAIFf(self, dt);
+    Update__Q28MiniGame17CJinxedMiniGameAIFf(self, dt);
     if (self->m_timeLimit >= 0.0f && (self->m_time += dt) > self->m_timeLimit) {
         player->Angles().y += fn_800D55A0(player, self->m_lookAt);
         SetPosition__6CActorFRC7vector3(player, vector3(0.0f, player->Position().y, 0.0f));

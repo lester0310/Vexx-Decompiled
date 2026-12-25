@@ -16,7 +16,7 @@ void Display__29CWaterWarpFullscreenEffectPS2Fv(WaterWarp* self) {
         }
     }
     if (self->state - 1 <= 1 || (!self->cameras.empty() && count > 0)) {
-        Update__26CWaterWarpFullscreenEffectFv(self);
+        Simulation__26CWaterWarpFullscreenEffectFv(self);
         const ScreenBitmap* bitmap = reinterpret_cast<const ScreenBitmap*>(ENG_GetRenderTarget__Fv());
         MATERIALS->ActivateMaterial(MATERIALS->defaultMaterial, 0, 0, 0.0f);
         DRAW_SetMode__FUi(0x5333333);

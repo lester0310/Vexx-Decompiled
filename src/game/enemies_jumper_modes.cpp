@@ -48,7 +48,7 @@ TwoVectorTable* Make__8CFlopperFPCcPCcPCc(int type, int name, int file) {
 }
 
 // 0x801D172C (4 bytes)
-void fn_801D172C() {
+void EnterModeAfterCollisionWithPlayer__8CFlopperFR6CActor() {
 }
 
 // 0x801D1730 (8 bytes)
@@ -61,7 +61,7 @@ void HandleAttackFromPlayer__8CFlopperFR13CPlayerObjectQ213CPlayerAttack16Player
     int mode = self->ModeId();
     if (!(mode >= 19 && mode <= 22) && mode != 10)
         *damage = 0.0f;
-    fn_801CE574(self, kind, number, damage);
+    HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(self, kind, number, damage);
 }
 
 // 0x801D178C (104 bytes)
@@ -72,12 +72,12 @@ int SetMode__8CFlopperFi(Creature* self, int mode) {
 }
 
 // 0x801D17F4 (16 bytes)
-void EnterModeAfterCollisionWithPlayer__8CFlopperFR6CActor(Creature* self) {
+void TurnOnCollisionWithPlayer__8CFlopperFv(Creature* self) {
     self->settings548 &= ~8;
 }
 
 // 0x801D1804 (16 bytes)
-void TurnOnCollisionWithPlayer__8CFlopperFv(Creature* self) {
+void TurnOffCollisionWithPlayer__8CFlopperFf(Creature* self) {
     self->settings548 |= 8;
 }
 
