@@ -65,7 +65,7 @@ tools/decomp-permuter/nonmatchings/
 # Local agent scratch & reference assets
 .agents/
 .github/copilot-instructions.md
-tools/ref/
+tools/ref
 tools/scratch/
 graphify-out/
 
