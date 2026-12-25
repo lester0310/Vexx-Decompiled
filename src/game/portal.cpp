@@ -803,8 +803,10 @@ inline void PreTranslate(matrix4& m, const vector3& v) {
 
 // INFERRED: the name. The position is written through a reference; a plain assignment gives other registers.
 static inline void CopyPosition(const CActor& a, vector3& to) { to = a.position; }
+// INFERRED: the name. The pointer is passed by reference: retail does not reuse the address of this first read for the later ones.
+static inline vector3 PositionOf(const CActor* const& actor) { return actor->position; }
 // Draws what is seen through the portal: into a texture (Snapshot), as a mirror, or from the target portal.
-// DRAFT: 1797 of 1797 instructions; one address near the top is kept in a register where retail computes it again.
+// NEAR MATCH: 1797 of 1797 instructions, 40 differ in register numbers and the order of two stores.
 extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
     void* targetPlanes = 0;
     CSceneRenderer* targetRenderer = 0;
@@ -830,7 +832,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
     }
     vector3 portalPosition;
     vector3 savedPosition;
-    vector3 position = camera.Position();
+    vector3 position = PositionOf(&camera);
     portalPosition = self->position;
     const CPlane* plane = 0;
     camera.Inverse();

@@ -2203,3 +2203,9 @@ When a script counts differences, compare the total, not a shortened list: a lis
   the two only if no call is between them, and sched1 moves the result up.
 - **A pointer increment stays next to a reduced address in a loop:** the address has no benefit for loop.c. A second use inside the loop (local `const T* p = &b;` in the inline helper) removes the increment.
 - **Order of the `addi` at the end of a loop:** it follows the order in the `for` header, with the addresses that belong to a counter directly after that counter. Try `++pointer, ++i`.
+
+## An address is computed a second time (`mr` in ours, `addi rX,rObj,off` in retail; `portal`, 2026-12-24)
+
+gcse joins two reads of `object.field` when both use the same pointer register. If retail computes the address again, the first read went through a pointer that was still in "memory" for cse:
+an inline function with the parameter `const T* const& pointer`, or a small wrapper object. `static inline vector3 PositionOf(const CActor* const& a) { return a->position; }`, `position = PositionOf(&camera);`.
+Do not pass a function parameter itself this way (`PositionOf(self)`): that puts it on the stack (frame 8 bytes too large).
