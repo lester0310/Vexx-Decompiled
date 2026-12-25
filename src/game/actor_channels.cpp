@@ -30,7 +30,7 @@ extern "C" {
 ChannelActor* __opP6CActor__Ct8safe_ptr1Z6CActor(DriverRef*);
 ChannelActor* __cl__Ct8safe_ptr1Z6CActor(DriverRef*);
 void* __nw__19CGameClassAllocatorUi(unsigned);
-ActorChannels* fn_800FE04C(void*);
+ActorChannels* __ct__24CActorChannelConnectionsFv(void*);
 void __dt__24CActorChannelConnectionsFv(ActorChannels*, int);
 void __dt__18CMachineConnectionFv(MachineConnection*, int);
 void fn_8023EF0C(ConnectionList<MachineConnection*>*, MachineConnection* const&);
@@ -54,7 +54,7 @@ ChannelActor* DrivenMachinePart__6CActorCFi(const ChannelActor* a, int index) {
 void fn_800D4D5C(ChannelActor* a, MachineConnection* part) {
     if (part) {
         if (!a->connections) {
-            ActorChannels* list = fn_800FE04C(__nw__19CGameClassAllocatorUi(sizeof(ActorChannels)));
+            ActorChannels* list = __ct__24CActorChannelConnectionsFv(__nw__19CGameClassAllocatorUi(sizeof(ActorChannels)));
             if (a->connections) __dt__24CActorChannelConnectionsFv(a->connections, 3);
             a->connections = list;
         }

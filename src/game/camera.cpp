@@ -235,7 +235,7 @@ const char* fn_800DD8C8() { return lbl_802A62F8; }
 void fn_800DD8D4() {}
 
 // 0x800DD8D8 (76 bytes): __ct__7CCameraFv
-CCamera* fn_800DD8D8(CCamera* self) {
+CCamera* __ct__7CCameraFv(CCamera* self) {
     __ct__6CActorFv_800BA1C4(self);
     self->methods = lbl_802AB3A8;
     __ct__4viewFv(&self->cameraView);
@@ -253,7 +253,7 @@ CCamera* fn_800DD924(CCamera* self, const char* name, const char* type, const ch
 }
 
 // 0x800DD970 (80 bytes): __dt__7CCameraFv
-void fn_800DD970(CCamera* self, int flags) {
+void __dt__7CCameraFv(CCamera* self, int flags) {
     self->methods = lbl_802AB3A8;
     __dt__4viewFv(&self->cameraView, 2);
     __dt__6CActorFv(self, flags);

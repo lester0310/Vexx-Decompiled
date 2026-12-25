@@ -16,7 +16,7 @@ extern const float lbl_80282404; // 16.0f
 extern const float lbl_80282408; // 1e-25f
 extern const float lbl_8028240C; // 0.6f
 
-void fn_800BCCFC(void* self);
+void Begin__6CActorFv(void* self);
 float x_frand__Fff(float lo, float hi);
 void x_sincos__FfRfRf(float angle, float* s, float* c);
 char* Player__6CLevelCFi(void* level, int idx);
@@ -26,7 +26,7 @@ float x_1oversqrt__Ff(float x);
 void SetPosition__6CActorFRC7vector3(void* actor, const Vec3* pos);
 void AddPhysics__6CActorFv(void* actor);
 char* __opP6CActor__Ct8safe_ptr1Z6CActor(const void* sp);
-void fn_800BC8E4(void* self, float delay);
+void SetHideTime__6CActorFf(void* self, float delay);
 
 void fn_801B7978(char* self) {
     struct {
@@ -37,7 +37,7 @@ void fn_801B7978(char* self) {
     } loc;
 
     const float* pHeight = &lbl_802823EC;
-    fn_800BCCFC(self);
+    Begin__6CActorFv(self);
 
     x_sincos__FfRfRf(x_frand__Fff(lbl_802823FC, lbl_80282400), &loc.s, &loc.c);
     loc.s *= x_frand__Fff(lbl_802823FC, lbl_802823E8);
@@ -104,6 +104,6 @@ void fn_801B7978(char* self) {
     char* child = (p520 != 0) ? __opP6CActor__Ct8safe_ptr1Z6CActor(p520 + 0x24) : 0;
     SetPosition__6CActorFRC7vector3(child, &loc.pos);
 
-    fn_800BC8E4(self, x_frand__Fff(lbl_802823F4, lbl_802823F8));
+    SetHideTime__6CActorFf(self, x_frand__Fff(lbl_802823F4, lbl_802823F8));
 }
 }

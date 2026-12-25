@@ -58,7 +58,7 @@ void SetActive__6CActorFi(CActor*, int);
 void SetRendered__6CActorFi(CActor*, int);
 void SetCollides__6CActorFi(CActor*, int);
 void SetPosition__6CActorFRC7vector3(CActor*, const LinkVector3*);
-void fn_800BC8E4(CActor*, float seconds); // hides the actor
+void SetHideTime__6CActorFf(CActor*, float seconds); // hides the actor
 void fn_800D3F98(CActor*, float seconds); // CActor::SetTimer
 void fn_800D3EC8(CActor*, CActor*, int, void*, void*);
 void fn_800CFCE4(CActor*, int, int, int, int, int, float, float);
@@ -833,9 +833,9 @@ void fn_8006C044(const CLinkEventToActivate* self, CActor*, CActor*, CActor* tar
     } else {
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D740);
         if (self->seconds > 0.0f) {
-            fn_800BC8E4(target, self->seconds);
+            SetHideTime__6CActorFf(target, self->seconds);
         } else {
-            fn_800BC8E4(target, -1.0f);
+            SetHideTime__6CActorFf(target, -1.0f);
         }
     }
 }

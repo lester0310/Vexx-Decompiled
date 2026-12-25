@@ -200,7 +200,7 @@ void AddReference__14CActorTypeInfoCFPC6CLevel(void*, CLevel*);
 CLevel* fn_80043970(CGame*, int id);  // CGame::FindLevel
 CLevel* FindLevelByFileName__5CGameCFPCc(CGame*, const char*);
 void fn_800525D8(CLevel*, int id);
-void fn_800B2F60(CGeneralClock*, float, int, int, int);  // CGeneralClock::Set
+void Set__13CGeneralClockFfiii(CGeneralClock*, float, int, int, int);  // CGeneralClock::Set
 int LogWarning__5CGameFPCce(CGame*, const char*, ...);
 CConstDeepIterator FirstActorByName__10CActorTreeCFPCc(const CActorTree*, const char*, ...);
 void __pp__Q210CActorTree18CConstDeepIteratorFv(CConstDeepIterator*);
@@ -243,7 +243,7 @@ extern const char lbl_80273790[] = "Filename not saved in release builds.";
 static inline void SetupClock(CLevel* self) {
     const float scale = 16.0f;
     CGeneralClock* clock = new CGeneralClock(60, 60, 24, scale);
-    fn_800B2F60(clock, 0.0f, 0, 12, 0);
+    Set__13CGeneralClockFfiii(clock, 0.0f, 0, 12, 0);
     self->SetClock(clock);
 }
 static inline void SetupCamera(CLevel* self) {
@@ -457,10 +457,10 @@ void fn_801576BC(CJinxedLevel* self, float dt) {
     }
     switch (lbl_8030A8B0) {
     case 0: break;
-    case 1: fn_800B2F60(self->clock, 0.0f, 0, 12, 0); break;
-    case 2: fn_800B2F60(self->clock, 0.0f, 0, 18, 0); break;
-    case 3: fn_800B2F60(self->clock, 0.0f, 0, 0, 0); break;
-    case 4: fn_800B2F60(self->clock, 0.0f, 0, 6, 0); break;
+    case 1: Set__13CGeneralClockFfiii(self->clock, 0.0f, 0, 12, 0); break;
+    case 2: Set__13CGeneralClockFfiii(self->clock, 0.0f, 0, 18, 0); break;
+    case 3: Set__13CGeneralClockFfiii(self->clock, 0.0f, 0, 0, 0); break;
+    case 4: Set__13CGeneralClockFfiii(self->clock, 0.0f, 0, 6, 0); break;
     }
     fn_8004A414(self, dt);
 }

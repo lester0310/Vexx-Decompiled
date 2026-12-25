@@ -51,8 +51,8 @@ CCountdownDisplay* fn_801E6F30(CCountdownDisplay* self, float startTime, const c
         self->slide.Show();
     }
     CFont* font = _g_Game->fonts->fonts[1];
-    self->digitWidth = fn_800B2A1C(font, "3");
-    self->pointWidth = fn_800B2A1C(font, ".");
+    self->digitWidth = Width__5CFontCFPCc(font, "3");
+    self->pointWidth = Width__5CFontCFPCc(font, ".");
     fn_800D6450(self, 112);
     return self;
 }

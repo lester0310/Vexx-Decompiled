@@ -299,7 +299,7 @@ void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
 void GetHotPoint__6CActorCFiR7matrix4(const CActor*, int, matrix4&);
 void Update__6CActorFf(CActor*, float);
 void End__6CActorFv(CActor*);
-void fn_800BCCFC(CActor*);
+void Begin__6CActorFv(CActor*);
 void fn_800D3670(CActor*, int);
 int fn_800C9194(CActor*, CTextFileParser&);
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser&, void*, const CProperty*);
@@ -530,7 +530,7 @@ inline int fn_800E1CD0(CLightning* self, CTextFileParser& parser) {
 
 // 0x800E1D38 (64 bytes): Begin__10CLightningFv
 inline void fn_800E1D38(CLightning* self) {
-    fn_800BCCFC(self);
+    Begin__6CActorFv(self);
     SetPosition__6CActorFRC7vector3(self, self->from->position);
 }
 }

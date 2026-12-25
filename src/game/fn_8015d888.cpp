@@ -65,10 +65,10 @@ void fn_80005388(view*);
 void fn_80006164();
 void fn_80006174();
 void fn_80005288();
-float fn_800B2A1C(CFont*, const char*); // Width
-void fn_800B28A8(CFont*, const view&, const char*, float x, float y, float scaleX, float scaleY, int, int, int, int,
+float Width__5CFontCFPCc(CFont*, const char*); // Width
+void PrintString__5CFontCFRC4viewffPCcffiiiiP5colorP5color(CFont*, const view&, const char*, float x, float y, float scaleX, float scaleY, int, int, int, int,
                  const color&, const color&); // PrintString
-void fn_800B18C0(const CLevel*, int);         // CFont::Render
+void Render__5CFontFPC6CLeveli(const CLevel*, int);         // CFont::Render
 void fn_800AD6B4(CRenderer*, int, int);
 void fn_800AD6B0(CRenderer*, int, int, int, int, int);
 }
@@ -145,14 +145,14 @@ extern "C" void fn_8015D888(CLoadingScreen* self) {
     ENG_GetResolution__FRiRi(width, height);
     CFont* font = _g_JinxedGame->m_text->m_large->m_font;
     const float scale = 1.3f;
-    float textWidth = fn_800B2A1C(font, text);
-    fn_800B28A8(font, self->m_view, text, (width - textWidth * scale) * 0.5f, height * 0.75f, scale, scale, 0, 0, 0, 0,
+    float textWidth = Width__5CFontCFPCc(font, text);
+    PrintString__5CFontCFRC4viewffPCcffiiiiP5colorP5color(font, self->m_view, text, (width - textWidth * scale) * 0.5f, height * 0.75f, scale, scale, 0, 0, 0, 0,
                 color(255, 255, 0, 255), color(255, 0, 0, 255));
     fn_80208C54(self);
     fn_800AD6B4(&lbl_803038D8, 1, 0);
     fn_800AD6B0(&lbl_803038D8, 1, 99999, 99999, 99999, 99999);
     if (_g_Game->m_platform->m_isRendering == 0) {
-        fn_800B18C0(0, 1);
+        Render__5CFontFPC6CLeveli(0, 1);
         fn_80006174();
         fn_80005288();
     }

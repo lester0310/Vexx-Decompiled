@@ -39,12 +39,12 @@ public:
 
 struct Iff;
 extern "C" {
-void fn_800B3400(Iff*, const char* name, const void* data);
+void open__3IffFPCcPCv(Iff*, const char* name, const void* data);
 int open__3IffFPCci(Iff*, const char* path, int);
 int seekForm__3IffFPCci(Iff*, const char* id, int);
 int exitForm__3IffPointer(Iff*);
-void fn_800B3CE8(Iff*);
-int fn_800B3D08(Iff*);
+void close__3IffFv(Iff*);
+int fileLength__3IffFv(Iff*);
 void __builtin_delete(void*);
 }
 struct Iff {

@@ -85,11 +85,11 @@ void fn_800ABAD4(const char* data, int size, int index) {
     Iff iff(0);
     morph = new (morph) CMorph;
     if (size)
-        fn_800B3400(&iff, "Morph File", data);
+        open__3IffFPCcPCv(&iff, "Morph File", data);
     else
         open__3IffFPCci(&iff, data, 1);
     morph->Load(&iff);
-    fn_800B3CE8(&iff);
+    close__3IffFv(&iff);
     int bytes = memory->EndCount();
     fn_8023BEF4(lbl_802A6288, index, handle, bytes);
 }

@@ -9,7 +9,7 @@ struct CProperty;
 class CTextFileParser {
 public:
     int GetProperty(void* object, const CProperty* properties) __asm__("GetProperty__15CTextFileParserFPvPC9CProperty");
-    int IsProperty(const CProperty* properties) const __asm__("fn_800B8098");
+    int IsProperty(const CProperty* properties) const __asm__("FindProperty__15CTextFileParserFPC9CProperty");
 
 #define SLOT(n) virtual void Slot##n();
     SLOT(1) SLOT(2) SLOT(3) SLOT(4) SLOT(5) SLOT(6) SLOT(7) SLOT(8) SLOT(9) SLOT(10)
@@ -52,7 +52,7 @@ public:
 };
 
 struct CActorSpecialties {
-    CSpinTimes* AddSpin() __asm__("fn_800FEF78");
+    CSpinTimes* AddSpin() __asm__("AddSpinPeriods__17CActorSpecialtiesFv");
     CSpinTimes& Spin() {
         if (!m_spin)
             AddSpin();

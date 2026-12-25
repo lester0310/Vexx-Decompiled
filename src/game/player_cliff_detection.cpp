@@ -101,7 +101,7 @@ CMachineConnection* fn_800D4DD4(const CActor*, const CActor*);         // FindMa
 void GetHotPoint__6CActorCFiR7matrix4(const CActor*, int, matrix4&);
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const safe_ptr*);
 const vector3& fn_800D2394(const CActor*);                             // scale
-void fn_800BB824(CActor*, const matrix4&);                             // SetObjectToWorld
+void SetObjectToWorld__6CActorFRC7matrix4(CActor*, const matrix4&);                             // SetObjectToWorld
 void fn_800C812C(CActor*);                                             // CActor::Render
 void fn_80011B20(const matrix4*, const matrix4*);                      // DRAW_SetL2W
 }
@@ -188,7 +188,7 @@ extern "C" void fn_8016859C(CPlayerObject* self) {
                 vector3 offset(0.0f, -(self->m_height * fn_800D2394(self).y), 0.0f);
                 world.Translate(offset);
             }
-            fn_800BB824(self, world);
+            SetObjectToWorld__6CActorFRC7matrix4(self, world);
         }
     }
     if (!fn_801555B4(_g_JinxedGame)) {

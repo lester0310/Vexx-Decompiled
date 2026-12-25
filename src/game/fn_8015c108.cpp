@@ -1,7 +1,7 @@
 // Vexx (GJXP51) - Span Area 1: fn_8015c108
 // Address: 0x8015C108 - 0x8015C384 (size 0x27C)
 // Symbol: fn_8015C108
-// Callee fn_800B2334 = CFont::PrintString(const char*, const CFont::CPrintParameters&)
+// Callee PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters = CFont::PrintString(const char*, const CFont::CPrintParameters&)
 // (PS2 name suggestion, high confidence).
 // Draws `str` right-to-left twice: a black drop shadow offset by 2*scale,
 // then the white text, with the alpha byte taken from `alpha`.
@@ -39,7 +39,7 @@ extern void* _g_Game;
 int ScreenWidth__5CGameCFv(void*);
 int ScreenHeight__5CGameCFv(void*);
 int x_strlen__FPCc(const char*);
-void fn_800B2334(void*, CharStr*, PrintParams*);
+void PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters(void*, CharStr*, PrintParams*);
 
 void fn_8015C108(char* self, const char* str, void* viewData, float scaleX, float scaleY, float posX, float posY, float alpha) {
     char* game = (char*)_g_Game;
@@ -91,7 +91,7 @@ void fn_8015C108(char* self, const char* str, void* viewData, float scaleX, floa
                     params.x += shadowX;
                     params.y += shadowY;
                 }
-                fn_800B2334(font, &cs, &params);
+                PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters(font, &cs, &params);
             }
             x -= spacing;
         }

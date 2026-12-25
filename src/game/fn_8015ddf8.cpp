@@ -82,7 +82,7 @@ void fn_80226014(float* first, float* last, const float& val);
 void fn_80130168(void* obj, int idx, const char* name);
 void* __nw__FUi(unsigned int size);
 void fn_80130264(void* obj, float a, float b);
-float fn_800B2A1C(void* mgr, const char* name);
+float Width__5CFontCFPCc(void* mgr, const char* name);
 
 void* fn_8015DDF8(CHudCounter* self, const char* name1, const char* name2) {
     fn_8012FF64(self, 1);
@@ -130,7 +130,7 @@ void* fn_8015DDF8(CHudCounter* self, const char* name1, const char* name2) {
     self->m_Field78 = zero;
     fn_80130264(self, self->m_ShowX, self->m_ShowY);
 
-    self->m_CharWidth = fn_800B2A1C(_g_Game->m_SubA4->m_Holder->m_FontMgr, lbl_80275790);
+    self->m_CharWidth = Width__5CFontCFPCc(_g_Game->m_SubA4->m_Holder->m_FontMgr, lbl_80275790);
 
     self->m_Field90 = 0;
     self->m_Field8C = 0;

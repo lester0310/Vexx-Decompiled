@@ -92,11 +92,11 @@ int seekForm__3IffFPCci(void* pIff, const char* id, int flag);
 int chunkLength__3IffFv(void* pIff);
 void exitChunk__3IffFv(void* pIff);
 void exitForm__3IffPointer(void* pIff);
-int fn_800B383C(void* pIff, const char* id, int flag);
-int fn_800B396C(void* pIff, const char* id, int flag);
+int seekFirstChunk__3IffFPCci(void* pIff, const char* id, int flag);
+int seekNextChunk__3IffFPCci(void* pIff, const char* id, int flag);
 void readS32__3IffFPii(void* pIff, void* pDest, int count);
 void readF32_pointer(void* pIff, float* pDest, int count);
-void fn_800B4098(void* pIff, void* pDest, int count);
+void readString__3IffFPci(void* pIff, void* pDest, int count);
 
 CPlainTextFileParser* __ct__20CPlainTextFileParserFPCc(CPlainTextFileParser* parser, const char* name);
 void __dt__20CPlainTextFileParserFv(CPlainTextFileParser* parser, int flags);
@@ -141,7 +141,7 @@ void CCollisionOctree::Load(Iff* pIff)
         x_std::string* pText = &text;
         pText->reserve(len);
         char* data = pText->x_data();
-        fn_800B4098(pIff, data, len);
+        readString__3IffFPci(pIff, data, len);
         data[len] = 0;
 
         CPlainTextFileParser parser;
@@ -168,7 +168,7 @@ void CCollisionOctree::Load(Iff* pIff)
     seekForm__3IffFPCci(pIff, lbl_8026E028, 1);
     init2.Reset(zero);
 
-    while (fn_800B396C(pIff, lbl_8026E048, 0) != 0)
+    while (seekNextChunk__3IffFPCci(pIff, lbl_8026E048, 0) != 0)
     {
         unsigned int len = (unsigned int)chunkLength__3IffFv(pIff);
         m_VertexCount += len / 12;
@@ -180,7 +180,7 @@ void CCollisionOctree::Load(Iff* pIff)
     m_MemoryUsage.m_UnkBytes5 += m_VertexCount;
     m_VertexCount = 0;
 
-    if (fn_800B383C(pIff, lbl_8026E048, 0) != 0)
+    if (seekFirstChunk__3IffFPCci(pIff, lbl_8026E048, 0) != 0)
     {
         do
         {
@@ -188,7 +188,7 @@ void CCollisionOctree::Load(Iff* pIff)
             readS32__3IffFPii(pIff, &m_Vertices[m_VertexCount], count * 12);
             m_VertexCount += count;
             exitChunk__3IffFv(pIff);
-        } while (fn_800B396C(pIff, lbl_8026E048, 0) != 0);
+        } while (seekNextChunk__3IffFPCci(pIff, lbl_8026E048, 0) != 0);
     }
 
     seekChunk__3IffFPCci(pIff, lbl_8026E050, 1);
@@ -210,7 +210,7 @@ void CCollisionOctree::Load(Iff* pIff)
     readF32_pointer(pIff, &m_ScaledBounds.m_Max.Z, 1);
     exitChunk__3IffFv(pIff);
 
-    if (fn_800B396C(pIff, lbl_8026E060, 0) != 0)
+    if (seekNextChunk__3IffFPCci(pIff, lbl_8026E060, 0) != 0)
     {
         fn_8011E4E4(this, (void*)pIff);
         hasFaces = true;

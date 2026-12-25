@@ -146,8 +146,8 @@ void readF32_pointer(IffChunk&, float*, int);
 void readS32_pointer(IffChunk&, int*, int);
 void readU8_pointer(IffChunk&, void*, int);
 void readS32__3IffFPii(IffChunk&, void*, int);
-void fn_800B402C(IffChunk&, unsigned*, int);
-void fn_800B3FC0(IffChunk&, short*, int);
+void readU32__3IffFPUii(IffChunk&, unsigned*, int);
+void readS16__3IffFPsi(IffChunk&, short*, int);
 int CPrecisePathFollower__IsEmpty(const MemoryPool*);
 unsigned* fn_80239EFC(MemoryPool*);
 void* fn_80143708(int size, int, const char* name, int);
@@ -409,7 +409,7 @@ void fn_800F873C(const SkeletonStream* self, int bone, int frame, Quaternion& re
 void fn_800F8BA8(const SkeletonStream* self, int bone, int frame, Vector3& result);
 
 // 0x800F413C Anim::CSkeleton::~CSkeleton
-void fn_800F413C(Skeleton* self, int flags) {
+void __dt__Q24Anim9CSkeletonFv(Skeleton* self, int flags) {
     destroyArray<Bone>(lbl_802A7E48, self->bones, self->count);
     destroyPointers(lbl_802A7E48, self->handles, self->streams);
     if (flags & 1) __builtin_delete(self);
@@ -443,16 +443,16 @@ int fn_800F452C(Skeleton* self, IffChunk& file) {
     for (int i = 0; i < self->count; ++i) {
         Vector3 position;
         Quaternion rotation;
-        fn_800B402C(file, &bones[i].name, 1);
+        readU32__3IffFPUii(file, &bones[i].name, 1);
         readF32_pointer(file, &position.x, 3);
         readF32_pointer(file, &bones[i].offset.x, 3);
         readF32_pointer(file, &rotation.x, 4);
         bones[i].inverseBind.setRotation(rotation);
         bones[i].inverseBind.translate(position);
-        fn_800B3FC0(file, &bones[i].parent, 1);
-        fn_800B3FC0(file, &bones[i].flags, 1);
-        fn_800B3FC0(file, &bones[i].sibling, 1);
-        fn_800B3FC0(file, &bones[i].child, 1);
+        readS16__3IffFPsi(file, &bones[i].parent, 1);
+        readS16__3IffFPsi(file, &bones[i].flags, 1);
+        readS16__3IffFPsi(file, &bones[i].sibling, 1);
+        readS16__3IffFPsi(file, &bones[i].child, 1);
     }
     exitChunk__3IffFv(file);
     exitForm__3IffPointer(file);
@@ -852,8 +852,8 @@ int fn_800F807C(SkeletonStream* self, IffChunk& file) {
 // 0x800F8288 Anim::CSkeletonStream::LoadDeltaCompressed
 int fn_800F8288(SkeletonStream* self, IffChunk& file) {
     seekChunk__3IffFPCci(file, lbl_8026AA8C, 0);
-    fn_800B3FC0(file, &self->blockFrames, 1);
-    fn_800B3FC0(file, &self->compressed, 1);
+    readS16__3IffFPsi(file, &self->blockFrames, 1);
+    readS16__3IffFPsi(file, &self->compressed, 1);
     readF32_pointer(file, &self->rotationScale, 1);
     readF32_pointer(file, &self->translationScale, 1);
     if (self->rotationScale <= 0.0f) {

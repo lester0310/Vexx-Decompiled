@@ -2,8 +2,8 @@
 
 extern "C" {
 extern const float lbl_80267CC0;
-void* fn_800FE158(void* self);
-void fn_800FE1F8(void* self, int flags);
+void* __ct__14CActorDrawInfoFv(void* self);
+void __dt__14CActorDrawInfoFv(void* self, int flags);
 void* __nw__19CGameClassAllocatorUi(unsigned int size);
 
 void fn_800D6AB4(void* self, float alpha)
@@ -16,11 +16,11 @@ void fn_800D6AB4(void* self, float alpha)
         if (alpha != lbl_80267CC0)
         {
             void* mem = __nw__19CGameClassAllocatorUi(16);
-            void* obj = fn_800FE158(mem);
+            void* obj = __ct__14CActorDrawInfoFv(mem);
             void* old = *ppDraw;
             if (old != 0)
             {
-                fn_800FE1F8(old, 3);
+                __dt__14CActorDrawInfoFv(old, 3);
             }
             *ppDraw = obj;
             *(float*)((char*)obj + 4) = alpha;

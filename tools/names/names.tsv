@@ -347,11 +347,351 @@ address	name	evidence	confidence	date	note
 0x800A5874	__dt__15CSimpleParticleFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
 0x800A5F54	__ct__14CSwooshManagerFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
 0x800A5F94	__dt__14CSwooshManagerFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
+0x800A6318	__ct__7CSwooshFP13CSwooshSystemPCcP7vector3PfP7vector3fP6CActor	PS2	high	2026-12-25	source and matcher agree; code agrees: 4 of 4 callees, 60% of 53 constants
+0x800A981C	__ct__13CSwooshSystemFUiP14CSwooshManagerP13CLoadParticlef	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 100% of 4 constants
+0x800A9880	__dt__13CSwooshSystemFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers
+0x800AD8E8	__ct__19CIndexedStringGroupFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 2 of 2 callers
+0x800AD92C	__dt__19CIndexedStringGroupFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callers
+0x800ADB08	Clear__19CIndexedStringGroupFv	PS2	medium	2026-12-25	source name, not read again; the matcher suggested Empty__5CGameFv
+0x800ADB3C	ParseWord__FRPCcPCc	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code agrees: 1 of 1 callees, 3 of 3 callers, 72% of 18 constants
+0x800ADC68	ParseMemory__FRPCc	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code agrees: 2 of 2 callers, 82% of 17 constants
+0x800ADD20	ParseFunctionMin__FR13CParsingState	PS2	high	2026-12-25	matcher (callee); code agrees: 2 of 2 callees, 1 of 1 callers, 79% of 44 constants; the source calls it ParseMin__FR13CParsingState
+0x800ADF34	ParseFunctionMax__FR13CParsingState	PS2	high	2026-12-25	matcher (callee); code agrees: 2 of 2 callees, 1 of 1 callers, 79% of 44 constants; the source calls it ParseMax__FR13CParsingState
+0x800AE148	ParseFunction__FR13CParsingState	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callees, 1 of 1 callers, 57% of 19 constants
+0x800AE248	ParsePrimary__FR13CParsingState	PS2	high	2026-12-25	matcher (caller); code agrees: 3 of 3 callees, 1 of 1 callers, 81% of 77 constants; the source calls it ParseValue__FR13CParsingState
+0x800AE598	ParseUnary__FR13CParsingState	PS2	high	2026-12-25	matcher (caller); code agrees: 1 of 1 callees, 1 of 1 callers, 75% of 33 constants; the source calls it ParseSigned__FR13CParsingState
+0x800AE708	ParseMultiply__FR13CParsingState	PS2	high	2026-12-25	matcher (caller); code agrees: 1 of 1 callees, 1 of 1 callers, 81% of 48 constants; the source calls it ParseProduct__FR13CParsingState
+0x800AE8E0	ParseAdditive__FR13CParsingState	PS2	high	2026-12-25	matcher (caller); code agrees: 1 of 1 callees, 80% of 41 constants; the source calls it ParseSum__FR13CParsingState
+0x800AEA8C	ParseRelational__FR13CParsingState	PS2	medium	2026-12-25	matcher; the parser functions around it are all identified
+0x800AEB88	ParseConditional__FR13CParsingState	PS2	high	2026-12-25	matcher (caller); code agrees: 2 of 2 callees, 1 of 1 callers, 63% of 22 constants; the source calls it ParseCondition__FR13CParsingState
+0x800AEE98	ParseAssignment__FR13CParsingState	PS2	medium	2026-12-25	source name, not read again; the matcher suggested ParseExpression__FR13CParsingState
+0x800AF228	Calculate__11CCalculatorFRCQ211CCalculator20CCompiledCalculationf	PS2	high	2026-12-25	source and matcher agree; code unclear: 27% of 61 constants
+0x800AF77C	__ct__11CCalculatorFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x800AF7C0	__dt__11CCalculatorFv	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callers
+0x800AF7E8	ParseExpression__FR13CParsingState	PS2	high	2026-12-25	source name; code agrees: 1 of 1 callees, 1 of 1 callers, 61% of 21 constants
+0x800AF97C	__ct__9CBitArrayFi	PS2	medium	2026-12-25	source name, read; code differs: size 2.9
+0x800AFA14	__dt__9CBitArrayFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x800B0728	GetSectionToken__9CTextFileFPQ29CTextFile9tokentype	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callees, 1 of 1 callers, 41% of 36 constants
+0x800B097C	fastsscanf__9CTextFileFPce	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code agrees: 4 of 4 callees, 7 of 7 callers, 42% of 19 constants
+0x800B0C98	ZS_GetString__9CTextFileFi	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers, 52% of 34 constants
+0x800B12B8	SeekRelative__9CTextFileFi	PS2	high	2026-12-25	source and matcher agree; code differs in 12% of 8 constants
+0x800B1394	Get__9CTextFileFPd	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers
+0x800B13D0	Get__9CTextFileFPf	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 3 of 3 callers
+0x800B140C	Get__9CTextFileFPi	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 3 of 3 callers
+0x800B1448	Get__9CTextFileFPUi	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers
+0x800B1484	Get__9CTextFileFPc	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 2 of 2 callers, 60% of 5 constants
+0x800B15AC	Get__9CTextFileFP7vector4	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 texts, 1 of 1 callees, 2 of 2 callers
+0x800B15F4	Get__9CTextFileFP10quaternion	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 texts, 1 of 1 callees, 1 of 1 callers
+0x800B163C	Get__9CTextFileFPQ25x_std6string	PS2	high	2026-12-25	source name; code agrees: 1 of 2 callees, 2 of 2 callers
+0x800B16FC	ZS_GetType__9CTextFileFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callers, 66% of 15 constants
+0x800B1794	__eq__Q29CTextFile9tokentypeCFPCc	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callers
+0x800B18C0	Render__5CFontFPC6CLeveli	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callees, 1 of 1 callers, 80% of 5 constants
+0x800B1A68	Initialize__5CFontFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callers, 100% of 12 constants
+0x800B1AA4	BufferPrint__5CFontFPC5CFontPCcRCQ25CFont16CPrintParameters	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code agrees: 1 of 1 callees, 4 of 4 callers, 81% of 37 constants
+0x800B1CA0	ActualPrint__5CFontCFRCQ25CFont6CEntryi	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code agrees: 1 texts, 2 of 2 callees, 1 of 1 callers, 42% of 47 constants
+0x800B2334	PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code agrees: 2 of 2 callees, 87% of 16 constants
+0x800B2514	Remove__5CFontFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 1 of 1 callers
+0x800B25FC	__dt__5CFontFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees
+0x800B2664	Destroy__5CFontFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers, 100% of 4 constants
+0x800B26CC	PrintString__5CFontCFffPCcffiiii	PS2	high	2026-12-25	source and matcher agree; code unclear: 2 of 2 callees, 5% of 19 constants
+0x800B27B8	PrintString__5CFontCFffPCc5colorffiiiiP5color	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code unclear: 2 of 2 callees, 6% of 15 constants
+0x800B28A8	PrintString__5CFontCFRC4viewffPCcffiiiiP5colorP5color	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code unclear: 2 of 2 callees, 5% of 18 constants
+0x800B2A1C	Width__5CFontCFPCc	PS2	high	2026-12-25	source and matcher agree; code unclear: 66% of 6 constants
+0x800B2A6C	GetSize__5CFontCFPCcRfRf	PS2	high	2026-12-25	source and matcher agree; code agrees: 80% of 20 constants
+0x800B2B70	Width__5CFontCFPCci	PS2	high	2026-12-25	source and matcher agree; code unclear: 66% of 6 constants
+0x800B2C2C	AddSeconds__13CGeneralClockFf	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers, 100% of 7 constants
+0x800B2DA0	AddMinutes__13CGeneralClockFi	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers, 55% of 9 constants
+0x800B2E50	AddHours__13CGeneralClockFi	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers, 55% of 9 constants
+0x800B2F00	__ct__13CGeneralClockFiiif	PS2	high	2026-12-25	source name; code agrees: 1 of 1 callees, 100% of 4 constants
+0x800B2F60	Set__13CGeneralClockFfiii	PS2	medium	2026-12-25	source name; code unclear: 25% of 4 constants
+0x800B2F78	Reset__13CGeneralClockFv	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callers, 0% of 4 constants
+0x800B2FBC	SetSeconds__13CGeneralClockFf	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 33% of 3 constants
+0x800B30A8	Update__13CGeneralClockFf	PS2	medium	2026-12-25	source name, read; code differs: size 3.3
+0x800B30D0	AddDays__13CGeneralClockFi	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers, 42% of 7 constants
+0x800B3150	destroy__3IffFv	PS2	high	2026-12-25	source name; code agrees: 3 of 3 callers, 100% of 6 constants
+0x800B3400	open__3IffFPCcPCv	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 4 callees, 94% of 19 constants
+0x800B383C	seekFirstChunk__3IffFPCci	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 texts, 1 of 1 callees, 4 of 4 callers, 86% of 15 constants
+0x800B396C	seekNextChunk__3IffFPCci	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 texts, 1 of 1 callees, 4 of 4 callers, 92% of 14 constants
+0x800B3C04	__ct__3IffFPCc	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees
+0x800B3C48	__dt__3IffFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers
+0x800B3CE8	close__3IffFv	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callers, size 4.0
+0x800B3D08	fileLength__3IffFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 100% of 4 constants
+0x800B3FC0	readS16__3IffFPsi	PS2	medium	2026-12-25	source name, read; code differs: size 4.5
+0x800B3FE4	readU16__3IffFPUsi	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callers, size 4.5
+0x800B402C	readU32__3IffFPUii	PS2	high	2026-12-25	source name; code agrees: 3 of 3 callers, size 4.5
+0x800B4050	readU64__3IffFPUxi	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x800B4098	readString__3IffFPci	PS2	high	2026-12-25	source name; code agrees: 2 of 2 callers, size 4.0
 0x800B4134	u32ToString__3IffFUi	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x800B7130	LineNumber__20CPlainTextFileParserCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800B7180	IsReady__20CPlainTextFileParserCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800B7198	IsDone__20CPlainTextFileParserCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800B71D0	Indentation__20CPlainTextFileParserCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800B71D8	FileIndentation__20CPlainTextFileParserCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800B71E4	Name__20CPlainTextFileParserCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800B71EC	Count__20CPlainTextFileParserCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800B71F4	Value__20CPlainTextFileParserCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800B71FC	__eq__20CPlainTextFileParserCFPCc	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800B7220	__ne__20CPlainTextFileParserCFPCc	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800B724C	HasValue__20CPlainTextFileParserCFPCc	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800B7278	SectionData__20CPlainTextFileParserCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800B7280	SectionDataLength__20CPlainTextFileParserCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800B7288	Get__20CPlainTextFileParserFPCcP7vector2	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x800B7304	Get__20CPlainTextFileParserFPCcP7vector3	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x800B7380	Get__20CPlainTextFileParserFPCcP7vector4	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x800B73FC	Get__20CPlainTextFileParserFPCcP10quaternion	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x800B7478	Get__20CPlainTextFileParserFPCcPf	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x800B74F4	Get__20CPlainTextFileParserFPCcPi	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x800B7570	Get__20CPlainTextFileParserFPCcPs	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x800B75EC	Get__20CPlainTextFileParserFPCcPSc	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x800B7668	Get__20CPlainTextFileParserFPCcPUs	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x800B76E4	Get__20CPlainTextFileParserFPCcPUc	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x800B7760	Get__20CPlainTextFileParserFPCcPQ25x_std6string	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x800B77DC	GetBoolean__20CPlainTextFileParserFPCcPi	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x800B7858	GetBoolean__20CPlainTextFileParserFPCcPUc	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x800B78D4	GetInteger__20CPlainTextFileParserFPCcPi	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x800B7950	LineNumber__23CCompiledTextFileParserCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800B7958	FileName__23CCompiledTextFileParserCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800B79D0	Get__15CTextFileParserFPCcP7vector2	PS2	medium	2026-12-25	source name; code unclear: 50% of 4 constants
+0x800B7A4C	Get__15CTextFileParserFPCcP7vector3	PS2	medium	2026-12-25	source name; code unclear: 50% of 4 constants
+0x800B7AC8	Get__15CTextFileParserFPCcP7vector4	PS2	medium	2026-12-25	source name; code unclear: 50% of 4 constants
+0x800B7B44	Get__15CTextFileParserFPCcP10quaternion	PS2	medium	2026-12-25	source name; code unclear: 50% of 4 constants
+0x800B7BC0	Get__15CTextFileParserFPCcPf	PS2	medium	2026-12-25	source name; code unclear: 50% of 4 constants
+0x800B7C3C	Get__15CTextFileParserFPCcPi	PS2	medium	2026-12-25	source name; code unclear: 50% of 4 constants
+0x800B7CB8	Get__15CTextFileParserFPCcPs	PS2	medium	2026-12-25	source name; code unclear: 50% of 4 constants
+0x800B7D34	Get__15CTextFileParserFPCcPSc	PS2	medium	2026-12-25	source name; code unclear: 75% of 4 constants
+0x800B7DB0	Get__15CTextFileParserFPCcPUs	PS2	medium	2026-12-25	source name; code unclear: 50% of 4 constants
+0x800B7E2C	Get__15CTextFileParserFPCcPUc	PS2	medium	2026-12-25	source name; code unclear: 50% of 4 constants
+0x800B7EA8	Get__15CTextFileParserFPCcPQ25x_std6string	PS2	medium	2026-12-25	source name; code unclear: 50% of 4 constants
+0x800B7F24	GetBoolean__15CTextFileParserFPCcPi	PS2	medium	2026-12-25	source name; code unclear: 50% of 4 constants
+0x800B7FA0	GetBoolean__15CTextFileParserFPCcPUc	PS2	medium	2026-12-25	source name; code unclear: 50% of 4 constants
+0x800B801C	GetInteger__15CTextFileParserFPCcPi	PS2	medium	2026-12-25	source name; code unclear: 50% of 4 constants
+0x800B8098	FindProperty__15CTextFileParserFPC9CProperty	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x800B81B4	NoteSuccess__15CTextFileParserCFPCc	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 texts, 1 of 1 callees, 100% of 4 constants
+0x800B85B8	Load__20CPlainTextFileParserFP9CTextFile	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers, 0% of 3 constants
+0x800B8674	Get__20CPlainTextFileParserCFPd	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x800B86D4	Get__20CPlainTextFileParserCFPf	PS2	high	2026-12-25	source and matcher agree; code unclear: 44% of 9 constants
+0x800B8788	Get__20CPlainTextFileParserCFPi	PS2	high	2026-12-25	source and matcher agree; code unclear: 44% of 9 constants
+0x800B882C	Get__20CPlainTextFileParserCFPs	PS2	high	2026-12-25	source and matcher agree; code unclear: 44% of 9 constants
+0x800B88D4	Get__20CPlainTextFileParserCFPSc	PS2	high	2026-12-25	source and matcher agree; code unclear: 44% of 9 constants
+0x800B897C	Get__20CPlainTextFileParserCFPUs	PS2	high	2026-12-25	source and matcher agree; code unclear: 44% of 9 constants
+0x800B8A24	Get__20CPlainTextFileParserCFPUc	PS2	high	2026-12-25	source and matcher agree; code unclear: 44% of 9 constants
+0x800B8ACC	GetInteger__20CPlainTextFileParserCFPi	PS2	high	2026-12-25	source and matcher agree; code unclear: 66% of 3 constants
+0x800B8B18	Get__20CPlainTextFileParserCFPQ25x_std6string	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 50% of 4 constants
+0x800B8B94	GetBoolean__20CPlainTextFileParserCFPi	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 texts, 58% of 12 constants
+0x800B8C78	GetBoolean__20CPlainTextFileParserCFPUc	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 texts, 58% of 12 constants
+0x800B8DC8	GetNext__20CPlainTextFileParserFP7vector3	PS2	high	2026-12-25	source and matcher agree; code unclear: 33% of 3 constants
+0x800B8E34	GetNext__20CPlainTextFileParserFP7vector4	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 33% of 3 constants
+0x800B8EA0	GetNext__20CPlainTextFileParserFP10quaternion	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 33% of 3 constants
+0x800B8F0C	GetNext__20CPlainTextFileParserFPd	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 33% of 3 constants
+0x800B8F78	GetNext__20CPlainTextFileParserFPf	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 37% of 8 constants
+0x800B9068	GetNext__20CPlainTextFileParserFPi	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 37% of 8 constants
+0x800B9158	GetNext__20CPlainTextFileParserFPs	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 37% of 8 constants
+0x800B9248	GetNext__20CPlainTextFileParserFPSc	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 37% of 8 constants
+0x800B9338	GetNext__20CPlainTextFileParserFPUs	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 37% of 8 constants
+0x800B9428	GetNext__20CPlainTextFileParserFPUc	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 37% of 8 constants
+0x800B9518	GetNext__20CPlainTextFileParserFPQ25x_std6string	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 33% of 3 constants
+0x800B9618	FloatIsNext__20CPlainTextFileParserFv	PS2	medium	2026-12-25	source and matcher agree; code differs in 1 of 1 callees, 0% of 3 constants
+0x800B96C0	IntegerIsNext__20CPlainTextFileParserFv	PS2	medium	2026-12-25	source and matcher agree; code differs in 1 of 1 callees, 0% of 3 constants
+0x800B9984	IsDone__23CCompiledTextFileParserCFv	PS2	medium	2026-12-25	source name; code unclear: 60% of 5 constants
+0x800B99E0	Indentation__23CCompiledTextFileParserCFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x800B99E8	FileIndentation__23CCompiledTextFileParserCFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x800B99F0	Name__23CCompiledTextFileParserCFv	PS2	medium	2026-12-25	source name; code unclear: 66% of 3 constants
+0x800B9A48	Count__23CCompiledTextFileParserCFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x800B9A50	Value__23CCompiledTextFileParserCFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x800B9A68	__eq__23CCompiledTextFileParserCFPCc	PS2	medium	2026-12-25	source name, not read again; the matcher suggested Find__9CPropertyFPC9CPropertyPCc
+0x800B9ABC	__ne__23CCompiledTextFileParserCFPCc	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x800B9AF8	HasValue__23CCompiledTextFileParserCFPCc	PS2	medium	2026-12-25	source name; code unclear: 40% of 5 constants
+0x800B9B78	RawData__23CCompiledTextFileParserCFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x800B9B80	RawDataLength__23CCompiledTextFileParserCFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x800B9B88	SectionData__23CCompiledTextFileParserCFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x800B9B90	SectionDataLength__23CCompiledTextFileParserCFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x800B9B98	Get__23CCompiledTextFileParserCFPd	PS2	low	2026-12-25	source name, not read again; code differs: size 3.3
+0x800B9BC0	Get__23CCompiledTextFileParserCFPf	PS2	low	2026-12-25	source name, not read again; code differs: size 3.3
+0x800B9C10	Get__23CCompiledTextFileParserCFPs	PS2	low	2026-12-25	source name, not read again; code differs: size 3.3
+0x800B9C38	Get__23CCompiledTextFileParserCFPSc	PS2	low	2026-12-25	source name, not read again; code differs: size 3.3
+0x800B9C60	Get__23CCompiledTextFileParserCFPUs	PS2	low	2026-12-25	source name, not read again; code differs: size 3.3
+0x800B9C88	Get__23CCompiledTextFileParserCFPUc	PS2	low	2026-12-25	source name, not read again; code differs: size 3.3
+0x800B9CB0	Get__23CCompiledTextFileParserCFPQ25x_std6string	PS2	low	2026-12-25	source name, not read again; code differs: size 4.5
+0x800B9CD4	GetBoolean__23CCompiledTextFileParserCFPi	PS2	low	2026-12-25	source name, not read again; code differs: size 4.5
+0x800B9CF8	GetBoolean__23CCompiledTextFileParserCFPUc	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x800B9D68	GetNext__23CCompiledTextFileParserFP7vector2	PS2	low	2026-12-25	source name, not read again; code differs: size 2.8
+0x800B9DA0	GetNext__23CCompiledTextFileParserFP7vector3	PS2	low	2026-12-25	source name, not read again; code differs: size 2.8
+0x800B9E10	GetNext__23CCompiledTextFileParserFP10quaternion	PS2	low	2026-12-25	source name, not read again; code differs: size 2.8
+0x800B9E48	GetNext__23CCompiledTextFileParserFPd	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x800B9E50	GetNext__23CCompiledTextFileParserFPf	PS2	low	2026-12-25	source name, not read again; code differs: size 2.8
+0x800B9EC0	GetNext__23CCompiledTextFileParserFPs	PS2	low	2026-12-25	source name, not read again; code differs: size 2.8
+0x800B9EF8	GetNext__23CCompiledTextFileParserFPSc	PS2	low	2026-12-25	source name, not read again; code differs: size 2.8
+0x800B9F30	GetNext__23CCompiledTextFileParserFPUs	PS2	low	2026-12-25	source name, not read again; code differs: size 2.8
+0x800B9F68	GetNext__23CCompiledTextFileParserFPUc	PS2	low	2026-12-25	source name, not read again; code differs: size 2.8
+0x800B9FC8	FloatIsNext__23CCompiledTextFileParserFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x800B9FD0	IntegerIsNext__23CCompiledTextFileParserFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x800B9FD8	SavePosition__23CCompiledTextFileParserFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x800BAA78	AddComplexCollisionGeometry__6CActorFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 7 of 7 callees, 23% of 65 constants
+0x800BACE8	RecomputeMatrices__6CActorCFPC7matrix4	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 36% of 101 constants
+0x800BB824	SetObjectToWorld__6CActorFRC7matrix4	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 32% of 58 constants
+0x800BC8E4	SetHideTime__6CActorFf	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800BCA4C	UpdatePath__6CActorFf	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800BCCFC	Begin__6CActorFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 2 of 2 callees, 16% of 12 constants
+0x800BD7D8	ReduceMemory__6CActorFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800C0294	ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision	PS2	high	2026-12-25	source and matcher agree; code unclear: 58% of 17 constants
+0x800C0D70	HandleCollisionFromActor__6CActorFR6CActorRC10CCollision	PS2	high	2026-12-25	source and matcher agree; code agrees: 4 of 4 callees, 34% of 35 constants
+0x800D6BA4	IsDamagedByKind__6CActorCFi	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x800D8ACC	__dt__13CActorGridSetFv	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 1 of 1 callers; the source calls it __dt__4GridFv
+0x800D90F8	__dt__18CActorJoystickInfoFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
 0x800D94D0	__ct__14CActorTypeInfoFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 1 of 1 callers, 34% of 26 constants
+0x800D9878	__dt__14CActorTypeInfoFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 10 of 10 callees, 2 of 2 callers, 35% of 45 constants
+0x800DA540	LoadGeometry__14CActorTypeInfoFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 texts, 3 of 3 callees, 58% of 12 constants
+0x800DBDE0	ParseProperty__14CActorTypeInfoFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers
+0x800DBE84	HasHotPoints__14CActorTypeInfoCFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callers
+0x800DBF6C	RemoveReference__14CActorTypeInfoCFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers, 0% of 4 constants
+0x800DBF90	CollisionPartMeshProxyInfo__14CActorTypeInfoCFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers, 0% of 3 constants
+0x800DC0C0	GetMorphIndex__14CActorTypeInfoCFPCc	PS2	high	2026-12-25	source and matcher agree; code differs in 0% of 4 constants
+0x800DCAC4	__ct__14CActorTypeListFPCc	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callees, 1 of 1 callers, 75% of 4 constants
+0x800DCB2C	__dt__14CActorTypeListFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callees, 2 of 2 callers, 50% of 4 constants
+0x800DCC4C	BytesSavedFromAtrFiles__14CActorTypeListCFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x800DCC54	Update__14CActorTypeListFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x800DCC58	DeleteUnusedTypes__14CActorTypeListFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 33% of 6 constants
+0x800DCCFC	RemoveReferences__14CActorTypeListFPC6CLevel	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code unclear: 66% of 3 constants
+0x800DD8D8	__ct__7CCameraFv	PS2	high	2026-12-25	matcher (callee); code agrees: 2 of 2 callees, 1 of 1 callers; the source calls it __ct__12SnapshotViewFv
+0x800DD970	__dt__7CCameraFv	PS2	high	2026-12-25	matcher (global); code agrees: 2 of 2 callees, 1 of 1 callers; the source calls it __dt__12SnapshotViewFv
+0x800DE324	GetPointLightsNearPoint__13CLightManagerFUiRC7vector3P7vector4P7vector4P7vector4	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code agrees: 1 texts, 6 of 6 callees, 83% of 231 constants
+0x800DFE60	GetBlendedLightsNearPoint__13CLightManagerFUiRC7Vector3P7Vector4P7Vector4P7Vector4	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800E0B4C	__dt__13CLightManagerFv	PS2	high	2026-12-25	matcher (caller); code agrees: 3 of 3 callees, 1 of 1 callers, 0% of 4 constants; the source calls it __dt__11LightObjectFv
+0x800E0CF4	GetLightsNearPoint__13CLightManagerFUiRC7Vector3P7Vector4P7Vector4P7Vector4	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800E0D24	__ct__10CLightningFPCcPCcPCc	PS2	high	2026-12-25	source and matcher agree; code agrees: 4 of 5 callees, 40% of 27 constants
+0x800E1BA4	__ct__Q310CLightning7CBranch11CBranchNodeFv	PS2	medium	2026-12-25	source name, read; code differs: 9% of 11 constants
+0x800E1BF0	__dt__10CLightningFv	PS2	high	2026-12-25	source name; code agrees: 2 of 2 callees
+0x800E25E4	__dt__7CPortalFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 4 of 4 callees, 14% of 14 constants
+0x800E7198	__ct__7CPortalFPCcPCcPCcP14CPortalManager	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 30% of 10 constants
+0x800E7874	__ct__14CPortalManagerFP6CLevel	PS2	high	2026-12-25	source and matcher agree; code agrees: other texts, 1 of 1 callees, 66% of 3 constants
+0x800E78E4	__dt__14CPortalManagerFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers, 33% of 3 constants
+0x800E7DD0	__ct__20CPortalManagerHelperFP14CPortalManagerP6CLevel	PS2	high	2026-12-25	source and matcher agree; code unclear: 2 of 2 callees, 0% of 3 constants
+0x800E7E2C	__dt__20CPortalManagerHelperFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 57% of 7 constants
+0x800EBF8C	__ct__18CSquareRenderGridsFRC7vector3RC7vector3f	PS2	high	2026-12-25	matcher (string); code agrees: 1 texts, 2 of 2 callees, 100% of 10 constants; the source calls it __ct__17SquareRenderGridsFRC7Vector3RC7Vector3f
+0x800EF9AC	__ct__7CWidgetFUiPCc	PS2	high	2026-12-25	matcher (callee); code agrees: 4 of 4 callees, 30% of 20 constants; the source calls it __ct__12WidgetObjectFUiPCc
+0x800EFAD4	__ct__7CWidgetFPCcPCcPCc	PS2	high	2026-12-25	matcher (callee); code agrees: 3 of 3 callees, 0% of 4 constants; the source calls it __ct__12WidgetObjectFPCcPCcPCc
+0x800F413C	__dt__Q24Anim9CSkeletonFv	PS2	medium	2026-12-25	class and method from the source, outer class from the matcher
+0x800FA5FC	__ct__9CGeometryFPCciScPC20CStreamFileNamesList	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code agrees: 1 of 1 callees, 1 of 1 callers, 33% of 6 constants
+0x800FB14C	__ct__5CMeshFP13CMeshResource	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code agrees: 1 of 1 callees, 1 of 1 callers, 12% of 8 constants
+0x800FB4DC	__dt__5CMeshFv	PS2	high	2026-12-25	matcher (caller); code agrees: 2 of 2 callees, 37% of 8 constants; the source calls it __dt__10MeshObjectFv
+0x800FC824	__dt__Q25Morph17CMorphTargetsBaseFv	PS2	medium	2026-12-25	class and method from the source, outer class from the matcher
+0x800FE04C	__ct__24CActorChannelConnectionsFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x800FE158	__ct__14CActorDrawInfoFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x800FE190	Initialize__14CActorDrawInfoFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
+0x800FE1A8	__as__14CActorDrawInfoFRC14CActorDrawInfo	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800FE1C0	IsEmpty__14CActorDrawInfoCFv	PS2	medium	2026-12-25	source name; code unclear: 50% of 4 constants
+0x800FE1F8	__dt__14CActorDrawInfoFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers
+0x800FE248	ParseProperty__14CActorDrawInfoFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x800FE298	IsProperty__14CActorDrawInfoFRC15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x800FE2D0	Add__14CActorDrawInfoFRC15CMaterialChange	PS2	high	2026-12-25	source and matcher agree; code unclear: 2 of 2 callees, 0% of 6 constants
 0x800FE340	__ct__12CActorHealthFv	PS2	high	2026-12-25	source and matcher agree; code differs in 16% of 6 constants
+0x800FE36C	ParseProperty__12CActorHealthFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x800FE3BC	IsProperty__12CActorHealthFRC15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x800FE3F4	IsMatched__17CActorKeySequenceFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800FE70C	__ct__17CActorKeySequenceFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 85% of 7 constants
+0x800FE73C	ParseProperty__17CActorKeySequenceFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x800FE7F0	IsEmpty__17CActorKeySequenceCFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x800FE800	IsProperty__17CActorKeySequenceFRC15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x800FE838	AddToSequence__17CActorKeySequenceFPCc	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 50% of 6 constants
+0x800FE914	AddToTriggerSequence__17CActorKeySequenceFPCc	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 33% of 3 constants
+0x800FE9C4	SetTriggerSequence__17CActorKeySequenceFPCc	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callees
+0x800FEA58	SetSequence__17CActorKeySequenceFPCc	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callees
+0x800FEAEC	__ct__12CActorMotionFv	PS2	high	2026-12-25	source and matcher agree; code differs in 8% of 12 constants
+0x800FEB38	ParseProperty__12CActorMotionFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x800FEB88	IsProperty__12CActorMotionFRC15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x800FEBC0	__ct__12CActorShadowFv	PS2	high	2026-12-25	source and matcher agree; code differs in 0% of 4 constants
+0x800FEBE0	IsEmpty__12CActorShadowCFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x800FEBFC	__dt__12CActorShadowFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
+0x800FEC24	ParseProperty__12CActorShadowFR15CTextFileParser	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callees, 50% of 4 constants
+0x800FEC94	IsProperty__12CActorShadowFRC15CTextFileParser	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x800FEF78	AddSpinPeriods__17CActorSpecialtiesFv	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 5 of 5 callers, 25% of 8 constants; the source calls it AddSpin__17CActorSpecialtiesFv
+0x800FF010	AddBounce__17CActorSpecialtiesFRC7CBounce	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800FF16C	AddDamage__17CActorSpecialtiesFRC16CDamageBehaviour	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800FF29C	AddPlatform__17CActorSpecialtiesFRC18CPlatformBehaviour	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x800FF3B8	Reduce__17CActorSpecialtiesFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 62% of 35 constants
+0x800FF89C	IsEmpty__12CActorTimersCFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 75% of 4 constants
+0x800FF8EC	ParseProperty__12CActorTimersFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x800FF93C	IsProperty__12CActorTimersFRC15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x800FF990	ParseProperty__16CActorUpdateInfoFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 texts, 1 of 1 callees
+0x801004C0	__ct__9CAutoSpinFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
 0x80100510	__dt__9CAutoSpinFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
+0x80100538	ParseProperty__9CAutoSpinFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 texts, 1 of 1 callees, 40% of 5 constants
+0x801005CC	IsProperty__9CAutoSpinFRC15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x80100604	__ct__10CBehaviourFP6CActori	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callers, 66% of 6 constants
+0x80100638	__dt__10CBehaviourFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callers
+0x8010066C	Start__10CBehaviourFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
+0x80100684	Stop__10CBehaviourFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x80100690	End__10CBehaviourFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x801006A4	ParseProperty__10CBehaviourFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x801006AC	Update__10CBehaviourFf	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callers
+0x801006BC	__ct__11CBehavioursFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
+0x801006F4	__dt__11CBehavioursFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 2 of 2 callers
+0x80100774	Clear__11CBehavioursFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callers, 60% of 5 constants
+0x801007F4	Update__11CBehavioursFf	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callers, 60% of 10 constants
+0x801008C4	__ct__16CBounceBehaviourFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers, 42% of 7 constants
+0x8010133C	Bounce__16CBounceBehaviourCFR6CActorR6CActorRC10CCollision	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers, 63% of 11 constants
+0x801015B4	ParseProperty__16CBounceBehaviourFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers
+0x80101604	IsProperty__16CBounceBehaviourFRC15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x8010163C	__ct__23CChannelChangeBehaviourFRCQ223CChannelChangeBehaviour11CChangeInfo	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code unclear: 1 of 1 callees, 59% of 22 constants
+0x80101750	Update__23CChannelChangeBehaviourFf	PS2	high	2026-12-25	source and matcher agree; code agrees: 7 of 7 callees, 56% of 67 constants
+0x80101D40	__dt__23CChannelChangeBehaviourFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x80101D90	Start__23CChannelChangeBehaviourFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 25% of 4 constants
+0x80101DD8	Stop__23CChannelChangeBehaviourFv	PS2	low	2026-12-25	source name, not read again; code differs: size 4.0
+0x80101DF8	End__23CChannelChangeBehaviourFv	PS2	low	2026-12-25	source name, not read again; code differs: size 4.0
+0x80101EA0	__ct__9CCountersFi	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x80101F0C	Reset__9CCountersFi	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers, 40% of 10 constants
+0x80101F98	Hold__9CCountersFi	PS2	high	2026-12-25	source and matcher agree; code differs in 20% of 5 constants
+0x80102008	Release__9CCountersFi	PS2	high	2026-12-25	source and matcher agree; code unclear: 33% of 6 constants
+0x80102078	__ct__16CDamageBehaviourFv	PS2	medium	2026-12-25	source name, not read again; the matcher suggested destroy_up__Q25x_std72vector<Q29CCounters8CCounter,Q25x_std32allocator<Q29CCounters8CCounter>>FPQ29CCounters8CCounterPQ29CCounters8CCounter
+0x801020A8	__dt__16CDamageBehaviourFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callers
+0x801020D0	ParseProperty__16CDamageBehaviourFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
 0x80102120	IsProperty__16CDamageBehaviourFRC15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x80102158	ApplyEntryDamage__16CDamageBehaviourFR6CActorR6CActor	PS2	medium	2026-12-25	class and method from the source, argument types from the matcher; code differs in 22% of 9 constants
+0x80102210	Apply__16CDamageBehaviourFR6CActorR6CActorf	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code agrees: 3 of 3 callers, 20% of 10 constants
+0x80102330	__ct__14CGroundStepperFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 40% of 5 constants
+0x80102384	SetMaxStepSlope__14CGroundStepperFf	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers
+0x801023BC	__ct__9CInterestFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x801023D0	ParseProperty__9CInterestFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x80102420	IsEmpty__9CInterestCFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x8010243C	IsProperty__9CInterestFRC15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x80102474	__ct__10CInventoryFi	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers, 66% of 3 constants
+0x801024FC	__dt__10CInventoryFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers
+0x8010254C	Clear__10CInventoryFii	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 2 callers
+0x801025B4	ItemName__10CInventoryCFi	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x801025BC	ItemId__10CInventoryCFPCc	PS2	high	2026-12-25	source and matcher agree; code unclear: 50% of 4 constants
+0x80102664	__ct__18CMachineConnectionFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers, 16% of 18 constants
+0x80102740	__ct__19CMachinePartFormulaFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callers, 75% of 24 constants
+0x801027E0	Value__Q219CMachinePartFormula9CEnvelopeCFff	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callees, 1 of 1 callers, 77% of 36 constants
+0x801029DC	Update__19CMachinePartFormulaFf	PS2	high	2026-12-25	source and matcher agree; code agrees: 61% of 18 constants
+0x80102B1C	ChannelValue__19CMachinePartFormulaFRC6CActorQ219CMachinePartFormula17OutputChannelType	PS2	high	2026-12-25	source and matcher agree; code agrees: 5 of 5 callees, 2 of 2 callers, 26% of 129 constants
+0x80103418	ChannelValue__19CMachinePartFormulaCFRC6CActorQ219CMachinePartFormula16InputChannelTypeRC7vector3RC7radian3	PS2	high	2026-12-25	source and matcher agree; code agrees: 6 of 6 callees, 1 of 1 callers, 43% of 221 constants
+0x801045CC	ChannelValue__19CMachinePartFormulaFRC6CActorQ219CMachinePartFormula16InputChannelType	PS2	high	2026-12-25	source and matcher agree; code agrees: 6 of 6 callees, 34% of 216 constants
+0x80105714	ApplyValue__19CMachinePartFormulaCFfR6CActorRC7vector3	PS2	high	2026-12-25	source and matcher agree; code agrees: 19 of 19 callees, 54% of 425 constants
+0x8010831C	SetChannel__19CMachinePartFormulaFR6CActorQ219CMachinePartFormula17OutputChannelTypef	PS2	high	2026-12-25	source and matcher agree; code agrees: 14 of 14 callees, 1 of 1 callers, 35% of 188 constants
+0x80108FE8	AddToChannel__19CMachinePartFormulaFR6CActorQ219CMachinePartFormula17OutputChannelTypef	PS2	high	2026-12-25	source and matcher agree; code agrees: 14 of 14 callees, 1 of 1 callers, 29% of 268 constants
+0x8010A25C	AddToChannel__19CMachinePartFormulaFR6CActorQ219CMachinePartFormula17OutputChannelTypefff	PS2	high	2026-12-25	source and matcher agree; code agrees: 14 of 14 callees, 1 of 1 callers, 32% of 314 constants
+0x8010C100	Value__19CMachinePartFormulaCFRC6CActorRC7vector3RC7radian3f	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callees, 100% of 18 constants
+0x8010C30C	ConnectMachineParts__18CMachineConnectionFR6CActorR6CActoriiQ218CMachineConnection14ConnectionTypeRC19CMachinePartFormula	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code agrees: 9 of 9 callees, 33% of 105 constants
+0x8010C8C4	ApplyWeldConnection__18CMachineConnectionFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 8 of 8 callees, 25% of 91 constants
+0x8010D128	ApplyWheelToRodToWheelConnection__18CMachineConnectionFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 texts, 15 of 15 callees, 55% of 36 constants
+0x8010D8F8	ApplyWheelToRodToPistonConnection__18CMachineConnectionFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 texts, 12 of 12 callees, 57% of 19 constants
+0x8010DCAC	Update__18CMachineConnectionFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x8010DEF4	ParseProperty__19CMachinePartFormulaFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 texts, 1 of 1 callees, 75% of 8 constants
+0x8010DFB4	SourceConnectPoint__18CMachineConnectionCFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 3 of 3 callers, 25% of 4 constants
+0x8010E08C	TargetConnectPoint__18CMachineConnectionCFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 3 of 3 callers, 25% of 4 constants
+0x8010E344	GetActors__Q214CMoveBehaviour9CMoveInfoCFRP6CActorRP6CActorP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 69% of 26 constants; the source calls it GetActors__9CMoveInfoCFRP6CActorRP6CActorP6CActorP6CActorP6CActor
+0x8010E4E8	__ct__14CMoveBehaviourFRCQ214CMoveBehaviour9CMoveInfoP6CActorP6CActori	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code agrees: 5 of 5 callees, 50% of 72 constants
+0x8010E9B8	Update__14CMoveBehaviourFf	PS2	high	2026-12-25	source and matcher agree; code agrees: 5 of 5 callees, 40% of 135 constants
+0x8010F220	__ct__Q214CMoveBehaviour9CMoveInfoFv	PS2	high	2026-12-25	matcher (callee); code agrees: 60% of 10 constants; the source calls it __ct__9CMoveInfoFv
+0x8010F26C	__dt__14CMoveBehaviourFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x8010F2D8	Start__14CMoveBehaviourFv	PS2	low	2026-12-25	source name, not read again; code differs: size 4.0
+0x8010F2F8	Stop__14CMoveBehaviourFv	PS2	low	2026-12-25	source name, not read again; code differs: size 4.0
+0x8010F318	End__14CMoveBehaviourFv	PS2	low	2026-12-25	source name, not read again; code differs: size 4.0
+0x8010F3C0	DoActions__13CPathFollowerFii	PS2	high	2026-12-25	source and matcher agree; code differs in 1 of 1 callees, 8% of 25 constants
+0x8010F5C0	SetDirectionTowardsNode__13CPathFollowerFi	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callees, 42% of 7 constants
+0x8010F6D8	NextNode__13CPathFollowerCFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callees, 1 of 1 callers, 42% of 7 constants
+0x8010F884	GetSurroundingNodes__13CPathFollowerCFRiRi	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 2 of 2 callers, 76% of 30 constants
+0x8010FA6C	Advance__13CPathFollowerFf	PS2	medium	2026-12-25	matcher (caller-order); code agrees: 2 of 2 callees, 1 of 1 callers, 16% of 18 constants; the source calls it AdvanceTime__13CPathFollowerFf
 0x8011D320	AddSphereParts__18CCollisionGeometryFif	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
 0x802059C8	THPPlayerInit__Fi	INFERRED	medium	2026-12-25	name from our source
 0x8022A714	push_back__Q25x_std116vector<41TResourceHandle<Q24Anim15CSkeletonStream>,Q25x_std54allocator<41TResourceHandle<Q24Anim15CSkeletonStream>>>FRC41TResourceHandle<Q24Anim15CSkeletonStream>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 1 of 1 callers, 63% of 11 constants; the source calls it a stand-in

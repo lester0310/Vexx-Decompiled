@@ -7,7 +7,7 @@
 extern "C" {
 extern const float lbl_8027D6B0;
 extern const float lbl_8027D6B4;
-void fn_800C0D70(void *actor, void *other, void *argument);
+void HandleCollisionFromActor__6CActorFR6CActorRC10CCollision(void *actor, void *other, void *argument);
 
 void fn_8019CD28(void *actor, void *other, void *argument) {
     unsigned int otherFlags = *(unsigned int *)((char *)other + 0x34);
@@ -29,6 +29,6 @@ void fn_8019CD28(void *actor, void *other, void *argument) {
         }
     }
 
-    fn_800C0D70(actor, other, argument);
+    HandleCollisionFromActor__6CActorFR6CActorRC10CCollision(actor, other, argument);
 }
 }

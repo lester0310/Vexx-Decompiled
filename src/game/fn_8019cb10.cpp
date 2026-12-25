@@ -6,7 +6,7 @@ extern "C" {
 extern const float lbl_8027D6A8;
 extern const float lbl_8027D6AC;
 
-void fn_800C0D70(void *actor, void *other, void *argument);
+void HandleCollisionFromActor__6CActorFR6CActorRC10CCollision(void *actor, void *other, void *argument);
 
 struct ActorCallbackVTableEntry {
     short thisAdjustment;
@@ -39,6 +39,6 @@ void fn_8019CB10(void *actor, void *other, void *argument) {
         }
     }
 
-    fn_800C0D70(actor, other, argument);
+    HandleCollisionFromActor__6CActorFR6CActorRC10CCollision(actor, other, argument);
 }
 }

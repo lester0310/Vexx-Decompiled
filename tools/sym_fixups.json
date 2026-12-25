@@ -25,7 +25,7 @@
   ],
   [
    "RecomputeMatrices__C6CActorPC7matrix4",
-   "fn_800BACE8"
+   "RecomputeMatrices__6CActorCFPC7matrix4"
   ],
   [
    "WorldPosition__C6CActorRC7vector3",
@@ -45,23 +45,23 @@
   ],
   [
    "SetHideTime__6CActorf",
-   "fn_800BC8E4"
+   "SetHideTime__6CActorFf"
   ],
   [
    "UpdatePath__6CActorf",
-   "fn_800BCA4C"
+   "UpdatePath__6CActorFf"
   ],
   [
    "Begin__6CActor",
-   "fn_800BCCFC"
+   "Begin__6CActorFv"
   ],
   [
    "SetObjectToWorld__6CActorRC7matrix4",
-   "fn_800BB824"
+   "SetObjectToWorld__6CActorFRC7matrix4"
   ],
   [
    "ReduceMemory__6CActor",
-   "fn_800BD7D8"
+   "ReduceMemory__6CActorFv"
   ],
   [
    "Initialize__6CActor",
@@ -85,7 +85,7 @@
   ],
   [
    "HandleCollisionFromActor__6CActorR6CActorRC10CCollision",
-   "fn_800C0D70"
+   "HandleCollisionFromActor__6CActorFR6CActorRC10CCollision"
   ],
   [
    "WorldDirection__C6CActorRC7vector3",
@@ -105,7 +105,7 @@
   ],
   [
    "ShouldBeCarriedBy__C6CActorRC6CActorRC10CCollision",
-   "fn_800C0294"
+   "ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision"
   ],
   [
    "SetupUpdateFunctions__6CActor",
@@ -113,7 +113,7 @@
   ],
   [
    "AddComplexCollisionGeometry__6CActor",
-   "fn_800BAA78"
+   "AddComplexCollisionGeometry__6CActorFv"
   ],
   [
    "_._13SafePtrTarget",
@@ -125,7 +125,7 @@
   ],
   [
    "_._14CActorDrawInfo",
-   "fn_800FE1F8"
+   "__dt__14CActorDrawInfoFv"
   ],
   [
    "_._7CSounds",
@@ -161,7 +161,7 @@
   ],
   [
    "_._18CActorJoystickInfo",
-   "fn_800D90F8"
+   "__dt__18CActorJoystickInfoFv"
   ],
   [
    "_._18CCollisionGeometry",
@@ -515,15 +515,15 @@
   ],
   [
    "_._11ClockEvents",
-   "fn_800AF7C0"
+   "__dt__11CCalculatorFv"
   ],
   [
    "__11ClockEvents",
-   "fn_800AF77C"
+   "__ct__11CCalculatorFv"
   ],
   [
    "_._11LightObject",
-   "fn_800E0B4C"
+   "__dt__13CLightManagerFv"
   ],
   [
    "__11LightObjectP5Level",
@@ -535,11 +535,11 @@
   ],
   [
    "_._12PortalObject",
-   "fn_800E78E4"
+   "__dt__14CPortalManagerFv"
   ],
   [
    "__12PortalObjectP5Level",
-   "fn_800E7874"
+   "__ct__14CPortalManagerFP6CLevel"
   ],
   [
    "_._13NavigationMap",
@@ -599,7 +599,7 @@
   ],
   [
    "_._4Grid",
-   "fn_800D8ACC"
+   "__dt__13CActorGridSetFv"
   ],
   [
    "__8GridBase",
@@ -619,7 +619,7 @@
   ],
   [
    "__11ClockObjectfiii",
-   "fn_800B2F00"
+   "__ct__13CGeneralClockFiiif"
   ],
   [
    "_._t4List1Z13ExpensiveTask",
@@ -1097,7 +1097,7 @@
   ],
   [
    "_._9CSkeleton",
-   "fn_800F413C"
+   "__dt__Q24Anim9CSkeletonFv"
   ],
   [
    "__builtin_new",
@@ -2165,7 +2165,7 @@
   ],
   [
    "_._3Iff",
-   "fn_800B3C48"
+   "__dt__3IffFv"
   ]
  ],
  "bit_array.o": [
@@ -2175,11 +2175,11 @@
   ],
   [
    "__9CBitArrayi",
-   "fn_800AF97C"
+   "__ct__9CBitArrayFi"
   ],
   [
    "_._9CBitArray",
-   "fn_800AFA14"
+   "__dt__9CBitArrayFv"
   ],
   [
    "__builtin_vec_new",
@@ -2205,11 +2205,11 @@
   ],
   [
    "__19CIndexedStringGroup",
-   "fn_800AD8E8"
+   "__ct__19CIndexedStringGroupFv"
   ],
   [
    "_._19CIndexedStringGroup",
-   "fn_800AD92C"
+   "__dt__19CIndexedStringGroupFv"
   ],
   [
    "Add__19CIndexedStringGroupPCcUi",
@@ -2221,7 +2221,7 @@
   ],
   [
    "Clear__19CIndexedStringGroup",
-   "fn_800ADB08"
+   "Clear__19CIndexedStringGroupFv"
   ],
   [
    "_._Q25x_std6vector",
@@ -2251,51 +2251,43 @@
  "calculator.o": [
   [
    "ParseWord__FR13CParsingStatePCc",
-   "fn_800ADB3C"
+   "ParseWord__FRPCcPCc"
   ],
   [
    "ParseMemory__FR13CParsingState",
-   "fn_800ADC68"
+   "ParseMemory__FRPCc"
   ],
   [
    "ParseMin__FR13CParsingState",
-   "fn_800ADD20"
+   "ParseFunctionMin__FR13CParsingState"
   ],
   [
    "ParseMax__FR13CParsingState",
-   "fn_800ADF34"
-  ],
-  [
-   "ParseFunction__FR13CParsingState",
-   "fn_800AE148"
+   "ParseFunctionMax__FR13CParsingState"
   ],
   [
    "ParseValue__FR13CParsingState",
-   "fn_800AE248"
+   "ParsePrimary__FR13CParsingState"
   ],
   [
    "ParseSigned__FR13CParsingState",
-   "fn_800AE598"
+   "ParseUnary__FR13CParsingState"
   ],
   [
    "ParseProduct__FR13CParsingState",
-   "fn_800AE708"
+   "ParseMultiply__FR13CParsingState"
   ],
   [
    "ParseSum__FR13CParsingState",
-   "fn_800AE8E0"
+   "ParseAdditive__FR13CParsingState"
   ],
   [
    "ParseComparison__FR13CParsingState",
-   "fn_800AEA8C"
+   "ParseRelational__FR13CParsingState"
   ],
   [
    "ParseCondition__FR13CParsingState",
-   "fn_800AEB88"
-  ],
-  [
-   "ParseAssignment__FR13CParsingState",
-   "fn_800AEE98"
+   "ParseConditional__FR13CParsingState"
   ],
   [
    "CompileCalculation__11CCalculatorRQ211CCalculator20CCompiledCalculationPCc",
@@ -2303,19 +2295,15 @@
   ],
   [
    "Calculate__11CCalculatorRCQ211CCalculator20CCompiledCalculationf",
-   "fn_800AF228"
+   "Calculate__11CCalculatorFRCQ211CCalculator20CCompiledCalculationf"
   ],
   [
    "__11CCalculator",
-   "fn_800AF77C"
+   "__ct__11CCalculatorFv"
   ],
   [
    "_._11CCalculator",
-   "fn_800AF7C0"
-  ],
-  [
-   "ParseExpression__FR13CParsingState",
-   "fn_800AF7E8"
+   "__dt__11CCalculatorFv"
   ]
  ],
  "text_file.o": [
@@ -2337,15 +2325,15 @@
   ],
   [
    "GetSectionToken__9CTextFilePQ29CTextFile9tokentype",
-   "fn_800B0728"
+   "GetSectionToken__9CTextFileFPQ29CTextFile9tokentype"
   ],
   [
    "fastsscanf__9CTextFilePCce",
-   "fn_800B097C"
+   "fastsscanf__9CTextFileFPce"
   ],
   [
    "ZS_GetString__9CTextFilei",
-   "fn_800B0C98"
+   "ZS_GetString__9CTextFileFi"
   ],
   [
    "NextCharIsOpeningBrace__9CTextFile",
@@ -2377,7 +2365,7 @@
   ],
   [
    "SeekRelative__9CTextFilei",
-   "fn_800B12B8"
+   "SeekRelative__9CTextFileFi"
   ],
   [
    "GetPosition__C9CTextFile",
@@ -2389,23 +2377,23 @@
   ],
   [
    "Get__9CTextFilePd",
-   "fn_800B1394"
+   "Get__9CTextFileFPd"
   ],
   [
    "Get__9CTextFilePf",
-   "fn_800B13D0"
+   "Get__9CTextFileFPf"
   ],
   [
    "Get__9CTextFilePi",
-   "fn_800B140C"
+   "Get__9CTextFileFPi"
   ],
   [
    "Get__9CTextFilePUi",
-   "fn_800B1448"
+   "Get__9CTextFileFPUi"
   ],
   [
    "Get__9CTextFilePc",
-   "fn_800B1484"
+   "Get__9CTextFileFPc"
   ],
   [
    "Get__9CTextFileP7vector2",
@@ -2417,23 +2405,23 @@
   ],
   [
    "Get__9CTextFileP7vector4",
-   "fn_800B15AC"
+   "Get__9CTextFileFP7vector4"
   ],
   [
    "Get__9CTextFileP10quaternion",
-   "fn_800B15F4"
+   "Get__9CTextFileFP10quaternion"
   ],
   [
    "Get__9CTextFilePQ25x_std6string",
-   "fn_800B163C"
+   "Get__9CTextFileFPQ25x_std6string"
   ],
   [
    "ZS_GetType__9CTextFile",
-   "fn_800B16FC"
+   "ZS_GetType__9CTextFileFv"
   ],
   [
    "__eq__CQ29CTextFile9tokentypePCc",
-   "fn_800B1794"
+   "__eq__Q29CTextFile9tokentypeCFPCc"
   ],
   [
    "__builtin_vec_new",
@@ -2447,19 +2435,19 @@
   ],
   [
    "Render__5CFontPC6CLeveli",
-   "fn_800B18C0"
+   "Render__5CFontFPC6CLeveli"
   ],
   [
    "Initialize__5CFont",
-   "fn_800B1A68"
+   "Initialize__5CFontFv"
   ],
   [
    "BufferPrint__5CFontPC5CFontPCcRC16CPrintParameters",
-   "fn_800B1AA4"
+   "BufferPrint__5CFontFPC5CFontPCcRCQ25CFont16CPrintParameters"
   ],
   [
    "ActualPrint__C5CFontRC6CEntryi",
-   "fn_800B1CA0"
+   "ActualPrint__5CFontCFRCQ25CFont6CEntryi"
   ],
   [
    "Load__5CFontPCc",
@@ -2467,7 +2455,7 @@
   ],
   [
    "PrintString__C5CFontPCcRC16CPrintParameters",
-   "fn_800B2334"
+   "PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters"
   ],
   [
    "__static_initialization_and_destruction_0",
@@ -2475,7 +2463,7 @@
   ],
   [
    "Remove__5CFont",
-   "fn_800B2514"
+   "Remove__5CFontFv"
   ],
   [
    "__5CFontPCc",
@@ -2483,35 +2471,35 @@
   ],
   [
    "_._5CFont",
-   "fn_800B25FC"
+   "__dt__5CFontFv"
   ],
   [
    "Destroy__5CFont",
-   "fn_800B2664"
+   "Destroy__5CFontFv"
   ],
   [
    "PrintString__C5CFontffPCcffiiii",
-   "fn_800B26CC"
+   "PrintString__5CFontCFffPCcffiiii"
   ],
   [
    "PrintString__C5CFontffPCcG5colorffiiiiPC5color",
-   "fn_800B27B8"
+   "PrintString__5CFontCFffPCc5colorffiiiiP5color"
   ],
   [
    "PrintString__C5CFontRC4viewffPCcffiiiiPC5colorT11_",
-   "fn_800B28A8"
+   "PrintString__5CFontCFRC4viewffPCcffiiiiP5colorP5color"
   ],
   [
    "Width__C5CFontPCc",
-   "fn_800B2A1C"
+   "Width__5CFontCFPCc"
   ],
   [
    "GetSize__C5CFontPCcRfT2",
-   "fn_800B2A6C"
+   "GetSize__5CFontCFPCcRfRf"
   ],
   [
    "Width__C5CFontPCci",
-   "fn_800B2B70"
+   "Width__5CFontCFPCci"
   ],
   [
    "_GLOBAL_.I.Install__5CFont",
@@ -2541,7 +2529,7 @@
   ],
   [
    "_._3Iff",
-   "fn_800B3C48"
+   "__dt__3IffFv"
   ],
   [
    "_._12CEntryVector",
@@ -2555,7 +2543,7 @@
  "iff.o": [
   [
    "destroy__3Iff",
-   "fn_800B3150"
+   "destroy__3IffFv"
   ],
   [
    "open__3IffPCci",
@@ -2563,7 +2551,7 @@
   ],
   [
    "open__3IffPCcPCv",
-   "fn_800B3400"
+   "open__3IffFPCcPCv"
   ],
   [
    "seekForm__3IffPCci",
@@ -2575,11 +2563,11 @@
   ],
   [
    "seekFirstChunk__3IffPCci",
-   "fn_800B383C"
+   "seekFirstChunk__3IffFPCci"
   ],
   [
    "seekNextChunk__3IffPCci",
-   "fn_800B396C"
+   "seekNextChunk__3IffFPCci"
   ],
   [
    "readMisc__3IffPvi",
@@ -2595,11 +2583,11 @@
   ],
   [
    "__3IffPCc",
-   "fn_800B3C04"
+   "__ct__3IffFPCc"
   ],
   [
    "_._3Iff",
-   "fn_800B3C48"
+   "__dt__3IffFv"
   ],
   [
    "init__3Iff",
@@ -2607,11 +2595,11 @@
   ],
   [
    "close__3Iff",
-   "fn_800B3CE8"
+   "close__3IffFv"
   ],
   [
    "fileLength__3Iff",
-   "fn_800B3D08"
+   "fileLength__3IffFv"
   ],
   [
    "seekFirstForm__3IffPCci",
@@ -2639,11 +2627,11 @@
   ],
   [
    "readS16__3IffPsi",
-   "fn_800B3FC0"
+   "readS16__3IffFPsi"
   ],
   [
    "readU16__3IffPUsi",
-   "fn_800B3FE4"
+   "readU16__3IffFPUsi"
   ],
   [
    "readS32__3IffPii",
@@ -2651,11 +2639,11 @@
   ],
   [
    "readU32__3IffPUii",
-   "fn_800B402C"
+   "readU32__3IffFPUii"
   ],
   [
    "readU64__3IffPUxi",
-   "fn_800B4050"
+   "readU64__3IffFPUxi"
   ],
   [
    "readF32__3IffPfi",
@@ -2663,7 +2651,7 @@
   ],
   [
    "readString__3IffPci",
-   "fn_800B4098"
+   "readString__3IffFPci"
   ],
   [
    "chunkLength__3Iff",
@@ -2681,31 +2669,31 @@
  "general_clock.o": [
   [
    "AddSeconds__13CGeneralClockf",
-   "fn_800B2C2C"
+   "AddSeconds__13CGeneralClockFf"
   ],
   [
    "AddMinutes__13CGeneralClocki",
-   "fn_800B2DA0"
+   "AddMinutes__13CGeneralClockFi"
   ],
   [
    "AddHours__13CGeneralClocki",
-   "fn_800B2E50"
+   "AddHours__13CGeneralClockFi"
   ],
   [
    "__13CGeneralClockiiif",
-   "fn_800B2F00"
+   "__ct__13CGeneralClockFiiif"
   ],
   [
    "Set__13CGeneralClockfiii",
-   "fn_800B2F60"
+   "Set__13CGeneralClockFfiii"
   ],
   [
    "Reset__13CGeneralClock",
-   "fn_800B2F78"
+   "Reset__13CGeneralClockFv"
   ],
   [
    "SetSeconds__13CGeneralClockf",
-   "fn_800B2FBC"
+   "SetSeconds__13CGeneralClockFf"
   ],
   [
    "SetMinutes__13CGeneralClocki",
@@ -2721,11 +2709,11 @@
   ],
   [
    "Update__13CGeneralClockf",
-   "fn_800B30A8"
+   "Update__13CGeneralClockFf"
   ],
   [
    "AddDays__13CGeneralClocki",
-   "fn_800B30D0"
+   "AddDays__13CGeneralClockFi"
   ]
  ],
  "text_file_parser.o": [
@@ -2743,7 +2731,7 @@
   ],
   [
    "LineNumber__C20CPlainTextFileParser",
-   "fn_800B7130"
+   "LineNumber__20CPlainTextFileParserCFv"
   ],
   [
    "FileName__C20CPlainTextFileParser",
@@ -2751,175 +2739,175 @@
   ],
   [
    "IsReady__C20CPlainTextFileParser",
-   "fn_800B7180"
+   "IsReady__20CPlainTextFileParserCFv"
   ],
   [
    "IsDone__C20CPlainTextFileParser",
-   "fn_800B7198"
+   "IsDone__20CPlainTextFileParserCFv"
   ],
   [
    "Indentation__C20CPlainTextFileParser",
-   "fn_800B71D0"
+   "Indentation__20CPlainTextFileParserCFv"
   ],
   [
    "FileIndentation__C20CPlainTextFileParser",
-   "fn_800B71D8"
+   "FileIndentation__20CPlainTextFileParserCFv"
   ],
   [
    "Name__C20CPlainTextFileParser",
-   "fn_800B71E4"
+   "Name__20CPlainTextFileParserCFv"
   ],
   [
    "Count__C20CPlainTextFileParser",
-   "fn_800B71EC"
+   "Count__20CPlainTextFileParserCFv"
   ],
   [
    "Value__C20CPlainTextFileParser",
-   "fn_800B71F4"
+   "Value__20CPlainTextFileParserCFv"
   ],
   [
    "__eq__C20CPlainTextFileParserPCc",
-   "fn_800B71FC"
+   "__eq__20CPlainTextFileParserCFPCc"
   ],
   [
    "__ne__C20CPlainTextFileParserPCc",
-   "fn_800B7220"
+   "__ne__20CPlainTextFileParserCFPCc"
   ],
   [
    "HasValue__C20CPlainTextFileParserPCc",
-   "fn_800B724C"
+   "HasValue__20CPlainTextFileParserCFPCc"
   ],
   [
    "SectionData__C20CPlainTextFileParser",
-   "fn_800B7278"
+   "SectionData__20CPlainTextFileParserCFv"
   ],
   [
    "SectionDataLength__C20CPlainTextFileParser",
-   "fn_800B7280"
+   "SectionDataLength__20CPlainTextFileParserCFv"
   ],
   [
    "Get__20CPlainTextFileParserPCcP7vector2",
-   "fn_800B7288"
+   "Get__20CPlainTextFileParserFPCcP7vector2"
   ],
   [
    "Get__20CPlainTextFileParserPCcP7vector3",
-   "fn_800B7304"
+   "Get__20CPlainTextFileParserFPCcP7vector3"
   ],
   [
    "Get__20CPlainTextFileParserPCcP7vector4",
-   "fn_800B7380"
+   "Get__20CPlainTextFileParserFPCcP7vector4"
   ],
   [
    "Get__20CPlainTextFileParserPCcP10quaternion",
-   "fn_800B73FC"
+   "Get__20CPlainTextFileParserFPCcP10quaternion"
   ],
   [
    "Get__20CPlainTextFileParserPCcPf",
-   "fn_800B7478"
+   "Get__20CPlainTextFileParserFPCcPf"
   ],
   [
    "Get__20CPlainTextFileParserPCcPi",
-   "fn_800B74F4"
+   "Get__20CPlainTextFileParserFPCcPi"
   ],
   [
    "Get__20CPlainTextFileParserPCcPs",
-   "fn_800B7570"
+   "Get__20CPlainTextFileParserFPCcPs"
   ],
   [
    "Get__20CPlainTextFileParserPCcPSc",
-   "fn_800B75EC"
+   "Get__20CPlainTextFileParserFPCcPSc"
   ],
   [
    "Get__20CPlainTextFileParserPCcPUs",
-   "fn_800B7668"
+   "Get__20CPlainTextFileParserFPCcPUs"
   ],
   [
    "Get__20CPlainTextFileParserPCcPUc",
-   "fn_800B76E4"
+   "Get__20CPlainTextFileParserFPCcPUc"
   ],
   [
    "Get__20CPlainTextFileParserPCcPQ25x_std6string",
-   "fn_800B7760"
+   "Get__20CPlainTextFileParserFPCcPQ25x_std6string"
   ],
   [
    "GetBoolean__20CPlainTextFileParserPCcPi",
-   "fn_800B77DC"
+   "GetBoolean__20CPlainTextFileParserFPCcPi"
   ],
   [
    "GetBoolean__20CPlainTextFileParserPCcPUc",
-   "fn_800B7858"
+   "GetBoolean__20CPlainTextFileParserFPCcPUc"
   ],
   [
    "GetInteger__20CPlainTextFileParserPCcPi",
-   "fn_800B78D4"
+   "GetInteger__20CPlainTextFileParserFPCcPi"
   ],
   [
    "LineNumber__C23CCompiledTextFileParser",
-   "fn_800B7950"
+   "LineNumber__23CCompiledTextFileParserCFv"
   ],
   [
    "FileName__C23CCompiledTextFileParser",
-   "fn_800B7958"
+   "FileName__23CCompiledTextFileParserCFv"
   ],
   [
    "Get__15CTextFileParserPCcP7vector2",
-   "fn_800B79D0"
+   "Get__15CTextFileParserFPCcP7vector2"
   ],
   [
    "Get__15CTextFileParserPCcP7vector3",
-   "fn_800B7A4C"
+   "Get__15CTextFileParserFPCcP7vector3"
   ],
   [
    "Get__15CTextFileParserPCcP7vector4",
-   "fn_800B7AC8"
+   "Get__15CTextFileParserFPCcP7vector4"
   ],
   [
    "Get__15CTextFileParserPCcP10quaternion",
-   "fn_800B7B44"
+   "Get__15CTextFileParserFPCcP10quaternion"
   ],
   [
    "Get__15CTextFileParserPCcPf",
-   "fn_800B7BC0"
+   "Get__15CTextFileParserFPCcPf"
   ],
   [
    "Get__15CTextFileParserPCcPi",
-   "fn_800B7C3C"
+   "Get__15CTextFileParserFPCcPi"
   ],
   [
    "Get__15CTextFileParserPCcPs",
-   "fn_800B7CB8"
+   "Get__15CTextFileParserFPCcPs"
   ],
   [
    "Get__15CTextFileParserPCcPSc",
-   "fn_800B7D34"
+   "Get__15CTextFileParserFPCcPSc"
   ],
   [
    "Get__15CTextFileParserPCcPUs",
-   "fn_800B7DB0"
+   "Get__15CTextFileParserFPCcPUs"
   ],
   [
    "Get__15CTextFileParserPCcPUc",
-   "fn_800B7E2C"
+   "Get__15CTextFileParserFPCcPUc"
   ],
   [
    "Get__15CTextFileParserPCcPQ25x_std6string",
-   "fn_800B7EA8"
+   "Get__15CTextFileParserFPCcPQ25x_std6string"
   ],
   [
    "GetBoolean__15CTextFileParserPCcPi",
-   "fn_800B7F24"
+   "GetBoolean__15CTextFileParserFPCcPi"
   ],
   [
    "GetBoolean__15CTextFileParserPCcPUc",
-   "fn_800B7FA0"
+   "GetBoolean__15CTextFileParserFPCcPUc"
   ],
   [
    "GetInteger__15CTextFileParserPCcPi",
-   "fn_800B801C"
+   "GetInteger__15CTextFileParserFPCcPi"
   ],
   [
    "FindProperty__15CTextFileParserPC9CProperty",
-   "fn_800B8098"
+   "FindProperty__15CTextFileParserFPC9CProperty"
   ],
   [
    "GetProperty__15CTextFileParserPvPC9CProperty",
@@ -2927,7 +2915,7 @@
   ],
   [
    "NoteSuccess__C15CTextFileParserPCc",
-   "fn_800B81B4"
+   "NoteSuccess__15CTextFileParserCFPCc"
   ],
   [
    "NoteFailure__C15CTextFileParserPCc",
@@ -2951,7 +2939,7 @@
   ],
   [
    "Load__20CPlainTextFileParserP9CTextFile",
-   "fn_800B85B8"
+   "Load__20CPlainTextFileParserFP9CTextFile"
   ],
   [
    "GetNext__20CPlainTextFileParser",
@@ -2967,47 +2955,47 @@
   ],
   [
    "Get__C20CPlainTextFileParserPd",
-   "fn_800B8674"
+   "Get__20CPlainTextFileParserCFPd"
   ],
   [
    "Get__C20CPlainTextFileParserPf",
-   "fn_800B86D4"
+   "Get__20CPlainTextFileParserCFPf"
   ],
   [
    "Get__C20CPlainTextFileParserPi",
-   "fn_800B8788"
+   "Get__20CPlainTextFileParserCFPi"
   ],
   [
    "Get__C20CPlainTextFileParserPs",
-   "fn_800B882C"
+   "Get__20CPlainTextFileParserCFPs"
   ],
   [
    "Get__C20CPlainTextFileParserPSc",
-   "fn_800B88D4"
+   "Get__20CPlainTextFileParserCFPSc"
   ],
   [
    "Get__C20CPlainTextFileParserPUs",
-   "fn_800B897C"
+   "Get__20CPlainTextFileParserCFPUs"
   ],
   [
    "Get__C20CPlainTextFileParserPUc",
-   "fn_800B8A24"
+   "Get__20CPlainTextFileParserCFPUc"
   ],
   [
    "GetInteger__C20CPlainTextFileParserPi",
-   "fn_800B8ACC"
+   "GetInteger__20CPlainTextFileParserCFPi"
   ],
   [
    "Get__C20CPlainTextFileParserPQ25x_std6string",
-   "fn_800B8B18"
+   "Get__20CPlainTextFileParserCFPQ25x_std6string"
   ],
   [
    "GetBoolean__C20CPlainTextFileParserPi",
-   "fn_800B8B94"
+   "GetBoolean__20CPlainTextFileParserCFPi"
   ],
   [
    "GetBoolean__C20CPlainTextFileParserPUc",
-   "fn_800B8C78"
+   "GetBoolean__20CPlainTextFileParserCFPUc"
   ],
   [
    "GetNext__20CPlainTextFileParserP7vector2",
@@ -3015,47 +3003,47 @@
   ],
   [
    "GetNext__20CPlainTextFileParserP7vector3",
-   "fn_800B8DC8"
+   "GetNext__20CPlainTextFileParserFP7vector3"
   ],
   [
    "GetNext__20CPlainTextFileParserP7vector4",
-   "fn_800B8E34"
+   "GetNext__20CPlainTextFileParserFP7vector4"
   ],
   [
    "GetNext__20CPlainTextFileParserP10quaternion",
-   "fn_800B8EA0"
+   "GetNext__20CPlainTextFileParserFP10quaternion"
   ],
   [
    "GetNext__20CPlainTextFileParserPd",
-   "fn_800B8F0C"
+   "GetNext__20CPlainTextFileParserFPd"
   ],
   [
    "GetNext__20CPlainTextFileParserPf",
-   "fn_800B8F78"
+   "GetNext__20CPlainTextFileParserFPf"
   ],
   [
    "GetNext__20CPlainTextFileParserPi",
-   "fn_800B9068"
+   "GetNext__20CPlainTextFileParserFPi"
   ],
   [
    "GetNext__20CPlainTextFileParserPs",
-   "fn_800B9158"
+   "GetNext__20CPlainTextFileParserFPs"
   ],
   [
    "GetNext__20CPlainTextFileParserPSc",
-   "fn_800B9248"
+   "GetNext__20CPlainTextFileParserFPSc"
   ],
   [
    "GetNext__20CPlainTextFileParserPUs",
-   "fn_800B9338"
+   "GetNext__20CPlainTextFileParserFPUs"
   ],
   [
    "GetNext__20CPlainTextFileParserPUc",
-   "fn_800B9428"
+   "GetNext__20CPlainTextFileParserFPUc"
   ],
   [
    "GetNext__20CPlainTextFileParserPQ25x_std6string",
-   "fn_800B9518"
+   "GetNext__20CPlainTextFileParserFPQ25x_std6string"
   ],
   [
    "SavePosition__C20CPlainTextFileParserRQ220CPlainTextFileParser9CPosition",
@@ -3067,11 +3055,11 @@
   ],
   [
    "FloatIsNext__20CPlainTextFileParser",
-   "fn_800B9618"
+   "FloatIsNext__20CPlainTextFileParserFv"
   ],
   [
    "IntegerIsNext__20CPlainTextFileParser",
-   "fn_800B96C0"
+   "IntegerIsNext__20CPlainTextFileParserFv"
   ],
   [
    "Close__23CCompiledTextFileParser",
@@ -3313,63 +3301,63 @@
   ],
   [
    "IsDone__C23CCompiledTextFileParser",
-   "fn_800B9984"
+   "IsDone__23CCompiledTextFileParserCFv"
   ],
   [
    "Indentation__C23CCompiledTextFileParser",
-   "fn_800B99E0"
+   "Indentation__23CCompiledTextFileParserCFv"
   ],
   [
    "FileIndentation__C23CCompiledTextFileParser",
-   "fn_800B99E8"
+   "FileIndentation__23CCompiledTextFileParserCFv"
   ],
   [
    "Name__C23CCompiledTextFileParser",
-   "fn_800B99F0"
+   "Name__23CCompiledTextFileParserCFv"
   ],
   [
    "Count__C23CCompiledTextFileParser",
-   "fn_800B9A48"
+   "Count__23CCompiledTextFileParserCFv"
   ],
   [
    "Value__C23CCompiledTextFileParser",
-   "fn_800B9A50"
+   "Value__23CCompiledTextFileParserCFv"
   ],
   [
    "__eq__C23CCompiledTextFileParserPCc",
-   "fn_800B9A68"
+   "__eq__23CCompiledTextFileParserCFPCc"
   ],
   [
    "__ne__C23CCompiledTextFileParserPCc",
-   "fn_800B9ABC"
+   "__ne__23CCompiledTextFileParserCFPCc"
   ],
   [
    "HasValue__C23CCompiledTextFileParserPCc",
-   "fn_800B9AF8"
+   "HasValue__23CCompiledTextFileParserCFPCc"
   ],
   [
    "RawData__C23CCompiledTextFileParser",
-   "fn_800B9B78"
+   "RawData__23CCompiledTextFileParserCFv"
   ],
   [
    "RawDataLength__C23CCompiledTextFileParser",
-   "fn_800B9B80"
+   "RawDataLength__23CCompiledTextFileParserCFv"
   ],
   [
    "SectionData__C23CCompiledTextFileParser",
-   "fn_800B9B88"
+   "SectionData__23CCompiledTextFileParserCFv"
   ],
   [
    "SectionDataLength__C23CCompiledTextFileParser",
-   "fn_800B9B90"
+   "SectionDataLength__23CCompiledTextFileParserCFv"
   ],
   [
    "Get__C23CCompiledTextFileParserPd",
-   "fn_800B9B98"
+   "Get__23CCompiledTextFileParserCFPd"
   ],
   [
    "Get__C23CCompiledTextFileParserPf",
-   "fn_800B9BC0"
+   "Get__23CCompiledTextFileParserCFPf"
   ],
   [
    "Get__C23CCompiledTextFileParserPi",
@@ -3377,31 +3365,31 @@
   ],
   [
    "Get__C23CCompiledTextFileParserPs",
-   "fn_800B9C10"
+   "Get__23CCompiledTextFileParserCFPs"
   ],
   [
    "Get__C23CCompiledTextFileParserPSc",
-   "fn_800B9C38"
+   "Get__23CCompiledTextFileParserCFPSc"
   ],
   [
    "Get__C23CCompiledTextFileParserPUs",
-   "fn_800B9C60"
+   "Get__23CCompiledTextFileParserCFPUs"
   ],
   [
    "Get__C23CCompiledTextFileParserPUc",
-   "fn_800B9C88"
+   "Get__23CCompiledTextFileParserCFPUc"
   ],
   [
    "Get__C23CCompiledTextFileParserPQ25x_std6string",
-   "fn_800B9CB0"
+   "Get__23CCompiledTextFileParserCFPQ25x_std6string"
   ],
   [
    "GetBoolean__C23CCompiledTextFileParserPi",
-   "fn_800B9CD4"
+   "GetBoolean__23CCompiledTextFileParserCFPi"
   ],
   [
    "GetBoolean__C23CCompiledTextFileParserPUc",
-   "fn_800B9CF8"
+   "GetBoolean__23CCompiledTextFileParserCFPUc"
   ],
   [
    "GetInteger__C23CCompiledTextFileParserPi",
@@ -3409,11 +3397,11 @@
   ],
   [
    "GetNext__23CCompiledTextFileParserP7vector2",
-   "fn_800B9D68"
+   "GetNext__23CCompiledTextFileParserFP7vector2"
   ],
   [
    "GetNext__23CCompiledTextFileParserP7vector3",
-   "fn_800B9DA0"
+   "GetNext__23CCompiledTextFileParserFP7vector3"
   ],
   [
    "GetNext__23CCompiledTextFileParserP7vector4",
@@ -3421,15 +3409,15 @@
   ],
   [
    "GetNext__23CCompiledTextFileParserP10quaternion",
-   "fn_800B9E10"
+   "GetNext__23CCompiledTextFileParserFP10quaternion"
   ],
   [
    "GetNext__23CCompiledTextFileParserPd",
-   "fn_800B9E48"
+   "GetNext__23CCompiledTextFileParserFPd"
   ],
   [
    "GetNext__23CCompiledTextFileParserPf",
-   "fn_800B9E50"
+   "GetNext__23CCompiledTextFileParserFPf"
   ],
   [
    "GetNext__23CCompiledTextFileParserPi",
@@ -3437,19 +3425,19 @@
   ],
   [
    "GetNext__23CCompiledTextFileParserPs",
-   "fn_800B9EC0"
+   "GetNext__23CCompiledTextFileParserFPs"
   ],
   [
    "GetNext__23CCompiledTextFileParserPSc",
-   "fn_800B9EF8"
+   "GetNext__23CCompiledTextFileParserFPSc"
   ],
   [
    "GetNext__23CCompiledTextFileParserPUs",
-   "fn_800B9F30"
+   "GetNext__23CCompiledTextFileParserFPUs"
   ],
   [
    "GetNext__23CCompiledTextFileParserPUc",
-   "fn_800B9F68"
+   "GetNext__23CCompiledTextFileParserFPUc"
   ],
   [
    "GetNext__23CCompiledTextFileParserPQ25x_std6string",
@@ -3457,15 +3445,15 @@
   ],
   [
    "FloatIsNext__23CCompiledTextFileParser",
-   "fn_800B9FC8"
+   "FloatIsNext__23CCompiledTextFileParserFv"
   ],
   [
    "IntegerIsNext__23CCompiledTextFileParser",
-   "fn_800B9FD0"
+   "IntegerIsNext__23CCompiledTextFileParserFv"
   ],
   [
    "SavePosition__23CCompiledTextFileParser",
-   "fn_800B9FD8"
+   "SavePosition__23CCompiledTextFileParserFv"
   ],
   [
    "RestorePosition__23CCompiledTextFileParser",
@@ -3593,7 +3581,7 @@
   ],
   [
    "_._12CActorShadow",
-   "fn_800FEBFC"
+   "__dt__12CActorShadowFv"
   ],
   [
    "_._13CPathFollower",
@@ -3601,11 +3589,11 @@
   ],
   [
    "_._14CActorDrawInfo",
-   "fn_800FE1F8"
+   "__dt__14CActorDrawInfoFv"
   ],
   [
    "_._16CDamageBehaviour",
-   "fn_801020A8"
+   "__dt__16CDamageBehaviourFv"
   ],
   [
    "_._9CAutoSpin",
@@ -3719,7 +3707,7 @@
   ],
   [
    "_._11CBehaviours",
-   "fn_801006F4"
+   "__dt__11CBehavioursFv"
   ],
   [
    "_._7Strings",
@@ -3837,7 +3825,7 @@
   ],
   [
    "_._17CMorphTargetsBase",
-   "fn_800FC824"
+   "__dt__Q25Morph17CMorphTargetsBaseFv"
   ],
   [
    "__builtin_vec_new",
@@ -3915,7 +3903,7 @@
   ],
   [
    "__12SnapshotView",
-   "fn_800DD8D8"
+   "__ct__7CCameraFv"
   ],
   [
    "__15CSnapshotEffectP8x_bitmap",
@@ -3935,7 +3923,7 @@
   ],
   [
    "_._12SnapshotView",
-   "fn_800DD970"
+   "__dt__7CCameraFv"
   ],
   [
    "_._15CSnapshotEffect",
@@ -5519,7 +5507,7 @@
  "actor_damaged.o": [
   [
    "IsDamagedByKind__C6CActori",
-   "fn_800D6BA4"
+   "IsDamagedByKind__6CActorCFi"
   ]
  ],
  "fn_8019ec60.o": [
@@ -5713,7 +5701,7 @@
   ],
   [
    "_._7IffStub",
-   "fn_800B3C48"
+   "__dt__3IffFv"
   ]
  ],
  "fn_8019cec0.o": [
@@ -6938,7 +6926,7 @@
   ],
   [
    "__5CMeshP12MeshResource",
-   "fn_800FB14C"
+   "__ct__5CMeshFP13CMeshResource"
   ],
   [
    "_vt.16CDynamicMeshBase",
@@ -6954,7 +6942,7 @@
   ],
   [
    "_._3Iff",
-   "fn_800B3C48"
+   "__dt__3IffFv"
   ],
   [
    "__builtin_vec_new",
@@ -7698,7 +7686,7 @@
   ],
   [
    "__13CGeneralClockiiif",
-   "fn_800B2F00"
+   "__ct__13CGeneralClockFiiif"
   ],
   [
    "__13CJinxedCameraPCcN21",
@@ -7828,7 +7816,7 @@
   ],
   [
    "__9CGeometryPCciScPCv",
-   "fn_800FA5FC"
+   "__ct__9CGeometryFPCciScPC20CStreamFileNamesList"
   ],
   [
    "__Q25x_std6stringPCc",
@@ -9200,47 +9188,47 @@
   ],
   [
    "ParseProperty__12CActorHealthR15CTextFileParser",
-   "fn_800FE36C"
+   "ParseProperty__12CActorHealthFR15CTextFileParser"
   ],
   [
    "IsProperty__12CActorHealthRC15CTextFileParser",
-   "fn_800FE3BC"
+   "IsProperty__12CActorHealthFRC15CTextFileParser"
   ]
  ],
  "actor_motion.o": [
   [
    "__12CActorMotion",
-   "fn_800FEAEC"
+   "__ct__12CActorMotionFv"
   ],
   [
    "ParseProperty__12CActorMotionR15CTextFileParser",
-   "fn_800FEB38"
+   "ParseProperty__12CActorMotionFR15CTextFileParser"
   ],
   [
    "IsProperty__12CActorMotionRC15CTextFileParser",
-   "fn_800FEB88"
+   "IsProperty__12CActorMotionFRC15CTextFileParser"
   ]
  ],
  "actor_shadow.o": [
   [
    "__12CActorShadow",
-   "fn_800FEBC0"
+   "__ct__12CActorShadowFv"
   ],
   [
    "IsEmpty__C12CActorShadow",
-   "fn_800FEBE0"
+   "IsEmpty__12CActorShadowCFv"
   ],
   [
    "_._12CActorShadow",
-   "fn_800FEBFC"
+   "__dt__12CActorShadowFv"
   ],
   [
    "ParseProperty__12CActorShadowR15CTextFileParser",
-   "fn_800FEC24"
+   "ParseProperty__12CActorShadowFR15CTextFileParser"
   ],
   [
    "IsProperty__12CActorShadowRC15CTextFileParser",
-   "fn_800FEC94"
+   "IsProperty__12CActorShadowFRC15CTextFileParser"
   ]
  ],
  "actor_timers.o": [
@@ -9250,15 +9238,15 @@
   ],
   [
    "IsEmpty__C12CActorTimers",
-   "fn_800FF89C"
+   "IsEmpty__12CActorTimersCFv"
   ],
   [
    "ParseProperty__12CActorTimersR15CTextFileParser",
-   "fn_800FF8EC"
+   "ParseProperty__12CActorTimersFR15CTextFileParser"
   ],
   [
    "IsProperty__12CActorTimersRC15CTextFileParser",
-   "fn_800FF93C"
+   "IsProperty__12CActorTimersFRC15CTextFileParser"
   ]
  ],
  "actor_update_info.o": [
@@ -9268,7 +9256,7 @@
   ],
   [
    "ParseProperty__16CActorUpdateInfoR15CTextFileParser",
-   "fn_800FF990"
+   "ParseProperty__16CActorUpdateInfoFR15CTextFileParser"
   ]
  ],
  "actor_channel_connections.o": [
@@ -9290,7 +9278,7 @@
   ],
   [
    "__24CActorChannelConnections",
-   "fn_800FE04C"
+   "__ct__24CActorChannelConnectionsFv"
   ],
   [
    "_._24CActorChannelConnections",
@@ -9308,73 +9296,73 @@
   ],
   [
    "__14CActorDrawInfo",
-   "fn_800FE158"
+   "__ct__14CActorDrawInfoFv"
   ],
   [
    "Initialize__14CActorDrawInfo",
-   "fn_800FE190"
+   "Initialize__14CActorDrawInfoFv"
   ],
   [
    "__as__14CActorDrawInfoRC14CActorDrawInfo",
-   "fn_800FE1A8"
+   "__as__14CActorDrawInfoFRC14CActorDrawInfo"
   ],
   [
    "IsEmpty__C14CActorDrawInfo",
-   "fn_800FE1C0"
+   "IsEmpty__14CActorDrawInfoCFv"
   ],
   [
    "_._14CActorDrawInfo",
-   "fn_800FE1F8"
+   "__dt__14CActorDrawInfoFv"
   ],
   [
    "ParseProperty__14CActorDrawInfoR15CTextFileParser",
-   "fn_800FE248"
+   "ParseProperty__14CActorDrawInfoFR15CTextFileParser"
   ],
   [
    "IsProperty__14CActorDrawInfoRC15CTextFileParser",
-   "fn_800FE298"
+   "IsProperty__14CActorDrawInfoFRC15CTextFileParser"
   ],
   [
    "Add__14CActorDrawInfoRC15CMaterialChange",
-   "fn_800FE2D0"
+   "Add__14CActorDrawInfoFRC15CMaterialChange"
   ]
  ],
  "actor_key_sequence.o": [
   [
    "IsMatched__17CActorKeySequence",
-   "fn_800FE3F4"
+   "IsMatched__17CActorKeySequenceFv"
   ],
   [
    "__17CActorKeySequence",
-   "fn_800FE70C"
+   "__ct__17CActorKeySequenceFv"
   ],
   [
    "ParseProperty__17CActorKeySequenceR15CTextFileParser",
-   "fn_800FE73C"
+   "ParseProperty__17CActorKeySequenceFR15CTextFileParser"
   ],
   [
    "IsEmpty__C17CActorKeySequence",
-   "fn_800FE7F0"
+   "IsEmpty__17CActorKeySequenceCFv"
   ],
   [
    "IsProperty__17CActorKeySequenceRC15CTextFileParser",
-   "fn_800FE800"
+   "IsProperty__17CActorKeySequenceFRC15CTextFileParser"
   ],
   [
    "AddToSequence__17CActorKeySequencePCc",
-   "fn_800FE838"
+   "AddToSequence__17CActorKeySequenceFPCc"
   ],
   [
    "AddToTriggerSequence__17CActorKeySequencePCc",
-   "fn_800FE914"
+   "AddToTriggerSequence__17CActorKeySequenceFPCc"
   ],
   [
    "SetTriggerSequence__17CActorKeySequencePCc",
-   "fn_800FE9C4"
+   "SetTriggerSequence__17CActorKeySequenceFPCc"
   ],
   [
    "SetSequence__17CActorKeySequencePCc",
-   "fn_800FEA58"
+   "SetSequence__17CActorKeySequenceFPCc"
   ]
  ],
  "actor_specialties_part.o": [
@@ -9384,7 +9372,7 @@
   ],
   [
    "_._16CDamageBehaviour",
-   "fn_801020A8"
+   "__dt__16CDamageBehaviourFv"
   ],
   [
    "_._9CAutoSpin",
@@ -9396,11 +9384,11 @@
   ],
   [
    "_._12CActorShadow",
-   "fn_800FEBFC"
+   "__dt__12CActorShadowFv"
   ],
   [
    "_._11CBehaviours",
-   "fn_801006F4"
+   "__dt__11CBehavioursFv"
   ],
   [
    "_._11CGroundInfo",
@@ -9408,7 +9396,7 @@
   ],
   [
    "_._14CActorDrawInfo",
-   "fn_800FE1F8"
+   "__dt__14CActorDrawInfoFv"
   ],
   [
    "__17CActorSpecialties",
@@ -9420,23 +9408,23 @@
   ],
   [
    "AddSpin__17CActorSpecialties",
-   "fn_800FEF78"
+   "AddSpinPeriods__17CActorSpecialtiesFv"
   ],
   [
    "AddBounce__17CActorSpecialtiesRC7CBounce",
-   "fn_800FF010"
+   "AddBounce__17CActorSpecialtiesFRC7CBounce"
   ],
   [
    "AddDamage__17CActorSpecialtiesRC16CDamageBehaviour",
-   "fn_800FF16C"
+   "AddDamage__17CActorSpecialtiesFRC16CDamageBehaviour"
   ],
   [
    "AddPlatform__17CActorSpecialtiesRC18CPlatformBehaviour",
-   "fn_800FF29C"
+   "AddPlatform__17CActorSpecialtiesFRC18CPlatformBehaviour"
   ],
   [
    "Reduce__17CActorSpecialties",
-   "fn_800FF3B8"
+   "Reduce__17CActorSpecialtiesFv"
   ],
   [
    "__static_initialization_and_destruction_0",
@@ -9455,11 +9443,11 @@
   ],
   [
    "__11CBehaviours",
-   "fn_801006BC"
+   "__ct__11CBehavioursFv"
   ],
   [
    "_._11CBehaviours",
-   "fn_801006F4"
+   "__dt__11CBehavioursFv"
   ],
   [
    "Add__11CBehavioursP10CBehaviour",
@@ -9467,11 +9455,11 @@
   ],
   [
    "Clear__11CBehaviours",
-   "fn_80100774"
+   "Clear__11CBehavioursFv"
   ],
   [
    "Update__11CBehavioursf",
-   "fn_801007F4"
+   "Update__11CBehavioursFf"
   ]
  ],
  "inventory.o": [
@@ -9481,23 +9469,23 @@
   ],
   [
    "__10CInventoryi",
-   "fn_80102474"
+   "__ct__10CInventoryFi"
   ],
   [
    "_._10CInventory",
-   "fn_801024FC"
+   "__dt__10CInventoryFv"
   ],
   [
    "Clear__10CInventoryii",
-   "fn_8010254C"
+   "Clear__10CInventoryFii"
   ],
   [
    "ItemName__C10CInventoryi",
-   "fn_801025B4"
+   "ItemName__10CInventoryCFi"
   ],
   [
    "ItemId__C10CInventoryPCc",
-   "fn_801025BC"
+   "ItemId__10CInventoryCFPCc"
   ],
   [
    "_vt.10CInventory",
@@ -9507,31 +9495,31 @@
  "behaviour.o": [
   [
    "__10CBehaviourP6CActori",
-   "fn_80100604"
+   "__ct__10CBehaviourFP6CActori"
   ],
   [
    "_._10CBehaviour",
-   "fn_80100638"
+   "__dt__10CBehaviourFv"
   ],
   [
    "Start__10CBehaviour",
-   "fn_8010066C"
+   "Start__10CBehaviourFv"
   ],
   [
    "Stop__10CBehaviour",
-   "fn_80100684"
+   "Stop__10CBehaviourFv"
   ],
   [
    "End__10CBehaviour",
-   "fn_80100690"
+   "End__10CBehaviourFv"
   ],
   [
    "ParseProperty__10CBehaviourR15CTextFileParser",
-   "fn_801006A4"
+   "ParseProperty__10CBehaviourFR15CTextFileParser"
   ],
   [
    "Update__10CBehaviourf",
-   "fn_801006AC"
+   "Update__10CBehaviourFf"
   ],
   [
    "_vt.10CBehaviour",
@@ -9541,61 +9529,61 @@
  "counters.o": [
   [
    "__9CCountersi",
-   "fn_80101EA0"
+   "__ct__9CCountersFi"
   ],
   [
    "Reset__9CCountersi",
-   "fn_80101F0C"
+   "Reset__9CCountersFi"
   ],
   [
    "Hold__9CCountersi",
-   "fn_80101F98"
+   "Hold__9CCountersFi"
   ],
   [
    "Release__9CCountersi",
-   "fn_80102008"
+   "Release__9CCountersFi"
   ]
  ],
  "ground_stepper.o": [
   [
    "__14CGroundStepper",
-   "fn_80102330"
+   "__ct__14CGroundStepperFv"
   ],
   [
    "SetMaxStepSlope__14CGroundStepperf",
-   "fn_80102384"
+   "SetMaxStepSlope__14CGroundStepperFf"
   ]
  ],
  "interest.o": [
   [
    "__9CInterest",
-   "fn_801023BC"
+   "__ct__9CInterestFv"
   ],
   [
    "ParseProperty__9CInterestR15CTextFileParser",
-   "fn_801023D0"
+   "ParseProperty__9CInterestFR15CTextFileParser"
   ],
   [
    "IsEmpty__C9CInterest",
-   "fn_80102420"
+   "IsEmpty__9CInterestCFv"
   ],
   [
    "IsProperty__9CInterestRC15CTextFileParser",
-   "fn_8010243C"
+   "IsProperty__9CInterestFRC15CTextFileParser"
   ]
  ],
  "damage_behaviour.o": [
   [
    "__16CDamageBehaviour",
-   "fn_80102078"
+   "__ct__16CDamageBehaviourFv"
   ],
   [
    "_._16CDamageBehaviour",
-   "fn_801020A8"
+   "__dt__16CDamageBehaviourFv"
   ],
   [
    "ParseProperty__16CDamageBehaviourR15CTextFileParser",
-   "fn_801020D0"
+   "ParseProperty__16CDamageBehaviourFR15CTextFileParser"
   ],
   [
    "IsProperty__16CDamageBehaviourRC15CTextFileParser",
@@ -9603,11 +9591,11 @@
   ],
   [
    "ApplyEntryDamage__16CDamageBehaviourR7CTargetT1",
-   "fn_80102158"
+   "ApplyEntryDamage__16CDamageBehaviourFR6CActorR6CActor"
   ],
   [
    "Apply__16CDamageBehaviourR7CTargetT1f",
-   "fn_80102210"
+   "Apply__16CDamageBehaviourFR6CActorR6CActorf"
   ],
   [
    "DoesDamageTo__C16CDamageBehaviourRC7CTarget",
@@ -9617,7 +9605,7 @@
  "bounce_behaviour.o": [
   [
    "__16CBounceBehaviour",
-   "fn_801008C4"
+   "__ct__16CBounceBehaviourFv"
   ],
   [
    "Apply__C16CBounceBehaviourRC6CActorR6CActorRC10CCollisionRCQ216CBounceBehaviour8CDetails",
@@ -9625,7 +9613,7 @@
   ],
   [
    "Bounce__C16CBounceBehaviourR6CActorT1RC10CCollision",
-   "fn_8010133C"
+   "Bounce__16CBounceBehaviourCFR6CActorR6CActorRC10CCollision"
   ],
   [
    "Bounce__16CBounceBehaviourR6CActorT1RC10CCollision",
@@ -9633,21 +9621,21 @@
   ],
   [
    "ParseProperty__16CBounceBehaviourR15CTextFileParser",
-   "fn_801015B4"
+   "ParseProperty__16CBounceBehaviourFR15CTextFileParser"
   ],
   [
    "IsProperty__16CBounceBehaviourRC15CTextFileParser",
-   "fn_80101604"
+   "IsProperty__16CBounceBehaviourFRC15CTextFileParser"
   ]
  ],
  "channel_change_behaviour.o": [
   [
    "__23CChannelChangeBehaviourRC11CChangeInfo",
-   "fn_8010163C"
+   "__ct__23CChannelChangeBehaviourFRCQ223CChannelChangeBehaviour11CChangeInfo"
   ],
   [
    "Update__23CChannelChangeBehaviourf",
-   "fn_80101750"
+   "Update__23CChannelChangeBehaviourFf"
   ],
   [
    "__11CChangeInfo",
@@ -9655,19 +9643,19 @@
   ],
   [
    "_._23CChannelChangeBehaviour",
-   "fn_80101D40"
+   "__dt__23CChannelChangeBehaviourFv"
   ],
   [
    "Start__23CChannelChangeBehaviour",
-   "fn_80101D90"
+   "Start__23CChannelChangeBehaviourFv"
   ],
   [
    "Stop__23CChannelChangeBehaviour",
-   "fn_80101DD8"
+   "Stop__23CChannelChangeBehaviourFv"
   ],
   [
    "End__23CChannelChangeBehaviour",
-   "fn_80101DF8"
+   "End__23CChannelChangeBehaviourFv"
   ],
   [
    "ParseProperty__11CChangeInfoR15CTextFileParser",
@@ -9675,27 +9663,27 @@
   ],
   [
    "__10CBehaviourP6CActori",
-   "fn_80100604"
+   "__ct__10CBehaviourFP6CActori"
   ],
   [
    "_._10CBehaviour",
-   "fn_80100638"
+   "__dt__10CBehaviourFv"
   ],
   [
    "Start__10CBehaviour",
-   "fn_8010066C"
+   "Start__10CBehaviourFv"
   ],
   [
    "Stop__10CBehaviour",
-   "fn_80100684"
+   "Stop__10CBehaviourFv"
   ],
   [
    "End__10CBehaviour",
-   "fn_80100690"
+   "End__10CBehaviourFv"
   ],
   [
    "Update__10CBehaviourf",
-   "fn_801006AC"
+   "Update__10CBehaviourFf"
   ],
   [
    "_vt.23CChannelChangeBehaviour",
@@ -10021,7 +10009,7 @@
   ],
   [
    "_._3Iff",
-   "fn_800B3C48"
+   "__dt__3IffFv"
   ],
   [
    "_._8x_bitmap",
@@ -10067,7 +10055,7 @@
   ],
   [
    "__17SquareRenderGridsRC7Vector3T1f",
-   "fn_800EBF8C"
+   "__ct__18CSquareRenderGridsFRC7vector3RC7vector3f"
   ],
   [
    "gridForRadius__C17SquareRenderGridsf",
@@ -10518,7 +10506,7 @@
   ],
   [
    "_._13CSwooshSystem",
-   "fn_800A9880"
+   "__dt__13CSwooshSystemFv"
   ],
   [
    "_._14CSwooshManager",
@@ -10546,7 +10534,7 @@
   ],
   [
    "__13CSwooshSystemUiP14CSwooshManagerP13CLoadParticlef",
-   "fn_800A981C"
+   "__ct__13CSwooshSystemFUiP14CSwooshManagerP13CLoadParticlef"
   ],
   [
    "__14CSwooshManager",
@@ -10816,15 +10804,15 @@
   ],
   [
    "Clear__10CInventoryii",
-   "fn_8010254C"
+   "Clear__10CInventoryFii"
   ],
   [
    "_._10CInventory",
-   "fn_801024FC"
+   "__dt__10CInventoryFv"
   ],
   [
    "__10CInventoryi",
-   "fn_80102474"
+   "__ct__10CInventoryFi"
   ],
   [
    "_._12ItemDefaults",
@@ -10924,7 +10912,7 @@
   ],
   [
    "_._3Iff",
-   "fn_800B3C48"
+   "__dt__3IffFv"
   ],
   [
    "IsEmptySizes",
@@ -11271,11 +11259,11 @@
   ],
   [
    "__12WidgetObjectUiPCc",
-   "fn_800EF9AC"
+   "__ct__7CWidgetFUiPCc"
   ],
   [
    "__12WidgetObjectPCcN21",
-   "fn_800EFAD4"
+   "__ct__7CWidgetFPCcPCcPCc"
   ],
   [
    "__4TextRC6String",
@@ -11335,11 +11323,11 @@
   ],
   [
    "__10MeshObjectPC12MeshResource",
-   "fn_800FB14C"
+   "__ct__5CMeshFP13CMeshResource"
   ],
   [
    "_._10MeshObject",
-   "fn_800FB4DC"
+   "__dt__5CMeshFv"
   ],
   [
    "__builtin_new",
@@ -11387,11 +11375,11 @@
   ],
   [
    "__14CActorTypeListPCc",
-   "fn_800DCAC4"
+   "__ct__14CActorTypeListFPCc"
   ],
   [
    "_._14CActorTypeList",
-   "fn_800DCB2C"
+   "__dt__14CActorTypeListFv"
   ],
   [
    "FindType__C14CActorTypeListPCc",
@@ -11403,19 +11391,19 @@
   ],
   [
    "BytesSavedFromAtrFiles__C14CActorTypeList",
-   "fn_800DCC4C"
+   "BytesSavedFromAtrFiles__14CActorTypeListCFv"
   ],
   [
    "Update__14CActorTypeList",
-   "fn_800DCC54"
+   "Update__14CActorTypeListFv"
   ],
   [
    "DeleteUnusedTypes__14CActorTypeList",
-   "fn_800DCC58"
+   "DeleteUnusedTypes__14CActorTypeListFv"
   ],
   [
    "RemoveReferences__14CActorTypeListPC5Level",
-   "fn_800DCCFC"
+   "RemoveReferences__14CActorTypeListFPC6CLevel"
   ],
   [
    "__static_initialization_and_destruction_0",
@@ -11446,15 +11434,15 @@
   ],
   [
    "GetPointLightsNearPoint__13CLightManagerUiRC7Vector3P7Vector4N23",
-   "fn_800DE324"
+   "GetPointLightsNearPoint__13CLightManagerFUiRC7vector3P7vector4P7vector4P7vector4"
   ],
   [
    "GetBlendedLightsNearPoint__13CLightManagerUiRC7Vector3P7Vector4N23",
-   "fn_800DFE60"
+   "GetBlendedLightsNearPoint__13CLightManagerFUiRC7Vector3P7Vector4P7Vector4P7Vector4"
   ],
   [
    "GetLightsNearPoint__13CLightManagerUiRC7Vector3P7Vector4N23",
-   "fn_800E0CF4"
+   "GetLightsNearPoint__13CLightManagerFUiRC7Vector3P7Vector4P7Vector4P7Vector4"
   ],
   [
    "lightManagerConstruct",
@@ -11505,7 +11493,7 @@
   ],
   [
    "__9CAutoSpin",
-   "fn_801004C0"
+   "__ct__9CAutoSpinFv"
   ],
   [
    "_._9CAutoSpin",
@@ -11513,11 +11501,11 @@
   ],
   [
    "ParseProperty__9CAutoSpinR15CTextFileParser",
-   "fn_80100538"
+   "ParseProperty__9CAutoSpinFR15CTextFileParser"
   ],
   [
    "IsProperty__9CAutoSpinRC15CTextFileParser",
-   "fn_801005CC"
+   "IsProperty__9CAutoSpinFRC15CTextFileParser"
   ]
  ],
  "vector_interpolation.o": [
@@ -11629,27 +11617,27 @@
   ],
   [
    "__10CBehaviourP6CActori",
-   "fn_80100604"
+   "__ct__10CBehaviourFP6CActori"
   ],
   [
    "_._10CBehaviour",
-   "fn_80100638"
+   "__dt__10CBehaviourFv"
   ],
   [
    "Start__10CBehaviour",
-   "fn_8010066C"
+   "Start__10CBehaviourFv"
   ],
   [
    "Stop__10CBehaviour",
-   "fn_80100684"
+   "Stop__10CBehaviourFv"
   ],
   [
    "End__10CBehaviour",
-   "fn_80100690"
+   "End__10CBehaviourFv"
   ],
   [
    "Update__10CBehaviourf",
-   "fn_801006AC"
+   "Update__10CBehaviourFf"
   ],
   [
    "_vt.14CTurnBehaviour",
@@ -11663,27 +11651,27 @@
  "move_behaviour.o": [
   [
    "__10CBehaviourP6CActori",
-   "fn_80100604"
+   "__ct__10CBehaviourFP6CActori"
   ],
   [
    "_._10CBehaviour",
-   "fn_80100638"
+   "__dt__10CBehaviourFv"
   ],
   [
    "Start__10CBehaviour",
-   "fn_8010066C"
+   "Start__10CBehaviourFv"
   ],
   [
    "Stop__10CBehaviour",
-   "fn_80100684"
+   "Stop__10CBehaviourFv"
   ],
   [
    "End__10CBehaviour",
-   "fn_80100690"
+   "End__10CBehaviourFv"
   ],
   [
    "Update__10CBehaviourf",
-   "fn_801006AC"
+   "Update__10CBehaviourFf"
   ],
   [
    "_vt.14CMoveBehaviour",
@@ -11699,35 +11687,35 @@
   ],
   [
    "GetActors__C9CMoveInfoRP6CActorT1P6CActorN23",
-   "fn_8010E344"
+   "GetActors__Q214CMoveBehaviour9CMoveInfoCFRP6CActorRP6CActorP6CActorP6CActorP6CActor"
   ],
   [
    "__14CMoveBehaviourRC9CMoveInfoP6CActorT2i",
-   "fn_8010E4E8"
+   "__ct__14CMoveBehaviourFRCQ214CMoveBehaviour9CMoveInfoP6CActorP6CActori"
   ],
   [
    "Update__14CMoveBehaviourf",
-   "fn_8010E9B8"
+   "Update__14CMoveBehaviourFf"
   ],
   [
    "__9CMoveInfo",
-   "fn_8010F220"
+   "__ct__Q214CMoveBehaviour9CMoveInfoFv"
   ],
   [
    "_._14CMoveBehaviour",
-   "fn_8010F26C"
+   "__dt__14CMoveBehaviourFv"
   ],
   [
    "Start__14CMoveBehaviour",
-   "fn_8010F2D8"
+   "Start__14CMoveBehaviourFv"
   ],
   [
    "Stop__14CMoveBehaviour",
-   "fn_8010F2F8"
+   "Stop__14CMoveBehaviourFv"
   ],
   [
    "End__14CMoveBehaviour",
-   "fn_8010F318"
+   "End__14CMoveBehaviourFv"
   ],
   [
    "ParseProperty__9CMoveInfoR15CTextFileParser",
@@ -11753,23 +11741,23 @@
   ],
   [
    "DoActions__13CPathFollowerii",
-   "fn_8010F3C0"
+   "DoActions__13CPathFollowerFii"
   ],
   [
    "SetDirectionTowardsNode__13CPathFolloweri",
-   "fn_8010F5C0"
+   "SetDirectionTowardsNode__13CPathFollowerFi"
   ],
   [
    "NextNode__C13CPathFollower",
-   "fn_8010F6D8"
+   "NextNode__13CPathFollowerCFv"
   ],
   [
    "GetSurroundingNodes__C13CPathFollowerRiT1",
-   "fn_8010F884"
+   "GetSurroundingNodes__13CPathFollowerCFRiRi"
   ],
   [
    "AdvanceTime__13CPathFollowerf",
-   "fn_8010FA6C"
+   "Advance__13CPathFollowerFf"
   ],
   [
    "TimeUntilStoppedByTarget__C13CPathFollowerf",
@@ -11945,51 +11933,51 @@
   ],
   [
    "__18CMachineConnection",
-   "fn_80102664"
+   "__ct__18CMachineConnectionFv"
   ],
   [
    "__19CMachinePartFormula",
-   "fn_80102740"
+   "__ct__19CMachinePartFormulaFv"
   ],
   [
    "Value__CQ219CMachinePartFormula9CEnvelopeff",
-   "fn_801027E0"
+   "Value__Q219CMachinePartFormula9CEnvelopeCFff"
   ],
   [
    "Update__19CMachinePartFormulaf",
-   "fn_801029DC"
+   "Update__19CMachinePartFormulaFf"
   ],
   [
    "ChannelValue__C19CMachinePartFormulaRC6CActorQ219CMachinePartFormula16InputChannelTypeRC7vector3RC7radian3",
-   "fn_80103418"
+   "ChannelValue__19CMachinePartFormulaCFRC6CActorQ219CMachinePartFormula16InputChannelTypeRC7vector3RC7radian3"
   ],
   [
    "ChannelValue__19CMachinePartFormulaRC6CActorQ219CMachinePartFormula16InputChannelType",
-   "fn_801045CC"
+   "ChannelValue__19CMachinePartFormulaFRC6CActorQ219CMachinePartFormula16InputChannelType"
   ],
   [
    "Value__C19CMachinePartFormulaRC6CActorRC7vector3RC7radian3f",
-   "fn_8010C100"
+   "Value__19CMachinePartFormulaCFRC6CActorRC7vector3RC7radian3f"
   ],
   [
    "ConnectMachineParts__18CMachineConnectionR6CActorT1iiiRC19CMachinePartFormula",
-   "fn_8010C30C"
+   "ConnectMachineParts__18CMachineConnectionFR6CActorR6CActoriiQ218CMachineConnection14ConnectionTypeRC19CMachinePartFormula"
   ],
   [
    "ApplyWeldConnection__18CMachineConnection",
-   "fn_8010C8C4"
+   "ApplyWeldConnection__18CMachineConnectionFv"
   ],
   [
    "ApplyWheelToRodToWheelConnection__18CMachineConnection",
-   "fn_8010D128"
+   "ApplyWheelToRodToWheelConnection__18CMachineConnectionFv"
   ],
   [
    "ApplyWheelToRodToPistonConnection__18CMachineConnection",
-   "fn_8010D8F8"
+   "ApplyWheelToRodToPistonConnection__18CMachineConnectionFv"
   ],
   [
    "Update__18CMachineConnection",
-   "fn_8010DCAC"
+   "Update__18CMachineConnectionFv"
   ],
   [
    "_._18CMachineConnection",
@@ -11997,15 +11985,15 @@
   ],
   [
    "ParseProperty__19CMachinePartFormulaR15CTextFileParser",
-   "fn_8010DEF4"
+   "ParseProperty__19CMachinePartFormulaFR15CTextFileParser"
   ],
   [
    "SourceConnectPoint__C18CMachineConnection",
-   "fn_8010DFB4"
+   "SourceConnectPoint__18CMachineConnectionCFv"
   ],
   [
    "TargetConnectPoint__C18CMachineConnection",
-   "fn_8010E08C"
+   "TargetConnectPoint__18CMachineConnectionCFv"
   ],
   [
    "g_hasWarnedOfWheelRod",
@@ -12021,23 +12009,23 @@
   ],
   [
    "ChannelValue__19CMachinePartFormulaRC6CActorQ219CMachinePartFormula17OutputChannelType",
-   "fn_80102B1C"
+   "ChannelValue__19CMachinePartFormulaFRC6CActorQ219CMachinePartFormula17OutputChannelType"
   ],
   [
    "ApplyValue__C19CMachinePartFormulafR6CActorRC7vector3",
-   "fn_80105714"
+   "ApplyValue__19CMachinePartFormulaCFfR6CActorRC7vector3"
   ],
   [
    "SetChannel__19CMachinePartFormulaR6CActorQ219CMachinePartFormula17OutputChannelTypef",
-   "fn_8010831C"
+   "SetChannel__19CMachinePartFormulaFR6CActorQ219CMachinePartFormula17OutputChannelTypef"
   ],
   [
    "AddToChannel__19CMachinePartFormulaR6CActorQ219CMachinePartFormula17OutputChannelTypef",
-   "fn_80108FE8"
+   "AddToChannel__19CMachinePartFormulaFR6CActorQ219CMachinePartFormula17OutputChannelTypef"
   ],
   [
    "AddToChannel__19CMachinePartFormulaR6CActorQ219CMachinePartFormula17OutputChannelTypefff",
-   "fn_8010A25C"
+   "AddToChannel__19CMachinePartFormulaFR6CActorQ219CMachinePartFormula17OutputChannelTypefff"
   ],
   [
    "_19CMachinePartFormula.s_isAngle",
@@ -12055,7 +12043,7 @@
   ],
   [
    "_._3Iff",
-   "fn_800B3C48"
+   "__dt__3IffFv"
   ],
   [
    "IsEmptySizes",
@@ -13005,15 +12993,15 @@
   ],
   [
    "__7CSwooshP13CSwooshSystemPCcP7vector3PfT3fP6CActor",
-   "fn_800A6318"
+   "__ct__7CSwooshFP13CSwooshSystemPCcP7vector3PfP7vector3fP6CActor"
   ],
   [
    "__13CSwooshSystemUiP14CSwooshManagerP13CLoadParticlef",
-   "fn_800A981C"
+   "__ct__13CSwooshSystemFUiP14CSwooshManagerP13CLoadParticlef"
   ],
   [
    "_._13CSwooshSystem",
-   "fn_800A9880"
+   "__dt__13CSwooshSystemFv"
   ],
   [
    "Initialise__13CSwooshSystemP18CRenderSwooshTable",
@@ -13066,7 +13054,7 @@
   ],
   [
    "_._14CActorTypeInfo",
-   "fn_800D9878"
+   "__dt__14CActorTypeInfoFv"
   ],
   [
    "SetupActor__C14CActorTypeInfoP6CActor",
@@ -13082,7 +13070,7 @@
   ],
   [
    "LoadGeometry__14CActorTypeInfo",
-   "fn_800DA540"
+   "LoadGeometry__14CActorTypeInfoFv"
   ],
   [
    "ParseVariables__14CActorTypeInfoR15CTextFileParser",
@@ -13090,7 +13078,7 @@
   ],
   [
    "ParseProperty__14CActorTypeInfoR15CTextFileParser",
-   "fn_800DBDE0"
+   "ParseProperty__14CActorTypeInfoFR15CTextFileParser"
   ],
   [
    "ParseCollisionParts__14CActorTypeInfoR15CTextFileParser",
@@ -13138,7 +13126,7 @@
   ],
   [
    "HasHotPoints__C14CActorTypeInfo",
-   "fn_800DBE84"
+   "HasHotPoints__14CActorTypeInfoCFv"
   ],
   [
    "HotPointCount__C14CActorTypeInfo",
@@ -13158,11 +13146,11 @@
   ],
   [
    "RemoveReference__C14CActorTypeInfo",
-   "fn_800DBF6C"
+   "RemoveReference__14CActorTypeInfoCFv"
   ],
   [
    "CollisionPartMeshProxyInfo__C14CActorTypeInfo",
-   "fn_800DBF90"
+   "CollisionPartMeshProxyInfo__14CActorTypeInfoCFv"
   ],
   [
    "AddReference__C14CActorTypeInfoPC6CLevel",
@@ -13170,7 +13158,7 @@
   ],
   [
    "GetMorphIndex__C14CActorTypeInfoPCc",
-   "fn_800DC0C0"
+   "GetMorphIndex__14CActorTypeInfoCFPCc"
   ],
   [
    "_14CActorTypeInfo.MemberProperties",
@@ -13286,11 +13274,11 @@
   ],
   [
    "_._19CIndexedStringGroup",
-   "fn_800AD92C"
+   "__dt__19CIndexedStringGroupFv"
   ],
   [
    "__19CIndexedStringGroup",
-   "fn_800AD8E8"
+   "__ct__19CIndexedStringGroupFv"
   ],
   [
    "_._20CPlainTextFileParser",
@@ -13624,7 +13612,7 @@
   ],
   [
    "__10CLightningPCcN21",
-   "fn_800E0D24"
+   "__ct__10CLightningFPCcPCcPCc"
   ],
   [
    "Update__10CLightningf",
@@ -13644,11 +13632,11 @@
   ],
   [
    "__Q310CLightning7CBranch11CBranchNode",
-   "fn_800E1BA4"
+   "__ct__Q310CLightning7CBranch11CBranchNodeFv"
   ],
   [
    "_._10CLightning",
-   "fn_800E1BF0"
+   "__dt__10CLightningFv"
   ],
   [
    "End__10CLightning",
@@ -13700,27 +13688,27 @@
  "portal.o": [
   [
    "__7CPortalPCcN21P14CPortalManager",
-   "fn_800E7198"
+   "__ct__7CPortalFPCcPCcPCcP14CPortalManager"
   ],
   [
    "_._7CPortal",
-   "fn_800E25E4"
+   "__dt__7CPortalFv"
   ],
   [
    "__14CPortalManagerP6CLevel",
-   "fn_800E7874"
+   "__ct__14CPortalManagerFP6CLevel"
   ],
   [
    "_._14CPortalManager",
-   "fn_800E78E4"
+   "__dt__14CPortalManagerFv"
   ],
   [
    "__20CPortalManagerHelperP14CPortalManagerP6CLevel",
-   "fn_800E7DD0"
+   "__ct__20CPortalManagerHelperFP14CPortalManagerP6CLevel"
   ],
   [
    "_._20CPortalManagerHelper",
-   "fn_800E7E2C"
+   "__dt__20CPortalManagerHelperFv"
   ],
   [
    "__21CAutomaticPortalState",

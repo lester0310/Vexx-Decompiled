@@ -5,9 +5,9 @@
 
 
 extern "C" {
-void fn_800BCCFC(void *actor);
+void Begin__6CActorFv(void *actor);
 
 void fn_8019A3F4(void *actor) {
-    fn_800BCCFC(actor);
+    Begin__6CActorFv(actor);
 }
 }

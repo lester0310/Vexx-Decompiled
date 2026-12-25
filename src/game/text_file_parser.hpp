@@ -53,7 +53,7 @@ public:
         int count;              // 1048
         char value[2052];       // 1052
 
-        int operator==(const char* text) const __asm__("fn_800B1794");
+        int operator==(const char* text) const __asm__("__eq__Q29CTextFile9tokentypeCFPCc");
     };
 
     int line;
@@ -70,14 +70,14 @@ public:
     void Unload() __asm__("UnloadTextFile__9CTextFileFv");
     const char* GetFilename() const;
     int GetPosition();
-    void Skip(int count) __asm__("fn_800B12B8");
+    void Skip(int count) __asm__("SeekRelative__9CTextFileFi");
     int GetToken(tokentype* token, int peek) __asm__("GetToken__9CTextFileFPQ29CTextFile9tokentypei");
     int Get(vector2* value) __asm__("Get_800B1528__9CTextFile");
     int Get(vector3* value) __asm__("Get_800B1568__9CTextFile");
-    int Get(vector4* value) __asm__("fn_800B15AC");
-    int Get(quaternion* value) __asm__("fn_800B15F4");
-    int Get(double* value) __asm__("fn_800B1394");
-    int Get(x_std::string* value) __asm__("fn_800B163C");
+    int Get(vector4* value) __asm__("Get__9CTextFileFP7vector4");
+    int Get(quaternion* value) __asm__("Get__9CTextFileFP10quaternion");
+    int Get(double* value) __asm__("Get__9CTextFileFPd");
+    int Get(x_std::string* value) __asm__("Get__9CTextFileFPQ25x_std6string");
 };
 enum { kTokenText = 2, kTokenNumber = 4, kTokenEnd = 5 };  // tokentype::type
 enum { kNumberFloat = 1, kNumberInt = 2 };                 // tokentype::number

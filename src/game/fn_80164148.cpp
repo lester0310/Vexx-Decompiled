@@ -3,9 +3,9 @@
 // Symbol: fn_80164148
 
 extern "C" {
-void fn_800C0D70(void* self);
+void HandleCollisionFromActor__6CActorFR6CActorRC10CCollision(void* self);
 
 void fn_80164148(void* self) {
-    fn_800C0D70(self);
+    HandleCollisionFromActor__6CActorFR6CActorRC10CCollision(self);
 }
 }

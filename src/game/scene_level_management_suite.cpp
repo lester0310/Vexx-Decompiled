@@ -326,7 +326,7 @@ void AddPhysics__6CActorFv(CActor*);
 void SetMass__13CBasicPhysicsFf(void*, float);
 void ClearCrossPortalActors__14CPortalManagerFv(Portals*);
 int CActorTypeList_BytesReadFromAtrFiles(ActorTypeList*);
-int fn_800DCC4C(ActorTypeList*);            // CActorTypeList::BytesSaved
+int BytesSavedFromAtrFiles__14CActorTypeListCFv(ActorTypeList*);            // CActorTypeList::BytesSaved
 void KillAll__15CParticleSystemFv(void*);
 void fn_800A98D4(void*);
 void SetCollisionGridPlacement__6CActorFv(CActor*);
@@ -360,7 +360,7 @@ ActorInfo* AddTypeInfoFromFile__14CActorTypeListFPCc(ActorTypeList*, const char*
 void AddReference__14CActorTypeInfoCFPC6CLevel(ActorInfo*, const Level*);
 void SetupActor__14CActorTypeInfoCFP6CActor(ActorInfo*, CActor*);
 CActor* CreateActor__6CLevelCFPCcPCcPCc(const Level*, const char* type, const char* name, const char* values);
-void fn_800BD7D8(CActor*);
+void ReduceMemory__6CActorFv(CActor*);
 
 void fn_0x80224618(Vector<CActor*>*, int);
 void fn_80224BCC(Vector<CActor*>*, unsigned int);                       // reserve
@@ -412,9 +412,9 @@ void fn_800E7B0C(Portals*, Camera*);
 void fn_800E7B10(Portals*, Camera*);
 void fn_80084650(void*, Level*);
 
-void fn_800B2DA0(GeneralClock*, int minutes);       // CGeneralClock::AddMinutes
-int fn_800B2C2C(GeneralClock*, float seconds);      // CGeneralClock::AddSeconds
-void fn_800B2FBC(GeneralClock*, float seconds);     // CGeneralClock::SetSeconds
+void AddMinutes__13CGeneralClockFi(GeneralClock*, int minutes);       // CGeneralClock::AddMinutes
+int AddSeconds__13CGeneralClockFf(GeneralClock*, float seconds);      // CGeneralClock::AddSeconds
+void SetSeconds__13CGeneralClockFf(GeneralClock*, float seconds);     // CGeneralClock::SetSeconds
 
 // Level.cpp, back part
 int FollowBehavior__13CJinxedCameraCFv(const Level*);   // CLevel::Flags
@@ -474,7 +474,7 @@ int FindPartCollisionToActor__6CActorCFR10CCollisioniiiRC6CActorRC7vector3(const
 void SetSourceAndTargetInfo__10CCollisionFPC6CActorPC6CActorRC7vector3RC7vector3(Collision*, const CActor*, const CActor*, const Vector3&, const Vector3&);
 void Enclose__Q212Intersection4CBoxFRC7vector3fRC7vector3(Box*, const Vector3&, float, const Vector3&);
 void GetHotPoint__6CActorCFiR7matrix4(const CActor*, int, Matrix4&);
-Camera* fn_800DD8D8(void*);                 // CMenuCamera::CMenuCamera
+Camera* __ct__7CCameraFv(void*);                 // CMenuCamera::CMenuCamera
 void fn_800DD9C0(Camera*, const Vector3& eye, const Vector3& target);
 float x_atan__Ff(float);
 int CGame_ScreenWidth(Game*);
@@ -1047,7 +1047,7 @@ void LoadPreCacheFiles__6CLevelFv(Level* level) {
 // INFERRED: an inline function. Its strings come before those of Load in .rodata.
 inline void ReportAtrBytes() {
     Print__7CDebugIFiPCce(&lbl_80309C00, 0, "Total game .atr bytes processed: %i\n", CActorTypeList_BytesReadFromAtrFiles(_g_Game->actorTypes));
-    Print__7CDebugIFiPCce(&lbl_80309C00, 0, "Total game .atr bytes saved    : %i\n", fn_800DCC4C(_g_Game->actorTypes));
+    Print__7CDebugIFiPCce(&lbl_80309C00, 0, "Total game .atr bytes saved    : %i\n", BytesSavedFromAtrFiles__14CActorTypeListCFv(_g_Game->actorTypes));
 }
 
 void Load__6CLevelFPCc(Level* level, const char* name) {
@@ -1359,7 +1359,7 @@ void ParseNextActor__6CLevelFR15CTextFileParserPCcPC6CActor(Level* level, Parser
                 parser.Next();
             }
         }
-        fn_800BD7D8(actor);
+        ReduceMemory__6CActorFv(actor);
     } else if (prop) {
         parser.Next();
         while (!parser.IsAtEnd() && parser.Depth() > depth) {
@@ -1536,7 +1536,7 @@ CActor* CreateActor__6CLevelCFPCcPCc(const Level* level, const char* type, const
             SetupActor__14CActorTypeInfoCFP6CActor(info, actor);
     }
     if (actor)
-        fn_800BD7D8(actor);
+        ReduceMemory__6CActorFv(actor);
     return actor;
 }
 
@@ -2458,7 +2458,7 @@ void fn_8004F6CC(Level* level, float fraction) {
         seconds %= clock->secondsPerMinute;
         for (; minutes; --minutes) {
             ClockTime before = clock->Time();
-            fn_800B2DA0(clock, backwards ? -1 : 1);
+            AddMinutes__13CGeneralClockFi(clock, backwards ? -1 : 1);
             fn_8004F94C(level, &before);
         }
         if (seconds > 0) {
@@ -2466,11 +2466,11 @@ void fn_8004F6CC(Level* level, float fraction) {
             ClockTime before = ClockReader(clock).Time();
             if (backwards)
                 step = -step;
-            if (fn_800B2C2C(clock, step) > 1)
+            if (AddSeconds__13CGeneralClockFf(clock, step) > 1)
                 fn_8004F94C(level, &before);
         }
     }
-    fn_800B2FBC(clock, (float)(int)clock->time.seconds + rest);
+    SetSeconds__13CGeneralClockFf(clock, (float)(int)clock->time.seconds + rest);
 }
 
 // CLevel::TriggerClockEvents
@@ -2515,7 +2515,7 @@ void fn_8004FA04(Level* level, float) {
 
 // CLevel::AddMenuCamera: a camera that sees all of the level's screen proxy
 Camera* fn_8004FB04(Level* level) {
-    Camera* camera = fn_800DD8D8(__nw__FUi(1232));
+    Camera* camera = __ct__7CCameraFv(__nw__FUi(1232));
     SpawnNow(level, camera, 0);
     if (level->screenProxy) {
         CActor* proxy = level->screenProxy;

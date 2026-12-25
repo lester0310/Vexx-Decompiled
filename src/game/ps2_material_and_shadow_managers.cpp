@@ -80,13 +80,13 @@ void fn_801FEF00(CPS2MaterialManager* self, LightSet* lights, const Matrix* worl
     if (scene) {
         switch (type) {
         case 1: {
-            lights->count = fn_800E0CF4(scene, 2, center, positions, colors, unknown);
+            lights->count = GetLightsNearPoint__13CLightManagerFUiRC7Vector3P7Vector4P7Vector4P7Vector4(scene, 2, center, positions, colors, unknown);
             for (int i = 0; i < lights->count; ++i)
                 colors[i] *= lbl_8030AA38.lightScale2;
             break;
         }
         case 2: {
-            lights->count = fn_800E0CF4(scene, 3, center, positions, colors, unknown);
+            lights->count = GetLightsNearPoint__13CLightManagerFUiRC7Vector3P7Vector4P7Vector4P7Vector4(scene, 3, center, positions, colors, unknown);
             for (int i = 0; i < lights->count; ++i)
                 colors[i] *= lbl_8030AA38.lightScale3;
             break;
@@ -95,7 +95,7 @@ void fn_801FEF00(CPS2MaterialManager* self, LightSet* lights, const Matrix* worl
         case 0x100001: {
             if (g_Materials->Level()->player)
                 g_Materials->Level()->player->GetPosition(center);
-            lights->count = fn_800E0CF4(scene, 1, center, positions, colors, unknown);
+            lights->count = GetLightsNearPoint__13CLightManagerFUiRC7Vector3P7Vector4P7Vector4P7Vector4(scene, 1, center, positions, colors, unknown);
             for (int i = 0; i < lights->count; ++i)
                 colors[i] *= lbl_8030AA38.lightScale1;
             break;

@@ -58,7 +58,7 @@ void RefreshWorldSphere__6CActorFv(GeometryActor*);
 void* fn_800D2ACC(GeometryActor*);
 void* fn_800D680C(GeometryActor*);
 void fn_800FB380(void*, void*);
-void fn_800BAA78(GeometryActor*);
+void AddComplexCollisionGeometry__6CActorFv(GeometryActor*);
 int fn_800BA978(GeometryActor*);
 void fn_800D5340(GeometryActor*);
 void fn_800CF758(GeometryActor*);
@@ -127,7 +127,7 @@ void fn_800D27C4(GeometryActor* self, ActorGeometry* geometry) {
         void* resource = fn_800D680C(self);
         if (resource) fn_800FB380(fn_800D2ACC(self), resource);
     }
-    fn_800BAA78(self);
+    AddComplexCollisionGeometry__6CActorFv(self);
     if (fn_800BA978(self)) self->flags |= 4;
     fn_800D5340(self);
 }

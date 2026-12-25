@@ -1,10 +1,10 @@
 // CVisibility: retail 0x80083C48..0x8008417C.
 extern "C" void* x_memset__FPvii(void*, int, int);
-struct CBitArrayStub; extern "C" CBitArrayStub* fn_800AF97C(CBitArrayStub*, int);
+struct CBitArrayStub; extern "C" CBitArrayStub* __ct__9CBitArrayFi(CBitArrayStub*, int);
 struct CBitArrayStub {
     unsigned char* data; // 0x00
     unsigned int pad[3]; // 0x04..0x0F -> sizeof == 0x10 (16)
-    CBitArrayStub(int x) { fn_800AF97C(this,x); }
+    CBitArrayStub(int x) { __ct__9CBitArrayFi(this,x); }
 };
 
 struct COctreeNode {
@@ -60,14 +60,14 @@ int chunkLength__3IffFv(IffStub*);
 void Init__9CBitArrayFii(CBitArrayStub*, int, int);
 void readU8_pointer(IffStub*, unsigned char*, int);
 void* __nw__FUi(unsigned int);
-CBitArrayStub* fn_800AF97C(CBitArrayStub*, int);
-void fn_800AFA14(CBitArrayStub*, int);
+CBitArrayStub* __ct__9CBitArrayFi(CBitArrayStub*, int);
+void __dt__9CBitArrayFv(CBitArrayStub*, int);
 void* x_memset__FPvii(void*, int, int);
 void __builtin_delete(void*);
 void __ct__3IffFi(IffStub*, int);
 int open__3IffFPCci(IffStub*, const char*, int);
-void fn_800B3CE8(IffStub*);
-void fn_800B3C48(IffStub*, int);
+void close__3IffFv(IffStub*);
+void __dt__3IffFv(IffStub*, int);
 int fn_8013A210(int, int, const char*, ...);
 
 int LoadData__11CVisibilityFPCc(CVisibilityData*, const char*);
@@ -115,7 +115,7 @@ void fn_80083E38(COctreeNode* self, int flags) {
         if (self->children[i] != 0)
             fn_80083E38(self->children[i], 3);
     }
-    fn_800AFA14(&self->bits, 2);
+    __dt__9CBitArrayFv(&self->bits, 2);
     if (flags & 1)
         __builtin_delete(self);
 }
@@ -138,7 +138,7 @@ void __dt__11CVisibilityFv(CVisibilityData* self, int flags) {
             if (child != 0)
                 fn_80083E38(child, 3);
         } while (--n != 0);
-        fn_800AFA14(bits, 2);
+        __dt__9CBitArrayFv(bits, 2);
         __builtin_delete(root);
     }
     if (flags & 1)
@@ -168,7 +168,7 @@ int LoadData__11CVisibilityFPCc(CVisibilityData* self, const char* filename) {
         } else {
             ok = 0;
         }
-        fn_800B3CE8(&iff);
+        close__3IffFv(&iff);
     }
     return ok;
 }

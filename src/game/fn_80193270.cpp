@@ -3,11 +3,11 @@
 // Symbol: fn_80193270 (fn_80193270)
 
 extern "C" {
-void fn_800BCCFC(void *actor);
+void Begin__6CActorFv(void *actor);
 void fn_80184420(void *actor);
 
 void fn_80193270(void *actor) {
-    fn_800BCCFC(actor);
+    Begin__6CActorFv(actor);
     fn_80184420(actor);
 }
 }

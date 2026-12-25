@@ -17,7 +17,7 @@ int sym_CPerformanceGroup_Load(PerformanceGroup* self, const char* name) {
     sym_OpenFile(&parser, self->file.data, 0);
     if (IsReady__23CCompiledTextFileParserCFv(&parser)) {
         GetNext__23CCompiledTextFileParserFv(&parser);
-        while (!fn_800B9984(&parser)) {
+        while (!IsDone__23CCompiledTextFileParserCFv(&parser)) {
             Parser& words = parser;
             if (words.Is("Performance")) {
                 Performance* performance = sym_CreatePerformance(&words);
@@ -25,7 +25,7 @@ int sym_CPerformanceGroup_Load(PerformanceGroup* self, const char* name) {
                     fn_80230630(self, performance);
             } else {
                 isGood = 0;
-                Print__7CDebugIFiPCce(lbl_80309C00, 0, "***ERROR*** Invalid performance group file, found '%s' expected 'Performance'\n", fn_800B99F0(&words));
+                Print__7CDebugIFiPCce(lbl_80309C00, 0, "***ERROR*** Invalid performance group file, found '%s' expected 'Performance'\n", Name__23CCompiledTextFileParserCFv(&words));
                 GetNext__23CCompiledTextFileParserFv(&words);
             }
         }

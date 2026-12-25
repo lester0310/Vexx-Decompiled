@@ -899,14 +899,14 @@ struct CTimeOfDayLinkEvent : CLinkEvent {
     int minutes;                    // 0x38
     float seconds;                  // 0x3C
 };
-void fn_800B30D0(DayClock*, int days);          // CGeneralClock::AddDays
-void fn_800B2E50(DayClock*, int hours);         // CGeneralClock::AddHours
-void fn_800B2DA0(DayClock*, int minutes);       // CGeneralClock::AddMinutes
-void fn_800B2C2C(DayClock*, float seconds);     // CGeneralClock::AddSeconds
+void AddDays__13CGeneralClockFi(DayClock*, int days);          // CGeneralClock::AddDays
+void AddHours__13CGeneralClockFi(DayClock*, int hours);         // CGeneralClock::AddHours
+void AddMinutes__13CGeneralClockFi(DayClock*, int minutes);       // CGeneralClock::AddMinutes
+void AddSeconds__13CGeneralClockFf(DayClock*, float seconds);     // CGeneralClock::AddSeconds
 void CGeneralClock_SetDays(DayClock*, int days);
 void CGeneralClock_SetHours(DayClock*, int hours);
 void CGeneralClock_SetMinutes(DayClock*, int minutes);
-void fn_800B2FBC(DayClock*, float seconds);     // CGeneralClock::SetSeconds
+void SetSeconds__13CGeneralClockFf(DayClock*, float seconds);     // CGeneralClock::SetSeconds
 void fn_8004F94C(CLevel*, const DayTime*);      // CLevel::TriggerClockEvents
 
 void CLinkEventToChangeTimeOfDay_Apply(const CTimeOfDayLinkEvent* self, CActor*, CActor* source) {
@@ -917,13 +917,13 @@ void CLinkEventToChangeTimeOfDay_Apply(const CTimeOfDayLinkEvent* self, CActor*,
     case 0:
         NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Time of day: add");
         if (self->days)
-            fn_800B30D0(clock, self->days);
+            AddDays__13CGeneralClockFi(clock, self->days);
         if (self->hours)
-            fn_800B2E50(clock, self->hours);
+            AddHours__13CGeneralClockFi(clock, self->hours);
         if (self->minutes)
-            fn_800B2DA0(clock, self->minutes);
+            AddMinutes__13CGeneralClockFi(clock, self->minutes);
         if (self->seconds != 0.0f)
-            fn_800B2C2C(clock, self->seconds);
+            AddSeconds__13CGeneralClockFf(clock, self->seconds);
         fn_8004F94C(level, &before);
         break;
     case 1:
@@ -935,7 +935,7 @@ void CLinkEventToChangeTimeOfDay_Apply(const CTimeOfDayLinkEvent* self, CActor*,
         if (self->minutes > 0)
             CGeneralClock_SetMinutes(clock, self->minutes);
         if (self->seconds > 0.0f)
-            fn_800B2FBC(clock, self->seconds);
+            SetSeconds__13CGeneralClockFf(clock, self->seconds);
         fn_8004F94C(level, &before);
         break;
     }

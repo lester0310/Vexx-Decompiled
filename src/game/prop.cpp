@@ -113,8 +113,8 @@ extern const char lbl_802692D4[] = "";
 
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 void AddReference__14CActorTypeInfoCFv(const ActorTypeInfo*);
-void fn_800DBF6C(const ActorTypeInfo*);
-void fn_800DA540(ActorTypeInfo*);
+void RemoveReference__14CActorTypeInfoCFv(const ActorTypeInfo*);
+void LoadGeometry__14CActorTypeInfoFv(ActorTypeInfo*);
 int fn_800EC6C0(struct RenderOptimizer*, CProp*, int*);
 void fn_800EC8BC(struct RenderOptimizer*, CProp*, int*);
 void __dl__19CGameClassAllocatorPv(void*);
@@ -239,19 +239,19 @@ extern const float lbl_8026938C[] = {1e28f};
 
 void fn_800E88FC(CProp* self) {
     ActorTypeInfo* typeInfo = self->typeInfo;
-    if (!typeInfo->mesh) fn_800DA540(typeInfo);
+    if (!typeInfo->mesh) LoadGeometry__14CActorTypeInfoFv(typeInfo);
 }
 
 void fn_800E892C(CProp* self) {
     if (self->typeInfo) {
-        fn_800DBF6C(self->typeInfo);
+        RemoveReference__14CActorTypeInfoCFv(self->typeInfo);
         self->typeInfo = 0;
     }
 }
 
 void fn_800E896C(CProp* self, ActorTypeInfo* typeInfo) {
     if (self->typeInfo) {
-        fn_800DBF6C(self->typeInfo);
+        RemoveReference__14CActorTypeInfoCFv(self->typeInfo);
         self->typeInfo = 0;
     }
     self->typeInfo = typeInfo;

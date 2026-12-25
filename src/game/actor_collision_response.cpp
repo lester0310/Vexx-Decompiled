@@ -145,12 +145,12 @@ int fn_800BA978(const CActor& actor) {
 }
 }
 
-// 0x800BAA78 (624 bytes): fn_800BAA78
-extern "C" const unsigned char* fn_800DBF90(const CActorTypeInfo*);
+// 0x800BAA78 (624 bytes): AddComplexCollisionGeometry__6CActorFv
+extern "C" const unsigned char* CollisionPartMeshProxyInfo__14CActorTypeInfoCFv(const CActorTypeInfo*);
 
 void CActor::AddComplexCollisionGeometry() {
     if (m_geometry && m_geometry->Holder()->m_octree) {
-        const unsigned char* proxy = m_typeInfo ? fn_800DBF90(m_typeInfo) : 0;
+        const unsigned char* proxy = m_typeInfo ? CollisionPartMeshProxyInfo__14CActorTypeInfoCFv(m_typeInfo) : 0;
         int isNeeded = 0;
         if ((m_kinds || (m_mask540 | m_mask544)) && (!m_collision.Get() || m_collision->m_parts.empty() || proxy))
             isNeeded = 1;
@@ -169,7 +169,7 @@ void CActor::AddComplexCollisionGeometry() {
     }
 }
 
-// 0x800BACE8 (2876 bytes): fn_800BACE8
+// 0x800BACE8 (2876 bytes): RecomputeMatrices__6CActorCFPC7matrix4
 void CActor::RecomputeMatrices(const matrix4* parent) const {
     if (m_isMatrixOld & kScaled) {
         if (m_scale.x == 1.0f && m_scale.y == 1.0f && m_scale.z == 1.0f)
@@ -237,7 +237,7 @@ void CActor::RecomputeMatrices(const matrix4* parent) const {
         Child(i)->RecomputeMatrices(&m_world);
 }
 
-// 0x800BB824 (832 bytes): fn_800BB824
+// 0x800BB824 (832 bytes): SetObjectToWorld__6CActorFRC7matrix4
 void CActor::SetObjectToWorld(const matrix4& matrix) {
     m_world = matrix;
     m_inverseWorld = matrix;
@@ -363,7 +363,7 @@ vector3 CActor::UnscaledLocalDirection(const vector3& direction) const {
     return result;
 }
 
-// 0x800BC8E4 (360 bytes): fn_800BC8E4
+// 0x800BC8E4 (360 bytes): SetHideTime__6CActorFf
 // Hides the actor for a time. 0 shows it.
 void CActor::SetHideTime(float time) {
     if (time == 0.0f)
@@ -377,7 +377,7 @@ void CActor::SetHideTime(float time) {
     SetRenderGridPlacement();
 }
 
-// 0x800BCA4C (688 bytes): fn_800BCA4C
+// 0x800BCA4C (688 bytes): UpdatePath__6CActorFf
 inline void StopFollower(CPathFollower* follower, CActor* actor) {
     if (follower->m_isOn && follower->IsMoving()) {
         follower->Leave(actor);
@@ -409,7 +409,7 @@ void CActor::UpdatePath(float time) {
     }
 }
 
-// 0x800BCCFC (228 bytes): fn_800BCCFC
+// 0x800BCCFC (228 bytes): Begin__6CActorFv
 void CActor::Begin() {
     if (!HasOption(0x400)) {
         m_options |= 0x400;
@@ -529,7 +529,7 @@ void CActor::Setup() {
     }
 }
 
-// 0x800BD7D8 (496 bytes): fn_800BD7D8
+// 0x800BD7D8 (496 bytes): ReduceMemory__6CActorFv
 struct DefaultMotion {
     int m_word0;
     int m_word4;
@@ -540,13 +540,13 @@ extern "C" int lbl_80309E1C, lbl_802A62D4;
 extern "C" int lbl_802A62D8, lbl_802A62DC;
 extern "C" CAngularPhysics* lbl_802A6360;
 extern "C" CActorDrawInfo* lbl_802A6364;
-extern "C" void fn_800FEAEC(DefaultMotion*);
+extern "C" void __ct__12CActorMotionFv(DefaultMotion*);
 
 // Deletes the parts that have only default values.
 void CActor::ReduceMemory() {
     if (m_motion.IsSet()) {
         if (!lbl_80309E1C) {
-            fn_800FEAEC(&lbl_80309DE4);
+            __ct__12CActorMotionFv(&lbl_80309DE4);
             lbl_80309E1C = 1;
         }
         if (lbl_802A62D4) {
@@ -1002,7 +1002,7 @@ void fn_800C01BC(CActor& self, float time) {
 }
 }
 
-// 0x800C0294 (336 bytes): fn_800C0294
+// 0x800C0294 (336 bytes): ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision
 int CActor::ShouldBeCarriedBy(const CActor& other, const CCollision& collision) const {
     const float fastest = 0.2f;
     int result = 0;
@@ -1123,7 +1123,7 @@ void CActor::HandleCollisionToActor(CActor& other, CCollision& collision, CColli
     response.m_movesLeft = movesLeft;
 }
 
-// 0x800C0D70 (788 bytes): fn_800C0D70
+// 0x800C0D70 (788 bytes): HandleCollisionFromActor__6CActorFR6CActorRC10CCollision
 inline int IsPartIgnored(const CCollision& collision) {
     int result = 0;
     int part = collision.m_sourcePart;

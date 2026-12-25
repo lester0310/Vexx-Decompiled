@@ -48,7 +48,7 @@ extern const char* DataFileName__5CGameCFPCc(void*, const char*);
 extern void __ct__20CPlainTextFileParserFPCc(void*, const char*);
 extern void __dt__20CPlainTextFileParserFv(void*, int);
 extern void ReportSeriousError__5CGameFPCce(void*, const char*, ...);
-extern int fn_800B9518(void*, void*);
+extern int GetNext__20CPlainTextFileParserFPQ25x_std6string(void*, void*);
 extern const char lbl_8026E968[];
 extern const char lbl_8026E98C[];
 
@@ -66,7 +66,7 @@ void fn_80124484(void* self, const char* filename) {
         ReportSeriousError__5CGameFPCce(_g_Game, lbl_8026E968, filename);
     } else {
         int str = m_EmptyData__Q25x_std6string;
-        while (fn_800B9518(parser, &str) != 0) {
+        while (GetNext__20CPlainTextFileParserFPQ25x_std6string(parser, &str) != 0) {
             fn_80124384(self, (const char*)str);
             Print__7CDebugIFiPCce(lbl_80309C00, 0, lbl_8026E98C, (void*)str);
         }

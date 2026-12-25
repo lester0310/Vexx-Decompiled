@@ -106,12 +106,12 @@ extern char lbl_80307E0C[];
 
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 void fn_802314BC(unsigned char*, unsigned char*, const unsigned char*);
-void fn_800ADB08(CIndexedStringGroupStub*);
+void Clear__19CIndexedStringGroupFv(CIndexedStringGroupStub*);
 void Compact__12CStringGroupFUi(CIndexedStringGroupStub*, unsigned int, unsigned int);
 void fn_802314DC(CTextGroupVec*, void*);
 void fn_80231328(CTextGroupVec*, int);
 void fn_8023144C(CTextGroupVec*, CTextGroupData**);
-void fn_800AD92C(CIndexedStringGroupStub*, int);
+void __dt__19CIndexedStringGroupFv(CIndexedStringGroupStub*, int);
 void Delete__Q25x_std6stringFv(XString*);
 void __builtin_delete(void*);
 void fn_80231504(CTextGroupVec*);
@@ -120,7 +120,7 @@ int x_stricmp__FPCcT0(const char*, const char*);
 int fn_80082AB0(CTextGroupData*, const char*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const void*);
 int x_strcmp__FPCcT0(const char*, const char*);
-int fn_800B8098(void*, const void*);
+int FindProperty__15CTextFileParserFPC9CProperty(void*, const void*);
 const char* fn_80083878(CTextSubData*, const char*);
 char* x_strcpy__FPcPCc(char*, const char*);
 }
@@ -246,8 +246,8 @@ void Print__7CDebugIFiPCce(void*, int, const char*, ...);
 const char* DataFileName__5CGameCFPCc(void*, const char*);
 void __ct__20CPlainTextFileParserFPCc(CPlainTextFileParserStub*, const char*);
 void* __nw__FUi(unsigned int);
-void fn_800AD8E8(CIndexedStringGroupStub*);
-int fn_800B9518(CPlainTextFileParserStub*, XString*);
+void __ct__19CIndexedStringGroupFv(CIndexedStringGroupStub*);
+int GetNext__20CPlainTextFileParserFPQ25x_std6string(CPlainTextFileParserStub*, XString*);
 void __dt__20CPlainTextFileParserFv(CPlainTextFileParserStub*, int);
 int GetNext__20CPlainTextFileParserFv(CPlainTextFileParserStub*);
 XString* __ct__Q25x_std6stringFPCc(XString*, const char*);
@@ -349,7 +349,7 @@ extern "C" {
 
 namespace x_std { class string { public: char* data; string() : data(m_EmptyData__Q25x_std6string) {} string(const string&); unsigned int find_last_of(const char*, unsigned int) const; string& insert(unsigned int,const char*); string& insert(unsigned int,unsigned int,char); string& operator=(const char*); inline ~string(){if(data!=m_EmptyData__Q25x_std6string) Delete__Q25x_std6stringFv(reinterpret_cast<XString*>(this));} }; }
 
-struct CIndexedStringGroupObj : CIndexedStringGroupStub { CIndexedStringGroupObj() { fn_800AD8E8(this); } };
+struct CIndexedStringGroupObj : CIndexedStringGroupStub { CIndexedStringGroupObj() { __ct__19CIndexedStringGroupFv(this); } };
 struct CTextGroupObj { short id; short pad02; x_std::string name; CIndexedStringGroupObj strings; unsigned char failed; CTextGroupObj() : failed(0) {} };
 
 
@@ -534,7 +534,7 @@ void fn_80082CC0(CTextManagerData* self, const char* filename) {
         LogWarning__5CGameFPCce(_g_Game, lbl_80262208, filename);
     } else {
         x_std::string line;
-        while (fn_800B9518(&parser, reinterpret_cast<XString*>(&line)) != 0) {
+        while (GetNext__20CPlainTextFileParserFPQ25x_std6string(&parser, reinterpret_cast<XString*>(&line)) != 0) {
             const char* name = line.data;
             if (fn_800830D0(self, name) == 0) {
                 CTextGroupObj* created = new CTextGroupObj;
@@ -590,7 +590,7 @@ int fn_80082E80(int ch) {
 
 void CTextGroup_Unload(CTextGroupData* self) {
     CIndexedStringGroupStub* sg = &self->strings;
-    fn_800ADB08(sg);
+    Clear__19CIndexedStringGroupFv(sg);
     Compact__12CStringGroupFUi(sg, 100, 30);
 }
 
@@ -616,7 +616,7 @@ void fn_80083020(CTextManagerData* self, int flags) {
     while (self->groups.end() > self->groups.begin()) {
         CTextGroupData* g = self->groups.back();
         if (g != 0) {
-            fn_800AD92C(&g->strings, 2);
+            __dt__19CIndexedStringGroupFv(&g->strings, 2);
             g->name.Destroy();
             __builtin_delete(g);
         }
@@ -653,7 +653,7 @@ void fn_800831D8(CTextManagerData* self) {
     for (CTextGroupData** it = self->groups.m_begin; it != self->groups.m_end; ++it) {
         if (*it != 0) {
             CIndexedStringGroupStub* sg = &(*it)->strings;
-            fn_800ADB08(sg);
+            Clear__19CIndexedStringGroupFv(sg);
             Compact__12CStringGroupFUi(sg, 100, 30);
         }
     }
@@ -840,7 +840,7 @@ int fn_80083AB0(CTextFileParserStub* parser) {
 }
 
 int fn_80083B38(void* parser) {
-    return fn_800B8098(parser, lbl_8026272C) != 0;
+    return FindProperty__15CTextFileParserFPC9CProperty(parser, lbl_8026272C) != 0;
 }
 
 const char* fn_80083B70(CTextSubVec* subs, const char* str) {

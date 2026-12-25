@@ -39,7 +39,7 @@ struct CFont {
         return width;
     }
     void PrintString(float x, float y, const char* text, color tint, float scale, float spacing, int left, int top,
-                     int right, int bottom, const color* corners) __asm__("fn_800B27B8");
+                     int right, int bottom, const color* corners) __asm__("PrintString__5CFontCFffPCc5colorffiiiiP5color");
 };
 
 struct CFontManager;

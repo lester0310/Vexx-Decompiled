@@ -61,7 +61,7 @@ void fn_801F8798(StaticMeshResource* self, MeshNode* node) {
 void fn_801F88FC(StaticMeshResource* self, Iff* iff, MeshLod* lod) {
     int isShared = 0;
     if (seekChunk__3IffFPCci(iff, "ID", 1)) {
-        fn_800B402C(iff, &lod->id, 1);
+        readU32__3IffFPUii(iff, &lod->id, 1);
         exitChunk__3IffFv(iff);
     }
     if (seekChunk__3IffFPCci(iff, "MTID", 1)) {
@@ -84,7 +84,7 @@ void fn_801F88FC(StaticMeshResource* self, Iff* iff, MeshLod* lod) {
         if (!isShared) readS32_pointer(iff, &lod->field12, 1);
         if (lod->isShortPosition) {
             lod->positions = new short[lod->field12 * 3];
-            fn_800B3FC0(iff, static_cast<short*>(lod->positions), lod->field12 * 3);
+            readS16__3IffFPsi(iff, static_cast<short*>(lod->positions), lod->field12 * 3);
             fn_80031814(lod->positions, lod->field12 * 6);
         } else {
             lod->positions = new float[lod->field12 * 3];
@@ -98,7 +98,7 @@ void fn_801F88FC(StaticMeshResource* self, Iff* iff, MeshLod* lod) {
         if (!isShared) readS32_pointer(iff, &lod->field24, 1);
         if (lod->isShortTexture) {
             lod->textures = new short[lod->field24 * 2];
-            fn_800B3FC0(iff, static_cast<short*>(lod->textures), lod->field24 * 2);
+            readS16__3IffFPsi(iff, static_cast<short*>(lod->textures), lod->field24 * 2);
             fn_80031814(lod->textures, lod->field24 * 4);
         } else {
             lod->textures = new float[lod->field24 * 2];
@@ -112,7 +112,7 @@ void fn_801F88FC(StaticMeshResource* self, Iff* iff, MeshLod* lod) {
         if (!isShared) readS32_pointer(iff, &lod->field36, 1);
         if (lod->isShortTexture2) {
             lod->textures2 = new short[lod->field36 * 2];
-            fn_800B3FC0(iff, static_cast<short*>(lod->textures2), lod->field36 * 2);
+            readS16__3IffFPsi(iff, static_cast<short*>(lod->textures2), lod->field36 * 2);
             exitChunk__3IffFv(iff);
             fn_80031814(lod->textures2, lod->field36 * 4);
         } else {
@@ -125,7 +125,7 @@ void fn_801F88FC(StaticMeshResource* self, Iff* iff, MeshLod* lod) {
     if (seekChunk__3IffFPCci(iff, "RGBA", 1)) {
         if (!isShared) readS32_pointer(iff, &lod->numColors, 1);
         lod->colors = new int[lod->numColors];
-        fn_800B402C(iff, static_cast<int*>(lod->colors), lod->numColors);
+        readU32__3IffFPUii(iff, static_cast<int*>(lod->colors), lod->numColors);
         exitChunk__3IffFv(iff);
         fn_80031814(lod->colors, lod->numColors * 4);
     }
@@ -161,8 +161,8 @@ void fn_801F88FC(StaticMeshResource* self, Iff* iff, MeshLod* lod) {
 void fn_801F9028(StaticMeshResource* self, Iff* iff, MeshBucket* bucket) {
     int id = 0;
     if (seekChunk__3IffFPCci(iff, "MTRL", 1)) {
-        fn_800B402C(iff, &bucket->materialIndex, 1);
-        fn_800B402C(iff, &id, 1);
+        readU32__3IffFPUii(iff, &bucket->materialIndex, 1);
+        readU32__3IffFPUii(iff, &id, 1);
         exitChunk__3IffFv(iff);
     }
     bucket->lod = 0;
@@ -176,14 +176,14 @@ void fn_801F9028(StaticMeshResource* self, Iff* iff, MeshBucket* bucket) {
     if (seekChunk__3IffFPCci(iff, "STRP", 0)) {
         bucket->stripLength = chunkLength__3IffFv(iff);
         bucket->strips = new short[bucket->stripLength / 2];
-        fn_800B3FE4(iff, bucket->strips, bucket->stripLength / 2);
+        readU16__3IffFPUsi(iff, bucket->strips, bucket->stripLength / 2);
         exitChunk__3IffFv(iff);
         fn_80031814(bucket->strips, bucket->stripLength / 2 * 2);
     }
     if (seekChunk__3IffFPCci(iff, "TRIS", 0)) {
         bucket->triangleLength = chunkLength__3IffFv(iff);
         bucket->triangles = new short[bucket->triangleLength / 2];
-        fn_800B3FE4(iff, bucket->triangles, bucket->triangleLength / 2);
+        readU16__3IffFPUsi(iff, bucket->triangles, bucket->triangleLength / 2);
         exitChunk__3IffFv(iff);
         fn_80031814(bucket->triangles, bucket->triangleLength / 2 * 2);
     }
@@ -272,7 +272,7 @@ void fn_801F9740(StaticMeshResource* self, Iff* iff, int isSkybox, int argument3
         exitChunk__3IffFv(iff);
         if (version != 1.6f) {
             seekChunk__3IffFPCci(iff, "DATE", 1);
-            fn_800B4098(iff, date, chunkLength__3IffFv(iff));
+            readString__3IffFPci(iff, date, chunkLength__3IffFv(iff));
             exitChunk__3IffFv(iff);
             x_sprintf__FPcPCce(message, "This static mesh is out of date: %s (version: %5.2f != %5.2f)", iff->name, version, 1.6f);
         }
@@ -309,10 +309,10 @@ void fn_801F9740(StaticMeshResource* self, Iff* iff, int isSkybox, int argument3
             self->numDetails = 0;
             float last = 0.0f;
             int limit = 10;
-            while (fn_800B396C(iff, "HDR", 0) && self->numDetails < 10 && self->numDetails < limit) {
+            while (seekNextChunk__3IffFPCci(iff, "HDR", 0) && self->numDetails < 10 && self->numDetails < limit) {
                 x_printf__FPCce("*********************\nLOADING LOD %i\n********************* \n", self->numDetails);
                 readF32_pointer(iff, &self->details[self->numDetails].size, 1);
-                fn_800B402C(iff, &limit, 1);
+                readU32__3IffFPUii(iff, &limit, 1);
                 if (self->details[self->numDetails].size < last) break;
                 last = self->details[self->numDetails].size;
                 exitChunk__3IffFv(iff);
@@ -566,7 +566,7 @@ void fn_801FA7FC(Argument0_fn_801FA7FC* argument0, int argument1) {
     argument0->field88 = reinterpret_cast<int>(&lbl_802D1BD0);
     fn_801FA850();
     fn_801FA84C(argument0);
-    fn_800FB4DC(argument0, argument1);
+    __dt__5CMeshFv(argument0, argument1);
 }
 
 void fn_801FA84C(void* argument0) {

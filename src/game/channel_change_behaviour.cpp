@@ -11,10 +11,10 @@ float x_sin__Ff(float);
 float x_cos__Ff(float);
 float x_MinAngleDiff__Fff(float to, float from);
 
-float GetChannel(CActor* actor, int channel) __asm__("fn_80102B1C");
-void SetChannel(CActor* actor, int channel, float value) __asm__("fn_8010831C");
-void AddToChannel(CActor* actor, int channel, float value) __asm__("fn_80108FE8");
-void AddToChannelWithin(CActor* actor, int channel, float value, float minimum, float maximum) __asm__("fn_8010A25C");
+float GetChannel(CActor* actor, int channel) __asm__("ChannelValue__19CMachinePartFormulaFRC6CActorQ219CMachinePartFormula17OutputChannelType");
+void SetChannel(CActor* actor, int channel, float value) __asm__("SetChannel__19CMachinePartFormulaFR6CActorQ219CMachinePartFormula17OutputChannelTypef");
+void AddToChannel(CActor* actor, int channel, float value) __asm__("AddToChannel__19CMachinePartFormulaFR6CActorQ219CMachinePartFormula17OutputChannelTypef");
+void AddToChannelWithin(CActor* actor, int channel, float value, float minimum, float maximum) __asm__("AddToChannel__19CMachinePartFormulaFR6CActorQ219CMachinePartFormula17OutputChannelTypefff");
 }
 
 // What to change, and how

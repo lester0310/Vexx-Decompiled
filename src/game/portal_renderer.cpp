@@ -77,7 +77,7 @@ int fn_801F6F68(PortalRenderer* self, SceneActor* camera) {
 
 void fn_801F75A4(Enemy* self, int argument1) {
     self->field608 = reinterpret_cast<int>(&lbl_802D1830);
-    fn_800E25E4(self, argument1);
+    __dt__7CPortalFv(self, argument1);
 }
 
 // INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
@@ -101,7 +101,7 @@ void fn_801F765C() {
 }
 
 int fn_801F7660(Argument0_fn_801F7660* argument0, int argument1, int argument2) {
-    fn_800E7DD0(argument0, argument1, argument2);
+    __ct__20CPortalManagerHelperFP14CPortalManagerP6CLevel(argument0, argument1, argument2);
     argument0->field56 = 0;
     argument0->field96 = 0;
     argument0->field136 = 0;
@@ -111,7 +111,7 @@ int fn_801F7660(Argument0_fn_801F7660* argument0, int argument1, int argument2) 
 
 void fn_801F76AC(Argument0_fn_801F76AC* argument0, int argument1) {
     argument0->field16 = reinterpret_cast<int>(&lbl_802D1B90);
-    fn_800E7E2C(argument0, 0);
+    __dt__20CPortalManagerHelperFv(argument0, 0);
     if ((argument1 & 1) != 0) {
         sym_dl__19CGameClassAllocatorPv(argument0);
     }
@@ -150,7 +150,7 @@ int fn_801F7768(Argument0_fn_801F7768* argument0, int argument1) {
 
 int fn_801F780C(Argument0_fn_801F780C* argument0, int argument1, int argument2, int argument3) {
     Result___nw__FUi* value24 = static_cast<Result___nw__FUi*>(operator new(904));
-    fn_800E7198(value24, argument1, argument2, argument3, argument0->field12);
+    __ct__7CPortalFPCcPCcPCcP14CPortalManager(value24, argument1, argument2, argument3, argument0->field12);
     value24->field888 = 0;
     value24->field608 = reinterpret_cast<int>(&lbl_802D1830);
     value24->field896 = reinterpret_cast<int>(argument0);

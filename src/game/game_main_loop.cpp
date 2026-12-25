@@ -232,13 +232,13 @@ void fn_8008609C();
 void fn_80201F9C();
 void fn_80041BB0(char*);
 void fn_800AD6B0(void*, int, int, int, int, int);
-void fn_800B18C0(void*, int);
+void Render__5CFontFPC6CLeveli(void*, int);
 void fn_80005388(void*);
 int APP_Quitting();
 void fn_800ABACC(void*, int);
 void fn_800AB7F8(void*, int);
 void platform_post_remove();
-void fn_800B2514();
+void Remove__5CFontFv();
 void platform_profiler_remove();
 void fn_800862E4();
 void fn_80201F40();
@@ -294,7 +294,7 @@ int QuagMain__FiPPc(int, char**) {
         Slot* material = (Slot*)((MaterialLayout*)materials)->vtable;
         material[16].call(materials + material[16].offset);
         fn_800AD6B0(lbl_803038D8, 1, 99999, 99999, 99999, 99999);
-        fn_800B18C0(0, 1);
+        Render__5CFontFPC6CLeveli(0, 1);
         fn_80006174();
         fn_80005388(view);
         fn_80005288();
@@ -307,7 +307,7 @@ int QuagMain__FiPPc(int, char**) {
     }
     _g_Game = 0;
     platform_post_remove();
-    fn_800B2514();
+    Remove__5CFontFv();
     platform_profiler_remove();
     fn_800862E4();
     fn_80201F40();
@@ -347,7 +347,7 @@ int fn_8003FE30() { return fn_8003FD80(0, 65535); }
 
 extern "C" {
 // 0x8003FE5C (872 bytes): __ct__5CGameFPCc
-void fn_800DCB2C(void*, int);
+void __dt__14CActorTypeListFv(void*, int);
 void fn_8007EB28(void*, int);
 void fn_800855B4(void*, int);
 void __dt__16CTreeFileManagerFv(void*, int);
@@ -355,7 +355,7 @@ void fn_80083020(void*, int);
 void fn_801245C4(void*, int);
 void fn_801266F0(void*, int);
 void __dt__9CHostInfoFv(void*, int);
-void fn_800AD92C(void*, int);
+void __dt__19CIndexedStringGroupFv(void*, int);
 extern char lbl_802A8190[];
 extern char* m_EmptyData__Q25x_std6string;
 void fn_80043418(RecoveryGameLevels*);
@@ -371,11 +371,11 @@ void* __ct__9CHostInfoFv(void*);
 void* fn_80044778(void*);
 void* fn_80082FCC(void*);
 void* platform_fonts_ctor(void*);
-void* fn_800AD8E8(void*);
+void* __ct__19CIndexedStringGroupFv(void*);
 void* platform_tree_files_ctor(void*);
 void* fn_80085504(void*);
 void* fn_8007EABC(void*);
-void* fn_800DCAC4(void*, int);
+void* __ct__14CActorTypeListFPCc(void*, int);
 void* platform_actor_values_ctor(void*);
 void fn_80222844(void*, void*);
 void fn_8022286C(void*, void*);
@@ -450,8 +450,8 @@ GameLayout* __ct__5CGameFPCc(GameLayout* self, const char* title) {
     void* fonts = platform_fonts_ctor(__nw__FUi(16));
     if (self->fonts) fn_801245C4(self->fonts, 3);
     self->fonts = fonts;
-    void* system = fn_800AD8E8(__nw__FUi(20));
-    if (self->system) fn_800AD92C(self->system, 3);
+    void* system = __ct__19CIndexedStringGroupFv(__nw__FUi(20));
+    if (self->system) __dt__19CIndexedStringGroupFv(self->system, 3);
     self->system = system;
     void* files = platform_tree_files_ctor(__nw__FUi(112));
     if (self->files) __dt__16CTreeFileManagerFv(self->files, 3);
@@ -464,8 +464,8 @@ GameLayout* __ct__5CGameFPCc(GameLayout* self, const char* title) {
     self->sound = sound;
     self->enabled = 0;
     self->locale = ((HostLayout*)self->host)->locale;
-    void* renderer = fn_800DCAC4(__nw__FUi(28), 0);
-    if (self->renderer) fn_800DCB2C(self->renderer, 3);
+    void* renderer = __ct__14CActorTypeListFPCc(__nw__FUi(28), 0);
+    if (self->renderer) __dt__14CActorTypeListFv(self->renderer, 3);
     self->renderer = renderer;
     void* values = platform_actor_values_ctor(__nw__FUi(32));
     if (*valuesSlot) fn_801266F0(*valuesSlot, 3);
@@ -507,7 +507,7 @@ void __dt__5CGameFv(char* self, int flags) {
     ((GameLayout*)self)->files = 0;
     char** str = &((GameLayout*)self)->message;
     if (*str != empty) Delete__Q25x_std6stringFv(str);
-    if (((GameLayout*)self)->renderer) fn_800DCB2C(((GameLayout*)self)->renderer, 3);
+    if (((GameLayout*)self)->renderer) __dt__14CActorTypeListFv(((GameLayout*)self)->renderer, 3);
     __builtin_delete(((GameLayout*)self)->input);
     if (((GameLayout*)self)->sound) fn_8007EB28(((GameLayout*)self)->sound, 3);
     if (((GameLayout*)self)->memory) fn_800855B4(((GameLayout*)self)->memory, 3);
@@ -531,7 +531,7 @@ void __dt__5CGameFv(char* self, int flags) {
     disposeString(&((GameLayout*)self)->root);
     fn_80222208(self + 24, 2);
     fn_80222208(self + 8, 2);
-    if (((GameLayout*)self)->system) fn_800AD92C(((GameLayout*)self)->system, 3);
+    if (((GameLayout*)self)->system) __dt__19CIndexedStringGroupFv(((GameLayout*)self)->system, 3);
     if (flags & 1) __builtin_delete(self);
 }
 }
@@ -821,7 +821,7 @@ void __dt__20CPlainTextFileParserFv(GameFileParser*, int);
 
 void GetNext__20CPlainTextFileParserFv(GameFileParser*);
 int Load__20CPlainTextFileParserFPCc(GameFileParser*, const char*, int);
-int fn_800B7180(GameFileParser*);
+int IsReady__20CPlainTextFileParserCFv(GameFileParser*);
 const char* platform_text_filename(void*);
 void Add__19CIndexedStringGroupFPCcUi(void*, const char*, unsigned);
 void Print__7CDebugIFiPCce(void*, int, const char*, ...);
@@ -904,7 +904,7 @@ int fn_80040C64(void* object, const char* filename) {
                     error = 1;
                 } else {
                     Print__7CDebugIFiPCce(lbl_80309C00, 0, lbl_80259500, parser.key,
-                        fn_800B7180(&parser) ? platform_text_filename(parser.source()) : lbl_80259344);
+                        IsReady__20CPlainTextFileParserCFv(&parser) ? platform_text_filename(parser.source()) : lbl_80259344);
                     error = 1;
                     GetNext__20CPlainTextFileParserFv(&parser);
                 }
@@ -924,7 +924,7 @@ extern "C" {
 // 0x800412DC (496 bytes): fn_800412DC
 char* __ct__13CGameSettingsFv(void*);
 void fn_80126744(void*, int, int);
-void fn_800ADB08(void*);
+void Clear__19CIndexedStringGroupFv(void*);
 void FinishInitialization__16CMaterialManagerFv(void*);
 void fn_80124484(void*, const char*);
 void fn_80043AF0(char*);
@@ -948,7 +948,7 @@ void fn_800412DC(char* self, char* config) {
     }
     ((GameLayout*)self)->config = config;
     fn_80126744(((GameLayout*)self)->values, ((GameConfigLayout*)config)->width, ((GameConfigLayout*)config)->height);
-    fn_800ADB08(((GameLayout*)self)->system);
+    Clear__19CIndexedStringGroupFv(((GameLayout*)self)->system);
     RecoveryGameLevels* game = (RecoveryGameLevels*)self;
     while (game->levels()->end > game->levels()->begin) ((CGame*)self)->PopLevel();
     struct Slot { short offset, pad; void (*call)(void*); };
@@ -1030,8 +1030,8 @@ void fn_800415B8(RecoveryGameLevels* self) {
 extern "C" {
 // 0x800416C0 (312 bytes): fn_800416C0
 void ENG_BeginRenderMode();
-void fn_800DCCFC(void*, void*);
-void fn_800DCC58(void*);
+void RemoveReferences__14CActorTypeListFPC6CLevel(void*, void*);
+void DeleteUnusedTypes__14CActorTypeListFv(void*);
 void fn_80043114(void*);
 void FlushMaterialsMarkedAsKilled__16CMaterialManagerFi(void*, int);
 void fn_8007ED84(void*);
@@ -1039,13 +1039,13 @@ inline void releaseLevel(void* game, void* object, int materials, int flush, int
     char* self = (char*)game;
     char* level = (char*)object;
     ENG_BeginRenderMode();
-    fn_800DCCFC(((GameLayout*)self)->renderer, level);
+    RemoveReferences__14CActorTypeListFPC6CLevel(((GameLayout*)self)->renderer, level);
     if (level) {
         struct Slot { short offset, pad; void (*call)(void*, int); };
         Slot* table = (Slot*)((LevelLayout*)level)->vtable;
         table[2].call(level + table[2].offset, 3);
     }
-    fn_800DCC58(((GameLayout*)self)->renderer);
+    DeleteUnusedTypes__14CActorTypeListFv(((GameLayout*)self)->renderer);
     fn_80043114(self);
     if (materials) FlushMaterialsMarkedAsKilled__16CMaterialManagerFi(_g_pMaterialManager, 2);
     if (flush) {
@@ -1094,7 +1094,7 @@ int fn_801387C0();
 void fn_800AD6BC(void*, int);
 void fn_800846D0(void*);
 void fn_80050F80(void*);
-void fn_800DCC54(void*);
+void Update__14CActorTypeListFv(void*);
 void fn_800441E8(void*);
 inline char* currentLevel(RecoveryLevelArray* list) {
     int empty = list->end <= list->begin;
@@ -1158,7 +1158,7 @@ void fn_800417F8(char* self, float delta) {
         }
         ++((GameLayout*)self)->state;
     }
-    fn_800DCC54(((GameLayout*)self)->renderer);
+    Update__14CActorTypeListFv(((GameLayout*)self)->renderer);
     fn_800441E8(self);
 }
 }
@@ -1286,7 +1286,7 @@ extern "C" {
 extern char* _g_pFogManager;
 extern const float lbl_80259660, lbl_80259664;
 void fn_800056FC(int, float);
-void fn_800B18C0(void*, int);
+void Render__5CFontFPC6CLeveli(void*, int);
 void fn_80042150(char* self) {
     struct Slot { short offset, pad; void (*call)(void*); };
     if (self[224]) {
@@ -1315,7 +1315,7 @@ void fn_80042150(char* self) {
         if (level[845]) {
             Slot* table = (Slot*)((LevelLayout*)level)->vtable;
             table[9].call(level + table[9].offset);
-            fn_800B18C0(level, 0);
+            Render__5CFontFPC6CLeveli(level, 0);
         }
         ++k;
         *(char**)self = 0;

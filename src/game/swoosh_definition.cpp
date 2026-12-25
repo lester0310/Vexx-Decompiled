@@ -99,10 +99,10 @@ DefinitionList::iterator fn_80238F1C(DefinitionList*);
 DefinitionList::iterator fn_80238F2C(DefinitionList*);
 
 int GetToken__9CTextFileFPQ29CTextFile9tokentypei(CTextFile*, CTextFile::tokentype*, int);
-int fn_800B1794(const CTextFile::tokentype*, const char*);
-int fn_800B13D0(CTextFile*, float*);
-int fn_800B140C(CTextFile*, int*);
-int fn_800B1448(CTextFile*, unsigned int*);
+int __eq__Q29CTextFile9tokentypeCFPCc(const CTextFile::tokentype*, const char*);
+int Get__9CTextFileFPf(CTextFile*, float*);
+int Get__9CTextFileFPi(CTextFile*, int*);
+int Get__9CTextFileFPUi(CTextFile*, unsigned int*);
 int LoadTextFile__9CTextFileFPCc(CTextFile*, const char*, int);
 
 CSwoosh* fn_800A9968(CSwooshSystem*, const char* name, vector3* position, float* angles, vector3* velocity, float time,
@@ -275,10 +275,10 @@ int CSwooshManager::LoadSwooshDefinitions(CTextFile& file) {
     CTextFile::tokentype token;
     CSwooshDefinition* definition = 0;
     while (GetToken__9CTextFileFPQ29CTextFile9tokentypei(&file, &token, 0)) {
-        if (fn_800B1794(&token, "SWOOSH"))
+        if (__eq__Q29CTextFile9tokentypeCFPCc(&token, "SWOOSH"))
             definition = AddSwooshDefinition();
         for (int i = 0; sFields[i].name; ++i) {
-            if (fn_800B1794(&token, sFields[i].name)) {
+            if (__eq__Q29CTextFile9tokentypeCFPCc(&token, sFields[i].name)) {
                 switch (sFields[i].type) {
                 case kString:
                     x_strcpy__FPcPCc(FIELD_AT(char, 0), token.text);
@@ -291,15 +291,15 @@ int CSwooshManager::LoadSwooshDefinitions(CTextFile& file) {
                     break;
                 case kFloats:
                     for (int j = 0; j < token.count; ++j)
-                        fn_800B13D0(&file, FIELD_AT(float, j));
+                        Get__9CTextFileFPf(&file, FIELD_AT(float, j));
                     break;
                 case kColors:
                     for (int j = 0; j < token.count; ++j)
-                        fn_800B140C(&file, FIELD_AT(int, j));
+                        Get__9CTextFileFPi(&file, FIELD_AT(int, j));
                     break;
                 case kBits:
                     for (int j = 0; j < token.count; ++j)
-                        fn_800B1448(&file, FIELD_AT(unsigned int, j));
+                        Get__9CTextFileFPUi(&file, FIELD_AT(unsigned int, j));
                     break;
                 }
             }

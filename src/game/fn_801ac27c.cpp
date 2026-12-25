@@ -1,6 +1,6 @@
 // Vexx (GJXP51)
 extern "C" {
-void fn_800BCCFC(void);
+void Begin__6CActorFv(void);
 
 void fn_801AC27C(char* self) {
     int flag = 1;
@@ -8,7 +8,7 @@ void fn_801AC27C(char* self) {
         flag = 0;
     }
     if (flag == 0) {
-        fn_800BCCFC();
+        Begin__6CActorFv();
     }
 }
 }

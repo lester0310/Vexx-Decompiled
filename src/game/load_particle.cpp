@@ -143,7 +143,7 @@ struct NumberVector {
 
 struct CGeometry {
     char bytes0[52];
-    CGeometry(const char* fileName, int, int, int) __asm__("fn_800FA5FC");
+    CGeometry(const char* fileName, int, int, int) __asm__("__ct__9CGeometryFPCciScPC20CStreamFileNamesList");
     virtual ~CGeometry();
     static void* operator new(unsigned int size) __asm__("__nw__19CGameClassAllocatorUi");
 };
@@ -168,7 +168,7 @@ struct CTextFile {
         char bytes4[1044];
         int count;                  // 1048
         char bytes1052[2052];
-        int operator==(const char* text) const __asm__("fn_800B1794");
+        int operator==(const char* text) const __asm__("__eq__Q29CTextFile9tokentypeCFPCc");
     };
     int line;                       // 0
     char bytes4[2084];
@@ -181,13 +181,13 @@ struct CTextFile {
     int LoadTextFile(const char* name, int) __asm__("LoadTextFile__9CTextFileFPCc");
     int LoadTextFile(char* text, int size) __asm__("LoadTextFile__9CTextFileFPci");
     int GetToken(tokentype* token, int) __asm__("GetToken__9CTextFileFPQ29CTextFile9tokentypei");
-    int Get(float* value) __asm__("fn_800B13D0");
-    int Get(int* value) __asm__("fn_800B140C");
-    int Get(char* word) __asm__("fn_800B1484");
-    int Get(Vector4* value) __asm__("fn_800B15AC");
-    int Get(x_std::string* word) __asm__("fn_800B163C");
-    int Get(unsigned int* value) __asm__("fn_800B1448");
-    int Get(tokentype* token) __asm__("fn_800B0728");
+    int Get(float* value) __asm__("Get__9CTextFileFPf");
+    int Get(int* value) __asm__("Get__9CTextFileFPi");
+    int Get(char* word) __asm__("Get__9CTextFileFPc");
+    int Get(Vector4* value) __asm__("Get__9CTextFileFP7vector4");
+    int Get(x_std::string* word) __asm__("Get__9CTextFileFPQ25x_std6string");
+    int Get(unsigned int* value) __asm__("Get__9CTextFileFPUi");
+    int Get(tokentype* token) __asm__("GetSectionToken__9CTextFileFPQ29CTextFile9tokentype");
     int GetPosition() const;
     void UnloadTextFile() __asm__("UnloadTextFile__9CTextFileFv");
 };
@@ -217,7 +217,7 @@ struct CPlainTextFileParser {
     char bytes[5312];
     CPlainTextFileParser(const char* fileName) __asm__("__ct__20CPlainTextFileParserFPCc");
     ~CPlainTextFileParser();
-    void Attach(CTextFile* file) __asm__("fn_800B85B8");
+    void Attach(CTextFile* file) __asm__("Load__20CPlainTextFileParserFP9CTextFile");
     void RestorePosition(const CTextFilePosition* position);
     void GetNext() __asm__("GetNext__20CPlainTextFileParserFv");
 };

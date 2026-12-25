@@ -341,7 +341,7 @@ void* fn_80082E20(void*);
 void* __ct__12CHistoryItemFv(void*);
 void* fn_80245500(void*, const Allocator&);
 void fn_800D2FEC(void*, float, float, float);
-void fn_800BCCFC(void*);
+void Begin__6CActorFv(void*);
 void Update__6CActorFf(void*, float);
 const Joystick& fn_800D5F8C(void*);
 void fn_800F0698(Widget*, float, Joystick);
@@ -397,8 +397,8 @@ inline Font* FontManager::find(int i) { if (!i) return fn_802454E8(this); return
 class CGame { public: int ScreenWidth(); int ScreenHeight(); };
 extern "C" {
 char* x_strchr__FPCcc(const char*, int);
-float fn_800B2B70(Font*, const char*, int);
-float fn_800B2A1C(Font*, const char*);
+float Width__5CFontCFPCci(Font*, const char*, int);
+float Width__5CFontCFPCc(Font*, const char*);
 float fn_800D6A94(void*);
 char* fn_800F07F0(const Widget*);
 Vector2 fn_800F1C08(const Widget*, int);
@@ -425,7 +425,7 @@ void fn_80013184(ByteColor, ByteColor, ByteColor, ByteColor, float, float, float
 void fn_800F0EC0(Widget*, int);
 void fn_800F08A0(Widget*, const char*, ByteColor, float, float, ByteColor);
 void fn_800C9084(Widget*);
-void fn_800B26CC(Font*, float, float, const char*, float, float, int, int, int, int);
+void PrintString__5CFontCFffPCcffiiii(Font*, float, float, const char*, float, float, int, int, int, int);
 void fn_80130224(DeletableSprite*, float);
 void fn_801302F4(DeletableSprite*, float, float, float, float);
 void* fn_8012FF64(void*, int);
@@ -452,7 +452,7 @@ struct Parser {
     void read(ByteColor& color);
 };
 extern "C" {
-void fn_800B2334(Font*, const char*, const PrintParameters*);
+void PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters(Font*, const char*, const PrintParameters*);
 void fn_800825F8(String*);
 int fn_800827C4(void*, Parser*, const char*, const char*);
 int fn_80083B38(Parser*);
@@ -653,7 +653,7 @@ void fn_800F00BC(Widget* self) {
         self->size.y /= root->scaleY;
         fn_800D2FEC(self, 1.0f, 1.0f, 1.0f);
     }
-    fn_800BCCFC(self);
+    Begin__6CActorFv(self);
 }
 
 // 0x800F01C4 CWidget::RenderBackgroundFill
@@ -682,7 +682,7 @@ void fn_800F02DC(Widget* self) {
             if (leaf) {
                 float x = leaf->x - leaf->scale.x * 10.0f;
                 float y = leaf->y;
-                fn_800B26CC(GAME->fontManager->find(leaf->font), x, y, ">", leaf->scale.x, leaf->scale.y, 0, 0, 0, 0);
+                PrintString__5CFontCFffPCcffiiii(GAME->fontManager->find(leaf->font), x, y, ">", leaf->scale.x, leaf->scale.y, 0, 0, 0, 0);
             }
         }
         if (lbl_8030A908 && lbl_802A6338) {
@@ -763,7 +763,7 @@ static inline float textPositionX(float x, int align, const char* text, int coun
     Font* face = GAME->fontManager->get(font);
     float position = x;
     if (face) {
-        int extra = (int)(width - fn_800B2B70(face, text, count) * scale);
+        int extra = (int)(width - Width__5CFontCFPCci(face, text, count) * scale);
         switch (align) {
         case 0: break;
         case 1: position += extra / 2; break;
@@ -828,7 +828,7 @@ void fn_800F08A0(Widget* self, const char* text, ByteColor color, float shiftX, 
 
                 parameters.y = y;
                 parameters.count = COUNT;
-                fn_800B2334(font, line, &parameters);
+                PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters(font, line, &parameters);
                 y += step;
                 line = end + 1;
                 end = x_strchr__FPCcc(line, '\n');
@@ -839,14 +839,14 @@ void fn_800F08A0(Widget* self, const char* text, ByteColor color, float shiftX, 
 
             parameters.y = y;
             parameters.flags &= ~2;
-            fn_800B2334(font, line, &parameters);
+            PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters(font, line, &parameters);
         } else {
             
                 float left = alignsX ? textPositionX(x, self->alignX, text, -1, scaleX, self->width, self->font) : x;
                 parameters.x = left;
 
             parameters.y = y;
-            fn_800B2334(font, text, &parameters);
+            PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters(font, text, &parameters);
         }
     }
 }
@@ -1010,15 +1010,15 @@ Vector2 fn_800F1C08(const Widget* self, int font) {
             const char* line = text;
             float width = 0.0f;
             for (const char* end = x_strchr__FPCcc(line, 10); end; end = x_strchr__FPCcc(line, 10)) {
-                width = larger(fn_800B2B70(face, line, end - line), width);
+                width = larger(Width__5CFontCFPCci(face, line, end - line), width);
                 size.y += face->metrics->lineHeight;
                 line = end + 1;
             }
-            size.x = larger(fn_800B2A1C(face, line), width);
+            size.x = larger(Width__5CFontCFPCc(face, line), width);
             size.y += face->metrics->lineHeight;
         } else {
             Font* face = GAME->fontManager->get(font);
-            size.x += fn_800B2A1C(face, text);
+            size.x += Width__5CFontCFPCc(face, text);
             size.y += face->metrics->lineHeight;
         }
     }
@@ -1271,9 +1271,9 @@ extern "C" {
 inline char* fn_800F3160() { return lbl_802A633C; }
 
 // 0x800F316C CWidget::Make
-void* fn_800EFAD4(void* self, const char* name, const char* a, const char* b);
+void* __ct__7CWidgetFPCcPCcPCc(void* self, const char* name, const char* a, const char* b);
 inline void* fn_800F316C(const char* name, const char* a, const char* b) {
-    return fn_800EFAD4(__nw__FUi(832), name, a, b);
+    return __ct__7CWidgetFPCcPCcPCc(__nw__FUi(832), name, a, b);
 }
 
 // 0x800F31B4 CWidget::~CWidget

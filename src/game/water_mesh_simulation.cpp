@@ -306,7 +306,7 @@ int DeferredAllocMatrices__16CMaterialManagerFi(CMaterialManager*, int count);  
 void DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(CMaterialManager*, const void* renderer, int material);  // DeferredBegin
 void DeferredEnd__16CMaterialManagerFv(CMaterialManager*);                        // DeferredEnd
 void fn_800FB484(void*);                                    // __ct__5CMeshFv
-void fn_800FB4DC(void*, int);                               // __dt__5CMeshFv
+void __dt__5CMeshFv(void*, int);                               // __dt__5CMeshFv
 const int& fn_80225DFC(const int&, const int&);             // x_max
 extern const char lbl_802D2D90[];                           // table of virtual functions of CWaterMeshBase
 extern const char lbl_802D2FD0[];                           // table of virtual functions of CFreeFollowCameraBehavior
@@ -719,7 +719,7 @@ void fn_8020E4C0(CWaterMeshBase* self, int inCharge) {
             delete self->resource;
         self->resource = 0;
     }
-    fn_800FB4DC(self, inCharge);
+    __dt__5CMeshFv(self, inCharge);
 }
 
 // 0x8020E554: SetProperties

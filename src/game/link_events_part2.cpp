@@ -65,9 +65,9 @@ CActor* SpawnActor__6CLevelFP6CActorP6CActor(CLevel* level, CActor* actor, CActo
 CActor* fn_800EEB20(void* memory, const char* text, float time, float scale, int font, int horizontal, float screenX,
                     float screenY, int vertical);
 int fn_80124384(void* fonts, const char* name);
-void fn_80102740(CMachinePartFormula* formula);
-int fn_8010DEF4(CMachinePartFormula* formula, CTextFileParser* parser);
-void fn_8010C30C(CActor* source, CActor* target, int sourcePart, int targetPart, int type,
+void __ct__19CMachinePartFormulaFv(CMachinePartFormula* formula);
+int ParseProperty__19CMachinePartFormulaFR15CTextFileParser(CMachinePartFormula* formula, CTextFileParser* parser);
+void ConnectMachineParts__18CMachineConnectionFR6CActorR6CActoriiQ218CMachineConnection14ConnectionTypeRC19CMachinePartFormula(CActor* source, CActor* target, int sourcePart, int targetPart, int type,
                  const CMachinePartFormula* formula);
 void fn_80101CFC(char* channel);
 int fn_80101E18(char* channel, CTextFileParser* parser);
@@ -88,7 +88,7 @@ void fn_8004F5E0(CLevel* level, const char* name);
 void fn_80051EB4(CLevel* level, const char* name);
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const void* pointer);
 void fn_80051F88(CLevel* level, float duration, float change, float offset);
-void fn_8010F220(char* move);
+void __ct__Q214CMoveBehaviour9CMoveInfoFv(char* move);
 int fn_8010F338(char* move, CTextFileParser* parser);
 void fn_801132D8(CTurnInfo* turn);
 int fn_80113490(CTurnInfo* turn, CTextFileParser* parser);
@@ -411,7 +411,7 @@ int fn_8006CF90(CLinkEventToMerge* self, CTextFileParser* parser) {
 CLinkEventToConnectChannels* fn_8006D014(CLinkEventToConnectChannels* self) {
     __ct__10CLinkEventFv(self);
     self->virtualTable = lbl_802A97B8;
-    fn_80102740(&self->formula);
+    __ct__19CMachinePartFormulaFv(&self->formula);
     return self;
 }
 
@@ -419,14 +419,14 @@ CLinkEventToConnectChannels* fn_8006D014(CLinkEventToConnectChannels* self) {
 void fn_8006D058(const CLinkEventToConnectChannels* self, CActor*, CActor* source, CActor* target) {
     if (source && target) {
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025DEFC, source->name);
-        fn_8010C30C(source, target, -1, -1, 0, &self->formula);
+        ConnectMachineParts__18CMachineConnectionFR6CActorR6CActoriiQ218CMachineConnection14ConnectionTypeRC19CMachinePartFormula(source, target, -1, -1, 0, &self->formula);
     }
 }
 
 // CLinkEventToConnectChannels::ParseProperty
 int fn_8006D0D0(CLinkEventToConnectChannels* self, CTextFileParser* parser) {
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025DEEC)
-        || fn_8010DEF4(&self->formula, parser))
+        || ParseProperty__19CMachinePartFormulaFR15CTextFileParser(&self->formula, parser))
         return 1;
     return ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
 }
@@ -1241,7 +1241,7 @@ int fn_8006F088(CFocusLinkEvent* self, CTextFileParser* parser) {
 CLinkEventToMove* fn_8006F0E4(CLinkEventToMove* self) {
     __ct__10CLinkEventFv(self);
     self->virtualTable = lbl_802A9218;
-    fn_8010F220(self->move);
+    __ct__Q214CMoveBehaviour9CMoveInfoFv(self->move);
     self->hotPoint.Construct();
     return self;
 }

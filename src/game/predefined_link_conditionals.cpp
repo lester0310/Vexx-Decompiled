@@ -30,7 +30,7 @@ struct ChannelConditional {
 int fn_8005F2A0(const ChannelConditional* self, CActor* target) {
     int result = CLinkConditional_IsTrue(self, target);
     if (result) {
-        float value = fn_801045CC(target, self->channel);
+        float value = ChannelValue__19CMachinePartFormulaFRC6CActorQ219CMachinePartFormula16InputChannelType(target, self->channel);
         TEST_FLOAT(result, self->test, value, self->low, self->high)
     }
     return result;

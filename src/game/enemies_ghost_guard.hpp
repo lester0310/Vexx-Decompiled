@@ -85,7 +85,7 @@ float x_MinAngleDiff__Fff(float, float);
 float x_ModAngle2__Ff(float);
 struct CameraView;
 int SphereInView__4viewFQ24view6systemRC7vector3f(CameraView&, int, const Vec3&, float);
-void fn_800BB824(ActorBase*, const Matrix&);
+void SetObjectToWorld__6CActorFRC7matrix4(ActorBase*, const Matrix&);
 void fn_800C812C(ActorBase*);
 GuardedActor* fn_800D25C0(ActorBase*);
 GuardedActor* fn_800D4DD4(GuardedActor*, ActorBase*);

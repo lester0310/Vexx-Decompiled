@@ -431,7 +431,7 @@ public:
 class CActorDrawInfo {
 public:
     ~CActorDrawInfo();
-    int IsEmpty() const __asm__("fn_800FE1C0");
+    int IsEmpty() const __asm__("IsEmpty__14CActorDrawInfoCFv");
 };
 class CActorUpdateInfo {
 public:
@@ -542,7 +542,7 @@ public:
 class CBounceBehaviour {
 public:
     int Bounce(CActor& actor, CActor& target, const CCollision& collision) __asm__("Bounce__16CBounceBehaviourFR6CActorR6CActorRC10CCollision");
-    int BounceConst(CActor& actor, CActor& target, const CCollision& collision) const __asm__("fn_8010133C");
+    int BounceConst(CActor& actor, CActor& target, const CCollision& collision) const __asm__("Bounce__16CBounceBehaviourCFR6CActorR6CActorRC10CCollision");
     int IsReady() const { return m_timeLeft <= 0.0f; }
     int Targets(int kinds) const { return (kinds & m_targetKinds) ? 1 : 0; }
 
@@ -554,7 +554,7 @@ public:
 class CDamageBehaviour {
 public:
     int DoesDamageTo(const CActor& target) const __asm__("DoesDamageTo__16CDamageBehaviourCFRC6CActor");
-    void Apply(CActor& actor, CActor& target, float time) __asm__("fn_80102210");
+    void Apply(CActor& actor, CActor& target, float time) __asm__("Apply__16CDamageBehaviourFR6CActorR6CActorf");
 };
 class CPlatformBehaviour {
 public:
@@ -606,7 +606,7 @@ struct CRotor {
 class CActorSpecialties {
 public:
     ~CActorSpecialties();
-    int Reduce() __asm__("fn_800FF3B8");
+    int Reduce() __asm__("Reduce__17CActorSpecialtiesFv");
     void RemoveFollower() {
         delete m_follower;
         m_follower = 0;

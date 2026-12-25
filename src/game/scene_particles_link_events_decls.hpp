@@ -149,7 +149,7 @@ void __builtin_delete(void*);
 void KillAll__15CParticleSystemFv(void*);
 void fn_8007C018(void*, void*);
 void __dt__14CSwooshManagerFv(void*, int);
-void fn_800A9880(void*, int);
+void __dt__13CSwooshSystemFv(void*, int);
 void fn_80226A3C(void*, int);
 void __dt__20CRenderParticleTableFv(void*, int);
 void* __ct__14CSwooshManagerFv(void*);

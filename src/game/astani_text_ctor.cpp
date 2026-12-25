@@ -7,13 +7,13 @@ extern char lbl_80273DF8[];
 extern char lbl_80273DDC[];
 extern const float lbl_802750B0;
 
-void fn_800EFAD4(void*, const char*, int, int);
+void __ct__7CWidgetFPCcPCcPCc(void*, const char*, int, int);
 void reserve__Q25x_std6stringFUi(void*, unsigned int);
 void* fn_80124654(void*, const char*);
 void* fn_800830D0(void*, const char*);
 
 void* __ct__22CAstaniTranslatingTextPCc(char* self, const char* arg1) {
-    fn_800EFAD4(self, arg1, 0, 0);
+    __ct__7CWidgetFPCcPCcPCc(self, arg1, 0, 0);
     *(void**)(self + 0x340) = m_EmptyData__Q25x_std6string;
     *(void**)(self + 0x260) = &lbl_802B24F0;
     char* game = (char*)_g_JinxedGame;

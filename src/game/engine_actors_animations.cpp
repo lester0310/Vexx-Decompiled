@@ -549,7 +549,7 @@ extern void* _g_Game;
 const char* DataFileName__5CGameCFPCc(const void* game, const char* name);
 void __builtin_delete(void*);
 void fn_800F4938(DummySkeleton*, const quaternion&);
-void fn_800F413C(DummySkeleton*, int);
+void __dt__Q24Anim9CSkeletonFv(DummySkeleton*, int);
 void fn_802565FC(AnimationInfos*);
 void fn_80256028(AnimationInfos*, int);
 void fn_8025640C(AnimationInfos*, unsigned int, CAnimationInfo*);
@@ -607,7 +607,7 @@ void fn_8020D0B0(CSimpleAnimations* self, int flags) {
         fn_802565FC(&self->animations);
     }
     fn_80256028(&self->animations, 2);
-    fn_800F413C(&self->skeleton, 2);
+    __dt__Q24Anim9CSkeletonFv(&self->skeleton, 2);
     if (flags & 1)
         __builtin_delete(self);
 }
@@ -688,7 +688,7 @@ public:
 extern "C" {
 extern MaterialManager* _g_pMaterialManager;
 extern void* lbl_802D2C08[];
-void fn_800FB14C(CStaticMeshBase*, StaticMeshResource*);
+void __ct__5CMeshFP13CMeshResource(CStaticMeshBase*, StaticMeshResource*);
 
 // 0x8020D2E4: turns the glow of a chain of parts on or off
 void fn_8020D2E4(CStaticMeshBase* self, int part, float amount) {
@@ -708,7 +708,7 @@ void fn_8020D2E4(CStaticMeshBase* self, int part, float amount) {
 
 // 0x8020D410: constructor
 CStaticMeshBase* fn_8020D410(CStaticMeshBase* self, StaticMeshResource* resource) {
-    fn_800FB14C(self, resource);
+    __ct__5CMeshFP13CMeshResource(self, resource);
     self->resource = resource;
     *reinterpret_cast<void***>(&self->unknown8[80]) = lbl_802D2C08;
     return self;

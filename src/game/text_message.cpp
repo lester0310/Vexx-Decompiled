@@ -304,9 +304,9 @@ extern TextMessageList* lbl_802A6328;
 void fn_800F31B4(Widget* self, int flags);
 
 // 0x800EEB20 CTextMessage::CTextMessage
-void* fn_800EF9AC(void*, unsigned, const char*);
+void* __ct__7CWidgetFUiPCc(void*, unsigned, const char*);
 Widget* fn_800EEB20(Widget* self, const char* text, float seconds, float scale, int color, float x, int horizontal, float y, int vertical) {
-    fn_800EF9AC(self, 0x400000, text);
+    __ct__7CWidgetFUiPCc(self, 0x400000, text);
     self->methods = lbl_802AE630;
     if (seconds >= 0.0f) fn_800D3F98((Actor*)self, seconds);
     float across, down;

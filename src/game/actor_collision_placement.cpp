@@ -116,7 +116,7 @@ int fn_800D6610(const PlacementActor* a) {
 
 MaterialChange* fn_8012757C(void*, int);
 void AddDrawInfo__6CActor(PlacementActor*);
-void fn_800FE2D0(PlacementDrawInfo*, const MaterialChange&);
+void Add__14CActorDrawInfoFRC15CMaterialChange(PlacementDrawInfo*, const MaterialChange&);
 void fn_800D6668(PlacementActor* a, int index, float value) {
     if (index < 0) return;
     int add = 1;
@@ -132,7 +132,7 @@ void fn_800D6668(PlacementActor* a, int index, float value) {
         MaterialChange change;
         change.index = index;
         change.value = value;
-        fn_800FE2D0(a->draw, change);
+        Add__14CActorDrawInfoFRC15CMaterialChange(a->draw, change);
     }
 }
 void fn_800FBB38(PlacementMesh*, int, void*);

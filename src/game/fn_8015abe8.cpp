@@ -20,7 +20,7 @@ struct CGame { char pad0[164]; CRenderer* m_renderer; };
 extern CGame* _g_Game;
 extern "C" {
 extern const char lbl_80275224[]; // "3"
-float fn_800B2A1C(CFontManager*, const char*);
+float Width__5CFontCFPCc(CFontManager*, const char*);
 }
 struct CMeterBase {
     char pad0[20];
@@ -102,6 +102,6 @@ extern "C" void fn_8015ABE8(CHealthMeter* self) {
     self->m_slots[1].m_scale = 0.92f;
     self->m_slots[0].m_scale = 1.0f;
     self->SetPosition(self->m_position.x, self->m_position.y);
-    self->m_120 = fn_800B2A1C(_g_Game->m_renderer->m_fonts->m_manager, lbl_80275224);
+    self->m_120 = Width__5CFontCFPCc(_g_Game->m_renderer->m_fonts->m_manager, lbl_80275224);
     self->SetScale(0.79f, 0.79f);
 }

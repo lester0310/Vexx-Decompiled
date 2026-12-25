@@ -83,7 +83,7 @@ struct PlayerActor : ActorBase {
     char pad608[1384];
     int attacks;                    // 1992
 };
-int fn_800C0D70(Creature*, ActorBase*, Collision*);
+int HandleCollisionFromActor__6CActorFR6CActorRC10CCollision(Creature*, ActorBase*, Collision*);
 Vec3 SourcePosition__10CCollisionCFv(Collision*);
 AttackSource* fn_80167288(int*, AttackHit&, PlayerActor*, const Vec3&, Creature*);
 void fn_8016527C(void*, Creature*, int*, int, PlayerActor*);
@@ -96,7 +96,7 @@ inline bool isPlayer(ActorBase* actor) {
 }
 
 int fn_801CE280(Creature* self, PlayerActor* actor, Collision* collision) {
-    int result = fn_800C0D70(self, actor, collision);
+    int result = HandleCollisionFromActor__6CActorFR6CActorRC10CCollision(self, actor, collision);
     if (isPlayer(actor)) {
         AttackHit hit;
         AttackHit& found = hit;

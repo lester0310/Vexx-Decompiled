@@ -97,7 +97,7 @@ void fn_8022599C(Vector<CActor*>*);         // clear
 void fn_8007F9A8(Sounds*, Level*);          // CSounds::Update
 void fn_80125E54(void*);
 void fn_8007A690(PerformanceGroups*, float);    // CPerformanceGroups::Update
-int fn_800B30A8(GeneralClock*, float);      // CGeneralClock::Update
+int Update__13CGeneralClockFf(GeneralClock*, float);      // CGeneralClock::Update
 void fn_8004F94C(Level*, const ClockTime*); // CLevel::TriggerClockEvents
 void fn_800EC928(PropTree*);
 void CMaterialManager_DeferredPreRender(MaterialManager*);
@@ -404,7 +404,7 @@ void fn_8005109C(Level* level, float seconds) { fn_8007A690(level->performances,
 // CLevel::UpdateClock
 void fn_800510C0(Level* level, float seconds) {
     ClockTime before = level->clock->time;
-    if (fn_800B30A8(level->clock, seconds * level->clockRate) > 1)
+    if (Update__13CGeneralClockFf(level->clock, seconds * level->clockRate) > 1)
         fn_8004F94C(level, &before);
 }
 

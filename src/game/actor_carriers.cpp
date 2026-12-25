@@ -66,17 +66,17 @@ struct ActorBehaviour {
 };
 
 extern "C" {
-void fn_80101F98(void*);
-void fn_80102008(void*);
+void Hold__9CCountersFi(void*);
+void Release__9CCountersFi(void*);
 void fn_800D4900(CarrierActor* a) {
     int missing = a->noSpecialties();
     void* component = missing ? 0 : a->specialties->getBehaviour();
-    if (component) fn_80101F98(a->behaviour());
+    if (component) Hold__9CCountersFi(a->behaviour());
 }
 void fn_800D4954(CarrierActor* a) {
     int missing = a->noSpecialties();
     void* component = missing ? 0 : a->specialties->getBehaviour();
-    if (component) fn_80102008(a->behaviour());
+    if (component) Release__9CCountersFi(a->behaviour());
 }
 
 void* SetBehaviours__6CActorFv(CarrierActor*);

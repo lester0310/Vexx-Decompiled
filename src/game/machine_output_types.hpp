@@ -48,7 +48,7 @@ struct CSpinPeriods {
     float x, y, z;
 };
 struct CActorSpecialties {
-    CSpinPeriods* AddSpinPeriods() __asm__("fn_800FEF78");
+    CSpinPeriods* AddSpinPeriods() __asm__("AddSpinPeriods__17CActorSpecialtiesFv");
     CSpinPeriods& EditSpinPeriods() {
         if (!m_spinPeriods)
             AddSpinPeriods();
@@ -197,7 +197,7 @@ public:
         int word0, word4;
         int m_bone; // 8: or a negative number
     };
-    int HasHotPoints() const __asm__("fn_800DBE84");
+    int HasHotPoints() const __asm__("HasHotPoints__14CActorTypeInfoCFv");
     const CHotPoint* HotPoint(int number) const __asm__("HotPoint__14CActorTypeInfoCFi");
 };
 // Other actors that belong to an actor

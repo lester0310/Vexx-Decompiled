@@ -103,7 +103,7 @@ void CGeometryResourceManager::AsyncCallback(const char* data, int size, unsigne
     Iff iff(0);
     CMeshResource* resource = fn_800FA544(storage);
     if (size)
-        fn_800B3400(&iff, "NewGeometry", data);
+        open__3IffFPCcPCv(&iff, "NewGeometry", data);
     else
         open__3IffFPCci(&iff, data, 1);
     if (seekForm__3IffFPCci(&iff, "FILE", 0)) {
@@ -125,7 +125,7 @@ void CGeometryResourceManager::AsyncCallback(const char* data, int size, unsigne
         }
         exitForm__3IffPointer(&iff);
     }
-    fn_800B3CE8(&iff);
+    close__3IffFv(&iff);
     int bytes = memory->EndCount();
     if (resource->mesh == 0)
         fn_8023A9A4(lbl_802A6280, index, handle, bytes);

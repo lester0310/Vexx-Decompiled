@@ -411,7 +411,7 @@ struct CActorBody : CGameClassAllocator {
     float density;       // 24
 };
 struct CStepInfo : CGameClassAllocator {
-    CStepInfo() __asm__("fn_80102330");
+    CStepInfo() __asm__("__ct__14CGroundStepperFv");
     int used;       // 4: the base takes the first word
     float height;   // 8
     float drop;     // 12
@@ -431,11 +431,11 @@ struct CGroundInfo : CGameClassAllocator {
     int field68;
 };
 struct CActorShadow : CGameClassAllocator {
-    CActorShadow() __asm__("fn_800FEBC0");
+    CActorShadow() __asm__("__ct__12CActorShadowFv");
     ~CActorShadow();
-    int ParseProperty(CTextFileParser&) __asm__("fn_800FEC24");
-    int IsEmpty() const __asm__("fn_800FEBE0");
-    static int IsProperty(const CTextFileParser&) __asm__("fn_800FEC94");
+    int ParseProperty(CTextFileParser&) __asm__("ParseProperty__12CActorShadowFR15CTextFileParser");
+    int IsEmpty() const __asm__("IsEmpty__12CActorShadowCFv");
+    static int IsProperty(const CTextFileParser&) __asm__("IsProperty__12CActorShadowFRC15CTextFileParser");
     float length;    // 4
     float width;     // 8
     float strength;  // 12
@@ -462,10 +462,10 @@ struct CActorSpecialties {
     OwnedPtr<CAutoSpin> autoSpin;  // 76
     OwnedPtr<CInterest> interest;  // 80
 
-    void AddSpin() __asm__("fn_800FEF78");
-    void AddBounce(const CBounceBehaviour&) __asm__("fn_800FF010");
-    void AddDamage(const CDamageBehaviour&) __asm__("fn_800FF16C");
-    void AddPlatform(const CPlatformBehaviour&) __asm__("fn_800FF29C");
+    void AddSpin() __asm__("AddSpinPeriods__17CActorSpecialtiesFv");
+    void AddBounce(const CBounceBehaviour&) __asm__("AddBounce__17CActorSpecialtiesFRC7CBounce");
+    void AddDamage(const CDamageBehaviour&) __asm__("AddDamage__17CActorSpecialtiesFRC16CDamageBehaviour");
+    void AddPlatform(const CPlatformBehaviour&) __asm__("AddPlatform__17CActorSpecialtiesFRC18CPlatformBehaviour");
     vector3* Spin() {
         if (!spin.object) AddSpin();
         return spin.object;
@@ -491,9 +491,9 @@ struct CActorTimers : CGameClassAllocator {
     float time;
     Timers timers;  // 16
     CActorTimers() __asm__("__ct__12CActorTimersFv");
-    int ParseProperty(CTextFileParser&) __asm__("fn_800FF8EC");
-    int IsEmpty() const __asm__("fn_800FF89C");
-    static int IsProperty(const CTextFileParser&) __asm__("fn_800FF93C");
+    int ParseProperty(CTextFileParser&) __asm__("ParseProperty__12CActorTimersFR15CTextFileParser");
+    int IsEmpty() const __asm__("IsEmpty__12CActorTimersCFv");
+    static int IsProperty(const CTextFileParser&) __asm__("IsProperty__12CActorTimersFRC15CTextFileParser");
 };
 
 struct ActorListIterator {
@@ -544,11 +544,11 @@ struct CMaterialChanges {
     bool empty() const { return last <= first; }
 };
 struct CActorDrawInfo : CGameClassAllocator {
-    CActorDrawInfo& operator=(const CActorDrawInfo&) __asm__("fn_800FE1A8");
-    CActorDrawInfo() __asm__("fn_800FE158");
+    CActorDrawInfo& operator=(const CActorDrawInfo&) __asm__("__as__14CActorDrawInfoFRC14CActorDrawInfo");
+    CActorDrawInfo() __asm__("__ct__14CActorDrawInfoFv");
     ~CActorDrawInfo();
-    int ParseProperty(CTextFileParser&) __asm__("fn_800FE248");
-    static int IsProperty(const CTextFileParser&) __asm__("fn_800FE298");
+    int ParseProperty(CTextFileParser&) __asm__("ParseProperty__14CActorDrawInfoFR15CTextFileParser");
+    static int IsProperty(const CTextFileParser&) __asm__("IsProperty__14CActorDrawInfoFRC15CTextFileParser");
     float alpha;      // 4
     int renderFlags;  // 8
     CMaterialChanges* materials;  // 12

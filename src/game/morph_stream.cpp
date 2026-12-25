@@ -19,8 +19,8 @@ void exitForm__3IffPointer(void*);
 void readS32_pointer(void*, int*, int);
 void readF32_pointer(void*, float*, int);
 void readU8_pointer(void*, char*, int);
-void fn_800B3FC0(void*, short*, int);
-void fn_800B402C(void*, unsigned*, int);
+void readS16__3IffFPsi(void*, short*, int);
+void readU32__3IffFPUii(void*, unsigned*, int);
 void readS32__3IffFPii(void*, void*, int);
 void x_printf__FPCce(const char*, ...);
 void fn_801FC040(const char*, ...);
@@ -56,8 +56,8 @@ int fn_800FC198(MorphStream* stream, MorphIff* iff) {
         ReportSeriousError__5CGameFPCce(_g_Game, lbl_8026AE9C, platform, 0, iff->file);
         return 0;
     }
-    fn_800B3FC0(iff, &stream->unused, 1);
-    fn_800B3FC0(iff, &stream->frameCount, 1);
+    readS16__3IffFPsi(iff, &stream->unused, 1);
+    readS16__3IffFPsi(iff, &stream->frameCount, 1);
     readF32_pointer(iff, &stream->duration, 1);
     readS32_pointer(iff, &stream->rate, 1);
     readS32_pointer(iff, &stream->encoding, 1);
@@ -66,7 +66,7 @@ int fn_800FC198(MorphStream* stream, MorphIff* iff) {
     if (stream->encoding == 0) {
         seekChunk__3IffFPCci(iff, g_kSubstreamKeysId__5Morph, 0);
         unsigned keys = 0;
-        fn_800B402C(iff, &keys, 1);
+        readU32__3IffFPUii(iff, &keys, 1);
         stream->keys = static_cast<float*>(__nwa__FUiPCci(keys * sizeof(float)));
         readF32_pointer(iff, stream->keys, keys);
         exitChunk__3IffFv(iff);
@@ -80,8 +80,8 @@ int fn_800FC198(MorphStream* stream, MorphIff* iff) {
         exitChunk__3IffFv(iff);
     } else if (stream->encoding == 1) {
         seekChunk__3IffFPCci(iff, g_kCompressedInfo__5Morph, 0);
-        fn_800B3FC0(iff, &stream->blockFrames, 1);
-        fn_800B3FC0(iff, &stream->compressed, 1);
+        readS16__3IffFPsi(iff, &stream->blockFrames, 1);
+        readS16__3IffFPsi(iff, &stream->compressed, 1);
         readF32_pointer(iff, &stream->scale, 1);
         if (stream->scale <= lbl_8026AFC8) {
             x_printf__FPCce(lbl_8026AF04, iff->file);

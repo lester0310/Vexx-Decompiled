@@ -13,7 +13,7 @@ extern const float lbl_8026BB20; // 0.0
 extern const float lbl_8026BE9C; // 0.0
 extern const float lbl_8026BEA0; // 0.0
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const CProperty*);
-int fn_800B8098(const CTextFileParser*, const CProperty*);
+int FindProperty__15CTextFileParserFPC9CProperty(const CTextFileParser*, const CProperty*);
 }
 
 class CLevel {
@@ -282,4 +282,4 @@ int CBounceBehaviour::ParseProperty(CTextFileParser& parser) {
     return found;
 }
 
-bool CBounceBehaviour::IsProperty(const CTextFileParser& parser) { return fn_800B8098(&parser, lbl_8026BCBC) != 0; }
+bool CBounceBehaviour::IsProperty(const CTextFileParser& parser) { return FindProperty__15CTextFileParserFPC9CProperty(&parser, lbl_8026BCBC) != 0; }

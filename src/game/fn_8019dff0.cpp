@@ -31,8 +31,8 @@ extern const float lbl_8027D8C0; // 1.0f
 
 void* Refresh__6CActorCFv(void*);
 void PointToScreen__4viewQ24view6systemRC7vector3R7vector3(void*, int, const vector3&, vector3&);
-void fn_800B2A6C(void*, const char*, float*, float*);
-void fn_800B2334(void*, const char*, TextRenderParams*);
+void GetSize__5CFontCFPCcRfRf(void*, const char*, float*, float*);
+void PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters(void*, const char*, TextRenderParams*);
 void __dt__4viewFv(void*, int);
 
 void fn_8019DFF0(char* self, char* targetActor, const char* text) {
@@ -68,7 +68,7 @@ void fn_8019DFF0(char* self, char* targetActor, const char* text) {
     PointToScreen__4viewQ24view6systemRC7vector3R7vector3(&view, 0, pos, screenPos);
 
     float textW, textH;
-    fn_800B2A6C(fontMgr, text, &textW, &textH);
+    GetSize__5CFontCFPCcRfRf(fontMgr, text, &textW, &textH);
 
     float halfW = textW * lbl_8027D8BC;
     float halfH = textH * lbl_8027D8BC;
@@ -81,7 +81,7 @@ void fn_8019DFF0(char* self, char* targetActor, const char* text) {
     params.viewData = &view;
     params.level = *(void**)(self + 88);
 
-    fn_800B2334(fontMgr, text, &params);
+    PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters(fontMgr, text, &params);
     __dt__4viewFv(&view, 2);
 }
 }

@@ -15,7 +15,7 @@ void GetHotPoint__6CActorCFiR7matrix4(const void* self, int id, Mat4* out);
 void x_sincos__FfRfRf(float angle, float& s, float& c);
 // Returns dst (operator*= style); the call_value form fixes r3/r4 arg scheduling.
 Mat4* fn_80244798(Mat4* dst, const Mat4* rhs);
-void fn_800BB824(void* actor, const Mat4* mat);
+void SetObjectToWorld__6CActorFRC7matrix4(void* actor, const Mat4* mat);
 
 void fn_8017E384(const char* self) {
     // Locals in one struct: frame layout mat@8 scale@72 rot@88 s/c@152, 192-byte frame.
@@ -61,6 +61,6 @@ void fn_8017E384(const char* self) {
     pm->m[2][2] *= L.scale.z;
     pm->m[2][3] *= L.scale.z;
 
-    fn_800BB824(*(void* const*)(self + 0xD30), &L.mat);
+    SetObjectToWorld__6CActorFRC7matrix4(*(void* const*)(self + 0xD30), &L.mat);
 }
 }

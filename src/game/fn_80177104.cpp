@@ -5,7 +5,7 @@ struct Vec3 {
 extern "C" {
 int FollowBehavior__13CJinxedCameraCFv(void*);
 int fn_80197078(void*, const Vec3*);
-void fn_800C0D70(void*, void*, void*);
+void HandleCollisionFromActor__6CActorFR6CActorRC10CCollision(void*, void*, void*);
 
 static inline void VCall320(void* target, void* player, void* arg2) {
     char* vtable = *(char**)((char*)target + 0x260);
@@ -53,6 +53,6 @@ void fn_80177104(void* self, void* arg2, void* arg3) {
             VCall260(self, 1);
         }
     }
-    fn_800C0D70(self, arg2, arg3);
+    HandleCollisionFromActor__6CActorFR6CActorRC10CCollision(self, arg2, arg3);
 }
 }

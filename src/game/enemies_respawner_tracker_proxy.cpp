@@ -57,7 +57,7 @@ float fn_800863AC(void*, int);
 void* fn_800D25C0(void*);
 void* fn_800D4DD4(void*, void*);
 void GetHotPoint__6CActorCFiR7matrix4(void*, int, void*);
-void fn_800BB824(void*, void*);
+void SetObjectToWorld__6CActorFRC7matrix4(void*, void*);
 void fn_800C812C(void*);
 void fn_800D449C(void*, void*, int);
 void fn_800CC3E0(void*);
@@ -1241,7 +1241,7 @@ void fn_801E6C44(void* self) {
         if (link && *(int*)(link + 236) >= 0 && *(int*)(link + 232) >= 0) {
             float matrix[16];
             GetHotPoint__6CActorCFiR7matrix4(parent, *(int*)(link + 232), matrix);
-            fn_800BB824(self, matrix);
+            SetObjectToWorld__6CActorFRC7matrix4(self, matrix);
         }
     }
     fn_800C812C(self);

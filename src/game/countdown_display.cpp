@@ -176,7 +176,7 @@ void fn_801E7924(CCountdownDisplay* self, const char* string) {
                 params.x = x + shadowX;
                 params.y = top + shadowY;
             }
-            fn_800B2334(font, text, params);
+            PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters(font, text, params);
             x -= c == ':' ? colonStep * 0.5f : 0.0f;
         }
         if (hasPoint) {
@@ -188,7 +188,7 @@ void fn_801E7924(CCountdownDisplay* self, const char* string) {
                 params.x = x + shadowX;
                 params.y = top + shadowY;
             }
-            fn_800B2334(font, text, params);
+            PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters(font, text, params);
             x -= pointStep * 0.2f;
         }
         for (p = split - 1; p >= string; p--) {
@@ -201,7 +201,7 @@ void fn_801E7924(CCountdownDisplay* self, const char* string) {
                 params.x = x + shadowX;
                 params.y = top + shadowY;
             }
-            fn_800B2334(font, text, params);
+            PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters(font, text, params);
             x -= c == ':' ? colonStep * 0.5f : 0.0f;
         }
     }

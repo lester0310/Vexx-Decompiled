@@ -26,7 +26,7 @@ JoystickInfo* fn_800D90D4(JoystickInfo* self) {
     return new (self) JoystickInfo;
 }
 
-void fn_800D90F8(JoystickInfo* self, int flags) {
+void __dt__18CActorJoystickInfoFv(JoystickInfo* self, int flags) {
     if (flags & 1) __builtin_delete(self);
 }
 

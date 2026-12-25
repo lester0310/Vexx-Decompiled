@@ -51,7 +51,7 @@ void GetXFOV__C4viewRf(const void* view, float& angle);
 void SetXFOV__4viewf(void* view, float angle);
 void Pivot__4viewFQ24view6systemQ24view4axisf(void* view, int a, int b);
 void fn_800DD924(CActor* self, const char* a, const char* b, const char* c); // CCamera::CCamera
-void fn_800DD970(CActor* self, int flags);                                   // CCamera::~CCamera
+void __dt__7CCameraFv(CActor* self, int flags);                                   // CCamera::~CCamera
 void fn_800DDB84(CActor* self, float dt);                                    // CCamera::Update
 void SetLookAtPoint__7CCameraFRC7vector3(CActor* self, const vector3& point);
 void SetPosition__6CActorFRC7vector3(CActor* self, const vector3& position);
@@ -501,7 +501,7 @@ void fn_80115498(CBlendedCamera* self, int flags) {
     SetVirtualFunctions(self, lbl_802AF8F8);
     fn_80247410(&self->m_lookAts, 2);
     fn_80247410(&self->m_positions, 2);
-    fn_800DD970(self, flags);
+    __dt__7CCameraFv(self, flags);
 }
 
 void fn_801154F4(CBlendedCamera* self) { fn_800C812C(self); }

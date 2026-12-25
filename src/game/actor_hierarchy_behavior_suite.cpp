@@ -18,7 +18,7 @@ struct CBox {
 extern "C" {
 float fn_8007A82C(CActorPhysics*, const CActorPhysics*, const vector3& normal, float friction, float bounce);
 int DoesDamageTo__16CDamageBehaviourCFRC6CActor(const CDamageBehaviour*, const CActor&);
-void fn_80102158(CDamageBehaviour*, CActor&, CActor&);
+void ApplyEntryDamage__16CDamageBehaviourFR6CActorR6CActor(CDamageBehaviour*, CActor&, CActor&);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, CActor*);
 void SetCollides__6CActorFi(CActor*, int);
 vector3 XAxisInWorld__6CActorCFv(const CActor*);
@@ -161,7 +161,7 @@ void fn_800C2C60(CActor* self, CActor& actor) {
         if (self->active && actor.HasOptions(8)) self->HandleEvent(12, &actor, 0);
     }
     if (self->DamageBehaviour() && self->HasFlags(2) && DoesDamageTo__16CDamageBehaviourCFRC6CActor(self->DamageBehaviour(), actor))
-        fn_80102158(self->Damage(), *self, actor);
+        ApplyEntryDamage__16CDamageBehaviourFR6CActorR6CActor(self->Damage(), *self, actor);
 }
 
 // CActor::UseStep
@@ -1184,7 +1184,7 @@ void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
 void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
 void SetUpdateGridPlacement__6CActorFv(CActor*);
 void SetRenderGridPlacement__6CActorFv(CActor*);
-void fn_800BC8E4(CActor*, float);
+void SetHideTime__6CActorFf(CActor*, float);
 }
 static inline void Show(CActor* self, bool on) {
     if (on) AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 64);
@@ -1385,7 +1385,7 @@ int fn_800C9194(CActor* self, CTextFileParser& file) {
             }
             if (handled && file.Is("Hide")) {
                 if (!self->timers || self->timers->hide == 0.0f) SetActive(self, 1);
-                else fn_800BC8E4(self, self->timers->hide);
+                else SetHideTime__6CActorFf(self, self->timers->hide);
             }
         }
         if (!handled) {

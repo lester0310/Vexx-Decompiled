@@ -348,8 +348,8 @@ struct CAttachLinkEvent : CLinkEvent {
 struct AttachOptions {
     char unknown00[0x8C];
 };
-void fn_80102740(AttachOptions*);
-void fn_8010C30C(CActor*, CActor*, int sourceHotPoint, int targetHotPoint, int mode, const AttachOptions*);
+void __ct__19CMachinePartFormulaFv(AttachOptions*);
+void ConnectMachineParts__18CMachineConnectionFR6CActorR6CActoriiQ218CMachineConnection14ConnectionTypeRC19CMachinePartFormula(CActor*, CActor*, int sourceHotPoint, int targetHotPoint, int mode, const AttachOptions*);
 CActor* fn_800D25C0(CActor*);                                            // the parent
 int fn_800D4E6C(CActor* parent, CActor*);
 void fn_800CD5C8(CActor*, int);
@@ -386,8 +386,8 @@ void CLinkEventToAttach_Apply(const CAttachLinkEvent* self, CActor*, CActor* sou
             }
             int mode = self->mode;
             AttachOptions options;
-            fn_80102740(&options);
-            fn_8010C30C(source, target, sourceIndex, targetIndex, mode, &options);
+            __ct__19CMachinePartFormulaFv(&options);
+            ConnectMachineParts__18CMachineConnectionFR6CActorR6CActoriiQ218CMachineConnection14ConnectionTypeRC19CMachinePartFormula(source, target, sourceIndex, targetIndex, mode, &options);
         }
         break;
     }
@@ -440,12 +440,12 @@ struct FrameGame {
     char unknown00[0x84];
     float frameSeconds;             // 0x84
 };
-ChannelBehaviour* fn_8010163C(void* memory, const CChannelChange*);
+ChannelBehaviour* __ct__23CChannelChangeBehaviourFRCQ223CChannelChangeBehaviour11CChangeInfo(void* memory, const CChannelChange*);
 void AddBehaviour__6CActorFP10CBehaviouri(CActor*, ChannelBehaviour*, int);
-void fn_8010831C(CActor*, int channel, float value);
-void fn_80108FE8(CActor*, int channel, float value);
-void fn_8010A25C(CActor*, int channel, float value, float minimum, float maximum);
-float fn_80102B1C(const CActor*, int channel);
+void SetChannel__19CMachinePartFormulaFR6CActorQ219CMachinePartFormula17OutputChannelTypef(CActor*, int channel, float value);
+void AddToChannel__19CMachinePartFormulaFR6CActorQ219CMachinePartFormula17OutputChannelTypef(CActor*, int channel, float value);
+void AddToChannel__19CMachinePartFormulaFR6CActorQ219CMachinePartFormula17OutputChannelTypefff(CActor*, int channel, float value, float minimum, float maximum);
+float ChannelValue__19CMachinePartFormulaFRC6CActorQ219CMachinePartFormula17OutputChannelType(const CActor*, int channel);
 
 static inline float FromCalculator(const CLevel* level, float value, int channel) {
     if (channel)
@@ -460,7 +460,7 @@ void fn_80063A08(const CChannelLinkEvent* self, CActor*, CActor*, CActor* target
     if (!target)
         return;
     if (self->change.duration != 0.0f) {
-        ChannelBehaviour* behaviour = fn_8010163C(__nw__19CGameClassAllocatorUi(sizeof(ChannelBehaviour)), &self->change);
+        ChannelBehaviour* behaviour = __ct__23CChannelChangeBehaviourFRCQ223CChannelChangeBehaviour11CChangeInfo(__nw__19CGameClassAllocatorUi(sizeof(ChannelBehaviour)), &self->change);
         behaviour->value = value;
         AddBehaviour__6CActorFP10CBehaviouri(target, behaviour, 1);
         return;
@@ -471,22 +471,22 @@ void fn_80063A08(const CChannelLinkEvent* self, CActor*, CActor*, CActor* target
         float limited = self->change.minimum < self->change.maximum
                             ? Clamp(value * scale, self->change.minimum, self->change.maximum)
                             : value;
-        fn_8010831C(target, self->change.channel, limited);
+        SetChannel__19CMachinePartFormulaFR6CActorQ219CMachinePartFormula17OutputChannelTypef(target, self->change.channel, limited);
         break;
     }
     case 1:
         if (self->change.minimum < self->change.maximum)
-            fn_8010A25C(target, self->change.channel, value * scale, self->change.minimum, self->change.maximum);
+            AddToChannel__19CMachinePartFormulaFR6CActorQ219CMachinePartFormula17OutputChannelTypefff(target, self->change.channel, value * scale, self->change.minimum, self->change.maximum);
         else
-            fn_80108FE8(target, self->change.channel, value * scale);
+            AddToChannel__19CMachinePartFormulaFR6CActorQ219CMachinePartFormula17OutputChannelTypef(target, self->change.channel, value * scale);
         break;
     case 2: {
-        float current = fn_80102B1C(target, self->change.channel);
+        float current = ChannelValue__19CMachinePartFormulaFRC6CActorQ219CMachinePartFormula17OutputChannelType(target, self->change.channel);
         if (self->change.minimum < self->change.maximum)
             current = Clamp(current * value * scale, self->change.minimum, self->change.maximum);
         else
             current = current * value;
-        fn_8010831C(target, self->change.channel, current);
+        SetChannel__19CMachinePartFormulaFR6CActorQ219CMachinePartFormula17OutputChannelTypef(target, self->change.channel, current);
         break;
     }
     }
@@ -622,7 +622,7 @@ struct ActorAssociates {
     char unknown00[0x30];
     char spawned[4];                // 0x30: a safe_ptr<CActor>
 };
-int fn_800DBE84(const void* typeInfo);                                   // whether the type has hot points
+int HasHotPoints__14CActorTypeInfoCFv(const void* typeInfo);                                   // whether the type has hot points
 const ActorHotPoint* HotPoint__14CActorTypeInfoCFi(const void* typeInfo, int);
 CActor* SpawnActor__6CLevelFPCvPCcPCcRC7vector3P6CActor(CLevel*, const void* type, const char* nickname, const char* name,
                                                        const LinkVector3& position, CActor* parent);
@@ -650,7 +650,7 @@ void fn_80064184(const CSpawnLinkEvent* self, CActor*, CActor* source, CActor* t
         return;
     CLevel* level = place->level;
     LinkVector3 position = place->position;
-    if (self->hotPoint >= 0 && fn_800DBE84(source->typeInfo)) {
+    if (self->hotPoint >= 0 && HasHotPoints__14CActorTypeInfoCFv(source->typeInfo)) {
         const ActorHotPoint* hotPoint = HotPoint__14CActorTypeInfoCFi(source->typeInfo, self->hotPoint);
         if (hotPoint) {
             if (hotPoint->bone) {
@@ -2702,9 +2702,9 @@ struct CMoveLinkEvent : CLinkEvent {
     LinkString targetHotPoint;      // 0x58
 };
 struct MoveBehaviour;
-void fn_8010E344(const CMoveInfo*, CActor** who, CActor** target, CActor* self, CActor* sender, CActor* receiver); // CMoveInfo::GetActors
+void GetActors__Q214CMoveBehaviour9CMoveInfoCFRP6CActorRP6CActorP6CActorP6CActorP6CActor(const CMoveInfo*, CActor** who, CActor** target, CActor* self, CActor* sender, CActor* receiver); // CMoveInfo::GetActors
 LinkVector3 fn_8010E164(const CMoveInfo*, const CActor* who, const CActor* target, int hotPoint);                 // CMoveInfo::PositionToMoveTo
-ChannelBehaviour* fn_8010E4E8(void* memory, const CMoveInfo*, CActor* who, CActor* target, int hotPoint);         // CMoveBehaviour::CMoveBehaviour
+ChannelBehaviour* __ct__14CMoveBehaviourFRCQ214CMoveBehaviour9CMoveInfoP6CActorP6CActori(void* memory, const CMoveInfo*, CActor* who, CActor* target, int hotPoint);         // CMoveBehaviour::CMoveBehaviour
 void SetPosition__6CActorFRC7vector3(CActor*, const LinkVector3&);
 
 void fn_80068CE0(const CMoveLinkEvent* self, CActor* actor, CActor* source, CActor* receiver) {
@@ -2712,7 +2712,7 @@ void fn_80068CE0(const CMoveLinkEvent* self, CActor* actor, CActor* source, CAct
     int hotPoint = -1;
     CActor* who;
     CActor* target;
-    fn_8010E344(&self->move, &who, &target, actor, source, receiver);
+    GetActors__Q214CMoveBehaviour9CMoveInfoCFRP6CActorRP6CActorP6CActorP6CActorP6CActor(&self->move, &who, &target, actor, source, receiver);
     if (!self->targetHotPoint.IsEmpty() && target && target->typeInfo) {
         hotPoint = FindHotPointIndex__14CActorTypeInfoCFPCc(target->typeInfo, self->targetHotPoint.data);
         if (hotPoint < 0)
@@ -2723,7 +2723,7 @@ void fn_80068CE0(const CMoveLinkEvent* self, CActor* actor, CActor* source, CAct
             LinkVector3 position = fn_8010E164(&self->move, who, target, hotPoint);
             SetPosition__6CActorFRC7vector3(who, position);
         } else {
-            ChannelBehaviour* behaviour = fn_8010E4E8(__nw__19CGameClassAllocatorUi(0x90), &self->move, who, target, hotPoint);
+            ChannelBehaviour* behaviour = __ct__14CMoveBehaviourFRCQ214CMoveBehaviour9CMoveInfoP6CActorP6CActori(__nw__19CGameClassAllocatorUi(0x90), &self->move, who, target, hotPoint);
             AddBehaviour__6CActorFP10CBehaviouri(who, behaviour, 1);
         }
     }
@@ -3025,10 +3025,10 @@ struct CLinkEventToChangeKeySequence : CLinkEvent {
     LinkString sequence;
 };
 
-int fn_800FE838(void* keys, const char*);  // CActorKeySequence::AddToSequence
-void fn_800FEA58(void* keys, const char*); // CActorKeySequence::SetSequence
-void fn_800FE914(void* keys, const char*); // CActorKeySequence::AddToTriggerSequence
-void fn_800FE9C4(void* keys, const char*); // CActorKeySequence::SetTriggerSequence
+int AddToSequence__17CActorKeySequenceFPCc(void* keys, const char*);  // CActorKeySequence::AddToSequence
+void SetSequence__17CActorKeySequenceFPCc(void* keys, const char*); // CActorKeySequence::SetSequence
+void AddToTriggerSequence__17CActorKeySequenceFPCc(void* keys, const char*); // CActorKeySequence::AddToTriggerSequence
+void SetTriggerSequence__17CActorKeySequenceFPCc(void* keys, const char*); // CActorKeySequence::SetTriggerSequence
 
 // CLinkEventToChangeKeySequence::Apply
 void fn_80069708(const CLinkEventToChangeKeySequence* self, CActor* source, CActor*, CActor* target) {
@@ -3051,22 +3051,22 @@ void fn_80069708(const CLinkEventToChangeKeySequence* self, CActor* source, CAct
         keys = 0;
     }
     if (self->changes & 2) {
-        fn_800FEA58(keys, 0);
+        SetSequence__17CActorKeySequenceFPCc(keys, 0);
     }
     if (self->changes & 1) {
-        completed = fn_800FE838(keys, self->sequence.data);
+        completed = AddToSequence__17CActorKeySequenceFPCc(keys, self->sequence.data);
     }
     if (self->changes & 4) {
-        fn_800FEA58(keys, self->sequence.data);
+        SetSequence__17CActorKeySequenceFPCc(keys, self->sequence.data);
     }
     if (self->changes & 0x10) {
-        fn_800FE9C4(keys, 0);
+        SetTriggerSequence__17CActorKeySequenceFPCc(keys, 0);
     }
     if (self->changes & 8) {
-        fn_800FE914(keys, self->sequence.data);
+        AddToTriggerSequence__17CActorKeySequenceFPCc(keys, self->sequence.data);
     }
     if (self->changes & 0x20) {
-        fn_800FE9C4(keys, self->sequence.data);
+        SetTriggerSequence__17CActorKeySequenceFPCc(keys, self->sequence.data);
     }
     if (completed) {
         target->SendMessage(27, source, 0);
@@ -3173,8 +3173,8 @@ struct CCalculatorLinkEvent : CLinkEvent {
     int machineChannel;
 };
 
-void fn_800AF228(CCalculator* calculator, const CCompiledCalculation*, float input); // CCalculator::Calculate
-float fn_801045CC(const CActor*, int channel);                                 // CMachinePartFormula::ChannelValue
+void Calculate__11CCalculatorFRCQ211CCalculator20CCompiledCalculationf(CCalculator* calculator, const CCompiledCalculation*, float input); // CCalculator::Calculate
+float ChannelValue__19CMachinePartFormulaFRC6CActorQ219CMachinePartFormula16InputChannelType(const CActor*, int channel);                                 // CMachinePartFormula::ChannelValue
 
 // CCalculatorLinkEvent::Apply
 void fn_800699CC(const CCalculatorLinkEvent* self, CActor*, CActor*, CActor* target) {
@@ -3211,7 +3211,7 @@ void fn_800699CC(const CCalculatorLinkEvent* self, CActor*, CActor*, CActor* tar
         break;
     }
     case 3:
-        input = fn_801045CC(target, self->machineChannel);
+        input = ChannelValue__19CMachinePartFormulaFRC6CActorQ219CMachinePartFormula16InputChannelType(target, self->machineChannel);
         break;
     case 0:
         input = 0.0f;
@@ -3220,7 +3220,7 @@ void fn_800699CC(const CCalculatorLinkEvent* self, CActor*, CActor*, CActor* tar
         input = 0.0f;
         break;
     }
-    fn_800AF228(calculator, &self->calculation, input);
+    Calculate__11CCalculatorFRCQ211CCalculator20CCompiledCalculationf(calculator, &self->calculation, input);
 }
 }
 

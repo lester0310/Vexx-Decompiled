@@ -17,7 +17,7 @@ void fn_801E41A0(ActorBase* self) {
         GuardedActor* part = fn_800D4DD4(owner, self);
         if (part && part->bone >= 0 && part->hotPoint >= 0) {
             GetHotPoint__6CActorCFiR7matrix4(owner, part->hotPoint, place);
-            fn_800BB824(self, place);
+            SetObjectToWorld__6CActorFRC7matrix4(self, place);
         }
     }
     fn_800C812C(self);

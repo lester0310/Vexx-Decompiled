@@ -36,7 +36,7 @@ const vector3& Position__9CPathNodeCFv(const CPathNode*);
 vector3 UnitTangent__9CBasePathCFf(const CPath*, float);
 int GetNextPosition__13CPathFollowerCFfP7vector3P10quaternionP7vector3(const CPath*, float, vector3*, quaternion*, vector3*);
 int DoesDamageTo__16CDamageBehaviourCFRC6CActor(const CDamageBehaviour*, const CActor&);
-void fn_80102210(CDamageBehaviour*, CActor&, CActor&, float);
+void Apply__16CDamageBehaviourFR6CActorR6CActorf(CDamageBehaviour*, CActor&, CActor&, float);
 const float& fn_0x8022DBB4(const float&, const float&);
 void* __nw__FUi(unsigned);
 RegionVector* fn_80244C1C(RegionVector*, const RegionAllocator&);
@@ -612,7 +612,7 @@ int ApplyTo__7CRegionFR6CActorfR7vector3f(CRegion* self, CActor& actor, float se
             }
         }
         if (self->DamageBehaviour() && DoesDamageTo__16CDamageBehaviourCFRC6CActor(self->DamageBehaviour(), *target))
-            fn_80102210(self->Damage(), *self, *target, seconds);
+            Apply__16CDamageBehaviourFR6CActorR6CActorf(self->Damage(), *self, *target, seconds);
         if (self->rank) ((CActorMethods*)target)->ApplyRank(self->rank, self->rankPower);
     }
     return 1;

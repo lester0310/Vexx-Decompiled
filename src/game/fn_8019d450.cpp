@@ -5,7 +5,7 @@ extern "C" {
 extern void* _g_JinxedGame;
 int FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
 void fn_80043B9C(void*, int, int, int, int, int, int);
-void fn_800BCCFC(void*);
+void Begin__6CActorFv(void*);
 void fn_8019B8A0(void*, void*);
 int fn_800D2424(void*);
 void* fn_800D5F8C(void*);
@@ -17,7 +17,7 @@ void fn_8019D450(void* thisPtr) {
     int item = FindHistoryItem__10CHistoriesCFPCcUs(*(void**)((char*)game + 0xB0), lbl_80273BF4, 0x80);
     fn_80043B9C(game, item, 1, 0, 0, 1, 0);
 
-    fn_800BCCFC(self);
+    Begin__6CActorFv(self);
     fn_8019B8A0(self, **(void***)(self + 0x278));
 
     int r27 = 0;

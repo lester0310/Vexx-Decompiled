@@ -132,9 +132,9 @@ void __ct__23CCompiledTextFileParserFv(CompiledTextFileParser*);
 int OpenStream__23CCompiledTextFileParserFPCvi(CompiledTextFileParser*, const char*, int);
 void __dt__23CCompiledTextFileParserFv(CompiledTextFileParser*, int);
 CActorTypeInfo* __ct__14CActorTypeInfoFv(void*);
-void fn_800D9878(CActorTypeInfo*, int);
+void __dt__14CActorTypeInfoFv(CActorTypeInfo*, int);
 void fn_800AD76C(int*, const char*);
-int fn_800DBDE0(CActorTypeInfo*, Parser*);
+int ParseProperty__14CActorTypeInfoFR15CTextFileParser(CActorTypeInfo*, Parser*);
 void __as__Q25x_std6stringFPCc(String*, const char*);
 String* __ct__Q25x_std6stringFPCc(void*, const char*);
 void push_back__Q25x_std7stringsFPQ25x_std6string(void*, String*);
@@ -215,7 +215,7 @@ CActorTypeInfo* CActorTypeList::AddTypeInfo(Parser& parser) {
         int depth = parser.depth();
         parser.next();
         while (!parser.atEnd() && parser.depth() > depth) {
-            if (fn_800DBDE0(info, &parser)) parser.next();
+            if (ParseProperty__14CActorTypeInfoFR15CTextFileParser(info, &parser)) parser.next();
             else if (parser.is("Actor_Mesh")) {
                 __as__Q25x_std6stringFPCc(&info->meshName, parser.value());
                 parser.next();
@@ -281,7 +281,7 @@ inline CActorTypeList::~CActorTypeList() {
     while (types.end() > types.begin()) {
         CActorTypeInfo* info = types.back();
         fn_8024213C(&types);
-        if (info) fn_800D9878(info, 3);
+        if (info) __dt__14CActorTypeInfoFv(info, 3);
     }
     fn_80241EE4(&types, 2);
 }
@@ -307,7 +307,7 @@ inline void CActorTypeList::DeleteUnusedTypes() {
         CActorTypeInfo* info = *it;
         if (info->unused()) {
             it = fn_8024214C(&types, it);
-            if (info) fn_800D9878(info, 3);
+            if (info) __dt__14CActorTypeInfoFv(info, 3);
         } else ++it;
     }
 }

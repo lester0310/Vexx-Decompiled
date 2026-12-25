@@ -72,11 +72,11 @@ void fn_800A9EDC(const char* data, int size, int index) {
     Iff iff(0);
     stream = fn_800F9048(stream);
     if (size)
-        fn_800B3400(&iff, "Animation File", data);
+        open__3IffFPCcPCv(&iff, "Animation File", data);
     else
         open__3IffFPCci(&iff, data, 1);
     fn_800F9274(stream, &iff);
-    fn_800B3CE8(&iff);
+    close__3IffFv(&iff);
     int bytes = memory->EndCount();
     fn_80239F08(_gAnimResourceManager, index, handle, bytes);
 }
@@ -113,12 +113,12 @@ CAnimationPAKFileData* fn_800AA02C(CAnimationResourceManager* self, const char* 
         for (unsigned int i = 0; i < count; ++i) {
             unsigned int name = *entry++;
             Iff iff(0);
-            fn_800B3400(&iff, "AnimPAK", stream);
+            open__3IffFPCcPCv(&iff, "AnimPAK", stream);
             fn_800F78C8(&animations[i], &iff);
             int used = fn_800F919C(&animations[i], samples);
             fn_80239FC4(self, name, &animations[i], pak);
             samples += used;
-            stream += fn_800B3D08(&iff);
+            stream += fileLength__3IffFv(&iff);
         }
         if (header)
             __builtin_vec_delete(header);

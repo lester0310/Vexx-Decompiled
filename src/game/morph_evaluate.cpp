@@ -23,7 +23,7 @@ void fn_800FC780(MorphLayer* layer, float delta) {
     layer->weight *= layer->scale;
 }
 
-void fn_800FC824(MorphTargets* self, int flags) {
+void __dt__Q25Morph17CMorphTargetsBaseFv(MorphTargets* self, int flags) {
     self->table = lbl_802AF5D8;
     if (self->indices) __builtin_vec_delete(self->indices);
     self->indices = 0;

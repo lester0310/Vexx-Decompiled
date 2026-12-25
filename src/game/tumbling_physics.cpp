@@ -21,7 +21,7 @@ struct CProperty {
 
 extern "C" {
 extern int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const CProperty*);
-extern int fn_800B8098(void*, const CProperty*);
+extern int FindProperty__15CTextFileParserFPC9CProperty(void*, const CProperty*);
 extern float x_ModAngle2__Ff(float);
 extern void fn_8012A390(AngularPhysics*);
 
@@ -215,7 +215,7 @@ void fn_8012A390(AngularPhysics* self) {
 // 0x8012A448 (56 bytes): fn_8012A448 — IsProperty: is this one of the angular
 // physics properties?
 int fn_8012A448(void* self, void* parser) {
-    return fn_800B8098(self, lbl_8026F430) != 0;
+    return FindProperty__15CTextFileParserFPC9CProperty(self, lbl_8026F430) != 0;
 }
 
 // 0x8012A480 (172 bytes): fn_8012A480 — true if no axis can move.

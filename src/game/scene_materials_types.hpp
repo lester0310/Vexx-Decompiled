@@ -181,8 +181,8 @@ class CBounceBehaviour {
 public:
     int isSet;
     int unknown4[28];
-    CBounceBehaviour() __asm__("fn_801008C4");
-    int ParseProperty(CTextFileParser& parser) __asm__("fn_801015B4");
+    CBounceBehaviour() __asm__("__ct__16CBounceBehaviourFv");
+    int ParseProperty(CTextFileParser& parser) __asm__("ParseProperty__16CBounceBehaviourFR15CTextFileParser");
     int IsEmpty() const { return !isSet; }
 };
 

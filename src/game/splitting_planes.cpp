@@ -25,7 +25,7 @@ int seekChunk__3IffFPCci(void*, const char*, int);
 void exitChunk__3IffFv(void*);
 void readS32_pointer(void*, int*, int);
 void readF32_pointer(void*, float*, int);
-void fn_800B4098(void*, char*, int);
+void readString__3IffFPci(void*, char*, int);
 void x_printf__FPCce(const char*, ...);
 void x_memset__FPvii(void*, int, int);
 void __ct__Q25x_std6stringFPCc(char**, const char*);
@@ -88,7 +88,7 @@ CSplittingPlanes* CSplittingPlanes::Load(void* iff) {
     for (int i = 0; i < limit; ++i, limit = count) {
         seekPlane(iff);
         readS32_pointer(iff, &length, 1);
-        fn_800B4098(iff, name, length);
+        readString__3IffFPci(iff, name, length);
         readF32_pointer(iff, &x, 1);
         readF32_pointer(iff, &y, 1);
         readF32_pointer(iff, &z, 1);

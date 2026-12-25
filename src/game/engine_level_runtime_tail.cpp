@@ -148,7 +148,7 @@ void fn_80255D44(OwnerPart* self, int flags) {
     delete self->owned;
     self->owned = 0;
     fn_0x8022A05C(self->part100, 2);
-    fn_800F413C(self->part80, 2);
+    __dt__Q24Anim9CSkeletonFv(self->part80, 2);
     fn_800FBBE4(self, flags);
 }
 
@@ -200,7 +200,7 @@ x_std::vector<int>* fn_802565D4(IntVector* self) { return self->init(); }
 
 void fn_802565FC(IntVector* self) { self->pop_back(); }
 
-void fn_8025660C(void* self) { fn_800FB4DC(self); }
+void fn_8025660C(void* self) { __dt__5CMeshFv(self); }
 
 const unsigned char& fn_8025662C(const unsigned char& a, const unsigned char& b) { return a < b ? b : a; }
 

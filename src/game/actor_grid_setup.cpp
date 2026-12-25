@@ -485,7 +485,7 @@ static inline void clear(GridSet* grids) {
 }
 
 // CActorGridSet::~CActorGridSet
-void fn_800D8ACC(GridSet* grids, int flags) {
+void __dt__13CActorGridSetFv(GridSet* grids, int flags) {
     fn_800D8B18(grids);
     fn_8023F57C(grids, 2);
     if (flags & 1) __builtin_delete(grids);

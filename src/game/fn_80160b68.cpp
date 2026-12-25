@@ -133,7 +133,7 @@ void LogWarning__5CGameFPCce(void* game, const char* msg, ...);
 void CorrectWorldAndHeartCounters(const CSpecialCaseLinkEvent* self, CActor* actor, bool flag);
 void fn_80161D70(const CSpecialCaseLinkEvent* self, CActor* a1, CActor* a2);
 void SetGlobalFingerToSelectedHeartActor(const CSpecialCaseLinkEvent* self, CActor* a1, int mode);
-void fn_800BC8E4(CActor* actor, float val);
+void SetHideTime__6CActorFf(CActor* actor, float val);
 void fn_8024FD70(void*);
 int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(void*);
 void fn_80161C30(const CSpecialCaseLinkEvent* self);
@@ -204,7 +204,7 @@ extern "C" void fn_80160B68(const CSpecialCaseLinkEvent* self, CActor* unused, C
             CActor* node = *it;
             bool inRange = InRange(node->m_value, self->m_param0, self->m_param1);
             if (inRange) {
-                fn_800BC8E4(node, -1.0f);
+                SetHideTime__6CActorFf(node, -1.0f);
             }
         }
         break;
@@ -215,7 +215,7 @@ extern "C" void fn_80160B68(const CSpecialCaseLinkEvent* self, CActor* unused, C
             CActor* node = *it;
             bool inRange = InRange(node->m_value, self->m_param0, self->m_param1);
             if (inRange) {
-                fn_800BC8E4(node, 0.0f);
+                SetHideTime__6CActorFf(node, 0.0f);
             }
         }
         break;

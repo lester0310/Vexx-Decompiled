@@ -74,7 +74,7 @@ extern "C" {
 int x_strlen__FPCc(const char*);
 int ScreenWidth__5CGameCFv(const CGame*);
 int ScreenHeight__5CGameCFv(const CGame*);
-void fn_800B2334(CFontManager*, const char*, const CTextParams&);
+void PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters(CFontManager*, const char*, const CTextParams&);
 }
 
 extern "C" void fn_8015C890(CWidget* self, const char* string, void* font, float scaleX, float scaleY, float x, float y, float alpha) {
@@ -116,7 +116,7 @@ extern "C" void fn_8015C890(CWidget* self, const char* string, void* font, float
                     params.m_x = penX + shadowX;
                     params.m_y = top + shadowY;
                 }
-                fn_800B2334(fonts, text, params);
+                PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters(fonts, text, params);
             }
             penX -= advance;
         }

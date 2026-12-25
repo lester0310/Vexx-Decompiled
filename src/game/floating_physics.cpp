@@ -3,7 +3,7 @@
 
 extern "C" {
 extern int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, void*);
-extern int fn_800B8098(void*, void*);
+extern int FindProperty__15CTextFileParserFPC9CProperty(void*, void*);
 extern float lbl_8026F68C;
 
 struct FloatingPhysics {
@@ -51,6 +51,6 @@ int fn_8012A628(void* self, void* parser) {
 // 0x8012A6B0 (56 bytes): fn_8012A6B0 — IsProperty: same shape as fn_8012A448
 // with the FloatingPhysics property-table label.
 int fn_8012A6B0(void* self, void* parser) {
-    return fn_800B8098(self, lbl_8026F62C) != 0;
+    return FindProperty__15CTextFileParserFPC9CProperty(self, lbl_8026F62C) != 0;
 }
 }

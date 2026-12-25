@@ -486,7 +486,7 @@ struct ActorTypeInfo {
     CLinks* GetLinks() const { return links; }
 
     void AddReference() const __asm__("AddReference__14CActorTypeInfoCFv");
-    void RemoveReference() const __asm__("fn_800DBF6C");
+    void RemoveReference() const __asm__("RemoveReference__14CActorTypeInfoCFv");
     int HotPointCount() const __asm__("HotPointCount__14CActorTypeInfoCFv");
     const HotPoint* GetHotPoint(int number) const __asm__("HotPoint__14CActorTypeInfoCFi");
 };
@@ -503,13 +503,13 @@ struct CounterVector {
 };
 struct Counters : GameClass {
     CounterVector counters;
-    Counters(int count) __asm__("fn_80101EA0");
+    Counters(int count) __asm__("__ct__9CCountersFi");
     ~Counters() {}
     Counter& At(int index) { return counters[index - 1]; }
     const Counter& At(int index) const { return counters[index - 1]; }
-    void Enable(int index) __asm__("fn_80102008");
-    void Disable(int index) __asm__("fn_80101F98");
-    void Reset(int index) __asm__("fn_80101F0C");
+    void Enable(int index) __asm__("Release__9CCountersFi");
+    void Disable(int index) __asm__("Hold__9CCountersFi");
+    void Reset(int index) __asm__("Reset__9CCountersFi");
 };
 // The data of event 18.
 struct CounterChange {
@@ -521,7 +521,7 @@ struct CounterChange {
 
 struct CBehaviours : GameClass {
     int fields[4];
-    CBehaviours() __asm__("fn_801006BC");
+    CBehaviours() __asm__("__ct__11CBehavioursFv");
     ~CBehaviours();
 };
 
@@ -594,9 +594,9 @@ struct Constraint {
     int kind;  // 56
     char field3C[8];
     int IsBroken() const { return field24 < 0.0f; }
-    void Update(float time) __asm__("fn_801029DC");
-    void Read(Actor& actor, const Vector3& position, const Vector3& angles) __asm__("fn_8010C100");
-    void Write(Actor* actor, const Vector3& position) __asm__("fn_80105714");
+    void Update(float time) __asm__("Update__19CMachinePartFormulaFf");
+    void Read(Actor& actor, const Vector3& position, const Vector3& angles) __asm__("Value__19CMachinePartFormulaCFRC6CActorRC7vector3RC7radian3f");
+    void Write(Actor* actor, const Vector3& position) __asm__("ApplyValue__19CMachinePartFormulaCFfR6CActorRC7vector3");
 };
 struct CMachineConnection : GameClass {
     Vector3 position;       // 4
@@ -621,7 +621,7 @@ struct CActorChannelConnections : GameClass {
     ConnectionVector channels;  // 16
     ConnectionVector formulas;  // 32
     ActorRefVector sources;     // 48
-    CActorChannelConnections() __asm__("fn_800FE04C");
+    CActorChannelConnections() __asm__("__ct__24CActorChannelConnectionsFv");
     ~CActorChannelConnections();
 };
 
@@ -927,7 +927,7 @@ struct Actor : ActorPrefix, SiblingLinks {
     Health* EditHealth() __asm__("fn_800D231C");
     int HasSetting(int mask) const __asm__("fn_800D2358");
     int IsActive() const __asm__("fn_800D239C");
-    int IsDamagedBy(int kind) const __asm__("fn_800D6BA4");
+    int IsDamagedBy(int kind) const __asm__("IsDamagedByKind__6CActorCFi");
     void HandleHold() __asm__("fn_800D41E4");
     void HandleRelease() __asm__("HandleRelease__6CActorFv");
     void SuppressParticles(int suppress) __asm__("SuppressParticles__6CActorFi");

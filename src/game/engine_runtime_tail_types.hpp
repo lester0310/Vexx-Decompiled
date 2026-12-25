@@ -517,10 +517,10 @@ void fn_8019B8A0(void* self, int state);
 void fn_80208A4C(void* self, int flags);
 void fn_0x8022445C(void* self, int flags);
 void fn_0x8022A05C(void* self, int flags);
-void fn_800F413C(void* self, int flags);
+void __dt__Q24Anim9CSkeletonFv(void* self, int flags);
 void fn_800FBBE4(void* self, int flags);
 void fn_800F3E3C(void* self);
-void fn_800FB4DC(void* self);
+void __dt__5CMeshFv(void* self);
 void fn_8021917C(void* self, int flags);
 void __dt__6CActorFv(void* self, int flags);
 }

@@ -120,9 +120,9 @@ void fn_800D33E4(UpdateActor& a, float dt) {
 }
 
 void* SetBehaviours__6CActorFv(UpdateActor*);
-void fn_801007F4(void*, float);
+void Update__11CBehavioursFf(void*, float);
 void UpdateBehaviours__6CActorFR6CActorf(UpdateActor& a, float dt) {
-    fn_801007F4(SetBehaviours__6CActorFv(&a), dt);
+    Update__11CBehavioursFf(SetBehaviours__6CActorFv(&a), dt);
 }
 
 int SagWasReached__18CPlatformBehaviourCFv(void*);

@@ -39,7 +39,7 @@ struct DirectionActor {
 
 extern "C" {
 void fn_800D6524(DirectionActor*);
-int fn_8010DCAC(void*);
+int Update__18CMachineConnectionFv(void*);
 extern const float lbl_80267CA0, lbl_80267CA4;
 extern DirectionVector lbl_80309FAC;
 DirectionVector LocalPosition__6CActorCFRC7vector3(const DirectionActor*, const DirectionVector&);
@@ -61,7 +61,7 @@ int fn_800D5448(void*, DirectionActor* a, int first, int second) {
     return a->methods->apply(reinterpret_cast<char*>(a) + a->methods->offset, first, second);
 }
 int fn_800D5488() { return 0; }
-int fn_800D5490(void*, void* other) { return fn_8010DCAC(other); }
+int fn_800D5490(void*, void* other) { return Update__18CMachineConnectionFv(other); }
 
 int fn_800D54B4(const DirectionActor* a, const DirectionVector& point) {
     return LocalPosition__6CActorCFRC7vector3(a, point).z < lbl_80267CA0;

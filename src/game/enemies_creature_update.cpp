@@ -233,7 +233,7 @@ void fn_801C3A0C(BaseCreature* self) {
 
 // 0x801C42D0 (276 bytes)
 void fn_801C42D0(BaseCreature* self) {
-    fn_800BCCFC(self);
+    Begin__6CActorFv(self);
     if (self->range.word24) {
         Region* buffer[10];
         QuickVector<Region*> regions(buffer, 10);

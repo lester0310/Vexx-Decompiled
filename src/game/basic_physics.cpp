@@ -53,7 +53,7 @@ struct CBasicPhysics {
 
 extern "C" {
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const CProperty*);
-int fn_800B8098(CTextFileParser*, const CProperty*);
+int FindProperty__15CTextFileParserFPC9CProperty(CTextFileParser*, const CProperty*);
 float fn_8007A82C(CBasicPhysics* self, const CBasicPhysics* other, const Vec3& normal, float friction, float bounce);
 }
 
@@ -208,7 +208,7 @@ void SetMass__13CBasicPhysicsFf(CBasicPhysics* self, float value) {
 }
 
 // 0x8007B154: IsProperty
-int fn_8007B154(CTextFileParser* parser) { return fn_800B8098(parser, lbl_80261704) != 0; }
+int fn_8007B154(CTextFileParser* parser) { return FindProperty__15CTextFileParserFPC9CProperty(parser, lbl_80261704) != 0; }
 
 // 0x8007B18C
 void CorrectSpeed__13CBasicPhysicsFv(CBasicPhysics* self) {

@@ -102,7 +102,7 @@ struct GridVector {
 struct SquareRenderGrids {
     GridVector grids;
 
-    SquareRenderGrids(const Vector3& low, const Vector3& high, float size);  // fn_800EBF8C (tools/sym_fixups.json)
+    SquareRenderGrids(const Vector3& low, const Vector3& high, float size);  // __ct__18CSquareRenderGridsFRC7vector3RC7vector3f (tools/sym_fixups.json)
     ~SquareRenderGrids() {
         while (grids.end() > grids.begin()) {
             delete grids.end()[-1];

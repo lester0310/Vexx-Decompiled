@@ -842,7 +842,7 @@ CLightManager* lightManagerConstruct(CLightManager* self) {
 }
 
 int RemoveLight__13CLightManagerFP6CLight(CLightManager* self, Light* light);
-void fn_800E0B4C(CLightManager* self, int flags) {
+void __dt__13CLightManagerFv(CLightManager* self, int flags) {
     while (self->lights.size() != 0) RemoveLight__13CLightManagerFP6CLight(self, self->lights.back());
     fn_0x8022F88C(&self->weights, 2);
     fn_0x802235C0(&self->tree, 2);

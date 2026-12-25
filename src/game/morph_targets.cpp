@@ -12,7 +12,7 @@ void* __nwa__FUiPCci(unsigned);
 int seekChunk__3IffFPCci(void*, const char*, int);
 void exitChunk__3IffFv(void*);
 void readS32_pointer(void*, int*, int);
-void fn_800B3FE4(void*, void*, int);
+void readU16__3IffFPUsi(void*, void*, int);
 int readS32__3IffFPii(void*, void*, int);
 int CPrecisePathFollower__IsEmpty(CacheManager*);
 unsigned* fn_80239EFC(CacheManager*);
@@ -36,7 +36,7 @@ int fn_800FBDA0(MorphTargets* targets, void* iff) {
     readS32_pointer(iff, &targets->count, 1);
     readS32_pointer(iff, &indices, 1);
     targets->indices = static_cast<unsigned short*>(__nwa__FUiPCci(indices * sizeof(unsigned short)));
-    fn_800B3FE4(iff, targets->indices, indices);
+    readU16__3IffFPUsi(iff, targets->indices, indices);
     readS32_pointer(iff, &ranges, 1);
     targets->ranges = static_cast<MorphRange*>(__nwa__FUiPCci(ranges * sizeof(MorphRange)));
     readS32__3IffFPii(iff, targets->ranges, ranges * sizeof(MorphRange));

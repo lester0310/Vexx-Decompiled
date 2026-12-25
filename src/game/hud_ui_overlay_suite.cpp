@@ -759,7 +759,7 @@ int fn_800F8548(const AnimationStream* stream, StreamControl& control, float tim
 void fn_800F873C(const AnimationStream* stream, int bone, int frame, quaternion& rotation);
 void fn_800F8BA8(const AnimationStream* stream, int bone, int frame, vector3& translation);
 vector3 fn_800F8F8C(void* skeleton, int bone, const vector3& offset);
-void fn_800FB4DC(CDynamicMeshBase*, int);
+void __dt__5CMeshFv(CDynamicMeshBase*, int);
 float fn_800FB9A4(const CMesh*, int index);
 void fn_800FC780(MorphLayer*, float time);
 void fn_800FC904(MorphTable*);
@@ -809,7 +809,7 @@ void fn_802091D4(CDynamicMeshBase* self, int flags) {
     delete[] self->morphLayers;
     self->morphLayers = 0;
     fn_802092D4(self);
-    fn_800FB4DC(self, flags);
+    __dt__5CMeshFv(self, flags);
 }
 
 // 0x802092D4: Initialize

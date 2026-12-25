@@ -439,8 +439,8 @@ extern "C" {
 int sym_OpenFile(CompiledParser*, const char* name, int flags);
 int IsReady__23CCompiledTextFileParserCFv(const CompiledParser*);
 void GetNext__23CCompiledTextFileParserFv(Parser*);
-int fn_800B9984(const CompiledParser*);
-const char* fn_800B99F0(const Parser*);
+int IsDone__23CCompiledTextFileParserCFv(const CompiledParser*);
+const char* Name__23CCompiledTextFileParserCFv(const Parser*);
 Performance* sym_CreatePerformance(Parser*);
 void fn_80230630(PerformanceGroup*, Performance* const&);
 const char* DataFileName__5CGameCFPCc(const void*, const char*);

@@ -13,7 +13,7 @@ void* fn_8012FF64(void*, int);
 void fn_80130168(void*, int, void*);
 void fn_80130270(void*, float, float);
 void fn_80130264(void*, float, float);
-float fn_800B2A1C(void*, const void*);
+float Width__5CFontCFPCc(void*, const void*);
 
 void* fn_8015C578(char* self, void* arg) {
     fn_8012FF64(self, 1);
@@ -45,7 +45,7 @@ void* fn_8015C578(char* self, void* arg) {
     char* a = *(char**)(game + 0xA4);
     char* b = *(char**)(a + 4);
     char* c = *(char**)(b + 4);
-    *(float*)(self + 0x80) = fn_800B2A1C(c, "3");
+    *(float*)(self + 0x80) = Width__5CFontCFPCc(c, "3");
 
     fn_80130264(self, *(float*)(self + 0x5C), *(float*)(self + 0x60));
     return self;

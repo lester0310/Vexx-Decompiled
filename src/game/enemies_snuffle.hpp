@@ -302,7 +302,7 @@ BlockingTask* constructTask(void*) __asm__("fn_80218D2C");
 
 int fn_8004D850(const Level*, QuickVector<Region*>&, const Vec3&, const void*, const ActorBase*);
 void fn_80051FD0(Level*, Task*, int, ActorBase*);
-void fn_800BCCFC(ActorBase*);
+void Begin__6CActorFv(ActorBase*);
 void fn_800C2D8C(ActorBase*, int);
 void fn_800C812C(ActorBase*);
 Tuning* fn_800D231C(ActorBase*);

@@ -118,19 +118,19 @@ public:
     Iff(int mode) __asm__("__ct__3IffFi");
     ~Iff();
     int open(const char* path, int mode) __asm__("open__3IffFPCci");
-    void close() __asm__("fn_800B3CE8");
+    void close() __asm__("close__3IffFv");
     int seekForm(const char* id, int flags) __asm__("seekForm__3IffFPCci");
     int seekChunk(const char* id, int flags) __asm__("seekChunk__3IffFPCci");
-    int seekFirstChunk(const char* id, int flags) __asm__("fn_800B383C");
-    int seekNextChunk(const char* id, int flags) __asm__("fn_800B396C");
+    int seekFirstChunk(const char* id, int flags) __asm__("seekFirstChunk__3IffFPCci");
+    int seekNextChunk(const char* id, int flags) __asm__("seekNextChunk__3IffFPCci");
     void exitForm() __asm__("exitForm__3IffPointer");
     void exitChunk() __asm__("exitChunk__3IffFv");
     int chunkLength() __asm__("chunkLength__3IffFv");
     void read(int* values, int count) __asm__("readS32_pointer");
-    void read(uint* values, int count) __asm__("fn_800B402C");
+    void read(uint* values, int count) __asm__("readU32__3IffFPUii");
     void read(float* values, int count) __asm__("readF32_pointer");
-    void read(uint64* values, int count) __asm__("fn_800B4050");
-    void read(char* text, int count) __asm__("fn_800B4098");
+    void read(uint64* values, int count) __asm__("readU64__3IffFPUxi");
+    void read(char* text, int count) __asm__("readString__3IffFPci");
 
     int countChunks(const char* id) {
         int count = 0;

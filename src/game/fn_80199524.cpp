@@ -4,12 +4,12 @@
 
 extern "C" {
 extern const float lbl_8027CFB0;
-int fn_800C0294(void* a, void* b, void* c);
+int ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision(void* a, void* b, void* c);
 
 int fn_80199524(char* self, void* p2, char* obj)
 {
     int ret = 0;
-    if (fn_800C0294(self, p2, obj) != 0)
+    if (ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision(self, p2, obj) != 0)
     {
         if (*(int*)(obj + 0x60) == 0)
         {

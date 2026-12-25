@@ -60,7 +60,7 @@ struct TransitionActor {
 extern "C" {
 void fn_800CFCE4(TransitionActor*, int, float, int, int, float, int, int);
 TransitionAnimation* fn_800D00AC(TransitionActor*, int);
-int fn_800DC0C0(TransitionType*);
+int GetMorphIndex__14CActorTypeInfoCFPCc(TransitionType*);
 extern const float lbl_80267CA8;
 
 void fn_800D5830(TransitionActor* a, const TransitionAnimation& anim, int kind, float duration, int first, int second) {
@@ -78,7 +78,7 @@ int fn_800D5878(const TransitionActor* a, const TransitionAnimation& anim) {
 
 int fn_800D590C(const TransitionActor* a) {
     int result = -1;
-    if (a->type) result = fn_800DC0C0(a->type);
+    if (a->type) result = GetMorphIndex__14CActorTypeInfoCFPCc(a->type);
     return result;
 }
 

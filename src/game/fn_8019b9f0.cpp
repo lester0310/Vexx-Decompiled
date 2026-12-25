@@ -1,12 +1,12 @@
 extern "C" {
-void fn_800BCCFC(void*);
+void Begin__6CActorFv(void*);
 int GetClosestNode__8CNavDataCFRC7vector3(void*, void*);
 void fn_802526CC(void*, void*, const int*);
 void fn_8019B9F0(void* self);
 }
 
 void fn_8019B9F0(void* self) {
-    fn_800BCCFC(self);
+    Begin__6CActorFv(self);
     void* r9 = *(void**)((char*)self + 0x58);
     void* r3 = *(void**)((char*)r9 + 0x104);
     if (r3 != 0) {

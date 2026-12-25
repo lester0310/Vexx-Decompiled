@@ -169,7 +169,7 @@ void fn_800FA55C(GeometryResources* self, int flags) {
 }
 
 // 0x800FA5FC CGeometry::CGeometry
-Geometry* fn_800FA5FC(Geometry* self, const char* name, int flags, signed char type, const void* streams) {
+Geometry* __ct__9CGeometryFPCciScPC20CStreamFileNamesList(Geometry* self, const char* name, int flags, signed char type, const void* streams) {
     self->methods = lbl_802AF3B8;
     fn_800AAA80(&self->file, lbl_802A6280, name, flags, type, 0);
     self->streamFiles = streams;

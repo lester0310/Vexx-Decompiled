@@ -303,7 +303,7 @@ void fn_80006174();
 void fn_8000601C(int, int, int, int);
 void fn_80006190(float (*)[4]);
 void fn_80006318(int, int);
-int fn_800E0CF4(int scene, int kind, const vector3& center, vector4* positions, vector4* colors, vector4*);   // the nearest lights
+int GetLightsNearPoint__13CLightManagerFUiRC7Vector3P7Vector4P7Vector4P7Vector4(int scene, int kind, const vector3& center, vector4* positions, vector4* colors, vector4*);   // the nearest lights
 void GC_DRAW_Clear(int);
 void ENG_SetGlobalAlpha(float);
 int fn_800289D8(void*);
@@ -953,8 +953,8 @@ void MPEG_SetVolume(int volume);
 void MPEG_SetOrigin(int x, int y);
 
 // ---------------------------------------------------------------- Dynamic meshes
-void readU32(Iff&, uint*, int) __asm__("fn_800B402C");
-void readU16(Iff&, u16*, int) __asm__("fn_800B3FE4");
+void readU32(Iff&, uint*, int) __asm__("readU32__3IffFPUii");
+void readU16(Iff&, u16*, int) __asm__("readU16__3IffFPUsi");
 int readS32(Iff&, void*, int) __asm__("readS32__3IffFPii");
 extern "C" {
 void ReportSeriousError__5CGameFPCce(void*, const char*, ...);

@@ -62,7 +62,7 @@ class Iff {
 public:
     char field0[1060];
 
-    Iff(const char* name) __asm__("fn_800B3C04");
+    Iff(const char* name) __asm__("__ct__3IffFPCc");
     ~Iff();
     int seekForm(const char* name, int report) __asm__("seekForm__3IffFPCci");
     int seekChunk(const char* name, int report) __asm__("seekChunk__3IffFPCci");
@@ -70,7 +70,7 @@ public:
     void exitChunk() __asm__("exitChunk__3IffFv");
     int chunkLength() __asm__("chunkLength__3IffFv");
     int readMisc(void* to, int size) __asm__("readS32__3IffFPii");
-    int readString(char* to, int count) __asm__("fn_800B4098");
+    int readString(char* to, int count) __asm__("readString__3IffFPci");
 };
 
 class CFogManagerFields {

@@ -825,7 +825,7 @@ int fn_800EB638(void*);
 void fn_800EC3FC(int, Enemy*);
 void fn_800F3DD0(int);
 void fn_800F3E14(int);
-void fn_8010254C(Argument0_fn_80046A5C*, int, int);
+void Clear__10CInventoryFii(Argument0_fn_80046A5C*, int, int);
 void fn_80125E54(void*);
 void fn_80223A48(int, int);
 void fn_802258DC(Argument0_CLevelAddMicrophone_In212*);

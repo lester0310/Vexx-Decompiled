@@ -46,25 +46,25 @@ struct CActorMotion : CGameClassAllocator {
     int words[9];     // 4: the base takes the first word
     float wallHeight;  // 40
     int words44[3];
-    CActorMotion() __asm__("fn_800FEAEC");
-    void Construct() __asm__("fn_800FEAEC");  // the constructor, for an object that has its place
-    int ParseProperty(CTextFileParser&) __asm__("fn_800FEB38");
-    static int IsProperty(const CTextFileParser&) __asm__("fn_800FEB88");
+    CActorMotion() __asm__("__ct__12CActorMotionFv");
+    void Construct() __asm__("__ct__12CActorMotionFv");  // the constructor, for an object that has its place
+    int ParseProperty(CTextFileParser&) __asm__("ParseProperty__12CActorMotionFR15CTextFileParser");
+    static int IsProperty(const CTextFileParser&) __asm__("IsProperty__12CActorMotionFRC15CTextFileParser");
 };
 struct CAutoSpin : CGameClassAllocator {
     int words[12];
-    CAutoSpin() __asm__("fn_801004C0");
-    void Construct() __asm__("fn_801004C0");  // the constructor, for an object that has its place
+    CAutoSpin() __asm__("__ct__9CAutoSpinFv");
+    void Construct() __asm__("__ct__9CAutoSpinFv");  // the constructor, for an object that has its place
     ~CAutoSpin();
-    int ParseProperty(CTextFileParser&) __asm__("fn_80100538");
-    static int IsProperty(const CTextFileParser&) __asm__("fn_801005CC");
+    int ParseProperty(CTextFileParser&) __asm__("ParseProperty__9CAutoSpinFR15CTextFileParser");
+    static int IsProperty(const CTextFileParser&) __asm__("IsProperty__9CAutoSpinFRC15CTextFileParser");
 };
 struct CActorHealth : CGameClassAllocator {
     float health;  // 4
     int words[5];
     CActorHealth() __asm__("__ct__12CActorHealthFv");
-    int ParseProperty(CTextFileParser&) __asm__("fn_800FE36C");
-    static int IsProperty(const CTextFileParser&) __asm__("fn_800FE3BC");
+    int ParseProperty(CTextFileParser&) __asm__("ParseProperty__12CActorHealthFR15CTextFileParser");
+    static int IsProperty(const CTextFileParser&) __asm__("IsProperty__12CActorHealthFRC15CTextFileParser");
 };
 struct CPathFollower {
     int path;
@@ -94,15 +94,15 @@ struct CPrecisePathFollower : CPathFollower, CGameClassAllocator {
 };
 struct CBounceBehaviour {
     int words[29];
-    CBounceBehaviour() __asm__("fn_801008C4");
-    int ParseProperty(CTextFileParser&) __asm__("fn_801015B4");
-    static int IsProperty(const CTextFileParser&) __asm__("fn_80101604");
+    CBounceBehaviour() __asm__("__ct__16CBounceBehaviourFv");
+    int ParseProperty(CTextFileParser&) __asm__("ParseProperty__16CBounceBehaviourFR15CTextFileParser");
+    static int IsProperty(const CTextFileParser&) __asm__("IsProperty__16CBounceBehaviourFRC15CTextFileParser");
 };
 struct CDamageBehaviour : CGameClassAllocator {
     int words[7];
-    CDamageBehaviour() __asm__("fn_80102078");
+    CDamageBehaviour() __asm__("__ct__16CDamageBehaviourFv");
     ~CDamageBehaviour();
-    int ParseProperty(CTextFileParser&) __asm__("fn_801020D0");
+    int ParseProperty(CTextFileParser&) __asm__("ParseProperty__16CDamageBehaviourFR15CTextFileParser");
     static int IsProperty(const CTextFileParser&) __asm__("IsProperty__16CDamageBehaviourFRC15CTextFileParser");
 };
 struct CActorKeySequence : CGameClassAllocator {
@@ -113,18 +113,18 @@ struct CActorKeySequence : CGameClassAllocator {
     int triggerKeys;
     int sequenceKeys;
     int wasMatched;
-    CActorKeySequence() __asm__("fn_800FE70C");
+    CActorKeySequence() __asm__("__ct__17CActorKeySequenceFv");
     ~CActorKeySequence() {}
-    int ParseProperty(CTextFileParser&) __asm__("fn_800FE73C");
-    int IsEmpty() const __asm__("fn_800FE7F0");
-    static int IsProperty(const CTextFileParser&) __asm__("fn_800FE800");
+    int ParseProperty(CTextFileParser&) __asm__("ParseProperty__17CActorKeySequenceFR15CTextFileParser");
+    int IsEmpty() const __asm__("IsEmpty__17CActorKeySequenceCFv");
+    static int IsProperty(const CTextFileParser&) __asm__("IsProperty__17CActorKeySequenceFRC15CTextFileParser");
 };
 struct CInterest : CGameClassAllocator {
     float interest;  // 4
-    CInterest() __asm__("fn_801023BC");
-    int ParseProperty(CTextFileParser&) __asm__("fn_801023D0");
-    int IsEmpty() const __asm__("fn_80102420");
-    static int IsProperty(const CTextFileParser&) __asm__("fn_8010243C");
+    CInterest() __asm__("__ct__9CInterestFv");
+    int ParseProperty(CTextFileParser&) __asm__("ParseProperty__9CInterestFR15CTextFileParser");
+    int IsEmpty() const __asm__("IsEmpty__9CInterestCFv");
+    static int IsProperty(const CTextFileParser&) __asm__("IsProperty__9CInterestFRC15CTextFileParser");
 };
 struct CHistoryItem {
     int words[2];
@@ -132,7 +132,7 @@ struct CHistoryItem {
 };
 struct CActorUpdateInfo {
     int words[3];
-    int ParseProperty(CTextFileParser&) __asm__("fn_800FF990");
+    int ParseProperty(CTextFileParser&) __asm__("ParseProperty__16CActorUpdateInfoFR15CTextFileParser");
 };
 extern "C" int x_memcmp__FPCvT0i(const void*, const void*, int);
 #endif
