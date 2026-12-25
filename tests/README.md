@@ -9,6 +9,7 @@ python3 -m unittest discover -s tests
 - `test_verify_unit.py`: branch-relocation cases for `tools/verify_unit.py`.
 - `test_symfix_rounds.py`: two spellings of one function in an object (`tools/symfix.py`).
 - `test_dashboard_history.py`: snapshots of the History tab (`tools/dashboard_history.py`).
+- `test_readme_images.py`: pictures of README.md (`tools/readme_images.py`).
 - `test_naming_progress.py`: naming figures of the dashboard (`tools/naming_progress.py`).
 - `test_names.py`: spelling conversion, renaming and name checks in `tools/names/`.
 
