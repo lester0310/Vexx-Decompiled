@@ -899,16 +899,12 @@ struct CSchizoRotation {
     void SetAngles(float x, float y, float z) { EditAngles().Set(x, y, z); }
     quaternion CopyOfQuaternion() const { return m_quaternion; }
 
-    // Without a copy of a quaternion
     void Set(const quaternion& rotation) {
         m_isQuaternion = 1;
         m_quaternion = rotation;
     }
-    vector3 AnglesOnly() const {
-        if (!m_isQuaternion)
-            return m_angles;
-        return vector3(0.0f, 0.0f, 0.0f);
-    }
+    int IsQuaternion() const { return m_isQuaternion; }
+    void CopyAngles(vector3& angles) const { angles = m_angles; }
     quaternion Quaternion() const {
         if (m_isQuaternion)
             return m_quaternion;
@@ -1176,7 +1172,7 @@ public:
         return 0.0f;
     }
     CActor* FirstPassenger() const { return m_associates.Get() ? m_associates->m_firstPassenger : 0; }
-    CActor* NextPassenger() const { return m_associates.Get() ? m_associates->m_nextPassenger : 0; }
+    CActor* NextPassenger() const { return m_associates.IsNull() ? 0 : m_associates->m_nextPassenger; }
     const vector3& Position() const { return m_sphere.m_center; }
     void MoveTo(const vector3& position) {
         m_isMatrixOld |= kMoved;

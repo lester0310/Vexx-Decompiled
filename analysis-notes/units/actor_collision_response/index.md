@@ -36,6 +36,13 @@ The unit needs `-mps-float`. The types are in `src/game/actor_collision_response
 - 2026-12-24 (PS2-first pass): `Update__6CActorFf` still 213 of 1599 (25 with frame offsets hidden). PS2 uses one accessor (`IsNull() ? 0 : ...`) for all tests of the turn times and of the platform. An unfinished search over the accessors of these
   11 places: 23 at best (`Get() ? ... : 0` in the platform test, but 1597 instructions), not used. Reading of retail (not confirmed with dumps): `mr r11,r9` at 493 and the loads into r11 at 517 and 620 look like one value that gcse shares
   (copy, insertion, insertion), so the load at the platform test was removed there. Next idea: compare the `-dG` dump and find why gcse does not share ours.
+- 2026-12-24 (match/update): `Update__6CActorFf` 213 to 24 of 1599. This replaces the older ideas in "Blockers" for this function. `fn_800C13C0` was not touched (3 of 458).
+  - Frame (213 to 27): the unread `push` record has 16 bytes, not 12 (`PushRecord`; the last member is INFERRED, nothing reads or writes it). `combine_temp_slots` adds the sizes 12 + 12, splits off 16, and the rest of 8 is too small for the next vector.
+  - Clear of the angles (27 to 24): a local vector with `if`/`else`, an inline function that copies `m_angles` into it, and `Set(0, 0, 0)` on it. About 50 forms; `SetAll`, returned vectors and out parameters do not give the `r27` stores.
+  - `m_specialties` (24 to 11, NOT in the source, needs a decision): `isTurned = 1;` (or `= 0`, or `isFree = 0`) after `SetCollides(1)` at the end of the turn block. Nothing reads the value. It keeps a label apart until gcse has run,
+    so all three places (493, 517, 620) become exact. The same statement before `Turn` does nothing.
+  - Passenger loop (the other differences): `vector3 arm = passenger->Position() - Position();` gives the pointer `this + 72` but `loop.c` then also moves the address of `yTurn`. Measured in the `-dL` dump: the second loop pass has 337 instructions (339 with `IsNull()` in
+    `NextPassenger`, which is in the source now and changes no code); at 341 or more only `xTurn` moves, as in retail. Next idea: two more instructions in the loop that combine removes, or a life of 5 for the pointer, so that the first pass does not move it.
 
 ## Blockers
 
