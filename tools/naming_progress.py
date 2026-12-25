@@ -19,9 +19,10 @@ ADDRESS_NAME = re.compile(r"^(fn|lbl|jumptable|gap)_(0x)?[0-9A-Fa-f_]+$")  # als
 
 # (step numbers of the plan, title, state). Change the state here when a step starts or ends.
 STEPS = [
-    ("1–2", "Rename tool and names the source already had", "done"),
+    ("1–2", "Rename tool and known names", "done"),
     ("3–4", "Names from the PS2 build, by area", "done"),
-    ("5", "Classes, fields and data", "next"),
+    ("5a", "Classes and fields", "next"),
+    ("5b", "Data values", "next"),
     ("6", "Source files", "next"),
     ("7", "Descriptive names for the rest", "next"),
 ]

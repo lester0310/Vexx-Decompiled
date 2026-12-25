@@ -40,9 +40,9 @@ GCC 2.95-based), produces **byte-for-byte the same** `main.dol` as the retail re
 
 Matching is almost finished: nearly every function of the game compiles to exactly the retail
 code. The main work now is **giving functions their real names**. Where a PlayStation 2 build
-of the game proves the original name, that name is used. Classes, data and source files come
-next. The functions that are still without a name after that will get a descriptive one of our
-own, clearly marked as such.
+of the game proves the original name, that name is used. Classes with their fields, the
+data inside the program and the source files come next. The functions that are still without
+a name after that will get a descriptive one of our own, clearly marked as such.
 
 The built `main.dol` is identical to retail. The few units that are not finished
 (listed in [`PENDING-UNITS.md`](PENDING-UNITS.md)) are still linked from the original code that

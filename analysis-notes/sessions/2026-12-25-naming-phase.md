@@ -127,7 +127,7 @@ have a real name (62%); 4,020 still have an address. `main.dol` equals retail af
 1. The 4,020 functions without a name have no usable counterpart in the PS2 build, or it was turned down. For about 240 of them the method is known from the slot
    in the method table, also where the PS2 build has no such override: use that name first. By the owner's wish of 2026-12-25 they get a name that describes what they do instead
    of `fn_XXXXXXXX` (step 7), marked as `INFERRED` with the comment above. It starts only with the owner's go-ahead.
-2. Step 5 (classes, fields, data) also needs the go-ahead. It can change registers, so every file needs its matching check.
+2. Steps 5a (classes and fields) and 5b (data values) also need the go-ahead. 5a can change registers, so every file needs its matching check.
 
 ## Where we are (measured on 2026-12-24)
 
@@ -174,9 +174,34 @@ Measure its accuracy again with hidden names, as in `2026-12-17-ps2-name-matcher
 Areas in the order of their use for a port: engine core, actors, player, camera, collision, resources, audio, enemies, menus and mini games.
 This part can use subagents, one per area. They only write lines for `names.tsv`; the coordinator applies them, one area per commit.
 
-**5. Classes, fields and data.** With real method names, plain functions with a `self` parameter can become class methods, and `unknownN` fields can get names from their accessors.
-Data: static members, method tables and globals from the PS2 symbols. Constants and strings that only one function uses need no name.
-Turning functions into methods can change registers, so this step needs the matching checks for each file. It is the only step with that risk.
+Step 5 was split into 5a and 5b on 2026-12-25, by the owner's wish, because a port needs both and the plan only covered the names of data. Adding them is not the go-ahead to start.
+
+**5a. Classes and fields.** With real method names, plain functions with a `self` parameter become class methods, and `unknownN` fields get names from their accessors.
+- **Goals for a port:** no raw memory offsets (`*(float*)(self + 0x814)` becomes `self->timer`; an offset is wrong when pointers have 8 bytes), normal virtual functions instead of
+  hand-built method tables, and no fixed symbol names (`__asm__("...")` labels) where a normal C++ call gives the same code.
+- **Order:** the classes that most files share first (`CActor`, `CPlayerObject`, then camera, collision and resources), then their subclasses.
+- **Fields come from evidence:** accessors, constructors, and the same class in other files. One header for each class; stand-in classes of single files go away. A field without evidence stays `unknownN`.
+- **Risk:** turning functions into methods can change registers. Every file needs its matching checks, and a file that does not match keeps its old form with a note.
+
+**5b. Data values.** Write the data of `main.dol` in the source, with its type, its name and in the file that owns it. Until now the source mostly points to an address (`lbl_8025C6B4`), and the build takes the value
+from the owner's own copy.
+- **Names:** static members, method tables and globals from the 8,285 PS2 data symbols. Constants and strings that only one function uses need no name.
+- **Order:** (1) what the compiler makes from the classes of step 5a, mainly method tables; (2) text and decimal numbers, moved by a script; (3) small tables; (4) variables that start at zero, which only need
+  a size and a type; (5) what is not identified yet, by reading the code that uses it.
+- **Rule for original content:** small constants, texts and tables that the code needs go in the source. Large blocks of original content stay out of this repository; a port reads them from the player's own
+  `main.dol` and converts byte order and addresses. Each such block gets an entry here with its address, size and use. In doubt, ask the owner.
+- **Check:** `main.dol` stays identical, and `complete_data` in `report.json` rises. Changing who owns `.rodata` can break the link order: see the note on `.rodata` in `AGENTS.md`.
+
+Data that is not complete in the source, measured on 2026-12-25 (complete: 234,052 of 828,936 bytes, 28.2%). The kinds come from an automatic sorting and are estimates:
+
+| Kind | Bytes | Way |
+|---|---:|---|
+| Lists of functions, nearly all method tables | 168,000 | step 5a |
+| Text | 57,000 | script |
+| Decimal numbers | 25,000 | script |
+| Tables of addresses, and zeros | 7,000 | mostly made by the compiler |
+| Not identified; 65,536 of them are one block, `lbl_8028B4E0` | 134,000 | reading |
+| Memory that starts at zero (`.bss`) | 188,000 | only size and type |
 
 **6. Files.** Give the `fn_*` files real names and join pieces of one original file, using the 88 PS2 file names. This includes the 300-unit player file behind `fn_8018f87c`, whose plan is in its unit notes.
 Joining changes the order of code and constants, so it goes one file at a time and last.
@@ -189,11 +214,14 @@ Joining changes the order of code and constants, so it goes one file at a time a
 |---|---|
 | 2 | about 2,850 of 10,715 functions have a name (1,581 today) |
 | 4 | up to about 5,800, more if the second matcher run finds more |
-| 5-6 | readable classes and files, ready for the port |
+| 5a | shared headers with named fields; no raw offsets in the files that are done |
+| 5b | the data that a port must link is in the source, or listed as a block to read from the player's copy |
+| 6 | readable files with their original names |
 | 7 | every function has a name or a recorded reason for not having one |
 
 The counts after steps 2 and 4 are upper limits: some suggestions will fail the check.
 
 ## Order for the port
 
-A port needs steps 1 to 4 for the engine core, actors, player, camera and collision. Steps 5 and 6 can follow area by area while the port starts. Enemies, menus and mini games can wait.
+A port needs steps 1 to 4 for the engine core, actors, player, camera and collision. Steps 5a and 5b come next for the same areas, because a 64-bit build cannot use raw offsets
+or link data from the GameCube file. Step 6 can follow while the port starts. Enemies, menus and mini games can wait.
