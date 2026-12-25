@@ -875,12 +875,14 @@ inline CBaseMaterial::~CBaseMaterial() {
 }
 
 // 0x80074AB8 (60 bytes)
+// The original sets stageCount twice: the PS2 version of this function has both stores, in this order.
 inline void CBaseMaterial::Initialize() {
-    stageCount = 0;
     type = 1;
-    blendMode = 0;
+    stageCount = 0;
     flags = 2048;
     alpha = 1.0f;
+    blendMode = 0;
+    stageCount = 0;
     nextOpaque = 0;
     opaqueClients = 0;
     nextTransparent = 0;
