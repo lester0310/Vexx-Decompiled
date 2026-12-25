@@ -744,6 +744,14 @@ int CTextFile::ZS_GetString(int anyText) {
         if (!c)
             return kEnd;
     }
+    // Never true here, but the PS2 version has this code too.
+    if (c == ';') {
+        while (c == '\n' || c == '\r' || c == '\t') {
+            c = GetNextChar(this);
+            if (!c)
+                return kEnd;
+        }
+    }
     int kind = !anyText;
     if (c == '"') {
         quoted = 1;
