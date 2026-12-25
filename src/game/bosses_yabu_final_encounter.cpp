@@ -655,6 +655,7 @@ inline Vector& AnglesOf(Enemy* self) {
     }
     return self->field264;
 }
+inline void SetByte943(Enemy* self, int value) { *(reinterpret_cast<char*>(self) + 943) = value; }
 inline Vector PlaceOf(const Enemy* self) { return *reinterpret_cast<const Vector*>(&self->field72); }
 float fn_800D5650(Enemy*, void*);
 void fn_801B81B0(Enemy*);
@@ -1006,8 +1007,8 @@ Enemy* fn_801BE168(int type, int name, int level) {
     fn_8023F044(self->field1432, 0);
     *reinterpret_cast<int*>(reinterpret_cast<char*>(self) + 1444) = 1;
     *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802BEB50;
+    SetByte943(self, 0);
     *reinterpret_cast<int*>(reinterpret_cast<char*>(self) + 1428) = 0;
-    *(reinterpret_cast<char*>(self) + 943) = 0;
     return self;
 }
 
