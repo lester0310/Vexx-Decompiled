@@ -11,7 +11,7 @@ void VRAM_RegisterRenderTarget__FR8x_bitmapi(x_bitmap*, int);
 void VRAM_UnRegisterRenderTarget(x_bitmap*) __asm__("UNREF__FRCQ25x_std84vector_");
 extern int lbl_802A4AF0;            // the id of the next effect
 extern int lbl_802A4AF4;            // users of the shared render target
-extern x_bitmap* lbl_802A4AF8;      // the shared render target
+extern x_bitmap* s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect;      // the shared render target
 }
 
 struct x_bitmap {
@@ -22,10 +22,10 @@ struct x_bitmap {
 
 inline void useSharedTarget() {
     if (lbl_802A4AF4 == 0) {
-        lbl_802A4AF8 = new x_bitmap;
-        SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(lbl_802A4AF8, VRAM_GetRenderTargetBitmapFormat__Fv(),
+        s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect = new x_bitmap;
+        SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect, VRAM_GetRenderTargetBitmapFormat__Fv(),
             VRAM_GetRenderTargetSuggestedHeight__Fv(), VRAM_GetRenderTargetSuggestedWidth__Fv());
-        VRAM_RegisterRenderTarget__FR8x_bitmapi(lbl_802A4AF8, 0);
+        VRAM_RegisterRenderTarget__FR8x_bitmapi(s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect, 0);
     }
     ++lbl_802A4AF4;
 }
@@ -34,9 +34,9 @@ inline void releaseSharedTarget() {
     if (lbl_802A4AF4 > 0)
         --lbl_802A4AF4;
     if (lbl_802A4AF4 == 0) {
-        VRAM_UnRegisterRenderTarget(lbl_802A4AF8);
-        delete lbl_802A4AF8;
-        lbl_802A4AF8 = 0;
+        VRAM_UnRegisterRenderTarget(s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect);
+        delete s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect;
+        s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect = 0;
     }
 }
 

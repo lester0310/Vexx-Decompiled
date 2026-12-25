@@ -61,7 +61,7 @@ const char* ModeTable__14CBoulderDasherCFv() {
 
 // 0x801C2C14 (12 bytes)
 const char* ModeHierarchy__14CBoulderDasherCFv() {
-    return lbl_80282FF0;
+    return m_ModeHierarchy__14CBoulderDasher;
 }
 
 // 0x801C2C20 (32 bytes)
@@ -109,7 +109,7 @@ void ExitUncurl__14CBoulderDasherFR6CActor() {
 
 // 0x801C2D08 (48 bytes)
 void __dt__14CBoulderDasherFv(CreatureTable* self) {
-    self->table = lbl_802C1438;
+    self->table = __vt__14CBoulderDasher;
     __dt__9CCreatureFv(self);
 }
 
@@ -117,7 +117,7 @@ void __dt__14CBoulderDasherFv(CreatureTable* self) {
 JumperTable* Make__14CBoulderDasherFPCcPCcPCc(int type, int name, int file) {
     JumperTable* self = static_cast<JumperTable*>(operator new(1400));
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
-    self->table = lbl_802C1438;
+    self->table = __vt__14CBoulderDasher;
     return self;
 }
 }

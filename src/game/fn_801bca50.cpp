@@ -17,12 +17,12 @@ extern const float lbl_80282CF4;
 extern int lbl_8031EB44;
 extern List m_pCitadelRegion__Q26Bosses9CBaseYabu;
 extern float lbl_8031EB54;
-extern List lbl_8031EB58;
+extern List m_pYabu__Q26Bosses12CNormalYabu1;
 extern float lbl_8031EB64;
-extern float lbl_8031EB68;
-extern float lbl_8031EB6C;
-extern float lbl_8031EB70;
-extern float lbl_8031EB74;
+extern float MIN_FIREBALL_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_;
+extern float MIN_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_;
+extern float MAX_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_;
+extern float MAX_STAB_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_;
 
 void fn_801BCA50(int object, int id) {
     if (id != 0xFFFF) {
@@ -40,16 +40,16 @@ void fn_801BCA50(int object, int id) {
         m_pCitadelRegion__Q26Bosses9CBaseYabu.prev = 0;
         m_pCitadelRegion__Q26Bosses9CBaseYabu.count = 0;
         lbl_8031EB54 = a * a;
-        lbl_8031EB58.next = 0;
-        lbl_8031EB58.prev = 0;
-        lbl_8031EB58.count = 0;
+        m_pYabu__Q26Bosses12CNormalYabu1.next = 0;
+        m_pYabu__Q26Bosses12CNormalYabu1.prev = 0;
+        m_pYabu__Q26Bosses12CNormalYabu1.count = 0;
         lbl_8031EB64 = b * b;
-        lbl_8031EB68 = b * b;
-        lbl_8031EB6C = c * c;
-        lbl_8031EB70 = d * d;
-        lbl_8031EB74 = a * a;
+        MIN_FIREBALL_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_ = b * b;
+        MIN_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_ = c * c;
+        MAX_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_ = d * d;
+        MAX_STAB_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_ = a * a;
     } else {
-        List* list = &lbl_8031EB58;
+        List* list = &m_pYabu__Q26Bosses12CNormalYabu1;
         if (list->count != 0) {
             void* next = list->next;
             void* prev = list->prev;

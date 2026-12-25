@@ -116,7 +116,7 @@ BaseCreatureTable* fn_801C3840(BaseCreatureTable* self, int type, int name, int 
     __ct__Q210CGeneralAi7CTargetFv(&self->target1312);
     __ct__Q210CGeneralAi7CTargetFv(&self->target);
     __ct__Q210CGeneralAi7CTargetFv(&self->target1368);
-    lbl_802A7D0C++;
+    NumberOfCreaturesConstructed__22_unnamed_Creature_cpp_++;
     fn_801C35DC(reinterpret_cast<BaseCreature*>(self));
     return self;
 }
@@ -124,7 +124,7 @@ BaseCreatureTable* fn_801C3840(BaseCreatureTable* self, int type, int name, int 
 // 0x801C3900 (268 bytes)
 void __dt__9CCreatureFv(BaseCreatureTable* self, int flags) {
     self->table = lbl_802C2830;
-    if (--lbl_802A7D0C == 0) {
+    if (--NumberOfCreaturesConstructed__22_unnamed_Creature_cpp_ == 0) {
         if (CreatureAnimationOverlays__22_unnamed_Creature_cpp_)
             __dt__26CCreatureAnimationOverlaysFv(CreatureAnimationOverlays__22_unnamed_Creature_cpp_, 3);
         CreatureAnimationOverlays__22_unnamed_Creature_cpp_ = 0;

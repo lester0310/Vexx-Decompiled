@@ -4,10 +4,10 @@
 #include "game/creature_species.hpp"
 
 extern "C" {
-extern const CActorModeInfo lbl_80284580[];
-extern const CActorModeInfoList lbl_80284578;
+extern const CActorModeInfo m_ModeTable__13CFlemblossom2[];
+extern const CActorModeInfoList m_ModeHierarchy__13CFlemblossom2;
 extern const CProperty MemberProperties__13CFlemblossom2[];
-extern const void* const lbl_802C2ED8[];  // the method table of CFlemblossom2
+extern const void* const __vt__13CFlemblossom2[];  // the method table of CFlemblossom2
 void fn_801C3840(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
 void __dt__9CCreatureFv(CCreature* self);
 }
@@ -20,18 +20,18 @@ void CFlemblossom1::EnterDieMode() {
 
 // 0x801D0298 (12 bytes)
 const CActorModeInfo* CFlemblossom2::ModeTable() const {
-    return lbl_80284580;
+    return m_ModeTable__13CFlemblossom2;
 }
 
 // 0x801D02A4 (12 bytes)
 const CActorModeInfoList* CFlemblossom2::ModeHierarchy() const {
-    return &lbl_80284578;
+    return &m_ModeHierarchy__13CFlemblossom2;
 }
 
 extern "C" {
 // 0x801D02B0 (48 bytes)
 void __dt__13CFlemblossom2Fv(CFlemblossom2* self) {
-    SetMethodTable(self, lbl_802C2ED8);
+    SetMethodTable(self, __vt__13CFlemblossom2);
     __dt__9CCreatureFv(self);
 }
 
@@ -39,7 +39,7 @@ void __dt__13CFlemblossom2Fv(CFlemblossom2* self) {
 CFlemblossom2* Make__13CFlemblossom2FPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
     CFlemblossom2* flower = static_cast<CFlemblossom2*>(operator new(1408));
     fn_801C3840(flower, name, className, geometryFileName);
-    SetMethodTable(flower, lbl_802C2ED8);
+    SetMethodTable(flower, __vt__13CFlemblossom2);
     flower->m_canAttackNow = 0;
     flower->m_maximumAngle = 0.0f;
     flower->m_hasFixedNudges = 1;

@@ -15,7 +15,7 @@ extern void* fn_801386E4(void*, void*, void*);
 extern void x_MemoryInit();
 extern void x_MemoryKill__Fv();
 // Free-list heads and end markers: [0] = next, [1] = previous.
-extern void* active_head[2] __asm__("lbl_8030AEA8");
+extern void* active_head[2] __asm__("HeapHead");
 extern void* active_tail[2] __asm__("lbl_8030AEB0");
 extern void* bucket_heads[21][2] __asm__("lbl_8030AD58");
 extern void* bucket_tails[21][2] __asm__("lbl_8030AE00");
@@ -25,7 +25,7 @@ extern void* arena_blocks[] __asm__("lbl_802A6694");
 extern volatile int main_heap __asm__("lbl_8031FF80");
 extern int arena_free __asm__("lbl_8030AEB8");
 extern int init_done __asm__("lbl_8030AEDC");
-extern int lbl_8030AEBC, lbl_8030AEC4, lbl_8030AEC8;
+extern int lbl_8030AEBC, lbl_8030AEC4, MinUsefulBlockSize;
 extern int high_mem_head __asm__("lbl_8030AD50");
 extern int low_mem_tail __asm__("lbl_8030AD54");
 extern int _NumAllocs;
@@ -53,7 +53,7 @@ void x_MemoryInit() {
         bucket_heads[i][1] = 0;
         bucket_tails[i][1] = bucket_heads[i];
     }
-    lbl_8030AEC8 = 32;
+    MinUsefulBlockSize = 32;
     global_head = 0;
     high_mem_head = 0;
     low_mem_tail = 0;
@@ -78,7 +78,7 @@ void x_MemoryInit() {
     lbl_802A6690 = 1;
     init_done = 1;
 }
-extern int lbl_8030AEC8;
+extern int MinUsefulBlockSize;
 extern void* _GlobalHead;
 extern void* fn_801385F0(void*);
 extern void* lbl_8030AD58[];
@@ -90,7 +90,7 @@ void x_DonateBlock__FPUci(unsigned int base, int size) {
     unsigned int end = (base + size) & ~31u;
     unsigned int aligned = (base + 31u) & ~31u;
     int sz = (int)(end - aligned);
-    if (sz <= 1023 || sz < lbl_8030AEC8) {
+    if (sz <= 1023 || sz < MinUsefulBlockSize) {
         return;
     }
     char* blk = (char*)aligned;
@@ -432,7 +432,7 @@ struct s_mem_bin {
     s_mem_block_hdr* prevFree;
 };
 extern s_mem_bin s_mem_bins[] __asm__("lbl_8030AD58");
-extern s_mem_bin s_mem_active __asm__("lbl_8030AEA8");
+extern s_mem_bin s_mem_active __asm__("HeapHead");
 extern s_mem_block_hdr* s_mem_global_head __asm__("_GlobalHead");
 
 // Free-list bin for a block size: floor(log2(size)), at most 20.
@@ -460,7 +460,7 @@ s_mem_block_hdr* AllocateBlock__FP11s_mem_blockPUciPCci(s_mem_block_hdr* block, 
     alloc->isFree = 0;
     alloc->reqSize = reqSize;
     alloc->Push(&s_mem_active.nextFree);
-    if (leadSize >= lbl_8030AEC8) {
+    if (leadSize >= MinUsefulBlockSize) {
         s_mem_block_hdr* lead = (s_mem_block_hdr*)alloc->start;
         lead->ResetAll(leadSize);
         alloc->start = (unsigned char*)alloc;
@@ -472,7 +472,7 @@ s_mem_block_hdr* AllocateBlock__FP11s_mem_blockPUciPCci(s_mem_block_hdr* block, 
         alloc->prevGlobal = lead;
         lead->Push(&s_mem_bins[mem_bin_index(lead->size)].nextFree);
     }
-    if (tailSize >= lbl_8030AEC8) {
+    if (tailSize >= MinUsefulBlockSize) {
         s_mem_block_hdr* tail = (s_mem_block_hdr*)tailPtr;
         tail->ResetAll(tailSize);
         alloc->size -= tailSize;
@@ -683,7 +683,7 @@ retry:
     FindAlignedMemory__FPP11s_mem_blockPPUcii(&blk, &ptr, size, alignShift);
     if (blk == 0 && lbl_802A667C != 0) {
         int grow = 0x100000;
-        int need = size + (lbl_8030AEC8 + lbl_8030AEC8) + 64;
+        int need = size + (MinUsefulBlockSize + MinUsefulBlockSize) + 64;
         if (grow < need) {
             grow = need;
         }

@@ -270,8 +270,8 @@ extern "C" {
 void __ct__6CActorFv_800BA1C4(void*);
 void __dt__6CActorFv(void*, int);
 void destroyRef(ActorRef*, int) __asm__("_._t8safe_ptr1Z6CActor");
-extern const int lbl_802D0810[];
-extern CCountdownList* lbl_802A7E28;
+extern const int __vt__17CCountdownDisplay[];
+extern CCountdownList* m_AllCountdowns__17CCountdownDisplay;
 void fn_802559AC(CCountdownList*, int);
 CCountdownDisplay** fn_80255ADC(CCountdownDisplay** first, CCountdownDisplay** last, CCountdownDisplay* const& item);
 float Width__5CFontCFPCc(CFont*, const char*);
@@ -297,14 +297,14 @@ void AddToGlobalList__17CCountdownDisplayFP17CCountdownDisplay(CCountdownDisplay
 }
 
 inline void RemoveFromList(CCountdownDisplay* display) {
-    if (lbl_802A7E28) {
-        CCountdownDisplay** found = fn_80255ADC(lbl_802A7E28->first, lbl_802A7E28->last, display);
-        if (found != lbl_802A7E28->last)
-            lbl_802A7E28->Erase(found);
-        if (lbl_802A7E28->IsEmpty()) {
-            if (lbl_802A7E28)
-                fn_802559AC(lbl_802A7E28, 3);
-            lbl_802A7E28 = 0;
+    if (m_AllCountdowns__17CCountdownDisplay) {
+        CCountdownDisplay** found = fn_80255ADC(m_AllCountdowns__17CCountdownDisplay->first, m_AllCountdowns__17CCountdownDisplay->last, display);
+        if (found != m_AllCountdowns__17CCountdownDisplay->last)
+            m_AllCountdowns__17CCountdownDisplay->Erase(found);
+        if (m_AllCountdowns__17CCountdownDisplay->IsEmpty()) {
+            if (m_AllCountdowns__17CCountdownDisplay)
+                fn_802559AC(m_AllCountdowns__17CCountdownDisplay, 3);
+            m_AllCountdowns__17CCountdownDisplay = 0;
         }
     }
 }

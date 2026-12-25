@@ -3,11 +3,11 @@
 // Symbol: __dt__14CLetterBoxBarsFv
 
 extern "C" {
-extern void* lbl_802B3070;
+extern void* __vt__14CLetterBoxBars;
 void __dt__13CScreenSpriteFv(void* self);
 
 void __dt__14CLetterBoxBarsFv(char* self) {
-    *(void**)(self + 0x4C) = &lbl_802B3070;
+    *(void**)(self + 0x4C) = &__vt__14CLetterBoxBars;
     __dt__13CScreenSpriteFv(self);
 }
 }

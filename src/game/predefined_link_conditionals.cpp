@@ -520,7 +520,7 @@ void* __ct__25CActorModeLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
     char* emptyName1 = m_EmptyData__Q25x_std6string;
-    *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8E90;
+    *reinterpret_cast<const void**>(object + 0x18) = __vt__25CActorModeLinkConditional;
     *reinterpret_cast<char**>(object + 0x20) = emptyName1;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
     return memory;
@@ -575,7 +575,7 @@ extern "C" {
 void* __ct__27CActorGroundLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
-    *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8E68;
+    *reinterpret_cast<const void**>(object + 0x18) = __vt__27CActorGroundLinkConditional;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
     *reinterpret_cast<int*>(object + 0x20) = 0;
     *reinterpret_cast<int*>(object + 0x24) = 0;
@@ -634,7 +634,7 @@ void* __ct__28CActorChannelLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
     float defaultValue1 = 0.0f;
-    *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8E40;
+    *reinterpret_cast<const void**>(object + 0x18) = __vt__28CActorChannelLinkConditional;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
     *reinterpret_cast<float*>(object + 0x20) = defaultValue1;
     *reinterpret_cast<float*>(object + 0x24) = defaultValue1;
@@ -661,7 +661,7 @@ extern "C" {
 void* __ct__28CActorCounterLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
-    *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8E18;
+    *reinterpret_cast<const void**>(object + 0x18) = __vt__28CActorCounterLinkConditional;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
     *reinterpret_cast<int*>(object + 0x20) = 0;
     *reinterpret_cast<int*>(object + 0x24) = 0;
@@ -688,7 +688,7 @@ extern "C" {
 void* __ct__23CHistoryLinkConditionalFv(void* memory) {
     char* self = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(self);
-    *reinterpret_cast<const void**>(self + 0x18) = lbl_802A8DC8;
+    *reinterpret_cast<const void**>(self + 0x18) = __vt__23CHistoryLinkConditional;
     __ct__12CHistoryItemFv(self + 0x2C);
     *reinterpret_cast<int*>(self + 0x1C) = 0;
     *reinterpret_cast<int*>(self + 0x20) = 0;
@@ -716,7 +716,7 @@ extern "C" {
 void* __ct__26CCalculatorLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
-    *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8DA0;
+    *reinterpret_cast<const void**>(object + 0x18) = __vt__26CCalculatorLinkConditional;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
     *reinterpret_cast<int*>(object + 0x20) = 0;
     *reinterpret_cast<int*>(object + 0x24) = 0;
@@ -744,7 +744,7 @@ void* __ct__28CSpecialValueLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
     float defaultValue1 = 0.0f;
-    *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8D78;
+    *reinterpret_cast<const void**>(object + 0x18) = __vt__28CSpecialValueLinkConditional;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
     *reinterpret_cast<float*>(object + 0x20) = defaultValue1;
     *reinterpret_cast<float*>(object + 0x24) = defaultValue1;
@@ -771,7 +771,7 @@ extern "C" {
 void* __ct__26CControllerLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
-    *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8D50;
+    *reinterpret_cast<const void**>(object + 0x18) = __vt__26CControllerLinkConditional;
     *reinterpret_cast<unsigned char*>(object + 0x1C) = 0;
     *reinterpret_cast<unsigned char*>(object + 0x1D) = 0;
     return memory;
@@ -796,7 +796,7 @@ extern "C" {
 void* __ct__25CTimeOfDayLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
-    *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8D28;
+    *reinterpret_cast<const void**>(object + 0x18) = __vt__25CTimeOfDayLinkConditional;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
     *reinterpret_cast<int*>(object + 0x20) = 0;
     *reinterpret_cast<int*>(object + 0x24) = 0;
@@ -809,7 +809,7 @@ extern "C" {
 void* __ct__24CLanguageLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
-    *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8D00;
+    *reinterpret_cast<const void**>(object + 0x18) = __vt__24CLanguageLinkConditional;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
     *reinterpret_cast<int*>(object + 0x20) = 0;
     *reinterpret_cast<unsigned char*>(object + 0x24) = 1;
@@ -878,7 +878,7 @@ extern "C" {
 void* __ct__29CInstanceValueLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
-    *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8DF0;
+    *reinterpret_cast<const void**>(object + 0x18) = __vt__29CInstanceValueLinkConditional;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
     *reinterpret_cast<int*>(object + 0x20) = 0;
     *reinterpret_cast<int*>(object + 0x24) = 0;
@@ -905,7 +905,7 @@ void* __ct__21CLevelLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
     char* emptyName1 = m_EmptyData__Q25x_std6string;
-    *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8CD8;
+    *reinterpret_cast<const void**>(object + 0x18) = __vt__21CLevelLinkConditional;
     *reinterpret_cast<char**>(object + 0x20) = emptyName1;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
     return memory;

@@ -9,7 +9,7 @@ extern float lbl_8027D554;
 extern const float lbl_8027D558;
 extern char lbl_802B4860;
 extern char lbl_802B51C0;
-extern char lbl_802B5510;
+extern char __vt__13CStateMachine;
 
 void __ct__6CActorFv_800BA1C4(void *object);
 unsigned short __ct__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__FUiRCPQ213CStateMachine6CStateRCQ25x_std36allocator_PQ213CStateMachine6CState_(void *vector, unsigned int count, const void *value,
@@ -26,7 +26,7 @@ struct FrameStorage {
 void *fn_8019B570(void *object) {
     FrameStorage frame;
     __ct__6CActorFv_800BA1C4(object);
-    *(void **)((char *)object + 0x260) = &lbl_802B5510;
+    *(void **)((char *)object + 0x260) = &__vt__13CStateMachine;
     *(unsigned int *)((char *)object + 0x268) = 0;
     *(unsigned int *)((char *)object + 0x26C) = 0;
     *(unsigned int *)((char *)object + 0x270) = 0;

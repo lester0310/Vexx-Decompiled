@@ -6,7 +6,7 @@ extern "C" {
 extern float lbl_8027C190;
 extern float lbl_8027C194;
 extern float lbl_8027C198;
-extern float lbl_8031E400;
+extern float fPLAYER_MIN_WALL_SLOPE_NORMAL_Y;
 
 }
 
@@ -32,7 +32,7 @@ float CPlayerObject::RunningDownhill() const {
             if (result < zero) {
                 result = -result;
             }
-            result = result / lbl_8031E400;
+            result = result / fPLAYER_MIN_WALL_SLOPE_NORMAL_Y;
         }
     }
     return result;

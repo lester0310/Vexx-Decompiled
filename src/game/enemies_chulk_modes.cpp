@@ -4,11 +4,11 @@
 #include "game/creature_species.hpp"
 
 extern "C" {
-extern const CActorModeInfo lbl_80284EE8[];
-extern const CActorModeInfoList lbl_80284EE0;
-extern const CProperty lbl_80284F08[];
+extern const CActorModeInfo m_ModeTable__5CHulk[];
+extern const CActorModeInfoList m_ModeHierarchy__5CHulk;
+extern const CProperty MemberProperties__5CHulk[];
 extern const int lbl_80284F74[3];
-extern const void* const lbl_802C6AC0[];  // the method table of CHulk
+extern const void* const __vt__5CHulk[];  // the method table of CHulk
 // CActor::SetAnimationMultiplier. The shared class does not have the first number.
 void sym_CActor_SetAnimationMultiplier(CActor*, int, float);
 void fn_801C3840(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
@@ -23,26 +23,26 @@ void Make__5CHulkFPCcPCcPCc(const char* name, const char* className, const char*
 
 // 0x801D5D10 (12 bytes)
 const CActorModeInfo* CHulk::ModeTable() const {
-    return lbl_80284EE8;
+    return m_ModeTable__5CHulk;
 }
 
 // 0x801D5D1C (12 bytes)
 const CActorModeInfoList* CHulk::ModeHierarchy() const {
-    return &lbl_80284EE0;
+    return &m_ModeHierarchy__5CHulk;
 }
 
 extern "C" {
 // 0x801D5D28 (72 bytes)
 CHulk* __ct__5CHulkFPCcPCcPCc(CHulk* self, const char* name, const char* className, const char* geometryFileName) {
     fn_801C3840(self, name, className, geometryFileName);
-    SetMethodTable(self, lbl_802C6AC0);
+    SetMethodTable(self, __vt__5CHulk);
     self->unknown924 = 0.2f;
     return self;
 }
 
 // 0x801D5D70 (48 bytes)
 void __dt__5CHulkFv(CHulk* self) {
-    SetMethodTable(self, lbl_802C6AC0);
+    SetMethodTable(self, __vt__5CHulk);
     __dt__9CCreatureFv(self);
 }
 }
@@ -66,7 +66,7 @@ void CHulk::Update(float time) {
 // 0x801D5E70 (104 bytes)
 int CHulk::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
-    if (parser.GetProperty(this, lbl_80284F08) != 0)
+    if (parser.GetProperty(this, MemberProperties__5CHulk) != 0)
         parsed = 1;
     else if (CCreature::ParseProperty(parser) != 0)
         parsed = 1;

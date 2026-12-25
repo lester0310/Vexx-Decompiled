@@ -14,7 +14,7 @@ struct CLevel;
 extern "C" {
 extern float fPLAYER_COLL_SPHERE_FEET_RADIUS; // foot radius, 0.3
 extern float fPLAYER_MAX_STEP_HEIGHT; // foot height, 0.36
-extern float lbl_8031E400; // smallest normal y of walkable ground
+extern float fPLAYER_MIN_WALL_SLOPE_NORMAL_Y; // smallest normal y of walkable ground
 extern float lbl_8031E3AC; // height of the player's origin
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(const CLevel*, CCollision&, const CActor*, int flags, const vector3& start, const vector3& move, float radius);
 vector3 SourcePosition__10CCollisionCFv(const CCollision*);
@@ -25,7 +25,7 @@ static inline float Abs(float value) { return value < 0.0f ? -value : value; }
 static inline bool IsSteep(const vector3& normal) {
     float slope = Abs(normal.y);
     bool steep = false;
-    if (slope < lbl_8031E400) {
+    if (slope < fPLAYER_MIN_WALL_SLOPE_NORMAL_Y) {
         steep = true;
     }
     return steep;

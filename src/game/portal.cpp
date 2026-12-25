@@ -36,7 +36,7 @@ struct CMaterialManager : CMaterialManagerBase {
 extern "C" {
 extern CGame* _g_Game;
 extern CMaterialManager* _g_pMaterialManager;
-extern const char lbl_802AC690[], lbl_802AC650[];               // the virtual functions of CPortal and CPortalManagerHelper
+extern const char __vt__7CPortal[], lbl_802AC650[];               // the virtual functions of CPortal and CPortalManagerHelper
 extern const CActor::dynamic_cast_info_type lbl_802A6310;                               // the type information of CPortal
 extern int lbl_802A630C;
 extern unsigned char m_WorldDepth__14CPortalManager;                              // the number of portals that the view went through

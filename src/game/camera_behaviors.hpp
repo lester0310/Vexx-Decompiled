@@ -479,7 +479,7 @@ public:
 };
 
 extern "C" {
-extern const void* const lbl_802AFC40[]; // virtual functions of CCameraBehavior
+extern const void* const __vt__15CCameraBehavior[]; // virtual functions of CCameraBehavior
 void* __nw__FUi(unsigned int size);
 void __dt__6CActorFv(void* self, int flags);
 void* __ct__15CCameraBehaviorFPCcPCcPCc(void* self, const char* a, const char* b, const char* c); // CCameraBehavior::CCameraBehavior

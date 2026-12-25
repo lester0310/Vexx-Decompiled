@@ -3,9 +3,9 @@
 // Symbol: ModeTable__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithCFv
 
 extern "C" {
-extern const unsigned char lbl_802820BC[];
+extern const unsigned char m_ModeTable__Q36Bosses15CBaseNormalYabu17CYabuShadowWraith[];
 
 const void* ModeTable__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithCFv() {
-    return lbl_802820BC;
+    return m_ModeTable__Q36Bosses15CBaseNormalYabu17CYabuShadowWraith;
 }
 }

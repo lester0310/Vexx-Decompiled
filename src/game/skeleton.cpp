@@ -133,7 +133,7 @@ struct BitInStream {
     }
 };
 extern "C" {
-extern MemoryPool* lbl_802A7E48;
+extern MemoryPool* m_MemoryManager__11CMeshLoader;
 extern AnimResourceManager* _gAnimResourceManager;
 extern int lbl_802A6340;
 extern const char g_kSkelId__4Anim[], g_kBonesId__4Anim[], g_kBlockByteIndex__4Anim[];
@@ -410,14 +410,14 @@ void GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(const Skelet
 
 // 0x800F413C Anim::CSkeleton::~CSkeleton
 void __dt__Q24Anim9CSkeletonFv(Skeleton* self, int flags) {
-    destroyArray<Bone>(lbl_802A7E48, self->bones, self->count);
-    destroyPointers(lbl_802A7E48, self->handles, self->streams);
+    destroyArray<Bone>(m_MemoryManager__11CMeshLoader, self->bones, self->count);
+    destroyPointers(m_MemoryManager__11CMeshLoader, self->handles, self->streams);
     if (flags & 1) __builtin_delete(self);
 }
 
 // 0x800F4260 Anim::CSkeleton::GetBindMatrix
 void GetBindMatrix__Q24Anim9CSkeletonCFiR7matrix4(const Skeleton* self, int bone, Matrix16& result) {
-    const Bone* at = (const Bone*)lbl_802A7E48->resolve(self->bones);
+    const Bone* at = (const Bone*)m_MemoryManager__11CMeshLoader->resolve(self->bones);
     at += bone;
     result = at->getInverseBind();
     result.invert();
@@ -437,8 +437,8 @@ int Load__Q24Anim9CSkeletonFR3Iff(Skeleton* self, IffChunk& file) {
     seekChunk__3IffFPCci(file, lbl_8026AA78, 0);
     readS32_pointer(file, &self->count, 1);
     exitChunk__3IffFv(file);
-    self->bones = createArray<Bone>(lbl_802A7E48, self->count, "C:/Projects/NewTech/Shared/World/Anim.cpp", 1682);
-    Bone* bones = (Bone*)lbl_802A7E48->resolve(self->bones);
+    self->bones = createArray<Bone>(m_MemoryManager__11CMeshLoader, self->count, "C:/Projects/NewTech/Shared/World/Anim.cpp", 1682);
+    Bone* bones = (Bone*)m_MemoryManager__11CMeshLoader->resolve(self->bones);
     seekChunk__3IffFPCci(file, g_kBonesId__4Anim, 0);
     for (int i = 0; i < self->count; ++i) {
         Vector3 position;
@@ -462,8 +462,8 @@ int Load__Q24Anim9CSkeletonFR3Iff(Skeleton* self, IffChunk& file) {
 // 0x800F4938 Anim::CSkeleton::BuildDummySkeleton
 void BuildDummySkeleton__Q24Anim9CSkeletonFRC10quaternion(Skeleton* self, const Quaternion& rotation) {
     self->count = 1;
-    self->bones = createArray<Bone>(lbl_802A7E48, self->count, "C:/Projects/NewTech/Shared/World/Anim.cpp", 1763);
-    Bone* bones = (Bone*)lbl_802A7E48->resolve(self->bones);
+    self->bones = createArray<Bone>(m_MemoryManager__11CMeshLoader, self->count, "C:/Projects/NewTech/Shared/World/Anim.cpp", 1763);
+    Bone* bones = (Bone*)m_MemoryManager__11CMeshLoader->resolve(self->bones);
     bones->offset.clear();
     bones->inverseBind.setRotation(rotation);
 }
@@ -517,7 +517,7 @@ void EvaluateLocalRoot__Q24Anim9CSkeletonCFR7vector3R10quaternioniPPCQ24Anim15CS
 
 // 0x800F5454 Anim::CSkeleton::Evaluate
 void Evaluate__Q24Anim9CSkeletonCFP7matrix4RC7matrix4iPPCQ24Anim15CSkeletonStreamPPCQ24Anim11CStreamDataPQ24Anim16CEvaluatedStreamPQ24Anim16CEvaluatedStreamfPQ24Anim13CBoneOverride(const Skeleton* self, Matrix16* out, const Matrix16& base, int count, const SkeletonStream** streams, const StreamData** datas, EvaluatedStream* local, const EvaluatedStream* previous, float t, const BoneCallback* callbacks) {
-    const Bone* bones = (const Bone*)lbl_802A7E48->resolve(self->bones);
+    const Bone* bones = (const Bone*)m_MemoryManager__11CMeshLoader->resolve(self->bones);
     SMEM_StackPushMarker__Fv();
     Quaternion a, b;
     Vector3 from, to, between;
@@ -657,7 +657,7 @@ void Evaluate__Q24Anim9CSkeletonCFP7matrix4RC7matrix4iPPCQ24Anim15CSkeletonStrea
 
 // 0x800F6FA8 Anim::CSkeleton::EvaluateZeroPose
 void fn_800F6FA8(const Skeleton* self, Matrix16* out, const Matrix16& base) {
-    const Bone* bones = (const Bone*)lbl_802A7E48->resolve(self->bones);
+    const Bone* bones = (const Bone*)m_MemoryManager__11CMeshLoader->resolve(self->bones);
     SMEM_StackPushMarker__Fv();
     Quaternion* rotations = (Quaternion*)SMEM_StackAlloc__Fi(self->count * sizeof(Quaternion));
     Vector3* positions = (Vector3*)SMEM_StackAlloc__Fi(self->count * sizeof(Vector3));

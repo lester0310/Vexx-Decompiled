@@ -4,11 +4,11 @@
 extern "C" {
 extern void* __ct__13CEventCounterFPCcP13CEventCounter(void*, void*, void*);
 extern void __dt__13CEventCounterFv(void*, unsigned int);
-extern char lbl_8030A468[], lbl_8030A490[], lbl_8030A4B8[], lbl_8030A4E0[];
+extern char lbl_8030A468[], lbl_8030A490[], RegionPointTests__18DebugEventCounters[], lbl_8030A4E0[];
 extern char lbl_8030A508[], lbl_8030A530[], lbl_8030A558[], lbl_8030A580[];
 extern char lbl_8030A5A8[], ActorRegionTests__18DebugEventCounters[], lbl_8030A5F8[], lbl_8030A620[];
 extern char ActorRenderChecks__18DebugEventCounters[], lbl_8030A670[], lbl_8030A698[], lbl_8030A6C0[];
-extern char lbl_8030A6E8[], lbl_8030A710[], lbl_8030A738[], lbl_8030A760[];
+extern char lbl_8030A6E8[], lbl_8030A710[], ParticleSystems__18DebugEventCounters[], lbl_8030A760[];
 extern char lbl_8030A788[], lbl_8030A7B0[], lbl_8030A7D8[], lbl_8030A800[];
 extern char lbl_8026E48C[], lbl_8026E498[], lbl_8026E4A4[], lbl_8026E4B8[];
 extern char lbl_8026E4C8[], lbl_8026E4E0[], lbl_8026E4F0[], lbl_8026E4FC[];
@@ -25,7 +25,7 @@ void fn_801236B8(int init, int prio) {
     if (init != 0) {
         __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A468, lbl_8026E48C, 0);
         __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A490, lbl_8026E498, lbl_8030A468);
-        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A4B8, lbl_8026E4A4, lbl_8030A490);
+        __ct__13CEventCounterFPCcP13CEventCounter(RegionPointTests__18DebugEventCounters, lbl_8026E4A4, lbl_8030A490);
         __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A4E0, lbl_8026E4B8, lbl_8030A490);
         __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A508, lbl_8026E4C8, lbl_8030A490);
         __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A530, lbl_8026E4E0, lbl_8030A490);
@@ -41,7 +41,7 @@ void fn_801236B8(int init, int prio) {
         __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A6C0, lbl_8026E590, lbl_8030A5A8);
         __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A6E8, lbl_8026E5A4, lbl_8030A5A8);
         __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A710, lbl_8026E5B4, lbl_8030A468);
-        __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A738, lbl_8026E5C0, lbl_8030A710);
+        __ct__13CEventCounterFPCcP13CEventCounter(ParticleSystems__18DebugEventCounters, lbl_8026E5C0, lbl_8030A710);
         __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A760, lbl_8026E5D4, lbl_8030A710);
         __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A788, lbl_8026E5E4, lbl_8030A710);
         __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A7B0, lbl_8026E5F4, lbl_8030A710);
@@ -53,7 +53,7 @@ void fn_801236B8(int init, int prio) {
         __dt__13CEventCounterFv(lbl_8030A7B0, 2);
         __dt__13CEventCounterFv(lbl_8030A788, 2);
         __dt__13CEventCounterFv(lbl_8030A760, 2);
-        __dt__13CEventCounterFv(lbl_8030A738, 2);
+        __dt__13CEventCounterFv(ParticleSystems__18DebugEventCounters, 2);
         __dt__13CEventCounterFv(lbl_8030A710, 2);
         __dt__13CEventCounterFv(lbl_8030A6E8, 2);
         __dt__13CEventCounterFv(lbl_8030A6C0, 2);
@@ -69,7 +69,7 @@ void fn_801236B8(int init, int prio) {
         __dt__13CEventCounterFv(lbl_8030A530, 2);
         __dt__13CEventCounterFv(lbl_8030A508, 2);
         __dt__13CEventCounterFv(lbl_8030A4E0, 2);
-        __dt__13CEventCounterFv(lbl_8030A4B8, 2);
+        __dt__13CEventCounterFv(RegionPointTests__18DebugEventCounters, 2);
         __dt__13CEventCounterFv(lbl_8030A490, 2);
         __dt__13CEventCounterFv(lbl_8030A468, 2);
     }

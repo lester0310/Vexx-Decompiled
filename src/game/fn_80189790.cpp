@@ -7,8 +7,8 @@ struct V3 {
 extern "C" {
 extern char fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT[12];
 extern const float lbl_8027C330;
-extern float lbl_802A7A28;
-extern const float lbl_802A7AB0;
+extern float fPLAYER_COLL_SPHERE_HEAD_RADIUS;
+extern const float fPLAYER_MONKEYBAR_PROBE_LENGTH;
 }
 
 static inline void CALL_VIRTUAL(char* self, float value)
@@ -41,7 +41,7 @@ extern "C" void MonkeyBarForwardExit__13CPlayerObjectFR6CActor(char* self)
     *reinterpret_cast<int*>(base + 0x54) = zero;
     *reinterpret_cast<V3*>(self + 0x37E0) = *reinterpret_cast<V3*>(fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT);
 
-    CALL_VIRTUAL(self, lbl_802A7A28);
+    CALL_VIRTUAL(self, fPLAYER_COLL_SPHERE_HEAD_RADIUS);
 
     *reinterpret_cast<int*>(base + 0x2644) = 0x80000;
     V3 v;
@@ -54,12 +54,12 @@ extern "C" void MonkeyBarForwardExit__13CPlayerObjectFR6CActor(char* self)
     d[1] = reinterpret_cast<int*>(&v)[1];
     d[2] = reinterpret_cast<int*>(&v)[2];
 
-    float f = lbl_802A7AB0;
+    float f = fPLAYER_MONKEYBAR_PROBE_LENGTH;
     *reinterpret_cast<float*>(self + 0x35B4) = f;
     char* a = *reinterpret_cast<char**>(self + 0xA4);
     *reinterpret_cast<int*>(self + 0xE20) = zero;
     *reinterpret_cast<float*>(self + 0x36C0) = f;
-    float k = lbl_802A7A28;
+    float k = fPLAYER_COLL_SPHERE_HEAD_RADIUS;
 
     CALL_A(a, k);
 }

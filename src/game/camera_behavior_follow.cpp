@@ -405,8 +405,8 @@ extern int lbl_802A80F0[];
 extern int kCollisionAvoidanceTypes;                            // collision mask of the occlusion test
 extern int lbl_802A80FC;                            // the dome is made
 extern float lbl_802A63D4;                          // radius of the occlusion test
-extern const char lbl_802D2FD0[];
-extern const char lbl_802AFC40[];
+extern const char __vt__25CFreeFollowCameraBehavior[];
+extern const char __vt__15CCameraBehavior[];
 extern const float lbl_8028A8F4;
 }
 
@@ -620,9 +620,9 @@ void fn_80215580(void* memory);
 
 // 0x80215064: destructor
 void fn_80215064(CFreeFollowCameraBehavior* self, int flags) {
-    SetFunctionTable(self, lbl_802D2FD0);
+    SetFunctionTable(self, __vt__25CFreeFollowCameraBehavior);
     fn_80256D48(&self->followed, 0);
-    SetFunctionTable(self, lbl_802AFC40);
+    SetFunctionTable(self, __vt__15CCameraBehavior);
     __dt__6CActorFv(self, 0);
     if (flags & 1)
         fn_80215580(self);
@@ -1167,7 +1167,7 @@ int PlayerCount__6CLevelCFv(const CLevel*);
 CActor* Player__6CLevelCFi(const CLevel*, int);
 void ENG_GetResolution__FRiRi(int&, int&);
 extern int Rendering__13DebugSettings[];
-extern const char lbl_802D3318[];
+extern const char __vt__14CShadowManager[];
 
 // 0x80216BA4: SetupFrustumShadowCamera
 void SetupFrustumShadowCamera__14CShadowManagerFP13CLightManagerP7CCamera(CShadowManager* self, CLightManager* lights, CCamera* camera) {
@@ -1484,7 +1484,7 @@ void __dt__4viewFv(view*, int);
 
 // 0x802185A8: destructor
 void __dt__14CShadowManagerFv(CShadowManager* self, int flags) {
-    *reinterpret_cast<const char**>(reinterpret_cast<char*>(self) + 1092) = lbl_802D3318;
+    *reinterpret_cast<const char**>(reinterpret_cast<char*>(self) + 1092) = __vt__14CShadowManager;
     __dt__4viewFv(&self->cameraView, 2);
     __dt__4viewFv(&self->light, 2);
     if (flags & 1)

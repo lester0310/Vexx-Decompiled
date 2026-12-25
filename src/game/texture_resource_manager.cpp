@@ -30,7 +30,7 @@ void RegisterTextureResource__21CResourceCacheManagerFUi();
 extern CMemoryManager* gResourceMemoryHeap;
 extern char lbl_802AAA20[];  // virtual table of CTexturePAKFileData
 extern char lbl_802AA6B0[];  // and of its base class
-extern char lbl_802AA9E0[];  // virtual table of CTextureResourceManager
+extern char __vt__23CTextureResourceManager[];  // virtual table of CTextureResourceManager
 extern CResourceManager* _gTextureResourceManager;
 extern CMemoryManager* lbl_802A629C;  // the memory for textures
 extern void* lbl_802A62A0;            // and the part of it in the main memory. INFERRED
@@ -195,13 +195,13 @@ void AsyncCallback__23CTextureResourceManagerFPCvUiPv(const void* data, int size
 CResourceManager* __ct__23CTextureResourceManagerFR14CMemoryManager(void* storage, CMemoryManager* memory) {
     ManagerWords* self = static_cast<ManagerWords*>(storage);
     fn_8023C1E8(self, memory, 2000, AsyncCallback__23CTextureResourceManagerFPCvUiPv);
-    self->table = lbl_802AA9E0;
+    self->table = __vt__23CTextureResourceManager;
     return reinterpret_cast<CResourceManager*>(self);
 }
 
 // Destructor
 void __dt__23CTextureResourceManagerFv(ManagerWords* self, int flags) {
-    self->table = lbl_802AA9E0;
+    self->table = __vt__23CTextureResourceManager;
     fn_8023C37C(self, flags);
 }
 

@@ -7,7 +7,7 @@
 extern "C" {
 extern const float lbl_8027D7D8;
 extern float lbl_8027D7DC;
-extern char lbl_802B68B8[];
+extern char __vt__Q28MiniGame16CMiniGameReferee[];
 
 void __ct__13CStateMachineFUi(void* self);
 
@@ -21,7 +21,7 @@ void* __ct__Q28MiniGame16CMiniGameRefereeFUi(void* selfv)
 
     *(float*)(self + 0x298) = initial;
     *(int*)(self + 0x29C) = 0;
-    *(void**)(self + 0x260) = lbl_802B68B8;
+    *(void**)(self + 0x260) = __vt__Q28MiniGame16CMiniGameReferee;
     *(int*)(self + 0x2A0) = 0;
     *(int*)(self + 0x2A4) = 4;
     *(int*)(self + 0x2AC) = 0;

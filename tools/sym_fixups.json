@@ -1227,7 +1227,7 @@
   ],
   [
    "_vt.11LevelObject",
-   "lbl_802A83C0"
+   "__vt__6CLevel"
   ],
   [
    "_._11ClockEvents",
@@ -1877,11 +1877,11 @@
   ],
   [
    "_vt.11CPS2Texture",
-   "lbl_802D20E0"
+   "__vt__11CPS2Texture"
   ],
   [
    "_vt.12CPS2Material",
-   "lbl_802D2068"
+   "__vt__12CPS2Material"
   ],
   [
    "_vt.15CPS2RenderStage",
@@ -1893,7 +1893,7 @@
   ],
   [
    "_vt.19CPS2MaterialManager",
-   "lbl_802D1FC0"
+   "__vt__19CPS2MaterialManager"
   ],
   [
    "sym_x_bitmap_SetupBitmap",
@@ -1989,15 +1989,15 @@
   ],
   [
    "_vt.13CMorphTargets",
-   "lbl_802D23A0"
+   "__vt__13CMorphTargets"
   ],
   [
    "_vt.20CDynamicMeshResource",
-   "lbl_802D2300"
+   "__vt__20CDynamicMeshResource"
   ],
   [
    "_vt.20CSkinnedMeshResource",
-   "lbl_802D2320"
+   "__vt__24CDynamicMeshResourceBase"
   ],
   [
    "sym_CMeshResource___ct",
@@ -2223,7 +2223,7 @@
   ],
   [
    "_vt.31CPrismEdgedBlurFullscreenEffect",
-   "lbl_802A9FB0"
+   "__vt__31CPrismEdgedBlurFullscreenEffect"
   ],
   [
    "PreRender__31CPrismEdgedBlurFullscreenEffect",
@@ -2251,7 +2251,7 @@
   ],
   [
    "_vt.27CRadialBlurFullscreenEffect",
-   "lbl_802AA000"
+   "__vt__27CRadialBlurFullscreenEffect"
   ],
   [
    "PreRender__27CRadialBlurFullscreenEffect",
@@ -2279,7 +2279,7 @@
   ],
   [
    "_vt.25CSuckHoleFullscreenEffect",
-   "lbl_802AA050"
+   "__vt__25CSuckHoleFullscreenEffect"
   ],
   [
    "PreRender__25CSuckHoleFullscreenEffect",
@@ -2319,7 +2319,7 @@
   ],
   [
    "_vt.26CWaterWarpFullscreenEffect",
-   "lbl_802AA0A0"
+   "__vt__26CWaterWarpFullscreenEffect"
   ],
   [
    "PreRender__26CWaterWarpFullscreenEffect",
@@ -2695,11 +2695,11 @@
   ],
   [
    "_vt.13CLightManager",
-   "lbl_802A9C08"
+   "__vt__21CAmbientVolumeManager"
   ],
   [
    "_vt.9CMaterial",
-   "lbl_802A9C50"
+   "__vt__9CMaterial"
   ]
  ],
  "material.o": [
@@ -2789,11 +2789,11 @@
   ],
   [
    "_vt.13CLightManager",
-   "lbl_802A9C08"
+   "__vt__21CAmbientVolumeManager"
   ],
   [
    "_vt.9CMaterial",
-   "lbl_802A9C50"
+   "__vt__9CMaterial"
   ],
   [
    "__ct__Q25x_std52vector_P9CMaterial_Q25x_std22allocator_P9CMaterial__FRCQ25x_std22allocator_P9CMaterial_",
@@ -2872,6 +2872,22 @@
   [
    "empty__Q25x_std102list_Q25x_std27pair_17safe_ptr_6CActor__f__Q25x_std48allocator_Q25x_std27pair_17safe_ptr_6CActor__f___CFv",
    "empty__Q25x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>CFv"
+  ],
+  [
+   "BEGIN_FADEOUT_CAUSE_NAME_2456",
+   "BEGIN_FADEOUT_CAUSE_NAME$2456"
+  ],
+  [
+   "MIN_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_",
+   "MIN_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "MAX_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_",
+   "MAX_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "MAX_STAB_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_",
+   "MAX_STAB_ATTACK_DISTANCE_SQUARED__Q26Bosses18@unnamed@Yabu_cpp@"
   ]
  ],
  "schizo_rotation.o": [
@@ -3433,7 +3449,7 @@
   ],
   [
    "_vt.5CFont",
-   "lbl_802AAA88"
+   "__vt__5CFont"
   ],
   [
    "resize__Q25x_std60vector_Q25CFont6CEntry_Q25x_std26allocator_Q25CFont6CEntry__FUiQ25CFont6CEntry",
@@ -3572,6 +3588,10 @@
   [
    "__builtin_vec_new",
    "__nwa__FUiPCci"
+  ],
+  [
+   "str_428",
+   "str$428"
   ]
  ],
  "general_clock.o": [
@@ -4007,11 +4027,11 @@
   ],
   [
    "_vt.15CTextFileParser",
-   "lbl_802AAE80"
+   "__vt__15CTextFileParser"
   ],
   [
    "_vt.20CPlainTextFileParser",
-   "lbl_802AAC90"
+   "__vt__20CPlainTextFileParser"
   ]
  ],
  "minigame_container_copies.o": [
@@ -4130,6 +4150,14 @@
   [
    "Update__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFfP13CStateMachine",
    "Update__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHoldFfP13CStateMachine"
+  ],
+  [
+   "__vt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_",
+   "__vt__Q28MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>"
+  ],
+  [
+   "__vt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHold",
+   "__vt__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHold"
   ]
  ],
  "minigame_camera_list_copies.o": [
@@ -4649,7 +4677,7 @@
   ],
   [
    "_vt.15CTextFileParser",
-   "lbl_802AAE80"
+   "__vt__15CTextFileParser"
   ],
   [
    "Get__C17CCompiledTextPartR7vector4i",
@@ -4945,11 +4973,11 @@
   ],
   [
    "_vt.13CPathFollower",
-   "lbl_802AF7D8"
+   "__vt__13CPathFollower"
   ],
   [
    "_vt.20CPrecisePathFollower",
-   "lbl_802AF710"
+   "__vt__20CPrecisePathFollower"
   ],
   [
    "beginParticles",
@@ -4994,6 +5022,18 @@
   [
    "__dt__Q25x_std32vector_f_Q25x_std12allocator_f__Fv",
    "__dt__Q25x_std32vector<f,Q25x_std12allocator<f>>Fv"
+  ],
+  [
+   "RecursionCount_9430",
+   "RecursionCount$9430"
+  ],
+  [
+   "RecursionCount_9988",
+   "RecursionCount$9988"
+  ],
+  [
+   "NoMotion_12675",
+   "NoMotion$12675"
   ]
  ],
  "actor_particle_following.o": [
@@ -5657,7 +5697,7 @@
   ],
   [
    "_vt.13CMorphTargets",
-   "lbl_802D23A0"
+   "__vt__13CMorphTargets"
   ]
  ],
  "mesh_resource_time_events.o": [
@@ -5835,11 +5875,11 @@
   ],
   [
    "_vt.14CShimmerEffect",
-   "lbl_802D3388"
+   "__vt__14CShimmerEffect"
   ],
   [
    "_vt.15CSnapshotEffect",
-   "lbl_802D33C0"
+   "__vt__15CSnapshotEffect"
   ]
  ],
  "blocking_collision_timer.o": [
@@ -5889,11 +5929,11 @@
   ],
   [
    "_vt.13BlockingTimer",
-   "lbl_802D3438"
+   "__vt__18CCollisionTestTask"
   ],
   [
    "_vt.5Timer",
-   "lbl_802D3470"
+   "__vt__11CSimpleTask"
   ]
  ],
  "effect_timer.o": [
@@ -5923,7 +5963,7 @@
   ],
   [
    "_vt.5Timer",
-   "lbl_802D3470"
+   "__vt__11CSimpleTask"
   ]
  ],
  "engine_quaternion_spline_trees.o": [
@@ -6374,6 +6414,14 @@
   [
    "__dt__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__Fv",
    "__dt__Q25x_std70vector<P17CPerformanceGroup,Q25x_std31allocator<P17CPerformanceGroup>>Fv"
+  ],
+  [
+   "__vt__38TResourceManager_18CGeometryResources_",
+   "__vt__38TResourceManager<18CGeometryResources>"
+  ],
+  [
+   "__vt__27TResourceManager_8x_bitmap_",
+   "__vt__27TResourceManager<8x_bitmap>"
   ]
  ],
  "text_fonts.o": [
@@ -6986,6 +7034,10 @@
   [
    "ENG_WaitForGraphicsSynch",
    "ENG_WaitForGraphicsSynch__Fv"
+  ],
+  [
+   "HISTORY_FILE_NAME_3372",
+   "HISTORY_FILE_NAME$3372"
   ]
  ],
  "fn_8015d264.o": [
@@ -7090,6 +7142,10 @@
   [
    "__builtin_new",
    "__nw__FUi"
+  ],
+  [
+   "__vt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_",
+   "__vt__Q28MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>"
   ]
  ],
  "fn_801ae968.o": [
@@ -8408,6 +8464,10 @@
   [
    "Apply__17CTextSubstitutionFRCQ25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__PCc",
    "Apply__17CTextSubstitutionFRCQ25x_std70vector<P17CTextSubstitution,Q25x_std31allocator<P17CTextSubstitution>>PCc"
+  ],
+  [
+   "SymbolEntities__18_unnamed_Text_cpp_",
+   "SymbolEntities__18@unnamed@Text_cpp@"
   ]
  ],
  "spawnshadowwraiths_q26bosses15cbasenormalyabufrc7vector3.o": [
@@ -8448,6 +8508,10 @@
   [
    "CDebugI_PrintToScreen_802269B0",
    "CDebugI::PrintToScreen_802269B0"
+  ],
+  [
+   "g_NoControlDelay_22868",
+   "g_NoControlDelay$22868"
   ]
  ],
  "game/setup_13cplayerobjectfv.cpp": [
@@ -9660,7 +9724,7 @@
   ],
   [
    "_vt.14CCollisionPart",
-   "lbl_802B1040"
+   "__vt__14CCollisionPart"
   ]
  ],
  "player_health_drain.o": [
@@ -10642,7 +10706,7 @@
   ],
   [
    "_vt.14CShadowManager",
-   "lbl_802D3318"
+   "__vt__14CShadowManager"
   ],
   [
    "__4view",
@@ -11663,7 +11727,7 @@
   ],
   [
    "_vt.11CFogManager",
-   "lbl_802B1528"
+   "__vt__11CFogManager"
   ],
   [
    "_4CFog.MemberProperties",
@@ -11998,7 +12062,7 @@
   ],
   [
    "_vt.12CJinxedLevel",
-   "lbl_802B2120"
+   "__vt__12CJinxedLevel"
   ],
   [
    "__ct__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRCQ25x_std19allocator_7vector3_",
@@ -12180,7 +12244,7 @@
   ],
   [
    "_vt.11CJinxedGame",
-   "lbl_802B1EF0"
+   "__vt__11CJinxedGame"
   ],
   [
    "_vt.14CJinxedNavData",
@@ -12365,6 +12429,10 @@
   [
    "PrepareLevelSelectionList__11CJinxedGameFRQ25x_std80vector_Q25CGame15CPrelistedLevel_Q25x_std36allocator_Q25CGame15CPrelistedLevel__",
    "PrepareLevelSelectionList__11CJinxedGameFRQ25x_std80vector<Q25CGame15CPrelistedLevel,Q25x_std36allocator<Q25CGame15CPrelistedLevel>>"
+  ],
+  [
+   "HeartString_2425",
+   "HeartString$2425"
   ]
  ],
  "audio_item_instance_pairs.o": [
@@ -13220,7 +13288,7 @@
   ],
   [
    "_vt.22CWaterMeshBaseResource",
-   "lbl_802D2F48"
+   "__vt__22CWaterMeshBaseResource"
   ],
   [
    "__builtin_vec_new",
@@ -13284,7 +13352,7 @@
   ],
   [
    "_vt.25CFreeFollowCameraBehavior",
-   "lbl_802D2FD0"
+   "__vt__25CFreeFollowCameraBehavior"
   ],
   [
    "NormalizedScreenCoordinates",
@@ -13346,7 +13414,7 @@
   ],
   [
    "_vt.9ItemOwner",
-   "lbl_802B5510"
+   "__vt__13CStateMachine"
   ],
   [
    "for_each__H2Z4ItemZQ25x_stdt9Destroyer1Z4Item_5x_stdPX01T1RCX11_X11",
@@ -13368,7 +13436,7 @@
   ],
   [
    "_vt.5Arena",
-   "lbl_802B7348"
+   "__vt__Q28MiniGame17CRingsGameReferee"
   ],
   [
    "_Q25x_std6string.m_EmptyData",
@@ -14053,7 +14121,7 @@
   ],
   [
    "_vt.10CInventory",
-   "lbl_802AF690"
+   "__vt__10CInventory"
   ],
   [
    "__dt__Q25x_std62vector_14CInventoryItem_Q25x_std27allocator_14CInventoryItem__Fv",
@@ -14099,7 +14167,7 @@
   ],
   [
    "_vt.10CBehaviour",
-   "lbl_802AF5F8"
+   "__vt__10CBehaviour"
   ]
  ],
  "counters.o": [
@@ -14271,11 +14339,11 @@
   ],
   [
    "_vt.23CChannelChangeBehaviour",
-   "lbl_802AF638"
+   "__vt__23CChannelChangeBehaviour"
   ],
   [
    "_vt.11CChangeInfo",
-   "lbl_802AF678"
+   "__vt__Q223CChannelChangeBehaviour11CChangeInfo"
   ]
  ],
  "material_manager.o": [
@@ -14573,15 +14641,15 @@
   ],
   [
    "_vt.16CBaseRenderStage",
-   "lbl_802A9D68"
+   "__vt__16CBaseRenderStage"
   ],
   [
    "_vt.13CBaseMaterial",
-   "lbl_802A9D28"
+   "__vt__13CBaseMaterial"
   ],
   [
    "_vt.16CMaterialManager",
-   "lbl_802A9C80"
+   "__vt__16CMaterialManager"
   ],
   [
    "__builtin_new",
@@ -15085,7 +15153,7 @@
   ],
   [
    "_vt.8CNavData",
-   "lbl_802A9DE8"
+   "__vt__8CNavData"
   ],
   [
    "__static_initialization_and_destruction_0",
@@ -15176,7 +15244,7 @@
   ],
   [
    "_vt.8CNavLink",
-   "lbl_802A9E10"
+   "__vt__8CNavLink"
   ]
  ],
  "nav_node.o": [
@@ -15226,7 +15294,7 @@
   ],
   [
    "_vt.8CNavNode",
-   "lbl_802A9E58"
+   "__vt__8CNavNode"
   ]
  ],
  "performance_groups.o": [
@@ -15476,11 +15544,11 @@
   ],
   [
    "_vt.Q26Bosses9CBaseYabu",
-   "lbl_802C06E8"
+   "__vt__Q26Bosses9CBaseYabu"
   ],
   [
    "_vt.Q26Bosses12CMonsterYabu",
-   "lbl_802BDA08"
+   "__vt__Q26Bosses12CMonsterYabu"
   ],
   [
    "__ct__17safe_ptr_6CActor_FP6CActor",
@@ -15557,6 +15625,10 @@
   [
    "_.tmp_1.42",
    "lbl_8031EB34"
+  ],
+  [
+   "EXPLODE_CAUSE_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "EXPLODE_CAUSE_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
   ]
  ],
  "game_controllers.o": [
@@ -15580,7 +15652,7 @@
   ],
   [
    "_vt.8CHistory",
-   "lbl_802A8398"
+   "__vt__8CHistory"
   ],
   [
    "InitializeItemFlags__8CHistory",
@@ -15858,7 +15930,7 @@
   ],
   [
    "_vt.27CMotionBlurFullscreenEffect",
-   "lbl_802A9EB0"
+   "__vt__27CMotionBlurFullscreenEffect"
   ]
  ],
  "post_effects.o": [
@@ -15994,11 +16066,11 @@
   ],
   [
    "_vt.7CEffect",
-   "lbl_802A9F50"
+   "__vt__Q215CPostProcessing7CEffect"
   ],
   [
    "_vt.17CFullscreenEffect",
-   "lbl_802A9F00"
+   "__vt__Q215CPostProcessing17CFullscreenEffect"
   ],
   [
    "Set__7CEffecti",
@@ -16249,7 +16321,7 @@
   ],
   [
    "_vt.11AlphaObject",
-   "lbl_802AF370"
+   "__vt__13CAlphaManager"
   ],
   [
    "SetBlinkingStatus__13CAlphaManageri",
@@ -16295,7 +16367,7 @@
   ],
   [
    "_vt.10MeshObject",
-   "lbl_802AF430"
+   "__vt__5CMesh"
   ],
   [
    "__10MeshObjectPC12MeshResource",
@@ -16857,7 +16929,7 @@
   ],
   [
    "_vt.14CTurnBehaviour",
-   "lbl_802AF8A0"
+   "__vt__14CTurnBehaviour"
   ],
   [
    "_vt.9CTurnInfo",
@@ -16891,11 +16963,11 @@
   ],
   [
    "_vt.14CMoveBehaviour",
-   "lbl_802AF6B8"
+   "__vt__14CMoveBehaviour"
   ],
   [
    "_vt.9CMoveInfo",
-   "lbl_802AF6F8"
+   "__vt__Q214CMoveBehaviour9CMoveInfo"
   ],
   [
    "PositionToMoveTo__C9CMoveInfoRC6CActorPC6CActori",
@@ -16949,11 +17021,11 @@
   ],
   [
    "_vt.13CPathFollower",
-   "lbl_802AF7D8"
+   "__vt__13CPathFollower"
   ],
   [
    "_vt.20CPrecisePathFollower",
-   "lbl_802AF710"
+   "__vt__20CPrecisePathFollower"
   ],
   [
    "DoActions__13CPathFollowerii",
@@ -17213,11 +17285,11 @@
   ],
   [
    "g_hasWarnedOfWheelRod",
-   "lbl_802A6380"
+   "AlreadyWarned$9802"
   ],
   [
    "g_hasWarnedOfPistonRod",
-   "lbl_802A6384"
+   "AlreadyWarned$10216"
   ],
   [
    "SetAnimationMultiplier__6CActorfi",
@@ -17246,6 +17318,14 @@
   [
    "_19CMachinePartFormula.s_isAngle",
    "lbl_8026C3AC"
+  ],
+  [
+   "AlreadyWarned_9802",
+   "AlreadyWarned$9802"
+  ],
+  [
+   "AlreadyWarned_10216",
+   "AlreadyWarned$10216"
   ]
  ],
  "geometry_resource_manager.o": [
@@ -17929,7 +18009,7 @@
   ],
   [
    "_vt.15CParticleSystem",
-   "lbl_802AA5E8"
+   "__vt__15CParticleSystem"
   ],
   [
    "effectItemsBegin",
@@ -18338,7 +18418,7 @@
   ],
   [
    "sSwipes",
-   "lbl_80309794"
+   "m_SwipeShapes__7CSwoosh"
   ],
   [
    "__dt__Q25x_std46list_8CPosType_Q25x_std20allocator_8CPosType__Fv",
@@ -18916,7 +18996,7 @@
  "lightning.o": [
   [
    "_vt.10CLightning",
-   "lbl_802ABD08"
+   "__vt__10CLightning"
   ],
   [
    "__6CActorPCcN21",
@@ -19156,7 +19236,7 @@
   ],
   [
    "_vt.7CPortal",
-   "lbl_802AC690"
+   "__vt__7CPortal"
   ],
   [
    "_vt.20CPortalManagerHelper",
@@ -19515,6 +19595,10 @@
   [
    "FADEIN_CAUSE_NAME__21_unnamed_Whisper_cpp_",
    "FADEIN_CAUSE_NAME__21@unnamed@Whisper_cpp@"
+  ],
+  [
+   "FADEOUT_STUNNED_CAUSE_NAME__21_unnamed_Whisper_cpp_",
+   "FADEOUT_STUNNED_CAUSE_NAME__21@unnamed@Whisper_cpp@"
   ]
  ],
  "enemies_flink_modes.o": [
@@ -20153,6 +20237,10 @@
   [
    "sym_CActor_SetAnimationMultiplier",
    "CActor::SetAnimationMultiplier"
+  ],
+  [
+   "REAPPEAR_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_",
+   "REAPPEAR_DISTANCE_SQRD__25@unnamed@ShadowCreep_cpp@"
   ]
  ],
  "enemies_rex_waiting.o": [
@@ -20165,6 +20253,10 @@
   [
    "__builtin_new",
    "__nw__FUi"
+  ],
+  [
+   "HIDE_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_",
+   "HIDE_DISTANCE_SQRD__25@unnamed@ShadowCreep_cpp@"
   ]
  ],
  "enemies_electricute_update.o": [
@@ -20177,6 +20269,10 @@
   [
    "sym_CActor_SetAnimationMultiplier",
    "CActor::SetAnimationMultiplier"
+  ],
+  [
+   "MAX_ELECTRICAL_ATTACK_RANGE_DISTANCE_SQUARED__22_unnamed_BlastBug_cpp_",
+   "MAX_ELECTRICAL_ATTACK_RANGE_DISTANCE_SQUARED__22@unnamed@BlastBug_cpp@"
   ]
  ],
  "enemies_electricute_modes.o": [
@@ -20297,6 +20393,10 @@
   [
    "sym_CCreature_SetNumberOfReincarnationsLeft",
    "CCreature::SetNumberOfReincarnationsLeft"
+  ],
+  [
+   "SPAWN_GOOBEAST_CAUSE_1092",
+   "SPAWN_GOOBEAST_CAUSE$1092"
   ]
  ],
  "enemies_creature_turning.o": [
@@ -20417,6 +20517,10 @@
   [
    "CreatureAnimationOverlays__22_unnamed_Creature_cpp_",
    "CreatureAnimationOverlays__22@unnamed@Creature_cpp@"
+  ],
+  [
+   "NumberOfCreaturesConstructed__22_unnamed_Creature_cpp_",
+   "NumberOfCreaturesConstructed__22@unnamed@Creature_cpp@"
   ]
  ],
  "countdown_display.o": [
@@ -20603,6 +20707,10 @@
   [
    "fn_801F0F94__Q28MiniGame11CChaseStatePQ28MiniGame12CRingsGameAI",
    "fn_801F0F94"
+  ],
+  [
+   "__vt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHold",
+   "__vt__Q38MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>10CStateHold"
   ]
  ],
  "prism_blur.o": [
@@ -20689,6 +20797,10 @@
   [
    "fn_801F0F94__Q28MiniGame11CChaseStatePQ28MiniGame12CRingsGameAI",
    "fn_801F0F94"
+  ],
+  [
+   "__vt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_",
+   "__vt__Q28MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>"
   ]
  ],
  "shimmer_effect_draw.o": [
@@ -20763,6 +20875,10 @@
   [
    "Update__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_FfP13CPlayerObject",
    "Update__68CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>FfP13CPlayerObject"
+  ],
+  [
+   "bWasFast_2542",
+   "bWasFast$2542"
   ]
  ],
  "fn_8018f87c.o": [
@@ -20940,7 +21056,7 @@
   ],
   [
    "_vt.13CGameSettings",
-   "lbl_802A8378"
+   "__vt__13CGameSettings"
   ],
   [
    "__9CHostInfo",
@@ -21552,7 +21668,7 @@
   ],
   [
    "_vt.10CLinkEvent",
-   "lbl_802A84C8"
+   "__vt__10CLinkEvent"
   ],
   [
    "clear__18CPendingLinkEvents",
@@ -21670,11 +21786,11 @@
   ],
   [
    "_vt.10CLinkCause",
-   "lbl_802A8470"
+   "__vt__10CLinkCause"
   ],
   [
    "_vt.16CSimpleLinkCause",
-   "lbl_802A8440"
+   "__vt__16CSimpleLinkCause"
   ],
   [
    "erase__Q25x_stdt6vector2Z16CRechargingCauseZQ25x_stdt9allocator1Z16CRechargingCauseP16CRechargingCause",
@@ -23381,6 +23497,14 @@
   [
    "Erase__22CActorList_9CCreature_FPC9CCreature",
    "Erase__22CActorList<9CCreature>FPC9CCreature"
+  ],
+  [
+   "LIGHTNING_DAMAGE_RADIUS_SQRD__22_unnamed_BlastBug_cpp_",
+   "LIGHTNING_DAMAGE_RADIUS_SQRD__22@unnamed@BlastBug_cpp@"
+  ],
+  [
+   "MAX_ELECTRICAL_ATTACK_RANGE_DISTANCE_SQUARED__22_unnamed_BlastBug_cpp_",
+   "MAX_ELECTRICAL_ATTACK_RANGE_DISTANCE_SQUARED__22@unnamed@BlastBug_cpp@"
   ]
  ],
  "fn_80197484.o": [
@@ -24333,6 +24457,10 @@
   [
    "IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction",
    "IsActive__68CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>CFQ213CPlayerObject13ePlayerAction"
+  ],
+  [
+   "LINK_NAME_6066",
+   "LINK_NAME$6066"
   ]
  ],
  "fn_8017a524.o": [
@@ -24635,6 +24763,14 @@
   [
    "Exit__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFP13CStateMachine",
    "Exit__Q38MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>10CStateHoldFP13CStateMachine"
+  ],
+  [
+   "__vt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHold",
+   "__vt__Q38MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>10CStateHold"
+  ],
+  [
+   "__vt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_",
+   "__vt__Q28MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>"
   ]
  ],
  "fn_801ade40.o": [
@@ -25011,6 +25147,10 @@
   [
    "fn_800D388C__6CActor",
    "fn_800D388C"
+  ],
+  [
+   "NoMotion_12675",
+   "NoMotion$12675"
   ]
  ],
  "actor_activation_collision.o": [
@@ -25242,7 +25382,7 @@
   ],
   [
    "_vt.11CWaterActor",
-   "lbl_802AECD0"
+   "__vt__11CWaterActor"
   ]
  ],
  "fn_8017c96c.o": [
@@ -27195,6 +27335,10 @@
   [
    "ExitDiveMode__8CFlopper",
    "ExitDiveMode__8CFlopperFv"
+  ],
+  [
+   "HIT_GROUND_PARTICLE_SPAWN__21_unnamed_Flopper_cpp_",
+   "HIT_GROUND_PARTICLE_SPAWN__21@unnamed@Flopper_cpp@"
   ]
  ],
  "enemies_lunger_modes.o": [
@@ -27309,6 +27453,18 @@
   [
    "ComputeAngleBetween__C13CAngleBetween",
    "ComputeAngleBetween__13CAngleBetweenCFv"
+  ],
+  [
+   "MIN_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_",
+   "MIN_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "MAX_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_",
+   "MAX_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "MAX_STAB_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_",
+   "MAX_STAB_ATTACK_DISTANCE_SQUARED__Q26Bosses18@unnamed@Yabu_cpp@"
   ]
  ],
  "fn_8016f20c.o": [
@@ -27917,12 +28073,20 @@
   [
    "ENG_WaitForGraphicsSynch",
    "ENG_WaitForGraphicsSynch__Fv"
+  ],
+  [
+   "s_FrameBeginTime_920",
+   "s_FrameBeginTime$920"
   ]
  ],
  "platform_gc_video_vram_suite.o": [
   [
    "ENG_WaitForGraphicsSynch",
    "ENG_WaitForGraphicsSynch__Fv"
+  ],
+  [
+   "s_FrameBeginTime_920",
+   "s_FrameBeginTime$920"
   ]
  ],
  "smem.o": [
@@ -29741,6 +29905,10 @@
   [
    "FADEIN_CAUSE_NAME__21_unnamed_Whisper_cpp_",
    "FADEIN_CAUSE_NAME__21@unnamed@Whisper_cpp@"
+  ],
+  [
+   "FADEOUT_STUNNED_CAUSE_NAME__21_unnamed_Whisper_cpp_",
+   "FADEOUT_STUNNED_CAUSE_NAME__21@unnamed@Whisper_cpp@"
   ]
  ],
  "fn_8019d450.o": [
@@ -29787,6 +29955,10 @@
   [
    "MIN_SAFE_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_",
    "MIN_SAFE_DISTANCE_SQRD__24@unnamed@HobbleTrod_cpp@"
+  ],
+  [
+   "DISTANCE_SQRD_TO_APPROACH__24_unnamed_HobbleTrod_cpp_",
+   "DISTANCE_SQRD_TO_APPROACH__24@unnamed@HobbleTrod_cpp@"
   ]
  ],
  "enemies_clinger_modes.o": [
@@ -29797,6 +29969,168 @@
   [
    "MIN_SAFE_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_",
    "MIN_SAFE_DISTANCE_SQRD__24@unnamed@HobbleTrod_cpp@"
+  ],
+  [
+   "DISTANCE_SQRD_TO_APPROACH__24_unnamed_HobbleTrod_cpp_",
+   "DISTANCE_SQRD_TO_APPROACH__24@unnamed@HobbleTrod_cpp@"
+  ]
+ ],
+ "enemies_cghost.o": [
+  [
+   "ApproachTasks__22_unnamed_Creature_cpp_",
+   "ApproachTasks__22@unnamed@Creature_cpp@"
+  ]
+ ],
+ "enemies_creature_base_modes.o": [
+  [
+   "ApproachTasks__22_unnamed_Creature_cpp_",
+   "ApproachTasks__22@unnamed@Creature_cpp@"
+  ]
+ ],
+ "video_update_time.o": [
+  [
+   "s_FrameBeginTime_920",
+   "s_FrameBeginTime$920"
+  ]
+ ],
+ "fn_8019f818.o": [
+  [
+   "RING_PICKUP_ACTOR_NAME__30_unnamed_RingsGameReferee_cpp_",
+   "RING_PICKUP_ACTOR_NAME__30@unnamed@RingsGameReferee_cpp@"
+  ]
+ ],
+ "fn_801b49c8.o": [
+  [
+   "PLAYER_BROKE_FREE_CAUSE_NAME_2602",
+   "PLAYER_BROKE_FREE_CAUSE_NAME$2602"
+  ]
+ ],
+ "fn_801b51b8.o": [
+  [
+   "SCREEN_FADE1_CAUSE_NAME_2874",
+   "SCREEN_FADE1_CAUSE_NAME$2874"
+  ]
+ ],
+ "fn_801b5234.o": [
+  [
+   "END_ROUND1_CAUSE_NAME_2886",
+   "END_ROUND1_CAUSE_NAME$2886"
+  ]
+ ],
+ "fn_801b5304.o": [
+  [
+   "SCREEN_FADE2_CAUSE_NAME_2906",
+   "SCREEN_FADE2_CAUSE_NAME$2906"
+  ]
+ ],
+ "fn_801bb498.o": [
+  [
+   "EXPLODE_CAUSE_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "EXPLODE_CAUSE_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ]
+ ],
+ "fn_801bb820.o": [
+  [
+   "EXPLODE_CAUSE_NAME__Q26Bosses18_unnamed_Yabu_cpp_",
+   "EXPLODE_CAUSE_NAME__Q26Bosses18@unnamed@Yabu_cpp@"
+  ]
+ ],
+ "enemies_path_navigation.o": [
+  [
+   "HIT_GROUND_PARTICLE_SPAWN__21_unnamed_Flopper_cpp_",
+   "HIT_GROUND_PARTICLE_SPAWN__21@unnamed@Flopper_cpp@"
+  ]
+ ],
+ "enemies_predator_path_choice.o": [
+  [
+   "HEAD_COLLISION_SPHERE__17_unnamed_Rex_cpp_",
+   "HEAD_COLLISION_SPHERE__17@unnamed@Rex_cpp@"
+  ]
+ ],
+ "enemies_hider_update.o": [
+  [
+   "ATTACH_PLAYER_CAUSE_NAME_967",
+   "ATTACH_PLAYER_CAUSE_NAME$967"
+  ]
+ ],
+ "fn_8019e2fc.o": [
+  [
+   "__vt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_",
+   "__vt__Q28MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>"
+  ]
+ ],
+ "fn_801b2e5c.o": [
+  [
+   "PICKUP_DIST_SQRD_2841",
+   "PICKUP_DIST_SQRD$2841"
+  ]
+ ],
+ "fn_801ba230.o": [
+  [
+   "MIN_FIREBALL_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_",
+   "MIN_FIREBALL_ATTACK_DISTANCE_SQUARED__Q26Bosses18@unnamed@Yabu_cpp@"
+  ]
+ ],
+ "fn_801bca50.o": [
+  [
+   "MIN_FIREBALL_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_",
+   "MIN_FIREBALL_ATTACK_DISTANCE_SQUARED__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "MIN_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_",
+   "MIN_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "MAX_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_",
+   "MAX_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18@unnamed@Yabu_cpp@"
+  ],
+  [
+   "MAX_STAB_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_",
+   "MAX_STAB_ATTACK_DISTANCE_SQUARED__Q26Bosses18@unnamed@Yabu_cpp@"
+  ]
+ ],
+ "fn_801b9e0c.o": [
+  [
+   "MIN_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_",
+   "MIN_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18@unnamed@Yabu_cpp@"
+  ]
+ ],
+ "fn_801b8bb4.o": [
+  [
+   "MAX_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_",
+   "MAX_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18@unnamed@Yabu_cpp@"
+  ]
+ ],
+ "enemies_electricute_constants.o": [
+  [
+   "LIGHTNING_DAMAGE_RADIUS_SQRD__22_unnamed_BlastBug_cpp_",
+   "LIGHTNING_DAMAGE_RADIUS_SQRD__22@unnamed@BlastBug_cpp@"
+  ],
+  [
+   "MAX_ELECTRICAL_ATTACK_RANGE_DISTANCE_SQUARED__22_unnamed_BlastBug_cpp_",
+   "MAX_ELECTRICAL_ATTACK_RANGE_DISTANCE_SQUARED__22@unnamed@BlastBug_cpp@"
+  ]
+ ],
+ "enemies_electricute_discharge.o": [
+  [
+   "LIGHTNING_DAMAGE_RADIUS_SQRD__22_unnamed_BlastBug_cpp_",
+   "LIGHTNING_DAMAGE_RADIUS_SQRD__22@unnamed@BlastBug_cpp@"
+  ]
+ ],
+ "enemies_rex_modes.o": [
+  [
+   "HIDE_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_",
+   "HIDE_DISTANCE_SQRD__25@unnamed@ShadowCreep_cpp@"
+  ],
+  [
+   "REAPPEAR_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_",
+   "REAPPEAR_DISTANCE_SQRD__25@unnamed@ShadowCreep_cpp@"
+  ]
+ ],
+ "enemies_crex_apex.o": [
+  [
+   "REAPPEAR_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_",
+   "REAPPEAR_DISTANCE_SQRD__25@unnamed@ShadowCreep_cpp@"
   ]
  ]
 }

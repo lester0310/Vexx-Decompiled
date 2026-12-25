@@ -1,6 +1,6 @@
 // Vexx (GJXP51)
 extern "C" {
-extern void* lbl_802B3C80;
+extern void* __vt__21CRespawnGameLinkEvent;
 extern void* m_EmptyData__Q25x_std6string;
 void* __ct__10CLinkEventFv(void*);
 
@@ -14,7 +14,7 @@ struct Target {
 
 void* __ct__21CRespawnGameLinkEventFv(Target* self) {
     __ct__10CLinkEventFv(self);
-    self->vtable = &lbl_802B3C80;
+    self->vtable = &__vt__21CRespawnGameLinkEvent;
     self->s2 = m_EmptyData__Q25x_std6string;
     self->s1 = m_EmptyData__Q25x_std6string;
     self->a = 0;

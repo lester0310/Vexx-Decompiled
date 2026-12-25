@@ -84,7 +84,7 @@ static inline CActor* PlayerCast(CActor* actor) { return actor ? (actor->IsPlaye
 struct CCamera;
 
 extern "C" {
-extern int lbl_802A79F8;
+extern int m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage;
 
 int IsPlayerKnockedBack__Q28MiniGame16CMiniGameRefereeCFP6CActor(CActor*, CActor*);
 int DetermineAttackResult__Q28MiniGame16CMiniGameRefereeCFP13CPlayerObjectP13CPlayerObject(CActor*, CActor*, CActor*);
@@ -106,7 +106,7 @@ int NotifyOfPlayerDamage__Q28MiniGame16CMiniGameRefereeFP13CPlayerObjectfiP6CAct
         target->m_lastAttack = attack;
         int team = player->m_team;
         if (team == 0) {
-            team = lbl_802A79F8;
+            team = m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage;
         }
         if (team == 0) {
             handled = 1;

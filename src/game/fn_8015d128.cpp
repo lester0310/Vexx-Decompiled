@@ -4,7 +4,7 @@
 // MATCHING: 79/79 instructions (0x13C bytes)
 
 extern "C" {
-extern char lbl_802B3070[];
+extern char __vt__14CLetterBoxBars[];
 extern char lbl_802742A8[];
 extern const float lbl_80275568;
 extern const float lbl_8027556C;
@@ -18,7 +18,7 @@ void* __ct__14CLetterBoxBarsFPCc(void* self, const char* name) {
     char* p = static_cast<char*>(self);
 
     __ct__13CScreenSpriteFi(self, 1);
-    *(void**)(p + 0x4C) = lbl_802B3070;
+    *(void**)(p + 0x4C) = __vt__14CLetterBoxBars;
 
     if (name == 0 || name[0] == 0) {
         name = lbl_802742A8;

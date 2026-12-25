@@ -15,7 +15,7 @@ struct malloc_chunk { INTERNAL_SIZE_T prev_size; INTERNAL_SIZE_T size; struct ma
 typedef struct malloc_chunk* mchunkptr;
 typedef struct malloc_chunk* mbinptr;
 struct mallinfo { int arena, ordblks, smblks, hblks, hblkhd, usmblks, fsmblks, uordblks, fordblks, keepcost; };
-extern _reent* lbl_8031FFEC SDATA;  // _impure_ptr
+extern _reent* _impure_ptr SDATA;  // _impure_ptr
 extern mbinptr lbl_802A74A8[258];  // __malloc_av_
 extern struct mallinfo lbl_802A78B0;  // __malloc_current_mallinfo
 extern unsigned long lbl_803201C0 SDATA;  // __malloc_trim_threshold
@@ -105,19 +105,19 @@ char* sbrk(int);  // _sbrk
 // 0x80152B44 (152 bytes): atexit
 int fn_80152B44(void (*fn)(void)) {
     register struct _atexit* p;
-    if ((p = lbl_8031FFEC->_atexit) == 0) lbl_8031FFEC->_atexit = p = &lbl_8031FFEC->_atexit0;
+    if ((p = _impure_ptr->_atexit) == 0) _impure_ptr->_atexit = p = &_impure_ptr->_atexit0;
     if (p->_ind >= 32) {
         if ((p = (struct _atexit*)fn_80152BDC(sizeof *p)) == 0) return -1;
         p->_ind = 0;
-        p->_next = lbl_8031FFEC->_atexit;
-        lbl_8031FFEC->_atexit = p;
+        p->_next = _impure_ptr->_atexit;
+        _impure_ptr->_atexit = p;
     }
     p->_fns[p->_ind++] = fn;
     return 0;
 }
 
 // 0x80152BDC (40 bytes): malloc
-void* fn_80152BDC(unsigned int nbytes) { return fn_80152DCC(lbl_8031FFEC, nbytes); }
+void* fn_80152BDC(unsigned int nbytes) { return fn_80152DCC(_impure_ptr, nbytes); }
 
 // 0x80152C04 (456 bytes): malloc_extend_top
 void fn_80152C04(_reent* reent_ptr, INTERNAL_SIZE_T nb) {

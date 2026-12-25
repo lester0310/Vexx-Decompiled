@@ -10,8 +10,8 @@ extern const char lbl_80288F80[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80288F9C[] = "Filename not saved in release builds.";
 extern const char lbl_80288FC4[] = "Blocking on an async load for CRC=%x.\n";
 
-extern CAlphaManager* lbl_8030A0B4;
-extern CStreamingVideoManager* lbl_802A4B48;
+extern CAlphaManager* g_pAlphaManager;
+extern CStreamingVideoManager* g_pStreamingVideoManager;
 CMaterialManager* CreateMaterialManager__7CSystemFv();
 CAlphaManager* fn_80202000();
 CFogManager* CreateFogManager__7CSystemFv();
@@ -24,11 +24,11 @@ void sym_CSystem_Install() {
     CMaterialManager* materials = CreateMaterialManager__7CSystemFv();
     _g_pMaterialManager = materials;
     CAlphaManager* faces = fn_80202000();
-    lbl_8030A0B4 = faces;
+    g_pAlphaManager = faces;
     CFogManager* fog = CreateFogManager__7CSystemFv();
     _g_pFogManager = fog;
     CStreamingVideoManager* movies = CreateStreamingVideoManager__7CSystemFv();
-    lbl_802A4B48 = movies;
+    g_pStreamingVideoManager = movies;
     InstallSkinFifo(0, 0);
 }
 

@@ -266,7 +266,7 @@ struct CPlayerObject : CActor {
 };
 
 extern "C" {
-extern float lbl_8031E400; // smallest normal y of walkable ground
+extern float fPLAYER_MIN_WALL_SLOPE_NORMAL_Y; // smallest normal y of walkable ground
 extern float lbl_8031E3AC; // height of the player's origin
 extern float fPLAYER_COLL_SPHERE_FEET_RADIUS; // foot radius, 0.3
 extern CStateInfo lbl_8031D470[194];
@@ -293,7 +293,7 @@ static inline float Abs(float value) { return value < 0.0f ? -value : value; }
 static inline bool IsSteep(const vector3& normal) {
     float slope = Abs(normal.y);
     bool steep = false;
-    if (slope < lbl_8031E400) {
+    if (slope < fPLAYER_MIN_WALL_SLOPE_NORMAL_Y) {
         steep = true;
     }
     return steep;

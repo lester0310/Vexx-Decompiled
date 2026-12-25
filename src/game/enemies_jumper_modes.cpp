@@ -30,7 +30,7 @@ void Update__8CFlopperFf(Creature* self, float time) {
 // 0x801D1640 (104 bytes)
 int ParseProperty__8CFlopperFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802847B8) != 0)
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &MemberProperties__8CFlopper) != 0)
         parsed = 1;
     else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;
@@ -41,7 +41,7 @@ int ParseProperty__8CFlopperFR15CTextFileParser(Creature* self, TextFileParser* 
 TwoVectorTable* Make__8CFlopperFPCcPCcPCc(int type, int name, int file) {
     TwoVectorTable* enemy = static_cast<TwoVectorTable*>(operator new(1424));
     fn_801C3840(reinterpret_cast<CreatureTable*>(enemy), type, name, file);
-    enemy->table = lbl_802C3C28;
+    enemy->table = __vt__8CFlopper;
     enemy->first.Set(0.0f, 0.0f, 0.0f);
     enemy->second.Set(0.0f, 0.0f, 0.0f);
     return enemy;

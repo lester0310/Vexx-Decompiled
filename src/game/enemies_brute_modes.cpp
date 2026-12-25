@@ -4,10 +4,10 @@
 #include "game/creature_species.hpp"
 
 extern "C" {
-extern const CActorModeInfo lbl_80284FFC[];
-extern const CActorModeInfoList lbl_80284FF4;
-extern const CProperty lbl_80285020[];
-extern const void* const lbl_802C7168[];  // the method table of CKrunk
+extern const CActorModeInfo m_ModeTable__6CKrunk[];
+extern const CActorModeInfoList m_ModeHierarchy__6CKrunk;
+extern const CProperty MemberProperties__6CKrunk[];
+extern const void* const __vt__6CKrunk[];  // the method table of CKrunk
 extern int lbl_8031EC28;
 int sym_CGeneralAi_CTarget_operator(const CGeneralAi::CTarget*);
 void fn_801C3840(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
@@ -25,18 +25,18 @@ void fn_801D68E8(int initialize, int priority) {
 
 // 0x801D6910 (12 bytes)
 const CActorModeInfo* CKrunk::ModeTable() const {
-    return lbl_80284FFC;
+    return m_ModeTable__6CKrunk;
 }
 
 // 0x801D691C (12 bytes)
 const CActorModeInfoList* CKrunk::ModeHierarchy() const {
-    return &lbl_80284FF4;
+    return &m_ModeHierarchy__6CKrunk;
 }
 
 extern "C" {
 // 0x801D6928 (48 bytes)
 void __dt__6CKrunkFv(CKrunk* self) {
-    SetMethodTable(self, lbl_802C7168);
+    SetMethodTable(self, __vt__6CKrunk);
     __dt__9CCreatureFv(self);
 }
 
@@ -44,7 +44,7 @@ void __dt__6CKrunkFv(CKrunk* self) {
 CKrunk* Make__6CKrunkFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
     CKrunk* krunk = static_cast<CKrunk*>(operator new(1400));
     fn_801C3840(krunk, name, className, geometryFileName);
-    SetMethodTable(krunk, lbl_802C7168);
+    SetMethodTable(krunk, __vt__6CKrunk);
     return krunk;
 }
 }
@@ -59,7 +59,7 @@ void CKrunk::Setup() {
 // 0x801D69F4 (104 bytes)
 int CKrunk::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
-    if (parser.GetProperty(this, lbl_80285020) != 0)
+    if (parser.GetProperty(this, MemberProperties__6CKrunk) != 0)
         parsed = 1;
     else if (CCreature::ParseProperty(parser) != 0)
         parsed = 1;

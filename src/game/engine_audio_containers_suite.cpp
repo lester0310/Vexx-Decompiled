@@ -175,7 +175,7 @@ struct BitmapFormat {
     int bitsPerColor;    // 12: of the palette. INFERRED
     int words[9];
 };
-extern "C" const BitmapFormat lbl_80270420[];
+extern "C" const BitmapFormat s_Format__8x_bitmap[];
 class x_bitmap {
 public:
     void SetupBitmap(int format, int width, int height, int physicalWidth, int physicalHeight, int owned, int size, void* data, int paletteOwned,
@@ -183,8 +183,8 @@ public:
 };
 extern "C" {
 void fn_8024B818(x_bitmap* self, int format, int width, int height, int owned, void* data, void* palette, int colors, int levels) {
-    self->SetupBitmap(format, width, height, width, height, owned, lbl_80270420[format].bitsPerPixel * width * height / 8, data, owned,
-                      lbl_80270420[format].bitsPerColor * colors / 8, palette, colors, levels);
+    self->SetupBitmap(format, width, height, width, height, owned, s_Format__8x_bitmap[format].bitsPerPixel * width * height / 8, data, owned,
+                      s_Format__8x_bitmap[format].bitsPerColor * colors / 8, palette, colors, levels);
 }
 }
 

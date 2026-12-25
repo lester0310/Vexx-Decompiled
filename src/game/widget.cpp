@@ -326,7 +326,7 @@ void fn_800D6450(Widget*, int);
 void End__6CActorFv(Widget*);
 void ChangeFocus__7CWidgetFP7CWidget(Widget*, Widget*);
 Widget* FindFocusAfter__7CWidgetFP7CWidgeti(Widget*, Widget*, int);
-extern const char lbl_802AEFE8[], lbl_802AF370[], lbl_8026A6D8[];
+extern const char __vt__7CWidget[], __vt__13CAlphaManager[], lbl_8026A6D8[];
 extern char m_dynamic_cast_info__7CWidget[];
 }
 // A color counts as unset while its red, green and blue are zero.
@@ -527,7 +527,7 @@ void Initialize__7CWidgetFv(Widget* self) {
 }
 
 // 0x800EF9AC CWidget::CWidget
-WidgetObject::WidgetObject(unsigned state, const char* text) : ActorPart(0, 0, 0), methods(lbl_802AEFE8) {
+WidgetObject::WidgetObject(unsigned state, const char* text) : ActorPart(0, 0, 0), methods(__vt__7CWidget) {
     Widget* widget = self();
     Initialize__7CWidgetFv(widget);
     widget->state = state;
@@ -548,7 +548,7 @@ WidgetObject::WidgetObject(unsigned state, const char* text) : ActorPart(0, 0, 0
 }
 
 // 0x800EFAD4 CWidget::CWidget
-WidgetObject::WidgetObject(const char* a, const char* b, const char* c) : ActorPart(a, b, c), methods(lbl_802AEFE8) {
+WidgetObject::WidgetObject(const char* a, const char* b, const char* c) : ActorPart(a, b, c), methods(__vt__7CWidget) {
     Initialize__7CWidgetFv(self());
 }
 extern "C" {
@@ -1278,7 +1278,7 @@ inline void* Make__7CWidgetFPCcPCcPCc(const char* name, const char* a, const cha
 
 // 0x800F31B4 CWidget::~CWidget
 inline void __dt__7CWidgetFv(Widget* self, int flags) {
-    self->methods = lbl_802AEFE8;
+    self->methods = __vt__7CWidget;
     __builtin_delete(self->repeat);
     self->repeat = 0;
     ClearSubstitutions__7CWidgetFv(self);

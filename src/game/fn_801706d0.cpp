@@ -7,7 +7,7 @@
 #include "game/player.hpp"
 
 extern "C" {
-    extern const float lbl_802A7B04; // 360.0f
+    extern const float fPLAYER_POLE_CLIMB_TURN_DEGS_PER_SECOND; // 360.0f
 
     float fn_80196DEC(void*, void*);
     int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
@@ -58,7 +58,7 @@ void CPlayerObject::PoleIdleAdvance(CActor& actor, float dt) {
 
     float stickX = self->m_stickX;
     if (AbsF(stickX) > 0.3f) {
-        self->TurnPlayerByRadians(stickX * (lbl_802A7B04 * 0.017453292f) * dt);
+        self->TurnPlayerByRadians(stickX * (fPLAYER_POLE_CLIMB_TURN_DEGS_PER_SECOND * 0.017453292f) * dt);
 
         vector3 newPos = self->PositionBetweenHandsOnPole();
         vector3 delta = newPos;

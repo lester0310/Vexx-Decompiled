@@ -53,7 +53,7 @@ void Update__18CTimedDebugMessageFf(void* self, float dt) {
 }
 extern void __ct__7CWidgetFUiPCc(void*, int, void*);
 extern void SetTimer__6CActorFf(void*, float);
-extern int lbl_802B11A0[];
+extern int __vt__18CTimedDebugMessage[];
 extern const float lbl_8026E8E0;
 extern const float lbl_8026E8E4;
 extern const float lbl_8026E8E8;
@@ -61,10 +61,10 @@ extern const float lbl_8026E8EC;
 extern const float lbl_8026E8F0;
 
 // 0x80124208 (156 bytes): __ct__18CTimedDebugMessageFPCcf — ctor calling base __ct__7CWidgetFUiPCc +
-// SetTimer__6CActorFf, installing vtable lbl_802B11A0 at +608, initializing 6 floats.
+// SetTimer__6CActorFf, installing vtable __vt__18CTimedDebugMessage at +608, initializing 6 floats.
 void* __ct__18CTimedDebugMessageFPCcf(void* self, void* a2, float f) {
     __ct__7CWidgetFUiPCc(self, 0x400000, a2);
-    *(void**)((char*)self + 608) = lbl_802B11A0;
+    *(void**)((char*)self + 608) = __vt__18CTimedDebugMessage;
     SetTimer__6CActorFf(self, f);
     *(float*)((char*)self + 664) = lbl_8026E8E0;
     *(float*)((char*)self + 668) = lbl_8026E8E4;
@@ -79,12 +79,12 @@ extern void fn_80245294(void*, void*);
 extern void fn_802451C4(void*, int);
 extern void __dt__7CWidgetFv(void*, int);
 
-// 0x801242A4 (172 bytes): __dt__18CTimedDebugMessageFv — dtor: restore vtable lbl_802B11A0,
+// 0x801242A4 (172 bytes): __dt__18CTimedDebugMessageFv — dtor: restore vtable __vt__18CTimedDebugMessage,
 // remove self from lbl_802A64E0 vector (deleting vector if empty), chain base
 // dtor __dt__7CWidgetFv.
 void __dt__18CTimedDebugMessageFv(void* self, int flags) {
     char* vec = (char*)lbl_802A64E0;
-    *(void**)((char*)self + 608) = lbl_802B11A0;
+    *(void**)((char*)self + 608) = __vt__18CTimedDebugMessage;
     if (vec != 0) {
         void* begin = *(void**)(vec + 4);
         void* end = *(void**)(vec + 8);

@@ -5,11 +5,11 @@
 
 
 extern "C" {
-extern char lbl_802B54E0;
+extern char __vt__Q213CStateMachine6CState;
 void __builtin_delete(void *object);
 
 void __dt__Q213CStateMachine6CStateFv(void *object, unsigned int flags) {
-    *(void **)object = &lbl_802B54E0;
+    *(void **)object = &__vt__Q213CStateMachine6CState;
     if ((flags & 1) != 0)
         __builtin_delete(object);
 }

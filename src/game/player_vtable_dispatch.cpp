@@ -5,7 +5,7 @@
 
 extern "C" {
 extern const float lbl_80279ED4;
-extern float lbl_802A7A28;
+extern float fPLAYER_COLL_SPHERE_HEAD_RADIUS;
 
 void fn_80168524(void* player, unsigned char b1, unsigned char b2)
 {
@@ -30,6 +30,6 @@ void fn_80168524(void* player, unsigned char b1, unsigned char b2)
     short delta = *reinterpret_cast<short*>(vtbl + 16);
     typedef void (*Func)(void*, float);
     Func fn = *reinterpret_cast<Func*>(vtbl + 20);
-    fn(obj2 + delta, lbl_802A7A28 * lbl_80279ED4);
+    fn(obj2 + delta, fPLAYER_COLL_SPHERE_HEAD_RADIUS * lbl_80279ED4);
 }
 }

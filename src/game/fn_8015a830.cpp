@@ -1,5 +1,5 @@
 extern "C" {
-extern char lbl_802A79F0;
+extern char m_dynamic_cast_info__8CGameHUD;
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(void*);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(void*, void*);
 
@@ -15,7 +15,7 @@ void Update__9CHudProxyFf(void* self, float arg) {
         TypeFn getType = *(TypeFn*)(vt + 12);
         void* ti = getType((char*)p + adj);
 
-        const void* targetType = &lbl_802A79F0;
+        const void* targetType = &m_dynamic_cast_info__8CGameHUD;
         int isType = (targetType == ti) ||
             (ti != 0 && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
                 (void*)targetType, *(void**)ti) != 0);

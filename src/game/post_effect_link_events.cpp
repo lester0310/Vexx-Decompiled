@@ -188,7 +188,7 @@ extern const CProperty MemberProperties__30CFullScreenPostEffectLinkEvent[3] = {
     {"gF", 5, 48, 0},
     {0, 0, 0, 0},
 };
-extern const CProperty lbl_8025C494[1] = {
+extern const CProperty MemberProperties__30CRadialBlurPostEffectLinkEvent[1] = {
     {0, 0, 0, 0},
 };
 }
@@ -213,7 +213,7 @@ void Start__30CRadialBlurPostEffectLinkEventCFR6CLevel(CColorPostEffectLinkEvent
 
 extern "C" {
 static inline const char* ColorKey() { return "C"; }
-extern const CProperty lbl_8025C4C8[1] = {
+extern const CProperty MemberProperties__34CPrismEdgedBlurPostEffectLinkEvent[1] = {
     {0, 0, 0, 0},
 };
 }
@@ -454,15 +454,15 @@ void Unpause__30CFullScreenPostEffectLinkEventCFR6CLevel(char* self) {
 
 extern "C" {
 // 0x8005ABFC (12 bytes): fn_8005ABFC
-extern int lbl_802A4B10[2];
+extern int s_pClassname__27CRadialBlurFullscreenEffect[2];
 int fn_8005ABFC() {
-    return lbl_802A4B10[0];
+    return s_pClassname__27CRadialBlurFullscreenEffect[0];
 }
 }
 
 extern "C" {
 // 0x8005AC08 (100 bytes): fn_8005AC08
-extern const char lbl_802A86D8[];
+extern const char __vt__30CRadialBlurPostEffectLinkEvent[];
 
 static inline void SceneClearFlagBytes(char* flags, char value) {
     flags[3] = value;
@@ -476,7 +476,7 @@ void* fn_8005AC08(void* memory) {
     __ct__10CLinkEventFv(object);
     *reinterpret_cast<int*>(object + 0x2C) = 1;
     object[0x30] = 0;
-    *reinterpret_cast<const void**>(object + 0x28) = lbl_802A86D8;
+    *reinterpret_cast<const void**>(object + 0x28) = __vt__30CRadialBlurPostEffectLinkEvent;
     SceneClearFlagBytes(object + 0x34, 0);
     return memory;
 }
@@ -507,7 +507,7 @@ extern "C" {
 int ParseProperty__30CRadialBlurPostEffectLinkEventFR15CTextFileParser(CColorPostEffectLinkEvent* self, CPostEffectParser* parser) {
     int result = 0;
     unsigned int color = result;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C494)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__30CRadialBlurPostEffectLinkEvent)) {
         result = 1;
     } else if (parser->GetNamedColor(ColorKey(), &color)) {
         self->color.Set(color);
@@ -523,22 +523,22 @@ int ParseProperty__30CRadialBlurPostEffectLinkEventFR15CTextFileParser(CColorPos
 
 extern "C" {
 // 0x8005ADDC (12 bytes): fn_8005ADDC
-extern const char* lbl_802A4B00;
+extern const char* s_pClassname__31CPrismEdgedBlurFullscreenEffect;
 const char* fn_8005ADDC() {
-    return lbl_802A4B00;
+    return s_pClassname__31CPrismEdgedBlurFullscreenEffect;
 }
 }
 
 extern "C" {
 // 0x8005ADE8 (100 bytes): fn_8005ADE8
-extern const char lbl_802A8678[];
+extern const char __vt__34CPrismEdgedBlurPostEffectLinkEvent[];
 
 void* fn_8005ADE8(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkEventFv(object);
     *reinterpret_cast<int*>(object + 0x2C) = 1;
     object[0x30] = 0;
-    *reinterpret_cast<const void**>(object + 0x28) = lbl_802A8678;
+    *reinterpret_cast<const void**>(object + 0x28) = __vt__34CPrismEdgedBlurPostEffectLinkEvent;
     SceneClearFlagBytes(object + 0x34, 0);
     return memory;
 }
@@ -569,7 +569,7 @@ extern "C" {
 int ParseProperty__34CPrismEdgedBlurPostEffectLinkEventFR15CTextFileParser(CColorPostEffectLinkEvent* self, CPostEffectParser* parser) {
     int result = 0;
     unsigned int color = result;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C4C8)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__34CPrismEdgedBlurPostEffectLinkEvent)) {
         result = 1;
     } else if (parser->GetNamedColor(ColorKey(), &color)) {
         self->color.Set(color);
@@ -585,9 +585,9 @@ int ParseProperty__34CPrismEdgedBlurPostEffectLinkEventFR15CTextFileParser(CColo
 
 extern "C" {
 // 0x8005AFBC (12 bytes): EffectClassName__30CMotionBlurPostEffectLinkEventCFv
-extern int lbl_802A4AE8[2];
+extern int s_pClassname__27CMotionBlurFullscreenEffect[2];
 int EffectClassName__30CMotionBlurPostEffectLinkEventCFv() {
-    return lbl_802A4AE8[0];
+    return s_pClassname__27CMotionBlurFullscreenEffect[0];
 }
 }
 
@@ -599,7 +599,7 @@ void* __ct__30CMotionBlurPostEffectLinkEventFv(void* memory) {
     float defaultValue1 = lbl_8025C6B4;
     *reinterpret_cast<int*>(object + 0x2C) = 1;
     *reinterpret_cast<unsigned char*>(object + 0x30) = 0;
-    *reinterpret_cast<const void**>(object + 0x28) = lbl_802A8618;
+    *reinterpret_cast<const void**>(object + 0x28) = __vt__30CMotionBlurPostEffectLinkEvent;
     *reinterpret_cast<float*>(object + 0x34) = defaultValue1;
     return memory;
 }
@@ -672,7 +672,7 @@ void* __ct__34CGaussianFilterPostEffectLinkEventFv(void* memory) {
     *reinterpret_cast<int*>(object + 0x38) = 0x40;
     *reinterpret_cast<int*>(object + 0x2C) = 1;
     *reinterpret_cast<unsigned char*>(object + 0x30) = 0;
-    *reinterpret_cast<const void**>(object + 0x28) = lbl_802A85B8;
+    *reinterpret_cast<const void**>(object + 0x28) = __vt__34CGaussianFilterPostEffectLinkEvent;
     *reinterpret_cast<float*>(object + 0x34) = defaultValue1;
     *reinterpret_cast<int*>(object + 0x3C) = 0x40;
     return memory;
@@ -721,15 +721,15 @@ int ParseProperty__34CGaussianFilterPostEffectLinkEventFR15CTextFileParser(void*
 
 extern "C" {
 // 0x8005B374 (12 bytes): fn_8005B374
-extern int lbl_802A4B20[2];
+extern int s_pClassname__26CWaterWarpFullscreenEffect[2];
 int fn_8005B374() {
-    return lbl_802A4B20[0];
+    return s_pClassname__26CWaterWarpFullscreenEffect[0];
 }
 }
 
 extern "C" {
 // 0x8005B380 (116 bytes): fn_8005B380
-extern const char lbl_802A8558[];
+extern const char __vt__29CWaterWarpPostEffectLinkEvent[];
 extern const float lbl_8025C6BC;
 
 void* fn_8005B380(void* memory) {
@@ -737,7 +737,7 @@ void* fn_8005B380(void* memory) {
     __ct__10CLinkEventFv(object);
     *reinterpret_cast<int*>(object + 0x2C) = 1;
     object[0x30] = 0;
-    *reinterpret_cast<const void**>(object + 0x28) = lbl_802A8558;
+    *reinterpret_cast<const void**>(object + 0x28) = __vt__29CWaterWarpPostEffectLinkEvent;
     SceneClearFlagBytes(object + 0x34, 0);
     *reinterpret_cast<float*>(object + 0x38) = lbl_8025C6BC;
     *reinterpret_cast<float*>(object + 0x3C) = lbl_8025C6BC;
@@ -786,15 +786,15 @@ int ParseProperty__29CWaterWarpPostEffectLinkEventFR15CTextFileParser(CColorPost
 
 extern "C" {
 // 0x8005B564 (12 bytes): fn_8005B564
-extern int lbl_802A4B18[2];
+extern int s_pClassname__25CSuckHoleFullscreenEffect[2];
 int fn_8005B564() {
-    return lbl_802A4B18[0];
+    return s_pClassname__25CSuckHoleFullscreenEffect[0];
 }
 }
 
 extern "C" {
 // 0x8005B570 (112 bytes): fn_8005B570
-extern const char lbl_802A84F8[];
+extern const char __vt__28CSuckHolePostEffectLinkEvent[];
 extern const float lbl_8025C6C0;
 extern const float lbl_8025C6C4;
 
@@ -803,7 +803,7 @@ void* fn_8005B570(void* memory) {
     __ct__10CLinkEventFv(object);
     *reinterpret_cast<int*>(object + 0x2C) = 1;
     object[0x30] = 0;
-    *reinterpret_cast<const void**>(object + 0x28) = lbl_802A84F8;
+    *reinterpret_cast<const void**>(object + 0x28) = __vt__28CSuckHolePostEffectLinkEvent;
     *reinterpret_cast<int*>(object + 0x3C) = 0;
     *reinterpret_cast<float*>(object + 0x40) = lbl_8025C6C0;
     *reinterpret_cast<float*>(object + 0x34) = lbl_8025C6C4;

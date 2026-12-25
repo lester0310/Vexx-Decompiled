@@ -7,7 +7,7 @@ struct vector3 {
 
 extern "C" {
 extern float lbl_8027CEA8;
-extern const float lbl_8031E400;
+extern const float fPLAYER_MIN_WALL_SLOPE_NORMAL_Y;
 
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
     void* level, void* collision, void* actor, int mode,
@@ -24,7 +24,7 @@ int fn_80197160(void* self, const vector3& from, const vector3& to,
         float height = surface.y;
         if (height < *zero)
             height = -height;
-        int blocking=0; if(height < lbl_8031E400)blocking=1;
+        int blocking=0; if(height < fPLAYER_MIN_WALL_SLOPE_NORMAL_Y)blocking=1;
         if (blocking)
             result = 1;
     }

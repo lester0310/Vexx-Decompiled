@@ -13,7 +13,7 @@ struct FollowSpeed {
 
 extern "C" {
 extern const TypeInfo lbl_802A6450;
-extern const void* const lbl_802B02C0[]; // virtual functions
+extern const void* const __vt__19CCameraPathBehavior[]; // virtual functions
 extern const char MemberProperties__19CCameraPathBehavior[];        // properties
 extern const float lbl_8026DA70;         // 0.0
 extern FollowSpeed lbl_8030A0DC;
@@ -119,7 +119,7 @@ void Update__19CCameraPathBehaviorFf(CCameraPathBehavior* self, float dt) {
 const TypeInfo* fn_80118AE8() { return &lbl_802A6450; }
 
 void fn_80118AF4(CCameraPathBehavior* self, int flags) {
-    SetVirtualFunctions(self, lbl_802AFC40);
+    SetVirtualFunctions(self, __vt__15CCameraBehavior);
     __dt__6CActorFv(self, flags);
 }
 
@@ -135,7 +135,7 @@ void Initialize__19CCameraPathBehaviorFv(CCameraPathBehavior* self);
 
 void* __ct__19CCameraPathBehaviorFPCcPCcPCc(CCameraPathBehavior* self, const char* a, const char* b, const char* c) {
     __ct__15CCameraBehaviorFPCcPCcPCc(self, a, b, c);
-    SetVirtualFunctions(self, lbl_802B02C0);
+    SetVirtualFunctions(self, __vt__19CCameraPathBehavior);
     Initialize__19CCameraPathBehaviorFv(self);
     return self;
 }

@@ -44,8 +44,8 @@ void HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_
 vector3 LeftOverMovement__10CCollisionCFv(const CCollision*);
 vector3 UnitTangent__10CCollisionCFv(const CCollision*);
 void CheckForSpecialRegionConsiderations__6CActorFRC7vector3PCPC6CActorPCPC6CActor(CActor*, const vector3&, CActor* const*, CActor* const*);
-extern int lbl_802A62E4;  // depth of CActor::Move
-extern int lbl_802A62E8;  // depth of CActor::Turn
+extern int RecursionCount_9430;  // depth of CActor::Move
+extern int RecursionCount_9988;  // depth of CActor::Turn
 int FindClosestSolidCollisionOnTurn__6CLevelCFR10CCollisionR7vector3PC6CActorRC10quaternionRC22CQuickVector_P6CActor_(const CLevel*, CCollision&, vector3& move, const CActor*, const quaternion&, const CActorArray&);  // FindClosestSolidCollisionOnTurn
 vector3 LocalDirection__6CActorCFRC7vector3(const CActor*, const vector3&);
 vector3 WorldDirection__6CActorCFRC7vector3(const CActor*, const vector3&);
@@ -415,7 +415,7 @@ void Move__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSubspace& space
 int Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace(
     CActor* self, const vector3& move, CCollision& collision, CCollisionResponse& response, CCollisionSubspace* space) {
     int hit = 0;
-    if (lbl_802A62E4 > 5) {
+    if (RecursionCount_9430 > 5) {
         response.active = 0;
         return 1;
     }
@@ -440,7 +440,7 @@ int Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubsp
         return 1;
     }
     vector3 start = self->Position();
-    ++lbl_802A62E4;
+    ++RecursionCount_9430;
     CActor* passengers[20];
     int passengerCount = 0;
     for (CActor* it = self->FirstPassenger(); it; it = it->NextPassenger()) {
@@ -521,7 +521,7 @@ int Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubsp
         SetCollides__6CActorFi(self, collides);
     }
     for (int i = 0; i < linkedCount; ++i) SetCollides__6CActorFi(linked[i], 1);
-    --lbl_802A62E4;
+    --RecursionCount_9430;
     return !hit;
 }
 
@@ -596,11 +596,11 @@ int Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi(
             vector3 probe(10.0f, 0.0f, 10.0f);
             vector3 local = LocalDirection__6CActorCFRC7vector3(self, probe);
             if (active) *active = 0;
-            if (lbl_802A62E8 > 5) {
+            if (RecursionCount_9988 > 5) {
                 if (active) *active = 0;
                 return 1;
             }
-            ++lbl_802A62E8;
+            ++RecursionCount_9988;
             self->RefreshIfDirty();
             matrix4 before = self->inverse;
             CActor* passengers[20];
@@ -735,7 +735,7 @@ int Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi(
                 }
                 SetCollides__6CActorFi(self, collides);
             }
-            --lbl_802A62E8;
+            --RecursionCount_9988;
         }
     }
     return !hit;
@@ -1168,7 +1168,7 @@ extern CActorDrawInfo* lbl_802A6364;
 // Parts with the usual values, each with a flag that tells whether it was made
 extern CActorMotion lbl_80309E20 __asm__("lbl_80309E20");
 extern int lbl_80309E58;
-extern CAutoSpin lbl_80309E5C __asm__("lbl_80309E5C");
+extern CAutoSpin NoMotion_12675 __asm__("NoMotion_12675");
 extern int lbl_80309E90;
 extern CActorPhysics lbl_80309E94 __asm__("lbl_80309E94");
 extern int lbl_80309ED4;
@@ -1177,7 +1177,7 @@ extern int lbl_80309EF4;
 extern CActorSpin lbl_80309EF8 __asm__("lbl_80309EF8");
 extern int lbl_80309F74;
 int fn_80152B44(void (*)());  // atexit
-void fn_800D3AE0();           // destroys lbl_80309E5C
+void fn_800D3AE0();           // destroys NoMotion_12675
 int AddCounters__6CActorFi(CActor*, int);  // CActor::AddCounters
 void AddTimers__6CActorFv(CActor*);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
@@ -1324,12 +1324,12 @@ int ParseProperty__6CActorFR15CTextFileParser(CActor* self, CTextFileParser& fil
             if (self->HasAutoSpin()) handled = self->AutoSpin()->ParseProperty(file);
             else if (CAutoSpin::IsProperty(file)) {
                 if (!lbl_80309E90) {
-                    lbl_80309E5C.Construct();
+                    NoMotion_12675.Construct();
                     lbl_80309E90 = 1;
                     fn_80152B44(fn_800D3AE0);
                 }
                 CAutoSpin spin;
-                if (spin.ParseProperty(file) && x_memcmp__FPCvT0i(&spin, &lbl_80309E5C, sizeof(spin)))
+                if (spin.ParseProperty(file) && x_memcmp__FPCvT0i(&spin, &NoMotion_12675, sizeof(spin)))
                     self->Specialties()->autoSpin.Set(new CAutoSpin(spin));
                 handled = 1;
             }

@@ -684,7 +684,7 @@ extern CStatCounter g_AdvancedPriority1 __asm__("lbl_8030A788");
 extern CStatCounter g_AdvancedPriority2 __asm__("lbl_8030A7B0");
 extern CStatCounter g_AdvancedPriority3 __asm__("lbl_8030A7D8");
 extern CStatCounter g_AdvancedPriority4 __asm__("lbl_8030A800");
-extern int g_SwooshesDisabled __asm__("lbl_8030AC28");
+extern int g_SwooshesDisabled __asm__("g_CalculatingAutoBounds");
 extern CParticle* g_pLastBounced __asm__("lbl_80308254");
 inline float NoBounceTime() { return -1.0f; }
 extern int g_IsFirstCollision __asm__("lbl_80308258");

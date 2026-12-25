@@ -1,6 +1,6 @@
 extern "C" {
 extern char* _g_JinxedGame;
-extern char lbl_802A79F0;
+extern char m_dynamic_cast_info__8CGameHUD;
 extern const char lbl_80289D44[];
 extern const char lbl_8027688C[];
 extern const char lbl_8027689C[];
@@ -25,7 +25,7 @@ static inline void* DynamicCastHud(char* actor) {
         typedef const void* (*InfoFn)(void*);
         char* vt = *(char**)(actor + 0x260);
         const void* info = ((InfoFn)*(void**)(vt + 0x0C))(actor + *(short*)(vt + 0x08));
-        const void* tt = &lbl_802A79F0;
+        const void* tt = &m_dynamic_cast_info__8CGameHUD;
         int ok = (tt == info) ||
             (info != 0 &&
              dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(

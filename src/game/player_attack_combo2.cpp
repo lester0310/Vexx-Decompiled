@@ -3,7 +3,7 @@
 #include "game/player.hpp"
 
 extern "C" {
-extern const float lbl_8027BEC0; // 0.0f
+extern const float fPLAYER_SKID_TO_LONGJUMP_VELOCITY_THRESHOLD; // 0.0f
 
 static inline int ReadMode(const CActorMode* m, int isNull) {
     int v = 0;
@@ -41,7 +41,7 @@ int CPlayerObject::AttemptToHandlePulseJump() {
             const char* phys = *(const char* const*)(&m_physics);
             const vector3* vel = (phys != 0) ? (const vector3*)(phys + 0x1C) : &CActor::m_ZeroVector;
             vector3 v = *vel;
-            float zero = lbl_8027BEC0;
+            float zero = fPLAYER_SKID_TO_LONGJUMP_VELOCITY_THRESHOLD;
             v.y = zero;
             int atRest = 0;
             if (m_stickX == zero) {
@@ -62,7 +62,7 @@ int CPlayerObject::AttemptToHandlePulseJump() {
         case 5:
         case 25: {
             if (unknown2828 == 0) {
-                float zero = lbl_8027BEC0;
+                float zero = fPLAYER_SKID_TO_LONGJUMP_VELOCITY_THRESHOLD;
                 int atRest = 0;
                 if (m_stickX == zero) {
                     atRest = (m_stickY == zero);

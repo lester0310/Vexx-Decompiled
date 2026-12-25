@@ -64,7 +64,7 @@ struct CHudCounter {
 
 extern "C" {
 extern CGameLayout* _g_Game;
-extern char lbl_802B33D0;
+extern char __vt__9CPowerBar;
 extern const char lbl_80274454[];
 extern const char lbl_80274488[];
 extern const char lbl_80275790[];
@@ -87,7 +87,7 @@ float Width__5CFontCFPCc(void* mgr, const char* name);
 void* __ct__9CPowerBarFPCcPCc(CHudCounter* self, const char* name1, const char* name2) {
     __ct__13CScreenSpriteFi(self, 1);
     self->m_Sub = 0;
-    self->m_Vtbl = &lbl_802B33D0;
+    self->m_Vtbl = &__vt__9CPowerBar;
 
     float zero = lbl_80275794[0];
     self->m_PulseTimer = zero;

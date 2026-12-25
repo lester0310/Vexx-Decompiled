@@ -339,7 +339,7 @@ public:
     virtual CGeometry** Get(void* resource);
 };
 extern "C" {
-extern CGeometryManager* lbl_802A6280;
+extern CGeometryManager* gGeometryResourceManager;
 void LoadResources__24CGeometryResourceManagerFPCciScb(void* handle, CGeometryManager*, const char* name, int, int, int);
 void DelReference__38TResourceManager_18CGeometryResources_FUi(CGeometryManager*, void*);
 void* CreateFromResource__11CMeshLoaderFP13CMeshResource(CGeometry*);
@@ -347,7 +347,7 @@ void Unload__11CMeshLoaderFP5CMesh(void*);
 }
 class CGeometryHandle {
 public:
-    CGeometryHandle(const char* name) { LoadResources__24CGeometryResourceManagerFPCciScb(this, lbl_802A6280, name, 0, 0, 0); }
+    CGeometryHandle(const char* name) { LoadResources__24CGeometryResourceManagerFPCciScb(this, gGeometryResourceManager, name, 0, 0, 0); }
     ~CGeometryHandle() { DelReference__38TResourceManager_18CGeometryResources_FUi(manager, resource); }
     CGeometry* Get() const { return *manager->Get(resource); }
 private:

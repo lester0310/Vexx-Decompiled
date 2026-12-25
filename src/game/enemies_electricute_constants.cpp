@@ -8,11 +8,11 @@ extern "C" {
 void fn_801C204C(int construct, int priority) {
     if (priority == 0xFFFF && construct != 0) {
         lbl_8031EB84 = 0;
-        const_cast<float&>(lbl_8031EB88) = Square(5.0f);
+        const_cast<float&>(LIGHTNING_DAMAGE_RADIUS_SQRD__22_unnamed_BlastBug_cpp_) = Square(5.0f);
         const_cast<float&>(lbl_8031EB8C) = Square(9.0f);
         const_cast<float&>(lbl_8031EB90) = lbl_8031EB8C;
         const_cast<float&>(lbl_8031EB94) = Square(7.0f);
-        const_cast<float&>(lbl_8031EB98) = Square(1.5f);
+        const_cast<float&>(MAX_ELECTRICAL_ATTACK_RANGE_DISTANCE_SQUARED__22_unnamed_BlastBug_cpp_) = Square(1.5f);
     }
 }
 }

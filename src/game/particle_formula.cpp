@@ -28,7 +28,7 @@ struct FormulaTableEntry {
     const char* formula;
     FormulaFunction function;
 };
-extern const FormulaTableEntry g_FormulaTable[] __asm__("lbl_8027EFD8");
+extern const FormulaTableEntry g_FormulaTable[] __asm__("ParticleFormulaTable");
 
 class CParticleFormulaHandler {
 public:

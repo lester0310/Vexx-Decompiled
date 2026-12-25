@@ -89,11 +89,11 @@ struct CBox {
 
 extern "C" {
 // Counters of the tests
-extern int lbl_802A62B0;
-extern int lbl_802A62B4;
+extern int m_DebugCountForMovingSphereCollidesWithPoint__12Intersection;
+extern int m_DebugCountForFixedSphereCollidesWithLine__12Intersection;
 extern int m_DebugCountForMovingSphereCollidesWithLine__12Intersection;
-extern int lbl_802A62BC;
-extern int lbl_802A62C0;
+extern int m_DebugCountForMovingPointCollidesWithSphere__12Intersection;
+extern int m_DebugCountForMovingSphereCollidesWithConvexPolygon__12Intersection;
 extern int lbl_802A62C4;
 extern int lbl_802A62C8;
 
@@ -102,7 +102,7 @@ int MovingSphereCollidesWithPoint__12IntersectionFRQ212Intersection8CContactRC7v
     vector3 toPoint = point - center;
     float along = toPoint.Dot(motion);
     int hit;
-    lbl_802A62B0++;
+    m_DebugCountForMovingSphereCollidesWithPoint__12Intersection++;
     if (along < 0.0f)
         return 0;
     float distanceSquared = toPoint.LengthSquared();
@@ -152,7 +152,7 @@ int FixedSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSegm
     vector3 edge = b - a;
     float lengthSquared = edge.LengthSquared();
     int hit;
-    lbl_802A62B4++;
+    m_DebugCountForFixedSphereCollidesWithLine__12Intersection++;
     if (lengthSquared <= Square(0.001f)) {
         vector3 still;
         still.x = still.y = still.z = 0.0f;
@@ -320,7 +320,7 @@ int MovingPointCollidesWithSphere__12IntersectionFRQ212Intersection23CSphereToSe
     float motionSquared = motion.LengthSquared();
     float distanceSquared = toCenter.LengthSquared();
     float radiusSquared = radius * radius;
-    lbl_802A62BC++;
+    m_DebugCountForMovingPointCollidesWithSphere__12Intersection++;
     if (distanceSquared <= radiusSquared) {
         hit = 1;
         contact.time = 0.0f;
@@ -375,7 +375,7 @@ extern const float lbl_802672F0[4] = { 0.0f, 0.01f, 1.0f, 0.0001f };
 // MovingSphereCollidesWithAxisAlignedBoxFaceZ: the side of the box at zero, looking along z.
 // The position is relative to the center of that side; "size" is half of the width and height, and the depth.
 int MovingSphereCollidesWithAxisAlignedBoxFaceZ__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(CContact& contact, const vector3& center, const vector3& motion, const vector3& size, float radius) {
-    lbl_802A62C0++;
+    m_DebugCountForMovingSphereCollidesWithConvexPolygon__12Intersection++;
     float time = 0.0f;
     float before = center.z - size.z;
     float after = before + motion.z;
@@ -433,7 +433,7 @@ int MovingSphereCollidesWithAxisAlignedBoxFaceZ__12IntersectionFRQ212Intersectio
 // MovingSphereCollidesWithAxisAlignedBoxFaceY. The original passes the same line in both cases of the first test,
 // and the normal of the z face; both look like copy mistakes, and retail has them.
 int MovingSphereCollidesWithAxisAlignedBoxFaceY__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(CContact& contact, const vector3& center, const vector3& motion, const vector3& size, float radius) {
-    lbl_802A62C0++;
+    m_DebugCountForMovingSphereCollidesWithConvexPolygon__12Intersection++;
     float time = 0.0f;
     float before = center.y - size.y;
     float after = before + motion.y;
@@ -490,7 +490,7 @@ int MovingSphereCollidesWithAxisAlignedBoxFaceY__12IntersectionFRQ212Intersectio
 
 // MovingSphereCollidesWithAxisAlignedBoxFaceX. The normal is that of the z face here too.
 int MovingSphereCollidesWithAxisAlignedBoxFaceX__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(CContact& contact, const vector3& center, const vector3& motion, const vector3& size, float radius) {
-    lbl_802A62C0++;
+    m_DebugCountForMovingSphereCollidesWithConvexPolygon__12Intersection++;
     float time = 0.0f;
     float before = center.x - size.x;
     float after = before + motion.x;

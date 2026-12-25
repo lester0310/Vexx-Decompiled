@@ -5,10 +5,10 @@
 #include "game/player.hpp"
 
 extern "C" {
-extern const CActorModeInfo lbl_80277FAC[];
+extern const CActorModeInfo m_ModeTable__13CPlayerObject[];
 
 }
 
 const CActorModeInfo* CPlayerObject::ModeTable() const {
-    return lbl_80277FAC;
+    return m_ModeTable__13CPlayerObject;
 }

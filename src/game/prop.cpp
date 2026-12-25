@@ -123,12 +123,12 @@ void fn_80244798(Matrix*, const Matrix*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const CProperty*);
 extern Game* _g_Game;
 extern PropCount m_TotalCount__5CProp;
-extern const char lbl_802AC9F0[], lbl_802A6318[];
+extern const char __vt__5CProp[], lbl_802A6318[];
 }
 inline const float& largest(const float& a, const float& b, const float& c) { return max__H1Zf_5x_stdRCX01T1_RCX01(max__H1Zf_5x_stdRCX01T1_RCX01(a, b), c); }
 extern "C" {
 CProp* __ct__5CPropFPC14CActorTypeInfo(CProp* self, ActorTypeInfo* typeInfo) {
-    self->methods = lbl_802AC9F0;
+    self->methods = __vt__5CProp;
     const GameDetail* detail = _g_Game->detail;
     self->typeInfo = typeInfo;
     self->nearDistance = detail->nearDistance * detail->nearDistance;
@@ -217,7 +217,7 @@ const char* fn_800E8784() { return lbl_802A6318; }
 
 void RemoveActorTypeInfo__5CPropFv(CProp* self);
 void __dt__5CPropFv(CProp* self, int flags) {
-    self->methods = lbl_802AC9F0;
+    self->methods = __vt__5CProp;
     RemoveActorTypeInfo__5CPropFv(self);
     m_TotalCount__5CProp.decrement();
     if (flags & 1) __dl__19CGameClassAllocatorPv(self);

@@ -6,7 +6,7 @@
 extern "C" {
 // 0x801DCC10 (48 bytes)
 void __dt__13CShadowMinionFv(MinionTable* self, int) {
-    self->table = lbl_802CA6C0;
+    self->table = __vt__13CShadowMinion;
     __dt__9CCreatureFv(reinterpret_cast<CreatureTable*>(self));
 }
 
@@ -14,7 +14,7 @@ void __dt__13CShadowMinionFv(MinionTable* self, int) {
 MinionTable* Make__13CShadowMinionFPCcPCcPCc(int type, int name, int file) {
     MinionTable* self = static_cast<MinionTable*>(operator new(sizeof(MinionTable)));
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
-    self->table = lbl_802CA6C0;
+    self->table = __vt__13CShadowMinion;
     self->alertTime = 0.0f;
     self->byte947 = 1;
     return self;

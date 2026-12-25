@@ -3,7 +3,7 @@
 #include "game/player.hpp"
 
 extern "C" {
-extern const float lbl_802A7A28;
+extern const float fPLAYER_COLL_SPHERE_HEAD_RADIUS;
 extern vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT;
 
 void fn_800D1EE8(void *self, unsigned int flags);
@@ -18,7 +18,7 @@ void CPlayerObject::LedgeShimmyExit(CActor& actor) {
 
     CPlayerClimb* gauge = &object->m_climb;
     gauge->m_isClimbing = 0;
-    float level = lbl_802A7A28;
+    float level = fPLAYER_COLL_SPHERE_HEAD_RADIUS;
 
     CCollisionGeometry* limb = object->m_collision.Get();
     CCollisionPart** table = limb->m_parts.m_first;

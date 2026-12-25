@@ -7,7 +7,7 @@ extern "C" {
 // 0x801D4468 (228 bytes)
 GooBeastTable* Make__9CGooBeastFPCcPCcPCc(int type, int name, int file) {
     GooBeastTable* self = ConstructGooBeast(static_cast<GooBeastTable*>(operator new(sizeof(GooBeastTable))), type, name, file);
-    self->table = lbl_802C56C8;
+    self->table = __vt__9CGooBeast;
     return self;
 }
 
@@ -36,17 +36,17 @@ void sym_CGooBeast_CopyStateFrom(GooBeast* self, const GooBeast* other) {
 
 // 0x801D4654 (12 bytes)
 const void* ModeTable__13CMiniGooBeastCFv() {
-    return lbl_80284C24;
+    return m_ModeTable__13CMiniGooBeast;
 }
 
 // 0x801D4660 (12 bytes)
 const void* ModeHierarchy__13CMiniGooBeastCFv() {
-    return lbl_80284C1C;
+    return m_ModeHierarchy__13CMiniGooBeast;
 }
 
 // 0x801D466C (48 bytes)
 void __dt__13CMiniGooBeastFv(GooBeastTable* self, int) {
-    self->table = lbl_802C5D70;
+    self->table = __vt__13CBaseGooBeast;
     __dt__9CCreatureFv(reinterpret_cast<CreatureTable*>(self));
 }
 }

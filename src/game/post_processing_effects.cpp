@@ -42,7 +42,7 @@ void SetZLimits__4viewff(view*, float nearest, float farthest);
 void SetMemory__15CParticleSystemFP21CParticleSystemMemory(void*, void*);
 void KillAll__15CParticleSystemFv(void*);
 void DeleteMaterial(void*, x_material*) __asm__("CMaterialManager__DeleteMaterial");
-extern const char* lbl_802A8100;
+extern const char* s_pClassname__14CShimmerEffect;
 extern const char* lbl_802A8108;
 extern const float lbl_8028AD50, lbl_8028AD54, lbl_8028ADD8;
 }
@@ -278,7 +278,7 @@ void SetShadowLightSourcePosition__14CShadowManagerF7vector3(CShadowManager* sel
 }
 }
 
-CShimmerEffect::CShimmerEffect(CLevel* level_, x_bitmap* bitmap_) : Effect(lbl_802A8100), ownsBitmap(0) {
+CShimmerEffect::CShimmerEffect(CLevel* level_, x_bitmap* bitmap_) : Effect(s_pClassname__14CShimmerEffect), ownsBitmap(0) {
     unknown48 = -1;
     ownsBitmap = 0;
     level = level_;

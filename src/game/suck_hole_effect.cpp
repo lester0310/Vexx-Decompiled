@@ -11,12 +11,12 @@ int Alloc__25CSuckHoleFullscreenEffectFff(float number1, float number2) {
 
 int __ct__28CSuckHoleFullscreenEffectPS2Fff(Argument0_fn_801F47F0* argument0, float number1, float number2) {
     __ct__25CSuckHoleFullscreenEffectFff(argument0, number1);
-    argument0->field32 = reinterpret_cast<int>(&lbl_802D1790);
+    argument0->field32 = reinterpret_cast<int>(&__vt__28CSuckHoleFullscreenEffectPS2);
     return reinterpret_cast<int>(argument0);
 }
 
 void __dt__28CSuckHoleFullscreenEffectPS2Fv(Argument0_fn_801F482C* argument0, int argument1) {
-    argument0->field32 = reinterpret_cast<int>(&lbl_802D1790);
+    argument0->field32 = reinterpret_cast<int>(&__vt__28CSuckHoleFullscreenEffectPS2);
     __dt__25CSuckHoleFullscreenEffectFv(argument0, argument1);
 }
 

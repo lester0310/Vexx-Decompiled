@@ -44,7 +44,7 @@ void fn_801E7E7C(CCountdownDisplay* self, float time) {
 
 // 0x801E7FF4 (252 bytes)
 void __dt__17CCountdownDisplayFv(CCountdownDisplay* self, int flags) {
-    self->table = lbl_802D0810;
+    self->table = __vt__17CCountdownDisplay;
     RemoveFromList(self);
     delete self->sprite;
     destroyRef(&self->owner, 2);

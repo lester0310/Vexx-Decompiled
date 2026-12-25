@@ -47,7 +47,7 @@ Item4* fn_8024214C(Vector4* self, Item4* position) {
 
 extern "C" {
 // 0x802421E0 (156 bytes)
-extern const char lbl_802AB6D8[];
+extern const char __vt__6CDeity[];
 void __dt__4CFogFv(void* self, int flags);
 // An actor type with three texts and a list at its end. INFERRED
 struct TextActor {
@@ -61,7 +61,7 @@ struct TextActor {
     char list664[4];
 };
 void fn_802421E0(TextActor* self, int flags) {
-    self->table = lbl_802AB6D8;
+    self->table = __vt__6CDeity;
     __dt__4CFogFv(self->list664, 2);
     self->text660.~String();
     self->text648.~String();

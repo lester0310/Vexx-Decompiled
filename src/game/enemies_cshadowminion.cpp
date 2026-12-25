@@ -120,14 +120,14 @@ typedef Bosses::CNormalYabu2::CYabuBigFireball CYabuBigFireball;
 
 void __dt_t8safe_ptr1Z6CActor(ActorRef*, int);
 void __ct__17safe_ptr_6CActor_FP6CActor(ActorRef*, CActor*);
-extern const void* const lbl_802BD360[];  // the method table of CYabuBigFireball
+extern const void* const __vt__Q36Bosses12CNormalYabu216CYabuBigFireball[];  // the method table of CYabuBigFireball
 extern const CActorModeInfo m_ModeTable__Q26Bosses12CNormalYabu2[];
-extern const CActorModeInfoList lbl_80282B84;
+extern const CActorModeInfoList m_ModeHierarchy__Q26Bosses12CNormalYabu2;
 void fn_801C3840(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
 void __dt__9CCreatureFv(CCreature*, int);
 
 void __dt__Q36Bosses12CNormalYabu216CYabuBigFireballFv(CYabuBigFireball* self, int flags) {
-    SetMethodTable(self, lbl_802BD360);
+    SetMethodTable(self, __vt__Q36Bosses12CNormalYabu216CYabuBigFireball);
     __dt_t8safe_ptr1Z6CActor(&self->m_owner, 2);
     __dt__9CCreatureFv(self, flags);
 }
@@ -135,7 +135,7 @@ void __dt__Q36Bosses12CNormalYabu216CYabuBigFireballFv(CYabuBigFireball* self, i
 CYabuBigFireball* Make__Q36Bosses12CNormalYabu216CYabuBigFireballFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
     CYabuBigFireball* self = static_cast<CYabuBigFireball*>(operator new(sizeof(CYabuBigFireball)));
     fn_801C3840(self, name, className, geometryFileName);
-    SetMethodTable(self, lbl_802BD360);
+    SetMethodTable(self, __vt__Q36Bosses12CNormalYabu216CYabuBigFireball);
     self->m_player = 0;
     self->m_lastPosition.Set(0.0f, 0.0f, 0.0f);
     __ct__17safe_ptr_6CActor_FP6CActor(&self->m_owner, 0);
@@ -169,6 +169,6 @@ float CNormalYabu2::CYabuBigFireball::MovingSpeed() const {
 }
 
 const CActorModeInfo* CNormalYabu2::ModeTable() const { return m_ModeTable__Q26Bosses12CNormalYabu2; }
-const CActorModeInfoList* CNormalYabu2::ModeHierarchy() const { return &lbl_80282B84; }
+const CActorModeInfoList* CNormalYabu2::ModeHierarchy() const { return &m_ModeHierarchy__Q26Bosses12CNormalYabu2; }
 
 }

@@ -5,7 +5,7 @@
 extern "C" {
 extern void* m_Messages__19CTextMessageHandler;
 extern void* m_EmptyData__Q25x_std6string;
-extern char lbl_802B79D8[];
+extern char __vt__16CVexxTextMessage[];
 void* fn_80253518(void*, void*, void*);
 void fn_80253484(void*, void*);
 void __builtin_vec_delete(void*);
@@ -14,7 +14,7 @@ void destroy_safe_actor_pointer(void*, int) __asm__("_._t8safe_ptr1Z6CActor");
 void __dt__6CActorFv(void*, int);
 
 void __dt__16CVexxTextMessageFv(char* self, int flag) {
-    *(void**)(self + 0x260) = lbl_802B79D8;
+    *(void**)(self + 0x260) = __vt__16CVexxTextMessage;
     if (*(int*)(self + 0x7C) != 0) {
         void* msgs = m_Messages__19CTextMessageHandler;
         if (msgs != 0) {

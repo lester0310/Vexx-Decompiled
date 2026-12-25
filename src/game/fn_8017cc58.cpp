@@ -10,7 +10,7 @@
 extern "C" float x_sqrt__Ff(float);
 
 extern "C" {
-extern const float lbl_8031E404;
+extern const float fPLAYER_MIN_GRAB_WALL_SLOPE_NORMAL_Y;
 
 }
 
@@ -74,7 +74,7 @@ int CPlayerObject::ShouldGrabWall(const CCollision& col, const CActor& other) co
         || velocity.Length() < m_parameters.fWallJumpMinVelocityToExecute
         || IsLocked(this)
         || Abs(GetVelocity(this).y) > m_parameters.fWallJumpMaxYVelocity
-        || Abs(col.FaceNormal().y) < lbl_8031E404
+        || Abs(col.FaceNormal().y) < fPLAYER_MIN_GRAB_WALL_SLOPE_NORMAL_Y
         || !CanInteract(const_cast<CPlayerObject*>(this), const_cast<CActor*>(&other))
         || unknown2464 <= 9
         || !polyOk) {

@@ -230,7 +230,7 @@ void fn_8012F884(void* selfPtr, int align, float x, float y, int index, float al
     VRAM_SetWrapMode__Fii(1, 1);
     saved.Post();
 }
-extern char lbl_802B16E8[];
+extern char __vt__13CScreenSprite[];
 extern void Initialize__13CScreenSpriteFv(void*);
 extern void __ct__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__FRCQ25x_std36allocator_Q213CScreenSprite7Texture_(void*, void*);
 extern void resize__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__FUiQ213CScreenSprite7Texture(void*, int, void*);
@@ -250,7 +250,7 @@ struct SpriteMaterials {
 
 // 0x8012FF64 (116 bytes): construct the vector and fill it with invalid handles.
 void* __ct__13CScreenSpriteFi(void* self, int count) {
-    *(void**)((char*)self + 76) = lbl_802B16E8;
+    *(void**)((char*)self + 76) = __vt__13CScreenSprite;
     SpriteMaterial empty;
     char allocator;
     __ct__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__FRCQ25x_std36allocator_Q213CScreenSprite7Texture_(self, &allocator);
@@ -266,12 +266,12 @@ void* __ct__13CScreenSpriteFi(void* self, int count) {
 extern void clear__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__Fv(void*);
 extern void __dt__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__Fv(void*, int);
 
-// 0x8012FFD8 (212 bytes): __dt__13CScreenSpriteFv — dtor: restore vtable lbl_802B16E8 at
+// 0x8012FFD8 (212 bytes): __dt__13CScreenSpriteFv — dtor: restore vtable __vt__13CScreenSprite at
 // +76, delete valid materials in 12-byte vector, clear/reset/destroy vector,
 // conditionally __builtin_delete(self).
 void __dt__13CScreenSpriteFv(void* self, int flags) {
     SpriteMaterials* entries = (SpriteMaterials*)self;
-    *(void**)((char*)self + 76) = lbl_802B16E8;
+    *(void**)((char*)self + 76) = __vt__13CScreenSprite;
     unsigned int i;
     for (i = 0; i < (unsigned int)entries->Count(); i++) {
         int mat = entries->At(i).handle;

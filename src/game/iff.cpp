@@ -28,7 +28,7 @@ extern void* (*_STDIO_Open)(const char* name, const char* mode);
 extern int (*_STDIO_Seek)(void* stream, int offset, int origin);
 extern int (*lbl_802A6738)(void* stream, void* to, int size);  // read
 extern int (*_STDIO_Close)(void* stream);
-extern char lbl_80309DD8[];  // text of u32ToString
+extern char str_428[];  // text of u32ToString
 }
 
 enum {
@@ -376,10 +376,10 @@ inline int Iff::chunkLength() {
 
 inline const char* Iff::u32ToString(unsigned int id) {
     id = fn_8023DA3C(id);
-    lbl_80309DD8[0] = id;
-    lbl_80309DD8[1] = id >> 8;
-    lbl_80309DD8[2] = id >> 16;
-    lbl_80309DD8[3] = id >> 24;
-    lbl_80309DD8[4] = 0;
-    return lbl_80309DD8;
+    str_428[0] = id;
+    str_428[1] = id >> 8;
+    str_428[2] = id >> 16;
+    str_428[3] = id >> 24;
+    str_428[4] = 0;
+    return str_428;
 }

@@ -5,9 +5,9 @@
 
 
 extern "C" {
-extern const unsigned char lbl_80281238[];
+extern const unsigned char m_ModeHierarchy__Q26Bosses6CMummy[];
 
 const void* ModeHierarchy__Q26Bosses6CMummyCFv() {
-    return lbl_80281238;
+    return m_ModeHierarchy__Q26Bosses6CMummy;
 }
 }

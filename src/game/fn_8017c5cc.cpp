@@ -6,7 +6,7 @@ struct CCollisionSubspace { char header[24]; char* cur; char* begin; char* end; 
 struct Collision104 { int words[26]; };
 extern "C" {
 extern const float lbl_8027A6C4;
-extern const float lbl_8031E400;
+extern const float fPLAYER_MIN_WALL_SLOPE_NORMAL_Y;
 }
 
 int CPlayerObject::HandleFootSphereWALLCollision(CCollision& col, float dt) {
@@ -31,7 +31,7 @@ int CPlayerObject::HandleFootSphereWALLCollision(CCollision& col, float dt) {
             float ny = norm.y;
             if (ny < lbl_8027A6C4) ny = -ny;
             int steep = 0;
-            if (ny < lbl_8031E400) steep = 1;
+            if (ny < fPLAYER_MIN_WALL_SLOPE_NORMAL_Y) steep = 1;
             if (steep != 0) {
                 return CheckForGroundJustBelowFeet(col);
             } else {

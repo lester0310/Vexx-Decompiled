@@ -3,7 +3,7 @@
 
 extern "C" {
 void fn_80006328(int, int, int);
-extern const char* lbl_802A4AE8;    // the name of the effect
+extern const char* s_pClassname__27CMotionBlurFullscreenEffect;    // the name of the effect
 }
 
 // The class table is linked from the retail data section, not emitted here.
@@ -23,7 +23,7 @@ struct CMotionBlurFullscreenEffect : CFullscreenEffect {
 
 // 0x8007B214
 CMotionBlurFullscreenEffect::CMotionBlurFullscreenEffect()
-    : CFullscreenEffect(lbl_802A4AE8), depth(0), unknown40(0), amount(0.64f) {}
+    : CFullscreenEffect(s_pClassname__27CMotionBlurFullscreenEffect), depth(0), unknown40(0), amount(0.64f) {}
 
 // 0x8007B270
 CMotionBlurFullscreenEffect::~CMotionBlurFullscreenEffect() {}

@@ -1,8 +1,8 @@
 #include "morph_stream.hpp"
 
 extern "C" {
-extern MorphSystem* lbl_802A6280;
-extern char lbl_802AF5D8[];
+extern MorphSystem* gGeometryResourceManager;
+extern char __vt__Q25Morph17CMorphTargetsBase[];
 extern const float lbl_8026B008, lbl_8026B00C, lbl_8026B018, lbl_8026B01C, lbl_8026B020;
 void __builtin_vec_delete(void*);
 void __builtin_delete(void*);
@@ -24,12 +24,12 @@ void Update__Q25Morph10CLayerDataFf(MorphLayer* layer, float delta) {
 }
 
 void __dt__Q25Morph17CMorphTargetsBaseFv(MorphTargets* self, int flags) {
-    self->table = lbl_802AF5D8;
+    self->table = __vt__Q25Morph17CMorphTargetsBase;
     if (self->indices) __builtin_vec_delete(self->indices);
     self->indices = 0;
     if (self->ranges) __builtin_vec_delete(self->ranges);
     self->ranges = 0;
-    CacheManager* manager = lbl_802A6280->manager;
+    CacheManager* manager = gGeometryResourceManager->manager;
     void* handle = self->handle;
     unsigned count = self->count;
     if (handle) {

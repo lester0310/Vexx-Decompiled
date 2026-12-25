@@ -5,10 +5,10 @@
 
 extern "C" {
 extern const CActorModeInfo m_ModeTable__10CYabuGuard[];
-extern const CActorModeInfoList lbl_802866AC;
+extern const CActorModeInfoList m_ModeHierarchy__10CYabuGuard;
 extern const CProperty MemberProperties__10CYabuGuard[];
 extern const int FlankAnimationOverlays__23_unnamed_YabuGuard_cpp_[2];
-extern const void* const lbl_802CDC48[];  // the method table of CYabuGuard
+extern const void* const __vt__10CYabuGuard[];  // the method table of CYabuGuard
 extern int lbl_8031ECD8;
 void fn_801C3840(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
 void __dt__9CCreatureFv(CCreature* self);
@@ -27,7 +27,7 @@ const CActorModeInfo* CYabuGuard::ModeTable() const {
 
 // 0x801E37C8 (12 bytes)
 const CActorModeInfoList* CYabuGuard::ModeHierarchy() const {
-    return &lbl_802866AC;
+    return &m_ModeHierarchy__10CYabuGuard;
 }
 
 extern "C" {
@@ -65,7 +65,7 @@ void ExitPullAxe__10CYabuGuardFR6CActor(CYabuGuard& guard) {
 
 // 0x801E3894 (48 bytes)
 void __dt__10CYabuGuardFv(CYabuGuard* self) {
-    SetMethodTable(self, lbl_802CDC48);
+    SetMethodTable(self, __vt__10CYabuGuard);
     __dt__9CCreatureFv(self);
 }
 
@@ -73,7 +73,7 @@ void __dt__10CYabuGuardFv(CYabuGuard* self) {
 CYabuGuard* Make__10CYabuGuardFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
     CYabuGuard* guard = static_cast<CYabuGuard*>(operator new(1416));
     fn_801C3840(guard, name, className, geometryFileName);
-    SetMethodTable(guard, lbl_802CDC48);
+    SetMethodTable(guard, __vt__10CYabuGuard);
     guard->m_swingElapsed = 0.0f;
     guard->m_swingTime = 0.0f;
     guard->m_swingProbability = 0.0f;

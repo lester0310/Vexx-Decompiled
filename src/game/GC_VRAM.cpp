@@ -76,7 +76,7 @@ struct TextureMemory {
 extern "C" {
 extern TextureMemory* s_pVRAM __asm__("lbl_8029CAE8");
 extern f32 s_LODBias __asm__("lbl_8029CAEC");
-extern const BitmapFormatInfo s_FormatInfo[] __asm__("lbl_80270420");
+extern const BitmapFormatInfo s_FormatInfo[] __asm__("s_Format__8x_bitmap");
 
 int ENG_GetAlphaBlendEnable(void);
 void DCFlushRange(void*, u32) __asm__("DCFlushRange");

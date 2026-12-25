@@ -9,15 +9,15 @@ extern "C" {
 extern const float lbl_8027D584, lbl_8027D93C, lbl_8027D940, lbl_80280FD4, lbl_80281010;    // all 0.0f
 extern const float noLevel __asm__("lbl_80280FD4");      // the same 0.0f; with one name the compiler joins two loads that retail keeps apart
 extern const char lbl_8027D734[];       // "MinigameShadowVexx"
-extern char lbl_802B61D8[];
-extern char lbl_802B6500[];
+extern char __vt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_[];
+extern char __vt__Q28MiniGame12CRingsGameAI[];
 extern char lbl_802B6C30[];
-extern char lbl_802B6C78[];
-extern char lbl_802B6CC0[];
+extern char __vt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHold[];
+extern char __vt__Q28MiniGame13CRumbleGameAI[];
 extern char lbl_802B6FE8[];
-extern char lbl_802B76C0[];
+extern char __vt__13CTextIterator[];
 extern char lbl_802B8968[];
-extern char lbl_802B92C8[];
+extern char __vt__15CSkyColorSphere[];
 
 void push_back__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FRCQ213CPlayerObject18PendingButtonPress(PairVector* self, const PairVector::Item& value) {
     if (self->capacity <= self->last)
@@ -114,12 +114,12 @@ void __dt__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13
 void Setup__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(WaitingActor* self) {
     fn_801F068C(self);
     StateOwner* state = static_cast<StateOwner*>(__nw__FUi(sizeof(StateOwner)));
-    state->table = lbl_802B6C78;
+    state->table = __vt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHold;
     AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, state);
 }
 
 void __dt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(TableActor* self, int flags) {
-    self->table = lbl_802B61D8;
+    self->table = __vt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_;
     __dt__Q28MiniGame17CJinxedMiniGameAIFv(self, flags);
 }
 
@@ -135,7 +135,7 @@ void Setup__Q28MiniGame12CRingsGameAIFv(WaitingActor* self) {
 }
 
 void __dt__Q28MiniGame12CRingsGameAIFv(TableActor* self, int flags) {
-    self->table = lbl_802B6500;
+    self->table = __vt__Q28MiniGame12CRingsGameAI;
     __dt__Q28MiniGame17CJinxedMiniGameAIFv(self, flags);
 }
 
@@ -162,7 +162,7 @@ int fn_80252C80(void*, StageActor* actor) {
 void fn_80252CEC() {}
 
 void __dt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFv(StateTable* self, int flags) {
-    self->table = lbl_802B6C78;
+    self->table = __vt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHold;
     __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(self, flags);
 }
 
@@ -220,7 +220,7 @@ void Setup__Q28MiniGame13CRumbleGameAIFv(WaitingActor* self) {
 }
 
 void __dt__Q28MiniGame13CRumbleGameAIFv(TableActor* self, int flags) {
-    self->table = lbl_802B6CC0;
+    self->table = __vt__Q28MiniGame13CRumbleGameAI;
     __dt__Q28MiniGame17CJinxedMiniGameAIFv(self, flags);
 }
 
@@ -274,7 +274,7 @@ void fn_80253244() {}
 void fn_80253248(int* first, int* last, const int& value) { Fill(first, last, value); }
 
 void fn_80253268(RouteActor* self, int flags) {
-    self->table = lbl_802B76C0;
+    self->table = __vt__13CTextIterator;
     __dt__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__Fv(self->route, 2);
     __dt__6CActorFv(self, flags);
 }
@@ -336,7 +336,7 @@ void fn_802536E4(TableActor* self, int flags) {
 }
 
 void fn_80253714(TableActor* self, int flags) {
-    self->table = lbl_802B92C8;
+    self->table = __vt__15CSkyColorSphere;
     __dt__9CBackdropFv(self, flags);
 }
 

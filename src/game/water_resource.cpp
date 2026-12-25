@@ -137,14 +137,14 @@ void Render__18CWaterMeshResourceFPC7matrix4fPCQ25x_std56vector_P10CAnimTimer_Q2
 int __ct__10CWaterMeshFv(void* memory) {
     WaterMesh* self = static_cast<WaterMesh*>(memory);
     __ct__14CWaterMeshBaseFv(self);
-    self->table = &lbl_802D1D80;
+    self->table = &__vt__10CWaterMesh;
     self->resource = __ct__18CWaterMeshResourceFP10CWaterMesh(static_cast<WaterResource*>(operator new(336)), self);
     self->resource->references++;
     return reinterpret_cast<int>(self);
 }
 
 void __dt__10CWaterMeshFv(Argument0_fn_801FBD8C* argument0, int argument1) {
-    argument0->field88 = reinterpret_cast<int>(&lbl_802D1D80);
+    argument0->field88 = reinterpret_cast<int>(&__vt__10CWaterMesh);
     __dt__14CWaterMeshBaseFv(argument0, argument1);
 }
 
@@ -155,7 +155,7 @@ void Load__10CWaterMeshFP3IffSc(WaterMesh* self, int argument1, int argument2) {
 
 WaterResource* __ct__18CWaterMeshResourceFP3IffP10CWaterMeshSc(WaterResource* self, int argument1, void* mesh, int argument3) {
     __ct__22CWaterMeshBaseResourceFP3IffP14CWaterMeshBase(self, argument1, mesh, argument3);
-    *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 312) = &lbl_802D1F38;
+    *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 312) = &__vt__18CWaterMeshResource;
     self->flags = 0x100001;
     self->current = self->vertices;
     Load__18CWaterMeshResourceFP3IffSc(self, argument1, argument3);
@@ -164,14 +164,14 @@ WaterResource* __ct__18CWaterMeshResourceFP3IffP10CWaterMeshSc(WaterResource* se
 
 WaterResource* __ct__18CWaterMeshResourceFP10CWaterMesh(WaterResource* self, void* mesh) {
     __ct__22CWaterMeshBaseResourceFP14CWaterMeshBase(self, mesh);
-    *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 312) = &lbl_802D1F38;
+    *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 312) = &__vt__18CWaterMeshResource;
     self->flags = 0x100001;
     self->current = self->vertices;
     return self;
 }
 
 void __dt__18CWaterMeshResourceFv(WaterResource* self, int flags) {
-    *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 312) = &lbl_802D1F38;
+    *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 312) = &__vt__18CWaterMeshResource;
     if (self->vertices) __builtin_vec_delete(self->vertices);
     self->vertices = 0;
     __dt__22CWaterMeshBaseResourceFv(self, flags);

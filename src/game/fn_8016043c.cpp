@@ -5,7 +5,7 @@ struct Vec3 {
 
 extern "C" {
 extern char m_dynamic_cast_info__13CPlayerObject;
-extern void* lbl_802A79F8;
+extern void* m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage;
 
 
 void GetHotPoint__6CActorCFiR7matrix4(void*, int, Matrix4&);
@@ -55,12 +55,12 @@ void Apply__33CLinkEventToApplyJinxAttackDamageCFP6CActorP6CActorP6CActor(char* 
     char* player = DynamicCastPlayer(actor);
     if (player != 0) {
         char* sub = self + 0x2C;
-        void* saved = lbl_802A79F8;
+        void* saved = m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage;
         void* value = (*(int*)(sub + 0x24) == 0) ? *(void**)(sub + 0x20) : 0;
         int index = *(short*)(self + 32);
-        lbl_802A79F8 = value;
+        m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage = value;
         ApplyPlayerAttack__13CPlayerAttackCFRC7vector3R13CPlayerObjecti(sub, &pos, player, index);
-        lbl_802A79F8 = saved;
+        m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage = saved;
     } else {
         char* sub = self + 0x2C;
         int flag = 1;

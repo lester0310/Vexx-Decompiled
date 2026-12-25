@@ -247,8 +247,8 @@ extern "C" {
 extern CGame* _g_Game;
 extern CTextureResourceManager* _gTextureResourceManager;
 extern CAnimResourceManager* _gAnimResourceManager;
-extern CMeshResourceManager* lbl_802A6280;
-extern CSkeletonResourceManager* lbl_802A6288;
+extern CMeshResourceManager* gGeometryResourceManager;
+extern CSkeletonResourceManager* gMorphResourceManager;
 extern CResourceCacheManager* _gResourceCacheManager;
 extern void* lbl_802A629C;
 extern CDebugIF lbl_80309C00;
@@ -258,7 +258,7 @@ extern int (*_STDIO_FileLength)(void* file);
 extern void (*lbl_802A6738)(void* file, void* data, int length);
 extern void (*_STDIO_Close)(void* file);
 extern int (*_STDIO_FileExists)(const char* name);
-extern void (*lbl_802A6758)();
+extern void (*_STDIO_Synchronize)();
 void fn_800AB7F8(void* self, int);
 AudioInstance* AAA_GetDefaultAudioInstance(int number);
 int AAA_IsNotPrecacheCandidate(int number);
@@ -484,7 +484,7 @@ void CPreCacheManager::LoadPreCacheFiles(const x_std::strings& files_) {
             }
             _g_Game->KeepAlive();
             fn_800AB7F8(lbl_802A629C, 1);
-            lbl_802A6758();
+            _STDIO_Synchronize();
         }
         _g_Game->treeFiles->SetFileExistsBehavior(true);
         if (isMounted && FileExists(treePath))
@@ -541,7 +541,7 @@ void CPreCacheManager::LoadSoundResource(const x_std::string& name) {
     } else {
         _g_Game->LogWarning("Bad sound pre-cache entry.[%s] ", name.data);
     }
-    lbl_802A6758();
+    _STDIO_Synchronize();
     ++loaded[7];
 }
 
@@ -675,7 +675,7 @@ inline void CPreCacheManager::LoadTexture(const x_std::string& name) {
 
 // 0x80055CD8 (108 bytes): LoadGeometryResource__16CPreCacheManagerFRCQ25x_std6string
 inline void CPreCacheManager::LoadMesh(const x_std::string& name) {
-    CMeshResourceManager::Handle handle = lbl_802A6280->Get(name.data, 0, 0, 0);
+    CMeshResourceManager::Handle handle = gGeometryResourceManager->Get(name.data, 0, 0, 0);
     meshes.push_back(handle);
     ++loaded[kMesh];
 }
@@ -689,7 +689,7 @@ inline void CPreCacheManager::LoadAnim(const x_std::string& name) {
 
 // 0x80055DA4 (96 bytes): LoadMorphResource__16CPreCacheManagerFRCQ25x_std6string
 inline void CPreCacheManager::LoadSkeleton(const x_std::string& name) {
-    CSkeletonResourceManager::Handle handle = lbl_802A6288->Get(name.data);
+    CSkeletonResourceManager::Handle handle = gMorphResourceManager->Get(name.data);
     skeletons.push_back(handle);
     ++loaded[kSkeleton];
 }

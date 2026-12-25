@@ -53,7 +53,7 @@ extern float lbl_8032084C;
 extern const float lbl_8027DF90;
 extern const float lbl_8027DF94; // 0.0f
 extern const float lbl_8027DF98;
-extern void* lbl_802B79D8;
+extern void* __vt__16CVexxTextMessage;
 extern void* m_EmptyData__Q25x_std6string;
 
 void __ct__6CActorFv_800BA1C4(void* self);
@@ -77,7 +77,7 @@ void* __ct__16CVexxTextMessageFPCc5colorP6CActoriiifPC5color(
 {
     __ct__6CActorFv_800BA1C4(self);
 
-    self->f260 = &lbl_802B79D8;
+    self->f260 = &__vt__16CVexxTextMessage;
     __t8safe_ptr1Z6CActor(self->f268);
 
     self->f29C = lbl_8027DF90;

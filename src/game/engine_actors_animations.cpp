@@ -687,7 +687,7 @@ public:
 
 extern "C" {
 extern MaterialManager* _g_pMaterialManager;
-extern void* lbl_802D2C08[];
+extern void* __vt__15CStaticMeshBase[];
 void __ct__5CMeshFP13CMeshResource(CStaticMeshBase*, StaticMeshResource*);
 
 // 0x8020D2E4: turns the glow of a chain of parts on or off
@@ -710,7 +710,7 @@ void SetMaterialVisibility__15CStaticMeshBaseFif(CStaticMeshBase* self, int part
 CStaticMeshBase* __ct__15CStaticMeshBaseFP13CMeshResource(CStaticMeshBase* self, StaticMeshResource* resource) {
     __ct__5CMeshFP13CMeshResource(self, resource);
     self->resource = resource;
-    *reinterpret_cast<void***>(&self->unknown8[80]) = lbl_802D2C08;
+    *reinterpret_cast<void***>(&self->unknown8[80]) = __vt__15CStaticMeshBase;
     return self;
 }
 

@@ -48,7 +48,7 @@ char* ModeTable__7CTikTokCFv() {
 
 // 0x801E13E4 (12 bytes)
 char* ModeHierarchy__7CTikTokCFv() {
-    return lbl_80286348;
+    return m_ModeHierarchy__7CTikTok;
 }
 
 // 0x801E13F0 (32 bytes)
@@ -68,7 +68,7 @@ void ExitIgnite__7CTikTokFR6CActor(Creature* self) {
 
 // 0x801E1450 (48 bytes)
 void __dt__7CTikTokFv(CreatureTable* self) {
-    self->table = lbl_802CC160;
+    self->table = __vt__7CTikTok;
     __dt__9CCreatureFv(self);
 }
 }

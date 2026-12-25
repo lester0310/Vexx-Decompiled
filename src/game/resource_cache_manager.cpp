@@ -103,7 +103,7 @@ void fn_8023B660(void*);
 int fn_800AB7F8(CMemoryManager*, int);
 extern CResourceCacheManager* _gResourceCacheManager;
 extern ResourceTable* _gTextureResourceManager;
-extern ResourceTable* lbl_802A6280;  // manager of the meshes
+extern ResourceTable* gGeometryResourceManager;  // manager of the meshes
 extern ResourceTable* _gAnimResourceManager;
 extern CMemoryManager* gResourceMemoryHeap;
 extern CMemoryManager* lbl_802A629C;  // the memory for textures
@@ -140,7 +140,7 @@ void RegisterTextureResource__21CResourceCacheManagerFUi(unsigned int index) {
 // The same for a mesh.
 void RegisterGeometryResource__21CResourceCacheManagerFUi(unsigned int index) {
     if (_gResourceCacheManager->enabled) {
-        MeshHandle handle(index, lbl_802A6280);
+        MeshHandle handle(index, gGeometryResourceManager);
         for (unsigned int i = 0; i < _gResourceCacheManager->meshes.size(); i++)
             if (_gResourceCacheManager->meshes[i].index == index)
                 return;
@@ -172,7 +172,7 @@ void FlushAnyResourcesNotInThePreCacheLists__21CResourceCacheManagerFP6CLevel(CR
         }
     }
     for (i = 0; i < _gResourceCacheManager->meshes.size(); i++) {
-        ResourceEntry entry = GetMeshEntry(lbl_802A6280, self->meshes[i].index);
+        ResourceEntry entry = GetMeshEntry(gGeometryResourceManager, self->meshes[i].index);
         if (!IsPreCached(level, entry)) {
             erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FP37TResourceHandle_18CGeometryResources_(&self->meshes, self->meshes.begin() + i);
             flushed++;
@@ -299,7 +299,7 @@ int FreeFirstBigEnoughTextureResource__21CResourceCacheManagerFUiUi(CResourceCac
 int FreeFirstBigEnoughGeometryResource__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used) {
     for (unsigned int i = 0; i < self->meshes.size(); i++) {
         MeshHandle& handle = self->meshes[i];
-        if (lbl_802A6280->At(handle.index).references == 1)
+        if (gGeometryResourceManager->At(handle.index).references == 1)
             if (GetMeshEntry(handle.table, handle.index).word8 + used > size) {
                 erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FP37TResourceHandle_18CGeometryResources_(&self->meshes, self->meshes.begin() + i);
                 return 1;
@@ -345,7 +345,7 @@ int FreeUnreferencedTextureResourcesUntilDone__21CResourceCacheManagerFUiUi(CRes
 
 int FreeUnreferencedGeometryResourcesUntilDone__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used) {
     for (unsigned int i = 0; i < self->meshes.size(); i++) {
-        if (lbl_802A6280->At(_gResourceCacheManager->meshes[i].index).references == 1) {
+        if (gGeometryResourceManager->At(_gResourceCacheManager->meshes[i].index).references == 1) {
             erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FP37TResourceHandle_18CGeometryResources_(&self->meshes, self->meshes.begin() + i);
             i--;
             if (MemoryInUse() - used > size)

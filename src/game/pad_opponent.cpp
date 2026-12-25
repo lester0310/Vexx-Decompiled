@@ -32,7 +32,7 @@ void fn_801F0634(int construct, int priority) {
 
 // 0x801F065C (48 bytes)
 void __dt__Q28MiniGame17CJinxedMiniGameAIFv(PadOpponent* self, int mode) {
-    self->table = lbl_802D0F08;
+    self->table = __vt__Q28MiniGame17CJinxedMiniGameAI;
     __dt__11CBaseVexxAIFv(self, mode);
 }
 

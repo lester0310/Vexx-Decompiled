@@ -289,7 +289,7 @@ extern int (*_STDIO_Open)(const char* name, const char* mode);
 extern int (*_STDIO_Seek)(int file, int offset, int origin);
 extern int (*lbl_802A6738)(int file, void* to, int size);       // _STDIO_Read
 extern int (*_STDIO_Close)(int file);
-extern void (*lbl_802A6758)();                                  // called before each movie frame
+extern void (*_STDIO_Synchronize)();                                  // called before each movie frame
 void fn_80013FC4(int, float);
 void fn_800142B8(int);
 void VRAM_SetLODBias__Ff(float);
@@ -1182,7 +1182,7 @@ public:
     vector3 offset;                         // 988
 };
 extern "C" {
-extern char* lbl_802A7F90;                  // work memory of the skinning code
+extern char* s_pSkinFifo__12CDynamicMesh;                  // work memory of the skinning code
 extern int lbl_802A7F94, lbl_802A7F98;
 void __ct__16CDynamicMeshBaseFP13CMeshResource(CDynamicMesh*);
 void __dt__16CDynamicMeshBaseFv(CDynamicMesh*, int);

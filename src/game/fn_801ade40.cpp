@@ -19,7 +19,7 @@
 //    is scheduled ahead of `addi r3`.
 
 extern "C" {
-extern char lbl_802B9FD0;
+extern char __vt__23CMiniGameCameraBehavior;
 extern const float lbl_80281168;
 extern float lbl_8028116C;
 void* __ct__15CCameraBehaviorFPCcPCcPCc(void* self);
@@ -37,7 +37,7 @@ void* __ct__23CMiniGameCameraBehaviorFPCcPCcPCc(char* self) {
     float v = lbl_80281168;
     float* pw = &lbl_8028116C;
     do {
-        void* pv = &lbl_802B9FD0;
+        void* pv = &__vt__23CMiniGameCameraBehavior;
         do {
             int zero = 0;
             *(float*)(self + 0x2d0) = v;

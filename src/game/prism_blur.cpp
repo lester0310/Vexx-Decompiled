@@ -14,7 +14,7 @@ int Alloc__31CPrismEdgedBlurFullscreenEffectFv() {
 int __ct__34CPrismEdgedBlurFullscreenEffectPS2Fv(Argument0_fn_801F2468* argument0) {
     __ct__31CPrismEdgedBlurFullscreenEffectFv(argument0);
     argument0->field56 = 0;
-    argument0->field32 = reinterpret_cast<int>(&lbl_802D1638);
+    argument0->field32 = reinterpret_cast<int>(&__vt__34CPrismEdgedBlurFullscreenEffectPS2);
     x_printf__FPCce(lbl_80287CE8);
     argument0->field40 = ENG_GetRenderTarget__Fv();
     if (lbl_802A7E40 == 0) {
@@ -26,7 +26,7 @@ int __ct__34CPrismEdgedBlurFullscreenEffectPS2Fv(Argument0_fn_801F2468* argument
 
 // 0x801F24E0 (112 bytes)
 void __dt__34CPrismEdgedBlurFullscreenEffectPS2Fv(Argument0_fn_801F24E0* argument0, int argument1) {
-    argument0->field32 = reinterpret_cast<int>(&lbl_802D1638);
+    argument0->field32 = reinterpret_cast<int>(&__vt__34CPrismEdgedBlurFullscreenEffectPS2);
     if (lbl_802A7E40 == 0) {
         fn_801F6D08();
     }

@@ -7,20 +7,20 @@ extern void __dt__13CEventCounterFv(void*, unsigned int);
 extern void __builtin_delete(void*);
 extern int x_stricmp__FPCcT0(const char*, const char*);
 extern void Reset__13CEventCounterFv(void*);
-extern void* lbl_802A6608;
+extern void* m_GlobalList__13CEventCounter;
 
 // 0x8012E68C (88 bytes): __ct__13CEventCounterFPCcP13CEventCounter — save the current head of the
-// lbl_802A6608 list into self+20, clear the fields, link self as the
+// m_GlobalList__13CEventCounter list into self+20, clear the fields, link self as the
 // new head, then call Reset__13CEventCounterFv; return self.
 void* __ct__13CEventCounterFPCcP13CEventCounter(void* self, void* a, void* b) {
-    void* old = lbl_802A6608;
+    void* old = m_GlobalList__13CEventCounter;
     *(void**)((char*)self + 4) = a;
     *(void**)((char*)self + 8) = b;
     *(int*)((char*)self + 12) = 0;
     *(int*)((char*)self + 16) = 0;
     *(int*)self = 0;
     *(void**)((char*)self + 20) = old;
-    lbl_802A6608 = self;
+    m_GlobalList__13CEventCounter = self;
     Reset__13CEventCounterFv(self);
     return self;
 }
@@ -37,14 +37,14 @@ void __dt__13CEventCounterFv(void* self, unsigned int flags) {
 }
 
 // 0x8012E724 (88 bytes): RemoveFromGlobalList__13CEventCounterFP13CEventCounter — unlink self from the
-// lbl_802A6608 singly-linked list (next pointer at +20).
+// m_GlobalList__13CEventCounter singly-linked list (next pointer at +20).
 void RemoveFromGlobalList__13CEventCounterFP13CEventCounter(void* self) {
-    void* head = lbl_802A6608;
+    void* head = m_GlobalList__13CEventCounter;
     if (head == 0) {
         return;
     }
     if (head == self) {
-        lbl_802A6608 = *(void**)((char*)self + 20);
+        m_GlobalList__13CEventCounter = *(void**)((char*)self + 20);
         return;
     }
     void* cur = head;

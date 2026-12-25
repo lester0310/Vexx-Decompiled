@@ -390,9 +390,9 @@ void erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50
 void erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUiUi(x_std::vector<Pair>*, unsigned int, unsigned int);
 void reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(x_std::vector<int>*, unsigned int);
 extern const char lbl_802AA670[];
-extern const char lbl_802AA718[];
+extern const char __vt__38TResourceManager_18CGeometryResources_[];
 extern const char lbl_802AA988[];
-extern const char lbl_802AAA48[];
+extern const char __vt__27TResourceManager_8x_bitmap_[];
 void x_sincos__FfRfRf(float, float&, float&);
 Quaternion fn_8022FEF8(const Quaternion&, const Quaternion&);
 extern const char lbl_80266400[];
@@ -1523,7 +1523,7 @@ bool fn_8023A110(ResourceTable* self, unsigned int index, void (**callback)(void
 }
 
 TableParts* fn_8023A1E4(TableParts* self, void* loader, unsigned int count, void* receive) {
-    self->table = lbl_802AA718;
+    self->table = __vt__38TResourceManager_18CGeometryResources_;
     new (reinterpret_cast<x_std::InPlace*>(self)) TableStart(loader, receive);
     fn_80228648(&self->entries, count);
     emptyFront(&self->requests);
@@ -1534,7 +1534,7 @@ TableParts* fn_8023A1E4(TableParts* self, void* loader, unsigned int count, void
 }
 
 void fn_8023A378(TableParts* self, int flags) {
-    self->table = lbl_802AA718;
+    self->table = __vt__38TResourceManager_18CGeometryResources_;
     for (unsigned int i = 0; i < self->entries.size(); ++i) {
         ResourceEntry& entry = self->entries.first[i];
         if (!entry.Is(kResourceFailed)) {
@@ -1922,7 +1922,7 @@ bool fn_8023C114(ResourceTable* self, unsigned int index, void (**callback)(void
 }
 
 TableParts* fn_8023C1E8(TableParts* self, void* loader, unsigned int count, void* receive) {
-    self->table = lbl_802AAA48;
+    self->table = __vt__27TResourceManager_8x_bitmap_;
     new (reinterpret_cast<x_std::InPlace*>(self)) TableStart(loader, receive);
     fn_80228648(&self->entries, count);
     emptyFront(&self->requests);
@@ -1933,7 +1933,7 @@ TableParts* fn_8023C1E8(TableParts* self, void* loader, unsigned int count, void
 }
 
 void fn_8023C37C(TableParts* self, int flags) {
-    self->table = lbl_802AAA48;
+    self->table = __vt__27TResourceManager_8x_bitmap_;
     for (unsigned int i = 0; i < self->entries.size(); ++i) {
         ResourceEntry& entry = self->entries.first[i];
         if (!entry.Is(kResourceFailed)) {

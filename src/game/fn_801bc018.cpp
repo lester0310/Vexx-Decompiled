@@ -7,9 +7,9 @@
 
 extern "C" {
 extern float lbl_80282C68;
-extern char lbl_802BCBD8[];
-extern char lbl_802BF200[];
-extern char lbl_802C06E8[];
+extern char __vt__Q26Bosses12CNormalYabu2[];
+extern char __vt__Q26Bosses15CBaseNormalYabu[];
+extern char __vt__Q26Bosses9CBaseYabu[];
 
 void __ct__9CCreatureFPCcPCcPCc(void*);
 void fn_80254CC8(void*, void*);
@@ -26,14 +26,14 @@ void* fn_801BC018(void* self, void* arg2, void* arg3, void* arg4) {
 
     __ct__9CCreatureFPCcPCcPCc(self);
     do { } while (0);
-    *reinterpret_cast<void**>(p + 0x260) = lbl_802C06E8;
+    *reinterpret_cast<void**>(p + 0x260) = __vt__Q26Bosses9CBaseYabu;
 
     int* q = buf + 4;
     int* pb = buf;
     for (int i = 0; i < 6; i++) {
     }
 
-    *reinterpret_cast<void**>(p + 0x260) = lbl_802BF200;
+    *reinterpret_cast<void**>(p + 0x260) = __vt__Q26Bosses15CBaseNormalYabu;
     *reinterpret_cast<int*>(p + 0x5C8) = 0;
     *reinterpret_cast<unsigned char*>(p + 0x3AF) = 0;
     int one = 1;
@@ -58,7 +58,7 @@ void* fn_801BC018(void* self, void* arg2, void* arg3, void* arg4) {
     *reinterpret_cast<int*>(p + 0x44) = flags;
     pp[1] = 0;
     *reinterpret_cast<int*>(p + 0x60C) = 0;
-    *reinterpret_cast<void**>(p + 0x260) = lbl_802BCBD8;
+    *reinterpret_cast<void**>(p + 0x260) = __vt__Q26Bosses12CNormalYabu2;
     fn_80254E00(p + 0x610, 6, pp, q);
 
     *reinterpret_cast<int*>(p + 0x620) = 0;

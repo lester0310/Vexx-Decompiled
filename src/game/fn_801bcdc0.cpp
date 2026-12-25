@@ -3,9 +3,9 @@
 // Symbol: ModeHierarchy__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithCFv
 
 extern "C" {
-extern const unsigned char lbl_802820B4[];
+extern const unsigned char m_ModeHierarchy__Q36Bosses15CBaseNormalYabu17CYabuShadowWraith[];
 
 const void* ModeHierarchy__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithCFv() {
-    return lbl_802820B4;
+    return m_ModeHierarchy__Q36Bosses15CBaseNormalYabu17CYabuShadowWraith;
 }
 }

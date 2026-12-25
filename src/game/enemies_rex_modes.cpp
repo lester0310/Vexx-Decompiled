@@ -8,25 +8,25 @@ extern "C" {
 void fn_801DB414(int construct, int priority) {
     if (priority == 0xFFFF && construct != 0) {
         lbl_8031EC88 = 0;
-        lbl_8031EC8C = Square(5.0f);
-        lbl_8031EC90 = Square(6.0f);
+        HIDE_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_ = Square(5.0f);
+        REAPPEAR_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_ = Square(6.0f);
     }
 }
 
 // 0x801DB464 (12 bytes)
 const char* ModeTable__17CBaseShadowWraithCFv() {
-    return lbl_80285730;
+    return m_ModeTable__17CBaseShadowWraith;
 }
 
 // 0x801DB470 (12 bytes)
 const char* ModeHierarchy__17CBaseShadowWraithCFv() {
-    return lbl_80285728;
+    return m_ModeHierarchy__17CBaseShadowWraith;
 }
 
 // 0x801DB47C (132 bytes)
 RexTable* __ct__17CBaseShadowWraithFPCcPCcPCc(RexTable* self, int type, int name, int file) {
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
-    self->table = lbl_802CA010;
+    self->table = __vt__17CBaseShadowWraith;
     self->lastVelocity.Set(0.0f, 0.0f, 0.0f);
     self->velocity.Set(0.0f, 0.0f, 0.0f);
     self->prey = 0;
@@ -38,7 +38,7 @@ RexTable* __ct__17CBaseShadowWraithFPCcPCcPCc(RexTable* self, int type, int name
 
 // 0x801DB500 (48 bytes)
 void __dt__17CBaseShadowWraithFv(CreatureTable* self) {
-    self->table = lbl_802CA010;
+    self->table = __vt__17CBaseShadowWraith;
     __dt__9CCreatureFv(self);
 }
 
@@ -93,11 +93,11 @@ void ExitAttackMode__17CBaseShadowWraithFv(Creature* self) {
 
 // 0x801DB794 (12 bytes)
 const char* ModeTable__13CShadowWraithCFv() {
-    return lbl_8028579C;
+    return m_ModeTable__13CShadowWraith;
 }
 
 // 0x801DB7A0 (12 bytes)
 const char* ModeHierarchy__13CShadowWraithCFv() {
-    return lbl_80285794;
+    return m_ModeHierarchy__13CShadowWraith;
 }
 }

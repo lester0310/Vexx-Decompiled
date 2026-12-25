@@ -8,7 +8,7 @@
 
 extern "C" {
 float fn_80196DEC(CPlayerObject*, void*);
-extern float lbl_802A7B04;
+extern float fPLAYER_POLE_CLIMB_TURN_DEGS_PER_SECOND;
 
 static inline void DispatchVtbl(CPlayerObject* self, int code) {
     self->SetMode(code);
@@ -45,7 +45,7 @@ void CPlayerObject::PoleClimbAdvance(CActor& actor, float dt) {
     }
 
     if (arate > 0.3f) {
-        self->TurnPlayerByRadians(rate * (lbl_802A7B04 * 0.017453292f) * dt);
+        self->TurnPlayerByRadians(rate * (fPLAYER_POLE_CLIMB_TURN_DEGS_PER_SECOND * 0.017453292f) * dt);
 
         vector3 v8 = self->PositionBetweenHandsOnPole();
         vector3 v9 = v8;

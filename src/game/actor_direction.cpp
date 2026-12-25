@@ -41,7 +41,7 @@ extern "C" {
 void fn_800D6524(DirectionActor*);
 int Update__18CMachineConnectionFv(void*);
 extern const float lbl_80267CA0, lbl_80267CA4;
-extern DirectionVector lbl_80309FAC;
+extern DirectionVector m_Forward__6CActor;
 DirectionVector LocalPosition__6CActorCFRC7vector3(const DirectionActor*, const DirectionVector&);
 DirectionVector UnscaledWorldDirection__6CActorCFRC7vector3(const DirectionActor*, const DirectionVector&);
 float fn_800D55C8(const DirectionActor*, float, float);
@@ -68,7 +68,7 @@ int IsFacing__6CActorCFRC7vector3(const DirectionActor* a, const DirectionVector
 }
 
 int ApplyPosition__22CLinkEventToSpawnActorCFR7vector3PC6CActor(const DirectionActor* a, const DirectionVector& point) {
-    DirectionVector forward = UnscaledWorldDirection__6CActorCFRC7vector3(a, lbl_80309FAC);
+    DirectionVector forward = UnscaledWorldDirection__6CActorCFRC7vector3(a, m_Forward__6CActor);
     forward.y = lbl_80267CA4;
     return forward.dot(point - a->getPosition()) > lbl_80267CA4;
 }

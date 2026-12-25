@@ -21,7 +21,7 @@ extern CGame* _g_JinxedGame;
 
 extern "C" {
 extern char* m_EmptyData__Q25x_std6string;
-extern char lbl_802B7348[];
+extern char __vt__Q28MiniGame17CRingsGameReferee[];
 extern const char lbl_80273C84[];
 
 void __ct__Q28MiniGame16CMiniGameRefereeFUi(void* self, int type);
@@ -66,7 +66,7 @@ struct CDerivedActor {
 
 extern "C" CDerivedActor* __ct__Q28MiniGame17CRingsGameRefereeFv(CDerivedActor* self) {
     __ct__Q28MiniGame16CMiniGameRefereeFUi(self, 3);
-    self->m_vtable = lbl_802B7348;
+    self->m_vtable = __vt__Q28MiniGame17CRingsGameReferee;
     self->m_name = m_EmptyData__Q25x_std6string;
     SafeActorPtr* p = self->m_actors;
     int i = 3;

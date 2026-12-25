@@ -8,7 +8,7 @@ extern "C" {
 ClingerTable* Make__11CHobbleTrodFPCcPCcPCc(int type, int name, int file) {
     ClingerTable* self = static_cast<ClingerTable*>(operator new(sizeof(ClingerTable)));
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
-    self->table = lbl_802C6418;
+    self->table = __vt__11CHobbleTrod;
     constructPointer(&self->joint, 0);
     self->blocked = 0;
     self->waits = 0;

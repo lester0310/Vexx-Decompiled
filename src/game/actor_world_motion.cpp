@@ -1,9 +1,9 @@
 // CActor: region callbacks, directions in the world, movement and rendering.
 #include "game/actor.hpp"
 
-extern const vector3 lbl_80309FAC, lbl_80309FB8, m_Rightward__6CActor, lbl_80309FD0, m_Upward__6CActor;
+extern const vector3 m_Forward__6CActor, m_Backward__6CActor, m_Rightward__6CActor, m_Leftward__6CActor, m_Upward__6CActor;
 extern const float lbl_80267C74;
-extern "C" char lbl_80309E5C[];
+extern "C" char NoMotion_12675[];
 extern "C" void __dt__9CAutoSpinFv(void*, int);
 
 int CActor::HandleCollisionFromParticle(CParticle&, const CCollision&) { return 1; }
@@ -16,10 +16,10 @@ void CActor::HandleNudge(unsigned int nudge, float) {
 
 void CActor::fn_800D388C() {}
 
-vector3 CActor::ForwardInWorld() const { return UnscaledWorldDirection(lbl_80309FAC); }
-vector3 CActor::BackwardInWorld() const { return UnscaledWorldDirection(lbl_80309FB8); }
+vector3 CActor::ForwardInWorld() const { return UnscaledWorldDirection(m_Forward__6CActor); }
+vector3 CActor::BackwardInWorld() const { return UnscaledWorldDirection(m_Backward__6CActor); }
 vector3 CActor::RightwardInWorld() const { return UnscaledWorldDirection(m_Rightward__6CActor); }
-vector3 CActor::LeftwardInWorld() const { return UnscaledWorldDirection(lbl_80309FD0); }
+vector3 CActor::LeftwardInWorld() const { return UnscaledWorldDirection(m_Leftward__6CActor); }
 vector3 CActor::UpwardInWorld() const { return UnscaledWorldDirection(m_Upward__6CActor); }
 
 void CActor::HandleExitByActor(CActor& other) {
@@ -49,5 +49,5 @@ void CActor::SetRendered(int isRendered) {
 }
 
 extern "C" void fn_800D3AE0() {
-    __dt__9CAutoSpinFv(lbl_80309E5C, 2);
+    __dt__9CAutoSpinFv(NoMotion_12675, 2);
 }

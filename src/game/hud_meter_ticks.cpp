@@ -1,7 +1,7 @@
 extern "C" {
 extern void* _g_JinxedGame;
 extern const char lbl_80289D44[];
-extern const void* lbl_802A79F0;
+extern const void* m_dynamic_cast_info__8CGameHUD;
 extern const char lbl_8027512C[];
 
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
@@ -19,7 +19,7 @@ static inline void* castHud(void* hud) {
         typedef void* (*GetTI)(void*);
         GetTI getTI = *(GetTI*)(vtable + 0xC);
         void* ti = getTI((char*)hud + offset);
-        const void* targetType = &lbl_802A79F0;
+        const void* targetType = &m_dynamic_cast_info__8CGameHUD;
         if (targetType == ti || (ti != 0 && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(targetType, *(void**)ti) != 0)) {
             isType = 1;
         }

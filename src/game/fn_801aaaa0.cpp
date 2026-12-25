@@ -7,11 +7,11 @@
 extern "C" {
 void __ct__9CBackdropFPCcPCcPCc(void* object);
 void fn_801AAB2C(void* object);
-extern unsigned char lbl_802B95E8[];
+extern unsigned char __vt__10CStarField[];
 
 void* __ct__10CStarFieldFPCcPCcPCc(void* object, void*, void*, void*) {
     __ct__9CBackdropFPCcPCcPCc(object);
-    *(void**)((char*)object + 0x260) = (void*)lbl_802B95E8;
+    *(void**)((char*)object + 0x260) = (void*)__vt__10CStarField;
     fn_801AAB2C(object);
     return object;
 }

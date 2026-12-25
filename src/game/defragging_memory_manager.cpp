@@ -10,7 +10,7 @@ extern int x_memcpy__FPvPCvi(void*, const void*, int);
 static inline int list_iter_neq(void* a, void* b) {
     return a != b;
 }
-extern char lbl_802B1648[];
+extern char __vt__24CDefraggingMemoryManager[];
 extern void Report__24CDefraggingMemoryManagerCFv(void*);
 extern void __builtin_vec_delete(void*);
 extern void __dt__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__Fv(void*, int);
@@ -22,7 +22,7 @@ extern int lbl_802AA8E0[];
 
 // 0x8012BDEC (244 bytes): __dt__24CDefraggingMemoryManagerFv — CDefraggingMemoryManager dtor.
 void __dt__24CDefraggingMemoryManagerFv(void* self, int flags) {
-    *(void**)((char*)self + 20) = lbl_802B1648;
+    *(void**)((char*)self + 20) = __vt__24CDefraggingMemoryManager;
     Report__24CDefraggingMemoryManagerCFv(self);
     void* it;
     void* end;
@@ -382,7 +382,7 @@ void* __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb(DefragMana
     self->vtable = lbl_802AA8E0;
     DefragInitBase(self);
     fn_8023B660(self);
-    self->vtable = lbl_802B1648;
+    self->vtable = __vt__24CDefraggingMemoryManager;
     DefragInitList(self->list);
     self->pool = __nwa_1arg(size);
     self->size = size;

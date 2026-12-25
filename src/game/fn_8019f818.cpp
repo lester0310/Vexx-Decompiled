@@ -17,7 +17,7 @@ extern "C" {
 extern const float lbl_8027DBB0; // 0.0f
 extern const float lbl_8027DBB4; // 0.25f
 extern const float lbl_8027DBB8; // 6.28319f
-extern const char* lbl_802A7B6C; // actor type name string
+extern const char* RING_PICKUP_ACTOR_NAME__30_unnamed_RingsGameReferee_cpp_; // actor type name string
 
 char* SpawnActor__6CActorFPCcPCcPC7vector3PC7vector3(void* parent, const char* name, const char* type, const Vec3* pos, const Vec3* rot);
 float x_frand__Fff(float min, float max);
@@ -38,7 +38,7 @@ void SpawnRing__Q28MiniGame17CRingsGameRefereeFP6CActor(char* self, char* parent
         pos.y = *(float*)(parent + 76) + lbl_8027DBB4;
 
         char* actor = SpawnActor__6CActorFPCcPCcPC7vector3PC7vector3(
-            parent, lbl_802A7B6C, *(const char**)(self + 912), &pos, 0
+            parent, RING_PICKUP_ACTOR_NAME__30_unnamed_RingsGameReferee_cpp_, *(const char**)(self + 912), &pos, 0
         );
 
         *(int*)(actor + 548) |= 8;
@@ -67,7 +67,7 @@ void SpawnRing__Q28MiniGame17CRingsGameRefereeFP6CActor(char* self, char* parent
                 pos.Set(c2 * dist, zero, s2 * dist);
 
                 char* actor = SpawnActor__6CActorFPCcPCcPC7vector3PC7vector3(
-                    self, lbl_802A7B6C, *(const char**)(self + 912), &pos, 0
+                    self, RING_PICKUP_ACTOR_NAME__30_unnamed_RingsGameReferee_cpp_, *(const char**)(self + 912), &pos, 0
                 );
 
                 Vec3 vel2;
@@ -82,7 +82,7 @@ void SpawnRing__Q28MiniGame17CRingsGameRefereeFP6CActor(char* self, char* parent
             }
         } else {
             SpawnActor__6CActorFPCcPCcPC7vector3PC7vector3(
-                self, lbl_802A7B6C, *(const char**)(self + 912), 0, 0
+                self, RING_PICKUP_ACTOR_NAME__30_unnamed_RingsGameReferee_cpp_, *(const char**)(self + 912), 0, 0
             );
         }
     }

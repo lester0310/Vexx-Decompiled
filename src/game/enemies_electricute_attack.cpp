@@ -12,7 +12,7 @@ void AdvanceApproachMode__9CBlastBugFf(Electricute* self) {
         self->V111();
     } else {
         self->bodyScale = 1.0f;
-        if (self->countdown.expired || (IsSet(self->partner) && FlatDistanceSquared(self, player) < lbl_8031EB98))
+        if (self->countdown.expired || (IsSet(self->partner) && FlatDistanceSquared(self, player) < MAX_ELECTRICAL_ATTACK_RANGE_DISTANCE_SQUARED__22_unnamed_BlastBug_cpp_))
             self->V76(7);
     }
 }

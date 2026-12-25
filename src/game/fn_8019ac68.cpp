@@ -9,7 +9,7 @@ extern "C" {
 extern float lbl_8027D508;
 extern float lbl_8027D50C;
 extern const float lbl_8027D510;
-extern char lbl_802B5510;
+extern char __vt__13CStateMachine;
 extern char lbl_802B51C0;
 extern char lbl_802B4EA0;
 
@@ -29,7 +29,7 @@ struct FrameStorage {
 void *fn_8019AC68(void *object) {
     FrameStorage frame;
     __ct__6CActorFv_800BA1C4(object);
-    *(void **)((char *)object + 0x260) = &lbl_802B5510;
+    *(void **)((char *)object + 0x260) = &__vt__13CStateMachine;
     *(unsigned int *)((char *)object + 0x268) = 0;
     *(unsigned int *)((char *)object + 0x26C) = 0;
     *(unsigned int *)((char *)object + 0x270) = 0;

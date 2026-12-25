@@ -9,7 +9,7 @@
 #include "game/player.hpp"
 
 extern "C" {
-extern float lbl_802A7A28; // hand radius
+extern float fPLAYER_COLL_SPHERE_HEAD_RADIUS; // hand radius
 
 void SetAllActive__18CCollisionGeometryFi(CCollisionGeometry*, int);
 void fn_80168524(CPlayerObject*, int, int);
@@ -38,7 +38,7 @@ void CPlayerObject::SetCollisionForMode() {
             Set(c6, 1);
             Set(c7, 1);
         }
-        Channel(this, 7)->SetRadius(lbl_802A7A28);
+        Channel(this, 7)->SetRadius(fPLAYER_COLL_SPHERE_HEAD_RADIUS);
         break;
     case 65:
     case 66:
@@ -56,7 +56,7 @@ void CPlayerObject::SetCollisionForMode() {
             Set(c6, 1);
             Set(c7, 1);
         }
-        Channel(this, 7)->SetRadius(lbl_802A7A28 * 1.75f);
+        Channel(this, 7)->SetRadius(fPLAYER_COLL_SPHERE_HEAD_RADIUS * 1.75f);
         break;
     case 38:
     case 39:

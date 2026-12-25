@@ -1,10 +1,15 @@
 address	name	evidence	confidence	date	note
 0x80258EA0	lconv	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
+0x8025A37C	m_MemberProperties__6CLevel	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x8025A5D4	m_MemberProperties__16CLevelProperties	PS2	high	2026-12-25	pairing by content: 16 texts and functions the same, 0 missing, 16 here, 16 there
+0x8025B50C	PredefinedCauses	PS2	medium	2026-12-25	read: property table that only this class reads; 44 texts and functions the same, 1 missing, 76 here, 76 there
 0x8025B7B0	MemberProperties__16CLinkConditional	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x8025B8D4	PredefinedConditionals	PS2	high	2026-12-25	pairing by content: 24 texts and functions the same, 0 missing, 24 here, 24 there
 0x8025BA5C	MemberProperties__10CLinkEvent	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 8 here, 8 there
+0x8025BFF4	PredefinedEvents	PS2	medium	2026-12-25	read: property table that only this class reads; 98 texts and functions the same, 1 missing, 168 here, 166 there
 0x8025C464	MemberProperties__30CFullScreenPostEffectLinkEvent	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
+0x8025C494	MemberProperties__30CRadialBlurPostEffectLinkEvent	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x8025C4C8	MemberProperties__34CPrismEdgedBlurPostEffectLinkEvent	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x8025C500	MemberProperties__30CMotionBlurPostEffectLinkEvent	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
 0x8025C550	MemberProperties__34CGaussianFilterPostEffectLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x8025C598	MemberProperties__29CWaterWarpPostEffectLinkEvent	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
@@ -25,6 +30,7 @@ address	name	evidence	confidence	date	note
 0x8025CDC4	m_MemberProperties__21CVideoStreamLinkCause	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
 0x8025CDE4	m_MemberProperties__16CMemoryUnitCause	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
 0x8025CE38	m_MemberProperties__18CTestPathLinkCause	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
+0x8025CE88	ControllerButtonCauseButtonToJoystickButtonMappings	PS2	medium	2026-12-25	read: property table that only this class reads; read by 1 named functions of both builds (overlap 100%), value same
 0x8025CF6C	MemberProperties__25CActorModeLinkConditional	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
 0x8025CFA8	MemberProperties__27CActorGroundLinkConditional	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x8025CFF4	MemberProperties__28CActorChannelLinkConditional	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
@@ -42,6 +48,7 @@ address	name	evidence	confidence	date	note
 0x8025DC5C	m_MemberProperties__26CLinkEventToDisplayMessage	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 7 here, 7 there
 0x8025DDF0	m_MemberProperties__25CLinkEventToChangeCounter	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x8025DE6C	m_MemberProperties__27CLinkEventToChangeTimeOfDay	PS2	high	2026-12-25	pairing by content: 5 texts and functions the same, 0 missing, 5 here, 5 there
+0x8025DEEC	m_MemberProperties__27CLinkEventToConnectChannels	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x8025DF1C	m_MemberProperties__30CLinkEventToDisconnectChannels	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
 0x8025DF68	m_MemberProperties__18CLinkEventToAttach	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
 0x8025E03C	m_MemberProperties__25CLinkEventToChangeChannel	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
@@ -55,6 +62,7 @@ address	name	evidence	confidence	date	note
 0x8025E790	m_MemberProperties__23CLinkEventToFlashScreen	PS2	high	2026-12-25	pairing by content: 9 texts and functions the same, 0 missing, 9 here, 9 there
 0x8025E898	m_MemberProperties__24CLinkEventToForceImpulse	PS2	high	2026-12-25	pairing by content: 11 texts and functions the same, 0 missing, 11 here, 11 there
 0x8025E98C	m_MemberProperties__23CLinkEventToSetHotPoint	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
+0x8025E9F8	m_MemberProperties__25CLinkEventToChangeTexture	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x8025EA38	m_MemberProperties__29CLinkEventToChangeHistoryItem	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x8025ECA8	m_MemberProperties__21CCopyHistoryLinkEvent	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
 0x8025ED48	m_MemberProperties__26CPerformanceGroupLinkEvent	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
@@ -70,6 +78,7 @@ address	name	evidence	confidence	date	note
 0x8025F88C	m_MemberProperties__15CFocusLinkEvent	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
 0x8025F9A0	m_MemberProperties__16CLinkEventToMove	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
 0x8025FA80	m_MemberProperties__18CVelocityLinkEvent	PS2	high	2026-12-25	pairing by content: 10 texts and functions the same, 0 missing, 10 here, 10 there
+0x8025FB38	m_MemberProperties__16CLinkEventToTurn	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x8025FB54	m_MemberProperties__24CPublicSettingsLinkEvent	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
 0x8025FB90	m_MemberProperties__18CMaterialLinkEvent	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
 0x8025FC30	m_MemberProperties__24CLinkEventToProcessSound	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
@@ -91,6 +100,8 @@ address	name	evidence	confidence	date	note
 0x80261148	MemberProperties__5CPath	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 7 here, 7 there
 0x80261388	MemberProperties__9CPathNode	PS2	high	2026-12-25	pairing by content: 21 texts and functions the same, 0 missing, 21 here, 21 there
 0x80261704	m_MemberProperties__13CBasicPhysics	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x80261E90	NumberOfTimesToGiveWarning$809	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
+0x802623A8	SymbolEntities__18@unnamed@Text_cpp@	PS2	medium	2026-12-25	read: the code uses it as the name says; 39 texts and functions the same, 3 missing, 42 here, 39 there
 0x8026272C	m_MemberProperties__17CTextSubstitution	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
 0x80262E00	m_axisLookupTable1__13CInputManager	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
 0x80265E20	TokenData	PS2	high	2026-12-25	pairing by content: 31 texts and functions the same, 0 missing, 31 here, 31 there
@@ -98,6 +109,8 @@ address	name	evidence	confidence	date	note
 0x80267FB0	MemberProperties__17CActorModeDetails	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
 0x80267FEC	MapModeButtonToJoystickButton	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
 0x802681A8	m_MemberProperties__14CActorTypeInfo	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
+0x802688C4	MemberProperties__6CLight	PS2	medium	2026-12-25	read: property table that only this class reads; 5 texts and functions the same, 1 missing, 6 here, 5 there
+0x80268AF0	MemberProperties__10CLightning	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x80269100	m_MemberProperties__7CPortal	PS2	high	2026-12-25	pairing by content: 11 texts and functions the same, 0 missing, 11 here, 11 there
 0x80269304	m_MemberProperties__5CProp	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x80269704	MemberProperties__7CRegion	PS2	high	2026-12-25	pairing by content: 49 texts and functions the same, 0 missing, 49 here, 49 there
@@ -118,21 +131,28 @@ address	name	evidence	confidence	date	note
 0x8026C160	m_MemberProperties__16CDamageBehaviour	PS2	high	2026-12-25	pairing by content: 6 texts and functions the same, 0 missing, 6 here, 6 there
 0x8026C2AC	m_MemberProperties__9CInterest	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
 0x8026C54C	MemberProperties__19CMachinePartFormula	PS2	high	2026-12-25	pairing by content: 25 texts and functions the same, 0 missing, 25 here, 25 there
+0x8026CAF8	m_MemberProperties__13CPathFollower	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 50%), value zero
 0x8026CBC4	m_MemberProperties__20CPrecisePathFollower	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 8 here, 8 there
 0x8026CE7C	m_MemberProperties__18CPlatformBehaviour	PS2	high	2026-12-25	pairing by content: 31 texts and functions the same, 0 missing, 31 here, 31 there
 0x8026D514	MemberProperties__15CCameraBehavior	PS2	high	2026-12-25	pairing by content: 10 texts and functions the same, 0 missing, 10 here, 10 there
 0x8026D8B0	MemberProperties__21CCameraCircleBehavior	PS2	high	2026-12-25	pairing by content: 5 texts and functions the same, 0 missing, 5 here, 5 there
 0x8026D9FC	MemberProperties__19CCameraPathBehavior	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
+0x8026DCB0	MemberProperties__21CCameraVectorBehavior	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x8026E1A8	MemberProperties__Q214CCollisionPart9CPartInfo	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
 0x8026EAD8	MemberProperties__4CFog	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
 0x8026EFC8	MemberProperties__9CHotPoint	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
+0x8026F430	m_MemberProperties__15CAngularPhysics	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; 21 texts and functions the same, 6 missing, 27 here, 21 there
 0x8026F62C	m_MemberProperties__16CFloatingPhysics	PS2	high	2026-12-25	pairing by content: 5 texts and functions the same, 0 missing, 5 here, 5 there
+0x80270420	s_Format__8x_bitmap	PS2	medium	2026-12-25	read: the code uses it as the name says; read by 1 named functions of both builds (overlap 100%), value same
 0x80271184	kB$351	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
+0x80274F90	m_MemberProperties__10CVexxDeity	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x80275A14	MemberProperties__12CAccentLight	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x80275B7C	MemberProperties__15CHitByVexxCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x80275BC8	MemberProperties__19CHitByCreatureCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x80275C30	MemberProperties__29CVexxMessageStateChangedCause	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
+0x80275F5C	m_MemberProperties__33CLinkEventToApplyJinxAttackDamage	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x80275F70	m_MemberProperties__28CLinkEventToApplyJinxImpulse	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
+0x80275FDC	m_MemberProperties__30CLinkEventToDisplayJinxMessage	PS2	medium	2026-12-25	read: property table that only this class reads; 6 texts and functions the same, 1 missing, 7 here, 6 there
 0x802760F4	m_MemberProperties__21CSpecialCaseLinkEvent	PS2	high	2026-12-25	pairing by content: 5 texts and functions the same, 0 missing, 5 here, 5 there
 0x80276540	m_MemberProperties__19CVexxTimerLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x802765FC	m_MemberProperties__23CVexxCountdownLinkEvent	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 8 here, 8 there
@@ -142,59 +162,159 @@ address	name	evidence	confidence	date	note
 0x80276980	m_MemberProperties__17CCommandLinkEvent	PS2	high	2026-12-25	pairing by content: 5 texts and functions the same, 0 missing, 5 here, 5 there
 0x80276C2C	MemberProperties__13CGameMaterial	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
 0x80276E84	MemberProperties__13CPlayerAttack	PS2	high	2026-12-25	pairing by content: 14 texts and functions the same, 0 missing, 14 here, 14 there
+0x80277FAC	m_ModeTable__13CPlayerObject	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; 653 texts and functions the same, 9 missing, 662 here, 680 there
+0x8027A148	PlayerIsViableTargetWhileFlying	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
+0x8027B5E0	MemberProperties__13CPlayerObject	PS2	medium	2026-12-25	read: property table that only this class reads; 139 texts and functions the same, 1 missing, 140 here, 139 there
+0x8027BEC0	fPLAYER_SKID_TO_LONGJUMP_VELOCITY_THRESHOLD	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 0.33); size equal
 0x8027D788	MemberProperties__Q28MiniGame16CMiniGameReferee	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
 0x8027DAD8	MemberProperties__Q28MiniGame17CRingsGameReferee	PS2	high	2026-12-25	pairing by content: 12 texts and functions the same, 0 missing, 12 here, 16 there
 0x8027DC98	m_MemberProperties__13CTextIterator	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
+0x8027EFD8	ParticleFormulaTable	PS2	medium	2026-12-25	read: property table that only this class reads; 575 texts and functions the same, 6 missing, 589 here, 593 there
 0x80280C94	m_memberProperties__4CSun	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 7 here, 7 there
+0x80281228	MemberProperties__Q26Bosses6CMummy	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80281238	m_ModeHierarchy__Q26Bosses6CMummy	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x80281270	m_ModeTable__Q26Bosses6CMummy	PS2	high	2026-12-25	pairing by content: 16 texts and functions the same, 0 missing, 16 here, 16 there
+0x80281370	m_ModeHierarchy__Q26Bosses10CMummyBall	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x8028138C	m_ModeTable__Q26Bosses10CMummyBall	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 8 here, 8 there
 0x80281444	MemberProperties__Q26Bosses10CMummyBall	PS2	high	2026-12-25	pairing by content: 12 texts and functions the same, 0 missing, 12 here, 12 there
+0x802816D0	m_ModeHierarchy__Q26Bosses5CSumo	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x80281720	m_ModeTable__Q26Bosses5CSumo	PS2	high	2026-12-25	pairing by content: 28 texts and functions the same, 0 missing, 28 here, 28 there
 0x80281890	MemberProperties__Q26Bosses5CSumo	PS2	high	2026-12-25	pairing by content: 15 texts and functions the same, 0 missing, 15 here, 15 there
+0x80281AB8	m_ModeHierarchy__Q26Bosses6CSumo1	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x80281B00	m_ModeTable__Q26Bosses6CSumo1	PS2	high	2026-12-25	pairing by content: 24 texts and functions the same, 0 missing, 24 here, 24 there
 0x80281BF0	MemberProperties__Q26Bosses6CSumo1	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
+0x80281D54	m_ModeHierarchy__Q26Bosses6CSumo2	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x80281D80	m_ModeTable__Q26Bosses6CSumo2	PS2	high	2026-12-25	pairing by content: 12 texts and functions the same, 0 missing, 12 here, 12 there
 0x80281E18	MemberProperties__Q26Bosses6CSumo2	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
+0x80281FD4	m_ModeHierarchy__Q26Bosses9CBaseYabu	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
+0x80281FDC	m_ModeTable__Q26Bosses9CBaseYabu	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x8028207C	m_ModeHierarchy__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraith	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
+0x80282084	m_ModeTable__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraith	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x802820A4	MemberProperties__Q36Bosses15CBaseNormalYabu17CYabuShadowWraith	PS2	medium	2026-12-25	read: property table that only this class reads; read by 1 named functions of both builds (overlap 100%), value zero
+0x802820B4	m_ModeHierarchy__Q36Bosses15CBaseNormalYabu17CYabuShadowWraith	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
+0x802820BC	m_ModeTable__Q36Bosses15CBaseNormalYabu17CYabuShadowWraith	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x8028214C	m_ModeHierarchy__Q26Bosses15CBaseNormalYabu	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x802821AC	m_ModeTable__Q26Bosses15CBaseNormalYabu	PS2	high	2026-12-25	pairing by content: 32 texts and functions the same, 0 missing, 32 here, 32 there
+0x80282390	MemberProperties__Q36Bosses12CNormalYabu118CYabuShadowWraith2	PS2	medium	2026-12-25	read: property table that only this class reads; read by 1 named functions of both builds (overlap 100%), value zero
+0x802823A0	m_ModeHierarchy__Q36Bosses12CNormalYabu118CYabuShadowWraith2	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
+0x802823A8	m_ModeTable__Q36Bosses12CNormalYabu118CYabuShadowWraith2	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80282410	MemberProperties__Q26Bosses12CNormalYabu1	PS2	medium	2026-12-25	read: property table that only this class reads; read by 1 named functions of both builds (overlap 100%), value zero
+0x80282420	m_ModeHierarchy__Q26Bosses12CNormalYabu1	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x8028246C	m_ModeTable__Q26Bosses12CNormalYabu1	PS2	high	2026-12-25	pairing by content: 20 texts and functions the same, 0 missing, 20 here, 20 there
+0x802825B8	MemberProperties__Q26Bosses12CMonsterYabu	PS2	medium	2026-12-25	read: property table that only this class reads; read by 1 named functions of both builds (overlap 100%), value zero
+0x802825C8	m_ModeHierarchy__Q26Bosses12CMonsterYabu	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x80282698	m_ModeTable__Q26Bosses12CMonsterYabu	PS2	high	2026-12-25	pairing by content: 64 texts and functions the same, 0 missing, 64 here, 64 there
+0x80282B74	MemberProperties__Q26Bosses12CNormalYabu2	PS2	medium	2026-12-25	read: property table that only this class reads; read by 1 named functions of both builds (overlap 100%), value zero
+0x80282B84	m_ModeHierarchy__Q26Bosses12CNormalYabu2	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x80282BC8	m_ModeTable__Q26Bosses12CNormalYabu2	PS2	high	2026-12-25	pairing by content: 16 texts and functions the same, 0 missing, 16 here, 16 there
+0x80282E9C	m_ModeHierarchy__9CBlastBug	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
+0x80282EA4	m_ModeTable__9CBlastBug	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80282ED4	MemberProperties__9CBlastBug	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80282FF0	m_ModeHierarchy__14CBoulderDasher	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x8028301C	m_ModeTable__14CBoulderDasher	PS2	high	2026-12-25	pairing by content: 12 texts and functions the same, 0 missing, 12 here, 12 there
+0x8028309C	MemberProperties__14CBoulderDasher	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x80283218	m_MemberProperties__Q29CCreature14CCreatureLeash	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 7 here, 7 there
 0x80283354	m_MemberProperties__Q29CCreature8CTimings	PS2	high	2026-12-25	pairing by content: 24 texts and functions the same, 0 missing, 24 here, 25 there
+0x802834E4	m_ModeHierarchy__9CCreature	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x802835A4	m_ModeTable__9CCreature	PS2	high	2026-12-25	pairing by content: 69 texts and functions the same, 0 missing, 69 here, 69 there
+0x80283B54	m_MemberProperties__9CCreature	PS2	medium	2026-12-25	read: property table that only this class reads; 64 texts and functions the same, 2 missing, 66 here, 64 there
+0x802843EC	ApproachTasks__22@unnamed@Creature_cpp@	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x80284418	RetreatTasks__22@unnamed@Creature_cpp@	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
+0x80284514	m_ModeHierarchy__13CFlemblossom1	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
+0x8028451C	m_ModeTable__13CFlemblossom1	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x8028453C	MemberProperties__13CFlemblossom1	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80284578	m_ModeHierarchy__13CFlemblossom2	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
+0x80284580	m_ModeTable__13CFlemblossom2	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x802845B0	MemberProperties__13CFlemblossom2	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
+0x802846BC	m_ModeHierarchy__8CFlopper	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x802846F8	m_ModeTable__8CFlopper	PS2	high	2026-12-25	pairing by content: 20 texts and functions the same, 0 missing, 20 here, 20 there
+0x802847B8	MemberProperties__8CFlopper	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x802848F8	m_ModeHierarchy__8CFlymbee	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
+0x80284900	m_ModeTable__8CFlymbee	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80284920	MemberProperties__8CFlymbee	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80284960	m_ModeHierarchy__6CFlink	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
+0x80284968	m_ModeTable__6CFlink	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80284988	MemberProperties__6CFlink	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x80284A6C	ApproachAnimationOverlays__21@unnamed@Flymbee_cpp@	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value same
+0x80284B9C	m_ModeHierarchy__13CBaseGooBeast	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
+0x80284BA4	m_ModeTable__13CBaseGooBeast	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80284BDC	m_ModeHierarchy__9CGooBeast	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
+0x80284BE4	m_ModeTable__9CGooBeast	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80284C1C	m_ModeHierarchy__13CMiniGooBeast	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
+0x80284C24	m_ModeTable__13CMiniGooBeast	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x80284C60	MemberProperties__13CMiniGooBeast	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
+0x80284DB0	m_ModeTable__11CHobbleTrod	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80284DEC	MemberProperties__11CHobbleTrod	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80284EE0	m_ModeHierarchy__5CHulk	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
+0x80284EE8	m_ModeTable__5CHulk	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80284F08	MemberProperties__5CHulk	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80284FF4	m_ModeHierarchy__6CKrunk	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
+0x80284FFC	m_ModeTable__6CKrunk	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80285020	MemberProperties__6CKrunk	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x802851F8	m_ModeHierarchy__8CPodling	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x8028520C	m_ModeTable__8CPodling	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x8028524C	MemberProperties__8CPodling	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80285318	m_ModeHierarchy__7CPuggle	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x80285330	m_ModeTable__7CPuggle	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 8 here, 8 there
+0x80285390	MemberProperties__7CPuggle	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x8028547C	MemberProperties__4CRex	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
+0x8028549C	m_ModeHierarchy__4CRex	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x802854C0	m_ModeTable__4CRex	PS2	high	2026-12-25	pairing by content: 16 texts and functions the same, 0 missing, 16 here, 16 there
+0x80285728	m_ModeHierarchy__17CBaseShadowWraith	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
+0x80285730	m_ModeTable__17CBaseShadowWraith	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80285784	MemberProperties__13CShadowWraith	PS2	medium	2026-12-25	read: property table that only this class reads; read by 1 named functions of both builds (overlap 100%), value zero
+0x80285794	m_ModeHierarchy__13CShadowWraith	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
+0x8028579C	m_ModeTable__13CShadowWraith	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x802857C0	m_ModeHierarchy__12CShadowCreep	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x802857F4	m_ModeTable__12CShadowCreep	PS2	high	2026-12-25	pairing by content: 20 texts and functions the same, 0 missing, 20 here, 20 there
+0x802858B4	MemberProperties__12CShadowCreep	PS2	medium	2026-12-25	read: property table that only this class reads; read by 1 named functions of both builds (overlap 100%), value zero
+0x802859F4	m_ModeHierarchy__13CShadowMinion	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x80285A34	m_ModeTable__13CShadowMinion	PS2	high	2026-12-25	pairing by content: 20 texts and functions the same, 0 missing, 20 here, 20 there
 0x80285B20	MemberProperties__13CShadowMinion	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
+0x80285C20	m_ModeHierarchy__6CShark	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
+0x80285C28	m_ModeTable__6CShark	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80285C60	MemberProperties__6CShark	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80285D6C	m_ModeHierarchy__6CSliph	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x80285DD4	m_ModeTable__6CSliph	PS2	high	2026-12-25	pairing by content: 48 texts and functions the same, 0 missing, 48 here, 48 there
 0x80285FA4	MemberProperties__6CSliph	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
 0x80286184	m_ModeTable__8CSnuffle	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 8 here, 8 there
 0x80286214	MemberProperties__8CSnuffle	PS2	high	2026-12-25	pairing by content: 6 texts and functions the same, 0 missing, 6 here, 6 there
+0x80286348	m_ModeHierarchy__7CTikTok	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x80286358	m_ModeTable__7CTikTok	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x802863A0	MemberProperties__7CTikTok	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80286494	m_ModeHierarchy__6CGhost	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x802864A8	m_ModeTable__6CGhost	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x80286500	m_ModeHierarchy__8CWhisper	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
+0x80286508	m_ModeTable__8CWhisper	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x80286528	MemberProperties__8CWhisper	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x8028653C	m_ModeHierarchy__8CSnicker	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x80286550	m_ModeTable__8CSnicker	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x80286590	MemberProperties__8CSnicker	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
+0x802866AC	m_ModeHierarchy__10CYabuGuard	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 of the 1 known functions that read this address (overlap 1.00); size equal
 0x802866C8	m_ModeTable__10CYabuGuard	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 8 here, 8 there
 0x80286738	MemberProperties__10CYabuGuard	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
 0x802867F8	FlankAnimationOverlays__23@unnamed@YabuGuard_cpp@	PS2	high	2026-12-25	data survey: read by 1 of the 1 known functions that read this address (overlap 1.00); size equal; content equal
 0x802869FC	m_MemberProperties__10CGenerator	PS2	high	2026-12-25	pairing by content: 12 texts and functions the same, 0 missing, 12 here, 12 there
 0x80286ED8	MemberProperties__23CPlayerProximityMonitor	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
+0x80286FCC	m_MemberProperties__8CTracker	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x8028A108	s_SineTable__22CWaterMeshBaseResource	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
 0x8028B3E0	s_EngActivated	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x8029CAE0	s_FrameBeginTime$920	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x8029CAFC	s_Storage	PS2	high	2026-12-25	pairing by code: read by 4 named functions of both builds (overlap 100%), value zero
 0x8029CB1C	StatSMemBufferUsed	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
+0x802A4A1C	HISTORY_FILE_NAME$3372	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802A4A60	LevelThatLastInstalledHandlerForEndOfVideoStream	PS2	high	2026-12-25	pairing by code: read by 4 named functions of both builds (overlap 100%), value -
 0x802A4A70	m_SwooshManager__18CParticleContainer	PS2	high	2026-12-25	data survey: read by 3 of the 3 known functions that read this address (overlap 1.00); size equal
 0x802A4A74	m_SwooshManagerReferenceCount__18CParticleContainer	PS2	high	2026-12-25	data survey: read by 2 of the 2 known functions that read this address (overlap 1.00); size equal
 0x802A4AB0	m_PerformanceGroupToCheck__26CPerformanceEndedLinkCause	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x802A4AB4	m_LastControllerNumberThatTriggeredCause__26CControllerButtonLinkCause	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 4 named functions of both builds (overlap 100%), value -
+0x802A4AE8	s_pClassname__27CMotionBlurFullscreenEffect	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 2 named functions of both builds (overlap 100%), value -
+0x802A4AF8	s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 6 named functions of both builds (overlap 50%), value -
+0x802A4B00	s_pClassname__31CPrismEdgedBlurFullscreenEffect	PS2	medium	2026-12-25	read: points to the same text in both builds; read by 1 named functions of both builds (overlap 100%), value -
+0x802A4B10	s_pClassname__27CRadialBlurFullscreenEffect	PS2	medium	2026-12-25	read: points to the same text in both builds; read by 1 named functions of both builds (overlap 100%), value -
+0x802A4B18	s_pClassname__25CSuckHoleFullscreenEffect	PS2	medium	2026-12-25	read: points to the same text in both builds; read by 1 named functions of both builds (overlap 100%), value -
+0x802A4B20	s_pClassname__26CWaterWarpFullscreenEffect	PS2	medium	2026-12-25	read: points to the same text in both builds; read by 1 named functions of both builds (overlap 100%), value -
+0x802A4B48	g_pStreamingVideoManager	PS2	medium	2026-12-25	read: the code uses it as the name says; read by 8 named functions of both builds (overlap 80%), value -
 0x802A4B50	m_AlignList__8CPartDef	PS2	high	2026-12-25	pairing by content: 10 texts and functions the same, 0 missing, 10 here, 10 there
 0x802A4BA0	m_PlayList__8CPartDef	PS2	high	2026-12-25	pairing by content: 11 texts and functions the same, 0 missing, 11 here, 11 there
 0x802A4BF8	m_TexAlignList__8CPartDef	PS2	high	2026-12-25	pairing by content: 9 texts and functions the same, 0 missing, 9 here, 9 there
@@ -208,60 +328,441 @@ address	name	evidence	confidence	date	note
 0x802A4D58	UVCoords16__8CPartDef	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
 0x802A4E58	UVCoords64__8CPartDef	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
 0x802A5258	UVCoords256__8CPartDef	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
+0x802A6280	gGeometryResourceManager	PS2	medium	2026-12-25	read: the code uses it as the name says; read by 11 named functions of both builds (overlap 85%), value -
+0x802A6288	gMorphResourceManager	PS2	medium	2026-12-25	read: the code uses it as the name says; read by 4 named functions of both builds (overlap 100%), value -
+0x802A62B0	m_DebugCountForMovingSphereCollidesWithPoint__12Intersection	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x802A62B4	m_DebugCountForFixedSphereCollidesWithLine__12Intersection	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
 0x802A62B8	m_DebugCountForMovingSphereCollidesWithLine__12Intersection	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x802A62BC	m_DebugCountForMovingPointCollidesWithSphere__12Intersection	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x802A62C0	m_DebugCountForMovingSphereCollidesWithConvexPolygon__12Intersection	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 3 named functions of both builds (overlap 100%), value -
+0x802A62E4	RecursionCount$9430	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
+0x802A62E8	RecursionCount$9988	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802A6308	m_WorldDepth__14CPortalManager	PS2	high	2026-12-25	pairing by code: read by 3 named functions of both builds (overlap 100%), value -
 0x802A633C	m_dynamic_cast_info__7CWidget	PS2	high	2026-12-25	pairing by code: read by 7 named functions of both builds (overlap 100%), value -
+0x802A6380	AlreadyWarned$9802	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
+0x802A6384	AlreadyWarned$10216	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
+0x802A63C0	m_dynamic_cast_info__15CCameraBehavior	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x802A6484	m_DebugCountForSphereOctreeCast__15CollisionOctree	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802A6534	shapeList__8CEmitDef	PS2	high	2026-12-25	pairing by content: 21 texts and functions the same, 0 missing, 21 here, 22 there
+0x802A65E4	MESH_DIR	PS2	medium	2026-12-25	read: points to the same text in both builds; read by 1 named functions of both builds (overlap 100%), value -
+0x802A6608	m_GlobalList__13CEventCounter	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 2 named functions of both builds (overlap 100%), value -
 0x802A6610	mipTints	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
 0x802A6714	PrinterFile	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x802A6748	_STDIO_Tell	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 2 named functions of both builds (overlap 67%), value -
+0x802A6758	_STDIO_Synchronize	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 5 named functions of both builds (overlap 71%), value -
 0x802A78E4	m_ShadowBitmapFileNames__11CJinxedGame	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
 0x802A78EC	m_ShadowMeshFileNames__11CJinxedGame	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
+0x802A78F4	g_LastSavedGameIndex	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802A78F8	SAVE_GAME_NAME_STRING	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
-0x802A7A00	m_bPlayerIsInvincible__13CPlayerObject	PS2	high	2026-12-25	pairing by code: read by 3 named functions of both builds (overlap 100%), value -
+0x802A7900	HeartString$2425	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
+0x802A7988	ButtonGraphics__13ResourceNames	PS2	medium	2026-12-25	read: the code uses it as the name says; 11 texts and functions the same, 1 missing, 12 here, 11 there
+0x802A79F0	m_dynamic_cast_info__8CGameHUD	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 4 named functions of both builds (overlap 100%), value -
+0x802A79F8	m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 4 named functions of both builds (overlap 100%), value -
+0x802A7A00	m_bPlayerIsInvincible__13CPlayerObject	PS2	high	2026-12-25	read by the same three functions as on PS2 (HandleDamage of the player, BounceAndDamage of a creature, Update of CBlastBug); damage is ignored when it is set
 0x802A7A0C	m_dynamic_cast_info__13CPlayerObject	PS2	high	2026-12-25	pairing by code: read by 6 named functions of both builds (overlap 100%), value -
+0x802A7A10	bWasFast$2542	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
+0x802A7A14	LINK_NAME$6066	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802A7A18	fPLAYER_BUTTON_PRESS_DECAY_TIME	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
+0x802A7A1C	g_NoControlDelay$22868	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802A7A20	fPLAYER_COLL_SPHERE_FEET_RADIUS	PS2	high	2026-12-25	pairing by code: read by 5 named functions of both builds (overlap 62%), value same
 0x802A7A24	fPLAYER_COLL_SPHERE_MIDDLE_RADIUS	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value same
+0x802A7A28	fPLAYER_COLL_SPHERE_HEAD_RADIUS	PS2	medium	2026-12-25	read: the code uses it as the name says; read by 3 of the 7 known functions that read this address (overlap 0.43); size equal; content equal
 0x802A7A3C	fPLAYER_MAX_STEP_HEIGHT	PS2	high	2026-12-25	pairing by code: read by 59 named functions of both builds (overlap 62%), value same
 0x802A7AA0	fPLAYER_CLIMBING_LEAP_FALL_DELAY	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
 0x802A7AA4	fPLAYER_RELATIVE_MIDPOINT_BLEND_RATE	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
 0x802A7AA8	fPLAYER_CLIMB_DOWN_VELOCITY	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value same
+0x802A7AB0	fPLAYER_MONKEYBAR_PROBE_LENGTH	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 3 named functions of both builds (overlap 100%), value same
 0x802A7AB8	fPLAYER_MONKEYBAR_Y_DANGLE_OFFSET	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
 0x802A7ABC	fPLAYER_MONKEYBAR_FORWARD_VELOCITY	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 50%), value same
+0x802A7AC0	fPLAYER_CLIMBING_REGRAB_DELAY	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 2 named functions of both builds (overlap 100%), value same
 0x802A7AF8	fPLAYER_TO_POLE_COLLISION_RADIUS	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
+0x802A7AFC	fPLAYER_POLE_CLIMB_HAND_SPEED_PER_SECOND	PS2	medium	2026-12-25	read: the code uses it as the name says; read by 1 named functions of both builds (overlap 100%), value same
+0x802A7B04	fPLAYER_POLE_CLIMB_TURN_DEGS_PER_SECOND	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 3 named functions of both builds (overlap 100%), value same
 0x802A7B54	IdLookupTbl$1056	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
+0x802A7B6C	RING_PICKUP_ACTOR_NAME__30@unnamed@RingsGameReferee_cpp@	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 50%), value -
 0x802A7BD8	SUMO_SCORE__Q26Bosses18@unnamed@Sumo_cpp@	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x802A7C20	PLAYER_BROKE_FREE_CAUSE_NAME$2602	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
+0x802A7C24	SCREEN_FADE1_CAUSE_NAME$2874	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
+0x802A7C28	END_ROUND1_CAUSE_NAME$2886	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
+0x802A7C2C	SCREEN_FADE2_CAUSE_NAME$2906	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
+0x802A7C64	BEGIN_FADEOUT_CAUSE_NAME$2456	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
+0x802A7C9C	EXPLODE_CAUSE_NAME__Q26Bosses18@unnamed@Yabu_cpp@	PS2	medium	2026-12-25	read: points to the same text in both builds; read by 2 named functions of both builds (overlap 67%), value -
 0x802A7D00	m_dynamic_cast_info__9CCreature	PS2	high	2026-12-25	pairing by code: read by 12 named functions of both builds (overlap 92%), value -
 0x802A7D04	m_AllCreaturesAreBrainDead__9CCreature	PS2	high	2026-12-25	pairing by code: read by 13 named functions of both builds (overlap 81%), value -
 0x802A7D08	CreatureAnimationOverlays__22@unnamed@Creature_cpp@	PS2	high	2026-12-25	pairing by code: read by 3 named functions of both builds (overlap 100%), value -
+0x802A7D0C	NumberOfCreaturesConstructed__22@unnamed@Creature_cpp@	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 50%), value -
 0x802A7D10	ModeSelectionRecursion	PS2	high	2026-12-25	pairing by code: read by 12 named functions of both builds (overlap 100%), value -
 0x802A7D20	OverlayInfo	PS2	high	2026-12-25	pairing by content: 19 texts and functions the same, 0 missing, 19 here, 19 there
+0x802A7DC0	HIT_GROUND_PARTICLE_SPAWN__21@unnamed@Flopper_cpp@	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 2 named functions of both builds (overlap 100%), value -
+0x802A7DCC	SPAWN_GOOBEAST_CAUSE$1092	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
+0x802A7DD8	HEAD_COLLISION_SPHERE__17@unnamed@Rex_cpp@	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 50%), value -
+0x802A7E00	ATTACH_PLAYER_CAUSE_NAME$967	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
+0x802A7E18	FADEOUT_STUNNED_CAUSE_NAME__21@unnamed@Whisper_cpp@	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
 0x802A7E1C	FADEIN_CAUSE_NAME__21@unnamed@Whisper_cpp@	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x802A7E28	m_AllCountdowns__17CCountdownDisplay	PS2	medium	2026-12-25	read: the code uses it as the name says; read by 4 named functions of both builds (overlap 80%), value -
+0x802A7E48	m_MemoryManager__11CMeshLoader	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 7 named functions of both builds (overlap 100%), value -
+0x802A7E54	g_ParticleRenderHelper	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
+0x802A7F90	s_pSkinFifo__12CDynamicMesh	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
 0x802A80F4	fMAX_OCCLUSION_TIME_ALLOWED	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
 0x802A80F8	kCollisionAvoidanceTypes	PS2	high	2026-12-25	pairing by code: read by 7 named functions of both builds (overlap 100%), value -
+0x802A8100	s_pClassname__14CShimmerEffect	PS2	medium	2026-12-25	read: points to the same text in both builds; read by 1 named functions of both builds (overlap 100%), value -
+0x802A8190	__vt__5CGame	PS2	medium	2026-12-25	read: table with methods of its own class; 42 texts and functions the same, 6 missing, 57 here, 48 there
+0x802A8378	__vt__13CGameSettings	PS2	medium	2026-12-25	read: table with methods of its own class; 1 texts and functions the same, 0 missing, 2 here, 1 there
+0x802A8398	__vt__8CHistory	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
+0x802A83C0	__vt__6CLevel	PS2	medium	2026-12-25	read: table with methods of its own class; 9 texts and functions the same, 2 missing, 14 here, 13 there
+0x802A8440	__vt__16CSimpleLinkCause	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8470	__vt__10CLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 3 there
+0x802A84C8	__vt__10CLinkEvent	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A84F8	__vt__28CSuckHolePostEffectLinkEvent	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 10 here, 10 there
+0x802A8558	__vt__29CWaterWarpPostEffectLinkEvent	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 10 here, 10 there
+0x802A85B8	__vt__34CGaussianFilterPostEffectLinkEvent	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 10 here, 10 there
+0x802A8618	__vt__30CMotionBlurPostEffectLinkEvent	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 10 here, 10 there
+0x802A8678	__vt__34CPrismEdgedBlurPostEffectLinkEvent	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 10 here, 10 there
+0x802A86D8	__vt__30CRadialBlurPostEffectLinkEvent	PS2	medium	2026-12-25	read: table with methods of its own class; class from the slots only; slots hold 2 methods of the class
+0x802A8798	__vt__18CTestPathLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8828	__vt__21CVideoStreamLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A88E8	__vt__14CDropLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8918	__vt__22CActorSpawnedLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8978	__vt__21CEmbarkationLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A89A8	__vt__27CRegionEntryOrExitLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8A08	__vt__14CNameLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8A38	__vt__26CParentModeChangeLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8A68	__vt__20CModeChangeLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8A98	__vt__15CLevelLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8AC8	__vt__19CCollisionLinkCause	PS2	medium	2026-12-25	read: table with methods of its own class; 1 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8B28	__vt__26CControllerButtonLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8B58	__vt__26CPerformanceEndedLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8B88	__vt__18CPathNodeLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8BB8	__vt__26CHistoryItemValueLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8BE8	__vt__24CTimeOfDayRangeLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8C18	__vt__19CTimeOfDayLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8C48	__vt__14CTimeLinkCause	PS2	high	2026-12-25	data survey: class from the slots only; slots hold 2 methods of the class; also the PS2 table with the same methods
+0x802A8CA8	__vt__22CCounterValueLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8CD8	__vt__21CLevelLinkConditional	PS2	medium	2026-12-25	read: table with methods of its own class; 1 texts and functions the same, 0 missing, 3 here, 3 there
+0x802A8D00	__vt__24CLanguageLinkConditional	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 3 here, 3 there
+0x802A8D28	__vt__25CTimeOfDayLinkConditional	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 3 here, 3 there
+0x802A8D50	__vt__26CControllerLinkConditional	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 3 here, 3 there
+0x802A8D78	__vt__28CSpecialValueLinkConditional	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 3 here, 3 there
+0x802A8DA0	__vt__26CCalculatorLinkConditional	PS2	medium	2026-12-25	read: table with methods of its own class; 1 texts and functions the same, 0 missing, 3 here, 3 there
+0x802A8DC8	__vt__23CHistoryLinkConditional	PS2	medium	2026-12-25	read: table with methods of its own class; 1 texts and functions the same, 0 missing, 3 here, 3 there
+0x802A8DF0	__vt__29CInstanceValueLinkConditional	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 3 here, 3 there
+0x802A8E18	__vt__28CActorCounterLinkConditional	PS2	medium	2026-12-25	read: table with methods of its own class; 1 texts and functions the same, 0 missing, 3 here, 3 there
+0x802A8E40	__vt__28CActorChannelLinkConditional	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 3 here, 3 there
+0x802A8E68	__vt__27CActorGroundLinkConditional	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 3 here, 3 there
+0x802A8E90	__vt__25CActorModeLinkConditional	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 3 here, 3 there
+0x802A8EE8	__vt__25CLinkEventMorphExpression	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8F18	__vt__24CLinkEventToSetSoundMode	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8F48	__vt__18CLanguageLinkEvent	PS2	medium	2026-12-25	read: table with methods of its own class; 3 texts and functions the same, 1 missing, 4 here, 4 there
+0x802A8F78	__vt__20CMemoryUnitLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8FD8	__vt__16CWidgetLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9008	__vt__18CVelocityLinkEvent	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9038	__vt__20CCalculatorLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9068	__vt__21CVideoStreamLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9098	__vt__33CLinkEventRegisterToSpringManager	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A90C8	__vt__29CLinkEventToChangeKeySequence	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A90F8	__vt__33CLinkEventToChangeSoundProperties	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9128	__vt__24CLinkEventToProcessSound	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9188	__vt__18CMaterialLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A91B8	__vt__24CPublicSettingsLinkEvent	PS2	medium	2026-12-25	read: table with methods of its own class; 3 texts and functions the same, 1 missing, 4 here, 4 there
+0x802A91E8	__vt__16CLinkEventToTurn	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9218	__vt__16CLinkEventToMove	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9248	__vt__15CFocusLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9278	__vt__28CLinkEventToChangeController	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A92A8	__vt__18CTimeWarpLinkEvent	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A92D8	__vt__20CActorGroupLinkEvent	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9308	__vt__23CLinkEventToChangeLevel	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9338	__vt__16CPortalLinkEvent	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9368	__vt__24CLinkEventToChangeCamera	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9398	__vt__22CLinkEventToChangePath	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A93C8	__vt__18CLinkEventToNotify	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A93F8	__vt__18CLinkEventToFinger	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9428	__vt__26CPerformanceGroupLinkEvent	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9488	__vt__21CCopyHistoryLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A94B8	__vt__29CLinkEventToChangeHistoryItem	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A94E8	__vt__25CLinkEventToChangeTexture	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9518	__vt__23CLinkEventToSetHotPoint	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9578	__vt__23CLinkEventToFlashScreen	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A95A8	__vt__18CLinkEventToDamage	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9608	__vt__18CLinkEventToRumble	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9638	__vt__23CLinkEventToShakeScreen	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9668	__vt__26CLinkEventToBounceParticle	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9698	__vt__25CLinkEventToSpawnParticle	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A96C8	__vt__22CLinkEventToSpawnActor	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A96F8	__vt__25CLinkEventToChangeChannel	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9728	__vt__25CLinkEventLightningStrike	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A97B8	__vt__27CLinkEventToConnectChannels	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A97E8	__vt__17CLinkEventToMerge	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9878	__vt__25CLinkEventToChangeCounter	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A98A8	__vt__22CLinkEventToChangeMesh	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9908	__vt__31CLinkEventToSetShadowParameters	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9938	__vt__23CLinkEventToTriggerName	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9968	__vt__22CLinkEventToChangeMode	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9998	__vt__21CLinkEventToPlaySound	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A99C8	__vt__25CLinkEventToPlayAnimation	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A99F8	__vt__17CLinkEventToReset	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9A28	__vt__23CLinkEventToTurnOnOrOff	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9AB8	__vt__20CLinkEventToActivate	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9AE8	__vt__15CTimerLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9B18	__vt__14CTextLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9B48	__vt__28CLinkEventToStartOrStopTimer	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9B78	__vt__21CLinkEventToIntroduce	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9BA8	__vt__19CLinkEventToDestroy	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9C08	__vt__21CAmbientVolumeManager	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 7 here, 7 there
+0x802A9C50	__vt__9CMaterial	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9C80	__vt__16CMaterialManager	PS2	high	2026-12-25	pairing by content: 17 texts and functions the same, 0 missing, 19 here, 17 there
+0x802A9D28	__vt__13CBaseMaterial	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 6 here, 4 there
+0x802A9D68	__vt__16CBaseRenderStage	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 3 there
+0x802A9DE8	__vt__8CNavData	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
+0x802A9E10	__vt__8CNavLink	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 7 here, 7 there
+0x802A9E58	__vt__8CNavNode	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
+0x802A9E90	__vt__9CPathNode	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
+0x802A9EB0	__vt__27CMotionBlurFullscreenEffect	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 8 here, 8 there
+0x802A9F00	__vt__Q215CPostProcessing17CFullscreenEffect	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 8 here, 8 there
+0x802A9F50	__vt__Q215CPostProcessing7CEffect	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 5 here, 5 there
+0x802A9FB0	__vt__31CPrismEdgedBlurFullscreenEffect	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 8 here, 8 there
+0x802AA000	__vt__27CRadialBlurFullscreenEffect	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 8 here, 8 there
+0x802AA050	__vt__25CSuckHoleFullscreenEffect	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 8 here, 8 there
+0x802AA0A0	__vt__26CWaterWarpFullscreenEffect	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 8 here, 8 there
+0x802AA408	__vt__22CStreamingVideoManager	PS2	medium	2026-12-25	read: table with methods of its own class; 5 texts and functions the same, 1 missing, 11 here, 6 there
+0x802AA5E8	__vt__15CParticleSystem	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
+0x802AA608	__vt__25CAnimationResourceManager	PS2	medium	2026-12-25	read: table with methods of its own class; 1 texts and functions the same, 0 missing, 6 here, 5 there
+0x802AA6D8	__vt__24CGeometryResourceManager	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 6 here, 5 there
+0x802AA718	__vt__38TResourceManager<18CGeometryResources>	PS2	high	2026-12-25	data survey: class from the slots only; slots hold 2 methods of the class; also the PS2 table with the same methods
+0x802AA9E0	__vt__23CTextureResourceManager	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 6 here, 5 there
+0x802AAA48	__vt__27TResourceManager<8x_bitmap>	PS2	high	2026-12-25	data survey: class from the slots only; slots hold 1 methods of the class; also the PS2 table with the same methods
+0x802AAA88	__vt__5CFont	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
+0x802AAC90	__vt__20CPlainTextFileParser	PS2	medium	2026-12-25	read: table with methods of its own class; 55 texts and functions the same, 5 missing, 60 here, 60 there
+0x802AAE80	__vt__15CTextFileParser	PS2	high	2026-12-25	data survey: class from the slots only; slots hold 16 methods of the class; also the PS2 table with the same methods
+0x802AB388	__vt__17CActorModeDetails	PS2	medium	2026-12-25	read: table with methods of its own class; 1 texts and functions the same, 0 missing, 2 here, 2 there
+0x802AB3A8	__vt__7CCamera	PS2	medium	2026-12-25	read: table with methods of its own class; 93 texts and functions the same, 2 missing, 100 here, 99 there
+0x802AB6D8	__vt__6CDeity	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 2 missing, 97 here, 96 there
+0x802AB9F0	__vt__6CLight	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 97 here, 96 there
+0x802ABD08	__vt__10CLightning	PS2	medium	2026-12-25	read: table with methods of its own class; 88 texts and functions the same, 4 missing, 97 here, 96 there
+0x802AC690	__vt__7CPortal	PS2	medium	2026-12-25	read: table with methods of its own class; 92 texts and functions the same, 3 missing, 106 here, 102 there
+0x802AC9F0	__vt__5CProp	PS2	medium	2026-12-25	read: table with methods of its own class; 3 texts and functions the same, 1 missing, 5 here, 5 there
+0x802AD068	__vt__15CCylinderRegion	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 3 missing, 98 here, 97 there
+0x802AD6A8	__vt__13CSphereRegion	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 3 missing, 98 here, 97 there
+0x802AD9C8	__vt__7CRegion	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 4 missing, 98 here, 97 there
+0x802AE000	__vt__12CScreenShake	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 97 here, 96 there
+0x802AE318	__vt__14CSpringManager	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 97 here, 96 there
+0x802AE630	__vt__17CCommonSelectMenu	PS2	medium	2026-12-25	read: table with methods of its own class; 97 texts and functions the same, 8 missing, 111 here, 111 there
+0x802AE9B8	__vt__11CVideoActor	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 4 missing, 97 here, 96 there
+0x802AECD0	__vt__11CWaterActor	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 97 here, 96 there
+0x802AEFE8	__vt__7CWidget	PS2	medium	2026-12-25	read: table with methods of its own class; 100 texts and functions the same, 6 missing, 111 here, 110 there
+0x802AF370	__vt__13CAlphaManager	PS2	medium	2026-12-25	read: table with methods of its own class; 1 texts and functions the same, 0 missing, 2 here, 2 there
+0x802AF390	__vt__10CAnimTimer	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
+0x802AF3B8	__vt__9CGeometry	PS2	high	2026-12-25	pairing by content: 13 texts and functions the same, 0 missing, 13 here, 13 there
+0x802AF430	__vt__5CMesh	PS2	medium	2026-12-25	read: table with methods of its own class; 40 texts and functions the same, 1 missing, 47 here, 45 there
+0x802AF5B8	__vt__13CMeshResource	PS2	medium	2026-12-25	read: table with methods of its own class; 1 texts and functions the same, 0 missing, 2 here, 1 there
+0x802AF5D8	__vt__Q25Morph17CMorphTargetsBase	PS2	medium	2026-12-25	read: table with methods of its own class; 1 texts and functions the same, 0 missing, 2 here, 1 there
+0x802AF5F8	__vt__10CBehaviour	PS2	high	2026-12-25	pairing by content: 6 texts and functions the same, 0 missing, 6 here, 6 there
+0x802AF638	__vt__23CChannelChangeBehaviour	PS2	high	2026-12-25	pairing by content: 6 texts and functions the same, 0 missing, 6 here, 6 there
+0x802AF678	__vt__Q223CChannelChangeBehaviour11CChangeInfo	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
+0x802AF690	__vt__10CInventory	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
+0x802AF6B8	__vt__14CMoveBehaviour	PS2	high	2026-12-25	pairing by content: 6 texts and functions the same, 0 missing, 6 here, 6 there
+0x802AF6F8	__vt__Q214CMoveBehaviour9CMoveInfo	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
+0x802AF710	__vt__20CPrecisePathFollower	PS2	medium	2026-12-25	read: table with methods of its own class; 19 texts and functions the same, 1 missing, 23 here, 23 there
+0x802AF7D8	__vt__13CPathFollower	PS2	high	2026-12-25	pairing by content: 18 texts and functions the same, 0 missing, 23 here, 20 there
+0x802AF8A0	__vt__14CTurnBehaviour	PS2	high	2026-12-25	pairing by content: 6 texts and functions the same, 0 missing, 6 here, 6 there
+0x802AF8F8	__vt__14CBlendedCamera	PS2	medium	2026-12-25	read: table with methods of its own class; 93 texts and functions the same, 2 missing, 103 here, 102 there
+0x802AFC40	__vt__15CCameraBehavior	PS2	medium	2026-12-25	read: table with methods of its own class; 92 texts and functions the same, 2 missing, 102 here, 101 there
+0x802AFF80	__vt__21CCameraCircleBehavior	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 4 missing, 102 here, 101 there
+0x802B02C0	__vt__19CCameraPathBehavior	PS2	medium	2026-12-25	read: table with methods of its own class; 92 texts and functions the same, 2 missing, 102 here, 101 there
+0x802B0600	__vt__27CCameraPointAttractBehavior	PS2	medium	2026-12-25	read: table with methods of its own class; 92 texts and functions the same, 2 missing, 102 here, 101 there
+0x802B0940	__vt__18CThirdPersonCamera	PS2	medium	2026-12-25	read: table with methods of its own class; 96 texts and functions the same, 2 missing, 115 here, 107 there
+0x802B0CE8	__vt__21CCameraVectorBehavior	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 3 missing, 102 here, 101 there
+0x802B1040	__vt__14CCollisionPart	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 9 here, 4 there
+0x802B1098	__vt__22CCylinderCollisionPart	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 9 here, 9 there
+0x802B10F0	__vt__20COctreeCollisionPart	PS2	medium	2026-12-25	read: table with methods of its own class; 6 texts and functions the same, 1 missing, 9 here, 9 there
+0x802B1148	__vt__20CSphereCollisionPart	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 9 here, 9 there
+0x802B11A0	__vt__18CTimedDebugMessage	PS2	medium	2026-12-25	read: table with methods of its own class; 100 texts and functions the same, 6 missing, 111 here, 110 there
+0x802B1528	__vt__11CFogManager	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 10 here, 4 there
+0x802B1648	__vt__24CDefraggingMemoryManager	PS2	high	2026-12-25	pairing by content: 6 texts and functions the same, 0 missing, 6 here, 6 there
+0x802B16E8	__vt__13CScreenSprite	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 7 here, 7 there
+0x802B1730	__vt__14CAnimLinkToken	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
+0x802B1758	__vt__17CBoxCollisionPart	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 9 here, 9 there
+0x802B1EF0	__vt__11CJinxedGame	PS2	medium	2026-12-25	read: table with methods of its own class; 39 texts and functions the same, 10 missing, 52 here, 50 there
+0x802B2120	__vt__12CJinxedLevel	PS2	medium	2026-12-25	read: table with methods of its own class; 10 texts and functions the same, 1 missing, 14 here, 13 there
+0x802B21A0	__vt__14CGameAllocator	PS2	high	2026-12-25	data survey: method table: 0 of 0 known methods are in the PS2 table, 1 constructors/destructors use both
+0x802B21D8	__vt__10CVexxDeity	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 2 missing, 97 here, 96 there
+0x802B24F0	__vt__22CAstaniTranslatingText	PS2	medium	2026-12-25	read: table with methods of its own class; 100 texts and functions the same, 6 missing, 111 here, 110 there
+0x802B2878	__vt__9CHudProxy	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 97 here, 96 there
+0x802B3070	__vt__14CLetterBoxBars	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 7 here, 7 there
+0x802B30B8	__vt__14CLoadingScreen	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 3 missing, 97 here, 96 there
+0x802B33D0	__vt__9CPowerBar	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 7 here, 7 there
+0x802B3418	__vt__12CScreenSlash	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 97 here, 96 there
+0x802B3730	__vt__12CAccentLight	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 97 here, 96 there
+0x802B3A78	__vt__29CVexxMessageStateChangedCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802B3AA8	__vt__23CVexxCountdownLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802B3AD8	__vt__19CHitByCreatureCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802B3B08	__vt__15CHitByVexxCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802B3B38	__vt__31CVexxSpecialCaseLinkConditional	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 3 here, 3 there
+0x802B3B90	__vt__17CCommandLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802B3C80	__vt__21CRespawnGameLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802B3CB0	__vt__23CVexxCountdownLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802B3D10	__vt__24CVexxConstraintLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802B3D40	__vt__19CVexxTimerLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802B3D70	__vt__21CSpecialCaseLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802B3DA0	__vt__26CJinxNotificationLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802B3DD0	__vt__33CLinkEventToLockoutJinxAirControl	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802B3E00	__vt__30CLinkEventToDisplayJinxMessage	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802B3E30	__vt__28CLinkEventToApplyJinxImpulse	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802B3E60	__vt__33CLinkEventToApplyJinxAttackDamage	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802B4220	__vt__13CPlayerObject	PS2	medium	2026-12-25	read: table with methods of its own class; 94 texts and functions the same, 1 missing, 99 here, 98 there
+0x802B4548	__vt__12CPlayerProxy	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 3 missing, 97 here, 96 there
+0x802B54E0	__vt__Q213CStateMachine6CState	PS2	high	2026-12-25	data survey: class of the constructor, destructor or Make function that stores the table; slots hold 1 methods of the class; also the PS2 table with the same methods
+0x802B5510	__vt__13CStateMachine	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 98 here, 96 there
+0x802B5E60	__vt__Q28MiniGame20CFallAwayGameReferee	PS2	medium	2026-12-25	read: table with methods of its own class; 96 texts and functions the same, 5 missing, 109 here, 114 there
+0x802B61D8	__vt__Q28MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 99 here, 98 there
+0x802B6500	__vt__Q28MiniGame12CRingsGameAI	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 99 here, 98 there
+0x802B68B8	__vt__Q28MiniGame16CMiniGameReferee	PS2	medium	2026-12-25	read: table with methods of its own class; 97 texts and functions the same, 2 missing, 109 here, 112 there
+0x802B6C78	__vt__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHold	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 7 here, 7 there
+0x802B6CC0	__vt__Q28MiniGame13CRumbleGameAI	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 3 missing, 99 here, 98 there
+0x802B7030	__vt__Q28MiniGame19CSubtractRingPickup	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 3 missing, 97 here, 96 there
+0x802B7348	__vt__Q28MiniGame17CRingsGameReferee	PS2	medium	2026-12-25	read: table with methods of its own class; 96 texts and functions the same, 5 missing, 109 here, 114 there
+0x802B76C0	__vt__13CTextIterator	PS2	medium	2026-12-25	read: table with methods of its own class; 87 texts and functions the same, 5 missing, 97 here, 96 there
+0x802B79D8	__vt__16CVexxTextMessage	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 4 missing, 97 here, 96 there
+0x802B7CF0	__vt__19CTextMessageHandler	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 2 missing, 97 here, 96 there
+0x802B92C8	__vt__15CSkyColorSphere	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 3 missing, 98 here, 97 there
+0x802B95E8	__vt__10CStarField	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 98 here, 97 there
+0x802B9908	__vt__4CSun	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 3 missing, 98 here, 97 there
+0x802B9C28	__vt__13CJinxedCamera	PS2	medium	2026-12-25	read: table with methods of its own class; 104 texts and functions the same, 3 missing, 115 here, 114 there
+0x802B9FD0	__vt__23CMiniGameCameraBehavior	PS2	medium	2026-12-25	read: table with methods of its own class; 92 texts and functions the same, 2 missing, 102 here, 101 there
+0x802BA310	__vt__Q26Bosses10CMummyBall	PS2	medium	2026-12-25	read: table with methods of its own class; 192 texts and functions the same, 11 missing, 211 here, 210 there
+0x802BA9B8	__vt__Q26Bosses6CMummy	PS2	medium	2026-12-25	read: table with methods of its own class; 191 texts and functions the same, 12 missing, 211 here, 210 there
+0x802BB060	__vt__Q26Bosses10CBaseMummy	PS2	medium	2026-12-25	read: table with methods of its own class; 191 texts and functions the same, 11 missing, 211 here, 209 there
+0x802BB708	__vt__Q26Bosses6CSumo2	PS2	medium	2026-12-25	read: table with methods of its own class; 192 texts and functions the same, 13 missing, 220 here, 218 there
+0x802BBDF8	__vt__Q26Bosses6CSumo1	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 13 missing, 220 here, 218 there
+0x802BC4E8	__vt__Q26Bosses5CSumo	PS2	medium	2026-12-25	read: table with methods of its own class; 194 texts and functions the same, 12 missing, 220 here, 213 there
+0x802BCBD8	__vt__Q26Bosses12CNormalYabu2	PS2	medium	2026-12-25	read: table with methods of its own class; 210 texts and functions the same, 14 missing, 239 here, 238 there
+0x802BD360	__vt__Q36Bosses12CNormalYabu216CYabuBigFireball	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 11 missing, 211 here, 210 there
+0x802BDA08	__vt__Q26Bosses12CMonsterYabu	PS2	medium	2026-12-25	read: table with methods of its own class; 190 texts and functions the same, 13 missing, 211 here, 210 there
+0x802BE0B0	__vt__Q26Bosses12CNormalYabu1	PS2	medium	2026-12-25	read: table with methods of its own class; 214 texts and functions the same, 14 missing, 239 here, 238 there
+0x802BEB50	__vt__Q36Bosses12CNormalYabu118CYabuShadowWraith2	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 11 missing, 212 here, 211 there
+0x802BF200	__vt__Q26Bosses15CBaseNormalYabu	PS2	medium	2026-12-25	read: table with methods of its own class; 209 texts and functions the same, 13 missing, 239 here, 232 there
+0x802BF988	__vt__Q36Bosses15CBaseNormalYabu17CYabuShadowWraith	PS2	medium	2026-12-25	read: table with methods of its own class; 192 texts and functions the same, 11 missing, 212 here, 211 there
+0x802C0038	__vt__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraith	PS2	medium	2026-12-25	read: table with methods of its own class; 192 texts and functions the same, 11 missing, 212 here, 210 there
+0x802C06E8	__vt__Q26Bosses9CBaseYabu	PS2	medium	2026-12-25	read: table with methods of its own class; 188 texts and functions the same, 12 missing, 211 here, 209 there
+0x802C0D90	__vt__9CBlastBug	PS2	medium	2026-12-25	read: table with methods of its own class; 192 texts and functions the same, 11 missing, 211 here, 210 there
+0x802C1438	__vt__14CBoulderDasher	PS2	medium	2026-12-25	read: table with methods of its own class; 194 texts and functions the same, 10 missing, 211 here, 210 there
+0x802C2ED8	__vt__13CFlemblossom2	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 11 missing, 211 here, 210 there
+0x802C3580	__vt__13CFlemblossom1	PS2	medium	2026-12-25	read: table with methods of its own class; 191 texts and functions the same, 12 missing, 211 here, 210 there
+0x802C3C28	__vt__8CFlopper	PS2	medium	2026-12-25	read: table with methods of its own class; 194 texts and functions the same, 10 missing, 211 here, 210 there
+0x802C42D0	__vt__6CFlink	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 11 missing, 211 here, 210 there
+0x802C4978	__vt__8CFlymbee	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 10 missing, 211 here, 210 there
+0x802C5020	__vt__13CMiniGooBeast	PS2	medium	2026-12-25	read: table with methods of its own class; 191 texts and functions the same, 13 missing, 211 here, 210 there
+0x802C56C8	__vt__9CGooBeast	PS2	medium	2026-12-25	read: table with methods of its own class; 192 texts and functions the same, 12 missing, 211 here, 210 there
+0x802C5D70	__vt__13CBaseGooBeast	PS2	medium	2026-12-25	read: table with methods of its own class; 192 texts and functions the same, 11 missing, 211 here, 210 there
+0x802C6418	__vt__11CHobbleTrod	PS2	medium	2026-12-25	read: table with methods of its own class; 191 texts and functions the same, 13 missing, 211 here, 210 there
+0x802C6AC0	__vt__5CHulk	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 11 missing, 211 here, 210 there
+0x802C7168	__vt__6CKrunk	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 11 missing, 211 here, 210 there
+0x802C7EB8	__vt__8CPodling	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 11 missing, 211 here, 210 there
+0x802C8560	__vt__7CPuggle	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 11 missing, 211 here, 210 there
+0x802C8C08	__vt__4CRex	PS2	medium	2026-12-25	read: table with methods of its own class; 190 texts and functions the same, 11 missing, 211 here, 210 there
+0x802C92B0	__vt__12CShadowCreep	PS2	medium	2026-12-25	read: table with methods of its own class; 191 texts and functions the same, 12 missing, 212 here, 211 there
+0x802C9960	__vt__13CShadowWraith	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 12 missing, 212 here, 211 there
+0x802CA010	__vt__17CBaseShadowWraith	PS2	medium	2026-12-25	read: table with methods of its own class; 192 texts and functions the same, 12 missing, 212 here, 210 there
+0x802CA6C0	__vt__13CShadowMinion	PS2	medium	2026-12-25	read: table with methods of its own class; 194 texts and functions the same, 10 missing, 211 here, 210 there
+0x802CAD68	__vt__6CShark	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 11 missing, 211 here, 210 there
+0x802CB410	__vt__6CSliph	PS2	medium	2026-12-25	read: table with methods of its own class; 192 texts and functions the same, 12 missing, 211 here, 210 there
+0x802CC160	__vt__7CTikTok	PS2	medium	2026-12-25	read: table with methods of its own class; 192 texts and functions the same, 12 missing, 211 here, 210 there
+0x802CC808	__vt__8CSnicker	PS2	medium	2026-12-25	read: table with methods of its own class; 194 texts and functions the same, 12 missing, 214 here, 213 there
+0x802CCEC8	__vt__8CWhisper	PS2	medium	2026-12-25	read: table with methods of its own class; 194 texts and functions the same, 12 missing, 214 here, 213 there
+0x802CD588	__vt__6CGhost	PS2	medium	2026-12-25	read: table with methods of its own class; 194 texts and functions the same, 12 missing, 214 here, 212 there
+0x802CDC48	__vt__10CYabuGuard	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 11 missing, 211 here, 210 there
+0x802CE2F0	__vt__11CAttachment	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 2 missing, 97 here, 96 there
+0x802CE920	__vt__10CGenerator	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 2 missing, 97 here, 96 there
+0x802CEC38	__vt__18CPlayerLineMonitor	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 2 missing, 97 here, 96 there
+0x802CEF50	__vt__23CPlayerProximityMonitor	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 97 here, 96 there
+0x802CF580	__vt__8CTracker	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 2 missing, 97 here, 96 there
+0x802CFEC8	__vt__9CWindShip	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 2 missing, 97 here, 96 there
+0x802D04F8	__vt__6CWings	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 2 missing, 97 here, 96 there
+0x802D0810	__vt__17CCountdownDisplay	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 3 missing, 97 here, 96 there
+0x802D0B28	__vt__16CMascotInventory	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
+0x802D0B50	__vt__Q38MiniGame15CFallAwayGameAI17CStateChaseTarget	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 7 here, 7 there
+0x802D0B98	__vt__Q28MiniGame15CFallAwayGameAI	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 99 here, 98 there
+0x802D0EC0	__vt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameState	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 7 here, 4 there
+0x802D0F08	__vt__Q28MiniGame17CJinxedMiniGameAI	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 2 missing, 99 here, 97 there
+0x802D1230	__vt__Q38MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>10CStateHold	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 7 here, 7 there
+0x802D12C0	__vt__Q28MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 99 here, 98 there
+0x802D15E8	__vt__30CMotionBlurFullscreenEffectPS2	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 8 here, 8 there
+0x802D1638	__vt__34CPrismEdgedBlurFullscreenEffectPS2	PS2	high	2026-12-25	pairing by content: 6 texts and functions the same, 0 missing, 8 here, 8 there
+0x802D1688	__vt__30CRadialBlurFullscreenEffectPS2	PS2	high	2026-12-25	pairing by content: 6 texts and functions the same, 0 missing, 8 here, 8 there
+0x802D16D8	__vt__17CShimmerEffectPS2	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 5 here, 5 there
+0x802D1790	__vt__28CSuckHoleFullscreenEffectPS2	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 8 here, 8 there
+0x802D17E0	__vt__29CWaterWarpFullscreenEffectPS2	PS2	high	2026-12-25	pairing by content: 6 texts and functions the same, 0 missing, 8 here, 8 there
+0x802D1830	__vt__10CPS2Portal	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 3 missing, 106 here, 102 there
+0x802D1BD0	__vt__11CStaticMesh	PS2	medium	2026-12-25	read: table with methods of its own class; 38 texts and functions the same, 3 missing, 47 here, 46 there
+0x802D1D58	__vt__19CStaticMeshResource	PS2	medium	2026-12-25	read: table with methods of its own class; 1 texts and functions the same, 0 missing, 3 here, 2 there
+0x802D1D80	__vt__10CWaterMesh	PS2	medium	2026-12-25	read: table with methods of its own class; 42 texts and functions the same, 1 missing, 53 here, 52 there
+0x802D1F38	__vt__18CWaterMeshResource	PS2	high	2026-12-25	pairing by content: 11 texts and functions the same, 0 missing, 15 here, 15 there
+0x802D1FC0	__vt__19CPS2MaterialManager	PS2	medium	2026-12-25	read: table with methods of its own class; 14 texts and functions the same, 4 missing, 19 here, 19 there
+0x802D2068	__vt__12CPS2Material	PS2	medium	2026-12-25	read: table with methods of its own class; 5 texts and functions the same, 1 missing, 6 here, 6 there
+0x802D20E0	__vt__11CPS2Texture	PS2	high	2026-12-25	data survey: class of the constructor, destructor or Make function that stores the table; slots hold 1 methods of the class; also the PS2 table with the same methods
+0x802D2300	__vt__20CDynamicMeshResource	PS2	high	2026-12-25	data survey: class of the constructor, destructor or Make function that stores the table; slots hold 1 methods of the class; also the PS2 table with the same methods
+0x802D2320	__vt__24CDynamicMeshResourceBase	PS2	high	2026-12-25	data survey: method table: 0 of 0 known methods are in the PS2 table, 1 constructors/destructors use both
+0x802D23A0	__vt__13CMorphTargets	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
+0x802D2448	__vt__9CBackdrop	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 98 here, 97 there
+0x802D2768	__vt__4CHUD	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 3 missing, 97 here, 96 there
+0x802D2C08	__vt__15CStaticMeshBase	PS2	medium	2026-12-25	read: table with methods of its own class; 39 texts and functions the same, 1 missing, 47 here, 45 there
+0x802D2D90	__vt__14CWaterMeshBase	PS2	medium	2026-12-25	read: table with methods of its own class; 41 texts and functions the same, 1 missing, 53 here, 51 there
+0x802D2F48	__vt__22CWaterMeshBaseResource	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 15 here, 8 there
+0x802D2FD0	__vt__25CFreeFollowCameraBehavior	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 103 here, 102 there
+0x802D3318	__vt__14CShadowManager	PS2	medium	2026-12-25	read: table with methods of its own class; 9 texts and functions the same, 1 missing, 12 here, 12 there
+0x802D3388	__vt__14CShimmerEffect	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 5 here, 3 there
+0x802D33C0	__vt__15CSnapshotEffect	PS2	medium	2026-12-25	read: table with methods of its own class; 10 texts and functions the same, 1 missing, 13 here, 13 there
+0x802D3438	__vt__18CCollisionTestTask	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 5 here, 5 there
+0x802D3470	__vt__11CSimpleTask	PS2	high	2026-12-25	pairing by content: 5 texts and functions the same, 0 missing, 5 here, 5 there
 0x802D5FB0	s_InsideRenderMode	PS2	high	2026-12-25	pairing by code: read by 3 named functions of both builds (overlap 100%), value -
+0x802D5FB8	s_StartRunTime	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802D5FC0	s_Frame	PS2	high	2026-12-25	pairing by code: read by 3 named functions of both builds (overlap 100%), value -
 0x802E792C	s_DesiredStorageSize	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x802E79B4	s_OutputBuf	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x802E7B6C	s_DrawMode	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802E7E8C	the_print_function__13x_std_private	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x803039FC	s_Instance	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 5 named functions of both builds (overlap 100%), value -
 0x803078DC	m_TotalCount__10CLinkCause	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x803078E4	m_TotalCount__16CLinkConditional	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 2 named functions of both builds (overlap 67%), value -
+0x803078EC	m_TotalCount__10CLinkEvent	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 2 named functions of both builds (overlap 67%), value -
 0x803078F4	m_TotalSoundEvents__21CLinkEventToPlaySound	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x803078FC	m_PFM_SQUARED__8CNavData	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
 0x80308260	g_fTimeSinceStartOfThisVector	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x803093D4	m_CircShapes__7CSwoosh	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x80309614	m_CrossShapes__7CSwoosh	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x80309794	m_SwipeShapes__7CSwoosh	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 50%), value -
 0x803097F4	gResourceMemoryHeap	PS2	high	2026-12-25	pairing by code: read by 8 named functions of both builds (overlap 100%), value -
+0x80309DD8	str$428	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x80309E5C	NoMotion$12675	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
+0x80309F88	m_XAxis__6CActor	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x80309F94	m_YAxis__6CActor	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
 0x80309FA0	m_ZAxis__6CActor	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x80309FAC	m_Forward__6CActor	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 2 named functions of both builds (overlap 67%), value -
+0x80309FB8	m_Backward__6CActor	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
 0x80309FC4	m_Rightward__6CActor	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x80309FD0	m_Leftward__6CActor	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
 0x80309FDC	m_Upward__6CActor	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x80309FE8	m_Downward__6CActor	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x8030A0A0	m_TotalCount__7CRegion	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
+0x8030A0B4	g_pAlphaManager	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x8030A4B8	RegionPointTests__18DebugEventCounters	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
 0x8030A5D0	ActorRegionTests__18DebugEventCounters	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x8030A648	ActorRenderChecks__18DebugEventCounters	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x8030A738	ParticleSystems__18DebugEventCounters	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
 0x8030A8BC	Rendering__13DebugSettings	PS2	high	2026-12-25	pairing by code: read by 4 named functions of both builds (overlap 100%), value -
 0x8030A96C	SubsystemControl__13DebugSettings	PS2	high	2026-12-25	pairing by code: read by 6 named functions of both builds (overlap 86%), value -
+0x8030AC28	g_CalculatingAutoBounds	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x8030AEA8	HeapHead	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
+0x8030AEC8	MinUsefulBlockSize	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 3 named functions of both builds (overlap 75%), value -
+0x8030AF00	s_Buf1	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 50%), value -
+0x8030B11C	s_Buf2	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x8030B330	NUM_BLOCKS	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x8030B580	gLXFMatrix	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x8031D0CC	ArbitraryHorizontalUnitVector__26@unnamed@PlayerAttack_cpp@	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x8031E3A0	fPLAYER_INTEREST_FOV	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x8031E3B4	vPLAYER_COLL_SPHERE_MIDDLE_POS	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x8031E3CC	vPLAYER_COLL_SPHERE_GRABTEST_POS	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x8031E400	fPLAYER_MIN_WALL_SLOPE_NORMAL_Y	PS2	medium	2026-12-25	read: the code uses it as the name says; read by 3 of the 7 known functions that read this address (overlap 0.43); size equal
+0x8031E404	fPLAYER_MIN_GRAB_WALL_SLOPE_NORMAL_Y	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
 0x8031E410	fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT	PS2	high	2026-12-25	pairing by code: read by 10 named functions of both builds (overlap 100%), value -
 0x8031E41C	fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_SHIMMY	PS2	high	2026-12-25	pairing by code: read by 3 named functions of both builds (overlap 100%), value -
 0x8031E428	fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_LR	PS2	high	2026-12-25	pairing by code: read by 4 named functions of both builds (overlap 100%), value -
@@ -269,14 +770,28 @@ address	name	evidence	confidence	date	note
 0x8031E440	fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_MONKEYBAR	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x8031E458	vPLAYER_OFFSET_FROM_HAND_MIDPT_WHEN_ON_POLE	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x8031E464	vPLAYER_CARRIED_ACTOR_RELATIVE_POSITION	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x8031E470	vPLAYER_CARRIED_ACTOR_INITIAL_THROW_VELOCITY	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x8031EAEC	PICKUP_DIST_SQRD$2841	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x8031EAFC	m_pSumo__Q26Bosses6CSumo1	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x8031EB48	m_pCitadelRegion__Q26Bosses9CBaseYabu	PS2	high	2026-12-25	pairing by code: read by 12 named functions of both builds (overlap 80%), value -
+0x8031EB58	m_pYabu__Q26Bosses12CNormalYabu1	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x8031EB68	MIN_FIREBALL_ATTACK_DISTANCE_SQUARED__Q26Bosses18@unnamed@Yabu_cpp@	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x8031EB6C	MIN_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18@unnamed@Yabu_cpp@	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 2 named functions of both builds (overlap 67%), value -
+0x8031EB70	MAX_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18@unnamed@Yabu_cpp@	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 2 named functions of both builds (overlap 67%), value -
+0x8031EB74	MAX_STAB_ATTACK_DISTANCE_SQUARED__Q26Bosses18@unnamed@Yabu_cpp@	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 50%), value -
+0x8031EB88	LIGHTNING_DAMAGE_RADIUS_SQRD__22@unnamed@BlastBug_cpp@	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x8031EB98	MAX_ELECTRICAL_ATTACK_RANGE_DISTANCE_SQUARED__22@unnamed@BlastBug_cpp@	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 50%), value -
 0x8031EBE4	MIN_FACING_ANGLE_COSINE__21@unnamed@Flymbee_cpp@	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x8031EC04	DISTANCE_SQRD_TO_EVADE__24@unnamed@HobbleTrod_cpp@	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x8031EC08	MIN_SAFE_DISTANCE_SQRD__24@unnamed@HobbleTrod_cpp@	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x8031EC0C	DISTANCE_SQRD_TO_APPROACH__24@unnamed@HobbleTrod_cpp@	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x8031EC8C	HIDE_DISTANCE_SQRD__25@unnamed@ShadowCreep_cpp@	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 50%), value -
+0x8031EC90	REAPPEAR_DISTANCE_SQRD__25@unnamed@ShadowCreep_cpp@	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
 0x8031F480	print_function	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x8031FFEC	_impure_ptr	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 2 named functions of both builds (overlap 50%), value -
 0x803207F8	m_numberOfJoysticks__13CInputManager	PS2	high	2026-12-25	data survey: read by 2 of the 2 known functions that read this address (overlap 1.00); size equal
 0x803207FC	m_pUpdateCallback__13CInputManager	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x80320820	m_stringBuffer__5CFont	PS2	high	2026-12-25	pairing by code: read by 5 named functions of both builds (overlap 100%), value -
+0x80320834	m_ShadowMaterials__11CJinxedGame	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 3 named functions of both builds (overlap 75%), value -
 0x8032083C	m_ShadowMeshes__11CJinxedGame	PS2	high	2026-12-25	pairing by code: read by 4 named functions of both builds (overlap 100%), value -
 0x80320854	m_EnglishFontId__19CTextMessageHandler	PS2	high	2026-12-25	data survey: read by 2 of the 2 known functions that read this address (overlap 1.00); size equal

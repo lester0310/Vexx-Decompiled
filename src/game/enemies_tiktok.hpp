@@ -201,7 +201,7 @@ float DistanceFromRootToBottomOfFeet__13CPlayerObjectCFv(PlayerActor*);
 void BounceAndDamage__9CCreatureFR6CActor(CreatureCore*, PlayerActor*);
 void SetVelocityOverride__13CPlayerObjectFRC7vector3fi(PlayerActor*, const Vec3&, int, float);
 extern const int m_dynamic_cast_info__9CCreature;      // type of CCreature
-extern const Vec3 lbl_80309FAC, m_ZeroVector__6CActor;
+extern const Vec3 m_Forward__6CActor, m_ZeroVector__6CActor;
 float x_sqrt__Ff(float);
 int IsDerived(const void*, const void*)
     __asm__("dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type");

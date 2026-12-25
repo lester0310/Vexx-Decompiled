@@ -6,7 +6,7 @@
 
 extern "C" {
 extern const float lbl_8027CEA4;
-extern const float lbl_8031E400;
+extern const float fPLAYER_MIN_WALL_SLOPE_NORMAL_Y;
 
 }
 
@@ -14,5 +14,5 @@ int CPlayerObject::SurfaceIsWall(vector3 entry) const {
     float value = entry.y;
     if (value < lbl_8027CEA4)
         value = -value;
-    return value < lbl_8031E400;
+    return value < fPLAYER_MIN_WALL_SLOPE_NORMAL_Y;
 }

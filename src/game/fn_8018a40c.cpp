@@ -20,7 +20,7 @@ struct CCollision {
 };
 
 extern "C" {
-extern float lbl_802A7A1C;
+extern float g_NoControlDelay_22868;
 extern const float lbl_8027C3BC; // 0.4f
 extern const float lbl_8027C3C0; // 0.0f
 extern const float lbl_8027C3C4; // 1.0f
@@ -139,7 +139,7 @@ void SlopeSlideAdvanceNormal__13CPlayerObjectFf(char* self, float dt) {
     void* sPtr;
     int r22, st;
     sPtr = *(void**)(self + 324);
-    lbl_802A7A1C = lbl_802A7A1C - dt;
+    g_NoControlDelay_22868 = g_NoControlDelay_22868 - dt;
     r22 = 0;
     st = 0;
     do {} while (0);
@@ -149,7 +149,7 @@ void SlopeSlideAdvanceNormal__13CPlayerObjectFf(char* self, float dt) {
     }
     if (st == 87) {
         r22 = 1;
-        lbl_802A7A1C = lbl_8027C3BC;
+        g_NoControlDelay_22868 = lbl_8027C3BC;
     }
 
     vector3 start;
@@ -271,7 +271,7 @@ void SlopeSlideAdvanceNormal__13CPlayerObjectFf(char* self, float dt) {
             float normalYaw = x_atan2__Fff(velCopy.x, velCopy.z);
             float rotDiff = x_MinAngleDiff__Fff(normalYaw + lbl_8027C3F4, rot.y);
 
-            if (lbl_802A7A1C <= lbl_8027C3C0 && (angle * lbl_8027C3D0 > lbl_8027C3F8)) {
+            if (g_NoControlDelay_22868 <= lbl_8027C3C0 && (angle * lbl_8027C3D0 > lbl_8027C3F8)) {
                 rot.y += rotDiff * *(float*)(self + 1144);
             }
 
@@ -295,7 +295,7 @@ void SlopeSlideAdvanceNormal__13CPlayerObjectFf(char* self, float dt) {
             do {
                 float q = f31 / lbl_8027C3FC;
                 float z = lbl_8027C3C0;
-                float tm = lbl_802A7A1C;
+                float tm = g_NoControlDelay_22868;
                 vecA.x = z;
                 pa->y = z;
                 spd *= angleOrScale;

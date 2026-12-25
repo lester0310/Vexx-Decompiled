@@ -77,7 +77,7 @@ CActor* __rf__17safe_ptrCFv(const safe_ptr*);
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const safe_ptr*);
 vector3 ForwardInWorld__6CActorCFv(const CActor*);
 
-extern const char* lbl_802A7C9C; // "Explode"
+extern const char* EXPLODE_CAUSE_NAME__Q26Bosses18_unnamed_Yabu_cpp_; // "Explode"
 extern const char* lbl_802A7CA0; // "YabuKilled"
 }
 
@@ -170,11 +170,11 @@ static inline float FlatDistanceSquared(const CActor* a, const CActor* b) {
 extern "C" void HandleAttackFromPlayer__Q36Bosses12CNormalYabu216CYabuBigFireballFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(CYabuBigFireball* self, CPlayerObject* player, int attack) {
     HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(self, player, attack);
     if (attack == 8) {
-        self->OnEvent(6, self, lbl_802A7C9C);
+        self->OnEvent(6, self, EXPLODE_CAUSE_NAME__Q26Bosses18_unnamed_Yabu_cpp_);
         return;
     }
     if (attack == 7) {
-        self->OnEvent(6, self, lbl_802A7C9C);
+        self->OnEvent(6, self, EXPLODE_CAUSE_NAME__Q26Bosses18_unnamed_Yabu_cpp_);
         return;
     }
     bool hit = false;
@@ -204,7 +204,7 @@ extern "C" void HandleAttackFromPlayer__Q36Bosses12CNormalYabu216CYabuBigFirebal
                 hit = forward * playerToTarget > facingCosine;
             }
         } else {
-            self->OnEvent(6, self, lbl_802A7C9C);
+            self->OnEvent(6, self, EXPLODE_CAUSE_NAME__Q26Bosses18_unnamed_Yabu_cpp_);
         }
     }
     if (!hit) {

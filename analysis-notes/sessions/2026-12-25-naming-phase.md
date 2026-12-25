@@ -5,7 +5,7 @@ for this plan only; the first commit of the naming phase changes that sentence. 
 
 Found later and applied: 831 names from tables of `main.dol` that the PS2 build has too, 21 of them corrections. The disc also names the history values and sounds: [`2026-12-25-disc-survey.md`](2026-12-25-disc-survey.md).
 
-Data names for step 5b, proposals only: 1,023 rows from the PS2 build, [`2026-12-25-data-names.md`](2026-12-25-data-names.md).
+Data names: 796 of 1,023 proposals from the PS2 build are applied with `rename.py --data`, [`2026-12-25-data-names.md`](2026-12-25-data-names.md).
 
 ## Result of steps 0 to 2 (2026-12-25)
 

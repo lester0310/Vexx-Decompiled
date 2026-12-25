@@ -86,7 +86,7 @@ extern float lbl_802A4AD8;
 inline float Square(float value) { return value * value; }
 
 // Weight of the distance to the goal in the A* estimate, for squared distances.
-float lbl_803078FC = Square(lbl_802A4AD8);
+float m_PFM_SQUARED__8CNavData = Square(lbl_802A4AD8);
 
 inline float DistanceSquared(const vector3& a, const vector3& b) {
     float x = a.x - b.x;
@@ -160,7 +160,7 @@ float CNavData::GoalDistEstimate(CNavNode* node) {
         if (distance < closest || closest == -1.0f)
             closest = distance;
     }
-    return closest * lbl_803078FC;
+    return closest * m_PFM_SQUARED__8CNavData;
 }
 
 int CNavData::CanPathfindThruLink(int index, int from, int to) {

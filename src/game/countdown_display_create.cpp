@@ -7,7 +7,7 @@ extern "C" {
 // 0x801E6F30 (1056 bytes)
 CCountdownDisplay* __ct__17CCountdownDisplayFfPCcP6CActorfPCcPC10CSoundInfo(CCountdownDisplay* self, float startTime, const char* name, CActor* owner, float rate, const char* file, CSoundInfo* sound) {
     __ct__6CActorFv_800BA1C4(self);
-    self->table = lbl_802D0810;
+    self->table = __vt__17CCountdownDisplay;
     self->format.Init();
     self->name.Init();
     __t8safe_ptr1Z6CActor(&self->owner);

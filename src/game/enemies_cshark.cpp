@@ -24,9 +24,9 @@ void HandleSpawnedActor__6CActorFR6CActor(void*, void*);
 extern char* lbl_802A7CE8;
 int x_strcmp__FPCcT0(const char* a, const char* b);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
-extern char lbl_802BCBD8[];
-extern char lbl_802BF200[];
-extern char lbl_802C06E8[];
+extern char __vt__Q26Bosses12CNormalYabu2[];
+extern char __vt__Q26Bosses15CBaseNormalYabu[];
+extern char __vt__Q26Bosses9CBaseYabu[];
 // Retail calls this safe_ptr destructor as `_._t8safe_ptr1Z6CActor`; the
 // compiler spelling is bound by the existing ldscript PROVIDE at 0x802257C0.
 void __dt_t8safe_ptr1Z6CActor(void*, int);
@@ -34,7 +34,7 @@ void fn_80254BBC(void*, int);
 void fn_80254E9C(void*, int);
 void fn_801CF850(void*, int);
 
-extern char lbl_80282B74[];
+extern char MemberProperties__Q26Bosses12CNormalYabu2[];
 extern char lbl_8028213C[];
 extern char lbl_80281FC4[];
 
@@ -65,12 +65,12 @@ void ExitDeathReaction__Q26Bosses12CNormalYabu2FR6CActor(void* self, const void*
 // Destructor chain.
 void __dt__Q26Bosses12CNormalYabu2Fv(void* self, int flags) {
     char* s = (char*)self;
-    *(void**)(s + 0x260) = lbl_802BCBD8;
+    *(void**)(s + 0x260) = __vt__Q26Bosses12CNormalYabu2;
     __dt_t8safe_ptr1Z6CActor(s + 0x628, 2);
     fn_80254BBC(s + 0x610, 2);
-    *(void**)(s + 0x260) = lbl_802BF200;
+    *(void**)(s + 0x260) = __vt__Q26Bosses15CBaseNormalYabu;
     fn_80254E9C(s + 0x5D4, 0);
-    *(void**)(s + 0x260) = lbl_802C06E8;
+    *(void**)(s + 0x260) = __vt__Q26Bosses9CBaseYabu;
     fn_801CF850(s, flags);
 }
 
@@ -81,7 +81,7 @@ void Make__Q26Bosses12CNormalYabu2FPCcPCcPCc(void* self, void* a2, void* a3) {
 
 bool ParseProperty__Q26Bosses12CNormalYabu2FR15CTextFileParser(void* self, void* parser) {
     bool result = false;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80282B74)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__Q26Bosses12CNormalYabu2)) {
         result = true;
     } else {
         bool b = false;

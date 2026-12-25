@@ -22,9 +22,9 @@ struct BruteTable {
 };
 
 extern "C" {
-extern const int lbl_802C6AC0[], lbl_802C7168[], lbl_802C7810[];
-extern char lbl_80284EE0[], lbl_80284EE8[], lbl_80284FF4[], lbl_80284FFC[], lbl_8028511C[], lbl_80285124[];
-extern const Property lbl_80284F08, lbl_80285020;
+extern const int __vt__5CHulk[], __vt__6CKrunk[], lbl_802C7810[];
+extern char m_ModeHierarchy__5CHulk[], m_ModeTable__5CHulk[], m_ModeHierarchy__6CKrunk[], m_ModeTable__6CKrunk[], lbl_8028511C[], lbl_80285124[];
+extern const Property MemberProperties__5CHulk, MemberProperties__6CKrunk;
 extern const int lbl_80284F74[3];
 extern int lbl_8031EC28;
 

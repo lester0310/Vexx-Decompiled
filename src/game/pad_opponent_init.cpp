@@ -23,7 +23,7 @@ void fn_801F0238(PadOpponent* self) {
 // 0x801F0260 (128 bytes)
 PadOpponent* __ct__Q28MiniGame15CFallAwayGameAIFv(PadOpponent* self) {
     __ct__Q28MiniGame17CJinxedMiniGameAIFUi(self, 1);
-    self->table = lbl_802D0B98;
+    self->table = __vt__Q28MiniGame15CFallAwayGameAI;
     createList(&self->freePads, 64, 0, ListAllocator());
     createList(&self->usedPads, 64, 0, ListAllocator());
     self->pad = -1;
@@ -33,7 +33,7 @@ PadOpponent* __ct__Q28MiniGame15CFallAwayGameAIFv(PadOpponent* self) {
 
 // 0x801F02E0 (92 bytes)
 void __dt__Q28MiniGame15CFallAwayGameAIFv(PadOpponent* self, int mode) {
-    self->table = lbl_802D0B98;
+    self->table = __vt__Q28MiniGame15CFallAwayGameAI;
     destroyList(&self->usedPads, 2);
     destroyList(&self->freePads, 2);
     __dt__Q28MiniGame17CJinxedMiniGameAIFv(self, mode);

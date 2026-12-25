@@ -1,7 +1,7 @@
 #include "game/player.hpp"
 
 extern "C" {
-extern const float lbl_802A7AFC;
+extern const float fPLAYER_POLE_CLIMB_HAND_SPEED_PER_SECOND;
 extern const float lbl_8027A2CC;
 extern const float lbl_8027A2D0;
 extern const float lbl_8027A2D4;
@@ -12,7 +12,7 @@ extern const float lbl_8027A2E0;
 }
 
 void CPlayerObject::MoveActiveHandPoleClimbing(float dt) {
-    float f31 = lbl_802A7AFC * dt;
+    float f31 = fPLAYER_POLE_CLIMB_HAND_SPEED_PER_SECOND * dt;
     float f1 = Mesh()->GetCurrentAnimationTime();
 
     CActorMode* pMode = m_mode.Get();

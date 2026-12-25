@@ -10,7 +10,7 @@ struct vector3 {
 };
 
 extern "C" {
-extern safe_ptr<CActor> lbl_8031EB58;
+extern safe_ptr<CActor> m_pYabu__Q26Bosses12CNormalYabu1;
 
 void *__nw__FUi(unsigned int size);
 void *fn_8019B570(void *object);
@@ -30,7 +30,7 @@ void *fn_8019BF50(void *parent, void *target) {
                                          actor, 0);
     SetPosition__6CActorFRC7vector3(actor, (char *)parent + 0x48);
 
-    CActor *globalActor = lbl_8031EB58();
+    CActor *globalActor = m_pYabu__Q26Bosses12CNormalYabu1();
     *(vector3 *)((char *)actor + 0x2F4) =
         *(vector3 *)((char *)globalActor + 0x5A4);
     return actor;

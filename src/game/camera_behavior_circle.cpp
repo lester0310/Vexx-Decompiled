@@ -7,7 +7,7 @@
 
 extern "C" {
 extern const TypeInfo lbl_802A6448;
-extern const void* const lbl_802AFF80[]; // virtual functions
+extern const void* const __vt__21CCameraCircleBehavior[]; // virtual functions
 extern const char MemberProperties__21CCameraCircleBehavior[];        // properties
 extern const float lbl_8026D844;         // 0.0
 extern const float lbl_8026D848;         // 0.0
@@ -242,7 +242,7 @@ float CircleRadius(const CCameraCircleBehavior* self) {
 const TypeInfo* fn_801182E4() { return &lbl_802A6448; }
 
 void fn_801182F0(CCameraCircleBehavior* self, int flags) {
-    SetVirtualFunctions(self, lbl_802AFC40);
+    SetVirtualFunctions(self, __vt__15CCameraBehavior);
     __dt__6CActorFv(self, flags);
 }
 
@@ -258,7 +258,7 @@ void Initialize__21CCameraCircleBehaviorFv(CCameraCircleBehavior* self);
 
 void* __ct__21CCameraCircleBehaviorFPCcPCcPCc(CCameraCircleBehavior* self, const char* a, const char* b, const char* c) {
     __ct__15CCameraBehaviorFPCcPCcPCc(self, a, b, c);
-    SetVirtualFunctions(self, lbl_802AFF80);
+    SetVirtualFunctions(self, __vt__21CCameraCircleBehavior);
     Initialize__21CCameraCircleBehaviorFv(self);
     return self;
 }

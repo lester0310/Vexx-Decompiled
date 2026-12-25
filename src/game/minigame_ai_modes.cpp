@@ -122,13 +122,13 @@ extern "C" {
 // 0x801F0E60 (64 bytes)
 CRingsGameAI* __ct__Q28MiniGame12CRingsGameAIFv(CRingsGameAI* self) {
     __ct__Q28MiniGame17CJinxedMiniGameAIFUi(self, 2);
-    SetMethodTable(self, lbl_802D12C0);
+    SetMethodTable(self, __vt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_);
     return self;
 }
 
 // 0x801F0EA0 (48 bytes): the destructor of CRingsGameAI
 void __dt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_Fv(CRingsGameAI* self, int flags) {
-    SetMethodTable(self, lbl_802D12C0);
+    SetMethodTable(self, __vt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_);
     __dt__Q28MiniGame17CJinxedMiniGameAIFv(self, flags);
 }
 }

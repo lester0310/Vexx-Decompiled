@@ -14,7 +14,7 @@ void Update__6CSliphFf(Hider* self, float time) {
         || ModeNumber(self) == 26 || ModeNumber(self) == 27 || ModeNumber(self) == 28 || ModeNumber(self) == 29) {
         fn_800D6328(self, 5);
         if (self->ModeTime() > 0.1f && Player(self)->InvulnerableTime() < 0.0001f && SquaredDistance(self->headPosition, Player(self)->Position()) < Square(2.0f)) {
-            self->V13(6, self, const_cast<char*>(lbl_802A7E00));
+            self->V13(6, self, const_cast<char*>(ATTACH_PLAYER_CAUSE_NAME_967));
             self->settings548 |= 8;
             self->V76(30);
         }

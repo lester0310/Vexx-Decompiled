@@ -368,7 +368,7 @@ void fn_80203244(CDynamicMesh* self, int out) {
     CDynamicMeshResource* resource = self->resource;
     CMorphTargets* morphs = (CMorphTargets*)resource->morphTargets;
     SkinIndex* skin = resource->skin1;
-    SkinIndex* work = (SkinIndex*)lbl_802A7F90;
+    SkinIndex* work = (SkinIndex*)s_pSkinFifo__12CDynamicMesh;
     work->vertices = (int)(work + 1);
     SkinIndex* to = work;
     for (int i = 0; i < resource->count1; ++skin, ++i) {
@@ -503,7 +503,7 @@ void fn_802034D8(CDynamicMesh* self, int out) {
     CMorphTargets* morphs = (CMorphTargets*)resource->morphTargets;
     int first = resource->count1;
     SkinIndex2* skin = resource->skin2;
-    SkinIndex2* work = (SkinIndex2*)lbl_802A7F90;
+    SkinIndex2* work = (SkinIndex2*)s_pSkinFifo__12CDynamicMesh;
     work->vertices = (int)(work + 1);
     SkinIndex2* to = work;
     for (int i = 0; i < resource->count2; ++skin, ++i) {
@@ -703,7 +703,7 @@ void fn_802038C4(CDynamicMesh* self, int out) {
     CMorphTargets* morphs = (CMorphTargets*)resource->morphTargets;
     int first = resource->count1 + resource->count2;
     SkinIndex3* skin = resource->skin3;
-    SkinIndex3* work = (SkinIndex3*)lbl_802A7F90;
+    SkinIndex3* work = (SkinIndex3*)s_pSkinFifo__12CDynamicMesh;
     work->vertices = (int)(work + 1);
     SkinIndex3* to = work;
     for (int i = 0; i < resource->count3; ++skin, ++i) {
@@ -945,13 +945,13 @@ void fn_80203EA0(CDynamicMesh* self, int flags) {
 void InstallSkinFifo(uint a, uint b) {
     ignore_arena_count__FRCUi(a);
     ignore_arena_count__FRCUi(b);
-    lbl_802A7F90 = new char[8192];
+    s_pSkinFifo__12CDynamicMesh = new char[8192];
 }
 
 // 0x80203F48 (64 bytes)
 void KillSkinFifo() {
-    delete[] lbl_802A7F90;
-    lbl_802A7F90 = 0;
+    delete[] s_pSkinFifo__12CDynamicMesh;
+    s_pSkinFifo__12CDynamicMesh = 0;
 }
 }
 

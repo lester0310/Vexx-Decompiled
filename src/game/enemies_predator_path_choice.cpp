@@ -62,12 +62,12 @@ const char* ModeTable__4CRexCFv() {
 
 // 0x801D9F08 (12 bytes)
 const char* ModeHierarchy__4CRexCFv() {
-    return lbl_8028549C;
+    return m_ModeHierarchy__4CRex;
 }
 
 // 0x801D9F14 (80 bytes)
 void __dt__4CRexFv(PredatorTable* self, int flags) {
-    self->table = lbl_802C8C08;
+    self->table = __vt__4CRex;
     __dt__16CInterestManagerFv(&self->chain, 2);
     fn_801CF850(self, flags);
 }
@@ -115,7 +115,7 @@ void HandleCollisionWithPlayer__4CRexFR6CActorRC10CCollision(Predator* self, Cre
 // A hit does no damage; one on a certain part of the body makes it flinch.
 void HandleDamage__4CRexFR11CDamageInfoi(Creature* self, Hit* hit, int kind) {
     if (hit->part && hit->part->bone >= 0) {
-        if (!x_strcmp__FPCcT0(lbl_802A7DD8, (*reinterpret_cast<BodyParts*>(self)->bones)[hit->part->bone]->name))
+        if (!x_strcmp__FPCcT0(HEAD_COLLISION_SPHERE__17_unnamed_Rex_cpp_, (*reinterpret_cast<BodyParts*>(self)->bones)[hit->part->bone]->name))
             self->V76(8);
     }
     hit->damage = 0.0f;

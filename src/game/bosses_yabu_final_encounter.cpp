@@ -622,10 +622,10 @@ float TurningSpeed__Q26Bosses12CMonsterYabuCFv(Enemy* self);
 void AdvanceStunnedMode__Q26Bosses12CMonsterYabuFf(Enemy* self);
 void ExitAttackStabMode__Q26Bosses12CMonsterYabuFv(Enemy* self);
 void ExitAttackSlapMode__Q26Bosses12CMonsterYabuFv(Enemy* self);
-extern const Table lbl_8028213C, lbl_80281FC4, lbl_80282390, lbl_8028206C, lbl_80282410, lbl_802825B8;
-extern const Table lbl_802BF200, lbl_802C06E8, lbl_802C0038, lbl_802BEB50, lbl_802BE0B0, lbl_802BDA08, lbl_802825AC;
+extern const Table lbl_8028213C, lbl_80281FC4, MemberProperties__Q36Bosses12CNormalYabu118CYabuShadowWraith2, lbl_8028206C, MemberProperties__Q26Bosses12CNormalYabu1, MemberProperties__Q26Bosses12CMonsterYabu;
+extern const Table __vt__Q26Bosses15CBaseNormalYabu, __vt__Q26Bosses9CBaseYabu, __vt__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraith, __vt__Q36Bosses12CNormalYabu118CYabuShadowWraith2, __vt__Q26Bosses12CNormalYabu1, __vt__Q26Bosses12CMonsterYabu, lbl_802825AC;
 extern const char* lbl_802A7C88;
-extern float lbl_8031EB6C, lbl_8031EB70;
+extern float MIN_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_, MAX_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_;
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const Table*);
 int ParseProperty__9CCreatureFR15CTextFileParser(Enemy*, Parser*);
 int ParseProperty__17CBaseShadowWraithFR15CTextFileParser(Enemy*, Parser*);
@@ -663,18 +663,18 @@ void fn_800D62B8(Enemy*, int, void (*)(), Enemy*, int);
 int FindHotPointIndex__14CActorTypeInfoCFPCc(int, const char*);
 void __dt__6CActorFv(Enemy*, int);
 const float& sym_max_float(const float&, const float&);
-extern Data_lbl_802823A0 lbl_802823A0;
-extern Data_lbl_802823A8 lbl_802823A8;
-extern Data_lbl_80282420 lbl_80282420;
+extern Data_lbl_802823A0 m_ModeHierarchy__Q36Bosses12CNormalYabu118CYabuShadowWraith2;
+extern Data_lbl_802823A8 m_ModeTable__Q36Bosses12CNormalYabu118CYabuShadowWraith2;
+extern Data_lbl_80282420 m_ModeHierarchy__Q26Bosses12CNormalYabu1;
 extern Data_lbl_8028246C m_ModeTable__Q26Bosses12CNormalYabu1;
-extern Data_lbl_802825C8 lbl_802825C8;
+extern Data_lbl_802825C8 m_ModeHierarchy__Q26Bosses12CMonsterYabu;
 extern Data_lbl_80282698 m_ModeTable__Q26Bosses12CMonsterYabu;
 extern Data_lbl_802BE838 lbl_802BE838;
 extern Data_lbl_8031EB48 m_pCitadelRegion__Q26Bosses9CBaseYabu;
-extern Data_lbl_8031EB58 lbl_8031EB58;
-extern int lbl_802A7C64;
+extern Data_lbl_8031EB58 m_pYabu__Q26Bosses12CNormalYabu1;
+extern int BEGIN_FADEOUT_CAUSE_NAME_2456;
 extern int m_AllCreaturesAreBrainDead__9CCreature;
-extern float lbl_8031EB74;
+extern float MAX_STAB_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_;
 void sym_CActor_SetAnimationMultiplier(int, int, float);
 Result_Player__6CLevelCFi* Player__6CLevelCFi(int, int);
 void SetRendered__6CActorFi(Enemy*, int);
@@ -780,9 +780,9 @@ void ExitVictory__Q26Bosses15CBaseNormalYabuFR6CActor(Enemy* self) {
 }
 
 void __dt__Q26Bosses15CBaseNormalYabuFv(Enemy* self, int flags) {
-    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802BF200;
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &__vt__Q26Bosses15CBaseNormalYabu;
     fn_80254E9C(self->field1492, 0);
-    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802C06E8;
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &__vt__Q26Bosses9CBaseYabu;
     fn_801CF850(self, flags);
 }
 
@@ -987,15 +987,15 @@ void ExitScreamMode__Q26Bosses15CBaseNormalYabuFv() {
 }
 
 int ModeTable__Q36Bosses12CNormalYabu118CYabuShadowWraith2CFv() {
-    return reinterpret_cast<int>(&lbl_802823A8);
+    return reinterpret_cast<int>(&m_ModeTable__Q36Bosses12CNormalYabu118CYabuShadowWraith2);
 }
 
 int ModeHierarchy__Q36Bosses12CNormalYabu118CYabuShadowWraith2CFv() {
-    return reinterpret_cast<int>(&lbl_802823A0);
+    return reinterpret_cast<int>(&m_ModeHierarchy__Q36Bosses12CNormalYabu118CYabuShadowWraith2);
 }
 
 void __dt__Q36Bosses12CNormalYabu118CYabuShadowWraith2Fv(Enemy* self, int flags) {
-    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802C0038;
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &__vt__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraith;
     sym_t8safe_ptr1Z6CActor(self->field1432, 2);
     __dt__17CBaseShadowWraithFv(self, flags);
 }
@@ -1003,10 +1003,10 @@ void __dt__Q36Bosses12CNormalYabu118CYabuShadowWraith2Fv(Enemy* self, int flags)
 Enemy* Make__Q36Bosses12CNormalYabu118CYabuShadowWraith2FPCcPCcPCc(int type, int name, int level) {
     Enemy* self = static_cast<Enemy*>(__nw__FUi(1448));
     __ct__17CBaseShadowWraithFPCcPCcPCc(self, type, name, level);
-    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802C0038;
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &__vt__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraith;
     __ct__17safe_ptr_6CActor_FP6CActor(self->field1432, 0);
     *reinterpret_cast<int*>(reinterpret_cast<char*>(self) + 1444) = 1;
-    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802BEB50;
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &__vt__Q36Bosses12CNormalYabu118CYabuShadowWraith2;
     SetByte943(self, 0);
     *reinterpret_cast<int*>(reinterpret_cast<char*>(self) + 1428) = 0;
     return self;
@@ -1014,7 +1014,7 @@ Enemy* Make__Q36Bosses12CNormalYabu118CYabuShadowWraith2FPCcPCcPCc(int type, int
 
 int ParseProperty__Q36Bosses12CNormalYabu118CYabuShadowWraith2FR15CTextFileParser(Enemy* self, Parser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80282390) || ParseGhost(self, parser))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &MemberProperties__Q36Bosses12CNormalYabu118CYabuShadowWraith2) || ParseGhost(self, parser))
         parsed = 1;
     return parsed;
 }
@@ -1031,7 +1031,7 @@ void AdvanceApproachMode__Q36Bosses12CNormalYabu118CYabuShadowWraith2Ff(Enemy* s
     SetTargets__10CGeneralAiFP6CActor(self, value18->field1600);
     int value2c = value18->field1600;
     if (AttemptToAttackActor__17CBaseShadowWraithFP6CActor(self, value2c) != 0) {
-        self->Slot13(6, self, lbl_802A7C64);
+        self->Slot13(6, self, BEGIN_FADEOUT_CAUSE_NAME_2456);
     }
 }
 
@@ -1064,7 +1064,7 @@ int ModeTable__Q26Bosses12CNormalYabu1CFv() {
 }
 
 int ModeHierarchy__Q26Bosses12CNormalYabu1CFv() {
-    return reinterpret_cast<int>(&lbl_80282420);
+    return reinterpret_cast<int>(&m_ModeHierarchy__Q26Bosses12CNormalYabu1);
 }
 
 void EnterBattleIntro__Q26Bosses12CNormalYabu1FR6CActor() {
@@ -1128,25 +1128,25 @@ void ExitSummonWraiths2__Q26Bosses12CNormalYabu1FR6CActor() {
 }
 
 void __dt__Q26Bosses12CNormalYabu1Fv(Enemy* self, int flags) {
-    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802BE0B0;
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &__vt__Q26Bosses12CNormalYabu1;
     sym_t8safe_ptr1Z6CActor(self->field1576, 2);
     sym_t8safe_ptr1Z6CActor(self->field1564, 2);
     sym_t8safe_ptr1Z6CActor(self->field1552, 2);
-    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802BF200;
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &__vt__Q26Bosses15CBaseNormalYabu;
     fn_80254E9C(self->field1492, 0);
-    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802C06E8;
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &__vt__Q26Bosses9CBaseYabu;
     fn_801CF850(self, flags);
 }
 
 void Make__Q26Bosses12CNormalYabu1FPCcPCcPCc(int argument0, int argument1, int argument2) {
     Result___nw__FUi* value20 = static_cast<Result___nw__FUi*>(operator new(1640));
-    link__t8safe_ptr1Z6CActorP6CActor(&lbl_8031EB58, __ct__Q26Bosses15CBaseNormalYabuFPCcPCcPCc(value20, argument0, argument1, argument2));
-    __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB58);
+    link__t8safe_ptr1Z6CActorP6CActor(&m_pYabu__Q26Bosses12CNormalYabu1, __ct__Q26Bosses15CBaseNormalYabuFPCcPCcPCc(value20, argument0, argument1, argument2));
+    __cl__Ct8safe_ptr1Z6CActor(&m_pYabu__Q26Bosses12CNormalYabu1);
 }
 
 int ParseProperty__Q26Bosses12CNormalYabu1FR15CTextFileParser(Enemy* self, Parser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80282410) || ParseYabu(self, parser))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &MemberProperties__Q26Bosses12CNormalYabu1) || ParseYabu(self, parser))
         parsed = 1;
     return parsed;
 }
@@ -1320,7 +1320,7 @@ int ModeTable__Q26Bosses12CMonsterYabuCFv() {
 }
 
 int ModeHierarchy__Q26Bosses12CMonsterYabuCFv() {
-    return reinterpret_cast<int>(&lbl_802825C8);
+    return reinterpret_cast<int>(&m_ModeHierarchy__Q26Bosses12CMonsterYabu);
 }
 
 void EnterArise__Q26Bosses12CMonsterYabuFR6CActor() {
@@ -1516,9 +1516,9 @@ void ExitJumpTurn__Q26Bosses12CMonsterYabuFR6CActor(int argument0) {
 }
 
 void __dt__Q26Bosses12CMonsterYabuFv(Enemy* self, int flags) {
-    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802BDA08;
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &__vt__Q26Bosses12CMonsterYabu;
     sym_t8safe_ptr1Z6CActor(&self->field1664, 2);
-    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802C06E8;
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &__vt__Q26Bosses9CBaseYabu;
     fn_801CF850(self, flags);
 }
 
@@ -1528,7 +1528,7 @@ void Make__Q26Bosses12CMonsterYabuFPCcPCcPCc(int argument0, int argument1, int a
 
 int ParseProperty__Q26Bosses12CMonsterYabuFR15CTextFileParser(Enemy* self, Parser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802825B8) || ParseEnemy(self, parser))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &MemberProperties__Q26Bosses12CMonsterYabu) || ParseEnemy(self, parser))
         parsed = 1;
     return parsed;
 }
@@ -1577,7 +1577,7 @@ int AttemptSlapAttack__Q26Bosses12CMonsterYabuFf(Enemy* self, float range) {
         float x = self->field72 - player->field72;
         float z = self->field80 - player->field80;
         float distance = x * x + z * z;
-        if (lbl_8031EB6C <= distance && distance <= lbl_8031EB70)
+        if (MIN_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_ <= distance && distance <= MAX_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_)
             return self->Slot76(21);
     }
     return 0;
@@ -1592,7 +1592,7 @@ int AttemptStabAttack__Q26Bosses12CMonsterYabuFv(Enemy* self) {
     if (value30f1 < 1.0471976f) {
         int value40 = self->field88;
         Result_Player__6CLevelCFi* value48 = Player__6CLevelCFi(value40, 0);
-        if ((self->field72 - value48->field72) * (self->field72 - value48->field72) + (self->field80 - value48->field80) * (self->field80 - value48->field80) < lbl_8031EB74) {
+        if ((self->field72 - value48->field72) * (self->field72 - value48->field72) + (self->field80 - value48->field80) * (self->field80 - value48->field80) < MAX_STAB_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_) {
             return self->Slot76(20);
         }
         return 0;

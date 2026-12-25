@@ -16,18 +16,18 @@ void* LoadResource__11CMeshLoaderFP3IffiScPUi(Iff* iff, int argument1, int argum
     switch (type) {
         case 1:
             size = 200;
-            manager = lbl_802A7E48;
+            manager = m_MemoryManager__11CMeshLoader;
             handle = manager->AllocateCounted(200, "C:/Projects/NewTech/Shared/System/GC/Render/MeshLoader.cpp", 67);
             __ct__19CStaticMeshResourceFv(static_cast<Argument0_fn_801FA5A4*>(manager->Resolve(handle)));
-            resource = static_cast<StaticMeshResource*>(lbl_802A7E48->Resolve(handle));
+            resource = static_cast<StaticMeshResource*>(m_MemoryManager__11CMeshLoader->Resolve(handle));
             resource->Slot2(iff, argument1, argument2);
             break;
         case 2:
             size = 164;
-            manager = lbl_802A7E48;
+            manager = m_MemoryManager__11CMeshLoader;
             handle = manager->AllocateCounted(164, "C:/Projects/NewTech/Shared/System/GC/Render/MeshLoader.cpp", 75);
             __ct__20CDynamicMeshResourceFv(manager->Resolve(handle));
-            resource = static_cast<StaticMeshResource*>(lbl_802A7E48->Resolve(handle));
+            resource = static_cast<StaticMeshResource*>(m_MemoryManager__11CMeshLoader->Resolve(handle));
             resource->Slot2(iff, argument1, argument2);
             break;
         case 3:

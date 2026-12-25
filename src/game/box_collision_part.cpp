@@ -272,7 +272,7 @@ int fn_801312A4(void* self, float* out, const float* pt, float r) {
     return hit;
 }
 extern void* __ct__14CCollisionPartFQ214CCollisionPart8KindType(void*, int);
-extern char lbl_802B1758[];
+extern char __vt__17CBoxCollisionPart[];
 
 }
 
@@ -296,7 +296,7 @@ extern "C" {
 // install the vtable and clear the half size.
 void* __ct__17CBoxCollisionPartFv(BoxCollisionPart* self) {
     __ct__14CCollisionPartFQ214CCollisionPart8KindType(self, 2);
-    self->vtable = lbl_802B1758;
+    self->vtable = __vt__17CBoxCollisionPart;
     self->halfSize.Zero();
     return self;
 }

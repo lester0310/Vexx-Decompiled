@@ -481,7 +481,7 @@ extern "C" {
 extern const float lbl_8027D4E0, lbl_8027D4E4;     // 0 and 0.95: how fast it goes
 extern float lbl_8031ED18;                          // square of the distance at which it is there
 extern int lbl_8031ED0C, lbl_8031ED14, lbl_8031ED20;
-extern const int lbl_802D0B50[], lbl_802D0B98[], lbl_802D0F08[];
+extern const int __vt__Q38MiniGame15CFallAwayGameAI17CStateChaseTarget[], __vt__Q28MiniGame15CFallAwayGameAI[], __vt__Q28MiniGame17CJinxedMiniGameAI[];
 PadGame* sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef(PadOpponent*);
 void MoveTo__11CBaseVexxAIFRC7vector3(PadOpponent*, const Vec3& place);
 float fn_800D5650(const MascotActor*, const MascotActor*);

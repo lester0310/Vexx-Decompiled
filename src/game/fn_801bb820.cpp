@@ -1,7 +1,7 @@
 extern "C" {
 extern float lbl_80282A9C;
 extern const float lbl_80282AA0;
-extern void* lbl_802A7C9C;
+extern void* EXPLODE_CAUSE_NAME__Q26Bosses18_unnamed_Yabu_cpp_;
 
 void* __cl__Ct8safe_ptr1Z6CActor(void* sp);
 void* __rf__17safe_ptrCFv(void* sp);
@@ -47,7 +47,7 @@ void HandleCollisionToActor__Q36Bosses12CNormalYabu216CYabuBigFireballFR6CActorR
     } else if (HasFlag8(a1) != 0) {
         typedef void (*VFn4)(void*, int, void*, void*);
         char* vt = *(char**)(self + 0x260);
-        ((VFn4)*(void**)(vt + 0x6C))(self + *(short*)(vt + 0x68), 6, self, lbl_802A7C9C);
+        ((VFn4)*(void**)(vt + 0x6C))(self + *(short*)(vt + 0x68), 6, self, EXPLODE_CAUSE_NAME__Q26Bosses18_unnamed_Yabu_cpp_);
         void* player = Player__6CLevelCFi(*(void**)(self + 0x58), 0);
         BounceAndDamage__9CCreatureFR6CActor(self, player);
     }

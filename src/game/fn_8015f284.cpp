@@ -4,7 +4,7 @@
 
 
 
-extern void* lbl_802B3730[];
+extern void* __vt__12CAccentLight[];
 
 extern "C" {
 void* __nw__FUi(unsigned int size);
@@ -14,7 +14,7 @@ void fn_8015F238(void* obj);
 void* Make__12CAccentLightFPCcPCcPCc(void* a, void* b, void* c) {
     void* obj = __nw__FUi(0x2F0);
     __ct__6CLightFPCcPCcPCc(obj, a, b, c);
-    *(void**)((char*)obj + 0x260) = lbl_802B3730;
+    *(void**)((char*)obj + 0x260) = __vt__12CAccentLight;
     fn_8015F238(obj);
     *(int*)((char*)obj + 0x26C) = 0x41;
     return obj;

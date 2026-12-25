@@ -12,7 +12,7 @@ struct AnimTimer {
     int looping, loopFrame, loopStart, field30;
     float field34, field38, field3C;
 };
-extern const char lbl_802AF3B8[], lbl_802AF430[], lbl_802AF390[], lbl_802B1730[];
+extern const char __vt__9CGeometry[], __vt__5CMesh[], __vt__10CAnimTimer[], __vt__14CAnimLinkToken[];
 extern "C" {
 void __dl__19CGameClassAllocatorPv(void*);
 void* __nw__19CGameClassAllocatorUi(unsigned);
@@ -73,7 +73,7 @@ float GetFrame__10CAnimTimerCFf(const AnimTimer* self, float seconds) {
 // 0x800F9F5C CAnimTimer::CAnimTimer
 AnimTimer* __ct__10CAnimTimerFv(AnimTimer* self) {
     __ct__14CAnimLinkTokenFv(self);
-    self->methods = lbl_802AF390;
+    self->methods = __vt__10CAnimTimer;
     self->frame = 0;
     self->rate = 24.0f;
     self->field14 = -1.0f;
@@ -92,9 +92,9 @@ AnimTimer* __ct__10CAnimTimerFv(AnimTimer* self) {
 
 // 0x800F9FE8 CAnimTimer::CAnimTimer
 AnimTimer* __ct__10CAnimTimerFRC10CAnimTimer(AnimTimer* self, const AnimTimer* other) {
-    self->methods = lbl_802B1730;
+    self->methods = __vt__14CAnimLinkToken;
     self->next = other->next;
-    self->methods = lbl_802AF390;
+    self->methods = __vt__10CAnimTimer;
     self->frame = other->frame;
     self->rate = other->rate;
     self->field14 = other->field14;
@@ -113,7 +113,7 @@ AnimTimer* __ct__10CAnimTimerFRC10CAnimTimer(AnimTimer* self, const AnimTimer* o
 
 // 0x800FA078 CAnimTimer::~CAnimTimer
 void __dt__10CAnimTimerFv(AnimTimer* self, int flags) {
-    self->methods = lbl_802AF390;
+    self->methods = __vt__10CAnimTimer;
     fn_800FA144(self);
     __dt__14CAnimLinkTokenFv(self, 0);
     if (flags & 1) __dl__19CGameClassAllocatorPv(self);
@@ -153,7 +153,7 @@ void fn_800FA144(AnimTimer* self) {
 // 0x800FA194 CAnimTimer::AddLink
 static inline void construct(AnimTimer* self) {
     __ct__14CAnimLinkTokenFv(self);
-    self->methods = lbl_802AF390;
+    self->methods = __vt__10CAnimTimer;
     self->frame = 0;
     self->rate = 24.0f;
     self->field14 = -1.0f;

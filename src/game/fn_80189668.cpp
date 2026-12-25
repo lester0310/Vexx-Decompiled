@@ -11,7 +11,7 @@ extern Vec3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_MONKEYBAR;
 extern const float lbl_8027C324;
 extern const float lbl_8027C328;
 extern const float lbl_8027C32C;
-extern const float lbl_802A7AB0;
+extern const float fPLAYER_MONKEYBAR_PROBE_LENGTH;
 
 void AddPhysics__6CActorFv(void *self);
 void *Mesh__6CActorFv(void *self);
@@ -59,7 +59,7 @@ void MonkeyBarForwardSetup__13CPlayerObjectFR6CActor(char *self)
         cb(q + off, lbl_8027C32C);
     }
 
-    *(float *)(self + 0x35B4) = lbl_802A7AB0;
-    *(float *)(self + 0x36C0) = lbl_802A7AB0;
+    *(float *)(self + 0x35B4) = fPLAYER_MONKEYBAR_PROBE_LENGTH;
+    *(float *)(self + 0x36C0) = fPLAYER_MONKEYBAR_PROBE_LENGTH;
 }
 }

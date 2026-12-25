@@ -47,7 +47,7 @@ struct ActorState {
 
 extern "C" {
 extern void* lbl_802A7D14;
-extern const Vec3 lbl_80309FAC, m_ZeroVector__6CActor;
+extern const Vec3 m_Forward__6CActor, m_ZeroVector__6CActor;
 Vec3 fn_800D2BEC(const ActorBase*);
 int IsFlinching__13CPlayerObjectFv(ActorBase*);
 float DistanceFromRootToBottomOfFeet__13CPlayerObjectCFv(ActorBase*);

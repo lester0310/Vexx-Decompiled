@@ -26,7 +26,7 @@ extern "C" {
 extern volatile int lbl_802A677C;  // transfers to ARAM in progress
 extern volatile int lbl_802A6780;  // transfers from ARAM in progress
 extern int lbl_802A6778;           // set after the first initialisation
-extern int lbl_8030B330;           // number of regions
+extern int NUM_BLOCKS;           // number of regions
 extern unsigned int lbl_8030B334;  // first free ARAM address
 extern unsigned int lbl_8030B338;  // free ARAM bytes
 extern SPURegion lbl_8030B33C[];
@@ -54,34 +54,34 @@ void fn_8014358C(const SPULimits* limits) {
         fn_8014FAA4();
         int start = lbl_8030B334 = fn_8014EF38();
         lbl_8030B338 = fn_8014EF40() - lbl_8030B334;
-        lbl_8030B330 = 0;
+        NUM_BLOCKS = 0;
         lbl_802A677C = 0;
-        while (limits && lbl_8030B330 < MAX_REGION_LIMITS && limits->end[lbl_8030B330]) {
-            lbl_8030B33C[lbl_8030B330].blockCount = 0;
-            lbl_8030B33C[lbl_8030B330].unknown4 = 0;
-            lbl_8030B33C[lbl_8030B330].used = 0;
-            lbl_8030B33C[lbl_8030B330].first = 0;
-            lbl_8030B33C[lbl_8030B330].last = 0;
-            lbl_8030B33C[lbl_8030B330].start = start;
-            lbl_8030B33C[lbl_8030B330].size = limits->end[lbl_8030B330] - start;
-            start = limits->end[lbl_8030B330];
-            lbl_8030B330++;
+        while (limits && NUM_BLOCKS < MAX_REGION_LIMITS && limits->end[NUM_BLOCKS]) {
+            lbl_8030B33C[NUM_BLOCKS].blockCount = 0;
+            lbl_8030B33C[NUM_BLOCKS].unknown4 = 0;
+            lbl_8030B33C[NUM_BLOCKS].used = 0;
+            lbl_8030B33C[NUM_BLOCKS].first = 0;
+            lbl_8030B33C[NUM_BLOCKS].last = 0;
+            lbl_8030B33C[NUM_BLOCKS].start = start;
+            lbl_8030B33C[NUM_BLOCKS].size = limits->end[NUM_BLOCKS] - start;
+            start = limits->end[NUM_BLOCKS];
+            NUM_BLOCKS++;
         }
-        lbl_8030B33C[lbl_8030B330].blockCount = 0;
-        lbl_8030B33C[lbl_8030B330].unknown4 = 0;
-        lbl_8030B33C[lbl_8030B330].used = 0;
-        lbl_8030B33C[lbl_8030B330].first = 0;
-        lbl_8030B33C[lbl_8030B330].last = 0;
-        lbl_8030B33C[lbl_8030B330].start = start;
-        lbl_8030B33C[lbl_8030B330].size = lbl_8030B338 - start;
-        lbl_8030B330++;
+        lbl_8030B33C[NUM_BLOCKS].blockCount = 0;
+        lbl_8030B33C[NUM_BLOCKS].unknown4 = 0;
+        lbl_8030B33C[NUM_BLOCKS].used = 0;
+        lbl_8030B33C[NUM_BLOCKS].first = 0;
+        lbl_8030B33C[NUM_BLOCKS].last = 0;
+        lbl_8030B33C[NUM_BLOCKS].start = start;
+        lbl_8030B33C[NUM_BLOCKS].size = lbl_8030B338 - start;
+        NUM_BLOCKS++;
         lbl_802A6778 = 1;
     }
 }
 
 // 0x80143708 (400 bytes): allocates sound memory in a region, first fit. Returns the aligned address, or 0.
 unsigned int fn_80143708(int size, int region) {
-    if (region >= lbl_8030B330) region = lbl_8030B330 - 1;
+    if (region >= NUM_BLOCKS) region = NUM_BLOCKS - 1;
     SPURegion* owner = &lbl_8030B33C[region];
     VAGMEM* block = static_cast<VAGMEM*>(fn_801386E4(sizeof(VAGMEM), lbl_802726CC, 0));
     x_memset__FPvii(block, 0, sizeof(VAGMEM));
@@ -129,7 +129,7 @@ void GCNFreeSPUMemory__FP6VAGMEM(unsigned int address) {
     int found = 0;
     SPURegion* region = lbl_8030B33C;
     if (address) {
-        for (int i = 0; i < lbl_8030B330 && !found; i++, region++) {
+        for (int i = 0; i < NUM_BLOCKS && !found; i++, region++) {
             if (address >= region->start && address < region->start + region->size) {
                 found = 1;
                 VAGMEM* block = region->first;
@@ -192,7 +192,7 @@ void* fn_80143B34(void* destination, int value, unsigned int length) {
 
 // 0x80143C14 (56 bytes): free bytes of a region
 int PlatformReturnFreeAudioMem__Fv(int region) {
-    if (region >= lbl_8030B330) region = lbl_8030B330 - 1;
+    if (region >= NUM_BLOCKS) region = NUM_BLOCKS - 1;
     return lbl_8030B33C[region].size - lbl_8030B33C[region].used;
 }
 

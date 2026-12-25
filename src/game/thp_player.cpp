@@ -306,7 +306,7 @@ int THPPlayerStop() {
 // 0x80206600 (616 bytes)
 // Name INFERRED (not recovered): describes what the code does.
 int THPPlayerDecode(int track) {
-    lbl_802A6758();
+    _STDIO_Synchronize();
     if (g_Player.readBuffers[g_Player.decodeIndex].isValid) {
         u8* frame = g_Player.readBuffers[g_Player.decodeIndex].data;
         uint* sizes = ((THPFrameHeader*)frame)->sizes;

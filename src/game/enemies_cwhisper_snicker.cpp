@@ -97,7 +97,7 @@ extern "C" {
 extern int lbl_8031EBB0;
 extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__9CCreature;
 extern const CActorModeInfo m_ModeTable__9CCreature[];
-extern const CActorModeInfoList lbl_802834E4;
+extern const CActorModeInfoList m_ModeHierarchy__9CCreature;
 
 // 0x801CC948
 void fn_801CC948(int initialize, int priority) {
@@ -146,7 +146,7 @@ extern "C" int fn_801CCAB4(CCreature& creature) {
     return 1;
 }
 const CActorModeInfo* CCreature::ModeTable() const { return m_ModeTable__9CCreature; }
-const CActorModeInfoList* CCreature::ModeHierarchy() const { return &lbl_802834E4; }
+const CActorModeInfoList* CCreature::ModeHierarchy() const { return &m_ModeHierarchy__9CCreature; }
 extern "C" {
 int fn_801CCB04(CCreature& creature) {
     creature.DetectPlayerAttack();

@@ -25,7 +25,7 @@ void ListNodesTouchingBox__16CCollisionOctreeFR26CCollisionOctreeCachedInfoPC37C
 void LogWarning__5CGameFPCce(CGame*, const char*, ...);
 void UseCachedNodes__16CCollisionOctreei(CCollisionOctree*, int);
 
-extern int lbl_802A6484;          // sphere cast count
+extern int m_DebugCountForSphereOctreeCast__15CollisionOctree;          // sphere cast count
 extern const char lbl_8026E080[]; // too many cached nodes
 extern CGame* _g_Game;
 }
@@ -102,7 +102,7 @@ public:
 // last cast are tested. A cache that overflows is skipped for 100 casts, then switched off for good
 // once its retries run out.
 extern "C" bool FindCollisionFromSphere__16CCollisionOctreeCFR10CCollisionRC11CSphereCast(CCollisionOctree* self, CCollision& collision, const CSphereCast& cast) {
-    lbl_802A6484++;
+    m_DebugCountForSphereOctreeCast__15CollisionOctree++;
     CBox box(cast);
     bool found = false;
     bool usedCache = false;

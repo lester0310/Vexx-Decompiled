@@ -1,7 +1,7 @@
 // Vexx (GJXP51) - Span Area 1: fn_801634c0
 extern "C" {
 extern void* m_EmptyData__Q25x_std6string;
-extern char lbl_802B3CB0;
+extern char __vt__23CVexxCountdownLinkEvent;
 extern const float lbl_80276A60;
 void* __ct__10CLinkEventFv(void*);
 void* __ct__12CHistoryItemFv(void*);
@@ -10,7 +10,7 @@ void* __ct__10CSoundInfoFv(void*);
 void* __ct__23CVexxCountdownLinkEventFv(char* self) {
     __ct__10CLinkEventFv(self);
     *(void**)(self + 0x3C) = m_EmptyData__Q25x_std6string;
-    *(void**)(self + 0x28) = &lbl_802B3CB0;
+    *(void**)(self + 0x28) = &__vt__23CVexxCountdownLinkEvent;
     __ct__12CHistoryItemFv(self + 0x48);
     *(void**)(self + 0x50) = m_EmptyData__Q25x_std6string;
     __ct__10CSoundInfoFv(self + 0x54);

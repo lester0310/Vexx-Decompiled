@@ -5,7 +5,7 @@
 extern "C" {
 extern int lbl_802A7B90;
 extern void* lbl_8031FDE0[];
-extern const char* lbl_802A7988[];
+extern const char* ButtonGraphics__13ResourceNames[];
 void* __nw__FUi(unsigned int);
 void* __ct__13CScreenSpriteFi(void*, int);
 
@@ -24,7 +24,7 @@ void fn_801A0F64(void) {
         void* obj = __ct__13CScreenSpriteFi(mem, 1);
         lbl_8031FDE0[i] = obj;
         *(int*)((char*)obj + 0x14) = 4;
-        VCall20(lbl_8031FDE0[i], 0, lbl_802A7988[i]);
+        VCall20(lbl_8031FDE0[i], 0, ButtonGraphics__13ResourceNames[i]);
         *(int*)((char*)lbl_8031FDE0[i] + 0x40) = 0;
         *(int*)((char*)lbl_8031FDE0[i] + 0x40) = 1;
         *(int*)((char*)lbl_8031FDE0[i] + 0x10) = 0;

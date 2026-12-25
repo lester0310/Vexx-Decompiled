@@ -1,4 +1,4 @@
-extern const void* lbl_802A79F0;
+extern const void* m_dynamic_cast_info__8CGameHUD;
 
 extern "C" {
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const void*, void*);
@@ -14,7 +14,7 @@ void Render__9CHudProxyFv(char* self) {
         typedef void* (*GetTI)(void*);
         GetTI getTI = *(GetTI*)(vtable + 0xC);
         void* ti = getTI((char*)actor + offset);
-        const void* targetType = &lbl_802A79F0;
+        const void* targetType = &m_dynamic_cast_info__8CGameHUD;
         if (targetType == ti) {
             isType = 1;
         } else if (ti != 0) {

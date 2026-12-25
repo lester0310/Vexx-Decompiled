@@ -2,7 +2,7 @@
 #include "bucket_pool.hpp"
 #ifdef TARGET_GC
 extern void *legacy_new_object(game_size_t) __asm__("__nw__FUi");
-extern char lbl_802B21A0[];
+extern char __vt__14CGameAllocator[];
 extern "C" void *__ct__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FUiUiUi23CVexxPoolAllocatorIndexUiUi(void *, unsigned int, unsigned int, unsigned int,
     const void *, unsigned int, unsigned int, unsigned int);
 #endif
@@ -17,7 +17,7 @@ extern "C" void BuildGameAllocator__Fv()
         lbl_802A79D8 = __ct__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FUiUiUi23CVexxPoolAllocatorIndexUiUi(pool, 256, 32, 0, &index, 0, 0, 1030);
         void *backend = legacy_new_object(4);
         *alloc_slot = backend;
-        *static_cast<void **>(backend) = lbl_802B21A0;
+        *static_cast<void **>(backend) = __vt__14CGameAllocator;
     }
     if (!lbl_802A79DC) {
         index = 0;

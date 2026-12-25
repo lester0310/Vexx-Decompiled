@@ -5,7 +5,7 @@ struct vector3 {
 };
 
 extern "C" {
-extern const float lbl_8027A148;
+extern const float PlayerIsViableTargetWhileFlying;
 extern float fPLAYER_MAX_STEP_HEIGHT;
 
 int WasInWater__13CPlayerObjectCFv(void*);
@@ -19,7 +19,7 @@ void UseUnderwaterSwimCam__13CJinxedCameraFi(void*, int);
 void Activate__17CVexxFireBallModeFi(void*, int);
 
 void FlySetup__13CPlayerObjectFR6CActor(char* self) {
-    float f31 = lbl_8027A148;
+    float f31 = PlayerIsViableTargetWhileFlying;
     vector3 vec;
     vector3* r30 = &vec;
     vec.x = f31;

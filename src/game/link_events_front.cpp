@@ -118,7 +118,7 @@ struct CSoundLinkEvent : CLinkEvent {
     int distance;                   // 0x6C
     SoundInfo sound;                // 0x70
 };
-extern const char lbl_802A9998[];
+extern const char __vt__21CLinkEventToPlaySound[];
 
 static inline void SetVector(LinkVector3& v, float x, float y, float z) {
     v.x = x;
@@ -130,7 +130,7 @@ void* __ct__21CLinkEventToPlaySoundFv(void* memory) {
     CSoundLinkEvent* self = static_cast<CSoundLinkEvent*>(memory);
     __ct__10CLinkEventFv(static_cast<char*>(memory));
     char* empty = m_EmptyData__Q25x_std6string;
-    self->vtable = lbl_802A9998;
+    self->vtable = __vt__21CLinkEventToPlaySound;
     self->hotPoint.data = empty;
     __ct__10CSoundInfoFv(&self->sound);
     ++m_TotalSoundEvents__21CLinkEventToPlaySound[0];
@@ -953,7 +953,7 @@ extern const CProperty m_MemberProperties__27CLinkEventToChangeTimeOfDay[] = {
 };
 extern const char lbl_8025DECC[] = "Region merge into: %s";
 extern const char lbl_8025DEE4[] = "Type";
-extern const CProperty lbl_8025DEEC[] = {{0, 0, 0, 0}};     // no parameters
+extern const CProperty m_MemberProperties__27CLinkEventToConnectChannels[] = {{0, 0, 0, 0}};     // no parameters
 extern const char lbl_8025DEFC[] = "Channel connect from %s";
 extern const char lbl_8025DF14[] = "Co";
 extern const char lbl_8025DF18[] = "Ch";

@@ -5,12 +5,12 @@
 
 
 extern "C" {
-extern char lbl_802B3730[];
+extern char __vt__12CAccentLight[];
 void __dt__6CLightFv(void *self);
 
 void __dt__12CAccentLightFv(void *self) {
     char *bytes = (char *)self;
-    *(void **)(bytes + 0x260) = lbl_802B3730;
+    *(void **)(bytes + 0x260) = __vt__12CAccentLight;
     __dt__6CLightFv(self);
 }
 }

@@ -4,7 +4,7 @@
 extern "C" {
 void SetHistoryItem__12CHistoryItemFUi(int* history, unsigned int item);
 void clear__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(int* list);
-extern void (*lbl_802A6758)();
+extern void (*_STDIO_Synchronize)();
 CGeometry* __ct__9CGeometryFP6CActorPCcPC20CStreamFileNamesList(void*, CActor*, const char*, const char*);
 int ActorCanSkipTurningCollisions__FRC6CActor(const CActor*);
 }
@@ -40,7 +40,7 @@ void CActor::LoadGeometry(const char* fileName, int waits) {
     fn_800D18A0(__ct__9CGeometryFP6CActorPCcPC20CStreamFileNamesList(
         CGeometry::operator new(56), this, fileName, streamFiles));
     if (waits)
-        while (!ResourcesAreLoaded()) lbl_802A6758();
+        while (!ResourcesAreLoaded()) _STDIO_Synchronize();
 }
 
 void CActor::UnloadGeometry() {

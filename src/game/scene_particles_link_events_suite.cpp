@@ -790,7 +790,7 @@ struct CParticleSpawnLinkEvent : CLinkEvent {
     unsigned int options;           // 0x6C: 1 in the container of the level, 2, 4 at the player
     int relationship;               // 0x70
 };
-extern const char lbl_802A9698[];
+extern const char __vt__25CLinkEventToSpawnParticle[];
 
 static inline void SetVector(LinkVector3& v, float x, float y, float z) {
     v.x = x;
@@ -803,7 +803,7 @@ void* __ct__25CLinkEventToSpawnParticleFv(void* memory) {
     CParticleSpawnLinkEvent* self = static_cast<CParticleSpawnLinkEvent*>(memory);
     __ct__10CLinkEventFv(self);
     char* empty = m_EmptyData__Q25x_std6string;
-    self->vtable = lbl_802A9698;
+    self->vtable = __vt__25CLinkEventToSpawnParticle;
     self->particle.data = empty;
     self->nickname.data = empty;
     self->hotPointName.data = empty;
@@ -1062,7 +1062,7 @@ struct CShakeLinkEvent : CLinkEvent {
     float radius;                   // 0x38
     int who;                        // 0x3C: 0 everyone in the radius, 1 the first player, 2 one player
 };
-extern int lbl_802A4AB4;
+extern int m_LastControllerNumberThatTriggeredCause__26CControllerButtonLinkCause;
 void ActivateRumble__6CLevelFffffRC7vector3(CLevel*, const LinkVector3& center, float seconds, float magnitude, float edgeMagnitude, float radius);
 void fn_80051CC4(CLevel*, int player, float seconds, float magnitude);
 void ActivateRumble__6CActorFff(CActor*, float seconds, float magnitude);
@@ -1083,7 +1083,7 @@ void Apply__18CLinkEventToRumbleCFP9CParticle(const CShakeLinkEvent* self, CPart
         break;
     }
     case 2: {
-        int player = lbl_802A4AB4;
+        int player = m_LastControllerNumberThatTriggeredCause__26CControllerButtonLinkCause;
         if (player > 0)
             fn_80051CC4(Level__9CParticle(particle), player - 1, self->seconds, self->magnitude);
         break;
@@ -1450,7 +1450,7 @@ extern const char lbl_8025E9D4[] = "off";
 extern const char lbl_8025E9D8[] = "Hotpoint %s turned %s";
 extern const char lbl_8025E9F0[] = "ON";
 extern const char lbl_8025E9F4[] = "OFF";
-extern const CProperty lbl_8025E9F8[1] = {
+extern const CProperty m_MemberProperties__25CLinkEventToChangeTexture[1] = {
     {0, 0, 0, 0},
 };
 extern const char lbl_8025EA08[] = "Texture";
@@ -1790,7 +1790,7 @@ extern const CProperty m_MemberProperties__22CLinkEventToChangePath[4] = {
 }
 
 // 0x80066FB8 (196 bytes): __ct__24CLinkEventToChangeCameraFv
-extern const char lbl_802A9368[];
+extern const char __vt__24CLinkEventToChangeCamera[];
 
 struct CLinkEventToChangeCamera : CLinkEvent {
     int field2C;
@@ -1835,7 +1835,7 @@ CLinkEventToChangeCamera* __ct__24CLinkEventToChangeCameraFv(CLinkEventToChangeC
     self->field60 = 0.0f;
     self->field64 = 0.0f;
     self->field6C = 0.0f;
-    self->vtable = lbl_802A9368;
+    self->vtable = __vt__24CLinkEventToChangeCamera;
     self->field5C = 0;
     self->field68 = 1;
     self->field70 = 0.0f;
@@ -2377,7 +2377,7 @@ struct CControllerLinkEvent : CLinkEvent {
     int playerAction;               // 0x30
     int controller;                 // 0x34: 0 for the one of the player
 };
-extern int lbl_802A4AB4;                                                 // the controller used last
+extern int m_LastControllerNumberThatTriggeredCause__26CControllerButtonLinkCause;                                                 // the controller used last
 CActor* Player__6CLevelCFi(const CLevel*, int);
 int JoystickIsActive__6CActorCFv(const CActor*);                                          // listens to one controller
 int JoysticksAreActive__6CActorCFv(const CActor*);                                          // listens to any controller
@@ -2465,7 +2465,7 @@ void Apply__28CLinkEventToChangeControllerCFP6CActorP6CActorP6CActor(const CCont
             SetAllUsed__16CGameControllersFv(game->controllers);
         break;
     case 8: {
-        int last = lbl_802A4AB4;
+        int last = m_LastControllerNumberThatTriggeredCause__26CControllerButtonLinkCause;
         NarrateLink__5CGameFP6CActorPCce(game, target, "Controller: use last controller (%i)", last);
         if (last > 0)
             fn_800447DC(game->controllers, last - 1, 1);
@@ -2883,7 +2883,7 @@ extern const CProperty m_MemberProperties__18CVelocityLinkEvent[11] = {
     {0, 0, 0, 0},
 };
 extern const char lbl_8025FB30[] = "Turn";
-extern const CProperty lbl_8025FB38[1] = {
+extern const CProperty m_MemberProperties__16CLinkEventToTurn[1] = {
     {0, 0, 0, 0},
 };
 extern const char lbl_8025FB48[] = "Settings";
@@ -3109,7 +3109,7 @@ struct CStreamingVideoManager {
     int stream;
 };
 
-extern CStreamingVideoManager* lbl_802A4B48;
+extern CStreamingVideoManager* g_pStreamingVideoManager;
 int Play__22CStreamingVideoManagerFPCcf(CStreamingVideoManager*, const char* name, float volume); // CStreamingVideoManager::Play
 void Stop__22CStreamingVideoManagerFv(CStreamingVideoManager*);                                // CStreamingVideoManager::Stop
 void fn_80084508(CStreamingVideoManager*);
@@ -3119,7 +3119,7 @@ void SetHandlerForEndOfVideoStream__6CLevelFv(CLevel*); // CLevel::SetHandlerFor
 // CVideoStreamLinkEvent::Apply
 void Apply__21CVideoStreamLinkEventCFP6CActorP6CActorP6CActor(const CVideoStreamLinkEvent* self, CActor*, CActor*, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Video");
-    CStreamingVideoManager* videos = lbl_802A4B48;
+    CStreamingVideoManager* videos = g_pStreamingVideoManager;
     if (videos == 0) {
         return;
     }
@@ -3273,12 +3273,12 @@ struct CWidgetLinkEvent : CLinkEvent {
     WidgetColor shade;              // 0x50
     LinkString style;               // 0x54
 };
-extern const char lbl_802A8FD8[];
+extern const char __vt__16CWidgetLinkEvent[];
 void* __ct__7CTextIdFv(LinkTextId*);
 
 void* __ct__16CWidgetLinkEventFv(CWidgetLinkEvent* self) {
     __ct__10CLinkEventFv(self);
-    self->vtable = lbl_802A8FD8;
+    self->vtable = __vt__16CWidgetLinkEvent;
     self->text.data = m_EmptyData__Q25x_std6string;
     __ct__7CTextIdFv(&self->textId);
     self->style.data = m_EmptyData__Q25x_std6string;

@@ -2,7 +2,7 @@
 // Address: 0x8016EE08 (size 0x120)
 
 extern const float lbl_8027A1E0;  // 0.0f
-extern const int lbl_802A7A14;
+extern const int LINK_NAME_6066;
 
 extern "C" {
 int IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(void*, int);
@@ -42,7 +42,7 @@ extern "C" void Punch3AltChargeHoldAdvance__13CPlayerObjectFR6CActorf(char* self
                 short offset = *(short*)(obj + 0x68);
                 void (*fn)(void*, int, void*, int) =
                     *(void (**)(void*, int, void*, int))(obj + 0x6C);
-                fn(self + offset, 6, self, lbl_802A7A14);
+                fn(self + offset, 6, self, LINK_NAME_6066);
                 *(int*)(self + 0x574) = 1;
             }
         }

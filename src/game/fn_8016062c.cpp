@@ -4,7 +4,7 @@ struct Vec3 {
 
 extern "C" {
 extern char m_dynamic_cast_info__13CPlayerObject;
-extern void* lbl_802A79F8;
+extern void* m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage;
 
 void* Level__9CParticle(void* particle);
 void* Player__6CLevelCFi(void* level, int index);
@@ -53,10 +53,10 @@ void Apply__33CLinkEventToApplyJinxAttackDamageCFP9CParticle(char* self, char* p
     void* level = *(void**)(actor + 0x58);
     if (player != 0) {
         char* sub = self + 0x2C;
-        void* saved = lbl_802A79F8;
-        lbl_802A79F8 = (*(int*)(sub + 0x24) == 0) ? *(void**)(sub + 0x20) : 0;
+        void* saved = m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage;
+        m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage = (*(int*)(sub + 0x24) == 0) ? *(void**)(sub + 0x20) : 0;
         ApplyPlayerAttack__13CPlayerAttackCFRC7vector3R13CPlayerObjecti(sub, &pos, player, -1);
-        lbl_802A79F8 = saved;
+        m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage = saved;
     } else {
         char* sub = self + 0x2C;
         int flag = 1;

@@ -51,9 +51,9 @@ struct PlayerAngle {
 class CGame;
 
 extern "C" {
-extern const int lbl_802C3C28[], lbl_802C42D0[], lbl_802C4978[];
-extern char lbl_802846BC[], m_ModeTable__8CFlopper[], lbl_802848F8[], lbl_80284900[], lbl_80284960[], lbl_80284968[];
-extern const Property lbl_802847B8, lbl_80284920, lbl_80284988;
+extern const int __vt__8CFlopper[], __vt__6CFlink[], __vt__8CFlymbee[];
+extern char m_ModeHierarchy__8CFlopper[], m_ModeTable__8CFlopper[], m_ModeHierarchy__8CFlymbee[], m_ModeTable__8CFlymbee[], m_ModeHierarchy__6CFlink[], m_ModeTable__6CFlink[];
+extern const Property MemberProperties__8CFlopper, MemberProperties__8CFlymbee, MemberProperties__6CFlink;
 extern const int ApproachAnimationOverlays__21_unnamed_Flymbee_cpp_[3];
 extern const int ApproachAnimationOverlays[3];
 extern int lbl_8031EBD8, lbl_8031EBE0;

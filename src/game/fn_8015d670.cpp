@@ -36,7 +36,7 @@ typedef void (*SetTexFn)(void*, int, const char*);
 typedef void (*SetFFFn)(void*, float, float);
 
 extern "C" {
-extern void* lbl_802B30B8;
+extern void* __vt__14CLoadingScreen;
 extern const char lbl_80274218[];
 extern const char lbl_80274260[];
 
@@ -53,7 +53,7 @@ void SetViewport__4viewiiii(void*, int, int, int, int);
 
 LoadingScreen* __ct__14CLoadingScreenFv(LoadingScreen* self) {
     __ct__4CHUDFPC7CCamera(self, 0);
-    self->vtbl = &lbl_802B30B8;
+    self->vtbl = &__vt__14CLoadingScreen;
     __ct__4viewFv(self->view);
     DefaultMemberData__14CLoadingScreenFv(self);
 

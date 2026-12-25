@@ -12,24 +12,24 @@ extern struct ShadowManagerState {
     char unknown00[0x20];
     int enabled;                         // 0x20
 } Rendering__13DebugSettings;
-extern const int lbl_802A4AB4;
+extern const int m_LastControllerNumberThatTriggeredCause__26CControllerButtonLinkCause;
 
-extern const VirtualTableWord lbl_802A8EB8[], lbl_802A8EE8[], lbl_802A8F18[], lbl_802A8F48[], lbl_802A8F78[],
-    lbl_802A8FA8[], lbl_802A9008[], lbl_802A9038[], lbl_802A9068[], lbl_802A9098[], lbl_802A90C8[],
-    lbl_802A90F8[], lbl_802A9128[], lbl_802A9158[], lbl_802A9188[], lbl_802A91B8[], lbl_802A91E8[],
-    lbl_802A9218[], lbl_802A9248[], lbl_802A9278[], lbl_802A92A8[], lbl_802A92D8[], lbl_802A9308[],
-    lbl_802A9338[], lbl_802A9368[], lbl_802A9398[], lbl_802A93C8[], lbl_802A93F8[], lbl_802A9428[],
-    lbl_802A9458[], lbl_802A9488[], lbl_802A94B8[], lbl_802A94E8[], lbl_802A9518[], lbl_802A9548[],
-    lbl_802A9578[], lbl_802A95A8[], lbl_802A95D8[], lbl_802A9608[], lbl_802A9638[], lbl_802A9668[],
-    lbl_802A96C8[], lbl_802A96F8[], lbl_802A9728[], lbl_802A9758[], lbl_802A9788[], lbl_802A97B8[],
-    lbl_802A97E8[], lbl_802A9818[], lbl_802A9848[], lbl_802A9878[], lbl_802A98A8[], lbl_802A98D8[],
-    lbl_802A9908[], lbl_802A9938[], lbl_802A9968[], lbl_802A9B18[];
+extern const VirtualTableWord lbl_802A8EB8[], __vt__25CLinkEventMorphExpression[], __vt__24CLinkEventToSetSoundMode[], __vt__18CLanguageLinkEvent[], __vt__20CMemoryUnitLinkEvent[],
+    lbl_802A8FA8[], __vt__18CVelocityLinkEvent[], __vt__20CCalculatorLinkEvent[], __vt__21CVideoStreamLinkEvent[], __vt__33CLinkEventRegisterToSpringManager[], __vt__29CLinkEventToChangeKeySequence[],
+    __vt__33CLinkEventToChangeSoundProperties[], __vt__24CLinkEventToProcessSound[], lbl_802A9158[], __vt__18CMaterialLinkEvent[], __vt__24CPublicSettingsLinkEvent[], __vt__16CLinkEventToTurn[],
+    __vt__16CLinkEventToMove[], __vt__15CFocusLinkEvent[], __vt__28CLinkEventToChangeController[], __vt__18CTimeWarpLinkEvent[], __vt__20CActorGroupLinkEvent[], __vt__23CLinkEventToChangeLevel[],
+    __vt__16CPortalLinkEvent[], __vt__24CLinkEventToChangeCamera[], __vt__22CLinkEventToChangePath[], __vt__18CLinkEventToNotify[], __vt__18CLinkEventToFinger[], __vt__26CPerformanceGroupLinkEvent[],
+    lbl_802A9458[], __vt__21CCopyHistoryLinkEvent[], __vt__29CLinkEventToChangeHistoryItem[], __vt__25CLinkEventToChangeTexture[], __vt__23CLinkEventToSetHotPoint[], lbl_802A9548[],
+    __vt__23CLinkEventToFlashScreen[], __vt__18CLinkEventToDamage[], lbl_802A95D8[], __vt__18CLinkEventToRumble[], __vt__23CLinkEventToShakeScreen[], __vt__26CLinkEventToBounceParticle[],
+    __vt__22CLinkEventToSpawnActor[], __vt__25CLinkEventToChangeChannel[], __vt__25CLinkEventLightningStrike[], lbl_802A9758[], lbl_802A9788[], __vt__27CLinkEventToConnectChannels[],
+    __vt__17CLinkEventToMerge[], lbl_802A9818[], lbl_802A9848[], __vt__25CLinkEventToChangeCounter[], __vt__22CLinkEventToChangeMesh[], lbl_802A98D8[],
+    __vt__31CLinkEventToSetShadowParameters[], __vt__23CLinkEventToTriggerName[], __vt__22CLinkEventToChangeMode[], __vt__14CTextLinkEvent[];
 extern const CProperty m_MemberProperties__22CLinkEventToChangeMode, lbl_8025DB2C, m_MemberProperties__31CLinkEventToSetShadowParameters, m_MemberProperties__26CLinkEventToDisplayMessage, m_MemberProperties__25CLinkEventToChangeCounter, m_MemberProperties__27CLinkEventToChangeTimeOfDay,
-    lbl_8025DEEC, m_MemberProperties__30CLinkEventToDisconnectChannels, m_MemberProperties__18CLinkEventToAttach, m_MemberProperties__25CLinkEventToChangeChannel, m_MemberProperties__22CLinkEventToSpawnActor, m_MemberProperties__25CLinkEventToSpawnParticle, m_MemberProperties__26CLinkEventToBounceParticle,
+    m_MemberProperties__27CLinkEventToConnectChannels, m_MemberProperties__30CLinkEventToDisconnectChannels, m_MemberProperties__18CLinkEventToAttach, m_MemberProperties__25CLinkEventToChangeChannel, m_MemberProperties__22CLinkEventToSpawnActor, m_MemberProperties__25CLinkEventToSpawnParticle, m_MemberProperties__26CLinkEventToBounceParticle,
     m_MemberProperties__23CLinkEventToShakeScreen, m_MemberProperties__18CLinkEventToRumble, m_MemberProperties__27CLinkEventToActivateRumbles, m_MemberProperties__18CLinkEventToDamage, m_MemberProperties__23CLinkEventToFlashScreen, m_MemberProperties__24CLinkEventToForceImpulse, m_MemberProperties__23CLinkEventToSetHotPoint,
-    lbl_8025E9F8, m_MemberProperties__29CLinkEventToChangeHistoryItem, m_MemberProperties__21CCopyHistoryLinkEvent, lbl_8025ECF8, m_MemberProperties__26CPerformanceGroupLinkEvent, m_MemberProperties__18CLinkEventToFinger, m_MemberProperties__18CLinkEventToNotify,
+    m_MemberProperties__25CLinkEventToChangeTexture, m_MemberProperties__29CLinkEventToChangeHistoryItem, m_MemberProperties__21CCopyHistoryLinkEvent, lbl_8025ECF8, m_MemberProperties__26CPerformanceGroupLinkEvent, m_MemberProperties__18CLinkEventToFinger, m_MemberProperties__18CLinkEventToNotify,
     m_MemberProperties__22CLinkEventToChangePath, m_MemberProperties__24CLinkEventToChangeCamera, m_MemberProperties__16CPortalLinkEvent, m_MemberProperties__23CLinkEventToChangeLevel, m_MemberProperties__20CActorGroupLinkEvent, m_MemberProperties__18CTimeWarpLinkEvent, m_MemberProperties__28CLinkEventToChangeController,
-    m_MemberProperties__15CFocusLinkEvent, m_MemberProperties__16CLinkEventToMove, m_MemberProperties__18CVelocityLinkEvent, lbl_8025FB38, m_MemberProperties__24CPublicSettingsLinkEvent, m_MemberProperties__18CMaterialLinkEvent, lbl_8025FC10,
+    m_MemberProperties__15CFocusLinkEvent, m_MemberProperties__16CLinkEventToMove, m_MemberProperties__18CVelocityLinkEvent, m_MemberProperties__16CLinkEventToTurn, m_MemberProperties__24CPublicSettingsLinkEvent, m_MemberProperties__18CMaterialLinkEvent, lbl_8025FC10,
     m_MemberProperties__24CLinkEventToProcessSound, m_MemberProperties__33CLinkEventToChangeSoundProperties, m_MemberProperties__29CLinkEventToChangeKeySequence, m_MemberProperties__33CLinkEventRegisterToSpringManager, m_MemberProperties__21CVideoStreamLinkEvent, m_MemberProperties__20CMemoryUnitLinkEvent, lbl_802600F0,
     m_MemberProperties__25CLinkEventLightningStrike, m_MemberProperties__18CLanguageLinkEvent, m_MemberProperties__23CInstanceValueLinkEvent, m_MemberProperties__24CLinkEventToSetSoundMode, lbl_80260624, lbl_80260644;
 extern const char lbl_8025D4E0[], lbl_8025D5F4[], lbl_8025D7A4[], lbl_8025DB18[], lbl_8025DB4C[],
@@ -129,7 +129,7 @@ typedef int (*ParserReadString)(char* parser, const char* name, LinkString* valu
 // CLinkEventToChangeMode::CLinkEventToChangeMode
 CLinkEventToChangeMode* __ct__22CLinkEventToChangeModeFv(CLinkEventToChangeMode* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9968;
+    self->virtualTable = __vt__22CLinkEventToChangeMode;
     self->oldMode.Construct();
     self->newMode.Construct();
     self->defaultMode.Construct();
@@ -152,7 +152,7 @@ int ParseProperty__22CLinkEventToChangeModeFR15CTextFileParser(CLinkEventToChang
 // CLinkEventToTriggerName::CLinkEventToTriggerName
 CLinkEventToTriggerName* __ct__23CLinkEventToTriggerNameFv(CLinkEventToTriggerName* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9938;
+    self->virtualTable = __vt__23CLinkEventToTriggerName;
     self->name.Construct();
     return self;
 }
@@ -179,7 +179,7 @@ int ParseProperty__23CLinkEventToTriggerNameFR15CTextFileParser(CLinkEventToTrig
 // CLinkEventToSetShadowParameters::CLinkEventToSetShadowParameters
 CLinkEventToSetShadowParameters* __ct__31CLinkEventToSetShadowParametersFv(CLinkEventToSetShadowParameters* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9908;
+    self->virtualTable = __vt__31CLinkEventToSetShadowParameters;
     self->action = 0;
     self->upperLimit = 0.0f;
     self->lowerLimit = 0.0f;
@@ -280,7 +280,7 @@ int ParseProperty__26CLinkEventToDisplayMessageFR15CTextFileParser(CLinkEventToD
 // CLinkEventToChangeMesh::CLinkEventToChangeMesh
 CLinkEventToChangeMesh* __ct__22CLinkEventToChangeMeshFPCc(CLinkEventToChangeMesh* self, const char* fileName) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A98A8;
+    self->virtualTable = __vt__22CLinkEventToChangeMesh;
     self->fileName.Construct();
     __as__Q25x_std6stringFPCc(&self->fileName, fileName);
     return self;
@@ -325,7 +325,7 @@ int ParseProperty__22CLinkEventToChangeMeshFR15CTextFileParser(CLinkEventToChang
 // CLinkEventToChangeCounter::CLinkEventToChangeCounter
 CLinkEventToChangeCounter* __ct__25CLinkEventToChangeCounterFv(CLinkEventToChangeCounter* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9878;
+    self->virtualTable = __vt__25CLinkEventToChangeCounter;
     self->action = 0;
     self->counter = 0;
     self->value = 0;
@@ -371,7 +371,7 @@ int ParseProperty__27CLinkEventToChangeTimeOfDayFR15CTextFileParser(CLinkEventTo
 // CLinkEventToMerge::CLinkEventToMerge
 CLinkEventToMerge* __ct__17CLinkEventToMergeFv(CLinkEventToMerge* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A97E8;
+    self->virtualTable = __vt__17CLinkEventToMerge;
     self->type = 0;
     return self;
 }
@@ -410,7 +410,7 @@ int ParseProperty__17CLinkEventToMergeFR15CTextFileParser(CLinkEventToMerge* sel
 // CLinkEventToConnectChannels::CLinkEventToConnectChannels
 CLinkEventToConnectChannels* __ct__27CLinkEventToConnectChannelsFv(CLinkEventToConnectChannels* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A97B8;
+    self->virtualTable = __vt__27CLinkEventToConnectChannels;
     __ct__19CMachinePartFormulaFv(&self->formula);
     return self;
 }
@@ -425,7 +425,7 @@ void Apply__27CLinkEventToConnectChannelsCFP6CActorP6CActorP6CActor(const CLinkE
 
 // CLinkEventToConnectChannels::ParseProperty
 int ParseProperty__27CLinkEventToConnectChannelsFR15CTextFileParser(CLinkEventToConnectChannels* self, CTextFileParser* parser) {
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025DEEC)
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__27CLinkEventToConnectChannels)
         || ParseProperty__19CMachinePartFormulaFR15CTextFileParser(&self->formula, parser))
         return 1;
     return ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -486,7 +486,7 @@ int ParseProperty__18CLinkEventToAttachFR15CTextFileParser(CLinkEventToAttach* s
 // CLinkEventToChangeChannel::CLinkEventToChangeChannel
 CLinkEventToChangeChannel* __ct__25CLinkEventToChangeChannelFv(CLinkEventToChangeChannel* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A96F8;
+    self->virtualTable = __vt__25CLinkEventToChangeChannel;
     __ct__Q223CChannelChangeBehaviour11CChangeInfoFv(self->channel);
     self->value = 0.0f;
     self->mode = 0;
@@ -504,7 +504,7 @@ int ParseProperty__25CLinkEventToChangeChannelFR15CTextFileParser(CLinkEventToCh
 // CLinkEventToSpawnActor::CLinkEventToSpawnActor
 CLinkEventToSpawnActor* __ct__22CLinkEventToSpawnActorFv(CLinkEventToSpawnActor* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A96C8;
+    self->virtualTable = __vt__22CLinkEventToSpawnActor;
     self->name.data = m_EmptyData__Q25x_std6string;
     self->actor.data = m_EmptyData__Q25x_std6string;
     self->positionKind = 0;
@@ -540,7 +540,7 @@ int ParseProperty__25CLinkEventToSpawnParticleFR15CTextFileParser(CLinkEventToSp
 // CLinkEventToBounceParticle::CLinkEventToBounceParticle
 CLinkEventToBounceParticle* __ct__26CLinkEventToBounceParticleFv(CLinkEventToBounceParticle* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9668;
+    self->virtualTable = __vt__26CLinkEventToBounceParticle;
     self->normalMultiplier = 0.0f;
     self->tangentMultiplier = 0.0f;
     return self;
@@ -572,7 +572,7 @@ int ParseProperty__26CLinkEventToBounceParticleFR15CTextFileParser(CLinkEventToB
 // CLinkEventToShakeScreen::CLinkEventToShakeScreen
 CLinkEventToShakeScreen* __ct__23CLinkEventToShakeScreenFv(CLinkEventToShakeScreen* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9638;
+    self->virtualTable = __vt__23CLinkEventToShakeScreen;
     self->time = 1.0f;
     self->inTime = 0.0f;
     self->outTime = 0.0f;
@@ -614,7 +614,7 @@ int ParseProperty__23CLinkEventToShakeScreenFR15CTextFileParser(CLinkEventToShak
 // CLinkEventToRumble::CLinkEventToRumble
 CLinkEventToRumble* __ct__18CLinkEventToRumbleFv(CLinkEventToRumble* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9608;
+    self->virtualTable = __vt__18CLinkEventToRumble;
     self->time = 1.0f;
     self->who = 0;
     return self;
@@ -633,8 +633,8 @@ void Apply__18CLinkEventToRumbleCFP6CActorP6CActorP6CActor(const CLinkEventToRum
         ActivateRumble__6CActorFff(source, self->intensity, self->time);
         break;
     case 2:
-        if (lbl_802A4AB4 > 0)
-            fn_80051CC4(source->level, lbl_802A4AB4 - 1, self->intensity, self->time);
+        if (m_LastControllerNumberThatTriggeredCause__26CControllerButtonLinkCause > 0)
+            fn_80051CC4(source->level, m_LastControllerNumberThatTriggeredCause__26CControllerButtonLinkCause - 1, self->intensity, self->time);
         break;
     }
 }
@@ -670,7 +670,7 @@ int ParseProperty__27CLinkEventToActivateRumblesFR15CTextFileParser(CLinkEventTo
 // CLinkEventToDamage::CLinkEventToDamage
 CLinkEventToDamage* __ct__18CLinkEventToDamageFv(CLinkEventToDamage* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A95A8;
+    self->virtualTable = __vt__18CLinkEventToDamage;
     self->hotPointName.Construct();
     self->damage = 1.0f;
     self->who = 0;
@@ -691,7 +691,7 @@ int ParseProperty__18CLinkEventToDamageFR15CTextFileParser(CLinkEventToDamage* s
 // CLinkEventToFlashScreen::CLinkEventToFlashScreen
 CLinkEventToFlashScreen* __ct__23CLinkEventToFlashScreenFv(CLinkEventToFlashScreen* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9578;
+    self->virtualTable = __vt__23CLinkEventToFlashScreen;
     self->time = 1.0f;
     self->fadeInTime = 0.1f;
     self->fadeOutTime = 0.1f;
@@ -772,7 +772,7 @@ int ParseProperty__24CLinkEventToForceImpulseFR15CTextFileParser(CLinkEventToFor
 // CLinkEventToSetHotPoint::CLinkEventToSetHotPoint
 CLinkEventToSetHotPoint* __ct__23CLinkEventToSetHotPointFv(CLinkEventToSetHotPoint* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9518;
+    self->virtualTable = __vt__23CLinkEventToSetHotPoint;
     self->name.Construct();
     return self;
 }
@@ -809,7 +809,7 @@ int ParseProperty__23CLinkEventToSetHotPointFR15CTextFileParser(CLinkEventToSetH
 // CLinkEventToChangeTexture::CLinkEventToChangeTexture
 CLinkEventToChangeTexture* __ct__25CLinkEventToChangeTextureFv(CLinkEventToChangeTexture* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A94E8;
+    self->virtualTable = __vt__25CLinkEventToChangeTexture;
     return self;
 }
 
@@ -822,7 +822,7 @@ void Apply__25CLinkEventToChangeTextureCFP6CActorP6CActorP6CActor(const CLinkEve
 // CLinkEventToChangeTexture::ParseProperty
 int ParseProperty__25CLinkEventToChangeTextureFR15CTextFileParser(CLinkEventToChangeTexture* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025E9F8))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__25CLinkEventToChangeTexture))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -832,7 +832,7 @@ int ParseProperty__25CLinkEventToChangeTextureFR15CTextFileParser(CLinkEventToCh
 // CLinkEventToChangeHistoryItem::CLinkEventToChangeHistoryItem
 CLinkEventToChangeHistoryItem* __ct__29CLinkEventToChangeHistoryItemFv(CLinkEventToChangeHistoryItem* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A94B8;
+    self->virtualTable = __vt__29CLinkEventToChangeHistoryItem;
     __ct__12CHistoryItemFv(&self->item);
     self->function = 0;
     self->value = 0;
@@ -851,7 +851,7 @@ int ParseProperty__29CLinkEventToChangeHistoryItemFR15CTextFileParser(CLinkEvent
 // CCopyHistoryLinkEvent::CCopyHistoryLinkEvent
 CCopyHistoryLinkEvent* __ct__21CCopyHistoryLinkEventFv(CCopyHistoryLinkEvent* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9488;
+    self->virtualTable = __vt__21CCopyHistoryLinkEvent;
     __ct__12CHistoryItemFv(&self->source);
     __ct__12CHistoryItemFv(&self->target);
     self->secondSource = 0;
@@ -893,7 +893,7 @@ int fn_8006E354(CLinkEventToGotoAnimationFrame* self, CTextFileParser* parser) {
 // CPerformanceGroupLinkEvent::CPerformanceGroupLinkEvent
 CPerformanceGroupLinkEvent* fn_8006E3B0(CPerformanceGroupLinkEvent* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9428;
+    self->virtualTable = __vt__26CPerformanceGroupLinkEvent;
     self->name.Construct();
     self->action = 0;
     return self;
@@ -901,7 +901,7 @@ CPerformanceGroupLinkEvent* fn_8006E3B0(CPerformanceGroupLinkEvent* self) {
 
 // CPerformanceGroupLinkEvent::~CPerformanceGroupLinkEvent
 void __dt__26CPerformanceGroupLinkEventFv(CPerformanceGroupLinkEvent* self, int flags) {
-    self->virtualTable = lbl_802A9428;
+    self->virtualTable = __vt__26CPerformanceGroupLinkEvent;
     self->name.Destroy();
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
@@ -937,7 +937,7 @@ int ParseProperty__26CPerformanceGroupLinkEventFR15CTextFileParser(CPerformanceG
 // CLinkEventToFinger::CLinkEventToFinger
 CLinkEventToFinger* __ct__18CLinkEventToFingerFv(CLinkEventToFinger* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A93F8;
+    self->virtualTable = __vt__18CLinkEventToFinger;
     self->name.Construct();
     self->level.Construct();
     self->option = 0;
@@ -947,7 +947,7 @@ CLinkEventToFinger* __ct__18CLinkEventToFingerFv(CLinkEventToFinger* self) {
 
 // CLinkEventToFinger::~CLinkEventToFinger
 void __dt__18CLinkEventToFingerFv(CLinkEventToFinger* self, int flags) {
-    self->virtualTable = lbl_802A93F8;
+    self->virtualTable = __vt__18CLinkEventToFinger;
     self->level.Destroy();
     self->name.Destroy();
     __dt__10CLinkEventFv(self, 0);
@@ -972,7 +972,7 @@ int ParseProperty__18CLinkEventToFingerFR15CTextFileParser(CLinkEventToFinger* s
 // CLinkEventToNotify::CLinkEventToNotify
 CLinkEventToNotify* __ct__18CLinkEventToNotifyFv(CLinkEventToNotify* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A93C8;
+    self->virtualTable = __vt__18CLinkEventToNotify;
     self->message.Construct();
     self->kind = 0;
     self->value = 0.0f;
@@ -981,7 +981,7 @@ CLinkEventToNotify* __ct__18CLinkEventToNotifyFv(CLinkEventToNotify* self) {
 
 // CLinkEventToNotify::~CLinkEventToNotify
 void __dt__18CLinkEventToNotifyFv(CLinkEventToNotify* self, int flags) {
-    self->virtualTable = lbl_802A93C8;
+    self->virtualTable = __vt__18CLinkEventToNotify;
     self->message.Destroy();
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
@@ -1026,7 +1026,7 @@ int ParseProperty__18CLinkEventToNotifyFR15CTextFileParser(CLinkEventToNotify* s
 // CLinkEventToChangePath::CLinkEventToChangePath
 CLinkEventToChangePath* __ct__22CLinkEventToChangePathFv(CLinkEventToChangePath* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9398;
+    self->virtualTable = __vt__22CLinkEventToChangePath;
     self->newPath.Construct();
     self->action = 0;
     self->node = 0;
@@ -1035,7 +1035,7 @@ CLinkEventToChangePath* __ct__22CLinkEventToChangePathFv(CLinkEventToChangePath*
 
 // CLinkEventToChangePath::~CLinkEventToChangePath
 void __dt__22CLinkEventToChangePathFv(CLinkEventToChangePath* self, int flags) {
-    self->virtualTable = lbl_802A9398;
+    self->virtualTable = __vt__22CLinkEventToChangePath;
     self->newPath.Destroy();
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
@@ -1054,7 +1054,7 @@ int ParseProperty__22CLinkEventToChangePathFR15CTextFileParser(CLinkEventToChang
 
 // CLinkEventToChangeCamera::~CLinkEventToChangeCamera
 void __dt__24CLinkEventToChangeCameraFv(CLinkEventToChangeCamera* self, int flags) {
-    self->virtualTable = lbl_802A9368;
+    self->virtualTable = __vt__24CLinkEventToChangeCamera;
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
@@ -1073,14 +1073,14 @@ int ParseProperty__24CLinkEventToChangeCameraFR15CTextFileParser(CLinkEventToCha
 // CPortalLinkEvent::CPortalLinkEvent
 CPortalLinkEvent* __ct__16CPortalLinkEventFv(CPortalLinkEvent* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9338;
+    self->virtualTable = __vt__16CPortalLinkEvent;
     self->action = 0;
     return self;
 }
 
 // CPortalLinkEvent::~CPortalLinkEvent
 void __dt__16CPortalLinkEventFv(CPortalLinkEvent* self, int flags) {
-    self->virtualTable = lbl_802A9338;
+    self->virtualTable = __vt__16CPortalLinkEvent;
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
@@ -1099,7 +1099,7 @@ int ParseProperty__16CPortalLinkEventFR15CTextFileParser(CPortalLinkEvent* self,
 // CLinkEventToChangeLevel::CLinkEventToChangeLevel
 CLinkEventToChangeLevel* __ct__23CLinkEventToChangeLevelFv(CLinkEventToChangeLevel* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9308;
+    self->virtualTable = __vt__23CLinkEventToChangeLevel;
     self->levelName.Construct();
     self->entryName.Construct();
     self->action = 0;
@@ -1109,7 +1109,7 @@ CLinkEventToChangeLevel* __ct__23CLinkEventToChangeLevelFv(CLinkEventToChangeLev
 
 // CLinkEventToChangeLevel::~CLinkEventToChangeLevel
 void __dt__23CLinkEventToChangeLevelFv(CLinkEventToChangeLevel* self, int flags) {
-    self->virtualTable = lbl_802A9308;
+    self->virtualTable = __vt__23CLinkEventToChangeLevel;
     self->entryName.Destroy();
     self->levelName.Destroy();
     __dt__10CLinkEventFv(self, 0);
@@ -1134,7 +1134,7 @@ int ParseProperty__23CLinkEventToChangeLevelFR15CTextFileParser(CLinkEventToChan
 // CActorGroupLinkEvent::CActorGroupLinkEvent
 CActorGroupLinkEvent* __ct__20CActorGroupLinkEventFv(CActorGroupLinkEvent* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A92D8;
+    self->virtualTable = __vt__20CActorGroupLinkEvent;
     self->group.Construct();
     self->action = 0;
     return self;
@@ -1142,7 +1142,7 @@ CActorGroupLinkEvent* __ct__20CActorGroupLinkEventFv(CActorGroupLinkEvent* self)
 
 // CActorGroupLinkEvent::~CActorGroupLinkEvent
 void __dt__20CActorGroupLinkEventFv(CActorGroupLinkEvent* self, int flags) {
-    self->virtualTable = lbl_802A92D8;
+    self->virtualTable = __vt__20CActorGroupLinkEvent;
     self->group.Destroy();
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
@@ -1162,7 +1162,7 @@ int ParseProperty__20CActorGroupLinkEventFR15CTextFileParser(CActorGroupLinkEven
 // CTimeWarpLinkEvent::CTimeWarpLinkEvent
 CTimeWarpLinkEvent* __ct__18CTimeWarpLinkEventFv(CTimeWarpLinkEvent* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A92A8;
+    self->virtualTable = __vt__18CTimeWarpLinkEvent;
     self->duration = 0.0f;
     self->change = 0.0f;
     self->offset = 0.0f;
@@ -1171,7 +1171,7 @@ CTimeWarpLinkEvent* __ct__18CTimeWarpLinkEventFv(CTimeWarpLinkEvent* self) {
 
 // CTimeWarpLinkEvent::~CTimeWarpLinkEvent
 void __dt__18CTimeWarpLinkEventFv(CTimeWarpLinkEvent* self, int flags) {
-    self->virtualTable = lbl_802A92A8;
+    self->virtualTable = __vt__18CTimeWarpLinkEvent;
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
@@ -1196,7 +1196,7 @@ int ParseProperty__18CTimeWarpLinkEventFR15CTextFileParser(CTimeWarpLinkEvent* s
 // CLinkEventToChangeController::CLinkEventToChangeController
 CLinkEventToChangeController* __ct__28CLinkEventToChangeControllerFv(CLinkEventToChangeController* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9278;
+    self->virtualTable = __vt__28CLinkEventToChangeController;
     self->targetAction = 0;
     self->playerAction = 0;
     self->controller = 0;
@@ -1219,7 +1219,7 @@ int ParseProperty__28CLinkEventToChangeControllerFR15CTextFileParser(CLinkEventT
 // CFocusLinkEvent::CFocusLinkEvent
 CFocusLinkEvent* __ct__15CFocusLinkEventFv(CFocusLinkEvent* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9248;
+    self->virtualTable = __vt__15CFocusLinkEvent;
     self->action = 0;
     self->option = 0;
     self->time = 0.0f;
@@ -1240,7 +1240,7 @@ int ParseProperty__15CFocusLinkEventFR15CTextFileParser(CFocusLinkEvent* self, C
 // CLinkEventToMove::CLinkEventToMove
 CLinkEventToMove* __ct__16CLinkEventToMoveFv(CLinkEventToMove* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9218;
+    self->virtualTable = __vt__16CLinkEventToMove;
     __ct__Q214CMoveBehaviour9CMoveInfoFv(self->move);
     self->hotPoint.Construct();
     return self;
@@ -1248,7 +1248,7 @@ CLinkEventToMove* __ct__16CLinkEventToMoveFv(CLinkEventToMove* self) {
 
 // CLinkEventToMove::~CLinkEventToMove
 void __dt__16CLinkEventToMoveFv(CLinkEventToMove* self, int flags) {
-    self->virtualTable = lbl_802A9218;
+    self->virtualTable = __vt__16CLinkEventToMove;
     self->hotPoint.Destroy();
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
@@ -1266,7 +1266,7 @@ int ParseProperty__16CLinkEventToMoveFR15CTextFileParser(CLinkEventToMove* self,
 // CVelocityLinkEvent::CVelocityLinkEvent
 CVelocityLinkEvent* __ct__18CVelocityLinkEventFv(CVelocityLinkEvent* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9008;
+    self->virtualTable = __vt__18CVelocityLinkEvent;
     self->action = 0;
     self->to = 0;
     self->parameter = 0;
@@ -1280,7 +1280,7 @@ CVelocityLinkEvent* __ct__18CVelocityLinkEventFv(CVelocityLinkEvent* self) {
 
 // CVelocityLinkEvent::~CVelocityLinkEvent
 void __dt__18CVelocityLinkEventFv(CVelocityLinkEvent* self, int flags) {
-    self->virtualTable = lbl_802A9008;
+    self->virtualTable = __vt__18CVelocityLinkEvent;
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
@@ -1303,14 +1303,14 @@ int ParseProperty__18CVelocityLinkEventFR15CTextFileParser(CVelocityLinkEvent* s
 // CLinkEventToTurn::CLinkEventToTurn
 CLinkEventToTurn* __ct__16CLinkEventToTurnFv(CLinkEventToTurn* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A91E8;
+    self->virtualTable = __vt__16CLinkEventToTurn;
     __ct__Q214CTurnBehaviour9CTurnInfoFv(&self->turn);
     return self;
 }
 
 // CLinkEventToTurn::~CLinkEventToTurn
 void __dt__16CLinkEventToTurnFv(CLinkEventToTurn* self, int flags) {
-    self->virtualTable = lbl_802A91E8;
+    self->virtualTable = __vt__16CLinkEventToTurn;
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
@@ -1335,7 +1335,7 @@ void Apply__16CLinkEventToTurnCFP6CActorP6CActorP6CActor(const CLinkEventToTurn*
 // CLinkEventToTurn::ParseProperty
 int ParseProperty__16CLinkEventToTurnFR15CTextFileParser(CLinkEventToTurn* self, CTextFileParser* parser) {
     if (fn_80113490(&self->turn, parser)
-        || GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025FB38))
+        || GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__16CLinkEventToTurn))
         return 1;
     return ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
 }
@@ -1343,13 +1343,13 @@ int ParseProperty__16CLinkEventToTurnFR15CTextFileParser(CLinkEventToTurn* self,
 // CPublicSettingsLinkEvent::CPublicSettingsLinkEvent
 CPublicSettingsLinkEvent* __ct__24CPublicSettingsLinkEventFv(CPublicSettingsLinkEvent* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A91B8;
+    self->virtualTable = __vt__24CPublicSettingsLinkEvent;
     return self;
 }
 
 // CPublicSettingsLinkEvent::~CPublicSettingsLinkEvent
 void __dt__24CPublicSettingsLinkEventFv(CPublicSettingsLinkEvent* self, int flags) {
-    self->virtualTable = lbl_802A91B8;
+    self->virtualTable = __vt__24CPublicSettingsLinkEvent;
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
@@ -1380,7 +1380,7 @@ int ParseProperty__24CPublicSettingsLinkEventFR15CTextFileParser(CPublicSettings
 // CMaterialLinkEvent::CMaterialLinkEvent
 CMaterialLinkEvent* __ct__18CMaterialLinkEventFv(CMaterialLinkEvent* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9188;
+    self->virtualTable = __vt__18CMaterialLinkEvent;
     self->materialName.Construct();
     self->actions = 0;
     self->alpha = 0.0f;
@@ -1432,7 +1432,7 @@ int ParseProperty__21CLinkEventToChangeFogFR15CTextFileParser(CLinkEventToChange
 // CLinkEventToProcessSound::CLinkEventToProcessSound
 CLinkEventToProcessSound* __ct__24CLinkEventToProcessSoundFv(CLinkEventToProcessSound* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9128;
+    self->virtualTable = __vt__24CLinkEventToProcessSound;
     self->channel = 2;
     self->volume = 0.0f;
     self->function = 0;
@@ -1452,7 +1452,7 @@ int ParseProperty__24CLinkEventToProcessSoundFR15CTextFileParser(CLinkEventToPro
 // CLinkEventToChangeSoundProperties::CLinkEventToChangeSoundProperties
 CLinkEventToChangeSoundProperties* __ct__33CLinkEventToChangeSoundPropertiesFv(CLinkEventToChangeSoundProperties* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A90F8;
+    self->virtualTable = __vt__33CLinkEventToChangeSoundProperties;
     self->soundId = 0;
     self->variable = 0;
     self->value = 0;
@@ -1480,7 +1480,7 @@ int ParseProperty__33CLinkEventToChangeSoundPropertiesFR15CTextFileParser(CLinkE
 // CLinkEventToChangeKeySequence::CLinkEventToChangeKeySequence
 CLinkEventToChangeKeySequence* __ct__29CLinkEventToChangeKeySequenceFv(CLinkEventToChangeKeySequence* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A90C8;
+    self->virtualTable = __vt__29CLinkEventToChangeKeySequence;
     self->sequence.Construct();
     self->action = 0;
     return self;
@@ -1499,7 +1499,7 @@ int ParseProperty__29CLinkEventToChangeKeySequenceFR15CTextFileParser(CLinkEvent
 // CLinkEventRegisterToSpringManager::CLinkEventRegisterToSpringManager
 CLinkEventRegisterToSpringManager* __ct__33CLinkEventRegisterToSpringManagerFv(CLinkEventRegisterToSpringManager* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9098;
+    self->virtualTable = __vt__33CLinkEventRegisterToSpringManager;
     self->mass = 1.0f;
     self->damping = 0.4f;
     self->springId = 0;
@@ -1525,7 +1525,7 @@ int ParseProperty__33CLinkEventRegisterToSpringManagerFR15CTextFileParser(CLinkE
 // CVideoStreamLinkEvent::CVideoStreamLinkEvent
 CVideoStreamLinkEvent* __ct__21CVideoStreamLinkEventFv(CVideoStreamLinkEvent* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9068;
+    self->virtualTable = __vt__21CVideoStreamLinkEvent;
     self->videoName.Construct();
     self->action = 0;
     self->volume = 1.0f;
@@ -1546,7 +1546,7 @@ int ParseProperty__21CVideoStreamLinkEventFR15CTextFileParser(CVideoStreamLinkEv
 // CCalculatorLinkEvent::CCalculatorLinkEvent
 CCalculatorLinkEvent* __ct__20CCalculatorLinkEventFv(CCalculatorLinkEvent* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9038;
+    self->virtualTable = __vt__20CCalculatorLinkEvent;
     self->expression.Construct();
     __ct__12CHistoryItemFv(&self->item);
     self->unknown34 = 0;
@@ -1558,7 +1558,7 @@ CCalculatorLinkEvent* __ct__20CCalculatorLinkEventFv(CCalculatorLinkEvent* self)
 // CMemoryUnitLinkEvent::CMemoryUnitLinkEvent
 CMemoryUnitLinkEvent* __ct__20CMemoryUnitLinkEventFv(CMemoryUnitLinkEvent* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A8F78;
+    self->virtualTable = __vt__20CMemoryUnitLinkEvent;
     __ct__12CHistoryItemFv(&self->item);
     self->fileName.Construct();
     self->unit = 0;
@@ -1645,7 +1645,7 @@ CLinkEventLightningStrike* Make__25CLinkEventLightningStrikeFv() {
 CLinkEventLightningStrike* __ct__25CLinkEventLightningStrikeFv(void* memory) {
     CLinkEventLightningStrike* self = static_cast<CLinkEventLightningStrike*>(memory);
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9728;
+    self->virtualTable = __vt__25CLinkEventLightningStrike;
     self->shapeName.Construct();
     self->texturePath.Construct();
     self->particleName.Construct();
@@ -1677,7 +1677,7 @@ int ParseProperty__25CLinkEventLightningStrikeFR15CTextFileParser(CLinkEventLigh
 // CLanguageLinkEvent::CLanguageLinkEvent
 CLanguageLinkEvent* __ct__18CLanguageLinkEventFv(CLanguageLinkEvent* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A8F48;
+    self->virtualTable = __vt__18CLanguageLinkEvent;
     self->actions = 0;
     self->language = 0;
     return self;
@@ -1685,7 +1685,7 @@ CLanguageLinkEvent* __ct__18CLanguageLinkEventFv(CLanguageLinkEvent* self) {
 
 // CLanguageLinkEvent::~CLanguageLinkEvent
 void __dt__18CLanguageLinkEventFv(CLanguageLinkEvent* self, int flags) {
-    self->virtualTable = lbl_802A8F48;
+    self->virtualTable = __vt__18CLanguageLinkEvent;
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
@@ -1737,7 +1737,7 @@ int ParseProperty__23CInstanceValueLinkEventFR15CTextFileParser(CInstanceValueLi
 // CLinkEventToSetSoundMode::CLinkEventToSetSoundMode
 CLinkEventToSetSoundMode* __ct__24CLinkEventToSetSoundModeFv(CLinkEventToSetSoundMode* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A8F18;
+    self->virtualTable = __vt__24CLinkEventToSetSoundMode;
     self->mode = 2;
     self->function = 0;
     self->headphonesActive = 0;
@@ -1793,7 +1793,7 @@ int ParseProperty__24CLinkEventToSetSoundModeFR15CTextFileParser(CLinkEventToSet
 // CLinkEventMorphExpression::CLinkEventMorphExpression
 CLinkEventMorphExpression* __ct__25CLinkEventMorphExpressionFv(CLinkEventMorphExpression* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A8EE8;
+    self->virtualTable = __vt__25CLinkEventMorphExpression;
     self->name.data = m_EmptyData__Q25x_std6string;
     self->expression.Clear();
     self->action = 0;
@@ -1809,7 +1809,7 @@ CLinkEventMorphExpression* __ct__25CLinkEventMorphExpressionFv(CLinkEventMorphEx
 // CTextLinkEvent::CTextLinkEvent
 CTextLinkEvent* __ct__14CTextLinkEventFv(CTextLinkEvent* self) {
     __ct__10CLinkEventFv(self);
-    self->virtualTable = lbl_802A9B18;
+    self->virtualTable = __vt__14CTextLinkEvent;
     __ct__7CTextIdFv(&self->text);
     self->actions = 0;
     return self;

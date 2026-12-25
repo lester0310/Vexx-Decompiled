@@ -27,7 +27,7 @@ const char* ModeTable__8CFlopperCFv() {
 
 // 0x801D12FC (12 bytes)
 const char* ModeHierarchy__8CFlopperCFv() {
-    return lbl_802846BC;
+    return m_ModeHierarchy__8CFlopper;
 }
 
 // 0x801D1308 (32 bytes)
@@ -107,7 +107,7 @@ void ExitHoldPosition__8CFlopperFR6CActor(Creature* self) {
 
 // 0x801D14E8 (48 bytes)
 void __dt__8CFlopperFv(CreatureTable* self) {
-    self->table = lbl_802C3C28;
+    self->table = __vt__8CFlopper;
     __dt__9CCreatureFv(self);
 }
 }

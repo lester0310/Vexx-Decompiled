@@ -47,11 +47,11 @@ struct PlayerState {
 };
 
 extern "C" {
-extern const int lbl_802C92B0[], lbl_802C9960[], lbl_802CA010[];
-extern char lbl_80285728[], lbl_80285730[], lbl_80285794[], lbl_8028579C[], lbl_802857C0[], m_ModeTable__12CShadowCreep[];
-extern const Property lbl_80285750, lbl_80285784, lbl_802858B4;
+extern const int __vt__12CShadowCreep[], __vt__13CShadowWraith[], __vt__17CBaseShadowWraith[];
+extern char m_ModeHierarchy__17CBaseShadowWraith[], m_ModeTable__17CBaseShadowWraith[], m_ModeHierarchy__13CShadowWraith[], m_ModeTable__13CShadowWraith[], m_ModeHierarchy__12CShadowCreep[], m_ModeTable__12CShadowCreep[];
+extern const Property lbl_80285750, MemberProperties__13CShadowWraith, MemberProperties__12CShadowCreep;
 extern int lbl_8031EC88;
-extern float lbl_8031EC8C, lbl_8031EC90;    // squares of 5 and 6
+extern float HIDE_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_, REAPPEAR_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_;    // squares of 5 and 6
 
 void fillWords(int* begin, int* end, const int& value) __asm__("fn_80255410");
 void sym_CCreature_EnterReturnMode(Creature*);
@@ -115,7 +115,7 @@ inline float StepTo(float value, float target, float step) {
 
 inline RexTable* ConstructRex(RexTable* self, int type, int name, int file) {
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
-    self->table = lbl_802CA010;
+    self->table = __vt__17CBaseShadowWraith;
     self->lastVelocity.Set(0.0f, 0.0f, 0.0f);
     self->velocity.Set(0.0f, 0.0f, 0.0f);
     self->prey = 0;
@@ -135,7 +135,7 @@ inline bool ParseRex(Creature* self, TextFileParser* parser) {
 // Is it time to come out, or is the player near and does not look?
 inline bool ShouldComeOut(Rex* self) {
     bool come = false;
-    if (self->value1308 > 0.0f || (FlatDistanceSquared(self, Player(self)) < lbl_8031EC8C && !PlayerHasBackTurned__12CShadowCreepCFv(self)))
+    if (self->value1308 > 0.0f || (FlatDistanceSquared(self, Player(self)) < HIDE_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_ && !PlayerHasBackTurned__12CShadowCreepCFv(self)))
         come = true;
     return come;
 }

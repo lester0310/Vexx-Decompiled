@@ -69,10 +69,10 @@ struct Bounds { char pad0[200]; Vec3 scale; };
 struct Bounded { char pad0[508]; Bounds* bounds; };
 
 extern "C" {
-extern const int lbl_802CA6C0[], lbl_802CAD68[], lbl_802CB410[];
-extern char lbl_802859F4[], m_ModeTable__13CShadowMinion[], lbl_80285B00[], lbl_80285C20[], lbl_80285C28[], lbl_80285D6C[], m_ModeTable__6CSliph[];
-extern const Property MemberProperties__13CShadowMinion, lbl_80285C60, MemberProperties__6CSliph;
-extern const char* lbl_802A7E00;    // "AttachPlayer"
+extern const int __vt__13CShadowMinion[], __vt__6CShark[], __vt__6CSliph[];
+extern char m_ModeHierarchy__13CShadowMinion[], m_ModeTable__13CShadowMinion[], lbl_80285B00[], m_ModeHierarchy__6CShark[], m_ModeTable__6CShark[], m_ModeHierarchy__6CSliph[], m_ModeTable__6CSliph[];
+extern const Property MemberProperties__13CShadowMinion, MemberProperties__6CShark, MemberProperties__6CSliph;
+extern const char* ATTACH_PLAYER_CAUSE_NAME_967;    // "AttachPlayer"
 extern const char* lbl_802A7E04;
 extern const char* lbl_802A7E08;
 extern int lbl_8031ECA8;
@@ -158,7 +158,7 @@ inline double Square(double value) { return value * value; }
 
 inline LookerTable* ConstructLooker(LookerTable* self, int type, int name, int file) {
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
-    self->table = lbl_802CAD68;
+    self->table = __vt__6CShark;
     LookAngles lowest(-0.17453292f, -0.61086524f, 0.0f);
     LookAngles highest(0.17453292f, 0.61086524f, 0.0f);
     self->look.lowest = lowest;
@@ -177,7 +177,7 @@ inline void ClearTimes(HideTimes& times) {
 }
 inline HiderTable* ConstructHider(HiderTable* self, int type, int name, int file) {
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
-    self->table = lbl_802CB410;
+    self->table = __vt__6CSliph;
     ClearTimes(self->times);
     self->times.first = 0.0f;
     self->times.second = 0.0f;

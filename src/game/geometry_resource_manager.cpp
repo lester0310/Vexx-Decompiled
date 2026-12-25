@@ -74,9 +74,9 @@ ArgsIterator fn_8023AF28(ArgsList*, ArgsIterator);
 void RegisterGeometryResource__21CResourceCacheManagerFUi();
 extern Game* _g_Game;
 extern CMemoryManager* gResourceMemoryHeap;
-extern CGeometryResourceManager* lbl_802A6280;
-extern CMemoryManager* lbl_802A7E48;
-extern char lbl_802AA6D8[];         // virtual table of CGeometryResourceManager
+extern CGeometryResourceManager* gGeometryResourceManager;
+extern CMemoryManager* m_MemoryManager__11CMeshLoader;
+extern char __vt__24CGeometryResourceManager[];         // virtual table of CGeometryResourceManager
 }
 
 class CGeometryResourceManager : public CResourceManager {
@@ -96,7 +96,7 @@ void fn_800AA970(unsigned int index, void* handle, int bytes);
 
 // 0x800AA664 (604 bytes): AsyncCallback__24CGeometryResourceManagerFPCvUiPv
 void CGeometryResourceManager::AsyncCallback(const char* data, int size, unsigned int index) {
-    CMemoryManager* memory = lbl_802A6280->memory;
+    CMemoryManager* memory = gGeometryResourceManager->memory;
     memory->BeginCount();
     void* handle = memory->Allocate(sizeof(CMeshResource));
     void* storage = memory->LookUp(handle);
@@ -110,7 +110,7 @@ void CGeometryResourceManager::AsyncCallback(const char* data, int size, unsigne
         if (seekForm__3IffFPCci(&iff, "MESH", 0)) {
             CArgsLink args;
             __ct__Q224CGeometryResourceManager9CArgsLinkFv(&args);
-            _FindArgs__24CGeometryResourceManagerFUiRQ224CGeometryResourceManager9CArgsLink(lbl_802A6280, index, args);
+            _FindArgs__24CGeometryResourceManagerFUiRQ224CGeometryResourceManager9CArgsLink(gGeometryResourceManager, index, args);
             resource->mesh = LoadMesh__24CGeometryResourceManagerFP3IffiSc(&iff, args.argument, args.flag);
             exitForm__3IffPointer(&iff);
         }
@@ -128,7 +128,7 @@ void CGeometryResourceManager::AsyncCallback(const char* data, int size, unsigne
     close__3IffFv(&iff);
     int bytes = memory->EndCount();
     if (resource->mesh == 0)
-        SetLoadedStatus__38TResourceManager_18CGeometryResources_FUiUiUi(lbl_802A6280, index, handle, bytes);
+        SetLoadedStatus__38TResourceManager_18CGeometryResources_FUiUiUi(gGeometryResourceManager, index, handle, bytes);
     else
         SetReadyCallback__13CMeshResourceFPFUiUiUi_vUiUiUi(resource->mesh, fn_800AA970, index, handle, bytes);
 }
@@ -145,23 +145,23 @@ CGeometryResourceManager* __ct__24CGeometryResourceManagerFR14CMemoryManager(voi
 
 // 0x800AA8C0 (88 bytes): Install__24CGeometryResourceManagerFv
 void Install__24CGeometryResourceManagerFv() {
-    CGeometryResourceManager** slot = &lbl_802A6280;
+    CGeometryResourceManager** slot = &gGeometryResourceManager;
     CGeometryResourceManager* manager = __ct__24CGeometryResourceManagerFR14CMemoryManager(__nw__FUi(116), gResourceMemoryHeap);
     CMemoryManager* memory = manager->memory;
     *slot = manager;
-    lbl_802A7E48 = memory;
+    m_MemoryManager__11CMeshLoader = memory;
     manager->release = RegisterGeometryResource__21CResourceCacheManagerFUi;
 }
 
 // 0x800AA918 (88 bytes): Remove__24CGeometryResourceManagerFv
 void fn_800AA918() {
-    delete lbl_802A6280;
-    lbl_802A6280 = 0;
+    delete gGeometryResourceManager;
+    gGeometryResourceManager = 0;
 }
 
 // 0x800AA970 (60 bytes): the mesh of an entry is ready
 void fn_800AA970(unsigned int index, void* handle, int bytes) {
-    SetLoadedStatus__38TResourceManager_18CGeometryResources_FUiUiUi(lbl_802A6280, index, handle, bytes);
+    SetLoadedStatus__38TResourceManager_18CGeometryResources_FUiUiUi(gGeometryResourceManager, index, handle, bytes);
 }
 
 // 0x800AA9AC (120 bytes): __ct__24CGeometryResourceManagerFR14CMemoryManager
@@ -171,7 +171,7 @@ CGeometryResourceManager* __ct__24CGeometryResourceManagerFR14CMemoryManager(voi
                 CGeometryResourceManager::AsyncCallback);
     char allocator1;
     char allocator2;
-    self->table = lbl_802AA6D8;
+    self->table = __vt__24CGeometryResourceManager;
     __ct__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FRCQ25x_std49allocator_Q224CGeometryResourceManager9CArgsLink_(&self->arguments, allocator1);
     __ct__Q25x_std116list_Q224CGeometryResourceManager14CMemoryKeyLink_Q25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink__FRCQ25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink_(&self->pending, allocator2);
     fn_8023AAA0(&self->arguments);
@@ -181,7 +181,7 @@ CGeometryResourceManager* __ct__24CGeometryResourceManagerFR14CMemoryManager(voi
 
 // 0x800AAA24 (92 bytes): __dt__24CGeometryResourceManagerFv
 void __dt__24CGeometryResourceManagerFv(GeometryManagerWords* self, int flags) {
-    self->table = lbl_802AA6D8;
+    self->table = __vt__24CGeometryResourceManager;
     __dt__Q25x_std116list_Q224CGeometryResourceManager14CMemoryKeyLink_Q25x_std55allocator_Q224CGeometryResourceManager14CMemoryKeyLink__Fv(&self->pending, 2);
     __dt__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__Fv(&self->arguments, 2);
     fn_8023A378(reinterpret_cast<CGeometryResourceManager*>(self), flags);
@@ -244,6 +244,6 @@ CArgsLink* __ct__Q224CGeometryResourceManager9CArgsLinkFv(CArgsLink* self) {
 CMesh* LoadMesh__24CGeometryResourceManagerFP3IffiSc(Iff* iff, int argument, signed char flag) {
     int bytes = 0;
     void* handle = LoadResource__11CMeshLoaderFP3IffiScPUi(iff, argument, flag, &bytes);
-    return static_cast<CMesh*>(lbl_802A6280->memory->LookUp(handle));
+    return static_cast<CMesh*>(gGeometryResourceManager->memory->LookUp(handle));
 }
 }

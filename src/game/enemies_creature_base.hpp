@@ -35,7 +35,7 @@ struct Obstruction {
 
 extern "C" {
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const void*, const void*);
-extern const int lbl_802843EC[], lbl_80284400[];
+extern const int ApproachTasks__22_unnamed_Creature_cpp_[], lbl_80284400[];
 extern const void* const m_dynamic_cast_info__9CCreature[];
 int sym_CGeneralAi_CTarget_operator(const ActorTarget*);
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(Level*, Collision&, ActorBase*, int, const Vec3&, const Vec3&, float);
@@ -54,7 +54,7 @@ void SetMovementTowards__6CActorFRC7vector3(ActorBase*, const Vec3&);
 int fn_801983CC(ActorBase* player);
 void HandleCreatureAttacked__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackTypeP9CCreaturei(ActorBase* player, int kind, Creature*, int hurt);
 void HandleDamage__6CActorFR11CDamageInfoi(ActorBase*, Hit*, int);
-extern int lbl_802A79F8;
+extern int m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage;
 int FindBestDirectionToMove__9CCreatureFR7vector3(Creature*, Vec3&);
 int IsOutsidePatrolRange__9CCreatureCFRC7vector3(Creature*, const Vec3&);
 void PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(Creature*, void*, float, int);

@@ -108,8 +108,8 @@ int Play__22CStreamingVideoManagerFPCcf(VideoPlayer*, const char*, float);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 extern void* _g_Game;
 extern MaterialManager* _g_pMaterialManager;
-extern VideoPlayer* lbl_802A4B48;
-extern const char lbl_802AE000[], lbl_802AE318[], lbl_802AE9B8[], lbl_802AECD0[];
+extern VideoPlayer* g_pStreamingVideoManager;
+extern const char __vt__12CScreenShake[], __vt__14CSpringManager[], __vt__11CVideoActor[], __vt__11CWaterActor[];
 }
 struct Widget;
 struct ByteColor { unsigned char r, g, b, a; ByteColor() {} ByteColor(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } ByteColor(unsigned char x, unsigned char y, unsigned char z, unsigned char w) { a = w; b = z; g = y; r = x; } void set(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } void setRgba(unsigned char x, unsigned char y, unsigned char z, unsigned char w) { r = x; g = y; b = z; a = w; } void fromFloats(float x, float y, float z, float w) { r = (int)(x * 255.0f); g = (int)(y * 255.0f); b = (int)(z * 255.0f); a = (int)(w * 255.0f); } ByteColor(unsigned char x, unsigned char y, unsigned char z, unsigned char w, void*) { r = x; g = y; b = z; a = w; } };
@@ -231,7 +231,7 @@ struct WidgetMethods {
 extern "C" {
 void fn_800D6450(Widget*, int);
 void Stop__22CStreamingVideoManagerFv(VideoPlayer*);
-extern const char lbl_802ADCE8[], lbl_802AE630[];
+extern const char lbl_802ADCE8[], __vt__17CCommonSelectMenu[];
 }
 struct Parser {
     virtual void v1(); virtual void v2(); virtual void v3(); virtual void v4(); virtual void v5();
@@ -287,8 +287,8 @@ extern "C" {
 struct PlayerMethods { char field0[300]; virtual void p1(); virtual void prepare(int on); };
 void Setup__11CVideoActorFv(VideoActor* self) {
     Setup__6CActorFv(self);
-    if (lbl_802A4B48 && _g_pMaterialManager && self->geometry && self->geometry->mesh) {
-        ((PlayerMethods*)lbl_802A4B48)->prepare(1);
+    if (g_pStreamingVideoManager && _g_pMaterialManager && self->geometry && self->geometry->mesh) {
+        ((PlayerMethods*)g_pStreamingVideoManager)->prepare(1);
         int index = self->geometry->mesh->materialIndex(0);
         _g_pMaterialManager->mark(index, 0x1000);
     }
@@ -299,13 +299,13 @@ extern const char lbl_8026A16C[] = "Could not play video: %s";
 // 0x800EEF94 CVideoActor::Begin
 void HandleEndOfVideoStream__11CVideoActorFPv(Actor*);
 void HandleEndOfVideoStream__11CVideoActorFi(VideoActor* self, int stop) {
-    if (fn_800EF2A0(self) && lbl_802A4B48) {
+    if (fn_800EF2A0(self) && g_pStreamingVideoManager) {
         if (!stop && (self->field270 == -1 || --self->field270 >= 0)) {
-            Play__22CStreamingVideoManagerFPCcf(lbl_802A4B48, self->fileName.data, 1.0f);
-            lbl_802A4B48->notify(self, HandleEndOfVideoStream__11CVideoActorFPv);
+            Play__22CStreamingVideoManagerFPCcf(g_pStreamingVideoManager, self->fileName.data, 1.0f);
+            g_pStreamingVideoManager->notify(self, HandleEndOfVideoStream__11CVideoActorFPv);
         } else {
-            lbl_802A4B48->notify(0, 0);
-            Stop__22CStreamingVideoManagerFv(lbl_802A4B48);
+            g_pStreamingVideoManager->notify(0, 0);
+            Stop__22CStreamingVideoManagerFv(g_pStreamingVideoManager);
             LayerActor* target = ((LayerActor**)self)[22];
             if (target) target->finish();
             if (self->field274) ((WidgetMethods*)self)->refresh();
@@ -324,7 +324,7 @@ extern const char lbl_8026A18C[] = "Blocking on an async load for CRC=%x.\n";
 // 0x800EF0DC CVideoActor::CVideoActor
 Actor* __ct__11CVideoActorFPCcPCcPCc(VideoActor* self, const char* name, const char* a, const char* b) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, a, b);
-    self->methods = lbl_802AE9B8;
+    self->methods = __vt__11CVideoActor;
     self->fileName.data = m_EmptyData__Q25x_std6string;
     ((CVideoActor*)self)->Initialize();
     return self;
@@ -333,7 +333,7 @@ Actor* __ct__11CVideoActorFPCcPCcPCc(VideoActor* self, const char* name, const c
 // 0x800EF12C CVideoActor::~CVideoActor
 void HandleEndOfVideoStream__11CVideoActorFi(VideoActor* self, int flag);
 void __dt__11CVideoActorFv(VideoActor* self, int flags) {
-    self->methods = lbl_802AE9B8;
+    self->methods = __vt__11CVideoActor;
     HandleEndOfVideoStream__11CVideoActorFi(self, 1);
     ((CVideoActor*)self)->Initialize();
     self->fileName.destroy();
@@ -354,9 +354,9 @@ extern "C" {
 // 0x800EF1E4 CVideoActor::HandleEndOfVideoStream
 void Begin__11CVideoActorFv(VideoActor* self) {
     if (self->fileName.length()) {
-        if (lbl_802A4B48 && Play__22CStreamingVideoManagerFPCcf(lbl_802A4B48, self->fileName.data, 1.0f)) {
-            lbl_802A4B48->finished = HandleEndOfVideoStream__11CVideoActorFPv;
-            lbl_802A4B48->owner = self;
+        if (g_pStreamingVideoManager && Play__22CStreamingVideoManagerFPCcf(g_pStreamingVideoManager, self->fileName.data, 1.0f)) {
+            g_pStreamingVideoManager->finished = HandleEndOfVideoStream__11CVideoActorFPv;
+            g_pStreamingVideoManager->owner = self;
         } else LogWarning__5CGameFPCce(_g_Game, lbl_8026A16C, self->fileName.data);
     }
 }
@@ -369,7 +369,7 @@ void HandleEndOfVideoStream__11CVideoActorFPv(Actor* self) {
 // 0x800EF2A0 fn_800EF2A0
 bool fn_800EF2A0(const VideoActor* self) {
     bool playing = false;
-    VideoPlayer* player = lbl_802A4B48;
+    VideoPlayer* player = g_pStreamingVideoManager;
     if (player && (Actor*)self == player->owner) {
         const char* file = self->fileName.data;
         int length = ((int*)file)[-2];
@@ -382,5 +382,5 @@ bool fn_800EF2A0(const VideoActor* self) {
 // 0x800EF304 CVideoActor::Render
 void CVideoActor::Render() {
     VideoActor* self = (VideoActor*)this;
-    if (lbl_802A4B48 && lbl_802A4B48->state == 1 && (self->fileName.length() || lbl_802A4B48->field10)) Render__6CActorFv(self);
+    if (g_pStreamingVideoManager && g_pStreamingVideoManager->state == 1 && (self->fileName.length() || g_pStreamingVideoManager->field10)) Render__6CActorFv(self);
 }

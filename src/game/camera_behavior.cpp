@@ -220,10 +220,10 @@ void Update__15CCameraBehaviorFf(CCameraBehavior* self, float dt) {
     UpdateStandbyState__15CCameraBehaviorFf(self, dt);
 }
 
-const TypeInfo* fn_801169C0() { return &lbl_802A63C0; }
+const TypeInfo* fn_801169C0() { return &m_dynamic_cast_info__15CCameraBehavior; }
 
 void fn_801169CC(CCameraBehavior* self, int flags) {
-    SetVirtualFunctions(self, lbl_802AFC40);
+    SetVirtualFunctions(self, __vt__15CCameraBehavior);
     __dt__6CActorFv(self, flags);
 }
 
@@ -239,7 +239,7 @@ extern const float lbl_8026D62C = 0.0f;
 void* __ct__15CCameraBehaviorFPCcPCcPCc(void* object, const char* a, const char* b, const char* c) {
     CCameraBehavior* self = static_cast<CCameraBehavior*>(object);
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, a, b, c);
-    SetVirtualFunctions(self, lbl_802AFC40);
+    SetVirtualFunctions(self, __vt__15CCameraBehavior);
     self->m_blend.Reset();
     Initialize__15CCameraBehaviorFv(self);
     return self;

@@ -139,7 +139,7 @@ struct Argument0_fn_800796C4 {
 };
 
 extern "C" {
-extern Data_lbl_802A9E90 lbl_802A9E90;
+extern Data_lbl_802A9E90 __vt__9CPathNode;
 void sym_dl__19CGameClassAllocatorPv(Argument0_fn_80079B6C*);
 void sym_dt__Q25x_std7stringsFv(int, int);
 void __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(int, int);

@@ -71,8 +71,8 @@ void Unload__14CLevelFragmentFv(void* fragment); // CLevelFragment::Unload
 void SetIsAlive__9CParticleFi(void*, int);
 void KillButWaitForChildren__9CParticleFv(void*);
 extern const CProperty m_MemberProperties__24CLinkEventToCallFunction, m_MemberProperties__15CTimerLinkEvent, m_MemberProperties__20CLinkEventToActivate;
-extern const char lbl_802A9368[], lbl_802A9998[], lbl_802A99C8[], lbl_802A99F8[], lbl_802A9A28[], lbl_802A9A58[], lbl_802A9A88[],
-    lbl_802A9AB8[], lbl_802A9AE8[], lbl_802A9B48[], lbl_802A9B78[], lbl_802A9BA8[], lbl_802A9BD8[], lbl_802A8FD8[];
+extern const char __vt__24CLinkEventToChangeCamera[], __vt__21CLinkEventToPlaySound[], __vt__25CLinkEventToPlayAnimation[], __vt__17CLinkEventToReset[], __vt__23CLinkEventToTurnOnOrOff[], lbl_802A9A58[], lbl_802A9A88[],
+    __vt__20CLinkEventToActivate[], __vt__15CTimerLinkEvent[], __vt__28CLinkEventToStartOrStopTimer[], __vt__21CLinkEventToIntroduce[], __vt__19CLinkEventToDestroy[], lbl_802A9BD8[], __vt__16CWidgetLinkEvent[];
 }
 
 // Allocation and constructor entry points used by the link factories below.
@@ -171,7 +171,7 @@ extern "C" {
 void* fn_8006AFD8() {
     char* event = static_cast<char*>(__nw__19CGameClassAllocatorUi(0x30));
     __ct__10CLinkEventFv(event);
-    *reinterpret_cast<const void**>(event + 0x28) = lbl_802A9BA8;
+    *reinterpret_cast<const void**>(event + 0x28) = __vt__19CLinkEventToDestroy;
     return event;
 }
 }
@@ -181,7 +181,7 @@ extern "C" {
 void* fn_8006B01C() {
     char* event = static_cast<char*>(__nw__19CGameClassAllocatorUi(0x2C));
     __ct__10CLinkEventFv(event);
-    *reinterpret_cast<const void**>(event + 0x28) = lbl_802A9B78;
+    *reinterpret_cast<const void**>(event + 0x28) = __vt__21CLinkEventToIntroduce;
     return event;
 }
 }
@@ -720,7 +720,7 @@ extern "C" {
 // 0x8006BD2C (80 bytes): CLinkEventToStartOrStopTimer::CLinkEventToStartOrStopTimer
 CLinkEventToStartOrStopTimer* __ct__28CLinkEventToStartOrStopTimerFi(CLinkEventToStartOrStopTimer* self, int start) {
     __ct__10CLinkEventFv(self);
-    self->vtable = lbl_802A9B48;
+    self->vtable = __vt__28CLinkEventToStartOrStopTimer;
     self->start = start;
     self->seconds = 0.0f;
     return self;
@@ -768,7 +768,7 @@ extern "C" {
 // 0x8006BE90 (80 bytes): CTimerLinkEvent::CTimerLinkEvent
 CTimerLinkEvent* __ct__15CTimerLinkEventFv(CTimerLinkEvent* self) {
     __ct__10CLinkEventFv(self);
-    self->vtable = lbl_802A9AE8;
+    self->vtable = __vt__15CTimerLinkEvent;
     self->action = 0;
     self->seconds = 0.0f;
     return self;
@@ -799,7 +799,7 @@ extern "C" {
 // 0x8006BF3C (88 bytes): CLinkEventToActivate::CLinkEventToActivate
 CLinkEventToActivate* __ct__20CLinkEventToActivateFi(CLinkEventToActivate* self, int activate) {
     __ct__10CLinkEventFv(self);
-    self->vtable = lbl_802A9AB8;
+    self->vtable = __vt__20CLinkEventToActivate;
     self->activate = activate;
     self->seconds = 0.0f;
     self->continuePending = 0;
@@ -903,7 +903,7 @@ extern "C" {
 // 0x8006C254 (68 bytes): CLinkEventToTurnOnOrOff::CLinkEventToTurnOnOrOff
 CLinkEventToTurnOnOrOff* __ct__23CLinkEventToTurnOnOrOffFi(CLinkEventToTurnOnOrOff* self, int on) {
     __ct__10CLinkEventFv(self);
-    self->vtable = lbl_802A9A28;
+    self->vtable = __vt__23CLinkEventToTurnOnOrOff;
     self->on = on;
     return self;
 }
@@ -926,7 +926,7 @@ extern "C" {
 // 0x8006C338 (60 bytes): CLinkEventToReset::CLinkEventToReset
 CLinkEvent* __ct__17CLinkEventToResetFv(CLinkEvent* self) {
     __ct__10CLinkEventFv(self);
-    self->vtable = lbl_802A99F8;
+    self->vtable = __vt__17CLinkEventToReset;
     return self;
 }
 }
@@ -947,7 +947,7 @@ extern "C" {
 // 0x8006C3D0 (68 bytes): CLinkEventToPlayAnimation::CLinkEventToPlayAnimation
 CLinkEventToPlayAnimation* __ct__25CLinkEventToPlayAnimationFi(CLinkEventToPlayAnimation* self, int animation) {
     __ct__10CLinkEventFv(self);
-    self->vtable = lbl_802A99C8;
+    self->vtable = __vt__25CLinkEventToPlayAnimation;
     self->animation = animation;
     return self;
 }
@@ -988,7 +988,7 @@ inline void DestroyString(LinkString* text) {
 extern "C" {
 // 0x8006C4F8 (128 bytes): CLinkEventToPlaySound::~CLinkEventToPlaySound
 void __dt__21CLinkEventToPlaySoundFv(CLinkEventToPlaySound* self, int flags) {
-    self->vtable = lbl_802A9998;
+    self->vtable = __vt__21CLinkEventToPlaySound;
     --m_TotalSoundEvents__21CLinkEventToPlaySound[0];
     DestroyString(&self->soundName);
     __dt__10CLinkEventFv(self, 0);

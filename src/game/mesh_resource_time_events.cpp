@@ -22,7 +22,7 @@ struct CMeshResource {
 
 extern "C" {
 void safe_material_list_ctor(CMaterialList*);
-extern char lbl_802AF5B8[];
+extern char __vt__13CMeshResource[];
 extern void* _g_pMaterialManager;
 void __ct__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FRCQ25x_std24allocator_P10CAnimTimer_(MeshObjectList*, const x_std::allocator*);
 void DeleteAllMaterials__13CMaterialListFv(void*);
@@ -36,7 +36,7 @@ int AllTexturesLoaded__16CMaterialManagerFP13CMaterialList(void*, CMeshResource*
 
 CMeshResource* CMeshResource::__ct() {
     CMeshResource* self = this;
-    self->table = lbl_802AF5B8;
+    self->table = __vt__13CMeshResource;
     safe_material_list_ctor(&self->materials);
     self->ready = 0;
     self->callback = 0;
@@ -47,7 +47,7 @@ CMeshResource* CMeshResource::__ct() {
 
 extern "C" {
 void __dt__13CMeshResourceFv(CMeshResource* self, int flags) {
-    self->table = lbl_802AF5B8;
+    self->table = __vt__13CMeshResource;
     DeleteAllMaterials__13CMaterialListFv(self);
     while (self->objects.end() > self->objects.begin()) {
         delete self->objects.back();

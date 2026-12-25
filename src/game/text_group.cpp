@@ -97,7 +97,7 @@ extern CGameTextStub* _g_Game;
 extern char* m_EmptyData__Q25x_std6string;
 extern int lbl_802A4B30;
 extern unsigned char lbl_80307920[256];
-extern const TextEntityEntry lbl_802623A8[42];
+extern const TextEntityEntry SymbolEntities__18_unnamed_Text_cpp_[42];
 extern const char lbl_802621E4[];
 extern const char lbl_8026270C[];
 extern const char lbl_8026277C[];
@@ -276,13 +276,13 @@ static inline const TextEntityEntry* FindEntity(const char*& p) {
         int hi = 41;
         while (lo <= hi) {
             int mid = (lo + hi) / 2;
-            int cmp = x_strncmp__FPCcT0i(p + 1, lbl_802623A8[mid].name, lbl_802623A8[mid].len);
+            int cmp = x_strncmp__FPCcT0i(p + 1, SymbolEntities__18_unnamed_Text_cpp_[mid].name, SymbolEntities__18_unnamed_Text_cpp_[mid].len);
             if (cmp < 0)
                 hi = mid - 1;
             else if (cmp > 0)
                 lo = mid + 1;
             else {
-                found = &lbl_802623A8[mid];
+                found = &SymbolEntities__18_unnamed_Text_cpp_[mid];
                 lo = hi + 1;
             }
         }
@@ -581,7 +581,7 @@ int fn_80082E80(int ch) {
         fn_802314BC(lbl_80307920, lbl_80307920 + 255, &space);
         for (int i = 32; i < 127; ++i)
             lbl_80307920[i] = (unsigned char)i;
-        const TextEntityEntry* entity = lbl_802623A8;
+        const TextEntityEntry* entity = SymbolEntities__18_unnamed_Text_cpp_;
         for (int i = 0; i < 42; ++i, ++entity)
             lbl_80307920[entity->ch] = entity->mapped;
     }

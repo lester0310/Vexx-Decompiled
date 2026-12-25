@@ -6,7 +6,7 @@
 extern "C" {
 void RenderParticleTable__FR20CRenderParticleTableiiP8x_bitmap(QuadRenderer* self) {
     SetMaterialAlpha__19CPS2MaterialManagerFif(MATERIALS, 0, 1.0f);
-    if (lbl_802A7E54) lbl_802A7E54 = 0;
+    if (g_ParticleRenderHelper) g_ParticleRenderHelper = 0;
     if (self->count) {
         Color grey;
         grey.r = 127;

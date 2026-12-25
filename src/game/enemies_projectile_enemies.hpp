@@ -42,11 +42,11 @@ struct AnimationPair { int id, animation; };
 
 extern "C" {
 extern const Vec3 m_ZeroVector__6CActor;
-extern const int lbl_802C2ED8[], lbl_802C3580[];
-extern char lbl_80284514[], lbl_8028451C[], lbl_80284578[], lbl_80284580[];
-extern const Property lbl_8028453C, MemberProperties__13CFlemblossom2;
+extern const int __vt__13CFlemblossom2[], __vt__13CFlemblossom1[];
+extern char m_ModeHierarchy__13CFlemblossom1[], m_ModeTable__13CFlemblossom1[], m_ModeHierarchy__13CFlemblossom2[], m_ModeTable__13CFlemblossom2[];
+extern const Property MemberProperties__13CFlemblossom1, MemberProperties__13CFlemblossom2;
 extern const AnimationPair OverlayInfo[20];
-extern void* lbl_802A7DC0;
+extern void* HIT_GROUND_PARTICLE_SPAWN__21_unnamed_Flopper_cpp_;
 
 int x_strcmp__FPCcT0(const char*, const char*);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(const ActorPtr*);

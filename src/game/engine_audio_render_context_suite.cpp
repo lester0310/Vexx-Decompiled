@@ -152,9 +152,9 @@ int __ml__17safe_ptrCFv(Argument0___ml__17safe_ptrCFv* argument0) {
 
 extern "C" {
 // 0x802471E0 (52 bytes): fn_802471E0
-extern void* lbl_802AF7D8[];
+extern void* __vt__13CPathFollower[];
 void fn_802471E0(Object52* self, int flags) {
-    self->table = lbl_802AF7D8;
+    self->table = __vt__13CPathFollower;
     if (flags & 1)
         CGameClassAllocator::operator delete(self);
 }

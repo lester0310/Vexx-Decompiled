@@ -31,7 +31,7 @@ void DetectAndTargetPlayer__14CBoulderDasherFv(Creature* self) {
 // 0x801C2E9C (104 bytes)
 int ParseProperty__14CBoulderDasherFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8028309C) != 0)
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &MemberProperties__14CBoulderDasher) != 0)
         parsed = 1;
     else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;

@@ -1,7 +1,7 @@
 #ifndef GAME_MINIGAME_AI_CLASS_HPP
 #define GAME_MINIGAME_AI_CLASS_HPP
 
-// The opponents of the mini games. Class names: the symbols of the PS2 build. The method table lbl_802D12C0 belongs to CRingsGameAI
+// The opponents of the mini games. Class names: the symbols of the PS2 build. The method table __vt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_ belongs to CRingsGameAI
 // (its constructor has that name). Fields: the functions of the class; the names are INFERRED.
 #include "game/actor.hpp"
 
@@ -88,7 +88,7 @@ public:
     void fn_801F0F94(CRingsGameAI* ai);                 // chooses a target
 };
 
-// The second state (table lbl_802D1230). The PS2 build calls it CStateHold.
+// The second state (table __vt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHold). The PS2 build calls it CStateHold.
 class CHoldState : public CState {
 public:
     float m_elapsed;  // 4
@@ -121,9 +121,9 @@ inline void SetMethodTable(CActor* actor, const void* table) {
 extern "C" {
 extern const float lbl_8027D4E0;  // 0.0f
 extern const float lbl_8027D4E4;  // 0.95f
-extern const void* const lbl_802D1230[];
+extern const void* const __vt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHold[];
 extern const void* const lbl_802D1278[];
-extern const void* const lbl_802D12C0[];
+extern const void* const __vt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_[];
 extern int lbl_8031ED30;
 MiniGame::CMiniGameReferee* aiGetMinigame(const MiniGame::CJinxedMiniGameAI*) __asm__("sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef");
 void AddStep(VectorOf<CBaseVexxAI::CStep>*, const CBaseVexxAI::CStep&) __asm__("fn_802524F0");

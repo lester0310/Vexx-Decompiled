@@ -9,7 +9,7 @@ extern "C" {
 void Setup__Q28MiniGame15CFallAwayGameAIFv(PadOpponent* self) {
     PadWait* wait = static_cast<PadWait*>(operator new(12));
     wait->time = -1.0f;
-    wait->table = lbl_802D0B50;
+    wait->table = __vt__Q38MiniGame15CFallAwayGameAI17CStateChaseTarget;
     wait->word8 = -1.0f;
     AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, wait);
 }
@@ -39,7 +39,7 @@ int fn_801F040C(PadOpponent* self) {
 
 // 0x801F048C (48 bytes)
 void __dt__Q38MiniGame15CFallAwayGameAI17CStateChaseTargetFv(PadWait* self, int mode) {
-    self->table = lbl_802D0B50;
+    self->table = __vt__Q38MiniGame15CFallAwayGameAI17CStateChaseTarget;
     __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(self, mode);
 }
 

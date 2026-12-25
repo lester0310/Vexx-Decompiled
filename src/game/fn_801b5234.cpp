@@ -4,7 +4,7 @@
 
 extern "C" {
 extern const float lbl_80281F20;
-extern const unsigned int lbl_802A7C28;
+extern const unsigned int END_ROUND1_CAUSE_NAME_2886;
 
 void AddPhysics__6CActorFv(void*);
 void EndRound__Q26Bosses5CSumoFii(void*, int, int);
@@ -28,7 +28,7 @@ void AdvanceKnockoutMode__Q26Bosses6CSumo1Ff(char* self) {
             short adj = *(short*)(obj + 0x68);
             void (*fn)(void*, int, void*, unsigned int) =
                 *(void (**)(void*, int, void*, unsigned int))(obj + 0x6c);
-            fn(self + adj, 6, self, lbl_802A7C28);
+            fn(self + adj, 6, self, END_ROUND1_CAUSE_NAME_2886);
         }
     }
 }

@@ -40,21 +40,21 @@ extern const char* m_EmptyData__Q25x_std6string;
 
 // The method tables
 extern const void* const lbl_802CE608[];  // CCreatureRespawner
-extern const void* const lbl_802CE920[];  // CGenerator
-extern const void* const lbl_802CEC38[];  // CPlayerLineMonitor
-extern const void* const lbl_802CEF50[];  // CPlayerProximityMonitor
+extern const void* const __vt__10CGenerator[];  // CGenerator
+extern const void* const __vt__18CPlayerLineMonitor[];  // CPlayerLineMonitor
+extern const void* const __vt__23CPlayerProximityMonitor[];  // CPlayerProximityMonitor
 extern const void* const lbl_802CF898[];  // CSoundFollower
-extern const void* const lbl_802CF580[];  // CTracker
+extern const void* const __vt__8CTracker[];  // CTracker
 extern const void* const lbl_802CF268[];  // CPlayerProxy
 extern const void* const lbl_802CFBB0[];  // CWavingProjectile
-extern const void* const lbl_802CFEC8[];  // CWindShip
+extern const void* const __vt__9CWindShip[];  // CWindShip
 extern const void* const lbl_802D01E0[];  // CDialogBackground
-extern const void* const lbl_802D04F8[];  // CWings
+extern const void* const __vt__6CWings[];  // CWings
 
 extern const CProperty m_MemberProperties__10CGenerator[];
 extern const CProperty MemberProperties__23CPlayerProximityMonitor[];
 extern const CProperty lbl_80286FBC[];
-extern const CProperty lbl_80286FCC[];
+extern const CProperty m_MemberProperties__8CTracker[];
 extern const CProperty lbl_80286FDC[];
 extern const CProperty lbl_8028709C[];
 
@@ -341,7 +341,7 @@ void CGenerator::StartCountdown(int hasGenerated) {
 extern "C" CGenerator* Make__10CGeneratorFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
     CGenerator* generator = static_cast<CGenerator*>(operator new(696));
     __ct__6CActorFPCcPCcPCc_800BA2D4(generator, name, className, geometryFileName);
-    SetMethodTable(generator, lbl_802CE920);
+    SetMethodTable(generator, __vt__10CGenerator);
     CGenerator::CSpawnedSet* set = &generator->m_set;
     int n = 0;
     do {
@@ -453,7 +453,7 @@ void fn_801E51F4(int initialize, int priority) {
 
 // 0x801E521C: the destructor of CPlayerLineMonitor
 void fn_801E521C(CPlayerLineMonitor* self, int flags) {
-    SetMethodTable(self, lbl_802CEC38);
+    SetMethodTable(self, __vt__18CPlayerLineMonitor);
     __dt__6CActorFv(self, flags);
 }
 
@@ -467,7 +467,7 @@ CPlayerLineMonitor* Make__18CPlayerLineMonitorFPCcPCcPCc(const char* name, const
 // 0x801E5294: the constructor
 CPlayerLineMonitor* fn_801E5294(CPlayerLineMonitor* self, const char* name, const char* className, const char* geometryFileName) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
-    SetMethodTable(self, lbl_802CEC38);
+    SetMethodTable(self, __vt__18CPlayerLineMonitor);
     self->fn_801E52D8();
     return self;
 }
@@ -592,13 +592,13 @@ CPlayerProximityMonitor* Make__23CPlayerProximityMonitorFPCcPCcPCc(const char* n
 
 CPlayerProximityMonitor* __ct__23CPlayerProximityMonitorFPCcPCcPCc(CPlayerProximityMonitor* self, const char* name, const char* className, const char* geometryFileName) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
-    SetMethodTable(self, lbl_802CEF50);
+    SetMethodTable(self, __vt__23CPlayerProximityMonitor);
     self->Init();
     return self;
 }
 
 void __dt__23CPlayerProximityMonitorFv(CPlayerProximityMonitor* self, int flags) {
-    SetMethodTable(self, lbl_802CEF50);
+    SetMethodTable(self, __vt__23CPlayerProximityMonitor);
     __dt__6CActorFv(self, flags);
 }
 }
@@ -723,7 +723,7 @@ void CSoundFollower::fn_801E5C70(float time) {
 
 extern "C" {
 void __dt__8CTrackerFv(CTracker* self, int flags) {
-    SetMethodTable(self, lbl_802CF580);
+    SetMethodTable(self, __vt__8CTracker);
     __dt__6CActorFv(self, flags);
 }
 
@@ -731,7 +731,7 @@ void __dt__8CTrackerFv(CTracker* self, int flags) {
 CTracker* __8CTracker(const char* name, const char* className, const char* geometryFileName) {
     CTracker* self = static_cast<CTracker*>(operator new(624));
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
-    SetMethodTable(self, lbl_802CF580);
+    SetMethodTable(self, __vt__8CTracker);
     self->Initialize();
     return self;
 }
@@ -747,7 +747,7 @@ extern "C" void fn_801E5DF4(CActor* self) {
     SetMode__6CActorFii(self);
 }
 
-int CTracker::ParseProperty(CTextFileParser& parser) { return ParseOwnOrActorProperty(this, parser, lbl_80286FCC); }
+int CTracker::ParseProperty(CTextFileParser& parser) { return ParseOwnOrActorProperty(this, parser, m_MemberProperties__8CTracker); }
 
 void CTracker::Update(float time) {
     int advances = 0;
@@ -949,7 +949,7 @@ extern "C" {
 CWindShip* Make__9CWindShipFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
     CWindShip* self = static_cast<CWindShip*>(operator new(616));
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
-    SetMethodTable(self, lbl_802CFEC8);
+    SetMethodTable(self, __vt__9CWindShip);
     return self;
 }
 
@@ -1104,7 +1104,7 @@ extern "C" {
 CWings* Make__6CWingsFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
     CWings* self = static_cast<CWings*>(operator new(616));
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
-    SetMethodTable(self, lbl_802D04F8);
+    SetMethodTable(self, __vt__6CWings);
     return self;
 }
 

@@ -6,7 +6,7 @@ extern "C" {
 extern float lbl_8027CF18;        // non-const -> emits second lfs f0 at 0x44
 extern const float lbl_8027CF1C;
 extern const float lbl_8027CF20;
-extern const float lbl_8031E400;
+extern const float fPLAYER_MIN_WALL_SLOPE_NORMAL_Y;
 
 }
 
@@ -21,7 +21,7 @@ float CPlayerObject::RunningUphill() const {
         float val = m_moveDirection.y;
         if (val > lbl_8027CF20)
         {
-            ret = val / lbl_8031E400;
+            ret = val / fPLAYER_MIN_WALL_SLOPE_NORMAL_Y;
         }
     }
     return ret;

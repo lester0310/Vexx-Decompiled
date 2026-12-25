@@ -1,6 +1,6 @@
 // Vexx (GJXP51)
 extern "C" {
-extern void* lbl_802B3AD8;
+extern void* __vt__19CHitByCreatureCause;
 void* __ct__10CLinkCauseFv(void*);
 
 struct Base {
@@ -16,7 +16,7 @@ void* __ct__19CHitByCreatureCauseFv(Base* self) {
     self->a = 0;
     self->b = 0;
     self->c = 0;
-    self->vtable = &lbl_802B3AD8;
+    self->vtable = &__vt__19CHitByCreatureCause;
     return self;
 }
 }

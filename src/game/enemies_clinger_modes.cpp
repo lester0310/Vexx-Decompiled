@@ -21,7 +21,7 @@ void AdvanceIdleMode__11CHobbleTrodFf(Clinger* self) {
     fn_801D3518(&self->target, 0);
     if (!IgnoreThisTarget__9CCreatureCFRC6CActor(self, Player(self)) && !player->IsDead() && (self->joint.words[2] || !self->V143(&player->Position()))) {
         float square = FlatDistanceSquared(self, player);
-        if (square > lbl_8031EC0C) {
+        if (square > DISTANCE_SQRD_TO_APPROACH__24_unnamed_HobbleTrod_cpp_) {
             self->V76(4);
         } else if (square < DISTANCE_SQRD_TO_EVADE__24_unnamed_HobbleTrod_cpp_) {
             self->blocked = CheckForBackToCliff__11CHobbleTrodCFv(self);

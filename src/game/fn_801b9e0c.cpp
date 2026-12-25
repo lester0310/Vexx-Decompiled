@@ -27,7 +27,7 @@ float x_1oversqrt__Ff(float);
 void* __cl__Ct8safe_ptr1Z6CActor(void*);
 int ContainsPoint__7CRegionCFRC7vector3(void*, const vector3*);
 
-extern float lbl_8031EB6C;
+extern float MIN_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_;
 extern int lbl_8031EB0C;
 extern float lbl_8031EB08;
 extern vector3 m_ZeroVector__6CActor;
@@ -77,7 +77,7 @@ int AttemptAttack__Q26Bosses12CMonsterYabuFv(void* self) {
             }
         }
 
-        if (distSq < lbl_8031EB6C + lbl_802829D4) {
+        if (distSq < MIN_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_ + lbl_802829D4) {
             char* vtbl = *(char**)((char*)self + 608);
             char* adj = (char*)self + *(short*)(vtbl + 608);
             return (*(int (**)(void*, int))(vtbl + 612))(adj, 7);

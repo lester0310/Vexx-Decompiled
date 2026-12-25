@@ -95,7 +95,7 @@ CLinkEvent* Make__25CLinkEventLightningStrikeFv();
 typedef CPredefined<CLinkEvent, unsigned char> PredefinedEvent;
 
 // The events by name, in alphabetical order
-extern const PredefinedEvent lbl_8025BFF4[84] = {
+extern const PredefinedEvent PredefinedEvents[84] = {
     {"Calc.", 3, fn_8006B888},
     {"Camera", 4, fn_8006B5E0},
     {"Change mode", 5, fn_8006B12C},

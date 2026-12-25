@@ -5,11 +5,11 @@
 #include "game/engine_runtime_tail_types.hpp"
 
 extern "C" {
-extern char lbl_802CE2F0[];
-extern char lbl_802CE920[];
-extern char lbl_802CFEC8[];
-extern char lbl_802D04F8[];
-extern char lbl_802D2320[];
+extern char __vt__11CAttachment[];
+extern char __vt__10CGenerator[];
+extern char __vt__9CWindShip[];
+extern char __vt__6CWings[];
+extern char __vt__24CDynamicMeshResourceBase[];
 
 IntPair* fn_80254F64(PairVector* self, IntPair* position) { return self->erase(position); }
 
@@ -50,7 +50,7 @@ void fn_802553F0(int* first, int* last, const int& value) { Fill(first, last, va
 void fn_80255410(int* first, int* last, const int& value) { Fill(first, last, value); }
 
 void fn_80255430(TableActor* self, int flags) {
-    self->table = lbl_802CE2F0;
+    self->table = __vt__11CAttachment;
     __dt__6CActorFv(self, flags);
 }
 
@@ -80,7 +80,7 @@ bool fn_80255644(LinkList* self, const ActorLink* actor) {
 }
 
 }
-NamedGroups::~NamedGroups() { table = lbl_802CE920; }
+NamedGroups::~NamedGroups() { table = __vt__10CGenerator; }
 extern "C" {
 
 bool fn_802557C0(TargetList* self, const void* actor) {
@@ -93,12 +93,12 @@ bool fn_802557C0(TargetList* self, const void* actor) {
 }
 
 void fn_80255828(TableActor* self, int flags) {
-    self->table = lbl_802CFEC8;
+    self->table = __vt__9CWindShip;
     __dt__6CActorFv(self, flags);
 }
 
 void fn_80255858(TableActor* self, int flags) {
-    self->table = lbl_802D04F8;
+    self->table = __vt__6CWings;
     __dt__6CActorFv(self, flags);
 }
 
@@ -144,7 +144,7 @@ IntVector* fn_80255CBC(IntVector* self, unsigned int count, const IntVector::Ite
 VectorGroup* fn_80255D04(VectorGroup* self) { return new (reinterpret_cast<InPlace*>(self)) VectorGroup; }
 
 void fn_80255D44(OwnerPart* self, int flags) {
-    self->table = lbl_802D2320;
+    self->table = __vt__24CDynamicMeshResourceBase;
     delete self->owned;
     self->owned = 0;
     __dt__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___Fv(self->part100, 2);

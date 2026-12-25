@@ -29,8 +29,8 @@ RegionVector* __ct__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FR
 void __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(RegionVector*, int);
 void push_back__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FRCP7CRegion(RegionVector*, CRegion* const&);
 extern void* _g_Game;
-extern RegionStatistics lbl_8030A4B8;
-extern const char lbl_802AD9C8[], lbl_802AD6A8[], lbl_802AD388[], lbl_802AD068[], lbl_802ACD48[], lbl_802ACA28[];
+extern RegionStatistics RegionPointTests__18DebugEventCounters;
+extern const char __vt__7CRegion[], __vt__13CSphereRegion[], lbl_802AD388[], __vt__15CCylinderRegion[], lbl_802ACD48[], lbl_802ACA28[];
 
 // Strings of the inline functions in x_debug.hpp.
 extern const char lbl_80269390[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
@@ -49,12 +49,12 @@ CRegionSpatialEffect* __ct__Q27CRegion20CRegionSpatialEffectFv(CRegionSpatialEff
 CRegionPathEffect* __ct__Q27CRegion17CRegionPathEffectFv(CRegionPathEffect*);
 }
 
-RegionCount lbl_8030A0A0;
+RegionCount m_TotalCount__7CRegion;
 
 // CRegion::CRegion, only used by the constructors below.
 static inline void ConstructRegion(CRegion* self, const char* name, const char* a, const char* b) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, a, b);
-    SetMethodTable(self, lbl_802AD9C8);
+    SetMethodTable(self, __vt__7CRegion);
     __ct__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FRCQ25x_std20allocator_P7CRegion_(&self->negative, RegionAllocator());
     __ct__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FRCQ25x_std20allocator_P7CRegion_(&self->positive, RegionAllocator());
     __ct__Q27CRegion20CRegionSpatialEffectFv(&self->linear);
@@ -64,7 +64,7 @@ static inline void ConstructRegion(CRegion* self, const char* name, const char* 
     __ct__Q27CRegion20CRegionSpatialEffectFv(&self->circular);
     __ct__Q27CRegion17CRegionPathEffectFv(&self->path);
     Initialize__7CRegionFv(self);
-    lbl_8030A0A0.Increment();
+    m_TotalCount__7CRegion.Increment();
 }
 
 extern "C" {
@@ -81,8 +81,8 @@ inline CRegion* Make__12CSplitRegionFPCcPCcPCc(const char* name, const char* a) 
 
 // CRegion::~CRegion
 inline void __dt__7CRegionFv(CRegion* self, int flags) {
-    SetMethodTable(self, lbl_802AD9C8);
-    lbl_8030A0A0.Decrement();
+    SetMethodTable(self, __vt__7CRegion);
+    m_TotalCount__7CRegion.Decrement();
     __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->positive, 2);
     __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->negative, 2);
     __dt__6CActorFv(self, flags);
@@ -266,7 +266,7 @@ inline CRegion* FirstFluidRegion__7CRegionFRC23CQuickVector_P7CRegion_(const Reg
 int ContainsPoint__7CRegionCFRC7vector3(const CRegion* self, const vector3& point) {
     int inside = 0;
     if (self->m_isOn) {
-        ++lbl_8030A4B8.regionTests;
+        ++RegionPointTests__18DebugEventCounters.regionTests;
         int excluded = 0;
         for (unsigned i = 0; !excluded && i < self->positive.size(); ++i)
             excluded = ContainsPoint__7CRegionCFRC7vector3(self->positive[i], point);
@@ -625,7 +625,7 @@ extern const char lbl_80269A58[] = "Blocking on an async load for CRC=%x.\n";
 // CSphereRegion::CSphereRegion
 inline CRegion* fn_800EB6A0(CRegion* self, const char* name, const char* a) {
     ConstructRegion(self, name, a, 0);
-    SetMethodTable(self, lbl_802AD6A8);
+    SetMethodTable(self, __vt__13CSphereRegion);
     return self;
 }
 
@@ -661,7 +661,7 @@ inline void fn_800EB9B4(CRegion* self) {
 // CCylinderRegion::CCylinderRegion
 inline CRegion* CRegion_ctCylinder(CRegion* self, const char* name, const char* a) {
     ConstructRegion(self, name, a, 0);
-    SetMethodTable(self, lbl_802AD068);
+    SetMethodTable(self, __vt__15CCylinderRegion);
     return self;
 }
 

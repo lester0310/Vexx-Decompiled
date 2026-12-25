@@ -1,6 +1,6 @@
 // Vexx (GJXP51)
 extern "C" {
-extern void* lbl_802B3D10;
+extern void* __vt__24CVexxConstraintLinkEvent;
 void* __ct__10CLinkEventFv(void*);
 
 struct Base {
@@ -13,7 +13,7 @@ struct Base {
 void* __ct__24CVexxConstraintLinkEventFv(Base* self) {
     __ct__10CLinkEventFv(self);
     self->b = 0;
-    self->vtable = &lbl_802B3D10;
+    self->vtable = &__vt__24CVexxConstraintLinkEvent;
     self->a = 0;
     return self;
 }

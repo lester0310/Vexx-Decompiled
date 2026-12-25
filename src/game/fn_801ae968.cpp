@@ -19,7 +19,7 @@ struct ActorStorage801AE968 {
 };
 
 extern "C" {
-extern char lbl_802BA310;
+extern char __vt__Q26Bosses10CMummyBall;
 extern const float lbl_80281514;
 extern const float lbl_80281518;
 extern const float lbl_8028151C;
@@ -41,7 +41,7 @@ void* Make__Q26Bosses10CMummyBallFPCcPCcPCc(void* a, void* b, void* c) {
     float zeroFloat = lbl_80281518;
     o->i584 = 0;
     o->b3B2 = 0;
-    o->vt = &lbl_802BA310;
+    o->vt = &__vt__Q26Bosses10CMummyBall;
     float initialValue = lbl_80281514;
     float* p2 = o->vectors + 6;
     o->f594 = zeroFloat;

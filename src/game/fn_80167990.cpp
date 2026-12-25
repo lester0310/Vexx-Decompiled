@@ -5,7 +5,7 @@
 extern "C" {
 extern float fPLAYER_COLL_SPHERE_FEET_RADIUS;
 extern float fPLAYER_COLL_SPHERE_MIDDLE_RADIUS;
-extern float lbl_802A7A28;
+extern float fPLAYER_COLL_SPHERE_HEAD_RADIUS;
 extern float lbl_802A7A2C;
 extern float lbl_802A7A38;
 
@@ -44,7 +44,7 @@ void CPlayerObject::InitializeCollisionSpheres() {
     o1->m_isSolid = 1;
     o1->m_isActive = 1;
 
-    o2->SetRadius(lbl_802A7A28);
+    o2->SetRadius(fPLAYER_COLL_SPHERE_HEAD_RADIUS);
     o2->m_center = lbl_8031E3C0;
     o2->m_isSolid = 1;
     o2->m_isActive = 1;
@@ -86,7 +86,7 @@ void CPlayerObject::InitializeCollisionSpheres() {
     }
     o6->m_center = temp;
 
-    o7->SetRadius(lbl_802A7A28);
+    o7->SetRadius(fPLAYER_COLL_SPHERE_HEAD_RADIUS);
     o7->m_isSolid = 0;
     o7->m_isActive = 0;
     temp = lbl_8031E3C0;

@@ -22,7 +22,7 @@ struct CStreamingVideoManagerData {
 extern "C" {
 extern void* _g_Game;
 extern const float lbl_80262A08;
-extern VideoVTableSlot lbl_802AA408[];
+extern VideoVTableSlot __vt__22CStreamingVideoManager[];
 
 void __builtin_delete(void*);
 void GetDataFileName__5CGameCFPCcPc(void*, const char*, char*);
@@ -57,7 +57,7 @@ static inline int VideoStopInline(CStreamingVideoManagerData* self) {
 extern "C" {
 
 CStreamingVideoManagerData* __ct__22CStreamingVideoManagerFv(CStreamingVideoManagerData* self) {
-    self->vtable = lbl_802AA408;
+    self->vtable = __vt__22CStreamingVideoManager;
     self->volume = lbl_80262A08;
     self->unk00 = 0;
     self->presentMode = 0;
@@ -72,7 +72,7 @@ CStreamingVideoManagerData* __ct__22CStreamingVideoManagerFv(CStreamingVideoMana
 }
 
 void __dt__22CStreamingVideoManagerFv(CStreamingVideoManagerData* self, int flags) {
-    self->vtable = lbl_802AA408;
+    self->vtable = __vt__22CStreamingVideoManager;
     if (flags & 1)
         __builtin_delete(self);
 }

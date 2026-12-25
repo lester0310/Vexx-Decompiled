@@ -2,7 +2,7 @@
 // Symbol: DoFireballAttack__Q26Bosses12CMonsterYabuFv
 
 extern "C" {
-extern const float lbl_8031EB68;
+extern const float MIN_FIREBALL_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_;
 void* Player__6CLevelCFi(void* level, int index);
 }
 
@@ -12,7 +12,7 @@ extern "C" int DoFireballAttack__Q26Bosses12CMonsterYabuFv(char* self) {
     float dz = *(float*)(self + 0x50) - *(float*)((char*)player + 0x50);
 
     int state;
-    if (dx * dx + dz * dz < lbl_8031EB68) {
+    if (dx * dx + dz * dz < MIN_FIREBALL_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_) {
         *(char*)(self + 0x759) = 1;
         *(char*)(self + 0x75A) = 0;
         state = 34;

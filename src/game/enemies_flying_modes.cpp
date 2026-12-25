@@ -4,7 +4,7 @@
 #include "game/creature_species.hpp"
 
 extern "C" {
-extern const void* lbl_802A7DC0;
+extern const void* HIT_GROUND_PARTICLE_SPAWN__21_unnamed_Flopper_cpp_;
 void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3* velocity, const vector3& way, float time, float gravity);
 }
 
@@ -102,7 +102,7 @@ void CFlopper::AdvanceDiveMode(float time) {
 
 // 0x801D0F24 (324 bytes)
 void CFlopper::ExitDiveMode() {
-    HandleCause(6, this, lbl_802A7DC0);
+    HandleCause(6, this, HIT_GROUND_PARTICLE_SPAWN__21_unnamed_Flopper_cpp_);
     ChangeAngles(this).Set(0.0f, 0.0f, 0.0f);
     m_ignorePlayerTimeLeft = m_ignorePlayerTime.Pick();
     m_collidesWithPlayer = 1;
@@ -115,10 +115,10 @@ void CFlopper::AdvanceJumpMode(float) {
     const float shortest = 0.2f;
     if (ModeTime() > shortest && Touched(this) && Touched(this)->m_material
         && Touched(this)->m_actor.Get() != Player(this)) {
-        HandleCause(6, this, lbl_802A7DC0);
+        HandleCause(6, this, HIT_GROUND_PARTICLE_SPAWN__21_unnamed_Flopper_cpp_);
         SetMode(23);
     } else if (m_animationHasEnded) {
-        HandleCause(6, this, lbl_802A7DC0);
+        HandleCause(6, this, HIT_GROUND_PARTICLE_SPAWN__21_unnamed_Flopper_cpp_);
         SetMode(23);
     }
 }

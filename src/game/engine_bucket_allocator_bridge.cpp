@@ -41,7 +41,7 @@ void __dt__8CPosTypeFv(void*);
 void __dt__13CMemoryBucketFv(CMemoryBucket*, int);
 void __dt__4CFogFv(void*, int);
 void __dt__6CActorFv(void*, int);
-extern char lbl_802AB6D8[];
+extern char __vt__6CDeity[];
 void __dt__10CLinkCauseFv(char*, int);
 void __dl__19CGameClassAllocatorPv(void*);
 void __dt__16CLinkConditionalFv(char*, int);
@@ -84,7 +84,7 @@ void __dt__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_Fv(BucketPool* self, in
 }
 
 void fn_8024FA30(char* self, int flags) {
-    *reinterpret_cast<char**>(self + 608) = lbl_802AB6D8;
+    *reinterpret_cast<char**>(self + 608) = __vt__6CDeity;
     __dt__4CFogFv(self + 664, 2);
     textAt(self, 660).Free();
     textAt(self, 648).Free();

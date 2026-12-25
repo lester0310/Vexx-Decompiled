@@ -4,10 +4,10 @@
 #include "game/creature_species.hpp"
 
 extern "C" {
-extern const CActorModeInfo lbl_8028451C[];
-extern const CActorModeInfoList lbl_80284514;
-extern const CProperty lbl_8028453C[];
-extern const void* const lbl_802C3580[];  // the method table of CFlemblossom1
+extern const CActorModeInfo m_ModeTable__13CFlemblossom1[];
+extern const CActorModeInfoList m_ModeHierarchy__13CFlemblossom1;
+extern const CProperty MemberProperties__13CFlemblossom1[];
+extern const void* const __vt__13CFlemblossom1[];  // the method table of CFlemblossom1
 void fn_801C3840(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
 void __dt__9CCreatureFv(CCreature* self);
 CFlemblossom1* __ct__13CFlemblossom1FPCcPCcPCc(CFlemblossom1* self, const char* name, const char* className, const char* geometryFileName);
@@ -20,26 +20,26 @@ void Make__13CFlemblossom1FPCcPCcPCc(const char* name, const char* className, co
 
 // 0x801D0090 (12 bytes)
 const CActorModeInfo* CFlemblossom1::ModeTable() const {
-    return lbl_8028451C;
+    return m_ModeTable__13CFlemblossom1;
 }
 
 // 0x801D009C (12 bytes)
 const CActorModeInfoList* CFlemblossom1::ModeHierarchy() const {
-    return &lbl_80284514;
+    return &m_ModeHierarchy__13CFlemblossom1;
 }
 
 extern "C" {
 // 0x801D00A8 (68 bytes)
 CFlemblossom1* __ct__13CFlemblossom1FPCcPCcPCc(CFlemblossom1* self, const char* name, const char* className, const char* geometryFileName) {
     fn_801C3840(self, name, className, geometryFileName);
-    SetMethodTable(self, lbl_802C3580);
+    SetMethodTable(self, __vt__13CFlemblossom1);
     self->m_hasFixedNudges = 1;
     return self;
 }
 
 // 0x801D00EC (48 bytes)
 void __dt__13CFlemblossom1Fv(CFlemblossom1* self) {
-    SetMethodTable(self, lbl_802C3580);
+    SetMethodTable(self, __vt__13CFlemblossom1);
     __dt__9CCreatureFv(self);
 }
 }
@@ -47,7 +47,7 @@ void __dt__13CFlemblossom1Fv(CFlemblossom1* self) {
 // 0x801D011C (104 bytes)
 int CFlemblossom1::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
-    if (parser.GetProperty(this, lbl_8028453C) != 0)
+    if (parser.GetProperty(this, MemberProperties__13CFlemblossom1) != 0)
         parsed = 1;
     else if (CCreature::ParseProperty(parser) != 0)
         parsed = 1;

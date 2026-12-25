@@ -6,7 +6,7 @@ extern "C" {
 extern const float lbl_8027A48C;
 extern const float lbl_8027A490;
 extern const float lbl_8027A494;
-extern vector3 lbl_80309FE8;
+extern vector3 m_Downward__6CActor;
 
 void Normal__12CWallClimber(vector3*, void*);
 void Position__12CWallClimber(vector3*, void*);
@@ -42,9 +42,9 @@ void CPlayerObject::GetTrue2DDistanceBetweenHandsIntoClimbState() {
     float z = p->z * half;
     p->y = y;
     p->z = z;
-    const vector3* ref = &lbl_80309FE8;
+    const vector3* ref = &m_Downward__6CActor;
     float x = n1.x;
-    float rx = lbl_80309FE8.x;
+    float rx = m_Downward__6CActor.x;
     float ry = ref->y;
     float rz = ref->z;
     float ax = ry * z - rz * y;

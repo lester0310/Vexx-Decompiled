@@ -1,4 +1,4 @@
-extern const char lbl_80275FDC[];
+extern const char m_MemberProperties__30CLinkEventToDisplayJinxMessage[];
 extern const char lbl_8027605C[];
 extern const char lbl_80276064[];
 extern const char lbl_8027606C[];
@@ -47,7 +47,7 @@ static inline void UnpackColour(Colour* out, unsigned int raw) {
 int ParseProperty__30CLinkEventToDisplayJinxMessageFR15CTextFileParser(void* thisPtr, void* parser) {
     char* self = (char*)thisPtr;
     int ret = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, thisPtr, lbl_80275FDC) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, thisPtr, m_MemberProperties__30CLinkEventToDisplayJinxMessage) != 0) {
         ret = 1;
     } else if (ParserMatch(parser, lbl_8027605C) != 0) {
         unsigned int raw;

@@ -12,7 +12,7 @@ struct CCylinderCollisionPart {
 
 extern "C" {
 void __ct__14CCollisionPartFQ214CCollisionPart8KindType(void* self, int kind);
-extern void* lbl_802B1098;
+extern void* __vt__22CCylinderCollisionPart;
 // Half scale, half scale, negative half scale, and unit radius.
 extern const float lbl_8026E30C, lbl_8026E310, lbl_8026E314, lbl_8026E318;
 // Boundary tolerance (zero), origin (zero), and wireframe segments (12).
@@ -28,7 +28,7 @@ void fn_801229DC(CCylinderCollisionPart* self, float r)
 CCylinderCollisionPart* __ct__22CCylinderCollisionPartFv(CCylinderCollisionPart* self)
 {
     __ct__14CCollisionPartFQ214CCollisionPart8KindType(self, 3);
-    self->m_Vtable = &lbl_802B1098;
+    self->m_Vtable = &__vt__22CCylinderCollisionPart;
     return self;
 }
 

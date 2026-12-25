@@ -8,7 +8,7 @@ extern "C" {
 int __ct__30CMotionBlurFullscreenEffectPS2Fv(Argument0_fn_801F18B4* argument0) {
     __ct__27CMotionBlurFullscreenEffectFv(argument0);
     argument0->field48 = 0;
-    argument0->field32 = reinterpret_cast<int>(&lbl_802D15E8);
+    argument0->field32 = reinterpret_cast<int>(&__vt__30CMotionBlurFullscreenEffectPS2);
     x_printf__FPCce(lbl_80287BF8);
     argument0->field40 = ENG_GetRenderTarget__Fv();
     if (lbl_802A7E40 == 0) {
@@ -20,7 +20,7 @@ int __ct__30CMotionBlurFullscreenEffectPS2Fv(Argument0_fn_801F18B4* argument0) {
 
 // 0x801F192C (136 bytes)
 void __dt__30CMotionBlurFullscreenEffectPS2Fv(Argument0_fn_801F192C* argument0, int argument1) {
-    argument0->field32 = reinterpret_cast<int>(&lbl_802D15E8);
+    argument0->field32 = reinterpret_cast<int>(&__vt__30CMotionBlurFullscreenEffectPS2);
     if (lbl_802A7E40 == 0) {
         fn_801F6D08();
     }

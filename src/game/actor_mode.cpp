@@ -59,12 +59,12 @@ struct Parser {
 };
 struct CProperty { const char* name; int type; int offset; const float* scale; };
 struct ActorModeDetails { int animation; int filter; int share; };
-extern "C" const char lbl_802AB388[];
+extern "C" const char __vt__17CActorModeDetails[];
 inline void* operator new(Size, void* place) { return place; }
 struct ActorModeType {
     int field0, field4, field8, fieldC;
     const void* methods;
-    ActorModeType() : methods(lbl_802AB388) { field0 = 0; field4 = 0; field8 = 0; fieldC = 4; }
+    ActorModeType() : methods(__vt__17CActorModeDetails) { field0 = 0; field4 = 0; field8 = 0; fieldC = 4; }
 };
 struct ActorMode {
     int field0, field4, field8, fieldC;
@@ -112,7 +112,7 @@ ActorModeType* __ct__17CActorModeDetailsFv(ActorModeType* self) {
 
 void __dl__17CActorModeDetailsFPv(void* pointer);
 void fn_800D92E0(ActorModeType* self, int flags) {
-    self->methods = lbl_802AB388;
+    self->methods = __vt__17CActorModeDetails;
     if (flags & 1) __dl__17CActorModeDetailsFPv(self);
 }
 

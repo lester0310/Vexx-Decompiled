@@ -4,7 +4,7 @@ struct Vec3 {
 
 extern "C" {
 extern Vec3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT;
-extern const float lbl_802A7A28;
+extern const float fPLAYER_COLL_SPHERE_HEAD_RADIUS;
 extern const float lbl_8027C350;
 extern char m_dynamic_cast_info__13CJinxedCamera;
 
@@ -25,7 +25,7 @@ void MonkeyBarIdleExit__13CPlayerObjectFR6CActor(char* self) {
     char* obj = *(char**)(p0C + 0x08);
     char* vt = *(char**)(obj + 0x34);
     typedef void (*VFn)(void*, float);
-    ((VFn)*(void**)(vt + 0x14))(obj + *(short*)(vt + 0x10), lbl_802A7A28);
+    ((VFn)*(void**)(vt + 0x14))(obj + *(short*)(vt + 0x10), fPLAYER_COLL_SPHERE_HEAD_RADIUS);
 
     *(float*)(self + 0x894) = lbl_8027C350;
     if (*(int*)(self + 0xBDC) != 0) {

@@ -61,13 +61,13 @@ PathNode* CreateByParsing__9CPathNodeFR15CTextFileParser(Parser* parser) {
 }
 
 int fn_80079B30(Argument0_fn_80079B30* argument0) {
-    argument0->field168 = reinterpret_cast<int>(&lbl_802A9E90);
+    argument0->field168 = reinterpret_cast<int>(&__vt__9CPathNode);
     Initialize__9CPathNodeFv(reinterpret_cast<Argument0_fn_800796C4*>(argument0));
     return reinterpret_cast<int>(argument0);
 }
 
 void __dt__9CPathNodeFv(Argument0_fn_80079B6C* argument0, int argument1) {
-    argument0->field168 = reinterpret_cast<int>(&lbl_802A9E90);
+    argument0->field168 = reinterpret_cast<int>(&__vt__9CPathNode);
     if ((argument1 & 1) != 0) {
         sym_dl__19CGameClassAllocatorPv(argument0);
     }

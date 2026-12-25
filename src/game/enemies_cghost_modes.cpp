@@ -18,7 +18,7 @@ const char* ModeTable__6CGhostCFv() {
 
 // 0x801E2628 (12 bytes)
 const char* ModeHierarchy__6CGhostCFv() {
-    return lbl_80286494;
+    return m_ModeHierarchy__6CGhost;
 }
 
 // 0x801E2634 (52 bytes)
@@ -148,7 +148,7 @@ void ExitFadeAwayMode__6CGhostFv(Creature* self) {
 
 // 0x801E2C10 (120 bytes)
 void EnterDieMode__6CGhostFv(Creature* self) {
-    self->V13(6, self, lbl_802A7E18);
+    self->V13(6, self, FADEOUT_STUNNED_CAUSE_NAME__21_unnamed_Whisper_cpp_);
     self->V117(0.0f);
     ResetTargets__10CGeneralAiFv(self);
 }
@@ -161,17 +161,17 @@ void AdvanceDieMode__6CGhostFf(Creature* self) {
 
 // 0x801E2CCC (12 bytes)
 const char* ModeTable__8CWhisperCFv() {
-    return lbl_80286508;
+    return m_ModeTable__8CWhisper;
 }
 
 // 0x801E2CD8 (12 bytes)
 const char* ModeHierarchy__8CWhisperCFv() {
-    return lbl_80286500;
+    return m_ModeHierarchy__8CWhisper;
 }
 
 // 0x801E2CE4 (48 bytes)
 void __dt__8CWhisperFv(CreatureTable* self) {
-    self->table = lbl_802CD588;
+    self->table = __vt__6CGhost;
     __dt__9CCreatureFv(self);
 }
 
@@ -180,14 +180,14 @@ LungerTable* Make__8CWhisperFPCcPCcPCc(int type, int name, int file) {
     LungerTable* enemy = static_cast<LungerTable*>(operator new(1408));
     fn_801C3840(reinterpret_cast<CreatureTable*>(enemy), type, name, file);
     enemy->word1400 = 0;
-    enemy->table = lbl_802CCEC8;
+    enemy->table = __vt__8CWhisper;
     return enemy;
 }
 
 // 0x801E2D78 (104 bytes)
 int ParseProperty__8CWhisperFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80286528) != 0)
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &MemberProperties__8CWhisper) != 0)
         parsed = 1;
     else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;
@@ -221,7 +221,7 @@ const char* ModeTable__8CSnickerCFv() {
 
 // 0x801E2F00 (12 bytes)
 const char* ModeHierarchy__8CSnickerCFv() {
-    return lbl_8028653C;
+    return m_ModeHierarchy__8CSnicker;
 }
 
 // 0x801E2F0C (32 bytes)
@@ -241,7 +241,7 @@ void ExitSwoopAttack__8CSnickerFR6CActor(Creature* self) {
 
 // 0x801E2F6C (48 bytes)
 void __dt__8CSnickerFv(CreatureTable* self) {
-    self->table = lbl_802CD588;
+    self->table = __vt__6CGhost;
     __dt__9CCreatureFv(self);
 }
 
@@ -251,14 +251,14 @@ LungerTable* Make__8CSnickerFPCcPCcPCc(int type, int name, int file) {
     fn_801C3840(reinterpret_cast<CreatureTable*>(enemy), type, name, file);
     enemy->word1400 = 0;
     enemy->lunging = 0;
-    enemy->table = lbl_802CC808;
+    enemy->table = __vt__8CSnicker;
     return enemy;
 }
 
 // 0x801E3004 (104 bytes)
 int ParseProperty__8CSnickerFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80286590) != 0)
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &MemberProperties__8CSnicker) != 0)
         parsed = 1;
     else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;

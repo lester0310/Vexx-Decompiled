@@ -12,18 +12,18 @@ void fn_801D5494(int start, unsigned short priority) {
     lbl_8031EC00 = Square(4.0f);
     DISTANCE_SQRD_TO_EVADE__24_unnamed_HobbleTrod_cpp_ = Square(3.0f);
     MIN_SAFE_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_ = Square(4.0f);
-    lbl_8031EC0C = Square(5.0f);
+    DISTANCE_SQRD_TO_APPROACH__24_unnamed_HobbleTrod_cpp_ = Square(5.0f);
     lbl_8031EC10 = Square(10.0f);
 }
 
 // 0x801D5514 (12 bytes)
 const void* ModeTable__11CHobbleTrodCFv() {
-    return lbl_80284DB0;
+    return m_ModeTable__11CHobbleTrod;
 }
 
 // 0x801D5520 (80 bytes)
 void __dt__11CHobbleTrodFv(ClingerTable* self, int mode) {
-    self->table = lbl_802C6418;
+    self->table = __vt__11CHobbleTrod;
     destroyPointer(&self->joint, 2);
     destroyCreature(self, mode);
 }
@@ -31,7 +31,7 @@ void __dt__11CHobbleTrodFv(ClingerTable* self, int mode) {
 // 0x801D5570 (104 bytes)
 int ParseProperty__11CHobbleTrodFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80284DEC))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &MemberProperties__11CHobbleTrod))
         parsed = 1;
     else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser))
         parsed = 1;

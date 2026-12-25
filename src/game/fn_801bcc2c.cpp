@@ -5,9 +5,9 @@
 
 
 extern "C" {
-extern const unsigned char lbl_8028207C[];
+extern const unsigned char m_ModeHierarchy__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraith[];
 
 const void* ModeHierarchy__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraithCFv() {
-    return lbl_8028207C;
+    return m_ModeHierarchy__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraith;
 }
 }

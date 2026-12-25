@@ -6,8 +6,8 @@
 
 extern "C" {
 extern const Vector3 m_ZeroVector__6CActor;
-extern Vector3 lbl_80309F88, lbl_80309F94, m_ZAxis__6CActor;  // the axes
-extern Vector3 lbl_80309FAC, lbl_80309FB8, m_Rightward__6CActor, lbl_80309FD0, m_Upward__6CActor, lbl_80309FE8;  // forward, backward, right, left, up, down
+extern Vector3 m_XAxis__6CActor, m_YAxis__6CActor, m_ZAxis__6CActor;  // the axes
+extern Vector3 m_Forward__6CActor, m_Backward__6CActor, m_Rightward__6CActor, m_Leftward__6CActor, m_Upward__6CActor, m_Downward__6CActor;  // forward, backward, right, left, up, down
 extern Vector3 lbl_8030A008;
 extern struct Cosine {
     float value;
@@ -1304,15 +1304,15 @@ extern const char lbl_80267B60[] = "Blocking on an async load for CRC=%x.\n";
 // 0x800D20B0 (364 bytes): __sinit_Actor.cpp
 void fn_800D20B0(int isStart, int priority) {
     if (priority == 65535 && isStart) {
-        lbl_80309F88.Set(1.0f, 0.0f, 0.0f);
-        lbl_80309F94.Set(0.0f, 1.0f, 0.0f);
+        m_XAxis__6CActor.Set(1.0f, 0.0f, 0.0f);
+        m_YAxis__6CActor.Set(0.0f, 1.0f, 0.0f);
         m_ZAxis__6CActor.Set(0.0f, 0.0f, 1.0f);
-        lbl_80309FAC.Set(0.0f, 0.0f, -1.0f);
-        lbl_80309FB8.Set(0.0f, 0.0f, 1.0f);
+        m_Forward__6CActor.Set(0.0f, 0.0f, -1.0f);
+        m_Backward__6CActor.Set(0.0f, 0.0f, 1.0f);
         m_Rightward__6CActor.Set(1.0f, 0.0f, 0.0f);
-        lbl_80309FD0.Set(-1.0f, 0.0f, 0.0f);
+        m_Leftward__6CActor.Set(-1.0f, 0.0f, 0.0f);
         m_Upward__6CActor.Set(0.0f, 1.0f, 0.0f);
-        lbl_80309FE8.Set(0.0f, -1.0f, 0.0f);
+        m_Downward__6CActor.Set(0.0f, -1.0f, 0.0f);
         const_cast<Vector3&>(m_ZeroVector__6CActor).Set(0.0f, 0.0f, 0.0f);
         m_TotalCount__6CActor.Clear();
         lbl_8030A008.Set(0.0f, 0.0f, 0.0f);

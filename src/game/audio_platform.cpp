@@ -235,9 +235,9 @@ extern void* (*_STDIO_Open)(const char*, const char*);
 extern int (*_STDIO_Close)(void*);
 extern int (*_STDIO_Seek)(void*, int, int);
 extern int (*lbl_802A6738)(void*, void*, int);                                              // read
-extern int (*lbl_802A6748)(void*);                                                          // tell
+extern int (*_STDIO_Tell)(void*);                                                          // tell
 extern int (*lbl_802A6754)(const char*, int (*)(void*, int, int), int, unsigned int, unsigned int);  // starts a read
-extern int (*lbl_802A6758)();                                                               // services the reads
+extern int (*_STDIO_Synchronize)();                                                               // services the reads
 
 extern int lbl_802A6890;             // the number of the last asynchronous read
 extern int lbl_802A68C8;             // the reverb is running
@@ -747,7 +747,7 @@ inline int fn_8014D410(int) {
 // 0x8014D4B4
 inline void PlatformPumpSoundHardware__Fv() {
     gbListenerChanged = 0;
-    lbl_802A6758();
+    _STDIO_Synchronize();
     if (lbl_8030AA00 > 0) {
         fn_8013A210(1, 19, "Stereo Stream [1]: %i", lbl_8030B500[0]);
         fn_8013A210(1, 20, "Stereo Stream [2]: %i", lbl_8030B500[1]);
@@ -1300,7 +1300,7 @@ inline int PlatformAsyncReadFileBlock__FiPcP10ItemObjectP16AAAIOP_ReadReplyUiUiU
 
 // 0x8014D714: is the read done?
 inline int fn_8014D714(void*, AAAIOP_ReadReply* reply, int) {
-    lbl_802A6758();
+    _STDIO_Synchronize();
     return reply->done;
 }
 
@@ -2345,7 +2345,7 @@ char* PlatformReadFile__FPCc(const char* name) {
     void* file = OpenForReading(name);
     if (file) {
         _STDIO_Seek(file, 0, 2);
-        int size = lbl_802A6748(file);
+        int size = _STDIO_Tell(file);
         data = static_cast<char*>(GameAllocate(size));
         if (data) {
             _STDIO_Seek(file, 0, 0);

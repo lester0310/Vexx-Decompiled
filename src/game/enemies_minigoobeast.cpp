@@ -7,7 +7,7 @@ extern "C" {
 // 0x801D469C (232 bytes)
 MiniGooBeastTable* Make__13CMiniGooBeastFPCcPCcPCc(int type, int name, int file) {
     MiniGooBeastTable* self = static_cast<MiniGooBeastTable*>(ConstructGooBeast(static_cast<MiniGooBeastTable*>(operator new(sizeof(MiniGooBeastTable))), type, name, file));
-    self->table = lbl_802C5020;
+    self->table = __vt__13CMiniGooBeast;
     self->lifeTime = 0.0f;
     return self;
 }

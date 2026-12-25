@@ -12,7 +12,7 @@ struct PixelFormatInfo {
 };
 
 // Indexed by x_bitmap::format.
-extern const PixelFormatInfo lbl_80270420[] = {
+extern const PixelFormatInfo s_Format__8x_bitmap[] = {
     {0, 0, 0, 0, 0, {0x00000000, 0x00000000, 0x00000000, 0x00000000}, {-8, -8, -8, -8}},
     {1, 1, 4, 16, 16, {0x0000F800, 0x000007E0, 0x0000001F, 0x00000000}, {8, 3, -3, -8}},
     {2, 1, 4, 24, 24, {0x00FF0000, 0x0000FF00, 0x000000FF, 0x00000000}, {16, 8, 0, -8}},
@@ -322,10 +322,10 @@ void fn_80132284(PixelBitmap* dst, PixelBitmap* src, int dstPalette, int srcPale
     *(int*)&lbl_8030AD1C = 0;
 
     *(PixelBitmap**)&lbl_8030AD20 = dst;
-    PixelFormatInfo dstFormat = lbl_80270420[dst->format];
+    PixelFormatInfo dstFormat = s_Format__8x_bitmap[dst->format];
     lbl_8030ACE8 = dstFormat;
     if (dstFormat.hasClut) {
-        lbl_8030AC44 = (int)(dst->clut + (dst->clutSize * lbl_80270420[dst->format].entryBits * dstPalette) / 8);
+        lbl_8030AC44 = (int)(dst->clut + (dst->clutSize * s_Format__8x_bitmap[dst->format].entryBits * dstPalette) / 8);
     } else {
         char* pixels = GetMipPixels(dst, mip);
         lbl_8030AC44 = (int)pixels;
@@ -359,10 +359,10 @@ void fn_80132284(PixelBitmap* dst, PixelBitmap* src, int dstPalette, int srcPale
     lbl_8030ACA0 = dstFormat.shift[3];
 
     *(PixelBitmap**)&lbl_8030AD1C = src;
-    PixelFormatInfo srcFormat = lbl_80270420[src->format];
+    PixelFormatInfo srcFormat = s_Format__8x_bitmap[src->format];
     lbl_8030ACB4 = srcFormat;
     if (srcFormat.hasClut) {
-        lbl_8030AC38 = (int)(src->clut + (src->clutSize * lbl_80270420[src->format].entryBits * srcPalette) / 8);
+        lbl_8030AC38 = (int)(src->clut + (src->clutSize * s_Format__8x_bitmap[src->format].entryBits * srcPalette) / 8);
     } else {
         char* pixels = GetMipPixels(src, mip);
         lbl_8030AC38 = (int)pixels;
@@ -741,9 +741,9 @@ void BuildMips__8x_bitmapFiiiPUi(void* selfPtr, int mips, int align32, int tint,
     w[0] = w0;
     h[0] = h0;
     if (align32 == 0) {
-        size[0] = ((w0 * h0 * lbl_80270420[self->format].indexBits) / 8 + 15) & ~15;
+        size[0] = ((w0 * h0 * s_Format__8x_bitmap[self->format].indexBits) / 8 + 15) & ~15;
     } else {
-        size[0] = ((w0 * h0 * lbl_80270420[self->format].indexBits) / 8 + 31) & ~31;
+        size[0] = ((w0 * h0 * s_Format__8x_bitmap[self->format].indexBits) / 8 + 31) & ~31;
     }
     last = mips;
     total = size[0];
@@ -752,9 +752,9 @@ void BuildMips__8x_bitmapFiiiPUi(void* selfPtr, int mips, int align32, int tint,
         w[i] = w[i - 1] >> 1;
         h[i] = h[i - 1] >> 1;
         if (align32 == 0) {
-            size[i] = ((w[i] * h[i] * lbl_80270420[self->format].indexBits) / 8 + 15) & ~15;
+            size[i] = ((w[i] * h[i] * s_Format__8x_bitmap[self->format].indexBits) / 8 + 15) & ~15;
         } else {
-            size[i] = ((w[i] * h[i] * lbl_80270420[self->format].indexBits) / 8 + 31) & ~31;
+            size[i] = ((w[i] * h[i] * s_Format__8x_bitmap[self->format].indexBits) / 8 + 31) & ~31;
         }
         total += size[i];
         if (w[i] == 8 || h[i] == 8) {

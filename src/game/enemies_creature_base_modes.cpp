@@ -49,7 +49,7 @@ void AdvancePatrolMode__9CCreatureFf(Creature* self) {
 void EnterApproachMode__9CCreatureFv(Creature* self) {
     self->StartCountdown(self->range704.Pick());
     CopyTarget(self->target, self->target1312);
-    SetModeTaskList__6CActorFPCPFR6CActor_i(self, lbl_802843EC);
+    SetModeTaskList__6CActorFPCPFR6CActor_i(self, ApproachTasks__22_unnamed_Creature_cpp_);
     self->bodyScale = 1.0f;
     void* effect = self->V153();
     if (effect)

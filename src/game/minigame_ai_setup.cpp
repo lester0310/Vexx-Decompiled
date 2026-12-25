@@ -14,7 +14,7 @@ void Setup__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameRefer
     CChaseState* chase = static_cast<CChaseState*>(operator new(4));
     AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, fn_801F0F4C(chase));
     CHoldState* hold = static_cast<CHoldState*>(operator new(8));
-    hold->m_methodTable = lbl_802D1230;
+    hold->m_methodTable = __vt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHold;
     hold->m_elapsed = 0.0f;
     AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 1, hold);
 }
@@ -57,7 +57,7 @@ void fn_801F1014() {
 
 // 0x801F1018 (48 bytes): the destructor of CHoldState
 void __dt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFv(CHoldState* self, int flags) {
-    self->m_methodTable = lbl_802D1230;
+    self->m_methodTable = __vt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHold;
     __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(self, flags);
 }
 

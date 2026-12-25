@@ -386,7 +386,7 @@ extern CDebug lbl_80309C00;
 extern const unsigned long long lbl_80260B00[2];     // number of the default shader
 extern int (*_STDIO_FileExists)(const char* name);
 extern const char* lbl_802A65E0;    // folder of the textures
-extern const char* lbl_802A65E4;    // folder of the meshes
+extern const char* MESH_DIR;    // folder of the meshes
 extern const char* lbl_802A65EC;    // folder and extension of the particles
 extern const char* lbl_802A65FC;
 extern const char* lbl_802A65F0;    // folder and extension of the emitters
@@ -1678,7 +1678,7 @@ int CLoadParticle::LoadMesh(const x_std::string& name, CGeometry*& geometry) {
         return 1;
     }
     x_std::string path;
-    path += lbl_802A65E4;
+    path += MESH_DIR;
     path += name;
     geometry = new CGeometry(path.c_str(), 0, 0, 0);
     if (!geometry) {

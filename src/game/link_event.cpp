@@ -23,7 +23,7 @@ public:
 
 extern "C" {
 typedef CPredefined<CLinkEvent, unsigned char> PredefinedEvent;
-extern const PredefinedEvent lbl_8025BFF4[84];  // in link_event_names.cpp
+extern const PredefinedEvent PredefinedEvents[84];  // in link_event_names.cpp
 
 void Fall__6CActorFv(CActor* actor);  // Fall__6CActorFv
 void Hold__6CActorFf(CActor* actor);
@@ -362,7 +362,7 @@ inline CLinkEvent::CLinkEvent() {
     field20 = -1;
     chance = 0.0f;
     source = 0;
-    lbl_803078EC.Add();
+    m_TotalCount__10CLinkEvent.Add();
 }
 
 extern "C" {
@@ -374,13 +374,13 @@ CLinkEvent* CreatePredefinedEvent__10CLinkEventFPCc(const char* name) {
     int high = 83;
     while (low <= high) {
         int middle = (low + high) / 2;
-        int order = x_stricmp(name, lbl_8025BFF4[middle].name);
+        int order = x_stricmp(name, PredefinedEvents[middle].name);
         if (order < 0)
             high = middle - 1;
         else if (order > 0)
             low = middle + 1;
         else {
-            found = &lbl_8025BFF4[middle];
+            found = &PredefinedEvents[middle];
             low = high + 1;
         }
     }
@@ -532,15 +532,15 @@ void fn_80059C9C(int initialize, int priority) {
         return;
     }
     if (initialize != 0) {
-        lbl_803078EC.active = 0;
-        lbl_803078EC.highest = 0;
+        m_TotalCount__10CLinkEvent.active = 0;
+        m_TotalCount__10CLinkEvent.highest = 0;
     }
 }
 }
 
 // 0x80059D54 (164 bytes): __dt__10CLinkEventFv
 inline CLinkEvent::~CLinkEvent() {
-    lbl_803078EC.Remove();
+    m_TotalCount__10CLinkEvent.Remove();
 }
 
 // 0x80059DF8 (4 bytes): Apply__10CLinkEventCFP6CActorP6CActorP6CActor

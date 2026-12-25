@@ -438,13 +438,13 @@ struct SceneActor : Argument0_fn_801F7768_140Base {
 };
 extern "C" {
 extern Data_lbl_802D1710 lbl_802D1710;
-extern Data_lbl_802D1790 lbl_802D1790;
-extern Data_lbl_802D17E0 lbl_802D17E0;
-extern Data_lbl_802D1830 lbl_802D1830;
+extern Data_lbl_802D1790 __vt__28CSuckHoleFullscreenEffectPS2;
+extern Data_lbl_802D17E0 __vt__29CWaterWarpFullscreenEffectPS2;
+extern Data_lbl_802D1830 __vt__10CPS2Portal;
 extern Data_lbl_802D1B90 lbl_802D1B90;
-extern Data_lbl_802D1BD0 lbl_802D1BD0;
-extern Data_lbl_802D1D58 lbl_802D1D58;
-extern Data_lbl_802D1D80 lbl_802D1D80;
+extern Data_lbl_802D1BD0 __vt__11CStaticMesh;
+extern Data_lbl_802D1D58 __vt__19CStaticMeshResource;
+extern Data_lbl_802D1D80 __vt__10CWaterMesh;
 extern Data_lbl_8030AA38 lbl_8030AA38;
 extern Data_lbl_8031ED54 lbl_8031ED54;
 extern Data_lbl_8031ED60 lbl_8031ED60;
@@ -1273,7 +1273,7 @@ struct RibbonBatches {
 
 extern "C" {
 extern PostProcessing* _s_pPostProcessing__15CPostProcessing;
-extern Data_lbl_802D1F38 lbl_802D1F38;
+extern Data_lbl_802D1F38 __vt__18CWaterMeshResource;
 void* x_memset__FPvii(void*, int, int);
 void __builtin_vec_delete(void*);
 void __builtin_delete(void*);
@@ -1296,9 +1296,9 @@ void fn_801F5D8C(FrameStore*);
 void fn_801F5EE4(FrameStore*);
 struct Iff { const char* name; };
 extern GameState* _g_Game;
-extern CacheManager* lbl_802A7E48;
+extern CacheManager* m_MemoryManager__11CMeshLoader;
 extern int lbl_802A7E50;
-extern int lbl_802A7E54;
+extern int g_ParticleRenderHelper;
 extern float lbl_802A7E68;
 extern int lbl_802A7E64;
 extern int lbl_802A7E60;
@@ -1395,7 +1395,7 @@ void fn_80216ABC(void*);
 void fn_801F88FC(StaticMeshResource*, struct Iff*, MeshLod*);
 void fn_801F9028(StaticMeshResource*, struct Iff*, MeshBucket*);
 void LoadNode__19CStaticMeshResourceFP3IffPQ219CStaticMeshResource11OctTreeNode(StaticMeshResource*, struct Iff*, MeshNode*);
-extern void* lbl_8030A0B4;
+extern void* g_pAlphaManager;
 extern const float lbl_8028A100;
 extern const float lbl_8028A104;
 extern const float s_SineTable__22CWaterMeshBaseResource[256];
@@ -1609,7 +1609,7 @@ inline void RenderSubset(StaticMeshResource* self, MeshSubset* subset) {
     MeshMaterials& materials = self->materials;
     if (subset && subset->hidden >= 0) {
         int material = materials.GetMaterial(subset->materialIndex);
-        AddAlphaTris__13CAlphaManagerFP8AlphaTriiiif(lbl_8030A0B4, subset->triangles, self->shadow, subset->numTriangles, material, _g_Game->time);
+        AddAlphaTris__13CAlphaManagerFP8AlphaTriiiif(g_pAlphaManager, subset->triangles, self->shadow, subset->numTriangles, material, _g_Game->time);
     }
 }
 

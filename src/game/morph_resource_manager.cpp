@@ -54,7 +54,7 @@ extern CMemoryManager* gResourceMemoryHeap;
 extern char lbl_802AA960[];  // virtual table of CMorphPAKFileData
 extern char lbl_802AA6B0[];  // and of its base class
 extern char lbl_802AA920[];  // virtual table of CMorphResourceManager
-extern CResourceManager* lbl_802A6288;  // the only CMorphResourceManager
+extern CResourceManager* gMorphResourceManager;  // the only CMorphResourceManager
 void SetLoadedStatus__40TResourceManager_Q25Morph12CMorphStream_FUiUiUi(CResourceManager*, unsigned int index, void* handle, int bytes);
 }
 void Unused(char* const& value) __asm__("UNREF__FRCPc");
@@ -78,7 +78,7 @@ CResourceManager* fn_800ABD68(void* self, CMemoryManager* memory);
 
 // AsyncCallback
 void AsyncCallback__21CMorphResourceManagerFPCvUiPv(const char* data, int size, int index) {
-    CMemoryManager* memory = lbl_802A6288->memory;
+    CMemoryManager* memory = gMorphResourceManager->memory;
     memory->BeginCount();
     void* handle = memory->Allocate(sizeof(CMorph));
     CMorph* morph = static_cast<CMorph*>(memory->LookUp(handle));
@@ -91,7 +91,7 @@ void AsyncCallback__21CMorphResourceManagerFPCvUiPv(const char* data, int size, 
     morph->Load(&iff);
     close__3IffFv(&iff);
     int bytes = memory->EndCount();
-    SetLoadedStatus__40TResourceManager_Q25Morph12CMorphStream_FUiUiUi(lbl_802A6288, index, handle, bytes);
+    SetLoadedStatus__40TResourceManager_Q25Morph12CMorphStream_FUiUiUi(gMorphResourceManager, index, handle, bytes);
 }
 
 // Destructor of CMorphPAKFileData
@@ -105,14 +105,14 @@ void fn_800ABC78(CMorphPAKFileData* self, int flags) {
 
 // Install
 void fn_800ABCD0() {
-    CResourceManager** slot = &lbl_802A6288;
+    CResourceManager** slot = &gMorphResourceManager;
     *slot = fn_800ABD68(__nw__FUi(76), gResourceMemoryHeap);
 }
 
 // Remove
 void fn_800ABD10() {
-    delete lbl_802A6288;
-    lbl_802A6288 = 0;
+    delete gMorphResourceManager;
+    gMorphResourceManager = 0;
 }
 
 // Constructor

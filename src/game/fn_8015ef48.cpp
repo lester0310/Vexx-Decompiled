@@ -7,12 +7,12 @@
 extern "C" {
 void* __nw__FUi(unsigned int);
 void __ct__6CActorFPCcPCcPCc_800BA2D4(void*, const char*, const char*, const char*);
-extern void* lbl_802B3418;
+extern void* __vt__12CScreenSlash;
 
 void* Make__12CScreenSlashFPCcPCcPCc(const char* a, const char* b, const char* c) {
     void* obj = __nw__FUi(0x268);
     __ct__6CActorFPCcPCcPCc_800BA2D4(obj, a, b, c);
-    *(void**)((char*)obj + 0x260) = &lbl_802B3418;
+    *(void**)((char*)obj + 0x260) = &__vt__12CScreenSlash;
     return obj;
 }
 }

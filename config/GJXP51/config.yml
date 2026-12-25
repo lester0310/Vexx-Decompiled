@@ -175,11 +175,11 @@ add_relocations:
     addend: -0x120
   - source: .text:0x800A82D4
     type: ha
-    target: lbl_80309794
+    target: m_SwipeShapes__7CSwoosh
     addend: -0x30
   - source: .text:0x800A82D8
     type: l
-    target: lbl_80309794
+    target: m_SwipeShapes__7CSwoosh
     addend: -0x30
   - source: .text:0x800A82E8
     type: ha

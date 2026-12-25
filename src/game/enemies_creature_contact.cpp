@@ -100,7 +100,7 @@ void HandleCollisionToActor__9CCreatureFR6CActorR10CCollisionR18CCollisionRespon
             Vec3 way = self->position;
             way.SubtractFlat(self->point196);
             if (!NormalizeOnly(way)) {
-                way = lbl_80309FAC;
+                way = m_Forward__6CActor;
                 NormalizeFlat(way);
             }
             Vec3 normal = contact->normal;
@@ -186,7 +186,7 @@ void HandleDamage__9CCreatureFR11CDamageInfoi(Creature* self, Hit* hit, int b) {
         int number = player->attackNumber;
         bool repeated = blocked || self->lastAttack == number || !CanBeTouched(self);
         self->seenAttack = number;
-        kind = lbl_802A79F8;
+        kind = m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage;
         self->lastAttack = number;
         if (!kind)
             kind = player->attackKind;

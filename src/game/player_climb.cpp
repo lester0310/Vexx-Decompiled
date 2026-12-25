@@ -78,7 +78,7 @@ void MonkeyBarIdleAdvance__12CPlayerClimbFv(CPlayerClimb* self) {
     SetMonkeyBarClimbingMode__12CPlayerClimbFv(self);
     if (DoClimbingLeap__12CPlayerClimbFv(self) != 0) {
         self->isActive = 0;
-        self->grabDelay = lbl_802A7AC0;
+        self->grabDelay = fPLAYER_CLIMBING_REGRAB_DELAY;
     }
 }
 
@@ -91,12 +91,12 @@ void MonkeyBarForwardAdvance__12CPlayerClimbFv(CPlayerClimb* self) {
         self->barTime = 0.0f;
     if (DoClimbingLeap__12CPlayerClimbFv(self)) {
         self->isActive = 0;
-        self->grabDelay = lbl_802A7AC0;
+        self->grabDelay = fPLAYER_CLIMBING_REGRAB_DELAY;
     }
     if (self->barTime > longest) {
         self->player->SetMode(kFall);
         self->isActive = 0;
-        self->grabDelay = lbl_802A7AC0;
+        self->grabDelay = fPLAYER_CLIMBING_REGRAB_DELAY;
     }
     self->barTime += self->elapsed;
 }

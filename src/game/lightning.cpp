@@ -321,7 +321,7 @@ extern const int lbl_80268AE0[] = {20};
 extern const int lbl_80268AE4[] = {120};
 extern const int lbl_80268AE8[] = {20};
 extern const int lbl_80268AEC[] = {80};
-extern const CProperty lbl_80268AF0[] = {{0, 0, 0, 0}};
+extern const CProperty MemberProperties__10CLightning[] = {{0, 0, 0, 0}};
 }
 
 x_std::list<CLightning*> CLightning::instances;
@@ -521,7 +521,7 @@ inline CLightning* Make__10CLightningFPCcPCcPCc(const char* name, const char* ty
 // 0x800E1CD0 (104 bytes): ParseProperty__10CLightningFR15CTextFileParser
 inline int ParseProperty__10CLightningFR15CTextFileParser(CLightning* self, CTextFileParser& parser) {
     int found = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80268AF0))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__10CLightning))
         found = 1;
     else if (ParseProperty__6CActorFR15CTextFileParser(self, parser))
         found = 1;

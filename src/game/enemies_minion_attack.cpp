@@ -65,7 +65,7 @@ const void* ModeTable__13CShadowMinionCFv() {
 
 // 0x801DCA24 (12 bytes)
 const void* ModeHierarchy__13CShadowMinionCFv() {
-    return lbl_802859F4;
+    return m_ModeHierarchy__13CShadowMinion;
 }
 
 // 0x801DCA30 (32 bytes)

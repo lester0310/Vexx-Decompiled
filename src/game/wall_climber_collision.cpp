@@ -37,16 +37,16 @@ void HandleCountupExpiration__17CCountdownDisplayFv(CCountdownDisplay* self) {
 
 // 0x801E8468 (88 bytes)
 void AddToGlobalList__17CCountdownDisplayFP17CCountdownDisplay(CCountdownDisplay* self) {
-    if (!lbl_802A7E28)
-        lbl_802A7E28 = new CCountdownList(Allocator());
-    lbl_802A7E28->Add(self);
+    if (!m_AllCountdowns__17CCountdownDisplay)
+        m_AllCountdowns__17CCountdownDisplay = new CCountdownList(Allocator());
+    m_AllCountdowns__17CCountdownDisplay->Add(self);
 }
 
 // 0x801E84C0 (156 bytes)
 CCountdownDisplay* Find__17CCountdownDisplayFPCcPC6CLevel(const char* name, const CLevel* level) {
     CCountdownDisplay* found = 0;
-    if (lbl_802A7E28) {
-        for (CCountdownDisplay** item = lbl_802A7E28->first; !found && item != lbl_802A7E28->last; ++item) {
+    if (m_AllCountdowns__17CCountdownDisplay) {
+        for (CCountdownDisplay** item = m_AllCountdowns__17CCountdownDisplay->first; !found && item != m_AllCountdowns__17CCountdownDisplay->last; ++item) {
             CCountdownDisplay* display = *item;
             if (display->level == level && x_stricmp__FPCcT0(name, display->name.data) == 0)
                 found = display;
@@ -58,17 +58,17 @@ CCountdownDisplay* Find__17CCountdownDisplayFPCcPC6CLevel(const char* name, cons
 void RemoveFromGlobalList__17CCountdownDisplayFP17CCountdownDisplay(CCountdownDisplay*);
 // 0x801E855C (220 bytes)
 void Kill__17CCountdownDisplayFPCcPC6CLevel(const char* name, const CLevel* level) {
-    if (lbl_802A7E28) {
-        CCountdownDisplay** item = lbl_802A7E28->first;
+    if (m_AllCountdowns__17CCountdownDisplay) {
+        CCountdownDisplay** item = m_AllCountdowns__17CCountdownDisplay->first;
         const bool all = name == 0;
-        while (item != lbl_802A7E28->last) {
+        while (item != m_AllCountdowns__17CCountdownDisplay->last) {
             CCountdownDisplay* display = *item;
             bool wanted = false;
             if (display->level == level && (all || x_stricmp__FPCcT0(name, display->name.data) == 0))
                 wanted = true;
             if (wanted) {
                 display->state = 2;
-                item = lbl_802A7E28->Erase(item);
+                item = m_AllCountdowns__17CCountdownDisplay->Erase(item);
             } else {
                 ++item;
             }

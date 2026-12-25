@@ -8,7 +8,7 @@ extern "C" {
 CreatureTable* Make__7CTikTokFPCcPCcPCc(int type, int name, int file) {
     CreatureTable* enemy = static_cast<CreatureTable*>(operator new(1400));
     fn_801C3840(enemy, type, name, file);
-    enemy->table = lbl_802CC160;
+    enemy->table = __vt__7CTikTok;
     enemy->value1192 = -1.0f;
     enemy->speedScale = 0.0f;
     enemy->byte944 = 1;
@@ -19,7 +19,7 @@ CreatureTable* Make__7CTikTokFPCcPCcPCc(int type, int name, int file) {
 // 0x801E1500 (104 bytes)
 int ParseProperty__7CTikTokFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802863A0) != 0)
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &MemberProperties__7CTikTok) != 0)
         parsed = 1;
     else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;

@@ -5,7 +5,7 @@
 extern "C" {
     extern char* _g_JinxedGame;
     extern void* lbl_802A7B64;
-    extern void* lbl_802B61D8;
+    extern void* __vt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_;
     extern const char lbl_80273C84[];
     extern const float lbl_8027D8D8;
     extern const float lbl_8027D8DC;
@@ -90,7 +90,7 @@ extern "C" void fn_8019E2FC(void* unused, char* self) {
             char* spawned = (char*)__nw__FUi(752);
             __ct__Q28MiniGame17CJinxedMiniGameAIFUi(spawned, 1);
             void* level = *(void**)(self + 88);
-            *(void**)(spawned + 608) = &lbl_802B61D8;
+            *(void**)(spawned + 608) = &__vt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_;
             char* vtbl = (char*)(unsigned long)*(unsigned char*)(spawned + 745);
             saved[0] = (unsigned char)(unsigned long)vtbl;
             *(void**)(spawned + 616) = act;

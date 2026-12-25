@@ -3,9 +3,9 @@
 // Symbol: fn_8015A514
 
 extern "C" {
-extern char lbl_802A79F0;
+extern char m_dynamic_cast_info__8CGameHUD;
 
 void* fn_8015A514(void) {
-    return &lbl_802A79F0;
+    return &m_dynamic_cast_info__8CGameHUD;
 }
 }

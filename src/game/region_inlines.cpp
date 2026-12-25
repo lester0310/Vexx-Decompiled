@@ -21,8 +21,8 @@ void reserve__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FUi(Poin
 extern "C" {
 // 0x80244A00 (108 bytes)
 void fn_80244A00(OwnerActor* self, int flags) {
-    self->vptr = lbl_802AD9C8;
-    --lbl_8030A0A0.value;
+    self->vptr = __vt__7CRegion;
+    --m_TotalCount__7CRegion.value;
     __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->second, 2);
     __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->first, 2);
     __dt__6CActorFv(self, flags);
@@ -32,8 +32,8 @@ void fn_80244A00(OwnerActor* self, int flags) {
 extern "C" {
 // 0x80244A6C (108 bytes)
 void fn_80244A6C(OwnerActor* self, int flags) {
-    self->vptr = lbl_802AD9C8;
-    --lbl_8030A0A0.value;
+    self->vptr = __vt__7CRegion;
+    --m_TotalCount__7CRegion.value;
     __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->second, 2);
     __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->first, 2);
     __dt__6CActorFv(self, flags);
@@ -43,8 +43,8 @@ void fn_80244A6C(OwnerActor* self, int flags) {
 extern "C" {
 // 0x80244AD8 (108 bytes)
 void fn_80244AD8(OwnerActor* self, int flags) {
-    self->vptr = lbl_802AD9C8;
-    --lbl_8030A0A0.value;
+    self->vptr = __vt__7CRegion;
+    --m_TotalCount__7CRegion.value;
     __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->second, 2);
     __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->first, 2);
     __dt__6CActorFv(self, flags);
@@ -54,8 +54,8 @@ void fn_80244AD8(OwnerActor* self, int flags) {
 extern "C" {
 // 0x80244B44 (108 bytes)
 void fn_80244B44(OwnerActor* self, int flags) {
-    self->vptr = lbl_802AD9C8;
-    --lbl_8030A0A0.value;
+    self->vptr = __vt__7CRegion;
+    --m_TotalCount__7CRegion.value;
     __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->second, 2);
     __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->first, 2);
     __dt__6CActorFv(self, flags);
@@ -65,8 +65,8 @@ void fn_80244B44(OwnerActor* self, int flags) {
 extern "C" {
 // 0x80244BB0 (108 bytes)
 void fn_80244BB0(OwnerActor* self, int flags) {
-    self->vptr = lbl_802AD9C8;
-    --lbl_8030A0A0.value;
+    self->vptr = __vt__7CRegion;
+    --m_TotalCount__7CRegion.value;
     __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->second, 2);
     __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->first, 2);
     __dt__6CActorFv(self, flags);

@@ -4,7 +4,7 @@
 
 extern "C" {
 extern const vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT;
-extern const float lbl_802A7A28;
+extern const float fPLAYER_COLL_SPHERE_HEAD_RADIUS;
 
 void fn_800D1EE8(void*, int);
 
@@ -26,5 +26,5 @@ void CPlayerObject::LedgeHangExit(CActor& actor) {
     char* vtable = *(char**)(c + 0x34);
     short offset = *(short*)(vtable + 0x10);
     void (*method)(void*, float) = *(void(**)(void*, float))(vtable + 0x14);
-    method(c + offset, lbl_802A7A28);
+    method(c + offset, fPLAYER_COLL_SPHERE_HEAD_RADIUS);
 }

@@ -1,6 +1,6 @@
 extern "C" {
 extern int lbl_8031EAF0;
-extern float lbl_8031EAEC;
+extern float PICKUP_DIST_SQRD_2841;
 extern const float lbl_80281D04;
 extern const float lbl_80281D08;
 extern const float lbl_80281D0C;
@@ -32,12 +32,12 @@ void AdvanceSummonPlayerMode__Q26Bosses6CSumo1Ff(char* self, float dt) {
         if (lbl_8031EAF0 == 0) {
             float r = lbl_80281D10;
             lbl_8031EAF0 = 1;
-            lbl_8031EAEC = r * r;
+            PICKUP_DIST_SQRD_2841 = r * r;
         }
 
         float dx = *(float*)(self + 0x48) - *(float*)(player + 0x48);
         float dz = *(float*)(self + 0x50) - *(float*)(player + 0x50);
-        if (dx * dx + dz * dz < lbl_8031EAEC) {
+        if (dx * dx + dz * dz < PICKUP_DIST_SQRD_2841) {
             char* vt = *(char**)(self + 0x260);
             ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 26);
         } else if (*(float*)(self + 0x664) > *(float*)(self + 0x668)) {

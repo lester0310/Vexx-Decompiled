@@ -7,7 +7,7 @@ struct TargetTable {
 };
 extern "C" {
 extern const char g_kTargetsId__5Morph[], g_kTargetsDataId__5Morph[], lbl_8026AE00[];
-extern MorphSystem* lbl_802A6280;
+extern MorphSystem* gGeometryResourceManager;
 void* __nwa__FUiPCci(unsigned);
 int seekChunk__3IffFPCci(void*, const char*, int);
 void exitChunk__3IffFv(void*);
@@ -18,7 +18,7 @@ int CPrecisePathFollower__IsEmpty(CacheManager*);
 unsigned* top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(CacheManager*);
 
 static inline void* allocateTargets(unsigned count) {
-    CacheManager* manager = lbl_802A6280->manager;
+    CacheManager* manager = gGeometryResourceManager->manager;
     unsigned size = count * 2;
     CacheManagerTable* table = manager->table;
     void* handle = table->allocate(reinterpret_cast<char*>(manager) + table->allocateOffset,
@@ -43,7 +43,7 @@ int Load__Q25Morph17CMorphTargetsBaseFR3Iff(MorphTargets* targets, void* iff) {
 
     void* handle = allocateTargets(targets->count);
     targets->handle = handle;
-    readS32__3IffFPii(iff, lbl_802A6280->manager->resolve(targets->handle), targets->count * 2);
+    readS32__3IffFPii(iff, gGeometryResourceManager->manager->resolve(targets->handle), targets->count * 2);
     exitChunk__3IffFv(iff);
     seekChunk__3IffFPCci(iff, g_kTargetsDataId__5Morph, 0);
     TargetTable* methods = static_cast<TargetTable*>(targets->table);
@@ -57,7 +57,7 @@ void Add__Q25Morph11CMorphTableFRCQ25Morph15CMorphSubstreamRCQ25Morph17CMorphTar
     int target = sub->target;
     short* base;
     if (target >= 0 && target < targets->count)
-        base = reinterpret_cast<short*>(lbl_802A6280->manager->resolve(targets->handle)) + target;
+        base = reinterpret_cast<short*>(gGeometryResourceManager->manager->resolve(targets->handle)) + target;
     else base = 0;
     // Retail assumes the substream references a valid target.
     MorphRange& range = targets->ranges[*base + layer];

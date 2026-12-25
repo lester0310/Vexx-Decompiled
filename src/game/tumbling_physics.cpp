@@ -160,7 +160,7 @@ static const float springScale = 636.61975f;
 static const float inertiaScale = 1e+03f;
 
 // Property names, type (13 = float), field offset and unit scale.
-extern const CProperty lbl_8026F430[] = {
+extern const CProperty m_MemberProperties__15CAngularPhysics[] = {
     {"SpinIX", 13, 0x4, &inertiaScale},  // inertia.x
     {"SpinMaxSX", 13, 0x10, &degreesToRadians},  // maxVelocity.x
     {"SpinFTX", 13, 0x1c, &inertiaScale},  // friction.x
@@ -215,7 +215,7 @@ void CorrectSpeed__15CAngularPhysicsFv(AngularPhysics* self) {
 // 0x8012A448 (56 bytes): IsProperty__15CAngularPhysicsFRC15CTextFileParser — IsProperty: is this one of the angular
 // physics properties?
 int IsProperty__15CAngularPhysicsFRC15CTextFileParser(void* self, void* parser) {
-    return FindProperty__15CTextFileParserFPC9CProperty(self, lbl_8026F430) != 0;
+    return FindProperty__15CTextFileParserFPC9CProperty(self, m_MemberProperties__15CAngularPhysics) != 0;
 }
 
 // 0x8012A480 (172 bytes): IsEmpty__15CAngularPhysicsCFv — true if no axis can move.
@@ -231,7 +231,7 @@ int IsEmpty__15CAngularPhysicsCFv(AngularPhysics* self) {
 // is not positive becomes one full turn.
 int ParseProperty__15CAngularPhysicsFR15CTextFileParser(AngularPhysics* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026F430) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__15CAngularPhysics) != 0) {
         result = 1;
         if (self->maxVelocity.x <= 0.0f) self->maxVelocity.x = 6.2831855f;
         if (self->maxVelocity.y <= 0.0f) self->maxVelocity.y = 6.2831855f;

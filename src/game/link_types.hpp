@@ -130,8 +130,8 @@ struct CTotalCount {
 };
 extern "C" {
 extern CTotalCount m_TotalCount__10CLinkCause;                // CLinkCause
-extern CTotalCount lbl_803078E4;                // CLinkConditional
-extern CTotalCount lbl_803078EC;                // CLinkEvent
+extern CTotalCount m_TotalCount__16CLinkConditional;                // CLinkConditional
+extern CTotalCount m_TotalCount__10CLinkEvent;                // CLinkEvent
 extern CTotalCount _m_TotalCount__5CLink;
 }
 

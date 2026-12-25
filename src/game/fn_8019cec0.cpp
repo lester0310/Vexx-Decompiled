@@ -15,7 +15,7 @@ extern const char* lbl_802A7B50; // "VEXXCURSOR"
 
 extern const float lbl_8027D87C; // 0.5f
 extern const float lbl_8027D880; // 0.6f
-extern void* lbl_802B6500;
+extern void* __vt__Q28MiniGame12CRingsGameAI;
 extern void* lbl_802B6828;
 extern void* lbl_802B6858;
 extern void* lbl_802B6888;
@@ -217,7 +217,7 @@ extern "C" void Setup__Q28MiniGame16CMiniGameRefereeFv(char* self) {
             char* actor = (char*)new SpawnStorage;
             __ct__Q28MiniGame17CJinxedMiniGameAIFUi(actor, 1);
             void* lvl = *(void* volatile*)(self + 88);
-            *(void**)(actor + 608) = &lbl_802B6500;
+            *(void**)(actor + 608) = &__vt__Q28MiniGame12CRingsGameAI;
             unsigned char saved[12];
             unsigned int actorData = *(volatile unsigned char*)(actor + 745);
             saved[0] = actorData;

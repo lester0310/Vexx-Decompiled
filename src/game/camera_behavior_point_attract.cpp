@@ -9,7 +9,7 @@ class CCameraPointAttractBehavior : public CCameraBehavior {
 
 extern "C" {
 extern const TypeInfo lbl_802A6458;
-extern const void* const lbl_802B0600[]; // virtual functions
+extern const void* const __vt__27CCameraPointAttractBehavior[]; // virtual functions
 
 void Update__27CCameraPointAttractBehaviorFf(CCameraPointAttractBehavior* self, float dt) {
     self->Update(dt);
@@ -41,7 +41,7 @@ void Update__27CCameraPointAttractBehaviorFf(CCameraPointAttractBehavior* self, 
 const TypeInfo* fn_80119024() { return &lbl_802A6458; }
 
 void fn_80119030(CCameraPointAttractBehavior* self, int flags) {
-    SetVirtualFunctions(self, lbl_802AFC40);
+    SetVirtualFunctions(self, __vt__15CCameraBehavior);
     __dt__6CActorFv(self, flags);
 }
 
@@ -57,7 +57,7 @@ void CCameraPointAttractBehavior_Initialize(CCameraPointAttractBehavior* self);
 
 void* CCameraPointAttractBehavior_ct(CCameraPointAttractBehavior* self, const char* a, const char* b, const char* c) {
     __ct__15CCameraBehaviorFPCcPCcPCc(self, a, b, c);
-    SetVirtualFunctions(self, lbl_802B0600);
+    SetVirtualFunctions(self, __vt__27CCameraPointAttractBehavior);
     CCameraPointAttractBehavior_Initialize(self);
     return self;
 }

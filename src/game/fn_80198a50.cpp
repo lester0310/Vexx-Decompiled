@@ -4,7 +4,7 @@
 
 extern "C" {
 extern vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT;
-extern float lbl_802A7A28;
+extern float fPLAYER_COLL_SPHERE_HEAD_RADIUS;
 extern float lbl_8027CF74;
 
 }
@@ -17,7 +17,7 @@ void CPlayerObject::ClimbExit(CActor& actor) {
     CCollisionGeometry* limb = self->m_collision.Get();
     CCollisionPart** table = limb->m_parts.m_first;
     CCollisionPart* obj = table[2];
-    obj->SetRadius(lbl_802A7A28);
+    obj->SetRadius(fPLAYER_COLL_SPHERE_HEAD_RADIUS);
 
     self->m_cliffGrabDelay = lbl_8027CF74;
 }

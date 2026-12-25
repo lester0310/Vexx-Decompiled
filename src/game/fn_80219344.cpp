@@ -12,13 +12,13 @@ struct Reent {
 };
 
 extern "C" {
-extern Reent* lbl_8031FFEC __attribute__((section(".sdata")));
+extern Reent* _impure_ptr __attribute__((section(".sdata")));
 int x_vsprintf_pointer(File* file, const char* format, PlatformVaList arguments);
 
 int fn_80219344(const char* format, ...) {
     PlatformVaList arguments;
     platform_va_start(arguments, format);
-    lbl_8031FFEC->output->reent = lbl_8031FFEC;
-    return x_vsprintf_pointer(lbl_8031FFEC->output, format, arguments);
+    _impure_ptr->output->reent = _impure_ptr;
+    return x_vsprintf_pointer(_impure_ptr->output, format, arguments);
 }
 }

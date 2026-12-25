@@ -16,13 +16,13 @@ bool FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7
     const CLevel*, CCollision&, const CActor*, int, const vector3&, const vector3&, float);
 
 extern float lbl_8031E3C4; // height of the wall probe
-extern float lbl_8031E400; // steepest wall normal
+extern float fPLAYER_MIN_WALL_SLOPE_NORMAL_Y; // steepest wall normal
 }
 
 static inline float Abs(float v) { return v < 0.0f ? -v : v; }
 
 static inline bool IsSteep(const vector3& normal) {
-    if (Abs(normal.y) < lbl_8031E400) {
+    if (Abs(normal.y) < fPLAYER_MIN_WALL_SLOPE_NORMAL_Y) {
         return true;
     }
     return false;

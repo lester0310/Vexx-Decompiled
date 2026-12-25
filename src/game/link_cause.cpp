@@ -34,7 +34,7 @@ CLinkCause* fn_8005D640();
 CLinkCause* fn_8005DA10();
 CLinkCause* fn_8005D9C0();
 // The causes by name, in alphabetical order. A value without a function makes a CSimpleLinkCause.
-static const PredefinedCause lbl_8025B50C[45] = {
+static const PredefinedCause PredefinedCauses[45] = {
     {"AnimEnd", 16, 0},
     {"CoBu", 2, fn_8005D710},
     {"Collided", 1, fn_8005D760},
@@ -130,13 +130,13 @@ CLinkCause* fn_80057438(const char* name) {
     int high = 44;
     while (low <= high) {
         int middle = (low + high) / 2;
-        int order = x_stricmp(name, lbl_8025B50C[middle].name);
+        int order = x_stricmp(name, PredefinedCauses[middle].name);
         if (order < 0)
             high = middle - 1;
         else if (order > 0)
             low = middle + 1;
         else {
-            found = &lbl_8025B50C[middle];
+            found = &PredefinedCauses[middle];
             low = high + 1;
         }
     }

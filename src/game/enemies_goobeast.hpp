@@ -53,16 +53,16 @@ struct ClingerTable {
 struct Tracked { int words[21]; int trackingId; };
 
 extern "C" {
-extern const int lbl_802C5020[], lbl_802C56C8[], lbl_802C5D70[], lbl_802C6418[];
-extern char lbl_80284B9C[], lbl_80284BA4[], lbl_80284BDC[], lbl_80284BE4[], lbl_80284C1C[], lbl_80284C24[], lbl_80284DB0[];
-extern const Property MemberProperties__13CMiniGooBeast, lbl_80284DEC;
+extern const int __vt__13CMiniGooBeast[], __vt__9CGooBeast[], __vt__13CBaseGooBeast[], __vt__11CHobbleTrod[];
+extern char m_ModeHierarchy__13CBaseGooBeast[], m_ModeTable__13CBaseGooBeast[], m_ModeHierarchy__9CGooBeast[], m_ModeTable__9CGooBeast[], m_ModeHierarchy__13CMiniGooBeast[], m_ModeTable__13CMiniGooBeast[], m_ModeTable__11CHobbleTrod[];
+extern const Property MemberProperties__13CMiniGooBeast, MemberProperties__11CHobbleTrod;
 extern char* lbl_802A7DC8;          // "SpawnMiniGooBeast"
-extern char* lbl_802A7DCC;          // "SpawnGooBeast"
+extern char* SPAWN_GOOBEAST_CAUSE_1092;          // "SpawnGooBeast"
 extern char* lbl_802A7DD0;          // "DetachFromPlayer"
 extern char* lbl_802A7DD4;          // "AttachToPlayer"
 extern int m_AllCreaturesAreBrainDead__9CCreature;
 extern int lbl_8031EBFC;
-extern float lbl_8031EC00, DISTANCE_SQRD_TO_EVADE__24_unnamed_HobbleTrod_cpp_, MIN_SAFE_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_, lbl_8031EC0C, lbl_8031EC10;     // squares of 4, 3, 4, 5 and 10
+extern float lbl_8031EC00, DISTANCE_SQRD_TO_EVADE__24_unnamed_HobbleTrod_cpp_, MIN_SAFE_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_, DISTANCE_SQRD_TO_APPROACH__24_unnamed_HobbleTrod_cpp_, lbl_8031EC10;     // squares of 4, 3, 4, 5 and 10
 
 void sym_CJinxedLevel_DecreaseSpawnedGooBeastCount(Level*);
 void sym_CJinxedLevel_IncreaseSpawnedGooBeastCount(Level*);
@@ -92,7 +92,7 @@ inline int TrackingId(const Creature* self) {
 
 inline GooBeastTable* ConstructGooBeast(GooBeastTable* self, int type, int name, int file) {
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
-    self->table = lbl_802C5D70;
+    self->table = __vt__13CBaseGooBeast;
     self->look.lowest.Set(-0.87266463f, -1.0471976f, 0.0f);
     self->look.highest.Set(0.87266463f, 1.0471976f, 0.0f);
     self->look.current.Set(0.0f, 0.0f, 0.0f);

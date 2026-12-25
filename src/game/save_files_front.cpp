@@ -239,7 +239,7 @@ public:
     ~CTreeFileManager();
     int UnmountTree(const char* name);
 };
-extern CTreeFileManager* lbl_803039FC;      // the only manager; retail has it in .bss, next to those of other files
+extern CTreeFileManager* s_Instance;      // the only manager; retail has it in .bss, next to those of other files
 
 
 extern "C" {
@@ -415,7 +415,7 @@ CTreeFileManager::CTreeFileManager()
     x_SetIOHandlers(Open__16CTreeFileManagerFPCcPCc, sym_CTreeFileManager_Close, sym_CTreeFileManager_Read, Write__16CTreeFileManagerFPUiPCUci, sym_CTreeFileManager_Flush,
                     Seek__16CTreeFileManagerFPUiii, Tell__16CTreeFileManagerFPUi, AtEOF__16CTreeFileManagerFPUi, Filelength__16CTreeFileManagerFPUi, AsyncLoad__16CTreeFileManagerFPCcPFPCvUiPv_vPvii, fn_80045D70, ResolveFile__16CTreeFileManagerFPPCcPiPi, fn_80045DA0);
     m_LookOutsideTreeFiles = 1;
-    lbl_803039FC = this;
+    s_Instance = this;
 }
 
 CTreeFileManager::~CTreeFileManager() {
@@ -430,7 +430,7 @@ CTreeFileManager::~CTreeFileManager() {
     }
     for (unsigned int i = 0; i < buffers.size(); i++)
         buffers[i].Release();
-    lbl_803039FC = 0;
+    s_Instance = 0;
     x_SetIOHandlers(open, close, read, write, flush, seek, tell, endOfFile, fileLength, readAsync, synchronize, resolveFile, fileExists);
 }
 
@@ -460,9 +460,9 @@ void* Open__16CTreeFileManagerFPCcPCc(const char* name, const char* mode) {
     int offset = 0;
     int inTree = ResolveFile2__16CTreeFileManagerFPCcPPcPiPib(name, &path, &length, &offset, 1);
     if (inTree || CTreeFileManager::m_LookOutsideTreeFiles) {
-        void* handle = lbl_803039FC->open(path, mode);
+        void* handle = s_Instance->open(path, mode);
         if (handle) {
-            int size = length == -1 ? lbl_803039FC->fileLength(handle) : length;
+            int size = length == -1 ? s_Instance->fileLength(handle) : length;
             unsigned int crc = 0xFFFFFFFF;
             if (inTree) {
                 int treeLength = -1;
@@ -470,8 +470,8 @@ void* Open__16CTreeFileManagerFPCcPCc(const char* name, const char* mode) {
                 UNREF__FRCi(ResolveFile2__16CTreeFileManagerFPCcPPcPiPib(name, &path, &treeLength, &treeOffset, 0));
                 crc = NameCrc(name);
             }
-            lbl_803039FC->files.push_back(CTreeFileHandle(name, size, offset, handle, crc));
-            return &*lbl_803039FC->files.last_position();
+            s_Instance->files.push_back(CTreeFileHandle(name, size, offset, handle, crc));
+            return &*s_Instance->files.last_position();
         }
     }
     return 0;
@@ -480,7 +480,7 @@ void* Open__16CTreeFileManagerFPCcPCc(const char* name, const char* mode) {
 // CTreeFileManager::ResolveFileInternal
 int ResolveFileInternal__16CTreeFileManagerFPCcPPcPiPib(const char* name, const char** path, int* length, int* offset, int recurse) {
     *path = name;
-    for (TreeFiles::iterator it = lbl_803039FC->trees.begin(); it != lbl_803039FC->trees.end(); ++it) {
+    for (TreeFiles::iterator it = s_Instance->trees.begin(); it != s_Instance->trees.end(); ++it) {
         int index = (*it)->FindFileByName(name);
         if (index >= 0) {
             CTreeFile* tree = *it;
@@ -514,9 +514,9 @@ int sym_CTreeFileManager_Read(void* handle, void* buffer, int size) {
     int done = 0;
     if (file->crc != 0xFFFFFFFF) {
         int found = 0;
-        unsigned int bufferCount = lbl_803039FC->buffers.size();
+        unsigned int bufferCount = s_Instance->buffers.size();
         for (unsigned int i = 0; i < bufferCount; i++) {
-            CLookAheadBuffer& ahead = lbl_803039FC->buffers.first[i];
+            CLookAheadBuffer& ahead = s_Instance->buffers.first[i];
             if (ahead.crc == file->crc) {
                 found = 1;
                 const char* path;
@@ -537,8 +537,8 @@ int sym_CTreeFileManager_Read(void* handle, void* buffer, int size) {
                     return done;
                 lbl_802A4A44++;
                 if (count < ahead.size) {
-                    UNREF__FRCi(lbl_803039FC->seek(file->handle, file->position + file->offset, 0));
-                    lbl_803039FC->read(file->handle, ahead.data, ahead.size);
+                    UNREF__FRCi(s_Instance->seek(file->handle, file->position + file->offset, 0));
+                    s_Instance->read(file->handle, ahead.data, ahead.size);
                     file->mustSeek = 1;
                     ahead.position = offset + file->position;
                     lbl_802A4A3C--;
@@ -556,10 +556,10 @@ int sym_CTreeFileManager_Read(void* handle, void* buffer, int size) {
         }
     }
     if (file->mustSeek) {
-        UNREF__FRCi(lbl_803039FC->seek(file->handle, file->position + file->offset, 0));
+        UNREF__FRCi(s_Instance->seek(file->handle, file->position + file->offset, 0));
         file->mustSeek = 0;
     }
-    int got = lbl_803039FC->read(file->handle, buffer, count);
+    int got = s_Instance->read(file->handle, buffer, count);
     done += got;
     if (got != size)
         file->endOfFile = 1;
@@ -617,10 +617,10 @@ int ResolveFile2__16CTreeFileManagerFPCcPPcPiPib(const char* name, const char** 
 void sym_CTreeFileManager_Close(void* handle) {
     CTreeFileHandle* file = static_cast<CTreeFileHandle*>(handle);
     if (file) {
-        for (OpenFiles::iterator it = lbl_803039FC->files.begin(); it != lbl_803039FC->files.end(); ++it) {
+        for (OpenFiles::iterator it = s_Instance->files.begin(); it != s_Instance->files.end(); ++it) {
             if (&*it == file) {
-                lbl_803039FC->close(file->handle);
-                lbl_803039FC->files.erase(it);
+                s_Instance->close(file->handle);
+                s_Instance->files.erase(it);
                 break;
             }
         }
@@ -631,16 +631,16 @@ void sym_CTreeFileManager_Close(void* handle) {
 int Write__16CTreeFileManagerFPUiPCUci(void* handle, const void* buffer, int size) {
     CTreeFileHandle* file = static_cast<CTreeFileHandle*>(handle);
     if (file->mustSeek) {
-        UNREF__FRCi(lbl_803039FC->seek(file->handle, file->position + file->offset, 0));
+        UNREF__FRCi(s_Instance->seek(file->handle, file->position + file->offset, 0));
         file->mustSeek = 0;
     }
-    int written = lbl_803039FC->write(file->handle, buffer, size);
+    int written = s_Instance->write(file->handle, buffer, size);
     file->endOfFile = 0;
     file->position += written;
     return written;
 }
 
-void sym_CTreeFileManager_Flush(void* handle) { lbl_803039FC->flush(static_cast<CTreeFileHandle*>(handle)->handle); }
+void sym_CTreeFileManager_Flush(void* handle) { s_Instance->flush(static_cast<CTreeFileHandle*>(handle)->handle); }
 
 // CTreeFileManager::Seek
 int Seek__16CTreeFileManagerFPUiii(void* handle, int offset, int origin) {
@@ -677,14 +677,14 @@ void AsyncLoad__16CTreeFileManagerFPCcPFPCvUiPv_vPvii(const char* name, ReadCall
     offset = fileOffset;
     length = fileLength;
     ResolveFileInternal__16CTreeFileManagerFPCcPPcPiPib(clean, &path, &length, &offset, 1);
-    lbl_803039FC->readAsync(path, callback, user, offset, length);
+    s_Instance->readAsync(path, callback, user, offset, length);
 }
 
 // CTreeFileManager::Synchronize, waits for all loads
-void fn_80045D70() { lbl_803039FC->synchronize(); }
+void fn_80045D70() { s_Instance->synchronize(); }
 
 // CTreeFileManager::FileExists
-int fn_80045DA0(const char* name) { return lbl_803039FC->fileExists(name); }
+int fn_80045DA0(const char* name) { return s_Instance->fileExists(name); }
 
 // Lower case, one backslash between folders, no spaces at the end.
 void CleanFileName__16CTreeFileManagerFPCcPc(const char* name, char* clean) {

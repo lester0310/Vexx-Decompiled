@@ -42,7 +42,7 @@ extern float m_MaximumTextWidth__19CTextMessageHandler;
 
 extern char lbl_80274928;
 extern char lbl_80274948;
-extern char lbl_802B7CF0;
+extern char __vt__19CTextMessageHandler;
 
 void __ct__6CActorFv_800BA1C4(void* self);
 void SetJoystickDoesNotNeedRestored__19CTextMessageHandlerFv(void* self);
@@ -66,7 +66,7 @@ void* fn_801A0C3C(void* self) {
     float f29c = lbl_8027DE50;
     float f2a8 = lbl_8027DE50;
     float f2a4 = lbl_8027DE50;
-    *(void**)(s + 0x260) = &lbl_802B7CF0;
+    *(void**)(s + 0x260) = &__vt__19CTextMessageHandler;
     *(int*)(s + 0x27c) = 0;
     *(int*)(s + 0x2a0) = 0;
     *(float*)(s + 0x284) = f284;

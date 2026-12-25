@@ -7,17 +7,17 @@ extern "C" {
 void HandleCollisionWithPlayer__9CCreatureFR6CActorRC10CCollision(Creature*, Attacker*);
 // 0x801DE38C (12 bytes)
 const void* ModeTable__6CSharkCFv() {
-    return lbl_80285C28;
+    return m_ModeTable__6CShark;
 }
 
 // 0x801DE398 (12 bytes)
 const void* ModeHierarchy__6CSharkCFv() {
-    return lbl_80285C20;
+    return m_ModeHierarchy__6CShark;
 }
 
 // 0x801DE3A4 (48 bytes)
 void __dt__6CSharkFv(LookerTable* self, int) {
-    self->table = lbl_802CAD68;
+    self->table = __vt__6CShark;
     __dt__9CCreatureFv(reinterpret_cast<CreatureTable*>(self));
 }
 
@@ -35,7 +35,7 @@ void Update__6CSharkFf(Creature* self, float time) {
 // 0x801DE468 (104 bytes)
 int ParseProperty__6CSharkFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285C60))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &MemberProperties__6CShark))
         parsed = 1;
     else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser))
         parsed = 1;

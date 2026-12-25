@@ -14,7 +14,7 @@ extern "C" {
 // 0x801D80F0 (496 bytes)
 PredatorTable* __ct__4CRexFPCcPCcPCc(PredatorTable* self, int type, int name, int file) {
     __ct__9CCreatureFPCcPCcPCc(self, type, name, file);
-    self->table = lbl_802C8C08;
+    self->table = __vt__4CRex;
     self->messageTime = -1.0f;
     self->mouth.Set(0.0f, 0.0f, 0.0f);
     SetLookLimits(self->look);

@@ -422,7 +422,7 @@ void fn_801FA1DC(StaticMeshResource* self, const WorldMatrix& world, const AnimT
     WorldMatrix* matrices = &MATERIALS->matrices[self->matrix];
     matrices[0] = world;
     fn_801FF7B8(MATERIALS, world, matrices[1]);
-    self->shadow = fn_800F3FD4(lbl_8030A0B4, world);
+    self->shadow = fn_800F3FD4(g_pAlphaManager, world);
     float angle;
     GetXFOV__C4viewRf(ENG_GetActiveView__Fv(), angle);
     float size = self->sizeScale * x_tan__Ff(angle * 0.5f);
@@ -499,13 +499,13 @@ void fn_801FA53C(MeshNode* self) {
 
 int __ct__19CStaticMeshResourceFv(Argument0_fn_801FA5A4* argument0) {
     sym_CMeshResource___ct(argument0);
-    argument0->field76 = reinterpret_cast<int>(&lbl_802D1D58);
+    argument0->field76 = reinterpret_cast<int>(&__vt__19CStaticMeshResource);
     Initialize__19CStaticMeshResourceFv(reinterpret_cast<Argument0_fn_801FA638*>(argument0));
     return reinterpret_cast<int>(argument0);
 }
 
 void __dt__19CStaticMeshResourceFv(Argument0_fn_801FA5E8* argument0, int argument1) {
-    argument0->field76 = reinterpret_cast<int>(&lbl_802D1D58);
+    argument0->field76 = reinterpret_cast<int>(&__vt__19CStaticMeshResource);
     fn_801F86B4(argument0);
     Initialize__19CStaticMeshResourceFv(reinterpret_cast<Argument0_fn_801FA638*>(argument0));
     __dt__13CMeshResourceFv(argument0, argument1);
@@ -557,13 +557,13 @@ int fn_801FA79C(Argument0_fn_801FA79C* argument0) {
 
 int fn_801FA7B8(Argument0_fn_801FA7B8* argument0, Argument0_fn_801F7B18* argument1) {
     __ct__15CStaticMeshBaseFP13CMeshResource(argument0, argument1);
-    argument0->field88 = reinterpret_cast<int>(&lbl_802D1BD0);
+    argument0->field88 = reinterpret_cast<int>(&__vt__11CStaticMesh);
     fn_801FA84C(argument0);
     return reinterpret_cast<int>(argument0);
 }
 
 void __dt__11CStaticMeshFv(Argument0_fn_801FA7FC* argument0, int argument1) {
-    argument0->field88 = reinterpret_cast<int>(&lbl_802D1BD0);
+    argument0->field88 = reinterpret_cast<int>(&__vt__11CStaticMesh);
     fn_801FA850();
     fn_801FA84C(argument0);
     __dt__5CMeshFv(argument0, argument1);

@@ -18,7 +18,7 @@ public:
 }
 
 extern "C" {
-extern void* lbl_802B4220;
+extern void* __vt__13CPlayerObject;
 extern void* m_EmptyData__Q25x_std6string;
 
 void* __rf__17safe_ptrCFv(void*);
@@ -36,7 +36,7 @@ void __dt__6CActorFv(void*, int);
 
 void __dt__13CPlayerObjectFv(void* thisPtr, int flag) {
     char* self = (char*)thisPtr;
-    *(void**)(self + 0x260) = &lbl_802B4220;
+    *(void**)(self + 0x260) = &__vt__13CPlayerObject;
     void* r30 = self + 0xB44;
 
     int hasActor = 1;

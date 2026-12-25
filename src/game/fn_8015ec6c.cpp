@@ -4,13 +4,13 @@
 
 
 
-extern void* lbl_802B33D0[];
+extern void* __vt__9CPowerBar[];
 
 extern "C" {
 void __dt__13CScreenSpriteFv(void* self, int flag);
 
 void __dt__9CPowerBarFv(void* self, int flag) {
-    *(void**)((char*)self + 0x4C) = lbl_802B33D0;
+    *(void**)((char*)self + 0x4C) = __vt__9CPowerBar;
     void* child = *(void**)((char*)self + 0xCC);
     if (child != 0) {
         char* vtbl = *(char**)((char*)child + 0x4C);

@@ -49,7 +49,7 @@ void AdvanceHideMode__12CShadowCreepFf(Rex* self) {
             self->byte943 = 0;
             SetRendered__6CActorFi(self, 0);
         }
-        if (FlatDistanceSquared(self, Player(self)) > lbl_8031EC90) {
+        if (FlatDistanceSquared(self, Player(self)) > REAPPEAR_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_) {
             if (!self->V120())
                 self->V76(23);
             else if (ShouldApproachPlayer__12CShadowCreepFv(self))

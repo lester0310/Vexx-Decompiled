@@ -8,14 +8,14 @@ void __ct__7CTextIdFv(void* p);
 // `PROVIDE (__ct__vector_uint_ui = 0x80225A0C)` in config/GJXP51/ldscript.ld.
 short __ct__vector_uint_ui(void* self, const void* alloc);
 void Initialize__13CTextIterator(void* self);
-extern char lbl_802B76C0;
+extern char __vt__13CTextIterator;
 }
 
 // Retail symbol is the (non-identifier) `CTextIterator::__ct`; see RESULTS.md.
 extern "C" void* Make__13CTextIteratorFPCcPCcPCc(const char* a, const char* b, const char* c) {
     char* obj = (char*)__nw__FUi(0x290);
     __ct__6CActorFPCcPCcPCc_800BA2D4(obj, a, b, c);
-    *(void**)(obj + 0x260) = &lbl_802B76C0;
+    *(void**)(obj + 0x260) = &__vt__13CTextIterator;
     __ct__7CTextIdFv(obj + 0x26C);
     char* vec = obj + 0x27C;
     int allocator;

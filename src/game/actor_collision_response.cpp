@@ -1167,19 +1167,19 @@ int CActor::HandleCollisionFromActor(CActor& other, const CCollision& collision)
 }
 
 // 0x800C1084 (276 bytes): XAxisInWorld__6CActorCFv
-extern "C" const vector3 lbl_80309F88;
+extern "C" const vector3 m_XAxis__6CActor;
 
 vector3 CActor::XAxisInWorld() const {
-    vector3 axis = WorldDirection(lbl_80309F88);
+    vector3 axis = WorldDirection(m_XAxis__6CActor);
     axis.Normalize();
     return axis;
 }
 
 // 0x800C1198 (276 bytes): YAxisInWorld__6CActorCFv
-extern "C" const vector3 lbl_80309F94;
+extern "C" const vector3 m_YAxis__6CActor;
 
 vector3 CActor::YAxisInWorld() const {
-    vector3 axis = WorldDirection(lbl_80309F94);
+    vector3 axis = WorldDirection(m_YAxis__6CActor);
     axis.Normalize();
     return axis;
 }

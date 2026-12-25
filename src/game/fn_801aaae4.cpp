@@ -7,10 +7,10 @@
 extern "C" {
 void fn_801AAB2C(void* object);
 void __dt__9CBackdropFv(void* object, int flags);
-extern unsigned char lbl_802B95E8[];
+extern unsigned char __vt__10CStarField[];
 
 void __dt__10CStarFieldFv(void* object, int flags) {
-    *(void**)((char*)object + 0x260) = (void*)lbl_802B95E8;
+    *(void**)((char*)object + 0x260) = (void*)__vt__10CStarField;
     fn_801AAB2C(object);
     __dt__9CBackdropFv(object, flags);
 }

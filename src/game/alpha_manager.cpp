@@ -19,7 +19,7 @@ extern "C" {
 void DRAW_SetL2W__FPC7matrix4PC7matrix4(const MatrixData*, int);
 void fn_80013D7C(int, const void*, const void*, const void*, const void*);
 int x_printf__FPCce(const char*, ...);
-extern const char lbl_802AEFE8[], lbl_802AF370[];
+extern const char __vt__7CWidget[], __vt__13CAlphaManager[];
 }
 // The alpha manager sorts transparent triangles and draws them.
 struct AlphaManager {
@@ -68,7 +68,7 @@ AlphaObject::AlphaObject() : count(0), matrixCount(0), blinking(0), highest(0) {
     savedMatrixCount[level] = matrixCount;
 }
 // The alpha manager of the game. INFERRED: `level_tail` passes it to fn_800F3DD0, and it stands between the data of the neighbour units.
-AlphaState* lbl_8030A0B4;
+AlphaState* g_pAlphaManager;
 
 extern "C" {
 
@@ -140,7 +140,7 @@ void fn_800F3E14(AlphaState* self) {
 
 // 0x800F3E3C CAlphaManager::~CAlphaManager
 void fn_800F3E3C(AlphaState* self, int flags) {
-    self->methods = lbl_802AF370;
+    self->methods = __vt__13CAlphaManager;
     if (self->depths) __builtin_vec_delete(self->depths);
     if (self->order) __builtin_vec_delete(self->order);
     if (self->scratch) __builtin_vec_delete(self->scratch);

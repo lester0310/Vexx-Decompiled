@@ -89,7 +89,7 @@ const char* ModeTable__8CPodlingCFv() {
 
 // 0x801D7390 (12 bytes)
 const char* ModeHierarchy__8CPodlingCFv() {
-    return lbl_802851F8;
+    return m_ModeHierarchy__8CPodling;
 }
 
 // 0x801D739C (32 bytes)
@@ -110,13 +110,13 @@ void ExitStunRecover__8CPodlingFR6CActor() {
 // 0x801D73FC (60 bytes)
 CreatureTable* __ct__8CPodlingFPCcPCcPCc(CreatureTable* self, int type, int name, int file) {
     fn_801C3840(self, type, name, file);
-    self->table = lbl_802C7EB8;
+    self->table = __vt__8CPodling;
     return self;
 }
 
 // 0x801D7438 (48 bytes)
 void __dt__8CPodlingFv(CreatureTable* self) {
-    self->table = lbl_802C7EB8;
+    self->table = __vt__8CPodling;
     __dt__9CCreatureFv(self);
 }
 
@@ -147,7 +147,7 @@ void Update__8CPodlingFf(Creature* self, float time) {
 // 0x801D75D4 (104 bytes)
 int ParseProperty__8CPodlingFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8028524C) != 0)
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &MemberProperties__8CPodling) != 0)
         parsed = 1;
     else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;

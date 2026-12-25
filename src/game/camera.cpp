@@ -165,7 +165,7 @@ void SetPosition__4viewQ24view6systemRC7vector3(view*, int system, const vector3
 void HorizLookAt__4viewFQ24view6systemRC7vector3(view*, int system, const vector3&);
 void SetLookAtPoint__7CCameraFRC7vector3(CCamera*, const vector3&);
 extern CGame* _g_Game;
-extern const char lbl_802AB3A8[], lbl_802A62F8[];
+extern const char __vt__7CCamera[], lbl_802A62F8[];
 extern vector3 m_ZAxis__6CActor;
 
 // Strings of the inline functions in x_debug.hpp.
@@ -237,7 +237,7 @@ void fn_800DD8D4() {}
 // 0x800DD8D8 (76 bytes): __ct__7CCameraFv
 CCamera* __ct__7CCameraFv(CCamera* self) {
     __ct__6CActorFv_800BA1C4(self);
-    self->methods = lbl_802AB3A8;
+    self->methods = __vt__7CCamera;
     __ct__4viewFv(&self->cameraView);
     Initialize__7CCameraFv(self);
     return self;
@@ -246,7 +246,7 @@ CCamera* __ct__7CCameraFv(CCamera* self) {
 // 0x800DD924 (76 bytes): __ct__7CCameraFPCcPCcPCc
 CCamera* __ct__7CCameraFPCcPCcPCc(CCamera* self, const char* name, const char* type, const char* tag) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, type, tag);
-    self->methods = lbl_802AB3A8;
+    self->methods = __vt__7CCamera;
     __ct__4viewFv(&self->cameraView);
     Initialize__7CCameraFv(self);
     return self;
@@ -254,7 +254,7 @@ CCamera* __ct__7CCameraFPCcPCcPCc(CCamera* self, const char* name, const char* t
 
 // 0x800DD970 (80 bytes): __dt__7CCameraFv
 void __dt__7CCameraFv(CCamera* self, int flags) {
-    self->methods = lbl_802AB3A8;
+    self->methods = __vt__7CCamera;
     __dt__4viewFv(&self->cameraView, 2);
     __dt__6CActorFv(self, flags);
 }

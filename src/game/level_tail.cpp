@@ -49,15 +49,15 @@ extern Vector3 XAxis, YAxis, ZAxis;
 extern const float lbl_8025A494;            // 0.0f
 extern char lbl_80309C16;                   // the CDebug object
 extern const char lbl_8025A210[];
-extern const Property lbl_8025A37C;
+extern const Property m_MemberProperties__6CLevel;
 extern const char lbl_8025A38C[], lbl_8025A3AC[];
 extern DebugWatch Rendering__13DebugSettings;
 extern MaterialManager* _g_pMaterialManager;
 extern FogManager* _g_pFogManager;
 extern PostProcessing* _s_pPostProcessing__15CPostProcessing;
-extern void* lbl_8030A0B4;                  // the alpha manager, defined in alpha_manager.cpp
+extern void* g_pAlphaManager;                  // the alpha manager, defined in alpha_manager.cpp
 extern Level* LevelThatLastInstalledHandlerForEndOfVideoStream;                 // the level that waits for the end of a video
-extern VideoPlayer* lbl_802A4B48;
+extern VideoPlayer* g_pStreamingVideoManager;
 
 void reserve__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUi(Vector<CActor*>*, int);
 void reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(Vector<int>*, int);
@@ -511,11 +511,11 @@ void RenderDebugInfo__6CLevelFP7CCamera() {}
 // CLevel::RenderPortals
 void RenderPortals__6CLevelFP7CCamera(Level* level, Camera* camera) {
     if (camera) {
-        if (lbl_8030A0B4)
-            fn_800F3DD0(lbl_8030A0B4);
+        if (g_pAlphaManager)
+            fn_800F3DD0(g_pAlphaManager);
         Render__14CPortalManagerFR7CCamera(level->portals, camera);
-        if (lbl_8030A0B4)
-            fn_800F3E14(lbl_8030A0B4);
+        if (g_pAlphaManager)
+            fn_800F3E14(g_pAlphaManager);
     }
 }
 
@@ -644,7 +644,7 @@ CActor* Player__6CLevelCFi(const Level* level, int index) {
 // CLevel::ParseProperty
 int ParseProperty__6CLevelFR15CTextFileParser(Level* level, TextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, level, &lbl_8025A37C))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, level, &m_MemberProperties__6CLevel))
         parsed = 1;
     return parsed;
 }
@@ -698,9 +698,9 @@ void HandleEndOfVideoStream__FPv(void* owner) {
 
 // CLevel::SetHandlerForEndOfVideoStream
 void SetHandlerForEndOfVideoStream__6CLevelFv(Level* level) {
-    if (lbl_802A4B48) {
+    if (g_pStreamingVideoManager) {
         LevelThatLastInstalledHandlerForEndOfVideoStream = level;
-        lbl_802A4B48->Notify(level, HandleEndOfVideoStream__FPv);
+        g_pStreamingVideoManager->Notify(level, HandleEndOfVideoStream__FPv);
     }
 }
 

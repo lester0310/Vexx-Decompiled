@@ -144,7 +144,7 @@ void __builtin_delete(void*);
 int ParseProperty__6CActorFR15CTextFileParser(Actor*, Parser*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const CProperty*);
 void fn_800DDCA0(Light*);
-extern const char lbl_802AB9F0[];
+extern const char __vt__6CLight[];
 }
 class CLightManager {
 public:
@@ -187,7 +187,7 @@ void fn_800DDCA0(Light* self) {
     self->dynamicOnly = 0;
 }
 
-extern const CProperty lbl_802688C4[] = {
+extern const CProperty MemberProperties__6CLight[] = {
     {"Status", 8, 0x268, 0},
     {"SunType", 14, 0x270, 0},
     {"LightIntensity", 13, 0x28C, 0},
@@ -200,7 +200,7 @@ extern const CProperty lbl_802688C4[] = {
 int ParseProperty__6CLightFR15CTextFileParser(Light* self, Parser* parser) {
     int found = 0;
     unsigned value = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_802688C4)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__6CLight)) {
         if (parser->is("LightIntensity")) self->calculateColors();
         found = 1;
     } else if (parser->number("LightColor", &value)) {
@@ -745,20 +745,20 @@ int CLightManager::GetBlendedLightsNearPoint(unsigned mode, const Vector3& point
 extern "C" {
 Light* __ct__6CLightFPCcPCcPCc(Light* self, const char* name, const char* type, const char* tag) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, type, tag);
-    self->methods = lbl_802AB9F0;
+    self->methods = __vt__6CLight;
     fn_800DDCA0(self);
     return self;
 }
 
 void __dt__6CLightFv(Light* self, int flags) {
-    self->methods = lbl_802AB9F0;
+    self->methods = __vt__6CLight;
     __dt__6CActorFv(self, flags);
 }
 
 inline Light* createLight(const char* name, const char* type, const char* tag) {
     Light* light = (Light*)__nw__FUi(sizeof(Light));
     __ct__6CActorFPCcPCcPCc_800BA2D4(light, name, type, tag);
-    light->methods = lbl_802AB9F0;
+    light->methods = __vt__6CLight;
     fn_800DDCA0(light);
     return light;
 }

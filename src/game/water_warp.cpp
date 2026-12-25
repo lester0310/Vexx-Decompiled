@@ -177,7 +177,7 @@ int Alloc__26CWaterWarpFullscreenEffectFv() {
 
 int __ct__29CWaterWarpFullscreenEffectPS2Fv(Argument0_fn_801F5804* argument0) {
     __ct__26CWaterWarpFullscreenEffectFv(argument0);
-    argument0->field32 = reinterpret_cast<int>(&lbl_802D17E0);
+    argument0->field32 = reinterpret_cast<int>(&__vt__29CWaterWarpFullscreenEffectPS2);
     x_printf__FPCce(&lbl_80288168[0]);
     argument0->field72 = ENG_GetRenderTarget__Fv();
     if (lbl_802A7E40 == 0) {
@@ -188,7 +188,7 @@ int __ct__29CWaterWarpFullscreenEffectPS2Fv(Argument0_fn_801F5804* argument0) {
 }
 
 void __dt__29CWaterWarpFullscreenEffectPS2Fv(Argument0_fn_801F5804* argument0, int argument1) {
-    argument0->field32 = reinterpret_cast<int>(&lbl_802D17E0);
+    argument0->field32 = reinterpret_cast<int>(&__vt__29CWaterWarpFullscreenEffectPS2);
     if (lbl_802A7E40 == 0) {
         fn_801F6D08();
     }

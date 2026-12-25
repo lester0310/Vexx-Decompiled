@@ -35,7 +35,7 @@ public:
 
 extern "C" {
 extern const TypeInfo lbl_802A6310;
-extern const void* const lbl_802B0940[]; // virtual functions
+extern const void* const __vt__18CThirdPersonCamera[]; // virtual functions
 extern const float lbl_8026DC10;         // 0.0
 extern const float lbl_8026DC14;         // 0.9
 extern const float lbl_8026DC18;         // -1.0
@@ -308,14 +308,14 @@ void Initialize__18CThirdPersonCameraFv(CThirdPersonCamera* self);
 
 void* __ct__18CThirdPersonCameraFPCcPCcPCc(CThirdPersonCamera* self, const char* a, const char* b, const char* c) {
     fn_80113518(self, a, b, c);
-    SetVirtualFunctions(self, lbl_802B0940);
+    SetVirtualFunctions(self, __vt__18CThirdPersonCamera);
     __t8safe_ptr1Z6CActor(&self->m_focusActor);
     Initialize__18CThirdPersonCameraFv(self);
     return self;
 }
 
 void __dt__18CThirdPersonCameraFv(CThirdPersonCamera* self, int flags) {
-    SetVirtualFunctions(self, lbl_802B0940);
+    SetVirtualFunctions(self, __vt__18CThirdPersonCamera);
     safe_ptr_dtor(&self->m_focusActor, 2);
     __dt__14CBlendedCameraFv(self, flags);
 }

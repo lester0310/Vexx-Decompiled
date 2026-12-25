@@ -6,14 +6,14 @@
 extern "C" {
 // 0x801DB7AC (48 bytes)
 void __dt__13CShadowWraithFv(CreatureTable* self) {
-    self->table = lbl_802CA010;
+    self->table = __vt__17CBaseShadowWraith;
     __dt__9CCreatureFv(self);
 }
 
 // 0x801DB7DC (176 bytes)
 RexTable* Make__13CShadowWraithFPCcPCcPCc(int type, int name, int file) {
     RexTable* self = ConstructRex(static_cast<RexTable*>(operator new(1432)), type, name, file);
-    self->table = lbl_802C9960;
+    self->table = __vt__13CShadowWraith;
     return self;
 }
 
@@ -26,7 +26,7 @@ void HandleSuccessfulAttack__13CShadowWraithFv(Creature* self) {
 // 0x801DB938 (148 bytes)
 int ParseProperty__13CShadowWraithFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285784) || ParseRex(self, parser))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &MemberProperties__13CShadowWraith) || ParseRex(self, parser))
         parsed = 1;
     return parsed;
 }
@@ -52,7 +52,7 @@ const char* ModeTable__12CShadowCreepCFv() {
 
 // 0x801DBA3C (12 bytes)
 const char* ModeHierarchy__12CShadowCreepCFv() {
-    return lbl_802857C0;
+    return m_ModeHierarchy__12CShadowCreep;
 }
 
 // 0x801DBA48 (32 bytes)

@@ -15,7 +15,7 @@ extern "C" {
 extern float lbl_8027A604; // 0.0f
 extern const float lbl_8027A608; // 1.0f
 extern const float lbl_8027A60C; // 0.1f
-extern float lbl_802A7A28; // 0.3f
+extern float fPLAYER_COLL_SPHERE_HEAD_RADIUS; // 0.3f
 extern const Vec3 lbl_8031E3C0;
 
 int JinxCanStandHere__13CPlayerObjectFv(void* self, float arg);
@@ -47,7 +47,7 @@ int AttemptCliffGrab__13CPlayerObjectFv(char* self) {
         start.z = z;
 
         float zero = lbl_8027A604;
-        float d = lbl_802A7A28;
+        float d = fPLAYER_COLL_SPHERE_HEAD_RADIUS;
         axisX.x = zero;
         a->y = zero;
         axisX.z = -(d + d);
@@ -76,7 +76,7 @@ int AttemptCliffGrab__13CPlayerObjectFv(char* self) {
         *(int*)&probe.origin.y = iy;
         *(int*)&probe.origin.z = iz;
         if (MoveAsFarAsPossibleBy__11CSpaceProbeFfff(sweep, dirOut.x, dirOut.y, dirOut.z) != 0) {
-            float d2 = lbl_802A7A28;
+            float d2 = fPLAYER_COLL_SPHERE_HEAD_RADIUS;
             dirOut.y = d2 + d2;
             if (MoveAsFarAsPossibleBy__11CSpaceProbeFfff(sweep, dirOut.x, dirOut.y, dirOut.z) != 0)
                 goto fail;

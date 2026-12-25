@@ -14,7 +14,7 @@ struct Color {
 };
 
 extern "C" {
-extern char lbl_80274F90[];
+extern char m_MemberProperties__10CVexxDeity[];
 extern char lbl_80274FA0[];
 
 int GetProperty__15CTextFileParserFPvPC9CProperty(void* parser, void* self, const void* prop);
@@ -22,7 +22,7 @@ int ParseProperty__6CDeityFR15CTextFileParser(void* self, void* parser);
 
 int ParseProperty__10CVexxDeityFR15CTextFileParser(char* self, char* parser) {
     int handled = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80274F90) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__10CVexxDeity) != 0) {
         handled = 1;
     } else {
         unsigned int raw;

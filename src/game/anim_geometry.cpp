@@ -79,8 +79,8 @@ struct AnimTimer {
     int looping, loopFrame, loopStart, field30;
     float field34, field38, field3C;
 };
-extern const char lbl_802AF3B8[], lbl_802AF430[], lbl_802AF390[], lbl_802B1730[];
-extern void* lbl_802A6280;
+extern const char __vt__9CGeometry[], __vt__5CMesh[], __vt__10CAnimTimer[], __vt__14CAnimLinkToken[];
+extern void* gGeometryResourceManager;
 extern "C" {
 void __dl__19CGameClassAllocatorPv(void*);
 void __builtin_delete(void*);
@@ -170,12 +170,12 @@ void __dt__18CGeometryResourcesFv(GeometryResources* self, int flags) {
 
 // 0x800FA5FC CGeometry::CGeometry
 Geometry* __ct__9CGeometryFPCciScPC20CStreamFileNamesList(Geometry* self, const char* name, int flags, signed char type, const void* streams) {
-    self->methods = lbl_802AF3B8;
-    LoadResources__24CGeometryResourceManagerFPCciScb(&self->file, lbl_802A6280, name, flags, type, 0);
+    self->methods = __vt__9CGeometry;
+    LoadResources__24CGeometryResourceManagerFPCciScb(&self->file, gGeometryResourceManager, name, flags, type, 0);
     self->streamFiles = streams;
     self->actor = 0;
     Initialize__9CGeometryFv(self);
-    SetResourceCallback__38TResourceManager_18CGeometryResources_F37TResourceHandle_18CGeometryResources_PFPv_vPv(lbl_802A6280, self->file, fn_800FA820, self);
+    SetResourceCallback__38TResourceManager_18CGeometryResources_F37TResourceHandle_18CGeometryResources_PFPv_vPv(gGeometryResourceManager, self->file, fn_800FA820, self);
     return self;
 }
 
@@ -185,18 +185,18 @@ static inline signed char typeOf(const GeometryActor* actor) {
     return 0;
 }
 Geometry* __ct__9CGeometryFP6CActorPCcPC20CStreamFileNamesList(Geometry* self, GeometryActor* actor, const char* name, const void* streams) {
-    self->methods = lbl_802AF3B8;
-    LoadResources__24CGeometryResourceManagerFPCciScb(&self->file, lbl_802A6280, name, actor && actor->has(2), typeOf(actor), 0);
+    self->methods = __vt__9CGeometry;
+    LoadResources__24CGeometryResourceManagerFPCciScb(&self->file, gGeometryResourceManager, name, actor && actor->has(2), typeOf(actor), 0);
     self->streamFiles = streams;
     self->actor = actor;
     Initialize__9CGeometryFv(self);
-    SetResourceCallback__38TResourceManager_18CGeometryResources_F37TResourceHandle_18CGeometryResources_PFPv_vPv(lbl_802A6280, self->file, fn_800FA820, self);
+    SetResourceCallback__38TResourceManager_18CGeometryResources_F37TResourceHandle_18CGeometryResources_PFPv_vPv(gGeometryResourceManager, self->file, fn_800FA820, self);
     return self;
 }
 
 // 0x800FA784 CGeometry::~CGeometry
 void __dt__9CGeometryFv(Geometry* self, int flags) {
-    self->methods = lbl_802AF3B8;
+    self->methods = __vt__9CGeometry;
     Unload__11CMeshLoaderFP5CMesh(self->mesh);
     Initialize__9CGeometryFv(self);
     self->file.release();

@@ -1,5 +1,5 @@
 extern "C" {
-extern void* lbl_802A7C20;
+extern void* PLAYER_BROKE_FREE_CAUSE_NAME_2602;
 void* Player__6CLevelCFi(void*, int);
 int HandleMessage__6CActorFP6CActoriPCvPCv(void*, void*, int);
 
@@ -8,7 +8,7 @@ int HandleMessage__Q26Bosses6CSumo1FP6CActoriPCvPCv(void* thisPtr, void* arg2, i
     if (arg3 == 8) {
         void* level = *(void**)(p + 0x58);
         char* player = (char*)Player__6CLevelCFi(level, 0);
-        void* val = lbl_802A7C20;
+        void* val = PLAYER_BROKE_FREE_CAUSE_NAME_2602;
         *(int*)(player + 0xA5C) = 0x7FFFFFFF;
         typedef int (*VFn4)(void*, int, void*, void*);
         char* vt = *(char**)(p + 0x260);

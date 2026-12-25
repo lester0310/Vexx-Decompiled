@@ -2,7 +2,7 @@ extern "C" {
 struct Color { unsigned char r,g,b,a; };
 struct Param { int value[10]; int index; inline const int& Get() const {return value[index];}inline void Set(int n){value[index]=n;} };
 extern int _s_bEND_FogLocked;
-extern unsigned int lbl_802E7B6C;
+extern unsigned int s_DrawMode;
 extern Param lbl_802E7D84,lbl_802E7DDC,lbl_802E7DB0,lbl_802E7E08,lbl_802E7E34;
 extern const int lbl_80258D0C[];
 extern float lbl_80258C40,lbl_80258C44,lbl_80258C90,lbl_80258C94,lbl_80258C98;
@@ -19,7 +19,7 @@ void fn_80013D2C(int) {_s_bEND_FogLocked=0;}
 void ENG_SetFogLocked__Fi(int locked){_s_bEND_FogLocked=locked;}
 void fn_80013D48(int a,int b,int c){fn_80012200(168,a,b,c);}
 void fn_80013D7C(int a,int b,int c,int d,int e){fn_80012624(144,a,b,c,d,e);}
-void fn_80013DC0(int a,int b,int c,int d,int e){unsigned old=lbl_802E7B6C;lbl_802E7B6C=(old&~4U)|3;fn_80012624(144,a,b,c,d,e);lbl_802E7B6C=old;}
+void fn_80013DC0(int a,int b,int c,int d,int e){unsigned old=s_DrawMode;s_DrawMode=(old&~4U)|3;fn_80012624(144,a,b,c,d,e);s_DrawMode=old;}
 void fn_80013E24(const Color&color,float a,float b,float c,float d,float e){fn_80012AD8(color,a,b,c,d,e,0.0f,0.0f,1.0f,1.0f);}
 extern const char debugPadding[72] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp\0OS HALTED in DebugHalt()\n";
 void fn_80013E6C(){fn_80013D28(1,65535);}

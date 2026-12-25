@@ -57,7 +57,7 @@ extern "C" { int HistoryItemValue__5CGameFUi(char*, void*); int Set__10CHistorie
 extern "C" { int x_strlen__FPCc(const char*); int compare__Q25x_std6stringCFPCc(void*, const char*); void x_to_lower__Q25x_std6stringFv(void*); extern char lbl_80259668[], lbl_80259344[]; }
 extern "C" { extern char lbl_80259618[]; char* platform_initial_game_filename(void*, void*); int x_printf__FPCce(const char*, ...); }
 extern "C" { extern float lbl_80259B80, lbl_80259704; struct TimeSettings { int field0; float timeScale; int field8; }; extern TimeSettings lbl_8030A8B0; }
-extern "C" { extern char* lbl_802A4A1C; void* __ct__10CHistoriesFPCc(void*, char*); void __dt__10CHistoriesFv(void*, int); }
+extern "C" { extern char* HISTORY_FILE_NAME_3372; void* __ct__10CHistoriesFPCc(void*, char*); void __dt__10CHistoriesFv(void*, int); }
 extern "C" { void platform_level_standby(void*, int); void TriggerLinks__6CLevelFsP6CActorPCv(void*, int, int, void*); }
 extern "C" { extern char platform_full_name[]; }
 extern "C" { void* platform_navlink_ctor(void*); }
@@ -353,7 +353,7 @@ void __dt__6CFontsFv(void*, int);
 void __dt__20CActorInstanceValuesFv(void*, int);
 void __dt__9CHostInfoFv(void*, int);
 void __dt__19CIndexedStringGroupFv(void*, int);
-extern char lbl_802A8190[];
+extern char __vt__5CGame[];
 extern char* m_EmptyData__Q25x_std6string;
 void PopLevels__5CGameFv(RecoveryGameLevels*);
 void RemoveDeadLevels__5CGameFv(RecoveryGameLevels*);
@@ -392,7 +392,7 @@ inline void resetResource(GameLayout* game, void* resource) {
 // Layout inferred from the constructor and cleanup accesses.
 GameLayout* __ct__5CGameFPCc(GameLayout* self, const char* title) {
     char allocators[4];
-    self->vtable = lbl_802A8190;
+    self->vtable = __vt__5CGame;
     self->system = 0;
     __ct__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCQ25x_std19allocator_P6CLevel_(self->active, allocators);
     __ct__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCQ25x_std19allocator_P6CLevel_(self->pending, allocators + 1);
@@ -490,7 +490,7 @@ inline void disposeCreationInfo(char* info) {
     disposeString((char**)info);
 }
 void __dt__5CGameFv(char* self, int flags) {
-    ((GameLayout*)self)->vtable = lbl_802A8190;
+    ((GameLayout*)self)->vtable = __vt__5CGame;
     PopLevels__5CGameFv((RecoveryGameLevels*)self);
     RemoveDeadLevels__5CGameFv((RecoveryGameLevels*)self);
     RecoveryGamePending* game = (RecoveryGamePending*)self;
@@ -1165,9 +1165,9 @@ extern "C" {
 long long fn_8013ACB8();
 extern double g_sOneOverTimerTicksPerSecond;
 extern const float lbl_8025965C;
-extern void* lbl_802A4B48;
+extern void* g_pStreamingVideoManager;
 extern const char lbl_80259638[];
-extern void (*lbl_802A6758)();
+extern void (*_STDIO_Synchronize)();
 const float* max__H1Zf_5x_stdRCX01T1_RCX01(const float*, const float*);
 void Update__16CMaterialManagerFv(void*);
 void VRAM_NewVramChain(void*, float);
@@ -1203,7 +1203,7 @@ void DoUpdate__5CGameFv(char* self) {
         Change* changes = (Change*)((GameLayout*)self)->vtable;
         changes[36].call(self + changes[36].offset, previous, current);
     }
-    if (lbl_802A4B48) fn_80084444(lbl_802A4B48);
+    if (g_pStreamingVideoManager) fn_80084444(g_pStreamingVideoManager);
     if (!((RecoveryGameLevels*)self)->levels()->size() && !IsLevelPushScheduled__5CGameFv(self)) {
         if (PrelistedLevelCount__5CGameCFv((void**)self) <= 0)
             ReportSeriousError__5CGameFPCce(self, lbl_80259638);
@@ -1212,7 +1212,7 @@ void DoUpdate__5CGameFv(char* self) {
     RecoveryGamePending* pending = (RecoveryGamePending*)self;
     for (unsigned i = 0; i < (unsigned)pending->levels()->size(); ++i)
         fn_80052464(pending->levels()->at(i));
-    lbl_802A6758();
+    _STDIO_Synchronize();
 }
 }
 
@@ -1819,7 +1819,7 @@ void* CreateNavigationData__5CGameCFv() {
 
 extern "C" {
 // 0x80043AF0 (108 bytes): InitializeHistory__5CGameFv
-void InitializeHistory__5CGameFv(char* self) { GetDataFileName__5CGameCFPCcPc(self, lbl_802A4A1C, platform_full_name); char* filename = platform_full_name; void* mem = __nw__FUi(20); void* value = __ct__10CHistoriesFPCc(mem, filename); void** slot = &((GameLayout*)self)->resource; if (*slot) __dt__10CHistoriesFv(*slot, 3); *slot = value; }
+void InitializeHistory__5CGameFv(char* self) { GetDataFileName__5CGameCFPCcPc(self, HISTORY_FILE_NAME_3372, platform_full_name); char* filename = platform_full_name; void* mem = __nw__FUi(20); void* value = __ct__10CHistoriesFPCc(mem, filename); void** slot = &((GameLayout*)self)->resource; if (*slot) __dt__10CHistoriesFv(*slot, 3); *slot = value; }
 }
 
 // 0x80043B5C (60 bytes): CGame::ResetHistories

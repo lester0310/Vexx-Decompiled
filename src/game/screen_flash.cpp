@@ -211,7 +211,7 @@ struct ScreenFlash {
 };
 extern "C" {
 void Initialize__12CScreenFlashFffffffff(ScreenFlash*, float, float, float, float, float, float, float, float);
-extern const char lbl_802ADCE8[], lbl_802AE630[];
+extern const char lbl_802ADCE8[], __vt__17CCommonSelectMenu[];
 const MatrixData* Refresh__6CActorCFv(void*);
 void DRAW_SetMode__FUi(int);
 void fn_80013184(ByteColor, ByteColor, ByteColor, ByteColor, float, float, float, float, float);

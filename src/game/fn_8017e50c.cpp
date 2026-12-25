@@ -8,7 +8,7 @@ extern "C" {
 extern const float lbl_8027A738; // 0.0f
 extern const float lbl_8027A73C;
 extern const vector3 vPLAYER_CARRIED_ACTOR_RELATIVE_POSITION;
-extern const vector3 lbl_8031E470;
+extern const vector3 vPLAYER_CARRIED_ACTOR_INITIAL_THROW_VELOCITY;
 
 void SetGravityEffect__6CActorf(void* self, float gravity);
 
@@ -31,7 +31,7 @@ void CPlayerObject::ThrowCarriedActor() {
         target->AddPhysics();
     }
     vector3& velocity = target->m_physics->m_velocity;
-    velocity = WorldDirection(lbl_8031E470);
+    velocity = WorldDirection(vPLAYER_CARRIED_ACTOR_INITIAL_THROW_VELOCITY);
 
     m_carried->SetCollides(1);
     m_carried->m_privateSettings &= ~0x2000;

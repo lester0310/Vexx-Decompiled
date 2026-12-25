@@ -2,7 +2,7 @@ struct SpawnStorage8019D5DC { char bytes[752]; };
 struct PlayerSlots8019D5DC { char* entries[4]; };
 struct Timers8019D5DC { float entries[4]; };
 extern "C" {
-extern char lbl_802B61D8;
+extern char __vt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_;
 extern const float lbl_8027D884;
 extern const float lbl_8027D888;
 extern const float lbl_8027D88C;
@@ -65,7 +65,7 @@ void Update__Q28MiniGame16CMiniGameRefereeFf(char* self, float dt) {
                 scratch = *(unsigned char*)(spawned + 0x2E9);
                 saved[0] = (unsigned char)scratch;
 
-                *(void**)(spawned + 0x260) = &lbl_802B61D8;
+                *(void**)(spawned + 0x260) = &__vt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_;
                 *(char**)(spawned + 0x268) = player;
                 SpawnActor__6CLevelFP6CActorP6CActor(level, spawned, 0);
 

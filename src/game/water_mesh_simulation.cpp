@@ -308,8 +308,8 @@ void DeferredEnd__16CMaterialManagerFv(CMaterialManager*);                      
 void __ct__5CMeshFv(void*);                                    // __ct__5CMeshFv
 void __dt__5CMeshFv(void*, int);                               // __dt__5CMeshFv
 const int& fn_80225DFC(const int&, const int&);             // x_max
-extern const char lbl_802D2D90[];                           // table of virtual functions of CWaterMeshBase
-extern const char lbl_802D2FD0[];                           // table of virtual functions of CFreeFollowCameraBehavior
+extern const char __vt__14CWaterMeshBase[];                           // table of virtual functions of CWaterMeshBase
+extern const char __vt__25CFreeFollowCameraBehavior[];                           // table of virtual functions of CFreeFollowCameraBehavior
 }
 
 struct ActorInterest {
@@ -706,14 +706,14 @@ void Render__22CWaterMeshBaseResourceFPC7matrix4fPCQ25x_std56vector_P10CAnimTime
 // 0x8020E47C: constructor of CWaterMeshBase
 CWaterMeshBase* __ct__14CWaterMeshBaseFv(CWaterMeshBase* self) {
     __ct__5CMeshFv(self);
-    self->functions = lbl_802D2D90;
+    self->functions = __vt__14CWaterMeshBase;
     self->resource = 0;
     return self;
 }
 
 // 0x8020E4C0: destructor of CWaterMeshBase
 void __dt__14CWaterMeshBaseFv(CWaterMeshBase* self, int inCharge) {
-    self->functions = lbl_802D2D90;
+    self->functions = __vt__14CWaterMeshBase;
     if (self->resource) {
         if (--self->resource->references == 0)
             delete self->resource;
@@ -1258,7 +1258,7 @@ extern int lbl_8031F4B4[];                          // distances of the dome poi
 extern FollowCameraParameters lbl_8030A0DC;
 extern float lbl_802A63D4;                          // radius of the occlusion test
 extern int kCollisionAvoidanceTypes;                            // collision mask of the occlusion test
-extern const char lbl_802D2FD0[];
+extern const char __vt__25CFreeFollowCameraBehavior[];
 
 float ActorWeight__25CFreeFollowCameraBehaviorFPC6CActor(const CFreeFollowCameraBehavior*, const CActor*);
 float Radius2__25CFreeFollowCameraBehaviorCFv(const CFreeFollowCameraBehavior*);

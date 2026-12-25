@@ -15,7 +15,7 @@ struct ParticleCounters {
     int words0[6];
     int advances;                   // 24
 };
-extern ParticleCounters g_Counters __asm__("lbl_8030A738");
+extern ParticleCounters g_Counters __asm__("ParticleSystems__18DebugEventCounters");
 
 // Constants that no function here reads: they belong to the inline functions in x_debug.hpp and to functions that the
 // original linker removed. The same holds for the other unused lbl_ constants below.

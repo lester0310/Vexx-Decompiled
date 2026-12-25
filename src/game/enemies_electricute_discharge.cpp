@@ -14,7 +14,7 @@ int LightningCollidedWithPlayer__9CBlastBugCFv(Electricute* self) {
     Vec3 middle = self->Position();
     middle += __rf__17safe_ptrCFv(&self->partner)->Position();
     middle *= 0.5f;
-    if (DistanceSquared(middle, Player(self)->Position()) > lbl_8031EB88)
+    if (DistanceSquared(middle, Player(self)->Position()) > LIGHTNING_DAMAGE_RADIUS_SQRD__22_unnamed_BlastBug_cpp_)
         return 0;
     Vec3 way = __rf__17safe_ptrCFv(&self->partner)->Position();
     way -= self->Position();

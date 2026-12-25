@@ -3,7 +3,7 @@
 
 // CCollisionPart constructors, SetRadius and deleting destructor (0x80122640..0x801227A4).
 // Symbol names are mapped to retail spellings in tools/sym_fixups.json
-// (wrappers -> __ct__..., _vt.14CCollisionPart -> lbl_802B1040).
+// (wrappers -> __ct__..., _vt.14CCollisionPart -> __vt__14CCollisionPart).
 // The two 0.0f literals own .rodata 0x8026E214/0x8026E218 (one pool per function).
 
 inline void* operator new(game_size_t, void* p) { return p; }

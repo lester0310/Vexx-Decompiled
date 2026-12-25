@@ -10,11 +10,11 @@ inline CLinkConditional::CLinkConditional() {
     target = 0;
     source = 0;
     targetNumber = 0;
-    lbl_803078E4.Add();
+    m_TotalCount__16CLinkConditional.Add();
 }
 // 0x80057EBC (116 bytes): __dt__16CLinkConditionalFv
 inline CLinkConditional::~CLinkConditional() {
-    lbl_803078E4.Remove();
+    m_TotalCount__16CLinkConditional.Remove();
 }
 
 extern "C" {
@@ -180,8 +180,8 @@ void fn_80057E38(int initialize, int priority) {
         return;
     }
     if (initialize != 0) {
-        lbl_803078E4.active = 0;
-        lbl_803078E4.highest = 0;
+        m_TotalCount__16CLinkConditional.active = 0;
+        m_TotalCount__16CLinkConditional.highest = 0;
     }
 }
 

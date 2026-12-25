@@ -6,7 +6,7 @@
 extern "C" int x_vsprintf_pointer(char*, const char*, void*);
 extern "C" { extern const unsigned char platform_ctype_offset[]; }
 struct RecoveryFormatBuffer { char* cursor; int unused1; int limit1; unsigned short flags; short descriptor; char* begin; int limit2; char unused3[68]; char** state; };
-extern "C" { extern char** lbl_8031FFEC __attribute__((section(".sdata"))); }
+extern "C" { extern char** _impure_ptr __attribute__((section(".sdata"))); }
 extern "C" { extern const char lbl_802A46E4[]; }
 extern "C" { int x_vsprintf__FPcPCcPc(char*, void*, const char*, void*); }
 extern "C" { extern char lconv[]; }
@@ -18,7 +18,7 @@ int tolower(int c) { const unsigned char* p=platform_ctype_offset+c; return (*p 
 
 extern "C" {
 // 0x8003A654 (216 bytes): x_sprintf__FPcPCce
-int x_sprintf__FPcPCce(char* dest, const char* format, ...) { PlatformVaList args; RecoveryFormatBuffer stream; stream.flags=520; stream.cursor=dest; stream.limit1=0x7fffffff; stream.limit2=0x7fffffff; stream.begin=dest; stream.state=lbl_8031FFEC; platform_va_start(args,format); int result=x_vsprintf_pointer((char*)&stream,format,args); platform_va_end(args); *stream.cursor=0; return result; }
+int x_sprintf__FPcPCce(char* dest, const char* format, ...) { PlatformVaList args; RecoveryFormatBuffer stream; stream.flags=520; stream.cursor=dest; stream.limit1=0x7fffffff; stream.limit2=0x7fffffff; stream.begin=dest; stream.state=_impure_ptr; platform_va_start(args,format); int result=x_vsprintf_pointer((char*)&stream,format,args); platform_va_end(args); *stream.cursor=0; return result; }
 }
 
 extern "C" {
@@ -241,7 +241,7 @@ extern "C" int x_vsprintf__FPcPCcPc(char* data, void* stream, const char* fmt0, 
     ret = 0;
     for (;;) {
         cp = fmt;
-        while ((n = _mbtowc_r(lbl_8031FFEC, &wc, (const unsigned char*)fmt, lbl_8031FFD8, &state)) > 0) {
+        while ((n = _mbtowc_r(_impure_ptr, &wc, (const unsigned char*)fmt, lbl_8031FFD8, &state)) > 0) {
             fmt += n;
             if (wc == '%') { fmt--; break; }
         }
@@ -363,14 +363,14 @@ extern "C" {
 // 0x8003C078 (52 bytes): vprintf
 // Name from the official library, identified by use; not in the PS2 symbols.
 int vprintf(const char* format, void* args) {
-    return x_vsprintf_pointer(lbl_8031FFEC[2], format, args);
+    return x_vsprintf_pointer(_impure_ptr[2], format, args);
 }
 }
 
 extern "C" {
 // 0x8003C0AC (92 bytes): vsprintf
 // Name from the official library, identified by use; not in the PS2 symbols.
-int vsprintf(char* dest, const char* format, void* args) { RecoveryFormatBuffer stream; stream.limit1 = 0x7fffffff; stream.flags = 520; stream.limit2 = 0x7fffffff; stream.cursor = dest; stream.begin = dest; stream.state = lbl_8031FFEC; int result = x_vsprintf_pointer((char*)&stream, format, args); *stream.cursor = 0; return result; }
+int vsprintf(char* dest, const char* format, void* args) { RecoveryFormatBuffer stream; stream.limit1 = 0x7fffffff; stream.flags = 520; stream.limit2 = 0x7fffffff; stream.cursor = dest; stream.begin = dest; stream.state = _impure_ptr; int result = x_vsprintf_pointer((char*)&stream, format, args); *stream.cursor = 0; return result; }
 }
 
 extern "C" {
@@ -480,7 +480,7 @@ extern "C" {
 // 0x8003C5C0 (36 bytes): localeconv
 // Name from the official library, identified by use; not in the PS2 symbols.
 char* localeconv() {
-    return _localeconv_r(lbl_8031FFEC);
+    return _localeconv_r(_impure_ptr);
 }
 }
 

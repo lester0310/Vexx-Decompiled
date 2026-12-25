@@ -40,18 +40,18 @@ int ChooseFlankAnimationOverlay__8CFlymbeeFv() {
 
 // 0x801D2B88 (12 bytes)
 const char* ModeTable__8CFlymbeeCFv() {
-    return lbl_80284900;
+    return m_ModeTable__8CFlymbee;
 }
 
 // 0x801D2B94 (12 bytes)
 const char* ModeHierarchy__8CFlymbeeCFv() {
-    return lbl_802848F8;
+    return m_ModeHierarchy__8CFlymbee;
 }
 
 // 0x801D2BA0 (88 bytes)
 FlymbeeTable* __ct__8CFlymbeeFPCcPCcPCc(FlymbeeTable* self, int type, int name, int file) {
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
-    self->table = lbl_802C4978;
+    self->table = __vt__8CFlymbee;
     self->approachTime = -1.0f;
     self->charges = 0;
     self->stopped = 0;
@@ -61,7 +61,7 @@ FlymbeeTable* __ct__8CFlymbeeFPCcPCcPCc(FlymbeeTable* self, int type, int name, 
 
 // 0x801D2BF8 (48 bytes)
 void __dt__8CFlymbeeFv(CreatureTable* self) {
-    self->table = lbl_802C4978;
+    self->table = __vt__8CFlymbee;
     __dt__9CCreatureFv(self);
 }
 
@@ -83,7 +83,7 @@ void Update__8CFlymbeeFf(Creature* self, float time) {
 // 0x801D2CD0 (104 bytes)
 int ParseProperty__8CFlymbeeFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80284920) != 0)
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &MemberProperties__8CFlymbee) != 0)
         parsed = 1;
     else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;
@@ -147,18 +147,18 @@ void ExitEvadeMode__8CFlymbeeFv(Flymbee* self) {
 
 // 0x801D2EA8 (12 bytes)
 const char* ModeTable__6CFlinkCFv() {
-    return lbl_80284968;
+    return m_ModeTable__6CFlink;
 }
 
 // 0x801D2EB4 (12 bytes)
 const char* ModeHierarchy__6CFlinkCFv() {
-    return lbl_80284960;
+    return m_ModeHierarchy__6CFlink;
 }
 
 // 0x801D2EC0 (116 bytes)
 CarrierTable* __ct__6CFlinkFPCcPCcPCc(CarrierTable* self, int type, int name, int file) {
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
-    self->table = lbl_802C42D0;
+    self->table = __vt__6CFlink;
     self->offset.Set(0.0f, 0.0f, 0.0f);
     self->start.Set(0.0f, 0.0f, 0.0f);
     self->liftTime = -1.0f;
@@ -168,7 +168,7 @@ CarrierTable* __ct__6CFlinkFPCcPCcPCc(CarrierTable* self, int type, int name, in
 
 // 0x801D2F34 (48 bytes)
 void __dt__6CFlinkFv(CreatureTable* self) {
-    self->table = lbl_802C42D0;
+    self->table = __vt__6CFlink;
     __dt__9CCreatureFv(self);
 }
 
@@ -192,7 +192,7 @@ void Update__6CFlinkFf(Creature* self, float time) {
 // 0x801D3034 (104 bytes)
 int ParseProperty__6CFlinkFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80284988) != 0)
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &MemberProperties__6CFlink) != 0)
         parsed = 1;
     else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;

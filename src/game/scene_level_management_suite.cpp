@@ -283,16 +283,16 @@ QuickVector<CActor*> lbl_80303A38(lbl_80303A50, 3000);   // the actors that upda
 QuickVector<CActor*> lbl_80303A44(lbl_80306930, 1000);
 CActor* lbl_80303A50[3000];
 CActor* lbl_80306930[1000];
-extern AlphaManager* lbl_8030A0B4;
+extern AlphaManager* g_pAlphaManager;
 extern DebugWatch Rendering__13DebugSettings;
 extern Counter lbl_8030A4E0, lbl_8030A508, ActorRegionTests__18DebugEventCounters;    // of the debug statistics
 extern int lbl_802A4A68;                    // set while the actors update
 extern Level* LevelThatLastInstalledHandlerForEndOfVideoStream;                 // the level that waits for the end of a video
-extern VideoPlayer* lbl_802A4B48;
+extern VideoPlayer* g_pStreamingVideoManager;
 extern char lbl_80309C00;                   // the debug object
 extern MaterialManager* _g_pMaterialManager;
 extern FogManager* _g_pFogManager;
-extern void (*lbl_802A6758)();              // waits for the asynchronous loads
+extern void (*_STDIO_Synchronize)();              // waits for the asynchronous loads
 
 int abs(int);
 extern PostProcessing* _s_pPostProcessing__15CPostProcessing;
@@ -1037,7 +1037,7 @@ void LoadPreCacheFiles__6CLevelFv(Level* level) {
             } else {
                 x_printf__FPCce("No pre-cache file found for %s. That's bad for final (or near-final) builds, except maybe for really small levels\n", level->fileName.data);
             }
-            lbl_802A6758();
+            _STDIO_Synchronize();
         }
         SetFlags__4CFogFUi(&level->settings.fog, flags);
         Apply__4CFogCFv(&level->settings.fog);
@@ -1255,7 +1255,7 @@ void SetupWorldCollisionOctree__6CLevelFv(Level* level) {
     if (level->collision) {
         CollisionFile* file;
         while (!(file = level->collision->collisionFile))
-            lbl_802A6758();
+            _STDIO_Synchronize();
         CollisionNode* node = file->nodes[0];
         if (node && node->kind == 4)
             level->limits = node->octree;
@@ -1318,8 +1318,8 @@ LevelObject::~LevelObject() {
     if (_g_pMaterialManager->ambientVolumes)
         CLevel_ForgetInMaterials(_g_pMaterialManager->ambientVolumes, reinterpret_cast<Level*>(this));
     if (LevelThatLastInstalledHandlerForEndOfVideoStream == reinterpret_cast<Level*>(this)) {
-        if (lbl_802A4B48 && lbl_802A4B48->finished == HandleEndOfVideoStream__FPv && lbl_802A4B48->owner == this)
-            lbl_802A4B48->Notify(0, 0);
+        if (g_pStreamingVideoManager && g_pStreamingVideoManager->finished == HandleEndOfVideoStream__FPv && g_pStreamingVideoManager->owner == this)
+            g_pStreamingVideoManager->Notify(0, 0);
         LevelThatLastInstalledHandlerForEndOfVideoStream = 0;
     }
     while (!props.IsEmpty()) {
@@ -1738,8 +1738,8 @@ void UpdateFirstActors__6CLevelFPf(Level* level, const float* times) { UpdateSor
 void CLevel_Render(Level* level) {
     Camera* camera = 0;
     level->currentCamera = camera;
-    if (lbl_802A4B48)
-        lbl_802A4B48->Render();
+    if (g_pStreamingVideoManager)
+        g_pStreamingVideoManager->Render();
     if (level->loadState == 0 || level->loadState == 11) {
         if (HasCamera(level)) {
             Vector<Camera*>& cameras = level->cameras;
@@ -1941,15 +1941,15 @@ int fn_8004C264(Level* level, CActor**& it, const QuickVector<CActor*>& actors) 
 }
 
 void CLevel_RenderAlphaTriangles(Level* level) {
-    if (lbl_8030A0B4) {
+    if (g_pAlphaManager) {
         if (Rendering__13DebugSettings.enabled && Rendering__13DebugSettings.sortTriangles) {
             Matrix4 toCamera;
             CLevel_GetCurrentCameraMatrix(level, toCamera);
             toCamera.InvertSRT();
-            CAlphaManager_SetBlinkingStatus(lbl_8030A0B4, Rendering__13DebugSettings.blinkTriangles);
-            Render__13CAlphaManagerFRC7matrix4(lbl_8030A0B4, toCamera);
+            CAlphaManager_SetBlinkingStatus(g_pAlphaManager, Rendering__13DebugSettings.blinkTriangles);
+            Render__13CAlphaManagerFRC7matrix4(g_pAlphaManager, toCamera);
         } else {
-            lbl_8030A0B4->Clear();
+            g_pAlphaManager->Clear();
         }
     }
 }
@@ -2575,8 +2575,8 @@ void ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4C
 // CLevel::HandleEndOfVideoStream
 void HandleEndOfVideoStream__6CLevelFv(Level* level) {
     LevelThatLastInstalledHandlerForEndOfVideoStream = 0;
-    if (lbl_802A4B48)
-        lbl_802A4B48->Notify(0, 0);
+    if (g_pStreamingVideoManager)
+        g_pStreamingVideoManager->Notify(0, 0);
     SendToAll(level, 46, 0, 0);
 }
 

@@ -4,9 +4,9 @@
 #include "game/creature_bosses.hpp"
 
 extern "C" {
-extern float lbl_8031EB6C; // squared minimum range
-extern float lbl_8031EB70; // squared maximum range
-extern float lbl_8031EB74; // squared close range
+extern float MIN_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_; // squared minimum range
+extern float MAX_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_; // squared maximum range
+extern float MAX_STAB_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_; // squared close range
 }
 
 static inline void Stop(CActor* actor) {
@@ -22,13 +22,13 @@ namespace Bosses {
 inline int CMonsterYabu::TryRangedAttack(float maximumAngle) {
     if (m_playerAngle.Angle() < maximumAngle) {
         float distance = FlatDistanceSquaredToPlayer();
-        if (lbl_8031EB6C <= distance && distance <= lbl_8031EB70)
+        if (MIN_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_ <= distance && distance <= MAX_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_)
             return SetMode(21);
     }
     return 0;
 }
 inline int CMonsterYabu::TryCloseAttack() {
-    if (m_playerAngle.Angle() < 1.0471975803375244f && FlatDistanceSquaredToPlayer() < lbl_8031EB74)
+    if (m_playerAngle.Angle() < 1.0471975803375244f && FlatDistanceSquaredToPlayer() < MAX_STAB_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_)
         return SetMode(20);
     return 0;
 }

@@ -240,11 +240,11 @@ extern "C" {
 extern CGame* _g_Game;
 extern CMaterialManager* _g_pMaterialManager;
 extern CFogManager* _g_pFogManager;
-extern x_bitmap* lbl_802A4AF8;          // the texture that the screen is drawn to
-extern const char* lbl_802A4B00;        // the names of the effects
-extern const char* lbl_802A4B10;
-extern const char* lbl_802A4B18;
-extern const char* lbl_802A4B20;
+extern x_bitmap* s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect;          // the texture that the screen is drawn to
+extern const char* s_pClassname__31CPrismEdgedBlurFullscreenEffect;        // the names of the effects
+extern const char* s_pClassname__27CRadialBlurFullscreenEffect;
+extern const char* s_pClassname__25CSuckHoleFullscreenEffect;
+extern const char* s_pClassname__26CWaterWarpFullscreenEffect;
 extern float lbl_802A4B04;              // how strong the edges are blurred
 extern int lbl_802A4B08;                // set while the camera moves
 extern int lbl_802A4B28;                // how many more failed sounds are reported
@@ -449,7 +449,7 @@ void CPrismEdgedBlurFullscreenEffect::Display() {
     DRAW_SetMode__FUi(0x05555333);
     if (_g_pFogManager)
         _g_pFogManager->Disable();
-    ENG_SetFogLocked__Fi(lbl_802A4AF8);
+    ENG_SetFogLocked__Fi(s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect);
     int steps = 16;
     float w = static_cast<float>(width);
     float h = static_cast<float>(height);
@@ -513,7 +513,7 @@ void CPrismEdgedBlurFullscreenEffect::Display() {
 
 // 0x8007CA94
 CPrismEdgedBlurFullscreenEffect::CPrismEdgedBlurFullscreenEffect()
-    : CFullscreenEffect(lbl_802A4B00), depth(0), oldTarget(0), red(1.0f), green(1.0f), blue(1.0f) {}
+    : CFullscreenEffect(s_pClassname__31CPrismEdgedBlurFullscreenEffect), depth(0), oldTarget(0), red(1.0f), green(1.0f), blue(1.0f) {}
 
 // 0x8007CAF8
 CPrismEdgedBlurFullscreenEffect::~CPrismEdgedBlurFullscreenEffect() {}
@@ -523,7 +523,7 @@ void CPrismEdgedBlurFullscreenEffect::PreRender() {
     if (isActive()) {
         if (depth == 0 && users.empty()) {
             oldTarget = ENG_GetRenderTarget__Fv();
-            ENG_SetRenderTarget__FP8x_bitmap(lbl_802A4AF8);
+            ENG_SetRenderTarget__FP8x_bitmap(s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect);
         }
         ++depth;
     }
@@ -561,7 +561,7 @@ void CRadialBlurFullscreenEffect::Display() {
         _g_pFogManager->Disable();
     ConstrainXY__15CSnapshotEffectFRiRi(1);
     fn_800144DC(3);
-    ENG_SetFogLocked__Fi(lbl_802A4AF8);
+    ENG_SetFogLocked__Fi(s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect);
     Vec3 points[48];
     Color colors[48];
     TexCoord texCoords[48];
@@ -614,7 +614,7 @@ void CRadialBlurFullscreenEffect::Display() {
 
 // 0x8007D124
 CRadialBlurFullscreenEffect::CRadialBlurFullscreenEffect()
-    : CFullscreenEffect(lbl_802A4B10), depth(0), oldTarget(0), red(1.0f), green(1.0f), blue(1.0f) {}
+    : CFullscreenEffect(s_pClassname__27CRadialBlurFullscreenEffect), depth(0), oldTarget(0), red(1.0f), green(1.0f), blue(1.0f) {}
 
 // 0x8007D188
 CRadialBlurFullscreenEffect::~CRadialBlurFullscreenEffect() {}
@@ -624,7 +624,7 @@ void CRadialBlurFullscreenEffect::PreRender() {
     if (isActive()) {
         if (depth == 0 && users.empty()) {
             oldTarget = ENG_GetRenderTarget__Fv();
-            ENG_SetRenderTarget__FP8x_bitmap(lbl_802A4AF8);
+            ENG_SetRenderTarget__FP8x_bitmap(s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect);
         }
         ++depth;
     }
@@ -647,7 +647,7 @@ void CRadialBlurFullscreenEffect::Clear() {
 
 // 0x8007D2EC
 CSuckHoleFullscreenEffect::CSuckHoleFullscreenEffect(float number)
-    : CFullscreenEffect(lbl_802A4B18), depth(0), oldTarget(0), unknown88(number), unknown92(0.0f), unknown96(0.0f),
+    : CFullscreenEffect(s_pClassname__25CSuckHoleFullscreenEffect), depth(0), oldTarget(0), unknown88(number), unknown92(0.0f), unknown96(0.0f),
       unknown100(1.0f), unknown104(0.0f), inward(0), unknown124(1), unknown128(1), unknown136(0) {
     quadCount = 64;
     points = new Vec3[81];
@@ -752,11 +752,11 @@ void CSuckHoleFullscreenEffect::PreRender() {
     if (isActive()) {
         if (depth == 0 && unknown128 == 0) {
             oldTarget = ENG_GetRenderTarget__Fv();
-            ENG_SetRenderTarget__FP8x_bitmap(lbl_802A4AF8);
+            ENG_SetRenderTarget__FP8x_bitmap(s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect);
             ENG_ClearRenderTarget__Fii(1, 1);
             view screen;
             screen = _s_pPostProcessing__15CPostProcessing->camera->View();
-            screen.SetViewport(0, 0, lbl_802A4AF8->Width(), lbl_802A4AF8->Height());
+            screen.SetViewport(0, 0, s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect->Width(), s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect->Height());
             _s_pPostProcessing__15CPostProcessing->camera->cameraView = screen;
         }
         ++depth;
@@ -810,7 +810,7 @@ void CSuckHoleFullscreenEffect::Clear() {}
 
 // 0x8007DE70
 CWaterWarpFullscreenEffect::CWaterWarpFullscreenEffect()
-    : CFullscreenEffect(lbl_802A4B20) {
+    : CFullscreenEffect(s_pClassname__26CWaterWarpFullscreenEffect) {
     rows = 3;
     pointRows = 4;
     pointCount = 16;
@@ -850,10 +850,10 @@ void CWaterWarpFullscreenEffect::PreRender() {
     if (isActive()) {
         if (depth == 0 && users.empty()) {
             oldTarget = ENG_GetRenderTarget__Fv();
-            ENG_SetRenderTarget__FP8x_bitmap(lbl_802A4AF8);
+            ENG_SetRenderTarget__FP8x_bitmap(s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect);
             view screen;
             screen = _s_pPostProcessing__15CPostProcessing->camera->View();
-            screen.SetViewport(0, 0, lbl_802A4AF8->Width(), lbl_802A4AF8->Height());
+            screen.SetViewport(0, 0, s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect->Width(), s_pSharedRenderTarget__Q215CPostProcessing17CFullscreenEffect->Height());
             _s_pPostProcessing__15CPostProcessing->camera->cameraView = screen;
         }
         ++depth;

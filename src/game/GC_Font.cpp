@@ -72,7 +72,7 @@ struct font_glyph {
 };
 
 extern "C" {
-extern const BitmapFormatInfo s_FormatInfo[] __asm__("lbl_80270420");
+extern const BitmapFormatInfo s_FormatInfo[] __asm__("s_Format__8x_bitmap");
 extern u8 s_FontPixels[] __asm__("lbl_8028B4E0");
 extern u8 s_FontClut[] __asm__("lbl_8029B4E0");
 extern u32 s_FontData[] __asm__("lbl_8029B500");

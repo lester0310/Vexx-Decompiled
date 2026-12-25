@@ -1,7 +1,7 @@
 extern "C" {
 extern void* const _g_JinxedGame;
 extern void* m_EmptyData__Q25x_std6string;
-extern char lbl_802B24F0;
+extern char __vt__22CAstaniTranslatingText;
 extern char lbl_80274928[];
 extern char lbl_80273DF8[];
 extern char lbl_80273DDC[];
@@ -15,7 +15,7 @@ void* Find__11CTextGroupsCFPCc(void*, const char*);
 void* __ct__22CAstaniTranslatingTextPCc(char* self, const char* arg1) {
     __ct__7CWidgetFPCcPCcPCc(self, arg1, 0, 0);
     *(void**)(self + 0x340) = m_EmptyData__Q25x_std6string;
-    *(void**)(self + 0x260) = &lbl_802B24F0;
+    *(void**)(self + 0x260) = &__vt__22CAstaniTranslatingText;
     char* game = (char*)_g_JinxedGame;
     reserve__Q25x_std6stringFUi(self + 0x340, 300);
     *(void**)(self + 0x344) = FindFontId__6CFontsCFPCc(*(void**)(game + 0xA4), lbl_80274928);

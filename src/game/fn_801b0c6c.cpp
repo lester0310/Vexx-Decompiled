@@ -1,5 +1,5 @@
 extern "C" {
-extern void* lbl_802BC4E8;
+extern void* __vt__Q26Bosses5CSumo;
 extern const float lbl_80281990;
 extern const float lbl_80281994;
 
@@ -11,7 +11,7 @@ void* __ct__Q26Bosses5CSumoFPCcPCcPCc(char* self, void* a, void* b, void* c) {
     char* p29 = self + 0x5e4;
     __ct__9CCreatureFPCcPCcPCc(self, a, b, c);
 
-    *(void**)(self + 0x260) = &lbl_802BC4E8;
+    *(void**)(self + 0x260) = &__vt__Q26Bosses5CSumo;
     __t8safe_ptr1Z6CActor(self + 0x580);
     __ct__17safe_ptr_6CActor_FP6CActor(p29, 0);
 

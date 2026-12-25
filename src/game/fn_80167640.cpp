@@ -15,7 +15,7 @@ inline void* operator new(fn_80167640_size_t, void* p) { return p; }
 struct Alloc { Alloc() {} };
 
 extern "C" {
-extern void* lbl_802B4220;
+extern void* __vt__13CPlayerObject;
 extern char* m_EmptyData__Q25x_std6string;
 
 void __ct__6CActorFPCcPCcPCc_800BA2D4(void*, const char*, const char*, const char*);
@@ -42,7 +42,7 @@ struct Base {
     char pad2[656 - 612];
     Base(const char* a, const char* b, const char* c) {
         __ct__6CActorFPCcPCcPCc_800BA2D4(this, a, b, c);
-        vt = &lbl_802B4220;
+        vt = &__vt__13CPlayerObject;
     }
 };
 

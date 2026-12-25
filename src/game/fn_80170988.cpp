@@ -9,7 +9,7 @@
 extern "C" float x_sqrt__Ff(float);
 
 extern "C" {
-extern float lbl_802A7B04; // degrees per second
+extern float fPLAYER_POLE_CLIMB_TURN_DEGS_PER_SECOND; // degrees per second
 
 float fn_80196DEC(CPlayerObject*, CActor*);
 
@@ -39,7 +39,7 @@ void CPlayerObject::PoleDownAdvance(CActor& actor, float elapsed) {
     }
     float startY = PositionOf(self).y;
     if (Abs(self->m_stickX) > 0.3f) {
-        self->TurnPlayerByRadians(self->m_stickX * (lbl_802A7B04 * 0.017453292f) * elapsed);
+        self->TurnPlayerByRadians(self->m_stickX * (fPLAYER_POLE_CLIMB_TURN_DEGS_PER_SECOND * 0.017453292f) * elapsed);
         vector3 grip = self->PositionBetweenHandsOnPole();
         vector3 move = grip;
         move -= PositionOf(self);

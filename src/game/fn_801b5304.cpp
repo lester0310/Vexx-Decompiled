@@ -4,7 +4,7 @@
 
 extern "C" {
 void* __rf__17safe_ptrCFv(void*);
-extern unsigned int lbl_802A7C2C;
+extern unsigned int SCREEN_FADE2_CAUSE_NAME_2906;
 
 void EnterKnockout2Mode__Q26Bosses6CSumo1Fv(void* self) {
     char* target = (char*)__rf__17safe_ptrCFv((char*)self + 0x654);
@@ -20,6 +20,6 @@ void EnterKnockout2Mode__Q26Bosses6CSumo1Fv(void* self) {
     short offset2 = *(short*)(vtable2 + 0x68);
     typedef void (*Fn2)(void*, int, void*, unsigned int);
     Fn2 fn2 = *(Fn2*)(vtable2 + 0x6C);
-    fn2((char*)self + offset2, 6, self, lbl_802A7C2C);
+    fn2((char*)self + offset2, 6, self, SCREEN_FADE2_CAUSE_NAME_2906);
 }
 }

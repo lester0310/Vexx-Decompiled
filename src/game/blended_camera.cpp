@@ -38,7 +38,7 @@ inline void* operator new(unsigned int, void* place) { return place; }
 inline void* operator new[](unsigned int, void* place) { return place; }
 
 extern "C" {
-extern const void* const lbl_802AF8F8[]; // virtual functions of CBlendedCamera
+extern const void* const __vt__14CBlendedCamera[]; // virtual functions of CBlendedCamera
 extern unsigned char lbl_802A63A4;       // face flags of the octree before EnableNoCameraCollisionFaceFlags()
 extern float lbl_802A63D4;               // radius of the camera
 
@@ -117,7 +117,7 @@ extern const float lbl_8026D2E8 = 0.0f;
 
 void* fn_80113518(CBlendedCamera* self, const char* a, const char* b, const char* c) {
     __ct__7CCameraFPCcPCcPCc(self, a, b, c);
-    SetVirtualFunctions(self, lbl_802AF8F8);
+    SetVirtualFunctions(self, __vt__14CBlendedCamera);
     new (self->m_lookAtSteps) vector3[3];
     new (&self->m_positions) CCameraPoints(CCameraPoints::Allocator());
     new (&self->m_lookAts) CCameraPoints(CCameraPoints::Allocator());
@@ -470,7 +470,7 @@ vector3 AverageRecentLookAtMovements__14CBlendedCameraFRC7vector3f(CBlendedCamer
 // Turns off the behaviors with cinematic priority
 void PutCameraInfluencersOnStandby__14CBlendedCameraFv(CBlendedCamera* self) {
     for (CActorIterator it(self->m_level); it.HasMore(); ++it) {
-        CCameraBehavior* behavior = ActorCast<CCameraBehavior, &lbl_802A63C0>(*it);
+        CCameraBehavior* behavior = ActorCast<CCameraBehavior, &m_dynamic_cast_info__15CCameraBehavior>(*it);
         if (behavior && behavior->Slot102() && behavior->m_isOn)
             PutOnStandby__15CCameraBehaviorFv(behavior);
     }
@@ -480,7 +480,7 @@ void PutCameraInfluencersOnStandby__14CBlendedCameraFv(CBlendedCamera* self) {
 void fn_8011531C(CBlendedCamera* self) {
     self->m_userControl = 0;
     for (CActorIterator it(self->m_level); it.HasMore(); ++it) {
-        CCameraBehavior* behavior = ActorCast<CCameraBehavior, &lbl_802A63C0>(*it);
+        CCameraBehavior* behavior = ActorCast<CCameraBehavior, &m_dynamic_cast_info__15CCameraBehavior>(*it);
         if (behavior && behavior->Slot102() && behavior->IsWaiting())
             behavior->Slot98();
     }
@@ -498,7 +498,7 @@ const TypeInfo* fn_8011546C() { return &lbl_802A6388; }
 void fn_80115478(CBlendedCamera* self, const vector3& position) { SetPosition__6CActorFRC7vector3(self, position); }
 
 void __dt__14CBlendedCameraFv(CBlendedCamera* self, int flags) {
-    SetVirtualFunctions(self, lbl_802AF8F8);
+    SetVirtualFunctions(self, __vt__14CBlendedCamera);
     __dt__Q25x_std108vector_Q214CBlendedCamera19CCameraBlendedPoint_Q25x_std50allocator_Q214CBlendedCamera19CCameraBlendedPoint__Fv(&self->m_lookAts, 2);
     __dt__Q25x_std108vector_Q214CBlendedCamera19CCameraBlendedPoint_Q25x_std50allocator_Q214CBlendedCamera19CCameraBlendedPoint__Fv(&self->m_positions, 2);
     __dt__7CCameraFv(self, flags);

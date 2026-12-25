@@ -6,14 +6,14 @@
 extern "C" {
 // 0x801DBC28 (48 bytes)
 void __dt__12CShadowCreepFv(CreatureTable* self) {
-    self->table = lbl_802CA010;
+    self->table = __vt__17CBaseShadowWraith;
     __dt__9CCreatureFv(self);
 }
 
 // 0x801DBC58 (180 bytes)
 RexTable* Make__12CShadowCreepFPCcPCcPCc(int type, int name, int file) {
     RexTable* self = ConstructRex(static_cast<RexTable*>(operator new(1440)), type, name, file);
-    self->table = lbl_802C92B0;
+    self->table = __vt__12CShadowCreep;
     self->hidden = 1;
     return self;
 }
@@ -21,7 +21,7 @@ RexTable* Make__12CShadowCreepFPCcPCcPCc(int type, int name, int file) {
 // 0x801DBD0C (148 bytes)
 int ParseProperty__12CShadowCreepFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802858B4) || ParseRex(self, parser))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &MemberProperties__12CShadowCreep) || ParseRex(self, parser))
         parsed = 1;
     return parsed;
 }

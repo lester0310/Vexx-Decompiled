@@ -5,7 +5,7 @@
 #include "game/player_climb.hpp"
 
 extern "C" {
-extern const int lbl_802D0B28[];
+extern const int __vt__16CMascotInventory[];
 void __ct__10CInventoryFi(CMascotInventory*, int);
 void __dt__10CInventoryFv(CMascotInventory*, int);
 void Clear__10CInventoryFii(CMascotInventory*, int, int);
@@ -15,14 +15,14 @@ void fn_801EF3EC(int, int);
 // 0x801EB928 (72 bytes)
 CMascotInventory* sym_ct__16CMascotInventoryFv(CMascotInventory* self) {
     __ct__10CInventoryFi(self, 1);
-    self->table = lbl_802D0B28;
+    self->table = __vt__16CMascotInventory;
     ClearInventory__16CMascotInventoryFv(self);
     return self;
 }
 
 // 0x801EB970 (48 bytes)
 void __dt__16CMascotInventoryFv(CMascotInventory* self, int mode) {
-    self->table = lbl_802D0B28;
+    self->table = __vt__16CMascotInventory;
     __dt__10CInventoryFv(self, mode);
 }
 

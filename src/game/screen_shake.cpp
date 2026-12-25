@@ -76,7 +76,7 @@ extern "C" {
 Actor* __ct__6CActorFv_800BA1C4(Actor*);
 void __dt__6CActorFv(Actor*, int);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(Actor*, int);
-extern const char lbl_802AE000[], lbl_802AE318[], lbl_802AE9B8[], lbl_802AECD0[];
+extern const char __vt__12CScreenShake[], __vt__14CSpringManager[], __vt__11CVideoActor[], __vt__11CWaterActor[];
 }
 struct WidgetMethods {
     char field0[608];
@@ -274,14 +274,14 @@ void Update__12CScreenShakeFf(ScreenShake* self, float seconds) {
 // 0x800ED340 CScreenShake::CScreenShake
 Actor* __ct__12CScreenShakeFfUiUiffffff(ScreenShake* self, float a, unsigned kind, unsigned b, float c, float d, float e, float f, float g, float h) {
     __ct__6CActorFv_800BA1C4(self);
-    self->methods = lbl_802AE000;
+    self->methods = __vt__12CScreenShake;
     Initialize__12CScreenShakeFfUiUiffffff(self, a, kind, b, c, d, e, f, g, h);
     return self;
 }
 
 // 0x800ED404 CScreenShake::~CScreenShake
 void __dt__12CScreenShakeFv(ScreenShake* self, int flags) {
-    self->methods = lbl_802AE000;
+    self->methods = __vt__12CScreenShake;
     __dt__6CActorFv(self, flags);
 }
 

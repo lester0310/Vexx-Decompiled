@@ -13,7 +13,7 @@ int Alloc__27CRadialBlurFullscreenEffectFv() {
 // 0x801F30DC (112 bytes)
 int __ct__30CRadialBlurFullscreenEffectPS2Fv(Argument0_fn_801F30DC* argument0) {
     __ct__27CRadialBlurFullscreenEffectFv(argument0);
-    argument0->field32 = reinterpret_cast<int>(&lbl_802D1688);
+    argument0->field32 = reinterpret_cast<int>(&__vt__30CRadialBlurFullscreenEffectPS2);
     x_printf__FPCce(lbl_80287E08);
     argument0->field40 = ENG_GetRenderTarget__Fv();
     if (lbl_802A7E40 == 0) {
@@ -25,7 +25,7 @@ int __ct__30CRadialBlurFullscreenEffectPS2Fv(Argument0_fn_801F30DC* argument0) {
 
 // 0x801F314C (112 bytes)
 void __dt__30CRadialBlurFullscreenEffectPS2Fv(Argument0_fn_801F314C* argument0, int argument1) {
-    argument0->field32 = reinterpret_cast<int>(&lbl_802D1688);
+    argument0->field32 = reinterpret_cast<int>(&__vt__30CRadialBlurFullscreenEffectPS2);
     if (lbl_802A7E40 == 0) {
         fn_801F6D08();
     }

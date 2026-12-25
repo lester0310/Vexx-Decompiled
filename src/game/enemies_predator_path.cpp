@@ -68,7 +68,7 @@ const char* ModeTable__7CPuggleCFv() {
 
 // 0x801D7E68 (12 bytes)
 const char* ModeHierarchy__7CPuggleCFv() {
-    return lbl_80285318;
+    return m_ModeHierarchy__7CPuggle;
 }
 
 // 0x801D7E74 (32 bytes)
@@ -101,7 +101,7 @@ void ExitCharge__7CPuggleFR6CActor() {
 
 // 0x801D7EFC (48 bytes)
 void __dt__7CPuggleFv(CreatureTable* self) {
-    self->table = lbl_802C8560;
+    self->table = __vt__7CPuggle;
     __dt__9CCreatureFv(self);
 }
 
@@ -117,7 +117,7 @@ void Update__7CPuggleFf(Creature* self, float time) {
 // 0x801D7FA0 (104 bytes)
 int ParseProperty__7CPuggleFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285390) != 0)
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &MemberProperties__7CPuggle) != 0)
         parsed = 1;
     else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;
@@ -133,7 +133,7 @@ int BounceAndDamagePlayerOnCollision__7CPuggleCFv(Creature* self) {
 CreatureTable* Make__7CPuggleFPCcPCcPCc(int type, int name, int file) {
     CreatureTable* enemy = static_cast<CreatureTable*>(operator new(1400));
     fn_801C3840(enemy, type, name, file);
-    enemy->table = lbl_802C8560;
+    enemy->table = __vt__7CPuggle;
     return enemy;
 }
 

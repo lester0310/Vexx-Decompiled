@@ -2,7 +2,7 @@
 
 extern "C" {
 extern char lbl_802B51C0;
-extern char lbl_802B5510;
+extern char __vt__13CStateMachine;
 
 void fn_80252660(void *list, unsigned int flags);
 void fn_802525E8(void *allocator, void *begin, void *end, ...);
@@ -23,7 +23,7 @@ void fn_8019BBC8(void *object, unsigned int flags) {
     fn_80252660((char *)object + 0x2B0, 2);
     ((safe_ptr<CActor> *)((char *)object + 0x2A4))->~safe_ptr();
 
-    *(void **)((char *)object + 0x260) = &lbl_802B5510;
+    *(void **)((char *)object + 0x260) = &__vt__13CStateMachine;
     alloc.alloc_byte = 0;
     fn_802525E8(alloc.pad_alloc, *(void **)((char *)vector + 0x4),
                 *(void **)((char *)vector + 0x8), &alloc.alloc_byte);

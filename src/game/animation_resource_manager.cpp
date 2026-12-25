@@ -23,7 +23,7 @@ void RegisterAnimationResource__21CResourceCacheManagerFUi();
 extern CMemoryManager* gResourceMemoryHeap;
 extern char lbl_802AA648[];         // virtual table of CAnimationPAKFileData
 extern char lbl_802AA6B0[];         // and of its base class
-extern char lbl_802AA608[];         // virtual table of CAnimationResourceManager
+extern char __vt__25CAnimationResourceManager[];         // virtual table of CAnimationResourceManager
 }
 
 class CAnimationResourceManager : public CResourceManager {
@@ -163,14 +163,14 @@ struct AnimationManagerWords {
 CAnimationResourceManager* fn_800AA388(void* storage, CMemoryManager* memory) {
     AnimationManagerWords* self = static_cast<AnimationManagerWords*>(storage);
     fn_80239928(self, memory, 1000, AsyncCallback__25CAnimationResourceManagerFPCvUiPv);
-    self->table = lbl_802AA608;
+    self->table = __vt__25CAnimationResourceManager;
     self->buffer = __nwa__FUiPCci(40960);
     return reinterpret_cast<CAnimationResourceManager*>(self);
 }
 
 // 0x800AA3E0 (84 bytes): __dt__25CAnimationResourceManagerFv
 void fn_800AA3E0(AnimationManagerWords* self, int flags) {
-    self->table = lbl_802AA608;
+    self->table = __vt__25CAnimationResourceManager;
     if (self->buffer)
         __builtin_vec_delete(self->buffer);
     fn_80239ABC(self, flags);

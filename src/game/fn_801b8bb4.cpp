@@ -9,7 +9,7 @@ int x_rand2__Fii(int, int);
 void MoveTowardsTarget__9CCreatureFf(void*, float);
 void Update__9CCreatureFf(void*, float);
 
-extern float lbl_8031EB70;
+extern float MAX_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_;
 
 extern const float lbl_80282938;
 extern const float lbl_8028293C;
@@ -86,7 +86,7 @@ player:
                 float tz = *(float*)(target + 80);
                 float dz = sz - tz;
                 float dx = sx - tx;
-                if (dx*dx + dz*dz <= lbl_8031EB70) {
+                if (dx*dx + dz*dz <= MAX_SLAP_ATTACK_DISTANCE_SQUARED__Q26Bosses18_unnamed_Yabu_cpp_) {
                     float value = *(float*)(timer + 12);
                     value = value < lbl_80282938 ? ComputeAngleBetween__13CAngleBetweenCFv(timer) : value;
                     if (value > lbl_80282940) {

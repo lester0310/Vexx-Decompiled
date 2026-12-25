@@ -4,7 +4,7 @@
 #include "game/creature_respawner.hpp"
 
 extern "C" {
-extern const void* const lbl_802CE2F0[];  // the method table of CAttachment
+extern const void* const __vt__11CAttachment[];  // the method table of CAttachment
 void fn_801E3794(int initialize, unsigned short priority);
 void __ct__6CActorFPCcPCcPCc_800BA2D4(CActor* self, const char* name, const char* className, const char* geometryFileName);
 void GetHotPoint__6CActorCFiR7matrix4(CActor*, int, matrix4&);
@@ -34,7 +34,7 @@ void CAttachment::Render() {
 extern "C" CAttachment* Make__11CAttachmentFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
     CAttachment* attachment = static_cast<CAttachment*>(operator new(616));
     __ct__6CActorFPCcPCcPCc_800BA2D4(attachment, name, className, geometryFileName);
-    SetMethodTable(attachment, lbl_802CE2F0);
+    SetMethodTable(attachment, __vt__11CAttachment);
     return attachment;
 }
 

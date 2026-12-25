@@ -5,8 +5,8 @@
 
 
 extern "C" {
-extern unsigned char lbl_80281D54[];
+extern unsigned char m_ModeHierarchy__Q26Bosses6CSumo2[];
 void *ModeHierarchy__Q26Bosses6CSumo2CFv() {
-    return lbl_80281D54;
+    return m_ModeHierarchy__Q26Bosses6CSumo2;
 }
 }

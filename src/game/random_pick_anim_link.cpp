@@ -54,22 +54,22 @@ void* GetNext__9CAnimLinkFv(void* self) {
 }
 // 0x8013046C (28 bytes): __ct__14CAnimLinkTokenFv — self-return keeps the destination
 // pseudo live so ProDG emits retail's mr r11,r3 base copy; stores go through
-// r11 in retail order [4] (lbl_802B1730) then [0].
-extern const char lbl_802B1730[];
+// r11 in retail order [4] (__vt__14CAnimLinkToken) then [0].
+extern const char __vt__14CAnimLinkToken[];
 
 void* __ct__14CAnimLinkTokenFv(void* self) {
     char* base = (char*)self;
-    *(void**)(base + 4) = (void*)lbl_802B1730;
+    *(void**)(base + 4) = (void*)__vt__14CAnimLinkToken;
     *(int*)base = 0;
     return self;
 }
 extern void __dt__9CAnimLinkFv(void*, int);
 
-// 0x80130488 (92 bytes): __dt__14CAnimLinkTokenFv — install lbl_802B1730 at +4,
+// 0x80130488 (92 bytes): __dt__14CAnimLinkTokenFv — install __vt__14CAnimLinkToken at +4,
 // release the link at +0 via __dt__9CAnimLinkFv(link, 3), then delete self
 // when flag & 1.
 void __dt__14CAnimLinkTokenFv(void* self, unsigned int flag) {
-    *(void**)((char*)self + 4) = (void*)lbl_802B1730;
+    *(void**)((char*)self + 4) = (void*)__vt__14CAnimLinkToken;
     void* link = *(void**)self;
     if (link != 0) {
         __dt__9CAnimLinkFv(link, 3);

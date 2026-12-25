@@ -395,10 +395,10 @@ CJinxedGame* _g_JinxedGame = 0;
 CLoadingScreen* lbl_802A78E0 = 0;
 const char* m_ShadowBitmapFileNames__11CJinxedGame[2] = {lbl_80274180, lbl_802741B0};  // shadow textures
 const char* m_ShadowMeshFileNames__11CJinxedGame[2] = {lbl_802741E0, 0};             // shadow meshes
-int lbl_802A78F4 = 0;                                        // the save slot used last
+int g_LastSavedGameIndex = 0;                                        // the save slot used last
 extern const char* SAVE_GAME_NAME_STRING;
 extern const char* lbl_802A78FC;
-extern const char* lbl_802A7900;
+extern const char* HeartString_2425;
 extern const char lbl_80272EA4[];
 extern const char lbl_80272EE0[];
 int lbl_8031CFB8;  // not used by this unit
@@ -408,7 +408,7 @@ GeometryEntry lbl_8031CFD8[3];
 double lbl_8031CFF0;
 double lbl_8031CFF8;
 int lbl_8031D000;
-extern int lbl_80320834[2];
+extern int m_ShadowMaterials__11CJinxedGame[2];
 extern CGeometry* m_ShadowMeshes__11CJinxedGame[2];
 
 extern const CreationInfo lbl_802734BC[71];
@@ -514,7 +514,7 @@ CJinxedGame::CJinxedGame() : CGame("Jinxed") {
     SetGlobalRenderFlags__5CGameFUi(this, 0x3030000);
     topmostLevel = -1;
     worldActor = new CWorldActor;
-    for (int i = 1; i >= 0; --i) lbl_80320834[i] = -1;
+    for (int i = 1; i >= 0; --i) m_ShadowMaterials__11CJinxedGame[i] = -1;
     fn_8024EF04(m_ShadowMeshes__11CJinxedGame, m_ShadowMeshes__11CJinxedGame + 2, 0);
     if (_g_pMaterialManager && _g_pMaterialManager->settings) _g_pMaterialManager->settings->unknown1060 = 75.0f;
     fn_800A470C(&particleMemory, fn_800A4668(0, 800, 0, 0), 1.0f);
@@ -524,8 +524,8 @@ CJinxedGame::CJinxedGame() : CGame("Jinxed") {
 CJinxedGame::~CJinxedGame() {
     fn_801A2C04();
     for (int i = 0; i < 2; ++i) {
-        CMaterialManager__DeleteMaterial(_g_pMaterialManager, lbl_80320834[i]);
-        lbl_80320834[i] = -1;
+        CMaterialManager__DeleteMaterial(_g_pMaterialManager, m_ShadowMaterials__11CJinxedGame[i]);
+        m_ShadowMaterials__11CJinxedGame[i] = -1;
     }
     for (int i = 0; i < 2; ++i) {
         CGeometry* mesh = m_ShadowMeshes__11CJinxedGame[i];
@@ -589,9 +589,9 @@ void Begin__11CJinxedGameFP13CGameSettings(CJinxedGame* self, CGameSettings* set
     for (int i = 0; i < 2; ++i) {
         const char* name = m_ShadowBitmapFileNames__11CJinxedGame[i];
         if (name)
-            lbl_80320834[i] = LoadImageFile__16CMaterialManagerFPCcPiPi(_g_pMaterialManager, DataFileName__5CGameCFPCc(_g_Game, name), 0, 0);
+            m_ShadowMaterials__11CJinxedGame[i] = LoadImageFile__16CMaterialManagerFPCcPiPi(_g_pMaterialManager, DataFileName__5CGameCFPCc(_g_Game, name), 0, 0);
         else
-            lbl_80320834[i] = -1;
+            m_ShadowMaterials__11CJinxedGame[i] = -1;
     }
     for (int i = 0; i < 2; ++i) m_ShadowMeshes__11CJinxedGame[i] = MakeGeometry(m_ShadowMeshFileNames__11CJinxedGame[i]);
     for (int i = 0; i < 3; ++i) {
@@ -701,15 +701,15 @@ void CJinxedGame__AssignMemoryUnitData(CJinxedGame* self, CMemoryUnitData& data)
             int slot = digit - '0';
             data.slot = slot;
             SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, 10), data.slot, 0, 0, 1, 0);
-            lbl_802A78F4 = slot;
+            g_LastSavedGameIndex = slot;
         } else {
-            data.slot = lbl_802A78F4;
+            data.slot = g_LastSavedGameIndex;
         }
         FillSavedGameBuffer__16CMascotSavedGameFv(self->savedGame);
         data.buffer = CMascotSavedGame__SavedGameBuffer(self->savedGame);
         if (data.operation == 1) {
             int hearts = GetHeartsCollectedFromSavedGameStream__16CMascotSavedGameFv(self->savedGame);
-            SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, lbl_802A78F4, hearts);
+            SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, g_LastSavedGameIndex, hearts);
         }
         if (CurrentMode() == 4 || CurrentMode() == 3) {
             char text[32];
@@ -730,15 +730,15 @@ void CJinxedGame__AssignMemoryUnitData(CJinxedGame* self, CMemoryUnitData& data)
     }
 }
 
-const char* lbl_802A7900 = "Hearts:";  // comes before the number of hearts in a file title
+const char* HeartString_2425 = "Hearts:";  // comes before the number of hearts in a file title
 
 // 0x80154EFC: CJinxedGame::HandleLoadDataComplete
 void HandleLoadDataComplete__11CJinxedGameFR15CMemoryUnitData(CJinxedGame* self, CMemoryUnitData& data) {
     if (data.file.compare(0, x_strlen(SAVE_GAME_NAME_STRING), SAVE_GAME_NAME_STRING) == 0) {
         ProcessSavedGameBuffer__16CMascotSavedGameFv(self->savedGame);
-        SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, 10), lbl_802A78F4, 0, 0, 1, 0);
+        SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, 10), g_LastSavedGameIndex, 0, 0, 1, 0);
         int hearts = GetHeartsCollectedFromSavedGameStream__16CMascotSavedGameFv(self->savedGame);
-        SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, lbl_802A78F4, hearts);
+        SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, g_LastSavedGameIndex, hearts);
     } else {
         ProcessOptionsSaveBuffer__16CMascotSavedGameFv(self->savedGame);
         unsigned char speakers = OSGetSoundMode();
@@ -783,9 +783,9 @@ void HandleCheckAvailableSpaceComplete__11CJinxedGameFR15CMemoryUnitData(CJinxed
                     SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, i, -1);
                 } else if (CurrentMode() != 2) {
                     x_std::string name(data.files[i].name);
-                    unsigned int position = name.rfind(lbl_802A7900, npos__Q25x_std6string);
+                    unsigned int position = name.rfind(HeartString_2425, npos__Q25x_std6string);
                     if (position != npos__Q25x_std6string) {
-                        int hearts = x_atoi__FPCc(name.substr(position + x_strlen(lbl_802A7900), npos__Q25x_std6string).data);
+                        int hearts = x_atoi__FPCc(name.substr(position + x_strlen(HeartString_2425), npos__Q25x_std6string).data);
                         SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, i, hearts);
                     } else {
                         SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, i, -1);
@@ -1194,7 +1194,7 @@ void SetSaveGamesHeartsChecked__11CJinxedGameFv(CJinxedGame*) {
 // 0x80156B54: CJinxedGame::ShadowMaterial
 int ShadowMaterial__11CJinxedGameCFi(CJinxedGame*, unsigned int shape) {
     int material = -1;
-    if (shape <= 1) material = lbl_80320834[shape];
+    if (shape <= 1) material = m_ShadowMaterials__11CJinxedGame[shape];
     return material;
 }
 

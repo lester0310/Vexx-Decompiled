@@ -100,8 +100,8 @@ inline bool isBetween(float value, float low, float high) {
 }
 
 extern "C" {
-extern const void* const lbl_802B10F0[];
-extern const void* const lbl_802B1148[];
+extern const void* const __vt__20COctreeCollisionPart[];
+extern const void* const __vt__20CSphereCollisionPart[];
 
 Vec3 SourcePosition__10CCollisionCFv(const Collision*);
 void link__t8safe_ptr1Z6CActorP6CActor(ActorPtr*, Actor*);
@@ -206,12 +206,12 @@ bool ContainsPoint__20COctreeCollisionPartCFRC7vector3(OctreePart* self, const V
 OctreePart* __ct__20COctreeCollisionPartFPC16CCollisionOctree(OctreePart* self, Octree* octree) {
     __ct__14CCollisionPartFQ214CCollisionPart8KindType(self, 4);
     self->octree = octree;
-    self->table = lbl_802B10F0;
+    self->table = __vt__20COctreeCollisionPart;
     return self;
 }
 
 void __dt__20COctreeCollisionPartFv(OctreePart* self, int flags) {
-    self->table = lbl_802B10F0;
+    self->table = __vt__20COctreeCollisionPart;
     __dt__14CCollisionPartFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
@@ -288,7 +288,7 @@ int FindCollision__20CSphereCollisionPartCFR10CCollisionRC7vector3RC7vector3f(Co
 
 SpherePart* __ct__20CSphereCollisionPartFv(SpherePart* self) {
     __ct__14CCollisionPartFQ214CCollisionPart8KindType(self, 1);
-    self->table = lbl_802B1148;
+    self->table = __vt__20CSphereCollisionPart;
     self->isSphere = 1;
     self->radii.Set(1.0f, 1.0f, 1.0f);
     return self;

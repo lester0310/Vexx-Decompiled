@@ -118,7 +118,7 @@ extern "C" {
 extern int lbl_8031EB24;       // set once lbl_8031EB20 is initialised
 extern float lbl_8031EB20;     // squared leash distance
 extern safe_ptr m_pCitadelRegion__Q26Bosses9CBaseYabu;  // anchor actor
-extern const char* lbl_802A7C9C;
+extern const char* EXPLODE_CAUSE_NAME__Q26Bosses18_unnamed_Yabu_cpp_;
 
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const safe_ptr*);
 void link__t8safe_ptr1Z6CActorP6CActor(safe_ptr*, CActor*);
@@ -146,7 +146,7 @@ extern "C" void Update__Q36Bosses12CNormalYabu216CYabuBigFireballFf(CActor* self
         lbl_8031EB24 = 1;
     }
     if ((self->m_anchored || self->m_overshoot) && DistanceSquared(self, __cl__Ct8safe_ptr1Z6CActor(&m_pCitadelRegion__Q26Bosses9CBaseYabu)) > lbl_8031EB20) {
-        self->OnEvent(6, self, lbl_802A7C9C);
+        self->OnEvent(6, self, EXPLODE_CAUSE_NAME__Q26Bosses18_unnamed_Yabu_cpp_);
     } else {
         if (self->m_target) {
             if (self->m_overshoot || DistanceSquared(self, self->m_target) < Square(5.0f)) {

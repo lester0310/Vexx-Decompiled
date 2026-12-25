@@ -162,7 +162,7 @@ extern "C" {
 int Load__Q25CMesh11CAnimationsFPC20CStreamFileNamesListP5CMesh(MeshAnimations* self, const StreamNames* names, MeshState* mesh);
 void fn_800FB650(StreamRequest* self);
 void fn_800FB78C(FileToken* self);
-extern int lbl_802A6288;
+extern int gMorphResourceManager;
 extern int (*_STDIO_FileExists)(const char*);
 void reserve__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUi(StreamVector* self, int count);
 void reserve__Q25x_std32vector_s_Q25x_std12allocator_s__FUi(IndexVector* self, int count);
@@ -208,11 +208,11 @@ int Load__Q25CMesh11CAnimationsFPC20CStreamFileNamesListP5CMesh(MeshAnimations* 
             if ((*names)[i].hasMorph()) {
                 const char* morph = DataFileName__5CGameCFPCc(_g_Game, (*names)[i].morphName());
                 GetDataFileName__5CGameCFPCcPc(_g_Game, morph, path);
-                if (FindResource__40TResourceManager_Q25Morph12CMorphStream_CFPCc(lbl_802A6288, path) || fileExists(path)) {
-                    push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(&self->morphs, LoadResource__40TResourceManager_Q25Morph12CMorphStream_FPCc(lbl_802A6288, path));
+                if (FindResource__40TResourceManager_Q25Morph12CMorphStream_CFPCc(gMorphResourceManager, path) || fileExists(path)) {
+                    push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(&self->morphs, LoadResource__40TResourceManager_Q25Morph12CMorphStream_FPCc(gMorphResourceManager, path));
                     push_back__Q25x_std32vector_s_Q25x_std12allocator_s__FRCs(&self->morphIndex, self->morphs.size() - 1);
                     MorphRequest* request = new MorphRequest(mesh, i);
-                    SetResourceCallback__40TResourceManager_Q25Morph12CMorphStream_F39TResourceHandle_Q25Morph12CMorphStream_PFPv_vPv(lbl_802A6288, self->morphs.back(), fn_800FB78C, request);
+                    SetResourceCallback__40TResourceManager_Q25Morph12CMorphStream_F39TResourceHandle_Q25Morph12CMorphStream_PFPv_vPv(gMorphResourceManager, self->morphs.back(), fn_800FB78C, request);
                 } else {
                     LogWarning__5CGameFPCce(_g_Game, "Could not load MorphStream: '%s' [%d]\n", path, i);
                     push_back__Q25x_std32vector_s_Q25x_std12allocator_s__FRCs(&self->morphIndex, -1);

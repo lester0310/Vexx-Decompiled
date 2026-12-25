@@ -14,12 +14,12 @@ inline vector3 operator-(const vector3& a, const vector3& b) { return vector3(a.
 inline float Dot(const vector3& a, const vector3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 
 // A path follower without a kind has no properties.
-extern const CProperty lbl_8026CAF8[] = {{0, 0, 0, 0}};
+extern const CProperty m_MemberProperties__13CPathFollower[] = {{0, 0, 0, 0}};
 extern const char lbl_8026CB08[] = "Could not find path named: '%s'";
 
 inline int CPathFollower::ParseBaseProperty(CTextFileParser& parser) {
     int found = 0;
-    if (parser.GetProperty(this, lbl_8026CAF8))
+    if (parser.GetProperty(this, m_MemberProperties__13CPathFollower))
         found = 1;
     return found;
 }

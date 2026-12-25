@@ -35,7 +35,7 @@ void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(CActor* self, int se
 void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(CActor* self, int setting);
 extern CGame* _g_Game;
 extern const TypeInfo lbl_802A6388; // CBlendedCamera
-extern const TypeInfo lbl_802A63C0; // CCameraBehavior
+extern const TypeInfo m_dynamic_cast_info__15CCameraBehavior; // CCameraBehavior
 }
 
 inline float Smallest(float a, float b) { return a <= b ? a : b; }

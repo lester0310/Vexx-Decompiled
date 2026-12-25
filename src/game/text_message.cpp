@@ -293,7 +293,7 @@ struct Widget {
 };
 extern "C" {
 void SetTimer__6CActorFf(Actor*, float);
-extern const char lbl_802ADCE8[], lbl_802AE630[];
+extern const char lbl_802ADCE8[], __vt__17CCommonSelectMenu[];
 }
 struct TextMessageList { int allocator; Widget **first, **last, **capacity; };
 extern "C" {
@@ -307,7 +307,7 @@ void __dt__7CWidgetFv(Widget* self, int flags);
 void* __ct__7CWidgetFUiPCc(void*, unsigned, const char*);
 Widget* __ct__12CTextMessageFPCcffiffii(Widget* self, const char* text, float seconds, float scale, int color, float x, int horizontal, float y, int vertical) {
     __ct__7CWidgetFUiPCc(self, 0x400000, text);
-    self->methods = lbl_802AE630;
+    self->methods = __vt__17CCommonSelectMenu;
     if (seconds >= 0.0f) SetTimer__6CActorFf((Actor*)self, seconds);
     float across, down;
     switch (horizontal) {
@@ -337,7 +337,7 @@ extern const float lbl_8026A034[] = {0.0f, -0.5f, -1.0f};
 
 // 0x800EEC48 CTextMessage::~CTextMessage
 void __dt__17CCommonSelectMenuFv(Widget* self, int flags) {
-    self->methods = lbl_802AE630;
+    self->methods = __vt__17CCommonSelectMenu;
     if (lbl_802A6328) {
         Widget* message = self;
         Widget** found = fn_80245260(lbl_802A6328->first, lbl_802A6328->last, &message);

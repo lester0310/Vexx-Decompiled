@@ -248,7 +248,7 @@ struct UpdatedPlayer : PlayerVirtuals {
 extern "C" {
 extern const Vec3 m_ZeroVector__6CActor;
 extern JinxedGame* _g_JinxedGame;
-extern int lbl_802A7A10;            // whether the player ever moved fast
+extern int bWasFast_2542;            // whether the player ever moved fast
 extern char lbl_80309C0C[];         // on-screen debug output
 float x_sqrt__Ff(float);
 float x_atan2__Fff(float, float);
@@ -385,7 +385,7 @@ void Update__13CPlayerObjectFf(UpdatedPlayer* self, float dt) {
     if (self->V98() > 0.0f)
         self->V99(self->V98() - dt * 5.0f);
     sym_CPlayerObject_AddNoise(self, GetModeData__13CPlayerObjectCF13eMascotAIMode(self, self->ModeId())->noise);
-    lbl_802A7A10 = Square(self->Velocity().x) + Square(self->Velocity().z) > Square(5.9f) || lbl_802A7A10;
+    bWasFast_2542 = Square(self->Velocity().x) + Square(self->Velocity().z) > Square(5.9f) || bWasFast_2542;
     self->slideSpeed = Length(self->Velocity() - self->groundNormal * Dot(self->Velocity(), self->groundNormal));
 
     CheckForCarriedActorDisappearing__13CPlayerObjectFv(self);

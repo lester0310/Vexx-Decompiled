@@ -288,7 +288,7 @@ Handle loadHandle(ResourceTable* table, const char* source) { \
 }
 
 extern "C" {
-extern void (*lbl_802A6758)();
+extern void (*_STDIO_Synchronize)();
 void x_printf__FPCce(const char*, ...);
 }
 
@@ -306,7 +306,7 @@ void wait(ResourceTable* self, unsigned int index) { \
             ResourceEntry entry = current; \
             return; \
         } \
-        lbl_802A6758(); \
+        _STDIO_Synchronize(); \
     } \
 }
 

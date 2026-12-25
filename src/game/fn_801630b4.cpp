@@ -1,6 +1,6 @@
 extern "C" {
 extern void* m_EmptyData__Q25x_std6string;
-extern void* lbl_802B3E00;
+extern void* __vt__30CLinkEventToDisplayJinxMessage;
 extern const float lbl_80276A50;
 
 void __ct__10CLinkEventFv(void*);
@@ -22,7 +22,7 @@ struct TargetClass {
 
 TargetClass* __ct__30CLinkEventToDisplayJinxMessageFv(TargetClass* self) {
     __ct__10CLinkEventFv(self);
-    self->vtable = &lbl_802B3E00;
+    self->vtable = &__vt__30CLinkEventToDisplayJinxMessage;
     self->str_data = m_EmptyData__Q25x_std6string;
     __ct__7CTextIdFv(&self->sub_38);
     self->field_44 = 1;

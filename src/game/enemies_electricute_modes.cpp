@@ -6,7 +6,7 @@
 extern "C" {
 // 0x801C20CC (104 bytes)
 void __dt__9CBlastBugFv(ElectricuteTable* self, int flags) {
-    self->table = lbl_802C0D90;
+    self->table = __vt__9CBlastBug;
     destroyPointer(&self->lightning, 2);
     destroyPointer(&self->partner, 2);
     destroyPointer(&self->view.actor, 2);
@@ -17,7 +17,7 @@ void __dt__9CBlastBugFv(ElectricuteTable* self, int flags) {
 ElectricuteTable* Make__9CBlastBugFPCcPCcPCc(int type, int name, int file) {
     ElectricuteTable* self = static_cast<ElectricuteTable*>(operator new(1456));
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
-    self->table = lbl_802C0D90;
+    self->table = __vt__9CBlastBug;
     PlayerAngle& view = self->view;
     constructPointer(&view.actor, 0);
     view.angle = -1.0f;
@@ -61,7 +61,7 @@ void End__9CBlastBugFv(Electricute* self) {
 // 0x801C2308 (104 bytes)
 int ParseProperty__9CBlastBugFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80282ED4) != 0)
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &MemberProperties__9CBlastBug) != 0)
         parsed = 1;
     else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;
@@ -70,12 +70,12 @@ int ParseProperty__9CBlastBugFR15CTextFileParser(Creature* self, TextFileParser*
 
 // 0x801C2370 (12 bytes)
 const char* ModeTable__9CBlastBugCFv() {
-    return lbl_80282EA4;
+    return m_ModeTable__9CBlastBug;
 }
 
 // 0x801C237C (12 bytes)
 const char* ModeHierarchy__9CBlastBugCFv() {
-    return lbl_80282E9C;
+    return m_ModeHierarchy__9CBlastBug;
 }
 
 // 0x801C2388 (156 bytes)

@@ -92,7 +92,7 @@ extern "C" {
     extern matrix4 lbl_802E7AE8;
     extern matrix4 lbl_802E7B28;
     extern Color lbl_802E7B68;
-    extern unsigned int lbl_802E7B6C;
+    extern unsigned int s_DrawMode;
     extern int _s_bEND_FogLocked;
     extern int lbl_802E7B74;
     extern int lbl_802E7B78;
@@ -213,7 +213,7 @@ extern "C" {
 
 int fn_80011A48(void)
 {
-    lbl_802E7B6C = 0;
+    s_DrawMode = 0;
     lbl_802E7AE8.Identity();
     lbl_802E7B28.Identity();
     lbl_802E7B68.r = 255;
@@ -262,7 +262,7 @@ void DRAW_SetMode__FUi(unsigned int flags)
     int condA = 0;
     if ((flags & 0x30000) == 0x30000) condA = 1;
     int condB = 1;
-    lbl_802E7B6C = flags;
+    s_DrawMode = flags;
     if ((flags & 0x3000) == 0x3000) {
         condB = 0;
     }
@@ -286,7 +286,7 @@ void DRAW_SetMode__FUi(unsigned int flags)
 
     GXSetCullMode(0);
 
-    if ((lbl_802E7B6C & 0x300) == 0x300) {
+    if ((s_DrawMode & 0x300) == 0x300) {
         if (!ENG_GetAlphaBlendEnable()) {
             GXSetNumChans(1);
             GXSetNumTexGens(1);
@@ -336,7 +336,7 @@ void fn_80012200(int primType, int count, const vector3* verts, const Color* col
 {
     matrix4 savedProj;
 
-    if ((lbl_802E7B6C & 3) == 3) {
+    if ((s_DrawMode & 3) == 3) {
         ENG_GetProjection__FR7matrix4(&savedProj);
         int w, h;
         ENG_GetResolution__FRiRi(w, h);
@@ -373,7 +373,7 @@ void fn_80012200(int primType, int count, const vector3* verts, const Color* col
     GXBegin(primType, 7, (unsigned short)count);
 
     if (colors) {
-        if ((lbl_802E7B6C & 3) == 3) {
+        if ((s_DrawMode & 3) == 3) {
             for (int i = 0; i < count; i++) {
                 const vector3* v = &verts[i];
                 const Color* col = &colors[i];
@@ -390,7 +390,7 @@ void fn_80012200(int primType, int count, const vector3* verts, const Color* col
             }
         }
     } else {
-        if ((lbl_802E7B6C & 3) == 3) {
+        if ((s_DrawMode & 3) == 3) {
             for (int i = 0; i < count; i++) {
                 const vector3* v = &verts[i];
                 float z = ClampMapZ(v->Z);
@@ -404,7 +404,7 @@ void fn_80012200(int primType, int count, const vector3* verts, const Color* col
         }
     }
 
-    if ((lbl_802E7B6C & 3) == 3) {
+    if ((s_DrawMode & 3) == 3) {
         GXSetProjection(&savedProj, 0);
         GXSetCurrentMtx(18);
         ENG_SetViewport__Fiiii(lbl_802E7B74, lbl_802E7B78, lbl_802E7B7C, lbl_802E7B80);
@@ -415,7 +415,7 @@ void fn_80012624(int primType, int count, const vector3* verts, const Color* col
 {
     matrix4 savedProj;
 
-    if ((lbl_802E7B6C & 3) == 3) {
+    if ((s_DrawMode & 3) == 3) {
         ENG_GetProjection__FR7matrix4(&savedProj);
         int w, h;
         ENG_GetResolution__FRiRi(w, h);
@@ -465,7 +465,7 @@ void fn_80012624(int primType, int count, const vector3* verts, const Color* col
     GXSetChanCtrl(4, 0, 0, (colors != 0) ? 1 : 0, 0, 0, 2);
     GXBegin(primType, 7, (unsigned short)count);
 
-    if ((lbl_802E7B6C & 3) == 3) {
+    if ((s_DrawMode & 3) == 3) {
         for (int i = 0; i < count; i++) {
             float offX = (float)lbl_802E7B84;
             float offY = (float)lbl_802E7B88;
@@ -498,7 +498,7 @@ void fn_80012624(int primType, int count, const vector3* verts, const Color* col
         }
     }
 
-    if ((lbl_802E7B6C & 3) == 3) {
+    if ((s_DrawMode & 3) == 3) {
         GXSetProjection(&savedProj, 0);
         GXSetCurrentMtx(18);
         ENG_SetViewport__Fiiii(lbl_802E7B74, lbl_802E7B78, lbl_802E7B7C, lbl_802E7B80);
@@ -510,7 +510,7 @@ void fn_80012AD8(Color c, float x, float y, float z, float w, float h, float u0,
     matrix4 savedProj;
     vector3 pts[4];
 
-    if ((lbl_802E7B6C & 3) == 3) {
+    if ((s_DrawMode & 3) == 3) {
         ENG_GetProjection__FR7matrix4(&savedProj);
         int resW, resH;
         ENG_GetResolution__FRiRi(resW, resH);
@@ -581,7 +581,7 @@ void fn_80012AD8(Color c, float x, float y, float z, float w, float h, float u0,
     GXColor4u8(c.r, c.g, c.b, c.a);
     GXTexCoord2f32(u0, v1);
 
-    if ((lbl_802E7B6C & 3) == 3) {
+    if ((s_DrawMode & 3) == 3) {
         GXSetProjection(&savedProj, 0);
         GXSetCurrentMtx(18);
         ENG_SetViewport__Fiiii(lbl_802E7B74, lbl_802E7B78, lbl_802E7B7C, lbl_802E7B80);
@@ -593,7 +593,7 @@ void fn_80013184(Color c0, Color c1, Color c2, Color c3, float x, float y, float
     matrix4 savedProj;
     vector3 pts[4];
 
-    if ((lbl_802E7B6C & 3) == 3) {
+    if ((s_DrawMode & 3) == 3) {
         ENG_GetProjection__FR7matrix4(&savedProj);
         int resW, resH;
         ENG_GetResolution__FRiRi(resW, resH);
@@ -658,7 +658,7 @@ void fn_80013184(Color c0, Color c1, Color c2, Color c3, float x, float y, float
     GXPosition3f32(pts[3].X, pts[3].Y, pts[3].Z);
     GXColor4u8(c2.r, c2.g, c2.b, c2.a);
 
-    if ((lbl_802E7B6C & 3) == 3) {
+    if ((s_DrawMode & 3) == 3) {
         GXSetProjection(&savedProj, 0);
         GXSetCurrentMtx(18);
         ENG_SetViewport__Fiiii(lbl_802E7B74, lbl_802E7B78, lbl_802E7B7C, lbl_802E7B80);
@@ -785,10 +785,10 @@ void fn_800137F8(int p0, int p1, int p2, float z, float alpha, int p3, int p4, i
     }
 
     ENG_Set2DClipArea__Fiiii(0, 0, w, h);
-    unsigned int savedFlags = lbl_802E7B6C;
-    lbl_802E7B6C = (savedFlags & ~4U) | 3;
+    unsigned int savedFlags = s_DrawMode;
+    s_DrawMode = (savedFlags & ~4U) | 3;
     fn_80012624(144, 6, verts, (const Color*)colors, uvs, 0);
-    lbl_802E7B6C = savedFlags;
+    s_DrawMode = savedFlags;
 
     DRAW_SetMode__FUi(0x05533335U);
     ENG_Set2DClipArea__Fiiii(clipL, clipT, clipR, clipB);

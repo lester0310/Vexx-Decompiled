@@ -16,8 +16,8 @@ public:
 
 extern "C" {
 extern const TypeInfo lbl_802A6468;
-extern const void* const lbl_802B0CE8[];  // virtual functions
-extern const char lbl_8026DCB0[];         // properties
+extern const void* const __vt__21CCameraVectorBehavior[];  // virtual functions
+extern const char MemberProperties__21CCameraVectorBehavior[];         // properties
 extern const float lbl_8026DCF8;          // 0.0
 extern const float lbl_8026DCFC;          // -5.0
 extern const float lbl_8026DD08;          // 0.0
@@ -60,7 +60,7 @@ void CCameraVectorBehavior_Update(CCameraVectorBehavior* self, float dt) {
 const TypeInfo* fn_8011A768() { return &lbl_802A6468; }
 
 void fn_8011A774(CCameraVectorBehavior* self, int flags) {
-    SetVirtualFunctions(self, lbl_802AFC40);
+    SetVirtualFunctions(self, __vt__15CCameraBehavior);
     __dt__6CActorFv(self, flags);
 }
 
@@ -76,7 +76,7 @@ void Initialize__21CCameraVectorBehaviorFv(CCameraVectorBehavior* self);
 
 void* __ct__21CCameraVectorBehaviorFPCcPCcPCc(CCameraVectorBehavior* self, const char* a, const char* b, const char* c) {
     __ct__15CCameraBehaviorFPCcPCcPCc(self, a, b, c);
-    SetVirtualFunctions(self, lbl_802B0CE8);
+    SetVirtualFunctions(self, __vt__21CCameraVectorBehavior);
     Initialize__21CCameraVectorBehaviorFv(self);
     return self;
 }
@@ -96,7 +96,7 @@ void Setup__21CCameraVectorBehaviorFv(CCameraVectorBehavior* self) {
 
 int ParseProperty__21CCameraVectorBehaviorFR15CTextFileParser(CCameraVectorBehavior* self, CTextFileParser* parser) {
     int found = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026DCB0))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__21CCameraVectorBehavior))
         found = 1;
     else if (ParseProperty__15CCameraBehaviorFR15CTextFileParser(self, parser))
         found = 1;

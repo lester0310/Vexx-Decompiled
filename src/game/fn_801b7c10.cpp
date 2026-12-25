@@ -6,9 +6,9 @@ extern "C" {
 extern float lbl_8028252C;
 extern const float lbl_80282530;
 extern const float lbl_80282534;
-extern char lbl_802BE0B0[];
-extern char lbl_802BF200[];
-extern char lbl_802C06E8[];
+extern char __vt__Q26Bosses12CNormalYabu1[];
+extern char __vt__Q26Bosses15CBaseNormalYabu[];
+extern char __vt__Q26Bosses9CBaseYabu[];
 
 void __ct__9CCreatureFPCcPCcPCc(void* self);
 void fn_80254CC8(void* self, void* scratch);
@@ -20,7 +20,7 @@ void* __ct__Q26Bosses15CBaseNormalYabuFPCcPCcPCc(void* self) {
     char* p = static_cast<char*>(self);
 
     __ct__9CCreatureFPCcPCcPCc(self);
-    *(void**)(p + 0x260) = lbl_802C06E8;
+    *(void**)(p + 0x260) = __vt__Q26Bosses9CBaseYabu;
 
     short buf[6];
     short* bp = buf;
@@ -30,7 +30,7 @@ void* __ct__Q26Bosses15CBaseNormalYabuFPCcPCcPCc(void* self) {
     int zero = 0;
     int one = 1;
     int neg = -1;
-    *(void**)(p + 0x260) = lbl_802BF200;
+    *(void**)(p + 0x260) = __vt__Q26Bosses15CBaseNormalYabu;
     *(int*)(p + 0x5C8) = zero;
     *(char*)(p + 0x3AF) = zero;
     *(char*)(p + 0x3B3) = one;
@@ -51,7 +51,7 @@ void* __ct__Q26Bosses15CBaseNormalYabuFPCcPCcPCc(void* self) {
     *(int*)(p + 0x608) = zero;
     *(int*)(p + 0x60C) = zero;
     *(int*)(p + 0x44) = flags;
-    *(void**)(p + 0x260) = lbl_802BE0B0;
+    *(void**)(p + 0x260) = __vt__Q26Bosses12CNormalYabu1;
 
     __ct__17safe_ptr_6CActor_FP6CActor(p + 0x610, 0);
     __t8safe_ptr1Z6CActor(p + 0x61C);

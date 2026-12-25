@@ -162,7 +162,7 @@ const void* ModeTable__6CSliphCFv() {
 
 // 0x801DF960 (12 bytes)
 const void* ModeHierarchy__6CSliphCFv() {
-    return lbl_80285D6C;
+    return m_ModeHierarchy__6CSliph;
 }
 
 // 0x801DF96C (32 bytes)
@@ -347,7 +347,7 @@ void ExitAttack7__6CSliphFR6CActor() {
 
 // 0x801DFDEC (48 bytes)
 void __dt__6CSliphFv(HiderTable* self, int) {
-    self->table = lbl_802CB410;
+    self->table = __vt__6CSliph;
     __dt__9CCreatureFv(reinterpret_cast<CreatureTable*>(self));
 }
 }

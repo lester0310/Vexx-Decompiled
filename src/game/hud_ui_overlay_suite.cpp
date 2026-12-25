@@ -268,8 +268,8 @@ struct CGame {
 
 extern "C" {
 extern CGame* _g_Game;
-extern void* lbl_802D2448[];
-extern void* lbl_802D2768[];
+extern void* __vt__9CBackdrop[];
+extern void* __vt__4CHUD[];
 extern const float lbl_80289CCC;
 CActor* __ct__6CActorFPCcPCcPCc_800BA2D4(CActor*, const char*, const char*, const char*);
 void __dt__6CActorFv(CActor*, int);
@@ -286,14 +286,14 @@ extern "C" {
 // 0x80208A08: constructor of CBackdrop
 CActor* __ct__9CBackdropFPCcPCcPCc(CActor* self, const char* name, const char* type, const char* path) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, type, path);
-    SetTable(self, lbl_802D2448);
+    SetTable(self, __vt__9CBackdrop);
     Initialize__9CBackdropFv(self);
     return self;
 }
 
 // 0x80208A4C: destructor
 void __dt__9CBackdropFv(CActor* self, int flags) {
-    SetTable(self, lbl_802D2448);
+    SetTable(self, __vt__9CBackdrop);
     Initialize__9CBackdropFv(self);
     __dt__6CActorFv(self, flags);
 }
@@ -428,7 +428,7 @@ bool RemoveSprite__4CHUDFPC13CScreenSprite(CHUD* self, const CScreenSprite* spri
 // 0x80208E2C: constructor
 CHUD* __ct__4CHUDFPC7CCamera(CHUD* self, CCamera* camera) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, "[Hud]", 0, 0);
-    SetTable(self, lbl_802D2768);
+    SetTable(self, __vt__4CHUD);
     __ct__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__FRCQ25x_std27allocator_P13CScreenSprite_(self->Sprites(), x_std::allocator());
     fn_80208EF4(self);
     self->camera = camera;
@@ -438,7 +438,7 @@ CHUD* __ct__4CHUDFPC7CCamera(CHUD* self, CCamera* camera) {
 
 // 0x80208EA0: destructor
 void __dt__4CHUDFv(CHUD* self, int flags) {
-    SetTable(self, lbl_802D2768);
+    SetTable(self, __vt__4CHUD);
     fn_80208EF4(self);
     __dt__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(self->Sprites(), 2);
     __dt__6CActorFv(self, flags);
@@ -740,7 +740,7 @@ public:
 
 extern "C" {
 extern void* lbl_802D2A80[];
-extern ResourceTable* lbl_802A6288;
+extern ResourceTable* gMorphResourceManager;
 extern MaterialManager* _g_pMaterialManager;
 extern int (*_STDIO_FileExists)(const char*);
 void ReportSeriousError__5CGameFPCce(CGame*, const char*, ...);
@@ -1395,8 +1395,8 @@ void LoadMorphExpressionStreams__16CDynamicMeshBaseFPC20CStreamFileNamesList(CDy
     for (int i = 0; i < count; ++i) {
         char path[260];
         GetDataFileName__5CGameCFPCcPc(_g_Game, FileAt(*files, i).name, path);
-        if (FindResource__40TResourceManager_Q25Morph12CMorphStream_CFPCc(lbl_802A6288, path) || _STDIO_FileExists(path))
-            push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(&self->resource->morphs, LoadResource__40TResourceManager_Q25Morph12CMorphStream_FPCc(lbl_802A6288, path));
+        if (FindResource__40TResourceManager_Q25Morph12CMorphStream_CFPCc(gMorphResourceManager, path) || _STDIO_FileExists(path))
+            push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(&self->resource->morphs, LoadResource__40TResourceManager_Q25Morph12CMorphStream_FPCc(gMorphResourceManager, path));
         else
             LogWarning__5CGameFPCce(_g_Game, "Could not load MorphExpression: '%s' [%d]\n", path, i);
     }
