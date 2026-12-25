@@ -3,7 +3,8 @@
 
 usage: python3 tools/match/check.py UNIT [MAX] [FUNCTION ...]
 With MAX, also print the differences of functions with at most MAX different instructions, and of the named functions.
-R is retail, O is ours. Names of relocated symbols are not compared here; verify_unit.py does that.
+R is retail, O is ours. A function with a wrong branch target or a call to another function is not exact.
+Constants are not compared here: run constants.py.
 """
 import difflib, os, re, subprocess, sys
 sys.path.insert(0,'tools/draft')
@@ -30,5 +31,10 @@ r=subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__
 # a function with a wrong branch target is not exact
 wrong={l.split(' 0x')[0] for l in r.split('\n')[:-1]}-{x.rsplit(':',2)[0] for x in bad}
 bad+=[f'{f}:{len(a.get(f,[]))}:branch' for f in sorted(wrong)]
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
+import calls
+other=calls.sort(u)[0]
+bad+=[f'{f}:{len(a.get(f,[]))}:call' for f in sorted({c[0] for c in other}-{x.rsplit(':',2)[0] for x in bad})]
 print(len(a)-len(bad),'of',len(a),'exact');print(' '.join(bad))
 if r: print('WRONG BRANCH TARGETS (branches.py):',r[:1500])
+for f,k,x,y in other[:15]: print('WRONG CALL (calls.py):',f,'instruction',k,'retail',x,'ours',y)
