@@ -2,8 +2,8 @@
 unit: game/actor_collision_response
 symbol: CActor (42 functions, 0x800BA00C-0x800C23E4)
 status: near-match
-score: 39/40
-updated: 2026-12-24
+score: 40/40
+updated: 2026-12-25
 levers: [mps-float, constant-from-inline-function, inline-clear, cross-jump]
 ---
 
@@ -11,7 +11,7 @@ levers: [mps-float, constant-from-inline-function, inline-clear, cross-jump]
 
 ## Summary
 
-The core of `CActor`: construction, setup, the update of one frame, movement and the response to collisions. 39 of 40 functions are exact (`Update__6CActorFf` is open).
+The core of `CActor`: construction, setup, the update of one frame, movement and the response to collisions. All 40 functions are exact. The unit still needs its constants (`.rodata`) for promotion.
 The unit needs `-mps-float`. The types are in `src/game/actor_collision_response.hpp`; most member names are inferred from their use.
 
 ## Attempts
@@ -76,10 +76,15 @@ The unit needs `-mps-float`. The types are in `src/game/actor_collision_response
   - So the end of an inline function, a destructor at the scope end and a folded `else` do NOT keep the two end labels apart. Only an instruction that is dead later does: besides the four forms of pass 2,
     `isTurned = TurnFreely(*this, angles, isTurned);` (an inline function that returns `isFree`; the dead store of the result stands after its last label) gives 1 of 1599 (`addi r5,r1,4128` for `mr r5,r27`, from the reference parameter).
     That is the same guess as `isTurned = 1;` and is not in the source. The decision asked for in pass 2 is still open.
+- 2026-12-25 (check after the naming phase): `Update__6CActorFf` 13 to 0 of 1599, 40 of 40 exact, same order; the 10 "different" constants are other names for the same addresses. Approved by the project owner on 2026-12-25 and merged.
+  - `Turn` returns `int` (its definition in `actor_hierarchy_behavior_suite`, and PS2), but this unit declared it `void`. With the right type: `int turned = Turn(...); if (isFree) SetCollides(1); isTurned = turned;` gives 0.
+  - It is still a guess: nothing reads `isTurned` after that, and PS2 does not keep the result of `Turn`. But the value is real, not an invented constant, and a port can keep or drop the line.
+  - Measured with the `int` type: result unused, `isTurned = Turn(...)` or `|=` directly: 13. `if (turned) isTurned = 1;` after the restore: 2. An inline function that returns the result: 14, or 1 with `isTurned = ` in front.
+  - Without effect in other open functions: `insert` (`fn_80225FB4`) returning its iterator in `UpdateRegularActors` (1; `it = insert(...)` 34 to 37), `AddSimpleEffect` returning `int` in `SpawnParticle` (4).
 
 ## Blockers
 
-- `Update__6CActorFf` (1599 instructions): 13 different since Fable pass 2 (see Attempts; only the `m_specialties` places, cause known, needs a decision). Older text: 34 instructions of real difference; `check.py` shows 213 because our frame is 16 bytes larger. What differs:
+- `Update__6CActorFf`: exact since 2026-12-25 (see Attempts). Older text: 34 instructions of real difference; `check.py` shows 213 because our frame is 16 bytes larger. What differs:
   - Frame 4536, retail 4520. A slot of 12 bytes too many: the temporary of the first `Angles()` in the platform block is at r1+4160, retail 4144.
     Everything after it moves. The slot is free with both `operator*` statements of the push block removed, or with the local `push` removed.
     Best idea: find what the unused local `push` is in the original (retail stores 0, then `m_vector296`, and never reads it).
