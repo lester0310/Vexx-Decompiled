@@ -151,6 +151,7 @@ void CActorSpecialties::AddSpin() {
     }
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CActorSpecialties::AddBounce(const CBounce& bounce) {
     if (!m_bounce.Get()) {
         m_bounce.Set(lbl_802A6354);
@@ -162,6 +163,7 @@ void CActorSpecialties::AddBounce(const CBounce& bounce) {
     }
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CActorSpecialties::AddDamage(const CDamageBehaviour& damage) {
     if (!m_damage.Get()) {
         m_damage.Set(lbl_802A6358);
@@ -173,6 +175,7 @@ void CActorSpecialties::AddDamage(const CDamageBehaviour& damage) {
     }
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CActorSpecialties::AddPlatform(const CPlatformBehaviour& platform) {
     if (!m_platform.Get()) {
         m_platform.Set(lbl_802A635C);

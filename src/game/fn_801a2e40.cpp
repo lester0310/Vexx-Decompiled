@@ -7,7 +7,7 @@ int fn_800D2424(CPlayerObject*);
 void* fn_800D5F8C(void*);
 void fn_800D0570(void*, void*);
 
-void fn_801A2E40(char* self) {
+void Setup__19CTextMessageHandlerFv(char* self) {
     Setup__6CActorFv(self);
     *(unsigned char*)(self + 0x73) = 2;
     void* level = *(void**)(self + 0x58);

@@ -18,6 +18,7 @@ extern const GXColorS10 lbl_802896C0 = { -90, 0, -114, 135 };  // the offsets of
 }
 
 // 0x80207100 (432 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void THPDrawEnd() {
     GXSetZMode(1, 7, 0);
     GXSetBlendMode(0, 1, 0, 15);
@@ -44,6 +45,7 @@ void THPDrawEnd() {
 }
 
 // 0x802072B0 (1260 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void THPDrawBegin(const GXRenderModeObj* mode) {
     int width = mode->fbWidth;
     int height = mode->efbHeight;
@@ -121,6 +123,7 @@ static inline void GXTexCoord(u16 u, u16 v) {
 }
 
 // 0x8020779C (476 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void THPDrawFrame(void* y, void* u, void* v, short left, short top, short textureWidth, short textureHeight, short width,
                   short height) {
     GXTexObj textureY, textureU, textureV;

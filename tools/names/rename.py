@@ -269,6 +269,13 @@ def main():
         return 1
     print("%s%d functions, %d replacements in %d files"
           % ("" if a.write else "dry run: ", len(mapping), total, len(changed)))
+    if a.write:
+        import mark_inferred  # it imports this module
+        marked, lost = mark_inferred.run(root, write=True)
+        print("comments of inferred names updated in %d files" % len(marked))
+        for name in lost:
+            print("no single definition found for the comment of " + name)
+        return 1 if lost else 0
     return 0
 
 

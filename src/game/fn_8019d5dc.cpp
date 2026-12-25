@@ -16,7 +16,7 @@ void SpawnActor__6CLevelFP6CActorP6CActor(void* level, void* actor, void* parent
 void fn_801936B4(void* player, void* spawned);
 void Update__13CStateMachineFf(void* self, float dt);
 
-void fn_8019D5DC(char* self, float dt) {
+void Update__Q28MiniGame16CMiniGameRefereeFf(char* self, float dt) {
     volatile unsigned char saved[36]; // Byte at sp+8 and frame padding.
     if (*(int*)(self + 0x2C4) != 0) {
         // Single-pass loops increase the weight of dt so ProDG keeps it in f31.

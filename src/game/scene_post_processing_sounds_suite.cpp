@@ -301,7 +301,7 @@ AudioInstance* SetModulatorValues__7CSoundsFRC10CSoundInfoPUi(CSoundsData*, cons
 void GetCollisionMaterialTypeAndModifierSoundIndex__7CSoundsFUiRiRi(CSoundsData*, unsigned int material, int& low, int& high);
 CSoundList* fn_80081184(CSoundsData*, const CSoundInfo&);
 CSoundList* fn_800811C4(CSoundsData*, int slot);
-int fn_8008131C(CSoundsData*, CSoundList*&, float);
+int StopAndFreeSound__7CSoundsFRPQ27CSounds10CSoundListf(CSoundsData*, CSoundList*&, float);
 void fn_800822C8(CSoundsData*, CSoundList*);
 CSoundList* fn_80231024(SoundVector*, CSoundList*);
 void fn_80231134(SoundVector*, const CSoundList&);
@@ -314,7 +314,7 @@ void fn_8007EA44(CSoundInfo*, const CSoundInfo&);
 void Update__7CSoundsFP5CGameP6CLevel(CSoundsData*, CGame*, CLevel*);
 int PlayAudioObject__13CSoundManagerFPvi(CSoundManager*, AudioInstance*, int);
 void sym_CSoundManager_StopAudioObject(CSoundManager*, AudioInstance*, float);
-void fn_8007EFF0(CSoundManager*, AudioInstance*);
+void FreeAudioObject__13CSoundManagerFPv(CSoundManager*, AudioInstance*);
 AudioInstance* LoadSound__7CSoundsFRC10CSoundInfoRPQ27CSounds10CSoundListii(CSoundsData*, const CSoundInfo&, CSoundList*& sound, int slot, int always);
 int PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(CSoundsData*, CSoundList*&, CLevel*);
 }
@@ -875,6 +875,7 @@ void CWaterWarpFullscreenEffect::PostRender() {
 }
 
 // 0x8007E588: moves the ripples
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CWaterWarpFullscreenEffect::Update() {
     if (state == StateOn || !users.empty()) {
         int count = (columns + 1) * (rows + 1);
@@ -1139,7 +1140,7 @@ void sym_CSoundManager_StopAudioObject(CSoundManager* self, AudioInstance* audio
 }
 
 // 0x8007EFF0: FreeAudioObject
-void fn_8007EFF0(CSoundManager* self, AudioInstance* audio) {
+void FreeAudioObject__13CSoundManagerFPv(CSoundManager* self, AudioInstance* audio) {
     UseHeap(self->heap);
     AAA_FreeAudioObject(audio);
     UseHeap(self->heap);
@@ -1212,7 +1213,7 @@ AudioInstance* LoadSound__7CSoundsFRC10CSoundInfoii(CSoundsData* self, const CSo
         AAA_OBJECTSTATUS status;
         AAA_GetAudioObjectStatus(sound->audio, &status);
         if (status.type == 32) {
-            fn_8008131C(self, sound, -1.0f);
+            StopAndFreeSound__7CSoundsFRPQ27CSounds10CSoundListf(self, sound, -1.0f);
             if (slot == 0)
                 sound = fn_80081184(self, info);
             else
@@ -1221,7 +1222,7 @@ AudioInstance* LoadSound__7CSoundsFRC10CSoundInfoii(CSoundsData* self, const CSo
     }
     if (slot != 0 && sound != self->sounds.end()) {
         sym_CSoundManager_StopAudioObject(_g_Game->soundManager, sound->audio, 0.0f);
-        fn_8007EFF0(_g_Game->soundManager, sound->audio);
+        FreeAudioObject__13CSoundManagerFPv(_g_Game->soundManager, sound->audio);
         fn_80231024(&self->sounds, sound);
     }
     return LoadSound__7CSoundsFRC10CSoundInfoRPQ27CSounds10CSoundListii(self, info, sound, slot, always);
@@ -1501,7 +1502,7 @@ void Update__7CSoundsFPC11CMicrophoneP6CActor(CSoundsData* self, const CMicropho
 inline void StopAndErase(CSoundsData* self, CSoundList*& sound, float time) {
     if (sound != self->sounds.end()) {
         sym_CSoundManager_StopAudioObject(_g_Game->soundManager, sound->audio, time);
-        fn_8007EFF0(_g_Game->soundManager, sound->audio);
+        FreeAudioObject__13CSoundManagerFPv(_g_Game->soundManager, sound->audio);
         sound = fn_80231024(&self->sounds, sound);
     }
 }

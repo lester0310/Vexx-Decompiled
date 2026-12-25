@@ -47,7 +47,7 @@ extern void* _g_Game;
 extern const Vector3 m_ZeroVector__6CActor;
 extern const char __vt__11CMicrophone[];
 
-void fn_800E2014(Actor* self, float seconds) {
+void Update__11CMicrophoneFf(Actor* self, float seconds) {
     Update__6CActorFf(self, seconds);
     if (self->level->flags & 0x400) return;
     Level* level = fn_800438AC(_g_Game, 1, 1, 1);

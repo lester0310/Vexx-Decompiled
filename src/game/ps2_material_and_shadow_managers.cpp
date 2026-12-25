@@ -405,6 +405,7 @@ extern const float lbl_80288DEC = 1.0f;
 }
 
 // 0x802003B0 (80 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 CPS2Texture::~CPS2Texture() {}
 
 // 0x80200400 (80 bytes)
@@ -417,6 +418,7 @@ void CPS2RenderStage::unused4() {}
 CBaseRenderStage* CPS2Material::CreateRenderStage() { return new CPS2RenderStage; }
 
 // 0x802004A0 (284 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CPS2Material::Load(Iff& iff, int index, int textureCount, const int* textures, mesh_type type) {
     CBaseMaterial::Load(iff, index, textureCount, textures, type);
     if (_g_pMaterialManager) {
@@ -453,6 +455,7 @@ void CPS2Material::Activate(int, float time, const CAnimTimer* timer) {
 }
 
 // 0x8020069C (144 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CPS2Material::SetAlphaTest(u8 alpha) { ApplyAlphaTest(alpha); }
 
 // 0x8020072C (128 bytes)
@@ -530,6 +533,7 @@ void CPS2MaterialManager::ActivateMaterial(int material, int stage, float time, 
 }
 
 // 0x80200B18 (96 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CPS2MaterialManager::SetupLights(const Matrix* world, int type) {
     LightSet lights;
     currentLights = 0;
@@ -539,6 +543,7 @@ void CPS2MaterialManager::SetupLights(const Matrix* world, int type) {
 }
 
 // 0x80200B78 (252 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CPS2MaterialManager::SetMaterialAlpha(int material, float value) {
     if (material < 0 || material > materialCount)
         return;
@@ -698,6 +703,7 @@ void fn_802013F8(CPS2ShadowManager* self) {
 }
 
 // 0x80201714 (1284 bytes): points the view of the light at the middle of what the camera sees
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CPS2ShadowManager::SetTarget(int, ShadowTarget* camera) {
     if (camera->changed) {
         camera->Follow(camera->GetActor());
@@ -754,6 +760,7 @@ void CPS2ShadowManager::SetTarget(int, ShadowTarget* camera) {
 CPS2ShadowManager::~CPS2ShadowManager() { DestroyBitmap(); }
 
 // 0x80201C60 (196 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CPS2ShadowManager::End() {
     if (disabled == 0) {
         int left, top, right, bottom;
@@ -771,6 +778,7 @@ void CPS2ShadowManager::End() {
 }
 
 // 0x80201D24 (184 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CPS2ShadowManager::CreateBitmap() {
     bitmap = new ShadowBitmap;
     int size = GXGetTexBufferSize(width, height, 0, 0, 0);
@@ -780,6 +788,7 @@ void CPS2ShadowManager::CreateBitmap() {
 }
 
 // 0x80201DDC (84 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CPS2ShadowManager::DestroyBitmap() {
     if (bitmap) {
         fn_8000D198(bitmap);

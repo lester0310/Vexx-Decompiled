@@ -499,6 +499,7 @@ CParticle* CParticleContainer::SpawnParticle(int argument, const char* name, con
 }
 
 // 0x80053BAC (124 bytes): Shimmer__18CParticleContainerFv
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 CShimmerEffect* CParticleContainer::Shimmer() {
     if (!shimmer) {
         shimmer = CShimmerEffect::Alloc(level, 0);

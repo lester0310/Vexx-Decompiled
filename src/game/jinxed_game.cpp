@@ -372,7 +372,7 @@ CActor* fn_8019C80C(const char*, const char*, const char*);
 CActor* fn_8024F0D4(const char*, const char*, const char*);
 CActor* fn_8024F11C(const char*, const char*, const char*);
 CActor* fn_8019319C(const char*, const char*, const char*);
-CActor* fn_8019A2C8(const char*, const char*, const char*);
+CActor* Make__Q36Bosses12CNormalYabu118CYabuSmallFireballFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801E5838(const char*, const char*, const char*);
 CActor* Make__12CScreenSlashFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_80164074(const char*, const char*, const char*);
@@ -1329,7 +1329,7 @@ CActor* fn_8019C80C(const char*, const char*, const char*);
 CActor* fn_8024F0D4(const char*, const char*, const char*);
 CActor* fn_8024F11C(const char*, const char*, const char*);
 CActor* fn_8019319C(const char*, const char*, const char*);
-CActor* fn_8019A2C8(const char*, const char*, const char*);
+CActor* Make__Q36Bosses12CNormalYabu118CYabuSmallFireballFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801E5838(const char*, const char*, const char*);
 CActor* Make__12CScreenSlashFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_80164074(const char*, const char*, const char*);
@@ -1401,7 +1401,7 @@ extern const CreationInfo lbl_802734BC[] = {
     {"OuterIsland", fn_8024F0D4},
     {"Planet", fn_8024F11C},
     {"PLAYER", fn_8019319C},
-    {"PlayerProxy", fn_8019A2C8},
+    {"PlayerProxy", Make__Q36Bosses12CNormalYabu118CYabuSmallFireballFPCcPCcPCc},
     {"ProximityMonitor", fn_801E5838},
     {"Screen slash", Make__12CScreenSlashFPCcPCcPCc},
     {"ShardPickup", fn_80164074},

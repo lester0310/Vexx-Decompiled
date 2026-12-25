@@ -102,6 +102,7 @@ void CMemoryBucket::ShowStats(int detailed, PrintFunction print) const {
 }
 
 // The new bucket gets `reserved` empty chunks.
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 CMemoryBucket::CMemoryBucket(unsigned int size, unsigned int items, int reserved, unsigned int retained,
                              CSmallBlockAllocator* source) {
     itemSize = size;

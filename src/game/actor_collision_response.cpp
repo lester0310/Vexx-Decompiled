@@ -365,6 +365,7 @@ vector3 CActor::UnscaledLocalDirection(const vector3& direction) const {
 
 // 0x800BC8E4 (360 bytes): SetHideTime__6CActorFf
 // Hides the actor for a time. 0 shows it.
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CActor::SetHideTime(float time) {
     if (time == 0.0f)
         SetActive(1);
@@ -543,6 +544,7 @@ extern "C" CActorDrawInfo* lbl_802A6364;
 extern "C" void __ct__12CActorMotionFv(DefaultMotion*);
 
 // Deletes the parts that have only default values.
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CActor::ReduceMemory() {
     if (m_motion.IsSet()) {
         if (!lbl_80309E1C) {

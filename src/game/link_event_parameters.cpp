@@ -758,8 +758,8 @@ int ParseProperty__19CTimeOfDayLinkCauseFR15CTextFileParser(void* self, void* pa
 }
 
 extern "C" {
-// 0x8005DDE0 (100 bytes): fn_8005DDE0
-int fn_8005DDE0(const char* self, void*, const char* context) {
+// 0x8005DDE0 (100 bytes): ConditionIsTrue__19CTimeOfDayLinkCauseCFPC6CActorPC6CActorPCv
+int ConditionIsTrue__19CTimeOfDayLinkCauseCFPC6CActorPC6CActorPCv(const char* self, void*, const char* context) {
     const int* time = reinterpret_cast<const int*>(
         *reinterpret_cast<char* const*>(*reinterpret_cast<char* const*>(context + 0x58) + 0x1A4) + 0x10);
     int result = 0;

@@ -2964,7 +2964,7 @@ extern const CProperty lbl_8025FC30[4] = {
 };
 }
 
-// 0x80069594 (372 bytes): fn_80069594
+// 0x80069594 (372 bytes): Apply__24CLinkEventToProcessSoundCFP6CActorP6CActorP6CActor
 struct CLinkEventToProcessSound : CLinkEvent {
     unsigned int categories;
     LinkVolume volume;
@@ -2978,7 +2978,7 @@ struct SoundCategoryOptions {
 void SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(void* sounds, int category, const SoundCategoryOptions&, float); // CSounds::SetCategoryValue
 
 // CLinkEventToProcessSound::Apply
-void fn_80069594(const CLinkEventToProcessSound* self, CActor*, CActor*, CActor* target) {
+void Apply__24CLinkEventToProcessSoundCFP6CActorP6CActorP6CActor(const CLinkEventToProcessSound* self, CActor*, CActor*, CActor* target) {
     if (target == 0 || self->categories == 0) {
         return;
     }

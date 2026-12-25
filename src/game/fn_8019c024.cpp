@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8019c024
 // Address: 0x8019C024 - 0x8019C2AC (size 0x288)
-// Symbol: fn_8019C024
+// Symbol: Update__Q28MiniGame20CFallAwayGameRefereeFf
 // PS2 counterpart (suggested): MiniGame::CFallAwayGameReferee::Update(float)
 //
 // Built with -mps-float (each saved FPR takes 16 bytes). Owns .rodata
@@ -52,7 +52,7 @@ extern "C" {
 extern const char lbl_8027D648[]; // "region"
 extern const float lbl_8027D730;  // 3.0f
 
-void fn_8019D5DC(void*);                      // CMiniGameReferee::Update
+void Update__Q28MiniGame16CMiniGameRefereeFf(void*);                      // CMiniGameReferee::Update
 int fn_8019E9F4(void*);
 int x_strcmp__FPCcT0(const char*, const char*);
 void fn_802256C0(void*);                      // iterator ++
@@ -145,8 +145,8 @@ struct CReferee : CRefereeBase {
     int m_finished;             // 904
 };
 
-extern "C" void fn_8019C024(CReferee* self, float dt) {
-    fn_8019D5DC(self);
+extern "C" void Update__Q28MiniGame20CFallAwayGameRefereeFf(CReferee* self, float dt) {
+    Update__Q28MiniGame16CMiniGameRefereeFf(self);
     if (self->m_active == 0) {
         return;
     }

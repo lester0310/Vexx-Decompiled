@@ -80,7 +80,7 @@ step 2 and 2,522 after it.
 
 ## Result of step 4 (2026-12-25)
 
-**2,485 functions got their PS2 name and 20 earlier names were corrected.** Now 5,007 of 10,715 functions have a real name (47%); 5,708 still have an address.
+**2,519 functions got their PS2 name and 20 earlier names were corrected.** Now 5,041 of 10,715 functions have a real name (47%); 5,674 still have an address.
 `main.dol` equals retail after every batch, and the 10,698 exact functions are unchanged.
 
 A name of the matcher was used only when `verify_names.py --suggest` graded it `strong` or `fair`. The grade comes from the code: shared texts, callees and callers, constants, size, the class of
@@ -96,17 +96,21 @@ That test has a limit: it cannot see mistakes in a family of functions that has 
 These checks are part of the grade now. About 50 random names were also read against our source. None contradicted the code. 70 functions named `__dt__...` have the hidden parameter that GCC gives a
 destructor: a second proof for them.
 
-**Left out on purpose:** the 1,802 `weak` suggestions (about 87% right, too low), file initialisers (`__sinit_...`, step 6), names with PS2 hardware types for classes that the GameCube has of its own
+**Left out on purpose:** the 1,726 `weak` suggestions (about 90% right in the test, too low), file initialisers (`__sinit_...`, step 6), names with PS2 hardware types for classes that the GameCube has of its own
 (`PS2MemoryUnitManager`, `CPs2Joystick`), and `PermuteText`, which was suggested twice.
-
-**Not done:** a last matcher run with the newest names as fixed points. It needs the PS2 build in `tools/ref/`, which was lost from the checkout on 2026-12-25 at 11:17 (commit 010bd56b).
 
 **Found on the way:** a start-up stub is called `_GLOBAL_.I.<first symbol of the file>`, so its pair must change with that symbol. `rename.py` does this now. Before, the link failed with code 99.
 
+**Comments in the source.** Each function whose name is `INFERRED` has a line directly above its definition: `// Name INFERRED (not recovered): ...`, or
+`// Name from the official library, ...` for the six library functions. The owner asked for it on 2026-12-25, so that a port does not take our names for the original ones.
+`mark_inferred.py` writes these lines from `names.tsv`; `rename.py` calls it, and `tests/test_names.py` fails when a line is missing or out of date.
+
 ### What comes next
 
-1. The `weak` suggestions need reading, function by function. Many are right.
-2. Step 5 (classes, fields, data) needs the owner's go-ahead. It can change registers, so every file needs its matching check.
+1. The `weak` suggestions need reading, function by function. Most are right. The list is in `analysis-notes/runs/ps2-name-suggestions-2026-12-25.tsv` (not in Git; `verify_names.py --suggest` makes it again).
+2. Step 7, by the owner's wish of 2026-12-25: first recover all names that the PS2 build can give. After that, the remaining functions get a name that describes what they do instead of
+   `fn_XXXXXXXX`, marked as `INFERRED` with the comment above.
+3. Step 5 (classes, fields, data) needs the owner's go-ahead. It can change registers, so every file needs its matching check.
 
 ## Where we are (measured on 2026-12-24)
 

@@ -67,7 +67,7 @@ CSoundEntry* fn_80231024(CSoundVec*, CSoundEntry*);
 void __dl__19CGameClassAllocatorPv(void*);
 // Verify exact raw symbol of CSoundManager::StopAudioObject via `nm` first:
 void CSoundMgr_StopAudioObject(CSoundManagerStub*, int, float);
-void fn_8007EFF0(CSoundManagerStub*, int);
+void FreeAudioObject__13CSoundManagerFPv(CSoundManagerStub*, int);
 int PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(CSoundsData*, CSoundEntry**, void*);
 int SetMaterialType__7CSoundsFPQ27CSounds10CSoundListUi(CSoundsData*, CSoundEntry*, void*);
 int fn_8013B5DC(int, int);
@@ -79,7 +79,7 @@ CSoundEntry* fn_80081148(CSoundsData* self, int handle);
 CSoundEntry* fn_80081184(CSoundsData* self, const CSoundDef* def);
 CSoundEntry* fn_800811C4(CSoundsData* self, int slot);
 CSoundEntry* fn_80081204(CSoundsData* self, int slot);
-int fn_8008131C(CSoundsData* self, CSoundEntry** itPtr, float fade);
+int StopAndFreeSound__7CSoundsFRPQ27CSounds10CSoundListf(CSoundsData* self, CSoundEntry** itPtr, float fade);
 }
 
 static inline CSoundEntry* FindSoundByDef(CSoundsData* self, const CSoundDef* def) {
@@ -172,7 +172,7 @@ static inline void StopAndEraseEntry(CSoundsData* self, CSoundEntry* it, float f
     CSoundVec& v = self->sounds;
     if (it != v.end()) {
         CSoundMgr_StopAudioObject(_g_Game->soundMgr, it->audioObj, fade);
-        fn_8007EFF0(_g_Game->soundMgr, it->audioObj);
+        FreeAudioObject__13CSoundManagerFPv(_g_Game->soundMgr, it->audioObj);
         fn_80231024(&v, it);
     }
 }
@@ -500,7 +500,7 @@ int IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(
 extern "C" {
 // 0x80080BC0 (356 bytes): SuppressSound__7CSoundsFQ27CSounds19eSoundSuppressState
 static inline int IsSoundSuppressedInline(CSoundsData* self) { int ret=1; if (self->suppress==0) ret=0; return ret; }
-static inline void StopAndEraseIter(CSoundsData* self, CSoundEntry*& it, float fade) { if (it != self->sounds.end()) { CSoundMgr_StopAudioObject(_g_Game->soundMgr,it->audioObj,fade); fn_8007EFF0(_g_Game->soundMgr,it->audioObj); it=fn_80231024(&self->sounds,it); } }
+static inline void StopAndEraseIter(CSoundsData* self, CSoundEntry*& it, float fade) { if (it != self->sounds.end()) { CSoundMgr_StopAudioObject(_g_Game->soundMgr,it->audioObj,fade); FreeAudioObject__13CSoundManagerFPv(_g_Game->soundMgr,it->audioObj); it=fn_80231024(&self->sounds,it); } }
 
 void SuppressSound__7CSoundsFQ27CSounds19eSoundSuppressState(CSoundsData* self, int suppressMode) {
     if (IsSoundSuppressedInline(self) == 1)
@@ -557,7 +557,7 @@ extern "C" {
 void fn_80080DC0(CSoundsData* self) {
     CSoundEntry* it = self->sounds.begin();
     while (it != self->sounds.end())
-        fn_8008131C(self, &it, lbl_802620E8);
+        StopAndFreeSound__7CSoundsFRPQ27CSounds10CSoundListf(self, &it, lbl_802620E8);
 }
 }
 
@@ -714,7 +714,7 @@ extern "C" {
 // 0x80081244 (108 bytes): fn_80081244
 int fn_80081244(CSoundsData* self, const CSoundDef* def, float fade) {
     CSoundEntry* it = FindSoundByDef(self, def);
-    return fn_8008131C(self, &it, fade);
+    return StopAndFreeSound__7CSoundsFRPQ27CSounds10CSoundListf(self, &it, fade);
 }
 }
 
@@ -722,19 +722,19 @@ extern "C" {
 // 0x800812B0 (108 bytes): fn_800812B0
 int fn_800812B0(CSoundsData* self, int slot, float fade) {
     CSoundEntry* it = FindSoundBySlot(self, slot);
-    return fn_8008131C(self, &it, fade);
+    return StopAndFreeSound__7CSoundsFRPQ27CSounds10CSoundListf(self, &it, fade);
 }
 }
 
 extern "C" {
-// 0x8008131C (124 bytes): fn_8008131C
-int fn_8008131C(CSoundsData* self, CSoundEntry** itPtr, float fade) {
+// 0x8008131C (124 bytes): StopAndFreeSound__7CSoundsFRPQ27CSounds10CSoundListf
+int StopAndFreeSound__7CSoundsFRPQ27CSounds10CSoundListf(CSoundsData* self, CSoundEntry** itPtr, float fade) {
     CSoundVec& v = self->sounds;
     CSoundEntry* it = *itPtr;
     int ret = 0;
     if (it != v.end()) {
         CSoundMgr_StopAudioObject(_g_Game->soundMgr, it->audioObj, fade);
-        fn_8007EFF0(_g_Game->soundMgr, (*itPtr)->audioObj);
+        FreeAudioObject__13CSoundManagerFPv(_g_Game->soundMgr, (*itPtr)->audioObj);
         *itPtr = fn_80231024(&v, *itPtr);
         ret = 1;
     }

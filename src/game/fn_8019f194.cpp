@@ -22,7 +22,7 @@ static inline int HasActor(const void* p) {
     return v;
 }
 
-void fn_8019F194(char* self) {
+void Setup__Q28MiniGame17CRingsGameRefereeFv(char* self) {
     char* cur;
     char** pCur = &cur;
     char* sp = self + 0x3D8;

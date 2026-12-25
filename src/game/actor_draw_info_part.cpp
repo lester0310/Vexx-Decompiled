@@ -15,6 +15,7 @@ void CActorDrawInfo::Initialize() {
     m_look.m_renderFlags = 0;
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 CActorDrawInfo& CActorDrawInfo::operator=(const CActorDrawInfo& other) {
     m_look = other.m_look;
     return *this;

@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools/names"))
 import mangle  # noqa: E402
+import mark_inferred  # noqa: E402
 import match_ps2_gc_functions as matcher  # noqa: E402
 import rename  # noqa: E402
 import verify_names  # noqa: E402
@@ -233,6 +234,48 @@ class MethodTables(unittest.TestCase):
         ps2 = Side(["Stop__6CActorFv", "Go__6CActorFf", "Go__6CActorFi", "Reset__5TimerFv"], [])
         gc = Side(["CActor::Stop", "CActor::Go", "Reset__5Timer", "fn_0x80001234"], [])
         self.assertEqual(matcher.known_names(gc, ps2), {0: 0, 2: 3})
+
+
+class Comments(unittest.TestCase):
+    CLASS = mark_inferred.INFERRED + "class from the PS2 build, method name is ours."
+
+    def update(self, source, *names, evidence="INFERRED", note="class is in the PS2 build, the method name is ours"):
+        rows = [dict(row("0x8000%04X" % (16 * (i + 1)), n), evidence=evidence, note=note) for i, n in enumerate(names)]
+        path = Path("a.cpp")
+        new, lost = mark_inferred.update(rows, {path: source}, {})
+        return new.get(path, source), lost
+
+    def test_the_line_stands_above_the_definition(self):
+        text, lost = self.update("void A::Go();\nvoid f() { a.Go(); }\n// 0x80000010\nvoid A::Go() {\n}\n", "Go__1AFv")
+        self.assertEqual(text, "void A::Go();\nvoid f() { a.Go(); }\n// 0x80000010\n" + self.CLASS + "\nvoid A::Go() {\n}\n")
+        self.assertEqual(lost, [])
+        self.assertEqual(self.update(text, "Go__1AFv")[0], text)  # a second run changes nothing
+
+    def test_other_spellings(self):
+        for source, name in {
+            "A::A(int x) : b(x), c(2) {}\n": "__ct__1AFi",
+            "A::~A() {}\n": "__dt__1AFv",
+            "void Go__1AFv(void* self) {}\n": "Go__1AFv",
+            "    static int Go(int x) { return x; }\n": "Go__Fi",
+        }.items():
+            text, lost = self.update(source, name)
+            self.assertEqual((text.count(self.CLASS + "\n"), lost), (1, []), source)
+
+    def test_a_recovered_name_loses_the_line(self):
+        self.assertEqual(self.update(self.CLASS + "\nvoid A::Go() {}\n", "Go__1AFv", evidence="PS2")[0], "void A::Go() {}\n")
+
+    def test_overloads_need_as_many_definitions(self):
+        source = "void A::Go(int x) {}\nvoid A::Go(float x) {}\n"
+        self.assertEqual(self.update(source, "Go__1AFi", "Go__1AFf")[0].count(self.CLASS), 2)
+        self.assertEqual(self.update(source, "Go__1AFi"), (source, ["0x80000010 Go__1AFi"]))
+
+    def test_library_functions(self):
+        text, _ = self.update("UDItype\n__udivdi3 (UDItype n, UDItype d)\n{\n}\n", "__udivdi3", note="library function; x")
+        self.assertEqual(text.split("\n")[:2], [mark_inferred.LIBRARY, "UDItype"])
+
+    def test_the_sources_are_up_to_date(self):
+        new, lost = mark_inferred.run(ROOT)
+        self.assertEqual(([str(p.relative_to(ROOT)) for p in new], lost), ([], []))
 
 
 class Table(unittest.TestCase):

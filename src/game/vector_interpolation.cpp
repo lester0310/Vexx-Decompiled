@@ -52,6 +52,7 @@ float CCosineInterpolation::Update(float dt) {
 }
 
 // The line through two points
+// Name INFERRED (not recovered): describes what the code does.
 float MapLinear(float x0, float y0, float x1, float y1, float x) {
     return (x - x0) * ((y1 - y0) / (x1 - x0)) + y0;
 }

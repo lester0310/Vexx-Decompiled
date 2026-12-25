@@ -14,8 +14,10 @@ int g_IsFirstCollision;
 int g_BounceCount;
 float g_BounceTime;
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticle::SetGameSpecificData(unsigned int data) { m_GameSpecificData = data; }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticle::SetRenderDisabled(int disabled) {
     if (disabled)
         m_Flags.Set(RenderDisabled);
@@ -23,8 +25,10 @@ inline void CParticle::SetRenderDisabled(int disabled) {
         m_Flags.Clear(RenderDisabled);
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticle::TellActorWeDied() {}
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline int CParticle::ChildCount() { return 0; }
 
 inline int CParticle::Virtual128() { return 0; }
@@ -85,6 +89,7 @@ void CParticle::Delete() {
     m_pSystem->m_pMemory->Delete(this);
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticle::DePro_UpdateDebugAndProfileInfo() {}
 
 inline int CParticle::DePro_GetTypeOfParticle() { return 1; }
@@ -1359,6 +1364,7 @@ void CParticle::Advance(float time) {
         sounds->Update(Level()->Microphone(0), this);
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticle::ApplyFormulas(CPartDef* def, matrix4& matrix) {
     vector3 position(0.0f, 0.0f, 0.0f);
     radian3f angles(0.0f, 0.0f, 0.0f);
@@ -1726,10 +1732,12 @@ void CParticle::Render() {
     }
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline vector2 CParticle::Rotate2D(float x, float y, float s, float c) {
     return vector2(c * x - s * y, c * y + s * x);
 }
 
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 inline void CParticle::Align(matrix4& result, const matrix4& base) {
     switch (m_pDef->m_AlignType) {
     case 1:
@@ -1772,6 +1780,7 @@ bool DiffersFromOne(float value) STRIPPED_BY_LINKER;
 #endif
 inline bool DiffersFromOne(float value) { return value != 1.0f; }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticle::AlignCamera(matrix4& result, const matrix4& base) {
     const vector3& position = base.GetTranslation();
     const matrix4& camera = m_pSystem->m_Camera;
@@ -1809,6 +1818,7 @@ inline void CParticle::AlignCamera(matrix4& result, const matrix4& base) {
     }
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticle::AlignCameraUp(matrix4& result, const matrix4& base) {
     result.Identity();
     const vector3& position = base.GetTranslation();
@@ -1823,6 +1833,7 @@ inline void CParticle::AlignCameraUp(matrix4& result, const matrix4& base) {
     result *= turn;
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticle::AlignAxis(matrix4& result, const matrix4& base) {
     const vector3& position = base.GetTranslation();
     vector2 away(CameraPosition().x - position.x, CameraPosition().z - position.z);
@@ -1836,29 +1847,37 @@ inline void CParticle::AlignAxis(matrix4& result, const matrix4& base) {
     result.SetTranslation(position);
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticle::AlignFlat(matrix4& result, const matrix4& base) {
     result.SetRotation(radian3f(-1.5707964f, base.GetRotation().y, m_Roll));
     result.SetTranslation(base.GetTranslation());
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticle::AlignFlatDown(matrix4& result, const matrix4& base) {
     result.SetRotation(radian3f(1.5707964f, base.GetRotation().y, m_Roll));
     result.SetTranslation(base.GetTranslation());
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticle::AlignBase(matrix4& result, const matrix4& base) { result = base; }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticle::AlignParent1(matrix4& result, const matrix4&) { result = m_pParentAlign->m_Matrix; }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticle::AlignParent2(matrix4& result, const matrix4&) { result = m_pParentAlign->m_Matrix; }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticle::AlignWorld(matrix4& result, const matrix4& base) {
     result.Identity();
     result.SetTranslation(base.GetTranslation());
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticle::AlignDefault(matrix4& result, const matrix4& base) { result = base; }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline vector3 CParticle::CameraPosition() const { return m_pSystem->m_Camera.GetTranslation(); }
 
 inline CActor* CParticle::GetActorFromRoot() const {
@@ -1869,6 +1888,7 @@ inline CActor* CParticle::GetActorFromRoot() const {
 
 inline CLevel* CParticle::Level() const { return m_pSystem->m_pLevel; }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticle::RotateZ(matrix4& result, float angle) {
     float s, c;
     result.Identity();
@@ -1879,6 +1899,7 @@ inline void CParticle::RotateZ(matrix4& result, float angle) {
     result.m[1][1] = c;
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticle::RotateY(matrix4& result, float angle) {
     float s, c;
     result.Identity();
@@ -1902,6 +1923,7 @@ inline CParticle* CParticle::GetRoot() const {
     return root;
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticle::RenderOne(matrix4& matrix) { RenderParticle(this, matrix); }
 
 inline void CParticle::LoadSound(const void* info, int id) {

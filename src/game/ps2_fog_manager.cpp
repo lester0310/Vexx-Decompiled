@@ -70,6 +70,7 @@ void CPS2FogManager::Enable() {
 }
 
 // 0x80204508 (56 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CPS2FogManager::Disable() {
     fn_80014604(0);
     enabled = 0;
@@ -112,4 +113,5 @@ void CPS2FogManager::SetVector(int i, float x, float y, float z, float w) { vect
 void CPS2FogManager::unused6() {}
 
 // 0x8020467C (48 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CPS2FogManager::SetVector(int i, const vector4& value) { vectors[i] = value; }

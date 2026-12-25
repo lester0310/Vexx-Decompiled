@@ -381,6 +381,7 @@ void CHostInfo::DetermineHostName() {
     hostName = "GC";
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CHostInfo::DetermineLanguage() {
     language = 1;
     switch (fn_800344F0()) {

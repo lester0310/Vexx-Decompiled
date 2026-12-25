@@ -14,6 +14,7 @@ extern const double lbl_80257108 = 2147483648.0; // 2^31
 
 // 0x800048A0, __cvt_fp2unsigned: return (unsigned int)value;
 // fctiwz converts to a signed number, so 2^31 is subtracted from larger values first and the top bit is set after.
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
     ".text\n"
     ".align 2\n"
@@ -44,6 +45,7 @@ asm(
 );
 
 // 0x800048E8, __shr2u: unsigned 64-bit value >> shift (libgcc __lshrdi3)
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
     ".globl __shr2u\n"
     ".type __shr2u,@function\n"

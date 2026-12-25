@@ -431,6 +431,7 @@ CFogManager::CFogManager() {
 }
 
 // 0x80126510 (56 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CFogManager::SetRange(float start, float end, float density) {
     m_Start = start;
     m_End = end;
@@ -442,9 +443,11 @@ void CFogManager::SetRange(float start, float end, float density) {
 extern const float kStrippedOne = 1.0f;
 
 // 0x80126548 (12 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CFogManager::SetColor(color c) { *(color*)&m_Color = c; }
 
 // 0x80126554 (4 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CFogManager::Post() {}
 
 // 0x80126558 (52 bytes)

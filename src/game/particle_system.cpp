@@ -116,6 +116,7 @@ inline int CParticleSystem::CheckPriorityBlockSpawning(int priority, int wanted)
 }
 
 // Uses a shared memory, or its own when `shared` is 0.
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 inline void CParticleSystem::SetMemory(CParticleSystemMemory* shared) {
     if (count + reserved > 0)
         KillAll();

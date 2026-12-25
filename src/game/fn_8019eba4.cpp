@@ -2,7 +2,7 @@
 extern "C" {
 extern const float lbl_8027D934;
 
-int fn_8019EBA4(void *unused, void *stateOwner, void *flagOwner) {
+int NoCollisionWith__Q28MiniGame16CMiniGameRefereeCFPC13CPlayerObjectPC6CActor(void *unused, void *stateOwner, void *flagOwner) {
     int ret = 0;
     int flag = 1;
     if ((*(unsigned int *)((char *)flagOwner + 0x34) & 8) == 0) flag = 0;

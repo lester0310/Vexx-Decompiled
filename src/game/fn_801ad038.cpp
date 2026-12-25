@@ -1,5 +1,5 @@
 // MATCHING
-// NOTES: fn_801AD038 matches 61/61 instructions; external relocations normalized via ALIASES.
+// NOTES: UpdateActorsToKeepInViewScreenCoords__23CMiniGameCameraBehaviorFv matches 61/61 instructions; external relocations normalized via ALIASES.
 
 struct MiniCamIterator { void* node; };
 
@@ -16,10 +16,10 @@ void* fn_80116DA4(void* self);
 void NSC_safe(void* camera, float a, float b, void* position,
               float* outX, float* outY);
 
-void fn_801AD038(char* self);
+void UpdateActorsToKeepInViewScreenCoords__23CMiniGameCameraBehaviorFv(char* self);
 }
 
-extern "C" void fn_801AD038(char* self)
+extern "C" void UpdateActorsToKeepInViewScreenCoords__23CMiniGameCameraBehaviorFv(char* self)
 {
     void* list = self + 0x2F8;
     if (list_size_safe(list) <= 0)

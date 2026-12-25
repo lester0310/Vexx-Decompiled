@@ -20,8 +20,8 @@ extern void fn_8024ADB8(void*, void*, ...);
 extern void fn_8023B660(void*);
 extern int lbl_802AA8E0[];
 
-// 0x8012BDEC (244 bytes): fn_8012BDEC — CDefraggingMemoryManager dtor.
-void fn_8012BDEC(void* self, int flags) {
+// 0x8012BDEC (244 bytes): __dt__24CDefraggingMemoryManagerFv — CDefraggingMemoryManager dtor.
+void __dt__24CDefraggingMemoryManagerFv(void* self, int flags) {
     *(void**)((char*)self + 20) = lbl_802B1648;
     Report__24CDefraggingMemoryManagerCFv(self);
     void* it;
@@ -51,9 +51,9 @@ extern void fn_8012C0B4_val(void*, void*, DefragIter, unsigned int, void*, void*
 extern void* fn_8012CC28_val(void*, DefragIter) __asm__("fn_8012CC28");
 extern void ignore_arena_count__FRCUi(const unsigned int*);
 
-// 0x8012BEE0 (468 bytes): fn_8012BEE0 — CDefraggingMemoryManager::Allocate:
+// 0x8012BEE0 (468 bytes): AllocateMemory__24CDefraggingMemoryManagerFUiPCci — CDefraggingMemoryManager::Allocate:
 // free/defrag until FindBestFit succeeds, split block via SplitNode__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorUiPCci, add to +60.
-void* fn_8012BEE0(void* self, unsigned int size, void* a3, void* a4) {
+void* AllocateMemory__24CDefraggingMemoryManagerFUiPCci(void* self, unsigned int size, void* a3, void* a4) {
     char* s = (char*)self;
     void* it;
     unsigned int used1;

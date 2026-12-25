@@ -130,7 +130,7 @@ int x_strnicmp__FPCcT0i(const char*, const char*, int);
 void fn_8006BA98(char*);
 char* GetEffect__15CPostProcessingFPCci(void*, int, int);
 char* GetFullscreenEffect__15CPostProcessingFPCci(void*, int, int);
-void fn_8007B6E4(void*, void*);
+void DeleteEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(void*, void*);
 extern const SceneWordPair lbl_8025B9D8;
 extern const SceneWordPair lbl_8025B9E0;
 extern const SceneWordPair lbl_8025B9E8;

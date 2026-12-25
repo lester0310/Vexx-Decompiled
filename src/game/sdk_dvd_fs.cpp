@@ -169,6 +169,7 @@ int fn_800218F4(const char* name, DvdFile* file) {
 }
 
 // 0x800219BC
+// Name from the official library, identified by use; not in the PS2 symbols.
 int DVDClose(DvdFile* file) {
     fn_80023E54(&file->command);
     return 1;

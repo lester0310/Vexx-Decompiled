@@ -527,10 +527,10 @@ int fn_8012E46C(void* self, void* out, int index) {
     }
     return result;
 }
-extern void fn_80015E00(void*, const void*, unsigned int);
+extern void assign__Q25x_std6stringFPCcUi(void*, const void*, unsigned int);
 
 // 0x8012E4C8 (140 bytes): GetNext__17CCompiledTextPartCFRQ25x_std6stringRi — for format 12 and *offset < self[8],
-// read 2-byte length from data + *offset, copy string via fn_80015E00, and
+// read 2-byte length from data + *offset, copy string via assign__Q25x_std6stringFPCcUi, and
 // advance *offset by length + 3.
 int GetNext__17CCompiledTextPartCFRQ25x_std6stringRi(void* self, void* out, int* offset) {
     int result = 0;
@@ -542,7 +542,7 @@ int GetNext__17CCompiledTextPartCFRQ25x_std6stringRi(void* self, void* out, int*
             ((unsigned char*)&len)[0] = data[off];
             unsigned char* p = data + off;
             ((unsigned char*)&len)[1] = p[1];
-            fn_80015E00(out, p + 2, len);
+            assign__Q25x_std6stringFPCcUi(out, p + 2, len);
             *offset += len + 3;
             result = 1;
         }

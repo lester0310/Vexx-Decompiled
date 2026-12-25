@@ -1,6 +1,6 @@
 #include "x_string_lifecycle.hpp"
 
-extern "C" void *fn_80015E00(void *object, const void *source,
+extern "C" void *assign__Q25x_std6stringFPCcUi(void *object, const void *source,
                                 unsigned int count)
 {
     if (count) {

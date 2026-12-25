@@ -106,7 +106,7 @@ int fn_8007B67C(CPostEffects* self, CFullscreenEffect* effect) {
 }
 
 // 0x8007B6E4: DeleteEffect
-int fn_8007B6E4(CPostEffects* self, CFullscreenEffect* effect) {
+int DeleteEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(CPostEffects* self, CFullscreenEffect* effect) {
     CFullscreenEffect** item = fn_80230AD0(self->effects.begin(), self->effects.end(), effect);
     int found = item != self->effects.end();
     if (found) {

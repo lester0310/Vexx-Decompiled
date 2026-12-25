@@ -21,6 +21,7 @@ __do_global_ctors ()
 }
 
 /* Called automatically at the start of `main'.  */
+// Name from the official library, identified by use; not in the PS2 symbols.
 void
 __main ()
 {

@@ -28,7 +28,7 @@ void Update__8CFlopperFf(Creature* self, float time) {
 }
 
 // 0x801D1640 (104 bytes)
-int fn_801D1640(Creature* self, TextFileParser* parser) {
+int ParseProperty__8CFlopperFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802847B8) != 0)
         parsed = 1;

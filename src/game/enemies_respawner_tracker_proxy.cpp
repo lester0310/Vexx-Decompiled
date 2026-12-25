@@ -387,8 +387,8 @@ void* fn_801E4B2C(void* self) {
     return self;
 }
 
-// 0x801E4B8C: fn_801E4B8C
-void fn_801E4B8C(void* self, float dt) {
+// 0x801E4B8C: Update__10CGeneratorFf
+void Update__10CGeneratorFf(void* self, float dt) {
     char* s = (char*)self;
 
     Update__6CActorFf(self, dt);

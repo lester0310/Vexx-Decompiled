@@ -3,6 +3,7 @@
 #include "game/scene_level_management_decls.hpp"
 
 extern "C" {
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void __vd__19CGameClassAllocatorFPv(int argument0) {
     if (_g_GameAllocator == 0) {
         if (argument0 != 0) {

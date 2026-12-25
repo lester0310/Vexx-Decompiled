@@ -4,6 +4,7 @@
 #include "game/enemies_world_combat_tail_types.hpp"
 
 // 0x802059C8 (308 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 int THPPlayerInit(int audioSystem) {
     memset_(&g_Player, 0, sizeof(THPPlayer));
     LCEnable();
@@ -37,6 +38,7 @@ static inline int ReadFile(void* to, int size, int count, int file) {
 }
 
 // 0x80205AFC (1096 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 int THPPlayerOpen(const char* name) {
     if (!lbl_802A80D8)
         return 0;
@@ -125,6 +127,7 @@ int THPPlayerOpen(const char* name) {
 }
 
 // 0x80205F44 (172 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 int THPPlayerClose() {
     if (g_Player.open && g_Player.preFetchState == 0) {
         if (g_Player.audioExists) {
@@ -147,6 +150,7 @@ int THPPlayerClose() {
 static inline uint Align32(uint size) { return (size + 31) & ~31; }
 
 // 0x80205FF0 (136 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 int THPPlayerMemorySize() {
     if (g_Player.open) {
         uint size = Align32(g_Player.header.bufferSize) * 10;
@@ -161,6 +165,7 @@ int THPPlayerMemorySize() {
 }
 
 // 0x80206078 (336 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 int THPPlayerSetBuffer(u8* memory) {
     if (g_Player.open && g_Player.preFetchState == 0) {
         if (g_Player.audioState == 1)
@@ -197,6 +202,7 @@ int THPPlayerSetBuffer(u8* memory) {
 }
 
 // 0x802061C8 (184 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void THPPlayerReadNext() {
     if (g_Player.dvdError == 0 && g_Player.preFetchState == 1) {
         if (g_Player.readFrames > (int)g_Player.header.numFrames - 1) {
@@ -216,6 +222,7 @@ void THPPlayerReadNext() {
 }
 
 // 0x80206280 (212 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void THPPlayerReadDone(int result, DVDFileInfo*) {
     if (result == -1) {
         g_Player.dvdError = 1;
@@ -235,6 +242,7 @@ void THPPlayerReadDone(int result, DVDFileInfo*) {
 }
 
 // 0x80206354 (436 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 int THPPlayerPreload(int loop) {
     if (g_Player.open && g_Player.preFetchState == 0) {
         uint count = 10;
@@ -266,6 +274,7 @@ int THPPlayerPreload(int loop) {
 }
 
 // 0x80206508 (248 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 int THPPlayerStop() {
     if (g_Player.open && g_Player.audioState == 0) {
         g_Player.preFetchState = 0;
@@ -295,6 +304,7 @@ int THPPlayerStop() {
 }
 
 // 0x80206600 (616 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 int THPPlayerDecode(int track) {
     lbl_802A6758();
     if (g_Player.readBuffers[g_Player.decodeIndex].isValid) {
@@ -357,6 +367,7 @@ int THPPlayerDecode(int track) {
 }
 
 // 0x80206868 (900 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void THPPlayerMix(short* to, short* from, uint samples) {
     uint count, i;
     int scale, mix;
@@ -471,6 +482,7 @@ void THPPlayerMix(short* to, short* from, uint samples) {
 }
 
 // 0x80206BEC (428 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void THPPlayerSoundCallback() {
     int level;
     if (lbl_802A80E0 == 0) {
@@ -502,6 +514,7 @@ void THPPlayerSoundCallback() {
 }
 
 // 0x80206D98 (284 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 int THPPlayerSetVolume(int volume, int time) {
     if (g_Player.open && g_Player.audioExists) {
         int samplesPerMs = 48;
@@ -531,6 +544,7 @@ int THPPlayerSetVolume(int volume, int time) {
 }
 
 // 0x80206EB4 (88 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void THPPlayerQuit() {
     LCDisable();
     int level = OSDisableInterrupts();
@@ -541,12 +555,15 @@ void THPPlayerQuit() {
 }
 
 // 0x80206F0C (16 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void THPPlayerStartSound() { g_Player.audioState = 1; }
 
 // 0x80206F1C (16 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void THPPlayerStopSound() { g_Player.audioState = 0; }
 
 // 0x80206F2C (104 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 int THPPlayerDecodeVideo(void* data) {
     int done;
     if (THPVideoDecode(data, g_Player.textureY, g_Player.textureU, g_Player.textureV, g_Player.workBuffer)) {
@@ -559,6 +576,7 @@ int THPPlayerDecodeVideo(void* data) {
 }
 
 // 0x80206F94 (148 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 int THPPlayerDraw(GXRenderModeObj* mode, int x, int y, int width, int height) {
     if (g_Player.textureFrame >= 0) {
         THPDrawBegin(mode);
@@ -572,6 +590,7 @@ int THPPlayerDraw(GXRenderModeObj* mode, int x, int y, int width, int height) {
 }
 
 // 0x80207028 (68 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 int THPPlayerGetVideoInfo(THPVideoInfo* info) {
     if (g_Player.open) {
         *info = g_Player.video;
@@ -581,6 +600,7 @@ int THPPlayerGetVideoInfo(THPVideoInfo* info) {
 }
 
 // 0x8020706C (76 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 int THPPlayerGetAudioInfo(THPAudioInfo* info) {
     if (g_Player.open) {
         *info = g_Player.audio;
@@ -590,6 +610,7 @@ int THPPlayerGetAudioInfo(THPAudioInfo* info) {
 }
 
 // 0x802070B8 (40 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 float THPPlayerGetFrameRate() {
     if (g_Player.open)
         return g_Player.header.frameRate;
@@ -597,6 +618,7 @@ float THPPlayerGetFrameRate() {
 }
 
 // 0x802070E0 (32 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 int THPPlayerGetFrameCount() {
     if (!g_Player.open)
         return 0;

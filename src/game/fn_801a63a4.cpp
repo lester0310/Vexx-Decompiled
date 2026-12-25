@@ -8,7 +8,7 @@ void UpdateEffectiveTime__9CParticleFv(void*);
 float x_ModAngle__Ff(float);
 float x_sin__Ff(float);
 
-float fn_801A63A4(void) {
+float Formula_2TsinB3100TtAeirT2C__Fv(void) {
     char* p = (char*)_m_pParticle__23CParticleFormulaHandler;
     if (*(float*)(p + 0x108) < lbl_8027FEE8) {
         UpdateEffectiveTime__9CParticleFv(p);

@@ -39,6 +39,7 @@ void push_back__Q25x_std70vector_P17CSquareRenderGrid_Q25x_std31allocator_P17CSq
 
 extern "C" {
 // 0x80244F1C (16 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void pop_back__Q25x_std48vector_P7CPortal_Q25x_std20allocator_P7CPortal__Fv(PointerVector* self) { self->popItem(); }
 }
 

@@ -2560,6 +2560,7 @@ void CMachineConnection::ApplyWheelToRodToPistonConnection() {
     }
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CMachineConnection::Update() {
     if (m_source && m_target) {
         CActor* source = m_source;

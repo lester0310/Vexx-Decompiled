@@ -2,6 +2,7 @@
 
 #include "libgcc_divide.h"
 
+// Name from the official library, identified by use; not in the PS2 symbols.
 UDItype
 __udivdi3 (UDItype n, UDItype d)
 {

@@ -3,7 +3,7 @@
 // Suggested PS2 name: MiniGame::CRingsGameReferee::Update (high confidence)
 
 extern "C" {
-void fn_8019D5DC(void*, float);
+void Update__Q28MiniGame16CMiniGameRefereeFf(void*, float);
 int fn_8019E9F4(void*);
 void* Player__6CLevelCFi(void*, int);
 void fn_8024EC04(void*);
@@ -59,8 +59,8 @@ static inline void Next(char** it) {
     fn_802256C0(it);
 }
 
-extern "C" void fn_8019F37C(char* self, float dt) {
-    fn_8019D5DC(self, dt);
+extern "C" void Update__Q28MiniGame17CRingsGameRefereeFf(char* self, float dt) {
+    Update__Q28MiniGame16CMiniGameRefereeFf(self, dt);
 
     int over = fn_8019E9F4(self);
     int count = *(int*)(self + 684) + 1;

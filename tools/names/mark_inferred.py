@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""Mark the functions whose name was not recovered with a comment in the source.
+
+A port should not take such a name for the one of the original developers. The rows of
+tools/names/names.tsv with the evidence INFERRED decide: each gets one line directly above
+the function definition, always with the same words, so that a search finds them all:
+
+    // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
+    // Name from the official library, identified by use; not in the PS2 symbols.
+
+Do not write or edit these lines by hand. rename.py updates them after each rename: the line
+goes away when a function gets its recovered name.
+
+    python3 tools/names/mark_inferred.py            # report what is missing or out of date
+    python3 tools/names/mark_inferred.py --write
+"""
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mangle  # noqa: E402
+import rename  # noqa: E402
+
+LIBRARY = "// Name from the official library, identified by use; not in the PS2 symbols."
+INFERRED = "// Name INFERRED (not recovered): "
+MARK = re.compile(r"[ \t]*(?:%s[^\n]*|%s)\n" % (re.escape(INFERRED), re.escape(LIBRARY)))
+# The head of a function definition: its name, parameters, and what may stand before the body.
+HEAD = re.compile(
+    r"^(?![ \t]*(?://|#|\*|return\b|else\b|if\b|for\b|while\b|switch\b))"
+    r"(?P<before>[^\n;{}()=]*?)(?P<name>(?:\w+::)*(?:~?\w+|operator[ ]*(?:new|delete|[^\s\w(]+)))"
+    r"[ ]*\((?P<params>[^;{}]*?)\)[ \t\n]*(?:const\b[ \t\n]*)?(?::[^;{}]*)?\{", re.M)
+
+ASSEMBLY = re.compile(r'^(?:__asm__|asm)\([ \t]*\n(?:[^\n]*\n){0,2}?[ \t]*"\.globl (?P<name>\w+)', re.M)
+ADDRESS = re.compile(r"0x8[0-9A-Fa-f]{7}")
+
+
+def comment(row):
+    """The text for an INFERRED row, from its note."""
+    note = row["note"]
+    if note.startswith("library function"):
+        return LIBRARY
+    if note.startswith("class is in the PS2 build") or "class is in the PS2 build" in note:
+        return INFERRED + "class from the PS2 build, method name is ours."
+    if note.startswith("class and method are in the PS2 build"):
+        return INFERRED + "class and method from the PS2 build, argument types are ours."
+    return INFERRED + "describes what the code does."
+
+
+def source_names(name):
+    """How a definition of this function can be written: the symbol itself or a C++ function."""
+    names = {rename.safe(name)}
+    klass, method = mangle.split(name)
+    if klass is None:
+        return names
+    if not klass:
+        return names | {method}
+    last = mangle.readable(klass).split("::")[-1].split("<")[0]
+    special = {"__ct": last, "__dt": "~" + last, "__nw": "operator new", "__dl": "operator delete", "__vd": "operator delete[]",
+               "__as": "operator=", "__eq": "operator==", "__ne": "operator!="}
+    return names | {last + "::" + special.get(method, method)}
+
+
+def definitions(texts):
+    """Map a written name -> [(path, offset of the line, number of parameters)]."""
+    found = {}
+    for path, text in texts.items():
+        for m in HEAD.finditer(text):
+            name = re.sub(r"operator +(?=\W)", "operator", re.sub(r" +", " ", m["name"]))
+            params = re.sub(r"<[^<>]*>|\([^()]*\)", "", m["params"]).strip()
+            count = 0 if params in ("", "void") else params.count(",") + 1
+            start = m.start()
+            above = re.search(r"(?:^|\n)([A-Za-z_][\w *]*)\n$", text[max(0, start - 80):start])
+            if above and not m["before"].strip():  # the return type has a line of its own
+                start -= len(above[1]) + 1
+            found.setdefault("::".join(name.split("::")[-2:]), []).append((path, start, count))
+        for m in ASSEMBLY.finditer(text):
+            found.setdefault(m["name"], []).append((path, m.start(), None))
+    return found
+
+
+def place(row, found, texts, objects):
+    """Return the possible definitions of the row as a sorted list of (path, offset)."""
+    name, address = row["name"], row["address"]
+    hits = [h for n in source_names(name) for h in found.get(n, ())]
+    if len(hits) > 1:  # the address in the comment above it, then the file with the pair, then the parameters
+        near = [h for h in hits if (ADDRESS.findall(texts[h[0]][max(0, h[1] - 600):h[1]]) or [""])[-1].lower() == address.lower()]
+        hits = near or hits
+    if len(hits) > 1:
+        hits = [h for h in hits if h[0].stem + ".o" in objects.get(name, ())] or hits
+    if len(hits) > 1:
+        klass, _ = mangle.split(name)
+        count = mangle.parameters(name)
+        hits = [h for h in hits if count is not None and h[2] in (count, count - bool(klass))] or hits
+    return sorted({h[:2] for h in hits})
+
+
+def update(rows, texts, fixups):
+    """Return ({path: new text}, [names without a single definition]). Only marker lines differ."""
+    objects = {}
+    for obj, entries in fixups.items():
+        for entry in entries:
+            objects.setdefault(entry[1], set()).add(obj)
+    clean = {path: MARK.sub("", text) if "// Name " in text else text for path, text in texts.items()}
+    found = definitions(clean)
+    lines, lost, groups = {}, [], {}
+    for row in sorted(rows, key=lambda r: r["address"]):
+        if row["evidence"] == "INFERRED":
+            groups.setdefault(tuple(place(row, found, clean, objects)), []).append(row)
+    for spots, group in groups.items():
+        if len(spots) == len(group):  # as many overloads as definitions: they stand in the order of the addresses
+            for spot, row in zip(spots, group):
+                lines.setdefault(spot[0], []).append((spot[1], comment(row)))
+        else:
+            lost += ["%s %s" % (row["address"], row["name"]) for row in group]
+    new = {}
+    for path, text in clean.items():
+        for at, line in sorted(lines.get(path, ()), reverse=True):
+            indent = re.match(r"[ \t]*", text[at:])[0]
+            ending = "\r\n" if "\r\n" in text else "\n"
+            text = text[:at] + indent + line + ending + text[at:]
+        if text != texts[path]:
+            new[path] = text
+    return new, lost
+
+
+def run(root, write=False):
+    texts = {p: rename.read(p) for p in sorted((root / "src").rglob("*")) if p.suffix in rename.SUFFIXES}
+    new, lost = update(rename.read_names(root / rename.NAMES), texts, json.loads(rename.read(root / rename.FIXUPS)))
+    if write:
+        for path, text in new.items():
+            path.write_bytes(text.encode("utf-8", "surrogateescape"))
+    return new, lost
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--write", action="store_true")
+    ap.add_argument("--root", type=Path, default=rename.ROOT)
+    a = ap.parse_args()
+    new, lost = run(a.root.resolve(), a.write)
+    for path in new:
+        print("%s %s" % ("updated" if a.write else "out of date:", path.relative_to(a.root.resolve())))
+    for name in lost:
+        print("no single definition found: " + name)
+    return 1 if lost or new and not a.write else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1055,6 +1055,7 @@ void AudioDriver::CallBack_Resumed(AudioInstance* instance) {
 }
 
 // 0x80147A80 (200 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void AudioDriver::SetFileName(const char* name) {
     if (fileName) GameRelease(fileName);
     fileName = static_cast<char*>(GAME_NEW_BYTES(x_strlen__FPCc(name) + 1));
@@ -1078,6 +1079,7 @@ int AudioDriver::SpeakerConfig(int configuration, bool headphones) {
 }
 
 // 0x80147BA4 (8 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void AudioDriver::SetSpeakers(int configuration) { speakers = configuration; }
 
 // 0x80147BAC (148 bytes): zero when the object can be loaded in advance
@@ -1099,6 +1101,7 @@ unsigned short AudioDriver::GetTypeFromCache(int id) {
 }
 
 // 0x80147C84 (56 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int AudioDriver::GetFlagsFromCache(int id) {
     ItemCacheEntry entry;
     ReadCache(&entry, id);
@@ -1106,6 +1109,7 @@ int AudioDriver::GetFlagsFromCache(int id) {
 }
 
 // 0x80147CBC (112 bytes): zero when the object is a stream
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int AudioDriver::CheckStream(int id) {
     if (numberOfItems < id || id < 0) return AUDIO_BAD_ID;
     ItemCacheEntry entry;

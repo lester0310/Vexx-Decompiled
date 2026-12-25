@@ -138,7 +138,7 @@ extern void fn_8024AF08(void*, void*);
 extern void fn_8012CF3C(void*);
 extern int lbl_802B1688[];
 
-// 0x8012CC34 (244 bytes): fn_8012CC34 — identical to fn_8012BDEC with
+// 0x8012CC34 (244 bytes): fn_8012CC34 — identical to __dt__24CDefraggingMemoryManagerFv with
 // vtable lbl_802B1688 and fn_8012CF3C.
 void fn_8012CC34(void* self, int flags) {
     *(void**)((char*)self + 20) = lbl_802B1688;

@@ -165,12 +165,14 @@ int CPS2StreamingVideoManager::PlatformUpdate() {
 }
 
 // 0x8020537C (16 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int CPS2StreamingVideoManager::PlatformPause() {
     paused = 1;
     return loaded;
 }
 
 // 0x8020538C (16 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int CPS2StreamingVideoManager::PlatformResume() {
     paused = 0;
     return loaded;
@@ -194,6 +196,7 @@ void CPS2StreamingVideoManager::PreGameRender() {
 // ================================================================ GC_MPEG
 
 // 0x8020542C (192 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void MPEG_Init() {
     if (lbl_802A7FA0 == 0) {
         AIInit(0);
@@ -222,6 +225,7 @@ extern const char lbl_80289520[] = "done\n";
 }
 
 // 0x802054EC (460 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 int MPEG_Load(const char* name) {
     if (lbl_802A7FA0 == 1) {
         if (lbl_802A7FA4 == 1)
@@ -273,6 +277,7 @@ int MPEG_Load(const char* name) {
 extern "C" const char lbl_80289638[] = "GC_MPEG::Unload()...";
 
 // 0x802056B8 (332 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 int MPEG_Frame() {
     if (lbl_802A7FA0 == 1) {
         lbl_802A7FC0 = VIGetRetraceCount();
@@ -305,6 +310,7 @@ int MPEG_Frame() {
 }
 
 // 0x80205804 (108 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void MPEG_Remove() {
     if (lbl_802A7FA0 == 1) {
         MPEG_Unload();
@@ -317,6 +323,7 @@ void MPEG_Remove() {
 }
 
 // 0x80205870 (144 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void MPEG_Unload() {
     if (lbl_802A7FA0 == 1 && lbl_802A7FA4 == 1) {
         x_printf(&lbl_80289638[0]);
@@ -334,6 +341,7 @@ void MPEG_Unload() {
 extern "C" void fn_80205900(int track) { lbl_802A7FC4 = track; }
 
 // 0x8020590C (60 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void MPEG_GetSize(int* width, int* height) {
     if (lbl_802A7FA0 == 1) {
         *width = lbl_8031FE0C.width;
@@ -345,6 +353,7 @@ void MPEG_GetSize(int* width, int* height) {
 }
 
 // 0x80205948 (36 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void MPEG_SetPosition(int x, int y) {
     if (lbl_802A7FA0 != 1)
         return;
@@ -353,6 +362,7 @@ void MPEG_SetPosition(int x, int y) {
 }
 
 // 0x8020596C (72 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void MPEG_SetVolume(int volume) {
     if (lbl_802A7FA0 == 1) {
         THPPlayerSetVolume(volume, 0);

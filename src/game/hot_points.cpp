@@ -142,6 +142,7 @@ void fn_80127348(void* self) {
 // 0x801273CC (32 bytes): Reserve__10CHotPointsFUi
 extern "C" int fn_80248D28();
 
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 int Reserve__10CHotPointsFUi() {
     return fn_80248D28();
 }

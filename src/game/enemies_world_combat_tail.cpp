@@ -927,6 +927,7 @@ void fn_802038C4(CDynamicMesh* self, int out) {
 }
 
 // 0x80203DF0 (176 bytes)
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 CDynamicMeshResource::CDynamicMeshResource()
     : vertexShift(1), vertexCount(0), count1(0), count2(0), count3(0), chunkCount(0), texturePoints(0), skin1(0), skin2(0),
       skin3(0), vertices1(0), vertices2(0), vertices3(0), lists(0), chunks(0) {}

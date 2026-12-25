@@ -419,7 +419,7 @@ void Stop__30CFullScreenPostEffectLinkEventCFR6CLevel(char* self, char* level) {
     if (effect != 0) {
         const SceneIntVirtualCall& entry = (*reinterpret_cast<const SceneIntVirtualCall**>(effect + 0x20))[5];
         entry.call(effect + entry.adjustment, 0);
-        fn_8007B6E4(*reinterpret_cast<void**>(level + 0x1F0), effect);
+        DeleteEffect__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(*reinterpret_cast<void**>(level + 0x1F0), effect);
     }
 }
 }

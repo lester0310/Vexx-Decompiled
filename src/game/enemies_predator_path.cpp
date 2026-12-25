@@ -115,7 +115,7 @@ void Update__7CPuggleFf(Creature* self, float time) {
 }
 
 // 0x801D7FA0 (104 bytes)
-int fn_801D7FA0(Creature* self, TextFileParser* parser) {
+int ParseProperty__7CPuggleFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285390) != 0)
         parsed = 1;

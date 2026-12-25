@@ -544,6 +544,7 @@ int CPathFollower::Value60() const { return 0; }
 
 void CPathFollower::SetValue60(int) {}
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CPathFollower::SetTime(float time) {
     m_isTimeSet = 1;
     m_time = time;
@@ -632,6 +633,7 @@ void CPathFollower::GoToNode(int node) {
 
 CPrecisePathFollower::CPrecisePathFollower() { SetDefaults(); }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CPrecisePathFollower::SetDefaults() {
     m_value60 = 0;
     m_useCenter = 0;

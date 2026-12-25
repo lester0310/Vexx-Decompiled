@@ -83,6 +83,7 @@ inline void RemoveFirstWord(x_std::string& text) {
     }
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int CActorKeySequence::IsMatched() {
     int matched = 0;
     if (m_kind == 1) {

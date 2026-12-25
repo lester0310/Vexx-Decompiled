@@ -12,7 +12,7 @@ python3 -m unittest discover -s tests
 - `test_readme_images.py`: pictures of README.md (`tools/readme_images.py`).
 - `test_tracked_files.py`: no links and no local-only folders in Git.
 - `test_naming_progress.py`: naming figures of the dashboard (`tools/naming_progress.py`).
-- `test_names.py`: spelling conversion, renaming and name checks in `tools/names/`.
+- `test_names.py`: spelling conversion, renaming, name checks and the comments of inferred names in `tools/names/`.
 
 The former native host tests (`*_host.cpp`) and their `native/build.py`
 harness stopped building in November 2026 and were retired.

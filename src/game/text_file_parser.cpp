@@ -191,6 +191,7 @@ int CCompiledTextFileParser::GetNext() {
     return result;
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int CPlainTextFileParser::LineNumber() const { return 0; }
 
 const char* CPlainTextFileParser::FileName() const {
@@ -202,60 +203,88 @@ const char* CPlainTextFileParser::FileName() const {
     return name;
 }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int CPlainTextFileParser::IsReady() const { return file != 0; }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int CPlainTextFileParser::IsDone() const { return !HasFile() || token.type == kTokenEnd; }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int CPlainTextFileParser::Indentation() const { return token.indentation; }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int CPlainTextFileParser::FileIndentation() const { return file->line; }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 const char* CPlainTextFileParser::Name() const { return token.value; }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int CPlainTextFileParser::Count() const { return token.count; }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 const char* CPlainTextFileParser::Value() const { return token.name; }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int CPlainTextFileParser::operator==(const char* other) const { return token == other; }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int CPlainTextFileParser::operator!=(const char* other) const { return !(token == other); }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int CPlainTextFileParser::HasValue(const char* other) const { return x_stricmp(token.name, other) == 0; }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 const char* CPlainTextFileParser::SectionData() const { return 0; }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int CPlainTextFileParser::SectionDataLength() const { return 0; }
 
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 int CPlainTextFileParser::Get(const char* name, vector2* value) { return *this == name && GetNext(value); }
 
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 int CPlainTextFileParser::Get(const char* name, vector3* value) { return *this == name && GetNext(value); }
 
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 int CPlainTextFileParser::Get(const char* name, vector4* value) { return *this == name && GetNext(value); }
 
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 int CPlainTextFileParser::Get(const char* name, quaternion* value) { return *this == name && GetNext(value); }
 
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 int CPlainTextFileParser::Get(const char* name, float* value) { return *this == name && Get(value); }
 
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 int CPlainTextFileParser::Get(const char* name, int* value) { return *this == name && Get(value); }
 
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 int CPlainTextFileParser::Get(const char* name, short* value) { return *this == name && Get(value); }
 
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 int CPlainTextFileParser::Get(const char* name, signed char* value) { return *this == name && Get(value); }
 
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 int CPlainTextFileParser::Get(const char* name, unsigned short* value) { return *this == name && Get(value); }
 
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 int CPlainTextFileParser::Get(const char* name, unsigned char* value) { return *this == name && Get(value); }
 
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 int CPlainTextFileParser::Get(const char* name, x_std::string* value) { return *this == name && Get(value); }
 
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 int CPlainTextFileParser::GetBoolean(const char* name, int* value) { return *this == name && GetBoolean(value); }
 
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 int CPlainTextFileParser::GetBoolean(const char* name, unsigned char* value) { return *this == name && GetBoolean(value); }
 
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 int CPlainTextFileParser::GetInteger(const char* name, int* value) { return *this == name && GetInteger(value); }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int CCompiledTextFileParser::LineNumber() const { return 1; }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 const char* CCompiledTextFileParser::FileName() const {
     if (IsReady())
         return text.data;
@@ -297,6 +326,7 @@ int CTextFileParser::GetBoolean(const char* name, unsigned char* value) { return
 
 int CTextFileParser::GetInteger(const char* name, int* value) { return *this == name && GetInteger(value); }
 
+// Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 const CProperty* CTextFileParser::FindProperty(const CProperty* properties) {
     const CProperty* property = 0;
     if (!IsDone())

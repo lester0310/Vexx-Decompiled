@@ -12,7 +12,7 @@ void fn_80254518(void*);
 void fn_801ACF0C(void* self);
 void AddLookAtPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPCc(void*, void*, float, int, int, int);
 int size__Q25x_std192list(void*);
-void fn_801AD038(void*);
+void UpdateActorsToKeepInViewScreenCoords__23CMiniGameCameraBehaviorFv(void*);
 void UpdateVelocity__23CMiniGameCameraBehaviorFf(void*, float);
 void fn_801AD754(void*);
 void AdjustYCoordinate__23CMiniGameCameraBehaviorFv(void*);
@@ -52,7 +52,7 @@ void Update__23CMiniGameCameraBehaviorFf(char* self, float dt) {
 
         if (speed != lbl_80281130 && size__Q25x_std192list(targetList) != 0) {
             flag = 1;
-            fn_801AD038(self);
+            UpdateActorsToKeepInViewScreenCoords__23CMiniGameCameraBehaviorFv(self);
             UpdateVelocity__23CMiniGameCameraBehaviorFf(self, dt);
             fn_801AD754(self);
             AdjustYCoordinate__23CMiniGameCameraBehaviorFv(self);

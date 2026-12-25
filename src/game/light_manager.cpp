@@ -631,6 +631,7 @@ int GetPrimaryLightNearPoint__13CLightManagerFiR7vector3fR7vector3R7vector3R7vec
 
 // The choice after an accent light was added: blends all lights of one kind (static, dynamic, accent) into one light.
 // The name is descriptive.
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int CLightManager::GetBlendedLightsNearPoint(unsigned mode, const Vector3& point, Vector4* positions, Vector4* colors, Vector4* speculars) {
     int dynamicOnly = mode == 1;
     int count = lights.size();
@@ -871,6 +872,7 @@ int RemoveLight__13CLightManagerFP6CLight(CLightManager* self, Light* light) {
 }
 
 // Calls the current choice. The name is descriptive.
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int CLightManager::GetLightsNearPoint(unsigned mode, const Vector3& point, Vector4* positions, Vector4* colors, Vector4* speculars) {
     return (this->*search)(mode, point, positions, colors, speculars);
 }

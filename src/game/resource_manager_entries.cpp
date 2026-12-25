@@ -34,6 +34,7 @@ void reserve__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6stri
 
 void fn_0x80229A78(NamedListsVector* self, unsigned int count) { self->reserve(count); }
 
+// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 int size__Q25x_std6stringCFv(int** self) { return (*self)[-2]; }
 
 void fn_0x80229BAC(ResourceTable* self, unsigned int index) { self->Release(index); }
