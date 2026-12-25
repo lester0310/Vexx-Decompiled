@@ -2277,3 +2277,15 @@ an inline function with the parameter `const T* const& pointer`, or a small wrap
 Do not pass a function parameter itself this way (`PositionOf(self)`): that puts it on the stack (frame 8 bytes too large).
 | `add r9,a,b` has its operands swapped, or a shared `base + n` is computed too early, in a vector `insert` | Expansion order of the arguments of an inline copy | Write the copy as an inline function with the target first, `(to, from, count)`; a backward move takes `(to, distance, count)` (`fn_80248020`) |
 | `lbz r0,8(r31)` ... `stb r0,8(r1)` for an empty class | The empty member is assigned from a by-value parameter | `void Init(Empty source) { member = source; }` (`fn_8024F5F8`) |
+## Inline helpers and constants: levers from the sound manager and Yabu (2026-12-24)
+
+| Symptom | Lever | Example |
+|---|---|---|
+| The load of the next constant stands before the `fadds` and `stfs` of the statement before it | Put the statements in an inline method (`swing.Restart()`), with the sum in its own method (`Random()`) | `fn_801BFD4C` |
+| A returned structure is copied through a saved pointer (`addi r30,r1,24`), retail copies from the frame | Put the `if (stale) value = Build();` in an inline function that returns a reference to the value | `fn_801BEB98` |
+| Two `lis` for float arguments `-x` and `x` are swapped | One `const float` variable for both: `f(-spread, spread)` | `fn_801BE014` |
+| Constants of a loop sit in other saved float registers | Declare them as variables inside the loop and try the orders; outside the loop the registers differ | `fn_8007CC5C` (5 to 2) |
+| Each call of an inline helper with a reference argument needs its own stack slot | The helper takes the value: `UseHeap(unsigned int heap) { f(heap); }` | `scene_post_processing_sounds_suite` |
+| Extra registers for `this` of a small vector | Assign the members directly, not through `Set()` or a constructor | `fn_8007D2EC` |
+| The slot of a local string is 4 bytes too small | `std::string` has its allocator after the pointer: 8 bytes | `CSoundInfo::Parse` |
+| A search loop is rotated, retail tests at the top and jumps back | `for (;;) { at = find(); if (at != -1) {...} else break; }` | `CSoundInfo::Parse` |
