@@ -289,7 +289,11 @@ void CleanFileName__16CTreeFileManagerFPCcPc(const char* name, char* clean);
 }
 
 inline unsigned int NameCrc(const char* name) { return x_crc32__FPCUcUiUi(name, x_strlen__FPCc(name), 0); }
-template <class T> inline T Smaller(T a, T b) { return a > b ? b : a; }
+template <class T> inline T Smaller(T a, T b) {
+    if (a <= b)
+        return a;
+    return b;
+}
 
 inline int Resolve(const char* name, const char** path, int* length, int* offset, int recurse) {
     char clean[512];
@@ -597,21 +601,18 @@ void sym_CTreeFileManager_Flush(void* handle) { lbl_803039FC->flush(static_cast<
 // CTreeFileManager::Seek
 int fn_80045C68(void* handle, int offset, int origin) {
     CTreeFileHandle* file = static_cast<CTreeFileHandle*>(handle);
-    int base = origin == 0 ? 0 : origin == 1 ? file->position : file->length;
-    int position = base + offset;
+    const int base = origin == 0 ? 0 : origin == 1 ? file->position : file->length;
+    const int position = base + offset;
     int clipped;
     if (position >= 0) {
-        clipped = file->length;
-        if (position <= file->length)
-            clipped = position;
+        clipped = Smaller(position, file->length);
     } else {
         clipped = 0;
     }
     file->position = clipped;
     file->endOfFile = 0;
     file->mustSeek = 1;
-    base += offset;
-    return base < 0;
+    return base + offset < 0;
 }
 
 // CTreeFileManager::Tell

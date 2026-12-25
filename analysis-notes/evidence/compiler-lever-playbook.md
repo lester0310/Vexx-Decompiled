@@ -2322,3 +2322,8 @@ exact order in under a minute (`DeferredPreRender`, `CBaseTextureStage::Initiali
 Symptom: `lis` is early, but `lfs` of `1.0f` and its `fdivs` come after earlier stores. Lever: the constant stands in an **inline function**, here `operator/(const vector3& v, float s) { return v * (1.0f / s); }`,
 not at the call. The scheduler then makes the constant load wait for the stores. If only the order of equal stores to two stack temporaries differs, the temporaries have swapped slots: the outer copy
 (`Copy(a - b)`) gets its slot before the inner result.
+
+## A second copy of a pointer is missing (`link_event`, 2026-12-24)
+
+Symptom: two instructions fewer than retail, all saved registers shifted by one, and near a `do { } while (actor != start)` loop retail keeps `start` and `actor` apart and tests a condition register that it saved
+in a general register. Lever: declare the value that never changes `const` (`CActor* const start = ...`, or `const CActor* end = start`). 88 of 389 different became 0.
