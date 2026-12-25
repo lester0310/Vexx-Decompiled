@@ -41,7 +41,7 @@ int CActor::fn_800D2358(int settings) const {
     return (m_settings & settings) ? 1 : 0;
 }
 
-vector3 CActor::fn_800D2370() const {
+vector3 CActor::CameraTrackingPosition() {
     return m_position;
 }
 

@@ -1,14 +1,11 @@
+#include "game/player.hpp"
+
 extern "C" {
 extern void* _g_JinxedGame;
 int IsActive__17CVexxFireBallMode(void*);
 void Activate__17CVexxFireBallModeFi(void*, int);
 int fn_80180470(void*);
 }
-
-class CPlayerObject {
-public:
-    int AttemptToHandleMightyGauntlets();
-};
 
 int CPlayerObject::AttemptToHandleMightyGauntlets() {
     char* p = (char*)this;

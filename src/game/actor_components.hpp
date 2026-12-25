@@ -7,6 +7,7 @@
 #include "game/actor_math.hpp"
 
 class CActor;
+class CBounceBehaviour;
 class CEmit;
 
 class CGameClassAllocator {
@@ -43,9 +44,8 @@ public:
     CActor* Get() const __asm__("__opP6CActor__Ct8safe_ptr1Z6CActor");
     CActor* operator()() const __asm__("__cl__Ct8safe_ptr1Z6CActor");
 
-private:
     void* m_links[2];
-    void* m_target;
+    void* m_target;  // 8
 };
 
 // The storage of an x_std::vector
@@ -75,7 +75,8 @@ class CCollisionPart {
 public:
     char unknown0[32];
     unsigned char m_kind;     // 32: 4 for a part that comes from the geometry
-    char unknown33[16];
+    char unknown33[15];
+    unsigned char m_isActive; // 48
     unsigned char m_isSolid;  // 49
 };
 class CCollisionGeometry : public CGameClassAllocator {
@@ -187,12 +188,26 @@ public:
     float m_hitStunLeft;    // 24
 };
 
+// A face of the geometry that was hit. INFERRED: the name.
+struct CCollisionFace {
+    char unknown0[25];
+    unsigned char m_flags;  // 25
+};
+class CMaterial {
+public:
+    char unknown0[12];
+    int m_flags;                  // 12
+    float m_friction;             // 16: negative when the actor decides
+    char unknown20[16];
+    CBounceBehaviour* m_bouncer;  // 36
+};
 class CCollision {
 public:
     vector3 FaceNormal() const;
     vector3 BouncedMovement() const;
 
-    char unknown0[20];
+    const CCollisionFace* m_face;  // 0
+    char unknown4[16];
     float m_fraction;      // 20: of the movement, before the collision
     vector3 m_touchPoint;  // 24
     vector3 m_normal;      // 36
@@ -200,7 +215,7 @@ public:
     CActor* m_target;      // 52
     vector3 m_start;       // 56
     vector3 m_movement;    // 68
-    void* m_material;      // 80: CMaterial
+    CMaterial* m_material; // 80
     int m_materialTypes;   // 84
     int m_targetVertex;    // 88
     int m_targetEdge;      // 92

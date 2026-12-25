@@ -15,6 +15,10 @@ struct vector3 {
         y = newY;
         z = newZ;
     }
+    vector3 operator+(const vector3& v) const { return vector3(x + v.x, y + v.y, z + v.z); }
+    int operator==(const vector3& v) const { return x == v.x && y == v.y && z == v.z; }
+    int operator!=(const vector3& v) const { return !(*this == v); }
+    vector3 operator-() const { return vector3(-x, -y, -z); }
     vector3 operator-(const vector3& v) const { return vector3(x - v.x, y - v.y, z - v.z); }
     vector3 operator*(float s) const { return vector3(x * s, y * s, z * s); }
     vector3& operator+=(const vector3& v) {

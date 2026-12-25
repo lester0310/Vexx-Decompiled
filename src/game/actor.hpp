@@ -178,7 +178,7 @@ public:
     virtual void HandleForceEvent(int event, CActor* other, const vector3& force);               // 89
     virtual CActor* RootOwner() const;                                                           // 90
     virtual ~CActor();                                                                           // 91
-    virtual vector3 fn_800D2370() const;                                                         // 92
+    virtual vector3 CameraTrackingPosition();                                                     // 92: fn_800D2370; the PS2 name of the override in CPlayerObject
     virtual void HandlePortalCrossed(CPortal* portal, CActor* other);                            // 93
     virtual void HandleImpendingPortalCrossing(CPortal* portal);                                 // 94
     virtual char* Summarize(char* text, int size) const;                                         // 95
@@ -404,7 +404,7 @@ public:
     mutable unsigned char m_oldParts;    // 50: MatrixPart; what changed since the matrices were computed
     char unknown51;
     unsigned int m_kinds;                // 52: Kind
-    float unknown56;                     // 56: property "a_fl"
+    unsigned int unknown56;              // 56: property "a_fl", a set of flags
     int unknown60;
     unsigned int m_settings;             // 64: PublicSettingType
     unsigned int m_privateSettings;      // 68
@@ -496,7 +496,11 @@ public:
     void* m_collisionGrids;  // 28: CActorCollisionGrids
     void* m_updateGrids;     // 32: CActorUpdateGrids
     void* m_renderGrids;     // 36: CActorRenderGrids
-    char unknown40[352];
+    char unknown40[4];
+    const char* m_name;      // 44: an x_std::string
+    char unknown48[124];
+    CActorSiblings* m_actors;  // 172
+    char unknown176[216];
     int m_frame;             // 392
     char unknown396[12];
     CActor* m_worldActor;    // 408
