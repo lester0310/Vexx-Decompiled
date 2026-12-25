@@ -20,7 +20,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] font | 99.9% | 19/20 fn | 5.1 KB | next: `fn_800B1CA0` 99.6% (1.1 KB) | PS2 name: `CFont::ActualPrint` (high)
 - [ ] ps2_material_and_shadow_managers | 99.7% | 35/36 fn | 12.0 KB | next: `fn_801FFBF0` 98.2% (1.9 KB)
 - [ ] scene_post_processing_sounds_suite | 99.4% | 57/58 fn | 16.2 KB | next: `fn_8007DE70` 87.6% (792 B) | PS2 name: `CWaterWarpFullscreenEffect::CWaterWarpFullscreenEffect` (high)
-- [ ] actor_hierarchy_behavior_suite | 99.3% | 20/25 fn | 33.9 KB | next: `fn_800C812C` 99.2% (1.3 KB) | PS2 name: `CActor::Render` (high)
+- [ ] actor_hierarchy_behavior_suite | 99.3% | 21/25 fn | 33.9 KB | next: `Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace` 99.0% (2.4 KB)
 - [ ] pad_opponent_choice | 98.7% | 0/1 fn | 720 B | next: `fn_801EF838` 98.7% (720 B)
 - [ ] shimmer_effect_draw | 97.0% | 0/2 fn | 4.1 KB | next: `fn_801F3A50` 97.5% (2.1 KB)
 - [ ] game_controllers_front | 94.6% | 3/4 fn | 148 B | next: `fn_800445E0` 33.3% (12 B)
