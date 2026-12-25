@@ -2412,3 +2412,12 @@ Lever: the constructor call stands in an inline function whose result sets the f
 | Retail loads a field again where ours reuses the first load, and nothing is stored between | One of the two reads goes through a member object that starts before the field (`actor->traits.has(0x80)`), so gcse sees another address. `volatile` also works but is a fake | `fn_800D7084`, `fn_800D739C` |
 | A compare is repeated or copied (`mcrf`) at a loop for no visible reason, or registers differ after a chain of tests | The source has a test or a whole block that is never true and leaves no instructions. Do not guess it: read it in the PS2 code (`tools/names/ps2_disasm.py`) | `fn_800B0C98` 6 to 0, `fn_8005B898` 5 to 0 |
 | `fneg` of a loaded constant, and the order of the constant loads does not fit | The constant comes from an inline function: `-StandardGravity()`. A literal `-9.8f` becomes one constant | `fn_80052EBC` 5 to 0 |
+
+## A loaded value goes straight into the register of the variable it is copied to; retail has `lfs f0` ... `fmr f1,f0` (`fn_800C13C0`, 2026-12-24)
+
+- Mechanism (`global.c`, `expand_preferences`, read in the `-dg` dump as `;; N preferences:`): at a copy `B = A` where `A` dies and `A` and `B` do not conflict, `A` takes over
+  the hard register preferences of `B` (here f1, because `B` is a float argument of later calls). The pass reads the instructions once, in order. Without a preference a float gets f0.
+- Retail's `lfs f0; fcmpu; ...; fmr f1,f0` therefore means that `A` and `B` conflict: the pseudo of `A` is live again while `B` is live. One user variable held two values.
+- Lever: use one variable for both values (`factor = material->m_friction` in the test, later `factor = self.m_physics ? ... : 0.0f; friction *= factor;`). The second value must be
+  written to the variable directly (a ternary or `if`/`else`); a copy from an inline function (`factor = self.Friction()`) is forwarded by gcse and the variable disappears. 3 to 0 of 458.
+- What does not work, and why: a second variable only for the product (the choice then has no f1 preference: 6), an inline function or a named temporary for the choice (cse and gcse forward single copies: 3 or 6).

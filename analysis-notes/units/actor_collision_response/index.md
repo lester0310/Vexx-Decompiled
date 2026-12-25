@@ -2,7 +2,7 @@
 unit: game/actor_collision_response
 symbol: CActor (42 functions, 0x800BA00C-0x800C23E4)
 status: near-match
-score: 38/40
+score: 39/40
 updated: 2026-12-24
 levers: [mps-float, constant-from-inline-function, inline-clear, cross-jump]
 ---
@@ -11,7 +11,7 @@ levers: [mps-float, constant-from-inline-function, inline-clear, cross-jump]
 
 ## Summary
 
-The core of `CActor`: construction, setup, the update of one frame, movement and the response to collisions. 40 of 42 functions are exact.
+The core of `CActor`: construction, setup, the update of one frame, movement and the response to collisions. 39 of 40 functions are exact (`Update__6CActorFf` is open).
 The unit needs `-mps-float`. The types are in `src/game/actor_collision_response.hpp`; most member names are inferred from their use.
 
 ## Attempts
@@ -43,6 +43,16 @@ The unit needs `-mps-float`. The types are in `src/game/actor_collision_response
     so all three places (493, 517, 620) become exact. The same statement before `Turn` does nothing.
   - Passenger loop (the other differences): `vector3 arm = passenger->Position() - Position();` gives the pointer `this + 72` but `loop.c` then also moves the address of `yTurn`. Measured in the `-dL` dump: the second loop pass has 337 instructions (339 with `IsNull()` in
     `NextPassenger`, which is in the source now and changes no code); at 341 or more only `xTurn` moves, as in retail. Next idea: two more instructions in the loop that combine removes, or a life of 5 for the pointer, so that the first pass does not move it.
+- 2026-12-24 (Fable pass): 38 to 39 of 40. `fn_800C13C0` is exact (3 to 0 of 458), `Update__6CActorFf` is unchanged (24 of 1599).
+  - `fn_800C13C0`: the `-dg` dump shows why the load went to f1: `expand_preferences` gives the loaded value (pseudo 93) the f1 preference of `friction` at the copy where it dies. Retail's f0 means the two
+    conflict, so one variable held the friction of the material and later that of `self`. In the source now: `float factor;`, `(factor = material->m_friction) >= 0.0f` in the test, then
+    `factor = self.m_physics ? self.m_physics->m_friction : 0.0f; friction *= factor;`. Every statement runs; that it was one variable is inferred from the registers. `factor = self.Friction()` gives 3 again (gcse forwards the copy).
+    Measured before that, 35 forms: inline functions for the choice (`if`/`return`, ternary, local): 3 or 6; `bool` or `int` test as local or inline function: 6 (the test is not threaded); a second variable `chosen` with a copy: 6;
+    the body as an inline function with the choice as argument: 62.
+  - `PushRecord`: `sphere` (vector and radius, 16 bytes, already in the header) and `quaternion` give the same bytes as `PushRecord` (24); a plain `vector3`, also with a constructor or a separate `float`, gives 210.
+    So any record of 16 bytes fits and retail does not say which. The PS2 code keeps no trace of the local. Not changed: `sphere` would be one guess for another.
+  - `Update__6CActorFf`: no new form measured for the `m_specialties` tests and the passenger loop (time). The lever above may explain 493/517/620 the same way: look in the `-dg` dump at which pseudo holds `m_specialties`
+    and whether retail's r11 at 517 and 620 is one variable with two values.
 
 ## Blockers
 
@@ -55,9 +65,7 @@ The unit needs `-mps-float`. The types are in `src/game/actor_collision_response
   - `m_specialties` in the tests of `m_turnTimes` and of the platform (instructions 493, 517, 620): retail loads it directly into r11, ours into r0
     and copies. Tried: a search over six spellings of the accessor at each of the 14 places (several hundred combinations, best 2 instructions less). Best idea: the
     copy at 493 (`mr r11,r9`, never used) shows that the first test differs in structure.
-- `fn_800C13C0` (458 instructions): 3 instructions. Retail loads the friction of the material into f0, compares it and copies it to f1; ours loads
-  f1 directly. Tried: about 40 spellings of the choice (ternary, `if`/`else`, early return in an inline function, a named local, the product in both arms). Best idea: the value
-  is used by something else after the choice, so that it needs its own register.
+- `fn_800C13C0`: exact since the Fable pass of 2026-12-24.
 - Promotion: the unit must own its constants (`.rodata`, about 0x8026756C to 0x80267738) in `splits.txt`.
 
 ## Sources
