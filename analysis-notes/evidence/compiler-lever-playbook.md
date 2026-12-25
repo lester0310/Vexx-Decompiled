@@ -2421,3 +2421,13 @@ Lever: the constructor call stands in an inline function whose result sets the f
 - Lever: use one variable for both values (`factor = material->m_friction` in the test, later `factor = self.m_physics ? ... : 0.0f; friction *= factor;`). The second value must be
   written to the variable directly (a ternary or `if`/`else`); a copy from an inline function (`factor = self.Friction()`) is forwarded by gcse and the variable disappears. 3 to 0 of 458.
 - What does not work, and why: a second variable only for the product (the choice then has no f1 preference: 6), an inline function or a named temporary for the choice (cse and gcse forward single copies: 3 or 6).
+
+## Before an indirect call, `lwz r0` (function pointer) and `lha r3` (`this` offset) stand in the other order; tail joined after sched2 (`fn_800C812C`, 2026-12-24)
+
+- Mechanism (`haifa-sched.c`, `rank_for_schedule`; dump with `-dR -fsched-verbose=4`): after reload the two loads have the same priority (each is 2 cycles from its user and 4 from the call).
+  The next rules are the relation to the last scheduled instruction, then "the instruction with more later instructions that depend on it", then the original order (`lha` first).
+- The load of the function pointer writes r0. If a later instruction **of the same block** also writes r0 (here `lwz r0,140(r29)` of the test after the call), it depends on the load, and the load wins: `lwz; lha; mtlr; add`.
+  A call does not end a block, but a label does.
+- Cross-jumping runs **after** the second scheduling pass. So retail's code can show a label right after the call (a shared tail) although the block went on at scheduling time.
+- Lever: where retail has the pointer load first and a shared tail follows the call, write the tail twice in the source (two early returns with the same statements) instead of one `if` around the first part. 3 to 0 of 321.
+- Check: another call site of the same function in retail (0x364) has `lha` first; there a label really follows the call.

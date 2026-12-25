@@ -53,3 +53,5 @@ After the parser split, actor code begins at 0x800BA00C. Unnamed leaf functions 
   block ours takes the pointer first, as retail does. Retail's second `Render(matrix, field464)` (0x364) has our order, so the two call sites differ in the original. Measured, all 3 or worse: call with the
   matrix as direct argument (66), `buffer` as argument (4), pointer instead of reference, the float as local or reference. Next: find what differs between the two sites (another overload, an inline wrapper, or a
   different `this` adjustment) and compare the priorities the scheduler prints.
+- 2026-12-24 (Fable pass): `fn_800C812C` 321/321 exact, 21 of 25. The early part is two returns with the same tail (`if (!geometry) { children; return; } if (!camera) { render; children; return; }`).
+  The tails are joined after the second scheduling pass, and the `lwz r0` of the tail decides the order before the call. Playbook: "tail joined after sched2". Open: only the four functions with the trace at the start.

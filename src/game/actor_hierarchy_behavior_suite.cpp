@@ -971,14 +971,18 @@ void fn_800C812C(CActor* self) {
     CGame* game = _g_Game;
     CGeometry* geometry = self->Geometry();
     CActor* camera = self->level->camera;
-    if (!geometry || !camera) {
-        if (geometry) {
-            ++lbl_8030A670.checks;
-            self->RefreshIfDirty();
-            matrix4 buffer;
-            const matrix4& matrix = self->RenderMatrix(buffer);
-            geometry->Render(matrix, self->field464);
-        }
+    // Two separate early returns with the same tail: the compiler joins the tails after the second scheduling pass, and that decides the order
+    // of the loads before the Render call (see the playbook, "tail joined after sched2").
+    if (!geometry) {
+        if (!self->children.empty()) fn_800C9084(self);
+        return;
+    }
+    if (!camera) {
+        ++lbl_8030A670.checks;
+        self->RefreshIfDirty();
+        matrix4 buffer;
+        const matrix4& matrix = self->RenderMatrix(buffer);
+        geometry->Render(matrix, self->field464);
         if (!self->children.empty()) fn_800C9084(self);
         return;
     }
