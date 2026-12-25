@@ -17,7 +17,7 @@ __pycache__/
 # Original game assets & extracted binaries (Keep repository clean of proprietary data)
 orig/*/*
 !orig/*/.gitkeep
-GC source code/
+GC source code
 *.dol
 *.rel
 *.elf
