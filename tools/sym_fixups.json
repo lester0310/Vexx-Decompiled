@@ -14146,13 +14146,11 @@
    "CWallClimber::SetCollision"
   ]
  ],
- "wall_climber_move.o": [
+ "wall_climber.o": [
   [
    "sym_CWallClimber_SetCollision",
    "CWallClimber::SetCollision"
-  ]
- ],
- "wall_climber_vectors.o": [
+  ],
   [
    "sym_CWallClimber_Normal",
    "CWallClimber::Normal"
@@ -14164,12 +14162,6 @@
   [
    "sym_CWallClimber_Position",
    "CWallClimber::Position"
-  ]
- ],
- "wall_climber_attach.o": [
-  [
-   "sym_CWallClimber_SetCollision",
-   "CWallClimber::SetCollision"
   ]
  ],
  "mascot_inventory.o": [

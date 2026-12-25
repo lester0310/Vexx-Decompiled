@@ -1,8 +1,8 @@
 ---
 unit: game/wall_climber_move
 symbol: fn_801E8C94
-status: near-match
-score: 1/3
+status: matched (joined into wall_climber)
+score: 3/3
 updated: 2026-12-24
 levers: []
 ---
@@ -31,3 +31,5 @@ Moves of an enemy that climbs walls. Earlier attempts are in [enemies_wallclimbe
   vectors again (30 differ). Tried: 45 forms (inline test with `bool` and `int`, limit first, named result). Best idea: the comparison is the return value of an inline method that also makes both products.
 - `fn_801E8C94` (11 of 393): `r26` (`hit`/`place` at 280) and `r27` (`normal` at 24) are exchanged, and one store is later. Tried here: 12 forms of `step` and `place`, all worse. Best idea: one more use of the normal, or one instruction
   less in the life of the other address (allocator priority).
+
+**Closed on 2026-12-24:** exact, and joined into [`wall_climber`](../wall_climber/index.md). See there for the solution.

@@ -1,6 +1,7 @@
-// Vexx (GJXP51) - Wall climber: tests of a place and movement
-// Range: 0x801E87E0 - 0x801E92B8 (2776 bytes, 3 functions)
-// Built with -mps-float. Owns .rodata 0x80287528-0x80287564, so the constants must stay literals.
+// Vexx (GJXP51) - Wall climber: the hold of the player on a wall (class CWallClimber)
+// Range: 0x801E87E0 - 0x801E9718 (3896 bytes, 10 functions)
+// Built with -mps-float. Owns .rodata 0x80287528-0x802875B0, so the constants must stay literals. The unit was three files
+// (wall_climber_move, _vectors and _attach): the double at 0x802875A0 needs the 8-byte alignment of the start of the first one.
 #include "game/countdown_display.hpp"
 
 extern "C" {
@@ -105,4 +106,72 @@ int fn_801E8C94(CWallClimber* self, float right, float up, const vector3& upDire
     return result;
 }
 
+// INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
+extern const char lbl_80287564[] = "Blocking on an async load for CRC=%x.\n";
+
+// 0x801E92B8 (64 bytes)
+void fn_801E92B8(int isStart, int priority) {
+    if (priority != 65535)
+        return;
+    if (isStart == 0)
+        return;
+    lbl_8031ECF4.x = 0.0f;
+    lbl_8031ECF4.y = 1.0f;
+    lbl_8031ECF4.z = 0.0f;
+}
+
+// 0x801E92F8 (148 bytes)
+vector3 sym_CWallClimber_Normal(const CWallClimber* self) {
+    vector3 v = self->normal;
+    if (self->actor.IsSet())
+        self->actor->GetUnscaledWorldDirection(v);
+    return v;
+}
+
+// 0x801E938C (148 bytes)
+vector3 sym_CWallClimber_FaceNormal(const CWallClimber* self) {
+    vector3 v = self->faceNormal;
+    if (self->actor.IsSet())
+        self->actor->GetUnscaledWorldDirection(v);
+    return v;
+}
+
+// 0x801E9420 (148 bytes)
+vector3 sym_CWallClimber_Position(const CWallClimber* self) {
+    vector3 v = self->position;
+    if (self->actor.IsSet())
+        self->actor->GetWorldPosition(v);
+    return v;
+}
+
+// 0x801E94B4 (472 bytes)
+CWallClimber* fn_801E94B4(CWallClimber* self, const CLevel* level, float radius, float a, float b, float forward, float backward, int mask, int materialKinds, int faceKinds) {
+    self->level = level;
+    __t8safe_ptr1Z6CActor(&self->actor);
+    self->radius = radius;
+    self->isActive = 0;
+    self->mask = mask;
+    self->materialKinds = materialKinds;
+    self->faceKinds = faceKinds;
+    self->value24 = Loosen(a);
+    self->value28 = Loosen(b);
+    self->forwardLimit = Loosen(forward);
+    self->backwardLimit = Loosen(backward);
+    return self;
+}
+
+// 0x801E968C (96 bytes)
+int fn_801E968C(CWallClimber* self, const CCollision& hit) {
+    self->isActive = 0;
+    if (fn_801E87E0(self, hit, 0, 0) != 0) {
+        self->isActive = 1;
+        sym_CWallClimber_SetCollision(self, hit);
+    }
+    return self->isActive;
+}
+
+// 0x801E96EC (44 bytes)
+void fn_801E96EC() {
+    fn_801E92B8(1, 65535);
+}
 }

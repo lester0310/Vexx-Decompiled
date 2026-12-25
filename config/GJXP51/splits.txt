@@ -7600,17 +7600,9 @@ game/countdown_display_render.cpp:
 game/wall_climber_collision.cpp:
 	.text       start:0x801E8308 end:0x801E87E0
 
-game/wall_climber_move.cpp:
-	.text       start:0x801E87E0 end:0x801E92B8
-	.rodata     start:0x80287528 end:0x80287564
-
-game/wall_climber_vectors.cpp:
-	.text       start:0x801E92B8 end:0x801E94B4
-	.rodata     start:0x8028758C end:0x80287594
-
-game/wall_climber_attach.cpp:
-	.text       start:0x801E94B4 end:0x801E9718
-	.rodata     start:0x80287594 end:0x802875AC
+game/wall_climber.cpp:
+	.text       start:0x801E87E0 end:0x801E9718
+	.rodata     start:0x80287528 end:0x802875B0
 
 game/enemies_wallclimber.cpp:
 	.text       start:0x801E9718 end:0x801EB928
