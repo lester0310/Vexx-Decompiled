@@ -7663,8 +7663,52 @@ game/snapshot_filter.cpp:
 	.text       start:0x801F43F8 end:0x801F4698
 	.rodata     start:0x80288028 end:0x80288030
 
-game/world_effects_front.cpp:
-	.text       start:0x801F4698 end:0x801FEF00
+game/snapshot_effect_base.cpp:
+	.text       start:0x801F4698 end:0x801F47A8
+	.rodata     start:0x80288058 end:0x8028805C
+
+game/suck_hole_effect.cpp:
+	.text       start:0x801F47A8 end:0x801F4860
+
+game/water_warp.cpp:
+	.text       start:0x801F4860 end:0x801F5930
+	.rodata     start:0x80288168 end:0x802881F0
+
+game/frame_store.cpp:
+	.text       start:0x801F5930 end:0x801F6E0C
+	.rodata     start:0x80288260 end:0x8028850C
+
+game/portal_renderer.cpp:
+	.text       start:0x801F6E0C end:0x801F787C
+	.rodata     start:0x80288584 end:0x80288670
+
+game/mesh_iff_loader.cpp:
+	.text       start:0x801F787C end:0x801F7DBC
+	.rodata     start:0x802886E0 end:0x8028874C
+
+game/quad_renderer.cpp:
+	.text       start:0x801F7DBC end:0x801F856C
+	.rodata     start:0x802887BC end:0x80288800
+
+game/static_mesh_resource.cpp:
+	.text       start:0x801F856C end:0x801FA9A0
+	.rodata     start:0x80288870 end:0x80288A18
+
+game/ribbon_batch.cpp:
+	.text       start:0x801FA9A0 end:0x801FB080
+	.rodata     start:0x80288A88 end:0x80288A9C
+
+game/water_resource.cpp:
+	.text       start:0x801FB080 end:0x801FC040
+	.rodata     start:0x80288B10 end:0x80288BA0
+
+game/platform_messages.cpp:
+	.text       start:0x801FC040 end:0x801FC1FC
+	.rodata     start:0x80288BA0 end:0x80288C08
+
+game/render_stage.cpp:
+	.text       start:0x801FC1FC end:0x801FEF00
+	.rodata     start:0x80288C78 end:0x80288CE0
 
 game/enemies_world_combat_tail.cpp:
 	.text       start:0x801FEF00 end:0x80207978

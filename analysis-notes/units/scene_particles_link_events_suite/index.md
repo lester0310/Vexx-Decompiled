@@ -34,3 +34,5 @@ Measure again with `python3 tools/diff/range_check.py <suite> src/game/<source>.
 - 2026-12-24: this unit is now 0x80063790-0x8006AFA8. All 44 functions have the retail instructions by `tools/match/check.py` (1 before), and 74 float constants have the retail values. The 7 functions of the range that
   `link_events_tail.cpp` held moved here (`link_events_tail` stays 92/92). Last ones: `fn_80066DE4` (one variable shared by the pointer tests, also for the point number) and `fn_800644D0` (an
   inline function that assigns one vector to another by reference). Still to do before promotion: own constants, strings and type information.
+- 2026-12-24: complete, 44/44. Owns `.rodata` 0x8025DFB8-0x80260620, with the property tables and strings of the inline functions that are in `link_events_tail` and
+  `link_events_part2` (one original file). 1.0 at 0x80260620 is read through its label, because the section must end at a multiple of 8.
