@@ -13,7 +13,9 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
 - [x] wall_climber_attach | 100.0% | 3/3 fn | 612 B | ready to promote
 - [x] scene_materials_navigation_suite | 100.0% | 19/19 fn | 2.3 KB | ready to promote
+- [x] save_files_front | 100.0% | 32/32 fn | 5.2 KB | ready to promote
 - [x] simple_particle | 100.0% | 4/4 fn | 6.4 KB | ready to promote
+- [x] level_tail | 100.0% | 84/84 fn | 7.3 KB | ready to promote
 - [x] link_event | 100.0% | 36/36 fn | 8.6 KB | ready to promote
 - [x] intersection | 100.0% | 15/15 fn | 9.6 KB | ready to promote
 - [x] engine_audio_render_context_suite | 100.0% | 88/88 fn | 11.9 KB | ready to promote
@@ -28,7 +30,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] portal | 100.0% | 70/71 fn | 22.7 KB | next: `Render__7CPortalFR7CCamera` 99.9% (7.0 KB)
 - [ ] link_event_parameters | 99.9% | 168/171 fn | 30.5 KB | next: `fn_80062240` 99.9% (1.8 KB) | PS2 name: `CLinkEventToPlaySound::Apply` (high)
 - [ ] pre_cache_manager | 99.9% | 19/22 fn | 9.3 KB | next: `fn_80054B40` 98.9% (180 B) | PS2 name: `CPreCacheManager::LoadParticleResource` (high)
-- [ ] level_tail | 99.9% | 83/84 fn | 7.3 KB | next: `fn_8005191C` 98.4% (296 B) | PS2 name: `CLevel::DamageActors` (high)
 - [ ] font | 99.9% | 19/20 fn | 5.1 KB | next: `fn_800B1CA0` 99.6% (1.1 KB) | PS2 name: `CFont::ActualPrint` (high)
 - [ ] actor_collision_response | 99.9% | 40/42 fn | 33.0 KB | next: `fn_800C13C0` 99.8% (1.8 KB) | PS2 name: `CActor::Nudge` (high)
 - [ ] enemies_world_combat_tail | 99.9% | 115/120 fn | 34.6 KB | next: `fn_802038C4` 99.9% (1.3 KB)
@@ -45,7 +46,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] actor_hierarchy_behavior_suite | 99.0% | 17/25 fn | 33.9 KB | next: `CheckForSpecialRegionConsiderations__6CActorFRC7vector3PCPC6CActorPCPC6CActor` 100.0% (1.5 KB)
 - [ ] pad_opponent_choice | 98.7% | 0/1 fn | 720 B | next: `fn_801EF838` 98.7% (720 B)
 - [ ] skeleton | 97.5% | 26/27 fn | 20.8 KB | next: `fn_800F5454` 92.5% (6.8 KB) | PS2 name: `Anim::CSkeleton::Evaluate` (high)
-- [ ] save_files_front | 97.4% | 31/32 fn | 5.2 KB | next: `fn_80044A4C` 36.8% (216 B) | PS2 name: `CGameSettings::CGameSettings` (high)
 - [ ] scene_post_processing_sounds_suite | 97.1% | 46/58 fn | 16.2 KB | next: `fn_8007CC5C` 100.0% (1.2 KB)
 - [ ] shimmer_effect_draw | 96.6% | 0/2 fn | 4.1 KB | next: `fn_801F3A50` 96.8% (2.1 KB)
 - [ ] game_controllers_front | 94.6% | 3/4 fn | 148 B | next: `fn_800445E0` 33.3% (12 B)
