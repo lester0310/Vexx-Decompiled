@@ -686,7 +686,14 @@ void CActor::Update(float time) {
                 isTurned = 1;
         }
     }
-    m_vector220 = m_rotation.AnglesOnly();
+    {
+        vector3 angles;
+        if (!m_rotation.IsQuaternion())
+            m_rotation.CopyAngles(angles);
+        else
+            angles.Set(0.0f, 0.0f, 0.0f);
+        m_vector220 = angles;
+    }
     if (TurnTimes() && IsUpdated() && (GetTurnTimes()->x != 0.0f || TurnTimes()->y != 0.0f || TurnTimes()->z != 0.0f)) {
         vector3 angles = TurnIn(*TurnTimes(), time);
         int isFree = IsSolid() && isTurned;

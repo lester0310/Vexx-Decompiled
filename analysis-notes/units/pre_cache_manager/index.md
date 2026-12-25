@@ -23,6 +23,11 @@ Loads the files that a level needs before it starts.
   Also tried: `file` and `name` as objects through `...` (22), a warning in an inline function, an inline counter with a reference (15), references for `level` and `effects`, the name as a value parameter of an inline function (20), other order of `effects` (20).
   The PS2 function (`LoadParticleResource`) shows the same calls in the same order and nothing more. Best idea: a use of `this` that is removed after flow analysis.
 - 2026-12-24 (PS2-first pass): the three open functions (19/22): PS2 has the same calls in the same order, so no hint. Next idea: one more use of `this`, or a shorter life.
+- 2026-12-24 (match/update): a form that is exact for all three open functions (22/22, 0 branch targets and 0 of 81 constants differ), NOT in the source because it needs a decision. About 40 more forms were measured.
+  - Form: `inline int MemoryNow() { return 0; }` and `memoryUsed[type] += MemoryNow();` before `++loaded[type];`. In all nine loaders everything is exact; in only the three open ones too. Without it, 10 of 45 differ in each.
+  - Also exact: `int before = MemoryNow();` at the start and `memoryUsed[type] += before - MemoryNow();`. Not exact: a literal `+= 0` (10), an inline `Count(type, 0)` (5 to 7).
+  - Evidence: `LoadPreCacheFiles` prints "Memory Used in PreCache" for each type, but nothing in the unit adds to `memoryUsed`. The statement leaves no instructions; it gives `this` one more use before register allocation. The function name and the exact expression are guesses.
+  - Port: the statement adds 0, so a port can drop it.
 
 ## Blockers
 
