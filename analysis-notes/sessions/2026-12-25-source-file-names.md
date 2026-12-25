@@ -1,0 +1,63 @@
+# The original source files (2026-12-25)
+
+Research for step 6 of the [naming phase](2026-12-25-naming-phase.md), asked by the project owner. **Nothing was renamed or joined.**
+Table: [`tools/names/source_files.tsv`](../../tools/names/source_files.tsv), 256 original files with their range in our game, our units and what to do. Scripts and the row for each unit:
+`analysis-notes/runs/file-names-2026-12-25/` (git-ignored; `write.py` makes the tables).
+
+## Result
+
+The code of our game stands in the same order as in the PS2 build, folder by folder and mostly in alphabetical order. So our 2,459 units can be sorted into the original files.
+
+| Before 0x8021922C | Original files | Our units |
+|---|---:|---:|
+| One unit is one file already: **only a rename** | 141 | 141 |
+| Several units are one file: **join** | 90 | 1,904 |
+| A unit holds parts of two or more files: **split first** | 25 | 78 |
+| Not assigned: 143 units with another compiler or no compile line (mostly SDK), 111 `fn_*`, 12 named | | 266 |
+
+The 70 units from 0x8021922C on are no original files. The linker put the inline and template functions of all files there, so they can only keep names of our own.
+
+## How sure are the names?
+
+| Evidence in the table | Files | Meaning |
+|---|---:|---|
+| `PS2` | 76 | The name is in the PS2 build: in its start-up function (`__sinit_Actor.cpp`) or in a text that the file uses (`Morph.cpp`) |
+| `class` | 153 | Named after the main class of the file. **A guess for the exact spelling** |
+| `read` | 14 | Like `class`, but pieces were put together by reading |
+| `platform` | 12 | PS2 file for the hardware. Our game had its own file; `GC_Engine` and the like keep their names |
+| `none` | 1 | The 292 formulas of the particles (0x801A330C-0x801AA3C0) |
+
+Test of the class rule on the 94 files of the PS2 build whose name is proven: 64 exact (68%). Most of the others are close (`GameCauses` holds `CHitByVexxCause`), but `Anim.cpp` holds `CSkeletonStream`.
+So `class` and `read` names need the mark INFERRED, like the function names.
+
+## How the borders were found
+
+1. The PS2 build has relocations, and its symbol table lists the private symbols (texts, numbers, static functions) file by file. A function that uses a private symbol belongs to that file.
+   This gives a border wherever no function before it shares a private symbol with one after it.
+2. Neighbouring pieces with the same main class were joined, 44 places by reading.
+3. Each of our functions with a name that is unique in both builds points to its PS2 file. 1,901 units have such a function; 274 more lie between two units of the same file.
+
+A border next to small files or without named functions can be wrong by a few functions.
+
+## The problem with joining: `-mps-float`
+
+One original file had one set of flags. 1,736 of our units are compiled without `-mps-float`. Compiled with it, **1,612 give the same code and 124 do not**: the stack frame is 8 bytes larger for each saved float register.
+So 18 joins hold units that need the flag next to units that refuse it, and one file cannot mix the two ([playbook](../evidence/compiler-lever-playbook.md)).
+
+| | Files | Units |
+|---|---:|---:|
+| Joins and splits with more than one unit, no conflict | 80 | 443 |
+| With a conflict | 18 | 1,522 |
+
+The 18 include the largest: `PlayerObject` (555 units: 129 need the flag, 36 refuse it), the formulas (292: 17 and 39), `Sumo` (179: 13 and 6), `Yabu` (112: 23 and 15), `Mummy` (83: 6 and 4), `GameEvents` (58: 4 and 2).
+Why the original has both kinds in one file is not known. Before any of these is joined, someone must find a form of one refusing function that is exact with the flag. If that works, the others may follow.
+
+## Plan
+
+1. **Rename the 141 whole files.** 26 names are proven, 109 are guesses with the mark INFERRED, 6 are platform files that keep their name. No code changes. It touches `splits.txt`, `configure.py`, `sym_fixups.json`, the `units/` notes and the lists
+   in `AGENTS.md`, so it needs a tool with a dry run, like `rename.py`, and nobody else may work at that time.
+2. **Trial: join one small file without a conflict**, for example `Sliph` (4 units, proven name). Measure the time, and see whether the order of the constants in `.rodata` stays right.
+3. **Join the rest of the 80** if the trial is good, in batches, and split the 25 mixed ones on the way.
+4. **Look at the flag** with one refusing function of `HealthMeter` or `Mummy`. Join the 18 only if that is solved. Otherwise the pieces get names by their file: `PlayerObject_<topic>`.
+
+Start after the camera, level and collision classes of step 5a are done: they change the same files. A port gains little from the joins themselves. The file names help it more, because they show which code belongs together.
