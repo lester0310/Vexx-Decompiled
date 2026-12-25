@@ -14,6 +14,8 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [x] wall_climber_attach | 100.0% | 3/3 fn | 612 B | ready to promote
 - [x] scene_materials_navigation_suite | 100.0% | 19/19 fn | 2.3 KB | ready to promote
 - [x] simple_particle | 100.0% | 4/4 fn | 6.4 KB | ready to promote
+- [x] link_event | 100.0% | 36/36 fn | 8.6 KB | ready to promote
+- [x] intersection | 100.0% | 15/15 fn | 9.6 KB | ready to promote
 - [x] engine_audio_render_context_suite | 100.0% | 88/88 fn | 11.9 KB | ready to promote
 - [x] scene_paths_physics_suite | 100.0% | 53/53 fn | 13.6 KB | ready to promote
 - [x] fn_8018f87c | 100.0% | 1/1 fn | 14.3 KB | ready to promote
@@ -34,16 +36,14 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] scene_level_management_suite | 99.7% | 59/66 fn | 37.7 KB | next: `fn_80047188` 100.0% (2.1 KB) | PS2 name: `CLevel::Reset` (medium)
 - [ ] text_file | 99.7% | 28/29 fn | 7.4 KB | next: `fn_800B0C98` 96.7% (724 B) | PS2 name: `CTextFile::ZS_GetString` (high)
 - [ ] material_manager | 99.7% | 65/70 fn | 17.3 KB | next: `fn_80071D64` 99.8% (616 B) | PS2 name: `CBaseTexture::Activate` (high)
-- [ ] link_event | 99.6% | 35/36 fn | 8.6 KB | next: `fn_800595BC` 98.0% (1.5 KB) | PS2 name: `CLinkEvents::Start` (high)
 - [ ] wall_climber_move | 99.6% | 1/3 fn | 2.7 KB | next: `fn_801E8C94` 99.6% (1.5 KB) | PS2 name: `CWallClimber::Move` (high)
 - [ ] bosses_yabu_final_encounter | 99.6% | 182/184 fn | 10.3 KB | next: `fn_801BE168` 94.1% (136 B)
 - [ ] actor_grid_setup | 99.5% | 13/15 fn | 7.1 KB | next: `fn_800D739C` 97.9% (660 B) | PS2 name: `CActorGrid::ListCollidingActors` (high)
 - [ ] prism_blur_draw | 99.3% | 1/2 fn | 2.5 KB | next: `fn_801F2008` 98.5% (1.1 KB) | PS2 name: `CPrismEdgedBlurFullscreenEffect::Display` (medium)
+- [ ] level_fragments | 99.0% | 8/9 fn | 920 B | next: `fn_80052EBC` 93.9% (152 B) | PS2 name: `CLevelProperties::CLevelProperties` (high)
 - [ ] actor_hierarchy_behavior_suite | 99.0% | 17/25 fn | 33.9 KB | next: `CheckForSpecialRegionConsiderations__6CActorFRC7vector3PCPC6CActorPCPC6CActor` 100.0% (1.5 KB)
 - [ ] predefined_link_causes | 98.9% | 3/4 fn | 1.6 KB | next: `fn_8005B898` 97.4% (712 B)
 - [ ] pad_opponent_choice | 98.7% | 0/1 fn | 720 B | next: `fn_801EF838` 98.7% (720 B)
-- [ ] intersection | 98.6% | 14/15 fn | 9.6 KB | next: `fn_800B5188` 85.1% (952 B) | PS2 name: `Intersection::MovingPointCollidesWithSphere` (high)
-- [ ] level_fragments | 97.6% | 8/9 fn | 920 B | next: `fn_80052EBC` 85.8% (152 B) | PS2 name: `CLevelProperties::CLevelProperties` (high)
 - [ ] skeleton | 97.5% | 26/27 fn | 20.8 KB | next: `fn_800F5454` 92.5% (6.8 KB) | PS2 name: `Anim::CSkeleton::Evaluate` (high)
 - [ ] scene_post_processing_sounds_suite | 97.1% | 46/58 fn | 16.2 KB | next: `fn_8007CC5C` 100.0% (1.2 KB)
 - [ ] save_files_front | 97.0% | 30/32 fn | 5.2 KB | next: `fn_80045C68` 79.2% (108 B)
