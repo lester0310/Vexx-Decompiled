@@ -74,3 +74,14 @@ Every exception has an entry in `AGENTS.md` or `docs/asm-exceptions.md`. Gaps fo
 those for `enemies_creature_contact` are short, and several notes do not mention a port (the entry in `AGENTS.md` does).
 
 - `sn_console_write`: `-G8` for SN library code (same kind as `sn_heap_grow`), approved by delegation on 2026-12-24. Only this flag gives the `@sda21` access of `lbl_8031FE40`.
+
+## Added on 2026-12-24, 19:10: requests from the last round, not in the source (part B)
+
+- `pre_cache_manager` (`fn_80054B40`, `fn_80054BF4`, `fn_80054CA8`, 10 different each): `memoryUsed[type] += MemoryNow();` with an inline function that returns 0 makes the unit 22 of 22, constants and
+  branch targets included. The game prints "Memory Used in PreCache" but nothing in the unit adds to that value, so something like it was there. Name and expression are guesses. Playbook search and earlier approvals: still to do.
+- `actor_collision_response` `Update__6CActorFf` (24 of 1599 different): `isTurned = 1;` at the end of the turn block, which nothing reads, gives 11. Same kind as `player_claw_slash`. Not enough alone:
+  the passenger loop has 339 instructions for `loop.c`, and retail's form needs 341.
+- `shimmer_effect_draw`: a dead `else began = 0;` after `renderDeferred(...)` gives 5 (`fn_801F3A50`, from 84) and 29 (`fn_801F3208`, from 99). Shows where the original had more code; not a solution.
+
+In the source and worth a check: `PushRecord` in `actor_collision_response` (`Update`). Its last float is INFERRED and never used: retail reserves 16 bytes for a vector of 12. Without it about 210 instructions differ.
+`debug_channels`: the 18 channels named `unknownN` are inferred from the addresses of the seven known ones; no code uses them.
