@@ -163,8 +163,8 @@ bool fn_8005B898(const CTimeOfDayRangeLinkCause* self, const CauseActor*, const 
     int before = previous ? clock->Minutes(*previous) : -1;
     bool isInside = false;
     bool wasInside = false;
-    bool everyDay = self->day < 0;
     bool everyHour = self->hour < 0;
+    bool everyDay = self->day < 0;
     if (everyDay && !everyHour) {
         {
             int start = self->minute + clock->minutesPerHour * self->hour;
@@ -194,7 +194,7 @@ bool fn_8005B898(const CTimeOfDayRangeLinkCause* self, const CauseActor*, const 
                 wasInside = old >= start && old < end;
             }
         }
-    } else if (!everyDay && !everyHour) {
+    } else if (!everyHour) {
         int start = self->minute + clock->minutesPerHour * (self->hour + clock->hoursPerDay * self->day);
         int end = start + self->minutes + clock->minutesPerHour * (self->hours + clock->hoursPerDay * self->days);
         isInside = now >= start && now < end;
