@@ -85,3 +85,42 @@ those for `enemies_creature_contact` are short, and several notes do not mention
 
 In the source and worth a check: `PushRecord` in `actor_collision_response` (`Update`). Its last float is INFERRED and never used: retail reserves 16 bytes for a vector of 12. Without it about 210 instructions differ.
 `debug_channels`: the 18 channels named `unknownN` are inferred from the addresses of the seven known ones; no code uses them.
+
+## Fable review, 2026-12-24 night (first part)
+
+What "measured" means below: compiled in this session with `tools/search/variants.py`. "Records only" means I read the notes and the source and did not compile.
+
+General result: a trace that has no instructions (a register kept over a call, stack that nothing writes, a constant that comes first, a block boundary that is gone) can
+only come from source that also leaves no instructions. So every exact form contains a statement without effect, and the question is only which statement is the most
+likely one. None of the entries below has a form without such a statement.
+
+| Entry | Answer | Basis |
+|---|---|---|
+| `snapshot_filter_reset` `fn_801F43CC` | No form without it. Retail saves `r30` and `r31` (`stmw r30`) and keeps `self` in `r30` over the only call. A value that lives over a call and is never read must have had a reader that was removed after register allocation: a test with an empty body. The guess (the choice of `fn_801F4508`) is the likely one. Keep. | measured before (7/11 without), mechanism checked in the allocator dump of another unit: a block-local value over a call gets `r30` |
+| `countdown_slide_update` `fn_801E6E58` | No form without it. Measured: constants are written per function in the order of first use (test file with three functions), so 0.0 was used before the 1.0 of case 1. `case 0: break;` alone is exact in code, with the constants 1, 0. Swapping the stores in cases 1 and 2 gives 2 different, in all three cases 4, time first 4. The unit's `.rodata` starts right after the strings of `x_debug.hpp` ("Filename not saved in release builds."), so a debug check with 0.0 in case 0 is likely. Keep. | measured, 7 forms |
+| `swoosh` `fn_800A8834` | Keep. The cause (a block boundary after `++next` at the time of `gcse`) is proven in the unit notes. A `const` member cannot make a block boundary, so that untested idea is closed without a test. The body of the guess mirrors `next = it; ++next;` for the second list, which is what a left-over `otherNext` would look like. | records only |
+| `enemies_creature_contact`, `enemies_creature_update`, `player_respawn_point` (stack) | Keep, and the type stays a guess. New fact from `fn_8004F94C` this night: a local of a class with an empty user destructor or copy constructor reserves stack and leaves no instructions, while a class with only a constructor, plain arrays of other sizes and unused values do not. So each hole is probably a real object whose constructor and destructor are empty in the release build. 96 bytes is 8 vectors of 12; not tested. | records only |
+| `GC_VRAM` `fn_8000CB58` | Keep. About 20,000 forms are recorded; the notes name the exact need (a fourth reference of `colors` that is gone after allocation). I have no new lever. | records only |
+| `light_manager`, `skeleton_stream`, `player_claw_slash`, `HandleFootSphereCollision`, `GC_Input`, `particle`, `GC_Engine` | Not reviewed yet in this part. | - |
+
+### Part B and the requests of 19:10
+
+- `pre_cache_manager` (three loaders, 10 of 45 each). Measured 11 more natural forms (dead load, unread local, `if (this)`, reference to `this`, `x = x + 1`, self-assignment of
+  `memoryUsed`, a `bool ok`, a reference to `level`, pointer forms of the counter): all 10, the `bool` 14. Allocator dump: `this` has 6 references over 33 instructions (priority 0.364),
+  `file` 4 over 19 (0.421); retail needs `this` first, so 7 references. Only a value from an inline function that is added to a member of `this` gives the seventh reference; even
+  `memoryUsed[k] = memoryUsed[k];` does not. The PS2 function copies the returned string once more (`__ct__Q25x_std6string` from a temporary) but has no other call.
+  **Recommendation: approve** `memoryUsed[type] += MemoryNow();` with `inline int MemoryNow() { return 0; }` in the three loaders (unit 22 of 22). Same kind as `light_manager` (`pairs`). The printout
+  "Memory Used in PreCache" shows that the game had such a sum. A port can drop it.
+- `actor_hierarchy_behavior_suite`, the four functions with a trace at the start. New fact: at the same place the PS2 functions (`Scale`, `Move`) have a guarded first-time
+  initialization of the static `_RecursionCount` (`lb guard; bne; sw zero; sb 1`). GameCube has no guard there, so the two builds differ in what the declaration expands to,
+  probably a macro. Measured on `Scale`: `static int _RecursionCount = 0;`, `= int()`, `= start` (a `const int`), a block around the test, `>= 6`: all still 4. So the initializer is not the trace.
+  The loop stays a guess. **Recommendation:** approve `for (int k = 0; k < 0; ++k) { }` for `Scale` and `Move` only (both exact with it); leave the other two open, they have other differences.
+- `scene_level_management_suite` `fn_8004F94C` (frame 40 instead of 32): exact with a local of a class that has an empty destructor (see above); a plain `char[5]` is not needed. The PS2 function declares a
+  `CActorTree::CConstDeepIterator`, but giving our iterator a destructor breaks four or five exact functions. Open: which class. No recommendation yet.
+- `CLevel::Render` (880 bytes): with the array declared before the iterator 1 of 194 is left (a dead store `stw r31,888(r1)` that our `flow` removes). `View` is 440 bytes, so two views
+  fit. Not solved; no recommendation yet.
+- `game_controllers_front` `fn_800445E0`: three instructions, a frame of 40 and nothing else. Same kind as the stack holes above. **Recommendation:** approve `char unused[32];` (kind approved for `enemies_creature_update`), or leave it open; it is 12 bytes of code.
+- `scene_post_processing_sounds_suite` `fn_8007DE70` (not an exception; 36 of 198). Scheduler dump of the best known form (inline `Init()`): the load of 0.03 depends on every store before it, also on the store of
+  the vtable pointer, because constants of an inlined body are not marked unchanging. Retail issues the vtable store after that load, so in the original instruction stream the vtable store came after the load.
+  In this compiler only the initializer of a base class runs before the vtable store. Measured: members in a second base class 31 (199 instructions; the stores go through a pointer `this + 36`),
+  a class in between 35 (201; its own vtable store stays, because `flow` removes a dead store only when the next store follows directly). Not solved.
