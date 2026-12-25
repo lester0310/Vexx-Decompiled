@@ -20,79 +20,26 @@ private:
 };
 }
 
-class CCollisionPart : public CGameClassAllocator
-{
-public:
-    enum KindType
-    {
-        KIND_NONE = 0,
-        KIND_SPHERE = 1,
-        KIND_BOX = 2,
-        KIND_CYLINDER = 3,
-        KIND_OCTREE = 4
-    };
+#include "game/collision_part.hpp"
 
-    struct CPartInfo
-    {
-        vector3       m_Position;      // 0x00
-        vector3       m_Size;          // 0x0C
-        s16           m_PartIndex;     // 0x18
-        s16           m_MaterialIndex; // 0x1A
-        u8            m_Kind;          // 0x1C
-        u8            m_Flags;         // 0x1D
-        void*         m_Extra;         // 0x20
-        x_std::string m_Name;          // 0x24
-
-        CPartInfo()
-        {
-            m_Kind = 0;
-            m_Flags = 0x78;
-            m_Position.Zero();
-            m_Size.Zero();
-            m_PartIndex = -1;
-            m_MaterialIndex = -1;
-            m_Extra = 0;
-        }
-    };
-
-    CPartInfo m_Info;   // 0x04
-    f32       m_Radius; // 0x2C
-    u32       m_Pad30;  // 0x30
-    // vptr at 0x34 (gcc 2.95 appends the vfield after the members)
-
-    CCollisionPart(KindType kind)
-    {
-        Initialize();
-        m_Info.m_Kind = (u8)kind;
-    }
-    virtual ~CCollisionPart() {}
-    virtual void SetRadius(f32 radius);
-    void Initialize();
-};
-
-// CCollisionPart::SetRadius(f32) (vtable slot 2)
-extern "C" void fn_80122640(CCollisionPart* self, float r)
-{
-    self->m_Radius = r;
+inline CCollisionPart::CPartInfo::CPartInfo() {
+    m_kind = KIND_NONE;
+    m_flags = 0x78;
+    m_position.Zero();
+    m_size.Zero();
+    m_bone = -1;
+    m_hotPoint = -1;
+    m_materialTypes = 0;
 }
 
-extern "C" CCollisionPart::CPartInfo* CPartInfo_ct(CCollisionPart::CPartInfo* self)
-{
-    return ::new (self) CCollisionPart::CPartInfo;
+void CCollisionPart::SetRadius(float radius) { m_radius = radius; }
+
+// The separate copy of the inline constructor
+extern "C" CCollisionPart::CPartInfo* CPartInfo_ct(CCollisionPart::CPartInfo* self) { return ::new (self) CCollisionPart::CPartInfo; }
+
+CCollisionPart::CCollisionPart(KindType kind) {
+    Initialize();
+    m_info.m_kind = kind;
 }
 
-extern "C" CCollisionPart* CCollisionPart_ct(CCollisionPart* self, CCollisionPart::KindType kind)
-{
-    return ::new (self) CCollisionPart(kind);
-}
-
-// CCollisionPart::~CCollisionPart() deleting destructor (vtable slot 1);
-// gcc 2.95 passes the in-charge flag in r4, bit 0 = delete.
-extern "C" void __dt__14CCollisionPartFv(CCollisionPart* self, int flags)
-{
-    self->CCollisionPart::~CCollisionPart();
-    if ((flags & 1) != 0)
-    {
-        CGameClassAllocator::operator delete(self);
-    }
-}
+CCollisionPart::~CCollisionPart() {}

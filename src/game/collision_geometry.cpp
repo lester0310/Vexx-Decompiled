@@ -139,65 +139,10 @@ struct CGameClassAllocator {
     void operator delete(void* p) __asm__("__dl__19CGameClassAllocatorPv");
 };
 
-// The empty base class takes the first 4 bytes. The table of virtual functions is at 52.
-struct CCollisionPart : CGameClassAllocator {
-    vector3 m_position;        // 4
-    char pad16[12];
-    short m_bindBone;          // 28
-    short m_bone;              // 30, or less than 0
-    char pad32;
-    unsigned char m_kinds;     // 33
-    char pad34[10];
-    float m_radius;            // 44
-    unsigned char m_active;    // 48
-    unsigned char m_blocks;    // 49
-    // 52: virtual functions
-    virtual ~CCollisionPart();
-    virtual void SetRadius(float radius);
-    virtual void SetRadius();
-    virtual bool FindClosestBlockingCollisionFromSphere(CCollision& collision, const vector3& start, const vector3& movement,
-                                                        float radius) const;
-    virtual float SignedDistanceToBoundary(const vector3& point) const;
-    virtual bool ContainsPoint(const vector3& point) const;
-    virtual void Render() const;
-    virtual bool IntersectsSphere(vector3& closest, const vector3& center, float radius) const;
-};
-struct CBoxCollisionPart : CCollisionPart {
-    vector3 m_halfSize;        // 56
-    CBoxCollisionPart() __asm__("__ct__17CBoxCollisionPartFv");
-};
+#include "game/x_string_field.hpp"
+#include "game/collision_part_kinds.hpp"
 
-struct PartList {
-    int word0;                 // 0
-    CCollisionPart** m_begin;  // 4
-    CCollisionPart** m_end;    // 8
-    CCollisionPart** m_limit;  // 12
-
-    void push_back(CCollisionPart* const& part) __asm__("push_back__Q25x_std64vector_P14CCollisionPart_Q25x_std28allocator_P14CCollisionPart__FRCP14CCollisionPart");
-    int size() const { return m_end - m_begin; }
-    CCollisionPart* const& operator[](uint i) const { return m_begin[i]; }
-};
-
-class CCollisionGeometry : public CGameClassAllocator {
-public:
-    CCollisionPart* AddBoxPart(const vector3& size);
-    bool FindClosestBlockingCollisionFromSphere(CCollision& collision, const CActor& actor, const vector3& start, const vector3& movement,
-                                                float radius) const;
-    bool FindClosestBlockingCollisionFromSphere(CCollision& collision, const CActor& actor, const vector3& start, const vector3& movement,
-                                                float radius, uint kinds) const;
-    float SignedDistanceToBoundary(const vector3& point) const;
-    int ClosestPartWhichIntersectsSphere(vector3& closest, const vector3& center, float radius, const CActor& actor, uint kinds) const;
-
-private:
-    CCollisionPart* Add(CCollisionPart* part) {
-        m_parts.push_back(part);
-        m_radius = Max(m_radius, part->m_position.Length() + part->m_radius);
-        return part;
-    }
-
-    float m_radius;    // 4
-    PartList m_parts;  // 8
-};
+#include "game/collision_geometry_class.hpp"
 
 CCollisionPart* CCollisionGeometry::AddBoxPart(const vector3& size) {
     CBoxCollisionPart* part = new CBoxCollisionPart;
@@ -216,16 +161,16 @@ bool CCollisionGeometry::FindClosestBlockingCollisionFromSphere(CCollision& coll
     bool haveWorld = false;
     for (int i = 0; i < m_parts.size(); ++i) {
         const CCollisionPart* part = m_parts[i];
-        if (part->m_active && part->m_blocks && !(part->m_kinds & 2)) {
+        if (part->m_isActive && part->m_isSolid && !(part->m_info.m_flags & 2)) {
             bool found;
-            if (part->m_bone >= 0) {
+            if (part->m_info.m_hotPoint >= 0) {
                 matrix4 bone;
-                actor.GetCollisionHotPoint(part->m_bone, bone);
+                actor.GetCollisionHotPoint(part->m_info.m_hotPoint, bone);
                 matrix4 toBone = bone;
                 toBone.InvertSRT();
                 vector3 boneStart = toBone.Transform(start);
                 vector3 boneMovement = toBone.Rotate(movement);
-                found = part->FindClosestBlockingCollisionFromSphere(collision, boneStart, boneMovement, radius);
+                found = part->FindCollision(collision, boneStart, boneMovement, radius);
                 if (found) {
                     const matrix4& world = actor.WorldMatrix();
                     collision.m_contact.m_normal = world.Rotate(bone.Rotate(collision.m_contact.m_normal));
@@ -239,7 +184,7 @@ bool CCollisionGeometry::FindClosestBlockingCollisionFromSphere(CCollision& coll
                     worldStart = world.Transform(start);
                     worldMovement = world.Rotate(movement);
                 }
-                found = part->FindClosestBlockingCollisionFromSphere(collision, worldStart - part->m_position, worldMovement, radius);
+                found = part->FindCollision(collision, worldStart - part->m_info.m_position, worldMovement, radius);
             }
             if (found && (closestPart < 0 || collision.m_contact.m_fraction < closest.m_contact.m_fraction)) {
                 closestPart = i;
@@ -263,16 +208,16 @@ bool CCollisionGeometry::FindClosestBlockingCollisionFromSphere(CCollision& coll
     bool haveWorld = false;
     for (int i = 0; i < m_parts.size(); ++i) {
         const CCollisionPart* part = m_parts[i];
-        if (part->m_active && part->m_blocks && (!kinds || (part->m_kinds & kinds))) {
+        if (part->m_isActive && part->m_isSolid && (!kinds || (part->m_info.m_flags & kinds))) {
             bool found;
-            if (part->m_bone >= 0) {
+            if (part->m_info.m_hotPoint >= 0) {
                 matrix4 bone;
-                actor.GetCollisionHotPoint(part->m_bone, bone);
+                actor.GetCollisionHotPoint(part->m_info.m_hotPoint, bone);
                 matrix4 toBone = bone;
                 toBone.InvertSRT();
                 vector3 boneStart = toBone.Transform(start);
                 vector3 boneMovement = toBone.Rotate(movement);
-                found = part->FindClosestBlockingCollisionFromSphere(collision, boneStart, boneMovement, radius);
+                found = part->FindCollision(collision, boneStart, boneMovement, radius);
                 if (found) {
                     const matrix4& world = actor.WorldMatrix();
                     collision.m_contact.m_normal = world.Rotate(bone.Rotate(collision.m_contact.m_normal));
@@ -286,7 +231,7 @@ bool CCollisionGeometry::FindClosestBlockingCollisionFromSphere(CCollision& coll
                     worldStart = world.Transform(start);
                     worldMovement = world.Rotate(movement);
                 }
-                found = part->FindClosestBlockingCollisionFromSphere(collision, worldStart - part->m_position, worldMovement, radius);
+                found = part->FindCollision(collision, worldStart - part->m_info.m_position, worldMovement, radius);
             }
             if (found && (closestPart < 0 || collision.m_contact.m_fraction < closest.m_contact.m_fraction)) {
                 closestPart = i;
@@ -305,8 +250,8 @@ float CCollisionGeometry::SignedDistanceToBoundary(const vector3& point) const {
     float distance = 1e30f;
     for (int i = 0; i < m_parts.size(); ++i) {
         const CCollisionPart* part = m_parts[i];
-        if (part->m_active) {
-            float partDistance = part->SignedDistanceToBoundary(point - part->m_position);
+        if (part->m_isActive) {
+            float partDistance = part->SignedDistanceToBoundary(point - part->m_info.m_position);
             if (Absolute(partDistance) < Absolute(distance))
                 distance = partDistance;
         }
@@ -321,15 +266,15 @@ int CCollisionGeometry::ClosestPartWhichIntersectsSphere(vector3& closest, const
     float closestDistance = 0.0f;
     for (int i = 0; i < m_parts.size(); ++i) {
         const CCollisionPart* part = m_parts[i];
-        if (part->m_active && (!kinds || (part->m_kinds & kinds))) {
-            if (part->m_bone >= 0) {
+        if (part->m_isActive && (!kinds || (part->m_info.m_flags & kinds))) {
+            if (part->m_info.m_hotPoint >= 0) {
                 matrix4 bone;
-                actor.GetCollisionHotPoint(part->m_bone, bone);
-                if (part->m_bindBone >= 0) {
+                actor.GetCollisionHotPoint(part->m_info.m_hotPoint, bone);
+                if (part->m_info.m_bone >= 0) {
                     CSkeleton* skeleton = actor.Skeleton();
                     if (skeleton) {
                         matrix4 bind;
-                        skeleton->GetBindMatrix(part->m_bindBone, bind);
+                        skeleton->GetBindMatrix(part->m_info.m_bone, bind);
                         bone *= bind;
                     }
                 }
@@ -337,7 +282,7 @@ int CCollisionGeometry::ClosestPartWhichIntersectsSphere(vector3& closest, const
                 toBone.InvertSRT();
                 vector3 boneCenter = toBone.Transform(actor.UnscaledWorldPosition(center));
                 vector3 point;
-                if (part->IntersectsSphere(point, boneCenter, radius)) {
+                if (part->FindIntersectionWithSphere(point, boneCenter, radius)) {
                     point = actor.UnscaledLocalPosition(bone.Transform(point));
                     float distance = (center - point).LengthSquared();
                     if (closestPart < 0 || distance < closestDistance) {
@@ -348,8 +293,8 @@ int CCollisionGeometry::ClosestPartWhichIntersectsSphere(vector3& closest, const
                 }
             } else {
                 vector3 point;
-                if (part->IntersectsSphere(point, center - part->m_position, radius)) {
-                    point += part->m_position;
+                if (part->FindIntersectionWithSphere(point, center - part->m_info.m_position, radius)) {
+                    point += part->m_info.m_position;
                     float distance = (center - point).LengthSquared();
                     if (closestPart < 0 || distance < closestDistance) {
                         closestDistance = distance;

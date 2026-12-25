@@ -96,7 +96,7 @@ void CCollisionOctree::Render(color col) const
 
 void CCollisionOctree::SetMaterial(CCollision& collision) const
 {
-    const CollisionOctree::CFace* face = (const CollisionOctree::CFace*)collision.m_Face;
+    const CollisionOctree::CFace* face = (const CollisionOctree::CFace*)collision.m_face;
     if (face == 0) return;
     s32 matIndex = face->m_MaterialIndex;
     if (matIndex <= 0) return;
@@ -107,8 +107,8 @@ void CCollisionOctree::SetMaterial(CCollision& collision) const
     count >>= 2;
     if (matIndex > count) return;
     CMaterial* mat = *(CMaterial**)((char*)vec->start + ((matIndex - 1) << 2));
-    collision.m_Material = mat;
-    collision.m_MaterialTypes = mat->m_MaterialTypes;
+    collision.m_material = mat;
+    collision.m_materialTypes = mat->m_MaterialTypes;
 }
 
 bool CCollisionOctree::FindCollisionFromRay(CCollision& collision,
@@ -119,7 +119,7 @@ bool CCollisionOctree::FindCollisionFromRay(CCollision& collision,
     bool res = FindCollisionWithRay(collision, m_RootNode, start, end);
     if (res)
     {
-        const CollisionOctree::CFace* face = (const CollisionOctree::CFace*)collision.m_Face;
+        const CollisionOctree::CFace* face = (const CollisionOctree::CFace*)collision.m_face;
         if (face == 0) return res;
         s32 matIndex = face->m_MaterialIndex;
         if (matIndex <= 0) return res;
@@ -130,8 +130,8 @@ bool CCollisionOctree::FindCollisionFromRay(CCollision& collision,
         count >>= 2;
         if (matIndex > count) return res;
         CMaterial* mat = *(CMaterial**)((char*)vec->start + ((matIndex - 1) << 2));
-        collision.m_Material = mat;
-        collision.m_MaterialTypes = mat->m_MaterialTypes;
+        collision.m_material = mat;
+        collision.m_materialTypes = mat->m_MaterialTypes;
     }
     return res;
 }

@@ -229,23 +229,9 @@ private:
     x_std::vector<CHotPoint*> points;
 };
 
-class CCollisionPart {
-public:
-    class CPartInfo {
-    public:
-        CPartInfo();
-        CCollisionPart* New() const;
-        int ParseProperty(CTextFileParser& parser);
-        bool IsMeshProxy() const { return (flags & 4) != 0; }
-        vector3 position;
-        vector3 size;
-        short bone;
-        short hotPoint;
-        unsigned char type, flags;
-        char field1E[6];
-        string name;
-    };
-};
+#include "game/collision_part.hpp"
+
+inline bool IsMeshProxy(const CCollisionPart::CPartInfo& part) { return (part.m_flags & 4) != 0; }
 class CCollisionGeometry {
 public:
     void Clear();
@@ -525,7 +511,7 @@ void CActorTypeInfo::Setup() {
     isProp = !x_stricmp__FPCcT0(codeName.c_str(), "Prop");
     int partCount = 0;
     for (uint i = 0; i < collisionParts.size(); ++i)
-        if (collisionParts[i].bone >= 0) ++partCount;
+        if (collisionParts[i].m_bone >= 0) ++partCount;
     if (hotPoints) hotPointCount = hotPoints->Count();
     int count = hotPointCount + partCount;
     if (count) {
@@ -539,12 +525,12 @@ void CActorTypeInfo::Setup() {
         int index = hotPointCount;
         for (uint i = 0; i < collisionParts.size(); ++i) {
             CCollisionPart::CPartInfo& part = collisionParts[i];
-            if (part.bone >= 0) {
-                CHotPoint* point = new CHotPoint(part.bone, part.position);
+            if (part.m_bone >= 0) {
+                CHotPoint* point = new CHotPoint(part.m_bone, part.m_position);
                 hotPoints->Add(point);
-                part.hotPoint = index;
-                attachPoints[index].bone = part.bone;
-                attachPoints[index].position = part.position;
+                part.m_hotPoint = index;
+                attachPoints[index].bone = part.m_bone;
+                attachPoints[index].position = part.m_position;
                 ++index;
             }
         }
@@ -625,7 +611,7 @@ void CActorTypeInfo::SetupActor(CActor* actor) const {
         actor->SetCollision(0.0f, 0);
         actor->collision->Clear();
         for (CCollisionPart::CPartInfo* part = collisionParts.begin(); part != collisionParts.end(); ++part)
-            if (!part->IsMeshProxy()) actor->collision->AddPart(part->New());
+            if (!IsMeshProxy(*part)) actor->collision->AddPart(part->New());
     }
 }
 
@@ -756,7 +742,7 @@ inline int CActorTypeInfo::RemoveReference() const {
 inline const CCollisionPart::CPartInfo* CActorTypeInfo::CollisionPartMeshProxyInfo() const {
     const CCollisionPart::CPartInfo* found = 0;
     for (uint i = 0; !found && i < collisionParts.size(); ++i)
-        if (collisionParts[i].IsMeshProxy()) found = &collisionParts[i];
+        if (IsMeshProxy(collisionParts[i])) found = &collisionParts[i];
     return found;
 }
 

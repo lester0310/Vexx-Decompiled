@@ -267,7 +267,7 @@ extern "C" bool FindCollisionFromSphere__16CCollisionOctreeFR10CCollisionPC37COn
                         {
                             bHit = true;
                             const CCollision* pBest = &localCol;
-                            float dist = localCol.m_Contact.m_Fraction;
+                            float dist = localCol.m_contact.m_fraction;
                             if (dist < bestDist)
                             {
                                 bestDist = dist;
@@ -309,7 +309,7 @@ extern "C" bool FindCachedCollisionFromSphere__16CCollisionOctreeFR10CCollisionR
                 {
                     bHit = true;
                     const CCollision* pBest = &localCol;
-                    float dist = localCol.m_Contact.m_Fraction;
+                    float dist = localCol.m_contact.m_fraction;
                     if (dist < bestDist)
                     {
                         bestDist = dist;

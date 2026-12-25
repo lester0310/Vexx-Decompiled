@@ -2,17 +2,9 @@
 // Range: 0x80113518 - 0x80115CAC (10132 bytes, 34 functions). Built with -mps-float.
 #include "game/camera_core.hpp"
 
-struct CCollisionPart {
-    int m_word0;
-    vector3 m_offset; // 4
-    char pad16[32];
-    unsigned char m_byte48; // 48
-    unsigned char m_byte49; // 49
-    char pad50[2];
-    // 52: table of virtual functions
-    virtual void Slot1();
-    virtual void SetRadius(float radius);
-};
+#include "game/game_allocator.hpp"
+#include "game/x_string_field.hpp"
+#include "game/collision_part.hpp"
 struct CActorCollision {
     char pad0[12];
     CCollisionPart** m_parts; // 12
@@ -171,9 +163,9 @@ void Initialize__14CBlendedCameraFv(CBlendedCamera* self) {
     AddSphereParts__18CCollisionGeometryFif(self->m_collision, 1, 0.0f);
     CCollisionPart* part = self->m_collision->m_parts[0];
     part->SetRadius(lbl_802A63D4);
-    part->m_offset = vector3(0.0f, 0.0f, 0.0f);
-    part->m_byte49 = 1;
-    part->m_byte48 = 1;
+    part->m_info.m_position = vector3(0.0f, 0.0f, 0.0f);
+    part->m_isSolid = 1;
+    part->m_isActive = 1;
     AddPhysics__6CActorFv(self);
     SetMass__13CBasicPhysicsFf(self->m_physics, 10.0f);
     self->m_physics->m_value12 = 0.0f;

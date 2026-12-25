@@ -192,6 +192,8 @@ Step 5 was split into 5a and 5b on 2026-12-25, by the owner's wish, because a po
 
 Trial for 5b with method tables (`CMascotInventory` owns its table, `CPathNode` is compared only), 2026-12-25: [`2026-12-25-method-table-trial.md`](2026-12-25-method-table-trial.md). The rest of 5b has no go-ahead yet.
 
+Step 5a, second round: the collision classes are shared, see [`2026-12-25-collision-classes.md`](2026-12-25-collision-classes.md). Level and camera follow.
+
 **5b. Data values.** Write the data of `main.dol` in the source, with its type, its name and in the file that owns it. Until now the source mostly points to an address (`lbl_8025C6B4`), and the build takes the value
 from the owner's own copy.
 - **Names:** static members, method tables and globals from the 8,285 PS2 data symbols. Constants and strings that only one function uses need no name.

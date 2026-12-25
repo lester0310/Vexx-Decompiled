@@ -232,7 +232,7 @@ int FindCollision__20COctreeCollisionPartCFR10CCollisionRC7vector3RC7vector3f(Oc
 
 void COctreeCollisionPart_SetRadius(OctreePart* self) { self->radius = Radius__C16CCollisionOctree(self->octree); }
 
-float fn_801230C8(OctreePart* self, const Vec3* point) {
+float SignedDistanceToBoundary__20COctreeCollisionPartCFRC7vector3(OctreePart* self, const Vec3* point) {
     return SignedDistanceToBoundary__C16CCollisionOctreeRC7vector3(self->octree, point);
 }
 

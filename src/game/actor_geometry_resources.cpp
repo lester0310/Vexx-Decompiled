@@ -59,7 +59,7 @@ void CActor::RemoveComplexCollisionGeometry() {
     int hasCollision = m_collision.IsSet();
     if (hasCollision) {
         for (int i = m_collision->m_parts.Size() - 1; i >= 0; --i)
-            if (m_collision->m_parts.At(i)->m_kind == 4) m_collision->RemovePart(i);
+            if (m_collision->m_parts.At(i)->m_info.m_kind == 4) m_collision->RemovePart(i);
         RefreshCollisionGeometry();
         RefreshWorldSphere();
     }

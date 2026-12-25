@@ -35,27 +35,27 @@ void CPlayerObject::InitializeCollisionSpheres() {
     CCollisionPart* o4 = arr[4];
 
     o0->SetRadius(fPLAYER_COLL_SPHERE_FEET_RADIUS);
-    o0->m_center = lbl_8031E3A8;
+    o0->m_info.m_position = lbl_8031E3A8;
     o0->m_isSolid = 1;
     o0->m_isActive = 1;
 
     o1->SetRadius(fPLAYER_COLL_SPHERE_MIDDLE_RADIUS);
-    o1->m_center = vPLAYER_COLL_SPHERE_MIDDLE_POS;
+    o1->m_info.m_position = vPLAYER_COLL_SPHERE_MIDDLE_POS;
     o1->m_isSolid = 1;
     o1->m_isActive = 1;
 
     o2->SetRadius(fPLAYER_COLL_SPHERE_HEAD_RADIUS);
-    o2->m_center = lbl_8031E3C0;
+    o2->m_info.m_position = lbl_8031E3C0;
     o2->m_isSolid = 1;
     o2->m_isActive = 1;
 
     o3->SetRadius(lbl_802A7A2C);
-    o3->m_center = vPLAYER_COLL_SPHERE_GRABTEST_POS;
+    o3->m_info.m_position = vPLAYER_COLL_SPHERE_GRABTEST_POS;
     o3->m_isActive = 1;
     o3->m_isSolid = 0;
 
     o4->SetRadius(lbl_802A7A38);
-    o4->m_center = lbl_8031E3E4;
+    o4->m_info.m_position = lbl_8031E3E4;
     o4->m_isSolid = 0;
     o4->m_isActive = 0;
 
@@ -73,7 +73,7 @@ void CPlayerObject::InitializeCollisionSpheres() {
         temp.y = temp.z;
         temp.z = -y;
     }
-    o5->m_center = temp;
+    o5->m_info.m_position = temp;
 
     o6->SetRadius(fPLAYER_COLL_SPHERE_MIDDLE_RADIUS);
     o6->m_isSolid = 0;
@@ -84,7 +84,7 @@ void CPlayerObject::InitializeCollisionSpheres() {
         temp.y = temp.z;
         temp.z = -y;
     }
-    o6->m_center = temp;
+    o6->m_info.m_position = temp;
 
     o7->SetRadius(fPLAYER_COLL_SPHERE_HEAD_RADIUS);
     o7->m_isSolid = 0;
@@ -95,11 +95,11 @@ void CPlayerObject::InitializeCollisionSpheres() {
         temp.z = -temp.y;
         temp.y = z;
     }
-    o7->m_center = temp;
+    o7->m_info.m_position = temp;
 
     CCollisionPart* o8 = m_collision.Get()->m_parts.m_first[8];
     o8->SetRadius(lbl_8031E3F0);
-    o8->m_center = lbl_8031E3F4;
+    o8->m_info.m_position = lbl_8031E3F4;
     o8->m_isSolid = 0;
     o8->m_isActive = 0;
     unknown14460 = 0.0f;

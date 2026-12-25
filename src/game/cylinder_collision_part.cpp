@@ -1,75 +1,54 @@
-struct CylinderVec3 {
-    float x, y, z;
+// Vexx (GJXP51) - CCylinderCollisionPart: an upright cylinder around the origin of the part
+// Range: 0x801229DC - 0x80122B8C (432 bytes, 8 functions). Function names are from the PS2 build.
+#include "game/Q_Collision.hpp"
+#include "game/game_allocator.hpp"
+#include "game/x_string_field.hpp"
+
+struct color {
+    unsigned int rgba;
+    color(const color& other) : rgba(other.rgba) {}
 };
 
-struct CCylinderCollisionPart {
-    char pad[0x2C];
-    float m_Radius;
-    char pad30[4];
-    void* m_Vtable;
-    CylinderVec3 m_Dimensions;
-};
+#include "game/collision_part_kinds.hpp"
 
 extern "C" {
-void __ct__14CCollisionPartFQ214CCollisionPart8KindType(void* self, int kind);
-extern void* __vt__22CCylinderCollisionPart;
 // Half scale, half scale, negative half scale, and unit radius.
 extern const float lbl_8026E30C, lbl_8026E310, lbl_8026E314, lbl_8026E318;
 // Boundary tolerance (zero), origin (zero), and wireframe segments (12).
 extern const float lbl_8026E31C, lbl_8026E320, lbl_8026E324;
-float x_sqrt__Ff(float);
-void RenderCylinderWireFrame__9RenderingFRC7vector3RC7vector35colorf(const CylinderVec3*, const CylinderVec3*, const unsigned int*, float);
-
-void fn_801229DC(CCylinderCollisionPart* self, float r)
-{
-    self->m_Radius = r;
+void RenderCylinderWireFrame__9RenderingFRC7vector3RC7vector35colorf(const vector3& center, const vector3& size, const color& lines, float segments);
 }
 
-CCylinderCollisionPart* __ct__22CCylinderCollisionPartFv(CCylinderCollisionPart* self)
-{
-    __ct__14CCollisionPartFQ214CCollisionPart8KindType(self, 3);
-    self->m_Vtable = &__vt__22CCylinderCollisionPart;
-    return self;
+void CCylinderCollisionPart::SetRadius(float radius) { m_radius = radius; }
+
+CCylinderCollisionPart::CCylinderCollisionPart() : CCollisionPart(KIND_CYLINDER) {}
+
+void CCylinderCollisionPart::SetRadius() {
+    const vector3& size = m_size;
+    float width = size.X >= size.Z ? size.X : size.Z;
+    float halfHeight = size.Y * lbl_8026E30C;
+    float halfWidth = width * lbl_8026E30C;
+    m_radius = x_sqrt(halfWidth * halfWidth + halfHeight * halfHeight);
 }
 
-// SetRadius
-void SetRadius__22CCylinderCollisionPartFv(CCylinderCollisionPart* self)
-{
-    const CylinderVec3* d = &self->m_Dimensions;
-    float width = d->x >= d->z ? d->x : d->z;
-    float halfH = d->y * lbl_8026E30C;
-    float halfR = width * lbl_8026E30C;
-    self->m_Radius = x_sqrt__Ff(halfR * halfR + halfH * halfH);
-}
+bool CCylinderCollisionPart::FindCollision(CCollision&, const vector3&, const vector3&, float) const { return false; }
 
-// FindCollision
-int FindCollision__22CCylinderCollisionPartCFR10CCollisionRC7vector3RC7vector3f(const CCylinderCollisionPart*, void*, const CylinderVec3*, const CylinderVec3*, float) { return 0; }
-
-// ContainsPoint
-int ContainsPoint__22CCylinderCollisionPartCFRC7vector3(const CCylinderCollisionPart* self, const CylinderVec3* point)
-{
-    const CylinderVec3* d = &self->m_Dimensions;
-    float x = point->x / (d->x * lbl_8026E310);
-    float z = point->z / (d->z * lbl_8026E310);
-    float top = point->y - d->y * lbl_8026E310;
-    float bottom = d->y * lbl_8026E314 - point->y;
+bool CCylinderCollisionPart::ContainsPoint(const vector3& point) const {
+    const vector3& size = m_size;
+    float x = point.X / (size.X * lbl_8026E310);
+    float z = point.Z / (size.Z * lbl_8026E310);
+    float top = point.Y - size.Y * lbl_8026E310;
+    float bottom = size.Y * lbl_8026E314 - point.Y;
     return x * x + z * z <= lbl_8026E318 && top <= lbl_8026E31C && bottom <= lbl_8026E31C;
 }
 
-// Render
-void Render__22CCylinderCollisionPartCF5color(const CCylinderCollisionPart* self, const unsigned int* color)
-{
-    struct { unsigned int copy, pad; CylinderVec3 origin; } frame;
-    frame.copy = *color;
-    CylinderVec3* p = &frame.origin;
-    p->x = lbl_8026E320;
-    p->y = lbl_8026E320;
-    p->z = lbl_8026E320;
-    RenderCylinderWireFrame__9RenderingFRC7vector3RC7vector35colorf(p, &self->m_Dimensions, &frame.copy, lbl_8026E324);
+void CCylinderCollisionPart::Render(color lines) const {
+    color copy(lines);  // the function below takes a color by value
+    vector3 center;
+    vector3& origin = center;
+    origin.Set(lbl_8026E320, lbl_8026E320, lbl_8026E320);
+    RenderCylinderWireFrame__9RenderingFRC7vector3RC7vector35colorf(origin, m_size, copy, lbl_8026E324);
 }
 
-// TestIntersectionWithSphere
-int TestIntersectionWithSphere__22CCylinderCollisionPartCFRC7vector3f(const CCylinderCollisionPart*, const CylinderVec3*, float) { return 0; }
-// FindIntersectionWithSphere
-int FindIntersectionWithSphere__22CCylinderCollisionPartCFR7vector3RC7vector3f(const CCylinderCollisionPart*, CylinderVec3*, const CylinderVec3*, float) { return 0; }
-}
+bool CCylinderCollisionPart::TestIntersectionWithSphere(const vector3&, float) const { return false; }
+bool CCylinderCollisionPart::FindIntersectionWithSphere(vector3&, const vector3&, float) const { return false; }

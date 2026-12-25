@@ -39,17 +39,6 @@ static inline void GetTypeName(const CActor* actor, const char*& name) {
 // The shared class keeps the angles of the start as a plain vector.
 static inline const radian3& StartAngles(const CActor* actor) { return reinterpret_cast<const radian3&>(actor->m_startAngles); }
 
-namespace x_std {
-class string {
-public:
-    unsigned int length() const { return ((const unsigned int*)m_data)[-2]; }
-    const char* c_str() const { return m_data; }
-
-private:
-    const char* m_data;
-};
-}
-
 struct CRespawnGameLinkEvent {
     char pad0[44];
     int m_flags;            // 44

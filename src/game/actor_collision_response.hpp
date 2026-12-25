@@ -764,34 +764,8 @@ public:
     virtual void Advance(float* from, float* to); // 3
 };
 
-class CCollisionPart {
-public:
-    struct Attributes {
-        vector3 m_offset;            // 0
-        vector3 m_vector12;          // 12
-        unsigned short m_half24;     // 24
-        unsigned short m_half26;     // 26
-        unsigned char m_byte28;      // 28
-        unsigned char m_flags;       // 29
-        int m_word32;                // 32
-        x_std::string m_name;        // 36
-    };
-    int HasFlag(int flag) const { return (m_attributes.m_flags & flag) ? 1 : 0; }
+#include "game/collision_part_kinds.hpp"
 
-    int m_word0;
-    Attributes m_attributes; // 4
-    char pad44[5];
-    unsigned char m_isSolid;   // 49
-    char pad50[2];
-    // 52: table of virtual functions
-    virtual void Slot1();
-    virtual void Slot2();
-    virtual void Refresh(); // 3
-};
-class COctreeCollisionPart : public CCollisionPart, public CGameClassAllocator {
-public:
-    COctreeCollisionPart(const CCollisionOctree* octree);
-};
 class CCollisionGeometry {
 public:
     ~CCollisionGeometry();

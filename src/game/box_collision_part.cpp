@@ -5,6 +5,29 @@
 // Address: 0x801236B8 - 0x8013890C (size 0x15254, 86,612 bytes)
 // Functions: 350 functions
 
+struct vector3 {
+    float x, y, z;
+    vector3() {}
+    vector3(float a, float b, float c) : x(a), y(b), z(c) {}
+    void Zero() { x = y = z = 0.0f; }
+    void Set(float a, float b, float c) {
+        x = a;
+        y = b;
+        z = c;
+    }
+};
+
+#include "game/game_allocator.hpp"
+#include "game/x_string_field.hpp"
+
+struct color {
+    int rgba;
+    color(const color& other) : rgba(other.rgba) {}
+};
+
+#include "game/collision_part_kinds.hpp"
+#include "game/collision_record.hpp"
+
 namespace Rendering {
 class CBufferedLineSegmentVertexes {
 public:
@@ -75,122 +98,101 @@ void fn_80130958(void* centerArg, void* sizeArg, void* color) {
     fn_80125A1C(buffer, x + size[0], y, z + size[2], &tmp);
     __dt__Q29Rendering28CBufferedLineSegmentVertexesFv(buffer, 2);
 }
-extern int MovingSphereCollidesWithAxisAlignedBoxFaceX__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(void*, const void*, const void*, const void*, float);
-extern int MovingSphereCollidesWithAxisAlignedBoxFaceY__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(void*, const void*, const void*, const void*, float);
-extern int MovingSphereCollidesWithAxisAlignedBoxFaceZ__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(void*, const void*, const void*, const void*, float);
-extern void Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(void*, void*, int);
+int MovingSphereCollidesWithAxisAlignedBoxFaceX__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(Intersection::CContact&, const vector3& start, const vector3& movement, const vector3& size, float radius);
+int MovingSphereCollidesWithAxisAlignedBoxFaceY__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(Intersection::CContact&, const vector3& start, const vector3& movement, const vector3& size, float radius);
+int MovingSphereCollidesWithAxisAlignedBoxFaceZ__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(Intersection::CContact&, const vector3& start, const vector3& movement, const vector3& size, float radius);
 
-struct SweepVec {
-    float x, y, z;
-    SweepVec() {}
-    SweepVec(float a, float b, float c) : x(a), y(b), z(c) {}
-    void Set(float a, float b, float c) {
-        x = a;
-        y = b;
-        z = c;
-    }
-};
-
-struct SweepHit {
-    float t;
-    SweepVec point;
-    int pad[4];
-    void SetPoint(const SweepVec& p) { point = p; }
-};
-
-struct SweepBox {
-    char pad0[0x38];
-    SweepVec size;
-};
-
-struct SweepCollision {
-    char pad0[0x24];
-    SweepVec normal;
-};
 
 // 0x80130C54 (1148 bytes): FindCollision__17CBoxCollisionPartCFR10CCollisionRC7vector3RC7vector3f — 3-axis AABB sphere sweep collision test.
-int FindCollision__17CBoxCollisionPartCFR10CCollisionRC7vector3RC7vector3f(SweepBox* self, SweepCollision* col, const SweepVec* pos, const SweepVec* vel, float radius) {
+}  // extern "C"
+
+inline void SetPoint(Intersection::CContact& hit, const vector3& point) { hit.m_touchPoint = point; }
+
+bool CBoxCollisionPart::FindCollision(CCollision& collision, const vector3& position, const vector3& movement, float radius) const {
     if (radius == 0.0f) radius = 0.01f;
     float reach = radius + 0.01f;
-    int found = 0;
-    SweepHit hit;
-    SweepVec normal(0.0f, 0.0f, 0.0f);
-    if (vel->x < 0.0f) {
-        if (pos->x + vel->x - reach <= self->size.x) {
-            if (MovingSphereCollidesWithAxisAlignedBoxFaceX__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(&hit, pos, vel, &self->size, radius)) {
-                found = 1;
+    bool found = false;
+    Intersection::CContact hit;
+    vector3 normal(0.0f, 0.0f, 0.0f);
+    if (movement.x < 0.0f) {
+        if (position.x + movement.x - reach <= m_halfSize.x) {
+            if (MovingSphereCollidesWithAxisAlignedBoxFaceX__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(hit, position, movement, m_halfSize, radius)) {
+                found = true;
                 normal.Set(1.0f, 0.0f, 0.0f);
             }
         }
-    } else if (vel->x > 0.0f) {
-        if (pos->x + vel->x + reach >= -self->size.x) {
-            SweepVec start(-pos->x, pos->y, pos->z);
-            SweepVec move(-vel->x, vel->y, vel->z);
-            if (MovingSphereCollidesWithAxisAlignedBoxFaceX__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(&hit, &start, &move, &self->size, radius)) {
-                found = 1;
-                SweepVec p = hit.point;
+    } else if (movement.x > 0.0f) {
+        if (position.x + movement.x + reach >= -m_halfSize.x) {
+            vector3 start(-position.x, position.y, position.z);
+            vector3 move(-movement.x, movement.y, movement.z);
+            if (MovingSphereCollidesWithAxisAlignedBoxFaceX__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(hit, start, move, m_halfSize, radius)) {
+                found = true;
+                vector3 p = hit.m_touchPoint;
                 p.x = -p.x;
-                hit.SetPoint(p);
+                SetPoint(hit, p);
                 normal.Set(-1.0f, 0.0f, 0.0f);
             }
         }
     }
     if (!found) {
-        if (vel->y < 0.0f) {
-            if (pos->y + vel->y - reach <= self->size.y) {
-                if (MovingSphereCollidesWithAxisAlignedBoxFaceY__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(&hit, pos, vel, &self->size, radius)) {
-                    found = 1;
+        if (movement.y < 0.0f) {
+            if (position.y + movement.y - reach <= m_halfSize.y) {
+                if (MovingSphereCollidesWithAxisAlignedBoxFaceY__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(hit, position, movement, m_halfSize, radius)) {
+                    found = true;
                     normal.Set(0.0f, 1.0f, 0.0f);
                 }
             }
-        } else if (vel->y > 0.0f) {
-            if (pos->y + vel->y + reach >= -self->size.y) {
-                SweepVec start(pos->x, -pos->y, pos->z);
-                SweepVec move(vel->x, -vel->y, vel->z);
-                if (MovingSphereCollidesWithAxisAlignedBoxFaceY__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(&hit, &start, &move, &self->size, radius)) {
-                    found = 1;
-                    SweepVec p = hit.point;
+        } else if (movement.y > 0.0f) {
+            if (position.y + movement.y + reach >= -m_halfSize.y) {
+                vector3 start(position.x, -position.y, position.z);
+                vector3 move(movement.x, -movement.y, movement.z);
+                if (MovingSphereCollidesWithAxisAlignedBoxFaceY__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(hit, start, move, m_halfSize, radius)) {
+                    found = true;
+                    vector3 p = hit.m_touchPoint;
                     p.y = -p.y;
-                    hit.SetPoint(p);
+                    SetPoint(hit, p);
                     normal.Set(0.0f, -1.0f, 0.0f);
                 }
             }
         }
     }
     if (!found) {
-        if (vel->z < 0.0f) {
-            if (pos->z + vel->z - reach <= self->size.z) {
-                if (MovingSphereCollidesWithAxisAlignedBoxFaceZ__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(&hit, pos, vel, &self->size, radius)) {
-                    found = 1;
+        if (movement.z < 0.0f) {
+            if (position.z + movement.z - reach <= m_halfSize.z) {
+                if (MovingSphereCollidesWithAxisAlignedBoxFaceZ__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(hit, position, movement, m_halfSize, radius)) {
+                    found = true;
                     normal.Set(0.0f, 0.0f, 1.0f);
                 }
             }
-        } else if (vel->z > 0.0f) {
-            if (pos->z + vel->z + reach >= -self->size.z) {
-                SweepVec start(pos->x, pos->y, -pos->z);
-                SweepVec move(vel->x, vel->y, -vel->z);
-                if (MovingSphereCollidesWithAxisAlignedBoxFaceZ__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(&hit, &start, &move, &self->size, radius)) {
-                    found = 1;
-                    SweepVec p = hit.point;
+        } else if (movement.z > 0.0f) {
+            if (position.z + movement.z + reach >= -m_halfSize.z) {
+                vector3 start(position.x, position.y, -position.z);
+                vector3 move(movement.x, movement.y, -movement.z);
+                if (MovingSphereCollidesWithAxisAlignedBoxFaceZ__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(hit, start, move, m_halfSize, radius)) {
+                    found = true;
+                    vector3 p = hit.m_touchPoint;
                     p.z = -p.z;
-                    hit.SetPoint(p);
+                    SetPoint(hit, p);
                     normal.Set(0.0f, 0.0f, -1.0f);
                 }
             }
         }
     }
     if (found) {
-        Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(col, &hit, 0);
-        col->normal = normal;
+        collision.Reset(&hit, 0);
+        collision.m_contact.m_normal = normal;
     }
     return found;
 }
 
-// 0x801310D0 (468 bytes): fn_801310D0 — signed distance from point to box.
-float fn_801310D0(const void* box, const float* pt) {
-    float dx = (pt[0] <= 0.0f) ? (-pt[0] - *(const float*)((const char*)box + 0x38)) : (pt[0] - *(const float*)((const char*)box + 0x38));
-    float dy = (pt[1] <= 0.0f) ? (-pt[1] - *(const float*)((const char*)box + 0x3C)) : (pt[1] - *(const float*)((const char*)box + 0x3C));
-    float dz = (pt[2] <= 0.0f) ? (-pt[2] - *(const float*)((const char*)box + 0x40)) : (pt[2] - *(const float*)((const char*)box + 0x40));
+extern "C" {
+
+// 0x801310D0 (468 bytes): SignedDistanceToBoundary__17CBoxCollisionPartCFRC7vector3 — signed distance from point to box.
+}
+float CBoxCollisionPart::SignedDistanceToBoundary(const vector3& point) const {
+    float dx = (point.x <= 0.0f) ? (-point.x - m_halfSize.x) : (point.x - m_halfSize.x);
+    float dy = (point.y <= 0.0f) ? (-point.y - m_halfSize.y) : (point.y - m_halfSize.y);
+    float dz = (point.z <= 0.0f) ? (-point.z - m_halfSize.z) : (point.z - m_halfSize.z);
     float res;
     if (dx <= 0.0f && dy <= 0.0f && dz <= 0.0f) {
         res = *max__H1Zf_5x_stdRCX01T1_RCX01(&dx, fn_0x8022DBB4(&dy, &dz));
@@ -224,14 +226,14 @@ float fn_801310D0(const void* box, const float* pt) {
     return res;
 }
 
-// 0x801312A4 (252 bytes): fn_801312A4 — AABB vs sphere intersection with
+// 0x801312A4 (252 bytes): FindIntersectionWithSphere__17CBoxCollisionPartCFR7vector3RC7vector3f — AABB vs sphere intersection with
 // closest-point output to *out.
-int fn_801312A4(void* self, float* out, const float* pt, float r) {
-    float ex = *(float*)((char*)self + 56);
-    float px = pt[0];
-    int hit = 0;
-    float py = pt[1];
-    float pz = pt[2];
+bool CBoxCollisionPart::FindIntersectionWithSphere(vector3& closest, const vector3& center, float r) const {
+    float ex = m_halfSize.x;
+    float px = center.x;
+    bool hit = false;
+    float py = center.y;
+    float pz = center.z;
     float distSq = 0.0f;
     float dx, dy, dz;
     if (px < -ex) {
@@ -243,7 +245,7 @@ int fn_801312A4(void* self, float* out, const float* pt, float r) {
     } else {
         dx = distSq;
     }
-    float ey = *(float*)((char*)self + 60);
+    float ey = m_halfSize.y;
     if (py < -ey) {
         dy = py + ey;
         distSq += dy * dy;
@@ -253,7 +255,7 @@ int fn_801312A4(void* self, float* out, const float* pt, float r) {
     } else {
         dy = 0.0f;
     }
-    float ez = *(float*)((char*)self + 64);
+    float ez = m_halfSize.z;
     if (pz < -ez) {
         dz = pz + ez;
         distSq += dz * dz;
@@ -264,95 +266,57 @@ int fn_801312A4(void* self, float* out, const float* pt, float r) {
         dz = 0.0f;
     }
     if (distSq <= r * r) {
-        hit = 1;
-        out[0] = pt[0] - dx;
-        out[1] = pt[1] - dy;
-        out[2] = pt[2] - dz;
+        hit = true;
+        closest.x = center.x - dx;
+        closest.y = center.y - dy;
+        closest.z = center.z - dz;
     }
     return hit;
 }
-extern void* __ct__14CCollisionPartFQ214CCollisionPart8KindType(void*, int);
-extern char __vt__17CBoxCollisionPart[];
-
-}
-
 // Unused in this file, but retail emits it between the constants of
-// fn_801312A4 and the constructor.
+// FindIntersectionWithSphere__17CBoxCollisionPartCFR7vector3RC7vector3f and the constructor.
 extern const float lbl_802703C8 = 0.5f;
 
-struct BoxVector {
-    float x, y, z;
-    void Zero() { x = y = z = 0.0f; }
-};
+// 0x801313A0 (88 bytes)
+CBoxCollisionPart::CBoxCollisionPart() : CCollisionPart(KIND_BOX) { m_halfSize.Zero(); }
 
-struct BoxCollisionPart {
-    char base[52];
-    void* vtable;
-    BoxVector halfSize;
-};
-
-extern "C" {
-// 0x801313A0 (88 bytes): __ct__17CBoxCollisionPartFv - base ctor with kind 2,
-// install the vtable and clear the half size.
-void* __ct__17CBoxCollisionPartFv(BoxCollisionPart* self) {
-    __ct__14CCollisionPartFQ214CCollisionPart8KindType(self, 2);
-    self->vtable = __vt__17CBoxCollisionPart;
-    self->halfSize.Zero();
-    return self;
-}
-
-// 0x801313F8 (80 bytes): SetRadius__17CBoxCollisionPartFv — store 2 * length of the vector
-// at +56/+60/+64 into +44.
-void SetRadius__17CBoxCollisionPartFv(void* self) {
-    float y = *(float*)((char*)self + 56);
-    char* base = (char*)self + 56;
-    float x = *(float*)(base + 4);
-    float z = *(float*)(base + 8);
-    float len = y * y + x * x + z * z;
-    *(float*)((char*)self + 44) = x_sqrt__Ff(len) * 2.0f;
+// 0x801313F8 (80 bytes)
+void CBoxCollisionPart::SetRadius() {
+    const vector3& half = m_halfSize;
+    m_radius = x_sqrt__Ff(half.x * half.x + half.y * half.y + half.z * half.z) * 2.0f;
 }
 
 static inline bool aabb_axis_in(float v, float e) {
     return v >= -e && v <= e;
 }
 
-// 0x80131448 (172 bytes): fn_80131448 — point-in-AABB test on X/Y/Z.
-int fn_80131448(void* self, const float* pt) {
-    int res = 0;
-    if (aabb_axis_in(pt[0], *(float*)((char*)self + 56)) &&
-        aabb_axis_in(pt[1], *(float*)((char*)self + 60)) &&
-        aabb_axis_in(pt[2], *(float*)((char*)self + 64))) {
-        res = 1;
-    }
-    return res;
+// 0x80131448 (172 bytes): ContainsPoint__17CBoxCollisionPartCFRC7vector3 — point-in-AABB test on X/Y/Z.
+bool CBoxCollisionPart::ContainsPoint(const vector3& point) const {
+    bool inside = false;
+    if (aabb_axis_in(point.x, m_halfSize.x) && aabb_axis_in(point.y, m_halfSize.y) && aabb_axis_in(point.z, m_halfSize.z))
+        inside = true;
+    return inside;
 }
 
-static inline SweepVec operator*(const SweepVec& v, float s) {
-    return SweepVec(v.x * s, v.y * s, v.z * s);
+static inline vector3 operator*(const vector3& v, float s) {
+    return vector3(v.x * s, v.y * s, v.z * s);
 }
 
-struct BoxColor {
-    int rgba;
-    BoxColor(const BoxColor& other) : rgba(other.rgba) {}
-};
+extern "C" void draw_box(const vector3&, const vector3&, color) __asm__("fn_80130958");
 
-extern void draw_box(const SweepVec&, const SweepVec&, BoxColor) __asm__("fn_80130958");
-
-// 0x801314F4 (120 bytes): fn_801314F4 — draw the box, centered on the origin
+// 0x801314F4 (120 bytes): Render__17CBoxCollisionPartCF5color — draw the box, centered on the origin
 // and twice its half size, in the given color.
-void fn_801314F4(SweepBox* self, const BoxColor* color) {
-    draw_box(SweepVec(0.0f, 0.0f, 0.0f), self->size * 2.0f, *color);
-}
+void CBoxCollisionPart::Render(color lines) const { draw_box(vector3(0.0f, 0.0f, 0.0f), m_halfSize * 2.0f, lines); }
 
-// 0x8013156C (164 bytes): fn_8013156C — AABB vs sphere intersection test:
+// 0x8013156C (164 bytes): TestIntersectionWithSphere__17CBoxCollisionPartCFRC7vector3f — AABB vs sphere intersection test:
 // sum squared distance outside [-ext, +ext] on X/Y/Z and compare <= r*r.
-int fn_8013156C(void* self, float* pt, float r) {
+bool CBoxCollisionPart::TestIntersectionWithSphere(const vector3& center, float r) const {
     // Literal zero: a named extern constant changes the f11/f12 allocation.
     float distSq = 0.0f;
-    float ex = *(float*)((char*)self + 56);
-    float px = pt[0];
-    float py = pt[1];
-    float pz = pt[2];
+    float ex = m_halfSize.x;
+    float px = center.x;
+    float py = center.y;
+    float pz = center.z;
     if (px < -ex) {
         float d = px + ex;
         distSq += d * d;
@@ -360,7 +324,7 @@ int fn_8013156C(void* self, float* pt, float r) {
         float d = px - ex;
         distSq += d * d;
     }
-    float ey = *(float*)((char*)self + 60);
+    float ey = m_halfSize.y;
     if (py < -ey) {
         float d = py + ey;
         distSq += d * d;
@@ -368,7 +332,7 @@ int fn_8013156C(void* self, float* pt, float r) {
         float d = py - ey;
         distSq += d * d;
     }
-    float ez = *(float*)((char*)self + 64);
+    float ez = m_halfSize.z;
     if (pz < -ez) {
         float d = pz + ez;
         distSq += d * d;
@@ -377,5 +341,4 @@ int fn_8013156C(void* self, float* pt, float r) {
         distSq += d * d;
     }
     return distSq <= r * r;
-}
 }

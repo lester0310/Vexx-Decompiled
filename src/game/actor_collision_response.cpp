@@ -126,6 +126,8 @@ CActor::~CActor() {
 }
 
 extern "C" {
+static inline int HasFlag(const CCollisionPart* part, int flag) { return (part->m_info.m_flags & flag) ? 1 : 0; }
+
 // 0x800BA978 (256 bytes): ActorCanSkipTurningCollisions__FRC6CActor
 // ActorCanSkipTurningCollisions: every part is a sphere at the origin or has flag 4
 int ActorCanSkipTurningCollisions__FRC6CActor(const CActor& actor) {
@@ -135,8 +137,8 @@ int ActorCanSkipTurningCollisions__FRC6CActor(const CActor& actor) {
         int count = collision->m_parts.size();
         for (int i = 0; result && i < count; i++) {
             const CCollisionPart* part = collision->m_parts[i];
-            if (!(part->m_attributes.m_byte28 == 1 && part->m_attributes.m_offset == CActor::CopyOfZeroVector())) {
-                if (!part->HasFlag(4))
+            if (!(part->m_info.m_kind == 1 && part->m_info.m_position == CActor::CopyOfZeroVector())) {
+                if (!HasFlag(part, 4))
                     result = 0;
             }
         }
@@ -158,11 +160,11 @@ void CActor::AddComplexCollisionGeometry() {
             if (!m_collision.Get())
                 SetCollision(0.0f, 0);
             CCollisionPart* part = m_collision->AddPart(new COctreeCollisionPart(m_geometry->Holder()->m_octree));
-            part->Refresh();
+            part->SetRadius();
             if (proxy) {
-                CCollisionPart::Attributes attributes = part->m_attributes;
+                CCollisionPart::CPartInfo attributes = part->m_info;
                 attributes.m_flags = proxy[29];
-                part->m_attributes = attributes;
+                part->m_info = attributes;
             }
             RefreshCollisionGeometry();
         }

@@ -310,17 +310,9 @@ struct ActorType {
 };
 extern "C" vector3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion&);
 
-class CCollisionPart {
-public:
-    int unknown0;
-    vector3 offset;                         // 4
-    char unknown16[32];
-    unsigned char unknown48;
-    unsigned char unknown49;
-    // 52: table of virtual functions
-    virtual void Slot1();
-    virtual void SetRadius(float);          // 2
-};
+#include "game/game_allocator.hpp"
+#include "game/x_string_field.hpp"
+#include "game/collision_part.hpp"
 struct CCollisionGeometry {
     int unknown0[3];
     CCollisionPart** parts;                 // 12
@@ -1346,9 +1338,9 @@ void Initialize__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* self) 
     AddSphereParts__18CCollisionGeometryFif(self->collision, 0.0f, 1);
     CCollisionPart* part = self->collision->parts[0];
     part->SetRadius(lbl_802A63D4);
-    part->offset = vector3(0.0f, 0.0f, 0.0f);
-    part->unknown49 = 1;
-    part->unknown48 = 1;
+    part->m_info.m_position = vector3(0.0f, 0.0f, 0.0f);
+    part->m_isSolid = 1;
+    part->m_isActive = 1;
     AddPhysics__6CActorFv(self);
     SetMass__13CBasicPhysicsFf(self->physics, 10.0f);
     self->physics->unknown12 = 0.0f;

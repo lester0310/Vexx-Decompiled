@@ -61,30 +61,9 @@ public:
     virtual int ReadInt(const char* name, int* out); // +0x170
 };
 
-class CCollisionPart
-{
-public:
-    enum KindType
-    {
-        KIND_NONE = 0,
-        KIND_SPHERE = 1,
-        KIND_BOX = 2,
-        KIND_CYLINDER = 3,
-        KIND_OCTREE = 4
-    };
-
-    struct CPartInfo
-    {
-        vector3 m_Position;      // 0x00
-        vector3 m_Size;          // 0x0C
-        s16     m_PartIndex;     // 0x18
-        s16     m_MaterialIndex; // 0x1A
-        u8      m_Kind;          // 0x1C
-        u8      m_Flags;         // 0x1D
-        void*   m_Extra;         // 0x20
-        void*   m_Name;          // 0x24
-    };
-};
+#include "game/game_allocator.hpp"
+#include "game/x_string_field.hpp"
+#include "game/collision_part.hpp"
 
 /**
  * @brief CCollisionPart::CPartInfo::ParseProperty (0x8012223C, 528 B)
@@ -104,23 +83,23 @@ extern "C" bool ParseProperty__Q214CCollisionPart9CPartInfoFR15CTextFileParser(
     }
     else if (parser.ReadInt(lbl_8026E1F8, &value) != 0)
     {
-        self->m_Flags = (u8)value;
-        if ((self->m_Flags & 0x7B) == 0)
+        self->m_flags = (u8)value;
+        if ((self->m_flags & 0x7B) == 0)
         {
-            self->m_Flags |= 0x78;
+            self->m_flags |= 0x78;
         }
-        if ((self->m_Flags & 0x01) != 0)
+        if ((self->m_flags & 0x01) != 0)
         {
-            self->m_Flags = (self->m_Flags | 0x78) & ~0x08;
+            self->m_flags = (self->m_flags | 0x78) & ~0x08;
         }
-        if ((self->m_Flags & 0x02) != 0)
+        if ((self->m_flags & 0x02) != 0)
         {
-            self->m_Flags = (self->m_Flags & ~0x78) | 0x08;
+            self->m_flags = (self->m_flags & ~0x78) | 0x08;
         }
     }
     else if (parser.ReadInt(lbl_8026E200, &value) != 0)
     {
-        self->m_PartIndex = (s16)value;
+        self->m_bone = (s16)value;
     }
     else if (parser.IsKey(lbl_8026E208) != 0)
     {
@@ -131,15 +110,15 @@ extern "C" bool ParseProperty__Q214CCollisionPart9CPartInfoFR15CTextFileParser(
             {
             case 'S':
             case 's':
-                self->m_Kind = CCollisionPart::KIND_SPHERE;
+                self->m_kind = CCollisionPart::KIND_SPHERE;
                 break;
             case 'C':
             case 'c':
-                self->m_Kind = CCollisionPart::KIND_CYLINDER;
+                self->m_kind = CCollisionPart::KIND_CYLINDER;
                 break;
             case 'B':
             case 'b':
-                self->m_Kind = CCollisionPart::KIND_BOX;
+                self->m_kind = CCollisionPart::KIND_BOX;
                 break;
             default:
                 handled = false;

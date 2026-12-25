@@ -3106,6 +3106,7 @@ address	name	evidence	confidence	date	note
 0x80122DA0	ContainsPoint__20COctreeCollisionPartCFRC7vector3	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 75% of 16 constants
 0x80122F88	__dt__20COctreeCollisionPartFv	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callees
 0x80122FD8	FindCollision__20COctreeCollisionPartCFR10CCollisionRC7vector3RC7vector3f	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 18% of 11 constants
+0x801230C8	SignedDistanceToBoundary__20COctreeCollisionPartCFRC7vector3	PS2	medium	2026-12-25	slot 5 of the method table of the class; the size differs from the PS2 build
 0x801230EC	Render__20COctreeCollisionPartCF5color	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees
 0x8012311C	TestIntersectionWithSphere__20COctreeCollisionPartCFRC7vector3f	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x80123158	FindIntersectionWithSphere__20COctreeCollisionPartCFR7vector3RC7vector3f	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 22% of 9 constants
@@ -3251,7 +3252,12 @@ address	name	evidence	confidence	date	note
 0x80130810	FindLink__9CAnimLinkFPC9CAnimLink	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 2 of 2 callers, 66% of 9 constants
 0x801308C0	BreakLink__9CAnimLinkFPC9CAnimLink	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 2 of 2 callers, 70% of 10 constants
 0x80130C54	FindCollision__17CBoxCollisionPartCFR10CCollisionRC7vector3RC7vector3f	PS2	high	2026-12-25	matcher (caller), strong; code: 4 of 4 callees, 72% of 61 constants
+0x801310D0	SignedDistanceToBoundary__17CBoxCollisionPartCFRC7vector3	PS2	high	2026-12-25	slot 5 of the method table of the class; verify_names: agrees
+0x801312A4	FindIntersectionWithSphere__17CBoxCollisionPartCFR7vector3RC7vector3f	PS2	high	2026-12-25	slot 8 of the method table of the class; verify_names: agrees
 0x801313F8	SetRadius__17CBoxCollisionPartFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 of 1 callees, 50% of 4 constants
+0x80131448	ContainsPoint__17CBoxCollisionPartCFRC7vector3	PS2	high	2026-12-25	slot 6 of the method table of the class; read
+0x801314F4	Render__17CBoxCollisionPartCF5color	PS2	high	2026-12-25	slot 9 of the method table of the class; read: draws the box
+0x8013156C	TestIntersectionWithSphere__17CBoxCollisionPartCFRC7vector3f	PS2	high	2026-12-25	slot 7 of the method table of the class; read
 0x80133140	BuildMips__8x_bitmapFiiiPUi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 7 callees, 1 of 1 callers, 52% of 101 constants
 0x80134084	__dt__8x_bitmapFv	PS2	high	2026-12-25	source name; code agrees: 1 of 1 callees, 3 of 3 callers, 100% of 5 constants
 0x801345E0	KillBitmap__8x_bitmapFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 100% of 6 constants

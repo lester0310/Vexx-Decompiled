@@ -9538,10 +9538,6 @@
    "__ct__Q214CCollisionPart9CPartInfoFv"
   ],
   [
-   "CCollisionPart_ct",
-   "__ct__14CCollisionPartFQ214CCollisionPart8KindType"
-  ],
-  [
    "_Q25x_std6string.m_EmptyData",
    "m_EmptyData__Q25x_std6string"
   ],
@@ -9554,8 +9550,41 @@
    "Initialize__14CCollisionPartFv"
   ],
   [
+   "ContainsPoint__C14CCollisionPartRC7vector3",
+   "ContainsPoint__14CCollisionPartCFRC7vector3"
+  ],
+  [
+   "TestIntersectionWithSphere__C14CCollisionPartRC7vector3f",
+   "TestIntersectionWithSphere__14CCollisionPartCFRC7vector3f"
+  ],
+  [
+   "_._14CCollisionPart",
+   "__dt__14CCollisionPartFv"
+  ],
+  [
+   "__14CCollisionPartQ214CCollisionPart8KindType",
+   "__ct__14CCollisionPartFQ214CCollisionPart8KindType"
+  ],
+  [
+   "SetRadius__14CCollisionPartf",
+   "fn_80122640"
+  ],
+  [
+   "__pure_virtual",
+   "fn_80153F40"
+  ],
+  [
+   "ContainsPoint__C14CCollisionPartRC7vector3",
+   "ContainsPoint__14CCollisionPartCFRC7vector3"
+  ],
+  [
+   "TestIntersectionWithSphere__C14CCollisionPartRC7vector3f",
+   "TestIntersectionWithSphere__14CCollisionPartCFRC7vector3f"
+  ],
+  [
    "_vt.14CCollisionPart",
-   "__vt__14CCollisionPart"
+   "__vt__14CCollisionPart",
+   "vtable"
   ]
  ],
  "player_health_drain.o": [
@@ -13362,6 +13391,10 @@
   [
    "push_back__Q25x_std64vector_P14CCollisionPart_Q25x_std28allocator_P14CCollisionPart__FRCP14CCollisionPart",
    "push_back__Q25x_std64vector<P14CCollisionPart,Q25x_std28allocator<P14CCollisionPart>>FRCP14CCollisionPart"
+  ],
+  [
+   "__17CBoxCollisionPart",
+   "__ct__17CBoxCollisionPartFv"
   ]
  ],
  "collision_geometry_parts.o": [
@@ -13430,16 +13463,24 @@
    "push_back__Q25x_std64vector<P14CCollisionPart,Q25x_std28allocator<P14CCollisionPart>>FRCP14CCollisionPart"
   ],
   [
-   "__dt__Q25x_std64vector_P14CCollisionPart_Q25x_std28allocator_P14CCollisionPart__Fv",
-   "__dt__Q25x_std64vector<P14CCollisionPart,Q25x_std28allocator<P14CCollisionPart>>Fv"
-  ],
-  [
    "__ct__Q25x_std64vector_P14CCollisionPart_Q25x_std28allocator_P14CCollisionPart__FRCQ25x_std28allocator_P14CCollisionPart_",
    "__ct__Q25x_std64vector<P14CCollisionPart,Q25x_std28allocator<P14CCollisionPart>>FRCQ25x_std28allocator<P14CCollisionPart>"
   ],
   [
    "pop_back__Q25x_std64vector_P14CCollisionPart_Q25x_std28allocator_P14CCollisionPart__Fv",
    "pop_back__Q25x_std64vector<P14CCollisionPart,Q25x_std28allocator<P14CCollisionPart>>Fv"
+  ],
+  [
+   "SetRadius__20CSphereCollisionPartRC7vector3",
+   "SetRadius__20CSphereCollisionPartFRC7vector3"
+  ],
+  [
+   "__20CSphereCollisionPart",
+   "__ct__20CSphereCollisionPartFv"
+  ],
+  [
+   "__22CCylinderCollisionPart",
+   "__ct__22CCylinderCollisionPartFv"
   ]
  ],
  "camera_behavior_vector.o": [
@@ -18702,52 +18743,8 @@
    "reserve__Q25x_std86vector<Q214CCollisionPart9CPartInfo,Q25x_std39allocator<Q214CCollisionPart9CPartInfo>>FUi"
   ],
   [
-   "__dt__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__Fv",
-   "__dt__Q25x_std84vector<25CAnimationStreamFileNames,Q25x_std38allocator<25CAnimationStreamFileNames>>Fv"
-  ],
-  [
-   "__ct__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FRCQ25x_std38allocator_25CAnimationStreamFileNames_",
-   "__ct__Q25x_std84vector<25CAnimationStreamFileNames,Q25x_std38allocator<25CAnimationStreamFileNames>>FRCQ25x_std38allocator<25CAnimationStreamFileNames>"
-  ],
-  [
-   "__dt__Q25x_std104vector_PQ214CActorTypeInfo16CModeInformation_Q25x_std48allocator_PQ214CActorTypeInfo16CModeInformation__Fv",
-   "__dt__Q25x_std104vector<PQ214CActorTypeInfo16CModeInformation,Q25x_std48allocator<PQ214CActorTypeInfo16CModeInformation>>Fv"
-  ],
-  [
-   "__dt__Q25x_std94vector_PQ214CActorTypeInfo11CTransition_Q25x_std43allocator_PQ214CActorTypeInfo11CTransition__Fv",
-   "__dt__Q25x_std94vector<PQ214CActorTypeInfo11CTransition,Q25x_std43allocator<PQ214CActorTypeInfo11CTransition>>Fv"
-  ],
-  [
-   "__dt__Q25x_std82vector_PQ214CActorTypeInfo6CMorph_Q25x_std37allocator_PQ214CActorTypeInfo6CMorph__Fv",
-   "__dt__Q25x_std82vector<PQ214CActorTypeInfo6CMorph,Q25x_std37allocator<PQ214CActorTypeInfo6CMorph>>Fv"
-  ],
-  [
-   "__dt__Q25x_std86vector_Q214CCollisionPart9CPartInfo_Q25x_std39allocator_Q214CCollisionPart9CPartInfo__Fv",
-   "__dt__Q25x_std86vector<Q214CCollisionPart9CPartInfo,Q25x_std39allocator<Q214CCollisionPart9CPartInfo>>Fv"
-  ],
-  [
-   "push_back__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FRC25CAnimationStreamFileNames",
-   "push_back__Q25x_std84vector<25CAnimationStreamFileNames,Q25x_std38allocator<25CAnimationStreamFileNames>>FRC25CAnimationStreamFileNames"
-  ],
-  [
-   "__ct__Q25x_std110vector_Q314CActorTypeInfo11CTransition8CBlendTo_Q25x_std51allocator_Q314CActorTypeInfo11CTransition8CBlendTo__FRCQ25x_std51allocator_Q314CActorTypeInfo11CTransition8CBlendTo_",
-   "__ct__Q25x_std110vector<Q314CActorTypeInfo11CTransition8CBlendTo,Q25x_std51allocator<Q314CActorTypeInfo11CTransition8CBlendTo>>FRCQ25x_std51allocator<Q314CActorTypeInfo11CTransition8CBlendTo>"
-  ],
-  [
-   "__ct__Q25x_std66vector_P15CAnimationLinks_Q25x_std29allocator_P15CAnimationLinks__FRCQ25x_std29allocator_P15CAnimationLinks_",
-   "__ct__Q25x_std66vector<P15CAnimationLinks,Q25x_std29allocator<P15CAnimationLinks>>FRCQ25x_std29allocator<P15CAnimationLinks>"
-  ],
-  [
-   "__ct__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FRCQ25x_std27allocator_PQ25x_std6string_",
-   "__ct__Q25x_std62vector<PQ25x_std6string,Q25x_std27allocator<PQ25x_std6string>>FRCQ25x_std27allocator<PQ25x_std6string>"
-  ],
-  [
    "DelReference__38TResourceManager_18CGeometryResources_FUi",
    "DelReference__38TResourceManager<18CGeometryResources>FUi"
-  ],
-  [
-   "resize__Q25x_std110vector_Q314CActorTypeInfo11CTransition8CBlendTo_Q25x_std51allocator_Q314CActorTypeInfo11CTransition8CBlendTo__FUiQ314CActorTypeInfo11CTransition8CBlendTo",
-   "resize__Q25x_std110vector<Q314CActorTypeInfo11CTransition8CBlendTo,Q25x_std51allocator<Q314CActorTypeInfo11CTransition8CBlendTo>>FUiQ314CActorTypeInfo11CTransition8CBlendTo"
   ]
  ],
  "lightning.o": [
@@ -29968,6 +29965,130 @@
   [
    "FaceNormal__C10CCollision",
    "FaceNormal__10CCollisionCFv"
+  ]
+ ],
+ "collision_part_test.o": [
+  [
+   "ContainsPoint__C14CCollisionPartRC7vector3",
+   "ContainsPoint__14CCollisionPartCFRC7vector3"
+  ],
+  [
+   "Initialize__14CCollisionPart",
+   "Initialize__14CCollisionPartFv"
+  ],
+  [
+   "TestIntersectionWithSphere__C14CCollisionPartRC7vector3f",
+   "TestIntersectionWithSphere__14CCollisionPartCFRC7vector3f"
+  ]
+ ],
+ "collision_part_info_new.o": [
+  [
+   "New__CQ214CCollisionPart9CPartInfo",
+   "New__Q214CCollisionPart9CPartInfoCFv"
+  ],
+  [
+   "__17CBoxCollisionPart",
+   "__ct__17CBoxCollisionPartFv"
+  ],
+  [
+   "__20COctreeCollisionPartPC16CCollisionOctree",
+   "__ct__20COctreeCollisionPartFPC16CCollisionOctree"
+  ],
+  [
+   "__20CSphereCollisionPart",
+   "__ct__20CSphereCollisionPartFv"
+  ],
+  [
+   "__22CCylinderCollisionPart",
+   "__ct__22CCylinderCollisionPartFv"
+  ]
+ ],
+ "cylinder_collision_part.o": [
+  [
+   "SetRadius__22CCylinderCollisionPartf",
+   "fn_801229DC"
+  ],
+  [
+   "_vt.22CCylinderCollisionPart",
+   "__vt__22CCylinderCollisionPart"
+  ],
+  [
+   "ContainsPoint__C22CCylinderCollisionPartRC7vector3",
+   "ContainsPoint__22CCylinderCollisionPartCFRC7vector3"
+  ],
+  [
+   "FindCollision__C22CCylinderCollisionPartR10CCollisionRC7vector3T2f",
+   "FindCollision__22CCylinderCollisionPartCFR10CCollisionRC7vector3RC7vector3f"
+  ],
+  [
+   "FindIntersectionWithSphere__C22CCylinderCollisionPartR7vector3RC7vector3f",
+   "FindIntersectionWithSphere__22CCylinderCollisionPartCFR7vector3RC7vector3f"
+  ],
+  [
+   "Render__C22CCylinderCollisionPartG5color",
+   "Render__22CCylinderCollisionPartCF5color"
+  ],
+  [
+   "SetRadius__22CCylinderCollisionPart",
+   "SetRadius__22CCylinderCollisionPartFv"
+  ],
+  [
+   "TestIntersectionWithSphere__C22CCylinderCollisionPartRC7vector3f",
+   "TestIntersectionWithSphere__22CCylinderCollisionPartCFRC7vector3f"
+  ],
+  [
+   "__14CCollisionPartQ214CCollisionPart8KindType",
+   "__ct__14CCollisionPartFQ214CCollisionPart8KindType"
+  ],
+  [
+   "__22CCylinderCollisionPart",
+   "__ct__22CCylinderCollisionPartFv"
+  ]
+ ],
+ "box_collision_part.o": [
+  [
+   "SignedDistanceToBoundary__C17CBoxCollisionPartRC7vector3",
+   "SignedDistanceToBoundary__17CBoxCollisionPartCFRC7vector3"
+  ],
+  [
+   "FindIntersectionWithSphere__C17CBoxCollisionPartR7vector3RC7vector3f",
+   "FindIntersectionWithSphere__17CBoxCollisionPartCFR7vector3RC7vector3f"
+  ],
+  [
+   "ContainsPoint__C17CBoxCollisionPartRC7vector3",
+   "ContainsPoint__17CBoxCollisionPartCFRC7vector3"
+  ],
+  [
+   "Render__C17CBoxCollisionPartG5color",
+   "Render__17CBoxCollisionPartCF5color"
+  ],
+  [
+   "TestIntersectionWithSphere__C17CBoxCollisionPartRC7vector3f",
+   "TestIntersectionWithSphere__17CBoxCollisionPartCFRC7vector3f"
+  ],
+  [
+   "_vt.17CBoxCollisionPart",
+   "__vt__17CBoxCollisionPart"
+  ],
+  [
+   "SetRadius__17CBoxCollisionPart",
+   "SetRadius__17CBoxCollisionPartFv"
+  ],
+  [
+   "__14CCollisionPartQ214CCollisionPart8KindType",
+   "__ct__14CCollisionPartFQ214CCollisionPart8KindType"
+  ],
+  [
+   "__17CBoxCollisionPart",
+   "__ct__17CBoxCollisionPartFv"
+  ],
+  [
+   "FindCollision__C17CBoxCollisionPartR10CCollisionRC7vector3T2f",
+   "FindCollision__17CBoxCollisionPartCFR10CCollisionRC7vector3RC7vector3f"
+  ],
+  [
+   "Reset__10CCollisionPCQ212Intersection8CContactPCQ210CCollision5CFace",
+   "Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace"
   ]
  ]
 }

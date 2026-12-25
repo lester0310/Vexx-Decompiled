@@ -65,10 +65,9 @@ public:
     int m_types; // 8
 };
 
-struct CCollisionPart {
-    char pad0[36];
-    int m_materialTypes; // 36
-};
+#include "game/game_allocator.hpp"
+#include "game/x_string_field.hpp"
+#include "game/collision_part.hpp"
 
 struct CCollisionGeometry {
     char pad0[12];
@@ -169,7 +168,7 @@ void CCollision::SetSourceAndTargetInfo(const CActor* source, const CActor* targ
     if (!m_materialTypes) {
         const CCollisionPart* part = TargetPart(this);
         if (part)
-            m_materialTypes = part->m_materialTypes;
+            m_materialTypes = part->m_info.m_materialTypes;
         if (!m_materialTypes)
             m_materialTypes = target->MaterialTypes();
     }
@@ -192,7 +191,7 @@ void CCollision::Reverse(const vector3& start) {
     const CCollisionPart* part = TargetPart(this);
     m_materialTypes = 0;
     if (part)
-        m_materialTypes = part->m_materialTypes;
+        m_materialTypes = part->m_info.m_materialTypes;
     if (!m_materialTypes)
         m_materialTypes = m_target->MaterialTypes();
 }

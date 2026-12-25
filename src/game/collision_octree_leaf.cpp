@@ -19,7 +19,7 @@ bool FindCollisionFromSphere__20CCollisionOctreeNodeCFR10CCollisionRC11CSphereCa
         const CollisionOctree::CFace* face = *facePtr;
         if (FindCollisionFromSphere__Q215CollisionOctree5CFaceCFR10CCollisionRC11CSphereCast(face, &localCol, sphereCast))
         {
-            float fraction = localCol.m_Contact.m_Fraction;
+            float fraction = localCol.m_contact.m_fraction;
             bHit = true;
             const CCollision* pBest = &localCol;
             if (fraction < bestFraction)

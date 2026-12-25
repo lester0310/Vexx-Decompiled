@@ -13,7 +13,7 @@ void FloatBlend__FffRffi(float*, int, float, float, float);
 
 void CPlayerObject::ManageSinkingIntoGroundState() {
     CCollisionPart* part = m_collision.Get()->m_parts.m_first[0];
-    float height = part->m_center.y;
+    float height = part->m_info.m_position.y;
 
     bool damaged = false;
     if (unknown2124 != 0) {
@@ -27,9 +27,9 @@ void CPlayerObject::ManageSinkingIntoGroundState() {
         if (height < lbl_8027C1C8) {
             float blended;
             FloatBlend__FffRffi(&blended, 1, height, lbl_8027C1C8, lbl_8027C1CC);
-            part->m_center.y = blended;
+            part->m_info.m_position.y = blended;
         }
     } else if (height > lbl_8031E3A8[1]) {
-        part->m_center = *(vector3*)lbl_8031E3A8;
+        part->m_info.m_position = *(vector3*)lbl_8031E3A8;
     }
 }
