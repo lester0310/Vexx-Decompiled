@@ -89,6 +89,20 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
   - Best next idea: look in the mirror branch for another expression that retail wrote through an inline function with reference parameters (a later address of `matrix` or of the product temporary in a pseudo
     changes the gcse copies and the free slots), then compare `-dS -fsched-verbose=4` of block 89.
 
+  - Second pass on 0xC64, same day, about 45 forms, still 26. Facts from the dumps (`-dg`, `-dS -fsched-verbose=4`):
+    - Global allocation order has 901 (source) directly before 900 (destination). The first scheduling pass sets the live lengths to 120 and 113 (the `lreg` dump prints them doubled);
+      42/120 against 39/113. One scheduler cycle is enough: `901 = 707` one cycle earlier (length 122) or `900 = 1754` one cycle later (111).
+    - Block 89 has one free second slot per cycle. Order now: `707 = fp+1160` (7), `706 = fp+1144` (8), gcse copy `1765 = 706` of `&mirrored` (9), first `fmuls` (10), `901 = 707` (11), three float operations, `900 = 1754` (15).
+      The copy `1765 = 706` is ranked before `901 = 707`; without that `901` gets cycle 9.
+    - With `mirrored` declared before `mirror` the site is exact: `&mirrored` is then `fp+1080`, the same expression as a vector of the other branch, gcse uses one register with two sets for both, and that copy is
+      ranked after `901 = 707`. But the two stack slots are exchanged (44 different), so this is not the source. It shows what retail needs: the copy of `&mirrored` later than `901 = 707`.
+    - No effect (26): the assignment through `PreMultiply` (reference or pointer), `Assign`/`CopyMatrix` helpers, `MulInto`, `operator*`, `view.SetMatrix(matrix = ...)`, `Translate` written out, `mirror` declared
+      after `normal`, `GetRotations` through a reference wrapper for `angles` or `cameraAngles` (`cameraAngles` is also at `fp+1144`). Worse: `mirrored` or `mirror` declared at the top of the branch (44 to 79),
+      `mirrored` at function scope (476), product returned as `matrix4` (59), wrapper for the target's rotations (146).
+    - Best next idea: `fp+1144` is `mirrored` in the mirror branch and `cameraAngles` in the other. If the other branch reads `cameraAngles` through a pseudo address that survives (an inline function with a reference
+      parameter that reads more than the first field, or a struct copy), gcse would make the register of `&mirrored` one with two sets, as in the exact case above. Measure with `build/tmp/portal/metric.py`
+      (prints position and live length of the two pointers) before the full score.
+
 ## Blockers
 
 - `Render__7CPortalFR7CCamera`: 1797/1797 instructions, 26 differ, only the two address registers of the matrix copy at 0xC64. No wrong branch target. See the Fable pass of 2026-12-24.
