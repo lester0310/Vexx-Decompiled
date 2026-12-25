@@ -1206,8 +1206,16 @@ SpinResult fn_800C23E4(CActor& self, CActor& other, const vector3& position, con
 // Lets two actors act on each other after a collision
 float fn_800C13C0(CActor& self, CActor& other, const CCollision& collision, int flag) {
     float result = 0.0f;
-    float friction = (collision.m_material && collision.m_material->m_friction >= 0.0f) ? collision.m_material->m_friction : other.Friction();
-    friction *= self.Friction();
+    // One variable holds the friction of the material and then that of `self`: retail keeps both in f0 and
+    // copies the first to `friction` (f1). With two values the compiler loads the first straight into f1.
+    float factor;
+    float friction;
+    if (collision.m_material && (factor = collision.m_material->m_friction) >= 0.0f)
+        friction = factor;
+    else
+        friction = other.Friction();
+    factor = self.m_physics ? self.m_physics->m_friction : 0.0f;
+    friction *= factor;
     float elasticity = other.Elasticity();
     if ((!self.Spins() && !other.Spins()) || (!self.Spins() && other.Spins() && other.HasFlag(512))) {
         if (!(self.HasMass() && !flag) || self.Dominates(other)) {
