@@ -2193,3 +2193,13 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | A global set by a function in the static initializer: retail loads its address before the call | The global is `unsigned int` and the function returns `int` (the conversion does it) | `fn_80050530` 60/60 |
 | A vector is emptied with a temporary: constructor, `swap`, destructor; the address of the member comes after the constructor | A named empty vector in its own block, then `swap(member, none)` | `fn_80047188` |
 | `x *= y` for vectors: all products first, then all stores | `v.Set(v.x * s.x, v.y * s.y, v.z * s.z)` at the call, with a named reference to `s` | `ParseNextActor` 482/482 |
+
+## Function-scope pointers and allocation order (`skeleton`, 2026-12-24)
+
+- **Loads are repeated after each store through a pointer, but ours are kept:** the base of the pointer must be unknown to cse. A pointer variable that is set again with `p = param + 1` at several
+  places of the function has no known base; `param[i]` or a new variable for each loop does.
+- **Two saved registers are swapped (`REG_N_REFS`):** give one of the loops its own copy of the pointer (`const Bone* bone = bones;`). Place the copy after the last use of the first name, else a `mr` stays.
+- **`param + 1` is computed and spilled before a call at the top of a branch:** the assignment stands after the last call of that block. gcse inserts the shared value at the end of the block, combine merges
+  the two only if no call is between them, and sched1 moves the result up.
+- **A pointer increment stays next to a reduced address in a loop:** the address has no benefit for loop.c. A second use inside the loop (local `const T* p = &b;` in the inline helper) removes the increment.
+- **Order of the `addi` at the end of a loop:** it follows the order in the `for` header, with the addresses that belong to a counter directly after that counter. Try `++pointer, ++i`.

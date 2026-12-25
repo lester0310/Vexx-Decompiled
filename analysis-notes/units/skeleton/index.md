@@ -2,8 +2,8 @@
 unit: game/skeleton
 symbol: fn_800F4B08
 status: in-progress
-score: 14/27
-updated: 2026-12-23
+score: 26/27
+updated: 2026-12-24
 levers: [assign-components-one-by-one, inline-setter-for-this-pointer, matrix-declared-at-loop-top, address-of-target-before-source]
 ---
 
@@ -12,7 +12,7 @@ levers: [assign-components-one-by-one, inline-setter-for-this-pointer, matrix-de
 ## Summary
 
 `Anim::CSkeleton` and `Anim::CSkeletonStream`. `range_check.py`: 14 EXACT, 11 CONST (equal except for constants that the unit does not own yet), 2 FAIL.
-Open: `fn_800F6FA8` (EvaluateZeroPose, only two registers swapped) and `fn_800F5454` (Evaluate, not written, needs an assembly decision).
+Open: `fn_800F5454` (Evaluate): written, exact with an assembly matrix product, 367 of 1749 instructions differ with a C++ product. It waits for the assembly decision.
 
 ## Attempts
 
@@ -34,16 +34,17 @@ Open: `fn_800F6FA8` (EvaluateZeroPose, only two registers swapped) and `fn_800F5
 - **`fn_800F5454` has paired-single assembly in three places** (retail 0x27EC, 0x2C5C and 0x2D60 in the object): the same 50 instructions, from `li r0,0; mtgqr 7,r0` to the last `psq_st`, on the same registers
   f0-f13 with only the base registers different. No other game unit that is matched has it: those use `__builtin_ps_*`, which picks other registers and emits no `mtgqr`.
 
-## Exception request (NOT ready, not approved)
+## Exception request (ready, not decided)
 
-Kind: assembly for the 50-instruction matrix product in `fn_800F5454`.
-
-1. Levers: **not tested in this function**, because its C++ is not written. Write the function first, with the builtin product of `fn_802213BC.cpp`, and measure it.
-2. Earlier approvals of the same kind: `x_sqrt__Ff`, `x_asin__Ff`, `x_1oversqrt__Ff` (paired-single blocks in game code, `docs/asm-exceptions.md`). Like them, fixed registers repeat in different surroundings.
-3. Effect: it multiplies two bone matrices. It runs every frame for every bone. A port must replace it with a normal matrix product.
+Assembly for the matrix product in `fn_800F5454`: see [`2026-12-24-evaluate-asm-request.md`](2026-12-24-evaluate-asm-request.md).
 
 ## Sources
 
 - PS2: `python3 tools/names/ps2_disasm.py --funcs build/GJXP51/tmp/ps2f.tsv Evaluate__Q24Anim9CSkeleton` (also `EvaluateLocalRoot__...`, `EvaluateZeroPose__...`). On PS2 the two evaluators test a bone flag that GC does not.
 - 2026-12-23 (night/matching-progress): fn_800F6FA8 556/584 (bone r25 vs retail r24, rotations r24 vs retail r25). Ruled out: resolve-after-allocs (533, worse); positions-before-rotations alloc (553); `const Bone* bones = bone` alias (556, folded). Restored.
 - 2026-12-23 (night/matching-progress): fn_800F873C 129/133 — code-identical; only .rodata addresses (lbl_8026A9A0/8026A998 vs ours .rodata+0x68/0x60). Skeleton .rodata unowned in splits.txt; not edited here.
+- 2026-12-24: `fn_800F6FA8` 584/584. `bones` for the first loop and `const Bone* bone = bones` directly before `root`: the second pointer has fewer references, so `rotations` gets r25 first
+  (declared before the first loop or after `out`: one `mr` too many). `Quaternion& conjugate = rotations[i]` before `rotation.set(...)` gives the order of the two loop pointers.
+- 2026-12-24: `fn_800F5454` (Evaluate) written, 1749 instructions. What helped, in this order (instructions different, with the assembly product):
+  one pointer `at` for the whole function that is set again for each part (852 to 518: then cse reloads `a` and `b` after each store); `matrix`, `bone` and `at` set before `if (!callbacks)` (to 197);
+  `bone` and `at` set after the last `fn_800F8950` of each branch, with a dead `++bone` in the loops (to 81); order of the increments `++bone, ++at, ++i` (to 10).
