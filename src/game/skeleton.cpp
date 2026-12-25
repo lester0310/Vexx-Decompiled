@@ -329,25 +329,62 @@ struct BoneCallback {
     void* data;
     const Matrix16& (*function)(const Matrix16& parent, Matrix16& local, const Vector3& offset, int bone, void* data);
 };
-typedef float FloatPair __attribute__((mode(PS)));
-// out = a * b for affine matrices. out can be a or b.
+// out = a * b for affine matrices, row by row, with paired singles; out can be a or b. Approved assembly, see docs/asm-exceptions.md.
+// A port needs a plain loop: out.m[4 * r + c] = a.m[c] * b.m[4 * r] + a.m[4 + c] * b.m[4 * r + 1] + a.m[8 + c] * b.m[4 * r + 2] (+ a.m[12 + c] in row 3).
 inline void multiply(Matrix16& out, const Matrix16& a, const Matrix16& b) {
-    const FloatPair* pa = (const FloatPair*)&a;
-    const FloatPair* pb = (const FloatPair*)&b;
-    FloatPair* to = (FloatPair*)&out;
-    FloatPair a0 = pa[0], a1 = pa[1], a2 = pa[2], a3 = pa[3], a4 = pa[4], a5 = pa[5], a6 = pa[6], a7 = pa[7];
-    FloatPair xy = pb[0], zw = pb[1];
-    to[0] = __builtin_ps_madds0(a4, zw, __builtin_ps_madds1(a2, xy, __builtin_ps_muls0(a0, xy)));
-    to[1] = __builtin_ps_madds0(a5, zw, __builtin_ps_madds1(a3, xy, __builtin_ps_muls0(a1, xy)));
-    xy = pb[2], zw = pb[3];
-    to[2] = __builtin_ps_madds0(a4, zw, __builtin_ps_madds1(a2, xy, __builtin_ps_muls0(a0, xy)));
-    to[3] = __builtin_ps_madds0(a5, zw, __builtin_ps_madds1(a3, xy, __builtin_ps_muls0(a1, xy)));
-    xy = pb[4], zw = pb[5];
-    to[4] = __builtin_ps_madds0(a4, zw, __builtin_ps_madds1(a2, xy, __builtin_ps_muls0(a0, xy)));
-    to[5] = __builtin_ps_madds0(a5, zw, __builtin_ps_madds1(a3, xy, __builtin_ps_muls0(a1, xy)));
-    xy = pb[6], zw = pb[7];
-    to[6] = __builtin_ps_madds0(a4, zw, __builtin_ps_madds1(a2, xy, __builtin_ps_madds0(a0, xy, a6)));
-    to[7] = __builtin_ps_madds0(a5, zw, __builtin_ps_madds1(a3, xy, __builtin_ps_madds0(a1, xy, a7)));
+    const Matrix16* pb = &b;
+    __asm__ __volatile__(
+        "li 0,0\n"
+        "mtspr 919,0\n"
+        "psq_l 4,0(%0),0,7\n"
+        "psq_l 5,8(%0),1,7\n"
+        "psq_l 6,0(%1),0,7\n"
+        "psq_l 7,8(%1),1,7\n"
+        "ps_muls0 0,6,4\n"
+        "psq_l 8,16(%1),0,7\n"
+        "ps_muls0 1,7,4\n"
+        "psq_l 9,24(%1),1,7\n"
+        "ps_madds1 0,8,4,0\n"
+        "psq_l 10,32(%1),0,7\n"
+        "ps_madds1 1,9,4,1\n"
+        "psq_l 11,40(%1),1,7\n"
+        "ps_madds0 0,10,5,0\n"
+        "psq_l 12,16(%0),0,7\n"
+        "ps_madds0 1,11,5,1\n"
+        "psq_st 0,0(%2),0,7\n"
+        "ps_muls0 2,6,12\n"
+        "psq_st 1,8(%2),1,7\n"
+        "ps_muls0 3,7,12\n"
+        "psq_l 13,24(%0),1,7\n"
+        "ps_madds1 2,8,12,2\n"
+        "psq_l 4,32(%0),0,7\n"
+        "ps_madds1 3,9,12,3\n"
+        "psq_l 5,40(%0),1,7\n"
+        "ps_madds0 2,10,13,2\n"
+        "ps_muls0 0,6,4\n"
+        "psq_st 2,16(%2),0,7\n"
+        "ps_madds0 3,11,13,3\n"
+        "ps_muls0 1,7,4\n"
+        "psq_st 3,24(%2),1,7\n"
+        "ps_madds1 0,8,4,0\n"
+        "ps_madds1 1,9,4,1\n"
+        "psq_l 2,48(%1),0,7\n"
+        "ps_madds0 0,10,5,0\n"
+        "psq_l 12,48(%0),0,7\n"
+        "ps_madds0 1,11,5,1\n"
+        "psq_l 3,56(%1),1,7\n"
+        "ps_madds0 2,6,12,2\n"
+        "psq_l 13,56(%0),1,7\n"
+        "ps_madds0 3,7,12,3\n"
+        "ps_madds1 2,8,12,2\n"
+        "psq_st 0,32(%2),0,7\n"
+        "ps_madds1 3,9,12,3\n"
+        "ps_madds0 2,10,13,2\n"
+        "psq_st 1,40(%2),1,7\n"
+        "psq_st 2,48(%2),0,7\n"
+        "ps_madds0 3,11,13,3\n"
+        "psq_st 3,56(%2),1,7"
+        : : "b"(pb), "b"(&a), "b"(&out) : "fr0", "fr1", "fr2", "fr3", "fr4", "fr5", "fr6", "fr7", "fr8", "fr9", "fr10", "fr11", "fr12", "fr13");
 }
 inline void readCompressed(void* const to, const char* from, const int size) {
     const char* aligned = alignedSource(from);

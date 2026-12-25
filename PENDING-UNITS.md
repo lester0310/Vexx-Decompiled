@@ -21,6 +21,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [x] engine_audio_render_context_suite | 100.0% | 88/88 fn | 11.9 KB | ready to promote
 - [x] scene_paths_physics_suite | 100.0% | 53/53 fn | 13.6 KB | ready to promote
 - [x] fn_8018f87c | 100.0% | 1/1 fn | 14.3 KB | ready to promote
+- [x] skeleton | 100.0% | 27/27 fn | 20.8 KB | ready to promote
 - [x] load_particle | 100.0% | 19/19 fn | 25.6 KB | blocked: register-matrix | ready to promote
 - [x] world_effects_front | 100.0% | 120/120 fn | 42.1 KB | ready to promote
 - [ ] engine_camera_mesh_transform_suite | 100.0% | 197/198 fn | 28.9 KB | next: `fn_80245BF4` 99.6% (200 B)
@@ -45,7 +46,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] level_fragments | 99.0% | 8/9 fn | 920 B | next: `fn_80052EBC` 93.9% (152 B) | PS2 name: `CLevelProperties::CLevelProperties` (high)
 - [ ] actor_hierarchy_behavior_suite | 99.0% | 17/25 fn | 33.9 KB | next: `CheckForSpecialRegionConsiderations__6CActorFRC7vector3PCPC6CActorPCPC6CActor` 100.0% (1.5 KB)
 - [ ] pad_opponent_choice | 98.7% | 0/1 fn | 720 B | next: `fn_801EF838` 98.7% (720 B)
-- [ ] skeleton | 97.5% | 26/27 fn | 20.8 KB | next: `fn_800F5454` 92.5% (6.8 KB) | PS2 name: `Anim::CSkeleton::Evaluate` (high)
 - [ ] scene_post_processing_sounds_suite | 97.1% | 46/58 fn | 16.2 KB | next: `fn_8007CC5C` 100.0% (1.2 KB)
 - [ ] shimmer_effect_draw | 96.6% | 0/2 fn | 4.1 KB | next: `fn_801F3A50` 96.8% (2.1 KB)
 - [ ] game_controllers_front | 94.6% | 3/4 fn | 148 B | next: `fn_800445E0` 33.3% (12 B)

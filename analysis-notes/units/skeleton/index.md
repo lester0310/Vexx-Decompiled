@@ -48,3 +48,4 @@ Assembly for the matrix product in `fn_800F5454`: see [`2026-12-24-evaluate-asm-
 - 2026-12-24: `fn_800F5454` (Evaluate) written, 1749 instructions. What helped, in this order (instructions different, with the assembly product):
   one pointer `at` for the whole function that is set again for each part (852 to 518: then cse reloads `a` and `b` after each store); `matrix`, `bone` and `at` set before `if (!callbacks)` (to 197);
   `bone` and `at` set after the last `fn_800F8950` of each branch, with a dead `++bone` in the loops (to 81); order of the increments `++bone, ++at, ++i` (to 10).
+- 2026-12-24: 27/27 exact by `check.py` with the approved matrix block (`2026-12-24-evaluate-asm-request.md`).

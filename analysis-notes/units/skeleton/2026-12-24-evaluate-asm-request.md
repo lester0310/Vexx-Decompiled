@@ -1,6 +1,6 @@
 # Assembly request for `fn_800F5454` (Anim::CSkeleton::Evaluate)
 
-Kind: one inline helper with 50 assembly instructions, used three times (150 of 1749 instructions). Status: waits for a decision.
+Kind: one inline helper with 50 assembly instructions, used three times (150 of 1749 instructions). Status: **approved by delegated decision on 2026-12-24** and applied: 27 of 27 functions exact.
 
 ## 1. Levers tested
 
