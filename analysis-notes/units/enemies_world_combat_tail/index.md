@@ -32,6 +32,8 @@ exact in `check.py`. Three more differ there only in the address of the write-ga
   with an early return instead of the inline `ApplyAlpha`. `fn_80202C7C`: no local `lights`, `&self->lights` at each use.
   `constants.py`: 5 differences left, all of them one address written as `lbl_8031ED80` + offset.
 
+- 2026-12-24: built-ins tried in `fn_80203244` in place of the asm blocks: 61 at best with one block replaced, 148 with all three. Asm kept.
+
 ## Blockers
 
 Expected to be right after the link: `fn_80200D58` (13), `fn_8020492C` (15), `fn_8020779C` (21). Every difference is `GXWGFifo`, which
@@ -50,12 +52,13 @@ Near matches (instructions different, what differs, what was tried, best idea):
 Assembly (exact since 2026-12-24): `fn_80203208`, `fn_80203244`, `fn_802034D8`, `fn_802038C4`. **Decision:** approved on 2026-12-24 by the
 coordinating session under the delegated authority, for exactly these four functions. The request:
 
-1. Levers tested: none can apply. `fn_80203208` is `mtgqr 6` / `mtgqr 7`, a privileged register write that the compiler never makes, and it
-   uses `r8` and `r10` without setting them first. The other three have quantized `psq_lu` / `psq_st` with these registers and `ps_madds` over `f0`-`f31`, in blocks
-   inside code with a compiled prologue. The paired-single `matrix4` product that the compiler does emit uses only GQR0. Without the exception the
-   functions stay empty: 14/15, 164/165, 250/251, 330/331 instructions different.
+1. Levers tested. `fn_80203208` writes GQR6 and GQR7 (`mtspr`): no C++ form and no built-in. For the other three the first request said that no
+   lever can apply; that was wrong, because the compiler has `__builtin_ps_*` and `__builtin_psq_*`. Measured afterwards on `fn_80203244` (of 165): empty
+   164; vertex block with built-ins and morph blocks in asm 65, 65 and 61; no asm at all 148; asm blocks 0. The operations are right, but the registers
+   are `f0`-`f13` and not `f24`-`f31`, and `psq_l` / `psq_lu` never get a displacement (always `addi` and `0(rX)`). Details: `docs/asm-exceptions.md`.
+   Evidence for assembly: the fixed registers `r14`-`r20` and `f0`-`f31`, with the same roles in all three functions. Empty bodies in the others: 250/251, 330/331.
 2. Earlier approvals of the same kind (`docs/asm-exceptions.md`): the paired-single code in `x_math` (`x_sqrt__Ff`, `x_asin__Ff`, `x_1oversqrt__Ff`) and
-   `fn_8021929C` / `fn_802192F0`. Like those, the instructions prove assembly. Unlike those, the blocks are long.
+   `fn_8021929C` / `fn_802192F0`. Like `x_math`, the fixed registers point to assembly, not the instructions alone. Unlike those, the blocks are long.
 3. Purpose: the vertex skinning of animated meshes. `fn_80203208` sets the fixed-point formats; the others move and rotate the vertices that have one,
    two and three bones. They run for each animated character. The assembly would be the original algorithm, not a guess. A port must replace all four
    with plain C++ loops.

@@ -225,9 +225,25 @@ approved these eight functions on 2026-12-22. Every function is assembly in full
 ### Vertex skinning (`fn_80203208`, `fn_80203244`, `fn_802034D8`, `fn_802038C4`)
 
 - `fn_80203208` writes two graphics quantization registers. No C++ statement does that. The values are ordinary bit fields in C++.
-- The other three use `psq_lu` and `psq_st` with the formats in GQR6 and GQR7, and `ps_madds0`, `ps_madds1` and `ps_muls1` on fixed registers.
-  The compiler's own paired-single code (the `matrix4` product) only uses GQR0.
-- The original was C++ with GCC asm blocks, not whole assembly functions. The blocks use the same registers (`r14`-`r20`, `f0`-`f31`) in all
+- The other three use `psq_l`, `psq_lu`, `psq_st` (the vertices with the formats in GQR6 and GQR7) and `ps_madds0`, `ps_madds1`, `ps_muls1`. That
+  alone does not prove assembly: the compiler emits all of them through its built-ins. The evidence is the **fixed registers**. All
+  three functions use `r14`-`r20` for the same roles and `f24`-`f31` for the vertex and the results, although `f8`-`f13` are free in `fn_80203244`.
+- Built-ins (`__builtin_ps_*`, `__builtin_psq_*`), measured on 2026-12-24 in `fn_80203244`. Instructions different of 165:
+
+  | Form | Different | Ours has |
+  |---|---:|---|
+  | Empty body | 164 | 1 |
+  | Vertex block with `psq_l`, pointer stepped before each load; the two morph blocks stay asm | 65 | 174 |
+  | The same with `psq_lu` | 65 | 174 |
+  | Vertex block with plain loads of the matrix rows and `psq_l` at `in`, `in + 2`, `in + 4`; morph blocks stay asm | 61 | 170 |
+  | That form, and the two morph blocks with built-ins too: no asm | 148 | 162 |
+  | Asm blocks (the present source) | 0 | 165 |
+
+  The arithmetic of the vertex loop comes out as the same operations in the same order, but in `f0`-`f13`, never in `f24`-`f31`. `__builtin_psq_l` and
+  `__builtin_psq_lu` always address `0(rX)` with an `addi` before it, where retail has `psq_l f1,8(r14),1,0` and `psq_lu f24,8(r20),0,6`. Without
+  asm the frame is 80 bytes and saves no float register; retail has 176 bytes and saves `f24`-`f31` and `r14`-`r31`. The other two functions
+  were not measured with built-ins. A form that nobody tried could still be closer.
+- The original was C++ with GCC asm blocks, not whole assembly functions. The blocks use the same registers in all
   three functions, and the code around them has a compiled prologue and compiled register choices. With three blocks in each function
   (first morph target, further morph targets, the vertices) and C++ for the rest, all three match exactly.
 - The blocks name no `"memory"` change, and the last one in `fn_802038C4` does not name `r19`. Both follow from retail: `morphs->sets` is
