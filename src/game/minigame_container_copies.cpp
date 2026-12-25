@@ -4,6 +4,29 @@
 #include "game/x_list.hpp"
 #include "game/engine_runtime_tail_types.hpp"
 
+// A state of an opponent in a mini game
+class CMiniGameState {
+public:
+    // 0: table of virtual functions
+    virtual ~CMiniGameState();                                                  // 1
+    virtual void Setup(StageActor* actor) = 0;                                  // 2
+    virtual int Update(float time, StageActor* actor) = 0;                      // 3: 0 to stay in this state
+    virtual void Exit(StageActor* actor) = 0;                                   // 4
+    virtual void HandleDamage(StageActor* actor, StageActor* other);            // 5
+    virtual void HandleSuccessfulAttack(StageActor* actor, StageActor* other);  // 6
+    virtual void HandleCollision(StageActor* actor, StageActor* other);         // 7
+};
+
+// CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy>::CStateHold: the opponent holds the player.
+// The build compares its method table with the retail one (0x802B6C78).
+class CStateHold : public CMiniGameState {
+public:
+    virtual ~CStateHold();
+    virtual void Setup(StageActor* actor);
+    virtual int Update(float time, StageActor* actor);
+    virtual void Exit(StageActor* actor);
+};
+
 extern "C" {
 // The constants stand with the files that first used these copies, so they are read by label.
 extern const float lbl_8027D584, lbl_8027D93C, lbl_8027D940, lbl_80280FD4, lbl_80281010;    // all 0.0f
@@ -12,7 +35,6 @@ extern const char lbl_8027D734[];       // "MinigameShadowVexx"
 extern char __vt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_[];
 extern char __vt__Q28MiniGame12CRingsGameAI[];
 extern char lbl_802B6C30[];
-extern char __vt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHold[];
 extern char __vt__Q28MiniGame13CRumbleGameAI[];
 extern char lbl_802B6FE8[];
 extern char __vt__13CTextIterator[];
@@ -113,9 +135,7 @@ void __dt__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13
 
 void Setup__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(WaitingActor* self) {
     fn_801F068C(self);
-    StateOwner* state = static_cast<StateOwner*>(__nw__FUi(sizeof(StateOwner)));
-    state->table = __vt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHold;
-    AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, state);
+    AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, reinterpret_cast<StateOwner*>(new CStateHold));
 }
 
 void __dt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(TableActor* self, int flags) {
@@ -161,12 +181,11 @@ int fn_80252C80(void*, StageActor* actor) {
 
 void fn_80252CEC() {}
 
-void __dt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFv(StateTable* self, int flags) {
-    self->table = __vt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHold;
-    __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(self, flags);
 }
 
-void Setup__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFP13CStateMachine(void*, StageActor* actor) {
+CStateHold::~CStateHold() {}
+
+void CStateHold::Setup(StageActor* actor) {
     StageActor* held = actor->held;
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(held, 8192);
     if (x_strcmp__FPCcT0(lbl_8027D734, held->name) == 0)
@@ -197,7 +216,7 @@ static inline bool IsFinished(StageActor* held, StageActor* player) {
     return false;
 }
 
-int Update__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFfP13CStateMachine(void*, StageActor* actor) {
+int CStateHold::Update(float, StageActor* actor) {
     StageActor* held = actor->held;
     StageActor* player = actor->level->player;
     held->GetPhysics()->velocity.x = lbl_8027D93C;
@@ -210,7 +229,9 @@ int Update__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBe
     return 0;
 }
 
-void Exit__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFP13CStateMachine() {}
+void CStateHold::Exit(StageActor*) {}
+
+extern "C" {
 
 void Setup__Q28MiniGame13CRumbleGameAIFv(WaitingActor* self) {
     fn_801F068C(self);

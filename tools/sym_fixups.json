@@ -1732,14 +1732,6 @@
    "ActivateMaterial__16CMaterialManagerFiifPC10CAnimTimer"
   ],
   [
-   "AllocRenderTargetTexture__16CMaterialManager",
-   "AllocRenderTargetTexture__16CMaterialManagerFv"
-  ],
-  [
-   "ComputeSortKey__13CBaseMaterial",
-   "ComputeSortKey__13CBaseMaterialFv"
-  ],
-  [
    "DeleteTexture__16CMaterialManageri",
    "DeleteTexture__16CMaterialManagerFi"
   ],
@@ -1752,48 +1744,8 @@
    "FlushMaterialsMarkedAsKilled__16CMaterialManagerFi"
   ],
   [
-   "HandleEndOfFrame__16CMaterialManager",
-   "HandleEndOfFrame__16CMaterialManagerFv"
-  ],
-  [
-   "Light__16CMaterialManagerPC7matrix49mesh_type",
-   "Light__16CMaterialManagerFPC7matrix49mesh_type"
-  ],
-  [
-   "LoadCasterShader__16CMaterialManagerUx9mesh_type",
-   "LoadCasterShader__16CMaterialManagerFUl9mesh_type"
-  ],
-  [
-   "LoadShader__16CMaterialManagerUx9mesh_type",
-   "LoadShader__16CMaterialManagerFUl9mesh_type"
-  ],
-  [
-   "LoadShadowedShader__16CMaterialManagerUx9mesh_type",
-   "LoadShadowedShader__16CMaterialManagerFUl9mesh_type"
-  ],
-  [
-   "Load__12CBaseTexturePCci",
-   "CBaseTexture::Load"
-  ],
-  [
    "Load__13CBaseMaterialR3IffiiPCi9mesh_type",
    "Load__13CBaseMaterialFR3IffiiPCi9mesh_type"
-  ],
-  [
-   "Load__16CBaseRenderStageR3IffiiPCi9mesh_type",
-   "Load__16CBaseRenderStageFR3IffiiPCi9mesh_type"
-  ],
-  [
-   "OverrideShaderOnSkybox__16CMaterialManageri",
-   "OverrideShaderOnSkybox__16CMaterialManagerFi"
-  ],
-  [
-   "PostActivate__16CMaterialManager",
-   "PostActivate__16CMaterialManagerFv"
-  ],
-  [
-   "PreActivate__16CMaterialManager",
-   "PreActivate__16CMaterialManagerFv"
   ],
   [
    "ReferenceTexture__16CMaterialManageri",
@@ -1806,10 +1758,6 @@
   [
    "SetTextureIndex__13CBaseMaterialiii",
    "SetTextureIndex__13CBaseMaterialFiii"
-  ],
-  [
-   "UpdateMaterial__16CMaterialManageriifPC10CAnimTimer",
-   "UpdateMaterial__16CMaterialManagerFiifPC10CAnimTimer"
   ],
   [
    "_._12CBaseTexture",
@@ -1866,14 +1814,6 @@
   [
    "__builtin_vec_new",
    "__nwa__FUiPCci"
-  ],
-  [
-   "__eq__C13CBaseMaterialRC13CBaseMaterial",
-   "__eq__13CBaseMaterialCFRC13CBaseMaterial"
-  ],
-  [
-   "__eq__C16CBaseRenderStageRC16CBaseRenderStage",
-   "__eq__16CBaseRenderStageCFRC16CBaseRenderStage"
   ],
   [
    "_vt.11CPS2Texture",
@@ -2002,10 +1942,6 @@
   [
    "sym_CMeshResource___ct",
    "CMeshResource::__ct"
-  ],
-  [
-   "__dt__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___Fv",
-   "__dt__Q25x_std112vector<39TResourceHandle<Q25Morph12CMorphStream>,Q25x_std52allocator<39TResourceHandle<Q25Morph12CMorphStream>>>Fv"
   ],
   [
    "__ct__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRCQ25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream__",
@@ -2270,10 +2206,6 @@
    "Display__27CRadialBlurFullscreenEffectFv"
   ],
   [
-   "__25CSuckHoleFullscreenEffectf",
-   "__ct__25CSuckHoleFullscreenEffectFff"
-  ],
-  [
    "_._25CSuckHoleFullscreenEffect",
    "__dt__25CSuckHoleFullscreenEffectFv"
   ],
@@ -2340,6 +2272,10 @@
   [
    "_._4view",
    "__dt__4viewFv"
+  ],
+  [
+   "__25CSuckHoleFullscreenEffectff",
+   "__ct__25CSuckHoleFullscreenEffectFff"
   ]
  ],
  "path.o": [
@@ -4017,28 +3953,49 @@
    "__dt__Q28MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>Fv"
   ],
   [
-   "__dt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFv",
-   "__dt__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHoldFv"
-  ],
-  [
-   "Exit__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFP13CStateMachine",
-   "Exit__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHoldFP13CStateMachine"
-  ],
-  [
-   "Setup__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFP13CStateMachine",
-   "Setup__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHoldFP13CStateMachine"
-  ],
-  [
-   "Update__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFfP13CStateMachine",
-   "Update__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHoldFfP13CStateMachine"
-  ],
-  [
    "__vt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_",
    "__vt__Q28MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>"
   ],
   [
-   "__vt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHold",
-   "__vt__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHold"
+   "_._10CStateHold",
+   "__dt__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHoldFv"
+  ],
+  [
+   "Setup__10CStateHoldP10StageActor",
+   "Setup__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHoldFP13CStateMachine"
+  ],
+  [
+   "Update__10CStateHoldfP10StageActor",
+   "Update__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHoldFfP13CStateMachine"
+  ],
+  [
+   "Exit__10CStateHoldP10StageActor",
+   "Exit__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHoldFP13CStateMachine"
+  ],
+  [
+   "_._14CMiniGameState",
+   "__dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv"
+  ],
+  [
+   "HandleDamage__14CMiniGameStateP10StageActorT1",
+   "HandleDamage__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFPQ28MiniGame17CJinxedMiniGameAIP6CActor"
+  ],
+  [
+   "HandleSuccessfulAttack__14CMiniGameStateP10StageActorT1",
+   "HandleSuccessfulAttack__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFPQ28MiniGame17CJinxedMiniGameAIP13CPlayerObject"
+  ],
+  [
+   "HandleCollision__14CMiniGameStateP10StageActorT1",
+   "HandleCollision__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFPQ28MiniGame17CJinxedMiniGameAIP6CActor"
+  ],
+  [
+   "_vt.10CStateHold",
+   "__vt__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHold",
+   "vtable"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
   ]
  ],
  "minigame_camera_list_copies.o": [
@@ -5578,7 +5535,8 @@
   ],
   [
    "_vt.13CMorphTargets",
-   "__vt__13CMorphTargets"
+   "__vt__13CMorphTargets",
+   "own_vtable"
   ]
  ],
  "mesh_resource_time_events.o": [
@@ -21113,16 +21071,53 @@
    "__nw__FUi"
   ],
   [
-   "__builtin_vec_new",
-   "__nwa__FUiPCci"
+   "_vt.28CSuckHoleFullscreenEffectPS2",
+   "__vt__28CSuckHoleFullscreenEffectPS2",
+   "own_vtable"
   ],
   [
-   "_._4View",
-   "__dt__4viewFv"
+   "Clear__25CSuckHoleFullscreenEffect",
+   "Clear__25CSuckHoleFullscreenEffectFv"
   ],
   [
-   "_._11SortObjects",
-   "fn_80243F2C"
+   "Display__28CSuckHoleFullscreenEffectPS2",
+   "Display__28CSuckHoleFullscreenEffectPS2Fv"
+  ],
+  [
+   "PostRender__25CSuckHoleFullscreenEffect",
+   "PostRender__25CSuckHoleFullscreenEffectFv"
+  ],
+  [
+   "PreRender__25CSuckHoleFullscreenEffect",
+   "PreRender__25CSuckHoleFullscreenEffectFv"
+  ],
+  [
+   "_._25CSuckHoleFullscreenEffect",
+   "__dt__25CSuckHoleFullscreenEffectFv"
+  ],
+  [
+   "_._28CSuckHoleFullscreenEffectPS2",
+   "__dt__28CSuckHoleFullscreenEffectPS2Fv"
+  ],
+  [
+   "__25CSuckHoleFullscreenEffectff",
+   "__ct__25CSuckHoleFullscreenEffectFff"
+  ],
+  [
+   "__28CSuckHoleFullscreenEffectPS2ff",
+   "__ct__28CSuckHoleFullscreenEffectPS2Fff"
+  ],
+  [
+   "PostRenderAfterOverlays__7CEffect",
+   "PostRenderAfterOverlays__Q215CPostProcessing7CEffectFv"
+  ],
+  [
+   "Set__25CSuckHoleFullscreenEffecti",
+   "Set__25CSuckHoleFullscreenEffectFQ315CPostProcessing7CEffect11EffectState"
+  ],
+  [
+   "DisplayAfterOverlays__17CFullscreenEffect",
+   "DisplayAfterOverlays__Q215CPostProcessing17CFullscreenEffectFv"
   ]
  ],
  "water_warp.o": [

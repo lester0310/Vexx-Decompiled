@@ -355,41 +355,7 @@ struct CRadialBlurFullscreenEffect : CFullscreenEffect {
     void Display();
     void Clear();
 };
-struct CSuckHoleFullscreenEffect : CFullscreenEffect {
-    int depth;                  // 36
-    x_bitmap* oldTarget;        // 40
-    Vec3* points;               // 44: a grid of 9 by 9
-    TexCoord* texCoords;        // 48
-    Color* colors;              // 52
-    Vec3* stripPoints;          // 56
-    TexCoord* stripTexCoords;   // 60
-    Color* stripColors;         // 64
-    Vec3* offsets;              // 68: from a point to the target
-    float* unknown72;           // 72
-    float* unknown76;           // 76
-    int unknown80;
-    int quadCount;              // 84
-    float unknown88;
-    float unknown92;
-    float unknown96;
-    float unknown100;
-    float unknown104;
-    Vec3 target;                // 108
-    int inward;                 // 120, INFERRED
-    int unknown124;
-    int unknown128;
-    int unknown132;
-    int unknown136;
-    CSuckHoleFullscreenEffect(float);
-    ~CSuckHoleFullscreenEffect();
-    void Reset();
-    void SetCoordinateTarget(float x, float y, int inward_);
-    void PreRender();
-    void PostRender();
-    void Set(int state_);
-    void Display();
-    void Clear();
-};
+#include "game/suck_hole_effect.hpp"
 struct Ripple {
     float x, y;
     float speedX;               // 8
@@ -646,7 +612,7 @@ void CRadialBlurFullscreenEffect::Clear() {
 }
 
 // 0x8007D2EC
-CSuckHoleFullscreenEffect::CSuckHoleFullscreenEffect(float number)
+CSuckHoleFullscreenEffect::CSuckHoleFullscreenEffect(float number, float)
     : CFullscreenEffect(s_pClassname__25CSuckHoleFullscreenEffect), depth(0), oldTarget(0), unknown88(number), unknown92(0.0f), unknown96(0.0f),
       unknown100(1.0f), unknown104(0.0f), inward(0), unknown124(1), unknown128(1), unknown136(0) {
     quadCount = 64;

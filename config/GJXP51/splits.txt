@@ -7715,6 +7715,7 @@ game/snapshot_effect_base.cpp:
 
 game/suck_hole_effect.cpp:
 	.text       start:0x801F47A8 end:0x801F4860
+	.data       start:0x802D1790 end:0x802D17E0
 
 game/water_warp.cpp:
 	.text       start:0x801F4860 end:0x801F5930
@@ -7775,6 +7776,7 @@ game/ps2_fog_manager.cpp:
 game/dynamic_mesh_morph_targets.cpp:
 	.text       start:0x802046AC end:0x8020492C
 	.rodata     start:0x80289250 end:0x80289300
+	.data       start:0x802D23A0 end:0x802D23C0
 
 game/ps2_alpha_manager.cpp:
 	.text       start:0x8020492C end:0x80204DF8

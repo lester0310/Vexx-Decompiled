@@ -1030,17 +1030,7 @@ public:
     virtual int LoadTargetData(Iff& iff) = 0;
     int Load(Iff& iff) __asm__("Load__Q25Morph17CMorphTargetsBaseFR3Iff");
 };
-class CMorphTargets : public CMorphTargetsBase {
-public:
-    MorphPoint* points;                     // 20
-    u16 setCount;                           // 24
-    MorphPoints* sets;                      // 28
-    MorphPoints* targets;                   // 32
-
-    CMorphTargets();                // inline in the file of the dynamic mesh, the only one that uses it
-    virtual ~CMorphTargets();
-    virtual int LoadTargetData(Iff& iff);
-};
+#include "game/morph_targets.hpp"
 class CSkeleton {
 public:
     int count;

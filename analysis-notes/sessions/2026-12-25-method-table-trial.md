@@ -74,10 +74,21 @@ and its file is taken from the first function that no other table has.
 - 309 are free one at a time, but the tables that files own must also follow the order of the code. At most about 164 fit together; the others need a better file or the comparison only.
 - A file that owns a table late in the block could block later `.data` splits of files after it. Do the table block last, or check with dtk.
 
+## The four ready ones (approved by the owner on the same day)
+
+| Class | Result |
+|---|---|
+| `CMorphTargets` (0x802D23A0, 32 bytes) | owned. The class has a header of its own now, because `#pragma interface` of the shared header stops the table |
+| `CSuckHoleFullscreenEffectPS2` (0x802D1790, 80 bytes) | owned. Its base class moved to `suck_hole_effect.hpp`; the file is plain C++ now |
+| `CStateHold` of `CTakeAwayUserControlAI<...>` (0x802B6C78, 72 bytes) | compared only: its file comes after `mascot_inventory` in the code, but its table comes before |
+| `CPS2Material` (0x802D2068, 64 bytes) | not done. With the table the compiler also emits a copy of the inline constructor, which the original linker removed. It needs a "stripped" entry in `sym_fixups.json`: a decision |
+
+The compiler removes the store of a base class's table when an inline constructor stores the table of the derived class right after it. So `new CStateHold` needs no special form.
+
 ## Recommendation
 
 Do not move all tables for the sake of it. A port gets its tables from the C++ classes, whoever owns the bytes in this build. Useful order:
 
-1. The four that are ready.
+1. The four that are ready (three are done, see above).
 2. Afterwards, add a table whenever a class becomes a real C++ class anyway. The comparison with retail then proves the order of its virtual functions, also for the 115 blocked ones. It found two wrong names here.
 3. No separate campaign for the large tables (700 to 1,700 bytes) until the shared classes of actors and creatures exist.
