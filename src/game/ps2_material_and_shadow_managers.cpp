@@ -560,6 +560,11 @@ uint64 CPS2MaterialManager::GetStaticDistortionWaterSUID() { return 0xFFFFFFFAu;
 // The numbers of the position matrices, GX_PNMTX0 to GX_PNMTX9. Only the first one is used, as lbl_80288E08.
 extern "C" const uint kPositionMatrices[10] __asm__("lbl_80288E08") = { 0, 3, 6, 9, 12, 15, 18, 21, 24, 27 };
 
+// Strings of the inline functions in x_debug.hpp. No code of this file reads them; retail has them at this place.
+extern const char lbl_80288E30[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80288E5C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80288E78[] = "Filename not saved in release builds.";
+
 // 0x80200C80 (216 bytes)
 CPS2ShadowManager::CPS2ShadowManager() {
     width = 240;
@@ -579,7 +584,6 @@ void fn_80200D58(CPS2ShadowManager* self) {
     int left, top, right, bottom;
     self->light.GetViewport(left, top, right, bottom);
     fn_8000601C(left + 4, top + 4, right - 4, bottom - 4);
-    const float depth = -0.9999995f;
     GXSetZMode(1, 7, 1);
     GXSetZCompLoc(1);
     GXSetAlphaCompare(7, 0, 0, 7, 255);
@@ -608,6 +612,7 @@ void fn_80200D58(CPS2ShadowManager* self) {
     GXSetTevColorOp(0, 0, 0, 0, 1, 0);
     GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
     GXSetChanCtrl(4, 0, 0, 0, 0, 0, 2);
+    const float depth = -0.9999995f;
     GXBegin(128, 0, 4);
     DrawRectangle(0.0f, 0.0f, 4.0f, 4.0f, depth);
     GXSetProjection(saved, 0);

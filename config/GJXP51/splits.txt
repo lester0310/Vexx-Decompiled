@@ -7757,6 +7757,7 @@ game/render_stage.cpp:
 
 game/ps2_material_and_shadow_managers.cpp:
 	.text       start:0x801FEF00 end:0x80201EE8
+	.rodata     start:0x80288CE0 end:0x80288F54
 
 game/ps2_system_install.cpp:
 	.text       start:0x80201EE8 end:0x802020CC
