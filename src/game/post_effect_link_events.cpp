@@ -1,7 +1,15 @@
 // Vexx (GJXP51) - post_effect_link_events
-// Range: 0x8005A3BC - 0x8005B6F0
+// Range: 0x8005A3BC - 0x8005B6F0. Owns .rodata 0x8025C458-0x8025C6A8. The constants after it (0x8025C6A8-0x8025C6C8) belong to
+// inline functions, one of them shared (fn_8022B8E0), so this file reads them through their labels.
 #include "game/particles_front_types.hpp"
 
+class CProperty {
+public:
+    const char* name;
+    int kind;
+    int offset;
+    const float* scale;
+};
 struct EffectColor {
     unsigned char bytes[4];
     void Set(unsigned int value) {
@@ -148,18 +156,6 @@ public:
 };
 
 extern "C" {
-extern const char lbl_8025C4A4[];
-extern const char lbl_8025C4D8[];
-extern const char lbl_8025C5C8[];
-extern const char lbl_8025C520[];
-extern const char lbl_8025C64C[];
-extern const float lbl_8025C5E8;
-extern const float lbl_8025C66C;
-extern const float lbl_8025C670;
-extern const CProperty lbl_8025C494;
-extern const CProperty lbl_8025C4C8;
-extern const CProperty lbl_8025C598;
-extern const char lbl_8025C4C4[];
 FullScreenEffect* fn_801F30B4();
 FullScreenEffect* fn_801F2440();
 FullScreenEffect* fn_801F57DC();
@@ -173,8 +169,8 @@ const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 }
 
 static inline FullScreenEffect* SuckHoleEffect(const float& strength) {
-    float least = lbl_8025C66C;
-    return fn_801F47A8(max__H1Zf_5x_stdRCX01T1_RCX01(strength, least), lbl_8025C670);
+    float least = 0.01f;
+    return fn_801F47A8(max__H1Zf_5x_stdRCX01T1_RCX01(strength, least), 5.0f);
 }
 static inline CPostProcessing* PostProcessing() {
     return static_cast<CPostProcessing*>(_s_pPostProcessing__15CPostProcessing);
@@ -185,9 +181,22 @@ static inline FullScreenEffect* ExistingFullScreenEffect(const char* name) {
 }
 
 extern "C" {
+// Constants stand in the order of the retail file: the text file properties of the event classes, each one before the functions that follow it there.
+extern const char lbl_8025C458[] = "";   // INFERRED: from a header; not used here
+extern const CProperty lbl_8025C464[3] = {
+    {"A", 4, 44, 0},
+    {"gF", 5, 48, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025C494[1] = {
+    {0, 0, 0, 0},
+};
+}
+
+extern "C" {
 // 0x8005A3BC (228 bytes): fn_8005A3BC
 void fn_8005A3BC(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
-    NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025C4A4);
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Post effect: start radial blur");
     FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
     if (!effect) {
         effect = fn_801F30B4();
@@ -203,9 +212,16 @@ void fn_8005A3BC(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
 }
 
 extern "C" {
+static inline const char* ColorKey() { return "C"; }
+extern const CProperty lbl_8025C4C8[1] = {
+    {0, 0, 0, 0},
+};
+}
+
+extern "C" {
 // 0x8005A4A0 (228 bytes): fn_8005A4A0
 void fn_8005A4A0(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
-    NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025C4D8);
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Post effect: start prism edged blur");
     FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
     if (!effect) {
         effect = fn_801F2440();
@@ -221,18 +237,38 @@ void fn_8005A4A0(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
 }
 
 extern "C" {
+extern const CProperty lbl_8025C500[2] = {
+    {"al", 13, 52, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025C520[] = "Post effect: start motion blur";
+extern const char lbl_8025C540[] = "Fred";
+extern const CProperty lbl_8025C550[4] = {
+    {"al", 13, 52, 0},
+    {"wd", 1, 56, 0},
+    {"ht", 1, 60, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025C598[3] = {
+    {"rs", 13, 56, 0},
+    {"ws", 13, 60, 0},
+    {0, 0, 0, 0},
+};
+}
+
+extern "C" {
 // 0x8005A584 (304 bytes): fn_8005A584
 void fn_8005A584(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
-    NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025C5C8);
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Post effect: start water warp");
     FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
     if (!effect) {
         effect = fn_801F57DC();
         PostProcessing()->AddFullscreenEffect(effect);
     }
     EffectVector tint = fn_8022B8E0(self->color);
-    effect->SetWarpColor(static_cast<unsigned char>(tint.x * lbl_8025C5E8),
-                              static_cast<unsigned char>(tint.y * lbl_8025C5E8),
-                              static_cast<unsigned char>(tint.z * lbl_8025C5E8));
+    effect->SetWarpColor(static_cast<unsigned char>(tint.x * 255.0f),
+                              static_cast<unsigned char>(tint.y * 255.0f),
+                              static_cast<unsigned char>(tint.z * 255.0f));
     effect->warpAmount = self->amount;
     effect->warpSpeed = self->speed;
     if (self->behind & 1)
@@ -243,9 +279,19 @@ void fn_8005A584(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
 }
 
 extern "C" {
+extern const CProperty lbl_8025C5FC[5] = {
+    {"hx", 13, 52, 0},
+    {"hy", 13, 56, 0},
+    {"di", 14, 60, 0},
+    {"T", 13, 64, 0},
+    {0, 0, 0, 0},
+};
+}
+
+extern "C" {
 // 0x8005A6B4 (360 bytes): fn_8005A6B4
 void fn_8005A6B4(CSuckHolePostEffectLinkEvent* self, PostEffectLevel* level) {
-    NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025C64C);
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Post effect: start suck-hole");
     FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
     if (!effect) {
         effect = SuckHoleEffect(self->strength);
@@ -260,6 +306,11 @@ void fn_8005A6B4(CSuckHolePostEffectLinkEvent* self, PostEffectLevel* level) {
     else
         fn_8007B568(level->postEffects, effect);
 }
+}
+
+extern "C" {
+// INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
+extern const char lbl_8025C680[] = "Blocking on an async load for CRC=%x.\n";
 }
 
 extern "C" {
@@ -329,7 +380,7 @@ extern "C" {
 // 0x8005A990 (92 bytes): fn_8005A990
 int fn_8005A990(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C464) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464) != 0) {
         result = 1;
     } else {
         result = fn_800588B4(self, parser);
@@ -456,12 +507,12 @@ extern "C" {
 int fn_8005AD04(CColorPostEffectLinkEvent* self, CPostEffectParser* parser) {
     int result = 0;
     unsigned int color = result;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C494)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C494)) {
         result = 1;
-    } else if (parser->GetNamedColor(lbl_8025C4C4, &color)) {
+    } else if (parser->GetNamedColor(ColorKey(), &color)) {
         self->color.Set(color);
         result = 1;
-    } else if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C464)) {
+    } else if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464)) {
         result = 1;
     } else {
         result = fn_800588B4(self, parser);
@@ -518,12 +569,12 @@ extern "C" {
 int fn_8005AEE4(CColorPostEffectLinkEvent* self, CPostEffectParser* parser) {
     int result = 0;
     unsigned int color = result;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C4C8)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C4C8)) {
         result = 1;
-    } else if (parser->GetNamedColor(lbl_8025C4C4, &color)) {
+    } else if (parser->GetNamedColor(ColorKey(), &color)) {
         self->color.Set(color);
         result = 1;
-    } else if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C464)) {
+    } else if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464)) {
         result = 1;
     } else {
         result = fn_800588B4(self, parser);
@@ -595,8 +646,8 @@ extern "C" {
 // 0x8005B178 (120 bytes): fn_8005B178
 int fn_8005B178(void* self, void* parser) {
     int result;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C500) != 0 ||
-        GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C464) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C500) != 0 ||
+        GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464) != 0) {
         result = 1;
     } else {
         result = fn_800588B4(self, parser);
@@ -607,7 +658,6 @@ int fn_8005B178(void* self, void* parser) {
 
 extern "C" {
 // 0x8005B1F0 (12 bytes): fn_8005B1F0
-extern const char lbl_8025C540[];
 const char* fn_8005B1F0() {
     return lbl_8025C540;
 }
@@ -659,8 +709,8 @@ extern "C" {
 // 0x8005B2FC (120 bytes): fn_8005B2FC
 int fn_8005B2FC(void* self, void* parser) {
     int result;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C550) != 0 ||
-        GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C464) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C550) != 0 ||
+        GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464) != 0) {
         result = 1;
     } else {
         result = fn_800588B4(self, parser);
@@ -720,12 +770,12 @@ extern "C" {
 int fn_8005B48C(CColorPostEffectLinkEvent* self, CPostEffectParser* parser) {
     int result = 0;
     unsigned int color = result;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C598)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C598)) {
         result = 1;
-    } else if (parser->GetNamedColor(lbl_8025C4C4, &color)) {
+    } else if (parser->GetNamedColor(ColorKey(), &color)) {
         self->color.Set(color);
         result = 1;
-    } else if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C464)) {
+    } else if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464)) {
         result = 1;
     } else {
         result = fn_800588B4(self, parser);
@@ -786,8 +836,8 @@ extern "C" {
 // 0x8005B678 (120 bytes): fn_8005B678
 int fn_8005B678(void* self, void* parser) {
     int result;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C5FC) != 0 ||
-        GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C464) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C5FC) != 0 ||
+        GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464) != 0) {
         result = 1;
     } else {
         result = fn_800588B4(self, parser);

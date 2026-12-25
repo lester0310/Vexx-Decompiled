@@ -13942,12 +13942,6 @@
    "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
   ]
  ],
- "motion_blur_render.o": [
-  [
-   "__builtin_new",
-   "__nw__FUi"
-  ]
- ],
  "prism_blur.o": [
   [
    "__builtin_new",
@@ -14013,6 +14007,10 @@
   ]
  ],
  "motion_blur_draw.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
   [
    "_._4view",
    "fn_8001166C"

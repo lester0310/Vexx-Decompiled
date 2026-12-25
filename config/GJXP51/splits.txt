@@ -636,12 +636,15 @@ game/game_controllers_front.cpp:
 
 game/game_controllers.cpp:
 	.text       start:0x80044618 end:0x80044A4C
+	.rodata     start:0x80259A10 end:0x80259A5C
 
 game/save_files_front.cpp:
 	.text       start:0x80044A4C end:0x80045EFC
 
 game/history.cpp:
 	.text       start:0x80045EFC end:0x80046F80
+	.rodata     start:0x80259CF0 end:0x80259DFC
+	.data       start:0x802A4A50 end:0x802A4A60
 
 game/scene_level_management_suite.cpp:
 	.text       start:0x80046F80 end:0x80050620
@@ -663,18 +666,22 @@ game/pre_cache_manager.cpp:
 
 game/link.cpp:
 	.text       start:0x80056184 end:0x80057438
+	.rodata     start:0x8025B124 end:0x8025B290
 
 game/link_cause.cpp:
 	.text       start:0x80057438 end:0x800578E8
+	.rodata     start:0x8025B304 end:0x8025B728
 
 game/link_conditional.cpp:
 	.text       start:0x800578E8 end:0x80058134
+	.rodata     start:0x8025B79C end:0x8025B964
 
 game/link_event.cpp:
 	.text       start:0x80058134 end:0x8005A3BC
 
 game/post_effect_link_events.cpp:
 	.text       start:0x8005A3BC end:0x8005B6F0
+	.rodata     start:0x8025C458 end:0x8025C6A8
 
 game/predefined_link_causes.cpp:
 	.text       start:0x8005B6F0 end:0x8005BD80
@@ -7622,11 +7629,8 @@ game/minigame_ai_setup.cpp:
 	.rodata     start:0x80287B80 end:0x80287B88
 
 game/motion_blur_draw.cpp:
-	.text       start:0x801F10D4 end:0x801F16C8
-
-game/motion_blur_render.cpp:
-	.text       start:0x801F16C8 end:0x801F18B4
-	.rodata     start:0x80287C44 end:0x80287C4C
+	.text       start:0x801F10D4 end:0x801F18B4
+	.rodata     start:0x80287C30 end:0x80287C78
 
 game/motion_blur.cpp:
 	.text       start:0x801F18B4 end:0x801F1A6C
@@ -7639,6 +7643,7 @@ game/prism_blur.cpp:
 
 game/radial_blur_draw.cpp:
 	.text       start:0x801F259C end:0x801F30B4
+	.rodata     start:0x80287E40 end:0x80287EA8
 
 game/radial_blur.cpp:
 	.text       start:0x801F30B4 end:0x801F3208

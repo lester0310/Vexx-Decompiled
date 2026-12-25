@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - CGameControllers: which controllers are connected, used, disabled and allowed to rumble
-// Range: 0x80044618 - 0x80044A4C
+// Range: 0x80044618 - 0x80044A4C. Owns .rodata 0x80259A10-0x80259A5C, so the constants must stay literals.
 #include "game/x_vector.hpp"
 
 // One entry of the joystick table, filled in by the platform code.
@@ -91,6 +91,9 @@ void fn_80044618(CGameControllers* self, float elapsed) {
     else
         self->activity = (5.0f - self->idleTime) / 3.0f;
 }
+
+// INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
+extern const char lbl_80259A24[] = "Blocking on an async load for CRC=%x.\n";
 
 // CGameControllers::CGameControllers
 CGameControllers* fn_80044778(CGameControllers* self) {

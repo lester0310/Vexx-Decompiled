@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Motion blur effect: drawing
-// Range: 0x801F10D4 - 0x801F16C8 (1524 bytes, 1 function)
-// Built with -mps-float.
+// Range: 0x801F10D4 - 0x801F18B4 (2016 bytes, 3 functions)
+// Built with -mps-float. Owns .rodata 0x80287C30-0x80287C78, so the constants must stay literals.
 #include "game/minigame_decls.hpp"
 
 extern "C" {
@@ -64,4 +64,85 @@ void fn_801F10D4(MotionBlurEffect* self) {
         ScreenCopies::Get()->isCurrent = 1;
     }
 }
+
+// 0x801F16C8 (452 bytes)
+void fn_801F16C8(MotionBlurEffect* self, float u0, float v0, float u1, float v1, float width, float height, float x, float y) {
+    Vertex positions[6];
+    TexCoord uvs[6];
+    VertexColor colors[6];
+    float right = x + width;
+    float bottom = y + height;
+    int white = 255;
+    unsigned char alpha = static_cast<unsigned char>(self->amount * 255.0f);
+    int count = 0;
+    positions[count].x = x;
+    positions[count].y = y;
+    positions[count].z = 1.0f;
+    uvs[count].u = u0;
+    uvs[count].v = v0;
+    colors[count].r = white;
+    colors[count].g = white;
+    colors[count].b = white;
+    colors[count].a = alpha;
+    ++count;
+    positions[count].x = right;
+    positions[count].y = y;
+    positions[count].z = 1.0f;
+    uvs[count].u = u1;
+    uvs[count].v = v0;
+    colors[count].r = white;
+    colors[count].g = white;
+    colors[count].b = white;
+    colors[count].a = alpha;
+    ++count;
+    positions[count].x = right;
+    positions[count].y = bottom;
+    positions[count].z = 1.0f;
+    uvs[count].u = u1;
+    uvs[count].v = v1;
+    colors[count].r = white;
+    colors[count].g = white;
+    colors[count].b = white;
+    colors[count].a = alpha;
+    ++count;
+    positions[count].x = x;
+    positions[count].y = y;
+    positions[count].z = 1.0f;
+    uvs[count].u = u0;
+    uvs[count].v = v0;
+    colors[count].r = white;
+    colors[count].g = white;
+    colors[count].b = white;
+    colors[count].a = alpha;
+    ++count;
+    positions[count].x = right;
+    positions[count].y = bottom;
+    positions[count].z = 1.0f;
+    uvs[count].u = u1;
+    uvs[count].v = v1;
+    colors[count].r = white;
+    colors[count].g = white;
+    colors[count].b = white;
+    colors[count].a = alpha;
+    ++count;
+    positions[count].x = x;
+    positions[count].y = bottom;
+    positions[count].z = 1.0f;
+    uvs[count].u = u0;
+    uvs[count].v = v1;
+    colors[count].r = white;
+    colors[count].g = white;
+    colors[count].b = white;
+    colors[count].a = alpha;
+    fn_80013DC0(count + 1, positions, colors, uvs, 0, 0);
+}
+
+// 0x801F188C (40 bytes)
+int fn_801F188C() {
+    Result___nw__FUi* value10 = static_cast<Result___nw__FUi*>(operator new(52));
+    return fn_801F18B4(reinterpret_cast<Argument0_fn_801F18B4*>(value10));
+}
+
+// INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
+extern const char lbl_80287C4C[] = "Blocking on an async load for CRC=%x.\n";
 }
