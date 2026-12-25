@@ -1039,7 +1039,7 @@ public:
     MorphPoints* sets;                      // 28
     MorphPoints* targets;                   // 32
 
-    CMorphTargets() : points(0), setCount(0), sets(0), targets(0) {}
+    CMorphTargets();                // inline in the file of the dynamic mesh, the only one that uses it
     virtual ~CMorphTargets();
     virtual int LoadTargetData(Iff& iff);
 };

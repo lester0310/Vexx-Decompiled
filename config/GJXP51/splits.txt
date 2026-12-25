@@ -7730,8 +7730,27 @@ game/render_stage.cpp:
 	.text       start:0x801FC1FC end:0x801FEF00
 	.rodata     start:0x80288C78 end:0x80288CE0
 
+game/ps2_material_and_shadow_managers.cpp:
+	.text       start:0x801FEF00 end:0x80201EE8
+
+game/ps2_system_install.cpp:
+	.text       start:0x80201EE8 end:0x802020CC
+	.rodata     start:0x80288F54 end:0x80288FF0
+
 game/enemies_world_combat_tail.cpp:
-	.text       start:0x801FEF00 end:0x80207978
+	.text       start:0x802020CC end:0x80204170
+	.rodata     start:0x80288FF0 end:0x802891E0
+
+game/ps2_fog_manager.cpp:
+	.text       start:0x80204170 end:0x802046AC
+	.rodata     start:0x802891E0 end:0x80289250
+
+game/dynamic_mesh_morph_targets.cpp:
+	.text       start:0x802046AC end:0x8020492C
+	.rodata     start:0x80289250 end:0x80289300
+
+game/alpha_and_video_managers.cpp:
+	.text       start:0x8020492C end:0x80207978
 
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90

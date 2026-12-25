@@ -1,8 +1,8 @@
 ---
 unit: game/enemies_world_combat_tail
-symbol: enemies_world_combat_tail (0x801FEF00-0x80207978)
-status: pending
-score: 115/120
+symbol: enemies_world_combat_tail (0x802020CC-0x80204170)
+status: near-match (code and .rodata exact, vtable blocks the link)
+score: 18/18
 updated: 2026-12-24
 levers: [volatile-index, inline-setter-constants, stale-prototype, explicit-count-expression]
 ---
@@ -78,3 +78,8 @@ coordinating session under the delegated authority, for exactly these four funct
 ## Sources
 
 - `src/game/camera_behavior_follow.cpp`, `fn_80216BA4`: sister function of `SetTarget` (`edges[5]`, division by 2.0f).
+
+- 2026-12-24: split into six units by the strings of the shared headers: `ps2_material_and_shadow_managers` (34/36), `ps2_system_install` (7/7), this unit, `ps2_fog_manager` (10/10), `dynamic_mesh_morph_targets` (2/2) and
+  `alpha_and_video_managers` (44/47). This unit is now the dynamic mesh, 0x802020CC-0x80204170, 18/18, complete, and owns .rodata 0x80288FF0-0x802891E0. It keeps its name because the approved assembly exceptions are recorded for this file.
+
+- 2026-12-24: NOT promoted. With our object the image differs: undefined `__pure_virtual`, two vtable copies and a separate copy of `~CSkinnedMeshResource` (linkonce, 140 bytes). Next step: make the unit own its vtable data range, or declare the class so that this file does not write the vtable, then promote.

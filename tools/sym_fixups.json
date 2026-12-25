@@ -723,7 +723,7 @@
    "fn_80050530"
   ]
  ],
- "enemies_world_combat_tail.o": [
+ "ps2_material_and_shadow_managers.o": [
   [
    "_._11CPS2Texture",
    "fn_802003B0"
@@ -825,9 +825,217 @@
    "fn_80201E54"
   ],
   [
+   "Render__C17DynamicMeshClienti",
+   "fn_80203F88"
+  ],
+  [
+   "ActivateMaterial__16CMaterialManageriifPC10CAnimTimer",
+   "fn_80074EC0"
+  ],
+  [
+   "AllocRenderTargetTexture__16CMaterialManager",
+   "fn_800740E4"
+  ],
+  [
+   "ComputeSortKey__13CBaseMaterial",
+   "fn_80074C94"
+  ],
+  [
+   "DeleteTexture__16CMaterialManageri",
+   "fn_800755B4"
+  ],
+  [
+   "FindTextureSlot__16CMaterialManager",
+   "fn_800753E0"
+  ],
+  [
+   "FlushMaterialsMarkedAsKilled__16CMaterialManageri",
+   "fn_80072A70"
+  ],
+  [
+   "HandleEndOfFrame__16CMaterialManager",
+   "fn_800756F8"
+  ],
+  [
+   "Light__16CMaterialManagerPC7matrix49mesh_type",
+   "fn_800756DC"
+  ],
+  [
+   "LoadCasterShader__16CMaterialManagerUx9mesh_type",
+   "fn_800756CC"
+  ],
+  [
+   "LoadShader__16CMaterialManagerUx9mesh_type",
+   "fn_800756C0"
+  ],
+  [
+   "LoadShadowedShader__16CMaterialManagerUx9mesh_type",
+   "fn_800756D4"
+  ],
+  [
+   "Load__12CBaseTexturePCci",
+   "CBaseTexture::Load"
+  ],
+  [
+   "Load__13CBaseMaterialR3IffiiPCi9mesh_type",
+   "fn_80072678"
+  ],
+  [
+   "Load__16CBaseRenderStageR3IffiiPCi9mesh_type",
+   "fn_8007244C"
+  ],
+  [
+   "OverrideShaderOnSkybox__16CMaterialManageri",
+   "fn_800756C8"
+  ],
+  [
+   "PostActivate__16CMaterialManager",
+   "fn_800756E8"
+  ],
+  [
+   "PreActivate__16CMaterialManager",
+   "fn_800756E4"
+  ],
+  [
+   "ReferenceTexture__16CMaterialManageri",
+   "fn_80075698"
+  ],
+  [
+   "SetDefault__13CBaseMaterial",
+   "fn_8007283C"
+  ],
+  [
+   "SetTextureIndex__13CBaseMaterialiii",
+   "fn_80074BBC"
+  ],
+  [
+   "UpdateMaterial__16CMaterialManageriifPC10CAnimTimer",
+   "fn_80074FD0"
+  ],
+  [
+   "_._12CBaseTexture",
+   "fn_80071464"
+  ],
+  [
+   "_._13CBaseMaterial",
+   "fn_80074A20"
+  ],
+  [
+   "_._14CShadowManager",
+   "fn_802185A8"
+  ],
+  [
+   "_._16CBaseRenderStage",
+   "fn_80074838"
+  ],
+  [
+   "_._16CMaterialManager",
+   "fn_80074CA0"
+  ],
+  [
+   "_._8x_bitmap",
+   "fn_80134084"
+  ],
+  [
+   "__12CBaseTextureP13CMeshResource",
+   "fn_80074588"
+  ],
+  [
+   "__12CBaseTextureP8x_bitmap",
+   "fn_800745F4"
+  ],
+  [
+   "__13CBaseMateriali",
+   "fn_800749A0"
+  ],
+  [
+   "__14CShadowManager",
+   "fn_80216AD0"
+  ],
+  [
+   "__16CBaseRenderStage",
+   "fn_80074804"
+  ],
+  [
+   "__16CMaterialManager",
+   "fn_80072914"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ],
+  [
+   "__eq__C13CBaseMaterialRC13CBaseMaterial",
+   "fn_80074AF4"
+  ],
+  [
+   "__eq__C16CBaseRenderStageRC16CBaseRenderStage",
+   "fn_800748F8"
+  ],
+  [
+   "_vt.11CPS2Texture",
+   "lbl_802D20E0"
+  ],
+  [
+   "_vt.12CPS2Material",
+   "lbl_802D2068"
+  ],
+  [
+   "_vt.15CPS2RenderStage",
+   "lbl_802D20A8"
+  ],
+  [
+   "_vt.17CPS2ShadowManager",
+   "lbl_802D2108"
+  ],
+  [
+   "_vt.19CPS2MaterialManager",
+   "lbl_802D1FC0"
+  ],
+  [
+   "sym_x_bitmap_SetupBitmap",
+   "x_bitmap::SetupBitmap"
+  ]
+ ],
+ "ps2_system_install.o": [
+  [
+   "__19CPS2MaterialManager",
+   "fn_8020072C"
+  ],
+  [
    "sym_CSystem_Install",
    "CSystem::Install"
   ],
+  [
+   "InstallSkinFifo",
+   "fn_80203EFC"
+  ],
+  [
+   "KillSkinFifo",
+   "fn_80203F48"
+  ],
+  [
+   "__14CPS2FogManager",
+   "fn_80204170"
+  ],
+  [
+   "__25CPS2StreamingVideoManager",
+   "fn_80205198"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "_vt.16CPS2AlphaManager",
+   "lbl_802D23C0"
+  ]
+ ],
+ "enemies_world_combat_tail.o": [
   [
    "_._20CDynamicMeshResource",
    "fn_802020CC"
@@ -852,6 +1060,48 @@
    "Render__C17DynamicMeshClienti",
    "fn_80203F88"
   ],
+  [
+   "DeferredAllocMatrices__16CMaterialManageri",
+   "fn_800750FC"
+  ],
+  [
+   "_._12MorphHandles",
+   "fn_0x8022A05C"
+  ],
+  [
+   "_._17CMeshResourceBase",
+   "fn_800FBBE4"
+  ],
+  [
+   "_._9CSkeleton",
+   "fn_800F413C"
+  ],
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ],
+  [
+   "_vt.13CMorphTargets",
+   "lbl_802D23A0"
+  ],
+  [
+   "_vt.20CDynamicMeshResource",
+   "lbl_802D2300"
+  ],
+  [
+   "_vt.20CSkinnedMeshResource",
+   "lbl_802D2320"
+  ],
+  [
+   "sym_CMeshResource___ct",
+   "CMeshResource::__ct"
+  ]
+ ],
+ "ps2_fog_manager.o": [
   [
    "__14CPS2FogManager",
    "fn_80204170"
@@ -893,12 +1143,28 @@
    "fn_8020467C"
   ],
   [
-   "LoadTargetData__13CMorphTargetsR3Iff",
-   "fn_802046AC"
+   "_._11CFogManager",
+   "fn_80126558"
   ],
   [
-   "_._13CMorphTargets",
-   "fn_802048A8"
+   "__11CFogManager",
+   "fn_80126488"
+  ],
+  [
+   "_vt.14CPS2FogManager",
+   "lbl_802D2340"
+  ]
+ ],
+ "morph_targets.o": [
+  [
+   "CPrecisePathFollower__IsEmpty",
+   "CPrecisePathFollower::IsEmpty"
+  ]
+ ],
+ "alpha_and_video_managers.o": [
+  [
+   "SetupLights__19CPS2MaterialManagerPC6Matrixi",
+   "fn_80200B18"
   ],
   [
    "SetPresentMode__25CPS2StreamingVideoManageri",
@@ -1081,252 +1347,32 @@
    "fn_8020779C"
   ],
   [
-   "ActivateMaterial__16CMaterialManageriifPC10CAnimTimer",
-   "fn_80074EC0"
-  ],
-  [
-   "AllocRenderTargetTexture__16CMaterialManager",
-   "fn_800740E4"
-  ],
-  [
-   "ComputeSortKey__13CBaseMaterial",
-   "fn_80074C94"
-  ],
-  [
-   "DeferredAllocMatrices__16CMaterialManageri",
-   "fn_800750FC"
-  ],
-  [
-   "DeleteTexture__16CMaterialManageri",
-   "fn_800755B4"
-  ],
-  [
-   "FindTextureSlot__16CMaterialManager",
-   "fn_800753E0"
-  ],
-  [
-   "FlushMaterialsMarkedAsKilled__16CMaterialManageri",
-   "fn_80072A70"
-  ],
-  [
-   "HandleEndOfFrame__16CMaterialManager",
-   "fn_800756F8"
-  ],
-  [
-   "Light__16CMaterialManagerPC7matrix49mesh_type",
-   "fn_800756DC"
-  ],
-  [
-   "LoadCasterShader__16CMaterialManagerUx9mesh_type",
-   "fn_800756CC"
-  ],
-  [
-   "LoadShader__16CMaterialManagerUx9mesh_type",
-   "fn_800756C0"
-  ],
-  [
-   "LoadShadowedShader__16CMaterialManagerUx9mesh_type",
-   "fn_800756D4"
-  ],
-  [
-   "Load__12CBaseTexturePCci",
-   "CBaseTexture::Load"
-  ],
-  [
-   "Load__13CBaseMaterialR3IffiiPCi9mesh_type",
-   "fn_80072678"
-  ],
-  [
-   "Load__16CBaseRenderStageR3IffiiPCi9mesh_type",
-   "fn_8007244C"
-  ],
-  [
-   "OverrideShaderOnSkybox__16CMaterialManageri",
-   "fn_800756C8"
-  ],
-  [
-   "PostActivate__16CMaterialManager",
-   "fn_800756E8"
-  ],
-  [
    "PostRender__22CStreamingVideoManager",
    "fn_80084594"
-  ],
-  [
-   "PreActivate__16CMaterialManager",
-   "fn_800756E4"
   ],
   [
    "PreRender__22CStreamingVideoManager",
    "fn_80084590"
   ],
   [
-   "ReferenceTexture__16CMaterialManageri",
-   "fn_80075698"
-  ],
-  [
-   "SetDefault__13CBaseMaterial",
-   "fn_8007283C"
-  ],
-  [
-   "SetTextureIndex__13CBaseMaterialiii",
-   "fn_80074BBC"
-  ],
-  [
-   "UpdateMaterial__16CMaterialManageriifPC10CAnimTimer",
-   "fn_80074FD0"
-  ],
-  [
-   "_._11CFogManager",
-   "fn_80126558"
-  ],
-  [
-   "_._12CBaseTexture",
-   "fn_80071464"
-  ],
-  [
-   "_._12MorphHandles",
-   "fn_0x8022A05C"
-  ],
-  [
-   "_._13CBaseMaterial",
-   "fn_80074A20"
-  ],
-  [
-   "_._14CShadowManager",
-   "fn_802185A8"
-  ],
-  [
-   "_._16CBaseRenderStage",
-   "fn_80074838"
-  ],
-  [
-   "_._16CMaterialManager",
-   "fn_80074CA0"
-  ],
-  [
-   "_._17CMeshResourceBase",
-   "fn_800FBBE4"
-  ],
-  [
-   "_._17CMorphTargetsBase",
-   "fn_800FC824"
-  ],
-  [
    "_._22CStreamingVideoManager",
    "fn_80084310"
-  ],
-  [
-   "_._8x_bitmap",
-   "fn_80134084"
-  ],
-  [
-   "_._9CSkeleton",
-   "fn_800F413C"
-  ],
-  [
-   "__11CFogManager",
-   "fn_80126488"
-  ],
-  [
-   "__12CBaseTextureP13CMeshResource",
-   "fn_80074588"
-  ],
-  [
-   "__12CBaseTextureP8x_bitmap",
-   "fn_800745F4"
-  ],
-  [
-   "__13CBaseMateriali",
-   "fn_800749A0"
-  ],
-  [
-   "__14CShadowManager",
-   "fn_80216AD0"
-  ],
-  [
-   "__16CBaseRenderStage",
-   "fn_80074804"
-  ],
-  [
-   "__16CMaterialManager",
-   "fn_80072914"
   ],
   [
    "__22CStreamingVideoManager",
    "fn_800842C8"
   ],
   [
-   "__builtin_new",
-   "__nw__FUi"
-  ],
-  [
    "__builtin_vec_new",
    "__nwa__FUiPCci"
-  ],
-  [
-   "__eq__C13CBaseMaterialRC13CBaseMaterial",
-   "fn_80074AF4"
-  ],
-  [
-   "__eq__C16CBaseRenderStageRC16CBaseRenderStage",
-   "fn_800748F8"
-  ],
-  [
-   "_vt.11CPS2Texture",
-   "lbl_802D20E0"
-  ],
-  [
-   "_vt.12CPS2Material",
-   "lbl_802D2068"
-  ],
-  [
-   "_vt.13CMorphTargets",
-   "lbl_802D23A0"
-  ],
-  [
-   "_vt.14CPS2FogManager",
-   "lbl_802D2340"
-  ],
-  [
-   "_vt.15CPS2RenderStage",
-   "lbl_802D20A8"
-  ],
-  [
-   "_vt.16CPS2AlphaManager",
-   "lbl_802D23C0"
-  ],
-  [
-   "_vt.17CPS2ShadowManager",
-   "lbl_802D2108"
-  ],
-  [
-   "_vt.19CPS2MaterialManager",
-   "lbl_802D1FC0"
-  ],
-  [
-   "_vt.20CDynamicMeshResource",
-   "lbl_802D2300"
-  ],
-  [
-   "_vt.20CSkinnedMeshResource",
-   "lbl_802D2320"
   ],
   [
    "_vt.25CPS2StreamingVideoManager",
    "lbl_802D23E0"
   ],
   [
-   "sym_CMeshResource___ct",
-   "CMeshResource::__ct"
-  ],
-  [
    "sym_CStreamingVideoManager_SetPresentMode",
    "CStreamingVideoManager::SetPresentMode"
-  ],
-  [
-   "sym_x_bitmap_SetupBitmap",
-   "x_bitmap::SetupBitmap"
   ]
  ],
  "scene_post_processing_sounds_suite.o": [
@@ -3433,10 +3479,26 @@
    "erase__41CInlineList<6CActor,18CActorSiblingLinks>FP6CActorb"
   ]
  ],
- "morph_targets.o": [
+ "dynamic_mesh_morph_targets.o": [
   [
-   "CPrecisePathFollower__IsEmpty",
-   "CPrecisePathFollower::IsEmpty"
+   "LoadTargetData__13CMorphTargetsR3Iff",
+   "fn_802046AC"
+  ],
+  [
+   "_._13CMorphTargets",
+   "fn_802048A8"
+  ],
+  [
+   "_._17CMorphTargetsBase",
+   "fn_800FC824"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ],
+  [
+   "_vt.13CMorphTargets",
+   "lbl_802D23A0"
   ]
  ],
  "mesh_resource_time_events.o": [
