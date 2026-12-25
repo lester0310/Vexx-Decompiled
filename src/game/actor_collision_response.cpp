@@ -591,6 +591,11 @@ struct UpdateState {
     vector3 m_push;        // 28: the direction
     float m_pushLength;    // 40
 };
+// The move of one push. Nothing reads it after it is written. The stack shows 16 bytes, of which only the vector is written. INFERRED
+struct PushRecord {
+    vector3 m_move;
+    float m_unknown12;
+};
 struct UpdateCounters {
     char unknown0[24];
     int m_actors; // 24
@@ -641,7 +646,8 @@ void CActor::Update(float time) {
         if (square <= 0.001f)
             s_update.m_isPushed = 0;
         else {
-            vector3 push(0.0f, 0.0f, 0.0f);
+            PushRecord push;
+            push.m_move.Set(0.0f, 0.0f, 0.0f);
             s_update.m_pushLength = x_sqrt__Ff(square);
             s_update.m_push = m_vector296;
             s_update.m_push *= 1.0f / s_update.m_pushLength;
@@ -650,7 +656,7 @@ void CActor::Update(float time) {
             if (along < 0.0f)
                 EditMove() -= s_update.m_push * along;
             m_vector296 = s_update.m_push * s_update.m_pushLength;
-            push = m_vector296;
+            push.m_move = m_vector296;
             EditMove() += m_vector296;
             m_vector296.SetAll(0.0f);
         }
