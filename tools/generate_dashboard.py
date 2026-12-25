@@ -17,6 +17,7 @@ Adds (2026-12-25):
   - Naming phase: main panel of the overview and a tab with the new names
     (see tools/naming_progress.py). The decompilation figures are below it, smaller.
   - The pending tab lists the open functions; the map and the areas show names
+  - History tab with a time slider (see tools/dashboard_history.py)
 """
 import argparse
 import datetime
@@ -28,6 +29,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import dashboard_history  # noqa: E402
 from naming_progress import STEPS, read_naming, readable  # noqa: E402
 from readme_progress import update_readme_file  # noqa: E402
 
@@ -158,8 +160,8 @@ def band_color(status, fuzzy):
 
 
 def floor_percent(value):
-    """99.997 is shown as 99.99, never as 100."""
-    return "{:.2f}%".format(int(value * 100) / 100)
+    """Two decimals, but 99.997 is shown as 99.99, never as 100."""
+    return "{:.2f}%".format(value if value >= 100 else min(value, 99.99))
 
 
 def build_open(units, statuses):
@@ -598,7 +600,7 @@ function posBar(start,end,ss,se){
  return '<div class="tip-posbar" title="Position in the full code address space"><span style="left:'+left.toFixed(1)+'%;width:'+Math.max(width,1.5).toFixed(1)+'%"></span></div>';
 }
 const kb=n=>n>=1048576?(n/1048576).toFixed(2)+' MB':n>=1024?(n/1024).toFixed(1)+' KB':n+' B';
-document.querySelectorAll('.map-section').forEach(function(g){
+document.querySelectorAll('#map .map-section').forEach(function(g){
  const d=g.dataset;
  g.addEventListener('mousemove',function(e){
   const num=d.key==='other'?'OTHER':('AREA '+d.key.slice(4));
@@ -643,7 +645,7 @@ themeButton.addEventListener('click',()=>setTheme(document.documentElement.datas
 TEMPLATE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vexx decompilation status</title><link rel="stylesheet" href="dashboard.css"></head><body><div class="shell"><header class="topbar"><div class="brand"><div class="brand-mark" aria-hidden="true">V</div><div><h1>Vexx decompilation</h1><p class="subtitle"><span class="eyebrow">Retail build · GJXP51</span> <span class="eyebrow">Generated @@GENERATED@@ · report @@REPORT_TIME@@</span></p></div></div><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme">Dark theme</button></header>
-<nav class="nav" role="tablist" aria-label="Dashboard sections"><a id="tab-overview" role="tab" aria-controls="overview" aria-selected="true" href="#overview">Overview</a><a id="tab-naming" role="tab" aria-controls="naming" aria-selected="false" tabindex="-1" href="#naming">Names</a><a id="tab-map" role="tab" aria-controls="map" aria-selected="false" tabindex="-1" href="#map">Progress map</a><a id="tab-spans" role="tab" aria-controls="spans" aria-selected="false" tabindex="-1" href="#spans">Areas</a><a id="tab-source-units" role="tab" aria-controls="source-units" aria-selected="false" tabindex="-1" href="#source-units">Game units</a><a id="tab-pending" role="tab" aria-controls="pending" aria-selected="false" tabindex="-1" href="#pending">Open functions</a><a id="tab-evidence" role="tab" aria-controls="evidence" aria-selected="false" tabindex="-1" href="#evidence">Evidence</a></nav>
+<nav class="nav" role="tablist" aria-label="Dashboard sections"><a id="tab-overview" role="tab" aria-controls="overview" aria-selected="true" href="#overview">Overview</a><a id="tab-naming" role="tab" aria-controls="naming" aria-selected="false" tabindex="-1" href="#naming">Names</a><a id="tab-history" role="tab" aria-controls="history" aria-selected="false" tabindex="-1" href="#history">History</a><a id="tab-map" role="tab" aria-controls="map" aria-selected="false" tabindex="-1" href="#map">Progress map</a><a id="tab-spans" role="tab" aria-controls="spans" aria-selected="false" tabindex="-1" href="#spans">Areas</a><a id="tab-source-units" role="tab" aria-controls="source-units" aria-selected="false" tabindex="-1" href="#source-units">Game units</a><a id="tab-pending" role="tab" aria-controls="pending" aria-selected="false" tabindex="-1" href="#pending">Open functions</a><a id="tab-evidence" role="tab" aria-controls="evidence" aria-selected="false" tabindex="-1" href="#evidence">Evidence</a></nav>
 <main>@@BANNERS@@
 <section id="overview">
 @@NAMING_OVERVIEW@@
@@ -665,6 +667,7 @@ TEMPLATE = """<!doctype html>
 
 </section>
 @@NAMING_SECTION@@
+@@HISTORY_SECTION@@
 <section id="map"><div class="section-heading"><h2>Progress map</h2><div class="map-switch" role="group" aria-label="What the map shows"><button type="button" data-map="names" aria-pressed="true">Names</button><button type="button" data-map="code" aria-pressed="false">Matched code</button></div></div>
 <p class="section-copy">The square is the code of the whole game image. The size of a section is its share of the code, and its fill rises from the bottom with the progress: functions that have a name, or code bytes that match retail. Point at a section for its figures. The gray section holds the units outside the ten areas.</p>
 <div class="panel"><div class="map-scroll" data-map-view="names">@@MAP_NAMES@@</div><div class="map-scroll" data-map-view="code" hidden>@@MAP_SVG@@</div></div></section>
@@ -690,7 +693,8 @@ TEMPLATE = """<!doctype html>
 <script>@@MAIN_SCRIPT@@</script>
 <div id="map-tip" class="map-tip" hidden></div>
 <script>@@MAP_SCRIPT@@</script>
-<script>@@NAMING_SCRIPT@@</script></body></html>"""
+<script>@@NAMING_SCRIPT@@</script>
+<script>@@HISTORY_SCRIPT@@</script></body></html>"""
 
 CSS = """:root{color-scheme:light;--bg:#f4f6fb;--surface:#fff;--text:#191c22;--muted:#555f70;--border:#dfe3eb;--accent:#345f9c;--accent-soft:#e7efff;--shadow:0 1px 3px #172b4d0b,0 5px 18px #172b4d0a;--bar:#e5e9f0;--warning:#fff7e5;--warning-border:#e7bd5e}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#111318;--surface:#1b1e24;--text:#e3e2e9;--muted:#c1c6d1;--border:#343943;--accent:#a9c7ff;--accent-soft:#28364d;--shadow:0 2px 10px #0003;--bar:#353943;--warning:#342b1b;--warning-border:#ad8340}
@@ -857,6 +861,8 @@ def main():
                .replace("@@NAMING_OVERVIEW@@", naming_overview(naming, history))
                .replace("@@NAMING_SECTION@@", naming_section(naming))
                .replace("@@NAMING_SCRIPT@@", NAMING_SCRIPT)
+               .replace("@@HISTORY_SECTION@@", dashboard_history.SECTION.replace("@@HISTORY_MAP@@", map_svg))
+               .replace("@@HISTORY_SCRIPT@@", dashboard_history.SCRIPT)
                .replace("@@GENERATED@@", esc(generated))
                .replace("@@REPORT_TIME@@", esc(timestamp(REPORT)))
                .replace("@@BANNERS@@", build_banners(dol_ok, stale))
@@ -887,9 +893,10 @@ def main():
                .replace("@@PENDING_SECTION@@", open_section(*build_open(units, statuses)))
                .replace("@@EVIDENCE_LINKS@@", evidence_links()))
     OUTPUT.write_text(content, encoding="utf-8")
-    CSS_OUTPUT.write_text(CSS, encoding="utf-8")
+    CSS_OUTPUT.write_text(CSS + dashboard_history.CSS.lstrip("\n"), encoding="utf-8")
     DATA_OUTPUT.write_text("window.DASHBOARD_UNITS=" + json.dumps(unit_data, ensure_ascii=False, separators=(",", ":")) + ";\n"
                            + "window.DASHBOARD_SPAN_TRENDS=" + json.dumps(span_trends, separators=(",", ":")) + ";\n"
+                           + "window.DASHBOARD_HISTORY=" + json.dumps(dashboard_history.compact(history), separators=(",", ":")) + ";\n"
                            + "window.DASHBOARD_NAMES=" + json.dumps(naming["rows"], ensure_ascii=False, separators=(",", ":")) + ";\n",
                            encoding="utf-8")
     print("Generated {} ({} reported game units)".format(OUTPUT, len(units)))

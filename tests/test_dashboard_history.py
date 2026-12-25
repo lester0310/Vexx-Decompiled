@@ -1,0 +1,30 @@
+"""Snapshots of dashboard-history.jsonl as the History tab shows them."""
+import os
+import sys
+import unittest
+
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "tools"))
+from dashboard_history import compact  # noqa: E402
+
+OLD = {"time": "2026-12-19 06:46 UTC", "matching_units": 1, "total_units": 4, "matched_bytes": 30, "total_bytes": 100,
+       "functions_matched": 3, "functions_total": 9, "spans": {"1": [10, 40], "2": [5, 20]}}
+NEW = dict(OLD, time="2026-12-25 17:02 UTC", functions_named=5, functions_nameable=12)
+
+
+class DashboardHistoryTests(unittest.TestCase):
+    def test_sorted_with_iso_times(self):
+        self.assertEqual([r["t"] for r in compact([NEW, OLD])], ["2026-12-19T06:46Z", "2026-12-25T17:02Z"])
+
+    def test_code_outside_the_areas_is_the_rest(self):
+        self.assertEqual(compact([OLD])[0]["s"][0], [15, 40])
+
+    def test_old_snapshots_have_no_names(self):
+        self.assertIsNone(compact([OLD])[0]["n"])
+        self.assertEqual(compact([NEW])[0]["n"], [5, 12])
+
+    def test_incomplete_lines_are_skipped(self):
+        self.assertEqual(compact([{"time": "2026-12-19 06:46 UTC"}]), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
