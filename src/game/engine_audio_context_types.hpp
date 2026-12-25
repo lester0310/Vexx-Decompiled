@@ -6,9 +6,10 @@
 
 typedef x_std::vector<int> IntVector;  // elements of 4 bytes
 struct Item16 { int a, b, c, d; };
+extern "C" const float lbl_8026E140;  // 0.0f, in the .rodata of the file that made this shared inline copy
 struct Vector3 {
     float x, y, z;
-    Vector3() { x = y = z = 0.0f; }
+    Vector3() { x = y = z = lbl_8026E140; }
 };
 struct VectorPair { Vector3 first, second; };
 class InPlace;

@@ -635,7 +635,8 @@ void* fn_80248AA8(void* self, const char* name) { return Find__20CNamedItemSearc
 
 extern "C" {
 // 0x80248AC8 (32 bytes): fn_80248AC8
-void* fn_80248AC8(void* self, const char* name) { return Find__20CNamedItemSearchTreeFPCc(self, name); }
+void* Remove__20CNamedItemSearchTreeFPCc(void* self, const char* name);
+void* fn_80248AC8(void* self, const char* name) { return Remove__20CNamedItemSearchTreeFPCc(self, name); }
 }
 
 extern "C" {
@@ -668,7 +669,8 @@ int fn_80248B94(Argument0_fn_80248B94* argument0, int argument1) {
 
 extern "C" {
 // 0x80248BD8 (32 bytes): fn_80248BD8
-void* fn_80248BD8(void* self, const char* name) { return Find__20CNamedItemSearchTreeFPCc(self, name); }
+void* fn_8012F5F0(void* self, const char* name);
+void* fn_80248BD8(void* self, const char* name) { return fn_8012F5F0(self, name); }
 }
 
 extern "C" {
