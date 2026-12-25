@@ -64,6 +64,18 @@ Further full-screen effects and the sound manager. Range 0x8007C52C-0x80080610. 
     (23 at best, 201 instructions: its own vtable store stays, all 1680 orders tried). `flow.c` removes that first store only if no conflicting load stands between the two; with 3, 3 and 0.03 as parameters it is removed, but 0.03 is then
     loaded before the base constructor (32).
   - Next: a form where the vtable store comes after the inlined constants without a first store. The PS2 constructor has one vtable store, before the members, and no trace of a class in between.
+- 2026-12-24 (Fable pass, match/fable-warp): open `fn_8007DE70` (36 of 198, source not changed). Both scheduler dumps read (`-dS -dR -fsched-verbose-6`; `=N` is refused), several thousand orders of a standalone model compiled (not the unit).
+  - Second pass on the plain stream (current source): every constant has its own register, so there are no hard-register dependences; all stores have priority 7 and come after all `li`. It cannot give the retail order.
+  - Retail reuses registers: `r9` for 3 and the vtable, `r0` for 16 and 255, `r11` for 9 and 64, `r10` for 4 and 128, `f0` for both floats. So the FIRST pass already issued the six integer stores before those four constants were
+    loaded, and `stfs 56` before the load of 0.5. The retail order is consistent as the output of the first pass that the second pass leaves alone.
+  - `rank_for_schedule` before reload, second rule after priority: the instruction that ends a register's life goes first (`INSN_REG_WEIGHT`). Retail has `stw 40, 48, 52` before `stw 36, 44`, `stw 72` before `stw 68` and
+    `stfs 108` before `stfs 104`: in the original stream columns came before rows, pointColumns before pointRows, depth before oldTarget and speedScaleX before speedScaleY. That is the PS2 declaration order, not the order in the source now.
+  - The separate `lis` for 0.5 beside `lis r27` is also there in the plain form (insn 818 and 96), so it does not prove an inlined body. What needs one: the load of 0.03 waits for `stw 60` although its `lis` is issued early.
+    `alias.c`: a constant load without the unchanging flag has no `MEM_SCALAR_P` either, so it depends on every earlier store through `this`; no form of member store avoids that for the vtable store.
+  - Model (`build/tmp/warp/h/harness.py`: plain struct, vtable pointer as a member that can stand anywhere, inline `Init()`, optional plain part before and after): hill climb over the order and the cut points, order of the
+    29 instructions only: PS2 order with the vtable store first 28, best found 10 to 12 (vtable store after amount and oldTarget). No order gave 0, so one inline body with both loads is not the original shape.
+  - Still open: the vtable chain is issued after `li 0` and `li 255` in retail, so its priority is below 9, and `stb 100/101/102` and `stw 68` come after the load of 0.5. Next: a model with the priority of each instruction as the
+    unknown (solve for the dependence sets from the retail order of each unit, `iu` and `lsu` apart), then look for the C++ shape that gives these sets; candidates are two inline bodies (integers, then the rest) around the vtable store.
 
 ## Blockers
 
