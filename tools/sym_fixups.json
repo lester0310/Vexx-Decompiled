@@ -1555,32 +1555,92 @@
  ],
  "scene_materials_navigation_suite.o": [
   [
-   "sym_CAmbientVolumeManager_DefaultVolume",
+   "__13CLightManager",
+   "fn_800708D8"
+  ],
+  [
+   "Reset__13CLightManager",
+   "fn_800709E0"
+  ],
+  [
+   "_._13CLightManager",
+   "fn_80070AF8"
+  ],
+  [
+   "SetPosition__13CLightManager",
+   "fn_80070B74"
+  ],
+  [
+   "SetLights__13CLightManager",
+   "fn_80070B78"
+  ],
+  [
+   "SetMeshType__13CLightManager",
+   "fn_80070B7C"
+  ],
+  [
+   "Update__13CLightManager",
+   "fn_80070B80"
+  ],
+  [
+   "GetLights__13CLightManager",
+   "fn_80070B84"
+  ],
+  [
+   "DefaultVolume__13CLightManageri",
    "CAmbientVolumeManager::DefaultVolume"
   ],
   [
-   "sym_CBaseTexture_Load",
-   "CBaseTexture::Load"
+   "_._11CVolumeNode",
+   "fn_80070C20"
   ],
   [
-   "sym_CBaseTextureStage_Load",
-   "CBaseTextureStage::Load"
+   "CreateByParsing__9CMaterialR15CTextFileParser",
+   "fn_80070C98"
   ],
   [
-   "sym_CMaterialManager_LoadImageFile",
-   "CMaterialManager::LoadImageFile"
+   "_._9CMaterial",
+   "fn_80070EEC"
   ],
   [
-   "sym_CMaterialManager_SetupDefaultMaterial",
-   "CMaterialManager::SetupDefaultMaterial"
+   "__9CMaterialPCc",
+   "fn_80070F60"
   ],
   [
-   "sym_CMaterialManager_DeferredPreRender",
-   "CMaterialManager::DeferredPreRender"
+   "ParseProperty__9CMaterialR15CTextFileParser",
+   "fn_80070FE4"
   ],
   [
-   "sym_CMaterialManager_DeleteMaterial",
-   "CMaterialManager::DeleteMaterial"
+   "Apply__9CMaterialR6CActorT1",
+   "fn_80071034"
+  ],
+  [
+   "Apply2__9CMaterialRC6CActorR6CActor",
+   "fn_80071038"
+  ],
+  [
+   "__10CMaterials",
+   "fn_80071118"
+  ],
+  [
+   "_._10CMaterials",
+   "fn_8007114C"
+  ],
+  [
+   "__Q25x_std14materials_baseRCQ25x_std9allocator",
+   "fn_8022DC90"
+  ],
+  [
+   "_._Q25x_std14materials_base",
+   "fn_8022DBF4"
+  ],
+  [
+   "_vt.13CLightManager",
+   "lbl_802A9C08"
+  ],
+  [
+   "_vt.9CMaterial",
+   "lbl_802A9C50"
   ]
  ],
  "bosses_yabu_final_encounter.o": [
