@@ -5871,31 +5871,7 @@
    "push_back__Q25x_std68vector<P16CVexxTextMessage,Q25x_std30allocator<P16CVexxTextMessage>>FRCP16CVexxTextMessage"
   ]
  ],
- "engine_camera_mesh_transform_suite.o": [
-  [
-   "sym_ActorOfPointer",
-   "__opP6CActor__Ct8safe_ptr1Z6CActor"
-  ],
-  [
-   "erase__Q25x_stdt4list2ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoZQ25x_stdt9allocator1ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoGQ35x_stdt4list2ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoZQ25x_stdt9allocator1ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfo8iterator",
-   "erase__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>FQ35x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>8iterator"
-  ],
-  [
-   "sym_ReduceNearbyActors",
-   "Reduce__52CActorInfoList<6CActor,Q27CPortal16CNearbyActorInfo>Fv"
-  ],
-  [
-   "sym_ReservePartInfos",
-   "reserve__Q25x_std86vector<Q214CCollisionPart9CPartInfo,Q25x_std39allocator<Q214CCollisionPart9CPartInfo>>FUi"
-  ],
-  [
-   "sym_PushPartInfo",
-   "push_back__Q25x_std86vector<Q214CCollisionPart9CPartInfo,Q25x_std39allocator<Q214CCollisionPart9CPartInfo>>FRCQ214CCollisionPart9CPartInfo"
-  ],
-  [
-   "Negate__10quaternion",
-   "quaternion::Negate"
-  ],
+ "actor_inlines.o": [
   [
    "Actor__t10CActorList1Z7CRegionRCQ35x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor14const_iterator",
    "Actor__20CActorList<7CRegion>FRCQ35x_std66list<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>14const_iterator"
@@ -5921,18 +5897,6 @@
    "fn_8023F010"
   ],
   [
-   "find__H2ZPPC6CLevelZPC6CLevel_5x_stdX01X01RCX11_X01",
-   "find<PPC6CLevel,PC6CLevel>__5x_stdFPPC6CLevelPPC6CLevelRCPC6CLevel"
-  ],
-  [
-   "find__H2ZPP6CLightZP6CLight_5x_stdX01X01RCX11_X01",
-   "find<PP6CLight,P6CLight>__5x_stdFPP6CLightPP6CLightRCP6CLight"
-  ],
-  [
-   "find__H2ZPP7CPortalZP7CPortal_5x_stdX01X01RCX11_X01",
-   "find<PP7CPortal,P7CPortal>__5x_stdFPP7CPortalPP7CPortalRCP7CPortal"
-  ],
-  [
    "push_back__t11CInlineList2Z6CActorZ18CActorSiblingLinksP6CActor",
    "push_back__41CInlineList<6CActor,18CActorSiblingLinks>FP6CActor"
   ],
@@ -5940,6 +5904,29 @@
    "erase__t11CInlineList2Z6CActorZ18CActorSiblingLinksP6CActorb",
    "erase__41CInlineList<6CActor,18CActorSiblingLinks>FP6CActorb"
   ],
+  [
+   "push_back__Q25x_stdt4list2ZQ26CActor21CParticleOwnedByActorZQ25x_stdt9allocator1ZQ26CActor21CParticleOwnedByActorRCQ26CActor21CParticleOwnedByActor",
+   "push_back__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>FRCQ26CActor21CParticleOwnedByActor"
+  ],
+  [
+   "erase__Q25x_stdt4list2ZQ26CActor21CParticleOwnedByActorZQ25x_stdt9allocator1ZQ26CActor21CParticleOwnedByActorGQ35x_stdt4list2ZQ26CActor21CParticleOwnedByActorZQ25x_stdt9allocator1ZQ26CActor21CParticleOwnedByActor8iterator",
+   "erase__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>FQ35x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>8iterator"
+  ],
+  [
+   "erase__Q25x_stdt6vector2ZP18CMachineConnectionZQ25x_stdt9allocator1ZP18CMachineConnectionPP18CMachineConnection",
+   "erase__Q25x_std72vector<P18CMachineConnection,Q25x_std32allocator<P18CMachineConnection>>FPP18CMachineConnection"
+  ],
+  [
+   "__Q25x_stdt6vector2ZPQ25x_std13TTag_8023F1A0ZQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F1A0RCQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F1A0",
+   "fn_8023F1A0"
+  ],
+  [
+   ".rodata",
+   "0x80267CD0",
+   "rodata"
+  ]
+ ],
+ "actor_grid_inlines.o": [
   [
    "erase__t22CSimpleInlineFrontList2Z6CActorZ28CActorsInSameOctreeNodeLinksRP6CActorP6CActor",
    "erase__62CSimpleInlineFrontList<6CActor,28CActorsInSameOctreeNodeLinks>FRP6CActorP6CActor"
@@ -5965,68 +5952,42 @@
    "push_front__62CSimpleInlineFrontList<6CActor,28CActorsInSameRenderGridLinks>FRP6CActorP6CActor"
   ],
   [
-   "empty__CQ25x_stdt4list2ZQ210CLightning7CBranchZQ25x_stdt9allocator1ZQ210CLightning7CBranch",
-   "empty__Q25x_std72list<Q210CLightning7CBranch,Q25x_std33allocator>CFv"
+   "__Q25x_stdt6vector2ZPQ25x_std13TTag_8023F99CZQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F99CRCQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F99C",
+   "fn_8023F99C"
   ],
   [
-   "begin__Q25x_stdt4list2ZQ210CLightning7CBranchZQ25x_stdt9allocator1ZQ210CLightning7CBranch",
-   "begin__Q25x_std72list<Q210CLightning7CBranch,Q25x_std33allocator<Q210CLightning7CBranch>>Fv"
+   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_8023F57CZQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F57C",
+   "fn_8023F57C"
   ],
   [
-   "end__Q25x_stdt4list2ZQ210CLightning7CBranchZQ25x_stdt9allocator1ZQ210CLightning7CBranch",
-   "end__Q25x_std72list<Q210CLightning7CBranch,Q25x_std33allocator<Q210CLightning7CBranch>>Fv"
+   "pop_back__Q25x_stdt6vector2ZPQ25x_std13TTag_8023F9C4ZQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F9C4",
+   "fn_8023F9C4"
   ],
   [
-   "begin__Q25x_stdt4list2ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoZQ25x_stdt9allocator1ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfo",
-   "begin__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>Fv"
+   "push_back__Q25x_stdt6vector2ZPQ25x_std13TTag_8023F74CZQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F74CRCPQ25x_std13TTag_8023F74C",
+   "fn_8023F74C"
   ],
   [
-   "end__Q25x_stdt4list2ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoZQ25x_stdt9allocator1ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfo",
-   "end__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>Fv"
+   "reserve__Q25x_stdt6vector2ZPQ25x_std13TTag_8023F74CZQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F74CUi",
+   "fn_8023F618"
+  ]
+ ],
+ "actor_type_inlines.o": [
+  [
+   "sym_ReservePartInfos",
+   "reserve__Q25x_std86vector<Q214CCollisionPart9CPartInfo,Q25x_std39allocator<Q214CCollisionPart9CPartInfo>>FUi"
   ],
   [
-   "Actor__t14CActorInfoList2Z6CActorZQ27CPortal16CNearbyActorInfoRCQ35x_stdt4list2ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoZQ25x_stdt9allocator1ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfo8iterator",
-   "Actor__52CActorInfoList<6CActor,Q27CPortal16CNearbyActorInfo>FRCQ35x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>8iterator"
+   "sym_PushPartInfo",
+   "push_back__Q25x_std86vector<Q214CCollisionPart9CPartInfo,Q25x_std39allocator<Q214CCollisionPart9CPartInfo>>FRCQ214CCollisionPart9CPartInfo"
   ],
   [
-   "Info__t14CActorInfoList2Z6CActorZQ27CPortal16CNearbyActorInfoRCQ35x_stdt4list2ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoZQ25x_stdt9allocator1ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfo8iterator",
-   "Info__52CActorInfoListFRCQ35x_std156list<Q25x_std54pair<17safe_ptr,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr,Q27CPortal16CNearbyActorInfo>>>8iterator"
-  ],
-  [
-   "size__CQ25x_stdt4list2ZPQ214CSpringManager16CRegisteredActorZQ25x_stdt9allocator1ZPQ214CSpringManager16CRegisteredActor",
-   "size__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator>CFv"
-  ],
-  [
-   "empty__CQ25x_stdt4list2ZPQ214CSpringManager16CRegisteredActorZQ25x_stdt9allocator1ZPQ214CSpringManager16CRegisteredActor",
-   "empty__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator>CFv"
-  ],
-  [
-   "begin__Q25x_stdt4list2ZPQ214CSpringManager16CRegisteredActorZQ25x_stdt9allocator1ZPQ214CSpringManager16CRegisteredActor",
-   "fn_80244F84"
+   "find__H2ZPPC6CLevelZPC6CLevel_5x_stdX01X01RCX11_X01",
+   "find<PPC6CLevel,PC6CLevel>__5x_stdFPPC6CLevelPPC6CLevelRCPC6CLevel"
   ],
   [
    "pop_back__Q25x_stdt6vector2ZPC6CLevelZQ25x_stdt9allocator1ZPC6CLevel",
    "pop_back__Q25x_std48vector<PC6CLevel,Q25x_std20allocator>Fv"
-  ],
-  [
-   "pop_back__Q25x_stdt6vector2ZP7CPortalZQ25x_stdt9allocator1ZP7CPortal",
-   "fn_80244F1C"
-  ],
-  [
-   "push_back__Q25x_stdt4list2ZQ26CActor21CParticleOwnedByActorZQ25x_stdt9allocator1ZQ26CActor21CParticleOwnedByActorRCQ26CActor21CParticleOwnedByActor",
-   "push_back__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>FRCQ26CActor21CParticleOwnedByActor"
-  ],
-  [
-   "erase__Q25x_stdt4list2ZQ26CActor21CParticleOwnedByActorZQ25x_stdt9allocator1ZQ26CActor21CParticleOwnedByActorGQ35x_stdt4list2ZQ26CActor21CParticleOwnedByActorZQ25x_stdt9allocator1ZQ26CActor21CParticleOwnedByActor8iterator",
-   "erase__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>FQ35x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>8iterator"
-  ],
-  [
-   "erase__Q25x_stdt4list2ZQ210CLightning7CBranchZQ25x_stdt9allocator1ZQ210CLightning7CBranchGQ35x_stdt4list2ZQ210CLightning7CBranchZQ25x_stdt9allocator1ZQ210CLightning7CBranch8iterator",
-   "erase__Q25x_std72list<Q210CLightning7CBranch,Q25x_std33allocator<Q210CLightning7CBranch>>FQ35x_std72list<Q210CLightning7CBranch,Q25x_std33allocator<Q210CLightning7CBranch>>8iterator"
-  ],
-  [
-   "erase__Q25x_stdt6vector2ZP18CMachineConnectionZQ25x_stdt9allocator1ZP18CMachineConnectionPP18CMachineConnection",
-   "erase__Q25x_std72vector<P18CMachineConnection,Q25x_std32allocator<P18CMachineConnection>>FPP18CMachineConnection"
   ],
   [
    "__Q25x_stdt6vector2ZPC6CLevelZQ25x_stdt9allocator1ZPC6CLevelRCQ25x_stdt9allocator1ZPC6CLevel",
@@ -6047,42 +6008,6 @@
   [
    "push_back__Q25x_stdt6vector2ZP15CAnimationLinksZQ25x_stdt9allocator1ZP15CAnimationLinksRCP15CAnimationLinks",
    "push_back__Q25x_std66vector<P15CAnimationLinks,Q25x_std29allocator<P15CAnimationLinks>>FRCP15CAnimationLinks"
-  ],
-  [
-   "reserve__Q25x_stdt6vector2ZP6CLightZQ25x_stdt9allocator1ZP6CLightUi",
-   "reserve__Q25x_std46vector<P6CLight,Q25x_std19allocator<P6CLight>>FUi"
-  ],
-  [
-   "push_back__Q25x_stdt6vector2ZP6CLightZQ25x_stdt9allocator1ZP6CLightRCP6CLight",
-   "push_back__Q25x_std46vector<P6CLight,Q25x_std19allocator<P6CLight>>FRCP6CLight"
-  ],
-  [
-   "erase__Q25x_stdt6vector2ZP6CLightZQ25x_stdt9allocator1ZP6CLightPP6CLight",
-   "erase__Q25x_std46vector<P6CLight,Q25x_std19allocator<P6CLight>>FPP6CLight"
-  ],
-  [
-   "reserve__Q25x_stdt6vector2ZP7CPortalZQ25x_stdt9allocator1ZP7CPortalUi",
-   "reserve__Q25x_std48vector<P7CPortal,Q25x_std20allocator<P7CPortal>>FUi"
-  ],
-  [
-   "push_back__Q25x_stdt6vector2ZP7CPortalZQ25x_stdt9allocator1ZP7CPortalRCP7CPortal",
-   "push_back__Q25x_std48vector<P7CPortal,Q25x_std20allocator<P7CPortal>>FRCP7CPortal"
-  ],
-  [
-   "_._Q25x_stdt6vector2ZQ310CLightning7CBranch11CBranchNodeZQ25x_stdt9allocator1ZQ310CLightning7CBranch11CBranchNode",
-   "__dt__Q25x_std100vector<Q310CLightning7CBranch11CBranchNode,Q25x_std46allocator<Q310CLightning7CBranch11CBranchNode>>Fv"
-  ],
-  [
-   "clear__Q25x_stdt6vector2ZQ310CLightning7CBranch11CBranchNodeZQ25x_stdt9allocator1ZQ310CLightning7CBranch11CBranchNode",
-   "fn_80242AA4"
-  ],
-  [
-   "_._Q25x_stdt6vector2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor",
-   "__dt__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>Fv"
-  ],
-  [
-   "clear__Q25x_stdt6vector2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor",
-   "fn_802439AC"
   ],
   [
    "__Q214CActorTypeInfo16CModeInformation",
@@ -6113,22 +6038,6 @@
    "resize__Q25x_std82vector<PQ214CActorTypeInfo6CMorph,Q25x_std37allocator<PQ214CActorTypeInfo6CMorph>>FUiPQ214CActorTypeInfo6CMorph"
   ],
   [
-   "insert__Q25x_stdt6vector2ZPQ25x_std13TTag_802424D8ZQ25x_stdt9allocator1ZPQ25x_std13TTag_802424D8UiUiRCPQ25x_std13TTag_802424D8",
-   "fn_802424D8"
-  ],
-  [
-   "resize__Q25x_stdt6vector2ZPQ25x_std13TTag_802424D8ZQ25x_stdt9allocator1ZPQ25x_std13TTag_802424D8UiPQ25x_std13TTag_802424D8",
-   "fn_80242820"
-  ],
-  [
-   "__Q25x_stdt6vector2ZPQ25x_std13TTag_8023F1A0ZQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F1A0RCQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F1A0",
-   "fn_8023F1A0"
-  ],
-  [
-   "__Q25x_stdt6vector2ZPQ25x_std13TTag_8023F99CZQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F99CRCQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F99C",
-   "fn_8023F99C"
-  ],
-  [
    "__Q25x_stdt6vector2ZPQ25x_std13TTag_80241784ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80241784RCQ25x_stdt9allocator1ZPQ25x_std13TTag_80241784",
    "fn_80241784"
   ],
@@ -6153,54 +6062,6 @@
    "fn_80241DB4"
   ],
   [
-   "__Q25x_stdt6vector2ZPQ25x_std13TTag_80242114ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80242114RCQ25x_stdt9allocator1ZPQ25x_std13TTag_80242114",
-   "fn_80242114"
-  ],
-  [
-   "__Q25x_stdt6vector2ZPQ25x_std13TTag_802428E4ZQ25x_stdt9allocator1ZPQ25x_std13TTag_802428E4RCQ25x_stdt9allocator1ZPQ25x_std13TTag_802428E4",
-   "fn_802428E4"
-  ],
-  [
-   "__Q25x_stdt6vector2ZPQ25x_std13TTag_8024290CZQ25x_stdt9allocator1ZPQ25x_std13TTag_8024290CRCQ25x_stdt9allocator1ZPQ25x_std13TTag_8024290C",
-   "fn_8024290C"
-  ],
-  [
-   "__Q25x_stdt6vector2ZPQ25x_std13TTag_8024443CZQ25x_stdt9allocator1ZPQ25x_std13TTag_8024443CRCQ25x_stdt9allocator1ZPQ25x_std13TTag_8024443C",
-   "fn_8024443C"
-  ],
-  [
-   "__Q25x_stdt6vector2ZPQ25x_std13TTag_80244524ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80244524RCQ25x_stdt9allocator1ZPQ25x_std13TTag_80244524",
-   "fn_80244524"
-  ],
-  [
-   "__Q25x_stdt6vector2ZPQ25x_std13TTag_80244638ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80244638RCQ25x_stdt9allocator1ZPQ25x_std13TTag_80244638",
-   "fn_80244638"
-  ],
-  [
-   "__Q25x_stdt6vector2ZPQ25x_std13TTag_80244C1CZQ25x_stdt9allocator1ZPQ25x_std13TTag_80244C1CRCQ25x_stdt9allocator1ZPQ25x_std13TTag_80244C1C",
-   "fn_80244C1C"
-  ],
-  [
-   "__Q25x_stdt6vector2ZPQ25x_std13TTag_80244E84ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80244E84RCQ25x_stdt9allocator1ZPQ25x_std13TTag_80244E84",
-   "fn_80244E84"
-  ],
-  [
-   "__Q25x_stdt6vector2ZPQ25x_std13TTag_80245500ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80245500RCQ25x_stdt9allocator1ZPQ25x_std13TTag_80245500",
-   "fn_80245500"
-  ],
-  [
-   "__Q25x_stdt6vector2ZPQ25x_std13TTag_80245D2CZQ25x_stdt9allocator1ZPQ25x_std13TTag_80245D2CRCQ25x_stdt9allocator1ZPQ25x_std13TTag_80245D2C",
-   "fn_80245D2C"
-  ],
-  [
-   "__Q25x_stdt6vector2ZPQ25x_std13TTag_80246200ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80246200RCQ25x_stdt9allocator1ZPQ25x_std13TTag_80246200",
-   "fn_80246200"
-  ],
-  [
-   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_8023F57CZQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F57C",
-   "fn_8023F57C"
-  ],
-  [
    "_._Q25x_stdt6vector2ZPQ25x_std13TTag_8023F9D4ZQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F9D4",
    "fn_8023F9D4"
   ],
@@ -6221,54 +6082,6 @@
    "fn_8023FEF0"
   ],
   [
-   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_80241EE4ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80241EE4",
-   "fn_80241EE4"
-  ],
-  [
-   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_8024227CZQ25x_stdt9allocator1ZPQ25x_std13TTag_8024227C",
-   "fn_8024227C"
-  ],
-  [
-   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_80242318ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80242318",
-   "fn_80242318"
-  ],
-  [
-   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_80243D6CZQ25x_stdt9allocator1ZPQ25x_std13TTag_80243D6C",
-   "fn_80243D6C"
-  ],
-  [
-   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_80243F2CZQ25x_stdt9allocator1ZPQ25x_std13TTag_80243F2C",
-   "fn_80243F2C"
-  ],
-  [
-   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_80244840ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80244840",
-   "fn_80244840"
-  ],
-  [
-   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_80244CB4ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80244CB4",
-   "fn_80244CB4"
-  ],
-  [
-   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_802451C4ZQ25x_stdt9allocator1ZPQ25x_std13TTag_802451C4",
-   "fn_802451C4"
-  ],
-  [
-   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_80245328ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80245328",
-   "fn_80245328"
-  ],
-  [
-   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_80245B58ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80245B58",
-   "fn_80245B58"
-  ],
-  [
-   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_802460C4ZQ25x_stdt9allocator1ZPQ25x_std13TTag_802460C4",
-   "fn_802460C4"
-  ],
-  [
-   "pop_back__Q25x_stdt6vector2ZPQ25x_std13TTag_8023F9C4ZQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F9C4",
-   "fn_8023F9C4"
-  ],
-  [
    "pop_back__Q25x_stdt6vector2ZPQ25x_std13TTag_80241944ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80241944",
    "fn_80241944"
   ],
@@ -6283,26 +6096,20 @@
   [
    "pop_back__Q25x_stdt6vector2ZPQ25x_std13TTag_80241A00ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80241A00",
    "fn_80241A00"
+  ]
+ ],
+ "actor_type_list_inlines.o": [
+  [
+   "__Q25x_stdt6vector2ZPQ25x_std13TTag_80242114ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80242114RCQ25x_stdt9allocator1ZPQ25x_std13TTag_80242114",
+   "fn_80242114"
+  ],
+  [
+   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_80241EE4ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80241EE4",
+   "fn_80241EE4"
   ],
   [
    "pop_back__Q25x_stdt6vector2ZPQ25x_std13TTag_8024213CZQ25x_stdt9allocator1ZPQ25x_std13TTag_8024213C",
    "fn_8024213C"
-  ],
-  [
-   "pop_back__Q25x_stdt6vector2ZPQ25x_std13TTag_80245598ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80245598",
-   "fn_80245598"
-  ],
-  [
-   "pop_back__Q25x_stdt6vector2ZPQ25x_std13TTag_80246260ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80246260",
-   "fn_80246260"
-  ],
-  [
-   "push_back__Q25x_stdt6vector2ZPQ25x_std13TTag_8023F74CZQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F74CRCPQ25x_std13TTag_8023F74C",
-   "fn_8023F74C"
-  ],
-  [
-   "reserve__Q25x_stdt6vector2ZPQ25x_std13TTag_8023F74CZQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F74CUi",
-   "fn_8023F618"
   ],
   [
    "push_back__Q25x_stdt6vector2ZPQ25x_std13TTag_802420A4ZQ25x_stdt9allocator1ZPQ25x_std13TTag_802420A4RCPQ25x_std13TTag_802420A4",
@@ -6311,6 +6118,154 @@
   [
    "reserve__Q25x_stdt6vector2ZPQ25x_std13TTag_802420A4ZQ25x_stdt9allocator1ZPQ25x_std13TTag_802420A4Ui",
    "fn_80241F80"
+  ]
+ ],
+ "light_inlines.o": [
+  [
+   "find__H2ZPP6CLightZP6CLight_5x_stdX01X01RCX11_X01",
+   "find<PP6CLight,P6CLight>__5x_stdFPP6CLightPP6CLightRCP6CLight"
+  ],
+  [
+   "reserve__Q25x_stdt6vector2ZP6CLightZQ25x_stdt9allocator1ZP6CLightUi",
+   "reserve__Q25x_std46vector<P6CLight,Q25x_std19allocator<P6CLight>>FUi"
+  ],
+  [
+   "push_back__Q25x_stdt6vector2ZP6CLightZQ25x_stdt9allocator1ZP6CLightRCP6CLight",
+   "push_back__Q25x_std46vector<P6CLight,Q25x_std19allocator<P6CLight>>FRCP6CLight"
+  ],
+  [
+   "erase__Q25x_stdt6vector2ZP6CLightZQ25x_stdt9allocator1ZP6CLightPP6CLight",
+   "erase__Q25x_std46vector<P6CLight,Q25x_std19allocator<P6CLight>>FPP6CLight"
+  ],
+  [
+   "insert__Q25x_stdt6vector2ZPQ25x_std13TTag_802424D8ZQ25x_stdt9allocator1ZPQ25x_std13TTag_802424D8UiUiRCPQ25x_std13TTag_802424D8",
+   "fn_802424D8"
+  ],
+  [
+   "resize__Q25x_stdt6vector2ZPQ25x_std13TTag_802424D8ZQ25x_stdt9allocator1ZPQ25x_std13TTag_802424D8UiPQ25x_std13TTag_802424D8",
+   "fn_80242820"
+  ],
+  [
+   "__Q25x_stdt6vector2ZPQ25x_std13TTag_802428E4ZQ25x_stdt9allocator1ZPQ25x_std13TTag_802428E4RCQ25x_stdt9allocator1ZPQ25x_std13TTag_802428E4",
+   "fn_802428E4"
+  ],
+  [
+   "__Q25x_stdt6vector2ZPQ25x_std13TTag_8024290CZQ25x_stdt9allocator1ZPQ25x_std13TTag_8024290CRCQ25x_stdt9allocator1ZPQ25x_std13TTag_8024290C",
+   "fn_8024290C"
+  ],
+  [
+   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_8024227CZQ25x_stdt9allocator1ZPQ25x_std13TTag_8024227C",
+   "fn_8024227C"
+  ],
+  [
+   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_80242318ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80242318",
+   "fn_80242318"
+  ]
+ ],
+ "lightning_inlines.o": [
+  [
+   "sym_ActorOfPointer",
+   "__opP6CActor__Ct8safe_ptr1Z6CActor"
+  ],
+  [
+   "empty__CQ25x_stdt4list2ZQ210CLightning7CBranchZQ25x_stdt9allocator1ZQ210CLightning7CBranch",
+   "empty__Q25x_std72list<Q210CLightning7CBranch,Q25x_std33allocator>CFv"
+  ],
+  [
+   "begin__Q25x_stdt4list2ZQ210CLightning7CBranchZQ25x_stdt9allocator1ZQ210CLightning7CBranch",
+   "begin__Q25x_std72list<Q210CLightning7CBranch,Q25x_std33allocator<Q210CLightning7CBranch>>Fv"
+  ],
+  [
+   "end__Q25x_stdt4list2ZQ210CLightning7CBranchZQ25x_stdt9allocator1ZQ210CLightning7CBranch",
+   "end__Q25x_std72list<Q210CLightning7CBranch,Q25x_std33allocator<Q210CLightning7CBranch>>Fv"
+  ],
+  [
+   "erase__Q25x_stdt4list2ZQ210CLightning7CBranchZQ25x_stdt9allocator1ZQ210CLightning7CBranchGQ35x_stdt4list2ZQ210CLightning7CBranchZQ25x_stdt9allocator1ZQ210CLightning7CBranch8iterator",
+   "erase__Q25x_std72list<Q210CLightning7CBranch,Q25x_std33allocator<Q210CLightning7CBranch>>FQ35x_std72list<Q210CLightning7CBranch,Q25x_std33allocator<Q210CLightning7CBranch>>8iterator"
+  ],
+  [
+   "_._Q25x_stdt6vector2ZQ310CLightning7CBranch11CBranchNodeZQ25x_stdt9allocator1ZQ310CLightning7CBranch11CBranchNode",
+   "__dt__Q25x_std100vector<Q310CLightning7CBranch11CBranchNode,Q25x_std46allocator<Q310CLightning7CBranch11CBranchNode>>Fv"
+  ],
+  [
+   "clear__Q25x_stdt6vector2ZQ310CLightning7CBranch11CBranchNodeZQ25x_stdt9allocator1ZQ310CLightning7CBranch11CBranchNode",
+   "fn_80242AA4"
+  ]
+ ],
+ "portal_inlines.o": [
+  [
+   "erase__Q25x_stdt4list2ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoZQ25x_stdt9allocator1ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoGQ35x_stdt4list2ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoZQ25x_stdt9allocator1ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfo8iterator",
+   "erase__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>FQ35x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>8iterator"
+  ],
+  [
+   "sym_ReduceNearbyActors",
+   "Reduce__52CActorInfoList<6CActor,Q27CPortal16CNearbyActorInfo>Fv"
+  ],
+  [
+   "find__H2ZPP7CPortalZP7CPortal_5x_stdX01X01RCX11_X01",
+   "find<PP7CPortal,P7CPortal>__5x_stdFPP7CPortalPP7CPortalRCP7CPortal"
+  ],
+  [
+   "begin__Q25x_stdt4list2ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoZQ25x_stdt9allocator1ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfo",
+   "begin__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>Fv"
+  ],
+  [
+   "end__Q25x_stdt4list2ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoZQ25x_stdt9allocator1ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfo",
+   "end__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>Fv"
+  ],
+  [
+   "Actor__t14CActorInfoList2Z6CActorZQ27CPortal16CNearbyActorInfoRCQ35x_stdt4list2ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoZQ25x_stdt9allocator1ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfo8iterator",
+   "Actor__52CActorInfoList<6CActor,Q27CPortal16CNearbyActorInfo>FRCQ35x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>8iterator"
+  ],
+  [
+   "Info__t14CActorInfoList2Z6CActorZQ27CPortal16CNearbyActorInfoRCQ35x_stdt4list2ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoZQ25x_stdt9allocator1ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfo8iterator",
+   "Info__52CActorInfoListFRCQ35x_std156list<Q25x_std54pair<17safe_ptr,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr,Q27CPortal16CNearbyActorInfo>>>8iterator"
+  ],
+  [
+   "reserve__Q25x_stdt6vector2ZP7CPortalZQ25x_stdt9allocator1ZP7CPortalUi",
+   "reserve__Q25x_std48vector<P7CPortal,Q25x_std20allocator<P7CPortal>>FUi"
+  ],
+  [
+   "push_back__Q25x_stdt6vector2ZP7CPortalZQ25x_stdt9allocator1ZP7CPortalRCP7CPortal",
+   "push_back__Q25x_std48vector<P7CPortal,Q25x_std20allocator<P7CPortal>>FRCP7CPortal"
+  ],
+  [
+   "_._Q25x_stdt6vector2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor",
+   "__dt__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>Fv"
+  ],
+  [
+   "clear__Q25x_stdt6vector2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor",
+   "fn_802439AC"
+  ],
+  [
+   "__Q25x_stdt6vector2ZPQ25x_std13TTag_8024443CZQ25x_stdt9allocator1ZPQ25x_std13TTag_8024443CRCQ25x_stdt9allocator1ZPQ25x_std13TTag_8024443C",
+   "fn_8024443C"
+  ],
+  [
+   "__Q25x_stdt6vector2ZPQ25x_std13TTag_80244524ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80244524RCQ25x_stdt9allocator1ZPQ25x_std13TTag_80244524",
+   "fn_80244524"
+  ],
+  [
+   "__Q25x_stdt6vector2ZPQ25x_std13TTag_80244638ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80244638RCQ25x_stdt9allocator1ZPQ25x_std13TTag_80244638",
+   "fn_80244638"
+  ],
+  [
+   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_80243D6CZQ25x_stdt9allocator1ZPQ25x_std13TTag_80243D6C",
+   "fn_80243D6C"
+  ],
+  [
+   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_80243F2CZQ25x_stdt9allocator1ZPQ25x_std13TTag_80243F2C",
+   "fn_80243F2C"
+  ]
+ ],
+ "region_inlines.o": [
+  [
+   "__Q25x_stdt6vector2ZPQ25x_std13TTag_80244C1CZQ25x_stdt9allocator1ZPQ25x_std13TTag_80244C1CRCQ25x_stdt9allocator1ZPQ25x_std13TTag_80244C1C",
+   "fn_80244C1C"
+  ],
+  [
+   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_80244840ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80244840",
+   "fn_80244840"
   ],
   [
    "push_back__Q25x_stdt6vector2ZPQ25x_std13TTag_80244C44ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80244C44RCPQ25x_std13TTag_80244C44",
@@ -6319,6 +6274,20 @@
   [
    "reserve__Q25x_stdt6vector2ZPQ25x_std13TTag_80244C44ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80244C44Ui",
    "fn_802448DC"
+  ]
+ ],
+ "render_grid_inlines.o": [
+  [
+   "pop_back__Q25x_stdt6vector2ZP7CPortalZQ25x_stdt9allocator1ZP7CPortal",
+   "fn_80244F1C"
+  ],
+  [
+   "__Q25x_stdt6vector2ZPQ25x_std13TTag_80244E84ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80244E84RCQ25x_stdt9allocator1ZPQ25x_std13TTag_80244E84",
+   "fn_80244E84"
+  ],
+  [
+   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_80244CB4ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80244CB4",
+   "fn_80244CB4"
   ],
   [
    "push_back__Q25x_stdt6vector2ZPQ25x_std13TTag_80244EACZQ25x_stdt9allocator1ZPQ25x_std13TTag_80244EACRCPQ25x_std13TTag_80244EAC",
@@ -6327,6 +6296,40 @@
   [
    "reserve__Q25x_stdt6vector2ZPQ25x_std13TTag_80244EACZQ25x_stdt9allocator1ZPQ25x_std13TTag_80244EACUi",
    "fn_80244D50"
+  ]
+ ],
+ "spring_manager_inlines.o": [
+  [
+   "size__CQ25x_stdt4list2ZPQ214CSpringManager16CRegisteredActorZQ25x_stdt9allocator1ZPQ214CSpringManager16CRegisteredActor",
+   "size__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator>CFv"
+  ],
+  [
+   "empty__CQ25x_stdt4list2ZPQ214CSpringManager16CRegisteredActorZQ25x_stdt9allocator1ZPQ214CSpringManager16CRegisteredActor",
+   "empty__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator>CFv"
+  ],
+  [
+   "begin__Q25x_stdt4list2ZPQ214CSpringManager16CRegisteredActorZQ25x_stdt9allocator1ZPQ214CSpringManager16CRegisteredActor",
+   "fn_80244F84"
+  ]
+ ],
+ "text_message_inlines.o": [
+  [
+   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_802451C4ZQ25x_stdt9allocator1ZPQ25x_std13TTag_802451C4",
+   "fn_802451C4"
+  ]
+ ],
+ "widget_inlines.o": [
+  [
+   "__Q25x_stdt6vector2ZPQ25x_std13TTag_80245500ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80245500RCQ25x_stdt9allocator1ZPQ25x_std13TTag_80245500",
+   "fn_80245500"
+  ],
+  [
+   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_80245328ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80245328",
+   "fn_80245328"
+  ],
+  [
+   "pop_back__Q25x_stdt6vector2ZPQ25x_std13TTag_80245598ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80245598",
+   "fn_80245598"
   ],
   [
    "push_back__Q25x_stdt6vector2ZPQ25x_std13TTag_80245528ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80245528RCPQ25x_std13TTag_80245528",
@@ -6335,6 +6338,40 @@
   [
    "reserve__Q25x_stdt6vector2ZPQ25x_std13TTag_80245528ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80245528Ui",
    "fn_802453C4"
+  ]
+ ],
+ "skeleton_inlines.o": [
+  [
+   "Negate__10quaternion",
+   "quaternion::Negate"
+  ]
+ ],
+ "mesh_vector_inlines.o": [
+  [
+   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_80245B58ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80245B58",
+   "fn_80245B58"
+  ],
+  [
+   "reserve__Q25x_stdt6vector2ZUsZQ25x_stdt9allocator1ZUsUi",
+   "fn_80245A34"
+  ]
+ ],
+ "mesh_inlines.o": [
+  [
+   "__Q25x_stdt6vector2ZPQ25x_std13TTag_80245D2CZQ25x_stdt9allocator1ZPQ25x_std13TTag_80245D2CRCQ25x_stdt9allocator1ZPQ25x_std13TTag_80245D2C",
+   "fn_80245D2C"
+  ],
+  [
+   "__Q25x_stdt6vector2ZPQ25x_std13TTag_80246200ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80246200RCQ25x_stdt9allocator1ZPQ25x_std13TTag_80246200",
+   "fn_80246200"
+  ],
+  [
+   "_._Q25x_stdt6vector2ZPQ25x_std13TTag_802460C4ZQ25x_stdt9allocator1ZPQ25x_std13TTag_802460C4",
+   "fn_802460C4"
+  ],
+  [
+   "pop_back__Q25x_stdt6vector2ZPQ25x_std13TTag_80246260ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80246260",
+   "fn_80246260"
   ],
   [
    "push_back__Q25x_stdt6vector2ZUsZQ25x_stdt9allocator1ZUsRCUs",
@@ -6343,11 +6380,6 @@
   [
    "reserve__Q25x_stdt6vector2ZUsZQ25x_stdt9allocator1ZUsUi",
    "fn_80245A34"
-  ],
-  [
-   ".rodata",
-   "0x80267CD0",
-   "rodata"
   ]
  ],
  "bosses_cbasenormalyabu.o": [

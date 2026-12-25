@@ -7906,8 +7906,56 @@ game/engine_actor_list_begin_bridge.cpp:
 game/actor_list_const.cpp:
 	.text       start:0x8023EEBC end:0x8023EED8
 
-game/engine_camera_mesh_transform_suite.cpp:
-	.text       start:0x8023EED8 end:0x80246270
+game/actor_inlines.cpp:
+	.text       start:0x8023EED8 end:0x8023F57C
+
+game/actor_grid_inlines.cpp:
+	.text       start:0x8023F57C end:0x8023F9D4
+
+game/actor_type_inlines.cpp:
+	.text       start:0x8023F9D4 end:0x80241EE4
+
+game/actor_type_list_inlines.cpp:
+	.text       start:0x80241EE4 end:0x8024227C
+
+game/light_inlines.cpp:
+	.text       start:0x8024227C end:0x80242AA4
+
+game/lightning_inlines.cpp:
+	.text       start:0x80242AA4 end:0x802439AC
+
+game/portal_inlines.cpp:
+	.text       start:0x802439AC end:0x80244798
+
+game/prop_inlines.cpp:
+	.text       start:0x80244798 end:0x80244840
+
+game/region_inlines.cpp:
+	.text       start:0x80244840 end:0x80244CB4
+
+game/render_grid_inlines.cpp:
+	.text       start:0x80244CB4 end:0x80244F84
+
+game/spring_manager_inlines.cpp:
+	.text       start:0x80244F84 end:0x802451C4
+
+game/text_message_inlines.cpp:
+	.text       start:0x802451C4 end:0x80245328
+
+game/widget_inlines.cpp:
+	.text       start:0x80245328 end:0x802455A8
+
+game/skeleton_inlines.cpp:
+	.text       start:0x802455A8 end:0x80245A34
+
+game/mesh_vector_inlines.cpp:
+	.text       start:0x80245A34 end:0x80245BF4
+
+game/bit_stream_read.cpp:
+	.text       start:0x80245BF4 end:0x80245CBC
+
+game/mesh_inlines.cpp:
+	.text       start:0x80245CBC end:0x80246270
 
 game/actor_list_init.cpp:
 	.text       start:0x80246270 end:0x802462A8
