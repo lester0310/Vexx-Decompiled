@@ -310,6 +310,8 @@ public:
     ~OwnedPtr() { delete m_object; }
     int IsSet() const { return m_object ? 1 : 0; }
     bool IsNull() const { return m_object == 0; }
+    // The negation of IsNull as its own function: the compiler keeps two more instructions for it until the loop pass.
+    bool IsValid() const { return !IsNull(); }
     T* Get() const { return m_object; }
     T* operator->() const { return m_object; }
     T& operator*() const { return *m_object; }
@@ -1172,7 +1174,7 @@ public:
         return 0.0f;
     }
     CActor* FirstPassenger() const { return m_associates.Get() ? m_associates->m_firstPassenger : 0; }
-    CActor* NextPassenger() const { return m_associates.IsNull() ? 0 : m_associates->m_nextPassenger; }
+    CActor* NextPassenger() const { return m_associates.IsValid() ? m_associates->m_nextPassenger : 0; }
     const vector3& Position() const { return m_sphere.m_center; }
     void MoveTo(const vector3& position) {
         m_isMatrixOld |= kMoved;

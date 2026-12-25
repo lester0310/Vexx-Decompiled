@@ -2452,3 +2452,15 @@ Evidence: [font](../units/font/index.md), `fn_800B1CA0`, 62 differences to 0.
 | One address fewer (or more) is moved out of a loop (`addi rN,r1,K` before the loop), and the frame and the saved registers shift | `loop.c` `move_movables` moves a value when `threshold * savings * life >= instructions of the loop`, and the threshold drops by 3 for each one moved. `-dL` prints "Loop from A to B: N real insns" for both passes. The second pass also counts the increments that the first pass left for reduced givs | Remove a derived index: `int vertex = quads * 6` with `vertex + k` leaves six increments. A counter of its own (`vertex += 6` beside `quads++`) leaves none. Read the PS2 code: two `addiu` on two registers show two variables |
 | Retail has `fadds fA,..; fmr fB,fA` and compares `fA`, and computes the same sum again in the block of the `||` | gcse PRE: the sum is in the condition and again after it | Write the test plainly and the sum again after it (`float nextX = x + width;`); do not assign inside the condition |
 
+## An address is moved out of a loop in ours and computed inside in retail, or the reverse (`Update__6CActorFf`, 2026-12-24)
+
+- Mechanism (`loop.c`, `move_movables`, read in the `-dL` dump as `Insn N: regno R (life L), savings 1 moved / not desirable` and `Loop from A to B: N real insns`): an address with one set moves when
+  `threshold * life >= N`. The threshold starts at 71 in a loop with calls and falls by 3 with each move. The loop pass runs twice; the second pass starts at 71 again with the smaller count. Notes other than line notes count in a life.
+- Lever: change N without changing the code. A `bool` accessor that negates another one (`bool IsValid() const { return !IsNull(); }`, used as `IsValid() ? a : 0`) leaves two instructions until combine. `Get() ? a : 0` is the base, `IsNull() ? 0 : a` gives 2 more, `IsValid()` 4 more.
+- Compute the range first: read the lives and the count in the dump, and solve for the count that moves exactly retail's addresses. 11 to 0 in the passenger loop.
+
+## Retail loads a member before a branch (`lwz` between `cmpwi` and `beq`) or copies it (`mr`) where ours loads it once at the join (`Update__6CActorFf`, 2026-12-24)
+
+- Mechanism: gcse (PRE, `-dG` dump: `PRE/HOIST: end of bb N, copying expression E`) puts the load at the end of every block that enters the join. It does so only when one entry comes from a block where the value is lost (after a call).
+  That entry needs a block of its own. Two labels that follow each other are joined by `mark_jump_label` (jump.c) unless an instruction or `NOTE_INSN_LOOP_BEG` stands between them.
+- So retail had a loop or a statement without code at the end of the inner block (`do { } while (0)` of a debug macro, or a dead assignment). Both are inferred code: they need an approval. Not put in `Update__6CActorFf` (13 of 1599 left, 0 with it).
