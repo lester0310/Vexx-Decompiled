@@ -2180,3 +2180,16 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | A vector result is copied with direct frame addresses | A setter with `const Vector3&`: `hit->SetPoint(start + direction * time)` | `world_effects_front` |
 | `fmr` or `mr` in the prologue in another order | The place of the float parameters in the signature | `world_effects_front` |
 | `verify_unit.py` reports one compiled symbol too many (`__Q2...0_3...`) | A struct inside a function has members with constructors. Move it to file scope | `fn_801F8138` |
+
+## Inline helpers and constants: levers from the sound manager and Yabu (2026-12-24)
+
+| Symptom | Lever | Example |
+|---|---|---|
+| The load of the next constant stands before the `fadds` and `stfs` of the statement before it | Put the statements in an inline method (`swing.Restart()`), with the sum in its own method (`Random()`) | `fn_801BFD4C` |
+| A returned structure is copied through a saved pointer (`addi r30,r1,24`), retail copies from the frame | Put the `if (stale) value = Build();` in an inline function that returns a reference to the value | `fn_801BEB98` |
+| Two `lis` for float arguments `-x` and `x` are swapped | One `const float` variable for both: `f(-spread, spread)` | `fn_801BE014` |
+| Constants of a loop sit in other saved float registers | Declare them as variables inside the loop and try the orders; outside the loop the registers differ | `fn_8007CC5C` (5 to 2) |
+| Each call of an inline helper with a reference argument needs its own stack slot | The helper takes the value: `UseHeap(unsigned int heap) { f(heap); }` | `scene_post_processing_sounds_suite` |
+| Extra registers for `this` of a small vector | Assign the members directly, not through `Set()` or a constructor | `fn_8007D2EC` |
+| The slot of a local string is 4 bytes too small | `std::string` has its allocator after the pointer: 8 bytes | `CSoundInfo::Parse` |
+| A search loop is rotated, retail tests at the top and jumps back | `for (;;) { at = find(); if (at != -1) {...} else break; }` | `CSoundInfo::Parse` |

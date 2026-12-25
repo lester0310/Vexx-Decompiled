@@ -51,7 +51,6 @@ struct x_bitmap {
     unsigned char hasHeader;    // 31
     int Width() const { return hasHeader ? header->width : width; }
     int Height() const { return hasHeader ? header->height : height; }
-    void GetSize(int& w, int& h) const { w = Width(); h = Height(); }
 };
 
 // Values of AAA_Set3DParameterModulatorValue: 0 is the place of the sound, 1 its velocity.
@@ -557,9 +556,6 @@ void CRadialBlurFullscreenEffect::Display() {
     Vec3 points[48];
     Color colors[48];
     TexCoord texCoords[48];
-    float step = 0.125f;
-    float first = -3.0f;
-    float range = 6.0f;
     for (int i = 0; i < 8; ++i) {
         points[i * 6].x = -halfWidth;
         points[i * 6].y = -halfHeight;
@@ -591,10 +587,13 @@ void CRadialBlurFullscreenEffect::Display() {
         points[i * 6 + 5].z = 0.0f;
         texCoords[i * 6 + 5].u = 0.0f;
         texCoords[i * 6 + 5].v = 0.0f;
+        float step = 0.125f;
+        float first = -3.0f;
+        float range = 6.0f;
         float angle = i * step * range + first;
         for (int j = 0; j < 6; ++j) {
             float sine, cosine;
-            x_sincos__FfRfRf(angle * 0.01745329f, sine, cosine);
+            x_sincos__FfRfRf(angle * 0.0174532925f, sine, cosine);
             Turn(points[i * 6 + j], sine, cosine);
             points[i * 6 + j].x += halfWidth;
             points[i * 6 + j].y += halfHeight;
@@ -954,7 +953,7 @@ int sym_CSoundInfo_Parse(CSoundInfo* self, const char* text) {
         read = 1;
     } else {
         int id, variance, value;
-        char unused[5];
+        char unused[5];     // INFERRED: third argument of retail's sscanf calls; its purpose is unknown
         if (fn_801393D8(text, "S=%d", &id, unused) > 0) {
             self->id = id;
             String rest;
@@ -1277,8 +1276,6 @@ int fn_8007F598(CSoundsData* self, CSoundList* sound, unsigned int material) {
     return found;
 }
 
-inline bool Differs(CSoundList* a, CSoundList* b) { return a != b; }
-inline bool Differs2(CSoundList* const& a, CSoundList* const& b) { return a != b; }
 // 0x8007F668
 void Update__7CSoundsFP5CGameP6CLevel(CSoundsData* self, CGame*, CLevel* level) {
     CSoundList* sound = self->sounds.begin();
