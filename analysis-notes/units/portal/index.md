@@ -73,6 +73,8 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
   Best idea: something that adds a use of the destination address and is combined away later, the same in both places (perhaps a member `operator=` with its own body).
 - 2026-12-24 (PS2-first pass): `Render` still 40 of 1797, no form compiled. The PS2 version has no mirror branch, and its first position copies are in our order, so it gives no hint. Next idea unchanged (see 2026-12-24 (2)).
 
+- 2026-12-24 (match/draw): `Render` not worked on in this pass; 40 of 1797 remain.
+
 ## Blockers
 
 - `Render__7CPortalFR7CCamera`: 1797/1797 instructions, 40 differ, only register numbers and the order of two stores (2 with register names hidden). No wrong branch target. See the attempt of 2026-12-24 (2).
