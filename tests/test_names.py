@@ -115,6 +115,43 @@ class Plan(unittest.TestCase):
         self.plan([row("0x80000010", "Taken")], source="Taken();", fixups={"x.o": [["Taken", "fn_80000010"]]})
 
 
+class Data(unittest.TestCase):
+    """Objects use the same rules, with their own placeholder names."""
+    SYMBOLS = (SYMBOLS + "lbl_80000040 = .data:0x80000040; // type:object size:0x4\n"
+               "lbl_80000044 = .rodata:0x80000044; // type:object size:0x4 data:float\n"
+               "g_Known = .bss:0x80000048; // type:object size:0x4\n")
+
+    def plan(self, rows, source="", **kwargs):
+        return rename.plan(rows, self.SYMBOLS, [source], {}, kind="object", **kwargs)
+
+    def test_open_and_finished_rows(self):
+        rows = [row("0x80000040", "m_Table__6CActor"), row("0x80000048", "g_Known")]
+        self.assertEqual(self.plan(rows), {"lbl_80000040": "m_Table__6CActor"})
+
+    def test_refusals(self):
+        for text, rows, source in (
+                ("no object", [row("0x80000010", "A")], ""),  # a function
+                ("more than one object", [row("0x80000040", "A"), row("0x80000044", "A")], ""),
+                ("already names it", [row("0x80000048", "g_Other")], ""),
+                ("another address", [row("0x80000040", "Known__6CActorFv")], ""),  # the name of a function
+                ("already use", [row("0x80000040", "size")], "struct A { int size; };")):
+            with self.assertRaisesRegex(rename.NameErrors, text):
+                self.plan(rows, source)
+
+    def test_a_data_row_is_no_function_row(self):
+        with self.assertRaisesRegex(rename.NameErrors, "no function"):
+            rename.plan([row("0x80000040", "A")], self.SYMBOLS, [], {})
+
+    def test_a_name_with_other_characters_gets_a_pair(self):
+        mapping = {"lbl_80000040": "Tasks__22@unnamed@Creature_cpp@"}
+        table = rename.rename_fixups({}, mapping, {"lbl_80000040": {"a.o"}})
+        self.assertEqual(table, {"a.o": [["Tasks__22_unnamed_Creature_cpp_", "Tasks__22@unnamed@Creature_cpp@"]]})
+
+    def test_the_initialiser_is_named_after_the_first_object(self):
+        table = rename.rename_fixups({"a.o": [["_GLOBAL_.I.lbl_80000040", "fn_80000010", "ctor"]]}, {"lbl_80000040": "First"}, {})
+        self.assertEqual(table, {"a.o": [["_GLOBAL_.I.First", "fn_80000010", "ctor"]]})
+
+
 class Texts(unittest.TestCase):
     MAP = {"fn_80000010": "A__1BFv", "fn_80000020": "f<i>__Fv"}
 
@@ -340,6 +377,13 @@ class Table(unittest.TestCase):
         for r in rows:
             open_names = ("fn_" + r["address"][2:], "fn_" + r["address"])
             self.assertIn(current.get(r["address"]), (r["name"],) + open_names, r["address"])
+        self.assertEqual(len({r["name"] for r in rows}), len(rows))
+
+    def test_data_names_tsv_and_symbols_agree(self):
+        rows = rename.read_names(ROOT / rename.DATA_NAMES)
+        current = rename.functions(rename.read(ROOT / rename.SYMBOLS), "object")
+        for r in rows:
+            self.assertIn(current.get(r["address"]), (r["name"], "lbl_" + r["address"][2:]), r["address"])
         self.assertEqual(len({r["name"] for r in rows}), len(rows))
 
     def test_a_rejected_name_is_not_applied(self):

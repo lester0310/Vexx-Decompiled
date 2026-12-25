@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Give functions their real names. The only tool that renames.
+"""Give functions and data their real names. The only tool that renames.
 
 Input is tools/names/names.tsv, one row per function:
 
@@ -24,12 +24,17 @@ object that uses it. The build must be up to date for this, because the objects 
 After --write, build and look at `git diff config/GJXP51/symbols.txt`: dtk knows some SDK
 functions by name and then renames their data and callees itself, but not in the sources.
 
+With --data it does the same for data: the table is tools/names/data_names.tsv, with the same columns,
+the old names are `lbl_XXXXXXXX`, and an address counts only when symbols.txt has an object there.
+Two objects cannot get the same name (a `static` of two files): leave such rows out.
+
 Everything is checked before the first file is written. Without --write nothing changes.
 
     python3 tools/names/rename.py                 # dry run
     python3 tools/names/rename.py --write
     python3 tools/names/rename.py --limit 20      # only the first 20 open rows
     python3 tools/names/rename.py --correct       # a changed row also replaces an earlier name
+    python3 tools/names/rename.py --data          # data; also with --write
 """
 import argparse
 import collections
@@ -46,6 +51,7 @@ import mangle  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 NAMES = "tools/names/names.tsv"
+DATA_NAMES = "tools/names/data_names.tsv"
 REVIEWED = "tools/names/reviewed.tsv"
 SYMBOLS = "config/GJXP51/symbols.txt"
 FIXUPS = "tools/sym_fixups.json"
@@ -63,6 +69,8 @@ EVIDENCE = ("PS2", "STRING", "INFERRED")
 CONFIDENCE = ("high", "medium", "low")
 IDENTIFIER = re.compile(r"[A-Za-z_]\w*")
 UNNAMED = re.compile(r"fn_(?:0x)?[0-9A-F]{8}")
+UNNAMED_DATA = re.compile(r"lbl_[0-9A-F]{8}")
+PLACEHOLDER = {"function": UNNAMED, "object": UNNAMED_DATA}  # by the type in symbols.txt
 # A symbol, but not a path (`game/fn_...`) or a file (`fn_80162088.o`, a key of sym_fixups.json).
 TOKEN = re.compile(r"(?<![\w/])[A-Za-z_]\w*(?!\.(?:cpp|hpp|c|h|o|s|md|inc)\b)")
 COMMENT = re.compile(r"//[^\n]*|/\*.*?\*/", re.S)
@@ -90,7 +98,7 @@ def read_names(path):
             errors.append(where + "bad evidence or confidence")
         if not re.fullmatch(r"\d{4}-\d\d-\d\d", row["date"]):
             errors.append(where + "bad date")
-        if not row["name"] or re.search(r"\s", row["name"]) or UNNAMED.fullmatch(row["name"]):
+        if not row["name"] or re.search(r"\s", row["name"]) or any(p.fullmatch(row["name"]) for p in PLACEHOLDER.values()):
             errors.append(where + "not a name")
         if row["address"] in seen:
             errors.append(where + "the address is listed twice")
@@ -127,9 +135,10 @@ def mangled(name):
     return bool(klass)
 
 
-def functions(symbols):
+def functions(symbols, kind="function"):
+    """Map the address of each function, or of each object, to its name."""
     return {"0x" + m[2].upper(): m[1] for m in re.finditer(
-        r"^(\S+) = \.\w+:0x([0-9A-Fa-f]{8});.*\btype:function\b", symbols, re.M)}
+        r"^(\S+) = \.\w+:0x([0-9A-Fa-f]{8});.*\btype:%s\b" % kind, symbols, re.M)}
 
 
 def object_symbols(root, wanted):
@@ -152,12 +161,12 @@ def object_symbols(root, wanted):
     return uses
 
 
-def plan(rows, symbols, sources, fixups, limit=None, correct=False, reviewed=()):
+def plan(rows, symbols, sources, fixups, limit=None, correct=False, reviewed=(), kind="function"):
     """Return {old name: new name} for the open rows, or raise NameErrors.
 
     `sources` are the texts of the source files.
     """
-    current = functions(symbols)
+    current, placeholder = functions(symbols, kind), PLACEHOLDER[kind]
     taken = set(re.findall(r"^(\S+) = ", symbols, re.M))
     words = set()
     for text in sources:
@@ -178,12 +187,12 @@ def plan(rows, symbols, sources, fixups, limit=None, correct=False, reviewed=())
         old = current.get(address, "")
         where = "%s %s: " % (address, name)
         if address not in current:
-            errors.append(where + "no function at this address in symbols.txt")
+            errors.append(where + "no %s at this address in symbols.txt" % kind)
         elif count[name] > 1 or spelled[safe(name)] > 1:
-            errors.append(where + "used for more than one function")
+            errors.append(where + "used for more than one %s" % kind)
         elif old == name:
             continue
-        elif not UNNAMED.fullmatch(old) and not (correct and IDENTIFIER.fullmatch(old)
+        elif not placeholder.fullmatch(old) and not (correct and IDENTIFIER.fullmatch(old)
                                                  and (address in reviewed or mangled(old) and not paired[old])):
             errors.append(where + "symbols.txt already names it " + old)
         elif name in taken and name not in leaving:
@@ -278,15 +287,16 @@ def read(path):
     return path.read_bytes().decode("utf-8", "surrogateescape")
 
 
-def run(root, rows, write=False, limit=None, exclude=(), correct=False, reviewed=()):
+def run(root, rows, write=False, limit=None, exclude=(), correct=False, reviewed=(),
+        kind="function"):
     """Rename in the tree at `root`. Return (names, files, replacements)."""
     skip = {root / e for e in exclude}
     sources = {p: read(p) for p in sorted((root / "src").rglob("*")) if p.suffix in SUFFIXES and p not in skip}
     symbols = read(root / SYMBOLS)
     fixups = json.loads(read(root / FIXUPS))
-    mapping = plan(rows, symbols, sources.values(), fixups, limit, correct, reviewed)
-    at = {name: address for address, name in functions(symbols).items()}
-    corrected = {old: (name, at[old]) for old, name in mapping.items() if not UNNAMED.fullmatch(old) and not mangled(old)}
+    mapping = plan(rows, symbols, sources.values(), fixups, limit, correct, reviewed, kind)
+    at = {name: address for address, name in functions(symbols, kind).items()}
+    corrected = {old: (name, at[old]) for old, name in mapping.items() if not PLACEHOLDER[kind].fullmatch(old) and not mangled(old)}
     direct = {old: name for old, name in mapping.items() if old not in corrected}
     uses = object_symbols(root, set(mapping)) if mapping else {}
     texts = dict(sources)
@@ -315,22 +325,24 @@ def main():
     ap.add_argument("--write", action="store_true", help="change the files (default: dry run)")
     ap.add_argument("--limit", type=int, help="rename only the first N open rows")
     ap.add_argument("--correct", action="store_true", help="also replace a method name that symbols.txt has now by the one in the table")
+    ap.add_argument("--data", action="store_true", help="rename data instead of functions")
     ap.add_argument("--exclude", action="append", default=[], metavar="FILE", help="source file to leave alone")
     ap.add_argument("--reviewed", type=Path, help="addresses that may have a name that the sources use already, or replace any old name; default: " + REVIEWED)
     ap.add_argument("--root", type=Path, default=ROOT)
-    ap.add_argument("--table", type=Path, help="default: " + NAMES)
+    ap.add_argument("--table", type=Path, help="default: %s, or %s with --data" % (NAMES, DATA_NAMES))
     a = ap.parse_args()
     root = a.root.resolve()
     try:
-        rows = read_names(a.table or root / NAMES)
+        rows = read_names(a.table or root / (DATA_NAMES if a.data else NAMES))
         mapping, changed, total = run(root, rows, a.write, a.limit, a.exclude, a.correct,
-                                      read_reviewed(a.reviewed or root / REVIEWED))
+                                      read_reviewed(a.reviewed or root / REVIEWED),
+                                      "object" if a.data else "function")
     except NameErrors as error:
         print("%s\nnothing was changed" % error, file=sys.stderr)
         return 1
-    print("%s%d functions, %d replacements in %d files"
-          % ("" if a.write else "dry run: ", len(mapping), total, len(changed)))
-    if a.write:
+    print("%s%d %s, %d replacements in %d files"
+          % ("" if a.write else "dry run: ", len(mapping), "objects" if a.data else "functions", total, len(changed)))
+    if a.write and not a.data:  # the sources mark inferred names of functions only
         import mark_inferred  # it imports this module
         marked, lost = mark_inferred.run(root, write=True)
         print("comments of inferred names updated in %d files" % len(marked))
