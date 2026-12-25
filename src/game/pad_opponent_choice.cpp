@@ -17,9 +17,11 @@ int fn_801EF838(PadOpponent* self, int& jumps) {
         return self->pad;
     int freeCount = 0, usedCount = 0;
     int* near;
-    IntList::Iterator end;
-    end.p = board->pads[from].neighbours.end();
-    for (near = board->pads[from].neighbours.begin(); near != end.p; ++near) {
+    // The end of the list goes through `near` first: retail loads it into a scratch register and copies it.
+    IntList::Iterator last(board->pads[from].neighbours.end());
+    near = last.p;
+    int* end = near;
+    for (near = board->pads[from].neighbours.begin(); near != end; ++near) {
         PadUser* user = board->pads[*near].user;
         if (board->pads[*near].actor->isOn && (!user || !user->IsStanding()))
             self->freePads[freeCount++] = *near;
