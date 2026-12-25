@@ -2209,3 +2209,9 @@ When a script counts differences, compare the total, not a shortened list: a lis
 gcse joins two reads of `object.field` when both use the same pointer register. If retail computes the address again, the first read went through a pointer that was still in "memory" for cse:
 an inline function with the parameter `const T* const& pointer`, or a small wrapper object. `static inline vector3 PositionOf(const CActor* const& a) { return a->position; }`, `position = PositionOf(&camera);`.
 Do not pass a function parameter itself this way (`PositionOf(self)`): that puts it on the stack (frame 8 bytes too large).
+
+## A constant is loaded late, as if a block ended (`intersection`, 2026-12-24)
+
+Symptom: `lis` is early, but `lfs` of `1.0f` and its `fdivs` come after earlier stores. Lever: the constant stands in an **inline function**, here `operator/(const vector3& v, float s) { return v * (1.0f / s); }`,
+not at the call. The scheduler then makes the constant load wait for the stores. If only the order of equal stores to two stack temporaries differs, the temporaries have swapped slots: the outer copy
+(`Copy(a - b)`) gets its slot before the inner result.
