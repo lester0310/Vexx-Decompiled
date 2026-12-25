@@ -136,17 +136,22 @@ SpinResult fn_800C23E4(CActor& self, CActor& other, const vector3& point, const 
 }
 
 // CActor::BounceBack
-void fn_800C2B9C(CActor* self, CActor& other, const CCollision& collision) {
-    float friction = -1.0f;
+// Returns what the physics returns, or -1 when this actor cannot be pushed (the callers in fn_80175a7c use the value).
+// `factor` holds the friction of the material first and that of this actor later: retail keeps the two in one register (f0),
+// apart from `friction` (f1). Same lever as fn_800C13C0.
+float fn_800C2B9C(CActor* self, CActor& other, const CCollision& collision) {
+    float result = -1.0f;
     if (self->physics && self->physics->inverseMass != 0.0f) {
-        float found = friction;
-        if (collision.material) found = collision.material->friction;
-        if (found >= 0.0f) friction = found;
+        float friction;
+        float factor;
+        if (collision.material && (factor = collision.material->friction) >= 0.0f) friction = factor;
         else friction = other.Friction();
-        friction *= self->physics->friction;
+        factor = self->physics->friction;
+        friction *= factor;
         float bounce = other.Elasticity() * self->physics->elasticity;
-        fn_8007A82C(self->physics, other.physics, collision.normal, friction, bounce);
+        result = fn_8007A82C(self->physics, other.physics, collision.normal, friction, bounce);
     }
+    return result;
 }
 
 // CActor::HandleEntryByActor

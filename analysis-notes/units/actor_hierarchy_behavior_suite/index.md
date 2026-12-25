@@ -44,3 +44,7 @@ After the parser split, actor code begins at 0x800BA00C. Unnamed leaf functions 
   - The four functions with a trace at the start. Measured again (Scale / Move / MoveWithoutStepping / MoveWithStepping): none 4/6/121/82; `while (0) Call();` 0/0/121/82; `for (;;) { break; }` 0/0/121/82; `if (0) Call();` 4/6/121/82;
     `for (int k = 0; k < 0; ++k) { }` and `for (CActor* a = 0; a; a = a->NextPassenger()) { }` 0/0/11/55; a loop that runs 1 or 3 times 3/5/83/58. `Scale` and `Move` need only the loop notes, which are a
     barrier for the scheduler; the other two need a loop with a start value and a test. An idea, not proven: a debug macro of the original that expands to a loop which never runs. Not added.
+- 2026-12-24 (Fable pass): 19 to 20 of 25. `fn_800C2B9C` (BounceBack) 49/49 exact. Three causes: it returns the float of `fn_8007A82C`, or -1 (the callers in `fn_80175a7c` use it; that keeps the load of -1);
+  the choice is `material && friction >= 0 ? ... : other.Friction()` with one `else` reached from two tests (so 0.0 is loaded again); and one variable `factor` holds the material's friction and then this actor's
+  (lever of `fn_800C13C0`, see the playbook). About 50 forms measured before that.
+  PS2 `Scale` and `Move` have a guarded first-time initialization of `_RecursionCount` where GameCube has its trace; initializer forms on GameCube (`= 0`, `= int()`, a `const int`) change nothing (4).
