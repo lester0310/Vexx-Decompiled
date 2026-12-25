@@ -192,17 +192,6 @@ public:
     // 44: table of virtual functions
 
     CMaterial(const char* name);
-    void Clear() {
-        types = 0;
-        flags = 0;
-        friction = -1.0f;
-        glow = 0.0f;
-        damagees = 0;
-        damage = 0.0f;
-        damageKind = 0;
-        bounce = 0;
-        specular = 0;
-    }
     virtual ~CMaterial();                            // 1
     virtual void Apply(CActor& self, CActor& other); // 2
     virtual void Apply2(const CActor& self, CActor& other);  // 3
@@ -351,9 +340,21 @@ CMaterial::~CMaterial() {
     bounce = 0;
 }
 
+inline void Clear(CMaterial& material) {
+    material.types = 0;
+    material.flags = 0;
+    material.friction = -1.0f;
+    material.glow = 0.0f;
+    material.damagees = 0;
+    material.damage = 0.0f;
+    material.damageKind = 0;
+    material.bounce = 0;
+    material.specular = 0;
+}
+
 // 0x80070F60 (132 bytes)
 CMaterial::CMaterial(const char* materialName) {
-    Clear();
+    Clear(*this);
     name = materialName;
 }
 

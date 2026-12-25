@@ -147,18 +147,21 @@ class CLevelProperties {
 
 public:
     CLevelProperties();
+    void Clear() {
+        field12 = field16 = 1.0f;
+        field20 = 0;
+        field24 = 0;
+        field36 = 0;
+        field40 = 0;
+        gravity.x = gravity.z = 0.0f;
+        gravity.y = -9.8f;
+        field108 = field112 = -1;
+    }
 };
 
 // 0x80052EBC (152 bytes): fn_80052EBC
 CLevelProperties::CLevelProperties() {
-    field12 = field16 = 1.0f;
-    field20 = 0;
-    field24 = 0;
-    field36 = 0;
-    field40 = 0;
-    gravity.x = gravity.z = 0.0f;
-    gravity.y = -lbl_8025A6EC;
-    field108 = field112 = -1;
+    Clear();
 }
 
 extern "C" {
