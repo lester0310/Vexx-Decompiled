@@ -1487,7 +1487,7 @@
    "fn_8001166C"
   ]
  ],
- "scene_paths_physics_suite.o": [
+ "path.o": [
   [
    "__6FloatsRC5Empty",
    "fn_0x8022FE20"
@@ -1553,7 +1553,241 @@
    "_Limiter$1107"
   ]
  ],
- "scene_materials_navigation_suite.o": [
+ "path_node.o": [
+  [
+   "__6FloatsRC5Empty",
+   "fn_0x8022FE20"
+  ],
+  [
+   "_._6Floats",
+   "fn_0x8022F88C"
+  ],
+  [
+   "__16PerformanceItemsRC5Empty",
+   "fn_802305F8"
+  ],
+  [
+   "sym_CBasePath_GetPoint",
+   "CBasePath::GetPoint"
+  ],
+  [
+   "sym_ct__6CPathsFv",
+   "__ct__6CPathsFv"
+  ],
+  [
+   "sym_dt__6CPathsFv",
+   "__dt__6CPathsFv"
+  ],
+  [
+   "sym_CSimpleParticle_GetPhyVelocity",
+   "CSimpleParticle::GetPhyVelocity"
+  ],
+  [
+   "sym_CPerformanceGroup_Load",
+   "CPerformanceGroup::Load"
+  ],
+  [
+   "sym_CPerformanceGroups___ct",
+   "CPerformanceGroups::__ct"
+  ],
+  [
+   "sym_dt__Q25x_std7stringsFv",
+   "__dt__Q25x_std7stringsFv"
+  ],
+  [
+   "sym_dl__19CGameClassAllocatorPv",
+   "__dl__19CGameClassAllocatorPv"
+  ],
+  [
+   "__14CompiledParser",
+   "__ct__23CCompiledTextFileParserFv"
+  ],
+  [
+   "_._14CompiledParser",
+   "__dt__23CCompiledTextFileParserFv"
+  ],
+  [
+   "sym_OpenFile",
+   "CCompiledTextFileParser::OpenFile"
+  ],
+  [
+   "sym_CreatePerformance",
+   "CPerformance::CreateByParsing"
+  ],
+  [
+   "sym_Limiter",
+   "_Limiter$1107"
+  ]
+ ],
+ "performance_group.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "__6FloatsRC5Empty",
+   "fn_0x8022FE20"
+  ],
+  [
+   "_._6Floats",
+   "fn_0x8022F88C"
+  ],
+  [
+   "__16PerformanceItemsRC5Empty",
+   "fn_802305F8"
+  ],
+  [
+   "sym_CBasePath_GetPoint",
+   "CBasePath::GetPoint"
+  ],
+  [
+   "sym_ct__6CPathsFv",
+   "__ct__6CPathsFv"
+  ],
+  [
+   "sym_dt__6CPathsFv",
+   "__dt__6CPathsFv"
+  ],
+  [
+   "sym_CSimpleParticle_GetPhyVelocity",
+   "CSimpleParticle::GetPhyVelocity"
+  ],
+  [
+   "sym_CPerformanceGroup_Load",
+   "CPerformanceGroup::Load"
+  ],
+  [
+   "sym_CPerformanceGroups___ct",
+   "CPerformanceGroups::__ct"
+  ],
+  [
+   "sym_dt__Q25x_std7stringsFv",
+   "__dt__Q25x_std7stringsFv"
+  ],
+  [
+   "sym_dl__19CGameClassAllocatorPv",
+   "__dl__19CGameClassAllocatorPv"
+  ],
+  [
+   "__14CompiledParser",
+   "__ct__23CCompiledTextFileParserFv"
+  ],
+  [
+   "_._14CompiledParser",
+   "__dt__23CCompiledTextFileParserFv"
+  ],
+  [
+   "sym_OpenFile",
+   "CCompiledTextFileParser::OpenFile"
+  ],
+  [
+   "sym_CreatePerformance",
+   "CPerformance::CreateByParsing"
+  ],
+  [
+   "sym_Limiter",
+   "_Limiter$1107"
+  ]
+ ],
+ "ambient_volume_manager.o": [
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ],
+  [
+   "__13CLightManager",
+   "fn_800708D8"
+  ],
+  [
+   "Reset__13CLightManager",
+   "fn_800709E0"
+  ],
+  [
+   "_._13CLightManager",
+   "fn_80070AF8"
+  ],
+  [
+   "SetPosition__13CLightManager",
+   "fn_80070B74"
+  ],
+  [
+   "SetLights__13CLightManager",
+   "fn_80070B78"
+  ],
+  [
+   "SetMeshType__13CLightManager",
+   "fn_80070B7C"
+  ],
+  [
+   "Update__13CLightManager",
+   "fn_80070B80"
+  ],
+  [
+   "GetLights__13CLightManager",
+   "fn_80070B84"
+  ],
+  [
+   "DefaultVolume__13CLightManageri",
+   "CAmbientVolumeManager::DefaultVolume"
+  ],
+  [
+   "_._11CVolumeNode",
+   "fn_80070C20"
+  ],
+  [
+   "CreateByParsing__9CMaterialR15CTextFileParser",
+   "fn_80070C98"
+  ],
+  [
+   "_._9CMaterial",
+   "fn_80070EEC"
+  ],
+  [
+   "__9CMaterialPCc",
+   "fn_80070F60"
+  ],
+  [
+   "ParseProperty__9CMaterialR15CTextFileParser",
+   "fn_80070FE4"
+  ],
+  [
+   "Apply__9CMaterialR6CActorT1",
+   "fn_80071034"
+  ],
+  [
+   "Apply2__9CMaterialRC6CActorR6CActor",
+   "fn_80071038"
+  ],
+  [
+   "__10CMaterials",
+   "fn_80071118"
+  ],
+  [
+   "_._10CMaterials",
+   "fn_8007114C"
+  ],
+  [
+   "__Q25x_std14materials_baseRCQ25x_std9allocator",
+   "fn_8022DC90"
+  ],
+  [
+   "_._Q25x_std14materials_base",
+   "fn_8022DBF4"
+  ],
+  [
+   "_vt.13CLightManager",
+   "lbl_802A9C08"
+  ],
+  [
+   "_vt.9CMaterial",
+   "lbl_802A9C50"
+  ]
+ ],
+ "material.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
   [
    "__13CLightManager",
    "fn_800708D8"
@@ -10027,34 +10261,6 @@
   [
    "_vt.8CNavNode",
    "lbl_802A9E58"
-  ]
- ],
- "path.o": [
-  [
-   "_._5CPath",
-   "fn_800793BC"
-  ],
-  [
-   "_vt.5CPath",
-   "lbl_802A9E70"
-  ],
-  [
-   "CBasePath_GetPoint",
-   "CBasePath::GetPoint"
-  ]
- ],
- "path_node.o": [
-  [
-   "_._9CPathNode",
-   "fn_80079B6C"
-  ],
-  [
-   "_vt.9CPathNode",
-   "lbl_802A9E90"
-  ],
-  [
-   "CPathNode_GetScale",
-   "CSimpleParticle::GetPhyVelocity"
   ]
  ],
  "performance_groups.o": [

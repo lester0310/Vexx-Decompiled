@@ -1,7 +1,7 @@
 ---
 unit: game/load_particle
 symbol: load_particle
-status: pending
+status: matched
 score: 19/19
 updated: 2026-12-23
 levers: []
