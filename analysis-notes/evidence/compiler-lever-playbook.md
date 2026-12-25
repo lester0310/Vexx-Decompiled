@@ -2316,3 +2316,9 @@ external. A member must be defined before the functions that inline it, and afte
 
 **Order of stores.** For a constructor or a clear function of up to 20 stores, a script that moves one line at a time and keeps the better result found the
 exact order in under a minute (`DeferredPreRender`, `CBaseTextureStage::Initialize`). When it stops at 2 to 5, repeat one store.
+
+## A constant is loaded late, as if a block ended (`intersection`, 2026-12-24)
+
+Symptom: `lis` is early, but `lfs` of `1.0f` and its `fdivs` come after earlier stores. Lever: the constant stands in an **inline function**, here `operator/(const vector3& v, float s) { return v * (1.0f / s); }`,
+not at the call. The scheduler then makes the constant load wait for the stores. If only the order of equal stores to two stack temporaries differs, the temporaries have swapped slots: the outer copy
+(`Copy(a - b)`) gets its slot before the inner result.

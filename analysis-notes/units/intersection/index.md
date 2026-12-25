@@ -1,7 +1,7 @@
 ---
 unit: intersection
-status: near-match
-score: 14/15
+status: match
+score: 15/15
 updated: 2026-12-24
 ---
 
@@ -21,3 +21,5 @@ they look like copy mistakes of the original.
   registers of `point` and `center`. Retail computes `point + motion * time` before the stores to `contact.position`, but loads the constant of
   `1.0f / radius` only after them, as if a block ended there. Tried without a match: time in a local variable, source before the position,
   `SetPosition`, the position read back from the contact, `SetAlong`, early returns, one exit.
+- 2026-12-24 (2): 15/15. `fn_800B5188` exact with `contact.position = center` after `source`, and `Copy(center - source) / radius` with an `operator/` that computes `1.0f / s` itself. With the
+  reciprocal written at the call, its constant load moves before the stores (77 different); without `Copy`, two temporaries swap their stack slots (12 different).

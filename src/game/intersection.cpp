@@ -45,6 +45,8 @@ inline vector3 operator-(const vector3& a, const vector3& b) { return vector3(a.
 inline vector3 operator*(const vector3& a, float s) { return vector3(a.x * s, a.y * s, a.z * s); }
 // Retail copies the vector before it divides it by a length, so the original operator did so too. INFERRED
 inline vector3 Copy(const vector3& v) { return vector3(v.x, v.y, v.z); }
+// The reciprocal is computed inside: retail loads the 1.0f after the vector is ready.
+inline vector3 operator/(const vector3& v, float s) { return v * (1.0f / s); }
 inline vector3 Cross(const vector3& a, const vector3& b) {
     return vector3(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
@@ -332,20 +334,27 @@ int fn_800B5188(CContact& contact, const vector3& point, const vector3& motion, 
             contact.SetNormal(normal * -motion.Dot(normal));
         }
     } else {
-        hit = 0;
-        if (!(motionSquared <= Square(0.001f))) {
+        if (motionSquared <= Square(0.001f)) {
+            hit = 0;
+        } else {
             float along = toCenter.Dot(motion);
-            if (!(along < 0.0f)) {
+            if (along < 0.0f) {
+                hit = 0;
+            } else {
                 float alongSquared = along * along / motionSquared;
                 float inside = radiusSquared - (distanceSquared - alongSquared);
-                if (!(inside <= 0.0f)) {
+                if (inside <= 0.0f) {
+                    hit = 0;
+                } else {
                     float distance = x_sqrt__Ff(alongSquared) - x_sqrt__Ff(inside);
-                    if (!(distance < 0.0f) && !(distance * distance > motionSquared)) {
+                    if (distance < 0.0f || distance * distance > motionSquared) {
+                        hit = 0;
+                    } else {
                         hit = 1;
                         contact.time = distance / x_sqrt__Ff(motionSquared);
-                        contact.position = center;
                         vector3 source = point + motion * contact.time;
-                        vector3 normal = Copy(center - source) * (1.0f / radius);
+                        contact.position = center;
+                        vector3 normal = Copy(center - source) / radius;
                         float speed = motion.Dot(normal);
                         if (speed <= 0.0f)
                             hit = 0;
