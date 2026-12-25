@@ -647,6 +647,15 @@ int sym_empty_safe_ptr_list(void*);
 void fn_8019BF50(void*, void*);
 void fn_801B6F00(Enemy*, Vector*);
 Vector sym_BuildAngles(const Quaternion&);
+// The rotation is a quaternion that is turned into angles when somebody asks for them.
+inline Vector& AnglesOf(Enemy* self) {
+    if (self->field244) {
+        self->field244 = 0;
+        self->field264 = sym_BuildAngles(self->field248);
+    }
+    return self->field264;
+}
+inline Vector PlaceOf(const Enemy* self) { return *reinterpret_cast<const Vector*>(&self->field72); }
 float fn_800D5650(Enemy*, void*);
 void fn_801B81B0(Enemy*);
 void fn_801B8FD4();
@@ -1223,11 +1232,7 @@ void fn_801BEB98(Enemy* self) {
     position.y = self->field172;
     SetPosition__6CActorFRC7vector3(self, position);
     self->field50 |= 2;
-    if (self->field244) {
-        self->field244 = 0;
-        self->field264 = sym_BuildAngles(self->field248);
-    }
-    Vector& angles = self->field264;
+    Vector& angles = AnglesOf(self);
     angles.y += fn_800D5650(self, __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48));
     fn_801D3518(self->field1368, 0);
 }
