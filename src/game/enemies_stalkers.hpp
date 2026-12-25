@@ -88,12 +88,12 @@ int fn_800D4CFC(Creature*);
 void RemoveDrivenMachinePart__6CActorFP6CActor(Creature*, Creature*);
 void fn_800D62F0(Creature*, int bone);
 int fn_801C5EF8(Creature*);
-void fn_801C42D0(Creature*);
+void Begin__9CCreatureFv(Creature*);
 int fn_801C6DAC(Creature*, float);       // returns a value; the order of the instructions at the call depends on it
 void fn_801CE57C(Creature*);
 void fn_801DB414(int, int);
-const Matrix4* fn_801DD6F4(const Matrix4*, const Matrix4*, const Vec3&, int bone, void* actor);
-const Matrix4* fn_801DEBBC(const Matrix4*, const Matrix4*, const Vec3&, int bone, void* actor);
+const Matrix4* HeadTrackCallBack__6CSharkFPC7matrix4PC7matrix4RC7vector3iPv(const Matrix4*, const Matrix4*, const Vec3&, int bone, void* actor);
+const Matrix4* HeadTrackCallBack__6CSliphFPC7matrix4PC7matrix4RC7vector3iPv(const Matrix4*, const Matrix4*, const Vec3&, int bone, void* actor);
 void fn_801DD070();
 void fn_801DD074(Creature*);
 void fn_801DD0B8();
@@ -111,7 +111,7 @@ void fn_801DD3D8(Creature*);
 void fn_801DD4B8();
 void fn_801DD4BC(Creature*);
 void fn_801DD570();
-void fn_801E01B4(int);
+void EnterHideMode__6CSliphFv(int);
 void fn_801E0244(int, float);
 void fn_801E0304(int);
 void fn_801E0384();
@@ -195,7 +195,7 @@ inline int PreviousMode(const Creature* self) { return LacksMode(self) ? 0 : sel
 // INFERRED: is it at the place where it lives?
 inline bool IsAtHome(Creature* self) {
     bool home = false;
-    if (self->range.reach656 > 0.0f && fn_801C7A98(self, self->Position()))
+    if (self->range.reach656 > 0.0f && IsOutsidePatrolRange__9CCreatureCFRC7vector3(self, self->Position()))
         home = true;
     return home;
 }

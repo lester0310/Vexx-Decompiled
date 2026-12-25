@@ -569,7 +569,7 @@ void sym_WraithsEnd(void* out, ...);
 extern "C" {
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const Table*);
 int fn_801CDF4C(Enemy*, Parser*);
-int fn_801DB5B4(Enemy*, Parser*);
+int ParseProperty__17CBaseShadowWraithFR15CTextFileParser(Enemy*, Parser*);
 extern const Table lbl_8028213C, lbl_80281FC4, lbl_8028206C;
 }
 inline int ParseEnemy(Enemy* self, Parser* parser) {
@@ -580,7 +580,7 @@ inline int ParseEnemy(Enemy* self, Parser* parser) {
 }
 inline int ParseGhost(Enemy* self, Parser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8028206C) || fn_801DB5B4(self, parser))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8028206C) || ParseProperty__17CBaseShadowWraithFR15CTextFileParser(self, parser))
         parsed = 1;
     return parsed;
 }
@@ -600,26 +600,26 @@ void fn_801BD884(Enemy* self, int kind, int value, float* damage);
 void fn_801BE118(Enemy* self, int flags);
 void fn_801BE3AC(Enemy* self, int flags);
 void sym_CSnicker_EnterSwoopAttack(Enemy* self);
-void fn_801BD74C(Enemy* self, int flags);
+void __dt__Q26Bosses15CBaseNormalYabuFv(Enemy* self, int flags);
 void StartSpawnApproachTimers__Q26Bosses15CBaseNormalYabuFv(Enemy* self);
 void fn_801BEDA8(Enemy* self);
 void fn_801BDF34(Enemy* self);
-void fn_801BDA84(Enemy* self);
+void AdvanceIdle2Mode__Q26Bosses15CBaseNormalYabuFf(Enemy* self);
 void fn_801BDBAC(Enemy* self, float seconds);
-void fn_801BEA80(Enemy* self, float seconds);
-void fn_801BE014(Enemy* self);
+void AdvanceDisappearMode__Q26Bosses12CNormalYabu1Ff(Enemy* self, float seconds);
+void EnterScreamMode__Q26Bosses15CBaseNormalYabuFv(Enemy* self);
 Enemy* fn_801BE168(int type, int name, int level);
-void fn_801BE33C(Enemy* self, float seconds);
-void fn_801BE650(Enemy* self, int flags);
+void AdvanceAttackMode__Q36Bosses12CNormalYabu118CYabuShadowWraith2Ff(Enemy* self, float seconds);
+void __dt__Q26Bosses12CNormalYabu1Fv(Enemy* self, int flags);
 void fn_801BE7FC(Enemy* self);
-void fn_801BE9D4(Enemy* self);
-void fn_801BEB98(Enemy* self);
+void EnterDisappearMode__Q26Bosses15CBaseNormalYabuFv(Enemy* self);
+void EnterReappearMode__Q26Bosses12CNormalYabu1Fv(Enemy* self);
 void sym_Bosses_CNormalYabu1_AdvanceSummonWraithsToSelf2Mode(Enemy* self);
-void fn_801BF514(Enemy* self, int flags);
+void __dt__Q26Bosses12CMonsterYabuFv(Enemy* self, int flags);
 void sym_Bosses_CMonsterYabu_HandleAllResourcesLoaded(Enemy* self, int argument1);
 int fn_801BF7CC(Enemy* self, float range);
-float fn_801BF958(Enemy* self);
-void fn_801BFAFC(Enemy* self);
+float TurningSpeed__Q26Bosses12CMonsterYabuCFv(Enemy* self);
+void AdvanceStunnedMode__Q26Bosses12CMonsterYabuFf(Enemy* self);
 void fn_801BFD4C(Enemy* self);
 void fn_801BFE6C(Enemy* self);
 extern const Table lbl_8028213C, lbl_80281FC4, lbl_80282390, lbl_8028206C, lbl_80282410, lbl_802825B8;
@@ -628,9 +628,9 @@ extern const char* lbl_802A7C88;
 extern float lbl_8031EB6C, lbl_8031EB70;
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const Table*);
 int fn_801CDF4C(Enemy*, Parser*);
-int fn_801DB5B4(Enemy*, Parser*);
+int ParseProperty__17CBaseShadowWraithFR15CTextFileParser(Enemy*, Parser*);
 void fn_801CE574(Enemy*, int, int, float*);
-void fn_801DB500(Enemy*, int);
+void __dt__17CBaseShadowWraithFv(Enemy*, int);
 void fn_801CF850(Enemy*, int);
 void fn_80254E9C(void*, int);
 void sym_t8safe_ptr1Z6CActor(void*, int);
@@ -642,7 +642,7 @@ void* __nw__FUi(unsigned int);
 Enemy* fn_801DB47C(void*, int, int, int);
 void __ct__17safe_ptr_6CActor_FP6CActor(void*, int);
 float fn_800D6A94(Enemy*);
-void fn_801DA93C(Enemy*, float);
+void AdvanceAttackMode__17CBaseShadowWraithFf(Enemy*, float);
 int sym_empty_safe_ptr_list(void*);
 void fn_8019BF50(void*, void*);
 void fn_801B6F00(Enemy*, Vector*);
@@ -657,8 +657,8 @@ inline Vector& AnglesOf(Enemy* self) {
 }
 inline void SetByte943(Enemy* self, int value) { *(reinterpret_cast<char*>(self) + 943) = value; }
 float fn_800D5650(Enemy*, void*);
-void fn_801B81B0(Enemy*);
-void fn_801B8FD4();
+void TransformIntoMonsterYabu__Q26Bosses12CNormalYabu1Fv(Enemy*);
+void HeadTrackCallBack__Q26Bosses12CMonsterYabuFPC7matrix4PC7matrix4RC7vector3iPv();
 void fn_800D62B8(Enemy*, int, void (*)(), Enemy*, int);
 int FindHotPointIndex__14CActorTypeInfoCFPCc(int, const char*);
 void __dt__6CActorFv(Enemy*, int);
@@ -743,15 +743,15 @@ void fn_801C04DC(int);
 void fn_801C0524(int);
 void fn_801C0578();
 void fn_801C84A0(Enemy*, int);
-void fn_801CD598(Enemy*, int);
-void fn_801CF280(Enemy*);
-void fn_801CF50C(Enemy*, int, int, float);
+void HandleAllResourcesLoaded__9CCreatureFP9CGeometry(Enemy*, int);
+void EnterDieMode__9CCreatureFv(Enemy*);
+void PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(Enemy*, int, int, float);
 void fn_801CF914(Enemy*, int);
 void fn_801CF960(Argument0_fn_801BFFBC*);
 float fn_801D3288(EnemyIn1664*);
 void fn_801D3518(void*, Result_Player__6CLevelCFi*);
 void fn_801D3550(void*, int);
-int fn_801DA548(Enemy*, int);
+int AttemptToAttackActor__17CBaseShadowWraithFP6CActor(Enemy*, int);
 void __dt__16CSimpleAnimationFv(int, int);
 int fn_80254E8C(void*);
 void link__t8safe_ptr1Z6CActorP6CActor(Data_lbl_8031EB58*, int);
@@ -779,7 +779,7 @@ void fn_801BD718(Enemy* self) {
     self->Slot223();
 }
 
-void fn_801BD74C(Enemy* self, int flags) {
+void __dt__Q26Bosses15CBaseNormalYabuFv(Enemy* self, int flags) {
     *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802BF200;
     fn_80254E9C(self->field1492, 0);
     *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802C06E8;
@@ -790,8 +790,8 @@ int fn_801BD7A8(Enemy* self, Parser* parser) {
     return ParseYabu(self, parser);
 }
 
-void fn_801BD83C(Enemy* self, int argument1) {
-    fn_801CD598(self, argument1);
+void HandleAllResourcesLoaded__Q26Bosses15CBaseNormalYabuFP9CGeometry(Enemy* self, int argument1) {
+    HandleAllResourcesLoaded__9CCreatureFP9CGeometry(self, argument1);
     self->Slot76(1);
 }
 
@@ -800,7 +800,7 @@ void fn_801BD884(Enemy* self, int kind, int value, float* damage) {
     fn_801CE574(self, kind, value, damage);
 }
 
-int fn_801BD8B4(Enemy* self) {
+int AllYabuSpawnDead__Q26Bosses15CBaseNormalYabuCFv(Enemy* self) {
     return (fn_80254E8C(&self->field1492) != 0) && self->field1512 <= 0;
 }
 
@@ -817,31 +817,31 @@ void StartSpawnApproachTimers__Q26Bosses15CBaseNormalYabuFv(Enemy* self) {
     }
 }
 
-void fn_801BD9CC(int argument0) {
+void EnterIdleMode__Q26Bosses15CBaseNormalYabuFv(int argument0) {
     fn_801CF960(reinterpret_cast<Argument0_fn_801BFFBC*>(argument0));
 }
 
-void fn_801BD9EC() {
+void AdvanceIdleMode__Q26Bosses15CBaseNormalYabuFf() {
 }
 
-void fn_801BD9F0() {
+void ExitIdleMode__Q26Bosses15CBaseNormalYabuFv() {
 }
 
-void fn_801BD9F4(Enemy* self) {
+void AdvanceTauntMode__Q26Bosses15CBaseNormalYabuFf(Enemy* self) {
     if (self->field108 != 0) {
         self->Slot76(23);
     }
 }
 
-void fn_801BDA3C() {
+void ExitTauntMode__Q26Bosses15CBaseNormalYabuFv() {
 }
 
-void fn_801BDA40(Argument0_fn_801BDA40* argument0) {
+void EnterIdle2Mode__Q26Bosses15CBaseNormalYabuFv(Argument0_fn_801BDA40* argument0) {
     int value18 = argument0->field88;
     fn_801D3518(&argument0->field1368, Player__6CLevelCFi(value18, 0));
 }
 
-void fn_801BDA84(Enemy* self) {
+void AdvanceIdle2Mode__Q26Bosses15CBaseNormalYabuFf(Enemy* self) {
     if (self->Slot236()) {
         self->Slot76(22);
     } else if (Player__6CLevelCFi(self->field88, 0)->Get512_24Of() > 0.0f) {
@@ -854,7 +854,7 @@ void fn_801BDA84(Enemy* self) {
     }
 }
 
-void fn_801BDB4C() {
+void ExitIdle2Mode__Q26Bosses15CBaseNormalYabuFv() {
 }
 
 void fn_801BDB50(Enemy* self) {
@@ -885,42 +885,42 @@ void fn_801BDBAC(Enemy* self, float seconds) {
     }
 }
 
-void fn_801BDCCC(Enemy* self) {
+void ExitDisappearMode__Q26Bosses15CBaseNormalYabuFv(Enemy* self) {
     SetRendered__6CActorFi(self, 1);
     self->field548 = self->field548 & -41;
     self->field1488 = -1.0f;
 }
 
-void fn_801BDD18() {
+void EnterVictoryMode__Q26Bosses15CBaseNormalYabuFv() {
 }
 
-void fn_801BDD1C() {
+void AdvanceVictoryMode__Q26Bosses15CBaseNormalYabuFf() {
 }
 
-void fn_801BDD20() {
+void ExitVictoryMode__Q26Bosses15CBaseNormalYabuFv() {
 }
 
-void fn_801BDD24(Enemy* self) {
+void EnterSummonWraithsMode__Q26Bosses15CBaseNormalYabuFv(Enemy* self) {
     fn_801D3550(&self->field1368, reinterpret_cast<int>(__cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48)) + 72);
     if (self->field1512 < 0) {
         self->field1512 = self->field1528;
     }
 }
 
-void fn_801BDD7C(Enemy* self) {
+void AdvanceSummonWraithsMode__Q26Bosses15CBaseNormalYabuFf(Enemy* self) {
     if (self->field108 != 0) {
         self->Slot76(21);
     }
 }
 
-void fn_801BDDC4(Argument0_fn_801BDDC4* argument0) {
+void EnterInhibitPlayerMode__Q26Bosses15CBaseNormalYabuFv(Argument0_fn_801BDDC4* argument0) {
     int value18 = argument0->field88;
     Player__6CLevelCFi(value18, 0)->Slot54(argument0, 5, 0, 0);
     int value4c = argument0->field88;
     fn_801D3518(&argument0->field1368, Player__6CLevelCFi(value4c, 0));
 }
 
-void fn_801BDE3C(Enemy* self) {
+void AdvanceInhibitPlayerMode__Q26Bosses15CBaseNormalYabuFf(Enemy* self) {
     const float limit = 1.25f;
     float value2cf13;
     if (self->field324 != 0) {
@@ -933,15 +933,15 @@ void fn_801BDE3C(Enemy* self) {
     }
 }
 
-void fn_801BDEA4() {
+void ExitInhibitPlayerMode__Q26Bosses15CBaseNormalYabuFv() {
 }
 
-void fn_801BDEA8(Argument0_fn_801BDEA8* argument0) {
+void EnterPointMode__Q26Bosses15CBaseNormalYabuFv(Argument0_fn_801BDEA8* argument0) {
     int value18 = argument0->field88;
     fn_801D3518(&argument0->field1368, Player__6CLevelCFi(value18, 0));
 }
 
-void fn_801BDEEC(Enemy* self) {
+void AdvancePointMode__Q26Bosses15CBaseNormalYabuFf(Enemy* self) {
     if (self->field108 != 0) {
         self->Slot76(23);
     }
@@ -963,7 +963,7 @@ void fn_801BDF34(Enemy* self) {
     self->field1540 = 0;
 }
 
-void fn_801BE014(Enemy* self) {
+void EnterScreamMode__Q26Bosses15CBaseNormalYabuFv(Enemy* self) {
     const float shortest = 2.0f;
     fn_801D3518(self->field1368, 0);
     const float spread = 0.5f;
@@ -972,7 +972,7 @@ void fn_801BE014(Enemy* self) {
     self->field1516 = 0;
 }
 
-void fn_801BE07C(Enemy* self) {
+void AdvanceScreamMode__Q26Bosses15CBaseNormalYabuFf(Enemy* self) {
     if (self->field108 != 0) {
         int value20 = self->field1520;
         self->field1520 = value20 + 1;
@@ -983,21 +983,21 @@ void fn_801BE07C(Enemy* self) {
     }
 }
 
-void fn_801BE0FC() {
+void ExitScreamMode__Q26Bosses15CBaseNormalYabuFv() {
 }
 
-int fn_801BE100() {
+int ModeTable__Q36Bosses12CNormalYabu118CYabuShadowWraith2CFv() {
     return reinterpret_cast<int>(&lbl_802823A8);
 }
 
-int fn_801BE10C() {
+int ModeHierarchy__Q36Bosses12CNormalYabu118CYabuShadowWraith2CFv() {
     return reinterpret_cast<int>(&lbl_802823A0);
 }
 
 void fn_801BE118(Enemy* self, int flags) {
     *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802C0038;
     sym_t8safe_ptr1Z6CActor(self->field1432, 2);
-    fn_801DB500(self, flags);
+    __dt__17CBaseShadowWraithFv(self, flags);
 }
 
 Enemy* fn_801BE168(int type, int name, int level) {
@@ -1019,28 +1019,28 @@ int fn_801BE1F0(Enemy* self, Parser* parser) {
     return parsed;
 }
 
-void fn_801BE284(Enemy* self) {
+void EnterPatrolOrNextBestMode__Q36Bosses12CNormalYabu118CYabuShadowWraith2Fv(Enemy* self) {
     self->Slot76(4);
 }
 
-void fn_801BE2BC() {
+void EnterApproachMode__Q36Bosses12CNormalYabu118CYabuShadowWraith2Fv() {
 }
 
-void fn_801BE2C0(Enemy* self) {
+void AdvanceApproachMode__Q36Bosses12CNormalYabu118CYabuShadowWraith2Ff(Enemy* self) {
     Result_cl__Ct8safe_ptr1Z6CActor* value18 = __cl__Ct8safe_ptr1Z6CActor(&self->field1432);
     fn_801CF914(self, value18->field1600);
     int value2c = value18->field1600;
-    if (fn_801DA548(self, value2c) != 0) {
+    if (AttemptToAttackActor__17CBaseShadowWraithFP6CActor(self, value2c) != 0) {
         self->Slot13(6, self, lbl_802A7C64);
     }
 }
 
-void fn_801BE33C(Enemy* self, float seconds) {
+void AdvanceAttackMode__Q36Bosses12CNormalYabu118CYabuShadowWraith2Ff(Enemy* self, float seconds) {
     const float limit = 0.05f;
     if (fn_800D6A94(self) < limit)
         self->Slot55();
     else
-        fn_801DA93C(self, seconds);
+        AdvanceAttackMode__17CBaseShadowWraithFf(self, seconds);
 }
 
 void fn_801BE3AC(Enemy* self, int flags) {
@@ -1059,11 +1059,11 @@ void fn_801BE438(int argument0, float number1) {
     Update__6CActorFf(argument0, number1);
 }
 
-int fn_801BE458() {
+int ModeTable__Q26Bosses12CNormalYabu1CFv() {
     return reinterpret_cast<int>(&lbl_8028246C);
 }
 
-int fn_801BE464() {
+int ModeHierarchy__Q26Bosses12CNormalYabu1CFv() {
     return reinterpret_cast<int>(&lbl_80282420);
 }
 
@@ -1127,7 +1127,7 @@ void fn_801BE630() {
     fn_801BEEF8();
 }
 
-void fn_801BE650(Enemy* self, int flags) {
+void __dt__Q26Bosses12CNormalYabu1Fv(Enemy* self, int flags) {
     *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802BE0B0;
     sym_t8safe_ptr1Z6CActor(self->field1576, 2);
     sym_t8safe_ptr1Z6CActor(self->field1564, 2);
@@ -1165,7 +1165,7 @@ void fn_801BE8B8(Enemy* self) {
     self->field1604 = 4;
 }
 
-int fn_801BE8C4(Enemy* self) {
+int CanInhibitPlayer__Q26Bosses12CNormalYabu1CFv(Enemy* self) {
     return (self->Get324_0() != 30) && (self->Get324_0() != 31) && (self->field1636 == 0);
 }
 
@@ -1178,7 +1178,7 @@ void fn_801BE91C() {
 void fn_801BE920() {
 }
 
-void fn_801BE924(Enemy* self, float number1) {
+void AdvanceIdleMode__Q26Bosses12CNormalYabu1Ff(Enemy* self, float number1) {
     if (self->field1636 != 0) {
         if (self->field1632 < 0.0f) {
             self->field1632 = 0.0f;
@@ -1191,11 +1191,11 @@ void fn_801BE924(Enemy* self, float number1) {
     }
 }
 
-void fn_801BE9A0(Enemy* self) {
+void AdvanceDieMode__Q26Bosses12CNormalYabu1Ff(Enemy* self) {
     self->Slot55();
 }
 
-void fn_801BE9D4(Enemy* self) {
+void EnterDisappearMode__Q26Bosses15CBaseNormalYabuFv(Enemy* self) {
     fn_801D3518(self->field1368, 0);
     if (self->field1488 < 0.0f)
         self->field1488 = 0.5f;
@@ -1208,7 +1208,7 @@ void fn_801BE9D4(Enemy* self) {
     }
 }
 
-// The body of fn_801BEA80 is an inline function in the original: its constants are loaded after the stores before them. INFERRED name.
+// The body of AdvanceDisappearMode__Q26Bosses12CNormalYabu1Ff is an inline function in the original: its constants are loaded after the stores before them. INFERRED name.
 inline void SinkAway(Enemy* self, float seconds) {
     if (self->field108) {
         SetRendered__6CActorFi(self, 0);
@@ -1228,9 +1228,9 @@ inline void SinkAway(Enemy* self, float seconds) {
         }
     }
 }
-void fn_801BEA80(Enemy* self, float seconds) { SinkAway(self, seconds); }
+void AdvanceDisappearMode__Q26Bosses12CNormalYabu1Ff(Enemy* self, float seconds) { SinkAway(self, seconds); }
 
-void fn_801BEB98(Enemy* self) {
+void EnterReappearMode__Q26Bosses12CNormalYabu1Fv(Enemy* self) {
     Vector position = self->field1588;
     position.y = self->field172;
     SetPosition__6CActorFRC7vector3(self, position);
@@ -1240,7 +1240,7 @@ void fn_801BEB98(Enemy* self) {
     fn_801D3518(self->field1368, 0);
 }
 
-void fn_801BEC6C() {
+void ExitReappearMode__Q26Bosses12CNormalYabu1Fv() {
 }
 
 void fn_801BEC70(Enemy* self) {
@@ -1297,7 +1297,7 @@ void fn_801BEE78() {
 
 void sym_Bosses_CNormalYabu1_AdvanceSummonWraithsToSelf2Mode(Enemy* self) {
     if (self->field108)
-        fn_801B81B0(self);
+        TransformIntoMonsterYabu__Q26Bosses12CNormalYabu1Fv(self);
 }
 
 void fn_801BEEA8() {
@@ -1315,11 +1315,11 @@ void fn_801BEEB0(Enemy* self) {
 void fn_801BEEF8() {
 }
 
-int fn_801BEEFC() {
+int ModeTable__Q26Bosses12CMonsterYabuCFv() {
     return reinterpret_cast<int>(&lbl_80282698);
 }
 
-int fn_801BEF08() {
+int ModeHierarchy__Q26Bosses12CMonsterYabuCFv() {
     return reinterpret_cast<int>(&lbl_802825C8);
 }
 
@@ -1515,14 +1515,14 @@ void fn_801BF4F4(int argument0) {
     fn_801C0524(argument0);
 }
 
-void fn_801BF514(Enemy* self, int flags) {
+void __dt__Q26Bosses12CMonsterYabuFv(Enemy* self, int flags) {
     *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802BDA08;
     sym_t8safe_ptr1Z6CActor(&self->field1664, 2);
     *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802C06E8;
     fn_801CF850(self, flags);
 }
 
-void fn_801BF570(int argument0, int argument1, int argument2) {
+void Make__Q26Bosses12CMonsterYabuFPCcPCcPCc(int argument0, int argument1, int argument2) {
     __ct__Q26Bosses12CMonsterYabuFPCcPCcPCc(operator new(1888), argument0, argument1, argument2);
 }
 
@@ -1534,12 +1534,12 @@ int fn_801BF5B8(Enemy* self, Parser* parser) {
 }
 
 void sym_Bosses_CMonsterYabu_HandleAllResourcesLoaded(Enemy* self, int argument1) {
-    fn_801CD598(self, argument1);
-    fn_800D62B8(self, 6, fn_801B8FD4, self, 0);
+    HandleAllResourcesLoaded__9CCreatureFP9CGeometry(self, argument1);
+    fn_800D62B8(self, 6, HeadTrackCallBack__Q26Bosses12CMonsterYabuFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
     self->field1692 = FindHotPointIndex__14CActorTypeInfoCFPCc(self->field508, lbl_802A7C88);
 }
 
-void fn_801BF6A8(Enemy* self) {
+void HandleEndOfAnimationOverlay__Q26Bosses12CMonsterYabuFv(Enemy* self) {
     if (self->Get324_0Of() == 7) {
         if (self->field1688 > 2.5f) {
             if (self->field1216 != 0) {
@@ -1563,7 +1563,7 @@ void fn_801BF760(Enemy* self, int argument1) {
     }
 }
 
-int fn_801BF79C(int argument0, int argument1) {
+int IsAbleToLeaveStunModeToEnter__Q26Bosses12CMonsterYabuCFi(int argument0, int argument1) {
     if (lbl_802A7D04 != 0) {
         return 0;
     }
@@ -1583,7 +1583,7 @@ int fn_801BF7CC(Enemy* self, float range) {
     return 0;
 }
 
-int fn_801BF8A4(Enemy* self) {
+int AttemptStabAttack__Q26Bosses12CMonsterYabuFv(Enemy* self) {
     float value20 = self->field1664.DoEnemyIn16640();
     float value30f1 = value20;
     if (value20 < 0.0f) {
@@ -1600,7 +1600,7 @@ int fn_801BF8A4(Enemy* self) {
     return 0;
 }
 
-float fn_801BF958(Enemy* self) {
+float TurningSpeed__Q26Bosses12CMonsterYabuCFv(Enemy* self) {
     return ValueAtFrame(self->field1728, self);
 }
 
@@ -1608,21 +1608,21 @@ float fn_801BF99C(Enemy* self) {
     return self->Get324_0Of() == 7 ? 3.5f : 5.5f;
 }
 
-void fn_801BF9D0(int argument0) {
+void EnterIdleMode__Q26Bosses12CMonsterYabuFv(int argument0) {
     fn_801CF960(reinterpret_cast<Argument0_fn_801BFFBC*>(argument0));
 }
 
-void fn_801BF9F0() {
+void AdvanceIdleMode__Q26Bosses12CMonsterYabuFf() {
 }
 
-void fn_801BF9F4() {
+void ExitIdleMode__Q26Bosses12CMonsterYabuFv() {
 }
 
 void sym_CSnicker_EnterSwoopAttack(Enemy* self) {
     fn_801CF914(self, reinterpret_cast<int>(Player__6CLevelCFi(self->field88, 0)));
 }
 
-void fn_801BFA38(int argument0) {
+void ExitApproachMode__Q26Bosses12CMonsterYabuFv(int argument0) {
     sym_CActor_SetAnimationMultiplier(argument0, 1, 1.0f);
 }
 
@@ -1631,18 +1631,18 @@ void fn_801BFA64(Enemy* self) {
         self->field1688 = 0.0f;
         self->field1684 = 8;
     }
-    fn_801CF50C(self, 8, 1, 1.0f);
+    PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(self, 8, 1, 1.0f);
 }
 
-void fn_801BFAB4(int argument0) {
+void ExitFlankMode__Q26Bosses12CMonsterYabuFv(int argument0) {
     sym_CActor_SetAnimationMultiplier(argument0, 1, 1.0f);
 }
 
-void fn_801BFAE0(Enemy* self) {
+void EnterStunnedMode__Q26Bosses12CMonsterYabuFv(Enemy* self) {
     self->field1168.DoEnemyIn11680();
 }
 
-void fn_801BFAFC(Enemy* self) {
+void AdvanceStunnedMode__Q26Bosses12CMonsterYabuFf(Enemy* self) {
     float time = self->field324 ? self->field324->field16 : 0.0f;
     if (time > ValueAtFrame(self->field1748, self)) {
         self->field1881 = 1;
@@ -1650,37 +1650,37 @@ void fn_801BFAFC(Enemy* self) {
     }
 }
 
-void fn_801BFB9C() {
+void ExitStunnedMode__Q26Bosses12CMonsterYabuFv() {
 }
 
-void fn_801BFBA0() {
+void EnterRecoverMode__Q26Bosses12CMonsterYabuFv() {
 }
 
-void fn_801BFBA4(Enemy* self) {
+void AdvanceRecoverMode__Q26Bosses12CMonsterYabuFf(Enemy* self) {
     if (self->field108 != 0) {
         self->Slot76(24);
     }
 }
 
-void fn_801BFBEC(Enemy* self) {
+void ExitRecoverMode__Q26Bosses12CMonsterYabuFv(Enemy* self) {
     self->field1696 = 0;
 }
 
-void fn_801BFBF8() {
+void EnterTauntMode__Q26Bosses12CMonsterYabuFv() {
 }
 
-void fn_801BFBFC(Enemy* self) {
+void AdvanceTauntMode__Q26Bosses12CMonsterYabuFf(Enemy* self) {
     if (self->field108 != 0) {
         self->Slot76(1);
     }
 }
 
-void fn_801BFC44() {
+void ExitTauntMode__Q26Bosses12CMonsterYabuFv() {
 }
 
-void fn_801BFC48(Enemy* self) {
+void EnterDieMode__Q26Bosses12CMonsterYabuFv(Enemy* self) {
     self->Slot117(0.0f);
-    fn_801CF280(self);
+    EnterDieMode__9CCreatureFv(self);
 }
 
 void fn_801BFC98() {

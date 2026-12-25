@@ -9,7 +9,7 @@ extern const float lbl_802829FC;
 void* Player__6CLevelCFi(void* level, int index);
 void fn_801D3518(void* sub, void* player);
 float fn_801D3288(void* sub);
-void fn_801B9E0C(void* self);
+void AttemptAttack__Q26Bosses12CMonsterYabuFv(void* self);
 
 void fn_801BA418(char* self) {
     if (lbl_8031EB1C == 0) {
@@ -40,7 +40,7 @@ void fn_801BA418(char* self) {
             }
         }
     } else {
-        fn_801B9E0C(self);
+        AttemptAttack__Q26Bosses12CMonsterYabuFv(self);
     }
 }
 }

@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801D55D8 (128 bytes)
-ClingerTable* fn_801D55D8(int type, int name, int file) {
+ClingerTable* __ct__11CHobbleTrodFPCcPCcPCc(int type, int name, int file) {
     ClingerTable* self = static_cast<ClingerTable*>(operator new(sizeof(ClingerTable)));
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
     self->table = lbl_802C6418;
@@ -21,7 +21,7 @@ void fn_801D5658() {
 }
 
 // 0x801D565C (272 bytes)
-int fn_801D565C(Clinger* self, int a, int event) {
+int HandleMessage__11CHobbleTrodFP6CActoriPCvPCv(Clinger* self, int a, int event) {
     int handled;
     if (event != 6) {
         handled = HandleMessage__6CActorFP6CActoriPCvPCv(self, a, event);
@@ -32,7 +32,7 @@ int fn_801D565C(Clinger* self, int a, int event) {
         Creature* player = Player(self);
         float scale = player->speedScale;
         player->speedScale = scale * 0.25f;
-        fn_801C9414(self, Player(self));
+        BounceThisAndPlayer__9CCreatureFR6CActor(self, Player(self));
         player->speedScale = scale;
         self->clingTime = -1.0f;
         RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
@@ -55,17 +55,17 @@ void fn_801D576C(Clinger* self) {
 }
 
 // 0x801D5854 (100 bytes)
-void fn_801D5854(Creature* self) {
+void HandleDeath__11CHobbleTrodFv(Creature* self) {
     Player(self)->V54(self, 7, 0, 0);
-    fn_801C9A50(self);
+    HandleDeath__9CCreatureFv(self);
 }
 
 // 0x801D58B8 (32 bytes)
-void fn_801D58B8(Creature* self) {
+void EnterIdleMode__11CHobbleTrodFv(Creature* self) {
     fn_801CF960(self);
 }
 
 // 0x801D58D8 (4 bytes)
-void fn_801D58D8() {
+void EnterEvadeMode__11CHobbleTrodFv() {
 }
 }

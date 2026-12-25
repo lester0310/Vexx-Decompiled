@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801D82E0 (872 bytes)
-void fn_801D82E0(Predator* self, float time) {
+void Update__4CRexFf(Predator* self, float time) {
     if (!Player(self))
         return;
     if (lbl_802A7D04) {
@@ -45,7 +45,7 @@ void fn_801D82E0(Predator* self, float time) {
             self->messageTime = -1.0f;
         }
     }
-    fn_801C4A18(self, time);
+    Update__9CCreatureFf(self, time);
     if (mode == 8 || mode == 5 || mode == 22)
         return;
     if (!self->forced) {

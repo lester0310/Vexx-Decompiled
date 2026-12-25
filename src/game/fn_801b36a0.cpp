@@ -2,9 +2,9 @@ extern "C" {
 extern const float lbl_80281E98;
 extern const float lbl_80281E9C;
 float fn_801D3288(void*);
-void fn_801B18CC(void*);
+void DoBellyBounce__Q26Bosses5CSumoFv(void*);
 
-void fn_801B36A0(char* self) {
+void EnterModeAfterCollisionWithPlayer__Q26Bosses5CSumoFR6CActor(char* self) {
     int* pMode = *(int**)(self + 0x144);
     int mode = 0;
     if (pMode != 0)
@@ -17,7 +17,7 @@ void fn_801B36A0(char* self) {
         if (val < lbl_80281E9C)
             *(int*)(self + 0x634) = 1;
     } else {
-        fn_801B18CC(self);
+        DoBellyBounce__Q26Bosses5CSumoFv(self);
     }
 }
 }

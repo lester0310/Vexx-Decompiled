@@ -55,9 +55,9 @@ int fn_801983CC(ActorBase* player);
 void fn_80197D78(ActorBase* player, int kind, Creature*, int hurt);
 void HandleDamage__6CActorFR11CDamageInfoi(ActorBase*, Hit*, int);
 extern int lbl_802A79F8;
-int fn_801CA1F4(Creature*, Vec3&);
-int fn_801C7A98(Creature*, const Vec3&);
-void fn_801CF50C(Creature*, void*, float, int);
+int FindBestDirectionToMove__9CCreatureFR7vector3(Creature*, Vec3&);
+int IsOutsidePatrolRange__9CCreatureCFRC7vector3(Creature*, const Vec3&);
+void PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(Creature*, void*, float, int);
 void fn_801CF660(Creature*, float);
 void fn_802552E4(ActorList*, ActorBase*);
 }
@@ -100,7 +100,7 @@ inline void CopyTarget(ActorTarget& to, const ActorTarget& from) {
 inline Creature* Prey(const Creature* self) { return static_cast<Creature*>(TargetActor(self->target1312)); }
 inline bool IsNearHome(Creature* self) {
     bool near = false;
-    if (self->range.reach656 > 0.0f && fn_801C7A98(self, self->Position()))
+    if (self->range.reach656 > 0.0f && IsOutsidePatrolRange__9CCreatureCFRC7vector3(self, self->Position()))
         near = true;
     return near;
 }

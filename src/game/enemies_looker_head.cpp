@@ -6,7 +6,7 @@
 extern "C" {
 // 0x801DD6F4 (2436 bytes)
 // Bone callback: turns the head to the target.
-const Matrix4* fn_801DD6F4(const Matrix4* m1, const Matrix4* m2, const Vec3& unused, int bone, void* actor) {
+const Matrix4* HeadTrackCallBack__6CSharkFPC7matrix4PC7matrix4RC7vector3iPv(const Matrix4* m1, const Matrix4* m2, const Vec3& unused, int bone, void* actor) {
     Looker* self = static_cast<Looker*>(actor);
     if (!sym_CGeneralAi_CTarget_operator(&self->target))
         return m2;
@@ -24,7 +24,7 @@ const Matrix4* fn_801DD6F4(const Matrix4* m1, const Matrix4* m2, const Vec3& unu
     world.ClearTranslation();
     world = world * parent;
 
-    Vec3 target = fn_801D345C(&self->target);
+    Vec3 target = Position__Q210CGeneralAi7CTargetCFv(&self->target);
     target -= position;
 
     Vec3 forward(0.0f, 0.0f, -1.0f);
@@ -53,7 +53,7 @@ const Matrix4* fn_801DD6F4(const Matrix4* m1, const Matrix4* m2, const Vec3& unu
 }
 
 // 0x801DE078 (372 bytes)
-void fn_801DE078(Creature* self) {
+void EnterRecoverMode__6CSharkFv(Creature* self) {
     fn_801CF960(self);
     self->StartCountdown(self->recoverTime.Pick());
     self->bodyScale = 1.0f;
@@ -67,12 +67,12 @@ void fn_801DE078(Creature* self) {
 void fn_801DE1EC(Creature* self) {
     if (TargetActor(self->target1312) && !fn_801C80E4(self, Player(self)) && Player(self)->InvulnerableTime() < 0.0001f)
         self->V102();
-    else if (IsAtHome(self) && fn_801C7A98(self, fn_801D345C(&self->target)))
+    else if (IsAtHome(self) && IsOutsidePatrolRange__9CCreatureCFRC7vector3(self, Position__Q210CGeneralAi7CTargetCFv(&self->target)))
         self->V76(15);
     else if (self->countdown.expired) {
         self->V76(0);
         self->V101();
-    } else if (fn_801CC82C(self, lbl_802831A4))
+    } else if (HasReachedMoveTarget__10CGeneralAiCFf(self, lbl_802831A4))
         self->V147(0);
 }
 }

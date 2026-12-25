@@ -94,7 +94,7 @@ ActorPtr* linkPointer(ActorPtr*, ActorBase*) __asm__("link__t8safe_ptr1Z6CActorP
 ActorPtr* copyPointer(ActorPtr*, const ActorPtr*) __asm__("__as__t8safe_ptr1Z6CActorRCt8safe_ptr1Z6CActor");
 void* constructPointer(ActorPtr*, ActorBase*) __asm__("__ct__17safe_ptr_6CActor_FP6CActor");
 void destroyPointer(ActorPtr*, int) __asm__("_._t8safe_ptr1Z6CActor");
-void destroyCreature(void*, int) __asm__("fn_801C3900");
+void destroyCreature(void*, int) __asm__("__dt__9CCreatureFv");
 AssociatedActors* AddAssociatesIntermediate(ActorBase*);
 void End__6CActorFv(ActorBase*);
 void fn_801BC54C(Creature*);
@@ -103,8 +103,8 @@ ActorBase* fn_800E1DFC(ActorBase*);
 int fn_801C5EF8(Creature*);
 void fn_801CB6F0(Creature*);
 void fn_801CD790(Creature*, int);
-int fn_801CE170(Creature*);
-bool fn_801CF50C(Creature*, int animation, float blend, int flags);
+int IsOutsideLeashRange__9CCreatureCFv(Creature*);
+bool PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(Creature*, int animation, float blend, int flags);
 float fn_801D3288(PlayerAngle*);
 void __dt__16CSimpleAnimationFv(Overlay*, int);
 int fn_80254E8C(WordList*);
@@ -112,7 +112,7 @@ void fn_80254F64(PointerRange*, int);
 void removeActor(ActorList*, ActorBase*) __asm__("fn_80255000");
 void addActor(ActorList*, ActorBase*) __asm__("fn_802550EC");
 
-void fn_801C1864(Electricute*);
+void AttemptToFormCircuit__9CBlastBugFv(Electricute*);
 int fn_801C1AE8(Electricute*);
 void fn_801C204C(int, int);
 void fn_801C2638(Electricute*);
@@ -120,8 +120,8 @@ void fn_801C30E8(Creature*);
 void fn_801C3108(Creature*);
 void fn_801C3150();
 void fn_801C3184();
-void fn_801C3188(Creature*);
-void fn_801C31FC(Creature*);
+void AdvanceHitGroundMode__14CBoulderDasherFf(Creature*);
+void ExitHitGroundMode__14CBoulderDasherFv(Creature*);
 void fn_801C3224(Creature*);
 }
 

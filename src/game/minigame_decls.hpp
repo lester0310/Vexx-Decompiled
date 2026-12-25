@@ -288,7 +288,7 @@ int fn_801F0F4C(Argument0_fn_801F0F4C*);
 int fn_801F18B4(Argument0_fn_801F18B4*);
 int fn_801F2468(Argument0_fn_801F2468*);
 int fn_801F30DC(Argument0_fn_801F30DC*);
-int fn_801F4698(Result___nw__FUi*, int);
+int __ct__18CSnapshotEffectPS2FP8x_bitmap(Result___nw__FUi*, int);
 float fn_801F59DC(Data_lbl_802A7E40*);
 float fn_801F5AEC(Data_lbl_802A7E40*);
 void fn_801F6D08();

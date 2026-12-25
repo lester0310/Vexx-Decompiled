@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801D59EC (448 bytes)
-int fn_801D59EC(Creature* self, float time) {
+int TargetIsWithinAttackRange__5CHulkCFf(Creature* self, float time) {
     static float minimumCosine = x_cos__Ff(0.7853982f);
     Vec3 way = Player(self)->position;
     way -= self->Position();
@@ -13,12 +13,12 @@ int fn_801D59EC(Creature* self, float time) {
     NormalizeFlat(way);
     NormalizeFlat(forward);
     if (Dot(forward, way) > minimumCosine)
-        return fn_801C78E4(self, time);
+        return TargetIsWithinAttackRange__9CCreatureCFf(self, time);
     return 0;
 }
 
 // 0x801D5BAC (284 bytes)
-void fn_801D5BAC(Brute* self) {
+void AdvanceApproachMode__5CHulkFf(Brute* self) {
     Creature* player = Player(self);
     if (fn_801C80E4(self, Player(self)) && player->InvulnerableTime() < 0.0001f) {
         self->V101();

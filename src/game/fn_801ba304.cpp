@@ -8,7 +8,7 @@ extern const float lbl_802829F0;
 void* Player__6CLevelCFi(void* level, int index);
 float fn_801D3288(void*);
 
-void fn_801BA304(char* self) {
+void DetectPlayerAttack__Q26Bosses12CMonsterYabuFv(char* self) {
     if (lbl_8031EB14 == 0) {
         float* pDst = &lbl_8031EB10;
         float r = lbl_802829E8;

@@ -19,7 +19,7 @@ extern const char lbl_80275EE0[];
 extern "C" {
 int x_stricmp__FPCcT0(const char*, const char*);
 void* __nw__19CGameClassAllocatorUi(unsigned int);
-void* fn_80162F68(void*);
+void* __ct__33CLinkEventToApplyJinxAttackDamageFv(void*);
 void* __ct__28CLinkEventToApplyJinxImpulseFv(void*);
 void* __ct__30CLinkEventToDisplayJinxMessageFv(void*);
 void* __ct__33CLinkEventToLockoutJinxAirControlFv(void*);
@@ -48,7 +48,7 @@ CGameEvent* CGameEvent::CreateLinkEvent(const char* name)
     CGameEvent* event = 0;
     int id;
     if (x_stricmp__FPCcT0(name, lbl_80275E50) == 0) {
-        event = (CGameEvent*)fn_80162F68(__nw__19CGameClassAllocatorUi(0x68));
+        event = (CGameEvent*)__ct__33CLinkEventToApplyJinxAttackDamageFv(__nw__19CGameClassAllocatorUi(0x68));
         id = 0x58;
     } else if (x_stricmp__FPCcT0(name, lbl_80275E58) == 0) {
         event = (CGameEvent*)__ct__28CLinkEventToApplyJinxImpulseFv(__nw__19CGameClassAllocatorUi(0x30));

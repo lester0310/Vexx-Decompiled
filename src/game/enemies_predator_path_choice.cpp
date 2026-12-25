@@ -5,12 +5,12 @@
 
 extern "C" {
 // 0x801D9DF8 (16 bytes)
-void fn_801D9DF8(Creature* self) {
+void AdvanceRun__4CRexFR6CActorf(Creature* self) {
     self->bodyScale = 1.0f;
 }
 
 // 0x801D9E08 (4 bytes)
-void fn_801D9E08() {
+void ExitRun__4CRexFR6CActor() {
 }
 
 // 0x801D9E0C (4 bytes)
@@ -56,24 +56,24 @@ void fn_801D9EF8() {
 }
 
 // 0x801D9EFC (12 bytes)
-const char* fn_801D9EFC() {
+const char* ModeTable__4CRexCFv() {
     return lbl_802854C0;
 }
 
 // 0x801D9F08 (12 bytes)
-const char* fn_801D9F08() {
+const char* ModeHierarchy__4CRexCFv() {
     return lbl_8028549C;
 }
 
 // 0x801D9F14 (80 bytes)
-void fn_801D9F14(PredatorTable* self, int flags) {
+void __dt__4CRexFv(PredatorTable* self, int flags) {
     self->table = lbl_802C8C08;
     fn_8020F08C(&self->chain, 2);
     fn_801CF850(self, flags);
 }
 
 // 0x801D9F64 (152 bytes)
-void fn_801D9F64(Predator* self) {
+void Setup__4CRexFv(Predator* self) {
     fn_801C3A0C(self);
     Reach reach;
     reach.nearest = 90.0f;
@@ -87,7 +87,7 @@ void fn_801D9F64(Predator* self) {
 }
 
 // 0x801D9FFC (104 bytes)
-int fn_801D9FFC(Creature* self, TextFileParser* parser) {
+int ParseProperty__4CRexFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8028547C) != 0)
         parsed = 1;
@@ -97,9 +97,9 @@ int fn_801D9FFC(Creature* self, TextFileParser* parser) {
 }
 
 // 0x801DA064 (72 bytes)
-void fn_801DA064(Creature* self, int geometry) {
-    fn_801CD598(self, geometry);
-    fn_800D62B8(self, 3, fn_801D883C, self, 0);
+void HandleAllResourcesLoaded__4CRexFP9CGeometry(Creature* self, int geometry) {
+    HandleAllResourcesLoaded__9CCreatureFP9CGeometry(self, geometry);
+    fn_800D62B8(self, 3, HeadTrackCallBack__4CRexFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
 }
 
 // 0x801DA0AC (168 bytes)
@@ -113,7 +113,7 @@ void fn_801DA0AC(Predator* self, Creature* other, int kind) {
 
 // 0x801DA154 (168 bytes)
 // A hit does no damage; one on a certain part of the body makes it flinch.
-void fn_801DA154(Creature* self, Hit* hit, int kind) {
+void HandleDamage__4CRexFR11CDamageInfoi(Creature* self, Hit* hit, int kind) {
     if (hit->part && hit->part->bone >= 0) {
         if (!x_strcmp__FPCcT0(lbl_802A7DD8, (*reinterpret_cast<BodyParts*>(self)->bones)[hit->part->bone]->name))
             self->V76(8);
@@ -123,7 +123,7 @@ void fn_801DA154(Creature* self, Hit* hit, int kind) {
 }
 
 // 0x801DA1FC (4 bytes)
-void fn_801DA1FC() {
+void HandleAttackFromPlayer__4CRexFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf() {
 }
 
 // 0x801DA200 (48 bytes)

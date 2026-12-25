@@ -22,7 +22,7 @@ int FollowBehavior__13CJinxedCameraCFv(void*);
 void DropCarriedActor__13CPlayerObjectFv(void*);
 void fn_80197860(void*, int);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const void*, const void*);
-void fn_801C9414(void*, void*);
+void BounceThisAndPlayer__9CCreatureFR6CActor(void*, void*);
 void SetHealthInHistory__13CPlayerObjecti(void*, int);
 }
 
@@ -235,7 +235,7 @@ extern "C" void fn_80175BFC(char* self, CDamageInfo* info, int arg2) {
                 if (src != 0) {
                     char* p = DynamicCastPlayer(src);
                     if (p != 0) {
-                        fn_801C9414(p, self);
+                        BounceThisAndPlayer__9CCreatureFR6CActor(p, self);
                     }
                 }
             }

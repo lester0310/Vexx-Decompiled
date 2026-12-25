@@ -46,7 +46,7 @@ void fn_801C84A0(Creature* self, PlayerActor* player) {
     if (feet > top && !IsKind(self, 64))
         sym_CCreature_PlayerBounceOffOfHeadEffect(self, player);
     else if (self->V99() && !fn_801C80E4(self, player)) {
-        fn_801CE478(self, reinterpret_cast<Attacker*>(player));
+        BounceAndDamage__9CCreatureFR6CActor(self, reinterpret_cast<Attacker*>(player));
         self->V115(player);
     } else if (collides) {
         Vec3 way = player->Position();
@@ -61,7 +61,7 @@ void fn_801C84A0(Creature* self, PlayerActor* player) {
 
 // 0x801C88B8 (2908 bytes)
 // The creature hits another actor.
-void fn_801C88B8(Creature* self, Creature* other, ActorContact* contact, void* response) {
+void HandleCollisionToActor__9CCreatureFR6CActorR10CCollisionR18CCollisionResponse(Creature* self, Creature* other, ActorContact* contact, void* response) {
     if (contact->surface && (contact->surface->flags & 8) && contact->surface->damage > 0.0f && !IsKind(self, 64)) {
         self->dying = 1;
         if (!IsDead(self))
@@ -73,7 +73,7 @@ void fn_801C88B8(Creature* self, Creature* other, ActorContact* contact, void* r
     if (IsKind(other, 8)) {
         HandleCollision(self, other, contact, response);
         AttackHit hit;
-        if (!fn_80167288(&static_cast<PlayerActor*>(other)->attackRecord, hit, other, other->position, self))
+        if (!FindAttack__20CRecentPlayerAttacksCFR10CCollisionRC6CActorRC7vector3RC6CActor(&static_cast<PlayerActor*>(other)->attackRecord, hit, other, other->position, self))
             self->V114(other, reinterpret_cast<Collision*>(contact));
         return;
     }
@@ -107,7 +107,7 @@ void fn_801C88B8(Creature* self, Creature* other, ActorContact* contact, void* r
             NormalizeFlat(normal);
             if (Mode(self) == 7 || Mode(self) == 6 || Dot(normal, way) >= -0.1) {
                 if (fn_801C9C04(self, way, 1, 1, contact, 0))
-                    fn_801C9D88(self, way, way);
+                    HandleCliffAhead__9CCreatureFRC7vector3RC7vector3(self, way, way);
             }
         }
         return;
@@ -134,7 +134,7 @@ void fn_801C88B8(Creature* self, Creature* other, ActorContact* contact, void* r
 
 // 0x801C9414 (832 bytes)
 // Touches the player: pushes both of them away.
-void fn_801C9414(Creature* self, Creature* other) {
+void BounceThisAndPlayer__9CCreatureFR6CActor(Creature* self, Creature* other) {
     Toucher* player = static_cast<Toucher*>(other);
     bool ready = self->contactTimer <= 0.0f;
     if (ready && CanBeTouched(player) && player->value2100 <= 0.0f) {
@@ -169,7 +169,7 @@ void fn_801C9414(Creature* self, Creature* other) {
 
 // 0x801C9754 (764 bytes)
 // Takes damage.
-void fn_801C9754(Creature* self, Hit* hit, int b) {
+void HandleDamage__9CCreatureFR11CDamageInfoi(Creature* self, Hit* hit, int b) {
     int blocked = 0;
     Fighter* player;
     if (hit->attacker) {
@@ -223,7 +223,7 @@ void fn_801C9754(Creature* self, Hit* hit, int b) {
 }
 
 // 0x801C9A50 (308 bytes)
-void fn_801C9A50(Creature* self) {
+void HandleDeath__9CCreatureFv(Creature* self) {
     if (self->dying && !self->byte942) {
         SetModeFinished(self, 0);
         self->V141();
@@ -277,7 +277,7 @@ int fn_801C9C04(Creature* self, const Vec3& direction, int, int, ActorContact*, 
 }
 
 // 0x801C9D88 (360 bytes)
-void fn_801C9D88(Creature* self, const Vec3& a, const Vec3& b) {
+void HandleCliffAhead__9CCreatureFRC7vector3RC7vector3(Creature* self, const Vec3& a, const Vec3& b) {
     float cosine = Dot(a, b);
     Vec3 home = self->origin;
     // INFERRED: nothing uses this vector. Retail keeps 16 bytes of the stack for it, so a removed calculation or a leftover stood here.
@@ -286,10 +286,10 @@ void fn_801C9D88(Creature* self, const Vec3& a, const Vec3& b) {
         self->V76(15);
     else if (!(cosine < -0.9f))
         self->V76(15);
-    fn_801CF8C8(self, home);
+    SetTargets__10CGeneralAiFRC7vector3(self, home);
     self->value1308 = 2.5f;
     if (Exists(self->target1368))
-        ChangeAngles(self).y = fn_800D5678(self, fn_801D345C(&self->target1368));
+        ChangeAngles(self).y = fn_800D5678(self, Position__Q210CGeneralAi7CTargetCFv(&self->target1368));
 }
 
 // 0x801C9EF0 (772 bytes)
@@ -299,7 +299,7 @@ void fn_801C9EF0(Creature* self, Creature* other, const Obstruction& contact) {
         return;
     if (!IsKind(other, 8) && ModeNumber(self) != 18 && !(ModeNumber(self) == 5 && AsCreature(other)) && self->avoidsObstacles) {
         Vec3 way;
-        if (fn_801CA1F4(self, way)) {
+        if (FindBestDirectionToMove__9CCreatureFR7vector3(self, way)) {
             self->V76(18);
             way *= 1.4f;
             way += self->Position();

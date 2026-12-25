@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b392c
 // Address: 0x801B392C - 0x801B39F4 (size 0xC8)
-// Symbol: fn_801B392C (fn_801B392C)
+// Symbol: AssignMovementAttributes__Q26Bosses5CSumoFv (AssignMovementAttributes__Q26Bosses5CSumoFv)
 
 extern "C" {
 extern void* _g_JinxedGame;
@@ -8,7 +8,7 @@ extern const char lbl_80273BF4[];
 int FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
 int fn_80043CC8(void*, int);
 
-void fn_801B392C(char* self) {
+void AssignMovementAttributes__Q26Bosses5CSumoFv(char* self) {
     char* game = (char*)_g_JinxedGame;
     int item = FindHistoryItem__10CHistoriesCFPCcUs(
         *(void**)(game + 0xB0), lbl_80273BF4, 54);

@@ -33,7 +33,7 @@ struct ClimberProbe {
     int isBlocked;                  // 264
 
     const Vec3& Hold() const { return hold; }
-    void Search() __asm__("fn_801E9718");
+    void Search() __asm__("Probe__13CClimberProbeFv");
     void Setup(ClimbingPlayer* owner, float wantedRadius, float wantedHeight) {
         player = owner;
         radius = wantedRadius;

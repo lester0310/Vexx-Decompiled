@@ -5,7 +5,7 @@
 extern "C" {
 extern const float lbl_80281F30;
 void AddPhysics__6CActorFv(void*);
-void fn_801B1C18(void*, int, int);
+void EndRound__Q26Bosses5CSumoFii(void*, int, int);
 
 void fn_801B58FC(char* self) {
     if (*(void**)(self + 276) == 0) {
@@ -19,7 +19,7 @@ void fn_801B58FC(char* self) {
     p[0] = zero;
 
     if (self[108] != 0) {
-        fn_801B1C18(self, 0, 0);
+        EndRound__Q26Bosses5CSumoFii(self, 0, 0);
         char* vtable = *(char**)(self + 608);
         short thisOffset = *(short*)(vtable + 608);
         typedef void (*Fn)(void*, int);

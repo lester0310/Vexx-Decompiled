@@ -13,13 +13,13 @@ MiniGooBeastTable* fn_801D469C(int type, int name, int file) {
 }
 
 // 0x801D4784 (160 bytes)
-void fn_801D4784(GooBeast* self) {
+void Setup__13CMiniGooBeastFv(GooBeast* self) {
     PrepareGooBeast(self);
     sym_CCreature_SetNumberOfReincarnationsLeft(self, 0);
 }
 
 // 0x801D4824 (104 bytes)
-int fn_801D4824(Creature* self, TextFileParser* parser) {
+int ParseProperty__13CMiniGooBeastFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80284C60))
         parsed = 1;
@@ -29,7 +29,7 @@ int fn_801D4824(Creature* self, TextFileParser* parser) {
 }
 
 // 0x801D488C (140 bytes)
-void fn_801D488C(Creature* self) {
+void HandleCollisionWithPlayer__13CMiniGooBeastFR6CActorRC10CCollision(Creature* self) {
     if (self->ModeTime() > 0.1f) {
         self->dying = 1;
         SetHealth__6CActorFfii(self, 1, 1, 0.0f);
@@ -46,6 +46,6 @@ void sym_CMiniGooBeast_HandleSpawnedActor(Creature* self, Creature* spawned) {
 void sym_CMiniGooBeast_EnterDieMode(GooBeast* self) {
     if (self->spawnId == -1)
         sym_CJinxedLevel_DecreaseSpawnedGooBeastCount(self->level);
-    fn_801CF280(self);
+    EnterDieMode__9CCreatureFv(self);
 }
 }

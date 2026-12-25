@@ -12,6 +12,6 @@ void sym_CGhost_EnterFadeAwayMode(Ghost* self) {
     } else {
         self->V13(6, self, lbl_802A7E10);
     }
-    fn_801CF8C8(self, self->Position() + ForwardInWorld__6CActorCFv(self) * 25.0f);
+    SetTargets__10CGeneralAiFRC7vector3(self, self->Position() + ForwardInWorld__6CActorCFv(self) * 25.0f);
 }
 }

@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b0244
 // Address: 0x801B0244 - 0x801B02D0 (size 0x8C)
-// Symbol: fn_801B0244 (fn_801B0244)
+// Symbol: HandleDeath__Q26Bosses6CMummyFv (HandleDeath__Q26Bosses6CMummyFv)
 
 typedef void (*VFn0)(void*);
 typedef void (*VFnF)(void*, float);
@@ -20,14 +20,14 @@ struct VTableEntryF {
 extern "C" {
 extern const float lbl_802815E4;
 
-void fn_801C9A50(void* self);
+void HandleDeath__9CCreatureFv(void* self);
 void SetActive__6CActorFi(void* self, int active);
 void fn_800D6AB4(void* self, float value);
 
-void fn_801B0244(void* self) {
+void HandleDeath__Q26Bosses6CMummyFv(void* self) {
     char* bytes = (char*)self;
     volatile const float* value = &lbl_802815E4;
-    fn_801C9A50(self);
+    HandleDeath__9CCreatureFv(self);
     SetActive__6CActorFi(*(void**)(bytes + 0x588), 1);
     fn_800D6AB4(*(void**)(bytes + 0x588), *value);
 

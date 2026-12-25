@@ -17,12 +17,12 @@ void fn_801D5494(int start, unsigned short priority) {
 }
 
 // 0x801D5514 (12 bytes)
-const void* fn_801D5514() {
+const void* ModeTable__11CHobbleTrodCFv() {
     return lbl_80284DB0;
 }
 
 // 0x801D5520 (80 bytes)
-void fn_801D5520(ClingerTable* self, int mode) {
+void __dt__11CHobbleTrodFv(ClingerTable* self, int mode) {
     self->table = lbl_802C6418;
     destroyPointer(&self->joint, 2);
     destroyCreature(self, mode);

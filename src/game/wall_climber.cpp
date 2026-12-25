@@ -6,7 +6,7 @@
 
 extern "C" {
 // 0x801E87E0 (364 bytes)
-int fn_801E87E0(const CWallClimber* self, const CCollision& hit, const vector3* normal, const vector3* direction) {
+int CanGrab__12CWallClimberCFRC10CCollisionPC7vector3PC7vector3(const CWallClimber* self, const CCollision& hit, const vector3* normal, const vector3* direction) {
     vector3 hitNormal = hit.normal;
     int result = 0;
     if (hit.face && self->CanHold(hit) && hit.edge < 0 && hit.corner < 0) {
@@ -23,7 +23,7 @@ float dot = normal->Dot(hitNormal);
 }
 
 // 0x801E894C (840 bytes)
-int fn_801E894C(const CWallClimber* self, CCollision& found, const vector3& position, const vector3& normal, const vector3& direction) {
+int CanGrabNearby__12CWallClimberCFR10CCollisionRC7vector3RC7vector3RC7vector3(const CWallClimber* self, CCollision& found, const vector3& position, const vector3& normal, const vector3& direction) {
     CSpaceProbe probe(self->level, self->radius, self->mask, vector3(1.0f, 0.0f, 0.0f), vector3(0.0f, 1.0f, 0.0f), vector3(0.0f, 0.0f, 1.0f));
     probe.position = position;
     int result = 0;
@@ -41,11 +41,11 @@ int fn_801E894C(const CWallClimber* self, CCollision& found, const vector3& posi
         }
         if (probe.MoveAlong(side, self->radius * reach)) {
             result = 0;
-        } else if (fn_801E87E0(self, probe.collision, &normal, &direction)) {
+        } else if (CanGrab__12CWallClimberCFRC10CCollisionPC7vector3PC7vector3(self, probe.collision, &normal, &direction)) {
             result = 1;
             found = probe.collision;
         }
-    } else if (fn_801E87E0(self, probe.collision, &normal, &direction)) {
+    } else if (CanGrab__12CWallClimberCFRC10CCollisionPC7vector3PC7vector3(self, probe.collision, &normal, &direction)) {
         result = 1;
         found = probe.collision;
     }
@@ -53,7 +53,7 @@ int fn_801E894C(const CWallClimber* self, CCollision& found, const vector3& posi
 }
 
 // 0x801E8C94 (1572 bytes)
-int fn_801E8C94(CWallClimber* self, float right, float up, const vector3& upDirection) {
+int Move__12CWallClimberFffRC7vector3(CWallClimber* self, float right, float up, const vector3& upDirection) {
     int result = 0;
     if (right == 0.0f && up == 0.0f) {
         result = 1;
@@ -75,29 +75,29 @@ int fn_801E8C94(CWallClimber* self, float right, float up, const vector3& upDire
         probe.WarpBy(normal * (self->radius * lift));
         if (probe.MoveBy(step)) {
             CCollision hit;
-            if (fn_801E894C(self, hit, probe.position, normal, step)) {
+            if (CanGrabNearby__12CWallClimberCFR10CCollisionRC7vector3RC7vector3RC7vector3(self, hit, probe.position, normal, step)) {
                 result = 1;
                 sym_CWallClimber_SetCollision(self, hit);
             } else {
                 vector3 ahead = step;
                 ahead.Normalize();
                 if (probe.MoveAlong(ahead, self->radius * reach)) {
-                    if (fn_801E894C(self, hit, probe.position, normal, step)) {
+                    if (CanGrabNearby__12CWallClimberCFR10CCollisionRC7vector3RC7vector3RC7vector3(self, hit, probe.position, normal, step)) {
                         result = 1;
                         sym_CWallClimber_SetCollision(self, hit);
                     }
-                } else if (fn_801E87E0(self, probe.collision, &normal, &step)) {
+                } else if (CanGrab__12CWallClimberCFRC10CCollisionPC7vector3PC7vector3(self, probe.collision, &normal, &step)) {
                     result = 1;
                     sym_CWallClimber_SetCollision(self, probe.collision);
                 }
             }
-        } else if (fn_801E87E0(self, probe.collision, &normal, &step)) {
+        } else if (CanGrab__12CWallClimberCFRC10CCollisionPC7vector3PC7vector3(self, probe.collision, &normal, &step)) {
             result = 1;
             sym_CWallClimber_SetCollision(self, probe.collision);
         } else if (probe.collision.fraction >= least) {
             vector3 place = probe.Position() + step * probe.collision.fraction * part;
             CCollision hit;
-            if (fn_801E894C(self, hit, place, normal, step)) {
+            if (CanGrabNearby__12CWallClimberCFR10CCollisionRC7vector3RC7vector3RC7vector3(self, hit, place, normal, step)) {
                 result = 1;
                 sym_CWallClimber_SetCollision(self, hit);
             }
@@ -161,9 +161,9 @@ CWallClimber* fn_801E94B4(CWallClimber* self, const CLevel* level, float radius,
 }
 
 // 0x801E968C (96 bytes)
-int fn_801E968C(CWallClimber* self, const CCollision& hit) {
+int Start__12CWallClimberFRC10CCollision(CWallClimber* self, const CCollision& hit) {
     self->isActive = 0;
-    if (fn_801E87E0(self, hit, 0, 0) != 0) {
+    if (CanGrab__12CWallClimberCFRC10CCollisionPC7vector3PC7vector3(self, hit, 0, 0) != 0) {
         self->isActive = 1;
         sym_CWallClimber_SetCollision(self, hit);
     }

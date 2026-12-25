@@ -6,7 +6,7 @@ struct TargetObj {
     float arr[3];
 };
 
-float fn_801B0AB8(TargetObj* self)
+float TurningSpeed__Q26Bosses10CMummyBallCFv(TargetObj* self)
 {
     void* p1 = *(void**)((char*)self + 0x588);
     void* p2 = *(void**)((char*)p1 + 0x200);

@@ -125,7 +125,7 @@ void link__t8safe_ptr1Z6CActorP6CActor(safe_ptr*, CActor*);
 CActor* __cl__Ct8safe_ptr1Z6CActor(const safe_ptr*);
 void fn_801D3550(CTracker*, const vector3&);
 void fn_801C7148(CActor*, float);
-void fn_801C4A18(CActor*, float);
+void Update__9CCreatureFf(CActor*, float);
 }
 
 static inline CActor* Owner(const CActor* actor) {
@@ -172,5 +172,5 @@ extern "C" void fn_801BB498(CActor* self, float elapsed) {
         }
         fn_801C7148(self, elapsed);
     }
-    fn_801C4A18(self, elapsed);
+    Update__9CCreatureFf(self, elapsed);
 }

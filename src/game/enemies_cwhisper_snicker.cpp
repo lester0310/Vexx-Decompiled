@@ -5,7 +5,7 @@
 extern "C" {
 int fn_801C7148(Creature*, float);
 void fn_801C6DAC(Creature*, float);
-void fn_801C4A18(Creature*, float);
+void Update__9CCreatureFf(Creature*, float);
 
 
 
@@ -15,7 +15,7 @@ void fn_801CC49C(Creature* self, float dt) {
         self->V122(dt);
         if (self->animation && self->animation->weight > 0.0f)
             fn_801C6DAC(self, dt);
-        fn_801C4A18(self, dt);
+        Update__9CCreatureFf(self, dt);
     }
 }
 
@@ -44,7 +44,7 @@ extern Counter lbl_8030AB20, lbl_8030AB34;
 float x_sqrt__Ff(float);
 void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(ActorBase*, int);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(ActorBase*, int);
-void fn_801C5934(Creature*);
+void Render__9CCreatureFv(Creature*);
 CameraActor* Camera__6CLevelCFi(Level*, int);
 int ApplyPosition__22CLinkEventToSpawnActorCFR7vector3PC6CActor(CameraActor*, const Vec3*);
 void RenderShadow__6CActorFf(Creature*, float);
@@ -59,7 +59,7 @@ extern "C" {
 // 0x801CC6C8: draw the glow pass when the camera can see this creature.
 void fn_801CC6C8(Whisper* self) {
     RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x200000);
-    fn_801C5934(self);
+    Render__9CCreatureFv(self);
     if (self->glowing && self->IsVisible() && lbl_8030A8BC[9]) {
         const Vec3& position = self->position;
         bool rendered = false;
@@ -82,20 +82,20 @@ void fn_801CC6C8(Whisper* self) {
 }
 
 int targetIsSet(ActorTarget*);
-const Vec3* fn_801D345C(ActorTarget*);
+const Vec3* Position__Q210CGeneralAi7CTargetCFv(ActorTarget*);
 
 inline bool hasTarget(Creature* self) { return targetIsSet(&self->target) != 0; }
 
 // 0x801CC82C: is the target within range? Height counts only while airborne.
-bool fn_801CC82C(Creature* self, float range) {
+bool HasReachedMoveTarget__10CGeneralAiCFf(Creature* self, float range) {
     if (hasTarget(self)) {
         float squared;
         if (self->MovesVertically()) {
-            const Vec3& target = *fn_801D345C(&self->target);
+            const Vec3& target = *Position__Q210CGeneralAi7CTargetCFv(&self->target);
             const Vec3& position = self->position;
             squared = distanceSquared(position, target);
         } else {
-            const Vec3& target = *fn_801D345C(&self->target);
+            const Vec3& target = *Position__Q210CGeneralAi7CTargetCFv(&self->target);
             squared = flatDistanceSquared(self->position, target);
         }
         return squared <= range * range;
@@ -125,7 +125,7 @@ float fn_801CC9C4(Creature* self) { return self->bodyScale; }
 float fn_801C3410(int mode);
 float fn_801C34C4(int mode);
 
-float fn_801CC9CC(Creature* self, int mode) {
+float NudgeBackMultiplier__9CCreatureCFQ213CPlayerAttack16PlayerAttackType(Creature* self, int mode) {
     float speed;
     if (self->HasFixedSpeeds() || self->fixedSpeeds)
         speed = self->moveSpeeds[mode];
@@ -134,7 +134,7 @@ float fn_801CC9CC(Creature* self, int mode) {
     return self->speedScale * speed;
 }
 
-float fn_801CCA40(Creature* self, int mode) {
+float NudgeUpMultiplier__9CCreatureCFQ213CPlayerAttack16PlayerAttackType(Creature* self, int mode) {
     float speed;
     if (self->HasFixedSpeeds() || self->fixedSpeeds)
         speed = self->turnSpeeds[mode];
@@ -147,8 +147,8 @@ int fn_801CCAB4(Creature* self) {
     self->V118();
     return 1;
 }
-const char* fn_801CCAEC() { return lbl_802835A4; }
-const char* fn_801CCAF8() { return lbl_802834E4; }
+const char* ModeTable__9CCreatureCFv() { return lbl_802835A4; }
+const char* ModeHierarchy__9CCreatureCFv() { return lbl_802834E4; }
 int fn_801CCB04(Creature* self) {
     self->V119();
     return 1;

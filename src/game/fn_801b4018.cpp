@@ -1,13 +1,13 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b4018
 // Address: 0x801B4018 - 0x801B4090 (size 0x78)
-// Symbol: fn_801B4018 (fn_801B4018)
+// Symbol: AdvanceStunnedMode__Q26Bosses5CSumoFf (AdvanceStunnedMode__Q26Bosses5CSumoFf)
 
 extern "C" {
 void UseStep__6CActorFi(void*, int);
 void* __rf__17safe_ptrCFv(void*);
 void fn_801D3550(void*, void*);
 
-void fn_801B4018(void* self) {
+void AdvanceStunnedMode__Q26Bosses5CSumoFf(void* self) {
     UseStep__6CActorFi(self, 0);
 
     if (*(int*)((char*)self + 0x518) != 0) {

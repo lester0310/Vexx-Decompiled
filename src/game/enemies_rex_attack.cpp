@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801DACB4 (284 bytes)
-void fn_801DACB4(Creature* self) {
+void DoRecover__12CShadowCreepFv(Creature* self) {
     if (distance(fn_800D5650(self, Player(self))) > 2.0943952f) {
         ChangeMode(self, 12);
     } else {
@@ -21,13 +21,13 @@ void fn_801DACB4(Creature* self) {
 }
 
 // 0x801DADD0 (280 bytes)
-void fn_801DADD0(Rex* self) {
+void AdvanceIdleMode__12CShadowCreepFf(Rex* self) {
     fn_801D3518(&self->target1368, Player(self));
     Creature* player = Player(self);
     if (IsHeld(player) && IsAttackable(player)) {
-        if (self->value1308 > 0.0f || (!fn_801C80E4(self, Player(self)) && !fn_801DB2D4(self)))
+        if (self->value1308 > 0.0f || (!fn_801C80E4(self, Player(self)) && !PlayerHasBackTurned__12CShadowCreepCFv(self)))
             self->V76(19);
-        else if (fn_801DC2A0(self))
+        else if (ShouldApproachPlayer__12CShadowCreepFv(self))
             self->V76(4);
     }
 }
@@ -52,20 +52,20 @@ void fn_801DAFBC(Rex* self) {
         if (FlatDistanceSquared(self, Player(self)) > lbl_8031EC90) {
             if (!self->V120())
                 self->V76(23);
-            else if (fn_801DC2A0(self))
+            else if (ShouldApproachPlayer__12CShadowCreepFv(self))
                 self->V76(23);
         }
     }
 }
 
 // 0x801DB0B8 (540 bytes)
-void fn_801DB0B8(Rex* self) {
+void AdvanceApproachMode__12CShadowCreepFf(Rex* self) {
     Creature* player = Player(self);
-    if (fn_801C7A98(self, self->position) && self->V145(player)) {
+    if (IsOutsidePatrolRange__9CCreatureCFRC7vector3(self, self->position) && self->V145(player)) {
         self->V76(15);
     } else if (!IsAttackable(player) || !IsHeld(player)) {
         self->V76(1);
-    } else if (!fn_801DB2D4(self)) {
+    } else if (!PlayerHasBackTurned__12CShadowCreepCFv(self)) {
         static float nearest = Square(6.0f);
         Vec3 velocity = Velocity(player);
         velocity.y = 0.0f;
@@ -79,12 +79,12 @@ void fn_801DB0B8(Rex* self) {
     } else {
         sym_CActor_SetAnimationMultiplier(self, 1, 1.0f);
         fn_801D3518(&self->target1368, player);
-        fn_801DA548(self, player);
+        AttemptToAttackActor__17CBaseShadowWraithFP6CActor(self, player);
     }
 }
 
 // 0x801DB2D4 (320 bytes)
-int fn_801DB2D4(Rex* self) {
+int PlayerHasBackTurned__12CShadowCreepCFv(Rex* self) {
     static float minimumCosine = x_cos__Ff(1.0471976f);
     Creature* player = Player(self);
     Vec3 view = ForwardInWorld__6CActorCFv(player);

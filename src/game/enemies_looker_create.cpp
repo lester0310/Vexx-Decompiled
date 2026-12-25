@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801DD5FC (248 bytes)
-LookerTable* fn_801DD5FC(int type, int name, int file) {
+LookerTable* __ct__6CSharkFPCcPCcPCc(int type, int name, int file) {
     return ConstructLooker(static_cast<LookerTable*>(operator new(sizeof(LookerTable))), type, name, file);
 }
 }

@@ -1,11 +1,11 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b038c
 // Address: 0x801B038C - 0x801B03F8 (size 0x6C)
-// Symbol: fn_801B038C (fn_801B038C)
+// Symbol: AdvanceRecoverMode__Q26Bosses6CMummyFf (AdvanceRecoverMode__Q26Bosses6CMummyFf)
 
 
 
 extern "C" {
-void fn_801B038C(void* actor)
+void AdvanceRecoverMode__Q26Bosses6CMummyFf(void* actor)
 {
     char* p = static_cast<char*>(actor);
     if (*reinterpret_cast<int*>(p + 0x518) != 0)

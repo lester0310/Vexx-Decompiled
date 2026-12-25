@@ -3,7 +3,7 @@ extern "C" {
 void* Player__6CLevelCFi(void* level, int idx);
 void fn_801CF914(void* self, void* player);
 
-void fn_801B3ACC(char* self) {
+void EnterApproachMode__Q26Bosses5CSumoFv(char* self) {
     void* player = Player__6CLevelCFi(*(void**)(self + 0x58), 0);
     fn_801CF914(self, player);
 }

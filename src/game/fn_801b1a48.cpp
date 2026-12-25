@@ -16,7 +16,7 @@ float x_1oversqrt__Ff(float x);
 void* __cl__Ct8safe_ptr1Z6CActor(void* sp);
 float SignedDistanceToBoundary__7CRegionCFRC7vector3(void* actor, const void* pos);
 
-int fn_801B1A48(char* self, float minVal) {
+int IsCloseToEdgeAndFacingAwayFromCenter__Q26Bosses5CSumoCFf(char* self, float minVal) {
     if (lbl_8031EAE8 == 0) {
         lbl_8031EAE4 = x_cos__Ff(lbl_802819FC);
         lbl_8031EAE8 = 1;

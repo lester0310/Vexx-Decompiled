@@ -27,7 +27,7 @@ static inline void CheckPlayerAndTransition(char* self) {
     }
 }
 
-void fn_801BC718(char* self) {
+void AdvanceIdle2Mode__Q26Bosses12CNormalYabu2Ff(char* self) {
     if (*(int*)(self + 0x638) != 0) {
         CheckPlayerAndTransition(self);
     } else {

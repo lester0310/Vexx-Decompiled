@@ -3,7 +3,7 @@ extern "C" {
 extern const float lbl_802815F4;
 void fn_801CF960(void*);
 
-void fn_801B04F8(char* self) {
+void EnterStunnedMode__Q26Bosses6CMummyFv(char* self) {
     const float* pf = &lbl_802815F4;
     int count = *(int*)(self + 0x58c);
     float* v = (float*)(self + 0x490);

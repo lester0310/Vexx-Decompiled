@@ -1,4 +1,4 @@
-// fn_80166250 (1260 B)
+// Update__20CRecentPlayerAttacksFfR6CLevel (1260 B)
 // PS2 name suggestion (high): CRecentPlayerAttacks::Update(f32, CLevel&)
 // Built with -mps-float: retail reserves the paired-single half of each
 // saved FPR (f29-f31), which is the 24-byte frame difference without it.
@@ -138,12 +138,12 @@ extern "C" {
 extern const float lbl_80276FCC;
 extern CDebugFlags lbl_8030A908;
 
-void fn_80166104(void* self, CBox* box);
+void BuildBoundingBox__20CRecentPlayerAttacksCFRQ212Intersection4CBox(void* self, CBox* box);
 void fn_8004FE84(void* level, CQuickVector* actors, CBox* box, int mask);
 CActor* Player__6CLevelCFi(void* level, int index);
 int ClosestPartWhichIntersectsSphere__6CActorCFR7vector3RC7vector3fUi(CActor* actor, vector3* hit, const vector3* pos, float radius, int mask);
 CActor** fn_80250748(CActor** first, CActor** last, CActor* const* value);
-void fn_8016527C(CPlayerAttack* attack, CActor* victim, vector3* hit, int bone, CPlayerObject* owner);
+void ApplyPlayerAttack__13CPlayerAttackCFR6CActorRC7vector3iR13CPlayerObject(CPlayerAttack* attack, CActor* victim, vector3* hit, int bone, CPlayerObject* owner);
 CRecentAttack* fn_80250488(void* list, CRecentAttack* it);
 }
 
@@ -159,7 +159,7 @@ struct CRecentPlayerAttacks {
 
 inline bool IsDebugOn() { return lbl_8030A908.Enabled && lbl_8030A908.On; }
 
-extern "C" void fn_80166250(CRecentPlayerAttacks* self, float dt, void* level) {
+extern "C" void Update__20CRecentPlayerAttacksFfR6CLevel(CRecentPlayerAttacks* self, float dt, void* level) {
     CBox box;
     CQuickVector actors;
     actors.m_pBegin = actors.m_Data;
@@ -181,7 +181,7 @@ extern "C" void fn_80166250(CRecentPlayerAttacks* self, float dt, void* level) {
 
         if (!expired && it->m_pAttack->m_Active) {
             if (!built) {
-                fn_80166104(self, &box);
+                BuildBoundingBox__20CRecentPlayerAttacksCFRQ212Intersection4CBox(self, &box);
                 built = 1;
                 fn_8004FE84(level, &actors, &box, 0x401);
             }
@@ -220,7 +220,7 @@ extern "C" void fn_80166250(CRecentPlayerAttacks* self, float dt, void* level) {
                     xcolor color(255, 255, 255, 255);
                 }
 
-                fn_8016527C(it->m_pAttack, actor, &delta, bone, it->m_pOwner);
+                ApplyPlayerAttack__13CPlayerAttackCFR6CActorRC7vector3iR13CPlayerObject(it->m_pAttack, actor, &delta, bone, it->m_pOwner);
             }
         }
 

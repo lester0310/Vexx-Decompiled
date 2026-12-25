@@ -6,21 +6,21 @@
 extern "C" {
 // 0x801D5CC8 (72 bytes)
 void fn_801D5CC8(int type, int name, int file) {
-    fn_801D5D28(static_cast<BruteTable*>(operator new(1408)), type, name, file);
+    __ct__5CHulkFPCcPCcPCc(static_cast<BruteTable*>(operator new(1408)), type, name, file);
 }
 
 // 0x801D5D10 (12 bytes)
-const char* fn_801D5D10() {
+const char* ModeTable__5CHulkCFv() {
     return lbl_80284EE8;
 }
 
 // 0x801D5D1C (12 bytes)
-const char* fn_801D5D1C() {
+const char* ModeHierarchy__5CHulkCFv() {
     return lbl_80284EE0;
 }
 
 // 0x801D5D28 (72 bytes)
-BruteTable* fn_801D5D28(BruteTable* self, int type, int name, int file) {
+BruteTable* __ct__5CHulkFPCcPCcPCc(BruteTable* self, int type, int name, int file) {
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
     self->table = lbl_802C6AC0;
     self->value924 = 0.2f;
@@ -28,29 +28,29 @@ BruteTable* fn_801D5D28(BruteTable* self, int type, int name, int file) {
 }
 
 // 0x801D5D70 (48 bytes)
-void fn_801D5D70(CreatureTable* self) {
+void __dt__5CHulkFv(CreatureTable* self) {
     self->table = lbl_802C6AC0;
-    fn_801C3900(self);
+    __dt__9CCreatureFv(self);
 }
 
 // 0x801D5DA0 (64 bytes)
-int fn_801D5DA0() {
+int ChooseEvadeAnimationOverlay__5CHulkFv() {
     return lbl_80284F74[x_rand2(0, 2)];
 }
 
 // 0x801D5DE0 (144 bytes)
-void fn_801D5DE0(Creature* self, float time) {
+void Update__5CHulkFf(Creature* self, float time) {
     if (fn_801CD7E8(self)) {
         if (self->ModeId() != 8) {
             fn_801C7148(self, time);
             self->V122(time);
         }
-        fn_801C4A18(self, time);
+        Update__9CCreatureFf(self, time);
     }
 }
 
 // 0x801D5E70 (104 bytes)
-int fn_801D5E70(Creature* self, TextFileParser* parser) {
+int ParseProperty__5CHulkFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80284F08) != 0)
         parsed = 1;
@@ -73,9 +73,9 @@ int fn_801D5EE0(Creature* self) {
 }
 
 // 0x801D5F80 (48 bytes)
-void fn_801D5F80(Brute* self) {
+void EnterApproachMode__5CHulkFv(Brute* self) {
     self->walkSpeed = 0.1f;
-    fn_801CAAA4(self);
+    EnterApproachMode__9CCreatureFv(self);
 }
 
 // 0x801D5FB0 (72 bytes)
@@ -86,7 +86,7 @@ void sym_CHulk_ExitApproachMode(Brute* self) {
 }
 
 // 0x801D5FF8 (68 bytes)
-void fn_801D5FF8(Creature* self) {
+void AdvanceStunnedMode__5CHulkFf(Creature* self) {
     if (self->animationDone)
         self->V103();
 }

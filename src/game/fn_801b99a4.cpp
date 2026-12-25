@@ -57,7 +57,7 @@ extern const float lbl_802829A8;
 extern const float lbl_802829AC;
 extern const float lbl_802829B0;
 
-void fn_801B99A4(void* self, void* r4, void* r5, const char* name, float f1) {
+void HandleHey__Q26Bosses12CMonsterYabuFR6CActorP6CActorPCcf(void* self, void* r4, void* r5, const char* name, float f1) {
     if (name != 0) {
         if (x_strcmp__FPCcT0(name, lbl_802A7C8C) == 0) {
             ActorObj* obj = (ActorObj*)self;

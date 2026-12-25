@@ -367,8 +367,8 @@ extern char lbl_80309C01;
 void Print__7CDebugIFiPCce(void* debug, int, const char* format, ...);
 
 void sym_CWallClimber_SetCollision(CWallClimber*, const CCollision&);
-int fn_801E87E0(const CWallClimber*, const CCollision&, const vector3* normal, const vector3* direction);
-int fn_801E894C(const CWallClimber*, CCollision& found, const vector3& position, const vector3& normal, const vector3& direction);
+int CanGrab__12CWallClimberCFRC10CCollisionPC7vector3PC7vector3(const CWallClimber*, const CCollision&, const vector3* normal, const vector3* direction);
+int CanGrabNearby__12CWallClimberCFR10CCollisionRC7vector3RC7vector3RC7vector3(const CWallClimber*, CCollision& found, const vector3& position, const vector3& normal, const vector3& direction);
 void fn_801E92B8(int, int);
 int fn_801E9984(LedgeHands*, int side);
 int fn_801E9B04(LedgeHands*, int side, vector3 start, vector3 step);

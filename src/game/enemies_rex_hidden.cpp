@@ -5,9 +5,9 @@
 
 extern "C" {
 // 0x801DBC28 (48 bytes)
-void fn_801DBC28(CreatureTable* self) {
+void __dt__12CShadowCreepFv(CreatureTable* self) {
     self->table = lbl_802CA010;
-    fn_801C3900(self);
+    __dt__9CCreatureFv(self);
 }
 
 // 0x801DBC58 (180 bytes)
@@ -32,13 +32,13 @@ void fn_801DBDA0(Creature* self, float time) {
         if (HasTurnSetting(self))
             fn_801C7148(self, time);
         self->V122(time);
-        fn_801C4A18(self, time);
+        Update__9CCreatureFf(self, time);
     }
 }
 
 // 0x801DBE30 (56 bytes)
 int fn_801DBE30(Rex* self) {
-    return self->hidden ? fn_801C6BAC(self) : 1;
+    return self->hidden ? TurnTowardsTarget__9CCreatureFf(self) : 1;
 }
 
 // 0x801DBE68 (72 bytes)
@@ -55,13 +55,13 @@ void fn_801DBEB0(Creature* self) {
 }
 
 // 0x801DBECC (28 bytes)
-void fn_801DBECC(Creature* self) {
+void TurnOnCollisionWithPlayer__12CShadowCreepFv(Creature* self) {
     self->kinds &= ~1;
     self->collisionKinds &= ~8;
 }
 
 // 0x801DBEE8 (68 bytes)
-int fn_801DBEE8(Creature* self) {
+int ShouldIgnoreObstacleHandling__12CShadowCreepCFv(Creature* self) {
     return ModeNumber(self) != 15 && ModeNumber(self) != 4;
 }
 
@@ -91,7 +91,7 @@ void fn_801DBFC4(Rex* self) {
         self->V76(21);
     else if (!self->V120())
         self->V76(22);
-    else if (fn_801DC2A0(self))
+    else if (ShouldApproachPlayer__12CShadowCreepFv(self))
         self->V76(22);
 }
 
@@ -113,7 +113,7 @@ void fn_801DC0B0(Rex* self) {
 }
 
 // 0x801DC104 (84 bytes)
-void fn_801DC104(Creature* self) {
+void AdvanceRecoverMode__12CShadowCreepFf(Creature* self) {
     self->bodyScale = 1.0f;
     if (self->animationDone)
         self->V76(1);
@@ -132,8 +132,8 @@ int fn_801DC20C(Rex* self) {
 }
 
 // 0x801DC2A0 (128 bytes)
-int fn_801DC2A0(Rex* self) {
-    if (!fn_801C80E4(self, Player(self)) && fn_801DB2D4(self) && self->V120())
+int ShouldApproachPlayer__12CShadowCreepFv(Rex* self) {
+    if (!fn_801C80E4(self, Player(self)) && PlayerHasBackTurned__12CShadowCreepCFv(self) && self->V120())
         return 1;
     return 0;
 }

@@ -31,9 +31,9 @@ void fn_801F4508(SnapshotEffect* self) {
 }
 
 // 0x801F4644 (56 bytes)
-int fn_801F4644(int argument0) {
+int Alloc__15CSnapshotEffectFP8x_bitmap(int argument0) {
     Result___nw__FUi* value18 = static_cast<Result___nw__FUi*>(operator new(1296));
-    return fn_801F4698(value18, argument0);
+    return __ct__18CSnapshotEffectPS2FP8x_bitmap(value18, argument0);
 }
 
 // 0x801F467C (20 bytes)

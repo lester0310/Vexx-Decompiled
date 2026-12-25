@@ -8,7 +8,7 @@ void* Player__6CLevelCFi(void* level, int index);
 int x_strcmp__FPCcT0(const char* a, const char* b);
 void HandleHey__6CActorFR6CActorP6CActorPCcf(void* self, void* a1, void* a2, const char* msg, float f);
 
-void fn_801AE2C0(char* self, void* a1, void* a2, const char* msg, float f) {
+void HandleHey__Q26Bosses6CMummyFR6CActorP6CActorPCcf(char* self, void* a1, void* a2, const char* msg, float f) {
     const int* pMode = *(const int**)(self + 0x144);
     int mode = pMode ? *pMode : 0;
 

@@ -7,7 +7,7 @@ void* Player__6CLevelCFi(void*, int);
 float fn_801D3288(void*);
 int x_rand2__Fii(int, int);
 void fn_801C7148(void*, float);
-void fn_801C4A18(void*, float);
+void Update__9CCreatureFf(void*, float);
 
 extern float lbl_8031EB70;
 
@@ -28,7 +28,7 @@ static inline void ChangeMode(char* self, int next) {
     (*(void (**)(void*, int))(table + 612))(self + *(short*)(table + 608), next);
 }
 
-void fn_801B8BB4(char* self, float dt) {
+void Update__Q26Bosses12CMonsterYabuFf(char* self, float dt) {
     char* tmp = self;
     if (lbl_802A7D04 != 0) {
         fn_800D6328(self, 6);
@@ -120,6 +120,6 @@ player:
         (*(void (**)(void*))(table + 956))(self + *(short*)(table + 952));
     }
 done:
-    fn_801C4A18(self, dt);
+    Update__9CCreatureFf(self, dt);
 }
 }

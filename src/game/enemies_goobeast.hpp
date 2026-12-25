@@ -75,13 +75,13 @@ int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7v
 ActorPtr* linkPointer(ActorPtr*, ActorBase*) __asm__("link__t8safe_ptr1Z6CActorP6CActor");
 void* constructPointer(ActorPtr*, ActorBase*) __asm__("__ct__17safe_ptr_6CActor_FP6CActor");
 void destroyPointer(ActorPtr*, int) __asm__("_._t8safe_ptr1Z6CActor");
-void destroyCreature(void*, int) __asm__("fn_801C3900");
+void destroyCreature(void*, int) __asm__("__dt__9CCreatureFv");
 ActorBase* fn_800E1DFC(ActorBase*);
 int fn_80196A84(Creature*);
-void fn_801C9A50(Creature*);
-int fn_801CD650(Creature*, const Vec3& direction, float, float, float, float);
-const Matrix4* fn_801D35AC(const Matrix4*, const Matrix4*, const Vec3&, int bone, void* actor);
-int fn_801D4E28(Creature*);
+void HandleDeath__9CCreatureFv(Creature*);
+int CliffCheckSphereCast__9CCreatureCFRC7vector3ffff(Creature*, const Vec3& direction, float, float, float, float);
+const Matrix4* HeadTrackCallBack__13CBaseGooBeastFPC7matrix4PC7matrix4RC7vector3iPv(const Matrix4*, const Matrix4*, const Vec3&, int bone, void* actor);
+int CheckForBackToCliff__11CHobbleTrodCFv(Creature*);
 void fn_801D576C(Clinger*);
 }
 

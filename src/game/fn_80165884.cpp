@@ -1,6 +1,6 @@
-// Vexx (GJXP51) - fn_80165884
+// Vexx (GJXP51) - BounceVictimBack__13CPlayerAttackCFR6CActorP6CActorRC7vector3
 // Address: 0x80165884 - 0x80165FB0 (size 0x72C)
-// Symbol: fn_80165884
+// Symbol: BounceVictimBack__13CPlayerAttackCFR6CActorP6CActorRC7vector3
 //
 // PS2 name: CPlayerAttack::BounceVictimBack (high). Built with -mps-float.
 // Owns .rodata 0x80276FA8-0x80276FB0, the int-to-float bias. The other constants stay external: owning 0.5,
@@ -106,8 +106,8 @@ const vector3& YAxis__6CLevelFv();
 vector3 ForwardInWorld__6CActorCFv(const CActor*);
 int IsFacing__6CActorCFRC7vector3(const CActor*, const vector3&);    // IsFacing
 void HandleKnocked__13CPlayerObjectFv(CActor*);                         // HandleKnocked
-float fn_801CC9CC(const CCreature*, int attack);   // push factor
-float fn_801CCA40(const CCreature*, int attack);   // lift factor
+float NudgeBackMultiplier__9CCreatureCFQ213CPlayerAttack16PlayerAttackType(const CCreature*, int attack);   // push factor
+float NudgeUpMultiplier__9CCreatureCFQ213CPlayerAttack16PlayerAttackType(const CCreature*, int attack);   // lift factor
 const float& fn_0x8022DBB4(const float&, const float&); // min
 }
 
@@ -178,7 +178,7 @@ static inline float Min(float a, float b) { return fn_0x8022DBB4(a, b); }
 
 // Throws the victim of an attack back and up. Directions: 0 where the attacker faces, 1 the same but always
 // away from the attacker, 2 from the attacker to the victim, 3 from the given point to the victim.
-extern "C" void fn_80165884(const CPlayerAttack* self, CActor* victim, const CActor* attacker, const vector3& from) {
+extern "C" void BounceVictimBack__13CPlayerAttackCFR6CActorP6CActorRC7vector3(const CPlayerAttack* self, CActor* victim, const CActor* attacker, const vector3& from) {
     CCreature* creature = ActorCast<CCreature, &lbl_802A7D00>(victim);
     bool isCreature = creature != 0;
     float push;
@@ -194,8 +194,8 @@ extern "C" void fn_80165884(const CPlayerAttack* self, CActor* victim, const CAc
         lift = self->m_lift;
     }
     if (isCreature) {
-        push *= fn_801CC9CC(creature, self->m_attack);
-        lift *= fn_801CCA40(creature, self->m_attack);
+        push *= NudgeBackMultiplier__9CCreatureCFQ213CPlayerAttack16PlayerAttackType(creature, self->m_attack);
+        lift *= NudgeUpMultiplier__9CCreatureCFQ213CPlayerAttack16PlayerAttackType(creature, self->m_attack);
         if (creature->State() == 10) {
             int hits = creature->m_hits + 1;
             const float& factor = lbl_80276F98;

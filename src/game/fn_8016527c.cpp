@@ -1,7 +1,7 @@
 // Vexx (GJXP51) - 0x8016527C - 0x80165618 (size 0x39C)
 //
 // Applies one melee attack to a victim: damage, hit events, death handling and
-// the hit effects. Sibling of fn_80165618.
+// the hit effects. Sibling of ApplyCreatureAttack__13CPlayerAttackCFRC7vector3P6CActorR13CPlayerObject.
 // Built with -mps-float. Owns .rodata 0x80276F88-0x80276F8C (0.0), so that
 // constant must stay a literal.
 
@@ -158,8 +158,8 @@ CActor* Next__6CActorCFv(const CActor*);
 void SetValue__20CActorInstanceValuesFUiRC6CLevelUc(CActorInstanceValues*, CActor*, CLevel*, int);
 void CActorInstanceValues_SetValue(CActorInstanceValues*, CActor*, int);
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const SafeActorPtr*);
-void fn_80165884(CPlayerAttack*, CActor*, CActor*, const vector3*);
-void fn_80165FB0(CPlayerAttack*, CPlayerObject*, const vector3*);
+void BounceVictimBack__13CPlayerAttackCFR6CActorP6CActorRC7vector3(CPlayerAttack*, CActor*, CActor*, const vector3*);
+void BouncePlayerBack__13CPlayerAttackCFR13CPlayerObjectRC7vector3(CPlayerAttack*, CPlayerObject*, const vector3*);
 }
 
 template <const TypeInfo* Type>
@@ -177,7 +177,7 @@ static inline bool IsKindOf(const CActor* actor) {
 }
 inline CActor* SafeActorPtr::Get() const { return __opP6CActor__Ct8safe_ptr1Z6CActor(this); }
 
-extern "C" void fn_8016527C(CPlayerAttack* self, CActor* victim, const vector3* position, int bone, CPlayerObject* player) {
+extern "C" void ApplyPlayerAttack__13CPlayerAttackCFR6CActorRC7vector3iR13CPlayerObject(CPlayerAttack* self, CActor* victim, const vector3* position, int bone, CPlayerObject* player) {
     CCreature* creature = victim && IsKindOf<&lbl_802A7D00>(victim) ? (CCreature*)victim : 0;
     CRecentPlayerAttacks* recent = &player->m_recent;
     bool isNew = !HasRecentVictim__20CRecentPlayerAttacksP6CActor(recent, victim)
@@ -220,10 +220,10 @@ extern "C" void fn_8016527C(CPlayerAttack* self, CActor* victim, const vector3* 
         }
         if (isCreature && isNew) {
             if (!player->m_target.Link() || creature == player->m_target.Get()) {
-                fn_80165884(self, creature, player, position);
+                BounceVictimBack__13CPlayerAttackCFR6CActorP6CActorRC7vector3(self, creature, player, position);
             }
             if (!damaged) {
-                fn_80165FB0(self, player, position);
+                BouncePlayerBack__13CPlayerAttackCFR13CPlayerObjectRC7vector3(self, player, position);
             }
         }
     }

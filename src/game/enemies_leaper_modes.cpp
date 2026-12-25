@@ -21,7 +21,7 @@ void fn_801C27F4(Creature* self, int a, int kind, float* value) {
 }
 
 // 0x801C2904 (204 bytes)
-void fn_801C2904(Creature* self) {
+void AdvanceApproachMode__14CBoulderDasherFf(Creature* self) {
     static float nearest = Square(self->reach864);
     if (ActorDistanceSquared(self, Player(self)) < nearest)
         self->V76(19);
@@ -29,7 +29,7 @@ void fn_801C2904(Creature* self) {
 
 // 0x801C29D0 (336 bytes)
 void fn_801C29D0(Creature* self) {
-    fn_801CB394(self);
+    EnterAttackMode__9CCreatureFv(self);
     const Vec3& to = Player(self)->Position();
     fn_801CF960(self);
     fn_801D3550(&self->target1368, to);
@@ -47,7 +47,7 @@ void fn_801C29D0(Creature* self) {
 }
 
 // 0x801C2B20 (232 bytes)
-void fn_801C2B20(Creature* self) {
+void AdvanceAttackMode__14CBoulderDasherFf(Creature* self) {
     fn_801D3518(&self->target, 0);
     if (self->ModeTime() > 0.1f && LastContact(self) && LastContact(self)->touching
         && __opP6CActor__Ct8safe_ptr1Z6CActor(&LastContact(self)->actor) != Player(self))
@@ -55,12 +55,12 @@ void fn_801C2B20(Creature* self) {
 }
 
 // 0x801C2C08 (12 bytes)
-const char* fn_801C2C08() {
+const char* ModeTable__14CBoulderDasherCFv() {
     return lbl_8028301C;
 }
 
 // 0x801C2C14 (12 bytes)
-const char* fn_801C2C14() {
+const char* ModeHierarchy__14CBoulderDasherCFv() {
     return lbl_80282FF0;
 }
 
@@ -86,12 +86,12 @@ void fn_801C2C80() {
 
 // 0x801C2CA0 (32 bytes)
 void fn_801C2CA0(Creature* self) {
-    fn_801C3188(self);
+    AdvanceHitGroundMode__14CBoulderDasherFf(self);
 }
 
 // 0x801C2CC0 (32 bytes)
 void fn_801C2CC0(Creature* self) {
-    fn_801C31FC(self);
+    ExitHitGroundMode__14CBoulderDasherFv(self);
 }
 
 // 0x801C2CE0 (4 bytes)
@@ -108,13 +108,13 @@ void fn_801C2D04() {
 }
 
 // 0x801C2D08 (48 bytes)
-void fn_801C2D08(CreatureTable* self) {
+void __dt__14CBoulderDasherFv(CreatureTable* self) {
     self->table = lbl_802C1438;
-    fn_801C3900(self);
+    __dt__9CCreatureFv(self);
 }
 
 // 0x801C2D38 (92 bytes)
-JumperTable* fn_801C2D38(int type, int name, int file) {
+JumperTable* __ct__14CBoulderDasherFPCcPCcPCc(int type, int name, int file) {
     JumperTable* self = static_cast<JumperTable*>(operator new(1400));
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
     self->table = lbl_802C1438;

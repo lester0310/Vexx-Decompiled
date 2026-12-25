@@ -3,8 +3,8 @@ extern "C" {
 extern const float lbl_80281C64;
 extern const float lbl_80281C68;
 float fn_801D3288(void*);
-void fn_801B18CC(void*);
-void fn_801B263C(char* self) {
+void DoBellyBounce__Q26Bosses5CSumoFv(void*);
+void HandleCollisionWithPlayer__Q26Bosses5CSumoFR6CActorRC10CCollision(char* self) {
 
     Mode* m = *(Mode**)(self + 0x144);
     int isNull = (m == 0);
@@ -31,7 +31,7 @@ void fn_801B263C(char* self) {
         if (val < lbl_80281C68)
             *(int*)(self + 0x634) = 1;
     } else {
-        fn_801B18CC(self);
+        DoBellyBounce__Q26Bosses5CSumoFv(self);
     }
 }
 }

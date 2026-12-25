@@ -51,7 +51,7 @@ void ReleaseJoystick__6CActorFv(CActor*);                  // CActor::ReleaseJoy
 void fn_800D6044(CActor*);                  // CActor::RestoreJoystick
 CActor* Player__6CLevelCFi(const CLevel*, int);
 CActor* __rf__17safe_ptrCFv(const CActorLink*);
-void* fn_801E68BC(CLevel*);                 // CDialogBackground::DialogBackground
+void* DialogBackground__17CDialogBackgroundFR6CLevel(CLevel*);                 // CDialogBackground::DialogBackground
 void fn_801E6E48(void*);                    // CDialogBackground::SlideOut
 float x_cos__Ff(float);
 }
@@ -259,7 +259,7 @@ extern "C" void fn_801A1028(CTextMessageHandler* self, float elapsed) {
                 if (!self->m_message) {
                     self->m_message = 0;
                     self->m_state = 3;
-                    fn_801E6E48(fn_801E68BC(self->m_level));
+                    fn_801E6E48(DialogBackground__17CDialogBackgroundFR6CLevel(self->m_level));
                 }
             }
         }

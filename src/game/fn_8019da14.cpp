@@ -87,7 +87,7 @@ extern "C" {
 extern int lbl_802A79F8;
 
 int fn_8019EDB4(CActor*, CActor*);
-int fn_8019EDD8(CActor*, CActor*, CActor*);
+int DetermineAttackResult__Q28MiniGame16CMiniGameRefereeCFP13CPlayerObjectP13CPlayerObject(CActor*, CActor*, CActor*);
 void HandleFlinch__13CPlayerObjectFRC7vector3(CActor*, const vector3*);
 CCamera* fn_80198314(CActor*);
 void fn_801F0798(CCamera*, CActor*);
@@ -112,7 +112,7 @@ int fn_8019DA14(CActor* self, CActor* target, float amount, int kind, CActor* so
             handled = 1;
         } else {
             if (!same) {
-                switch (fn_8019EDD8(self, target, player)) {
+                switch (DetermineAttackResult__Q28MiniGame16CMiniGameRefereeCFP13CPlayerObjectP13CPlayerObject(self, target, player)) {
                 case 0:
                     if (Abs(player->Speed() - target->Speed()) < kEqualSpeedRange) {
                         handled = 1;

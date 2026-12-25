@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801aea88
 // Address: 0x801AEA88 - 0x801AED2C (size 0x2A4)
-// Symbol: fn_801AEA88 (fn_801AEA88)
+// Symbol: Update__Q26Bosses10CMummyBallFf (Update__Q26Bosses10CMummyBallFf)
 
 struct vector3 {
     float X, Y, Z;
@@ -19,14 +19,14 @@ extern "C" {
     void* fn_800D5BB0(void*, int);
     int x_strcmp__FPCcT0(const char*, const char*);
     int fn_801C7148(void*, float);
-    void fn_801C4A18(void*, float);
+    void Update__9CCreatureFf(void*, float);
     void fn_801AEF60(void*);
     float x_1oversqrt__Ff(float);
-    int fn_801CD650(void*, const vector3*, float, float, float, float);
+    int CliffCheckSphereCast__9CCreatureCFRC7vector3ffff(void*, const vector3*, float, float, float, float);
     float SignedDistanceToBoundary__7CRegionCFRC7vector3(void*, const vector3*);
 }
 
-extern "C" void fn_801AEA88(void* self, float dt) {
+extern "C" void Update__Q26Bosses10CMummyBallFf(void* self, float dt) {
     void* pLevel = *(void**)((char*)self + 88);
     if (!Player__6CLevelCFi(pLevel, 0)) {
         return;
@@ -58,7 +58,7 @@ extern "C" void fn_801AEA88(void* self, float dt) {
         (*(void (**)(void*, float))(desc + 4))(adj, dt);
 
         fn_801C7148(self, step);
-        fn_801C4A18(self, dt);
+        Update__9CCreatureFf(self, dt);
     }
 
     pState = *(int**)((char*)self + 324);
@@ -105,7 +105,7 @@ extern "C" void fn_801AEA88(void* self, float dt) {
         dir->Z *= inv;
     }
 
-    if (fn_801CD650(self, dir, dt, zero, extent, lbl_80281534)) {
+    if (CliffCheckSphereCast__9CCreatureCFRC7vector3ffff(self, dir, dt, zero, extent, lbl_80281534)) {
         void* bounds = *(void**)((char*)self + 1412);
         const float* threshold = &lbl_80281538;
         float res = SignedDistanceToBoundary__7CRegionCFRC7vector3(bounds, pos);

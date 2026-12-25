@@ -12,7 +12,7 @@ GooBeastTable* fn_801D4468(int type, int name, int file) {
 }
 
 // 0x801D454C (180 bytes)
-void fn_801D454C(Creature* self, float time) {
+void Update__13CBaseGooBeastFf(Creature* self, float time) {
     if (!fn_801CD7E8(self) || !Player(self))
         return;
     fn_800D6328(self, 9);
@@ -21,7 +21,7 @@ void fn_801D454C(Creature* self, float time) {
     } else {
         fn_801C7148(self, time);
         self->V122(time);
-        fn_801C4A18(self, time);
+        Update__9CCreatureFf(self, time);
     }
 }
 
@@ -35,18 +35,18 @@ void sym_CGooBeast_CopyStateFrom(GooBeast* self, const GooBeast* other) {
 }
 
 // 0x801D4654 (12 bytes)
-const void* fn_801D4654() {
+const void* ModeTable__13CMiniGooBeastCFv() {
     return lbl_80284C24;
 }
 
 // 0x801D4660 (12 bytes)
-const void* fn_801D4660() {
+const void* ModeHierarchy__13CMiniGooBeastCFv() {
     return lbl_80284C1C;
 }
 
 // 0x801D466C (48 bytes)
-void fn_801D466C(GooBeastTable* self, int) {
+void __dt__13CMiniGooBeastFv(GooBeastTable* self, int) {
     self->table = lbl_802C5D70;
-    fn_801C3900(reinterpret_cast<CreatureTable*>(self));
+    __dt__9CCreatureFv(reinterpret_cast<CreatureTable*>(self));
 }
 }

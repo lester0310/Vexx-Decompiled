@@ -3,7 +3,7 @@ extern const char* lbl_802A7C98;
 extern const float lbl_802829BC;
 
 int x_strcmp__FPCcT0(const char*, const char*);
-void fn_801C9754(void*, void*, void*);
+void HandleDamage__9CCreatureFR11CDamageInfoi(void*, void*, void*);
 
 namespace Bosses {
 struct CMonsterYabu {
@@ -42,6 +42,6 @@ void Bosses::CMonsterYabu::HandleDamage(void* damageInfo, void* arg3) {
     }
 
     *(float*)info = lbl_802829BC;
-    fn_801C9754(self, damageInfo, arg3);
+    HandleDamage__9CCreatureFR11CDamageInfoi(self, damageInfo, arg3);
 }
 }

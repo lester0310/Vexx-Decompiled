@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801DE9A4 (536 bytes)
-void fn_801DE9A4(Creature* self, Creature* sender, Creature* other, const char* message, float value) {
+void HandleHey__6CSliphFR6CActorP6CActorPCcf(Creature* self, Creature* sender, Creature* other, const char* message, float value) {
     if (message) {
         Creature* player = Player(self);
         if (!x_strcmp__FPCcT0(message, lbl_802A7E04)) {
@@ -16,7 +16,7 @@ void fn_801DE9A4(Creature* self, Creature* sender, Creature* other, const char* 
             ChangeAngles(player).x = 0.0f;
             ChangeAngles(player).z = 0.0f;
             ChangeAngles(player).y = CurrentAngles(self).y;
-            fn_801CE478(self, reinterpret_cast<Attacker*>(Player(self)));
+            BounceAndDamage__9CCreatureFR6CActor(self, reinterpret_cast<Attacker*>(Player(self)));
         }
     }
     HandleHey__6CActorFR6CActorP6CActorPCcf(self, sender, other, message, value);
@@ -24,7 +24,7 @@ void fn_801DE9A4(Creature* self, Creature* sender, Creature* other, const char* 
 
 // 0x801DEBBC (2432 bytes)
 // Bone callback: remembers where the head is, and turns the neck to the place where the player was seen.
-const Matrix4* fn_801DEBBC(const Matrix4* m1, const Matrix4* m2, const Vec3& unused, int bone, void* actor) {
+const Matrix4* HeadTrackCallBack__6CSliphFPC7matrix4PC7matrix4RC7vector3iPv(const Matrix4* m1, const Matrix4* m2, const Vec3& unused, int bone, void* actor) {
     Hider* self = static_cast<Hider*>(actor);
     if (Player(self)->IsDead())
         return m2;
@@ -107,7 +107,7 @@ void fn_801DF53C(Creature* self) {
 }
 
 // 0x801DF65C (384 bytes)
-int fn_801DF65C(Hider* self) {
+int DoAttack__6CSliphFv(Hider* self) {
     static float near = Square(7.25f);
     if (FlatDistanceSquared(self, Player(self)) < near && distance(fn_800D5650(self, Player(self))) < 0.2617994f) {
         Vec3 path = Player(self)->Position();
@@ -121,7 +121,7 @@ int fn_801DF65C(Hider* self) {
 
 // 0x801DF7DC (336 bytes)
 // Picks the attack that reaches as far as the target.
-void fn_801DF7DC(Hider* self, float time) {
+void AdvanceAttackMode__6CSliphFf(Hider* self, float time) {
     if (self->ModeTime() > 0.2f) {
         float square = flatDistanceSquared(self->Position(), self->aim);
         int mode;
@@ -141,7 +141,7 @@ void fn_801DF7DC(Hider* self, float time) {
             mode = 29;
         self->V76(mode);
     }
-    fn_801CB4E0(self, time);
+    AdvanceAttackMode__9CCreatureFf(self, time);
 }
 
 // 0x801DF92C (40 bytes)
@@ -156,18 +156,18 @@ void fn_801DF92C(int argument0, int argument1) {
 }
 
 // 0x801DF954 (12 bytes)
-const void* fn_801DF954() {
+const void* ModeTable__6CSliphCFv() {
     return lbl_80285DD4;
 }
 
 // 0x801DF960 (12 bytes)
-const void* fn_801DF960() {
+const void* ModeHierarchy__6CSliphCFv() {
     return lbl_80285D6C;
 }
 
 // 0x801DF96C (32 bytes)
 void fn_801DF96C(int argument0) {
-    fn_801E01B4(argument0);
+    EnterHideMode__6CSliphFv(argument0);
 }
 
 // 0x801DF98C (32 bytes)
@@ -346,8 +346,8 @@ void fn_801DFDCC() {
 }
 
 // 0x801DFDEC (48 bytes)
-void fn_801DFDEC(HiderTable* self, int) {
+void __dt__6CSliphFv(HiderTable* self, int) {
     self->table = lbl_802CB410;
-    fn_801C3900(reinterpret_cast<CreatureTable*>(self));
+    __dt__9CCreatureFv(reinterpret_cast<CreatureTable*>(self));
 }
 }

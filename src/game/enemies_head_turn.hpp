@@ -158,7 +158,7 @@ struct Collision { int words[26]; };
 extern "C" {
 void fn_800D62B8(Creature*, int bone, BoneCallback, void*, int);
 void fn_800D6328(Creature*, int bone);
-void fn_801CD598(Creature*, int);
+void HandleAllResourcesLoaded__9CCreatureFP9CGeometry(Creature*, int);
 }
 
 #endif

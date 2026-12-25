@@ -1,7 +1,7 @@
 
-// Vexx (GJXP51) - Span Area 1: fn_80166104
+// Vexx (GJXP51) - Span Area 1: BuildBoundingBox__20CRecentPlayerAttacksCFRQ212Intersection4CBox
 // Address: 0x80166104 - 0x80166250 (size 0x14C)
-// Symbol: fn_80166104 (fn_80166104)
+// Symbol: BuildBoundingBox__20CRecentPlayerAttacksCFRQ212Intersection4CBox (BuildBoundingBox__20CRecentPlayerAttacksCFRQ212Intersection4CBox)
 
 extern "C" {
 extern const float lbl_80276FC4;
@@ -10,7 +10,7 @@ extern const float lbl_80276FC8;
 float* fn_0x8022DBB4(float*, const float*);
 const float* max__H1Zf_5x_stdRCX01T1_RCX01(const float*, const float*);
 
-void fn_80166104(char* list, float* out) {
+void BuildBoundingBox__20CRecentPlayerAttacksCFRQ212Intersection4CBox(char* list, float* out) {
     out[0] = lbl_80276FC4;
     out[1] = lbl_80276FC4;
     out[2] = lbl_80276FC4;

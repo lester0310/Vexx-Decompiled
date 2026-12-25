@@ -1,7 +1,7 @@
 extern "C" {
 extern const float lbl_80281E58;
 void* Player__6CLevelCFi(void* level, int index);
-void fn_801B0EDC(void* self, float arg);
+void Update__Q26Bosses5CSumoFf(void* self, float arg);
 static inline bool HasPtr(const void* p) { return p != 0; }
 
 struct SM { int state; char pad[0x20]; int timer; };
@@ -33,6 +33,6 @@ void fn_801B2FCC(char* self, float arg) {
                 ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 25);
         }
     }
-    fn_801B0EDC(self, arg);
+    Update__Q26Bosses5CSumoFf(self, arg);
 }
 }

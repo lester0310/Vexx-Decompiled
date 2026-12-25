@@ -14,12 +14,12 @@ void fn_801DB414(int construct, int priority) {
 }
 
 // 0x801DB464 (12 bytes)
-const char* fn_801DB464() {
+const char* ModeTable__17CBaseShadowWraithCFv() {
     return lbl_80285730;
 }
 
 // 0x801DB470 (12 bytes)
-const char* fn_801DB470() {
+const char* ModeHierarchy__17CBaseShadowWraithCFv() {
     return lbl_80285728;
 }
 
@@ -37,9 +37,9 @@ RexTable* fn_801DB47C(RexTable* self, int type, int name, int file) {
 }
 
 // 0x801DB500 (48 bytes)
-void fn_801DB500(CreatureTable* self) {
+void __dt__17CBaseShadowWraithFv(CreatureTable* self) {
     self->table = lbl_802CA010;
-    fn_801C3900(self);
+    __dt__9CCreatureFv(self);
 }
 
 // 0x801DB530 (132 bytes)
@@ -47,11 +47,11 @@ void fn_801DB530(Creature* self, float time) {
     if (HasTurnSetting(self))
         fn_801C7148(self, time);
     self->V122(time);
-    fn_801C4A18(self, time);
+    Update__9CCreatureFf(self, time);
 }
 
 // 0x801DB5B4 (104 bytes)
-int fn_801DB5B4(Creature* self, TextFileParser* parser) {
+int ParseProperty__17CBaseShadowWraithFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285750) != 0)
         parsed = 1;
@@ -66,12 +66,12 @@ void fn_801DB61C(Creature* self, Attacker* attacker) {
         self->dying = 1;
         SetHealth__6CActorFfii(self, 1, 1, 0.0f);
     } else if (self->ModeId() == 5) {
-        fn_801CE478(self, attacker);
+        BounceAndDamage__9CCreatureFR6CActor(self, attacker);
     }
 }
 
 // 0x801DB6AC (4 bytes)
-void fn_801DB6AC() {
+void TargetPlayer__17CBaseShadowWraithFP6CActor() {
 }
 
 // 0x801DB6B0 (8 bytes)
@@ -92,12 +92,12 @@ void fn_801DB6B8(Creature* self) {
 }
 
 // 0x801DB794 (12 bytes)
-const char* fn_801DB794() {
+const char* ModeTable__13CShadowWraithCFv() {
     return lbl_8028579C;
 }
 
 // 0x801DB7A0 (12 bytes)
-const char* fn_801DB7A0() {
+const char* ModeHierarchy__13CShadowWraithCFv() {
     return lbl_80285794;
 }
 }

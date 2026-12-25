@@ -1,6 +1,6 @@
 extern "C" {
 void* Player__6CLevelCFi(void*, int);
-void fn_801CE478(void*, void*);
+void BounceAndDamage__9CCreatureFR6CActor(void*, void*);
 }
 
 namespace Bosses {
@@ -14,6 +14,6 @@ public:
 
 void CSumo::BouncePlayer() {
     void* player = Player__6CLevelCFi(m_level, 0);
-    fn_801CE478(this, player);
+    BounceAndDamage__9CCreatureFR6CActor(this, player);
 }
 }

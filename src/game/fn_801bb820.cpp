@@ -7,8 +7,8 @@ void* __cl__Ct8safe_ptr1Z6CActor(void* sp);
 void* __rf__17safe_ptrCFv(void* sp);
 void SetHealth__6CActorFfii(void* actor, int a, int b, float hp);
 void* Player__6CLevelCFi(void* level, int index);
-void fn_801CE478(void* self, void* player);
-void fn_801C88B8(void* self, void* a1, void* a2, void* a3);
+void BounceAndDamage__9CCreatureFR6CActor(void* self, void* player);
+void HandleCollisionToActor__9CCreatureFR6CActorR10CCollisionR18CCollisionResponse(void* self, void* a1, void* a2, void* a3);
 
 static inline int HasFlag8(const char* p) {
     int f = 1;
@@ -49,8 +49,8 @@ void fn_801BB820(char* self, char* a1, void* a2, void* a3) {
         char* vt = *(char**)(self + 0x260);
         ((VFn4)*(void**)(vt + 0x6C))(self + *(short*)(vt + 0x68), 6, self, lbl_802A7C9C);
         void* player = Player__6CLevelCFi(*(void**)(self + 0x58), 0);
-        fn_801CE478(self, player);
+        BounceAndDamage__9CCreatureFR6CActor(self, player);
     }
-    fn_801C88B8(self, a1, a2, a3);
+    HandleCollisionToActor__9CCreatureFR6CActorR10CCollisionR18CCollisionResponse(self, a1, a2, a3);
 }
 }

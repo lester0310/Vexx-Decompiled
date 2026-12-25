@@ -23,7 +23,7 @@ void fn_801CA790(Creature* self) {
 }
 
 // 0x801CA868 (228 bytes)
-void fn_801CA868(Creature* self) {
+void EnterPatrolMode__9CCreatureFv(Creature* self) {
     self->StartCountdown(self->range688.Pick());
     fn_801CF960(self);
     self->V147(0);
@@ -35,32 +35,32 @@ void fn_801CA868(Creature* self) {
 void fn_801CA94C(Creature* self) {
     if (Prey(self) && !fn_801C80E4(self, Player(self))) {
         self->V102();
-    } else if (IsNearHome(self) && fn_801C7A98(self, fn_801D345C(&self->target))) {
+    } else if (IsNearHome(self) && IsOutsidePatrolRange__9CCreatureCFRC7vector3(self, Position__Q210CGeneralAi7CTargetCFv(&self->target))) {
         self->V111();
     } else if (self->countdown.expired) {
         self->V76(0);
         self->V100();
-    } else if (fn_801CC82C(self, 0.5f)) {
+    } else if (HasReachedMoveTarget__10CGeneralAiCFf(self, 0.5f)) {
         self->V147(0);
     }
 }
 
 // 0x801CAAA4 (348 bytes)
-void fn_801CAAA4(Creature* self) {
+void EnterApproachMode__9CCreatureFv(Creature* self) {
     self->StartCountdown(self->range704.Pick());
     CopyTarget(self->target, self->target1312);
     SetModeTaskList__6CActorFPCPFR6CActor_i(self, lbl_802843EC);
     self->bodyScale = 1.0f;
     void* effect = self->V153();
     if (effect)
-        fn_801CF50C(self, effect, 1.0f, 0);
+        PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(self, effect, 1.0f, 0);
     self->pushScale = 0.0f;
     fn_801CF660(self, self->value812);
 }
 
 // 0x801CAC00 (668 bytes)
 // The player hits it: it flies away from the player.
-void fn_801CAC00(Creature* self) {
+void EnterEvadeMode__9CCreatureFv(Creature* self) {
     Creature* player = Player(self);
     self->StartCountdown(self->range712.Pick());
     fn_801CF914(self, player);
@@ -69,7 +69,7 @@ void fn_801CAC00(Creature* self) {
     self->bodyScale = 1.0f;
     void* effect = self->V151();
     if (effect)
-        fn_801CF50C(self, effect, 1.0f, 1);
+        PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(self, effect, 1.0f, 1);
     if (player) {
         Vec3 away = self->Position() - player->Position();
         away.y *= 0.1f;
@@ -82,7 +82,7 @@ void fn_801CAC00(Creature* self) {
 
 // 0x801CAE9C (760 bytes)
 // Follows the prey, but keeps some distance.
-void fn_801CAE9C(Creature* self) {
+void AdvanceEvadeMode__9CCreatureFf(Creature* self) {
     Creature* prey = Prey(self);
     self->bodyScale = 1.0f;
     if (!prey || fn_801C80E4(self, prey)) {
@@ -117,11 +117,11 @@ void fn_801CB194(Creature* self) {
     self->bodyScale = 1.0f;
     void* effect = self->V152();
     if (effect)
-        fn_801CF50C(self, effect, 1.0f, 1);
+        PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(self, effect, 1.0f, 1);
 }
 
 // 0x801CB290 (260 bytes)
-void fn_801CB290(Creature* self) {
+void AdvanceFlankMode__9CCreatureFf(Creature* self) {
     Creature* prey = Prey(self);
     self->bodyScale = 1.0f;
     if (!prey || fn_801C80E4(self, prey))
@@ -131,11 +131,11 @@ void fn_801CB290(Creature* self) {
     else if (prey->InvulnerableTime() > 0.0f && self->state4096 && !self->word828)
         self->V109();
     else
-        fn_801C43E4(self);
+        FlankTarget__9CCreatureFv(self);
 }
 
 // 0x801CB394 (332 bytes)
-void fn_801CB394(Creature* self) {
+void EnterAttackMode__9CCreatureFv(Creature* self) {
     self->bodyScale = 1.0f;
     CopyTarget(self->target, self->target1312);
     self->StartCountdown(self->range728.Pick());
@@ -151,7 +151,7 @@ void fn_801CB394(Creature* self) {
 }
 
 // 0x801CB4E0 (528 bytes)
-void fn_801CB4E0(Creature* self, float) {
+void AdvanceAttackMode__9CCreatureFf(Creature* self, float) {
     // Not Prey(self): the two tests below must read the same variable.
     Creature* prey = self->target1312.kind == 1 ? static_cast<Creature*>(__cl__Ct8safe_ptr1Z6CActor(&self->target1312.actor)) : 0;
     self->bodyScale = 1.0f;
@@ -184,7 +184,7 @@ void fn_801CB6F0(Creature* self) {
 }
 
 // 0x801CB824 (320 bytes)
-void fn_801CB824(Creature* self, float time) {
+void AdvanceStunFarMode__9CCreatureFf(Creature* self, float time) {
     if (self->animationDone)
         fn_800D5944(self, 9);
     if (((self->byte105 | self->byte104) & 1) && self->ModeTime() > 0.2f) {
@@ -201,7 +201,7 @@ void fn_801CB824(Creature* self, float time) {
 }
 
 // 0x801CB964 (236 bytes)
-void fn_801CB964(Creature* self) {
+void EnterStunHighMode__9CCreatureFv(Creature* self) {
     fn_801CB6F0(self);
     self->savedGravity = Gravity(self);
     SetGravityEffect__6CActorf(self, 1.0f);
@@ -212,7 +212,7 @@ void fn_801CB964(Creature* self) {
 }
 
 // 0x801CBA50 (388 bytes)
-void fn_801CBA50(Creature* self, float time) {
+void AdvanceStunHighMode__9CCreatureFf(Creature* self, float time) {
     if (self->animationDone)
         fn_800D5944(self, 10);
     if (((self->byte105 | self->byte104) & 1) && self->ModeTime() > 0.2f) {
@@ -232,7 +232,7 @@ void fn_801CBA50(Creature* self, float time) {
 }
 
 // 0x801CBBD4 (548 bytes)
-void fn_801CBBD4(Creature* self, float time) {
+void AdvanceStunFuryMode__9CCreatureFf(Creature* self, float time) {
     if ((self->stunTime.IsUnlimited() && self->animationDone) || self->countdown.expired) {
         if (self->timer776 < 0.0f)
             self->timer776 = 0.0f;
@@ -259,7 +259,7 @@ void fn_801CBBD4(Creature* self, float time) {
 }
 
 // 0x801CBDF8 (340 bytes)
-void fn_801CBDF8(Creature* self) {
+void EnterRetreatMode__9CCreatureFv(Creature* self) {
     self->StartCountdown(self->range760.Pick());
     self->value896 = self->value888 > 0.0f ? PickAround(self->value888, self->value892) : 1.0f;
     self->V148(0);
@@ -269,20 +269,20 @@ void fn_801CBDF8(Creature* self) {
 }
 
 // 0x801CBF4C (428 bytes)
-void fn_801CBF4C(Creature* self) {
+void AdvanceRetreatMode__9CCreatureFf(Creature* self) {
     if ((self->value888 > 0.0f && PlayerDistanceSquared(self) >= Square(self->value896)) || self->countdown.expired) {
         self->V100();
-    } else if (IsNearHome(self) || fn_801CC82C(self, 0.5f) || self->V142()) {
+    } else if (IsNearHome(self) || HasReachedMoveTarget__10CGeneralAiCFf(self, 0.5f) || self->V142()) {
         self->V148(0);
     }
 }
 
 // 0x801CC0F8 (508 bytes)
 // Goes back to its home.
-void fn_801CC0F8(Creature* self) {
+void AdvanceReturnMode__9CCreatureFf(Creature* self) {
     if (self->hasHome) {
         fn_801D3550(&self->target, self->home);
-        if (fn_801CC82C(self, 0.5f)) {
+        if (HasReachedMoveTarget__10CGeneralAiCFf(self, 0.5f)) {
             SetModeFinished(self, 0);
             self->V100();
             self->hasHome = 0;
@@ -295,7 +295,7 @@ void fn_801CC0F8(Creature* self) {
                 self->V102();
             } else if (!IsNearHome(self)) {
                 if (StandsStill(self)) {
-                    if (fn_801CC82C(self, 0.5f)) {
+                    if (HasReachedMoveTarget__10CGeneralAiCFf(self, 0.5f)) {
                         ChangeAngles(self).y = self->value184;
                         self->V100();
                     }
@@ -309,7 +309,7 @@ void fn_801CC0F8(Creature* self) {
 
 // 0x801CC2F4 (424 bytes)
 // Stretches the body: it gets lower and wider in a wave.
-const Matrix4& fn_801CC2F4(Creature* self, Matrix4& matrix) {
+const Matrix4& RenderMatrix__9CCreatureCFR7matrix4(Creature* self, Matrix4& matrix) {
     if (self->value1284 <= 0.5f) {
         Matrix4 space;
         matrix = RenderMatrix__6CActorCFR7matrix4(self, space);

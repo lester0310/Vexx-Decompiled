@@ -3,7 +3,7 @@ extern "C" {
 void* Player__6CLevelCFi(void*, int);
 void fn_801D3518(void*, void*);
 
-void fn_801B03F8(char* self) {
+void EnterTauntMode__Q26Bosses6CMummyFv(char* self) {
     void* level = *(void**)(self + 0x58);
     self += 0x558;
     void* player = Player__6CLevelCFi(level, 0);

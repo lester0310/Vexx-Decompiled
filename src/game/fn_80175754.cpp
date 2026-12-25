@@ -100,8 +100,8 @@ extern const vector3 lbl_8031ECF4; // zeroed vector (.bss)
 int fn_80188234(void*);                                // JinxCanStandHere
 void SetCollides__6CActorFi(void*, int);
 int CanIGrabAWall__12CPlayerClimbFv(void*);                                // CanIGrabAWall
-int fn_801E968C(void*, const void*);                   // CWallClimber::Start
-int fn_801E8C94(void*, float, float, const vector3&);  // CWallClimber::Move
+int Start__12CWallClimberFRC10CCollision(void*, const void*);                   // CWallClimber::Start
+int Move__12CWallClimberFffRC7vector3(void*, float, float, const vector3&);  // CWallClimber::Move
 void OrientPlayerOnCliff__13CPlayerObjectFv(void*);
 vector3 fn_801744CC(void* self);                       // GetPositionBetweenClimbers
 void Move__6CActorFRC7vector3P18CCollisionSubspacei(void*, const vector3&, void*, int);
@@ -134,16 +134,16 @@ int fn_80175754(CPlayerObject* self, CActor* actor, CCollision* collision) {
         return 1;
     }
 
-    if (fn_801E968C(self->m_leftHand, collision) == 0 ||
-        fn_801E968C(self->m_rightHand, collision) == 0) {
+    if (Start__12CWallClimberFRC10CCollision(self->m_leftHand, collision) == 0 ||
+        Start__12CWallClimberFRC10CCollision(self->m_rightHand, collision) == 0) {
         SetCollides__6CActorFi(self, 1);
         return 0;
     }
 
     int grabbed = 1;
     float spread = lbl_802A7A7C * 0.5f;
-    fn_801E8C94(self->m_leftHand, -spread, 0.0f, lbl_8031ECF4);
-    fn_801E8C94(self->m_rightHand, spread, 0.0f, lbl_8031ECF4);
+    Move__12CWallClimberFffRC7vector3(self->m_leftHand, -spread, 0.0f, lbl_8031ECF4);
+    Move__12CWallClimberFffRC7vector3(self->m_rightHand, spread, 0.0f, lbl_8031ECF4);
 
     self->m_hand = 2;
     OrientPlayerOnCliff__13CPlayerObjectFv(self);

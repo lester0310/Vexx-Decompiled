@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801E9718 (620 bytes)
-int fn_801E9718(CClimberProbe* self) {
+int Probe__13CClimberProbeFv(CClimberProbe* self) {
     vector3 offset(0.0f, self->reach, 0.0f);
     self->isAbove = self->actor->level->FindClosestBlockingCollisionFromSphere(self->above, self->actor, 3, self->step, offset, self->radius)
         && ((self->above.Material() && (self->above.Material()->kinds & 4)) || (self->above.face && (self->above.face->kinds & 8)));

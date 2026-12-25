@@ -21,7 +21,7 @@ static inline bool SafeNormalizeXZ(Vec3& v) {
     return ok;
 }
 
-void fn_80165FB0(const char* self, char* actor, const Vec3* origin) {
+void BouncePlayerBack__13CPlayerAttackCFR13CPlayerObjectRC7vector3(const char* self, char* actor, const Vec3* origin) {
     float zero = lbl_80276FBC;
     if (*(const float*)(self + 0x18) == zero)
         return;

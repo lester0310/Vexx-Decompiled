@@ -11,7 +11,7 @@ extern const float lbl_80281548; // 6.28319f
 extern const float lbl_8028154C; // 1.0f
 
 int fn_801555B4(void* game);
-Mat4* fn_801CC2F4(void* self, Mat4* out);
+Mat4* RenderMatrix__9CCreatureCFR7matrix4(void* self, Mat4* out);
 void x_sincos__FfRfRf(float angle, float& s, float& c);
 void fn_80244798(Mat4* dst, const Mat4* rhs);
 
@@ -35,7 +35,7 @@ Mat4* fn_801AED2C(char* self, Mat4* out) {
             *(float*)(self + 0x598) += lbl_80281548;
         }
 
-        L.mat = *fn_801CC2F4(self, out);
+        L.mat = *RenderMatrix__9CCreatureCFR7matrix4(self, out);
         Mat4* pm = &L.mat;
         float zero = lbl_80281540;
         float ang = *(float*)(self + 0x598);
@@ -67,7 +67,7 @@ L.rot.m[3][2] = zero;
         *out = *pm;
         return out;
     } else {
-        return fn_801CC2F4(self, out);
+        return RenderMatrix__9CCreatureCFR7matrix4(self, out);
     }
 }
 }

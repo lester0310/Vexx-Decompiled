@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801D2384 (164 bytes)
-void fn_801D2384(Creature* self) {
+void DetectAndTargetPlayer__6CFlinkFv(Creature* self) {
     if (self->ModeId() != 5 && IsAttackable(Player(self))) {
         if (DropPoint(self))
             fn_801C693C(self);
@@ -15,8 +15,8 @@ void fn_801D2384(Creature* self) {
 }
 
 // 0x801D2428 (372 bytes)
-void fn_801D2428(Carrier* self) {
-    fn_801CB394(self);
+void EnterAttackMode__6CFlinkFv(Carrier* self) {
+    EnterAttackMode__9CCreatureFv(self);
     self->offset = Player(self)->position;
     self->offset -= self->Position();
     Vec3 point = DropPoint(self)->position;
@@ -31,13 +31,13 @@ void fn_801D2428(Carrier* self) {
 }
 
 // 0x801D259C (1144 bytes)
-void fn_801D259C(Carrier* self, float time) {
+void AdvanceAttackMode__6CFlinkFf(Carrier* self, float time) {
     const float longest = 1.5f;
     self->bodyScale = 1.0f;
     if (self->liftTime >= 0.0f) {
         self->liftTime += time;
         if (self->liftTime > longest) {
-            fn_801D319C(self);
+            ReleasePlayer__6CFlinkFv(self);
             Player(self)->V54(self, 9, 0, 0);
         } else {
             Vec3 point = self->position;
@@ -49,7 +49,7 @@ void fn_801D259C(Carrier* self, float time) {
             self->offset = point;
             self->offset -= self->Position();
         }
-    } else if (fn_801CC82C(self, lbl_802831A4)) {
+    } else if (HasReachedMoveTarget__10CGeneralAiCFf(self, lbl_802831A4)) {
         self->liftTime = 0.0f;
         fn_801D3518(&self->target, 0);
         fn_801D3518(&self->target1368, 0);

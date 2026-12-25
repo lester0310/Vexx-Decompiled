@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801E10D0 (256 bytes)
-void fn_801E10D0(Creature* self, float time) {
+void Update__7CTikTokFf(Creature* self, float time) {
     if (!fn_801CD7E8(self))
         return;
     if (Mode(self) != 5) {
@@ -16,6 +16,6 @@ void fn_801E10D0(Creature* self, float time) {
     }
     fn_801C7148(self, time);
     self->V122(time);
-    fn_801C4A18(self, time);
+    Update__9CCreatureFf(self, time);
 }
 }

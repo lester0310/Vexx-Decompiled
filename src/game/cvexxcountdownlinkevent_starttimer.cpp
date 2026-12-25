@@ -14,7 +14,7 @@ extern char lbl_8031D094[];
 void fn_8007E9D4(void*);
 void Parse__10CSoundInfoFPCc(void* self, const char* str);
 void* __nw__FUi(unsigned int size);
-void* fn_801E6F30(void* mem, float duration, const char* name, void* actor, float direction, const char* texture, void* soundInfo);
+void* __ct__17CCountdownDisplayFfPCcP6CActorfPCcPC10CSoundInfo(void* mem, float duration, const char* name, void* actor, float direction, const char* texture, void* soundInfo);
 void SpawnActor__6CLevelFP6CActorP6CActor(void* level, void* actor, void* parent);
 
 void* StartTimer__23CVexxCountdownLinkEventFP6CLevelP6CActor(char* self, void* level, void* actor) {
@@ -41,7 +41,7 @@ void* StartTimer__23CVexxCountdownLinkEventFP6CLevelP6CActor(char* self, void* l
     }
 
     void* mem = __nw__FUi(0x2E8);
-    char* newActor = (char*)fn_801E6F30(mem, *(float*)(self + 0x38), *(const char**)(self + 0x3C), actor, timeVal, str, soundInfo);
+    char* newActor = (char*)__ct__17CCountdownDisplayFfPCcP6CActorfPCcPC10CSoundInfo(mem, *(float*)(self + 0x38), *(const char**)(self + 0x3C), actor, timeVal, str, soundInfo);
 
     int* options = (int*)(newActor + 0x27C);
     options[0] = *(int*)(self + 0x40);

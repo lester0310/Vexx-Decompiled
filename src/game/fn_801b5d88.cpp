@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - fn_801b5d88
 // Address: 0x801B5D88 - 0x801B5FE0 (size 0x258)
-// Symbol: fn_801B5D88
+// Symbol: Begin__Q26Bosses9CBaseYabuFv
 //
 // Boss level setup: finds the named marker actors and stores their positions.
 // Member and class names are descriptive, not confirmed.
@@ -26,7 +26,7 @@ struct CActorList {
 struct CActorIterator;
 
 extern "C" {
-void fn_801C42D0(CActor*); // base class setup
+void Begin__9CCreatureFv(CActor*); // base class setup
 void fn_802256C0(CActorIterator*); // advance
 int x_strcmp__FPCcT0(const char*, const char*);
 void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
@@ -85,8 +85,8 @@ struct CBoss : CActor {
 };
 
 // The first marker is also where the boss starts, at its own height.
-extern "C" void fn_801B5D88(CBoss* self) {
-    fn_801C42D0(self);
+extern "C" void Begin__Q26Bosses9CBaseYabuFv(CBoss* self) {
+    Begin__9CCreatureFv(self);
     for (CActorIterator it(self->m_level); it.IsValid(); ++it) {
         if (it->IsNamed(lbl_802A7C38)) {
             self->m_home = it->Position();

@@ -4,7 +4,7 @@
 #include "game/platform_game_varargs.hpp"
 
 extern "C" {
-int fn_801F4698(Argument0_fn_801F4698* argument0, int argument1) {
+int __ct__18CSnapshotEffectPS2FP8x_bitmap(Argument0_fn_801F4698* argument0, int argument1) {
     __ct__15CSnapshotEffectFP8x_bitmap(argument0, argument1);
     argument0->field32 = reinterpret_cast<int>(&lbl_802D1710);
     return reinterpret_cast<int>(argument0);

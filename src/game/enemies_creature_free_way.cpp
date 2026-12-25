@@ -6,10 +6,10 @@
 extern "C" {
 // 0x801CA1F4 (1204 bytes)
 // Looks for a free way around: to the right, back or to the left, the one that leads best to the target.
-int fn_801CA1F4(Creature* self, Vec3& result) {
+int FindBestDirectionToMove__9CCreatureFR7vector3(Creature* self, Vec3& result) {
     if (!sym_CGeneralAi_CTarget_operator(&self->target) && !Prey(self))
         return 0;
-    const Vec3& goal = Prey(self) ? Prey(self)->Position() : fn_801D345C(&self->target);
+    const Vec3& goal = Prey(self) ? Prey(self)->Position() : Position__Q210CGeneralAi7CTargetCFv(&self->target);
     FreeWay ways[3];
     int side;    // a variable: retail computes the places of the results from the first one
     Vec3 from = self->Position();

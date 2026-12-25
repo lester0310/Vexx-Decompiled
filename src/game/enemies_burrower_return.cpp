@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801C0F74 (172 bytes)
-void fn_801C0F74(Burrower* self) {
+void AdvanceReappearMode__Q26Bosses12CNormalYabu2Ff(Burrower* self) {
     if (self->animationDone) {
         if (self->word1588)
             self->V76(27);
@@ -19,7 +19,7 @@ void fn_801C0F74(Burrower* self) {
 }
 
 // 0x801C1020 (4 bytes)
-void fn_801C1020() {
+void ExitReappearMode__Q26Bosses12CNormalYabu2Fv() {
 }
 
 // 0x801C1024 (80 bytes)

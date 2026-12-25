@@ -8,7 +8,7 @@ extern "C" {
 int fn_801D763C(Creature* self, Creature* other) {
     if (self->ModeId() == 5 && other->InvulnerableTime() > 0.0f)
         return self->V76(13);
-    return fn_801C8264(self, other);
+    return HandleCollisionWithPlayer__9CCreatureFR6CActorRC10CCollision(self, other);
 }
 
 // 0x801D76CC (8 bytes)

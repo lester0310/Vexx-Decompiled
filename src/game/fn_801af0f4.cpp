@@ -6,7 +6,7 @@ float x_frand__Fff(float, float);
 void* Player__6CLevelCFi(void*, int);
 void fn_801CF914(void*, void*);
 
-void fn_801AF0F4(char* self) {
+void EnterAttackMode__Q26Bosses10CMummyBallFv(char* self) {
     float value;
     float tmp;
     if (*(float*)(self + 0x590) < lbl_80281554) {

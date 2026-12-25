@@ -24,7 +24,7 @@ void end_yabu_list(void* out, ...);
 void* __rf__17safe_ptrCFv(void*);
 void* Player__6CLevelCFi(void*, int);
 void fn_8019BA54(void*, void*);
-void fn_801B81B0(void* self);
+void TransformIntoMonsterYabu__Q26Bosses12CNormalYabu1Fv(void* self);
 void* FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, void*, int, int, int, int, int);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(void*);
@@ -61,7 +61,7 @@ void HandleHey__Q26Bosses12CNormalYabu1FR6CActorP6CActorPCcf(
                 fn_8019BA54(sub, self + 1444);
                 *(float*)((char*)sub + 748) = lbl_802825A0;
             }
-            fn_801B81B0(self);
+            TransformIntoMonsterYabu__Q26Bosses12CNormalYabu1Fv(self);
         } else if (x_strcmp__FPCcT0(name, lbl_802A7C80) == 0) {
             if (self[1638] == 0) {
                 void* game = _g_JinxedGame;

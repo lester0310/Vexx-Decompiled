@@ -27,7 +27,7 @@ extern "C" {
 Vec3 WorldDirection__6CActorCFRC7vector3(const void* actor, const Vec3& dir);
 int FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3fUi(void* obj, void* arg1, const Vec3* origin, const Vec3* delta, int flags, float radius);
 
-Entry40* fn_80167288(const Vec40* vec, void* arg1, const void* actor, const Vec3* pos, void* obj) {
+Entry40* FindAttack__20CRecentPlayerAttacksCFR10CCollisionRC6CActorRC7vector3RC6CActor(const Vec40* vec, void* arg1, const void* actor, const Vec3* pos, void* obj) {
     Entry40* found = 0;
     Entry40* it = vec->begin;
     while (found == 0 && it != vec->end) {

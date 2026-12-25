@@ -1,4 +1,4 @@
-// Vexx (GJXP51): fn_801B8FD4, 0x801B8FD4..0x801B99A4 (2512 bytes).
+// Vexx (GJXP51): HeadTrackCallBack__Q26Bosses12CMonsterYabuFPC7matrix4PC7matrix4RC7vector3iPv, 0x801B8FD4..0x801B99A4 (2512 bytes).
 // PS2 name: Bosses::CMonsterYabu::HeadTrackCallBack.
 //
 // Bone callback that turns Yabu's head toward the player. It builds the head bone's world matrix without
@@ -222,7 +222,7 @@ inline float Clamp(float value, float low, float high) {
     return value <= low ? low : (value >= high ? high : value);
 }
 
-extern "C" const matrix4* fn_801B8FD4(const matrix4* m1, const matrix4* m2, const vector3& unused, int bone, void* data) {
+extern "C" const matrix4* HeadTrackCallBack__Q26Bosses12CMonsterYabuFPC7matrix4PC7matrix4RC7vector3iPv(const matrix4* m1, const matrix4* m2, const vector3& unused, int bone, void* data) {
     CMonsterYabu* self = (CMonsterYabu*)data;
     if (Player__6CLevelCFi(self->m_level, 0)->IsDead())
         return m2;

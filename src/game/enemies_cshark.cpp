@@ -63,7 +63,7 @@ void fn_801C0908(void* self, const void* m1, const void* m2, const void* v,
 }
 
 // Destructor chain.
-void fn_801C0928(void* self, int flags) {
+void __dt__Q26Bosses12CNormalYabu2Fv(void* self, int flags) {
     char* s = (char*)self;
     *(void**)(s + 0x260) = lbl_802BCBD8;
     __dt_t8safe_ptr1Z6CActor(s + 0x628, 2);
@@ -74,7 +74,7 @@ void fn_801C0928(void* self, int flags) {
     fn_801CF850(s, flags);
 }
 
-void fn_801C09A8(void* self, void* a2, void* a3) {
+void Make__Q26Bosses12CNormalYabu2FPCcPCcPCc(void* self, void* a2, void* a3) {
     void* mem = __nw__FUi(0x650);
     fn_801BC018(mem, self, a2, a3);
 }
@@ -107,7 +107,7 @@ bool fn_801C09F0(void* self, void* parser) {
     return result;
 }
 
-void fn_801C0AB0(void* self, void* actor) {
+void HandleSpawnedActor__Q26Bosses12CNormalYabu2FR6CActor(void* self, void* actor) {
     HandleSpawnedActor__6CActorFR6CActor(self, actor);
     if (x_strcmp__FPCcT0(lbl_802A7CE8, *(char**)((char*)actor + 0x74)) == 0) {
         link__t8safe_ptr1Z6CActorP6CActor((char*)self + 0x628, actor);

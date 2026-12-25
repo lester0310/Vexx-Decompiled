@@ -2,7 +2,7 @@ extern "C" {
 void* Player__6CLevelCFi(void*, int);
 void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
-void fn_801CE478(void*, void*);
+void BounceAndDamage__9CCreatureFR6CActor(void*, void*);
 void fn_801B4AB0(void* self);
 }
 
@@ -13,7 +13,7 @@ void fn_801B4AB0(void* self) {
 
     level = *(void**)((char*)self + 0x58);
     player = Player__6CLevelCFi(level, 0);
-    fn_801CE478(self, player);
+    BounceAndDamage__9CCreatureFR6CActor(self, player);
 
     level = *(void**)((char*)self + 0x58);
     player = Player__6CLevelCFi(level, 0);

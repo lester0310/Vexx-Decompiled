@@ -8,7 +8,7 @@ extern const float lbl_802819F8;
 
 float fn_801D3288(void* sub);
 void* Player__6CLevelCFi(void* level, int index);
-int fn_801B1A48(void* self, float arg);
+int IsCloseToEdgeAndFacingAwayFromCenter__Q26Bosses5CSumoCFf(void* self, float arg);
 
 static inline int ReadMode(const int* m, int isNull) {
     int v = 0;
@@ -24,7 +24,7 @@ static inline int HasPtr(const void* p) {
     return v;
 }
 
-int fn_801B18CC(char* self) {
+int DoBellyBounce__Q26Bosses5CSumoFv(char* self) {
     int* pMode = *(int**)(self + 0x144);
     int isNull = (pMode == 0);
     if (ReadMode(pMode, isNull) != 24 &&
@@ -46,7 +46,7 @@ int fn_801B18CC(char* self) {
                 float dx = *(float*)(self + 72) - *(float*)(player + 72);
                 float dz = *(float*)(self + 80) - *(float*)(player + 80);
                 if (dx * dx + dz * dz < lbl_8031EADC) {
-                    int res = fn_801B1A48(self, lbl_802819F8);
+                    int res = IsCloseToEdgeAndFacingAwayFromCenter__Q26Bosses5CSumoCFf(self, lbl_802819F8);
                     if (res == 0) {
                         pMode = *(int**)(self + 0x144);
                         if (HasPtr(pMode)) {

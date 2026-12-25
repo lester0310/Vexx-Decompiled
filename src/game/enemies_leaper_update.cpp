@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801C2D94 (60 bytes)
-void fn_801C2D94(Creature* self) {
+void Setup__14CBoulderDasherFv(Creature* self) {
     self->byte944 = 1;
     self->fixedSpeeds = 1;
     self->value1192 = -1.0f;
@@ -13,12 +13,12 @@ void fn_801C2D94(Creature* self) {
 }
 
 // 0x801C2DD0 (144 bytes)
-void fn_801C2DD0(Creature* self, float time) {
+void Update__14CBoulderDasherFf(Creature* self, float time) {
     if (fn_801CD7E8(self)) {
         if (HasTurnSetting(self))
             fn_801C7148(self, time);
         self->V122(time);
-        fn_801C4A18(self, time);
+        Update__9CCreatureFf(self, time);
     }
 }
 
@@ -48,12 +48,12 @@ void fn_801C2F28() {
 }
 
 // 0x801C2F2C (68 bytes)
-int fn_801C2F2C(Creature* self) {
+int ShouldIgnoreObstacleHandling__14CBoulderDasherCFv(Creature* self) {
     return ModeNumber(self) == 20 || ModeNumber(self) == 21;
 }
 
 // 0x801C2F70 (4 bytes)
-void fn_801C2F70() {
+void HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf() {
 }
 
 // 0x801C2F74 (148 bytes)
@@ -62,7 +62,7 @@ void fn_801C2F74(Creature* self, float time) {
         self->V76(0);
         self->V76(1);
     } else {
-        fn_801CE820(self, time);
+        AdvanceIdleMode__9CCreatureFf(self, time);
     }
 }
 
@@ -81,8 +81,8 @@ int fn_801C309C() {
 }
 
 // 0x801C30A4 (68 bytes)
-void fn_801C30A4(Creature* self) {
-    fn_801CAAA4(self);
+void EnterApproachMode__14CBoulderDasherFv(Creature* self) {
+    EnterApproachMode__9CCreatureFv(self);
     fn_801CF914(self, Player(self));
 }
 
@@ -102,9 +102,9 @@ void fn_801C3150() {
 }
 
 // 0x801C3154 (48 bytes)
-void fn_801C3154(Creature* self) {
+void ExitAttackMode__14CBoulderDasherFv(Creature* self) {
     self->speed = 1.0f;
-    fn_801CEA34(self);
+    ExitAttackMode__9CCreatureFv(self);
 }
 
 // 0x801C3184 (4 bytes)
@@ -112,7 +112,7 @@ void fn_801C3184() {
 }
 
 // 0x801C3188 (116 bytes)
-void fn_801C3188(Creature* self) {
+void AdvanceHitGroundMode__14CBoulderDasherFf(Creature* self) {
     const float shortest = 0.1f;
     fn_801CF960(self);
     if (self->ModeTime() > shortest)
@@ -120,7 +120,7 @@ void fn_801C3188(Creature* self) {
 }
 
 // 0x801C31FC (40 bytes)
-void fn_801C31FC(Creature* self) {
+void ExitHitGroundMode__14CBoulderDasherFv(Creature* self) {
     self->settings548 &= ~0x20;
     self->collisionMask &= ~8;
     self->collisionKinds |= 8;
@@ -134,25 +134,25 @@ void fn_801C3224(Creature* self) {
 }
 
 // 0x801C3278 (68 bytes)
-void fn_801C3278(Creature* self) {
+void EnterStunnedMode__14CBoulderDasherFv(Creature* self) {
     fn_801CB6F0(self);
     self->V116();
 }
 
 // 0x801C32BC (84 bytes)
-void fn_801C32BC(Creature* self) {
+void AdvanceStunnedMode__14CBoulderDasherFf(Creature* self) {
     fn_801CF960(self);
     if (self->countdown.expired)
         self->V76(12);
 }
 
 // 0x801C3310 (32 bytes)
-void fn_801C3310(Creature* self) {
+void EnterRecoverMode__14CBoulderDasherFv(Creature* self) {
     fn_801CF960(self);
 }
 
 // 0x801C3330 (72 bytes)
-void fn_801C3330(Creature* self) {
+void AdvanceRecoverMode__14CBoulderDasherFf(Creature* self) {
     if (self->animationDone)
         self->V76(2);
 }

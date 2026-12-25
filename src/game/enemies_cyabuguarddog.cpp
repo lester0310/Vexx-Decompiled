@@ -42,7 +42,7 @@ void CCreature::UpdateMode(float dt) {
 }
 
 extern "C" {
-int fn_801CD8E0(Creature* self) {
+int PlayAnyModeAnimation__9CCreatureFv(Creature* self) {
     int handled = fn_800D01BC(self);
     if (!handled) {
         switch (self->ModeId()) {
@@ -63,30 +63,30 @@ void fn_801CD968(Creature* self) {
     fn_802551F8(&self->level->targets, self);
 }
 
-void fn_801CD9B4(Creature* self) {
+void DetectAndTargetPlayer__9CCreatureFv(Creature* self) {
     if (!self->IsDead() && !self->InWater() && !(self->flags & 0x20) && fn_800518A4(self->level, &self->position))
         HandleEntryIntoWater__9CCreatureFv(self);
 }
 
-void fn_801CDA44(Creature* self) { self->V76(1); }
-void fn_801CDA7C(Creature* self) { self->V76(2); }
-void fn_801CDAB4(Creature* self) { self->V76(4); }
-void fn_801CDAEC(Creature* self) { self->V76(6); }
-void fn_801CDB24(Creature* self) { self->V76(7); }
-void fn_801CDB5C(Creature* self) { self->V76(3); }
-void fn_801CDB94(Creature* self) { self->V76(5); }
-void fn_801CDBCC(Creature* self) { self->V76(8); }
-void fn_801CDC04(Creature* self) { self->V76(9); }
-void fn_801CDC3C(Creature* self) { self->V76(10); }
-void fn_801CDC74(Creature* self) { self->V76(11); }
-void fn_801CDCAC(Creature* self) { self->V76(12); }
-void fn_801CDCE4(Creature* self) { self->V76(13); }
-void fn_801CDD1C(Creature* self) { self->V76(14); }
-void fn_801CDD54(Creature* self) { self->V76(15); }
-void fn_801CDD8C(Creature* self) { self->V76(16); }
+void DoIdle__9CCreatureFv(Creature* self) { self->V76(1); }
+void DoPatrol__9CCreatureFv(Creature* self) { self->V76(2); }
+void DoApproach__9CCreatureFv(Creature* self) { self->V76(4); }
+void DoEvade__9CCreatureFv(Creature* self) { self->V76(6); }
+void DoFlank__9CCreatureFv(Creature* self) { self->V76(7); }
+void DoAlert__9CCreatureFv(Creature* self) { self->V76(3); }
+void DoAttack__9CCreatureFv(Creature* self) { self->V76(5); }
+void DoStunned__9CCreatureFv(Creature* self) { self->V76(8); }
+void DoStunFar__9CCreatureFv(Creature* self) { self->V76(9); }
+void DoStunHigh__9CCreatureFv(Creature* self) { self->V76(10); }
+void DoStunFury__9CCreatureFv(Creature* self) { self->V76(11); }
+void DoRecover__9CCreatureFv(Creature* self) { self->V76(12); }
+void DoTaunt__9CCreatureFv(Creature* self) { self->V76(13); }
+void DoRetreat__9CCreatureFv(Creature* self) { self->V76(14); }
+void DoReturn__9CCreatureFv(Creature* self) { self->V76(15); }
+void DoDie__9CCreatureFv(Creature* self) { self->V76(16); }
 
 // 0x801CDDC4: choose the next mode; the counter stops endless recursion.
-void fn_801CDDC4(Creature* self) {
+void EnterApproachOrNextBestMode__9CCreatureFv(Creature* self) {
     if (++lbl_802A7D10 > 5)
         self->V126();
     else if (self->surrendered)
@@ -98,17 +98,17 @@ void fn_801CDDC4(Creature* self) {
 
 struct Actor;
 int targetIsSet(ActorTarget*);
-Actor* fn_801D345C(ActorTarget*);
-int fn_801C7A98(Creature*, Actor*);
+Actor* Position__Q210CGeneralAi7CTargetCFv(ActorTarget*);
+int IsOutsidePatrolRange__9CCreatureCFRC7vector3(Creature*, Actor*);
 
 int fn_801CDE5C(Creature* self) {
-    if (targetIsSet(&self->target) && fn_801C7A98(self, fn_801D345C(&self->target)))
+    if (targetIsSet(&self->target) && IsOutsidePatrolRange__9CCreatureCFRC7vector3(self, Position__Q210CGeneralAi7CTargetCFv(&self->target)))
         self->V147(0);
     return 1;
 }
 
 int fn_801CDED4(Creature* self) {
-    if (targetIsSet(&self->target) && fn_801C7A98(self, fn_801D345C(&self->target)))
+    if (targetIsSet(&self->target) && IsOutsidePatrolRange__9CCreatureCFRC7vector3(self, Position__Q210CGeneralAi7CTargetCFv(&self->target)))
         self->V148(0);
     return 1;
 }
@@ -117,7 +117,7 @@ bool fn_801CDF4C(Creature* self, TextFileParser* parser) { return parseCreature(
 
 void fn_801CF914(Creature*, Creature*);
 
-void fn_801CE038(Creature* self, Creature* other) {
+void TargetPlayer__9CCreatureFP6CActor(Creature* self, Creature* other) {
     if (!other)
         other = Player__6CLevelCFi(self->level, 0);
     if (other)

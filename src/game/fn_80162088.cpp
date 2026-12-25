@@ -59,11 +59,11 @@ struct CVexxCountdownLinkEvent {
 extern "C" {
 void NarrateLink__5CGameFP6CActorPCce(CGame*, CActor*, const char*, ...);
 void CVexxCountdownLinkEvent_StartTimer(const CVexxCountdownLinkEvent*, CPlayer*, CActor*);
-void fn_801E855C(const char* name, CPlayer*);
-CCountdownTimer* fn_801E84C0(const char* name, CPlayer*);
-void fn_801E86C4(CCountdownTimer*, float);
+void Kill__17CCountdownDisplayFPCcPC6CLevel(const char* name, CPlayer*);
+CCountdownTimer* Find__17CCountdownDisplayFPCcPC6CLevel(const char* name, CPlayer*);
+void SetStartTime__17CCountdownDisplayFf(CCountdownTimer*, float);
 void fn_801E7E7C(CCountdownTimer*, float);
-void fn_801E86CC(CCountdownTimer*, int);
+void Pause__17CCountdownDisplayFi(CCountdownTimer*, int);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, CHistoryItem*, int, int, int, int, int);
 
 void Apply__23CVexxCountdownLinkEventCFP6CActorP6CActorP6CActor(const CVexxCountdownLinkEvent* self, CActor*, CActor*, CActor* actor) {
@@ -73,24 +73,24 @@ void Apply__23CVexxCountdownLinkEventCFP6CActorP6CActorP6CActor(const CVexxCount
     NarrateLink__5CGameFP6CActorPCce(game, actor, "Countdown");
     if (self->m_flags & 16) {
         NarrateLink__5CGameFP6CActorPCce(game, actor, "Vexx countdown: cancel all");
-        fn_801E855C(0, player);
+        Kill__17CCountdownDisplayFPCcPC6CLevel(0, player);
     } else if (self->m_flags & 8) {
         NarrateLink__5CGameFP6CActorPCce(game, actor, "Vexx countdown: cancel '%s'", self->m_name.c_str());
-        fn_801E855C(self->m_name.empty() ? 0 : self->m_name.c_str(), player);
+        Kill__17CCountdownDisplayFPCcPC6CLevel(self->m_name.empty() ? 0 : self->m_name.c_str(), player);
     }
     if (self->m_flags & 1) {
         NarrateLink__5CGameFP6CActorPCce(game, actor, "Vexx countdown: start '%s' %fs", self->m_name.c_str(), self->m_seconds);
-        fn_801E855C(self->m_name.c_str(), player);
+        Kill__17CCountdownDisplayFPCcPC6CLevel(self->m_name.c_str(), player);
         CVexxCountdownLinkEvent_StartTimer(self, player, actor);
     }
     if (self->m_flags & 2) {
         NarrateLink__5CGameFP6CActorPCce(game, actor, "Vexx countdown: restart '%s' %fs", self->m_name.c_str(), self->m_seconds);
-        CCountdownTimer* timer = fn_801E84C0(self->m_name.c_str(), player);
+        CCountdownTimer* timer = Find__17CCountdownDisplayFPCcPC6CLevel(self->m_name.c_str(), player);
         if (timer == 0) {
             CVexxCountdownLinkEvent_StartTimer(self, player, actor);
         } else {
             float seconds = self->m_seconds == 0.0f ? timer->m_duration : self->m_seconds;
-            fn_801E86C4(timer, seconds);
+            SetStartTime__17CCountdownDisplayFf(timer, seconds);
             if (timer->IsRunning()) {
                 fn_801E7E7C(timer, seconds);
             } else {
@@ -100,7 +100,7 @@ void Apply__23CVexxCountdownLinkEventCFP6CActorP6CActorP6CActor(const CVexxCount
     }
     if (self->m_flags & 4) {
         NarrateLink__5CGameFP6CActorPCce(game, actor, "Vexx countdown: add '%s' %fs", self->m_name.c_str(), self->m_seconds);
-        CCountdownTimer* timer = fn_801E84C0(self->m_name.c_str(), player);
+        CCountdownTimer* timer = Find__17CCountdownDisplayFPCcPC6CLevel(self->m_name.c_str(), player);
         if (timer) {
             float seconds = timer->m_remaining + self->m_seconds;
             if (timer->m_duration != 0.0f && seconds > timer->m_duration) {
@@ -110,19 +110,19 @@ void Apply__23CVexxCountdownLinkEventCFP6CActorP6CActorP6CActor(const CVexxCount
         }
     }
     if (self->m_flags & 32) {
-        CCountdownTimer* timer = fn_801E84C0(self->m_name.c_str(), player);
+        CCountdownTimer* timer = Find__17CCountdownDisplayFPCcPC6CLevel(self->m_name.c_str(), player);
         if (timer) {
-            fn_801E86CC(timer, 1);
+            Pause__17CCountdownDisplayFi(timer, 1);
         }
     }
     if (self->m_flags & 64) {
-        CCountdownTimer* timer = fn_801E84C0(self->m_name.c_str(), player);
+        CCountdownTimer* timer = Find__17CCountdownDisplayFPCcPC6CLevel(self->m_name.c_str(), player);
         if (timer) {
-            fn_801E86CC(timer, 0);
+            Pause__17CCountdownDisplayFi(timer, 0);
         }
     }
     if (self->m_flags & 128) {
-        CCountdownTimer* timer = fn_801E84C0(self->m_name.c_str(), player);
+        CCountdownTimer* timer = Find__17CCountdownDisplayFPCcPC6CLevel(self->m_name.c_str(), player);
         if (timer) {
             CHistoryItem* sound = self->m_sound;
             if (sound == 0) {

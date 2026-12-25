@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801E1480 (128 bytes)
-CreatureTable* fn_801E1480(int type, int name, int file) {
+CreatureTable* __ct__7CTikTokFPCcPCcPCc(int type, int name, int file) {
     CreatureTable* enemy = static_cast<CreatureTable*>(operator new(1400));
     fn_801C3840(enemy, type, name, file);
     enemy->table = lbl_802CC160;
@@ -42,9 +42,9 @@ void fn_801E15DC(Creature* self, int kind, int value, float* damage) {
 }
 
 // 0x801E1624 (72 bytes)
-int fn_801E1624(Creature* self) {
+int IgnoresTargetOutsideLeashRange__7CTikTokCFRC6CActor(Creature* self) {
     if (self->ModeId() != 5)
-        return fn_801C7FD0(self);
+        return IgnoresTargetOutsideLeashRange__9CCreatureCFRC6CActor(self);
     return 0;
 }
 
@@ -68,12 +68,12 @@ void fn_801E16D8(Creature* self) {
 }
 
 // 0x801E1710 (32 bytes)
-void fn_801E1710(Creature* self) {
+void ExitAttackMode__7CTikTokFv(Creature* self) {
     EndFollowingParticles__6CActorFv(self);
 }
 
 // 0x801E1730 (52 bytes)
-void fn_801E1730(Creature* self) {
+void EnterRecoverMode__7CTikTokFv(Creature* self) {
     fn_801CEF1C(self);
     fn_801CF960(self);
 }

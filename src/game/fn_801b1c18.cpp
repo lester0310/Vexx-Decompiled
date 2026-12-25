@@ -6,7 +6,7 @@ int FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
 int fn_80043CC8(void*, int);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, int, int, int, int, int, int);
 
-void fn_801B1C18(void* arg1, int arg2, int arg3) {
+void EndRound__Q26Bosses5CSumoFii(void* arg1, int arg2, int arg3) {
     void** new_var;
     unsigned short id = 0x36;
     if (arg2 != 0) {

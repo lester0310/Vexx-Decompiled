@@ -56,7 +56,7 @@ AnimatedMesh* fn_800D2ACC(Creature*);
 Material* GetBaseRenderStageFromMaterial__16CMaterialManagerCFii(void*, int, int);
 
 // 0x801CD598: leave idle mode and remember the last frame of the skin material.
-void fn_801CD598(Creature* self) {
+void HandleAllResourcesLoaded__9CCreatureFP9CGeometry(Creature* self) {
     HandleAllResourcesLoaded__6CActorFP9CGeometry(self);
     if (self->ModeId() == 0)
         self->V100();
@@ -73,7 +73,7 @@ int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7v
     Level*, Collision&, Creature*, int, const Vec3&, const Vec3&, float);
 
 // 0x801CD650: true when there is no ground below a point ahead.
-bool fn_801CD650(Creature* self, const Vec3& direction, float distance, float height, float depth, float radius) {
+bool CliffCheckSphereCast__9CCreatureCFRC7vector3ffff(Creature* self, const Vec3& direction, float distance, float height, float depth, float radius) {
     Vec3 start = direction;
     const Vec3& position = self->position;
     start *= distance;

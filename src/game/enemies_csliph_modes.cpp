@@ -33,14 +33,14 @@ extern "C" {
 // 0x801E0134 (128 bytes)
 void sym_CSliph_EnterAttackMode(Sliph* self) {
     ActorTarget* target = &self->target1312;
-    fn_801CB394(self);
+    EnterAttackMode__9CCreatureFv(self);
     fn_801D3518(target, Player__6CLevelCFi(self->level, 0));
     self->attackPoint = Player__6CLevelCFi(self->level, 0)->position;
     self->collisionMask |= 0x20;
 }
 
 // 0x801E01B4 (144 bytes)
-void fn_801E01B4(Sliph* self) {
+void EnterHideMode__6CSliphFv(Sliph* self) {
     SetRendered__6CActorFi(self, 0);
     self->settings548 |= 8;
     fn_801CF960(self);
@@ -101,7 +101,7 @@ void fn_801E0438(Creature* self) {
 void fn_801E0490() {}
 
 // 0x801E0494 (96 bytes)
-int fn_801E0494(Creature* self) {
+int DoIdle__6CSliphFv(Creature* self) {
     int changed;
     if (self->ModeId() == 22)
         changed = 0;
@@ -111,7 +111,7 @@ int fn_801E0494(Creature* self) {
 }
 
 // 0x801E04F4 (72 bytes)
-void fn_801E04F4(Creature* self) {
+void AdvanceRecoverMode__6CSliphFf(Creature* self) {
     if (self->animationDone)
         self->V76(1);
 }
@@ -229,6 +229,6 @@ void fn_801E0944(Creature* self, float time) {
             fn_801C7148(self, time);
         self->V122(time);
     }
-    fn_801C4A18(self, time);
+    Update__9CCreatureFf(self, time);
 }
 }

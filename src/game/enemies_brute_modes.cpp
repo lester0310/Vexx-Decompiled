@@ -26,7 +26,7 @@ const char* fn_801D691C() {
 // 0x801D6928 (48 bytes)
 void fn_801D6928(CreatureTable* self) {
     self->table = lbl_802C7168;
-    fn_801C3900(self);
+    __dt__9CCreatureFv(self);
 }
 
 // 0x801D6958 (92 bytes)
@@ -100,7 +100,7 @@ void fn_801D6C3C(Creature* self) {
 
 // 0x801D6CA8 (56 bytes)
 void fn_801D6CA8(Creature* self) {
-    fn_801CE960(self);
+    ExitAlertMode__9CCreatureFv(self);
     self->speed = 1.0f;
 }
 

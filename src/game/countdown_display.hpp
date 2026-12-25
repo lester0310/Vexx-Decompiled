@@ -286,14 +286,14 @@ int LoadSound__6CActorFRC10CSoundInfoi(void*, CSoundInfo*, int);
 int fn_80082190(void* sounds, CSoundInfo*, int, int);
 int fn_80080E28(void* sounds, CSoundInfo*, int);
 
-void fn_801E6E58(CSlide*, float dt);
+void Update__Q217CCountdownDisplay17CSlideInBehaviourFf(CSlide*, float dt);
 void fn_801E7350(CCountdownDisplay*, float dt);
 int sym_CCountdownDisplay_BuildText(CCountdownDisplay*, char* text);
-void fn_801E7924(CCountdownDisplay*, const char* text);
-void fn_801E7D68(CCountdownDisplay*);
-void fn_801E8308(CCountdownDisplay*);
-void fn_801E83B8(CCountdownDisplay*);
-void fn_801E8468(CCountdownDisplay*);
+void RenderText__17CCountdownDisplayFPCc(CCountdownDisplay*, const char* text);
+void RenderSprite__17CCountdownDisplayFv(CCountdownDisplay*);
+void HandleCountdownExpiration__17CCountdownDisplayFv(CCountdownDisplay*);
+void HandleCountupExpiration__17CCountdownDisplayFv(CCountdownDisplay*);
+void AddToGlobalList__17CCountdownDisplayFP17CCountdownDisplay(CCountdownDisplay*);
 }
 
 inline void RemoveFromList(CCountdownDisplay* display) {

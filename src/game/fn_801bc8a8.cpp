@@ -30,7 +30,7 @@ void SetRendered__6CActorFi(void* self, int rendered);
 static inline void BuildAnglesW(Vec3* out, const void* q) {
     BuildAngles__15CSchizoRotationFRC10quaternion(out, q);
 }
-void fn_801BC8A8(char* self) {
+void EnterReappearMode__Q26Bosses12CNormalYabu2Fv(char* self) {
     Vec3 pos;
     Vec3 ang;
 

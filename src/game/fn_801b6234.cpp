@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b6234
 // Address: 0x801B6234 - 0x801B630C (size 0xD8)
-// Symbol: fn_801B6234 (fn_801B6234)
+// Symbol: EnterPatrolMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFv (EnterPatrolMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFv)
 
 extern "C" {
 extern const float lbl_802820F0;
@@ -10,7 +10,7 @@ float x_frand__Fff(float, float);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 void fn_801CF960(void*);
 
-void fn_801B6234(char* self) {
+void EnterPatrolMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFv(char* self) {
     float v = *(float*)(self + 0x300);
     float* p = (float*)(self + 0x300);
     if (v > lbl_802820F0 && p[1] > lbl_802820F0) {

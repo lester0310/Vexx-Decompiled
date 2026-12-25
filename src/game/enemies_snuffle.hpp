@@ -320,7 +320,7 @@ void touchObstacle(ActorBase*, ActorBase*, const Obstacle&) __asm__("fn_801C9EF0
 void fn_801CA6A8(ActorBase*, ActorBase*, const Obstacle&);
 void fn_801CF4A0(ActorBase*);
 void setOverlayList(ActorBase*, OverlayItem*) __asm__("CCreature_SetAnimationOverlayPlayListBegin");
-void fn_801CF50C(ActorBase*, int animation, float speed, int flags);
+void PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(ActorBase*, int animation, float speed, int flags);
 unsigned char fn_801CF750();
 void fn_801CFA54(CreatureAnimations*, int);
 ActorTarget* fn_801D3410(ActorTarget*);

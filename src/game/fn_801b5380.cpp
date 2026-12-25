@@ -7,7 +7,7 @@ extern const float lbl_80281F24;
 extern const unsigned int lbl_802A7C30;
 
 void AddPhysics__6CActorFv(void*);
-void fn_801B1C18(void*, int, int);
+void EndRound__Q26Bosses5CSumoFii(void*, int, int);
 
 void fn_801B5380(char* self) {
     if (*(int*)(self + 0x114) == 0)
@@ -22,7 +22,7 @@ void fn_801B5380(char* self) {
 
     if (*(unsigned char*)(self + 0x6c) != 0) {
         if (*(int*)(self + 0x678) == 0) {
-            fn_801B1C18(self, 0, 0);
+            EndRound__Q26Bosses5CSumoFii(self, 0, 0);
             *(int*)(self + 0x678) = 1;
             char* obj = *(char**)(self + 0x260);
             short adj = *(short*)(obj + 0x68);

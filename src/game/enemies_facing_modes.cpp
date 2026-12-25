@@ -5,29 +5,29 @@
 
 extern "C" {
 // 0x801D0268 (48 bytes)
-void fn_801D0268(Creature* self) {
+void EnterDieMode__13CFlemblossom1Fv(Creature* self) {
     self->settings548 |= 8;
-    fn_801CF280(self);
+    EnterDieMode__9CCreatureFv(self);
 }
 
 // 0x801D0298 (12 bytes)
-const char* fn_801D0298() {
+const char* ModeTable__13CFlemblossom2CFv() {
     return lbl_80284580;
 }
 
 // 0x801D02A4 (12 bytes)
-const char* fn_801D02A4() {
+const char* ModeHierarchy__13CFlemblossom2CFv() {
     return lbl_80284578;
 }
 
 // 0x801D02B0 (48 bytes)
-void fn_801D02B0(CreatureTable* self) {
+void __dt__13CFlemblossom2Fv(CreatureTable* self) {
     self->table = lbl_802C2ED8;
-    fn_801C3900(self);
+    __dt__9CCreatureFv(self);
 }
 
 // 0x801D02E0 (120 bytes)
-FacingTable* fn_801D02E0(int type, int name, int file) {
+FacingTable* __ct__13CFlemblossom2FPCcPCcPCc(int type, int name, int file) {
     FacingTable* enemy = static_cast<FacingTable*>(operator new(1408));
     fn_801C3840(reinterpret_cast<CreatureTable*>(enemy), type, name, file);
     enemy->table = lbl_802C2ED8;
@@ -38,13 +38,13 @@ FacingTable* fn_801D02E0(int type, int name, int file) {
 }
 
 // 0x801D0358 (64 bytes)
-void fn_801D0358(FacingEnemy* self) {
+void Setup__13CFlemblossom2Fv(FacingEnemy* self) {
     fn_801C3A0C(self);
     self->maximumAngle *= 0.5f;
 }
 
 // 0x801D0398 (104 bytes)
-int fn_801D0398(Creature* self, TextFileParser* parser) {
+int ParseProperty__13CFlemblossom2FR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802845B0) != 0)
         parsed = 1;
@@ -54,7 +54,7 @@ int fn_801D0398(Creature* self, TextFileParser* parser) {
 }
 
 // 0x801D0400 (136 bytes)
-int fn_801D0400(Creature* self) {
+int DoAttack__13CFlemblossom2Fv(Creature* self) {
     if (Player(self)->InvulnerableTime() < 0.0001f)
         return self->V76(5);
     return self->V76(1);
@@ -69,7 +69,7 @@ void fn_801D0488(FacingEnemy* self, float time) {
     if (self->attacks == 0 && self->animationDone)
         self->V76(1);
     else
-        fn_801CB4E0(self, time);
+        AdvanceAttackMode__9CCreatureFf(self, time);
 }
 
 // 0x801D0538 (100 bytes)

@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b77a0
 // Address: 0x801B77A0 - 0x801B7874 (size 0xD4)
-// Symbol: fn_801B77A0 (fn_801B77A0)
+// Symbol: EnterTauntMode__Q26Bosses15CBaseNormalYabuFv (EnterTauntMode__Q26Bosses15CBaseNormalYabuFv)
 
 extern "C" {
 extern const float lbl_80282380;
@@ -12,7 +12,7 @@ void* Player__6CLevelCFi(void* level, int index);
 void fn_801D3518(void* behavior, void* player);
 }
 
-extern "C" void fn_801B77A0(char* self) {
+extern "C" void EnterTauntMode__Q26Bosses15CBaseNormalYabuFv(char* self) {
     float* p = (float*)(self + 0x2F0);
     float v = p[0];
     if (v > lbl_80282380 && p[1] > lbl_80282380) {

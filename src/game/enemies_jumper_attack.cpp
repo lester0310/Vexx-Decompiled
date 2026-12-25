@@ -21,12 +21,12 @@ void fn_801D12C8(int construct, int priority) {
 }
 
 // 0x801D12F0 (12 bytes)
-const char* fn_801D12F0() {
+const char* ModeTable__8CFlopperCFv() {
     return lbl_802846F8;
 }
 
 // 0x801D12FC (12 bytes)
-const char* fn_801D12FC() {
+const char* ModeHierarchy__8CFlopperCFv() {
     return lbl_802846BC;
 }
 
@@ -106,8 +106,8 @@ void fn_801D14C8(Creature* self) {
 }
 
 // 0x801D14E8 (48 bytes)
-void fn_801D14E8(CreatureTable* self) {
+void __dt__8CFlopperFv(CreatureTable* self) {
     self->table = lbl_802C3C28;
-    fn_801C3900(self);
+    __dt__9CCreatureFv(self);
 }
 }

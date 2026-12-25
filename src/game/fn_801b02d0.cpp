@@ -10,7 +10,7 @@ static inline float GetModeTime(const char* self) {
     return lbl_802815E8;
 }
 
-void fn_801B02D0(char* self) {
+void AdvanceIdleMode__Q26Bosses6CMummyFf(char* self) {
     void* player = Player__6CLevelCFi(*(void**)(self + 0x58), 0);
     float* p512 = *(float**)((char*)player + 0x200);
     int cond = (p512 == 0 || p512[1] <= lbl_802815E8);

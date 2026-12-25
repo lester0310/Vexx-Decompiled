@@ -24,7 +24,7 @@ void x_sincos__FfRfRf(float, float&, float&);
 void fn_801D3550(void*, vector3*);
 }
 
-extern "C" void fn_801B5FE0(void* self) {
+extern "C" void PickNewPatrolTarget__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFPC7vector3(void* self) {
     void* s = self;
     const float* p_e0 = &lbl_802820E0;
     const float* p_dc = &lbl_802820DC;

@@ -120,9 +120,9 @@ extern DebugFlag lbl_8030A908;
 
 int ClosestPartWhichIntersectsSphere__6CActorCFR7vector3RC7vector3fUi(CActor*, vector3*, void*, float, int);
 void Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(CCollision*, int, int);
-void fn_80165884(CMelee*, CActor*, CActor*, void*);
+void BounceVictimBack__13CPlayerAttackCFR6CActorP6CActorRC7vector3(CMelee*, CActor*, CActor*, void*);
 
-void fn_80165618(CMelee* self, void* segment, CActor* attacker, CActor* target) {
+void ApplyCreatureAttack__13CPlayerAttackCFRC7vector3P6CActorR13CPlayerObject(CMelee* self, void* segment, CActor* attacker, CActor* target) {
     CLevel* level = target->m_level;
     float radius = self->m_radius == 0.0f ? 0.5f : self->m_radius;
     if (lbl_8030A908.IsOn()) {
@@ -160,7 +160,7 @@ void fn_80165618(CMelee* self, void* segment, CActor* attacker, CActor* target) 
         attacker->OnEvent(48, target, &event);
     }
     if (damaged) {
-        fn_80165884(self, target, attacker, segment);
+        BounceVictimBack__13CPlayerAttackCFR6CActorP6CActorRC7vector3(self, target, attacker, segment);
     }
     level->m_collision = previous;
 }

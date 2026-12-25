@@ -31,7 +31,7 @@ static inline int HasPtr(const void* p) {
     return v;
 }
 
-void fn_801B2040(char* self) {
+void EnterAttackMode__Q26Bosses5CSumoFv(char* self) {
     UseStep__6CActorFi(self, 0);
     *(float*)(self + 0x388) = *(float*)(self + 0x5BC);
 

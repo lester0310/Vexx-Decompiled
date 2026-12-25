@@ -49,12 +49,12 @@ static inline void AddTranslate(matrix4& m, const vector3& t) {
 }
 
 extern "C" {
-matrix4* fn_801867B0(void* d, const matrix4& a, const matrix4& b, void* c, void* e, int flag);
+matrix4* ActualArmTrackEnemyCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3i26ePlayerCurrentlyMovingHand(void* d, const matrix4& a, const matrix4& b, void* c, void* e, int flag);
 matrix4* ClimbingArmIKResolve__12CPlayerClimbFPC7matrix4i26ePlayerCurrentlyMovingHand(void* p, const matrix4& m, void* e, int flag);
 
 matrix4* fn_80186248(const matrix4& a, const matrix4& b, void* c, void* e, char* d) {
     if (*(int*)(d + 14400) != 0) {
-        return fn_801867B0(d, a, b, c, e, 1);
+        return ActualArmTrackEnemyCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3i26ePlayerCurrentlyMovingHand(d, a, b, c, e, 1);
     } else {
         matrix4 m = MulAffinePS(*(const matrix4*)(d + 328), a);
         AddTranslate(m, (*(const matrix4*)(d + 328)).RotateVector(vector3(0.0f, *(float*)(d + 192), 0.0f)));

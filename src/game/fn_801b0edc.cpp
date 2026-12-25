@@ -14,16 +14,16 @@ extern const float lbl_802819BC; // 0.5f
 
 char* Player__6CLevelCFi(void* level, int idx);
 void Update__6CActorFf(void* self, float dt);
-void fn_801C4A18(void* self, float dt);
+void Update__9CCreatureFf(void* self, float dt);
 int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(void* list);
 char* fn_800D5BB0(void* self, int idx);
 int x_strcmp__FPCcT0(const char* a, const char* b);
 void link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
 int fn_80198354(void* player);
-int fn_801B3A50(void* self);
+int IgnorePlayerOutsideOfRing__Q26Bosses5CSumoCFv(void* self);
 int fn_801C7148(void* self, float dt);
 
-void fn_801B0EDC(char* self, float dt) {
+void Update__Q26Bosses5CSumoFf(char* self, float dt) {
     if (Player__6CLevelCFi(*(void**)(self + 0x58), 0) == 0)
         return;
 
@@ -38,7 +38,7 @@ void fn_801B0EDC(char* self, float dt) {
     if (p512 == 0 || p512[1] <= lbl_802819B4)
         dead = 1;
     if (dead != 0) {
-        fn_801C4A18(self, dt);
+        Update__9CCreatureFf(self, dt);
         return;
     }
 
@@ -90,7 +90,7 @@ void fn_801B0EDC(char* self, float dt) {
             inState = (st2 == 21);
         }
 
-        if (inState && (fn_80198354(player) != 0 || fn_801B3A50(self) != 0)) {
+        if (inState && (fn_80198354(player) != 0 || IgnorePlayerOutsideOfRing__Q26Bosses5CSumoCFv(self) != 0)) {
             char* m = *(char**)(self + 0x144);
             bool hasM = (m != 0);
             if (hasM)
@@ -112,6 +112,6 @@ void fn_801B0EDC(char* self, float dt) {
     typedef void (*VFnF)(void*, float);
     char* vt = *(char**)(self + 0x260);
     ((VFnF)*(void**)(vt + 0x3D4))(self + *(short*)(vt + 0x3D0), dt);
-    fn_801C4A18(self, dt);
+    Update__9CCreatureFf(self, dt);
 }
 }

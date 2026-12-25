@@ -7,7 +7,7 @@ extern "C" {
 // 0x801D05E8 (48 bytes)
 void fn_801D05E8(Creature* self) {
     self->settings548 |= 8;
-    fn_801CF280(self);
+    EnterDieMode__9CCreatureFv(self);
 }
 
 // 0x801D0618 (232 bytes)
@@ -20,19 +20,19 @@ void fn_801D0618(Creature* self, Attacker* player) {
         if (ModeNumber(self) == 19) {
             self->value800 = 0.0f;
             self->value796 = 0.0f;
-            fn_801CE478(self, player);
+            BounceAndDamage__9CCreatureFR6CActor(self, player);
             self->value800 = 1.0f;
             self->value796 = 1.0f;
         } else if (ModeNumber(self) == 20 && ModeAge(self) > shortest) {
-            fn_801CE478(self, player);
+            BounceAndDamage__9CCreatureFR6CActor(self, player);
         }
     }
 }
 
 // 0x801D0700 (1064 bytes)
-void fn_801D0700(Creature* self) {
+void AdvanceAttackMode__8CFlopperFf(Creature* self) {
     Creature* player = Player(self);
-    fn_801CF8C8(self, player->position);
+    SetTargets__10CGeneralAiFRC7vector3(self, player->position);
     self->value1192 = -1.0f;
     if (self->V145(player)) {
         fn_801CF960(self);

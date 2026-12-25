@@ -56,10 +56,10 @@ void NoHeightTuningOnJump__13CPlayerObject(ActorBase*);
 int fn_801C80E4(Creature*, void*);
 void HandleCollision(ActorBase*, ActorBase*, ActorContact*, void*)
     __asm__("HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse");
-int fn_80167288(void*, AttackHit&, ActorBase*, const Vec3&, ActorBase*);
+int FindAttack__20CRecentPlayerAttacksCFR10CCollisionRC6CActorRC7vector3RC6CActor(void*, AttackHit&, ActorBase*, const Vec3&, ActorBase*);
 int fn_801C9B84(Creature*);
 int fn_801C9C04(Creature*, const Vec3&, int, int, ActorContact*, int);
-void fn_801C9D88(Creature*, const Vec3&, const Vec3&);
+void HandleCliffAhead__9CCreatureFRC7vector3RC7vector3(Creature*, const Vec3&, const Vec3&);
 }
 
 inline bool IsSet(int settings, int mask) {

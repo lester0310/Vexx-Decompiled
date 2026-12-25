@@ -5,7 +5,7 @@ void* Player__6CLevelCFi(void* level, int index);
 typedef void (*VFn)(void*, int);
 struct Entry { short delta; short pad; VFn fn; };
 
-void fn_801B043C(char* self) {
+void AdvanceTauntMode__Q26Bosses6CMummyFf(char* self) {
     if (*(unsigned char*)(self + 0x6c) != 0) {
         void* player = Player__6CLevelCFi(*(void**)(self + 0x58), 0);
         float* p512 = *(float**)((char*)player + 0x200);

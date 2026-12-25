@@ -40,7 +40,7 @@ void fn_801D3550(ActorTarget* target, const Vec3& point) {
 
 // 0x801D35AC (2440 bytes)
 // Bone callback: turns the head to the player.
-const Matrix4* fn_801D35AC(const Matrix4* m1, const Matrix4* m2, const Vec3& unused, int bone, void* actor) {
+const Matrix4* HeadTrackCallBack__13CBaseGooBeastFPC7matrix4PC7matrix4RC7vector3iPv(const Matrix4* m1, const Matrix4* m2, const Vec3& unused, int bone, void* actor) {
     GooBeast* self = static_cast<GooBeast*>(actor);
     if (!Player(self))
         return m2;

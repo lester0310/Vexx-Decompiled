@@ -11,10 +11,10 @@ void* Actor_safe(void* iterator);
 void* Info_safe(void* iterator);
 float x_frand__Fff(float min, float max);
 
-void fn_801B7874(char* self);
+void ExitSummonWraithsMode__Q26Bosses15CBaseNormalYabuFv(char* self);
 }
 
-extern "C" void fn_801B7874(char* self)
+extern "C" void ExitSummonWraithsMode__Q26Bosses15CBaseNormalYabuFv(char* self)
 {
     if (*reinterpret_cast<unsigned char*>(self + 0x6C) == 0)
     {

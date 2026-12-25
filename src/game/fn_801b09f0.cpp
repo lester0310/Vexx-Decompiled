@@ -5,7 +5,7 @@
 extern "C" {
 extern const float lbl_80281630;
 
-void fn_801CE478(void* self);
+void BounceAndDamage__9CCreatureFR6CActor(void* self);
 void fn_801AEF60(void* self);
 
 void fn_801B09F0(void* self)
@@ -22,7 +22,7 @@ void fn_801B09F0(void* self)
         return;
     }
 
-    fn_801CE478(self);
+    BounceAndDamage__9CCreatureFR6CActor(self);
     *(int*)((char*)self + 1436) = 1;
 
     state = 0;

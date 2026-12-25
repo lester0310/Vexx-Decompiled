@@ -22,12 +22,12 @@ void fn_801C1DC8(Electricute* self) {
     if (self->chargeTime < 0.0f) {
         self->chargeTime = 0.0f;
         self->chargeAnimation = 12;
-        fn_801CF50C(self, 12, 1.0f, 1);
+        PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(self, 12, 1.0f, 1);
         if (IsSet(self->partner) && __rf__17safe_ptrCFv(&self->partner)->ModeId() != 7) {
             Electricute* partner = PartnerOf(self);
             partner->chargeTime = 0.0f;
             partner->chargeAnimation = 13;
-            fn_801CF50C(partner, 13, 1.0f, 1);
+            PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(partner, 13, 1.0f, 1);
             partner->V76(7);
         }
     }
@@ -50,7 +50,7 @@ void fn_801C1EE0(Electricute* self) {
             fn_801CF960(partner);
             partner->V76(2);
         }
-        fn_801CE478(self, reinterpret_cast<Attacker*>(player));
+        BounceAndDamage__9CCreatureFR6CActor(self, reinterpret_cast<Attacker*>(player));
         self->V76(2);
     }
 }

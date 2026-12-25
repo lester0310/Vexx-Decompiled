@@ -7,7 +7,7 @@ extern "C" {
 // 0x801DB7AC (48 bytes)
 void fn_801DB7AC(CreatureTable* self) {
     self->table = lbl_802CA010;
-    fn_801C3900(self);
+    __dt__9CCreatureFv(self);
 }
 
 // 0x801DB7DC (176 bytes)
@@ -36,22 +36,22 @@ void fn_801DB9CC() {
 }
 
 // 0x801DB9D0 (32 bytes)
-void fn_801DB9D0(int self, int time) {
-    fn_801CE038(self, time);
+void TargetPlayer__13CShadowWraithFP6CActor(int self, int time) {
+    TargetPlayer__9CCreatureFP6CActor(self, time);
 }
 
 // 0x801DB9F0 (64 bytes)
 void fn_801DB9F0(Rex* self) {
-    fn_801DA548(self, Player(self));
+    AttemptToAttackActor__17CBaseShadowWraithFP6CActor(self, Player(self));
 }
 
 // 0x801DBA30 (12 bytes)
-const char* fn_801DBA30() {
+const char* ModeTable__12CShadowCreepCFv() {
     return lbl_802857F4;
 }
 
 // 0x801DBA3C (12 bytes)
-const char* fn_801DBA3C() {
+const char* ModeHierarchy__12CShadowCreepCFv() {
     return lbl_802857C0;
 }
 

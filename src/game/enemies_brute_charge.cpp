@@ -18,7 +18,7 @@ void fn_801D6128(Creature* self, Attacker* player) {
         if (!NormalizeOnly(way))
             way.Set(1.0f, 0.0f, 0.0f);
         if (Dot(way, ForwardInWorld__6CActorCFv(self)) >= 0.7f) {
-            fn_801CE478(self, player);
+            BounceAndDamage__9CCreatureFR6CActor(self, player);
             self->value1308 = self->attackTime.Pick();
             self->V76(12);
         }
@@ -40,7 +40,7 @@ void fn_801D6340(Creature* self, float time) {
             return;
         }
     }
-    fn_801CE968(self, time);
+    AdvanceApproachMode__9CCreatureFf(self, time);
 }
 
 // 0x801D6568 (424 bytes)
@@ -60,7 +60,7 @@ void fn_801D6710(Creature* self) {
         return;
     }
     self->bodyScale = 1.0f;
-    if (fn_801CC82C(self, lbl_802831A4)) {
+    if (HasReachedMoveTarget__10CGeneralAiCFf(self, lbl_802831A4)) {
         Vec3 forward = ForwardInWorld__6CActorCFv(self);
         Vec3 way = Player(self)->position;
         forward.y = 0.0f;

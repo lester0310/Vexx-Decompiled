@@ -37,7 +37,7 @@ const char* fn_801D6EE4() {
 // 0x801D6EF0 (48 bytes)
 void fn_801D6EF0(CreatureTable* self) {
     self->table = lbl_802C7810;
-    fn_801C3900(self);
+    __dt__9CCreatureFv(self);
 }
 
 // 0x801D6F20 (116 bytes)
@@ -45,7 +45,7 @@ void fn_801D6F20(Creature* self, float time) {
     if (fn_801CD7E8(self)) {
         fn_801C7148(self, time);
         self->V122(time);
-        fn_801C4A18(self, time);
+        Update__9CCreatureFf(self, time);
     }
 }
 }

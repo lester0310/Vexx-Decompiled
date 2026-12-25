@@ -6,16 +6,16 @@
 extern "C" {
 // 0x801D4E28 (176 bytes)
 // Is something behind it? INFERRED from the call with the backward direction.
-int fn_801D4E28(Creature* self) {
+int CheckForBackToCliff__11CHobbleTrodCFv(Creature* self) {
     const float step = 0.2f;
     static float reach = self->animation->value40;
     static float height = self->animation->value36;
     Vec3 back = BackwardInWorld__6CActorCFv(self);
-    return fn_801CD650(self, back, reach, step, height, 0.0f);
+    return CliffCheckSphereCast__9CCreatureCFRC7vector3ffff(self, back, reach, step, height, 0.0f);
 }
 
 // 0x801D4ED8 (356 bytes)
-void fn_801D4ED8(Clinger* self) {
+void AdvanceIdleMode__11CHobbleTrodFf(Clinger* self) {
     Creature* player = Player(self);
     fn_801D3518(&self->target1368, player);
     fn_801D3518(&self->target, 0);
@@ -24,7 +24,7 @@ void fn_801D4ED8(Clinger* self) {
         if (square > lbl_8031EC0C) {
             self->V76(4);
         } else if (square < lbl_8031EC04) {
-            self->blocked = fn_801D4E28(self);
+            self->blocked = CheckForBackToCliff__11CHobbleTrodCFv(self);
             if (!self->blocked)
                 self->V76(6);
         }
@@ -33,7 +33,7 @@ void fn_801D4ED8(Clinger* self) {
 
 // 0x801D503C (780 bytes)
 // Backs away from the player.
-void fn_801D503C(Clinger* self) {
+void AdvanceEvadeMode__11CHobbleTrodFf(Clinger* self) {
     if (self->blocked || FlatDistanceSquared(self, Player(self)) > lbl_8031EC08) {
         if (self->animationDone)
             self->V76(1);
@@ -41,7 +41,7 @@ void fn_801D503C(Clinger* self) {
         self->V76(0);
         self->V76(6);
     } else {
-        self->blocked = fn_801D4E28(self);
+        self->blocked = CheckForBackToCliff__11CHobbleTrodCFv(self);
         if (!self->blocked) {
             self->bodyScale = 1.0f;
             float near = lbl_8031EC04;
@@ -61,7 +61,7 @@ void fn_801D503C(Clinger* self) {
 }
 
 // 0x801D5348 (332 bytes)
-void fn_801D5348(Clinger* self) {
+void AdvanceApproachMode__11CHobbleTrodFf(Clinger* self) {
     if (!self->animationDone)
         return;
     int mode = 4;

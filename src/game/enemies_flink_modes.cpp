@@ -5,7 +5,7 @@
 
 extern "C" {
 void fn_801C84A0(Creature*, Attacker*);
-void fn_801C9754(Creature*);     // INFERRED: takes more parameters; they pass through here
+void HandleDamage__9CCreatureFR11CDamageInfoi(Creature*);     // INFERRED: takes more parameters; they pass through here
 
 // 0x801E3794 (40 bytes)
 void fn_801E3794(int initialize, unsigned short priority) {
@@ -14,12 +14,12 @@ void fn_801E3794(int initialize, unsigned short priority) {
 }
 
 // 0x801E37BC (12 bytes)
-const char* fn_801E37BC() {
+const char* ModeTable__10CYabuGuardCFv() {
     return lbl_802866C8;
 }
 
 // 0x801E37C8 (12 bytes)
-const char* fn_801E37C8() {
+const char* ModeHierarchy__10CYabuGuardCFv() {
     return lbl_802866AC;
 }
 
@@ -54,13 +54,13 @@ void fn_801E3874(Creature* self) {
 }
 
 // 0x801E3894 (48 bytes)
-void fn_801E3894(CreatureTable* self) {
+void __dt__10CYabuGuardFv(CreatureTable* self) {
     self->table = lbl_802CDC48;
-    fn_801C3900(self);
+    __dt__9CCreatureFv(self);
 }
 
 // 0x801E38C4 (120 bytes)
-FlinkTable* fn_801E38C4(int type, int name, int file) {
+FlinkTable* __ct__10CYabuGuardFPCcPCcPCc(int type, int name, int file) {
     FlinkTable* enemy = static_cast<FlinkTable*>(operator new(1416));
     fn_801C3840(reinterpret_cast<CreatureTable*>(enemy), type, name, file);
     enemy->table = lbl_802CDC48;
@@ -72,13 +72,13 @@ FlinkTable* fn_801E38C4(int type, int name, int file) {
 }
 
 // 0x801E393C (52 bytes)
-void fn_801E393C(Creature* self) {
+void Setup__10CYabuGuardFv(Creature* self) {
     fn_801C3A0C(self);
     self->byte109 = 0;
 }
 
 // 0x801E3970 (104 bytes)
-int fn_801E3970(Creature* self, TextFileParser* parser) {
+int ParseProperty__10CYabuGuardFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80286738) != 0)
         parsed = 1;
@@ -88,18 +88,18 @@ int fn_801E3970(Creature* self, TextFileParser* parser) {
 }
 
 // 0x801E39D8 (64 bytes)
-int fn_801E39D8() {
+int ChooseFlankAnimationOverlay__10CYabuGuardFv() {
     const int* values = lbl_802867F8;
     return values[x_rand2(0, 1)];
 }
 
 // 0x801E3A18 (68 bytes)
-int fn_801E3A18(Creature* self) {
+int ShouldIgnoreObstacleHandling__10CYabuGuardCFv(Creature* self) {
     return Mode(self) == 19 || Mode(self) == 20;
 }
 
 // 0x801E3A5C (44 bytes)
-int fn_801E3A5C(Creature* self, int mode) {
+int IsAbleToLeaveStunModeToEnter__10CYabuGuardCFi(Creature* self, int mode) {
     int result = 0;
     if (mode == 6 || (mode == 16 && self->dying != 0))
         result = 1;
@@ -107,13 +107,13 @@ int fn_801E3A5C(Creature* self, int mode) {
 }
 
 // 0x801E3A88 (60 bytes)
-void fn_801E3A88(Creature* self) {
+void HandleDamage__10CYabuGuardFR11CDamageInfoi(Creature* self) {
     if (self->ModeId() != 6)
-        fn_801C9754(self);
+        HandleDamage__9CCreatureFR11CDamageInfoi(self);
 }
 
 // 0x801E3AC4 (108 bytes)
-void fn_801E3AC4(Flink* self) {
+void DoAttack__10CYabuGuardFv(Flink* self) {
     float value = x_frand__Fff(0.0f, 1.0f);
     int mode = value <= self->chance ? 19 : 5;
     self->V76(mode);
@@ -135,7 +135,7 @@ int fn_801E3BA4() {
 }
 
 // 0x801E3BAC (8 bytes)
-int fn_801E3BAC() {
+int MovesTowardsTargetDuringAttack__10CYabuGuardCFv() {
     return 0;
 }
 
@@ -207,7 +207,7 @@ void fn_801E3EB0(Creature*) {
 }
 
 // 0x801E3EB4 (128 bytes)
-void fn_801E3EB4(Creature* self) {
+void AdvanceEvadeMode__10CYabuGuardFf(Creature* self) {
     self->bodyScale = 1.0f;
     if (self->countdown.expired != 0) {
         if (Player(self)->ModeId() != 214)
@@ -216,7 +216,7 @@ void fn_801E3EB4(Creature* self) {
 }
 
 // 0x801E3F34 (164 bytes)
-void fn_801E3F34(Creature* self) {
+void AdvanceFlankMode__10CYabuGuardFf(Creature* self) {
     if (self->animationDone) {
         if (!fn_801C80E4(self, Player(self)))
             self->V103();
@@ -224,18 +224,18 @@ void fn_801E3F34(Creature* self) {
             self->V111();
     } else {
         fn_801D3518(&self->target1312, Player(self));
-        fn_801C43E4(self);
+        FlankTarget__9CCreatureFv(self);
     }
 }
 
 // 0x801E3FD8 (56 bytes)
-void fn_801E3FD8(Creature* self) {
+void EnterRecoverMode__10CYabuGuardFv(Creature* self) {
     fn_801CEF1C(self);
     self->speed = 1.5f;
 }
 
 // 0x801E4010 (72 bytes)
-void fn_801E4010(Creature* self) {
+void AdvanceRecoverMode__10CYabuGuardFf(Creature* self) {
     ActorTarget* target = &self->target1368;
     fn_801CEFEC(self);
     fn_801D3518(target, Player(self));
@@ -249,14 +249,14 @@ void sym_CYabuGuard_ExitRecoverMode(Creature* self) {
 }
 
 // 0x801E409C (112 bytes)
-void fn_801E409C(Creature* self, float time) {
+void AdvanceIdleMode__10CYabuGuardFf(Creature* self, float time) {
     if (fn_801C7760(self) > 0.0f)
         fn_801D3518(&self->target1368, Player(self));
-    fn_801CE820(self, time);
+    AdvanceIdleMode__9CCreatureFf(self, time);
 }
 
 // 0x801E410C (104 bytes)
-void fn_801E410C(Creature* self) {
+void AdvanceStunnedMode__10CYabuGuardFf(Creature* self) {
     const float shortest = 0.5f;
     if (self->ModeTime() > shortest)
         self->V76(6);

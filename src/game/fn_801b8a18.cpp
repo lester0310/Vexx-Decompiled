@@ -50,7 +50,7 @@ static inline void Setup(Timer* t, const TimerSpec* table, int hp) {
     t->jitter = j;
 }
 
-void fn_801B8A18(char* self) {
+void Setup__Q26Bosses12CMonsterYabuFv(char* self) {
     float clampArgs[4];
     fn_801C3A0C(self);
     link__t8safe_ptr1Z6CActorP6CActor(self + 0x680, self);

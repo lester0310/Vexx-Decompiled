@@ -6,7 +6,7 @@
 extern "C" {
 // 0x801D8648 (500 bytes)
 // A message of the level.
-void fn_801D8648(Predator* self, int, int, const char* message) {
+void HandleHey__4CRexFR6CActorP6CActorPCcf(Predator* self, int, int, const char* message) {
     if (!message)
         return;
     if (!x_strcmp__FPCcT0(message, lbl_802A7DE0)) {
@@ -53,7 +53,7 @@ void fn_801D8648(Predator* self, int, int, const char* message) {
 
 // 0x801D883C (2536 bytes)
 // Bone callback: remembers where the mouth is and turns the head to the player.
-const Matrix4* fn_801D883C(const Matrix4* m1, const Matrix4* m2, const Vec3& unused, int bone, void* actor) {
+const Matrix4* HeadTrackCallBack__4CRexFPC7matrix4PC7matrix4RC7vector3iPv(const Matrix4* m1, const Matrix4* m2, const Vec3& unused, int bone, void* actor) {
     Predator* self = static_cast<Predator*>(actor);
     if (Player(self)->IsDead())
         return m2;
@@ -112,7 +112,7 @@ void fn_801D9224(Predator* self, float time) {
         self->mustTurn = 0;
         self->V76(22);
     } else {
-        fn_801C7020(self, time);
+        TurnTowardsPlayer__9CCreatureFf(self, time);
     }
 }
 
@@ -146,7 +146,7 @@ void fn_801D9364(Predator* self, float time) {
         if (self->ModeId() != 2)
             self->V76(2);
     }
-    fn_801C7020(self, time);
+    TurnTowardsPlayer__9CCreatureFf(self, time);
 }
 
 // 0x801D957C (328 bytes)
@@ -160,7 +160,7 @@ void fn_801D957C(Predator* self, float time) {
         self->idleTimer.Restart();
         self->V76(20);
     }
-    fn_801C7020(self, time);
+    TurnTowardsPlayer__9CCreatureFf(self, time);
 }
 
 // 0x801D96C4 (308 bytes)
@@ -228,7 +228,7 @@ void fn_801D99F0(Predator* self, float time) {
         if (self->held)
             self->V76(1);
         else
-            fn_801C7020(self, time);
+            TurnTowardsPlayer__9CCreatureFf(self, time);
     } else {
         fn_801D96C4(self);
     }
@@ -236,8 +236,8 @@ void fn_801D99F0(Predator* self, float time) {
 
 // 0x801D9B54 (280 bytes)
 // Takes the player when it is near the mouth.
-void fn_801D9B54(Predator* self, float time) {
-    fn_801C7020(self, time);
+void AdvanceAttackMode__4CRexFf(Predator* self, float time) {
+    TurnTowardsPlayer__9CCreatureFf(self, time);
     if (self->animationDone) {
         self->V76(2);
         return;
@@ -270,10 +270,10 @@ void fn_801D9D84(int construct, int priority) {
 
 // 0x801D9DAC (72 bytes)
 PredatorTable* fn_801D9DAC(int type, int name, int file) {
-    return fn_801D80F0(static_cast<PredatorTable*>(operator new(1704)), type, name, file);
+    return __ct__4CRexFPCcPCcPCc(static_cast<PredatorTable*>(operator new(1704)), type, name, file);
 }
 
 // 0x801D9DF4 (4 bytes)
-void fn_801D9DF4() {
+void EnterRun__4CRexFR6CActor() {
 }
 }

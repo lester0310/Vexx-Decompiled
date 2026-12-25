@@ -15,7 +15,7 @@ void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* out, const void* quat);
 float x_atan2__Fff(float y, float x);
 void SetHealth__6CActorFfii(void* self, int a, int b, float f);
 
-void fn_801B81B0(char* self) {
+void TransformIntoMonsterYabu__Q26Bosses12CNormalYabu1Fv(char* self) {
     struct {
         Vec3 pos;
         int pad0;

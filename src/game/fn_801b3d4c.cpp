@@ -12,7 +12,7 @@ struct Vector3 {
     float z;
 };
 
-void fn_801B3D4C(char* self) {
+void ExitAttackMode__Q26Bosses5CSumoFv(char* self) {
     float* p = (float*)(self + 0x5F4);
     UseStep__6CActorFi(self, 1);
     *(float*)(self + 0x388) = lbl_80281EC4;

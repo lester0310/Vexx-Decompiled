@@ -10,13 +10,13 @@ struct Player : Creature {
 
 extern "C" {
 // 0x801E11D0 (312 bytes)
-void fn_801E11D0(Creature* self, Player* other) {
+void HandleBeingHurt__7CTikTokFv(Creature* self, Player* other) {
     if (other->suit == 2) {
         self->dying = 1;
         SetHealth__6CActorFfii(self, 1, 1, 0.0f);
     } else if (self->ModeId() == 5 && ((other->flags ^ 0x2000) & 0x2000) != 0) {
         if (!fn_801C80E4(self, other)) {
-            fn_801C9414(self, other);
+            BounceThisAndPlayer__9CCreatureFR6CActor(self, other);
             fn_801CE4FC(self, other, 7);
             self->value1308 = self->attackTime.Pick();
             self->V76(12);
@@ -25,7 +25,7 @@ void fn_801E11D0(Creature* self, Player* other) {
 }
 
 // 0x801E1308 (168 bytes)
-void fn_801E1308(Creature* self) {
+void HandleAttackFromPlayer__7CTikTokFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(Creature* self) {
     if (Mode(self) == 12)
         self->V107();
     else if (Mode(self) != 5 && Mode(self) != 19)
@@ -42,12 +42,12 @@ void fn_801E13B0(int initialize, int priority) {
 }
 
 // 0x801E13D8 (12 bytes)
-char* fn_801E13D8() {
+char* ModeTable__7CTikTokCFv() {
     return lbl_80286358;
 }
 
 // 0x801E13E4 (12 bytes)
-char* fn_801E13E4() {
+char* ModeHierarchy__7CTikTokCFv() {
     return lbl_80286348;
 }
 
@@ -67,8 +67,8 @@ void fn_801E1430(Creature* self) {
 }
 
 // 0x801E1450 (48 bytes)
-void fn_801E1450(CreatureTable* self) {
+void __dt__7CTikTokFv(CreatureTable* self) {
     self->table = lbl_802CC160;
-    fn_801C3900(self);
+    __dt__9CCreatureFv(self);
 }
 }

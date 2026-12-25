@@ -18,7 +18,7 @@ void fn_801D774C(Creature* self, float time) {
             return;
         }
     }
-    fn_801CB4E0(self, time);
+    AdvanceAttackMode__9CCreatureFf(self, time);
 }
 
 // 0x801D796C (236 bytes)
@@ -37,7 +37,7 @@ void fn_801D7A58(Creature* self) {
         return;
     }
     const float longest = 5.0f;
-    if (fn_801CC82C(self, lbl_802831A4) || self->ModeTime() > longest) {
+    if (HasReachedMoveTarget__10CGeneralAiCFf(self, lbl_802831A4) || self->ModeTime() > longest) {
         static float minimumCosine = x_cos__Ff(0.87266463f);
         Vec3 forward = ForwardInWorld__6CActorCFv(self);
         Vec3 way = Player(self)->position;
@@ -62,12 +62,12 @@ void fn_801D7C98(Creature* self) {
 }
 
 // 0x801D7E5C (12 bytes)
-const char* fn_801D7E5C() {
+const char* ModeTable__7CPuggleCFv() {
     return lbl_80285330;
 }
 
 // 0x801D7E68 (12 bytes)
-const char* fn_801D7E68() {
+const char* ModeHierarchy__7CPuggleCFv() {
     return lbl_80285318;
 }
 
@@ -96,21 +96,21 @@ void fn_801D7ED8(Creature* self) {
 }
 
 // 0x801D7EF8 (4 bytes)
-void fn_801D7EF8() {
+void ExitCharge__7CPuggleFR6CActor() {
 }
 
 // 0x801D7EFC (48 bytes)
-void fn_801D7EFC(CreatureTable* self) {
+void __dt__7CPuggleFv(CreatureTable* self) {
     self->table = lbl_802C8560;
-    fn_801C3900(self);
+    __dt__9CCreatureFv(self);
 }
 
 // 0x801D7F2C (116 bytes)
-void fn_801D7F2C(Creature* self, float time) {
+void Update__7CPuggleFf(Creature* self, float time) {
     if (fn_801CD7E8(self)) {
         fn_801C7148(self, time);
         self->V122(time);
-        fn_801C4A18(self, time);
+        Update__9CCreatureFf(self, time);
     }
 }
 
@@ -130,7 +130,7 @@ int fn_801D8008(Creature* self) {
 }
 
 // 0x801D804C (92 bytes)
-CreatureTable* fn_801D804C(int type, int name, int file) {
+CreatureTable* __ct__7CPuggleFPCcPCcPCc(int type, int name, int file) {
     CreatureTable* enemy = static_cast<CreatureTable*>(operator new(1400));
     fn_801C3840(enemy, type, name, file);
     enemy->table = lbl_802C8560;

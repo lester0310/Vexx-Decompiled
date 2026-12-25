@@ -33,7 +33,7 @@ CreatureTable* fn_801D7008(int type, int name, int file) {
 
 // 0x801D7064 (268 bytes)
 // Attacks only a target that it looks at.
-int fn_801D7064(Creature* self, float time) {
+int TargetIsWithinAttackRange__8CPodlingCFf(Creature* self, float time) {
     if (HasTarget(self->target1312)) {
         const ActorPtr& actor = self->target1312.actor;
         bool isCreature = false;
@@ -44,14 +44,14 @@ int fn_801D7064(Creature* self, float time) {
                 return 0;
         }
     }
-    return fn_801C78E4(self, time);
+    return TargetIsWithinAttackRange__9CCreatureCFf(self, time);
 }
 
 // 0x801D7170 (244 bytes)
 void fn_801D7170(Creature* self, float time) {
     ActorBase* prey = static_cast<ActorBase*>(TargetActor(self->target1312));
     if (!prey || self->ModeTime() < 2.0f || fn_801C80E4(self, prey) || FlatDistanceSquared(self, prey) > 1.0f)
-        fn_801CE968(self, time);
+        AdvanceApproachMode__9CCreatureFf(self, time);
     else
         self->V104();
 }
@@ -79,16 +79,16 @@ void fn_801D7314(int construct, int priority) {
 
 // 0x801D733C (72 bytes)
 CreatureTable* fn_801D733C(int type, int name, int file) {
-    return fn_801D73FC(static_cast<CreatureTable*>(operator new(1400)), type, name, file);
+    return __ct__8CPodlingFPCcPCcPCc(static_cast<CreatureTable*>(operator new(1400)), type, name, file);
 }
 
 // 0x801D7384 (12 bytes)
-const char* fn_801D7384() {
+const char* ModeTable__8CPodlingCFv() {
     return lbl_8028520C;
 }
 
 // 0x801D7390 (12 bytes)
-const char* fn_801D7390() {
+const char* ModeHierarchy__8CPodlingCFv() {
     return lbl_802851F8;
 }
 
@@ -108,30 +108,30 @@ void fn_801D73DC() {
 }
 
 // 0x801D73FC (60 bytes)
-CreatureTable* fn_801D73FC(CreatureTable* self, int type, int name, int file) {
+CreatureTable* __ct__8CPodlingFPCcPCcPCc(CreatureTable* self, int type, int name, int file) {
     fn_801C3840(self, type, name, file);
     self->table = lbl_802C7EB8;
     return self;
 }
 
 // 0x801D7438 (48 bytes)
-void fn_801D7438(CreatureTable* self) {
+void __dt__8CPodlingFv(CreatureTable* self) {
     self->table = lbl_802C7EB8;
-    fn_801C3900(self);
+    __dt__9CCreatureFv(self);
 }
 
 // 0x801D7468 (64 bytes)
-int fn_801D7468() {
+int ChooseFlankAnimationOverlay__8CPodlingFv() {
     return lbl_802852A0[x_rand2(0, 0)];
 }
 
 // 0x801D74A8 (64 bytes)
-int fn_801D74A8() {
+int ChooseEvadeAnimationOverlay__8CPodlingFv() {
     return lbl_8028529C[x_rand2(0, 0)];
 }
 
 // 0x801D74E8 (236 bytes)
-void fn_801D74E8(Creature* self, float time) {
+void Update__8CPodlingFf(Creature* self, float time) {
     if (lbl_802A7D04 != 0) {
         self->V76(1);
         Update__6CActorFf(self, time);
@@ -140,7 +140,7 @@ void fn_801D74E8(Creature* self, float time) {
             fn_801C7148(self, time);
         if (self->ModeId() != 5)
             self->V122(time);
-        fn_801C4A18(self, time);
+        Update__9CCreatureFf(self, time);
     }
 }
 

@@ -72,13 +72,13 @@ int sym_CCreature_SetMode(Creature*, int);
 int fn_800D2424(const ActorBase*);
 int HandleMessage__6CActorFP6CActoriPCvPCv(Creature*, int, int);
 void fn_80195D9C(Creature*, Creature*, int);
-int fn_801C6828(Creature*);
-void fn_801CB964(Creature*);
+int DetectPlayer__9CCreatureFv(Creature*);
+void EnterStunHighMode__9CCreatureFv(Creature*);
 float fn_801CE144(Creature*);
-void fn_801CEA2C(Creature*);
+void ExitEvadeMode__9CCreatureFv(Creature*);
 void fn_801CEA30(Creature*);
-void fn_801CEA34(Creature*);
-void fn_801CED88(Creature*);
+void ExitAttackMode__9CCreatureFv(Creature*);
+void ExitStunHighMode__9CCreatureFv(Creature*);
 void fn_801D0B28(FlyingEnemy*);
 void fn_801D0D08(FlyingEnemy*, float);
 void fn_801D0F24(Creature*);
@@ -98,9 +98,9 @@ void fn_801D1A1C(Creature*);
 void fn_801D1A78(Creature*);
 void fn_801D1A98(Creature*);
 void fn_801D2A14(int, int);
-FlymbeeTable* fn_801D2BA0(FlymbeeTable*, int, int, int);
-CarrierTable* fn_801D2EC0(CarrierTable*, int, int, int);
-void fn_801D319C(Creature*);
+FlymbeeTable* __ct__8CFlymbeeFPCcPCcPCc(FlymbeeTable*, int, int, int);
+CarrierTable* __ct__6CFlinkFPCcPCcPCc(CarrierTable*, int, int, int);
+void ReleasePlayer__6CFlinkFv(Creature*);
 }
 
 inline Creature* DropPoint(const Creature* self) {

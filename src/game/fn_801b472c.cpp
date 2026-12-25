@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b472c
 // Address: 0x801B472C - 0x801B47AC (size 0x80)
-// Symbol: fn_801B472C (fn_801B472C)
+// Symbol: __dt__Q26Bosses6CSumo1Fv (__dt__Q26Bosses6CSumo1Fv)
 
 extern "C" {
 extern void* lbl_802BBDF8;
@@ -8,7 +8,7 @@ extern void* lbl_802BC4E8;
 void destroy_safe_actor_pointer(void*, int) __asm__("_._t8safe_ptr1Z6CActor");
 void fn_801CF850(void*, int);
 
-void fn_801B472C(char* self, int flag) {
+void __dt__Q26Bosses6CSumo1Fv(char* self, int flag) {
     *(void**)(self + 0x260) = &lbl_802BBDF8;
     destroy_safe_actor_pointer(self + 0x654, 2);
     destroy_safe_actor_pointer(self + 0x648, 2);

@@ -12,13 +12,13 @@ int x_rand2__Fii(int lo, int hi);
 void* __cl__Ct8safe_ptr1Z6CActor(void* sp);
 float SignedDistanceToBoundary__7CRegionCFRC7vector3(void* actor, const void* pos);
 float fn_801D3288(void* sub);
-int fn_801B18CC(void* self);
+int DoBellyBounce__Q26Bosses5CSumoFv(void* self);
 
 static inline bool IsExpired(const float* timer) {
     return timer[3] > timer[2];
 }
 
-void fn_801B1D10(char* self) {
+void AdvanceApproachMode__Q26Bosses5CSumoFf(char* self) {
     fn_801CF914(self, Player__6CLevelCFi(*(void**)(self + 0x58), 0));
 
     typedef void (*VFn)(void*, int);
@@ -40,7 +40,7 @@ void fn_801B1D10(char* self) {
         }
     }
 
-    if (fn_801B18CC(self) != 0)
+    if (DoBellyBounce__Q26Bosses5CSumoFv(self) != 0)
         return;
 
     if (IsExpired((const float*)(self + 0x604))) {

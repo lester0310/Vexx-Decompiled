@@ -5,13 +5,13 @@
 
 extern "C" {
 // 0x801DCC10 (48 bytes)
-void fn_801DCC10(MinionTable* self, int) {
+void __dt__13CShadowMinionFv(MinionTable* self, int) {
     self->table = lbl_802CA6C0;
-    fn_801C3900(reinterpret_cast<CreatureTable*>(self));
+    __dt__9CCreatureFv(reinterpret_cast<CreatureTable*>(self));
 }
 
 // 0x801DCC40 (112 bytes)
-MinionTable* fn_801DCC40(int type, int name, int file) {
+MinionTable* __ct__13CShadowMinionFPCcPCcPCc(int type, int name, int file) {
     MinionTable* self = static_cast<MinionTable*>(operator new(sizeof(MinionTable)));
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
     self->table = lbl_802CA6C0;
@@ -22,7 +22,7 @@ MinionTable* fn_801DCC40(int type, int name, int file) {
 
 // 0x801DCCB0 (152 bytes)
 // Drops everything it holds.
-void fn_801DCCB0(Creature* self) {
+void End__13CShadowMinionFv(Creature* self) {
     for (int left = fn_800D4CFC(self); left > 0; --left) {
         Creature* part = DrivenMachinePart__6CActorCFi(self, 0);
         if (part)
@@ -52,7 +52,7 @@ void fn_801DCDB0(Creature* self, int a, int b, float* speed) {
 }
 
 // 0x801DCDF8 (60 bytes)
-void fn_801DCDF8(Creature* self) {
+void HandleAttackFromPlayer__13CShadowMinionFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(Creature* self) {
     if (self->ModeId() != 6)
         fn_801CE57C(self);
 }
@@ -63,7 +63,7 @@ int fn_801DCE34() {
 }
 
 // 0x801DCE3C (92 bytes)
-bool fn_801DCE3C(Creature* self) {
+bool ShouldIgnoreObstacleHandling__13CShadowMinionCFv(Creature* self) {
     return ModeNumber(self) == 19 || ModeNumber(self) == 20 || ModeNumber(self) == 21;
 }
 
@@ -73,23 +73,23 @@ void fn_801DCE98(Creature* self) {
 }
 
 // 0x801DCED0 (92 bytes)
-void fn_801DCED0(Creature* self) {
+void DoIdle__13CShadowMinionFv(Creature* self) {
     int mode = x_rand2(0, 4) == 0 ? 1 : 22;
     self->V76(mode);
 }
 
 // 0x801DCF2C (116 bytes)
-void fn_801DCF2C(Creature* self, float time) {
+void AdvanceIdleMode__13CShadowMinionFf(Creature* self, float time) {
     if (self->countdown.expired) {
         self->V76(0);
         self->V126();
     } else {
-        fn_801CE820(self, time);
+        AdvanceIdleMode__9CCreatureFf(self, time);
     }
 }
 
 // 0x801DCFA0 (208 bytes)
-void fn_801DCFA0(Creature* self) {
+void EnterApproachMode__13CShadowMinionFv(Creature* self) {
     self->StartCountdown(self->range704.Pick());
     fn_801CF914(self, Player(self));
 }
@@ -185,14 +185,14 @@ void fn_801DD3D8(Creature* self) {
 }
 
 // 0x801DD438 (68 bytes)
-void fn_801DD438(Creature* self) {
+void AdvanceEvadeMode__13CShadowMinionFf(Creature* self) {
     if (self->countdown.expired)
         self->V106();
 }
 
 // 0x801DD47C (60 bytes)
-void fn_801DD47C(Creature* self) {
-    fn_801CEA2C(self);
+void ExitEvadeMode__13CShadowMinionFv(Creature* self) {
+    ExitEvadeMode__9CCreatureFv(self);
     self->speedScale = 1.0f;
     self->speedRate = 1.0f;
 }

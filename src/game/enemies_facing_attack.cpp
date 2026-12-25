@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801CFDD4 (244 bytes)
-void fn_801CFDD4(FacingEnemy* self, float time) {
+void Update__13CFlemblossom2Ff(FacingEnemy* self, float time) {
     if (fn_801CD7E8(self)) {
         float x = Player(self)->position.x;
         float z = Player(self)->position.z;
@@ -15,7 +15,7 @@ void fn_801CFDD4(FacingEnemy* self, float time) {
         } else {
             self->attacks = 0;
         }
-        fn_801C4A18(self, time);
+        Update__9CCreatureFf(self, time);
     }
 }
 }

@@ -780,7 +780,7 @@ void fn_801F467C(int* width, int* height);
 int VRAM_GetRenderTargetBitmapFormat__Fv();
 void SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(CSnapshotTexture*, int format, int width, int height);
 void VRAM_RegisterRenderTarget__FR8x_bitmapi(CSnapshotTexture*, int);
-CSnapshotEffect* fn_801F4644(CSnapshotTexture*);                // CSnapshotEffect::Alloc
+CSnapshotEffect* Alloc__15CSnapshotEffectFP8x_bitmap(CSnapshotTexture*);                // CSnapshotEffect::Alloc
 void Render__6CActorFv(CActor*);
 void fn_800145E8(int);
 void fn_8004C7D0(CLevel*, CCamera*);                            // INFERRED: CLevel::BeginRender
@@ -865,7 +865,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
                 SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(self->snapshotTexture, VRAM_GetRenderTargetBitmapFormat__Fv(), self->XResolution, self->YResolution);
                 x_printf__FPCce("Portal: Snapshot portal being created (%ix%i)\n", self->XResolution, self->YResolution);
                 VRAM_RegisterRenderTarget__FR8x_bitmapi(self->snapshotTexture, 0);
-                self->snapshot = fn_801F4644(self->snapshotTexture);
+                self->snapshot = Alloc__15CSnapshotEffectFP8x_bitmap(self->snapshotTexture);
                 self->word656 = self->snapshot->Texture();
                 self->snapshot->isPortal = 1;
                 if (geometry) {

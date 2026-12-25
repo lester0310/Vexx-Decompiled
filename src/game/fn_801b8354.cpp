@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b8354
 // Address: 0x801B8354 - 0x801B8430 (size 0xDC)
-// Symbol: fn_801B8354 (fn_801B8354)
+// Symbol: AdvanceReappearMode__Q26Bosses12CNormalYabu1Ff (AdvanceReappearMode__Q26Bosses12CNormalYabu1Ff)
 
 extern "C" {
 static inline void VCall260(char* p, int arg) {
@@ -10,7 +10,7 @@ static inline void VCall260(char* p, int arg) {
     fn(p + off, arg);
 }
 
-void fn_801B8354(char* p) {
+void AdvanceReappearMode__Q26Bosses12CNormalYabu1Ff(char* p) {
     if (*(unsigned char*)(p + 0x6C) == 0) return;
     unsigned char flag = *(unsigned char*)(p + 0x664);
     if (flag != 0) {

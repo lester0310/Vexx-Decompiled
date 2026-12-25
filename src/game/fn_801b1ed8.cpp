@@ -7,14 +7,14 @@ void *Player__6CLevelCFi(void *level, int index);
 int fn_80198354(void *player);
 void *__cl__Ct8safe_ptr1Z6CActor(void *sp);
 float SignedDistanceToBoundary__7CRegionCFRC7vector3(void *target, const void *pos);
-int fn_801B1A48(void *self, float arg);
-int fn_801CC82C(void *self, float arg);
+int IsCloseToEdgeAndFacingAwayFromCenter__Q26Bosses5CSumoCFf(void *self, float arg);
+int HasReachedMoveTarget__10CGeneralAiCFf(void *self, float arg);
 inline static int IsExpired(const float *timer)
 {
   return timer[3] > timer[2];
 }
 
-void fn_801B1ED8(char *self)
+void AdvancePatrolMode__Q26Bosses5CSumoFf(char *self)
 {
   int prevMode = 0;
   char *pMode = *((char **) (self + 0x144));
@@ -40,7 +40,7 @@ void fn_801B1ED8(char *self)
         farAway = 1;
       }
     }
-    if ((farAway == 0) && (fn_801B1A48(self, lbl_80281A20) == 0))
+    if ((farAway == 0) && (IsCloseToEdgeAndFacingAwayFromCenter__Q26Bosses5CSumoCFf(self, lbl_80281A20) == 0))
     {
       typedef int (*VFn)(void *, int);
       char *vt = *((char **) (self + 0x260));
@@ -49,7 +49,7 @@ void fn_801B1ED8(char *self)
       return;
     }
   }
-  if (fn_801CC82C(self, lbl_802831A4) != 0)
+  if (HasReachedMoveTarget__10CGeneralAiCFf(self, lbl_802831A4) != 0)
   {
     typedef void (*VFn)(void *, int);
     char *vt = *((char **) (self + 0x260));

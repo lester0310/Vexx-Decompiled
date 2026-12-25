@@ -4,7 +4,7 @@
 
 extern "C" {
 extern const float lbl_80281A34;
-int fn_801B1A48(char* self, float value);
+int IsCloseToEdgeAndFacingAwayFromCenter__Q26Bosses5CSumoCFf(char* self, float value);
 }
 
 
@@ -16,7 +16,7 @@ int fn_801B1A48(char* self, float value);
         (self) + *reinterpret_cast<short*>(*reinterpret_cast<char**>((self) + 0x260) + 0x260), arg)
 
 // 0x801B21E0
-extern "C" void fn_801B21E0(char* self)
+extern "C" void AdvanceTauntMode__Q26Bosses5CSumoFf(char* self)
 {
     if (*reinterpret_cast<unsigned char*>(self + 0x6C) == 0)
         return;
@@ -40,7 +40,7 @@ extern "C" void fn_801B21E0(char* self)
     else
     {
         int done;
-        if (fn_801B1A48(self, lbl_80281A34) == 0)
+        if (IsCloseToEdgeAndFacingAwayFromCenter__Q26Bosses5CSumoCFf(self, lbl_80281A34) == 0)
             done = VIRTUAL_INT(self, 21);
         else
             done = 0;

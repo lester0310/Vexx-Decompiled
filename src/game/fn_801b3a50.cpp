@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b3a50
 // Address: 0x801B3A50 - 0x801B3ACC (size 0x7C)
-// Symbol: fn_801B3A50 (fn_801B3A50)
+// Symbol: IgnorePlayerOutsideOfRing__Q26Bosses5CSumoCFv (IgnorePlayerOutsideOfRing__Q26Bosses5CSumoCFv)
 
 extern "C" {
 extern const float lbl_80281EB0;
@@ -9,7 +9,7 @@ void* __cl__Ct8safe_ptr1Z6CActor(void*);
 void* Player__6CLevelCFi(void*, int);
 float SignedDistanceToBoundary__7CRegionCFRC7vector3(void*, void*);
 
-int fn_801B3A50(void* self) {
+int IgnorePlayerOutsideOfRing__Q26Bosses5CSumoCFv(void* self) {
     char* p = (char*)self;
     int r = 0;
     char* sp = p + 1408;

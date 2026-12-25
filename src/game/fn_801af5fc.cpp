@@ -9,11 +9,11 @@ extern "C" {
 extern const float lbl_802831A4;
 extern const float lbl_80281578;
 
-int fn_801CC82C(float);
+int HasReachedMoveTarget__10CGeneralAiCFf(float);
 float SignedDistanceToBoundary__7CRegionCFRC7vector3(void*, void*);
 
 void fn_801AF5FC(char* self) {
-    if (fn_801CC82C(lbl_802831A4) != 0) {
+    if (HasReachedMoveTarget__10CGeneralAiCFf(lbl_802831A4) != 0) {
         char* other = *(char**)(self + 1412);
         vector3* pos_self = (vector3*)(self + 72);
         vector3* pos_other = (vector3*)(other + 72);

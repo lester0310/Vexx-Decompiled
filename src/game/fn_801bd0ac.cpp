@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801bd0ac
 // Address: 0x801BD0AC - 0x801BD14C (size 0xA0)
-// Symbol: fn_801BD0AC
+// Symbol: Update__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFf
 
 extern "C" {
 extern const float lbl_80282D1C;
@@ -10,7 +10,7 @@ void fn_801DB530(void* self);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void* self, int type);
 void SetHealth__6CActorFfii(void* self, int a, int b, float value);
 
-void fn_801BD0AC(void* self)
+void Update__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFf(void* self)
 {
     fn_801DB530(self);
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);

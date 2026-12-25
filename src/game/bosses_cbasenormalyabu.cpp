@@ -36,7 +36,7 @@ float* Info_safe(void* iterator);
 float x_frand__Fff(float min, float max);
 int safe_list_empty(const void* list);
 unsigned int size_list_safe(const void* list);
-void fn_801C4A18(void* self, float dt);
+void Update__9CCreatureFf(void* self, float dt);
 }
 
 static inline int ReadModeS(char* self) {
@@ -142,5 +142,5 @@ void Bosses::CBaseNormalYabu::Update(float dt) {
         ((VFnUpdate)*(void**)(vtbl + 0x3D4))(self + *(short*)(vtbl + 0x3D0), dt);
     }
     _a = _b + ((char*)&spacer)[4]; _b = _a;
-    fn_801C4A18(self, dt);
+    Update__9CCreatureFf(self, dt);
 }

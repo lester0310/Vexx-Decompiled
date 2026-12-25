@@ -1,6 +1,6 @@
 // Vexx (GJXP51)
 extern "C" {
-void fn_801B0540(char* self) {
+void AdvanceStunnedMode__Q26Bosses6CMummyFf(char* self) {
     if (*(unsigned char*)(self + 0x6c) != 0) {
         *(int*)(self + 0x58c) = 0;
         typedef void (*VFn)(void*, int);

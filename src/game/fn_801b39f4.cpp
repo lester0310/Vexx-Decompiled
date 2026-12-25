@@ -6,7 +6,7 @@ struct VTableEntry {
 };
 
 extern "C" {
-int fn_801B39F4(char* self, int type) {
+int IsAbleToLeaveStunModeToEnter__Q26Bosses5CSumoCFi(char* self, int type) {
     int res = 0;
     do {
         if (type == 0x19) {

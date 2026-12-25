@@ -15,7 +15,7 @@ extern const float lbl_802819D4; // 4.18879f
 
 float x_frand__Fff(float lo, float hi);
 float fn_801D3288(void* sub);
-void fn_801B18CC(void* self);
+void DoBellyBounce__Q26Bosses5CSumoFv(void* self);
 void fn_801CE574(void* self, void* arg1, int arg2, void* arg3);
 
 static inline void ResetTimer(Timer16* t, float& tmp) {
@@ -104,7 +104,7 @@ void fn_801B13B0(char* self, void* arg1, int arg2, void* arg3) {
                     ((VFnState)*(void**)(vt3 + 0x264))(self + *(short*)(vt3 + 0x260), 8);
                 }
             } else {
-                fn_801B18CC(self);
+                DoBellyBounce__Q26Bosses5CSumoFv(self);
             }
         }
     }

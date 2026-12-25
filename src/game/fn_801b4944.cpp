@@ -3,7 +3,7 @@
 // Symbol: fn_801B4944 (fn_801B4944)
 
 extern "C" {
-void fn_801B0EDC(void*);
+void Update__Q26Bosses5CSumoFf(void*);
 void* Player__6CLevelCFi(void*, int);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
 
@@ -14,7 +14,7 @@ struct VMethod {
 };
 
 void fn_801B4944(void* self) {
-    fn_801B0EDC(self);
+    Update__Q26Bosses5CSumoFf(self);
     if (*(int*)((char*)self + 0x624) != 0) {
         char* vtable = *(char**)((char*)self + 0x260);
         int arg = 0;

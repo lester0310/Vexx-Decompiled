@@ -1,6 +1,6 @@
 extern "C" {
 void Setup__6CActorFv(void*);
-void* fn_801E68BC(void*);
+void* DialogBackground__17CDialogBackgroundFR6CLevel(void*);
 }
 
 class CDialogBackground {
@@ -20,7 +20,7 @@ public:
 
 void CVexxTextMessage::Setup() {
     Setup__6CActorFv(this);
-    CDialogBackground* bg = (CDialogBackground*)fn_801E68BC(m_level);
+    CDialogBackground* bg = (CDialogBackground*)DialogBackground__17CDialogBackgroundFR6CLevel(m_level);
     bg->SlideIn();
     m_state_73 = 2;
 }

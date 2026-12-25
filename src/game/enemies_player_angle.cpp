@@ -28,7 +28,7 @@ ActorTarget* fn_801D3410(ActorTarget* self) {
 }
 
 // 0x801D345C (100 bytes)
-const Vec3& fn_801D345C(ActorTarget* self) {
+const Vec3& Position__Q210CGeneralAi7CTargetCFv(ActorTarget* self) {
     if (self->kind == 2)
         return self->point;
     if (self->kind == 1 && IsSet(self->actor))

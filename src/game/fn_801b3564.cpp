@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b3564
 // Address: 0x801B3564 - 0x801B35E0 (size 0x7C)
-// Symbol: fn_801B3564 (fn_801B3564)
+// Symbol: Setup__Q26Bosses5CSumoFv (Setup__Q26Bosses5CSumoFv)
 
 extern "C" {
 extern const float lbl_80281E90;
@@ -9,7 +9,7 @@ void fn_801C3A0C(void*);
 void UseStep__6CActorFi(void*, int);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
 
-void fn_801B3564(void* self) {
+void Setup__Q26Bosses5CSumoFv(void* self) {
     char* p = (char*)self;
     char* t = *(char**)(p + 608);
     *(int*)(p + 1488) = 0;

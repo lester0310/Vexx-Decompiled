@@ -3,7 +3,7 @@
 #include "game/creature.hpp"
 
 extern "C" {
-int fn_801CE084(Creature*) { return 1; }
+int CanCrossNavigationLink__9CCreatureCFRC8CNavLinki(Creature*) { return 1; }
 
 void fn_801CE08C(Creature* self, const Vec3* home) {
     self->hasHome = true;
@@ -11,7 +11,7 @@ void fn_801CE08C(Creature* self, const Vec3* home) {
     self->V76(15);
 }
 
-float fn_801CE0EC(Creature* self) {
+float TurningSpeed__9CCreatureCFv(Creature* self) {
     Animation* animation = self->animation;
     float value;
     if (animation) {
@@ -50,7 +50,7 @@ float fn_801CE144(Creature* self) {
     return value;
 }
 
-void fn_801CE170(Creature* self) { self->V143(&self->position); }
+void IsOutsideLeashRange__9CCreatureCFv(Creature* self) { self->V143(&self->position); }
 
 extern const float lbl_80284308;
 const float lbl_80284308 = 0.0f;
@@ -64,7 +64,7 @@ inline float squaredGap(const Vec3& a, const Vec3& b) {
 }
 
 // 0x801CE1A8: is the point outside this creature's home range or region?
-bool fn_801CE1A8(Creature* self, const Vec3& target) {
+bool IsOutsideLeashRange__9CCreatureCFRC7vector3(Creature* self, const Vec3& target) {
     Vec3 point = target;
     const Vec3& origin = self->origin;
     float squared = squaredGap(point, origin);
@@ -75,7 +75,7 @@ bool fn_801CE1A8(Creature* self, const Vec3& target) {
     return outside;
 }
 
-void fn_801CE270(Creature* self, Creature* copy) { copy->copies = self->copies + 1; }
+void HandleCreatureSpawn__9CCreatureFP9CCreature(Creature* self, Creature* copy) { copy->copies = self->copies + 1; }
 
 struct AttackHit { int words[25]; int force; };
 struct AttackSource { void* word0; void* attack; };
@@ -85,8 +85,8 @@ struct PlayerActor : ActorBase {
 };
 int HandleCollisionFromActor__6CActorFR6CActorRC10CCollision(Creature*, ActorBase*, Collision*);
 Vec3 SourcePosition__10CCollisionCFv(Collision*);
-AttackSource* fn_80167288(int*, AttackHit&, PlayerActor*, const Vec3&, Creature*);
-void fn_8016527C(void*, Creature*, int*, int, PlayerActor*);
+AttackSource* FindAttack__20CRecentPlayerAttacksCFR10CCollisionRC6CActorRC7vector3RC6CActor(int*, AttackHit&, PlayerActor*, const Vec3&, Creature*);
+void ApplyPlayerAttack__13CPlayerAttackCFR6CActorRC7vector3iR13CPlayerObject(void*, Creature*, int*, int, PlayerActor*);
 
 inline bool isPlayer(ActorBase* actor) {
     bool player = true;
@@ -95,16 +95,16 @@ inline bool isPlayer(ActorBase* actor) {
     return player;
 }
 
-int fn_801CE280(Creature* self, PlayerActor* actor, Collision* collision) {
+int HandleCollisionFromActor__9CCreatureFR6CActorRC10CCollision(Creature* self, PlayerActor* actor, Collision* collision) {
     int result = HandleCollisionFromActor__6CActorFR6CActorRC10CCollision(self, actor, collision);
     if (isPlayer(actor)) {
         AttackHit hit;
         AttackHit& found = hit;
-        AttackSource* attack = fn_80167288(&actor->attacks, found, actor, SourcePosition__10CCollisionCFv(collision), self);
+        AttackSource* attack = FindAttack__20CRecentPlayerAttacksCFR10CCollisionRC6CActorRC7vector3RC6CActor(&actor->attacks, found, actor, SourcePosition__10CCollisionCFv(collision), self);
         if (!attack)
             self->V114(actor, collision);
         else
-            fn_8016527C(attack->attack, self, &hit.words[6], found.force, actor);
+            ApplyPlayerAttack__13CPlayerAttackCFR6CActorRC7vector3iR13CPlayerObject(attack->attack, self, &hit.words[6], found.force, actor);
     }
     return result;
 }
@@ -131,19 +131,19 @@ void CCreature_CopyStateFrom(Creature* self, const Creature* other) {
 void CCreature_HandleEntryIntoWater(Creature*);
 void HandleEntryIntoRegion__6CActorFR7CRegion(Creature*, ActorBase*);
 
-void fn_801CE400(Creature* self, ActorBase* water) {
+void HandleEntryIntoRegion__9CCreatureFR7CRegion(Creature* self, ActorBase* water) {
     if (!self->InWater() && water->FloatingDepth() > 0.0f)
         CCreature_HandleEntryIntoWater(self);
     HandleEntryIntoRegion__6CActorFR7CRegion(self, water);
 }
 
 extern int lbl_802A7A00;
-void fn_801C9414(Creature*, Creature*);
+void BounceThisAndPlayer__9CCreatureFR6CActor(Creature*, Creature*);
 void fn_801CE4FC(Creature*, Creature*, int);
 
-void fn_801CE478(Creature* self, Creature* other) {
+void BounceAndDamage__9CCreatureFR6CActor(Creature* self, Creature* other) {
     if (other->InvulnerableTime() == 0.0f && !lbl_802A7A00) {
-        fn_801C9414(self, other);
+        BounceThisAndPlayer__9CCreatureFR6CActor(self, other);
         fn_801CE4FC(self, other, 0);
     }
 }
@@ -180,7 +180,7 @@ void fn_801CE5C0(Creature* self) {
     self->value928 = 0.0f;
 }
 
-void fn_801CE5E8(Creature* self, float value) {
+void TurnOnCollisionWithPlayer__9CCreatureFv(Creature* self, float value) {
     self->value928 = value;
     self->collisionKinds &= ~8;
     self->collisionMask |= 8;
@@ -189,7 +189,7 @@ void fn_801CE5E8(Creature* self, float value) {
 int fn_801983CC(Creature* player);
 
 // 0x801CE608: is this creature immune to a kind of damage right now?
-int fn_801CE608(Creature* self, int kind) {
+int IgnoreDeath__9CCreatureCFQ213CPlayerAttack16PlayerAttackType(Creature* self, int kind) {
     switch (self->ModeId()) {
     case 9:
     case 10:
@@ -228,7 +228,7 @@ void CCreature_HandleFailedStep(Creature* self, int step, ActorBase* actor, int 
 
 int fn_801CE720(Creature*) { return 0; }
 
-bool fn_801CE728(Creature* self, int mode) {
+bool IsAbleToLeaveStunModeToEnter__9CCreatureCFi(Creature* self, int mode) {
     bool result = false;
     if ((mode >= 9 && mode <= 11) || (mode == 16 && self->dying))
         result = true;
@@ -237,7 +237,7 @@ bool fn_801CE728(Creature* self, int mode) {
 
 void fn_801CF960(Creature*);
 
-void fn_801CE758(Creature* self) {
+void EnterIdleMode__9CCreatureFv(Creature* self) {
     self->StartCountdown(self->waitTime.Pick());
     fn_801CF960(self);
     self->word824 = 0;
@@ -251,7 +251,7 @@ inline ActorBase* targetActor(const ActorTarget& target) {
     return target.kind == 1 ? __cl__Ct8safe_ptr1Z6CActor(&target.actor) : 0;
 }
 
-void fn_801CE820(Creature* self) {
+void AdvanceIdleMode__9CCreatureFf(Creature* self) {
     ActorBase* actor = targetActor(self->target1312);
     if (actor && !fn_801C80E4(self, actor)) {
         self->V102();
@@ -260,17 +260,17 @@ void fn_801CE820(Creature* self) {
     }
 }
 
-void fn_801CE8EC(Creature*) {}
+void ExitIdleMode__9CCreatureFv(Creature*) {}
 
 void fn_801CE8F0(Creature* self) {
     if (self->countdown.expired || (self->searchTime.IsUnlimited() && self->animationDone))
         self->V103();
 }
 
-void fn_801CE960(Creature*) {}
-void fn_801CE964(Creature*) {}
+void ExitAlertMode__9CCreatureFv(Creature*) {}
+void ExitPatrolMode__9CCreatureFv(Creature*) {}
 
-void fn_801CE968(Creature* self) {
+void AdvanceApproachMode__9CCreatureFf(Creature* self) {
     ActorBase* actor = targetActor(self->target1312);
     if (!actor || fn_801C80E4(self, actor)) {
         self->V111();
@@ -282,10 +282,10 @@ void fn_801CE968(Creature* self) {
 }
 
 void CCreature_ExitApproachMode(Creature*) {}
-void fn_801CEA2C(Creature*) {}
+void ExitEvadeMode__9CCreatureFv(Creature*) {}
 void fn_801CEA30(Creature*) {}
 
-void fn_801CEA34(Creature* self) {
+void ExitAttackMode__9CCreatureFv(Creature* self) {
     self->scale908 = 1.0f;
     self->scale904 = 1.0f;
 }
@@ -302,7 +302,7 @@ inline void facePlayer(Creature* self) {
     self->rotation.Angles().y += fn_800D5650(self, Player__6CLevelCFi(self->level, 0));
 }
 
-void fn_801CEA48(Creature* self) {
+void EnterStunnedMode__9CCreatureFv(Creature* self) {
     fn_801CB6F0(self);
     facePlayer(self);
     self->stunCount++;
@@ -330,7 +330,7 @@ inline void resumeChase(Creature* self) {
 
 void fn_801CEBB8(Creature* self) { resumeChase(self); }
 
-void fn_801CEC20(Creature* self) {
+void EnterStunFarMode__9CCreatureFv(Creature* self) {
     fn_801CB6F0(self);
     self->savedFriction = self->physics->friction;
     self->physics->friction = 1.5f;
@@ -347,14 +347,14 @@ inline Physics* physics(Creature* self) {
     return self->physics;
 }
 
-void fn_801CECE0(Creature* self) {
+void ExitStunFarMode__9CCreatureFv(Creature* self) {
     resumeChase(self);
     physics(self)->velocity.Zero();
     self->physics->friction = self->savedFriction;
     self->savedFriction = 0.0f;
 }
 
-void fn_801CED88(Creature* self) {
+void ExitStunHighMode__9CCreatureFv(Creature* self) {
     resumeChase(self);
     physics(self)->velocity.Zero();
     SetGravityEffect__6CActorf(self, self->savedGravity);
@@ -367,7 +367,7 @@ int fn_800D5944(Creature*, int);
 float AnimationMultiplier__6CActorCFv(Creature*);
 void setAnimationMultiplier(ActorBase*, int, float);
 
-void fn_801CEE40(Creature* self) {
+void EnterStunFuryMode__9CCreatureFv(Creature* self) {
     const float fast = 2.0f;
     fn_801CB6F0(self);
     fn_800D5944(self, 8);
@@ -376,7 +376,7 @@ void fn_801CEE40(Creature* self) {
     self->timer776 = -1.0f;
 }
 
-void fn_801CEEA4(Creature* self) {
+void ExitStunFuryMode__9CCreatureFv(Creature* self) {
     resumeChase(self);
     setAnimationMultiplier(self, 1, self->savedAnimationSpeed);
 }
@@ -398,20 +398,20 @@ void fn_801CEFEC(Creature* self) {
 
 void CCreature_ExitRecoverMode(Creature*) {}
 
-void fn_801CF06C(Creature* self) {
+void EnterTauntMode__9CCreatureFv(Creature* self) {
     self->StartCountdown(self->returnTime.Pick());
     fn_801D3518(&self->target, 0);
     self->word828++;
 }
 
-void fn_801CF13C(Creature* self) {
+void AdvanceTauntMode__9CCreatureFf(Creature* self) {
     self->bodyScale = 1.0f;
     if (self->countdown.expired || (self->returnTime.IsUnlimited() && self->animationDone))
         self->V103();
 }
 
-void fn_801CF1B8(Creature*) {}
-void fn_801CF1BC(Creature*) {}
+void ExitTauntMode__9CCreatureFv(Creature*) {}
+void ExitRetreatMode__9CCreatureFv(Creature*) {}
 
 inline void setModeFinished(Creature* self, int finished) {
     bool hasMode = true;
@@ -434,9 +434,9 @@ void CCreature_EnterReturnMode(Creature* self) {
     self->word828 = 0;
 }
 
-void fn_801CF260(Creature* self) { fn_801CF960(self); }
+void ExitReturnMode__9CCreatureFv(Creature* self) { fn_801CF960(self); }
 
-void fn_801CF280(Creature* self) {
+void EnterDieMode__9CCreatureFv(Creature* self) {
     fn_801CF960(self);
     self->word824 = 0;
     self->word828 = 0;
@@ -445,19 +445,19 @@ void fn_801CF280(Creature* self) {
     setModeFinished(self, 1);
 }
 
-void fn_801CF2EC(Creature* self) {
+void AdvanceDieMode__9CCreatureFf(Creature* self) {
     fn_801CF960(self);
     if (self->animationDone)
         self->V55();
 }
 
-void fn_801CF33C(Creature*) {}
-void fn_801CF340(Creature* self) { self->V183(); }
-void fn_801CF374(Creature* self) { self->V184(); }
-void fn_801CF3A8(Creature* self) { self->V185(); }
-void fn_801CF3DC(Creature*) {}
+void ExitDieMode__9CCreatureFv(Creature*) {}
+void EnterTumbleMode__9CCreatureFv(Creature* self) { self->V183(); }
+void AdvanceTumbleMode__9CCreatureFf(Creature* self) { self->V184(); }
+void ExitTumbleMode__9CCreatureFv(Creature* self) { self->V185(); }
+void EnterTurnAwayFromObstacleMode__9CCreatureFv(Creature*) {}
 
-void fn_801CF3E0(Creature* self) {
+void AdvanceTurnAwayFromObstacleMode__9CCreatureFf(Creature* self) {
     const Vec3* point = &self->point1228;
     fn_801D3550(&self->target1368, point);
     fn_801D3550(&self->target, point);
@@ -469,10 +469,10 @@ void fn_801CF3E0(Creature* self) {
     }
 }
 
-void fn_801CF484(Creature*) {}
-int fn_801CF488(Creature*) { return 0; }
-int fn_801CF490(Creature*) { return 0; }
-int fn_801CF498(Creature*) { return 0; }
+void ExitTurnAwayFromObstacleMode__9CCreatureFv(Creature*) {}
+int ChooseEvadeAnimationOverlay__9CCreatureFv(Creature*) { return 0; }
+int ChooseFlankAnimationOverlay__9CCreatureFv(Creature*) { return 0; }
+int ChooseApproachAnimationOverlay__9CCreatureFv(Creature*) { return 0; }
 
 void __dt__16CSimpleAnimationFv(Overlay*, int);
 
@@ -501,7 +501,7 @@ Overlay* __ct__16CSimpleAnimationFv(void*);
 Overlay* fn_801CFAA4(int, Overlay*, int, float, int);
 extern int lbl_802A7D08;
 
-bool fn_801CF50C(Creature* self, int animation, float blend, int flags) {
+bool PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(Creature* self, int animation, float blend, int flags) {
     bool playing = false;
     if (!animation) {
         setOverlay(self, 0);
@@ -518,11 +518,11 @@ bool fn_801CF50C(Creature* self, int animation, float blend, int flags) {
     return playing;
 }
 
-int fn_801CF5EC(Creature*) { return 1; }
+int MovesTowardsTargetDuringAttack__9CCreatureCFv(Creature*) { return 1; }
 
 void HandleRootTranslate__6CActorFRC7vector3(Creature*, const Vec3*);
 
-void fn_801CF5F4(Creature* self, const Vec3& push) {
+void HandleRootTranslate__9CCreatureFRC7vector3(Creature* self, const Vec3& push) {
     Vec3 scaled = push;
     scaled *= self->pushScale;
     HandleRootTranslate__6CActorFRC7vector3(self, &scaled);
@@ -565,7 +565,7 @@ struct PlainCreature : ActorBase {
 extern const void* const lbl_802C2188[];
 extern const void* const lbl_802C1AE0[];
 void fn_801C3840(PlainCreature*, const char*, const char*, const char*);
-void fn_801C3900(PlainCreature*, int);
+void __dt__9CCreatureFv(PlainCreature*, int);
 
 PlainCreature* fn_801CF7A0(PlainCreature* self, const char* name, const char* geometry, const char* animation) {
     fn_801C3840(self, name, geometry, animation);
@@ -575,7 +575,7 @@ PlainCreature* fn_801CF7A0(PlainCreature* self, const char* name, const char* ge
 
 void fn_801CF7DC(PlainCreature* self, int flags) {
     self->modes = lbl_802C2188;
-    fn_801C3900(self, flags);
+    __dt__9CCreatureFv(self, flags);
 }
 
 PlainCreature* __ct__9CCreatureFPCcPCcPCc(PlainCreature* self, const char* name, const char* geometry, const char* animation) {
@@ -587,7 +587,7 @@ PlainCreature* __ct__9CCreatureFPCcPCcPCc(PlainCreature* self, const char* name,
 
 void fn_801CF850(PlainCreature* self, int flags) {
     self->modes = lbl_802C1AE0;
-    fn_801C3900(self, flags);
+    __dt__9CCreatureFv(self, flags);
 }
 
 ActorBase* get__17safe_ptrCFv(const ActorPtr*);
@@ -596,7 +596,7 @@ ActorBase* fn_801CF880(const Creature* self) { return get__17safe_ptrCFv(&self->
 
 void fn_801CF8A4(Creature* self, ActorBase* actor) { link__t8safe_ptr1Z6CActorP6CActor(&self->actor1196, actor); }
 
-void fn_801CF8C8(Creature* self, const Vec3* point) {
+void SetTargets__10CGeneralAiFRC7vector3(Creature* self, const Vec3* point) {
     fn_801D3550(&self->target1312, point);
     fn_801D3550(&self->target1368, point);
     fn_801D3550(&self->target, point);

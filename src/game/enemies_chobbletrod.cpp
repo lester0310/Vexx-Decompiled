@@ -11,8 +11,8 @@ void sym_CHobbleTrod_EnterApproachMode(Brute* self) {
 }
 
 // 0x801D5924 (156 bytes)
-void fn_801D5924(Brute* self) {
-    fn_801CECE0(self);
+void ExitStunFarMode__11CHobbleTrodFv(Brute* self) {
+    ExitStunFarMode__9CCreatureFv(self);
     self->value1308 = self->attackTime.Pick();
     self->word1420 = 1;
 }

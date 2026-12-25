@@ -11,14 +11,14 @@ extern const float lbl_8028210C; // 1.65806f
 extern float lbl_80282110; // -5.0f
 
 char* Player__6CLevelCFi(void* level, int idx);
-int fn_801DA548(void* self, void* player);
+int AttemptToAttackActor__17CBaseShadowWraithFP6CActor(void* self, void* player);
 char* __cl__Ct8safe_ptr1Z6CActor(const void* sp);
 void ForwardInWorld__6CActorCFv(Vec3* out, const void* self);
 float x_sqrt__Ff(float x);
 float x_acos__Ff(float x);
 float SignedDistanceToBoundary__7CRegionCFRC7vector3(void* actor, const Vec3* pos);
 
-void fn_801B63FC(char* self) {
+void AdvanceApproachMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFf(char* self) {
     typedef void (*VFn)(void*, int);
 
     char* player = Player__6CLevelCFi(*(void**)(self + 0x58), 0);
@@ -33,7 +33,7 @@ void fn_801B63FC(char* self) {
         return;
     }
 
-    if (fn_801DA548(self, Player__6CLevelCFi(*(void**)(self + 0x58), 0)) == 0)
+    if (AttemptToAttackActor__17CBaseShadowWraithFP6CActor(self, Player__6CLevelCFi(*(void**)(self + 0x58), 0)) == 0)
         return;
 
     struct {

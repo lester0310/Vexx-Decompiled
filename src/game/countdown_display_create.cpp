@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801E6F30 (1056 bytes)
-CCountdownDisplay* fn_801E6F30(CCountdownDisplay* self, float startTime, const char* name, CActor* owner, float rate, const char* file, CSoundInfo* sound) {
+CCountdownDisplay* __ct__17CCountdownDisplayFfPCcP6CActorfPCcPC10CSoundInfo(CCountdownDisplay* self, float startTime, const char* name, CActor* owner, float rate, const char* file, CSoundInfo* sound) {
     __ct__6CActorFv_800BA1C4(self);
     self->table = lbl_802D0810;
     self->format.Init();
@@ -28,7 +28,7 @@ CCountdownDisplay* fn_801E6F30(CCountdownDisplay* self, float startTime, const c
     self->isInGhostShip = 0;
     self->shown = -1;
     self->pulse = self->alpha = 0.0f;
-    fn_801E8468(self);
+    AddToGlobalList__17CCountdownDisplayFP17CCountdownDisplay(self);
     self->Actor()->pad92[23] = 2;
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
     if (file && *file) {

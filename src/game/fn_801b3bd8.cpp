@@ -7,7 +7,7 @@ struct VTableEntry1 {
 };
 
 extern "C" {
-void fn_801B3BD8(void* self) {
+void EnterPatrolMode__Q26Bosses5CSumoFv(void* self) {
     char* vtable = *(char**)((char*)self + 0x260);
     VTableEntry1* entry = (VTableEntry1*)(vtable + 0x498);
     entry->fn((char*)self + entry->delta, 0);

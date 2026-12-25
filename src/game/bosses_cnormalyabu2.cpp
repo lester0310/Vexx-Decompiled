@@ -13,7 +13,7 @@ extern const char* lbl_802A7CD0;
 extern const char* lbl_802A7CD4;
 
 extern "C" {
-void fn_801B5D88(void*);
+void Begin__Q26Bosses9CBaseYabuFv(void*);
 int x_strcmp__FPCcT0(const char*, const char*);
 void fn_802256C0(void*);
 
@@ -36,7 +36,7 @@ public:
 
 void Bosses::CNormalYabu2::Begin() {
     char* self = (char*)this;
-    fn_801B5D88(self);
+    Begin__Q26Bosses9CBaseYabuFv(self);
 
     char* level = *(char**)(self + 0x58);
     char* container = *(char**)(level + 0xac);

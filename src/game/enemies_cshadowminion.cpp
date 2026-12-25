@@ -167,17 +167,17 @@ struct Follower : ActorBase {
 
 extern "C" {
 void fn_801C3840(Follower*, const char*, const char*, const char*);
-void fn_801C3900(Follower*, int);
+void __dt__9CCreatureFv(Follower*, int);
 void fn_801C3A0C(Follower*);
 float fn_801CE144(Follower*);
 
-void fn_801C057C(Follower* self, int flags) {
+void __dt__Q36Bosses12CNormalYabu216CYabuBigFireballFv(Follower* self, int flags) {
     self->modes = lbl_802BD360;
     __dt_t8safe_ptr1Z6CActor(&self->owner, 2);
-    fn_801C3900(self, flags);
+    __dt__9CCreatureFv(self, flags);
 }
 
-Follower* fn_801C05CC(const char* name, const char* geometry, const char* animation) {
+Follower* __ct__Q36Bosses12CNormalYabu216CYabuBigFireballFPCcPCcPCc(const char* name, const char* geometry, const char* animation) {
     Follower* self = (Follower*)__nw__FUi(sizeof(Follower));
     fn_801C3840(self, name, geometry, animation);
     self->modes = lbl_802BD360;
@@ -190,7 +190,7 @@ Follower* fn_801C05CC(const char* name, const char* geometry, const char* animat
     return self;
 }
 
-void fn_801C0660(Follower* self) {
+void Setup__Q36Bosses12CNormalYabu216CYabuBigFireballFv(Follower* self) {
     fn_801C3A0C(self);
     self->reach = -1.0f;
     self->player = Player__6CLevelCFi(self->level, 0);
@@ -213,7 +213,7 @@ struct Owner : Creature {
 };
 
 // 0x801C06F8: turn speed; faster while the owner is at full strength.
-float fn_801C06F8(Follower* self) {
+float MovingSpeed__Q36Bosses12CNormalYabu216CYabuBigFireballCFv(Follower* self) {
     const float fastTurn = 7.0f;
     Owner* owner = (Owner*)__cl__Ct8safe_ptr1Z6CActor(&self->owner);
     if (owner && owner->slots.HasRoom() && owner->HealthPoints() == 1.0f && self->flag1429)
@@ -221,6 +221,6 @@ float fn_801C06F8(Follower* self) {
     return fn_801CE144(self);
 }
 
-const char* fn_801C0790() { return lbl_80282BC8; }
-const char* fn_801C079C() { return lbl_80282B84; }
+const char* ModeTable__Q26Bosses12CNormalYabu2CFv() { return lbl_80282BC8; }
+const char* ModeHierarchy__Q26Bosses12CNormalYabu2CFv() { return lbl_80282B84; }
 }

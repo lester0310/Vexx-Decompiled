@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801DAAB0 (228 bytes)
-void fn_801DAAB0(Creature* self, float time) {
+void Update__13CShadowWraithFf(Creature* self, float time) {
     if (fn_801CD7E8(self)) {
         if (ModeNumber(self) == 5 || ModeNumber(self) == 12) {
             fn_801D3518(&self->target1368, 0);
@@ -14,18 +14,18 @@ void fn_801DAAB0(Creature* self, float time) {
         if (HasTurnSetting(self))
             fn_801C7148(self, time);
         self->V122(time);
-        fn_801C4A18(self, time);
+        Update__9CCreatureFf(self, time);
     }
 }
 
 // 0x801DAB94 (288 bytes)
 void fn_801DAB94(Rex* self) {
     Creature* player = Player(self);
-    if (fn_801C7A98(self, self->position) && self->V145(player))
+    if (IsOutsidePatrolRange__9CCreatureCFRC7vector3(self, self->position) && self->V145(player))
         self->V76(15);
     else if (player->IsDead() || !IsAttackable(player) || !IsHeld(player))
         self->V76(2);
     else
-        fn_801DA548(self, Player(self));
+        AttemptToAttackActor__17CBaseShadowWraithFP6CActor(self, Player(self));
 }
 }

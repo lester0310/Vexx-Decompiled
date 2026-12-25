@@ -13,7 +13,7 @@ void fn_801D603C(Creature* self, float time) {
             fn_801C7148(self, time);
             self->V122(time);
         }
-        fn_801C4A18(self, time);
+        Update__9CCreatureFf(self, time);
     }
 }
 }

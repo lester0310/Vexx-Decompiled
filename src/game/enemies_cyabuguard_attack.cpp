@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801E3350 (396 bytes)
-void fn_801E3350(Creature* self) {
+void DetectPlayerAttack__10CYabuGuardFv(Creature* self) {
     Creature* player = Player(self);
     if (AttackKind(player) && Mode(self) != 5 && Mode(self) != 20 && Mode(self) != 7 && Mode(self) != 11) {
         const float reachSquared = Square(4.0f);
@@ -22,7 +22,7 @@ void fn_801E3350(Creature* self) {
 }
 
 // 0x801E34DC (448 bytes)
-int fn_801E34DC(Creature* self, float time) {
+int TargetIsWithinAttackRange__10CYabuGuardCFf(Creature* self, float time) {
     static float minimumCosine = x_cos__Ff(0.5235988f);
     Vec3 toPlayer = Player(self)->position;
     toPlayer -= self->Position();
@@ -30,12 +30,12 @@ int fn_801E34DC(Creature* self, float time) {
     NormalizeFlat(toPlayer);
     NormalizeFlat(forward);
     if (Dot(forward, toPlayer) > minimumCosine)
-        return fn_801C78E4(self, time);
+        return TargetIsWithinAttackRange__9CCreatureCFf(self, time);
     return 0;
 }
 
 // 0x801E369C (248 bytes)
-void fn_801E369C(Creature* self) {
+void EnterEvadeMode__10CYabuGuardFv(Creature* self) {
     Creature* player = Player(self);
     self->StartCountdown(self->range712.Pick());
     fn_801D3518(&self->target1312, player);

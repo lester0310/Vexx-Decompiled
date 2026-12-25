@@ -1,4 +1,4 @@
-// fn_801867B0 (2768 B, -mps-float)
+// ActualArmTrackEnemyCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3i26ePlayerCurrentlyMovingHand (2768 B, -mps-float)
 // PS2 name suggestion (high): CPlayerObject::ActualArmTrackEnemyCallBack(
 //   const matrix4*, const matrix4*, const vector3&, int, ePlayerCurrentlyMovingHand)
 //
@@ -193,7 +193,7 @@ inline void matrix4::Rotate(const radian3& R) {
 #define OUT (*(matrix4*)(d + 0xEB8))
 #define BONE (*(const matrix4*)(d + 0x148))
 
-extern "C" matrix4* fn_801867B0(char* d, const matrix4* local, const matrix4* parent,
+extern "C" matrix4* ActualArmTrackEnemyCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3i26ePlayerCurrentlyMovingHand(char* d, const matrix4* local, const matrix4* parent,
                                 const vector3& offset, int, int hand) {
     bool isLeft = (hand == 1);
     if (isLeft) {

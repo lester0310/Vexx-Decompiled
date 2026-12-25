@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801E6E58 (216 bytes)
-void fn_801E6E58(CSlide* self, float dt) {
+void Update__Q217CCountdownDisplay17CSlideInBehaviourFf(CSlide* self, float dt) {
     self->time += dt;
     switch (self->state) {
     case 0: {

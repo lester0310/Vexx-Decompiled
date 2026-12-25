@@ -57,16 +57,16 @@ void fillWords(int* begin, int* end, const int& value) __asm__("fn_80255410");
 void sym_CCreature_EnterReturnMode(Creature*);
 int DetermineCollisionStatus__6CActorFRC6CActorRC6CActorRC10CCollision(Creature*, Creature*, DamageInfo*, int);
 float AnimationMultiplier__6CActorCFv(const ActorBase*);
-int fn_801C6BAC(Creature*);
+int TurnTowardsTarget__9CCreatureFf(Creature*);
 int fn_801C9B84(Creature*);
-void fn_801CE038(int, int);
+void TargetPlayer__9CCreatureFP6CActor(int, int);
 void fn_801CEAF0(Creature*);
 void fn_801D97F8(Watcher*);
 void fn_801D99F0(Watcher*, float);
 void fn_801D9D84(int, int);
-int fn_801DA548(Rex*, Creature*);
+int AttemptToAttackActor__17CBaseShadowWraithFP6CActor(Rex*, Creature*);
 void fn_801DAFBC(Rex*);
-int fn_801DB2D4(Rex*);
+int PlayerHasBackTurned__12CShadowCreepCFv(Rex*);
 void fn_801DBF2C(Rex*);
 void fn_801DBF74(Rex*);
 void fn_801DBFBC();
@@ -76,7 +76,7 @@ void fn_801DC070();
 void fn_801DC074(Rex*);
 void fn_801DC0B0(Rex*);
 int fn_801DC20C(Rex*);
-int fn_801DC2A0(Rex*);
+int ShouldApproachPlayer__12CShadowCreepFv(Rex*);
 void fn_801DC320();
 void fn_801DC324(Rex*);
 void fn_801DC404();
@@ -135,7 +135,7 @@ inline bool ParseRex(Creature* self, TextFileParser* parser) {
 // Is it time to come out, or is the player near and does not look?
 inline bool ShouldComeOut(Rex* self) {
     bool come = false;
-    if (self->value1308 > 0.0f || (FlatDistanceSquared(self, Player(self)) < lbl_8031EC8C && !fn_801DB2D4(self)))
+    if (self->value1308 > 0.0f || (FlatDistanceSquared(self, Player(self)) < lbl_8031EC8C && !PlayerHasBackTurned__12CShadowCreepCFv(self)))
         come = true;
     return come;
 }

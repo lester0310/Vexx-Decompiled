@@ -2,7 +2,7 @@ extern "C" {
 extern char* lbl_802A7BFC;
 extern char* lbl_802A7C00;
 
-void fn_801C42D0(void*);
+void Begin__9CCreatureFv(void*);
 int x_strcmp__FPCcT0(const char*, const char*);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
 void fn_802256C0(void*);
@@ -17,7 +17,7 @@ static inline char* First(char* list) {
 }
 
 void fn_801B2574(char* self) {
-    fn_801C42D0(self);
+    Begin__9CCreatureFv(self);
 
     char* level = *(char**)(self + 0x58);
     char* iter = First(*(char**)(level + 0xAC));

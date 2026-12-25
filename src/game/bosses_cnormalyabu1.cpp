@@ -1,6 +1,6 @@
 extern "C" {
 int x_strcmp__FPCcT0(const char*, const char*);
-void fn_801B5D88(void*);
+void Begin__Q26Bosses9CBaseYabuFv(void*);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
 void* __rf__17safe_ptrCFv(void*);
 void SetActive__6CActorFi(void*, int);
@@ -52,7 +52,7 @@ public:
 
 void CNormalYabu1::Begin() {
     int count = 0;
-    fn_801B5D88(this);
+    Begin__Q26Bosses9CBaseYabuFv(this);
     CActorTree* tree = *(CActorTree**)((char*)m_level + 0xAC);
     for (CActorTree::CIterator it(tree); it.HasMore(); ) {
         CActorTree::CIterator* pit = &it;

@@ -18,7 +18,7 @@ float x_cos__Ff(float angle);
 void ForwardInWorld__6CActorCFv(Vec3* out, const void* self);
 float x_1oversqrt__Ff(float x);
 
-void fn_801AF1E0(char* self) {
+void AdvanceAttackMode__Q26Bosses10CMummyBallFf(char* self) {
     if (lbl_8031EAC8 == 0) {
         float r = lbl_80281558;
         lbl_8031EAC8 = 1;

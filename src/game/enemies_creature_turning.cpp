@@ -6,7 +6,7 @@
 extern "C" {
 // 0x801C6828 (276 bytes)
 // Does the creature see the player? If not, it can go home.
-int fn_801C6828(CreatureCore* self) {
+int DetectPlayer__9CCreatureFv(CreatureCore* self) {
     int seen = 0;
     if (!lbl_802A7D04) {
         ActorBase* player = FindPlayer(self->level, 0);
@@ -15,7 +15,7 @@ int fn_801C6828(CreatureCore* self) {
     }
     if (!seen && self->Setting(8) && self->ModeId() != 15) {
         fn_801D3550(&self->target, self->origin);
-        if (!fn_801CC82C(self, 0.5f))
+        if (!HasReachedMoveTarget__10CGeneralAiCFf(self, 0.5f))
             self->V140();
         else
             fn_801D3518(&self->target, 0);
@@ -35,7 +35,7 @@ void fn_801C693C(CreatureCore* self) {
 
 // 0x801C6A10 (412 bytes)
 // A new attack of the player near this creature: it can dodge.
-void fn_801C6A10(CreatureCore* self) {
+void DetectPlayerAttack__9CCreatureFv(CreatureCore* self) {
     if (self->dodgeChance > 0.0f && self->ModeId() != 6) {
         PlayerActor* player = FindPlayer(self->level, 0);
         if (player && player->attack) {
@@ -58,7 +58,7 @@ void fn_801C6A10(CreatureCore* self) {
 
 // 0x801C6BAC (512 bytes)
 // Turns toward the look point or the target.
-int fn_801C6BAC(CreatureCore* self, float time) {
+int TurnTowardsTarget__9CCreatureFf(CreatureCore* self, float time) {
     if (!lbl_802A7D04) {
         if (HasTarget(&self->target1368) && self->turnScale > 0.0f) {
             bool direct = true;
@@ -68,7 +68,7 @@ int fn_801C6BAC(CreatureCore* self, float time) {
                 point = self->pathPoint;
             }
             if (direct)
-                point = !self->hasLookPoint ? fn_801D345C(&self->target1368) : self->lookPoint;
+                point = !self->hasLookPoint ? Position__Q210CGeneralAi7CTargetCFv(&self->target1368) : self->lookPoint;
             float angle = fn_800D55A0(self, point);
             float turn = ClampAround(angle, 0.0f, self->V125() * self->speed * time);
             EditAngles(self).y += turn * self->turnScale;
@@ -82,7 +82,7 @@ int fn_801C6BAC(CreatureCore* self, float time) {
 int fn_801C6DAC(CreatureCore* self, float time) {
     ActorTarget* target = &self->target1368;
     if (!lbl_802A7D04 && FindsTarget(target) && fn_801CE118(self) != 0.0f && self->turnScale > 0.0f) {
-        Vec3 point = fn_801D345C(target);
+        Vec3 point = Position__Q210CGeneralAi7CTargetCFv(target);
         if (TargetActor(self->target1368) && IsPlayer(TargetActor(*target))) {
             float above = 0.7f;
             Vec3 top = fn_800D2BEC(TargetActor(*target));

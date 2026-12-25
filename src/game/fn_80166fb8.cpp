@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_80166fb8
 // Address: 0x80166FB8 - 0x80167070 (size 0xB8)
-// Symbol: fn_80166FB8 (fn_80166FB8)
+// Symbol: ParseProperty__13CPlayerAttackFR15CTextFileParser (ParseProperty__13CPlayerAttackFR15CTextFileParser)
 
 extern "C" {
 extern const char lbl_80276E84[];
@@ -9,7 +9,7 @@ extern const float lbl_8027705C;
 
 int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const void*);
 
-int fn_80166FB8(void* self, void* parser) {
+int ParseProperty__13CPlayerAttackFR15CTextFileParser(void* self, void* parser) {
     char* c = (char*)self;
     int r = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80276E84)) {

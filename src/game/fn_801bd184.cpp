@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801bd184
 // Address: 0x801BD184 - 0x801BD210 (size 0x8C)
-// Symbol: fn_801BD184 (fn_801BD184)
+// Symbol: AdvanceIdleMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFf (AdvanceIdleMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFf)
 
 typedef void (*VFnI)(void*, int);
 
@@ -13,7 +13,7 @@ struct VTableEntryI {
 extern "C" {
 extern const float lbl_80282D24;
 
-void fn_801BD184(void* self) {
+void AdvanceIdleMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFf(void* self) {
     char* bytes = (char*)self;
     void* physics = *(void**)(bytes + 0x144);
     int state = physics != 0 ? *(int*)((char*)physics + 4) : 0;

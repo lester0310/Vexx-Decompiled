@@ -7,13 +7,13 @@ struct Collision { int words[26]; };
 
 extern "C" {
 // 0x801E17C4 (980 bytes)
-void fn_801E17C4(Creature* self) {
+void AdvancePatrolMode__6CGhostFf(Creature* self) {
     const float shortest = 0.0001f;
     fn_801CF960(self);
     fn_800D6AB4(self, 0.0f);
     Creature* target = Player__6CLevelCFi(self->level, 0);
     if (self->countdown.expired != 0 && !(self->value1308 > 0.0f) && target->InvulnerableTime() < shortest) {
-        if (fn_801C7A98(self, self->position))
+        if (IsOutsidePatrolRange__9CCreatureCFRC7vector3(self, self->position))
             SetPosition__6CActorFRC7vector3(self, self->origin);
         if (!fn_801C80E4(self, Player__6CLevelCFi(self->level, 0))) {
             ActorBase* camera = Camera__6CLevelCFi(self->level, 0);

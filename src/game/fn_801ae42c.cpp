@@ -12,7 +12,7 @@ float x_frand__Fff(float, float);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 void fn_801CF960(void*);
 
-void fn_801AE42C(char* self) {
+void EnterRecoverMode__Q26Bosses6CMummyFv(char* self) {
     float zero = lbl_8028133C;
     float* p490 = (float*)(self + 0x490);
     float* p = (float*)(self + 0x2E8);

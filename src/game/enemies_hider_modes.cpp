@@ -5,26 +5,26 @@
 
 extern "C" {
 // 0x801DFE1C (56 bytes)
-void fn_801DFE1C(Creature* self) {
+void Setup__6CSliphFv(Creature* self) {
     fn_801C3A0C(self);
     self->flags68 |= 4096;
 }
 
 // 0x801DFE54 (204 bytes)
-void fn_801DFE54(Creature* self, int a) {
-    fn_801CD598(self, a);
+void HandleAllResourcesLoaded__6CSliphFP9CGeometry(Creature* self, int a) {
+    HandleAllResourcesLoaded__9CCreatureFP9CGeometry(self, a);
     self->flags68 |= 0x100000;
     Bounds* bounds = reinterpret_cast<Bounded*>(self)->bounds;
     if (bounds)
         bounds->scale *= 1.1f;
     RefreshCollisionGeometry__6CActorFv(self);
     self->V76(19);
-    fn_800D62B8(self, 5, fn_801DEBBC, self, 0);
-    fn_800D62B8(self, 12, fn_801DEBBC, self, 0);
+    fn_800D62B8(self, 5, HeadTrackCallBack__6CSliphFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
+    fn_800D62B8(self, 12, HeadTrackCallBack__6CSliphFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
 }
 
 // 0x801DFF20 (184 bytes)
-HiderTable* fn_801DFF20(int type, int name, int file) {
+HiderTable* __ct__6CSliphFPCcPCcPCc(int type, int name, int file) {
     return ConstructHider(static_cast<HiderTable*>(operator new(sizeof(HiderTable))), type, name, file);
 }
 
@@ -50,7 +50,7 @@ void fn_801E0048(Creature* self) {
 }
 
 // 0x801E00A8 (140 bytes)
-void fn_801E00A8(Creature* self) {
+void AdvanceIdleMode__6CSliphFf(Creature* self) {
     if (!fn_801C80E4(self, Player(self))) {
         self->V132();
     } else if (self->countdown.expired) {

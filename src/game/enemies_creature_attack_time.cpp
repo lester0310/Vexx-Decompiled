@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801C3378 (152 bytes)
-void fn_801C3378(BaseCreature* self) {
+void ExitRecoverMode__14CBoulderDasherFv(BaseCreature* self) {
     self->value1308 = self->times.attack.Pick();
     self->byte943 = 1;
 }

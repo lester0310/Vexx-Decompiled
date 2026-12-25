@@ -6,7 +6,7 @@ extern const vector3 lbl_80309FDC;
 extern const float lbl_8027A4B0;
 
 void SetCollides__6CActorFi(void*, int);
-void* fn_801E8C94(void*, vector3*, float, float);
+void* Move__12CWallClimberFffRC7vector3(void*, vector3*, float, float);
 
 struct CPlayerObjectLayout {
     char pad[0x9B4];
@@ -31,7 +31,7 @@ void* MoveActiveHandClimbing__13CPlayerObject(void* self, const vector3* pos)
     if (len < lbl_8027A4B0) {
         return 0;
     }
-    void* result = fn_801E8C94(climber, &b, pos->X, pos->Y);
+    void* result = Move__12CWallClimberFffRC7vector3(climber, &b, pos->X, pos->Y);
     SetCollides__6CActorFi(self, 1);
     return result;
 }

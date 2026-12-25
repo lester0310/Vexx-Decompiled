@@ -10,14 +10,14 @@ void fn_801E31EC() {
 }
 
 // 0x801E3218 (312 bytes)
-void fn_801E3218(Creature* self, float time) {
+void Update__10CYabuGuardFf(Creature* self, float time) {
     if (fn_801CD7E8(self)) {
         if (!self->IsDead() && Mode(self) != 5 && Mode(self) != 20 && Mode(self) != 19 && Mode(self) != 8 && Mode(self) != 7) {
             fn_801C7148(self, time);
             self->V122(time);
             self->V119();
         }
-        fn_801C4A18(self, time);
+        Update__9CCreatureFf(self, time);
     }
 }
 }

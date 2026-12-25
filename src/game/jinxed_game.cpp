@@ -284,12 +284,12 @@ void CSoundManager__PauseAll(CSoundManager*);
 void TriggerLinks__6CLevelFsP6CActorPCv(CLevel*, short, CActor*, const void*);  // CLevel::TriggerLinks
 void fn_80050484(CLevel*);
 void Clear__16CLevelEntryTasksFv(CLevelEntryTasks*);              // CLevelEntryTasks::Clear
-void fn_80158E78(CMascotSavedGame*);              // CMascotSavedGame::FillSavedGameBuffer
-void fn_80158EE0(CMascotSavedGame*);              // CMascotSavedGame::ProcessSavedGameBuffer
-void fn_80158D24(CMascotSavedGame*);              // CMascotSavedGame::FillOptionsSaveBuffer
-void fn_80158DC8(CMascotSavedGame*);              // CMascotSavedGame::ProcessOptionsSaveBuffer
-int fn_8015888C(CMascotSavedGame*);               // CMascotSavedGame::GetHeartsCollectedFromSavedGameStream
-void fn_801590EC(CMascotSavedGame*, int slot, int hearts);  // CMascotSavedGame::SetSaveGamesHeartsCollected
+void FillSavedGameBuffer__16CMascotSavedGameFv(CMascotSavedGame*);              // CMascotSavedGame::FillSavedGameBuffer
+void ProcessSavedGameBuffer__16CMascotSavedGameFv(CMascotSavedGame*);              // CMascotSavedGame::ProcessSavedGameBuffer
+void FillOptionsSaveBuffer__16CMascotSavedGameFv(CMascotSavedGame*);              // CMascotSavedGame::FillOptionsSaveBuffer
+void ProcessOptionsSaveBuffer__16CMascotSavedGameFv(CMascotSavedGame*);              // CMascotSavedGame::ProcessOptionsSaveBuffer
+int GetHeartsCollectedFromSavedGameStream__16CMascotSavedGameFv(CMascotSavedGame*);               // CMascotSavedGame::GetHeartsCollectedFromSavedGameStream
+void SetSaveGamesHeartsCollected__16CMascotSavedGameFii(CMascotSavedGame*, int slot, int hearts);  // CMascotSavedGame::SetSaveGamesHeartsCollected
 void* CMascotSavedGame__SavedGameBuffer(CMascotSavedGame*);
 void* CMascotSavedGame__OptionsSaveBuffer(CMascotSavedGame*);
 int CMascotSavedGame__GetSaveGamesHeartsCollected(CMascotSavedGame*, int slot);
@@ -318,14 +318,14 @@ CActor* Make__22CAstaniTranslatingTextPCc(const char*, const char*, const char*)
 CActor* fn_8024EFB4(const char*, const char*, const char*);
 CActor* fn_801E4220(const char*, const char*, const char*);
 CActor* CPlayerProxy____ct(const char*, const char*, const char*);
-CActor* fn_801BF570(const char*, const char*, const char*);
+CActor* Make__Q26Bosses12CMonsterYabuFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801B0078(const char*, const char*, const char*);
 CActor* fn_801AE968(const char*, const char*, const char*);
 CActor* fn_801BE6DC(const char*, const char*, const char*);
-CActor* fn_801C09A8(const char*, const char*, const char*);
+CActor* Make__Q26Bosses12CNormalYabu2FPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801B47AC(const char*, const char*, const char*);
 CActor* fn_801B55CC(const char*, const char*, const char*);
-CActor* fn_801C05CC(const char*, const char*, const char*);
+CActor* __ct__Q36Bosses12CNormalYabu216CYabuBigFireballFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801BCE1C(const char*, const char*, const char*);
 CActor* fn_801BE168(const char*, const char*, const char*);
 CActor* fn_801BE3DC(const char*, const char*, const char*);
@@ -333,32 +333,32 @@ CActor* fn_8024EFFC(const char*, const char*, const char*);
 CActor* CTracker____ct(const char*, const char*, const char*);
 CActor* fn_8024F044(const char*, const char*, const char*);
 CActor* fn_801CC97C(const char*, const char*, const char*);
-CActor* fn_801C2134(const char*, const char*, const char*);
-CActor* fn_801C2D38(const char*, const char*, const char*);
+CActor* __ct__9CBlastBugFPCcPCcPCc(const char*, const char*, const char*);
+CActor* __ct__14CBoulderDasherFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801D0048(const char*, const char*, const char*);
-CActor* fn_801D02E0(const char*, const char*, const char*);
+CActor* __ct__13CFlemblossom2FPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801D2AC0(const char*, const char*, const char*);
-CActor* fn_801D16A8(const char*, const char*, const char*);
+CActor* __ct__8CFlopperFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801D2A70(const char*, const char*, const char*);
 CActor* fn_801D4468(const char*, const char*, const char*);
-CActor* fn_801D55D8(const char*, const char*, const char*);
+CActor* __ct__11CHobbleTrodFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801D5CC8(const char*, const char*, const char*);
 CActor* fn_801D6958(const char*, const char*, const char*);
 CActor* fn_801D469C(const char*, const char*, const char*);
 CActor* fn_801D7008(const char*, const char*, const char*);
 CActor* fn_801D733C(const char*, const char*, const char*);
-CActor* fn_801D804C(const char*, const char*, const char*);
+CActor* __ct__7CPuggleFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801D9DAC(const char*, const char*, const char*);
 CActor* fn_801DBC58(const char*, const char*, const char*);
-CActor* fn_801DCC40(const char*, const char*, const char*);
+CActor* __ct__13CShadowMinionFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801DB7DC(const char*, const char*, const char*);
-CActor* fn_801DD5FC(const char*, const char*, const char*);
-CActor* fn_801DFF20(const char*, const char*, const char*);
+CActor* __ct__6CSharkFPCcPCcPCc(const char*, const char*, const char*);
+CActor* __ct__6CSliphFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801E2F9C(const char*, const char*, const char*);
 CActor* fn_801E0E24(const char*, const char*, const char*);
-CActor* fn_801E1480(const char*, const char*, const char*);
+CActor* __ct__7CTikTokFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801E2D14(const char*, const char*, const char*);
-CActor* fn_801E38C4(const char*, const char*, const char*);
+CActor* __ct__10CYabuGuardFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801E4CEC(const char*, const char*, const char*);
 CActor* __ct__9CHudProxyFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__10CLightningFPCcPCcPCc(const char*, const char*, const char*);
@@ -705,11 +705,11 @@ void CJinxedGame__AssignMemoryUnitData(CJinxedGame* self, CMemoryUnitData& data)
         } else {
             data.slot = lbl_802A78F4;
         }
-        fn_80158E78(self->savedGame);
+        FillSavedGameBuffer__16CMascotSavedGameFv(self->savedGame);
         data.buffer = CMascotSavedGame__SavedGameBuffer(self->savedGame);
         if (data.operation == 1) {
-            int hearts = fn_8015888C(self->savedGame);
-            fn_801590EC(self->savedGame, lbl_802A78F4, hearts);
+            int hearts = GetHeartsCollectedFromSavedGameStream__16CMascotSavedGameFv(self->savedGame);
+            SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, lbl_802A78F4, hearts);
         }
         if (CurrentMode() == 4 || CurrentMode() == 3) {
             char text[32];
@@ -721,7 +721,7 @@ void CJinxedGame__AssignMemoryUnitData(CJinxedGame* self, CMemoryUnitData& data)
     } else if (data.file.compare("options") == 0) {
         data.type = 1;
         data.slot = 0;
-        if (data.operation == 1) fn_80158D24(self->savedGame);
+        if (data.operation == 1) FillOptionsSaveBuffer__16CMascotSavedGameFv(self->savedGame);
         if (CurrentMode() == 4)
             data.title += "Options";
         else if (CurrentMode() == 3)
@@ -735,12 +735,12 @@ const char* lbl_802A7900 = "Hearts:";  // comes before the number of hearts in a
 // 0x80154EFC: CJinxedGame::HandleLoadDataComplete
 void fn_80154EFC(CJinxedGame* self, CMemoryUnitData& data) {
     if (data.file.compare(0, x_strlen(lbl_802A78F8), lbl_802A78F8) == 0) {
-        fn_80158EE0(self->savedGame);
+        ProcessSavedGameBuffer__16CMascotSavedGameFv(self->savedGame);
         SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, 10), lbl_802A78F4, 0, 0, 1, 0);
-        int hearts = fn_8015888C(self->savedGame);
-        fn_801590EC(self->savedGame, lbl_802A78F4, hearts);
+        int hearts = GetHeartsCollectedFromSavedGameStream__16CMascotSavedGameFv(self->savedGame);
+        SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, lbl_802A78F4, hearts);
     } else {
-        fn_80158DC8(self->savedGame);
+        ProcessOptionsSaveBuffer__16CMascotSavedGameFv(self->savedGame);
         unsigned char speakers = fn_800343CC();
         if (speakers == 0) {
             self->optionsHistory->Item(15).Set(speakers);
@@ -780,15 +780,15 @@ void HandleCheckAvailableSpaceComplete__11CJinxedGameFR15CMemoryUnitData(CJinxed
                 if (data.files[i].exists) exists = 1;
                 SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_Game->histories, lbl_80273C64, i + 2), exists, 0, 0, 1, 0);
                 if (!exists) {
-                    fn_801590EC(self->savedGame, i, -1);
+                    SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, i, -1);
                 } else if (CurrentMode() != 2) {
                     x_std::string name(data.files[i].name);
                     unsigned int position = name.rfind(lbl_802A7900, npos__Q25x_std6string);
                     if (position != npos__Q25x_std6string) {
                         int hearts = x_atoi__FPCc(name.substr(position + x_strlen(lbl_802A7900), npos__Q25x_std6string).data);
-                        fn_801590EC(self->savedGame, i, hearts);
+                        SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, i, hearts);
                     } else {
-                        fn_801590EC(self->savedGame, i, -1);
+                        SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, i, -1);
                     }
                 }
             }
@@ -1169,19 +1169,19 @@ void CJinxedGame__ResetHistories(CJinxedGame* self, int all) {
 // 0x801569DC
 void fn_801569DC(CJinxedGame* self, CMemoryUnitData& data) {
     if (data.file.compare(0, x_strlen(lbl_802A78FC), lbl_802A78FC) && CurrentMode() == 2 && self->savedGame->checking) {
-        fn_801590EC(self->savedGame, self->savedGame->checkedSlot, 0);
+        SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, self->savedGame->checkedSlot, 0);
         CMascotSavedGame__SetUpNextCheckSaveGameHeartsCollected(self->savedGame);
     }
 }
 
 // 0x80156A6C: CJinxedGame::HandleSaveDataComplete
 void HandleSaveDataComplete__11CJinxedGameFR15CMemoryUnitData(CJinxedGame* self, CMemoryUnitData& data) {
-    int hearts = fn_8015888C(self->savedGame);
-    if (data.type == 0) fn_801590EC(self->savedGame, data.slot, hearts);
+    int hearts = GetHeartsCollectedFromSavedGameStream__16CMascotSavedGameFv(self->savedGame);
+    if (data.type == 0) SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, data.slot, hearts);
 }
 
 // 0x80156ABC
-void CJinxedGame__HandleDeleteDataComplete(CJinxedGame* self, CMemoryUnitData& data) { fn_801590EC(self->savedGame, data.slot, -1); }
+void CJinxedGame__HandleDeleteDataComplete(CJinxedGame* self, CMemoryUnitData& data) { SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, data.slot, -1); }
 
 // 0x80156AE8
 void fn_80156AE8() {}
@@ -1275,14 +1275,14 @@ CActor* Make__22CAstaniTranslatingTextPCc(const char*, const char*, const char*)
 CActor* fn_8024EFB4(const char*, const char*, const char*);
 CActor* fn_801E4220(const char*, const char*, const char*);
 CActor* CPlayerProxy____ct(const char*, const char*, const char*);
-CActor* fn_801BF570(const char*, const char*, const char*);
+CActor* Make__Q26Bosses12CMonsterYabuFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801B0078(const char*, const char*, const char*);
 CActor* fn_801AE968(const char*, const char*, const char*);
 CActor* fn_801BE6DC(const char*, const char*, const char*);
-CActor* fn_801C09A8(const char*, const char*, const char*);
+CActor* Make__Q26Bosses12CNormalYabu2FPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801B47AC(const char*, const char*, const char*);
 CActor* fn_801B55CC(const char*, const char*, const char*);
-CActor* fn_801C05CC(const char*, const char*, const char*);
+CActor* __ct__Q36Bosses12CNormalYabu216CYabuBigFireballFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801BCE1C(const char*, const char*, const char*);
 CActor* fn_801BE168(const char*, const char*, const char*);
 CActor* fn_801BE3DC(const char*, const char*, const char*);
@@ -1290,32 +1290,32 @@ CActor* fn_8024EFFC(const char*, const char*, const char*);
 CActor* CTracker____ct(const char*, const char*, const char*);
 CActor* fn_8024F044(const char*, const char*, const char*);
 CActor* fn_801CC97C(const char*, const char*, const char*);
-CActor* fn_801C2134(const char*, const char*, const char*);
-CActor* fn_801C2D38(const char*, const char*, const char*);
+CActor* __ct__9CBlastBugFPCcPCcPCc(const char*, const char*, const char*);
+CActor* __ct__14CBoulderDasherFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801D0048(const char*, const char*, const char*);
-CActor* fn_801D02E0(const char*, const char*, const char*);
+CActor* __ct__13CFlemblossom2FPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801D2AC0(const char*, const char*, const char*);
-CActor* fn_801D16A8(const char*, const char*, const char*);
+CActor* __ct__8CFlopperFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801D2A70(const char*, const char*, const char*);
 CActor* fn_801D4468(const char*, const char*, const char*);
-CActor* fn_801D55D8(const char*, const char*, const char*);
+CActor* __ct__11CHobbleTrodFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801D5CC8(const char*, const char*, const char*);
 CActor* fn_801D6958(const char*, const char*, const char*);
 CActor* fn_801D469C(const char*, const char*, const char*);
 CActor* fn_801D7008(const char*, const char*, const char*);
 CActor* fn_801D733C(const char*, const char*, const char*);
-CActor* fn_801D804C(const char*, const char*, const char*);
+CActor* __ct__7CPuggleFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801D9DAC(const char*, const char*, const char*);
 CActor* fn_801DBC58(const char*, const char*, const char*);
-CActor* fn_801DCC40(const char*, const char*, const char*);
+CActor* __ct__13CShadowMinionFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801DB7DC(const char*, const char*, const char*);
-CActor* fn_801DD5FC(const char*, const char*, const char*);
-CActor* fn_801DFF20(const char*, const char*, const char*);
+CActor* __ct__6CSharkFPCcPCcPCc(const char*, const char*, const char*);
+CActor* __ct__6CSliphFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801E2F9C(const char*, const char*, const char*);
 CActor* fn_801E0E24(const char*, const char*, const char*);
-CActor* fn_801E1480(const char*, const char*, const char*);
+CActor* __ct__7CTikTokFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801E2D14(const char*, const char*, const char*);
-CActor* fn_801E38C4(const char*, const char*, const char*);
+CActor* __ct__10CYabuGuardFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801E4CEC(const char*, const char*, const char*);
 CActor* __ct__9CHudProxyFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__10CLightningFPCcPCcPCc(const char*, const char*, const char*);
@@ -1347,14 +1347,14 @@ extern const CreationInfo lbl_802734BC[] = {
     {"AsteroidBelt", fn_8024EFB4},
     {"Attachment", fn_801E4220},
     {"AutoAdmin", CPlayerProxy____ct},
-    {"Bosses: MonsterYabu", fn_801BF570},
+    {"Bosses: MonsterYabu", Make__Q26Bosses12CMonsterYabuFPCcPCcPCc},
     {"Bosses: Mummy", fn_801B0078},
     {"Bosses: MummyBall", fn_801AE968},
     {"Bosses: NormalYabu1", fn_801BE6DC},
-    {"Bosses: NormalYabu2", fn_801C09A8},
+    {"Bosses: NormalYabu2", Make__Q26Bosses12CNormalYabu2FPCcPCcPCc},
     {"Bosses: Sumo1", fn_801B47AC},
     {"Bosses: Sumo2", fn_801B55CC},
-    {"Bosses: YabuBigFireball", fn_801C05CC},
+    {"Bosses: YabuBigFireball", __ct__Q36Bosses12CNormalYabu216CYabuBigFireballFPCcPCcPCc},
     {"Bosses: YabuShadowWraith", fn_801BCE1C},
     {"Bosses: YabuShadowWraith2", fn_801BE168},
     {"Bosses: YabuSmallFireball", fn_801BE3DC},
@@ -1362,32 +1362,32 @@ extern const CreationInfo lbl_802734BC[] = {
     {"CinemaDarby", CTracker____ct},
     {"Clouds", fn_8024F044},
     {"Creature", fn_801CC97C},
-    {"Creature: BlastBug", fn_801C2134},
-    {"Creature: BoulderDasher", fn_801C2D38},
+    {"Creature: BlastBug", __ct__9CBlastBugFPCcPCcPCc},
+    {"Creature: BoulderDasher", __ct__14CBoulderDasherFPCcPCcPCc},
     {"Creature: Flemblossom1", fn_801D0048},
-    {"Creature: Flemblossom2", fn_801D02E0},
+    {"Creature: Flemblossom2", __ct__13CFlemblossom2FPCcPCcPCc},
     {"Creature: Flink", fn_801D2AC0},
-    {"Creature: Flopper", fn_801D16A8},
+    {"Creature: Flopper", __ct__8CFlopperFPCcPCcPCc},
     {"Creature: Flymbee", fn_801D2A70},
     {"Creature: GooBeast", fn_801D4468},
-    {"Creature: HobbleTrod", fn_801D55D8},
+    {"Creature: HobbleTrod", __ct__11CHobbleTrodFPCcPCcPCc},
     {"Creature: Hulk", fn_801D5CC8},
     {"Creature: Krunk", fn_801D6958},
     {"Creature: MiniGooBeast", fn_801D469C},
     {"Creature: Moddax", fn_801D7008},
     {"Creature: Podling", fn_801D733C},
-    {"Creature: Puggle", fn_801D804C},
+    {"Creature: Puggle", __ct__7CPuggleFPCcPCcPCc},
     {"Creature: Rex", fn_801D9DAC},
     {"Creature: ShadowCreep", fn_801DBC58},
-    {"Creature: ShadowMinion", fn_801DCC40},
+    {"Creature: ShadowMinion", __ct__13CShadowMinionFPCcPCcPCc},
     {"Creature: ShadowWraith", fn_801DB7DC},
-    {"Creature: Shark", fn_801DD5FC},
-    {"Creature: Sliph", fn_801DFF20},
+    {"Creature: Shark", __ct__6CSharkFPCcPCcPCc},
+    {"Creature: Sliph", __ct__6CSliphFPCcPCcPCc},
     {"Creature: Snicker", fn_801E2F9C},
     {"Creature: Snuffle", fn_801E0E24},
-    {"Creature: TikTok", fn_801E1480},
+    {"Creature: TikTok", __ct__7CTikTokFPCcPCcPCc},
     {"Creature: Whisper", fn_801E2D14},
-    {"Creature: YabuGuard", fn_801E38C4},
+    {"Creature: YabuGuard", __ct__10CYabuGuardFPCcPCcPCc},
     {"Generator", fn_801E4CEC},
     {"Hud proxy", __ct__9CHudProxyFPCcPCcPCc},
     {"Lightning", Make__10CLightningFPCcPCcPCc},

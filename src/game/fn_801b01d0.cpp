@@ -3,7 +3,7 @@
 // Symbol: fn_801B01D0 (fn_801B01D0)
 
 extern "C" {
-void fn_801C9754(void*, void*);
+void HandleDamage__9CCreatureFR11CDamageInfoi(void*, void*);
 extern const float lbl_802815E0;
 
 struct StructB {
@@ -32,6 +32,6 @@ void fn_801B01D0(void* self, StructA* arg) {
     if (r0 == 0) {
         arg->val = lbl_802815E0;
     }
-    fn_801C9754(self, arg);
+    HandleDamage__9CCreatureFR11CDamageInfoi(self, arg);
 }
 }

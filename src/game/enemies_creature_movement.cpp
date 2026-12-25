@@ -6,7 +6,7 @@
 extern "C" {
 // 0x801C7020 (296 bytes)
 // Turns toward the player.
-int fn_801C7020(CreatureCore* self, float time) {
+int TurnTowardsPlayer__9CCreatureFf(CreatureCore* self, float time) {
     ActorBase* player = FindPlayer(self->level, 0);
     if (player) {
         Vec3 point = player->position;
@@ -22,7 +22,7 @@ int fn_801C7020(CreatureCore* self, float time) {
 int fn_801C7148(CreatureCore* self, float time) {
     ActorTarget* target = &self->target;
     if (!lbl_802A7D04 && FindsTarget(target) && self->scale904 > 0.0f) {
-        Vec3 point = !self->hasLookPoint ? fn_801D345C(target) : self->lookPoint;
+        Vec3 point = !self->hasLookPoint ? Position__Q210CGeneralAi7CTargetCFv(target) : self->lookPoint;
         if (self->Setting(64)) {
             NavData* nav = *(NavData**)((char*)self->level + 260);
             if (nav) {
@@ -78,7 +78,7 @@ void fn_801C75D8(CreatureCore* self) {
     NavData* nav = *(NavData**)((char*)self->level + 260);
     int node = GetClosestNode__8CNavDataCFRC7vector3(nav, self->position);
     if (node == self->node)
-        self->pathPoint = fn_801D345C(&self->target);
+        self->pathPoint = Position__Q210CGeneralAi7CTargetCFv(&self->target);
     else if (self->path[0] != -1 && self->lastNode == self->node) {
         NavNode* next = GetNode(nav, self->path[0]);
         self->pathPoint = NodePosition(next);
@@ -122,7 +122,7 @@ float fn_801C7760(CreatureCore* self) {
 
 // 0x801C78E4 (436 bytes)
 // Is the target near enough?
-int fn_801C78E4(CreatureCore* self, float scale) {
+int TargetIsWithinAttackRange__9CCreatureCFf(CreatureCore* self, float scale) {
     bool near = false;
     if (HasTarget(&self->target1312)) {
         float reach = self->reach864;
@@ -138,7 +138,7 @@ int fn_801C78E4(CreatureCore* self, float scale) {
 
 // 0x801C7A98 (560 bytes)
 // Is a point outside the home range?
-int fn_801C7A98(CreatureCore* self, const Vec3& point) {
+int IsOutsidePatrolRange__9CCreatureCFRC7vector3(CreatureCore* self, const Vec3& point) {
     bool walks = false;
     float reach = HomeReach(self);
     if (!self->animation || !AnimationHas(self->animation, 0xA0))
@@ -157,7 +157,7 @@ int fn_801C7A98(CreatureCore* self, const Vec3& point) {
 
 // 0x801C7CC8 (448 bytes)
 // Picks a random point in the home range to walk to and to look at.
-void fn_801C7CC8(CreatureCore* self) {
+void PickNewPatrolTarget__9CCreatureFPC7vector3(CreatureCore* self) {
     const float most = 0.99f;
     float reach = HomeReach(self) * x_frand__Fff(0.0f, most);
     float height = HomeHeight(self);
@@ -171,7 +171,7 @@ void fn_801C7CC8(CreatureCore* self) {
             point.y += height * x_frand__Fff(-1.0f, 1.0f);
         const Vec3& origin = self->origin;
         Add(point, origin);
-        if (fn_801C7A98(self, point))
+        if (IsOutsidePatrolRange__9CCreatureCFRC7vector3(self, point))
             point = origin;
     }
     const Vec3& goal = point;
@@ -198,12 +198,12 @@ void sym_CCreature_PickNewRetreatTarget(CreatureCore* self) {
     goal.x = goal.x * self->retreatDistance + position.x;
     goal.z = goal.z * self->retreatDistance + position.z;
     goal.y = self->origin.y;
-    fn_801CF8C8(self, goal);
+    SetTargets__10CGeneralAiFRC7vector3(self, goal);
 }
 
 // 0x801C7FD0 (276 bytes)
 // Must the creature give up the chase and go home?
-int fn_801C7FD0(CreatureCore* self, ActorBase* other) {
+int IgnoresTargetOutsideLeashRange__9CCreatureCFRC6CActor(CreatureCore* self, ActorBase* other) {
     const Vec3& point = other->position;
     bool leave = self->range.reach > 0.0f;
     float away = FlatDistance(self, point);
@@ -231,7 +231,7 @@ int fn_801C80E4(CreatureCore* self, ActorBase* other) {
 }
 
 // 0x801C8264 (260 bytes)
-void fn_801C8264(CreatureCore* self) {
+void HandleCollisionWithPlayer__9CCreatureFR6CActorRC10CCollision(CreatureCore* self) {
     switch (self->ModeId()) {
     case 4:
         self->V109();

@@ -56,7 +56,7 @@ int fn_801CFAA4(CSimpleAnimations** self, int actor, int animation, float speed,
 }
 
 // 0x801CFB68 (344 bytes)
-void fn_801CFB68(Creature* self, Projectile* projectile) {
+void HandleSpawnedActor__13CFlemblossom1FR6CActor(Creature* self, Projectile* projectile) {
     HandleSpawnedActor__6CActorFR6CActor(self, projectile);
     if (!x_strcmp__FPCcT0(projectile->name, "flemshot")) {
         float gravity = -Gravity(projectile) * self->level->gravity;

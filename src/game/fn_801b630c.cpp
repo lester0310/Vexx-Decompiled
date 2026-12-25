@@ -4,13 +4,13 @@ extern const float lbl_802820F8;
 extern const float lbl_802820FC;
 extern const float lbl_802831A4;
 void *Player__6CLevelCFi(void *level, int index);
-int fn_801CC82C(void *self, float arg);
+int HasReachedMoveTarget__10CGeneralAiCFf(void *self, float arg);
 inline static int HasPtr(const void *p)
 {
   return p != 0;
 }
 
-void fn_801B630C(char *self)
+void AdvancePatrolMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFf(char *self)
 {
   int new_var;
   float zero = lbl_802820F8;
@@ -41,7 +41,7 @@ void fn_801B630C(char *self)
       return;
     }
   }
-  if (fn_801CC82C(self, lbl_802831A4) != 0)
+  if (HasReachedMoveTarget__10CGeneralAiCFf(self, lbl_802831A4) != 0)
   {
     typedef void (*VFn)(void *, int);
     char *vt = *((char **) (self + 0x260));

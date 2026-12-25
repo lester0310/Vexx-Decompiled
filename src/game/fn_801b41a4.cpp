@@ -4,7 +4,7 @@ struct Sub {
 };
 
 extern "C" {
-void fn_801B1C18(void*, int, void*);
+void EndRound__Q26Bosses5CSumoFii(void*, int, void*);
 
 void fn_801B41A4(void* self) {
     if (*(unsigned char*)((char*)self + 0x6c) != 0) {
@@ -14,7 +14,7 @@ void fn_801B41A4(void* self) {
         VFunc1 fn1 = *(VFunc1*)((char*)vtbl + 0x6ac);
         void* res = fn1((char*)self + off1);
 
-        fn_801B1C18(self, 1, res);
+        EndRound__Q26Bosses5CSumoFii(self, 1, res);
 
         Sub* sub = *(Sub**)((char*)self + 0x144);
         bool has = (sub != 0);

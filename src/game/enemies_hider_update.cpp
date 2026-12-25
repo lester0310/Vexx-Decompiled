@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801DE720 (644 bytes)
-void fn_801DE720(Hider* self, float time) {
+void Update__6CSliphFf(Hider* self, float time) {
     if (!fn_801CD7E8(self))
         return;
     self->V118();
@@ -23,6 +23,6 @@ void fn_801DE720(Hider* self, float time) {
         fn_801D3518(&self->target1368, Player(self));
         self->V122(time);
     }
-    fn_801C4A18(self, time);
+    Update__9CCreatureFf(self, time);
 }
 }

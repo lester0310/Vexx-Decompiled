@@ -42,12 +42,12 @@ void fn_801C11B0(Electricute* self, float time) {
                 }
             }
         } else {
-            fn_801C1864(self);
+            AttemptToFormCircuit__9CBlastBugFv(self);
         }
         if (self->ModeId() != 5)
             fn_801C7148(self, time);
         self->V122(time);
-        fn_801C4A18(self, time);
+        Update__9CCreatureFf(self, time);
     }
 }
 }

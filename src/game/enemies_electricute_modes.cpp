@@ -14,7 +14,7 @@ void fn_801C20CC(ElectricuteTable* self, int flags) {
 }
 
 // 0x801C2134 (172 bytes)
-ElectricuteTable* fn_801C2134(int type, int name, int file) {
+ElectricuteTable* __ct__9CBlastBugFPCcPCcPCc(int type, int name, int file) {
     ElectricuteTable* self = static_cast<ElectricuteTable*>(operator new(1456));
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
     self->table = lbl_802C0D90;
@@ -51,7 +51,7 @@ void fn_801C2228(Electricute* self, int entering) {
 }
 
 // 0x801C22A4 (100 bytes)
-void fn_801C22A4(Electricute* self) {
+void End__9CCreatureFv(Electricute* self) {
     if (IsSet(self->partner))
         fn_801C2638(self);
     removeActor(Electricutes(self->level), self);
@@ -79,8 +79,8 @@ const char* fn_801C237C() {
 }
 
 // 0x801C2388 (156 bytes)
-int fn_801C2388(Electricute* self) {
-    if (fn_801CE170(self)) {
+int IsOutsideLeashRange__9CBlastBugCFv(Electricute* self) {
+    if (IsOutsideLeashRange__9CCreatureCFv(self)) {
         const ActorPtr& partner = self->partner;
         if (IsSet(partner))
             return static_cast<Creature*>(__cl__Ct8safe_ptr1Z6CActor(&partner))->V143(&__rf__17safe_ptrCFv(&partner)->Position());
@@ -161,7 +161,7 @@ void fn_801C2714(Electricute* self, float time) {
 
 // 0x801C278C (60 bytes)
 void fn_801C278C(Creature* self) {
-    fn_801CF280(self);
+    EnterDieMode__9CCreatureFv(self);
     removeActor(Electricutes(self->level), self);
 }
 }

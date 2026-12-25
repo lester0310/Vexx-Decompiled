@@ -6,7 +6,7 @@
 extern "C" {
 // 0x801D40BC (316 bytes)
 // The small one lives for a limited time; then a big one takes its place.
-void fn_801D40BC(MiniGooBeast* self, float time) {
+void Update__13CMiniGooBeastFf(MiniGooBeast* self, float time) {
     if (!fn_801CD7E8(self))
         return;
     if (Player(self)) {
@@ -16,7 +16,7 @@ void fn_801D40BC(MiniGooBeast* self, float time) {
         } else {
             fn_801C7148(self, time);
             self->V122(time);
-            fn_801C4A18(self, time);
+            Update__9CCreatureFf(self, time);
         }
     }
     self->lifeTime -= time;
@@ -28,23 +28,23 @@ void fn_801D40BC(MiniGooBeast* self, float time) {
 }
 
 // 0x801D41F8 (12 bytes)
-const void* fn_801D41F8() {
+const void* ModeTable__13CBaseGooBeastCFv() {
     return lbl_80284BA4;
 }
 
 // 0x801D4204 (12 bytes)
-const void* fn_801D4204() {
+const void* ModeHierarchy__13CBaseGooBeastCFv() {
     return lbl_80284B9C;
 }
 
 // 0x801D4210 (48 bytes)
-void fn_801D4210(GooBeastTable* self, int) {
+void __dt__13CBaseGooBeastFv(GooBeastTable* self, int) {
     self->table = lbl_802C5D70;
-    fn_801C3900(reinterpret_cast<CreatureTable*>(self));
+    __dt__9CCreatureFv(reinterpret_cast<CreatureTable*>(self));
 }
 
 // 0x801D4240 (148 bytes)
-void fn_801D4240(GooBeast* self) {
+void Setup__13CBaseGooBeastFv(GooBeast* self) {
     PrepareGooBeast(self);
 }
 
@@ -58,36 +58,36 @@ void fn_801D42D4(Creature* self, float time) {
     } else {
         fn_801C7148(self, time);
         self->V122(time);
-        fn_801C4A18(self, time);
+        Update__9CCreatureFf(self, time);
     }
 }
 
 // 0x801D437C (96 bytes)
-void fn_801D437C(Creature* self, int a) {
-    fn_801CD598(self, a);
-    fn_800D62B8(self, 9, fn_801D35AC, self, 0);
+void HandleAllResourcesLoaded__13CBaseGooBeastFP9CGeometry(Creature* self, int a) {
+    HandleAllResourcesLoaded__9CCreatureFP9CGeometry(self, a);
+    fn_800D62B8(self, 9, HeadTrackCallBack__13CBaseGooBeastFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
     self->V127();
 }
 
 // 0x801D43DC (68 bytes)
-void fn_801D43DC(Creature* self) {
+void AdvanceDieMode__13CBaseGooBeastFf(Creature* self) {
     if (self->animationDone)
         self->V55();
 }
 
 // 0x801D4420 (12 bytes)
-const void* fn_801D4420() {
+const void* ModeTable__9CGooBeastCFv() {
     return lbl_80284BE4;
 }
 
 // 0x801D442C (12 bytes)
-const void* fn_801D442C() {
+const void* ModeHierarchy__9CGooBeastCFv() {
     return lbl_80284BDC;
 }
 
 // 0x801D4438 (48 bytes)
-void fn_801D4438(GooBeastTable* self, int) {
+void __dt__9CGooBeastFv(GooBeastTable* self, int) {
     self->table = lbl_802C5D70;
-    fn_801C3900(reinterpret_cast<CreatureTable*>(self));
+    __dt__9CCreatureFv(reinterpret_cast<CreatureTable*>(self));
 }
 }

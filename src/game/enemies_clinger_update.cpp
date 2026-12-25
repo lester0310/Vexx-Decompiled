@@ -6,7 +6,7 @@
 extern "C" {
 // 0x801D4A14 (1044 bytes)
 // Clings to the player when it is near enough, and lets go when the two get apart.
-void fn_801D4A14(Clinger* self, float time) {
+void Update__11CHobbleTrodFf(Clinger* self, float time) {
     if (!fn_801CD7E8(self))
         return;
     if (!self->waits)
@@ -43,7 +43,7 @@ void fn_801D4A14(Clinger* self, float time) {
     }
     fn_801C7148(self, time);
     self->V122(time);
-    fn_801C4A18(self, time);
+    Update__9CCreatureFf(self, time);
     if (IsSet(self->joint))
         AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
 }

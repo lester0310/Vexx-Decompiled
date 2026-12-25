@@ -9,9 +9,9 @@ int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z
 void* fn_800D5BB0(void*, int);
 int x_strcmp__FPCcT0(const char*, const char*);
 int fn_801C7148(void*, float);
-void fn_801C4A18(void*, float);
+void Update__9CCreatureFf(void*, float);
 
-void fn_801AE064(void* self, float dt) {
+void Update__Q26Bosses6CMummyFf(void* self, float dt) {
     char pad[3];
     (void)pad;
 
@@ -71,6 +71,6 @@ void fn_801AE064(void* self, float dt) {
     vfunc(p + offset, dt);
 
     fn_801C7148(self, dt);
-    fn_801C4A18(self, dt);
+    Update__9CCreatureFf(self, dt);
 }
 }

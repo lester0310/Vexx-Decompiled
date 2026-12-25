@@ -5,27 +5,27 @@
 
 extern "C" {
 // 0x801E8140 (244 bytes)
-void fn_801E8140(CCountdownDisplay* self, float dt) {
+void Update__17CCountdownDisplayFf(CCountdownDisplay* self, float dt) {
     if (!self->isPaused && self->state == 1) {
         bool countsDown = self->CountsDown();
         self->time -= dt * self->rate;
         if (countsDown && self->time < 0.0f) {
             self->time = 0.0f;
-            fn_801E8308(self);
+            HandleCountdownExpiration__17CCountdownDisplayFv(self);
         } else if (!countsDown && self->startTime > 0.0f && self->time > self->startTime) {
             self->time = self->startTime;
-            fn_801E83B8(self);
+            HandleCountupExpiration__17CCountdownDisplayFv(self);
         }
     }
     if (self->HasSprite())
-        fn_801E6E58(&self->slide, dt);
+        Update__Q217CCountdownDisplay17CSlideInBehaviourFf(&self->slide, dt);
     fn_801E7350(self, dt);
 }
 
 // 0x801E8234 (212 bytes)
 void sym_CCountdownDisplay_Render(CCountdownDisplay* self) {
     char text[24];
-    fn_801E7D68(self);
+    RenderSprite__17CCountdownDisplayFv(self);
     int number = sym_CCountdownDisplay_BuildText(self, text);
     if (number != self->shown) {
         self->shown = number;
@@ -37,6 +37,6 @@ void sym_CCountdownDisplay_Render(CCountdownDisplay* self) {
         }
     }
     if (self->alpha > 0.0f)
-        fn_801E7924(self, text);
+        RenderText__17CCountdownDisplayFPCc(self, text);
 }
 }

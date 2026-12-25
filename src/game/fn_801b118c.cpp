@@ -2,7 +2,7 @@ extern const char lbl_80273BF4[];
 
 extern "C" {
 extern void* _g_JinxedGame;
-void fn_801B1C18(void*, int, int);
+void EndRound__Q26Bosses5CSumoFii(void*, int, int);
 int FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, int, int, int, int, int, int);
 void End__6CActorFv(void*);
@@ -13,14 +13,14 @@ static inline void ResetHist(unsigned short id) {
     SetHistoryItem__5CGameFUiiiiiP6CLevel(game, item, 0, 0, 0, 1, 0);
 }
 
-void fn_801B118C(void* actor) {
+void End__Q26Bosses5CSumoFv(void* actor) {
     int type = 0;
     void* p = *(void**)((char*)actor + 0x144);
     if (p != 0) {
         type = *(int*)p;
     }
     if (type == 0x17) {
-        fn_801B1C18(actor, 0, 1);
+        EndRound__Q26Bosses5CSumoFii(actor, 0, 1);
     }
 
     ResetHist(0x35);

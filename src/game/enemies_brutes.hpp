@@ -34,12 +34,12 @@ int sym_CGeneralAi_CTarget_operator(const ActorTarget*);
 int fn_801C5C48(Creature*);
 void fn_801C693C(Creature*);
 void fn_801CA790(Creature*);
-void fn_801CAAA4(Creature*);
-void fn_801CE960(Creature*);
-void fn_801CE968(Creature*, float);
-void fn_801CECE0(Creature*);
+void EnterApproachMode__9CCreatureFv(Creature*);
+void ExitAlertMode__9CCreatureFv(Creature*);
+void AdvanceApproachMode__9CCreatureFf(Creature*, float);
+void ExitStunFarMode__9CCreatureFv(Creature*);
 void fn_801D5494(int, unsigned short);
-BruteTable* fn_801D5D28(BruteTable*, int, int, int);
+BruteTable* __ct__5CHulkFPCcPCcPCc(BruteTable*, int, int, int);
 void fn_801D68E8(int, int);
 }
 

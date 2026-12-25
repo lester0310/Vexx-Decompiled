@@ -165,13 +165,13 @@ PlayerActor* FindPlayer(Level*, int) __asm__("Player__6CLevelCFi");
 ActorBase* __cl__Ct8safe_ptr1Z6CActor(const ActorPtr*);
 ActorBase* __rf__17safe_ptrCFv(const ActorPtr*);
 int FindsTarget(const ActorTarget*) __asm__("sym_CGeneralAi_CTarget_operator");
-const Vec3& fn_801D345C(ActorTarget*);
+const Vec3& Position__Q210CGeneralAi7CTargetCFv(ActorTarget*);
 void fn_801D3518(ActorTarget*, ActorBase*);
 void fn_801D3550(ActorTarget*, const Vec3&);
-int fn_801CC82C(CreatureCore*, float);
+int HasReachedMoveTarget__10CGeneralAiCFf(CreatureCore*, float);
 float fn_801CC9C4(CreatureCore*);
 float fn_801CE118(CreatureCore*);
-void fn_801CF8C8(CreatureCore*, const Vec3&);
+void SetTargets__10CGeneralAiFRC7vector3(CreatureCore*, const Vec3&);
 int fn_801CF9AC(CreatureCore*, float);
 float fn_800D55A0(const ActorBase*, const Vec3&);
 float fn_800D56D0(const ActorBase*, const Vec3&);
@@ -198,7 +198,7 @@ void FillPathfindList__8CNavDataFPii(NavData*, int*, int);
 
 void SetHealth__6CActorFfii(ActorBase*, int, int, float);
 float fn_80196D34(PlayerActor*);
-void fn_801CE478(CreatureCore*, PlayerActor*);
+void BounceAndDamage__9CCreatureFR6CActor(CreatureCore*, PlayerActor*);
 void fn_8019945C(PlayerActor*, const Vec3&, int, float);
 extern const int lbl_802A7D00;      // type of CCreature
 extern const Vec3 lbl_80309FAC, m_ZeroVector__6CActor;
@@ -207,14 +207,14 @@ int IsDerived(const void*, const void*)
     __asm__("dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type");
 void HandleCollision(ActorBase*, ActorBase*, Contact*, void*)
     __asm__("HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse");
-int fn_80167288(void*, AttackHit&, ActorBase*, const Vec3&, ActorBase*);
+int FindAttack__20CRecentPlayerAttacksCFR10CCollisionRC6CActorRC7vector3RC6CActor(void*, AttackHit&, ActorBase*, const Vec3&, ActorBase*);
 int fn_801C9B84(CreatureCore*);
 int fn_801C9C04(CreatureCore*, Vec3&, int, int, Contact*, int);
-void fn_801C9D88(CreatureCore*, const Vec3&, Vec3&);
+void HandleCliffAhead__9CCreatureFRC7vector3RC7vector3(CreatureCore*, const Vec3&, Vec3&);
 Vec3 ForwardInWorld__6CActorCFv(const ActorBase*);
 void fn_801C75D8(CreatureCore*);
 float fn_801C7760(CreatureCore*);
-int fn_801C7A98(CreatureCore*, const Vec3&);
+int IsOutsidePatrolRange__9CCreatureCFRC7vector3(CreatureCore*, const Vec3&);
 int fn_801C80E4(CreatureCore*, ActorBase*);
 }
 
@@ -402,14 +402,14 @@ inline float ActorDistanceSquared(const ActorBase* a, const Vec3& b) { return di
 inline float TargetDistanceSquared(CreatureCore* self) {
     float away;
     if (self->InWater())
-        away = ActorDistanceSquared(self, fn_801D345C(&self->target1312));
+        away = ActorDistanceSquared(self, Position__Q210CGeneralAi7CTargetCFv(&self->target1312));
     else
-        away = FlatDistance(self, fn_801D345C(&self->target1312));
+        away = FlatDistance(self, Position__Q210CGeneralAi7CTargetCFv(&self->target1312));
     return away;
 }
 inline float TargetHeight(CreatureCore* self, const ActorBase* actor, float height) {
     if (!actor)
-        return fn_801D345C(&self->target1312).y + height;
+        return Position__Q210CGeneralAi7CTargetCFv(&self->target1312).y + height;
     return fn_800D2BEC(actor).y + height;
 }
 

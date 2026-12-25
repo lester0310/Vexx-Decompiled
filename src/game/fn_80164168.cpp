@@ -231,9 +231,9 @@ int ClosestPartWhichIntersectsSphere__6CActorCFR7vector3RC7vector3fUi(const CAct
 // CActor::FindClosestBlockingCollisionFromSphere, with a mask
 int FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3fUi(const CActor*, CCollision&, const vector3& start, const vector3& delta, float radius, u32 mask);
 // CPlayerAttack::ApplyPlayerAttack for one actor
-void fn_8016527C(const CPlayerAttack*, CActor*, const vector3& hit, int bone, CPlayerObject*);
+void ApplyPlayerAttack__13CPlayerAttackCFR6CActorRC7vector3iR13CPlayerObject(const CPlayerAttack*, CActor*, const vector3& hit, int bone, CPlayerObject*);
 // CPlayerAttack::BouncePlayerBack
-void fn_80165FB0(const CPlayerAttack*, CPlayerObject*, const vector3&);
+void BouncePlayerBack__13CPlayerAttackCFR13CPlayerObjectRC7vector3(const CPlayerAttack*, CPlayerObject*, const vector3&);
 // CRecentPlayerAttacks::Add, Find and FindLastObstacleCheck
 void fn_801671CC(CRecentPlayerAttacks*, CPlayerObject*, const CPlayerAttack*, int index, const vector3& local, const vector3& world);
 CRecentAttack* fn_80167398(CRecentPlayerAttacks*, int index);
@@ -260,7 +260,7 @@ static inline CCreature* CreatureCast(CActor* actor) {
     return actor && IsKindOf<&lbl_802A7D00>(actor) ? (CCreature*)actor : 0;
 }
 
-extern "C" void fn_80164168(const CPlayerAttack* self, const vector3& position, CPlayerObject* player, int index) {
+extern "C" void ApplyPlayerAttack__13CPlayerAttackCFRC7vector3R13CPlayerObjecti(const CPlayerAttack* self, const vector3& position, CPlayerObject* player, int index) {
     CLevel* level = player->m_pLevel;
     float radius = self->m_Radius != 0.0f ? self->m_Radius : 0.5f;
     CBox box;
@@ -298,7 +298,7 @@ extern "C" void fn_80164168(const CPlayerAttack* self, const vector3& position, 
             if (IsDebugOn()) {
                 xcolor color(255, 255, 255, 255);
             }
-            fn_8016527C(self, actor, hit, bone, player);
+            ApplyPlayerAttack__13CPlayerAttackCFR6CActorRC7vector3iR13CPlayerObject(self, actor, hit, bone, player);
         }
 
         if (self->m_ObstacleRadius > 0.0f) {
@@ -332,7 +332,7 @@ extern "C" void fn_80164168(const CPlayerAttack* self, const vector3& position, 
                     if (IsDebugOn()) {
                         xcolor color(255, 255, 255, 255);
                     }
-                    fn_80165FB0(self, player, WorldPosition__6CActorCFRC7vector3(player, vector3(0.0f, 0.0f, -1.0f)));
+                    BouncePlayerBack__13CPlayerAttackCFR13CPlayerObjectRC7vector3(self, player, WorldPosition__6CActorCFRC7vector3(player, vector3(0.0f, 0.0f, -1.0f)));
                     HitEvent event(self->m_Id, 0, 0, 1);
                     CCollision* previous = level->m_pCollision;
                     level->m_pCollision = &collision;
@@ -368,7 +368,7 @@ extern "C" void fn_80164168(const CPlayerAttack* self, const vector3& position, 
             if (IsDebugOn()) {
                 xcolor color(255, 255, 255, 255);
             }
-            fn_8016527C(self, actor, hit, bone, player);
+            ApplyPlayerAttack__13CPlayerAttackCFR6CActorRC7vector3iR13CPlayerObject(self, actor, hit, bone, player);
         }
         if (index >= 0)
             fn_801671CC(&player->m_RecentAttacks, player, self, index, LocalPosition__6CActorCFRC7vector3(player, position), position);
@@ -396,7 +396,7 @@ extern "C" void fn_80164168(const CPlayerAttack* self, const vector3& position, 
                 if (IsDebugOn()) {
                     xcolor color(255, 255, 255, 255);
                 }
-                fn_8016527C(self, actor, collision.m_Position, collision.m_Bone, player);
+                ApplyPlayerAttack__13CPlayerAttackCFR6CActorRC7vector3iR13CPlayerObject(self, actor, collision.m_Position, collision.m_Bone, player);
             }
         }
         if (self->m_ObstacleRadius > 0.0f) {
@@ -415,7 +415,7 @@ extern "C" void fn_80164168(const CPlayerAttack* self, const vector3& position, 
                 if (FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3f(
                         actor, collision, start, delta, self->m_ObstacleRadius)) {
                     blocked = 1;
-                    fn_80165FB0(self, player, WorldPosition__6CActorCFRC7vector3(player, vector3(0.0f, 0.0f, -1.0f)));
+                    BouncePlayerBack__13CPlayerAttackCFR13CPlayerObjectRC7vector3(self, player, WorldPosition__6CActorCFRC7vector3(player, vector3(0.0f, 0.0f, -1.0f)));
                 }
             }
         }

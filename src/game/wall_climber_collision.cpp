@@ -26,24 +26,24 @@ inline void EndCountup(CCountdownDisplay* self) {
 }
 
 // 0x801E8308 (176 bytes)
-void fn_801E8308(CCountdownDisplay* self) {
+void HandleCountdownExpiration__17CCountdownDisplayFv(CCountdownDisplay* self) {
     EndCountdown(self);
 }
 
 // 0x801E83B8 (176 bytes)
-void fn_801E83B8(CCountdownDisplay* self) {
+void HandleCountupExpiration__17CCountdownDisplayFv(CCountdownDisplay* self) {
     EndCountup(self);
 }
 
 // 0x801E8468 (88 bytes)
-void fn_801E8468(CCountdownDisplay* self) {
+void AddToGlobalList__17CCountdownDisplayFP17CCountdownDisplay(CCountdownDisplay* self) {
     if (!lbl_802A7E28)
         lbl_802A7E28 = new CCountdownList(Allocator());
     lbl_802A7E28->Add(self);
 }
 
 // 0x801E84C0 (156 bytes)
-CCountdownDisplay* fn_801E84C0(const char* name, const CLevel* level) {
+CCountdownDisplay* Find__17CCountdownDisplayFPCcPC6CLevel(const char* name, const CLevel* level) {
     CCountdownDisplay* found = 0;
     if (lbl_802A7E28) {
         for (CCountdownDisplay** item = lbl_802A7E28->first; !found && item != lbl_802A7E28->last; ++item) {
@@ -57,7 +57,7 @@ CCountdownDisplay* fn_801E84C0(const char* name, const CLevel* level) {
 
 void fn_801E8638(CCountdownDisplay*);
 // 0x801E855C (220 bytes)
-void fn_801E855C(const char* name, const CLevel* level) {
+void Kill__17CCountdownDisplayFPCcPC6CLevel(const char* name, const CLevel* level) {
     if (lbl_802A7E28) {
         CCountdownDisplay** item = lbl_802A7E28->first;
         const bool all = name == 0;
@@ -83,12 +83,12 @@ void fn_801E8638(CCountdownDisplay* self) {
 }
 
 // 0x801E86C4 (8 bytes)
-void fn_801E86C4(CCountdownDisplay* self, float startTime) {
+void SetStartTime__17CCountdownDisplayFf(CCountdownDisplay* self, float startTime) {
     self->startTime = startTime;
 }
 
 // 0x801E86CC (8 bytes)
-void fn_801E86CC(CCountdownDisplay* self, int isPaused) {
+void Pause__17CCountdownDisplayFi(CCountdownDisplay* self, int isPaused) {
     self->isPaused = isPaused;
 }
 

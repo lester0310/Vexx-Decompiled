@@ -22,11 +22,11 @@ const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float& a, const float& b);
 void* Player__6CLevelCFi(void* level, int index);
 void fn_801D3518(void* sub, void* player);
 float x_1oversqrt__Ff(float x);
-int fn_801CD650(void* self, const Vec3* dir, float a, float b, float c, float d);
-int fn_801B9E0C(void* self);
-void fn_801C43E4(void* self);
+int CliffCheckSphereCast__9CCreatureCFRC7vector3ffff(void* self, const Vec3* dir, float a, float b, float c, float d);
+int AttemptAttack__Q26Bosses12CMonsterYabuFv(void* self);
+void FlankTarget__9CCreatureFv(void* self);
 
-void fn_801BA544(char* self, float dt) {
+void AdvanceFlankMode__Q26Bosses12CMonsterYabuFf(char* self, float dt) {
     Vec3 dir;
     float t = *(float*)(self + 0x698) + dt;
     *(float*)(self + 0x698) = t;
@@ -76,9 +76,9 @@ void fn_801BA544(char* self, float dt) {
             d->z = z;
         }
 
-        if (fn_801CD650(self, &dir, *pa, *pZero, *pc, *pZero) == 0) {
-            if (fn_801B9E0C(self) == 0) {
-                fn_801C43E4(self);
+        if (CliffCheckSphereCast__9CCreatureCFRC7vector3ffff(self, &dir, *pa, *pZero, *pc, *pZero) == 0) {
+            if (AttemptAttack__Q26Bosses12CMonsterYabuFv(self) == 0) {
+                FlankTarget__9CCreatureFv(self);
             }
         } else {
             *(float*)(self + 0x698) = lbl_80282A08;

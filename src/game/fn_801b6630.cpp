@@ -17,7 +17,7 @@ float x_frand__Fff(float lo, float hi);
 void x_sincos__FfRfRf(float angle, float& s, float& c);
 void fn_801D3550(void* sub, const Vec3* vec);
 
-void fn_801B6630(char* self) {
+void EnterFlankMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFv(char* self) {
     char* player = (char*)Player__6CLevelCFi(*(void**)(self + 0x58), 0);
     const float* pZero = &lbl_80282120;
     const float* epsilon = &lbl_80282124;

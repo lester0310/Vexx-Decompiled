@@ -5,7 +5,7 @@ void* __cl__Ct8safe_ptr1Z6CActor(void*);
 float SignedDistanceToBoundary__7CRegionCFRC7vector3(void*, void*);
 void CCreature_SetMode_safe(void*, int);
 
-void fn_801B37B8(char* self, int mode) {
+void SetMode__Q26Bosses5CSumoFi(char* self, int mode) {
     if (mode == 22) {
         int m = 0;
         int* p = *(int**)(self + 0x144);

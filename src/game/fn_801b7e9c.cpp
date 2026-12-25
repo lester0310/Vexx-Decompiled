@@ -17,7 +17,7 @@ static inline int ReadMode(const int* m, int isNull) {
     return v;
 }
 
-void fn_801B7E9C(char* self, float dt) {
+void Update__Q26Bosses12CNormalYabu1Ff(char* self, float dt) {
     struct {
         float tmp;
         float pad[2];

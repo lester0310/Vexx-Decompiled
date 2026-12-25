@@ -11,7 +11,7 @@ void fn_801E1D64(Creature* self, float time) {
         if (Mode(self) == 19) {
             ChangeAngles(self).z = Approach(CurrentAngles(self).z, 0.0f, time * 0.61086524f);
         } else if (Mode(self) == 20 || Mode(self) == 5) {
-            Vec3 toTarget = fn_801D345C(&self->target);
+            Vec3 toTarget = Position__Q210CGeneralAi7CTargetCFv(&self->target);
             toTarget -= self->Position();
             float turn;
             {
@@ -27,7 +27,7 @@ void fn_801E1D64(Creature* self, float time) {
         self->bodyScale = Mode(self) != 5 && Mode(self) != 19 ? 0.0f : 1.0f;
         fn_801C7148(self, time);
         self->V122(time);
-        fn_801C4A18(self, time);
+        Update__9CCreatureFf(self, time);
     }
 }
 
@@ -40,7 +40,7 @@ bool fn_801E2198(Creature* self) {
 }
 
 // 0x801E223C (720 bytes)
-void fn_801E223C(Lunger* self) {
+void AdvanceAttackMode__8CSnickerFf(Lunger* self) {
     if (self->countdown.expired || !(Player(self)->flags & 0x40000)) {
         self->V76(19);
     } else if (!self->lunging) {
@@ -55,7 +55,7 @@ void fn_801E223C(Lunger* self) {
                 self->lunging = 1;
             }
         }
-    } else if (fn_801CC82C(self, lbl_802831A4)) {
+    } else if (HasReachedMoveTarget__10CGeneralAiCFf(self, lbl_802831A4)) {
         self->lunging = 0;
     }
 }

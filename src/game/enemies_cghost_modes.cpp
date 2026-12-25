@@ -4,7 +4,7 @@
 #include "game/enemies_ghost_guard.hpp"
 
 extern "C" {
-void fn_801C88B8(Creature*, DamageInfo*, int, int);
+void HandleCollisionToActor__9CCreatureFR6CActorR10CCollisionR18CCollisionResponse(Creature*, DamageInfo*, int, int);
 // 0x801E25F4 (40 bytes)
 void fn_801E25F4(int initialize, unsigned short priority) {
     if (priority == 0xFFFF && initialize != 0)
@@ -12,12 +12,12 @@ void fn_801E25F4(int initialize, unsigned short priority) {
 }
 
 // 0x801E261C (12 bytes)
-const char* fn_801E261C() {
+const char* ModeTable__6CGhostCFv() {
     return lbl_802864A8;
 }
 
 // 0x801E2628 (12 bytes)
-const char* fn_801E2628() {
+const char* ModeHierarchy__6CGhostCFv() {
     return lbl_80286494;
 }
 
@@ -37,7 +37,7 @@ void fn_801E269C(Creature* self) {
 }
 
 // 0x801E26D0 (72 bytes)
-void fn_801E26D0(Creature* self) {
+void Setup__6CGhostFv(Creature* self) {
     fn_801C3A0C(self);
     self->byte944 = 1;
     self->fixedSpeeds = 1;
@@ -45,14 +45,14 @@ void fn_801E26D0(Creature* self) {
 }
 
 // 0x801E2718 (96 bytes)
-void fn_801E2718(Creature* self, float time) {
+void Update__6CGhostFf(Creature* self, float time) {
     fn_801C7148(self, time);
     self->V122(time);
-    fn_801C4A18(self, time);
+    Update__9CCreatureFf(self, time);
 }
 
 // 0x801E2778 (164 bytes)
-void fn_801E2778(Ghost* self, DamageInfo* damage, int argument2, int argument3) {
+void HandleCollisionToActor__6CGhostFR6CActorR10CCollisionR18CCollisionResponse(Ghost* self, DamageInfo* damage, int argument2, int argument3) {
     bool stuns = true;
     if (!(damage->kinds & 2))
         stuns = false;
@@ -60,7 +60,7 @@ void fn_801E2778(Ghost* self, DamageInfo* damage, int argument2, int argument3) 
         self->stunned = 1;
         self->V76(19);
     }
-    fn_801C88B8(self, damage, argument2, argument3);
+    HandleCollisionToActor__9CCreatureFR6CActorR10CCollisionR18CCollisionResponse(self, damage, argument2, argument3);
 }
 
 // 0x801E281C (160 bytes)
@@ -69,7 +69,7 @@ void fn_801E281C(Creature* self, Attacker* player) {
         self->dying = 1;
         SetHealth__6CActorFfii(self, 1, 1, 0.0f);
     } else if (self->V99()) {
-        fn_801CE478(self, player);
+        BounceAndDamage__9CCreatureFR6CActor(self, player);
         self->V76(19);
     }
 }
@@ -99,25 +99,25 @@ void fn_801E29B4() {
 }
 
 // 0x801E29B8 (28 bytes)
-void fn_801E29B8(Creature* self) {
+void EnterModeAfterCollisionWithPlayer__6CGhostFR6CActor(Creature* self) {
     self->settings548 &= ~8;
     self->collisionMask |= 10;
 }
 
 // 0x801E29D4 (32 bytes)
-void fn_801E29D4(Creature* self) {
+void TurnOnCollisionWithPlayer__6CGhostFv(Creature* self) {
     self->collisionMask &= ~8;
     self->collisionMask &= ~2;
     self->settings548 |= 8;
 }
 
 // 0x801E29F4 (68 bytes)
-void fn_801E29F4(Creature* self) {
+void EnterAlertMode__6CGhostFv(Creature* self) {
     self->V13(6, self, lbl_802A7E1C);
 }
 
 // 0x801E2A38 (176 bytes)
-void fn_801E2A38(Creature* self) {
+void AdvanceAlertMode__6CGhostFf(Creature* self) {
     const float visible = 0.15f;
     fn_801D3518(&self->target1368, Player(self));
     fn_801D3518(&self->target, 0);
@@ -128,11 +128,11 @@ void fn_801E2A38(Creature* self) {
 }
 
 // 0x801E2AE8 (4 bytes)
-void fn_801E2AE8() {
+void ExitAttackMode__6CGhostFv() {
 }
 
 // 0x801E2AEC (144 bytes)
-void fn_801E2AEC(Creature* self) {
+void AdvanceFadeAwayMode__6CGhostFf(Creature* self) {
     if (fn_800D6A94(self) < 0.4f) {
         self->V117(0.0f);
         if (fn_800D6A94(self) < 0.001f)
@@ -147,14 +147,14 @@ void fn_801E2B7C(Creature* self) {
 }
 
 // 0x801E2C10 (120 bytes)
-void fn_801E2C10(Creature* self) {
+void EnterDieMode__6CGhostFv(Creature* self) {
     self->V13(6, self, lbl_802A7E18);
     self->V117(0.0f);
     fn_801CF960(self);
 }
 
 // 0x801E2C88 (68 bytes)
-void fn_801E2C88(Creature* self) {
+void AdvanceDieMode__6CGhostFf(Creature* self) {
     if (self->animationDone)
         self->V55();
 }
@@ -170,9 +170,9 @@ const char* fn_801E2CD8() {
 }
 
 // 0x801E2CE4 (48 bytes)
-void fn_801E2CE4(CreatureTable* self) {
+void __ct__8CSnickerFPCcPCcPCc(CreatureTable* self) {
     self->table = lbl_802CD588;
-    fn_801C3900(self);
+    __dt__9CCreatureFv(self);
 }
 
 // 0x801E2D14 (100 bytes)
@@ -199,7 +199,7 @@ void fn_801E2DE0(Creature* self, float time) {
     if (fn_801CD7E8(self)) {
         fn_801C7148(self, time);
         self->V122(time);
-        fn_801C4A18(self, time);
+        Update__9CCreatureFf(self, time);
     }
 }
 
@@ -215,18 +215,18 @@ void fn_801E2E8C(Creature* self) {
 }
 
 // 0x801E2EF4 (12 bytes)
-const char* fn_801E2EF4() {
+const char* ModeTable__8CSnickerCFv() {
     return lbl_80286550;
 }
 
 // 0x801E2F00 (12 bytes)
-const char* fn_801E2F00() {
+const char* ModeHierarchy__8CSnickerCFv() {
     return lbl_8028653C;
 }
 
 // 0x801E2F0C (32 bytes)
 void fn_801E2F0C(Creature* self) {
-    fn_801E30A4(self);
+    EnterSwoopAttackMode__8CSnickerFv(self);
 }
 
 // 0x801E2F2C (32 bytes)
@@ -240,9 +240,9 @@ void fn_801E2F4C(Creature* self) {
 }
 
 // 0x801E2F6C (48 bytes)
-void fn_801E2F6C(CreatureTable* self) {
+void __dt__8CSnickerFv(CreatureTable* self) {
     self->table = lbl_802CD588;
-    fn_801C3900(self);
+    __dt__9CCreatureFv(self);
 }
 
 // 0x801E2F9C (104 bytes)
@@ -256,7 +256,7 @@ LungerTable* fn_801E2F9C(int type, int name, int file) {
 }
 
 // 0x801E3004 (104 bytes)
-int fn_801E3004(Creature* self, TextFileParser* parser) {
+int ParseProperty__8CSnickerFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80286590) != 0)
         parsed = 1;
@@ -266,12 +266,12 @@ int fn_801E3004(Creature* self, TextFileParser* parser) {
 }
 
 // 0x801E306C (56 bytes)
-void fn_801E306C(Creature* self) {
+void DoAttack__8CSnickerFv(Creature* self) {
     self->V76(20);
 }
 
 // 0x801E30A4 (64 bytes)
-void fn_801E30A4(Creature* self) {
+void EnterSwoopAttackMode__8CSnickerFv(Creature* self) {
     fn_801CF914(self, Player(self));
 }
 
@@ -286,7 +286,7 @@ void fn_801E312C(Creature*) {
 }
 
 // 0x801E3130 (188 bytes)
-void fn_801E3130(Lunger* self) {
+void EnterAttackMode__8CSnickerFv(Lunger* self) {
     self->StartCountdown(self->range728.Pick());
     self->lunging = 0;
 }

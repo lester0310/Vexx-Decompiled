@@ -36,19 +36,19 @@ void fn_801C0C18() {
 }
 
 // 0x801C0C1C (72 bytes)
-void fn_801C0C1C(Creature* self) {
+void AdvanceSummonWraithsMode__Q26Bosses12CNormalYabu2Ff(Creature* self) {
     if (self->animationDone)
         self->V76(29);
 }
 
 // 0x801C0C64 (72 bytes)
-void fn_801C0C64(Creature* self) {
+void AdvancePointMode__Q26Bosses12CNormalYabu2Ff(Creature* self) {
     if (self->animationDone)
         self->V76(23);
 }
 
 // 0x801C0CAC (160 bytes)
-void fn_801C0CAC(Burrower* self) {
+void AdvanceIdleMode__Q26Bosses12CNormalYabu2Ff(Burrower* self) {
     const float shortest = 2.0f;
     if (!self->word1588 && self->ModeTime() > shortest) {
         if (self->word1592)
@@ -59,7 +59,7 @@ void fn_801C0CAC(Burrower* self) {
 }
 
 // 0x801C0D4C (104 bytes)
-void fn_801C0D4C(Creature* self) {
+void AdvanceScreamMode__Q26Bosses12CNormalYabu2Ff(Creature* self) {
     if (self->animationDone) {
         self->V238();
         self->V76(28);
@@ -67,7 +67,7 @@ void fn_801C0D4C(Creature* self) {
 }
 
 // 0x801C0DB4 (168 bytes)
-void fn_801C0DB4(Burrower* self) {
+void EnterDisappearMode__Q26Bosses12CNormalYabu2Fv(Burrower* self) {
     if (!self->word1600 && self->word1604) {
         PointerRange& places = self->places;
         if (HasMore(places)) {

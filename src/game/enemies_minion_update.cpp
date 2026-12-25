@@ -10,9 +10,9 @@ void fn_801DC458() {
 }
 
 // 0x801DC484 (144 bytes)
-void fn_801DC484(Minion* self) {
+void Begin__13CShadowMinionFv(Minion* self) {
     AddCounters__6CActorFi(self, 1);
-    fn_801C42D0(self);
+    Begin__9CCreatureFv(self);
     self->alertTime = 7.0f;
     int kind = WeaponKind(self);
     self->reach864 = kind == 5 ? 7.0f : kind == 3 ? 2.0f : 2.5f;
@@ -20,13 +20,13 @@ void fn_801DC484(Minion* self) {
 }
 
 // 0x801DC514 (220 bytes)
-void fn_801DC514(Minion* self, float time) {
+void Update__13CShadowMinionFf(Minion* self, float time) {
     if (!fn_801CD7E8(self))
         return;
     fn_801C7148(self, time);
     self->V122(time);
     if (ModeNumber(self) != 20 && ModeNumber(self) != 19 && ModeNumber(self) != 21)
         self->V119();
-    fn_801C4A18(self, time);
+    Update__9CCreatureFf(self, time);
 }
 }

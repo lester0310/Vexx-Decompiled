@@ -21,7 +21,7 @@ int fn_80198354(void*);
 int x_rand2__Fii(int, int);
 int fn_801BA230(char*);
 int fn_801BF7CC(void*, float);
-int fn_801BF8A4(void*);
+int AttemptStabAttack__Q26Bosses12CMonsterYabuFv(void*);
 float fn_801D3288(void*);
 float x_1oversqrt__Ff(float);
 void* __cl__Ct8safe_ptr1Z6CActor(void*);
@@ -33,7 +33,7 @@ extern float lbl_8031EB08;
 extern vector3 m_ZeroVector__6CActor;
 extern void* lbl_8031EB48;
 
-int fn_801B9E0C(void* self) {
+int AttemptAttack__Q26Bosses12CMonsterYabuFv(void* self) {
     {
         void* player = Player__6CLevelCFi(*(void**)((char*)self + 88), 0);
         void* p512 = *(void**)((char*)player + 512);
@@ -71,7 +71,7 @@ int fn_801B9E0C(void* self) {
             float* p1616 = (float*)((char*)self + 1616);
             bool ready1616 = p1616[3] > p1616[2];
             if (ready1616) {
-                if (fn_801BF8A4(self) != 0) {
+                if (AttemptStabAttack__Q26Bosses12CMonsterYabuFv(self) != 0) {
                     return 1;
                 }
             }

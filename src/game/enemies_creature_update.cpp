@@ -122,7 +122,7 @@ BaseCreatureTable* fn_801C3840(BaseCreatureTable* self, int type, int name, int 
 }
 
 // 0x801C3900 (268 bytes)
-void fn_801C3900(BaseCreatureTable* self, int flags) {
+void __dt__9CCreatureFv(BaseCreatureTable* self, int flags) {
     self->table = lbl_802C2830;
     if (--lbl_802A7D0C == 0) {
         if (lbl_802A7D08)
@@ -232,7 +232,7 @@ void fn_801C3A0C(BaseCreature* self) {
 }
 
 // 0x801C42D0 (276 bytes)
-void fn_801C42D0(BaseCreature* self) {
+void Begin__9CCreatureFv(BaseCreature* self) {
     Begin__6CActorFv(self);
     if (self->range.word24) {
         Region* buffer[10];
@@ -262,7 +262,7 @@ void fn_801C42D0(BaseCreature* self) {
 }
 
 // 0x801C43E4 (760 bytes)
-void fn_801C43E4(BaseCreature* self) {
+void FlankTarget__9CCreatureFv(BaseCreature* self) {
     ActorBase* enemy = TargetActor(self->target1312);
     self->bodyScale = 1.0f;
     float nearest = FirstOf(self->attackReach, self->reach864, 3.0f) * 0.9f;
@@ -296,7 +296,7 @@ void fn_801C46DC(BaseCreature* self) {
     } else if (!self->overlayList->animation)
         self->V150();
     else {
-        fn_801CF50C(self, self->overlayList->animation, self->overlayList->speed, self->overlayList->flags);
+        PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(self, self->overlayList->animation, self->overlayList->speed, self->overlayList->flags);
         self->overlayList++;
     }
 }
@@ -333,7 +333,7 @@ int sym_CCreature_SetMode(BaseCreature* self, int mode) {
 }
 
 // 0x801C4A18 (2668 bytes)
-void fn_801C4A18(BaseCreature* self, float time) {
+void Update__9CCreatureFf(BaseCreature* self, float time) {
     UseStep__6CActorFi(self, StepOf(self) && GroundOf(self) && GroundOf(self)->kind && !IsOnGround(self));
     bool over = false;
     Animation* animation = self->animation;
@@ -506,7 +506,7 @@ void sym_CCreature_HandleEntryIntoWater(BaseCreature* self) {
 }
 
 // 0x801C5934 (236 bytes)
-void fn_801C5934(BaseCreature* self) {
+void Render__9CCreatureFv(BaseCreature* self) {
     if (!FindPlayer(self->level, 0))
         return;
     if (!fn_801555B4(_g_JinxedGame) && self->value936 >= 0.0f && View(self)->body) {
@@ -585,7 +585,7 @@ int fn_801C5C48(BaseCreature* self) {
 }
 
 // 0x801C5D7C (380 bytes)
-int fn_801C5D7C(BaseCreature* self) {
+int EnterEvadeOrNextBestMode__9CCreatureFv(BaseCreature* self) {
     int result = 0;
     ActorBase* enemy = TargetActor(self->target1312);
     if (++lbl_802A7D10 > 5)
@@ -633,7 +633,7 @@ int fn_801C5EF8(BaseCreature* self) {
 }
 
 // 0x801C6084 (880 bytes)
-int fn_801C6084(BaseCreature* self) {
+int EnterAttackOrNextBestMode__9CCreatureFv(BaseCreature* self) {
     int result = 0;
     if (++lbl_802A7D10 > 5)
         result = self->V126();

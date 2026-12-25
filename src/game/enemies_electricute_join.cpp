@@ -27,7 +27,7 @@ void fn_801C1720(Electricute* self) {
 }
 
 // 0x801C1864 (644 bytes)
-void fn_801C1864(Electricute* self) {
+void AttemptToFormCircuit__9CBlastBugFv(Electricute* self) {
     if (ModeNumber(self) != 8 && ModeNumber(self) != 10) {
         ActorList* others = Electricutes(self->level);
         if (static_cast<unsigned>(size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(others)) > 1) {

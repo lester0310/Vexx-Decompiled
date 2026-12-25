@@ -130,7 +130,7 @@ int sym_CCountdownDisplay_BuildText(CCountdownDisplay* self, char* text) {
 }
 
 // 0x801E7924 (1092 bytes)
-void fn_801E7924(CCountdownDisplay* self, const char* string) {
+void RenderText__17CCountdownDisplayFPCc(CCountdownDisplay* self, const char* string) {
     CFont* font = _g_Game->fonts->fonts[1];
     const char* point = x_strchr__FPCcc(string, '.');
     bool hasPoint = IsFound(point);
@@ -208,7 +208,7 @@ void fn_801E7924(CCountdownDisplay* self, const char* string) {
 }
 
 // 0x801E7D68 (276 bytes)
-void fn_801E7D68(CCountdownDisplay* self) {
+void RenderSprite__17CCountdownDisplayFv(CCountdownDisplay* self) {
     if (self->HasSprite()) {
         const CSlide& slide = self->slide;
         float x = slide.X();

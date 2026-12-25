@@ -6,7 +6,7 @@
 extern "C" {
 // 0x801DC5F0 (628 bytes)
 // Can the minion attack? It must look at the player; with a long weapon nothing may stand between the two.
-int fn_801DC5F0(Minion* self, float time) {
+int TargetIsWithinAttackRange__13CShadowMinionCFf(Minion* self, float time) {
     static float narrow = x_cos__Ff(0.5235988f);    // cosine of 30 degrees
     Vec3 way = Player(self)->Position();
     way -= self->Position();
@@ -21,13 +21,13 @@ int fn_801DC5F0(Minion* self, float time) {
             if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(self->level, collision, self, 290, self->Position(), path, 0.0f))
                 return 0;
         }
-        return fn_801C78E4(self, time);
+        return TargetIsWithinAttackRange__9CCreatureCFf(self, time);
     }
     return 0;
 }
 
 // 0x801DC864 (172 bytes)
-int fn_801DC864(Creature* self) {
+int DoAttack__13CShadowMinionFv(Creature* self) {
     int kind = WeaponKind(self);
     int entered = 0;
     switch (kind) {
@@ -47,7 +47,7 @@ int fn_801DC864(Creature* self) {
 }
 
 // 0x801DC910 (264 bytes)
-void fn_801DC910(Creature* self) {
+void EnterEvadeMode__13CShadowMinionFv(Creature* self) {
     Creature* player = Player(self);
     self->StartCountdown(self->range712.Pick());
     fn_801D3518(&self->target1312, player);
@@ -59,12 +59,12 @@ void fn_801DC910(Creature* self) {
 }
 
 // 0x801DCA18 (12 bytes)
-const void* fn_801DCA18() {
+const void* ModeTable__13CShadowMinionCFv() {
     return lbl_80285A34;
 }
 
 // 0x801DCA24 (12 bytes)
-const void* fn_801DCA24() {
+const void* ModeHierarchy__13CShadowMinionCFv() {
     return lbl_802859F4;
 }
 

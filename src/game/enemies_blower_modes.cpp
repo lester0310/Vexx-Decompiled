@@ -47,7 +47,7 @@ void fn_801E0DD4(Blower* self) {
 // 0x801E0DF4 (48 bytes)
 void fn_801E0DF4(CreatureTable* self) {
     self->table = lbl_802CBAB8;
-    fn_801C3900(self);
+    __dt__9CCreatureFv(self);
 }
 
 // 0x801E0E24 (128 bytes)

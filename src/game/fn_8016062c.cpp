@@ -10,8 +10,8 @@ void* Level__9CParticle(void* particle);
 void* Player__6CLevelCFi(void* level, int index);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
     const void* target, const void* base);
-void fn_80164168(void* sub, const Vec3* pos, void* player, int arg);
-void fn_80165618(void* sub, const Vec3* pos, void* actor, void* player);
+void ApplyPlayerAttack__13CPlayerAttackCFRC7vector3R13CPlayerObjecti(void* sub, const Vec3* pos, void* player, int arg);
+void ApplyCreatureAttack__13CPlayerAttackCFRC7vector3P6CActorR13CPlayerObject(void* sub, const Vec3* pos, void* actor, void* player);
 static inline char* DynamicCastPlayer(char* actor) {
     char* target;
     if (actor != 0) {
@@ -55,7 +55,7 @@ void fn_8016062C(char* self, char* particle) {
         char* sub = self + 0x2C;
         void* saved = lbl_802A79F8;
         lbl_802A79F8 = (*(int*)(sub + 0x24) == 0) ? *(void**)(sub + 0x20) : 0;
-        fn_80164168(sub, &pos, player, -1);
+        ApplyPlayerAttack__13CPlayerAttackCFRC7vector3R13CPlayerObjecti(sub, &pos, player, -1);
         lbl_802A79F8 = saved;
     } else {
         char* sub = self + 0x2C;
@@ -65,7 +65,7 @@ void fn_8016062C(char* self, char* particle) {
         if (flag != 0) {
             char* p2 = (char*)Player__6CLevelCFi(level, 0);
             char* castP2 = DynamicCastPlayer(p2);
-            fn_80165618(self + 0x2C, &pos, actor, castP2);
+            ApplyCreatureAttack__13CPlayerAttackCFRC7vector3P6CActorR13CPlayerObject(self + 0x2C, &pos, actor, castP2);
         }
     }
 }

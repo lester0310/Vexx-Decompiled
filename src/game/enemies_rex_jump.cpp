@@ -4,9 +4,9 @@
 #include "game/enemies_rex.hpp"
 
 extern "C" {
-void fn_801C88B8(Creature*, DamageInfo*, int, int);
+void HandleCollisionToActor__9CCreatureFR6CActorR10CCollisionR18CCollisionResponse(Creature*, DamageInfo*, int, int);
 // 0x801DA364 (84 bytes)
-void fn_801DA364(Creature* self) {
+void AdvanceStunnedMode__4CRexFf(Creature* self) {
     fn_801CEAF0(self);
     if (self->animationDone)
         self->V76(19);
@@ -18,9 +18,9 @@ void fn_801DA3B8() {
 }
 
 // 0x801DA3E4 (356 bytes)
-void fn_801DA3E4(Creature* self, DamageInfo* damage, int part, int last) {
+void HandleCollisionToActor__17CBaseShadowWraithFR6CActorR10CCollisionR18CCollisionResponse(Creature* self, DamageInfo* damage, int part, int last) {
     const float soonest = 0.1f;
-    fn_801C88B8(self, damage, part, last);
+    HandleCollisionToActor__9CCreatureFR6CActorR10CCollisionR18CCollisionResponse(self, damage, part, last);
     if (IsStrike(damage) && ModeNumber(self) == 5 && ModeAge(self) > soonest && (DetermineCollisionStatus__6CActorFRC6CActorRC6CActorRC10CCollision(self, self, damage, part) & 1)) {
         if (Player(self)->InvulnerableTime() > 0.0f || Player(self)->IsDead())
             self->V212();
@@ -30,7 +30,7 @@ void fn_801DA3E4(Creature* self, DamageInfo* damage, int part, int last) {
 }
 
 // 0x801DA548 (548 bytes)
-int fn_801DA548(Rex* self, Creature* player) {
+int AttemptToAttackActor__17CBaseShadowWraithFP6CActor(Rex* self, Creature* player) {
     static float farthest = Square(self->animation->attackReach);
     static const float minimumCosine = x_cos__Ff(0.3926991f);
     if (FlatDistanceSquared(self, player) <= farthest) {
@@ -74,7 +74,7 @@ void fn_801DA76C(Rex* self) {
 }
 
 // 0x801DA93C (372 bytes)
-void fn_801DA93C(Rex* self, float time) {
+void AdvanceAttackMode__17CBaseShadowWraithFf(Rex* self, float time) {
     fn_801CF960(self);
     float turn = x_MinAngleDiff__Fff(Pitch(self->velocity), Pitch(self->lastVelocity));
     float step = StepTo(0.0f, turn, time);

@@ -820,7 +820,7 @@ void fn_801E5C70(char* self, float dt) {
         Update__6CActorFf(self, dt);
 }
 
-void fn_801E5D54(char* self, void* flags) {
+void __dt__8CTrackerFv(char* self, void* flags) {
     *(void**)(self + 608) = lbl_802CF580;
     __dt__6CActorFv(self, flags);
 }
@@ -1050,7 +1050,7 @@ void fn_801E65D8(int initialize, int priority) {
         lbl_8031ECF0 = 0;
 }
 
-void fn_801E6600(char* self, float dt) {
+void Update__9CWindShipFf(char* self, float dt) {
     int active = 0;
     if (*(void**)(self + 552) && fn_800D2424(self))
         active = 1;
@@ -1161,7 +1161,7 @@ static inline char* asFadeActor(char* actor) {
     return 0;
 }
 
-char* fn_801E68BC(char* level) {
+char* DialogBackground__17CDialogBackgroundFR6CLevel(char* level) {
     char* found;
     const char* name = lbl_80287224;
     FirstActorByName__10CActorTreeCFPCc(&found, *(void**)(level + 172), name);

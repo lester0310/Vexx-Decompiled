@@ -19,11 +19,11 @@ void fn_801D1518(Creature* self) {
 }
 
 // 0x801D15CC (116 bytes)
-void fn_801D15CC(Creature* self, float time) {
+void Update__8CFlopperFf(Creature* self, float time) {
     if (fn_801CD7E8(self)) {
         fn_801C7148(self, time);
         self->V122(time);
-        fn_801C4A18(self, time);
+        Update__9CCreatureFf(self, time);
     }
 }
 
@@ -38,7 +38,7 @@ int fn_801D1640(Creature* self, TextFileParser* parser) {
 }
 
 // 0x801D16A8 (132 bytes)
-TwoVectorTable* fn_801D16A8(int type, int name, int file) {
+TwoVectorTable* __ct__8CFlopperFPCcPCcPCc(int type, int name, int file) {
     TwoVectorTable* enemy = static_cast<TwoVectorTable*>(operator new(1424));
     fn_801C3840(reinterpret_cast<CreatureTable*>(enemy), type, name, file);
     enemy->table = lbl_802C3C28;
@@ -52,7 +52,7 @@ void fn_801D172C() {
 }
 
 // 0x801D1730 (8 bytes)
-int fn_801D1730() {
+int ShouldIgnoreObstacleHandling__8CFlopperCFv() {
     return 1;
 }
 
@@ -65,30 +65,30 @@ void fn_801D1738(Creature* self, int kind, int number, float* damage) {
 }
 
 // 0x801D178C (104 bytes)
-int fn_801D178C(Creature* self, int mode) {
+int SetMode__8CFlopperFi(Creature* self, int mode) {
     if (mode != 16 && mode != 10 && mode != 23 && mode != 21 && self->ModeId() == 20)
         return 0;
     return sym_CCreature_SetMode(self, mode);
 }
 
 // 0x801D17F4 (16 bytes)
-void fn_801D17F4(Creature* self) {
+void EnterModeAfterCollisionWithPlayer__8CFlopperFR6CActor(Creature* self) {
     self->settings548 &= ~8;
 }
 
 // 0x801D1804 (16 bytes)
-void fn_801D1804(Creature* self) {
+void TurnOnCollisionWithPlayer__8CFlopperFv(Creature* self) {
     self->settings548 |= 8;
 }
 
 // 0x801D1814 (56 bytes)
-void fn_801D1814(Creature* self) {
+void EnterPatrolOrNextBestMode__8CFlopperFv(Creature* self) {
     self->V76(1);
 }
 
 // 0x801D184C (56 bytes)
-void fn_801D184C(Creature* self) {
-    fn_801CEA34(self);
+void ExitAttackMode__8CFlopperFv(Creature* self) {
+    ExitAttackMode__9CCreatureFv(self);
     self->value1192 = -1.0f;
 }
 
@@ -155,8 +155,8 @@ void fn_801D1A98(Creature*) {
 }
 
 // 0x801D1A9C (92 bytes)
-void fn_801D1A9C(Creature* self) {
-    fn_801CB964(self);
+void EnterStunHighMode__8CFlopperFv(Creature* self) {
+    EnterStunHighMode__9CCreatureFv(self);
     self->settings548 &= ~8;
     self->collisionMask |= 8;
     self->kinds |= 1;
@@ -164,8 +164,8 @@ void fn_801D1A9C(Creature* self) {
 }
 
 // 0x801D1AF8 (100 bytes)
-void fn_801D1AF8(Creature* self) {
-    fn_801CED88(self);
+void ExitStunHighMode__8CFlopperFv(Creature* self) {
+    ExitStunHighMode__9CCreatureFv(self);
     self->V117(0.0f);
     self->collisionMask &= ~8;
     SetRendered__6CActorFi(self, 0);

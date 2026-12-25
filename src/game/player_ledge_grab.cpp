@@ -259,7 +259,7 @@ int fn_800D2424(UpdatedPlayer*);
 void fn_800D4588(UpdatedPlayer*, int);
 void SetJoystickNumber__6CActorFi(UpdatedPlayer*, int);
 void ReleaseJoystick__6CActorFv(UpdatedPlayer*);
-void fn_80166250(void*, float, Level*);
+void Update__20CRecentPlayerAttacksFfR6CLevel(void*, float, Level*);
 void Update__17CVexxFireBallModeFf(void*, float);
 void fn_80168B1C(UpdatedPlayer*, float);
 void ManageBattleCam__13CPlayerObjectFv(UpdatedPlayer*);
@@ -350,7 +350,7 @@ void Update__13CPlayerObjectFf(UpdatedPlayer* self, float dt) {
         self->fallingTime -= dt;
         CDebugI_PrintToScreen(lbl_80309C0C, "fall scale timer : %6.3f", 10.0f, 300.0f, self->fallingTime);
     }
-    fn_80166250(self->recentAttacks, dt, self->level);
+    Update__20CRecentPlayerAttacksFfR6CLevel(self->recentAttacks, dt, self->level);
     Update__17CVexxFireBallModeFf(self->part3488, dt);
     fn_80168E9C(self);
     Update__16CInterestManagerFf(self->interests, dt);

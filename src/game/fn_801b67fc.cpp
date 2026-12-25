@@ -11,7 +11,7 @@ float x_1oversqrt__Ff(float x);
 int fn_801C9C04(void* self, Vec3* v, int a, int b, int c, void* out);
 void* Player__6CLevelCFi(void* level, int index);
 void fn_801D3518(void* sub, void* player);
-void fn_801C9D88(void* self, Vec3* v, void* out);
+void HandleCliffAhead__9CCreatureFRC7vector3RC7vector3(void* self, Vec3* v, void* out);
 
 void fn_801B67FC(char* self) {
     const float* zero = &lbl_80282134;
@@ -36,7 +36,7 @@ void fn_801B67FC(char* self) {
         void* sub = self + 1368;
         void* player = Player__6CLevelCFi(level, 0);
         fn_801D3518(sub, player);
-        fn_801C9D88(self, &diff, out);
+        HandleCliffAhead__9CCreatureFRC7vector3RC7vector3(self, &diff, out);
 
         typedef void (*VFn)(void*, int);
         char* vtbl = *(char**)(self + 0x260);
