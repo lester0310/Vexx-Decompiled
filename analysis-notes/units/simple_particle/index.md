@@ -1,7 +1,7 @@
 ---
 unit: game/simple_particle
 symbol: simple_particle
-status: exact, waiting for the split
+status: matched
 score: 4/4
 updated: 2026-12-24
 levers: []

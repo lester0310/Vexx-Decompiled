@@ -1074,6 +1074,10 @@ void fn_800D0B50(Actor* self, float strength) {
     }
 }
 
+// Strings of functions that the original linker removed; nothing here reads them.
+extern const char lbl_80267AE0[] = "Actor placeholder not recognized: %s";
+extern const char lbl_80267B08[] = "Particle placeholder not recognized: %s";
+
 // 0x800D0BFC (268 bytes): SetUpdateGridPlacement__6CActorFv
 void SetUpdateGridPlacement__6CActorFv(Actor* self) {
     if (self->level && (self->IsUpdated() || self->TimeLeft() > 0.0f) && !self->parent) {
@@ -1293,6 +1297,9 @@ void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(Actor* self, int 
     if (mask & 0x84000) self->SetUpdateGridPlacement();
     if (mask & 0x40) self->PlaceInRenderGrid();
 }
+
+// A string of the inline functions in a resource header; nothing here reads it.
+extern const char lbl_80267B60[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x800D20B0 (364 bytes): __sinit_Actor.cpp
 void fn_800D20B0(int isStart, int priority) {

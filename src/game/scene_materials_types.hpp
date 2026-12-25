@@ -1,12 +1,21 @@
-// Vexx (GJXP51) - ambient light volume, game materials
-// Range: 0x800708D8 - 0x800711DC (2308 bytes, 19 functions).
+// Vexx (GJXP51) - types that ambient_volume_manager.cpp and material.cpp share
 // The class names CMaterial, CMaterials and CAmbientVolumeManager are from the game. CLightManager and the names of most members are INFERRED.
+#ifndef GAME_SCENE_MATERIALS_TYPES_HPP
+#define GAME_SCENE_MATERIALS_TYPES_HPP
+
+// The virtual tables are linked from the retail data section, not emitted by the units.
+#pragma interface
 
 typedef unsigned int uint;
 typedef __SIZE_TYPE__ size_t;
 
 class CTextFileParser;
-struct CProperty;
+struct CProperty {
+    const char* name;
+    int kind;
+    int offset;
+    const float* scale;
+};
 
 extern "C" {
 extern const CProperty lbl_802609BC[];      // the properties of CMaterial
@@ -233,160 +242,4 @@ public:
     ~CMaterials();
 };
 
-// 0x800708D8 (264 bytes)
-CLightManager::CLightManager()
-    : isEnabled(1), unknown4(0.0f), ambient(0.0f, 0.0f, 0.0f), direction(0.0f, 0.0f, 0.0f), lightCount(0), scale(1.0f, 1.0f, 1.0f),
-      id(0), volume(0), lower(0.0f, 0.0f, 0.0f), upper(0.0f, 0.0f, 0.0f),
-      cellX(0.0f), cellY(0.0f), cellZ(0.0f), width(0), height(0), depth(0), updateTime(0),      lowerColor(0.0f, 0.0f, 0.0f, 0.0f), upperColor(0.0f, 0.0f, 0.0f, 0.0f), position(0.0f, 0.0f, 0.0f), unknown156(1), root(0) {
-}
-
-extern "C" int fn_80070BF8(CLightManager* self, int* data, int x, int y, int z);
-
-// 0x800709E0 (280 bytes)
-void CLightManager::Reset() {
-    lower.x = 0.0f;
-    lower.y = 0.0f;
-    lower.z = 0.0f;
-    upper.x = 1.0f;
-    upper.y = 1.0f;
-    upper.z = 1.0f;
-    lowerColor.x = 0.0f;
-    lowerColor.y = 0.0f;
-    lowerColor.z = 0.0f;
-    lowerColor.w = 0.0f;
-    upperColor.x = 1.0f;
-    upperColor.y = 1.0f;
-    upperColor.z = 1.0f;
-    upperColor.w = 1.0f;
-    width = 4;
-    height = 4;
-    depth = 4;
-    unknown156 = 1;
-    index = fn_80070BF8;
-    if (root) {
-        delete root;
-        root = 0;
-    }
-    delete[] volume;
-    volume = new int[width * width * width];
-    x_memset(volume, 255, width * width * width * 4);
-    isEnabled = 0;
-    ambient.Set(0.0f, 0.0f, 0.0f);
-    lightCount = 0;
-}
-
-// 0x80070AF8 (124 bytes)
-CLightManager::~CLightManager() {
-    if (volume) {
-        delete[] volume;
-        volume = 0;
-    }
-    if (root) {
-        delete root;
-        root = 0;
-    }
-}
-
-void CLightManager::SetPosition() {}
-void CLightManager::SetLights() {}
-void CLightManager::SetMeshType() {}
-void CLightManager::Update() {}
-int CLightManager::GetLights() { return 0; }
-
-// 0x80070B8C (108 bytes)
-void CLightManager::DefaultVolume(int volumeId) {
-    if (volumeId == id)
-        Reset();
-    ambient.Set(0.1f, 0.1f, 0.1f);
-    lightCount = 0;
-}
-
-// 0x80070BF8 (40 bytes)
-extern "C" int fn_80070BF8(CLightManager* self, int* data, int x, int y, int z) {
-    return data[z * (self->width * self->height) + y * self->width + x];
-}
-
-// 0x80070C20 (120 bytes)
-CVolumeNode::~CVolumeNode() {
-    for (uint i = 0; i < 8; ++i)
-        delete children[i];
-    delete[] data;
-}
-
-// 0x80070C98 (596 bytes)
-CMaterial* CMaterial::CreateByParsing(CTextFileParser& parser) {
-    CMaterial* material = _g_Game->CreateMaterial(parser.Value());
-    CBounceBehaviour bounce;
-    lbl_80309C16.Print(0, "Loading material properties for '%s'...\n", material->name.c_str());
-    int level = parser.Level();
-    parser.GetNext();
-    while (!parser.IsEnd() && parser.Level() >= level + 1) {
-        if (material->ParseProperty(parser) || bounce.ParseProperty(parser)) {
-            parser.PropertyFound(lbl_80260920);
-            parser.GetNext();
-        } else {
-            parser.PropertyUnknown(lbl_80260920);
-            parser.GetNext();
-        }
-    }
-    if (!bounce.IsEmpty())
-        material->bounce = new CBounceBehaviour(bounce);
-    return material;
-}
-
-// 0x80070EEC (116 bytes)
-CMaterial::~CMaterial() {
-    delete bounce;
-    bounce = 0;
-}
-
-inline void Clear(CMaterial& material) {
-    material.types = 0;
-    material.flags = 0;
-    material.friction = -1.0f;
-    material.glow = 0.0f;
-    material.damagees = 0;
-    material.damage = 0.0f;
-    material.damageKind = 0;
-    material.bounce = 0;
-    material.specular = 0;
-}
-
-// 0x80070F60 (132 bytes)
-CMaterial::CMaterial(const char* materialName) {
-    Clear(*this);
-    name = materialName;
-}
-
-// 0x80070FE4 (80 bytes)
-int CMaterial::ParseProperty(CTextFileParser& parser) {
-    int found = 0;
-    if (parser.GetProperty(this, lbl_802609BC))
-        found = 1;
-    return found;
-}
-
-void CMaterial::Apply(CActor&, CActor&) {}
-
-// 0x80071038 (224 bytes)
-void CMaterial::Apply2(const CActor&, CActor& other) {
-    if (other.IsType(damagees)) {
-        float amount = damage * _g_Game->frameTime;
-        if (amount > 0.0f && other.CanBeDamaged()) {
-            CDamageInfo info(amount, damageKind);
-            other.Damage(info, 1);
-        } else if (amount < 0.0f)
-            other.Heal(1, -amount, 0);
-    }
-}
-
-// 0x80071118 (52 bytes)
-CMaterials::CMaterials() {}
-
-// 0x8007114C (144 bytes)
-CMaterials::~CMaterials() {
-    while (!list.empty()) {
-        delete list.back();
-        list.pop_back();
-    }
-}
+#endif

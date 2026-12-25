@@ -707,8 +707,13 @@ game/link_events_part2.cpp:
 	.text       start:0x8006C578 end:0x800708D8
 	.rodata     start:0x802606B4 end:0x8026073C
 
-game/scene_materials_navigation_suite.cpp:
-	.text       start:0x800708D8 end:0x800711DC
+game/ambient_volume_manager.cpp:
+	.text       start:0x800708D8 end:0x80070C98
+	.rodata     start:0x802607C0 end:0x802607D0
+
+game/material.cpp:
+	.text       start:0x80070C98 end:0x800711DC
+	.rodata     start:0x8026094C end:0x80260A90
 
 game/material_manager.cpp:
 	.text       start:0x800711DC end:0x800756FC
@@ -726,8 +731,17 @@ game/nav_node.cpp:
 	.text       start:0x80076C80 end:0x8007709C
 	.rodata     start:0x80260F24 end:0x80260FB0
 
-game/scene_paths_physics_suite.cpp:
-	.text       start:0x8007709C end:0x8007A734
+game/path.cpp:
+	.text       start:0x8007709C end:0x800796C4
+	.rodata     start:0x80260FF8 end:0x80261220
+
+game/path_node.cpp:
+	.text       start:0x800796C4 end:0x80079CE0
+	.rodata     start:0x80261274 end:0x802614EC
+
+game/performance_group.cpp:
+	.text       start:0x80079CE0 end:0x8007A734
+	.rodata     start:0x80261540 end:0x80261684
 
 game/basic_physics.cpp:
 	.text       start:0x8007A734 end:0x8007B214
@@ -922,6 +936,7 @@ game/actor_hierarchy_behavior_suite.cpp:
 
 game/actor_grid_and_links.cpp:
 	.text       start:0x800CAB80 end:0x800D221C
+	.rodata     start:0x80267A70 end:0x80267B9C
 
 game/actor_component_access.cpp:
 	.text       start:0x800D221C end:0x800D24CC

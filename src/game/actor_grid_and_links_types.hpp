@@ -247,6 +247,7 @@ struct ActorRef {
     ~ActorRef();
     void operator=(Actor* actor) { Link(actor); }
     void Link(Actor* actor) __asm__("link__t8safe_ptr1Z6CActorP6CActor");
+    ActorRef& Relink(Actor* actor) __asm__("link__t8safe_ptr1Z6CActorP6CActor");  // the same function
     operator Actor*() const __asm__("__opP6CActor__Ct8safe_ptr1Z6CActor");
 };
 
@@ -268,7 +269,7 @@ struct Particle : ParticleBase {
         if (!(flags & mask)) return 0;
         return 1;
     }
-    void Follow(Actor* actor) { followed.Link(actor); }
+    void Follow(Actor* actor) { followed.Relink(actor); }
     void SetIsAlive(int alive) __asm__("SetIsAlive__9CParticleFi");
 };
 // What becomes of a particle when its actor goes or changes its mode.
