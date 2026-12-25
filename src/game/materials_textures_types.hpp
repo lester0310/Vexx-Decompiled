@@ -30,7 +30,7 @@ char* x_strcpy(char* to, const char* from) __asm__("x_strcpy__FPcPCc");
 char* x_strcat(char* to, const char* from) __asm__("x_strcat__FPcPCc");
 char* x_strstr(const char* text, const char* part) __asm__("x_strstr__FPCcT0");
 int x_strcmp(const char* a, const char* b) __asm__("x_strcmp__FPCcT0");
-void x_memset(void* to, int value, int size) __asm__("x_memset__FPvii");
+void* x_memset(void* to, int value, int size) __asm__("x_memset__FPvii");
 void* x_memcpy(void* to, const void* from, int size) __asm__("x_memcpy_pointer");
 int SMEM_StackPushMarker() __asm__("SMEM_StackPushMarker__Fv");
 void* SMEM_StackAlloc(int size) __asm__("SMEM_StackAlloc__Fi");
@@ -698,8 +698,10 @@ public:
     static void KillShader(int shader, CShaders& list) {
         if (list[shader]) {
             if (--list[shader]->references <= 0) {
-                delete list[shader];
-                list[shader] = 0;
+                if (list[shader]) {
+                    delete list[shader];
+                    list[shader] = 0;
+                }
                 while (!list.empty() && !list.back())
                     list.pop_back();
             }
