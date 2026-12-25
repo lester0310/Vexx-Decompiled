@@ -1,8 +1,8 @@
 ---
 unit: game/skeleton
 symbol: fn_800F4B08
-status: in-progress
-score: 26/27
+status: match
+score: 27/27
 updated: 2026-12-24
 levers: [assign-components-one-by-one, inline-setter-for-this-pointer, matrix-declared-at-loop-top, address-of-target-before-source]
 ---
@@ -24,6 +24,9 @@ Open: `fn_800F5454` (Evaluate): written, exact with an assembly matrix product, 
   - Same 556: `local` reference for the target in the second loop, `bone->parent` read twice, `++bone` before `++matrix`, declaration split from the assignment.
   - Worse: a second pointer `bone = bones` for the second loop (2340 bytes, all four orders), `bones[i]` (2348), `const Bone& bone = bones[i]` (254/584).
   - Next: raise the allocation priority of `bone` over `rotations` (`build/GJXP51/tmp/al.py` gives both).
+- 2026-12-24: **complete**, `Object(Matching, ...)`, owns .rodata 0x8026A798-0x8026A9E8. The missing bytes were the strings (now literals) and six floats that nothing here reads: named constants
+  before and after `fn_800F9048`; no `.stripped` code was needed, because that function is an ordinary one. `indexTranslations` as an inline function put the `anim.h` string before the error message,
+  so its body is now written in both callers.
 
 ## Blockers
 
