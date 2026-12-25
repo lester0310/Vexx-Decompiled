@@ -16,7 +16,7 @@ struct CBox {
     }
 };
 extern "C" {
-float fn_8007A82C(CActorPhysics*, const CActorPhysics*, const vector3& normal, float friction, float bounce);
+float BounceBack__13CBasicPhysicsFPC13CBasicPhysicsRC7vector3ff(CActorPhysics*, const CActorPhysics*, const vector3& normal, float friction, float bounce);
 int DoesDamageTo__16CDamageBehaviourCFRC6CActor(const CDamageBehaviour*, const CActor&);
 void ApplyEntryDamage__16CDamageBehaviourFR6CActorR6CActor(CDamageBehaviour*, CActor&, CActor&);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, CActor*);
@@ -39,14 +39,14 @@ void SetActors__18CCollisionSubspaceFRC6CLeveli(CCollisionSubspace*, const CLeve
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const void*);
 void Enclose__Q212Intersection4CBoxFRC6sphereRC7vector3(CBox*, const vector3& sphere, const vector3& move);
 void fn_8004FE84(const CLevel*, CActorArray&, const CBox&, int mask);
-int fn_8004CE00(const CLevel*, CCollision&, const CActor&, const vector3& move, const CActorArray&);  // first collision on the way
-void fn_8004DC2C(CLevel*, CActor*, const vector3& move, const CActorArray&, CActor* hit);
+int FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3RC22CQuickVector_P6CActor_(const CLevel*, CCollision&, const CActor&, const vector3& move, const CActorArray&);  // first collision on the way
+void HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor(CLevel*, CActor*, const vector3& move, const CActorArray&, CActor* hit);
 vector3 LeftOverMovement__10CCollisionCFv(const CCollision*);
 vector3 UnitTangent__10CCollisionCFv(const CCollision*);
 void CheckForSpecialRegionConsiderations__6CActorFRC7vector3PCPC6CActorPCPC6CActor(CActor*, const vector3&, CActor* const*, CActor* const*);
 extern int lbl_802A62E4;  // depth of CActor::Move
 extern int lbl_802A62E8;  // depth of CActor::Turn
-int fn_8004D238(const CLevel*, CCollision&, vector3& move, const CActor*, const quaternion&, const CActorArray&);  // FindClosestSolidCollisionOnTurn
+int FindClosestSolidCollisionOnTurn__6CLevelCFR10CCollisionR7vector3PC6CActorRC10quaternionRC22CQuickVector_P6CActor_(const CLevel*, CCollision&, vector3& move, const CActor*, const quaternion&, const CActorArray&);  // FindClosestSolidCollisionOnTurn
 vector3 LocalDirection__6CActorCFRC7vector3(const CActor*, const vector3&);
 vector3 WorldDirection__6CActorCFRC7vector3(const CActor*, const vector3&);
 vector3 UnscaledLocalPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
@@ -57,7 +57,7 @@ float x_acos__Ff(float);
 extern int _IsDoingBaseUpdate;
 extern vector3 lbl_8030A020;  // INFERRED: speed that the base update adds
 void fn_800D8D98(void* grid, CActorArray&, const vector3&, int);
-void fn_8004DA90(CLevel*, RegionList&, const vector3&, CCollisionSubspace&, CActor*);
+void FindRegions__6CLevelCFR20CActorList_7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(CLevel*, RegionList&, const vector3&, CCollisionSubspace&, CActor*);
 void fn_80042504(CGame*, int);  // CGame::SetGlobalRenderFlags
 int fn_800D54F8(const CActor*, const vector3&);
 void fn_80013D7C(int count, const vector3*, const CVertexColor* colors, const vector2*, const vector3*);
@@ -71,7 +71,7 @@ void MoveWithStepping__6CActorFR18CCollisionSubspace(CActor*, CCollisionSubspace
 void MoveWithoutStepping__6CActorFR18CCollisionSubspace(CActor*, CCollisionSubspace&);
 void GetShoved__6CActorFRC7vector3P6CActorPC7vector3(CActor*, const vector3&, CActor*, const vector3*);
 void fn_800C8630(int, const vector3&, float, float);
-void fn_800C898C(const CActor&, CShadowMesh*, const vector3&, const CCollision*, float, float);
+void DrawShadowAsMesh__FRC6CActorP9CGeometryRC7vector3PC10CCollisionff(const CActor&, CShadowMesh*, const vector3&, const CCollision*, float, float);
 void fn_800C8D08(CActor*, float);
 void fn_800C9084(CActor*);
 }
@@ -149,7 +149,7 @@ float fn_800C2B9C(CActor* self, CActor& other, const CCollision& collision) {
         factor = self->physics->friction;
         friction *= factor;
         float bounce = other.Elasticity() * self->physics->elasticity;
-        result = fn_8007A82C(self->physics, other.physics, collision.normal, friction, bounce);
+        result = BounceBack__13CBasicPhysicsFPC13CBasicPhysicsRC7vector3ff(self->physics, other.physics, collision.normal, friction, bounce);
     }
     return result;
 }
@@ -242,12 +242,12 @@ void MoveWithStepping__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSub
     int climbs = 1;
     int walks = 1;
     int steps = 1;
-    if (fn_8004CE00(self->level, collision, *self, move, space.Actors())) {
+    if (FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3RC22CQuickVector_P6CActor_(self->level, collision, *self, move, space.Actors())) {
         if (!collision.target->HasFlags(256) || collision.fraction >= 0.95f) {
             CCollisionResponse response;
             HandleMoveCollision__6CLevelFR6CActorR6CActorR10CCollisionR18CCollisionResponse(
                 self->level, *self, *collision.target, collision, response);
-            if (collision.fraction >= 0.001f) fn_8004DC2C(self->level, self, move * collision.fraction, space.Actors(), collision.target);
+            if (collision.fraction >= 0.001f) HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor(self->level, self, move * collision.fraction, space.Actors(), collision.target);
             self->SetPosition(SourcePosition__10CCollisionCFv(&collision));
             int again = self->HandleFailedStep(1, collision, move);
             if (move == m_ZeroVector__6CActor) {
@@ -264,7 +264,7 @@ void MoveWithStepping__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSub
             }
         }
     } else {
-        fn_8004DC2C(self->level, self, move, space.Actors(), 0);
+        HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor(self->level, self, move, space.Actors(), 0);
         climbs = 0;
         walks = 0;
         self->SetPosition(self->Position() + move);
@@ -273,7 +273,7 @@ void MoveWithStepping__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSub
         up.y += move.y;
         move.y = 0.0f;
         float part = 0.98f;
-        if (fn_8004CE00(self->level, collision, *self, up, space.Actors())) part *= collision.fraction;
+        if (FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3RC22CQuickVector_P6CActor_(self->level, collision, *self, up, space.Actors())) part *= collision.fraction;
         up *= part;
         raised += up;
         self->SetPosition(raised);
@@ -285,7 +285,7 @@ void MoveWithStepping__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSub
             vector3 ahead = move;
             float length = max__H1Zf_5x_stdRCX01T1_RCX01(info->Stride(), distance);
             if (ahead.SetLength(length) && !(Abs(ahead.x) <= 0.0001f && Abs(ahead.z) <= 0.0001f)) {
-                if (fn_8004CE00(self->level, collision, *self, ahead, space.Actors())) {
+                if (FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3RC22CQuickVector_P6CActor_(self->level, collision, *self, ahead, space.Actors())) {
                     self->SetPosition(start);
                     ++tries;
                     if (collision.fraction * length <= distance) {
@@ -302,25 +302,25 @@ void MoveWithStepping__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSub
                     }
                 } else {
                     self->SetPosition(self->Position() + move);
-                    fn_8004DC2C(self->level, self, move, space.Actors(), 0);
+                    HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor(self->level, self, move, space.Actors(), 0);
                 }
             }
         }
         if (steps && !again) {
             down -= up;
-            if (fn_8004CE00(self->level, collision, *self, down, space.Actors())) {
+            if (FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3RC22CQuickVector_P6CActor_(self->level, collision, *self, down, space.Actors())) {
                 if (collision.target->HasFlags(256)) {
                     CCollisionResponse response;
                     HandleMoveCollision__6CLevelFR6CActorR6CActorR10CCollisionR18CCollisionResponse(
                         self->level, *self, *collision.target, collision, response);
-                    if (collision.fraction >= 0.001f) fn_8004DC2C(self->level, self, down * collision.fraction, space.Actors(), collision.target);
+                    if (collision.fraction >= 0.001f) HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor(self->level, self, down * collision.fraction, space.Actors(), collision.target);
                     self->SetPosition(SourcePosition__10CCollisionCFv(&collision));
                 } else {
                     CCollisionResponse response;
                     ++tries;
                     HandleMoveCollision__6CLevelFR6CActorR6CActorR10CCollisionR18CCollisionResponse(
                         self->level, *self, *collision.target, collision, response);
-                    if (collision.fraction >= 0.001f) fn_8004DC2C(self->level, self, move * collision.fraction, space.Actors(), collision.target);
+                    if (collision.fraction >= 0.001f) HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor(self->level, self, move * collision.fraction, space.Actors(), collision.target);
                     self->SetPosition(start);
                     again = self->HandleFailedStep(tries, collision, move);
                     if (move == m_ZeroVector__6CActor) again = 0;
@@ -333,7 +333,7 @@ void MoveWithStepping__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSub
             } else {
                 down = up;
                 down.Negate();
-                fn_8004DC2C(self->level, self, down, space.Actors(), 0);
+                HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor(self->level, self, down, space.Actors(), 0);
                 if (!self->field112) self->SetPosition(self->Position() + down);
             }
         }
@@ -474,12 +474,12 @@ int Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubsp
     CActorArray* actors;
     if (space) actors = &space->Actors();
     else actors = &nearby;
-    hit = fn_8004CE00(self->level, collision, *self, step, *actors);
+    hit = FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3RC22CQuickVector_P6CActor_(self->level, collision, *self, step, *actors);
     {
         vector3 before = self->Position();
         if (!hit) {
             if (self->physics) self->physics->field40 = m_ZeroVector__6CActor;
-            fn_8004DC2C(self->level, self, step, *actors, 0);
+            HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor(self->level, self, step, *actors, 0);
             if (!self->field112 && before == self->Position()) self->SetPosition(self->Position() + step);
             if (_IsDoingBaseUpdate) lbl_8030A020.Clear();
         } else {
@@ -493,7 +493,7 @@ int Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubsp
             HandleMoveCollision__6CLevelFR6CActorR6CActorR10CCollisionR18CCollisionResponse(
                 self->level, *self, *collision.target, collision, response);
             if (collision.fraction > 0.0f) {
-                if (collision.fraction >= 0.001f || self->HasSettings(0x8000)) fn_8004DC2C(self->level, self, step, *actors, collision.target);
+                if (collision.fraction >= 0.001f || self->HasSettings(0x8000)) HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor(self->level, self, step, *actors, collision.target);
                 if (!self->field112 && before == self->Position()) self->SetPosition(SourcePosition__10CCollisionCFv(&collision));
             }
         }
@@ -646,7 +646,7 @@ int Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi(
                 int again;
                 float fraction;
                 do {
-                    hit = fn_8004D238(self->level, collision, move, self, turn, *actors);
+                    hit = FindClosestSolidCollisionOnTurn__6CLevelCFR10CCollisionR7vector3PC6CActorRC10quaternionRC22CQuickVector_P6CActor_(self->level, collision, move, self, turn, *actors);
                     again = 0;
                     if (hit) {
                         move *= collision.fraction;
@@ -849,7 +849,7 @@ void CheckForSpecialRegionConsiderations__6CActorFRC7vector3PCPC6CActorPCPC6CAct
 }
 
 // EstimateDepth: how deep a point is in the water
-float fn_800C77F8(const vector3& point, CActor* const* first, CActor* const* last) {
+float EstimateDepth__FRC7vector3PCPC6CActorPCPC6CActor(const vector3& point, CActor* const* first, CActor* const* last) {
     float depth = 0.0f;
     if (first) {
         CActor* upper = 0;
@@ -904,7 +904,7 @@ void fn_800C7A0C(CActor* self, CCollisionSubspace& space) {
         space.actors.clear();
         fn_800D8D98(self->level->collisionGrid, space.actors, position, 128);
     }
-    fn_8004DA90(self->level, regions, self->position, space, self);
+    FindRegions__6CLevelCFR20CActorList_7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(self->level, regions, self->position, space, self);
     int inWater = 0;
     for (RegionListIterator it = regions.begin(); it != regions.end(); ++it) {
         CActor* region = fn_8023EEE4(it);
@@ -923,7 +923,7 @@ void fn_800C7A0C(CActor* self, CCollisionSubspace& space) {
     if (self->HasBody()) {
         if (inWater) {
             self->regionFlags |= 32;
-            float depth = self->body.object->buoyancy != 1.0f ? fn_800C77F8(position, space.actors.first, space.actors.last) : 0.0f;
+            float depth = self->body.object->buoyancy != 1.0f ? EstimateDepth__FRC7vector3PCPC6CActorPCPC6CActor(position, space.actors.first, space.actors.last) : 0.0f;
             self->body.object->depth = depth;
             if (depth > 0.0f && depth <= 0.12f) self->regionFlags |= 16;
         } else self->body.object->depth = 0.0f;
@@ -1090,7 +1090,7 @@ static inline float Clamp(float value, float low, float high) {
 }
 
 // DrawShadowAsMesh
-void fn_800C898C(const CActor& actor, CShadowMesh* mesh, const vector3& position, const CCollision* collision, float width, float length) {
+void DrawShadowAsMesh__FRC6CActorP9CGeometryRC7vector3PC10CCollisionff(const CActor& actor, CShadowMesh* mesh, const vector3& position, const CCollision* collision, float width, float length) {
     matrix4 matrix;
     matrix.Identity();
     matrix.Scale(vector3(width, 1.0f, length));
@@ -1126,7 +1126,7 @@ void fn_800C8D08(CActor* self, float distance) {
                 faded = 1;
                 game->SetAlpha(1.0f - (distance - settings->shadowFadeStart) / (settings->shadowDistance - settings->shadowFadeStart));
             }
-            fn_800C898C(*self, mesh, point, &collision, length, width);
+            DrawShadowAsMesh__FRC6CActorP9CGeometryRC7vector3PC10CCollisionff(*self, mesh, point, &collision, length, width);
             if (faded) game->SetAlpha(alpha);
         } else {
             int material = game->ShadowMaterial(0);

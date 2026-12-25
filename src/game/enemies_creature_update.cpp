@@ -237,7 +237,7 @@ void fn_801C42D0(BaseCreature* self) {
     if (self->range.word24) {
         Region* buffer[10];
         QuickVector<Region*> regions(buffer, 10);
-        int count = fn_8004D850(self->level, regions, self->position, 0, 0);
+        int count = FindRegions__6CLevelCFR23CQuickVector_P7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(self->level, regions, self->position, 0, 0);
         if (count <= 0)
             LogWarning__5CGameFPCce(reinterpret_cast<CGame*>(_g_JinxedGame), "Creature leashed to region but was not in a region");
         else {
@@ -359,7 +359,7 @@ void fn_801C4A18(BaseCreature* self, float time) {
                 touchObstacle(self, obstacle.actor, obstacle);
         }
         self->depthTask->V3();
-        fn_80051FD0(self->level, self->depthTask, 0, self);
+        AddExpensiveTask__6CLevelFP11CSimpleTaskiP6CActor(self->level, self->depthTask, 0, self);
     }
     if (Exists(self->heightTask) && !lbl_802A7D04 && self->heightTask->active) {
         if (self->heightTask->hit) {
@@ -368,7 +368,7 @@ void fn_801C4A18(BaseCreature* self, float time) {
                 fn_801CA6A8(self, obstacle.actor, obstacle);
         }
         self->heightTask->V3();
-        fn_80051FD0(self->level, self->heightTask, 0, self);
+        AddExpensiveTask__6CLevelFP11CSimpleTaskiP6CActor(self->level, self->heightTask, 0, self);
     }
     fn_801C5484(self, time);
     if (self->lifeTime > 0.0f) {

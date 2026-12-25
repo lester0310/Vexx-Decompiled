@@ -116,9 +116,9 @@ void SetMaterial__C16CCollisionOctreeR10CCollision(Octree*, Collision*);
 float Radius__C16CCollisionOctree(Octree*);
 float SignedDistanceToBoundary__C16CCollisionOctreeRC7vector3(Octree*, const Vec3*);
 void Render__C16CCollisionOctreeG5color(Octree*, Color);
-int fn_800B5188(SphereHit*, const Vec3*, const Vec3*, const Vec3*, float);
+int MovingPointCollidesWithSphere__12IntersectionFRQ212Intersection23CSphereToSegmentContactRC7vector3RC7vector3RC7vector3f(SphereHit*, const Vec3*, const Vec3*, const Vec3*, float);
 void Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(Collision*, const void*, int);
-void fn_80124E74(const Vec3&, const Vec3&, Color, float);
+void RenderEllipsoidWireFrame__9RenderingFRC7vector3RC7vector35colorf(const Vec3&, const Vec3&, Color, float);
 float x_sqrt__Ff(float);
 
 static inline float sourceHeight(const Collision* collision) { return SourcePosition__10CCollisionCFv(collision).y; }
@@ -275,7 +275,7 @@ int fn_801231F8(CollisionPart* self, Collision* collision, const Vec3* start, co
     SphereHit hitStorage;
     SphereHit& hit = hitStorage;
     Vec3 center(0.0f, 0.0f, 0.0f);
-    int found = fn_800B5188(&hit, start, motion, &center, self->radius + radius);
+    int found = MovingPointCollidesWithSphere__12IntersectionFRQ212Intersection23CSphereToSegmentContactRC7vector3RC7vector3RC7vector3f(&hit, start, motion, &center, self->radius + radius);
     if (found) {
         Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(collision, &hit, 0);
         bool into = isMovingInto(*start, *motion, center);
@@ -332,7 +332,7 @@ bool fn_80123498(SpherePart* self, const Vec3* point) {
 }
 
 void fn_80123524(SpherePart* self, Color color) {
-    fn_80124E74(Vec3(0.0f, 0.0f, 0.0f), self->radii, color, 12.0f);
+    RenderEllipsoidWireFrame__9RenderingFRC7vector3RC7vector35colorf(Vec3(0.0f, 0.0f, 0.0f), self->radii, color, 12.0f);
 }
 
 bool fn_80123578(SpherePart* self, const Vec3* point, float distance) {

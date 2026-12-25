@@ -10,12 +10,12 @@ extern "C" {
     int fn_802269FC(void*, unsigned int);
     void Spawn__9CParticleFRC14CSpawnParticle(CParticle*, const CSpawnParticle&);
     void Spawn__5CEmitFRC14CSpawnParticle(CEmit* const, const CSpawnParticle&);
-    void fn_80087210(CEmit*);
+    void UpdateAlphaFadeOut__5CEmitFv(CEmit*);
 extern const float lbl_80263148; // -1.0f
 extern const float lbl_8026314C; // 0.0f
 void Advance__9CParticleFf(CEmit*, float);
-void fn_80087610(CEmit*, float);
-void fn_80087348(CEmit*, float);
+void CheckEmit__5CEmitFf(CEmit*, float);
+void Advance__5CEmitFf(CEmit*, float);
 
 
 }
@@ -173,13 +173,13 @@ void Spawn__5CEmitFRC14CSpawnParticle(CEmit* const self, const CSpawnParticle& p
  if (self->GetActor() != 0 && params.unk08 == 0) ParticleAddToActor(self,self->GetActor());
  Spawn__9CParticleFRC14CSpawnParticle(self,params);
 }
-void fn_80087210(CEmit* self) {
+void UpdateAlphaFadeOut__5CEmitFv(CEmit* self) {
  float val=self->unk48->unk04-self->unk0C;
  if (fn_802269FC(self->unk44,0x4000) != 0) val *= self->unk44->unk14;
  if (self->unk44->unk160 > lbl_80263140 && fn_802269FC(self->unk44,4) != 0 && self->unk44->unk160 > (self->unk50-val)) {
  val=(self->unk50-val)/self->unk44->unk160; val=ClampFloat(val,lbl_80263140,lbl_80263144);
  } else val=lbl_80263144;
- if (fn_802269FC(self->unk44,0x00400000) != 0) { CEmit* parent=self->unk4C; if (parent != 0) { if (parent->unk1EC < lbl_80263140) fn_80087210(parent); val *= parent->unk1EC; } }
+ if (fn_802269FC(self->unk44,0x00400000) != 0) { CEmit* parent=self->unk4C; if (parent != 0) { if (parent->unk1EC < lbl_80263140) UpdateAlphaFadeOut__5CEmitFv(parent); val *= parent->unk1EC; } }
  self->unk1EC=val;
 }
 
@@ -202,7 +202,7 @@ static inline int IsSphereOutsideFrustum(
 }
 
 
-void fn_80087348(CEmit* self, float dt) {
+void Advance__5CEmitFf(CEmit* self, float dt) {
     CParticle* dead = 0;
     float radius = self->unk200;
     self->unk1EC = lbl_80263148;
@@ -230,7 +230,7 @@ void fn_80087348(CEmit* self, float dt) {
         }
     }
     if (self->unk1E8 != 0 && self->HasFlag(0x40000000) && !self->HasFlag(0x200)) {
-        fn_80087610(self, dt);
+        CheckEmit__5CEmitFf(self, dt);
     }
     self->flags &= ~0x00400000;
 }

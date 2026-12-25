@@ -177,7 +177,7 @@ static inline CPostProcessing* PostProcessing() {
 }
 static inline FullScreenEffect* ExistingFullScreenEffect(const char* name) {
     return reinterpret_cast<FullScreenEffect*>(
-        fn_8007C340(_s_pPostProcessing__15CPostProcessing, reinterpret_cast<int>(name), -1));
+        GetFullscreenEffect__15CPostProcessingFPCci(_s_pPostProcessing__15CPostProcessing, reinterpret_cast<int>(name), -1));
 }
 
 extern "C" {
@@ -415,7 +415,7 @@ void fn_8005AA84(char* self, char* level) {
     void* processing = _s_pPostProcessing__15CPostProcessing;
     const SceneEffectIdEntry& getId = (*reinterpret_cast<const SceneEffectIdEntry**>(self + 0x28))[10];
     int effectId = getId.call(self + getId.adjustment);
-    char* effect = fn_8007C340(processing, effectId, -1);
+    char* effect = GetFullscreenEffect__15CPostProcessingFPCci(processing, effectId, -1);
     if (effect != 0) {
         const SceneIntVirtualCall& entry = (*reinterpret_cast<const SceneIntVirtualCall**>(effect + 0x20))[5];
         entry.call(effect + entry.adjustment, 0);
@@ -430,7 +430,7 @@ void fn_8005AB0C(char* self) {
     void* processing = _s_pPostProcessing__15CPostProcessing;
     const SceneEffectIdEntry& getId = (*reinterpret_cast<const SceneEffectIdEntry**>(self + 0x28))[10];
     int effectId = getId.call(self + getId.adjustment);
-    char* effect = fn_8007C430(processing, effectId, -1);
+    char* effect = GetEffect__15CPostProcessingFPCci(processing, effectId, -1);
     if (effect != 0) {
         const SceneIntVirtualCall& entry = (*reinterpret_cast<const SceneIntVirtualCall**>(effect + 0x20))[5];
         entry.call(effect + entry.adjustment, 2);
@@ -444,7 +444,7 @@ void fn_8005AB84(char* self) {
     void* processing = _s_pPostProcessing__15CPostProcessing;
     const SceneEffectIdEntry& getId = (*reinterpret_cast<const SceneEffectIdEntry**>(self + 0x28))[10];
     int effectId = getId.call(self + getId.adjustment);
-    char* effect = fn_8007C430(processing, effectId, -1);
+    char* effect = GetEffect__15CPostProcessingFPCci(processing, effectId, -1);
     if (effect != 0) {
         const SceneIntVirtualCall& entry = (*reinterpret_cast<const SceneIntVirtualCall**>(effect + 0x20))[5];
         entry.call(effect + entry.adjustment, 1);

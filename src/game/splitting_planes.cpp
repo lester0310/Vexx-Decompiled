@@ -126,7 +126,7 @@ void fn_800FD0AC(Plane* plane, const char* name) {
     __as__Q25x_std6stringFPCc(&plane->name, name);
 }
 
-Plane* fn_800FD0CC(CSplittingPlanes* self, const char* name) {
+Plane* GetPlaneByName__16CSplittingPlanesCFPCc(CSplittingPlanes* self, const char* name) {
     int i = 0;
     while (i < self->count && x_strcmp__FPCcT0(self->planes[i].name, name)) ++i;
     if (i < self->count) return &self->planes[i];

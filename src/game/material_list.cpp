@@ -35,10 +35,10 @@ struct MaterialNameTable {
 };
 extern void* construct_string(void*, const char*) __asm__("__ct__Q25x_std6stringFPCc");
 
-// 0x801275B8 (284 bytes): fn_801275B8 — CMaterialList::Add: default empty
+// 0x801275B8 (284 bytes): AddMaterial__13CMaterialListFPCci — CMaterialList::Add: default empty
 // name to lbl_8026F0F8, link duplicate chain via +12, push name and entry,
 // return new index.
-int fn_801275B8(void* self, const char* name, int arg3) {
+int AddMaterial__13CMaterialListFPCci(void* self, const char* name, int arg3) {
     MaterialNameTable* table = (MaterialNameTable*)self;
     const char* str;
     if (name != 0 && name[0] != 0) {

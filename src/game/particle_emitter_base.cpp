@@ -21,9 +21,9 @@ extern const float lbl_8026F890;
 extern const float lbl_8026F894;
 extern const float lbl_8026F898;
 
-// 0x8012AEDC (244 bytes): fn_8012AEDC — reset string hash, float fields, and
+// 0x8012AEDC (244 bytes): Clear__8CEmitDefFv — reset string hash, float fields, and
 // four flag bits via fn_80236174.
-void fn_8012AEDC(void* self) {
+void Clear__8CEmitDefFv(void* self) {
     int* ip = (int*)self;
     float* fp = (float*)self;
     ip[2] = 0;
@@ -58,21 +58,21 @@ struct EmitterBase {
     int field38;
 };
 
-// 0x8012AFD0 (64 bytes): fn_8012AFD0 — zero three fields, call the unit-local
-// helper fn_8012AEDC, return self.
-void* fn_8012AFD0(EmitterBase* self) {
+// 0x8012AFD0 (64 bytes): __ct__8CEmitDefFv — zero three fields, call the unit-local
+// helper Clear__8CEmitDefFv, return self.
+void* __ct__8CEmitDefFv(EmitterBase* self) {
     self->field0 = 0;
     self->field34 = 0;
     self->field38 = 0;
-    fn_8012AEDC(self);
+    Clear__8CEmitDefFv(self);
     return self;
 }
 extern float lbl_8026F8C4;
 extern float lbl_8026F8C8;
 
-// 0x8012B010 (64 bytes): fn_8012B010 — if self->f[6] <= lbl_8026F8C4, compute
+// 0x8012B010 (64 bytes): StreamlineData__8CEmitDefFv — if self->f[6] <= lbl_8026F8C4, compute
 // (g_Game->p9c->f28 * lbl_8026F8C8)^2 and store to self->f[6].
-void fn_8012B010(void* self) {
+void StreamlineData__8CEmitDefFv(void* self) {
     if (*(float*)((char*)self + 24) <= lbl_8026F8C4) {
         char* p = *(char**)((char*)_g_Game + 156);
         float v = *(float*)(p + 40) * lbl_8026F8C8;

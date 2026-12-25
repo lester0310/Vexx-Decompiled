@@ -276,7 +276,7 @@ char* BuildFileName__FiPc(int id, const char* name);
 int PlatformGetFileHandleAndBaseOffsetByName__FPcPPvPi(const char*, void**, int*);
 void Cheap3DCalcMicMatrix();
 int Cheap3DCalc3DEffects__FP13AudioInstanceP5PAN3D(AudioInstance*, PAN3D*);
-void fn_8014CF08(AudioInstance*, AudioInstance*);
+void PlatformDupSIForSharedStream__FP13AudioInstanceP13AudioInstance(AudioInstance*, AudioInstance*);
 }
 
 static inline bool DisableInterrupts() {
@@ -304,7 +304,7 @@ static inline int ToDecibels(float volume) {
 // Takes the stream of the instance that owns this object.
 static inline void ShareStream(AudioInstance* instance) {
     AudioInstance* owner = AudioDriver::DriverPointer->items.FindInstancePtrByID(instance->object->id);
-    if (owner && owner != instance) fn_8014CF08(owner, instance);
+    if (owner && owner != instance) PlatformDupSIForSharedStream__FP13AudioInstanceP13AudioInstance(owner, instance);
 }
 
 // The functions marked inline are small functions that retail emits after all
@@ -1084,7 +1084,7 @@ void PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(AudioIn
 }
 
 // 0x8014A250 (700 bytes): does a sound play? Starts the copies again that ended while they must play.
-int fn_8014A250(AudioInstance* instance) {
+int PlatformIsSamplePlaying__FP13AudioInstance(AudioInstance* instance) {
     int j;
     int result = 0;
     StreamInterface* stream = 0;
@@ -1308,7 +1308,7 @@ inline int fn_8014D714(void*, AAAIOP_ReadReply* reply, int) {
 inline void fn_8014D750() {}
 
 // 0x8014D754
-inline void fn_8014D754(AudioInstance* instance) { fn_8014A250(instance); }
+inline void fn_8014D754(AudioInstance* instance) { PlatformIsSamplePlaying__FP13AudioInstance(instance); }
 
 // 0x8014D774
 inline int PlatformGetNumberOfChannels__Fv() { return 48; }
@@ -1366,7 +1366,7 @@ inline void fn_8014D83C(AudioInstance* instance, int* offset, int* size) {
 }
 
 // 0x8014D8DC: PlatformLoadStreamBuffer: returns 1 when the buffer is full
-inline int fn_8014D8DC(AudioInstance* instance, const void* data, int size) {
+inline int PlatformLoadStreamBuffer__FP13AudioInstancePvi(AudioInstance* instance, const void* data, int size) {
     StreamInterface* stream = instance->stream;
     VoiceInterface* header = stream->voices;
     int result = 0;
@@ -1766,7 +1766,7 @@ done:
 }
 
 // 0x8014BDCC: PlatformSet3DListenerParms. mask tells which values to take.
-void fn_8014BDCC(unsigned int mask, AAA_THREE_D_LISTENER* values) {
+void PlatformSet3DListenerParms__FUiP20AAA_THREE_D_LISTENER(unsigned int mask, AAA_THREE_D_LISTENER* values) {
     if ((mask & 1) && x_memcmp__FPCvT0i(&_g3DListener.position, &values->position, 12)) {
         x_memcpy_pointer(&_g3DListener.position, &values->position, 12);
         gbListenerChanged = 1;
@@ -1947,7 +1947,7 @@ void Platform_Cheap3DUpdate__FP13AudioInstance(AudioInstance* instance) {
 }
 
 // 0x8014C6D0: PlatformShareStreamInterface: frees the buffers of a stream, or takes the stream of the owner
-void fn_8014C6D0(AudioInstance*, AudioInstance* instance) {
+void PlatformShareStreamInterface__FP13AudioInstanceP13AudioInstance(AudioInstance*, AudioInstance* instance) {
     StreamInterface* stream = instance->stream;
     if (!stream) {
         ShareStream(instance);
@@ -2091,7 +2091,7 @@ inline void fn_8014D9A0(AudioInstance* instance) {
 }
 
 // 0x8014DA00: PlatformGetStreamStatus
-inline int fn_8014DA00(AudioInstance* instance) {
+inline int PlatformGetStreamStatus__FP13AudioInstance(AudioInstance* instance) {
     if (instance->object->header.type == ITEM_STREAM) {
         if (instance->stream) return instance->stream->status;
         if (instance->flags & INSTANCE_IN_STREAM_LIST) ShareStream(instance);
@@ -2208,7 +2208,7 @@ inline char* BuildFileName__FiPc(int id, const char* name) {
 }
 
 // 0x8014DEBC: PlatformResolveHWInterface: uses the sample that is already in sound memory
-inline int fn_8014DEBC(ItemObject* object) {
+inline int PlatformResolveHWInterface__FP10ItemObject(ItemObject* object) {
     SampleManager& samples = AudioDriver::DriverPointer->samples;
     ChannelData* channels = static_cast<ChannelData*>(samples.FindSamplePointer(object->header.linkedID));
     int result;
@@ -2357,7 +2357,7 @@ char* fn_8014CDFC(const char* name) {
 }
 
 // 0x8014CF08: PlatformDupSIForSharedStream: a copy of the stream of source for target
-void fn_8014CF08(AudioInstance* source, AudioInstance* target) {
+void PlatformDupSIForSharedStream__FP13AudioInstanceP13AudioInstance(AudioInstance* source, AudioInstance* target) {
     StreamInterface* old = source->stream;
     StreamInterface* stream = static_cast<StreamInterface*>(GameAllocate(sizeof(StreamInterface)));
     VoiceInterface* header = static_cast<VoiceInterface*>(GameAllocate(sizeof(VoiceInterface)));

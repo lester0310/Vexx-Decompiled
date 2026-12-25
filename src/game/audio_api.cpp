@@ -91,7 +91,7 @@ void AAA_ResumeAll() {
         DriverPointer->ResumeAll();
 }
 
-AudioInstance* fn_8013B19C(unsigned int id) {
+AudioInstance* AAA_LoadAudioObject(unsigned int id) {
     AudioInstance* instance = 0;
     if (!HasDriver())
         return 0;
@@ -128,13 +128,13 @@ int AAA_PlayAudioObject(AudioInstance* instance, int count) {
     return instance->Play(count, false);
 }
 
-int fn_8013B368(AudioInstance* instance) {
+int AAA_PauseAudioObject(AudioInstance* instance) {
     if (!HasDriver())
         return -2;
     return instance->PausePlayback();
 }
 
-int fn_8013B3B4(AudioInstance* instance) {
+int AAA_ResumeAudioObject(AudioInstance* instance) {
     if (!HasDriver())
         return -2;
     return instance->ResumePlayback();
@@ -157,13 +157,13 @@ int AAA_FreeAudioObject(AudioInstance* instance) {
     return -300;
 }
 
-int fn_8013B4D0(AudioInstance* instance, int name, int value) {
+int AAA_SetInstanceVariance(AudioInstance* instance, int name, int value) {
     if (!HasDriver())
         return -2;
     return instance->SetVariance(name, value, 0, true);
 }
 
-int fn_8013B524(AudioInstance* instance, int name, float value, float time) {
+int AAA_SetParameterModulatorValue(AudioInstance* instance, int name, float value, float time) {
     if (!HasDriver())
         return -2;
     if (time <= 0.0f)
@@ -171,7 +171,7 @@ int fn_8013B524(AudioInstance* instance, int name, float value, float time) {
     return instance->RampModulatorValue(name, value, time, true);
 }
 
-int fn_8013B590(AudioInstance* instance, int name, float* value) {
+int AAA_GetParameterModulatorValue(AudioInstance* instance, int name, float* value) {
     if (!HasDriver())
         return -2;
     return instance->GetModulatorValue(name, value);

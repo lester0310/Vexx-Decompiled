@@ -159,14 +159,14 @@ int ResourcesAreLoaded__6CActorCFv(const Actor*);
 void SetNeverUpdates__6CActorFi(Actor*, int);
 void SetRendered__6CActorFi(Actor*, int);
 void fn_800D26A0(Actor*);
-void fn_80052E34(Actor*);
+void UnloadActorResources__FP6CActor(Actor*);
 void fn_80226934(FragmentNames*, const char*);
 void fn_80226424(FragmentNames*, int);
 void fn_8022695C(FragmentNames*);
 void fn_80226388(FragmentNames*, int);
 
 int fn_80052574(const Level*);
-int fn_8005299C(const Actor*);
+int ActorResourcesLoaded__FP6CActor(const Actor*);
 void LoadActorResources__FP6CActor(Actor*);
 
 static inline void sendEvent(const ActorPtr& to, int event, int sender, const int& data) {
@@ -263,7 +263,7 @@ void fn_80052644() { fn_80050530(1, 65535); }
 static inline int allLoaded(const Actor* actor) {
     if (ResourcesAreLoaded__6CActorCFv(actor)) {
         for (const Actor* child = actor->FirstChild(); child; child = child->next)
-            if (!fn_8005299C(child))
+            if (!ActorResourcesLoaded__FP6CActor(child))
                 return 0;
         return 1;
     }
@@ -277,7 +277,7 @@ static inline void loadAll(Actor* actor) {
 }
 
 // 0x80052670: switch the fragment on once its actor's resources are in memory
-void fn_80052670(Fragment* self) {
+void Update__14CLevelFragmentFv(Fragment* self) {
     if (self->state == FRAGMENT_LOADING && !_g_Game->loader->busy && allLoaded(self->actor)) {
         self->state = FRAGMENT_LOADED;
         SetNeverUpdates__6CActorFi(self->actor, self->updated == 0);
@@ -332,12 +332,12 @@ void SetActor__14CLevelFragmentFP6CActor(Fragment* self, Actor* actor) { self->a
 
 void LoadActorResources__FP6CActor(Actor* actor) { loadAll(actor); }
 
-int fn_8005299C(const Actor* actor) { return allLoaded(actor); }
+int ActorResourcesLoaded__FP6CActor(const Actor* actor) { return allLoaded(actor); }
 
 void fn_80052A14(Fragment* self) { startLoading(self); }
 
 // 0x80052AB8: switch the fragment off and free its actor's resources
-void fn_80052AB8(Fragment* self) {
+void Unload__14CLevelFragmentFv(Fragment* self) {
     if (self->state == FRAGMENT_LOADING) {
         self->word16 = 0;
     } else {
@@ -346,7 +346,7 @@ void fn_80052AB8(Fragment* self) {
     Actor* actor = self->actor;
     fn_800D26A0(actor);
     for (Actor* child = actor->FirstChild(); child; child = child->next)
-        fn_80052E34(child);
+        UnloadActorResources__FP6CActor(child);
     self->state = FRAGMENT_EMPTY;
     self->word16 = 0;
     self->updated = 0;
@@ -354,7 +354,7 @@ void fn_80052AB8(Fragment* self) {
     }
 }
 
-FragmentNames* fn_80052B60(FragmentNames* self) {
+FragmentNames* __ct__15CLevelFragmentsFv(FragmentNames* self) {
     char allocator;
     fn_80226934(self, &allocator);
     fn_80226424(self, 10);

@@ -237,12 +237,12 @@ MeshObject::MeshObject(const MeshResource* resource) {
 }
 extern "C" {
 
-// 0x800FB240 fn_800FB240
+// 0x800FB240 LoadStreams__5CMeshFPC20CStreamFileNamesList
 static inline void clearAnimations(MeshState* self) {
     delete self->animations;
     self->animations = 0;
 }
-void fn_800FB240(MeshState* self, const StreamNames* streams) {
+void LoadStreams__5CMeshFPC20CStreamFileNamesList(MeshState* self, const StreamNames* streams) {
     clearAnimations(self);
     self->animations = new MeshAnimations;
     fn_800FADE0(self->animations, streams, self);

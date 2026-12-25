@@ -93,14 +93,14 @@ typedef int (*FileExistsFunc)(const char* name);
 
 extern "C" {
 FileHandle fn_8013AA2C(const char*, const char*);
-int fn_8013AA34(FileHandle, void*, int);
-int fn_8013AA3C(FileHandle, const void*, int);
+int DUMMY_Read__FPUiPUci(FileHandle, void*, int);
+int DUMMY_Write__FPUiPCUci(FileHandle, const void*, int);
 int fn_8013AA44(FileHandle, int, int);
-int fn_8013AA4C(FileHandle);
+int DUMMY_Tell__FPUi(FileHandle);
 int fn_8013AA54(FileHandle);
-void fn_8013AA64(FileHandle);
-int fn_8013AA68(FileHandle);
-void fn_8013A3A4(const char* name, ReadCallback callback, void* user, int offset, int size);
+void DUMMY_Close__FPUi(FileHandle);
+int DUMMY_Flush__FPUi(FileHandle);
+void DUMMY_AsyncLoad__FPCcPFPCvUiPv_vPvii(const char* name, ReadCallback callback, void* user, int offset, int size);
 }
 void DUMMY_Synchronize();
 int DUMMY_ResolveFile(const char** name, int* offset, int* size);
@@ -114,15 +114,15 @@ unsigned int lbl_802A6724 = 0x12345678;
 PrintFunc _STDIO_Print = DUMMY_Print;
 PrintAtFunc _STDIO_PrintAt = DUMMY_PrintAt;
 OpenFunc _STDIO_Open = fn_8013AA2C;
-CloseFunc _STDIO_Close = fn_8013AA64;
-ReadFunc lbl_802A6738 = fn_8013AA34;
-WriteFunc lbl_802A673C = fn_8013AA3C;
-FlushFunc lbl_802A6740 = fn_8013AA68;
+CloseFunc _STDIO_Close = DUMMY_Close__FPUi;
+ReadFunc lbl_802A6738 = DUMMY_Read__FPUiPUci;
+WriteFunc lbl_802A673C = DUMMY_Write__FPUiPCUci;
+FlushFunc lbl_802A6740 = DUMMY_Flush__FPUi;
 SeekFunc _STDIO_Seek = fn_8013AA44;
-TellFunc lbl_802A6748 = fn_8013AA4C;
+TellFunc lbl_802A6748 = DUMMY_Tell__FPUi;
 EofFunc lbl_802A674C = fn_8013AA54;
 FileLengthFunc _STDIO_FileLength = DUMMY_FileLength;
-ReadAsyncFunc lbl_802A6754 = fn_8013A3A4;
+ReadAsyncFunc lbl_802A6754 = DUMMY_AsyncLoad__FPCcPFPCvUiPv_vPvii;
 SynchronizeFunc lbl_802A6758 = DUMMY_Synchronize;
 ResolveFileFunc _STDIO_ResolveFile = DUMMY_ResolveFile;
 FileExistsFunc _STDIO_FileExists = DUMMY_FileExists;
@@ -173,7 +173,7 @@ int x_fprintf(FileHandle file, const char* format, ...) {
 
 extern "C" {
 // Without asynchronous files: reads now, and calls back at the next synchronization.
-void fn_8013A3A4(const char* name, ReadCallback callback, void* user, int offset, int size) {
+void DUMMY_AsyncLoad__FPCcPFPCvUiPv_vPvii(const char* name, ReadCallback callback, void* user, int offset, int size) {
     FileHandle file = _STDIO_Open(name, "rb");
     if (!file) {
         callback(0, 0, user);
@@ -238,23 +238,23 @@ void x_SetIOHandlers(OpenFunc open, CloseFunc close, ReadFunc read, WriteFunc wr
     if (!_STDIO_Open)
         _STDIO_Open = fn_8013AA2C;
     if (!_STDIO_Close)
-        _STDIO_Close = fn_8013AA64;
+        _STDIO_Close = DUMMY_Close__FPUi;
     if (!lbl_802A6738)
-        lbl_802A6738 = fn_8013AA34;
+        lbl_802A6738 = DUMMY_Read__FPUiPUci;
     if (!lbl_802A673C)
-        lbl_802A673C = fn_8013AA3C;
+        lbl_802A673C = DUMMY_Write__FPUiPCUci;
     if (!lbl_802A6740)
-        lbl_802A6740 = fn_8013AA68;
+        lbl_802A6740 = DUMMY_Flush__FPUi;
     if (!_STDIO_Seek)
         _STDIO_Seek = fn_8013AA44;
     if (!lbl_802A6748)
-        lbl_802A6748 = fn_8013AA4C;
+        lbl_802A6748 = DUMMY_Tell__FPUi;
     if (!lbl_802A674C)
         lbl_802A674C = fn_8013AA54;
     if (!_STDIO_FileLength)
         _STDIO_FileLength = DUMMY_FileLength;
     if (!lbl_802A6754)
-        lbl_802A6754 = fn_8013A3A4;
+        lbl_802A6754 = DUMMY_AsyncLoad__FPCcPFPCvUiPv_vPvii;
     if (!lbl_802A6758)
         lbl_802A6758 = DUMMY_Synchronize;
     if (!_STDIO_ResolveFile)
@@ -303,17 +303,17 @@ inline int DUMMY_FileExists(const char* name) {
 
 extern "C" {
 inline FileHandle fn_8013AA2C(const char*, const char*) { return 0; }
-inline int fn_8013AA34(FileHandle, void*, int) { return 0; }
-inline int fn_8013AA3C(FileHandle, const void*, int) { return 0; }
+inline int DUMMY_Read__FPUiPUci(FileHandle, void*, int) { return 0; }
+inline int DUMMY_Write__FPUiPCUci(FileHandle, const void*, int) { return 0; }
 inline int fn_8013AA44(FileHandle, int, int) { return 0; }
-inline int fn_8013AA4C(FileHandle) { return 0; }
+inline int DUMMY_Tell__FPUi(FileHandle) { return 0; }
 inline int fn_8013AA54(FileHandle) { return 0; }
 }
 inline void DUMMY_Print(const char*) {}
 inline void DUMMY_PrintAt(const char*, int, int) {}
 extern "C" {
-inline void fn_8013AA64(FileHandle) {}
-inline int fn_8013AA68(FileHandle) { return 0; }
+inline void DUMMY_Close__FPUi(FileHandle) {}
+inline int DUMMY_Flush__FPUi(FileHandle) { return 0; }
 }
 
 inline int DUMMY_FileLength(FileHandle file) {

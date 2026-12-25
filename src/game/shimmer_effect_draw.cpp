@@ -16,7 +16,7 @@ void fn_801F3208(ShimmerEffect* self) {
         missing = 0;
     if (!missing && self->particles->count) {
         beginMaterials();
-        fn_80011F2C(0x05555335);
+        DRAW_SetMode__FUi(0x05555335);
         if (!fn_801F6988(ScreenCopies::Get(), 1, 0, 0, 0, 0))
             return;
         fn_800137F8(1, 0, 1, 1.0f, 0.5f, 1, 1, 0, 0, 1, 1);
@@ -113,7 +113,7 @@ void fn_801F3A50(ShimmerEffect* self) {
     ScreenLevel* level = currentLevel(self);
     if (level && (camera || !self->cameras.empty()) && self->particles->count && hasSecondStage(self->particles) == 1) {
         beginMaterials();
-        fn_80011F2C(0x05555335);
+        DRAW_SetMode__FUi(0x05555335);
         if (!fn_801F6988(ScreenCopies::Get(), 1, 0, 0, 1, 0))
             return;
         fn_800137F8(1, 0, 1, 1.0f, 0.5f, 1, 1, 0, 0, 1, 1);

@@ -17,7 +17,7 @@ void* __nwa__FUiPCci(unsigned int);
 void __builtin_vec_delete(void*);
 void Reset__8x_bitmapFv(x_bitmap*);
 void* x_memcpy_pointer(void* to, const void* from, int size);
-void fn_8013468C(x_bitmap*, x_bitmap*);
+void Load__8x_bitmapFPv(x_bitmap*, x_bitmap*);
 void fn_80134578(x_bitmap*, char* pixels);
 void fn_8000D15C(x_bitmap*);  // makes the texture known to the graphics chip
 void fn_8000D198(x_bitmap*);
@@ -26,7 +26,7 @@ void* fn_8012D2A4(void*, int size, int, int, int);
 CMemoryManager* fn_800AB3D4(void*, CMemoryManager*, void*, int size);
 void fn_8023C1E8(void*, CMemoryManager*, int, void (*)(const void*, int, int));
 void fn_8023C37C(void*, int);
-void fn_800ABF2C();
+void RegisterTextureResource__21CResourceCacheManagerFUi();
 extern CMemoryManager* lbl_803097F4;
 extern char lbl_802AAA20[];  // virtual table of CTexturePAKFileData
 extern char lbl_802AA6B0[];  // and of its base class
@@ -112,7 +112,7 @@ void fn_800ACF5C(CResourceManager* self, int index, const char* path) {
     x_bitmap* bitmap = static_cast<x_bitmap*>(memory->LookUp(handle));
     Reset__8x_bitmapFv(bitmap);
     lbl_802A6738(file, bitmap, size);
-    fn_8013468C(bitmap, bitmap);
+    Load__8x_bitmapFPv(bitmap, bitmap);
     fn_8000D15C(bitmap);
     int bytes = memory->EndCount();
     fn_8023C6A8(self, index, handle, bytes);
@@ -120,7 +120,7 @@ void fn_800ACF5C(CResourceManager* self, int index, const char* path) {
 }
 
 // LoadAndParsePAKFile
-CPAKFileData* fn_800AD0B0(CResourceManager* self, const char* path, unsigned int argument, unsigned int hash) {
+CPAKFileData* LoadAndParsePAKFile__23CTextureResourceManagerFPcUiUi(CResourceManager* self, const char* path, unsigned int argument, unsigned int hash) {
     CPAKFileData* pak = 0;
     const char* mode = "rb";
     void* file = _STDIO_Open(path, mode);
@@ -136,7 +136,7 @@ CPAKFileData* fn_800AD0B0(CResourceManager* self, const char* path, unsigned int
             TreeEntry entry = tree.Entries()[i];
             x_bitmap* bitmap = reinterpret_cast<x_bitmap*>(entry.offset + reinterpret_cast<unsigned int>(pak->data));
             int length = bitmap->size;
-            fn_8013468C(bitmap, bitmap);
+            Load__8x_bitmapFPv(bitmap, bitmap);
             int used = length + 32;
             char* pixels = reinterpret_cast<char*>(bitmap);
             int padding = reinterpret_cast<int>(pixels + used);
@@ -174,7 +174,7 @@ void fn_800AD340() {
     lbl_802A629C = fn_800AB3D4(__nw__FUi(68), lbl_803097F4, lbl_802A62A0, 0x6C0000);
     CResourceManager* manager = fn_800AD4DC(__nw__FUi(76), lbl_802A629C);
     *slot = manager;
-    manager->release = fn_800ABF2C;
+    manager->release = RegisterTextureResource__21CResourceCacheManagerFUi;
 }
 
 // AsyncCallback
@@ -185,7 +185,7 @@ void fn_800AD3D0(const void* data, int size, int index) {
     x_bitmap* bitmap = static_cast<x_bitmap*>(memory->LookUp(handle));
     Reset__8x_bitmapFv(bitmap);
     x_memcpy_pointer(bitmap, data, size);
-    fn_8013468C(bitmap, bitmap);
+    Load__8x_bitmapFPv(bitmap, bitmap);
     fn_8000D15C(bitmap);
     int bytes = memory->EndCount();
     fn_8023C6A8(_gTextureResourceManager, index, handle, bytes);
@@ -200,13 +200,13 @@ CResourceManager* fn_800AD4DC(void* storage, CMemoryManager* memory) {
 }
 
 // Destructor
-void fn_800AD524(ManagerWords* self, int flags) {
+void __dt__23CTextureResourceManagerFv(ManagerWords* self, int flags) {
     self->table = lbl_802AA9E0;
     fn_8023C37C(self, flags);
 }
 
 // Takes one texture away from the graphics chip.
-void fn_800AD554(CResourceManager* self, int index) {
+void HandleObjectDeletion__23CTextureResourceManagerFUi(CResourceManager* self, int index) {
     fn_8000D198(static_cast<x_bitmap*>(self->memory->LookUp(reinterpret_cast<void*>(self->entries[index].state))));
 }
 
@@ -232,7 +232,7 @@ void fn_800AD5FC(CPAKFileData* self) {
 x_bitmap* fn_800AD640() {
     x_bitmap* bitmap = fn_8022DCC8();
     if (!(bitmap->flags & kInPak))
-        fn_8013468C(bitmap, bitmap);
+        Load__8x_bitmapFPv(bitmap, bitmap);
     return bitmap;
 }
 

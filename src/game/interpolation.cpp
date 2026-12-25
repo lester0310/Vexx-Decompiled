@@ -20,7 +20,7 @@ struct Interpolation {
 
 extern "C" {
 // 0x8011750C: from 'from' to 'to' along a cosine, faster at the start
-float fn_8011750C(float from, float to, float time, float duration) {
+float FloatCosBlend__Fffff(float from, float to, float time, float duration) {
     if (duration != 0.0f) {
         if (time < 0.0f)
             time = -time;
@@ -36,7 +36,7 @@ float fn_8011750C(float from, float to, float time, float duration) {
     return to;
 }
 
-int fn_801175B0(Interpolation* self, float from, float to, float duration) {
+int Setup__20CCosineInterpolationFfff(Interpolation* self, float from, float to, float duration) {
     if (duration < lbl_8026D7CC)
         return 0;
     self->m_value = self->m_from = from;

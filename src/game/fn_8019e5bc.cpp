@@ -18,7 +18,7 @@ void* FindHistoryItem__10CHistoriesCFPCcUs(void* histories, const char* name, un
 int fn_80043CC8(void* game, void* item);
 void* FirstActorByName__10CActorTreeCFPCc(void* outActor, void* tree, const char* name, ...);
 void SetActive__6CActorFi(void* actor, int active);
-void fn_80043B9C(void* game, void* item, int, int, int, int, int);
+void SetHistoryItem__5CGameFUiiiiiP6CLevel(void* game, void* item, int, int, int, int, int);
 void fn_80154A58(void* game, int, int);
 
 int fn_8019E5BC(void* unused, char* self) {
@@ -38,7 +38,7 @@ int fn_8019E5BC(void* unused, char* self) {
             SetActive__6CActorFi(found, 1);
             void* game2 = *(void**)&_g_JinxedGame;
             void* item2 = FindHistoryItem__10CHistoriesCFPCcUs(*(void**)((char*)game2 + 176), name, 21);
-            fn_80043B9C(game2, item2, 0, 0, 0, 1, 0);
+            SetHistoryItem__5CGameFUiiiiiP6CLevel(game2, item2, 0, 0, 0, 1, 0);
             return *(int*)(*(char**)(self + 632) + 8);
         } else {
             void* g = *(void**)&_g_JinxedGame;

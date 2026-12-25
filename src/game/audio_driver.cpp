@@ -461,7 +461,7 @@ int AudioDriver::DiskInterface() {
                     if (instance) instance->PostLoadOperations(false);
                     break;
                 case ITEM_LOADED:
-                    if (fn_8014DA00(instance) == 12 && fn_8014D8DC(instance, reply.data, reply.size)) fn_8014DA88(instance, 10);
+                    if (PlatformGetStreamStatus__FP13AudioInstance(instance) == 12 && PlatformLoadStreamBuffer__FP13AudioInstancePvi(instance, reply.data, reply.size)) fn_8014DA88(instance, 10);
                     break;
                 }
                 diskState = DISK_IDLE;
@@ -506,7 +506,7 @@ int AudioDriver::DiskInterface() {
                     switch (object->Info()->type) {
                     case ITEM_SAMPLE:
                         if (object->Info()->format & 0x03000000) break;
-                        if (fn_8014DEBC(object)) {
+                        if (PlatformResolveHWInterface__FP10ItemObject(object)) {
                             object->state = ITEM_LOADED;
                             if (instance) instance->PostLoadOperations(false);
                             break;
@@ -681,7 +681,7 @@ int AudioDriver::DiskInterface() {
                     break;
                 case ITEM_LOADED:
                 case ITEM_NOT_LOADED:
-                    if (instance && fn_8014DA00(instance) == 12) {
+                    if (instance && PlatformGetStreamStatus__FP13AudioInstance(instance) == 12) {
                         fn_8014D83C(instance, reinterpret_cast<int*>(&offset), reinterpret_cast<int*>(&size));
                         PlatformAsyncReadFileBlock__FiPcP10ItemObjectP16AAAIOP_ReadReplyUiUiUi(object->header.linkedID, lbl_8027288C, object,
                                                                                                &reply, size, offset, 0);
@@ -866,7 +866,7 @@ int AudioDriver::Set3dListenerValue(unsigned int mask, AAA_THREE_D_LISTENER* val
             changed |= 128;
         }
     }
-    if (changed) fn_8014BDCC(changed, &listener);
+    if (changed) PlatformSet3DListenerParms__FUiP20AAA_THREE_D_LISTENER(changed, &listener);
     return AUDIO_OK;
 }
 

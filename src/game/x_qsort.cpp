@@ -11,7 +11,7 @@ int lbl_8030AEE4;      // 4 elements: the smallest part to partition
 int lbl_8030AEE8;      // 6 elements: the smallest part with a median of three
 Compare lbl_8030AEEC;
 
-void fn_80138B24(char* base, char* max);
+void PseudoQuickSort__FPUcPUc(char* base, char* max);
 }
 
 void operator delete[](void* memory) {
@@ -20,7 +20,7 @@ void operator delete[](void* memory) {
 
 extern "C" {
 // x_qsort
-void fn_80138964(void* data, int count, int size, Compare compare) {
+void x_qsort__FPCviiPFPCvPCv_i(void* data, int count, int size, Compare compare) {
     char* base = static_cast<char*>(data);
     unsigned char c;
     char *i, *j, *lo, *hi;
@@ -34,7 +34,7 @@ void fn_80138964(void* data, int count, int size, Compare compare) {
     lbl_8030AEE8 = lbl_8030AEE0 * 6;
     max = base + count * lbl_8030AEE0;
     if (count >= 4) {
-        fn_80138B24(base, max);
+        PseudoQuickSort__FPUcPUc(base, max);
         hi = base + lbl_8030AEE4;
     } else {
         hi = max;
@@ -66,7 +66,7 @@ void fn_80138964(void* data, int count, int size, Compare compare) {
 }
 
 // Sorts [base, max) down to parts of less than four elements.
-void fn_80138B24(char* base, char* max) {
+void PseudoQuickSort__FPUcPUc(char* base, char* max) {
     char c, *i, *j, *jj;
     int ii;
     char *mid, *tmp;
@@ -127,12 +127,12 @@ void fn_80138B24(char* base, char* max) {
         i = (j = mid) + lbl_8030AEE0;
         if ((lo = j - base) <= (hi = max - i)) {
             if (lo >= lbl_8030AEE4)
-                fn_80138B24(base, j);
+                PseudoQuickSort__FPUcPUc(base, j);
             base = i;
             lo = hi;
         } else {
             if (hi >= lbl_8030AEE4)
-                fn_80138B24(i, max);
+                PseudoQuickSort__FPUcPUc(i, max);
             max = j;
         }
     } while (lo >= lbl_8030AEE4);

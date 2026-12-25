@@ -322,7 +322,7 @@ CEffect* FindEffect__10CEffectSysF11CStringHash(CEffectSysData*, CStringHash);
 static inline PartDefIter MapBegin(PartDefTree* tree) { return fn_80233F8C(tree); }
 static inline PartDefIter MapEnd(PartDefTree* tree) { return fn_0x80233FA4(tree); }
 static inline int IterNotEq(PartDefNode* endNode, PartDefNode* curNode) { return (endNode != curNode) ? 1 : 0; }
-void fn_800865E4(CEffectSysData* self) {
+void EmptyAllLists__10CEffectSysFv(CEffectSysData* self) {
     PartDefIter it;
     it = MapBegin(&self->partDefs);
     while (IterNotEq(MapEnd(&self->partDefs).node, it.node)) {
@@ -448,7 +448,7 @@ CEffectSysData* CEffectSys_ctor(CEffectSysData* self) {
 }
 
 void __dt__10CEffectSysFv(CEffectSysData* self, int flags) {
-    fn_800865E4(self);
+    EmptyAllLists__10CEffectSysFv(self);
     fn_80233008(&self->effects, 2);
     fn_802327A0(&self->emitDefs, 2);
     fn_80231F60(&self->partDefs, 2);

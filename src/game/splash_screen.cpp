@@ -12,7 +12,7 @@ void fn_801346F8(void*, void*);
 void fn_8000D15C(void*);
 void fn_80005288();
 void fn_80006164();
-void fn_80011F2C(unsigned);
+void DRAW_SetMode__FUi(unsigned);
 void ENG_SetFogLocked__Fi(int);
 void fn_8000D1D4(void*);
 struct Color { unsigned char r, g, b, a; };
@@ -29,7 +29,7 @@ inline void setWhite(Color* color, int channel) {
 inline void drawSplash(void* bitmap, Color& white) {
     Color* color = &white;
     fn_80006164();
-    fn_80011F2C(0x55555333);
+    DRAW_SetMode__FUi(0x55555333);
     ENG_SetFogLocked__Fi((int)bitmap);
     fn_8000D1D4(bitmap);
     setWhite(color, -1);

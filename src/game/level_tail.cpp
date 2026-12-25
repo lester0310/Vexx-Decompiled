@@ -63,7 +63,7 @@ void fn_0x80224618(Vector<CActor*>*, int);
 void fn_0x8022473C(Vector<int>*, int);
 Sounds* fn_80080D24(void*);
 void __dt__7CSoundsFv(Sounds*, int);
-int fn_80047188(Level*);
+int Reset__6CLevelFv(Level*);
 ActorType* FindType__14CActorTypeListCFPCc(ActorTypeList*, const char*);
 int AddActorInstances__6CLevelFPCcPC6CActor(Level*, const char*, const CActor*);
 void CParticleContainer_EnableParticleSystem(Particles*);
@@ -106,26 +106,26 @@ void fn_800F3DD0(void*);
 void fn_800F3E14(void*);
 void fn_800E7AA4(Portals*, Camera*);        // CPortalManager::Render
 void CParticleContainer_Render(Particles*, int);
-void fn_8007B78C(PostEffects*);             // CPostEffects::TurnOnAllEffects
-void fn_8007B7EC(PostEffects*);             // CPostEffects::TurnOffAllEffects
-void fn_8007BA64(PostProcessing*);          // CPostProcessing::StartRender
+void TurnOnAllEffects__12CPostEffectsFv(PostEffects*);             // CPostEffects::TurnOnAllEffects
+void TurnOffAllEffects__12CPostEffectsFv(PostEffects*);             // CPostEffects::TurnOffAllEffects
+void StartRender__15CPostProcessingFv(PostProcessing*);          // CPostProcessing::StartRender
 void fn_8007C0B0(PostProcessing*);          // CPostProcessing::StopRender
 void fn_8007C15C(PostProcessing*);          // CPostProcessing::StopRenderAfterOverlays
-void fn_8007C208(PostProcessing*);          // CPostProcessing::Display
-void fn_8007C270(PostProcessing*);          // CPostProcessing::DisplayAfterOverlays
-void fn_8007C2D8(PostProcessing*);          // CPostProcessing::Clear
+void Display__15CPostProcessingFv(PostProcessing*);          // CPostProcessing::Display
+void DisplayAfterOverlays__15CPostProcessingFv(PostProcessing*);          // CPostProcessing::DisplayAfterOverlays
+void Clear__15CPostProcessingFv(PostProcessing*);          // CPostProcessing::Clear
 void fn_800DDB60(Camera*, Matrix4*);
-int fn_8004D850(const Level*, QuickVector<Region*>&, const Vector3&, const void*, const CActor*);   // CLevel::FindRegions
+int FindRegions__6CLevelCFR23CQuickVector_P7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(const Level*, QuickVector<Region*>&, const Vector3&, const void*, const CActor*);   // CLevel::FindRegions
 Region* fn_800EB638(const QuickVector<Region*>&);   // CRegion::FirstFluidRegion
-CActor* fn_800ED340(void*, float, unsigned int, unsigned int, float, float, float, float, float, float);
-CActor* fn_800ECDD8(void*, float, float, float, float, float, float, float, float, const Camera*);
+CActor* __ct__12CScreenShakeFfUiUiffffff(void*, float, unsigned int, unsigned int, float, float, float, float, float, float);
+CActor* __ct__12CScreenFlashFffffffffPC7CCamera(void*, float, float, float, float, float, float, float, float, const Camera*);
 void fn_8004F234(Level*, float, float, float, float, const Vector3&);   // CLevel::ActivateRumble
 void fn_8008646C(int, int, float);          // CInputManager::RumblePlay
 int GetProperty__15CTextFileParserFPvPC9CProperty(TextFileParser*, void*, const Property*);
 String* __ct__Q25x_std6stringFPCc(String*, const char*);
 void __as__Q25x_std6stringFPCc(void*, const char*);
 void NormalizePath__5CGameFRQ25x_std6string(String*);
-int fn_8007A564(PerformanceGroups*, const char*);   // CPerformanceGroups::FindFileName
+int FindFileName__18CPerformanceGroupsCFPCc(PerformanceGroups*, const char*);   // CPerformanceGroups::FindFileName
 void fn_8007A600(PerformanceGroups*, int);          // CPerformanceGroups::StopPlaying
 void fn_80226220(void*, const ExpensiveTask&);
 int FindNumberByNickName__15CLevelFragmentsCFPCc(FragmentList*, const char*);
@@ -164,7 +164,7 @@ inline Region* FluidRegionAt(const Level* level, const Vector3& position) {
     Region* buffer[40];
     QuickVector<Region*> regions(buffer, 40);
     Region* region = 0;
-    if (fn_8004D850(level, regions, position, 0, 0) > 0)
+    if (FindRegions__6CLevelCFR23CQuickVector_P7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(level, regions, position, 0, 0) > 0)
         region = fn_800EB638(regions);
     return region;
 }
@@ -195,7 +195,7 @@ void fn_80050654(Level* level) {
     if (level->sounds)
         __dt__7CSoundsFv(level->sounds, 3);
     level->sounds = sounds;
-    fn_80047188(level);
+    Reset__6CLevelFv(level);
 }
 
 void AddActorInstancesFromType__6CLevelFPCcPC6CActor(Level* level, const char* typeName, const CActor* parent) {
@@ -218,7 +218,7 @@ void fn_80050780(Level* level) {
 }
 
 // CLevel::InitializeParticleSystem
-void fn_800507D0(Level* level) {
+void InitializeParticleSystem__6CLevelFv(Level* level) {
     if (!level->noParticles && !level->particlesInitialized) {
         InitializeParticleSystem__18CParticleContainerFv(level->particles);
         level->particlesInitialized = 1;
@@ -241,7 +241,7 @@ void CLevel_SetupProps(Level* level) {
 void CLevel_SetupActor() {}
 
 // CLevel::DeleteProps
-void fn_800508B0(Level* level) {
+void DeleteProps__6CLevelFv(Level* level) {
     while (!level->props.IsEmpty()) {
         Prop* prop = level->props.Back();
         popProp(&level->props);
@@ -509,7 +509,7 @@ void fn_80051568(Level* level, Camera* camera) {
 void fn_800515D8() {}
 
 // CLevel::RenderPortals
-void fn_800515DC(Level* level, Camera* camera) {
+void RenderPortals__6CLevelFP7CCamera(Level* level, Camera* camera) {
     if (camera) {
         if (lbl_8030A0B4)
             fn_800F3DD0(lbl_8030A0B4);
@@ -530,26 +530,26 @@ void fn_8005163C(Level* level, Camera* camera) {
 }
 
 void CLevel_SetupPostRenderSpecialEffects(Level* level, Camera* camera) {
-    fn_8007B78C(level->postEffects);
+    TurnOnAllEffects__12CPostEffectsFv(level->postEffects);
     _s_pPostProcessing__15CPostProcessing->camera = camera;
     _s_pPostProcessing__15CPostProcessing->level = level;
-    fn_8007BA64(_s_pPostProcessing__15CPostProcessing);
-    fn_8007C2D8(_s_pPostProcessing__15CPostProcessing);
+    StartRender__15CPostProcessingFv(_s_pPostProcessing__15CPostProcessing);
+    Clear__15CPostProcessingFv(_s_pPostProcessing__15CPostProcessing);
 }
 
 void CLevel_FinishPostRenderSpecialEffects() {
     fn_8007C0B0(_s_pPostProcessing__15CPostProcessing);
     _s_pPostProcessing__15CPostProcessing->camera = 0;
     _s_pPostProcessing__15CPostProcessing->level = 0;
-    fn_8007C208(_s_pPostProcessing__15CPostProcessing);
+    Display__15CPostProcessingFv(_s_pPostProcessing__15CPostProcessing);
 }
 
 void CLevel_FinishPostRenderSpecialEffectsAfterOverlays(Level* level) {
     fn_8007C15C(_s_pPostProcessing__15CPostProcessing);
     _s_pPostProcessing__15CPostProcessing->camera = 0;
     _s_pPostProcessing__15CPostProcessing->level = 0;
-    fn_8007C270(_s_pPostProcessing__15CPostProcessing);
-    fn_8007B7EC(level->postEffects);
+    DisplayAfterOverlays__15CPostProcessingFv(_s_pPostProcessing__15CPostProcessing);
+    TurnOffAllEffects__12CPostEffectsFv(level->postEffects);
 }
 
 int CLevel_GetCurrentCameraMatrix(const Level* level, Matrix4* matrix) {
@@ -599,17 +599,17 @@ int fn_8005191C(Level* level, const CActor* attacker, const float& amount, const
 }
 
 // CLevel::ActivateScreenShake
-void fn_80051A44(Level* level, float seconds, unsigned int kind, unsigned int axes, float limitX, float limitY, float speedX,
+void ActivateScreenShake__6CLevelFfUiUifffRC7vector3fff(Level* level, float seconds, unsigned int kind, unsigned int axes, float limitX, float limitY, float speedX,
                  const Vector3& position, float speedY, float nearScale, float farScale) {
-    CActor* shake = fn_800ED340(__nw__FUi(696), seconds, kind, axes, limitX, limitY, speedX, speedY, nearScale, farScale);
+    CActor* shake = __ct__12CScreenShakeFfUiUiffffff(__nw__FUi(696), seconds, kind, axes, limitX, limitY, speedX, speedY, nearScale, farScale);
     SetPosition__6CActorFRC7vector3(shake, position);
     SpawnNow(level, shake, 0);
 }
 
 // CLevel::ActivateScreenFlash
-CActor* fn_80051B6C(Level* level, float a, float b, float c, float d, float e, float f, float g, float h,
+CActor* ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(Level* level, float a, float b, float c, float d, float e, float f, float g, float h,
                     const Vector3& position, const Camera* camera) {
-    CActor* flash = fn_800ECDD8(__nw__FUi(672), a, b, c, d, e, f, g, h, camera);
+    CActor* flash = __ct__12CScreenFlashFffffffffPC7CCamera(__nw__FUi(672), a, b, c, d, e, f, g, h, camera);
     SetPosition__6CActorFRC7vector3(flash, position);
     SpawnNow(level, flash, 0);
     return flash;
@@ -627,7 +627,7 @@ void fn_80051CC4(Level*, int player, float strength) {
 }
 
 // CLevel::TriggerLinks
-void fn_80051D20(Level* level, short link, CActor* sender, const void* data) {
+void TriggerLinks__6CLevelFsP6CActorPCv(Level* level, short link, CActor* sender, const void* data) {
     for (DeepIterator it(level->actors->First()); it.HasMore(); ++it)
         it.actor->HandleEvent(link, sender, data);
 }
@@ -656,11 +656,11 @@ void SetDeity__6CLevelFP6CDeity(Level* level, Deity* deity) {
 }
 
 // CLevel::StopPerformanceGroup
-void fn_80051EB4(Level* level, const char* fileName) {
+void StopPerformanceGroup__6CLevelFPCc(Level* level, const char* fileName) {
     PerformanceGroups* performances = level->performances;
     String path(DataFileName__5CGameCFPCc(_g_Game, fileName));
     NormalizePath__5CGameFRQ25x_std6string(&path);
-    int index = fn_8007A564(performances, path.data);
+    int index = FindFileName__18CPerformanceGroupsCFPCc(performances, path.data);
     if (index < 0)
         LogWarning__5CGameFPCce(_g_Game, lbl_8025A3AC, fileName);
     else
@@ -668,7 +668,7 @@ void fn_80051EB4(Level* level, const char* fileName) {
 }
 
 // CLevel::IsEmpty
-bool fn_80051F54(const Level* level) {
+bool IsEmpty__6CLevelCFv(const Level* level) {
     return level->actors->count == 0 && level->actorMakers.IsEmpty();
 }
 
@@ -685,12 +685,12 @@ void CLevel_SetClock(Level* level, GeneralClock* clock) {
 }
 
 // CLevel::AddExpensiveTask
-void fn_80051FD0(Level* level, SimpleTask* task, int ownsTask, CActor* owner) {
+void AddExpensiveTask__6CLevelFP11CSimpleTaskiP6CActor(Level* level, SimpleTask* task, int ownsTask, CActor* owner) {
     fn_80226220(&level->expensiveTasks, ExpensiveTask(task, ownsTask, owner));
 }
 
 // HandleEndOfVideoStream
-void fn_80052054(void* owner) {
+void HandleEndOfVideoStream__FPv(void* owner) {
     Level* level = (Level*)owner;
     if (level && level == lbl_802A4A60)
         level->HandleEndOfVideoStream();
@@ -700,7 +700,7 @@ void fn_80052054(void* owner) {
 void fn_800520A0(Level* level) {
     if (lbl_802A4B48) {
         lbl_802A4A60 = level;
-        lbl_802A4B48->Notify(level, fn_80052054);
+        lbl_802A4B48->Notify(level, HandleEndOfVideoStream__FPv);
     }
 }
 

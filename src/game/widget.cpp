@@ -405,7 +405,7 @@ Vector2 fn_800F1C08(const Widget*, int);
 Widget* fn_800F3798(const Widget*, unsigned);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const TypeInfo*, const TypeInfo*);
 void __pp__Q210CActorTree18CConstDeepIteratorFv(DeepIterator*);
-int fn_8004671C(void*, int);
+int Value__10CHistoriesFUi(void*, int);
 char* fn_80082BD8(void*, unsigned);
 char* fn_80083B70(const void*, const char*);
 extern ByteColor lbl_8030A0A8, lbl_8030A0AC, lbl_8030A0B0;
@@ -420,15 +420,15 @@ static inline int isWidget(Widget* actor) {
 }
 static inline Widget* asWidget(Widget* actor) { if (actor && isWidget(actor)) return actor; return 0; }
 extern "C" {
-void fn_80011F2C(int);
+void DRAW_SetMode__FUi(int);
 void fn_80013184(ByteColor, ByteColor, ByteColor, ByteColor, float, float, float, float, float);
 void fn_800F0EC0(Widget*, int);
 void fn_800F08A0(Widget*, const char*, ByteColor, float, float, ByteColor);
 void fn_800C9084(Widget*);
 void PrintString__5CFontCFffPCcffiiii(Font*, float, float, const char*, float, float, int, int, int, int);
-void fn_80130224(DeletableSprite*, float);
-void fn_801302F4(DeletableSprite*, float, float, float, float);
-void* fn_8012FF64(void*, int);
+void DrawTexture__13CScreenSpriteFf(DeletableSprite*, float);
+void SetUV__13CScreenSpriteFffff(DeletableSprite*, float, float, float, float);
+void* __ct__13CScreenSpriteFi(void*, int);
 unsigned find_last_of__Q25x_std6stringCFPCcUi(const String*, const char*, unsigned);
 void insert__Q25x_std6stringFUiPCc(String*, unsigned, const char*);
 void insert__Q25x_std6stringFUiUic(String*, unsigned, unsigned, char);
@@ -460,7 +460,7 @@ int fn_80083AB0(Parser*);
 Substitution* fn_80083A3C(void*);
 void fn_80083A60(Substitution*, Parser*);
 int fn_80124384(FontManager*, const char*);
-int fn_80045EFC(void*, Parser*, const char*, const char*);
+int ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(void*, Parser*, const char*, const char*);
 int x_strlen__FPCc(const char*);
 }
 // A color in one word, red in the low byte.
@@ -662,7 +662,7 @@ void fn_800F01C4(Widget* self) {
     ByteColor color = self->background;
     color.a = (int)clamp((int)color.a * fn_800D6A94(self), 0.0f, 255.0f);
     if (color.a) {
-        fn_80011F2C(color.a == 255 ? 0x05555533 : 0x05553533);
+        DRAW_SetMode__FUi(color.a == 255 ? 0x05555533 : 0x05553533);
         fn_80013184(color, color, color, color, self->x, self->y, 0.0f, self->width, self->height);
     }
 }
@@ -686,7 +686,7 @@ void fn_800F02DC(Widget* self) {
             }
         }
         if (lbl_8030A908 && lbl_802A6338) {
-            fn_80011F2C(0x05555553);
+            DRAW_SetMode__FUi(0x05555553);
             fn_80013184(lbl_8030A0A8, lbl_8030A0A8, lbl_8030A0A8, lbl_8030A0A8, self->x, self->y, 0.0f, self->width, self->height);
         }
     }
@@ -732,7 +732,7 @@ void fn_800F0698(Widget* self, float seconds, Joystick joystick) {
 
 // 0x800F07F0 CWidget::FinalText
 static inline const char* findText(unsigned id, int history) {
-    if (history) id = (id & 0xFFFF0000) | (((id & 0xFFFF) + fn_8004671C(GAME->histories, history)) & 0xFFFF);
+    if (history) id = (id & 0xFFFF0000) | (((id & 0xFFFF) + Value__10CHistoriesFUi(GAME->histories, history)) & 0xFFFF);
     return fn_80082BD8(GAME->texts, id);
 }
 static inline const char* textOf(const Widget* self) {
@@ -874,7 +874,7 @@ void fn_800F0EC0(Widget* self, int hasText) {
         }
         self->sprite->move(x / screenWidth, y / screenHeight);
         self->sprite->resize(width / w, height / h);
-        fn_80130224(self->sprite, self->alpha);
+        DrawTexture__13CScreenSpriteFf(self->sprite, self->alpha);
     }
 }
 
@@ -1209,7 +1209,7 @@ bool CWidget::ParseProperty(Parser* parser) {
         parser->read(&alpha);
         self->background.a = (int)(alpha * 255.99f);
         parsed = true;
-    } else if (fn_80045EFC(&self->history, parser, "w_thf", "w_thi")) parsed = true;
+    } else if (ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(&self->history, parser, "w_thf", "w_thi")) parsed = true;
     return parsed;
 }
 extern "C" {
@@ -1238,7 +1238,7 @@ static inline void localize(void* language, String& name) {
 void fn_800F2E98(Widget* self) {
     setSprite(self, 0);
     if (self->spriteName.length()) {
-        setSprite(self, (DeletableSprite*)fn_8012FF64(__nw__FUi(80), 1));
+        setSprite(self, (DeletableSprite*)__ct__13CScreenSpriteFi(__nw__FUi(80), 1));
         int loaded = 0;
         if ((self->field27C & 4) && GAME->language) {
             Text name(self->spriteName);
@@ -1251,7 +1251,7 @@ void fn_800F2E98(Widget* self) {
             self->sprite->image = 0;
             self->sprite->field14 = 0;
             self->sprite->field40 = 0;
-            if (self->margins[0] != self->margins[2]) fn_801302F4(self->sprite, self->margins[0], self->margins[1], self->margins[2], self->margins[3]);
+            if (self->margins[0] != self->margins[2]) SetUV__13CScreenSpriteFffff(self->sprite, self->margins[0], self->margins[1], self->margins[2], self->margins[3]);
         }
     }
 }

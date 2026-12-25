@@ -135,9 +135,9 @@ void fn_800D6668(PlacementActor* a, int index, float value) {
         Add__14CActorDrawInfoFRC15CMaterialChange(a->draw, change);
     }
 }
-void fn_800FBB38(PlacementMesh*, int, void*);
+void SetMaterialPlayAndHoldAtFrame__5CMeshFii(PlacementMesh*, int, void*);
 void fn_800D6730(PlacementActor* a, int index, void* value) {
-    if (a->mesh()) fn_800FBB38(a->mesh(), index, value);
+    if (a->mesh()) SetMaterialPlayAndHoldAtFrame__5CMeshFii(a->mesh(), index, value);
 }
 float fn_800D6784() { return lbl_80267CB8; }
 void fn_800D6790() {}

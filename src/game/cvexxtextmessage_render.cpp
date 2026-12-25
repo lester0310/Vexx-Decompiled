@@ -92,7 +92,7 @@ extern CScreenSprite* lbl_8031FDE0[];   // button icons
 void ENG_GetResolution__FRiRi(int& width, int& height);
 const view& ENG_GetActiveView__Fv();
 void fn_80005388(const view&);          // ENG_SetActiveView
-void fn_80011F2C(unsigned int mode);    // DRAW_SetMode
+void DRAW_SetMode__FUi(unsigned int mode);    // DRAW_SetMode
 char fn_80082E80(char c);                // CTextId::NormalCharacter
 }
 
@@ -198,9 +198,9 @@ void CVexxTextMessage::Render() {
                         if (left || top || right || bottom) {
                             v.SetViewport(left, top, right, bottom);
                             fn_80005388(v);
-                            fn_80011F2C(0x05353333);
+                            DRAW_SetMode__FUi(0x05353333);
                         } else {
-                            fn_80011F2C(0x05553333);
+                            DRAW_SetMode__FUi(0x05553333);
                         }
                         sprite->DrawTexture(CScreenSprite::TOP_LEFT, (x - left) / (right - left),
                                             (y + -4.0f - top) / (bottom - top), 0, 1.0f, 1.0f, 1.0f, 1);
@@ -231,7 +231,7 @@ void CVexxTextMessage::Render() {
             CScreenSprite* sprite = lbl_8031FDE0[2];
             float x = (originX + 360.0f) / _g_JinxedGame->ScreenWidth();
             float y = (originY + 36.0f) / _g_JinxedGame->ScreenHeight();
-            fn_80011F2C(0x05553333);
+            DRAW_SetMode__FUi(0x05553333);
             sprite->DrawTexture(CScreenSprite::CENTER_LEFT, x, y, 0, 1.0f, 1.0f, 1.0f, 0);
         }
     }

@@ -64,8 +64,8 @@ int Move__6CActorFRC7vector3P18CCollisionSubspacei(CActor* self, const vector3& 
 void AddSphereParts__18CCollisionGeometryFif(CActorCollision* self, int a, float b);
 void fn_800C812C(CActor* self);
 void fn_80247410(CCameraPoints* self, int flags); // destructor
-int fn_801175B0(CCosineInterpolation* self, float from, float to, float duration);
-vector3 fn_801171C0(float part, const vector3& from, const vector3& to, int steps); // blend of two vectors
+int Setup__20CCosineInterpolationFfff(CCosineInterpolation* self, float from, float to, float duration);
+vector3 LinearVector3Blend__FRC7vector3RC7vector3fi(float part, const vector3& from, const vector3& to, int steps); // blend of two vectors
 vector3 LocalPosition__6CActorCFRC7vector3(const CActor* self, const vector3& position);
 
 void fn_801135CC(CBlendedCamera* self);
@@ -151,9 +151,9 @@ void fn_801135CC(CBlendedCamera* self) {
     self->m_controlTime = 0;
     self->m_yaw = 0.0f;
     self->m_flags = 0;
-    fn_801175B0(&self->m_yawBlend, 0.0f, 0.0f, 0.0f);
+    Setup__20CCosineInterpolationFfff(&self->m_yawBlend, 0.0f, 0.0f, 0.0f);
     GetXFOV__C4viewRf(self->View(), self->m_defaultFov);
-    fn_801175B0(&self->m_fovBlend, self->m_defaultFov, self->m_defaultFov, 0.0f);
+    Setup__20CCosineInterpolationFfff(&self->m_fovBlend, self->m_defaultFov, self->m_defaultFov, 0.0f);
     self->m_isLookAtFrozen = 0;
     fn_80115B9C(self);
     self->m_value1424 = 0;
@@ -387,7 +387,7 @@ void fn_80114A80(CBlendedCamera* self, float dt) {
         vector3 target = point;
         if (!self->HasFlag(16)) {
             if (self->m_softLookAtTime > 0.0f)
-                point = fn_801171C0(0.07f, self->m_previousLookAt, point, 1);
+                point = LinearVector3Blend__FRC7vector3RC7vector3fi(0.07f, self->m_previousLookAt, point, 1);
             target = fn_80114ED4(self, point, dt);
         } else {
             fn_80115B9C(self);
@@ -579,10 +579,10 @@ void fn_8011591C(CBlendedCamera* self, float dt) {
 void fn_8011596C(CBlendedCamera* self, int side, float angle, float time) {
     switch (side) {
     case 0:
-        fn_801175B0(&self->m_yawBlend, self->m_yaw, self->m_yaw - angle, time);
+        Setup__20CCosineInterpolationFfff(&self->m_yawBlend, self->m_yaw, self->m_yaw - angle, time);
         break;
     case 1:
-        fn_801175B0(&self->m_yawBlend, self->m_yaw, self->m_yaw + angle, time);
+        Setup__20CCosineInterpolationFfff(&self->m_yawBlend, self->m_yaw, self->m_yaw + angle, time);
         break;
     }
 }
@@ -603,7 +603,7 @@ void fn_80115AC8(CBlendedCamera* self, float angle, float time) {
         angle = self->m_defaultFov;
     else
         angle *= 0.017453292f;
-    fn_801175B0(&self->m_fovBlend, current, angle, time);
+    Setup__20CCosineInterpolationFfff(&self->m_fovBlend, current, angle, time);
 }
 
 // Forgets the last steps of the look-at point.

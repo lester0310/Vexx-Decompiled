@@ -4,7 +4,7 @@
 extern "C" {
 extern void* _g_Game;
 extern void __builtin_delete(void*);
- extern unsigned int fn_80011F2C(unsigned int);
+ extern unsigned int DRAW_SetMode__FUi(unsigned int);
 extern void* _g_pMaterialManager;
 extern void safe_delete_material(void*, void*);
 extern void Fatal__FPCce(const char*, ...);
@@ -218,7 +218,7 @@ void fn_8012F884(void* selfPtr, int align, float x, float y, int index, float al
     count_render(sprite_render_counter, 2);
     SpriteMaterialCall* call = (SpriteMaterialCall*)(sprite_materials->vtable + 80);
     call->fn((char*)sprite_materials + call->delta, self->Entry(index).handle, sprite_game->time, 0, 0);
-    fn_80011F2C(useActive ? 0x05353333 : 0x05553333);
+    DRAW_SetMode__FUi(useActive ? 0x05353333 : 0x05553333);
     if (self->opaque) {
         fn_8000D2D0(0, 0);
     } else {
@@ -226,7 +226,7 @@ void fn_8012F884(void* selfPtr, int align, float x, float y, int index, float al
     }
     self->color.a = (unsigned char)(alpha * 255.0f);
     draw_sprite_quad(self->color, x, y, -1.0f, w, h, self->u0, self->v0, self->u1, self->v1);
-    fn_80011F2C(0x05335335);
+    DRAW_SetMode__FUi(0x05335335);
     fn_8000D2D0(1, 1);
     saved.Post();
 }
@@ -249,7 +249,7 @@ struct SpriteMaterials {
 };
 
 // 0x8012FF64 (116 bytes): construct the vector and fill it with invalid handles.
-void* fn_8012FF64(void* self, int count) {
+void* __ct__13CScreenSpriteFi(void* self, int count) {
     *(void**)((char*)self + 76) = lbl_802B16E8;
     SpriteMaterial empty;
     char allocator;
@@ -312,17 +312,17 @@ void fn_801300AC(void* self) {
     sprite->opaque = 1;
 }
 
-// 0x80130118 (4 bytes): fn_80130118
-void fn_80130118() {
+// 0x80130118 (4 bytes): Update__13CScreenSpriteFf
+void Update__13CScreenSpriteFf() {
     // Rendering fog effects, debug fonts, buffered lines, and named item trees
 }
 extern void fn_8012F884(void*, int, float, float, int, float, float, float, int);
 
-// 0x8013011C (76 bytes): fn_8013011C — when self[0x28] is non-zero, forward
+// 0x8013011C (76 bytes): Render__13CScreenSpriteFv — when self[0x28] is non-zero, forward
 // the sprite fields to fn_8012F884. Register mapping (retail): r4 = self[0x14],
 // r5 = self[0x10], r6 = 0, f1 = self[0x18], f2 = self[0x1c], f3 = self[0x3c],
 // f4 = self[0x20], f5 = self[0x24].
-void fn_8013011C(void* self) {
+void Render__13CScreenSpriteFv(void* self) {
     if (*(int*)((char*)self + 0x28) != 0) {
         fn_8012F884(self,
             *(int*)((char*)self + 0x14),
@@ -338,9 +338,9 @@ void fn_8013011C(void* self) {
 extern void GetDataFileName__5CGameCFPCcPc(void*, const char*, char*);
 extern int LoadImageFile__16CMaterialManagerFPCcPiPi(void*, char*, void*, void*);
 
-// 0x80130168 (188 bytes): fn_80130168 — load/replace material at 12-byte
+// 0x80130168 (188 bytes): Load__13CScreenSpriteFiPCc — load/replace material at 12-byte
 // vector slot index; returns 1 if loaded != -1.
-int fn_80130168(void* self, int index, const char* path) {
+int Load__13CScreenSpriteFiPCc(void* self, int index, const char* path) {
     SpriteMaterials* entries = (SpriteMaterials*)self;
     int result = 0;
     if (index >= 0 && (unsigned int)index < (unsigned int)entries->Count()) {
@@ -357,9 +357,9 @@ int fn_80130168(void* self, int index, const char* path) {
     return result;
 }
 
-// 0x80130224 (64 bytes): fn_80130224 — forward sprite fields + incoming float
+// 0x80130224 (64 bytes): DrawTexture__13CScreenSpriteFf — forward sprite fields + incoming float
 // (as f3) to fn_8012F884.
-void fn_80130224(void* self, float a) {
+void DrawTexture__13CScreenSpriteFf(void* self, float a) {
     fn_8012F884(self,
         *(int*)((char*)self + 20),
         *(float*)((char*)self + 24),
@@ -372,23 +372,23 @@ void fn_80130224(void* self, float a) {
 }
 
 // 0x80130264 (12 bytes): CScreenSprite::SetPosition
-void fn_80130264(void* self, float x, float y) {
+void SetPosition__13CScreenSpriteFff(void* self, float x, float y) {
     Sprite* sprite = (Sprite*)self;
     sprite->offsetX = x;
     sprite->offsetY = y;
 }
 
 // 0x80130270 (12 bytes): CScreenSprite::SetScale
-void fn_80130270(void* self, float x, float y) {
+void SetScale__13CScreenSpriteFff(void* self, float x, float y) {
     Sprite* sprite = (Sprite*)self;
     sprite->scaleX = x;
     sprite->scaleY = y;
 }
 
-// 0x8013027C (120 bytes): fn_8013027C — two indirect calls through
+// 0x8013027C (120 bytes): SetRectangle__13CScreenSpriteFffff — two indirect calls through
 // the object at self+76: fn at +44/+52 with first arg self plus the
 // halfword offsets at +40/+48, float args preserved across the first.
-void fn_8013027C(void* self, void* second, float p1, float p2, float a, float b) {
+void SetRectangle__13CScreenSpriteFffff(void* self, void* second, float p1, float p2, float a, float b) {
     void* vt = *(void**)((char*)self + 76);
     typedef void (*Fn1)(void*, void*, float, float, float, float);
     Fn1 fn1 = (Fn1)*(void**)((char*)vt + 44);
@@ -400,7 +400,7 @@ void fn_8013027C(void* self, void* second, float p1, float p2, float a, float b)
 }
 
 // 0x801302F4 (20 bytes): CScreenSprite::SetUV
-void fn_801302F4(void* self, float u0, float v0, float u1, float v1) {
+void SetUV__13CScreenSpriteFffff(void* self, float u0, float v0, float u1, float v1) {
     Sprite* sprite = (Sprite*)self;
     sprite->u0 = u0;
     sprite->v0 = v0;

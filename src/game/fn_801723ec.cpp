@@ -25,7 +25,7 @@ void AddPhysics__6CActorFv(void* self);
 int FollowBehavior__13CJinxedCameraCFv(void* cam);
 int LivesLeft__13CPlayerObject(void* self);
 void SetLivesLeft__13CPlayerObjecti(void* self, int lives);
-void fn_80051B6C(void* cam, vector3* p, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8, int arg);
+void ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(void* cam, vector3* p, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8, int arg);
 void AddFloatingPhysics__6CActor(void* self);
 void fn_80044330(void* game);
 void fn_80155AA0(void* game);
@@ -132,7 +132,7 @@ extern "C" void fn_801723EC(Player* self, float dt) {
                     float f4 = lbl_8027A3B8;
                     float f5 = lbl_8027A3B0;
                     float f6 = lbl_8027A3A8;
-                    fn_80051B6C(cam2, vp, zero, zero, zero, f4, f5, f6, zero, zero, 0);
+                    ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(cam2, vp, zero, zero, zero, f4, f5, f6, zero, zero, 0);
                 } else {
                     float val = (self->sub != 0) ? self->sub->value : lbl_8027A3AC;
                     if (val >= lbl_8027A3B4) {

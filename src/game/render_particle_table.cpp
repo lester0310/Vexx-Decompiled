@@ -41,7 +41,7 @@ void ENG_SetGlobalAlpha__Ff(float alpha);
 void __builtin_delete(void* memory);
 void __dt__8CPosTypeFv(void* memory);
 void* fn_801386E4(int size, const char* name, int line);
-void fn_80138964(void* items, unsigned int count, int size, int (*compare)(const void*, const void*));
+void x_qsort__FPCviiPFPCvPCv_i(void* items, unsigned int count, int size, int (*compare)(const void*, const void*));
 // Strings of the inline functions in x_debug.hpp.
 extern const char lbl_80265A28[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_80265A54[] = "OS HALTED in DebugHalt()\n";
@@ -50,11 +50,11 @@ extern const char lbl_80265A98[] = "";
 SortEntry* SearchForAlternateHashPosition(CRenderParticleTable* self, SortEntry* place);
 
 int fn_800A57A8(const void* left, const void* right);
-void fn_800A5668(CRenderParticleTable* self);
+void FreeSortArray__20CRenderParticleTableFv(CRenderParticleTable* self);
 void fn_800A56AC(CRenderParticleTable* self, int count);
 
 // Clear
-void fn_800A49EC(CRenderParticleTable* self) {
+void Clear__20CRenderParticleTableFv(CRenderParticleTable* self) {
     IndexEntry* item;
     IndexEntry* last;
     CParticleSystem* system = self->system;
@@ -143,7 +143,7 @@ void HashSort(CRenderParticleTable* self, const Vector3& view) {
 }
 
 // QuickSort
-void fn_800A4DD8(CRenderParticleTable* self, const Vector3& view) {
+void QuickSort__20CRenderParticleTableFRC7vector3(CRenderParticleTable* self, const Vector3& view) {
     SortEntry* place = self->sortArray;
     RenderEntry* entry = &self->entries[0];
     RenderEntry* end = entry + self->count;
@@ -156,11 +156,11 @@ void fn_800A4DD8(CRenderParticleTable* self, const Vector3& view) {
         ++place;
     }
     self->sortEnd = place;
-    fn_80138964(self->sortArray, self->SortedCount(), sizeof(SortEntry), fn_800A57A8);
+    x_qsort__FPCviiPFPCvPCv_i(self->sortArray, self->SortedCount(), sizeof(SortEntry), fn_800A57A8);
 }
 
 // QuickSortWithinTexture
-void fn_800A4EC4(CRenderParticleTable* self, const Vector3& view) {
+void QuickSortWithinTexture__20CRenderParticleTableFRC7vector3(CRenderParticleTable* self, const Vector3& view) {
     if (!self->count)
         return;
     IndexEntry* item = &self->index[self->firstIndex];
@@ -177,7 +177,7 @@ void fn_800A4EC4(CRenderParticleTable* self, const Vector3& view) {
             ++place;
         }
         self->sortEnd = place;
-        fn_80138964(self->sortArray, self->SortedCount(), sizeof(SortEntry), fn_800A57A8);
+        x_qsort__FPCviiPFPCvPCv_i(self->sortArray, self->SortedCount(), sizeof(SortEntry), fn_800A57A8);
         entry = self->sortArray->entry;
         item->head = entry;
         for (place = self->sortArray + 1; place < self->sortEnd; ++place) {
@@ -189,7 +189,7 @@ void fn_800A4EC4(CRenderParticleTable* self, const Vector3& view) {
 }
 
 // QuickSortWithinTextureAndBlendMode
-void fn_800A5030(CRenderParticleTable* self, const Vector3& view) {
+void QuickSortWithinTextureAndBlendMode__20CRenderParticleTableFRC7vector3(CRenderParticleTable* self, const Vector3& view) {
     if (!self->count)
         return;
     IndexEntry* item = &self->index[self->firstIndex];
@@ -214,7 +214,7 @@ void fn_800A5030(CRenderParticleTable* self, const Vector3& view) {
                     mode = entry->flags & 7;
             }
             self->sortEnd = place;
-            fn_80138964(self->sortArray, self->SortedCount(), sizeof(SortEntry), fn_800A57A8);
+            x_qsort__FPCviiPFPCvPCv_i(self->sortArray, self->SortedCount(), sizeof(SortEntry), fn_800A57A8);
             RenderEntry* sorted = self->sortArray->entry;
             if (previous)
                 previous->next = sorted;
@@ -231,8 +231,8 @@ void fn_800A5030(CRenderParticleTable* self, const Vector3& view) {
     }
 }
 
-int fn_800A5310(CRenderParticleTable* self, RenderEntry& entry, Geometry*& geometry);
-void fn_800A53B0(CRenderParticleTable* self, RenderEntry& entry, Geometry* geometry);
+int Render3DLoad__20CRenderParticleTableFR15CRenderParticleRP9CGeometry(CRenderParticleTable* self, RenderEntry& entry, Geometry*& geometry);
+void Render3DDisplay__20CRenderParticleTableFR15CRenderParticleP9CGeometry(CRenderParticleTable* self, RenderEntry& entry, Geometry* geometry);
 
 // Short accessors of the original classes (INFERRED names). The number of instructions in the loop of Render3DParticles, before the
 // optimizer removes the copies of these calls, decides how the compiler schedules it.
@@ -243,24 +243,24 @@ inline Geometry* GeometryOf(CPartDef* definition) { return definition->geometry;
 inline void SetGeometry(CPartDef* definition, Geometry* geometry) { definition->geometry = geometry; }
 
 // Render3DParticles
-void fn_800A5220(CRenderParticleTable* self) {
+void Render3DParticles__20CRenderParticleTableFv(CRenderParticleTable* self) {
     ListIterator it;
     it = fn_80237998(&self->models);
     for (; it != fn_802379A8(&self->models); ++it) {
         RenderEntry& entry = EntryOf(self, *it);
         Geometry* geometry = GeometryOf(DefinitionOf(ParticleOf(entry)));
         if (!geometry) {
-            fn_800A5310(self, entry, geometry);
+            Render3DLoad__20CRenderParticleTableFR15CRenderParticleRP9CGeometry(self, entry, geometry);
             if (geometry)
                 SetGeometry(DefinitionOf(ParticleOf(entry)), geometry);
         }
         if (geometry)
-            fn_800A53B0(self, entry, geometry);
+            Render3DDisplay__20CRenderParticleTableFR15CRenderParticleP9CGeometry(self, entry, geometry);
     }
 }
 
 // Render3DLoad
-int fn_800A5310(CRenderParticleTable* self, RenderEntry& entry, Geometry*& geometry) {
+int Render3DLoad__20CRenderParticleTableFR15CRenderParticleRP9CGeometry(CRenderParticleTable* self, RenderEntry& entry, Geometry*& geometry) {
     void* geometries = &self->system->loader->geometries;
     StringHash key;
     __as__11CStringHashFPCc(&key, entry.particle->definition->geometryName);
@@ -274,7 +274,7 @@ int fn_800A5310(CRenderParticleTable* self, RenderEntry& entry, Geometry*& geome
 }
 
 // Render3DDisplay
-void fn_800A53B0(CRenderParticleTable*, RenderEntry& entry, Geometry* geometry) {
+void Render3DDisplay__20CRenderParticleTableFR15CRenderParticleP9CGeometry(CRenderParticleTable*, RenderEntry& entry, Geometry* geometry) {
     unsigned int flags = _g_Game->renderFlags;
     float globalAlpha = _g_Game->alpha;
     float alpha = entry.rgba[3] == 255 ? 1.0f : static_cast<float>(entry.rgba[3]) * (1.0f / 255.0f);
@@ -318,7 +318,7 @@ CRenderParticleTable* RenderParticleTable_ctor(CRenderParticleTable* self) {
 }
 
 void __dt__20CRenderParticleTableFv(CRenderParticleTable* self, int flags) {
-    fn_800A5668(self);
+    FreeSortArray__20CRenderParticleTableFv(self);
     fn_80236C20(&self->index, 2);
     fn_80237A80(&self->models, 2);
     fn_802379DC(&self->entries, 2);
@@ -327,19 +327,19 @@ void __dt__20CRenderParticleTableFv(CRenderParticleTable* self, int flags) {
 }
 
 // Initialise
-void fn_800A55E8(CRenderParticleTable* self, CParticleSystem* system, int count) {
-    fn_800A49EC(self);
+void Initialise__20CRenderParticleTableFP15CParticleSystemi(CRenderParticleTable* self, CParticleSystem* system, int count) {
+    Clear__20CRenderParticleTableFv(self);
     RenderEntry blank;
     fn_802372A8(&self->entries, count, blank);
     fn_80237330(&self->index, 128);
-    fn_800A5668(self);
+    FreeSortArray__20CRenderParticleTableFv(self);
     fn_800A56AC(self, count);
     self->system = system;
     self->scale = -1.0f;
 }
 
 // FreeSortArray
-void fn_800A5668(CRenderParticleTable* self) {
+void FreeSortArray__20CRenderParticleTableFv(CRenderParticleTable* self) {
     if (self->sortArray)
         __dt__8CPosTypeFv(self->sortArray);
     self->sortArray = 0;
@@ -361,7 +361,7 @@ void fn_800A56AC(CRenderParticleTable* self, int count) {
 }
 
 // SortParticleRenderTable
-void fn_800A5728(CRenderParticleTable* self, const Vector3& view, int method) {
+void SortParticleRenderTable__20CRenderParticleTableFRC7vector3i(CRenderParticleTable* self, const Vector3& view, int method) {
     if (!self->sortArray || self->firstIndex > self->lastIndex)
         return;
     switch (method) {
@@ -369,13 +369,13 @@ void fn_800A5728(CRenderParticleTable* self, const Vector3& view, int method) {
         HashSort(self, view);
         break;
     case 1:
-        fn_800A4DD8(self, view);
+        QuickSort__20CRenderParticleTableFRC7vector3(self, view);
         break;
     case 2:
-        fn_800A4EC4(self, view);
+        QuickSortWithinTexture__20CRenderParticleTableFRC7vector3(self, view);
         break;
     case 3:
-        fn_800A5030(self, view);
+        QuickSortWithinTextureAndBlendMode__20CRenderParticleTableFRC7vector3(self, view);
         break;
     }
 }

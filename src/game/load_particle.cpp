@@ -252,7 +252,7 @@ struct CEmitDef {
     Matrix4 matrix;                 // 120
     int points;                     // 184
     float randomAngle;              // 188
-    CEmitDef() __asm__("fn_8012AFD0");
+    CEmitDef() __asm__("__ct__8CEmitDefFv");
     int getFlag(unsigned int mask) const __asm__("fn_80234880");
     void setFlag(unsigned int mask, int on) __asm__("fn_80236174");
     int GetFlag(unsigned int mask) const { return getFlag(mask); }
@@ -270,7 +270,7 @@ struct CEmitDef {
     void SetRotate(const Vector3& v) { rotate = v; }
     void SetTranslate(const Vector3& v) { translate = v; }
     void SetShapeSize(const Vector4& v) { shapeSize = v; }
-    void Streamline() __asm__("fn_8012B010");
+    void Streamline() __asm__("StreamlineData__8CEmitDefFv");
     static int GetShapeType(char* name) __asm__("fn_8012B050");
 };
 
@@ -404,7 +404,7 @@ char* fn_8013A098(const char* format, ...);
 void LogWarning__5CGameFPCce(CGame* self, const char* format, ...);
 void GetDataFileName__5CGameCFPCcPc(const CGame* self, const char* name, char* fullName);
 void Print__7CDebugIFiPCce(CDebug* self, int, const char* format, ...);
-CSwooshDefinition* fn_800A604C(void* swooshes, const char* name);
+CSwooshDefinition* GetSwooshDefinition__14CSwooshManagerFPCc(void* swooshes, const char* name);
 void fn_800A59DC(CSwooshDefinition* self, void*, int firstTexture);
 }
 
@@ -1507,7 +1507,7 @@ int CLoadParticle::LoadParticleTextures(CPartDef* definition) {
         }
     }
     if (!definition->swooshName.empty()) {
-        CSwooshDefinition* swoosh = fn_800A604C(swooshes, definition->swooshName.c_str());
+        CSwooshDefinition* swoosh = GetSwooshDefinition__14CSwooshManagerFPCc(swooshes, definition->swooshName.c_str());
         if (!swoosh) {
             x_std::string message;
             message.format("cant load swooshdef [%s] for partdef [%d], did u compile swooshes?", definition->swooshName.c_str(), definition->name.value);

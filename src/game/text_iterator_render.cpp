@@ -7,7 +7,7 @@ extern int lbl_802A7B90;
 extern void* lbl_8031FDE0[];
 extern const char* lbl_802A7988[];
 void* __nw__FUi(unsigned int);
-void* fn_8012FF64(void*, int);
+void* __ct__13CScreenSpriteFi(void*, int);
 
 static inline void VCall20(void* obj, int arg1, const char* str) {
     char* vtable = *(char**)((char*)obj + 0x4C);
@@ -21,7 +21,7 @@ void fn_801A0F64(void) {
     if (lbl_802A7B90 != 0) return;
     for (int i = 0; i < 11; i++) {
         void* mem = __nw__FUi(0x50);
-        void* obj = fn_8012FF64(mem, 1);
+        void* obj = __ct__13CScreenSpriteFi(mem, 1);
         lbl_8031FDE0[i] = obj;
         *(int*)((char*)obj + 0x14) = 4;
         VCall20(lbl_8031FDE0[i], 0, lbl_802A7988[i]);

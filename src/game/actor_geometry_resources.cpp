@@ -38,7 +38,7 @@ struct GeometryActor {
 
 extern "C" {
 void AddSpecialties__6CActor(GeometryActor*);
-void fn_8004699C(void*, void*);
+void SetHistoryItem__12CHistoryItemFUi(void*, void*);
 void* __nw__FUi(unsigned);
 void* __nw__19CGameClassAllocatorUi(unsigned);
 void* __ct__6CActorFPCcPCcPCc_800BA2D4(void*, const char*, const char*, const char*);
@@ -48,7 +48,7 @@ void* __opP6CActor__Ct8safe_ptr1Z6CActor(void*);
 extern void (*lbl_802A6758)();
 void fn_800D26A0(GeometryActor*);
 void fn_800D2724(GeometryActor*);
-ActorGeometry* fn_800FA6AC(void*, GeometryActor*, const char*, void*);
+ActorGeometry* __ct__9CGeometryFP6CActorPCcPC20CStreamFileNamesList(void*, GeometryActor*, const char*, void*);
 void fn_800D18A0(GeometryActor*, ActorGeometry*);
 int ResourcesAreLoaded__6CActorCFv(GeometryActor*);
 const char* GeometryFileName__6CActorCFv(GeometryActor*);
@@ -59,7 +59,7 @@ void* fn_800D2ACC(GeometryActor*);
 void* fn_800D680C(GeometryActor*);
 void fn_800FB380(void*, void*);
 void AddComplexCollisionGeometry__6CActorFv(GeometryActor*);
-int fn_800BA978(GeometryActor*);
+int ActorCanSkipTurningCollisions__FRC6CActor(GeometryActor*);
 void fn_800D5340(GeometryActor*);
 void fn_800CF758(GeometryActor*);
 void fn_800CF90C(GeometryActor*);
@@ -68,7 +68,7 @@ void SetGridPlacements__6CActorFv(GeometryActor*);
 
 void setDefaultHistory(GeometryActor* self, void* history) {
     if (!self->specialties) AddSpecialties__6CActor(self);
-    fn_8004699C(self->specialties + 24, history);
+    SetHistoryItem__12CHistoryItemFUi(self->specialties + 24, history);
 }
 
 void* fn_800D2518(const char* a, const char* b, const char* c) {
@@ -94,7 +94,7 @@ void fn_800D25F8(GeometryActor* self, const char* name, int wait) {
     if (!name || !*name) return;
     fn_800D26A0(self);
     char* options = self->type ? self->type + 76 : 0;
-    fn_800D18A0(self, fn_800FA6AC(__nw__19CGameClassAllocatorUi(56), self, name, options));
+    fn_800D18A0(self, __ct__9CGeometryFP6CActorPCcPC20CStreamFileNamesList(__nw__19CGameClassAllocatorUi(56), self, name, options));
     if (wait)
         while (!ResourcesAreLoaded__6CActorCFv(self)) lbl_802A6758();
 }
@@ -128,7 +128,7 @@ void fn_800D27C4(GeometryActor* self, ActorGeometry* geometry) {
         if (resource) fn_800FB380(fn_800D2ACC(self), resource);
     }
     AddComplexCollisionGeometry__6CActorFv(self);
-    if (fn_800BA978(self)) self->flags |= 4;
+    if (ActorCanSkipTurningCollisions__FRC6CActor(self)) self->flags |= 4;
     fn_800D5340(self);
 }
 

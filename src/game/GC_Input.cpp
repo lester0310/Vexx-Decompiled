@@ -120,11 +120,11 @@ void fn_80006DD4(void);                                 // CheckConnections
 void fn_80006EF4(s32 port);                             // ReadPad
 void fn_80007A64(s32 port, f64 now);                    // UpdateRumble
 void fn_80007C00(input_event* event);                   // UpdateState
-f32 fn_80007D0C(s16 port, s16 gadget);                  // INPUT_GetLocatorX
+f32 INPUT_GetLocatorX__Fss(s16 port, s16 gadget);                  // INPUT_GetLocatorX
 void fn_80007E90(void);                                 // INPUT_Update
 void fn_80007F48(void);                                 // INPUT_ClearDebounce
 int fn_80007F70(s16 port, s16 gadget);                  // INPUT_GetButton
-f32 fn_80007FC0(s16 port, s16 gadget);                  // INPUT_GetLocatorY
+f32 INPUT_GetLocatorY__Fss(s16 port, s16 gadget);                  // INPUT_GetLocatorY
 void fn_80008018(s32 port, f32 intensity, f32 duration);    // RumbleStart
 void fn_80008108(s32 port);                             // RumbleStop
 void fn_80008158(s32 port);                             // RumblePause
@@ -423,7 +423,7 @@ void fn_80007C00(input_event* event)
 }
 
 // 0x80007D0C
-f32 fn_80007D0C(s16 port, s16 gadget)
+f32 INPUT_GetLocatorX__Fss(s16 port, s16 gadget)
 {
     if (port < 0 || port >= MAX_PADS)
         return 0.0f;
@@ -513,7 +513,7 @@ extern const f32 lbl_802580B4 = 0.0f;
 extern const f32 lbl_802580B8 = 1.0f;
 
 // 0x80007FC0
-f32 fn_80007FC0(s16 port, s16 gadget)
+f32 INPUT_GetLocatorY__Fss(s16 port, s16 gadget)
 {
     if (port < 0 || port >= MAX_PADS)
         return 0.0f;

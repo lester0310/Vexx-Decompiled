@@ -2,22 +2,28 @@
 """Suggest real names for unnamed GameCube functions (fn_XXXXXXXX) from the
 unstripped PS2 Vexx build in tools/ref/vexx_ps2.
 
-Passes, run to a fixed point: unique string references, call graph (callees
-and callers of matched pairs), vtables referenced by matched functions, shared
-globals, and link order between matched neighbours. Every pass also checks
-that code sizes agree (GC/PS2 ratio is about 1.0).
+Passes, run to a fixed point: method tables (the PS2 build names its 449 tables;
+a GC table is paired with the PS2 table that has the same known methods in the same
+order), unique string references, call graph (callees and callers of matched pairs),
+vtables referenced by matched functions, shared globals, and link order between
+matched neighbours. Every pass also checks that code sizes agree.
 
-Accuracy is measured each run by matching without name seeds and scoring the
-functions whose real name is already known; the method column of the output
+Known names are the fixed points: an exact PS2 name, and also `CActor::SetMode` or a
+GCC spelling when exactly one PS2 function fits.
+
+Accuracy is measured each run by hiding known names and scoring them. Names that came
+from this matcher (PS2 rows of names.tsv) are never scored, they would prove nothing; the method column of the output
 says which pass produced each name. Review-only: writes a TSV, never edits
 config/GJXP51/symbols.txt.
 
     python3 tools/names/match_ps2_gc_functions.py --output analysis-notes/runs/ps2-gc-function-matches.tsv
 """
-import csv, re, struct, collections, sys, argparse
+import bisect, csv, multiprocessing, re, struct, collections, sys, argparse
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import mangle
 ROOT = Path(__file__).resolve().parents[2]
-UNK = re.compile(r'^fn_[0-9A-Fa-f]{8}$')
+UNK = re.compile(r'^fn_(0x)?[0-9A-Fa-f]{8}$')
 
 # ---------------- binaries ----------------
 class Image:
@@ -244,7 +250,108 @@ def read_ps2(path):
             except ValueError: pass
     return sorted(set(out))
 
+def known_names(G, P):
+    """Map GC function -> PS2 function for every name in symbols.txt that means exactly one PS2 function."""
+    pcount = collections.Counter(n for *_, n in P.f); gcount = collections.Counter(n for *_, n in G.f)
+    pidx = {n: i for i, (_, _, n) in enumerate(P.f) if pcount[n] == 1}
+    plain = collections.defaultdict(list)
+    for i, (_, _, n) in enumerate(P.f):
+        klass, method = mangle.split(n)
+        if klass: plain[mangle.readable(klass) + '::' + method].append(i)
+    found = {}; other = {}
+    for g, (_, _, n) in enumerate(G.f):
+        if gcount[n] > 1 or UNK.match(n): continue
+        if n in pidx: found[g] = pidx[n]
+        elif '::' in n:
+            if len(plain[n]) == 1: other[g] = plain[n][0]
+        else:
+            try: n = mangle.convert(n)
+            except mangle.Unsupported: continue
+            if n in pidx: other[g] = pidx[n]
+    used = collections.Counter([*found.values(), *other.values()])
+    found.update({g: p for g, p in other.items() if used[p] == 1})
+    return found
+
+def gc_method_tables(path, img, side):
+    """Tables of the GC data sections: pairs of (this offset, function). Return lists of function indexes."""
+    out = []
+    for m in re.finditer(r'^\S+ = \.(?:data|rodata):0x([0-9A-Fa-f]{8});.*size:0x([0-9A-Fa-f]+)', open(path).read(), re.M):
+        size = int(m[2], 16)
+        b = img.read(int(m[1], 16), size) if size >= 16 and size % 8 == 0 else None
+        if not b or len(b) < size: continue
+        w = struct.unpack('>%dI' % (size // 4), b); f = [side.addr.get(x) for x in w[1::2]]
+        if sum(x is not None for x in f) >= 2 and not any(x in side.addr for x in w[0::2]): out.append(f[1:])
+    return out
+
+def ps2_method_tables(path, img, side):
+    """The __vt__ objects of the PS2 build, in the same form."""
+    d = Path(path).read_bytes(); out = []
+    shoff, = struct.unpack_from('<I', d, 0x20); es, n, _ = struct.unpack_from('<HHH', d, 0x2e)
+    sh = [struct.unpack_from('<IIIIIIIIII', d, shoff + i * es) for i in range(n)]
+    for s in sh:
+        if s[1] != 2: continue
+        names = sh[s[6]][4]
+        for k in range(s[5] // 16):
+            o, addr, size = struct.unpack_from('<III', d, s[4] + k * 16)
+            if d[names + o:names + o + 6] == b'__vt__':
+                b = img.read(addr, size) or b''
+                out.append([side.addr.get(x) for x in struct.unpack('<%dI' % (len(b) // 4), b[:len(b) // 4 * 4])][2:])
+    return out
+
+def common_slots(a, b, known):
+    """Longest chain of slots (i, j), rising on both sides, whose functions are a known pair."""
+    where = collections.defaultdict(list)
+    for j, x in enumerate(b):
+        if x is not None: where[x].append(j)
+    points = sorted(((i, j) for i, x in enumerate(a) if x in known for j in where.get(known[x], ())), key=lambda t: (t[0], -t[1]))
+    tails = []; index = []; back = {}
+    for k, (_, j) in enumerate(points):
+        q = bisect.bisect_left(tails, j)
+        if q == len(tails): tails.append(j); index.append(k)
+        else: tails[q] = j; index[q] = k
+        back[k] = index[q - 1] if q else None
+    chain = []; k = index[-1] if index else None
+    while k is not None: chain.append(points[k]); k = back[k]
+    return chain[::-1]
+
+def table_pass(G, P, known):
+    """Pair method tables that share two or more known methods without a contradiction, and read
+    the unknown slots between known ones when both sides have equally many. Return {g: p}."""
+    owners = collections.defaultdict(set)
+    for i, t in enumerate(P.methods):
+        for x in t: owners[x].add(i)
+    votes = collections.defaultdict(collections.Counter)
+    for f in G.methods:
+        kn = {x for x in f if x in known}
+        scored = []
+        shared = collections.Counter(i for x in kn for i in owners.get(known[x], ()))
+        for i, most in shared.items():
+            if most < 2 or len(kn) - most > most // 10: continue      # the chain can only be shorter
+            chain = common_slots(f, P.methods[i], known); same = len({f[a] for a, _ in chain}); miss = len(kn) - same
+            if same >= 2 and miss <= same // 10:
+                scored.append(((same - 2 * miss, -abs(len(P.methods[i]) - len(f))), i, chain))
+        if not scored: continue
+        best = max(s[0] for s in scored); per = []
+        for score, i, chain in scored:
+            if score != best: continue
+            t = P.methods[i]; got = {}; points = [(-1, -1)] + chain + [(len(f), len(t))]
+            for (i0, j0), (i1, j1) in zip(points, points[1:]):
+                if i1 - i0 == j1 - j0:
+                    for q in range(1, i1 - i0):
+                        if f[i0 + q] is not None and t[j0 + q] is not None: got[f[i0 + q]] = t[j0 + q]
+            per.append(got)
+        for g in set.intersection(*map(set, per)):      # tables that fit equally well must agree
+            if len({got[g] for got in per}) == 1: votes[g][per[0][g]] += 1
+    out = {}; used = set(known.values())
+    for g, c in votes.items():
+        (p, n), *rest = c.most_common()
+        if g not in known and p not in used and not (rest and rest[0][1] * 4 > n) and size_ok(g, p, G, P, 0.25, 4.0): out[g] = p
+    twice = collections.Counter(out.values())
+    return {g: p for g, p in out.items() if twice[p] == 1}
+
 class Side:
+    methods = ()
+
     def table(self, img, addr, big):
         """Function pointers in a data table (vtable), in order; tolerates a short header."""
         out = []; miss = 0
@@ -334,8 +441,15 @@ def match(G, P, seeds=(), fp_score=0.5, fp_margin=0.8):
             last_i, last_j = i, j
     dmap = {}
     changed = True
+    def read_tables():
+        found = False
+        while True:
+            new = [add(g, p, 'table') for g, p in table_pass(G, P, {g: p for g, (p, _) in m.items()}).items()]
+            if not any(new): return found
+            found = True
+    read_tables()
     while changed:
-        changed = False
+        changed = read_tables()
         for g, (p, _) in list(m.items()):
             for sg, sp in segments(G.calls[g], P.calls[p]):
                 sg = [x for x in sg if x not in m]; sp = [x for x in sp if x not in rm]
@@ -373,12 +487,12 @@ def match(G, P, seeds=(), fp_score=0.5, fp_margin=0.8):
 
 ALIGN_EXTRA, ALIGN_MAX, ALIGN_TOL = 15, 80, 1.5
 
-# Confidence per method, from held-out tests (30% of known names hidden, 3 seeds,
-# 2026-12-17): string/order/caller/vtable 96-100%, callee 94%, fingerprint 93-95%
-# (tested by freeing known functions), caller-order 85%, order-aligned about 65%.
-CONFIDENCE = {'string': 'high', 'string-list': 'high', 'caller': 'high', 'vtable': 'high',
+# Confidence per method, from held-out tests (30% of the independent names hidden, 6 runs,
+# 2026-12-25): string/global/vtable/table 98-100%, caller 96%, callee 95%, order 92%,
+# caller-order 80%, order-aligned 40%, fingerprint 38% (13 cases only).
+CONFIDENCE = {'table': 'high', 'string': 'high', 'string-list': 'high', 'caller': 'high', 'vtable': 'high',
               'order': 'high', 'global': 'high', 'callee': 'high',
-              'fingerprint': 'medium', 'caller-order': 'medium', 'order-aligned': 'low'}
+              'caller-order': 'medium', 'fingerprint': 'low', 'order-aligned': 'low'}
 
 def order_fill(G, P, m, align=True):
     """Pair unmatched GC functions between two matched neighbours by link order.
@@ -411,35 +525,50 @@ def order_fill(G, P, m, align=True):
                 for a, b in pairs: out[a] = (b, 'order-aligned')
     return out
 
+HOLDOUT = {}  # what the validation processes share
+
+def holdout(seed):
+    """Hide 30% of the fair names; return how many, and (method, right) for those found again."""
+    import random
+    known, fair = HOLDOUT['known'], HOLDOUT['fair']
+    hid = set(random.Random(seed).sample(fair, len(fair) * 3 // 10))
+    m = match(HOLDOUT['G'], HOLDOUT['P'], seeds=[(g, p) for g, p in known.items() if g not in hid])
+    return len(hid), [(m[g][1], m[g][0] == known[g]) for g in sorted(hid) if g in m]
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--dol', default=ROOT / 'orig/GJXP51/sys/main.dol')
     ap.add_argument('--gc', default=ROOT / 'config/GJXP51/symbols.txt')
     ap.add_argument('--elf', default=ROOT / 'tools/ref/vexx_ps2/XXXX_123.45_PS2')
     ap.add_argument('--ps2', default=ROOT / 'analysis-notes/runs/root-data/vexx_ps2_funcs.tsv')
+    ap.add_argument('--names', default=ROOT / 'tools/names/names.tsv', help='names that are not scored')
+    ap.add_argument('--runs', type=int, default=3, help='validation runs, side by side')
     ap.add_argument('--output')
     a = ap.parse_args()
     gimg, _ = load_dol(a.dol); gimg.gp = None
-    G = Side(read_gc_syms(a.gc), gimg, scan_ppc)
-    P = Side(read_ps2(a.ps2), load_elf(a.elf), scan_mips)
-    pcount = collections.Counter(n for *_, n in P.f); pidx = {n: i for i, (_, _, n) in enumerate(P.f) if pcount[n] == 1}
-    gcount = collections.Counter(n for *_, n in G.f)
-    truth = {g: pidx[n] for g, (_, _, n) in enumerate(G.f) if gcount[n] == 1 and n in pidx}
+    G = Side(read_gc_syms(a.gc), gimg, scan_ppc); pimg = load_elf(a.elf)
+    P = Side(read_ps2(a.ps2), pimg, scan_mips)
+    G.methods = gc_method_tables(a.gc, gimg, G); P.methods = ps2_method_tables(a.elf, pimg, P)
+    known = known_names(G, P)
     unk = [g for g, (_, _, n) in enumerate(G.f) if UNK.match(n)]
-    print(f'GC functions {len(G.f)}, unnamed {len(unk)}, PS2 functions {len(P.f)}, exact-name pairs {len(truth)}')
-    print(f'GC functions with tables {sum(1 for s in G.tables if s)}, PS2 {sum(1 for s in P.tables if s)}')
+    print(f'GC functions {len(G.f)}, unnamed {len(unk)}, PS2 functions {len(P.f)}, known pairs {len(known)}')
+    print(f'method tables: GC {len(G.methods)}, PS2 {len(P.methods)}')
     print(f'GC functions with strings {sum(1 for s in G.strs if s)}, PS2 {sum(1 for s in P.strs if s)}')
-    # validation: hide 30% of the known names, seed with the rest, score the hidden ones
-    import random
-    random.seed(0); hid = set(random.sample(sorted(truth), len(truth) * 3 // 10))
-    mv = match(G, P, seeds=[(g, p) for g, p in truth.items() if g not in hid])
-    acc = collections.Counter(); tot = collections.Counter()
-    for g in hid:
-        if g in mv: tot[mv[g][1]] += 1; acc[mv[g][1]] += mv[g][0] == truth[g]
-    print(f'validation ({len(hid)} known names hidden; accuracy on those the pass re-found):')
-    for k in sorted(tot, key=lambda k: -tot[k]): print(f'  {k:13s} {acc[k]}/{tot[k]} = {100*acc[k]/tot[k]:.1f}%')
-    rate = {k: acc[k] / tot[k] for k in tot}
-    m = match(G, P, seeds=truth.items())
+    # validation: hide 30% of the names that do not come from this matcher, three times
+    ours = set()
+    if Path(a.names).exists():
+        with open(a.names, newline='') as f: ours = {int(r['address'], 16) for r in csv.DictReader(f, delimiter='\t')}
+    fair = sorted(g for g in known if G.f[g][0] not in ours)
+    acc = collections.Counter(); tot = collections.Counter(); hidden = 0
+    HOLDOUT.update(G=G, P=P, known=known, fair=fair)
+    with multiprocessing.get_context('fork').Pool(min(a.runs, 6) or 1) as pool:
+        for count, results in pool.map(holdout, range(a.runs)):
+            hidden += count
+            for how, right in results: tot[how] += 1; acc[how] += right
+    if hidden:
+        print(f'validation ({a.runs} runs, {hidden} hidden names, found {100*sum(tot.values())/hidden:.1f}%, right {100*sum(acc.values())/max(1, sum(tot.values())):.1f}%):')
+        for k in sorted(tot, key=lambda k: -tot[k]): print(f'  {k:13s} {acc[k]}/{tot[k]} = {100*acc[k]/tot[k]:.1f}%')
+    m = match(G, P, seeds=known.items())
     c = collections.Counter(m[g][1] for g in unk if g in m)
     print(f'unnamed GC functions given a PS2 name: {sum(c.values())}/{len(unk)}', dict(c.most_common()))
     cc = collections.Counter(CONFIDENCE.get(m[g][1], 'untested') for g in unk if g in m)

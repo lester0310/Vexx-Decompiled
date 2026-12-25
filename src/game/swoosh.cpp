@@ -289,7 +289,7 @@ extern unsigned int lbl_80264DC8;
 extern CDebug lbl_80309C00;
 
 extern "C" {
-CSwooshDefinition* fn_800A604C(CSwooshManager*, const char* name);
+CSwooshDefinition* GetSwooshDefinition__14CSwooshManagerFPCc(CSwooshManager*, const char* name);
 int FindHotPointIndex__14CActorTypeInfoCFPCc(const CActorTypeInfo*, const char*);
 void GetHotPoint__6CActorCFiR7matrix4(const CActor*, int, matrix4&);
 bool fn_800A5828(CRenderSwooshTable*);
@@ -299,29 +299,29 @@ void UNREF__FRC8CPosType(const CPosType&);
 void ignore_arena_count__FRCUi(const unsigned int&);
 void Print__7CDebugIFiPCce(CDebug*, int, const char*, ...);
 
-void fn_800A6530(CSwoosh* self, float time);
-void fn_800A708C(CSwoosh* self, vector3& result, float t, const vector3& from, const vector3& to, const vector3& tangentFrom,
+void AddNewPoints__7CSwooshFf(CSwoosh* self, float time);
+void GetInterpPoint__7CSwooshFRQ27CSwoosh16SourceSampleTypefRC7vector3RC7vector3RC7vector3RC7vector3(CSwoosh* self, vector3& result, float t, const vector3& from, const vector3& to, const vector3& tangentFrom,
                  const vector3& tangentTo);
 void GetNormal__7CSwooshFiRC7vector3R7vector3(CSwoosh* self, int first, const vector3& direction, vector3& normal);
 void CalcNewPoint__7CSwooshFR8CPosTypefi(CSwoosh* self, CPosType& point, float time, int first);
-void fn_800A77EC(CSwoosh* self, CPosType& point, CPosType& other, float time, int first);
+void CalcNewPoint2__7CSwooshFR8CPosTypeR8CPosTypefi(CSwoosh* self, CPosType& point, CPosType& other, float time, int first);
 void DropInNewPoint__7CSwooshFfRC7vector3fRC7vector3(CSwoosh* self, float time, const vector3& position, float angle,
                                                      const vector3& scale);
-void fn_800A7C5C(CSwoosh* self, float time, const vector3& position, float angle, const vector3& scale,
+void DropInNewPoint2__7CSwooshFfRC7vector3fRC7vector3RC7vector3fRC7vector3(CSwoosh* self, float time, const vector3& position, float angle, const vector3& scale,
                  const vector3& otherPosition, float otherAngle, const vector3& otherScale);
-void fn_800A7EEC(CSwoosh* self, float time);
-void fn_800A8018();
+void Advance__7CSwooshFf(CSwoosh* self, float time);
+void InitShapes__7CSwooshFv();
 void RotateShape__7CSwooshFR8CPosType(CSwoosh* self, CPosType& point);
-int fn_800A8834(CSwoosh* self, float time);
+int AdvanceSegments__7CSwooshFf(CSwoosh* self, float time);
 void fn_800A8A54(CSwoosh* self);
-void fn_800A8C7C(CSwoosh* self, CRenderSwooshPoint& point, const CPosType& from, const CPosType& to, unsigned int index,
+void RenderEdge__7CSwooshFR18CRenderSwooshPointRC8CPosTypeRC8CPosTypeUii(CSwoosh* self, CRenderSwooshPoint& point, const CPosType& from, const CPosType& to, unsigned int index,
                  int first);
-SwooshColor fn_800A8F70(CSwoosh* self, const CPosType& point, unsigned int index);
-int fn_800A9158(CSwoosh* self, float time);
-void fn_800A942C(CSwoosh* self);
-void fn_800A98D4(CSwooshSystem* self);
-void fn_800A9B98(CSwoosh* self, int first, CPosType& from, CPosType& to, float distance, unsigned int index);
-void fn_800A9CEC(CSwoosh* self, int first, float& u0, float& u1, float distance, float length, unsigned int index);
+SwooshColor SetEdgeColor__7CSwooshFRC8CPosTypeUi(CSwoosh* self, const CPosType& point, unsigned int index);
+int TexturePick__7CSwooshFf(CSwoosh* self, float time);
+void CalcRibbon__7CSwooshFv(CSwoosh* self);
+void KillAll__13CSwooshSystemFv(CSwooshSystem* self);
+void RenderSegment__7CSwooshFiR8CPosTypeR8CPosTypefUi(CSwoosh* self, int first, CPosType& from, CPosType& to, float distance, unsigned int index);
+void GetSegUV__7CSwooshFiRfRfffUi(CSwoosh* self, int first, float& u0, float& u1, float distance, float length, unsigned int index);
 }
 
 // Cross sections: tubes of 3 to 8 points, ribbons of 2 to 8 points, and the two ribbons that lie at one side.
@@ -343,8 +343,8 @@ void CSwooshSystem::Advance(float time) {
             it = swooshes.erase(it);
         } else {
             if (swoosh->position != 0 && !swoosh->paused)
-                fn_800A6530(swoosh, time);
-            fn_800A7EEC(swoosh, time);
+                AddNewPoints__7CSwooshFf(swoosh, time);
+            Advance__7CSwooshFf(swoosh, time);
             ++it;
         }
     }
@@ -374,7 +374,7 @@ CSwoosh::CSwoosh(CSwooshSystem* system_, const char* name_, vector3* position_, 
     actor = 0;
     hotpoint = -1;
     visible = 1;
-    definition = fn_800A604C(system_->manager, name_);
+    definition = GetSwooshDefinition__14CSwooshManagerFPCc(system_->manager, name_);
     if (definition != 0) {
         startAlphaAll = definition->startAlphaAll;
         fadeAll = definition->fadeAll;
@@ -417,7 +417,7 @@ static inline void GetCurrentHotpoint(CSwoosh* self, SwooshSample& sample) {
 
 
 // 0x800A6530 (2908 bytes): AddNewPoints__7CSwooshFf
-void fn_800A6530(CSwoosh* self, float time) {
+void AddNewPoints__7CSwooshFf(CSwoosh* self, float time) {
     unsigned int count = (time - self->sampleTime) * self->sampleFps + 0.5f;
     int useSplines = self->useSplines;
     int useHotpoint = self->useHotpoint;
@@ -457,7 +457,7 @@ void fn_800A6530(CSwoosh* self, float time) {
             DropInNewPoint__7CSwooshFfRC7vector3fRC7vector3(self, time, self->sample.position, self->sample.angle,
                                                             self->sample.scale);
         else
-            fn_800A7C5C(self, time, self->sample.position, self->sample.angle, self->sample.scale,
+            DropInNewPoint2__7CSwooshFfRC7vector3fRC7vector3RC7vector3fRC7vector3(self, time, self->sample.position, self->sample.angle, self->sample.scale,
                         self->otherSample.position, self->otherSample.angle, self->otherSample.scale);
         if (useSplines)
             --self->sampleCount;
@@ -506,9 +506,9 @@ void fn_800A6530(CSwoosh* self, float time) {
     float start = self->sampleTime;
     while (--count) {
         if (useSplines) {
-            fn_800A708C(self, between.position, t, from, to, tangentFrom, tangentTo);
+            GetInterpPoint__7CSwooshFRQ27CSwoosh16SourceSampleTypefRC7vector3RC7vector3RC7vector3RC7vector3(self, between.position, t, from, to, tangentFrom, tangentTo);
             if (useHotpoint)
-                fn_800A708C(self, otherBetween.position, t, otherFrom, otherTo, otherTangentFrom, otherTangentTo);
+                GetInterpPoint__7CSwooshFRQ27CSwoosh16SourceSampleTypefRC7vector3RC7vector3RC7vector3RC7vector3(self, otherBetween.position, t, otherFrom, otherTo, otherTangentFrom, otherTangentTo);
         } else {
             between.position.x = last.position.x + t * (sample.position.x - last.position.x);
             between.position.y = last.position.y + t * (sample.position.y - last.position.y);
@@ -544,7 +544,7 @@ void fn_800A6530(CSwoosh* self, float time) {
         if (!useHotpoint)
             DropInNewPoint__7CSwooshFfRC7vector3fRC7vector3(self, when, between.position, between.angle, between.scale);
         else
-            fn_800A7C5C(self, when, between.position, between.angle, between.scale, otherBetween.position, otherBetween.angle,
+            DropInNewPoint2__7CSwooshFfRC7vector3fRC7vector3RC7vector3fRC7vector3(self, when, between.position, between.angle, between.scale, otherBetween.position, otherBetween.angle,
                         otherBetween.scale);
         t += step;
     }
@@ -562,13 +562,13 @@ void fn_800A6530(CSwoosh* self, float time) {
     if (!useHotpoint)
         DropInNewPoint__7CSwooshFfRC7vector3fRC7vector3(self, time, sample.position, sample.angle, sample.scale);
     else
-        fn_800A7C5C(self, time, sample.position, sample.angle, sample.scale, other.position, other.angle, other.scale);
+        DropInNewPoint2__7CSwooshFfRC7vector3fRC7vector3RC7vector3fRC7vector3(self, time, sample.position, sample.angle, sample.scale, other.position, other.angle, other.scale);
     self->previous = previous;
     self->otherPrevious = otherPrevious;
 }
 
 // 0x800A708C (340 bytes): GetInterpPoint__7CSwooshF..., a point of a Hermite curve
-void fn_800A708C(CSwoosh*, vector3& result, float t, const vector3& from, const vector3& to, const vector3& tangentFrom,
+void GetInterpPoint__7CSwooshFRQ27CSwoosh16SourceSampleTypefRC7vector3RC7vector3RC7vector3RC7vector3(CSwoosh*, vector3& result, float t, const vector3& from, const vector3& to, const vector3& tangentFrom,
                  const vector3& tangentTo) {
     float square = t * t;
     float cube = square * t;
@@ -631,7 +631,7 @@ void CalcNewPoint__7CSwooshFR8CPosTypefi(CSwoosh* self, CPosType& point, float t
 }
 
 // 0x800A77EC (736 bytes): CalcNewPoint2__7CSwooshFR8CPosTypeR8CPosTypefi. For a trail between two positions.
-void fn_800A77EC(CSwoosh* self, CPosType& point, CPosType&, float time, int first) {
+void CalcNewPoint2__7CSwooshFR8CPosTypeR8CPosTypefi(CSwoosh* self, CPosType& point, CPosType&, float time, int first) {
     CPosType& last = self->points.back();
     CPosType& otherLast = self->otherPoints.back();
     vector3 direction = point.position - last.position;
@@ -685,7 +685,7 @@ void DropInNewPoint__7CSwooshFfRC7vector3fRC7vector3(CSwoosh* self, float time, 
 }
 
 // 0x800A7C5C (656 bytes): DropInNewPoint2__7CSwooshFfRC7vector3fRC7vector3RC7vector3fRC7vector3
-void fn_800A7C5C(CSwoosh* self, float time, const vector3& position, float angle, const vector3& scale,
+void DropInNewPoint2__7CSwooshFfRC7vector3fRC7vector3RC7vector3fRC7vector3(CSwoosh* self, float time, const vector3& position, float angle, const vector3& scale,
                  const vector3& otherPosition, float otherAngle, const vector3& otherScale) {
     float age = time - self->startTime;
     CPosType point(self->definition->verts);
@@ -700,7 +700,7 @@ void fn_800A7C5C(CSwoosh* self, float time, const vector3& position, float angle
         AddPoint(self, self->points, point);
         AddPoint(self, self->otherPoints, other);
     } else if (self->system->pointCount < self->system->maxPoints) {
-        fn_800A77EC(self, point, other, age, self->otherPoints.size() == 1);
+        CalcNewPoint2__7CSwooshFR8CPosTypeR8CPosTypefi(self, point, other, age, self->otherPoints.size() == 1);
         AddPoint(self, self->points, point);
         AddPoint(self, self->otherPoints, other);
     }
@@ -708,8 +708,8 @@ void fn_800A7C5C(CSwoosh* self, float time, const vector3& position, float angle
 }
 
 // 0x800A7EEC (300 bytes): Advance__7CSwooshFf
-void fn_800A7EEC(CSwoosh* self, float time) {
-    if (!fn_800A8834(self, time)) {
+void Advance__7CSwooshFf(CSwoosh* self, float time) {
+    if (!AdvanceSegments__7CSwooshFf(self, time)) {
         self->dead = 1;
         return;
     }
@@ -727,7 +727,7 @@ void fn_800A7EEC(CSwoosh* self, float time) {
         }
     }
     if (self->definition->texType != 2) {
-        int texture = fn_800A9158(self, time - self->startTime);
+        int texture = TexturePick__7CSwooshFf(self, time - self->startTime);
         if (texture == -1) {
             self->dead = 1;
             return;
@@ -742,7 +742,7 @@ void fn_800A7EEC(CSwoosh* self, float time) {
 }
 
 // 0x800A8018 (604 bytes): InitShapes__7CSwooshFv
-void fn_800A8018() {
+void InitShapes__7CSwooshFv() {
     float sine, cosine;
     for (unsigned int i = 0; i < 6; ++i) {
         for (unsigned int j = 0; j < i + 3; ++j) {
@@ -873,7 +873,7 @@ void RotateShape__7CSwooshFR8CPosType(CSwoosh* self, CPosType& point) {
 }
 
 // 0x800A8834 (544 bytes): AdvanceSegments__7CSwooshFf. Returns 0 when the trail has ended.
-int fn_800A8834(CSwoosh* self, float time) {
+int AdvanceSegments__7CSwooshFf(CSwoosh* self, float time) {
     if (self->points.size() <= 1)
         return 1;
     PointList::iterator other = self->otherPoints.begin();
@@ -933,7 +933,7 @@ void fn_800A8A54(CSwoosh* self) {
     if (self->dead || self->points.size() <= 1 || !self->visible)
         return;
     if (self->alignScreen)
-        fn_800A942C(self);
+        CalcRibbon__7CSwooshFv(self);
     PointList::iterator it = self->points.begin();
     PointList::iterator end = self->points.end();
     CPosType& start = *it;
@@ -953,7 +953,7 @@ void fn_800A8A54(CSwoosh* self) {
             from.verts = 0;
             return;
         }
-        fn_800A9B98(self, first, from, to, distance, index);
+        RenderSegment__7CSwooshFiR8CPosTypeR8CPosTypefUi(self, first, from, to, distance, index);
         first = 0;
         distance += from.length;
         from = to;
@@ -963,7 +963,7 @@ void fn_800A8A54(CSwoosh* self) {
 }
 
 // 0x800A8C7C (756 bytes): RenderEdge__7CSwooshFR18CRenderSwooshPointRC8CPosTypeRC8CPosTypeUii
-void fn_800A8C7C(CSwoosh* self, CRenderSwooshPoint& point, const CPosType& from, const CPosType& to, unsigned int index,
+void RenderEdge__7CSwooshFR18CRenderSwooshPointRC8CPosTypeRC8CPosTypeUii(CSwoosh* self, CRenderSwooshPoint& point, const CPosType& from, const CPosType& to, unsigned int index,
                  int first) {
     int vert = index % self->definition->verts;
     SwooshEdge& edge = point.edges[point.edgeCount];
@@ -988,8 +988,8 @@ void fn_800A8C7C(CSwoosh* self, CRenderSwooshPoint& point, const CPosType& from,
         }
         edge.texture.Set(from.u, to.u, v);
     }
-    edge.colors[0] = fn_800A8F70(self, from, vert);
-    edge.colors[1] = fn_800A8F70(self, to, vert);
+    edge.colors[0] = SetEdgeColor__7CSwooshFRC8CPosTypeUi(self, from, vert);
+    edge.colors[1] = SetEdgeColor__7CSwooshFRC8CPosTypeUi(self, to, vert);
     edge.from = start;
     edge.to = end;
     edge.firstOfRing = first;
@@ -1008,7 +1008,7 @@ static inline void Between(float& result, const float* from, const float* to, co
 }
 
 // 0x800A8F70 (488 bytes): SetEdgeColor__7CSwooshFRC8CPosTypeUi
-SwooshColor fn_800A8F70(CSwoosh* self, const CPosType& point, unsigned int index) {
+SwooshColor SetEdgeColor__7CSwooshFRC8CPosTypeUi(CSwoosh* self, const CPosType& point, unsigned int index) {
     UNREF__FRC8CPosType(point);
     ignore_arena_count__FRCUi(index);
     ColorF color(255.0f, 255.0f, 255.0f, 255.0f);
@@ -1036,7 +1036,7 @@ SwooshColor fn_800A8F70(CSwoosh* self, const CPosType& point, unsigned int index
 }
 
 // 0x800A9158 (724 bytes): TexturePick__7CSwooshFf. Returns -1 when the swoosh has no texture.
-int fn_800A9158(CSwoosh* self, float time) {
+int TexturePick__7CSwooshFf(CSwoosh* self, float time) {
     int current = self->currentTexture;
     unsigned int count = self->definition->textureCount;
     if (count == 0 || count > lbl_80264DC8) {
@@ -1099,7 +1099,7 @@ int fn_800A9158(CSwoosh* self, float time) {
 }
 
 // 0x800A942C (884 bytes): CalcRibbon__7CSwooshFv. Turns a flat trail to the camera.
-void fn_800A942C(CSwoosh* self) {
+void CalcRibbon__7CSwooshFv(CSwoosh* self) {
     PointList::iterator it = self->points.begin();
     PointList::iterator next = self->points.begin();
     ++next;
@@ -1130,7 +1130,7 @@ void fn_800A942C(CSwoosh* self) {
 
 // 0x800A981C (100 bytes)
 inline CSwooshSystem::CSwooshSystem(unsigned int maxPoints_, CSwooshManager* manager_, CLoadParticle* loader_, float time) {
-    fn_800A8018();
+    InitShapes__7CSwooshFv();
     maxPoints = maxPoints_;
     manager = manager_;
     loader = loader_;
@@ -1138,14 +1138,14 @@ inline CSwooshSystem::CSwooshSystem(unsigned int maxPoints_, CSwooshManager* man
 }
 
 // 0x800A9880 (76 bytes)
-inline CSwooshSystem::~CSwooshSystem() { fn_800A98D4(this); }
+inline CSwooshSystem::~CSwooshSystem() { KillAll__13CSwooshSystemFv(this); }
 
 // 0x800A98CC (8 bytes)
 inline void CSwooshSystem::Initialise(CRenderSwooshTable* table_) { table = table_; }
 
 extern "C" {
 // 0x800A98D4 (148 bytes): KillAll__13CSwooshSystemFv
-inline void fn_800A98D4(CSwooshSystem* self) {
+inline void KillAll__13CSwooshSystemFv(CSwooshSystem* self) {
     while (!self->swooshes.empty()) {
         CSwoosh* swoosh = self->swooshes.front();
         self->swooshes.pop_front();
@@ -1154,7 +1154,7 @@ inline void fn_800A98D4(CSwooshSystem* self) {
 }
 
 // 0x800A9968 (140 bytes): NewSwoosh__13CSwooshSystemFPCcP7vector3PfP7vector3fP6CActor
-inline CSwoosh* fn_800A9968(CSwooshSystem* self, const char* name, vector3* position, float* angle, vector3* scale, float time,
+inline CSwoosh* NewSwoosh__13CSwooshSystemFPCcP7vector3PfP7vector3fP6CActor(CSwooshSystem* self, const char* name, vector3* position, float* angle, vector3* scale, float time,
                      CActor* actor) {
     CSwoosh* swoosh = new CSwoosh(self, name, position, angle, scale, time, actor);
     if (swoosh != 0)
@@ -1173,7 +1173,7 @@ inline void ObDied__13CSwooshSystemFP7CSwoosh(CSwooshSystem* self, CSwoosh* swoo
 }
 
 // 0x800A9A88 (272 bytes): RenderSwooshes__13CSwooshSystemFR7matrix4
-inline void fn_800A9A88(CSwooshSystem* self, const matrix4& camera) {
+inline void RenderSwooshes__13CSwooshSystemFR7matrix4(CSwooshSystem* self, const matrix4& camera) {
     self->camera = camera;
     self->table->Clear();
     for (x_std::list<CSwoosh*>::iterator it = self->swooshes.begin(); it != self->swooshes.end(); ++it) {
@@ -1185,30 +1185,30 @@ inline void fn_800A9A88(CSwooshSystem* self, const matrix4& camera) {
 }
 
 // 0x800A9B98 (340 bytes): RenderSegment__7CSwooshFiR8CPosTypeR8CPosTypefUi
-inline void fn_800A9B98(CSwoosh* self, int first, CPosType& from, CPosType& to, float distance, unsigned int index) {
+inline void RenderSegment__7CSwooshFiR8CPosTypeR8CPosTypefUi(CSwoosh* self, int first, CPosType& from, CPosType& to, float distance, unsigned int index) {
     CRenderSwooshTable* table = self->system->table;
     CRenderSwooshPoint& point = table->points[table->count];
     point.swoosh = self;
     point.edgeCount = 0;
     if (self->definition->texType != 2)
-        fn_800A9CEC(self, first, from.u, to.u, distance, from.length, index);
+        GetSegUV__7CSwooshFiRfRfffUi(self, first, from.u, to.u, distance, from.length, index);
     if (self->definition->shape == kShapeTube) {
         int count = self->definition->verts + 1;
-        fn_800A8C7C(self, point, from, to, 0, 1);
+        RenderEdge__7CSwooshFR18CRenderSwooshPointRC8CPosTypeRC8CPosTypeUii(self, point, from, to, 0, 1);
         for (int i = 1; i < count; ++i)
-            fn_800A8C7C(self, point, from, to, i, 0);
+            RenderEdge__7CSwooshFR18CRenderSwooshPointRC8CPosTypeRC8CPosTypeUii(self, point, from, to, i, 0);
     } else {
         int half = self->definition->verts / 2;
         for (int i = 0; i < half; ++i) {
-            fn_800A8C7C(self, point, from, to, i, 1);
-            fn_800A8C7C(self, point, from, to, i + half, 0);
+            RenderEdge__7CSwooshFR18CRenderSwooshPointRC8CPosTypeRC8CPosTypeUii(self, point, from, to, i, 1);
+            RenderEdge__7CSwooshFR18CRenderSwooshPointRC8CPosTypeRC8CPosTypeUii(self, point, from, to, i + half, 0);
         }
     }
     ++self->system->table->count;
 }
 
 // 0x800A9CEC (452 bytes): GetSegUV__7CSwooshFiRfRfffUi
-inline void fn_800A9CEC(CSwoosh* self, int first, float& u0, float& u1, float distance, float length, unsigned int index) {
+inline void GetSegUV__7CSwooshFiRfRfffUi(CSwoosh* self, int first, float& u0, float& u1, float distance, float length, unsigned int index) {
     switch (self->definition->type) {
     case 0:
         // Over the whole trail.

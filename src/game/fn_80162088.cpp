@@ -64,7 +64,7 @@ CCountdownTimer* fn_801E84C0(const char* name, CPlayer*);
 void fn_801E86C4(CCountdownTimer*, float);
 void fn_801E7E7C(CCountdownTimer*, float);
 void fn_801E86CC(CCountdownTimer*, int);
-void fn_80043B9C(CGame*, CHistoryItem*, int, int, int, int, int);
+void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, CHistoryItem*, int, int, int, int, int);
 
 void fn_80162088(const CVexxCountdownLinkEvent* self, CActor*, CActor*, CActor* actor) {
     CGame* game = _g_JinxedGame;
@@ -130,7 +130,7 @@ void fn_80162088(const CVexxCountdownLinkEvent* self, CActor*, CActor*, CActor* 
             }
             int percent = (int)(timer->m_remaining * 100.0f);
             if (sound) {
-                fn_80043B9C(game, sound, percent, 0, 0, 1, 0);
+                SetHistoryItem__5CGameFUiiiiiP6CLevel(game, sound, percent, 0, 0, 1, 0);
             }
         }
     }

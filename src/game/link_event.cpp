@@ -599,8 +599,8 @@ inline void CLinkEvents::Add(CLinkEvent* event) {
 }
 
 extern "C" {
-// 0x8005A0E4 (68 bytes): fn_8005A0E4
-inline CLinkEvent* fn_8005A0E4() {
+// 0x8005A0E4 (68 bytes): MakeEventToFall__Fv
+inline CLinkEvent* MakeEventToFall__Fv() {
     CActorCall descriptor = lbl_8025B9D8;
     return fn_8006B9F0(__nw__19CGameClassAllocatorUi(0x40), &descriptor);
 }
@@ -610,14 +610,14 @@ inline CLinkEvent* fn_8005A128() {
     return fn_8006BF3C(__nw__19CGameClassAllocatorUi(0x38), 0);
 }
 
-// 0x8005A154 (68 bytes): fn_8005A154
-inline CLinkEvent* fn_8005A154() {
+// 0x8005A154 (68 bytes): MakeEventToHold__Fv
+inline CLinkEvent* MakeEventToHold__Fv() {
     CActorCall descriptor = lbl_8025B9E0;
     return fn_8006BA44(__nw__19CGameClassAllocatorUi(0x40), &descriptor);
 }
 
-// 0x8005A198 (68 bytes): fn_8005A198
-inline CLinkEvent* fn_8005A198() {
+// 0x8005A198 (68 bytes): MakeEventToRelease__Fv
+inline CLinkEvent* MakeEventToRelease__Fv() {
     CActorCall descriptor = lbl_8025B9E8;
     return fn_8006B9F0(__nw__19CGameClassAllocatorUi(0x40), &descriptor);
 }
@@ -667,8 +667,8 @@ inline CLinkEvent* fn_8005A33C() {
     return fn_8006BF3C(__nw__19CGameClassAllocatorUi(0x38), 1);
 }
 
-// 0x8005A368 (40 bytes): fn_8005A368
-inline CLinkEvent* fn_8005A368() {
+// 0x8005A368 (40 bytes): MakeEventToChangeHistory__Fv
+inline CLinkEvent* MakeEventToChangeHistory__Fv() {
     return fn_8006E108(__nw__19CGameClassAllocatorUi(0x40));
 }
 

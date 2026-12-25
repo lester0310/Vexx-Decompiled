@@ -98,7 +98,7 @@ extern int lbl_802A62C4;
 extern int lbl_802A62C8;
 
 // MovingSphereCollidesWithPoint
-int fn_800B4184(CContact& contact, const vector3& center, const vector3& motion, float radius, const vector3& point) {
+int MovingSphereCollidesWithPoint__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3fRC7vector3(CContact& contact, const vector3& center, const vector3& motion, float radius, const vector3& point) {
     vector3 toPoint = point - center;
     float along = toPoint.Dot(motion);
     int hit;
@@ -147,7 +147,7 @@ int fn_800B4184(CContact& contact, const vector3& center, const vector3& motion,
 }
 
 // FixedSphereCollidesWithLine
-int fn_800B44A4(CSphereToSegmentContact& contact, const vector3& center, float radius, const vector3& a, const vector3& b) {
+int FixedSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSegmentContactRC7vector3fRC7vector3RC7vector3(CSphereToSegmentContact& contact, const vector3& center, float radius, const vector3& a, const vector3& b) {
     vector3 toCenter = center - a;
     vector3 edge = b - a;
     float lengthSquared = edge.LengthSquared();
@@ -156,7 +156,7 @@ int fn_800B44A4(CSphereToSegmentContact& contact, const vector3& center, float r
     if (lengthSquared <= Square(0.001f)) {
         vector3 still;
         still.x = still.y = still.z = 0.0f;
-        if (fn_800B4184(contact, center, still, radius, a)) {
+        if (MovingSphereCollidesWithPoint__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3fRC7vector3(contact, center, still, radius, a)) {
             contact.fraction = 0.0f;
             contact.nearSegment = 0;
             hit = 1;
@@ -191,7 +191,7 @@ int fn_800B44A4(CSphereToSegmentContact& contact, const vector3& center, float r
 }
 
 // MovingSphereCollidesWithLine
-int fn_800B4720(CSphereToSegmentContact& contact, const vector3& center, const vector3& motion, float radius, const vector3& a,
+int MovingSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSegmentContactRC7vector3RC7vector3fRC7vector3RC7vector3(CSphereToSegmentContact& contact, const vector3& center, const vector3& motion, float radius, const vector3& a,
                 const vector3& b) {
     int hit = 0;
     vector3 edge = b - a;
@@ -199,9 +199,9 @@ int fn_800B4720(CSphereToSegmentContact& contact, const vector3& center, const v
     float motionSquared = motion.LengthSquared();
     lbl_802A62B8++;
     if (motionSquared <= Square(0.001f)) {
-        hit = fn_800B44A4(contact, center, radius, a, b);
+        hit = FixedSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSegmentContactRC7vector3fRC7vector3RC7vector3(contact, center, radius, a, b);
     } else if (lengthSquared <= Square(0.001f)) {
-        hit = fn_800B4184(contact, center, motion, radius, a);
+        hit = MovingSphereCollidesWithPoint__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3fRC7vector3(contact, center, motion, radius, a);
         contact.fraction = 0.0f;
     } else {
         float length = x_sqrt__Ff(lengthSquared);
@@ -209,7 +209,7 @@ int fn_800B4720(CSphereToSegmentContact& contact, const vector3& center, const v
         vector3 side = Cross(motion, edge);
         float sideSquared = side.LengthSquared();
         if (sideSquared <= Square(0.0001f)) {
-            hit = fn_800B44A4(contact, center, radius, a, b);
+            hit = FixedSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSegmentContactRC7vector3fRC7vector3RC7vector3(contact, center, radius, a, b);
         } else {
             side *= 1.0f / x_sqrt__Ff(sideSquared);
             vector3 toCenter = center - a;
@@ -266,44 +266,44 @@ int fn_800B4720(CSphereToSegmentContact& contact, const vector3& center, const v
 }
 
 // MovingSphereCollidesWithAxisAlignedEdge
-int fn_800B4E9C(CContact& contact, const vector3& center, const vector3& motion, const vector3& direction, float distance, float radius,
+int MovingSphereCollidesWithAxisAlignedEdge__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3ffRC7vector3RC7vector3f(CContact& contact, const vector3& center, const vector3& motion, const vector3& direction, float distance, float radius,
                 const vector3& a, const vector3& b, float length) {
     CSphereToSegmentContact line;
     lbl_802A62B8++;
     int hit = 0;
     int lineHit = 0;
     if (distance <= 0.001f) {
-        lineHit = fn_800B44A4(line, center, radius, a, b);
+        lineHit = FixedSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSegmentContactRC7vector3fRC7vector3RC7vector3(line, center, radius, a, b);
     } else if (length <= 0.001f) {
-        hit = fn_800B4184(contact, center, motion, radius, a);
+        hit = MovingSphereCollidesWithPoint__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3fRC7vector3(contact, center, motion, radius, a);
     } else {
         vector3 axis = b - a;
         axis *= 1.0f / length;
         if (Abs(axis.x) > 0.98f) {
             if (Abs(direction.x) > 0.999f)
-                lineHit = fn_800B44A4(line, center, radius, a, b);
+                lineHit = FixedSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSegmentContactRC7vector3fRC7vector3RC7vector3(line, center, radius, a, b);
             else
-                lineHit = fn_800B4720(line, center, motion, radius, a, b);
+                lineHit = MovingSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSegmentContactRC7vector3RC7vector3fRC7vector3RC7vector3(line, center, motion, radius, a, b);
         } else if (Abs(axis.y) > 0.98f) {
             if (Abs(direction.y) > 0.999f)
-                lineHit = fn_800B44A4(line, center, radius, a, b);
+                lineHit = FixedSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSegmentContactRC7vector3fRC7vector3RC7vector3(line, center, radius, a, b);
             else
-                lineHit = fn_800B4720(line, center, motion, radius, a, b);
+                lineHit = MovingSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSegmentContactRC7vector3RC7vector3fRC7vector3RC7vector3(line, center, motion, radius, a, b);
         } else if (Abs(axis.z) > 0.98f) {
             if (Abs(direction.z) > 0.999f)
-                lineHit = fn_800B44A4(line, center, radius, a, b);
+                lineHit = FixedSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSegmentContactRC7vector3fRC7vector3RC7vector3(line, center, radius, a, b);
             else
-                lineHit = fn_800B4720(line, center, motion, radius, a, b);
+                lineHit = MovingSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSegmentContactRC7vector3RC7vector3fRC7vector3RC7vector3(line, center, motion, radius, a, b);
         }
     }
     if (!hit && lineHit) {
         int near = line.nearSegment;
         float fraction = line.fraction;
         if (fraction < 0.0f) {
-            if (near && fn_800B4184(contact, center, motion, radius, a))
+            if (near && MovingSphereCollidesWithPoint__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3fRC7vector3(contact, center, motion, radius, a))
                 hit = 1;
         } else if (fraction > 1.0f) {
-            if (near && fn_800B4184(contact, center, motion, radius, b))
+            if (near && MovingSphereCollidesWithPoint__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3fRC7vector3(contact, center, motion, radius, b))
                 hit = 1;
         } else {
             hit = 1;
@@ -314,7 +314,7 @@ int fn_800B4E9C(CContact& contact, const vector3& center, const vector3& motion,
 }
 
 // MovingPointCollidesWithSphere
-int fn_800B5188(CContact& contact, const vector3& point, const vector3& motion, const vector3& center, float radius) {
+int MovingPointCollidesWithSphere__12IntersectionFRQ212Intersection23CSphereToSegmentContactRC7vector3RC7vector3RC7vector3f(CContact& contact, const vector3& point, const vector3& motion, const vector3& center, float radius) {
     int hit;
     vector3 toCenter = center - point;
     float motionSquared = motion.LengthSquared();
@@ -374,7 +374,7 @@ extern const float lbl_802672F0[4] = { 0.0f, 0.01f, 1.0f, 0.0001f };
 
 // MovingSphereCollidesWithAxisAlignedBoxFaceZ: the side of the box at zero, looking along z.
 // The position is relative to the center of that side; "size" is half of the width and height, and the depth.
-int fn_800B5540(CContact& contact, const vector3& center, const vector3& motion, const vector3& size, float radius) {
+int MovingSphereCollidesWithAxisAlignedBoxFaceZ__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(CContact& contact, const vector3& center, const vector3& motion, const vector3& size, float radius) {
     lbl_802A62C0++;
     float time = 0.0f;
     float before = center.z - size.z;
@@ -408,23 +408,23 @@ int fn_800B5540(CContact& contact, const vector3& center, const vector3& motion,
     if (place.x < 0.0f) {
         a.Set(-size.x, -size.y, size.z);
         b.Set(-size.x, size.y, size.z);
-        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.y + size.y))
+        if (MovingSphereCollidesWithAxisAlignedEdge__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3ffRC7vector3RC7vector3f(contact, center, motion, direction, distance, radius, a, b, size.y + size.y))
             return 1;
     } else {
         a.Set(size.x, size.y, size.z);
         b.Set(size.x, -size.y, size.z);
-        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.y + size.y))
+        if (MovingSphereCollidesWithAxisAlignedEdge__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3ffRC7vector3RC7vector3f(contact, center, motion, direction, distance, radius, a, b, size.y + size.y))
             return 1;
     }
     if (place.y < 0.0f) {
         a.Set(size.x, -size.y, size.z);
         b.Set(-size.x, -size.y, size.z);
-        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.x + size.x))
+        if (MovingSphereCollidesWithAxisAlignedEdge__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3ffRC7vector3RC7vector3f(contact, center, motion, direction, distance, radius, a, b, size.x + size.x))
             return 1;
     } else {
         a.Set(-size.x, size.y, size.z);
         b.Set(size.x, size.y, size.z);
-        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.x + size.x))
+        if (MovingSphereCollidesWithAxisAlignedEdge__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3ffRC7vector3RC7vector3f(contact, center, motion, direction, distance, radius, a, b, size.x + size.x))
             return 1;
     }
     return 0;
@@ -432,7 +432,7 @@ int fn_800B5540(CContact& contact, const vector3& center, const vector3& motion,
 
 // MovingSphereCollidesWithAxisAlignedBoxFaceY. The original passes the same line in both cases of the first test,
 // and the normal of the z face; both look like copy mistakes, and retail has them.
-int fn_800B59F4(CContact& contact, const vector3& center, const vector3& motion, const vector3& size, float radius) {
+int MovingSphereCollidesWithAxisAlignedBoxFaceY__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(CContact& contact, const vector3& center, const vector3& motion, const vector3& size, float radius) {
     lbl_802A62C0++;
     float time = 0.0f;
     float before = center.y - size.y;
@@ -466,30 +466,30 @@ int fn_800B59F4(CContact& contact, const vector3& center, const vector3& motion,
     if (place.z < 0.0f) {
         a.Set(-size.x, size.y, size.z);
         b.Set(size.x, size.y, size.z);
-        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.x + size.x))
+        if (MovingSphereCollidesWithAxisAlignedEdge__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3ffRC7vector3RC7vector3f(contact, center, motion, direction, distance, radius, a, b, size.x + size.x))
             return 1;
     } else {
         a.Set(-size.x, size.y, size.z);
         b.Set(size.x, size.y, size.z);
-        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.x + size.x))
+        if (MovingSphereCollidesWithAxisAlignedEdge__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3ffRC7vector3RC7vector3f(contact, center, motion, direction, distance, radius, a, b, size.x + size.x))
             return 1;
     }
     if (place.x < 0.0f) {
         a.Set(-size.x, size.y, -size.z);
         b.Set(-size.x, size.y, size.z);
-        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.z + size.z))
+        if (MovingSphereCollidesWithAxisAlignedEdge__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3ffRC7vector3RC7vector3f(contact, center, motion, direction, distance, radius, a, b, size.z + size.z))
             return 1;
     } else {
         a.Set(size.x, size.y, -size.z);
         b.Set(size.x, size.y, size.z);
-        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.z + size.z))
+        if (MovingSphereCollidesWithAxisAlignedEdge__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3ffRC7vector3RC7vector3f(contact, center, motion, direction, distance, radius, a, b, size.z + size.z))
             return 1;
     }
     return 0;
 }
 
 // MovingSphereCollidesWithAxisAlignedBoxFaceX. The normal is that of the z face here too.
-int fn_800B5E50(CContact& contact, const vector3& center, const vector3& motion, const vector3& size, float radius) {
+int MovingSphereCollidesWithAxisAlignedBoxFaceX__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(CContact& contact, const vector3& center, const vector3& motion, const vector3& size, float radius) {
     lbl_802A62C0++;
     float time = 0.0f;
     float before = center.x - size.x;
@@ -523,30 +523,30 @@ int fn_800B5E50(CContact& contact, const vector3& center, const vector3& motion,
     if (place.y < 0.0f) {
         a.Set(size.x, -size.y, -size.z);
         b.Set(size.x, -size.y, size.z);
-        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.z + size.z))
+        if (MovingSphereCollidesWithAxisAlignedEdge__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3ffRC7vector3RC7vector3f(contact, center, motion, direction, distance, radius, a, b, size.z + size.z))
             return 1;
     } else {
         a.Set(size.x, size.y, -size.z);
         b.Set(size.x, size.y, size.z);
-        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.z + size.z))
+        if (MovingSphereCollidesWithAxisAlignedEdge__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3ffRC7vector3RC7vector3f(contact, center, motion, direction, distance, radius, a, b, size.z + size.z))
             return 1;
     }
     if (place.z < 0.0f) {
         a.Set(size.x, -size.y, -size.z);
         b.Set(size.x, size.y, -size.z);
-        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.y + size.y))
+        if (MovingSphereCollidesWithAxisAlignedEdge__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3ffRC7vector3RC7vector3f(contact, center, motion, direction, distance, radius, a, b, size.y + size.y))
             return 1;
     } else {
         a.Set(size.x, -size.y, size.z);
         b.Set(size.x, size.y, size.z);
-        if (fn_800B4E9C(contact, center, motion, direction, distance, radius, a, b, size.y + size.y))
+        if (MovingSphereCollidesWithAxisAlignedEdge__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3ffRC7vector3RC7vector3f(contact, center, motion, direction, distance, radius, a, b, size.y + size.y))
             return 1;
     }
     return 0;
 }
 
 // The box around a sphere and its motion
-void fn_800B630C(CBox* box, const CSphereCast& cast) {
+void Enclose__Q212Intersection4CBoxFRC11CSphereCast(CBox* box, const CSphereCast& cast) {
     if (cast.motion.x < 0.0f) {
         box->low.x = cast.start.center.x - cast.start.radius + cast.motion.x;
         box->high.x = cast.start.center.x + cast.start.radius;

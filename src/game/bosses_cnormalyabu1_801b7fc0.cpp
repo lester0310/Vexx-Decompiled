@@ -26,7 +26,7 @@ void* Player__6CLevelCFi(void*, int);
 void fn_8019BA54(void*, void*);
 void fn_801B81B0(void* self);
 void* FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
-void fn_80043B9C(void*, void*, int, int, int, int, int);
+void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, void*, int, int, int, int, int);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(void*);
 void fn_8019BE10(void*, void*);
 void HandleHey__Q26Bosses15CBaseNormalYabuFR6CActorP6CActorPCcf(void* self, CActor& a, CActor* b, const char* str, float f);
@@ -67,7 +67,7 @@ void HandleHey__Q26Bosses12CNormalYabu1FR6CActorP6CActorPCcf(
                 void* game = _g_JinxedGame;
                 void* hist = *(void**)((char*)game + 176);
                 void* item = FindHistoryItem__10CHistoriesCFPCcUs(hist, lbl_80273BF4, 127);
-                fn_80043B9C(game, item, 1, 0, 0, 1, 0);
+                SetHistoryItem__5CGameFUiiiiiP6CLevel(game, item, 1, 0, 0, 1, 0);
                 self[1638] = 1;
             }
         } else if (x_strcmp__FPCcT0(name, lbl_802A7C84) == 0) {

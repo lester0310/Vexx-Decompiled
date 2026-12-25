@@ -11,7 +11,7 @@ extern "C" {
 extern const char lbl_80267524[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_80267550[] = "OS HALTED in DebugHalt()\n";
 
-// 0x800BA00C (340 bytes): fn_800BA00C
+// 0x800BA00C (340 bytes): FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff
 // The slope at the start of the curve through a point at a part of the distance and the end point
 inline float StartSlope(float distance, float part, float end, float height) {
     float curve = (part * end - height * distance) / (distance - part) / part / distance;
@@ -19,7 +19,7 @@ inline float StartSlope(float distance, float part, float end, float height) {
 }
 
 // Trajectory::FindLaunchForPath: the speed that reaches an offset, with a given height at a fraction of the way
-int fn_800BA00C(vector3* out, const vector3* offset, float fraction, float height, float gravity) {
+int FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(vector3* out, const vector3* offset, float fraction, float height, float gravity) {
     const float tolerance = 0.001f;
     float distance = x_sqrt__Ff(offset->x * offset->x + offset->z * offset->z);
     float part = distance * fraction;
@@ -38,9 +38,9 @@ int fn_800BA00C(vector3* out, const vector3* offset, float fraction, float heigh
 // Constants that no function here reads: they belong to functions that the original linker removed.
 extern const float lbl_80267578[] = {0.0f, 0.5f, 0.0f, 0.5f, 0.0f};
 
-// 0x800BA160 (100 bytes): fn_800BA160
+// 0x800BA160 (100 bytes): FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff
 // Scales a vector by 1/s. A non-positive s zeroes the result.
-void fn_800BA160(vector3* out, const vector3* v, float s, float t) {
+void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3* out, const vector3* v, float s, float t) {
     if (s <= 0.0001f) {
         float zero = 0.0f;
         out->z = zero;

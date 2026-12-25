@@ -210,10 +210,10 @@ struct ScreenFlash {
     const void* camera;
 };
 extern "C" {
-void fn_800ECED4(ScreenFlash*, float, float, float, float, float, float, float, float);
+void Initialize__12CScreenFlashFffffffff(ScreenFlash*, float, float, float, float, float, float, float, float);
 extern const char lbl_802ADCE8[], lbl_802AE630[];
 const MatrixData* Refresh__6CActorCFv(void*);
-void fn_80011F2C(int);
+void DRAW_SetMode__FUi(int);
 void fn_80013184(ByteColor, ByteColor, ByteColor, ByteColor, float, float, float, float, float);
 }
 struct ActorMethodsAt608 {
@@ -296,9 +296,9 @@ void fn_800ECABC(ScreenFlash* self) {
         ByteColor color(self->red * 255.0f, self->green * 255.0f, self->blue * 255.0f, level * 255.0f, 0);
         float depth = 0.0f;
         ((DrawMethods*)_g_pMaterialManager)->begin(((DrawManager*)_g_pMaterialManager)->state, depth, 0, 0);
-        fn_80011F2C(0x05553533);
+        DRAW_SetMode__FUi(0x05553533);
         fn_80013184(color, color, color, color, left, top, depth, width, height);
-        fn_80011F2C(0x05335335);
+        DRAW_SetMode__FUi(0x05335335);
     }
 }
 
@@ -308,10 +308,10 @@ extern const char lbl_80269C44[] = "Blocking on an async load for CRC=%x.\n";
 extern const float lbl_80269C6C[] = {1.0f, 0.2f, 0.075f, 0.0f};
 
 // 0x800ECDD8 CScreenFlash::CScreenFlash
-ScreenFlash* fn_800ECDD8(ScreenFlash* self, float red, float green, float blue, float strength, float hold, float fadeIn, float fadeOut, float h, const void* camera) {
+ScreenFlash* __ct__12CScreenFlashFffffffffPC7CCamera(ScreenFlash* self, float red, float green, float blue, float strength, float hold, float fadeIn, float fadeOut, float h, const void* camera) {
     __ct__6CActorFv_800BA1C4((Actor*)self);
     self->methods = lbl_802ADCE8;
-    fn_800ECED4(self, red, green, blue, strength, hold, fadeIn, fadeOut, h);
+    Initialize__12CScreenFlashFffffffff(self, red, green, blue, strength, hold, fadeIn, fadeOut, h);
     self->camera = camera;
     return self;
 }
@@ -323,7 +323,7 @@ void fn_800ECEA4(ScreenFlash* self, int flags) {
 }
 
 // 0x800ECED4 CScreenFlash::Initialize
-void fn_800ECED4(ScreenFlash* self, float red, float green, float blue, float strength, float hold, float fadeIn, float fadeOut, float h) {
+void Initialize__12CScreenFlashFffffffff(ScreenFlash* self, float red, float green, float blue, float strength, float hold, float fadeIn, float fadeOut, float h) {
     self->red = red;
     self->green = green;
     self->blue = blue;

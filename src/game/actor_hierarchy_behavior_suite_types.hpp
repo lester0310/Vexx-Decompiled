@@ -391,7 +391,7 @@ struct CActorPhysics : CGameClassAllocator {
 
     CActorPhysics() __asm__("__ct__13CBasicPhysicsFv");
     void Construct() __asm__("__ct__13CBasicPhysicsFv");  // the constructor, for an object that has its place
-    int ParseProperty(CTextFileParser&) __asm__("fn_8007A734");
+    int ParseProperty(CTextFileParser&) __asm__("ParseProperty__13CBasicPhysicsFR15CTextFileParser");
     static int IsProperty(const CTextFileParser&) __asm__("fn_8007B154");
     bool HasFiniteMass() const { return mass > 0.0f && mass < Infinity(); }
     float Mass() const { return mass; }
@@ -401,7 +401,7 @@ struct CActorPhysics : CGameClassAllocator {
 struct CActorBody : CGameClassAllocator {
     CActorBody() __asm__("fn_8012A600");
     void Construct() __asm__("fn_8012A600");  // the constructor, for an object that has its place
-    int ParseProperty(CTextFileParser&) __asm__("fn_8012A628");
+    int ParseProperty(CTextFileParser&) __asm__("ParseProperty__16CFloatingPhysicsFR15CTextFileParser");
     static int IsProperty(const CTextFileParser&) __asm__("fn_8012A6B0");
     float area;          // 4
     float splash;        // 8: INFERRED, factor of the vertical speed at the entry
@@ -619,8 +619,8 @@ struct CActorAnimation {
 struct CActorSpin : CGameClassAllocator {
     CActorSpin() __asm__("fn_80129BD0");
     void Construct() __asm__("fn_80129BD0");  // the constructor, for an object that has its place
-    int ParseProperty(CTextFileParser&) __asm__("fn_8012A52C");
-    int IsEmpty() const __asm__("fn_8012A480");
+    int ParseProperty(CTextFileParser&) __asm__("ParseProperty__15CAngularPhysicsFR15CTextFileParser");
+    int IsEmpty() const __asm__("IsEmpty__15CAngularPhysicsCFv");
     static int IsProperty(const CTextFileParser&) __asm__("fn_8012A448");
     vector3 inertia;   // 4: 0 stands for an axis that nothing turns
     char field16[48];

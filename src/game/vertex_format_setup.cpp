@@ -15,10 +15,10 @@ struct FogPtrVector {
     char*& operator[](unsigned int i) { return first[i]; }
 };
 
-// 0x801240EC (284 bytes): fn_801240EC — advance timer at +0x2e0/+0x2e4,
+// 0x801240EC (284 bytes): Update__18CTimedDebugMessageFf — advance timer at +0x2e0/+0x2e4,
 // accumulate heights of matching entries in lbl_802A64E0 vector into +0x2a0/+0x2a4,
 // and call fn_800F054C(self).
-void fn_801240EC(void* self, float dt) {
+void Update__18CTimedDebugMessageFf(void* self, float dt) {
     char* s = (char*)self;
     float limit = 1.0f;
     if (*(float*)(s + 0x2e0) < limit) {
@@ -79,10 +79,10 @@ extern void fn_80245294(void*, void*);
 extern void fn_802451C4(void*, int);
 extern void fn_800F31B4(void*, int);
 
-// 0x801242A4 (172 bytes): fn_801242A4 — dtor: restore vtable lbl_802B11A0,
+// 0x801242A4 (172 bytes): __dt__18CTimedDebugMessageFv — dtor: restore vtable lbl_802B11A0,
 // remove self from lbl_802A64E0 vector (deleting vector if empty), chain base
 // dtor fn_800F31B4.
-void fn_801242A4(void* self, int flags) {
+void __dt__18CTimedDebugMessageFv(void* self, int flags) {
     char* vec = (char*)lbl_802A64E0;
     *(void**)((char*)self + 608) = lbl_802B11A0;
     if (vec != 0) {
@@ -104,8 +104,8 @@ void fn_801242A4(void* self, int flags) {
     fn_800F31B4(self, flags);
 }
 
-// 0x80124350 (52 bytes): fn_80124350 — virtual-call thunk through vtable at +0x260
-void fn_80124350(void* self) {
+// 0x80124350 (52 bytes): HandleTimer__18CTimedDebugMessageFv — virtual-call thunk through vtable at +0x260
+void HandleTimer__18CTimedDebugMessageFv(void* self) {
     char* vt = *(char**)((char*)self + 608);
     short delta = *(short*)(vt + 440);
     void (*fn)(void*) = *(void (**)(void*))(vt + 444);

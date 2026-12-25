@@ -214,7 +214,7 @@ void fn_801E7D68(CCountdownDisplay* self) {
         float x = slide.X();
         float y = slide.Y();
         self->sprite->SetPosition(x, y);
-        fn_80130224(self->sprite, 1.0f);
+        DrawTexture__13CScreenSpriteFf(self->sprite, 1.0f);
     }
 }
 

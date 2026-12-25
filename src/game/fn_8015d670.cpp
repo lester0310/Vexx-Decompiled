@@ -44,7 +44,7 @@ void fn_80208E2C(void*, int);
 void __ct__4viewFv(void*);
 void fn_8015DDC8(void*);
 void* __nw__FUi(unsigned int);
-void* fn_8012FF64(void*, int);
+void* __ct__13CScreenSpriteFi(void*, int);
 void fn_80130308(void*, float);
 void AddSprite__4CHUDPv(void*, void*);
 void ENG_GetResolution__FRiRi(int&, int&);
@@ -58,7 +58,7 @@ LoadingScreen* __ct__14CLoadingScreenFv(LoadingScreen* self) {
     fn_8015DDC8(self);
 
     for (int i = 0; i < 8; ++i) {
-        self->dots[i] = (Sprite*)fn_8012FF64(__nw__FUi(80), 1);
+        self->dots[i] = (Sprite*)__ct__13CScreenSpriteFi(__nw__FUi(80), 1);
         Sprite* s = self->dots[i];
         ((SetTexFn)s->vtbl->setTex.fn)((char*)s + s->vtbl->setTex.adj, 0, lbl_80274218);
         self->dots[i]->flags = 0;
@@ -68,7 +68,7 @@ LoadingScreen* __ct__14CLoadingScreenFv(LoadingScreen* self) {
         AddSprite__4CHUDPv(self, self->dots[i]);
     }
 
-    self->logo = (Sprite*)fn_8012FF64(__nw__FUi(80), 1);
+    self->logo = (Sprite*)__ct__13CScreenSpriteFi(__nw__FUi(80), 1);
     Sprite* s = self->logo;
     ((SetTexFn)s->vtbl->setTex.fn)((char*)s + s->vtbl->setTex.adj, 0, lbl_80274260);
     self->logo->flags = 0;

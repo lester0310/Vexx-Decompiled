@@ -9,13 +9,13 @@ extern const float lbl_802757C4; // 1.0f
 extern const float lbl_802757C8; // 0.58f
 
 void* fn_800438AC(void* game, int, int, int);
-int fn_8015664C(void* game);
-int fn_80156668(void* game);
+int VexxPowerLevel__11CJinxedGameCFv(void* game);
+int VexxPowerLimit__11CJinxedGameCFv(void* game);
 void* fn_8015637C(void* game);
 unsigned int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(void* list);
 void fn_80223C08(void* list, void* node);
 void fn_8015EDB0(void* self, int arg);
-void fn_80156708(void* game, int arg);
+void SetVexxPowerLevel__11CJinxedGameFi(void* game, int arg);
 void fn_8015ECD8(void* self, float dt);
 const int& fn_8022F1F8(const int& a, const int& b);
 float* fn_0x8022DBB4(float* a, const float* b);
@@ -28,12 +28,12 @@ void fn_8015DFD4(char* self, float dt) {
         return;
     }
 
-    int r23 = fn_8015664C(game);
-    int r27 = fn_80156668(game);
+    int r23 = VexxPowerLevel__11CJinxedGameCFv(game);
+    int r27 = VexxPowerLimit__11CJinxedGameCFv(game);
     bool r24 = (*(float*)(self + 124) > lbl_802757B4);
 
-    int r30_v = fn_8015664C(game);
-    int r3_v = fn_80156668(game);
+    int r30_v = VexxPowerLevel__11CJinxedGameCFv(game);
+    int r3_v = VexxPowerLimit__11CJinxedGameCFv(game);
     bool r25 = (r30_v >= r3_v);
 
     char* r3_game = (char*)fn_8015637C(game);
@@ -61,8 +61,8 @@ void fn_8015DFD4(char* self, float dt) {
 
     if (r28 > 0) {
         fn_8015EDB0(self, r28);
-        int cur = fn_8015664C(game);
-        fn_80156708(game, cur + r28);
+        int cur = VexxPowerLevel__11CJinxedGameCFv(game);
+        SetVexxPowerLevel__11CJinxedGameFi(game, cur + r28);
     }
 
     fn_8015ECD8(self, dt);

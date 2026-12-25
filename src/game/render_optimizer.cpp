@@ -17,7 +17,7 @@ RenderOptimizer* fn_800EC8A8(RenderOptimizer* self) {
     return new (self) RenderOptimizer;
 }
 
-void fn_800EC8BC(RenderOptimizer* self, void* prop, unsigned* placement) {
+void RemoveProp__16CRenderOptimizerFR5CPropRPCv(RenderOptimizer* self, void* prop, unsigned* placement) {
     unsigned key = *placement;
     if (key && self->enabled) {
         RenderGrid* grid = self->grids->at((key >> 24) - 1);

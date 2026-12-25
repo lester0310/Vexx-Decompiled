@@ -17,7 +17,7 @@ void fn_801F259C(TintedBlurEffect* self) {
     if (!self->IsActive() && (self->cameras.empty() || users <= 0))
         return;
     beginMaterials();
-    fn_80011F2C(0x05555335);
+    DRAW_SetMode__FUi(0x05555335);
     if (!self->cameras.empty()) {
         if (!fn_801F6988(ScreenCopies::Get(), 1, 0, 0, 0, 0))
             return;

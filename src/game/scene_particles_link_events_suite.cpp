@@ -263,7 +263,7 @@ LinkVector3 UnscaledWorldDirection__6CActorCFRC7vector3(const CActor*, const Lin
 LinkVector3 UnscaledLocalDirection__6CActorCFRC7vector3(const CActor*, const LinkVector3&);
 LinkVector3 WorldDirection__6CActorCFRC7vector3(const CActor*, const LinkVector3&);
 void AddPhysics__6CActorFv(CActor*);
-int fn_8004671C(void* histories, unsigned int id);                                        // CHistories::Value
+int Value__10CHistoriesFUi(void* histories, unsigned int id);                                        // CHistories::Value
 CLevel* Level__9CParticle(const CParticle*);
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const void*);
 void link__t8safe_ptr1Z6CActorP6CActor(void* pointer, CActor*);
@@ -829,9 +829,9 @@ void SpawnParticle__18CParticleContainerFPCvPCcRC7vector3(void* particles, const
 CParticle* SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7vector3RC7radian3iUi(
     CActor*, const char* name, int relationship, int, int, int, int, const LinkVector3& offset, const LinkVector3& angles, int hotPoint,
     unsigned int);
-void fn_8008DB54(CParticle*, const LinkVector3& position, const LinkVector3& angles, float scale);
+void Place__5CEmitFRC7vector3RC7radian3f(CParticle*, const LinkVector3& position, const LinkVector3& angles, float scale);
 void Place__9CParticleFRC7vector3RC7radian3f(CParticle*, const LinkVector3& position, const LinkVector3& angles, float scale);
-void fn_8008DB00(CParticle*, const LinkVector3& velocity);
+void AddVelocity__5CEmitFRC7vector3(CParticle*, const LinkVector3& velocity);
 void CParticle_AddVelocity(CParticle*, const LinkVector3& velocity);
 
 // The particle event
@@ -864,13 +864,13 @@ void fn_80064820(CParticleSpawnLinkEvent* self, CActor*, CActor* source, CActor*
         if (particle) {
             if (self->mimicSource) {
                 if (IsLoose(particle))
-                    fn_8008DB54(particle, source->position, Angles(source), source->scaleFactor);
+                    Place__5CEmitFRC7vector3RC7radian3f(particle, source->position, Angles(source), source->scaleFactor);
                 else
                     Place__9CParticleFRC7vector3RC7radian3f(particle, source->position, Angles(source), source->scaleFactor);
             }
             if (self->addSourceVelocity) {
                 if (IsLoose(particle))
-                    fn_8008DB00(particle, Velocity(source));
+                    AddVelocity__5CEmitFRC7vector3(particle, Velocity(source));
                 else
                     CParticle_AddVelocity(particle, Velocity(source));
             }
@@ -1005,13 +1005,13 @@ void fn_80064AF4(const CParticleSpawnLinkEvent* self, CParticle* particle) {
     if (spawned) {
         if (self->mimicSource) {
             if (IsLoose(spawned))
-                fn_8008DB54(spawned, particle->startPosition, particle->startAngles, particle->scaleFactor);
+                Place__5CEmitFRC7vector3RC7radian3f(spawned, particle->startPosition, particle->startAngles, particle->scaleFactor);
             else
                 Place__9CParticleFRC7vector3RC7radian3f(spawned, particle->startPosition, particle->startAngles, particle->scaleFactor);
         }
         if (self->addSourceVelocity) {
             if (IsLoose(spawned))
-                fn_8008DB00(spawned, particle->velocity);
+                AddVelocity__5CEmitFRC7vector3(spawned, particle->velocity);
             else
                 CParticle_AddVelocity(spawned, particle->velocity);
         }
@@ -1471,9 +1471,9 @@ struct CHistoryLinkEvent : CLinkEvent {
     int value;                      // 0x38
     unsigned char options;          // 0x3C: 1 silent, 2 in the level of the target
 };
-void fn_80043B9C(CGame*, unsigned int id, int value, int mode, int, int notify, CLevel*); // CGame::SetHistoryItem
-void fn_80043C28(CGame*, unsigned int id, int value, int notify, CLevel*);                // CGame::AddToHistoryItem
-const char* fn_80046EC0(void* histories, unsigned int id);
+void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, unsigned int id, int value, int mode, int, int notify, CLevel*); // CGame::SetHistoryItem
+void AddToHistoryItem__5CGameFUiiiP6CLevel(CGame*, unsigned int id, int value, int notify, CLevel*);                // CGame::AddToHistoryItem
+const char* ItemName__10CHistoriesFUi(void* histories, unsigned int id);
 void CActor_SetDefaultHistory(CActor*, unsigned int id);
 
 static inline int RoundToInt(float value) { return static_cast<int>(value < 0.0f ? value - 0.5f : value + 0.5f); }
@@ -1492,8 +1492,8 @@ void fn_80066590(const CHistoryLinkEvent* self, CActor*, CActor* source, CActor*
     case 2:
         if (id) {
             NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "History: set #%i[%s] to %i", id & 0xFFFF,
-                                             fn_80046EC0(_g_Game->histories, id), self->value);
-            fn_80043B9C(_g_Game, id, self->value, self->action == 2, 0, notify, level);
+                                             ItemName__10CHistoriesFUi(_g_Game->histories, id), self->value);
+            SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, id, self->value, self->action == 2, 0, notify, level);
         } else if (self->action == 2) {
             NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "History: clear");
             _g_Game->ResetHistories(0);
@@ -1504,8 +1504,8 @@ void fn_80066590(const CHistoryLinkEvent* self, CActor*, CActor* source, CActor*
     case 1:
         if (id) {
             NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "History: Add %i to item #%i [%s]", self->value, id & 0xFFFF,
-                                             fn_80046EC0(_g_Game->histories, id));
-            fn_80043C28(_g_Game, id, self->value, notify, level);
+                                             ItemName__10CHistoriesFUi(_g_Game->histories, id));
+            AddToHistoryItem__5CGameFUiiiP6CLevel(_g_Game, id, self->value, notify, level);
         } else {
             LogWarning__5CGameFPCce(_g_Game, "Add to History event triggered by %s with no history file defined.", CActor_IdText(source));
         }
@@ -1517,7 +1517,7 @@ void fn_80066590(const CHistoryLinkEvent* self, CActor*, CActor* source, CActor*
     case 7: {
         int channel = self->action - 2;
         if (id) {
-            int value = fn_8004671C(_g_Game->histories, id);
+            int value = Value__10CHistoriesFUi(_g_Game->histories, id);
             NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "History: copy into M%i, value:%i", channel, value);
             target->level->calculator->channels[channel] = value;
         } else {
@@ -1533,7 +1533,7 @@ void fn_80066590(const CHistoryLinkEvent* self, CActor*, CActor* source, CActor*
         int channel = self->action - 7;
         int value = RoundToInt(target->level->calculator->Channel(channel));
         if (id) {
-            fn_80043B9C(_g_Game, id, value, 0, 0, notify, level);
+            SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, id, value, 0, 0, notify, level);
             NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "History: copy from M%i, new value:%i", channel, value);
         } else {
             LogWarning__5CGameFPCce(_g_Game, "History event (copy from calculator memory) with no history file defined");
@@ -1573,7 +1573,7 @@ void fn_8006697C(const CHistoryLinkEvent* self, CParticle* particle) {
     case 0:
     case 2:
         if (id)
-            fn_80043B9C(_g_Game, id, self->value, self->action == 2, 0, notify, level);
+            SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, id, self->value, self->action == 2, 0, notify, level);
         else if (self->action == 2)
             _g_Game->ResetHistories(0);
         else
@@ -1581,7 +1581,7 @@ void fn_8006697C(const CHistoryLinkEvent* self, CParticle* particle) {
         break;
     case 1:
         if (id)
-            fn_80043C28(_g_Game, id, self->value, notify, level);
+            AddToHistoryItem__5CGameFUiiiP6CLevel(_g_Game, id, self->value, notify, level);
         else
             LogWarning__5CGameFPCce(_g_Game, "Add to History event triggered by %s with no history file defined.", EmitterName(particle));
         break;
@@ -1628,7 +1628,7 @@ void fn_80066B00(const CHistoryCopyLinkEvent* self, CActor*, CActor*, CActor* ta
     from.value = first;
     to.value = second;
     while (from.part.number <= last) {
-        fn_80043B9C(game, to.value, fn_8004671C(histories, from.value), 0, 0, 1, 0);
+        SetHistoryItem__5CGameFUiiiiiP6CLevel(game, to.value, Value__10CHistoriesFUi(histories, from.value), 0, 0, 1, 0);
         from.part.number = Next(from.part.number);
         to.part.number = Next(to.part.number);
     }
@@ -2092,10 +2092,10 @@ void CGame_PopLevel(CGame*);
 void fn_800427FC(CGame*, int);
 void fn_80050998(CLevel*, const char* level);
 void fn_80040440(CGame*, const char* level, int, int, CActor*, unsigned int type);
-void fn_80042CB8(CGame*, const char* level);
-void fn_80042BDC(CGame*, int type, int subtype);
+void DeleteStandbyLevel__5CGameFPCc(CGame*, const char* level);
+void DeleteStandbyLevels__5CGameFUiUi(CGame*, int type, int subtype);
 void fn_800405DC(CGame*, const char* level);
-void fn_80042D64(CGame*, int type, int subtype);
+void MoveLevelsToStandby__5CGameFUiUi(CGame*, int type, int subtype);
 void fn_80042EAC(CGame*, const char* level);
 void fn_800434BC(CGame*, CLevel* except);
 void CLevel_SetDead(CLevel*, int);
@@ -2230,10 +2230,10 @@ void fn_80067660(const CLevelLinkEvent* self, CActor*, CActor*, CActor* target) 
         if (!self->level.IsEmpty()) {
             const char* name = LevelName(self->level.data);
             NarrateLink__5CGameFP6CActorPCce(game, target, "Level: unload stand-by %s", name);
-            fn_80042CB8(game, name);
+            DeleteStandbyLevel__5CGameFPCc(game, name);
         } else if (self->type || self->subtype) {
             NarrateLink__5CGameFP6CActorPCce(game, target, "Level: unload stand-by type=%x subtype=%x", self->type, self->subtype);
-            fn_80042BDC(game, self->type, self->subtype);
+            DeleteStandbyLevels__5CGameFUiUi(game, self->type, self->subtype);
         } else {
             LogWarning__5CGameFPCce(game, "Unload stand-by levels: no level specified");
         }
@@ -2245,7 +2245,7 @@ void fn_80067660(const CLevelLinkEvent* self, CActor*, CActor*, CActor* target) 
             fn_800405DC(game, name);
         } else if (self->type || self->subtype) {
             NarrateLink__5CGameFP6CActorPCce(game, target, "Level: move to stand-by type=%x subtype=%x", self->type, self->subtype);
-            fn_80042D64(game, self->type, self->subtype);
+            MoveLevelsToStandby__5CGameFUiUi(game, self->type, self->subtype);
         } else {
             NarrateLink__5CGameFP6CActorPCce(game, target, "Level: move top level to stand-by");
             fn_800405DC(game, 0);
@@ -2311,18 +2311,18 @@ struct CFragmentLinkEvent : CLinkEvent {
     LinkString fragment;            // 0x30: the name of the target when empty
 };
 class CLevelFragment;
-CLevelFragment* fn_80052D48(void* fragments, const char* name);
+CLevelFragment* FindByNickName__15CLevelFragmentsFPCc(void* fragments, const char* name);
 void SetUpdated__14CLevelFragmentFi(CLevelFragment*, int);
 void SetRendered__14CLevelFragmentFi(CLevelFragment*, int);
 void fn_80052A14(CLevelFragment*);
-void fn_80052AB8(CLevelFragment*);
+void Unload__14CLevelFragmentFv(CLevelFragment*);
 
 void fn_8006827C(const CFragmentLinkEvent* self, CActor*, CActor*, CActor* target) {
     const char* name = self->fragment.data;
     CLevel* level = target->level;
     if (self->fragment.IsEmpty())
         name = target->name;
-    CLevelFragment* fragment = fn_80052D48(level->fragments, name);
+    CLevelFragment* fragment = FindByNickName__15CLevelFragmentsFPCc(level->fragments, name);
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Actor group");
     if (self->actions & 5) {
         if (fragment)
@@ -2344,7 +2344,7 @@ void fn_8006827C(const CFragmentLinkEvent* self, CActor*, CActor*, CActor* targe
     }
     if (self->actions & 128) {
         if (fragment)
-            fn_80052AB8(fragment);
+            Unload__14CLevelFragmentFv(fragment);
     }
 }
 }
@@ -2391,11 +2391,11 @@ void fn_800D6044(CActor*);                                               // list
 int fn_800449D4(void* controllers);                                      // CGameControllers::FindController
 void fn_800447DC(void* controllers, int number, int use);                // CGameControllers::SetUsed
 void fn_80044814(void* controllers);                                     // CGameControllers::SetAllNotUsed
-void fn_80044820(void* controllers);                                     // CGameControllers::SetAllUsed
+void SetAllUsed__16CGameControllersFv(void* controllers);                                     // CGameControllers::SetAllUsed
 void fn_80044830(void* controllers, int number, int disable);            // CGameControllers::Disable
 void fn_80044868(void* controllers, int number, int enable);             // CGameControllers::Enable
 void fn_800448A0(void* controllers);                                     // CGameControllers::EnableAll
-void fn_800448AC(void* controllers);                                     // CGameControllers::DisableAll
+void DisableAll__16CGameControllersFv(void* controllers);                                     // CGameControllers::DisableAll
 
 static inline bool UsesOneController(const CActor* actor) {
     bool uses = false;
@@ -2441,7 +2441,7 @@ void fn_800683A0(const CControllerLinkEvent* self, CActor*, CActor*, CActor* tar
         if (number > 0)
             fn_80044830(game->controllers, number - 1, 1);
         else if (number < 0)
-            fn_800448AC(game->controllers);
+            DisableAll__16CGameControllersFv(game->controllers);
         break;
     case 5:
         NarrateLink__5CGameFP6CActorPCce(game, target, "Controller: enable %i (-1 for all)", number);
@@ -2462,7 +2462,7 @@ void fn_800683A0(const CControllerLinkEvent* self, CActor*, CActor*, CActor* tar
         if (number > 0)
             fn_800447DC(game->controllers, number - 1, 1);
         else if (number < 0)
-            fn_80044820(game->controllers);
+            SetAllUsed__16CGameControllersFv(game->controllers);
         break;
     case 8: {
         int last = lbl_802A4AB4;
@@ -2751,7 +2751,7 @@ struct CVelocityLinkEvent : CLinkEvent {
 };
 LinkVector3 UnscaledWorldPosition__6CActorCFRC7vector3(const CActor*, const LinkVector3&);
 const LinkVector3& fn_800D22FC(const CActor*);                           // CActor::Velocity
-LinkVector3 fn_800BA160(const LinkVector3& way, float time, float gravity); // the speed for an arc
+LinkVector3 FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(const LinkVector3& way, float time, float gravity); // the speed for an arc
 
 static inline CActor* Owner(const CActor* actor) {
     return actor->associates ? __opP6CActor__Ct8safe_ptr1Z6CActor(&actor->associates->owner) : 0;
@@ -2850,7 +2850,7 @@ void fn_80068E1C(const CVelocityLinkEvent* self, CActor* actor, CActor* source, 
         if (gravity <= 0.0f) {
             LogWarning__5CGameFPCce(_g_Game, "Velocity event: actor has no gravity effect, can't move in parabolic arc.");
         } else if (time > 0.0f) {
-            LinkVector3 velocity = fn_800BA160(position - who->position, time, gravity);
+            LinkVector3 velocity = FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(position - who->position, time, gravity);
             EditVelocity(who) = velocity;
         }
     } else if (self->kind == 2) {
@@ -2859,7 +2859,7 @@ void fn_80068E1C(const CVelocityLinkEvent* self, CActor* actor, CActor* source, 
             LogWarning__5CGameFPCce(_g_Game, "Velocity event: actor has no gravity effect, can't move in parabolic arc.");
         } else if (time > 0.0f) {
             time = time * x_sqrt__Ff(HorizontalDistance(who->position, position)) * 0.2f;
-            LinkVector3 velocity = fn_800BA160(position - who->position, time, gravity);
+            LinkVector3 velocity = FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(position - who->position, time, gravity);
             EditVelocity(who) = velocity;
         }
     }
@@ -3110,7 +3110,7 @@ struct CStreamingVideoManager {
 };
 
 extern CStreamingVideoManager* lbl_802A4B48;
-int fn_80084344(CStreamingVideoManager*, const char* name, float volume); // CStreamingVideoManager::Play
+int Play__22CStreamingVideoManagerFPCcf(CStreamingVideoManager*, const char* name, float volume); // CStreamingVideoManager::Play
 void fn_800843C0(CStreamingVideoManager*);                                // CStreamingVideoManager::Stop
 void fn_80084508(CStreamingVideoManager*);
 void fn_80084544(CStreamingVideoManager*);
@@ -3130,7 +3130,7 @@ void fn_80069864(const CVideoStreamLinkEvent* self, CActor*, CActor*, CActor* ta
             fn_80084544(videos);
         } else {
             videos->stream = _g_Game->files->OpenStream(_g_Game->videoStream, self->fileName.data);
-            if (fn_80084344(videos, self->fileName.data, volume)) {
+            if (Play__22CStreamingVideoManagerFPCcf(videos, self->fileName.data, volume)) {
                 fn_800520A0(target->level);
             } else {
                 LogWarning__5CGameFPCce(_g_Game, "Could not play video: %s", self->fileName.data);
@@ -3189,7 +3189,7 @@ void fn_800699CC(const CCalculatorLinkEvent* self, CActor*, CActor*, CActor* tar
         if (history == 0) {
             input = 0.0f;
         } else {
-            input = fn_8004671C(_g_Game->histories, history);
+            input = Value__10CHistoriesFUi(_g_Game->histories, history);
         }
         break;
     }
@@ -3238,7 +3238,7 @@ extern const char lbl_8025FF18[] = "hi";
 }
 
 // 0x80069B3C (288 bytes): fn_80069B3C
-int fn_80045EFC(void* item, CTextFileParser*, const char* fileKey, const char* itemKey); // CHistoryItem::ParseProperty
+int ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(void* item, CTextFileParser*, const char* fileKey, const char* itemKey); // CHistoryItem::ParseProperty
 int AddOpcodesAndConstants(CCompiledCalculation*, const char* text);
 
 // CCalculatorLinkEvent::ParseProperty
@@ -3250,7 +3250,7 @@ int fn_80069B3C(CCalculatorLinkEvent* self, CTextFileParser* parser) {
         if (!AddOpcodesAndConstants(&self->calculation, parser->Value())) {
             LogWarning__5CGameFPCce(_g_Game, &lbl_8025FEF4[0], parser->Value());
         }
-    } else if (fn_80045EFC(&self->history, parser, &lbl_8025FF14[0], &lbl_8025FF18[0])) {
+    } else if (ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(&self->history, parser, &lbl_8025FF14[0], &lbl_8025FF18[0])) {
         parsed = 1;
     } else {
         parsed = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -3476,11 +3476,11 @@ struct LinkMemoryUnits {
     int isReady;                    // 0x128
 };
 typedef void (*MemoryUnitCallback)(CMemoryUnitRequest*, MemoryUnitCall*);
-int fn_80085734(void* units, const CMemoryUnitRequest*, MemoryUnitCallback, MemoryUnitCall*);
-int fn_800858F8(void* units, const CMemoryUnitRequest*, MemoryUnitCallback, MemoryUnitCall*);
-int fn_8008581C(void* units, const CMemoryUnitRequest*, MemoryUnitCallback, MemoryUnitCall*);
-int fn_80085AB0(void* units, const CMemoryUnitRequest*, MemoryUnitCallback, MemoryUnitCall*);
-int fn_800859D4(void* units, const CMemoryUnitRequest*, MemoryUnitCallback, MemoryUnitCall*);
+int SaveData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(void* units, const CMemoryUnitRequest*, MemoryUnitCallback, MemoryUnitCall*);
+int LoadData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(void* units, const CMemoryUnitRequest*, MemoryUnitCallback, MemoryUnitCall*);
+int DeleteData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(void* units, const CMemoryUnitRequest*, MemoryUnitCallback, MemoryUnitCall*);
+int CheckAvailableSpace__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(void* units, const CMemoryUnitRequest*, MemoryUnitCallback, MemoryUnitCall*);
+int FormatUnit__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(void* units, const CMemoryUnitRequest*, MemoryUnitCallback, MemoryUnitCall*);
 int fn_80085B8C(void* units, const CMemoryUnitRequest*, MemoryUnitCallback, MemoryUnitCall*);
 int fn_80085C68(void* units, const CMemoryUnitRequest*, MemoryUnitCallback, MemoryUnitCall*);
 int fn_80085D00(void* units, const CMemoryUnitRequest*, MemoryUnitCallback, MemoryUnitCall*);
@@ -3497,7 +3497,7 @@ void fn_8006A300(const CMemoryUnitLinkEvent* self, CActor*, CActor*, CActor* tar
             unsigned int history = self->history;
             if (!history)
                 history = target->HistoryId();
-            unit = fn_8004671C(_g_Game->histories, history);
+            unit = Value__10CHistoriesFUi(_g_Game->histories, history);
             break;
         }
         }
@@ -3519,11 +3519,11 @@ void fn_8006A300(const CMemoryUnitLinkEvent* self, CActor*, CActor*, CActor* tar
         call->level = target ? target->level : 0;
         call->action = self->action;
         switch (self->action) {
-        case 0: fn_80085734(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;
-        case 1: fn_800858F8(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;
-        case 2: fn_8008581C(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;
-        case 3: fn_80085AB0(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;
-        case 4: fn_800859D4(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;
+        case 0: SaveData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;
+        case 1: LoadData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;
+        case 2: DeleteData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;
+        case 3: CheckAvailableSpace__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;
+        case 4: FormatUnit__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;
         case 5: fn_80085B8C(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;
         case 6: fn_80085C68(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;
         case 7: fn_80085D00(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;

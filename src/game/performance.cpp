@@ -40,12 +40,12 @@ struct PerfStream {
 };
 
 extern "C" {
-// 0x80127848 (1216 bytes): fn_80127848 — read one snapshot from the stream:
+// 0x80127848 (1216 bytes): GetSnapShot__18CPerformanceStreamFR20CPerformanceSnapShotff — read one snapshot from the stream:
 // scaled byte deltas (mode 0) or absolute floats (mode 0x40), position in
 // snap[0..2], angles in snap[3..5] and one byte at +24. Restores the offset
 // and returns 0 for an unknown mode. Suggested PS2 name:
 // CPerformanceStream::GetSnapShot.
-int fn_80127848(PerfStream* self, float* snap, float posScale, float rotScale) {
+int GetSnapShot__18CPerformanceStreamFR20CPerformanceSnapShotff(PerfStream* self, float* snap, float posScale, float rotScale) {
     int start = self->pos;
     int ok = 0;
     unsigned char flags[3];
@@ -137,7 +137,7 @@ struct Fn80127D08Sub24 {
     Fn80127D08Sub24() : field4(0) {}
 };
 
-// 0x80127D08 (272 bytes): fn_80127D08 — constructor: strings, safe_ptr, float
+// 0x80127D08 (272 bytes): __ct__12CPerformanceFv — constructor: strings, safe_ptr, float
 // defaults, and three heap allocations (+4, +0x54, +0x5c).
 struct PerformanceFields {
     int name;
@@ -159,7 +159,7 @@ struct PerformanceFields {
     int beginMode, endMode, abortMode;
 };
 
-void* fn_80127D08(void* self) {
+void* __ct__12CPerformanceFv(void* self) {
     PerformanceFields* o = (PerformanceFields*)self;
     o->name = m_EmptyData__Q25x_std6string;
     __t8safe_ptr1Z6CActor(o->actor);
@@ -216,10 +216,10 @@ struct Fn80127E18Obj {
     XStrMember s88;
 };
 
-// 0x80127E18 (276 bytes): fn_80127E18 — dtor freeing owned string/heap objects
+// 0x80127E18 (276 bytes): __dt__12CPerformanceFv — dtor freeing owned string/heap objects
 // (+4, +0x54, +0x5c), destroying string members (+0x88, +0x84, +0x80, +0x60, +0),
 // and safe_ptr at +0x1c.
-void fn_80127E18(void* self, int flags) {
+void __dt__12CPerformanceFv(void* self, int flags) {
     Fn80127E18Obj* o = (Fn80127E18Obj*)self;
     XStrMember* p = o->p4;
     if (p != 0) {
@@ -250,7 +250,7 @@ extern void append__Q25x_std6stringFPCcUi(void*, const char*, unsigned int);
 // safe-name wrapper + sym_fixups rename.
 void* safe_cperformance_create_by_parsing(void* parser) {
     char* p = (char*)parser;
-    char* perf = (char*)fn_80127D08(__nw__FUi(0xb4));
+    char* perf = (char*)__ct__12CPerformanceFv(__nw__FUi(0xb4));
     {
         char* vt = *(char**)p;
         const char* name = ((const char* (*)(void*))(*(void**)(vt + 0x54)))(p + *(short*)(vt + 0x50));
@@ -536,8 +536,8 @@ struct PerfResponse {
 extern "C" {
 extern const char lbl_8026F268[] = "Unable to find actor matching performance '%s'";
 
-// 0x801280FC (488 bytes): fn_801280FC — snapshot actor state into debug struct.
-void fn_801280FC(void* object) {
+// 0x801280FC (488 bytes): SavePerformerSettings__12CPerformanceFv — snapshot actor state into debug struct.
+void SavePerformerSettings__12CPerformanceFv(void* object) {
     PerfController* self = (PerfController*)object;
     if (!self->actor.IsValid()) return;
     self->animId = self->actor->AnimId();
@@ -589,11 +589,11 @@ void fn_801282E4(void* self, void* actor) {
     int disablePhysics = 1;
     char* a = (char*)__rf__17safe_ptrCFv(s + 0x1C);
     *(unsigned int*)(a + 0x44) |= 0x00040000u;
-    fn_801280FC(self);
+    SavePerformerSettings__12CPerformanceFv(self);
     *(float*)(s + 0x18) = 0.0f;
     *(int*)(s + 0x8C) = 0;
     *(int*)(s + 0x90) = 0;
-    if (fn_80127848(*(PerfStream**)(s + 4), *(float**)(s + 0x54), *(float*)(s + 0x48), *(float*)(s + 0x44)) != 0) {
+    if (GetSnapShot__18CPerformanceStreamFR20CPerformanceSnapShotff(*(PerfStream**)(s + 4), *(float**)(s + 0x54), *(float*)(s + 0x48), *(float*)(s + 0x44)) != 0) {
         switch (*(int*)(s + 0x74)) {
         case 1:
         case 2: {
@@ -749,8 +749,8 @@ extern const float* max__H1Zf_5x_stdRCX01T1_RCX01(const float*, const float*);
 }
 static inline float Square(float v) { return v * v; }
 extern "C" {
-// 0x801288DC (1048 bytes): fn_801288DC — interpolate actor toward target state with collision sweep.
-int fn_801288DC(void* object, void* actorObject, float* remaining, float* retry, void* targetState, float dt) {
+// 0x801288DC (1048 bytes): Blend__12CPerformanceFR6CActorRfRfRC20CPerformanceSnapShotf — interpolate actor toward target state with collision sweep.
+int Blend__12CPerformanceFR6CActorRfRfRC20CPerformanceSnapShotf(void* object, void* actorObject, float* remaining, float* retry, void* targetState, float dt) {
     PerfController* self = (PerfController*)object;
     PerfActor* actor = (PerfActor*)actorObject;
     PerfPoint* target = (PerfPoint*)targetState;
@@ -840,10 +840,10 @@ static inline PerfVec3* perf_actor_velocity(char* actor) {
 }
 
 extern "C" {
-// 0x80128CF4 (1056 bytes): fn_80128CF4 — advance a playing performance by dt:
+// 0x80128CF4 (1056 bytes): AdvancePlaying__12CPerformanceFf — advance a playing performance by dt:
 // approach the first snapshot, then step the actor through the stream until the
 // time is used up. Suggested PS2 name: CPerformance::AdvancePlaying.
-int fn_80128CF4(void* self, float dt) {
+int AdvancePlaying__12CPerformanceFf(void* self, float dt) {
     char* s = (char*)self;
     int result = 0;
     char* sp = s + 0x1c;
@@ -883,7 +883,7 @@ int fn_80128CF4(void* self, float dt) {
             float rem = dt;
             float retry = 0.0f;
             *(float*)(s + 0x14) += dt;
-            *(int*)(s + 0x58) = fn_801288DC(s, actor, &rem, &retry, *(void**)(s + 0x54), *(float*)(s + 0x18));
+            *(int*)(s + 0x58) = Blend__12CPerformanceFR6CActorRfRfRC20CPerformanceSnapShotf(s, actor, &rem, &retry, *(void**)(s + 0x54), *(float*)(s + 0x18));
             float used = dt - rem;
             if (*(int*)(s + 0x58) == 0 && retry > 0.0f) {
                 retry += rem;
@@ -901,9 +901,9 @@ int fn_80128CF4(void* self, float dt) {
             while (*(int*)(s + 0x58) != 0 && !perf_stream_at_end(s)) {
                 *(int*)(s + 0x58) = 0;
                 *(float*)(s + 0x18) = *(float*)(s + 0x38);
-                if (fn_80127848(*(PerfStream**)(s + 4), *(float**)(s + 0x54), *(float*)(s + 0x48), *(float*)(s + 0x44)) != 0 && rem > 0.0f) {
+                if (GetSnapShot__18CPerformanceStreamFR20CPerformanceSnapShotff(*(PerfStream**)(s + 4), *(float**)(s + 0x54), *(float*)(s + 0x48), *(float*)(s + 0x44)) != 0 && rem > 0.0f) {
                     float before = rem;
-                    *(int*)(s + 0x58) = fn_801288DC(s, actor, &rem, &retry, *(void**)(s + 0x54), *(float*)(s + 0x18));
+                    *(int*)(s + 0x58) = Blend__12CPerformanceFR6CActorRfRfRC20CPerformanceSnapShotf(s, actor, &rem, &retry, *(void**)(s + 0x54), *(float*)(s + 0x18));
                     float left2 = *(float*)(s + 0x18) - (before - retry - rem);
                     float zero2 = 0.0f;
                     *(float*)(s + 0x18) = *max__H1Zf_5x_stdRCX01T1_RCX01(&left2, &zero2);
@@ -1079,9 +1079,9 @@ inline void fn_80129A40() {
 extern void* first_actor_by_name_var(void*, void*, void*, ...)
     __asm__("FirstActorByName__10CActorTreeCFPCc");
 
-// 0x80129A44 (124 bytes): fn_80129A44 — lookup actor by name; if null log
+// 0x80129A44 (124 bytes): StartPlaying__12CPerformanceFR6CLevel — lookup actor by name; if null log
 // warning and return 0, else attach via fn_801282E4 and return 1.
-inline int fn_80129A44(void* self, void* arg2) {
+inline int StartPlaying__12CPerformanceFR6CLevel(void* self, void* arg2) {
     void* actor;
     int result = 1;
     first_actor_by_name_var(&actor, *(void**)((char*)arg2 + 172), *(void**)self);
@@ -1095,7 +1095,7 @@ inline int fn_80129A44(void* self, void* arg2) {
 }
 
 // 0x80129AC0 (76 bytes): fn_80129AC0 — returns 1 when self[0x24] == 0, else 0
-// when self[0x30] == 0, else fn_80128CF4(self, dt). Single-exit shape: the result
+// when self[0x30] == 0, else AdvancePlaying__12CPerformanceFf(self, dt). Single-exit shape: the result
 // pseudo is initialised to 0 before the first test (retail: li r9,0 after the
 // first load) and set to 1 only on the self[0x24] == 0 path.
 inline int fn_80129AC0(void* self, float dt) {
@@ -1103,7 +1103,7 @@ inline int fn_80129AC0(void* self, float dt) {
     if (((int*)self)[9] == 0) {
         result = 1;
     } else if (((int*)self)[12] != 0) {
-        result = fn_80128CF4(self, dt);
+        result = AdvancePlaying__12CPerformanceFf(self, dt);
     }
     return result;
 }

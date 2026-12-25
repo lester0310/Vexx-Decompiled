@@ -13,7 +13,7 @@ extern "C" {
     void fn_8019D8D8(void*);
     void SetRendered__6CActorFi(void*, int);
     void* FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
-    void fn_80043B9C(void*, void*, int, int, int, int, int);
+    void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, void*, int, int, int, int, int);
     void* fn_80198314(void*);
     void* __nw__FUi(unsigned int);
     void fn_801F06D0(void*, int);
@@ -43,7 +43,7 @@ extern "C" void fn_8019E2FC(void* unused, char* self) {
     if (r30 == *(void**)(self + 856)) {
         char* jinxed = _g_JinxedGame;
         void* h = FindHistoryItem__10CHistoriesCFPCcUs(*(void**)(jinxed + 176), lbl_80273C84, 21);
-        fn_80043B9C(jinxed, h, 0, 0, 0, 1, 0);
+        SetHistoryItem__5CGameFUiiiiiP6CLevel(jinxed, h, 0, 0, 0, 1, 0);
 
         char* vtbl = *(char**)(self + 608);
         char* desc = vtbl + 104;
@@ -65,17 +65,17 @@ extern "C" void fn_8019E2FC(void* unused, char* self) {
         if (r8 != 0) {
             char* jinxed = _g_JinxedGame;
             void* h = FindHistoryItem__10CHistoriesCFPCcUs(*(void**)(jinxed + 176), lbl_80273C84, 28);
-            fn_80043B9C(jinxed, h, 1, 0, 0, 1, 0);
+            SetHistoryItem__5CGameFUiiiiiP6CLevel(jinxed, h, 1, 0, 0, 1, 0);
         } else {
             char* jinxed = _g_JinxedGame;
             void* h = FindHistoryItem__10CHistoriesCFPCcUs(*(void**)(jinxed + 176), lbl_80273C84, 29);
-            fn_80043B9C(jinxed, h, 1, 0, 0, 1, 0);
+            SetHistoryItem__5CGameFUiiiiiP6CLevel(jinxed, h, 1, 0, 0, 1, 0);
         }
     } else {
         if (!r856->IsDead()) {
             char* jinxed = _g_JinxedGame;
             void* h = FindHistoryItem__10CHistoriesCFPCcUs(*(void**)(jinxed + 176), lbl_80273C84, 29);
-            fn_80043B9C(jinxed, h, 1, 0, 0, 1, 0);
+            SetHistoryItem__5CGameFUiiiiiP6CLevel(jinxed, h, 1, 0, 0, 1, 0);
         }
     }
 

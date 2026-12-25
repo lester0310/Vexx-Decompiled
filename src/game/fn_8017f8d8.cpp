@@ -7,7 +7,7 @@ struct ModeEntry {
 extern "C" {
 extern ModeEntry lbl_8031D470[194];
 extern void* _g_JinxedGame;
-int fn_80156684(void* game);
+int VexxPowerIsOn__11CJinxedGameCFv(void* game);
 
 static inline ModeEntry* FindModeEntry(int id) {
     for (int i = 0; i < 194; i++) {
@@ -59,7 +59,7 @@ float fn_8017F8D8(char* self) {
         if (*(int*)(self + 0x8AC) == 2) {
             speed = *(float*)(self + 0x49C);
         }
-        if (fn_80156684(_g_JinxedGame) != 0) {
+        if (VexxPowerIsOn__11CJinxedGameCFv(_g_JinxedGame) != 0) {
             speed *= *(float*)(self + 0x4C8);
         }
         break;

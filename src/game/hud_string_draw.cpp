@@ -6,7 +6,7 @@ extern void* _g_Game;
 int x_stricmp__FPCcT0(const char*, const char*);
 int FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
 int fn_80044D1C(void*);
-void fn_80043B9C(void*, int, int, int, int, int, int);
+void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, int, int, int, int, int, int);
 void fn_800CB61C(void*, int, void*, const char*);
 
 void fn_80159BE0(void* arg1, int arg2, void* arg3, const char* arg4) {
@@ -16,11 +16,11 @@ void fn_80159BE0(void* arg1, int arg2, void* arg3, const char* arg4) {
             int item = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273C28, 9);
             void* p98 = *(void**)((char*)_g_Game + 0x98);
             if (fn_80044D1C(p98) == 0) {
-                fn_80043B9C(_g_Game, item, 0, 0, 0, 1, 0);
+                SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, item, 0, 0, 0, 1, 0);
             } else if (*(int*)((char*)*(void**)((char*)_g_Game + 0x98) + 0x10) == 4) {
-                fn_80043B9C(_g_Game, item, 2, 0, 0, 1, 0);
+                SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, item, 2, 0, 0, 1, 0);
             } else {
-                fn_80043B9C(_g_Game, item, 1, 0, 0, 1, 0);
+                SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, item, 1, 0, 0, 1, 0);
             }
         }
         fn_800CB61C(arg1, arg2, arg3, arg4);

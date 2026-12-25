@@ -174,7 +174,7 @@ void fn_801ED980(CPlayerClimb* self, PlayerMode mode) {
     if (found) {
         int index = found->index;
         int slot = AnimationOfMode(mode);
-        self->animations[slot].step = fn_800FB9A4(fn_800D2AE4(self->player), index) / 100.0f;
+        self->animations[slot].step = GetAnimationDuration__5CMeshCFi(fn_800D2AE4(self->player), index) / 100.0f;
         float time = 0.0f;
         int i;
         for (i = 0; i < 100; i++) {

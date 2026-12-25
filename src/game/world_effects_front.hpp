@@ -1422,7 +1422,7 @@ void fn_80028DE8(int, int);
 void fn_80029844(int, int, int, int, int);
 void fn_8002AED4(int);
 void fn_8002EB50(unsigned char, int, unsigned char);
-void fn_80011F2C(int);
+void DRAW_SetMode__FUi(int);
 void fn_8002AC4C(int, int, unsigned short);
 void fn_8002A62C();
 void fn_8002A898();

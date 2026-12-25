@@ -8,7 +8,7 @@ int sym_CPerformanceGroup_Load(PerformanceGroup* self, const char* name) {
     while (!self->IsEmpty()) {
         Performance* performance = self->Back();
         if (performance)
-            fn_80127E18(performance, 3);
+            __dt__12CPerformanceFv(performance, 3);
         fn_80230620(self);
     }
     CompiledParser parser;
@@ -33,7 +33,7 @@ int sym_CPerformanceGroup_Load(PerformanceGroup* self, const char* name) {
     return isGood;
 }
 
-void fn_80079E48(PerformanceGroup* self, float dt) {
+void Update__17CPerformanceGroupFf(PerformanceGroup* self, float dt) {
     float time = dt * self->speed;
     self->isPlaying = 0;
     self->isDone = 0;
@@ -86,7 +86,7 @@ int fn_8007A0B4(PerformanceGroups* self, const char* file) {
     return count;
 }
 
-int fn_8007A248(PerformanceGroups* self, int index, void* argument) {
+int PlayGroup__18CPerformanceGroupsFiR6CLevel(PerformanceGroups* self, int index, void* argument) {
     int isStarted = 0;
     if (Find(self->active, index) != self->active.End())
         LogWarning__5CGameFPCce(_g_Game, "Performance group '%s' already active.", self->names[index]->data);
@@ -104,7 +104,7 @@ void fn_8007A38C(PerformanceGroup* self) {
     while (!self->IsEmpty()) {
         Performance* performance = self->Back();
         if (performance)
-            fn_80127E18(performance, 3);
+            __dt__12CPerformanceFv(performance, 3);
         fn_80230620(self);
     }
 }
@@ -136,7 +136,7 @@ void fn_8007A4B0(PerformanceGroups* self) {
     Clear(self);
 }
 
-int fn_8007A564(const PerformanceGroups* self, const char* file) {
+int FindFileName__18CPerformanceGroupsCFPCc(const PerformanceGroups* self, const char* file) {
     int index = -1;
     for (int i = 0; index < 0 && i < self->size(); ++i) {
         if (x_stricmp__FPCcT0(self->files[i]->data, file) == 0)
@@ -159,7 +159,7 @@ void fn_8007A600(PerformanceGroups* self, int index) {
 void fn_8007A690(PerformanceGroups* self, float dt) {
     for (int* it = self->active.Begin(); it != self->active.End();) {
         PerformanceGroup* group = (*self)[*it];
-        fn_80079E48(group, dt);
+        Update__17CPerformanceGroupFf(group, dt);
         if (group->isPlaying || group->isDone)
             ++it;
         else

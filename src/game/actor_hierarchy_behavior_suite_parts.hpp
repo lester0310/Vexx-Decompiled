@@ -128,7 +128,7 @@ struct CInterest : CGameClassAllocator {
 };
 struct CHistoryItem {
     int words[2];
-    int ParseProperty(CTextFileParser&, const char* first, const char* second) __asm__("fn_80045EFC");
+    int ParseProperty(CTextFileParser&, const char* first, const char* second) __asm__("ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc");
 };
 struct CActorUpdateInfo {
     int words[3];

@@ -732,7 +732,7 @@ struct Geometry : GameClass {
     SLOT(2) SLOT(3) SLOT(4)
     virtual void GetHotPoint(int index, Matrix& matrix);           // 5
     virtual void GetCollisionHotPoint(int index, Matrix& matrix);  // 6
-    void Play(const AnimationRequest& request) __asm__("fn_800FAD28");
+    void Play(const AnimationRequest& request) __asm__("SetAnimation__9CGeometryFRC9CAnimData");
 };
 
 struct GameClock {

@@ -11,7 +11,7 @@ static inline int list_iter_neq(void* a, void* b) {
     return a != b;
 }
 extern char lbl_802B1648[];
-extern void fn_8012C2C8(void*);
+extern void Report__24CDefraggingMemoryManagerCFv(void*);
 extern void __builtin_vec_delete(void*);
 extern void fn_8024AD00(void*, int);
 extern void fn_8023B580(void*, int);
@@ -23,7 +23,7 @@ extern int lbl_802AA8E0[];
 // 0x8012BDEC (244 bytes): fn_8012BDEC — CDefraggingMemoryManager dtor.
 void fn_8012BDEC(void* self, int flags) {
     *(void**)((char*)self + 20) = lbl_802B1648;
-    fn_8012C2C8(self);
+    Report__24CDefraggingMemoryManagerCFv(self);
     void* it;
     void* end;
     fn_8024ADA8(&it, (char*)self + 24);
@@ -47,12 +47,12 @@ void fn_8012BDEC(void* self, int flags) {
 }
 struct DefragIter;
 extern void safe_find_best_fit_var(void*, void*, unsigned int, ...) __asm__("safe_find_best_fit");
-extern void fn_8012C0B4_val(void*, void*, DefragIter, unsigned int, void*, void*, ...) __asm__("fn_8012C0B4");
+extern void fn_8012C0B4_val(void*, void*, DefragIter, unsigned int, void*, void*, ...) __asm__("SplitNode__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorUiPCci");
 extern void* fn_8012CC28_val(void*, DefragIter) __asm__("fn_8012CC28");
 extern void ignore_arena_count__FRCUi(const unsigned int*);
 
 // 0x8012BEE0 (468 bytes): fn_8012BEE0 — CDefraggingMemoryManager::Allocate:
-// free/defrag until FindBestFit succeeds, split block via fn_8012C0B4, add to +60.
+// free/defrag until FindBestFit succeeds, split block via SplitNode__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorUiPCci, add to +60.
 void* fn_8012BEE0(void* self, unsigned int size, void* a3, void* a4) {
     char* s = (char*)self;
     void* it;
@@ -141,9 +141,9 @@ static inline DefragBlockInfo* block_at(void* it) { return *(DefragBlockInfo**)(
 extern DefragIter fn_8024ADC4_sret(void*, DefragIter, void*, ...) __asm__("fn_8024ADC4");
 extern void fn_8024ACFC(void*);
 
-// 0x8012C0B4 (364 bytes): fn_8012C0B4 — allocate/split free block in defragging
+// 0x8012C0B4 (364 bytes): SplitNode__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorUiPCci — allocate/split free block in defragging
 // memory manager list at self+24.
-void* fn_8012C0B4(void* out, void* self, void** iterPtr, unsigned int size, void* user1, void* user2) {
+void* SplitNode__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorUiPCci(void* out, void* self, void** iterPtr, unsigned int size, void* user1, void* user2) {
     void* node = *iterPtr;
     DefragBlockInfo* blk = *(DefragBlockInfo**)((char*)node + 8);
     if (size == blk->size) {
@@ -193,9 +193,9 @@ struct DefragUsage {
 // printf returns int. A void declaration changes the argument schedule.
 extern int print_defrag_usage(const char*, ...) __asm__("x_printf__FPCce");
 
-// 0x8012C2C8 (372 bytes): fn_8012C2C8 — dump defragging memory manager stats
+// 0x8012C2C8 (372 bytes): Report__24CDefraggingMemoryManagerCFv — dump defragging memory manager stats
 // and block list via x_printf.
-void fn_8012C2C8(void* self) {
+void Report__24CDefraggingMemoryManagerCFv(void* self) {
     fn_8012C220(self);
     x_printf__FPCce("-----HEAP DUMP BEGIN-----\n");
     DefragUsage* usage = (DefragUsage*)self;

@@ -220,7 +220,7 @@ void fn_800EC3FC(RenderOptimizer* self, Level* level) {
 }
 
 // CRenderOptimizer::AddProp(CProp&, void*&)
-void fn_800EC6C0(RenderOptimizer* self, Prop* prop, int& entry) {
+void AddProp__16CRenderOptimizerFR5CPropRPCv(RenderOptimizer* self, Prop* prop, int& entry) {
     if (self->level) {
         int old = entry;
         SquareRenderGrid* grid = self->grids->gridForRadius(x_sqrt__Ff(prop->farDistance));

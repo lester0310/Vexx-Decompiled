@@ -28,7 +28,7 @@ void* __cl__Ct8safe_ptr1Z6CActor(void*);
 float x_1oversqrt__Ff(float);
 float x_frand__Fff(float, float);
 void x_sincos__FfRfRf(float, float&, float&);
-void fn_800BA160(vector3*, const vector3*, float, float);
+void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3*, const vector3*, float, float);
 void AddPhysics__6CActorFv(void*);
 void fn_801CF960(void*);
 void* Player__6CLevelCFi(void*, int);
@@ -84,7 +84,7 @@ void fn_801BAE68(char* self) {
         float dt = -g * *(float*)(level + 56);
 
         vector3 vel;
-        fn_800BA160(&vel, &dir, lbl_80282A44, dt);
+        FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(&vel, &dir, lbl_80282A44, dt);
 
         if (*(char**)(self + 276) == 0) {
             AddPhysics__6CActorFv(self);

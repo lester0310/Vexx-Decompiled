@@ -204,7 +204,7 @@ void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
 vector3 WorldDirection__6CActorCFRC7vector3(const CActor*, const vector3&);
 const ActorBounds* fn_800D680C(const CActor*);
 void __dt__6CActorFv(void*, int);
-int fn_8004E8CC(const CLevel*, CCollision&, const CCollisionSubspace&, const CActor*, int mask, const vector3& from, const vector3& move, float radius);
+int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionRC18CCollisionSubspacePC6CActoriRC7vector3RC7vector3f(const CLevel*, CCollision&, const CCollisionSubspace&, const CActor*, int mask, const vector3& from, const vector3& move, float radius);
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
     const CLevel*, CCollision&, const CActor*, int mask, const vector3& from, const vector3& move, float radius);
 void SetActors__18CCollisionSubspaceFRC6CLeveli(CCollisionSubspace&, const CLevel&, int mask);
@@ -556,7 +556,7 @@ vector3 fn_802148B0(CFreeFollowCameraBehavior* self) {
         vector3 target = offset + focus;
         float square = radius * radius;
         ++casts;
-        if (fn_8004E8CC(self->level, collision, space, 0, lbl_802A80F8, focus, offset, lbl_802A63D4)) {
+        if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionRC18CCollisionSubspacePC6CActoriRC7vector3RC7vector3f(self->level, collision, space, 0, lbl_802A80F8, focus, offset, lbl_802A63D4)) {
             target = SourcePosition__10CCollisionCFv(&collision);
             square = (target - focus).LengthSquared();
             if (self->debug) {
@@ -571,7 +571,7 @@ vector3 fn_802148B0(CFreeFollowCameraBehavior* self) {
                 xcolor lineColor(0, 255, 255);
             }
             ++casts;
-            clear = !fn_8004E8CC(self->level, collision, space, 0, lbl_802A80F8, camera, target - camera, lbl_802A63D4);
+            clear = !FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionRC18CCollisionSubspacePC6CActoriRC7vector3RC7vector3f(self->level, collision, space, 0, lbl_802A80F8, camera, target - camera, lbl_802A63D4);
             if (square > bestSquare || clear) {
                 bestSquare = square;
                 best = target;
@@ -846,7 +846,7 @@ void fn_80215CB8(CTerrainAvoidanceCone* self) {
             target += self->base;
             move = target;
             move -= origin;
-            if (fn_8004E8CC(self->level, collision, space, 0, self->mask, origin, move, 0.05f))
+            if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionRC18CCollisionSubspacePC6CActoriRC7vector3RC7vector3f(self->level, collision, space, 0, self->mask, origin, move, 0.05f))
                 self->points[i] = SourcePosition__10CCollisionCFv(&collision);
             else
                 self->points[i] += self->base;
@@ -883,7 +883,7 @@ int fn_80215F30(CTerrainAvoidanceCone* self, vector3& average) {
         target = self->points[i];
         move = target;
         move -= origin;
-        int hit = fn_8004E8CC(self->level, collision, space, 0, self->mask, origin, move, 0.0f);
+        int hit = FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionRC18CCollisionSubspacePC6CActoriRC7vector3RC7vector3f(self->level, collision, space, 0, self->mask, origin, move, 0.0f);
         if (hit) {
             average += (self->points[i] - self->base) * collision.fraction;
             const CCollision* contact = &collision;
@@ -1160,7 +1160,7 @@ void SetViewport__4viewiiii(view*, int, int, int, int);
 void GetW2VMatrix__4viewFR7matrix4(view*, matrix4&);
 void fn_80005388(view*);                                                // makes a view the current one
 void SetLookAtPoint__7CCameraFRC7vector3(CCamera*, const vector3&);
-void fn_800DF968(CLightManager*, int, const vector3& point, vector3& position, vector3&, vector3&, float radius);    // GetPrimaryLightNearPoint
+void GetPrimaryLightNearPoint__13CLightManagerFiR7vector3fR7vector3R7vector3R7vector3(CLightManager*, int, const vector3& point, vector3& position, vector3&, vector3&, float radius);    // GetPrimaryLightNearPoint
 int fn_80050A00(const CLevel*);                                         // number of cameras
 CCamera* Camera__6CLevelCFi(const CLevel*, int);
 int PlayerCount__6CLevelCFv(const CLevel*);
@@ -1206,7 +1206,7 @@ void fn_80216BA4(CShadowManager* self, CLightManager* lights, CCamera* camera) {
         direction /= distance;
         self->useFixedLight = 0;
     } else {
-        fn_800DF968(lights, 0, focus, self->lightPosition, axis, color, self->radius / 20.0f);
+        GetPrimaryLightNearPoint__13CLightManagerFiR7vector3fR7vector3R7vector3R7vector3(lights, 0, focus, self->lightPosition, axis, color, self->radius / 20.0f);
         direction = self->lightPosition - focus;
         distance = direction.Length();
         direction /= distance;
@@ -1314,7 +1314,7 @@ void fn_802176C8(CShadowManager* self, CLightManager* lights, const CActor* acto
             }
             self->useFixedLight = 0;
         } else {
-            fn_800DF968(lights, 0, target, self->lightPosition, axis, back, 1.0f);
+            GetPrimaryLightNearPoint__13CLightManagerFiR7vector3fR7vector3R7vector3R7vector3(lights, 0, target, self->lightPosition, axis, back, 1.0f);
             direction = target - self->lightPosition;
             distance = direction.Length();
             shortest = self->radius * 4.0f;

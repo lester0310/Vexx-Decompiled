@@ -34,7 +34,7 @@ int PlatformAsyncReadFileBlock__FiPcP10ItemObjectP16AAAIOP_ReadReplyUiUiUi(int, 
 int fn_80148EC0(int, const char*);                                        // starts the sound hardware
 int fn_8014A6A0(AudioInstance*, const void*, int);                        // PlatformGetStreamHeader
 int fn_8014BAC0(ItemObject*);                                         // PlatformGetSoundMemHeader
-void fn_8014BDCC(unsigned int, AAA_THREE_D_LISTENER*);                    // PlatformSet3DListenerParms
+void PlatformSet3DListenerParms__FUiP20AAA_THREE_D_LISTENER(unsigned int, AAA_THREE_D_LISTENER*);                    // PlatformSet3DListenerParms
 int fn_8014C984(int);                                                    // PlatformStreamAllocateMemory
 char* fn_8014CDFC(const char*);                                           // PlatformReadFile
 int fn_8014D410(int);
@@ -46,12 +46,12 @@ void fn_8014D7B4(void*, ItemObject*, AAAIOP_ReadReply*, unsigned short);
 int fn_8014D7B8(AudioInstance*, const void*, int);
 void fn_8014D820(AudioInstance*);
 void fn_8014D83C(AudioInstance*, int*, int*);
-int fn_8014D8DC(AudioInstance*, const void*, int);                        // PlatformLoadStreamBuffer
-int fn_8014DA00(AudioInstance*);                                          // PlatformGetStreamStatus
+int PlatformLoadStreamBuffer__FP13AudioInstancePvi(AudioInstance*, const void*, int);                        // PlatformLoadStreamBuffer
+int PlatformGetStreamStatus__FP13AudioInstance(AudioInstance*);                                          // PlatformGetStreamStatus
 void fn_8014DA88(AudioInstance*, int);                                    // PlatformSetStreamStatus
 void fn_8014DB48();
 void fn_8014DC8C(const char*, char*);                                     // MyExtractPath
-int fn_8014DEBC(ItemObject*);                                             // PlatformResolveHWInterface
+int PlatformResolveHWInterface__FP10ItemObject(ItemObject*);                                             // PlatformResolveHWInterface
 void fn_8014E078(int);                                                    // sets the speaker configuration
 
 char* x_strcpy__FPcPCc(char*, const char*);

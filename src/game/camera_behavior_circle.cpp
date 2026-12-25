@@ -15,7 +15,7 @@ extern const float lbl_8026D978;         // 0.0
 float x_ModAngle__Ff(float);
 float x_ModAngle2__Ff(float);
 void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
-float fn_8011750C(float from, float to, float time, float duration);
+float FloatCosBlend__Fffff(float from, float to, float time, float duration);
 }
 
 inline float Absolute(float value) { return value < 0.0f ? -value : value; }
@@ -183,7 +183,7 @@ vector3 CircleNextPosition(CCameraCircleBehavior* self, float dt) {
         float difference = x_ModAngle2__Ff(target - yaw);
         float speed = 1.57079633f;
         if (Absolute(difference) < 0.261799388f)
-            speed = fn_8011750C(0.0f, 1.0f, Absolute(difference), 0.261799388f) * speed;
+            speed = FloatCosBlend__Fffff(0.0f, 1.0f, Absolute(difference), 0.261799388f) * speed;
         float step = speed * dt;
         float next;
         if (self->m_hasCinematicPriority) {

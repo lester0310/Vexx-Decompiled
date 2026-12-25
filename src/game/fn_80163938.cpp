@@ -7,7 +7,7 @@ int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, void*);
 int ParseProperty__10CLinkEventFR15CTextFileParser(void*, void*);
 const char* DataFileName__5CGameCFPCc(void*, const char*);
 void __as__Q25x_std6stringFPCc(void*, const char*);
-void fn_800437CC(void*);
+void RemovePathLead__5CGameFRQ25x_std6string(void*);
 
 int fn_80163938(char* self, char* parser) {
     int ret;
@@ -22,7 +22,7 @@ int fn_80163938(char* self, char* parser) {
             const char* filename = DataFileName__5CGameCFPCc(_g_Game, name);
             void* str = self + 0x34;
             __as__Q25x_std6stringFPCc(str, filename);
-            fn_800437CC(str);
+            RemovePathLead__5CGameFRQ25x_std6string(str);
         }
     } else {
         ret = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);

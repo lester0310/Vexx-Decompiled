@@ -75,9 +75,9 @@ void fn_80130958(void* centerArg, void* sizeArg, void* color) {
     fn_80125A1C(buffer, x + size[0], y, z + size[2], &tmp);
     fn_80125990(buffer, 2);
 }
-extern int fn_800B5E50(void*, const void*, const void*, const void*, float);
-extern int fn_800B59F4(void*, const void*, const void*, const void*, float);
-extern int fn_800B5540(void*, const void*, const void*, const void*, float);
+extern int MovingSphereCollidesWithAxisAlignedBoxFaceX__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(void*, const void*, const void*, const void*, float);
+extern int MovingSphereCollidesWithAxisAlignedBoxFaceY__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(void*, const void*, const void*, const void*, float);
+extern int MovingSphereCollidesWithAxisAlignedBoxFaceZ__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(void*, const void*, const void*, const void*, float);
 extern void Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(void*, void*, int);
 
 struct SweepVec {
@@ -117,7 +117,7 @@ int fn_80130C54(SweepBox* self, SweepCollision* col, const SweepVec* pos, const 
     SweepVec normal(0.0f, 0.0f, 0.0f);
     if (vel->x < 0.0f) {
         if (pos->x + vel->x - reach <= self->size.x) {
-            if (fn_800B5E50(&hit, pos, vel, &self->size, radius)) {
+            if (MovingSphereCollidesWithAxisAlignedBoxFaceX__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(&hit, pos, vel, &self->size, radius)) {
                 found = 1;
                 normal.Set(1.0f, 0.0f, 0.0f);
             }
@@ -126,7 +126,7 @@ int fn_80130C54(SweepBox* self, SweepCollision* col, const SweepVec* pos, const 
         if (pos->x + vel->x + reach >= -self->size.x) {
             SweepVec start(-pos->x, pos->y, pos->z);
             SweepVec move(-vel->x, vel->y, vel->z);
-            if (fn_800B5E50(&hit, &start, &move, &self->size, radius)) {
+            if (MovingSphereCollidesWithAxisAlignedBoxFaceX__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(&hit, &start, &move, &self->size, radius)) {
                 found = 1;
                 SweepVec p = hit.point;
                 p.x = -p.x;
@@ -138,7 +138,7 @@ int fn_80130C54(SweepBox* self, SweepCollision* col, const SweepVec* pos, const 
     if (!found) {
         if (vel->y < 0.0f) {
             if (pos->y + vel->y - reach <= self->size.y) {
-                if (fn_800B59F4(&hit, pos, vel, &self->size, radius)) {
+                if (MovingSphereCollidesWithAxisAlignedBoxFaceY__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(&hit, pos, vel, &self->size, radius)) {
                     found = 1;
                     normal.Set(0.0f, 1.0f, 0.0f);
                 }
@@ -147,7 +147,7 @@ int fn_80130C54(SweepBox* self, SweepCollision* col, const SweepVec* pos, const 
             if (pos->y + vel->y + reach >= -self->size.y) {
                 SweepVec start(pos->x, -pos->y, pos->z);
                 SweepVec move(vel->x, -vel->y, vel->z);
-                if (fn_800B59F4(&hit, &start, &move, &self->size, radius)) {
+                if (MovingSphereCollidesWithAxisAlignedBoxFaceY__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(&hit, &start, &move, &self->size, radius)) {
                     found = 1;
                     SweepVec p = hit.point;
                     p.y = -p.y;
@@ -160,7 +160,7 @@ int fn_80130C54(SweepBox* self, SweepCollision* col, const SweepVec* pos, const 
     if (!found) {
         if (vel->z < 0.0f) {
             if (pos->z + vel->z - reach <= self->size.z) {
-                if (fn_800B5540(&hit, pos, vel, &self->size, radius)) {
+                if (MovingSphereCollidesWithAxisAlignedBoxFaceZ__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(&hit, pos, vel, &self->size, radius)) {
                     found = 1;
                     normal.Set(0.0f, 0.0f, 1.0f);
                 }
@@ -169,7 +169,7 @@ int fn_80130C54(SweepBox* self, SweepCollision* col, const SweepVec* pos, const 
             if (pos->z + vel->z + reach >= -self->size.z) {
                 SweepVec start(pos->x, pos->y, -pos->z);
                 SweepVec move(vel->x, vel->y, -vel->z);
-                if (fn_800B5540(&hit, &start, &move, &self->size, radius)) {
+                if (MovingSphereCollidesWithAxisAlignedBoxFaceZ__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(&hit, &start, &move, &self->size, radius)) {
                     found = 1;
                     SweepVec p = hit.point;
                     p.z = -p.z;

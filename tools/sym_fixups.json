@@ -49,7 +49,7 @@
   ],
   [
    "UpdatePath__6CActorf",
-   "UpdatePath__6CActorFf"
+   "MoveAlongPath__6CActorFf"
   ],
   [
    "Begin__6CActor",
@@ -679,7 +679,7 @@
   ],
   [
    "__14FragmentObject",
-   "fn_80052B60"
+   "__ct__15CLevelFragmentsFv"
   ],
   [
    "__9ParticlesP5Level",
@@ -888,6 +888,34 @@
   [
    "__ct__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__FRCQ25x_std32allocator_Q26CLevel10CActorInfo_",
    "__ct__Q25x_std72vector<Q26CLevel10CActorInfo,Q25x_std32allocator<Q26CLevel10CActorInfo>>FRCQ25x_std32allocator<Q26CLevel10CActorInfo>"
+  ],
+  [
+   "ListAllUpdatingActors__6CLevelCFR22CQuickVector_P6CActor_",
+   "ListAllUpdatingActors__6CLevelCFR22CQuickVector<P6CActor>"
+  ],
+  [
+   "ListAllRenderingActors__6CLevelCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_",
+   "ListAllRenderingActors__6CLevelCFR22CQuickVector<P6CActor>R22CQuickVector<P6CActor>"
+  ],
+  [
+   "FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3RC22CQuickVector_P6CActor_",
+   "FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3RC22CQuickVector<P6CActor>"
+  ],
+  [
+   "FindClosestSolidCollisionOnTurn__6CLevelCFR10CCollisionR7vector3PC6CActorRC10quaternionRC22CQuickVector_P6CActor_",
+   "FindClosestSolidCollisionOnTurn__6CLevelCFR10CCollisionR7vector3PC6CActorRC10quaternionRC22CQuickVector<P6CActor>"
+  ],
+  [
+   "FindRegions__6CLevelCFR23CQuickVector_P7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor",
+   "FindRegions__6CLevelCFR23CQuickVector<P7CRegion>RC7vector3PC18CCollisionSubspacePC6CActor"
+  ],
+  [
+   "FindRegions__6CLevelCFR20CActorList_7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor",
+   "FindRegions__6CLevelCFR20CActorList<7CRegion>RC7vector3PC18CCollisionSubspacePC6CActor"
+  ],
+  [
+   "HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor",
+   "HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector<P6CActor>PC6CActor"
   ]
  ],
  "ps2_material_and_shadow_managers.o": [
@@ -1283,7 +1311,7 @@
   ],
   [
    "Enable__14CPS2FogManager",
-   "Enable__14CPS2FogManagerFv"
+   "Activate__14CPS2FogManagerFv"
   ],
   [
    "Disable__14CPS2FogManager",
@@ -1299,7 +1327,7 @@
   ],
   [
    "SetVector__14CPS2FogManageriffff",
-   "SetVector__14CPS2FogManagerFiffff"
+   "SetPlane__14CPS2FogManagerFUiffff"
   ],
   [
    "unused6__14CPS2FogManager",
@@ -1353,11 +1381,11 @@
   ],
   [
    "PreRender__25CPS2StreamingVideoManager",
-   "PreRender__25CPS2StreamingVideoManagerFv"
+   "BeginRender__25CPS2StreamingVideoManagerFv"
   ],
   [
    "PostRender__25CPS2StreamingVideoManager",
-   "PostRender__25CPS2StreamingVideoManagerFv"
+   "EndRender__25CPS2StreamingVideoManagerFv"
   ],
   [
    "PlatformStop__25CPS2StreamingVideoManager",
@@ -1815,23 +1843,23 @@
   ],
   [
    "SetPosition__13CLightManager",
-   "fn_80070B74"
+   "SetAmbientVolume__21CAmbientVolumeManagerFv"
   ],
   [
    "SetLights__13CLightManager",
-   "fn_80070B78"
+   "SetAmbientVolume__21CAmbientVolumeManagerFPCUiPC7vector4"
   ],
   [
    "SetMeshType__13CLightManager",
-   "fn_80070B7C"
+   "SetAmbientLight__21CAmbientVolumeManagerF9mesh_typePC7vector3"
   ],
   [
    "Update__13CLightManager",
-   "fn_80070B80"
+   "UpdateAmbientVolume__21CAmbientVolumeManagerFP17AmbientVolumeInfoPC7vector3PC7vector3f"
   ],
   [
    "GetLights__13CLightManager",
-   "fn_80070B84"
+   "InitVolume__21CAmbientVolumeManagerFv"
   ],
   [
    "DefaultVolume__13CLightManageri",
@@ -1859,7 +1887,7 @@
   ],
   [
    "Apply__9CMaterialR6CActorT1",
-   "Apply__9CMaterialFR6CActorR6CActor"
+   "Apply1__9CMaterialCFR6CActorR6CActor"
   ],
   [
    "Apply2__9CMaterialRC6CActorR6CActor",
@@ -1909,23 +1937,23 @@
   ],
   [
    "SetPosition__13CLightManager",
-   "fn_80070B74"
+   "SetAmbientVolume__21CAmbientVolumeManagerFv"
   ],
   [
    "SetLights__13CLightManager",
-   "fn_80070B78"
+   "SetAmbientVolume__21CAmbientVolumeManagerFPCUiPC7vector4"
   ],
   [
    "SetMeshType__13CLightManager",
-   "fn_80070B7C"
+   "SetAmbientLight__21CAmbientVolumeManagerF9mesh_typePC7vector3"
   ],
   [
    "Update__13CLightManager",
-   "fn_80070B80"
+   "UpdateAmbientVolume__21CAmbientVolumeManagerFP17AmbientVolumeInfoPC7vector3PC7vector3f"
   ],
   [
    "GetLights__13CLightManager",
-   "fn_80070B84"
+   "InitVolume__21CAmbientVolumeManagerFv"
   ],
   [
    "DefaultVolume__13CLightManageri",
@@ -1953,7 +1981,7 @@
   ],
   [
    "Apply__9CMaterialR6CActorT1",
-   "Apply__9CMaterialFR6CActorR6CActor"
+   "Apply1__9CMaterialCFR6CActorR6CActor"
   ],
   [
    "Apply2__9CMaterialRC6CActorR6CActor",
@@ -3546,6 +3574,10 @@
   [
    "eraseRender",
    "erase__62CSimpleInlineFrontList<6CActor,28CActorsInSameRenderGridLinks>FRP6CActorP6CActor"
+  ],
+  [
+   "InsertByRenderOrder__FR22CQuickVector_P6CActor_P6CActor",
+   "InsertByRenderOrder__FR22CQuickVector<P6CActor>P6CActor"
   ]
  ],
  "actor_collision_placement.o": [
@@ -3614,6 +3646,22 @@
   [
    "sym_addCount",
    "CRenderCounter::operatorplusequal"
+  ],
+  [
+   "FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3RC22CQuickVector_P6CActor_",
+   "FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3RC22CQuickVector<P6CActor>"
+  ],
+  [
+   "FindClosestSolidCollisionOnTurn__6CLevelCFR10CCollisionR7vector3PC6CActorRC10quaternionRC22CQuickVector_P6CActor_",
+   "FindClosestSolidCollisionOnTurn__6CLevelCFR10CCollisionR7vector3PC6CActorRC10quaternionRC22CQuickVector<P6CActor>"
+  ],
+  [
+   "FindRegions__6CLevelCFR20CActorList_7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor",
+   "FindRegions__6CLevelCFR20CActorList<7CRegion>RC7vector3PC18CCollisionSubspacePC6CActor"
+  ],
+  [
+   "HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor",
+   "HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector<P6CActor>PC6CActor"
   ]
  ],
  "actor_particle_following.o": [
@@ -3894,6 +3942,10 @@
   [
    "GetShadowType__5CMesh",
    "CMesh::GetShadowType"
+  ],
+  [
+   "SetAnimation__5CMeshFRCQ25x_std50vector_9CAnimData_Q25x_std21allocator_9CAnimData__",
+   "SetAnimation__5CMeshFRCQ25x_std50vector<9CAnimData,Q25x_std21allocator<9CAnimData>>"
   ]
  ],
  "post_processing_effects.o": [
@@ -3987,7 +4039,7 @@
   ],
   [
    "Update__15CSnapshotEffect",
-   "Update__15CSnapshotEffectFv"
+   "PreRender__15CSnapshotEffectFv"
   ],
   [
    "Unknown6__15CSnapshotEffect",
@@ -3999,7 +4051,7 @@
   ],
   [
    "Begin__15CSnapshotEffect",
-   "Begin__15CSnapshotEffectFv"
+   "PostRender__15CSnapshotEffectFv"
   ],
   [
    "Unknown13__15CSnapshotEffect",
@@ -4371,7 +4423,7 @@
    "fn_80129590"
   ],
   [
-   "_GLOBAL_.I.fn_80127848",
+   "_GLOBAL_.I.GetSnapShot__18CPerformanceStreamFR20CPerformanceSnapShotff",
    "fn_80129BA4",
    "ctor"
   ],
@@ -4432,6 +4484,10 @@
   [
    "safe_find_best_fit",
    "CDefraggingMemoryManager::FindBestFit"
+  ],
+  [
+   "SplitNode__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorUiPCci",
+   "SplitNode__24CDefraggingMemoryManagerFQ35x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>8iteratorUiPCci"
   ]
  ],
  "aux_defragging_memory_manager.o": [
@@ -4662,6 +4718,10 @@
   [
    "__ct__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCQ25x_std19allocator_P6CLevel_",
    "__ct__Q25x_std46vector<P6CLevel,Q25x_std19allocator<P6CLevel>>FRCQ25x_std19allocator<P6CLevel>"
+  ],
+  [
+   "PrepareLevelSelectionList__5CGameFRQ25x_std80vector_Q25CGame15CPrelistedLevel_Q25x_std36allocator_Q25CGame15CPrelistedLevel__",
+   "PrepareLevelSelectionList__5CGameFRQ25x_std80vector<Q25CGame15CPrelistedLevel,Q25x_std36allocator<Q25CGame15CPrelistedLevel>>"
   ]
  ],
  "fn_8015d264.o": [
@@ -10526,6 +10586,10 @@
   [
    "getWorldLimits",
    "CLevel::GetWorldLimits"
+  ],
+  [
+   "InsertByRenderOrder__FR22CQuickVector_P6CActor_P6CActor",
+   "InsertByRenderOrder__FR22CQuickVector<P6CActor>P6CActor"
   ]
  ],
  "level_tail.o": [
@@ -10608,6 +10672,10 @@
   [
    "eraseMicrophone",
    "erase__Q25x_std58vector<P11CMicrophone,Q25x_std25allocator<P11CMicrophone>>FPP11CMicrophone"
+  ],
+  [
+   "FindRegions__6CLevelCFR23CQuickVector_P7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor",
+   "FindRegions__6CLevelCFR23CQuickVector<P7CRegion>RC7vector3PC18CCollisionSubspacePC6CActor"
   ]
  ],
  "nav_data.o": [
@@ -11779,7 +11847,7 @@
  "mesh.o": [
   [
    "__10MeshObject",
-   "fn_800FB484"
+   "__ct__5CMeshFv"
   ],
   [
    "_vt.10MeshObject",
@@ -12011,7 +12079,7 @@
  "vector_interpolation.o": [
   [
    "BlendVectors__FfRC7vector3T1i",
-   "fn_801171C0"
+   "LinearVector3Blend__FRC7vector3RC7vector3fi"
   ],
   [
    "Update__20CCosineInterpolationf",
@@ -12313,47 +12381,47 @@
   ],
   [
    "Reset__13CPathFollower",
-   "Reset__13CPathFollowerFv"
+   "Restart__13CPathFollowerFv"
   ],
   [
    "SetPath__13CPathFollowerP9CBasePath",
-   "SetPath__13CPathFollowerFP9CBasePath"
+   "SetPath__13CPathFollowerFPC5CPath"
   ],
   [
    "SetStopNode__13CPathFolloweri",
-   "SetStopNode__13CPathFollowerFi"
+   "SetPauseNode__13CPathFollowerFi"
   ],
   [
    "Stop__13CPathFollower",
-   "Stop__13CPathFollowerFv"
-  ],
-  [
-   "ToggleStop__13CPathFollower",
-   "ToggleStop__13CPathFollowerFv"
-  ],
-  [
-   "Pause__13CPathFollower",
    "Pause__13CPathFollowerFv"
   ],
   [
+   "ToggleStop__13CPathFollower",
+   "TogglePause__13CPathFollowerFv"
+  ],
+  [
+   "Pause__13CPathFollower",
+   "IgnorePath__13CPathFollowerFv"
+  ],
+  [
    "ClearPath__13CPathFollower",
-   "ClearPath__13CPathFollowerFv"
+   "RemovePath__13CPathFollowerFv"
   ],
   [
    "Resume__13CPathFollower",
-   "Resume__13CPathFollowerFv"
+   "Unpause__13CPathFollowerFv"
   ],
   [
    "Reverse__13CPathFollower",
-   "Reverse__13CPathFollowerFv"
+   "Invert__13CPathFollowerFv"
   ],
   [
    "SetDirection__13CPathFolloweri",
-   "SetDirection__13CPathFollowerFi"
+   "SetForward__13CPathFollowerFi"
   ],
   [
    "GoToNode__13CPathFolloweri",
-   "GoToNode__13CPathFollowerFi"
+   "WarpToNode__13CPathFollowerFi"
   ],
   [
    "__20CPrecisePathFollower",
@@ -12855,7 +12923,7 @@
   ],
   [
    "LoadSound__9CParticlePCvi",
-   "LoadSound__9CParticleFPCvi"
+   "LoadSound__9CParticleFRC10CSoundInfoi"
   ],
   [
    "SetSounds__9CParticleP7CSounds",
@@ -14881,6 +14949,10 @@
   [
    "sym_CCreature_HandleEntryIntoWater",
    "CCreature::HandleEntryIntoWater"
+  ],
+  [
+   "FindRegions__6CLevelCFR23CQuickVector_P7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor",
+   "FindRegions__6CLevelCFR23CQuickVector<P7CRegion>RC7vector3PC18CCollisionSubspacePC6CActor"
   ]
  ],
  "countdown_display.o": [
@@ -16168,7 +16240,7 @@
   ],
   [
    "__t15CResourceHandle1Z20CMeshResourceManagerP20CMeshResourceManagerPCciii",
-   "fn_800AAA80"
+   "LoadResources__24CGeometryResourceManagerFPCciScb"
   ],
   [
    "__t15CResourceHandle1Z24CSkeletonResourceManagerP24CSkeletonResourceManagerPCc",
@@ -16835,6 +16907,12 @@
   [
    "__ct__17safe_ptr_6CActor_FP6CActor",
    "__ct__17safe_ptr<6CActor>FP6CActor"
+  ]
+ ],
+ "fog_debug_fonts_spatial_trees_suite.o": [
+  [
+   "SplitNode__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorUiPCci",
+   "SplitNode__24CDefraggingMemoryManagerFQ35x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>8iteratorUiPCci"
   ]
  ]
 }

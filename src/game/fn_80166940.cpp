@@ -213,8 +213,8 @@ extern CGame* _g_JinxedGame;
 extern "C" {
 extern const char lbl_802740E4[];
 
-int fn_8015664C(CGame*);
-void fn_80156708(CGame*, int);
+int VexxPowerLevel__11CJinxedGameCFv(CGame*);
+void SetVexxPowerLevel__11CJinxedGameFi(CGame*, int);
 void SetActors__18CCollisionSubspaceFRC6CLeveli(CCollisionSubspace*, const CLevel&, int);
 CActor* CreateActor__6CLevelCFPCcPCc(CLevel*, const char*, const char*);
 vector3 ForwardInWorld__6CActorCFv(const CActor*);
@@ -249,9 +249,9 @@ struct CVexxFireBallMode {
 extern "C" void fn_80166940(CVexxFireBallMode* self) {
     CGame* game = _g_JinxedGame;
     CLevel* level = self->m_player->m_level;
-    int power = fn_8015664C(game);
+    int power = VexxPowerLevel__11CJinxedGameCFv(game);
     if (self->m_cooldown <= 0.0f && power > 24) {
-        fn_80156708(game, power - 25);
+        SetVexxPowerLevel__11CJinxedGameFi(game, power - 25);
         CCollisionSubspace space;
         space.Box().Set(self->m_player->Position(), 40.0f);
         SetActors__18CCollisionSubspaceFRC6CLeveli(&space, *level, 32);

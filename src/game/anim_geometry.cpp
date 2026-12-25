@@ -85,7 +85,7 @@ extern "C" {
 void __dl__19CGameClassAllocatorPv(void*);
 void __builtin_delete(void*);
 void fn_801F7AD8(Mesh*);
-void fn_800AAA80(FileToken*, void*, const char*, int, int, int);
+void LoadResources__24CGeometryResourceManagerFPCciScb(FileToken*, void*, const char*, int, int, int);
 void fn_80245D54(void*, FileToken, void (*)(void*), void*);
 const float* max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 }
@@ -122,7 +122,7 @@ inline void* FileToken::get() const { return *((FileManager*)reference)->resourc
 struct StreamName { const char* skeleton; const char* morph; int hasMorph() const { return ((const int*)morph)[-2]; } const char* morphName() const { return *morph ? morph : 0; } };
 struct StreamNames { int field0; const StreamName *first, *last; int size() const { return last - first; } const StreamName& operator[](unsigned i) const { return first[i]; } };
 extern "C" {
-void fn_800FA7E8(Geometry* self);
+void Initialize__9CGeometryFv(Geometry* self);
 void fn_800FA820(void* geometry);
 
 // String of the inline functions that wait for a resource.
@@ -171,10 +171,10 @@ void fn_800FA55C(GeometryResources* self, int flags) {
 // 0x800FA5FC CGeometry::CGeometry
 Geometry* __ct__9CGeometryFPCciScPC20CStreamFileNamesList(Geometry* self, const char* name, int flags, signed char type, const void* streams) {
     self->methods = lbl_802AF3B8;
-    fn_800AAA80(&self->file, lbl_802A6280, name, flags, type, 0);
+    LoadResources__24CGeometryResourceManagerFPCciScb(&self->file, lbl_802A6280, name, flags, type, 0);
     self->streamFiles = streams;
     self->actor = 0;
-    fn_800FA7E8(self);
+    Initialize__9CGeometryFv(self);
     fn_80245D54(lbl_802A6280, self->file, fn_800FA820, self);
     return self;
 }
@@ -184,27 +184,27 @@ static inline signed char typeOf(const GeometryActor* actor) {
     if (actor) return actor->type;
     return 0;
 }
-Geometry* fn_800FA6AC(Geometry* self, GeometryActor* actor, const char* name, const void* streams) {
+Geometry* __ct__9CGeometryFP6CActorPCcPC20CStreamFileNamesList(Geometry* self, GeometryActor* actor, const char* name, const void* streams) {
     self->methods = lbl_802AF3B8;
-    fn_800AAA80(&self->file, lbl_802A6280, name, actor && actor->has(2), typeOf(actor), 0);
+    LoadResources__24CGeometryResourceManagerFPCciScb(&self->file, lbl_802A6280, name, actor && actor->has(2), typeOf(actor), 0);
     self->streamFiles = streams;
     self->actor = actor;
-    fn_800FA7E8(self);
+    Initialize__9CGeometryFv(self);
     fn_80245D54(lbl_802A6280, self->file, fn_800FA820, self);
     return self;
 }
 
 // 0x800FA784 CGeometry::~CGeometry
-void fn_800FA784(Geometry* self, int flags) {
+void __dt__9CGeometryFv(Geometry* self, int flags) {
     self->methods = lbl_802AF3B8;
     fn_801F7AD8(self->mesh);
-    fn_800FA7E8(self);
+    Initialize__9CGeometryFv(self);
     self->file.release();
     if (flags & 1) __dl__19CGameClassAllocatorPv(self);
 }
 
 // 0x800FA7E8 CGeometry::Initialize
-void fn_800FA7E8(Geometry* self) {
+void Initialize__9CGeometryFv(Geometry* self) {
     self->material = -1;
     self->multiplier = 1.0f;
     self->multiplierMode = 1;
@@ -226,62 +226,62 @@ void fn_800FA840(Geometry* self) {
 }
 
 // 0x800FA918 CGeometry::Update
-void fn_800FA918(Geometry* self, float seconds) {
+void Update__9CGeometryFf(Geometry* self, float seconds) {
     if (self->mesh) self->mesh->update(seconds, 0, 0);
 }
 
 // 0x800FA960 CGeometry::Update
-void fn_800FA960(Geometry* self, float seconds, float* from, float* to) {
+void Update__9CGeometryFfPfPf(Geometry* self, float seconds, float* from, float* to) {
     if (self->mesh) self->mesh->update(seconds * self->multiplier, from, to);
 }
 
 // 0x800FA9AC CGeometry::Render
-void fn_800FA9AC(Geometry* self, const Matrix4& matrix, float alpha) {
+void Render__9CGeometryFPC7matrix4f(Geometry* self, const Matrix4& matrix, float alpha) {
     if (self->mesh) self->mesh->render(matrix, alpha);
 }
 
 // 0x800FA9EC CGeometry::GetBindMatrix
-void fn_800FA9EC(const Geometry* self, int index, Matrix4& result) {
+void GetBindMatrix__9CGeometryCFiR7matrix4(const Geometry* self, int index, Matrix4& result) {
     if (self->mesh) self->mesh->bindMatrix(index, result);
 }
 
 // 0x800FAA2C CGeometry::GetHotPoint
-void fn_800FAA2C(const Geometry* self, int index, Matrix4& result) {
+void GetHotPoint__9CGeometryCFiR7matrix4(const Geometry* self, int index, Matrix4& result) {
     if (self->mesh) self->mesh->hotPoint(index, result);
 }
 
 // 0x800FAA6C CGeometry::GetCollisionHotPoint
-void fn_800FAA6C(const Geometry* self, int index, Matrix4& result) {
+void GetCollisionHotPoint__9CGeometryCFiR7matrix4(const Geometry* self, int index, Matrix4& result) {
     if (self->mesh) self->mesh->collisionHotPoint(index, result);
 }
 
 // 0x800FAAAC CGeometry::GetBoneMatrixAtGivenTime
-void fn_800FAAAC(const Geometry* self, Matrix4& result, int bone, float time, int flags) {
+void GetBoneMatrixAtGivenTime__9CGeometryCFR7matrix4ifi(const Geometry* self, Matrix4& result, int bone, float time, int flags) {
     if (self->mesh) self->mesh->boneMatrixAtTime(result, bone, time, flags);
 }
 
 // 0x800FAAEC CGeometry::InitializeBoneOverrideTable
-void fn_800FAAEC(const Geometry* self) {
+void InitializeBoneOverrideTable__9CGeometryCFv(const Geometry* self) {
     if (self->mesh) self->mesh->initializeOverrideTable();
 }
 
 // 0x800FAB2C CGeometry::InitializeBoneOverride
-void fn_800FAB2C(const Geometry* self, int bone, void* callback, const Matrix4& matrix, void* context, int flags) {
+void InitializeBoneOverride__9CGeometryCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(const Geometry* self, int bone, void* callback, const Matrix4& matrix, void* context, int flags) {
     if (self->mesh) self->mesh->initializeOverride(bone, callback, matrix, context, flags);
 }
 
 // 0x800FAB6C CGeometry::DeactivateOverrideBone
-void fn_800FAB6C(const Geometry* self, int bone) {
+void DeactivateOverrideBone__9CGeometryCFi(const Geometry* self, int bone) {
     if (self->mesh) self->mesh->deactivateOverride(bone);
 }
 
 // 0x800FABAC CGeometry::ActivateOverrideBone
-void fn_800FABAC(const Geometry* self, int bone) {
+void ActivateOverrideBone__9CGeometryCFi(const Geometry* self, int bone) {
     if (self->mesh) self->mesh->activateOverride(bone);
 }
 
 // 0x800FABEC CGeometry::IsOverrideBoneActive
-int fn_800FABEC(const Geometry* self, int bone) {
+int IsOverrideBoneActive__9CGeometryCFi(const Geometry* self, int bone) {
     return !self->mesh ? 0 : self->mesh->isOverrideActive(bone);
 }
 
@@ -309,7 +309,7 @@ float fn_800FAD20(const float* self) {
 }
 
 // 0x800FAD28 CGeometry::SetAnimation
-void fn_800FAD28(Geometry* self, const AnimationData& data) {
+void SetAnimation__9CGeometryFRC9CAnimData(Geometry* self, const AnimationData& data) {
     if (self->mesh) self->mesh->setAnimation(data);
     else self->animation = new AnimationData(data);
     if (self->multiplierMode) self->multiplier = 1.0f;

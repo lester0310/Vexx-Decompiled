@@ -1201,8 +1201,8 @@ void fn_801345E0(void* self) {
     reset_bitmap_header(self);
 }
 
-// 0x8013468C (108 bytes): fn_8013468C — x_bitmap::Load(const void*).
-int fn_8013468C(void* self, char* arg) {
+// 0x8013468C (108 bytes): Load__8x_bitmapFPv — x_bitmap::Load(const void*).
+int Load__8x_bitmapFPv(void* self, char* arg) {
     if (self != arg) {
         x_memcpy_pointer(self, arg, 32);
     }

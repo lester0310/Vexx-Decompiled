@@ -6,7 +6,7 @@ extern void* _g_JinxedGame;
 
 int FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
 int fn_80043CC8(void*, int);
-void fn_80043B9C(void*, int, int, int, int, int, int);
+void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, int, int, int, int, int, int);
 
 int fn_8019E1FC(void* dummy, char* actor) {
     char* r11 = *(char**)(actor + 0x58);
@@ -41,7 +41,7 @@ int fn_8019E1FC(void* dummy, char* actor) {
         histories = *(void**)((char*)game + 0xB0);
         int item2 = FindHistoryItem__10CHistoriesCFPCcUs(histories, str, 0x15);
         new_var = &game;
-        fn_80043B9C(*new_var, item2, count, 0, 0, 1, 0);
+        SetHistoryItem__5CGameFUiiiiiP6CLevel(*new_var, item2, count, 0, 0, 1, 0);
 
         char* p278 = *(char**)(actor + 0x278);
         return *(int*)(p278 + 4);

@@ -60,7 +60,7 @@ inline void Actor::refreshMatrix() {
 }
 inline const Matrix& Actor::worldMatrix() { refreshMatrix(); return world; }
 extern "C" {
-int fn_800E2220(const ParticleSource* self, Vector3& position, Matrix& matrix) {
+int ParticleFollow__FPC18CSpawnParticleVarsR7vector3R7matrix4(const ParticleSource* self, Vector3& position, Matrix& matrix) {
     if (__opP6CActor__Ct8safe_ptr1Z6CActor(&self->actor)) {
         if (self->positionOnly) {
             if (self->hotPoint == -1) {

@@ -36,7 +36,7 @@ struct CScreenSprite {
     virtual void SetPosition(float x, float y); // +40
     virtual void SetScale(float x, float y);    // +48
 };
-extern "C" void fn_80130224(CScreenSprite*, float alpha); // DrawTexture
+extern "C" void DrawTexture__13CScreenSpriteFf(CScreenSprite*, float alpha); // DrawTexture
 
 struct CGain {
     int m_amount; // 0
@@ -113,11 +113,11 @@ extern "C" void fn_8015E43C(CPowerBar* self) {
             scale = pulse + x_sin__Ff(pulse * 3.1415927f);
         }
         self->SetScale(scale, scale);
-        fn_80130224(self, 1.0f);
+        DrawTexture__13CScreenSpriteFf(self, 1.0f);
         if (power > 0) {
             self->m_fill->SetScale(fill * 2.21f * scale, scale * 0.8f);
             self->m_fill->SetPosition(barX + 0.04f, y + -0.001f);
-            fn_80130224(self->m_fill, alpha);
+            DrawTexture__13CScreenSpriteFf(self->m_fill, alpha);
         }
         y += 0.0f;
     }

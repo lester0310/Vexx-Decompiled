@@ -10,7 +10,7 @@ void fn_801F10D4(MotionBlurEffect* self) {
         return;
     beginMaterials();
     updateFog();
-    fn_80011F2C(0x05555333);
+    DRAW_SetMode__FUi(0x05555333);
     beginMaterials();
     fn_8002E6E8(1);
     if (ScreenCopies::Get()->Screen()) {

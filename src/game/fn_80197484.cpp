@@ -12,7 +12,7 @@ void __dt_t8safe_ptr1Z6CActor(void*, int);
 // `PROVIDE (__dt_t8safe_ptr1Z6CActor = 0x802257C0)` alias for the destructor call.
 short link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
 extern void* _g_JinxedGame;
-void fn_80043B9C(void*, int, int, int, int, int, int);
+void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, int, int, int, int, int, int);
 void fn_800D3F30(void*);
 }
 
@@ -34,7 +34,7 @@ extern "C" int fn_80197484(char* self, void* arg2, int arg3) {
         void* game = _g_JinxedGame;
         int x = *(int*)(self + 0xAF4);
         *(int*)(self + 0xAF0) = 1;
-        fn_80043B9C(game, x, -10, 0, 0, 1, 0);
+        SetHistoryItem__5CGameFUiiiiiP6CLevel(game, x, -10, 0, 0, 1, 0);
         break;
     }
     default:

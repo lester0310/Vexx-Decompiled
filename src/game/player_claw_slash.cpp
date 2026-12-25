@@ -10,7 +10,7 @@ extern "C" {
 extern CGame* _g_JinxedGame;
 
 int FollowBehavior__13CJinxedCameraCFv(const CLevel*);
-int fn_80156684(CGame*);
+int VexxPowerIsOn__11CJinxedGameCFv(CGame*);
 void fn_80166940(void*);
 int fn_8017DFC0(CPlayerObject*);
 int fn_8017E854(CPlayerObject*);
@@ -68,7 +68,7 @@ static inline void AddSwing(CPlayerObject* self) {
 }
 
 static inline void ClawAttack(CPlayerObject* self) {
-    int state = fn_80156684(_g_JinxedGame) ? 211 : 91;
+    int state = VexxPowerIsOn__11CJinxedGameCFv(_g_JinxedGame) ? 211 : 91;
     self->SetState(state);
 }
 
@@ -85,7 +85,7 @@ extern "C" int fn_80180660(CPlayerObject* self) {
         case 1: case 2: case 3: case 4: case 5:
         case 36: case 224: case 230: case 231: case 232: case 233: case 234:
             if (!fn_8017DFC0(self) && !fn_8017E854(self) && self->field2220 != 2) {
-                if (fn_80156684(_g_JinxedGame)) {
+                if (VexxPowerIsOn__11CJinxedGameCFv(_g_JinxedGame)) {
                     fn_80166940(self->recentAttacks);
                     self->SetState(210);
                 } else {
@@ -132,7 +132,7 @@ extern "C" int fn_80180660(CPlayerObject* self) {
             if (self->field644 >= self->field792) {
                 state = 92;
             } else if (self->hasClaws && self->field2220 != 2) {
-                if (fn_80156684(_g_JinxedGame)) {
+                if (VexxPowerIsOn__11CJinxedGameCFv(_g_JinxedGame)) {
                     fn_80166940(self->recentAttacks);
                     state = 211;
                 } else {

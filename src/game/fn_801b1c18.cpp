@@ -4,7 +4,7 @@ extern "C" {
 extern void* _g_JinxedGame;
 int FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
 int fn_80043CC8(void*, int);
-void fn_80043B9C(void*, int, int, int, int, int, int);
+void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, int, int, int, int, int, int);
 
 void fn_801B1C18(void* arg1, int arg2, int arg3) {
     void** new_var;
@@ -20,7 +20,7 @@ void fn_801B1C18(void* arg1, int arg2, int arg3) {
     histories = *(void**)((char*)game + 0xB0);
     int item2 = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273BF4, id);
     new_var = &game;
-    fn_80043B9C(game, item2, count, 0, 0, 1, 0);
+    SetHistoryItem__5CGameFUiiiiiP6CLevel(game, item2, count, 0, 0, 1, 0);
 
     if (arg3 == 0) {
         game = _g_JinxedGame;
@@ -30,7 +30,7 @@ void fn_801B1C18(void* arg1, int arg2, int arg3) {
         game = _g_JinxedGame;
         histories = *(void**)((char*)game + 0xB0);
         int item4 = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273BF4, 0x35);
-        fn_80043B9C(*new_var, item4, count2, 0, 0, 1, 0);
+        SetHistoryItem__5CGameFUiiiiiP6CLevel(*new_var, item4, count2, 0, 0, 1, 0);
     }
 }
 }

@@ -340,14 +340,14 @@ public:
 };
 extern "C" {
 extern CGeometryManager* lbl_802A6280;
-void fn_800AAA80(void* handle, CGeometryManager*, const char* name, int, int, int);
+void LoadResources__24CGeometryResourceManagerFPCciScb(void* handle, CGeometryManager*, const char* name, int, int, int);
 void fn_0x80229CF8(CGeometryManager*, void*);
 void* fn_801F7B18(CGeometry*);
 void fn_801F7AD8(void*);
 }
 class CGeometryHandle {
 public:
-    CGeometryHandle(const char* name) { fn_800AAA80(this, lbl_802A6280, name, 0, 0, 0); }
+    CGeometryHandle(const char* name) { LoadResources__24CGeometryResourceManagerFPCciScb(this, lbl_802A6280, name, 0, 0, 0); }
     ~CGeometryHandle() { fn_0x80229CF8(manager, resource); }
     CGeometry* Get() const { return *manager->Get(resource); }
 private:

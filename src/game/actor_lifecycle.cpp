@@ -36,9 +36,9 @@ void AddLinks__6CActorFv(LifeActor* a) {
     }
 }
 
-void* fn_800FBA24(void*);
+void* GetCurrentAnimationFile__5CMeshCFv(void*);
 void* fn_800D4048(LifeActor* a) {
-    return fn_800FBA24(a->mesh());
+    return GetCurrentAnimationFile__5CMeshCFv(a->mesh());
 }
 
 extern const float lbl_80267C8C, lbl_80267C90, lbl_80267C94, lbl_80267C98;

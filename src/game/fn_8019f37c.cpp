@@ -12,7 +12,7 @@ void fn_8019EC60(void*, void*);
 void* fn_8019ECF0(void*, void*);
 extern void* _g_JinxedGame;
 void* FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
-void fn_80043B9C(void*, void*, void*, int, int, int, int);
+void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, void*, void*, int, int, int, int);
 void fn_8019F818(void*, int);
 void fn_8019F724(void*);
 void fn_8019FBC0(void*);
@@ -110,7 +110,7 @@ extern "C" void fn_8019F37C(char* self, float dt) {
                     const char* name = lbl_80273C84;
                     void* item = FindHistoryItem__10CHistoriesCFPCcUs(*(void**)(game + 176), name,
                                                                      (unsigned short)(slot + 30));
-                    fn_80043B9C(game, item, who, 0, 0, 1, 0);
+                    SetHistoryItem__5CGameFUiiiiiP6CLevel(game, item, who, 0, 0, 1, 0);
                 }
                 continue;
             }

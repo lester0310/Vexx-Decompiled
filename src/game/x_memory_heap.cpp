@@ -444,8 +444,8 @@ static inline int mem_bin_index(int size) {
     return bin;
 }
 
-// 0x801375D8 (748 bytes): fn_801375D8 — split and allocate block at alignedPtr.
-s_mem_block_hdr* fn_801375D8(s_mem_block_hdr* block, unsigned char* alignedPtr, int reqSize, const char* file, int line) {
+// 0x801375D8 (748 bytes): AllocateBlock__FP11s_mem_blockPUciPCci — split and allocate block at alignedPtr.
+s_mem_block_hdr* AllocateBlock__FP11s_mem_blockPUciPCci(s_mem_block_hdr* block, unsigned char* alignedPtr, int reqSize, const char* file, int line) {
     _NumAllocs++;
     unsigned char* tailPtr = alignedPtr + ((reqSize + 31) & ~31);
     s_mem_block_hdr* alloc = (s_mem_block_hdr*)(alignedPtr - 32);
@@ -714,7 +714,7 @@ retry:
         }
         goto ret_null;
     }
-    blk = fn_801375D8((s_mem_block_hdr*)blk, ptr, size, file, line);
+    blk = AllocateBlock__FP11s_mem_blockPUciPCci((s_mem_block_hdr*)blk, ptr, size, file, line);
     {
         unsigned int cnt = lbl_8030AEDC;
         ignore_arena_count__FRCUi(&cnt);
@@ -786,7 +786,7 @@ void* fn_801380B8(int size, int alignShift, const char* file, int line) {
             return 0;
         }
     }
-    block = fn_801375D8(block, ptr, size, file, line);
+    block = AllocateBlock__FP11s_mem_blockPUciPCci(block, ptr, size, file, line);
     block->isHigh = 1;
     unsigned int countAfter = lbl_8030AEDC;
     ignore_arena_count__FRCUi(&countAfter);

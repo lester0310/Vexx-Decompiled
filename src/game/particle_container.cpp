@@ -119,7 +119,7 @@ class CSwooshManager {
 public:
     CSwooshManager();
     ~CSwooshManager();
-    void Load(const char* path) __asm__("fn_800A60F4");
+    void Load(const char* path) __asm__("LoadSwooshDefinitions__14CSwooshManagerFPCc");
 };
 
 struct CSwooshPoint;
@@ -127,7 +127,7 @@ struct CRenderSwooshTable {
     int field0;
     x_std::vector<CSwooshPoint*> points;
 
-    void Reserve(int count) __asm__("fn_800A57D0");
+    void Reserve(int count) __asm__("Initialise__18CRenderSwooshTableFi");
 };
 
 class CLoadParticle;
@@ -142,7 +142,7 @@ public:
     ~CSwooshSystem();
     void Initialise(CRenderSwooshTable* table);
     void Advance(float time);
-    void Render(const matrix4* camera) __asm__("fn_800A9A88");
+    void Render(const matrix4* camera) __asm__("RenderSwooshes__13CSwooshSystemFR7matrix4");
 };
 
 struct CStringHash {
@@ -206,7 +206,7 @@ class CRenderParticleTable {
 public:
     CRenderParticleTable();
     ~CRenderParticleTable();
-    void Initialise(CParticleSystem* system, int count) __asm__("fn_800A55E8");
+    void Initialise(CParticleSystem* system, int count) __asm__("Initialise__20CRenderParticleTableFP15CParticleSystemi");
 };
 
 class CParticleSystem {
@@ -255,7 +255,7 @@ public:
     };
 
     void AddEffect(CEffect* effect) __asm__("AddEffect__15CPostProcessingFPQ215CPostProcessing7CEffect");
-    void RemoveEffect(CEffect* effect) __asm__("fn_8007C018");
+    void RemoveEffect(CEffect* effect) __asm__("RemoveEffect__15CPostProcessingFPQ215CPostProcessing7CEffect");
 };
 
 class CShimmerEffect : public CPostProcessing::CEffect {

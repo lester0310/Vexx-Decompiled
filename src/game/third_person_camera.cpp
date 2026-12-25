@@ -46,7 +46,7 @@ extern const float lbl_8026DC2C;         // 0.7
 extern const float lbl_8026DC30;         // 0.0
 extern const float lbl_8026DC34;         // 0.8
 int x_rand2__Fii(int low, int high);
-float fn_8011750C(float from, float to, float time, float duration);
+float FloatCosBlend__Fffff(float from, float to, float time, float duration);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 vector3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion&);
 vector3 BackwardInWorld__6CActorCFv(const CActor*);
@@ -214,7 +214,7 @@ void fn_801196A4(CThirdPersonCamera* self, float dt) {
         if (self->m_settleTime < 0.0f) {
             self->ResetFollow();
         } else {
-            float part = fn_8011750C(0.0f, 1.0f, self->m_settleDuration - self->m_settleTime, self->m_settleDuration);
+            float part = FloatCosBlend__Fffff(0.0f, 1.0f, self->m_settleDuration - self->m_settleTime, self->m_settleDuration);
             vector3 movement = self->m_settleTo;
             movement -= self->m_settleFrom;
             movement *= part;

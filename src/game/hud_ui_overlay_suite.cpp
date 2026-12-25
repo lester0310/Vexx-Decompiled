@@ -760,7 +760,7 @@ void fn_800F873C(const AnimationStream* stream, int bone, int frame, quaternion&
 void fn_800F8BA8(const AnimationStream* stream, int bone, int frame, vector3& translation);
 vector3 fn_800F8F8C(void* skeleton, int bone, const vector3& offset);
 void __dt__5CMeshFv(CDynamicMeshBase*, int);
-float fn_800FB9A4(const CMesh*, int index);
+float GetAnimationDuration__5CMeshCFi(const CMesh*, int index);
 void fn_800FC780(MorphLayer*, float time);
 void fn_800FC904(MorphTable*);
 void fn_800FC968(void* stream, MorphData*, float time);
@@ -1467,7 +1467,7 @@ float fn_8020BED4(const CDynamicMeshBase* self) {
 
 // 0x8020BF58: SetCurrentAnimationTime
 void fn_8020BF58(CDynamicMeshBase* self, float time) {
-    float duration = fn_800FB9A4(self, self->control.index);
+    float duration = GetAnimationDuration__5CMeshCFi(self, self->control.index);
     while (time >= duration)
         time -= duration;
     if (self->Waiting())
@@ -1477,5 +1477,5 @@ void fn_8020BF58(CDynamicMeshBase* self, float time) {
 }
 
 // 0x8020BFD8: GetCurrentAnimationDuration
-float fn_8020BFD8(const CDynamicMeshBase* self) { return fn_800FB9A4(self, self->CurrentAnimation()); }
+float fn_8020BFD8(const CDynamicMeshBase* self) { return GetAnimationDuration__5CMeshCFi(self, self->CurrentAnimation()); }
 }

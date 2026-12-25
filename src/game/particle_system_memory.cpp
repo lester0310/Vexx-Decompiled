@@ -12,7 +12,7 @@ void __dl__19CGameClassAllocatorPv(void* memory);
 void __dt_t8safe_ptr1Z6CActor(void* self, int flags);
 void* fn_8008D96C(void* self);
 void __dt__9CParticleFv(void* self, int flags);
-void fn_8012B0B4(void* self, int flags);
+void __dt__11CEmitSimpleFv(void* self, int flags);
 void* UpdateHighestBitUsed__24CParticleSystemMemoryMapFi(CParticleSystemMemory* self);
 extern const float lbl_80265A24;
 extern char _5CEmit_virtual_table[];
@@ -236,7 +236,7 @@ void fn_800A42B4(CParticleSystemMemory* self, CParticle* particle) {
 }
 
 // Delete(CEmit*)
-void fn_800A4420(CParticleSystemMemory* self, CParticle* particle) {
+void Delete__21CParticleSystemMemoryFP5CEmit(CParticleSystemMemory* self, CParticle* particle) {
     self->particlesFree = 1;
     self->emittersFree = 1;
     if (static_cast<void*>(particle) < self->bottom || static_cast<void*>(particle) > self->top) {
@@ -382,7 +382,7 @@ void fn_800A48FC(CParticleSystemMemory* self, CParticle* particle) {
         delete particle;
         return;
     }
-    fn_8012B0B4(particle, 2);
+    __dt__11CEmitSimpleFv(particle, 2);
     self->high.Clear(self->HighSlot(particle), 1);
     --self->simpleEmitterCount;
 }

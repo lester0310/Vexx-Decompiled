@@ -20,8 +20,8 @@ float fn_800EB5F4(void*, const vector3*);
 void SetActive__6CActorFi(void*, int);
 void SetPosition__6CActorFRC7vector3(void*, const vector3*);
 void fn_801D3550(void*, const vector3*);
-int fn_800BA00C(vector3*, const vector3*, float, float, float);
-void fn_800BA160(vector3*, const vector3*, float, float);
+int FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(vector3*, const vector3*, float, float, float);
+void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3*, const vector3*, float, float);
 void AddPhysics__6CActorFv(void*);
 void fn_801D3518(void*, void*);
 void UseGroundInfo__6CActorFi(void*, int);
@@ -71,10 +71,10 @@ void fn_801AF708(char* self) {
     float gravity = phys ? *(float*)(phys + 12) : lbl_80281580;
     gravity = -gravity;
     gravity = gravity * *(float*)(*(char**)(self + 88) + 56);
-    int solved = fn_800BA00C(&launch, &pos, lbl_80281588, lbl_8028158C, gravity);
+    int solved = FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(&launch, &pos, lbl_80281588, lbl_8028158C, gravity);
     // Preserve the first solution’s vertical component when it succeeded.
     int vertical = *(int*)&launch.y;
-    fn_800BA160(&launch, &pos, lbl_80281590, gravity);
+    FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(&launch, &pos, lbl_80281590, gravity);
     if (solved) *(int*)&launch.y = vertical;
     if (!*(char**)(self + 276)) AddPhysics__6CActorFv(self);
     char* body = *(char**)(self + 276);

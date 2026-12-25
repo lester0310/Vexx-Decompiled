@@ -129,11 +129,11 @@ float x_pow(float, float);
 
 extern "C" {
     int fn_80234880(CEmitDef*, unsigned int);
-    void fn_80089168(CEmit*, matrix4*);
-    void fn_800896E0(CEmit*, matrix4*);
+    void ShapeCircle__5CEmitFR7matrix4(CEmit*, matrix4*);
+    void ShapeCylinder__5CEmitFR7matrix4(CEmit*, matrix4*);
 }
 
-void fn_80089168(CEmit* self, matrix4* mat) {
+void ShapeCircle__5CEmitFR7matrix4(CEmit* self, matrix4* mat) {
     float theta, r;
     CEmitShapeData* data = self->unk20C;
     unsigned int count = self->GetCount();
@@ -203,7 +203,7 @@ void fn_80089168(CEmit* self, matrix4* mat) {
     }
 }
 
-void fn_800896E0(CEmit* self, matrix4* mat) {
+void ShapeCylinder__5CEmitFR7matrix4(CEmit* self, matrix4* mat) {
     float r, theta, y;
     CEmitShapeData* data = self->unk20C;
     unsigned int count = self->GetCount();
@@ -289,8 +289,8 @@ void fn_800896E0(CEmit* self, matrix4* mat) {
 
 
 float x_atan2(float,float);
-extern "C" { void fn_80089D4C(CEmit*,matrix4*); void fn_8008A3C8(CEmit*,matrix4*); }
-void fn_80089D4C(CEmit* self, matrix4* mat) {
+extern "C" { void ShapeCone__5CEmitFR7matrix4(CEmit*,matrix4*); void ShapeConic__5CEmitFR7matrix4(CEmit*,matrix4*); }
+void ShapeCone__5CEmitFR7matrix4(CEmit* self, matrix4* mat) {
     float theta, r, y;
     CEmitShapeData* data = self->unk20C;
     unsigned int count = self->GetCount();
@@ -375,7 +375,7 @@ void fn_80089D4C(CEmit* self, matrix4* mat) {
     }
 }
 
-void fn_8008A3C8(CEmit* self, matrix4* mat) {
+void ShapeConic__5CEmitFR7matrix4(CEmit* self, matrix4* mat) {
     const vector4& size = self->unk1E8->unk40;
     float bottomR = size.X;
     float topR = size.W;

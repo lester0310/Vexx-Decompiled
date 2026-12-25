@@ -10,14 +10,14 @@ extern const float lbl_80275568;
 extern const float lbl_8027556C;
 extern const float lbl_80275570;
 
-void fn_8012FF64(void* self, int arg);
-void fn_80130270(void* self, float a, float b);
-int fn_80130168(void* self, int arg, const char* name);
+void __ct__13CScreenSpriteFi(void* self, int arg);
+void SetScale__13CScreenSpriteFff(void* self, float a, float b);
+int Load__13CScreenSpriteFiPCc(void* self, int arg, const char* name);
 
 void* fn_8015D128(void* self, const char* name) {
     char* p = static_cast<char*>(self);
 
-    fn_8012FF64(self, 1);
+    __ct__13CScreenSpriteFi(self, 1);
     *(void**)(p + 0x4C) = lbl_802B3070;
 
     if (name == 0 || name[0] == 0) {
@@ -27,7 +27,7 @@ void* fn_8015D128(void* self, const char* name) {
     float* v = reinterpret_cast<float*>(p + 0x5C);
     *(int*)(p + 0x14) = 0;
     float c0 = lbl_80275568;
-    fn_80130270(self, c0, c0);
+    SetScale__13CScreenSpriteFff(self, c0, c0);
 
     float c1 = lbl_8027556C;
     float c2 = lbl_80275570;
@@ -37,7 +37,7 @@ void* fn_8015D128(void* self, const char* name) {
     v[1] = c1;
     v[0] = c1;
 
-    if (fn_80130168(self, 0, name) != 0) {
+    if (Load__13CScreenSpriteFiPCc(self, 0, name) != 0) {
         *(int*)(p + 0x10) = 0;
         int* q = *(int**)(p + 4);
         int flag = 0;

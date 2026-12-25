@@ -105,12 +105,12 @@ int Get__9CTextFileFPi(CTextFile*, int*);
 int Get__9CTextFileFPUi(CTextFile*, unsigned int*);
 int LoadTextFile__9CTextFileFPCc(CTextFile*, const char*, int);
 
-CSwoosh* fn_800A9968(CSwooshSystem*, const char* name, vector3* position, float* angles, vector3* velocity, float time,
+CSwoosh* NewSwoosh__13CSwooshSystemFPCcP7vector3PfP7vector3fP6CActor(CSwooshSystem*, const char* name, vector3* position, float* angles, vector3* velocity, float time,
                      CActor*);
 void ObDied__13CSwooshSystemFP7CSwoosh(CSwooshSystem*, CSwoosh*);
 
 // 0x800A57D0 (76 bytes): Initialise__18CRenderSwooshTableFi
-void fn_800A57D0(CRenderSwooshTable* self, int count) {
+void Initialise__18CRenderSwooshTableFi(CRenderSwooshTable* self, int count) {
     self->Clear();
     SwooshPointData blank;
     fn_802381BC(&self->points, count, blank);
@@ -139,7 +139,7 @@ void __dt__15CSimpleParticleFv(CSimpleParticle* self, int flags) {
 // 0x800A589C (32 bytes): SwooshNew__FP13CSwooshSystemPCcP7vector3PfP7vector3fP6CActor
 CSwoosh* fn_800A589C(CSwooshSystem* system, const char* name, vector3* position, float* angles, vector3* velocity,
                      float time, CActor* actor) {
-    return fn_800A9968(system, name, position, angles, velocity, time, actor);
+    return NewSwoosh__13CSwooshSystemFPCcP7vector3PfP7vector3fP6CActor(system, name, position, angles, velocity, time, actor);
 }
 
 // 0x800A58BC (32 bytes)
@@ -148,7 +148,7 @@ void SwooshWeDied__FP13CSwooshSystemP7CSwoosh(CSwooshSystem* system, CSwoosh* sw
 }
 
 // 0x800A58DC (256 bytes): __ct__17CSwooshDefinitionFv
-CSwooshDefinition* fn_800A58DC(CSwooshDefinition* self) {
+CSwooshDefinition* __ct__17CSwooshDefinitionFv(CSwooshDefinition* self) {
     fn_80238E84(&self->textures, LevelLess(), LevelAllocator());
     self->name[0] = 0;
     self->verts = 3;
@@ -216,7 +216,7 @@ void fn_800A59DC(CSwooshDefinition* self, CLevel* level, int index) {
 
 inline CSwooshDefinition* CSwooshManager::AddSwooshDefinition() {
     CSwooshDefinition* definition = 0;
-    definition = fn_800A58DC(static_cast<CSwooshDefinition*>(__nw__FUi(sizeof(CSwooshDefinition))));
+    definition = __ct__17CSwooshDefinitionFv(static_cast<CSwooshDefinition*>(__nw__FUi(sizeof(CSwooshDefinition))));
     fn_80238F38(&definitions, definition);
     ++count;
     return definition;
@@ -323,7 +323,7 @@ int CSwooshManager::LoadSwooshDefinitions(CTextFile& file) {
 }
 
 extern "C" {
-void fn_800A5FE0(CSwooshManager* self);
+void DeleteAll__14CSwooshManagerFv(CSwooshManager* self);
 
 // 0x800A5F54 (64 bytes): __ct__14CSwooshManagerFv
 CSwooshManager* __ct__14CSwooshManagerFv(CSwooshManager* self) {
@@ -335,7 +335,7 @@ CSwooshManager* __ct__14CSwooshManagerFv(CSwooshManager* self) {
 
 // 0x800A5F94 (76 bytes): __dt__14CSwooshManagerFv
 void __dt__14CSwooshManagerFv(CSwooshManager* self, int flags) {
-    fn_800A5FE0(self);
+    DeleteAll__14CSwooshManagerFv(self);
     fn_8023920C(&self->definitions, 2);
     if (flags & 1)
         __builtin_delete(self);
@@ -349,7 +349,7 @@ static inline void destroyDefinition(CSwooshDefinition* self) {
 }
 
 // 0x800A5FE0 (108 bytes): DeleteAll__14CSwooshManagerFv
-void fn_800A5FE0(CSwooshManager* self) {
+void DeleteAll__14CSwooshManagerFv(CSwooshManager* self) {
     while (!IsEmptyDefinitions(&self->definitions)) {
         destroyDefinition(*fn_802392B4(&self->definitions));
         fn_80239198(&self->definitions);
@@ -357,7 +357,7 @@ void fn_800A5FE0(CSwooshManager* self) {
 }
 
 // 0x800A604C (168 bytes): GetSwooshDefinition__14CSwooshManagerFPCc
-CSwooshDefinition* fn_800A604C(CSwooshManager* self, const char* name) {
+CSwooshDefinition* GetSwooshDefinition__14CSwooshManagerFPCc(CSwooshManager* self, const char* name) {
     DefinitionList::iterator it;
     for (it = fn_80238F1C(&self->definitions); it != fn_80238F2C(&self->definitions); ++it) {
         CSwooshDefinition*& swoosh = *it;
@@ -368,7 +368,7 @@ CSwooshDefinition* fn_800A604C(CSwooshManager* self, const char* name) {
 }
 
 // 0x800A60F4 (128 bytes): LoadSwooshDefinitions__14CSwooshManagerFPCc
-int fn_800A60F4(CSwooshManager* self, const char* path) {
+int LoadSwooshDefinitions__14CSwooshManagerFPCc(CSwooshManager* self, const char* path) {
     CTextFile file;
     if (!LoadTextFile__9CTextFileFPCc(&file, path, 0))
         return 0;

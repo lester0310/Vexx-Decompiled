@@ -1,6 +1,6 @@
 extern "C" {
 extern void* _g_JinxedGame;
-void fn_80043B9C(void*, int, int, int, int, int, int);
+void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, int, int, int, int, int, int);
 }
 
 class CPlayerObject {
@@ -12,5 +12,5 @@ public:
 };
 
 void CPlayerObject::SetLivesLeft(int val) {
-    fn_80043B9C(_g_JinxedGame, m_livesIdx, val, 0, 0, 1, 0);
+    SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_JinxedGame, m_livesIdx, val, 0, 0, 1, 0);
 }

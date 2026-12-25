@@ -141,7 +141,7 @@ int fn_80084FB4(CMemoryUnitManagerData*);
 int fn_80085284(CMemoryUnitManagerData*);
 void fn_800853CC(CMemoryUnitManagerData*);
 int CMemoryUnitManager_BeginCommand(CMemoryUnitManagerData*, int);
-int fn_80085D68(CMemoryUnitManagerData*);
+int UpdateState__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
 int fn_80085DEC(CMemoryUnitManagerData*, const void*);
 void fn_80085E58(CMemoryUnitManagerData*, SaveHeader*, const void*, int);
 int fn_80085ED8(CMemoryUnitManagerData*, const SaveHeader*, const void*, int);
@@ -268,7 +268,7 @@ static inline void ComputeChecksumInline(SaveHeader* hdr, const void* data, int 
 
 extern "C" {
 
-void fn_800846D0(CMemoryUnitManagerData* self) {
+void Update__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
     if (self->cmd.inProgress == 1) {
         switch (self->cmd.cmdId) {
             case 1:
@@ -296,7 +296,7 @@ void fn_800846D0(CMemoryUnitManagerData* self) {
                 }
                 break;
         }
-        fn_80085D68(self);
+        UpdateState__18CMemoryUnitManagerFv(self);
     } else {
         int connected = MEMORY_UNIT_IsConnected__Fi(0);
         if (connected != self->isConnected) {
@@ -630,7 +630,7 @@ int CMemoryUnitManager_BeginCommand(CMemoryUnitManagerData* self, int cmdId) {
     return ok;
 }
 
-int fn_80085734(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCallback cb, void* cbData) {
+int SaveData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCallback cb, void* cbData) {
     if (self->state == 0) {
         SaveHeader hdr;
         _gpGCNMemoryUnitManager->busy = 1;
@@ -649,7 +649,7 @@ int fn_80085734(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCal
     return 1;
 }
 
-int fn_8008581C(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCallback cb, void* cbData) {
+int DeleteData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCallback cb, void* cbData) {
     if (self->state == 0) {
         SaveHeader hdr;
         self->state = 3;
@@ -667,7 +667,7 @@ int fn_8008581C(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCal
     return 1;
 }
 
-int fn_800858F8(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCallback cb, void* cbData) {
+int LoadData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCallback cb, void* cbData) {
     if (self->state == 0) {
         SaveHeader hdr;
         self->state = 2;
@@ -685,7 +685,7 @@ int fn_800858F8(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCal
     return 1;
 }
 
-int fn_800859D4(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCallback cb, void* cbData) {
+int FormatUnit__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCallback cb, void* cbData) {
     if (self->state == 0) {
         SaveHeader hdr;
         self->state = 4;
@@ -703,7 +703,7 @@ int fn_800859D4(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCal
     return 1;
 }
 
-int fn_80085AB0(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCallback cb, void* cbData) {
+int CheckAvailableSpace__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCallback cb, void* cbData) {
     if (self->state == 0) {
         SaveHeader hdr;
         self->state = 5;
@@ -767,7 +767,7 @@ int fn_80085D00(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCal
     return 1;
 }
 
-int fn_80085D68(CMemoryUnitManagerData* self) {
+int UpdateState__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
     switch (self->state) {
         case 0: break;
         case 1: fn_80084810(self); break;

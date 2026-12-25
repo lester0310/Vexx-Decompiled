@@ -51,8 +51,8 @@ extern void* lbl_802A7DC0;
 int x_strcmp__FPCcT0(const char*, const char*);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(const ActorPtr*);
 void AddPhysics__6CActorFv(ActorBase*);
-int fn_800BA00C(Vec3* velocity, const Vec3& way, float, float, float gravity);     // did it find one?
-void fn_800BA160(Vec3* velocity, const Vec3& way, float time, float gravity);
+int FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(Vec3* velocity, const Vec3& way, float, float, float gravity);     // did it find one?
+void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(Vec3* velocity, const Vec3& way, float time, float gravity);
 void fn_800D52C0(ActorBase*, ActorBase*);
 float fn_800D56A0(const ActorBase*, float x, float z);
 void fn_801CB4E0(Creature*, float);

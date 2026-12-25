@@ -43,7 +43,7 @@ void Update__18CPendingLinkEventsFfR6CLevelP6CActor(void*, void*, EventActor*);
 int fn_800D4048(EventActor*);
 void Trigger__6CLinksFsR6CLevelP6CActorP6CActorPCvPP18CPendingLinkEventsPP21CRechargingLinkCauses(void*, int, void*, EventActor*, EventActor*, int, void**, int);
 void SetTimeLinksListPtr__11CTimeEventsFv(CTimeEvents*);
-void fn_800FD460(CTimeEvents*, int);
+void SetCurrentAnimationLinks__11CTimeEventsFUi(CTimeEvents*, int);
 
 CTimeEvents* __ct__11CTimeEventsFP19CAnimationLinksList(CTimeEvents* self, AnimationLinks* list) {
     self->list = list;
@@ -80,7 +80,7 @@ void CTimeEvents::UpdateTimeEvents(EventActor* actor, float delta) {
 
 void CTimeEvents::UpdateAnimationEvents(EventActor* actor, int animation, float start, float end) {
     if (animation != lastAnimation) {
-        fn_800FD460(this, fn_800D4048(actor));
+        SetCurrentAnimationLinks__11CTimeEventsFUi(this, fn_800D4048(actor));
         lastAnimation = animation;
     }
     animationStart = start;
@@ -101,7 +101,7 @@ extern "C" void SetTimeLinksListPtr__11CTimeEventsFv(CTimeEvents* self) {
     }
 }
 
-extern "C" void fn_800FD460(CTimeEvents* self, int animation) {
+extern "C" void SetCurrentAnimationLinks__11CTimeEventsFUi(CTimeEvents* self, int animation) {
     AnimationLinks* list = self->list;
     if (list && list->size()) {
         for (LinkSet** it = list->begin; it != self->list->end; ++it) {

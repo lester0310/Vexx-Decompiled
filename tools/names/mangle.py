@@ -185,6 +185,44 @@ def convert(name):
     raise Unsupported(name)
 
 
+def split(name):
+    """Return (class, method) of a PS2 name. The class is "" for a plain function, None if there is none."""
+    at = name.find("__", 2 if name.startswith("__") else 0)
+    if at < 0:
+        return None, name
+    method, rest = name[:at], name[at + 2:]
+    if rest.startswith("F"):
+        return "", method
+    reader = Reader(rest)
+
+    def part():
+        size = reader.number()
+        text = reader.text[reader.at:reader.at + size]
+        reader.at += size
+        return "%d%s" % (size, text)
+
+    try:
+        if reader.peek() != "Q":
+            return part(), method
+        reader.take()
+        count = int(reader.take())
+        return "Q%d%s" % (count, "".join(part() for _ in range(count))), method
+    except ValueError:
+        return None, name
+
+
+def readable(klass):
+    """6CActor -> CActor, Q25CGame18CLevelCreationInfo -> CGame::CLevelCreationInfo."""
+    reader, out = Reader(klass), []
+    if reader.peek() == "Q":
+        reader.at = 2
+    while reader.peek():
+        size = reader.number()
+        out.append(reader.text[reader.at:reader.at + size])
+        reader.at += size
+    return "::".join(out)
+
+
 def main():
     for name in sys.argv[1:]:
         try:

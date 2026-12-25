@@ -19,7 +19,7 @@ void fn_801F4860(WaterWarp* self) {
         Update__26CWaterWarpFullscreenEffectFv(self);
         const ScreenBitmap* bitmap = reinterpret_cast<const ScreenBitmap*>(fn_8000630C());
         MATERIALS->ActivateMaterial(MATERIALS->defaultMaterial, 0, 0, 0.0f);
-        fn_80011F2C(0x5333333);
+        DRAW_SetMode__FUi(0x5333333);
         if (!self->cameras.empty()) {
             if (lbl_802A7E38 == 1) {
                 if (!fn_801F6988(GetFrameStore(), 1, 0, 0, 0, 1)) return;

@@ -11,7 +11,7 @@ extern const float lbl_802810AC;
 int safe_list_size(const void *list);
 char *fn_80116DA4(char *self);
 void fn_801ACDBC(char *self, struct Vec3 *a, struct Vec3 *b);
-struct Vec3 fn_801171C0(char *current, const struct Vec3 *target, int mode, float rate);
+struct Vec3 LinearVector3Blend__FRC7vector3RC7vector3fi(char *current, const struct Vec3 *target, int mode, float rate);
 inline struct Vec3 inline_fn(char *arg0)
 {
   return *((struct Vec3 *) (arg0 + 0x54C));
@@ -35,7 +35,7 @@ void fn_801ACF0C(char *self)
     c.x = (c.x + b.x) * lbl_802810A8;
     c.y = (c.y + b.y) * lbl_802810A8;
     c.z = (c.z + b.z) * lbl_802810A8;
-    struct Vec3 r = fn_801171C0(self + 0x30C, &c, 1, lbl_802810AC);
+    struct Vec3 r = LinearVector3Blend__FRC7vector3RC7vector3fi(self + 0x30C, &c, 1, lbl_802810AC);
     *((struct Vec3 *) (self + 0x30C)) = r;
   }
 }

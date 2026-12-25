@@ -261,7 +261,7 @@ public:
 
 extern "C" {
 void ENG_GetResolution__FRiRi(int& width, int& height);
-void fn_80011F2C(unsigned int mode);  // DRAW_SetMode
+void DRAW_SetMode__FUi(unsigned int mode);  // DRAW_SetMode
 void fn_80013DC0(int count, const vector3* positions, const color* colors, const vector2* uvs, int, int);
 unsigned int x_strlen__FPCc(const char* text);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float& a, const float& b);
@@ -308,7 +308,7 @@ void CFont::Render(const CLevel* level, int clear) {
         if (_g_pFogManager)
             _g_pFogManager->Disable();
         s_view.Apply();
-        fn_80011F2C(0x05353333);
+        DRAW_SetMode__FUi(0x05353333);
         for (int i = 0; i < lbl_8032082C; i++) {
             const CEntry& entry = (*lbl_80320824)[i];
             const CEntry& next = (*lbl_80320824)[i + 1];
@@ -320,7 +320,7 @@ void CFont::Render(const CLevel* level, int clear) {
                 entry.font->ActualPrint(entry, next.start - entry.start);
             }
         }
-        fn_80011F2C(0x05335335);
+        DRAW_SetMode__FUi(0x05335335);
         s_view.SetViewport(0, 0, width, height);
         s_view.Apply();
     }
@@ -402,13 +402,13 @@ void CFont::ActualPrint(const CEntry& entry, int length) const {
     if (left || top || right || bottom) {
         s_view.SetViewport(left, top, right, bottom);
         s_view.Apply();
-        fn_80011F2C(0x05353333);
+        DRAW_SetMode__FUi(0x05353333);
     } else {
         ENG_GetResolution__FRiRi(right, bottom);
         left = 0;
         s_view.SetViewport(0, 0, right, bottom);
         s_view.Apply();
-        fn_80011F2C(0x05553333);
+        DRAW_SetMode__FUi(0x05553333);
     }
     float start = entry.x;
     float x = start;

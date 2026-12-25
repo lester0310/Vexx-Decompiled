@@ -379,7 +379,7 @@ public:
     CEmit* NewEmitter() __asm__("fn_800A3CE4");
     CEmitSimple* NewEmitterSimple() __asm__("NewEmitter__21CParticleSystemMemoryFv");
     void Delete(CParticle* particle) __asm__("fn_800A42B4");
-    void Delete(CEmit* emitter) __asm__("fn_800A4420");
+    void Delete(CEmit* emitter) __asm__("Delete__21CParticleSystemMemoryFP5CEmit");
     void Delete(CEmitSimple* emitter) __asm__("fn_800A48FC");
     char* GetBuffer() __asm__("fn_800A4660");
     int AddUser(CParticleSystem* system) __asm__("fn_800A4734");
@@ -478,9 +478,9 @@ public:
         return static_cast<unsigned int>(reinterpret_cast<char*>(sortEnd) - reinterpret_cast<char*>(sortArray)) /
                sizeof(SortEntry);
     }
-    void Clear() __asm__("fn_800A49EC");
-    void Render3DParticles() __asm__("fn_800A5220");
-    void SortParticleRenderTable(const Vector3& view, int method) __asm__("fn_800A5728");
+    void Clear() __asm__("Clear__20CRenderParticleTableFv");
+    void Render3DParticles() __asm__("Render3DParticles__20CRenderParticleTableFv");
+    void SortParticleRenderTable(const Vector3& view, int method) __asm__("SortParticleRenderTable__20CRenderParticleTableFRC7vector3i");
 };
 
 // The parts of the level and camera that are used here.

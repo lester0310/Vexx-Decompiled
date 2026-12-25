@@ -7,7 +7,7 @@ void fn_80130308(void* self, float t);
 int ScreenWidth__5CGameCFv(void*);
 int ScreenHeight__5CGameCFv(void*);
 float x_cos__Ff(float);
-void fn_8013011C(void* self);
+void Render__13CScreenSpriteFv(void* self);
 
 static inline float CosLerp(float a, float b, float t) {
     float c = x_cos__Ff(t * 3.14159265f);
@@ -48,7 +48,7 @@ void fn_8015D264(char* self) {
         char* vt = *(char**)(self + 76);
         (*(void (**)(void*, float, float))(vt + 44))(self + *(short*)(vt + 40), 0.0f, pos - 0.21f);
     }
-    fn_8013011C(self);
+    Render__13CScreenSpriteFv(self);
 
     float pos2 = CosLerp(0.0f, 0.26f, t);
     {
@@ -59,6 +59,6 @@ void fn_8015D264(char* self) {
         char* vt = *(char**)(self + 76);
         (*(void (**)(void*, float, float))(vt + 44))(self + *(short*)(vt + 40), 0.0f, lbl_802755A0 - pos2);
     }
-    fn_8013011C(self);
+    Render__13CScreenSpriteFv(self);
 }
 }

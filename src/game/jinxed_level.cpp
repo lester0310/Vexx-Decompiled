@@ -191,9 +191,9 @@ int x_printf__FPCce(const char*, ...);
 const int& fn_80225DFC(const int&, const int&);  // x_min
 void fn_80050780(CLevel*);                       // CLevel::EnableParticleSystem
 void SetMemory__15CParticleSystemFP21CParticleSystemMemory(void*, int);
-void fn_800488C0(CLevel*);         // CLevel::Setup
+void Setup__6CLevelFv(CLevel*);         // CLevel::Setup
 void fn_8004A414(CLevel*, float);  // CLevel::Update
-void fn_80047F90(CLevel*, int);    // CLevel::Reload
+void Reload__6CLevelFv(CLevel*, int);    // CLevel::Reload
 char* GetDataFileName__5CGameCFPCcPc(CGame*, const char* name, char* path);
 void* AddTypeInfoFromFile__14CActorTypeListFPCc(CActorTypeList*, const char* path);
 void AddReference__14CActorTypeInfoCFPC6CLevel(void*, CLevel*);
@@ -205,12 +205,12 @@ int LogWarning__5CGameFPCce(CGame*, const char*, ...);
 CConstDeepIterator FirstActorByName__10CActorTreeCFPCc(const CActorTree*, const char*, ...);
 void __pp__Q210CActorTree18CConstDeepIteratorFv(CConstDeepIterator*);
 void fn_80050C3C(CLevel*, CActor*);  // CLevel::SetMicrophone
-int fn_80051B6C(CLevel*, float, float, float, float, float, float, float, float, const vector3&, CActor*);
+int ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(CLevel*, float, float, float, float, float, float, float, float, const vector3&, CActor*);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
 void CLevelEntryTask__Execute(CLevelEntryTasks*, CLevel*);
 void* fn_8015637C(CJinxedGame*);  // CJinxedGame::GameHistory
-void fn_80043B9C(CGame*, int item, int value, int, int, int, void*);
-void fn_80051D20(CLevel*, short link, CActor*, const void*);  // CLevel::TriggerLinks
+void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, int item, int value, int, int, int, void*);
+void TriggerLinks__6CLevelFsP6CActorPCv(CLevel*, short link, CActor*, const void*);  // CLevel::TriggerLinks
 void fn_801591F0(CWorldActor*, CLevel*);
 CActor* fn_8015936C(CWorldActor*);
 void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
@@ -409,7 +409,7 @@ void Setup__12CJinxedLevelFv(CJinxedLevel* self) {
     if (self->properties.flags & LEVEL_WORLD) {
         Color color(0.0f, 0.0f, 0.0f, 1.0f);
         if (self->flash) color.Set(self->flash->color);
-        fn_80051B6C(self, color.r, color.g, color.b, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f,
+        ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(self, color.r, color.g, color.b, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f,
                     vector3(0.0f, 0.0f, 0.0f), 0);
         CActor* administrator = CreateActor__6CLevelCFPCcPCc(self, "Admin", lbl_80273E14);
         self->administrator.link(administrator);
@@ -418,7 +418,7 @@ void Setup__12CJinxedLevelFv(CJinxedLevel* self) {
         else
             AddActor__6CLevelFP6CActorP6CActor(self, administrator, 0);
     }
-    fn_800488C0(self);
+    Setup__6CLevelFv(self);
     if (game->levelEntryTasks) CLevelEntryTask__Execute(game->levelEntryTasks, self);
     if (self->Flags() & LEVEL_FRONT_END) {
         CConstDeepIterator actor(self->actors->count ? self->actors->first : 0);
@@ -440,18 +440,18 @@ void fn_801576BC(CJinxedLevel* self, float dt) {
         if (world) {
             struct History { char unknown0[20]; short id; };
             int item = (static_cast<History*>(fn_8015637C(_g_JinxedGame))->id << 16) | 52;
-            fn_80043B9C(_g_JinxedGame, item, world, 0, 0, 1, self);
+            SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_JinxedGame, item, world, 0, 0, 1, self);
         }
         if (self->updates > 1 && Player__6CLevelCFi(self, 0)) {
             int trigger = 512;
-            fn_80051D20(self, 28, 0, &trigger);
+            TriggerLinks__6CLevelFsP6CActorPCv(self, 28, 0, &trigger);
             self->playerEntered = 1;
             if ((self->Flags() & LEVEL_WORLD) && !(self->Flags() & LEVEL_FREE_CAMERA))
                 fn_801591F0(_g_JinxedGame->worldActor, self);
         }
     } else if (!self->cameraEntered && self->updates > 2 && Player__6CLevelCFi(self, 0) && Camera__6CLevelCFi(self, 0)) {
         int trigger = 1024;
-        fn_80051D20(self, 28, 0, &trigger);
+        TriggerLinks__6CLevelFsP6CActorPCv(self, 28, 0, &trigger);
         if (!Microphone__6CLevelCFi(self, 0)) SetupMicrophone(self);
         self->cameraEntered = 1;
     }
@@ -559,7 +559,7 @@ void fn_80157FA8(CJinxedLevel* self, int argument) {
     CActor* actor = fn_8015936C(_g_JinxedGame->worldActor);
     if (actor && actor->level == self) RemoveActor__6CLevelFP6CActor(self, actor);
     ResetState(self);
-    fn_80047F90(self, argument);
+    Reload__6CLevelFv(self, argument);
 }
 
 // CJinxedLevel::SetupMicrophone

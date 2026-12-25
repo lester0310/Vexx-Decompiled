@@ -53,18 +53,18 @@ struct RecoveryLevelArray { void* spare; char** begin; char** end; int size() co
 struct RecoveryGameLevels { char pad[8]; RecoveryLevelArray active; inline RecoveryLevelArray* levels() { return &active; } };
 struct RecoveryGamePending { char pad[24]; RecoveryLevelArray pending; inline RecoveryLevelArray* levels() { return &pending; } };
 extern "C" { extern char lbl_803038D8[]; int fn_800AD684(void*, int, int, int, int); int fn_800AD688(void*, int); }
-extern "C" { int fn_80043CC8(char*, void*); int fn_80046314(void*, void*, int); int fn_80046600(void*, void*, int); void fn_80043E58(char*, void*, int, int); }
+extern "C" { int fn_80043CC8(char*, void*); int Set__10CHistoriesFUiiii(void*, void*, int); int Add__10CHistoriesFUii(void*, void*, int); void fn_80043E58(char*, void*, int, int); }
 extern "C" { int x_strlen__FPCc(const char*); int compare__Q25x_std6stringCFPCc(void*, const char*); void x_to_lower__Q25x_std6stringFv(void*); extern char lbl_80259668[], lbl_80259344[]; }
 extern "C" { extern char lbl_80259618[]; char* platform_initial_game_filename(void*, void*); int x_printf__FPCce(const char*, ...); }
 extern "C" { extern float lbl_80259B80, lbl_80259704; struct TimeSettings { int field0; float timeScale; int field8; }; extern TimeSettings lbl_8030A8B0; }
 extern "C" { extern char* lbl_802A4A1C; void* __ct__10CHistoriesFPCc(void*, char*); void __dt__10CHistoriesFv(void*, int); }
-extern "C" { void platform_level_standby(void*, int); void fn_80051D20(void*, int, int, void*); }
+extern "C" { void platform_level_standby(void*, int); void TriggerLinks__6CLevelFsP6CActorPCv(void*, int, int, void*); }
 extern "C" { extern char platform_full_name[]; }
 extern "C" { void* platform_navlink_ctor(void*); }
 extern "C" { void* __ct__Q25x_std6stringFPCc(void*, const char*); }
 extern "C" { int NormalizePath__5CGameFRQ25x_std6string(char**); }
 struct RecoveredSafePointer { void* p; operator bool() const { return p != 0; } };
-extern "C" { void fn_80046CEC(void*); int fn_8004671C(void*, void*); int fn_80046F40(void*); }
+extern "C" { void fn_80046CEC(void*); int Value__10CHistoriesFUi(void*, void*); int TotalSavedItems__10CHistoriesFv(void*); }
 extern "C" { char* x_data__Q25x_std6stringFv(void*); void x_resize__Q25x_std6stringFUi(void*, unsigned int); }
 extern "C" { void ENG_GetResolution__FRiRi(int&, int&); void fn_800831D8(void*); void fn_8008317C(void*); }
 extern "C" { extern char lbl_80259694[]; }
@@ -214,7 +214,7 @@ void fn_80159AB4();
 void platform_system_install();
 void fn_800862C4();
 void platform_profiler_install();
-void fn_800AC4C8(int, int);
+void Install__21CResourceCacheManagerFii(int, int);
 void fn_800AA2E4();
 void fn_800ABCD0();
 void fn_800AD340();
@@ -228,7 +228,7 @@ void fn_801387C8();
 void fn_8013882C();
 void fn_800AD6B8(void*, void (*)(), void (*)());
 void fn_800AD6B4(void*, int, int);
-void fn_8008609C();
+void Update__13CInputManagerFv();
 void fn_80201F9C();
 void fn_80041BB0(char*);
 void fn_800AD6B0(void*, int, int, int, int, int);
@@ -242,7 +242,7 @@ void Remove__5CFontFv();
 void platform_profiler_remove();
 void fn_800862E4();
 void fn_80201F40();
-void fn_800AC584();
+void Remove__21CResourceCacheManagerFv();
 void fn_800AA330();
 void fn_800ABD10();
 void fn_800ACEA4();
@@ -265,7 +265,7 @@ int QuagMain__FiPPc(int, char**) {
     platform_system_install();
     fn_800862C4();
     platform_profiler_install();
-    fn_800AC4C8(0, 0);
+    Install__21CResourceCacheManagerFii(0, 0);
     fn_800AA2E4();
     fn_800ABCD0();
     fn_800AD340();
@@ -283,7 +283,7 @@ int QuagMain__FiPPc(int, char**) {
     fn_800AD6B8(lbl_803038D8, fn_801387C8, fn_8013882C);
     fn_800AD6B4(lbl_803038D8, 1, 0);
     while (!lbl_802A4A10) {
-        fn_8008609C();
+        Update__13CInputManagerFv();
         fn_80201F9C();
         fn_80041BB0(_g_Game);
         fn_800AD6B4(lbl_803038D8, 1, 0);
@@ -311,7 +311,7 @@ int QuagMain__FiPPc(int, char**) {
     platform_profiler_remove();
     fn_800862E4();
     fn_80201F40();
-    fn_800AC584();
+    Remove__21CResourceCacheManagerFv();
     fn_800AA330();
     fn_800ABD10();
     fn_800ACEA4();
@@ -368,7 +368,7 @@ void fn_80222928(void*, int);
 void fn_80222894(void*, int);
 void __dt__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__Fv(void*, int);
 void* __ct__9CHostInfoFv(void*);
-void* fn_80044778(void*);
+void* __ct__16CGameControllersFv(void*);
 void* fn_80082FCC(void*);
 void* platform_fonts_ctor(void*);
 void* __ct__19CIndexedStringGroupFv(void*);
@@ -440,7 +440,7 @@ GameLayout* __ct__5CGameFPCc(GameLayout* self, const char* title) {
     void* host = __ct__9CHostInfoFv(__nw__FUi(20));
     if (self->host) __dt__9CHostInfoFv(self->host, 3);
     self->host = (char*)host;
-    void* input = fn_80044778(__nw__FUi(28));
+    void* input = __ct__16CGameControllersFv(__nw__FUi(28));
     __builtin_delete(self->input);
     self->input = input;
     __as__Q25x_std6stringFPCc(&self->title, title);
@@ -553,7 +553,7 @@ inline void notifyLevelActor(char* actor) {
 inline void sendStandby(char* level) {
     platform_level_standby(level, 1);
     int event = 128;
-    fn_80051D20(level, 28, 0, &event);
+    TriggerLinks__6CLevelFsP6CActorPCv(level, 28, 0, &event);
 }
 char* fn_80040440(char* self, const char* name, int, int callbacks, char* actor, int flags) {
     char* level = (char*)fn_80042B44((RecoveryGamePending*)self, name);
@@ -625,7 +625,7 @@ int fn_800405DC(RecoveryGameLevels* object, const char* name) {
                 if (!level[850]) {
                     platform_level_standby(level, 1);
                     event.code = 128;
-                    fn_80051D20(level, 28, 0, &event);
+                    TriggerLinks__6CLevelFsP6CActorPCv(level, 28, 0, &event);
                 }
                 found = 1;
             }
@@ -785,7 +785,7 @@ char* fn_80040870(char* self, const LevelCreationInfo* info) {
 }
 
 extern "C" {
-// 0x80040C64 (1656 bytes): fn_80040C64
+// 0x80040C64 (1656 bytes): Load__5CGameFPCc
 inline void copyPendingName(void* src, void* dst) {
     __as__Q25x_std6stringFRCQ25x_std6string(dst, src);
 }
@@ -837,7 +837,7 @@ extern const char lbl_802594B8[], lbl_80259500[], lbl_80259534[];
 inline int driveLetter(int c) {
     return (c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z');
 }
-int fn_80040C64(void* object, const char* filename) {
+int Load__5CGameFPCc(void* object, const char* filename) {
     struct StartLevel { short offset, pad; const char* (*call)(void*); };
     GameLayout* game = (GameLayout*)object;
     char* self = (char*)object;
@@ -921,15 +921,15 @@ int fn_80040C64(void* object, const char* filename) {
 }
 
 extern "C" {
-// 0x800412DC (496 bytes): fn_800412DC
+// 0x800412DC (496 bytes): Begin__5CGameFP13CGameSettings
 char* __ct__13CGameSettingsFv(void*);
 void fn_80126744(void*, int, int);
 void Clear__19CIndexedStringGroupFv(void*);
 void FinishInitialization__16CMaterialManagerFv(void*);
 void fn_80124484(void*, const char*);
-void fn_80043AF0(char*);
+void InitializeHistory__5CGameFv(char*);
 void fn_80082CC0(void*, const char*);
-void fn_80045844(void*, const char*, int, int, int);
+void MountTree__16CTreeFileManagerFPCcbUi(void*, const char*, int, int, int);
 void fn_8007EC58(void*, const char*);
 void fn_8007EBA8(void*, const char*);
 void fn_8007EC34(void*, const char*);
@@ -938,7 +938,7 @@ char* DataFileName__5CGameCFPCc(void*, const char*);
 extern int lbl_8030A96C[];  // options object, 2 fields
 extern const char lbl_8025957C[], lbl_80259598[], lbl_802595B4[];
 extern const char lbl_802595CC[], lbl_802595E4[], lbl_802595FC[];
-void fn_800412DC(char* self, char* config) {
+void Begin__5CGameFP13CGameSettings(char* self, char* config) {
     if (!config) config = __ct__13CGameSettingsFv(__nw__FUi(112));
     char* old = ((GameLayout*)self)->config;
     if (old) {
@@ -958,12 +958,12 @@ void fn_800412DC(char* self, char* config) {
         FinishInitialization__16CMaterialManagerFv(_g_pMaterialManager);
         fn_80124484(((GameLayout*)self)->fonts, lbl_8025957C);
     }
-    fn_80043AF0(self);
+    InitializeHistory__5CGameFv(self);
     fn_80082CC0(((GameLayout*)self)->language, lbl_80259598);
     fn_8008317C(((GameLayout*)self)->language);
     if (!self[226]) {
         if (!lbl_8030A96C[1]) {
-            fn_80045844(((GameLayout*)self)->files, DataFileName__5CGameCFPCc(self, lbl_802595B4), 0, 0, 0);
+            MountTree__16CTreeFileManagerFPCcbUi(((GameLayout*)self)->files, DataFileName__5CGameCFPCc(self, lbl_802595B4), 0, 0, 0);
             fn_8007EC58(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, lbl_802595CC));
             fn_8007EBA8(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, lbl_802595E4));
             fn_8007EC34(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, lbl_802595B4));
@@ -1058,12 +1058,12 @@ inline void releaseLevel(void* game, void* object, int materials, int flush, int
     if (sound) fn_8007ED84(((GameLayout*)self)->sound);
 }
 void fn_80051134(void*);
-int fn_80051F54(void*);
+int IsEmpty__6CLevelCFv(void*);
 void fn_800416C0(RecoveryGameLevels* self) {
     for (int i = self->levels()->size() - 1; i >= 0; --i) {
         char* level = self->levels()->at(i);
         fn_80051134(level);
-        if (fn_80051F54(level)) {
+        if (IsEmpty__6CLevelCFv(level)) {
             int state = ((LevelLayout*)level)->state;
             int ready = 0;
             if (!state) ready = 1;
@@ -1080,7 +1080,7 @@ void fn_800416C0(RecoveryGameLevels* self) {
 }
 
 extern "C" {
-// 0x800417F8 (952 bytes): fn_800417F8
+// 0x800417F8 (952 bytes): Update__5CGameFf
 extern int lbl_8030A9B4;
 extern char lbl_8031FB30[], lbl_803038D8[];
 char* Player__6CLevelCFi(char*, int);
@@ -1092,7 +1092,7 @@ void Tick__13CSoundManagerFv(void*);
 void fn_80044618(void*, float);
 int fn_801387C0();
 void fn_800AD6BC(void*, int);
-void fn_800846D0(void*);
+void Update__18CMemoryUnitManagerFv(void*);
 void fn_80050F80(void*);
 void Update__14CActorTypeListFv(void*);
 void fn_800441E8(void*);
@@ -1112,7 +1112,7 @@ inline int inputPressed(int* input) {
     return pressed;
 }
 void __ct__Q25x_std6stringFRCQ25x_std6string(void*, const void*);
-void fn_800417F8(char* self, float delta) {
+void Update__5CGameFf(char* self, float delta) {
     struct Slot { short offset, pad; void (*call)(void*); };
     struct Action { short offset, pad; void (*call)(void*, int); };
     struct Update { short offset, pad; void (*call)(void*, float); };
@@ -1143,7 +1143,7 @@ void fn_800417F8(char* self, float delta) {
             __as__Q25x_std6stringFPCc(&((GameLayout*)self)->creation.file, lbl_80259344);
             fn_80040870(self, &info);
         }
-        fn_800846D0(((GameLayout*)self)->memory);
+        Update__18CMemoryUnitManagerFv(((GameLayout*)self)->memory);
         int allow = 1;
         for (int i = game->levels()->size() - 1; i >= 0; --i) {
             char* level = game->levels()->at(i);
@@ -1282,12 +1282,12 @@ void fn_80041FF8(char* self, const char* name) {
 }
 
 extern "C" {
-// 0x80042150 (396 bytes): fn_80042150
+// 0x80042150 (396 bytes): Render__5CGameFv
 extern char* _g_pFogManager;
 extern const float lbl_80259660, lbl_80259664;
 void fn_800056FC(int, float);
 void Render__5CFontFPC6CLeveli(void*, int);
-void fn_80042150(char* self) {
+void Render__5CGameFv(char* self) {
     struct Slot { short offset, pad; void (*call)(void*); };
     if (self[224]) {
         Slot* table = (Slot*)((GameLayout*)self)->vtable;
@@ -1453,8 +1453,8 @@ int fn_800427FC(char* self, unsigned flags) {
 }
 
 extern "C" {
-// 0x800429B0 (152 bytes): fn_800429B0
-void fn_800429B0(RecoveryGameLevels* self) { int event[2]; int* payload=event; unsigned i=0; fn_8005E3D4(payload); for (; i<(unsigned)self->levels()->size(); ++i) { char* level=self->levels()->at(i); if (!level[849]) fn_80051D20(level,19,0,payload); } }
+// 0x800429B0 (152 bytes): HandleChangeInConnectedControllers__5CGameFUiUi
+void HandleChangeInConnectedControllers__5CGameFUiUi(RecoveryGameLevels* self) { int event[2]; int* payload=event; unsigned i=0; fn_8005E3D4(payload); for (; i<(unsigned)self->levels()->size(); ++i) { char* level=self->levels()->at(i); if (!level[849]) TriggerLinks__6CLevelFsP6CActorPCv(level,19,0,payload); } }
 }
 
 extern "C" {
@@ -1483,15 +1483,15 @@ void NarrateLink__5CGameFP6CActorPCce(void*, ...) {
 }
 
 extern "C" {
-// 0x80042B34 (8 bytes): fn_80042B34
-int fn_80042B34() {
+// 0x80042B34 (8 bytes): LevelSelectFontName__5CGameCFv
+int LevelSelectFontName__5CGameCFv() {
     return 0;
 }
 }
 
 extern "C" {
-// 0x80042B3C (8 bytes): fn_80042B3C
-int fn_80042B3C() {
+// 0x80042B3C (8 bytes): DefaultSoundUpdateDistance__5CGameCFv
+int DefaultSoundUpdateDistance__5CGameCFv() {
     return 0;
 }
 }
@@ -1502,22 +1502,22 @@ void* fn_80042B44(RecoveryGamePending* self, const char* name) { for (unsigned i
 }
 
 extern "C" {
-// 0x80042BDC (220 bytes): fn_80042BDC
-int fn_80042BDC(RecoveryGamePending* self, int mask1, int mask2) { int found=0; char** it=self->levels()->begin; while (it<self->levels()->end) { char* level=*it; bool matches=(!mask1 || (((LevelLayout*)level)->flags&mask1)) && (!mask2 || (((LevelLayout*)level)->flags2&mask2)); if (matches) { it=fn_80222A28(self->levels(),it); found=1; fn_80043048(self,level,1,1,0); } else ++it; } return found; }
+// 0x80042BDC (220 bytes): DeleteStandbyLevels__5CGameFUiUi
+int DeleteStandbyLevels__5CGameFUiUi(RecoveryGamePending* self, int mask1, int mask2) { int found=0; char** it=self->levels()->begin; while (it<self->levels()->end) { char* level=*it; bool matches=(!mask1 || (((LevelLayout*)level)->flags&mask1)) && (!mask2 || (((LevelLayout*)level)->flags2&mask2)); if (matches) { it=fn_80222A28(self->levels(),it); found=1; fn_80043048(self,level,1,1,0); } else ++it; } return found; }
 }
 
 extern "C" {
-// 0x80042CB8 (172 bytes): fn_80042CB8
-int fn_80042CB8(RecoveryGamePending* self, const char* name) { int found=0; RecoveryLevelArray* v=self->levels(); char** it=v->begin; while (!found && it<self->levels()->end) { char* level=*it; if (x_strcmp__FPCcT0(((LevelLayout*)level)->filename,name)==0) { it=fn_80222A28(self->levels(),it); found=1; fn_80043048(self,level,1,1,0); } else ++it; } return found; }
+// 0x80042CB8 (172 bytes): DeleteStandbyLevel__5CGameFPCc
+int DeleteStandbyLevel__5CGameFPCc(RecoveryGamePending* self, const char* name) { int found=0; RecoveryLevelArray* v=self->levels(); char** it=v->begin; while (!found && it<self->levels()->end) { char* level=*it; if (x_strcmp__FPCcT0(((LevelLayout*)level)->filename,name)==0) { it=fn_80222A28(self->levels(),it); found=1; fn_80043048(self,level,1,1,0); } else ++it; } return found; }
 }
 
 extern "C" {
-// 0x80042D64 (224 bytes): fn_80042D64
-int fn_80042D64(RecoveryGameLevels* self, int mask1, int mask2) { int found=0; for (char** it=self->levels()->begin; it!=self->levels()->end; ++it) { char* level=*it; bool matches=(!level[849] && (!mask1 || (((LevelLayout*)level)->flags&mask1)) && (!mask2 || (((LevelLayout*)level)->flags2&mask2))); if (matches) { platform_level_standby(level,1); found=1; int event=128; fn_80051D20(level,28,0,&event); } } return found; }
+// 0x80042D64 (224 bytes): MoveLevelsToStandby__5CGameFUiUi
+int MoveLevelsToStandby__5CGameFUiUi(RecoveryGameLevels* self, int mask1, int mask2) { int found=0; for (char** it=self->levels()->begin; it!=self->levels()->end; ++it) { char* level=*it; bool matches=(!level[849] && (!mask1 || (((LevelLayout*)level)->flags&mask1)) && (!mask2 || (((LevelLayout*)level)->flags2&mask2))); if (matches) { platform_level_standby(level,1); found=1; int event=128; TriggerLinks__6CLevelFsP6CActorPCv(level,28,0,&event); } } return found; }
 }
 
 // 0x80042E44 (104 bytes): CGame::MoveLevelToStandby
-void CGame::MoveLevelToStandby(void* level) { char* p = (char*)level; if (!p[849] && !p[850]) { platform_level_standby(level, 1); int event = 128; fn_80051D20(level, 28, 0, &event); } }
+void CGame::MoveLevelToStandby(void* level) { char* p = (char*)level; if (!p[849] && !p[850]) { platform_level_standby(level, 1); int event = 128; TriggerLinks__6CLevelFsP6CActorPCv(level, 28, 0, &event); } }
 
 extern "C" {
 // 0x80042EAC (8 bytes): fn_80042EAC
@@ -1558,7 +1558,7 @@ void CPortalManager::Initialize() {
 }
 
 // 0x80042FEC (92 bytes): CGame::InitializeFileSystem
-void CGame::InitializeFileSystem() { char* self = (char*)this; while (!fn_80040C64(this, platform_initial_game_filename(((GameLayout*)self)->host, ((GameLayout*)self)->title))) x_printf__FPCce(lbl_80259618); }
+void CGame::InitializeFileSystem() { char* self = (char*)this; while (!Load__5CGameFPCc(this, platform_initial_game_filename(((GameLayout*)self)->host, ((GameLayout*)self)->title))) x_printf__FPCce(lbl_80259618); }
 
 extern "C" {
 // 0x80043048 (204 bytes): fn_80043048
@@ -1585,8 +1585,8 @@ void fn_80043114(void*) {
 }
 
 extern "C" {
-// 0x80043160 (76 bytes): fn_80043160
-float fn_80043160(float x) { float upper = lbl_80259B80 * lbl_8030A8B0.timeScale; float lower = lbl_80259704; float result; if (x <= lower) result = lower; else if (x >= upper) result = upper; else result = x; return result; }
+// 0x80043160 (76 bytes): AdjustedUpdateTime__5CGameCFf
+float AdjustedUpdateTime__5CGameCFf(float x) { float upper = lbl_80259B80 * lbl_8030A8B0.timeScale; float lower = lbl_80259704; float result; if (x <= lower) result = lower; else if (x >= upper) result = upper; else result = x; return result; }
 }
 
 // 0x800431AC (4 bytes): CGame::UpdateFakeJoystickInputs
@@ -1600,15 +1600,15 @@ void VRAM_NewVramChain(void*, float) {
 }
 
 extern "C" {
-// 0x800431B4 (8 bytes): fn_800431B4
-int fn_800431B4() {
+// 0x800431B4 (8 bytes): ShadowMaterial__5CGameCFi
+int ShadowMaterial__5CGameCFi() {
     return -1;
 }
 }
 
 extern "C" {
-// 0x800431BC (8 bytes): fn_800431BC
-int fn_800431BC() {
+// 0x800431BC (8 bytes): ShadowMesh__5CGameCFi
+int ShadowMesh__5CGameCFi() {
     return 0;
 }
 }
@@ -1638,8 +1638,8 @@ void ChangeToDataFileName__5CGameCFRQ25x_std6string(void* self, char** str) { ch
 void* CGame::PushLevel(void* level, int dead, int others) { char* self=(char*)this; if (!level) { struct VSlot { short offset; short pad; void* (*call)(void*,int); }; VSlot* table=(VSlot*)((GameLayout*)self)->vtable; level=table[20].call(self+table[20].offset,0); } fn_802229B8(self+8,&level); platform_level_set_dead(level,dead); SetAllowsOthersToUpdate__6CLevelFi(level,others); fn_80050268(level,0); platform_level_standby(level,0); GameLayout::Timer empty={0,0}; ((GameLayout*)self)->timer=empty; return level; }
 
 extern "C" {
-// 0x800433D8 (4 bytes): fn_800433D8
-void fn_800433D8() {
+// 0x800433D8 (4 bytes): HandleNewLevel__5CGameFR6CLeveli
+void HandleNewLevel__5CGameFR6CLeveli() {
 }
 }
 
@@ -1662,8 +1662,8 @@ void fn_800434BC(RecoveryGameLevels* self, void* skip) { for (unsigned int i=0; 
 }
 
 extern "C" {
-// 0x80043540 (4 bytes): fn_80043540
-void fn_80043540() {
+// 0x80043540 (4 bytes): Print__5CGameCFPCcii
+void Print__5CGameCFPCcii() {
 }
 }
 
@@ -1683,28 +1683,28 @@ void fn_8004358C(void*, void* p) { fn_800578E8(p); }
 }
 
 extern "C" {
-// 0x800435B0 (4 bytes): fn_800435B0
-void fn_800435B0() {
+// 0x800435B0 (4 bytes): GetLightingParameters__5CGameCFR19CLightingParameters
+void GetLightingParameters__5CGameCFR19CLightingParameters() {
 }
 }
 
 extern "C" {
-// 0x800435B4 (56 bytes): fn_800435B4
-void* fn_800435B4(void*, void* value) {
+// 0x800435B4 (56 bytes): CreateMaterial__5CGameFPCc
+void* CreateMaterial__5CGameFPCc(void*, void* value) {
     return __ct__9CMaterialFPCc(__nw__19CGameClassAllocatorUi(48), value);
 }
 }
 
 extern "C" {
-// 0x800435EC (40 bytes): fn_800435EC
-void* fn_800435EC() {
+// 0x800435EC (40 bytes): CreateActorModeDetails__5CGameCFv
+void* CreateActorModeDetails__5CGameCFv() {
     return fn_800D92B4(fn_800D9314(20));
 }
 }
 
 extern "C" {
-// 0x80043614 (80 bytes): fn_80043614
-void* fn_80043614(void*, void* a) {
+// 0x80043614 (80 bytes): CreateLevel__5CGameFPCc
+void* CreateLevel__5CGameFPCc(void*, void* a) {
     int n = x_TotalAllocatedBlocks__Fv(); void* p = __ct__6CLevelFPCc(__nw__FUi(864), a); fn_8005263C(p, n); return p;
 }
 }
@@ -1752,8 +1752,8 @@ int NormalizePath__5CGameFRQ25x_std6string(char** str) {
 }
 
 extern "C" {
-// 0x800437CC (124 bytes): fn_800437CC
-void fn_800437CC(char** str) {
+// 0x800437CC (124 bytes): RemovePathLead__5CGameFRQ25x_std6string
+void RemovePathLead__5CGameFRQ25x_std6string(char** str) {
     fn_80042604(str);
     if (*(int*)(*str - 8)) {
         char* p = x_data__Q25x_std6stringFv(str);
@@ -1787,41 +1787,41 @@ void* fn_80043970(char* self, int id) { RecoveryLevelArray* active = ((RecoveryG
 }
 
 extern "C" {
-// 0x80043A28 (40 bytes): fn_80043A28
-void* fn_80043A28() {
+// 0x80043A28 (40 bytes): CreatePath__5CGameCFv
+void* CreatePath__5CGameCFv() {
     return __ct__9CPathNodeFv(__nw__19CGameClassAllocatorUi(72));
 }
 }
 
 extern "C" {
-// 0x80043A50 (40 bytes): fn_80043A50
-void* fn_80043A50() {
+// 0x80043A50 (40 bytes): CreatePathNode__5CGameCFv
+void* CreatePathNode__5CGameCFv() {
     return fn_80079B30(__nw__19CGameClassAllocatorUi(172));
 }
 }
 
 extern "C" {
-// 0x80043A78 (40 bytes): fn_80043A78
-void* fn_80043A78() {
+// 0x80043A78 (40 bytes): CreateNavigationNode__5CGameCFv
+void* CreateNavigationNode__5CGameCFv() {
     return __ct__8CNavNodeFv(__nw__19CGameClassAllocatorUi(112));
 }
 }
 
 extern "C" {
-// 0x80043AA0 (40 bytes): fn_80043AA0
-void* fn_80043AA0() { return platform_navlink_ctor(__nw__19CGameClassAllocatorUi(36)); }
+// 0x80043AA0 (40 bytes): CreateNavigationLink__5CGameCFv
+void* CreateNavigationLink__5CGameCFv() { return platform_navlink_ctor(__nw__19CGameClassAllocatorUi(36)); }
 }
 
 extern "C" {
-// 0x80043AC8 (40 bytes): fn_80043AC8
-void* fn_80043AC8() {
+// 0x80043AC8 (40 bytes): CreateNavigationData__5CGameCFv
+void* CreateNavigationData__5CGameCFv() {
     return __ct__8CNavDataFv(__nw__FUi(92));
 }
 }
 
 extern "C" {
-// 0x80043AF0 (108 bytes): fn_80043AF0
-void fn_80043AF0(char* self) { GetDataFileName__5CGameCFPCcPc(self, lbl_802A4A1C, platform_full_name); char* filename = platform_full_name; void* mem = __nw__FUi(20); void* value = __ct__10CHistoriesFPCc(mem, filename); void** slot = &((GameLayout*)self)->resource; if (*slot) __dt__10CHistoriesFv(*slot, 3); *slot = value; }
+// 0x80043AF0 (108 bytes): InitializeHistory__5CGameFv
+void InitializeHistory__5CGameFv(char* self) { GetDataFileName__5CGameCFPCcPc(self, lbl_802A4A1C, platform_full_name); char* filename = platform_full_name; void* mem = __nw__FUi(20); void* value = __ct__10CHistoriesFPCc(mem, filename); void** slot = &((GameLayout*)self)->resource; if (*slot) __dt__10CHistoriesFv(*slot, 3); *slot = value; }
 }
 
 // 0x80043B5C (60 bytes): CGame::ResetHistories
@@ -1834,23 +1834,23 @@ void fn_80043B98() {
 }
 
 extern "C" {
-// 0x80043B9C (140 bytes): fn_80043B9C
-void fn_80043B9C(char* self, void* name, int value, int, int, int enabled, int arg) { RecoveredSafePointer* manager = &((GameLayout*)self)->histories; if (*manager && name && fn_80046314(manager->p, name, value) && enabled) fn_80043E58(self, name, value, arg); }
+// 0x80043B9C (140 bytes): SetHistoryItem__5CGameFUiiiiiP6CLevel
+void SetHistoryItem__5CGameFUiiiiiP6CLevel(char* self, void* name, int value, int, int, int enabled, int arg) { RecoveredSafePointer* manager = &((GameLayout*)self)->histories; if (*manager && name && Set__10CHistoriesFUiiii(manager->p, name, value) && enabled) fn_80043E58(self, name, value, arg); }
 }
 
 extern "C" {
-// 0x80043C28 (160 bytes): fn_80043C28
-void fn_80043C28(char* self, void* name, int value, int enabled, int arg) { RecoveredSafePointer* manager = &((GameLayout*)self)->histories; if (*manager && name) { int result = fn_80043CC8(self, name) + value; if (fn_80046600(manager->p, name, value) && enabled) fn_80043E58(self, name, result, arg); } }
+// 0x80043C28 (160 bytes): AddToHistoryItem__5CGameFUiiiP6CLevel
+void AddToHistoryItem__5CGameFUiiiP6CLevel(char* self, void* name, int value, int enabled, int arg) { RecoveredSafePointer* manager = &((GameLayout*)self)->histories; if (*manager && name) { int result = fn_80043CC8(self, name) + value; if (Add__10CHistoriesFUii(manager->p, name, value) && enabled) fn_80043E58(self, name, result, arg); } }
 }
 
 extern "C" {
 // 0x80043CC8 (68 bytes): fn_80043CC8
-int fn_80043CC8(char* self, void* a) { RecoveredSafePointer* p = &((GameLayout*)self)->histories; return *p ? fn_8004671C(p->p, a) : 0; }
+int fn_80043CC8(char* self, void* a) { RecoveredSafePointer* p = &((GameLayout*)self)->histories; return *p ? Value__10CHistoriesFUi(p->p, a) : 0; }
 }
 
 extern "C" {
 // 0x80043D0C (72 bytes): fn_80043D0C
-int fn_80043D0C(char* self) { RecoveredSafePointer* p = &((GameLayout*)self)->histories; int result = 0; if (*p) result = fn_80046F40(p->p); return result; }
+int fn_80043D0C(char* self) { RecoveredSafePointer* p = &((GameLayout*)self)->histories; int result = 0; if (*p) result = TotalSavedItems__10CHistoriesFv(p->p); return result; }
 }
 
 extern "C" {
@@ -1859,14 +1859,14 @@ int FollowBehavior__13CJinxedCameraCFv(void*);
 void fn_80043D54(RecoveryGameLevels* self, int event, int arg, void* data, int pending) {
     for (unsigned i = 0; i < (unsigned)self->levels()->size(); ++i) {
         char* level = self->levels()->at(i);
-        if (!level[849]) fn_80051D20(level, event, arg, data);
+        if (!level[849]) TriggerLinks__6CLevelFsP6CActorPCv(level, event, arg, data);
     }
     if (pending) {
         RecoveryLevelArray* v = ((RecoveryGamePending*)self)->levels();
         for (char** it = v->begin; it != ((RecoveryGamePending*)self)->levels()->end; ++it) {
             char* level = *it;
             if (!level[849] && !(FollowBehavior__13CJinxedCameraCFv(level) & 2))
-                fn_80051D20(level, event, arg, data);
+                TriggerLinks__6CLevelFsP6CActorPCv(level, event, arg, data);
         }
     }
 }
@@ -1874,7 +1874,7 @@ void fn_80043D54(RecoveryGameLevels* self, int event, int arg, void* data, int p
 
 extern "C" {
 // 0x80043E58 (256 bytes): fn_80043E58
-void fn_8004F3FC(void*, void*);
+void TriggerHistoryEvents__6CLevelFPCv(void*, void*);
 void fn_80043E58(char* self, void* name, int value, int target) {
     struct Event { void* name; int value; int flags; };
     Event event;
@@ -1885,16 +1885,16 @@ void fn_80043E58(char* self, void* name, int value, int target) {
     if (!target) {
         for (unsigned i = 0; i < (unsigned)((RecoveryGameLevels*)self)->levels()->size(); ++i) {
             char* level = ((RecoveryGameLevels*)self)->levels()->at(i);
-            if (!level[849]) fn_8004F3FC(level, &event);
+            if (!level[849]) TriggerHistoryEvents__6CLevelFPCv(level, &event);
         }
         RecoveryLevelArray* pending = ((RecoveryGamePending*)self)->levels();
         for (char** it = pending->begin; it != pending->end; ++it) {
             char* level = *it;
             if (!level[849] && !(FollowBehavior__13CJinxedCameraCFv(level) & 2))
-                fn_8004F3FC(level, &event);
+                TriggerHistoryEvents__6CLevelFPCv(level, &event);
         }
     } else {
-        fn_8004F3FC((void*)target, &event);
+        TriggerHistoryEvents__6CLevelFPCv((void*)target, &event);
     }
 }
 }
@@ -1905,8 +1905,8 @@ void TriggerAllUniversalSoundLinks__5CGameFv(RecoveryGameLevels* self) { for (un
 }
 
 extern "C" {
-// 0x80043FE4 (8 bytes): fn_80043FE4
-int fn_80043FE4() {
+// 0x80043FE4 (8 bytes): ShouldActorUpdate__5CGameFP6CLevelP6CActor
+int ShouldActorUpdate__5CGameFP6CLevelP6CActor() {
     return 1;
 }
 }
@@ -1994,14 +1994,14 @@ void fn_80044160() {
 }
 
 extern "C" {
-// 0x80044164 (4 bytes): fn_80044164
-void fn_80044164() {
+// 0x80044164 (4 bytes): HandleFormatComplete__5CGameFR15CMemoryUnitData
+void HandleFormatComplete__5CGameFR15CMemoryUnitData() {
 }
 }
 
 extern "C" {
-// 0x80044168 (4 bytes): fn_80044168
-void fn_80044168() {
+// 0x80044168 (4 bytes): HandleCheckFileExistComplete__5CGameFR15CMemoryUnitData
+void HandleCheckFileExistComplete__5CGameFR15CMemoryUnitData() {
 }
 }
 
@@ -2017,8 +2017,8 @@ void CGame::RenderLoadingScreen() {
 }
 
 extern "C" {
-// 0x80044180 (12 bytes): fn_80044180
-void fn_80044180(char* p) {
+// 0x80044180 (12 bytes): DestroyLoadingScreen__5CGameFv
+void DestroyLoadingScreen__5CGameFv(char* p) {
     p[224] = 0;
 }
 }
@@ -2027,8 +2027,8 @@ void fn_80044180(char* p) {
 void CGame::SetLanguage(int language) { char* p = (char*)this; if (((GameLayout*)p)->locale != language && language) { fn_800831D8(((GameLayout*)p)->language); ((GameLayout*)p)->locale = language; fn_8008317C(((GameLayout*)p)->language); } }
 
 extern "C" {
-// 0x800441E0 (8 bytes): fn_800441E0
-int fn_800441E0() {
+// 0x800441E0 (8 bytes): StartupLevelFileName__5CGameCFv
+int StartupLevelFileName__5CGameCFv() {
     return 0;
 }
 }
@@ -2040,13 +2040,13 @@ void fn_800441E8(void*) {
 }
 
 extern "C" {
-// 0x800441EC (176 bytes): fn_800441EC
-void fn_800441EC(void*, RecoveryNameList* list) { unsigned int index=1; for (RecoveryNamePair* it=list->begin; it!=list->end; ++it, ++index) { char** name=&it->second; __as__Q25x_std6stringFRCQ25x_std6string(name,&it->first); unsigned int pos=find_last_of__Q25x_std6stringCFPCcUi(name,lbl_802596D0,npos__Q25x_std6string); if (pos!=npos__Q25x_std6string) erase__Q25x_std6stringFUiUi(name,0,pos+1); fn_80015884(name,lbl_802596D4,index,it->second); } }
+// 0x800441EC (176 bytes): PrepareLevelSelectionList__5CGameFRQ25x_std80vector_Q25CGame15CPrelistedLevel_Q25x_std36allocator_Q25CGame15CPrelistedLevel__
+void PrepareLevelSelectionList__5CGameFRQ25x_std80vector_Q25CGame15CPrelistedLevel_Q25x_std36allocator_Q25CGame15CPrelistedLevel__(void*, RecoveryNameList* list) { unsigned int index=1; for (RecoveryNamePair* it=list->begin; it!=list->end; ++it, ++index) { char** name=&it->second; __as__Q25x_std6stringFRCQ25x_std6string(name,&it->first); unsigned int pos=find_last_of__Q25x_std6stringCFPCcUi(name,lbl_802596D0,npos__Q25x_std6string); if (pos!=npos__Q25x_std6string) erase__Q25x_std6stringFUiUi(name,0,pos+1); fn_80015884(name,lbl_802596D4,index,it->second); } }
 }
 
 extern "C" {
-// 0x8004429C (8 bytes): fn_8004429C
-void* fn_8004429C(void*, void* value) {
+// 0x8004429C (8 bytes): LevelDebugDisplayName__5CGameCFPCc
+void* LevelDebugDisplayName__5CGameCFPCc(void*, void* value) {
     return value;
 }
 }
@@ -2062,8 +2062,8 @@ void* fn_800442AC(char* p, const char* value) {
 }
 
 extern "C" {
-// 0x800442D0 (8 bytes): fn_800442D0
-void* fn_800442D0(void*, void* value) {
+// 0x800442D0 (8 bytes): ReplacementFont__5CGameCFPCcPc
+void* ReplacementFont__5CGameCFPCcPc(void*, void* value) {
     return value;
 }
 }
@@ -2075,8 +2075,8 @@ int fn_800442D8(char* self) { char* data = ((GameLayout*)self)->creation.file.na
 }
 
 extern "C" {
-// 0x800442F0 (64 bytes): fn_800442F0
-void* fn_800442F0(void*, void* a, void* b) {
+// 0x800442F0 (64 bytes): CreateDeity__5CGameFPCcPCcPCc
+void* CreateDeity__5CGameFPCcPCcPCc(void*, void* a, void* b) {
     return fn_800DDBB0(__nw__FUi(736), a, b);
 }
 }
@@ -2092,7 +2092,7 @@ void fn_80044330(RecoveryGameLevels* self) {
         } else if ((flags & 768) && !level[849] && !level[850]) {
             platform_level_standby(level, 1);
             int event = 128;
-            fn_80051D20(level, 28, 0, &event);
+            TriggerLinks__6CLevelFsP6CActorPCv(level, 28, 0, &event);
         }
     }
 }
@@ -2106,8 +2106,8 @@ int fn_8004440C() {
 }
 
 extern "C" {
-// 0x80044414 (116 bytes): fn_80044414
-void* fn_80044414(void* a, void* b, void* c) {
+// 0x80044414 (116 bytes): MakeDeity__FPCcPCcPCc
+void* MakeDeity__FPCcPCcPCc(void* a, void* b, void* c) {
     struct Slot { short offset, pad; void* (*call)(void*, void*, void*, void*); };
     char* game = _g_Game;
     Slot* table = (Slot*)((GameLayout*)game)->vtable;

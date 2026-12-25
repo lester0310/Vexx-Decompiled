@@ -257,7 +257,7 @@ void fn_80011B20(const matrix4* m1, const matrix4* m2)
     fn_8002F0B8(18);
 }
 
-void fn_80011F2C(unsigned int flags)
+void DRAW_SetMode__FUi(unsigned int flags)
 {
     int condA = 0;
     if ((flags & 0x30000) == 0x30000) condA = 1;
@@ -675,7 +675,7 @@ void fn_800137F8(int p0, int p1, int p2, float z, float alpha, int p3, int p4, i
     ENG_SetAlphaBlendEnable__Fi(1);
 
     unsigned int flags = (p2 ? 0x3333U : 0x5333U) | (p1 ? 0x05530000U : 0x05550000U);
-    fn_80011F2C(flags);
+    DRAW_SetMode__FUi(flags);
 
     if (p0) {
         if (p4) {
@@ -790,7 +790,7 @@ void fn_800137F8(int p0, int p1, int p2, float z, float alpha, int p3, int p4, i
     fn_80012624(144, 6, verts, (const Color*)colors, uvs, 0);
     lbl_802E7B6C = savedFlags;
 
-    fn_80011F2C(0x05533335U);
+    DRAW_SetMode__FUi(0x05533335U);
     fn_8000601C(clipL, clipT, clipR, clipB);
     ENG_SetAlphaBlendEnable__Fi(0);
     fn_8002EB50(1, 3, 1);

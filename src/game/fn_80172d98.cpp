@@ -6,7 +6,7 @@ extern const float lbl_8027A3E0;
 extern const float lbl_8027A3E4;
 
 void fn_801975E8(void*, int);
-void fn_80043B9C(void*, int, int, int, int, int, int);
+void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, int, int, int, int, int, int);
 void* __rf__17safe_ptrCFv(void*);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
 
@@ -24,10 +24,10 @@ void fn_80172D98(char* self) {
 
     void* safe_ptr = self + 0xAE4;
     int item = *(int*)(self + 0xAF4);
-    fn_80043B9C(_g_JinxedGame, item, val, 0, 0, 1, 0);
+    SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_JinxedGame, item, val, 0, 0, 1, 0);
 
     if (*(float*)(self + 0xAE0) > *(float*)(self + 0x510) || *(void**)((char*)safe_ptr + 8) == 0) {
-        fn_80043B9C(_g_JinxedGame, *(int*)(self + 0xAF4), -10, 0, 0, 1, 0);
+        SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_JinxedGame, *(int*)(self + 0xAF4), -10, 0, 0, 1, 0);
 
         bool hasPtr = *(void**)((char*)safe_ptr + 8) != 0;
         if (hasPtr) {

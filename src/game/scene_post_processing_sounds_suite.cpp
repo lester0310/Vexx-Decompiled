@@ -254,7 +254,7 @@ extern const unsigned int npos__Q25x_std6string;
 x_bitmap* fn_8000630C();                // the render target
 void ENG_SetRenderTarget__FP8x_bitmap(x_bitmap*);
 void fn_80006318(int, int);
-void fn_80011F2C(unsigned int mode);
+void DRAW_SetMode__FUi(unsigned int mode);
 void ENG_SetFogLocked__Fi(x_bitmap*);   // INFERRED: sets the texture. The name of the symbol does not fit this use.
 void ConstrainXY__15CSnapshotEffectFRiRi(int);
 void fn_800144DC(int);
@@ -278,12 +278,12 @@ void AAA_ResumeAll();
 int AAA_GetAudioObjectStatus(AudioInstance*, AAA_OBJECTSTATUS*);
 int AAA_Set3DParameterModulatorValue(AudioInstance*, int name, void* value);
 int fn_8013B0F0();
-AudioInstance* fn_8013B19C(int id);
-int fn_8013B368(AudioInstance*);
-int fn_8013B3B4(AudioInstance*);
-int fn_8013B4D0(AudioInstance*, int name, int value);
-int fn_8013B524(AudioInstance*, int name, float value, float time);
-int fn_8013B590(AudioInstance*, int name, float* value);
+AudioInstance* AAA_LoadAudioObject(int id);
+int AAA_PauseAudioObject(AudioInstance*);
+int AAA_ResumeAudioObject(AudioInstance*);
+int AAA_SetInstanceVariance(AudioInstance*, int name, int value);
+int AAA_SetParameterModulatorValue(AudioInstance*, int name, float value, float time);
+int AAA_GetParameterModulatorValue(AudioInstance*, int name, float* value);
 int fn_8013B7F0(int);
 int fn_8013B83C(int);
 int fn_8013B910(int id);
@@ -446,7 +446,7 @@ void CPrismEdgedBlurFullscreenEffect::Display() {
     unsigned char g = static_cast<unsigned char>(green * 255.0f);
     unsigned char b = static_cast<unsigned char>(blue * 255.0f);
     UseDefault();
-    fn_80011F2C(0x05555333);
+    DRAW_SetMode__FUi(0x05555333);
     if (_g_pFogManager)
         _g_pFogManager->Disable();
     ENG_SetFogLocked__Fi(lbl_802A4AF8);
@@ -508,7 +508,7 @@ void CPrismEdgedBlurFullscreenEffect::Display() {
         v1 -= stepU;
     }
     _g_pMaterialManager->ActivateMaterial(_g_pMaterialManager->defaultMaterial, 0, 0.0f, 0);
-    fn_80011F2C(0x05533335);
+    DRAW_SetMode__FUi(0x05533335);
 }
 
 // 0x8007CA94
@@ -556,7 +556,7 @@ void CRadialBlurFullscreenEffect::Display() {
     int halfWidth = width / 2;
     int halfHeight = height / 2;
     _g_pMaterialManager->ActivateMaterial(_g_pMaterialManager->defaultMaterial, 0, 0.0f, 0);
-    fn_80011F2C(0x05555335);
+    DRAW_SetMode__FUi(0x05555335);
     if (_g_pFogManager)
         _g_pFogManager->Disable();
     ConstrainXY__15CSnapshotEffectFRiRi(1);
@@ -944,7 +944,7 @@ struct String {
     const char* c_str() const { return data; }
 };
 
-inline void SetVariance(CSoundList* sound, int index, int value) { fn_8013B4D0(sound->audio, sound->info.variances[index].id, value); }
+inline void SetVariance(CSoundList* sound, int index, int value) { AAA_SetInstanceVariance(sound->audio, sound->info.variances[index].id, value); }
 inline int HasSounds(const CSoundManager* self) { return self->sounds != 0; }
 inline void UseHeap(unsigned int heap) { ignore_arena_count__FRCUi(heap); }
 
@@ -1103,7 +1103,7 @@ AudioInstance* LoadAudioObject__13CSoundManagerFi(CSoundManager* self, int id, i
         fn_8013B83C(1);
     else
         fn_8013B83C(0);
-    AudioInstance* audio = fn_8013B19C(id);
+    AudioInstance* audio = AAA_LoadAudioObject(id);
     fn_8013B83C(1);
     UseHeap(self->heap);
     return audio;
@@ -1120,14 +1120,14 @@ int PlayAudioObject__13CSoundManagerFPvi(CSoundManager* self, AudioInstance* aud
 // 0x8007EEE4: PauseAudioObject
 void fn_8007EEE4(CSoundManager* self, AudioInstance* audio) {
     UseHeap(self->heap);
-    fn_8013B368(audio);
+    AAA_PauseAudioObject(audio);
     UseHeap(self->heap);
 }
 
 // 0x8007EF38: ResumeAudioObject
 void fn_8007EF38(CSoundManager* self, AudioInstance* audio) {
     UseHeap(self->heap);
-    fn_8013B3B4(audio);
+    AAA_ResumeAudioObject(audio);
     UseHeap(self->heap);
 }
 
@@ -1191,7 +1191,7 @@ AudioInstance* fn_8007F0F4(CSoundsData* self, const CSoundInfo& info, CSoundList
             AAA_OBJECTSTATUS status;
             AAA_GetAudioObjectStatus(entry.audio, &status);
             if (status.category == 2)
-                fn_8013B4D0(entry.audio, 2, _g_Game->language);
+                AAA_SetInstanceVariance(entry.audio, 2, _g_Game->language);
         }
     } else {
         audio = sound->audio;
@@ -1578,13 +1578,13 @@ void fn_8008004C(CSoundsData* self, const CActor* microphone, const CParticle* p
 int fn_80080388(CSoundsData*, CSoundList* sound, int relative, float volume, float time) {
     float value;
     if (relative == 1) {
-        if (fn_8013B590(sound->audio, 0, &value) == 0) {
+        if (AAA_GetParameterModulatorValue(sound->audio, 0, &value) == 0) {
             value += volume;
             if (value > 1.0f)
                 value = 1.0f;
             else if (value < -1.0f)
                 value = -1.0f;
-            if (fn_8013B524(sound->audio, 0, value, time) != 0)
+            if (AAA_SetParameterModulatorValue(sound->audio, 0, value, time) != 0)
                 LogWarning__5CGameFPCce(_g_Game, "Volume failed to set modulator.");
         } else {
             LogWarning__5CGameFPCce(_g_Game, "Volume failed to get modulator.");
@@ -1595,7 +1595,7 @@ int fn_80080388(CSoundsData*, CSoundList* sound, int relative, float volume, flo
             value = 1.0f;
         else if (value < 0.0f)
             value = 0.0f;
-        if (fn_8013B524(sound->audio, 0, value, time) != 0)
+        if (AAA_SetParameterModulatorValue(sound->audio, 0, value, time) != 0)
             LogWarning__5CGameFPCce(_g_Game, "Volume failed to set modulator.");
     }
     return 1;
@@ -1605,13 +1605,13 @@ int fn_80080388(CSoundsData*, CSoundList* sound, int relative, float volume, flo
 int fn_800804CC(CSoundsData*, CSoundList* sound, int relative, float pan, float time) {
     float value;
     if (relative == 1) {
-        if (fn_8013B590(sound->audio, 1, &value) == 0) {
+        if (AAA_GetParameterModulatorValue(sound->audio, 1, &value) == 0) {
             value += pan;
             if (value > 1.0f)
                 value = 1.0f;
             else if (value < -1.0f)
                 value = -1.0f;
-            if (fn_8013B524(sound->audio, 1, value, time) != 0)
+            if (AAA_SetParameterModulatorValue(sound->audio, 1, value, time) != 0)
                 LogWarning__5CGameFPCce(_g_Game, "Pan failed to set modulator.");
         } else {
             LogWarning__5CGameFPCce(_g_Game, "Pan failed to get modulator.");
@@ -1622,7 +1622,7 @@ int fn_800804CC(CSoundsData*, CSoundList* sound, int relative, float pan, float 
             value = 1.0f;
         else if (value < -1.0f)
             value = -1.0f;
-        if (fn_8013B524(sound->audio, 1, value, time) != 0)
+        if (AAA_SetParameterModulatorValue(sound->audio, 1, value, time) != 0)
             LogWarning__5CGameFPCce(_g_Game, "Pan failed to set modulator.");
     }
     return 1;

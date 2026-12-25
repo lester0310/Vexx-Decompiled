@@ -5,7 +5,7 @@ extern const char lbl_8027674C[];
 
 extern "C" {
 int GetProperty__15CTextFileParserFPvPC9CProperty(void* parser, void* self, const void* prop);
-int fn_80045EFC(void*, void*, const char*, const char*);
+int ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(void*, void*, const char*, const char*);
 int ParseProperty__10CLinkEventFR15CTextFileParser(void* self, void* parser);
 int Parse__10CSoundInfoPv(void*, void*);
 }
@@ -19,7 +19,7 @@ int fn_80163548(void* self, void* parser) {
         if (*(int*)(p + 0x30) == 0) {
             *(int*)(p + 0x30) = 1;
         }
-    } else if (fn_80045EFC(p + 0x48, parser, lbl_80276744, lbl_80276748) != 0) {
+    } else if (ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(p + 0x48, parser, lbl_80276744, lbl_80276748) != 0) {
         ret = 1;
     } else {
         typedef int (*MatchFunc)(void*, const char*);

@@ -17,7 +17,7 @@ class CMemoryUnitData;
 
 struct CHistoryValue;
 extern "C" {
-bool fn_80046B20(const void* history, int item);          // CHistory::ItemSaveFlagSet, items count from 1
+bool ItemSaveFlagSet__8CHistoryCFi(const void* history, int item);          // CHistory::ItemSaveFlagSet, items count from 1
 void fn_80223C08(CHistoryValue* value, int limit);         // clamps the value to its limit
 }
 struct CHistoryValue {

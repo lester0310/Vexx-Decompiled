@@ -197,7 +197,7 @@ extern const CProperty lbl_802688C4[] = {
     {0, 0, 0, 0},
 };
 
-int fn_800DDD6C(Light* self, Parser* parser) {
+int ParseProperty__6CLightFR15CTextFileParser(Light* self, Parser* parser) {
     int found = 0;
     unsigned value = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_802688C4)) {
@@ -259,13 +259,13 @@ void CLightManager::SortWeight(float weight, unsigned light, unsigned kind, unsi
 }
 
 extern "C" {
-int fn_800DE240(CLightManager* self, unsigned node, int* lowest) {
-    if (self->leftAt(node) != -1) self->rightAt(fn_800DE240(self, self->leftAt(node), lowest)) = node;
+int StompOnIt__13CLightManagerFUiPi(CLightManager* self, unsigned node, int* lowest) {
+    if (self->leftAt(node) != -1) self->rightAt(StompOnIt__13CLightManagerFUiPi(self, self->leftAt(node), lowest)) = node;
     else *lowest = node;
     int highest;
     if (self->rightAt(node) != -1) {
         int next;
-        highest = fn_800DE240(self, self->rightAt(node), &next);
+        highest = StompOnIt__13CLightManagerFUiPi(self, self->rightAt(node), &next);
         self->rightAt(node) = next;
     } else highest = node;
     return highest;
@@ -434,7 +434,7 @@ int CLightManager::GetPointLightsNearPoint(unsigned mode, const Vector3& point, 
             }
         }
         int lowest;
-        fn_800DE240(this, 0, &lowest);
+        StompOnIt__13CLightManagerFUiPi(this, 0, &lowest);
         for (n = 0; n < extra; ++n) {
             while (field18[lightAt(lowest)] || field18[kindAt(lowest)]) {
                 lowest = rightAt(lowest);
@@ -564,7 +564,7 @@ extern "C" {
 inline void add(Vector3& to, const Vector3& v) { to.x += v.x; to.y += v.y; to.z += v.z; }
 inline void scale(Vector3& v, float s) { v.set(v.x * s, v.y * s, v.z * s); }
 
-int fn_800DF968(CLightManager* self, int dynamicOnly, const Vector3& point, float radius, Vector3& position, Vector3& color, Vector3& specular) {
+int GetPrimaryLightNearPoint__13CLightManagerFiR7vector3fR7vector3R7vector3R7vector3(CLightManager* self, int dynamicOnly, const Vector3& point, float radius, Vector3& position, Vector3& color, Vector3& specular) {
     float total = 0.0f;
     position.set(0.0f, 0.0f, 0.0f);
     color.set(0.0f, 0.0f, 0.0f);
@@ -749,7 +749,7 @@ Light* fn_800E06D4(Light* self, const char* name, const char* type, const char* 
     return self;
 }
 
-void fn_800E0718(Light* self, int flags) {
+void __dt__6CLightFv(Light* self, int flags) {
     self->methods = lbl_802AB9F0;
     __dt__6CActorFv(self, flags);
 }
@@ -762,7 +762,7 @@ inline Light* createLight(const char* name, const char* type, const char* tag) {
     return light;
 }
 
-void fn_800E0748(Light* self, float seconds) { Update__6CActorFf(self, seconds); }
+void Update__6CLightFf(Light* self, float seconds) { Update__6CActorFf(self, seconds); }
 
 // Static point light.
 Light* fn_800E0768(const char* name, const char* type, const char* tag) {
@@ -806,16 +806,16 @@ Light* fn_800E0984(const char* name, const char* type, const char* tag) {
     return light;
 }
 
-float fn_800E09F0(const Light* self) { return self->intensity; }
+float Strength__6CLightCFv(const Light* self) { return self->intensity; }
 
 void fn_800E09F8(Light* self, float intensity) {
     self->intensity = intensity;
     self->calculateColors();
 }
 
-Vector3 fn_800E0A48(const Light* self) { return self->color; }
+Vector3 Color__6CLightCFv(const Light* self) { return self->color; }
 
-void fn_800E0A6C(Light* self, const Vector3& color) {
+void SetColor__6CLightFRC7fcolor3(Light* self, const Vector3& color) {
     self->color = color;
     self->calculateColors();
 }

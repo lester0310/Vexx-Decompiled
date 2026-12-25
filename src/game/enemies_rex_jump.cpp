@@ -61,7 +61,7 @@ void fn_801DA76C(Rex* self) {
     Vec3 way(prey->Position().x, height, prey->Position().z);
     way -= self->Position();
     Vec3 velocity;
-    fn_800BA160(&velocity, way, time, gravity);
+    FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(&velocity, way, time, gravity);
     SetVelocity(self, velocity);
     self->velocity = Velocity(self);
     self->lastVelocity = self->velocity;

@@ -155,8 +155,8 @@ struct RingPoint {
 static inline float RingMax(float a, float b) { return a >= b ? a : b; }
 
 extern "C" {
-// 0x80124E74 (1828 bytes): fn_80124E74 — draw a wire ellipsoid as three axis rings.
-void fn_80124E74(const float* center, const float* size, const int* color, float segments) {
+// 0x80124E74 (1828 bytes): RenderEllipsoidWireFrame__9RenderingFRC7vector3RC7vector35colorf — draw a wire ellipsoid as three axis rings.
+void RenderEllipsoidWireFrame__9RenderingFRC7vector3RC7vector35colorf(const float* center, const float* size, const int* color, float segments) {
     float step = 6.2831855f / segments;
     int c = *color;
     LineBuffer lines;
@@ -319,7 +319,7 @@ void fn_80125A1C(void* self, float x, float y, float z, const int* color) {
     *(int*)((char*)self + (*(int*)self) * 4 + 604) = col;
     *(int*)self = *(int*)self + 1;
 }
- extern unsigned int fn_80011F2C(unsigned int);
+ extern unsigned int DRAW_SetMode__FUi(unsigned int);
  extern int fn_80013D48(int, void*, void*);
 }
 
@@ -328,9 +328,9 @@ void fn_80125A1C(void* self, float x, float y, float z, const int* color) {
 int fn_80125ACC(int a, void* b, void* c, int d) {
     if (a != 0 && b != 0) {
         if (d != 0) {
-            fn_80011F2C(0x05535535U);
+            DRAW_SetMode__FUi(0x05535535U);
         } else {
-            fn_80011F2C(0x05555533U);
+            DRAW_SetMode__FUi(0x05555533U);
         }
         return fn_80013D48(a, b, c);
     }

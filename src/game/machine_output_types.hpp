@@ -122,7 +122,7 @@ struct CLevelTuning {
 
 class CLevel {
 public:
-    void SetClockFractionOfDay(float fraction) __asm__("fn_8004F6CC");
+    void SetClockFractionOfDay(float fraction) __asm__("SetClockFractionOfDay__6CLevelFf");
 
     char pad0[100];
     CFog m_fog;              // 100
@@ -136,7 +136,7 @@ public:
 
 class CGameControllers {
 public:
-    void SetRumbleIntensity(float intensity) __asm__("fn_80044A14");
+    void SetRumbleIntensity(float intensity) __asm__("SetRumbleIntensity__16CGameControllersFf");
 
     char pad0[16];
     float m_rumbleIntensity; // 16

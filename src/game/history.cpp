@@ -19,7 +19,7 @@ const char* lbl_802A4A58 = "<";
 const char* lbl_802A4A5C = ">";
 
 // CHistoryItem::ParseProperty
-int fn_80045EFC(CHistoryItem* self, CTextFileParser* parser, const char* historyKey, const char* itemKey) {
+int ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(CHistoryItem* self, CTextFileParser* parser, const char* historyKey, const char* itemKey) {
     int parsed = 0;
     if (parser->KeyIs(historyKey)) {
         parsed = 1;
@@ -82,7 +82,7 @@ void CHistory::InitializeItemFlags() {
 
 extern "C" {
 // CHistories::Set
-int fn_80046314(CHistories* self, unsigned int id, int value, int useDefaults, int keepFlagged) {
+int Set__10CHistoriesFUiiii(CHistories* self, unsigned int id, int value, int useDefaults, int keepFlagged) {
     unsigned short item = id;
     CHistory* history = self->History(id);
     if (history) {
@@ -112,7 +112,7 @@ int fn_80046314(CHistories* self, unsigned int id, int value, int useDefaults, i
 }
 
 // CHistories::Add
-int fn_80046600(CHistories* self, unsigned int id, int amount) {
+int Add__10CHistoriesFUii(CHistories* self, unsigned int id, int amount) {
     unsigned short item = id;
     CHistory* history = self->History(id);
     if (history) {
@@ -130,7 +130,7 @@ int fn_80046600(CHistories* self, unsigned int id, int amount) {
 }
 
 // CHistories::Value
-int fn_8004671C(CHistories* self, unsigned int id) {
+int Value__10CHistoriesFUi(CHistories* self, unsigned int id) {
     unsigned short item = id;
     CHistory* history = self->History(id);
     if (history && item) {
@@ -190,7 +190,7 @@ CHistoryItem* __ct__12CHistoryItemFv(CHistoryItem* self) {
 }
 
 // CHistoryItem::SetHistoryItem
-void fn_8004699C(CHistoryItem* self, unsigned int id) {
+void SetHistoryItem__12CHistoryItemFUi(CHistoryItem* self, unsigned int id) {
     short history = id >> 16;
     self->id = id;
     self->history = history;
@@ -218,7 +218,7 @@ void CHistory::SetItemSaveFlag(int item) {
 
 extern "C" {
 // CHistory::ItemSaveFlagSet
-bool fn_80046B20(const CHistory* self, int item) { return self->IsItemSaved(item); }
+bool ItemSaveFlagSet__8CHistoryCFi(const CHistory* self, int item) { return self->IsItemSaved(item); }
 }
 
 void CHistory::SetItemPersistentFlag(int item) {
@@ -250,7 +250,7 @@ extern "C" {
 // CHistories::Reset: gives every item its default value
 void fn_80046CEC(CHistories* self, int keepFlagged) {
     for (int i = 0; i < self->NumberOfHistories(); i++)
-        fn_80046314(self, self->histories[i]->id << 16, 0, 1, keepFlagged);
+        Set__10CHistoriesFUiiii(self, self->histories[i]->id << 16, 0, 1, keepFlagged);
 }
 
 // CHistories::Find
@@ -264,7 +264,7 @@ unsigned int FindHistoryItem__10CHistoriesCFPCcUs(const CHistories* self, const 
 }
 
 // CHistories::ItemName
-const char* fn_80046EC0(const CHistories* self, unsigned int id) {
+const char* ItemName__10CHistoriesFUi(const CHistories* self, unsigned int id) {
     unsigned short item = id;
     CHistory* history = self->History(id);
     if (history && item)
@@ -277,7 +277,7 @@ void CHistories::StoreLastChangedHistoryDetails(unsigned int id) { lastChanged =
 
 extern "C" {
 // CHistories::TotalSavedItems
-int fn_80046F40(const CHistories* self) {
+int TotalSavedItems__10CHistoriesFv(const CHistories* self) {
     int total = 0;
     for (int i = 0; i < self->NumberOfHistories(); i++)
         total += self->histories[i]->savedItems;

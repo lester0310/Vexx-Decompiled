@@ -121,7 +121,7 @@ extern "C" {
     int fn_80234880(CEmitDef*, unsigned int);
     CParticle* Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18CSpawnParticleVars(
         void*, CParticleSystem*, float, int, const matrix4&, CParticle*, unsigned int, const CSpawnParticleVars*);
-    int fn_80088288(CEmit*, float, int, const matrix4&);
+    int EmitOne__5CEmitFfiR7matrix4(CEmit*, float, int, const matrix4&);
 }
 
 static inline matrix4 MulAffinePS(const matrix4& a, const matrix4& b) {
@@ -147,7 +147,7 @@ static inline matrix4 MulAffinePS(const matrix4& a, const matrix4& b) {
     return matrix4(r0_xy, r0_zw, r1_xy, r1_zw, r2_xy, r2_zw, r3_xy, r3_zw);
 }
 
-int fn_80088288(CEmit* self, float time, int useMat, const matrix4& mat) {
+int EmitOne__5CEmitFfiR7matrix4(CEmit* self, float time, int useMat, const matrix4& mat) {
     if (lbl_8030821C == 0) {
         CSpawnParticleVars* v = &lbl_803081FC;
         __t8safe_ptr1Z6CActor(&v->actor);
@@ -249,7 +249,7 @@ inline void matrix4::RotateY(float rad) {
 
 
 inline void matrix4::SetTranslation(const vector3& T) { m[3][0]=T.X; m[3][1]=T.Y; m[3][2]=T.Z; }
-extern "C" void fn_80088778(CEmit* self, matrix4* mat) {
+extern "C" void ShapeLine__5CEmitFR7matrix4(CEmit* self, matrix4* mat) {
     float x;
     CEmitShapeData* data = self->unk20C;
     unsigned int count = self->GetCount();
@@ -283,7 +283,7 @@ extern "C" void fn_80088778(CEmit* self, matrix4* mat) {
     mat->SetTranslation(vector3(x, 0.0f, 0.0f));
 }
 
-extern "C" void fn_800888F8(CEmit* self, matrix4* mat) {
+extern "C" void ShapeRect__5CEmitFR7matrix4(CEmit* self, matrix4* mat) {
     float x, z;
     CEmitShapeData* data = self->unk20C;
     unsigned int count = self->GetCount();
@@ -349,8 +349,8 @@ extern "C" void fn_800888F8(CEmit* self, matrix4* mat) {
 
 int x_rand2(int, int);
 float x_atan2(float, float);
-extern "C" void fn_80088C90(CEmit*, matrix4*);
-void fn_80088C90(CEmit* self, matrix4* mat) {
+extern "C" void ShapeRectEdge__5CEmitFR7matrix4(CEmit*, matrix4*);
+void ShapeRectEdge__5CEmitFR7matrix4(CEmit* self, matrix4* mat) {
     float x, z;
     vector3 pos;
     CEmitShapeData* data = self->unk20C;

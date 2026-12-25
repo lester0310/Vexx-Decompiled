@@ -23,8 +23,8 @@ static inline int file_read_items(void* file, void* buffer, int size, int count)
     return lbl_802A6738(file, buffer, size * count) / size;
 }
 
-// 0x80126960 (300 bytes): fn_80126960 — CTreeFile(const char* filename) ctor.
-void* fn_80126960(void* self, const char* filename) {
+// 0x80126960 (300 bytes): __ct__9CTreeFileFPCc — CTreeFile(const char* filename) ctor.
+void* __ct__9CTreeFileFPCc(void* self, const char* filename) {
     __ct__Q25x_std6stringFPCc(self, filename);
     char* vec = (char*)self + 4;
     TreeFileEntry entry;
