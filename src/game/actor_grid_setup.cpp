@@ -9,6 +9,18 @@ struct Flags {
     unsigned bits;
     bool test(unsigned mask) const { return (bits & mask) != 0; }
 };
+// INFERRED: the grouping. Retail reads the kinds a second time for the test of a trigger, and shares them everywhere else. The compiler
+// does that when the second test goes through a member object that starts before the field.
+struct ActorTraits {
+    signed char type;
+    char field29[5];
+    unsigned char active;
+    char field2F[2];
+    unsigned char trigger;
+    char field32[2];
+    unsigned kinds;
+    int has(unsigned mask) const { return (kinds & mask) != 0; }
+};
 struct GridActor {
     char field0[8];
     GridActor* nextCollision;
@@ -18,13 +30,7 @@ struct GridActor {
     GridActor* nextRender;
     int field1C;
     char field20[8];
-    signed char type;
-    char field29[5];
-    unsigned char active;
-    char field2F[2];
-    unsigned char trigger;
-    char field32[2];
-    Flags flags;
+    ActorTraits traits;
     char field38[8];
     Flags state;
     Flags options;
@@ -38,12 +44,12 @@ struct GridActor {
     char fieldA8[348];
     ActorTimer* timer;
 
-    int is(unsigned mask) const { return flags.test(mask); }
+    int is(unsigned mask) const { return (traits.kinds & mask) != 0; }
     int inState(unsigned mask) const { return state.test(mask); }
     GridActor** updateLink() { return this ? &nextUpdate : 0; }
-    bool isLive() const { return !fn_800D2358(this, 0x4000) && active; }
+    bool isLive() const { return !fn_800D2358(this, 0x4000) && traits.active; }
     float timeLeft() const {
-        return !timer ? (active ? 0.0f : -1.0f) : timer->remaining;
+        return !timer ? (traits.active ? 0.0f : -1.0f) : timer->remaining;
     }
     bool inUpdateRange(const Vector3& p) const {
         bool near = false;
@@ -66,7 +72,7 @@ struct GridActor {
     }
     GridActor** renderLink() { return this ? &nextRender : 0; }
     // INFERRED meaning: the actor can be drawn this frame.
-    bool isVisible() const { return inState(0x40) && active; }
+    bool isVisible() const { return inState(0x40) && traits.active; }
     bool inDrawRange(const Vector3& p) const {
         bool near = options.test(0x2000);
         if (!near) {
@@ -86,10 +92,10 @@ struct GridActor {
     GridActor** collisionLink() { return this ? &nextCollision : 0; }
     int has(unsigned mask) const { if (!(options.bits & mask)) return 0; return 1; }
     const Sphere& position() const { return bounds; }
-    signed char order() const { return type; }
+    signed char order() const { return traits.type; }
 
     int hasCollision() const { if (!collision) return 0; return 1; }
-    bool isSolid() const { return inState(0x80) && active && hasCollision(); }
+    bool isSolid() const { return inState(0x80) && traits.active && hasCollision(); }
 };
 struct Box {
     Vector3 low, high;
@@ -208,7 +214,7 @@ void fn_800D7084(const ActorGrid* grid, GridResults* results, const Box* box, un
         GridActor** stop = row + span;
         for (GridActor** it = row; it <= stop; ++it) {
             for (GridActor* actor = *it; actor; actor = *actor->collisionLink()) {
-                if (actor->is(mask) && (actor->isSolid() || (actor->is(0x80) && actor->trigger))
+                if (actor->is(mask) && (actor->isSolid() || (actor->traits.has(0x80) && actor->traits.trigger))
                     && box->touches(actor->bounds))
                     results->add(actor);
             }
@@ -229,7 +235,7 @@ void fn_800D739C(const ActorGrid* grid, GridResults* results, const Vector3* poi
         GridActor** stop = row + span;
         for (GridActor** it = row; it <= stop; ++it) {
             for (GridActor* actor = *it; actor; actor = *actor->collisionLink()) {
-                if (actor->is(mask) && (actor->isSolid() || (actor->is(0x80) && actor->trigger)))
+                if (actor->is(mask) && (actor->isSolid() || (actor->traits.has(0x80) && actor->traits.trigger)))
                     results->add(actor);
             }
         }
@@ -325,7 +331,7 @@ void fn_800D7B8C(const ActorGrid* grid, GridResults* normal, GridResults* specia
             for (GridActor* actor = *it; actor; actor = *actor->renderLink()) {
                 ++lbl_8030A648.checks;
                 if (actor->isVisible() && actor->inState(0x800000) && actor->inDrawRange(*point)) {
-                    if (actor->type == 0) {
+                    if (actor->traits.type == 0) {
                         if (normal->last < normal->limit) {
                             *normal->last = actor;
                             ++normal->last;
@@ -355,7 +361,7 @@ void fn_800D7F0C(const ActorGrid* grid, GridResults* normal, GridResults* specia
             for (GridActor* actor = *it; actor; actor = *actor->renderLink()) {
                 ++lbl_8030A648.checks;
                 if (actor->isVisible() && actor->inState(0x1000000) && actor->inDrawRange(*point)) {
-                    if (actor->type == 0) {
+                    if (actor->traits.type == 0) {
                         if (normal->last < normal->limit) {
                             *normal->last = actor;
                             ++normal->last;
@@ -424,7 +430,7 @@ void AddActor__17CActorRenderGridsFR6CActorRPCv(GridSet* grids, GridActor* actor
     const int overflowKey = 0x7fffffff;
     int old = entry;
     int key;
-    if ((unsigned char)actor->type >= 112 && (unsigned char)actor->type <= 118) {
+    if ((unsigned char)actor->traits.type >= 112 && (unsigned char)actor->traits.type <= 118) {
         if (old == overflowKey) return;
         if (old) eraseRender(grids->cell(old), actor);
         pushRender(&grids->overflow, actor);
