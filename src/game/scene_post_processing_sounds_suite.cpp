@@ -1528,10 +1528,9 @@ void fn_8008004C(CSoundsData* self, const CActor* microphone, const CParticle* p
                 source.position.x = position.x + sound->offset.x;
                 source.position.y = position.y + sound->offset.y;
                 source.position.z = position.z + sound->offset.z;
-                const Vec3& velocity = particle->velocity;
-                source.velocity.x = velocity.x;
-                source.velocity.y = velocity.y;
-                source.velocity.z = velocity.z;
+                source.velocity.x = particle->velocity.x;
+                source.velocity.y = particle->velocity.y;
+                source.velocity.z = particle->velocity.z;
                 AAA_Set3DParameterModulatorValue(sound->audio, 0, &source.position);
                 AAA_Set3DParameterModulatorValue(sound->audio, 1, &source.velocity);
             }
