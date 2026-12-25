@@ -32,17 +32,23 @@ public:
     void LoadedATexture() __asm__("fn_800FBCA4");
 };
 
-// The compiler writes each inline member after this point as a normal function, in the order of the definitions.
+// Parts of file and material names. They stand at the end of the constants in retail, after one (0x80260C64) that no code reads
+// and that the compiler cannot put there. This file therefore owns the range up to there and reads these by their labels.
+extern "C" {
+extern const char lbl_80260C68[];   // "_diswater"
+extern const char lbl_80260C74[];   // "_uv_"
+extern const char lbl_80260C7C[];   // "_uva_"
+extern const char lbl_80260C84[];   // "atl"
+extern const char lbl_80260C88[];   // "ttf"
+}
+
+// The inline functions after this point belong to this file: normal functions in the order of their definitions.
 #pragma implementation
 #pragma interface
 
 // 0x80074588 (108 bytes)
 inline CBaseTexture::CBaseTexture(CMeshResource* resource)
     : timer(0), bitmapCount(0), format(0), unowned(0), references(0), bitmaps(0), meshResource(resource) {}
-
-// 0x800745F4 (132 bytes)
-inline CBaseTexture::CBaseTexture(x_bitmap* bitmap)
-    : name("<unowned>"), timer(0), bitmapCount(1), format(0), unowned(1), references(0), bitmaps(bitmap), meshResource(0) {}
 
 // The original has no separate copy of this constructor.
 #pragma interface "render_target_texture"
@@ -87,8 +93,8 @@ void CUVModifier::Update() {
                 value.y = (value.y + value.y) * amplitude - offset;
                 break;
             case 4:
-                value.x = (x_sin(value.x * 6.2831853f) + 1.0f) * 0.5f * amplitude - offset;
-                value.y = (x_sin(value.y * 6.2831853f) + 1.0f) * 0.5f * amplitude - offset;
+                value.x = (x_sin(value.x * 6.2831855f) + 1.0f) * 0.5f * amplitude - offset;
+                value.y = (x_sin(value.y * 6.2831855f) + 1.0f) * 0.5f * amplitude - offset;
                 break;
             default:
                 value.x = value.y = 0.0f;
@@ -101,6 +107,10 @@ void CUVModifier::Update() {
         break;
     }
 }
+
+// 0x800745F4 (132 bytes)
+inline CBaseTexture::CBaseTexture(x_bitmap* bitmap)
+    : name("<unowned>"), timer(0), bitmapCount(1), format(0), unowned(1), references(0), bitmaps(bitmap), meshResource(0) {}
 
 // 0x80071464 (368 bytes)
 CBaseTexture::~CBaseTexture() {
@@ -123,9 +133,9 @@ int CBaseTexture::GetFrameInfo(float time, const CAnimTimer* animation, int& ble
     int frame = 0;
     if (bitmapCount) {
         int nextFrame = 0;
+        fraction = 1.0f;
         float position = 0.0f;
         float nextPosition = position;
-        fraction = 1.0f;
         if (bitmapCount > 1) {
             if (!animation)
                 animation = timer;
@@ -409,6 +419,9 @@ void CBaseMaterial::SetDefault() {
         stage->stages[0].Initialize();
 }
 
+// Nothing reads this one: it belongs to a function that the original linker removed.
+extern const char lbl_80260B80[] = "$/Data/Textures/DefaultMaterialManagerTexture.bmp";
+
 // 0x80072914 (348 bytes)
 CMaterialManager::CMaterialManager()
     : textureCount(0), materialCount(0), firstKilled(-1), activeStageCount(-1), defaultMaterial(-1), defaultTexture(-1),
@@ -421,6 +434,22 @@ CMaterialManager::CMaterialManager()
     unknown12588 = -1;
     unknown12592 = -1;
     unknown12596 = -1;
+}
+
+// 0x80074D74 (84 bytes)
+inline void CMaterialManager::FinishInitialization() {
+    _g_Game->GetRenderSettings(settings);
+    SetupDefaultMaterial();
+}
+
+// 0x80074DC8 (168 bytes)
+inline void CMaterialManager::SetupDefaultMaterial() {
+    char path[264];
+    _g_Game->GetDataFileName("$/Data/Textures/DefaultMaterialManagerTexture.bmp", path);
+    defaultMaterial = -1;
+    defaultMaterial = LoadImageFile(path, 0, 0);
+    CBaseMaterial* material = materials[defaultMaterial];
+    defaultTexture = material->Stage(0)->GetTextureIndex(0);
 }
 
 // 0x80072A70 (280 bytes)
@@ -585,10 +614,10 @@ void CMaterialManager::Load(Iff& iff, CMaterialList* list, const x_std::strings*
             int index = list->GetMaterial(i);
             if (index != defaultMaterial) {
                 CBaseMaterial* material = materials[index];
-                if (x_strstr(materialNames[i], "_diswater"))
+                if (x_strstr(materialNames[i], lbl_80260C68))
                     staticDistortion = GetStaticDistortionWaterSUID();
                 material->Load(iff, i, textureTotal, textureNumbers, type);
-                if (x_strstr(materialNames[i], "_diswater")) {
+                if (x_strstr(materialNames[i], lbl_80260C68)) {
                     material->stages[0]->stages[1].wrapU = 1;
                     material->stages[0]->stages[1].wrapV = 1;
                 }
@@ -644,7 +673,7 @@ int CMaterialManager::LoadImageFile(const char* path, int blendMode, int* width,
     materials[material]->SetDefault();
     materials[material]->stages[0]->SetTextureIndex(0, texture);
     materials[material]->stages[0]->shader = blendMode;
-    if (x_strstr(path, "_uv_") && x_strlen(path) <= 250) {
+    if (x_strstr(path, lbl_80260C74) && x_strlen(path) <= 250) {
         char file[256];
         char rest[256];
         x_strcpy(file, path);
@@ -652,10 +681,10 @@ int CMaterialManager::LoadImageFile(const char* path, int blendMode, int* width,
         char* next = file;
         do {
             last = next;
-            next = x_strstr(last + 1, "_uv_");
+            next = x_strstr(last + 1, lbl_80260C74);
         } while (next);
         x_strcpy(rest, last + 4);
-        x_strcpy(last, "_uva_");
+        x_strcpy(last, lbl_80260C7C);
         x_strcat(last, rest);
         x_strcpy(rest, file);
         x_strcat(rest, "x");
@@ -733,6 +762,12 @@ void CMaterialManager::DeferredEnd() {
     clientMaterial = -1;
 }
 
+// Constants of functions that the original linker removed; nothing reads them. The string is a debug message of a shared header.
+extern const double lbl_80260C18 = 4503601774854144.0;  // 0x4330000080000000: conversion of an int
+extern const char lbl_80260C20[] = "Blocking on an async load for CRC=%x.\n";
+extern const char lbl_80260C48[] = "rb";
+extern const float lbl_80260C4C[5] = { 1.0f, 0.0f, 1.0f, 0.0f, 1.0f };
+
 // 0x80073E90 (292 bytes)
 x_bitmap* CMaterialManager::GetTextureFromMaterial(int material, int stage, int i) const {
     x_bitmap* bitmap = 0;
@@ -754,9 +789,9 @@ int CMaterialManager::LoadTexture(const char* path, CMeshResource* resource, int
             int length = x_strlen(path);
             if (length > 4) {
                 const char* extension = &path[length - 3];
-                if (x_strcmp(extension, "atl") == 0)
+                if (x_strcmp(extension, lbl_80260C84) == 0)
                     kind = 2;
-                if (x_strcmp(extension, "ttf") == 0)
+                if (x_strcmp(extension, lbl_80260C88) == 0)
                     kind = 2;
             }
             if (!textures[slot]->Load(path, kind)) {
@@ -911,22 +946,6 @@ inline void CBaseMaterial::ComputeSortKey() { sortKey = 0; }
 // 0x80074CA0 (212 bytes)
 inline CMaterialManager::~CMaterialManager() {
     DeleteAll(materials, materials + materialCount);
-}
-
-// 0x80074D74 (84 bytes)
-inline void CMaterialManager::FinishInitialization() {
-    _g_Game->GetRenderSettings(settings);
-    SetupDefaultMaterial();
-}
-
-// 0x80074DC8 (168 bytes)
-inline void CMaterialManager::SetupDefaultMaterial() {
-    char path[264];
-    _g_Game->GetDataFileName("$/Data/Textures/DefaultMaterialManagerTexture.bmp", path);
-    defaultMaterial = -1;
-    defaultMaterial = LoadImageFile(path, 0, 0);
-    CBaseMaterial* material = materials[defaultMaterial];
-    defaultTexture = material->Stage(0)->GetTextureIndex(0);
 }
 
 // 0x80074E70 (36 bytes)
