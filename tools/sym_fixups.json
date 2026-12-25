@@ -1339,6 +1339,10 @@
  ],
  "scene_post_processing_sounds_suite.o": [
   [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ],
+  [
    "sym_CSoundInfo_Parse",
    "CSoundInfo::Parse"
   ],
@@ -1886,6 +1890,10 @@
   ]
  ],
  "bosses_yabu_final_encounter.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
   [
    "sym_Bosses_CNormalYabu1_AdvanceSummonWraithsToSelf2Mode",
    "Bosses::CNormalYabu1::AdvanceSummonWraithsToSelf2Mode"
