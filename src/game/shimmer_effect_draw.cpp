@@ -9,10 +9,10 @@ void fn_801F3208(ShimmerEffect* self) {
     if (!self->IsActive())
         return;
     ScreenBitmap* target = getRenderTarget();
-    ScreenCamera* mainCamera = screenEffects->camera;
+    ScreenCamera* camera = screenEffects->camera;
     ScreenLevel* level = currentLevel(self);
     int missing = 1;
-    if (level && (mainCamera || !self->cameras.empty()) && Camera__6CLevelCFi(level, 0))
+    if (level && (camera || !self->cameras.empty()) && Camera__6CLevelCFi(level, 0))
         missing = 0;
     if (!missing && self->particles->count) {
         beginMaterials();
@@ -27,7 +27,7 @@ void fn_801F3208(ShimmerEffect* self) {
         if (!self->cameras.empty()) {
             ScreenCamera* lastCamera = level->camera;
             for (ScreenCamera** item = self->cameras.begin(); item != self->cameras.end(); ++item) {
-                ScreenCamera* camera = *item;
+                camera = *item;
                 if (!self->user || self->user->Uses(camera)) {
                     view seen;
                     seen = camera->View();
@@ -66,7 +66,7 @@ void fn_801F3208(ShimmerEffect* self) {
             if (_g_pMaterialManager)
                 renderDeferred(_g_pMaterialManager);
             Matrix4 matrix;
-            getViewMatrix(mainCamera, matrix);
+            getViewMatrix(camera, matrix);
             screenEffects->SetWarpCount(2);
             screenEffects->SetWarp(0, 0.002f, 0.5f, 0.4f, 1.0f);
             screenEffects->SetWarp(1, 1.0f, 1.0f, 0.0f, 0.0f);
@@ -109,9 +109,9 @@ void fn_801F3A50(ShimmerEffect* self) {
     if (!self->IsActive())
         return;
     ScreenBitmap* target = getRenderTarget();
-    ScreenCamera* mainCamera = screenEffects->camera;
+    ScreenCamera* camera = screenEffects->camera;
     ScreenLevel* level = currentLevel(self);
-    if (level && (mainCamera || !self->cameras.empty()) && self->particles->count && hasSecondStage(self->particles) == 1) {
+    if (level && (camera || !self->cameras.empty()) && self->particles->count && hasSecondStage(self->particles) == 1) {
         beginMaterials();
         fn_80011F2C(0x05555335);
         if (!fn_801F6988(ScreenCopies::Get(), 1, 0, 0, 1, 0))
@@ -124,7 +124,7 @@ void fn_801F3A50(ShimmerEffect* self) {
         if (!self->cameras.empty()) {
             ScreenCamera* lastCamera = level->camera;
             for (ScreenCamera** item = self->cameras.begin(); item != self->cameras.end(); ++item) {
-                ScreenCamera* camera = *item;
+                camera = *item;
                 if (!self->user || self->user->Uses(camera)) {
                     view seen;
                     seen = camera->View();
@@ -163,7 +163,7 @@ void fn_801F3A50(ShimmerEffect* self) {
             if (_g_pMaterialManager)
                 renderDeferred(_g_pMaterialManager);
             Matrix4 matrix;
-            getViewMatrix(mainCamera, matrix);
+            getViewMatrix(camera, matrix);
             screenEffects->SetWarpCount(2);
             screenEffects->SetWarp(0, 0.002f, 0.5f, 0.4f, 1.0f);
             screenEffects->SetWarp(1, 1.0f, 1.0f, 0.0f, 0.0f);
