@@ -13,7 +13,7 @@ void safe_remove_particle_references(void*);
 void fn_800A48FC(void*, void*);
 }
 
-// Minimal CParticle view for fn_8012BAF8: RemoveParticleReferences is defined
+// Minimal CParticle view for Delete__11CEmitSimpleFv: RemoveParticleReferences is defined
 // in scene_effects_swoosh_runtime_suite as CParticle::RemoveParticleReferences;
 // the safe_ name is renamed to the retail symbol by tools/symfix.py. The
 // [0x48] field holds a pointer whose [+0x4440] word is the particle array.
@@ -37,7 +37,7 @@ public:
     void* pad3C;
     void* pad40;
     void* pad44;
-    void* ptr48;              // 0x48: pointer read by fn_8012BAF8
+    void* ptr48;              // 0x48: pointer read by Delete__11CEmitSimpleFv
     void* array0;             // 0x50
     char pad54[4368];         // 0x50..0x110F
     void* particleArray;      // 0x1110 placeholder (accessed via raw offset)
@@ -52,7 +52,7 @@ extern char _11CEmitSimple_virtual_table[];
 extern char _5CEmit_virtual_table[];
 extern void safe_list_effect_item_begin(void*, void*, ...);
 extern void KillSimpleParticle(void*, void*, void*, void*);
-extern void fn_8012BC1C(void*, void*);
+extern void Delete__21CParticleSystemMemoryFP15CSimpleParticlei(void*, void*);
 extern int fn_8008D96C(int*);
 extern void __dt__9CParticleFv(void*, int);
 
@@ -69,9 +69,9 @@ struct SimpleParticleHeader {
     }
 };
 
-// 0x8012B0B4 (284 bytes): fn_8012B0B4 — CEmitSimple dtor: kill active
-// particles in all chunks, free chunks via fn_8012BC1C, teardown CEmit base.
-void fn_8012B0B4(void* self, int flags) {
+// 0x8012B0B4 (284 bytes): __dt__11CEmitSimpleFv — CEmitSimple dtor: kill active
+// particles in all chunks, free chunks via Delete__21CParticleSystemMemoryFP15CSimpleParticlei, teardown CEmit base.
+void __dt__11CEmitSimpleFv(void* self, int flags) {
     char* s = (char*)self;
     *(void**)(s + 452) = _11CEmitSimple_virtual_table;
     char* eff = *(char**)(s + 488);
@@ -91,7 +91,7 @@ void fn_8012B0B4(void* self, int flags) {
             }
             char* head = *(char**)(s + 540);
             *(void**)(s + 540) = *(void**)head;
-            fn_8012BC1C(self, head);
+            Delete__21CParticleSystemMemoryFP15CSimpleParticlei(self, head);
             *(int*)(s + 536) = *(int*)(s + 536) - 1;
         }
     }
@@ -103,10 +103,10 @@ void fn_8012B0B4(void* self, int flags) {
 }
 extern void ConsiderPossibleOldestParticle__8CPartDefFP9CParticlef(void*, void*, float);
 
-// 0x8012B1D0 (292 bytes): fn_8012B1D0 — update counters, count active
+// 0x8012B1D0 (292 bytes): DePro_UpdateDebugAndProfileInfo__11CEmitSimpleFv — update counters, count active
 // particles across 6-slot chunks at self+0x21c, and invoke virtual +0x28 on
 // child emitters linked via +0x208/+0x1a8.
-void fn_8012B1D0(void* self) {
+void DePro_UpdateDebugAndProfileInfo__11CEmitSimpleFv(void* self) {
     char* s = (char*)self;
     void* it;
     char* eff = *(char**)(s + 0x1e8);
@@ -205,7 +205,7 @@ int fn_8012B40C(void* self, int freeChunk) {
                 chunk = cur;
                 *(void**)prev = *(void**)chunk;
             }
-            fn_8012BC1C(self, chunk);
+            Delete__21CParticleSystemMemoryFP15CSimpleParticlei(self, chunk);
             *(int*)(s + 536) = *(int*)(s + 536) - 1;
         } else {
             int target = x_rand__Fv() % *(int*)(s + 508);
@@ -285,9 +285,9 @@ extern void fn_80249334(void*, void*, void*, float, void*, void*);
 extern const float lbl_8026F950;
 extern const float lbl_8026F954;
 
-// 0x8012B6A8 (288 bytes): fn_8012B6A8 — probabilistic particle emit check,
+// 0x8012B6A8 (288 bytes): EmitOne__11CEmitSimpleFfiR7matrix4 — probabilistic particle emit check,
 // priority budget check, allocate particle via fn_8012B560, and initialize via fn_80249334.
-int fn_8012B6A8(void* self, void* a2, void* a3, float dt) {
+int EmitOne__11CEmitSimpleFfiR7matrix4(void* self, void* a2, void* a3, float dt) {
     char* s = (char*)self;
     void* it[1];
     char* eff = *(char**)(s + 0x1e8);
@@ -317,19 +317,19 @@ int fn_8012B6A8(void* self, void* a2, void* a3, float dt) {
     fn_80249334(self, p, item, dt, a2, a3);
     return 1;
 }
-extern void fn_80087348(void*, float);
+extern void Advance__5CEmitFf(void*, float);
 extern void fn_80249F18(void*, void*, void*, float, void*);
 extern void __dt__15CSimpleParticleFv(void*, int);
 extern void fn_800A4184(void*, void*);
 
-// 0x8012B7C8 (404 bytes): fn_8012B7C8 — CEmitSimple::Update(float time).
-void fn_8012B7C8(void* self, float time) {
+// 0x8012B7C8 (404 bytes): Advance__11CEmitSimpleFf — CEmitSimple::Update(float time).
+void Advance__11CEmitSimpleFf(void* self, float time) {
     char* s = (char*)self;
     char* it[1];
     char* eff = *(char**)(s + 0x1E8);
     safe_list_effect_item_begin(it, *(char**)(eff + 0x3C) + 8);
     char* item = *(char**)(it[0] + 8);
-    fn_80087348(self, time);
+    Advance__5CEmitFf(self, time);
     char* first = *(char**)(s + 0x21C);
     if (first != 0) {
         char* chunk = first;
@@ -444,10 +444,10 @@ void* __ct__11CEmitSimpleFv(void* self) {
     return self;
 }
 
-// 0x8012BAF8 (60 bytes): fn_8012BAF8 — remove particle references, then call
+// 0x8012BAF8 (60 bytes): Delete__11CEmitSimpleFv — remove particle references, then call
 // fn_800A48FC with the [0x44] particle-array pointer and self. Mirrors the
-// matched fn_8008DA34 shape in scene_effects_swoosh_runtime_suite.
-void fn_8012BAF8(void* self) {
+// matched Delete__5CEmitFv shape in scene_effects_swoosh_runtime_suite.
+void Delete__11CEmitSimpleFv(void* self) {
     safe_remove_particle_references(self);
     void* p48 = ((CParticle*)self)->ptr48;
     fn_800A48FC(*(void**)((char*)p48 + 0x4440), self);
@@ -483,10 +483,10 @@ void fn_8012BB34(void* self, int* outCount, void* a3, void* a4, int* outEmitters
     }
 }
 
-// 0x8012BC1C (100 bytes): fn_8012BC1C — walk 68-byte records from arr+8
+// 0x8012BC1C (100 bytes): Delete__21CParticleSystemMemoryFP15CSimpleParticlei — walk 68-byte records from arr+8
 // to arr+416 calling __dt__15CSimpleParticleFv(p, 2), then call fn_800A4184 through
 // the object at self+72's field at +17472 with arr.
-void fn_8012BC1C(void* self, void* arr) {
+void Delete__21CParticleSystemMemoryFP15CSimpleParticlei(void* self, void* arr) {
     char* p = (char*)arr + 8;
     char* end = (char*)arr + 416;
     while (p < end) {

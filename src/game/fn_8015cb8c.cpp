@@ -3,7 +3,7 @@ extern void** _g_Game;
 extern const char lbl_80275480[];
 
 float x_cos__Ff(float angle);
-void fn_80130224(void* self, float arg);
+void DrawTexture__13CScreenSpriteFf(void* self, float arg);
 int x_sprintf__FPcPCce(char* dst, const char* fmt, ...);
 void fn_8015C890(void* self, const char* str, void* game, float sx, float sy, float x, float y, float alpha);
 
@@ -24,7 +24,7 @@ void fn_8015CB8C(char* self) {
     char* vt = *(char**)(self + 0x4C);
     ((VFn2)*(void**)(vt + 0x2C))(self + *(short*)(vt + 0x28), x, y);
 
-    fn_80130224(self, 1.0f);
+    DrawTexture__13CScreenSpriteFf(self, 1.0f);
 
     float alpha = 1.0f;
     float px = x, py = y;

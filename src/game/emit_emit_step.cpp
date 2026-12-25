@@ -13,10 +13,10 @@ extern "C" {
     
     int fn_800886C0(CEmit*);
     int fn_80234880(CEmitDef*, unsigned int);
-    void fn_80087CF8(CEmit*, unsigned int, float, float);
-    int fn_80087EDC(CEmit*, matrix4*);
-    void fn_80088038(CEmit*, matrix4*);
-    void fn_80087610(CEmit*, float);
+    void EmitSome__5CEmitFUiff(CEmit*, unsigned int, float, float);
+    int GetPosFromShape__5CEmitFR7matrix4(CEmit*, matrix4*);
+    void SetEmitAngle__5CEmitFR7matrix4(CEmit*, matrix4*);
+    void CheckEmit__5CEmitFf(CEmit*, float);
 }
 
 float x_frand(float, float);
@@ -191,7 +191,7 @@ public:
 };
 
 
-void fn_80087610(CEmit* self, float time) {
+void CheckEmit__5CEmitFf(CEmit* self, float time) {
     if (self->HasEmitFlag(1)) {
         return;
     }
@@ -265,7 +265,7 @@ void fn_80087610(CEmit* self, float time) {
                 return;
             }
         }
-        fn_80087CF8(self, numToEmit, interval, time);
+        EmitSome__5CEmitFUiff(self, numToEmit, interval, time);
         if (fn_80234880(self->unk1E8, 1) != 0) {
             self->unk210 = self->unk1E8->GetRate() + x_frand(-self->unk1E8->unk24, self->unk1E8->unk24);
         }
@@ -281,7 +281,7 @@ static inline float AbsFloat(float x) {
     return (x < 0.0f) ? -x : x;
 }
 
-void fn_80087CF8(CEmit* self, unsigned int count, float interval, float time) {
+void EmitSome__5CEmitFUiff(CEmit* self, unsigned int count, float interval, float time) {
     float t = time;
     if (interval != 0.0f) {
         t = self->unk1F0;
@@ -294,10 +294,10 @@ void fn_80087CF8(CEmit* self, unsigned int count, float interval, float time) {
         } else {
             mat.Identity();
             if (AbsFloat(self->unk1E8->unkBC) >= 0.0001f) {
-                fn_80088038(self, &mat);
+                SetEmitAngle__5CEmitFR7matrix4(self, &mat);
             }
             if (self->unk1E8->unk04 != 0) {
-                int done = fn_80087EDC(self, &mat);
+                int done = GetPosFromShape__5CEmitFR7matrix4(self, &mat);
                 self->EmitOne(t, 1, mat);
                 if (done != 0) {
                     self->unk204 |= 1;
@@ -314,32 +314,32 @@ void fn_80087CF8(CEmit* self, unsigned int count, float interval, float time) {
 
 extern "C" {
 matrix4 fn_802213BC(const matrix4&, const matrix4&);
-void fn_80088778(CEmit*, matrix4*);
-void fn_800888F8(CEmit*, matrix4*);
-void fn_80088C90(CEmit*, matrix4*);
-void fn_80089168(CEmit*, matrix4*);
-void fn_800896E0(CEmit*, matrix4*);
-void fn_80089D4C(CEmit*, matrix4*);
-void fn_8008A3C8(CEmit*, matrix4*);
-void fn_8008A764(CEmit*, matrix4*);
-void fn_8008AE88(CEmit*, matrix4*);
-void fn_8008B570(CEmit*, matrix4*);
-void fn_8008BBE0(CEmit*, matrix4*);
-void fn_8008DE30(CEmit*, matrix4*);
-void fn_8008DEF8(CEmit*, matrix4*);
-void fn_8008D428(CEmit*, matrix4*);
-int fn_8008C458(CEmit*, matrix4*);
-int fn_8008CBE8(CEmit*, matrix4*);
+void ShapeLine__5CEmitFR7matrix4(CEmit*, matrix4*);
+void ShapeRect__5CEmitFR7matrix4(CEmit*, matrix4*);
+void ShapeRectEdge__5CEmitFR7matrix4(CEmit*, matrix4*);
+void ShapeCircle__5CEmitFR7matrix4(CEmit*, matrix4*);
+void ShapeCylinder__5CEmitFR7matrix4(CEmit*, matrix4*);
+void ShapeCone__5CEmitFR7matrix4(CEmit*, matrix4*);
+void ShapeConic__5CEmitFR7matrix4(CEmit*, matrix4*);
+void ShapePyramid__5CEmitFR7matrix4(CEmit*, matrix4*);
+void ShapeEnagon__5CEmitFR7matrix4(CEmit*, matrix4*);
+void ShapeBox__5CEmitFR7matrix4(CEmit*, matrix4*);
+void ShapeBoxEdge__5CEmitFR7matrix4(CEmit*, matrix4*);
+void ShapeTri__5CEmitFR7matrix4(CEmit*, matrix4*);
+void ShapeTriCenter__5CEmitFR7matrix4(CEmit*, matrix4*);
+void ShapeTriEdge__5CEmitFR7matrix4(CEmit*, matrix4*);
+int ShapeSphere__5CEmitFR7matrix4(CEmit*, matrix4*);
+int ShapeSphereEdge__5CEmitFR7matrix4(CEmit*, matrix4*);
 }
-int fn_80087EDC(CEmit* self, matrix4* mat) {
+int GetPosFromShape__5CEmitFR7matrix4(CEmit* self, matrix4* mat) {
  int done=0; switch(self->unk1E8->unk04) { case 0: break;
- case 1: fn_80088778(self,mat); break; case 2: fn_800888F8(self,mat); break; case 3: fn_80088C90(self,mat); break;
- case 7: fn_80089168(self,mat); break; case 12: case 13: fn_800896E0(self,mat); break; case 14: case 15: fn_80089D4C(self,mat); break;
- case 16: case 17: fn_8008A3C8(self,mat); break; case 20: case 21: fn_8008A764(self,mat); break; case 18: case 19: fn_8008AE88(self,mat); break;
- case 10: fn_8008B570(self,mat); break; case 11: fn_8008BBE0(self,mat); break; case 8: done=fn_8008C458(self,mat); break; case 9: done=fn_8008CBE8(self,mat); break;
- case 4: fn_8008DE30(self,mat); break; case 6: fn_8008DEF8(self,mat); break; case 5: fn_8008D428(self,mat); break; } return done;
+ case 1: ShapeLine__5CEmitFR7matrix4(self,mat); break; case 2: ShapeRect__5CEmitFR7matrix4(self,mat); break; case 3: ShapeRectEdge__5CEmitFR7matrix4(self,mat); break;
+ case 7: ShapeCircle__5CEmitFR7matrix4(self,mat); break; case 12: case 13: ShapeCylinder__5CEmitFR7matrix4(self,mat); break; case 14: case 15: ShapeCone__5CEmitFR7matrix4(self,mat); break;
+ case 16: case 17: ShapeConic__5CEmitFR7matrix4(self,mat); break; case 20: case 21: ShapePyramid__5CEmitFR7matrix4(self,mat); break; case 18: case 19: ShapeEnagon__5CEmitFR7matrix4(self,mat); break;
+ case 10: ShapeBox__5CEmitFR7matrix4(self,mat); break; case 11: ShapeBoxEdge__5CEmitFR7matrix4(self,mat); break; case 8: done=ShapeSphere__5CEmitFR7matrix4(self,mat); break; case 9: done=ShapeSphereEdge__5CEmitFR7matrix4(self,mat); break;
+ case 4: ShapeTri__5CEmitFR7matrix4(self,mat); break; case 6: ShapeTriCenter__5CEmitFR7matrix4(self,mat); break; case 5: ShapeTriEdge__5CEmitFR7matrix4(self,mat); break; } return done;
 }
-void fn_80088038(CEmit* self, matrix4* mat) {
+void SetEmitAngle__5CEmitFR7matrix4(CEmit* self, matrix4* mat) {
     float angleZ = x_frand(-self->unk1E8->unkBC, self->unk1E8->unkBC);
     float pi = 3.1415927f;
     float angleY = x_frand(-pi, pi);

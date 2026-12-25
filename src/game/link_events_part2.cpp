@@ -72,20 +72,20 @@ void ConnectMachineParts__18CMachineConnectionFR6CActorR6CActoriiQ218CMachineCon
 void fn_80101CFC(char* channel);
 int fn_80101E18(char* channel, CTextFileParser* parser);
 void BounceEvent__9CParticleFPC10CCollisionff(CParticle* particle, void* collision, float normalMultiplier, float tangentMultiplier);
-void fn_80051A44(CLevel* level, float time, unsigned int shakeType, unsigned int directions, float magnitude,
+void ActivateScreenShake__6CLevelFfUiUifffRC7vector3fff(CLevel* level, float time, unsigned int shakeType, unsigned int directions, float magnitude,
                  float edgeMagnitude, float radius, const LinkVector3& position, float frequency, float inTime,
                  float outTime);
 void fn_80051CA0(CLevel* level, CActor* source, float intensity, float time, float radius, float edgeMultiplier);
 void fn_800D0B50(CActor* actor, float intensity, float time);
 void fn_80051CC4(CLevel* level, int player, float intensity, float time);
-void fn_80051B6C(CLevel* level, float red, float green, float blue, float alpha, float time, float fadeInTime,
+void ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(CLevel* level, float red, float green, float blue, float alpha, float time, float fadeInTime,
                  float fadeOutTime, float radius, const LinkVector3& position, const void* camera);
 void fn_80065FE8(const CLinkEventToForceImpulse* self, CActor* source, CLevel* level, const LinkVector3& position);
 CActor* fn_80124208(void* memory, const char* text, float time);
 CHistoryItem* __ct__12CHistoryItemFv(CHistoryItem* item);
-int fn_80045EFC(CHistoryItem* item, CTextFileParser* parser, const char* fileProperty, const char* itemProperty);
-void fn_8004F5E0(CLevel* level, const char* name);
-void fn_80051EB4(CLevel* level, const char* name);
+int ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(CHistoryItem* item, CTextFileParser* parser, const char* fileProperty, const char* itemProperty);
+void PlayPerformanceGroup__6CLevelFPCc(CLevel* level, const char* name);
+void StopPerformanceGroup__6CLevelFPCc(CLevel* level, const char* name);
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const void* pointer);
 void fn_80051F88(CLevel* level, float duration, float change, float offset);
 void __ct__Q214CMoveBehaviour9CMoveInfoFv(char* move);
@@ -103,7 +103,7 @@ void fn_800D6730(CActor* actor, int material, int frame);
 void __ct__4CFogFv(char* fog);
 int ParseProperty__4CFogFR15CTextFileParser(char* fog, CTextFileParser* parser);
 void* AAA_GetDefaultAudioInstance(int soundId);
-int fn_8013B4D0(void* instance, int variable, int value);
+int AAA_SetInstanceVariance(void* instance, int variable, int value);
 void fn_800EE0E0(CActor* actor, CActor* source, int springId, float damping, float mass);
 void fn_80083A3C(CTextSubstitution* substitution);
 int fn_80083A60(CTextSubstitution* substitution, CTextFileParser* parser);
@@ -587,7 +587,7 @@ CLinkEventToShakeScreen* fn_8006D610(CLinkEventToShakeScreen* self) {
 void fn_8006D680(const CLinkEventToShakeScreen* self, CActor*, CActor* source, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025E548);
     if (source)
-        fn_80051A44(source->level, self->time, self->shakeType, self->shakeDirections, self->magnitude,
+        ActivateScreenShake__6CLevelFfUiUifffRC7vector3fff(source->level, self->time, self->shakeType, self->shakeDirections, self->magnitude,
                     self->edgeMagnitude, self->radius, source->position, self->frequency, self->inTime, self->outTime);
 }
 
@@ -596,7 +596,7 @@ void fn_8006D700(const CLinkEventToShakeScreen* self, CParticle* particle) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025E558);
     if (particle) {
         CLevel* level = Level__9CParticle(particle);
-        fn_80051A44(level, self->time, self->shakeType, self->shakeDirections, self->magnitude, self->edgeMagnitude,
+        ActivateScreenShake__6CLevelFfUiUifffRC7vector3fff(level, self->time, self->shakeType, self->shakeDirections, self->magnitude, self->edgeMagnitude,
                     self->radius, particle->Position(), self->frequency, self->inTime, self->outTime);
     }
 }
@@ -703,7 +703,7 @@ CLinkEventToFlashScreen* fn_8006DAD4(CLinkEventToFlashScreen* self) {
 void fn_8006DB38(const CLinkEventToFlashScreen* self, CActor*, CActor* source, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025E830);
     if (source)
-        fn_80051B6C(source->level, self->red, self->green, self->blue, self->alpha, self->time, self->fadeInTime,
+        ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(source->level, self->red, self->green, self->blue, self->alpha, self->time, self->fadeInTime,
                     self->fadeOutTime, self->radius, source->position, 0);
 }
 
@@ -712,7 +712,7 @@ void fn_8006DBB8(const CLinkEventToFlashScreen* self, CParticle* particle) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025E840);
     if (particle) {
         CLevel* level = Level__9CParticle(particle);
-        fn_80051B6C(level, self->red, self->green, self->blue, self->alpha, self->time, self->fadeInTime,
+        ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(level, self->red, self->green, self->blue, self->alpha, self->time, self->fadeInTime,
                     self->fadeOutTime, self->radius, particle->Position(), 0);
     }
 }
@@ -843,7 +843,7 @@ CLinkEventToChangeHistoryItem* fn_8006E108(CLinkEventToChangeHistoryItem* self) 
 // CLinkEventToChangeHistoryItem::ParseProperty
 int fn_8006E15C(CLinkEventToChangeHistoryItem* self, CTextFileParser* parser) {
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025EA38)
-        || fn_80045EFC(&self->item, parser, lbl_8025EC98, lbl_8025ECA0))
+        || ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(&self->item, parser, lbl_8025EC98, lbl_8025ECA0))
         return 1;
     return ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
 }
@@ -861,8 +861,8 @@ CCopyHistoryLinkEvent* fn_8006E1DC(CCopyHistoryLinkEvent* self) {
 // CCopyHistoryLinkEvent::ParseProperty
 int fn_8006E230(CCopyHistoryLinkEvent* self, CTextFileParser* parser) {
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025ECA8)
-        || fn_80045EFC(&self->source, parser, lbl_8025ECE8, lbl_8025ECEC)
-        || fn_80045EFC(&self->target, parser, lbl_8025ECF0, lbl_8025ECF4))
+        || ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(&self->source, parser, lbl_8025ECE8, lbl_8025ECEC)
+        || ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(&self->target, parser, lbl_8025ECF0, lbl_8025ECF4))
         return 1;
     return ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
 }
@@ -915,11 +915,11 @@ void fn_8006E470(const CPerformanceGroupLinkEvent* self, CActor*, CActor*, CActo
     switch (self->action) {
     case 0:
         NarrateLink__5CGameFP6CActorPCce(game, target, lbl_8025ED18, self->name.data);
-        fn_8004F5E0(level, self->name.data);
+        PlayPerformanceGroup__6CLevelFPCc(level, self->name.data);
         break;
     case 1:
         NarrateLink__5CGameFP6CActorPCce(game, target, lbl_8025ED30, self->name.data);
-        fn_80051EB4(level, self->name.data);
+        StopPerformanceGroup__6CLevelFPCc(level, self->name.data);
         break;
     }
 }
@@ -1463,7 +1463,7 @@ CLinkEventToChangeSoundProperties* fn_8006F978(CLinkEventToChangeSoundProperties
 void fn_8006F9C4(const CLinkEventToChangeSoundProperties* self, CActor*, CActor*, CActor*) {
     void* instance = AAA_GetDefaultAudioInstance(self->soundId);
     if (instance) {
-        int code = fn_8013B4D0(instance, self->variable, self->value);
+        int code = AAA_SetInstanceVariance(instance, self->variable, self->value);
         if (code < 0)
             LogWarning__5CGameFPCce(_g_Game, lbl_8025FCC0, self->soundId, self->variable, self->value, code);
     }
@@ -1584,7 +1584,7 @@ void fn_8006FDF8(CLinkEvent* self) {
 // CMemoryUnitLinkEvent::ParseProperty
 int fn_8006FE28(CMemoryUnitLinkEvent* self, CTextFileParser* parser) {
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80260054)
-        || fn_80045EFC(&self->item, parser, lbl_8025FF14, lbl_8025FF18))
+        || ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(&self->item, parser, lbl_8025FF14, lbl_8025FF18))
         return 1;
     return ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
 }

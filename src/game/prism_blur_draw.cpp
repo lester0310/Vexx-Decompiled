@@ -11,7 +11,7 @@ void fn_801F1A6C(TintedBlurEffect* self) {
     ScreenBitmap* target = getRenderTarget();
     beginMaterials();
     updateFog();
-    fn_80011F2C(0x05555333);
+    DRAW_SetMode__FUi(0x05555333);
     if (fn_801F6988(ScreenCopies::Get(), 1, 0, 0, 1, 0)) {
         beginMaterials();
         fn_8002E6E8(1);

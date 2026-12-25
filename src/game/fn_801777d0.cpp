@@ -67,7 +67,7 @@ CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const safe_ptr*);
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
     CLevel*, CCollision&, const CActor*, int, const vector3& from, const vector3& move, float radius);
 void* FluidRegionContaining__6CLevelCFRC7vector3(CLevel*, const vector3&);
-vector3 fn_801171C0(const vector3& from, const vector3& to, float t, int); // LinearVector3Blend
+vector3 LinearVector3Blend__FRC7vector3RC7vector3fi(const vector3& from, const vector3& to, float t, int); // LinearVector3Blend
 }
 
 struct CGround {
@@ -160,7 +160,7 @@ extern "C" void fn_801777D0(CPlayerObject* self) {
         }
         blocked = true;
     }
-    self->m_cameraTarget = fn_801171C0(self->m_cameraTarget, target, 0.2f, 1);
+    self->m_cameraTarget = LinearVector3Blend__FRC7vector3RC7vector3fi(self->m_cameraTarget, target, 0.2f, 1);
     self->m_cameraTarget += moved;
     vector3 position(0.0f, 0.0f, -1.0f);
     position.RotateX(self->m_cameraPitch);
@@ -170,5 +170,5 @@ extern "C" void fn_801777D0(CPlayerObject* self) {
     if (!blocked || self->m_crouching) {
         position += offset;
     }
-    self->m_cameraPosition = fn_801171C0(self->m_cameraPosition, position, 0.2f, 1);
+    self->m_cameraPosition = LinearVector3Blend__FRC7vector3RC7vector3fi(self->m_cameraPosition, position, 0.2f, 1);
 }

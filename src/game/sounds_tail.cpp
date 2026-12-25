@@ -126,7 +126,7 @@ void fn_8007EF38(CSoundManagerStub*, int);
 int fn_80080388(CSoundsData*, CSoundEntry*, float, float, int);
 int fn_800804CC(CSoundsData*, CSoundEntry*, float, float, int);
 
-int fn_8013B590(int, int, float*);
+int AAA_GetParameterModulatorValue(int, int, float*);
 void fn_8007EA24(void*, const Vec3*);
 int AAA_Get3DParameterModulatorValue(int, int, AAA_Source3DInfo*);
 void AAA_Set3DParameterModulatorValue(int, int, AAA_Source3DInfo*);
@@ -216,8 +216,8 @@ extern const char lbl_80262020[];
 extern const char lbl_80262040[];
 extern const char lbl_80262068[];
 
-int fn_8013B524(int, int, float, float);
-int fn_8013B4D0(int, int, int);
+int AAA_SetParameterModulatorValue(int, int, float, float);
+int AAA_SetInstanceVariance(int, int, int);
 int LoadAudioObject__13CSoundManagerFi(CSoundManagerStub*, int, int);
 int MicrophoneCount__6CLevelCFv(const CLevelStub*);
 CMicrophoneStub* Microphone__6CLevelCFi(const CLevelStub*, int);
@@ -382,10 +382,10 @@ static inline void ClampRange(float& v, const float& lo, const float& hi) {
 int fn_80080610(CSoundsData* self, CSoundEntry* it, int relative, float pitch, float time) {
     struct { float target; } frame;
     if (relative == 1) {
-        if (fn_8013B590(it->audioObj, 3, &frame.target) == 0) {
+        if (AAA_GetParameterModulatorValue(it->audioObj, 3, &frame.target) == 0) {
             frame.target += pitch;
             ClampRange(frame.target, lbl_80262064, lbl_80262060);
-            if (fn_8013B524(it->audioObj, 3, frame.target, time) != 0)
+            if (AAA_SetParameterModulatorValue(it->audioObj, 3, frame.target, time) != 0)
                 LogWarning__5CGameFPCce(_g_Game, lbl_80262020);
         } else {
             LogWarning__5CGameFPCce(_g_Game, lbl_80262040);
@@ -393,7 +393,7 @@ int fn_80080610(CSoundsData* self, CSoundEntry* it, int relative, float pitch, f
     } else {
         frame.target = pitch;
         ClampRange(frame.target, lbl_80262064, lbl_80262060);
-        if (fn_8013B524(it->audioObj, 3, frame.target, time) != 0)
+        if (AAA_SetParameterModulatorValue(it->audioObj, 3, frame.target, time) != 0)
             LogWarning__5CGameFPCce(_g_Game, lbl_80262020);
     }
     return 1;
@@ -408,7 +408,7 @@ int fn_80080754(CSoundsData* self, const CSoundDef* def) {
         audioObj = LoadAudioObject__13CSoundManagerFi(_g_Game->soundMgr, def->id, 0);
     if (audioObj != 0) {
         for (int i = 0; i < def->modCount; ++i) {
-            if (fn_8013B4D0(audioObj, def->mods[i].a, def->mods[i].b) != 0)
+            if (AAA_SetInstanceVariance(audioObj, def->mods[i].a, def->mods[i].b) != 0)
                 LogWarning__5CGameFPCce(_g_Game, lbl_80262068);
         }
     }
@@ -902,7 +902,7 @@ float fn_80081A88(CSoundsData* self, int slot) {
     float val = lbl_802620EC;
     CSoundEntry* it = FindBySlotEnd(self, slot);
     if (it != self->sounds.end()) {
-        int err = fn_8013B590(it->audioObj, 0, &val);
+        int err = AAA_GetParameterModulatorValue(it->audioObj, 0, &val);
         if (err != 0) {
             LogWarning__5CGameFPCce(_g_Game, lbl_80261F24, err);
             val = lbl_802620EC;
@@ -918,7 +918,7 @@ float fn_80081B44(CSoundsData* self, int slot) {
     float val = lbl_802620F0;
     CSoundEntry* it = FindBySlotEnd(self, slot);
     if (it != self->sounds.end()) {
-        int err = fn_8013B590(it->audioObj, 3, &val);
+        int err = AAA_GetParameterModulatorValue(it->audioObj, 3, &val);
         if (err != 0) {
             LogWarning__5CGameFPCce(_g_Game, lbl_80261F40, err);
             val = lbl_802620F0;

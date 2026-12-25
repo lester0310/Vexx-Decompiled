@@ -27,14 +27,14 @@ int x_sprintf__FPcPCce(char*, const char*, ...);
 void* fn_801386E4(unsigned int size, const char* file, int line);
 void __dt__8CPosTypeFv(void*);
 int fn_80043D0C(CGame*);                                                // CGame::TotalSavedHistoryItems
-void fn_80043B9C(CGame*, void* item, int value, int, int, int, CLevel*);  // CGame::SetHistoryItem
+void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, void* item, int value, int, int, int, CLevel*);  // CGame::SetHistoryItem
 int fn_80043CC8(CGame*, void* item);                                    // CGame::HistoryItemValue
 CHistory* fn_80046D78(CHistories*, const char*);                        // CHistories::FindHistory
 void* FindHistoryItem__10CHistoriesCFPCcUs(const CHistories*, const char*, unsigned short);
 void CMemoryUnitLinkEvent__SetActions(CLinkEvent*, int, const char*);
 void fn_8015682C(CJinxedGame*, int);  // CJinxedGame::SetTotalHeartsCollected
 int fn_801567AC(CJinxedGame*);        // total hearts collected
-void fn_80156AEC(CJinxedGame*);       // CJinxedGame::SetSaveGamesHeartsChecked
+void SetSaveGamesHeartsChecked__11CJinxedGameFv(CJinxedGame*);       // CJinxedGame::SetSaveGamesHeartsChecked
 extern const char lbl_80273B0C[];  // ""
 extern const char lbl_80273B10[];  // "game%d"
 extern const char lbl_80273B18[];  // "MemU."
@@ -68,7 +68,7 @@ void fn_80158588(CMascotSavedGame* self) {
         for (int i = 0; i < count; i++) {
             int items = _g_JinxedGame->histories->histories[i]->NumberOfItems();
             for (int j = 0; j < items; j++) {
-                if (fn_80046B20(_g_JinxedGame->histories->histories[i], j + 1)) {
+                if (ItemSaveFlagSet__8CHistoryCFi(_g_JinxedGame->histories->histories[i], j + 1)) {
                     self->savedGame[STREAM_ITEMS + saved].value = _g_JinxedGame->histories->histories[i]->values[j].value;
                     saved++;
                 }
@@ -85,7 +85,7 @@ void fn_801586D4(CMascotSavedGame* self) {
         for (int i = 0; i < count; i++) {
             int items = _g_JinxedGame->histories->histories[i]->NumberOfItems();
             for (int j = 1; j <= items; j++) {
-                if (fn_80046B20(_g_JinxedGame->histories->histories[i], j)) {
+                if (ItemSaveFlagSet__8CHistoryCFi(_g_JinxedGame->histories->histories[i], j)) {
                     if (i == 19) {
                         saved++;
                     } else {
@@ -100,7 +100,7 @@ void fn_801586D4(CMascotSavedGame* self) {
         int hearts = fn_8015888C(self);
         fn_8015682C(_g_JinxedGame, hearts);
         for (int slot = 0; slot < 4; slot++)
-            fn_80043B9C(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, slot + 20), self->slotHearts[slot], 0, 0, 1, 0);
+            SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, slot + 20), self->slotHearts[slot], 0, 0, 1, 0);
     }
 }
 
@@ -113,7 +113,7 @@ int fn_8015888C(CMascotSavedGame* self) {
         for (int i = 0; i < count; i++) {
             int items = _g_JinxedGame->histories->histories[i]->NumberOfItems();
             for (int j = 1; j <= items; j++) {
-                if (fn_80046B20(_g_JinxedGame->histories->histories[i], j)) {
+                if (ItemSaveFlagSet__8CHistoryCFi(_g_JinxedGame->histories->histories[i], j)) {
                     if (i == 22 && j > 0 && j <= 81) {
                         if (self->savedGame[STREAM_ITEMS + saved++].value) hearts++;
                     } else {
@@ -134,7 +134,7 @@ int fn_801589C4(CMascotSavedGame*) {
         for (int i = 0; i < count; i++) {
             int items = _g_JinxedGame->histories->histories[i]->NumberOfItems();
             for (int j = 1; j <= items; j++) {
-                if (fn_80046B20(_g_JinxedGame->histories->histories[i], j)) {
+                if (ItemSaveFlagSet__8CHistoryCFi(_g_JinxedGame->histories->histories[i], j)) {
                     if (i == 22 && j > 0 && j <= 81) {
                         if (_g_JinxedGame->histories->histories[22]->values[j - 1].value) hearts++;
                     }
@@ -270,7 +270,7 @@ void CMascotSavedGame__SetUpNextCheckSaveGameHeartsCollected(CMascotSavedGame* s
         }
     }
     if (self->checkedSlot == 4) {
-        fn_80156AEC(_g_JinxedGame);
+        SetSaveGamesHeartsChecked__11CJinxedGameFv(_g_JinxedGame);
         self->checking = 0;
     }
 }
@@ -278,7 +278,7 @@ void CMascotSavedGame__SetUpNextCheckSaveGameHeartsCollected(CMascotSavedGame* s
 // 0x801590EC (128 bytes): CMascotSavedGame::SetSaveGamesHeartsCollected
 void fn_801590EC(CMascotSavedGame* self, int slot, int hearts) {
     self->slotHearts[slot] = hearts;
-    fn_80043B9C(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, slot + 20), hearts, 0, 0, 1, 0);
+    SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, slot + 20), hearts, 0, 0, 1, 0);
 }
 
 // 0x8015916C (88 bytes): CMascotSavedGame::GetSaveGamesHeartsCollected

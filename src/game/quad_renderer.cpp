@@ -51,7 +51,7 @@ void fn_801F7DBC(QuadRenderer* self) {
                 FOG->SetColor(saved);
             }
         }
-        fn_80011F2C(0x5335335);
+        DRAW_SetMode__FUi(0x5335335);
         fn_8002EB50(1, 6, 0);
         lbl_802A7E50 = 0;
     }

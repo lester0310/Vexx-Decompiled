@@ -23,7 +23,7 @@ extern "C" {
 extern int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const CProperty*);
 extern int FindProperty__15CTextFileParserFPC9CProperty(void*, const CProperty*);
 extern float x_ModAngle2__Ff(float);
-extern void fn_8012A390(AngularPhysics*);
+extern void CorrectSpeed__15CAngularPhysicsFv(AngularPhysics*);
 
 // 0x80129BD0 (192 bytes): fn_80129BD0 — CAngularPhysics constructor: clear the vectors.
 AngularPhysics* fn_80129BD0(AngularPhysics* self) {
@@ -58,9 +58,9 @@ static inline void BounceAxis(float& velocity, const float& bounce, float past, 
 static inline bool IsMovableAxis(float inertia) { return inertia > 0.0f && inertia < 1e+30f; }
 
 extern "C" {
-// 0x80129C90 (1792 bytes): fn_80129C90 — CAngularPhysics::Update: apply spring force,
+// 0x80129C90 (1792 bytes): Update__15CAngularPhysicsFRC7radian3f — CAngularPhysics::Update: apply spring force,
 // friction and angle limits to each axis, then clear the forces and clamp.
-void fn_80129C90(AngularPhysics* self, const AngularVec* angles, float dt) {
+void Update__15CAngularPhysicsFRC7radian3f(AngularPhysics* self, const AngularVec* angles, float dt) {
     const float springDamping = 0.8f, velocityDamping = 0.98f;
     if (IsMovable(self->inertia.x)) {
         float angle = angles->x;
@@ -151,7 +151,7 @@ void fn_80129C90(AngularPhysics* self, const AngularVec* angles, float dt) {
     }
     AngularVec& force = self->force;
     force.x = force.y = force.z = 0.0f;
-    fn_8012A390(self);
+    CorrectSpeed__15CAngularPhysicsFv(self);
 }
 }
 
@@ -186,9 +186,9 @@ extern const CProperty lbl_8026F430[] = {
 };
 
 extern "C" {
-// 0x8012A390 (184 bytes): fn_8012A390 — limit each velocity to its maximum; an axis
+// 0x8012A390 (184 bytes): CorrectSpeed__15CAngularPhysicsFv — limit each velocity to its maximum; an axis
 // without a positive maximum is not limited.
-void fn_8012A390(AngularPhysics* self) {
+void CorrectSpeed__15CAngularPhysicsFv(AngularPhysics* self) {
     if (!(self->maxVelocity.x <= 0.0f)) {
         if (self->velocity.x > self->maxVelocity.x) {
             self->velocity.x = self->maxVelocity.x;
@@ -218,8 +218,8 @@ int fn_8012A448(void* self, void* parser) {
     return FindProperty__15CTextFileParserFPC9CProperty(self, lbl_8026F430) != 0;
 }
 
-// 0x8012A480 (172 bytes): fn_8012A480 — true if no axis can move.
-int fn_8012A480(AngularPhysics* self) {
+// 0x8012A480 (172 bytes): IsEmpty__15CAngularPhysicsCFv — true if no axis can move.
+int IsEmpty__15CAngularPhysicsCFv(AngularPhysics* self) {
     int any = 0;
     if (IsMovableAxis(self->inertia.x) || IsMovableAxis(self->inertia.y) || IsMovableAxis(self->inertia.z)) {
         any = 1;
@@ -227,9 +227,9 @@ int fn_8012A480(AngularPhysics* self) {
     return any ^ 1;
 }
 
-// 0x8012A52C (172 bytes): fn_8012A52C — parse one property; a maximum velocity that
+// 0x8012A52C (172 bytes): ParseProperty__15CAngularPhysicsFR15CTextFileParser — parse one property; a maximum velocity that
 // is not positive becomes one full turn.
-int fn_8012A52C(AngularPhysics* self, void* parser) {
+int ParseProperty__15CAngularPhysicsFR15CTextFileParser(AngularPhysics* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026F430) != 0) {
         result = 1;

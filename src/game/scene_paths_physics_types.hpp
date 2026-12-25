@@ -489,7 +489,7 @@ const vector3* GetPhyVelocity__15CSimpleParticle(const PathNode*) __asm__("sym_C
 float x_atan2__Fff(float, float);
 float x_sin__Ff(float);
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const void*);
-void fn_80127E18(Performance*, int);
+void __dt__12CPerformanceFv(Performance*, int);
 void fn_80230620(PerformanceGroup*);
 void fn_802306E4(PerformanceGroups*, const Empty&);
 void fn_0x80223C28(Items<String*>*, const Empty&);
@@ -500,7 +500,7 @@ void fn_8022FFB0(Items<Performance*>*, int);
 void fn_8007A38C(PerformanceGroup*);
 void fn_801285B8(Performance*);
 void fn_80129A40(Performance*);
-void fn_80129A44(Performance*, void*);
+void StartPlaying__12CPerformanceFR6CLevel(Performance*, void*);
 int fn_80129AC0(Performance*, float);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void*);
 void fn_8005E254(PerformanceGroup*, void* actor);
@@ -509,7 +509,7 @@ int* fn_802306B0(int*, int*, const int&);
 void fn_0x8022A3EC(Items<int>*, const int&);
 void fn_802305F8(Items<Performance*>*, const Empty&);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
-void fn_80079E48(PerformanceGroup*, float);
+void Update__17CPerformanceGroupFf(PerformanceGroup*, float);
 int fn_80079F64(PerformanceGroups*, int);
 int sym_CPerformanceGroup_Load(PerformanceGroup*, const char*);
 }
@@ -526,7 +526,7 @@ inline int PerformanceGroup::Start(void* argument) {
     int isStarted = 1;
     time = 0.0f;
     for (int i = 0; i < size(); ++i)
-        fn_80129A44((*this)[i], argument);
+        StartPlaying__12CPerformanceFR6CLevel((*this)[i], argument);
     isPlaying = 1;
     return isStarted;
 }

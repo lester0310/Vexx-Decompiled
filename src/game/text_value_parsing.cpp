@@ -98,8 +98,8 @@ static inline bool skip_parse_exp(char** pp) {
     return r;
 }
 
-// 0x8012E9EC (704 bytes): fn_8012E9EC — parse float from string stream.
-int fn_8012E9EC(char** pstr, float* out) {
+// 0x8012E9EC (704 bytes): GetFloat__7CParserFRPCcRf — parse float from string stream.
+int GetFloat__7CParserFRPCcRf(char** pstr, float* out) {
     skip_parse_ws(pstr);
     char* p = *pstr;
     skip_parse_sign_mp(&p);

@@ -77,15 +77,15 @@ extern const float lbl_802757A8; // 0.2f
 extern const float lbl_802757AC; // 1.0f
 extern const float lbl_802757B0; // 3.0f
 
-void* fn_8012FF64(void* obj, int arg);
+void* __ct__13CScreenSpriteFi(void* obj, int arg);
 void fn_80226014(float* first, float* last, const float& val);
-void fn_80130168(void* obj, int idx, const char* name);
+void Load__13CScreenSpriteFiPCc(void* obj, int idx, const char* name);
 void* __nw__FUi(unsigned int size);
-void fn_80130264(void* obj, float a, float b);
+void SetPosition__13CScreenSpriteFff(void* obj, float a, float b);
 float Width__5CFontCFPCc(void* mgr, const char* name);
 
 void* fn_8015DDF8(CHudCounter* self, const char* name1, const char* name2) {
-    fn_8012FF64(self, 1);
+    __ct__13CScreenSpriteFi(self, 1);
     self->m_Sub = 0;
     self->m_Vtbl = &lbl_802B33D0;
 
@@ -98,13 +98,13 @@ void* fn_8015DDF8(CHudCounter* self, const char* name1, const char* name2) {
     self->m_Mode = 4;
     if (name1 == 0)
         name1 = lbl_80274454;
-    fn_80130168(self, 0, name1);
+    Load__13CScreenSpriteFiPCc(self, 0, name1);
     self->m_Frame = 0;
 
     if (name2 == 0)
         name2 = lbl_80274488;
 
-    CSprite* sub = (CSprite*)fn_8012FF64(__nw__FUi(sizeof(CSprite)), 1);
+    CSprite* sub = (CSprite*)__ct__13CScreenSpriteFi(__nw__FUi(sizeof(CSprite)), 1);
 
     delete self->m_Sub;
 
@@ -128,7 +128,7 @@ void* fn_8015DDF8(CHudCounter* self, const char* name1, const char* name2) {
     self->m_State = 1;
     self->m_Field74 = zero;
     self->m_Field78 = zero;
-    fn_80130264(self, self->m_ShowX, self->m_ShowY);
+    SetPosition__13CScreenSpriteFff(self, self->m_ShowX, self->m_ShowY);
 
     self->m_CharWidth = Width__5CFontCFPCc(_g_Game->m_SubA4->m_Holder->m_FontMgr, lbl_80275790);
 

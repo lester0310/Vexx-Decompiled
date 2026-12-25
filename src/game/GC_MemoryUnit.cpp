@@ -29,7 +29,7 @@ extern const char lbl_802582B8[];
 }
 
 // 0x80009F5C
-int fn_80009F5C(char *appName)
+int MEMORY_UNIT_Create__FPc(char *appName)
 {
     void **p = &_gpGCNMemoryUnitManager;
     void *mem = __nw__FUi(0x210);

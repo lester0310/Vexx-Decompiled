@@ -16,7 +16,7 @@ void* __nw__FUi(unsigned int);
 void* __ct__15CLevelEntryTaskFv(void*);
 void __as__Q25x_std6stringFRCQ25x_std6string(void*, const void*);
 void BuildAngles__15CSchizoRotationFRC10quaternion(Vector3*, const void*);
-void fn_8004699C(void*, int);
+void SetHistoryItem__12CHistoryItemFUi(void*, int);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 void fn_8015832C(void*, int);
 void NarrateLink__5CGameFP6CActorPCce(void*, CActor*, const char*, ...);
@@ -62,7 +62,7 @@ void CSpawnOnLevelReloadLinkEvent::Apply(CActor* a, CActor* b, CActor* target) c
         if (spec != 0) {
             arg = *(int*)(spec + 0x18);
         }
-        fn_8004699C(id, arg);
+        SetHistoryItem__12CHistoryItemFUi(id, arg);
     }
 
     {

@@ -19,12 +19,12 @@ struct Dummy {
 
 extern "C" {
 extern void* lbl_802B2EA8;
-void* fn_8012FF64(void*, int);
+void* __ct__13CScreenSpriteFi(void*, int);
 void fn_8015ABE8(void*);
 void fn_8015AE28(void*);
 
 void* fn_8015AB70(void* self) {
-    fn_8012FF64(self, 1);
+    __ct__13CScreenSpriteFi(self, 1);
     *(int*)((char*)self + 0x98) = 0;
     *(void**)((char*)self + 0x4C) = &lbl_802B2EA8;
     new ((char*)self + 0x9C) Dummy;

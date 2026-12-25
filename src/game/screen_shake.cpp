@@ -204,10 +204,10 @@ void fn_800DDAAC(ActorCamera*, float, float);
 inline float dot(const Vector3& a, const Vector3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 inline float distanceSquared(const Vector3& a, const Vector3& b) { Vector3 away = b - a; return dot(away, away); }
 extern "C" {
-void fn_800ED434(ScreenShake* self, float a, unsigned kind, unsigned b, float c, float d, float e, float f, float g, float h);
+void Initialize__12CScreenShakeFfUiUiffffff(ScreenShake* self, float a, unsigned kind, unsigned b, float c, float d, float e, float f, float g, float h);
 
 // 0x800ECF78 CScreenShake::Update
-void fn_800ECF78(ScreenShake* self, float seconds) {
+void Update__12CScreenShakeFf(ScreenShake* self, float seconds) {
     const float frame = 1.0f / 60.0f;
     if (self->duration >= 0.0f && self->elapsed >= self->duration) {
         ((WidgetMethods*)self)->refresh();
@@ -272,15 +272,15 @@ void fn_800ECF78(ScreenShake* self, float seconds) {
 }
 
 // 0x800ED340 CScreenShake::CScreenShake
-Actor* fn_800ED340(ScreenShake* self, float a, unsigned kind, unsigned b, float c, float d, float e, float f, float g, float h) {
+Actor* __ct__12CScreenShakeFfUiUiffffff(ScreenShake* self, float a, unsigned kind, unsigned b, float c, float d, float e, float f, float g, float h) {
     __ct__6CActorFv_800BA1C4(self);
     self->methods = lbl_802AE000;
-    fn_800ED434(self, a, kind, b, c, d, e, f, g, h);
+    Initialize__12CScreenShakeFfUiUiffffff(self, a, kind, b, c, d, e, f, g, h);
     return self;
 }
 
 // 0x800ED404 CScreenShake::~CScreenShake
-void fn_800ED404(ScreenShake* self, int flags) {
+void __dt__12CScreenShakeFv(ScreenShake* self, int flags) {
     self->methods = lbl_802AE000;
     __dt__6CActorFv(self, flags);
 }
@@ -289,7 +289,7 @@ void fn_800ED404(ScreenShake* self, int flags) {
 extern const char lbl_80269D1C[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x800ED434 CScreenShake::Initialize
-void fn_800ED434(ScreenShake* self, float a, unsigned kind, unsigned b, float c, float d, float e, float f, float g, float h) {
+void Initialize__12CScreenShakeFfUiUiffffff(ScreenShake* self, float a, unsigned kind, unsigned b, float c, float d, float e, float f, float g, float h) {
     self->kind = kind;
     self->axes = b;
     self->shiftX = 0.0f;

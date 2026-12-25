@@ -115,8 +115,8 @@ const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 void AddReference__14CActorTypeInfoCFv(const ActorTypeInfo*);
 void RemoveReference__14CActorTypeInfoCFv(const ActorTypeInfo*);
 void LoadGeometry__14CActorTypeInfoFv(ActorTypeInfo*);
-int fn_800EC6C0(struct RenderOptimizer*, CProp*, int*);
-void fn_800EC8BC(struct RenderOptimizer*, CProp*, int*);
+int AddProp__16CRenderOptimizerFR5CPropRPCv(struct RenderOptimizer*, CProp*, int*);
+void RemoveProp__16CRenderOptimizerFR5CPropRPCv(struct RenderOptimizer*, CProp*, int*);
 void __dl__19CGameClassAllocatorPv(void*);
 void ENG_SetGlobalAlpha__Ff(float);
 void fn_80244798(Matrix*, const Matrix*);
@@ -260,11 +260,11 @@ void fn_800E896C(CProp* self, ActorTypeInfo* typeInfo) {
 }
 
 void CProp::RemoveRenderPlacement(RenderLevel* level) {
-    if (placement) fn_800EC8BC(level->optimizer, this, &placement);
+    if (placement) RemoveProp__16CRenderOptimizerFR5CPropRPCv(level->optimizer, this, &placement);
 }
 
 void CProp::SetRenderPlacement(RenderLevel* level) {
-    fn_800EC6C0(level->optimizer, this, &placement);
+    AddProp__16CRenderOptimizerFR5CPropRPCv(level->optimizer, this, &placement);
 }
 
 extern "C" void fn_800E8A30() { fn_800E8754(1, 65535); }

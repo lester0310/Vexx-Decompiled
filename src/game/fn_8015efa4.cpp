@@ -12,7 +12,7 @@ extern char* _g_JinxedGame;
 void* Camera__6CLevelCFi(void* level, int index);
 void WorldDirection__6CActorCFRC7vector3(Vec3* out, const void* actor, const Vec3* in);
 void SetPosition__6CActorFRC7vector3(void* actor, const Vec3* pos);
-void fn_800E0748(void*, float);
+void Update__6CLightFf(void*, float);
 
 void fn_8015EFA4(char* self, float f) {
     void* camera = Camera__6CLevelCFi(*(void**)(self + 0x58), 0);
@@ -42,6 +42,6 @@ void fn_8015EFA4(char* self, float f) {
         c->b = 0;
     }
 
-    fn_800E0748(self, f);
+    Update__6CLightFf(self, f);
 }
 }

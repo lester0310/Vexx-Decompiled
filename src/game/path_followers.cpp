@@ -247,7 +247,7 @@ inline int NodeOnWayBack(int node) {
 }
 
 // The nodes before and after a time, in the direction of the movement. Returns 1 if it waits at a node.
-extern "C" int fn_8010FE1C(int& from, int& to, const CBasePath* path, int isForward, float time) {
+extern "C" int FindToAndFromNodes__FRiRiRC5CPathif(int& from, int& to, const CBasePath* path, int isForward, float time) {
     int isWaiting = 0;
     int isReturning = path->IsReturning(time);
     int first = 0;
@@ -311,10 +311,10 @@ void CPrecisePathFollower::Advance(float dt) {
     CBasePath* path = m_path;
     if (path) {
         int from = -1, to = -1;
-        int wasWaiting = fn_8010FE1C(from, to, path, m_isForward, m_time);
+        int wasWaiting = FindToAndFromNodes__FRiRiRC5CPathif(from, to, path, m_isForward, m_time);
         AdvanceTime(dt);
         int newFrom = -1, newTo = -1;
-        int isWaiting = fn_8010FE1C(newFrom, newTo, path, m_isForward, m_time);
+        int isWaiting = FindToAndFromNodes__FRiRiRC5CPathif(newFrom, newTo, path, m_isForward, m_time);
         if (newFrom != from || newTo != to) {
             m_nodeNow = newFrom;
             m_node = newFrom;

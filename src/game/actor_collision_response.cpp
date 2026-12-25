@@ -126,9 +126,9 @@ CActor::~CActor() {
 }
 
 extern "C" {
-// 0x800BA978 (256 bytes): fn_800BA978
+// 0x800BA978 (256 bytes): ActorCanSkipTurningCollisions__FRC6CActor
 // ActorCanSkipTurningCollisions: every part is a sphere at the origin or has flag 4
-int fn_800BA978(const CActor& actor) {
+int ActorCanSkipTurningCollisions__FRC6CActor(const CActor& actor) {
     int result = 1;
     const CCollisionGeometry* collision = actor.m_collision.Get();
     if (collision) {
@@ -377,7 +377,7 @@ void CActor::SetHideTime(float time) {
     SetRenderGridPlacement();
 }
 
-// 0x800BCA4C (688 bytes): UpdatePath__6CActorFf
+// 0x800BCA4C (688 bytes): MoveAlongPath__6CActorFf
 inline void StopFollower(CPathFollower* follower, CActor* actor) {
     if (follower->m_isOn && follower->IsMoving()) {
         follower->Leave(actor);
@@ -496,7 +496,7 @@ void CActor::Setup() {
             m_physics->m_friction = m_level->m_friction;
             m_physics->m_elasticity = m_level->m_elasticity;
         }
-        if (IsInvisible() && fn_800BA978(*this))
+        if (IsInvisible() && ActorCanSkipTurningCollisions__FRC6CActor(*this))
             m_options |= 4;
         if (!Item8() && m_motion.Get() && m_motion->HasFlag(1)) {
             float speed = m_motion->m_speed;
@@ -1191,8 +1191,8 @@ vector3 CActor::ZAxisInWorld() const {
 
 extern "C" {
 // 0x800C13C0 (1832 bytes): fn_800C13C0
-float fn_8007A82C(CPhysics* pushed, const CPhysics* other, const vector3& normal, float friction, float elasticity);
-float fn_8007AB2C(CPhysics* physics, CPhysics* other, const vector3& normal, float friction, float elasticity);
+float BounceBack__13CBasicPhysicsFPC13CBasicPhysicsRC7vector3ff(CPhysics* pushed, const CPhysics* other, const vector3& normal, float friction, float elasticity);
+float Nudge__13CBasicPhysicsFR13CBasicPhysicsRC7vector3ff(CPhysics* physics, CPhysics* other, const vector3& normal, float friction, float elasticity);
 // What a collision with a spinning object did
 struct SpinResult {
     int m_word0, m_word4;
@@ -1218,7 +1218,7 @@ float fn_800C13C0(CActor& self, CActor& other, const CCollision& collision, int 
     if ((!self.Spins() && !other.Spins()) || (!self.Spins() && other.Spins() && other.HasFlag(512))) {
         if (!(self.HasMass() && !flag) || self.Dominates(other)) {
             if (other.HasMass() && other.m_physics) {
-                fn_8007A82C(other.m_physics, self.m_physics, -collision.m_normal, friction, elasticity);
+                BounceBack__13CBasicPhysicsFPC13CBasicPhysicsRC7vector3ff(other.m_physics, self.m_physics, -collision.m_normal, friction, elasticity);
                 vector3 movement;
                 collision.GetLeftOverMovement(movement);
                 other.GetShoved(movement, &self, &collision.m_normal);
@@ -1226,7 +1226,7 @@ float fn_800C13C0(CActor& self, CActor& other, const CCollision& collision, int 
         } else if (!other.HasMass() || !self.HasKind(other.m_mask540) || other.IsHeld() || other.Dominates(self))
             result = self.HitActor(&other, &collision);
         else if (other.m_physics && self.m_physics)
-            result = fn_8007AB2C(self.m_physics, other.m_physics, collision.m_normal, friction, self.m_physics->m_elasticity);
+            result = Nudge__13CBasicPhysicsFR13CBasicPhysicsRC7vector3ff(self.m_physics, other.m_physics, collision.m_normal, friction, self.m_physics->m_elasticity);
     } else if (!self.Spins() && other.Spins()) {
         if (&other != self.Actor16()) {
             SpinResult spin = fn_800C1AE8(self, other, collision.m_touchPoint, collision.m_normal, flag);

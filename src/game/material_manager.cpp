@@ -29,7 +29,7 @@ public:
 };
 class CMeshResource {
 public:
-    void LoadedATexture() __asm__("fn_800FBCA4");
+    void LoadedATexture() __asm__("LoadedATexture__13CMeshResourceFv");
 };
 
 // Parts of file and material names. They stand at the end of the constants in retail, after one (0x80260C64) that no code reads

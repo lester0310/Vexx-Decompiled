@@ -92,7 +92,7 @@ extern const char lbl_802752B4[]; // "%i"
 float x_cos__Ff(float);
 float x_sin__Ff(float);
 int x_sprintf__FPcPCce(char*, const char*, ...);
-void fn_80130224(CScreenSprite*, float alpha);  // CScreenSprite::DrawTexture
+void DrawTexture__13CScreenSpriteFf(CScreenSprite*, float alpha);  // CScreenSprite::DrawTexture
 void fn_80130310(CScreenSprite*, color);        // CScreenSprite::SetColor
 const int& fn_8022F1F8(const int&, const int&); // x_std::min<int>
 int fn_80154B88(CJinxedGame*);                  // CJinxedGame::AnyTextMessagesPending
@@ -117,7 +117,7 @@ void fn_8015B634(CHealthMeter* self) {
     float x = Ease(self->m_hidden.x, self->m_shown.x, self->m_slide) + self->m_shake.x;
     float y = Ease(self->m_hidden.y, self->m_shown.y, self->m_slide) + self->m_shake.y;
     self->SetPosition(x, y);
-    fn_80130224(self, 1.0f);
+    DrawTexture__13CScreenSpriteFf(self, 1.0f);
 
     int count = fn_8022F1F8((int)self->m_health, 6);
     for (int i = 0; i < count; i++) {
@@ -128,7 +128,7 @@ void fn_8015B634(CHealthMeter* self) {
         color tint(255, (i + 1) * 255 / 6, 0, 255);
         fn_80130310(self->m_wedge, tint);
         bool flash = self->m_health == 1.0f && i == 0;
-        fn_80130224(self->m_wedge, flash ? self->m_flashAlpha : 1.0f);
+        DrawTexture__13CScreenSpriteFf(self->m_wedge, flash ? self->m_flashAlpha : 1.0f);
     }
 
     if (self->m_livesAlpha > 0.0f && !fn_80154B88(_g_JinxedGame)) {
@@ -174,13 +174,13 @@ void fn_8015B634(CHealthMeter* self) {
         self->m_markerOffset.y = offsetY;
         self->m_marker->SetPosition(markerX, markerY);
         self->m_marker->SetScale(scale * 0.96f, scale * 1.2f);
-        fn_80130224(self->m_marker, alpha);
+        DrawTexture__13CScreenSpriteFf(self->m_marker, alpha);
 
         for (int i = 0; i < self->m_trailCount; i++) {
             CTrailItem& item = self->m_trail[i];
             self->m_marker->SetPosition(x + item.m_offset.x, y + item.m_offset.y);
             self->m_marker->SetScale(item.m_scale * 0.6f, item.m_scale * 0.75f * 0.8f);
-            fn_80130224(self->m_marker, item.m_alpha * 0.98f);
+            DrawTexture__13CScreenSpriteFf(self->m_marker, item.m_alpha * 0.98f);
         }
         self->m_720 = 1;
     }

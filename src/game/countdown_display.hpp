@@ -108,7 +108,7 @@ struct CScreenSprite : CScreenSpriteBase {
     virtual int Load(int index, const char* file); // 4
     virtual void SetPosition(float x, float y); // 5
     virtual void SetScale(float x, float y); // 6
-    CScreenSprite(int count) __asm__("fn_8012FF64");
+    CScreenSprite(int count) __asm__("__ct__13CScreenSpriteFi");
     void* operator new(unsigned int size) { return __nw__FUi(size); }
 
     const CScreenSpriteEntry& Current() const { return entries[index]; }
@@ -281,7 +281,7 @@ void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
 void NarrateLink__5CGameFP6CActorPCce(CGame*, CActor*, const char* format, ...);
 int ScreenWidth__5CGameCFv(const CGame*);
 int ScreenHeight__5CGameCFv(const CGame*);
-void fn_80130224(CScreenSprite*, float alpha);
+void DrawTexture__13CScreenSpriteFf(CScreenSprite*, float alpha);
 int fn_800D4410(void*, CSoundInfo*, int);
 int fn_80082190(void* sounds, CSoundInfo*, int, int);
 int fn_80080E28(void* sounds, CSoundInfo*, int);

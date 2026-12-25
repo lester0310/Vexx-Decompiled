@@ -305,7 +305,7 @@ int FindCollisionFromRay__C16CCollisionOctreeR10CCollisionRC7vector3T2(const CCo
 int DeferredAllocMatrices__16CMaterialManagerFi(CMaterialManager*, int count);              // DeferredAllocMatrices
 void DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(CMaterialManager*, const void* renderer, int material);  // DeferredBegin
 void DeferredEnd__16CMaterialManagerFv(CMaterialManager*);                        // DeferredEnd
-void fn_800FB484(void*);                                    // __ct__5CMeshFv
+void __ct__5CMeshFv(void*);                                    // __ct__5CMeshFv
 void __dt__5CMeshFv(void*, int);                               // __dt__5CMeshFv
 const int& fn_80225DFC(const int&, const int&);             // x_max
 extern const char lbl_802D2D90[];                           // table of virtual functions of CWaterMeshBase
@@ -705,7 +705,7 @@ void fn_8020E1F0(CWaterMeshBaseResource* self, const matrix4& world, const Timer
 
 // 0x8020E47C: constructor of CWaterMeshBase
 CWaterMeshBase* fn_8020E47C(CWaterMeshBase* self) {
-    fn_800FB484(self);
+    __ct__5CMeshFv(self);
     self->functions = lbl_802D2D90;
     self->resource = 0;
     return self;
@@ -1242,7 +1242,7 @@ int x_sprintf__FPcPCce(char* out, const char* format, ...);
 CThirdPersonCamera* fn_80115E50(const CActor*);     // GetThirdPersonCamera__15CCameraBehaviorCFv
 CThirdPersonCamera* fn_80116DA4(const CActor*);     // Camera__15CCameraBehaviorCFv
 vector3 fn_80119A34(const CActor*);                 // FocusActorPosition__18CThirdPersonCameraCFv
-vector3 fn_801171C0(const vector3& current, const vector3& target, float rate, int ticks);  // LinearVector3Blend
+vector3 LinearVector3Blend__FRC7vector3RC7vector3fi(const vector3& current, const vector3& target, float rate, int ticks);  // LinearVector3Blend
 void SetCollision__6CActorFfi(CActor*, float, int);
 void AddSphereParts__18CCollisionGeometryFif(CCollisionGeometry*, float, int);  // AddSphereParts
 void AddPhysics__6CActorFv(CActor*);
@@ -1458,7 +1458,7 @@ void fn_8020F860(CFreeFollowCameraBehavior* self) {
             pull.y *= 0.25f;
         }
     }
-    self->followPull = fn_801171C0(self->followPull, pull, 0.2f, 1);
+    self->followPull = LinearVector3Blend__FRC7vector3RC7vector3fi(self->followPull, pull, 0.2f, 1);
     self->followPull *= self->pullWeight;
 }
 
@@ -1657,7 +1657,7 @@ vector3 fn_80210778(CFreeFollowCameraBehavior* self, float time) {
     desired.y = 0.0f;
     vector3 from = start;
     from.y = 0.0f;
-    vector3 next = fn_801171C0(from, desired, blend, ticks);
+    vector3 next = LinearVector3Blend__FRC7vector3RC7vector3fi(from, desired, blend, ticks);
     fn_80117414(start.y, y, next.y, self->verticalBlend, ticks);
     return next;
 }
@@ -1977,7 +1977,7 @@ extern const char lbl_8028A808[] = "FFollow(Ave)";
 
 void HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse(CActor*, CActor&, CCollision&, CCollisionResponse&);
 void GetBouncedMovement__10CCollisionCFR7vector3(const CCollision*, vector3&);
-float fn_8011750C(float a, float b, float x, float end);    // FloatCosBlend
+float FloatCosBlend__Fffff(float a, float b, float x, float end);    // FloatCosBlend
 void PrintToScreen(CDebugI&, float x, float y, const char* format, ...);
 vector3 WorldDirection__6CActorCFRC7vector3(const CActor*, const vector3&);
 extern CDebugI lbl_80309C0C;
@@ -2017,7 +2017,7 @@ void fn_802126EC(CFreeFollowCameraBehavior* self, float time, float input) {
             speed = 0.0f;
             turning = 0;
         } else if (Absolute(difference) < 1.57079637f) {
-            speed *= fn_8011750C(0.0f, 1.0f, Absolute(difference), 1.57079637f);
+            speed *= FloatCosBlend__Fffff(0.0f, 1.0f, Absolute(difference), 1.57079637f);
             turning = 0;
         }
         if (difference < 0.0f)
@@ -2178,7 +2178,7 @@ void fn_80212A38(CFreeFollowCameraBehavior* self, float time) {
             fn_8011531C(fn_80116DA4(self));
     }
     fn_8011701C(self);
-    self->unknown1780 = fn_801171C0(self->unknown1780, self->unknown1792, 0.1f, 1);
+    self->unknown1780 = LinearVector3Blend__FRC7vector3RC7vector3fi(self->unknown1780, self->unknown1792, 0.1f, 1);
     self->unknown1792.SetZero();
     self->unknown756 = time;
     self->unknown764 = self->yawSpeed;

@@ -585,7 +585,7 @@ public:
             entries[i].flags |= flag;
     }
     void Reserve(int count) __asm__("fn_80127768");
-    int AddMaterial(const char* name, int material) __asm__("fn_801275B8");
+    int AddMaterial(const char* name, int material) __asm__("AddMaterial__13CMaterialListFPCci");
 };
 
 struct RenderSettings {

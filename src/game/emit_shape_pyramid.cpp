@@ -78,10 +78,10 @@ float x_atan2(float, float);
 
 extern "C" {
     int fn_80234880(CEmitDef*, unsigned int);
-    void fn_8008A764(CEmit*, matrix4*);
+    void ShapePyramid__5CEmitFR7matrix4(CEmit*, matrix4*);
 }
 
-void fn_8008A764(CEmit* self, matrix4* mat) {
+void ShapePyramid__5CEmitFR7matrix4(CEmit* self, matrix4* mat) {
     const vector4& size = self->unk1E8->unk40;
     float baseR = size.X;
     float arc = size.Y;

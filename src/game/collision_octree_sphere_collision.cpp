@@ -30,9 +30,9 @@ extern int lbl_802A6494; // number of sphere tests that ended at the plane
 extern int lbl_802A6498; // number of edge tests
 extern int lbl_802A649C; // number of times that vertices were tested
 // Intersection::MovingSphereCollidesWithLine
-bool fn_800B4720(SegmentContact& contact, const vector3& start, const vector3& movement, float radius, const vector3& a, const vector3& b);
+bool MovingSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSegmentContactRC7vector3RC7vector3fRC7vector3RC7vector3(SegmentContact& contact, const vector3& start, const vector3& movement, float radius, const vector3& a, const vector3& b);
 // Intersection::MovingSphereCollidesWithPoint
-bool fn_800B4184(Contact& contact, const vector3& start, const vector3& movement, float radius, const vector3& point);
+bool MovingSphereCollidesWithPoint__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3fRC7vector3(Contact& contact, const vector3& start, const vector3& movement, float radius, const vector3& point);
 
 bool fn_801213C0(const Face* self, Collision& collision, const SphereCast& cast) {
     vector3 center;
@@ -89,7 +89,7 @@ bool fn_801213C0(const Face* self, Collision& collision, const SphereCast& cast)
                 testVertices = true;
                 testVertex[i] = 1;
                 testVertex[next] = 1;
-            } else if (fn_800B4720(contacts[i], cast.m_start, cast.m_movement, radius, *self->m_vertices[i], *self->m_vertices[next])) {
+            } else if (MovingSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSegmentContactRC7vector3RC7vector3fRC7vector3RC7vector3(contacts[i], cast.m_start, cast.m_movement, radius, *self->m_vertices[i], *self->m_vertices[next])) {
                 ++count;
                 if (contacts[i].m_position < 0.0f) {
                     if (contacts[i].m_mayTouchEnds) {
@@ -119,7 +119,7 @@ bool fn_801213C0(const Face* self, Collision& collision, const SphereCast& cast)
         int closest = -1;
         for (int i = 0; i < 3; ++i) {
             if (testVertex[i] && !(self->m_flags & (0x08000000 >> i))) {
-                if (fn_800B4184(contacts[i], cast.m_start, cast.m_movement, radius, *self->m_vertices[i])) {
+                if (MovingSphereCollidesWithPoint__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3fRC7vector3(contacts[i], cast.m_start, cast.m_movement, radius, *self->m_vertices[i])) {
                     if (closest < 0 || contacts[i].Fraction() < contacts[closest].Fraction())
                         closest = i;
                 }

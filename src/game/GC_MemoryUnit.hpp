@@ -17,7 +17,7 @@ struct MemoryUnitEvent {
 extern "C" {
 extern void *_gpGCNMemoryUnitManager;
 
-int fn_80009F5C(char *appName);
+int MEMORY_UNIT_Create__FPc(char *appName);
 int fn_80009FAC(char *filename);
 void MEMORY_UNIT_Destroy__Fv(void);
 void MEMORY_UNIT_Update__Fv(void);

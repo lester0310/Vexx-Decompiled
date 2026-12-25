@@ -27,14 +27,14 @@ void fn_801FAAC8(RibbonBatches* self) {
     fn_8002AED4(0);
     fn_8002EB50(1, 3, 0);
     fn_801FA9A0();
-    fn_80011F2C(0x5333335);
+    DRAW_SetMode__FUi(0x5333335);
     lbl_8031ED70 = 0;
     for (unsigned int i = 0; i < self->count; i++) {
         fn_801FAFF0(&self->entries.At(i));
         lbl_8031ED70 = self->entries.At(i).source;
     }
     FOG->SetColor(saved);
-    fn_80011F2C(0x5335335);
+    DRAW_SetMode__FUi(0x5335335);
     fn_8002E9CC(1, 4, 5, 0);
 }
 

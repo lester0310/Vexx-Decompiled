@@ -135,14 +135,14 @@ extern const char lbl_8027A774[]; // "Inhib. Scale : %d"
 extern const char lbl_80273BF4[]; // history path
 
 int fn_8019826C(CPlayerObject*);
-void fn_80043B9C(CGame*, void* meter, int value, int, int, int, int);
+void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, void* meter, int value, int, int, int, int);
 void fn_8017A820(CPlayerObject*, int);
 CHistoryItem* FindHistoryItem__10CHistoriesCFPCcUs(CHistories*, const char*, unsigned short);
 int fn_80043CC8(CGame*, CHistoryItem*);
 void CDebugI_PrintToScreen_802269B0(void*, const char*, float, float, ...);
 }
 
-static inline void SetMeter(CPlayerObject* self, int value) { fn_80043B9C(_g_JinxedGame, self->m_meter, value, 0, 0, 1, 0); }
+static inline void SetMeter(CPlayerObject* self, int value) { SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_JinxedGame, self->m_meter, value, 0, 0, 1, 0); }
 
 extern "C" void fn_8017ED88(CPlayerObject* self, float elapsed) {
     bool inhibited = !self->m_inhibitors.empty();

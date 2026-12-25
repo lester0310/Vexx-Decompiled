@@ -2,8 +2,8 @@ extern "C" {
 extern void* _g_JinxedGame;
 extern const float lbl_8027BEC4;
 
-int fn_8015664C(void* game);
-int fn_80156668(void* game);
+int VexxPowerLevel__11CJinxedGameCFv(void* game);
+int VexxPowerLimit__11CJinxedGameCFv(void* game);
 int fn_80178218(void* self);
 
 static inline int IsSpecialMode(char* self) {
@@ -31,8 +31,8 @@ static inline int IsSpecialMode(char* self) {
 
 int fn_80180470(char* self) {
     int ret = 0;
-    int a = fn_8015664C(_g_JinxedGame);
-    if (a >= fn_80156668(_g_JinxedGame)) {
+    int a = VexxPowerLevel__11CJinxedGameCFv(_g_JinxedGame);
+    if (a >= VexxPowerLimit__11CJinxedGameCFv(_g_JinxedGame)) {
         float* p512 = *(float**)(self + 0x200);
         int dead = (p512 == 0 || p512[1] <= lbl_8027BEC4);
         if (dead == 0) {

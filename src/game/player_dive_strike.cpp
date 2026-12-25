@@ -103,7 +103,7 @@ float fn_801980C4(const CPlayerObject*);
 float fn_80183A28(const CPlayerObject*);
 CActor* fn_80182754(const CPlayerObject*);           // the blended camera
 void fn_80182058(CPlayerObject*, float, float); // UpdateCameraTrackingYCoordinate
-vector3 fn_801171C0(const vector3& from, const vector3& to, float t, int steps); // LinearVector3Blend
+vector3 LinearVector3Blend__FRC7vector3RC7vector3fi(const vector3& from, const vector3& to, float t, int steps); // LinearVector3Blend
 }
 
 inline const vector3& CActor::Velocity() const { return m_physics ? m_physics->m_velocity : m_ZeroVector__6CActor; }
@@ -139,7 +139,7 @@ extern "C" void fn_8018228C(CPlayerObject* self, float dt) {
             amount *= 1.0f - Max(0.0f, heading.Dot(view));
         }
         offset.SetLength(amount * 2.0f);
-        self->m_trackingOffset = fn_801171C0(self->m_trackingOffset, offset, 0.025f, (int)(dt / lbl_8026D6B8));
+        self->m_trackingOffset = LinearVector3Blend__FRC7vector3RC7vector3fi(self->m_trackingOffset, offset, 0.025f, (int)(dt / lbl_8026D6B8));
     }
     fn_80182058(self, self->Velocity().y, dt);
 }

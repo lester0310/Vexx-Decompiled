@@ -44,7 +44,7 @@ int fn_800C9194(CActor* self, CTextFileParser* parser);                       //
 int fn_800D3F30(CActor* self, CActor* sender, int message, const float* value); // CActor: receives a message
 void fn_800CBFD4(CActor* self);                                               // CActor::TurnOn
 void fn_800CC3E0(CActor* self);                                               // CActor::TurnOff
-int fn_801175B0(CCosineInterpolation* self, float from, float to, float duration);
+int Setup__20CCosineInterpolationFfff(CCosineInterpolation* self, float from, float to, float duration);
 void fn_80116FC0(CCameraBehavior* self);
 void fn_80116EF0(CCameraBehavior* self, float dt);
 void fn_80116A70(CCameraBehavior* self);
@@ -98,14 +98,14 @@ void fn_80115CAC(CCameraBehavior* self) {
         if (self->Weight() < 1.0f)
             isFull = false;
         if (self->m_timeToTurnOff < 0.0f) {
-            fn_801175B0(&self->m_blend, self->Slot61(), 0.0f, 0.0f);
+            Setup__20CCosineInterpolationFfff(&self->m_blend, self->Slot61(), 0.0f, 0.0f);
             self->m_strength = 0.0f;
             if (self->m_affectsTarget)
                 self->Camera()->m_flags |= 16;
             else
                 self->Camera()->m_flags |= 8;
         } else {
-            fn_801175B0(&self->m_blend, self->Slot61(), 0.0f, self->m_timeToTurnOff);
+            Setup__20CCosineInterpolationFfff(&self->m_blend, self->Slot61(), 0.0f, self->m_timeToTurnOff);
             if (!self->m_affectsTarget || self->HasSuggestedPosition()) {
                 CThirdPersonCamera* camera = static_cast<CThirdPersonCamera*>(self->ThirdPersonCamera());
                 if (camera) {
@@ -297,7 +297,7 @@ extern const float lbl_8026D640 = 0.0f;
 
 // Turns on
 void fn_80116BB0(CCameraBehavior* self) {
-    fn_801175B0(&self->m_blend, 0.0f, self->m_maxStrength, self->m_timeToReachMaxStrength);
+    Setup__20CCosineInterpolationFfff(&self->m_blend, 0.0f, self->m_maxStrength, self->m_timeToReachMaxStrength);
     RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x4000);
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
     if (self->m_timeToReachMaxStrength == 0.0f)

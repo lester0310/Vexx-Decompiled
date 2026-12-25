@@ -165,7 +165,7 @@ void fn_8012CC34(void* self, int flags) {
     }
 }
 
-// 0x8012CD28 (364 bytes): fn_8012CD28 — identical to fn_8012C0B4.
+// 0x8012CD28 (364 bytes): fn_8012CD28 — identical to SplitNode__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorUiPCci.
 void* fn_8012CD28(void* out, void* self, void** iterPtr, unsigned int size, void* user1, void* user2) {
     void* node = *iterPtr;
     DefragBlockInfo* blk = *(DefragBlockInfo**)((char*)node + 8);
@@ -202,7 +202,7 @@ void fn_8012CE94(void* self) {
     }
 }
 
-// 0x8012CF3C (372 bytes): fn_8012CF3C — identical to fn_8012C2C8.
+// 0x8012CF3C (372 bytes): fn_8012CF3C — identical to Report__24CDefraggingMemoryManagerCFv.
 void fn_8012CF3C(void* self) {
     fn_8012CE94(self);
     x_printf__FPCce("-----HEAP DUMP BEGIN-----\n");

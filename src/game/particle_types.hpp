@@ -699,7 +699,7 @@ public:
     CCollision* m_pCollision;   // 436: the collision that is being handled
 
     int FindCollision(CCollision& collision, CActor* ignored, int flags, const vector3& start, const vector3& move, int,
-                      float radius) __asm__("fn_8004EAD8");
+                      float radius) __asm__("FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3fUi");
     CMicrophone* Microphone(int index) const __asm__("Microphone__6CLevelCFi");
 };
 
@@ -1060,7 +1060,7 @@ struct CSpawnParticleVars {
     int m_HotPoint;             // 20
 
     // Gives the place to follow. Returns 1 if it is a complete matrix.
-    int Follow(vector3& position, matrix4& matrix) const __asm__("fn_800E2220");
+    int Follow(vector3& position, matrix4& matrix) const __asm__("ParticleFollow__FPC18CSpawnParticleVarsR7vector3R7matrix4");
 };
 
 class CEmit : public CParticle {
@@ -1078,7 +1078,7 @@ public:
     CParticle* m_pChildren;     // 520
 
     void AddChild(CParticle* particle);
-    void UpdateAlphaFadeOut() __asm__("fn_80087210");
+    void UpdateAlphaFadeOut() __asm__("UpdateAlphaFadeOut__5CEmitFv");
     float AlphaFadeOut() {
         if (m_AlphaFadeOut < 0.0f)
             UpdateAlphaFadeOut();

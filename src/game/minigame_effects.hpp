@@ -224,7 +224,7 @@ ScreenBitmap* getRenderTarget() __asm__("fn_8000630C");
 void GetRotations__6CActorCFP7radian3(const ScreenActor*, AiVec3*);
 float x_sqrt__Ff(float);
 void x_sincos__FfRfRf(float, float&, float&);
-void fn_80011F2C(unsigned int);
+void DRAW_SetMode__FUi(unsigned int);
 void fn_80012AD8(const VertexColor&, float x, float y, float z, float width, float height, float u0, float v0, float u1, float v1);
 void fn_800137F8(int, int, int, float, float, int, int, int, int, int, int);
 void fn_80013DC0(int, const Vertex*, const VertexColor*, const TexCoord*, int, int);

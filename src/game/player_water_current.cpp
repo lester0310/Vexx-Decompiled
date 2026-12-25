@@ -13,7 +13,7 @@ extern float lbl_8027A580;
 
 float fn_80251A60(void*, int);
 int fn_80251790(void*, int);
-float fn_8011750C(float, float, float, float);
+float FloatCosBlend__Fffff(float, float, float, float);
 
 struct WaterCurrent {
     int state;
@@ -47,7 +47,7 @@ void fn_80178398(void* self, WaterCurrent* current, float amount)
         }
         float v = base * coef;
         *(float*)((char*)current+8) = *(float*)((char*)current+8) >= v ? *(float*)((char*)current+8) : v;
-        *(float*)((char*)current+12) = fn_8011750C(lbl_8027A574, *(float*)((char*)current+8),
+        *(float*)((char*)current+12) = FloatCosBlend__Fffff(lbl_8027A574, *(float*)((char*)current+8),
                                       *(float*)((char*)current+4), *duration);
         if (*(float*)((char*)current+4) > *duration)
         {
@@ -69,7 +69,7 @@ void fn_80178398(void* self, WaterCurrent* current, float amount)
         float scale = lbl_8027A57C;
         if (fn_80251790(p + 0x530, 11) == 0)
             scale = lbl_8027A580;
-        *(float*)((char*)current+12) = fn_8011750C(*(float*)((char*)current+8), lbl_8027A574,
+        *(float*)((char*)current+12) = FloatCosBlend__Fffff(*(float*)((char*)current+8), lbl_8027A574,
                                       *(float*)((char*)current+4), scale);
         if (!(*(float*)((char*)current+4) >= scale))
             break;

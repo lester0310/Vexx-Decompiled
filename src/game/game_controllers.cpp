@@ -96,7 +96,7 @@ void fn_80044618(CGameControllers* self, float elapsed) {
 extern const char lbl_80259A24[] = "Blocking on an async load for CRC=%x.\n";
 
 // CGameControllers::CGameControllers
-CGameControllers* fn_80044778(CGameControllers* self) {
+CGameControllers* __ct__16CGameControllersFv(CGameControllers* self) {
     self->connected = 0;
     self->used = 0;
     self->disabled = 0;
@@ -128,7 +128,7 @@ void fn_800447DC(CGameControllers* self, int number, int use) {
 void fn_80044814(CGameControllers* self) { self->used = 0; }
 
 // CGameControllers::SetAllUsed
-void fn_80044820(CGameControllers* self) { self->used = 0x7FFFFFFF; }
+void SetAllUsed__16CGameControllersFv(CGameControllers* self) { self->used = 0x7FFFFFFF; }
 
 // CGameControllers::Disable
 void fn_80044830(CGameControllers* self, int number, int disable) {
@@ -150,7 +150,7 @@ void fn_80044868(CGameControllers* self, int number, int enable) {
 void fn_800448A0(CGameControllers* self) { self->disabled = 0; }
 
 // CGameControllers::DisableAll
-void fn_800448AC(CGameControllers* self) { self->disabled = 0x7FFFFFFF; }
+void DisableAll__16CGameControllersFv(CGameControllers* self) { self->disabled = 0x7FFFFFFF; }
 }
 
 void CGameControllers::EnableAllRumbles() { rumbleDisabled = 0; }
@@ -193,7 +193,7 @@ int fn_800449D4(const CGameControllers* self) {
 }
 
 // CGameControllers::SetRumbleIntensity
-void fn_80044A14(CGameControllers* self, float intensity) {
+void SetRumbleIntensity__16CGameControllersFf(CGameControllers* self, float intensity) {
     self->rumbleIntensity = Clamp(intensity, 0.0f, 1.0f);
 }
 }

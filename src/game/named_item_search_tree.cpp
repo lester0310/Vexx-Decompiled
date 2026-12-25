@@ -352,8 +352,8 @@ int FindIndex__Q220CNamedItemSearchTree5CNodeCFRbPCcPFPvPCv_PCcPCv(
     return lo;
 }
 
-// 0x8012F590 (96 bytes): fn_8012F590 — CNamedItemSearchTree ctor.
-void* fn_8012F590(void* self, void* a, void* b) {
+// 0x8012F590 (96 bytes): __ct__20CNamedItemSearchTreeFPFPvPCv_PCcPCv — CNamedItemSearchTree ctor.
+void* __ct__20CNamedItemSearchTreeFPFPvPCv_PCcPCv(void* self, void* a, void* b) {
     void* obj = __nw__19CGameClassAllocatorUi(136);
     *(int*)((char*)obj + 128) = 0;
     *(int*)((char*)obj + 124) = -1;

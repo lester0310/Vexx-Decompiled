@@ -97,13 +97,13 @@ void fn_800D8FE0(GridSet* grids, GridResults* results, const void* bounds, void*
         fn_800D7F0C(*it, results, bounds, options);
 }
 
-void fn_800D79A0(GridResults*, GridActor*);
+void InsertByRenderOrder__FR22CQuickVector_P6CActor_P6CActor(GridResults*, GridActor*);
 extern void* _g_Game;
 extern const char lbl_80267EAC[];
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 void fn_800D9040(GridSet* grids, GridResults* results) {
     for (GridActor* actor = grids->overflow; actor; actor = *actor->renderLink()) {
-        if (results->current < results->end) fn_800D79A0(results, actor);
+        if (results->current < results->end) InsertByRenderOrder__FR22CQuickVector_P6CActor_P6CActor(results, actor);
         else LogWarning__5CGameFPCce(_g_Game, lbl_80267EAC, results->end - results->begin);
     }
 }

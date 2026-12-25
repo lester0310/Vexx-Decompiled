@@ -104,7 +104,7 @@ class CMeshResourceManager {
 public:
     typedef CResourceHandle<CMeshResourceManager> Handle;
 
-    Handle Get(const char* name, int, int, int) __asm__("fn_800AAA80");
+    Handle Get(const char* name, int, int, int) __asm__("LoadResources__24CGeometryResourceManagerFPCciScb");
     void Release(void* resource) __asm__("fn_0x80229CF8");
 };
 
@@ -150,7 +150,7 @@ public:
 
 class CTreeFileManager {
 public:
-    void MountTree(const char* name, int, int, int) __asm__("fn_80045844");
+    void MountTree(const char* name, int, int, int) __asm__("MountTree__16CTreeFileManagerFPCcbUi");
     void UnmountTree(const char* name) __asm__("UnmountTree__16CTreeFileManagerFPCc");
     void SetFileExistsBehavior(bool searchTrees) __asm__("SetFileExistsBehavior__16CTreeFileManagerFb");
 };

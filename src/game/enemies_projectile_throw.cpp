@@ -63,9 +63,9 @@ void fn_801CFB68(Creature* self, Projectile* projectile) {
         Vec3 way = Player(self)->position;
         way -= self->Position();
         Vec3 velocity;
-        fn_800BA00C(&velocity, way, 0.5f, 4.0f, gravity);
+        FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(&velocity, way, 0.5f, 4.0f, gravity);
         float up = velocity.y;
-        fn_800BA160(&velocity, way, 0.75f, gravity);
+        FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(&velocity, way, 0.75f, gravity);
         velocity.y = up;
         if (!projectile->physics)
             AddPhysics__6CActorFv(projectile);

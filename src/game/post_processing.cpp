@@ -85,7 +85,7 @@ CPostProcessing* fn_8007B94C(CPostProcessing* place) {
 }
 
 // 0x8007BA64: StartRender
-void fn_8007BA64(CPostProcessing* self) {
+void StartRender__15CPostProcessingFv(CPostProcessing* self) {
     if (self->enabled) {
         if (self->newFullscreen.size() != 0) {
             CFullscreenEffect** end = self->newFullscreen.end();
@@ -189,7 +189,7 @@ void CPostProcessing__AddFullscreenEffect(CPostProcessing* self, CFullscreenEffe
 }
 
 // 0x8007BF58: RemoveFullscreenEffect
-void fn_8007BF58(CPostProcessing* self, CFullscreenEffect* effect) {
+void RemoveFullscreenEffect__15CPostProcessingFPQ215CPostProcessing17CFullscreenEffect(CPostProcessing* self, CFullscreenEffect* effect) {
     if (effect) {
         for (CFullscreenEffect** item = self->fullscreen.begin(); item != self->fullscreen.end(); ++item) {
             if (*item == effect) {
@@ -213,7 +213,7 @@ void AddEffect__15CPostProcessingFPQ215CPostProcessing7CEffect(CPostProcessing* 
 }
 
 // 0x8007C018: RemoveEffect
-void fn_8007C018(CPostProcessing* self, CEffect* effect) {
+void RemoveEffect__15CPostProcessingFPQ215CPostProcessing7CEffect(CPostProcessing* self, CEffect* effect) {
     if (effect) {
         for (CEffect** item = self->effects.begin(); item != self->effects.end(); ++item) {
             if (*item == effect) {
@@ -251,7 +251,7 @@ void fn_8007C15C(CPostProcessing* self) {
 }
 
 // 0x8007C208: Display
-void fn_8007C208(CPostProcessing* self) {
+void Display__15CPostProcessingFv(CPostProcessing* self) {
     if (self->enabled) {
         for (CFullscreenEffect** item = self->fullscreen.begin(); item != self->fullscreen.end(); ++item)
             (*item)->Display();
@@ -259,7 +259,7 @@ void fn_8007C208(CPostProcessing* self) {
 }
 
 // 0x8007C270: DisplayAfterOverlays
-void fn_8007C270(CPostProcessing* self) {
+void DisplayAfterOverlays__15CPostProcessingFv(CPostProcessing* self) {
     if (self->enabled) {
         for (CFullscreenEffect** item = self->fullscreen.begin(); item != self->fullscreen.end(); ++item)
             (*item)->DisplayAfterOverlays();
@@ -267,7 +267,7 @@ void fn_8007C270(CPostProcessing* self) {
 }
 
 // 0x8007C2D8: Clear
-void fn_8007C2D8(CPostProcessing* self) {
+void Clear__15CPostProcessingFv(CPostProcessing* self) {
     if (self->enabled) {
         for (CFullscreenEffect** item = self->fullscreen.begin(); item != self->fullscreen.end(); ++item)
             (*item)->Clear();
@@ -275,7 +275,7 @@ void fn_8007C2D8(CPostProcessing* self) {
 }
 
 // 0x8007C340: GetFullscreenEffect
-CFullscreenEffect* fn_8007C340(CPostProcessing* self, const char* name, int id) {
+CFullscreenEffect* GetFullscreenEffect__15CPostProcessingFPCci(CPostProcessing* self, const char* name, int id) {
     CFullscreenEffect* found = 0;
     CFullscreenEffect** item;
     for (item = self->fullscreen.begin(); item != self->fullscreen.end(); ++item) {
@@ -296,7 +296,7 @@ CFullscreenEffect* fn_8007C340(CPostProcessing* self, const char* name, int id) 
 }
 
 // 0x8007C430: GetEffect
-CEffect* fn_8007C430(CPostProcessing* self, const char* name, int id) {
+CEffect* GetEffect__15CPostProcessingFPCci(CPostProcessing* self, const char* name, int id) {
     CEffect* found = 0;
     CEffect** item;
     for (item = self->effects.begin(); item != self->effects.end(); ++item) {

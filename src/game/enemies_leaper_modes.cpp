@@ -39,7 +39,7 @@ void fn_801C29D0(Creature* self) {
     Vec3 way(to.x, self->Position().y, to.z);
     way -= self->Position();
     Vec3 velocity;
-    fn_800BA00C(&velocity, way, 0.5f, self->animation->attackHeight, gravity);
+    FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(&velocity, way, 0.5f, self->animation->attackHeight, gravity);
     SetVelocity(self, velocity);
     self->settings548 |= 0x20;
     self->collisionKinds &= ~8;

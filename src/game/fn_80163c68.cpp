@@ -4,9 +4,9 @@
 
 extern "C" {
 extern void* _g_JinxedGame;
-int fn_80156AEC(void* game);
+int SetSaveGamesHeartsChecked__11CJinxedGameFv(void* game);
 
 int fn_80163C68(void) {
-    return fn_80156AEC(_g_JinxedGame);
+    return SetSaveGamesHeartsChecked__11CJinxedGameFv(_g_JinxedGame);
 }
 }

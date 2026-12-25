@@ -5,7 +5,7 @@ extern const char lbl_80273C84[];
 void fn_8019ED04(void*, void*, int);
 void* fn_8019ECF0(void*, void*);
 void* FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
-void fn_80043B9C(void*, void*, void*, int, int, int, int);
+void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, void*, void*, int, int, int, int);
 
 void fn_801A0220(void* a, void* b, void* c) {
     int v = *(int*)((char*)b + 0x5bc);
@@ -14,7 +14,7 @@ void fn_801A0220(void* a, void* b, void* c) {
     void* res = fn_8019ECF0(a, b);
     void* game = _g_JinxedGame;
     void* item = FindHistoryItem__10CHistoriesCFPCcUs(*(void**)((char*)game + 0xb0), lbl_80273C84, (unsigned short)(v + 0x1e));
-    fn_80043B9C(game, item, res, 0, 0, 1, 0);
+    SetHistoryItem__5CGameFUiiiiiP6CLevel(game, item, res, 0, 0, 1, 0);
 
     char* vtbl = *(char**)((char*)c + 0x260);
     short off = *(short*)(vtbl + 0x1b8);

@@ -43,16 +43,16 @@ int x_stricmp__FPCcT0(const char*, const char*);
 
 void NarrateLink__5CGameFP6CActorPCce(CGame*, CActor*, const char*, ...);
 void LogWarning__5CGameFPCce(CGame*, const char*, ...);
-int fn_8004671C(void* histories, unsigned int id);                                        // CHistories::Value
-void fn_80043B9C(CGame*, unsigned int id, int value, int mode, int, int notify, CLevel*); // CGame::SetHistoryItem
-void fn_80043C28(CGame*, unsigned int id, int value, int notify, CLevel*);                // CGame::AddToHistoryItem
+int Value__10CHistoriesFUi(void* histories, unsigned int id);                                        // CHistories::Value
+void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, unsigned int id, int value, int mode, int, int notify, CLevel*); // CGame::SetHistoryItem
+void AddToHistoryItem__5CGameFUiiiP6CLevel(CGame*, unsigned int id, int value, int notify, CLevel*);                // CGame::AddToHistoryItem
 CLevel* FindLevelByFileName__5CGameCFPCc(CGame*, const char*);
 
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const CProperty*);
 int ParseProperty__10CLinkEventFR15CTextFileParser(void* event, CTextFileParser*); // CLinkEvent::ParseProperty
 void __ct__10CLinkEventFv(void* event);                  // CLinkEvent::CLinkEvent
 void __dt__10CLinkEventFv(void* event, int flags);       // CLinkEvent::~CLinkEvent
-int fn_80045EFC(void* item, CTextFileParser*, const char* fileKey, const char* itemKey); // CHistoryItem::ParseProperty
+int ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(void* item, CTextFileParser*, const char* fileKey, const char* itemKey); // CHistoryItem::ParseProperty
 
 void SetActive__6CActorFi(CActor*, int);
 void SetRendered__6CActorFi(CActor*, int);
@@ -63,11 +63,11 @@ void fn_800D3F98(CActor*, float seconds); // CActor::SetTimer
 void fn_800D3EC8(CActor*, CActor*, int, void*, void*);
 void fn_800CFCE4(CActor*, int, int, int, int, int, float, float);
 
-void* fn_80052D48(void* fragments, const char* name); // CLevelFragments::FindByNickName
+void* FindByNickName__15CLevelFragmentsFPCc(void* fragments, const char* name); // CLevelFragments::FindByNickName
 void SetUpdated__14CLevelFragmentFi(void* fragment, int);
 void SetRendered__14CLevelFragmentFi(void* fragment, int);
 void fn_80052A14(void* fragment);
-void fn_80052AB8(void* fragment); // CLevelFragment::Unload
+void Unload__14CLevelFragmentFv(void* fragment); // CLevelFragment::Unload
 void SetIsAlive__9CParticleFi(void*, int);
 void KillButWaitForChildren__9CParticleFv(void*);
 extern const CProperty lbl_8025D530, lbl_8025D5FC, lbl_8025D6B4;

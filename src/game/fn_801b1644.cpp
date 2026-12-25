@@ -11,7 +11,7 @@ int x_strcmp__FPCcT0(const char* a, const char* b);
 void fn_801D3518(void* ptr, void* player);
 void SetGravityEffect__6CActorf(void* self, float g);
 void* FindHistoryItem__10CHistoriesCFPCcUs(void* hist, const char* name, unsigned short id);
-void fn_80043B9C(void* game, void* item, int a, int b, int c, int d, int e);
+void SetHistoryItem__5CGameFUiiiiiP6CLevel(void* game, void* item, int a, int b, int c, int d, int e);
 void HandleHey__6CActorFR6CActorP6CActorPCcf(void* self, void* arg1, void* arg2, const char* msg, float farg);
 
 void fn_801B1644(char* self, void* arg1, char* arg2, const char* msg, float farg) {
@@ -71,7 +71,7 @@ void fn_801B1644(char* self, void* arg1, char* arg2, const char* msg, float farg
                 if (*(int*)(self + 0x644) == 0) {
                     char* game = _g_JinxedGame;
                     void* item = FindHistoryItem__10CHistoriesCFPCcUs(*(void**)(game + 0xB0), lbl_80273BF4, 127);
-                    fn_80043B9C(game, item, 1, 0, 0, 1, 0);
+                    SetHistoryItem__5CGameFUiiiiiP6CLevel(game, item, 1, 0, 0, 1, 0);
                     *(int*)(self + 0x644) = 1;
                 }
                 *(int*)(self + 0x62C) = 1;

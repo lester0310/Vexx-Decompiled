@@ -21,7 +21,7 @@ void __builtin_delete(void* memory);
 char* x_strcpy__FPcPCc(char* to, const char* from);
 int x_strcmp__FPCcT0(const char* a, const char* b);
 int x_sprintf__FPcPCce(char* to, const char* format, ...);
-int fn_8012E9EC(const char*& text, float& value);
+int GetFloat__7CParserFRPCcRf(const char*& text, float& value);
 int thunk_FUN_8012e88c_8012E87C(const char*& text, int& value);
 const CProperty::CEnumeration* FindEnumeration__9CPropertyFPCcPCQ29CProperty12CEnumeration(const char* name, const CProperty::CEnumeration* list);
 const CProperty* FindProperty__15CTextFileParserCFPC9CProperty(const CProperty* properties, const char* name);
@@ -405,7 +405,7 @@ int CPlainTextFileParser::Get(float* value) const {
         } else {
             const char* text = Value();
             float number;
-            if (fn_8012E9EC(text, number) && !*text) {
+            if (GetFloat__7CParserFRPCcRf(text, number) && !*text) {
                 *value = number;
                 result = 1;
             }

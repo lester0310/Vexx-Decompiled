@@ -127,7 +127,7 @@ inline int IsPreCached(CLevel* level, const ResourceEntry& entry) {
 
 extern "C" {
 // Called when the last user of a texture is gone.
-void fn_800ABF2C(unsigned int index) {
+void RegisterTextureResource__21CResourceCacheManagerFUi(unsigned int index) {
     if (_gResourceCacheManager->enabled) {
         TextureHandle handle(index, _gTextureResourceManager);
         for (unsigned int i = 0; i < _gResourceCacheManager->textures.size(); i++)
@@ -138,7 +138,7 @@ void fn_800ABF2C(unsigned int index) {
 }
 
 // The same for a mesh.
-void fn_800AC014(unsigned int index) {
+void RegisterGeometryResource__21CResourceCacheManagerFUi(unsigned int index) {
     if (_gResourceCacheManager->enabled) {
         MeshHandle handle(index, lbl_802A6280);
         for (unsigned int i = 0; i < _gResourceCacheManager->meshes.size(); i++)
@@ -149,7 +149,7 @@ void fn_800AC014(unsigned int index) {
 }
 
 // The same for an animation.
-void fn_800AC0FC(unsigned int index) {
+void RegisterAnimationResource__21CResourceCacheManagerFUi(unsigned int index) {
     if (_gResourceCacheManager->enabled) {
         AnimHandle handle(index, _gAnimResourceManager);
         for (unsigned int i = 0; i < _gResourceCacheManager->animations.size(); i++)
@@ -191,13 +191,13 @@ void FlushAnyResourcesNotInThePreCacheLists__21CResourceCacheManagerFP6CLevel(CR
     Print__7CDebugIFiPCce(lbl_80309C01, 0, "Flushed resources = %d\n", flushed);
 }
 
-void fn_800AC618(CResourceCacheManager* self);
-void fn_800AC6D0(const CMemoryManager& memory, int line, unsigned int size);
-int fn_800AC784(CResourceCacheManager* self, unsigned int size, unsigned int used);
-int fn_800AC808(CResourceCacheManager* self, unsigned int size, unsigned int used);
-int fn_800AC8D4(CResourceCacheManager* self, unsigned int size, unsigned int used);
-int fn_800AC9A0(CResourceCacheManager* self, unsigned int size, unsigned int used);
-int fn_800ACA6C(CResourceCacheManager* self, unsigned int size, unsigned int used);
+void ReleaseAllResources__21CResourceCacheManagerFv(CResourceCacheManager* self);
+void FreeSomeResourcesCallback__21CResourceCacheManagerFR14CMemoryManagerPvUi(const CMemoryManager& memory, int line, unsigned int size);
+int FreeFirstBigEnoughResource__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used);
+int FreeFirstBigEnoughTextureResource__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used);
+int FreeFirstBigEnoughGeometryResource__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used);
+int FreeFirstBigEnoughAnimationResource__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used);
+int FreeUnreferencedResourcesUntilDone__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used);
 int fn_800ACAE8(CResourceCacheManager* self, unsigned int size, unsigned int used);
 int fn_800ACBB4(CResourceCacheManager* self, unsigned int size, unsigned int used);
 int fn_800ACC94(CResourceCacheManager* self, unsigned int size, unsigned int used);
@@ -224,22 +224,22 @@ struct CacheMemory : CacheMemoryBase {
 
 extern "C" {
 // Install
-void fn_800AC4C8(int enabled, int size) {
+void Install__21CResourceCacheManagerFii(int enabled, int size) {
     _gResourceCacheManager = new CResourceCacheManager;
     _gResourceCacheManager->enabled = enabled;
     _gResourceCacheManager->size = size;
-    lbl_803097F4 = reinterpret_cast<CMemoryManager*>(new CacheMemory(fn_800AC6D0));
+    lbl_803097F4 = reinterpret_cast<CMemoryManager*>(new CacheMemory(FreeSomeResourcesCallback__21CResourceCacheManagerFR14CMemoryManagerPvUi));
 }
 
 // Remove
-void fn_800AC584() {
-    fn_800AC618(_gResourceCacheManager);
+void Remove__21CResourceCacheManagerFv() {
+    ReleaseAllResources__21CResourceCacheManagerFv(_gResourceCacheManager);
     delete _gResourceCacheManager;
     delete lbl_803097F4;
 }
 
 // Forgets all resources.
-void fn_800AC618(CResourceCacheManager* self) {
+void ReleaseAllResources__21CResourceCacheManagerFv(CResourceCacheManager* self) {
     while (self->textures.end() > self->textures.begin())
         PopBack(&self->textures);
     while (self->meshes.end() > self->meshes.begin())
@@ -261,30 +261,30 @@ inline unsigned int FreeTextures(unsigned int size) {
 }
 
 // The memory manager calls this when it has no room for a block.
-void fn_800AC6D0(const CMemoryManager& memory, int line, unsigned int size) {
+void FreeSomeResourcesCallback__21CResourceCacheManagerFR14CMemoryManagerPvUi(const CMemoryManager& memory, int line, unsigned int size) {
     Unused(memory);
     Unused(line);
     Unused(size);
     unsigned int used = MemoryInUse();
     unsigned int freed = FreeTextures(size);
     if (freed < size)
-        if (!fn_800AC784(_gResourceCacheManager, size, used))
-            fn_800ACA6C(_gResourceCacheManager, size, used);
+        if (!FreeFirstBigEnoughResource__21CResourceCacheManagerFUiUi(_gResourceCacheManager, size, used))
+            FreeUnreferencedResourcesUntilDone__21CResourceCacheManagerFUiUi(_gResourceCacheManager, size, used);
 }
 
 // Drops one resource that is large enough.
-int fn_800AC784(CResourceCacheManager*, unsigned int size, unsigned int used) {
-    if (fn_800AC808(_gResourceCacheManager, size, used))
+int FreeFirstBigEnoughResource__21CResourceCacheManagerFUiUi(CResourceCacheManager*, unsigned int size, unsigned int used) {
+    if (FreeFirstBigEnoughTextureResource__21CResourceCacheManagerFUiUi(_gResourceCacheManager, size, used))
         return 1;
-    else if (fn_800AC8D4(_gResourceCacheManager, size, used))
+    else if (FreeFirstBigEnoughGeometryResource__21CResourceCacheManagerFUiUi(_gResourceCacheManager, size, used))
         return 1;
-    else if (fn_800AC9A0(_gResourceCacheManager, size, used))
+    else if (FreeFirstBigEnoughAnimationResource__21CResourceCacheManagerFUiUi(_gResourceCacheManager, size, used))
         return 1;
     else
         return 0;
 }
 
-int fn_800AC808(CResourceCacheManager* self, unsigned int size, unsigned int used) {
+int FreeFirstBigEnoughTextureResource__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used) {
     for (unsigned int i = 0; i < self->textures.size(); i++) {
         TextureHandle& handle = self->textures[i];
         if (_gTextureResourceManager->At(handle.index).references == 1)
@@ -296,7 +296,7 @@ int fn_800AC808(CResourceCacheManager* self, unsigned int size, unsigned int use
     return 0;
 }
 
-int fn_800AC8D4(CResourceCacheManager* self, unsigned int size, unsigned int used) {
+int FreeFirstBigEnoughGeometryResource__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used) {
     for (unsigned int i = 0; i < self->meshes.size(); i++) {
         MeshHandle& handle = self->meshes[i];
         if (lbl_802A6280->At(handle.index).references == 1)
@@ -308,7 +308,7 @@ int fn_800AC8D4(CResourceCacheManager* self, unsigned int size, unsigned int use
     return 0;
 }
 
-int fn_800AC9A0(CResourceCacheManager* self, unsigned int size, unsigned int used) {
+int FreeFirstBigEnoughAnimationResource__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used) {
     for (unsigned int i = 0; i < self->animations.size(); i++) {
         AnimHandle& handle = self->animations[i];
         if (_gAnimResourceManager->At(handle.index).references == 1)
@@ -321,7 +321,7 @@ int fn_800AC9A0(CResourceCacheManager* self, unsigned int size, unsigned int use
 }
 
 // Drops resources until there is room.
-int fn_800ACA6C(CResourceCacheManager* self, unsigned int size, unsigned int used) {
+int FreeUnreferencedResourcesUntilDone__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used) {
     if (fn_800ACAE8(self, size, used))
         return 1;
     if (fn_800ACBB4(self, size, used))

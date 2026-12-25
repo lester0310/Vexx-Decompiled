@@ -77,7 +77,7 @@ void __dt__22CStreamingVideoManagerFv(CStreamingVideoManagerData* self, int flag
         __builtin_delete(self);
 }
 
-int fn_80084344(CStreamingVideoManagerData* self, const char* filename, float volume) {
+int Play__22CStreamingVideoManagerFPCcf(CStreamingVideoManagerData* self, const char* filename, float volume) {
     fn_800843C0(self);
     GetDataFileName__5CGameCFPCcPc(_g_Game, filename, self->filename);
     self->volume = volume;
@@ -111,7 +111,7 @@ void fn_80084544(CStreamingVideoManagerData* self) {
     VideoCallVoidSlot(self, 11);
 }
 
-void fn_80084580(CStreamingVideoManagerData* self, int val) {
+void SetPlaybackMode__22CStreamingVideoManagerFQ222CStreamingVideoManager13PlaybackModes(CStreamingVideoManagerData* self, int val) {
     self->unk00 = val;
 }
 

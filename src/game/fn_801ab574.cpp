@@ -13,7 +13,7 @@ extern const float lbl_80280F48; // 4.0f
 extern const float lbl_80280F4C; // 0.2f
 
 void fn_8011531C();
-void fn_801175B0(void* p, float cur, float a, float b);
+void Setup__20CCosineInterpolationFfff(void* p, float cur, float a, float b);
 int fn_801ACA04(void* self);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void* actorRef);
 void BackwardInWorld__6CActorCFv(Vec3*, const void* actor);
@@ -24,7 +24,7 @@ void fn_802153F8(int a, const Vec3* pos);
 
 void fn_801AB574(char* self) {
     fn_8011531C();
-    fn_801175B0(self + 1984, *(float*)(self + 1984), lbl_80280F40, lbl_80280F44);
+    Setup__20CCosineInterpolationFfff(self + 1984, *(float*)(self + 1984), lbl_80280F40, lbl_80280F44);
 
     void* actorRef;
     if (fn_801ACA04(self) && (actorRef = self + 1784, __opP6CActor__Ct8safe_ptr1Z6CActor(actorRef))) {

@@ -3,7 +3,7 @@ extern const float lbl_80280FE4;
 extern const float lbl_80280FE8;
 extern const float lbl_80280FEC;
 
-void fn_801175B0(void*, float, float, float);
+void Setup__20CCosineInterpolationFfff(void*, float, float, float);
 
 struct Target {
     // 
@@ -11,7 +11,7 @@ struct Target {
 
 void fn_801AC468(char* self) {
     *(int*)(self + 0x7bc) = 1;
-    fn_801175B0(self + 0x7c0, lbl_80280FE4, lbl_80280FE8, lbl_80280FEC);
+    Setup__20CCosineInterpolationFfff(self + 0x7c0, lbl_80280FE4, lbl_80280FE8, lbl_80280FEC);
     char* vtbl = *(char**)(self + 0x260);
     short off = *(short*)(vtbl + 0x330);
     typedef void (*VFunc)(void*);

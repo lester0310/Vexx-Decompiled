@@ -389,11 +389,11 @@ public:
 };
 class CAngularPhysics : public CGameClassAllocator {
 public:
-    int IsEmpty() const __asm__("fn_8012A480");
+    int IsEmpty() const __asm__("IsEmpty__15CAngularPhysicsCFv");
 
     vector3& EditTorque() { return m_torque; }
 
-    void Update(const vector3& angles, float time) __asm__("fn_80129C90");
+    void Update(const vector3& angles, float time) __asm__("Update__15CAngularPhysicsFRC7radian3f");
 
     vector3 m_inertia;  // 4: 0 for an axis that does not turn
     char pad16[48];

@@ -4,7 +4,7 @@ extern const float lbl_8027A3E8; // 1.0f
 extern const float lbl_8027A3EC; // 100.0f
 
 void fn_801975E8(void* self, int arg);
-void fn_80043B9C(void* game, int id, int val, int a, int b, int c, int d);
+void SetHistoryItem__5CGameFUiiiiiP6CLevel(void* game, int id, int val, int a, int b, int c, int d);
 void fn_800D5944(void* self, int anim);
 void* __rf__17safe_ptrCFv(void* sp);
 void link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
@@ -22,7 +22,7 @@ void fn_80172ED8(char* self) {
 
     fn_801975E8(self, 0);
     int pct = (int)((lbl_8027A3E8 - (*(float*)(self + 0xAE0) / *(float*)(self + 0x510))) * lbl_8027A3EC);
-    fn_80043B9C(_g_JinxedGame, *(int*)(self + 0xAF4), pct, 0, 0, 1, 0);
+    SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_JinxedGame, *(int*)(self + 0xAF4), pct, 0, 0, 1, 0);
 
     if (*(float*)(self + 0xAE0) > *(float*)(self + 0x520)) {
         if (*(int*)(self + 0xA3C) != 55) {
@@ -38,7 +38,7 @@ void fn_80172ED8(char* self) {
 
     char* sp = self + 0xAE4;
     if (*(float*)(self + 0xAE0) > *(float*)(self + 0x510) || *(void**)(sp + 8) == 0) {
-        fn_80043B9C(_g_JinxedGame, *(int*)(self + 0xAF4), -10, 0, 0, 1, 0);
+        SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_JinxedGame, *(int*)(self + 0xAF4), -10, 0, 0, 1, 0);
         if (HasSafePtr(sp)) {
             char* target = (char*)__rf__17safe_ptrCFv(sp);
             typedef void (*VFn5)(void*, void*, int, int, int);

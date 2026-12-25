@@ -6,7 +6,7 @@ extern void* _g_JinxedGame;
 void AddPhysics__6CActorFv(void*);
 void fn_80197400(void*, int);
 void fn_80196F8C(void*, int, float, float);
-void fn_80156708(void*, int);
+void SetVexxPowerLevel__11CJinxedGameFi(void*, int);
 
 void fn_801965B8(void* actor)
 {
@@ -25,6 +25,6 @@ void fn_801965B8(void* actor)
 
     float angle = lbl_802A7A3C;
     fn_80196F8C(actor, 1, angle, angle);
-    fn_80156708(_g_JinxedGame, 0);
+    SetVexxPowerLevel__11CJinxedGameFi(_g_JinxedGame, 0);
 }
 }

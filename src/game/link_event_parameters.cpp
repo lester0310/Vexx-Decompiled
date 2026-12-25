@@ -831,7 +831,7 @@ extern "C" {
 int fn_8005DF80(char* self, char* parser) {
     int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C928);
     int result = 0;
-    if (found != 0 || fn_80045EFC(self + 0x14, parser, lbl_8025C968, lbl_8025C970) != 0 ||
+    if (found != 0 || ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(self + 0x14, parser, lbl_8025C968, lbl_8025C970) != 0 ||
         ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }

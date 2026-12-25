@@ -300,8 +300,8 @@ int updateAnimation(SimpleAnimation*, Vec3&, Turning&, float) __asm__("sym_CSimp
 CreatureAnimations* constructAnimations(void*) __asm__("sym_CTestPathFollower_Stop");
 BlockingTask* constructTask(void*) __asm__("fn_80218D2C");
 
-int fn_8004D850(const Level*, QuickVector<Region*>&, const Vec3&, const void*, const ActorBase*);
-void fn_80051FD0(Level*, Task*, int, ActorBase*);
+int FindRegions__6CLevelCFR23CQuickVector_P7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(const Level*, QuickVector<Region*>&, const Vec3&, const void*, const ActorBase*);
+void AddExpensiveTask__6CLevelFP11CSimpleTaskiP6CActor(Level*, Task*, int, ActorBase*);
 void Begin__6CActorFv(ActorBase*);
 void fn_800C2D8C(ActorBase*, int);
 void fn_800C812C(ActorBase*);

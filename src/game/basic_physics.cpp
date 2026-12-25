@@ -54,7 +54,7 @@ struct CBasicPhysics {
 extern "C" {
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const CProperty*);
 int FindProperty__15CTextFileParserFPC9CProperty(CTextFileParser*, const CProperty*);
-float fn_8007A82C(CBasicPhysics* self, const CBasicPhysics* other, const Vec3& normal, float friction, float bounce);
+float BounceBack__13CBasicPhysicsFPC13CBasicPhysicsRC7vector3ff(CBasicPhysics* self, const CBasicPhysics* other, const Vec3& normal, float friction, float bounce);
 }
 
 inline void CBasicPhysics::SetMass(float value) {
@@ -80,7 +80,7 @@ extern const CProperty lbl_80261704[] = {
 };
 
 // 0x8007A734: ParseProperty
-int fn_8007A734(CBasicPhysics* self, CTextFileParser* parser) {
+int ParseProperty__13CBasicPhysicsFR15CTextFileParser(CBasicPhysics* self, CTextFileParser* parser) {
     int found = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80261704)) {
         found = 1;
@@ -98,7 +98,7 @@ int fn_8007A734(CBasicPhysics* self, CTextFileParser* parser) {
 }
 
 // 0x8007A82C: BounceBack
-float fn_8007A82C(CBasicPhysics* self, const CBasicPhysics* other, const Vec3& normal, float friction, float bounce) {
+float BounceBack__13CBasicPhysicsFPC13CBasicPhysicsRC7vector3ff(CBasicPhysics* self, const CBasicPhysics* other, const Vec3& normal, float friction, float bounce) {
     float speed = self->velocity.dot(normal);
     float push = self->force.dot(normal);
     Vec3 along = normal * speed;
@@ -128,15 +128,15 @@ float fn_8007A82C(CBasicPhysics* self, const CBasicPhysics* other, const Vec3& n
 }
 
 // 0x8007AB2C: Nudge
-float fn_8007AB2C(CBasicPhysics* self, CBasicPhysics* other, const Vec3& normal, float friction, float bounce) {
+float Nudge__13CBasicPhysicsFR13CBasicPhysicsRC7vector3ff(CBasicPhysics* self, CBasicPhysics* other, const Vec3& normal, float friction, float bounce) {
     float result = 0.0f;
     if (!self->hasMass() || other->inverseMass == 0.0f) {
         if (self->inverseMass != 0.0f) {
-            fn_8007A82C(self, other, normal, friction, bounce);
+            BounceBack__13CBasicPhysicsFPC13CBasicPhysicsRC7vector3ff(self, other, normal, friction, bounce);
             result = bounce;
         }
     } else if (self->inverseMass == 0.0f) {
-        fn_8007A82C(other, self, normal * -1.0f, friction, 1.0f);
+        BounceBack__13CBasicPhysicsFPC13CBasicPhysicsRC7vector3ff(other, self, normal * -1.0f, friction, 1.0f);
     } else {
         float speed = self->velocity.dot(normal);
         float push = self->force.dot(normal);

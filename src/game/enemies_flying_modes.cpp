@@ -76,7 +76,7 @@ void fn_801D0B28(FlyingEnemy* self) {
     Vec3 way = Player(self)->position;
     way -= self->Position();
     Vec3 velocity;
-    fn_800BA160(&velocity, way, time, -Gravity(self) * self->level->gravity);
+    FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(&velocity, way, time, -Gravity(self) * self->level->gravity);
     SetVelocity(self, velocity);
     self->byte110 = 1;
     self->byte943 = 0;

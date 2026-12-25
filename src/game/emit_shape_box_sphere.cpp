@@ -151,15 +151,15 @@ float x_pow(float, float);
 
 extern "C" {
     int fn_80234880(CEmitDef*, unsigned int);
-    void fn_80089168(CEmit*, matrix4*);
-    void fn_800896E0(CEmit*, matrix4*);
+    void ShapeCircle__5CEmitFR7matrix4(CEmit*, matrix4*);
+    void ShapeCylinder__5CEmitFR7matrix4(CEmit*, matrix4*);
 }
 
 
-int x_rand2(int,int); float x_atan2(float,float); extern "C" { void fn_8008AE88(CEmit*,matrix4*); void fn_8008B570(CEmit*,matrix4*); }
+int x_rand2(int,int); float x_atan2(float,float); extern "C" { void ShapeEnagon__5CEmitFR7matrix4(CEmit*,matrix4*); void ShapeBox__5CEmitFR7matrix4(CEmit*,matrix4*); }
 
-extern "C" { void fn_8008BBE0(CEmit*,matrix4*); int fn_8008C458(CEmit*,matrix4*); }
-void fn_8008BBE0(CEmit* self, matrix4* mat) {
+extern "C" { void ShapeBoxEdge__5CEmitFR7matrix4(CEmit*,matrix4*); int ShapeSphere__5CEmitFR7matrix4(CEmit*,matrix4*); }
+void ShapeBoxEdge__5CEmitFR7matrix4(CEmit* self, matrix4* mat) {
     CEmitShapeData* data = self->unk20C;
     unsigned int count = self->GetCount();
     unsigned int numPts = self->unk1E8->unkB8;
@@ -281,7 +281,7 @@ void fn_8008BBE0(CEmit* self, matrix4* mat) {
     mat->SetTranslation(pos);
 }
 
-int fn_8008C458(CEmit* self, matrix4* mat) {
+int ShapeSphere__5CEmitFR7matrix4(CEmit* self, matrix4* mat) {
     float phi, theta, r;
     CEmitShapeData* data = self->unk20C;
     unsigned int count = self->GetCount();

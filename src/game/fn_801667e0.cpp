@@ -6,11 +6,11 @@ extern const float lbl_80276FE4;
 extern const float lbl_80276FE8;
 extern const float lbl_80276FEC;
 float fn_800D55A0(void *actor, void *pos);
-int fn_8015664C(void *game);
-int fn_80156668(void *game);
-void fn_80156708(void *game, int val);
-int fn_80156684(void *game);
-void fn_801566B0(void *game, int val);
+int VexxPowerLevel__11CJinxedGameCFv(void *game);
+int VexxPowerLimit__11CJinxedGameCFv(void *game);
+void SetVexxPowerLevel__11CJinxedGameFi(void *game, int val);
+int VexxPowerIsOn__11CJinxedGameCFv(void *game);
+void SetVexxPowerOn__11CJinxedGameFi(void *game, int val);
 void fn_801667E0(char *self, float dt)
 {
   void *game = _g_JinxedGame;
@@ -24,14 +24,14 @@ void fn_801667E0(char *self, float dt)
       *((int *) ((*((char **) (self + 0x3C))) + 0x3840)) = 0;
     }
   }
-  if (fn_8015664C(game) > fn_80156668(game))
+  if (VexxPowerLevel__11CJinxedGameCFv(game) > VexxPowerLimit__11CJinxedGameCFv(game))
   {
-    fn_80156708(game, fn_80156668(game));
+    SetVexxPowerLevel__11CJinxedGameFi(game, VexxPowerLimit__11CJinxedGameCFv(game));
   }
-  if (fn_80156684(game) != 0)
+  if (VexxPowerIsOn__11CJinxedGameCFv(game) != 0)
   {
     const float *pRate = &lbl_80276FE8;
-    int count = fn_8015664C(game);
+    int count = VexxPowerLevel__11CJinxedGameCFv(game);
     float acc = (*((float *) self)) + (dt * (*(&lbl_80276FE8)));
     *((float *) self) = acc;
     if (acc >= lbl_80276FEC)
@@ -46,13 +46,13 @@ void fn_801667E0(char *self, float dt)
     }
     if (count <= 0)
     {
-      fn_80156708(game, 0);
-      fn_801566B0(game, 0);
+      SetVexxPowerLevel__11CJinxedGameFi(game, 0);
+      SetVexxPowerOn__11CJinxedGameFi(game, 0);
       *((int *) ((*((char **) (self + 0x3C))) + 0x3840)) = 0;
     }
     else
     {
-      fn_80156708(game, count);
+      SetVexxPowerLevel__11CJinxedGameFi(game, count);
     }
   }
 }

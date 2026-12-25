@@ -6,7 +6,7 @@ extern const float lbl_802754F0;
 extern void* lbl_802B2EF0;
 
 void fn_8015C578(void*, const char*);
-void fn_80130264(void*, float, float);
+void SetPosition__13CScreenSpriteFff(void*, float, float);
 
 char* fn_8015D024(char* self) {
     fn_8015C578(self, lbl_80274340);
@@ -19,7 +19,7 @@ char* fn_8015D024(char* self) {
     // CSE turns them into fmr copies (retail schedule).
     a = b = 0;
     *(void**)(self + 0x4C) = &lbl_802B2EF0;
-    fn_80130264(self, *(float*)(self + 0x5C), *(float*)(self + 0x60));
+    SetPosition__13CScreenSpriteFff(self, *(float*)(self + 0x5C), *(float*)(self + 0x60));
 
     *(float*)(self + 0x54) = *(float*)(self + 0x5C);
     *(float*)(self + 0x58) = lbl_802754F0;

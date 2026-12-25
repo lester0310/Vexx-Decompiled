@@ -2,7 +2,7 @@
 
 extern "C" {
 struct BitReader { char state[24]; };
-void fn_8012D97C(BitReader*, char*, int);
+void __ct__12CBitInStreamFPCUci(BitReader*, char*, int);
 void fn_800F94A4(BitReader*, int, short*);
 
 void fn_800FC658(MorphStream* stream, int block, float* out) {
@@ -16,7 +16,7 @@ void fn_800FC658(MorphStream* stream, int block, float* out) {
     else
         frames = stream->frameCount - block * stream->blockFrames;
     int bits = (offsets[block + 1] - offsets[block]) << 3;
-    fn_8012D97C(&reader, stream->bytes + start, bits);
+    __ct__12CBitInStreamFPCUci(&reader, stream->bytes + start, bits);
     for (int i = 0; i < stream->count; ++i) {
         fn_800F94A4(&reader, frames, values);
         float* dst = out + i;

@@ -217,11 +217,11 @@ int fn_8005FE48(const ControllerConditional* self, CActor* target) {
 }
 
 extern "C" {
-// 0x8005FF24 (252 bytes): fn_8005FF24
+// 0x8005FF24 (252 bytes): MinutesInHHMM__FPCc
 static inline bool IsDigit(int c) { return InRange(c, int('0'), int('9')); }
 
 // Reads a time of day such as "T7:30" and returns its minutes, or -1.
-int fn_8005FF24(const char* text) {
+int MinutesInHHMM__FPCc(const char* text) {
     bool valid = true;
     int hours = 0;
     int minutes = 0;
@@ -260,7 +260,7 @@ int fn_80060020(TimeOfDayConditional* self, CTextFileParser* parser) {
         result = 1;
     } else if (parser->IsProperty("T1")) {
         result = 1;
-        self->first = fn_8005FF24(parser->Value());
+        self->first = MinutesInHHMM__FPCc(parser->Value());
         if (self->first < 0) {
             LogWarning__5CGameFPCce(_g_Game, "Conditional: time of day - invalid first time: '%s'", parser->Value());
             self->first = 0;
@@ -270,7 +270,7 @@ int fn_80060020(TimeOfDayConditional* self, CTextFileParser* parser) {
         if (*parser->Value() == 0) {
             self->second = self->first;
         } else {
-            self->second = fn_8005FF24(parser->Value());
+            self->second = MinutesInHHMM__FPCc(parser->Value());
             if (self->second < 0) {
                 LogWarning__5CGameFPCce(_g_Game, "Conditional: time of day - invalid second time: '%s'", parser->Value());
                 self->second = self->first;
@@ -703,7 +703,7 @@ extern "C" {
 int fn_80060E6C(char* self, char* parser) {
     int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D0DC);
     int result = 0;
-    if (found != 0 || fn_80045EFC(self + 0x2C, parser, lbl_8025D12C, "N") != 0 ||
+    if (found != 0 || ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(self + 0x2C, parser, lbl_8025D12C, "N") != 0 ||
         ParseProperty__16CLinkConditionalFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }

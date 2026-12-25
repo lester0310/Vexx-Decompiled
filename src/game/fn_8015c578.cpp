@@ -9,19 +9,19 @@ extern "C" {
 extern void* lbl_802B3010;
 extern void* _g_Game;
 
-void* fn_8012FF64(void*, int);
-void fn_80130168(void*, int, void*);
-void fn_80130270(void*, float, float);
-void fn_80130264(void*, float, float);
+void* __ct__13CScreenSpriteFi(void*, int);
+void Load__13CScreenSpriteFiPCc(void*, int, void*);
+void SetScale__13CScreenSpriteFff(void*, float, float);
+void SetPosition__13CScreenSpriteFff(void*, float, float);
 float Width__5CFontCFPCc(void*, const void*);
 
 void* fn_8015C578(char* self, void* arg) {
-    fn_8012FF64(self, 1);
+    __ct__13CScreenSpriteFi(self, 1);
     *(void**)(self + 0x4C) = &lbl_802B3010;
     *(int*)(self + 0x50) = -1;
     *(int*)(self + 0x14) = 4;
     if (arg != 0) {
-        fn_80130168(self, 0, arg);
+        Load__13CScreenSpriteFiPCc(self, 0, arg);
         *(int*)(self + 0x10) = 0;
     }
 
@@ -39,7 +39,7 @@ void* fn_8015C578(char* self, void* arg) {
     *(float*)(self + 0x84) = 0.0f;
     *(int*)(self + 0x88) = 0;
 
-    fn_80130270(self, 0.8f, 0.8f);
+    SetScale__13CScreenSpriteFff(self, 0.8f, 0.8f);
 
     char* game = (char*)_g_Game;
     char* a = *(char**)(game + 0xA4);
@@ -47,7 +47,7 @@ void* fn_8015C578(char* self, void* arg) {
     char* c = *(char**)(b + 4);
     *(float*)(self + 0x80) = Width__5CFontCFPCc(c, "3");
 
-    fn_80130264(self, *(float*)(self + 0x5C), *(float*)(self + 0x60));
+    SetPosition__13CScreenSpriteFff(self, *(float*)(self + 0x5C), *(float*)(self + 0x60));
     return self;
 }
 }

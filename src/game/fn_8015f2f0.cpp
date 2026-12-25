@@ -2,7 +2,7 @@ extern const char lbl_80275A14[];
 
 extern "C" {
 int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const void*);
-int fn_800DDD6C(void*, void*);
+int ParseProperty__6CLightFR15CTextFileParser(void*, void*);
 int fn_8015F2F0(void* self, void* parser);
 }
 
@@ -10,7 +10,7 @@ int fn_8015F2F0(void* self, void* parser) {
     int res = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80275A14)) {
         res = 1;
-    } else if (fn_800DDD6C(self, parser)) {
+    } else if (ParseProperty__6CLightFR15CTextFileParser(self, parser)) {
         res = 1;
     }
     return res;

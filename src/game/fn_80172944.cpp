@@ -15,7 +15,7 @@ extern const vector3 m_ZeroVector__6CActor;
 
 float fn_8016B604(void*);
 float x_sqrt__Ff(float);
-void fn_801171C0(vector3* out, const vector3* current, const vector3* target, float rate, int flag);
+void LinearVector3Blend__FRC7vector3RC7vector3fi(vector3* out, const vector3* current, const vector3* target, float rate, int flag);
 void AddPhysics__6CActorFv(void*);
 void fn_8017283C(void*);
 
@@ -51,7 +51,7 @@ void fn_80172944(char* self) {
             curVel.y = lbl_8027A3C8;
 
             vector3 outVel;
-            fn_801171C0(&outVel, &curVel, &dir, lbl_8027A3D4, 1);
+            LinearVector3Blend__FRC7vector3RC7vector3fi(&outVel, &curVel, &dir, lbl_8027A3D4, 1);
 
             char* phys2 = *(char**)(self + 276);
             const vector3* vel = phys2 ? (vector3*)(phys2 + 28) : &m_ZeroVector__6CActor;

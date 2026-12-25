@@ -68,7 +68,7 @@ void Print__7CDebugIFiPCce(void*, int, const char*, ...);
 float x_sqrt__Ff(float);
 float x_1oversqrt__Ff(float);
 void* SpawnActor__6CLevelFP6CActorP6CActor(void*, void*, void*);
-void* fn_8012FF64(void*, int);
+void* __ct__13CScreenSpriteFi(void*, int);
 void fn_800D6450(void*, int);
 int fn_8013B95C(void*, void*);
 extern void* _g_JinxedGame;
@@ -1092,7 +1092,7 @@ extern const float lbl_80287238, lbl_8028723C, lbl_80287240, lbl_80287244, lbl_8
 int fn_801555B4(void*);
 float x_cos__Ff(float);
 void fn_8000D2D0(int, int);
-void fn_80130224(void*, float);
+void DrawTexture__13CScreenSpriteFf(void*, float);
 
 static inline void releaseEffect(char* effect) {
     if (effect) {
@@ -1128,7 +1128,7 @@ FadeActor* fn_801E6718(FadeActor* self, const char* name, const char* asset, con
     fn_800D6450(self, 114);
     self->actor[115] = 2;
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
-    char* effect = (char*)fn_8012FF64(__nw__FUi(80), 1);
+    char* effect = (char*)__ct__13CScreenSpriteFi(__nw__FUi(80), 1);
     releaseEffect(*(char**)((char*)self + 656));
     *(char**)((char*)self + 656) = effect;
     if (texture) {
@@ -1226,7 +1226,7 @@ void fn_801E6B1C(FadeActor* self) {
         float y = y0 + (lbl_80287244 - x_cos__Ff(self->blend * lbl_80287240)) * lbl_80287248 * (y1 - y0);
         setPair(self->effect, x, y);
         fn_8000D2D0(0, 0);
-        fn_80130224(self->effect, lbl_80287244);
+        DrawTexture__13CScreenSpriteFf(self->effect, lbl_80287244);
     }
 }
 

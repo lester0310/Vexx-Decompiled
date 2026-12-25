@@ -1,6 +1,6 @@
 extern "C" {
 extern void* _g_JinxedGame;
-int fn_80156684(void*);
+int VexxPowerIsOn__11CJinxedGameCFv(void*);
 }
 
 class CVexxFireBallMode {
@@ -9,5 +9,5 @@ public:
 };
 
 int CVexxFireBallMode::IsActive() {
-    return fn_80156684(_g_JinxedGame);
+    return VexxPowerIsOn__11CJinxedGameCFv(_g_JinxedGame);
 }

@@ -4,7 +4,7 @@ extern const char lbl_80274420[];
 
 extern "C" {
 void* __nw__FUi(unsigned int);
-void* fn_8012FF64(void*, int);
+void* __ct__13CScreenSpriteFi(void*, int);
 
 static inline void VCall20(void* obj, int arg1, const char* str) {
     char* vtable = *(char**)((char*)obj + 0x4C);
@@ -28,7 +28,7 @@ void fn_8015AE28(void* self) {
     *(int*)(p + 0x10) = 0;
 
     void* mem1 = __nw__FUi(0x50);
-    void* obj1 = fn_8012FF64(mem1, 1);
+    void* obj1 = __ct__13CScreenSpriteFi(mem1, 1);
     void* old1 = *(void**)(p + 0x98);
     if (old1 != 0) {
         VCall08(old1, 3);
@@ -39,7 +39,7 @@ void fn_8015AE28(void* self) {
     *(int*)(*(char**)(p + 0x98) + 0x10) = 0;
 
     void* mem2 = __nw__FUi(0x50);
-    void* obj2 = fn_8012FF64(mem2, 1);
+    void* obj2 = __ct__13CScreenSpriteFi(mem2, 1);
     void* old2 = *(void**)(p + 0x2D8);
     if (old2 != 0) {
         VCall08(old2, 3);

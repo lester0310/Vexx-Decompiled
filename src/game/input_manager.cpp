@@ -107,7 +107,7 @@ void CInputManager_ProcessInputEvents(void) {
 }
 
 
-void fn_8008609C(void) {
+void Update__13CInputManagerFv(void) {
     CInputManager_ProcessInputEvents();
     float negThresh = lbl_80262FC8;
     float posThresh = lbl_80262FC4;

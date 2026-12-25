@@ -91,7 +91,7 @@ public:
     x_std::string name;
     TreeFileEntries entries;        // 4
     const void* data;               // 20
-    CTreeFile(const char* name) __asm__("fn_80126960");
+    CTreeFile(const char* name) __asm__("__ct__9CTreeFileFPCc");
     int FindFileByName(const char* name) const __asm__("FindFileByName__9CTreeFileCFPCc");
 };
 
@@ -278,20 +278,20 @@ void x_SetIOHandlers(void* (*)(const char*, const char*), void (*)(void*), int (
                      int (*)(void*), void (*)(const char*, ReadCallback, void*, int, int), void (*)(void),
                      int (*)(const char**, int*, int*), int (*)(const char*));
 
-void* fn_80045240(const char* name, const char* mode);
-int fn_80045400(const char* name, const char** path, int* length, int* offset, int recurse);
+void* Open__16CTreeFileManagerFPCcPCc(const char* name, const char* mode);
+int ResolveFileInternal__16CTreeFileManagerFPCcPPcPiPib(const char* name, const char** path, int* length, int* offset, int recurse);
 int sym_CTreeFileManager_Read(void* file, void* buffer, int size);
-void fn_800458AC(CTreeFileManager* self, const char* name, unsigned int size, char* buffer);
-int fn_800459E8(const char** name, int* length, int* offset);
-int fn_80045A4C(const char* name, const char** path, int* length, int* offset, int recurse);
+void MountTreeInternal__16CTreeFileManagerFPCcUi(CTreeFileManager* self, const char* name, unsigned int size, char* buffer);
+int ResolveFile__16CTreeFileManagerFPPCcPiPi(const char** name, int* length, int* offset);
+int ResolveFile2__16CTreeFileManagerFPCcPPcPiPib(const char* name, const char** path, int* length, int* offset, int recurse);
 void sym_CTreeFileManager_Close(void* file);
-int fn_80045B84(void* file, const void* buffer, int size);
+int Write__16CTreeFileManagerFPUiPCUci(void* file, const void* buffer, int size);
 void sym_CTreeFileManager_Flush(void* file);
 int fn_80045C68(void* file, int offset, int origin);
 int fn_80045CD4(void* file);
 int fn_80045CDC(void* file);
 int fn_80045CE4(void* file);
-void fn_80045CEC(const char* name, ReadCallback callback, void* user, int offset, int length);
+void AsyncLoad__16CTreeFileManagerFPCcPFPCvUiPv_vPvii(const char* name, ReadCallback callback, void* user, int offset, int length);
 void fn_80045D70();
 int fn_80045DA0(const char* name);
 void CleanFileName__16CTreeFileManagerFPCcPc(const char* name, char* clean);
@@ -307,7 +307,7 @@ template <class T> inline T Smaller(T a, T b) {
 inline int Resolve(const char* name, const char** path, int* length, int* offset, int recurse) {
     char clean[512];
     CleanFileName__16CTreeFileManagerFPCcPc(name, clean);
-    int inTree = fn_80045400(clean, path, length, offset, recurse);
+    int inTree = ResolveFileInternal__16CTreeFileManagerFPCcPPcPiPib(clean, path, length, offset, recurse);
     if (!inTree)
         *path = name;
     return inTree;
@@ -411,8 +411,8 @@ CTreeFileManager::CTreeFileManager()
     lbl_802A4A30 = x_GetTime__Fv();
     x_GetIOHandlers(&open, &close, &read, &write, &flush, &seek, &tell, &endOfFile, &fileLength, &readAsync, &synchronize, &resolveFile,
                     &fileExists);
-    x_SetIOHandlers(fn_80045240, sym_CTreeFileManager_Close, sym_CTreeFileManager_Read, fn_80045B84, sym_CTreeFileManager_Flush,
-                    fn_80045C68, fn_80045CD4, fn_80045CDC, fn_80045CE4, fn_80045CEC, fn_80045D70, fn_800459E8, fn_80045DA0);
+    x_SetIOHandlers(Open__16CTreeFileManagerFPCcPCc, sym_CTreeFileManager_Close, sym_CTreeFileManager_Read, Write__16CTreeFileManagerFPUiPCUci, sym_CTreeFileManager_Flush,
+                    fn_80045C68, fn_80045CD4, fn_80045CDC, fn_80045CE4, AsyncLoad__16CTreeFileManagerFPCcPFPCvUiPv_vPvii, fn_80045D70, ResolveFile__16CTreeFileManagerFPPCcPiPi, fn_80045DA0);
     m_LookOutsideTreeFiles = 1;
     lbl_803039FC = this;
 }
@@ -453,11 +453,11 @@ int CTreeFileManager::UnmountTree(const char* name) {
 
 extern "C" {
 // CTreeFileManager::Open
-void* fn_80045240(const char* name, const char* mode) {
+void* Open__16CTreeFileManagerFPCcPCc(const char* name, const char* mode) {
     const char* path;
     int length = -1;
     int offset = 0;
-    int inTree = fn_80045A4C(name, &path, &length, &offset, 1);
+    int inTree = ResolveFile2__16CTreeFileManagerFPCcPPcPiPib(name, &path, &length, &offset, 1);
     if (inTree || CTreeFileManager::m_LookOutsideTreeFiles) {
         void* handle = lbl_803039FC->open(path, mode);
         if (handle) {
@@ -466,7 +466,7 @@ void* fn_80045240(const char* name, const char* mode) {
             if (inTree) {
                 int treeLength = -1;
                 int treeOffset = 0;
-                UNREF__FRCi(fn_80045A4C(name, &path, &treeLength, &treeOffset, 0));
+                UNREF__FRCi(ResolveFile2__16CTreeFileManagerFPCcPPcPiPib(name, &path, &treeLength, &treeOffset, 0));
                 crc = NameCrc(name);
             }
             lbl_803039FC->files.push_back(CTreeFileHandle(name, size, offset, handle, crc));
@@ -477,7 +477,7 @@ void* fn_80045240(const char* name, const char* mode) {
 }
 
 // CTreeFileManager::ResolveFileInternal
-int fn_80045400(const char* name, const char** path, int* length, int* offset, int recurse) {
+int ResolveFileInternal__16CTreeFileManagerFPCcPPcPiPib(const char* name, const char** path, int* length, int* offset, int recurse) {
     *path = name;
     for (TreeFiles::iterator it = lbl_803039FC->trees.begin(); it != lbl_803039FC->trees.end(); ++it) {
         int index = (*it)->FindFileByName(name);
@@ -490,7 +490,7 @@ int fn_80045400(const char* name, const char** path, int* length, int* offset, i
             if (*length == -1)
                 *length = entryLength;
             if (recurse)
-                fn_80045400(treeName, path, length, offset, 1);
+                ResolveFileInternal__16CTreeFileManagerFPCcPPcPiPib(treeName, path, length, offset, 1);
             return 1;
         }
     }
@@ -567,14 +567,14 @@ int sym_CTreeFileManager_Read(void* handle, void* buffer, int size) {
 }
 
 // CTreeFileManager::MountTree
-void fn_80045844(CTreeFileManager* self, const char* name, int unused, unsigned int bufferSize, char* buffer) {
+void MountTree__16CTreeFileManagerFPCcbUi(CTreeFileManager* self, const char* name, int unused, unsigned int bufferSize, char* buffer) {
     fn_802233B0(unused);
     x_printf__FPCce("MOUNT: Using Treefile %s.\n", name);
-    fn_800458AC(self, name, bufferSize, buffer);
+    MountTreeInternal__16CTreeFileManagerFPCcUi(self, name, bufferSize, buffer);
 }
 
 // CTreeFileManager::MountTreeInternal
-void fn_800458AC(CTreeFileManager* self, const char* name, unsigned int size, char* buffer) {
+void MountTreeInternal__16CTreeFileManagerFPCcUi(CTreeFileManager* self, const char* name, unsigned int size, char* buffer) {
     if (size) {
         int owns = 0;
         unsigned int crc = NameCrc(name);
@@ -598,18 +598,18 @@ void SetFileExistsBehavior__16CTreeFileManagerFb(CTreeFileManager*, int lookOuts
 }
 
 // CTreeFileManager::ResolveFile
-int fn_800459E8(const char** name, int* length, int* offset) {
+int ResolveFile__16CTreeFileManagerFPPCcPiPi(const char** name, int* length, int* offset) {
     char clean[512];
     const char* path;
     CleanFileName__16CTreeFileManagerFPCcPc(*name, clean);
-    int inTree = fn_80045400(clean, &path, length, offset, 1);
+    int inTree = ResolveFileInternal__16CTreeFileManagerFPCcPPcPiPib(clean, &path, length, offset, 1);
     if (inTree)
         *name = path;
     return inTree;
 }
 
 // CTreeFileManager::ResolveFile2
-int fn_80045A4C(const char* name, const char** path, int* length, int* offset, int recurse) {
+int ResolveFile2__16CTreeFileManagerFPCcPPcPiPib(const char* name, const char** path, int* length, int* offset, int recurse) {
     return Resolve(name, path, length, offset, recurse);
 }
 
@@ -627,7 +627,7 @@ void sym_CTreeFileManager_Close(void* handle) {
 }
 
 // CTreeFileManager::Write
-int fn_80045B84(void* handle, const void* buffer, int size) {
+int Write__16CTreeFileManagerFPUiPCUci(void* handle, const void* buffer, int size) {
     CTreeFileHandle* file = static_cast<CTreeFileHandle*>(handle);
     if (file->mustSeek) {
         UNREF__FRCi(lbl_803039FC->seek(file->handle, file->position + file->offset, 0));
@@ -668,14 +668,14 @@ int fn_80045CDC(void* handle) { return static_cast<CTreeFileHandle*>(handle)->en
 int fn_80045CE4(void* handle) { return static_cast<CTreeFileHandle*>(handle)->length; }
 
 // CTreeFileManager::AsyncLoad
-void fn_80045CEC(const char* name, ReadCallback callback, void* user, int fileOffset, int fileLength) {
+void AsyncLoad__16CTreeFileManagerFPCcPFPCvUiPv_vPvii(const char* name, ReadCallback callback, void* user, int fileOffset, int fileLength) {
     char clean[512];
     CleanFileName__16CTreeFileManagerFPCcPc(name, clean);
     const char* path;
     int length, offset;
     offset = fileOffset;
     length = fileLength;
-    fn_80045400(clean, &path, &length, &offset, 1);
+    ResolveFileInternal__16CTreeFileManagerFPCcPPcPiPib(clean, &path, &length, &offset, 1);
     lbl_803039FC->readAsync(path, callback, user, offset, length);
 }
 

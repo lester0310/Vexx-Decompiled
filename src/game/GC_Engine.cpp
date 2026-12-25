@@ -96,7 +96,7 @@ extern "C" {
 extern GCNMemoryUnitManager* _gpGCNMemoryUnitManager;
 
 xbool MemoryUnitIsBusy(GCNMemoryUnitManager*) __asm__("fn_8000ABDC");
-void MEMORY_UNIT_Init(const char* appName) __asm__("fn_80009F5C");
+void MEMORY_UNIT_Init(const char* appName) __asm__("MEMORY_UNIT_Create__FPc");
 void MEMORY_UNIT_Destroy__Fv(void);
 void MEMORY_UNIT_Update__Fv(void);
 void INPUT_InitModule__Fv(void);

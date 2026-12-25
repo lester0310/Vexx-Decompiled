@@ -118,7 +118,7 @@ vector3 UnscaledLocalPosition__6CActorCFRC7vector3(const CActor*, const vector3&
 vector3 LocalPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
 const CBounds* fn_800D680C(const CActor*);                      // INFERRED: the bounds of the geometry
 void fn_800FAC34(void* geometry, int);
-void fn_8007C018(void* postProcessing, CSnapshotEffect*);       // INFERRED: takes the effect off the list
+void RemoveEffect__15CPostProcessingFPQ215CPostProcessing7CEffect(void* postProcessing, CSnapshotEffect*);       // INFERRED: takes the effect off the list
 extern void* _s_pPostProcessing__15CPostProcessing;
 void unrefTexture(CSnapshotTexture*);
 void RemoveCrossPortalActor__14CPortalManagerFP6CActor(CPortalManager*, CActor*);
@@ -140,7 +140,7 @@ CActor* infoListActor(const CNearbyActorList::iterator&);
 CNearbyActorInfo* infoListInfo(const CNearbyActorList::iterator&);
 void MoveActorThroughPortal__7CPortalFP6CActor(CPortal*, CActor*);
 int InterLevelPortal__7CPortalCFv(const CPortal*);
-void fn_80051D20(CLevel*, int cause, CActor*, const int& flags);   // INFERRED: triggers the causes of a kind
+void TriggerLinks__6CLevelFsP6CActorPCv(CLevel*, int cause, CActor*, const int& flags);   // INFERRED: triggers the causes of a kind
 void x_sincos__FfRfRf(float, float&, float&);
 matrix4 fn_802213BC(const matrix4&, const matrix4&);           // the product
 void fn_800D2FEC(CActor*, float, float, float);                // SetScale
@@ -152,7 +152,7 @@ void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
 void SetRotations__6CActorFRC7radian3(CActor*, const radian3&);
 void ReceiveActor__7CPortalFP6CActorRC7CPortal(CPortal*, CActor*, const CPortal&);
 void TriggerCausesDueToActorCrossing__7CPortalFP6CActor(CPortal*, CActor*);
-const CPlane* fn_800FD0CC(void*, const char* name);
+const CPlane* GetPlaneByName__16CSplittingPlanesCFPCc(void*, const char* name);
 }
 
 inline void PushTargetLevel(const String& fileName) {
@@ -303,7 +303,7 @@ CPortal::~CPortal() {
     while (targets.size())
         fn_802442F8(&targets);
     if (snapshot) {
-        fn_8007C018(_s_pPostProcessing__15CPostProcessing, snapshot);
+        RemoveEffect__15CPostProcessingFPQ215CPostProcessing7CEffect(_s_pPostProcessing__15CPostProcessing, snapshot);
         delete snapshot;
         snapshot = 0;
     }
@@ -632,7 +632,7 @@ extern "C" void fn_800E3768(CPortal* self, CCamera& camera, unsigned char pass) 
         self->RenderPortal(camera);
 }
 
-extern "C" void fn_800E3870(matrix4& matrix, const vector3& point, const vector3& normal) {
+extern "C" void BuildMirrorMatrix__FR7matrix4RC7vector3RC7vector3(matrix4& matrix, const vector3& point, const vector3& normal) {
     float distance = 2.0f * (point.x * normal.x + point.y * normal.y + point.z * normal.z);
     matrix.rows[0][0] = 1.0f - 2.0f * normal.x * normal.x;
     matrix.rows[1][0] = -2.0f * normal.x * normal.y;
@@ -675,7 +675,7 @@ extern "C" int fn_800E3998(const CPortal* self, const CActor* camera) {
             vector3 position;
             position = self->position;
             vector3 eye = camera->Position();
-            const CPlane* plane = fn_800FD0CC(planes, self->name);
+            const CPlane* plane = GetPlaneByName__16CSplittingPlanesCFPCc(planes, self->name);
             if (plane && DistanceToPlane(plane, eye) < 0.0f)
                 return 0;
         }
@@ -944,7 +944,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
         }
     } else if (self->Mirror) {
         vector3 normal;
-        plane = fn_800FD0CC(planes, self->name);
+        plane = GetPlaneByName__16CSplittingPlanesCFPCc(planes, self->name);
         if (plane) {
             renderer->DisablePlane(plane->word24, plane->word32);
             normal.x = plane->x;
@@ -960,7 +960,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
             fn_800145D0(1);
         fn_80014570(ENG_GetBackfaceWinding__Fv(), 1);
         PsMatrix mirror;
-        fn_800E3870(mirror, portalPosition, normal);
+        BuildMirrorMatrix__FR7matrix4RC7vector3RC7vector3(mirror, portalPosition, normal);
         vector3 mirrored;
         mirrored = mirror.Transform(position);
         Translate(matrix, savedPosition);
@@ -988,7 +988,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
             renderer->EnablePlane(plane->word24, plane->word32);
     } else {
         if (targetPlanes)
-            plane = fn_800FD0CC(targetPlanes, __rf__17safe_ptrCFv(&self->targets.front())->name);
+            plane = GetPlaneByName__16CSplittingPlanesCFPCc(targetPlanes, __rf__17safe_ptrCFv(&self->targets.front())->name);
         if (plane && targetRenderer)
             targetRenderer->DisablePlane(plane->word24, plane->word32);
         radian3 turn;
@@ -1205,9 +1205,9 @@ extern "C" void TriggerCausesDueToActorCrossing__7CPortalFP6CActor(CPortal* self
             there |= 4;
         }
         if (here)
-            fn_80051D20(self->level, 28, actor, here);
+            TriggerLinks__6CLevelFsP6CActorPCv(self->level, 28, actor, here);
         if (there)
-            fn_80051D20(self->Target()->level, 28, actor, there);
+            TriggerLinks__6CLevelFsP6CActorPCv(self->Target()->level, 28, actor, there);
     }
 }
 

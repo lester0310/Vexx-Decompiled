@@ -68,7 +68,7 @@ void CPostEffects::DeleteAllEffects() {
     while (!effects.empty()) {
         CFullscreenEffect* effect = effects.back();
         effects.pop_back();
-        fn_8007BF58(_s_pPostProcessing__15CPostProcessing, effect);
+        RemoveFullscreenEffect__15CPostProcessingFPQ215CPostProcessing17CFullscreenEffect(_s_pPostProcessing__15CPostProcessing, effect);
         delete effect;
     }
 }
@@ -83,7 +83,7 @@ void fn_8007B568(CPostEffects* self, CFullscreenEffect* kept) {
             ++item;
         } else {
             item = self->effects.erase(item);
-            fn_8007BF58(_s_pPostProcessing__15CPostProcessing, effect);
+            RemoveFullscreenEffect__15CPostProcessingFPQ215CPostProcessing17CFullscreenEffect(_s_pPostProcessing__15CPostProcessing, effect);
             delete effect;
         }
     }
@@ -111,7 +111,7 @@ int fn_8007B6E4(CPostEffects* self, CFullscreenEffect* effect) {
     int found = item != self->effects.end();
     if (found) {
         self->effects.erase(item);
-        fn_8007BF58(_s_pPostProcessing__15CPostProcessing, effect);
+        RemoveFullscreenEffect__15CPostProcessingFPQ215CPostProcessing17CFullscreenEffect(_s_pPostProcessing__15CPostProcessing, effect);
         delete effect;
         effect = 0;
     }
@@ -119,13 +119,13 @@ int fn_8007B6E4(CPostEffects* self, CFullscreenEffect* effect) {
 }
 
 // 0x8007B78C: TurnOnAllEffects
-void fn_8007B78C(CPostEffects* self) {
+void TurnOnAllEffects__12CPostEffectsFv(CPostEffects* self) {
     for (CFullscreenEffect** item = self->effects.begin(); item != self->effects.end(); ++item)
         (*item)->Set(1);
 }
 
 // 0x8007B7EC: TurnOffAllEffects
-void fn_8007B7EC(CPostEffects* self) {
+void TurnOffAllEffects__12CPostEffectsFv(CPostEffects* self) {
     for (CFullscreenEffect** item = self->effects.begin(); item != self->effects.end(); ++item)
         (*item)->Set(0);
 }

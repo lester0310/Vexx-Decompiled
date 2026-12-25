@@ -27,14 +27,14 @@ extern const char lbl_80273C84[];
 void fn_8019CDCC(void* self, int type);
 void __t8safe_ptr1Z6CActor(SafeActorPtr*);
 CHistoryItem* FindHistoryItem__10CHistoriesCFPCcUs(const CHistories*, const char*, unsigned short);
-void fn_80043B9C(CGame*, CHistoryItem*, int, int, int, int, int);
+void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, CHistoryItem*, int, int, int, int, int);
 void fn_80226014(float* first, float* last, const float& value);
 void fn_80253248(CActor** first, CActor** last, CActor* const& value);
 }
 
 static inline void PreloadHistory(const char* file, unsigned short id) {
     CGame* game = _g_JinxedGame;
-    fn_80043B9C(game, FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, file, id), 0, 0, 0, 1, 0);
+    SetHistoryItem__5CGameFUiiiiiP6CLevel(game, FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, file, id), 0, 0, 0, 1, 0);
 }
 
 struct CDerivedActor {

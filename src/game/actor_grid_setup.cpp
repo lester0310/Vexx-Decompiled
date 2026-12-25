@@ -287,7 +287,7 @@ static inline bool sortsBefore(const GridActor* a, const GridActor* b) {
         || (a->order() == b->order() && a->position().z <= b->position().z);
 }
 // Keeps the list sorted by type; types 112 to 118 are also sorted by depth.
-void fn_800D79A0(GridResults* results, GridActor* actor) {
+void InsertByRenderOrder__FR22CQuickVector_P6CActor_P6CActor(GridResults* results, GridActor* actor) {
     signed char order = actor->order();
     bool done = false;
     GridActor** it = results->first;
@@ -337,7 +337,7 @@ void fn_800D7B8C(const ActorGrid* grid, GridResults* normal, GridResults* specia
                             ++normal->last;
                         } else LogWarning__5CGameFPCce(_g_Game, "Too many normal-order rendering actors. Was expecting at most: %i", normal->limit - normal->first);
                     } else {
-                        if (special->last < special->limit) fn_800D79A0(special, actor);
+                        if (special->last < special->limit) InsertByRenderOrder__FR22CQuickVector_P6CActor_P6CActor(special, actor);
                         else LogWarning__5CGameFPCce(_g_Game, "Too many special-order rendering actors. Was expecting at most: %i", special->limit - special->first);
                     }
                 }
@@ -367,7 +367,7 @@ void fn_800D7F0C(const ActorGrid* grid, GridResults* normal, GridResults* specia
                             ++normal->last;
                         } else LogWarning__5CGameFPCce(_g_Game, "Too many normal-order rendering actors. Was expecting at most: %i", normal->limit - normal->first);
                     } else {
-                        if (special->last < special->limit) fn_800D79A0(special, actor);
+                        if (special->last < special->limit) InsertByRenderOrder__FR22CQuickVector_P6CActor_P6CActor(special, actor);
                         else LogWarning__5CGameFPCce(_g_Game, "Too many special-order rendering actors. Was expecting at most: %i", special->limit - special->first);
                     }
                 }

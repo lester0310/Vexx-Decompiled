@@ -128,54 +128,54 @@ void CMesh::SetAnimation(const int& index) {
 }
 
 extern "C" {
-// 0x800FB970 (4 bytes): fn_800FB970
-void fn_800FB970() {
+// 0x800FB970 (4 bytes): SetAnimation__5CMeshFRCQ25x_std50vector_9CAnimData_Q25x_std21allocator_9CAnimData__
+void SetAnimation__5CMeshFRCQ25x_std50vector_9CAnimData_Q25x_std21allocator_9CAnimData__() {
 }
 }
 
 extern "C" {
-// 0x800FB974 (4 bytes): fn_800FB974
-void fn_800FB974() {
+// 0x800FB974 (4 bytes): SetAnimationPair__5CMeshFRC9CAnimDataRC9CAnimData
+void SetAnimationPair__5CMeshFRC9CAnimDataRC9CAnimData() {
 }
 }
 
 extern "C" {
-// 0x800FB978 (4 bytes): fn_800FB978
-void fn_800FB978() {
+// 0x800FB978 (4 bytes): SetAnimationPairDelta__5CMeshFf
+void SetAnimationPairDelta__5CMeshFf() {
 }
 }
 
 extern "C" {
-// 0x800FB97C (8 bytes): fn_800FB97C
-int fn_800FB97C() {
+// 0x800FB97C (8 bytes): GetCurrentAnimation__5CMeshCFv
+int GetCurrentAnimation__5CMeshCFv() {
     return -1;
 }
 }
 
 extern "C" {
-// 0x800FB984 (12 bytes): fn_800FB984
-float fn_800FB984() {
+// 0x800FB984 (12 bytes): GetCurrentAnimationTime__5CMeshCFv
+float GetCurrentAnimationTime__5CMeshCFv() {
     return lbl_8026ACF4;
 }
 }
 
 extern "C" {
-// 0x800FB990 (12 bytes): fn_800FB990
-float fn_800FB990() {
+// 0x800FB990 (12 bytes): GetCurrentAnimationDuration__5CMeshCFv
+float GetCurrentAnimationDuration__5CMeshCFv() {
     return lbl_8026ACF8;
 }
 }
 
 extern "C" {
-// 0x800FB99C (8 bytes): fn_800FB99C
-int fn_800FB99C() {
+// 0x800FB99C (8 bytes): GetCurrentAnimationPlayMode__5CMeshCFv
+int GetCurrentAnimationPlayMode__5CMeshCFv() {
     return 0;
 }
 }
 
 extern "C" {
-// 0x800FB9A4 (128 bytes): fn_800FB9A4
-float fn_800FB9A4(CMesh* self, int index) {
+// 0x800FB9A4 (128 bytes): GetAnimationDuration__5CMeshCFi
+float GetAnimationDuration__5CMeshCFi(CMesh* self, int index) {
     MeshData* data = self->data;
     float duration = lbl_8026ACFC;
     if (data) {
@@ -196,8 +196,8 @@ float fn_800FB9A4(CMesh* self, int index) {
 }
 
 extern "C" {
-// 0x800FBA24 (28 bytes): fn_800FBA24
-void* fn_800FBA24(CMesh* self) {
+// 0x800FBA24 (28 bytes): GetCurrentAnimationFile__5CMeshCFv
+void* GetCurrentAnimationFile__5CMeshCFv(CMesh* self) {
     if (self->data) return self->animation;
     return 0;
 }
@@ -408,8 +408,8 @@ int fn_800FBB30() {
 }
 
 extern "C" {
-// 0x800FBB38 (88 bytes): fn_800FBB38
-void fn_800FBB38(CMesh* self, int index, void* value) {
+// 0x800FBB38 (88 bytes): SetMaterialPlayAndHoldAtFrame__5CMeshFii
+void SetMaterialPlayAndHoldAtFrame__5CMeshFii(CMesh* self, int index, void* value) {
     if (index < 0) return;
     MeshParts& parts = self->parts;
     if (index < parts.end - parts.begin && parts.at(index))

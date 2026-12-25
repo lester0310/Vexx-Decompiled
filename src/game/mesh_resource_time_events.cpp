@@ -58,7 +58,7 @@ void fn_800FBBE4(CMeshResource* self, int flags) {
     if (flags & 1) __builtin_delete(self);
 }
 
-void fn_800FBCA4(CMeshResource* self) {
+void LoadedATexture__13CMeshResourceFv(CMeshResource* self) {
     if (AllTexturesLoaded__16CMaterialManagerFP13CMaterialList(_g_pMaterialManager, self)) {
         self->ready = 1;
         if (self->callback) {
@@ -68,7 +68,7 @@ void fn_800FBCA4(CMeshResource* self) {
     }
 }
 
-void fn_800FBD14(CMeshResource* self, ReadyCallback callback, unsigned a, unsigned b, unsigned c) {
+void SetReadyCallback__13CMeshResourceFPFUiUiUi_vUiUiUi(CMeshResource* self, ReadyCallback callback, unsigned a, unsigned b, unsigned c) {
     if (AllTexturesLoaded__16CMaterialManagerFP13CMaterialList(_g_pMaterialManager, self)) self->ready = 1;
     if (self->ready != 1) {
         self->callback = callback;

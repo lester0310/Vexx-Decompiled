@@ -2,16 +2,16 @@ extern "C" {
 extern unsigned int lbl_802A7A04;
 extern void* _g_JinxedGame;
 
-int fn_8015664C(void* game);
-int fn_80156668(void* game);
+int VexxPowerLevel__11CJinxedGameCFv(void* game);
+int VexxPowerLimit__11CJinxedGameCFv(void* game);
 
 void fn_80196764(void* actor)
 {
     if (lbl_802A7A04 == 0)
         return;
 
-    int current = fn_8015664C(_g_JinxedGame);
-    int limit = fn_80156668(_g_JinxedGame);
+    int current = VexxPowerLevel__11CJinxedGameCFv(_g_JinxedGame);
+    int limit = VexxPowerLimit__11CJinxedGameCFv(_g_JinxedGame);
     if (current >= limit)
         return;
 

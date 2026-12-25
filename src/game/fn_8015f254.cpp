@@ -6,11 +6,11 @@
 
 extern "C" {
 extern char lbl_802B3730[];
-void fn_800E0718(void *self);
+void __dt__6CLightFv(void *self);
 
 void fn_8015F254(void *self) {
     char *bytes = (char *)self;
     *(void **)(bytes + 0x260) = lbl_802B3730;
-    fn_800E0718(self);
+    __dt__6CLightFv(self);
 }
 }

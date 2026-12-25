@@ -199,7 +199,7 @@ int fn_80234880(CEmitDef*, unsigned int);
 void Place__9CParticleFRC7vector3RC7radian3f(CParticle*, const vector3&, const radian3f&, float);
 void __dt__9CParticleFv(CEmit*, int);
 void Remove__9CParticleFv(CEmit*);
-void fn_800A4420(void* memory, CEmit* emitter);
+void Delete__21CParticleSystemMemoryFP5CEmit(void* memory, CEmit* emitter);
 void __dl__19CGameClassAllocatorPv(void*);
 void ParticleTellActorWeDied(CEmit*, CActor*);
 void AddParticleVelocity(CParticle*, const vector3&);       // CParticle::AddVelocity
@@ -209,7 +209,7 @@ extern char _5CEmit_virtual_table[];
 extern EmitterOwner lbl_803081FC;
 
 // ShapeSphereEdge: points on the surface of a sphere
-int fn_8008CBE8(CEmit* self, matrix4* mat) {
+int ShapeSphereEdge__5CEmitFR7matrix4(CEmit* self, matrix4* mat) {
     float phi, theta, r;
     CEmitShapeData* data = self->unk20C;
     unsigned int count = self->GetCount();
@@ -284,7 +284,7 @@ int fn_8008CBE8(CEmit* self, matrix4* mat) {
 }
 
 // ShapeTriEdge: points on the three edges of a triangle. The size holds the X of both upper corners and the height.
-void fn_8008D428(CEmit* self, matrix4* mat) {
+void ShapeTriEdge__5CEmitFR7matrix4(CEmit* self, matrix4* mat) {
     vector3 pos;
     float t;
     CEmitShapeData* data = self->unk20C;
@@ -370,9 +370,9 @@ CEmit::CEmit() {
 }
 
 extern "C" {
-void fn_8008DA34(CEmit* self) {
+void Delete__5CEmitFv(CEmit* self) {
     RemoveParticleReferences(self);
-    fn_800A4420(self->system->memory, self);
+    Delete__21CParticleSystemMemoryFP5CEmit(self->system->memory, self);
 }
 void fn_8008DA70() {}
 int fn_8008DA74() { return 2; }
@@ -385,19 +385,19 @@ void fn_8008DA7C(CEmit* self, void* a, void* b, int* count, void* c) {
 void fn_8008DAFC() {}
 
 // AddVelocity
-void fn_8008DB00(CEmit* self, const vector3& velocity) {
+void AddVelocity__5CEmitFRC7vector3(CEmit* self, const vector3& velocity) {
     AddParticleVelocity(self, velocity);
     for (CParticle* child = self->children; child; child = child->next)
         AddParticleVelocity(child, velocity);
 }
 // Place
-void fn_8008DB54(CEmit* self, const vector3& position, const radian3f& rotation, float scale) {
+void Place__5CEmitFRC7vector3RC7radian3f(CEmit* self, const vector3& position, const radian3f& rotation, float scale) {
     Place__9CParticleFRC7vector3RC7radian3f(self, position, rotation, scale);
     for (CParticle* child = self->children; child; child = child->next)
         Place__9CParticleFRC7vector3RC7radian3f(child, position, rotation, scale);
 }
 // SetTrackingId
-void fn_8008DBC0(CEmit* self, int id) {
+void SetGameSpecificData__5CEmitFUi(CEmit* self, int id) {
     self->trackingId = id;
     for (CParticle* child = self->children; child; child = child->next)
         child->SetTrackingId(id);
@@ -411,13 +411,13 @@ void fn_8008DC20(CEmit* self, float value) {
 void fn_8008DC94() {
     lbl_803081FC.Release();
 }
-void fn_8008DCC4(CEmit* self) {
+void Remove__5CEmitFv(CEmit* self) {
     while (self->children)
         self->children->Remove();
     Remove__9CParticleFv(self);
 }
 // RemoveChildren
-void fn_8008DD20(CEmit* self) {
+void CheckRemove__5CEmitFv(CEmit* self) {
     CParticle* child = self->children;
     while (child) {
         if (!child->flags.IsDead()) {
@@ -446,7 +446,7 @@ extern const char lbl_80263374[] = "Blocking on an async load for CRC=%x.\n";
 extern const float lbl_8026339C[2] = {-1.0f, 0.0f};
 
 // ShapeTri: a point inside the triangle
-void fn_8008DE30(CEmit* self, matrix4* mat) {
+void ShapeTri__5CEmitFR7matrix4(CEmit* self, matrix4* mat) {
     const vector3& size = self->unk1E8->unk40;
     float x0 = size.X;
     float x1 = size.Y;
@@ -460,19 +460,19 @@ void fn_8008DE30(CEmit* self, matrix4* mat) {
     mat->SetTranslation(vector3(x0 * a + x1 * b, 0.0f, z1 * b));
 }
 // ShapeTriCenter
-void fn_8008DEF8(CEmit* self, matrix4* mat) {
+void ShapeTriCenter__5CEmitFR7matrix4(CEmit* self, matrix4* mat) {
     const vector3& size = self->unk1E8->unk40;
     mat->SetTranslation(vector3((size.X + size.Y) / 3.0f, 0.0f, size.Z / 3.0f));
 }
 
 // GetActorFromRoot
-CActor* fn_8008DF54(CEmit* self) {
+CActor* GetActorFromRoot__5CEmitCFv(CEmit* self) {
     if (self->parent)
         return self->parent->GetActorFromRoot();
     return self->GetActor();
 }
 // SetRenderDisabled
-void fn_8008DFAC(CEmit* self, int disabled) {
+void SetRenderDisabled__5CEmitFi(CEmit* self, int disabled) {
     if (disabled)
         self->flags.bits |= 0x10000;
     else

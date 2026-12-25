@@ -350,7 +350,7 @@ struct Argument0___dt__Q220CNamedItemSearchTree5CNodeFv {
 extern "C" {
 int Add__20CNamedItemSearchTreeFPCcRb(int, int, int);
 void sym_dl__19CGameClassAllocatorPv(Argument0___dt__Q220CNamedItemSearchTree5CNodeFv*);
-void fn_8012F590(Argument0_fn_80248B94*, int, void*);
+void __ct__20CNamedItemSearchTreeFPFPvPCv_PCcPCv(Argument0_fn_80248B94*, int, void*);
 void fn_801AA3C0(void*, int, int, int);
 void fn_801AA428(void*, int, int, int);
 void fn_801AA490(void*, int, int, int);

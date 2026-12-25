@@ -17,7 +17,7 @@ extern char lbl_80309C0C[];
 char* fn_80116DA4(void* self);
 float x_sqrt__Ff(float);
 void CDebugI_PrintToScreen_802269B0(void* debug, float x, float y, const char* fmt, ...);
-void fn_801171C0(vector3*, const vector3*, const vector3*, float, int);
+void LinearVector3Blend__FRC7vector3RC7vector3fi(vector3*, const vector3*, const vector3*, float, int);
 void SetPosition__6CActorFRC7vector3(void* actor, const vector3& pos);
 
 void fn_801ADAC0(char* self) {
@@ -59,7 +59,7 @@ void fn_801ADAC0(char* self) {
     const vector3* current = (const vector3*)(self + 72);
     newPos = *current;
     newPos.y = val;
-    fn_801171C0(&outPos, current, &newPos, lbl_80281128, 1);
+    LinearVector3Blend__FRC7vector3RC7vector3fi(&outPos, current, &newPos, lbl_80281128, 1);
     SetPosition__6CActorFRC7vector3(self, outPos);
 }
 }

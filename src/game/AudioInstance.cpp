@@ -14,7 +14,7 @@ int fn_80149028(AudioInstance*, int copy);  // PlatformPlaySound
 int fn_8014DD14(AudioInstance*);            // PlatformStreamIsReadyToPlay
 void PlatformResetStreamState__FP13AudioInstance(AudioInstance*);
 void SetListenerProperties(ItemObject*);
-int fn_8014A250(AudioInstance*);  // does the sound play?
+int PlatformIsSamplePlaying__FP13AudioInstance(AudioInstance*);  // does the sound play?
 int fn_8014D754(AudioInstance*);
 int fn_8014DD54(AudioInstance*);
 void fn_8014D9A0(AudioInstance*);
@@ -27,7 +27,7 @@ void PlatformSet3DSampleModulatorValue__FP13AudioInstance15AAA_3DPARM_NAMEPv(Aud
 void fn_8014D750(AudioInstance*, AAA_PARM_NAME, float*);  // PlatformGetSampleModulatorValue
 int fn_8014D05C(AudioInstance*, void*);
 int fn_8014A50C(AudioInstance*);
-void fn_8014C6D0(AudioInstance*, AudioInstance*);
+void PlatformShareStreamInterface__FP13AudioInstanceP13AudioInstance(AudioInstance*, AudioInstance*);
 }
 
 enum { PLAY_ANY_COPY = -200 };
@@ -1201,7 +1201,7 @@ void AudioInstance::PostLoadOperations(bool reloaded) {
     case ITEM_STREAM: {
         AudioInstance* proxy = GetProxyInstance();
         if (proxy) {
-            if (proxy != this) fn_8014C6D0(proxy, this);
+            if (proxy != this) PlatformShareStreamInterface__FP13AudioInstanceP13AudioInstance(proxy, this);
             flags |= INSTANCE_IN_STREAM_LIST;
         }
         volume = object->parms->volume;
@@ -1265,7 +1265,7 @@ int AudioInstance::UpdateInstancePlayStatus() {
             if (fn_8014D754(this)) playState = PLAY_STATE_5;
             break;
         case PLAY_STATE_5:
-            if (!fn_8014A250(this)) {
+            if (!PlatformIsSamplePlaying__FP13AudioInstance(this)) {
                 playState = PLAY_STATE_8;
                 PlatformAbortPlayBack__FP13AudioInstance(this);
                 AudioDriver::DriverPointer->CallBack_Ended(this);
@@ -1278,7 +1278,7 @@ int AudioInstance::UpdateInstancePlayStatus() {
             }
             break;
         case PLAY_FADING:
-            if (fn_8014A250(this)) {
+            if (PlatformIsSamplePlaying__FP13AudioInstance(this)) {
                 UpdateFade(ownVolume);
                 if (fadeStep == 0.0f) {
                     playState = PLAY_STATE_8;
@@ -1310,10 +1310,10 @@ int AudioInstance::UpdateInstancePlayStatus() {
             }
             break;
         case PLAY_PLAYING:
-            if (fn_8014A250(this)) playState = PLAY_STATE_5;
+            if (PlatformIsSamplePlaying__FP13AudioInstance(this)) playState = PLAY_STATE_5;
             break;
         case PLAY_STATE_5:
-            if (!fn_8014A250(this)) {
+            if (!PlatformIsSamplePlaying__FP13AudioInstance(this)) {
                 playState = PLAY_STATE_8;
                 PlatformAbortPlayBack__FP13AudioInstance(this);
                 if (fadeStep != 0.0f) {
@@ -1339,7 +1339,7 @@ int AudioInstance::UpdateInstancePlayStatus() {
             }
             break;
         case PLAY_FADING:
-            if (fn_8014A250(this)) {
+            if (PlatformIsSamplePlaying__FP13AudioInstance(this)) {
                 UpdateFade(ownVolume);
                 if (fadeStep == 0.0f) {
                     playState = PLAY_STATE_8;

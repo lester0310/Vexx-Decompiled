@@ -3,11 +3,11 @@
 #include "game/particles_front_types.hpp"
 
 extern "C" {
-// 0x80052C50 (88 bytes): fn_80052C50
-void fn_80052C50(FragmentList* self) {
+// 0x80052C50 (88 bytes): Update__15CLevelFragmentsFv
+void Update__15CLevelFragmentsFv(FragmentList* self) {
     LevelFragment** it = self->begin;
     while (it != self->end) {
-        if (*it != 0) fn_80052670(*it);
+        if (*it != 0) Update__14CLevelFragmentFv(*it);
         ++it;
     }
 }
@@ -53,8 +53,8 @@ LevelFragment* Add__15CLevelFragmentsFi(FragmentList* self, int number) {
 }
 
 extern "C" {
-// 0x80052D48 (104 bytes): fn_80052D48
-LevelFragment* fn_80052D48(const FragmentList* self, const char* name) {
+// 0x80052D48 (104 bytes): FindByNickName__15CLevelFragmentsFPCc
+LevelFragment* FindByNickName__15CLevelFragmentsFPCc(const FragmentList* self, const char* name) {
     int number = FindNumberByNickName__15CLevelFragmentsCFPCc(self, name);
     if (number != 0) {
         return self->GetByNumber(number);
@@ -90,11 +90,11 @@ checkEnd:
 }
 
 extern "C" {
-// 0x80052E34 (92 bytes): fn_80052E34
-void fn_80052E34(FragmentHierarchyNode* node) {
+// 0x80052E34 (92 bytes): UnloadActorResources__FP6CActor
+void UnloadActorResources__FP6CActor(FragmentHierarchyNode* node) {
     fn_800D26A0(node);
     node = node->GetFirstChild();
-    if (node != 0) do { fn_80052E34(node); node = node->next; } while (node != 0);
+    if (node != 0) do { UnloadActorResources__FP6CActor(node); node = node->next; } while (node != 0);
 }
 }
 

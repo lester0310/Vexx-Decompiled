@@ -104,7 +104,7 @@ int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const void*);
 void* __nw__FUi(unsigned);
 void __as__Q25x_std6stringFPCc(String*, const char*);
 int x_strncmp__FPCcT0i(const char*, const char*, int);
-int fn_80084344(VideoPlayer*, const char*, float);
+int Play__22CStreamingVideoManagerFPCcf(VideoPlayer*, const char*, float);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 extern void* _g_Game;
 extern MaterialManager* _g_pMaterialManager;
@@ -301,7 +301,7 @@ void fn_800EF274(Actor*);
 void fn_800EEF94(VideoActor* self, int stop) {
     if (fn_800EF2A0(self) && lbl_802A4B48) {
         if (!stop && (self->field270 == -1 || --self->field270 >= 0)) {
-            fn_80084344(lbl_802A4B48, self->fileName.data, 1.0f);
+            Play__22CStreamingVideoManagerFPCcf(lbl_802A4B48, self->fileName.data, 1.0f);
             lbl_802A4B48->notify(self, fn_800EF274);
         } else {
             lbl_802A4B48->notify(0, 0);
@@ -354,7 +354,7 @@ extern "C" {
 // 0x800EF1E4 CVideoActor::HandleEndOfVideoStream
 void fn_800EF1E4(VideoActor* self) {
     if (self->fileName.length()) {
-        if (lbl_802A4B48 && fn_80084344(lbl_802A4B48, self->fileName.data, 1.0f)) {
+        if (lbl_802A4B48 && Play__22CStreamingVideoManagerFPCcf(lbl_802A4B48, self->fileName.data, 1.0f)) {
             lbl_802A4B48->finished = fn_800EF274;
             lbl_802A4B48->owner = self;
         } else LogWarning__5CGameFPCce(_g_Game, lbl_8026A16C, self->fileName.data);

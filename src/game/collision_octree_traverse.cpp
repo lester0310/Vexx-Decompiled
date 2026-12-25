@@ -18,7 +18,7 @@ struct CCachedNodes;
 class CCollisionOctree;
 
 extern "C" {
-void fn_800B630C(CBox*, const CSphereCast&); // encloses a sphere cast
+void Enclose__Q212Intersection4CBoxFRC11CSphereCast(CBox*, const CSphereCast&); // encloses a sphere cast
 bool fn_8011FD18(CCollision&, COctreeNode*, const CSphereCast&, const CBox&);
 bool fn_8011FEEC(CCollision&, const CSphereCast&, const CCachedNodes&);
 void fn_8012015C(CCachedNodes&, COctreeNode*); // lists the nodes that touch the cached box
@@ -34,7 +34,7 @@ struct CBox {
     vector3 m_min; // 0
     vector3 m_max; // 12
 
-    CBox(const CSphereCast& cast) { fn_800B630C(this, cast); }
+    CBox(const CSphereCast& cast) { Enclose__Q212Intersection4CBoxFRC11CSphereCast(this, cast); }
 
     bool Contains(const CBox& box) const {
         return m_min.x <= box.m_min.x && m_max.x >= box.m_max.x && m_min.z <= box.m_min.z && m_max.z >= box.m_max.z &&

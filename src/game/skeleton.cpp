@@ -152,7 +152,7 @@ int CPrecisePathFollower__IsEmpty(const MemoryPool*);
 unsigned* fn_80239EFC(MemoryPool*);
 void* fn_80143708(int size, int, const char* name, int);
 void fn_801439DC(const void* from, void* to, int size, int);
-BitInStream* fn_8012D97C(BitInStream*, const void*, int bits);
+BitInStream* __ct__12CBitInStreamFPCUci(BitInStream*, const void*, int bits);
 }
 inline void* operator new(unsigned, void* at) { return at; }
 struct OwnedPointer { void* pointer; ~OwnedPointer() { if (pointer) __builtin_vec_delete(pointer); pointer = 0; } };
@@ -780,7 +780,7 @@ int fn_800F7AF0(SkeletonStream* self, IffChunk& file) {
     seekChunk__3IffFPCci(file, lbl_8026AA9C, 0);
     readU8_pointer(file, buffer, size);
     BitInStream stream;
-    fn_8012D97C(&stream, buffer, bits);
+    __ct__12CBitInStreamFPCUci(&stream, buffer, bits);
     for (int i = 0; i < self->bones; ++i) self->tracks[i] = stream.read3();
     exitChunk__3IffFv(file);
     SMEM_StackPopToMarker__Fv();
@@ -896,7 +896,7 @@ void fn_800F8400(const SkeletonStream* self, int block, Quaternion* rotations, V
     char* buffer = (char*)SMEM_StackAlloc__Fi(bytes);
     fn_80143AA4(buffer, aligned, bytes);
     BitInStream stream;
-    fn_8012D97C(&stream, buffer + offset, bits);
+    __ct__12CBitInStreamFPCUci(&stream, buffer + offset, bits);
     fn_800F9750(stream, self->bones, self->translated, frames, self->rotationScale, self->translationScale, self->tracks, rotations, translations);
     SMEM_StackPopToMarker__Fv();
 }

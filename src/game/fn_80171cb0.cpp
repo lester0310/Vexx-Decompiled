@@ -31,7 +31,7 @@ vector3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion*);
 int FollowBehavior__13CJinxedCameraCFv(void*);
 vector3 fn_8017F180(void*, float);
 vector3 WorldPosition__6CActorCFRC7vector3(void*, const vector3&);
-vector3 fn_801171C0(void*, const vector3&, float, int);
+vector3 LinearVector3Blend__FRC7vector3RC7vector3fi(void*, const vector3&, float, int);
 void SetPosition__6CActorFRC7vector3(void*, const vector3&);
 float fn_801976A0(void*, float);
 float x_ModAngle2__Ff(float);
@@ -69,7 +69,7 @@ extern "C" void fn_80171CB0(char* self, float dt) {
             vector3 offset(0.0f, -0.05f, 0.21f);
             offset *= speed;
             vector3 target = fn_8017F180(self, Speed(self)) + offset;
-            vector3 pos = fn_801171C0(*(char**)(self + 3376) + 72, WorldPosition__6CActorCFRC7vector3(self, target), 0.3f, 1);
+            vector3 pos = LinearVector3Blend__FRC7vector3RC7vector3fi(*(char**)(self + 3376) + 72, WorldPosition__6CActorCFRC7vector3(self, target), 0.3f, 1);
             SetPosition__6CActorFRC7vector3(*(void**)(self + 3376), pos);
             angles.x = fn_801976A0(self, Speed(self)) - speed * -0.20943951606750488f;
         }

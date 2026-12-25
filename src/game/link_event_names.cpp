@@ -7,10 +7,10 @@ extern "C" {
 // INFERRED: a constant of an inline function whose separate copy the original linker removed. Nothing reads it.
 extern const float lbl_8025BCBC = 0.0f;
 
-CLinkEvent* fn_8005A0E4();
+CLinkEvent* MakeEventToFall__Fv();
 CLinkEvent* fn_8005A128();
-CLinkEvent* fn_8005A154();
-CLinkEvent* fn_8005A198();
+CLinkEvent* MakeEventToHold__Fv();
+CLinkEvent* MakeEventToRelease__Fv();
 CLinkEvent* fn_8005A1DC();
 CLinkEvent* fn_8005A208();
 CLinkEvent* fn_8005A234();
@@ -20,7 +20,7 @@ CLinkEvent* fn_8005A2B8();
 CLinkEvent* fn_8005A2E4();
 CLinkEvent* fn_8005A310();
 CLinkEvent* fn_8005A33C();
-CLinkEvent* fn_8005A368();
+CLinkEvent* MakeEventToChangeHistory__Fv();
 CLinkEvent* fn_8005A81C();
 CLinkEvent* fn_8005A844();
 CLinkEvent* fn_8005A86C();
@@ -106,7 +106,7 @@ extern const PredefinedEvent lbl_8025BFF4[84] = {
     {"Damage", 12, fn_8006B428},
     {"DiscCh", 8, fn_8006B2C0},
     {"Display message", 13, fn_8006B1A4},
-    {"Fall", 16, fn_8005A0E4},
+    {"Fall", 16, MakeEventToFall__Fv},
     {"Finger", 17, fn_8006B568},
     {"Focus.", 18, fn_8006B6D0},
     {"Fog", 19, fn_8006B798},
@@ -115,9 +115,9 @@ extern const PredefinedEvent lbl_8025BFF4[84] = {
     {"GTFr", 21, fn_8006B518},
     {"Hey", 23, fn_8006B590},
     {"Hide", 14, fn_8005A128},
-    {"Hist", 24, fn_8005A368},
+    {"Hist", 24, MakeEventToChangeHistory__Fv},
     {"HistCopy", 25, fn_8006B4F0},
-    {"Hold", 26, fn_8005A154},
+    {"Hold", 26, MakeEventToHold__Fv},
     {"Hotpoint", 15, fn_8006B4A0},
     {"InstV.", 27, fn_8006B220},
     {"Intr", 28, fn_8006B01C},
@@ -147,7 +147,7 @@ extern const PredefinedEvent lbl_8025BFF4[84] = {
     {"PostSH", 54, fn_8005A8E4},
     {"PostWW", 50, fn_8005A8BC},
     {"RegSrng", 68, fn_8006B838},
-    {"Release", 56, fn_8005A198},
+    {"Release", 56, MakeEventToRelease__Fv},
     {"Remove", 11, fn_8006AFD8},
     {"Reset", 57, fn_8006B0B0},
     {"RmblAD", 59, fn_8006B400},
