@@ -1,0 +1,367 @@
+// Vexx (GJXP51): the movie manager of the GameCube and GC_MPEG, its layer above the THP player
+// Range: 0x80204DF8 - 0x802059C8. Owns .rodata 0x80289378-0x80289698.
+// A source file of its own in the original: its constants begin with the strings of the shared headers. The file name is INFERRED.
+#include "game/enemies_world_combat_tail_types.hpp"
+
+// Strings of the inline functions in the shared headers. The code that used them is gone, but retail keeps one copy for each source file.
+extern "C" {
+extern const char lbl_80289378[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802893A4[] = "OS HALTED in DebugHalt()\n";
+}
+
+// ================================================================ CPS2StreamingVideoManager
+
+// 0x80204DF8 (508 bytes)
+void CPS2StreamingVideoManager::SetPresentMode(int mode) {
+    CStreamingVideoManager::SetPresentMode(mode);
+    if (loaded) {
+        int width, height, movieWidth, movieHeight;
+        ENG_GetResolution(width, height);
+        MPEG_GetSize(&movieWidth, &movieHeight);
+        switch (mode) {
+        case 0:
+        default:
+            MPEG_SetPosition(0, 0);
+            MPEG_SetOrigin(width, height);
+            break;
+        case 1:
+            MPEG_SetPosition((width - movieWidth) / 2, (height - movieHeight) / 2);
+            MPEG_SetOrigin(0, 0);
+            break;
+        case 2:
+            MPEG_SetPosition(0, 0);
+            MPEG_SetOrigin(0, 0);
+            break;
+        case 3:
+            MPEG_SetPosition(0, height - movieHeight);
+            MPEG_SetOrigin(0, 0);
+            break;
+        case 4:
+            MPEG_SetPosition(width - movieWidth, 0);
+            MPEG_SetOrigin(0, 0);
+            break;
+        case 5:
+            MPEG_SetPosition(width - movieWidth, height - movieHeight);
+            MPEG_SetOrigin(0, 0);
+            break;
+        case 6:
+            MPEG_SetPosition(0, (height - movieHeight) / 2);
+            MPEG_SetOrigin(0, 0);
+            break;
+        case 7:
+            MPEG_SetPosition(width - movieWidth, (height - movieHeight) / 2);
+            MPEG_SetOrigin(0, 0);
+            break;
+        case 8:
+            MPEG_SetPosition((width - movieWidth) / 2, 0);
+            MPEG_SetOrigin(0, 0);
+            break;
+        case 9:
+            MPEG_SetPosition((width - movieWidth) / 2, height - movieHeight);
+            MPEG_SetOrigin(0, 0);
+            break;
+        }
+    }
+}
+
+static inline void FixExtension(char* name) {
+        char* extension = x_strrchr(name, '.');
+        if (!extension)
+            x_strcat(name, ".thp");
+        if (x_strcmp(extension, ".thp") != 0) {
+            if (x_strcmp(extension, ".wmv") == 0) {
+                extension[1] = 't';
+                extension[2] = 'h';
+                extension[3] = 'p';
+            } else {
+                x_strcpy(extension + 1, "thp");
+            }
+        }
+}
+// 0x80204FF4 (420 bytes)
+int CPS2StreamingVideoManager::PlatformPlay() {
+    if (!loaded) {
+        char temporary[256];
+        x_strcpy(temporary, filename);
+        filename[0] = '/';
+        x_strcpy(&filename[1], temporary);
+        FixExtension(filename);
+        char* name = filename;
+        int i = x_strlen(filename);
+        while (i--) {
+            if (filename[i] == '\\')
+                filename[i] = '/';
+        }
+        x_printf("CGCStreamingVideoManager::Platform() %s\n", name);
+        MPEG_Init();
+        fn_80205900(track);
+        if (!MPEG_Load(name)) {
+            MPEG_Unload();
+            MPEG_Remove();
+            return 0;
+        }
+        MPEG_SetVolume((int)(volume * 127.0f));
+        loaded = 1;
+        paused = 0;
+        SetPresentMode(0);
+    }
+    return 1;
+}
+
+// 0x80205198 (80 bytes)
+CPS2StreamingVideoManager::CPS2StreamingVideoManager() {
+    loaded = 0;
+    paused = 0;
+    ended = 0;
+    unknown296 = 0;
+}
+
+// 0x802051E8 (48 bytes)
+CPS2StreamingVideoManager::~CPS2StreamingVideoManager() {}
+
+// 0x80205218 (44 bytes)
+void CPS2StreamingVideoManager::PreRender() {
+    if (unknown0 != 1)
+        CStreamingVideoManager::PreRender();
+}
+
+// 0x80205244 (44 bytes)
+void CPS2StreamingVideoManager::PostRender() {
+    if (unknown0 != 1)
+        CStreamingVideoManager::PostRender();
+}
+
+// 0x80205270 (84 bytes)
+int CPS2StreamingVideoManager::PlatformStop() {
+    if (loaded) {
+        MPEG_Unload();
+        MPEG_SetVolume(127);
+        MPEG_Remove();
+        loaded = 0;
+        paused = 0;
+    }
+    return 1;
+}
+
+// 0x802052C4 (184 bytes)
+int CPS2StreamingVideoManager::PlatformUpdate() {
+    if (loaded && !paused && unknown0 != 1) {
+        if (!MPEG_Frame()) {
+            x_printf("GCStreamingVideoManager::PlatformUpdate(): GC_MPEG::Frame() returned FALSE\n");
+            MPEG_Unload();
+            MPEG_SetVolume(127);
+            MPEG_Remove();
+            x_printf("GCStreamingVideoManager::PlatformUpdate(): Unloaded\n");
+            loaded = 0;
+            ended = 1;
+            paused = 0;
+        }
+    }
+    if (ended) {
+        ended = 0;
+        return 0;
+    }
+    return 1;
+}
+
+// 0x8020537C (16 bytes)
+int CPS2StreamingVideoManager::PlatformPause() {
+    paused = 1;
+    return loaded;
+}
+
+// 0x8020538C (16 bytes)
+int CPS2StreamingVideoManager::PlatformResume() {
+    paused = 0;
+    return loaded;
+}
+
+// 0x8020539C (144 bytes)
+void CPS2StreamingVideoManager::PreGameRender() {
+    if (loaded && !paused && unknown0 == 1) {
+        if (!MPEG_Frame()) {
+            x_printf("GCStreamingVideoManager::PreGameRender(): GC_MPEG::Frame() returned FALSE\n");
+            MPEG_Unload();
+            MPEG_SetVolume(127);
+            MPEG_Remove();
+            x_printf("GCStreamingVideoManager::PreGameRender(): Unloaded\n");
+            loaded = 0;
+            ended = 1;
+        }
+    }
+}
+
+// ================================================================ GC_MPEG
+
+// 0x8020542C (192 bytes)
+void MPEG_Init() {
+    if (lbl_802A7FA0 == 0) {
+        AIInit(0);
+        THPPlayerInit(1);
+        lbl_802A7FA0 = 1;
+        lbl_802A7FA4 = 0;
+        lbl_802A7FA8 = 0;
+        lbl_802A7FAC = 0;
+        lbl_802A7FB0 = 0;
+        lbl_802A7FB4 = 0;
+        lbl_802A7FB8 = 0;
+        lbl_802A7FBC = 0;
+        lbl_802A7FC0 = 0;
+        lbl_802A7FC4 = 0;
+        lbl_802A7FC8 = 127;
+        lbl_802A7FCC = 0;
+        lbl_802A7FD0 = 0;
+        lbl_802A7FD4 = 0;
+        VIDEO_GC_EnableTextureCopyFiltering(0);
+    }
+}
+
+extern "C" {
+extern const char lbl_80289508[] = "GC_MPEG::Remove()...";
+extern const char lbl_80289520[] = "done\n";
+}
+
+// 0x802054EC (460 bytes)
+int MPEG_Load(const char* name) {
+    if (lbl_802A7FA0 == 1) {
+        if (lbl_802A7FA4 == 1)
+            MPEG_Unload();
+        if (lbl_802A7FA4 == 0) {
+            x_printf("GC_MPEG::Load('%s')\n", name);
+            if (!THPPlayerOpen(name)) {
+                x_printf("GC_MPEG::Load('%s'): File not found\n", name);
+                return 0;
+            }
+            THPPlayerGetVideoInfo(&lbl_8031FE0C);
+            THPPlayerGetAudioInfo(&lbl_8031FE18);
+            lbl_802A7FB0 = THPPlayerMemorySize();
+            lbl_802A7FB4 = new char[lbl_802A7FB0];
+            if (!lbl_802A7FB4) {
+                x_printf("GC_MPEG::Load('%s'): Workspace allocation of (%ik) failed\n", name, lbl_802A7FB0 >> 10);
+                THPPlayerStop();
+                THPPlayerClose();
+                return 0;
+            }
+            THPPlayerSetBuffer((u8*)lbl_802A7FB4);
+            if (!THPPlayerPreload(0)) {
+                x_printf("GC_MPEG::Load('%s'): Preload failed\n", name);
+                THPPlayerStop();
+                THPPlayerClose();
+                delete[] lbl_802A7FB4;
+                lbl_802A7FB4 = 0;
+                return 0;
+            }
+            lbl_802A7FBC = 1;
+            lbl_802A7FCC = 0;
+            lbl_802A7FA4 = 1;
+            int frames = THPPlayerGetFrameCount();
+            float rate = THPPlayerGetFrameRate();
+            x_printf("GC_MPEG::Load(%s)  %i frames  %f fps\n", name, frames, rate);
+            int result = THPPlayerDecode(lbl_802A7FC4);
+            if (result == 5) {
+                x_printf("GC_MPEG::Load(%s): Movie ended\n", name);
+                return 0;
+            }
+            if (result != 0)
+                x_printf("GC_MPEG::Load(%s): Decode failed\n", name);
+        }
+        return 1;
+    }
+    return 0;
+}
+
+extern "C" const char lbl_80289638[] = "GC_MPEG::Unload()...";
+
+// 0x802056B8 (332 bytes)
+int MPEG_Frame() {
+    if (lbl_802A7FA0 == 1) {
+        lbl_802A7FC0 = VIGetRetraceCount();
+        GXRenderModeObj* mode = VIDEO_GetRenderMode();
+        if (lbl_802A7FD0 != 0)
+            lbl_802A7FB8 = THPPlayerDraw(mode, lbl_802A7FA8, lbl_802A7FAC, lbl_802A7FD0, lbl_802A7FD4);
+        else
+            lbl_802A7FB8 = THPPlayerDraw(mode, lbl_802A7FA8, lbl_802A7FAC, lbl_8031FE0C.width, lbl_8031FE0C.height);
+        if (lbl_802A7FCC == 1) {
+            MPEG_SetVolume(lbl_802A7FC8);
+            lbl_802A7FCC = 0;
+        }
+        if (lbl_802A7FBC == 1) {
+            THPPlayerStartSound();
+            lbl_802A7FBC = 0;
+            lbl_802A7FCC = 1;
+        }
+        while ((int)VIGetRetraceCount() < lbl_802A7FC0 + 1)
+            VIWaitForRetrace();
+        int result = THPPlayerDecode(lbl_802A7FC4);
+        if (result == 5) {
+            x_printf("GC_MPEG::Frame(): Movie ended\n");
+            return 0;
+        }
+        if (result != 0)
+            x_printf("GC_MPEG::Frame(): Decode failed\n");
+        return 1;
+    }
+    return 0;
+}
+
+// 0x80205804 (108 bytes)
+void MPEG_Remove() {
+    if (lbl_802A7FA0 == 1) {
+        MPEG_Unload();
+        x_printf(&lbl_80289508[0]);
+        THPPlayerQuit();
+        x_printf(&lbl_80289520[0]);
+        VIDEO_GC_EnableTextureCopyFiltering(1);
+        lbl_802A7FA0 = 0;
+    }
+}
+
+// 0x80205870 (144 bytes)
+void MPEG_Unload() {
+    if (lbl_802A7FA0 == 1 && lbl_802A7FA4 == 1) {
+        x_printf(&lbl_80289638[0]);
+        THPPlayerStopSound();
+        THPPlayerStop();
+        THPPlayerClose();
+        delete[] lbl_802A7FB4;
+        lbl_802A7FB4 = 0;
+        x_printf(&lbl_80289520[0]);
+        lbl_802A7FA4 = 0;
+    }
+}
+
+// 0x80205900 (12 bytes)
+extern "C" void fn_80205900(int track) { lbl_802A7FC4 = track; }
+
+// 0x8020590C (60 bytes)
+void MPEG_GetSize(int* width, int* height) {
+    if (lbl_802A7FA0 == 1) {
+        *width = lbl_8031FE0C.width;
+        *height = lbl_8031FE0C.height;
+        return;
+    }
+    *width = 0;
+    *height = 0;
+}
+
+// 0x80205948 (36 bytes)
+void MPEG_SetPosition(int x, int y) {
+    if (lbl_802A7FA0 != 1)
+        return;
+    lbl_802A7FA8 = x;
+    lbl_802A7FAC = y;
+}
+
+// 0x8020596C (72 bytes)
+void MPEG_SetVolume(int volume) {
+    if (lbl_802A7FA0 == 1) {
+        THPPlayerSetVolume(volume, 0);
+        lbl_802A7FC8 = volume;
+    }
+}
+
+// 0x802059B4 (20 bytes)
+void MPEG_SetOrigin(int x, int y) {
+    lbl_802A7FD0 = x;
+    lbl_802A7FD4 = y;
+}

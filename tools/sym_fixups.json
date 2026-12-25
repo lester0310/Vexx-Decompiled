@@ -1180,11 +1180,13 @@
    "CPrecisePathFollower::IsEmpty"
   ]
  ],
- "alpha_and_video_managers.o": [
+ "ps2_alpha_manager.o": [
   [
    "SetupLights__19CPS2MaterialManagerPC6Matrixi",
    "fn_80200B18"
-  ],
+  ]
+ ],
+ "ps2_streaming_video.o": [
   [
    "SetPresentMode__25CPS2StreamingVideoManageri",
    "CPS2StreamingVideoManager::SetPresentMode"
@@ -1286,6 +1288,104 @@
    "fn_80206078"
   ],
   [
+   "THPPlayerPreload__Fi",
+   "fn_80206354"
+  ],
+  [
+   "THPPlayerStop__Fv",
+   "fn_80206508"
+  ],
+  [
+   "THPPlayerDecode__Fi",
+   "fn_80206600"
+  ],
+  [
+   "THPPlayerSetVolume__Fii",
+   "fn_80206D98"
+  ],
+  [
+   "THPPlayerQuit__Fv",
+   "fn_80206EB4"
+  ],
+  [
+   "THPPlayerStartSound__Fv",
+   "fn_80206F0C"
+  ],
+  [
+   "THPPlayerStopSound__Fv",
+   "fn_80206F1C"
+  ],
+  [
+   "THPPlayerDraw__FP15GXRenderModeObjiiii",
+   "fn_80206F94"
+  ],
+  [
+   "THPPlayerGetVideoInfo__FP12THPVideoInfo",
+   "fn_80207028"
+  ],
+  [
+   "THPPlayerGetAudioInfo__FP12THPAudioInfo",
+   "fn_8020706C"
+  ],
+  [
+   "THPPlayerGetFrameRate__Fv",
+   "fn_802070B8"
+  ],
+  [
+   "THPPlayerGetFrameCount__Fv",
+   "fn_802070E0"
+  ],
+  [
+   "PostRender__22CStreamingVideoManager",
+   "fn_80084594"
+  ],
+  [
+   "PreRender__22CStreamingVideoManager",
+   "fn_80084590"
+  ],
+  [
+   "_._22CStreamingVideoManager",
+   "fn_80084310"
+  ],
+  [
+   "__22CStreamingVideoManager",
+   "fn_800842C8"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ],
+  [
+   "_vt.25CPS2StreamingVideoManager",
+   "lbl_802D23E0"
+  ],
+  [
+   "sym_CStreamingVideoManager_SetPresentMode",
+   "CStreamingVideoManager::SetPresentMode"
+  ]
+ ],
+ "thp_player.o": [
+  [
+   "THPPlayerInit__Fi",
+   "fn_802059C8"
+  ],
+  [
+   "THPPlayerOpen__FPCc",
+   "fn_80205AFC"
+  ],
+  [
+   "THPPlayerClose__Fv",
+   "fn_80205F44"
+  ],
+  [
+   "THPPlayerMemorySize__Fv",
+   "fn_80205FF0"
+  ],
+  [
+   "THPPlayerSetBuffer__FPUc",
+   "fn_80206078"
+  ],
+  [
    "THPPlayerReadNext__Fv",
    "fn_802061C8"
   ],
@@ -1364,34 +1464,20 @@
   [
    "THPDrawFrame__FPvN20ssssss",
    "fn_8020779C"
+  ]
+ ],
+ "thp_draw.o": [
+  [
+   "THPDrawEnd__Fv",
+   "fn_80207100"
   ],
   [
-   "PostRender__22CStreamingVideoManager",
-   "fn_80084594"
+   "THPDrawBegin__FPC15GXRenderModeObj",
+   "fn_802072B0"
   ],
   [
-   "PreRender__22CStreamingVideoManager",
-   "fn_80084590"
-  ],
-  [
-   "_._22CStreamingVideoManager",
-   "fn_80084310"
-  ],
-  [
-   "__22CStreamingVideoManager",
-   "fn_800842C8"
-  ],
-  [
-   "__builtin_vec_new",
-   "__nwa__FUiPCci"
-  ],
-  [
-   "_vt.25CPS2StreamingVideoManager",
-   "lbl_802D23E0"
-  ],
-  [
-   "sym_CStreamingVideoManager_SetPresentMode",
-   "CStreamingVideoManager::SetPresentMode"
+   "THPDrawFrame__FPvN20ssssss",
+   "fn_8020779C"
   ]
  ],
  "scene_post_processing_sounds_suite.o": [

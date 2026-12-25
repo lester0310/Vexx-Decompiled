@@ -7772,8 +7772,21 @@ game/dynamic_mesh_morph_targets.cpp:
 	.text       start:0x802046AC end:0x8020492C
 	.rodata     start:0x80289250 end:0x80289300
 
-game/alpha_and_video_managers.cpp:
-	.text       start:0x8020492C end:0x80207978
+game/ps2_alpha_manager.cpp:
+	.text       start:0x8020492C end:0x80204DF8
+	.rodata     start:0x80289300 end:0x80289378
+
+game/ps2_streaming_video.cpp:
+	.text       start:0x80204DF8 end:0x802059C8
+	.rodata     start:0x80289378 end:0x80289698
+
+game/thp_player.cpp:
+	.text       start:0x802059C8 end:0x80207100
+	.rodata     start:0x80289698 end:0x802896B8
+
+game/thp_draw.cpp:
+	.text       start:0x80207100 end:0x80207978
+	.rodata     start:0x802896B8 end:0x802896E0
 
 game/bucket_page.cpp:
 	.text       start:0x80207978 end:0x80207A90
