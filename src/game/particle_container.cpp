@@ -281,16 +281,16 @@ extern int lbl_802A4A7C;
 extern int lbl_802A4A80;
 extern CDebug lbl_80309C09;
 extern int lbl_8030A8BC[6];
-extern const char lbl_8025A77C[];
-extern const char lbl_8025A798[];
-extern const char lbl_8025A79C[];
-extern const char lbl_8025A7B0[];
-extern const char lbl_8025A7D0[];
-extern const char lbl_8025A7E0[];
-extern const char lbl_8025A7F0[];
-extern const char lbl_8025A814[];
-extern const char lbl_8025A81C[];
-extern const char lbl_8025A850[];
+
+
+
+
+
+
+
+
+
+
 }
 
 class CParticleContainer {
@@ -341,9 +341,11 @@ void CParticleContainer::EnableParticleSystem() {
         limit = 10;
     else
         limit = level->particleLimit;
+    const float countScale = 0.8f;
+    const float tableScale = 1.1f;
     float particles = limit;
-    int count = int(particles * 0.8f);
-    int tableSize = int(particles * 1.1f);
+    int count = int(particles * countScale);
+    int tableSize = int(particles * tableScale);
     int swooshLimit;
     if (level->swooshLimit == -1)
         swooshLimit = 10;
@@ -375,13 +377,13 @@ void CParticleContainer::CreateResources() {
     if (!lbl_802A4A70) {
         lbl_802A4A70 = new CSwooshManager;
         char path[264];
-        _g_Game->GetDataFileName(lbl_8025A77C, path);
+        _g_Game->GetDataFileName("Data\\Swooshes\\Swooshes.swh", path);
         lbl_802A4A70->Load(path);
     }
     ++lbl_802A4A74;
     loader.reset();
     loader.reset(new CLoadParticle);
-    loader->folder = lbl_8025A798;
+    loader->folder = ".";
     loader->swooshes = lbl_802A4A70;
     loader->level = level;
 }
@@ -399,9 +401,13 @@ void CParticleContainer::Render(int stage) {
         system->swooshes->Render(&camera);
     if (system->particleCount != 0) {
         system->Render(&camera, stage);
-        lbl_80309C09.PrintToScreen(lbl_8025A79C, 50.0f, 370.0f, system->particleCount);
-        lbl_80309C09.PrintToScreen(lbl_8025A7B0, 50.0f, 380.0f, swooshes->count);
+        lbl_80309C09.PrintToScreen("particle count:%d", 50.0f, 370.0f, system->particleCount);
+        lbl_80309C09.PrintToScreen("Swoosh points:%d", 50.0f, 380.0f, swooshes->count);
     }
+}
+
+extern "C" {
+extern const char lbl_8025A7D0[] = "data\\particle\\";   // a second copy, which retail has too
 }
 
 // 0x80053638 (980 bytes): SpawnParticle__18CParticleContainerFPCciRC7matrix4PC18CSpawnParticleVars
@@ -415,7 +421,7 @@ CParticle* CParticleContainer::SpawnParticle(const char* name, int flags, const 
         x_std::string file(path);
         file.ToLower();
         // The name of the effect is what follows the particle folder, without the extension.
-        int start = file.find(lbl_8025A7E0, 0);
+        int start = file.find("data\\particle\\", 0);
         start += x_strlen(lbl_8025A7D0);
         x_std::string effect = start - 1 < 0 ? file : x_std::string(file.data + start);
         bool isPart = false;
@@ -429,17 +435,17 @@ CParticle* CParticleContainer::SpawnParticle(const char* name, int flags, const 
             if (!particles->loader->LoadPartDef(*effectSystem, file, effect)) {
                 if (lbl_802A4A78 > 0) {
                     --lbl_802A4A78;
-                    _g_Game->LogWarning(lbl_8025A7F0, file.data, effect.data);
+                    _g_Game->LogWarning("cant load particle [%s] for [%s]", file.data, effect.data);
                 }
                 return 0;
             }
-            spawned += lbl_8025A814;
+            spawned += "_1Part_";
             effectSystem->AddSimpleEffect(spawned, effectSystem->FindPartDef(effect.data), 0, 0, 0, 0, 0);
         } else {
             if (!particles->loader->LoadEffect(*effectSystem, file, effect)) {
                 if (lbl_802A4A7C > 0) {
                     --lbl_802A4A7C;
-                    _g_Game->LogWarning(lbl_8025A81C, file.data, effect.data);
+                    _g_Game->LogWarning("cant load particle EFFECT definition [%s] for [%s]", file.data, effect.data);
                 }
                 return 0;
             }
@@ -457,11 +463,16 @@ CParticle* CParticleContainer::SpawnParticle(const char* name, int flags, const 
     }
     if (!particle) {
         if (lbl_802A4A80 > 0) {
-            _g_Game->LogWarning(lbl_8025A850, name);
+            _g_Game->LogWarning("Particle spawn for '%s' returned Null", name);
             --lbl_802A4A80;
         }
     }
     return particle;
+}
+
+extern "C" {
+// INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
+extern const char lbl_8025A878[] = "Blocking on an async load for CRC=%x.\n";
 }
 
 // 0x80053A0C (44 bytes): fn_80053A0C
