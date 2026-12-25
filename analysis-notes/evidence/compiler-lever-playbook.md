@@ -2289,3 +2289,30 @@ Do not pass a function parameter itself this way (`PositionOf(self)`): that puts
 | Extra registers for `this` of a small vector | Assign the members directly, not through `Set()` or a constructor | `fn_8007D2EC` |
 | The slot of a local string is 4 bytes too small | `std::string` has its allocator after the pointer: 8 bytes | `CSoundInfo::Parse` |
 | A search loop is rotated, retail tests at the top and jumps back | `for (;;) { at = find(); if (at != -1) {...} else break; }` | `CSoundInfo::Parse` |
+
+## Links, pre-cache lists and materials (2026-12-24)
+
+Evidence: [material_manager](../units/material_manager/index.md), [pre_cache_manager](../units/pre_cache_manager/index.md), [link](../units/link/index.md).
+
+| Symptom | Lever | Example |
+| --- | --- | --- |
+| Retail moves the arguments in order (`mr r3; mr r4; li r5`), ours puts `mr r3` last, at every call of one function | The callee returns `void`, not `int`. The reverse also occurs: `x_memset` returns a pointer | `Iff::read`: `CBaseTextureStage::Load` 62 to 10; `fn_80072914` 7 to 0 |
+| Several loops of a function use one saved register for their counters, ours uses different ones and other variables rotate | One `int i` for all these loops, declared before them. A counting-down copy of a loop shows it too: the count is in the register of `i` | `fn_80072F58` 97 to 2, `fn_80072B88` 14 to 0, `fn_80072678` 24 to 0 |
+| The string of a search loop is loaded again (`lis; addi`) before the loop, inside it and after it, ours keeps the address in a register | Write the loop in the function with the literal at each call, not as an inline function with a `const char*` parameter | `fn_80072678`, `CBaseTextureStage::Load` |
+| A list walk starts with a jump to its test (`b test`), ours has a copy of the test before the loop | Put the compared value in a local before the loop (`int key = material->sortKey;`) | `fn_80073C78` |
+| Two loads of a virtual call are swapped and the null test of `delete` jumps past the store of 0 | The source tests the pointer itself: `if (p) { delete p; p = 0; }` | `fn_800741C4` 3 to 0, three functions |
+| Bit fields are stored before the constructor of a later member | All fields are in the initialiser list, in the order of the class | `fn_80074588`, `fn_800745F4` |
+| A return block in an inlined loop stands before the loop | Two `if`s that each return, not one with `\|\|` | `CBaseTexture::IsLoaded` in `fn_800743EC` |
+| The address of an array element is made before `new`, the store comes after a long setup | The setup belongs to the constructor: `list[slot] = new T;` | `fn_800740E4` 15 to 0 |
+| The stores of a class follow in retail's order of its inline functions, but one constructor is only inlined and has no copy | `#pragma interface "other_name"` before that one definition and `#pragma interface` after it: the compiler then writes no copy | `CRenderTargetTexture` |
+| `frequency.x` is loaded again after a call that got its value | The inline function takes `const float&` | `Wrap` in `fn_800711DC` |
+| `mr r3,rN` before a call through a function pointer, ours uses `addi r3,r1,N` again | An inline function with a `const char*` parameter around the call | `FileExists` in `LoadPreCacheFiles` 17 to 0 |
+| `lha` and a compare against `n` of a loop index that is 0 | An inline accessor with the index as a parameter | `Stage(0)->GetTextureIndex(0)` in `SetupDefaultMaterial` |
+| Loads of the arguments come before the stores of a new object | The real `operator new`; an inline wrapper hides from the compiler that the memory is fresh | `Add__15CLevelFragmentsFi` |
+
+**Out-of-line copies of inline members.** `#pragma implementation` and then `#pragma interface`, both without a name, before the first `inline` member of the
+source file: each inline member is then written out after the normal functions, in the order of the definitions, and the tables of virtual functions stay
+external. A member must be defined before the functions that inline it, and after the functions that only call it.
+
+**Order of stores.** For a constructor or a clear function of up to 20 stores, a script that moves one line at a time and keeps the better result found the
+exact order in under a minute (`DeferredPreRender`, `CBaseTextureStage::Initialize`). When it stops at 2 to 5, repeat one store.
