@@ -2,10 +2,8 @@
 // Address: 0x80194664 - 0x80194668 (size 0x4)
 // Symbol: UnderwaterIdleExit__13CPlayerObjectFR6CActor (UnderwaterIdleExit__13CPlayerObjectFR6CActor)
 
+#include "game/player.hpp"
 
-
-extern "C" {
-void UnderwaterIdleExit__13CPlayerObjectFR6CActor() {
+void CPlayerObject::UnderwaterIdleExit(CActor&) {
     // Empty retail leaf confirmed by byte comparison.
-}
 }

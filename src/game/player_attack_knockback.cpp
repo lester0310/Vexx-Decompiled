@@ -1,37 +1,35 @@
-struct PlayerSub {
-    int mode;
-};
 
-struct Player {
-    char pad[0x144];
-    PlayerSub* sub;
 
-    inline bool IsNull() const {
-        return sub == 0;
-    }
-
-    inline int GetMode() const {
-        return IsNull() ? 0 : sub->mode;
-    }
-};
+#include "game/player.hpp"
 
 extern "C" {
-int PlayAnyModeAnimation__6CActorFv(void*);
 
-int PlayAnyModeAnimation__13CPlayerObjectFv(Player* self) {
-    if (self->GetMode() == 2 ||
-        self->GetMode() == 3 ||
-        self->GetMode() == 4 ||
-        self->GetMode() == 5) {
+static inline bool IsNull(const CPlayerObject* player) {
+    return player->m_mode.Get() == 0;
+}
+
+static inline int GetMode(const CPlayerObject* player) {
+    return IsNull(player) ? 0 : player->m_mode->m_current;
+}
+
+}
+
+int CPlayerObject::PlayAnyModeAnimation() {
+    if (GetMode(this) == 2 ||
+        GetMode(this) == 3 ||
+        GetMode(this) == 4 ||
+        GetMode(this) == 5) {
         int bit_set = 1;
-        if ((*(unsigned int*)((char*)self + 0x44) & 0x00040000) == 0)
+        if ((m_privateSettings & 0x00040000) == 0)
             bit_set = 0;
         if (bit_set == 0) {
             goto ret_one;
         }
     }
-    return PlayAnyModeAnimation__6CActorFv(self);
+    return CActor::PlayAnyModeAnimation();
 ret_one:
     return 1;
 }
+
+extern "C" {
 }

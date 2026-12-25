@@ -77,14 +77,14 @@ int CPlayerObject::EnterWater() {
     ZeroPitchAndRoll();
     unknown2084 = 0.0f;
     unknown2808 = -1.0f;
-    unknown3236 = 0.0f;
+    m_swimForce = 0.0f;
     unknown3232 = 0.0f;
     if (IsDead(this)) {
         if (HasAction(this)) {
             m_mode->m_isLocked = 0;
         }
         state = 119;
-        unknown3244 = 1;
+        m_isDead = 1;
     } else if (!InGroundWalkingMode() || !fn_80196C74(this)) {
         if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(unknown1328, 1)) {
             state = m_powerup == 3 ? 216 : 66;

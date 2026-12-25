@@ -5,26 +5,30 @@
 // load via p; q = node1;`. Declaring `p11` before `p`/`node1` or dropping the
 // invalidation/touch coalesces the copy and drops the retail `mr r11,r9`.
 
+#include "game/player.hpp"
+
 extern "C" {
 void fn_800D6328(void* player, int action);
 void fn_800D62F0(void* player, int action);
 
-void UpdateHeadTracking__13CPlayerObjectFf(void* player) {
-    fn_800D6328(player, 4);
-    fn_800D6328(player, 3);
+}
+
+void CPlayerObject::UpdateHeadTracking(float) {
+    fn_800D6328(this, 4);
+    fn_800D6328(this, 3);
 
     int type = 0;
-    void* p144 = *(void**)((char*)player + 0x144);
+    CActorMode* p144 = m_mode.Get();
     if (p144 != 0) {
-        type = *(int*)p144;
+        type = p144->m_current;
     }
     if (type == 0x1A) {
-        fn_800D6328(player, 2);
+        fn_800D6328(this, 2);
     } else {
-        fn_800D62F0(player, 2);
+        fn_800D62F0(this, 2);
     }
 
-    void* p = *(void**)((char*)player + 0x144);
+    CActorMode* p = m_mode.Get();
     void* node1 = 0;
     void* p11 = 0;
     p11 = p;
@@ -44,20 +48,19 @@ void UpdateHeadTracking__13CPlayerObjectFf(void* player) {
             flag1 = 0;
         }
         if (flag1) {
-            if (*(int*)((char*)player + 0xF54) != 0) {
+            if (m_interests.m_isActive != 0) {
                 int flag2 = 1;
-                if ((*(int*)((char*)player + 0x40) & 0x02000000) == 0) {
+                if ((m_settings & 0x02000000) == 0) {
                     flag2 = 0;
                 }
                 if (flag2) {
-                    fn_800D6328(player, 9);
-                    fn_800D6328(player, 0xA);
+                    fn_800D6328(this, 9);
+                    fn_800D6328(this, 0xA);
                     return;
                 }
             }
         }
     }
-    fn_800D62F0(player, 9);
-    fn_800D62F0(player, 0xA);
-}
+    fn_800D62F0(this, 9);
+    fn_800D62F0(this, 0xA);
 }

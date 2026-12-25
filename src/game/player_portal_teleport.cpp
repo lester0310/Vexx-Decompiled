@@ -1,4 +1,4 @@
-// CPlayerObject::Initialize (0x80182988): sets every member of a new player to its first value.
+// Initialize__13CPlayerObjectFv (0x80182988): sets every member of a new player to its first value.
 // PS2 name suggestion (high): CPlayerObject::Initialize. The unit name is historical.
 
 #include "game/player.hpp"
@@ -80,10 +80,10 @@ void CPlayerObject::Initialize() {
     m_trackingRate = 1.0f;
     unknown3144 = 0;
     unknown2608 = 0;
-    unknown3244 = 0;
+    m_isDead = 0;
     unknown3248 = 0;
     unknown2708 = 0.0f;
-    unknown616 = 0;
+    m_fireCount = 0;
     unknown3484 = 0.0f;
     unknown2204 = PositionOf(this);
     m_wasInhibited = 0;
@@ -92,16 +92,16 @@ void CPlayerObject::Initialize() {
     for (int j = 0; j < 25; j++) m_speedHistory[j] = 0.0f;
     m_averageGroundNormal.Set(0.0f, 1.0f, 0.0f);
     for (int k = 0; k < 5; k++) m_groundNormals[k].Set(0.0f, 1.0f, 0.0f);
-    Clear(unknown2056);
+    Clear(m_velocityOverride);
     unknown2880 = -1.0f;
     m_playerIndex = -1;
-    unknown2068 = 0.0f;
-    unknown2072 = 0;
-    unknown2076 = 0.0f;
+    m_velocityOverrideTime = 0.0f;
+    m_velocityOverrideKind = 0;
+    m_velocityOverrideDeceleration = 0.0f;
     m_inhibitorDecayTime = 0.0f;
     m_inhibitorBreakValue = 0.0f;
     unknown2804 = 0;
-    unknown648 = 0;
+    m_miniGameAI = 0;
     unknown652 = 0;
     m_livesItem = 0;
     m_grabDelay = 0.0f;
@@ -110,22 +110,22 @@ void CPlayerObject::Initialize() {
     m_groundCollision = 0;
     CalculateUnitForwardAlongGround(0, vector3(0.0f, 1.0f, 0.0f));
     m_groundForward.Set(0.0f, 1.0f, 0.0f);
-    unknown2092 = 1.0f;
+    m_drowningRate = 1.0f;
     unknown3024 = 0;
     unknown3028 = 0.0f;
     unknown1980 = 0;
     unknown1984 = 0;
     unknown1988 = 0;
     unknown644 = 0.0f;
-    unknown2088 = 0.0f;
+    m_drowningTimer = 0.0f;
     unknown2096 = 0.0f;
-    unknown2112 = 0;
+    m_isDying = 0;
     unknown2616 = 0;
-    unknown2620 = 0;
-    unknown3468 = 0.0f;
+    m_animationMode = 0;
+    m_crushTimer = 0.0f;
     unknown2100 = 0.0f;
-    unknown2068 = 0.0f;
-    unknown2072 = 0;
+    m_velocityOverrideTime = 0.0f;
+    m_velocityOverrideKind = 0;
     unknown2464 = 0;
     unknown2108 = 108;
     unknown2104 = 0.1f;
@@ -141,7 +141,7 @@ void CPlayerObject::Initialize() {
     unknown2200 = 0.0f;
     unknown1452 = 0;
     m_pole = 0;
-    unknown2196 = 0.0f;
+    m_cliffGrabDelay = 0.0f;
     unknown1432 = 0;
     unknown2128 = 0;
     Clear(unknown2136);
@@ -151,17 +151,17 @@ void CPlayerObject::Initialize() {
     unknown3368 = 0.0f;
     unknown3364 = 0.0f;
     unknown2216 = 0.0f;
-    unknown3372 = 0;
+    m_isCarrying = 0;
     m_carried = 0;
-    unknown2752 = 0;
+    m_pushedActor = 0;
     link__t8safe_ptr1Z6CActorP6CActor(&unknown2788, 0);
-    unknown3236 = 0.0f;
+    m_swimForce = 0.0f;
     unknown3232 = 0.0f;
     Clear(m_heading);
     unknown2808 = -1.0f;
-    unknown2812 = 1.0f;
-    unknown1496 = 0.0f;
-    unknown2816 = 0.0f;
+    m_airControl = 1.0f;
+    m_stickAngle = 0.0f;
+    m_airControlLockoutTime = 0.0f;
     unknown2824 = 0.0f;
     reserve__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FUi(m_pendingButtonPresses, 10);
     m_powerup = 0;

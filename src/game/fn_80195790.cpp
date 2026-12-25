@@ -1,13 +1,15 @@
 // Vexx (GJXP51)
-extern "C" {
-void PutHeartInGateSetup__13CPlayerObjectFR6CActor(char* self) {
-    char* target = *(char**)(self + 0x144);
+
+#include "game/player.hpp"
+
+void CPlayerObject::PutHeartInGateSetup(CActor& actor) {
+    CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
+    CActorMode* target = self->m_mode.Get();
     int valid = 1;
     if (target == 0) {
         valid = 0;
     }
     if (valid) {
-        *(int*)(target + 0x24) = 1;
+        target->m_isLocked = 1;
     }
-}
 }

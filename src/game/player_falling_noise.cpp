@@ -1,13 +1,12 @@
+#include "game/player.hpp"
+
 namespace x_std {
     template<typename T>
     const T& max(const T& a, const T& b);
 }
 
-extern "C" {
-int InFallingMode__13CPlayerObjectCFv(const void* player)
-{
-    const char* p = static_cast<const char*>(player);
-    const int* mode = *reinterpret_cast<const int* const*>(p + 0x144);
+int CPlayerObject::InFallingMode() const {
+    const int* mode = *reinterpret_cast<const int* const*>(&m_mode);
     int value = 0;
     if (mode != 0) {
         value = *mode;
@@ -20,24 +19,22 @@ int InFallingMode__13CPlayerObjectCFv(const void* player)
     return 0;
 }
 
-void HandleEndOfAnimation__13CPlayerObjectFv(void* player)
-{
-    *reinterpret_cast<int*>(static_cast<char*>(player) + 0xA34) = 1;
+void CPlayerObject::HandleEndOfAnimation() {
+    unknown2612 = 1;
 }
 
-float Noise__13CPlayerObjectCFv(const void* player)
-{
-    return *reinterpret_cast<const float*>(static_cast<const char*>(player) + 0x8A8);
+float CPlayerObject::Noise() const {
+    return unknown2216;
 }
 
-void SetNoise__13CPlayerObjectFf(void* player, float noise)
-{
-    *reinterpret_cast<float*>(static_cast<char*>(player) + 0x8A8) = noise;
+void CPlayerObject::SetNoise(float noise) {
+    unknown2216 = noise;
 }
 
-void addnoise_safe(void* player, float noise)
-{
-    *reinterpret_cast<float*>(static_cast<char*>(player) + 0x8A8) =
-        x_std::max(noise, *reinterpret_cast<float*>(static_cast<char*>(player) + 0x8A8));
+extern "C" {
+
+void addnoise_safe(CPlayerObject* player, float noise) {
+    player->unknown2216 =
+        x_std::max(noise, player->unknown2216);
 }
 }

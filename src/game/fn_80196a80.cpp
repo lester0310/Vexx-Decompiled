@@ -2,10 +2,8 @@
 // Address: 0x80196A80 - 0x80196A84 (size 0x4)
 // Symbol: PlayerPrintDebugInfo__13CPlayerObjectFv (PlayerPrintDebugInfo__13CPlayerObjectFv)
 
+#include "game/player.hpp"
 
-
-extern "C" {
-void PlayerPrintDebugInfo__13CPlayerObjectFv() {
+void CPlayerObject::PlayerPrintDebugInfo() {
     // Empty retail leaf confirmed by byte comparison.
-}
 }

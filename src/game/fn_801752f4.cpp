@@ -1,6 +1,6 @@
-struct vector3 {
-    float x, y, z;
-};
+
+
+#include "game/player.hpp"
 
 extern "C" {
 extern const float lbl_8027A48C;
@@ -12,12 +12,14 @@ void Normal__12CWallClimber(vector3*, void*);
 void Position__12CWallClimber(vector3*, void*);
 float x_1oversqrt__Ff(float);
 
-void GetTrue2DDistanceBetweenHandsIntoClimbState__13CPlayerObjectFv(char* self) {
-    int idx = *(int*)(self + 2660);
+}
+
+void CPlayerObject::GetTrue2DDistanceBetweenHandsIntoClimbState() {
+    int idx = m_movingHand;
     vector3 n1;
-    void** climberArray = (void**)(self + 0x9B4);
+    void** climberArray = (void**)(&m_leftClimber);
     Normal__12CWallClimber(&n1, climberArray[idx]);
-    idx = *(int*)(self + 2660);
+    idx = m_movingHand;
 
     vector3 n2;
     vector3* dst = &n2;
@@ -28,7 +30,7 @@ void GetTrue2DDistanceBetweenHandsIntoClimbState__13CPlayerObjectFv(char* self) 
     default: idx2 = 2; break;
     }
 
-    void** hands = (void**)(self + 2484);
+    void** hands = (void**)(&m_leftClimber);
     Normal__12CWallClimber(dst, hands[idx2]);
     vector3* p = &n1;
     n1.x += n2.x;
@@ -75,14 +77,13 @@ void GetTrue2DDistanceBetweenHandsIntoClimbState__13CPlayerObjectFv(char* self) 
     }
 
     vector3 pos1, pos2;
-    Position__12CWallClimber(&pos1, *(void**)(self + 2484));
-    Position__12CWallClimber(&pos2, *(void**)(self + 2488));
+    Position__12CWallClimber(&pos1, m_leftClimber);
+    Position__12CWallClimber(&pos2, m_rightClimber);
 
     pos1.x = pos1.x - pos2.x;
     pos1.y = pos1.y - pos2.y;
     pos1.z = pos1.z - pos2.z;
 
     float dot = n2.x * pos1.x + n2.y * pos1.y + n2.z * pos1.z;
-    *(float*)(self + 0xA14) = dot;
-}
+    unknown2580 = dot;
 }

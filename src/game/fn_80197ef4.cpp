@@ -1,22 +1,25 @@
+#include "game/player.hpp"
+
 extern "C" {
 extern const float lbl_8027CF0C;
 
 int FollowBehavior__13CJinxedCameraCFv(void*);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
 
-void UpdateCrushResponse__13CPlayerObjectFf(char* self, float dt) {
-    if (!(*(float*)(self + 0xD8C) > lbl_8027CF0C)) {
+}
+
+void CPlayerObject::UpdateCrushResponse(float dt) {
+    if (!(m_crushTimer > lbl_8027CF0C)) {
         return;
     }
-    float rem = *(float*)(self + 0xD8C) - dt;
-    *(float*)(self + 0xD8C) = rem;
+    float rem = m_crushTimer - dt;
+    m_crushTimer = rem;
     if (!(rem <= lbl_8027CF0C)) {
         return;
     }
-    if ((FollowBehavior__13CJinxedCameraCFv(*(void**)(self + 0x58)) & 0x10) != 0) {
+    if ((FollowBehavior__13CJinxedCameraCFv(m_level) & 0x10) != 0) {
         return;
     }
-    link__t8safe_ptr1Z6CActorP6CActor(self + 0xD90, 0);
-    *(unsigned int*)(self + 0x44) &= ~2;
-}
+    link__t8safe_ptr1Z6CActorP6CActor(&unknown3472, 0);
+    m_privateSettings &= ~2;
 }

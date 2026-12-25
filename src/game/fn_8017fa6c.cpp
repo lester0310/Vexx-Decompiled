@@ -8,15 +8,6 @@
 
 #include "game/player.hpp"
 
-// A sphere of the player. INFERRED: the name.
-class CSpherePart : public CCollisionPart {
-public:
-    char unknown50[2];
-    // 52: table of virtual functions
-    virtual void Slot1();
-    virtual void SetRadius(float radius);  // 2. INFERRED: the name
-};
-
 extern "C" {
 extern float lbl_802A7A28; // hand radius
 
@@ -47,7 +38,7 @@ void CPlayerObject::SetCollisionForMode() {
             Set(c6, 1);
             Set(c7, 1);
         }
-        static_cast<CSpherePart*>(Channel(this, 7))->SetRadius(lbl_802A7A28);
+        Channel(this, 7)->SetRadius(lbl_802A7A28);
         break;
     case 65:
     case 66:
@@ -65,7 +56,7 @@ void CPlayerObject::SetCollisionForMode() {
             Set(c6, 1);
             Set(c7, 1);
         }
-        static_cast<CSpherePart*>(Channel(this, 7))->SetRadius(lbl_802A7A28 * 1.75f);
+        Channel(this, 7)->SetRadius(lbl_802A7A28 * 1.75f);
         break;
     case 38:
     case 39:

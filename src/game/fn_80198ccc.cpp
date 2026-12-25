@@ -1,16 +1,19 @@
-struct Vector3 {
-    float x, y, z;
-};
+
+
+#include "game/player.hpp"
 
 extern "C" {
-extern const Vector3 lbl_8031E410;
+extern const vector3 lbl_8031E410;
 extern const float lbl_802A7A28;
 
 void fn_800D1EE8(void*, int);
 
-void LedgeHangExit__13CPlayerObjectFR6CActor(void* self) {
+}
+
+void CPlayerObject::LedgeHangExit(CActor& actor) {
+    CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     char* p = (char*)self;
-    *(Vector3*)(p + 0x37E0) = lbl_8031E410;
+    *(vector3*)(p + 0x37E0) = lbl_8031E410;
 
     int flags = *(int*)(p + 0x40);
     fn_800D1EE8(self, flags | 0x1C);
@@ -24,5 +27,4 @@ void LedgeHangExit__13CPlayerObjectFR6CActor(void* self) {
     short offset = *(short*)(vtable + 0x10);
     void (*method)(void*, float) = *(void(**)(void*, float))(vtable + 0x14);
     method(c + offset, lbl_802A7A28);
-}
 }

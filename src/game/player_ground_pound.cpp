@@ -1,4 +1,4 @@
-// 0x80180F88->AttemptToHandleJumpButtonPress(): what the jump button does in each state of the player.
+// AttemptToHandleJumpButtonPress__13CPlayerObjectFv (0x80180F88): what the jump button does in each state of the player.
 // PS2 name suggestion (high): CPlayerObject::AttemptToHandleJumpButtonPress.
 
 #include "game/player.hpp"
@@ -24,7 +24,7 @@ static inline bool IsCarrying(const CPlayerObject* self) { return self->m_carrie
 static inline void Jump(CPlayerObject* self) {
     if (IsCarrying(self)) self->SetMode(10);
     else if (self->unknown14404) self->SetMode(31);
-    else if (self->unknown2116 < self->m_parameters.fDoubleJumpTimeThresholdTime && self->m_powerup != 2) self->SetMode(29);
+    else if (self->m_timeSinceLanding < self->m_parameters.fDoubleJumpTimeThresholdTime && self->m_powerup != 2) self->SetMode(29);
     else self->SetMode(28);
 }
 

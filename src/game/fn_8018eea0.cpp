@@ -1,9 +1,8 @@
-struct Vec3 {
-    float x, y, z;
-};
+
+
+#include "game/player.hpp"
 
 extern "C" {
-extern const Vec3 m_ZeroVector__6CActor;
 extern const float lbl_8027C4A8; // 20.0f
 extern const float lbl_8027C4AC; // 0.5f
 extern const float lbl_8027C4B0; // 57.2958f (rad2deg)
@@ -18,34 +17,36 @@ float x_atan2__Fff(float y, float x);
 float x_MinAngleDiff__Fff(float a, float b);
 float x_sqrt__Ff(float x);
 
-static inline const Vec3* GetVelocity(const char* self) {
-    const char* phys = *(const char* const*)(self + 0x114);
-    return (phys != 0) ? (const Vec3*)(phys + 0x1C) : &m_ZeroVector__6CActor;
+static inline const vector3* GetVelocity(const CPlayerObject* self) {
+    const char* phys = *(const char* const*)(&self->m_physics);
+    return (phys != 0) ? (const vector3*)(phys + 0x1C) : &CActor::m_ZeroVector;
 }
 
-void UpdateLeaning__13CPlayerObjectFf(char* self) {
-    if (*(int*)(self + 0x3848) != 0) {
-        if (*(int*)(self + 0x3844) != 0) {
-            fn_800D62F0(self, 1);
+}
+
+void CPlayerObject::UpdateLeaning(float) {
+    if (unknown14408 != 0) {
+        if (unknown14404 != 0) {
+            fn_800D62F0(this, 1);
         } else {
-            fn_800D6328(self, 1);
+            fn_800D6328(this, 1);
         }
-        fn_800D6328(self, 0);
+        fn_800D6328(this, 0);
     } else {
-        fn_800D62F0(self, 1);
-        fn_800D62F0(self, 0);
+        fn_800D62F0(this, 1);
+        fn_800D62F0(this, 0);
     }
 
     float tilt;
-    if (*(int*)(self + 0x84C) != 0) {
-        const Vec3* vel = GetVelocity(self);
+    if (unknown2124 != 0) {
+        const vector3* vel = GetVelocity(this);
         float a1 = x_atan2__Fff(vel->x, vel->z);
-        Vec3* prev = (Vec3*)(self + 0x386C);
+        vector3* prev = &unknown14444;
         float a2 = x_atan2__Fff(prev->x, prev->z);
         float diff = x_MinAngleDiff__Fff(a1, a2);
         tilt = (diff * lbl_8027C4B0) * lbl_8027C4AC;
 
-        const Vec3* vel2 = GetVelocity(self);
+        const vector3* vel2 = GetVelocity(this);
         float speed = x_sqrt__Ff(vel2->x * vel2->x + vel2->y * vel2->y + vel2->z * vel2->z);
         tilt *= speed;
     } else {
@@ -57,9 +58,8 @@ void UpdateLeaning__13CPlayerObjectFf(char* self) {
     if (tilt < lbl_8027C4B8)
         tilt = lbl_8027C4B8;
 
-    float d = x_MinAngleDiff__Fff(tilt * lbl_8027C4BC, *(float*)(self + 0x3868));
-    *(float*)(self + 0x3868) += d * lbl_8027C4C0;
+    float d = x_MinAngleDiff__Fff(tilt * lbl_8027C4BC, unknown14440);
+    unknown14440 += d * lbl_8027C4C0;
 
-    *(Vec3*)(self + 0x386C) = *GetVelocity(self);
-}
+    unknown14444 = *GetVelocity(this);
 }

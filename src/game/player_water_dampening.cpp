@@ -1,44 +1,33 @@
-struct PlayerSub {
-    int mode;
-};
 
-struct Player {
-    char pad[0x144];
-    PlayerSub* sub;
 
-    inline bool IsNull() const {
-        return sub == 0;
-    }
-
-    inline int GetMode() const {
-        return IsNull() ? 0 : sub->mode;
-    }
-};
+#include "game/player.hpp"
 
 extern "C" {
-void* GetJinxedCamera__13CPlayerObjectFv(void*);
-void fn_80177D00(void*);
+void fn_80177D00(CPlayerObject*);
 void FirstPersonOn__13CJinxedCameraFv(void*);
 
-void FirstPersonOn__13CPlayerObjectFv(Player* player) {
-    void* res = GetJinxedCamera__13CPlayerObjectFv(player);
+static inline bool IsNull(const CPlayerObject* player) {
+    return player->m_mode.Get() == 0;
+}
+
+static inline int GetMode(const CPlayerObject* player) {
+    return IsNull(player) ? 0 : player->m_mode->m_current;
+}
+
+}
+
+void CPlayerObject::FirstPersonOn() {
+    void* res = GetJinxedCamera();
     int arg = 0x1a;
 
-    if (player->GetMode() == 0x34 || player->GetMode() == 0x35) {
-        fn_80177D00(player);
+    if (GetMode(this) == 0x34 || GetMode(this) == 0x35) {
+        fn_80177D00(this);
     } else {
-        if (player->GetMode() == 0x3f) {
+        if (GetMode(this) == 0x3f) {
             arg = 0xd7;
         }
-        char* self = (char*)player;
-        char* vtbl = *(char**)(self + 0x260);
-        short off = *(short*)(vtbl + 0x260);
-        typedef void (*VFunc)(void*, int);
-        VFunc fn = *(VFunc*)(vtbl + 0x264);
-        fn(self + off, arg);
+        SetMode(arg);
     }
 
     FirstPersonOn__13CJinxedCameraFv(res);
 }
-}
-

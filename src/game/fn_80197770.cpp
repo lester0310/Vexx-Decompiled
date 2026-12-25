@@ -2,13 +2,10 @@
 // Address: 0x80197770 - 0x80197780 (size 0x10)
 // Symbol: UpdateTimeSinceLastLanding__13CPlayerObjectFf (UpdateTimeSinceLastLanding__13CPlayerObjectFf)
 
+#include "game/player.hpp"
 
-
-extern "C" {
-void UpdateTimeSinceLastLanding__13CPlayerObjectFf(void* object, float delta) {
-    char* bytes = (char*)object;
-    float* accumulated = (float*)(bytes + 0x844);
+void CPlayerObject::UpdateTimeSinceLastLanding(float delta) {
+    float* accumulated = &m_timeSinceLanding;
 
     *accumulated = *accumulated + delta;
-}
 }

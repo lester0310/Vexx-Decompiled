@@ -1,14 +1,13 @@
 // Vexx (GJXP51)
-extern "C" {
-int GroundClearanceToGlide__13CPlayerObjectFv();
 
-int ShouldBeginGliding__13CPlayerObjectFv(char* self) {
+#include "game/player.hpp"
+
+int CPlayerObject::ShouldBeginGliding() {
     int res = 0;
-    if (*(int*)(self + 0x8ac) == 1) {
-        if (GroundClearanceToGlide__13CPlayerObjectFv() != 0) {
+    if (m_powerup == 1) {
+        if (GroundClearanceToGlide() != 0) {
             res = 1;
         }
     }
     return res;
-}
 }

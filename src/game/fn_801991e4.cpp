@@ -2,24 +2,25 @@
 // Address: 0x801991E4 - 0x80199248 (size 0x64)
 // Symbol: MonkeyBarIdleAdvance__13CPlayerObjectFR6CActorf
 
-extern "C" {
-int CheckForDropFromWall__13CPlayerObjectFv(void* self);
-void fn_8018988C(void* self, float f);
-void MonkeyBarIdleAdvance__12CPlayerClimbFv(void* sub);
+#include "game/player.hpp"
 
-void MonkeyBarIdleAdvance__13CPlayerObjectFR6CActorf(char* self, float f)
-{
+extern "C" {
+void fn_8018988C(CPlayerObject* self, float f);
+
+}
+
+void CPlayerObject::MonkeyBarIdleAdvance(CActor& actor, float f) {
+    CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     short pad; (void)&pad;
-    if (CheckForDropFromWall__13CPlayerObjectFv(self) == 0)
+    if (self->CheckForDropFromWall() == 0)
     {
-        if (*(int*)(self + 0xBDC) != 0)
+        if (self->unknown3036 != 0)
         {
             fn_8018988C(self, f);
         }
         else
         {
-            MonkeyBarIdleAdvance__12CPlayerClimbFv(self + 0xF68);
+            self->m_climb.MonkeyBarIdleAdvance();
         }
     }
-}
 }

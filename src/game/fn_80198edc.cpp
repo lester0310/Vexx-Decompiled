@@ -2,10 +2,9 @@
 // Address: 0x80198EDC - 0x80198EE8 (size 0xC)
 // Symbol: ClimbLeapFallExit__13CPlayerObjectFR6CActor (ClimbLeapFallExit__13CPlayerObjectFR6CActor)
 
+#include "game/player.hpp"
 
-
-extern "C" {
-void ClimbLeapFallExit__13CPlayerObjectFR6CActor(void *object) {
-    *(unsigned int *)((char *)object + 0xFBC) = 0;
-}
+void CPlayerObject::ClimbLeapFallExit(CActor& actor) {
+    CPlayerObject* object = static_cast<CPlayerObject*>(&actor);
+    object->m_climb.m_isClimbing = 0;
 }

@@ -11,28 +11,25 @@
 // -mps-float reserves the extra 8 bytes of retail stack frame (32 vs 24) for
 // the paired-single half of the saved FPR.
 
-extern "C" {
-float CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(void* self);
-float CurrentRateOfDeceleration__13CPlayerObjectCFv(void* self);
+#include "game/player.hpp"
 
-int DetermineCurrentWalkMode__13CPlayerObjectCFv(void* self) {
+int CPlayerObject::DetermineCurrentWalkMode() const {
 
-    float value = CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(self) * CurrentRateOfDeceleration__13CPlayerObjectCFv(self);
-    if (value < *(float*)((char*)self + 0x290))
+    float value = CalculateDesiredHorizontalVelocityScale() * CurrentRateOfDeceleration();
+    if (value < m_parameters.unknown656)
         goto ret1;
-    if (value < *(float*)((char*)self + 0x294))
+    if (value < m_parameters.fMaxHVelocitySneak)
         return 2;
-    if (value < *(float*)((char*)self + 0x298))
+    if (value < m_parameters.fMaxHVelocityWalk)
         return 3;
-    if (value < *(float*)((char*)self + 0x29C))
+    if (value < m_parameters.fMaxHVelocityJog)
         return 4;
-    if (*(int*)((char*)self + 0x8AC) == 2) {
-        if (value > *(float*)((char*)self + 0x2A0))
+    if (m_powerup == 2) {
+        if (value > m_parameters.fMaxHVelocityRun)
             return 36;
         goto ret1;
     }
     return 5;
 ret1:
     return 1;
-}
 }

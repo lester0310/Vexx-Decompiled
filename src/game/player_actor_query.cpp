@@ -1,7 +1,6 @@
-struct CActor {
-    char pad[52];
-    int m_flags;
-};
+
+
+#include "game/player.hpp"
 
 struct CActorTree {
     struct CIterator {
@@ -16,14 +15,16 @@ void clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(void*);
 void push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(void*, void*);
 void fn_802256C0(void*);
 
-void InitializePoleActorList__13CPlayerObjectFv(char* player) {
-    clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(player + 0xA80);
+}
 
-    char* level = *(char**)(player + 0x58);
-    char* tree = *(char**)(level + 0xAC);
+void CPlayerObject::InitializePoleActorList() {
+    clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(unknown2688);
+
+    CLevel* level = m_level;
+    CActorSiblings* tree = level->m_actors;
 
     CActor* r11 = 0;
-    if (*(int*)(tree + 8) != 0) {
+    if (tree->m_count != 0) {
         r11 = *(CActor**)tree;
     }
 
@@ -35,10 +36,9 @@ void InitializePoleActorList__13CPlayerObjectFv(char* player) {
         CActor* cur = it.m_node;
         int flag = 1;
         actor = cur;
-        int f = cur->m_flags;
+        int f = cur->m_kinds;
         if (!(f & 0x20000000)) flag = 0;
-        if (flag) push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(player + 0xA80, &actor);
+        if (flag) push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(unknown2688, &actor);
         fn_802256C0(&it);
     }
-}
 }

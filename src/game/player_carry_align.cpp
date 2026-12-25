@@ -10,17 +10,8 @@
 
 typedef void (*ActionHandler)(CPlayerObject*);
 
-struct CPlayerClimb {
-    char pad0[9708];
-    int m_climberCount; // 9708
-
-    void Setup(CPlayerObject* player);
-    void SetClimberCount(int count);
-};
-
 extern "C" {
 void fn_800D62B8(CPlayerObject*, int action, ActionHandler handler, CPlayerObject* owner, int); // register
-void InitializeClimbAnimationHandPositionsSlotsForIK__12CPlayerClimbFv(CPlayerClimb*); // apply the climber count
 float x_ModAngle2__Ff(float);
 
 // Defined in player_interact_switch.cpp.
@@ -31,14 +22,14 @@ extern const float lbl_8027C208; // 1.0f
 
 static inline void Zero(vector3& v) { v.Set(0.0f, 0.0f, 0.0f); }
 
-inline void CPlayerClimb::SetClimberCount(int count) {
-    m_climberCount = count;
-    InitializeClimbAnimationHandPositionsSlotsForIK__12CPlayerClimbFv(this);
+static inline void SetHandPositionSlot(CPlayerClimb* climb, int slot) {
+    climb->m_handPositionSlot = slot;
+    climb->InitializeClimbAnimationHandPositionsSlotsForIK();
 }
 
 // Sets up the carry, climb and pole actions of the player.
 void CPlayerObject::InitializeBoneOverrides() {
-    reinterpret_cast<CPlayerClimb*>(m_climb)[0].Setup(this);
+    m_climb.Setup(this);
     m_interests.m_isActive = 1;
     AddPublicSetting(static_cast<CActor::PublicSettingType>(0x2000000));
     m_hasAutoTarget = 0;
@@ -78,7 +69,7 @@ void CPlayerObject::InitializeBoneOverrides() {
     m_bones[2].m_max.Set(lbl_8027C200, 0.5235988f, 0.0f);
     m_bones[2].m_min.Set(lbl_8027C204, -0.5235988f, 0.0f);
 
-    reinterpret_cast<CPlayerClimb*>(m_climb)[0].SetClimberCount(5);
+    SetHandPositionSlot(&m_climb, 5);
     unknown14424.Set(0.0f, lbl_8027C208, 0.0f);
     unknown14436 = 0.0f;
     unknown14440 = 0.0f;

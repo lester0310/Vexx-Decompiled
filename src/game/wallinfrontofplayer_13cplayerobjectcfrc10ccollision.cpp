@@ -1,12 +1,7 @@
-struct Vec3 {
-    float x, y, z;
-};
 
-struct CCollision {
-    char data[104];
-};
 
-inline float AbsF(float x) { return (x < 0.0f) ? -x : x; }
+#include "game/player.hpp"
+
 extern "C" {
 extern const float lbl_802A7A20; // 0.3f
 extern const float lbl_802A7A3C; // 0.36f
@@ -14,19 +9,23 @@ extern float lbl_8031E3AC;
 
 float x_sqrt__Ff(float x);
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-    void* level, CCollision* hit, const void* actor, int flags, const Vec3* start, const Vec3* dir, float radius
+    void* level, CCollision* hit, const void* actor, int flags, const vector3* start, const vector3* dir, float radius
 );
 
-int WallInFrontOfPlayer__13CPlayerObjectCFRC10CCollision(const char* self, const CCollision* col) {
+inline float AbsF(float x) { return (x < 0.0f) ? -x : x; }
+
+}
+
+int CPlayerObject::WallInFrontOfPlayer(const CCollision& col) const {
     CCollision hit;
-    const Vec3& pos = *(const Vec3*)(self + 72);
-    Vec3 start = pos;
+    const vector3& pos = m_position;
+    vector3 start = pos;
     float val = AbsF(lbl_8031E3AC);
     float radius = lbl_802A7A20;
     start.y = (start.y - (val + radius)) + (lbl_802A7A3C + 0.05f);
 
-    Vec3 dir = *(const Vec3*)((const char*)col + 24);
-    Vec3 unused; // unused 16-byte local: reproduces the retail frame (playbook "unused local")
+    vector3 dir = col.m_touchPoint;
+    vector3 unused; // unused 16-byte local: reproduces the retail frame (playbook "unused local")
     float reach = radius + 0.25f;
     dir.x -= pos.x;
     dir.z -= pos.z;
@@ -43,6 +42,5 @@ int WallInFrontOfPlayer__13CPlayerObjectCFRC10CCollision(const char* self, const
     dir.z *= scale;
 
     return FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-        *(void**)(self + 88), &hit, self, 3, &start, &dir, 0.0f);
-}
+        m_level, &hit, this, 3, &start, &dir, 0.0f);
 }
