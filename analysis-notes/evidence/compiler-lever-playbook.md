@@ -2353,3 +2353,5 @@ Lever: the constructor call stands in an inline function whose result sets the f
 | A flag is compared twice with `cmpwi r8,0`; ours keeps the comparison in cr7 | The flag comes from an inline function that returns `bool` | `fn_80253ECC` 143/143 |
 | `beq; cmpwi rA,0; b L; cmpwi rB,0; L: beq` for a test with two sources; ours has one more branch | `if (a && b) X; else if (!a && c) X; else Y;` with X written twice, not `a ? b : c` | `fn_80253ECC` 143/143 |
 | Two boolean results have each other's register in a function with several ranges | Leave out a test that the earlier branches have already decided (`else if (!everyHour)`), and try the order of the flags | `fn_8005B898` 31 to 5 |
+| Two loads of the same constant from another file stay apart in retail; ours joins them | Give the label a second extern name (`extern const float noLevel __asm__("lbl_80280FD4");`) and use one name for each meaning | `fn_80253ECC` 143/143 with labels |
+| Constant order: a float that is only passed by reference comes before an earlier 0.0 | `const float x = 0.0001f;` at the start of the function and `float(x)` at each call | `fn_800614B8` 105/105, .rodata equal |

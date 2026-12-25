@@ -1,7 +1,7 @@
 ---
 unit: game/trajectory
 symbol: trajectory
-status: match
+status: matched
 score: 2/2
 updated: 2026-12-24
 levers: []
