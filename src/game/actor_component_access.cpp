@@ -1,139 +1,92 @@
-// Actor type hierarchy, transform refresh and component access
-struct ActorType {
-    const ActorType* parent;
-};
-struct ActorVector { float x, y, z; };
-struct JoystickState {
-    unsigned char active, multiple, inUse, reserved;
-    int field4;
-    int lastId;
-};
-struct RefreshMethod {
-    short adjustment, reserved;
-    void (*apply)(void*, void*);
-};
-struct ActorData {
-    char field0[46];
-    unsigned char field2E;
-    char field2F[3];
-    unsigned char dirty;
-    char field33[13];
-    unsigned flags;
-    int field44;
-    ActorVector position;
-    char field54[40];
-    ActorData* parent;
-    char field80[20];
-    char orientation[128];
-    char* movement;
-    char field118[48];
-    char transform[184];
-    void* health;
-    int field204;
-    void* associates;
-    char* specialties;
-    char field210[24];
-    JoystickState* state;
-    char field22C[52];
-    char* methods;
-};
+// CActor: type hierarchy, transform refresh and access to the parts.
+#include "game/actor.hpp"
 
-extern "C" {
-extern char lbl_802A62D0[];
-extern ActorVector m_ZeroVector__6CActor;
-void AddHealthInfo__6CActor(ActorData*);
-void AddAssociates__6CActor(ActorData*);
-void AddSpecialties__6CActor(ActorData*);
+extern "C" const CActor::dynamic_cast_info_type lbl_802A62D0;
 
-void* fn_800D221C() {
-    return lbl_802A62D0;
+// CActor::fn_800D221C, slot 1 of the method table. It stays a plain function: the compiler puts the method table into the
+// unit that defines the first virtual function, and retail has the table in another place.
+extern "C" const CActor::dynamic_cast_info_type* fn_800D221C() {
+    return &lbl_802A62D0;
 }
 
-int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
-    const ActorType* type, const ActorType* current) {
-    return type == current || (current &&
-        dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
-            type, current->parent));
+int CActor::dynamic_cast_type_is_in_hierarchy(const dynamic_cast_info_type* type, const dynamic_cast_info_type* current) {
+    return type == current || (current && dynamic_cast_type_is_in_hierarchy(type, current->m_parent));
 }
 
-void* Refresh__6CActorCFv(ActorData* self) {
-    if (self->dirty) {
-        RefreshMethod* method = reinterpret_cast<RefreshMethod*>(self->methods + 776);
-        char* object = reinterpret_cast<char*>(self) + method->adjustment;
-        method->apply(object, self->parent ? Refresh__6CActorCFv(self->parent) : 0);
-        self->dirty = 0;
+const matrix4* CActor::Refresh() const {
+    if (m_oldParts) {
+        RecomputeMatrices(m_parent ? m_parent->Refresh() : 0);
+        m_oldParts = 0;
     }
-    return self->transform;
+    return &m_objectToWorld;
 }
 
-ActorVector* fn_800D22F4(ActorData* self) {
-    return &self->position;
+const vector3* CActor::fn_800D22F4() const {
+    return &m_position;
 }
 
-ActorVector* fn_800D22FC(ActorData* self) {
-    ActorVector* value;
-    if (self->movement) value = reinterpret_cast<ActorVector*>(self->movement + 28);
-    else value = &m_ZeroVector__6CActor;
-    return value;
+const vector3* CActor::fn_800D22FC() const {
+    const vector3* velocity;
+    if (m_physics) velocity = &m_physics->m_velocity;
+    else velocity = &m_ZeroVector;
+    return velocity;
 }
 
-void* fn_800D231C(ActorData* self) {
-    if (!self->health) AddHealthInfo__6CActor(self);
-    return self->health;
+CActorHealth* CActor::fn_800D231C() {
+    if (!m_health.Get()) AddHealthInfo();
+    return m_health.Get();
 }
 
-int fn_800D2358(ActorData* self, unsigned mask) {
-    return (self->flags & mask) ? 1 : 0;
+int CActor::fn_800D2358(int settings) const {
+    return (m_settings & settings) ? 1 : 0;
 }
 
-ActorVector fn_800D2370(const ActorData* self) {
-    return self->position;
+vector3 CActor::fn_800D2370() const {
+    return m_position;
 }
 
-void* fn_800D2394(ActorData* self) {
-    return self->orientation;
+const vector3* CActor::fn_800D2394() const {
+    return &m_scale;
 }
 
-unsigned char fn_800D239C(const ActorData* self) {
-    return self->field2E;
+unsigned char CActor::fn_800D239C() const {
+    return m_isActive;
 }
 
-int fn_800D23A4() {
+int CActor::fn_800D23A4() const {
     return 1;
 }
 
-void* AddAssociatesIntermediate(ActorData* self) {
-    if (!self->associates) AddAssociates__6CActor(self);
-    return self->associates;
+CActorAssociates* CActor::AddAssociatesIntermediate() {
+    if (!m_associates.Get()) AddAssociates();
+    return m_associates.Get();
 }
 
-void* fn_800D23E8(ActorData* self) {
-    if (!self->specialties) AddSpecialties__6CActor(self);
-    return self->specialties;
+CActorSpecialties* CActor::fn_800D23E8() {
+    if (!m_specialties.Get()) AddSpecialties();
+    return m_specialties.Get();
 }
 
-int JoystickIsActive__6CActorCFv(const ActorData* self) {
-    const JoystickState* state = self->state;
+int CActor::JoystickIsActive() const {
+    const CActorJoystickInfo* joystick = m_joystick;
     int result = 0;
-    if (state->active && !state->multiple) result = !state->inUse;
+    if (joystick->m_isActive && !joystick->m_isMultiple) result = !joystick->m_isInUse;
     return result;
 }
 
-int JoysticksAreActive__6CActorCFv(const ActorData* self) {
-    return self->state->active && self->state->multiple;
+int CActor::JoysticksAreActive() const {
+    return m_joystick->m_isActive && m_joystick->m_isMultiple;
 }
 
-int InUseJoysticksAreActive__6CActorCFv(const ActorData* self) {
-    return self->state->active && self->state->inUse;
+int CActor::InUseJoysticksAreActive() const {
+    return m_joystick->m_isActive && m_joystick->m_isInUse;
 }
 
-int GroundInfoIsActive__6CActorCFv(const ActorData* self) {
-    const char* ground = *reinterpret_cast<char**>(self->specialties + 12);
-    return *reinterpret_cast<const int*>(ground + 4);
+int CActor::GroundInfoIsActive() const {
+    return m_specialties->m_groundInfo->m_isActive;
 }
 
-int LastJoystickId__6CActorCFv(const ActorData* self) {
-    if (self->state) return self->state->lastId;
+int CActor::LastJoystickId() const {
+    if (m_joystick) return m_joystick->m_lastId;
     return 8;
-}
 }

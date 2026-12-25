@@ -1,0 +1,529 @@
+#ifndef GAME_ACTOR_HPP
+#define GAME_ACTOR_HPP
+
+// CActor: everything in a level that has a place - creatures, items, platforms, regions, the player.
+//
+// Evidence. Method names, parameters and the class names of the parts: the symbols of the PS2 build. Order of the virtual
+// functions: the method table of the retail game. Offsets: the functions of the class, and 238 earlier versions of this class in
+// the sources, compared through the debug output of the compiler. Return types and member names: what the functions do with them; "property"
+// marks a name from the property table of ParseProperty. A member unknownN (N is its byte offset) and a function fn_XXXXXXXX
+// have no evidence for a name yet.
+//
+// The compiler spells these names in its own way; tools/sym_fixups.json pairs them with the retail symbols
+// (tools/names/pair_methods.py writes the pairs). An __asm__ name does not work here: the assembler stops without a message
+// when a method with such a name is defined.
+#include "game/actor_components.hpp"
+
+class CAnimationLinksList;
+class CAnimationVariation;
+class CBehaviour;
+class CCollisionSubspace;
+class CDamageInfo;
+class CInventory;
+class CJoystick;
+class CLevel;
+class CLinkCauseIterator;
+class CMorphExpressionData;
+class CNavLink;
+class CParticle;
+class CPath;
+class CPortal;
+class CRegion;
+class CSoundInfo;
+class CTextFileParser;
+struct fcolor3;
+namespace Anim {
+enum ePlayMode { kDefaultPlayMode };
+}
+
+// The lists that hold an actor
+struct CActorLinkPair {
+    CActor* m_next;
+    CActor* m_previous;
+};
+struct CActorsInSameOctreeNodeLinks : CActorLinkPair {};
+struct CActorsInSameZoneLinks : CActorLinkPair {};
+struct CActorsInSameRenderGridLinks : CActorLinkPair {};
+struct CActorSiblingLinks : CActorLinkPair {};
+
+// The head of the list of the ActorRefs to an actor
+struct ActorRefTarget {
+    void* m_firstRef;
+    void* m_lastRef;
+};
+
+class CActor : public ActorRefTarget,                // 0
+               public CActorsInSameOctreeNodeLinks,  // 8
+               public CActorsInSameZoneLinks,        // 16
+               public CActorsInSameRenderGridLinks,  // 24
+               public CActorSiblingLinks {           // 32
+public:
+    typedef void (*UpdateFunction)(CActor& actor, float time);
+    typedef int (*ModeTask)(CActor& actor);
+    struct UpdateEntry {
+        int m_priority;
+        UpdateFunction m_function;
+    };
+    struct dynamic_cast_info_type {
+        const dynamic_cast_info_type* m_parent;
+    };
+    enum ParticleRelationshipType { kDefaultRelationship };
+
+    // The kinds that a function of the class names. The others are plain numbers in the code.
+    enum Kind {
+        kCanPickUp = 8,        // CanPickUp
+        kCanBePickedUp = 512   // CanBePickedUp
+    };
+    // The settings that a function of the class names. The others are plain numbers in the code.
+    enum PublicSettingType {
+        kCarriesPassengers = 1024, // HandleCarrierChange
+        kIsRendered = 64,          // SetRendered
+        kCollides = 128,           // SetCollides
+        kNeverUpdates = 16384      // SetNeverUpdates
+    };
+    // INFERRED: the name. When the actor is hidden, its particles stay (SetRendered, HandleChangeInRenderStatus).
+    enum PrivateSetting { kParticlesAreIndependent = 4096 };
+    // INFERRED: the names, from the functions that set them
+    enum MatrixPart { kScaled = 1, kRotated = 2, kOriented = 4, kMoved = 8, kEveryPart = 15 };
+
+    // The virtual functions, in the order of the method table. The number is the slot.
+    virtual const dynamic_cast_info_type* fn_800D221C() const;                                   // 1
+    virtual void Update(float time);                                                             // 2
+    virtual void UpdateMode(float time);                                                         // 3
+    virtual void HandleRootTranslate(const vector3& translation);                                // 4
+    virtual void Render();                                                                       // 5
+    virtual const matrix4& RenderMatrix(matrix4& matrix) const;                                  // 6
+    virtual void MoveAlongPath(float time);                                                      // 7
+    virtual int ArrivalNode() const;                                                             // 8
+    virtual int DepartureNode() const;                                                           // 9
+    virtual int RecentArrivalNode() const;                                                       // 10
+    virtual int RecentDepartureNode() const;                                                     // 11
+    virtual void HandleEndOfAnimation();                                                         // 12
+    virtual void HandleCause(short cause, CActor* other, const void* data);                      // 13
+    virtual void HandleTriggeredLinkEvent(unsigned char event, CActor* other);                   // 14
+    virtual void HandleFingeredActor(CActor* other);                                             // 15
+    virtual void HandleChangeInUpdateStatus(int isUpdated);                                      // 16
+    virtual void HandleChangeInRenderStatus(int isRendered);                                     // 17
+    virtual const char* ChooseActorTypeName(const char* name);                                   // 18
+    virtual const char* ChooseParticleName(const char* name);                                    // 19
+    virtual void HandleCarrierChange(CActor* from, CActor* to);                                  // 20
+    virtual int ShouldBeCarriedBy(const CActor& other, const CCollision& collision) const;       // 21
+    virtual CActor* CheckForSpecialCarrier() const;                                              // 22
+    virtual void HandlePassengerEmbarks(CActor* passenger);                                      // 23
+    virtual void HandlePassengerDisembarks(CActor* passenger);                                   // 24
+    virtual void SetPath(const CPath* path);                                                     // 25
+    virtual void SetPathFollower(CPathFollower* follower);                                       // 26
+    virtual void SetupPath(const CPath* path);                                                   // 27
+    virtual int CanFacilitateNavigationLink(const CActor& other, const CNavLink& link, int step) const;  // 28
+    virtual int CanCrossNavigationLink(const CNavLink& link, int step) const;                    // 29
+    virtual int ShouldCollideWith(const CActor& other) const;                                    // 30
+    virtual void HandleBeingCrushed(CActor* other);                                              // 31
+    virtual void HandleCrushingOther(CActor& other);                                             // 32
+    virtual void HandleCollisionToActor(CActor& other, CCollision& collision, CCollisionResponse& response);  // 33
+    virtual int HandleCollisionFromActor(CActor& other, const CCollision& collision);            // 34
+    virtual int HandleCollisionFromParticle(CParticle& particle, const CCollision& collision);   // 35
+    virtual void HandleEntryIntoRegion(CRegion& region);                                         // 36
+    virtual void HandleExitFromRegion(CRegion& region);                                          // 37
+    virtual void HandleEntryByActor(CActor& other);                                              // 38
+    virtual void HandleExitByActor(CActor& other);                                               // 39
+    virtual int HandleFailedStep(int tries, const CCollision& collision, vector3& movement);     // 40
+    virtual void HandleNudge(unsigned int nudge, float time);                                    // 41
+    virtual void fn_800D388C();                                                                  // 42
+    virtual void HandleHey(CActor& caller, CActor* other, const char* message, float range);     // 43
+    virtual float BounceBack(CActor& other, const CCollision& collision);                        // 44
+    virtual void LoadGeometry(const char* fileName, int waits);                                  // 45
+    virtual int ParseProperty(CTextFileParser& parser);                                          // 46
+    virtual void HandleBeingAddedToLevel();                                                      // 47
+    virtual void HandleBeingRemovedFromLevel();                                                  // 48
+    virtual void Setup();                                                                        // 49
+    virtual void Begin();                                                                        // 50
+    virtual void HandleMeshLoaded(CGeometry* geometry);                                          // 51
+    virtual void HandleAnimationsLoaded(CGeometry* geometry);                                    // 52
+    virtual void HandleAllResourcesLoaded(CGeometry* geometry);                                  // 53
+    virtual int HandleMessage(CActor* from, int message, const void* first, const void* second); // 54
+    virtual void End();                                                                          // 55
+    virtual void HandleTimer();                                                                  // 56
+    virtual void HandleTimerN(int number);                                                       // 57
+    virtual void GainHealth(float amount, int isLimited, const CCollision* collision);           // 58
+    virtual void HandleDamage(CDamageInfo& damage, int option);                                  // 59
+    virtual void HandleDeath();                                                                  // 60
+    virtual float Strength() const;                                                              // 61
+    virtual void SetStrength(float strength);                                                    // 62
+    virtual fcolor3 Color() const;                                                               // 63
+    virtual void SetColor(const fcolor3& color);                                                 // 64
+    virtual void TurnOn();                                                                       // 65
+    virtual void Reset();                                                                        // 66
+    virtual void TurnOff();                                                                      // 67
+    virtual int CanBePickedUp(const CActor& other) const;                                        // 68
+    virtual int CanPickUp(const CActor& other) const;                                            // 69
+    virtual void PickUp(CActor& other);                                                          // 70
+    virtual void HandlePickUp(CActor& other);                                                    // 71
+    virtual void HandleBeingPickedUp(CActor& other);                                             // 72
+    virtual void HandleNotBeingPickedUp(CActor& other);                                          // 73
+    virtual const CActorModeInfo* ModeTable() const;                                             // 74
+    virtual const CActorModeInfoList* ModeHierarchy() const;                                     // 75
+    virtual int SetMode(int id);                                                                 // 76
+    virtual int SetMode(const char* name);                                                       // 77
+    virtual int SetMode(int id, int option);                                                     // 78
+    virtual int SetMode(const char* name, int option);                                           // 79
+    virtual void HandleModeChange(const char* previousName);                                     // 80
+    virtual void GetAnimationTransitionInfo(int from, int to, CMesh::eBlendType& blend, float& duration, int& first, int& second) const;  // 81
+    virtual int fn_800D23A4() const;                                                             // 82
+    virtual void HandlePlayedSound(const CSoundInfo& sound, int, int count, int isEnabled);      // 83
+    virtual int GetInformationAboutSoundToBePlayed(unsigned int& kind, vector3& offset, const CSoundInfo& sound) const;  // 84
+    virtual int PlayAnyModeAnimation();                                                          // 85
+    virtual void ParticleFollowingRemove(CEmit* emitter);                                        // 86
+    virtual void HandleSpawnedActor(CActor& spawner);                                            // 87
+    virtual void HandleBeingSpawned(CActor& spawned);                                            // 88
+    virtual void HandleForceEvent(int event, CActor* other, const vector3& force);               // 89
+    virtual CActor* RootOwner() const;                                                           // 90
+    virtual ~CActor();                                                                           // 91
+    virtual vector3 fn_800D2370() const;                                                         // 92
+    virtual void HandlePortalCrossed(CPortal* portal, CActor* other);                            // 93
+    virtual void HandleImpendingPortalCrossing(CPortal* portal);                                 // 94
+    virtual char* Summarize(char* text, int size) const;                                         // 95
+    virtual void UpdateDuringPerformance(float time);                                            // 96
+    virtual void RecomputeMatrices(const matrix4* parent) const;                                 // 97
+
+    CActor();
+    CActor(const char* name, const char* className, const char* geometryFileName);
+
+    // Place, rotation and scale
+    vector3 WorldPosition(const vector3& position) const;
+    vector3 UnscaledWorldDirection(const vector3& direction) const;
+    void GetUnscaledWorldDirection(vector3& direction) const;
+    vector3 WorldDirection(const vector3& direction) const;
+    vector3 LocalPosition(const vector3& position) const;
+    const matrix4* Refresh() const;
+    void ForceRefresh();
+    void fn_800D2B60(float x, float y, float z);  // SetPosition of three numbers
+    void SetPosition(const vector3& position);
+    vector3 fn_800D2BEC() const;
+    void SetRotations(float x, float y, float z);
+    void SetRotations(const radian3& angles);
+    void SetOrientation(const radian3& angles);  // INFERRED: the name
+    void SetRotation(const quaternion& rotation);  // INFERRED: the name
+    void GetRotations(radian3* angles) const;
+    void ResetScale();
+    void SetScale(float x, float y, float z);
+    void SetScale(const vector3& scale);
+    const vector3* fn_800D22F4() const;
+    const vector3* fn_800D22FC() const;
+    const vector3* fn_800D2394() const;
+    vector3 ForwardInWorld() const;
+    vector3 BackwardInWorld() const;
+    vector3 RightwardInWorld() const;
+    vector3 LeftwardInWorld() const;
+    vector3 UpwardInWorld() const;
+    int IsFacing(const vector3& position) const;
+    float fn_800D55A0(const vector3& position) const;
+    float fn_800D55C8(float x, float z) const;
+    float fn_800D5650(const CActor& other) const;
+    float fn_800D5678(const vector3& position) const;
+    float fn_800D56A0(float x, float z) const;
+    float PitchTo(const vector3& position) const;
+    float fn_800D574C(const CActor& other) const;
+    float WorldPitchTo(const vector3& position) const;
+
+    // Settings and state
+    void SetActive(int isActive);
+    int fn_800D2358(int settings) const;
+    unsigned char fn_800D239C() const;
+    void AddPublicSetting(PublicSettingType setting);
+    void RemovePublicSetting(PublicSettingType setting);
+    void SetRendered(int isRendered);
+    void SetNeverUpdates(int never);
+    void SuppressParticles(int isSuppressed);
+    static int dynamic_cast_type_is_in_hierarchy(const dynamic_cast_info_type* type, const dynamic_cast_info_type* current);
+    const char* ClassName() const;
+    const char* GeometryFileName() const;
+
+    // Movement and collision
+    int Move(const vector3& movement, CCollision& collision, CCollisionResponse& response, CCollisionSubspace* subspace);
+    int Move(const vector3& movement, CCollisionSubspace* subspace, int flags);
+    void ClearShove();
+    void SetCollision(float radius, int isSphere);
+    void SetCollides(int collides);
+    void RefreshWorldSphere();
+    void RefreshCollisionGeometry();
+    void AddComplexCollisionGeometry();
+    void RemoveComplexCollisionGeometry();
+    int DetermineCollisionStatus(const CActor& from, const CActor& to, const CCollision& collision);
+    int GroundInfoIsActive() const;
+    int FindClosestBlockingCollisionFromSphere(CCollision& collision, const vector3& start, const vector3& movement, float radius) const;
+    int FindClosestBlockingCollisionFromSphere(CCollision& collision, const vector3& start, const vector3& movement, float radius,
+                                               unsigned int faces) const;
+    int ClosestPartWhichIntersectsSphere(vector3& hit, const vector3& center, float radius, unsigned int faces) const;
+
+    // The grids of the level
+    void SetGridPlacements();
+    void SetUpdateGridPlacement();
+    void SetRenderGridPlacement();
+    void RemoveRenderGridPlacement();
+    void RemoveUpdateGridPlacement();
+    void SetCollisionGridPlacement();
+    void fn_800D6450(int renderOrder);
+    void fn_800D6524();  // removes the actor from every grid
+
+    // The functions that Update calls, for the parts that the actor has
+    void AddUpdateFunction(int priority, UpdateFunction function);
+    static void UpdateHealth(CActor& actor, float time);
+    static void UpdateActorMode(CActor& actor, float time);
+    static void UpdateBehaviours(CActor& actor, float time);
+    static void UpdatePlatformBehaviour(CActor& actor, float time);
+    static void UpdateBouncer(CActor& actor, float time);
+    static void UpdateDamager(CActor& actor, float time);
+    static void UpdateTimeEvents(CActor& actor, float time);  // INFERRED: the name
+
+    // Parts
+    void AddTimers();
+    void AddPhysics();
+    void AddLinks();
+    void AddAssociates();
+    void AddSpecialties();
+    void AddFloatingPhysics();
+    void AddTumblingPhysics();
+    void AddDrawInfo();
+    void AddHealthInfo();
+    void fn_800D19F8();  // adds m_mode
+    CActorHealth* fn_800D231C();
+    CActorAssociates* AddAssociatesIntermediate();  // m_associates, added if it is missing
+    CActorSpecialties* fn_800D23E8();
+    void SetDefaultHistory(unsigned int item);  // INFERRED: the name
+    void SetGravityEffect(float gravity);
+    int IsDamagedByKind(int kind) const;
+    void SetTrackingId(const void* id);
+    void fn_800D6C58(float distance);  // sets m_normalDrawDistance
+    float Alpha() const;
+    void SetAlpha(float alpha);
+    void SetTimer(float time);
+    void fn_800D41E4();  // sends the event 26 (Hold)
+    void HandleRelease();
+    int LoadSound(const CSoundInfo& sound, int option);
+    void fn_800D6F80();  // deletes m_sounds
+
+    // Geometry and animation
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+    void UnloadGeometry();
+    int ResourcesAreLoaded() const;
+    void fn_800D18A0(CGeometry* geometry);  // sets m_geometry
+    const vector3* Bounds() const;
+    void CreateMeshHotPoints();
+    void CreateAnimationTransitions();
+    void LoadMorphExpressions();
+    void SetAnimationMultiplier(float multiplier);  // INFERRED: the name
+    float AnimationMultiplier() const;
+    int MaterialIndex(const char* name) const;
+    void SetMaterialVisibility(int material, float visibility);
+    void SetMaterialPlayAndHoldAtFrame(int material, int frame);
+    CMesh* Mesh();
+    const CMesh* Mesh() const;
+    const void* Skeleton() const;
+    void* GetCurrentAnimationFile();
+    float PreviousAnimationTime() const;
+    float CurrentAnimationTime() const;
+    float PreviousActorTime() const;
+    float CurrentActorTime() const;
+    int ProcessingAnimationTimeLinks() const;
+
+    // Modes
+    void ResetModeInfo();
+    const char* ModeName() const;
+    int HasAnyModeFlags(int flags) const;
+    void SetModeUpdated(int isUpdated);
+    void SetModeIsManaged(int isManaged);
+    void SetModeTaskList(const ModeTask* tasks);
+    const CActorModeInfo* ModeInfo(int id) const;
+    const CActorModeInfo* ModeInfo(const char* name) const;
+
+    // Parents, children and passengers
+    void AttachChild(CActor* child);
+    void AttachAdministrativeChild(CActor* child);
+    void DetachChild(CActor* child);
+    void AddChild(CActor* child);
+    void fn_800D29F4(CActor* child);  // removes a child
+    CActor* fn_800D2A54(unsigned int index);  // a child
+    void SetCarrier(CActor* carrier);
+    void AddPassenger(CActor* passenger);
+    void RemovePassenger(CActor* passenger);
+    void RemoveAllPassengers();
+    CBehaviours* SetBehaviours();
+    CBehaviour* AddBehaviour(CBehaviour* behaviour, int starts);
+    void HoldCounter(int counter);
+    void ReleaseCounter(int counter);
+
+    // Machines
+    CActor* DrivingMachinePart() const;
+    int DrivenMachinePartCount() const;
+    CActor* DrivenMachinePart(int index) const;
+    void AddDrivenMachinePart(CMachineConnection* part);
+    CMachineConnection* FindMachineConnection(CActor* actor) const;
+    int RemoveDrivenMachinePart(CActor* actor);
+    int ChannelConnectionCount() const;
+    CMachineConnection* ChannelConnection(int index);
+    void RemoveChannelConnection(int index);
+    int HasChannelConnectionThatDrives(const CActor* actor) const;
+    int ChannelDriverCount() const;
+    CActor* ChannelDriver(int index) const;
+    void RemoveChannelDriver(const CActor* driver);
+    int fn_800D5490(CMachineConnection* connection);
+
+    // Joystick
+    int JoystickIsActive() const;
+    int JoysticksAreActive() const;
+    int InUseJoysticksAreActive() const;
+    int LastJoystickId() const;
+
+    void EndFollowingParticles();
+    CActor* SpawnActor(const char* className, const char* name, const vector3* localOffset, const vector3* worldOffset);
+
+    // Tests that the functions of the class share. INFERRED: the names. The compiled code tells the spellings apart: a test
+    // that ends in 1 or 0 is not the same as a plain comparison.
+    int HasKind(unsigned int kind) const {
+        if (!(m_kinds & kind)) return 0;
+        return 1;
+    }
+    int HasSetting(unsigned int setting) const {
+        if (!(m_settings & setting)) return 0;
+        return 1;
+    }
+    int HasPrivateSetting(unsigned int setting) const { return (m_privateSettings & setting) ? 1 : 0; }
+    int HasSpecialties() const { return m_specialties.IsSet(); }
+
+    static const vector3 m_ZeroVector;
+
+    // 40
+    unsigned char m_renderOrder;         // 40: a change moves the actor in the render grid
+    unsigned char m_updateOrder;         // 41
+    unsigned short m_updateIndex;        // 42
+    unsigned short m_renderIndex;        // 44
+    unsigned char m_isActive;            // 46: SetActive
+    char unknown47;
+    unsigned char m_hasEnded;            // 48: End
+    unsigned char m_isOn;                // 49: TurnOn
+    mutable unsigned char m_oldParts;    // 50: MatrixPart; what changed since the matrices were computed
+    char unknown51;
+    unsigned int m_kinds;                // 52: Kind
+    float unknown56;                     // 56: property "a_fl"
+    int unknown60;
+    unsigned int m_settings;             // 64: PublicSettingType
+    unsigned int m_privateSettings;      // 68
+    vector3 m_position;                  // 72
+    float m_radius;                      // 84: SetCollision, RefreshWorldSphere
+    CLevel* m_level;                     // 88
+    float m_updateDistance;              // 92: property "au_d"
+    float m_normalDrawDistance;          // 96: property "a_ndd"
+    float m_maximumDrawDistance;         // 100: property "a_mdd"
+    unsigned char unknown104;
+    unsigned char unknown105;
+    mutable unsigned char m_matrixParts; // 106: MatrixPart; the parts that are not the default
+    unsigned char m_gridNumber;          // 107
+    unsigned char m_animationHasEnded;   // 108
+    unsigned char unknown109;
+    unsigned char m_isNudged;            // 110: HandleNudge
+    unsigned char unknown111;
+    unsigned char unknown112;
+    unsigned char m_particlesAreSuppressed;  // 113: SuppressParticles
+    unsigned char m_rotationIsRelative;  // 114: property "RelRot"
+    unsigned char unknown115;
+    const char* m_name;                  // 116: property "Name"; an x_std::string
+    const char* m_className;             // 120: ClassName; an x_std::string
+    CActor* m_parent;                    // 124
+    CActor* m_administrativeParent;      // 128: AttachAdministrativeChild
+    CActorSiblings m_children;           // 132
+    CGeometry* m_geometry;               // 144
+    vector3 m_scale;                     // 148: property "Scale"
+    const char* m_geometryFileName;      // 160: GeometryFileName; an x_std::string
+    OwnedPtr<CCollisionGeometry> m_collision;  // 164
+    vector3 m_startPosition;             // 168
+    vector3 m_startAngles;               // 180
+    float m_height;                      // 192
+    vector3 m_lastPosition;              // 196
+    vector3 m_lastVelocity;              // 208
+    vector3 unknown220;
+    radian3 m_orientation;               // 232: turned after the rotation
+    CSchizoRotation m_rotation;          // 244: property "QRot"
+    CBasicPhysics* m_physics;            // 276: AddPhysics
+    OwnedPtr<CFloatingPhysics> m_floatingPhysics;  // 280: AddFloatingPhysics
+    vector3 m_movement;                  // 284: for the next update
+    vector3 m_shove;                     // 296: ClearShove
+    ActorRef m_shovedBy;                 // 308
+    void* m_angularPhysics;              // 320: CAngularPhysics
+    OwnedPtr<CActorMode> m_mode;         // 324
+    // The alignment gives the class its size of 616 bytes (Make): 4 bytes after the method table are never used.
+    mutable matrix4 m_objectToWorld __attribute__((aligned(8)));  // 328: SetObjectToWorld
+    mutable matrix4 m_worldToObject;     // 392
+    CActor* m_nextOfSameName;            // 456
+    int unknown460;
+    float unknown464;
+    int m_id;                            // 468: property "Id"
+    OwnedPtr<CLinks> m_links;            // 472: AddLinks
+    void* m_pendingLinkEvents;           // 476: CPendingLinkEvents
+    void* m_rechargingLinkCauses;        // 480: CRechargingLinkCauses
+    OwnedPtr<CActorDrawInfo> m_drawInfo; // 484: AddDrawInfo
+    int m_updateInfo[3];                 // 488: CActorUpdateInfo
+    void* m_motion;                      // 500: CActorMotion
+    OwnedPtr<CSounds> m_sounds;          // 504: LoadSound
+    const CActorTypeInfo* m_typeInfo;    // 508: SetActorTypeInfo
+    OwnedPtr<CActorHealth> m_health;     // 512: AddHealthInfo
+    OwnedPtr<CActorTimers> m_timers;     // 516: AddTimers
+    OwnedPtr<CActorAssociates> m_associates;    // 520: AddAssociates
+    OwnedPtr<CActorSpecialties> m_specialties;  // 524: AddSpecialties
+    int m_animationLoops;                // 528: AnimationLoopNumber
+    OwnedPtr<CActorChannelConnections> m_connections;  // 532
+    OwnedPtr<CTimeEvents> m_timeEvents;  // 536
+    unsigned int m_collidesWith;         // 540: the kinds of other actors
+    unsigned int m_ignores;              // 544
+    unsigned int m_alsoIgnores;          // 548
+    CActorJoystickInfo* m_joystick;      // 552
+    const void* m_collisionPlace;        // 556: SetCollisionGridPlacement
+    const void* m_renderPlace;           // 560: SetRenderGridPlacement
+    const void* m_updatePlace;           // 564: SetUpdateGridPlacement
+    int unknown568;
+    VectorOf<UpdateEntry> m_updateFunctions;  // 572: AddUpdateFunction
+    int m_followingParticles[5];         // 588: a list; AddFollowingParticle
+    // 608: table of virtual functions
+};
+
+class CLevel {
+public:
+    void SpawnActor(CActor* actor, CActor* parent);
+    CActor* SpawnActor(const void* trackingId, const char* className, const char* name, const vector3& position, CActor* parent);
+    void RemoveActor(CActor* actor);
+    void EndActor(CActor* actor);
+
+    char unknown0[28];
+    void* m_collisionGrids;  // 28: CActorCollisionGrids
+    void* m_updateGrids;     // 32: CActorUpdateGrids
+    void* m_renderGrids;     // 36: CActorRenderGrids
+    char unknown40[352];
+    int m_frame;             // 392
+    char unknown396[12];
+    CActor* m_worldActor;    // 408
+    char unknown412[24];
+    const CCollision* m_collision;  // 436: that is handled now
+    char unknown440[500];
+    CActor* m_referee;       // 940: CMiniGameReferee
+};
+
+// The layout, checked by the compiler
+#define ACTOR_OFFSET(member, offset) \
+    typedef char CActor_##member##_is_at_##offset[(unsigned int)&reinterpret_cast<CActor*>(0)->member == offset ? 1 : -1]
+#ifdef TARGET_GC
+typedef char CActor_has_616_bytes[sizeof(CActor) == 616 ? 1 : -1];
+ACTOR_OFFSET(m_renderOrder, 40);
+ACTOR_OFFSET(m_position, 72);
+ACTOR_OFFSET(m_name, 116);
+ACTOR_OFFSET(m_children, 132);
+ACTOR_OFFSET(m_collision, 164);
+ACTOR_OFFSET(m_rotation, 244);
+ACTOR_OFFSET(m_mode, 324);
+ACTOR_OFFSET(m_links, 472);
+ACTOR_OFFSET(m_typeInfo, 508);
+ACTOR_OFFSET(m_specialties, 524);
+ACTOR_OFFSET(m_joystick, 552);
+ACTOR_OFFSET(m_followingParticles, 588);
+#endif
+#undef ACTOR_OFFSET
+
+#endif

@@ -8,6 +8,7 @@ python3 -m unittest discover -s tests
 
 - `test_verify_unit.py`: branch-relocation cases for `tools/verify_unit.py`.
 - `test_symfix_rounds.py`: two spellings of one function in an object (`tools/symfix.py`).
+- `test_pair_methods.py`: retail symbols for the methods of shared classes (`tools/names/pair_methods.py`), and a compile without an object is an error (`tools/wibo`).
 - `test_dashboard_history.py`: snapshots of the History tab (`tools/dashboard_history.py`).
 - `test_readme_images.py`: pictures of README.md (`tools/readme_images.py`).
 - `test_tracked_files.py`: no links and no local-only folders in Git.

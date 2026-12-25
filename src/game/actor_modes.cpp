@@ -1,157 +1,112 @@
-extern "C" const char lbl_80267608[];
-// Actor mode state, transitions and lookup.
-struct ModeEntry {
-    int id;
-    const char* name;
-    char field8[16];
-    unsigned flags;
-    int field1C;
-    int has(int mask) const {
-        if (!(flags & mask)) return 0;
-        return 1;
-    }
-};
-struct ModeTable {
-    ModeEntry* entries;
-    ModeTable* next;
-};
-struct ModeState {
-    char field0[8];
-    ModeEntry* current;
-    char fieldC[8];
-    int first, second, enabled, option;
-    const char* name() const { if (current) return current->name; return lbl_80267608; }
-    int has(int mask) const {
-        if (current) return current->has(mask);
-        return 0;
-    }
-};
-struct ModeMethods {
-    char field0[592];
-    short entriesOffset, field252;
-    ModeEntry* (*entries)(void*);
-    short tablesOffset, field25A;
-    ModeTable* (*tables)(void*);
-    char field260[16];
-    short setOffset, field272;
-    int (*set)(void*, int, int);
-    short changeOffset, field27A;
-    int (*change)(void*, int, int);
-};
-struct ModeActor {
-    char field0[324];
-    ModeState* mode;
-    char field148[280];
-    ModeMethods* methods;
-    int hasMode() const { return mode ? 1 : 0; }
-};
+// CActor: the current mode (what the actor is doing) and the tables of its modes.
+#include "game/actor.hpp"
 
-extern "C" {
+extern const char lbl_80267608[];  // ""
+extern "C" int x_stricmp__FPCcT0(const char*, const char*);
 
-void Reset__10CActorModeFv(ModeState*);
-void fn_800D19F8(ModeActor*);
-int x_stricmp__FPCcT0(const char*, const char*);
-ModeEntry* ModeInfo__6CActorCFPCc(ModeActor*, const char*);
-
-void ResetModeInfo__6CActorFv(ModeActor* a) {
-    if (a->hasMode()) Reset__10CActorModeFv(a->mode);
+inline const char* CActorMode::Name() const {
+    if (m_info) return m_info->m_name;
+    return lbl_80267608;
 }
 
-const char* ModeName__6CActorCFv(const ModeActor* a) {
+void CActor::ResetModeInfo() {
+    if (m_mode.IsSet()) m_mode->Reset();
+}
+
+const char* CActor::ModeName() const {
     const char* name;
-    if (a->mode) name = a->mode->name();
+    if (m_mode.Get()) name = m_mode->Name();
     else name = lbl_80267608;
     return name;
 }
 
-int HasAnyModeFlags__6CActorCFi(const ModeActor* a, int mask) {
-    if (a->mode) return a->mode->has(mask);
+int CActor::HasAnyModeFlags(int flags) const {
+    if (m_mode.Get()) return m_mode->HasFlag(flags);
     return 0;
 }
 
-void SetModeUpdated__6CActorFi(ModeActor* a, int enabled) {
-    ModeState* mode = a->mode;
+void CActor::SetModeUpdated(int isUpdated) {
+    CActorMode* mode = m_mode.Get();
     if (!mode) {
-        if (enabled) return;
-        fn_800D19F8(a);
-        mode = a->mode;
+        if (isUpdated) return;
+        fn_800D19F8();
+        mode = m_mode.Get();
     }
-    mode->enabled = enabled;
+    mode->m_isUpdated = isUpdated;
 }
 
-void SetModeIsManaged__6CActorFi(ModeActor* a, int option) {
-    ModeState* mode = a->mode;
+void CActor::SetModeIsManaged(int isManaged) {
+    CActorMode* mode = m_mode.Get();
     if (!mode) {
-        if (option) return;
-        fn_800D19F8(a);
-        mode = a->mode;
+        if (isManaged) return;
+        fn_800D19F8();
+        mode = m_mode.Get();
     }
-    mode->option = option;
+    mode->m_isManaged = isManaged;
 }
 
-void SetModeTaskList__6CActorFPCPFR6CActor_i(ModeActor* a, int id) {
-    a->mode->first = id;
-    a->mode->second = id;
+void CActor::SetModeTaskList(const ModeTask* tasks) {
+    m_mode->m_firstTask = tasks;
+    m_mode->m_task = tasks;
 }
 
-int SetMode__6CActorFi(ModeActor* a, int id) {
-    return a->methods->set(reinterpret_cast<char*>(a) + a->methods->setOffset, id, 0);
+int CActor::SetMode(int id) {
+    return SetMode(id, 0);
 }
 
-int SetMode__6CActorFPCc(ModeActor* a, int id) {
-    return a->methods->change(reinterpret_cast<char*>(a) + a->methods->changeOffset, id, 0);
+int CActor::SetMode(const char* name) {
+    return SetMode(name, 0);
 }
 
-int SetMode__6CActorFPCci(ModeActor* a, const char* name, int option) {
+int CActor::SetMode(const char* name, int option) {
     int result = 0;
     if (name) {
-        ModeEntry* entry = ModeInfo__6CActorCFPCc(a, name);
-        if (entry) result = a->methods->set(reinterpret_cast<char*>(a) + a->methods->setOffset, entry->id, option);
+        const CActorModeInfo* info = ModeInfo(name);
+        if (info) result = SetMode(info->m_id, option);
     }
     return result;
 }
 
-ModeEntry* ModeInfo__6CActorCFi(ModeActor* a, int id) {
-    ModeEntry* result = 0;
-    ModeTable* table = a->methods->tables(reinterpret_cast<char*>(a) + a->methods->tablesOffset);
-    ModeEntry* entry;
-    if (!table) entry = a->methods->entries(reinterpret_cast<char*>(a) + a->methods->entriesOffset);
-    else entry = table->entries;
-    while (!result && (entry || table)) {
-        if (!entry->id) {
-            entry = 0;
-            if (table) {
-                table = table->next;
-                if (table) entry = table->entries;
+const CActorModeInfo* CActor::ModeInfo(int id) const {
+    const CActorModeInfo* result = 0;
+    const CActorModeInfoList* list = ModeHierarchy();
+    const CActorModeInfo* info;
+    if (!list) info = ModeTable();
+    else info = list->m_infos;
+    while (!result && (info || list)) {
+        if (!info->m_id) {
+            info = 0;
+            if (list) {
+                list = list->m_next;
+                if (list) info = list->m_infos;
             }
         } else {
-            if (entry->id == id) result = entry;
-            ++entry;
+            if (info->m_id == id) result = info;
+            ++info;
         }
     }
-    if (result && result->has(1)) result = 0;
+    if (result && result->HasFlag(1)) result = 0;
     return result;
 }
 
-ModeEntry* ModeInfo__6CActorCFPCc(ModeActor* a, const char* name) {
-    ModeEntry* result = 0;
-    ModeTable* table = a->methods->tables(reinterpret_cast<char*>(a) + a->methods->tablesOffset);
-    ModeEntry* entry;
-    if (!table) entry = a->methods->entries(reinterpret_cast<char*>(a) + a->methods->entriesOffset);
-    else entry = table->entries;
-    while (!result && (entry || table)) {
-        if (!entry->id) {
-            entry = 0;
-            if (table) {
-                table = table->next;
-                if (table) entry = table->entries;
+const CActorModeInfo* CActor::ModeInfo(const char* name) const {
+    const CActorModeInfo* result = 0;
+    const CActorModeInfoList* list = ModeHierarchy();
+    const CActorModeInfo* info;
+    if (!list) info = ModeTable();
+    else info = list->m_infos;
+    while (!result && (info || list)) {
+        if (!info->m_id) {
+            info = 0;
+            if (list) {
+                list = list->m_next;
+                if (list) info = list->m_infos;
             }
         } else {
-            if (!x_stricmp__FPCcT0(entry->name, name)) result = entry;
-            ++entry;
+            if (!x_stricmp__FPCcT0(info->m_name, name)) result = info;
+            ++info;
         }
     }
-    if (result && result->has(1)) result = 0;
+    if (result && result->HasFlag(1)) result = 0;
     return result;
-}
 }

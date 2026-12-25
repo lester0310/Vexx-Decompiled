@@ -1,8 +1,11 @@
 // Water actor, 0x800EF35C - 0x800EF804.
+#include "game/actor.hpp"
+
 struct Matrix4;
 struct AnimationData { int id, first, last; float speed; int mode; float blend; int flags; };
 struct Geometry;
-struct Mesh {
+// The method table of CMesh, as far as this file needs it
+struct MeshMethods {
     char field0[88];
     virtual void destroy();
     virtual void update(float seconds, float* from, float* to);
@@ -31,98 +34,49 @@ struct Mesh {
     virtual void forceMaterial(int material);
     virtual int material();
 };
-extern "C" {
-void Unload__11CMeshLoaderFP5CMesh(Mesh*);
-}
-struct Vector3 { float x, y, z; Vector3() {} Vector3(float a, float b, float c) : x(a), y(b), z(c) {} void set(float a, float b, float c) { x = a; y = b; z = c; } void clear() { x = y = z = 0.0f; } void add(const Vector3& v, float s) { set(x + v.x * s, y + v.y * s, z + v.z * s); } void add(const Vector3& v) { set(x + v.x, y + v.y, z + v.z); } };
-struct Parser;
-struct GeometryHolder { void* field0; Mesh* mesh; };
-struct ActorPhysics { char field0[28]; Vector3 velocity;  void setVelocity(const Vector3& value) { velocity = value; } };
-struct ActorPassengers { char field0[32]; int count; };
-struct Actor {
-    char field0[41];
-    signed char order;
-    char field2A[8];
-    unsigned char matrixDirty;
-    unsigned options;
-    char field38[16];
-    Vector3 position;
-    int field54;
-    struct ActorLevel* level;
-    char field5C[24];
-    const char* name;
-    int field78;
-    Actor* parent;
-    char field80[16];
-    GeometryHolder* geometry;
-    Vector3 size;
-    char fieldA0[116];
-    ActorPhysics* physics;
-    int field118;
-    Vector3 delta;
-    char field128[96];
-    float world[16];
-    char field1C8[64];
-    ActorPassengers* passengers;
-    char field20C[84];
-    const void* methods;
-    inline void setVelocity(const Vector3& value);
-    void setDelta(const Vector3& value) { delta = value; }
-    int passengerCount() const { int count = 0; if (passengers) count = passengers->count; return count; }
-    inline void refreshMatrix();
-};
-struct WaterActor : Actor {
-    int field264;
-    Mesh* mesh;
-    float field26C, field270, field274;
-    int field278;
-    unsigned field27C;
-};
-extern "C" {
-Actor* __ct__6CActorFPCcPCcPCc_800BA2D4(Actor*, const char*, const char*, const char*);
-void __dt__6CActorFv(Actor*, int);
-void SetCollision__6CActorFfi(Actor*, float, int);
-void SetCollides__6CActorFi(Actor*, int);
-void Setup__6CActorFv(Actor*);
-int ParseProperty__6CActorFR15CTextFileParser(Actor*, Parser*);
-int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const void*);
-void* __nw__FUi(unsigned);
-extern const char lbl_802AE000[], lbl_802AE318[], lbl_802AE9B8[], lbl_802AECD0[];
-extern char lbl_802A6330[];
-}
-struct MatrixData { float rows[4][4]; };
-extern "C" {
-Mesh* Mesh__6CActorFv(void*);
-Mesh* CreateWater__11CMeshLoaderFv();
-void ReplaceMesh__9CGeometryFP5CMesh(Geometry*, Mesh*);
-const MatrixData* Refresh__6CActorCFv(void*);
-}
-struct ActorMethodsAt608 {
-    char field0[608];
+// Slots 49 and 50 of the method table of the water mesh. INFERRED: the names.
 #define UNUSED16(a) UNUSED4(a##w) UNUSED4(a##x) UNUSED4(a##y) UNUSED4(a##z)
-    UNUSED16(a) UNUSED16(b) UNUSED16(c) UNUSED4(d) virtual void d4(); virtual void d5();
-    virtual void finish();
-    UNUSED16(e) UNUSED16(f) UNUSED4(g) UNUSED4(h) virtual void h4();
-    virtual void refresh(const MatrixData* parent);
+struct WaterMesh { char field0[88]; UNUSED16(a) UNUSED16(b) UNUSED16(c) virtual void create(CActor* owner, int columns, int rows); virtual void setMaterial(int material);
+    virtual void c1(); virtual void c2(); virtual void disturb(const vector3& point, float strength); };
+struct CProperty { const char* name; int type; int offset; const float* scale; };
+class CTextFileParser {
+public:
+    int GetProperty(void* object, const CProperty* properties);
 };
-struct WaterMesh { char field0[88]; UNUSED16(a) UNUSED16(b) UNUSED16(c) virtual void create(Actor* owner, int columns, int rows); virtual void setMaterial(int material);
-    virtual void c1(); virtual void c2(); virtual void disturb(const Vector3& point, float strength); };
-struct Contact { char field0[24]; Vector3 point; };
-inline void Actor::refreshMatrix() {
-    if (matrixDirty) {
-        ((ActorMethodsAt608*)this)->refresh(parent ? Refresh__6CActorCFv(parent) : 0);
-        matrixDirty = 0;
-    }
-}
+class CMeshLoader {
+public:
+    static CMesh* CreateWater();
+    static void Unload(CMesh* mesh);
+};
+
+// A surface of water. Property names are from the property table below.
+class CWaterActor : public CActor {
+public:
+    CWaterActor(const char* name, const char* className, const char* geometryFileName);
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    virtual const dynamic_cast_info_type* fn_800D221C() const;  // fn_800EF664
+    virtual void Setup();
+    virtual int HandleCollisionFromActor(CActor& other, const CCollision& collision);
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual ~CWaterActor();
+
+    CMesh* m_originalMesh;       // 616: the mesh that the water replaces
+    float m_viscosity;           // 620
+    float m_dampening;           // 624
+    float m_perturbation;        // 628
+    int m_initialRipple;         // 632
+    unsigned int m_tesselation;  // 636
+};
+
 extern "C" {
-Actor* __ct__11CWaterActorFPCcPCcPCc(WaterActor* self, const char* name, const char* a, const char* b);
+extern const CActor::dynamic_cast_info_type lbl_802A6330;
 
 // Strings of the inline functions in x_debug.hpp.
 extern const char lbl_8026A1B8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_8026A1E4[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_8026A200[] = "";
 extern const char lbl_8026A204[] = "Filename not saved in release builds.";
-struct CProperty { const char* name; int type; int offset; const float* scale; };
 extern const CProperty lbl_8026A270[] = {
     {"Tesselation", 4, 0x27C, 0},
     {"Viscosity", 13, 0x26C, 0},
@@ -132,86 +86,87 @@ extern const CProperty lbl_8026A270[] = {
     {0, 0, 0, 0},
 };
 
-// 0x800EF35C CWaterActor::Setup
-void Setup__11CWaterActorFv(WaterActor* self) {
-    Setup__6CActorFv(self);
-    if (Mesh__6CActorFv(self)) {
-        Mesh* water = CreateWater__11CMeshLoaderFv();
+}
+
+void CWaterActor::Setup() {
+    CActor::Setup();
+    if (Mesh()) {
+        CMesh* water = CMeshLoader::CreateWater();
         if (water) {
-            if (self->size.z > self->size.x) ((WaterMesh*)water)->create(self, (int)(self->field27C * self->size.x / self->size.z + 0.5f), self->field27C);
-            else ((WaterMesh*)water)->create(self, self->field27C, (int)(self->field27C * self->size.z / self->size.x + 0.5f));
-            self->mesh = Mesh__6CActorFv(self);
-            ((WaterMesh*)water)->setMaterial(self->mesh->materialIndex(0));
-            ReplaceMesh__9CGeometryFP5CMesh((Geometry*)self->geometry, water);
+            if (m_scale.z > m_scale.x) ((WaterMesh*)water)->create(this, (int)(m_tesselation * m_scale.x / m_scale.z + 0.5f), m_tesselation);
+            else ((WaterMesh*)water)->create(this, m_tesselation, (int)(m_tesselation * m_scale.z / m_scale.x + 0.5f));
+            m_originalMesh = Mesh();
+            ((WaterMesh*)water)->setMaterial(((MeshMethods*)m_originalMesh)->materialIndex(0));
+            m_geometry->ReplaceMesh(water);
         }
-        SetCollides__6CActorFi(self, 0);
-    } else SetCollides__6CActorFi(self, 0);
+        SetCollides(0);
+    } else SetCollides(0);
 }
 
 // String of the inline functions that wait for a resource.
-extern const char lbl_8026A2DC[] = "Blocking on an async load for CRC=%x.\n";
+extern "C" const char lbl_8026A2DC[] = "Blocking on an async load for CRC=%x.\n";
 
-// 0x800EF4FC HandleCollisionFromActor__11CWaterActorFR6CActorRC10CCollision
-static inline void transform(const float* m, const Vector3* from, Vector3* to, int count) {
+static inline void transform(const float* m, const vector3* from, vector3* to, int count) {
     float m00 = m[0], m10 = m[4], m20 = m[8], m30 = m[12];
     float m01 = m[1], m11 = m[5], m21 = m[9], m31 = m[13];
     float m02 = m[2], m12 = m[6], m22 = m[10], m32 = m[14];
     for (int i = 0; i < count; ++i) {
-        const Vector3& v = from[i];
+        const vector3& v = from[i];
         float x = v.x, y = v.y, z = v.z;
         float a = m00 * x + m10 * y + m20 * z + m30;
         float b = m01 * x + m11 * y + m21 * z + m31;
         float c = m02 * x + m12 * y + m22 * z + m32;
-        to[i].set(a, b, c);
+        to[i].Set(a, b, c);
     }
 }
-int HandleCollisionFromActor__11CWaterActorFR6CActorRC10CCollision(WaterActor* self, int, const Contact* contact) {
-    Mesh* mesh = Mesh__6CActorFv(self);
-    if (mesh && *(int*)mesh->field0 == 3) {
-        Vector3 point;
-        self->refreshMatrix();
-        const Vector3* from = &contact->point;
-        transform(self->world, from, &point, 1);
-        ((WaterMesh*)mesh)->disturb(point, self->field274);
+
+static inline const matrix4& WorldToObjectOf(const CActor* actor) {
+    if (actor->m_oldParts) {
+        actor->RecomputeMatrices(actor->m_parent ? actor->m_parent->Refresh() : 0);
+        actor->m_oldParts = 0;
+    }
+    return actor->m_worldToObject;
+}
+
+int CWaterActor::HandleCollisionFromActor(CActor&, const CCollision& collision) {
+    CMesh* mesh = Mesh();
+    if (mesh && mesh->m_kind == 3) {
+        vector3 point;
+        const float* matrix = WorldToObjectOf(this).M[0];
+        const vector3* from = &collision.m_touchPoint;
+        transform(matrix, from, &point, 1);
+        ((WaterMesh*)mesh)->disturb(point, m_perturbation);
     }
     return 0;
 }
 
-// 0x800EF664 fn_800EF664
-char* fn_800EF664() { return lbl_802A6330; }
+// CWaterActor::fn_800D221C, slot 1 of the method table. It stays a plain function: the compiler puts the method table into the
+// unit that defines the first virtual function, and retail has the table in another place.
+extern "C" const CActor::dynamic_cast_info_type* fn_800EF664() { return &lbl_802A6330; }
 
-// 0x800EF670 CWaterActor::Make
-Actor* Make__11CWaterActorFPCcPCcPCc(const char* name, const char* a, const char* b) {
-    return __ct__11CWaterActorFPCcPCcPCc((WaterActor*)__nw__FUi(640), name, a, b);
+CActor* CWaterActor::Make(const char* name, const char* className, const char* geometryFileName) {
+    return new CWaterActor(name, className, geometryFileName);
 }
 
-// 0x800EF6B8 CWaterActor::CWaterActor
-Actor* __ct__11CWaterActorFPCcPCcPCc(WaterActor* self, const char* name, const char* a, const char* b) {
-    __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, a, b);
-    self->methods = lbl_802AECD0;
-    self->mesh = 0;
-    self->field27C = 0;
-    self->field26C = 0.0f;
-    self->field270 = 0.0f;
-    self->field278 = 0;
-    self->field274 = 0.0f;
-    SetCollision__6CActorFfi(self, 0.0f, 0);
-    SetCollides__6CActorFi(self, 0);
-    return self;
+CWaterActor::CWaterActor(const char* name, const char* className, const char* geometryFileName)
+    : CActor(name, className, geometryFileName) {
+    m_originalMesh = 0;
+    m_tesselation = 0;
+    m_viscosity = 0.0f;
+    m_dampening = 0.0f;
+    m_initialRipple = 0;
+    m_perturbation = 0.0f;
+    SetCollision(0.0f, 0);
+    SetCollides(0);
 }
 
-// 0x800EF734 CWaterActor::~CWaterActor
-void __dt__11CWaterActorFv(WaterActor* self, int flags) {
-    self->methods = lbl_802AECD0;
-    if (self->mesh) {
-        Unload__11CMeshLoaderFP5CMesh(self->geometry->mesh);
-        ReplaceMesh__9CGeometryFP5CMesh((Geometry*)self->geometry, self->mesh);
+CWaterActor::~CWaterActor() {
+    if (m_originalMesh) {
+        CMeshLoader::Unload(m_geometry->m_mesh);
+        m_geometry->ReplaceMesh(m_originalMesh);
     }
-    __dt__6CActorFv(self, flags);
 }
 
-// 0x800EF79C CWaterActor::ParseProperty
-bool ParseProperty__11CWaterActorFR15CTextFileParser(WaterActor* self, Parser* parser) {
-    return GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026A270) || ParseProperty__6CActorFR15CTextFileParser(self, parser);
-}
+int CWaterActor::ParseProperty(CTextFileParser& parser) {
+    return parser.GetProperty(this, lbl_8026A270) || CActor::ParseProperty(parser);
 }

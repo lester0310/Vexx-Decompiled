@@ -8,6 +8,8 @@
 # 1. If the tool is `<prodg>/ngccc.exe` and a native v1.79 front end exists in
 #    `<prodg>-v1.79/`, the compile is routed through tools/prodg_compile.py.
 # 2. Otherwise the downloaded wibo binary runs as normal.
+#    The object is removed first and must exist afterwards: when the assembler stops
+#    without a message, ngccc still reports success and would leave the old object.
 # 3. After a successful compile, per-object symbol fixups from
 #    tools/sym_fixups.json are applied (safe identifiers -> retail spellings).
 
@@ -25,8 +27,15 @@ if [ "$BIN" -ef "$0" ]; then
     exit 1
 fi
 
+object=""
 case "$1" in
     */ngccc.exe)
+        prev=""
+        for a in "$@"; do
+            if [ "$prev" = "-o" ]; then object="$a"; fi
+            prev="$a"
+        done
+        [ -n "$object" ] && rm -f "$object"
         PRODG="$(dirname "$1")"
         NATIVE="$PRODG-v1.79"
         if [ -x "$NATIVE/cc1plus" ]; then
@@ -44,6 +53,10 @@ case "$1" in
         ;;
 esac
 [ "$rc" -ne 0 ] && exit "$rc"
+if [ -n "$object" ] && [ ! -e "$object" ]; then
+    echo "wibo: the compiler reported success but wrote no $object" >&2
+    exit 1
+fi
 
 out=""
 prev=""

@@ -1,203 +1,125 @@
-// Actor update registration, callbacks and state notifications.
-struct UpdateActor;
-typedef void (*ActorCallback)(UpdateActor&, float);
-struct UpdateEntry {
-    int priority;
-    ActorCallback callback;
-};
-struct UpdateList {
-    UpdateEntry* first() { return begin; }
-    UpdateEntry* last() { return end; }
-    int allocator;
-    UpdateEntry *begin, *end, *limit;
-};
-struct ActorUpdateMethods {
-    char field0[24];
-    short updateOffset, field1A;
-    void (*update)(void*, float);
-    char field20[72];
-    short eventOffset, field6A;
-    void (*event)(void*, int, int, int*);
-};
-struct ActorHealthState { char field0[24]; float timer; };
-struct ActorUpdateState { char field0[28]; int enabled; };
-struct BouncerState { char field0[112]; float timer; };
-struct DamagerState { char field0[28]; float timer; };
-struct ActorSpecialties {
-    void* getPlatform() { return platform; }
-    BouncerState* getBouncer() { return bouncer; }
-    DamagerState* getDamager() { return damager; }
-    char field0[44];
-    BouncerState* bouncer;
-    DamagerState* damager;
-    char field34[20];
-    void* platform;
-};
-struct UpdateActor {
-    char field0[64];
-    unsigned flags, options;
-    char field48[252];
-    ActorUpdateState* state;
-    char field148[176];
-    void* sounds;
-    int field1FC;
-    ActorHealthState* health;
-    char field204[8];
-    ActorSpecialties* specialties;
-    char field210[8];
-    void* events;
-    char field21C[32];
-    UpdateList updates;
-    char field24C[20];
-    ActorUpdateMethods* methods;
-
-    void* getPlatform() {
-        if (!specialties) return 0;
-        return specialties->getPlatform();
-    }
-    BouncerState* getBouncer() {
-        if (!specialties) return 0;
-        return specialties->getBouncer();
-    }
-    DamagerState* getDamager() {
-        if (!specialties) return 0;
-        return specialties->getDamager();
-    }
-    int hasEvents() { return events ? 1 : 0; }
-    int hasSounds() { return sounds ? 1 : 0; }
-    int hasState() { return state ? 1 : 0; }
-    void notify(int id, int* value) {
-        methods->event(reinterpret_cast<char*>(this) + methods->eventOffset, id, 0, value);
-    }
-    int hasContactFlag() const {
-        if (!(flags & 256)) return 0;
-        return 1;
-    }
-    int keepParticles() const {
-        if (!(options & 4096)) return 0;
-        return 1;
-    }
-};
+// CActor: the update functions of its parts, and its reactions to a change of state.
+#include "game/actor.hpp"
 
 extern "C" {
-void appendUpdate(UpdateList*, const UpdateEntry&);
-UpdateEntry* insertUpdate(UpdateList*, UpdateEntry*, const UpdateEntry&);
+void appendUpdate(VectorOf<CActor::UpdateEntry>*, const CActor::UpdateEntry&);
+CActor::UpdateEntry* insertUpdate(VectorOf<CActor::UpdateEntry>*, CActor::UpdateEntry*, const CActor::UpdateEntry&);
+void updateEvents(CTimeEvents*, CActor&, float);
+void unsuppressSound(CSounds*);
+extern float lbl_8030A040, lbl_8030A044;
+}
 
-void AddUpdateFunction__6CActorFiPFR6CActorf_v(UpdateActor* a, int priority, ActorCallback callback) {
-    UpdateEntry* pos = a->updates.first();
-    int found = 0;
-    for (UpdateEntry* it = pos; !found && it != a->updates.last(); ++it) {
-        if (it->callback == callback) found = 1;
-        else if (priority > it->priority) pos = it + 1;
+static inline CPlatformBehaviour* PlatformOf(CActor& actor) {
+    if (!actor.m_specialties.Get()) return 0;
+    return actor.m_specialties->Platform();
+}
+static inline CBounceBehaviour* BouncerOf(CActor& actor) {
+    if (!actor.m_specialties.Get()) return 0;
+    return actor.m_specialties->Bouncer();
+}
+static inline CDamageBehaviour* DamagerOf(CActor& actor) {
+    if (!actor.m_specialties.Get()) return 0;
+    return actor.m_specialties->Damager();
+}
+static inline int KeepsParticles(const CActor* actor) {
+    if (!(actor->m_privateSettings & CActor::kParticlesAreIndependent)) return 0;
+    return 1;
+}
+static inline float larger(float x, float y) { return x >= y ? x : y; }
+
+void CActor::AddUpdateFunction(int priority, UpdateFunction function) {
+    UpdateEntry* place = m_updateFunctions.First();
+    int isFound = 0;
+    for (UpdateEntry* it = place; !isFound && it != m_updateFunctions.Last(); ++it) {
+        if (it->m_function == function) isFound = 1;
+        else if (priority > it->m_priority) place = it + 1;
     }
-    if (!found) {
-        if (pos == a->updates.last()) {
+    if (!isFound) {
+        if (place == m_updateFunctions.Last()) {
             UpdateEntry empty = {0, 0};
-            appendUpdate(&a->updates, empty);
-            pos = a->updates.last() - 1;
+            appendUpdate(&m_updateFunctions, empty);
+            place = m_updateFunctions.Last() - 1;
         } else {
             UpdateEntry empty = {0, 0};
-            pos = insertUpdate(&a->updates, pos, empty);
+            place = insertUpdate(&m_updateFunctions, place, empty);
         }
-        pos->callback = callback;
-        pos->priority = priority;
+        place->m_function = function;
+        place->m_priority = priority;
     }
 }
 
-void UpdateHealth__6CActorFR6CActorf(UpdateActor& a, float dt) {
-    float& timer = a.health->timer;
+void CActor::UpdateHealth(CActor& actor, float time) {
+    float& timer = actor.m_health->m_hitStunLeft;
     if (timer > 0.0f) {
-        timer -= dt;
+        timer -= time;
         if (timer < 0.0f) timer = 0.0f;
     }
 }
 
-int fn_800D239C(const UpdateActor*);
-void UpdateActorMode__6CActorFR6CActorf(UpdateActor& a, float dt) {
-    int run = 0;
-    if (a.hasState() && a.state->enabled && fn_800D239C(&a)) run = 1;
-    if (run) a.methods->update(reinterpret_cast<char*>(&a) + a.methods->updateOffset, dt);
+void CActor::UpdateActorMode(CActor& actor, float time) {
+    int runs = 0;
+    if (actor.m_mode.IsSet() && actor.m_mode->m_isUpdated && actor.fn_800D239C()) runs = 1;
+    if (runs) actor.UpdateMode(time);
 }
 
-void* SetBehaviours__6CActorFv(UpdateActor*);
-void Update__11CBehavioursFf(void*, float);
-void UpdateBehaviours__6CActorFR6CActorf(UpdateActor& a, float dt) {
-    Update__11CBehavioursFf(SetBehaviours__6CActorFv(&a), dt);
+void CActor::UpdateBehaviours(CActor& actor, float time) {
+    actor.SetBehaviours()->Update(time);
 }
 
-int SagWasReached__18CPlatformBehaviourCFv(void*);
-int HasReturned__18CPlatformBehaviourCFv(void*);
-void Update__18CPlatformBehaviourFR6CActorf(void*, UpdateActor&, float);
-void UpdatePlatformBehaviour__6CActorFR6CActorf(UpdateActor& a, float dt) {
-    void* platform = a.getPlatform();
-    int sag = SagWasReached__18CPlatformBehaviourCFv(platform);
-    int returned = HasReturned__18CPlatformBehaviourCFv(platform);
-    Update__18CPlatformBehaviourFR6CActorf(platform, a, dt);
+void CActor::UpdatePlatformBehaviour(CActor& actor, float time) {
+    CPlatformBehaviour* platform = PlatformOf(actor);
+    int sagWasReached = platform->SagWasReached();
+    int hasReturned = platform->HasReturned();
+    platform->Update(actor, time);
     int changes = 0;
-    if (!sag && SagWasReached__18CPlatformBehaviourCFv(platform)) changes |= 1;
-    if (!returned && HasReturned__18CPlatformBehaviourCFv(platform)) changes |= 2;
-    if (changes) a.notify(35, &changes);
+    if (!sagWasReached && platform->SagWasReached()) changes |= 1;
+    if (!hasReturned && platform->HasReturned()) changes |= 2;
+    if (changes) actor.HandleCause(35, 0, &changes);
 }
 
-inline float larger(float x, float y) { return x >= y ? x : y; }
-
-void UpdateBouncer__6CActorFR6CActorf(UpdateActor& a, float dt) {
-    BouncerState* b = a.getBouncer();
-    if (b->timer > 0.0f) {
-        b->timer = larger(0.0f, b->timer - dt);
-    }
+void CActor::UpdateBouncer(CActor& actor, float time) {
+    CBounceBehaviour* bouncer = BouncerOf(actor);
+    if (bouncer->m_timeLeft > 0.0f) bouncer->m_timeLeft = larger(0.0f, bouncer->m_timeLeft - time);
 }
 
-void UpdateDamager__6CActorFR6CActorf(UpdateActor& a, float dt) {
-    DamagerState* d = a.getDamager();
-    if (d->timer > 0.0f) {
-        d->timer = larger(0.0f, d->timer - dt);
-    }
+void CActor::UpdateDamager(CActor& actor, float time) {
+    CDamageBehaviour* damager = DamagerOf(actor);
+    if (damager->m_timeLeft > 0.0f) damager->m_timeLeft = larger(0.0f, damager->m_timeLeft - time);
 }
 
-void updateEvents(void*, UpdateActor&, float);
-void actorTimeUpdate(UpdateActor& a, float dt) {
-    if (a.hasEvents()) updateEvents(a.events, a, dt);
+void CActor::UpdateTimeEvents(CActor& actor, float time) {
+    if (actor.m_timeEvents.IsSet()) updateEvents(actor.m_timeEvents.Get(), actor, time);
 }
 
-void unsuppressSound(void*);
-void SuppressSound__7CSoundsFQ27CSounds19eSoundSuppressState(void*, int);
-void HandleChangeInUpdateStatus__6CActorFi(UpdateActor* a, int active) {
-    if (active) {
-        if (a->hasSounds()) unsuppressSound(a->sounds);
-        int value = 1;
-        a->notify(8, &value);
+void CActor::HandleChangeInUpdateStatus(int isUpdated) {
+    if (isUpdated) {
+        if (m_sounds.IsSet()) unsuppressSound(m_sounds.Get());
+        int change = 1;
+        HandleCause(8, 0, &change);
     } else {
-        if (a->hasSounds()) SuppressSound__7CSoundsFQ27CSounds19eSoundSuppressState(a->sounds, 2);
-        int value = 2;
-        a->notify(8, &value);
+        if (m_sounds.IsSet()) m_sounds->SuppressSound(CSounds::kSuppressedByUpdate);
+        int change = 2;
+        HandleCause(8, 0, &change);
     }
 }
 
-void SuppressParticles__6CActorFi(UpdateActor*, int);
-void HandleChangeInRenderStatus__6CActorFi(UpdateActor* a, int active) {
-    int suppress = 0;
-    if (!active && !a->keepParticles()) suppress = 1;
-    SuppressParticles__6CActorFi(a, suppress);
+void CActor::HandleChangeInRenderStatus(int isRendered) {
+    int isSuppressed = 0;
+    if (!isRendered && !KeepsParticles(this)) isSuppressed = 1;
+    SuppressParticles(isSuppressed);
 }
 
-struct ContactVector { float x, y, z; };
-struct ActorContact { char field0[40]; float normalY; };
-extern float lbl_8030A040, lbl_8030A044;
-ContactVector FaceNormal__10CCollisionCFv(const ActorContact*);
-
-inline int contactType(const UpdateActor* a, int flagged, int normal) {
-    return a->hasContactFlag() ? flagged : normal;
+static inline int ContactKind(const CActor& actor, int special, int normal) {
+    return actor.HasSetting(256) ? special : normal;
 }
 
-int DetermineCollisionStatus__6CActorFRC6CActorRC6CActorRC10CCollision(void*, void*, UpdateActor* a, const ActorContact* contact) {
+int CActor::DetermineCollisionStatus(const CActor& from, const CActor& to, const CCollision& collision) {
     int result = 0;
-    float y = contact->normalY;
-    float faceY = FaceNormal__10CCollisionCFv(contact).y;
+    float y = collision.m_normal.y;
+    float faceY = collision.FaceNormal().y;
     if (y >= lbl_8030A040 || faceY >= lbl_8030A040)
-        result = static_cast<unsigned char>(contactType(a, 3, 2));
+        result = static_cast<unsigned char>(ContactKind(to, 3, 2));
     else if (y >= lbl_8030A044 || faceY >= lbl_8030A044)
-        result = static_cast<unsigned char>(contactType(a, 12, 8));
+        result = static_cast<unsigned char>(ContactKind(to, 12, 8));
     return result;
-}
 }

@@ -1,142 +1,106 @@
-// Machine parts, outbound channels and their reverse driver links.
-struct ChannelActor;
-struct DriverRef { char data[12]; };
-struct MachineConnection {
-    char field0[208];
-    DriverRef actor;
-};
-template<class T> struct ConnectionList {
-    int allocator;
-    T* begin;
-    T* end;
-    T* limit;
-    const T& at(unsigned i) const { return begin[i]; }
-    int size() const { return end - begin; }
-    T* first() const { return begin; }
-    T* last() const { return end; }
-};
-struct ActorChannels {
-    char field0[16];
-    ConnectionList<MachineConnection*> parts;
-    ConnectionList<MachineConnection*> channels;
-    ConnectionList<DriverRef> drivers;
-};
-struct ChannelActor {
-    char field0[532];
-    ActorChannels* connections;
-    int hasConnections() const { return connections ? 1 : 0; }
-};
-extern "C" {
-ChannelActor* __opP6CActor__Ct8safe_ptr1Z6CActor(DriverRef*);
-ChannelActor* __cl__Ct8safe_ptr1Z6CActor(DriverRef*);
-void* __nw__19CGameClassAllocatorUi(unsigned);
-ActorChannels* __ct__24CActorChannelConnectionsFv(void*);
-void __dt__24CActorChannelConnectionsFv(ActorChannels*, int);
-void __dt__18CMachineConnectionFv(MachineConnection*, int);
-void push_back__Q25x_std72vector_P18CMachineConnection_Q25x_std32allocator_P18CMachineConnection__FRCP18CMachineConnection(ConnectionList<MachineConnection*>*, MachineConnection* const&);
-MachineConnection** eraseConnection(ConnectionList<MachineConnection*>*, MachineConnection**);
-DriverRef* findDriver(DriverRef*, DriverRef*, const ChannelActor* const&);
-DriverRef* eraseDriver(ConnectionList<DriverRef>*, DriverRef*);
-int HasChannelConnectionThatDrives__6CActorCFPC6CActor(const ChannelActor*, const ChannelActor*);
-void RemoveChannelDriver__6CActorFPC6CActor(ChannelActor*, const ChannelActor*);
+// CActor: machine parts, outbound channels and their reverse driver links.
+#include "game/actor.hpp"
 
-int DrivenMachinePartCount__6CActorCFv(const ChannelActor* a) {
+extern "C" {
+void push_back__Q25x_std72vector_P18CMachineConnection_Q25x_std32allocator_P18CMachineConnection__FRCP18CMachineConnection(
+    MachineConnections*, CMachineConnection* const&);
+CMachineConnection** eraseConnection(MachineConnections*, CMachineConnection**);
+ActorRef* findDriver(ActorRef*, ActorRef*, const CActor* const&);
+ActorRef* eraseDriver(VectorOf<ActorRef>*, ActorRef*);
+}
+
+int CActor::DrivenMachinePartCount() const {
     int count;
-    if (a->connections) count = a->connections->parts.size();
+    if (m_connections.Get()) count = m_connections->m_drivenParts.Size();
     else count = 0;
     return count;
 }
 
-ChannelActor* DrivenMachinePart__6CActorCFi(const ChannelActor* a, int index) {
-    return __opP6CActor__Ct8safe_ptr1Z6CActor(&a->connections->parts.at(index)->actor);
+CActor* CActor::DrivenMachinePart(int index) const {
+    return m_connections->m_drivenParts.At(index)->m_actor.Get();
 }
 
-void AddDrivenMachinePart__6CActorFP18CMachineConnection(ChannelActor* a, MachineConnection* part) {
+void CActor::AddDrivenMachinePart(CMachineConnection* part) {
     if (part) {
-        if (!a->connections) {
-            ActorChannels* list = __ct__24CActorChannelConnectionsFv(__nw__19CGameClassAllocatorUi(sizeof(ActorChannels)));
-            if (a->connections) __dt__24CActorChannelConnectionsFv(a->connections, 3);
-            a->connections = list;
-        }
-        push_back__Q25x_std72vector_P18CMachineConnection_Q25x_std32allocator_P18CMachineConnection__FRCP18CMachineConnection(&a->connections->parts, part);
+        if (!m_connections.Get()) m_connections.Set(new CActorChannelConnections);
+        push_back__Q25x_std72vector_P18CMachineConnection_Q25x_std32allocator_P18CMachineConnection__FRCP18CMachineConnection(
+            &m_connections->m_drivenParts, part);
     }
 }
 
-MachineConnection* FindMachineConnection__6CActorCFP6CActor(ChannelActor* a, const ChannelActor* target) {
-    MachineConnection* result = 0;
-    if (a->hasConnections()) {
-        for (MachineConnection** it = a->connections->parts.first();
-             !result && it != a->connections->parts.last(); ++it) {
-            if (__opP6CActor__Ct8safe_ptr1Z6CActor(&(*it)->actor) == target) result = *it;
+CMachineConnection* CActor::FindMachineConnection(CActor* actor) const {
+    CMachineConnection* result = 0;
+    if (m_connections.IsSet()) {
+        for (CMachineConnection** it = m_connections->m_drivenParts.First();
+             !result && it != m_connections->m_drivenParts.Last(); ++it) {
+            if ((*it)->m_actor.Get() == actor) result = *it;
         }
     }
     return result;
 }
 
-int RemoveDrivenMachinePart__6CActorFP6CActor(ChannelActor* a, const ChannelActor* target) {
-    int removed = 0;
-    if (a->hasConnections()) {
-        MachineConnection** it = a->connections->parts.first();
-        while (it != a->connections->parts.last()) {
-            if (__opP6CActor__Ct8safe_ptr1Z6CActor(&(*it)->actor) == target) {
-                removed = 1;
-                if (*it) __dt__18CMachineConnectionFv(*it, 3);
-                it = eraseConnection(&a->connections->parts, it);
+int CActor::RemoveDrivenMachinePart(CActor* actor) {
+    int isRemoved = 0;
+    if (m_connections.IsSet()) {
+        CMachineConnection** it = m_connections->m_drivenParts.First();
+        while (it != m_connections->m_drivenParts.Last()) {
+            if ((*it)->m_actor.Get() == actor) {
+                isRemoved = 1;
+                delete *it;
+                it = eraseConnection(&m_connections->m_drivenParts, it);
             } else {
                 ++it;
             }
         }
     }
-    return removed;
+    return isRemoved;
 }
 
-int ChannelConnectionCount__6CActorCFv(const ChannelActor* a) {
+int CActor::ChannelConnectionCount() const {
     int count;
-    if (a->connections) count = a->connections->channels.size();
+    if (m_connections.Get()) count = m_connections->m_channels.Size();
     else count = 0;
     return count;
 }
 
-MachineConnection* ChannelConnection__6CActorFi(ChannelActor* a, int index) {
-    return a->connections->channels.at(index);
+CMachineConnection* CActor::ChannelConnection(int index) {
+    return m_connections->m_channels.At(index);
 }
 
-void RemoveChannelConnection__6CActorFi(ChannelActor* a, int index) {
-    MachineConnection** it = a->connections->channels.first() + index;
-    MachineConnection* connection = *it;
-    ChannelActor* target = __opP6CActor__Ct8safe_ptr1Z6CActor(&connection->actor);
-    eraseConnection(&a->connections->channels, it);
-    if (connection) __dt__18CMachineConnectionFv(connection, 3);
-    if (!HasChannelConnectionThatDrives__6CActorCFPC6CActor(a, target))
-        RemoveChannelDriver__6CActorFPC6CActor(target, a);
+void CActor::RemoveChannelConnection(int index) {
+    CMachineConnection** it = m_connections->m_channels.First() + index;
+    CMachineConnection* connection = *it;
+    CActor* target = connection->m_actor.Get();
+    eraseConnection(&m_connections->m_channels, it);
+    delete connection;
+    if (!HasChannelConnectionThatDrives(target)) target->RemoveChannelDriver(this);
 }
 
-int HasChannelConnectionThatDrives__6CActorCFPC6CActor(const ChannelActor* a, const ChannelActor* target) {
-    int found = 0;
-    if (target && a->hasConnections()) {
-        for (MachineConnection** it = a->connections->channels.first();
-             it != a->connections->channels.last() && !found; ++it)
-            found = __opP6CActor__Ct8safe_ptr1Z6CActor(&(*it)->actor) == target;
+int CActor::HasChannelConnectionThatDrives(const CActor* actor) const {
+    int isFound = 0;
+    if (actor && m_connections.IsSet()) {
+        for (CMachineConnection** it = m_connections->m_channels.First();
+             it != m_connections->m_channels.Last() && !isFound; ++it)
+            isFound = (*it)->m_actor.Get() == actor;
     }
-    return found;
+    return isFound;
 }
 
-int ChannelDriverCount__6CActorCFv(const ChannelActor* a) {
+int CActor::ChannelDriverCount() const {
     int count;
-    if (a->connections) count = a->connections->drivers.size();
+    if (m_connections.Get()) count = m_connections->m_channelDrivers.Size();
     else count = 0;
     return count;
 }
 
-ChannelActor* ChannelDriver__6CActorCFi(ChannelActor* a, int index) {
-    if (a->connections) return __cl__Ct8safe_ptr1Z6CActor(a->connections->drivers.begin + index);
+CActor* CActor::ChannelDriver(int index) const {
+    if (m_connections.Get()) return m_connections->m_channelDrivers.m_first[index]();
     return 0;
 }
 
-void RemoveChannelDriver__6CActorFPC6CActor(ChannelActor* a, const ChannelActor* driver) {
-    if (a->hasConnections() && driver) {
-        DriverRef* it = findDriver(a->connections->drivers.first(), a->connections->drivers.last(), driver);
-        if (it != a->connections->drivers.last()) eraseDriver(&a->connections->drivers, it);
+void CActor::RemoveChannelDriver(const CActor* driver) {
+    if (m_connections.IsSet() && driver) {
+        ActorRef* it = findDriver(m_connections->m_channelDrivers.First(), m_connections->m_channelDrivers.Last(), driver);
+        if (it != m_connections->m_channelDrivers.Last()) eraseDriver(&m_connections->m_channelDrivers, it);
     }
-}
 }

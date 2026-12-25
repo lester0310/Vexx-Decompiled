@@ -1,60 +1,54 @@
-#include "actor_lifecycle.hpp"
-
-extern "C" {
-int HandleMessage__6CActorFP6CActoriPCvPCv() { return 0; }
-
-void EndFollowingParticles__6CActorFv(LifeActor*);
-void EndActor__6CLevelFP6CActor(void*, LifeActor*);
-void fn_800D6524(LifeActor*);
-void End__6CActorFv(LifeActor* a) {
-    EndFollowingParticles__6CActorFv(a);
-    if (!a->ended) {
-        a->active = 0;
-        a->ended = 1;
-        if (a->level) EndActor__6CLevelFP6CActor(a->level, a);
-        fn_800D6524(a);
-    }
-}
-
-void AddTimers__6CActorFv(LifeActor*);
-void SetTimer__6CActorFf(LifeActor* a, float value) {
-    if (!a->timers) AddTimers__6CActorFv(a);
-    a->timers->timer = value;
-}
-
-// Both retail hooks return immediately.
-void HandleTimer__6CActorFv() {}
-void HandleTimerN__6CActorFi() {}
-
-void* __ct__6CLinksFv(void*);
-void __dt__6CLinksFv(void*, int);
-void AddLinks__6CActorFv(LifeActor* a) {
-    if (!a->links) {
-        void* links = __ct__6CLinksFv(__nw__19CGameClassAllocatorUi(24));
-        if (a->links) __dt__6CLinksFv(a->links, 3);
-        a->links = links;
-    }
-}
-
-void* GetCurrentAnimationFile__5CMeshCFv(void*);
-void* GetCurrentAnimationFile__6CActorFv(LifeActor* a) {
-    return GetCurrentAnimationFile__5CMeshCFv(a->mesh());
-}
+// CActor: messages, the end of an actor, timers, links and the times of its events.
+#include "game/actor.hpp"
 
 extern const float lbl_80267C8C, lbl_80267C90, lbl_80267C94, lbl_80267C98;
-float PreviousAnimationTime__6CActorCFv(const LifeActor* a) {
-    return a->events ? a->events->animationStart : lbl_80267C8C;
+
+int CActor::HandleMessage(CActor*, int, const void*, const void*) { return 0; }
+
+void CActor::End() {
+    EndFollowingParticles();
+    if (!m_hasEnded) {
+        m_isActive = 0;
+        m_hasEnded = 1;
+        if (m_level) m_level->EndActor(this);
+        fn_800D6524();
+    }
 }
-float CurrentAnimationTime__6CActorCFv(const LifeActor* a) {
-    return a->events ? a->events->animationEnd : lbl_80267C90;
+
+void CActor::SetTimer(float time) {
+    if (!m_timers.Get()) AddTimers();
+    m_timers->m_time = time;
 }
-float PreviousActorTime__6CActorCFv(const LifeActor* a) {
-    return a->events ? a->events->previous : lbl_80267C94;
+
+// Both retail functions return immediately.
+void CActor::HandleTimer() {}
+void CActor::HandleTimerN(int) {}
+
+void CActor::AddLinks() {
+    if (!m_links.Get()) m_links.Set(new CLinks);
 }
-float CurrentActorTime__6CActorCFv(const LifeActor* a) {
-    return a->events ? a->events->current : lbl_80267C98;
+
+static inline CMesh* MeshOf(const CActor* actor) {
+    if (actor->m_geometry) return actor->m_geometry->Mesh();
+    return 0;
 }
-int ProcessingAnimationTimeLinks__6CActorCFv(const LifeActor* a) {
-    return a->events ? a->events->mode == 2 : 0;
+
+void* CActor::GetCurrentAnimationFile() {
+    return MeshOf(this)->GetCurrentAnimationFile();
 }
+
+float CActor::PreviousAnimationTime() const {
+    return m_timeEvents.Get() ? m_timeEvents->m_previousAnimation : lbl_80267C8C;
+}
+float CActor::CurrentAnimationTime() const {
+    return m_timeEvents.Get() ? m_timeEvents->m_currentAnimation : lbl_80267C90;
+}
+float CActor::PreviousActorTime() const {
+    return m_timeEvents.Get() ? m_timeEvents->m_previousTime : lbl_80267C94;
+}
+float CActor::CurrentActorTime() const {
+    return m_timeEvents.Get() ? m_timeEvents->m_currentTime : lbl_80267C98;
+}
+int CActor::ProcessingAnimationTimeLinks() const {
+    return m_timeEvents.Get() ? m_timeEvents->m_mode == 2 : 0;
 }

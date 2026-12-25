@@ -1,148 +1,95 @@
-// Behaviour setup and passenger notifications.
-struct CarrierActor;
-struct CarrierSpecialties {
-    char field0[68];
-    void* behaviour;
-    void* platform;
-    void* getBehaviour() { return behaviour; }
-    void* getPlatform() { return platform; }
-};
-struct CarrierAssociates {
-    int field0;
-    char carrier[12];
-    char field10[16];
-    CarrierActor* first;
-    CarrierActor* passenger() { return first; }
-};
-struct PassengerMethod {
-    short offset, reserved;
-    void (*invoke)(void*, CarrierActor*);
-};
-struct CarrierMethods {
-    char field0[104];
-    short eventOffset, reserved;
-    void (*event)(void*, int, CarrierActor*, void*);
-    char field70[72];
-    PassengerMethod embark, disembark;
-};
-struct CarrierActor {
-    char field0[46];
-    unsigned char active;
-    char field2F[17];
-    unsigned flags;
-    char field44[452];
-    CarrierAssociates* associates;
-    CarrierSpecialties* specialties;
-    char field210[80];
-    CarrierMethods* methods;
-    int noSpecialties() { return specialties == 0; }
-    int noAssociates() { return associates == 0; }
-    void* behaviour() {
-        if (!noSpecialties())
-            return specialties->getBehaviour();
-        return 0;
-    }
-    void* platform() {
-        if (!noSpecialties())
-            return specialties->getPlatform();
-        return 0;
-    }
-    CarrierActor* passenger() {
-        if (!noAssociates())
-            return associates->passenger();
-        return 0;
-    }
-};
-struct BehaviourMethods {
-    char field0[16];
-    short offset, reserved;
-    void (*start)(void*);
-};
-struct ActorBehaviour {
-    char field0[8];
-    CarrierActor* owner;
-    char fieldC[12];
-    BehaviourMethods* methods;
+// CActor: counters, behaviours, and the passengers that an actor carries.
+#include "game/actor.hpp"
+
+class CBehaviour {
+public:
+    char unknown0[8];
+    CActor* m_owner;  // 8
+    char unknown12[12];
+    // 24: table of virtual functions
+    virtual void Slot1();
+    virtual void Start();  // 2. INFERRED: the name
 };
 
-extern "C" {
-void Hold__9CCountersFi(void*);
-void Release__9CCountersFi(void*);
-void HoldCounter__6CActorFi(CarrierActor* a) {
-    int missing = a->noSpecialties();
-    void* component = missing ? 0 : a->specialties->getBehaviour();
-    if (component) Hold__9CCountersFi(a->behaviour());
+extern "C" void addBehaviour(CBehaviours*, CBehaviour*);
+
+static inline CCounters* CountersOf(CActor* actor) {
+    if (!actor->m_specialties.IsNull()) return actor->m_specialties->Counters();
+    return 0;
 }
-void ReleaseCounter__6CActorFi(CarrierActor* a) {
-    int missing = a->noSpecialties();
-    void* component = missing ? 0 : a->specialties->getBehaviour();
-    if (component) Release__9CCountersFi(a->behaviour());
+static inline CPlatformBehaviour* PlatformOf(CActor* actor) {
+    if (!actor->m_specialties.IsNull()) return actor->m_specialties->Platform();
+    return 0;
+}
+static inline CActor* FirstPassengerOf(CActor* actor) {
+    if (!actor->m_associates.IsNull()) return actor->m_associates->FirstPassenger();
+    return 0;
 }
 
-void* SetBehaviours__6CActorFv(CarrierActor*);
-void addBehaviour(void*, ActorBehaviour*);
-ActorBehaviour* AddBehaviour__6CActorFP10CBehaviouri(CarrierActor* a, ActorBehaviour* b, int start) {
-    if (!b->owner) b->owner = a;
-    addBehaviour(SetBehaviours__6CActorFv(a), b);
-    if (start) b->methods->start(reinterpret_cast<char*>(b) + b->methods->offset);
-    return b;
+void CActor::HoldCounter(int counter) {
+    int isMissing = m_specialties.IsNull();
+    CCounters* counters = isMissing ? 0 : m_specialties->Counters();
+    if (counters) CountersOf(this)->Hold(counter);
 }
 
-CarrierActor* __opP6CActor__Ct8safe_ptr1Z6CActor(void*);
-CarrierActor* __rf__17safe_ptrCFv(void*);
-void link__t8safe_ptr1Z6CActorP6CActor(void*, CarrierActor*);
-void AddAssociates__6CActor(CarrierActor*);
-void AddPassenger__6CActorFP6CActor(CarrierActor*, CarrierActor*);
-void RemovePassenger__6CActorFP6CActor(CarrierActor*, CarrierActor*);
+void CActor::ReleaseCounter(int counter) {
+    int isMissing = m_specialties.IsNull();
+    CCounters* counters = isMissing ? 0 : m_specialties->Counters();
+    if (counters) CountersOf(this)->Release(counter);
+}
 
-void SetCarrier__6CActorFP6CActor(CarrierActor* a, CarrierActor* next) {
-    CarrierActor* old = a->associates ? __opP6CActor__Ct8safe_ptr1Z6CActor(a->associates->carrier) : 0;
-    if (old != next) {
-        if (!a->associates) AddAssociates__6CActor(a);
+CBehaviour* CActor::AddBehaviour(CBehaviour* behaviour, int starts) {
+    if (!behaviour->m_owner) behaviour->m_owner = this;
+    addBehaviour(SetBehaviours(), behaviour);
+    if (starts) behaviour->Start();
+    return behaviour;
+}
+
+void CActor::SetCarrier(CActor* carrier) {
+    CActor* old = m_associates.Get() ? m_associates->m_carrier.Get() : 0;
+    if (old != carrier) {
+        if (!m_associates.Get()) AddAssociates();
         if (old) {
-            link__t8safe_ptr1Z6CActorP6CActor(a->associates->carrier, 0);
-            RemovePassenger__6CActorFP6CActor(old, a);
+            m_associates->m_carrier.Link(0);
+            old->RemovePassenger(this);
         }
-        link__t8safe_ptr1Z6CActorP6CActor(a->associates->carrier, next);
-        if (next) AddPassenger__6CActorFP6CActor(__rf__17safe_ptrCFv(a->associates->carrier), a);
+        m_associates->m_carrier.Link(carrier);
+        if (carrier) m_associates->m_carrier->AddPassenger(this);
     }
 }
 
-void RemoveAllPassengers__6CActorFv(CarrierActor* a) {
+void CActor::RemoveAllPassengers() {
     for (;;) {
-        int missing = a->noAssociates();
-        CarrierActor* first = missing ? 0 : a->associates->passenger();
+        int isMissing = m_associates.IsNull();
+        CActor* first = isMissing ? 0 : m_associates->FirstPassenger();
         if (!first) break;
-        RemovePassenger__6CActorFP6CActor(a, a->passenger());
-    }
-}
-int CheckForSpecialCarrier__6CActorCFv() { return 0; }
-
-void HandleCarrierChange__6CActorFP6CActorP6CActor(CarrierActor* a, CarrierActor* old, CarrierActor* next) {
-    if (old != next) {
-        if (old) old->methods->disembark.invoke(reinterpret_cast<char*>(old) + old->methods->disembark.offset, a);
-        if (next && (next->flags & 1024))
-            next->methods->embark.invoke(reinterpret_cast<char*>(next) + next->methods->embark.offset, a);
+        RemovePassenger(FirstPassengerOf(this));
     }
 }
 
-void HandlePassengerEmbarks__18CPlatformBehaviourFR6CActorP6CActor(void*, CarrierActor*, CarrierActor*);
-void HandlePassengerEmbarks__6CActorFP6CActor(CarrierActor* a, CarrierActor* passenger) {
-    if (a->active) {
-        a->methods->event(reinterpret_cast<char*>(a) + a->methods->eventOffset, 10, passenger, 0);
-        int missing = a->noSpecialties();
-        void* component = missing ? 0 : a->specialties->getPlatform();
-        if (component) HandlePassengerEmbarks__18CPlatformBehaviourFR6CActorP6CActor(a->platform(), a, passenger);
+CActor* CActor::CheckForSpecialCarrier() const { return 0; }
+
+void CActor::HandleCarrierChange(CActor* from, CActor* to) {
+    if (from != to) {
+        if (from) from->HandlePassengerDisembarks(this);
+        if (to && (to->m_settings & kCarriesPassengers)) to->HandlePassengerEmbarks(this);
     }
 }
 
-void HandlePassengerDisembarks__18CPlatformBehaviourFR6CActorP6CActor(void*, CarrierActor*, CarrierActor*);
-void HandlePassengerDisembarks__6CActorFP6CActor(CarrierActor* a, CarrierActor* passenger) {
-    if (a->active) {
-        a->methods->event(reinterpret_cast<char*>(a) + a->methods->eventOffset, 9, passenger, 0);
-        int missing = a->noSpecialties();
-        void* component = missing ? 0 : a->specialties->getPlatform();
-        if (component) HandlePassengerDisembarks__18CPlatformBehaviourFR6CActorP6CActor(a->platform(), a, passenger);
+void CActor::HandlePassengerEmbarks(CActor* passenger) {
+    if (m_isActive) {
+        HandleCause(10, passenger, 0);
+        int isMissing = m_specialties.IsNull();
+        CPlatformBehaviour* platform = isMissing ? 0 : m_specialties->Platform();
+        if (platform) PlatformOf(this)->HandlePassengerEmbarks(*this, passenger);
     }
 }
+
+void CActor::HandlePassengerDisembarks(CActor* passenger) {
+    if (m_isActive) {
+        HandleCause(9, passenger, 0);
+        int isMissing = m_specialties.IsNull();
+        CPlatformBehaviour* platform = isMissing ? 0 : m_specialties->Platform();
+        if (platform) PlatformOf(this)->HandlePassengerDisembarks(*this, passenger);
+    }
 }

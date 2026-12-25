@@ -1,152 +1,90 @@
-// Actor position, orientation and scale. Only the accessed fields are identified.
+// CActor: position, rotation, orientation and scale.
+#include "game/actor.hpp"
 
-extern "C" {
-
-struct TransformVector {
-    float x, y, z;
-    void set(float a, float b, float c) {
-        x = a;
-        y = b;
-        z = c;
-    }
-};
-
-struct TransformQuaternion {
-    float x, y, z, w;
-};
-TransformVector BuildAngles__15CSchizoRotationFRC10quaternion(const TransformQuaternion&);
-
-struct TransformActor {
-    char base[50];
-    unsigned char dirty;
-    char field33[21];
-    TransformVector position;
-    char gap[22];
-    unsigned char flags;
-    char gap2[17];
-    TransformActor* parent;
-    char gap3[20];
-    TransformVector scale;
-    char gap4[32];
-    float height;
-    char rest[36];
-    TransformVector orientation;
-    int useQuat;
-    TransformQuaternion rotation;
-    TransformVector angles;
-    char gap5[52];
-    float matrix[16];
-    char gap6[216];
-    char* methods;
-    TransformVector getAngles() const {
-        if (useQuat) return BuildAngles__15CSchizoRotationFRC10quaternion(rotation);
-        return angles;
-    }
-    TransformVector& editAngles() {
-        if (useQuat) {
-            useQuat = 0;
-            angles = BuildAngles__15CSchizoRotationFRC10quaternion(rotation);
-        }
-        return angles;
-    }
-};
-void SetGridPlacements__6CActorFv(TransformActor*);
-const TransformVector& fn_800D2394(const TransformActor*);
-
-void fn_800D2B60(TransformActor* a, float x, float y, float z) {
-    a->dirty |= 8;
-    a->position.set(x, y, z);
-    SetGridPlacements__6CActorFv(a);
-}
-
-void SetPosition__6CActorFRC7vector3(TransformActor* a, const TransformVector& v) {
-    a->dirty |= 8;
-    a->position = v;
-    SetGridPlacements__6CActorFv(a);
-}
-
-TransformVector fn_800D2BEC(const TransformActor* a) {
-    TransformVector v = a->position;
-    v.y += a->height*fn_800D2394(a).y;
-    return v;
-}
-
-void SetRotations__6CActorFfff(TransformActor* a, float x, float y, float z) {
-    a->editAngles().set(x, y, z);
-    a->dirty |= 2;
-}
-
-void SetRotations__6CActorFRC7radian3(TransformActor* a, const TransformVector& v) {
-    a->editAngles() = v;
-    a->dirty |= 2;
-}
-
-struct Method {
-    short adjustment, reserved;
-    void (*apply)(void*, void*);
-};
-
-void setActorOrientation(TransformActor* a, const TransformVector& v) {
-    a->orientation = v;
-    a->dirty |= 4;
-}
-void* Refresh__6CActorCFv(TransformActor*);
-
-void GetUnscaledWorldDirection__6CActorCFR7vector3(TransformActor* a, TransformVector& v) {
-    if (a->dirty) {
-        Method* m = reinterpret_cast<Method*>(a->methods + 776);
-        char* obj = reinterpret_cast<char*>(a) + m->adjustment;
-        m->apply(obj, a->parent ? Refresh__6CActorCFv(a->parent) : 0);
-        a->dirty = 0;
-    }
-    float* mat = a->matrix;
-    if (a->flags & 1) {
-        v.x /= a->scale.x;
-        v.y /= a->scale.y;
-        v.z /= a->scale.z;
-    }
-    float x = v.x, y = v.y, z = v.z;
-    v.x = mat[0] * x + mat[4] * y + mat[8] * z;
-    v.y = mat[1] * x + mat[5] * y + mat[9] * z;
-    v.z = mat[2] * x + mat[6] * y + mat[10] * z;
-}
-
-void GetRotations__6CActorCFP7radian3(const TransformActor* a, TransformVector* v) {
-    *v = a->getAngles();
-}
-
-void setActorRotation(TransformActor* a, const TransformQuaternion& q) {
-    a->useQuat = 1;
-    a->rotation = q;
-    a->dirty |= 2;
-}
 extern const float lbl_80267C3C, lbl_80267C40, lbl_80267C44;
-void RefreshWorldSphere__6CActorFv(TransformActor*);
-
-void ResetScale__6CActorFv(TransformActor* a) {
-    a->scale.set(lbl_80267C3C, lbl_80267C3C, lbl_80267C3C);
-    a->dirty |= 1;
-    RefreshWorldSphere__6CActorFv(a);
-}
-const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
+extern "C" const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 
 inline float clampScale(const float& value, float minimum) {
     return max__H1Zf_5x_stdRCX01T1_RCX01(value, minimum);
 }
 
-void SetScale__6CActorFfff(TransformActor* a, float x, float y, float z) {
-    a->scale.x = clampScale(x, lbl_80267C40);
-    a->scale.y = clampScale(y, lbl_80267C40);
-    a->scale.z = clampScale(z, lbl_80267C40);
-    a->dirty |= 1;
-    RefreshWorldSphere__6CActorFv(a);
+void CActor::fn_800D2B60(float x, float y, float z) {
+    m_oldParts |= kMoved;
+    m_position.Set(x, y, z);
+    SetGridPlacements();
 }
 
-void SetScale__6CActorFRC7vector3(TransformActor* a, const TransformVector& v) {
-    a->scale.x = clampScale(v.x, lbl_80267C44);
-    a->scale.y = clampScale(v.y, lbl_80267C44);
-    a->scale.z = clampScale(v.z, lbl_80267C44);
-    a->dirty |= 1;
-    RefreshWorldSphere__6CActorFv(a);
+void CActor::SetPosition(const vector3& position) {
+    m_oldParts |= kMoved;
+    m_position = position;
+    SetGridPlacements();
 }
+
+vector3 CActor::fn_800D2BEC() const {
+    vector3 result = m_position;
+    result.y += m_height * fn_800D2394()->y;
+    return result;
+}
+
+void CActor::SetRotations(float x, float y, float z) {
+    m_rotation.EditAngles().Set(x, y, z);
+    m_oldParts |= kRotated;
+}
+
+void CActor::SetRotations(const radian3& angles) {
+    m_rotation.EditAngles() = angles;
+    m_oldParts |= kRotated;
+}
+
+void CActor::SetOrientation(const radian3& angles) {
+    m_orientation = angles;
+    m_oldParts |= kOriented;
+}
+
+void CActor::GetUnscaledWorldDirection(vector3& direction) const {
+    if (m_oldParts) {
+        RecomputeMatrices(m_parent ? m_parent->Refresh() : 0);
+        m_oldParts = 0;
+    }
+    const matrix4& matrix = m_objectToWorld;
+    if (m_matrixParts & kScaled) {
+        direction.x /= m_scale.x;
+        direction.y /= m_scale.y;
+        direction.z /= m_scale.z;
+    }
+    float x = direction.x, y = direction.y, z = direction.z;
+    direction.x = matrix.M[0][0] * x + matrix.M[1][0] * y + matrix.M[2][0] * z;
+    direction.y = matrix.M[0][1] * x + matrix.M[1][1] * y + matrix.M[2][1] * z;
+    direction.z = matrix.M[0][2] * x + matrix.M[1][2] * y + matrix.M[2][2] * z;
+}
+
+void CActor::GetRotations(radian3* angles) const {
+    *angles = m_rotation.Angles();
+}
+
+void CActor::SetRotation(const quaternion& rotation) {
+    m_rotation.Set(rotation);
+    m_oldParts |= kRotated;
+}
+
+void CActor::ResetScale() {
+    m_scale.Set(lbl_80267C3C, lbl_80267C3C, lbl_80267C3C);
+    m_oldParts |= kScaled;
+    RefreshWorldSphere();
+}
+
+void CActor::SetScale(float x, float y, float z) {
+    m_scale.x = clampScale(x, lbl_80267C40);
+    m_scale.y = clampScale(y, lbl_80267C40);
+    m_scale.z = clampScale(z, lbl_80267C40);
+    m_oldParts |= kScaled;
+    RefreshWorldSphere();
+}
+
+void CActor::SetScale(const vector3& scale) {
+    m_scale.x = clampScale(scale.x, lbl_80267C44);
+    m_scale.y = clampScale(scale.y, lbl_80267C44);
+    m_scale.z = clampScale(scale.z, lbl_80267C44);
+    m_oldParts |= kScaled;
+    RefreshWorldSphere();
 }

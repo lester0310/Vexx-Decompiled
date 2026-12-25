@@ -1,31 +1,21 @@
-#include "game/actor_internal.hpp"
+// CActor: the distance up to which the actor is drawn with full strength.
+#include "game/actor.hpp"
 
 extern "C" {
-void AddActor__17CActorRenderGridsFR6CActorRPCv(void* grids, void* actor, void* cell);
-void RemoveActor__17CActorRenderGridsFR6CActorRPCv(void* grids, void* actor, void* cell);
-
-void fn_800D6C58(void* self, float dist)
-{
-    *(float*)((char*)self + 0x60) = dist;
-    if (*(void**)((char*)self + 0x58) != 0)
-    {
-        int b2 = 0;
-        int b1 = 1;
-        if ((*(unsigned int*)((char*)self + 0x40) & 0x40) == 0) b1 = 0;
-        if (b1) {
-            if (*(unsigned char*)((char*)self + 0x2E) != 0) b2 = 1;
-        }
-        if (b2 != 0) {
-            if (*(void**)((char*)self + 0x7C) == 0 && *(void**)((char*)self + 0x80) == 0) {
-                void* grids = *(void**)((char*)(*(void**)((char*)self + 0x58)) + 0x24);
-                AddActor__17CActorRenderGridsFR6CActorRPCv(grids, self, (char*)self + 0x230);
-                return;
-            }
-        }
-    }
-    if (*(void**)((char*)self + 0x230) != 0) {
-        void* grids = *(void**)((char*)(*(void**)((char*)self + 0x58)) + 0x24);
-        RemoveActor__17CActorRenderGridsFR6CActorRPCv(grids, self, (char*)self + 0x230);
-    }
+void AddActor__17CActorRenderGridsFR6CActorRPCv(void*, CActor*, const void*&);
+void RemoveActor__17CActorRenderGridsFR6CActorRPCv(void*, CActor*, const void*&);
 }
+
+static inline int IsRendered(const CActor* actor) {
+    int result = 0;
+    if (actor->HasSetting(CActor::kIsRendered) && actor->m_isActive) result = 1;
+    return result;
+}
+
+void CActor::fn_800D6C58(float distance) {
+    m_normalDrawDistance = distance;
+    if (m_level && IsRendered(this) && !m_parent && !m_administrativeParent)
+        AddActor__17CActorRenderGridsFR6CActorRPCv(m_level->m_renderGrids, this, m_renderPlace);
+    else if (m_renderPlace)
+        RemoveActor__17CActorRenderGridsFR6CActorRPCv(m_level->m_renderGrids, this, m_renderPlace);
 }

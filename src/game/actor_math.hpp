@@ -1,0 +1,91 @@
+#ifndef GAME_ACTOR_MATH_HPP
+#define GAME_ACTOR_MATH_HPP
+
+// The math types in the interface of CActor. The type names are from the PS2 build (vector3, radian3, quaternion, matrix4).
+
+extern "C" float x_sqrt__Ff(float);
+
+struct vector3 {
+    float x, y, z;
+
+    vector3() {}
+    vector3(float newX, float newY, float newZ) : x(newX), y(newY), z(newZ) {}
+    void Set(float newX, float newY, float newZ) {
+        x = newX;
+        y = newY;
+        z = newZ;
+    }
+    vector3 operator-(const vector3& v) const { return vector3(x - v.x, y - v.y, z - v.z); }
+    vector3 operator*(float s) const { return vector3(x * s, y * s, z * s); }
+    vector3& operator+=(const vector3& v) {
+        x += v.x;
+        y += v.y;
+        z += v.z;
+        return *this;
+    }
+    vector3& operator-=(const vector3& v) {
+        x -= v.x;
+        y -= v.y;
+        z -= v.z;
+        return *this;
+    }
+    vector3& operator*=(float s) {
+        x *= s;
+        y *= s;
+        z *= s;
+        return *this;
+    }
+    float LengthSquared() const { return x * x + y * y + z * z; }
+    float Length() const { return x_sqrt__Ff(LengthSquared()); }
+    float Dot(const vector3& v) const { return x * v.x + y * v.y + z * v.z; }
+};
+
+// Angles around the three axes, in radians
+struct radian3 {
+    float x, y, z;
+
+    radian3() {}
+    radian3(float newX, float newY, float newZ) : x(newX), y(newY), z(newZ) {}
+    void Set(float newX, float newY, float newZ) {
+        x = newX;
+        y = newY;
+        z = newZ;
+    }
+};
+
+struct quaternion {
+    float x, y, z, w;
+};
+
+struct matrix4 {
+    float M[4][4];
+};
+
+// A rotation, kept as angles or as a quaternion
+class CSchizoRotation {
+public:
+    static radian3 BuildAngles(const quaternion& rotation);
+
+    radian3 Angles() const {
+        if (m_isQuaternion) return BuildAngles(m_quaternion);
+        return m_angles;
+    }
+    // Changes a quaternion to angles first.
+    radian3& EditAngles() {
+        if (m_isQuaternion) {
+            m_isQuaternion = 0;
+            m_angles = BuildAngles(m_quaternion);
+        }
+        return m_angles;
+    }
+    void Set(const quaternion& rotation) {
+        m_isQuaternion = 1;
+        m_quaternion = rotation;
+    }
+
+    int m_isQuaternion;       // 0
+    quaternion m_quaternion;  // 4
+    radian3 m_angles;         // 20
+};
+
+#endif
