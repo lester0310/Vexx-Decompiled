@@ -1,5 +1,5 @@
 extern "C" {
-extern const float lbl_802A7A3C;
+extern const float fPLAYER_MAX_STEP_HEIGHT;
 extern const float lbl_8027CDBC;
 extern float lbl_8027CDC0;
 
@@ -9,7 +9,7 @@ void SetTwitchAnimTimer__13CPlayerObjectFv(void* actor);
 void ZeroPitchAndRoll__13CPlayerObjectFv(void* actor);
 
 void SoftLandingSetup__13CPlayerObjectFR6CActor(char* self) {
-    float rate = lbl_802A7A3C;
+    float rate = fPLAYER_MAX_STEP_HEIGHT;
     SetStepping__13CPlayerObjectFiff(self, 1, rate, rate);
 
     int r4 = *(int*)(self + 0xA38);

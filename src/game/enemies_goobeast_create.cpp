@@ -16,7 +16,7 @@ void Update__13CBaseGooBeastFf(Creature* self, float time) {
     if (!fn_801CD7E8(self) || !Player(self))
         return;
     fn_800D6328(self, 9);
-    if (lbl_802A7D04) {
+    if (m_AllCreaturesAreBrainDead__9CCreature) {
         Update__6CActorFf(self, time);
     } else {
         MoveTowardsTarget__9CCreatureFf(self, time);

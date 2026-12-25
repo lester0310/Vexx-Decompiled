@@ -48,7 +48,7 @@ struct PlayerState {
 
 extern "C" {
 extern const int lbl_802C92B0[], lbl_802C9960[], lbl_802CA010[];
-extern char lbl_80285728[], lbl_80285730[], lbl_80285794[], lbl_8028579C[], lbl_802857C0[], lbl_802857F4[];
+extern char lbl_80285728[], lbl_80285730[], lbl_80285794[], lbl_8028579C[], lbl_802857C0[], m_ModeTable__12CShadowCreep[];
 extern const Property lbl_80285750, lbl_80285784, lbl_802858B4;
 extern int lbl_8031EC88;
 extern float lbl_8031EC8C, lbl_8031EC90;    // squares of 5 and 6

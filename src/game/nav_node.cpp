@@ -73,7 +73,7 @@ inline int CNavNode::IsGoal() const { return m_Goal; }
 
 inline int CNavNode::GetConnection(int index) const { return m_Connections[index]; }
 
-extern "C" const CProperty lbl_80260F6C[] = {
+extern "C" const CProperty MemberProperties__8CNavNode[] = {
     {"Type", 1, 16, 0},        // m_Flags
     {"Tolerance", 13, 104, 0}, // m_Radius
     {0, 0, 0, 0},
@@ -81,7 +81,7 @@ extern "C" const CProperty lbl_80260F6C[] = {
 
 inline int CNavNode::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
-    if (parser.GetProperty(this, lbl_80260F6C)) {
+    if (parser.GetProperty(this, MemberProperties__8CNavNode)) {
         parsed = 1;
     } else {
         vector3 position;

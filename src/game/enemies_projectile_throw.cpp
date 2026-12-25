@@ -7,7 +7,7 @@ class CSimpleAnimations;
 struct AnimationPair { int m_id, m_animation; };
 
 extern "C" {
-extern const AnimationPair lbl_802A7D20[20];
+extern const AnimationPair OverlayInfo[20];
 int x_strcmp__FPCcT0(const char*, const char*);
 int FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(vector3* velocity, const vector3& way, float, float, float gravity);  // did it find one?
 void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3* velocity, const vector3& way, float time, float gravity);
@@ -66,7 +66,7 @@ int Start__26CCreatureAnimationOverlaysFR16CSimpleAnimationQ226CCreatureAnimatio
         *self = animations;
         sym_CSimpleAnimations_Reserve(animations, 19);
         for (int i = 1; i <= 19; i++)
-            Add__17CSimpleAnimationsFiPCc(*self, lbl_802A7D20[i].m_id, lbl_802A7D20[i].m_animation);
+            Add__17CSimpleAnimationsFiPCc(*self, OverlayInfo[i].m_id, OverlayInfo[i].m_animation);
     }
     return Start__17CSimpleAnimationsFiR16CSimpleAnimationfQ24Anim9ePlayMode(*self, animation, actor, speed, flags);
 }

@@ -11,7 +11,7 @@ extern "C" {
 extern const float lbl_8027C1C0;
 extern const float lbl_8027C1C4;
 extern const float lbl_8031E3AC;
-extern const float lbl_802A7A20;
+extern const float fPLAYER_COLL_SPHERE_FEET_RADIUS;
 
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
     void* level, void* collision, void* actor, int mask, const vector3* origin,
@@ -42,7 +42,7 @@ void CPlayerObject::SnapToNearbyGround() {
         if (a < radius) {
             a = -a;
         }
-        posFrame.pos.y += a + lbl_802A7A20;
+        posFrame.pos.y += a + fPLAYER_COLL_SPHERE_FEET_RADIUS;
 
         SetPosition(posFrame.pos);
 

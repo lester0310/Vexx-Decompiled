@@ -91,7 +91,7 @@ extern "C" {
 // Counters of the tests
 extern int lbl_802A62B0;
 extern int lbl_802A62B4;
-extern int lbl_802A62B8;
+extern int m_DebugCountForMovingSphereCollidesWithLine__12Intersection;
 extern int lbl_802A62BC;
 extern int lbl_802A62C0;
 extern int lbl_802A62C4;
@@ -197,7 +197,7 @@ int MovingSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSeg
     vector3 edge = b - a;
     float lengthSquared = edge.LengthSquared();
     float motionSquared = motion.LengthSquared();
-    lbl_802A62B8++;
+    m_DebugCountForMovingSphereCollidesWithLine__12Intersection++;
     if (motionSquared <= Square(0.001f)) {
         hit = FixedSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSegmentContactRC7vector3fRC7vector3RC7vector3(contact, center, radius, a, b);
     } else if (lengthSquared <= Square(0.001f)) {
@@ -269,7 +269,7 @@ int MovingSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSeg
 int MovingSphereCollidesWithAxisAlignedEdge__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3ffRC7vector3RC7vector3f(CContact& contact, const vector3& center, const vector3& motion, const vector3& direction, float distance, float radius,
                 const vector3& a, const vector3& b, float length) {
     CSphereToSegmentContact line;
-    lbl_802A62B8++;
+    m_DebugCountForMovingSphereCollidesWithLine__12Intersection++;
     int hit = 0;
     int lineHit = 0;
     if (distance <= 0.001f) {

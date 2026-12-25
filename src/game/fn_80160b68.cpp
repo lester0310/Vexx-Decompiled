@@ -8,8 +8,8 @@ struct dynamic_cast_info_type {
 };
 
 extern "C" {
-extern const dynamic_cast_info_type lbl_802A7A0C;
-extern const dynamic_cast_info_type lbl_802A7D00;
+extern const dynamic_cast_info_type m_dynamic_cast_info__13CPlayerObject;
+extern const dynamic_cast_info_type m_dynamic_cast_info__9CCreature;
 }
 
 extern "C" {
@@ -154,7 +154,7 @@ extern "C" void Apply__21CSpecialCaseLinkEventCFP6CActorP6CActorP6CActor(const C
         break;
 
     case 1: {
-        CActor* a = ActorCast<&lbl_802A7A0C>(source);
+        CActor* a = ActorCast<&m_dynamic_cast_info__13CPlayerObject>(source);
         if (a != 0) {
             MovedByLinkEvent__13CPlayerObjectFv(a);
         }
@@ -163,7 +163,7 @@ extern "C" void Apply__21CSpecialCaseLinkEventCFP6CActorP6CActorP6CActor(const C
 
     case 2: {
         int slot = (int)self->m_param0;
-        CActor* creature = ActorCast<&lbl_802A7D00>(target);
+        CActor* creature = ActorCast<&m_dynamic_cast_info__9CCreature>(target);
         bool valid = InRange(slot, 1, 10);
         if (!valid) {
             LogWarning__5CGameFPCce(game, lbl_8027616C);

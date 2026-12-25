@@ -22,7 +22,7 @@ void fn_801D12C8(int construct, int priority) {
 
 // 0x801D12F0 (12 bytes)
 const char* ModeTable__8CFlopperCFv() {
-    return lbl_802846F8;
+    return m_ModeTable__8CFlopper;
 }
 
 // 0x801D12FC (12 bytes)

@@ -3,7 +3,7 @@
 #include "game/actor_parts.hpp"
 
 extern "C" {
-extern const CProperty lbl_8026B7D0[]; // Hold, Hide
+extern const CProperty m_MemberProperties__12CActorTimers[]; // Hold, Hide
 extern const float lbl_8026B800;       // 0.0
 extern const float lbl_8026B804;       // 0.0
 }
@@ -18,6 +18,6 @@ bool CActorTimers::IsEmpty() const {
     return m_hold == lbl_8026B804 && m_hide == lbl_8026B804 && m_time == lbl_8026B804 && m_timers.IsEmpty();
 }
 
-int CActorTimers::ParseProperty(CTextFileParser& parser) { return ReadProperties(this, parser, lbl_8026B7D0); }
+int CActorTimers::ParseProperty(CTextFileParser& parser) { return ReadProperties(this, parser, m_MemberProperties__12CActorTimers); }
 
-bool CActorTimers::IsProperty(const CTextFileParser& parser) { return parser.IsProperty(lbl_8026B7D0) != 0; }
+bool CActorTimers::IsProperty(const CTextFileParser& parser) { return parser.IsProperty(m_MemberProperties__12CActorTimers) != 0; }

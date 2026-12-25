@@ -20,7 +20,7 @@ extern const char* lbl_802A7C44;
 extern const char* lbl_802A7C48;
 extern const char* lbl_802A7C4C;
 extern const char* lbl_802A7C50;
-extern ActorRef lbl_8031EB48;
+extern ActorRef m_pCitadelRegion__Q26Bosses9CBaseYabu;
 }
 
 // CLevel has no field for it yet: 172
@@ -65,7 +65,7 @@ void CBaseYabu::Begin() {
         } else if (IsNamed(*it, lbl_802A7C4C)) {
             m_points[5] = PositionOf(*it);
         } else if (IsNamed(*it, lbl_802A7C50)) {
-            lbl_8031EB48.Link(*it);
+            m_pCitadelRegion__Q26Bosses9CBaseYabu.Link(*it);
         }
     }
 }

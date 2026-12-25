@@ -729,7 +729,7 @@ extern const char lbl_8028A0D8[40] = "Filename not saved in release builds.";
 extern const float lbl_8028A100 = 1.0f;
 extern const float lbl_8028A104 = 0.5f;
 // Height of the water at each phase: a cosine.
-extern const float lbl_8028A108[256] = {
+extern const float s_SineTable__22CWaterMeshBaseResource[256] = {
     1.0f, 0.999699f, 0.998795f, 0.99729f, 0.995185f, 0.99248f, 0.989177f, 0.985278f,
     0.980785f, 0.975702f, 0.970031f, 0.963776f, 0.95694f, 0.949528f, 0.941544f, 0.932993f,
     0.92388f, 0.91421f, 0.903989f, 0.893224f, 0.881921f, 0.870087f, 0.857729f, 0.844854f,
@@ -803,7 +803,7 @@ void UpdateWaterPosition__22CWaterMeshBaseResourceFf(CWaterMeshBaseResource* sel
     phase = self->phases;
     for (row = 0; row < 16; row += 2) {
         for (column = 0; column < 16; column += 2) {
-            vertex[column].height = lbl_8028A108[*phase];
+            vertex[column].height = s_SineTable__22CWaterMeshBaseResource[*phase];
             phase += 2;
         }
         vertex[16].height = vertex[0].height;

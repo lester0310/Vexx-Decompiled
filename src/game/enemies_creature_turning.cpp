@@ -8,7 +8,7 @@ extern "C" {
 // Does the creature see the player? If not, it can go home.
 int DetectPlayer__9CCreatureFv(CreatureCore* self) {
     int seen = 0;
-    if (!lbl_802A7D04) {
+    if (!m_AllCreaturesAreBrainDead__9CCreature) {
         ActorBase* player = FindPlayer(self->level, 0);
         if (player && !IgnoreThisTarget__9CCreatureCFRC6CActor(self, player))
             seen = fn_801C7760(self) > 0.0f;
@@ -25,7 +25,7 @@ int DetectPlayer__9CCreatureFv(CreatureCore* self) {
 
 // 0x801C693C (212 bytes)
 void DetectAndTargetPlayer__9CCreatureFv(CreatureCore* self) {
-    if (!lbl_802A7D04) {
+    if (!m_AllCreaturesAreBrainDead__9CCreature) {
         if (self->V120())
             self->V121(0);
         else if (PointsToPlayer(self->target1312.actor))
@@ -59,7 +59,7 @@ void DetectPlayerAttack__9CCreatureFv(CreatureCore* self) {
 // 0x801C6BAC (512 bytes)
 // Turns toward the look point or the target.
 int TurnTowardsTarget__9CCreatureFf(CreatureCore* self, float time) {
-    if (!lbl_802A7D04) {
+    if (!m_AllCreaturesAreBrainDead__9CCreature) {
         if (HasTarget(&self->target1368) && self->turnScale > 0.0f) {
             bool direct = true;
             Vec3 point;
@@ -81,7 +81,7 @@ int TurnTowardsTarget__9CCreatureFf(CreatureCore* self, float time) {
 // Turns up or down toward the target.
 int PitchTowardsTarget__9CCreatureFf(CreatureCore* self, float time) {
     ActorTarget* target = &self->target1368;
-    if (!lbl_802A7D04 && FindsTarget(target) && PitchingSpeed__9CCreatureCFv(self) != 0.0f && self->turnScale > 0.0f) {
+    if (!m_AllCreaturesAreBrainDead__9CCreature && FindsTarget(target) && PitchingSpeed__9CCreatureCFv(self) != 0.0f && self->turnScale > 0.0f) {
         Vec3 point = Position__Q210CGeneralAi7CTargetCFv(target);
         if (TargetActor(self->target1368) && IsPlayer(TargetActor(*target))) {
             float above = 0.7f;

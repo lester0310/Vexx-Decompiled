@@ -82,7 +82,7 @@ extern "C" {
 extern CGame* _g_Game;
 extern CGame* _g_JinxedGame;
 extern int lbl_80320850;                // font of characters that were just added
-extern int lbl_80320854;                // normal font
+extern int m_EnglishFontId__19CTextMessageHandler;                // normal font
 extern int lbl_80320858;                // clip rectangle: top
 extern int lbl_8032085C;                // left
 extern int lbl_80320860;                // bottom
@@ -159,7 +159,7 @@ void CVexxTextMessage::Render() {
             break;
         default: {
             float scale = 0.75f;
-            int font = lbl_80320854;
+            int font = m_EnglishFontId__19CTextMessageHandler;
             int visible = 1;
             int original = 1;
             if (!IsIcon(c)) {

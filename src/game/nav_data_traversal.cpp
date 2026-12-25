@@ -19,7 +19,7 @@ struct ObjectCount {
 
 extern "C" {
 extern const void* const lbl_802A8470[];
-extern ObjectCount lbl_803078DC;
+extern ObjectCount m_TotalCount__10CLinkCause;
 void insert__Q25x_std44vector_P5CLink_Q25x_std18allocator_P5CLink__FUiUiRCP5CLink(x_std::vector<int>*, unsigned int, unsigned int, const int&);
 void reserve__Q25x_std66vector_16CRechargingCause_Q25x_std29allocator_16CRechargingCause__FUi(x_std::vector<Pair>*, unsigned int);
 void reserve__Q25x_std44vector_P5CLink_Q25x_std18allocator_P5CLink__FUi(x_std::vector<int>*, unsigned int);
@@ -55,7 +55,7 @@ void push_back__Q25x_std44vector_P5CLink_Q25x_std18allocator_P5CLink__FRCP5CLink
 // 0x8022B08C: destructor of a counted, named object
 void fn_8022B08C(NamedObject* self, int flags) {
     self->table = lbl_802A8470;
-    lbl_803078DC.Release();
+    m_TotalCount__10CLinkCause.Release();
     self->name.Free();
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);

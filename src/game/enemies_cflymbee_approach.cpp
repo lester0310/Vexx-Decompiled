@@ -24,7 +24,7 @@ void AdvanceApproachMode__8CFlymbeeFf(Flymbee* self, float time) {
         Vec3 forward = ForwardInWorld__6CActorCFv(Player(self));
         NormalizeFlat(way);
         const Vec3& view = forward;
-        if (Dot(view, way) > lbl_8031EBE4) {
+        if (Dot(view, way) > MIN_FACING_ANGLE_COSINE__21_unnamed_Flymbee_cpp_) {
             if (ready)
                 self->V76(7);
         } else if (ready && x_rand2(0, 1) == 0) {
@@ -68,7 +68,7 @@ void AdvanceFlankMode__8CFlymbeeFf(Flymbee* self) {
             Vec3 forward = ForwardInWorld__6CActorCFv(Player(self));
             NormalizeFlat(way);
             const Vec3& view = forward;
-            if (Dot(view, way) > lbl_8031EBE4) {
+            if (Dot(view, way) > MIN_FACING_ANGLE_COSINE__21_unnamed_Flymbee_cpp_) {
                 self->V76(0);
                 self->V76(7);
                 return;

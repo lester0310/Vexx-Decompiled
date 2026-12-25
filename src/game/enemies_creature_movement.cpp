@@ -21,7 +21,7 @@ int TurnTowardsPlayer__9CCreatureFf(CreatureCore* self, float time) {
 // Moves toward the target, or along the path to it.
 int MoveTowardsTarget__9CCreatureFf(CreatureCore* self, float time) {
     ActorTarget* target = &self->target;
-    if (!lbl_802A7D04 && FindsTarget(target) && self->scale904 > 0.0f) {
+    if (!m_AllCreaturesAreBrainDead__9CCreature && FindsTarget(target) && self->scale904 > 0.0f) {
         Vec3 point = !self->hasLookPoint ? Position__Q210CGeneralAi7CTargetCFv(target) : self->lookPoint;
         if (self->Setting(64)) {
             NavData* nav = *(NavData**)((char*)self->level + 260);

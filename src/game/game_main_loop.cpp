@@ -932,7 +932,7 @@ void Initialize__13CSoundManagerFPCc(void*, const char*);
 void fn_8007EC34(void*, const char*);
 void platform_memory_unit_initialize(void*, const char*);
 char* DataFileName__5CGameCFPCc(void*, const char*);
-extern int lbl_8030A96C[];  // options object, 2 fields
+extern int SubsystemControl__13DebugSettings[];  // options object, 2 fields
 extern const char lbl_8025957C[], lbl_80259598[], lbl_802595B4[];
 extern const char lbl_802595CC[], lbl_802595E4[], lbl_802595FC[];
 void Begin__5CGameFP13CGameSettings(char* self, char* config) {
@@ -959,7 +959,7 @@ void Begin__5CGameFP13CGameSettings(char* self, char* config) {
     AddListedGroups__11CTextGroupsFPCc(((GameLayout*)self)->language, lbl_80259598);
     LoadAllGroups__11CTextGroupsFv(((GameLayout*)self)->language);
     if (!self[226]) {
-        if (!lbl_8030A96C[1]) {
+        if (!SubsystemControl__13DebugSettings[1]) {
             MountTree__16CTreeFileManagerFPCcbUi(((GameLayout*)self)->files, DataFileName__5CGameCFPCc(self, lbl_802595B4), 0, 0, 0);
             fn_8007EC58(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, lbl_802595CC));
             Initialize__13CSoundManagerFPCc(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, lbl_802595E4));

@@ -7,7 +7,7 @@ extern float lbl_8027C2E8; // 0.0f
 extern const float lbl_8027C2EC; // 1.0f
 extern const float lbl_8027C2F0; // 0.5f
 extern const float lbl_8027C2F4; // pi
-extern const float lbl_802A7AA8; // -3.7f
+extern const float fPLAYER_CLIMB_DOWN_VELOCITY; // -3.7f
 
 }
 
@@ -17,7 +17,7 @@ void CPlayerObject::ClimbDownAdvance(CActor& actor, float time) {
     float zero = lbl_8027C2E8;
     vector3* v = &vel;
     vel.x = zero;
-    v->y = lbl_802A7AA8;
+    v->y = fPLAYER_CLIMB_DOWN_VELOCITY;
     v->z = zero;
 
     if (self->m_physics == 0)

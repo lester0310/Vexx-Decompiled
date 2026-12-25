@@ -10,8 +10,8 @@ void fn_801D5494(int start, unsigned short priority) {
         return;
     lbl_8031EBFC = 0;
     lbl_8031EC00 = Square(4.0f);
-    lbl_8031EC04 = Square(3.0f);
-    lbl_8031EC08 = Square(4.0f);
+    DISTANCE_SQRD_TO_EVADE__24_unnamed_HobbleTrod_cpp_ = Square(3.0f);
+    MIN_SAFE_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_ = Square(4.0f);
     lbl_8031EC0C = Square(5.0f);
     lbl_8031EC10 = Square(10.0f);
 }

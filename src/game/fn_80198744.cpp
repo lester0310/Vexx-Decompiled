@@ -3,7 +3,7 @@
 #include "game/player.hpp"
 
 extern "C" {
-extern const vector3 lbl_8031E428;
+extern const vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_LR;
 extern const float lbl_8027CF70;
 }
 
@@ -16,7 +16,7 @@ static inline void Zero(vector3& v, float f) {
 void CPlayerObject::ClimbIdleSetup(CActor& actor) {
     CPlayerObject* player = static_cast<CPlayerObject*>(&actor);
     CPlayerClimb* base = &player->m_climb;
-    player->unknown14304 = lbl_8031E428;
+    player->unknown14304 = fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_LR;
     base->m_isClimbing = 1;
 
     if (player->m_physics == 0)

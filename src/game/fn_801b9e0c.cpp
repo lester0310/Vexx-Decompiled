@@ -31,7 +31,7 @@ extern float lbl_8031EB6C;
 extern int lbl_8031EB0C;
 extern float lbl_8031EB08;
 extern vector3 m_ZeroVector__6CActor;
-extern void* lbl_8031EB48;
+extern void* m_pCitadelRegion__Q26Bosses9CBaseYabu;
 
 int AttemptAttack__Q26Bosses12CMonsterYabuFv(void* self) {
     {
@@ -156,7 +156,7 @@ int AttemptAttack__Q26Bosses12CMonsterYabuFv(void* self) {
         pt.y += pos->y;
         pt.z += pos->z;
 
-        void* region = __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48);
+        void* region = __cl__Ct8safe_ptr1Z6CActor(&m_pCitadelRegion__Q26Bosses9CBaseYabu);
         if (ContainsPoint__7CRegionCFRC7vector3(region, point) == 0) {
             goto fail;
         }

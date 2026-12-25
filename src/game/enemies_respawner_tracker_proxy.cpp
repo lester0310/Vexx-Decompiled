@@ -51,8 +51,8 @@ extern const void* const lbl_802CFEC8[];  // CWindShip
 extern const void* const lbl_802D01E0[];  // CDialogBackground
 extern const void* const lbl_802D04F8[];  // CWings
 
-extern const CProperty lbl_802869FC[];
-extern const CProperty lbl_80286ED8[];
+extern const CProperty m_MemberProperties__10CGenerator[];
+extern const CProperty MemberProperties__23CPlayerProximityMonitor[];
 extern const CProperty lbl_80286FBC[];
 extern const CProperty lbl_80286FCC[];
 extern const CProperty lbl_80286FDC[];
@@ -75,7 +75,7 @@ extern const float lbl_80286AD8;
 extern const float lbl_80286AF4;
 extern const float lbl_80286AF8;
 extern const char lbl_802869B0[];
-extern const CActor::dynamic_cast_info_type lbl_802A7D00;  // CCreature
+extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__9CCreature;  // CCreature
 extern const CActor::dynamic_cast_info_type lbl_802A7E20;  // CDialogBackground
 extern const float lbl_80287024;
 extern const char lbl_80286BE0[];
@@ -248,7 +248,7 @@ int CGenerator::Generate() {
                 fn_80255538(set->m_actors, spawned);
                 set->m_madeCount += 1;
             }
-            if (IsKindOf<&lbl_802A7D00>(spawned))
+            if (IsKindOf<&m_dynamic_cast_info__9CCreature>(spawned))
                 goto typed;
         }
         spawned = 0;
@@ -290,7 +290,7 @@ static inline int ParseOwnOrActorProperty(T* self, CTextFileParser& parser, cons
 }
 
 // 0x801E4AC4
-int CGenerator::fn_801E4AC4(CTextFileParser& parser) { return ParseOwnOrActorProperty(this, parser, lbl_802869FC); }
+int CGenerator::fn_801E4AC4(CTextFileParser& parser) { return ParseOwnOrActorProperty(this, parser, m_MemberProperties__10CGenerator); }
 
 // 0x801E4B2C: the constructor of CGenerator::CSpawnedSet
 extern "C" CGenerator::CSpawnedSet* __ct__Q210CGenerator11CSpawnedSetFv(CGenerator::CSpawnedSet* self) {
@@ -643,7 +643,7 @@ float CPlayerProximityMonitor::Strength() const {
     return m_nearness;
 }
 
-int CPlayerProximityMonitor::ParseProperty(CTextFileParser& parser) { return ParseOwnOrActorProperty(this, parser, lbl_80286ED8); }
+int CPlayerProximityMonitor::ParseProperty(CTextFileParser& parser) { return ParseOwnOrActorProperty(this, parser, MemberProperties__23CPlayerProximityMonitor); }
 
 extern "C" {
 // 0x801E5AF4
@@ -774,7 +774,8 @@ void CTracker::fn_801E5F44(const CSoundInfo& sound, int kind, int count, int isE
 }
 
 extern "C" {
-void __dt__12CPlayerProxyFv(CPlayerProxy* self, int flags) {
+// Name INFERRED (not recovered): describes what the code does.
+void __dt__10CAutoAdminFv(CPlayerProxy* self, int flags) {
     SetMethodTable(self, lbl_802CF268);
     __dt__6CActorFv(self, flags);
 }

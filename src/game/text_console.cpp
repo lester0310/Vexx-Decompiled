@@ -18,7 +18,7 @@ extern int lbl_802E79A4;                    // character height
 extern int lbl_802E79A8;                    // left margin
 extern int lbl_802E79AC;                    // top margin
 extern int _s_InputBuf;
-extern int lbl_802E79B4;                    // output buffer
+extern int s_OutputBuf;                    // output buffer
 extern int _s_LargeTextMode;
 extern RenderStringFunction lbl_802E79BC;
 
@@ -54,13 +54,13 @@ extern "C" void TEXT_InitModule__FiiiiiiPFiiPCci_v(int screenWidth, int screenHe
         lbl_802E7990 = 0;
         lbl_802E7994 = lbl_802E798C + (_s_Width + 1) * (SCROLL_LINES - 1);
         _s_InputBuf = 0;
-        lbl_802E79B4 = 1;
+        s_OutputBuf = 1;
         lbl_802E79BC = render;
     }
 }
 
 extern "C" void TEXT_SwitchBuffers__Fv() {
-    lbl_802E79B4 = 1 - lbl_802E79B4;
+    s_OutputBuf = 1 - s_OutputBuf;
     _s_InputBuf = 1 - _s_InputBuf;
     x_memset(s_SmallText[_s_InputBuf], 0, (_s_Width + 1) * _s_Height);
     x_memset(s_LargeText[_s_InputBuf], 0, (_s_Width / 2 + 1) * (_s_Height / 2));
@@ -95,7 +95,7 @@ extern "C" void fn_8000DFA0() {
     int offset = (_s_Width + 1) * (_s_Height - SCROLL_LINES);
     int characters = (_s_Width + 1) * SCROLL_LINES;
     char* source = lbl_802E798C;
-    char* destination = s_SmallText[lbl_802E79B4] + offset;
+    char* destination = s_SmallText[s_OutputBuf] + offset;
     while (characters) {
         if (*source)
             *destination = *source;
@@ -103,8 +103,8 @@ extern "C" void fn_8000DFA0() {
         destination++;
         characters--;
     }
-    renderBuffer(s_SmallText[lbl_802E79B4], _s_Width, _s_Height, 0);
-    renderBuffer(s_LargeText[lbl_802E79B4], _s_Width / 2, _s_Height / 2, 1);
+    renderBuffer(s_SmallText[s_OutputBuf], _s_Width, _s_Height, 0);
+    renderBuffer(s_LargeText[s_OutputBuf], _s_Width / 2, _s_Height / 2, 1);
 }
 
 void TEXT_PrintStringAt(const char* text, int x, int y) {

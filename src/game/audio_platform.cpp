@@ -242,7 +242,7 @@ extern int (*lbl_802A6758)();                                                   
 extern int lbl_802A6890;             // the number of the last asynchronous read
 extern int lbl_802A68C8;             // the reverb is running
 extern int lbl_8030AA00;             // shows the streams on the screen
-extern MicMatrix lbl_8030B580;
+extern MicMatrix gLXFMatrix;
 extern volatile int lbl_8031FF80;           // the heap of the operating system
 extern AAA_THREE_D_LISTENER _g3DListener;
 extern int gbListenerChanged;
@@ -1784,12 +1784,12 @@ void PlatformSet3DListenerParms__FUiP20AAA_THREE_D_LISTENER(unsigned int mask, A
         gbListenerChanged = 1;
     }
     if (mask & 12) {
-        lbl_8030B580.front.x = _g3DListener.front.x;
-        lbl_8030B580.front.y = _g3DListener.front.y;
-        lbl_8030B580.front.z = _g3DListener.front.z;
-        lbl_8030B580.top.x = _g3DListener.top.x;
-        lbl_8030B580.top.y = _g3DListener.top.y;
-        lbl_8030B580.top.z = _g3DListener.top.z;
+        gLXFMatrix.front.x = _g3DListener.front.x;
+        gLXFMatrix.front.y = _g3DListener.front.y;
+        gLXFMatrix.front.z = _g3DListener.front.z;
+        gLXFMatrix.top.x = _g3DListener.top.x;
+        gLXFMatrix.top.y = _g3DListener.top.y;
+        gLXFMatrix.top.z = _g3DListener.top.z;
         Cheap3DCalcMicMatrix();
     }
     if ((mask & 16) && x_memcmp__FPCvT0i(&_g3DListener.field48, &values->field48, 4)) {
@@ -1910,9 +1910,9 @@ int Cheap3DCalc3DEffects__FP13AudioInstanceP5PAN3D(AudioInstance* instance, PAN3
     }
     if (pan->volume > 1.0f) pan->volume = 1.0f;
     vector3 local;
-    local.x = offset.x * lbl_8030B580.right.x + offset.y * lbl_8030B580.right.y + offset.z * lbl_8030B580.right.z;
-    local.y = offset.x * lbl_8030B580.top.x + offset.y * lbl_8030B580.top.y + offset.z * lbl_8030B580.top.z;
-    local.z = offset.x * lbl_8030B580.front.x + offset.y * lbl_8030B580.front.y + offset.z * lbl_8030B580.front.z;
+    local.x = offset.x * gLXFMatrix.right.x + offset.y * gLXFMatrix.right.y + offset.z * gLXFMatrix.right.z;
+    local.y = offset.x * gLXFMatrix.top.x + offset.y * gLXFMatrix.top.y + offset.z * gLXFMatrix.top.z;
+    local.z = offset.x * gLXFMatrix.front.x + offset.y * gLXFMatrix.front.y + offset.z * gLXFMatrix.front.z;
     if (distance > 0.00001f) {
         front = local.z / distance;
         side = local.x / distance;
@@ -2148,9 +2148,9 @@ inline int PlatformCheckRoom__FUi(unsigned int size) {
 
 // 0x8014DC44: the right direction of the listener
 inline void Cheap3DCalcMicMatrix() {
-    lbl_8030B580.right.x = lbl_8030B580.top.y * lbl_8030B580.front.z - lbl_8030B580.top.z * lbl_8030B580.front.y;
-    lbl_8030B580.right.y = lbl_8030B580.top.z * lbl_8030B580.front.x - lbl_8030B580.top.x * lbl_8030B580.front.z;
-    lbl_8030B580.right.z = lbl_8030B580.top.x * lbl_8030B580.front.y - lbl_8030B580.top.y * lbl_8030B580.front.x;
+    gLXFMatrix.right.x = gLXFMatrix.top.y * gLXFMatrix.front.z - gLXFMatrix.top.z * gLXFMatrix.front.y;
+    gLXFMatrix.right.y = gLXFMatrix.top.z * gLXFMatrix.front.x - gLXFMatrix.top.x * gLXFMatrix.front.z;
+    gLXFMatrix.right.z = gLXFMatrix.top.x * gLXFMatrix.front.y - gLXFMatrix.top.y * gLXFMatrix.front.x;
 }
 
 // 0x8014DC8C: MyExtractPath: the part of a file name before the last separator

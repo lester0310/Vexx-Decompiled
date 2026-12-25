@@ -3937,6 +3937,7 @@ address	name	evidence	confidence	date	note
 0x80196640	SmartBombAdvance__13CPlayerObjectFR6CActorf	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "SMART_BOMB", place 2)
 0x80196688	SmartBombExit__13CPlayerObjectFR6CActor	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "SMART_BOMB", place 3)
 0x80196720	IsFlinching__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 80% of 5 constants
+0x80196764	HandleFlyModeJustStarted__13CPlayerObjectFff	PS2	high	2026-12-25	same row of the button table of the player as on PS2; same code (2 of 2 callees)
 0x80196A38	BattleCamOff__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 0% of 3 constants
 0x80196A78	Summarize__13CPlayerObjectCFPci	PS2	high	2026-12-25	slot of the method table: the same slot is Summarize in related classes; class from the tables that hold the function; this PS2 function exists
 0x80196A80	PlayerPrintDebugInfo__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
@@ -4032,8 +4033,8 @@ address	name	evidence	confidence	date	note
 0x801995AC	CanPickUp__13CPlayerObjectCFRC6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 66% of 3 constants
 0x8019A1C0	PlayAnyModeAnimation__12CPlayerProxyFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees, 44% of 9 constants
 0x8019A2C8	Make__12CPlayerProxyFPCcPCcPCc	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "PlayerProxy", place 1); corrects Make__Q36Bosses12CNormalYabu118CYabuSmallFireballFPCcPCcPCc
-0x8019A310	__ct__Q36Bosses12CNormalYabu118CYabuSmallFireballFPCcPCcPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers
-0x8019A358	__dt__Q36Bosses12CNormalYabu118CYabuSmallFireballFv	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees
+0x8019A310	__ct__12CPlayerProxyFPCcPCcPCc	PS2	high	2026-12-25	Make of CPlayerProxy calls it; verify_names: 2 of 2 callees; the table that it stores holds five methods of CPlayerProxy; corrects CYabuSmallFireball
+0x8019A358	__dt__12CPlayerProxyFv	PS2	high	2026-12-25	slot 91 of the method table of CPlayerProxy (0x802B4548); corrects CYabuSmallFireball
 0x8019A388	Setup__12CPlayerProxyFv	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 0% of 3 constants
 0x8019A3F4	Begin__12CPlayerProxyFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x8019A414	ModeTable__12CPlayerProxyCFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
@@ -5953,7 +5954,7 @@ address	name	evidence	confidence	date	note
 0x801E5D54	__dt__8CTrackerFv	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees
 0x801E5E14	ParseProperty__8CTrackerFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
 0x801E5E7C	Update__8CTrackerFf	PS2	high	2026-12-25	slot of the method table: the same slot is Update in related classes; class from the tables that hold the function; this PS2 function exists
-0x801E5F74	__dt__12CPlayerProxyFv	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees
+0x801E5F74	__dt__10CAutoAdminFv	INFERRED	medium	2026-12-25	destructor of the actor type "AutoAdmin" (its constructor stands next to that text in the type table); the class is not in the PS2 build and its name is ours; corrects CPlayerProxy
 0x801E64FC	Make__8CTrackerFPCcPCcPCc	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "Tracker", place 1)
 0x801E6600	Update__9CWindShipFf	PS2	medium	2026-12-25	matcher (fingerprint), fair; code: 4 of 4 callees, 75% of 4 constants
 0x801E6690	Make__9CWindShipFPCcPCcPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees

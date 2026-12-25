@@ -14,7 +14,7 @@ struct FollowSpeed {
 extern "C" {
 extern const TypeInfo lbl_802A6450;
 extern const void* const lbl_802B02C0[]; // virtual functions
-extern const char lbl_8026D9FC[];        // properties
+extern const char MemberProperties__19CCameraPathBehavior[];        // properties
 extern const float lbl_8026DA70;         // 0.0
 extern FollowSpeed lbl_8030A0DC;
 extern char lbl_80309C0C[];              // CDebugI
@@ -157,7 +157,7 @@ int HandleMessage__19CCameraPathBehaviorFP6CActoriPCvPCv(CCameraPathBehavior* se
 
 int ParseProperty__19CCameraPathBehaviorFR15CTextFileParser(CCameraPathBehavior* self, CTextFileParser* parser) {
     int found = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026D9FC))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__19CCameraPathBehavior))
         found = 1;
     else if (ParseProperty__15CCameraBehaviorFR15CTextFileParser(self, parser))
         found = 1;

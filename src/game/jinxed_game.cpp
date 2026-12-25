@@ -393,10 +393,10 @@ extern const char lbl_80272DE8[] = "***** Heap report requested, but not support
 const char* lbl_802A78D8 = "supertree%d.tre";
 CJinxedGame* _g_JinxedGame = 0;
 CLoadingScreen* lbl_802A78E0 = 0;
-const char* lbl_802A78E4[2] = {lbl_80274180, lbl_802741B0};  // shadow textures
-const char* lbl_802A78EC[2] = {lbl_802741E0, 0};             // shadow meshes
+const char* m_ShadowBitmapFileNames__11CJinxedGame[2] = {lbl_80274180, lbl_802741B0};  // shadow textures
+const char* m_ShadowMeshFileNames__11CJinxedGame[2] = {lbl_802741E0, 0};             // shadow meshes
 int lbl_802A78F4 = 0;                                        // the save slot used last
-extern const char* lbl_802A78F8;
+extern const char* SAVE_GAME_NAME_STRING;
 extern const char* lbl_802A78FC;
 extern const char* lbl_802A7900;
 extern const char lbl_80272EA4[];
@@ -409,7 +409,7 @@ double lbl_8031CFF0;
 double lbl_8031CFF8;
 int lbl_8031D000;
 extern int lbl_80320834[2];
-extern CGeometry* lbl_8032083C[2];
+extern CGeometry* m_ShadowMeshes__11CJinxedGame[2];
 
 extern const CreationInfo lbl_802734BC[71];
 extern const int lbl_802736F4[10];
@@ -515,7 +515,7 @@ CJinxedGame::CJinxedGame() : CGame("Jinxed") {
     topmostLevel = -1;
     worldActor = new CWorldActor;
     for (int i = 1; i >= 0; --i) lbl_80320834[i] = -1;
-    fn_8024EF04(lbl_8032083C, lbl_8032083C + 2, 0);
+    fn_8024EF04(m_ShadowMeshes__11CJinxedGame, m_ShadowMeshes__11CJinxedGame + 2, 0);
     if (_g_pMaterialManager && _g_pMaterialManager->settings) _g_pMaterialManager->settings->unknown1060 = 75.0f;
     fn_800A470C(&particleMemory, fn_800A4668(0, 800, 0, 0), 1.0f);
 }
@@ -528,8 +528,8 @@ CJinxedGame::~CJinxedGame() {
         lbl_80320834[i] = -1;
     }
     for (int i = 0; i < 2; ++i) {
-        CGeometry* mesh = lbl_8032083C[i];
-        lbl_8032083C[i] = 0;
+        CGeometry* mesh = m_ShadowMeshes__11CJinxedGame[i];
+        m_ShadowMeshes__11CJinxedGame[i] = 0;
         delete mesh;
     }
     if (lbl_802A78E0) {
@@ -587,13 +587,13 @@ void Begin__11CJinxedGameFP13CGameSettings(CJinxedGame* self, CGameSettings* set
     fn_8024EF24(self->unknown400, self->unknown400 + 9, 0);
     SetRumbleIntensity__16CGameControllersFf(_g_Game->controllers, self->settings->rumbleIntensity);
     for (int i = 0; i < 2; ++i) {
-        const char* name = lbl_802A78E4[i];
+        const char* name = m_ShadowBitmapFileNames__11CJinxedGame[i];
         if (name)
             lbl_80320834[i] = LoadImageFile__16CMaterialManagerFPCcPiPi(_g_pMaterialManager, DataFileName__5CGameCFPCc(_g_Game, name), 0, 0);
         else
             lbl_80320834[i] = -1;
     }
-    for (int i = 0; i < 2; ++i) lbl_8032083C[i] = MakeGeometry(lbl_802A78EC[i]);
+    for (int i = 0; i < 2; ++i) m_ShadowMeshes__11CJinxedGame[i] = MakeGeometry(m_ShadowMeshFileNames__11CJinxedGame[i]);
     for (int i = 0; i < 3; ++i) {
         lbl_8031CFC0[i].geometry = MakeGeometry(lbl_802A79B8[i]);
         lbl_8031CFC0[i].LoadId();
@@ -627,7 +627,7 @@ void Begin__11CJinxedGameFP13CGameSettings(CJinxedGame* self, CGameSettings* set
 
 extern const char lbl_80272EA4[] = "Could not find actor type '%s', so created default actor";
 extern const char lbl_80272EE0[] = "Could not find history: %s";
-const char* lbl_802A78F8 = "game";     // the name of a saved game file
+const char* SAVE_GAME_NAME_STRING = "game";     // the name of a saved game file
 const char* lbl_802A78FC = "options";  // the name of the options file
 
 // 0x801548B0: CJinxedGame::CheckForAndHandleControllersBeingUnplugged
@@ -694,7 +694,7 @@ void CJinxedGame__AssignMemoryUnitData(CJinxedGame* self, CMemoryUnitData& data)
     data.titleLength = data.title.length();
     unsigned int position = data.file.find("new", 0);
     if (position != npos__Q25x_std6string) data.file.resize(position, 0);
-    if (data.file.compare(0, x_strlen(lbl_802A78F8), lbl_802A78F8) == 0) {
+    if (data.file.compare(0, x_strlen(SAVE_GAME_NAME_STRING), SAVE_GAME_NAME_STRING) == 0) {
         data.type = 0;
         int digit = data.file[data.file.length() - 1];
         if (IsBetween(digit, '0', '3')) {
@@ -734,7 +734,7 @@ const char* lbl_802A7900 = "Hearts:";  // comes before the number of hearts in a
 
 // 0x80154EFC: CJinxedGame::HandleLoadDataComplete
 void HandleLoadDataComplete__11CJinxedGameFR15CMemoryUnitData(CJinxedGame* self, CMemoryUnitData& data) {
-    if (data.file.compare(0, x_strlen(lbl_802A78F8), lbl_802A78F8) == 0) {
+    if (data.file.compare(0, x_strlen(SAVE_GAME_NAME_STRING), SAVE_GAME_NAME_STRING) == 0) {
         ProcessSavedGameBuffer__16CMascotSavedGameFv(self->savedGame);
         SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, FindHistoryItem__10CHistoriesCFPCcUs(_g_JinxedGame->histories, lbl_80273C64, 10), lbl_802A78F4, 0, 0, 1, 0);
         int hearts = GetHeartsCollectedFromSavedGameStream__16CMascotSavedGameFv(self->savedGame);
@@ -773,7 +773,7 @@ void HandleLoadDataComplete__11CJinxedGameFR15CMemoryUnitData(CJinxedGame* self,
 
 // 0x8015509C: takes over the directory of the memory card
 void HandleCheckAvailableSpaceComplete__11CJinxedGameFR15CMemoryUnitData(CJinxedGame* self, CMemoryUnitData& data) {
-    if (data.file.compare(0, x_strlen(lbl_802A78F8), lbl_802A78F8) == 0) {
+    if (data.file.compare(0, x_strlen(SAVE_GAME_NAME_STRING), SAVE_GAME_NAME_STRING) == 0) {
         if (data.hasFiles > 0) {
             for (int i = 0; i < data.fileCount; ++i) {
                 int exists = 0;
@@ -1199,7 +1199,7 @@ int ShadowMaterial__11CJinxedGameCFi(CJinxedGame*, unsigned int shape) {
 }
 
 // 0x80156B74: CJinxedGame::ShadowMesh
-CGeometry* ShadowMesh__11CJinxedGameCFi(CJinxedGame*, int shape) { return lbl_8032083C[shape]; }
+CGeometry* ShadowMesh__11CJinxedGameCFi(CJinxedGame*, int shape) { return m_ShadowMeshes__11CJinxedGame[shape]; }
 
 // 0x80156B88
 void CJinxedGame__InitializeLoadingScreen(CJinxedGame* self) {

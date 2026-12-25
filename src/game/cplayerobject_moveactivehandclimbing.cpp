@@ -3,7 +3,7 @@
 #include "game/player.hpp"
 
 extern "C" {
-extern const vector3 lbl_80309FDC;
+extern const vector3 m_Upward__6CActor;
 extern const float lbl_8027A4B0;
 
 void* Move__12CWallClimberFffRC7vector3(void*, vector3*, float, float);
@@ -18,7 +18,7 @@ void* MoveActiveHandClimbing__13CPlayerObject(CPlayerObject* self, const vector3
     CWallClimber* climber = climbers[self->m_movingHand];
     self->SetCollides(0);
     vector3 n = climber->Normal();
-    vector3 c = lbl_80309FDC.Cross(n);
+    vector3 c = m_Upward__6CActor.Cross(n);
     vector3 b = n.Cross(c);
     float len = b.LengthSquared();
     if (len < lbl_8027A4B0) {

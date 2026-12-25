@@ -157,7 +157,7 @@ void fn_801DF92C(int argument0, int argument1) {
 
 // 0x801DF954 (12 bytes)
 const void* ModeTable__6CSliphCFv() {
-    return lbl_80285DD4;
+    return m_ModeTable__6CSliph;
 }
 
 // 0x801DF960 (12 bytes)

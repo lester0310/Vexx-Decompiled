@@ -8,7 +8,7 @@
 
 extern "C" {
 extern const float lbl_8027A600;
-extern const vector3 lbl_8031E458;
+extern const vector3 vPLAYER_OFFSET_FROM_HAND_MIDPT_WHEN_ON_POLE;
 }
 
 vector3 CPlayerObject::PositionBetweenHandsOnPole() const {
@@ -18,7 +18,7 @@ vector3 CPlayerObject::PositionBetweenHandsOnPole() const {
     offset *= lbl_8027A600; // 0.5f
     point = unknown2712[0];
     point += offset;
-    vector3 worldDir = WorldDirection(lbl_8031E458);
+    vector3 worldDir = WorldDirection(vPLAYER_OFFSET_FROM_HAND_MIDPT_WHEN_ON_POLE);
     point += m_pole->m_position;
     point += worldDir;
     return point;

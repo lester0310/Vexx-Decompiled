@@ -402,7 +402,7 @@ extern PointList lbl_8031F4A4;                      // directions of the dome
 extern DistanceList lbl_8031F4B4;                   // distances of the dome points
 extern BlockPool lbl_8031F4C4;                      // memory of the behaviors
 extern int lbl_802A80F0[];
-extern int lbl_802A80F8;                            // collision mask of the occlusion test
+extern int kCollisionAvoidanceTypes;                            // collision mask of the occlusion test
 extern int lbl_802A80FC;                            // the dome is made
 extern float lbl_802A63D4;                          // radius of the occlusion test
 extern const char lbl_802D2FD0[];
@@ -522,7 +522,7 @@ vector3 NewBruteForceOcclusionResolution__25CFreeFollowCameraBehaviorFv(CFreeFol
     float radius = Radius3__25CFreeFollowCameraBehaviorCFv(self);
     CCollisionSubspace space;
     space.Box().Set(focus, radius);
-    SetActors__18CCollisionSubspaceFRC6CLeveli(space, *self->level, lbl_802A80F8);
+    SetActors__18CCollisionSubspaceFRC6CLeveli(space, *self->level, kCollisionAvoidanceTypes);
     CCollision collision;
     vector3 camera = GetThirdPersonCamera__15CCameraBehaviorCFv(self)->position;
     PointList& points = GenerateGeodesicDomePoints__Fv();
@@ -556,7 +556,7 @@ vector3 NewBruteForceOcclusionResolution__25CFreeFollowCameraBehaviorFv(CFreeFol
         vector3 target = offset + focus;
         float square = radius * radius;
         ++casts;
-        if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionRC18CCollisionSubspacePC6CActoriRC7vector3RC7vector3f(self->level, collision, space, 0, lbl_802A80F8, focus, offset, lbl_802A63D4)) {
+        if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionRC18CCollisionSubspacePC6CActoriRC7vector3RC7vector3f(self->level, collision, space, 0, kCollisionAvoidanceTypes, focus, offset, lbl_802A63D4)) {
             target = SourcePosition__10CCollisionCFv(&collision);
             square = (target - focus).LengthSquared();
             if (self->debug) {
@@ -571,7 +571,7 @@ vector3 NewBruteForceOcclusionResolution__25CFreeFollowCameraBehaviorFv(CFreeFol
                 xcolor lineColor(0, 255, 255);
             }
             ++casts;
-            clear = !FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionRC18CCollisionSubspacePC6CActoriRC7vector3RC7vector3f(self->level, collision, space, 0, lbl_802A80F8, camera, target - camera, lbl_802A63D4);
+            clear = !FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionRC18CCollisionSubspacePC6CActoriRC7vector3RC7vector3f(self->level, collision, space, 0, kCollisionAvoidanceTypes, camera, target - camera, lbl_802A63D4);
             if (square > bestSquare || clear) {
                 bestSquare = square;
                 best = target;
@@ -1166,7 +1166,7 @@ CCamera* Camera__6CLevelCFi(const CLevel*, int);
 int PlayerCount__6CLevelCFv(const CLevel*);
 CActor* Player__6CLevelCFi(const CLevel*, int);
 void ENG_GetResolution__FRiRi(int&, int&);
-extern int lbl_8030A8BC[];
+extern int Rendering__13DebugSettings[];
 extern const char lbl_802D3318[];
 
 // 0x80216BA4: SetupFrustumShadowCamera
@@ -1415,7 +1415,7 @@ extern const float lbl_8028AD00[] = {0.25f, 10000.0f, 1e9f, -1e9f};
 
 // 0x80218088: draws the shadows of the first player into the shadow texture
 void fn_80218088(CShadowManager* self, int fromCamera) {
-    if (lbl_8030A8BC[8]) {
+    if (Rendering__13DebugSettings[8]) {
         CCamera* camera = 0;
         view saved;
         self->low = 1e9f;

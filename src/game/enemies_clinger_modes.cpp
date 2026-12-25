@@ -23,7 +23,7 @@ void AdvanceIdleMode__11CHobbleTrodFf(Clinger* self) {
         float square = FlatDistanceSquared(self, player);
         if (square > lbl_8031EC0C) {
             self->V76(4);
-        } else if (square < lbl_8031EC04) {
+        } else if (square < DISTANCE_SQRD_TO_EVADE__24_unnamed_HobbleTrod_cpp_) {
             self->blocked = CheckForBackToCliff__11CHobbleTrodCFv(self);
             if (!self->blocked)
                 self->V76(6);
@@ -34,7 +34,7 @@ void AdvanceIdleMode__11CHobbleTrodFf(Clinger* self) {
 // 0x801D503C (780 bytes)
 // Backs away from the player.
 void AdvanceEvadeMode__11CHobbleTrodFf(Clinger* self) {
-    if (self->blocked || FlatDistanceSquared(self, Player(self)) > lbl_8031EC08) {
+    if (self->blocked || FlatDistanceSquared(self, Player(self)) > MIN_SAFE_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_) {
         if (self->animationDone)
             self->V76(1);
     } else if (self->animationDone) {
@@ -44,7 +44,7 @@ void AdvanceEvadeMode__11CHobbleTrodFf(Clinger* self) {
         self->blocked = CheckForBackToCliff__11CHobbleTrodCFv(self);
         if (!self->blocked) {
             self->bodyScale = 1.0f;
-            float near = lbl_8031EC04;
+            float near = DISTANCE_SQRD_TO_EVADE__24_unnamed_HobbleTrod_cpp_;
             if (ActorDistanceSquared(self, Player(self)) < Square(near)) {
                 Vec3 away = self->Position();
                 away -= Player(self)->Position();
@@ -69,7 +69,7 @@ void AdvanceApproachMode__11CHobbleTrodFf(Clinger* self) {
         mode = 1;
     } else {
         self->bodyScale = 1.0f;
-        if (self->blocked || FlatDistanceSquared(self, Player(self)) < lbl_8031EC08)
+        if (self->blocked || FlatDistanceSquared(self, Player(self)) < MIN_SAFE_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_)
             mode = 1;
     }
     if (mode == 4)

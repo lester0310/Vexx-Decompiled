@@ -22,7 +22,7 @@ extern const float lbl_80282A5C; // -0.392699f
 extern const float lbl_80282A60; // 0.392699f
 extern const float lbl_80282A64; // 1.25f
 extern const float lbl_80282A68; // 6.0f
-extern void* lbl_8031EB48;
+extern void* m_pCitadelRegion__Q26Bosses9CBaseYabu;
 
 void* __cl__Ct8safe_ptr1Z6CActor(void*);
 float x_1oversqrt__Ff(float);
@@ -43,7 +43,7 @@ void EnterJumpTurnMode__Q26Bosses12CMonsterYabuFv(char* self) {
             dir = *(vector3*)(self + 1868);
             *(float*)(self + 900) = lbl_80282A50;
         } else {
-            char* target = (char*)__cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48);
+            char* target = (char*)__cl__Ct8safe_ptr1Z6CActor(&m_pCitadelRegion__Q26Bosses9CBaseYabu);
             vector3* d = &dir;
             const float* pZero = &lbl_80282A54;
             const float* epsilon = &lbl_80282A58;

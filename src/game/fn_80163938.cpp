@@ -1,5 +1,5 @@
 extern "C" {
-extern void* lbl_802767C4;
+extern void* m_MemberProperties__21CRespawnGameLinkEvent;
 extern void* lbl_802767C0;
 extern void* _g_Game;
 
@@ -11,7 +11,7 @@ void RemovePathLead__5CGameFRQ25x_std6string(void*);
 
 int ParseProperty__21CRespawnGameLinkEventFR15CTextFileParser(char* self, char* parser) {
     int ret;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802767C4)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__21CRespawnGameLinkEvent)) {
         char* vtbl = *(char**)parser;
         ret = 1;
         short off = *(short*)(vtbl + 0x58);

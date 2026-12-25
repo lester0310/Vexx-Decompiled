@@ -12,8 +12,8 @@ extern "C" float x_sqrt__Ff(float);
 struct CLevel;
 
 extern "C" {
-extern float lbl_802A7A20; // foot radius, 0.3
-extern float lbl_802A7A3C; // foot height, 0.36
+extern float fPLAYER_COLL_SPHERE_FEET_RADIUS; // foot radius, 0.3
+extern float fPLAYER_MAX_STEP_HEIGHT; // foot height, 0.36
 extern float lbl_8031E400; // smallest normal y of walkable ground
 extern float lbl_8031E3AC; // height of the player's origin
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(const CLevel*, CCollision&, const CActor*, int flags, const vector3& start, const vector3& move, float radius);
@@ -45,21 +45,21 @@ int CPlayerObject::CheckForGroundJustBelowFeet(CCollision& collision) {
     int found = 0;
     CCollision ground;
     const float gap = 0.03f;
-    float distance = lbl_802A7A3C + lbl_802A7A20 + gap;
+    float distance = fPLAYER_MAX_STEP_HEIGHT + fPLAYER_COLL_SPHERE_FEET_RADIUS + gap;
     vector3 normal = collision.m_normal;
     vector3 up(0.0f, 1.0f, 0.0f);
     vector3 across = Cross(up, normal);
     vector3 downhill = Cross(across, normal);
     if (HasAnyModeFlags(0x80000)) {
         vector3 start = normal;
-        SetLength(start, lbl_802A7A20);
+        SetLength(start, fPLAYER_COLL_SPHERE_FEET_RADIUS);
         const vector3& foot = collision.m_touchPoint;
         start += foot;
         vector3 lift = normal;
         SetLength(lift, 0.02f);
         vector3 move = downhill;
         move += lift;
-        if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(m_level, ground, this, 3, start, move, lbl_802A7A20)) {
+        if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(m_level, ground, this, 3, start, move, fPLAYER_COLL_SPHERE_FEET_RADIUS)) {
             bool steep = IsSteep(ground.FaceNormal());
             if (!steep) {
                 vector3 position = SourcePosition__10CCollisionCFv(&ground);

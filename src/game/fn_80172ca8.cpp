@@ -3,7 +3,7 @@
 // Symbol: InhibitorShakeSetup__13CPlayerObjectFR6CActor (InhibitorShakeSetup__13CPlayerObjectFR6CActor)
 
 extern "C" {
-extern float lbl_802A7A3C;
+extern float fPLAYER_MAX_STEP_HEIGHT;
 extern const float lbl_8027A3DC;
 extern const float m_ZeroVector__6CActor[];
 
@@ -15,7 +15,7 @@ void InhibitorShakeSetup__13CPlayerObjectFR6CActor(void* self) {
     (void)pad;
 
     char* p = (char*)self;
-    float rate = lbl_802A7A3C;
+    float rate = fPLAYER_MAX_STEP_HEIGHT;
     SetStepping__13CPlayerObjectFiff(self, 1, rate, rate);
 
     if (*(void**)(p + 0x114) == 0) {

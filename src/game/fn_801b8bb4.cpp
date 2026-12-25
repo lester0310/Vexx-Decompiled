@@ -1,5 +1,5 @@
 extern "C" {
-extern int lbl_802A7D04;
+extern int m_AllCreaturesAreBrainDead__9CCreature;
 void fn_800D6328(void*, int);
 void Update__6CActorFf(void*, float);
 void fn_800D62F0(void*, int);
@@ -30,7 +30,7 @@ static inline void ChangeMode(char* self, int next) {
 
 void Update__Q26Bosses12CMonsterYabuFf(char* self, float dt) {
     char* tmp = self;
-    if (lbl_802A7D04 != 0) {
+    if (m_AllCreaturesAreBrainDead__9CCreature != 0) {
         fn_800D6328(self, 6);
         if (ReadMode(self) != 1) ChangeMode(self, 1);
         Update__6CActorFf(self, dt);

@@ -3,7 +3,7 @@
 #include "game/player.hpp"
 
 extern "C" {
-extern const vector3 lbl_8031E410;
+extern const vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT;
 extern const float lbl_802A7A28;
 
 void fn_800D1EE8(void*, int);
@@ -13,7 +13,7 @@ void fn_800D1EE8(void*, int);
 void CPlayerObject::LedgeHangExit(CActor& actor) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     char* p = (char*)self;
-    *(vector3*)(p + 0x37E0) = lbl_8031E410;
+    *(vector3*)(p + 0x37E0) = fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT;
 
     int flags = *(int*)(p + 0x40);
     fn_800D1EE8(self, flags | 0x1C);

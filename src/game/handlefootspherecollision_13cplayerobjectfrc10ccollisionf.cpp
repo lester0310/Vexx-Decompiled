@@ -268,7 +268,7 @@ struct CPlayerObject : CActor {
 extern "C" {
 extern float lbl_8031E400; // smallest normal y of walkable ground
 extern float lbl_8031E3AC; // height of the player's origin
-extern float lbl_802A7A20; // foot radius, 0.3
+extern float fPLAYER_COLL_SPHERE_FEET_RADIUS; // foot radius, 0.3
 extern CStateInfo lbl_8031D470[194];
 int SlidesOnSurface__13CPlayerObjectCFRC10CCollision(const CPlayerObject*, const CCollision&);
 int InGroundWalkingMode__13CPlayerObjectCFv(const CPlayerObject*);
@@ -374,7 +374,7 @@ extern "C" int HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf(CPlaye
     if (self->State() == 33 || self->State() == 34 || self->State() == 35) {
         ZeroPitchAndRoll__13CPlayerObjectFv(self);
         vector3 position = collision.m_position;
-        position.y += Abs(lbl_8031E3AC) + lbl_802A7A20;
+        position.y += Abs(lbl_8031E3AC) + fPLAYER_COLL_SPHERE_FEET_RADIUS;
         SetPosition__6CActorFRC7vector3(self, position);
         self->SetState(129);
         self->m_2220 = 0;

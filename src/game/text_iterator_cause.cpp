@@ -23,7 +23,7 @@ extern const char lbl_8027DD48[];
 extern const char lbl_8027DD50[];
 extern const char lbl_8027DD58[];
 extern const char lbl_8027DD60[];
-extern const void* lbl_802A633C;
+extern const void* m_dynamic_cast_info__7CWidget;
 
 int x_stricmp__FPCcT0(const char*, const char*);
 int x_strnicmp__FPCcT0i(const char*, const char*, int);
@@ -46,7 +46,7 @@ static inline char* CastPlayer(char* a) {
         typedef void* (*GetTI)(void*);
         GetTI getTI = *(GetTI*)(vtable + 0xC);
         void* ti = getTI(a + offset);
-        const void* targetType = &lbl_802A633C;
+        const void* targetType = &m_dynamic_cast_info__7CWidget;
         int isType = (targetType == ti) || (ti != 0 && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(targetType, *(void**)ti) != 0);
         if (isType == 0) target = 0; else target = a;
     } else {

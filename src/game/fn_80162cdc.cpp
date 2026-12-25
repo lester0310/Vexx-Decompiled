@@ -9,8 +9,8 @@ struct CGame;
 
 extern "C" {
 extern CGame* _g_Game;
-extern const CActor::dynamic_cast_info_type lbl_802A7D00;
-extern const CActor::dynamic_cast_info_type lbl_802A7A0C;
+extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__9CCreature;
+extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__13CPlayerObject;
 extern const char lbl_802769E0[]; // "Command event with empty source finger"
 
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const ActorRef*);
@@ -53,11 +53,11 @@ extern "C" void Apply__17CCommandLinkEventCFP6CActorP6CActorP6CActor(const CComm
         CActor* linked = LinkedActor(source);
         if (linked) {
             const vector3& position = PositionOf(linked);
-            CCreature* creature = ActorCast<CCreature, &lbl_802A7D00>(target);
+            CCreature* creature = ActorCast<CCreature, &m_dynamic_cast_info__9CCreature>(target);
             if (creature) {
                 fn_801CE08C(creature, position);
             } else {
-                player = ActorCast<CPlayerObject, &lbl_802A7A0C>(target);
+                player = ActorCast<CPlayerObject, &m_dynamic_cast_info__13CPlayerObject>(target);
                 if (player) {
                     MakeAI__13CVexxCinemaAIFP13CPlayerObjectP6CActor(player, source);
                 }
@@ -69,11 +69,11 @@ extern "C" void Apply__17CCommandLinkEventCFP6CActorP6CActorP6CActor(const CComm
     }
     case 1: {
         const vector3& position = self->m_position;
-        CCreature* creature = ActorCast<CCreature, &lbl_802A7D00>(target);
+        CCreature* creature = ActorCast<CCreature, &m_dynamic_cast_info__9CCreature>(target);
         if (creature) {
             fn_801CE08C(creature, position);
         } else {
-            player = ActorCast<CPlayerObject, &lbl_802A7A0C>(target);
+            player = ActorCast<CPlayerObject, &m_dynamic_cast_info__13CPlayerObject>(target);
             if (player) {
                 MakeAI__13CVexxCinemaAIFP13CPlayerObjectRC7vector3(player, position);
             }

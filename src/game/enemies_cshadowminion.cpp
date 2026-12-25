@@ -121,7 +121,7 @@ typedef Bosses::CNormalYabu2::CYabuBigFireball CYabuBigFireball;
 void __dt_t8safe_ptr1Z6CActor(ActorRef*, int);
 void __ct__17safe_ptr_6CActor_FP6CActor(ActorRef*, CActor*);
 extern const void* const lbl_802BD360[];  // the method table of CYabuBigFireball
-extern const CActorModeInfo lbl_80282BC8[];
+extern const CActorModeInfo m_ModeTable__Q26Bosses12CNormalYabu2[];
 extern const CActorModeInfoList lbl_80282B84;
 void fn_801C3840(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
 void __dt__9CCreatureFv(CCreature*, int);
@@ -168,7 +168,7 @@ float CNormalYabu2::CYabuBigFireball::MovingSpeed() const {
     return CCreature::MovingSpeed();
 }
 
-const CActorModeInfo* CNormalYabu2::ModeTable() const { return lbl_80282BC8; }
+const CActorModeInfo* CNormalYabu2::ModeTable() const { return m_ModeTable__Q26Bosses12CNormalYabu2; }
 const CActorModeInfoList* CNormalYabu2::ModeHierarchy() const { return &lbl_80282B84; }
 
 }

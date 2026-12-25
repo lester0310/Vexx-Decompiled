@@ -51,12 +51,12 @@ extern char lbl_80309C16;                   // the CDebug object
 extern const char lbl_8025A210[];
 extern const Property lbl_8025A37C;
 extern const char lbl_8025A38C[], lbl_8025A3AC[];
-extern DebugWatch lbl_8030A8BC;
+extern DebugWatch Rendering__13DebugSettings;
 extern MaterialManager* _g_pMaterialManager;
 extern FogManager* _g_pFogManager;
 extern PostProcessing* _s_pPostProcessing__15CPostProcessing;
 extern void* lbl_8030A0B4;                  // the alpha manager, defined in alpha_manager.cpp
-extern Level* lbl_802A4A60;                 // the level that waits for the end of a video
+extern Level* LevelThatLastInstalledHandlerForEndOfVideoStream;                 // the level that waits for the end of a video
 extern VideoPlayer* lbl_802A4B48;
 
 void reserve__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUi(Vector<CActor*>*, int);
@@ -422,7 +422,7 @@ void fn_80051134(Level* level) {
 // CLevel::RenderProps
 int RenderProps__6CLevelFP7CCamera(Level* level, Camera* camera) {
     int rendered = 0;
-    if (!level->props.IsEmpty() && camera && lbl_8030A8BC.renderProps) {
+    if (!level->props.IsEmpty() && camera && Rendering__13DebugSettings.renderProps) {
         rendered = 1;
         RenderProps__16CRenderOptimizerCFR7CCamera(level->propTree);
     }
@@ -692,14 +692,14 @@ void AddExpensiveTask__6CLevelFP11CSimpleTaskiP6CActor(Level* level, SimpleTask*
 // HandleEndOfVideoStream
 void HandleEndOfVideoStream__FPv(void* owner) {
     Level* level = (Level*)owner;
-    if (level && level == lbl_802A4A60)
+    if (level && level == LevelThatLastInstalledHandlerForEndOfVideoStream)
         level->HandleEndOfVideoStream();
 }
 
 // CLevel::SetHandlerForEndOfVideoStream
 void SetHandlerForEndOfVideoStream__6CLevelFv(Level* level) {
     if (lbl_802A4B48) {
-        lbl_802A4A60 = level;
+        LevelThatLastInstalledHandlerForEndOfVideoStream = level;
         lbl_802A4B48->Notify(level, HandleEndOfVideoStream__FPv);
     }
 }

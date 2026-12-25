@@ -5,7 +5,7 @@
 extern "C" {
 extern float lbl_8027A0E8;
 extern const float lbl_8027A0EC;
-extern float lbl_802A7A3C;
+extern float fPLAYER_MAX_STEP_HEIGHT;
 
 float x_ModAngle2__Ff(float angle);
 
@@ -21,7 +21,7 @@ void CPlayerObject::FirstPersonSetup(CActor& actor) {
     CBasicPhysics* phys = self->m_physics;
     float zero = lbl_8027A0E8;
     vector3* v = &phys->m_velocity;
-    float a = lbl_802A7A3C;
+    float a = fPLAYER_MAX_STEP_HEIGHT;
     v->z = zero;
     v->y = zero;
     v->x = zero;

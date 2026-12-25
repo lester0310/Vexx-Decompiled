@@ -56,7 +56,7 @@ void AdvanceAttackMode__14CBoulderDasherFf(Creature* self) {
 
 // 0x801C2C08 (12 bytes)
 const char* ModeTable__14CBoulderDasherCFv() {
-    return lbl_8028301C;
+    return m_ModeTable__14CBoulderDasher;
 }
 
 // 0x801C2C14 (12 bytes)

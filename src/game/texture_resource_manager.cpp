@@ -27,7 +27,7 @@ CMemoryManager* fn_800AB3D4(void*, CMemoryManager*, void*, int size);
 void fn_8023C1E8(void*, CMemoryManager*, int, void (*)(const void*, int, int));
 void fn_8023C37C(void*, int);
 void RegisterTextureResource__21CResourceCacheManagerFUi();
-extern CMemoryManager* lbl_803097F4;
+extern CMemoryManager* gResourceMemoryHeap;
 extern char lbl_802AAA20[];  // virtual table of CTexturePAKFileData
 extern char lbl_802AA6B0[];  // and of its base class
 extern char lbl_802AA9E0[];  // virtual table of CTextureResourceManager
@@ -171,7 +171,7 @@ void fn_800AD304() { lbl_802A629C->Slot56(); }
 void Install__23CTextureResourceManagerFv() {
     CResourceManager** slot = &_gTextureResourceManager;
     lbl_802A62A0 = fn_8012D2A4(__nw__FUi(68), 0x700000, 0, 0, 0);
-    lbl_802A629C = fn_800AB3D4(__nw__FUi(68), lbl_803097F4, lbl_802A62A0, 0x6C0000);
+    lbl_802A629C = fn_800AB3D4(__nw__FUi(68), gResourceMemoryHeap, lbl_802A62A0, 0x6C0000);
     CResourceManager* manager = __ct__23CTextureResourceManagerFR14CMemoryManager(__nw__FUi(76), lbl_802A629C);
     *slot = manager;
     manager->release = RegisterTextureResource__21CResourceCacheManagerFUi;

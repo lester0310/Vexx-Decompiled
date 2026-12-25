@@ -245,7 +245,7 @@ struct CActorContactCause {
 };
 
 int ParseProperty__19CCollisionLinkCauseFR15CTextFileParser(CActorContactCause* self, CTextFileParser* parser) {
-    PARSE_CAUSE_WITH_FILE(self, parser, lbl_8025CA88, self->actor.type)
+    PARSE_CAUSE_WITH_FILE(self, parser, m_MemberProperties__19CCollisionLinkCause, self->actor.type)
 }
 }
 
@@ -401,7 +401,7 @@ struct CTriggerLinkCause {
 };
 
 int ParseProperty__14CDropLinkCauseFR15CTextFileParser(CTriggerLinkCause* self, CTextFileParser* parser) {
-    PARSE_CAUSE_WITH_FILE(self, parser, lbl_8025CCF4, self->actor.type)
+    PARSE_CAUSE_WITH_FILE(self, parser, m_MemberProperties__14CDropLinkCause, self->actor.type)
 }
 }
 
@@ -633,7 +633,7 @@ extern "C" {
 // 0x8005DAB0 (104 bytes): ParseProperty__22CCounterValueLinkCauseFR15CTextFileParser
 int ParseProperty__22CCounterValueLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C750) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__22CCounterValueLinkCause) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -748,7 +748,7 @@ extern "C" {
 // 0x8005DD78 (104 bytes): ParseProperty__19CTimeOfDayLinkCauseFR15CTextFileParser
 int ParseProperty__19CTimeOfDayLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C80C) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__19CTimeOfDayLinkCause) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -797,7 +797,7 @@ void* __ct__24CTimeOfDayRangeLinkCauseFv(void* memory) {
 extern "C" {
 // 0x8005DEA4 (132 bytes): ParseProperty__24CTimeOfDayRangeLinkCauseFR15CTextFileParser
 int ParseProperty__24CTimeOfDayRangeLinkCauseFR15CTextFileParser(char* self, char* parser) {
-    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C858);
+    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__24CTimeOfDayRangeLinkCause);
     int result = 0;
     if (found != 0) {
         result = 1;
@@ -829,7 +829,7 @@ void* __ct__26CHistoryItemValueLinkCauseFv(void* memory) {
 extern "C" {
 // 0x8005DF80 (140 bytes): ParseProperty__26CHistoryItemValueLinkCauseFR15CTextFileParser
 int ParseProperty__26CHistoryItemValueLinkCauseFR15CTextFileParser(char* self, char* parser) {
-    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C928);
+    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__26CHistoryItemValueLinkCause);
     int result = 0;
     if (found != 0 || ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(self + 0x14, parser, lbl_8025C968, lbl_8025C970) != 0 ||
         ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
@@ -857,7 +857,7 @@ extern "C" {
 // 0x8005E064 (104 bytes): ParseProperty__18CPathNodeLinkCauseFR15CTextFileParser
 int ParseProperty__18CPathNodeLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C980) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__18CPathNodeLinkCause) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -903,7 +903,7 @@ int ParseProperty__26CPerformanceEndedLinkCauseFR15CTextFileParser(char* self, c
 
 extern "C" {
 // 0x8005E1E0 (116 bytes): ConditionIsTrue__26CPerformanceEndedLinkCauseCFPC6CActorPC6CActorPCv
-extern void* lbl_802A4AB0;
+extern void* m_PerformanceGroupToCheck__26CPerformanceEndedLinkCause;
 
 int ConditionIsTrue__26CPerformanceEndedLinkCauseCFPC6CActorPC6CActorPCv(const char* self) {
     const char* text = *reinterpret_cast<char* const*>(self + 0x14);
@@ -911,7 +911,7 @@ int ConditionIsTrue__26CPerformanceEndedLinkCauseCFPC6CActorPC6CActorPCv(const c
     if (*reinterpret_cast<const int*>(text - 8) == 0) {
         result = 1;
     } else {
-        const char* game = reinterpret_cast<const char*>(lbl_802A4AB0);
+        const char* game = reinterpret_cast<const char*>(m_PerformanceGroupToCheck__26CPerformanceEndedLinkCause);
         if (game != 0) {
             const char* name = *reinterpret_cast<char* const*>(game + 0x24);
             if (x_stricmp__FPCcT0(text, *name != 0 ? name : 0) == 0) {
@@ -931,14 +931,14 @@ struct SceneVirtualEntry3 {
     void (*call)(char*, int, int, int);
 };
 
-extern void* lbl_802A4AB0;
+extern void* m_PerformanceGroupToCheck__26CPerformanceEndedLinkCause;
 
 void Trigger__26CPerformanceEndedLinkCauseFR17CPerformanceGroupR6CActor(void* value, char* object) {
     const SceneVirtualEntry3& entry =
         (*reinterpret_cast<const SceneVirtualEntry3**>(object + 0x260))[13];
-    lbl_802A4AB0 = value;
+    m_PerformanceGroupToCheck__26CPerformanceEndedLinkCause = value;
     entry.call(object + entry.adjustment, 32, 0, 0);
-    lbl_802A4AB0 = 0;
+    m_PerformanceGroupToCheck__26CPerformanceEndedLinkCause = 0;
 }
 }
 
@@ -973,7 +973,7 @@ extern "C" {
 // 0x8005E34C (104 bytes): ParseProperty__20CControllerLinkCauseFR15CTextFileParser
 int ParseProperty__20CControllerLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CA3C) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__20CControllerLinkCause) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -1041,7 +1041,7 @@ extern "C" {
 // 0x8005E48C (104 bytes): ParseProperty__15CLevelLinkCauseFR15CTextFileParser
 int ParseProperty__15CLevelLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CB00) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__15CLevelLinkCause) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -1090,7 +1090,7 @@ extern "C" {
 // 0x8005E59C (104 bytes): ParseProperty__20CModeChangeLinkCauseFR15CTextFileParser
 int ParseProperty__20CModeChangeLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CB38) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__20CModeChangeLinkCause) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -1221,7 +1221,7 @@ extern "C" {
 // 0x8005E8B0 (104 bytes): fn_8005E8B0
 int fn_8005E8B0(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CBAC) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__17CDamagedLinkCause) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -1420,7 +1420,7 @@ void* fn_8005ED0C(void* memory) {
 extern "C" {
 // 0x8005ED5C (164 bytes): fn_8005ED5C
 int fn_8005ED5C(char* self, char* parser) {
-    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CD80);
+    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__15CSoundLinkCause);
     int result = 0;
     if (found != 0) {
         result = 1;
@@ -1461,7 +1461,7 @@ void* fn_8005EE48(void* memory) {
 extern "C" {
 // 0x8005EE90 (204 bytes): ParseProperty__21CVideoStreamLinkCauseFR15CTextFileParser
 int ParseProperty__21CVideoStreamLinkCauseFR15CTextFileParser(char* self, char* parser) {
-    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CDC4);
+    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__21CVideoStreamLinkCause);
     int result = 0;
     if (found != 0) {
         result = 1;
@@ -1512,7 +1512,7 @@ extern "C" {
 // 0x8005F004 (104 bytes): fn_8005F004
 int fn_8005F004(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CDE4) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__16CMemoryUnitCause) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -1601,7 +1601,7 @@ extern "C" {
 // 0x8005F1DC (104 bytes): ParseProperty__18CTestPathLinkCauseFR15CTextFileParser
 int ParseProperty__18CTestPathLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CE38) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__18CTestPathLinkCause) != 0) {
         result = 1;
     } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;

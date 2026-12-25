@@ -93,7 +93,7 @@ struct CFlashTexture {
 extern "C" {
 extern CGame* _g_JinxedGame;
 extern CFlashTexture lbl_8031CFD8[3];
-extern safe_ptr lbl_8031EAFC;
+extern safe_ptr m_pSumo__Q26Bosses6CSumo1;
 
 int fn_801555B4(CGame*);
 CActor* DrivingMachinePart__6CActorCFv(const CActor*);                                    // DrivingMachinePart
@@ -178,7 +178,7 @@ extern "C" void Render__13CPlayerObjectFv(CPlayerObject* self) {
         if (link && link->m_seat >= 0 && link->m_hotPoint >= 0) {
             matrix4 world;
             GetHotPoint__6CActorCFiR7matrix4(machine, link->m_hotPoint, world);
-            if (machine == __opP6CActor__Ct8safe_ptr1Z6CActor(&lbl_8031EAFC)) {
+            if (machine == __opP6CActor__Ct8safe_ptr1Z6CActor(&m_pSumo__Q26Bosses6CSumo1)) {
                 const float side = -0.75f;
                 const float drop = -0.6f;
                 const float angle = -1.5707964f;

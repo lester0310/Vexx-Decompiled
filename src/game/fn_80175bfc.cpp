@@ -10,9 +10,9 @@ extern const double lbl_8027A4D8;
 extern const float lbl_8027A4E0; // 0.99999f
 extern const float lbl_8027A4E4; // 1e+06f
 extern const char lbl_8027A4C0[]; // "podl"
-extern int lbl_802A7A00;
+extern int m_bPlayerIsInvincible__13CPlayerObject;
 extern void* _g_JinxedGame;
-extern const CActor::dynamic_cast_info_type lbl_802A7D00;
+extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__9CCreature;
 
 char* x_strstr__FPCcT0(const char*, const char*);
 int HistoryItemValue__5CGameFUi(void*, int);
@@ -31,7 +31,7 @@ static inline CActor* AsCreature(CActor* actor) {
     CActor* target;
     if (actor != 0) {
         const CActor::dynamic_cast_info_type* info = actor->fn_800D221C();
-        const CActor::dynamic_cast_info_type* type = &lbl_802A7D00;
+        const CActor::dynamic_cast_info_type* type = &m_dynamic_cast_info__9CCreature;
         int ok = (type == info) ||
             (info != 0 && CActor::dynamic_cast_type_is_in_hierarchy(type, info->m_parent) != 0);
         if (ok == 0) target = 0; else target = actor;
@@ -144,7 +144,7 @@ void CPlayerObject::HandleDamage(CDamageInfo& info, int arg2) {
             unknown2100 > lbl_8027A4D0 ||
             (flags & 0x40000) == 0 ||
             m_isActive == 0 ||
-            lbl_802A7A00 != 0 ||
+            m_bPlayerIsInvincible__13CPlayerObject != 0 ||
             HistoryItemValue__5CGameFUi(_g_JinxedGame, unknown1464) != 0 ||
             m_powerup == 2 ||
             GetMoveState(this) == 27)

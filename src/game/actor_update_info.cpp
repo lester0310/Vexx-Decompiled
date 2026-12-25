@@ -4,7 +4,7 @@
 
 extern "C" {
 extern const char lbl_8026B85C[];      // "au_a"
-extern const CProperty lbl_8026B864[]; // au_f, au_a
+extern const CProperty MemberProperties__16CActorUpdateInfo[]; // au_f, au_a
 extern const float lbl_8026B894;       // 0.0
 }
 
@@ -12,7 +12,7 @@ CActorUpdateInfo::CActorUpdateInfo() : m_flags(0), m_activeRange(lbl_8026B894) {
 
 int CActorUpdateInfo::ParseProperty(CTextFileParser& parser) {
     int found = 0;
-    if (parser.GetProperty(this, lbl_8026B864)) {
+    if (parser.GetProperty(this, MemberProperties__16CActorUpdateInfo)) {
         found = 1;
         parser.IsName(lbl_8026B85C);
     }

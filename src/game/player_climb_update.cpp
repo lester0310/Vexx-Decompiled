@@ -75,7 +75,7 @@ int MoveActiveClimberProbe__12CPlayerClimbFv(CPlayerClimb* self) {
     ClimberProbe& probe = self->probes[hand];
     Vec3 start = probe.position;
     start.y = self->player->position.y;
-    Vec3 step = WorldDirection__6CActorCFRC7vector3(self->player, Vec3(0.0f, 0.0f, lbl_802A7ABC * self->elapsed));
+    Vec3 step = WorldDirection__6CActorCFRC7vector3(self->player, Vec3(0.0f, 0.0f, fPLAYER_MONKEYBAR_FORWARD_VELOCITY * self->elapsed));
     Vec3 place = start + step;
     ConstrainArmReach__12CPlayerClimbFR7vector3(self, place);
     probe.SetPosition(place);
@@ -124,7 +124,7 @@ void PositionPlayerBetweenClimberProbes__12CPlayerClimbFv(CPlayerClimb* self) {
         place = self->probes[1].found;
     else
         place = self->Middle();
-    place.y -= lbl_802A7AB8;
+    place.y -= fPLAYER_MONKEYBAR_Y_DANGLE_OFFSET;
     if (!MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectF7vector3f(self->player, place, 0.02f)) {
         self->blockedTime += self->elapsed;
         if (self->blockedTime > longest && self->player->CurrentMode() == kMonkeyBarMove)

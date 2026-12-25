@@ -18,7 +18,7 @@ inline CLinkConditional::~CLinkConditional() {
 }
 
 extern "C" {
-extern const CProperty lbl_8025B7B0[4] = {
+extern const CProperty MemberProperties__16CLinkConditional[4] = {
     {"lcG", 4, 16, 0},
     {"lcT", 14, 12, 0},
     {"TargetId", 4, 20, 0},
@@ -29,7 +29,7 @@ extern const CProperty lbl_8025B7B0[4] = {
 // 0x80057F30 (80 bytes): ParseProperty__16CLinkConditionalFR15CTextFileParser
 inline int CLinkConditional::ParseProperty(CTextFileParser& parser) {
     int result = 0;
-    if (parser.GetProperty(this, lbl_8025B7B0))
+    if (parser.GetProperty(this, MemberProperties__16CLinkConditional))
         result = 1;
     return result;
 }
@@ -50,7 +50,7 @@ CLinkConditional* Make__25CActorModeLinkConditionalFv();
 CLinkConditional* Make__28CSpecialValueLinkConditionalFv();
 CLinkConditional* Make__25CTimeOfDayLinkConditionalFv();
 // The conditionals by name, in alphabetical order
-static const PredefinedConditional lbl_8025B8D4[12] = {
+static const PredefinedConditional PredefinedConditionals[12] = {
     {"lc_calc", 1, Make__26CCalculatorLinkConditionalFv},
     {"lc_ch", 2, Make__28CActorChannelLinkConditionalFv},
     {"lc_cont", 3, Make__26CControllerLinkConditionalFv},
@@ -73,13 +73,13 @@ CLinkConditional* CreatePredefinedConditional__16CLinkConditionalFPCc(const char
     int high = 11;
     while (low <= high) {
         int middle = (low + high) / 2;
-        int order = x_stricmp(name, lbl_8025B8D4[middle].name);
+        int order = x_stricmp(name, PredefinedConditionals[middle].name);
         if (order < 0)
             high = middle - 1;
         else if (order > 0)
             low = middle + 1;
         else {
-            found = &lbl_8025B8D4[middle];
+            found = &PredefinedConditionals[middle];
             low = high + 1;
         }
     }

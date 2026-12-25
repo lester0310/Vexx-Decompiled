@@ -153,7 +153,7 @@ inline CRegionPathEffect* __ct__Q27CRegion17CRegionPathEffectFv(CRegionPathEffec
     return self;
 }
 
-extern const CProperty lbl_80269704[] = {
+extern const CProperty MemberProperties__7CRegion[] = {
     {"Drag", 13, 616, 0},
     {"r_nk", 4, 632, 0},
     {"r_np", 13, 636, 0},
@@ -209,7 +209,7 @@ extern const CProperty lbl_80269704[] = {
 // CRegion::ParseProperty
 inline int ParseProperty__7CRegionFR15CTextFileParser(CRegion* self, CTextFileParser* parser) {
     int found = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80269704)) found = 1;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__7CRegion)) found = 1;
     else if (self->CActor::ParseProperty(*parser)) found = 1;
     return found;
 }

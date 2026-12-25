@@ -70,8 +70,8 @@ struct Bounded { char pad0[508]; Bounds* bounds; };
 
 extern "C" {
 extern const int lbl_802CA6C0[], lbl_802CAD68[], lbl_802CB410[];
-extern char lbl_802859F4[], lbl_80285A34[], lbl_80285B00[], lbl_80285C20[], lbl_80285C28[], lbl_80285D6C[], lbl_80285DD4[];
-extern const Property lbl_80285B20, lbl_80285C60, lbl_80285FA4;
+extern char lbl_802859F4[], m_ModeTable__13CShadowMinion[], lbl_80285B00[], lbl_80285C20[], lbl_80285C28[], lbl_80285D6C[], m_ModeTable__6CSliph[];
+extern const Property MemberProperties__13CShadowMinion, lbl_80285C60, MemberProperties__6CSliph;
 extern const char* lbl_802A7E00;    // "AttachPlayer"
 extern const char* lbl_802A7E04;
 extern const char* lbl_802A7E08;

@@ -3,8 +3,8 @@
 #include "game/player.hpp"
 
 extern "C" {
-extern const float lbl_802A7A20; // 0.3f
-extern const float lbl_802A7A3C; // 0.36f
+extern const float fPLAYER_COLL_SPHERE_FEET_RADIUS; // 0.3f
+extern const float fPLAYER_MAX_STEP_HEIGHT; // 0.36f
 extern float lbl_8031E3AC;
 
 float x_sqrt__Ff(float x);
@@ -21,8 +21,8 @@ int CPlayerObject::WallInFrontOfPlayer(const CCollision& col) const {
     const vector3& pos = m_position;
     vector3 start = pos;
     float val = AbsF(lbl_8031E3AC);
-    float radius = lbl_802A7A20;
-    start.y = (start.y - (val + radius)) + (lbl_802A7A3C + 0.05f);
+    float radius = fPLAYER_COLL_SPHERE_FEET_RADIUS;
+    start.y = (start.y - (val + radius)) + (fPLAYER_MAX_STEP_HEIGHT + 0.05f);
 
     vector3 dir = col.m_touchPoint;
     vector3 unused; // unused 16-byte local: reproduces the retail frame (playbook "unused local")

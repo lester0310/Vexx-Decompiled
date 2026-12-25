@@ -43,7 +43,7 @@ void fn_801E13B0(int initialize, int priority) {
 
 // 0x801E13D8 (12 bytes)
 char* ModeTable__7CTikTokCFv() {
-    return lbl_80286358;
+    return m_ModeTable__7CTikTok;
 }
 
 // 0x801E13E4 (12 bytes)

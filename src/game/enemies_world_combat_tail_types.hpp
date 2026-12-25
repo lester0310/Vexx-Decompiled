@@ -376,7 +376,7 @@ struct GameOptions {
     int useShadows;                         // 32
     int unknown36[10];
 };
-extern "C" GameOptions lbl_8030A8BC;
+extern "C" GameOptions Rendering__13DebugSettings;
 
 // ---------------------------------------------------------------- Materials
 class CPS2Texture : public CBaseTexture {

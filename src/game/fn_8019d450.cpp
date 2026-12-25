@@ -1,5 +1,5 @@
 extern const char lbl_80273BF4[];
-extern const int lbl_802A7B54[];
+extern const int IdLookupTbl_1056[];
 
 extern "C" {
 extern void* _g_JinxedGame;
@@ -23,7 +23,7 @@ void Begin__Q28MiniGame16CMiniGameRefereeFv(void* thisPtr) {
     int r27 = 0;
     while (r27 < *(int*)(self + 0x2A4)) {
         int* slots = (int*)(self + 0x2F4);
-        const int* base = lbl_802A7B54;
+        const int* base = IdLookupTbl_1056;
         void* actor = *(void**)(self + 0x314 + r27 * 4);
         int r31 = 0;
         if (*(void**)((char*)actor + 0x228) != 0) {
@@ -60,7 +60,7 @@ void Begin__Q28MiniGame16CMiniGameRefereeFv(void* thisPtr) {
         int off = 0;
         do {
             if (*p == -1) {
-                *p = *(const int*)((const char*)lbl_802A7B54 + off);
+                *p = *(const int*)((const char*)IdLookupTbl_1056 + off);
             }
             r27++;
             p++;

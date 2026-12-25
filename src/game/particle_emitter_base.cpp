@@ -80,12 +80,12 @@ void StreamlineData__8CEmitDefFv(void* self) {
     }
 }
 extern const char lbl_802A6530[];
-extern int lbl_802A6534[];
+extern int shapeList__8CEmitDef[];
 extern int x_strcmp__FPCcT0(const char*, const char*);
 
 // 0x8012B050 (100 bytes): GetShapeType__8CEmitDefFPc — scan the 8-byte (name, value)
 // table at lbl_802A6530 for 168 bytes; return the matching value, else
-// the fallback word at lbl_802A6534.
+// the fallback word at shapeList__8CEmitDef.
 int GetShapeType__8CEmitDefFPc(const char* name) {
     const char* const* entry = (const char* const*)lbl_802A6530;
     const char* end = lbl_802A6530 + 168;
@@ -96,6 +96,6 @@ int GetShapeType__8CEmitDefFPc(const char* name) {
             return (int)entry[1];
         }
     } while ((const char*)entry <= end);
-    return lbl_802A6534[0];
+    return shapeList__8CEmitDef[0];
 }
 }

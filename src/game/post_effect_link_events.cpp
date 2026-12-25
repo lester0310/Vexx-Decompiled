@@ -183,7 +183,7 @@ static inline FullScreenEffect* ExistingFullScreenEffect(const char* name) {
 extern "C" {
 // Constants stand in the order of the retail file: the text file properties of the event classes, each one before the functions that follow it there.
 extern const char lbl_8025C458[] = "";   // INFERRED: from a header; not used here
-extern const CProperty lbl_8025C464[3] = {
+extern const CProperty MemberProperties__30CFullScreenPostEffectLinkEvent[3] = {
     {"A", 4, 44, 0},
     {"gF", 5, 48, 0},
     {0, 0, 0, 0},
@@ -237,19 +237,19 @@ void Start__34CPrismEdgedBlurPostEffectLinkEventCFR6CLevel(CColorPostEffectLinkE
 }
 
 extern "C" {
-extern const CProperty lbl_8025C500[2] = {
+extern const CProperty MemberProperties__30CMotionBlurPostEffectLinkEvent[2] = {
     {"al", 13, 52, 0},
     {0, 0, 0, 0},
 };
 extern const char lbl_8025C520[] = "Post effect: start motion blur";
 extern const char lbl_8025C540[] = "Fred";
-extern const CProperty lbl_8025C550[4] = {
+extern const CProperty MemberProperties__34CGaussianFilterPostEffectLinkEvent[4] = {
     {"al", 13, 52, 0},
     {"wd", 1, 56, 0},
     {"ht", 1, 60, 0},
     {0, 0, 0, 0},
 };
-extern const CProperty lbl_8025C598[3] = {
+extern const CProperty MemberProperties__29CWaterWarpPostEffectLinkEvent[3] = {
     {"rs", 13, 56, 0},
     {"ws", 13, 60, 0},
     {0, 0, 0, 0},
@@ -279,7 +279,7 @@ void Start__29CWaterWarpPostEffectLinkEventCFR6CLevel(CColorPostEffectLinkEvent*
 }
 
 extern "C" {
-extern const CProperty lbl_8025C5FC[5] = {
+extern const CProperty MemberProperties__28CSuckHolePostEffectLinkEvent[5] = {
     {"hx", 13, 52, 0},
     {"hy", 13, 56, 0},
     {"di", 14, 60, 0},
@@ -380,7 +380,7 @@ extern "C" {
 // 0x8005A990 (92 bytes): ParseProperty__30CFullScreenPostEffectLinkEventFR15CTextFileParser
 int ParseProperty__30CFullScreenPostEffectLinkEventFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__30CFullScreenPostEffectLinkEvent) != 0) {
         result = 1;
     } else {
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -512,7 +512,7 @@ int ParseProperty__30CRadialBlurPostEffectLinkEventFR15CTextFileParser(CColorPos
     } else if (parser->GetNamedColor(ColorKey(), &color)) {
         self->color.Set(color);
         result = 1;
-    } else if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464)) {
+    } else if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__30CFullScreenPostEffectLinkEvent)) {
         result = 1;
     } else {
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -574,7 +574,7 @@ int ParseProperty__34CPrismEdgedBlurPostEffectLinkEventFR15CTextFileParser(CColo
     } else if (parser->GetNamedColor(ColorKey(), &color)) {
         self->color.Set(color);
         result = 1;
-    } else if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464)) {
+    } else if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__30CFullScreenPostEffectLinkEvent)) {
         result = 1;
     } else {
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -646,8 +646,8 @@ extern "C" {
 // 0x8005B178 (120 bytes): ParseProperty__30CMotionBlurPostEffectLinkEventFR15CTextFileParser
 int ParseProperty__30CMotionBlurPostEffectLinkEventFR15CTextFileParser(void* self, void* parser) {
     int result;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C500) != 0 ||
-        GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__30CMotionBlurPostEffectLinkEvent) != 0 ||
+        GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__30CFullScreenPostEffectLinkEvent) != 0) {
         result = 1;
     } else {
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -709,8 +709,8 @@ extern "C" {
 // 0x8005B2FC (120 bytes): ParseProperty__34CGaussianFilterPostEffectLinkEventFR15CTextFileParser
 int ParseProperty__34CGaussianFilterPostEffectLinkEventFR15CTextFileParser(void* self, void* parser) {
     int result;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C550) != 0 ||
-        GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__34CGaussianFilterPostEffectLinkEvent) != 0 ||
+        GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__30CFullScreenPostEffectLinkEvent) != 0) {
         result = 1;
     } else {
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -770,12 +770,12 @@ extern "C" {
 int ParseProperty__29CWaterWarpPostEffectLinkEventFR15CTextFileParser(CColorPostEffectLinkEvent* self, CPostEffectParser* parser) {
     int result = 0;
     unsigned int color = result;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C598)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__29CWaterWarpPostEffectLinkEvent)) {
         result = 1;
     } else if (parser->GetNamedColor(ColorKey(), &color)) {
         self->color.Set(color);
         result = 1;
-    } else if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464)) {
+    } else if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__30CFullScreenPostEffectLinkEvent)) {
         result = 1;
     } else {
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -836,8 +836,8 @@ extern "C" {
 // 0x8005B678 (120 bytes): ParseProperty__28CSuckHolePostEffectLinkEventFR15CTextFileParser
 int ParseProperty__28CSuckHolePostEffectLinkEventFR15CTextFileParser(void* self, void* parser) {
     int result;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C5FC) != 0 ||
-        GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__28CSuckHolePostEffectLinkEvent) != 0 ||
+        GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__30CFullScreenPostEffectLinkEvent) != 0) {
         result = 1;
     } else {
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);

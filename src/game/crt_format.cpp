@@ -9,7 +9,7 @@ struct RecoveryFormatBuffer { char* cursor; int unused1; int limit1; unsigned sh
 extern "C" { extern char** lbl_8031FFEC __attribute__((section(".sdata"))); }
 extern "C" { extern const char lbl_802A46E4[]; }
 extern "C" { int x_vsprintf__FPcPCcPc(char*, void*, const char*, void*); }
-extern "C" { extern char lbl_80258EA0[]; }
+extern "C" { extern char lconv[]; }
 extern "C" {
 // 0x8003A638 (28 bytes): tolower
 // Name from the official library, identified by use; not in the PS2 symbols.
@@ -472,7 +472,7 @@ extern "C" {
 // 0x8003C5B4 (12 bytes): _localeconv_r
 // Name from the official library, identified by use; not in the PS2 symbols.
 char* _localeconv_r(void*) {
-    return lbl_80258EA0;
+    return lconv;
 }
 }
 

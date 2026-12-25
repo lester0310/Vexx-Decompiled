@@ -616,7 +616,7 @@ extern MipColor mip_clut_color(int) __asm__("fn_80132900");
 extern void mip_read_pixel(MipPixel*, int, int, int, ...) __asm__("fn_80132AD8");
 extern void mip_put_pixel(int, int, const void*, int) __asm__("fn_80132CCC");
 extern void build_mips(PixelBitmap*, int, int, int, unsigned int*) __asm__("BuildMips__8x_bitmapFiiiPUi");
-extern unsigned int lbl_802A6610[];
+extern unsigned int mipTints[];
 extern int lbl_8030AC60, lbl_8030AC58;
 }
 
@@ -796,8 +796,8 @@ void BuildMips__8x_bitmapFiiiPUi(void* selfPtr, int mips, int align32, int tint,
         unsigned int* buf = (unsigned int*)mip_alloc(w[i] * 4 * h[i], lbl_80270F88, 0);
         mip_resample(self, full, w[0], h[0], buf, w[i], h[i]);
         if (tint) {
-            if (tints != 0) x_memcpy_pointer(lbl_802A6610, tints, 32);
-            unsigned int tintColor = lbl_802A6610[i];
+            if (tints != 0) x_memcpy_pointer(mipTints, tints, 32);
+            unsigned int tintColor = mipTints[i];
             int tr = tintColor >> 24, tg = (tintColor >> 16) & 0xff, tb = (tintColor >> 8) & 0xff;
             for (int y = 0; y < h[i]; y++) {
                 for (int x = 0; x < w[i]; x++) {

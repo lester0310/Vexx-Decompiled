@@ -1185,10 +1185,10 @@ vector3 CActor::YAxisInWorld() const {
 }
 
 // 0x800C12AC (276 bytes): ZAxisInWorld__6CActorCFv
-extern "C" const vector3 lbl_80309FA0;
+extern "C" const vector3 m_ZAxis__6CActor;
 
 vector3 CActor::ZAxisInWorld() const {
-    vector3 axis = WorldDirection(lbl_80309FA0);
+    vector3 axis = WorldDirection(m_ZAxis__6CActor);
     axis.Normalize();
     return axis;
 }

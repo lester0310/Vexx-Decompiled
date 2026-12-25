@@ -21,7 +21,7 @@ void Setup__13CMiniGooBeastFv(GooBeast* self) {
 // 0x801D4824 (104 bytes)
 int ParseProperty__13CMiniGooBeastFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80284C60))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &MemberProperties__13CMiniGooBeast))
         parsed = 1;
     else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser))
         parsed = 1;

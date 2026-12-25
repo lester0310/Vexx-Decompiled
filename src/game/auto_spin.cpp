@@ -18,9 +18,9 @@ public:
 };
 
 extern "C" {
-extern const CProperty lbl_8026B954[]; // SpinAY, SpinAYL, SpinAX, SpinAXT, SpinAXL, SpinAZ, SpinAZT, SpinAZL, SpinAZF
+extern const CProperty m_MemberProperties__9CAutoSpin[]; // SpinAY, SpinAYL, SpinAX, SpinAXT, SpinAXL, SpinAZ, SpinAZT, SpinAZL, SpinAZF
 extern const char lbl_8026B90C[];      // "SpinAY"
-extern vector3 lbl_80309FC4;           // the x axis
+extern vector3 m_Rightward__6CActor;           // the x axis
 }
 
 namespace x_std {
@@ -205,7 +205,7 @@ void CAutoSpin::Update(CActor& actor, float dt, const vector3& movement) {
                     vector3 direction = actor.UnscaledLocalDirection(slide);
                     direction.x = 0.0f;
                     vector3 axis = Cross(point, direction);
-                    float side = Dot(axis, lbl_80309FC4) >= 0.0f ? 1.0f : -1.0f;
+                    float side = Dot(axis, m_Rightward__6CActor) >= 0.0f ? 1.0f : -1.0f;
                     if (radius >= 0.01f) {
                         float distance = x_sqrt__Ff(direction.y * direction.y + direction.z * direction.z);
                         float velocity = -distance / x_std::max(0.001f, dt);
@@ -255,7 +255,7 @@ CAutoSpin::~CAutoSpin() {}
 
 int CAutoSpin::ParseProperty(CTextFileParser& parser) {
     int found = 0;
-    if (parser.GetProperty(this, lbl_8026B954)) {
+    if (parser.GetProperty(this, m_MemberProperties__9CAutoSpin)) {
         found = 1;
         if (parser.IsName(lbl_8026B90C) && m_yaw.m_speed != 0.0f)
             m_yaw.m_kind = 1;
@@ -263,4 +263,4 @@ int CAutoSpin::ParseProperty(CTextFileParser& parser) {
     return found;
 }
 
-bool CAutoSpin::IsProperty(const CTextFileParser& parser) { return parser.IsProperty(lbl_8026B954) != 0; }
+bool CAutoSpin::IsProperty(const CTextFileParser& parser) { return parser.IsProperty(m_MemberProperties__9CAutoSpin) != 0; }

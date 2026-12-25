@@ -8,7 +8,7 @@ struct CProperty;
 class CTextFileParser;
 
 extern "C" {
-extern const CProperty lbl_8026BCBC[];
+extern const CProperty m_MemberProperties__16CBounceBehaviour[];
 extern const float lbl_8026BB20; // 0.0
 extern const float lbl_8026BE9C; // 0.0
 extern const float lbl_8026BEA0; // 0.0
@@ -277,9 +277,9 @@ int CBounceBehaviour::Bounce(CActor& actor, CActor& target, const CCollision& co
 
 int CBounceBehaviour::ParseProperty(CTextFileParser& parser) {
     int found = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(&parser, this, lbl_8026BCBC))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(&parser, this, m_MemberProperties__16CBounceBehaviour))
         found = 1;
     return found;
 }
 
-bool CBounceBehaviour::IsProperty(const CTextFileParser& parser) { return FindProperty__15CTextFileParserFPC9CProperty(&parser, lbl_8026BCBC) != 0; }
+bool CBounceBehaviour::IsProperty(const CTextFileParser& parser) { return FindProperty__15CTextFileParserFPC9CProperty(&parser, m_MemberProperties__16CBounceBehaviour) != 0; }

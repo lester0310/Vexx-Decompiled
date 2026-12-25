@@ -5,7 +5,7 @@
 extern "C" {
 extern float lbl_8031E3AC;
 extern const float lbl_8027CE9C;
-extern const float lbl_802A7A20;
+extern const float fPLAYER_COLL_SPHERE_FEET_RADIUS;
 
 }
 
@@ -14,5 +14,5 @@ float CPlayerObject::DistanceFromRootToBottomOfFeet() const {
     if (f < lbl_8027CE9C) {
         f = -f;
     }
-    return f + lbl_802A7A20;
+    return f + fPLAYER_COLL_SPHERE_FEET_RADIUS;
 }

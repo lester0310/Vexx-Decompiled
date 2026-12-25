@@ -3,7 +3,7 @@
 #include "game/actor_parts.hpp"
 
 extern "C" {
-extern const CProperty lbl_8026B6C4[]; // a_shl, a_shw, a_shh, a_shs
+extern const CProperty m_MemberProperties__12CActorShadow[]; // a_shl, a_shw, a_shh, a_shs
 extern const float lbl_8026B714;       // 0.0
 extern const float lbl_8026B718;       // 0.0
 extern const float lbl_8026B71C;       // 0.0
@@ -19,7 +19,7 @@ CActorShadow::~CActorShadow() {}
 
 int CActorShadow::ParseProperty(CTextFileParser& parser) {
     int found = 0;
-    if (parser.GetProperty(this, lbl_8026B6C4)) {
+    if (parser.GetProperty(this, m_MemberProperties__12CActorShadow)) {
         found = 1;
         if (m_width <= lbl_8026B71C)
             m_width = m_length;
@@ -27,4 +27,4 @@ int CActorShadow::ParseProperty(CTextFileParser& parser) {
     return found;
 }
 
-bool CActorShadow::IsProperty(const CTextFileParser& parser) { return parser.IsProperty(lbl_8026B6C4) != 0; }
+bool CActorShadow::IsProperty(const CTextFileParser& parser) { return parser.IsProperty(m_MemberProperties__12CActorShadow) != 0; }

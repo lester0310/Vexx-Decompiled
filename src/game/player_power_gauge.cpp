@@ -4,7 +4,7 @@
 
 extern "C" {
 extern const float lbl_802A7A28;
-extern vector3 lbl_8031E410;
+extern vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT;
 
 void fn_800D1EE8(void *self, unsigned int flags);
 }
@@ -25,5 +25,5 @@ void CPlayerObject::LedgeShimmyExit(CActor& actor) {
     CCollisionPart* sub = table[2];
     sub->SetRadius(level);
 
-    object->unknown14304 = lbl_8031E410;
+    object->unknown14304 = fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT;
 }

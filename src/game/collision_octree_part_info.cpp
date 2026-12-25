@@ -3,7 +3,7 @@
 class CProperty;
 
 extern "C" {
-extern const CProperty lbl_8026E1A8[];
+extern const CProperty MemberProperties__Q214CCollisionPart9CPartInfo[];
 extern const char lbl_8026E1F8[];
 extern const char lbl_8026E200[];
 extern const char lbl_8026E208[];
@@ -98,7 +98,7 @@ extern "C" bool ParseProperty__Q214CCollisionPart9CPartInfoFR15CTextFileParser(
     bool handled = false;
     int value = 0;
 
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(&parser, self, lbl_8026E1A8) != 0)
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(&parser, self, MemberProperties__Q214CCollisionPart9CPartInfo) != 0)
     {
         handled = true;
     }

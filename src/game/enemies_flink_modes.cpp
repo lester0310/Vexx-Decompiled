@@ -4,10 +4,10 @@
 #include "game/creature_species.hpp"
 
 extern "C" {
-extern const CActorModeInfo lbl_802866C8[];
+extern const CActorModeInfo m_ModeTable__10CYabuGuard[];
 extern const CActorModeInfoList lbl_802866AC;
-extern const CProperty lbl_80286738[];
-extern const int lbl_802867F8[2];
+extern const CProperty MemberProperties__10CYabuGuard[];
+extern const int FlankAnimationOverlays__23_unnamed_YabuGuard_cpp_[2];
 extern const void* const lbl_802CDC48[];  // the method table of CYabuGuard
 extern int lbl_8031ECD8;
 void fn_801C3840(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
@@ -22,7 +22,7 @@ void fn_801E3794(int initialize, unsigned short priority) {
 
 // 0x801E37BC (12 bytes)
 const CActorModeInfo* CYabuGuard::ModeTable() const {
-    return lbl_802866C8;
+    return m_ModeTable__10CYabuGuard;
 }
 
 // 0x801E37C8 (12 bytes)
@@ -91,7 +91,7 @@ void CYabuGuard::Setup() {
 // 0x801E3970 (104 bytes)
 int CYabuGuard::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
-    if (parser.GetProperty(this, lbl_80286738) != 0)
+    if (parser.GetProperty(this, MemberProperties__10CYabuGuard) != 0)
         parsed = 1;
     else if (CCreature::ParseProperty(parser) != 0)
         parsed = 1;
@@ -100,7 +100,7 @@ int CYabuGuard::ParseProperty(CTextFileParser& parser) {
 
 // 0x801E39D8 (64 bytes)
 int CYabuGuard::ChooseFlankAnimationOverlay() {
-    const int* overlays = lbl_802867F8;
+    const int* overlays = FlankAnimationOverlays__23_unnamed_YabuGuard_cpp_;
     return overlays[x_rand2__Fii(0, 1)];
 }
 

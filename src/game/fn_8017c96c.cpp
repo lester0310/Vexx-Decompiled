@@ -15,7 +15,7 @@ struct CLevel;
 extern "C" {
 extern const vector3 lbl_8031E3A8; // foot offset
 extern const vector3 lbl_8031E3C0; // eye offset
-extern float lbl_802A7A24;         // player radius
+extern float fPLAYER_COLL_SPHERE_MIDDLE_RADIUS;         // player radius
 
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
     const CLevel*, CCollision&, const CPlayerObject*, int, const vector3&, const vector3&, float);
@@ -53,14 +53,14 @@ int CPlayerObject::FeelAboutForWallGrabSuitability(const CCollision& collision) 
         return 0;
     }
     start = RightwardInWorld();
-    start *= lbl_802A7A24;
+    start *= fPLAYER_COLL_SPHERE_MIDDLE_RADIUS;
     start += PositionOf(this);
     if (!FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
             m_level, hit, this, 3, start, direction, radius)) {
         return 0;
     }
     start = LeftwardInWorld();
-    start *= lbl_802A7A24;
+    start *= fPLAYER_COLL_SPHERE_MIDDLE_RADIUS;
     start += PositionOf(this);
     if (!FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
             m_level, hit, this, 3, start, direction, radius)) {

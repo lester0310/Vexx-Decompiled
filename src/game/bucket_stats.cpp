@@ -22,17 +22,17 @@ void Print__FPCce(const char* format, ...) {
     platform_va_start(arguments, format);
     vsprintf(text, format, arguments);
     platform_va_end(arguments);
-    if (!lbl_8031F480)
+    if (!print_function)
         lbl_80309C00.Print(0, lbl_80289798, text);
     else
-        lbl_8031F480(text);
+        print_function(text);
 }
 
 }
 
 // One line of totals, or a picture of all chunks and one line for each.
 void CMemoryBucket::ShowStats(int detailed, PrintFunction print) const {
-    lbl_8031F480 = print;
+    print_function = print;
     int total = 0;
     const ChunkList* const lists[4] = { &empty, &full, &partial, 0 };
     int chunks = 0;
@@ -98,7 +98,7 @@ void CMemoryBucket::ShowStats(int detailed, PrintFunction print) const {
             }
         }
     }
-    lbl_8031F480 = 0;
+    print_function = 0;
 }
 
 // The new bucket gets `reserved` empty chunks.

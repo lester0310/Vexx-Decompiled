@@ -430,7 +430,7 @@ Path* PathWithName__6CPathsCFPCc(const Items<Path*>* self, const char* name) {
 }
 
 // The properties of a path.
-extern const CProperty lbl_80261148[] = {
+extern const CProperty MemberProperties__5CPath[] = {
     {"Id", 4, 56, 0},
     {"Period", 13, 24, 0},
     {"UseScale", 8, 28, 0},
@@ -443,7 +443,7 @@ extern const CProperty lbl_80261148[] = {
 // Written here because retail has its strings before the constants of the next functions.
 inline int ParsePathProperty(Path* self, Parser* parser) {
     int isUsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80261148))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__5CPath))
         isUsed = 1;
     else if (parser->Is("Type")) {
         if (parser->ValueIs("Open")) {

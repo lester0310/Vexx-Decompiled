@@ -92,12 +92,12 @@ inline CLinkCause::CLinkCause() {
     type = 0;
     rechargeTime = 0.0f;
     formula = 0;
-    lbl_803078DC.Add();
+    m_TotalCount__10CLinkCause.Add();
 }
 
 // 0x800575F4 (116 bytes): __dt__10CLinkCauseFv
 inline CLinkCause::~CLinkCause() {
-    lbl_803078DC.Remove();
+    m_TotalCount__10CLinkCause.Remove();
 }
 
 // 0x80057668 (48 bytes): IsTriggeredOnThisHost__10CLinkCauseCFv
@@ -157,8 +157,8 @@ void fn_80057564(int initialize, int priority) {
         return;
     }
     if (initialize != 0) {
-        lbl_803078DC.active = 0;
-        lbl_803078DC.highest = 0;
+        m_TotalCount__10CLinkCause.active = 0;
+        m_TotalCount__10CLinkCause.highest = 0;
     }
 }
 

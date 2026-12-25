@@ -42,7 +42,7 @@ typedef void (*InputDeviceConnCallback)(int, int);
 
 extern "C" {
 extern const ButtonMapEntry lbl_80262D7C[];
-extern const StickMapEntry lbl_80262E00[];
+extern const StickMapEntry m_axisLookupTable1__13CInputManager[];
 extern const AnalogMapEntry lbl_80262E20[];
 extern const float lbl_80262FC4;  // 0.6f
 extern const float lbl_80262FC8;  // -0.6f
@@ -52,8 +52,8 @@ extern const float lbl_80263028;  // 0.0f
 extern const float lbl_8026302C;  // 1.0f
 
 extern InputDevice lbl_8031FB30[8];
-extern int lbl_803207F8;
-extern InputUpdateCallback lbl_803207FC;
+extern int m_numberOfJoysticks__13CInputManager;
+extern InputUpdateCallback m_pUpdateCallback__13CInputManager;
 extern int lbl_80320800;
 extern int lbl_80320804;
 extern int lbl_80320808;
@@ -86,10 +86,10 @@ void CInputManager_ProcessInputEvents(void) {
                     InputDevice* dev = &lbl_8031FB30[devIdx];
                     if (((short*)&ev)[1] == 384) {
                         x_memset__FPvii(dev, 0, sizeof(InputDevice));
-                        lbl_803207F8++;
+                        m_numberOfJoysticks__13CInputManager++;
                         dev->connected = 1;
                         dev->buttonMap = lbl_80262D7C;
-                        dev->stickMap = lbl_80262E00;
+                        dev->stickMap = m_axisLookupTable1__13CInputManager;
                         dev->analogMap = lbl_80262E20;
                         dev->deviceType = ((signed char*)&ev)[6];
                         dev->deviceNum = ((short*)&ev)[0];
@@ -97,7 +97,7 @@ void CInputManager_ProcessInputEvents(void) {
                     } else if (((short*)&ev)[1] == 383) {
                         x_memset__FPvii(dev, 0, sizeof(InputDevice));
                         dev->connected = 0;
-                        lbl_803207F8--;
+                        m_numberOfJoysticks__13CInputManager--;
                         CInputManager_HandleDeviceConnection(devIdx, 0);
                     }
                 }
@@ -169,8 +169,8 @@ void Update__13CInputManagerFv(void) {
         }
     }
     INPUT_ClearDebounce__Fv();
-    if (lbl_803207FC != 0)
-        lbl_803207FC();
+    if (m_pUpdateCallback__13CInputManager != 0)
+        m_pUpdateCallback__13CInputManager();
 }
 
 void fn_800862C4(void) {
@@ -183,7 +183,7 @@ void fn_800862E4(void) {
 
 void CInputManager_Reset(void) {
     x_memset__FPvii(lbl_8031FB30, 0, sizeof(lbl_8031FB30));
-    lbl_803207F8 = 0;
+    m_numberOfJoysticks__13CInputManager = 0;
     lbl_80320800 = 0;
     lbl_80320804 = 0;
     lbl_80320808 = 0;
@@ -248,7 +248,7 @@ void fn_800865CC(InputDeviceConnCallback cb) {
 }
 
 void SetUpdateCallback__13CInputManagerFPFv_v(InputUpdateCallback cb) {
-    lbl_803207FC = cb;
+    m_pUpdateCallback__13CInputManager = cb;
 }
 
 }

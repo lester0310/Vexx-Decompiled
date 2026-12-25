@@ -1257,7 +1257,7 @@ extern int lbl_8031F4A4[];                          // directions of the dome
 extern int lbl_8031F4B4[];                          // distances of the dome points
 extern FollowCameraParameters lbl_8030A0DC;
 extern float lbl_802A63D4;                          // radius of the occlusion test
-extern int lbl_802A80F8;                            // collision mask of the occlusion test
+extern int kCollisionAvoidanceTypes;                            // collision mask of the occlusion test
 extern const char lbl_802D2FD0[];
 
 float ActorWeight__25CFreeFollowCameraBehaviorFPC6CActor(const CFreeFollowCameraBehavior*, const CActor*);
@@ -1366,10 +1366,10 @@ void Initialize__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* self) 
     self->physics->unknown12 = 0.0f;
     self->physics->unknown20 = 0.0f;
     self->physics->unknown24 = 0.01f;
-    lbl_802A80F8 = _g_Game->collisionMasks->player | 0x102;
+    kCollisionAvoidanceTypes = _g_Game->collisionMasks->player | 0x102;
     SetCollides__6CActorFi(self, 1);
     self->ClearFlags(0x10);
-    self->collisionMask = lbl_802A80F8;
+    self->collisionMask = kCollisionAvoidanceTypes;
     self->unknown115 = 1;
     reserve__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FUi(lbl_8031F4A4, 1000);
     reserve__Q25x_std32vector_f_Q25x_std12allocator_f__FUi(lbl_8031F4B4, 1000);
@@ -1532,7 +1532,7 @@ vector3 GetTAConeApex__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* 
                 -(focus = GetThirdPersonCamera__15CCameraBehaviorCFv(self)->focusActor, fn_800D22FC(focus).Dot(ZAxisInWorld__6CActorCFv(focus)));
             if (move.LengthSquared() > 0.001f &&
                 FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-                    self->level, collision, 0, lbl_802A80F8, from, move, 0.0f))
+                    self->level, collision, 0, kCollisionAvoidanceTypes, from, move, 0.0f))
                 apex = SourcePosition__10CCollisionCFv(&collision);
             else
                 apex = from + move;
@@ -1605,7 +1605,7 @@ int TestForOcclusion__25CFreeFollowCameraBehaviorCFv(const CFreeFollowCameraBeha
         vector3 move = to;
         move -= from;
         if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-                self->level, collision, 0, lbl_802A80F8, from, move, 0.0f))
+                self->level, collision, 0, kCollisionAvoidanceTypes, from, move, 0.0f))
             return 1;
     }
     return 0;
@@ -1733,14 +1733,14 @@ int TestForSpinBlocked__25CFreeFollowCameraBehaviorCFf(const CFreeFollowCameraBe
     vector3 move = target;
     move -= from;
     if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-            self->level, collision, self->CameraFocusActor(), lbl_802A80F8, from, move, 0.15f)) {
+            self->level, collision, self->CameraFocusActor(), kCollisionAvoidanceTypes, from, move, 0.15f)) {
         float twice = angle * 2.0f;
         target = RotateAboutPosition__15CCameraBehaviorCFRC7vector3RC7vector3RCf(self, self->position, pivot, twice);
         from = pivot;
         move = target;
         move -= from;
         if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-                self->level, collision, self->CameraFocusActor(), lbl_802A80F8, from, move, 0.15f))
+                self->level, collision, self->CameraFocusActor(), kCollisionAvoidanceTypes, from, move, 0.15f))
             blocked = 1;
     }
     return blocked;
@@ -1770,7 +1770,7 @@ struct CCollisionSubspace {
 };
 
 extern "C" {
-extern float lbl_802A80F4;                          // time that the view may stay blocked
+extern float fMAX_OCCLUSION_TIME_ALLOWED;                          // time that the view may stay blocked
 vector3 NewBruteForceOcclusionResolution__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior*);    // NewBruteForceOcclusionResolution
 vector3 CalculateDesiredPositionVectorRelativeToFocusActor__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior*);
 float fn_800D55A0(const CActor*, const vector3& point);
@@ -1781,7 +1781,7 @@ void DoNextPosition__25CFreeFollowCameraBehaviorFf(CFreeFollowCameraBehavior* se
     vector3 hint(0.0f, 0.0f, 0.0f);
     vector3 turned(0.0f, 0.0f, 0.0f);
     vector3 wanted = self->position;
-    if (self->occludedTime > lbl_802A80F4) {
+    if (self->occludedTime > fMAX_OCCLUSION_TIME_ALLOWED) {
         self->unknown1676 = NewBruteForceOcclusionResolution__25CFreeFollowCameraBehaviorFv(self);
         if (self->unknown1676 == vector3(0.0f, 0.0f, 0.0f))
             return;
@@ -1836,7 +1836,7 @@ void DoNextPosition__25CFreeFollowCameraBehaviorFf(CFreeFollowCameraBehavior* se
     if (self->IsCollidable() && self->unknown1688 <= 0.0f) {
         CCollision collision;
         if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-                self->level, collision, 0, lbl_802A80F8, FocusActorPosition__18CThirdPersonCameraCFv(GetThirdPersonCamera__15CCameraBehaviorCFv(self)),
+                self->level, collision, 0, kCollisionAvoidanceTypes, FocusActorPosition__18CThirdPersonCameraCFv(GetThirdPersonCamera__15CCameraBehaviorCFv(self)),
                 movement + self->position - FocusActorPosition__18CThirdPersonCameraCFv(GetThirdPersonCamera__15CCameraBehaviorCFv(self)), 0.1f))
             return;
     }
@@ -1871,7 +1871,7 @@ vector3 AdjustMovementForOccludingGeometry__25CFreeFollowCameraBehaviorF7vector3
     move -= from;
     CCollision collision;
     if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-            self->level, collision, 0, lbl_802A80F8, from, move, lbl_802A63D4)) {
+            self->level, collision, 0, kCollisionAvoidanceTypes, from, move, lbl_802A63D4)) {
         adjusted = SourcePosition__10CCollisionCFv(&collision);
         if (self->IsWithinRadius1((adjusted - camera->LookatPoint()).Length()))
             return movement;

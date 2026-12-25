@@ -19,7 +19,7 @@ struct quaternion {
 extern "C" {
     extern const float lbl_8027A1A0; // 0.0f
     extern const float lbl_8027A1A4; // 0.017453292f
-    extern const float lbl_802A7A3C; // 0.36f
+    extern const float fPLAYER_MAX_STEP_HEIGHT; // 0.36f
 
     void StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(void*, int);
     void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
@@ -100,5 +100,5 @@ extern "C" void PunchAttackSetup__13CPlayerObjectFR6CActor(char* self) {
     }
 
     *(float*)(self + 1436) = lbl_8027A1A0;
-    SetStepping__13CPlayerObjectFiff(self, 1, lbl_802A7A3C, lbl_802A7A3C);
+    SetStepping__13CPlayerObjectFiff(self, 1, fPLAYER_MAX_STEP_HEIGHT, fPLAYER_MAX_STEP_HEIGHT);
 }

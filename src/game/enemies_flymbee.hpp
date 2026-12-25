@@ -52,12 +52,12 @@ class CGame;
 
 extern "C" {
 extern const int lbl_802C3C28[], lbl_802C42D0[], lbl_802C4978[];
-extern char lbl_802846BC[], lbl_802846F8[], lbl_802848F8[], lbl_80284900[], lbl_80284960[], lbl_80284968[];
+extern char lbl_802846BC[], m_ModeTable__8CFlopper[], lbl_802848F8[], lbl_80284900[], lbl_80284960[], lbl_80284968[];
 extern const Property lbl_802847B8, lbl_80284920, lbl_80284988;
-extern const int lbl_80284A6C[3];
+extern const int ApproachAnimationOverlays__21_unnamed_Flymbee_cpp_[3];
 extern const int ApproachAnimationOverlays[3];
 extern int lbl_8031EBD8, lbl_8031EBE0;
-extern float lbl_8031EBE4;          // cosine of 45 degrees
+extern float MIN_FACING_ANGLE_COSINE__21_unnamed_Flymbee_cpp_;          // cosine of 45 degrees
 extern CGame* _g_JinxedGame;
 
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(ActorBase*, int);

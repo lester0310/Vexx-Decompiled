@@ -3,7 +3,7 @@
 // Symbol: FuryAttackSetup__13CPlayerObjectFR6CActor (FuryAttackSetup__13CPlayerObjectFR6CActor)
 
 extern "C" {
-extern float lbl_802A7A3C;
+extern float fPLAYER_MAX_STEP_HEIGHT;
 extern const float lbl_8027CD28;
 
 void StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(void* self, int a);
@@ -13,7 +13,7 @@ void PlayAnyModeAnimationFrom__6CActorFi(void* self, int a);
 void FuryAttackSetup__13CPlayerObjectFR6CActor(char* self)
 {
     StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(self, 1);
-    float rate = lbl_802A7A3C;
+    float rate = fPLAYER_MAX_STEP_HEIGHT;
     float val = lbl_8027CD28;
     *(float*)(self + 0x59C) = val;
     SetStepping__13CPlayerObjectFiff(self, 1, rate, rate);

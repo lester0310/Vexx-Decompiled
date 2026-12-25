@@ -3,14 +3,14 @@
 #include "game/player.hpp"
 
 extern "C" {
-extern const float lbl_802A7A3C;
+extern const float fPLAYER_MAX_STEP_HEIGHT;
 extern const float lbl_8027CDA0;
 
 }
 
 void CPlayerObject::WallKnockbackSetup(CActor& actor) {
     CPlayerObject* p = static_cast<CPlayerObject*>(&actor);
-    float a = lbl_802A7A3C;
+    float a = fPLAYER_MAX_STEP_HEIGHT;
     p->SetStepping(1, a, a);
     if (p->m_physics == 0)
         p->AddPhysics();

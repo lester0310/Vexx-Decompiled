@@ -38,7 +38,7 @@ struct CHealth {
 
 extern "C" {
 extern const vector3 m_ZeroVector__6CActor;
-extern const char* lbl_802A7BD8;
+extern const char* SUMO_SCORE__Q26Bosses18_unnamed_Sumo_cpp_;
 extern const char* lbl_802A7BE4[];
 extern const char* lbl_802A7C04;
 extern const char* lbl_802A7C08;
@@ -178,7 +178,7 @@ extern "C" void HandleHey__Q26Bosses6CSumo1FR6CActorP6CActorPCcf(CActor* self, v
             held->Velocity().y = up;
             HandleKnocked__13CPlayerObjectFv(held);
             self->OnEvent(6, self, lbl_802A7C14);
-        } else if (x_strcmp__FPCcT0(event, lbl_802A7BD8) == 0) {
+        } else if (x_strcmp__FPCcT0(event, SUMO_SCORE__Q26Bosses18_unnamed_Sumo_cpp_) == 0) {
             __rf__17safe_ptrCFv(&self->m_held)->m_collide |= 8;
             self->OnEvent(6, self, lbl_802A7C18);
         } else if (self->m_active && x_strcmp__FPCcT0(event, lbl_802A7C0C) == 0) {

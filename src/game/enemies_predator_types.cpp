@@ -84,7 +84,7 @@ CreatureTable* Make__8CPodlingFPCcPCcPCc(int type, int name, int file) {
 
 // 0x801D7384 (12 bytes)
 const char* ModeTable__8CPodlingCFv() {
-    return lbl_8028520C;
+    return m_ModeTable__8CPodling;
 }
 
 // 0x801D7390 (12 bytes)
@@ -132,7 +132,7 @@ int ChooseEvadeAnimationOverlay__8CPodlingFv() {
 
 // 0x801D74E8 (236 bytes)
 void Update__8CPodlingFf(Creature* self, float time) {
-    if (lbl_802A7D04 != 0) {
+    if (m_AllCreaturesAreBrainDead__9CCreature != 0) {
         self->V76(1);
         Update__6CActorFf(self, time);
     } else if (fn_801CD7E8(self)) {

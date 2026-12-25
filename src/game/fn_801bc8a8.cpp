@@ -15,7 +15,7 @@ struct NodeVec {
 };
 
 extern "C" {
-extern char lbl_8031EB48;
+extern char m_pCitadelRegion__Q26Bosses9CBaseYabu;
 
 Node8* fn_80254E48(Node8* begin, Node8* end, Node8* target);
 void GetReappearPoint__Q26Bosses15CBaseNormalYabuFR7vector3(void* self, Vec3* outPos);
@@ -66,7 +66,7 @@ void EnterReappearMode__Q26Bosses12CNormalYabu2Fv(char* self) {
         ((int*)rot)[0] = ((int*)&ang)[0]; ((int*)rot)[1] = ((int*)&ang)[1]; ((int*)rot)[2] = ((int*)&ang)[2];
     }
 
-    void* target = __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48);
+    void* target = __cl__Ct8safe_ptr1Z6CActor(&m_pCitadelRegion__Q26Bosses9CBaseYabu);
     rot->y += fn_800D5650(self, target);
     *(unsigned int*)(self + 0x21C) |= 2;
     ResetTargets__10CGeneralAiFv(self);

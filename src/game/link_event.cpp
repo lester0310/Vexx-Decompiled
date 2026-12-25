@@ -228,7 +228,7 @@ CActor* CLinkEvent::FindTarget(int type, unsigned int number, CLevel& level, CAc
 inline bool IsInRange(int value, int low, int high) { return value >= low && value <= high; }
 
 extern "C" {
-extern const CProperty lbl_8025BA5C[9] = {
+extern const CProperty MemberProperties__10CLinkEvent[9] = {
     {"eD", 13, 4, 0},
     {"eX", 13, 8, 0},
     {"eP", 13, 24, 0},
@@ -245,7 +245,7 @@ extern const CProperty lbl_8025BA5C[9] = {
 int CLinkEvent::ParseProperty(CTextFileParser& parser) {
     int result = 0;
     int value = result;
-    if (parser.GetProperty(this, lbl_8025BA5C)) {
+    if (parser.GetProperty(this, MemberProperties__10CLinkEvent)) {
         result = 1;
         if (parser == "eD") {
             if (delay < 0.0f)

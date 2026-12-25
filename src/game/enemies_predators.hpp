@@ -109,12 +109,12 @@ struct ModeSettings { int words[3]; int flags; };
 
 extern "C" {
 extern const int lbl_802C7EB8[], lbl_802C8560[], lbl_802C8C08[];
-extern char lbl_802851F8[], lbl_8028520C[], lbl_80285318[], lbl_80285330[], lbl_8028549C[], lbl_802854C0[];
-extern const Property lbl_80285144, lbl_8028524C, lbl_80285390, lbl_8028547C;
+extern char lbl_802851F8[], m_ModeTable__8CPodling[], lbl_80285318[], m_ModeTable__7CPuggle[], lbl_8028549C[], m_ModeTable__4CRex[];
+extern const Property lbl_80285144, lbl_8028524C, lbl_80285390, MemberProperties__4CRex;
 extern const int lbl_802852A0[1], lbl_8028529C[1];
 extern const char *lbl_802A7DD8, *lbl_802A7DDC, *lbl_802A7DE0, *lbl_802A7DE4, *lbl_802A7DE8, *lbl_802A7DEC, *lbl_802A7DF0, *lbl_802A7DF4,
     *lbl_802A7DF8, *lbl_802A7DFC;
-extern int lbl_802A7D04, lbl_8031EC30, lbl_8031EC58;
+extern int m_AllCreaturesAreBrainDead__9CCreature, lbl_8031EC30, lbl_8031EC58;
 
 void fillWords(int* begin, int* end, const int& value) __asm__("fn_80255410");
 NavNode* CNavData_GetNode(NavData*, int);

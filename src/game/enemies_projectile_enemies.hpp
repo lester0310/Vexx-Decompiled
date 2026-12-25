@@ -44,8 +44,8 @@ extern "C" {
 extern const Vec3 m_ZeroVector__6CActor;
 extern const int lbl_802C2ED8[], lbl_802C3580[];
 extern char lbl_80284514[], lbl_8028451C[], lbl_80284578[], lbl_80284580[];
-extern const Property lbl_8028453C, lbl_802845B0;
-extern const AnimationPair lbl_802A7D20[20];
+extern const Property lbl_8028453C, MemberProperties__13CFlemblossom2;
+extern const AnimationPair OverlayInfo[20];
 extern void* lbl_802A7DC0;
 
 int x_strcmp__FPCcT0(const char*, const char*);

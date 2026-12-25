@@ -3,7 +3,7 @@
 // Symbol: ParseProperty__13CPlayerAttackFR15CTextFileParser (ParseProperty__13CPlayerAttackFR15CTextFileParser)
 
 extern "C" {
-extern const char lbl_80276E84[];
+extern const char MemberProperties__13CPlayerAttack[];
 extern const char lbl_80276F74[];
 extern const float lbl_8027705C;
 
@@ -12,7 +12,7 @@ int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const void*);
 int ParseProperty__13CPlayerAttackFR15CTextFileParser(void* self, void* parser) {
     char* c = (char*)self;
     int r = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80276E84)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__13CPlayerAttack)) {
         r = 1;
 
         void** vt = *(void***)parser;

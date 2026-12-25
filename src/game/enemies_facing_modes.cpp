@@ -6,7 +6,7 @@
 extern "C" {
 extern const CActorModeInfo lbl_80284580[];
 extern const CActorModeInfoList lbl_80284578;
-extern const CProperty lbl_802845B0[];
+extern const CProperty MemberProperties__13CFlemblossom2[];
 extern const void* const lbl_802C2ED8[];  // the method table of CFlemblossom2
 void fn_801C3840(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
 void __dt__9CCreatureFv(CCreature* self);
@@ -56,7 +56,7 @@ void CFlemblossom2::Setup() {
 // 0x801D0398 (104 bytes)
 int CFlemblossom2::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
-    if (parser.GetProperty(this, lbl_802845B0) != 0)
+    if (parser.GetProperty(this, MemberProperties__13CFlemblossom2) != 0)
         parsed = 1;
     else if (CCreature::ParseProperty(parser) != 0)
         parsed = 1;

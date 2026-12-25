@@ -335,7 +335,7 @@ void CPrecisePathFollower::Advance(float dt) {
 }
 
 // Property names, type (8 = on or off, 13 = float), field offset and unit scale
-extern const CProperty lbl_8026CBC4[] = {
+extern const CProperty m_MemberProperties__20CPrecisePathFollower[] = {
     {"SlidesOnPath", 8, 72, 0},       // m_isSliding
     {"FreePathY", 8, 68, 0},          // m_isHeightFree
     {"PathEndBounce", 13, 76, 0},     // m_bounce
@@ -664,11 +664,11 @@ void CPrecisePathFollower::SetTime(float time) {
 
 int CPrecisePathFollower::IsEmpty() const { return m_isSliding == 0; }
 
-extern "C" int IsProperty__20CPrecisePathFollowerFRC15CTextFileParser(const CTextFileParser& parser) { return parser.IsProperty(lbl_8026CBC4) != 0; }
+extern "C" int IsProperty__20CPrecisePathFollowerFRC15CTextFileParser(const CTextFileParser& parser) { return parser.IsProperty(m_MemberProperties__20CPrecisePathFollower) != 0; }
 
 int CPrecisePathFollower::ParseProperty(CTextFileParser& parser) {
     int found = 0;
-    if (parser.GetProperty(this, lbl_8026CBC4) || ParseBaseProperty(parser))
+    if (parser.GetProperty(this, m_MemberProperties__20CPrecisePathFollower) || ParseBaseProperty(parser))
         found = 1;
     return found;
 }

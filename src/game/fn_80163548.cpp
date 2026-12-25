@@ -1,4 +1,4 @@
-extern const void* lbl_802765FC;
+extern const void* m_MemberProperties__23CVexxCountdownLinkEvent;
 extern const char lbl_80276744[];
 extern const char lbl_80276748[];
 extern const char lbl_8027674C[];
@@ -14,7 +14,7 @@ extern "C" {
 int ParseProperty__23CVexxCountdownLinkEventFR15CTextFileParser(void* self, void* parser) {
     char* p = (char*)self;
     int ret = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802765FC) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__23CVexxCountdownLinkEvent) != 0) {
         ret = 1;
         if (*(int*)(p + 0x30) == 0) {
             *(int*)(p + 0x30) = 1;

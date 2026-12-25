@@ -36,11 +36,11 @@ struct CreatureTable {
 int x_rand2(int low, int high);
 
 extern "C" {
-extern char lbl_80286184[], lbl_8028616C[], lbl_80286358[], lbl_80286348[];
-extern const Property lbl_80286214, lbl_802863A0;
+extern char m_ModeTable__8CSnuffle[], lbl_8028616C[], m_ModeTable__7CTikTok[], lbl_80286348[];
+extern const Property MemberProperties__8CSnuffle, lbl_802863A0;
 extern int lbl_8031ECC0;
 extern const int lbl_802CBAB8[], lbl_802CC160[];
-extern void* lbl_802A7E1C;
+extern void* FADEIN_CAUSE_NAME__21_unnamed_Whisper_cpp_;
 
 void* __cl__Ct8safe_ptr1Z6CActor(const ActorPtr*);
 ActorBase* Camera__6CLevelCFi(Level*, int);

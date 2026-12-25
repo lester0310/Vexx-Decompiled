@@ -12,7 +12,7 @@ struct dynamic_cast_info_type {
 };
 
 extern "C" {
-extern const dynamic_cast_info_type lbl_802A7D00; // CPlayerObject type info
+extern const dynamic_cast_info_type m_dynamic_cast_info__9CCreature; // CPlayerObject type info
 extern void* _g_JinxedGame;
 extern const char lbl_80275D9C[]; // "Link conditional on zone no longer supported"
 
@@ -75,7 +75,7 @@ extern "C" bool IsTrue__31CVexxSpecialCaseLinkConditionalCFR6CActorP6CActorP6CAc
         float value;
         switch (self->m_type) {
         case 0: {
-            CActor* player = ActorCast<&lbl_802A7D00>(actor);
+            CActor* player = ActorCast<&m_dynamic_cast_info__9CCreature>(actor);
             value = player ? player->m_health : 0.0f;
             break;
         }
@@ -84,7 +84,7 @@ extern "C" bool IsTrue__31CVexxSpecialCaseLinkConditionalCFR6CActorP6CActorP6CAc
             LogWarning__5CGameFPCce(_g_JinxedGame, lbl_80275D9C);
             break;
         case 2: {
-            CActor* player = ActorCast<&lbl_802A7D00>(actor);
+            CActor* player = ActorCast<&m_dynamic_cast_info__9CCreature>(actor);
             value = player ? player->m_hearts : 0.0f;
             break;
         }

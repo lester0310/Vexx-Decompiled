@@ -4,7 +4,7 @@
 
 struct FontGlyph { float w; float h; };
 extern "C" {
-extern int lbl_80320854;
+extern int m_EnglishFontId__19CTextMessageHandler;
 extern void* _g_Game;
 extern const char PauseControlText[];
 extern const char ButtonGraphic10Text[];
@@ -39,7 +39,7 @@ int fn_80082E80(int);
 
 int AssignAndFormatText(char* self, const char* text) {
     char* game = *(char**)&_g_Game;
-    int r0 = lbl_80320854;
+    int r0 = m_EnglishFontId__19CTextMessageHandler;
     char* r23;
     void* mgr = *(void**)(game + 164);
     if (r0 == 0) {

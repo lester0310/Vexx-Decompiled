@@ -5,7 +5,7 @@
 typedef void (*PrintFunction)(const char* text);
 
 extern "C" {
-extern PrintFunction lbl_8031F480;                 // where the statistics go; 0 is the debug output
+extern PrintFunction print_function;                 // where the statistics go; 0 is the debug output
 void Print__FPCce(const char* format, ...);         // prints one line of the statistics
 }
 

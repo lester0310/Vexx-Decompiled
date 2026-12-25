@@ -3,11 +3,11 @@
 // Symbol: CrouchedIdleExit__13CPlayerObjectFR6CActor (CrouchedIdleExit__13CPlayerObjectFR6CActor)
 
 extern "C" {
-extern const float lbl_802A7A3C;
+extern const float fPLAYER_MAX_STEP_HEIGHT;
 void SetStepping__13CPlayerObjectFiff(void *self, int enabled, float first, float second);
 
 void CrouchedIdleExit__13CPlayerObjectFR6CActor(void *self) {
-    float value = lbl_802A7A3C;
+    float value = fPLAYER_MAX_STEP_HEIGHT;
 
     *(unsigned int *)((char *)self + 0xB0C) = 0;
     SetStepping__13CPlayerObjectFiff(self, 0, value, value);

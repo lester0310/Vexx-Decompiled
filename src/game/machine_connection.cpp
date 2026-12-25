@@ -165,7 +165,7 @@ void CMachinePartFormula::Update(float dt) {
 }
 
 // Property names, type (4 = flags, 8 = integer, 13 = float, 14 = name from a list), field offset and unit scale
-extern const CProperty lbl_8026C54C[] = {
+extern const CProperty MemberProperties__19CMachinePartFormula[] = {
     {"T", 13, 36, 0},    // m_timeLeft
     {"PF", 14, 40, 0},   // m_flags
     {"FE", 4, 32, 0},    // m_envelopes32
@@ -2598,7 +2598,7 @@ CMachineConnection::~CMachineConnection() {}
 
 int CMachinePartFormula::ParseProperty(CTextFileParser& parser) {
     int found = 0;
-    if (parser.GetProperty(this, lbl_8026C54C)) {
+    if (parser.GetProperty(this, MemberProperties__19CMachinePartFormula)) {
         found = 1;
         if (parser.IsName("TaCh"))
             m_targetChannel++;

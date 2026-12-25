@@ -37,7 +37,7 @@ extern const float lbl_8027DE58;
 
 extern float lbl_8032084C;
 extern void* lbl_80320850;
-extern void* lbl_80320854;
+extern void* m_EnglishFontId__19CTextMessageHandler;
 extern float m_MaximumTextWidth__19CTextMessageHandler;
 
 extern char lbl_80274928;
@@ -94,7 +94,7 @@ void* fn_801A0C3C(void* self) {
     m_MaximumTextWidth__19CTextMessageHandler = w;
     lbl_8032084C = lbl_8027DE58;
     lbl_80320850 = Add__6CFontsFPCc(mgr, &lbl_80274928);
-    lbl_80320854 = Add__6CFontsFPCc(*(void**)((char*)_g_Game + 0xa4), &lbl_80274948);
+    m_EnglishFontId__19CTextMessageHandler = Add__6CFontsFPCc(*(void**)((char*)_g_Game + 0xa4), &lbl_80274948);
     return s;
 }
 }

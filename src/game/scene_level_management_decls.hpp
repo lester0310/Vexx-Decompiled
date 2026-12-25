@@ -766,7 +766,7 @@ extern Data__g_GameAllocator* _g_GameAllocator;
 extern Data__g_pFogManager* _g_pFogManager;
 extern Data__g_pMaterialManager* _g_pMaterialManager;
 extern Data_ssing__15CPostProcessing* _s_pPostProcessing__15CPostProcessing;
-extern int lbl_802A4A60;
+extern int LevelThatLastInstalledHandlerForEndOfVideoStream;
 extern Data_lbl_802A4B48* lbl_802A4B48;
 extern Data_lbl_803039FC* lbl_803039FC;
 extern int lbl_8030A0B4;

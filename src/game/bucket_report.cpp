@@ -20,7 +20,7 @@ extern const char lbl_802899E4[];
 extern const char lbl_80289A2C[];
 
 void ShowIntro__13CMemoryBucketFiPFPCc_v(int detailed, PrintFunction print) {
-    lbl_8031F480 = print;
+    print_function = print;
     if (detailed) {
         Print__FPCce(lbl_8028979C);
         Print__FPCce(lbl_802897D4);
@@ -44,6 +44,6 @@ void ShowIntro__13CMemoryBucketFiPFPCc_v(int detailed, PrintFunction print) {
         Print__FPCce(lbl_802899E4);
         Print__FPCce(lbl_80289A2C);
     }
-    lbl_8031F480 = 0;
+    print_function = 0;
 }
 }

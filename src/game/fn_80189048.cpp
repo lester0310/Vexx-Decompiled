@@ -8,7 +8,7 @@
 extern "C" {
 extern const float lbl_8027C304;
 extern const float lbl_8027C308;
-extern const float lbl_802A7AA0;
+extern const float fPLAYER_CLIMBING_LEAP_FALL_DELAY;
 
 int IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(void*, int);
 
@@ -36,7 +36,7 @@ void CPlayerObject::ClimbLeapFallAdvance(CActor& actor, float dt) {
     }
 
     if (self->LeapFindAndHugWall() != 0) {
-        self->m_climb.m_leapTimer = lbl_802A7AA0;
+        self->m_climb.m_leapTimer = fPLAYER_CLIMBING_LEAP_FALL_DELAY;
     }
 
     if (self->JinxCanStandHere(lbl_8027C304) != 0) {

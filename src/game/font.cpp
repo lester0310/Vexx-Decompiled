@@ -270,7 +270,7 @@ extern CFogManager* _g_pFogManager;
 extern CMaterialManager* _g_pMaterialManager;
 extern CGame* _g_Game;
 extern char lbl_80309C01[];           // object for debug messages
-extern x_std::string* lbl_80320820;   // text of all entries
+extern x_std::string* m_stringBuffer__5CFont;   // text of all entries
 extern CEntryVector* lbl_80320824;    // entries
 extern int lbl_80320828;              // length of the text
 extern int lbl_8032082C;              // number of entries
@@ -279,8 +279,8 @@ extern int lbl_8032082C;              // number of entries
 static view s_view;
 
 void CFont::Install() {
-    lbl_80320820 = new x_std::string;
-    lbl_80320820->reserve(2048);
+    m_stringBuffer__5CFont = new x_std::string;
+    m_stringBuffer__5CFont->reserve(2048);
     lbl_80320828 = 0;
     lbl_80320824 = new CEntryVector;
     lbl_80320824->resize(192);
@@ -292,8 +292,8 @@ void CFont::Install() {
 }
 
 inline void CFont::Remove() {
-    delete lbl_80320820;
-    lbl_80320820 = 0;
+    delete m_stringBuffer__5CFont;
+    m_stringBuffer__5CFont = 0;
     lbl_80320828 = 0;
     delete lbl_80320824;
     lbl_80320824 = 0;
@@ -325,7 +325,7 @@ void CFont::Render(const CLevel* level, int clear) {
         s_view.Apply();
     }
     if (clear) {
-        *lbl_80320820 = "";
+        *m_stringBuffer__5CFont = "";
         lbl_80320828 = 0;
         lbl_8032082C = 0;
     }
@@ -387,7 +387,7 @@ void CFont::BufferPrint(const CFont* font, const char* text, const CPrintParamet
             entry.y += top;
         }
         lbl_8032082C++;
-        lbl_80320820->append(text, parameters.length);
+        m_stringBuffer__5CFont->append(text, parameters.length);
         lbl_80320828 += parameters.length;
         (*lbl_80320824)[lbl_8032082C].start = lbl_80320828;
     }
@@ -413,7 +413,7 @@ void CFont::ActualPrint(const CEntry& entry, int length) const {
     float start = entry.x;
     float x = start;
     float y = entry.y;
-    const char* text = lbl_80320820->data + entry.start;
+    const char* text = m_stringBuffer__5CFont->data + entry.start;
     color upper = entry.upper;
     color lower = entry.lower;
     if (entry.level) {

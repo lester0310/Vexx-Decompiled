@@ -22,7 +22,7 @@ struct PointerEntries {
 extern int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, void*);
 extern void* __nw__19CGameClassAllocatorUi(unsigned int);
 extern void __as__Q25x_std6stringFPCc(void*, const char*);
-extern char lbl_8026EFC8[];
+extern char MemberProperties__9CHotPoint[];
 extern const char lbl_8026EFF8[];
 extern const char lbl_8026F014[];
 extern const float lbl_8026F028;
@@ -70,7 +70,7 @@ void* CreateByParsing__9CHotPointFR15CTextFileParser(void* parser) {
             break;
         }
         int handled = 0;
-        if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, hp, lbl_8026EFC8) != 0) {
+        if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, hp, MemberProperties__9CHotPoint) != 0) {
             handled = 1;
         }
         if (!handled) {

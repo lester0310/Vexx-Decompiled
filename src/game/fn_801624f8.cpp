@@ -8,7 +8,7 @@ struct CGame;
 class CGenerator;
 
 extern "C" {
-extern const CActor::dynamic_cast_info_type lbl_802A7D00; // CCreature
+extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__9CCreature; // CCreature
 extern CGame* _g_Game;
 extern CGame* _g_JinxedGame;
 extern const char lbl_802767F4[]; // "Respawn"
@@ -78,7 +78,7 @@ static inline T* ActorCast(CActor* actor) {
 // source already has the type in m_skip.
 extern "C" void Apply__21CRespawnGameLinkEventCFP6CActorP6CActorP6CActor(const CRespawnGameLinkEvent* self, CActor*, CActor*, CActor* source) {
     CLevel* level = source->m_level;
-    CCreature* creature = ActorCast<CCreature, &lbl_802A7D00>(source);
+    CCreature* creature = ActorCast<CCreature, &m_dynamic_cast_info__9CCreature>(source);
     NarrateLink__5CGameFP6CActorPCce(_g_Game, source, lbl_802767F4);
     if (creature == 0) {
         LogWarning__5CGameFPCce(_g_JinxedGame, lbl_802767FC);
@@ -100,7 +100,7 @@ extern "C" void Apply__21CRespawnGameLinkEventCFP6CActorP6CActorP6CActor(const C
     CActor* actor = CreateActor__6CLevelCFPCcPCc(level, lbl_80275F58, type);
     if (actor) {
         bool atStart = self->m_flags & 1;
-        CCreature* respawned = ActorCast<CCreature, &lbl_802A7D00>(actor);
+        CCreature* respawned = ActorCast<CCreature, &m_dynamic_cast_info__9CCreature>(actor);
         int lives = creature ? creature->NumberOfReincarnationsLeft() : -1;
         bool dead = IsWithoutHealth(creature);
         if (!dead || lives != 0) {

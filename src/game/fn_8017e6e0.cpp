@@ -5,7 +5,7 @@
 extern "C" {
 extern const float lbl_8027A740; // 0.0f
 extern const float lbl_8027A744; // 1.0f
-extern const vector3 lbl_8031E464;
+extern const vector3 vPLAYER_CARRIED_ACTOR_RELATIVE_POSITION;
 
 void SetGravityEffect__6CActorf(void* actor, float val);
 
@@ -32,7 +32,7 @@ void CPlayerObject::DropCarriedActor() {
     m_carried->SetRotations(rot);
 
     CActor* carried = m_carried;
-    vector3 dir = WorldDirection(lbl_8031E464);
+    vector3 dir = WorldDirection(vPLAYER_CARRIED_ACTOR_RELATIVE_POSITION);
 
     position.x = m_position.x + dir.x;
     position.y = myPos->y + dir.y;

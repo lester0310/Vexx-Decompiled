@@ -47,7 +47,7 @@ void HandleHey__6CActorFR6CActorP6CActorPCcf(void*, void*, void*, const char*, f
 extern const char* lbl_802A7C8C;
 extern const char* lbl_802A7C90;
 extern void* lbl_802A7C94;
-extern void* lbl_8031EB48;
+extern void* m_pCitadelRegion__Q26Bosses9CBaseYabu;
 extern const char lbl_80282980[];
 extern const char lbl_80273F64[];
 extern const float lbl_80282994;
@@ -106,7 +106,7 @@ void HandleHey__Q26Bosses12CMonsterYabuFR6CActorP6CActorPCcf(void* self, void* r
             vel += *(vector3*)((char*)pActor + 72);
             vel -= *actorPos;
 
-            void* sActor = __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48);
+            void* sActor = __cl__Ct8safe_ptr1Z6CActor(&m_pCitadelRegion__Q26Bosses9CBaseYabu);
             float speed = lbl_802829A0 / lbl_802829A8;
             vel.y = *(float*)((char*)sActor + 76) + lbl_802829A0 - actorPos->y;
             vel *= speed;

@@ -76,7 +76,7 @@ extern "C" {
 // Not read by any code
 extern const float lbl_8026D440 = 0.0f;
 
-extern const CProperty lbl_8026D514[] = {
+extern const CProperty MemberProperties__15CCameraBehavior[] = {
     {"MaxStrength", 13, 616, 0},
     {"TimeToReachMaxStrength", 13, 620, 0},
     {"TimeToTurnOff", 13, 624, 0},
@@ -284,7 +284,7 @@ int HandleMessage__15CCameraBehaviorFP6CActoriPCvPCv(CCameraBehavior* self, CAct
 
 int ParseProperty__15CCameraBehaviorFR15CTextFileParser(void* object, CTextFileParser* parser) {
     int found = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, object, lbl_8026D514))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, object, MemberProperties__15CCameraBehavior))
         found = 1;
     else if (ParseProperty__6CActorFR15CTextFileParser(static_cast<CActor*>(object), parser))
         found = 1;

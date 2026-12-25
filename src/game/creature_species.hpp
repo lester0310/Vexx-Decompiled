@@ -446,7 +446,7 @@ inline bool HasReachablePlayer(const CActor* actor) {
 }
 
 extern "C" {
-extern const CProperty lbl_80283B54[], lbl_802831B8[], lbl_80283218[], lbl_80283354[];
+extern const CProperty lbl_80283B54[], lbl_802831B8[], m_MemberProperties__Q29CCreature14CCreatureLeash[], m_MemberProperties__Q29CCreature8CTimings[];
 }
 // The property tables of CCreature. Three of them count from the first field of a group.
 inline bool ParsePropertyGroup(CTextFileParser& parser, void* group, const CProperty* properties) {
@@ -457,8 +457,8 @@ inline bool ParsePropertyGroup(CTextFileParser& parser, void* group, const CProp
 inline bool ParseCreatureProperty(CCreature* creature, CTextFileParser& parser) {
     return parser.GetProperty(creature, lbl_80283B54)
         || ParsePropertyGroup(parser, &creature->unknown640, lbl_802831B8)
-        || ParsePropertyGroup(parser, &creature->m_leashDistance, lbl_80283218)
-        || ParsePropertyGroup(parser, &creature->m_idleTime, lbl_80283354)
+        || ParsePropertyGroup(parser, &creature->m_leashDistance, m_MemberProperties__Q29CCreature14CCreatureLeash)
+        || ParsePropertyGroup(parser, &creature->m_idleTime, m_MemberProperties__Q29CCreature8CTimings)
         || creature->CActor::ParseProperty(parser);
 }
 

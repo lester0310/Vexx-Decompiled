@@ -315,7 +315,7 @@ void InsertByRenderOrder__FR22CQuickVector_P6CActor_P6CActor(GridResults* result
     if (!done) append(results, actor);
 }
 struct RenderStatistics { char field0[24]; int checks; };
-extern RenderStatistics lbl_8030A648;
+extern RenderStatistics ActorRenderChecks__18DebugEventCounters;
 // CActorGrid::ListNearPortalRenderingActors(CQuickVector<CActor*>&, CQuickVector<CActor*>&, const vector3&) const
 void ListNearPortalRenderingActors__10CActorGridCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(const ActorGrid* grid, GridResults* normal, GridResults* special, const Vector3* point) {
     int left, top, right, bottom;
@@ -329,7 +329,7 @@ void ListNearPortalRenderingActors__10CActorGridCFR22CQuickVector_P6CActor_R22CQ
         GridActor** stop = row + span;
         for (GridActor** it = row; it <= stop; ++it) {
             for (GridActor* actor = *it; actor; actor = *actor->renderLink()) {
-                ++lbl_8030A648.checks;
+                ++ActorRenderChecks__18DebugEventCounters.checks;
                 if (actor->isVisible() && actor->inState(0x800000) && actor->inDrawRange(*point)) {
                     if (actor->traits.type == 0) {
                         if (normal->last < normal->limit) {
@@ -359,7 +359,7 @@ void ListFarPortalRenderingActors__10CActorGridCFR22CQuickVector_P6CActor_R22CQu
         GridActor** stop = row + span;
         for (GridActor** it = row; it <= stop; ++it) {
             for (GridActor* actor = *it; actor; actor = *actor->renderLink()) {
-                ++lbl_8030A648.checks;
+                ++ActorRenderChecks__18DebugEventCounters.checks;
                 if (actor->isVisible() && actor->inState(0x1000000) && actor->inDrawRange(*point)) {
                     if (actor->traits.type == 0) {
                         if (normal->last < normal->limit) {

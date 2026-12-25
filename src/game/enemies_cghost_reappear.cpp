@@ -3,7 +3,7 @@
 // Built with -mps-float. Owns .rodata 0x802864E8-0x802864FC, so the constants must stay literals.
 #include "game/creature_species.hpp"
 
-extern "C" const void* lbl_802A7E1C;
+extern "C" const void* FADEIN_CAUSE_NAME__21_unnamed_Whisper_cpp_;
 
 static inline void turnAround(vector3& v, float angle) {
     float sine, cosine;
@@ -57,7 +57,7 @@ void CGhost::AdvancePatrolMode(float) {
             SetPosition(place);
             m_oldParts |= kRotated;
             m_rotation.EditAngles().y += fn_800D55A0(player->m_position);
-            HandleCause(6, this, lbl_802A7E1C);
+            HandleCause(6, this, FADEIN_CAUSE_NAME__21_unnamed_Whisper_cpp_);
         }
     }
 }

@@ -320,8 +320,8 @@ extern const char lbl_80279E4C[]; // "Could not find entrance point '%s'"
 extern const char lbl_80279E70[]; // "There was more than one entrance point '%s'"
 extern const float lbl_80279E9C;  // 0.0f
 extern float lbl_802A7A40;        // 2.85f
-extern CRange lbl_8031E3A0;
-extern vector3 lbl_8031E410;      // the origin
+extern CRange fPLAYER_INTEREST_FOV;
+extern vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT;      // the origin
 
 void Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(CCollision*, int, int);
 void SetRotations__6CActorFfff(CActor*, float, float, float);
@@ -406,13 +406,13 @@ extern "C" void Setup__13CPlayerObjectFv(CPlayerObject* self) {
     sight.m_owner = self;
     sight.m_angle = self->m_parameters.m_sightAngle * 0.017453292f;
     sight.m_rangeSquared = self->m_parameters.m_sightRange * self->m_parameters.m_sightRange;
-    Initialize__16CInterestManagerFP6CActori7vector2i(self->m_3832, self, 1, lbl_8031E3A0, 0);
+    Initialize__16CInterestManagerFP6CActori7vector2i(self->m_3832, self, 1, fPLAYER_INTEREST_FOV, 0);
     self->m_14404 = 0;
     self->m_14412 = 0;
     self->m_14408 = 1;
     self->m_trail.Stop();
-    self->m_14304 = lbl_8031E410;
-    self->m_14316 = lbl_8031E410;
+    self->m_14304 = fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT;
+    self->m_14316 = fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT;
     g_PlayerParameters = self->m_parameters;
     UseGroundInfo__6CActorFi(self, 1);
     InitializeInventory__13CPlayerObject(self);

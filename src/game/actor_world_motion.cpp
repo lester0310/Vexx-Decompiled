@@ -1,7 +1,7 @@
 // CActor: region callbacks, directions in the world, movement and rendering.
 #include "game/actor.hpp"
 
-extern const vector3 lbl_80309FAC, lbl_80309FB8, lbl_80309FC4, lbl_80309FD0, lbl_80309FDC;
+extern const vector3 lbl_80309FAC, lbl_80309FB8, m_Rightward__6CActor, lbl_80309FD0, m_Upward__6CActor;
 extern const float lbl_80267C74;
 extern "C" char lbl_80309E5C[];
 extern "C" void __dt__9CAutoSpinFv(void*, int);
@@ -18,9 +18,9 @@ void CActor::fn_800D388C() {}
 
 vector3 CActor::ForwardInWorld() const { return UnscaledWorldDirection(lbl_80309FAC); }
 vector3 CActor::BackwardInWorld() const { return UnscaledWorldDirection(lbl_80309FB8); }
-vector3 CActor::RightwardInWorld() const { return UnscaledWorldDirection(lbl_80309FC4); }
+vector3 CActor::RightwardInWorld() const { return UnscaledWorldDirection(m_Rightward__6CActor); }
 vector3 CActor::LeftwardInWorld() const { return UnscaledWorldDirection(lbl_80309FD0); }
-vector3 CActor::UpwardInWorld() const { return UnscaledWorldDirection(lbl_80309FDC); }
+vector3 CActor::UpwardInWorld() const { return UnscaledWorldDirection(m_Upward__6CActor); }
 
 void CActor::HandleExitByActor(CActor& other) {
     if (m_isActive) HandleCause(13, &other, 0);

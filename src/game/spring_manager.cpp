@@ -163,7 +163,7 @@ extern const char lbl_80269D7C[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80269D98[] = "Filename not saved in release builds.";
 extern const char lbl_80269DC0[] = "";
 struct CProperty { const char* name; int type; int offset; const float* scale; };
-extern const CProperty lbl_80269E1C[] = {
+extern const CProperty MemberProperties__14CSpringManager[] = {
     {"Damping", 13, 0x298, 0},
     {"DefDamp", 13, 0x2A0, 0},
     {"DefMass", 13, 0x2A4, 0},
@@ -319,7 +319,7 @@ void Initialize__14CSpringManagerFv(SpringManager* self) {
 // 0x800EE030 CSpringManager::ParseProperty
 bool ParseProperty__14CSpringManagerFR15CTextFileParser(SpringManager* self, Parser* parser) {
     bool parsed = false;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80269E1C)) parsed = true;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__14CSpringManager)) parsed = true;
     else if (ParseProperty__6CActorFR15CTextFileParser(self, parser)) parsed = true;
     return parsed;
 }

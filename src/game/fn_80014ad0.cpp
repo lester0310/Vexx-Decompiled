@@ -7,18 +7,18 @@ void* operator new(unsigned int size, x_std_PlacementNewDummy* p)
     return p;
 }
 
-void (*lbl_802E7E8C)(const char*);
+void (*the_print_function__13x_std_private)(const char*);
 
 extern "C" {
 
 void set_print_function__13x_std_privateFPFPCc_v(void (*fn)(const char*))
 {
-    lbl_802E7E8C = fn;
+    the_print_function__13x_std_private = fn;
 }
 
 void (*print_function__13x_std_privateFv(void))(const char*)
 {
-    return lbl_802E7E8C;
+    return the_print_function__13x_std_private;
 }
 
 }

@@ -225,7 +225,7 @@ inline CauseGame* Game() { return reinterpret_cast<CauseGame*>(_g_Game); }
     return result;
 
 extern "C" {
-extern const CProperty lbl_8025CA88, lbl_8025CC10, lbl_8025CC50, lbl_8025CCB0, lbl_8025CCF4, lbl_8025C9D8;
+extern const CProperty m_MemberProperties__19CCollisionLinkCause, lbl_8025CC10, lbl_8025CC50, lbl_8025CCB0, m_MemberProperties__14CDropLinkCause, lbl_8025C9D8;
 extern const char lbl_8025CA6C[];  // "S"
 }
 

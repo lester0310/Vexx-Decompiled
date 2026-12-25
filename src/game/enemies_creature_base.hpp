@@ -36,7 +36,7 @@ struct Obstruction {
 extern "C" {
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const void*, const void*);
 extern const int lbl_802843EC[], lbl_80284400[];
-extern const void* const lbl_802A7D00[];
+extern const void* const m_dynamic_cast_info__9CCreature[];
 int sym_CGeneralAi_CTarget_operator(const ActorTarget*);
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(Level*, Collision&, ActorBase*, int, const Vec3&, const Vec3&, float);
 const Vec3& YAxis__6CLevelFv();
@@ -148,7 +148,7 @@ inline void SetLength(Vec3& v, float wanted) {
 }
 inline bool IsCreature(Creature* actor) {
     const void* const* type = reinterpret_cast<const void* const*>(actor->V1());
-    const void* const* wanted = lbl_802A7D00;
+    const void* const* wanted = m_dynamic_cast_info__9CCreature;
     bool is = false;
     if (wanted == type || (type && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(wanted, *type)))
         is = true;

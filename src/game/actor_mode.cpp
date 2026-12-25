@@ -83,7 +83,7 @@ int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const CPropert
 extern GameAllocator* _g_GameAllocator;
 
 extern const char lbl_80267FAC[] = "Mf";
-extern const CProperty lbl_80267FB0[] = {
+extern const CProperty MemberProperties__17CActorModeDetails[] = {
     {lbl_80267FAC, 4, 12, 0},
     {0, 0, 0, 0},
 };
@@ -92,7 +92,7 @@ static const int modeFlags[] = {0, 8, 2, 1, 4, 0x400, 0x800, 0x1000, 0x2000, 0x1
 int ParseProperty__17CActorModeDetailsFR15CTextFileParser(ActorModeDetails* self, Parser* parser) {
     int found = 0;
     int value = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80267FB0)) found = 1;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__17CActorModeDetails)) found = 1;
     else if (parser->number("PfCo", &value)) {
         self->animation = value ? value - 1 : 8;
         found = 1;

@@ -80,7 +80,7 @@ extern "C" RenderStatistics lbl_8030A670;
 struct RenderCounter { void Add(int) __asm__("sym_addCount"); int field0[5]; };
 extern "C" RenderCounter lbl_8030AB20, lbl_8030AB34;
 struct RenderOptions { int field0[9]; int shadows; };
-extern "C" RenderOptions lbl_8030A8BC;
+extern "C" RenderOptions Rendering__13DebugSettings;
 
 extern "C" {
 static inline vector3 RealInertia(const vector3* inertia) {
@@ -1035,7 +1035,7 @@ void Render__6CActorFv(CActor* self) {
     }
     if (renderFlags) SetGlobalRenderFlags__5CGameFUi(game, oldFlags);
     if (hasAlpha) game->SetAlpha(oldAlpha);
-    if (self->HasShadow() && self->HasSettings(16) && !self->HasFlags(0x10000) && self->HasFlags(0x200000) && lbl_8030A8BC.shadows) {
+    if (self->HasShadow() && self->HasSettings(16) && !self->HasFlags(0x10000) && self->HasFlags(0x200000) && Rendering__13DebugSettings.shadows) {
         int drawn = 0;
         if (distance <= _g_Game->drawing->shadowDistance && ApplyPosition__22CLinkEventToSpawnActorCFR7vector3PC6CActor(camera, self->position)) {
             RenderShadow__6CActorFf(self, distance);
@@ -1205,7 +1205,7 @@ static inline void SetActive(CActor* self, int active) {
 
 extern "C" {
 // The properties that need no code of their own: name, kind, offset, factor
-extern const CProperty lbl_80267910[] = {
+extern const CProperty MemberProperties__6CActor[] = {
     {"QRot", 20, 244, 0},  {"Scale", 18, 148, 0}, {"Id", 1, 468, 0},     {"a_fl", 4, 56, 0},   {"TurnOn", 12, 68, &lbl_80267CC8}, {"Name", 15, 116, 0},
     {"RelRot", 9, 114, 0}, {"a_ndd", 13, 96, 0},  {"a_mdd", 13, 100, 0}, {"au_d", 13, 92, 0}, {0, 0, 0, 0},
 };
@@ -1216,7 +1216,7 @@ int ParseProperty__6CActorFR15CTextFileParser(CActor* self, CTextFileParser& fil
     int value = 0;
     int flag = 0;
     float number = 0.0f;
-    if (file.GetProperty(self, lbl_80267910)) {
+    if (file.GetProperty(self, MemberProperties__6CActor)) {
         handled = 1;
         if (file.Is("a_ndd")) {
             if (self->fadeStart == 0.0f) self->fadeStart = _g_Game->drawing->fadeStart;

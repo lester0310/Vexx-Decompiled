@@ -102,7 +102,7 @@ void SetUseScale__9CPathNodeFi(Argument0_fn_80079BFC* argument0, int argument1) 
 }
 
 // The properties of a path node.
-extern const CProperty lbl_80261388[] = {
+extern const CProperty MemberProperties__9CPathNode[] = {
     {"Pos", 18, 4, 0},
     {"QRot", 20, 40, 0},
     {"Scale", 18, 28, 0},
@@ -145,7 +145,7 @@ void SetTime__9CPathNodeFf(PathNode* argument0, float number1) {
 
 int ParseProperty__9CPathNodeFR15CTextFileParser(PathNode* self, Parser* parser) {
     int isUsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80261388)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__9CPathNode)) {
         isUsed = 1;
         if (parser->Is("QRot"))
             self->isTurn = 1;

@@ -12,7 +12,7 @@ struct safe_ptr {
     T* operator()() const;
 };
 
-extern safe_ptr<CActor> lbl_8031EB48;
+extern safe_ptr<CActor> m_pCitadelRegion__Q26Bosses9CBaseYabu;
 extern "C" {
 extern const float lbl_802820DC;
 extern const float lbl_802820E0;
@@ -44,7 +44,7 @@ extern "C" void PickNewPatrolTarget__Q36Bosses15CBaseNormalYabu17CYabuShadowWrai
     x_sincos__FfRfRf(x_frand__Fff(*p_e0, lbl_802820E4), angles[0], angles[1]);
     pos.x = pos.x + f31 * angles[1];
     pos.z = pos.z + f31 * angles[0];
-    CActor* act = lbl_8031EB48();
+    CActor* act = m_pCitadelRegion__Q26Bosses9CBaseYabu();
     const vector3& act_pos = *(vector3*)((char*)act + 72);
     pos.x += act_pos.x;
     p_pos->y += act_pos.y;

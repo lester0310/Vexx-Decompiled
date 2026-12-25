@@ -2,7 +2,7 @@
 #include "game/actor.hpp"
 
 extern "C" {
-extern int lbl_8030A96C[];
+extern int SubsystemControl__13DebugSettings[];
 int LoadSound__7CSoundsFRC10CSoundInfoii(CSounds*, const CSoundInfo&, int, int);
 }
 
@@ -26,7 +26,7 @@ void CActor::HandleNotBeingPickedUp(CActor& other) { HandleCause(30, &other, 0);
 
 int CActor::LoadSound(const CSoundInfo& sound, int option) {
     int result = 0;
-    if (!lbl_8030A96C[1]) {
+    if (!SubsystemControl__13DebugSettings[1]) {
         if (!m_sounds.Get()) m_sounds.Set(new CSounds);
         result = LoadSound__7CSoundsFRC10CSoundInfoii(m_sounds.Get(), sound, option, 1);
     }

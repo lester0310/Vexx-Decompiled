@@ -5,7 +5,7 @@ struct Vec3 {
 extern "C" {
 extern const float lbl_802825A4; // 2.75f
 extern const float lbl_802825A8; // 0.0f
-extern char lbl_8031EB48;
+extern char m_pCitadelRegion__Q26Bosses9CBaseYabu;
 
 char* __rf__17safe_ptrCFv(void* sp);
 void SetActive__6CActorFi(void* actor, int active);
@@ -36,7 +36,7 @@ void TransformIntoMonsterYabu__Q26Bosses12CNormalYabu1Fv(char* self) {
     SetPosition__6CActorFRC7vector3(__rf__17safe_ptrCFv(sp), &loc.pos);
 
     loc.diff = loc.pos;
-    char* target = __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48);
+    char* target = __cl__Ct8safe_ptr1Z6CActor(&m_pCitadelRegion__Q26Bosses9CBaseYabu);
     const Vec3* tPos = (const Vec3*)(target + 0x48);
     float zero = lbl_802825A8;
     loc.diff.x -= tPos->x;

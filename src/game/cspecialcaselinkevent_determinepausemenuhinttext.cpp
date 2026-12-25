@@ -39,7 +39,7 @@ struct CHeartHint {
 };
 
 extern "C" {
-extern const TypeInfo lbl_802A633C; // text widget
+extern const TypeInfo m_dynamic_cast_info__7CWidget; // text widget
 extern CJinxedGame* _g_JinxedGame;
 extern const CHeartHint lbl_80276A64[];
 extern const char lbl_80273DDC[]; // "$\Data\Text\Addendum.txm"
@@ -201,7 +201,7 @@ struct CMenuRef {
 // and the last one, and points the finger at the chosen heart.
 extern "C" void DeterminePauseMenuHintText(void*, CActor* player, CActor* target) {
     CJinxedGame* game = _g_JinxedGame;
-    CTextWidget* widget = ActorCast<CTextWidget, &lbl_802A633C>(target);
+    CTextWidget* widget = ActorCast<CTextWidget, &m_dynamic_cast_info__7CWidget>(target);
     CMenuRef ref(player->m_owner);
     CMenu* menu = ref.m_menu;
     if (widget == 0) {
@@ -222,7 +222,7 @@ extern "C" void DeterminePauseMenuHintText(void*, CActor* player, CActor* target
         SetNumber__7CTextIdFUs(&widget->m_text, number);
         SetGroupId__7CTextIdFs(&widget->m_text, group->m_id);
     }
-    CTextWidget* title = ActorCast<CTextWidget, &lbl_802A633C>(widget->LinkedActor());
+    CTextWidget* title = ActorCast<CTextWidget, &m_dynamic_cast_info__7CWidget>(widget->LinkedActor());
     if (title) {
         title->SetNumber(world + 25);
     }

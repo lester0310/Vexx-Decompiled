@@ -4,16 +4,16 @@
 #include "game/creature_species.hpp"
 
 extern "C" {
-extern const CActorModeInfo lbl_80286184[];
+extern const CActorModeInfo m_ModeTable__8CSnuffle[];
 extern const CActorModeInfoList lbl_8028616C;
-extern const CProperty lbl_80286214[];
+extern const CProperty MemberProperties__8CSnuffle[];
 extern const void* const lbl_802CBAB8[];  // the method table of CSnuffle
 void fn_801C3840(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
 void __dt__9CCreatureFv(CCreature* self);
 
 // 0x801E0D1C (12 bytes): slot 74 of the method table, ModeTable
 const CActorModeInfo* fn_801E0D1C() {
-    return lbl_80286184;
+    return m_ModeTable__8CSnuffle;
 }
 
 // 0x801E0D28 (12 bytes): slot 75, ModeHierarchy
@@ -78,7 +78,7 @@ CSnuffle* Make__8CSnuffleFPCcPCcPCc(const char* name, const char* className, con
 // 0x801E0EA4 (104 bytes)
 int CSnuffle::fn_801E0EA4(CTextFileParser& parser) {
     int parsed = 0;
-    if (parser.GetProperty(this, lbl_80286214) != 0)
+    if (parser.GetProperty(this, MemberProperties__8CSnuffle) != 0)
         parsed = 1;
     else if (CCreature::ParseProperty(parser) != 0)
         parsed = 1;

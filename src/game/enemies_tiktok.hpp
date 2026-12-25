@@ -156,8 +156,8 @@ struct NavNode {
 };
 
 extern "C" {
-extern int lbl_802A7D04;            // stops the thinking of all creatures
-extern int lbl_802A7D10;            // depth of nested mode changes
+extern int m_AllCreaturesAreBrainDead__9CCreature;            // stops the thinking of all creatures
+extern int ModeSelectionRecursion;            // depth of nested mode changes
 extern void* lbl_802A7D14;
 extern DebugFlag lbl_8030A908;
 
@@ -200,7 +200,7 @@ void SetHealth__6CActorFfii(ActorBase*, int, int, float);
 float DistanceFromRootToBottomOfFeet__13CPlayerObjectCFv(PlayerActor*);
 void BounceAndDamage__9CCreatureFR6CActor(CreatureCore*, PlayerActor*);
 void SetVelocityOverride__13CPlayerObjectFRC7vector3fi(PlayerActor*, const Vec3&, int, float);
-extern const int lbl_802A7D00;      // type of CCreature
+extern const int m_dynamic_cast_info__9CCreature;      // type of CCreature
 extern const Vec3 lbl_80309FAC, m_ZeroVector__6CActor;
 float x_sqrt__Ff(float);
 int IsDerived(const void*, const void*)
@@ -457,7 +457,7 @@ inline void SetLength(Vec3& v, float length) {
 inline bool IsA(const void* type, const void* base) {
     return base == type || (type && IsDerived(base, *(const void* const*)type));
 }
-inline bool IsCreature(CreatureTables* actor) { return IsA(actor->V1(), &lbl_802A7D00); }
+inline bool IsCreature(CreatureTables* actor) { return IsA(actor->V1(), &m_dynamic_cast_info__9CCreature); }
 inline CreatureTables* AsCreature(CreatureTables* actor) { return actor && IsCreature(actor) ? actor : 0; }
 // Slows the part of the speed along a normal.
 inline void SlowAlong(Vec3& velocity, const Vec3& normal, float kept) {

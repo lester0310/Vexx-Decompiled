@@ -4,7 +4,7 @@ extern void* _g_Game;
 extern const char lbl_802764F0[];
 extern const float lbl_80276524;
 extern const float lbl_80276528;
-extern const void* lbl_802A633C;
+extern const void* m_dynamic_cast_info__7CWidget;
 
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const void*, void*);
@@ -24,7 +24,7 @@ void AdjustCreditTextTimer__21CSpecialCaseLinkEventCFR6CActorR6CActor(void* self
         GetTypeInfo getTypeInfo =
             *reinterpret_cast<GetTypeInfo*>(vtable + 0xC);
         void* typeInfo = getTypeInfo(p + offset);
-        const void* targetType = &lbl_802A633C;
+        const void* targetType = &m_dynamic_cast_info__7CWidget;
         if (targetType == typeInfo) {
             isType = 1;
         } else if (typeInfo != 0) {

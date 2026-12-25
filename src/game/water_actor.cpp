@@ -50,7 +50,7 @@ extern const char lbl_8026A1B8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp"
 extern const char lbl_8026A1E4[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_8026A200[] = "";
 extern const char lbl_8026A204[] = "Filename not saved in release builds.";
-extern const CProperty lbl_8026A270[] = {
+extern const CProperty MemberProperties__11CWaterActor[] = {
     {"Tesselation", 4, 0x27C, 0},
     {"Viscosity", 13, 0x26C, 0},
     {"Dampening", 13, 0x270, 0},
@@ -141,5 +141,5 @@ CWaterActor::~CWaterActor() {
 }
 
 int CWaterActor::ParseProperty(CTextFileParser& parser) {
-    return parser.GetProperty(this, lbl_8026A270) || CActor::ParseProperty(parser);
+    return parser.GetProperty(this, MemberProperties__11CWaterActor) || CActor::ParseProperty(parser);
 }

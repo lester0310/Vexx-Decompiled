@@ -251,7 +251,7 @@ CPlatformBehaviour::CPlatformBehaviour() {
 }
 
 // Property names, type (8 = on or off, 13 = float, 14 = name from a list), field offset and unit scale
-extern const CProperty lbl_8026CE7C[] = {
+extern const CProperty m_MemberProperties__18CPlatformBehaviour[] = {
     {"EmbarkDelay", 13, 40, 0},
     {"DisembarkDelay", 13, 44, 0},
     {"Embarks", 14, 32, 0},
@@ -288,7 +288,7 @@ extern const CProperty lbl_8026CE7C[] = {
 
 int CPlatformBehaviour::ParseProperty(CTextFileParser& parser) {
     int found = 0;
-    if (parser.GetProperty(this, lbl_8026CE7C)) {
+    if (parser.GetProperty(this, m_MemberProperties__18CPlatformBehaviour)) {
         found = 1;
         if (parser.IsName("MaxTipX1"))
             m_tipX.m_max1 *= 0.017453292f; // degrees to radians
@@ -458,7 +458,7 @@ void CPlatformBehaviour::DoDisembarkationResponse(CActor& actor) {
     }
 }
 
-extern "C" int IsProperty__18CPlatformBehaviourFRC15CTextFileParser(const CTextFileParser& parser) { return parser.IsProperty(lbl_8026CE7C) != 0; }
+extern "C" int IsProperty__18CPlatformBehaviourFRC15CTextFileParser(const CTextFileParser& parser) { return parser.IsProperty(m_MemberProperties__18CPlatformBehaviour) != 0; }
 
 // Not read by any code
 extern const char lbl_8026D0A0[] = "Blocking on an async load for CRC=%x.\n";

@@ -15,7 +15,7 @@ extern const float lbl_80282CF0;
 extern const float lbl_80282CF4;
 
 extern int lbl_8031EB44;
-extern List lbl_8031EB48;
+extern List m_pCitadelRegion__Q26Bosses9CBaseYabu;
 extern float lbl_8031EB54;
 extern List lbl_8031EB58;
 extern float lbl_8031EB64;
@@ -36,9 +36,9 @@ void fn_801BCA50(int object, int id) {
         float d = lbl_80282CF4;
 
         lbl_8031EB44 = 0;
-        lbl_8031EB48.next = 0;
-        lbl_8031EB48.prev = 0;
-        lbl_8031EB48.count = 0;
+        m_pCitadelRegion__Q26Bosses9CBaseYabu.next = 0;
+        m_pCitadelRegion__Q26Bosses9CBaseYabu.prev = 0;
+        m_pCitadelRegion__Q26Bosses9CBaseYabu.count = 0;
         lbl_8031EB54 = a * a;
         lbl_8031EB58.next = 0;
         lbl_8031EB58.prev = 0;
@@ -56,7 +56,7 @@ void fn_801BCA50(int object, int id) {
             *(void**)((char*)next + 4) = prev;
             *(void**)prev = next;
         }
-        list = &lbl_8031EB48;
+        list = &m_pCitadelRegion__Q26Bosses9CBaseYabu;
         if (list->count != 0) {
             void* next = list->next;
             void* prev = list->prev;

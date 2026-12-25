@@ -5,7 +5,7 @@
 #include "game/player.hpp"
 
 extern "C" {
-extern const float lbl_802A7A3C;
+extern const float fPLAYER_MAX_STEP_HEIGHT;
 extern const float lbl_8027CCF8;
 extern const float lbl_8027CCFC;
 
@@ -16,7 +16,7 @@ float x_ModAngle2__Ff(float angle);
 
 void CPlayerObject::FirstPersonExit(CActor& actor) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
-    float value = lbl_802A7A3C;
+    float value = fPLAYER_MAX_STEP_HEIGHT;
     void *camera;
 
     self->SetStepping(0, value, value);

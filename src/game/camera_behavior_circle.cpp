@@ -8,7 +8,7 @@
 extern "C" {
 extern const TypeInfo lbl_802A6448;
 extern const void* const lbl_802AFF80[]; // virtual functions
-extern const char lbl_8026D8B0[];        // properties
+extern const char MemberProperties__21CCameraCircleBehavior[];        // properties
 extern const float lbl_8026D844;         // 0.0
 extern const float lbl_8026D848;         // 0.0
 extern const float lbl_8026D978;         // 0.0
@@ -289,7 +289,7 @@ float CircleYawTo(const CCameraCircleBehavior* self, const vector3& point) {
 
 int ParseProperty__21CCameraCircleBehaviorFR15CTextFileParser(CCameraCircleBehavior* self, CTextFileParser* parser) {
     int found = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026D8B0))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__21CCameraCircleBehavior))
         found = 1;
     else if (ParseProperty__15CCameraBehaviorFR15CTextFileParser(self, parser))
         found = 1;

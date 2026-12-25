@@ -5,7 +5,7 @@ struct Vec3 {
 extern "C" {
 extern const float lbl_80276FBC;
 extern const float lbl_80276FC0;
-extern const Vec3 lbl_8031D0CC;
+extern const Vec3 ArbitraryHorizontalUnitVector__26_unnamed_PlayerAttack_cpp_;
 
 float x_1oversqrt__Ff(float x);
 void SetVelocityOverride__13CPlayerObjectFRC7vector3fi(void* actor, const Vec3* impulse, int flag, float arg);
@@ -35,7 +35,7 @@ void BouncePlayerBack__13CPlayerAttackCFR13CPlayerObjectRC7vector3(const char* s
     d->y = zero;
 
     if (!SafeNormalizeXZ(dir)) {
-        dir = lbl_8031D0CC;
+        dir = ArbitraryHorizontalUnitVector__26_unnamed_PlayerAttack_cpp_;
     }
 
     Vec3 impulse = dir;

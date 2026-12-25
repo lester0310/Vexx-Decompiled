@@ -8,7 +8,7 @@ struct Color4b {
 
 extern "C" {
 extern char* _g_JinxedGame;
-extern char lbl_802A7A0C;
+extern char m_dynamic_cast_info__13CPlayerObject;
 extern const char lbl_80280F50[];
 extern const float lbl_80280F5C;
 extern const float lbl_80280F60;
@@ -29,11 +29,11 @@ static inline char* DynamicCastPlayer(char* actor) {
     char* vt = *(char**)(actor + 0x260);
     const void* info = ((InfoFn)*(void**)(vt + 0x0C))(actor + *(short*)(vt + 0x08));
     int ok = 0;
-    const void* target = &lbl_802A7A0C;
+    const void* target = &m_dynamic_cast_info__13CPlayerObject;
     if (target == info ||
         (info != 0 &&
          dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
-             &lbl_802A7A0C, *(const void* const*)info) != 0)) {
+             &m_dynamic_cast_info__13CPlayerObject, *(const void* const*)info) != 0)) {
         ok = 1;
     }
     if (!ok)

@@ -73,7 +73,7 @@ float* Add_ActorInfoList(CActorInfoList*, CActor*);
 
 extern const char lbl_80282330[]; // "YabuSpawn"
 extern const char lbl_80273EB4[]; // shadow actor path
-extern safe_ptr lbl_8031EB48;     // the player
+extern safe_ptr m_pCitadelRegion__Q26Bosses9CBaseYabu;     // the player
 }
 
 inline void vector3::RotateY(float angle) {
@@ -129,11 +129,11 @@ extern "C" void SpawnShadowLegion__Q26Bosses15CBaseNormalYabuFRC7vector3(CBaseNo
         CActor* shadow = SpawnActor__6CActorFPCcPCcPC7vector3PC7vector3(self, lbl_80282330, lbl_80273EB4, 0, 0);
         // Pick a random point 3 to 10 units from the player.
         vector3 position = self->Position();
-        position -= __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48)->Position();
+        position -= __cl__Ct8safe_ptr1Z6CActor(&m_pCitadelRegion__Q26Bosses9CBaseYabu)->Position();
         position.NormalizeXZ();
         position *= x_frand__Fff(3.0f, 10.0f);
         position.RotateY(x_frand__Fff(0.0f, 6.2831855f));
-        position += __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48)->Position();
+        position += __cl__Ct8safe_ptr1Z6CActor(&m_pCitadelRegion__Q26Bosses9CBaseYabu)->Position();
         position.y = self->Position().y + 0.1f;
         SetPosition__6CActorFRC7vector3(shadow, position);
         shadow->m_flags |= 2;

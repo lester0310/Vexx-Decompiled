@@ -3,7 +3,7 @@
 #include "game/player.hpp"
 
 extern "C" {
-extern const float lbl_802A7A3C;
+extern const float fPLAYER_MAX_STEP_HEIGHT;
 extern const float lbl_8027CCEC;
 extern const float lbl_8027CCF0;
 
@@ -11,7 +11,7 @@ extern const float lbl_8027CCF0;
 
 void CPlayerObject::IdleSetup(CActor& actor) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
-    self->SetStepping(1, lbl_802A7A3C, lbl_802A7A3C);
+    self->SetStepping(1, fPLAYER_MAX_STEP_HEIGHT, fPLAYER_MAX_STEP_HEIGHT);
     self->unknown2808 = lbl_8027CCEC;
     if (self->unknown2616) {
         self->PlayAnyModeAnimationFrom(self->unknown2616);

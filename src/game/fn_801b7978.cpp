@@ -3,7 +3,7 @@ struct Vec3 {
 };
 
 extern "C" {
-extern char lbl_8031EB48;
+extern char m_pCitadelRegion__Q26Bosses9CBaseYabu;
 extern void* lbl_802A7C68;
 extern float lbl_802823E8; // 4.5f
 extern const float lbl_802823EC; // 10.0f
@@ -50,7 +50,7 @@ void fn_801B7978(char* self) {
     loc.pos.x += loc.c;
     loc.pos.z += loc.s;
 
-    char* region = __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48);
+    char* region = __cl__Ct8safe_ptr1Z6CActor(&m_pCitadelRegion__Q26Bosses9CBaseYabu);
     if (ContainsPoint__7CRegionCFRC7vector3(region, &loc.pos) == 0) {
         const Vec3* regPos = (const Vec3*)(region + 0x48);
         Vec3* d = &loc.pos;

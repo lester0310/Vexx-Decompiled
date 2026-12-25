@@ -1,6 +1,6 @@
 extern "C" {
 extern void* lbl_802BBDF8;
-extern char lbl_8031EAFC;
+extern char m_pSumo__Q26Bosses6CSumo1;
 extern const float lbl_80281EEC;
 
 void* __nw__FUi(unsigned int);
@@ -20,7 +20,7 @@ void* Make__Q26Bosses6CSumo1FPCcPCcPCc(void* a, void* b, void* c) {
     *(float*)(obj + 0x670) = z;
     *(float*)(obj + 0x674) = z;
     link__t8safe_ptr1Z6CActorP6CActor(obj + 0x648, 0);
-    link__t8safe_ptr1Z6CActorP6CActor(&lbl_8031EAFC, obj);
-    return __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EAFC);
+    link__t8safe_ptr1Z6CActorP6CActor(&m_pSumo__Q26Bosses6CSumo1, obj);
+    return __cl__Ct8safe_ptr1Z6CActor(&m_pSumo__Q26Bosses6CSumo1);
 }
 }

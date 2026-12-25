@@ -6,7 +6,7 @@
 extern "C" {
 // 0x801C1720 (324 bytes)
 void DetectAndTargetPlayer__9CBlastBugFv(Electricute* self) {
-    if (!lbl_802A7D04) {
+    if (!m_AllCreaturesAreBrainDead__9CCreature) {
         if (self->V120()) {
             self->V121(0);
         } else {

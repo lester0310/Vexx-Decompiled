@@ -125,9 +125,9 @@ BaseCreatureTable* fn_801C3840(BaseCreatureTable* self, int type, int name, int 
 void __dt__9CCreatureFv(BaseCreatureTable* self, int flags) {
     self->table = lbl_802C2830;
     if (--lbl_802A7D0C == 0) {
-        if (lbl_802A7D08)
-            __dt__26CCreatureAnimationOverlaysFv(lbl_802A7D08, 3);
-        lbl_802A7D08 = 0;
+        if (CreatureAnimationOverlays__22_unnamed_Creature_cpp_)
+            __dt__26CCreatureAnimationOverlaysFv(CreatureAnimationOverlays__22_unnamed_Creature_cpp_, 3);
+        CreatureAnimationOverlays__22_unnamed_Creature_cpp_ = 0;
     }
     destroyPointer(&self->target1368.actor, 2);
     destroyPointer(&self->target.actor, 2);
@@ -178,8 +178,8 @@ void Setup__9CCreatureFv(BaseCreature* self) {
         self->state8000 = 1;
     if (AnimationOf(self) && AnimationHas(AnimationOf(self), 0xBB))
         self->state4000 = 1;
-    if (!lbl_802A7D08)
-        lbl_802A7D08 = constructAnimations(__nw__FUi(4));
+    if (!CreatureAnimationOverlays__22_unnamed_Creature_cpp_)
+        CreatureAnimationOverlays__22_unnamed_Creature_cpp_ = constructAnimations(__nw__FUi(4));
     if (self->actorId && FindValue__20CActorInstanceValuesCFRC6CActor(_g_JinxedGame->instanceValues, self))
         self->copies++;
     Setup__6CActorFv(self);
@@ -352,7 +352,7 @@ void Update__9CCreatureFf(BaseCreature* self, float time) {
             self->pushRate = 0.0f;
         }
     }
-    if ((self->InAir() || self->InWater()) && Exists(self->depthTask) && !lbl_802A7D04 && self->depthTask->active) {
+    if ((self->InAir() || self->InWater()) && Exists(self->depthTask) && !m_AllCreaturesAreBrainDead__9CCreature && self->depthTask->active) {
         if (self->depthTask->hit) {
             const Obstacle& obstacle = self->depthTask->obstacle;
             if (obstacle.actor && !IsKind(obstacle.actor, 8))
@@ -361,7 +361,7 @@ void Update__9CCreatureFf(BaseCreature* self, float time) {
         self->depthTask->V3();
         AddExpensiveTask__6CLevelFP11CSimpleTaskiP6CActor(self->level, self->depthTask, 0, self);
     }
-    if (Exists(self->heightTask) && !lbl_802A7D04 && self->heightTask->active) {
+    if (Exists(self->heightTask) && !m_AllCreaturesAreBrainDead__9CCreature && self->heightTask->active) {
         if (self->heightTask->hit) {
             const Obstacle& obstacle = self->heightTask->obstacle;
             if (obstacle.actor && !IsKind(obstacle.actor, 8))
@@ -523,7 +523,7 @@ void Render__9CCreatureFv(BaseCreature* self) {
 // 0x801C5A20 (176 bytes)
 int EnterIdleOrNextBestMode__9CCreatureFv(BaseCreature* self) {
     int result = 0;
-    if (++lbl_802A7D10 > 5)
+    if (++ModeSelectionRecursion > 5)
         result = self->V126();
     else if (ModeOf(self) != 1) {
         if (self->mode1)
@@ -531,14 +531,14 @@ int EnterIdleOrNextBestMode__9CCreatureFv(BaseCreature* self) {
         else if (self->mode2)
             result = self->V101();
     }
-    lbl_802A7D10--;
+    ModeSelectionRecursion--;
     return result;
 }
 
 // 0x801C5AD0 (192 bytes)
 int EnterPatrolOrNextBestMode__9CCreatureFv(BaseCreature* self) {
     int result = 0;
-    if (++lbl_802A7D10 > 5)
+    if (++ModeSelectionRecursion > 5)
         result = self->V126();
     else if (ModeOf(self) != 2) {
         if (self->mode2)
@@ -546,14 +546,14 @@ int EnterPatrolOrNextBestMode__9CCreatureFv(BaseCreature* self) {
         else if (self->mode1)
             result = self->V100();
     }
-    lbl_802A7D10--;
+    ModeSelectionRecursion--;
     return result;
 }
 
 // 0x801C5B90 (184 bytes)
 int EnterAlertOrNextBestMode__9CCreatureFv(BaseCreature* self) {
     int result = 0;
-    if (++lbl_802A7D10 > 5)
+    if (++ModeSelectionRecursion > 5)
         result = self->V126();
     else if (ModeOf(self) != 3) {
         if (self->mode3)
@@ -561,14 +561,14 @@ int EnterAlertOrNextBestMode__9CCreatureFv(BaseCreature* self) {
         else
             result = self->V103();
     }
-    lbl_802A7D10--;
+    ModeSelectionRecursion--;
     return result;
 }
 
 // 0x801C5C48 (308 bytes)
 int EnterApproachOrNextBestMode__9CCreatureFv(BaseCreature* self) {
     int result = 0;
-    if (++lbl_802A7D10 > 5)
+    if (++ModeSelectionRecursion > 5)
         result = self->V126();
     else if (!FindsTarget(&self->target1312))
         self->V100();
@@ -580,7 +580,7 @@ int EnterApproachOrNextBestMode__9CCreatureFv(BaseCreature* self) {
         else
             result = self->V110();
     }
-    lbl_802A7D10--;
+    ModeSelectionRecursion--;
     return result;
 }
 
@@ -588,7 +588,7 @@ int EnterApproachOrNextBestMode__9CCreatureFv(BaseCreature* self) {
 int EnterFlankOrNextBestMode__9CCreatureFv(BaseCreature* self) {
     int result = 0;
     ActorBase* enemy = TargetActor(self->target1312);
-    if (++lbl_802A7D10 > 5)
+    if (++ModeSelectionRecursion > 5)
         result = self->V126();
     else if (!enemy)
         result = self->V100();
@@ -602,7 +602,7 @@ int EnterFlankOrNextBestMode__9CCreatureFv(BaseCreature* self) {
     }
     if (!result)
         result = self->V106();
-    lbl_802A7D10--;
+    ModeSelectionRecursion--;
     return result;
 }
 
@@ -610,7 +610,7 @@ int EnterFlankOrNextBestMode__9CCreatureFv(BaseCreature* self) {
 int EnterAttackOrNextBestMode__9CCreatureFv(BaseCreature* self) {
     int result = 0;
     ActorBase* enemy = TargetActor(self->target1312);
-    if (++lbl_802A7D10 > 5)
+    if (++ModeSelectionRecursion > 5)
         result = self->V126();
     else if (ModeOf(self) != 5) {
         if (InvulnerableTime(enemy) > 0.0f) {
@@ -628,14 +628,14 @@ int EnterAttackOrNextBestMode__9CCreatureFv(BaseCreature* self) {
         } else
             result = self->V108();
     }
-    lbl_802A7D10--;
+    ModeSelectionRecursion--;
     return result;
 }
 
 // 0x801C6084 (880 bytes)
 int EnterStunnedOrNextBestMode__9CCreatureFv(BaseCreature* self) {
     int result = 0;
-    if (++lbl_802A7D10 > 5)
+    if (++ModeSelectionRecursion > 5)
         result = self->V126();
     else
         switch (self->damageKind) {
@@ -695,7 +695,7 @@ int EnterStunnedOrNextBestMode__9CCreatureFv(BaseCreature* self) {
         }
     if (!result)
         result = self->V108();
-    lbl_802A7D10--;
+    ModeSelectionRecursion--;
     return result;
 }
 }

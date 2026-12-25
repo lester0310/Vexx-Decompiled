@@ -3,7 +3,7 @@
 // Symbol: CanGoToFirstPerson__13CJinxedCameraFv (CanGoToFirstPerson__13CJinxedCameraFv)
 
 extern "C" {
-extern char lbl_802A7A0C[];
+extern char m_dynamic_cast_info__13CPlayerObject[];
 int FollowBehavior__13CJinxedCameraCFv(void*);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void*);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(void* info, void* base);
@@ -37,7 +37,7 @@ int CanGoToFirstPerson__13CJinxedCameraFv(void* thisPtr) {
             typedef char* (*GetInfo)(void*);
             GetInfo getInfo = *(GetInfo*)(vtable + 0xC);
             char* info = getInfo((char*)actor + offset);
-            char* dci = &lbl_802A7A0C[0];
+            char* dci = &m_dynamic_cast_info__13CPlayerObject[0];
             if (dci == info) {
                 isType = 1;
             } else if (info != 0) {

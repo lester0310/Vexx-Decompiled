@@ -1,5 +1,5 @@
 extern "C" {
-extern const float lbl_802A7A3C;
+extern const float fPLAYER_MAX_STEP_HEIGHT;
 extern const float lbl_8027CDF0;
 
 void SetStepping__13CPlayerObjectFiff(void*, int, float, float);
@@ -7,7 +7,7 @@ void AddPhysics__6CActorFv(void*);
 
 void WallSneakIdleSetup__13CPlayerObjectFR6CActor(void* actor)
 {
-    float angle = lbl_802A7A3C;
+    float angle = fPLAYER_MAX_STEP_HEIGHT;
     SetStepping__13CPlayerObjectFiff(actor, 1, angle, angle);
 
     char* p = static_cast<char*>(actor);

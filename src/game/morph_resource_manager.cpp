@@ -50,7 +50,7 @@ void* __nw__FUi(unsigned int);
 void* fn_80143708(int, int, const char*, int);
 void fn_8023B950(void*, CMemoryManager*, int, void (*)(const char*, int, int));
 void fn_8023BAE4(void*, int);
-extern CMemoryManager* lbl_803097F4;
+extern CMemoryManager* gResourceMemoryHeap;
 extern char lbl_802AA960[];  // virtual table of CMorphPAKFileData
 extern char lbl_802AA6B0[];  // and of its base class
 extern char lbl_802AA920[];  // virtual table of CMorphResourceManager
@@ -106,7 +106,7 @@ void fn_800ABC78(CMorphPAKFileData* self, int flags) {
 // Install
 void fn_800ABCD0() {
     CResourceManager** slot = &lbl_802A6288;
-    *slot = fn_800ABD68(__nw__FUi(76), lbl_803097F4);
+    *slot = fn_800ABD68(__nw__FUi(76), gResourceMemoryHeap);
 }
 
 // Remove

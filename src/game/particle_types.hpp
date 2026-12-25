@@ -689,7 +689,7 @@ extern CParticle* g_pLastBounced __asm__("lbl_80308254");
 inline float NoBounceTime() { return -1.0f; }
 extern int g_IsFirstCollision __asm__("lbl_80308258");
 extern int g_BounceCount __asm__("lbl_8030825C");
-extern float g_BounceTime __asm__("lbl_80308260");
+extern float g_BounceTime __asm__("g_fTimeSinceStartOfThisVector");
 
 class CLevel {
 public:

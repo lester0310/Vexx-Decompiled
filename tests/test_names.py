@@ -147,6 +147,12 @@ class Data(unittest.TestCase):
         table = rename.rename_fixups({}, mapping, {"lbl_80000040": {"a.o"}})
         self.assertEqual(table, {"a.o": [["Tasks__22_unnamed_Creature_cpp_", "Tasks__22@unnamed@Creature_cpp@"]]})
 
+    def test_data_that_no_source_reads_needs_no_pair(self):
+        mapping = {"lbl_80000040": "Tasks__22@unnamed@Creature_cpp@"}
+        with self.assertRaisesRegex(rename.NameErrors, "build first"):
+            rename.rename_fixups({}, mapping, {})
+        self.assertEqual(rename.rename_fixups({}, mapping, {}, unread={"lbl_80000040"}), {})
+
     def test_the_initialiser_is_named_after_the_first_object(self):
         table = rename.rename_fixups({"a.o": [["_GLOBAL_.I.lbl_80000040", "fn_80000010", "ctor"]]}, {"lbl_80000040": "First"}, {})
         self.assertEqual(table, {"a.o": [["_GLOBAL_.I.First", "fn_80000010", "ctor"]]})

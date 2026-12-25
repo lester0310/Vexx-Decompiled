@@ -7,7 +7,7 @@
 extern "C" {
 extern const float lbl_8027A738; // 0.0f
 extern const float lbl_8027A73C;
-extern const vector3 lbl_8031E464;
+extern const vector3 vPLAYER_CARRIED_ACTOR_RELATIVE_POSITION;
 extern const vector3 lbl_8031E470;
 
 void SetGravityEffect__6CActorf(void* self, float gravity);
@@ -24,7 +24,7 @@ void CPlayerObject::ThrowCarriedActor() {
     angles.y = m_rotation.Angles().y;
     m_carried->SetRotations(angles);
     const vector3& position = m_position;
-    m_carried->SetPosition(position + WorldDirection(lbl_8031E464));
+    m_carried->SetPosition(position + WorldDirection(vPLAYER_CARRIED_ACTOR_RELATIVE_POSITION));
 
     CActor* target = m_carried;
     if (target->m_physics == 0) {

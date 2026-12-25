@@ -3,9 +3,9 @@
 // Symbol: ModeTable__Q26Bosses15CBaseNormalYabuCFv
 
 extern "C" {
-extern const unsigned char lbl_802821AC[];
+extern const unsigned char m_ModeTable__Q26Bosses15CBaseNormalYabu[];
 
 const void* ModeTable__Q26Bosses15CBaseNormalYabuCFv() {
-    return lbl_802821AC;
+    return m_ModeTable__Q26Bosses15CBaseNormalYabu;
 }
 }

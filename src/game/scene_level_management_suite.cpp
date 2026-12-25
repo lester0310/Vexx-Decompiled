@@ -284,10 +284,10 @@ QuickVector<CActor*> lbl_80303A44(lbl_80306930, 1000);
 CActor* lbl_80303A50[3000];
 CActor* lbl_80306930[1000];
 extern AlphaManager* lbl_8030A0B4;
-extern DebugWatch lbl_8030A8BC;
-extern Counter lbl_8030A4E0, lbl_8030A508, lbl_8030A5D0;    // of the debug statistics
+extern DebugWatch Rendering__13DebugSettings;
+extern Counter lbl_8030A4E0, lbl_8030A508, ActorRegionTests__18DebugEventCounters;    // of the debug statistics
 extern int lbl_802A4A68;                    // set while the actors update
-extern Level* lbl_802A4A60;                 // the level that waits for the end of a video
+extern Level* LevelThatLastInstalledHandlerForEndOfVideoStream;                 // the level that waits for the end of a video
 extern VideoPlayer* lbl_802A4B48;
 extern char lbl_80309C00;                   // the debug object
 extern MaterialManager* _g_pMaterialManager;
@@ -996,7 +996,7 @@ void Reset__6CLevelFv(LevelObject* level) {
     level->actors.reset(new ActorTreeObject);
 }
 
-Level* lbl_802A4A60 = 0;                    // the level that waits for the end of a video
+Level* LevelThatLastInstalledHandlerForEndOfVideoStream = 0;                    // the level that waits for the end of a video
 const char* lbl_802A4A64 = "\001ati";       // what a compiled text file begins with
 int lbl_802A4A68 = 0;                       // set while the actors update
 
@@ -1317,10 +1317,10 @@ LevelObject::~LevelObject() {
     }
     if (_g_pMaterialManager->ambientVolumes)
         CLevel_ForgetInMaterials(_g_pMaterialManager->ambientVolumes, reinterpret_cast<Level*>(this));
-    if (lbl_802A4A60 == reinterpret_cast<Level*>(this)) {
+    if (LevelThatLastInstalledHandlerForEndOfVideoStream == reinterpret_cast<Level*>(this)) {
         if (lbl_802A4B48 && lbl_802A4B48->finished == HandleEndOfVideoStream__FPv && lbl_802A4B48->owner == this)
             lbl_802A4B48->Notify(0, 0);
-        lbl_802A4A60 = 0;
+        LevelThatLastInstalledHandlerForEndOfVideoStream = 0;
     }
     while (!props.IsEmpty()) {
         Prop* prop = props.Back();
@@ -1942,11 +1942,11 @@ int fn_8004C264(Level* level, CActor**& it, const QuickVector<CActor*>& actors) 
 
 void CLevel_RenderAlphaTriangles(Level* level) {
     if (lbl_8030A0B4) {
-        if (lbl_8030A8BC.enabled && lbl_8030A8BC.sortTriangles) {
+        if (Rendering__13DebugSettings.enabled && Rendering__13DebugSettings.sortTriangles) {
             Matrix4 toCamera;
             CLevel_GetCurrentCameraMatrix(level, toCamera);
             toCamera.InvertSRT();
-            CAlphaManager_SetBlinkingStatus(lbl_8030A0B4, lbl_8030A8BC.blinkTriangles);
+            CAlphaManager_SetBlinkingStatus(lbl_8030A0B4, Rendering__13DebugSettings.blinkTriangles);
             Render__13CAlphaManagerFRC7matrix4(lbl_8030A0B4, toCamera);
         } else {
             lbl_8030A0B4->Clear();
@@ -1991,13 +1991,13 @@ void CLevel_RenderOverlays(Level* level, Camera*) {
 void fn_8004C7D0(Level*, Camera* camera) {
     if (camera) {
         camera->BeginRender();
-        if (lbl_8030A8BC.changeFieldOfView || lbl_8030A8BC.changeLimits) {
+        if (Rendering__13DebugSettings.changeFieldOfView || Rendering__13DebugSettings.changeLimits) {
             View view;
             view = camera->CurrentView();
-            if (lbl_8030A8BC.changeFieldOfView)
-                view.SetXFOV(lbl_8030A8BC.fieldOfView * 0.017453292f);
-            if (lbl_8030A8BC.changeLimits)
-                view.SetZLimits(lbl_8030A8BC.nearLimit, lbl_8030A8BC.farLimit);
+            if (Rendering__13DebugSettings.changeFieldOfView)
+                view.SetXFOV(Rendering__13DebugSettings.fieldOfView * 0.017453292f);
+            if (Rendering__13DebugSettings.changeLimits)
+                view.SetZLimits(Rendering__13DebugSettings.nearLimit, Rendering__13DebugSettings.farLimit);
             ENG_SetActiveView__FRC4view(&view);
         } else {
             ENG_SetActiveView__FRC4view(&camera->CurrentView());
@@ -2115,7 +2115,7 @@ int FindRegions__6CLevelCFR23CQuickVector_P7CRegion_RC7vector3PC18CCollisionSubs
         for (Region** it = candidates->first; it != candidates->last; ++it) {
             Region* region = *it;
             if (region->IsDamagedBy(128) && region->isRegion && region->active && region != except && region->collisionFile) {
-                ++lbl_8030A5D0.count;
+                ++ActorRegionTests__18DebugEventCounters.count;
                 Region* parent = region->group;
                 if (!parent) {
                     if (ContainsPoint__7CRegionCFRC7vector3(region, point) && !regions.Contains(region) && regions.last < regions.limit) {
@@ -2153,7 +2153,7 @@ int FindRegions__6CLevelCFR20CActorList_7CRegion_RC7vector3PC18CCollisionSubspac
         for (Region** it = candidates->first; it != candidates->last; ++it) {
             Region* region = *it;
             if (region->IsDamagedBy(128) && region->isRegion && region->active && region != except && region->collisionFile) {
-                ++lbl_8030A5D0.count;
+                ++ActorRegionTests__18DebugEventCounters.count;
                 Region* parent = region->group;
                 if (!parent) {
                     if (ContainsPoint__7CRegionCFRC7vector3(region, point) && !Has__20CActorList_7CRegion_FPC7CRegion(regions, region)) {
@@ -2574,7 +2574,7 @@ void ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4C
 
 // CLevel::HandleEndOfVideoStream
 void HandleEndOfVideoStream__6CLevelFv(Level* level) {
-    lbl_802A4A60 = 0;
+    LevelThatLastInstalledHandlerForEndOfVideoStream = 0;
     if (lbl_802A4B48)
         lbl_802A4B48->Notify(0, 0);
     SendToAll(level, 46, 0, 0);

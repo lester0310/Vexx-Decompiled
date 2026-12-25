@@ -3,7 +3,7 @@ struct Vec3 {
 };
 
 extern "C" {
-extern char lbl_8031EB48;
+extern char m_pCitadelRegion__Q26Bosses9CBaseYabu;
 extern const float lbl_80282100; // 0.0f
 extern const float lbl_80282104; // 1.0f
 extern const float lbl_80282108; // -1.0f
@@ -45,7 +45,7 @@ void AdvanceApproachMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFf(char* 
 
     Vec3* diff = &loc.diff;
     const float* values = (const float*)(self + 0x48);
-    char* tgt = __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48);
+    char* tgt = __cl__Ct8safe_ptr1Z6CActor(&m_pCitadelRegion__Q26Bosses9CBaseYabu);
 
     *diff = *(const Vec3*)(tgt + 0x48);
     loc.diff.x -= *(float*)(self + 0x48);
@@ -78,7 +78,7 @@ void AdvanceApproachMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFf(char* 
 
     if (angle > lbl_8028210C) {
         values = &lbl_80282110;
-        if (SignedDistanceToBoundary__7CRegionCFRC7vector3(__cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48), pos) > *values) {
+        if (SignedDistanceToBoundary__7CRegionCFRC7vector3(__cl__Ct8safe_ptr1Z6CActor(&m_pCitadelRegion__Q26Bosses9CBaseYabu), pos) > *values) {
             char* vt = *(char**)(self + 0x260);
             ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 7);
         }

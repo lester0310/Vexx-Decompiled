@@ -5,10 +5,10 @@
 extern "C" {
 void fn_802551F8(ActorList*, CCreature*);
 void fn_802552E4(ActorList*, CCreature*);
-extern int lbl_802A7D04;
+extern int m_AllCreaturesAreBrainDead__9CCreature;
 int PlayAnyModeAnimationFrom__6CActorFi(CActor*, int mode);
 int fn_800518A4(CLevel*, const vector3*);
-extern int lbl_802A7D10;
+extern int ModeSelectionRecursion;
 }
 
 // 0x801CD790: takes this creature out of the level's list of chasers, or puts it in.
@@ -26,7 +26,7 @@ int CCreature::fn_801CD7E8() { return HasReachablePlayer(this); }
 void CCreature::fn_801CD88C() { SetAnimationOverlayPlayListNext(0); }
 
 void CCreature::UpdateMode(float time) {
-    if (!lbl_802A7D04)
+    if (!m_AllCreaturesAreBrainDead__9CCreature)
         CActor::UpdateMode(time);
 }
 
@@ -77,13 +77,13 @@ int CCreature::DoDie() { return SetMode(16); }
 // 0x801CDDC4: chooses the next mode; the counter stops an endless recursion.
 int CCreature::EnterEvadeOrNextBestMode() {
     int result;
-    if (++lbl_802A7D10 > 5)
+    if (++ModeSelectionRecursion > 5)
         result = DoIdle();
     else if (m_canEvade)
         result = DoEvade();
     else
         result = EnterAttackOrNextBestMode();
-    --lbl_802A7D10;
+    --ModeSelectionRecursion;
     return result;
 }
 

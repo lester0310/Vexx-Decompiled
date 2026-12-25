@@ -621,7 +621,7 @@ extern "C" {
 Creature* Player__6CLevelCFi(Level*, int);
 int GetProperty__15CTextFileParserFPvPC9CProperty(TextFileParser*, void*, const Property*);
 int ParseProperty__6CActorFR15CTextFileParser(Creature*, TextFileParser*);
-extern const Property lbl_80283B54, lbl_802831B8, lbl_80283218, lbl_80283354;
+extern const Property lbl_80283B54, lbl_802831B8, m_MemberProperties__Q29CCreature14CCreatureLeash, m_MemberProperties__Q29CCreature8CTimings;
 }
 
 inline float distance(float value) { return value < 0.0f ? -value : value; }
@@ -648,8 +648,8 @@ inline bool parseProperty(TextFileParser* parser, void* value, const Property* p
 inline bool parseCreature(Creature* self, TextFileParser* parser) {
     return GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80283B54)
         || parseProperty(parser, self->property640, &lbl_802831B8)
-        || parseProperty(parser, &self->range, &lbl_80283218)
-        || parseProperty(parser, &self->waitTime, &lbl_80283354)
+        || parseProperty(parser, &self->range, &m_MemberProperties__Q29CCreature14CCreatureLeash)
+        || parseProperty(parser, &self->waitTime, &m_MemberProperties__Q29CCreature8CTimings)
         || ParseProperty__6CActorFR15CTextFileParser(self, parser);
 }
 

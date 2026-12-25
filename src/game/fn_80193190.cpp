@@ -5,9 +5,9 @@
 
 
 extern "C" {
-extern char lbl_802A7A0C[];
+extern char m_dynamic_cast_info__13CPlayerObject[];
 
 void* fn_80193190(void) {
-    return lbl_802A7A0C;
+    return m_dynamic_cast_info__13CPlayerObject;
 }
 }

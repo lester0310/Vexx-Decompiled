@@ -47,7 +47,7 @@ void EnterAttackOrNextBestMode__13CShadowWraithFv(Rex* self) {
 
 // 0x801DBA30 (12 bytes)
 const char* ModeTable__12CShadowCreepCFv() {
-    return lbl_802857F4;
+    return m_ModeTable__12CShadowCreep;
 }
 
 // 0x801DBA3C (12 bytes)

@@ -18,7 +18,7 @@ struct CProperty {
 };
 
 extern "C" {
-extern const CProperty lbl_802609BC[];      // the properties of CMaterial
+extern const CProperty MemberProperties__9CMaterial[];      // the properties of CMaterial
 void* memset(void* to, int value, int size, ...);
 }
 void x_memset(void* to, int value, int size) __asm__("x_memset__FPvii");

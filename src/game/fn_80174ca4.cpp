@@ -24,7 +24,7 @@ struct color {
 struct CLevel;
 
 extern "C" {
-extern const vector3 lbl_8031E3CC; // offset of the grabbing hands
+extern const vector3 vPLAYER_COLL_SPHERE_GRABTEST_POS; // offset of the grabbing hands
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(const CLevel*, CCollision&, const CActor*, int flags, const vector3& start, const vector3& move, float radius);
 void UNREF_color(const color&); // UNREF<color>, renamed by tools/sym_fixups.json
 vector3 TargetEdge__10CCollisionCFi(const CCollision*, int edge); // direction of an edge
@@ -84,7 +84,7 @@ int CPlayerObject::GrabLedge(CActor* , const CCollision& hit) {
         return 0;
     }
     vector3 start = m_position;
-    start += lbl_8031E3CC;
+    start += vPLAYER_COLL_SPHERE_GRABTEST_POS;
     vector3 move = PositionOf(&hit);
     move -= start;
     CCollision blocking;

@@ -61,8 +61,8 @@ static inline void Negate(vector3& v) {
 
 extern "C" {
 class CCreature;
-extern const CActor::dynamic_cast_info_type lbl_802A7D00; // CCreature
-extern const vector3 lbl_8031D0CC;  // default direction
+extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__9CCreature; // CCreature
+extern const vector3 ArbitraryHorizontalUnitVector__26_unnamed_PlayerAttack_cpp_;  // default direction
 const vector3& YAxis__6CLevelFv();
 void HandleKnocked__13CPlayerObjectFv(CActor*);                         // HandleKnocked
 float NudgeBackMultiplier__9CCreatureCFQ213CPlayerAttack16PlayerAttackType(const CCreature*, int attack);   // push factor
@@ -125,7 +125,7 @@ static inline float Min(float a, float b) { return fn_0x8022DBB4(a, b); }
 // away from the attacker, 2 from the attacker to the victim, 3 from the given point to the victim.
 void CPlayerAttack::BounceVictimBack(CActor& victimRef, CActor* attacker, const vector3& from) const {
     CActor* victim = &victimRef;
-    CCreature* creature = ActorCast<CCreature, &lbl_802A7D00>(victim);
+    CCreature* creature = ActorCast<CCreature, &m_dynamic_cast_info__9CCreature>(victim);
     bool isCreature = creature != 0;
     float push;
     if (m_push == lbl_80276F94) {
@@ -176,13 +176,13 @@ void CPlayerAttack::BounceVictimBack(CActor& victimRef, CActor* attacker, const 
             case 2:
                 direction = victim->m_position - attacker->m_position;
                 if (!Normalize(direction)) {
-                    direction = lbl_8031D0CC;
+                    direction = ArbitraryHorizontalUnitVector__26_unnamed_PlayerAttack_cpp_;
                 }
                 break;
             case 3:
                 direction = victim->m_position - from;
                 if (!Normalize(direction)) {
-                    direction = lbl_8031D0CC;
+                    direction = ArbitraryHorizontalUnitVector__26_unnamed_PlayerAttack_cpp_;
                 }
                 break;
             default:

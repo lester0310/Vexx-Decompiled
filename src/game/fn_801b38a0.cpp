@@ -5,8 +5,8 @@
 
 
 extern "C" {
-extern unsigned char lbl_80281720[];
+extern unsigned char m_ModeTable__Q26Bosses5CSumo[];
 void *ModeTable__Q26Bosses5CSumoCFv() {
-    return lbl_80281720;
+    return m_ModeTable__Q26Bosses5CSumo;
 }
 }

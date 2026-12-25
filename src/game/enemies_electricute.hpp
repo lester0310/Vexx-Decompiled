@@ -78,9 +78,9 @@ struct PlayerTimes {
 
 extern "C" {
 extern const int lbl_802C0D90[], lbl_802C1438[];
-extern char lbl_80282E9C[], lbl_80282EA4[], lbl_80282FF0[], lbl_8028301C[];
+extern char lbl_80282E9C[], lbl_80282EA4[], lbl_80282FF0[], m_ModeTable__14CBoulderDasher[];
 extern const Property lbl_80282ED4, lbl_8028309C;
-extern int lbl_802A7A00, lbl_802A7D04;
+extern int m_bPlayerIsInvincible__13CPlayerObject, m_AllCreaturesAreBrainDead__9CCreature;
 extern void* lbl_802A7CF0;
 extern int lbl_8031EB84;
 extern const float lbl_8031EB88, lbl_8031EB8C, lbl_8031EB90, lbl_8031EB94, lbl_8031EB98;    // squares of 5, 9, 9, 7 and 1.5

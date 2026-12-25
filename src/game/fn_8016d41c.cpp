@@ -6,7 +6,7 @@ struct vector3 {
 
 extern "C" {
 extern const float lbl_8027A148;
-extern float lbl_802A7A3C;
+extern float fPLAYER_MAX_STEP_HEIGHT;
 
 int WasInWater__13CPlayerObjectCFv(void*);
 void ExitWater__13CPlayerObjectFv(void*);
@@ -45,7 +45,7 @@ void FlySetup__13CPlayerObjectFR6CActor(char* self) {
     v11c->y = f31;
     v11c->x = f31;
 
-    float f1 = lbl_802A7A3C;
+    float f1 = fPLAYER_MAX_STEP_HEIGHT;
     SetStepping__13CPlayerObjectFiff(self, 0, f1, f1);
     SetCollides__6CActorFi(self, 0);
 

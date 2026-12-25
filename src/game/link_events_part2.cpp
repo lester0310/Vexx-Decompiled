@@ -11,7 +11,7 @@ extern CMaterialManager* _g_pMaterialManager;
 extern struct ShadowManagerState {
     char unknown00[0x20];
     int enabled;                         // 0x20
-} lbl_8030A8BC;
+} Rendering__13DebugSettings;
 extern const int lbl_802A4AB4;
 
 extern const VirtualTableWord lbl_802A8EB8[], lbl_802A8EE8[], lbl_802A8F18[], lbl_802A8F48[], lbl_802A8F78[],
@@ -24,14 +24,14 @@ extern const VirtualTableWord lbl_802A8EB8[], lbl_802A8EE8[], lbl_802A8F18[], lb
     lbl_802A96C8[], lbl_802A96F8[], lbl_802A9728[], lbl_802A9758[], lbl_802A9788[], lbl_802A97B8[],
     lbl_802A97E8[], lbl_802A9818[], lbl_802A9848[], lbl_802A9878[], lbl_802A98A8[], lbl_802A98D8[],
     lbl_802A9908[], lbl_802A9938[], lbl_802A9968[], lbl_802A9B18[];
-extern const CProperty lbl_8025DAB8, lbl_8025DB2C, lbl_8025DB94, lbl_8025DC5C, lbl_8025DDF0, lbl_8025DE6C,
-    lbl_8025DEEC, lbl_8025DF1C, lbl_8025DF68, lbl_8025E03C, lbl_8025E0E0, lbl_8025E2CC, lbl_8025E408,
-    lbl_8025E498, lbl_8025E588, lbl_8025E5F8, lbl_8025E694, lbl_8025E790, lbl_8025E898, lbl_8025E98C,
-    lbl_8025E9F8, lbl_8025EA38, lbl_8025ECA8, lbl_8025ECF8, lbl_8025ED48, lbl_8025EE48, lbl_8025EEA0,
-    lbl_8025EF18, lbl_8025F0D0, lbl_8025F240, lbl_8025F5BC, lbl_8025F63C, lbl_8025F680, lbl_8025F6D8,
-    lbl_8025F88C, lbl_8025F9A0, lbl_8025FA80, lbl_8025FB38, lbl_8025FB54, lbl_8025FB90, lbl_8025FC10,
-    lbl_8025FC30, lbl_8025FC80, lbl_8025FD60, lbl_8025FDA0, lbl_8025FE1C, lbl_80260054, lbl_802600F0,
-    lbl_80260168, lbl_802602A0, lbl_80260338, lbl_8026036C, lbl_80260624, lbl_80260644;
+extern const CProperty m_MemberProperties__22CLinkEventToChangeMode, lbl_8025DB2C, m_MemberProperties__31CLinkEventToSetShadowParameters, m_MemberProperties__26CLinkEventToDisplayMessage, m_MemberProperties__25CLinkEventToChangeCounter, m_MemberProperties__27CLinkEventToChangeTimeOfDay,
+    lbl_8025DEEC, m_MemberProperties__30CLinkEventToDisconnectChannels, m_MemberProperties__18CLinkEventToAttach, m_MemberProperties__25CLinkEventToChangeChannel, m_MemberProperties__22CLinkEventToSpawnActor, m_MemberProperties__25CLinkEventToSpawnParticle, m_MemberProperties__26CLinkEventToBounceParticle,
+    m_MemberProperties__23CLinkEventToShakeScreen, m_MemberProperties__18CLinkEventToRumble, m_MemberProperties__27CLinkEventToActivateRumbles, m_MemberProperties__18CLinkEventToDamage, m_MemberProperties__23CLinkEventToFlashScreen, m_MemberProperties__24CLinkEventToForceImpulse, m_MemberProperties__23CLinkEventToSetHotPoint,
+    lbl_8025E9F8, m_MemberProperties__29CLinkEventToChangeHistoryItem, m_MemberProperties__21CCopyHistoryLinkEvent, lbl_8025ECF8, m_MemberProperties__26CPerformanceGroupLinkEvent, m_MemberProperties__18CLinkEventToFinger, m_MemberProperties__18CLinkEventToNotify,
+    m_MemberProperties__22CLinkEventToChangePath, m_MemberProperties__24CLinkEventToChangeCamera, m_MemberProperties__16CPortalLinkEvent, m_MemberProperties__23CLinkEventToChangeLevel, m_MemberProperties__20CActorGroupLinkEvent, m_MemberProperties__18CTimeWarpLinkEvent, m_MemberProperties__28CLinkEventToChangeController,
+    m_MemberProperties__15CFocusLinkEvent, m_MemberProperties__16CLinkEventToMove, m_MemberProperties__18CVelocityLinkEvent, lbl_8025FB38, m_MemberProperties__24CPublicSettingsLinkEvent, m_MemberProperties__18CMaterialLinkEvent, lbl_8025FC10,
+    m_MemberProperties__24CLinkEventToProcessSound, m_MemberProperties__33CLinkEventToChangeSoundProperties, m_MemberProperties__29CLinkEventToChangeKeySequence, m_MemberProperties__33CLinkEventRegisterToSpringManager, m_MemberProperties__21CVideoStreamLinkEvent, m_MemberProperties__20CMemoryUnitLinkEvent, lbl_802600F0,
+    m_MemberProperties__25CLinkEventLightningStrike, m_MemberProperties__18CLanguageLinkEvent, m_MemberProperties__23CInstanceValueLinkEvent, m_MemberProperties__24CLinkEventToSetSoundMode, lbl_80260624, lbl_80260644;
 extern const char lbl_8025D4E0[], lbl_8025D5F4[], lbl_8025D7A4[], lbl_8025DB18[], lbl_8025DB4C[],
     lbl_8025DB60[], lbl_8025DB74[], lbl_8025DB80[], lbl_8025DBD4[], lbl_8025DBF8[], lbl_8025DCDC[],
     lbl_8025DCE4[], lbl_8025DCF8[], lbl_8025DD28[], lbl_8025DECC[], lbl_8025DEE4[], lbl_8025DEFC[],
@@ -108,7 +108,7 @@ void RegisterActor__14CSpringManagerFP6CActoriff(CActor* actor, CActor* source, 
 void __ct__17CTextSubstitutionFv(CTextSubstitution* substitution);
 int ParseProperty__17CTextSubstitutionFR15CTextFileParser(CTextSubstitution* substitution, CTextFileParser* parser);
 void ClearSubstitutions__7CWidgetFv(CActor* widget);
-extern const int lbl_802A633C[];
+extern const int m_dynamic_cast_info__7CWidget[];
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
     const int* wanted, int type);
 const LanguageInfo* Info__9LanguagesFQ29Languages12LanguageType(int language);
@@ -142,7 +142,7 @@ CLinkEventToChangeMode* __ct__22CLinkEventToChangeModeFv(CLinkEventToChangeMode*
 // CLinkEventToChangeMode::ParseProperty
 int ParseProperty__22CLinkEventToChangeModeFR15CTextFileParser(CLinkEventToChangeMode* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025DAB8))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__22CLinkEventToChangeMode))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -206,11 +206,11 @@ void Apply__31CLinkEventToSetShadowParametersCFP6CActorP6CActorP6CActor(const CL
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025DB60);
         break;
     case 2:
-        lbl_8030A8BC.enabled = 1;
+        Rendering__13DebugSettings.enabled = 1;
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025DB74);
         break;
     case 3:
-        lbl_8030A8BC.enabled = 0;
+        Rendering__13DebugSettings.enabled = 0;
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025DB80);
         break;
     }
@@ -219,7 +219,7 @@ void Apply__31CLinkEventToSetShadowParametersCFP6CActorP6CActorP6CActor(const CL
 // CLinkEventToSetShadowParameters::ParseProperty
 int ParseProperty__31CLinkEventToSetShadowParametersFR15CTextFileParser(CLinkEventToSetShadowParameters* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025DB94))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__31CLinkEventToSetShadowParameters))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -261,7 +261,7 @@ extern "C" {
 // CLinkEventToDisplayMessage::ParseProperty
 int ParseProperty__26CLinkEventToDisplayMessageFR15CTextFileParser(CLinkEventToDisplayMessage* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025DC5C)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__26CLinkEventToDisplayMessage)) {
         result = 1;
     } else {
         const VirtualEntry<ParserCompare>& compare = reinterpret_cast<VirtualEntry<ParserCompare>*>(parser->virtualTable)[11];
@@ -335,7 +335,7 @@ CLinkEventToChangeCounter* __ct__25CLinkEventToChangeCounterFv(CLinkEventToChang
 // CLinkEventToChangeCounter::ParseProperty
 int ParseProperty__25CLinkEventToChangeCounterFR15CTextFileParser(CLinkEventToChangeCounter* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025DDF0)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__25CLinkEventToChangeCounter)) {
         result = 1;
         const VirtualEntry<ParserCompare>& compare = reinterpret_cast<VirtualEntry<ParserCompare>*>(parser->virtualTable)[11];
         if (compare.call(reinterpret_cast<char*>(parser) + compare.adjustment, lbl_8025D5F4))
@@ -361,7 +361,7 @@ CLinkEventToChangeTimeOfDay* __ct__27CLinkEventToChangeTimeOfDayFv(CLinkEventToC
 // CLinkEventToChangeTimeOfDay::ParseProperty
 int ParseProperty__27CLinkEventToChangeTimeOfDayFR15CTextFileParser(CLinkEventToChangeTimeOfDay* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025DE6C))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__27CLinkEventToChangeTimeOfDay))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -443,7 +443,7 @@ CLinkEventToDisconnectChannels* __ct__30CLinkEventToDisconnectChannelsFv(CLinkEv
 // CLinkEventToDisconnectChannels::ParseProperty
 int ParseProperty__30CLinkEventToDisconnectChannelsFR15CTextFileParser(CLinkEventToDisconnectChannels* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025DF1C)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__30CLinkEventToDisconnectChannels)) {
         result = 1;
         if (self->count == 0)
             self->count = 4;
@@ -469,7 +469,7 @@ CLinkEventToAttach* __ct__18CLinkEventToAttachFv(CLinkEventToAttach* self) {
 int ParseProperty__18CLinkEventToAttachFR15CTextFileParser(CLinkEventToAttach* self, CTextFileParser* parser) {
     int result = 0;
     int type = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025DF68)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__18CLinkEventToAttach)) {
         result = 1;
     } else {
         const VirtualEntry<ParserReadInt>& entry = reinterpret_cast<VirtualEntry<ParserReadInt>*>(parser->virtualTable)[46];
@@ -495,7 +495,7 @@ CLinkEventToChangeChannel* __ct__25CLinkEventToChangeChannelFv(CLinkEventToChang
 
 // CLinkEventToChangeChannel::ParseProperty
 int ParseProperty__25CLinkEventToChangeChannelFR15CTextFileParser(CLinkEventToChangeChannel* self, CTextFileParser* parser) {
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025E03C)
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__25CLinkEventToChangeChannel)
         || ParseProperty__Q223CChannelChangeBehaviour11CChangeInfoFR15CTextFileParser(self->channel, parser))
         return 1;
     return ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -520,7 +520,7 @@ CLinkEventToSpawnActor* __ct__22CLinkEventToSpawnActorFv(CLinkEventToSpawnActor*
 // CLinkEventToSpawnActor::ParseProperty
 int ParseProperty__22CLinkEventToSpawnActorFR15CTextFileParser(CLinkEventToSpawnActor* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025E0E0))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__22CLinkEventToSpawnActor))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -530,7 +530,7 @@ int ParseProperty__22CLinkEventToSpawnActorFR15CTextFileParser(CLinkEventToSpawn
 // CLinkEventToSpawnParticle::ParseProperty
 int ParseProperty__25CLinkEventToSpawnParticleFR15CTextFileParser(CLinkEventToSpawnParticle* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025E2CC))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__25CLinkEventToSpawnParticle))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -562,7 +562,7 @@ void Apply__26CLinkEventToBounceParticleCFP9CParticle(const CLinkEventToBouncePa
 // CLinkEventToBounceParticle::ParseProperty
 int ParseProperty__26CLinkEventToBounceParticleFR15CTextFileParser(CLinkEventToBounceParticle* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025E408))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__26CLinkEventToBounceParticle))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -604,7 +604,7 @@ void Apply__23CLinkEventToShakeScreenCFP9CParticle(const CLinkEventToShakeScreen
 // CLinkEventToShakeScreen::ParseProperty
 int ParseProperty__23CLinkEventToShakeScreenFR15CTextFileParser(CLinkEventToShakeScreen* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025E498))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__23CLinkEventToShakeScreen))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -642,7 +642,7 @@ void Apply__18CLinkEventToRumbleCFP6CActorP6CActorP6CActor(const CLinkEventToRum
 // CLinkEventToRumble::ParseProperty
 int ParseProperty__18CLinkEventToRumbleFR15CTextFileParser(CLinkEventToRumble* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025E588))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__18CLinkEventToRumble))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -660,7 +660,7 @@ CLinkEventToActivateRumbles* __ct__27CLinkEventToActivateRumblesFv(CLinkEventToA
 // CLinkEventToActivateRumbles::ParseProperty
 int ParseProperty__27CLinkEventToActivateRumblesFR15CTextFileParser(CLinkEventToActivateRumbles* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025E5F8))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__27CLinkEventToActivateRumbles))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -681,7 +681,7 @@ CLinkEventToDamage* __ct__18CLinkEventToDamageFv(CLinkEventToDamage* self) {
 // CLinkEventToDamage::ParseProperty
 int ParseProperty__18CLinkEventToDamageFR15CTextFileParser(CLinkEventToDamage* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025E694))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__18CLinkEventToDamage))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -720,7 +720,7 @@ void Apply__23CLinkEventToFlashScreenCFP9CParticle(const CLinkEventToFlashScreen
 // CLinkEventToFlashScreen::ParseProperty
 int ParseProperty__23CLinkEventToFlashScreenFR15CTextFileParser(CLinkEventToFlashScreen* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025E790))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__23CLinkEventToFlashScreen))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -762,7 +762,7 @@ void Apply__24CLinkEventToForceImpulseCFP9CParticle(const CLinkEventToForceImpul
 // CLinkEventToForceImpulse::ParseProperty
 int ParseProperty__24CLinkEventToForceImpulseFR15CTextFileParser(CLinkEventToForceImpulse* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025E898))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__24CLinkEventToForceImpulse))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -799,7 +799,7 @@ void Apply__23CLinkEventToSetHotPointCFP6CActorP6CActorP6CActor(const CLinkEvent
 // CLinkEventToSetHotPoint::ParseProperty
 int ParseProperty__23CLinkEventToSetHotPointFR15CTextFileParser(CLinkEventToSetHotPoint* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025E98C))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__23CLinkEventToSetHotPoint))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -842,7 +842,7 @@ CLinkEventToChangeHistoryItem* __ct__29CLinkEventToChangeHistoryItemFv(CLinkEven
 
 // CLinkEventToChangeHistoryItem::ParseProperty
 int ParseProperty__29CLinkEventToChangeHistoryItemFR15CTextFileParser(CLinkEventToChangeHistoryItem* self, CTextFileParser* parser) {
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025EA38)
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__29CLinkEventToChangeHistoryItem)
         || ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(&self->item, parser, lbl_8025EC98, lbl_8025ECA0))
         return 1;
     return ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -860,7 +860,7 @@ CCopyHistoryLinkEvent* __ct__21CCopyHistoryLinkEventFv(CCopyHistoryLinkEvent* se
 
 // CCopyHistoryLinkEvent::ParseProperty
 int ParseProperty__21CCopyHistoryLinkEventFR15CTextFileParser(CCopyHistoryLinkEvent* self, CTextFileParser* parser) {
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025ECA8)
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__21CCopyHistoryLinkEvent)
         || ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(&self->source, parser, lbl_8025ECE8, lbl_8025ECEC)
         || ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(&self->target, parser, lbl_8025ECF0, lbl_8025ECF4))
         return 1;
@@ -927,7 +927,7 @@ void Apply__26CPerformanceGroupLinkEventCFP6CActorP6CActorP6CActor(const CPerfor
 // CPerformanceGroupLinkEvent::ParseProperty
 int ParseProperty__26CPerformanceGroupLinkEventFR15CTextFileParser(CPerformanceGroupLinkEvent* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025ED48))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__26CPerformanceGroupLinkEvent))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -958,7 +958,7 @@ void __dt__18CLinkEventToFingerFv(CLinkEventToFinger* self, int flags) {
 // CLinkEventToFinger::ParseProperty
 int ParseProperty__18CLinkEventToFingerFR15CTextFileParser(CLinkEventToFinger* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025EE48)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__18CLinkEventToFinger)) {
         result = 1;
         const VirtualEntry<ParserCompare>& compare = reinterpret_cast<VirtualEntry<ParserCompare>*>(parser->virtualTable)[11];
         if (compare.call(reinterpret_cast<char*>(parser) + compare.adjustment, lbl_8025EE44))
@@ -1016,7 +1016,7 @@ void Apply__18CLinkEventToNotifyCFP6CActorP6CActorP6CActor(const CLinkEventToNot
 // CLinkEventToNotify::ParseProperty
 int ParseProperty__18CLinkEventToNotifyFR15CTextFileParser(CLinkEventToNotify* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025EEA0))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__18CLinkEventToNotify))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -1045,7 +1045,7 @@ void __dt__22CLinkEventToChangePathFv(CLinkEventToChangePath* self, int flags) {
 // CLinkEventToChangePath::ParseProperty
 int ParseProperty__22CLinkEventToChangePathFR15CTextFileParser(CLinkEventToChangePath* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025EF18))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__22CLinkEventToChangePath))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -1063,7 +1063,7 @@ void __dt__24CLinkEventToChangeCameraFv(CLinkEventToChangeCamera* self, int flag
 // CLinkEventToChangeCamera::ParseProperty
 int ParseProperty__24CLinkEventToChangeCameraFR15CTextFileParser(CLinkEventToChangeCamera* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025F0D0))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__24CLinkEventToChangeCamera))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -1089,7 +1089,7 @@ void __dt__16CPortalLinkEventFv(CPortalLinkEvent* self, int flags) {
 // CPortalLinkEvent::ParseProperty
 int ParseProperty__16CPortalLinkEventFR15CTextFileParser(CPortalLinkEvent* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025F240))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__16CPortalLinkEvent))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -1120,7 +1120,7 @@ void __dt__23CLinkEventToChangeLevelFv(CLinkEventToChangeLevel* self, int flags)
 // CLinkEventToChangeLevel::ParseProperty
 int ParseProperty__23CLinkEventToChangeLevelFR15CTextFileParser(CLinkEventToChangeLevel* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025F5BC)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__23CLinkEventToChangeLevel)) {
         result = 1;
         const VirtualEntry<ParserCompare>& compare = reinterpret_cast<VirtualEntry<ParserCompare>*>(parser->virtualTable)[11];
         if (compare.call(reinterpret_cast<char*>(parser) + compare.adjustment, lbl_8025F5AC))
@@ -1152,7 +1152,7 @@ void __dt__20CActorGroupLinkEventFv(CActorGroupLinkEvent* self, int flags) {
 // CActorGroupLinkEvent::ParseProperty
 int ParseProperty__20CActorGroupLinkEventFR15CTextFileParser(CActorGroupLinkEvent* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025F63C))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__20CActorGroupLinkEvent))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -1186,7 +1186,7 @@ void Apply__18CTimeWarpLinkEventCFP6CActorP6CActorP6CActor(const CTimeWarpLinkEv
 // CTimeWarpLinkEvent::ParseProperty
 int ParseProperty__18CTimeWarpLinkEventFR15CTextFileParser(CTimeWarpLinkEvent* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025F680))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__18CTimeWarpLinkEvent))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -1206,7 +1206,7 @@ CLinkEventToChangeController* __ct__28CLinkEventToChangeControllerFv(CLinkEventT
 // CLinkEventToChangeController::ParseProperty
 int ParseProperty__28CLinkEventToChangeControllerFR15CTextFileParser(CLinkEventToChangeController* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025F6D8)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__28CLinkEventToChangeController)) {
         result = 1;
         if (self->controller > 8)
             self->controller = -1;
@@ -1230,7 +1230,7 @@ CFocusLinkEvent* __ct__15CFocusLinkEventFv(CFocusLinkEvent* self) {
 // CFocusLinkEvent::ParseProperty
 int ParseProperty__15CFocusLinkEventFR15CTextFileParser(CFocusLinkEvent* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025F88C))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__15CFocusLinkEvent))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -1258,7 +1258,7 @@ void __dt__16CLinkEventToMoveFv(CLinkEventToMove* self, int flags) {
 // CLinkEventToMove::ParseProperty
 int ParseProperty__16CLinkEventToMoveFR15CTextFileParser(CLinkEventToMove* self, CTextFileParser* parser) {
     if (ParseProperty__Q214CMoveBehaviour9CMoveInfoFR15CTextFileParser(self->move, parser)
-        || GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025F9A0))
+        || GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__16CLinkEventToMove))
         return 1;
     return ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
 }
@@ -1289,7 +1289,7 @@ void __dt__18CVelocityLinkEventFv(CVelocityLinkEvent* self, int flags) {
 // CVelocityLinkEvent::ParseProperty
 int ParseProperty__18CVelocityLinkEventFR15CTextFileParser(CVelocityLinkEvent* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025FA80)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__18CVelocityLinkEvent)) {
         result = 1;
         const VirtualEntry<ParserCompare>& compare = reinterpret_cast<VirtualEntry<ParserCompare>*>(parser->virtualTable)[11];
         if (compare.call(reinterpret_cast<char*>(parser) + compare.adjustment, lbl_8025FA64))
@@ -1370,7 +1370,7 @@ extern "C" {
 // CPublicSettingsLinkEvent::ParseProperty
 int ParseProperty__24CPublicSettingsLinkEventFR15CTextFileParser(CPublicSettingsLinkEvent* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025FB54))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__24CPublicSettingsLinkEvent))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -1405,7 +1405,7 @@ void Apply__18CMaterialLinkEventCFP6CActorP6CActorP6CActor(const CMaterialLinkEv
 // CMaterialLinkEvent::ParseProperty
 int ParseProperty__18CMaterialLinkEventFR15CTextFileParser(CMaterialLinkEvent* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025FB90))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__18CMaterialLinkEvent))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -1442,7 +1442,7 @@ CLinkEventToProcessSound* __ct__24CLinkEventToProcessSoundFv(CLinkEventToProcess
 // CLinkEventToProcessSound::ParseProperty
 int ParseProperty__24CLinkEventToProcessSoundFR15CTextFileParser(CLinkEventToProcessSound* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025FC30))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__24CLinkEventToProcessSound))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -1471,7 +1471,7 @@ void Apply__33CLinkEventToChangeSoundPropertiesCFP6CActorP6CActorP6CActor(const 
 
 // CLinkEventToChangeSoundProperties::ParseProperty
 int ParseProperty__33CLinkEventToChangeSoundPropertiesFR15CTextFileParser(CLinkEventToChangeSoundProperties* self, CTextFileParser* parser) {
-    int result = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025FC80);
+    int result = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__33CLinkEventToChangeSoundProperties);
     if (!result)
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
     return result;
@@ -1489,7 +1489,7 @@ CLinkEventToChangeKeySequence* __ct__29CLinkEventToChangeKeySequenceFv(CLinkEven
 // CLinkEventToChangeKeySequence::ParseProperty
 int ParseProperty__29CLinkEventToChangeKeySequenceFR15CTextFileParser(CLinkEventToChangeKeySequence* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025FD60))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__29CLinkEventToChangeKeySequence))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -1515,7 +1515,7 @@ void Apply__33CLinkEventRegisterToSpringManagerCFP6CActorP6CActorP6CActor(const 
 // CLinkEventRegisterToSpringManager::ParseProperty
 int ParseProperty__33CLinkEventRegisterToSpringManagerFR15CTextFileParser(CLinkEventRegisterToSpringManager* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025FDA0))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__33CLinkEventRegisterToSpringManager))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -1536,7 +1536,7 @@ CVideoStreamLinkEvent* __ct__21CVideoStreamLinkEventFv(CVideoStreamLinkEvent* se
 // CVideoStreamLinkEvent::ParseProperty
 int ParseProperty__21CVideoStreamLinkEventFR15CTextFileParser(CVideoStreamLinkEvent* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025FE1C))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__21CVideoStreamLinkEvent))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -1583,7 +1583,7 @@ void RemoveMemoryUnitCallbacks__20CMemoryUnitLinkEventFP6CLevel(CLinkEvent* self
 
 // CMemoryUnitLinkEvent::ParseProperty
 int ParseProperty__20CMemoryUnitLinkEventFR15CTextFileParser(CMemoryUnitLinkEvent* self, CTextFileParser* parser) {
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80260054)
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__20CMemoryUnitLinkEvent)
         || ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(&self->item, parser, lbl_8025FF14, lbl_8025FF18))
         return 1;
     return ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -1603,7 +1603,7 @@ static inline bool IsWidget(CActor* actor) {
     typedef const int* (*TypeInfo)(char*);
     const VirtualEntry<TypeInfo>& entry = reinterpret_cast<VirtualEntry<TypeInfo>*>(actor->virtualTable)[1];
     const int* type = entry.call(reinterpret_cast<char*>(actor) + entry.adjustment);
-    const int* wanted = lbl_802A633C;
+    const int* wanted = m_dynamic_cast_info__7CWidget;
     return wanted == type
         || (type
             && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
@@ -1667,7 +1667,7 @@ CLinkEventLightningStrike* __ct__25CLinkEventLightningStrikeFv(void* memory) {
 // CLinkEventLightningStrike::ParseProperty
 int ParseProperty__25CLinkEventLightningStrikeFR15CTextFileParser(CLinkEventLightningStrike* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80260168))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__25CLinkEventLightningStrike))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -1704,7 +1704,7 @@ extern "C" {
 // CLanguageLinkEvent::ParseProperty
 int ParseProperty__18CLanguageLinkEventFR15CTextFileParser(CLanguageLinkEvent* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802602A0))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__18CLanguageLinkEvent))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -1723,7 +1723,7 @@ CInstanceValueLinkEvent* __ct__23CInstanceValueLinkEventFv(CInstanceValueLinkEve
 // CInstanceValueLinkEvent::ParseProperty
 int ParseProperty__23CInstanceValueLinkEventFR15CTextFileParser(CInstanceValueLinkEvent* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80260338)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__23CInstanceValueLinkEvent)) {
         result = 1;
         const VirtualEntry<ParserCompare>& compare = reinterpret_cast<VirtualEntry<ParserCompare>*>(parser->virtualTable)[11];
         if (compare.call(reinterpret_cast<char*>(parser) + compare.adjustment, lbl_8025D5F4))
@@ -1783,7 +1783,7 @@ void Apply__24CLinkEventToSetSoundModeCFP6CActorP6CActorP6CActor(const CLinkEven
 // CLinkEventToSetSoundMode::ParseProperty
 int ParseProperty__24CLinkEventToSetSoundModeFR15CTextFileParser(CLinkEventToSetSoundMode* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8026036C))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__24CLinkEventToSetSoundMode))
         result = 1;
     else
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);

@@ -6756,6 +6756,10 @@
   [
    "safe_bmask_218",
    "bmask$218"
+  ],
+  [
+   "kB_351",
+   "kB$351"
   ]
  ],
  "x_memory_heap.o": [
@@ -11510,6 +11514,10 @@
   [
    "setAnimationMultiplier",
    "CActor::SetAnimationMultiplier"
+  ],
+  [
+   "CreatureAnimationOverlays__22_unnamed_Creature_cpp_",
+   "CreatureAnimationOverlays__22@unnamed@Creature_cpp@"
   ]
  ],
  "collision_cylinder_damage_bridge.o": [
@@ -11659,7 +11667,7 @@
   ],
   [
    "_4CFog.MemberProperties",
-   "lbl_8026EAD8"
+   "MemberProperties__4CFog"
   ]
  ],
  "simple_particle.o": [
@@ -17731,7 +17739,7 @@
   ],
   [
    "sFields",
-   "lbl_80265E20"
+   "TokenData"
   ],
   [
    "pop_front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv",
@@ -17855,55 +17863,55 @@
   ],
   [
    "sAlignTypes",
-   "lbl_802A4B50"
+   "m_AlignList__8CPartDef"
   ],
   [
    "sPlayTypes",
-   "lbl_802A4BA0"
+   "m_PlayList__8CPartDef"
   ],
   [
    "sTextureAlignTypes",
-   "lbl_802A4BF8"
+   "m_TexAlignList__8CPartDef"
   ],
   [
    "sTextureBlendTypes",
-   "lbl_802A4C40"
+   "m_TexBlendList__8CPartDef"
   ],
   [
    "sColorPickTypes",
-   "lbl_802A4C68"
+   "m_ColorPickList__8CPartDef"
   ],
   [
    "sColorRampTypes",
-   "lbl_802A4C98"
+   "m_ColorRampList__8CPartDef"
   ],
   [
    "sPulsePlayTypes",
-   "lbl_802A4CB0"
+   "m_PulsePlayList__8CPartDef"
   ],
   [
    "sDrawOrderTypes",
-   "lbl_802A4CE0"
+   "m_DrawOrderList__8CPartDef"
   ],
   [
    "sFrames1",
-   "lbl_802A4D08"
+   "UVCoords1__8CPartDef"
   ],
   [
    "sFrames4",
-   "lbl_802A4D18"
+   "UVCoords4__8CPartDef"
   ],
   [
    "sFrames16",
-   "lbl_802A4D58"
+   "UVCoords16__8CPartDef"
   ],
   [
    "sFrames64",
-   "lbl_802A4E58"
+   "UVCoords64__8CPartDef"
   ],
   [
    "sFrames256",
-   "lbl_802A5258"
+   "UVCoords256__8CPartDef"
   ]
  ],
  "particle_system.o": [
@@ -18322,11 +18330,11 @@
   ],
   [
    "sTubes",
-   "lbl_803093D4"
+   "m_CircShapes__7CSwoosh"
   ],
   [
    "sRibbons",
-   "lbl_80309614"
+   "m_CrossShapes__7CSwoosh"
   ],
   [
    "sSwipes",
@@ -18514,7 +18522,7 @@
   ],
   [
    "_14CActorTypeInfo.MemberProperties",
-   "lbl_802681A8"
+   "m_MemberProperties__14CActorTypeInfo"
   ],
   [
    "AddByParsing__10CHotPointsR15CTextFileParser",
@@ -19503,6 +19511,10 @@
   [
    "__builtin_new",
    "__nw__FUi"
+  ],
+  [
+   "FADEIN_CAUSE_NAME__21_unnamed_Whisper_cpp_",
+   "FADEIN_CAUSE_NAME__21@unnamed@Whisper_cpp@"
   ]
  ],
  "enemies_flink_modes.o": [
@@ -19669,6 +19681,10 @@
   [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
    "fn_801D3518"
+  ],
+  [
+   "FlankAnimationOverlays__23_unnamed_YabuGuard_cpp_",
+   "FlankAnimationOverlays__23@unnamed@YabuGuard_cpp@"
   ]
  ],
  "enemies_respawner_update.o": [
@@ -20113,6 +20129,14 @@
   [
    "__builtin_new",
    "__nw__FUi"
+  ],
+  [
+   "ApproachAnimationOverlays__21_unnamed_Flymbee_cpp_",
+   "ApproachAnimationOverlays__21@unnamed@Flymbee_cpp@"
+  ],
+  [
+   "MIN_FACING_ANGLE_COSINE__21_unnamed_Flymbee_cpp_",
+   "MIN_FACING_ANGLE_COSINE__21@unnamed@Flymbee_cpp@"
   ]
  ],
  "enemies_watcher_update.o": [
@@ -20389,6 +20413,10 @@
   [
    "FindRegions__6CLevelCFR23CQuickVector_P7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor",
    "FindRegions__6CLevelCFR23CQuickVector<P7CRegion>RC7vector3PC18CCollisionSubspacePC6CActor"
+  ],
+  [
+   "CreatureAnimationOverlays__22_unnamed_Creature_cpp_",
+   "CreatureAnimationOverlays__22@unnamed@Creature_cpp@"
   ]
  ],
  "countdown_display.o": [
@@ -23649,6 +23677,10 @@
   [
    "__dt__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__Fv",
    "__dt__Q25x_std98vector<Q213CMaterialList15CImplementation,Q25x_std45allocator<Q213CMaterialList15CImplementation>>Fv"
+  ],
+  [
+   "kB_351",
+   "kB$351"
   ]
  ],
  "world_effects_front.o": [
@@ -25051,6 +25083,10 @@
   [
    "dynamic_cast_type_is_in_hierarchy__6CActorPCQ26CActor22dynamic_cast_info_typeT1",
    "dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type"
+  ],
+  [
+   "ArbitraryHorizontalUnitVector__26_unnamed_PlayerAttack_cpp_",
+   "ArbitraryHorizontalUnitVector__26@unnamed@PlayerAttack_cpp@"
   ]
  ],
  "fn_801766c0.o": [
@@ -26887,6 +26923,10 @@
   [
    "fn_801CC9C4__C9CCreature",
    "fn_801CC9C4"
+  ],
+  [
+   "FADEIN_CAUSE_NAME__21_unnamed_Whisper_cpp_",
+   "FADEIN_CAUSE_NAME__21@unnamed@Whisper_cpp@"
   ]
  ],
  "enemies_brute_charge.o": [
@@ -29685,6 +29725,78 @@
   [
    "_6CActor.m_ZeroVector",
    "m_ZeroVector__6CActor"
+  ]
+ ],
+ "predefined_link_causes.o": [
+  [
+   "ConditionsSatisfiedLookup_882",
+   "ConditionsSatisfiedLookup$882"
+  ]
+ ],
+ "enemies_cghost_cyabuguard_combat.o": [
+  [
+   "FlankAnimationOverlays__23_unnamed_YabuGuard_cpp_",
+   "FlankAnimationOverlays__23@unnamed@YabuGuard_cpp@"
+  ],
+  [
+   "FADEIN_CAUSE_NAME__21_unnamed_Whisper_cpp_",
+   "FADEIN_CAUSE_NAME__21@unnamed@Whisper_cpp@"
+  ]
+ ],
+ "fn_8019d450.o": [
+  [
+   "IdLookupTbl_1056",
+   "IdLookupTbl$1056"
+  ]
+ ],
+ "fn_801b1644.o": [
+  [
+   "SUMO_SCORE__Q26Bosses18_unnamed_Sumo_cpp_",
+   "SUMO_SCORE__Q26Bosses18@unnamed@Sumo_cpp@"
+  ]
+ ],
+ "fn_801b2708.o": [
+  [
+   "SUMO_SCORE__Q26Bosses18_unnamed_Sumo_cpp_",
+   "SUMO_SCORE__Q26Bosses18@unnamed@Sumo_cpp@"
+  ]
+ ],
+ "fn_80165fb0.o": [
+  [
+   "ArbitraryHorizontalUnitVector__26_unnamed_PlayerAttack_cpp_",
+   "ArbitraryHorizontalUnitVector__26@unnamed@PlayerAttack_cpp@"
+  ]
+ ],
+ "fn_80166f18.o": [
+  [
+   "ArbitraryHorizontalUnitVector__26_unnamed_PlayerAttack_cpp_",
+   "ArbitraryHorizontalUnitVector__26@unnamed@PlayerAttack_cpp@"
+  ]
+ ],
+ "enemies_cflymbee_approach.o": [
+  [
+   "MIN_FACING_ANGLE_COSINE__21_unnamed_Flymbee_cpp_",
+   "MIN_FACING_ANGLE_COSINE__21@unnamed@Flymbee_cpp@"
+  ]
+ ],
+ "enemies_clinger_limits.o": [
+  [
+   "DISTANCE_SQRD_TO_EVADE__24_unnamed_HobbleTrod_cpp_",
+   "DISTANCE_SQRD_TO_EVADE__24@unnamed@HobbleTrod_cpp@"
+  ],
+  [
+   "MIN_SAFE_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_",
+   "MIN_SAFE_DISTANCE_SQRD__24@unnamed@HobbleTrod_cpp@"
+  ]
+ ],
+ "enemies_clinger_modes.o": [
+  [
+   "DISTANCE_SQRD_TO_EVADE__24_unnamed_HobbleTrod_cpp_",
+   "DISTANCE_SQRD_TO_EVADE__24@unnamed@HobbleTrod_cpp@"
+  ],
+  [
+   "MIN_SAFE_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_",
+   "MIN_SAFE_DISTANCE_SQRD__24@unnamed@HobbleTrod_cpp@"
   ]
  ]
 }

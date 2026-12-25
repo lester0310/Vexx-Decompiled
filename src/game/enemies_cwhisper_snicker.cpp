@@ -39,7 +39,7 @@ struct Game {
 struct Counter { int unknown0[5]; };
 extern "C" {
 extern Game* _g_Game;
-extern int lbl_8030A8BC[];  // options object, 19 fields
+extern int Rendering__13DebugSettings[];  // options object, 19 fields
 extern Counter lbl_8030AB20, lbl_8030AB34;
 int ApplyPosition__22CLinkEventToSpawnActorCFR7vector3PC6CActor(CActor* camera, const vector3*);
 void RenderShadow__6CActorFf(CActor*, float distance);
@@ -50,7 +50,7 @@ void addToCounter(Counter*, int);
 void CBossCreature::fn_801CC6C8() {
     RemovePublicSetting(static_cast<PublicSettingType>(0x200000));
     CCreature::Render();
-    if (m_drawsShadow && HasShadow(this) && lbl_8030A8BC[9]) {
+    if (m_drawsShadow && HasShadow(this) && Rendering__13DebugSettings[9]) {
         const vector3& position = m_position;
         bool rendered = false;
         CActor* camera = Camera__6CLevelCFi(m_level, 0);
@@ -95,8 +95,8 @@ int CGeneralAi::HasReachedMoveTarget(float range) const {
 
 extern "C" {
 extern int lbl_8031EBB0;
-extern const CActor::dynamic_cast_info_type lbl_802A7D00;
-extern const CActorModeInfo lbl_802835A4[];
+extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__9CCreature;
+extern const CActorModeInfo m_ModeTable__9CCreature[];
 extern const CActorModeInfoList lbl_802834E4;
 
 // 0x801CC948
@@ -106,7 +106,7 @@ void fn_801CC948(int initialize, int priority) {
 }
 
 // 0x801CC970: slot 1 of the method table. A plain function: the file that defines the first virtual function gets the method table.
-const CActor::dynamic_cast_info_type* fn_801CC970() { return &lbl_802A7D00; }
+const CActor::dynamic_cast_info_type* fn_801CC970() { return &m_dynamic_cast_info__9CCreature; }
 
 CSimpleCreature* fn_801CF7A0(void*, const char* name, const char* className, const char* geometryFileName);
 
@@ -145,7 +145,7 @@ extern "C" int fn_801CCAB4(CCreature& creature) {
     creature.DetectAndTargetPlayer();
     return 1;
 }
-const CActorModeInfo* CCreature::ModeTable() const { return lbl_802835A4; }
+const CActorModeInfo* CCreature::ModeTable() const { return m_ModeTable__9CCreature; }
 const CActorModeInfoList* CCreature::ModeHierarchy() const { return &lbl_802834E4; }
 extern "C" {
 int fn_801CCB04(CCreature& creature) {

@@ -4,7 +4,7 @@
 
 extern "C" {
 extern const float lbl_8027C300;
-extern const vector3 lbl_8031E428;
+extern const vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_LR;
 
 static inline void ZeroXZY(vector3& v, float f) {
     v.x = f;
@@ -48,5 +48,5 @@ void CPlayerObject::ClimbLeapCatchSetup(CActor& actor) {
         self->PlayAnyModeAnimationFrom(165);
     }
 
-    self->unknown14304 = lbl_8031E428;
+    self->unknown14304 = fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_LR;
 }

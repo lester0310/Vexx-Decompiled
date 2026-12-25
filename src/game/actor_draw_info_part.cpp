@@ -3,7 +3,7 @@
 #include "game/actor_parts.hpp"
 
 extern "C" {
-extern const CProperty lbl_8026B2FC[]; // a_alp, a_rnf
+extern const CProperty m_MemberProperties__14CActorDrawInfo[]; // a_alp, a_rnf
 extern const float lbl_8026B32C;       // 1.0
 extern const float lbl_8026B334;       // 1.0
 }
@@ -25,9 +25,9 @@ bool CActorDrawInfo::IsEmpty() const { return m_look.m_alpha == lbl_8026B334 && 
 
 CActorDrawInfo::~CActorDrawInfo() {}
 
-int CActorDrawInfo::ParseProperty(CTextFileParser& parser) { return ReadProperties(this, parser, lbl_8026B2FC); }
+int CActorDrawInfo::ParseProperty(CTextFileParser& parser) { return ReadProperties(this, parser, m_MemberProperties__14CActorDrawInfo); }
 
-bool CActorDrawInfo::IsProperty(const CTextFileParser& parser) { return parser.IsProperty(lbl_8026B2FC) != 0; }
+bool CActorDrawInfo::IsProperty(const CTextFileParser& parser) { return parser.IsProperty(m_MemberProperties__14CActorDrawInfo) != 0; }
 
 void CActorDrawInfo::Add(const CMaterialChange& change) {
     if (!m_materials.Get())

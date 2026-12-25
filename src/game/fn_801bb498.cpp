@@ -117,7 +117,7 @@ struct CActor : CActorBase {
 extern "C" {
 extern int lbl_8031EB24;       // set once lbl_8031EB20 is initialised
 extern float lbl_8031EB20;     // squared leash distance
-extern safe_ptr lbl_8031EB48;  // anchor actor
+extern safe_ptr m_pCitadelRegion__Q26Bosses9CBaseYabu;  // anchor actor
 extern const char* lbl_802A7C9C;
 
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const safe_ptr*);
@@ -145,7 +145,7 @@ extern "C" void Update__Q36Bosses12CNormalYabu216CYabuBigFireballFf(CActor* self
         lbl_8031EB20 = Square(30.0f);
         lbl_8031EB24 = 1;
     }
-    if ((self->m_anchored || self->m_overshoot) && DistanceSquared(self, __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48)) > lbl_8031EB20) {
+    if ((self->m_anchored || self->m_overshoot) && DistanceSquared(self, __cl__Ct8safe_ptr1Z6CActor(&m_pCitadelRegion__Q26Bosses9CBaseYabu)) > lbl_8031EB20) {
         self->OnEvent(6, self, lbl_802A7C9C);
     } else {
         if (self->m_target) {

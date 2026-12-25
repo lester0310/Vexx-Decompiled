@@ -327,7 +327,7 @@ void End__6CActorFv(Widget*);
 void ChangeFocus__7CWidgetFP7CWidget(Widget*, Widget*);
 Widget* FindFocusAfter__7CWidgetFP7CWidgeti(Widget*, Widget*, int);
 extern const char lbl_802AEFE8[], lbl_802AF370[], lbl_8026A6D8[];
-extern char lbl_802A633C[];
+extern char m_dynamic_cast_info__7CWidget[];
 }
 // A color counts as unset while its red, green and blue are zero.
 inline int unset(ByteColor color) { return color.r == 0 && color.g == 0 && color.b == 0; }
@@ -414,7 +414,7 @@ inline void DeepIterator::next() { __pp__Q210CActorTree18CConstDeepIteratorFv(th
 static inline int isWidget(Widget* actor) {
     int result = 0;
     const TypeInfo* own = (const TypeInfo*)actor->call()->type();
-    const TypeInfo* type = (const TypeInfo*)lbl_802A633C;
+    const TypeInfo* type = (const TypeInfo*)m_dynamic_cast_info__7CWidget;
     if (type == own || (own && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(type, own->parent))) result = 1;
     return result;
 }
@@ -1144,7 +1144,7 @@ Widget* FindFocusBelow__7CWidgetCFfii(Widget* self, float tolerance, int wrap, i
 
 // Names of the text file and the members they set.
 struct CProperty { const char* name; int type; int offset; int field0C; };
-extern const CProperty lbl_8026A4B8[] = {
+extern const CProperty m_MemberProperties__7CWidget[] = {
     { "w_t", 15, 680, 0 },
     { "w_bm", 15, 828, 0 },
     { "w_xlay", 14, 644, 0 },
@@ -1166,7 +1166,7 @@ extern const CProperty lbl_8026A4B8[] = {
 bool CWidget::ParseProperty(Parser* parser) {
     Widget* self = (Widget*)this;
     bool parsed = false;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026A4B8)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__7CWidget)) {
         parsed = true;
         if (parser->is("w_t")) TranslateEscapeSequences__7CTextIdFRQ25x_std6string(&self->text);
         else if (parser->is("w_sp")) {
@@ -1268,7 +1268,7 @@ ByteColor lbl_8030A0B0(Byte(0), Byte(0), Byte(0), Byte(255));
 extern "C" {
 
 // 0x800F3160 fn_800F3160
-inline char* fn_800F3160() { return lbl_802A633C; }
+inline char* fn_800F3160() { return m_dynamic_cast_info__7CWidget; }
 
 // 0x800F316C CWidget::Make
 void* __ct__7CWidgetFPCcPCcPCc(void* self, const char* name, const char* a, const char* b);

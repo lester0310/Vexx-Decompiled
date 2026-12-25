@@ -666,14 +666,14 @@ const float& sym_max_float(const float&, const float&);
 extern Data_lbl_802823A0 lbl_802823A0;
 extern Data_lbl_802823A8 lbl_802823A8;
 extern Data_lbl_80282420 lbl_80282420;
-extern Data_lbl_8028246C lbl_8028246C;
+extern Data_lbl_8028246C m_ModeTable__Q26Bosses12CNormalYabu1;
 extern Data_lbl_802825C8 lbl_802825C8;
-extern Data_lbl_80282698 lbl_80282698;
+extern Data_lbl_80282698 m_ModeTable__Q26Bosses12CMonsterYabu;
 extern Data_lbl_802BE838 lbl_802BE838;
-extern Data_lbl_8031EB48 lbl_8031EB48;
+extern Data_lbl_8031EB48 m_pCitadelRegion__Q26Bosses9CBaseYabu;
 extern Data_lbl_8031EB58 lbl_8031EB58;
 extern int lbl_802A7C64;
-extern int lbl_802A7D04;
+extern int m_AllCreaturesAreBrainDead__9CCreature;
 extern float lbl_8031EB74;
 void sym_CActor_SetAnimationMultiplier(int, int, float);
 Result_Player__6CLevelCFi* Player__6CLevelCFi(int, int);
@@ -901,7 +901,7 @@ void ExitVictoryMode__Q26Bosses15CBaseNormalYabuFv() {
 }
 
 void EnterSummonWraithsMode__Q26Bosses15CBaseNormalYabuFv(Enemy* self) {
-    Set__Q210CGeneralAi7CTargetFRC7vector3(&self->field1368, reinterpret_cast<int>(__cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48)) + 72);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(&self->field1368, reinterpret_cast<int>(__cl__Ct8safe_ptr1Z6CActor(&m_pCitadelRegion__Q26Bosses9CBaseYabu)) + 72);
     if (self->field1512 < 0) {
         self->field1512 = self->field1528;
     }
@@ -1060,7 +1060,7 @@ void fn_801BE438(int argument0, float number1) {
 }
 
 int ModeTable__Q26Bosses12CNormalYabu1CFv() {
-    return reinterpret_cast<int>(&lbl_8028246C);
+    return reinterpret_cast<int>(&m_ModeTable__Q26Bosses12CNormalYabu1);
 }
 
 int ModeHierarchy__Q26Bosses12CNormalYabu1CFv() {
@@ -1157,7 +1157,7 @@ void HandleSummonDefeat__Q26Bosses12CNormalYabu1Fv(Enemy* self) {
     Result_Player__6CLevelCFi* player = Player__6CLevelCFi(self->field88, 0);
     if (sym_empty_safe_ptr_list(reinterpret_cast<char*>(player) + 2756) != 1)
         player->Slot54(self, 7, 0, 0);
-    fn_8019BF50(player, __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48));
+    fn_8019BF50(player, __cl__Ct8safe_ptr1Z6CActor(&m_pCitadelRegion__Q26Bosses9CBaseYabu));
     self->field1636 = 1;
 }
 
@@ -1236,7 +1236,7 @@ void EnterReappearMode__Q26Bosses12CNormalYabu1Fv(Enemy* self) {
     SetPosition__6CActorFRC7vector3(self, position);
     self->field50 |= 2;
     Vector& angles = AnglesOf(self);
-    angles.y += fn_800D5650(self, __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48));
+    angles.y += fn_800D5650(self, __cl__Ct8safe_ptr1Z6CActor(&m_pCitadelRegion__Q26Bosses9CBaseYabu));
     fn_801D3518(self->field1368, 0);
 }
 
@@ -1316,7 +1316,7 @@ void ExitSummonWraiths2Mode__Q26Bosses12CNormalYabu1Fv() {
 }
 
 int ModeTable__Q26Bosses12CMonsterYabuCFv() {
-    return reinterpret_cast<int>(&lbl_80282698);
+    return reinterpret_cast<int>(&m_ModeTable__Q26Bosses12CMonsterYabu);
 }
 
 int ModeHierarchy__Q26Bosses12CMonsterYabuCFv() {
@@ -1564,7 +1564,7 @@ void HandleCollisionWithPlayer__Q26Bosses12CMonsterYabuFR6CActorRC10CCollision(E
 }
 
 int IsAbleToLeaveStunModeToEnter__Q26Bosses12CMonsterYabuCFi(int argument0, int argument1) {
-    if (lbl_802A7D04 != 0) {
+    if (m_AllCreaturesAreBrainDead__9CCreature != 0) {
         return 0;
     }
     return (argument1 == 31) || (argument1 == 34);

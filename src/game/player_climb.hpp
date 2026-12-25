@@ -15,7 +15,7 @@ struct ClimbAnimation {
 };
 
 extern "C" {
-extern const float lbl_802A7AAC, lbl_802A7AB8, lbl_802A7ABC, lbl_802A7AC0;
+extern const float lbl_802A7AAC, fPLAYER_MONKEYBAR_Y_DANGLE_OFFSET, fPLAYER_MONKEYBAR_FORWARD_VELOCITY, lbl_802A7AC0;
 }
 
 // Looks for a wall or a bar near a hand.

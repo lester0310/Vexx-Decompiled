@@ -7,7 +7,7 @@ extern "C" {
 // 0x801C11B0 (1392 bytes)
 void Update__9CBlastBugFf(Electricute* self, float time) {
     if (fn_801CD7E8(self)) {
-        if (lbl_802A7D04) {
+        if (m_AllCreaturesAreBrainDead__9CCreature) {
             Update__6CActorFf(self, time);
             self->V76(1);
             return;
@@ -24,7 +24,7 @@ void Update__9CBlastBugFf(Electricute* self, float time) {
                     __rf__17safe_ptrCFv(&self->partner)->V76(2);
                 BreakFromBuddy__9CBlastBugFv(self);
             } else {
-                if (self->leads && player->InvulnerableTime() == 0.0f && !lbl_802A7A00 && !player->IsDead() && self->ModeId() != 5
+                if (self->leads && player->InvulnerableTime() == 0.0f && !m_bPlayerIsInvincible__13CPlayerObject && !player->IsDead() && self->ModeId() != 5
                     && __rf__17safe_ptrCFv(&self->partner)->ModeId() != 5 && player->ModeId() != 130 && LightningCollidedWithPlayer__9CBlastBugCFv(self)) {
                     self->V76(5);
                     __rf__17safe_ptrCFv(&self->partner)->V76(5);

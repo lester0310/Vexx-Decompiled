@@ -11,7 +11,7 @@ extern const char lbl_8025D4B8[] = "Filename not saved in release builds.";
 extern const char lbl_8025D4E0[] = "";
 extern const char lbl_8025D4E4[] = "Special level name %s was specified but there was no fingered level.";
 extern const char lbl_8025D52C[] = "P1F";
-extern const CProperty lbl_8025D530[] = {
+extern const CProperty m_MemberProperties__24CLinkEventToCallFunction[] = {
     {lbl_8025D52C, 13, 60, 0}, {0, 0, 0, 0},
 };
 extern const char lbl_8025D550[] = "F";
@@ -26,7 +26,7 @@ extern const char lbl_8025D5D4[] = "Start timer: %6.3fS";
 extern const char lbl_8025D5E8[] = "Stop timer";
 extern const char lbl_8025D5F4[] = "A";
 extern const char lbl_8025D5F8[] = "T";
-extern const CProperty lbl_8025D5FC[] = {
+extern const CProperty m_MemberProperties__15CTimerLinkEvent[] = {
     {lbl_8025D5F4, 14, 44, 0}, {lbl_8025D5F8, 13, 48, 0}, {0, 0, 0, 0},
 };
 }
@@ -80,7 +80,7 @@ void Apply__15CTimerLinkEventCFP6CActorP6CActorP6CActor(const CLinkEventToSetTim
 }
 
 extern "C" {
-extern const CProperty lbl_8025D6B4[] = {
+extern const CProperty m_MemberProperties__20CLinkEventToActivate[] = {
     {lbl_8025D5F8, 13, 48, 0}, {lbl_8025D550, 4, 52, 0}, {0, 0, 0, 0},
 };
 extern const char lbl_8025D6E4[] = "Hide event has 'continue with pending events' flag - this is no longer supported.";
@@ -133,9 +133,9 @@ void* __ct__21CLinkEventToPlaySoundFv(void* memory) {
     self->vtable = lbl_802A9998;
     self->hotPoint.data = empty;
     __ct__10CSoundInfoFv(&self->sound);
-    ++lbl_803078F4[0];
-    if (lbl_803078F4[0] > lbl_803078F4[1])
-        lbl_803078F4[1] = lbl_803078F4[0];
+    ++m_TotalSoundEvents__21CLinkEventToPlaySound[0];
+    if (m_TotalSoundEvents__21CLinkEventToPlaySound[0] > m_TotalSoundEvents__21CLinkEventToPlaySound[1])
+        m_TotalSoundEvents__21CLinkEventToPlaySound[1] = m_TotalSoundEvents__21CLinkEventToPlaySound[0];
     self->placement = 0;
     self->actions = 1;
     self->slot = 0;
@@ -172,7 +172,7 @@ struct LinkMatrix {
     LinkVector3 position;           // 0x30
     float w;
 };
-extern SoundSwitch lbl_8030A96C;
+extern SoundSwitch SubsystemControl__13DebugSettings;
 
 void SuppressSound__7CSoundsFQ27CSounds19eSoundSuppressState(void* sounds, int);                                     // CSounds::SuppressSound
 void CSounds_UnSuppressSound(void* sounds);
@@ -245,7 +245,7 @@ void Apply__21CLinkEventToPlaySoundCFP6CActorP6CActorP6CActor(const CSoundLinkEv
     int special = 0;
     if (self->placement & 8)
         special = 1;
-    if (lbl_8030A96C.disabled || self->actions == 0)
+    if (SubsystemControl__13DebugSettings.disabled || self->actions == 0)
         return;
     if (self->actions & 0x100) {
         if (target->sounds)
@@ -269,7 +269,7 @@ void Apply__21CLinkEventToPlaySoundCFP6CActorP6CActorP6CActor(const CSoundLinkEv
     }
     switch (self->owner) {
     case 0: {
-        if ((self->actions & 0x1001) && !lbl_8030A96C.disabled) {
+        if ((self->actions & 0x1001) && !SubsystemControl__13DebugSettings.disabled) {
             LoadSound__6CActorFRC10CSoundInfoi(target, &self->sound, self->slot);
             if (!CanPlay(target, self->sound))
                 return;
@@ -334,7 +334,7 @@ void Apply__21CLinkEventToPlaySoundCFP6CActorP6CActorP6CActor(const CSoundLinkEv
         CLevel* level = target->level;
         if (!level)
             return;
-        if ((self->actions & 0x1001) && !lbl_8030A96C.disabled) {
+        if ((self->actions & 0x1001) && !SubsystemControl__13DebugSettings.disabled) {
             LoadSound__7CSoundsFRC10CSoundInfoii(level->sounds, &self->sound, self->slot, 1);
             if (!CanPlay(target, self->sound))
                 return;
@@ -373,7 +373,7 @@ void Apply__21CLinkEventToPlaySoundCFP6CActorP6CActorP6CActor(const CSoundLinkEv
         CLevel* level = target->level;
         if (!level)
             return;
-        if ((self->actions & 0x1001) && !lbl_8030A96C.disabled) {
+        if ((self->actions & 0x1001) && !SubsystemControl__13DebugSettings.disabled) {
             LoadSound__7CSoundsFRC10CSoundInfoii(GlobalSounds(), &self->sound, self->slot, 1);
             if (!CanPlay(target, self->sound))
                 return;
@@ -440,7 +440,7 @@ void Apply__21CLinkEventToPlaySoundCFP9CParticle(const CSoundLinkEvent* self, Li
     int special = 0;
     if (self->placement & 8)
         special = 1;
-    if (!particle || self->actions == 0 || lbl_8030A96C.disabled)
+    if (!particle || self->actions == 0 || SubsystemControl__13DebugSettings.disabled)
         return;
     if (self->actions & 0x100) {
         if (particle->sounds)
@@ -466,7 +466,7 @@ void Apply__21CLinkEventToPlaySoundCFP9CParticle(const CSoundLinkEvent* self, Li
     }
     switch (self->owner) {
     case 0:
-        if ((self->actions & 0x1001) && !lbl_8030A96C.disabled) {
+        if ((self->actions & 0x1001) && !SubsystemControl__13DebugSettings.disabled) {
             particle->PlaySound(&self->sound, self->slot);
             PLACE_SOUND(particle->sounds, &position)
             SET_SOUND_DISTANCE(particle->sounds, special)
@@ -493,7 +493,7 @@ void Apply__21CLinkEventToPlaySoundCFP9CParticle(const CSoundLinkEvent* self, Li
         CLevel* level = Level__9CParticle(particle);
         if (!level)
             return;
-        if ((self->actions & 0x1001) && !lbl_8030A96C.disabled) {
+        if ((self->actions & 0x1001) && !SubsystemControl__13DebugSettings.disabled) {
             int handle = LoadSound__7CSoundsFRC10CSoundInfoii(level->sounds, &self->sound, self->slot, 1);
             if (self->slot == 0)
                 SetPosition__7CSoundsFPUiRC7vector3(level->sounds, handle, &position);
@@ -527,7 +527,7 @@ void Apply__21CLinkEventToPlaySoundCFP9CParticle(const CSoundLinkEvent* self, Li
         CLevel* level = Level__9CParticle(particle);
         if (!level)
             return;
-        if ((self->actions & 0x1001) && !lbl_8030A96C.disabled) {
+        if ((self->actions & 0x1001) && !SubsystemControl__13DebugSettings.disabled) {
             LoadSound__7CSoundsFRC10CSoundInfoii(GlobalSounds(), &self->sound, self->slot, 1);
             PLACE_SOUND(GlobalSounds(), &position)
             SET_SOUND_DISTANCE(GlobalSounds(), special)
@@ -657,7 +657,7 @@ extern const char lbl_8025D880[] = "OX";
 extern const char lbl_8025D884[] = "OY";
 extern const char lbl_8025D888[] = "OZ";
 extern const char lbl_8025D88C[] = "DV";
-extern const CProperty lbl_8025D890[] = {
+extern const CProperty m_MemberProperties__21CLinkEventToPlaySound[] = {
     {lbl_8025D550, 4, 44, 0}, {lbl_8025D5F4, 4, 48, 0}, {lbl_8025D854, 4, 52, 0}, {lbl_8025D858, 4, 56, 0},
     {lbl_8025D85C, 13, 60, 0}, {lbl_8025D860, 13, 64, 0}, {lbl_8025D864, 13, 68, 0}, {lbl_8025D868, 4, 80, 0},
     {lbl_8025D86C, 13, 72, 0}, {lbl_8025D870, 4, 84, 0}, {lbl_8025D874, 13, 76, 0}, {lbl_8025D878, 4, 88, 0},
@@ -672,7 +672,7 @@ int CSoundInfo_Parse(SoundInfo*, const char*);
 
 int ParseProperty__21CLinkEventToPlaySoundFR15CTextFileParser(CSoundLinkEvent* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D890)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__21CLinkEventToPlaySound)) {
         result = 1;
         if (parser->IsProperty(&lbl_8025D88C[0])) {
             if (self->distance == 0)
@@ -769,7 +769,7 @@ extern const char lbl_8025DA9C[] = "New";
 extern const char lbl_8025DAA0[] = "SpTa";
 extern const char lbl_8025DAA8[] = "UseP";
 extern const char lbl_8025DAB0[] = "DefM";
-extern const CProperty lbl_8025DAB8[] = {
+extern const CProperty m_MemberProperties__22CLinkEventToChangeMode[] = {
     {lbl_8025DA98, 15, 48, 0}, {lbl_8025DA9C, 15, 52, 0}, {lbl_8025DAA0, 14, 44, 0}, {lbl_8025DAA8, 8, 56, 0},
     {lbl_8025DAB0, 15, 60, 0}, {0, 0, 0, 0},
 };
@@ -784,7 +784,7 @@ extern const char lbl_8025DB74[] = "Shadows On";
 extern const char lbl_8025DB80[] = "Shadows Off";
 extern const char lbl_8025DB8C[] = "UL";
 extern const char lbl_8025DB90[] = "LL";
-extern const CProperty lbl_8025DB94[] = {
+extern const CProperty m_MemberProperties__31CLinkEventToSetShadowParameters[] = {
     {lbl_8025D5F4, 14, 44, 0}, {lbl_8025DB8C, 13, 48, 0}, {lbl_8025DB90, 13, 52, 0}, {0, 0, 0, 0},
 };
 extern const char lbl_8025DBD4[] = "Display message for %5.2fS: '%s'";
@@ -796,7 +796,7 @@ extern const char lbl_8025DC3C[] = "ScrX";
 extern const char lbl_8025DC44[] = "ScrY";
 extern const char lbl_8025DC4C[] = "Horz";
 extern const char lbl_8025DC54[] = "Vert";
-extern const CProperty lbl_8025DC5C[] = {
+extern const CProperty m_MemberProperties__26CLinkEventToDisplayMessage[] = {
     {lbl_8025DC24, 15, 44, 0}, {lbl_8025DC2C, 13, 48, 0}, {lbl_8025DC34, 13, 52, 0}, {lbl_8025DC3C, 13, 60, 0},
     {lbl_8025DC44, 13, 64, 0}, {lbl_8025DC4C, 1, 68, 0}, {lbl_8025DC54, 1, 72, 0}, {0, 0, 0, 0},
 };
@@ -885,7 +885,7 @@ void Apply__25CLinkEventToChangeCounterCFP6CActorP6CActorP6CActor(const CCounter
 extern "C" {
 extern const char lbl_8025DDE8[] = "N";
 extern const char lbl_8025DDEC[] = "V";
-extern const CProperty lbl_8025DDF0[] = {
+extern const CProperty m_MemberProperties__25CLinkEventToChangeCounter[] = {
     {lbl_8025D5F4, 14, 44, 0}, {lbl_8025DDE8, 4, 48, 0}, {lbl_8025DDEC, 4, 52, 0}, {0, 0, 0, 0},
 };
 }
@@ -947,7 +947,7 @@ extern const char lbl_8025DE5C[] = "D";
 extern const char lbl_8025DE60[] = "H";
 extern const char lbl_8025DE64[] = "M";
 extern const char lbl_8025DE68[] = "S";
-extern const CProperty lbl_8025DE6C[] = {
+extern const CProperty m_MemberProperties__27CLinkEventToChangeTimeOfDay[] = {
     {lbl_8025D5F4, 14, 44, 0}, {lbl_8025DE5C, 4, 48, 0}, {lbl_8025DE60, 4, 52, 0}, {lbl_8025DE64, 4, 56, 0},
     {lbl_8025DE68, 13, 60, 0}, {0, 0, 0, 0},
 };
@@ -957,7 +957,7 @@ extern const CProperty lbl_8025DEEC[] = {{0, 0, 0, 0}};     // no parameters
 extern const char lbl_8025DEFC[] = "Channel connect from %s";
 extern const char lbl_8025DF14[] = "Co";
 extern const char lbl_8025DF18[] = "Ch";
-extern const CProperty lbl_8025DF1C[] = {
+extern const CProperty m_MemberProperties__30CLinkEventToDisconnectChannels[] = {
     {lbl_8025DF14, 4, 44, 0}, {lbl_8025DF18, 14, 48, 0}, {0, 0, 0, 0},
 };
 }
@@ -1010,7 +1010,7 @@ void RemoveChannelConnections__FR6CActorP6CActorQ219CMachinePartFormula17OutputC
 extern "C" {
 extern const char lbl_8025DF60[] = "Shp";
 extern const char lbl_8025DF64[] = "Thp";
-extern const CProperty lbl_8025DF68[] = {
+extern const CProperty m_MemberProperties__18CLinkEventToAttach[] = {
     {lbl_8025DF60, 15, 48, 0}, {lbl_8025DF64, 15, 52, 0}, {lbl_8025D550, 4, 56, 0}, {lbl_8025D5F4, 14, 60, 0},
     {0, 0, 0, 0},
 };

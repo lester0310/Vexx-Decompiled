@@ -239,7 +239,7 @@ extern const char lbl_80271A88[];
 extern const char* x_format(const char*, ...) __asm__("fs__FPCce");
 extern void x_fprintf__FPUiPCce(void*, const char*, ...);
 extern void (*lbl_802A6670)(void (*)(const char*));
-extern void* lbl_802A6714;
+extern void* PrinterFile;
 extern void PrintDumpInfo__FPCc(const char*);
 extern HeapBlock* heapHead __asm__("_GlobalHead");
 extern unsigned int lbl_8030AD50, lbl_8030AD54;
@@ -301,9 +301,9 @@ void x_DumpHeapInfo__FPCci(const char*, int) {
     int wasted = 0;
     void* file = 0;
     if (lbl_802A6670 != 0) {
-        lbl_802A6714 = file;
+        PrinterFile = file;
         lbl_802A6670(PrintDumpInfo__FPCc);
-        lbl_802A6714 = 0;
+        PrinterFile = 0;
     }
     HeapBlock* block = heapHead;
     PrintLine(file, x_format(lbl_80271614));
@@ -898,14 +898,14 @@ int x_TotalAllocatedBlocks__Fv() {
 }
 
 // 0x8013857C (72 bytes): PrintDumpInfo__FPCc — when the dump FILE* at
-// lbl_802A6714 is null, x_printf to stdout; otherwise x_fprintf to it. The
+// PrinterFile is null, x_printf to stdout; otherwise x_fprintf to it. The
 // null case is the fall-through path (retail: cmpwi; bne- over the x_printf
 // call into the x_fprintf block).
 void PrintDumpInfo__FPCc(const char* text) {
-    if (lbl_802A6714 == 0) {
+    if (PrinterFile == 0) {
         x_printf__FPCce(text);
     } else {
-        x_fprintf__FPUiPCce(lbl_802A6714, text);
+        x_fprintf__FPUiPCce(PrinterFile, text);
     }
 }
 // 0x801385C4 (44 bytes): x_DumpHeapInfo2 — x_DumpHeapInfo__FPCci("HeapDump.txt", 0).

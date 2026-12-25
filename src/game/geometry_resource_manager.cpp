@@ -73,7 +73,7 @@ void push_back__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std4
 ArgsIterator fn_8023AF28(ArgsList*, ArgsIterator);
 void RegisterGeometryResource__21CResourceCacheManagerFUi();
 extern Game* _g_Game;
-extern CMemoryManager* lbl_803097F4;
+extern CMemoryManager* gResourceMemoryHeap;
 extern CGeometryResourceManager* lbl_802A6280;
 extern CMemoryManager* lbl_802A7E48;
 extern char lbl_802AA6D8[];         // virtual table of CGeometryResourceManager
@@ -146,7 +146,7 @@ CGeometryResourceManager* __ct__24CGeometryResourceManagerFR14CMemoryManager(voi
 // 0x800AA8C0 (88 bytes): Install__24CGeometryResourceManagerFv
 void Install__24CGeometryResourceManagerFv() {
     CGeometryResourceManager** slot = &lbl_802A6280;
-    CGeometryResourceManager* manager = __ct__24CGeometryResourceManagerFR14CMemoryManager(__nw__FUi(116), lbl_803097F4);
+    CGeometryResourceManager* manager = __ct__24CGeometryResourceManagerFR14CMemoryManager(__nw__FUi(116), gResourceMemoryHeap);
     CMemoryManager* memory = manager->memory;
     *slot = manager;
     lbl_802A7E48 = memory;

@@ -49,7 +49,7 @@ struct CJinxedGame {
 extern CJinxedGame* _g_JinxedGame;
 
 extern "C" {
-extern const CActor::dynamic_cast_info_type lbl_802A7D00;
+extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__9CCreature;
 
 int HasRecentVictim__20CRecentPlayerAttacksP6CActor(CRecentPlayerAttacks*, CActor*);
 void AddRecentVictim__20CRecentPlayerAttacksP6CActor(CRecentPlayerAttacks*, CActor*);
@@ -86,7 +86,7 @@ static inline bool IsKindOf(const CActor* actor) {
 }
 
 void CPlayerAttack::ApplyPlayerAttack(CActor& victim, const vector3& position, int bone, CPlayerObject& player) const {
-    CCreature* creature = &victim && IsKindOf<&lbl_802A7D00>(&victim) ? (CCreature*)&victim : 0;
+    CCreature* creature = &victim && IsKindOf<&m_dynamic_cast_info__9CCreature>(&victim) ? (CCreature*)&victim : 0;
     CRecentPlayerAttacks* recent = reinterpret_cast<CRecentPlayerAttacks*>(player.m_recentAttacks);
     bool isNew = !HasRecentVictim__20CRecentPlayerAttacksP6CActor(recent, &victim)
         && (!creature || creature->m_lastAttack != player.unknown1984);

@@ -10,7 +10,7 @@
 #include "game/player.hpp"
 
 extern "C" {
-extern const vector3 lbl_8031E458; // hand offset
+extern const vector3 vPLAYER_OFFSET_FROM_HAND_MIDPT_WHEN_ON_POLE; // hand offset
 
 void PlayAnyModeAnimationFrom__6CActorFi(CPlayerObject*, int sound);
 float x_atan2__Fff(float y, float x);
@@ -39,10 +39,10 @@ void CPlayerObject::GrabPole(CActor* pole) {
     SetPosition(position);
     unknown2712[0] = PositionOf(pole);
     unknown2712[0].y = PositionOf(this).y;
-    unknown2712[0].y += Abs(lbl_8031E458.y);
+    unknown2712[0].y += Abs(vPLAYER_OFFSET_FROM_HAND_MIDPT_WHEN_ON_POLE.y);
     unknown2712[1] = PositionOf(pole);
     unknown2712[1].y = PositionOf(this).y;
-    unknown2712[1].y += Abs(lbl_8031E458.y);
+    unknown2712[1].y += Abs(vPLAYER_OFFSET_FROM_HAND_MIDPT_WHEN_ON_POLE.y);
     unknown2712[0] -= PositionOf(m_pole);
     unknown2712[1] -= PositionOf(m_pole);
     vector3 toPole = PositionOf(pole);

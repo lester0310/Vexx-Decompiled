@@ -269,11 +269,11 @@ Options850 lbl_8030A850;
 Options884 lbl_8030A884;
 Options8A0 lbl_8030A8A0;
 TimeOptions lbl_8030A8B0;  // Time settings; game_main_loop reads timeScale.
-Options8BC lbl_8030A8BC;
+Options8BC Rendering__13DebugSettings;
 Options908 lbl_8030A908;
 Options930 lbl_8030A930;
 Options938 lbl_8030A938;
-Options96C lbl_8030A96C;
+Options96C SubsystemControl__13DebugSettings;
 Options974 lbl_8030A974;
 Options980 lbl_8030A980;
 Options984 lbl_8030A984;

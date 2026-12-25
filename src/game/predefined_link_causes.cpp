@@ -156,7 +156,7 @@ extern const char lbl_8025C73C[] = "N";
 extern const char lbl_8025C740[] = "V";
 extern const char lbl_8025C744[] = "C";
 // CCounterValueLinkCause
-extern const CProperty lbl_8025C750[6] = {
+extern const CProperty m_MemberProperties__22CCounterValueLinkCause[6] = {
     {lbl_8025C73C, 1, 20, 0}, {lbl_8025C740, 1, 28, 0}, {lbl_8025C744, 14, 24, 0}, {"OV", 1, 36, 0}, {"OC", 14, 32, 0}, {0, 0, 0, 0},
 };
 extern const char lbl_8025C7B0[] = "Types";
@@ -166,16 +166,16 @@ extern const CProperty lbl_8025C7B8[2] = {
 extern const CProperty lbl_8025C7E0[2] = {
     {"Time", 13, 20, 0}, {0, 0, 0, 0},
 };
-extern const CProperty lbl_8025C80C[4] = {
+extern const CProperty m_MemberProperties__19CTimeOfDayLinkCause[4] = {
     {"D", 4, 20, 0}, {"H", 4, 24, 0}, {"M", 4, 28, 0}, {0, 0, 0, 0},
 };
 // CTimeOfDayRangeLinkCause
-extern const CProperty lbl_8025C858[8] = {
+extern const CProperty m_MemberProperties__24CTimeOfDayRangeLinkCause[8] = {
     {lbl_8025C744, 4, 20, 0}, {"D", 4, 24, 0}, {"H", 4, 28, 0}, {"M", 4, 32, 0}, {"DC", 4, 36, 0}, {"HC", 4, 40, 0}, {"MC", 4, 44, 0}, {0, 0, 0, 0},
 };
 
 // Which changes of a time range are wanted. Index: first test, the day went back, was inside before, is inside now.
-extern const unsigned int lbl_8025C8D8[2][2][2][2] = {
+extern const unsigned int ConditionsSatisfiedLookup_882[2][2][2][2] = {
     { { { 0, 5 }, { 10, 0 } }, { { 0, 17 }, { 34, 0 } } },
     { { { 130, 65 }, { 130, 65 } }, { { 130, 65 }, { 130, 65 } } },
 };
@@ -238,7 +238,7 @@ bool ConditionIsTrue__24CTimeOfDayRangeLinkCauseCFPC6CActorPC6CActorPCv(const CT
         isInside = now >= start && now < end;
         wasInside = before >= start && before < end;
     }
-    return (self->transitions & lbl_8025C8D8[first][before > now][wasInside][isInside]) != 0;
+    return (self->transitions & ConditionsSatisfiedLookup_882[first][before > now][wasInside][isInside]) != 0;
 }
 
 // 0x8005BB60 (304 bytes): CHistoryItemValueLinkCause::ConditionIsTrue

@@ -13,7 +13,7 @@ extern const char* SUMMONWRAITHS1887;
 extern const char* SUMMONWRAITHS2890;
 extern const char* GET_VEXX893;
 extern const char* SUMMON_SHADOW_LEGION896;
-extern char lbl_8031EB48;
+extern char m_pCitadelRegion__Q26Bosses9CBaseYabu;
 
 int x_strcmp__FPCcT0(const char* a, const char* b);
 void RightwardInWorld__6CActorCFv(Vec3* out, const void* actor);
@@ -41,7 +41,7 @@ void HandleHey__Q26Bosses15CBaseNormalYabuFR6CActorP6CActorPCcf(
             StartSpawnApproachTimers__Q26Bosses15CBaseNormalYabuFv(self);
         } else if (x_strcmp__FPCcT0(msg, SUMMON_SHADOW_LEGION896) == 0) {
             dir = *(const Vec3*)(self + 0x48);
-            char* target = (char*)__cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48);
+            char* target = (char*)__cl__Ct8safe_ptr1Z6CActor(&m_pCitadelRegion__Q26Bosses9CBaseYabu);
             dir -= *(const Vec3*)(target + 0x48);
             SpawnShadowLegion__Q26Bosses15CBaseNormalYabuFRC7vector3(self, &dir);
         }

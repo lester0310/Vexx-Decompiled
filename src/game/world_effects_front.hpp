@@ -1398,7 +1398,7 @@ void LoadNode__19CStaticMeshResourceFP3IffPQ219CStaticMeshResource11OctTreeNode(
 extern void* lbl_8030A0B4;
 extern const float lbl_8028A100;
 extern const float lbl_8028A104;
-extern const float lbl_8028A108[256];
+extern const float s_SineTable__22CWaterMeshBaseResource[256];
 int sym_CPrecisePathFollower_IsEmpty(CacheManager*);
 int* top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(CacheManager*);
 int sym_CMesh_GetShadowType(StaticMesh*);

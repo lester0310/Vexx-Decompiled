@@ -65,7 +65,7 @@ static inline void RestartTouches(CPlayerObject* player) {
 }
 
 extern "C" {
-extern const vector3 lbl_80309FDC; // up
+extern const vector3 m_Upward__6CActor; // up
 int FollowBehavior__13CJinxedCameraCFv(const CLevel*);
 }
 
@@ -161,7 +161,7 @@ void CPlayerObject::HandleCollisionToActor(CActor& other, CCollision& collision,
             m_groundHits++;
             respond = true;
         } else if (part == 3) {
-            if (lbl_80309FDC.Dot(collision.m_normal) >= 0.8f) {
+            if (m_Upward__6CActor.Dot(collision.m_normal) >= 0.8f) {
                 if (collision.m_targetEdge >= 0 && ModeOf(this) != 38 && ModeOf(this) != 39 && ModeOf(this) != 40 && ModeOf(this) != 41 && GrabLedge(&other, collision)) {
                     respond = false;
                 }

@@ -4,8 +4,8 @@
 
 extern "C" {
 extern const float lbl_8027CF7C;
-extern const float lbl_802A7AA8;
-extern const vector3 lbl_8031E434;
+extern const float fPLAYER_CLIMB_DOWN_VELOCITY;
+extern const vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_UP;
 }
 
 static inline void SetVelocity(CPlayerObject* p, const vector3& v) {
@@ -16,9 +16,9 @@ static inline void SetVelocity(CPlayerObject* p, const vector3& v) {
 
 void CPlayerObject::ClimbDownSetup(CActor& actor) {
     CPlayerObject* player = static_cast<CPlayerObject*>(&actor);
-    SetVelocity(player, vector3(lbl_8027CF7C, lbl_802A7AA8, lbl_8027CF7C));
+    SetVelocity(player, vector3(lbl_8027CF7C, fPLAYER_CLIMB_DOWN_VELOCITY, lbl_8027CF7C));
     player->unknown14328[0] = 0;
     char* base = reinterpret_cast<char*>(player) + 0xF68;
     *(int*)(base + 0x54) = 0;
-    player->unknown14304 = lbl_8031E434;
+    player->unknown14304 = fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_UP;
 }

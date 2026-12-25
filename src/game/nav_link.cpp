@@ -46,7 +46,7 @@ void CNavLink::SetNodes(int from, int to) {
     m_ToNode = to;
 }
 
-extern "C" const CProperty lbl_80260E70[] = {
+extern "C" const CProperty MemberProperties__8CNavLink[] = {
     {"StartNode", 4, 8, 0}, // m_FromNode
     {"EndNode", 4, 12, 0},  // m_ToNode
     {"Type", 4, 4, 0},      // m_Type
@@ -55,7 +55,7 @@ extern "C" const CProperty lbl_80260E70[] = {
 
 int CNavLink::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
-    if (parser.GetProperty(this, lbl_80260E70))
+    if (parser.GetProperty(this, MemberProperties__8CNavLink))
         parsed = 1;
     return parsed;
 }

@@ -129,7 +129,7 @@ struct CTotalCount {
     void Remove() { --active; }
 };
 extern "C" {
-extern CTotalCount lbl_803078DC;                // CLinkCause
+extern CTotalCount m_TotalCount__10CLinkCause;                // CLinkCause
 extern CTotalCount lbl_803078E4;                // CLinkConditional
 extern CTotalCount lbl_803078EC;                // CLinkEvent
 extern CTotalCount _m_TotalCount__5CLink;

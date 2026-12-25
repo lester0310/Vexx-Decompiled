@@ -60,7 +60,7 @@ void EnterEvadeMode__13CShadowMinionFv(Creature* self) {
 
 // 0x801DCA18 (12 bytes)
 const void* ModeTable__13CShadowMinionCFv() {
-    return lbl_80285A34;
+    return m_ModeTable__13CShadowMinion;
 }
 
 // 0x801DCA24 (12 bytes)

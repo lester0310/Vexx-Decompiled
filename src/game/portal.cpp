@@ -39,7 +39,7 @@ extern CMaterialManager* _g_pMaterialManager;
 extern const char lbl_802AC690[], lbl_802AC650[];               // the virtual functions of CPortal and CPortalManagerHelper
 extern const CActor::dynamic_cast_info_type lbl_802A6310;                               // the type information of CPortal
 extern int lbl_802A630C;
-extern unsigned char lbl_802A6308;                              // the number of portals that the view went through
+extern unsigned char m_WorldDepth__14CPortalManager;                              // the number of portals that the view went through
 
 void* __nw__FUi(unsigned int);
 CPortalManagerHelper* __ct__23CPS2PortalManagerHelperFP14CPortalManagerP6CLevel(void*, CPortalManager*, CLevel*);     // constructor of the GameCube helper
@@ -1189,10 +1189,10 @@ extern "C" int fn_800E6AD8(CPortalManagerHelper* self, CCamera& camera) {
         sortPushBack(&objects, object);
     }
     fn_800E6FFC(self, objects);
-    lbl_802A6308++;
+    m_WorldDepth__14CPortalManager++;
     for (i = 0; i < objects.size(); i++)
-        (*self->portals)[objects[i].portal]->RenderPass(camera, lbl_802A6308);
-    lbl_802A6308--;
+        (*self->portals)[objects[i].portal]->RenderPass(camera, m_WorldDepth__14CPortalManager);
+    m_WorldDepth__14CPortalManager--;
     sortClear(&objects);
     return 0;
 }
@@ -1228,7 +1228,7 @@ extern "C" void fn_800E6FFC(CPortalManagerHelper*, Vector<SortObject>& objects) 
 //@NEXT
 extern "C" {
 //@TAIL
-extern const CProperty lbl_80269100[] = {
+extern const CProperty m_MemberProperties__7CPortal[] = {
     {"Status", 8, 0x268, 0},
     {"Mirror", 8, 0x26C, 0},
     {"Snapshot", 8, 0x270, 0},
@@ -1323,7 +1323,7 @@ inline void RigForCrossPortalActors__7CPortalFv(CPortal*) {}
 
 inline int CPortal_ParseProperty(CPortal* self, CTextFileParser* parser) {
     int found = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80269100)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__7CPortal)) {
         found = 1;
         if (parser->Is("po_l"))
             ChangeToDataFileName__5CGameCFRQ25x_std6string(_g_Game, self->targetLevel);
@@ -1423,9 +1423,9 @@ inline int PostPostRender__14CPortalManagerFR7CCamera(CPortalManager* self, CCam
     return rendered;
 }
 
-inline unsigned char GetWorldDepth__14CPortalManagerFv() { return lbl_802A6308; }
-inline void IncrementWorldDepth__14CPortalManagerFv() { lbl_802A6308++; }
-inline void DecrementWorldDepth__14CPortalManagerFv() { lbl_802A6308--; }
+inline unsigned char GetWorldDepth__14CPortalManagerFv() { return m_WorldDepth__14CPortalManager; }
+inline void IncrementWorldDepth__14CPortalManagerFv() { m_WorldDepth__14CPortalManager++; }
+inline void DecrementWorldDepth__14CPortalManagerFv() { m_WorldDepth__14CPortalManager--; }
 
 inline CPortal* CreatePortalActor__14CPortalManagerFPCcPCcPCc(CPortalManager* self, const char* type, const char* name, const char* values) {
     return self->helper ? self->helper->CreatePortalActor(type, name, values) : 0;

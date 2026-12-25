@@ -20,13 +20,13 @@ struct Statistic {
 };
 
 extern int lbl_8029CAF8;            // set once the module is ready
-extern char* lbl_8029CAFC[2];       // the two buffers
+extern char* s_Storage[2];       // the two buffers
 extern Statistic StatSMemAvailable;
 extern Statistic StatSMemStackUsed;
-extern Statistic lbl_8029CB1C;
+extern Statistic StatSMemBufferUsed;
 extern int _s_ActiveSection;
 extern int lbl_802E7928;            // size of each buffer
-extern int lbl_802E792C;            // size wanted from the next toggle on
+extern int s_DesiredStorageSize;            // size wanted from the next toggle on
 extern char* s_Marker[16];
 extern int _s_TopMarker;
 extern char* s_BufferPoint;         // end of the active buffer
@@ -39,13 +39,13 @@ void ENG_WaitForGraphicsSynch();
 }
 
 void InitializeSection() {
-    _s_StackTop = lbl_8029CAFC[_s_ActiveSection];
+    _s_StackTop = s_Storage[_s_ActiveSection];
     s_BufferPoint = _s_StackTop + lbl_802E7928;
     _s_TopMarker = 0;
     s_Marker[0] = _s_StackTop;
     StatSMemAvailable.Set(lbl_802E7928);
     StatSMemStackUsed.Set(0.0f);
-    lbl_8029CB1C.Set(0.0f);
+    StatSMemBufferUsed.Set(0.0f);
 }
 
 static inline char* allocate(int size) { return static_cast<char*>(fn_801386E4(size, "", 0)); }
@@ -72,10 +72,10 @@ void SMEM_StackPopToMarker() {
 
 void SMEM_InitModule(int size) {
     size = (size + 15) & ~15;
-    lbl_8029CAFC[0] = allocate(size);
-    lbl_8029CAFC[1] = allocate(size);
+    s_Storage[0] = allocate(size);
+    s_Storage[1] = allocate(size);
     lbl_802E7928 = size;
-    lbl_802E792C = size;
+    s_DesiredStorageSize = size;
     _s_ActiveSection = 0;
     InitializeSection();
     lbl_8029CAF8 = 1;
@@ -83,23 +83,23 @@ void SMEM_InitModule(int size) {
 
 extern "C" void SMEM_KillModule__Fv() {
     if (lbl_8029CAF8) {
-        __dt__8CPosTypeFv(lbl_8029CAFC[0]);
-        __dt__8CPosTypeFv(lbl_8029CAFC[1]);
-        lbl_8029CAFC[0] = 0;
-        lbl_8029CAFC[1] = 0;
+        __dt__8CPosTypeFv(s_Storage[0]);
+        __dt__8CPosTypeFv(s_Storage[1]);
+        s_Storage[0] = 0;
+        s_Storage[1] = 0;
         lbl_8029CAF8 = 0;
     }
 }
 
 void SMEM_Toggle() {
-    if (lbl_802E792C != lbl_802E7928) {
+    if (s_DesiredStorageSize != lbl_802E7928) {
         ENG_WaitForGraphicsSynch();
         ENG_WaitForGraphicsSynch();
-        __dt__8CPosTypeFv(lbl_8029CAFC[0]);
-        __dt__8CPosTypeFv(lbl_8029CAFC[1]);
-        lbl_8029CAFC[0] = allocate(lbl_802E792C);
-        lbl_8029CAFC[1] = allocate(lbl_802E792C);
-        lbl_802E7928 = lbl_802E792C;
+        __dt__8CPosTypeFv(s_Storage[0]);
+        __dt__8CPosTypeFv(s_Storage[1]);
+        s_Storage[0] = allocate(s_DesiredStorageSize);
+        s_Storage[1] = allocate(s_DesiredStorageSize);
+        lbl_802E7928 = s_DesiredStorageSize;
     }
     _s_ActiveSection = 1 - _s_ActiveSection;
     InitializeSection();

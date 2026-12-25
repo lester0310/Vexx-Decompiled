@@ -5,7 +5,7 @@
 extern "C" {
 extern const dynamic_cast_info_type m_dynamic_cast_info__13CJinxedCamera;
 extern const char lbl_802770E8[];  // ""
-extern CRange lbl_8031E3A0;
+extern CRange fPLAYER_INTEREST_FOV;
 
 void HandlePortalCrossed__6CActorFP7CPortalP6CActor(CActor*, CPortal*, CActor*);
 void clear__Q25x_std6stringFv(CString*);
@@ -98,7 +98,7 @@ extern "C" void HandlePortalCrossed__13CPlayerObjectFP7CPortalP6CActor(CPlayerOb
         if (microphone) fn_80050BD4(portalLevel, microphone);
         if (!Microphone__6CLevelCFi(newLevel, 0)) SetupMicrophone__12CJinxedLevelFv(newLevel);
     }
-    Initialize__16CInterestManagerFP6CActori7vector2i(self->interest, self, 1, lbl_8031E3A0, 0);
+    Initialize__16CInterestManagerFP6CActori7vector2i(self->interest, self, 1, fPLAYER_INTEREST_FOV, 0);
     self->Physics()->velocity.x *= 0.4f;
     vector3& velocity = self->Physics()->velocity;
     velocity.z *= 0.4f;

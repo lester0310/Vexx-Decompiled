@@ -5,13 +5,13 @@
 #include "game/player.hpp"
 
 extern "C" {
-extern const float lbl_802A7A3C;
+extern const float fPLAYER_MAX_STEP_HEIGHT;
 
 }
 
 void CPlayerObject::IdleExit(CActor& actor) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
-    float value = lbl_802A7A3C;
+    float value = fPLAYER_MAX_STEP_HEIGHT;
     self->SetStepping(0, value, value);
     self->m_interests.m_isActive = 1;
 }

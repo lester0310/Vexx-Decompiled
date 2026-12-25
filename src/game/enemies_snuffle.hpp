@@ -273,7 +273,7 @@ struct CreatureAnimations;
 
 extern "C" {
 extern const int lbl_802C2830[];    // virtual table
-extern CreatureAnimations* lbl_802A7D08;    // shared by all creatures
+extern CreatureAnimations* CreatureAnimationOverlays__22_unnamed_Creature_cpp_;    // shared by all creatures
 extern int lbl_802A7D0C;            // number of creatures
 extern TextureEntry lbl_8031CFC0[3];
 extern JinxedGame* _g_JinxedGame;
@@ -373,7 +373,7 @@ template <class T> inline bool Exists(T* pointer) {
     return exists;
 }
 inline BaseCreature* AsBaseCreature(BaseSlots* actor) {
-    return actor && IsA(actor->V1(), &lbl_802A7D00) ? static_cast<BaseCreature*>(actor) : 0;
+    return actor && IsA(actor->V1(), &m_dynamic_cast_info__9CCreature) ? static_cast<BaseCreature*>(actor) : 0;
 }
 inline unsigned TextLength(const char* text) { return reinterpret_cast<const unsigned*>(text)[-2]; }
 // Goes one step to the wanted value.

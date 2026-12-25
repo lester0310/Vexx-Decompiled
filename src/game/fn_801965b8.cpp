@@ -1,6 +1,6 @@
 extern "C" {
 extern const float lbl_8027CDFC[10];
-extern const float lbl_802A7A3C;
+extern const float fPLAYER_MAX_STEP_HEIGHT;
 extern void* _g_JinxedGame;
 
 void AddPhysics__6CActorFv(void*);
@@ -23,7 +23,7 @@ void SmartBombSetup__13CPlayerObjectFR6CActor(void* actor)
 
     StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(actor, 4);
 
-    float angle = lbl_802A7A3C;
+    float angle = fPLAYER_MAX_STEP_HEIGHT;
     SetStepping__13CPlayerObjectFiff(actor, 1, angle, angle);
     SetVexxPowerLevel__11CJinxedGameFi(_g_JinxedGame, 0);
 }

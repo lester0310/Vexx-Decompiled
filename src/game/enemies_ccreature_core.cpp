@@ -137,12 +137,12 @@ void HandleEntryIntoRegion__9CCreatureFR7CRegion(Creature* self, ActorBase* wate
     HandleEntryIntoRegion__6CActorFR7CRegion(self, water);
 }
 
-extern int lbl_802A7A00;
+extern int m_bPlayerIsInvincible__13CPlayerObject;
 void BounceThisAndPlayer__9CCreatureFR6CActor(Creature*, Creature*);
 void ApplyTouchDamageToPlayer__9CCreatureFR6CActori(Creature*, Creature*, int);
 
 void BounceAndDamage__9CCreatureFR6CActor(Creature* self, Creature* other) {
-    if (other->InvulnerableTime() == 0.0f && !lbl_802A7A00) {
+    if (other->InvulnerableTime() == 0.0f && !m_bPlayerIsInvincible__13CPlayerObject) {
         BounceThisAndPlayer__9CCreatureFR6CActor(self, other);
         ApplyTouchDamageToPlayer__9CCreatureFR6CActori(self, other, 0);
     }
@@ -499,7 +499,7 @@ void SetAnimationOverlayPlayListNext__9CCreatureFPCQ226CCreatureAnimationOverlay
 void* __nw__FUi(unsigned int size);
 Overlay* __ct__16CSimpleAnimationFv(void*);
 Overlay* Start__26CCreatureAnimationOverlaysFR16CSimpleAnimationQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(int, Overlay*, int, float, int);
-extern int lbl_802A7D08;
+extern int CreatureAnimationOverlays__22_unnamed_Creature_cpp_;
 
 bool PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(Creature* self, int animation, float blend, int flags) {
     bool playing = false;
@@ -509,7 +509,7 @@ bool PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24A
     } else {
         if (!self->overlay)
             setOverlay(self, __ct__16CSimpleAnimationFv(__nw__FUi(100)));
-        Overlay* overlay = Start__26CCreatureAnimationOverlaysFR16CSimpleAnimationQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(lbl_802A7D08, self->overlay, animation, blend, flags);
+        Overlay* overlay = Start__26CCreatureAnimationOverlaysFR16CSimpleAnimationQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(CreatureAnimationOverlays__22_unnamed_Creature_cpp_, self->overlay, animation, blend, flags);
         if (overlay)
             playing = true;
         else

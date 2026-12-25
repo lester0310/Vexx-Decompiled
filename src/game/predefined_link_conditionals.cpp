@@ -11,9 +11,9 @@ extern const char lbl_8025CF38[] = "Filename not saved in release builds.";
 extern const char lbl_8025CF60[] = "";
 
 // The parameters of each conditional: name in the level file, kind, offset, factor. They stand in the order of retail.
-extern const CProperty lbl_8025CF6C[] = {{"C", 14, 28, 0}, {"M", 15, 32, 0}, {0, 0, 0, 0}};
-extern const CProperty lbl_8025CFA8[] = {{"An", 14, 28, 0}, {"Al", 14, 32, 0}, {"Ne", 14, 36, 0}, {0, 0, 0, 0}};
-extern const CProperty lbl_8025CFF4[] = {{"C", 14, 28, 0}, {"V1", 13, 32, 0}, {"V2", 13, 36, 0}, {"Ch", 14, 40, 0}, {0, 0, 0, 0}};
+extern const CProperty MemberProperties__25CActorModeLinkConditional[] = {{"C", 14, 28, 0}, {"M", 15, 32, 0}, {0, 0, 0, 0}};
+extern const CProperty MemberProperties__27CActorGroundLinkConditional[] = {{"An", 14, 28, 0}, {"Al", 14, 32, 0}, {"Ne", 14, 36, 0}, {0, 0, 0, 0}};
+extern const CProperty MemberProperties__28CActorChannelLinkConditional[] = {{"C", 14, 28, 0}, {"V1", 13, 32, 0}, {"V2", 13, 36, 0}, {"Ch", 14, 40, 0}, {0, 0, 0, 0}};
 extern const CProperty lbl_8025D048[] = {{"C", 14, 28, 0}, {"V1", 4, 32, 0}, {"V2", 4, 36, 0}, {"N", 4, 40, 0}, {0, 0, 0, 0}};
 }
 
@@ -66,7 +66,7 @@ int fn_8005F410(const CounterConditional* self, CActor* target) {
 }
 
 extern "C" {
-extern const CProperty lbl_8025D0DC[] = {{"C", 14, 28, 0}, {"V1", 4, 32, 0}, {"V2", 4, 36, 0}, {"F", 5, 40, 0}, {0, 0, 0, 0}};
+extern const CProperty MemberProperties__23CHistoryLinkConditional[] = {{"C", 14, 28, 0}, {"V1", 4, 32, 0}, {"V2", 4, 36, 0}, {"F", 5, 40, 0}, {0, 0, 0, 0}};
 extern const char lbl_8025D12C[] = "H";     // the history of the conditional below
 }
 
@@ -174,7 +174,7 @@ int IsTrue__28CSpecialValueLinkConditionalCFR6CActorP6CActorP6CActor(const Contr
 }
 
 extern "C" {
-extern const CProperty lbl_8025D270[] = {{"C", 5, 28, 0}, {"B", 5, 29, 0}, {0, 0, 0, 0}};
+extern const CProperty MemberProperties__26CControllerLinkConditional[] = {{"C", 5, 28, 0}, {"B", 5, 29, 0}, {0, 0, 0, 0}};
 extern const CProperty lbl_8025D2A0[] = {{"C", 14, 28, 0}, {0, 0, 0, 0}};
 }
 
@@ -284,9 +284,9 @@ int ParseProperty__25CTimeOfDayLinkConditionalFR15CTextFileParser(TimeOfDayCondi
 }
 
 extern "C" {
-extern const CProperty lbl_8025D338[] = {{"C", 14, 28, 0}, {"L", 4, 32, 0}, {"V", 2, 36, 0}, {0, 0, 0, 0}};
-extern const CProperty lbl_8025D378[] = {{"C", 14, 28, 0}, {"V1", 4, 32, 0}, {"V2", 4, 36, 0}, {0, 0, 0, 0}};
-extern const CProperty lbl_8025D3BC[] = {{"C", 4, 28, 0}, {"LN", 15, 32, 0}, {0, 0, 0, 0}};
+extern const CProperty MemberProperties__24CLanguageLinkConditional[] = {{"C", 14, 28, 0}, {"L", 4, 32, 0}, {"V", 2, 36, 0}, {0, 0, 0, 0}};
+extern const CProperty MemberProperties__29CInstanceValueLinkConditional[] = {{"C", 14, 28, 0}, {"V1", 4, 32, 0}, {"V2", 4, 36, 0}, {0, 0, 0, 0}};
+extern const CProperty MemberProperties__21CLevelLinkConditional[] = {{"C", 4, 28, 0}, {"LN", 15, 32, 0}, {0, 0, 0, 0}};
 }
 
 extern "C" {
@@ -531,7 +531,7 @@ extern "C" {
 // 0x800609FC (104 bytes): ParseProperty__25CActorModeLinkConditionalFR15CTextFileParser
 int ParseProperty__25CActorModeLinkConditionalFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025CF6C) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__25CActorModeLinkConditional) != 0) {
         result = 1;
     } else if (ParseProperty__16CLinkConditionalFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -587,7 +587,7 @@ extern "C" {
 // 0x80060B40 (104 bytes): ParseProperty__27CActorGroundLinkConditionalFR15CTextFileParser
 int ParseProperty__27CActorGroundLinkConditionalFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025CFA8) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__27CActorGroundLinkConditional) != 0) {
         result = 1;
     } else if (ParseProperty__16CLinkConditionalFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -647,7 +647,7 @@ extern "C" {
 // 0x80060CF0 (104 bytes): ParseProperty__28CActorChannelLinkConditionalFR15CTextFileParser
 int ParseProperty__28CActorChannelLinkConditionalFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025CFF4) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__28CActorChannelLinkConditional) != 0) {
         result = 1;
     } else if (ParseProperty__16CLinkConditionalFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -701,7 +701,7 @@ void* __ct__23CHistoryLinkConditionalFv(void* memory) {
 extern "C" {
 // 0x80060E6C (140 bytes): ParseProperty__23CHistoryLinkConditionalFR15CTextFileParser
 int ParseProperty__23CHistoryLinkConditionalFR15CTextFileParser(char* self, char* parser) {
-    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D0DC);
+    int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__23CHistoryLinkConditional);
     int result = 0;
     if (found != 0 || ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(self + 0x2C, parser, lbl_8025D12C, "N") != 0 ||
         ParseProperty__16CLinkConditionalFR15CTextFileParser(self, parser) != 0) {
@@ -782,7 +782,7 @@ extern "C" {
 // 0x800610BC (104 bytes): ParseProperty__26CControllerLinkConditionalFR15CTextFileParser
 int ParseProperty__26CControllerLinkConditionalFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D270) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__26CControllerLinkConditional) != 0) {
         result = 1;
     } else if (ParseProperty__16CLinkConditionalFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -821,7 +821,7 @@ extern "C" {
 // 0x800611C0 (104 bytes): ParseProperty__24CLanguageLinkConditionalFR15CTextFileParser
 int ParseProperty__24CLanguageLinkConditionalFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D338) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__24CLanguageLinkConditional) != 0) {
         result = 1;
     } else if (ParseProperty__16CLinkConditionalFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -890,7 +890,7 @@ extern "C" {
 // 0x80061358 (104 bytes): ParseProperty__29CInstanceValueLinkConditionalFR15CTextFileParser
 int ParseProperty__29CInstanceValueLinkConditionalFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D378) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__29CInstanceValueLinkConditional) != 0) {
         result = 1;
     } else if (ParseProperty__16CLinkConditionalFR15CTextFileParser(self, parser) != 0) {
         result = 1;
@@ -916,7 +916,7 @@ extern "C" {
 // 0x80061410 (168 bytes): ParseProperty__21CLevelLinkConditionalFR15CTextFileParser
 int ParseProperty__21CLevelLinkConditionalFR15CTextFileParser(LevelConditional* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D3BC)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__21CLevelLinkConditional)) {
         result = 1;
         if (parser->IsProperty("LN"))
             ChangeToDataFileName__5CGameCFRQ25x_std6string(_g_Game, &self->name);

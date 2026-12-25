@@ -30,7 +30,7 @@ extern const char lbl_8025D7A4[];   // "Animation"
 extern "C" {
 extern CGame* _g_Game;
 extern char* m_EmptyData__Q25x_std6string;
-extern int lbl_803078F4[2];
+extern int m_TotalSoundEvents__21CLinkEventToPlaySound[2];
 
 void* __nw__FUi(unsigned int);
 void __builtin_delete(void*);
@@ -70,7 +70,7 @@ void fn_80052A14(void* fragment);
 void Unload__14CLevelFragmentFv(void* fragment); // CLevelFragment::Unload
 void SetIsAlive__9CParticleFi(void*, int);
 void KillButWaitForChildren__9CParticleFv(void*);
-extern const CProperty lbl_8025D530, lbl_8025D5FC, lbl_8025D6B4;
+extern const CProperty m_MemberProperties__24CLinkEventToCallFunction, m_MemberProperties__15CTimerLinkEvent, m_MemberProperties__20CLinkEventToActivate;
 extern const char lbl_802A9368[], lbl_802A9998[], lbl_802A99C8[], lbl_802A99F8[], lbl_802A9A28[], lbl_802A9A58[], lbl_802A9A88[],
     lbl_802A9AB8[], lbl_802A9AE8[], lbl_802A9B48[], lbl_802A9B78[], lbl_802A9BA8[], lbl_802A9BD8[], lbl_802A8FD8[];
 }
@@ -160,8 +160,8 @@ void fn_8006AFA8(int initialize, int priority) {
         return;
     }
     if (initialize != 0) {
-        lbl_803078F4[0] = 0;
-        lbl_803078F4[1] = 0;
+        m_TotalSoundEvents__21CLinkEventToPlaySound[0] = 0;
+        m_TotalSoundEvents__21CLinkEventToPlaySound[1] = 0;
     }
 }
 }
@@ -659,7 +659,7 @@ extern "C" {
 
 int fn_8006BAB4(void* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025D530) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__24CLinkEventToCallFunction) != 0) {
         result = 1;
     } else {
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -780,7 +780,7 @@ extern "C" {
 
 int ParseProperty__15CTimerLinkEventFR15CTextFileParser(void* self, CTextFileParser* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025D5FC) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__15CTimerLinkEvent) != 0) {
         result = 1;
     } else {
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -811,7 +811,7 @@ extern "C" {
 // 0x8006BF94 (176 bytes): CLinkEventToActivate::ParseProperty
 int ParseProperty__20CLinkEventToActivateFR15CTextFileParser(CLinkEventToActivate* self, CTextFileParser* parser) {
     int parsed;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025D6B4)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__20CLinkEventToActivate)) {
         parsed = 1;
         if (parser->IsProperty(lbl_8025D550) && self->continuePending) {
             LogWarning__5CGameFPCce(_g_Game,
@@ -989,7 +989,7 @@ extern "C" {
 // 0x8006C4F8 (128 bytes): CLinkEventToPlaySound::~CLinkEventToPlaySound
 void __dt__21CLinkEventToPlaySoundFv(CLinkEventToPlaySound* self, int flags) {
     self->vtable = lbl_802A9998;
-    --lbl_803078F4[0];
+    --m_TotalSoundEvents__21CLinkEventToPlaySound[0];
     DestroyString(&self->soundName);
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1) {

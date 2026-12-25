@@ -27,7 +27,7 @@ void* __ct__16CFloatingPhysicsFv(FloatingPhysics* self) {
     self->field18 = lbl_8026F68C;
     return self;
 }
-extern int lbl_8026F62C[];
+extern int m_MemberProperties__16CFloatingPhysics[];
 extern float lbl_8026F690;
 extern float lbl_8026F694;
 
@@ -35,7 +35,7 @@ extern float lbl_8026F694;
 // matched, replace sentinel lbl_8026F690 at +8/+12 with lbl_8026F694.
 int ParseProperty__16CFloatingPhysicsFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026F62C) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__16CFloatingPhysics) != 0) {
         float sentinel = lbl_8026F690;
         result = 1;
         if (*(float*)((char*)self + 8) == sentinel) {
@@ -51,6 +51,6 @@ int ParseProperty__16CFloatingPhysicsFR15CTextFileParser(void* self, void* parse
 // 0x8012A6B0 (56 bytes): IsProperty__16CFloatingPhysicsFRC15CTextFileParser — IsProperty: same shape as IsProperty__15CAngularPhysicsFRC15CTextFileParser
 // with the FloatingPhysics property-table label.
 int IsProperty__16CFloatingPhysicsFRC15CTextFileParser(void* self, void* parser) {
-    return FindProperty__15CTextFileParserFPC9CProperty(self, lbl_8026F62C) != 0;
+    return FindProperty__15CTextFileParserFPC9CProperty(self, m_MemberProperties__16CFloatingPhysics) != 0;
 }
 }

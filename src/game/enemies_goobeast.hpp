@@ -55,14 +55,14 @@ struct Tracked { int words[21]; int trackingId; };
 extern "C" {
 extern const int lbl_802C5020[], lbl_802C56C8[], lbl_802C5D70[], lbl_802C6418[];
 extern char lbl_80284B9C[], lbl_80284BA4[], lbl_80284BDC[], lbl_80284BE4[], lbl_80284C1C[], lbl_80284C24[], lbl_80284DB0[];
-extern const Property lbl_80284C60, lbl_80284DEC;
+extern const Property MemberProperties__13CMiniGooBeast, lbl_80284DEC;
 extern char* lbl_802A7DC8;          // "SpawnMiniGooBeast"
 extern char* lbl_802A7DCC;          // "SpawnGooBeast"
 extern char* lbl_802A7DD0;          // "DetachFromPlayer"
 extern char* lbl_802A7DD4;          // "AttachToPlayer"
-extern int lbl_802A7D04;
+extern int m_AllCreaturesAreBrainDead__9CCreature;
 extern int lbl_8031EBFC;
-extern float lbl_8031EC00, lbl_8031EC04, lbl_8031EC08, lbl_8031EC0C, lbl_8031EC10;     // squares of 4, 3, 4, 5 and 10
+extern float lbl_8031EC00, DISTANCE_SQRD_TO_EVADE__24_unnamed_HobbleTrod_cpp_, MIN_SAFE_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_, lbl_8031EC0C, lbl_8031EC10;     // squares of 4, 3, 4, 5 and 10
 
 void sym_CJinxedLevel_DecreaseSpawnedGooBeastCount(Level*);
 void sym_CJinxedLevel_IncreaseSpawnedGooBeastCount(Level*);

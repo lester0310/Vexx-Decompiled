@@ -13,7 +13,7 @@ void fn_801E25F4(int initialize, unsigned short priority) {
 
 // 0x801E261C (12 bytes)
 const char* ModeTable__6CGhostCFv() {
-    return lbl_802864A8;
+    return m_ModeTable__6CGhost;
 }
 
 // 0x801E2628 (12 bytes)
@@ -113,7 +113,7 @@ void TurnOffCollisionWithPlayer__6CGhostFf(Creature* self) {
 
 // 0x801E29F4 (68 bytes)
 void EnterAlertMode__6CGhostFv(Creature* self) {
-    self->V13(6, self, lbl_802A7E1C);
+    self->V13(6, self, FADEIN_CAUSE_NAME__21_unnamed_Whisper_cpp_);
 }
 
 // 0x801E2A38 (176 bytes)
@@ -216,7 +216,7 @@ void AdvanceAttackMode__8CWhisperFf(Creature* self) {
 
 // 0x801E2EF4 (12 bytes)
 const char* ModeTable__8CSnickerCFv() {
-    return lbl_80286550;
+    return m_ModeTable__8CSnicker;
 }
 
 // 0x801E2F00 (12 bytes)

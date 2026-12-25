@@ -5,7 +5,7 @@ extern void* _g_JinxedGame;
 int VexxPowerLevel__11CJinxedGameCFv(void* game);
 int VexxPowerLimit__11CJinxedGameCFv(void* game);
 
-void fn_80196764(void* actor)
+void HandleFlyModeJustStarted__13CPlayerObjectFff(void* actor)
 {
     if (lbl_802A7A04 == 0)
         return;

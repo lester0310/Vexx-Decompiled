@@ -3,7 +3,7 @@ struct Vec3 {
 };
 
 extern "C" {
-extern char lbl_802A7A0C;
+extern char m_dynamic_cast_info__13CPlayerObject;
 extern void* lbl_802A79F8;
 
 void* Level__9CParticle(void* particle);
@@ -18,7 +18,7 @@ static inline char* DynamicCastPlayer(char* actor) {
         typedef const void* (*InfoFn)(void*);
         char* vt = *(char**)(actor + 0x260);
         const void* info = ((InfoFn)*(void**)(vt + 0x0C))(actor + *(short*)(vt + 0x08));
-        const void* tt = &lbl_802A7A0C;
+        const void* tt = &m_dynamic_cast_info__13CPlayerObject;
         int ok = (tt == info) ||
             (info != 0 && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(tt, *(const void* const*)info) != 0);
         if (ok == 0) target = 0; else target = actor;

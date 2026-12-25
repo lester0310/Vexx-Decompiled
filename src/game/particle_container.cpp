@@ -274,13 +274,13 @@ public:
 extern "C" {
 extern CGame* _g_Game;
 extern CPostProcessing* _s_pPostProcessing__15CPostProcessing;
-extern CSwooshManager* lbl_802A4A70;
-extern int lbl_802A4A74;
+extern CSwooshManager* m_SwooshManager__18CParticleContainer;
+extern int m_SwooshManagerReferenceCount__18CParticleContainer;
 extern int lbl_802A4A78;
 extern int lbl_802A4A7C;
 extern int lbl_802A4A80;
 extern CDebug lbl_80309C09;
-extern int lbl_8030A8BC[6];
+extern int Rendering__13DebugSettings[6];
 
 
 
@@ -325,9 +325,9 @@ CParticleContainer::~CParticleContainer() {
         shimmer = 0;
     }
     if (swooshes.IsSet()) {
-        if (--lbl_802A4A74 == 0) {
-            delete lbl_802A4A70;
-            lbl_802A4A70 = 0;
+        if (--m_SwooshManagerReferenceCount__18CParticleContainer == 0) {
+            delete m_SwooshManager__18CParticleContainer;
+            m_SwooshManager__18CParticleContainer = 0;
         }
     }
 }
@@ -358,7 +358,7 @@ void CParticleContainer::EnableParticleSystem() {
     table.reset(new CRenderParticleTable);
     table->Initialise(system.get(), tableSize);
     swooshes.reset();
-    swooshes.reset(new CSwooshSystem(swooshLimit, lbl_802A4A70, loader.get(), 60.0f));
+    swooshes.reset(new CSwooshSystem(swooshLimit, m_SwooshManager__18CParticleContainer, loader.get(), 60.0f));
     swooshes->level = level;
     swooshTable.reset();
     swooshTable.reset(new CRenderSwooshTable);
@@ -374,23 +374,23 @@ void CParticleContainer::EnableParticleSystem() {
 void CParticleContainer::CreateResources() {
     effects.reset();
     effects.reset(new CEffectSys);
-    if (!lbl_802A4A70) {
-        lbl_802A4A70 = new CSwooshManager;
+    if (!m_SwooshManager__18CParticleContainer) {
+        m_SwooshManager__18CParticleContainer = new CSwooshManager;
         char path[264];
         _g_Game->GetDataFileName("Data\\Swooshes\\Swooshes.swh", path);
-        lbl_802A4A70->Load(path);
+        m_SwooshManager__18CParticleContainer->Load(path);
     }
-    ++lbl_802A4A74;
+    ++m_SwooshManagerReferenceCount__18CParticleContainer;
     loader.reset();
     loader.reset(new CLoadParticle);
     loader->folder = ".";
-    loader->swooshes = lbl_802A4A70;
+    loader->swooshes = m_SwooshManager__18CParticleContainer;
     loader->level = level;
 }
 
 // 0x80053530 (264 bytes): CParticleContainer::Render
 void CParticleContainer::Render(int stage) {
-    if (!system.IsSet() || lbl_8030A8BC[0] == 0 || lbl_8030A8BC[3] == 0)
+    if (!system.IsSet() || Rendering__13DebugSettings[0] == 0 || Rendering__13DebugSettings[3] == 0)
         return;
 
     matrix4 camera;

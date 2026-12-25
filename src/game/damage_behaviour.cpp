@@ -5,7 +5,7 @@
 #include "game/actor_parts.hpp"
 
 extern "C" {
-extern const CProperty lbl_8026C160[]; // ad_ty, ad_td, ad_ed, ad_ti, ad_rt, ad_dk
+extern const CProperty m_MemberProperties__16CDamageBehaviour[]; // ad_ty, ad_td, ad_ed, ad_ti, ad_rt, ad_dk
 extern const float lbl_8026C1F8;       // 0.0
 extern const float lbl_8026C1FC;       // 0.0
 extern const float lbl_8026C200;       // 0.0
@@ -80,9 +80,9 @@ CDamageBehaviour::CDamageBehaviour()
 
 CDamageBehaviour::~CDamageBehaviour() {}
 
-int CDamageBehaviour::ParseProperty(CTextFileParser& parser) { return ReadProperties(this, parser, lbl_8026C160); }
+int CDamageBehaviour::ParseProperty(CTextFileParser& parser) { return ReadProperties(this, parser, m_MemberProperties__16CDamageBehaviour); }
 
-bool CDamageBehaviour::IsProperty(const CTextFileParser& parser) { return parser.IsProperty(lbl_8026C160) != 0; }
+bool CDamageBehaviour::IsProperty(const CTextFileParser& parser) { return parser.IsProperty(m_MemberProperties__16CDamageBehaviour) != 0; }
 
 void CDamageBehaviour::ApplyEntryDamage(CTarget& source, CTarget& target) {
     float amount = m_entryDamage;

@@ -8,7 +8,7 @@ struct Vec3 {
 
 extern "C" {
 extern const float lbl_8027CDC8;
-extern float lbl_802A7A3C;
+extern float fPLAYER_MAX_STEP_HEIGHT;
 
 void AddPhysics__6CActorFv(void* actor);
 void SetStepping__13CPlayerObjectFiff(void* actor, int a, float f1, float f2);
@@ -22,7 +22,7 @@ void HardLandingSetup__13CPlayerObjectFR6CActor(void* self)
 
     char* phys = *(char**)((char*)self + 0x114);
     float zero = lbl_8027CDC8;
-    float rate = lbl_802A7A3C;
+    float rate = fPLAYER_MAX_STEP_HEIGHT;
     Vec3* v = (Vec3*)(phys + 0x1C);
     v->z = zero;
     v->y = zero;

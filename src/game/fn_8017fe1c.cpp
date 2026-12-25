@@ -21,7 +21,7 @@ struct Vec8 {
 };
 
 extern "C" {
-extern float lbl_802A7A18;
+extern float fPLAYER_BUTTON_PRESS_DECAY_TIME;
 void fn_802519C4(Vec8* vec, VecEntry* it);
 
 }
@@ -31,7 +31,7 @@ void CPlayerObject::UpdatePendingButtonPresses(float dt) {
     while (i < ((Vec8*)(m_pendingButtonPresses))->Size()) {
         Vec8* vec = (Vec8*)(m_pendingButtonPresses);
         (*vec)[i].timer += dt;
-        if ((*vec)[i].timer >= lbl_802A7A18) {
+        if ((*vec)[i].timer >= fPLAYER_BUTTON_PRESS_DECAY_TIME) {
             fn_802519C4(vec, &(*vec)[i]);
         } else {
             i++;

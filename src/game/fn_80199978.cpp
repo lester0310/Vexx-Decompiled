@@ -35,13 +35,13 @@ extern "C" {
 extern float lbl_802A7A44;
 extern float lbl_802A7A48;
 extern int lbl_8031E39C;
-extern vector2 lbl_8031E3A0;
-extern vector3 lbl_8031E3A8, lbl_8031E3B4, lbl_8031E3C0, lbl_8031E3CC, lbl_8031E3D8, lbl_8031E3E4;
+extern vector2 fPLAYER_INTEREST_FOV;
+extern vector3 lbl_8031E3A8, vPLAYER_COLL_SPHERE_MIDDLE_POS, lbl_8031E3C0, vPLAYER_COLL_SPHERE_GRABTEST_POS, lbl_8031E3D8, lbl_8031E3E4;
 extern float lbl_8031E3F0;
 extern vector3 lbl_8031E3F4;
 extern float lbl_8031E400, lbl_8031E404, lbl_8031E408, lbl_8031E40C;
-extern vector3 lbl_8031E410, lbl_8031E41C, lbl_8031E428, lbl_8031E434, lbl_8031E440, lbl_8031E44C;
-extern vector3 lbl_8031E458, lbl_8031E464, lbl_8031E470, lbl_8031E47C, lbl_8031E488, lbl_8031E494;
+extern vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT, fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_SHIMMY, fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_LR, fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_UP, fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_MONKEYBAR, lbl_8031E44C;
+extern vector3 vPLAYER_OFFSET_FROM_HAND_MIDPT_WHEN_ON_POLE, vPLAYER_CARRIED_ACTOR_RELATIVE_POSITION, lbl_8031E470, lbl_8031E47C, lbl_8031E488, lbl_8031E494;
 extern CPlayerParameters g_PlayerParameters;
 
 void fn_80251558(CPlayerParameters*);
@@ -50,11 +50,11 @@ void fn_80251558(CPlayerParameters*);
 extern "C" void fn_80199978(int initialize, int priority) {
     if (priority == 0xFFFF && initialize != 0) {
         lbl_8031E39C = 0;
-        lbl_8031E3A0.Init(90.0f, 100.0f);
+        fPLAYER_INTEREST_FOV.Init(90.0f, 100.0f);
         lbl_8031E3A8.Init(0.0f, -0.32f, 0.0f);
-        lbl_8031E3B4.Init(0.0f, -0.02f, 0.0f);
+        vPLAYER_COLL_SPHERE_MIDDLE_POS.Init(0.0f, -0.02f, 0.0f);
         lbl_8031E3C0.Init(0.0f, 0.26f, 0.0f);
-        lbl_8031E3CC.Init(0.0f, 0.51f, 0.0f);
+        vPLAYER_COLL_SPHERE_GRABTEST_POS.Init(0.0f, 0.51f, 0.0f);
         lbl_8031E3D8.Init(0.0f, 0.16f, 0.16f);
         lbl_8031E3E4.Init(0.0f, -0.14f, 0.0f);
         lbl_8031E3F0 = -lbl_8031E3A8.y + 0.3f;
@@ -63,14 +63,14 @@ extern "C" void fn_80199978(int initialize, int priority) {
         lbl_8031E404 = Cos(lbl_802A7A48);
         lbl_8031E408 = Square(1.1f);
         lbl_8031E40C = Square(0.4f);
-        lbl_8031E410.Init(0.0f, -0.85f, 0.4f);
-        lbl_8031E41C.Init(0.0f, -0.5f, 0.25f);
-        lbl_8031E428.Init(0.0f, -0.5f, 0.2f);
-        lbl_8031E434.Init(0.0f, -0.35f, 0.2f);
-        lbl_8031E440.Init(0.0f, -0.35f, 0.0f);
+        fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT.Init(0.0f, -0.85f, 0.4f);
+        fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_SHIMMY.Init(0.0f, -0.5f, 0.25f);
+        fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_LR.Init(0.0f, -0.5f, 0.2f);
+        fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_UP.Init(0.0f, -0.35f, 0.2f);
+        fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_MONKEYBAR.Init(0.0f, -0.35f, 0.0f);
         lbl_8031E44C.Init(0.0f, -0.95f, 0.0f);
-        lbl_8031E458.Init(0.0f, -0.3f, 0.07f);
-        lbl_8031E464.Init(0.0f, 0.901352f, -0.219518f);
+        vPLAYER_OFFSET_FROM_HAND_MIDPT_WHEN_ON_POLE.Init(0.0f, -0.3f, 0.07f);
+        vPLAYER_CARRIED_ACTOR_RELATIVE_POSITION.Init(0.0f, 0.901352f, -0.219518f);
         lbl_8031E470.Init(0.0f, 3.0f, -6.0f);
         lbl_8031E47C.Init(0.0f, 3.0f, -16.0f);
         lbl_8031E488.Init(0.0f, 0.5f, -0.5f);

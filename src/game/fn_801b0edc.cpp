@@ -6,7 +6,7 @@ struct Timer16 {
 };
 
 extern "C" {
-extern int lbl_802A7D04;
+extern int m_AllCreaturesAreBrainDead__9CCreature;
 extern const char lbl_802819A8[];
 extern const float lbl_802819B4; // 0.0f
 extern const float lbl_802819B8; // -1.0f
@@ -27,7 +27,7 @@ void Update__Q26Bosses5CSumoFf(char* self, float dt) {
     if (Player__6CLevelCFi(*(void**)(self + 0x58), 0) == 0)
         return;
 
-    if (lbl_802A7D04 != 0) {
+    if (m_AllCreaturesAreBrainDead__9CCreature != 0) {
         Update__6CActorFf(self, dt);
         return;
     }

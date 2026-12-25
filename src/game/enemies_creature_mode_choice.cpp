@@ -7,7 +7,7 @@ extern "C" {
 // 0x801C63F4 (196 bytes)
 int EnterTauntOrNextBestMode__9CCreatureFv(CreatureCore* self) {
     int result = 0;
-    if (++lbl_802A7D10 > 5)
+    if (++ModeSelectionRecursion > 5)
         result = self->V126();
     else if (self->ModeId() != 13) {
         if (self->state1000 && !self->word828)
@@ -15,14 +15,14 @@ int EnterTauntOrNextBestMode__9CCreatureFv(CreatureCore* self) {
         else
             result = self->V103();
     }
-    lbl_802A7D10--;
+    ModeSelectionRecursion--;
     return result;
 }
 
 // 0x801C64B8 (200 bytes)
 int EnterRecoverOrNextBestMode__9CCreatureFv(CreatureCore* self) {
     int result = 0;
-    if (++lbl_802A7D10 > 5)
+    if (++ModeSelectionRecursion > 5)
         result = self->V126();
     else if (self->ModeId() != 12) {
         if (self->state800)
@@ -30,14 +30,14 @@ int EnterRecoverOrNextBestMode__9CCreatureFv(CreatureCore* self) {
         else
             self->V103();
     }
-    lbl_802A7D10--;
+    ModeSelectionRecursion--;
     return result;
 }
 
 // 0x801C6580 (400 bytes)
 int EnterRetreatOrNextBestMode__9CCreatureFv(CreatureCore* self) {
     int result = 0;
-    if (++lbl_802A7D10 > 5)
+    if (++ModeSelectionRecursion > 5)
         result = self->V126();
     else if (self->ModeId() != 14) {
         if (self->state2000) {
@@ -48,16 +48,16 @@ int EnterRetreatOrNextBestMode__9CCreatureFv(CreatureCore* self) {
             result = self->V111();
         }
     }
-    lbl_802A7D10--;
+    ModeSelectionRecursion--;
     return result;
 }
 
 // 0x801C6710 (280 bytes)
 int EnterReturnOrNextBestMode__9CCreatureFv(CreatureCore* self) {
     int result = 0;
-    lbl_802A7D10++;
+    ModeSelectionRecursion++;
     ActorBase* enemy = TargetActor(self->target1312);
-    if (lbl_802A7D10 > 5)
+    if (ModeSelectionRecursion > 5)
         result = self->V126();
     else if (enemy && !IgnoreThisTarget__9CCreatureCFRC6CActor(self, enemy))
         self->V103();
@@ -67,7 +67,7 @@ int EnterReturnOrNextBestMode__9CCreatureFv(CreatureCore* self) {
         else
             result = self->V100();
     }
-    lbl_802A7D10--;
+    ModeSelectionRecursion--;
     return result;
 }
 }

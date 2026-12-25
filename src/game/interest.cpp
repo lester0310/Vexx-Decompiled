@@ -3,7 +3,7 @@
 #include "game/actor_parts.hpp"
 
 extern "C" {
-extern const CProperty lbl_8026C2AC[];
+extern const CProperty m_MemberProperties__9CInterest[];
 extern const float lbl_8026C2CC; // 0.0
 extern const float lbl_8026C2D0; // 0.0
 }
@@ -21,8 +21,8 @@ private:
 
 CInterest::CInterest() : m_interest(lbl_8026C2CC) {}
 
-int CInterest::ParseProperty(CTextFileParser& parser) { return ReadProperties(this, parser, lbl_8026C2AC); }
+int CInterest::ParseProperty(CTextFileParser& parser) { return ReadProperties(this, parser, m_MemberProperties__9CInterest); }
 
 bool CInterest::IsEmpty() const { return m_interest == lbl_8026C2D0; }
 
-bool CInterest::IsProperty(const CTextFileParser& parser) { return parser.IsProperty(lbl_8026C2AC) != 0; }
+bool CInterest::IsProperty(const CTextFileParser& parser) { return parser.IsProperty(m_MemberProperties__9CInterest) != 0; }

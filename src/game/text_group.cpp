@@ -101,7 +101,7 @@ extern const TextEntityEntry lbl_802623A8[42];
 extern const char lbl_802621E4[];
 extern const char lbl_8026270C[];
 extern const char lbl_8026277C[];
-extern const char lbl_8026272C[];
+extern const char m_MemberProperties__17CTextSubstitution[];
 extern char lbl_80307E0C[];
 
 void LogWarning__5CGameFPCce(void*, const char*, ...);
@@ -821,7 +821,7 @@ CTextSubData* __ct__17CTextSubstitutionFv(CTextSubData* self) {
 
 int ParseProperty__17CTextSubstitutionFR15CTextFileParser(CTextSubData* self, void* parser) {
     int ret = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026272C) != 0)
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__17CTextSubstitution) != 0)
         ret = 1;
     return ret;
 }
@@ -840,7 +840,7 @@ int IsStartedBy__17CTextSubstitutionFRC15CTextFileParser(CTextFileParserStub* pa
 }
 
 int IsProperty__17CTextSubstitutionFRC15CTextFileParser(void* parser) {
-    return FindProperty__15CTextFileParserFPC9CProperty(parser, lbl_8026272C) != 0;
+    return FindProperty__15CTextFileParserFPC9CProperty(parser, m_MemberProperties__17CTextSubstitution) != 0;
 }
 
 const char* Apply__17CTextSubstitutionFRCQ25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__PCc(CTextSubVec* subs, const char* str) {

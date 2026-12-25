@@ -51,14 +51,14 @@ struct CCollision {
 static inline float Abs(float v) { return v < 0.0f ? -v : v; }
 
 extern "C" {
-extern const float lbl_802A7A20;
+extern const float fPLAYER_COLL_SPHERE_FEET_RADIUS;
 extern const float lbl_8031E3AC;
 
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
     const CLevel*, CCollision&, const CActor*, int, const vector3&, const vector3&, float);
 }
 
-static inline float BottomOffset() { return Abs(lbl_8031E3AC) + lbl_802A7A20; }
+static inline float BottomOffset() { return Abs(lbl_8031E3AC) + fPLAYER_COLL_SPHERE_FEET_RADIUS; }
 
 extern "C" bool fn_80183BD8(const CActor* self) {
     bool clear = false;

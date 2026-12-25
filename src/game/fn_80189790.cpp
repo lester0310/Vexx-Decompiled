@@ -5,7 +5,7 @@ struct V3 {
 };
 
 extern "C" {
-extern char lbl_8031E410[12];
+extern char fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT[12];
 extern const float lbl_8027C330;
 extern float lbl_802A7A28;
 extern const float lbl_802A7AB0;
@@ -39,7 +39,7 @@ extern "C" void MonkeyBarForwardExit__13CPlayerObjectFR6CActor(char* self)
     char* base = self + 0xF68;
     int zero = 0;
     *reinterpret_cast<int*>(base + 0x54) = zero;
-    *reinterpret_cast<V3*>(self + 0x37E0) = *reinterpret_cast<V3*>(lbl_8031E410);
+    *reinterpret_cast<V3*>(self + 0x37E0) = *reinterpret_cast<V3*>(fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT);
 
     CALL_VIRTUAL(self, lbl_802A7A28);
 

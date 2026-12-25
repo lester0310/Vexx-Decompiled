@@ -6,7 +6,7 @@
 extern "C" {
 extern const float lbl_8027A650;
 extern const float lbl_8031E3AC;
-extern const float lbl_802A7A20;
+extern const float fPLAYER_COLL_SPHERE_FEET_RADIUS;
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
     void*, void*, void*, int, const vector3*, const vector3*, float);
 
@@ -31,7 +31,7 @@ int CPlayerObject::GroundClearanceToGlide() {
 
     vector3 dir;
     dir.x = m_position.x;
-    dir.y = pDir[1] - (f12 + lbl_802A7A20);
+    dir.y = pDir[1] - (f12 + fPLAYER_COLL_SPHERE_FEET_RADIUS);
     dir.z = pDir[2];
 
     return !FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(

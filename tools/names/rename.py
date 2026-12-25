@@ -245,9 +245,12 @@ def rename_text(text, mapping, spell=safe):
     return TOKEN.sub(replace, text), count
 
 
-def rename_fixups(fixups, mapping, uses, corrected=()):
-    """Return the new table: pairs point to the new names, and template names get their pairs."""
-    unseen = sorted(old for old, name in mapping.items() if safe(name) != name and not uses.get(old))
+def rename_fixups(fixups, mapping, uses, corrected=(), unread=()):
+    """Return the new table: pairs point to the new names, and template names get their pairs.
+
+    `unread` are names that no source has: only other data points to them, so they need no pair.
+    """
+    unseen = sorted(old for old, name in mapping.items() if safe(name) != name and not uses.get(old) and old not in unread)
     if unseen:
         raise NameErrors("no compiled object contains %s: build first" % ", ".join(unseen))
     table = {}
@@ -311,7 +314,8 @@ def run(root, rows, write=False, limit=None, exclude=(), correct=False, reviewed
     new, count = rename_text(symbols, mapping, spell=str)
     if count:
         changed[root / SYMBOLS], total = new, total + count
-    table = rename_fixups(fixups, mapping, uses, corrected)
+    unread = set(mapping) - {w for text in sources.values() for w in TOKEN.findall(text)} if kind == "object" else ()
+    table = rename_fixups(fixups, mapping, uses, corrected, unread)
     if table != fixups:
         changed[root / FIXUPS] = json.dumps(table, indent=1) + "\n"
     if write:

@@ -75,7 +75,7 @@ int fn_801FB5A4(WaterResource* self, Vector3* point) {
         if (x >= 0.0f && x < stepX && z >= 0.0f && z < stepZ) {
             int column = static_cast<int>(x / stepX * 17.0f) & 15;
             int line = static_cast<int>(z / stepZ * 17.0f) & 15;
-            point->y = lbl_8028A108[self->phases[line * 16 + column]] * self->scale;
+            point->y = s_SineTable__22CWaterMeshBaseResource[self->phases[line * 16 + column]] * self->scale;
             return 1;
         }
     }

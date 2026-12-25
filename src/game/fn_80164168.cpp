@@ -113,7 +113,7 @@ struct CDebugFlags {
 };
 
 extern "C" {
-extern const TypeInfo lbl_802A7D00; // CCreature
+extern const TypeInfo m_dynamic_cast_info__9CCreature; // CCreature
 extern CDebugFlags lbl_8030A908;
 
 unsigned char NonCollidingFaceFlags__15CollisionOctreev();
@@ -145,7 +145,7 @@ static inline bool IsKindOf(const CActor* actor) {
 }
 
 static inline CCreature* CreatureCast(CActor* actor) {
-    return actor && IsKindOf<&lbl_802A7D00>(actor) ? (CCreature*)actor : 0;
+    return actor && IsKindOf<&m_dynamic_cast_info__9CCreature>(actor) ? (CCreature*)actor : 0;
 }
 
 void CPlayerAttack::ApplyPlayerAttack(const vector3& position, CPlayerObject& playerRef, int index) const {

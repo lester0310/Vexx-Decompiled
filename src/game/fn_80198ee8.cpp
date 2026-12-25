@@ -5,12 +5,12 @@
 #include "game/player.hpp"
 
 extern "C" {
-extern vector3 lbl_8031E410;
+extern vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT;
 
 }
 
 void CPlayerObject::ClimbLeapCatchExit(CActor& actor) {
     CPlayerObject* object = static_cast<CPlayerObject*>(&actor);
     object->m_climb.m_isClimbing = 0;
-    object->unknown14304 = lbl_8031E410;
+    object->unknown14304 = fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT;
 }

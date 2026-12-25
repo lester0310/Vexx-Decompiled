@@ -57,7 +57,7 @@ void ExitGrowl__4CRexFR6CActor() {
 
 // 0x801D9EFC (12 bytes)
 const char* ModeTable__4CRexCFv() {
-    return lbl_802854C0;
+    return m_ModeTable__4CRex;
 }
 
 // 0x801D9F08 (12 bytes)
@@ -89,7 +89,7 @@ void Setup__4CRexFv(Predator* self) {
 // 0x801D9FFC (104 bytes)
 int ParseProperty__4CRexFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8028547C) != 0)
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &MemberProperties__4CRex) != 0)
         parsed = 1;
     else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;

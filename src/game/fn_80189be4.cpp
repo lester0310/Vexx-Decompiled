@@ -3,7 +3,7 @@ struct Vec3 {
 };
 
 extern "C" {
-extern Vec3 lbl_8031E410;
+extern Vec3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT;
 extern const float lbl_802A7A28;
 extern const float lbl_8027C350;
 extern char m_dynamic_cast_info__13CJinxedCamera;
@@ -16,9 +16,9 @@ void* __opP6CActor__Ct8safe_ptr1Z6CActor(void* sp);
 void fn_801AB574(void* cam);
 
 void MonkeyBarIdleExit__13CPlayerObjectFR6CActor(char* self) {
-    *(Vec3*)(self + 0x37E0) = lbl_8031E410;
+    *(Vec3*)(self + 0x37E0) = fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT;
     *(int*)(self + 0xFBC) = 0;
-    *(Vec3*)(self + 0x37E0) = lbl_8031E410;
+    *(Vec3*)(self + 0x37E0) = fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT;
 
     char* pA4 = *(char**)(self + 0xA4);
     char* p0C = *(char**)(pA4 + 0x0C);

@@ -2,7 +2,7 @@
 
 #include "game/player.hpp"
 
-extern const vector3 lbl_8031E434;
+extern const vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_UP;
 
 void CPlayerObject::ClimbLeapAnticipateSetup(CActor& actor) {
     CPlayerObject* player = static_cast<CPlayerObject*>(&actor);
@@ -24,5 +24,5 @@ void CPlayerObject::ClimbLeapAnticipateSetup(CActor& actor) {
         player->PlayAnyModeAnimationFrom(0xA3);
         break;
     }
-    player->unknown14304 = lbl_8031E434;
+    player->unknown14304 = fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_UP;
 }

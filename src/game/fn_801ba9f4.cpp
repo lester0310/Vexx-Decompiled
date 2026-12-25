@@ -7,7 +7,7 @@ extern const float lbl_80282A24; // 0.4f
 extern const float lbl_80282A28; // 0.0f
 extern const float lbl_80282A2C; // 0.9f
 extern const float lbl_80282A30; // 0.55f
-extern void* lbl_8031EB48;
+extern void* m_pCitadelRegion__Q26Bosses9CBaseYabu;
 
 void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(void* actor, int flag);
 char* Player__6CLevelCFi(void* level, int idx);
@@ -47,7 +47,7 @@ void AdvanceAttackJumpMode__Q26Bosses12CMonsterYabuFf(char* self, float dt) {
         *(float*)(self + 1680) = lbl_80282A28;
         char* player = Player__6CLevelCFi(*(void**)(self + 88), 0);
         const Vec3* pPos = (const Vec3*)(player + 72);
-        void* region = __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48);
+        void* region = __cl__Ct8safe_ptr1Z6CActor(&m_pCitadelRegion__Q26Bosses9CBaseYabu);
         if (ContainsPoint__7CRegionCFRC7vector3(region, pPos)) {
             s.loc = *pPos;
             s.loc.y = *(float*)(self + 76);

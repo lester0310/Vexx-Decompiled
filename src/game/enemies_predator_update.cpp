@@ -8,7 +8,7 @@ extern "C" {
 void Update__4CRexFf(Predator* self, float time) {
     if (!Player(self))
         return;
-    if (lbl_802A7D04) {
+    if (m_AllCreaturesAreBrainDead__9CCreature) {
         self->V76(1);
         Update__6CActorFf(self, time);
         return;

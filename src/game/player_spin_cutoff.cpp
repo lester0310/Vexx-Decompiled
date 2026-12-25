@@ -4,7 +4,7 @@
 
 extern "C" {
 extern const vector3 lbl_8031E3C0;
-extern const vector3 lbl_8031E3B4;
+extern const vector3 vPLAYER_COLL_SPHERE_MIDDLE_POS;
 extern const float lbl_802A7A28;
 extern const float lbl_8027BFB0;
 extern const float lbl_8027BFB8;
@@ -17,7 +17,7 @@ float x_sqrt__Ff(float);
 
 int CPlayerObject::CanStandFromCrouch() {
     CCollision hit;
-    vector3 delta = lbl_8031E3C0 - lbl_8031E3B4;
+    vector3 delta = lbl_8031E3C0 - vPLAYER_COLL_SPHERE_MIDDLE_POS;
     int blocked = FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
         m_level, hit, this, 2, m_position, delta, lbl_802A7A28);
     if (blocked) {

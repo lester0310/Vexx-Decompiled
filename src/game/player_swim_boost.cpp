@@ -11,7 +11,7 @@ struct Actors {
 };
 
 extern "C" {
-extern const float lbl_802A7AF8;
+extern const float fPLAYER_TO_POLE_COLLISION_RADIUS;
 extern const float lbl_8027A5DC;
 extern const float lbl_8027A5E0;
 extern const float lbl_8027A5E4;
@@ -32,7 +32,7 @@ void CPlayerObject::CheckForPoleActorCollisions() {
         return;
 
     float radius;
-    if (!unknown2124) radius = lbl_802A7AF8;
+    if (!unknown2124) radius = fPLAYER_TO_POLE_COLLISION_RADIUS;
     else radius = lbl_8027A5DC;
     Actors* actors = (Actors*)(unknown2688);
     unsigned int i = 0;

@@ -105,7 +105,7 @@ extern CResourceCacheManager* _gResourceCacheManager;
 extern ResourceTable* _gTextureResourceManager;
 extern ResourceTable* lbl_802A6280;  // manager of the meshes
 extern ResourceTable* _gAnimResourceManager;
-extern CMemoryManager* lbl_803097F4;
+extern CMemoryManager* gResourceMemoryHeap;
 extern CMemoryManager* lbl_802A629C;  // the memory for textures
 extern CMemoryManager* lbl_802A62A0;
 extern char lbl_802AA8E0[];
@@ -116,7 +116,7 @@ void Unused(const CMemoryManager& value) __asm__("UNREF__FRC14CMemoryManager");
 void Unused(const int& value) __asm__("fn_8023B878");
 void Unused(const unsigned int& value) __asm__("ignore_arena_count__FRCUi");
 inline unsigned int MemoryInUse() {
-    const MainMemory* memory = reinterpret_cast<const MainMemory*>(lbl_803097F4);
+    const MainMemory* memory = reinterpret_cast<const MainMemory*>(gResourceMemoryHeap);
     return memory->reserved - memory->used;
 }
 
@@ -228,14 +228,14 @@ void Install__21CResourceCacheManagerFii(int enabled, int size) {
     _gResourceCacheManager = new CResourceCacheManager;
     _gResourceCacheManager->enabled = enabled;
     _gResourceCacheManager->size = size;
-    lbl_803097F4 = reinterpret_cast<CMemoryManager*>(new CacheMemory(FreeSomeResourcesCallback__21CResourceCacheManagerFR14CMemoryManagerPvUi));
+    gResourceMemoryHeap = reinterpret_cast<CMemoryManager*>(new CacheMemory(FreeSomeResourcesCallback__21CResourceCacheManagerFR14CMemoryManagerPvUi));
 }
 
 // Remove
 void Remove__21CResourceCacheManagerFv() {
     ReleaseAllResources__21CResourceCacheManagerFv(_gResourceCacheManager);
     delete _gResourceCacheManager;
-    delete lbl_803097F4;
+    delete gResourceMemoryHeap;
 }
 
 // Forgets all resources.

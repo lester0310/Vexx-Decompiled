@@ -5,7 +5,7 @@
 #include "game/actor_parts.hpp"
 
 extern "C" {
-extern const CProperty lbl_8026B47C[]; // a_ksk, a_ks, a_ksf
+extern const CProperty m_MemberProperties__17CActorKeySequence[]; // a_ksk, a_ks, a_ksf
 int x_strnicmp__FPCcT0i(const char* a, const char* b, int count);
 }
 
@@ -107,7 +107,7 @@ CActorKeySequence::CActorKeySequence() {
 
 int CActorKeySequence::ParseProperty(CTextFileParser& parser) {
     int found = 0;
-    if (parser.GetProperty(this, lbl_8026B47C)) {
+    if (parser.GetProperty(this, m_MemberProperties__17CActorKeySequence)) {
         found = 1;
         m_triggerKeys = CountWords(m_trigger.c_str());
     }
@@ -116,7 +116,7 @@ int CActorKeySequence::ParseProperty(CTextFileParser& parser) {
 
 int CActorKeySequence::IsEmpty() const { return m_kind == 0; }
 
-bool CActorKeySequence::IsProperty(const CTextFileParser& parser) { return parser.IsProperty(lbl_8026B47C) != 0; }
+bool CActorKeySequence::IsProperty(const CTextFileParser& parser) { return parser.IsProperty(m_MemberProperties__17CActorKeySequence) != 0; }
 
 // Returns whether these keys complete the sequence.
 int CActorKeySequence::AddToSequence(const char* keys) {

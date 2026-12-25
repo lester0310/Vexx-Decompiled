@@ -2,7 +2,7 @@ extern "C" {
 extern char* _g_JinxedGame;
 extern const char lbl_80273BF4[];
 extern const float lbl_802819E8; // 1.0f
-extern const char* lbl_802A7BD8;
+extern const char* SUMO_SCORE__Q26Bosses18_unnamed_Sumo_cpp_;
 extern const char* lbl_802A7BDC;
 extern const char* lbl_802A7BE0;
 
@@ -17,7 +17,7 @@ void HandleHey__6CActorFR6CActorP6CActorPCcf(void* self, void* arg1, void* arg2,
 void HandleHey__Q26Bosses5CSumoFR6CActorP6CActorPCcf(char* self, void* arg1, char* arg2, const char* msg, float farg) {
     if (msg != 0) {
         char* player = Player__6CLevelCFi(*(void**)(self + 0x58), 0);
-        if (x_strcmp__FPCcT0(msg, lbl_802A7BD8) == 0) {
+        if (x_strcmp__FPCcT0(msg, SUMO_SCORE__Q26Bosses18_unnamed_Sumo_cpp_) == 0) {
             if (*(int*)(self + 0x624) == 0) {
                 typedef int (*VFnCheck)(void*);
                 char* vt = *(char**)(self + 0x260);

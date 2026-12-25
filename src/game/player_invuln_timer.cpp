@@ -3,7 +3,7 @@ struct CVec3 { float x, y, z; };
 struct CPosition { int flags; float value; char rest[16]; };
 
 extern "C" {
-extern const CVec3 lbl_8031E434;
+extern const CVec3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_UP;
 extern const float lbl_8027C290;
 extern const float lbl_8027C294;
 
@@ -19,7 +19,7 @@ extern "C" void ClimbSetup__13CPlayerObjectFR6CActor(void* self)
 {
     char* p = static_cast<char*>(self);
 
-    *reinterpret_cast<CVec3*>(p + 0x37E0) = lbl_8031E434;
+    *reinterpret_cast<CVec3*>(p + 0x37E0) = fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_UP;
     CommonClimbSetup__13CPlayerObjectFv(self);
 
     char* state = p + 0xF68;

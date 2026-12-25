@@ -6,8 +6,8 @@
 
 extern "C" {
 extern const Vector3 m_ZeroVector__6CActor;
-extern Vector3 lbl_80309F88, lbl_80309F94, lbl_80309FA0;  // the axes
-extern Vector3 lbl_80309FAC, lbl_80309FB8, lbl_80309FC4, lbl_80309FD0, lbl_80309FDC, lbl_80309FE8;  // forward, backward, right, left, up, down
+extern Vector3 lbl_80309F88, lbl_80309F94, m_ZAxis__6CActor;  // the axes
+extern Vector3 lbl_80309FAC, lbl_80309FB8, m_Rightward__6CActor, lbl_80309FD0, m_Upward__6CActor, lbl_80309FE8;  // forward, backward, right, left, up, down
 extern Vector3 lbl_8030A008;
 extern struct Cosine {
     float value;
@@ -1306,12 +1306,12 @@ void fn_800D20B0(int isStart, int priority) {
     if (priority == 65535 && isStart) {
         lbl_80309F88.Set(1.0f, 0.0f, 0.0f);
         lbl_80309F94.Set(0.0f, 1.0f, 0.0f);
-        lbl_80309FA0.Set(0.0f, 0.0f, 1.0f);
+        m_ZAxis__6CActor.Set(0.0f, 0.0f, 1.0f);
         lbl_80309FAC.Set(0.0f, 0.0f, -1.0f);
         lbl_80309FB8.Set(0.0f, 0.0f, 1.0f);
-        lbl_80309FC4.Set(1.0f, 0.0f, 0.0f);
+        m_Rightward__6CActor.Set(1.0f, 0.0f, 0.0f);
         lbl_80309FD0.Set(-1.0f, 0.0f, 0.0f);
-        lbl_80309FDC.Set(0.0f, 1.0f, 0.0f);
+        m_Upward__6CActor.Set(0.0f, 1.0f, 0.0f);
         lbl_80309FE8.Set(0.0f, -1.0f, 0.0f);
         const_cast<Vector3&>(m_ZeroVector__6CActor).Set(0.0f, 0.0f, 0.0f);
         m_TotalCount__6CActor.Clear();

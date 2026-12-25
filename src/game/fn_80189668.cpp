@@ -4,10 +4,10 @@ struct Vec3 {
 };
 // NONMATCHING: 72/74 instructions (+8 bytes)
 // BLOCKER: register-matrix
-// NOTES: MonkeyBarForwardSetup__13CPlayerObjectFR6CActor | 72/74 | 296/296 | store order: only diffs are `stw` order in the 12-byte `lbl_8031E440` copy (`+
+// NOTES: MonkeyBarForwardSetup__13CPlayerObjectFR6CActor | 72/74 | 296/296 | store order: only diffs are `stw` order in the 12-byte `fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_MONKEYBAR` copy (`+
 
 extern "C" {
-extern Vec3 lbl_8031E440;
+extern Vec3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_MONKEYBAR;
 extern const float lbl_8027C324;
 extern const float lbl_8027C328;
 extern const float lbl_8027C32C;
@@ -19,7 +19,7 @@ int GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode(void *self, int 
 
 void MonkeyBarForwardSetup__13CPlayerObjectFR6CActor(char *self)
 {
-    *(Vec3 *)(self + 0x37E0) = lbl_8031E440;
+    *(Vec3 *)(self + 0x37E0) = fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_MONKEYBAR;
 
     char *sub = self + 0xF68;
     *(int *)(sub + 0x54) = 1;

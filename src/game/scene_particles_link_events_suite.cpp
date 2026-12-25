@@ -231,7 +231,7 @@ public:
 extern "C" {
 extern CGame* _g_Game;
 extern char* m_EmptyData__Q25x_std6string;
-extern int lbl_803078F4[2];
+extern int m_TotalSoundEvents__21CLinkEventToPlaySound[2];
 extern DebugLines lbl_8030A908;
 extern const LinkVector3 m_ZeroVector__6CActor;
 
@@ -306,7 +306,7 @@ inline void* SpawnedType(const CActor* actor) { return actor->specialties.IsNull
 extern "C" {
 extern const CActorDynamicType lbl_802A6460;                             // CThirdPersonCamera
 extern const CActorDynamicType lbl_802A6310;                             // CPortal
-extern const CActorDynamicType lbl_802A633C;                             // CTextWidget
+extern const CActorDynamicType m_dynamic_cast_info__7CWidget;                             // CTextWidget
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
     const CActorDynamicType*, const CActorDynamicType*);
 }
@@ -322,7 +322,7 @@ int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_ty
     }
 DEFINE_TYPE_TEST(IsThirdPersonCamera, lbl_802A6460)
 DEFINE_TYPE_TEST(IsPortal, lbl_802A6310)
-DEFINE_TYPE_TEST(IsWidget, lbl_802A633C)
+DEFINE_TYPE_TEST(IsWidget, m_dynamic_cast_info__7CWidget)
 
 // Replaces the name lbl_8026073C by the level that was chosen before.
 inline const char* LevelName(const char* text) {
@@ -408,7 +408,7 @@ void CLinkEventToAttach_Apply(const CAttachLinkEvent* self, CActor*, CActor* sou
 
 extern "C" {
 extern "C" {
-extern const CProperty lbl_8025E03C[3] = {
+extern const CProperty m_MemberProperties__25CLinkEventToChangeChannel[3] = {
     {"RV", 13, 88, 0},
     {lbl_8025DE64, 4, 92, 0},
     {0, 0, 0, 0},
@@ -495,7 +495,7 @@ void Apply__25CLinkEventToChangeChannelCFP6CActorP6CActorP6CActor(const CChannel
 
 extern "C" {
 extern "C" {
-extern const CProperty lbl_8025E0E0[16] = {
+extern const CProperty m_MemberProperties__22CLinkEventToSpawnActor[16] = {
     {"PKind", 14, 44, 0},
     {"OffsetX", 13, 48, 0},
     {"OffsetY", 13, 52, 0},
@@ -751,7 +751,7 @@ void Apply__22CLinkEventToSpawnActorCFP9CParticle(const CSpawnLinkEvent* self, C
 
 extern "C" {
 extern "C" {
-extern const CProperty lbl_8025E2CC[18] = {
+extern const CProperty m_MemberProperties__25CLinkEventToSpawnParticle[18] = {
     {"FollowActor", 8, 44, 0},
     {"UseOffset", 8, 48, 0},
     {"OffsetX", 13, 68, 0},
@@ -1023,12 +1023,12 @@ void Apply__25CLinkEventToSpawnParticleCFP9CParticle(const CParticleSpawnLinkEve
 
 extern "C" {
 extern "C" {
-extern const CProperty lbl_8025E408[3] = {
+extern const CProperty m_MemberProperties__26CLinkEventToBounceParticle[3] = {
     {"NormM", 13, 44, 0},
     {"TangM", 13, 48, 0},
     {0, 0, 0, 0},
 };
-extern const CProperty lbl_8025E498[11] = {
+extern const CProperty m_MemberProperties__23CLinkEventToShakeScreen[11] = {
     {lbl_8025DC2C, 13, 44, 0},
     {"InTime", 13, 48, 0},
     {"OutTime", 13, 52, 0},
@@ -1043,7 +1043,7 @@ extern const CProperty lbl_8025E498[11] = {
 };
 extern const char lbl_8025E548[] = "Screen shake";
 extern const char lbl_8025E558[] = "Screen shake (particle)";
-extern const CProperty lbl_8025E588[6] = {
+extern const CProperty m_MemberProperties__18CLinkEventToRumble[6] = {
     {lbl_8025DC2C, 13, 44, 0},
     {"Ints", 13, 48, 0},
     {"Rad", 13, 52, 0},
@@ -1094,7 +1094,7 @@ void Apply__18CLinkEventToRumbleCFP9CParticle(const CShakeLinkEvent* self, CPart
 
 extern "C" {
 extern "C" {
-extern const CProperty lbl_8025E5F8[2] = {
+extern const CProperty m_MemberProperties__27CLinkEventToActivateRumbles[2] = {
     {"Actn", 1, 44, 0},
     {0, 0, 0, 0},
 };
@@ -1144,7 +1144,7 @@ void CLinkEventToActivateRumbles_Apply(const CRumbleLinkEvent* self, CActor*, CA
 
 extern "C" {
 extern "C" {
-extern const CProperty lbl_8025E694[8] = {
+extern const CProperty m_MemberProperties__18CLinkEventToDamage[8] = {
     {"Damage", 13, 44, 0},
     {"Types", 1, 48, 0},
     {"Radius", 13, 52, 0},
@@ -1309,7 +1309,7 @@ void Apply__18CLinkEventToDamageCFP9CParticle(const CDamageLinkEvent* self, CPar
 
 extern "C" {
 extern "C" {
-extern const CProperty lbl_8025E790[10] = {
+extern const CProperty m_MemberProperties__23CLinkEventToFlashScreen[10] = {
     {lbl_8025DC2C, 13, 44, 0},
     {"Red", 13, 56, 0},
     {"Green", 13, 60, 0},
@@ -1323,7 +1323,7 @@ extern const CProperty lbl_8025E790[10] = {
 };
 extern const char lbl_8025E830[] = "Screen flash";
 extern const char lbl_8025E840[] = "Screen flash (particle)";
-extern const CProperty lbl_8025E898[12] = {
+extern const CProperty m_MemberProperties__24CLinkEventToForceImpulse[12] = {
     {"FrcX", 13, 44, 0},
     {"FrcY", 13, 48, 0},
     {"FrcZ", 13, 52, 0},
@@ -1439,7 +1439,7 @@ extern "C" {
 extern "C" {
 extern const char lbl_8025E968[] = "Force";
 extern const char lbl_8025E970[] = "Force (particle)";
-extern const CProperty lbl_8025E98C[3] = {
+extern const CProperty m_MemberProperties__23CLinkEventToSetHotPoint[3] = {
     {lbl_8025DB24, 15, 48, 0},
     {"State", 1, 44, 0},
     {0, 0, 0, 0},
@@ -1455,7 +1455,7 @@ extern const CProperty lbl_8025E9F8[1] = {
 };
 extern const char lbl_8025EA08[] = "Texture";
 extern const char lbl_8025EA10[] = "Texture change is not supported";
-extern const CProperty lbl_8025EA38[4] = {
+extern const CProperty m_MemberProperties__29CLinkEventToChangeHistoryItem[4] = {
     {"Val", 1, 56, 0},
     {"Fnc", 1, 44, 0},
     {lbl_8025D550, 5, 60, 0},
@@ -1596,7 +1596,7 @@ extern "C" {
 extern "C" {
 extern const char lbl_8025EC98[] = "HstF";
 extern const char lbl_8025ECA0[] = "Itm";
-extern const CProperty lbl_8025ECA8[2] = {
+extern const CProperty m_MemberProperties__21CCopyHistoryLinkEvent[2] = {
     {"S2", 1, 52, 0},
     {0, 0, 0, 0},
 };
@@ -1647,7 +1647,7 @@ extern const CProperty lbl_8025ECF8[2] = {
 };
 extern const char lbl_8025ED18[] = "Perf. group: play %s";
 extern const char lbl_8025ED30[] = "Perf. group: stop %s";
-extern const CProperty lbl_8025ED48[3] = {
+extern const CProperty m_MemberProperties__26CPerformanceGroupLinkEvent[3] = {
     {lbl_8025DB24, 15, 44, 0},
     {lbl_8025D5F4, 14, 48, 0},
     {0, 0, 0, 0},
@@ -1711,7 +1711,7 @@ extern "C" {
 extern "C" {
 extern const char lbl_8025EE40[] = "K";
 extern const char lbl_8025EE44[] = "L";
-extern const CProperty lbl_8025EE48[5] = {
+extern const CProperty m_MemberProperties__18CLinkEventToFinger[5] = {
     {lbl_8025EE40, 14, 44, 0},
     {lbl_8025D550, 4, 48, 0},
     {lbl_8025DDE8, 15, 52, 0},
@@ -1719,7 +1719,7 @@ extern const CProperty lbl_8025EE48[5] = {
     {0, 0, 0, 0},
 };
 extern const char lbl_8025EE98[] = "Hey!";
-extern const CProperty lbl_8025EEA0[4] = {
+extern const CProperty m_MemberProperties__18CLinkEventToNotify[4] = {
     {lbl_8025EE40, 14, 44, 0},
     {lbl_8025DE64, 15, 52, 0},
     {lbl_8025DDEC, 13, 48, 0},
@@ -1781,7 +1781,7 @@ void Apply__22CLinkEventToChangePathCFP6CActorP6CActorP6CActor(const CPathLinkEv
 
 extern "C" {
 extern "C" {
-extern const CProperty lbl_8025EF18[4] = {
+extern const CProperty m_MemberProperties__22CLinkEventToChangePath[4] = {
     {"Do", 4, 44, 0},
     {"Node", 4, 48, 0},
     {lbl_8025DA9C, 15, 52, 0},
@@ -1972,7 +1972,7 @@ void Apply__24CLinkEventToChangeCameraCFP6CActorP6CActorP6CActor(const CCameraLi
 
 extern "C" {
 extern "C" {
-extern const CProperty lbl_8025F0D0[23] = {
+extern const CProperty m_MemberProperties__24CLinkEventToChangeCamera[23] = {
     {"Do", 4, 44, 0},
     {"Wt", 13, 52, 0},
     {"Pri", 4, 48, 0},
@@ -1997,7 +1997,7 @@ extern const CProperty lbl_8025F0D0[23] = {
     {"FV3MYO", 13, 128, 0},
     {0, 0, 0, 0},
 };
-extern const CProperty lbl_8025F240[2] = {
+extern const CProperty m_MemberProperties__16CPortalLinkEvent[2] = {
     {"Do", 4, 44, 0},
     {0, 0, 0, 0},
 };
@@ -2294,7 +2294,7 @@ void Apply__23CLinkEventToChangeLevelCFP6CActorP6CActorP6CActor(const CLevelLink
 extern "C" {
 extern "C" {
 extern const char lbl_8025F5AC[] = "LN";
-extern const CProperty lbl_8025F5BC[7] = {
+extern const CProperty m_MemberProperties__23CLinkEventToChangeLevel[7] = {
     {"Do", 4, 44, 0},
     {lbl_8025F5AC, 15, 48, 0},
     {"EN", 15, 52, 0},
@@ -2351,19 +2351,19 @@ void Apply__20CActorGroupLinkEventCFP6CActorP6CActorP6CActor(const CFragmentLink
 
 extern "C" {
 extern "C" {
-extern const CProperty lbl_8025F63C[3] = {
+extern const CProperty m_MemberProperties__20CActorGroupLinkEvent[3] = {
     {lbl_8025D5F4, 4, 44, 0},
     {"G", 15, 48, 0},
     {0, 0, 0, 0},
 };
 extern const char lbl_8025F66C[] = "Time warp";
-extern const CProperty lbl_8025F680[4] = {
+extern const CProperty m_MemberProperties__18CTimeWarpLinkEvent[4] = {
     {lbl_8025DE5C, 13, 44, 0},
     {"C", 13, 48, 0},
     {"O", 13, 52, 0},
     {0, 0, 0, 0},
 };
-extern const CProperty lbl_8025F6D8[4] = {
+extern const CProperty m_MemberProperties__28CLinkEventToChangeController[4] = {
     {"TAct", 14, 44, 0},
     {"PAct", 14, 48, 0},
     {"CNum", 4, 52, 0},
@@ -2499,7 +2499,7 @@ void Apply__28CLinkEventToChangeControllerCFP6CActorP6CActorP6CActor(const CCont
 
 extern "C" {
 extern "C" {
-extern const CProperty lbl_8025F88C[5] = {
+extern const CProperty m_MemberProperties__15CFocusLinkEvent[5] = {
     {lbl_8025D5F4, 14, 44, 0},
     {lbl_8025D550, 4, 48, 0},
     {"mt", 13, 52, 0},
@@ -2732,7 +2732,7 @@ void Apply__16CLinkEventToMoveCFP6CActorP6CActorP6CActor(const CMoveLinkEvent* s
 
 extern "C" {
 extern "C" {
-extern const CProperty lbl_8025F9A0[2] = {
+extern const CProperty m_MemberProperties__16CLinkEventToMove[2] = {
     {"HP", 15, 88, 0},
     {0, 0, 0, 0},
 };
@@ -2869,7 +2869,7 @@ void Apply__18CVelocityLinkEventCFP6CActorP6CActorP6CActor(const CVelocityLinkEv
 extern "C" {
 extern "C" {
 extern const char lbl_8025FA64[] = "Ac";
-extern const CProperty lbl_8025FA80[11] = {
+extern const CProperty m_MemberProperties__18CVelocityLinkEvent[11] = {
     {lbl_8025FA64, 14, 44, 0},
     {"To", 14, 48, 0},
     {"P", 14, 52, 0},
@@ -2887,12 +2887,12 @@ extern const CProperty lbl_8025FB38[1] = {
     {0, 0, 0, 0},
 };
 extern const char lbl_8025FB48[] = "Settings";
-extern const CProperty lbl_8025FB54[3] = {
+extern const CProperty m_MemberProperties__24CPublicSettingsLinkEvent[3] = {
     {lbl_8025E9D0, 14, 44, 0},
     {lbl_8025E9D4, 14, 48, 0},
     {0, 0, 0, 0},
 };
-extern const CProperty lbl_8025FB90[5] = {
+extern const CProperty m_MemberProperties__18CMaterialLinkEvent[5] = {
     {"MN", 15, 44, 0},
     {lbl_8025D5F4, 4, 48, 0},
     {"Al", 13, 52, 0},
@@ -2956,7 +2956,7 @@ extern const CProperty lbl_8025FC10[2] = {
     {lbl_8025D5F4, 4, 44, 0},
     {0, 0, 0, 0},
 };
-extern const CProperty lbl_8025FC30[4] = {
+extern const CProperty m_MemberProperties__24CLinkEventToProcessSound[4] = {
     {"C", 4, 44, 0},
     {lbl_8025DDEC, 13, 48, 0},
     {"Fnc", 1, 52, 0},
@@ -3010,7 +3010,7 @@ void Apply__24CLinkEventToProcessSoundCFP6CActorP6CActorP6CActor(const CLinkEven
 
 extern "C" {
 extern "C" {
-extern const CProperty lbl_8025FC80[4] = {
+extern const CProperty m_MemberProperties__33CLinkEventToChangeSoundProperties[4] = {
     {"Id", 4, 44, 0},
     {"Vr", 4, 48, 0},
     {"Vl", 4, 52, 0},
@@ -3076,12 +3076,12 @@ void Apply__29CLinkEventToChangeKeySequenceCFP6CActorP6CActorP6CActor(const CLin
 
 extern "C" {
 extern "C" {
-extern const CProperty lbl_8025FD60[3] = {
+extern const CProperty m_MemberProperties__29CLinkEventToChangeKeySequence[3] = {
     {lbl_8025D5F4, 4, 44, 0},
     {lbl_8025DE68, 15, 48, 0},
     {0, 0, 0, 0},
 };
-extern const CProperty lbl_8025FDA0[4] = {
+extern const CProperty m_MemberProperties__33CLinkEventRegisterToSpringManager[4] = {
     {"Id", 1, 44, 0},
     {"Mass", 13, 48, 0},
     {"Damping", 13, 52, 0},
@@ -3150,7 +3150,7 @@ void Apply__21CVideoStreamLinkEventCFP6CActorP6CActorP6CActor(const CVideoStream
 
 extern "C" {
 extern "C" {
-extern const CProperty lbl_8025FE1C[5] = {
+extern const CProperty m_MemberProperties__21CVideoStreamLinkEvent[5] = {
     {lbl_8025D5F4, 14, 44, 0},
     {"VN", 15, 48, 0},
     {lbl_8025DDEC, 13, 52, 0},
@@ -3226,7 +3226,7 @@ void Apply__20CCalculatorLinkEventCFP6CActorP6CActorP6CActor(const CCalculatorLi
 
 extern "C" {
 extern "C" {
-extern const CProperty lbl_8025FEB4[4] = {
+extern const CProperty m_MemberProperties__20CCalculatorLinkEvent[4] = {
     {"x", 14, 52, 0},
     {"co", 4, 64, 0},
     {"ch", 14, 68, 0},
@@ -3244,7 +3244,7 @@ int AddOpcodesAndConstants(CCompiledCalculation*, const char* text);
 // CCalculatorLinkEvent::ParseProperty
 int ParseProperty__20CCalculatorLinkEventFR15CTextFileParser(CCalculatorLinkEvent* self, CTextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025FEB4)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__20CCalculatorLinkEvent)) {
         parsed = 1;
     } else if (parser->IsProperty(lbl_8025D550)) {
         if (!AddOpcodesAndConstants(&self->calculation, parser->Value())) {
@@ -3346,7 +3346,7 @@ void Apply__16CWidgetLinkEventCFP6CActorP6CActorP6CActor(const CWidgetLinkEvent*
 
 extern "C" {
 extern "C" {
-extern const CProperty lbl_8025FF94[6] = {
+extern const CProperty m_MemberProperties__16CWidgetLinkEvent[6] = {
     {"w_t", 15, 44, 0},
     {"w_bm", 15, 84, 0},
     {"w_fsx", 13, 56, 0},
@@ -3383,7 +3383,7 @@ static inline void ReadColor(CTextFileParser* parser, WidgetColor& color) {
 // CWidgetLinkEvent::ParseProperty
 int ParseProperty__16CWidgetLinkEventFR15CTextFileParser(CWidgetLinkEvent* self, CTextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025FF94)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__16CWidgetLinkEvent)) {
         parsed = 1;
         if (parser->IsProperty("w_t"))
             TranslateEscapeSequences__7CTextIdFRQ25x_std6string(&self->text);
@@ -3604,7 +3604,7 @@ void MemoryUnitCallback__20CMemoryUnitLinkEventFR15CMemoryUnitDataPCv(CMemoryUni
 
 extern "C" {
 extern "C" {
-extern const CProperty lbl_80260054[5] = {
+extern const CProperty m_MemberProperties__20CMemoryUnitLinkEvent[5] = {
     {"U", 4, 44, 0},
     {lbl_8025D5F4, 4, 48, 0},
     {lbl_8025DDEC, 4, 52, 0},
@@ -3617,7 +3617,7 @@ extern const CProperty lbl_802600F0[2] = {
     {lbl_8025D5F4, 4, 44, 0},
     {0, 0, 0, 0},
 };
-extern const CProperty lbl_80260168[16] = {
+extern const CProperty m_MemberProperties__25CLinkEventLightningStrike[16] = {
     {"shpn", 15, 44, 0},
     {"thpn", 15, 48, 0},
     {"pfn", 15, 52, 0},
@@ -3750,7 +3750,7 @@ void Apply__25CLinkEventLightningStrikeCFP6CActorP6CActorP6CActor(const CLightni
 extern "C" {
 extern "C" {
 extern const char lbl_80260290[] = "Language: %s";
-extern const CProperty lbl_802602A0[3] = {
+extern const CProperty m_MemberProperties__18CLanguageLinkEvent[3] = {
     {lbl_8025D5F4, 4, 44, 0},
     {lbl_8025EE44, 14, 48, 0},
     {0, 0, 0, 0},
@@ -3794,18 +3794,18 @@ void CInstanceValueLinkEvent_Apply(const CInstanceValueEvent* self, CActor*, CAc
 
 extern "C" {
 extern "C" {
-extern const CProperty lbl_80260338[3] = {
+extern const CProperty m_MemberProperties__23CInstanceValueLinkEvent[3] = {
     {lbl_8025D5F4, 14, 44, 0},
     {lbl_8025DDEC, 4, 48, 0},
     {0, 0, 0, 0},
 };
-extern const CProperty lbl_8026036C[4] = {
+extern const CProperty m_MemberProperties__24CLinkEventToSetSoundMode[4] = {
     {lbl_8025DE64, 4, 44, 0},
     {"Fnc", 1, 48, 0},
     {"HpA", 8, 52, 0},
     {0, 0, 0, 0},
 };
-extern const CProperty lbl_802603AC[3] = {
+extern const CProperty m_MemberProperties__25CLinkEventMorphExpression[3] = {
     {lbl_8025DDE8, 15, 48, 0},
     {lbl_8025DE64, 13, 60, 0},
     {0, 0, 0, 0},
@@ -3827,7 +3827,7 @@ extern const char lbl_8025DE68[];
 // CMorphLinkEvent::ParseProperty
 int ParseProperty__25CLinkEventMorphExpressionFR15CTextFileParser(CMorphLinkEvent* self, CTextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_802603AC)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__25CLinkEventMorphExpression)) {
         parsed = 1;
     } else {
         int mode = 0;

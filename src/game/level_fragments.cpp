@@ -177,7 +177,7 @@ int ParseProperty__4CFogFR15CTextFileParser(void*, void*);
 
 int ParseProperty__16CLevelPropertiesFR15CTextFileParser(char* self, void* parser) {
     int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025A5D4) != 0) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &m_MemberProperties__16CLevelProperties) != 0) {
         result = 1;
     } else if (ParseProperty__4CFogFR15CTextFileParser(self + 0x30, parser) != 0) {
         result = 1;

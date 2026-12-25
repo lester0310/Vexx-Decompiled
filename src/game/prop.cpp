@@ -164,7 +164,7 @@ void fn_800E81E8(CProp* self, float distance) {
     }
 }
 
-extern const CProperty lbl_80269304[] = {
+extern const CProperty m_MemberProperties__5CProp[] = {
     {"p_nd", 13, 0xC, 0},
     {"p_md", 13, 0x10, 0},
     {"p_fl", 5, 0x1C, 0},
@@ -173,7 +173,7 @@ extern const CProperty lbl_80269304[] = {
 
 int ParseProperty__5CPropFR15CTextFileParser(CProp* self, Parser* parser) {
     int found = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80269304)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__5CProp)) {
         found = 1;
         if (parser->is("p_nd")) {
             if (self->nearDistance == 0.0f) self->nearDistance = _g_Game->detail->nearDistance;

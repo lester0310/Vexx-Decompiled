@@ -56,7 +56,7 @@ struct CGameSoundStub {
 
 extern "C" {
 extern CGameSoundStub* _g_Game;
-extern int lbl_8030A96C[];  // options object, 2 fields
+extern int SubsystemControl__13DebugSettings[];  // options object, 2 fields
 extern const float lbl_802620E8; // 0.25f
 extern const char lbl_80262090[];
 
@@ -565,7 +565,7 @@ extern "C" {
 // 0x80080E28 (140 bytes): PlayASound__7CSoundsFRC10CSoundInfoP6CLevel
 int PlayASound__7CSoundsFRC10CSoundInfoP6CLevel(CSoundsData* self, const CSoundDef* def, void* level) {
     int ret = 0;
-    if (lbl_8030A96C[1] == 0) {
+    if (SubsystemControl__13DebugSettings[1] == 0) {
         if (_g_Game->soundMgr->enabled == 0)
             return 0;
         CSoundEntry* it = FindSound__7CSoundsFRC10CSoundInfo(self, def);
@@ -580,7 +580,7 @@ extern "C" {
 // 0x80080EB4 (140 bytes): PlayASound__7CSoundsFiP6CLevel
 int PlayASound__7CSoundsFiP6CLevel(CSoundsData* self, int slot, void* level) {
     int ret = 0;
-    if (lbl_8030A96C[1] == 0) {
+    if (SubsystemControl__13DebugSettings[1] == 0) {
         if (_g_Game->soundMgr->enabled == 0)
             return 0;
         CSoundEntry* it = FindSound__7CSoundsFi(self, slot);

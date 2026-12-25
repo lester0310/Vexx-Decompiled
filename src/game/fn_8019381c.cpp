@@ -5,11 +5,11 @@
 
 
 extern "C" {
-extern const float lbl_802A7A3C;
+extern const float fPLAYER_MAX_STEP_HEIGHT;
 void SetStepping__13CPlayerObjectFiff(void *self, int enabled, float first, float second);
 
 void SneakSetup__13CPlayerObjectFR6CActor(void *self) {
-    float value = lbl_802A7A3C;
+    float value = fPLAYER_MAX_STEP_HEIGHT;
     SetStepping__13CPlayerObjectFiff(self, 1, value, value);
 }
 }

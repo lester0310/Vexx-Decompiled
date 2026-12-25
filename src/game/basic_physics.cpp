@@ -71,7 +71,7 @@ inline void CBasicPhysics::SetMass(float value) {
 }
 
 extern "C" {
-extern const CProperty lbl_80261704[] = {
+extern const CProperty m_MemberProperties__13CBasicPhysics[] = {
     {"Friction", 13, 20, 0},
     {"Elasticity", 13, 24, 0},
     {"Mass", 13, 4, 0},
@@ -82,7 +82,7 @@ extern const CProperty lbl_80261704[] = {
 // 0x8007A734: ParseProperty
 int ParseProperty__13CBasicPhysicsFR15CTextFileParser(CBasicPhysics* self, CTextFileParser* parser) {
     int found = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80261704)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_MemberProperties__13CBasicPhysics)) {
         found = 1;
         if (parser->table[11].function(reinterpret_cast<char*>(parser) + parser->table[11].adjust, "Mass")) {
             float mass = self->mass;
@@ -208,7 +208,7 @@ void SetMass__13CBasicPhysicsFf(CBasicPhysics* self, float value) {
 }
 
 // 0x8007B154: IsProperty
-int IsProperty__13CBasicPhysicsFRC15CTextFileParser(CTextFileParser* parser) { return FindProperty__15CTextFileParserFPC9CProperty(parser, lbl_80261704) != 0; }
+int IsProperty__13CBasicPhysicsFRC15CTextFileParser(CTextFileParser* parser) { return FindProperty__15CTextFileParserFPC9CProperty(parser, m_MemberProperties__13CBasicPhysics) != 0; }
 
 // 0x8007B18C
 void CorrectSpeed__13CBasicPhysicsFv(CBasicPhysics* self) {

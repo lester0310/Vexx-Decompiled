@@ -25,7 +25,7 @@ CMaterial* CMaterial::CreateByParsing(CTextFileParser& parser) {
 }
 
 extern "C" {
-extern const CProperty lbl_802609BC[] = {
+extern const CProperty MemberProperties__9CMaterial[] = {
     {"Types", 4, 8, 0},
     {"Flags", 4, 12, 0},
     {"Friction", 13, 16, 0},
@@ -68,7 +68,7 @@ CMaterial::CMaterial(const char* materialName) {
 // 0x80070FE4 (80 bytes)
 int CMaterial::ParseProperty(CTextFileParser& parser) {
     int found = 0;
-    if (parser.GetProperty(this, lbl_802609BC))
+    if (parser.GetProperty(this, MemberProperties__9CMaterial))
         found = 1;
     return found;
 }

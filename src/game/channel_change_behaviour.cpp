@@ -92,7 +92,7 @@ CChannelChangeBehaviour::CChannelChangeBehaviour(const CChangeInfo& info) : CBeh
 }
 
 // Property names, type (8 = integer, 13 = float, 14 = name from a list), field offset and unit scale
-extern const CProperty lbl_8026BF74[] = {
+extern const CProperty MemberProperties__Q223CChannelChangeBehaviour11CChangeInfo[] = {
     {"TaCh", 14, 4, 0},  // m_channel
     {"App", 14, 0, 0},   // m_kind
     {"V", 13, 12, 0},    // m_value
@@ -214,7 +214,7 @@ void CChannelChangeBehaviour::End() { CBehaviour::End(); }
 
 int CChangeInfo::ParseProperty(CTextFileParser& parser) {
     int found = 0;
-    if (parser.GetProperty(this, lbl_8026BF74)) {
+    if (parser.GetProperty(this, MemberProperties__Q223CChannelChangeBehaviour11CChangeInfo)) {
         found = 1;
         if (parser.IsName("TaCh"))
             m_channel++;

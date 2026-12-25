@@ -60,15 +60,15 @@ struct GuardedActor {
 struct Matrix { float m[4][4]; };
 
 extern "C" {
-extern char lbl_802864A8[], lbl_80286494[], lbl_80286508[], lbl_80286500[], lbl_80286550[], lbl_8028653C[], lbl_802866C8[], lbl_802866AC[];
+extern char m_ModeTable__6CGhost[], lbl_80286494[], lbl_80286508[], lbl_80286500[], m_ModeTable__8CSnicker[], lbl_8028653C[], m_ModeTable__10CYabuGuard[], lbl_802866AC[];
 extern const int lbl_802CD588[], lbl_802CCEC8[], lbl_802CC808[], lbl_802CDC48[], lbl_802CE2F0[];
-extern const Property lbl_80286528, lbl_80286590, lbl_80286738;
+extern const Property lbl_80286528, lbl_80286590, MemberProperties__10CYabuGuard;
 extern void* lbl_802A7E10;
 extern void* lbl_802A7E14;
 extern void* lbl_802A7E18;
 extern const float lbl_802831A4;    // 0.5
 extern int lbl_8031ECC8, lbl_8031ECD8;
-extern const int lbl_802867F8[2];
+extern const int FlankAnimationOverlays__23_unnamed_YabuGuard_cpp_[2];
 
 Vec3 BuildAngles__15CSchizoRotationFRC10quaternion(const float* quaternion);
 void* Refresh__6CActorCFv(void*);

@@ -2,7 +2,7 @@
 
 extern "C" {
 extern const char* lbl_8028120C;
-extern int lbl_802A7D04;
+extern int m_AllCreaturesAreBrainDead__9CCreature;
 
 void* Player__6CLevelCFi(void*, int);
 int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(const void*);
@@ -21,7 +21,7 @@ void Update__Q26Bosses6CMummyFf(void* self, float dt) {
         return;
     }
 
-    if (lbl_802A7D04 != 0) {
+    if (m_AllCreaturesAreBrainDead__9CCreature != 0) {
         void* r9 = *(void**)(p + 0x144);
         int r0 = 0;
         if (r9 != 0) {

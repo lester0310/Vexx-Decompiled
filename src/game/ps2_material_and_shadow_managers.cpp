@@ -238,7 +238,7 @@ void DeferredRender__19CPS2MaterialManagerFv(CPS2MaterialManager* self, int opaq
     if (!self->opaqueMaterials && !self->transparentMaterials)
         return;
     CPS2ShadowManager* shadows = self->Shadows();
-    if (shadows && lbl_8030A8BC.useShadows) {
+    if (shadows && Rendering__13DebugSettings.useShadows) {
         if (shadows->HasTarget()) {
             fn_802013F8(shadows);
             self->shadowed = 1;
@@ -262,7 +262,7 @@ void DeferredRender__19CPS2MaterialManagerFv(CPS2MaterialManager* self, int opaq
             }
         }
         self->deferred = 1;
-        int draw = lbl_8030A8BC.drawTransparent ? (uint)x_GetTime() & 1 : 1;
+        int draw = Rendering__13DebugSettings.drawTransparent ? (uint)x_GetTime() & 1 : 1;
         if (transparent) {
             for (CBaseMaterial* m = self->transparentMaterials; m; m = m->nextTransparent) {
                 if (m->transparentClients) {

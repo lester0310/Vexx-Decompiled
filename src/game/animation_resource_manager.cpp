@@ -20,7 +20,7 @@ void* fn_80143708(int, int, const char*, int);
 void fn_80239928(void*, CMemoryManager*, int, void (*)(const char*, int, int));
 void fn_80239ABC(void*, int);
 void RegisterAnimationResource__21CResourceCacheManagerFUi();
-extern CMemoryManager* lbl_803097F4;
+extern CMemoryManager* gResourceMemoryHeap;
 extern char lbl_802AA648[];         // virtual table of CAnimationPAKFileData
 extern char lbl_802AA6B0[];         // and of its base class
 extern char lbl_802AA608[];         // virtual table of CAnimationResourceManager
@@ -142,7 +142,7 @@ CAnimationResourceManager* fn_800AA388(void* self, CMemoryManager* memory);
 // 0x800AA2E4 (76 bytes): Install__25CAnimationResourceManagerFv
 void fn_800AA2E4() {
     CAnimationResourceManager** slot = &_gAnimResourceManager;
-    CAnimationResourceManager* manager = fn_800AA388(__nw__FUi(80), lbl_803097F4);
+    CAnimationResourceManager* manager = fn_800AA388(__nw__FUi(80), gResourceMemoryHeap);
     *slot = manager;
     manager->release = RegisterAnimationResource__21CResourceCacheManagerFUi;
 }

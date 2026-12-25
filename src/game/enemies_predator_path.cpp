@@ -63,7 +63,7 @@ void AdvanceMissedMode__7CPuggleFf(Creature* self) {
 
 // 0x801D7E5C (12 bytes)
 const char* ModeTable__7CPuggleCFv() {
-    return lbl_80285330;
+    return m_ModeTable__7CPuggle;
 }
 
 // 0x801D7E68 (12 bytes)

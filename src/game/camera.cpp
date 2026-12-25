@@ -166,7 +166,7 @@ void HorizLookAt__4viewFQ24view6systemRC7vector3(view*, int system, const vector
 void SetLookAtPoint__7CCameraFRC7vector3(CCamera*, const vector3&);
 extern CGame* _g_Game;
 extern const char lbl_802AB3A8[], lbl_802A62F8[];
-extern vector3 lbl_80309FA0;
+extern vector3 m_ZAxis__6CActor;
 
 // Strings of the inline functions in x_debug.hpp.
 extern const char lbl_80268684[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
@@ -222,7 +222,7 @@ void HandleLevelPreRender__7CCameraFv(CCamera* self) {
     GetMatrix__C4viewP7matrix4(&self->cameraView, &self->viewToWorld);
     self->worldToView = self->viewToWorld;
     self->worldToView.InvertSRT();
-    self->forward = self->viewToWorld * lbl_80309FA0;
+    self->forward = self->viewToWorld * m_ZAxis__6CActor;
     self->forward.Normalize();
 }
 

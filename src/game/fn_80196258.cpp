@@ -1,5 +1,5 @@
 extern "C" {
-extern const float lbl_802A7A3C;
+extern const float fPLAYER_MAX_STEP_HEIGHT;
 extern const float lbl_8027CDEC;
 
 void SetStepping__13CPlayerObjectFiff(void*, int, float, float);
@@ -7,7 +7,7 @@ void AddPhysics__6CActorFv(void*);
 
 void CinemaCrouchSetup__13CPlayerObjectFR6CActor(void* actor)
 {
-    float value = lbl_802A7A3C;
+    float value = fPLAYER_MAX_STEP_HEIGHT;
     SetStepping__13CPlayerObjectFiff(actor, 1, value, value);
 
     char* p = static_cast<char*>(actor);

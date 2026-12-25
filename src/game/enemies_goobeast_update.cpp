@@ -11,7 +11,7 @@ void Update__13CMiniGooBeastFf(MiniGooBeast* self, float time) {
         return;
     if (Player(self)) {
         fn_800D6328(self, 9);
-        if (lbl_802A7D04) {
+        if (m_AllCreaturesAreBrainDead__9CCreature) {
             Update__6CActorFf(self, time);
         } else {
             MoveTowardsTarget__9CCreatureFf(self, time);
@@ -53,7 +53,7 @@ void fn_801D42D4(Creature* self, float time) {
     if (!Player(self))
         return;
     fn_800D6328(self, 9);
-    if (lbl_802A7D04) {
+    if (m_AllCreaturesAreBrainDead__9CCreature) {
         Update__6CActorFf(self, time);
     } else {
         MoveTowardsTarget__9CCreatureFf(self, time);

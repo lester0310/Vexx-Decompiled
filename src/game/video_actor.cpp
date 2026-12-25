@@ -251,7 +251,7 @@ bool fn_800EF2A0(const VideoActor* self);
 
 extern const char lbl_8026A0B0[] = "";
 struct CProperty { const char* name; int type; int offset; const float* scale; };
-extern const CProperty lbl_8026A0D4[] = {
+extern const CProperty m_memberProperties__11CVideoActor[] = {
     {"v_ord", 4, 0x268, 0},
     {"v_mov", 15, 0x26C, 0},
     {"v_rpt", 4, 0x270, 0},
@@ -262,7 +262,7 @@ extern const CProperty lbl_8026A0D4[] = {
 // 0x800EED68 CVideoActor::ParseProperty
 int CVideoActor::ParseProperty(Parser* parser) {
     VideoActor* self = (VideoActor*)this;
-    int parsed = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026A0D4);
+    int parsed = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, m_memberProperties__11CVideoActor);
     if (!parsed) parsed = ParseProperty__6CActorFR15CTextFileParser(self, parser);
     else if (parser->is("v_ord")) {
         int priority = self->priority;

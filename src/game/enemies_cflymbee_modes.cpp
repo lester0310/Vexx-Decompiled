@@ -8,7 +8,7 @@ extern "C" {
 void fn_801D2A14(int construct, int priority) {
     if (priority == 0xFFFF && construct != 0) {
         lbl_8031EBE0 = 0;
-        float& cosine = lbl_8031EBE4;
+        float& cosine = MIN_FACING_ANGLE_COSINE__21_unnamed_Flymbee_cpp_;
         cosine = x_cos__Ff(0.7853982f);
     }
 }
@@ -30,7 +30,7 @@ void Make__6CFlinkFPCcPCcPCc(int type, int name, int file) {
 
 // 0x801D2B08 (64 bytes)
 int ChooseApproachAnimationOverlay__8CFlymbeeFv() {
-    return lbl_80284A6C[x_rand2(0, 2)];
+    return ApproachAnimationOverlays__21_unnamed_Flymbee_cpp_[x_rand2(0, 2)];
 }
 
 // 0x801D2B48 (64 bytes)
@@ -201,7 +201,7 @@ int ParseProperty__6CFlinkFR15CTextFileParser(Creature* self, TextFileParser* pa
 
 // 0x801D309C (64 bytes)
 int ChooseApproachAnimationOverlay__6CFlinkFv() {
-    return lbl_80284A6C[x_rand2(0, 2)];
+    return ApproachAnimationOverlays__21_unnamed_Flymbee_cpp_[x_rand2(0, 2)];
 }
 
 // 0x801D30DC (52 bytes)

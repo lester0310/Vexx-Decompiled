@@ -167,11 +167,11 @@ add_relocations:
     target: _current_val
   - source: .text:0x800A82B0
     type: ha
-    target: lbl_803093D4
+    target: m_CircShapes__7CSwoosh
     addend: -0x120
   - source: .text:0x800A82B8
     type: l
-    target: lbl_803093D4
+    target: m_CircShapes__7CSwoosh
     addend: -0x120
   - source: .text:0x800A82D4
     type: ha
@@ -183,11 +183,11 @@ add_relocations:
     addend: -0x30
   - source: .text:0x800A82E8
     type: ha
-    target: lbl_80309614
+    target: m_CrossShapes__7CSwoosh
     addend: -0x60
   - source: .text:0x800A82EC
     type: l
-    target: lbl_80309614
+    target: m_CrossShapes__7CSwoosh
     addend: -0x60
   - source: .text:0x800D783C
     type: ha
