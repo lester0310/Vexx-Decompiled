@@ -10,6 +10,7 @@
 # 2. Otherwise the downloaded wibo binary runs as normal.
 #    The object is removed first and must exist afterwards: when the assembler stops
 #    without a message, ngccc still reports success and would leave the old object.
+#    tools/run_compiler.py runs it: a compiler that freezes is stopped and started again.
 # 3. After a successful compile, per-object symbol fixups from
 #    tools/sym_fixups.json are applied (safe identifiers -> retail spellings).
 
@@ -43,12 +44,12 @@ case "$1" in
             python3 "$ROOT/tools/prodg_compile.py" "$PRODG" "$NATIVE" "$@"
             rc=$?
         else
-            "$BIN" "$@"
+            python3 "$ROOT/tools/run_compiler.py" "$BIN" "$@"
             rc=$?
         fi
         ;;
     *)
-        "$BIN" "$@"
+        python3 "$ROOT/tools/run_compiler.py" "$BIN" "$@"
         rc=$?
         ;;
 esac
