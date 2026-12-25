@@ -444,11 +444,11 @@ public:
     void Update(float dt) __asm__("Update__15CCameraBehaviorFf");
     void Setup() __asm__("Setup__15CCameraBehaviorFv");
     void Activate() __asm__("TurnOn__15CCameraBehaviorFv");
-    CBlendedCamera* Camera() const __asm__("fn_80116DA4");
-    CBlendedCamera* ThirdPersonCamera() const __asm__("fn_80115E50");
+    CBlendedCamera* Camera() const __asm__("Camera__15CCameraBehaviorCFv");
+    CBlendedCamera* ThirdPersonCamera() const __asm__("GetThirdPersonCamera__15CCameraBehaviorCFv");
     bool HasSuggestedPosition() const __asm__("ShouldGenerateSuggestedPosition__15CCameraBehaviorFv");
     vector3 SuggestedPosition() const;
-    void SuggestPosition(const vector3& position, int priority, int, const char* name) __asm__("fn_801162D0");
+    void SuggestPosition(const vector3& position, int priority, int, const char* name) __asm__("AddPositionToCamera__15CCameraBehaviorFRC7vector3Q214CBlendedCamera17ePositionPriorityiPc");
 
     float Weight() const { return Slot61() * m_weight; }
 

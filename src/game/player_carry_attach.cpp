@@ -8,7 +8,7 @@ extern char* _g_JinxedGame;
 float x_frand(float lo, float hi) __asm__("x_frand__Fff");
 void* FindHistoryItem(void* histories, const char* name, unsigned short id)
     __asm__("FindHistoryItem__10CHistoriesCFPCcUs");
-int fn_80043CC8(void* game, void* item);
+int HistoryItemValue__5CGameFUi(void* game, void* item);
 
 int GetRandomIdleTwitchAnimMode__13CPlayerObjectFv(void* selfv)
 {
@@ -23,7 +23,7 @@ int GetRandomIdleTwitchAnimMode__13CPlayerObjectFv(void* selfv)
         char* game = _g_JinxedGame;
         void* histories = *(void**)(game + 0xB0);
         void* item = FindHistoryItem(histories, lbl_80273BF4, 52);
-        switch (fn_80043CC8(game, item)) {
+        switch (HistoryItemValue__5CGameFUi(game, item)) {
         case 1: result = 0xB2; break;
         case 2: result = 0xB3; break;
         case 3: result = 0xB4; break;

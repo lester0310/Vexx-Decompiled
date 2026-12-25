@@ -208,7 +208,7 @@ void SetMass__13CBasicPhysicsFf(CBasicPhysics* self, float value) {
 }
 
 // 0x8007B154: IsProperty
-int fn_8007B154(CTextFileParser* parser) { return FindProperty__15CTextFileParserFPC9CProperty(parser, lbl_80261704) != 0; }
+int IsProperty__13CBasicPhysicsFRC15CTextFileParser(CTextFileParser* parser) { return FindProperty__15CTextFileParserFPC9CProperty(parser, lbl_80261704) != 0; }
 
 // 0x8007B18C
 void CorrectSpeed__13CBasicPhysicsFv(CBasicPhysics* self) {

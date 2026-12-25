@@ -12,7 +12,7 @@ extern const float lbl_80280FF0;
 extern const float lbl_80280FF4;
 
 void Render__14CBlendedCameraFv(void*);
-void fn_80011B20(void*, int);
+void DRAW_SetL2W__FPC7matrix4PC7matrix4(void*, int);
 void fn_80124704(void*, void*, float, float);
 
 void Render__13CJinxedCameraFv(void* selfv) {
@@ -20,7 +20,7 @@ void Render__13CJinxedCameraFv(void* selfv) {
     Render__14CBlendedCameraFv(self);
     int v = *(int*)(self + 0x430);
     if (v == 0) {
-        fn_80011B20(0, 0);
+        DRAW_SetL2W__FPC7matrix4PC7matrix4(0, 0);
         char* game = (char*)_g_JinxedGame;
         if (*(int*)(game + 0x118) != 0) {
             struct FrameData {

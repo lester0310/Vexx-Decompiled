@@ -38,7 +38,7 @@ void GetBouncedMovement__10CCollisionCFR7vector3(const CCollision*, vector3&);
 void SetActors__18CCollisionSubspaceFRC6CLeveli(CCollisionSubspace*, const CLevel&, int);
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const void*);
 void Enclose__Q212Intersection4CBoxFRC6sphereRC7vector3(CBox*, const vector3& sphere, const vector3& move);
-void fn_8004FE84(const CLevel*, CActorArray&, const CBox&, int mask);
+void ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(const CLevel*, CActorArray&, const CBox&, int mask);
 int FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3RC22CQuickVector_P6CActor_(const CLevel*, CCollision&, const CActor&, const vector3& move, const CActorArray&);  // first collision on the way
 void HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor(CLevel*, CActor*, const vector3& move, const CActorArray&, CActor* hit);
 vector3 LeftOverMovement__10CCollisionCFv(const CCollision*);
@@ -58,7 +58,7 @@ extern int _IsDoingBaseUpdate;
 extern vector3 lbl_8030A020;  // INFERRED: speed that the base update adds
 void ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RC7vector3i(void* grid, CActorArray&, const vector3&, int);
 void FindRegions__6CLevelCFR20CActorList_7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(CLevel*, RegionList&, const vector3&, CCollisionSubspace&, CActor*);
-void fn_80042504(CGame*, int);  // CGame::SetGlobalRenderFlags
+void SetGlobalRenderFlags__5CGameFUi(CGame*, int);  // CGame::SetGlobalRenderFlags
 int ApplyPosition__22CLinkEventToSpawnActorCFR7vector3PC6CActor(const CActor*, const vector3&);
 void fn_80013D7C(int count, const vector3*, const CVertexColor* colors, const vector2*, const vector3*);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
@@ -70,10 +70,10 @@ int Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubsp
 void MoveWithStepping__6CActorFR18CCollisionSubspace(CActor*, CCollisionSubspace&);
 void MoveWithoutStepping__6CActorFR18CCollisionSubspace(CActor*, CCollisionSubspace&);
 void GetShoved__6CActorFRC7vector3P6CActorPC7vector3(CActor*, const vector3&, CActor*, const vector3*);
-void fn_800C8630(int, const vector3&, float, float);
+void DrawShadowAsMaterial__FiRC7vector3ff(int, const vector3&, float, float);
 void DrawShadowAsMesh__FRC6CActorP9CGeometryRC7vector3PC10CCollisionff(const CActor&, CShadowMesh*, const vector3&, const CCollision*, float, float);
 void RenderShadow__6CActorFf(CActor*, float);
-void fn_800C9084(CActor*);
+void RenderChildren__6CActorFv(CActor*);
 }
 struct RenderStatistics { char field0[24]; int checks; };
 extern "C" RenderStatistics lbl_8030A670;
@@ -93,7 +93,7 @@ static inline vector3 RealInertia(const vector3* inertia) {
 struct SpinResult { int field0, field4, field8; };
 
 // CActor::ResolveCollisionFromSpinningObject: `other` touches `self`, which turns.
-SpinResult fn_800C23E4(CActor& self, CActor& other, const vector3& point, const vector3& normal, int) {
+SpinResult ResolveCollisionFromSpinningObject__6CActorFR6CActorR6CActorRC7vector3RC7vector3i(CActor& self, CActor& other, const vector3& point, const vector3& normal, int) {
     const float one = 1.0f;
     SpinResult result;
     result.field0 = result.field4 = 0;
@@ -469,7 +469,7 @@ int Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubsp
         const CLevel* level = self->level;
         int mask = self->collideMask1 | self->collideMask2;
         if (self->flags & 32) mask |= 128;
-        fn_8004FE84(level, nearby, box, mask);
+        ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(level, nearby, box, mask);
     }
     CActorArray* actors;
     if (space) actors = &space->Actors();
@@ -637,7 +637,7 @@ int Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi(
                     const CLevel* level = self->level;
                     int mask = self->collideMask1 | self->collideMask2;
                     if (self->flags & 32) mask |= 128;
-                    fn_8004FE84(level, *actors, box, mask);
+                    ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(level, *actors, box, mask);
                 } else actors = &space->Actors();
                 CActorBuffer removed;
                 CActor* removedItems[100];
@@ -882,7 +882,7 @@ float EstimateDepth__FRC7vector3PCPC6CActorPCPC6CActor(const vector3& point, CAc
 }
 
 // CActor::CheckRegions
-void fn_800C7A0C(CActor* self, CCollisionSubspace& space) {
+void CheckRegions__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSubspace& space) {
     vector3 position = self->position;
     int outside = 0;
     if (space.actors.last <= space.actors.first || position.x < space.low.x || position.x > space.high.x || position.z < space.low.z
@@ -944,7 +944,7 @@ void fn_800C7A0C(CActor* self, CCollisionSubspace& space) {
 }
 
 // CActor::UpdateChildren
-void fn_800C7EBC(CActor* self, float dt) {
+void UpdateChildren__6CActorFf(CActor* self, float dt) {
     for (ChildIterator it = self->children.begin(); self->active && it != self->children.end(); it.node = static_cast<ChildLinks*>(it.node)->next)
         if (it->IsLive()) it->Update(dt);
 }
@@ -974,7 +974,7 @@ void Render__6CActorFv(CActor* self) {
     // Two separate early returns with the same tail: the compiler joins the tails after the second scheduling pass, and that decides the order
     // of the loads before the Render call (see the playbook, "tail joined after sched2").
     if (!geometry) {
-        if (!self->children.empty()) fn_800C9084(self);
+        if (!self->children.empty()) RenderChildren__6CActorFv(self);
         return;
     }
     if (!camera) {
@@ -983,7 +983,7 @@ void Render__6CActorFv(CActor* self) {
         matrix4 buffer;
         const matrix4& matrix = self->RenderMatrix(buffer);
         geometry->Render(matrix, self->field464);
-        if (!self->children.empty()) fn_800C9084(self);
+        if (!self->children.empty()) RenderChildren__6CActorFv(self);
         return;
     }
     float distance = Distance(self->position, camera->position);
@@ -1016,7 +1016,7 @@ void Render__6CActorFv(CActor* self) {
         if (renderFlags & 1) flags |= 0x5000000;
         if (renderFlags & 2) flags |= 0x50000;
         else flags |= 0x30000;
-        fn_80042504(game, flags);
+        SetGlobalRenderFlags__5CGameFUi(game, flags);
     }
     if (hasAlpha) game->SetAlpha(alpha * oldAlpha);
     geometry->distance = distance;
@@ -1033,7 +1033,7 @@ void Render__6CActorFv(CActor* self) {
         CMaterialChanges* changes = self->drawInfo.object->materials;
         for (CMaterialChange* it = changes->first; it != changes->last; ++it) geometry->SetMaterial(it->index, 1.0f);
     }
-    if (renderFlags) fn_80042504(game, oldFlags);
+    if (renderFlags) SetGlobalRenderFlags__5CGameFUi(game, oldFlags);
     if (hasAlpha) game->SetAlpha(oldAlpha);
     if (self->HasShadow() && self->HasSettings(16) && !self->HasFlags(0x10000) && self->HasFlags(0x200000) && lbl_8030A8BC.shadows) {
         int drawn = 0;
@@ -1044,7 +1044,7 @@ void Render__6CActorFv(CActor* self) {
         lbl_8030AB20.Add(drawn);
         lbl_8030AB34.Add(!drawn);
     }
-    if (!self->children.empty()) fn_800C9084(self);
+    if (!self->children.empty()) RenderChildren__6CActorFv(self);
 }
 
 struct CVertexColor {
@@ -1058,7 +1058,7 @@ struct CVertexColor {
 };
 
 // DrawShadowAsMaterial
-void fn_800C8630(int material, const vector3& position, float width, float length) {
+void DrawShadowAsMaterial__FiRC7vector3ff(int material, const vector3& position, float width, float length) {
     float x = width * 0.5f;
     float z = length * 0.5f;
     vector3 points[6];
@@ -1130,7 +1130,7 @@ void RenderShadow__6CActorFf(CActor* self, float distance) {
             if (faded) game->SetAlpha(alpha);
         } else {
             int material = game->ShadowMaterial(0);
-            if (material >= 0) fn_800C8630(material, point, length, width);
+            if (material >= 0) DrawShadowAsMaterial__FiRC7vector3ff(material, point, length, width);
             else LogWarning__5CGameFPCce(game, "WARNING: Actor '%s' was told to render with a shadow.  There aren't any shadow meshes or shadow materials\n", self->name);
         }
     }
@@ -1151,7 +1151,7 @@ const matrix4& RenderMatrix__6CActorCFR7matrix4(const CActor* self, matrix4& out
 }
 
 // CActor::RenderChildren
-void fn_800C9084(CActor* self) {
+void RenderChildren__6CActorFv(CActor* self) {
     if (self->active && self->IsRendered()) {
         for (ChildIterator it = self->children.begin(); it != self->children.end(); it.node = static_cast<ChildLinks*>(it.node)->next)
             if (it->IsRendered()) it->Render();

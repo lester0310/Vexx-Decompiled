@@ -21,7 +21,7 @@ extern const float lbl_8027A114;
     void fn_8016CABC(void*, float);
     void UpdateFPCameraPosition__13CPlayerObjectFv(void*);
     void* fn_80182754(void*);
-    int fn_800D2424(void*);
+    int JoystickIsActive__6CActorCFv(void*);
 }
 
 extern "C" void fn_8016CD20(void* self, float dt) {
@@ -110,7 +110,7 @@ extern "C" void fn_8016CD20(void* self, float dt) {
     *(int*)((char*)act + 1476) |= 64;
 
     int flag = 0;
-    if (*(void**)((char*)self + 552) != 0 && fn_800D2424(self) != 0) {
+    if (*(void**)((char*)self + 552) != 0 && JoystickIsActive__6CActorCFv(self) != 0) {
         flag = 1;
     }
 

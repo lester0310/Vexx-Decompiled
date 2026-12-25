@@ -88,7 +88,7 @@ int fn_801C6DAC(CreatureCore* self, float time) {
             Vec3 top = fn_800D2BEC(TargetActor(*target));
             point.y = top.y + above;
         }
-        float angle = fn_800D56D0(self, point);
+        float angle = PitchTo__6CActorCFRC7vector3(self, point);
         float scale = self->turnScale;
         float turn = scale * ClampAround(angle, 0.0f, fn_801CE118(self) * self->speed * time);
         if (turn != 0.0f) {

@@ -375,12 +375,12 @@ public:
 
     CParticleSystemMemory();
     ~CParticleSystemMemory();
-    CParticle* NewParticle(int useTop) __asm__("NewEmitterSimple__21CParticleSystemMemoryFv");
-    CEmit* NewEmitter() __asm__("fn_800A3CE4");
-    CEmitSimple* NewEmitterSimple() __asm__("NewEmitter__21CParticleSystemMemoryFv");
-    void Delete(CParticle* particle) __asm__("fn_800A42B4");
+    CParticle* NewParticle(int useTop) __asm__("NewParticle__21CParticleSystemMemoryFi");
+    CEmit* NewEmitter() __asm__("NewEmitter__21CParticleSystemMemoryFv");
+    CEmitSimple* NewEmitterSimple() __asm__("NewEmitterSimple__21CParticleSystemMemoryFv");
+    void Delete(CParticle* particle) __asm__("Delete__21CParticleSystemMemoryFP9CParticle");
     void Delete(CEmit* emitter) __asm__("Delete__21CParticleSystemMemoryFP5CEmit");
-    void Delete(CEmitSimple* emitter) __asm__("fn_800A48FC");
+    void Delete(CEmitSimple* emitter) __asm__("Delete__21CParticleSystemMemoryFP11CEmitSimple");
     char* GetBuffer() __asm__("fn_800A4660");
     int AddUser(CParticleSystem* system) __asm__("fn_800A4734");
     void RemoveUser(CParticleSystem* system) __asm__("fn_800A4824");

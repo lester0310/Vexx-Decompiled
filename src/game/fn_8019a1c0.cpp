@@ -1,7 +1,7 @@
 extern "C" {
 void* Player__6CLevelCFi(void* level, int index);
 void* fn_800D00AC(void* player, int value);
-void fn_800D5830(void* self, void* object, int a, float b, int c, int d);
+void SetAnimation__6CActorFRC19CAnimationVariationQ25CMesh10eBlendTypefii(void* self, void* object, int a, float b, int c, int d);
 
 typedef void (*Callback)(void*, int, int, int*, float*, int*, int*);
 
@@ -57,7 +57,7 @@ int PlayAnyModeAnimation__12CPlayerProxyFv(void* self) {
             callback = *((Callback*)(descriptor + 4));
             result = 1;
             callback(adjThis, a, b, &out1, &out2, &out3, &out4);
-            fn_800D5830(self, sub, out1, out2, out3, out4);
+            SetAnimation__6CActorFRC19CAnimationVariationQ25CMesh10eBlendTypefii(self, sub, out1, out2, out3, out4);
         }
     }
     return result;

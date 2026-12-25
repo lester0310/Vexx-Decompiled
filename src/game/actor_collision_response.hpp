@@ -415,7 +415,7 @@ struct ModeInfo {
 };
 class CActorMode {
 public:
-    static void operator delete(void* object) __asm__("fn_800D9478");
+    static void operator delete(void* object) __asm__("__dl__10CActorModeFPv");
 
     char pad0[8];
     ModeState* m_state;     // 8
@@ -1013,7 +1013,7 @@ public:
     void RemoveAllPassengers() __asm__("RemoveAllPassengers__6CActorFv");
     void RemoveAllRegions() __asm__("fn_800D6524");
     void SetParent(CActor* parent) __asm__("fn_800D18A0");
-    void SetInventory(void* inventory) __asm__("fn_800CCDC0");
+    void SetInventory(void* inventory) __asm__("SetInventory__6CActorFP10CInventory");
     void RemoveChannelDriver(const CActor* driver) __asm__("RemoveChannelDriver__6CActorFPC6CActor");
     void ResetModeInfo() __asm__("ResetModeInfo__6CActorFv");
     void ForceRefresh() __asm__("ForceRefresh__6CActorFv");
@@ -1038,9 +1038,9 @@ public:
     void Turn(const quaternion* rotation, const vector3* angles, CCollisionSubspace* subspace, int, CCollision* collision, int)
         __asm__("Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi");
     void AddAssociates() __asm__("AddAssociates__6CActor");
-    void UpdateChildren(float time) __asm__("fn_800C7EBC");
+    void UpdateChildren(float time) __asm__("UpdateChildren__6CActorFf");
     void UpdateConnections(float time) __asm__("DriveMachineParts__6CActorFf");
-    void UpdateRegions(CCollisionSubspace& subspace) __asm__("fn_800C7A0C");
+    void UpdateRegions(CCollisionSubspace& subspace) __asm__("CheckRegions__6CActorFR18CCollisionSubspace");
     void AddTimers() __asm__("AddTimers__6CActorFv");
     void AddPhysics() __asm__("AddPhysics__6CActorFv");
     void SetUpdateGridPlacement() __asm__("SetUpdateGridPlacement__6CActorFv");
@@ -1050,9 +1050,9 @@ public:
     void AddUpdateFunction(int priority, UpdateFunction function) __asm__("AddUpdateFunction__6CActorFiPFR6CActorf_v");
     void Release() __asm__("Release__6CActorFv");
     int GroundInfoIsActive() const __asm__("GroundInfoIsActive__6CActorCFv");
-    int JoystickTest1() const __asm__("fn_800D2424");
-    int JoystickTest2() const __asm__("fn_800D2454");
-    int JoystickTest3() const __asm__("fn_800D247C");
+    int JoystickTest1() const __asm__("JoystickIsActive__6CActorCFv");
+    int JoystickTest2() const __asm__("JoysticksAreActive__6CActorCFv");
+    int JoystickTest3() const __asm__("InUseJoysticksAreActive__6CActorCFv");
     const matrix4* Refresh() const __asm__("Refresh__6CActorCFv");
     CCollisionGeometry* Collision() const { return m_collision.Get(); }
     static const vector3 m_ZeroVector __asm__("m_ZeroVector__6CActor");

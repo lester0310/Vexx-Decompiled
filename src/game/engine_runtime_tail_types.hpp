@@ -518,7 +518,7 @@ void fn_80208A4C(void* self, int flags);
 void fn_0x8022445C(void* self, int flags);
 void fn_0x8022A05C(void* self, int flags);
 void __dt__Q24Anim9CSkeletonFv(void* self, int flags);
-void fn_800FBBE4(void* self, int flags);
+void __dt__13CMeshResourceFv(void* self, int flags);
 void fn_800F3E3C(void* self);
 void __dt__5CMeshFv(void* self);
 void fn_8021917C(void* self, int flags);

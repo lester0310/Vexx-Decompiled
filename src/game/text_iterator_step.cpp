@@ -7,8 +7,8 @@ struct Span {
 extern "C" {
 extern void* _g_Game;
 void fn_8023D040(void*);
-void* fn_80083148(void*, int);
-int fn_80082FB4(void*);
+void* Group__11CTextGroupsCFs(void*, int);
+int LastNumber__10CTextGroupCFv(void*);
 void reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(void*, int);
 void push_back__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCUi(void*, const void*);
 void fn_802532B8(void*, void*);
@@ -21,7 +21,7 @@ void BuildTextIdList__13CTextIteratorFv(void* self) {
     short id = *(short*)(p26c + 4);
     void* c4 = *(void**)((char*)_g_Game + 0xC4);
     if (id == 0) return;
-    void* item = fn_80083148(c4, id);
+    void* item = Group__11CTextGroupsCFs(c4, id);
     if (!item) return;
 
     unsigned short r0 = *(unsigned short*)(p26c + 6);
@@ -35,7 +35,7 @@ void BuildTextIdList__13CTextIteratorFv(void* self) {
 
     int end;
     if (*(int*)(p + 0x274) == 0) {
-        end = fn_80082FB4(item);
+        end = LastNumber__10CTextGroupCFv(item);
     } else {
         end = *(unsigned short*)(p + 0x276);
     }

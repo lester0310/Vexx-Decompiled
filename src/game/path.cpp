@@ -274,7 +274,7 @@ vector3 UnitTangent__9CBasePathCFf(const Path* self, float time) {
 }
 
 // The time of each node follows its place on the straight line from the first node to the last.
-void fn_800785A0(Path* self) {
+void NormalizeToUnitySeparation__9CBasePathFv(Path* self) {
     const vector3& start = self->NodePosition(0);
     const vector3& end = self->NodePosition(self->NodeCount() - 1);
     vector3 direction = end - start;
@@ -316,7 +316,7 @@ void Unitize__9CBasePathFv(Path* self) {
     CalculateTimes__9CBasePathFv(self);
 }
 
-float fn_800789B4(const Path* self, int index, int steps) {
+float ApproximateSplineDistanceToNextNode__9CBasePathCFii(const Path* self, int index, int steps) {
     PathNode* node = self->nodes[index];
     int nextIndex = 0;
     if (index != self->nodes.size() - 1)
@@ -329,7 +329,7 @@ float fn_800789B4(const Path* self, int index, int steps) {
     for (; steps > 0; --steps) {
         vector3 place;
         if (steps == 1)
-            fn_80079BB0(next, &place);
+            GetPosition__9CPathNodeCFP7vector3(next, &place);
         else
             GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(self, time, &place, 0, 0);
         vector3 delta = place - position;
@@ -343,34 +343,34 @@ float fn_800789B4(const Path* self, int index, int steps) {
 // Constants of functions that the original linker removed; nothing here reads them.
 extern const float lbl_80261098[] = {0.0f, -1.0f, 1e12f, 1.0f, 0.0f};
 
-void fn_80078B3C(Path* self) {
+void NormalizeByDistance__9CBasePathFv(Path* self) {
     int count = self->nodes.size();
     Floats distances;
     fn_8022FC70(&distances, count, 0.0f);
     SetTime__9CPathNodeFf(self->nodes[0], 0.0f);
-    fn_80079C20(self->nodes[0], 0.0f);
+    SetStopTime__9CPathNodeFf(self->nodes[0], 0.0f);
     for (int i = 1; i < count; ++i) {
-        fn_80079C20(self->nodes[i], 0.0f);
-        distances[i] = fn_800789B4(self, i - 1, 512);
+        SetStopTime__9CPathNodeFf(self->nodes[i], 0.0f);
+        distances[i] = ApproximateSplineDistanceToNextNode__9CBasePathCFii(self, i - 1, 512);
     }
     for (int i = 0; i < count; ++i) {
         float distance = distances[i];
         SetTime__9CPathNodeFf(self->nodes[i], distance);
     }
     if (self->type == 2)
-        SetTime__9CPathNodeFf(self->nodes[0], fn_800789B4(self, count - 1, 512));
+        SetTime__9CPathNodeFf(self->nodes[0], ApproximateSplineDistanceToNextNode__9CBasePathCFii(self, count - 1, 512));
     else if (self->type == 3)
-        SetTime__9CPathNodeFf(self->nodes[0], fn_800789B4(self, 0, 512));
+        SetTime__9CPathNodeFf(self->nodes[0], ApproximateSplineDistanceToNextNode__9CBasePathCFii(self, 0, 512));
     CalculateTimes__9CBasePathFv(self);
 }
 
-void fn_80078CB0(Path* self) {
+void NormalizeBySpeed__9CBasePathFv(Path* self) {
     int count = self->nodes.size();
     Floats distances;
     fn_8022FC70(&distances, count, 0.0f);
     SetTime__9CPathNodeFf(self->nodes[0], 0.0f);
     for (int i = 1; i < count; ++i)
-        distances[i] = fn_800789B4(self, i - 1, 512);
+        distances[i] = ApproximateSplineDistanceToNextNode__9CBasePathCFii(self, i - 1, 512);
     for (int i = 0; i < count; ++i) {
         float distance = distances[i];
         PathNode* node = self->nodes[i];
@@ -380,9 +380,9 @@ void fn_80078CB0(Path* self) {
             SetTime__9CPathNodeFf(node, distance);
     }
     if (self->type == 2)
-        SetTime__9CPathNodeFf(self->nodes[0], fn_800789B4(self, count - 1, 512));
+        SetTime__9CPathNodeFf(self->nodes[0], ApproximateSplineDistanceToNextNode__9CBasePathCFii(self, count - 1, 512));
     else if (self->type == 3)
-        SetTime__9CPathNodeFf(self->nodes[0], fn_800789B4(self, 0, 512));
+        SetTime__9CPathNodeFf(self->nodes[0], ApproximateSplineDistanceToNextNode__9CBasePathCFii(self, 0, 512));
     CalculateTimes__9CBasePathFv(self);
 }
 
@@ -415,11 +415,11 @@ Path* CreateByParsing__5CPathFR15CTextFileParser(Parser* parser) {
     CalculateSplineCoefficients__9CBasePathCFv(path);
     CalculateTimes__9CBasePathFv(path);
     if (path->word36 == 1)
-        fn_80078CB0(path);
+        NormalizeBySpeed__9CBasePathFv(path);
     return path;
 }
 
-Path* fn_80079078(const Items<Path*>* self, const char* name) {
+Path* PathWithName__6CPathsCFPCc(const Items<Path*>* self, const char* name) {
     Path* found = 0;
     for (int i = 0; found == 0 && i < self->size(); ++i) {
         Path* path = (*self)[i];
@@ -475,7 +475,7 @@ void fn_80079128(Path* self) {
     }
 }
 
-int fn_800791A8(int argument0) {
+int GetCount__9CBasePathCFv(int argument0) {
     return reinterpret_cast<Argument0_fn_800791A8*>(argument0)->field8.DoArgument0_fn_800791A8_In80();
 }
 
@@ -487,7 +487,7 @@ int GetType__9CBasePathCFv(Argument0_GetType__9CBasePathCFv* argument0) {
     return argument0->field4;
 }
 
-int fn_800791D8(const Path* self, const vector3* position) {
+int ClosestNodeIndex__9CBasePathCFRC7vector3(const Path* self, const vector3* position) {
     int closest = -1;
     float distance = 0.0f;
     for (int i = 0; i < self->nodes.size(); ++i) {

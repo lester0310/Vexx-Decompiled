@@ -20,14 +20,14 @@ void HandleBeingPickedUp__6CActorFR6CActor(LifeActor* a, LifeActor* other) { a->
 void HandleNotBeingPickedUp__6CActorFR6CActor(LifeActor* a, LifeActor* other) { a->notify(30, other); }
 
 extern int lbl_8030A96C[];
-void* fn_80080D24(void*);
+void* __ct__7CSoundsFv(void*);
 void __dt__7CSoundsFv(void*, int);
 int LoadSound__7CSoundsFRC10CSoundInfoii(void*, int, int, int);
 int LoadSound__6CActorFRC10CSoundInfoi(LifeActor* a, int sound, int option) {
     int result = 0;
     if (!lbl_8030A96C[1]) {
         if (!a->sounds) {
-            void* sounds = fn_80080D24(__nw__19CGameClassAllocatorUi(24));
+            void* sounds = __ct__7CSoundsFv(__nw__19CGameClassAllocatorUi(24));
             if (a->sounds) __dt__7CSoundsFv(a->sounds, 3);
             a->sounds = sounds;
         }

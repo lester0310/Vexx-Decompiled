@@ -18,11 +18,11 @@ extern const float lbl_8027A2D8;
 extern const float lbl_8027A2DC;
 extern const float lbl_8027A2E0;
 
-Actor* fn_800D2ACC(void*);
+Actor* Mesh__6CActorFv(void*);
 
 void MoveActiveHandPoleClimbing__13CPlayerObjectFf(char* self, float dt) {
     float f31 = lbl_802A7AFC * dt;
-    Actor* act = fn_800D2ACC(self);
+    Actor* act = Mesh__6CActorFv(self);
     ActorVtbl* vtbl = *(ActorVtbl**)((char*)act + 0x58);
     char* target = (char*)act + vtbl->offset;
     float f1 = ((float (*)(void*))vtbl->func)(target);

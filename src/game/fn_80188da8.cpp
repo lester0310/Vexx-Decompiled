@@ -8,7 +8,7 @@ extern const float lbl_8027C2F8;
 extern const float lbl_8027C2FC;
 
 void AddPhysics__6CActorFv(void* self);
-void fn_800D5944(void* self, int id);
+void PlayAnyModeAnimationFrom__6CActorFi(void* self, int id);
 
 void fn_80188DA8(void* self) {
     char* p = static_cast<char*>(self);
@@ -30,18 +30,18 @@ void fn_80188DA8(void* self) {
     case 0x40000:
     case 0x50000:
     case 0x60000:
-        fn_800D5944(self, 164);
+        PlayAnyModeAnimationFrom__6CActorFi(self, 164);
         break;
     case 0x10000:
     case 0x90000:
-        fn_800D5944(self, 167);
+        PlayAnyModeAnimationFrom__6CActorFi(self, 167);
         break;
     case 0x20000:
     case 0xA0000:
-        fn_800D5944(self, 170);
+        PlayAnyModeAnimationFrom__6CActorFi(self, 170);
         break;
     case 0x80000:
-        fn_800D5944(self, 164);
+        PlayAnyModeAnimationFrom__6CActorFi(self, 164);
         break;
     }
 }

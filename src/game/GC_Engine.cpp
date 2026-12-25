@@ -111,7 +111,7 @@ void DRAW_Init(void) __asm__("fn_80011A48");
 void DRAW_Kill(void) __asm__("fn_80013D2C");
 void SMEM_InitModule__Fi(s32 bytes);
 void SMEM_Toggle__Fv(void);
-void SMEM_Kill(void) __asm__("fn_8000DB34");
+void SMEM_Kill(void) __asm__("SMEM_KillModule__Fv");
 void VRAM_Init(void) __asm__("fn_8000D0A8");
 void VRAM_Kill(void) __asm__("fn_8000D124");
 xbool FONT_Init(void) __asm__("fn_800063A8");
@@ -121,9 +121,9 @@ void FONT_End(void) __asm__("fn_80006BB8");
 s32 FONT_Width(const char*) __asm__("fn_80006C34");
 void FONT_Draw(const char*, s32 x, s32 y, xcolor color) __asm__("fn_80006798");
 void FONT_DrawShadowed(s32 x, s32 y, const char*) __asm__("fn_80006CF0");
-void TEXT_Init(s32 xRes, s32 yRes, s32, s32, s32, s32, void (*draw)(s32 x, s32 y, const char*)) __asm__("fn_8000DC6C");
+void TEXT_Init(s32 xRes, s32 yRes, s32, s32, s32, s32, void (*draw)(s32 x, s32 y, const char*)) __asm__("TEXT_InitModule__FiiiiiiPFiiPCci_v");
 void TEXT_Render(void) __asm__("fn_8000DFA0");
-void TEXT_Update(void) __asm__("fn_8000DEDC");
+void TEXT_Update(void) __asm__("TEXT_SwitchBuffers__Fv");
 void TEXT_PrintStringAt__FPCcii(const char*, s32 x, s32 y);
 
 void GXClearVtxDesc(void) __asm__("fn_800297F8");
@@ -859,7 +859,7 @@ void fn_80006190(matrix4& projection)
 }
 
 // 0x800056FC: write a depth to an area of the screen
-void fn_800056FC(s32 area, f32 depth)
+void ENG_FillZBufferArea__Fif(s32 area, f32 depth)
 {
     matrix4 ortho;
     matrix4 projection;
@@ -980,7 +980,7 @@ s32 main(s32 argc, char** argv)
 }
 
 // 0x8000630C
-x_bitmap* fn_8000630C(void)
+x_bitmap* ENG_GetRenderTarget__Fv(void)
 {
     return s_pCurrentRenderTarget;
 }

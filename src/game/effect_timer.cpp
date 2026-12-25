@@ -3,8 +3,8 @@
 #include "game/effect_timer.hpp"
 
 extern "C" {
-void fn_80014AD0();
-void fn_80014ADC();
+void set_print_function__13x_std_privateFPFPCc_v();
+void print_function__13x_std_privateFv();
 extern const float lbl_8028AF98, lbl_8028AF9C;
 }
 
@@ -36,8 +36,8 @@ void Timer::Advance(float elapsed) { value += elapsed; }
 
 extern "C" {
 // 0x802191EC
-void fn_802191EC() { fn_80014AD0(); }
+void fn_802191EC() { set_print_function__13x_std_privateFPFPCc_v(); }
 
 // 0x8021920C
-void fn_8021920C() { fn_80014ADC(); }
+void fn_8021920C() { print_function__13x_std_privateFv(); }
 }

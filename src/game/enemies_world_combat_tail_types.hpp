@@ -565,7 +565,7 @@ struct ShadowActor {
     char unknown0[72];
     vector3 position;                       // 72
 };
-extern "C" const ShadowBounds* fn_800D680C(const ShadowActor*);
+extern "C" const ShadowBounds* Bounds__6CActorCFv(const ShadowActor*);
 
 // The bitmap that the shadow is drawn into.
 class ShadowBitmap : public x_bitmap {
@@ -743,7 +743,7 @@ struct AlphaSort {
     int depth;
     int entry;                              // 4
 };
-extern "C" void fn_80011B20(const Matrix*, int);
+extern "C" void DRAW_SetL2W__FPC7matrix4PC7matrix4(const Matrix*, int);
 class CAlphaManager {
 public:
     int count;

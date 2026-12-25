@@ -1,0 +1,324 @@
+address	name	date	reason
+0x800032FC	PadBuffer__FPPcic	2026-12-25	read: not supported by the code
+0x8000424C	Initialize__9CCreatureFv	2026-12-25	read: not supported by the code
+0x80005B7C	__sinit_PS2_Engine.cpp	2026-12-25	file initialiser: named with the files (step 6)
+0x80006190	AddDMAEnd__Fv	2026-12-25	read: not supported by the code
+0x80006328	ENG_SetClearBufferAtBeginRenderMode__Fiii	2026-12-25	read: not supported by the code
+0x80008508	__ct__20PS2MemoryUnitManagerFv	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000868C	Initialize__20PS2MemoryUnitManagerFPc	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000A424	__dt__18PS2ConsoleIconDataFv	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000A468	__ct__13PS2MemoryUnitFv	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000A4D8	__dt__20PS2MemoryUnitManagerFv	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000A590	InitializeAllDefaultIconData__20PS2MemoryUnitManagerFv	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000A604	IsActiveMemoryUnitStillConnected__20PS2MemoryUnitManagerFv	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000A614	IsMemoryUnitConnected__20PS2MemoryUnitManagerFi	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000A700	SelectActiveMemoryUnit__20PS2MemoryUnitManagerFi	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000A940	FormatCard__20PS2MemoryUnitManagerFv	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000A974	SaveGame__20PS2MemoryUnitManagerFiiPvPci	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000AA0C	LoadGame__20PS2MemoryUnitManagerFiiPv	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000AA7C	DeleteGame__20PS2MemoryUnitManagerFii	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000AADC	GetSaveGameList__20PS2MemoryUnitManagerFiPiPP19SingleSavedGameInfo	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000AB44	IsCommandComplete__20PS2MemoryUnitManagerFv	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000AB78	GetLastCommandValues__20PS2MemoryUnitManagerFPiPi	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000ABFC	RequestNewCommand__20PS2MemoryUnitManagerFi	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000ACD4	IsCommandInProgress__20PS2MemoryUnitManagerFv	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000ACEC	SetRequestedCommandHandler__20PS2MemoryUnitManagerFi	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000B004	GetPS2PortAndSlotFromMemoryUnitID__20PS2MemoryUnitManagerFiPiPi	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000B054	ClearAvailableGamesList__20PS2MemoryUnitManagerFv	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000B0C0	ProcessCardDisconnected__20PS2MemoryUnitManagerFP13PS2MemoryUnit	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000B104	GetCommandNameAsString__20PS2MemoryUnitManagerFi	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8000D15C	GetTextureIndex__16CBaseRenderStageCFi	2026-12-25	read: not supported by the code
+0x80020C2C	SetTextureIndex__16CBaseRenderStageFii	2026-12-25	read: not supported by the code
+0x80023AE4	IsDelimiter__9CTextFileFc	2026-12-25	read: not supported by the code
+0x8002A898	DetectPlayerAttack__9CCreatureFR6CActor	2026-12-25	read: not supported by the code
+0x8002F03C	ENG_GetC2S__FR7matrix4	2026-12-25	read: not supported by the code
+0x8002F078	ENG_GetW2C__FR7matrix4	2026-12-25	read: not supported by the code
+0x8002F0B8	ENG_GetLightDirAndColor__FR7matrix4R7matrix4	2026-12-25	read: not supported by the code
+0x800300A0	PS2_ClearRenderTargetAlpha__FUcUc	2026-12-25	read: not supported by the code
+0x800313B4	free	2026-12-25	read: not supported by the code
+0x80031A88	iRotateThreadReadyQueue	2026-12-25	read: not supported by the code
+0x8003493C	Initialize__23CMiniGameCameraBehaviorFv	2026-12-25	read: not supported by the code
+0x8003A524	GetUncompressedFrame__Q25Morph12CMorphStreamCFi	2026-12-25	read: not supported by the code
+0x8003A850	ENG_SetActiveView__FRC4view	2026-12-25	read: not supported by the code
+0x8003C0AC	AddToBuffer__FPUiPc	2026-12-25	read: not supported by the code
+0x8003C3E8	resize__Q25x_std204vector<Q268CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>13CActionStatus,Q25x_std98allocator<Q268CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>13CActionStatus>>FUiQ268CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>13CActionStatus	2026-12-25	is the C library function memset
+0x8003C5C0	WriteToBuffer__FPPcPci	2026-12-25	read: not supported by the code
+0x8003C5E4	GetSignARG__FPPci	2026-12-25	read: not supported by the code
+0x8003F964	PS2FONT_InitModule__Fv	2026-12-25	read: not supported by the code
+0x8003FD80	Make__8CTrackerFPCcPCcPCc	2026-12-25	read: not supported by the code
+0x800431C4	Render__22CAstaniTranslatingTextFv	2026-12-25	read: not supported by the code
+0x800447DC	SetUsed__16CGameControllersFQ212CPs2Joystick6Numberi	2026-12-25	PS2 hardware class: the GameCube has its own
+0x80044830	Disable__16CGameControllersFQ212CPs2Joystick6Numberi	2026-12-25	PS2 hardware class: the GameCube has its own
+0x80044868	Enable__16CGameControllersFQ212CPs2Joystick6Numberi	2026-12-25	PS2 hardware class: the GameCube has its own
+0x80050530	__sinit_Level.cpp	2026-12-25	file initialiser: named with the files (step 6)
+0x80050654	__ct__20CRecentPlayerAttacksFv	2026-12-25	read: not supported by the code
+0x8005109C	AdvanceStunRecoverMode__8CPodlingFf	2026-12-25	read: not supported by the code
+0x8005124C	FramesInBlock__Q25Morph12CMorphStreamCFi	2026-12-25	read: not supported by the code
+0x80051CC4	ActivateRumble__6CLevelFffQ212CPs2Joystick6Number	2026-12-25	PS2 hardware class: the GameCube has its own
+0x800525D0	PrepareThreadedLoadOfLevel__5CGameFP6CLevelP6CActor	2026-12-25	read: not supported by the code
+0x80052E90	destroy_up_n__Q25x_std64vector<P14CLevelFragment,Q25x_std28allocator<P14CLevelFragment>>FPP14CLevelFragmentUi	2026-12-25	small container function: element type or operation not proved
+0x8005605C	PermuteText__FRQ25x_std7stringsPCc	2026-12-25	same name for two functions
+0x80058108	destroy_up__Q25x_std68vector<P16CLinkConditional,Q25x_std30allocator<P16CLinkConditional>>FPP16CLinkConditionalPP16CLinkConditional	2026-12-25	start-up code of a file
+0x80058134	PermuteText__FRQ25x_std7stringsPCc	2026-12-25	same name for two functions
+0x8006B450	clear__Q25x_std64vector<15CDeferredClient,Q25x_std28allocator<15CDeferredClient>>Fv	2026-12-25	small container function: element type or operation not proved
+0x80070C20	__dt__15CDXT1VolumeNodeFv	2026-12-25	not proved: neighbours, class or siblings do not fit
+0x80079B30	CollisionIsWithNonBlockingSourcePart__FRC10CCollision	2026-12-25	read: not supported by the code
+0x8007A440	__dt__13CMaterialListFv	2026-12-25	read: not supported by the code
+0x8007A4B0	__dt__Q25x_std98vector<Q213CMaterialList15CImplementation,Q25x_std45allocator<Q213CMaterialList15CImplementation>>Fv	2026-12-25	small container function: element type or operation not proved
+0x8007A600	StopPlaying__12CPerformanceFv	2026-12-25	read: not supported by the code
+0x8007B84C	__ct__20CRenderTargetTextureFv	2026-12-25	read: not supported by the code
+0x8007B94C	Install__Q215CPostProcessing17CFullscreenEffectFv	2026-12-25	read: not supported by the code
+0x8007BCB0	__ct__Q215CPostProcessing17CFullscreenEffectFPCc	2026-12-25	the code does something else
+0x800829AC	Compact__19CIndexedStringGroupFUiUi	2026-12-25	read: not supported by the code
+0x80082E80	InitializeNormalCharacters__Fv	2026-12-25	read: not supported by the code
+0x800831D8	Empty__5CGameFv	2026-12-25	read: not supported by the code
+0x8008459C	__ct__9CLightingFv	2026-12-25	read: not supported by the code
+0x80084628	__dt__9CLightingFv	2026-12-25	not proved: neighbours, class or siblings do not fit
+0x80084650	LoadGame__18CMemoryUnitManagerFiiPv	2026-12-25	read: not supported by the code
+0x80085B8C	SelectActiveMemoryUnit__18CMemoryUnitManagerFiPUci	2026-12-25	not proved: neighbours, class or siblings do not fit
+0x80085C68	SaveGame__18CMemoryUnitManagerFiiPvPci	2026-12-25	read: not supported by the code
+0x80085D00	DeleteGame__18CMemoryUnitManagerFii	2026-12-25	read: not supported by the code
+0x800863AC	JoystickButtonValue__13CInputManagerFQ212CPs2Joystick6NumberQ212CPs2Joystick6Button	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8008646C	RumblePlay__13CInputManagerFQ212CPs2Joystick6NumberQ212CPs2Joystick6Rumbleff	2026-12-25	PS2 hardware class: the GameCube has its own
+0x80086518	RumbleStop__13CInputManagerFQ212CPs2Joystick6Number	2026-12-25	PS2 hardware class: the GameCube has its own
+0x80086554	RumblePause__13CInputManagerFQ212CPs2Joystick6Number	2026-12-25	PS2 hardware class: the GameCube has its own
+0x80086590	RumbleResume__13CInputManagerFQ212CPs2Joystick6Number	2026-12-25	PS2 hardware class: the GameCube has its own
+0x800865CC	SetDeviceConnectionCallback__13CInputManagerFPFQ212CPs2Joystick6Numberi_v	2026-12-25	PS2 hardware class: the GameCube has its own
+0x8008D904	__dt__9CBasePathFv	2026-12-25	read: not supported by the code
+0x8008D96C	__dl__FPv	2026-12-25	the code does something else
+0x800A35FC	FindArbitrary__FPUiPUii	2026-12-25	read: not supported by the code
+0x800A9EB0	clear__Q25x_std46list<P7CSwoosh,Q25x_std20allocator<P7CSwoosh>>Fv	2026-12-25	small container function: element type or operation not proved
+0x800AD76C	__dt__12CStringGroupFv	2026-12-25	read: not supported by the code
+0x800B24C0	__sinit_Font.cpp	2026-12-25	file initialiser: named with the files (step 6)
+0x800B2BD4	destroy_up__Q25x_std60vector<Q25CFont6CEntry,Q25x_std26allocator<Q25CFont6CEntry>>FPQ25CFont6CEntryPQ25CFont6CEntry	2026-12-25	small container function: element type or operation not proved
+0x800B2C00	destroy_up_n__Q25x_std60vector<Q25CFont6CEntry,Q25x_std26allocator<Q25CFont6CEntry>>FPQ25CFont6CEntryUi	2026-12-25	small container function: element type or operation not proved
+0x800D20B0	__sinit_Actor.cpp	2026-12-25	file initialiser: named with the files (step 6)
+0x800D231C	SetMaxHealth__6CActorFf	2026-12-25	read: not supported by the code
+0x800D3EE8	_sliceB	2026-12-25	read: not supported by the code
+0x800D5490	Distance2DSquared__6CActorCFff	2026-12-25	the code does something else
+0x800DCA74	__sinit_ActorTypeList.cpp	2026-12-25	file initialiser: named with the files (step 6)
+0x800DCD4C	destroy_up__Q25x_std64vector<P14CActorTypeInfo,Q25x_std28allocator<P14CActorTypeInfo>>FPP14CActorTypeInfoPP14CActorTypeInfo	2026-12-25	small container function: element type or operation not proved
+0x800E1A70	__sinit_LightningBolt.cpp	2026-12-25	file initialiser: named with the files (step 6)
+0x800E1F44	__ct__Q25x_std72list<Q210CLightning7CBranch,Q25x_std33allocator<Q210CLightning7CBranch>>FRCQ25x_std72list<Q210CLightning7CBranch,Q25x_std33allocator<Q210CLightning7CBranch>>	2026-12-25	small container function: element type or operation not proved
+0x800EBC18	allocate_new__Q25x_std48vector<P7CRegion,Q25x_std20allocator<P7CRegion>>FUi	2026-12-25	small container function: element type or operation not proved
+0x800EBCD4	construct_up__Q25x_std48vector<P7CRegion,Q25x_std20allocator<P7CRegion>>FPP7CRegionPP7CRegionPCP7CRegion	2026-12-25	small container function: element type or operation not proved
+0x800EBD50	destroy_up__Q25x_std48vector<P7CRegion,Q25x_std20allocator<P7CRegion>>FPP7CRegionPP7CRegion	2026-12-25	small container function: element type or operation not proved
+0x800F316C	Make__21CLevelSelectDebugMenuFv	2026-12-25	read: not supported by the code
+0x800FA144	Render__17CBoxCollisionPartCF5color	2026-12-25	read: not supported by the code
+0x800FD0AC	__dla__FPv	2026-12-25	read: not supported by the code
+0x800FDF5C	SnapPointToSurface__14CWaterMeshBaseCFR7vector3	2026-12-25	read: not supported by the code
+0x80112290	GarnerZBounds__17CPS2ShadowManagerFP6CActor	2026-12-25	read: not supported by the code
+0x8011582C	LookatPointLocked__14CBlendedCameraFv	2026-12-25	read: not supported by the code
+0x80117474	CalculateGlidingPitch__13CPlayerObjectFf	2026-12-25	read: not supported by the code
+0x80117748	CalculateCurrentlyDesiredPosition__21CCameraCircleBehaviorFv	2026-12-25	not proved: neighbours, class or siblings do not fit
+0x801221E4	DetachChild__37COneWayOctree<20CCollisionOctreeNode>F7COctant	2026-12-25	start-up code of a file
+0x80122210	destroy_up__Q25x_std52vector<P9CMaterial,Q25x_std22allocator<P9CMaterial>>FPP9CMaterialPP9CMaterial	2026-12-25	start-up code of a file
+0x801236B8	__sinit_DebugEventCounters.cpp	2026-12-25	file initialiser: named with the files (step 6)
+0x80124038	__sinit_GameProfiling.cpp	2026-12-25	file initialiser: named with the files (step 6)
+0x80125ACC	Add__Q29Rendering28CBufferedLineSegmentVertexesFfff5color	2026-12-25	the code does something else
+0x80127714	__dt__18CPerformanceGroupsFv	2026-12-25	read: not supported by the code
+0x801299F0	TestLoadedData__18CMemoryUnitManagerFPv	2026-12-25	read: not supported by the code
+0x80129B0C	Read__18CPerformanceStreamFR15CTextFileParser	2026-12-25	read: not supported by the code
+0x8012B560	NewSimpleParticles__21CParticleSystemMemoryFi	2026-12-25	the code does something else
+0x8012E2C8	Get__17CCompiledTextPartCFRdi	2026-12-25	not proved: neighbours, class or siblings do not fit
+0x8012E310	Get__17CCompiledTextPartCFRfi	2026-12-25	not proved: neighbours, class or siblings do not fit
+0x8012E358	Get__17CCompiledTextPartCFR7vector2i	2026-12-25	not proved: neighbours, class or siblings do not fit
+0x8012E3B4	Get__17CCompiledTextPartCFR7vector3i	2026-12-25	read: not supported by the code
+0x8012E46C	Get__17CCompiledTextPartCFR10quaternioni	2026-12-25	read: not supported by the code
+0x8012E6E4	__register_global_object	2026-12-25	read: not supported by the code
+0x80132AD8	SetPixelColor__8x_bitmapFii5colori	2026-12-25	read: not supported by the code
+0x80132CCC	Build32BitMipData__8x_bitmapFPUiiiPUiii	2026-12-25	read: not supported by the code
+0x80133EB8	FindBestColorInClut__F5colorP5colorP7vector3i	2026-12-25	read: not supported by the code
+0x801346F8	SetAllAlpha__8x_bitmapFi	2026-12-25	the code does something else
+0x80135428	mat_log2__Ff	2026-12-25	read: not supported by the code
+0x801368C0	InitBlock__FP11s_mem_blockiPUc	2026-12-25	start-up code of a file
+0x8013882C	x_TotalMemory__Fv	2026-12-25	read: not supported by the code
+0x8013ABF8	destroy_up__Q25x_std54vector<10_AsyncRead,Q25x_std23allocator<10_AsyncRead>>FP10_AsyncReadP10_AsyncRead	2026-12-25	small container function: element type or operation not proved
+0x8013AC24	destroy_up_n__Q25x_std54vector<10_AsyncRead,Q25x_std23allocator<10_AsyncRead>>FP10_AsyncReadUi	2026-12-25	small container function: element type or operation not proved
+0x8013B5DC	AAA_CategorySetModulatorValue	2026-12-25	the sources use this name already
+0x8013B630	AAA_CategoryGetModulatorValue	2026-12-25	the sources use this name already
+0x801439DC	SPUFindFirstFree__Fi	2026-12-25	read: not supported by the code
+0x80143AA4	PS2ShiftMask__FPUii	2026-12-25	read: not supported by the code
+0x80143B34	PS2_SendEEtoSPU__FPvPvUi	2026-12-25	the code does something else
+0x801474B0	ShutDown__11AudioDriverFv	2026-12-25	not proved: neighbours, class or siblings do not fit
+0x8014A50C	PlatformSetVoiceInterface__FP13AudioInstance	2026-12-25	not proved: neighbours, class or siblings do not fit
+0x8014C984	PlatformStreamReserve__Fi	2026-12-25	not proved: neighbours, class or siblings do not fit
+0x8014D598	PlatformCloseFile__FPv	2026-12-25	read: not supported by the code
+0x8014DB48	PS2InitSPUMemory__Fv	2026-12-25	read: not supported by the code
+0x8014DF40	PlatformStreamAllocateVoice__FPUi	2026-12-25	read: not supported by the code
+0x801555B4	PrepareLevelSelectionList__11CJinxedGameFRQ25x_std80vector<Q25CGame15CPrelistedLevel,Q25x_std36allocator<Q25CGame15CPrelistedLevel>>	2026-12-25	small container function: element type or operation not proved
+0x80157FA8	SetupCamera__12CJinxedLevelFv	2026-12-25	read: not supported by the code
+0x801582C0	destroy_up_n__Q25x_std46vector<7vector3,Q25x_std19allocator<7vector3>>FP7vector3Ui	2026-12-25	start-up code of a file
+0x801591F0	CreateWorldActor__6CLevelFRC14CActorTypeInfo	2026-12-25	read: not supported by the code
+0x801592F0	__ct__9CHudProxyFPCcPCcPCc	2026-12-25	read: not supported by the code
+0x8015971C	HandleFirstChanceGameInitialization__Fv	2026-12-25	read: not supported by the code
+0x80159E28	SetDataPath__5CGameFPCc	2026-12-25	read: not supported by the code
+0x8015AB44	x_deallocate_char__Q25x_std27allocator<P13CScreenSprite>FPvUi	2026-12-25	start-up code of a file
+0x8015ABE8	__ct__17CInventoryCounterFPCcPCc	2026-12-25	read: not supported by the code
+0x8015C578	ContentNaturalSize__7CWidgetCFi	2026-12-25	read: not supported by the code
+0x8016D960	JumpAdvance__13CPlayerObjectFR6CActorf	2026-12-25	read: not supported by the code
+0x8016EE08	Punch3AltChargeHoldAdvance__13CPlayerObjectFR6CActorf	2026-12-25	read: not supported by the code
+0x8016EF28	DashUppercutAdvance__13CPlayerObjectFR6CActorf	2026-12-25	read: not supported by the code
+0x80170358	WaterNormalLeapAdvance__13CPlayerObjectFR6CActorf	2026-12-25	read: not supported by the code
+0x80180470	HandleFlyModeJustStarted__13CPlayerObjectFff	2026-12-25	read: not supported by the code
+0x8019331C	DateMMDD__Fv	2026-12-25	read: not supported by the code
+0x801933F0	SetController__13CPlayerObjectFQ212CPs2Joystick6Number	2026-12-25	PS2 hardware class: the GameCube has its own
+0x801934FC	PitchPlayerUnderWater__13CPlayerObjectFff	2026-12-25	read: not supported by the code
+0x801936B4	CalculateDesiredHorizontalVelocity__13CPlayerObjectFv	2026-12-25	read: not supported by the code
+0x801936F4	LinkEventModeSetup__13CPlayerObjectFR6CActor	2026-12-25	read: not supported by the code
+0x8019393C	RunSetup__13CPlayerObjectFR6CActor	2026-12-25	read: not supported by the code
+0x80194080	PunchAttackExit__13CPlayerObjectFR6CActor	2026-12-25	read: not supported by the code
+0x80194194	FuryEndSetup__13CPlayerObjectFR6CActor	2026-12-25	read: not supported by the code
+0x80194348	PushExit__13CPlayerObjectFR6CActor	2026-12-25	read: not supported by the code
+0x801943E0	UppercutAdvance__13CPlayerObjectFR6CActorf	2026-12-25	read: not supported by the code
+0x80195150	KnockedBackLandAdvance__13CPlayerObjectFR6CActorf	2026-12-25	read: not supported by the code
+0x80195978	SoftLandingAdvance__13CPlayerObjectFR6CActorf	2026-12-25	read: not supported by the code
+0x80196640	PositionPlayerOnCliff__13CPlayerObjectFv	2026-12-25	read: not supported by the code
+0x80196688	RoomForPlayersBodyToHangFromLedge__13CPlayerObjectFv	2026-12-25	read: not supported by the code
+0x801966B8	PlaceHandsForClimbing__13CPlayerObjectFP6CActorRC10CCollision	2026-12-25	read: not supported by the code
+0x80196764	CanIgniteGauntlets__13CPlayerObjectCFv	2026-12-25	read: not supported by the code
+0x80196C74	RelativePointIsOutOfTheWater__13CPlayerObjectFRC7vector3	2026-12-25	read: not supported by the code
+0x80196DEC	DoWallJump__13CPlayerObjectFRC7vector3	2026-12-25	read: not supported by the code
+0x80197160	WallToSneakAgainst__13CPlayerObjectCF7vector3RC7vector3R10CCollision	2026-12-25	read: not supported by the code
+0x80197548	EnterLaughMode__Q26Bosses5CSumoFv	2026-12-25	read: not supported by the code
+0x8019938C	SlopeSlideExit__13CPlayerObjectFR6CActor	2026-12-25	read: not supported by the code
+0x80199978	__sinit_PlayerParms.cpp	2026-12-25	file initialiser: named with the files (step 6)
+0x80199DD8	EnterAttackMode__8CWhisperFv	2026-12-25	read: not supported by the code
+0x80199FBC	__ct__27CPlayerSlopeSlideParametersFv	2026-12-25	read: not supported by the code
+0x8019A790	NavigateToTarget__9CCreatureFv	2026-12-25	read: not supported by the code
+0x8019C9F8	IsPlayerDead__Q28MiniGame20CFallAwayGameRefereeCFP13CPlayerObject	2026-12-25	read: not supported by the code
+0x8019E1FC	HasActorFallenOutOfArena__Q28MiniGame17CRingsGameRefereeCFP6CActor	2026-12-25	read: not supported by the code
+0x8019E2FC	ClearRingsCollected__Q28MiniGame17CRingsGameRefereeFv	2026-12-25	read: not supported by the code
+0x8019EAC8	ResetHistoryToStartOfGame__Q28MiniGame17CRingsGameRefereeCFv	2026-12-25	read: not supported by the code
+0x801A0114	GetLowestActiveRank__Q28MiniGame17CRingsGameRefereeCFv	2026-12-25	read: not supported by the code
+0x801A04C4	KnockPlayerBack__Q28MiniGame16CMiniGameRefereeCFP13CPlayerObjectPC6CActori	2026-12-25	read: not supported by the code
+0x801A0C3C	SetMessage__13CTextIteratorFP6CActori	2026-12-25	read: not supported by the code
+0x801A0D74	__dt__Q25x_std68vector<P16CVexxTextMessage,Q25x_std30allocator<P16CVexxTextMessage>>Fv	2026-12-25	small container function: element type or operation not proved
+0x801AB980	HandleJoystickCameraControlAxes__13CJinxedCameraFff	2026-12-25	read: not supported by the code
+0x801ABF44	Set__11CGroundInfoFRC10CCollision	2026-12-25	read: not supported by the code
+0x801ACC84	Reset__57CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>Fv	2026-12-25	read: not supported by the code
+0x801ACCFC	deallocate__Q25x_std87allocator<Q257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatus>FPQ257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatusUi	2026-12-25	small container function: element type or operation not proved
+0x801ACD28	destroy_up__Q25x_std182vector<Q257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatus,Q25x_std87allocator<Q257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatus>>FPQ257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatusPQ257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatus	2026-12-25	start-up code of a file
+0x801ACD54	destroy_up_n__Q25x_std182vector<Q257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatus,Q25x_std87allocator<Q257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatus>>FPQ257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatusUi	2026-12-25	start-up code of a file
+0x801ADE40	__ct__21CCameraVectorBehaviorFPCcPCcPCc	2026-12-25	read: not supported by the code
+0x801B05A0	AdvanceUnrollMode__Q26Bosses6CMummyFf	2026-12-25	read: not supported by the code
+0x801B4138	ChangePerformerSettings__12CPerformanceFi	2026-12-25	read: not supported by the code
+0x801B41A4	AdvanceLaughMode__Q26Bosses5CSumoFf	2026-12-25	read: not supported by the code
+0x801B4898	Setup__Q26Bosses6CSumo1Fv	2026-12-25	read: not supported by the code
+0x801B4944	EnterModeAfterCollisionWithPlayer__Q26Bosses6CSumo1FR6CActor	2026-12-25	read: not supported by the code
+0x801B4B18	AdvanceThrowBigFireballMode__Q26Bosses12CNormalYabu2Ff	2026-12-25	read: not supported by the code
+0x801B5760	HandleHold__6CActorFv	2026-12-25	read: not supported by the code
+0x801BC018	__ct__Q26Bosses12CNormalYabu2FPCcPCcPCc	2026-12-25	not proved: neighbours, class or siblings do not fit
+0x801BD018	ParseProperty__13CShadowWraithFR15CTextFileParser	2026-12-25	read: not supported by the code
+0x801BE1F0	ParseProperty__12CShadowCreepFR15CTextFileParser	2026-12-25	read: not supported by the code
+0x801BF760	HandleSpawnedParticle__Q26Bosses12CMonsterYabuFR9CParticlePCc	2026-12-25	the code does something else
+0x801BFDE0	AdvanceAttackSlapMode__Q26Bosses12CMonsterYabuFf	2026-12-25	read: not supported by the code
+0x801C02D4	EnterSlapMissMode__Q26Bosses12CMonsterYabuFv	2026-12-25	read: not supported by the code
+0x801C0344	EnterFlankMode__9CBlastBugFv	2026-12-25	read: not supported by the code
+0x801C0B60	clear__Q25x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>Fv	2026-12-25	small container function: element type or operation not proved
+0x801C2228	HandleChangeInUpdateStatus__9CCreatureFi	2026-12-25	read: not supported by the code
+0x801C3840	__ct__Q36Bosses12CNormalYabu216CYabuBigFireballFPCcPCcPCc	2026-12-25	read: not supported by the code
+0x801C75D8	Navigate__4CRexFv	2026-12-25	read: not supported by the code
+0x801CC6C8	Render__Q26Bosses6CSumo1Fv	2026-12-25	read: not supported by the code
+0x801CCAB4	ParseProperty__Q29CCreature15CCreatureSensesFR15CTextFileParser	2026-12-25	the code does something else
+0x801CCEE4	Punch3AltChargeSetup__13CPlayerObjectFR6CActor	2026-12-25	read: not supported by the code
+0x801CD1BC	__ct__13CMiniGooBeastFPCcPCcPCc	2026-12-25	read: not supported by the code
+0x801CD28C	HandleEndOfSummonAttack__Q26Bosses12CNormalYabu1Fv	2026-12-25	read: not supported by the code
+0x801CF850	__dt__Q26Bosses10CBaseMummyFv	2026-12-25	read: not supported by the code
+0x801D0184	Update__7CModdaxFf	2026-12-25	read: not supported by the code
+0x801D2E80	__ct__12CShadowCreepFPCcPCcPCc	2026-12-25	read: not supported by the code
+0x801D6340	AdvanceApproachMode__6CKrunkFf	2026-12-25	not proved: neighbours, class or siblings do not fit
+0x801D76D8	__ct__Q29Rendering28CBufferedLineSegmentVertexesFv	2026-12-25	read: not supported by the code
+0x801D96C4	Pathfind__11CBaseVexxAIFRC7vector3	2026-12-25	read: not supported by the code
+0x801DA3B8	Setup__17CBaseShadowWraithFv	2026-12-25	start-up code of a file
+0x801DAFBC	AdvanceIdleSinkMode__12CShadowCreepFf	2026-12-25	read: not supported by the code
+0x801E0048	EnterStunnedOrNextBestMode__6CSliphFv	2026-12-25	read: not supported by the code
+0x801E1798	TurnOffCollisionWithPlayer__6CGhostFf	2026-12-25	start-up code of a file
+0x801E2198	BounceAndDamagePlayerOnCollision__8CSnickerCFv	2026-12-25	not proved: neighbours, class or siblings do not fit
+0x801E461C	Apply__18CMachineConnectionFv	2026-12-25	read: not supported by the code
+0x801E4CEC	Has__19CActorList<6CActor>FPC6CActor	2026-12-25	small container function: element type or operation not proved
+0x801E4D70	__ct__18CPlayerLineMonitorFPCcPCcPCc	2026-12-25	the code does something else
+0x801E66EC	__ct__6CWingsFPCcPCcPCc	2026-12-25	start-up code of a file
+0x801E6D20	Initialize__17CDialogBackgroundFv	2026-12-25	read: not supported by the code
+0x801E6D8C	__dt__17CDialogBackgroundFv	2026-12-25	read: not supported by the code
+0x801E80F0	LevelIsCandidate__14CAutomatedTestCFPCc	2026-12-25	read: not supported by the code
+0x801E96EC	__ct__12CShardPickupFPCcPCcPCc	2026-12-25	start-up code of a file
+0x801EB8FC	__ct__21CJoystickSpinDetectorFv	2026-12-25	start-up code of a file
+0x801F6988	PS2_VRAM_SetRawModeOff__Fv	2026-12-25	read: not supported by the code
+0x801F7BA0	AddTriangle__21CParticleRenderHelperFR7vector3R7vector3R7vector3R5colorR7vector2R7vector2R7vector2	2026-12-25	read: not supported by the code
+0x801F88FC	Load__21CAmbientVolumeManagerFPCcP6CLevel	2026-12-25	read: not supported by the code
+0x801F9028	Load__19CStaticMeshResourceFP3IffiSc	2026-12-25	read: not supported by the code
+0x801F9740	Load__15CPS2RenderStageFR3IffiiPCi9mesh_type	2026-12-25	read: not supported by the code
+0x80200D58	PS2_ApplyDisplayChanges__Fi	2026-12-25	read: not supported by the code
+0x80208640	SetRenderStageAvgPixelSizes__12CPS2MaterialFv	2026-12-25	read: not supported by the code
+0x8020D2B8	destroy_up_n__Q25x_std106vector<PQ217CSimpleAnimations14CAnimationInfo,Q25x_std49allocator<PQ217CSimpleAnimations14CAnimationInfo>>FPPQ217CSimpleAnimations14CAnimationInfoUi	2026-12-25	start-up code of a file
+0x8020E638	CollideVertex__14CWaterMeshBaseCFRQ212Intersection8CContactRC7vector3RC7vector3f	2026-12-25	read: not supported by the code
+0x8020E750	Update__14CWaterMeshBaseFfPfPf	2026-12-25	read: not supported by the code
+0x8020F4F4	AddActorToKeepInView__25CFreeFollowCameraBehaviorFP6CActoriii	2026-12-25	the code does something else
+0x80214F74	Load__19CPS2MaterialManagerFR3IffP13CMaterialListPCQ25x_std7stringsP13CMeshResource9mesh_typePQ25x_std56vector<P10CAnimTimer,Q25x_std24allocator<P10CAnimTimer>>	2026-12-25	the code does something else
+0x80215298	CelebrateHeartSetup__13CPlayerObjectFR6CActor	2026-12-25	read: not supported by the code
+0x80215364	SetDistanceBelowToBeginVerticalBlendSpeedRampUp__25CFreeFollowCameraBehaviorFf	2026-12-25	read: not supported by the code
+0x80215418	FocusActorLanded__25CFreeFollowCameraBehaviorFv	2026-12-25	read: not supported by the code
+0x80219124	RemoveBasicActor__6CLevelFP6CActor	2026-12-25	read: not supported by the code
+0x802230E4	size__Q25x_std44list<7TF_FILE,Q25x_std19allocator<7TF_FILE>>CFv	2026-12-25	the code does something else
+0x802230F0	x_free__FPv	2026-12-25	read: not supported by the code
+0x802239A4	__ct__8CHistoryFiPCcs	2026-12-25	read: not supported by the code
+0x80223C08	GetItemDefaultValue__8CHistoryCFi	2026-12-25	the code does something else
+0x802256C0	SetRingClosestToPlayer__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjectP6CActor	2026-12-25	the code does something else
+0x80225DFC	HealthInHistory__13CPlayerObjectCFv	2026-12-25	read: not supported by the code
+0x80226AA8	__as__17safe_ptr<6CActor>FP6CActor	2026-12-25	the code does something else
+0x80228648	push_back__Q25x_std84vector<25CReferenceCountedResource,Q25x_std38allocator<25CReferenceCountedResource>>FRC25CReferenceCountedResource	2026-12-25	small container function: element type or operation not proved
+0x80228798	ReserveResource__40TResourceManager<Q25Morph12CMorphStream>FPCc	2026-12-25	small container function: element type or operation not proved
+0x80229300	ReserveResource__27TResourceManager<8x_bitmap>FPCc	2026-12-25	small container function: element type or operation not proved
+0x8022A0DC	__destroy_new_array	2026-12-25	the code does something else
+0x8022B8E0	SetColor__4CFogF5color	2026-12-25	read: not supported by the code
+0x8022DF38	deallocate__Q25x_std25allocator<P11CBaseShader>FPP11CBaseShaderUi	2026-12-25	small container function: element type or operation not proved
+0x8022F6F8	AddNode__8CNavDataFP8CNavNode	2026-12-25	read: not supported by the code
+0x8022FFB0	__dt__17CPerformanceGroupFv	2026-12-25	read: not supported by the code
+0x802305F8	clear__Q25x_std70vector<P17CPerformanceGroup,Q25x_std31allocator<P17CPerformanceGroup>>Fv	2026-12-25	small container function: element type or operation not proved
+0x8023144C	AddGroup__11CTextGroupsFPCc	2026-12-25	read: not supported by the code
+0x80233EA8	__dt__Q213x_std_private50x_rb_node<Q25x_std29pair<C11CStringHash,7CEffect>>Fv	2026-12-25	small container function: element type or operation not proved
+0x80234780	__ct__Q213x_std_private233x_tree<11CStringHash,Q25x_std31pair<C11CStringHash,P8CPartDef>,Q35x_std91map<11CStringHash,P8CPartDef,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>5x_Kfn,Q25x_std19less<11CStringHash>,Q25x_std21allocator<P8CPartDef>>FRCQ25x_std19less<11CStringHash>RCQ25x_std21allocator<P8CPartDef>	2026-12-25	small container function: element type or operation not proved
+0x80237904	erase__Q25x_std110vector<Q220CRenderParticleTable14IndexTableType,Q25x_std51allocator<Q220CRenderParticleTable14IndexTableType>>FUiUi	2026-12-25	small container function: element type or operation not proved
+0x80238F38	AddSwooshDefinition__14CSwooshManagerFv	2026-12-25	read: not supported by the code
+0x802392B4	front__Q25x_std68list<P17CSwooshDefinition,Q25x_std31allocator<P17CSwooshDefinition>>Fv	2026-12-25	small container function: element type or operation not proved
+0x8023BEDC	__ct__12MorphPtr<Uc>Fv	2026-12-25	not proved: neighbours, class or siblings do not fit
+0x8023BEE8	__ct__11MorphPtr<i>Fv	2026-12-25	read: not supported by the code
+0x8023E158	reserve__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>FUi	2026-12-25	small container function: element type or operation not proved
+0x8023EDA0	clear__Q25x_std66vector<16CRechargingCause,Q25x_std29allocator<16CRechargingCause>>Fv	2026-12-25	small container function: element type or operation not proved
+0x8023EEE4	Actor__20CActorList<7CRegion>FRCQ35x_std66list<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>8iterator	2026-12-25	our source names another class
+0x8023F1C8	erase__Q25x_std72vector<P18CMachineConnection,Q25x_std32allocator<P18CMachineConnection>>FUiUi	2026-12-25	the code does something else
+0x8023F274	erase__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>FUiUi	2026-12-25	small container function: element type or operation not proved
+0x8023F99C	__ct__13CActorGridSetFv	2026-12-25	read: not supported by the code
+0x802418D8	__dt__Q214CActorTypeInfo16CModeInformationFv	2026-12-25	the code does something else
+0x80241944	pop_back__Q25x_std66vector<P15CAnimationLinks,Q25x_std29allocator<P15CAnimationLinks>>Fv	2026-12-25	small container function: element type or operation not proved
+0x80241954	__ct__Q25x_std72vector<19CAnimationVariation,Q25x_std32allocator<19CAnimationVariation>>FRCQ25x_std32allocator<19CAnimationVariation>	2026-12-25	small container function: element type or operation not proved
+0x80241964	__dt__Q25x_std110vector<Q314CActorTypeInfo11CTransition8CBlendTo,Q25x_std51allocator<Q314CActorTypeInfo11CTransition8CBlendTo>>Fv	2026-12-25	small container function: element type or operation not proved
+0x802419F0	pop_back__Q25x_std104vector<PQ214CActorTypeInfo16CModeInformation,Q25x_std48allocator<PQ214CActorTypeInfo16CModeInformation>>Fv	2026-12-25	small container function: element type or operation not proved
+0x80241A00	pop_back__Q25x_std94vector<PQ214CActorTypeInfo11CTransition,Q25x_std43allocator<PQ214CActorTypeInfo11CTransition>>Fv	2026-12-25	small container function: element type or operation not proved
+0x8024342C	__ct__Q210CLightning7CBranchFv	2026-12-25	read: not supported by the code
+0x802438DC	GetAttachedPortal__7CPortalCFv	2026-12-25	read: not supported by the code
+0x8024397C	clear__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>Fv	2026-12-25	small container function: element type or operation not proved
+0x80243AEC	insert__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FUiUiRC10SortObject	2026-12-25	small container function: element type or operation not proved
+0x80243C80	reserve__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FUi	2026-12-25	small container function: element type or operation not proved
+0x80243D6C	erase__Q25x_std48vector<P7CPortal,Q25x_std20allocator<P7CPortal>>FUiUi	2026-12-25	small container function: element type or operation not proved
+0x802442F8	pop_back__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>Fv	2026-12-25	small container function: element type or operation not proved
+0x80244584	erase__Q25x_std54vector<10SortObject,Q25x_std23allocator<10SortObject>>FUiUi	2026-12-25	small container function: element type or operation not proved
+0x80244F94	end__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>Fv	2026-12-25	small container function: element type or operation not proved
+0x80244FF0	__dt__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>Fv	2026-12-25	small container function: element type or operation not proved
+0x80245D2C	__ct__Q25CMesh11CAnimationsFv	2026-12-25	read: not supported by the code
+0x80246160	AllAnimationsLoaded__Q25CMesh11CAnimationsFv	2026-12-25	read: not supported by the code
+0x802471E0	__ct__13CPathFollowerFv	2026-12-25	read: not supported by the code
+0x80247928	DetachChildren__37COneWayOctree<20CCollisionOctreeNode>Fv	2026-12-25	the code does something else
+0x80247F00	reserve__Q25x_std34vector<Uc,Q25x_std13allocator<Uc>>FUi	2026-12-25	small container function: element type or operation not proved
+0x80248EF4	Clear__13CMaterialListFv	2026-12-25	read: not supported by the code
+0x80249118	Clear__18CPerformanceGroupsFv	2026-12-25	read: not supported by the code
+0x8024ADB8	end__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>Fv	2026-12-25	small container function: element type or operation not proved
+0x8024AEFC	end__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>CFv	2026-12-25	small container function: element type or operation not proved
+0x8024EE1C	Substitute__FPcPCcPCc	2026-12-25	read: not supported by the code
+0x80250DE0	Reset__68CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>Fv	2026-12-25	read: not supported by the code
+0x802519C4	erase__Q25x_std104vector<Q213CPlayerObject18PendingButtonPress,Q25x_std48allocator<Q213CPlayerObject18PendingButtonPress>>FUiUi	2026-12-25	small container function: element type or operation not proved
+0x80252178	clear__Q25x_std92vector<Q214CRecentVictims11CVictimInfo,Q25x_std42allocator<Q214CRecentVictims11CVictimInfo>>Fv	2026-12-25	small container function: element type or operation not proved
+0x802522E0	Update__13CVexxCinemaAIFf	2026-12-25	read: not supported by the code
+0x80254C58	__ct__Q26Bosses9CBaseYabuFPCcPCcPCc	2026-12-25	not proved: neighbours, class or siblings do not fit
+0x80255D44	__dt__Q25CMesh11CAnimationsFv	2026-12-25	read: not supported by the code

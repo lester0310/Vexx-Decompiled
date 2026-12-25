@@ -1,5 +1,5 @@
 extern "C" {
-void fn_800D5944(void*, int);
+void PlayAnyModeAnimationFrom__6CActorFi(void*, int);
 
 static inline void CallVirtual260(void* self, int arg) {
     char* vtable = *(char**)((char*)self + 0x260);
@@ -35,7 +35,7 @@ void fn_8017306C(void* self) {
 
     if (*(int*)(p + 0xA3C) != r9) {
         *(int*)(p + 0xA3C) = r9;
-        fn_800D5944(self, r9);
+        PlayAnyModeAnimationFrom__6CActorFi(self, r9);
     }
 
     if (*(int*)(p + 0xA34) != 0 || *(int*)(p + 0x84C) == 0) {

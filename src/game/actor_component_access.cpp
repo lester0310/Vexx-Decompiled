@@ -112,18 +112,18 @@ void* fn_800D23E8(ActorData* self) {
     return self->specialties;
 }
 
-int fn_800D2424(const ActorData* self) {
+int JoystickIsActive__6CActorCFv(const ActorData* self) {
     const JoystickState* state = self->state;
     int result = 0;
     if (state->active && !state->multiple) result = !state->inUse;
     return result;
 }
 
-int fn_800D2454(const ActorData* self) {
+int JoysticksAreActive__6CActorCFv(const ActorData* self) {
     return self->state->active && self->state->multiple;
 }
 
-int fn_800D247C(const ActorData* self) {
+int InUseJoysticksAreActive__6CActorCFv(const ActorData* self) {
     return self->state->active && self->state->inUse;
 }
 
@@ -132,7 +132,7 @@ int GroundInfoIsActive__6CActorCFv(const ActorData* self) {
     return *reinterpret_cast<const int*>(ground + 4);
 }
 
-int fn_800D24B4(const ActorData* self) {
+int LastJoystickId__6CActorCFv(const ActorData* self) {
     if (self->state) return self->state->lastId;
     return 8;
 }

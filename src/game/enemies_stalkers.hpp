@@ -84,7 +84,7 @@ void HandleHey__6CActorFR6CActorP6CActorPCcf(Creature*, Creature*, Creature*, co
 void End__6CActorFv(ActorBase*);
 void AddCounters__6CActorFi(Creature*, int);
 void RefreshCollisionGeometry__6CActorFv(Creature*);
-int fn_800D4CFC(Creature*);
+int DrivenMachinePartCount__6CActorCFv(Creature*);
 void RemoveDrivenMachinePart__6CActorFP6CActor(Creature*, Creature*);
 void fn_800D62F0(Creature*, int bone);
 int fn_801C5EF8(Creature*);

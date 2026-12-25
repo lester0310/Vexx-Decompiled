@@ -36,7 +36,7 @@ void fn_80237330(x_std::vector<IndexEntry>* self, unsigned int count);
 void __as__11CStringHashFPCc(StringHash* self, const char* text);
 GeometryIterator fn_802363E4(void* self, const StringHash& key);
 GeometryIterator fn_80236290(void* self);
-void fn_80042504(CGame* self, unsigned int flags);
+void SetGlobalRenderFlags__5CGameFUi(CGame* self, unsigned int flags);
 void ENG_SetGlobalAlpha__Ff(float alpha);
 void __builtin_delete(void* memory);
 void __dt__8CPosTypeFv(void* memory);
@@ -51,7 +51,7 @@ SortEntry* SearchForAlternateHashPosition(CRenderParticleTable* self, SortEntry*
 
 int fn_800A57A8(const void* left, const void* right);
 void FreeSortArray__20CRenderParticleTableFv(CRenderParticleTable* self);
-void fn_800A56AC(CRenderParticleTable* self, int count);
+void CreateSortArray__20CRenderParticleTableFi(CRenderParticleTable* self, int count);
 
 // Clear
 void Clear__20CRenderParticleTableFv(CRenderParticleTable* self) {
@@ -279,7 +279,7 @@ void Render3DDisplay__20CRenderParticleTableFR15CRenderParticleP9CGeometry(CRend
     float globalAlpha = _g_Game->alpha;
     float alpha = entry.rgba[3] == 255 ? 1.0f : static_cast<float>(entry.rgba[3]) * (1.0f / 255.0f);
     bool tinted = entry.rgba[0] != 255 || entry.rgba[1] != 255 || entry.rgba[2] != 255;
-    fn_80042504(_g_Game, 0x3000);
+    SetGlobalRenderFlags__5CGameFUi(_g_Game, 0x3000);
     if (alpha != 1.0f) {
         float mixed = alpha * globalAlpha;
         _g_Game->alpha = mixed;
@@ -293,7 +293,7 @@ void Render3DDisplay__20CRenderParticleTableFR15CRenderParticleP9CGeometry(CRend
     VirtualSlot& slot = geometry->table->slots[4];
     reinterpret_cast<void (*)(void*, Matrix4&, float)>(slot.function)(
         reinterpret_cast<char*>(geometry) + slot.adjust, entry.matrix, 0.0f);
-    fn_80042504(_g_Game, flags);
+    SetGlobalRenderFlags__5CGameFUi(_g_Game, flags);
     if (alpha != 1.0f) {
         _g_Game->alpha = globalAlpha;
         ENG_SetGlobalAlpha__Ff(globalAlpha);
@@ -333,7 +333,7 @@ void Initialise__20CRenderParticleTableFP15CParticleSystemi(CRenderParticleTable
     fn_802372A8(&self->entries, count, blank);
     fn_80237330(&self->index, 128);
     FreeSortArray__20CRenderParticleTableFv(self);
-    fn_800A56AC(self, count);
+    CreateSortArray__20CRenderParticleTableFi(self, count);
     self->system = system;
     self->scale = -1.0f;
 }
@@ -347,7 +347,7 @@ void FreeSortArray__20CRenderParticleTableFv(CRenderParticleTable* self) {
 }
 
 // CreateSortArray
-void fn_800A56AC(CRenderParticleTable* self, int count) {
+void CreateSortArray__20CRenderParticleTableFi(CRenderParticleTable* self, int count) {
     int size = count * sizeof(SortEntry);
     SortEntry* items = static_cast<SortEntry*>(fn_801386E4(size, lbl_80265A98, 0));
     self->sortArray = items;

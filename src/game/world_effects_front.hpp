@@ -457,7 +457,7 @@ extern struct RibbonSource* lbl_8031ED70;
 void sym_CMeshResource___ct(Argument0_fn_801FA5A4*);
 void ENG_SetAlphaBlendEnable__Fi(int);
 void sym_dl__19CGameClassAllocatorPv(void*);
-int fn_8000630C(...);
+int ENG_GetRenderTarget__Fv(...);
 void fn_8002A8BC();
 void fn_8002E9CC(int, int, int, int);
 void __ct__25CSuckHoleFullscreenEffectFff(Argument0_fn_801F47F0*, float);
@@ -467,12 +467,12 @@ void __dt__7CPortalFv(Enemy*, int);
 void __ct__7CPortalFPCcPCcPCcP14CPortalManager(Result___nw__FUi*, int, int, int, int);
 void fn_800E73B8(int, int, int);
 void fn_800E7514(Argument0_fn_801F7768_140*, int, int);
-int fn_800E7B78(int);
+int GetWorldDepth__14CPortalManagerFv(int);
 void RenderCrossPortalActors__14CPortalManagerFv(int);
 void __ct__20CPortalManagerHelperFP14CPortalManagerP6CLevel(Argument0_fn_801F7660*, int, int);
 void __dt__20CPortalManagerHelperFv(Argument0_fn_801F76AC*, int);
 void __dt__5CMeshFv(Argument0_fn_801FA7FC*, int);
-void fn_800FBBE4(void*, int);
+void __dt__13CMeshResourceFv(void*, int);
 int __ct__28CSuckHoleFullscreenEffectPS2Fff(Argument0_fn_801F47F0*, float, float);
 int fn_801F5804(Argument0_fn_801F5804*);
 int fn_801F5930(Result___nw__FUi*);
@@ -590,7 +590,7 @@ public:
             Delete();
     }
     void Delete() __asm__("Delete__Q25x_std6stringFv");
-    string& format(const char* text, ...) __asm__("fn_80015884");
+    string& format(const char* text, ...) __asm__("x_format__Q25x_std6stringFPCce");
     string Left(int count) const __asm__("fn_8001542C");
     string Right(int count) const __asm__("fn_80015648");
     const char* c_str() const { return data; }
@@ -1345,8 +1345,8 @@ void fn_80243FC8(struct SortObjects*, int);
 void fn_80244464(struct SortObjects*, const struct SortObject&);
 void fn_80244404(struct SortObjects*);
 void fn_800E6FFC(void*, struct SortObjects&);
-void fn_800E7B84(int);
-void fn_800E7B98(int);
+void IncrementWorldDepth__14CPortalManagerFv(int);
+void DecrementWorldDepth__14CPortalManagerFv(int);
 int fn_800E75C4(SceneActor*);
 int fn_800E7664(SceneActor*);
 int fn_800E3998(SceneActor*, SceneActor*);
@@ -1409,7 +1409,7 @@ void DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(MaterialManagerB
 void DeferredEnd__16CMaterialManagerFv(MaterialManagerBase*);
 void fn_801FF7B8(MaterialManagerBase*, const WorldMatrix&, WorldMatrix&);
 int fn_800F3FD4(void*, const WorldMatrix&);
-void fn_800F3EC0(void*, void*, int, int, int, float);
+void AddAlphaTris__13CAlphaManagerFP8AlphaTriiiif(void*, void*, int, int, int, float);
 void fn_802088D4(const WorldMatrix&, Vector3&, Vector3&);
 int BBoxInView__4viewFRC7vector3RC7vector3(const void*, const Vector3&, const Vector3&);
 void GetXFOV__C4viewRf(const view*, float&);
@@ -1609,7 +1609,7 @@ inline void RenderSubset(StaticMeshResource* self, MeshSubset* subset) {
     MeshMaterials& materials = self->materials;
     if (subset && subset->hidden >= 0) {
         int material = materials.GetMaterial(subset->materialIndex);
-        fn_800F3EC0(lbl_8030A0B4, subset->triangles, self->shadow, subset->numTriangles, material, _g_Game->time);
+        AddAlphaTris__13CAlphaManagerFP8AlphaTriiiif(lbl_8030A0B4, subset->triangles, self->shadow, subset->numTriangles, material, _g_Game->time);
     }
 }
 

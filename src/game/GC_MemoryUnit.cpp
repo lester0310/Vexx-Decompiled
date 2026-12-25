@@ -42,7 +42,7 @@ int MEMORY_UNIT_Create__FPc(char *appName)
 }
 
 // 0x80009FAC
-int fn_80009FAC(char *filename)
+int MEMORY_UNIT_Initialize__FPc(char *filename)
 {
     if (fn_8000868C(_gpGCNMemoryUnitManager, filename)) {
         return 1;

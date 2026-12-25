@@ -167,7 +167,7 @@ extern CPostProcessing* _s_pPostProcessing__15CPostProcessing;
 
 extern "C" {
 CPostProcessing* fn_8007B94C(CPostProcessing* self);
-void fn_8007BE44(CPostProcessing* self, int flags);
+void __dt__15CPostProcessingFv(CPostProcessing* self, int flags);
 void RemoveFullscreenEffect__15CPostProcessingFPQ215CPostProcessing17CFullscreenEffect(CPostProcessing* self, CFullscreenEffect* effect);
 }
 

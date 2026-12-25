@@ -110,7 +110,7 @@ void fn_8000CF6C(x_bitmap*, s32 stage, xbool textureOnly);                      
 void fn_8000D0A8(void);                                                           // VRAM_Init
 void fn_8000D124(void);                                                           // VRAM_Kill
 void fn_8000D15C(x_bitmap*);                                                      // VRAM_Register
-void fn_8000D198(x_bitmap*);                                                      // VRAM_UnRegister
+void VRAM_UnRegister__FR8x_bitmap(x_bitmap*);                                                      // VRAM_UnRegister
 void fn_8000D1D4(x_bitmap*);                                                      // VRAM_Activate
 void fn_8000D1FC(x_bitmap*, s32 stage);                                           // VRAM_Activate, with a stage
 void fn_8000D220(x_bitmap*, s32 stage);                                           // VRAM_Activate, texture only
@@ -301,7 +301,7 @@ void fn_8000D15C(x_bitmap* pBitmap)
 }
 
 // 0x8000D198
-void fn_8000D198(x_bitmap* pBitmap)
+void VRAM_UnRegister__FR8x_bitmap(x_bitmap* pBitmap)
 {
     s32 id = pBitmap->m_VRAMID;
     if (id == -1)

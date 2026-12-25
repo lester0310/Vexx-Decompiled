@@ -15,7 +15,7 @@ int fn_801F30DC(Argument0_fn_801F30DC* argument0) {
     __ct__27CRadialBlurFullscreenEffectFv(argument0);
     argument0->field32 = reinterpret_cast<int>(&lbl_802D1688);
     x_printf__FPCce(lbl_80287E08);
-    argument0->field40 = fn_8000630C();
+    argument0->field40 = ENG_GetRenderTarget__Fv();
     if (lbl_802A7E40 == 0) {
         fn_801F6D08();
     }

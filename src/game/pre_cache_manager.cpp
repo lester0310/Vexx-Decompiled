@@ -21,7 +21,7 @@ void Free(void* memory) __asm__("__dt__8CPosTypeFv");
 extern const unsigned int npos__Q25x_std6string;
 
 namespace x_std {
-string operator+(const string& left, const char* right) __asm__("fn_80015938");
+string operator+(const string& left, const char* right) __asm__("__pl__5x_stdFRCQ25x_std6stringPCc");
 inline bool operator==(const string& a, const string& b) { return a.size() == b.size() && a.compare(b) == 0; }
 
 template <class T> class allocator {

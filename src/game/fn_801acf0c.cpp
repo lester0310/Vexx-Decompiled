@@ -9,7 +9,7 @@ extern "C" {
 extern const float lbl_802810A8;
 extern const float lbl_802810AC;
 int safe_list_size(const void *list);
-char *fn_80116DA4(char *self);
+char *Camera__15CCameraBehaviorCFv(char *self);
 void AABBAroundActorsToKeepInView__23CMiniGameCameraBehaviorFR7vector3R7vector3(char *self, struct Vec3 *a, struct Vec3 *b);
 struct Vec3 LinearVector3Blend__FRC7vector3RC7vector3fi(char *current, const struct Vec3 *target, int mode, float rate);
 inline struct Vec3 inline_fn(char *arg0)
@@ -21,7 +21,7 @@ void fn_801ACF0C(char *self)
 {
   if (safe_list_size(self + 0x2F8) == 0)
   {
-    char *p = fn_80116DA4(self);
+    char *p = Camera__15CCameraBehaviorCFv(self);
     struct Vec3 tmp = inline_fn(p);
     *((struct Vec3 *) (self + 0x30C)) = tmp;
   }

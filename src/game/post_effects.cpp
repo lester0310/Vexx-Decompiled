@@ -75,7 +75,7 @@ void CPostEffects::DeleteAllEffects() {
 
 extern "C" {
 // 0x8007B568: DeleteAllEffectsExcept
-void fn_8007B568(CPostEffects* self, CFullscreenEffect* kept) {
+void DeleteAllEffectsExcept__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(CPostEffects* self, CFullscreenEffect* kept) {
     CFullscreenEffect** item = self->effects.begin();
     while (item != self->effects.end()) {
         CFullscreenEffect* effect = *item;

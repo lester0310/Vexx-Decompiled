@@ -2,7 +2,7 @@
 extern "C" {
 extern const float lbl_80267CBC;
 
-float fn_800D6A94(const char* self) {
+float Alpha__6CActorCFv(const char* self) {
     const char* pDraw = *(const char**)(self + 0x1E4);
     if (pDraw != 0)
         return *(const float*)(pDraw + 4);

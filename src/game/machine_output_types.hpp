@@ -61,10 +61,10 @@ struct CActorSpecialties {
 
 class CSounds {
 public:
-    float GetVolume(int sound) const __asm__("fn_80081A88");
-    float GetPitch(int sound) const __asm__("fn_80081B44");
-    int ChangeVolume(int sound, float volume, float time, int) __asm__("fn_800817C0");
-    int ChangePitch(int sound, float pitch, float time, int) __asm__("fn_80081A08");
+    float GetVolume(int sound) const __asm__("GetVolume__7CSoundsCFi");
+    float GetPitch(int sound) const __asm__("GetPitch__7CSoundsCFi");
+    int ChangeVolume(int sound, float volume, float time, int) __asm__("ChangeVolume__7CSoundsFifif");
+    int ChangePitch(int sound, float pitch, float time, int) __asm__("ChangePitch__7CSoundsFifif");
 };
 
 class CFog {
@@ -217,34 +217,34 @@ public:
     vector3 LocalDirection(const vector3& direction) const __asm__("LocalDirection__6CActorCFRC7vector3");
     vector3 WorldDirection(const vector3& direction) const __asm__("WorldDirection__6CActorCFRC7vector3");
     void GetHotPoint(int number, matrix4& matrix) const __asm__("GetHotPoint__6CActorCFiR7matrix4");
-    quaternion NetRotation() const __asm__("fn_800D0E24");
+    quaternion NetRotation() const __asm__("NetRotation__6CActorCFv");
     void SetRotation(const quaternion& rotation) __asm__("SetRotation__6CActorFRC10quaternion");
-    void TurnTo(const quaternion& rotation) __asm__("fn_800D1634");
+    void TurnTo(const quaternion& rotation) __asm__("TurnTo__6CActorFRC10quaternion");
     void Move(CCollisionSubspace& space) __asm__("Move__6CActorFR18CCollisionSubspace");
     int Move(const vector3& step, CCollision& collision, CCollisionResponse& response, CCollisionSubspace* space)
         __asm__("Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace");
     int Move(const vector3& step, CCollisionSubspace* space, int isRelative) __asm__("Move__6CActorFRC7vector3P18CCollisionSubspacei");
     vector3 UnscaledLocalPosition(const vector3& position) const __asm__("UnscaledLocalPosition__6CActorCFRC7vector3");
     CActor* DrivingMachinePart() const __asm__("DrivingMachinePart__6CActorCFv");
-    void SetDrivingMachinePart(CActor* actor) __asm__("fn_800CD5C8");
+    void SetDrivingMachinePart(CActor* actor) __asm__("SetDrivingMachinePart__6CActorFP6CActor");
     void AddDrivenMachinePart(CMachineConnection* connection) __asm__("AddDrivenMachinePart__6CActorFP18CMachineConnection");
     void AddChannelConnection(CMachineConnection* connection) __asm__("AddChannelConnection__6CActorFP18CMachineConnection");
     CMachineConnection* FindMachineConnection(CActor* actor) const __asm__("FindMachineConnection__6CActorCFP6CActor");
-    int JoystickIsActive() const __asm__("fn_800D2424");
-    const CJoystick* Joystick() const __asm__("fn_800D5F80");
+    int JoystickIsActive() const __asm__("JoystickIsActive__6CActorCFv");
+    const CJoystick* Joystick() const __asm__("Joystick__6CActorCFv");
     vector3 XAxisInWorld() const __asm__("XAxisInWorld__6CActorCFv");
     vector3 YAxisInWorld() const __asm__("YAxisInWorld__6CActorCFv");
     vector3 ZAxisInWorld() const __asm__("ZAxisInWorld__6CActorCFv");
     void AddPhysics() __asm__("AddPhysics__6CActorFv");
     float AnimationMultiplier() const __asm__("AnimationMultiplier__6CActorCFv");
     void SetAnimationMultiplier(float multiplier, int);
-    float Alpha() const __asm__("fn_800D6A94");
-    void SetAlpha(float alpha) __asm__("fn_800D6AB4");
+    float Alpha() const __asm__("Alpha__6CActorCFv");
+    void SetAlpha(float alpha) __asm__("SetAlpha__6CActorFf");
     void SetHealth(float health, int, int) __asm__("SetHealth__6CActorFfii");
     void SetScale(const vector3& scale) __asm__("SetScale__6CActorFRC7vector3");
-    void SetScale(float x, float y, float z) __asm__("fn_800D2FEC");
-    void SetMovementTowards(const vector3& position) __asm__("fn_800D12E8");
-    void TurnTo(const radian3& angles) __asm__("fn_800D1444");
+    void SetScale(float x, float y, float z) __asm__("SetScale__6CActorFfff");
+    void SetMovementTowards(const vector3& position) __asm__("SetMovementTowards__6CActorFRC7vector3");
+    void TurnTo(const radian3& angles) __asm__("TurnTo__6CActorFRC7radian3");
     const vector3& VelocityOutOfLine() const __asm__("fn_800D22FC");
     CActorSpecialties& Specialties() __asm__("fn_800D23E8");
     static const vector3 m_ZeroVector __asm__("m_ZeroVector__6CActor");

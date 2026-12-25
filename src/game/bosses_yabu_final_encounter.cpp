@@ -641,7 +641,7 @@ void SetPosition__6CActorFRC7vector3(Enemy*, const Vector&);
 void* __nw__FUi(unsigned int);
 Enemy* fn_801DB47C(void*, int, int, int);
 void __ct__17safe_ptr_6CActor_FP6CActor(void*, int);
-float fn_800D6A94(Enemy*);
+float Alpha__6CActorCFv(Enemy*);
 void AdvanceAttackMode__17CBaseShadowWraithFf(Enemy*, float);
 int sym_empty_safe_ptr_list(void*);
 void fn_8019BF50(void*, void*);
@@ -1037,7 +1037,7 @@ void AdvanceApproachMode__Q36Bosses12CNormalYabu118CYabuShadowWraith2Ff(Enemy* s
 
 void AdvanceAttackMode__Q36Bosses12CNormalYabu118CYabuShadowWraith2Ff(Enemy* self, float seconds) {
     const float limit = 0.05f;
-    if (fn_800D6A94(self) < limit)
+    if (Alpha__6CActorCFv(self) < limit)
         self->Slot55();
     else
         AdvanceAttackMode__17CBaseShadowWraithFf(self, seconds);

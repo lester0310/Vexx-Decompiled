@@ -10,7 +10,7 @@ extern "C" {
 void AdvancePatrolMode__6CGhostFf(Creature* self) {
     const float shortest = 0.0001f;
     fn_801CF960(self);
-    fn_800D6AB4(self, 0.0f);
+    SetAlpha__6CActorFf(self, 0.0f);
     Creature* target = Player__6CLevelCFi(self->level, 0);
     if (self->countdown.expired != 0 && !(self->value1308 > 0.0f) && target->InvulnerableTime() < shortest) {
         if (IsOutsidePatrolRange__9CCreatureCFRC7vector3(self, self->position))

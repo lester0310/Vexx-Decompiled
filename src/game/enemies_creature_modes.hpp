@@ -53,7 +53,7 @@ void EndFollowingParticles__6CActorFv(Creature*);
 void SetPosition__6CActorFRC7vector3(Creature*, const Vec3&);
 void SetHealth__6CActorFfii(Creature*, int, int, float);
 float fn_800D55A0(const ActorBase*, const Vec3&);
-void fn_800D6AB4(Creature*, float);
+void SetAlpha__6CActorFf(Creature*, float);
 CreatureTable* fn_801C3840(CreatureTable*, int, int, int);
 void __dt__9CCreatureFv(CreatureTable*);
 void Update__9CCreatureFf(Creature*, float);

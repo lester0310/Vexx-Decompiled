@@ -148,7 +148,7 @@ extern "C" {
     extern SpriteGame* sprite_game __asm__("_g_Game");
     extern SpriteManager* sprite_materials __asm__("_g_pMaterialManager");
     extern void* Refresh__6CActorCFv(void*);
-    extern int CameraCount(void*) __asm__("fn_80050A00");
+    extern int CameraCount(void*) __asm__("CameraCount__6CLevelCFv");
     extern SpriteCamera* LevelCamera(void*, int) __asm__("Camera__6CLevelCFi");
     extern void sprite_anchor(void*, int, SpriteAnchor&) __asm__("fn_8012F758");
     extern void count_render(void*, int) __asm__("platform_render_counter_plus_equal");

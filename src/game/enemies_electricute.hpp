@@ -99,7 +99,7 @@ AssociatedActors* AddAssociatesIntermediate(ActorBase*);
 void End__6CActorFv(ActorBase*);
 void fn_801BC54C(Creature*);
 void fn_801BCA50(int, int);
-ActorBase* fn_800E1DFC(ActorBase*);
+ActorBase* FindFirstInstance__10CLightningFPC6CActor(ActorBase*);
 int fn_801C5EF8(Creature*);
 void fn_801CB6F0(Creature*);
 void fn_801CD790(Creature*, int);

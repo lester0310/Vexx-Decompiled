@@ -138,7 +138,7 @@ int fn_8019826C(CPlayerObject*);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, void* meter, int value, int, int, int, int);
 void fn_8017A820(CPlayerObject*, int);
 CHistoryItem* FindHistoryItem__10CHistoriesCFPCcUs(CHistories*, const char*, unsigned short);
-int fn_80043CC8(CGame*, CHistoryItem*);
+int HistoryItemValue__5CGameFUi(CGame*, CHistoryItem*);
 void CDebugI_PrintToScreen_802269B0(void*, const char*, float, float, ...);
 }
 
@@ -184,7 +184,7 @@ extern "C" void ManageInhibitedState__13CPlayerObjectFf(CPlayerObject* self, flo
         CDebugI_PrintToScreen_802269B0(lbl_80309C0C, lbl_8027A75C, 10.0f, 320.0f, self->m_break);
         CGame* game = _g_JinxedGame;
         CDebugI_PrintToScreen_802269B0(lbl_80309C0C, lbl_8027A774, 10.0f, 350.0f,
-                                       fn_80043CC8(game, FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, lbl_80273BF4, 66)));
+                                       HistoryItemValue__5CGameFUi(game, FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, lbl_80273BF4, 66)));
     } else {
         if (self->m_wasInhibited) {
             SetMeter(self, -10);

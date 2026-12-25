@@ -32,7 +32,7 @@ void sym_CCountdownDisplay_Render(CCountdownDisplay* self) {
         self->pulse = 0.1f;
         if (!self->isInGhostShip && self->sound && self->sound->number >= 0 && self->state == 1) {
             LoadSound__6CActorFRC10CSoundInfoi(self, self->sound, 0);
-            fn_80082190(self->sounds, self->sound, -1, 0);
+            SetSoundDistance__7CSoundsFRC10CSoundInfoii(self->sounds, self->sound, -1, 0);
             PlayASound__7CSoundsFRC10CSoundInfoP6CLevel(self->sounds, self->sound, 0);
         }
     }

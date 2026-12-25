@@ -4,7 +4,7 @@ struct Pair {
 };
 
 extern "C" {
-int fn_800D24B4(void*);
+int LastJoystickId__6CActorCFv(void*);
 void fn_8011A0DC(void*, void*, void*);
 void SetFocusActor__13CJinxedCameraFP6CActori(void* self, void* actor, void* arg3);
 }
@@ -13,7 +13,7 @@ void SetFocusActor__13CJinxedCameraFP6CActori(void* self, void* actor, void* arg
     if (actor != 0) {
         char* sub = (char*)self + 0x764;
         Pair p;
-        p.b = fn_800D24B4(actor);
+        p.b = LastJoystickId__6CActorCFv(actor);
         *(Pair*)(sub + 0x24) = p;
     }
     fn_8011A0DC(self, actor, arg3);

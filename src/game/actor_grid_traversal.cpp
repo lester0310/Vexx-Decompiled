@@ -84,14 +84,14 @@ void RemoveActor__17CActorRenderGridsFR6CActorRPCv(GridSet* grids, GridActor* ac
 }
 
 void ListNearPortalRenderingActors__10CActorGridCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(ActorGrid*, GridResults*, const void*, void* options);
-void fn_800D8F80(GridSet* grids, GridResults* results, const void* bounds, void* options) {
+void ListNearPortalRenderingActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(GridSet* grids, GridResults* results, const void* bounds, void* options) {
     ActorGrid** end = grids->end;
     for (ActorGrid** it = grids->begin; it != end; ++it)
         ListNearPortalRenderingActors__10CActorGridCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(*it, results, bounds, options);
 }
 
 void ListFarPortalRenderingActors__10CActorGridCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(ActorGrid*, GridResults*, const void*, void* options);
-void fn_800D8FE0(GridSet* grids, GridResults* results, const void* bounds, void* options) {
+void ListFarPortalRenderingActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(GridSet* grids, GridResults* results, const void* bounds, void* options) {
     ActorGrid** end = grids->end;
     for (ActorGrid** it = grids->begin; it != end; ++it)
         ListFarPortalRenderingActors__10CActorGridCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(*it, results, bounds, options);

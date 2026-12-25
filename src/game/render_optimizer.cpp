@@ -11,9 +11,9 @@ extern const char lbl_80269BE4[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80269C00[] = "Filename not saved in release builds.";
 
 void erase__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp(RenderEntry**, void*);
-void fn_800EBD7C(RenderGrid*, void*);
+void RenderProps__17CSquareRenderGridCFR7CCamera(RenderGrid*, void*);
 
-RenderOptimizer* fn_800EC8A8(RenderOptimizer* self) {
+RenderOptimizer* __ct__16CRenderOptimizerFv(RenderOptimizer* self) {
     return new (self) RenderOptimizer;
 }
 
@@ -28,6 +28,6 @@ void RemoveProp__16CRenderOptimizerFR5CPropRPCv(RenderOptimizer* self, void* pro
 
 void fn_800EC928(RenderOptimizer* self, void* camera) {
     int count = self->grids->end - self->grids->begin;
-    for (int i = 0; i < count; ++i) fn_800EBD7C(self->grids->at(i), camera);
+    for (int i = 0; i < count; ++i) RenderProps__17CSquareRenderGridCFR7CCamera(self->grids->at(i), camera);
 }
 }

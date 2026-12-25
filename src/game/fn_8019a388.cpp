@@ -7,8 +7,8 @@
 extern "C" {
 void* Player__6CLevelCFi(void* level, int index);
 void Setup__6CActorFv(void* actor);
-void fn_800D45D4(void* actor, int arg);
-void fn_800D4588(void* actor, int arg);
+void SetModeIsManaged__6CActorFi(void* actor, int arg);
+void SetModeUpdated__6CActorFi(void* actor, int arg);
 
 void Setup__12CPlayerProxyFv(void* actor) {
     void* level = *(void**)((char*)actor + 0x58);
@@ -17,7 +17,7 @@ void Setup__12CPlayerProxyFv(void* actor) {
     if (player != 0) {
         *(unsigned int*)((char*)actor + 0x34) &= ~8U;
     }
-    fn_800D45D4(actor, 0);
-    fn_800D4588(actor, 0);
+    SetModeIsManaged__6CActorFi(actor, 0);
+    SetModeUpdated__6CActorFi(actor, 0);
 }
 }

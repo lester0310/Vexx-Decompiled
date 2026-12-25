@@ -181,7 +181,7 @@ extern const unsigned int lbl_8025C8D8[2][2][2][2] = {
 };
 
 // 0x8005B6F0 (424 bytes): CCounterValueLinkCause::ConditionIsTrue
-bool fn_8005B6F0(const CCounterValueLinkCause* self, const CauseActor*, const CauseActor*, const CounterChange* change) {
+bool ConditionIsTrue__22CCounterValueLinkCauseCFPC6CActorPC6CActorPCv(const CCounterValueLinkCause* self, const CauseActor*, const CauseActor*, const CounterChange* change) {
     bool result = change->counter == self->counter;
     if (result) {
         int current = change->current;
@@ -194,7 +194,7 @@ bool fn_8005B6F0(const CCounterValueLinkCause* self, const CauseActor*, const Ca
 }
 
 // 0x8005B898 (712 bytes): CTimeOfDayRangeLinkCause::ConditionIsTrue
-bool fn_8005B898(const CTimeOfDayRangeLinkCause* self, const CauseActor*, const CauseActor* actor, const GameTime* previous) {
+bool ConditionIsTrue__24CTimeOfDayRangeLinkCauseCFPC6CActorPC6CActorPCv(const CTimeOfDayRangeLinkCause* self, const CauseActor*, const CauseActor* actor, const GameTime* previous) {
     const GameClock* clock = actor->level->clock;
     bool first = previous == 0;
     int now = clock->Minutes(clock->time);
@@ -258,7 +258,7 @@ bool ConditionIsTrue__26CHistoryItemValueLinkCauseCFPC6CActorPC6CActorPCv(const 
 }
 
 // 0x8005BC90 (240 bytes): CPathNodeLinkCause::ConditionIsTrue
-bool fn_8005BC90(const CPathNodeLinkCause* self, const CauseActor*, CauseActor* actor, const void*) {
+bool ConditionIsTrue__18CPathNodeLinkCauseCFPC6CActorPC6CActorPCv(const CPathNodeLinkCause* self, const CauseActor*, CauseActor* actor, const void*) {
     bool result = false;
     const CausePath* path = 0;
     if (actor->history)

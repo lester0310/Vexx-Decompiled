@@ -220,7 +220,7 @@ extern ScreenFogManager* _g_pFogManager;
 extern PostProcessing* screenEffects __asm__("_s_pPostProcessing__15CPostProcessing");
 extern float lbl_802A7E30;          // strength of the edge blur
 extern int lbl_802A7E34;            // whether the camera moved
-ScreenBitmap* getRenderTarget() __asm__("fn_8000630C");
+ScreenBitmap* getRenderTarget() __asm__("ENG_GetRenderTarget__Fv");
 void GetRotations__6CActorCFP7radian3(const ScreenActor*, AiVec3*);
 float x_sqrt__Ff(float);
 void x_sincos__FfRfRf(float, float&, float&);
@@ -250,7 +250,7 @@ void fn_8002EB50(int, int, int);
 void fn_80218A28(SnapshotEffect*);
 int Camera__6CLevelCFi(const ScreenLevel*, int);
 void beginRender(ScreenLevel*, ScreenCamera*) __asm__("fn_8004C7D0");
-void endRender(ScreenLevel*, ScreenCamera*) __asm__("fn_800517F8");
+void endRender(ScreenLevel*, ScreenCamera*) __asm__("EndRender__6CLevelFP7CCamera");
 void getViewMatrix(ScreenCamera*, Matrix4&) __asm__("fn_800DDB60");
 void renderDeferred(ScreenMaterialManager*) __asm__("sym_CMaterialManager_DeferredPreRender");
 int hasSecondStage(ParticleLayer*) __asm__("sym_CParticleSystem_ParticlesIn2ndRenderStage");

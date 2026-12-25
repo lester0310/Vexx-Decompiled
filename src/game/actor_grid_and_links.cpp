@@ -39,10 +39,10 @@ float x_sqrt__Ff(float);
 // The functions that the update list calls.
 void updateTimeEvents(Actor&, float);
 void UpdateBehaviours__6CActorFR6CActorf(Actor&, float);
-void fn_800BF690(Actor&, float);
-void fn_800BF520(Actor&, float);
-void fn_800BF3F0(Actor&, float);
-void fn_800BFEF8(Actor&, float);
+void UpdateHeldPhysics__6CActorFR6CActorf(Actor&, float);
+void UpdateTimers__6CActorFR6CActorf(Actor&, float);
+void UpdateJoystick__6CActorFR6CActorf(Actor&, float);
+void UpdateGeometry__6CActorFR6CActorf(Actor&, float);
 void fn_800D33E4(Actor&, float);
 
 void AddActor__20CActorCollisionGridsFR6CActorRPCv(void* grids, Actor&, const void*& place);
@@ -73,7 +73,7 @@ inline void Actor::PlaceInRenderGrid() {
 }
 inline void Actor::DriveByMachine() {
     if (!IsPrivate(0x800000)) {
-        AddUpdateFunction(-9, fn_800BF690);
+        AddUpdateFunction(-9, UpdateHeldPhysics__6CActorFR6CActorf);
         privateSettings |= 0x800000;
     }
 }
@@ -234,7 +234,7 @@ void TakeLinksFrom__6CActorFR6CActor(Actor* self, Actor& other) {
 }
 
 // 0x800CB61C (260 bytes): CActor::HandleCause(short, CActor*, const void*)
-void fn_800CB61C(Actor* self, short cause, Actor* from, const void* data) {
+void HandleCause__6CActorFsP6CActorPCv(Actor* self, short cause, Actor* from, const void* data) {
     if (self->HasLinks() && self->links->Handles(cause))
         Trigger__6CLinksFsR6CLevelP6CActorP6CActorPCvPP18CPendingLinkEventsPP21CRechargingLinkCauses(self->links, cause, self->level, from, self, data, self->field1DC, &self->pendingLinks);
     CLinks* links;
@@ -348,7 +348,7 @@ inline void SetActive(Actor* actor, int active) {
 }
 
 // 0x800CC0BC (804 bytes): CActor::Reset()
-void fn_800CC0BC(Actor* self) {
+void Reset__6CActorFv(Actor* self) {
     if (self->pendingLinks) fn_8023EDA0(self->pendingLinks);
     if (self->ReadFollower()) self->GetFollower()->Reset(1);
     if (self->ReadMover()) {
@@ -375,7 +375,7 @@ void fn_800CC0BC(Actor* self) {
 }
 
 // 0x800CC3E0 (232 bytes): CActor::TurnOff()
-void fn_800CC3E0(Actor* self) {
+void TurnOff__6CActorFv(Actor* self) {
     if (self->isOn) {
         self->isOn = 0;
         if (self->ReadCounters()) self->GetCounters()->Disable(0);
@@ -405,8 +405,8 @@ void SetModeFromInfo__6CActorFPC14CActorModeInfo(Actor* self, const ModeInfo* in
     self->mode->previous = self->mode->current == before ? self->mode->previous : before;
 }
 
-// 0x800CC600 (344 bytes): fn_800CC600
-const ModeAnimation* fn_800CC600(const Actor* self, const ModeInfo* info) {
+// 0x800CC600 (344 bytes): GetModeAnimation__6CActorCFPC14CActorModeInfo
+const ModeAnimation* GetModeAnimation__6CActorCFPC14CActorModeInfo(const Actor* self, const ModeInfo* info) {
     const ModeAnimation* result = 0;
     if (info && info->id && self->type && self->type->modes.IsFilled()) {
         const Range<ModeAnimations*>& list = self->type->modes;
@@ -526,7 +526,7 @@ const char* fn_800CCCBC(const Actor* self, int id) {
 }
 
 // 0x800CCDC0 (240 bytes): CActor::SetInventory(CInventory*)
-void fn_800CCDC0(Actor* self, Inventory* inventory) {
+void SetInventory__6CActorFP10CInventory(Actor* self, Inventory* inventory) {
     if (inventory != self->GetInventory()) {
         if (self->GetInventory()) self->EditSpecialties()->inventory.Set(0);
         if (inventory) self->EditSpecialties()->inventory.Set(inventory);
@@ -543,7 +543,7 @@ void AddCounters__6CActorFi(Actor* self, int count) {
 }
 
 // 0x800CCF8C (224 bytes): CActor::AddToCounter(int, int)
-void fn_800CCF8C(Actor* self, int index, int amount) {
+void AddToCounter__6CActorFii(Actor* self, int index, int amount) {
     if (self->ReadCounters() && self->ReadCounters()->At(index).kind == 0) {
         int before = self->ReadCounters()->At(index).value;
         int after = before + amount;
@@ -554,7 +554,7 @@ void fn_800CCF8C(Actor* self, int index, int amount) {
 }
 
 // 0x800CD06C (232 bytes): CActor::SetCounter(int, int)
-void fn_800CD06C(Actor* self, int index, int value) {
+void SetCounter__6CActorFii(Actor* self, int index, int value) {
     if (self->ReadCounters() && self->ReadCounters()->At(index).kind == 0) {
         int before = self->ReadCounters()->At(index).value;
         self->GetCounters()->At(index).value = value;
@@ -564,7 +564,7 @@ void fn_800CD06C(Actor* self, int index, int value) {
 }
 
 // 0x800CD154 (228 bytes): CActor::ToggleCounter(int)
-void fn_800CD154(Actor* self, int index) {
+void ToggleCounter__6CActorFi(Actor* self, int index) {
     if (self->ReadCounters() && self->ReadCounters()->At(index).kind == 0) {
         int before = self->ReadCounters()->At(index).value;
         int after = !before;
@@ -633,7 +633,7 @@ void RemovePassenger__6CActorFP6CActor(Actor* self, Actor* actor) {
 }
 
 // 0x800CD5C8 (376 bytes): CActor::SetDrivingMachinePart(CActor*)
-void fn_800CD5C8(Actor* self, Actor* part) {
+void SetDrivingMachinePart__6CActorFP6CActor(Actor* self, Actor* part) {
     self->EditConnections()->driver.Link(part);
     if (part) self->DriveByMachine();
 }
@@ -736,7 +736,7 @@ Particle* SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7ve
 }
 
 // 0x800CE2AC (284 bytes): ConstrainByFormulaConnection(CActor&, CMachineConnection&, float)
-void fn_800CE2AC(Actor& actor, CMachineConnection& connection, float time) {
+void ConstrainByFormulaConnection__FR6CActorR18CMachineConnectionf(Actor& actor, CMachineConnection& connection, float time) {
     Actor* other = connection.other;
     Constraint& constraint = connection.constraint;
     constraint.Update(time);
@@ -892,7 +892,7 @@ void CreateAnimationTransitions__6CActorFv(Actor* self) {
 
 
 // 0x800CF90C (268 bytes): CActor::LoadMorphExpressions()
-void fn_800CF90C(Actor* self) {
+void LoadMorphExpressions__6CActorFv(Actor* self) {
     if (self->type) {
         int count = self->type->expressions.size();
         if (count && self->geometry && self->geometry->mesh) {
@@ -904,7 +904,7 @@ void fn_800CF90C(Actor* self) {
 }
 
 // 0x800CFA18 (288 bytes): CActor::ResetMachineParts()
-void fn_800CFA18(Actor* self) {
+void ResetMachineParts__6CActorFv(Actor* self) {
     if (self->HasConnections() && self->connections->formulas.IsFilled()) {
         CMachineConnection** end = self->connections->formulas.end();
         for (CMachineConnection** it = self->connections->formulas.begin(); it != end; ++it) {
@@ -945,7 +945,7 @@ void DriveMachineParts__6CActorFf(Actor* self, float time) {
             if (!other) {
                 isDone = 1;
             } else {
-                fn_800CE2AC(*self, *connection, time);
+                ConstrainByFormulaConnection__FR6CActorR18CMachineConnectionf(*self, *connection, time);
                 if (connection->constraint.IsBroken()) isDone = 1;
             }
             if (isDone) {
@@ -958,8 +958,8 @@ void DriveMachineParts__6CActorFf(Actor* self, float time) {
     }
 }
 
-// 0x800CFCE4 (968 bytes): fn_800CFCE4
-int fn_800CFCE4(Actor* self, int animation, float rate, int playMode, int blend, float duration) {
+// 0x800CFCE4 (968 bytes): SetAnimation__6CActorFifQ24Anim9ePlayModeQ25CMesh10eBlendTypefii
+int SetAnimation__6CActorFifQ24Anim9ePlayModeQ25CMesh10eBlendTypefii(Actor* self, int animation, float rate, int playMode, int blend, float duration) {
     int isNew = self->NeedsAnimation(animation, playMode);
     if (isNew) {
         int flags = 0;
@@ -1030,12 +1030,12 @@ void SetupPath__6CActorFPC5CPath(Actor* self, const Path* path) {
 inline void AddJoystick(Actor* self) {
     if (!self->joystick) {
         self->joystick = new JoystickState;
-        self->AddUpdateFunction(-10, fn_800BF3F0);
+        self->AddUpdateFunction(-10, UpdateJoystick__6CActorFR6CActorf);
     }
 }
 
 // 0x800D0570 (392 bytes): CActor::SetJoystick(const CJoystick&)
-void fn_800D0570(Actor* self, const Joystick& joystick) {
+void SetJoystick__6CActorFRC9CJoystick(Actor* self, const Joystick& joystick) {
     AddJoystick(self);
     self->joystick->SetNumber(joystick.number);
     self->ShowJoystickChange();
@@ -1065,8 +1065,8 @@ void HandleRootTranslate__6CActorFRC7vector3(Actor* self, const Vector3& step) {
 }
 
 
-// 0x800D0B50 (172 bytes): fn_800D0B50
-void fn_800D0B50(Actor* self, float strength) {
+// 0x800D0B50 (172 bytes): ActivateRumble__6CActorFff
+void ActivateRumble__6CActorFff(Actor* self, float strength) {
     if (self->J2() <= 7) {
         const GameClock* clock = _g_Game->clock;
         if (!clock->IsStopped(self->J2()))
@@ -1107,7 +1107,7 @@ inline Quaternion operator*(const Quaternion& a, const Quaternion& b) {
 }
 
 // 0x800D0E24 (580 bytes): CActor::NetRotation() const
-Quaternion fn_800D0E24(const Actor* self) {
+Quaternion NetRotation__6CActorCFv(const Actor* self) {
     Quaternion result;
     if (self->HasTransform(DirtyRotation)) result = self->GetRotation();
     else result.SetIdentity();
@@ -1158,7 +1158,7 @@ void RefreshCollisionGeometry__6CActorFv(Actor* self) {
 }
 
 // 0x800D12E8 (348 bytes): CActor::SetMovementTowards(const vector3&)
-void fn_800D12E8(Actor* self, const Vector3& target) {
+void SetMovementTowards__6CActorFRC7vector3(Actor* self, const Vector3& target) {
     if (self->active && !self->IsHeld()) {
         if (self->Collides()) {
             const Vector3& from = self->position;
@@ -1176,7 +1176,7 @@ inline int CanTurn(const Actor* self) {
 }
 
 // 0x800D1444 (496 bytes): CActor::TurnTo(const radian3&)
-void fn_800D1444(Actor* self, const Vector3& angles) {
+void TurnTo__6CActorFRC7radian3(Actor* self, const Vector3& angles) {
     if (self->active && CanTurn(self)) {
         if (self->Collides()) {
             Vector3 change = angles;
@@ -1189,7 +1189,7 @@ void fn_800D1444(Actor* self, const Vector3& angles) {
 }
 
 // 0x800D1634 (300 bytes): CActor::TurnTo(const quaternion&)
-void fn_800D1634(Actor* self, const Quaternion& rotation) {
+void TurnTo__6CActorFRC10quaternion(Actor* self, const Quaternion& rotation) {
     if (self->active && CanTurn(self)) {
         if (self->Collides()) {
             self->Turn(&rotation, 0, 0, 1, 0, 0);
@@ -1205,7 +1205,7 @@ void fn_800D1634(Actor* self, const Quaternion& rotation) {
 void AddTimers__6CActorFv(Actor* self) {
     if (!self->timers.object) {
         self->timers.Set(new CActorTimers);
-        self->AddUpdateFunction(-10, fn_800BF520);
+        self->AddUpdateFunction(-10, UpdateTimers__6CActorFR6CActorf);
     }
 }
 
@@ -1217,7 +1217,7 @@ void fn_800D18A0(Actor* self, Geometry* geometry) {
     }
     if (geometry && self->geometry != geometry) {
         self->geometry = geometry;
-        self->AddUpdateFunction(-6, fn_800BFEF8);
+        self->AddUpdateFunction(-6, UpdateGeometry__6CActorFR6CActorf);
     }
 }
 

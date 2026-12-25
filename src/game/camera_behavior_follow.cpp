@@ -202,7 +202,7 @@ extern "C" {
 const void* Refresh__6CActorCFv(const CActor*);
 void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
 vector3 WorldDirection__6CActorCFRC7vector3(const CActor*, const vector3&);
-const ActorBounds* fn_800D680C(const CActor*);
+const ActorBounds* Bounds__6CActorCFv(const CActor*);
 void __dt__6CActorFv(void*, int);
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionRC18CCollisionSubspacePC6CActoriRC7vector3RC7vector3f(const CLevel*, CCollision&, const CCollisionSubspace&, const CActor*, int mask, const vector3& from, const vector3& move, float radius);
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
@@ -371,8 +371,8 @@ struct LocalPointList : PointList {
 };
 
 extern "C" {
-CThirdPersonCamera* fn_80115E50(const CActor*);     // GetThirdPersonCamera__15CCameraBehaviorCFv
-CThirdPersonCamera* fn_80116DA4(const CActor*);     // Camera__15CCameraBehaviorCFv
+CThirdPersonCamera* GetThirdPersonCamera__15CCameraBehaviorCFv(const CActor*);     // GetThirdPersonCamera__15CCameraBehaviorCFv
+CThirdPersonCamera* Camera__15CCameraBehaviorCFv(const CActor*);     // Camera__15CCameraBehaviorCFv
 vector3 FocusActorPosition__18CThirdPersonCameraCFv(const CActor*);                 // FocusActorPosition__18CThirdPersonCameraCFv
 float fn_8020FD30(const CActor*);                   // Radius3__25CFreeFollowCameraBehaviorCFv
 void TurnOn__15CCameraBehaviorFv(CActor*);
@@ -446,10 +446,10 @@ void MaintainLookatVectorRelativeToFocusActor__25CFreeFollowCameraBehaviorFRC7ve
 // 0x80213E78: DesiredLookatMaintainingRelativeVector
 vector3 DesiredLookatMaintainingRelativeVector__25CFreeFollowCameraBehaviorFv(const CFreeFollowCameraBehavior* self) {
     vector3 lookat;
-    if (!__opP6CActor__Ct8safe_ptr1Z6CActor(&fn_80115E50(self)->focusActor)) {
-        lookat = fn_80115E50(self)->LookatPoint();
+    if (!__opP6CActor__Ct8safe_ptr1Z6CActor(&GetThirdPersonCamera__15CCameraBehaviorCFv(self)->focusActor)) {
+        lookat = GetThirdPersonCamera__15CCameraBehaviorCFv(self)->LookatPoint();
     } else {
-        const CActor* focus = __opP6CActor__Ct8safe_ptr1Z6CActor(&fn_80115E50(self)->focusActor);
+        const CActor* focus = __opP6CActor__Ct8safe_ptr1Z6CActor(&GetThirdPersonCamera__15CCameraBehaviorCFv(self)->focusActor);
         vector3 direction = WorldDirection__6CActorCFRC7vector3(focus, self->lookatVector);
         direction.SetLength(1.0f);
         lookat = direction;
@@ -518,13 +518,13 @@ PointList& GenerateGeodesicDomePoints__Fv() {
 
 // 0x802148B0: NewBruteForceOcclusionResolution
 vector3 NewBruteForceOcclusionResolution__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* self) {
-    vector3 focus = FocusActorPosition__18CThirdPersonCameraCFv(fn_80115E50(self));
+    vector3 focus = FocusActorPosition__18CThirdPersonCameraCFv(GetThirdPersonCamera__15CCameraBehaviorCFv(self));
     float radius = fn_8020FD30(self);
     CCollisionSubspace space;
     space.Box().Set(focus, radius);
     SetActors__18CCollisionSubspaceFRC6CLeveli(space, *self->level, lbl_802A80F8);
     CCollision collision;
-    vector3 camera = fn_80115E50(self)->position;
+    vector3 camera = GetThirdPersonCamera__15CCameraBehaviorCFv(self)->position;
     PointList& points = GenerateGeodesicDomePoints__Fv();
     int casts = 0;
     fn_80242934(&lbl_8031F4B4);
@@ -588,8 +588,8 @@ vector3 NewBruteForceOcclusionResolution__25CFreeFollowCameraBehaviorFv(CFreeFol
     if (clear)
         return best;
     Place(self, best);
-    fn_80116DA4(self)->flags |= 4;
-    fn_80116DA4(self)->flags |= 8;
+    Camera__15CCameraBehaviorCFv(self)->flags |= 4;
+    Camera__15CCameraBehaviorCFv(self)->flags |= 8;
     return vector3(0.0f, 0.0f, 0.0f);
 }
 
@@ -718,8 +718,8 @@ extern const float lbl_8028A9A4[] = {0.1f, -1.0f};
 // 0x80215314: TurnOn
 void TurnOn__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* self) {
     TurnOn__15CCameraBehaviorFv(self);
-    if (fn_80116DA4(self))
-        fn_802153F8(self, fn_80116DA4(self)->position);
+    if (Camera__15CCameraBehaviorCFv(self))
+        fn_802153F8(self, Camera__15CCameraBehaviorCFv(self)->position);
 }
 
 // 0x80215364
@@ -1161,7 +1161,7 @@ void GetW2VMatrix__4viewFR7matrix4(view*, matrix4&);
 void fn_80005388(view*);                                                // makes a view the current one
 void SetLookAtPoint__7CCameraFRC7vector3(CCamera*, const vector3&);
 void GetPrimaryLightNearPoint__13CLightManagerFiR7vector3fR7vector3R7vector3R7vector3(CLightManager*, int, const vector3& point, vector3& position, vector3&, vector3&, float radius);    // GetPrimaryLightNearPoint
-int fn_80050A00(const CLevel*);                                         // number of cameras
+int CameraCount__6CLevelCFv(const CLevel*);                                         // number of cameras
 CCamera* Camera__6CLevelCFi(const CLevel*, int);
 int PlayerCount__6CLevelCFv(const CLevel*);
 CActor* Player__6CLevelCFi(const CLevel*, int);
@@ -1282,7 +1282,7 @@ void SetupShadowCamera__14CShadowManagerFP13CLightManagerP6CActorP7CCamerai(CSha
     if (fromCamera) {
         self->lightPosition = self->cameraPosition;
         self->lightPosition.y += 20.0f;
-        const ActorBounds* bounds = fn_800D680C(actor);
+        const ActorBounds* bounds = Bounds__6CActorCFv(actor);
         size = 0.0f;
         if (bounds) {
             size = bounds->size.x;
@@ -1356,7 +1356,7 @@ void SetupShadowCamera__14CShadowManagerFP13CLightManagerP6CActorP7CCamerai(CSha
                 distance = direction.Length();
             }
         }
-        const ActorBounds* bounds = fn_800D680C(actor);
+        const ActorBounds* bounds = Bounds__6CActorCFv(actor);
         size = 0.0f;
         if (bounds) {
             size = bounds->size.x;
@@ -1423,11 +1423,11 @@ void fn_80218088(CShadowManager* self, int fromCamera) {
         self->unknown4 = 0;
         CLevel* level = _g_pMaterialManager->level;
         self->level = level;
-        bool any = fn_80050A00(level) > 0;
+        bool any = CameraCount__6CLevelCFv(level) > 0;
         if (!any)
             return;
         CCamera* last = 0;
-        for (int i = fn_80050A00(level) - 1; i >= 0; --i) {
+        for (int i = CameraCount__6CLevelCFv(level) - 1; i >= 0; --i) {
             if (Camera__6CLevelCFi(level, i)->visible) {
                 last = Camera__6CLevelCFi(level, i);
                 self->lastCamera = i;

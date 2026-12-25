@@ -8,7 +8,7 @@ extern const float lbl_8027A274;
 extern const float lbl_8027A278;
 
 void AddPhysics__6CActorFv(void* self);
-void* fn_800D2ACC(void* self);
+void* Mesh__6CActorFv(void* self);
 
 void fn_801704B4(void* self) {
     char* p = static_cast<char*>(self);
@@ -33,7 +33,7 @@ void fn_801704B4(void* self) {
     }
     if (mode == 77) {
         *reinterpret_cast<int*>(p + 0xA64) = 0;
-        char* q = static_cast<char*>(fn_800D2ACC(self));
+        char* q = static_cast<char*>(Mesh__6CActorFv(self));
         char* vtable = *reinterpret_cast<char**>(q + 0x58);
         short thisOffset = *reinterpret_cast<short*>(vtable + 0xC0);
         typedef void (*Callback)(void*, float);
@@ -41,7 +41,7 @@ void fn_801704B4(void* self) {
         callback(q + thisOffset, lbl_8027A274);
     } else {
         *reinterpret_cast<int*>(p + 0xA64) = 1;
-        char* q = static_cast<char*>(fn_800D2ACC(self));
+        char* q = static_cast<char*>(Mesh__6CActorFv(self));
         char* vtable = *reinterpret_cast<char**>(q + 0x58);
         short thisOffset = *reinterpret_cast<short*>(vtable + 0xC0);
         typedef void (*Callback)(void*, float);

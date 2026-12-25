@@ -89,7 +89,7 @@ float fn_800D5678(const DirectionActor* a, const DirectionVector& point) {
 float fn_800D56A0(const DirectionActor* a, float x, float z) {
     return x_atan2__Fff(a->getPosition().x - x, a->getPosition().z - z);
 }
-float fn_800D56D0(const DirectionActor* a, const DirectionVector& point) {
+float PitchTo__6CActorCFRC7vector3(const DirectionActor* a, const DirectionVector& point) {
     return x_MinAngleDiff__Fff(WorldPitchTo__6CActorCFRC7vector3(a, point), a->getAngles().x);
 }
 float fn_800D574C(const DirectionActor* a, const DirectionActor* target) {

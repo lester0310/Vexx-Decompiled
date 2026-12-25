@@ -34,9 +34,9 @@ struct CAnimator {
 };
 
 extern "C" {
-CAnimator* fn_800D2ACC(CActor*);
-int fn_800D4710(CActor*, int);
-const CModeInformation& fn_800CC600(CActor*, int);
+CAnimator* Mesh__6CActorFv(CActor*);
+int ModeInfo__6CActorCFi(CActor*, int);
+const CModeInformation& GetModeAnimation__6CActorCFPC14CActorModeInfo(CActor*, int);
 int DesiredWalkAnimPair__13CPlayerObjectCFfRf(CPlayerObject*, float speed, float& blend);
 }
 
@@ -50,7 +50,7 @@ static inline int AnimationId(const CPlayerObject* self) {
 static inline int PreviousId(const CPlayerObject* self) { return self->animation ? self->animation->previousId : 0; }
 static inline float AnimationPhase(const CPlayerObject* self) { return self->animation ? self->animation->phase : 0.0f; }
 static inline bool HasFlag(const CActor* self, int flag) { return (self->flags & flag) != 0; }
-static inline const CModeInformation& Sequence(CActor* self, int id) { return fn_800CC600(self, fn_800D4710(self, id)); }
+static inline const CModeInformation& Sequence(CActor* self, int id) { return GetModeAnimation__6CActorCFPC14CActorModeInfo(self, ModeInfo__6CActorCFi(self, id)); }
 
 static inline void PlayOne(CPlayerObject* self, int id, bool blend, float time) {
     int flags = 0;
@@ -58,7 +58,7 @@ static inline void PlayOne(CPlayerObject* self, int id, bool blend, float time) 
     else time = 0.0f;
     const CModeInformation& inforequest = Sequence(self, id);
     CPlayRequest request(inforequest.field4, inforequest.field8, flags, time);
-    fn_800D2ACC(self)->Play(request);
+    Mesh__6CActorFv(self)->Play(request);
 }
 
 static inline void PlayTwo(CPlayerObject* self, int first, int second, bool blend) {
@@ -72,7 +72,7 @@ static inline void PlayTwo(CPlayerObject* self, int first, int second, bool blen
     CPlayRequest a(infoa.field4, infoa.field8, flags, time);
     const CModeInformation& infob = Sequence(self, second);
     CPlayRequest b(infob.field4, infob.field8, flags, time);
-    fn_800D2ACC(self)->PlayPair(a, b);
+    Mesh__6CActorFv(self)->PlayPair(a, b);
 }
 
 static inline float WalkRate(const CPlayerObject* self) { return Min(Fraction(0.0f, self->field660, self->speed) + 0.1f, 1.0f); }
@@ -85,7 +85,7 @@ extern "C" void fn_8018173C(CPlayerObject* self) {
         float average = 0.0f;
         for (int i = 0; i < 25; i++) average += self->speedHistory[i];
         average /= 25.0f;
-        CAnimator* animator = fn_800D2ACC(self);
+        CAnimator* animator = Mesh__6CActorFv(self);
         int pair = DesiredWalkAnimPair__13CPlayerObjectCFfRf(self, average, blend);
         if (self->walkPair != pair) {
             float time = PreviousId(self) == 30 ? 0.2f : 0.5f;

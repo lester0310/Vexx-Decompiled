@@ -508,7 +508,7 @@ void __dt__19CStaticMeshResourceFv(Argument0_fn_801FA5E8* argument0, int argumen
     argument0->field76 = reinterpret_cast<int>(&lbl_802D1D58);
     fn_801F86B4(argument0);
     fn_801FA638(reinterpret_cast<Argument0_fn_801FA638*>(argument0));
-    fn_800FBBE4(argument0, argument1);
+    __dt__13CMeshResourceFv(argument0, argument1);
 }
 
 void fn_801FA638(Argument0_fn_801FA638* argument0) {

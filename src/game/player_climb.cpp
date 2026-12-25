@@ -55,7 +55,7 @@ void InitializeClimbAnimationHandPositionsSlotsForIK__12CPlayerClimbFv(CPlayerCl
 // 0x801EF5C4 (220 bytes)
 int GetRelativeHandPositionForAnim__12CPlayerClimbFR7vector326ePlayerCurrentlyMovingHand(CPlayerClimb* self, Vec3& place, int hand) {
     if (self->animation <= 3 && hand != 2) {
-        int sample = static_cast<int>(fn_800D2AE4(self->player)->AnimationTime() / self->animations[self->animation].step);
+        int sample = static_cast<int>(Mesh__6CActorCFv(self->player)->AnimationTime() / self->animations[self->animation].step);
         if (sample <= 99) {
             place = self->animations[self->animation].samples[sample].hands[hand];
             return 1;

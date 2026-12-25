@@ -3,9 +3,9 @@ class CPlayerObject;
 extern "C" {
 void Setup__6CActorFv(void* self);
 void* Player__6CLevelCFi(void* self, int index);
-int fn_800D2424(CPlayerObject*);
-void* fn_800D5F8C(void*);
-void fn_800D0570(void*, void*);
+int JoystickIsActive__6CActorCFv(CPlayerObject*);
+void* Joystick__6CActorFv(void*);
+void SetJoystick__6CActorFRC9CJoystick(void*, void*);
 
 void Setup__19CTextMessageHandlerFv(char* self) {
     Setup__6CActorFv(self);
@@ -15,16 +15,16 @@ void Setup__19CTextMessageHandlerFv(char* self) {
         bool cond = false;
         CPlayerObject* player = (CPlayerObject*)Player__6CLevelCFi(
             *(void**)(self + 0x58), 0);
-        if (*(void**)((char*)player + 0x228) != 0 && fn_800D2424(player)) {
+        if (*(void**)((char*)player + 0x228) != 0 && JoystickIsActive__6CActorCFv(player)) {
             cond = true;
         }
         if (cond) {
-            void* res = fn_800D5F8C(
+            void* res = Joystick__6CActorFv(
                 Player__6CLevelCFi(*(void**)(self + 0x58), 0));
             int val = *(int*)((char*)res + 4);
             char temp[8];
             *(int*)(temp + 4) = val;
-            fn_800D0570(self, temp);
+            SetJoystick__6CActorFRC9CJoystick(self, temp);
         }
     }
 }

@@ -553,7 +553,7 @@ extern void link_safe_ptr_actor_801282e4(void*, void*) __asm__("link__t8safe_ptr
 extern void UseStep__6CActorFi(void*, int);
 extern void SetPosition__6CActorFRC7vector3(void*, void*);
 extern void SetRotations__6CActorFRC7radian3(void*, void*);
-extern void fn_800D4588(void*, int);
+extern void SetModeUpdated__6CActorFi(void*, int);
 extern void SetNeverUpdates__6CActorFi(void*, int);
 extern void SetGravityEffect__6CActorf(void*, float);
 
@@ -629,7 +629,7 @@ void fn_801282E4(void* self, void* actor) {
     }
     char* sp = s + 0x1C;
     if (is_ptr_nonzero_801280fc(*(void**)(sp + 8))) {
-        fn_800D4588(__rf__17safe_ptrCFv(sp), 0);
+        SetModeUpdated__6CActorFi(__rf__17safe_ptrCFv(sp), 0);
         SetNeverUpdates__6CActorFi(__rf__17safe_ptrCFv(sp), 1);
         if (disablePhysics != 0) {
             UseStep__6CActorFi(__rf__17safe_ptrCFv(sp), 0);
@@ -638,7 +638,7 @@ void fn_801282E4(void* self, void* actor) {
         }
     }
 }
-extern void fn_800D45D4(void*, int);
+extern void SetModeIsManaged__6CActorFi(void*, int);
 extern void Hold__6CActorFf(void*, float);
 
 static inline bool safe_ptr_valid(void* sp) {
@@ -652,8 +652,8 @@ void fn_801285B8(void* self) {
     if (*(int*)(s + 0x30) != 0) {
         if (safe_ptr_valid(s + 0x1c)) {
             char* sp = s + 0x1c;
-            fn_800D4588(__rf__17safe_ptrCFv(sp), *(int*)(s + 0x9c));
-            fn_800D45D4(__rf__17safe_ptrCFv(sp), *(int*)(s + 0xa0));
+            SetModeUpdated__6CActorFi(__rf__17safe_ptrCFv(sp), *(int*)(s + 0x9c));
+            SetModeIsManaged__6CActorFi(__rf__17safe_ptrCFv(sp), *(int*)(s + 0xa0));
             SetNeverUpdates__6CActorFi(__rf__17safe_ptrCFv(sp), *(int*)(s + 0x98) == 0);
             SetGravityEffect__6CActorf(__rf__17safe_ptrCFv(sp), *(float*)(s + 0xa4));
             *(int*)((char*)__rf__17safe_ptrCFv(sp) + 0x21c) = *(int*)(s + 0xa8);
@@ -855,7 +855,7 @@ int AdvancePlaying__12CPerformanceFf(void* self, float dt) {
             SetRotations__6CActorFRC7radian3(actor, snap + 12);
             perf_actor_set_state(actor, *(unsigned char*)(snap + 0x18));
             if (is_ptr_nonzero_801280fc(*(void**)(sp + 8))) {
-                fn_800D4588(__rf__17safe_ptrCFv(sp), 0);
+                SetModeUpdated__6CActorFi(__rf__17safe_ptrCFv(sp), 0);
                 SetNeverUpdates__6CActorFi(__rf__17safe_ptrCFv(sp), 1);
                 UseStep__6CActorFi(__rf__17safe_ptrCFv(sp), 0);
                 SetGravityEffect__6CActorf(__rf__17safe_ptrCFv(sp), 0.0f);

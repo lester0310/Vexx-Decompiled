@@ -12,11 +12,11 @@ void Setup__6CActorFv(CActor*);
 void End__6CActorFv(CActor*);
 void SetCollision__6CActorFfi(CActor*, float, int);
 void SetCollides__6CActorFi(CActor*, int);
-void fn_800D2FEC(CActor*, float, float, float);
+void SetScale__6CActorFfff(CActor*, float, float, float);
 void SetPath__6CActorFPC5CPath(CActor*, int);
 void SetPathFollower__6CActorFP13CPathFollower(CActor*, int);
 void SetupPath__6CActorFPC5CPath(CActor*, const CPath*);
-void fn_800785A0(CPath*);
+void NormalizeToUnitySeparation__9CBasePathFv(CPath*);
 int ParseProperty__6CActorFR15CTextFileParser(CActor*, CTextFileParser*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const CProperty*);
 vector3 LocalPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
@@ -57,9 +57,9 @@ CRegion* fn_800EB760(CRegion*, const char*, const char*);
 CRegion* fn_800EB8F4(CRegion*, const char*, const char*);
 CRegion* CRegion_ctCylinder(CRegion*, const char*, const char*);
 CRegion* fn_800EBC18(CRegion*, const char*, const char*, const char*);
-void fn_800EB278(CRegion*);
-CRegionScalarEffect* fn_800EB3B4(CRegionScalarEffect*);
-CRegionSpatialEffect* fn_800EB3D8(CRegionSpatialEffect*);
+void Initialize__7CRegionFv(CRegion*);
+CRegionScalarEffect* __ct__Q27CRegion19CRegionScalarEffectFv(CRegionScalarEffect*);
+CRegionSpatialEffect* __ct__Q27CRegion20CRegionSpatialEffectFv(CRegionSpatialEffect*);
 CRegionPathEffect* __ct__Q27CRegion17CRegionPathEffectFv(CRegionPathEffect*);
 }
 
@@ -71,13 +71,13 @@ static inline void ConstructRegion(CRegion* self, const char* name, const char* 
     self->methods = lbl_802AD9C8;
     fn_80244C1C(&self->negative, RegionAllocator());
     fn_80244C1C(&self->positive, RegionAllocator());
-    fn_800EB3D8(&self->linear);
-    fn_800EB3B4(&self->point);
-    fn_800EB3D8(&self->axial);
-    fn_800EB3D8(&self->planar);
-    fn_800EB3D8(&self->circular);
+    __ct__Q27CRegion20CRegionSpatialEffectFv(&self->linear);
+    __ct__Q27CRegion19CRegionScalarEffectFv(&self->point);
+    __ct__Q27CRegion20CRegionSpatialEffectFv(&self->axial);
+    __ct__Q27CRegion20CRegionSpatialEffectFv(&self->planar);
+    __ct__Q27CRegion20CRegionSpatialEffectFv(&self->circular);
     __ct__Q27CRegion17CRegionPathEffectFv(&self->path);
-    fn_800EB278(self);
+    Initialize__7CRegionFv(self);
     lbl_8030A0A0.Increment();
 }
 
@@ -103,7 +103,7 @@ inline void __dt__7CRegionFv(CRegion* self, int flags) {
 }
 
 // CRegion::Initialize
-inline void fn_800EB278(CRegion* self) {
+inline void Initialize__7CRegionFv(CRegion* self) {
     self->strength = 1.0f;
     self->mergedInto = 0;
     self->drag = 0.0f;
@@ -140,7 +140,7 @@ static inline CRegionScalarEffect* ConstructScalarEffect(CRegionScalarEffect* se
     self->ramp = 0.0f;
     return self;
 }
-inline CRegionScalarEffect* fn_800EB3B4(CRegionScalarEffect* self) {
+inline CRegionScalarEffect* __ct__Q27CRegion19CRegionScalarEffectFv(CRegionScalarEffect* self) {
     self->type = 0;
     self->relative = 0;
     self->field = 0.0f;
@@ -149,7 +149,7 @@ inline CRegionScalarEffect* fn_800EB3B4(CRegionScalarEffect* self) {
 }
 
 // CRegion::CRegionSpatialEffect::CRegionSpatialEffect
-inline CRegionSpatialEffect* fn_800EB3D8(CRegionSpatialEffect* self) {
+inline CRegionSpatialEffect* __ct__Q27CRegion20CRegionSpatialEffectFv(CRegionSpatialEffect* self) {
     self->type = 0;
     self->relative = 0;
     self->field.Clear();
@@ -234,7 +234,7 @@ inline void CRegion_SetupPath(CRegion* self, CPath* path) {
         self->path.path = path;
         SetPath__6CActorFPC5CPath(self, 0);
         SetPathFollower__6CActorFP13CPathFollower(self, 0);
-        fn_800785A0(self->path.path);
+        NormalizeToUnitySeparation__9CBasePathFv(self->path.path);
     } else SetupPath__6CActorFPC5CPath(self, path);
 }
 
@@ -251,7 +251,7 @@ inline void CRegion_Setup(CRegion* self) {
 }
 
 // CRegion::Merge
-inline int fn_800EB584(CRegion* self, CActor& actor, int negative) {
+inline int Merge__7CRegionFR6CActori(CRegion* self, CActor& actor, int negative) {
     int merged = 0;
     if (actor.HasOptions(128)) {
         merged = 1;
@@ -621,7 +621,7 @@ int ApplyTo__7CRegionFR6CActorfR7vector3f(CRegion* self, CActor& actor, float se
 
 extern "C" {
 // CSphereRegion::Setup
-void fn_800EAF24(CRegion* self) {
+void Setup__13CSphereRegionFv(CRegion* self) {
     SetCollision__6CActorFfi(self, 0.0f, 0);
     CRegion_Setup(self);
     if (self->Size().x == self->Size().y && self->Size().x == self->Size().z) SetCollision__6CActorFfi(self, self->Size().x * 0.5f, 1);
@@ -629,7 +629,7 @@ void fn_800EAF24(CRegion* self) {
         SetCollision__6CActorFfi(self, Max(Max(self->Size().x, self->Size().y), self->Size().z) * 0.5f, 0);
         AddEllipsoidPart__18CCollisionGeometryFRC7vector3(self->collision, vector3(self->Size().x * 0.5f, self->Size().y * 0.5f, self->Size().z * 0.5f));
     }
-    fn_800D2FEC(self, 1.0f, 1.0f, 1.0f);
+    SetScale__6CActorFfff(self, 1.0f, 1.0f, 1.0f);
     SetCollides__6CActorFi(self, 0);
 }
 
@@ -656,7 +656,7 @@ inline void fn_800EB820(CRegion* self) {
     SetCollision__6CActorFfi(self, 0.0f, 0);
     float x = self->Size().x, y = self->Size().y, z = self->Size().z;
     AddBoxPart__18CCollisionGeometryFRC7vector3(self->collision, vector3(x, y, z));
-    fn_800D2FEC(self, 1.0f, 1.0f, 1.0f);
+    SetScale__6CActorFfff(self, 1.0f, 1.0f, 1.0f);
     SetCollides__6CActorFi(self, 0);
 }
 
@@ -680,12 +680,12 @@ inline CRegion* CRegion_ctCylinder(CRegion* self, const char* name, const char* 
 }
 
 // CCylinderRegion::Setup
-inline void fn_800EBB44(CRegion* self) {
+inline void Setup__15CCylinderRegionFv(CRegion* self) {
     CRegion_Setup(self);
     SetCollision__6CActorFfi(self, 0.0f, 0);
     float x = self->Size().x, y = self->Size().y, z = self->Size().z;
     AddCylinderPart__18CCollisionGeometryFRC7vector3(self->collision, vector3(x, y, z));
-    fn_800D2FEC(self, 1.0f, 1.0f, 1.0f);
+    SetScale__6CActorFfff(self, 1.0f, 1.0f, 1.0f);
     SetCollides__6CActorFi(self, 0);
 }
 

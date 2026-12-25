@@ -92,9 +92,9 @@ extern char lbl_802A6330[];
 }
 struct MatrixData { float rows[4][4]; };
 extern "C" {
-Mesh* fn_800D2ACC(void*);
+Mesh* Mesh__6CActorFv(void*);
 Mesh* CreateWater__11CMeshLoaderFv();
-void fn_800FADD8(Geometry*, Mesh*);
+void ReplaceMesh__9CGeometryFP5CMesh(Geometry*, Mesh*);
 const MatrixData* Refresh__6CActorCFv(void*);
 }
 struct ActorMethodsAt608 {
@@ -135,14 +135,14 @@ extern const CProperty lbl_8026A270[] = {
 // 0x800EF35C CWaterActor::Setup
 void Setup__11CWaterActorFv(WaterActor* self) {
     Setup__6CActorFv(self);
-    if (fn_800D2ACC(self)) {
+    if (Mesh__6CActorFv(self)) {
         Mesh* water = CreateWater__11CMeshLoaderFv();
         if (water) {
             if (self->size.z > self->size.x) ((WaterMesh*)water)->create(self, (int)(self->field27C * self->size.x / self->size.z + 0.5f), self->field27C);
             else ((WaterMesh*)water)->create(self, self->field27C, (int)(self->field27C * self->size.z / self->size.x + 0.5f));
-            self->mesh = fn_800D2ACC(self);
+            self->mesh = Mesh__6CActorFv(self);
             ((WaterMesh*)water)->setMaterial(self->mesh->materialIndex(0));
-            fn_800FADD8((Geometry*)self->geometry, water);
+            ReplaceMesh__9CGeometryFP5CMesh((Geometry*)self->geometry, water);
         }
         SetCollides__6CActorFi(self, 0);
     } else SetCollides__6CActorFi(self, 0);
@@ -166,7 +166,7 @@ static inline void transform(const float* m, const Vector3* from, Vector3* to, i
     }
 }
 int HandleCollisionFromActor__11CWaterActorFR6CActorRC10CCollision(WaterActor* self, int, const Contact* contact) {
-    Mesh* mesh = fn_800D2ACC(self);
+    Mesh* mesh = Mesh__6CActorFv(self);
     if (mesh && *(int*)mesh->field0 == 3) {
         Vector3 point;
         self->refreshMatrix();
@@ -205,7 +205,7 @@ void __dt__11CWaterActorFv(WaterActor* self, int flags) {
     self->methods = lbl_802AECD0;
     if (self->mesh) {
         fn_801F7AD8(self->geometry->mesh);
-        fn_800FADD8((Geometry*)self->geometry, self->mesh);
+        ReplaceMesh__9CGeometryFP5CMesh((Geometry*)self->geometry, self->mesh);
     }
     __dt__6CActorFv(self, flags);
 }

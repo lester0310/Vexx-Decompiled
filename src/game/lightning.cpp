@@ -545,7 +545,7 @@ inline void CLightning::End() {
 
 extern "C" {
 // 0x800E1DFC (160 bytes): FindFirstInstance__10CLightningFPC6CActor
-inline CLightning* fn_800E1DFC(CActor* actor) {
+inline CLightning* FindFirstInstance__10CLightningFPC6CActor(CActor* actor) {
     x_std::list<CLightning*>& instances = CLightning::instances;
     x_std::list<CLightning*>::iterator end = instances.end();
     x_std::list<CLightning*>::iterator it = x_std::find_if(instances.begin(), end, CLightning::CConnects(actor));

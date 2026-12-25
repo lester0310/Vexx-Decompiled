@@ -96,11 +96,11 @@ DEFINE_RESOURCE_UNLOAD(fn_80226BF0, fn_80226AF0, __dt__8x_bitmapFv)
 
 void erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FUiUi(x_std::vector<HandleA>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
-DEFINE_RESOURCE_UNLOAD(fn_80226F2C, fn_80221BA0, fn_800FA55C)
+DEFINE_RESOURCE_UNLOAD(fn_80226F2C, fn_80221BA0, __dt__18CGeometryResourcesFv)
 
 void erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FUiUi(x_std::vector<HandleB>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
-DEFINE_RESOURCE_UNLOAD(fn_80227268, fn_80221800, fn_800F90F4)
+DEFINE_RESOURCE_UNLOAD(fn_80227268, fn_80221800, __dt__Q24Anim15CSkeletonStreamFv)
 
 void erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUiUi(x_std::vector<HandleC>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 

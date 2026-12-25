@@ -108,7 +108,7 @@ CGameControllers* __ct__16CGameControllersFv(CGameControllers* self) {
 }
 
 // CGameControllers::NumberOfConnectedControllers
-int fn_800447B0(const CGameControllers* self) {
+int NumberOfConnectedControllers__16CGameControllersCFv(const CGameControllers* self) {
     int count = 0;
     for (unsigned int bits = self->connected; bits; bits >>= 1)
         if (bits & 1)
@@ -125,7 +125,7 @@ void fn_800447DC(CGameControllers* self, int number, int use) {
 }
 
 // CGameControllers::SetAllNotUsed
-void fn_80044814(CGameControllers* self) { self->used = 0; }
+void SetAllNotUsed__16CGameControllersFv(CGameControllers* self) { self->used = 0; }
 
 // CGameControllers::SetAllUsed
 void SetAllUsed__16CGameControllersFv(CGameControllers* self) { self->used = 0x7FFFFFFF; }
@@ -147,7 +147,7 @@ void fn_80044868(CGameControllers* self, int number, int enable) {
 }
 
 // CGameControllers::EnableAll
-void fn_800448A0(CGameControllers* self) { self->disabled = 0; }
+void EnableAll__16CGameControllersFv(CGameControllers* self) { self->disabled = 0; }
 
 // CGameControllers::DisableAll
 void DisableAll__16CGameControllersFv(CGameControllers* self) { self->disabled = 0x7FFFFFFF; }
@@ -159,28 +159,28 @@ void CGameControllers::DisableAllRumbles() { rumbleDisabled = 0x7FFFFFFF; }
 
 extern "C" {
 // CGameControllers::PauseAllRumbles
-void fn_800448D8(CGameControllers*) {
+void PauseAllRumbles__16CGameControllersFv(CGameControllers*) {
     for (int i = 0; i < CPs2Joystick::kCount; i++)
         if (lbl_8031FB30[i].connected)
             fn_80086554(i);
 }
 
 // CGameControllers::ResumeAllRumbles
-void fn_8004492C(CGameControllers*) {
+void ResumeAllRumbles__16CGameControllersFv(CGameControllers*) {
     for (int i = 0; i < CPs2Joystick::kCount; i++)
         if (lbl_8031FB30[i].connected)
             fn_80086590(i);
 }
 
 // CGameControllers::KillAllRumbles
-void fn_80044980(CGameControllers*) {
+void KillAllRumbles__16CGameControllersFv(CGameControllers*) {
     for (int i = 0; i < CPs2Joystick::kCount; i++)
         if (lbl_8031FB30[i].connected)
             fn_80086518(i);
 }
 
 // CGameControllers::FindController: the first controller in use
-int fn_800449D4(const CGameControllers* self) {
+int FindController__16CGameControllersFUi(const CGameControllers* self) {
     int result = CPs2Joystick::kCount;
     int found = 0;
     for (int i = 0; !found && i < CPs2Joystick::kCount; i++) {

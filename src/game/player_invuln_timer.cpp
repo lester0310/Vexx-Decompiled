@@ -9,7 +9,7 @@ extern const float lbl_8027C294;
 
 void fn_80198ADC(void* self);
 int GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode(void* state, int id);
-void* fn_800D2ACC(void* self);
+void* Mesh__6CActorFv(void* self);
 CPosition CWallClimber_Position_safe(void* object);
 
 void fn_8018798C(void* self);
@@ -31,7 +31,7 @@ extern "C" void fn_8018798C(void* self)
 
     if (av > bv)
     {
-        char* q = static_cast<char*>(fn_800D2ACC(self));
+        char* q = static_cast<char*>(Mesh__6CActorFv(self));
         char* vtable = *reinterpret_cast<char**>(q + 0x58);
         short thisOffset = *reinterpret_cast<short*>(vtable + 0xC0);
         typedef void (*Callback)(void*, float);
@@ -40,7 +40,7 @@ extern "C" void fn_8018798C(void* self)
     }
     else
     {
-        char* q = static_cast<char*>(fn_800D2ACC(self));
+        char* q = static_cast<char*>(Mesh__6CActorFv(self));
         char* vtable = *reinterpret_cast<char**>(q + 0x58);
         short thisOffset = *reinterpret_cast<short*>(vtable + 0xC0);
         typedef void (*Callback)(void*, float);

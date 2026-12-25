@@ -16,7 +16,7 @@ int fn_80196A84(void*);
 char* x_strstr__FPCcT0(const char*, const char*);
 void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
 float* fn_800D231C(void*);
-int fn_80043CC8(void*, void*);
+int HistoryItemValue__5CGameFUi(void*, void*);
 void HandleDamage__6CActorFR11CDamageInfoi(void*, void*, int);
 int FollowBehavior__13CJinxedCameraCFv(void*);
 void DropCarriedActor__13CPlayerObjectFv(void*);
@@ -154,7 +154,7 @@ extern "C" void fn_80175BFC(char* self, CDamageInfo* info, int arg2) {
             (flags & 0x40000) == 0 ||
             *(unsigned char*)(self + 46) == 0 ||
             lbl_802A7A00 != 0 ||
-            fn_80043CC8(_g_JinxedGame, *(void**)(self + 1464)) != 0 ||
+            HistoryItemValue__5CGameFUi(_g_JinxedGame, *(void**)(self + 1464)) != 0 ||
             *(int*)(self + 2220) == 2 ||
             GetMoveState(self) == 27)
         {

@@ -18,7 +18,7 @@ extern "C" {
 extern void *_gpGCNMemoryUnitManager;
 
 int MEMORY_UNIT_Create__FPc(char *appName);
-int fn_80009FAC(char *filename);
+int MEMORY_UNIT_Initialize__FPc(char *filename);
 void MEMORY_UNIT_Destroy__Fv(void);
 void MEMORY_UNIT_Update__Fv(void);
 void MEMORY_UNIT_EnableScanning__Fv(void);

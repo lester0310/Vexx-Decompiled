@@ -63,18 +63,18 @@ extern InputDeviceConnCallback lbl_80320814;
 
 int INPUT_GetNextEvent__FR11input_event(input_event&);
 void* x_memset__FPvii(void*, int, int);
-int fn_80007F70(short, short);
-void fn_80007F48(void);
+int INPUT_GetButton__Fss(short, short);
+void INPUT_ClearDebounce__Fv(void);
 float fn_80008250(short);
 void fn_80008018(short, float, float);
-void fn_80008108(short);
-void fn_80008158(short);
-void fn_800081D4(short);
+void INPUT_RumbleStop__Fi(short);
+void INPUT_RumblePause__Fi(short);
+void INPUT_RumbleResume__Fi(short);
 
 void CInputManager_Reset(void);
 void CInputManager_HandleDeviceConnection(int, int);
 void fn_800865CC(InputDeviceConnCallback);
-void fn_800865D8(InputUpdateCallback);
+void SetUpdateCallback__13CInputManagerFPFv_v(InputUpdateCallback);
 
 void CInputManager_ProcessInputEvents(void) {
     input_event ev;
@@ -157,7 +157,7 @@ void Update__13CInputManagerFv(void) {
             dev->buttonsPressed = 0;
             dev->buttonsReleased = 0;
             for (int j = 0; j < 16; ++j) {
-                if (fn_80007F70((short)i, btnMap[j].gadgetId) != 0)
+                if (INPUT_GetButton__Fss((short)i, btnMap[j].gadgetId) != 0)
                     buttons |= btnMap[j].mask;
             }
 
@@ -168,7 +168,7 @@ void Update__13CInputManagerFv(void) {
             dev->buttonsReleased = up & prev;
         }
     }
-    fn_80007F48();
+    INPUT_ClearDebounce__Fv();
     if (lbl_803207FC != 0)
         lbl_803207FC();
 }
@@ -189,7 +189,7 @@ void CInputManager_Reset(void) {
     lbl_80320808 = 0;
     lbl_8032080C = 0;
     lbl_80320810 = 0;
-    fn_800865D8(0);
+    SetUpdateCallback__13CInputManagerFPFv_v(0);
     fn_800865CC(0);
 }
 
@@ -230,24 +230,24 @@ void fn_8008646C(int devIdx, int motor, float intensity, float duration) {
 
 void fn_80086518(int devIdx) {
     if ((unsigned int)devIdx <= 3)
-        fn_80008108(lbl_8031FB30[devIdx].deviceNum);
+        INPUT_RumbleStop__Fi(lbl_8031FB30[devIdx].deviceNum);
 }
 
 void fn_80086554(int devIdx) {
     if ((unsigned int)devIdx <= 3)
-        fn_80008158(lbl_8031FB30[devIdx].deviceNum);
+        INPUT_RumblePause__Fi(lbl_8031FB30[devIdx].deviceNum);
 }
 
 void fn_80086590(int devIdx) {
     if ((unsigned int)devIdx <= 3)
-        fn_800081D4(lbl_8031FB30[devIdx].deviceNum);
+        INPUT_RumbleResume__Fi(lbl_8031FB30[devIdx].deviceNum);
 }
 
 void fn_800865CC(InputDeviceConnCallback cb) {
     lbl_80320814 = cb;
 }
 
-void fn_800865D8(InputUpdateCallback cb) {
+void SetUpdateCallback__13CInputManagerFPFv_v(InputUpdateCallback cb) {
     lbl_803207FC = cb;
 }
 

@@ -70,7 +70,7 @@ void* x_memset__FPvii(void*, int, int);
 
 void Update__6CActorFf(CActor*, float);
 void SetRendered__6CActorFi(CActor*, int);
-void fn_800CC3E0(CActor*);                                      // CActor::TurnOff
+void TurnOff__6CActorFv(CActor*);                                      // CActor::TurnOff
 int ParseProperty__6CActorFR15CTextFileParser(CActor*, CTextFileParser*);                     // CActor::ParseProperty
 CActor* Player__6CLevelCFi(const CLevel*, int);
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const CProperty*);
@@ -95,11 +95,11 @@ CPortal** portalFind(CPortal**, CPortal**, CPortal* const&);    // find
 void portalPushBack(Vector<CPortal*>*, CPortal* const&);        // push_back
 
 
-void fn_800E29F4(CPortal*, float);
-void fn_800E3290(CPortal*);
-void fn_800E56F4(CPortal*);
+void UpdateAutomaticPortal__7CPortalFf(CPortal*, float);
+void Initialize__7CPortalFv(CPortal*);
+void BuildThroughMatrices__7CPortalFv(CPortal*);
 void UpdateNearbyActors__7CPortalFf(CPortal*, float);
-void fn_800E771C(CPortal*);
+void CalculateRotationThroughPortal__7CPortalFv(CPortal*);
 void RenderCrossPortalActors__14CPortalManagerFv(CPortalManager*);
 void setupManager(CPortalManager*);
 void ClearCrossPortalActors__14CPortalManagerFv(CPortalManager*);
@@ -116,13 +116,13 @@ struct CActorByName { CActor* actor; void Next() { actor = actor->nextOfName; } 
 CActorByName FirstActorByName__10CActorTreeCFPCc(CActorTree*, const char*, ...);
 vector3 UnscaledLocalPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
 vector3 LocalPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
-const CBounds* fn_800D680C(const CActor*);                      // INFERRED: the bounds of the geometry
-void fn_800FAC34(void* geometry, int);
+const CBounds* Bounds__6CActorCFv(const CActor*);                      // INFERRED: the bounds of the geometry
+void ForceMaterial__9CGeometryFi(void* geometry, int);
 void RemoveEffect__15CPostProcessingFPQ215CPostProcessing7CEffect(void* postProcessing, CSnapshotEffect*);       // INFERRED: takes the effect off the list
 extern void* _s_pPostProcessing__15CPostProcessing;
 void unrefTexture(CSnapshotTexture*);
 void RemoveCrossPortalActor__14CPortalManagerFP6CActor(CPortalManager*, CActor*);
-void fn_800E7BF4(CPortalManager*, CActor*);
+void AddCrossPortalActor__14CPortalManagerFP6CActor(CPortalManager*, CActor*);
 void fn_800E77EC(CPortal*, CActor*);
 void fn_800E6308(CPortal*, CActor*, float);
 void SetAllowsOthersToUpdate__6CLevelFi(CLevel*, int);
@@ -143,7 +143,7 @@ int InterLevelPortal__7CPortalCFv(const CPortal*);
 void TriggerLinks__6CLevelFsP6CActorPCv(CLevel*, int cause, CActor*, const int& flags);   // INFERRED: triggers the causes of a kind
 void x_sincos__FfRfRf(float, float&, float&);
 matrix4 fn_802213BC(const matrix4&, const matrix4&);           // the product
-void fn_800D2FEC(CActor*, float, float, float);                // SetScale
+void SetScale__6CActorFfff(CActor*, float, float, float);                // SetScale
 void SetScale__6CActorFRC7vector3(CActor*, const vector3&);
 int IsInHierarchy(const CTypeInfo*, const CTypeInfo*) __asm__("dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type");
 void RemoveActor__6CLevelFP6CActor(CLevel*, CActor*);
@@ -299,7 +299,7 @@ inline bool InRange(float value, float low, float high) {
 
 CPortal::~CPortal() {
     if (Snapshot && geometry)
-        fn_800FAC34(geometry, -1);
+        ForceMaterial__9CGeometryFi(geometry, -1);
     while (targets.size())
         fn_802442F8(&targets);
     if (snapshot) {
@@ -355,12 +355,12 @@ inline void CPortal::CloseAutomaticPortal() {
     HandleEvent(6, 0, "Closed");
 }
 
-extern "C" int fn_800E2870(const CPortal* self, const CActor* actor, const CActor* camera) {
+extern "C" int ActorIsCloseToCrossing__7CPortalCFRC6CActor(const CPortal* self, const CActor* actor, const CActor* camera) {
     int close = 0;
     vector3 unscaled = UnscaledLocalPosition__6CActorCFRC7vector3(self, actor->position);
     vector3 local = LocalPosition__6CActorCFRC7vector3(self, actor->position);
     if (IsNearPortalPlane(unscaled.z)) {
-        const CBounds* bounds = fn_800D680C(self);
+        const CBounds* bounds = Bounds__6CActorCFv(self);
         if (bounds) {
             float x = bounds->size.x * 0.5f;
             float y = bounds->size.y * 0.5f;
@@ -407,7 +407,7 @@ inline int CPortal::ActorIsNear(const CActor* actor, float factor) const {
     return near;
 }
 
-extern "C" void fn_800E29F4(CPortal* self, float) {
+extern "C" void UpdateAutomaticPortal__7CPortalFf(CPortal* self, float) {
     CGame* game = _g_Game;
     CLevel* level = self->level;
     CAutomaticPortalState& state = self->automaticState;
@@ -458,8 +458,8 @@ extern "C" void fn_800E29F4(CPortal* self, float) {
         break;
     case CAutomaticPortalState::kOpen:
         if (self->isUpdated && near && lbl_802A630C) {
-            if (self->IsAutomatic() && fn_800E2870(self, player, camera)) {
-                fn_800E7BF4(level->portalManager, player);
+            if (self->IsAutomatic() && ActorIsCloseToCrossing__7CPortalCFRC6CActor(self, player, camera)) {
+                AddCrossPortalActor__14CPortalManagerFP6CActor(level->portalManager, player);
                 fn_800E6308(self, player, 0.0f);
                 state.Set(CAutomaticPortalState::kCrossing);
             }
@@ -478,8 +478,8 @@ extern "C" void fn_800E29F4(CPortal* self, float) {
             self->CloseAutomaticPortal();
             state.Set(CAutomaticPortalState::kClosed);
         } else if (self->IsAutomatic()) {
-            if (fn_800E2870(self, player, camera)) {
-                fn_800E7BF4(level->portalManager, player);
+            if (ActorIsCloseToCrossing__7CPortalCFRC6CActor(self, player, camera)) {
+                AddCrossPortalActor__14CPortalManagerFP6CActor(level->portalManager, player);
             } else {
                 RemoveCrossPortalActor__14CPortalManagerFP6CActor(level->portalManager, player);
                 SetRendered__6CActorFi(player, 1);
@@ -558,7 +558,7 @@ extern "C" void DoAutomaticManagementAfterActorMovedThroughPortal__7CPortalFP6CA
     }
 }
 
-extern "C" void fn_800E3290(CPortal* self) {
+extern "C" void Initialize__7CPortalFv(CPortal* self) {
     self->YResolution = self->XResolution = 256;
     self->YFOV = self->XFOV = 60.0f;
     self->through.Identity();
@@ -583,7 +583,7 @@ extern "C" void Setup__7CPortalFv(CPortal* self) {
     Setup__6CActorFv(self);
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
     if (self->automaticDistance != 0.0f) {
-        const CBounds* bounds = fn_800D680C(self);
+        const CBounds* bounds = Bounds__6CActorCFv(self);
         if (bounds) {
             const vector3& size = bounds->size;
             const vector3& scale = self->scale;
@@ -774,7 +774,7 @@ struct CGeometry { int word0; CMaterial* material; };
 extern "C" {
 extern CFogManager* _g_pFogManager;
 int CSnapshotEffect_InTextureRender();
-void* fn_800FAC78(CGeometry*);                                  // CGeometry::GetMaterial
+void* GetMaterial__9CGeometryFv(CGeometry*);                                  // CGeometry::GetMaterial
 CSnapshotTexture* GetTextureFromMaterial__16CMaterialManagerCFiii(CMaterialManager*, void* material, int, int);     // INFERRED: the texture of a material
 void fn_801F467C(int* width, int* height);
 int VRAM_GetRenderTargetBitmapFormat__Fv();
@@ -784,7 +784,7 @@ CSnapshotEffect* Alloc__15CSnapshotEffectFP8x_bitmap(CSnapshotTexture*);        
 void Render__6CActorFv(CActor*);
 void fn_800145E8(int);
 void fn_8004C7D0(CLevel*, CCamera*);                            // INFERRED: CLevel::BeginRender
-void fn_800517F8(CLevel*, CCamera*);                            // CLevel::EndRender
+void EndRender__6CLevelFP7CCamera(CLevel*, CCamera*);                            // CLevel::EndRender
 int ENG_GetBackfaceWinding__Fv();
 void fn_800145D0(int);
 void fn_80014570(int, int);
@@ -850,7 +850,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
             if (!self->snapshot && self->targets.size()) {
                 x_printf__FPCce("Portal: *****************************************************\n");
                 if (CSnapshotEffect_InTextureRender() == 1 && geometry->material) {
-                    CSnapshotTexture* texture = GetTextureFromMaterial__16CMaterialManagerCFiii(_g_pMaterialManager, fn_800FAC78(geometry), 0, 0);
+                    CSnapshotTexture* texture = GetTextureFromMaterial__16CMaterialManagerCFiii(_g_pMaterialManager, GetMaterial__9CGeometryFv(geometry), 0, 0);
                     if (texture) {
                         self->XResolution = texture->Width();
                         self->YResolution = texture->Height();
@@ -872,15 +872,15 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
                     CMaterial* material = geometry->material;
                     if (material) {
                         if (CSnapshotEffect_InTextureRender() == 1) {
-                            CSnapshotTexture* texture = GetTextureFromMaterial__16CMaterialManagerCFiii(_g_pMaterialManager, fn_800FAC78(geometry), 0, 0);
+                            CSnapshotTexture* texture = GetTextureFromMaterial__16CMaterialManagerCFiii(_g_pMaterialManager, GetMaterial__9CGeometryFv(geometry), 0, 0);
                             self->snapshot->SetBaseTexture(texture);
                         }
                         if (material->kind == 2) {
                             self->word656 = self->snapshot->BlendedTexture();
-                            fn_800FAC34(geometry, self->word656);
+                            ForceMaterial__9CGeometryFi(geometry, self->word656);
                         } else if (material->kind == 1) {
                             self->word656 = self->snapshot->Texture();
-                            fn_800FAC34(geometry, self->word656);
+                            ForceMaterial__9CGeometryFi(geometry, self->word656);
                         }
                     }
                     x_printf__FPCce("Portal: *****************************************************\n");
@@ -918,7 +918,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
                 snapshotCamera->renderKind = 3;
                 fn_8004C7D0(self->level, snapshotCamera);
                 self->snapshot->BeginRender();
-                fn_800517F8(self->level, snapshotCamera);
+                EndRender__6CLevelFP7CCamera(self->level, snapshotCamera);
                 snapshotCamera->renderKind = 0;
                 if (_g_pFogManager)
                     fn_800145E8(0);
@@ -974,7 +974,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
         camera.SetPortalPosition(mirrored);
         fn_8004C7D0(self->level, &camera);
         self->level->Render(&camera);
-        fn_800517F8(self->level, &camera);
+        EndRender__6CLevelFP7CCamera(self->level, &camera);
         camera.renderKind = 0;
         camera.SetPortalPosition(vector3(0.0f, 0.0f, 0.0f));
         self->level->camera = savedCamera;
@@ -1028,7 +1028,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
         camera.SetPortalPosition(newPosition);
         fn_8004C7D0(__rf__17safe_ptrCFv(&self->targets.front())->level, &camera);
         __rf__17safe_ptrCFv(&self->targets.front())->level->Render(&camera);
-        fn_800517F8(__rf__17safe_ptrCFv(&self->targets.front())->level, &camera);
+        EndRender__6CLevelFP7CCamera(__rf__17safe_ptrCFv(&self->targets.front())->level, &camera);
         self->RigForCrossPortalActors();
         RenderCrossPortalActors__14CPortalManagerFv(self->manager);
         self->UnRigForCrossPortalActors();
@@ -1047,7 +1047,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
 
 extern "C" {
 // CPortal::BuildThroughMatrices: the matrices that take a point through the portal and back.
-extern "C" void fn_800E56F4(CPortal* self) {
+extern "C" void BuildThroughMatrices__7CPortalFv(CPortal* self) {
     CActor* target = self->Target();
     matrix4 turn;
     turn.Identity();
@@ -1055,8 +1055,8 @@ extern "C" void fn_800E56F4(CPortal* self) {
     self->through.Identity();
     vector3 scale = self->scale;
     vector3 targetScale = target->scale;
-    fn_800D2FEC(self, 1.0f, 1.0f, 1.0f);
-    fn_800D2FEC(target, 1.0f, 1.0f, 1.0f);
+    SetScale__6CActorFfff(self, 1.0f, 1.0f, 1.0f);
+    SetScale__6CActorFfff(target, 1.0f, 1.0f, 1.0f);
     const matrix4& targetMatrix = target->Inverse();
     self->through *= targetMatrix;
     self->through *= turn;
@@ -1085,7 +1085,7 @@ void fn_800E6308(CPortal* self, CActor* actor, float distance) {
         CNearbyActorInfo* info = fn_80243AEC(&self->nearbyActors, actor);
         info->distance = distance;
         info->isInFront = InFrontOfPortal__7CPortalFRC7vector3f(self, actor->position, distance);
-        fn_800E56F4(self);
+        BuildThroughMatrices__7CPortalFv(self);
         self->CalculateRotationThroughPortal();
     }
 }
@@ -1302,7 +1302,7 @@ inline const CTypeInfo* fn_800E718C() { return &lbl_802A6310; }
 
 inline CPortal::CPortal(const char* type, const char* name, const char* values, CPortalManager* newManager)
     : CActor(type, name, values), Mirror(0), Snapshot(0), float628(90.0f), targets(Allocator()), snapshot(0), snapshotTexture(0), word656(0), manager(newManager) {
-    fn_800E3290(this);
+    Initialize__7CPortalFv(this);
 }
 extern "C" {
 inline void Update__7CPortalFf(CPortal* self, float seconds) {
@@ -1310,7 +1310,7 @@ inline void Update__7CPortalFf(CPortal* self, float seconds) {
     UpdateNearbyActors__7CPortalFf(self, seconds);
     Update__6CActorFf(self, seconds);
     if (self->automaticDistance != 0.0f)
-        fn_800E29F4(self, seconds);
+        UpdateAutomaticPortal__7CPortalFf(self, seconds);
     SetRendered__6CActorFi(self, 0);
 }
 
@@ -1318,7 +1318,7 @@ inline void fn_800E72B8(int value) { lbl_802A630C = value; }
 
 inline void fn_800E72C4(CPortal* self) {
     if (Player__6CLevelCFi(self->level, 0))
-        fn_800CC3E0(self);
+        TurnOff__6CActorFv(self);
 }
 
 inline void HandleFingeredActor__7CPortalFP6CActor(CPortal* self, CActor* actor) {
@@ -1327,8 +1327,8 @@ inline void HandleFingeredActor__7CPortalFP6CActor(CPortal* self, CActor* actor)
         fn_80244584(&self->nearbyActors);
     } else if (actor) {
         self->SetTarget(actor);
-        fn_800E56F4(self);
-        fn_800E771C(self);
+        BuildThroughMatrices__7CPortalFv(self);
+        CalculateRotationThroughPortal__7CPortalFv(self);
     }
 }
 
@@ -1384,7 +1384,7 @@ inline int CPortal_ParseProperty(CPortal* self, CTextFileParser* parser) {
     return found;
 }
 
-inline void fn_800E771C(CPortal* self) {
+inline void CalculateRotationThroughPortal__7CPortalFv(CPortal* self) {
     self->CalculateRotationThroughPortal();
 }
 
@@ -1462,7 +1462,7 @@ inline int Render__14CPortalManagerFR7CCamera(CPortalManager* self, CCamera& cam
     return rendered;
 }
 
-inline void fn_800E7B0C(CPortalManager*, CCamera&) {}
+inline void PostRender__14CPortalManagerFR7CCamera(CPortalManager*, CCamera&) {}
 
 inline int PostPostRender__14CPortalManagerFR7CCamera(CPortalManager* self, CCamera& camera) {
     int rendered = 0;
@@ -1474,15 +1474,15 @@ inline int PostPostRender__14CPortalManagerFR7CCamera(CPortalManager* self, CCam
     return rendered;
 }
 
-inline unsigned char fn_800E7B78() { return lbl_802A6308; }
-inline void fn_800E7B84() { lbl_802A6308++; }
-inline void fn_800E7B98() { lbl_802A6308--; }
+inline unsigned char GetWorldDepth__14CPortalManagerFv() { return lbl_802A6308; }
+inline void IncrementWorldDepth__14CPortalManagerFv() { lbl_802A6308++; }
+inline void DecrementWorldDepth__14CPortalManagerFv() { lbl_802A6308--; }
 
-inline CPortal* fn_800E7BAC(CPortalManager* self, const char* type, const char* name, const char* values) {
+inline CPortal* CreatePortalActor__14CPortalManagerFPCcPCcPCc(CPortalManager* self, const char* type, const char* name, const char* values) {
     return self->helper ? self->helper->CreatePortalActor(type, name, values) : 0;
 }
 
-inline void fn_800E7BF4(CPortalManager* self, CActor* actor) {
+inline void AddCrossPortalActor__14CPortalManagerFP6CActor(CPortalManager* self, CActor* actor) {
     if (actor && fn_8023F010(self->crossActors.begin(), self->crossActors.end(), actor) == self->crossActors.end())
         addTarget(&self->crossActors, ActorPtr(actor));
 }

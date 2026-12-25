@@ -69,15 +69,15 @@ vector3 LinearVector3Blend__FRC7vector3RC7vector3fi(float part, const vector3& f
 vector3 LocalPosition__6CActorCFRC7vector3(const CActor* self, const vector3& position);
 
 void Initialize__14CBlendedCameraFv(CBlendedCamera* self);
-void fn_80114A80(CBlendedCamera* self, float dt);
+void DoNextLookAtPosition__14CBlendedCameraFf(CBlendedCamera* self, float dt);
 void DoNextPosition__14CBlendedCameraFf(CBlendedCamera* self, float dt);
 vector3 AverageRecentLookAtMovements__14CBlendedCameraFRC7vector3f(CBlendedCamera* self, const vector3& point, float dt);
-void fn_80115850(CBlendedCamera* self);
+void ApplyCurrentRoll__14CBlendedCameraFv(CBlendedCamera* self);
 void UpdateCurrentRoll__14CBlendedCameraFf(CBlendedCamera* self, float dt);
 void UpdateCurrentXFOV__14CBlendedCameraFf(CBlendedCamera* self, float dt);
-void fn_80115B9C(CBlendedCamera* self);
+void ZeroPreviousLookAtMovementsArray__14CBlendedCameraFv(CBlendedCamera* self);
 void fn_80115C4C(CBlendedCamera* self);
-void fn_80116F58(CCameraBehavior* self);
+void PutOnStandby__15CCameraBehaviorFv(CCameraBehavior* self);
 void SetLookAtPosition__14CBlendedCameraFRC7vector3(CBlendedCamera* self, const vector3& position);
 }
 void EnableNoCameraCollisionFaceFlags(CBlendedCamera* self);
@@ -155,7 +155,7 @@ void Initialize__14CBlendedCameraFv(CBlendedCamera* self) {
     GetXFOV__C4viewRf(self->View(), self->m_defaultFov);
     Setup__20CCosineInterpolationFfff(&self->m_fovBlend, self->m_defaultFov, self->m_defaultFov, 0.0f);
     self->m_isLookAtFrozen = 0;
-    fn_80115B9C(self);
+    ZeroPreviousLookAtMovementsArray__14CBlendedCameraFv(self);
     self->m_value1424 = 0;
     self->m_hasNewPosition = 0;
     self->m_hadNewPosition = 0;
@@ -380,7 +380,7 @@ void DoNextPosition__14CBlendedCameraFf(CBlendedCamera* self, float dt) {
     self->m_positions.clear();
 }
 
-void fn_80114A80(CBlendedCamera* self, float dt) {
+void DoNextLookAtPosition__14CBlendedCameraFf(CBlendedCamera* self, float dt) {
     self->m_previousLookAt = self->LookAtPosition();
     if (!self->IsLookAtFrozen()) {
         vector3 point = fn_80113C80(self);
@@ -390,7 +390,7 @@ void fn_80114A80(CBlendedCamera* self, float dt) {
                 point = LinearVector3Blend__FRC7vector3RC7vector3fi(0.07f, self->m_previousLookAt, point, 1);
             target = AverageRecentLookAtMovements__14CBlendedCameraFRC7vector3f(self, point, dt);
         } else {
-            fn_80115B9C(self);
+            ZeroPreviousLookAtMovementsArray__14CBlendedCameraFv(self);
         }
         SetLookAtPosition__14CBlendedCameraFRC7vector3(self, target);
     }
@@ -410,7 +410,7 @@ void Update__14CBlendedCameraFf(CBlendedCamera* self, float dt) {
     else
         SetCollides__6CActorFi(self, 1);
     DoNextPosition__14CBlendedCameraFf(self, dt);
-    fn_80114A80(self, dt);
+    DoNextLookAtPosition__14CBlendedCameraFf(self, dt);
     self->m_flags &= ~0x1C;
     self->m_flags &= ~0x40;
     self->m_positionWeights[0] = 1.0f;
@@ -422,7 +422,7 @@ void Update__14CBlendedCameraFf(CBlendedCamera* self, float dt) {
     Update__7CCameraFf(self, dt);
     UpdateCurrentXFOV__14CBlendedCameraFf(self, dt);
     UpdateCurrentRoll__14CBlendedCameraFf(self, dt);
-    fn_80115850(self);
+    ApplyCurrentRoll__14CBlendedCameraFv(self);
     self->m_updateTime = dt;
     self->m_hadNewPosition = self->m_hasNewPosition;
     self->m_hasNewPosition = 0;
@@ -472,7 +472,7 @@ void PutCameraInfluencersOnStandby__14CBlendedCameraFv(CBlendedCamera* self) {
     for (CActorIterator it(self->m_level); it.HasMore(); ++it) {
         CCameraBehavior* behavior = ActorCast<CCameraBehavior, &lbl_802A63C0>(*it);
         if (behavior && behavior->Slot102() && behavior->m_isOn)
-            fn_80116F58(behavior);
+            PutOnStandby__15CCameraBehaviorFv(behavior);
     }
 }
 
@@ -560,7 +560,7 @@ void fn_8011582C(CBlendedCamera* self) {
         self->m_flags |= 1;
 }
 
-void fn_80115850(CBlendedCamera* self) {
+void ApplyCurrentRoll__14CBlendedCameraFv(CBlendedCamera* self) {
     if (!self->IsLookAtFrozen()) {
         void* view = self->View();
         self->Slot101();
@@ -607,7 +607,7 @@ void SetupXFOVChange__14CBlendedCameraFff(CBlendedCamera* self, float angle, flo
 }
 
 // Forgets the last steps of the look-at point.
-void fn_80115B9C(CBlendedCamera* self) {
+void ZeroPreviousLookAtMovementsArray__14CBlendedCameraFv(CBlendedCamera* self) {
     for (int i = 0; i < 3; i++)
         self->m_lookAtSteps[i].SetAll(0.0f);
     self->m_lastLookAt = self->LookAtPosition();

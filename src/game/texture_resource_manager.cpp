@@ -20,7 +20,7 @@ void* x_memcpy_pointer(void* to, const void* from, int size);
 void Load__8x_bitmapFPv(x_bitmap*, x_bitmap*);
 void fn_80134578(x_bitmap*, char* pixels);
 void fn_8000D15C(x_bitmap*);  // makes the texture known to the graphics chip
-void fn_8000D198(x_bitmap*);
+void VRAM_UnRegister__FR8x_bitmap(x_bitmap*);
 x_bitmap* fn_8022DCC8();
 void* fn_8012D2A4(void*, int size, int, int, int);
 CMemoryManager* fn_800AB3D4(void*, CMemoryManager*, void*, int size);
@@ -168,7 +168,7 @@ CResourceManager* __ct__23CTextureResourceManagerFR14CMemoryManager(void* self, 
 void fn_800AD304() { lbl_802A629C->Slot56(); }
 
 // Install
-void fn_800AD340() {
+void Install__23CTextureResourceManagerFv() {
     CResourceManager** slot = &_gTextureResourceManager;
     lbl_802A62A0 = fn_8012D2A4(__nw__FUi(68), 0x700000, 0, 0, 0);
     lbl_802A629C = fn_800AB3D4(__nw__FUi(68), lbl_803097F4, lbl_802A62A0, 0x6C0000);
@@ -178,7 +178,7 @@ void fn_800AD340() {
 }
 
 // AsyncCallback
-void fn_800AD3D0(const void* data, int size, int index) {
+void AsyncCallback__23CTextureResourceManagerFPCvUiPv(const void* data, int size, int index) {
     CMemoryManager* memory = _gTextureResourceManager->memory;
     memory->BeginCount();
     void* handle = memory->Allocate(size);
@@ -194,7 +194,7 @@ void fn_800AD3D0(const void* data, int size, int index) {
 // Constructor
 CResourceManager* __ct__23CTextureResourceManagerFR14CMemoryManager(void* storage, CMemoryManager* memory) {
     ManagerWords* self = static_cast<ManagerWords*>(storage);
-    fn_8023C1E8(self, memory, 2000, fn_800AD3D0);
+    fn_8023C1E8(self, memory, 2000, AsyncCallback__23CTextureResourceManagerFPCvUiPv);
     self->table = lbl_802AA9E0;
     return reinterpret_cast<CResourceManager*>(self);
 }
@@ -207,7 +207,7 @@ void __dt__23CTextureResourceManagerFv(ManagerWords* self, int flags) {
 
 // Takes one texture away from the graphics chip.
 void HandleObjectDeletion__23CTextureResourceManagerFUi(CResourceManager* self, int index) {
-    fn_8000D198(static_cast<x_bitmap*>(self->memory->LookUp(reinterpret_cast<void*>(self->entries[index].state))));
+    VRAM_UnRegister__FR8x_bitmap(static_cast<x_bitmap*>(self->memory->LookUp(reinterpret_cast<void*>(self->entries[index].state))));
 }
 
 // AllocateMemory of CTexturePAKFileData

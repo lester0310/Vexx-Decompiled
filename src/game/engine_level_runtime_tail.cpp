@@ -149,7 +149,7 @@ void fn_80255D44(OwnerPart* self, int flags) {
     self->owned = 0;
     fn_0x8022A05C(self->part100, 2);
     __dt__Q24Anim9CSkeletonFv(self->part80, 2);
-    fn_800FBBE4(self, flags);
+    __dt__13CMeshResourceFv(self, flags);
 }
 
 void fn_80255DD0(void* self) { fn_800F3E3C(self); }

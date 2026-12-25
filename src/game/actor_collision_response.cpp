@@ -817,13 +817,13 @@ void CActor::SetupUpdateFunctions() {
 }
 
 extern "C" {
-// 0x800BF3F0 (304 bytes): fn_800BF3F0
+// 0x800BF3F0 (304 bytes): UpdateJoystick__6CActorFR6CActorf
 // UpdateJoystick
 inline int JoystickState1(const CActor& self) { return self.m_joystick && self.JoystickTest1(); }
 inline int JoystickState2(const CActor& self) { return self.m_joystick && self.JoystickTest2(); }
 inline int JoystickState3(const CActor& self) { return self.m_joystick && self.JoystickTest3(); }
 
-void fn_800BF3F0(CActor& self, float) {
+void UpdateJoystick__6CActorFR6CActorf(CActor& self, float) {
     if (self.m_joystick->m_updateNumber != self.m_level->m_updateNumber) {
         if (JoystickState1(self)) {
             if (!(_g_Game->m_pause->HasPlayer(self.m_joystick->m_player)))
@@ -835,9 +835,9 @@ void fn_800BF3F0(CActor& self, float) {
 }
 
 extern "C" {
-// 0x800BF520 (368 bytes): fn_800BF520
+// 0x800BF520 (368 bytes): UpdateTimers__6CActorFR6CActorf
 // UpdateTimers
-void fn_800BF520(CActor& self, float time) {
+void UpdateTimers__6CActorFR6CActorf(CActor& self, float time) {
     CActorTimers* timers = self.m_timers.Get();
     if (timers->m_time > 0.0f) {
         timers->m_time -= time;
@@ -871,9 +871,9 @@ void fn_800BF520(CActor& self, float time) {
 }
 
 extern "C" {
-// 0x800BF690 (240 bytes): fn_800BF690
+// 0x800BF690 (240 bytes): UpdateHeldPhysics__6CActorFR6CActorf
 // UpdateHeldPhysics
-void fn_800BF690(CActor& self, float) {
+void UpdateHeldPhysics__6CActorFR6CActorf(CActor& self, float) {
     if (self.IsHeld() || self.Holder()) {
         if (self.m_physics) {
             self.m_physics->m_velocity.SetAll(0.0f);
@@ -938,7 +938,7 @@ void UpdateBasicPhysics__6CActorFR6CActorf(CActor& self, float time) {
 }
 
 extern "C" {
-// 0x800BFEF8 (476 bytes): fn_800BFEF8
+// 0x800BFEF8 (476 bytes): UpdateGeometry__6CActorFR6CActorf
 inline int AnimationEndsNow(const CActor& self) {
     int result = 0;
     if (!self.m_hasEnded && self.Mesh()->HasEnded())
@@ -947,7 +947,7 @@ inline int AnimationEndsNow(const CActor& self) {
 }
 
 // UpdateGeometry
-void fn_800BFEF8(CActor& self, float) {
+void UpdateGeometry__6CActorFR6CActorf(CActor& self, float) {
     if (self.m_geometry) {
         float from = 0.0f, to = 0.0f;
         self.m_geometry->Advance(&from, &to);
@@ -1200,8 +1200,8 @@ struct SpinResult {
     int m_word0, m_word4;
     int m_isImmovable; // 8: the actor that hit
 };
-SpinResult fn_800C1AE8(CActor& self, CActor& other, const vector3& position, const vector3& normal, int flag);
-SpinResult fn_800C23E4(CActor& self, CActor& other, const vector3& position, const vector3& normal, int flag);
+SpinResult ResolveCollisionToSpinningObject__6CActorFR6CActorR6CActorRC7vector3RC7vector3i(CActor& self, CActor& other, const vector3& position, const vector3& normal, int flag);
+SpinResult ResolveCollisionFromSpinningObject__6CActorFR6CActorR6CActorRC7vector3RC7vector3i(CActor& self, CActor& other, const vector3& position, const vector3& normal, int flag);
 
 // Lets two actors act on each other after a collision
 float Nudge__6CActorFR6CActorRC10CCollisioni(CActor& self, CActor& other, const CCollision& collision, int flag) {
@@ -1231,7 +1231,7 @@ float Nudge__6CActorFR6CActorRC10CCollisioni(CActor& self, CActor& other, const 
             result = Nudge__13CBasicPhysicsFR13CBasicPhysicsRC7vector3ff(self.m_physics, other.m_physics, collision.m_normal, friction, self.m_physics->m_elasticity);
     } else if (!self.Spins() && other.Spins()) {
         if (&other != self.Actor16()) {
-            SpinResult spin = fn_800C1AE8(self, other, collision.m_touchPoint, collision.m_normal, flag);
+            SpinResult spin = ResolveCollisionToSpinningObject__6CActorFR6CActorR6CActorRC7vector3RC7vector3i(self, other, collision.m_touchPoint, collision.m_normal, flag);
             if (spin.m_isImmovable) {
                 vector3 movement;
                 collision.GetLeftOverMovement(movement);
@@ -1239,7 +1239,7 @@ float Nudge__6CActorFR6CActorRC10CCollisioni(CActor& self, CActor& other, const 
             }
         }
     } else if (self.Spins() && !other.Spins()) {
-        SpinResult spin = fn_800C23E4(self, other, collision.m_touchPoint, collision.m_normal, flag);
+        SpinResult spin = ResolveCollisionFromSpinningObject__6CActorFR6CActorR6CActorRC7vector3RC7vector3i(self, other, collision.m_touchPoint, collision.m_normal, flag);
         if (spin.m_isImmovable) {
             vector3 movement;
             collision.GetLeftOverMovement(movement);
@@ -1251,7 +1251,7 @@ float Nudge__6CActorFR6CActorRC10CCollisioni(CActor& self, CActor& other, const 
 }
 
 extern "C" {
-// 0x800C1AE8 (2300 bytes): fn_800C1AE8
+// 0x800C1AE8 (2300 bytes): ResolveCollisionToSpinningObject__6CActorFR6CActorR6CActorRC7vector3RC7vector3i
 // Replaces 0, for an axis that does not turn, by a very large value
 inline vector3 InertiaOf(const vector3* inertia) {
     vector3 result;
@@ -1261,7 +1261,7 @@ inline vector3 InertiaOf(const vector3* inertia) {
     return result;
 }
 // Lets an actor hit an actor that spins around its own axes
-SpinResult fn_800C1AE8(CActor& self, CActor& other, const vector3& position, const vector3& normal, int) {
+SpinResult ResolveCollisionToSpinningObject__6CActorFR6CActorR6CActorRC7vector3RC7vector3i(CActor& self, CActor& other, const vector3& position, const vector3& normal, int) {
     const float one = 1.0f;
     SpinResult result;
     result.m_word0 = 0;

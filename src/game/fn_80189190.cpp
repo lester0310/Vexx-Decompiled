@@ -4,7 +4,7 @@ extern const float lbl_8027C310;
 extern const float lbl_8027C314;
 extern const float lbl_802A7AD8[];
 
-void* fn_800D2ACC(void* self);
+void* Mesh__6CActorFv(void* self);
 int CheckForDropFromWall__13CPlayerObjectFv(void* self);
 void fn_801744CC(float* position, void* self);
 void DoClimbingLeap__12CPlayerClimbFv(void* subobject);
@@ -29,7 +29,7 @@ void OrientPlayerOnCliff(void* self);
     }
 
 void fn_80189190(void* self) {
-    void* queryObject = fn_800D2ACC(self);
+    void* queryObject = Mesh__6CActorFv(self);
     char* queryDescriptor = *reinterpret_cast<char**>((char*)queryObject + 0x58);
     short queryOffset = *reinterpret_cast<short*>(queryDescriptor + 0x100);
     int (*query)(void*) =

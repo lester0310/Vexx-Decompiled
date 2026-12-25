@@ -57,7 +57,7 @@ void ResetModeInfo__6CActorFv(ModeActor* a) {
     if (a->hasMode()) Reset__10CActorModeFv(a->mode);
 }
 
-const char* fn_800D4518(const ModeActor* a) {
+const char* ModeName__6CActorCFv(const ModeActor* a) {
     const char* name;
     if (a->mode) name = a->mode->name();
     else name = lbl_80267608;
@@ -69,7 +69,7 @@ int HasAnyModeFlags__6CActorCFi(const ModeActor* a, int mask) {
     return 0;
 }
 
-void fn_800D4588(ModeActor* a, int enabled) {
+void SetModeUpdated__6CActorFi(ModeActor* a, int enabled) {
     ModeState* mode = a->mode;
     if (!mode) {
         if (enabled) return;
@@ -79,7 +79,7 @@ void fn_800D4588(ModeActor* a, int enabled) {
     mode->enabled = enabled;
 }
 
-void fn_800D45D4(ModeActor* a, int option) {
+void SetModeIsManaged__6CActorFi(ModeActor* a, int option) {
     ModeState* mode = a->mode;
     if (!mode) {
         if (option) return;
@@ -111,7 +111,7 @@ int SetMode__6CActorFPCci(ModeActor* a, const char* name, int option) {
     return result;
 }
 
-ModeEntry* fn_800D4710(ModeActor* a, int id) {
+ModeEntry* ModeInfo__6CActorCFi(ModeActor* a, int id) {
     ModeEntry* result = 0;
     ModeTable* table = a->methods->tables(reinterpret_cast<char*>(a) + a->methods->tablesOffset);
     ModeEntry* entry;

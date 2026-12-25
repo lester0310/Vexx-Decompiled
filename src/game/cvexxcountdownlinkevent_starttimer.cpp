@@ -11,7 +11,7 @@ extern const char DefaultTimerSound__13ResourceNames[];
 extern int lbl_8031D0B0;
 extern char lbl_8031D094[];
 
-void fn_8007E9D4(void*);
+void __ct__10CSoundInfoFv(void*);
 void Parse__10CSoundInfoFPCc(void* self, const char* str);
 void* __nw__FUi(unsigned int size);
 void* __ct__17CCountdownDisplayFfPCcP6CActorfPCcPC10CSoundInfo(void* mem, float duration, const char* name, void* actor, float direction, const char* texture, void* soundInfo);
@@ -26,7 +26,7 @@ void* StartTimer__23CVexxCountdownLinkEventFP6CLevelP6CActor(char* self, void* l
 
     const char* str = *(const char**)(self + 0x50);
     if (lbl_8031D0B0 == 0) {
-        fn_8007E9D4(&lbl_8031D094);
+        __ct__10CSoundInfoFv(&lbl_8031D094);
         lbl_8031D0B0 = 1;
     }
 

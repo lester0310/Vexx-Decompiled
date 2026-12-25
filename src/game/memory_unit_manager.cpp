@@ -99,7 +99,7 @@ extern const char lbl_80262C8C[];
 extern const char lbl_80262CCC[];
 extern const char lbl_80262D10[];
 
-void fn_80009FAC(void*);
+void MEMORY_UNIT_Initialize__FPc(void*);
 void MEMORY_UNIT_EnableScanning__Fv(void);
 void fn_8000A3F8(int);
 int MEMORY_UNIT_GetNextEvent__FP15MemoryUnitEvent(MemoryUnitEvent*);
@@ -118,7 +118,7 @@ int MEMORY_UNIT_LoadGame__FiiPv(int, int, void*);
 int MEMORY_UNIT_DeleteGame__Fii(int, int);
 int MEMORY_UNIT_GetSaveGameList__FiPiPP19SingleSavedGameInfo(int, int*, SingleSavedGameInfo**);
 
-void fn_80043D54(void*, int, int, GameEventPayload*, int);
+void TriggerLinks__5CGameFsP6CActorPCv(void*, int, int, GameEventPayload*, int);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 void clear__Q25x_std6stringFv(XString*);
 void Delete__Q25x_std6stringFv(XString*);
@@ -133,13 +133,13 @@ void x_memset__FPvii(void*, int, int);
 char* x_strcpy__FPcPCc(char*, const char*);
 
 // Intra-TU forward declarations
-int fn_80084810(CMemoryUnitManagerData*);
-int fn_80084AC0(CMemoryUnitManagerData*);
-int fn_80084C68(CMemoryUnitManagerData*);
-int fn_80084EA0(CMemoryUnitManagerData*);
-int fn_80084FB4(CMemoryUnitManagerData*);
-int fn_80085284(CMemoryUnitManagerData*);
-void fn_800853CC(CMemoryUnitManagerData*);
+int ProcessSaveDataState__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
+int ProcessDeleteDataState__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
+int ProcessLoadDataState__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
+int ProcessFormatState__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
+int ProcessCheckAvailableSpaceState__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
+int ProcessCheckFileExistState__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
+void __ct__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
 int CMemoryUnitManager_BeginCommand(CMemoryUnitManagerData*, int);
 int UpdateState__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
 int fn_80085DEC(CMemoryUnitManagerData*, const void*);
@@ -304,19 +304,19 @@ void Update__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
                 GameEventPayload payload;
                 payload.flags = 128;
                 payload.size = 4;
-                fn_80043D54(_g_Game, 29, 0, &payload, 0);
+                TriggerLinks__5CGameFsP6CActorPCv(_g_Game, 29, 0, &payload, 0);
             } else {
                 GameEventPayload payload;
                 payload.flags = 64;
                 payload.size = 4;
-                fn_80043D54(_g_Game, 29, 0, &payload, 0);
+                TriggerLinks__5CGameFsP6CActorPCv(_g_Game, 29, 0, &payload, 0);
             }
             self->isConnected = connected;
         }
     }
 }
 
-int fn_80084810(CMemoryUnitManagerData* self) {
+int ProcessSaveDataState__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
     int done = 0;
     if (self->cmd.inProgress == 0) {
         _gpGCNMemoryUnitManager->busy = 1;
@@ -359,13 +359,13 @@ int fn_80084810(CMemoryUnitManagerData* self) {
         }
     }
     if (done == 1) {
-        fn_800853CC(self);
+        __ct__18CMemoryUnitManagerFv(self);
         _gpGCNMemoryUnitManager->busy = 0;
     }
     return 1;
 }
 
-int fn_80084AC0(CMemoryUnitManagerData* self) {
+int ProcessDeleteDataState__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
     int done = 0;
     if (self->cmd.inProgress == 0) {
         if (self->cmd.errorCode == 0) {
@@ -399,11 +399,11 @@ int fn_80084AC0(CMemoryUnitManagerData* self) {
         }
     }
     if (done == 1)
-        fn_800853CC(self);
+        __ct__18CMemoryUnitManagerFv(self);
     return 1;
 }
 
-int fn_80084C68(CMemoryUnitManagerData* self) {
+int ProcessLoadDataState__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
     SaveHeader hdr;
     int done = 0;
     if (self->cmd.inProgress == 0) {
@@ -448,11 +448,11 @@ int fn_80084C68(CMemoryUnitManagerData* self) {
         }
     }
     if (done == 1)
-        fn_800853CC(self);
+        __ct__18CMemoryUnitManagerFv(self);
     return 1;
 }
 
-int fn_80084EA0(CMemoryUnitManagerData* self) {
+int ProcessFormatState__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
     int done = 0;
     if (self->cmd.inProgress == 0) {
         if (self->cmd.errorCode == 0 || self->cmd.errorCode == 7 || self->cmd.errorCode == 11 || self->cmd.errorCode == 10) {
@@ -473,11 +473,11 @@ int fn_80084EA0(CMemoryUnitManagerData* self) {
         }
     }
     if (done == 1)
-        fn_800853CC(self);
+        __ct__18CMemoryUnitManagerFv(self);
     return 1;
 }
 
-int fn_80084FB4(CMemoryUnitManagerData* self) {
+int ProcessCheckAvailableSpaceState__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
     int done = 0;
     if (self->cmd.inProgress == 0) {
         if (self->cmd.errorCode == 0) {
@@ -533,11 +533,11 @@ int fn_80084FB4(CMemoryUnitManagerData* self) {
         }
     }
     if (done == 1)
-        fn_800853CC(self);
+        __ct__18CMemoryUnitManagerFv(self);
     return 1;
 }
 
-int fn_80085284(CMemoryUnitManagerData* self) {
+int ProcessCheckFileExistState__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
     int done = 0;
     if (self->cmd.inProgress == 0) {
         if (self->cmd.errorCode == 0) {
@@ -561,11 +561,11 @@ int fn_80085284(CMemoryUnitManagerData* self) {
         }
     }
     if (done == 1)
-        fn_800853CC(self);
+        __ct__18CMemoryUnitManagerFv(self);
     return 1;
 }
 
-void fn_800853CC(CMemoryUnitManagerData* self) {
+void __ct__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
     SaveRequest reqCopy;
     void* cbData = self->callbackData;
     MemUnitCallback cb = self->callback;
@@ -599,7 +599,7 @@ CMemoryUnitManagerData* fn_80085504(CMemoryUnitManagerData* self) {
     return self;
 }
 
-void fn_800855B4(CMemoryUnitManagerData* self, int flags) {
+void __dt__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self, int flags) {
     DestroyXString(&self->cmd.cmdStr);
     DestroyXString(&self->req.str2);
     DestroyXString(&self->req.str1);
@@ -608,7 +608,7 @@ void fn_800855B4(CMemoryUnitManagerData* self, int flags) {
 }
 
 void CMemoryUnitManager_Initialize(CMemoryUnitManagerData* self, void* arg) {
-    fn_80009FAC(arg);
+    MEMORY_UNIT_Initialize__FPc(arg);
     MEMORY_UNIT_EnableScanning__Fv();
     self->isInitialized = 1;
 }
@@ -748,7 +748,7 @@ int fn_80085C68(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCal
             self->req.resultError = 0;
         else
             self->req.resultError = 1;
-        fn_800853CC(self);
+        __ct__18CMemoryUnitManagerFv(self);
     } else {
         LogWarning__5CGameFPCce(_g_Game, lbl_80262D10, self->state);
     }
@@ -763,19 +763,19 @@ int fn_80085D00(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCal
         self->req.resultError = 0;
     else
         self->req.resultError = 1;
-    fn_800853CC(self);
+    __ct__18CMemoryUnitManagerFv(self);
     return 1;
 }
 
 int UpdateState__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
     switch (self->state) {
         case 0: break;
-        case 1: fn_80084810(self); break;
-        case 3: fn_80084AC0(self); break;
-        case 2: fn_80084C68(self); break;
-        case 4: fn_80084EA0(self); break;
-        case 5: fn_80084FB4(self); break;
-        case 6: fn_80085284(self); break;
+        case 1: ProcessSaveDataState__18CMemoryUnitManagerFv(self); break;
+        case 3: ProcessDeleteDataState__18CMemoryUnitManagerFv(self); break;
+        case 2: ProcessLoadDataState__18CMemoryUnitManagerFv(self); break;
+        case 4: ProcessFormatState__18CMemoryUnitManagerFv(self); break;
+        case 5: ProcessCheckAvailableSpaceState__18CMemoryUnitManagerFv(self); break;
+        case 6: ProcessCheckFileExistState__18CMemoryUnitManagerFv(self); break;
     }
     return 1;
 }

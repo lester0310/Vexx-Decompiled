@@ -60,6 +60,8 @@ Full rules: [`analysis-notes/README.md`](analysis-notes/README.md).
   [`2026-12-25-naming-phase.md`](analysis-notes/sessions/2026-12-25-naming-phase.md), and only that way: add a row with its evidence to
   `tools/names/names.tsv`, run `python3 tools/names/rename.py` (dry run, then `--write`), then the gates.
   Never rename by hand. Notes keep the old names: search `names.tsv` for the address to find the new one.
+  Every name with the evidence `INFERRED` needs the comment `// Name INFERRED (not recovered): ...` directly above the function. `rename.py` writes and removes it, and
+  `tests/test_names.py` checks it.
 - **Machine output** (dumps, bundles, run logs) goes in `analysis-notes/runs/`,
   which is git-ignored.
 

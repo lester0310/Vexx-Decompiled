@@ -186,7 +186,7 @@ void fn_801CB6F0(Creature* self) {
 // 0x801CB824 (320 bytes)
 void AdvanceStunFarMode__9CCreatureFf(Creature* self, float time) {
     if (self->animationDone)
-        fn_800D5944(self, 9);
+        PlayAnyModeAnimationFrom__6CActorFi(self, 9);
     if (((self->byte105 | self->byte104) & 1) && self->ModeTime() > 0.2f) {
         SetModeFinished(self, 0);
         if (self->IsDead()) {
@@ -214,7 +214,7 @@ void EnterStunHighMode__9CCreatureFv(Creature* self) {
 // 0x801CBA50 (388 bytes)
 void AdvanceStunHighMode__9CCreatureFf(Creature* self, float time) {
     if (self->animationDone)
-        fn_800D5944(self, 10);
+        PlayAnyModeAnimationFrom__6CActorFi(self, 10);
     if (((self->byte105 | self->byte104) & 1) && self->ModeTime() > 0.2f) {
         SetModeFinished(self, 0);
         if (self->IsDead()) {
@@ -253,7 +253,7 @@ void AdvanceStunFuryMode__9CCreatureFf(Creature* self, float time) {
         point *= ahead;
         point += player->Position();
         point.y += self->value780;
-        fn_800D12E8(self, point);
+        SetMovementTowards__6CActorFRC7vector3(self, point);
         ChangeAngles(self).y = CurrentAngles(player).y - 3.1415927f;
     }
 }

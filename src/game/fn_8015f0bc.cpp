@@ -11,7 +11,7 @@ extern const float lbl_802759E0;
 
 void LogWarning__5CGameFPCce(void* game, const char* fmt, ...);
 float x_1oversqrt__Ff(float x);
-void fn_800D2FEC(void* actor, float a, float b, float c);
+void SetScale__6CActorFfff(void* actor, float a, float b, float c);
 void Setup__6CActorFv(void* actor);
 
 void Setup__12CAccentLightFv(char* self) {
@@ -58,7 +58,7 @@ void Setup__12CAccentLightFv(char* self) {
     pOut->y *= factor;
     pOut->z *= factor;
     // Passing the literal here retains the retail chain of argument copies.
-    fn_800D2FEC(self, 1000000.0f, 1000000.0f, 1000000.0f);
+    SetScale__6CActorFfff(self, 1000000.0f, 1000000.0f, 1000000.0f);
     Setup__6CActorFv(self);
 }
 }

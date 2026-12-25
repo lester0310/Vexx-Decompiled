@@ -80,8 +80,8 @@ struct WidgetChildren { Widget *firstChild, *lastChild; int count; Widget* first
 struct ByteColor { unsigned char r, g, b, a; ByteColor() {} ByteColor(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } ByteColor(unsigned char x, unsigned char y, unsigned char z, unsigned char w) { a = w; b = z; g = y; r = x; } void set(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } void setRgba(unsigned char x, unsigned char y, unsigned char z, unsigned char w) { r = x; g = y; b = z; a = w; } void fromFloats(float x, float y, float z, float w) { r = (int)(x * 255.0f); g = (int)(y * 255.0f); b = (int)(z * 255.0f); a = (int)(w * 255.0f); } ByteColor(unsigned char x, unsigned char y, unsigned char z, unsigned char w, void*) { r = x; g = y; b = z; a = w; } };
 struct Vector2 { float x, y; Vector2() {} inline Vector2(float a, float b); void copy(float a, float b) { x = a; y = b; } float& X() { return x; } float& Y() { return y; } };
 extern "C" {
-int fn_800D2424(void*);
-int fn_800D2454(void*);
+int JoystickIsActive__6CActorCFv(void*);
+int JoysticksAreActive__6CActorCFv(void*);
 }
 struct Point3 { float x, y, z; };
 struct WidgetMethods {
@@ -282,8 +282,8 @@ struct Widget {
     int isC(unsigned mask) const { int r = 0; if (state & mask) r = 1; return r; }
     Widget* first() const { return children.first(); }
     int focusable() const { int can = 0; if (active && in(1)) can = 1; return can; }
-    int usesInput1() { int uses = 0; if (inputMode && fn_800D2424(this)) uses = 1; return uses; }
-    int usesInput2() { int uses = 0; if (inputMode && fn_800D2454(this)) uses = 1; return uses; }
+    int usesInput1() { int uses = 0; if (inputMode && JoystickIsActive__6CActorCFv(this)) uses = 1; return uses; }
+    int usesInput2() { int uses = 0; if (inputMode && JoysticksAreActive__6CActorCFv(this)) uses = 1; return uses; }
     int accepts(int player) const { int r = 0; if (!player || !players || ((players >> (player - 1)) & 1)) r = 1; return r; }
     const Point3& Scale() const { return size3; }
     Widget* after() const { return next; }
@@ -301,7 +301,7 @@ Widget** fn_80245260(Widget**, Widget**, Widget* const*);
 void fn_80245294(void*, Widget**);
 void fn_802451C4(void*, int);
 extern TextMessageList* lbl_802A6328;
-void fn_800F31B4(Widget* self, int flags);
+void __dt__7CWidgetFv(Widget* self, int flags);
 
 // 0x800EEB20 CTextMessage::CTextMessage
 void* __ct__7CWidgetFUiPCc(void*, unsigned, const char*);
@@ -347,17 +347,17 @@ void __dt__17CCommonSelectMenuFv(Widget* self, int flags) {
             lbl_802A6328 = 0;
         }
     }
-    fn_800F31B4(self, flags);
+    __dt__7CWidgetFv(self, flags);
 }
 
 // 0x800EECF4 fn_800EECF4
 void fn_800EECF4(Widget* self) { self->call()->refresh(); }
 
 // 0x800EED28 Update__17CCommonSelectMenuFf
-void fn_800F054C(Widget* self, float seconds);
-void Update__17CCommonSelectMenuFf(Widget* self, float seconds) { fn_800F054C(self, seconds); }
+void Update__7CWidgetFf(Widget* self, float seconds);
+void Update__17CCommonSelectMenuFf(Widget* self, float seconds) { Update__7CWidgetFf(self, seconds); }
 
 // 0x800EED48 Render__17CCommonSelectMenuFv
-void fn_800F02DC(Widget* self);
-void Render__17CCommonSelectMenuFv(Widget* self) { fn_800F02DC(self); }
+void Render__7CWidgetFv(Widget* self);
+void Render__17CCommonSelectMenuFv(Widget* self) { Render__7CWidgetFv(self); }
 }

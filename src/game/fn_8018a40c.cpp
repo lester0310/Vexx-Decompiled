@@ -68,7 +68,7 @@ float x_MinAngleDiff__Fff(float, float);
 void* Refresh__6CActorCFv(void*);
 void AddPhysics__6CActorFv(void*);
 void SetRotations__6CActorFRC7radian3(void*, const radian3*);
-void fn_800D5944(void*, int);
+void PlayAnyModeAnimationFrom__6CActorFi(void*, int);
 
 static inline void NormalizeVec(vector3& v, float big) {
     float lenSq = v.x * v.x + v.y * v.y + v.z * v.z;
@@ -423,17 +423,17 @@ void SlopeSlideAdvanceNormal__13CPlayerObjectFf(char* self, float dt) {
         if (f13_anim > lbl_8027C420) {
             if (*(int*)(self + 2620) != 186) {
                 *(int*)(self + 2620) = 186;
-                fn_800D5944(self, 186);
+                PlayAnyModeAnimationFrom__6CActorFi(self, 186);
             }
         } else if (f13_anim < lbl_8027C424) {
             if (*(int*)(self + 2620) != 185) {
                 *(int*)(self + 2620) = 185;
-                fn_800D5944(self, 185);
+                PlayAnyModeAnimationFrom__6CActorFi(self, 185);
             }
         } else {
             if (*(int*)(self + 2620) != 86) {
                 *(int*)(self + 2620) = 86;
-                fn_800D5944(self, 86);
+                PlayAnyModeAnimationFrom__6CActorFi(self, 86);
             }
         }
     }

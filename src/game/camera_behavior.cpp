@@ -43,11 +43,11 @@ void End__6CActorFv(CActor* self);
 int ParseProperty__6CActorFR15CTextFileParser(CActor* self, CTextFileParser* parser);                       // CActor::ParseProperty
 int HandleMessage__6CActorFP6CActoriPCvPCv(CActor* self, CActor* sender, int message, const float* value); // CActor: receives a message
 void TurnOn__6CActorFv(CActor* self);                                               // CActor::TurnOn
-void fn_800CC3E0(CActor* self);                                               // CActor::TurnOff
+void TurnOff__6CActorFv(CActor* self);                                               // CActor::TurnOff
 int Setup__20CCosineInterpolationFfff(CCosineInterpolation* self, float from, float to, float duration);
 void ClearStandbyState__15CCameraBehaviorFv(CCameraBehavior* self);
-void fn_80116EF0(CCameraBehavior* self, float dt);
-void fn_80116A70(CCameraBehavior* self);
+void UpdateStandbyState__15CCameraBehaviorFf(CCameraBehavior* self, float dt);
+void Initialize__15CCameraBehaviorFv(CCameraBehavior* self);
 void CameraBehaviorTurnOff__15CCameraBehaviorFv(CCameraBehavior* self);
 void fn_8011701C(CCameraBehavior* self);
 void EnableNoCameraCollisionFaceFlags(CCameraBehavior* self);
@@ -120,7 +120,7 @@ void CameraBehaviorTurnOff__15CCameraBehaviorFv(CCameraBehavior* self) {
     }
 }
 
-CBlendedCamera* fn_80115E50(const CCameraBehavior* self) {
+CBlendedCamera* GetThirdPersonCamera__15CCameraBehaviorCFv(const CCameraBehavior* self) {
     return ActorCast<CThirdPersonCamera, &lbl_802A6460>(BlendedCamera(self));
 }
 }
@@ -157,7 +157,7 @@ vector3 CCameraBehavior::SuggestedPosition() const {
 }
 
 extern "C" {
-void fn_801162D0(CCameraBehavior* self, const vector3& wanted, int priority, int a, const char* name) {
+void AddPositionToCamera__15CCameraBehaviorFRC7vector3Q214CBlendedCamera17ePositionPriorityiPc(CCameraBehavior* self, const vector3& wanted, int priority, int a, const char* name) {
     vector3 position = wanted;
     if (self->m_flags & 4)
         position = self->m_lastPosition;
@@ -217,7 +217,7 @@ void Update__15CCameraBehaviorFf(CCameraBehavior* self, float dt) {
     }
     if (BlendedCamera(self) && self->m_preventsUserControl)
         BlendedCamera(self)->m_controlTime++;
-    fn_80116EF0(self, dt);
+    UpdateStandbyState__15CCameraBehaviorFf(self, dt);
 }
 
 const TypeInfo* fn_801169C0() { return &lbl_802A63C0; }
@@ -241,11 +241,11 @@ void* __ct__15CCameraBehaviorFPCcPCcPCc(void* object, const char* a, const char*
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, a, b, c);
     SetVirtualFunctions(self, lbl_802AFC40);
     self->m_blend.Reset();
-    fn_80116A70(self);
+    Initialize__15CCameraBehaviorFv(self);
     return self;
 }
 
-void fn_80116A70(CCameraBehavior* self) {
+void Initialize__15CCameraBehaviorFv(CCameraBehavior* self) {
     self->m_maxStrength = 1.0f;
     self->m_timeToReachMaxStrength = 0.0f;
     self->m_timeToTurnOff = 0.0f;
@@ -311,7 +311,7 @@ void TurnOn__15CCameraBehaviorFv(CCameraBehavior* self) {
 void TurnOff__15CCameraBehaviorFv(CCameraBehavior* self) {
     if (self->m_isOn) {
         self->m_flags |= 2;
-        fn_800CC3E0(self);
+        TurnOff__6CActorFv(self);
     }
     ClearStandbyState__15CCameraBehaviorFv(self);
 }
@@ -320,27 +320,27 @@ void TurnOff__15CCameraBehaviorFv(CCameraBehavior* self) {
 extern const float lbl_8026D648 = 0.0f;
 
 // Is off, and does not turn on
-int fn_80116C8C(const CCameraBehavior* self) {
+int IsInactive__15CCameraBehaviorCFv(const CCameraBehavior* self) {
     if (self->Slot61() <= 0.0f && self->m_blend.EndsAtZero() && self->m_blend.IsOver())
         return 1;
     return 0;
 }
 
 // Turns off now
-int fn_80116D0C(const CCameraBehavior* self) {
+int IsTurningOff__15CCameraBehaviorCFv(const CCameraBehavior* self) {
     if ((self->m_blend.EndsAtZero() && !self->m_blend.IsOver()) || (self->m_flags & 2))
         return 1;
     return 0;
 }
 
 // Turns on now
-int fn_80116D60(const CCameraBehavior* self) {
+int IsTurningOn__15CCameraBehaviorCFv(const CCameraBehavior* self) {
     if (!self->m_blend.EndsAtZero() && !self->m_blend.IsOver())
         return 1;
     return 0;
 }
 
-CBlendedCamera* fn_80116DA4(const CCameraBehavior* self) { return BlendedCamera(self); }
+CBlendedCamera* Camera__15CCameraBehaviorCFv(const CCameraBehavior* self) { return BlendedCamera(self); }
 
 int ShouldGenerateSuggestedPosition__15CCameraBehaviorFv(const CCameraBehavior* self) {
     if (self->m_affectsTarget && self->m_horizontalOffset > 0.0f && self->m_verticalOffset > 0.0f) {
@@ -352,7 +352,7 @@ int ShouldGenerateSuggestedPosition__15CCameraBehaviorFv(const CCameraBehavior* 
 }
 
 // Starts the countdown of TurnBackOnCountdown when Stop() asked for it.
-void fn_80116EC0(CCameraBehavior* self) {
+void HandleUserControlEnds__15CCameraBehaviorFv(CCameraBehavior* self) {
     if (self->m_startsCountdown) {
         self->m_startsCountdown = 0;
         if (self->m_turnBackOnTime != -1.0f)
@@ -361,7 +361,7 @@ void fn_80116EC0(CCameraBehavior* self) {
 }
 
 // Counts down and turns on again.
-void fn_80116EF0(CCameraBehavior* self, float dt) {
+void UpdateStandbyState__15CCameraBehaviorFf(CCameraBehavior* self, float dt) {
     if (self->m_countdown > 0.0f) {
         self->m_countdown -= dt;
         if (self->m_countdown < 0.0f && !self->m_isOn)
@@ -370,7 +370,7 @@ void fn_80116EF0(CCameraBehavior* self, float dt) {
 }
 
 // Turns off, and on again after some time.
-void fn_80116F58(CCameraBehavior* self) {
+void PutOnStandby__15CCameraBehaviorFv(CCameraBehavior* self) {
     if (self->m_isOn) {
         self->Slot67();
         if (self->m_turnBackOnTime != -1.0f)

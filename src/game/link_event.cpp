@@ -31,11 +31,11 @@ void Release__6CActorFv(CActor* actor);
 
 const char* x_strchr__FPCcc(const char* text, char character);
 CActorIterator FirstActorByName__10CActorTreeCFPCc(void* tree, const char* name, ...);
-const char* fn_800D4518(const CActor* actor);
-int fn_800D6180(const CActor* actor);
+const char* ModeName__6CActorCFv(const CActor* actor);
+int AnimationLoopNumber__6CActorCFv(const CActor* actor);
 
-CLinkEvent* fn_8006B9F0(void* memory, const CActorCall* descriptor);
-CLinkEvent* fn_8006BA44(void* memory, const CActorCall* descriptor);
+CLinkEvent* __ct__24CLinkEventToCallFunctionFM6CActorFPCvPv_v(void* memory, const CActorCall* descriptor);
+CLinkEvent* __ct__24CLinkEventToCallFunctionFM6CActorFPCvPvf_v(void* memory, const CActorCall* descriptor);
 CLinkEvent* __ct__28CLinkEventToStartOrStopTimerFi(void* memory, int);
 CLinkEvent* __ct__20CLinkEventToActivateFi(void* memory, int);
 CLinkEvent* __ct__28CLinkEventToChangeVisibilityFi(void* memory, int);
@@ -119,7 +119,7 @@ CActor* CLinkEvent::FindSource(int type, CLevel& level, CActor* first, CActor* s
             return second->DrivingPart();
         break;
     case 10:
-        if (second && fn_800D4CFC(second))
+        if (second && DrivenMachinePartCount__6CActorCFv(second))
             return DrivenMachinePart__6CActorCFi(second, 0);
         break;
     case 11:
@@ -127,7 +127,7 @@ CActor* CLinkEvent::FindSource(int type, CLevel& level, CActor* first, CActor* s
             return target->DrivingPart();
         break;
     case 12:
-        if (target && fn_800D4CFC(target))
+        if (target && DrivenMachinePartCount__6CActorCFv(target))
             return DrivenMachinePart__6CActorCFi(target, 0);
         break;
     case 13:
@@ -186,7 +186,7 @@ CActor* CLinkEvent::FindTarget(int type, unsigned int number, CLevel& level, CAc
             result = second->DrivingPart();
         break;
     case 10:
-        if (second && fn_800D4CFC(second))
+        if (second && DrivenMachinePartCount__6CActorCFv(second))
             result = DrivenMachinePart__6CActorCFi(second, 0);
         break;
     case 11:
@@ -367,7 +367,7 @@ inline CLinkEvent::CLinkEvent() {
 
 extern "C" {
 // 0x80059030 (320 bytes): CreatePredefinedEvent__10CLinkEventFPCc
-CLinkEvent* fn_80059030(const char* name) {
+CLinkEvent* CreatePredefinedEvent__10CLinkEventFPCc(const char* name) {
     CLinkEvent* result = 0;
     const PredefinedEvent* found = 0;
     int low = 0;
@@ -468,9 +468,9 @@ void CLinkEvents::Start(CLevel& level, CActor* first, CActor* second, CPendingLi
         const CLinkEvent* event = items[i];
         int happens = 1;
         if (reinterpret_cast<const int*>(event->field14.data)[-2])
-            happens = x_stricmp(event->field14.data, fn_800D4518(second)) == 0;
+            happens = x_stricmp(event->field14.data, ModeName__6CActorCFv(second)) == 0;
         if (event->state && second)
-            happens = event->IsForState(fn_800D6180(second));
+            happens = event->IsForState(AnimationLoopNumber__6CActorCFv(second));
         if (happens && event->chance != 0.0f) {
             if (event->chance > 0.0f) {
                 if (chosen) {
@@ -602,68 +602,68 @@ extern "C" {
 // 0x8005A0E4 (68 bytes): MakeEventToFall__Fv
 inline CLinkEvent* MakeEventToFall__Fv() {
     CActorCall descriptor = lbl_8025B9D8;
-    return fn_8006B9F0(__nw__19CGameClassAllocatorUi(0x40), &descriptor);
+    return __ct__24CLinkEventToCallFunctionFM6CActorFPCvPv_v(__nw__19CGameClassAllocatorUi(0x40), &descriptor);
 }
 
-// 0x8005A128 (44 bytes): fn_8005A128
-inline CLinkEvent* fn_8005A128() {
+// 0x8005A128 (44 bytes): MakeEventToHide__Fv
+inline CLinkEvent* MakeEventToHide__Fv() {
     return __ct__20CLinkEventToActivateFi(__nw__19CGameClassAllocatorUi(0x38), 0);
 }
 
 // 0x8005A154 (68 bytes): MakeEventToHold__Fv
 inline CLinkEvent* MakeEventToHold__Fv() {
     CActorCall descriptor = lbl_8025B9E0;
-    return fn_8006BA44(__nw__19CGameClassAllocatorUi(0x40), &descriptor);
+    return __ct__24CLinkEventToCallFunctionFM6CActorFPCvPvf_v(__nw__19CGameClassAllocatorUi(0x40), &descriptor);
 }
 
 // 0x8005A198 (68 bytes): MakeEventToRelease__Fv
 inline CLinkEvent* MakeEventToRelease__Fv() {
     CActorCall descriptor = lbl_8025B9E8;
-    return fn_8006B9F0(__nw__19CGameClassAllocatorUi(0x40), &descriptor);
+    return __ct__24CLinkEventToCallFunctionFM6CActorFPCvPv_v(__nw__19CGameClassAllocatorUi(0x40), &descriptor);
 }
 
-// 0x8005A1DC (44 bytes): fn_8005A1DC
-inline CLinkEvent* fn_8005A1DC() {
+// 0x8005A1DC (44 bytes): MakeEventToStartTimer__Fv
+inline CLinkEvent* MakeEventToStartTimer__Fv() {
     return __ct__28CLinkEventToStartOrStopTimerFi(__nw__19CGameClassAllocatorUi(0x34), 1);
 }
 
-// 0x8005A208 (44 bytes): fn_8005A208
-inline CLinkEvent* fn_8005A208() {
+// 0x8005A208 (44 bytes): MakeEventToStopTimer__Fv
+inline CLinkEvent* MakeEventToStopTimer__Fv() {
     return __ct__28CLinkEventToStartOrStopTimerFi(__nw__19CGameClassAllocatorUi(0x34), 0);
 }
 
-// 0x8005A234 (44 bytes): fn_8005A234
-inline CLinkEvent* fn_8005A234() {
+// 0x8005A234 (44 bytes): MakeEventToTurnInvisible__Fv
+inline CLinkEvent* MakeEventToTurnInvisible__Fv() {
     return __ct__28CLinkEventToChangeVisibilityFi(__nw__19CGameClassAllocatorUi(0x30), 0);
 }
 
-// 0x8005A260 (44 bytes): fn_8005A260
-inline CLinkEvent* fn_8005A260() {
+// 0x8005A260 (44 bytes): MakeEventToTurnOffCollision__Fv
+inline CLinkEvent* MakeEventToTurnOffCollision__Fv() {
     return __ct__27CLinkEventToChangeCollisionFi(__nw__19CGameClassAllocatorUi(0x30), 0);
 }
 
-// 0x8005A28C (44 bytes): fn_8005A28C
-inline CLinkEvent* fn_8005A28C() {
+// 0x8005A28C (44 bytes): MakeEventToTurnOff__Fv
+inline CLinkEvent* MakeEventToTurnOff__Fv() {
     return __ct__23CLinkEventToTurnOnOrOffFi(__nw__19CGameClassAllocatorUi(0x30), 0);
 }
 
-// 0x8005A2B8 (44 bytes): fn_8005A2B8
-inline CLinkEvent* fn_8005A2B8() {
+// 0x8005A2B8 (44 bytes): MakeEventToTurnOnCollision__Fv
+inline CLinkEvent* MakeEventToTurnOnCollision__Fv() {
     return __ct__27CLinkEventToChangeCollisionFi(__nw__19CGameClassAllocatorUi(0x30), 1);
 }
 
-// 0x8005A2E4 (44 bytes): fn_8005A2E4
-inline CLinkEvent* fn_8005A2E4() {
+// 0x8005A2E4 (44 bytes): MakeEventToTurnOn__Fv
+inline CLinkEvent* MakeEventToTurnOn__Fv() {
     return __ct__23CLinkEventToTurnOnOrOffFi(__nw__19CGameClassAllocatorUi(0x30), 1);
 }
 
-// 0x8005A310 (44 bytes): fn_8005A310
-inline CLinkEvent* fn_8005A310() {
+// 0x8005A310 (44 bytes): MakeEventToTurnVisible__Fv
+inline CLinkEvent* MakeEventToTurnVisible__Fv() {
     return __ct__28CLinkEventToChangeVisibilityFi(__nw__19CGameClassAllocatorUi(0x30), 1);
 }
 
-// 0x8005A33C (44 bytes): fn_8005A33C
-inline CLinkEvent* fn_8005A33C() {
+// 0x8005A33C (44 bytes): MakeEventToUnhide__Fv
+inline CLinkEvent* MakeEventToUnhide__Fv() {
     return __ct__20CLinkEventToActivateFi(__nw__19CGameClassAllocatorUi(0x38), 1);
 }
 

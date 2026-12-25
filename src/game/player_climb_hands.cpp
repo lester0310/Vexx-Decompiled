@@ -174,13 +174,13 @@ void fn_801ED980(CPlayerClimb* self, PlayerMode mode) {
     if (found) {
         int index = found->index;
         int slot = AnimationOfMode(mode);
-        self->animations[slot].step = GetAnimationDuration__5CMeshCFi(fn_800D2AE4(self->player), index) / 100.0f;
+        self->animations[slot].step = GetAnimationDuration__5CMeshCFi(Mesh__6CActorCFv(self->player), index) / 100.0f;
         float time = 0.0f;
         int i;
         for (i = 0; i < 100; i++) {
             Matrix44 bone;
             bone.Identity();
-            fn_800D2AE4(self->player)->GetBoneMatrix(bone, 34, index, time);
+            Mesh__6CActorCFv(self->player)->GetBoneMatrix(bone, 34, index, time);
             time += self->animations[slot].step;
             self->animations[slot].samples[i].hands[0] = bone.Translation();
             self->animations[slot].samples[i].hands[0].y -= 0.4f;
@@ -189,7 +189,7 @@ void fn_801ED980(CPlayerClimb* self, PlayerMode mode) {
         for (i = 0; i < 100; i++) {
             Matrix44 bone;
             bone.Identity();
-            fn_800D2AE4(self->player)->GetBoneMatrix(bone, 21, index, time);
+            Mesh__6CActorCFv(self->player)->GetBoneMatrix(bone, 21, index, time);
             time += self->animations[slot].step;
             self->animations[slot].samples[i].hands[1] = bone.Translation();
             self->animations[slot].samples[i].hands[1].y -= 0.4f;

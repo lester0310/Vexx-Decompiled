@@ -61,7 +61,7 @@ void SetPosition__6CActorFRC7vector3(CActor*, const LinkVector3*);
 void SetHideTime__6CActorFf(CActor*, float seconds); // hides the actor
 void SetTimer__6CActorFf(CActor*, float seconds); // CActor::SetTimer
 void fn_800D3EC8(CActor*, CActor*, int, void*, void*);
-void fn_800CFCE4(CActor*, int, int, int, int, int, float, float);
+void SetAnimation__6CActorFifQ24Anim9ePlayModeQ25CMesh10eBlendTypefii(CActor*, int, int, int, int, int, float, float);
 
 void* FindByNickName__15CLevelFragmentsFPCc(void* fragments, const char* name); // CLevelFragments::FindByNickName
 void SetUpdated__14CLevelFragmentFi(void* fragment, int);
@@ -88,12 +88,12 @@ void* __ct__23CInstanceValueLinkEventFv(void* memory);
 void* __ct__27CLinkEventToChangeTimeOfDayFv(void* memory);
 void* __ct__17CLinkEventToMergeFv(void* memory);
 void* __ct__27CLinkEventToConnectChannelsFv(void* memory);
-void* fn_8006D140(void* memory);
+void* __ct__30CLinkEventToDisconnectChannelsFv(void* memory);
 void* __ct__18CLinkEventToAttachFv(void* memory);
 void* __ct__25CLinkEventToChangeChannelFv(void* memory);
 void* __ct__22CLinkEventToSpawnActorFv(void* memory);
 void* __ct__26CLinkEventToBounceParticleFv(void* memory);
-void* fn_8006D610(void* memory);
+void* __ct__23CLinkEventToShakeScreenFv(void* memory);
 void* __ct__18CLinkEventToRumbleFv(void* memory);
 void* __ct__27CLinkEventToActivateRumblesFv(void* memory);
 void* __ct__18CLinkEventToDamageFv(void* memory);
@@ -133,7 +133,7 @@ void* __ct__25CLinkEventMorphExpressionFv(void* memory);
 void* fn_800707DC(void* memory);
 void* __ct__21CLinkEventToPlaySoundFv(void* memory);
 void* __ct__25CLinkEventToSpawnParticleFv(void* memory);
-void* fn_80069C5C(void* memory);
+void* __ct__16CWidgetLinkEventFv(void* memory);
 }
 
 struct CLinkEventToActivate;
@@ -145,7 +145,7 @@ struct CLinkEventToTurnOnOrOff;
 struct CTimerLinkEvent;
 
 extern "C" {
-CLinkEvent* fn_8006C338(CLinkEvent*);
+CLinkEvent* __ct__17CLinkEventToResetFv(CLinkEvent*);
 CLinkEventToPlayAnimation* __ct__25CLinkEventToPlayAnimationFi(CLinkEventToPlayAnimation*, int);
 CTimerLinkEvent* __ct__15CTimerLinkEventFv(CTimerLinkEvent*);
 }
@@ -203,7 +203,7 @@ void* fn_8006B088() {
 extern "C" {
 // 0x8006B0B0 (40 bytes): fn_8006B0B0
 void* fn_8006B0B0() {
-    return fn_8006C338(static_cast<CLinkEvent*>(__nw__19CGameClassAllocatorUi(0x2C)));
+    return __ct__17CLinkEventToResetFv(static_cast<CLinkEvent*>(__nw__19CGameClassAllocatorUi(0x2C)));
 }
 }
 
@@ -294,7 +294,7 @@ void* fn_8006B298() {
 extern "C" {
 // 0x8006B2C0 (40 bytes): fn_8006B2C0
 void* fn_8006B2C0() {
-    return fn_8006D140(__nw__19CGameClassAllocatorUi(0x34));
+    return __ct__30CLinkEventToDisconnectChannelsFv(__nw__19CGameClassAllocatorUi(0x34));
 }
 }
 
@@ -336,7 +336,7 @@ void* fn_8006B388() {
 extern "C" {
 // 0x8006B3B0 (40 bytes): fn_8006B3B0
 void* fn_8006B3B0() {
-    return fn_8006D610(__nw__19CGameClassAllocatorUi(0x54));
+    return __ct__23CLinkEventToShakeScreenFv(__nw__19CGameClassAllocatorUi(0x54));
 }
 }
 
@@ -567,7 +567,7 @@ void* fn_8006B8B0() {
 extern "C" {
 // 0x8006B8D8 (40 bytes): fn_8006B8D8
 void* fn_8006B8D8() {
-    return fn_80069C5C(__nw__19CGameClassAllocatorUi(0x58));
+    return __ct__16CWidgetLinkEventFv(__nw__19CGameClassAllocatorUi(0x58));
 }
 }
 
@@ -626,7 +626,7 @@ extern "C" {
 void fn_8006BA98(CLinkEventToCallFunction* self);
 
 // 0x8006B9F0 (84 bytes): CLinkEventToCallFunction::CLinkEventToCallFunction(call)
-CLinkEventToCallFunction* fn_8006B9F0(CLinkEventToCallFunction* self, ActorCall call) {
+CLinkEventToCallFunction* __ct__24CLinkEventToCallFunctionFM6CActorFPCvPv_v(CLinkEventToCallFunction* self, ActorCall call) {
     __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A9BD8;
     fn_8006BA98(self);
@@ -637,7 +637,7 @@ CLinkEventToCallFunction* fn_8006B9F0(CLinkEventToCallFunction* self, ActorCall 
 
 extern "C" {
 // 0x8006BA44 (84 bytes): CLinkEventToCallFunction::CLinkEventToCallFunction(callWithValue)
-CLinkEventToCallFunction* fn_8006BA44(CLinkEventToCallFunction* self, ActorCallWithValue call) {
+CLinkEventToCallFunction* __ct__24CLinkEventToCallFunctionFM6CActorFPCvPvf_v(CLinkEventToCallFunction* self, ActorCallWithValue call) {
     __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A9BD8;
     fn_8006BA98(self);
@@ -682,7 +682,7 @@ void fn_8006BB10(const CLinkEventToCallFunction* self, CActor*, CActor*, CActor*
 
 extern "C" {
 // 0x8006BBF8 (148 bytes): CLinkEventToDestroy::Apply
-void fn_8006BBF8(const CLinkEvent*, CActor*, CActor*, CActor* target) {
+void Apply__19CLinkEventToDestroyCFP6CActorP6CActorP6CActor(const CLinkEvent*, CActor*, CActor*, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D574);
     if (target->Has(0x4000)) {
         LogWarning__5CGameFPCce(_g_Game, lbl_8025D57C, target->name);
@@ -924,7 +924,7 @@ void Apply__23CLinkEventToTurnOnOrOffCFP6CActorP6CActorP6CActor(const CLinkEvent
 
 extern "C" {
 // 0x8006C338 (60 bytes): CLinkEventToReset::CLinkEventToReset
-CLinkEvent* fn_8006C338(CLinkEvent* self) {
+CLinkEvent* __ct__17CLinkEventToResetFv(CLinkEvent* self) {
     __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A99F8;
     return self;
@@ -957,7 +957,7 @@ extern "C" {
 // 0x8006C414 (120 bytes): CLinkEventToPlayAnimation::Apply
 void Apply__25CLinkEventToPlayAnimationCFP6CActorP6CActorP6CActor(const CLinkEventToPlayAnimation* self, CActor*, CActor*, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D790, self->animation);
-    fn_800CFCE4(target, self->animation, 0, 0, 0, 0, 1.0f, 0.0f);
+    SetAnimation__6CActorFifQ24Anim9ePlayModeQ25CMesh10eBlendTypefii(target, self->animation, 0, 0, 0, 0, 1.0f, 0.0f);
 }
 }
 

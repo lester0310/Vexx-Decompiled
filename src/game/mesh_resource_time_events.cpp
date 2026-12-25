@@ -46,7 +46,7 @@ CMeshResource* CMeshResource::__ct() {
 }
 
 extern "C" {
-void fn_800FBBE4(CMeshResource* self, int flags) {
+void __dt__13CMeshResourceFv(CMeshResource* self, int flags) {
     self->table = lbl_802AF5B8;
     fn_801277A4(self);
     while (self->objects.end() > self->objects.begin()) {

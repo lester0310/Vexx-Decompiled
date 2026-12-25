@@ -61,7 +61,7 @@ void fn_8020492C(CPS2AlphaManager* self, const Matrix* world) {
         int i;
         for (i = first; i < self->count - self->savedCount[self->level]; ++i) {
             if (self->entries[self->sorted[i]->entry].matrix != -1) {
-                fn_80011B20(&self->matrices[self->entries[self->sorted[i]->entry].matrix], 0);
+                DRAW_SetL2W__FPC7matrix4PC7matrix4(&self->matrices[self->entries[self->sorted[i]->entry].matrix], 0);
                 first = i;
                 i = self->count - self->savedCount[self->level];
             }

@@ -180,7 +180,7 @@ public:
 extern "C" {
 extern int lbl_802A4AD4;                    // set while bitmaps must not be sent to video memory
 void fn_8000D15C(x_bitmap*);                // registers the bitmap in video memory
-void fn_8000D198(x_bitmap*);                // removes it
+void VRAM_UnRegister__FR8x_bitmap(x_bitmap*);                // removes it
 void fn_8000D1FC(x_bitmap*, int stage);     // activates it
 void fn_8000D244(int stage);                // clears a stage
 }
@@ -249,11 +249,11 @@ public:
     int frameCount;                         // 24
     char unknown28[36];
 
-    CAnimTimer() __asm__("fn_800F9F5C");
+    CAnimTimer() __asm__("__ct__10CAnimTimerFv");
     CAnimTimer(const CAnimTimer& other) __asm__("__ct__10CAnimTimerFRC10CAnimTimer");
     float GetFrame(float time) const __asm__("GetFrame__10CAnimTimerCFf");
     float GetNextFrame(float time) const __asm__("fn_800FA2F0");
-    void UpdateDuration() __asm__("fn_800FA260");
+    void UpdateDuration() __asm__("UpdateDuration__10CAnimTimerFv");
     void SetFrameCount(int count) {
         frameCount = count;
         UpdateDuration();

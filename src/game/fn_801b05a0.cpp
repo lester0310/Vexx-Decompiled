@@ -13,7 +13,7 @@ extern const float lbl_80281600;
 
 void SetActive__6CActorFi(void*, int);
 void SetPosition__6CActorFRC7vector3(void*, const void*);
-float fn_800D6A94(void*);
+float Alpha__6CActorCFv(void*);
 
 struct VtableEntry {
     short delta;
@@ -28,7 +28,7 @@ void fn_801B05A0(char* self) {
     VtableEntry* entry = (VtableEntry*)(vtable + 0x260);
     entry->fn(*(char**)(self + 0x588) + entry->delta, 0);
 
-    if (fn_800D6A94(*(void**)(self + 0x588)) < *threshold) {
+    if (Alpha__6CActorCFv(*(void**)(self + 0x588)) < *threshold) {
         SetActive__6CActorFi(*(void**)(self + 0x588), 0);
         char* act1416 = *(char**)(self + 0x588);
         *(float*)(act1416 + 0x590) = lbl_802815FC;

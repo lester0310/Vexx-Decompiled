@@ -5,7 +5,7 @@ extern const float lbl_802A7A3C;
 extern const float lbl_8027CCEC;
 extern const float lbl_8027CCF0;
 void SetStepping__13CPlayerObjectFiff(void* self, int enabled, float first, float second);
-int fn_800D5944(void* self, int animation);
+int PlayAnyModeAnimationFrom__6CActorFi(void* self, int animation);
 void fn_801981A4(void* self);
 void ZeroPitchAndRoll__13CPlayerObjectFv(void* self);
 
@@ -23,7 +23,7 @@ void IdleSetup__13CPlayerObjectFR6CActor(State* self) {
     SetStepping__13CPlayerObjectFiff(self, 1, lbl_802A7A3C, lbl_802A7A3C);
     self->unknown2808 = lbl_8027CCEC;
     if (self->current) {
-        fn_800D5944(self, self->current);
+        PlayAnyModeAnimationFrom__6CActorFi(self, self->current);
         self->previous = self->current;
         self->current = 0;
     }

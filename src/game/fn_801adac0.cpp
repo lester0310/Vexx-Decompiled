@@ -14,7 +14,7 @@ extern const float lbl_80281128;
 extern const char lbl_802810F8[];
 extern char lbl_80309C0C[];
 
-char* fn_80116DA4(void* self);
+char* Camera__15CCameraBehaviorCFv(void* self);
 float x_sqrt__Ff(float);
 void CDebugI_PrintToScreen_802269B0(void* debug, float x, float y, const char* fmt, ...);
 void LinearVector3Blend__FRC7vector3RC7vector3fi(vector3*, const vector3*, const vector3*, float, int);
@@ -26,7 +26,7 @@ void AdjustYCoordinate__23CMiniGameCameraBehaviorFv(char* self) {
     const float* limit = &lbl_80281114;
     diff = *(vector3*)(self + 72);
     {
-        char* target = fn_80116DA4(self);
+        char* target = Camera__15CCameraBehaviorCFv(self);
         vector3 targetPos;
         const vector3* src = (vector3*)(target + 1356);
         int x = *(int*)(target + 1356);

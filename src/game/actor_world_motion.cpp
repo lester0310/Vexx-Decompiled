@@ -72,7 +72,7 @@ int Move__6CActorFRC7vector3P18CCollisionSubspacei(
         self, delta, collision, response, subspace);
 }
 
-void fn_800D3A48(char* self) {
+void ClearShove__6CActorFv(char* self) {
     WorldVector* shove = reinterpret_cast<WorldVector*>(self + 296);
     shove->x = shove->y = shove->z = lbl_80267C74;
 }

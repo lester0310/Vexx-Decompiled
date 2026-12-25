@@ -96,7 +96,7 @@ struct MeshResource { char field0[32]; int skeleton; char field24[20]; TimerVect
 extern "C" {
 int fn_80246160(int manager, int file);
 void fn_800FA840(Geometry* self);
-void fn_800FB5E4(MeshState* self);
+void Initialize__5CMeshFv(MeshState* self);
 void fn_800FB45C(int* self);
 void fn_0x80229F10(void* vector, int flags);
 void fn_0x8022A05C(void* vector, int flags);
@@ -225,7 +225,7 @@ int Load__Q25CMesh11CAnimationsFPC20CStreamFileNamesListP5CMesh(MeshAnimations* 
 
 // 0x800FB14C CMesh::CMesh
 MeshObject::MeshObject(const MeshResource* resource) {
-    fn_800FB5E4((MeshState*)this);
+    Initialize__5CMeshFv((MeshState*)this);
     ((MeshState*)this)->field0 = resource->skeleton;
     unsigned count = resource->timers.size();
     list.reserve(count);
@@ -250,7 +250,7 @@ void LoadStreams__5CMeshFPC20CStreamFileNamesList(MeshState* self, const StreamN
 }
 
 // 0x800FB380 CMesh::SetBounds
-void fn_800FB380(MeshState* self, const Vector3* bounds) {
+void SetBounds__5CMeshFPC7vector3(MeshState* self, const Vector3* bounds) {
     float width = absolute(bounds[0].x);
     float height = bounds[1].x;
     if (absolute(bounds[0].y) > width) width = absolute(bounds[0].y);
@@ -269,7 +269,7 @@ void fn_800FB45C(int* self) {
 }
 
 // 0x800FB484 CMesh::CMesh
-MeshObject::MeshObject() { fn_800FB5E4((MeshState*)this); }
+MeshObject::MeshObject() { Initialize__5CMeshFv((MeshState*)this); }
 
 // 0x800FB4DC CMesh::~CMesh
 MeshObject::~MeshObject() {
@@ -279,7 +279,7 @@ MeshObject::~MeshObject() {
         if (timer) timer->destroy(3);
         list.popBack();
     }
-    fn_800FB5E4((MeshState*)this);
+    Initialize__5CMeshFv((MeshState*)this);
 }
 extern "C" {
 
@@ -288,7 +288,7 @@ extern const char lbl_8026ACC0[] = "Blocking on an async load for CRC=%x.\n";
 extern const char lbl_8026ACE8[] = "rb";
 
 // 0x800FB5E4 CMesh::Initialize
-void fn_800FB5E4(MeshState* self) {
+void Initialize__5CMeshFv(MeshState* self) {
     self->field0 = 0;
     self->animations = 0;
     self->field8 = 0;

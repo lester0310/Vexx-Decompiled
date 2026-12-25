@@ -110,18 +110,18 @@ ActorModeType* __ct__17CActorModeDetailsFv(ActorModeType* self) {
     return new (self) ActorModeType;
 }
 
-void fn_800D9364(void* pointer);
+void __dl__17CActorModeDetailsFPv(void* pointer);
 void fn_800D92E0(ActorModeType* self, int flags) {
     self->methods = lbl_802AB388;
-    if (flags & 1) fn_800D9364(self);
+    if (flags & 1) __dl__17CActorModeDetailsFPv(self);
 }
 
-void* fn_800D9314(Size size) {
+void* __nw__17CActorModeDetailsFUi(Size size) {
     if (!_g_GameAllocator) return __nwa__FUiPCci(size);
     return _g_GameAllocator->allocate(size);
 }
 
-void fn_800D9364(void* pointer) {
+void __dl__17CActorModeDetailsFPv(void* pointer) {
     if (!_g_GameAllocator) {
         if (pointer) __builtin_vec_delete(pointer);
     } else {
@@ -130,7 +130,7 @@ void fn_800D9364(void* pointer) {
 }
 
 void Reset__10CActorModeFv(ActorMode* self);
-ActorMode* fn_800D93BC(ActorMode* self) {
+ActorMode* __ct__10CActorModeFv(ActorMode* self) {
     self->field1C = 1;
     self->field20 = 1;
     Reset__10CActorModeFv(self);
@@ -148,12 +148,12 @@ void Reset__10CActorModeFv(ActorMode* self) {
     self->field24 = 0;
 }
 
-void* fn_800D9428(Size size) {
+void* __nw__10CActorModeFUi(Size size) {
     if (!_g_GameAllocator) return __nwa__FUiPCci(size);
     return _g_GameAllocator->allocate(size);
 }
 
-void fn_800D9478(void* pointer) {
+void __dl__10CActorModeFPv(void* pointer) {
     if (!_g_GameAllocator) {
         if (pointer) __builtin_vec_delete(pointer);
     } else {

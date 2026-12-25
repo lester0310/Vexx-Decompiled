@@ -189,10 +189,10 @@ struct ControllerMessage {
 extern "C" {
 int x_printf__FPCce(const char*, ...);
 const int& fn_80225DFC(const int&, const int&);  // x_min
-void fn_80050780(CLevel*);                       // CLevel::EnableParticleSystem
+void EnableParticleSystem__6CLevelFv(CLevel*);                       // CLevel::EnableParticleSystem
 void SetMemory__15CParticleSystemFP21CParticleSystemMemory(void*, int);
 void Setup__6CLevelFv(CLevel*);         // CLevel::Setup
-void fn_8004A414(CLevel*, float);  // CLevel::Update
+void Update__6CLevelFf(CLevel*, float);  // CLevel::Update
 void Reload__6CLevelFv(CLevel*, int);    // CLevel::Reload
 char* GetDataFileName__5CGameCFPCcPc(CGame*, const char* name, char* path);
 void* AddTypeInfoFromFile__14CActorTypeListFPCc(CActorTypeList*, const char* path);
@@ -204,7 +204,7 @@ void Set__13CGeneralClockFfiii(CGeneralClock*, float, int, int, int);  // CGener
 int LogWarning__5CGameFPCce(CGame*, const char*, ...);
 CConstDeepIterator FirstActorByName__10CActorTreeCFPCc(const CActorTree*, const char*, ...);
 void __pp__Q210CActorTree18CConstDeepIteratorFv(CConstDeepIterator*);
-void fn_80050C3C(CLevel*, CActor*);  // CLevel::SetMicrophone
+void SetMicrophone__6CLevelFP11CMicrophone(CLevel*, CActor*);  // CLevel::SetMicrophone
 int ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(CLevel*, float, float, float, float, float, float, float, float, const vector3&, CActor*);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
 void CLevelEntryTask__Execute(CLevelEntryTasks*, CLevel*);
@@ -216,9 +216,9 @@ CActor* fn_8015936C(CWorldActor*);
 void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
 void fn_80080DC0(void*);
 void fn_80050268(CLevel*, int);  // CGame::MoveLevelToStandby
-void fn_80044980(CControllers*);
-int fn_800449D4(CControllers*);
-void fn_800D0570(CActor*, const ControllerMessage&);
+void KillAllRumbles__16CGameControllersFv(CControllers*);
+int FindController__16CGameControllersFUi(CControllers*);
+void SetJoystick__6CActorFRC9CJoystick(CActor*, const ControllerMessage&);
 void fn_80218088(ShadowManager*, int);
 void CJinxedLevel__PrepareForPlayerEntry(CJinxedLevel*);
 void fn_80157D98(int, int);
@@ -269,7 +269,7 @@ static inline void SetupMicrophone(CLevel* self) {
         RemoveActor__6CLevelFP6CActor(self, microphone);
         SpawnActor__6CLevelFP6CActorP6CActor(self, microphone, 0);
     }
-    fn_80050C3C(self, microphone);
+    SetMicrophone__6CLevelFP11CMicrophone(self, microphone);
 }
 
 extern "C" {
@@ -374,7 +374,7 @@ void EnableParticleSystem__12CJinxedLevelFv(CJinxedLevel* self) {
         properties.maxSwooshPoints = fn_80225DFC(properties.maxSwooshPoints, limits.swooshPoints);
     }
     x_printf__FPCce("Particle limits: %i particles, %i swoosh points\n", properties.maxParticles, properties.maxSwooshPoints);
-    fn_80050780(self);
+    EnableParticleSystem__6CLevelFv(self);
     SetMemory__15CParticleSystemFP21CParticleSystemMemory(self->particles->unknown4, _g_JinxedGame->slot52());
 }
 
@@ -462,7 +462,7 @@ void fn_801576BC(CJinxedLevel* self, float dt) {
     case 3: Set__13CGeneralClockFfiii(self->clock, 0.0f, 0, 0, 0); break;
     case 4: Set__13CGeneralClockFfiii(self->clock, 0.0f, 0, 6, 0); break;
     }
-    fn_8004A414(self, dt);
+    Update__6CLevelFf(self, dt);
 }
 
 // 0x80157A28: makes sure that the level has a player and a camera.
@@ -521,7 +521,7 @@ extern "C" {
 // CJinxedLevel::Initialize
 void Initialize__12CJinxedLevelFv(CJinxedLevel* self) {
     fn_80157F1C(self);
-    fn_80044980(_g_JinxedGame->controllers);
+    KillAllRumbles__16CGameControllersFv(_g_JinxedGame->controllers);
 }
 
 // CJinxedLevel::Reset
@@ -592,11 +592,11 @@ void fn_801581B0(CJinxedLevel* self, int standby) {
         self->mustPreparePlayer = 1;
         CActor* player = Player__6CLevelCFi(self, 0);
         if (player) {
-            int controller = fn_800449D4(_g_JinxedGame->controllers);
+            int controller = FindController__16CGameControllersFUi(_g_JinxedGame->controllers);
             if (controller != 8) {
                 ControllerMessage message;
                 message.controller = controller;
-                fn_800D0570(player, message);
+                SetJoystick__6CActorFRC9CJoystick(player, message);
             }
         }
     }

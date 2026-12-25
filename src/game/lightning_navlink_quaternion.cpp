@@ -73,7 +73,7 @@ void UNREF__FRCUi(const void*);
 float x_sqrt__Ff(float);
 void fn_80226AF0(ResourceTable*, unsigned int);
 void fn_0x80229BAC(ResourceTable*, unsigned int);
-int fn_800ACD94(const char*, const void*);
+int ResourceSystem_FindFilename__FPCcRCQ25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__(const char*, const void*);
 void __builtin_delete(void*);
 void reserve__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FUi(x_std::vector<int>*, unsigned int);
 void fn_0x8022F440(x_std::vector<int>*, unsigned int);
@@ -172,7 +172,7 @@ bool fn_8022EFDC(ResourceTable* self, unsigned int index) {
     return !self->Entry(index).IsPending();
 }
 
-bool fn_8022F040(const void* self, const char* name) { return fn_800ACD94(name, self) != -1; }
+bool fn_8022F040(const void* self, const char* name) { return ResourceSystem_FindFilename__FPCcRCQ25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__(name, self) != -1; }
 
 Item60* fn_8022F07C(const Item60* from, const Item60* end, Item60* to) {
     for (; from != end; ++to, ++from)

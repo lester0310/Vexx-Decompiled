@@ -58,16 +58,16 @@ struct TransitionActor {
 };
 
 extern "C" {
-void fn_800CFCE4(TransitionActor*, int, float, int, int, float, int, int);
+void SetAnimation__6CActorFifQ24Anim9ePlayModeQ25CMesh10eBlendTypefii(TransitionActor*, int, float, int, int, float, int, int);
 TransitionAnimation* fn_800D00AC(TransitionActor*, int);
 int GetMorphIndex__14CActorTypeInfoCFPCc(TransitionType*);
 extern const float lbl_80267CA8;
 
-void fn_800D5830(TransitionActor* a, const TransitionAnimation& anim, int kind, float duration, int first, int second) {
-    fn_800CFCE4(a, anim.first, anim.speed, anim.second, kind, duration, first, second);
+void SetAnimation__6CActorFRC19CAnimationVariationQ25CMesh10eBlendTypefii(TransitionActor* a, const TransitionAnimation& anim, int kind, float duration, int first, int second) {
+    SetAnimation__6CActorFifQ24Anim9ePlayModeQ25CMesh10eBlendTypefii(a, anim.first, anim.speed, anim.second, kind, duration, first, second);
 }
 
-int fn_800D5878(const TransitionActor* a, const TransitionAnimation& anim) {
+int PlayMorph__6CActorFRC20CMorphExpressionData(const TransitionActor* a, const TransitionAnimation& anim) {
     int result = 0;
     if (a->geometry && a->geometry->mesh && anim.id >= 0 && anim.id < a->type->animations.size()) {
         TransitionMesh* mesh = a->geometry->mesh;
@@ -76,13 +76,13 @@ int fn_800D5878(const TransitionActor* a, const TransitionAnimation& anim) {
     return result;
 }
 
-int fn_800D590C(const TransitionActor* a) {
+int GetMorphIndex__6CActorCFPCc(const TransitionActor* a) {
     int result = -1;
     if (a->type) result = GetMorphIndex__14CActorTypeInfoCFPCc(a->type);
     return result;
 }
 
-int fn_800D5944(TransitionActor* a, int id) {
+int PlayAnyModeAnimationFrom__6CActorFi(TransitionActor* a, int id) {
     TransitionAnimation* anim = fn_800D00AC(a, id);
     if (anim) {
         int kind, first, second;
@@ -90,7 +90,7 @@ int fn_800D5944(TransitionActor* a, int id) {
         TransitionMethod* method = a->transition();
         method->get(reinterpret_cast<char*>(a) + method->offset, a->current(), id,
                     &kind, &duration, &first, &second);
-        fn_800CFCE4(a, anim->first, anim->speed, anim->second, kind, duration, first, second);
+        SetAnimation__6CActorFifQ24Anim9ePlayModeQ25CMesh10eBlendTypefii(a, anim->first, anim->speed, anim->second, kind, duration, first, second);
     }
     return anim ? 1 : 0;
 }
@@ -127,7 +127,7 @@ void GetAnimationTransitionInfo__6CActorCFiiRQ25CMesh10eBlendTypeRfRiRi(Transiti
     }
 }
 
-void fn_800D5B2C(TransitionActor* a, int* kind, float* duration, int* first, int* second) {
+void GetTransitionDataBasedOnModeChange__6CActorCFRQ25CMesh10eBlendTypeRfRiRi(TransitionActor* a, int* kind, float* duration, int* first, int* second) {
     int missing = a->mode == 0;
     TransitionMethod* method = a->transition();
     method->get(reinterpret_cast<char*>(a) + method->offset, missing ? 0 : a->mode->previous, missing ? 0 : a->mode->current,

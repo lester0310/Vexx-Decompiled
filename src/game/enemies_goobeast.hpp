@@ -76,7 +76,7 @@ ActorPtr* linkPointer(ActorPtr*, ActorBase*) __asm__("link__t8safe_ptr1Z6CActorP
 void* constructPointer(ActorPtr*, ActorBase*) __asm__("__ct__17safe_ptr_6CActor_FP6CActor");
 void destroyPointer(ActorPtr*, int) __asm__("_._t8safe_ptr1Z6CActor");
 void destroyCreature(void*, int) __asm__("__dt__9CCreatureFv");
-ActorBase* fn_800E1DFC(ActorBase*);
+ActorBase* FindFirstInstance__10CLightningFPC6CActor(ActorBase*);
 int fn_80196A84(Creature*);
 void HandleDeath__9CCreatureFv(Creature*);
 int CliffCheckSphereCast__9CCreatureCFRC7vector3ffff(Creature*, const Vec3& direction, float, float, float, float);

@@ -77,7 +77,7 @@ extern const vector3 lbl_8031E458; // hand offset
 
 void fn_801815D8(CPlayerObject*);
 float fn_80196D00(CPlayerObject*, const CActor* pole); // height of the pole's top
-void fn_800D5944(CPlayerObject*, int sound);
+void PlayAnyModeAnimationFrom__6CActorFi(CPlayerObject*, int sound);
 float x_atan2__Fff(float y, float x);
 void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
 void GetRotations__6CActorCFP7radian3(const CActor*, vector3*);
@@ -96,7 +96,7 @@ extern "C" void fn_80179238(CPlayerObject* self, CActor* pole) {
     }
     if (self->Position().y >= fn_80196D00(self, pole) - 0.25f) {
         self->SetState(80);
-        fn_800D5944(self, 174);
+        PlayAnyModeAnimationFrom__6CActorFi(self, 174);
         self->m_sound = 174;
         return;
     }

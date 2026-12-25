@@ -548,7 +548,7 @@ extern "C" {
 extern void* _g_Game;
 const char* DataFileName__5CGameCFPCc(const void* game, const char* name);
 void __builtin_delete(void*);
-void fn_800F4938(DummySkeleton*, const quaternion&);
+void BuildDummySkeleton__Q24Anim9CSkeletonFRC10quaternion(DummySkeleton*, const quaternion&);
 void __dt__Q24Anim9CSkeletonFv(DummySkeleton*, int);
 void fn_802565FC(AnimationInfos*);
 void fn_80256028(AnimationInfos*, int);
@@ -596,7 +596,7 @@ void __dt__16CSimpleAnimationFv(CSimpleAnimation* self, int flags) {
 CSimpleAnimations::CSimpleAnimations() : animations(x_std::allocator()) {
     quaternion identity;
     identity.SetIdentity();
-    fn_800F4938(&skeleton, identity);
+    BuildDummySkeleton__Q24Anim9CSkeletonFRC10quaternion(&skeleton, identity);
 }
 
 extern "C" {

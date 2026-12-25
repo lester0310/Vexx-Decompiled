@@ -11,7 +11,7 @@ extern const char lbl_8026EC9C[];
 extern void LogWarning__5CGameFPCce(void*, const char*, ...);
 extern void* fn_8003C3E8(void*, int, int, ...);
 extern void push_back__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FRCQ220CActorInstanceValues12CLevelLookup(void*, void*);
-extern int fn_800524D4(void*);
+extern int LastActorId__6CLevelCFv(void*);
 extern void fn_80248324(void*, unsigned int, int);
 
 // 0x8012658C (292 bytes): AddLevel__20CActorInstanceValuesFRC6CLevel — append actor definition entry to
@@ -31,7 +31,7 @@ void* AddLevel__20CActorInstanceValuesFRC6CLevel(void* self, void* def) {
     push_back__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FRCQ220CActorInstanceValues12CLevelLookup(self, p);
     ValueEntry* item = *(ValueEntry**)(s + 8) - 1;
     item->begin = *(char**)(bufVec + 8) - *(char**)(bufVec + 4);
-    int n = fn_800524D4(def);
+    int n = LastActorId__6CLevelCFv(def);
     item->end = item->begin + n + 1;
     item->id = *(int*)((char*)def + 48);
     unsigned int needed = item->end;

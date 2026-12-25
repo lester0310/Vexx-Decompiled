@@ -191,7 +191,7 @@ String fn_80015648(const String& self, unsigned int length) {
 }
 
 // 0x80015884: printf into the string
-String& fn_80015884(String& self, const char* format, ...) {
+String& x_format__Q25x_std6stringFPCce(String& self, const char* format, ...) {
     char buffer[5001];
     PlatformVaList arguments;
     platform_va_start(arguments, format);
@@ -202,7 +202,7 @@ String& fn_80015884(String& self, const char* format, ...) {
 }
 
 // 0x80015938: operator+(const string&, const char*)
-String fn_80015938(const String& left, const char* right) {
+String __pl__5x_stdFRCQ25x_std6stringPCc(const String& left, const char* right) {
     const unsigned int length = x_strlen(right);
     String result;
     result.Reserve(left.Length() + length);

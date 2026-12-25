@@ -50,7 +50,7 @@ void* __nw__19CGameClassAllocatorUi(unsigned int size);
 void __dl__19CGameClassAllocatorPv(void* memory);
 LinkString* __as__Q25x_std6stringFPCc(LinkString* string, const char* text);
 void __ct__Q25x_std6stringFRCQ25x_std6string(LinkString* string, const LinkString* source);
-void fn_80015884(LinkString* result, const char* format, ...);
+void x_format__Q25x_std6stringFPCce(LinkString* result, const char* format, ...);
 void NarrateLink__5CGameFP6CActorPCce(CGame* game, CActor* actor, const char* format, ...);
 void LogWarning__5CGameFPCce(CGame* game, const char* format, ...);
 void ChangeToDataFileName__5CGameCFRQ25x_std6string(CGame* game, LinkString* fileName);
@@ -69,14 +69,14 @@ void __ct__19CMachinePartFormulaFv(CMachinePartFormula* formula);
 int ParseProperty__19CMachinePartFormulaFR15CTextFileParser(CMachinePartFormula* formula, CTextFileParser* parser);
 void ConnectMachineParts__18CMachineConnectionFR6CActorR6CActoriiQ218CMachineConnection14ConnectionTypeRC19CMachinePartFormula(CActor* source, CActor* target, int sourcePart, int targetPart, int type,
                  const CMachinePartFormula* formula);
-void fn_80101CFC(char* channel);
+void __ct__Q223CChannelChangeBehaviour11CChangeInfoFv(char* channel);
 int ParseProperty__Q223CChannelChangeBehaviour11CChangeInfoFR15CTextFileParser(char* channel, CTextFileParser* parser);
 void BounceEvent__9CParticleFPC10CCollisionff(CParticle* particle, void* collision, float normalMultiplier, float tangentMultiplier);
 void ActivateScreenShake__6CLevelFfUiUifffRC7vector3fff(CLevel* level, float time, unsigned int shakeType, unsigned int directions, float magnitude,
                  float edgeMagnitude, float radius, const LinkVector3& position, float frequency, float inTime,
                  float outTime);
 void fn_80051CA0(CLevel* level, CActor* source, float intensity, float time, float radius, float edgeMultiplier);
-void fn_800D0B50(CActor* actor, float intensity, float time);
+void ActivateRumble__6CActorFff(CActor* actor, float intensity, float time);
 void fn_80051CC4(CLevel* level, int player, float intensity, float time);
 void ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(CLevel* level, float red, float green, float blue, float alpha, float time, float fadeInTime,
                  float fadeOutTime, float radius, const LinkVector3& position, const void* camera);
@@ -87,9 +87,9 @@ int ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(CHistoryItem* item, C
 void PlayPerformanceGroup__6CLevelFPCc(CLevel* level, const char* name);
 void StopPerformanceGroup__6CLevelFPCc(CLevel* level, const char* name);
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const void* pointer);
-void fn_80051F88(CLevel* level, float duration, float change, float offset);
+void ActivateTimeWarp__6CLevelFfff(CLevel* level, float duration, float change, float offset);
 void __ct__Q214CMoveBehaviour9CMoveInfoFv(char* move);
-int fn_8010F338(char* move, CTextFileParser* parser);
+int ParseProperty__Q214CMoveBehaviour9CMoveInfoFR15CTextFileParser(char* move, CTextFileParser* parser);
 void __ct__Q214CTurnBehaviour9CTurnInfoFv(CTurnInfo* turn);
 int fn_80113490(CTurnInfo* turn, CTextFileParser* parser);
 void GetActors__Q214CTurnBehaviour9CTurnInfoCFRP6CActorRP6CActorP6CActorP6CActorP6CActor(const CTurnInfo* turn, CActor** actor, CActor** towards, CActor* sender, CActor* source, CActor* target);
@@ -97,9 +97,9 @@ void Turn__Q214CTurnBehaviour9CTurnInfoCFR6CActorPC6CActor(const CTurnInfo* turn
 CBehaviour* __ct__14CTurnBehaviourFRCQ214CTurnBehaviour9CTurnInfoP6CActorP6CActor(void* memory, const CTurnInfo* turn, CActor* actor, CActor* towards);
 void AddBehaviour__6CActorFP10CBehaviouri(CActor* actor, CBehaviour* behaviour, int option);
 void fn_800D1EE8(CActor* actor, unsigned int settings);
-int fn_800D6610(CActor* actor, const char* materialName);
-void fn_800D6668(CActor* actor, int material, float visibility);
-void fn_800D6730(CActor* actor, int material, int frame);
+int MaterialIndex__6CActorCFPCc(CActor* actor, const char* materialName);
+void SetMaterialVisibility__6CActorFif(CActor* actor, int material, float visibility);
+void SetMaterialPlayAndHoldAtFrame__6CActorFii(CActor* actor, int material, int frame);
 void __ct__4CFogFv(char* fog);
 int ParseProperty__4CFogFR15CTextFileParser(char* fog, CTextFileParser* parser);
 void* AAA_GetDefaultAudioInstance(int soundId);
@@ -116,7 +116,7 @@ void fn_8013B870(int configuration, int headphones);
 void fn_8003444C(int stereo);
 void __ct__7CTextIdFv(CTextId* text);
 int ParseProperty__7CTextIdFR15CTextFileParserPCcPCc(CTextId* text, CTextFileParser* parser, const char* fileProperty, const char* nameProperty);
-CTextGroup* fn_80083148(void* textGroups, short group);
+CTextGroup* Group__11CTextGroupsCFs(void* textGroups, short group);
 void Load__10CTextGroupFPCc(CTextGroup* group, const char* fileName);
 void EndFollowingParticles__6CActorFv(CActor* actor);
 void fn_8006AFA8(int initialize, int priority);
@@ -300,7 +300,7 @@ static inline bool IsModeLocked(const CActor* actor) {
     return locked;
 }
 
-void fn_8006CBDC(const CLinkEventToChangeMesh* self, CActor*, CActor*, CActor* target) {
+void Apply__22CLinkEventToChangeMeshCFP6CActorP6CActorP6CActor(const CLinkEventToChangeMesh* self, CActor*, CActor*, CActor* target) {
     if (!IsModeLocked(target)) {
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025DCE4, self->fileName.data);
         typedef void (*ChangeMesh)(char*, const char*, int);
@@ -432,7 +432,7 @@ int ParseProperty__27CLinkEventToConnectChannelsFR15CTextFileParser(CLinkEventTo
 }
 
 // CLinkEventToDisconnectChannels::CLinkEventToDisconnectChannels
-CLinkEventToDisconnectChannels* fn_8006D140(CLinkEventToDisconnectChannels* self) {
+CLinkEventToDisconnectChannels* __ct__30CLinkEventToDisconnectChannelsFv(CLinkEventToDisconnectChannels* self) {
     __ct__10CLinkEventFv(self);
     self->virtualTable = lbl_802A9788;
     self->count = 0;
@@ -487,14 +487,14 @@ int ParseProperty__18CLinkEventToAttachFR15CTextFileParser(CLinkEventToAttach* s
 CLinkEventToChangeChannel* __ct__25CLinkEventToChangeChannelFv(CLinkEventToChangeChannel* self) {
     __ct__10CLinkEventFv(self);
     self->virtualTable = lbl_802A96F8;
-    fn_80101CFC(self->channel);
+    __ct__Q223CChannelChangeBehaviour11CChangeInfoFv(self->channel);
     self->value = 0.0f;
     self->mode = 0;
     return self;
 }
 
 // CLinkEventToChangeChannel::ParseProperty
-int fn_8006D350(CLinkEventToChangeChannel* self, CTextFileParser* parser) {
+int ParseProperty__25CLinkEventToChangeChannelFR15CTextFileParser(CLinkEventToChangeChannel* self, CTextFileParser* parser) {
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025E03C)
         || ParseProperty__Q223CChannelChangeBehaviour11CChangeInfoFR15CTextFileParser(self->channel, parser))
         return 1;
@@ -570,7 +570,7 @@ int ParseProperty__26CLinkEventToBounceParticleFR15CTextFileParser(CLinkEventToB
 }
 
 // CLinkEventToShakeScreen::CLinkEventToShakeScreen
-CLinkEventToShakeScreen* fn_8006D610(CLinkEventToShakeScreen* self) {
+CLinkEventToShakeScreen* __ct__23CLinkEventToShakeScreenFv(CLinkEventToShakeScreen* self) {
     __ct__10CLinkEventFv(self);
     self->virtualTable = lbl_802A9638;
     self->time = 1.0f;
@@ -630,7 +630,7 @@ void Apply__18CLinkEventToRumbleCFP6CActorP6CActorP6CActor(const CLinkEventToRum
         fn_80051CA0(source->level, source, self->intensity, self->time, self->radius, self->edgeMultiplier);
         break;
     case 1:
-        fn_800D0B50(source, self->intensity, self->time);
+        ActivateRumble__6CActorFff(source, self->intensity, self->time);
         break;
     case 2:
         if (lbl_802A4AB4 > 0)
@@ -792,7 +792,7 @@ void Apply__23CLinkEventToSetHotPointCFP6CActorP6CActorP6CActor(const CLinkEvent
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025E9BC, self->name.data,
                                      self->state ? lbl_8025E9D0 : lbl_8025E9D4);
     LocalString message;
-    fn_80015884(reinterpret_cast<LinkString*>(&message), lbl_8025E9D8, self->name.data, self->state ? lbl_8025E9F0 : lbl_8025E9F4);
+    x_format__Q25x_std6stringFPCce(reinterpret_cast<LinkString*>(&message), lbl_8025E9D8, self->name.data, self->state ? lbl_8025E9F0 : lbl_8025E9F4);
     SpawnActor__6CLevelFP6CActorP6CActor(target->level, fn_80124208(__nw__FUi(0x340), message.Text(), 2.0f), 0);
 }
 
@@ -1180,7 +1180,7 @@ void __dt__18CTimeWarpLinkEventFv(CTimeWarpLinkEvent* self, int flags) {
 // CTimeWarpLinkEvent::Apply
 void Apply__18CTimeWarpLinkEventCFP6CActorP6CActorP6CActor(const CTimeWarpLinkEvent* self, CActor*, CActor* source, CActor*) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025F66C);
-    fn_80051F88(source->level, self->duration, self->change, self->offset);
+    ActivateTimeWarp__6CLevelFfff(source->level, self->duration, self->change, self->offset);
 }
 
 // CTimeWarpLinkEvent::ParseProperty
@@ -1257,7 +1257,7 @@ void __dt__16CLinkEventToMoveFv(CLinkEventToMove* self, int flags) {
 
 // CLinkEventToMove::ParseProperty
 int ParseProperty__16CLinkEventToMoveFR15CTextFileParser(CLinkEventToMove* self, CTextFileParser* parser) {
-    if (fn_8010F338(self->move, parser)
+    if (ParseProperty__Q214CMoveBehaviour9CMoveInfoFR15CTextFileParser(self->move, parser)
         || GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025F9A0))
         return 1;
     return ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -1391,15 +1391,15 @@ CMaterialLinkEvent* __ct__18CMaterialLinkEventFv(CMaterialLinkEvent* self) {
 // CMaterialLinkEvent::Apply
 void Apply__18CMaterialLinkEventCFP6CActorP6CActorP6CActor(const CMaterialLinkEvent* self, CActor*, CActor*, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025FBE0, self->materialName.data);
-    int material = fn_800D6610(target, self->materialName.data);
+    int material = MaterialIndex__6CActorCFPCc(target, self->materialName.data);
     if (material < 0) {
         LogWarning__5CGameFPCce(_g_Game, lbl_8025FBEC, self->materialName.data);
         return;
     }
     if (self->actions & 1)
-        fn_800D6668(target, material, self->alpha);
+        SetMaterialVisibility__6CActorFif(target, material, self->alpha);
     if (self->actions & 2)
-        fn_800D6730(target, material, self->frame);
+        SetMaterialPlayAndHoldAtFrame__6CActorFii(target, material, self->frame);
 }
 
 // CMaterialLinkEvent::ParseProperty
@@ -1575,7 +1575,7 @@ void CMemoryUnitLinkEvent::SetActions(int newAction, const char* newFileName) {
 
 extern "C" {
 // Forgets the pending action of the memory unit if this event asked for it.
-void fn_8006FDF8(CLinkEvent* self) {
+void RemoveMemoryUnitCallbacks__20CMemoryUnitLinkEventFP6CLevel(CLinkEvent* self) {
     CGame::MemoryUnitState* state = _g_Game->memoryUnit;
     if (state->current && *state->current == self)
         state->pending = 0;
@@ -1817,7 +1817,7 @@ CTextLinkEvent* __ct__14CTextLinkEventFv(CTextLinkEvent* self) {
 
 // CTextLinkEvent::Apply
 void Apply__14CTextLinkEventCFP6CActorP6CActorP6CActor(const CTextLinkEvent* self, CActor*, CActor*, CActor*) {
-    CTextGroup* group = fn_80083148(_g_Game->textGroups, self->text.group);
+    CTextGroup* group = Group__11CTextGroupsCFs(_g_Game->textGroups, self->text.group);
     if ((self->actions & 2) && group)
         group->Unload();
     if ((self->actions & 1) && group)

@@ -110,7 +110,7 @@ extern "C" {
 int fn_80245BF4(BitInStream* stream, int bits);
 
 // 0x800F9464 Anim::CSkeletonStream::GetBlockRotationBufferSize
-int fn_800F9464(const SkeletonStream* self, int block) {
+int GetBlockRotationBufferSize__Q24Anim15CSkeletonStreamCFi(const SkeletonStream* self, int block) {
     int frames = (block + 1) * self->blockFrames - 1 < self->frames ? self->blockFrames : self->frames - block * self->blockFrames;
     int row = frames * sizeof(Quaternion);
     int size = self->bones;

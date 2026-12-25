@@ -2,21 +2,21 @@
 
 extern "C" {
 extern const char lbl_8026AE00[];
-void fn_800FCBE4(MorphStream*, unsigned, CacheManager*, LoadedBlocks*);
+void UncompressedCacheMiss__Q25Morph12CMorphStreamFiR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo(MorphStream*, unsigned, CacheManager*, LoadedBlocks*);
 void* fn_800FCCF0(MorphStream*);
-unsigned fn_800FCCF8(MorphStream*, int);
+unsigned GetBlockBufferSize__Q25Morph12CMorphStreamCFi(MorphStream*, int);
 
 void fn_800FCBC4(void* stream, unsigned index, CacheManager* manager, LoadedBlocks* out) {
-    fn_800FCBE4(static_cast<MorphStream*>(stream), index, manager, out);
+    UncompressedCacheMiss__Q25Morph12CMorphStreamFiR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo(static_cast<MorphStream*>(stream), index, manager, out);
 }
 
-void fn_800FCBE4(MorphStream* stream, unsigned index, CacheManager* manager, LoadedBlocks* out) {
-    unsigned size = fn_800FCCF8(stream, index);
+void UncompressedCacheMiss__Q25Morph12CMorphStreamFiR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo(MorphStream* stream, unsigned index, CacheManager* manager, LoadedBlocks* out) {
+    unsigned size = GetBlockBufferSize__Q25Morph12CMorphStreamCFi(stream, index);
     CacheManagerTable* table = manager->table;
     out->first = table->allocate(reinterpret_cast<char*>(manager) + table->allocateOffset,
                                  size, lbl_8026AE00, 671);
     out->firstSize = size;
-    fn_800FC658(stream, index, reinterpret_cast<float*>(manager->resolve(out->first)));
+    UncompressBlock__Q25Morph12CMorphStreamCFiPf(stream, index, reinterpret_cast<float*>(manager->resolve(out->first)));
 }
 
 float* fn_800FCC7C(MorphStream* stream, int frame) {
@@ -30,7 +30,7 @@ void* fn_800FCCF0(MorphStream* stream) {
     return stream->key;
 }
 
-unsigned fn_800FCCF8(MorphStream* stream, int block) {
+unsigned GetBlockBufferSize__Q25Morph12CMorphStreamCFi(MorphStream* stream, int block) {
     int size = stream->blockFrames;
     int total = stream->frameCount;
     int last = (block + 1) * size - 1;

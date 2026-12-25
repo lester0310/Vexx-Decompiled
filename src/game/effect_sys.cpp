@@ -358,7 +358,7 @@ static inline EmitDefInsertRet InsertEmitDefFromSelf(CEffectSysData* self, const
  x_construct(mem,EmitDefNode(*pval)); fn_8023348C(tree,mem,nearest.node); return fn_80234278(EmitDefIter(mem,tree),1);
 }
 
-int fn_8008685C(CEffectSysData* self, const CEmitDef* emitDef) { return InsertEmitDefFromSelf(self,*emitDef).second; }
+int AddEmitDef__10CEffectSysFRC8CEmitDef(CEffectSysData* self, const CEmitDef* emitDef) { return InsertEmitDefFromSelf(self,*emitDef).second; }
 
 int AddEffect__10CEffectSysFRC7CEffect(CEffectSysData* self, const CEffect* effect) {
     EffectInsertRetRaw ret;
@@ -473,7 +473,7 @@ CPartDef* FindPartDef__10CEffectSysF11CStringHash(CEffectSysData* self, CStringH
     return 0;
 }
 
-CEmitDef* fn_80086FF8(CEffectSysData* self, CStringHash key) {
+CEmitDef* FindEmitDef__10CEffectSysF11CStringHash(CEffectSysData* self, CStringHash key) {
     EmitDefIter it = fn_80234780(&self->emitDefs, &key);
     if (it != fn_80233FBC(&self->emitDefs))
         return &it.node->value.second;

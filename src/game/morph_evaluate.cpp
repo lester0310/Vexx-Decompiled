@@ -50,7 +50,7 @@ void Reset__Q25Morph11CMorphTableFv(MorphTable* table) {
     }
 }
 
-void fn_800FC968(MorphStream* stream, StreamData* data, float time) {
+void UpdateKeys__Q25Morph12CMorphStreamCFRQ24Anim11CStreamDataf(MorphStream* stream, StreamData* data, float time) {
     data->time = time;
     if (stream->frameCount > 1) {
         float key = time * stream->rate;

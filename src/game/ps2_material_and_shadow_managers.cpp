@@ -791,7 +791,7 @@ void CPS2ShadowManager::CreateBitmap() {
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CPS2ShadowManager::DestroyBitmap() {
     if (bitmap) {
-        fn_8000D198(bitmap);
+        VRAM_UnRegister__FR8x_bitmap(bitmap);
         bitmap->KillBitmap();
         delete bitmap;
     }
@@ -811,7 +811,7 @@ extern "C" const float lbl_80288F50;
 // 0x80201E54 (148 bytes)
 int CPS2ShadowManager::WasVisible(void*, const ShadowActor* actor) {
     vector3 position = actor->position;
-    float half = fn_800D680C(actor)->height * lbl_80288F50;
+    float half = Bounds__6CActorCFv(actor)->height * lbl_80288F50;
     float y = position.y - *(float*)&unknown552[28];
     if (y - half < unknown1068 && y + half > unknown1072)
         return 1;

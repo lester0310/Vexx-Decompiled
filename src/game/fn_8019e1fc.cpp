@@ -5,7 +5,7 @@ extern const char lbl_80273C84[];
 extern void* _g_JinxedGame;
 
 int FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
-int fn_80043CC8(void*, int);
+int HistoryItemValue__5CGameFUi(void*, int);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, int, int, int, int, int, int);
 
 int fn_8019E1FC(void* dummy, char* actor) {
@@ -35,7 +35,7 @@ int fn_8019E1FC(void* dummy, char* actor) {
         const char* str = lbl_80273C84;
         void* histories = *(void**)((char*)game + 0xB0);
         int item = FindHistoryItem__10CHistoriesCFPCcUs(histories, str, 0x15);
-        int count = fn_80043CC8(game, item) + 1;
+        int count = HistoryItemValue__5CGameFUi(game, item) + 1;
 
         game = _g_JinxedGame;
         histories = *(void**)((char*)game + 0xB0);

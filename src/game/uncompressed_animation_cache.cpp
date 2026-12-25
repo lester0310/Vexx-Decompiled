@@ -8,7 +8,7 @@ void __builtin_vec_delete(void*);
 CacheManager* __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb(
     void*, unsigned, void (*)(void*, AnimationCache*, unsigned), AnimationCache*, bool);
 AnimationCache* __ct__Q221UncompressedAnimation6CCacheFUiUi(AnimationCache*, unsigned, unsigned);
-void fn_800FDE60(AnimationCache*, int);
+void __dt__Q221UncompressedAnimation6CCacheFv(AnimationCache*, int);
 
 int fn_800FDA48(AnimationCache* cache) {
     // Retail assumes there is an occupied entry with a stamp below the limit.
@@ -49,7 +49,7 @@ void fn_800FDD00() {
 }
 
 void fn_800FDD28() {
-    if (lbl_802A6348) fn_800FDE60(lbl_802A6348, 3);
+    if (lbl_802A6348) __dt__Q221UncompressedAnimation6CCacheFv(lbl_802A6348, 3);
     lbl_802A6348 = 0;
 }
 
@@ -85,7 +85,7 @@ AnimationCache* __ct__Q221UncompressedAnimation6CCacheFUiUi(
     return cache;
 }
 
-void fn_800FDE60(AnimationCache* cache, int flags) {
+void __dt__Q221UncompressedAnimation6CCacheFv(AnimationCache* cache, int flags) {
     cache->releaseBlocks();
     CacheManager* manager = cache->manager;
     if (manager) {

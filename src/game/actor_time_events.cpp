@@ -40,7 +40,7 @@ extern const float lbl_8026B170;
 void __dt__18CPendingLinkEventsFv(void*, int);
 void __dl__19CGameClassAllocatorPv(void*);
 void Update__18CPendingLinkEventsFfR6CLevelP6CActor(void*, void*, EventActor*);
-int fn_800D4048(EventActor*);
+int GetCurrentAnimationFile__6CActorFv(EventActor*);
 void Trigger__6CLinksFsR6CLevelP6CActorP6CActorPCvPP18CPendingLinkEventsPP21CRechargingLinkCauses(void*, int, void*, EventActor*, EventActor*, int, void**, int);
 void SetTimeLinksListPtr__11CTimeEventsFv(CTimeEvents*);
 void SetCurrentAnimationLinks__11CTimeEventsFUi(CTimeEvents*, int);
@@ -80,7 +80,7 @@ void CTimeEvents::UpdateTimeEvents(EventActor* actor, float delta) {
 
 void CTimeEvents::UpdateAnimationEvents(EventActor* actor, int animation, float start, float end) {
     if (animation != lastAnimation) {
-        SetCurrentAnimationLinks__11CTimeEventsFUi(this, fn_800D4048(actor));
+        SetCurrentAnimationLinks__11CTimeEventsFUi(this, GetCurrentAnimationFile__6CActorFv(actor));
         lastAnimation = animation;
     }
     animationStart = start;

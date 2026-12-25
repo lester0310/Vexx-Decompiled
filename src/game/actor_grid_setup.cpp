@@ -199,7 +199,7 @@ void pushRender(GridActor**, GridActor*);
 void erase__62CSimpleInlineFrontList_6CActor_28CActorsInSameUpdateGridLinks_FRP6CActorP6CActor(GridActor**, GridActor*);
 void push_front__62CSimpleInlineFrontList_6CActor_28CActorsInSameUpdateGridLinks_FRP6CActorP6CActor(GridActor**, GridActor*);
 ActorGrid* GridForRadius__13CActorGridSetFf(const GridSet*, float);
-void fn_800D8B18(GridSet*);
+void Clear__13CActorGridSetFv(GridSet*);
 
 // CActorGrid::ListCollidingActors(CQuickVector<CActor*>&, const Intersection::CBox&, int) const
 void ListCollidingActors__10CActorGridCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(const ActorGrid* grid, GridResults* results, const Box* box, unsigned mask) {
@@ -377,7 +377,7 @@ void ListFarPortalRenderingActors__10CActorGridCFR22CQuickVector_P6CActor_R22CQu
 }
 
 // CActorGridSet::Make(const vector3&, const vector3&, float, float)
-void fn_800D828C(GridSet* grids, const Sphere* low, const Sphere* high, float size, float growth) {
+void Make__13CActorGridSetFRC7vector3RC7vector3ff(GridSet* grids, const Sphere* low, const Sphere* high, float size, float growth) {
     unsigned char number = 1;
     size = max__H1Zf_5x_stdRCX01T1_RCX01(size, 0.01f);
     float width = high->x - low->x;
@@ -486,13 +486,13 @@ static inline void clear(GridSet* grids) {
 
 // CActorGridSet::~CActorGridSet
 void __dt__13CActorGridSetFv(GridSet* grids, int flags) {
-    fn_800D8B18(grids);
+    Clear__13CActorGridSetFv(grids);
     fn_8023F57C(grids, 2);
     if (flags & 1) __builtin_delete(grids);
 }
 
 // CActorGridSet::Clear
-void fn_800D8B18(GridSet* grids) { clear(grids); }
+void Clear__13CActorGridSetFv(GridSet* grids) { clear(grids); }
 
 // Text of ListOverlayActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_ in actor_grid_traversal.cpp: retail stores it before the constants of Setup.
 extern const char lbl_80267EAC[] = "Too many overlay actors: at most %i were expected";
@@ -501,7 +501,7 @@ extern const char lbl_80267EE0[] = "Blocking on an async load for CRC=%x.\n";
 extern const float lbl_80267F08 = 0.999f;
 
 // CActorGridSet::Setup
-void fn_800D8B98(GridSet* grids, Level* level, float radius, float growth, const char*) {
+void Setup__13CActorGridSetFP6CLevelffPCc(GridSet* grids, Level* level, float radius, float growth, const char*) {
     grids->level = level;
     clear(grids);
     if (grids->level) {
@@ -509,7 +509,7 @@ void fn_800D8B98(GridSet* grids, Level* level, float radius, float growth, const
         getWorldLimits(grids->level, &low, &high);
         // Retail compares the X size with itself.
         float size = max__H1Zf_5x_stdRCX01T1_RCX01(high.x - low.x, high.x - low.x);
-        fn_800D828C(grids, &low, &high, radius * (float)((int)(size / 1000.0f) + 1), growth);
+        Make__13CActorGridSetFRC7vector3RC7vector3ff(grids, &low, &high, radius * (float)((int)(size / 1000.0f) + 1), growth);
     }
 }
 }

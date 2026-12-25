@@ -22,14 +22,14 @@ extern const float lbl_802815E4;
 
 void HandleDeath__9CCreatureFv(void* self);
 void SetActive__6CActorFi(void* self, int active);
-void fn_800D6AB4(void* self, float value);
+void SetAlpha__6CActorFf(void* self, float value);
 
 void HandleDeath__Q26Bosses6CMummyFv(void* self) {
     char* bytes = (char*)self;
     volatile const float* value = &lbl_802815E4;
     HandleDeath__9CCreatureFv(self);
     SetActive__6CActorFi(*(void**)(bytes + 0x588), 1);
-    fn_800D6AB4(*(void**)(bytes + 0x588), *value);
+    SetAlpha__6CActorFf(*(void**)(bytes + 0x588), *value);
 
     void* actor = *(void**)(bytes + 0x588);
     char* vtable = *(char**)((char*)actor + 0x260);

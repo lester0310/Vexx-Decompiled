@@ -198,9 +198,9 @@ int FreeFirstBigEnoughTextureResource__21CResourceCacheManagerFUiUi(CResourceCac
 int FreeFirstBigEnoughGeometryResource__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used);
 int FreeFirstBigEnoughAnimationResource__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used);
 int FreeUnreferencedResourcesUntilDone__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used);
-int fn_800ACAE8(CResourceCacheManager* self, unsigned int size, unsigned int used);
-int fn_800ACBB4(CResourceCacheManager* self, unsigned int size, unsigned int used);
-int fn_800ACC94(CResourceCacheManager* self, unsigned int size, unsigned int used);
+int FreeUnreferencedTextureResourcesUntilDone__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used);
+int FreeUnreferencedGeometryResourcesUntilDone__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used);
+int FreeUnreferencedAnimationResourcesUntilDone__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used);
 }
 
 struct CacheMemoryBase {
@@ -322,16 +322,16 @@ int FreeFirstBigEnoughAnimationResource__21CResourceCacheManagerFUiUi(CResourceC
 
 // Drops resources until there is room.
 int FreeUnreferencedResourcesUntilDone__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used) {
-    if (fn_800ACAE8(self, size, used))
+    if (FreeUnreferencedTextureResourcesUntilDone__21CResourceCacheManagerFUiUi(self, size, used))
         return 1;
-    if (fn_800ACBB4(self, size, used))
+    if (FreeUnreferencedGeometryResourcesUntilDone__21CResourceCacheManagerFUiUi(self, size, used))
         return 1;
-    if (fn_800ACC94(self, size, used))
+    if (FreeUnreferencedAnimationResourcesUntilDone__21CResourceCacheManagerFUiUi(self, size, used))
         return 1;
     return 0;
 }
 
-int fn_800ACAE8(CResourceCacheManager* self, unsigned int size, unsigned int used) {
+int FreeUnreferencedTextureResourcesUntilDone__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used) {
     for (unsigned int i = 0; i < self->textures.size(); i++) {
         if (_gTextureResourceManager->At(self->textures[i].index).references == 1) {
             erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FP26TResourceHandle_8x_bitmap_(&self->textures, self->textures.begin() + i);
@@ -343,7 +343,7 @@ int fn_800ACAE8(CResourceCacheManager* self, unsigned int size, unsigned int use
     return 0;
 }
 
-int fn_800ACBB4(CResourceCacheManager* self, unsigned int size, unsigned int used) {
+int FreeUnreferencedGeometryResourcesUntilDone__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used) {
     for (unsigned int i = 0; i < self->meshes.size(); i++) {
         if (lbl_802A6280->At(_gResourceCacheManager->meshes[i].index).references == 1) {
             erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FP37TResourceHandle_18CGeometryResources_(&self->meshes, self->meshes.begin() + i);
@@ -355,7 +355,7 @@ int fn_800ACBB4(CResourceCacheManager* self, unsigned int size, unsigned int use
     return 0;
 }
 
-int fn_800ACC94(CResourceCacheManager* self, unsigned int size, unsigned int used) {
+int FreeUnreferencedAnimationResourcesUntilDone__21CResourceCacheManagerFUiUi(CResourceCacheManager* self, unsigned int size, unsigned int used) {
     for (unsigned int i = 0; i < _gResourceCacheManager->animations.size(); i++) {
         if (_gAnimResourceManager->At(self->animations[i].index).references == 1) {
             EraseAnim(&self->animations, self->animations.begin() + i);
@@ -370,7 +370,7 @@ int fn_800ACC94(CResourceCacheManager* self, unsigned int size, unsigned int use
 void fn_800ACD74(const char* path, char* name) { CleanFileName__16CTreeFileManagerFPCcPc(path, name); }
 
 // Index of the entry with this name, or -1.
-int fn_800ACD94(const char* path, const ResourceTable* table) {
+int ResourceSystem_FindFilename__FPCcRCQ25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__(const char* path, const ResourceTable* table) {
     char clean[1024];
     char* name = clean;
     CleanFileName__16CTreeFileManagerFPCcPc(path, name);

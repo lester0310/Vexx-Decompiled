@@ -81,7 +81,7 @@ extern const float lbl_802659F8 = 100.0f;
 extern const char lbl_802659FC[] = "Blocking on an async load for CRC=%x.\n";
 
 // NewBuffer
-void* fn_800A3898(CParticleSystemMemory* self) {
+void* NewBuffer__21CParticleSystemMemoryFi(CParticleSystemMemory* self) {
     if (!self->IsActive() || !self->particlesFree)
         return 0;
     SlotBits& low = self->low;
@@ -104,7 +104,7 @@ void* fn_800A3898(CParticleSystemMemory* self) {
     return reinterpret_cast<ParticleBuffer*>(self->bottom) + slot;
 }
 
-void* NewEmitterSimple__21CParticleSystemMemoryFv(CParticleSystemMemory* self, int useTop) {
+void* NewParticle__21CParticleSystemMemoryFi(CParticleSystemMemory* self, int useTop) {
     if (!self->IsActive() || !self->particlesFree)
         return 0;
     void* memory;
@@ -168,7 +168,7 @@ inline void* newTopBuffer(CParticleSystemMemory* self) {
 }
 
 // NewEmitter
-void* fn_800A3CE4(CParticleSystemMemory* self) {
+void* NewEmitter__21CParticleSystemMemoryFv(CParticleSystemMemory* self) {
     if (!self->IsActive() || !self->emittersFree)
         return 0;
     void* memory = newTopBuffer(self);
@@ -183,7 +183,7 @@ void* fn_800A3CE4(CParticleSystemMemory* self) {
     return memory;
 }
 
-void* NewEmitter__21CParticleSystemMemoryFv(CParticleSystemMemory* self) {
+void* NewEmitterSimple__21CParticleSystemMemoryFv(CParticleSystemMemory* self) {
     if (!self->IsActive() || !self->emittersFree)
         return 0;
     void* memory = newTopBuffer(self);
@@ -199,7 +199,7 @@ void* NewEmitter__21CParticleSystemMemoryFv(CParticleSystemMemory* self) {
 }
 
 // DeleteBuffer
-void fn_800A4184(CParticleSystemMemory* self, void* buffer) {
+void DeleteBuffer__21CParticleSystemMemoryFPUci(CParticleSystemMemory* self, void* buffer) {
     self->particlesFree = 1;
     self->emittersFree = 1;
     if (buffer < self->bottom || buffer > self->top) {
@@ -217,7 +217,7 @@ void fn_800A4184(CParticleSystemMemory* self, void* buffer) {
 }
 
 // Delete(CParticle*)
-void fn_800A42B4(CParticleSystemMemory* self, CParticle* particle) {
+void Delete__21CParticleSystemMemoryFP9CParticle(CParticleSystemMemory* self, CParticle* particle) {
     self->particlesFree = 1;
     self->emittersFree = 1;
     if (static_cast<void*>(particle) < self->bottom || static_cast<void*>(particle) > self->top) {
@@ -376,7 +376,7 @@ void fn_800A4824(CParticleSystemMemory* self, CParticleSystem* system) {
 }
 
 // Delete(CEmitSimple*)
-void fn_800A48FC(CParticleSystemMemory* self, CParticle* particle) {
+void Delete__21CParticleSystemMemoryFP11CEmitSimple(CParticleSystemMemory* self, CParticle* particle) {
     self->emittersFree = 1;
     if (static_cast<void*>(particle) < self->bottom || static_cast<void*>(particle) > self->top) {
         delete particle;

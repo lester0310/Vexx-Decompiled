@@ -8,7 +8,7 @@ extern const float lbl_802757C0; // 0.9f
 extern const float lbl_802757C4; // 1.0f
 extern const float lbl_802757C8; // 0.58f
 
-void* fn_800438AC(void* game, int, int, int);
+void* TopmostLevel__5CGameCFUiii(void* game, int, int, int);
 int VexxPowerLevel__11CJinxedGameCFv(void* game);
 int VexxPowerLimit__11CJinxedGameCFv(void* game);
 void* GameHistory__11CJinxedGameCFv(void* game);
@@ -23,7 +23,7 @@ float* fn_0x8022DBB4(float* a, const float* b);
 void Update__9CPowerBarFf(char* self, float dt) {
     struct { int v1, l1, v2, l2; float add, lim; int pad[6]; } fr;
     void* game = _g_JinxedGame;
-    void* r26 = fn_800438AC(game, 1, 0, 0);
+    void* r26 = TopmostLevel__5CGameCFUiii(game, 1, 0, 0);
     if (!r26) {
         return;
     }

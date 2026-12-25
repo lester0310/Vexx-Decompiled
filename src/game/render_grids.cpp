@@ -140,7 +140,7 @@ extern const double lbl_80269B20 = 4503601774854144.0;
 extern const float lbl_80269B28 = 0.5f;
 
 // CSquareRenderGrid::RenderProps(const CCamera&) const
-void fn_800EBD7C(const SquareRenderGrid* grid, const Camera* camera) {
+void RenderProps__17CSquareRenderGridCFR7CCamera(const SquareRenderGrid* grid, const Camera* camera) {
     int column, row;
     grid->locate(camera->position, column, row);
     int right = column + 1;

@@ -41,7 +41,7 @@ void Setup__6CGhostFv(Creature* self) {
     fn_801C3A0C(self);
     self->byte944 = 1;
     self->fixedSpeeds = 1;
-    fn_800D6AB4(self, 0.0f);
+    SetAlpha__6CActorFf(self, 0.0f);
 }
 
 // 0x801E2718 (96 bytes)
@@ -121,7 +121,7 @@ void AdvanceAlertMode__6CGhostFf(Creature* self) {
     const float visible = 0.15f;
     fn_801D3518(&self->target1368, Player(self));
     fn_801D3518(&self->target, 0);
-    if (fn_800D6A94(self) > visible && (self->settings548 & 8))
+    if (Alpha__6CActorCFv(self) > visible && (self->settings548 & 8))
         self->V116();
     if (self->animationDone)
         self->V132();
@@ -133,9 +133,9 @@ void ExitAttackMode__6CGhostFv() {
 
 // 0x801E2AEC (144 bytes)
 void AdvanceFadeAwayMode__6CGhostFf(Creature* self) {
-    if (fn_800D6A94(self) < 0.4f) {
+    if (Alpha__6CActorCFv(self) < 0.4f) {
         self->V117(0.0f);
-        if (fn_800D6A94(self) < 0.001f)
+        if (Alpha__6CActorCFv(self) < 0.001f)
             self->V76(2);
     }
 }

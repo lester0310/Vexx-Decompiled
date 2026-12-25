@@ -82,10 +82,10 @@ int ParseProperty__26CControllerButtonLinkCauseFR15CTextFileParser(CControllerBu
 }
 
 extern "C" {
-// 0x8005C0FC (332 bytes): fn_8005C0FC
+// 0x8005C0FC (332 bytes): ConditionIsTrue__26CControllerButtonLinkCauseCFRC9CJoystick
 extern PadState lbl_8031FB30[];
 
-int fn_8005C0FC(const CControllerButtonLinkCause* self, const ControllerRef* controller) {
+int ConditionIsTrue__26CControllerButtonLinkCauseCFRC9CJoystick(const CControllerButtonLinkCause* self, const ControllerRef* controller) {
     int index = controller->index;
     int result = 0;
     bool ready = HasAll(lbl_8031FB30[index].buttons.held, self->heldButtons) && HasAll(lbl_8031FB30[index].buttons.up, self->upButtons);
@@ -131,20 +131,20 @@ extern "C" {
 extern int lbl_802A4AB4;            // the last controller that met a cause, counted from 1
 extern char lbl_80309C17[];
 void Print__7CDebugIFiPCce(void*, int, const char*, ...);
-int fn_800D2424(const CauseTarget*);
-int fn_800D2454(const CauseTarget*);
-int fn_800D247C(const CauseTarget*);
-const ControllerRef* fn_800D5F80(const CauseTarget*);
+int JoystickIsActive__6CActorCFv(const CauseTarget*);
+int JoysticksAreActive__6CActorCFv(const CauseTarget*);
+int InUseJoysticksAreActive__6CActorCFv(const CauseTarget*);
+const ControllerRef* Joystick__6CActorCFv(const CauseTarget*);
 
-static inline bool UsesOneController(const CauseTarget* actor) { return actor->controlled && fn_800D2424(actor); }
-static inline bool UsesAnyController(const CauseTarget* actor) { return actor->controlled && fn_800D2454(actor); }
-static inline bool UsesPlayerControllers(const CauseTarget* actor) { return actor->controlled && fn_800D247C(actor); }
+static inline bool UsesOneController(const CauseTarget* actor) { return actor->controlled && JoystickIsActive__6CActorCFv(actor); }
+static inline bool UsesAnyController(const CauseTarget* actor) { return actor->controlled && JoysticksAreActive__6CActorCFv(actor); }
+static inline bool UsesPlayerControllers(const CauseTarget* actor) { return actor->controlled && InUseJoysticksAreActive__6CActorCFv(actor); }
 
 int ConditionIsTrue__26CControllerButtonLinkCauseCFPC6CActorPC6CActorPCv(const CControllerButtonLinkCause* self, void*, const CauseTarget* actor) {
     int result = 0;
     if (UsesOneController(actor)) {
-        const ControllerRef* controller = fn_800D5F80(actor);
-        result = fn_8005C0FC(self, controller);
+        const ControllerRef* controller = Joystick__6CActorCFv(actor);
+        result = ConditionIsTrue__26CControllerButtonLinkCauseCFRC9CJoystick(self, controller);
         if (result)
             lbl_802A4AB4 = controller->index + 1;
     } else if (UsesAnyController(actor)) {
@@ -153,7 +153,7 @@ int ConditionIsTrue__26CControllerButtonLinkCauseCFPC6CActorPC6CActorPCv(const C
             if (!(controllers->disabled & (1 << i))) {
                 ControllerRef controller;
                 controller.index = i;
-                result = fn_8005C0FC(self, &controller);
+                result = ConditionIsTrue__26CControllerButtonLinkCauseCFRC9CJoystick(self, &controller);
                 if (result)
                     lbl_802A4AB4 = i + 1;
             }
@@ -164,7 +164,7 @@ int ConditionIsTrue__26CControllerButtonLinkCauseCFPC6CActorPC6CActorPCv(const C
             if (HasAny(controllers->players, 1 << i)) {
                 ControllerRef controller;
                 controller.index = i;
-                result = fn_8005C0FC(self, &controller);
+                result = ConditionIsTrue__26CControllerButtonLinkCauseCFRC9CJoystick(self, &controller);
                 if (result)
                     lbl_802A4AB4 = i + 1;
             }
@@ -451,21 +451,21 @@ void* fn_8005D668() {
 extern "C" {
 // 0x8005D690 (44 bytes): fn_8005D690
 void* fn_8005D690() {
-    return fn_8005E00C(__nw__19CGameClassAllocatorUi(0x20), 1);
+    return __ct__18CPathNodeLinkCauseFi(__nw__19CGameClassAllocatorUi(0x20), 1);
 }
 }
 
 extern "C" {
 // 0x8005D6BC (44 bytes): fn_8005D6BC
 void* fn_8005D6BC() {
-    return fn_8005E00C(__nw__19CGameClassAllocatorUi(0x20), 0);
+    return __ct__18CPathNodeLinkCauseFi(__nw__19CGameClassAllocatorUi(0x20), 0);
 }
 }
 
 extern "C" {
 // 0x8005D6E8 (40 bytes): fn_8005D6E8
 void* fn_8005D6E8() {
-    return fn_8005E0CC(__nw__19CGameClassAllocatorUi(0x18));
+    return __ct__26CPerformanceEndedLinkCauseFv(__nw__19CGameClassAllocatorUi(0x18));
 }
 }
 
@@ -479,7 +479,7 @@ void* fn_8005D710() {
 extern "C" {
 // 0x8005D738 (40 bytes): fn_8005D738
 void* fn_8005D738() {
-    return fn_8005E304(__nw__19CGameClassAllocatorUi(0x1C));
+    return __ct__20CControllerLinkCauseFv(__nw__19CGameClassAllocatorUi(0x1C));
 }
 }
 
@@ -493,21 +493,21 @@ void* fn_8005D760() {
 extern "C" {
 // 0x8005D788 (40 bytes): fn_8005D788
 void* fn_8005D788() {
-    return fn_8005E444(__nw__19CGameClassAllocatorUi(0x1C));
+    return __ct__15CLevelLinkCauseFv(__nw__19CGameClassAllocatorUi(0x1C));
 }
 }
 
 extern "C" {
 // 0x8005D7B0 (40 bytes): fn_8005D7B0
 void* fn_8005D7B0() {
-    return fn_8005E550(__nw__19CGameClassAllocatorUi(0x1C));
+    return __ct__20CModeChangeLinkCauseFv(__nw__19CGameClassAllocatorUi(0x1C));
 }
 }
 
 extern "C" {
 // 0x8005D7D8 (40 bytes): fn_8005D7D8
 void* fn_8005D7D8() {
-    return fn_8005E694(__nw__19CGameClassAllocatorUi(0x1C));
+    return __ct__26CParentModeChangeLinkCauseFv(__nw__19CGameClassAllocatorUi(0x1C));
 }
 }
 
@@ -704,23 +704,23 @@ struct CAnimationTimeLinkCause {
     char unknown00[0x14];
     float time;                     // 0x14
 };
-int fn_800D4100(const CauseTarget*);
-float fn_800D4080(const CauseTarget*);
-float fn_800D40A0(const CauseTarget*);
-float fn_800D40C0(const CauseTarget*);
-float fn_800D40E0(const CauseTarget*);
+int ProcessingAnimationTimeLinks__6CActorCFv(const CauseTarget*);
+float PreviousAnimationTime__6CActorCFv(const CauseTarget*);
+float CurrentAnimationTime__6CActorCFv(const CauseTarget*);
+float PreviousActorTime__6CActorCFv(const CauseTarget*);
+float CurrentActorTime__6CActorCFv(const CauseTarget*);
 
 bool ConditionIsTrue__14CTimeLinkCauseCFPC6CActorPC6CActorPCv(const CAnimationTimeLinkCause* self, const CauseTarget* actor) {
     bool result = true;
     if (actor) {
         float previous;
         float current;
-        if (fn_800D4100(actor)) {
-            previous = fn_800D4080(actor);
-            current = fn_800D40A0(actor);
+        if (ProcessingAnimationTimeLinks__6CActorCFv(actor)) {
+            previous = PreviousAnimationTime__6CActorCFv(actor);
+            current = CurrentAnimationTime__6CActorCFv(actor);
         } else {
-            previous = fn_800D40C0(actor);
-            current = fn_800D40E0(actor);
+            previous = PreviousActorTime__6CActorCFv(actor);
+            current = CurrentActorTime__6CActorCFv(actor);
         }
         if (previous <= current)
             result = previous <= self->time && self->time < current;
@@ -795,8 +795,8 @@ void* __ct__24CTimeOfDayRangeLinkCauseFv(void* memory) {
 }
 
 extern "C" {
-// 0x8005DEA4 (132 bytes): fn_8005DEA4
-int fn_8005DEA4(char* self, char* parser) {
+// 0x8005DEA4 (132 bytes): ParseProperty__24CTimeOfDayRangeLinkCauseFR15CTextFileParser
+int ParseProperty__24CTimeOfDayRangeLinkCauseFR15CTextFileParser(char* self, char* parser) {
     int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C858);
     int result = 0;
     if (found != 0) {
@@ -840,8 +840,8 @@ int ParseProperty__26CHistoryItemValueLinkCauseFR15CTextFileParser(char* self, c
 }
 
 extern "C" {
-// 0x8005E00C (88 bytes): fn_8005E00C
-void* fn_8005E00C(void* memory, int option) {
+// 0x8005E00C (88 bytes): __ct__18CPathNodeLinkCauseFi
+void* __ct__18CPathNodeLinkCauseFi(void* memory, int option) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     char* emptyName1 = m_EmptyData__Q25x_std6string;
@@ -854,8 +854,8 @@ void* fn_8005E00C(void* memory, int option) {
 }
 
 extern "C" {
-// 0x8005E064 (104 bytes): fn_8005E064
-int fn_8005E064(void* self, void* parser) {
+// 0x8005E064 (104 bytes): ParseProperty__18CPathNodeLinkCauseFR15CTextFileParser
+int ParseProperty__18CPathNodeLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C980) != 0) {
         result = 1;
@@ -867,8 +867,8 @@ int fn_8005E064(void* self, void* parser) {
 }
 
 extern "C" {
-// 0x8005E0CC (72 bytes): fn_8005E0CC
-void* fn_8005E0CC(void* memory) {
+// 0x8005E0CC (72 bytes): __ct__26CPerformanceEndedLinkCauseFv
+void* __ct__26CPerformanceEndedLinkCauseFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     char* emptyName1 = m_EmptyData__Q25x_std6string;
@@ -924,7 +924,7 @@ int ConditionIsTrue__26CPerformanceEndedLinkCauseCFPC6CActorPC6CActorPCv(const c
 }
 
 extern "C" {
-// 0x8005E254 (92 bytes): fn_8005E254
+// 0x8005E254 (92 bytes): Trigger__26CPerformanceEndedLinkCauseFR17CPerformanceGroupR6CActor
 struct SceneVirtualEntry3 {
     short adjustment;
     short unused;
@@ -933,7 +933,7 @@ struct SceneVirtualEntry3 {
 
 extern void* lbl_802A4AB0;
 
-void fn_8005E254(void* value, char* object) {
+void Trigger__26CPerformanceEndedLinkCauseFR17CPerformanceGroupR6CActor(void* value, char* object) {
     const SceneVirtualEntry3& entry =
         (*reinterpret_cast<const SceneVirtualEntry3**>(object + 0x260))[13];
     lbl_802A4AB0 = value;
@@ -958,8 +958,8 @@ void* __ct__26CControllerButtonLinkCauseFv(void* memory) {
 }
 
 extern "C" {
-// 0x8005E304 (72 bytes): fn_8005E304
-void* fn_8005E304(void* memory) {
+// 0x8005E304 (72 bytes): __ct__20CControllerLinkCauseFv
+void* __ct__20CControllerLinkCauseFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8AF8;
@@ -983,8 +983,8 @@ int ParseProperty__20CControllerLinkCauseFR15CTextFileParser(void* self, void* p
 }
 
 extern "C" {
-// 0x8005E3B4 (32 bytes): fn_8005E3B4
-void fn_8005E3B4(int* state, int enabled) {
+// 0x8005E3B4 (32 bytes): MakeAssignmentDetails__Q220CControllerLinkCause8CDetailsFi
+void MakeAssignmentDetails__Q220CControllerLinkCause8CDetailsFi(int* state, int enabled) {
     if (enabled != 0) {
         *state = 1;
     } else {
@@ -994,13 +994,13 @@ void fn_8005E3B4(int* state, int enabled) {
 }
 
 extern "C" {
-// 0x8005E3D4 (16 bytes): fn_8005E3D4
+// 0x8005E3D4 (16 bytes): MakeConnectionDetails__Q220CControllerLinkCause8CDetailsFUi
 struct LinkEventPair {
     void* first;
     void* second;
 };
 
-void fn_8005E3D4(LinkEventPair* self, void* value) {
+void MakeConnectionDetails__Q220CControllerLinkCause8CDetailsFUi(LinkEventPair* self, void* value) {
     self->second = value;
     self->first = 0;
 }
@@ -1026,8 +1026,8 @@ void* __ct__19CCollisionLinkCauseFv(void* memory) {
 }
 
 extern "C" {
-// 0x8005E444 (72 bytes): fn_8005E444
-void* fn_8005E444(void* memory) {
+// 0x8005E444 (72 bytes): __ct__15CLevelLinkCauseFv
+void* __ct__15CLevelLinkCauseFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8A98;
@@ -1038,8 +1038,8 @@ void* fn_8005E444(void* memory) {
 }
 
 extern "C" {
-// 0x8005E48C (104 bytes): fn_8005E48C
-int fn_8005E48C(void* self, void* parser) {
+// 0x8005E48C (104 bytes): ParseProperty__15CLevelLinkCauseFR15CTextFileParser
+int ParseProperty__15CLevelLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CB00) != 0) {
         result = 1;
@@ -1051,8 +1051,8 @@ int fn_8005E48C(void* self, void* parser) {
 }
 
 extern "C" {
-// 0x8005E4F4 (92 bytes): fn_8005E4F4
-int fn_8005E4F4(const char* self, void*, void*, const int* valuePtr) {
+// 0x8005E4F4 (92 bytes): ConditionIsTrue__15CLevelLinkCauseCFPC6CActorPC6CActorPCv
+int ConditionIsTrue__15CLevelLinkCauseCFPC6CActorPC6CActorPCv(const char* self, void*, void*, const int* valuePtr) {
     int value = *valuePtr;
     int result = 1;
     int mask = *reinterpret_cast<const int*>(self + 0x14);
@@ -1072,10 +1072,10 @@ int fn_8005E4F4(const char* self, void*, void*, const int* valuePtr) {
 }
 
 extern "C" {
-// 0x8005E550 (76 bytes): fn_8005E550
+// 0x8005E550 (76 bytes): __ct__20CModeChangeLinkCauseFv
 extern const char lbl_802A8A68[];
 
-void* fn_8005E550(void* memory) {
+void* __ct__20CModeChangeLinkCauseFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     char* emptyName = m_EmptyData__Q25x_std6string;
@@ -1105,7 +1105,7 @@ int ConditionIsTrue__20CModeChangeLinkCauseCFPC6CActorPC6CActorPCv(const char* s
     if (name == 0) {
         name = lbl_8025C738;
     }
-    const char* actorName = fn_800D4518(actor);
+    const char* actorName = ModeName__6CActorCFv(actor);
     int result = 0;
     const char* first = *reinterpret_cast<char* const*>(self + 0x14);
     if (*reinterpret_cast<const int*>(first - 8) == 0 || x_stricmp__FPCcT0(first, name) == 0) {
@@ -1119,7 +1119,7 @@ int ConditionIsTrue__20CModeChangeLinkCauseCFPC6CActorPC6CActorPCv(const char* s
 }
 
 extern "C" {
-// 0x8005E694 (76 bytes): fn_8005E694
+// 0x8005E694 (76 bytes): __ct__26CParentModeChangeLinkCauseFv
 extern const char lbl_802A8A38[];
 
 struct TwoNameCause {
@@ -1129,7 +1129,7 @@ struct TwoNameCause {
     char* second;                   // 0x18
 };
 
-// The class derives from the one that fn_8005E550 constructs. Its constructor is expanded here; the last line replaces the virtual table.
+// The class derives from the one that __ct__20CModeChangeLinkCauseFv constructs. Its constructor is expanded here; the last line replaces the virtual table.
 static inline TwoNameCause* ConstructTwoNames(void* memory) {
     TwoNameCause* self = static_cast<TwoNameCause*>(memory);
     __ct__10CLinkCauseFv(static_cast<char*>(memory));
@@ -1139,7 +1139,7 @@ static inline TwoNameCause* ConstructTwoNames(void* memory) {
     return self;
 }
 
-void* fn_8005E694(void* memory) {
+void* __ct__26CParentModeChangeLinkCauseFv(void* memory) {
     TwoNameCause* self = ConstructTwoNames(memory);
     self->vtable = lbl_802A8A38;
     return self;
@@ -1160,7 +1160,7 @@ int ConditionIsTrue__26CParentModeChangeLinkCauseCFPC6CActorPC6CActorPCv(const C
         const char* text = name;
         if (text == 0)
             text = lbl_8025C738;
-        const char* actorName = fn_800D4518(actor);
+        const char* actorName = ModeName__6CActorCFv(actor);
         if ((self->first.IsEmpty() || x_stricmp__FPCcT0(self->first.data, text) == 0) &&
             (self->second.IsEmpty() || x_stricmp__FPCcT0(self->second.data, actorName) == 0))
             result = 1;

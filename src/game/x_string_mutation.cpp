@@ -2,7 +2,7 @@
 
 extern "C" {
 const int &fn_802214BC(const int &a, const int &b);
-char *fn_80014AE8(void *object, unsigned int pos, unsigned int n0, const char *source, unsigned int n);
+char *Replace__Q25x_std6stringFUiUiPCcUi(void *object, unsigned int pos, unsigned int n0, const char *source, unsigned int n);
 }
 
 static inline void Append(void *object, const char *source, unsigned int length)
@@ -171,7 +171,7 @@ extern "C" void *erase__Q25x_std6stringFUiUi(void *object, unsigned int p0, unsi
 // 0x80016668
 extern "C" void *replace__Q25x_std6stringFUiUiUic(void *object, unsigned int p0, unsigned int n0, unsigned int n, char c)
 {
-    char *replace_here = fn_80014AE8(object, p0, n0, 0, n);
+    char *replace_here = Replace__Q25x_std6stringFUiUiPCcUi(object, p0, n0, 0, n);
     if (replace_here != 0) {
         x_memset(replace_here, c, n);
     }

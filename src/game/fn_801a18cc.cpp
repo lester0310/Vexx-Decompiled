@@ -38,7 +38,7 @@ extern CPads lbl_8031FB30;
 
 void Update__6CActorFf(CActor*, float);
 void __pp__Q210CActorTree18CConstDeepIteratorFv(CConstDeepIterator*);
-int fn_800D2424(CActor*);
+int JoystickIsActive__6CActorCFv(CActor*);
 }
 
 struct CConstDeepIterator {
@@ -83,7 +83,7 @@ struct CActor : CActorBase {
     char pad27C[680 - 636];
     float m_scrollStep; // 680
 
-    bool HasControl() { return m_controller != 0 && fn_800D2424(this); }
+    bool HasControl() { return m_controller != 0 && JoystickIsActive__6CActorCFv(this); }
     bool Pressed(int button) const { return (lbl_8031FB30.m_pads[m_controller->m_port].m_pressed & button) != 0; }
 };
 

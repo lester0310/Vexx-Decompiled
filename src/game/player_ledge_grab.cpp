@@ -253,10 +253,10 @@ extern char lbl_80309C0C[];         // on-screen debug output
 float x_sqrt__Ff(float);
 float x_atan2__Fff(float, float);
 void CDebugI_PrintToScreen(void*, const char*, float x, float y, ...) __asm__("CDebugI_PrintToScreen_802269B0");
-int fn_800449D4(const Controllers*);
-void fn_800D0570(UpdatedPlayer*, const CJoystick&);
-int fn_800D2424(UpdatedPlayer*);
-void fn_800D4588(UpdatedPlayer*, int);
+int FindController__16CGameControllersFUi(const Controllers*);
+void SetJoystick__6CActorFRC9CJoystick(UpdatedPlayer*, const CJoystick&);
+int JoystickIsActive__6CActorCFv(UpdatedPlayer*);
+void SetModeUpdated__6CActorFi(UpdatedPlayer*, int);
 void SetJoystickNumber__6CActorFi(UpdatedPlayer*, int);
 void ReleaseJoystick__6CActorFv(UpdatedPlayer*);
 void Update__20CRecentPlayerAttacksFfR6CLevel(void*, float, Level*);
@@ -297,7 +297,7 @@ int isEmpty(const void*) __asm__("empty__Q25x_std66list_17safe_ptr_Q25x_std30all
 inline const Vec3& UpdatedPlayer::Velocity() const { return physics ? physics->velocity : m_ZeroVector__6CActor; }
 inline bool UpdatedPlayer::IsControlled() {
     bool is = false;
-    if (hold && fn_800D2424(this))
+    if (hold && JoystickIsActive__6CActorCFv(this))
         is = true;
     return is;
 }
@@ -318,7 +318,7 @@ inline Vec3 AnglesOf(const Rotation& r) {
     return r.angles;
 }
 inline void SetController(UpdatedPlayer* self, int number) {
-    fn_800D0570(self, CJoystick(number));
+    SetJoystick__6CActorFRC9CJoystick(self, CJoystick(number));
     self->joystick = CJoystick(number);
     SetJoystickNumber__6CActorFi(self, number + 1);
     CJoystick unused(number);
@@ -332,7 +332,7 @@ void Update__13CPlayerObjectFf(UpdatedPlayer* self, float dt) {
         self->joystickDelay -= dt;
         if (self->joystickDelay <= 0.0f) {
             bool wasControlled = self->IsControlled();
-            int number = fn_800449D4(_g_JinxedGame->controllers);
+            int number = FindController__16CGameControllersFUi(_g_JinxedGame->controllers);
             if (number == 8)
                 SetController(self, 0);
             else
@@ -418,7 +418,7 @@ void Update__13CPlayerObjectFf(UpdatedPlayer* self, float dt) {
     if (!fn_80178158(self) && self->timer2708 <= 0.0f && !self->IsDead())
         CheckForPoleActorCollisions__13CPlayerObjectFv(self);
     UpdateAirControlLockout__13CPlayerObjectFf(self, dt);
-    fn_800D4588(self, 0);
+    SetModeUpdated__6CActorFi(self, 0);
     self->V3(dt);
     fn_8018173C(self);
     if (fn_80197AB0(self))

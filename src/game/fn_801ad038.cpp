@@ -12,7 +12,7 @@ MiniCamIterator fn_802545F8(void* list);
 MiniCamIterator fn_80254608(void* list);
 void* fn_80254614(void* iterator);
 void* Info_safe(void* iterator);
-void* fn_80116DA4(void* self);
+void* Camera__15CCameraBehaviorCFv(void* self);
 void NSC_safe(void* camera, float a, float b, void* position,
               float* outX, float* outY);
 
@@ -38,7 +38,7 @@ extern "C" void UpdateActorsToKeepInViewScreenCoords__23CMiniGameCameraBehaviorF
             break;
 
         void* actor = fn_80254614(&it);
-        NSC_safe(fn_80116DA4(self), lbl_802810B4, lbl_802810B4,
+        NSC_safe(Camera__15CCameraBehaviorCFv(self), lbl_802810B4, lbl_802810B4,
                  static_cast<char*>(actor) + 0x48, &x, &y);
 
         float* info = static_cast<float*>(Info_safe(&it));

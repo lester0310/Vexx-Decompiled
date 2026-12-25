@@ -32,14 +32,14 @@ public:
     int compare(const char* text) const __asm__("compare__Q25x_std6stringCFPCc");
     unsigned int rfind(const char* text, unsigned int start) const __asm__("rfind__Q25x_std6stringCFPCcUi");
     unsigned int rfind(char c, unsigned int start) const __asm__("rfind__Q25x_std6stringCFcUi");
-    string& format(const char* text, ...) __asm__("fn_80015884");
+    string& format(const char* text, ...) __asm__("x_format__Q25x_std6stringFPCce");
     const char* c_str() const { return data; }
     unsigned int length() const { return reinterpret_cast<const unsigned int*>(data)[-2]; }
     bool empty() const { return length() == 0; }
     bool operator!=(const char* text) const { return compare(text) != 0; }
     bool operator==(const char* text) const { return compare(text) == 0; }
 };
-string concatenate(const string& left, const char* right) __asm__("fn_80015938");
+string concatenate(const string& left, const char* right) __asm__("__pl__5x_stdFRCQ25x_std6stringPCc");
 inline string operator+(const string& left, const char* right) { return concatenate(left, right); }
 }
 

@@ -99,16 +99,16 @@ void fn_800D6524(PlacementActor* a) {
 }
 
 extern const float lbl_80267CAC, lbl_80267CB8;
-void fn_800FACCC(PlacementGeometry*, float);
-float fn_800FAD20(PlacementGeometry*);
+void SetAnimationMultiplier__9CGeometryFfi(PlacementGeometry*, float);
+float AnimationMultiplier__9CGeometryCFv(PlacementGeometry*);
 void setAnimationMultiplier(PlacementActor* a, float rate) {
-    if (a->geometry) fn_800FACCC(a->geometry, rate);
+    if (a->geometry) SetAnimationMultiplier__9CGeometryFfi(a->geometry, rate);
 }
 float AnimationMultiplier__6CActorCFv(const PlacementActor* a) {
-    if (a->geometry) return fn_800FAD20(a->geometry);
+    if (a->geometry) return AnimationMultiplier__9CGeometryCFv(a->geometry);
     return lbl_80267CAC;
 }
-int fn_800D6610(const PlacementActor* a) {
+int MaterialIndex__6CActorCFPCc(const PlacementActor* a) {
     PlacementMesh* mesh = a->geometry ? a->geometry->mesh : 0;
     if (!mesh) return -1;
     return mesh->methods->query(reinterpret_cast<char*>(mesh) + mesh->methods->offset);
@@ -117,7 +117,7 @@ int fn_800D6610(const PlacementActor* a) {
 MaterialChange* fn_8012757C(void*, int);
 void AddDrawInfo__6CActor(PlacementActor*);
 void Add__14CActorDrawInfoFRC15CMaterialChange(PlacementDrawInfo*, const MaterialChange&);
-void fn_800D6668(PlacementActor* a, int index, float value) {
+void SetMaterialVisibility__6CActorFif(PlacementActor* a, int index, float value) {
     if (index < 0) return;
     int add = 1;
     if (a->hasDrawInfo() && a->draw->changes) {
@@ -136,7 +136,7 @@ void fn_800D6668(PlacementActor* a, int index, float value) {
     }
 }
 void SetMaterialPlayAndHoldAtFrame__5CMeshFii(PlacementMesh*, int, void*);
-void fn_800D6730(PlacementActor* a, int index, void* value) {
+void SetMaterialPlayAndHoldAtFrame__6CActorFii(PlacementActor* a, int index, void* value) {
     if (a->mesh()) SetMaterialPlayAndHoldAtFrame__5CMeshFii(a->mesh(), index, value);
 }
 float Strength__6CActorCFv() { return lbl_80267CB8; }
@@ -154,7 +154,7 @@ PlacementValue Color__6CActorCFv() {
     return lbl_80309F78;
 }
 void SetColor__6CActorFRC7fcolor3() {}
-void* fn_800D680C(PlacementActor* a) {
+void* Bounds__6CActorCFv(PlacementActor* a) {
     void* result = 0;
     if (a->type) result = a->type + 188;
     return result;

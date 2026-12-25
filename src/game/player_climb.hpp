@@ -79,7 +79,7 @@ void printValueAt(CDebugI&, const char*, float x, float y, ...) __asm__("sym_CDe
 
 int isPressed(const void* actions, int action) __asm__("fn_80251BB4");
 ModeAnimation* fn_800D00AC(ClimbingPlayer*, PlayerMode mode);
-Mesh* fn_800D2AE4(ClimbingPlayer*);
+Mesh* Mesh__6CActorCFv(ClimbingPlayer*);
 float GetAnimationDuration__5CMeshCFi(Mesh*, int animation);
 void fn_800D6328(ClimbingPlayer*, int bone);
 void fn_800D62F0(ClimbingPlayer*, int bone);

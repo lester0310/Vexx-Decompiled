@@ -251,7 +251,7 @@ extern int lbl_802A4B28;                // how many more failed sounds are repor
 extern void* m_EmptyData__Q25x_std6string;
 extern const unsigned int npos__Q25x_std6string;
 
-x_bitmap* fn_8000630C();                // the render target
+x_bitmap* ENG_GetRenderTarget__Fv();                // the render target
 void ENG_SetRenderTarget__FP8x_bitmap(x_bitmap*);
 void fn_80006318(int, int);
 void DRAW_SetMode__FUi(unsigned int mode);
@@ -295,12 +295,12 @@ void GetHotPoint__6CActorCFiR7matrix4(const CActor*, int, matrix4&);
 int fn_801393D8(const char* text, const char* format, ...);     // sscanf
 
 void* sym_nw__19CGameClassAllocatorUi(unsigned int);
-CSoundsData* fn_80080D24(void*);
+CSoundsData* __ct__7CSoundsFv(void*);
 void __dt__7CSoundsFv(CSoundsData*, int);
 AudioInstance* SetModulatorValues__7CSoundsFRC10CSoundInfoPUi(CSoundsData*, const CSoundInfo&);
 void GetCollisionMaterialTypeAndModifierSoundIndex__7CSoundsFUiRiRi(CSoundsData*, unsigned int material, int& low, int& high);
-CSoundList* fn_80081184(CSoundsData*, const CSoundInfo&);
-CSoundList* fn_800811C4(CSoundsData*, int slot);
+CSoundList* FindSound__7CSoundsFRC10CSoundInfo(CSoundsData*, const CSoundInfo&);
+CSoundList* FindSound__7CSoundsFi(CSoundsData*, int slot);
 int StopAndFreeSound__7CSoundsFRPQ27CSounds10CSoundListf(CSoundsData*, CSoundList*&, float);
 void fn_800822C8(CSoundsData*, CSoundList*);
 CSoundList* fn_80231024(SoundVector*, CSoundList*);
@@ -309,8 +309,8 @@ int IsSoundSuppressed__7CSoundsFv(CSoundsData*);
 int IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(CSoundsData*, CSoundList*&, CLevel*);
 void FindSoundVirtualMicrophone__7CSoundsFPC6CLevelR18AAA_SOURCE_3D_INFO(CSoundsData*, const CLevel*, AAA_SOURCE_3D_INFO&);
 
-CSoundInfo* fn_8007E9D4(CSoundInfo*);
-void fn_8007EA44(CSoundInfo*, const CSoundInfo&);
+CSoundInfo* __ct__10CSoundInfoFv(CSoundInfo*);
+void Copy__10CSoundInfoFRC10CSoundInfo(CSoundInfo*, const CSoundInfo&);
 void Update__7CSoundsFP5CGameP6CLevel(CSoundsData*, CGame*, CLevel*);
 int PlayAudioObject__13CSoundManagerFPvi(CSoundManager*, AudioInstance*, int);
 void sym_CSoundManager_StopAudioObject(CSoundManager*, AudioInstance*, float);
@@ -318,7 +318,7 @@ void FreeAudioObject__13CSoundManagerFPv(CSoundManager*, AudioInstance*);
 AudioInstance* LoadSound__7CSoundsFRC10CSoundInfoRPQ27CSounds10CSoundListii(CSoundsData*, const CSoundInfo&, CSoundList*& sound, int slot, int always);
 int PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(CSoundsData*, CSoundList*&, CLevel*);
 }
-inline CSoundInfo::CSoundInfo() { fn_8007E9D4(this); }
+inline CSoundInfo::CSoundInfo() { __ct__10CSoundInfoFv(this); }
 inline CSoundList::CSoundList() {
     slot = -1;
     hotPoint = -1;
@@ -522,7 +522,7 @@ CPrismEdgedBlurFullscreenEffect::~CPrismEdgedBlurFullscreenEffect() {}
 void CPrismEdgedBlurFullscreenEffect::PreRender() {
     if (isActive()) {
         if (depth == 0 && users.empty()) {
-            oldTarget = fn_8000630C();
+            oldTarget = ENG_GetRenderTarget__Fv();
             ENG_SetRenderTarget__FP8x_bitmap(lbl_802A4AF8);
         }
         ++depth;
@@ -623,7 +623,7 @@ CRadialBlurFullscreenEffect::~CRadialBlurFullscreenEffect() {}
 void CRadialBlurFullscreenEffect::PreRender() {
     if (isActive()) {
         if (depth == 0 && users.empty()) {
-            oldTarget = fn_8000630C();
+            oldTarget = ENG_GetRenderTarget__Fv();
             ENG_SetRenderTarget__FP8x_bitmap(lbl_802A4AF8);
         }
         ++depth;
@@ -659,7 +659,7 @@ CSuckHoleFullscreenEffect::CSuckHoleFullscreenEffect(float number)
     stripColors = new Color[quadCount * 6];
     unknown72 = new float[81];
     unknown76 = new float[81];
-    x_bitmap* screen = fn_8000630C();
+    x_bitmap* screen = ENG_GetRenderTarget__Fv();
     float width = screen->Width();
     float height = screen->Height();
     Vec3 corner;
@@ -697,7 +697,7 @@ CSuckHoleFullscreenEffect::CSuckHoleFullscreenEffect(float number)
 
 // 0x8007D648
 void CSuckHoleFullscreenEffect::Reset() {
-    x_bitmap* screen = fn_8000630C();
+    x_bitmap* screen = ENG_GetRenderTarget__Fv();
     float width = screen->Width();
     float height = screen->Height();
     float radius = x_sqrt__Ff(width * width + height * height) * 0.5f;
@@ -751,7 +751,7 @@ CSuckHoleFullscreenEffect::~CSuckHoleFullscreenEffect() {
 void CSuckHoleFullscreenEffect::PreRender() {
     if (isActive()) {
         if (depth == 0 && unknown128 == 0) {
-            oldTarget = fn_8000630C();
+            oldTarget = ENG_GetRenderTarget__Fv();
             ENG_SetRenderTarget__FP8x_bitmap(lbl_802A4AF8);
             fn_80006318(1, 1);
             view screen;
@@ -849,7 +849,7 @@ CWaterWarpFullscreenEffect::CWaterWarpFullscreenEffect()
 void CWaterWarpFullscreenEffect::PreRender() {
     if (isActive()) {
         if (depth == 0 && users.empty()) {
-            oldTarget = fn_8000630C();
+            oldTarget = ENG_GetRenderTarget__Fv();
             ENG_SetRenderTarget__FP8x_bitmap(lbl_802A4AF8);
             view screen;
             screen = _s_pPostProcessing__15CPostProcessing->camera->View();
@@ -984,7 +984,7 @@ int sym_CSoundInfo_Parse(CSoundInfo* self, const char* text) {
 }
 
 // 0x8007E9D4: constructor
-CSoundInfo* fn_8007E9D4(CSoundInfo* self) {
+CSoundInfo* __ct__10CSoundInfoFv(CSoundInfo* self) {
     self->id = -1;
     for (int i = 0; i < 4; ++i) {
         self->variances[i].id = -1;
@@ -996,10 +996,10 @@ CSoundInfo* fn_8007E9D4(CSoundInfo* self) {
 }
 
 // 0x8007EA24: SetPosition
-void fn_8007EA24(CSoundInfo* self, const Vec3& position) { self->position = position; }
+void SetPosition__10CSoundInfoFRC7vector3(CSoundInfo* self, const Vec3& position) { self->position = position; }
 
 // 0x8007EA44: Copy
-void fn_8007EA44(CSoundInfo* self, const CSoundInfo& other) {
+void Copy__10CSoundInfoFRC10CSoundInfo(CSoundInfo* self, const CSoundInfo& other) {
     self->id = other.id;
     self->position = other.position;
     self->varianceCount = other.varianceCount;
@@ -1013,7 +1013,7 @@ void fn_8007EA44(CSoundInfo* self, const CSoundInfo& other) {
 CSoundManager* __ct__13CSoundManagerFv(CSoundManager* self) {
     self->sounds = 0;
     self->heap = 1;
-    CSoundsData* sounds = fn_80080D24(sym_nw__19CGameClassAllocatorUi(24));
+    CSoundsData* sounds = __ct__7CSoundsFv(sym_nw__19CGameClassAllocatorUi(24));
     if (self->sounds)
         __dt__7CSoundsFv(self->sounds, 3);
     self->enabled = 0;
@@ -1171,13 +1171,13 @@ AudioInstance* LoadSound__7CSoundsFRC10CSoundInfoRPQ27CSounds10CSoundListii(CSou
         return 0;
     }
     if (slot == 0)
-        sound = fn_80081184(self, info);
+        sound = FindSound__7CSoundsFRC10CSoundInfo(self, info);
     else
-        sound = fn_800811C4(self, slot);
+        sound = FindSound__7CSoundsFi(self, slot);
     AudioInstance* audio;
     if (sound == self->sounds.end() || always == 0) {
         CSoundList entry;
-        fn_8007EA44(&entry.info, info);
+        Copy__10CSoundInfoFRC10CSoundInfo(&entry.info, info);
         audio = SetModulatorValues__7CSoundsFRC10CSoundInfoPUi(self, info);
         entry.slot = slot;
         entry.audio = audio;
@@ -1206,18 +1206,18 @@ AudioInstance* LoadSound__7CSoundsFRC10CSoundInfoii(CSoundsData* self, const CSo
     if (!_g_Game->soundManager->enabled)
         return 0;
     if (slot == 0)
-        sound = fn_80081184(self, info);
+        sound = FindSound__7CSoundsFRC10CSoundInfo(self, info);
     else
-        sound = fn_800811C4(self, slot);
+        sound = FindSound__7CSoundsFi(self, slot);
     if (sound != self->sounds.end()) {
         AAA_OBJECTSTATUS status;
         AAA_GetAudioObjectStatus(sound->audio, &status);
         if (status.type == 32) {
             StopAndFreeSound__7CSoundsFRPQ27CSounds10CSoundListf(self, sound, -1.0f);
             if (slot == 0)
-                sound = fn_80081184(self, info);
+                sound = FindSound__7CSoundsFRC10CSoundInfo(self, info);
             else
-                sound = fn_800811C4(self, slot);
+                sound = FindSound__7CSoundsFi(self, slot);
         }
     }
     if (slot != 0 && sound != self->sounds.end()) {
@@ -1351,7 +1351,7 @@ void Update__7CSoundsFP5CGameP6CLevel(CSoundsData* self, CGame*, CLevel* level) 
 }
 
 // 0x8007F9A8: Update
-void fn_8007F9A8(CSoundsData* self, CLevel* level) {
+void Update__7CSoundsFP6CLevel(CSoundsData* self, CLevel* level) {
     if (IsSoundSuppressed__7CSoundsFv(self) == 1)
         return;
     CSoundList* sound = self->sounds.begin();
@@ -1509,7 +1509,7 @@ inline void StopAndErase(CSoundsData* self, CSoundList*& sound, float time) {
 
 extern "C" {
 // 0x8008004C: Update
-void fn_8008004C(CSoundsData* self, const CActor* microphone, const CParticle* particle) {
+void Update__7CSoundsFPC11CMicrophonePC9CParticle(CSoundsData* self, const CActor* microphone, const CParticle* particle) {
     if (self->sounds.size() == 0)
         return;
     if (!microphone)

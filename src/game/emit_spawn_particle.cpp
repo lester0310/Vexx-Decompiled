@@ -198,7 +198,7 @@ int EmitOne__5CEmitFfiR7matrix4(CEmit* self, float time, int useMat, const matri
 }
 
 
-extern "C" int fn_800886C0(CEmit* self) {
+extern "C" int CameraDistanceAcceptable__5CEmitFv(CEmit* self) {
     const matrix4& mA = self->unk48->unkA90;
     const matrix4& mB = self->unk78;
     float minDistSq = self->unk1E8->unk14;

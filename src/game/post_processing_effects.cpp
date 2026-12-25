@@ -33,7 +33,7 @@ int VRAM_GetRenderTargetBitmapFormat__Fv();
 void SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(x_bitmap*, int format, int width, int height);
 void VRAM_RegisterRenderTarget__FR8x_bitmapi(x_bitmap*, int);
 void VRAM_UnRegisterRenderTarget(x_bitmap*) __asm__("UNREF__FRCQ25x_std84vector_");
-x_bitmap* fn_8000630C();
+x_bitmap* ENG_GetRenderTarget__Fv();
 void fn_80006318(int, int);
 void fn_80006164();
 void ENG_SetRenderTarget__FP8x_bitmap(x_bitmap*);
@@ -254,7 +254,7 @@ void ReleaseShadowRenderTarget__14CShadowManagerFv(CShadowManager* self) {
 
 // 0x80218744
 void CShadowManager::SetShadowRenderTarget() {
-    lastTarget = fn_8000630C();
+    lastTarget = ENG_GetRenderTarget__Fv();
     ENG_SetRenderTarget__FP8x_bitmap(bitmap);
 }
 
@@ -354,7 +354,7 @@ void CSnapshotEffect::Unknown6() {}
 void CSnapshotEffect::Unknown8() {}
 
 void CSnapshotEffect::Snap() {
-    x_bitmap* target = fn_8000630C();
+    x_bitmap* target = ENG_GetRenderTarget__Fv();
     ENG_SetRenderTarget__FP8x_bitmap(bitmap);
     fn_80006318(1, 1);
     x_bitmap* from = Source();

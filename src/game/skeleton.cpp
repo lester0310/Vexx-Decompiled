@@ -396,17 +396,17 @@ inline void readCompressed(void* const to, const char* from, const int size) {
 }
 extern "C" {
 int LoadPackedDOF__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file);
-int fn_800F7EE4(SkeletonStream* self, IffChunk& file);
+int LoadUnpackedDOF__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file);
 int DecompressBlock__19AnimationCompressorFR12CBitInStreamiiiffPCUcP10quaternionP7vector3(BitInStream&, int bones, int translated, int frames, float, float, const unsigned char* tracks, Quaternion*, Vector3*);
 void fn_800F9300(SkeletonStream* self, int block, MemoryPool& pool, CacheMissInfo& info);
 void fn_800FD594(int manager, int id, int block, int frame, int bones, int translated, void (*miss)(SkeletonStream*, int, MemoryPool&, CacheMissInfo&), const SkeletonStream*, UncompressedFrame&);
-int fn_800F9428(const SkeletonStream* self);
-int fn_800F9430(const SkeletonStream* self, int block);
-int fn_800F9464(const SkeletonStream* self, int block);
+int GetAnimationID__Q24Anim15CSkeletonStreamCFv(const SkeletonStream* self);
+int GetBlockTranslationBufferSize__Q24Anim15CSkeletonStreamCFi(const SkeletonStream* self, int block);
+int GetBlockRotationBufferSize__Q24Anim15CSkeletonStreamCFi(const SkeletonStream* self, int block);
 
-Quaternion* fn_800F8950(const SkeletonStream* self, int frame);
-void fn_800F873C(const SkeletonStream* self, int bone, int frame, Quaternion& result);
-void fn_800F8BA8(const SkeletonStream* self, int bone, int frame, Vector3& result);
+Quaternion* GetRotateKeysPtr__Q24Anim15CSkeletonStreamCFi(const SkeletonStream* self, int frame);
+void GetRotateKey__Q24Anim15CSkeletonStreamCFiiR10quaternion(const SkeletonStream* self, int bone, int frame, Quaternion& result);
+void GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(const SkeletonStream* self, int bone, int frame, Vector3& result);
 
 // 0x800F413C Anim::CSkeleton::~CSkeleton
 void __dt__Q24Anim9CSkeletonFv(Skeleton* self, int flags) {
@@ -460,7 +460,7 @@ int Load__Q24Anim9CSkeletonFR3Iff(Skeleton* self, IffChunk& file) {
 }
 
 // 0x800F4938 Anim::CSkeleton::BuildDummySkeleton
-void fn_800F4938(Skeleton* self, const Quaternion& rotation) {
+void BuildDummySkeleton__Q24Anim9CSkeletonFRC10quaternion(Skeleton* self, const Quaternion& rotation) {
     self->count = 1;
     self->bones = createArray<Bone>(lbl_802A7E48, self->count, "C:/Projects/NewTech/Shared/World/Anim.cpp", 1763);
     Bone* bones = (Bone*)lbl_802A7E48->resolve(self->bones);
@@ -469,17 +469,17 @@ void fn_800F4938(Skeleton* self, const Quaternion& rotation) {
 }
 
 // 0x800F4B08 Anim::CSkeleton::EvaluateLocalRoot
-void fn_800F4B08(const Skeleton* self, Vector3& position, Quaternion& rotation, int count, const SkeletonStream** streams, const StreamData** datas, EvaluatedStream* out, const EvaluatedStream* previous, float t) {
+void EvaluateLocalRoot__Q24Anim9CSkeletonCFR7vector3R10quaternioniPPCQ24Anim15CSkeletonStreamPPCQ24Anim11CStreamDataPQ24Anim16CEvaluatedStreamPQ24Anim16CEvaluatedStreamf(const Skeleton* self, Vector3& position, Quaternion& rotation, int count, const SkeletonStream** streams, const StreamData** datas, EvaluatedStream* out, const EvaluatedStream* previous, float t) {
     Quaternion a, b;
     Vector3 from, to, between;
     if (count == 1) {
         const StreamData* data = datas[0];
         const SkeletonStream* stream = streams[0];
-        fn_800F873C(stream, 0, data->first, a);
-        fn_800F873C(stream, 0, data->second, b);
+        GetRotateKey__Q24Anim15CSkeletonStreamCFiiR10quaternion(stream, 0, data->first, a);
+        GetRotateKey__Q24Anim15CSkeletonStreamCFiiR10quaternion(stream, 0, data->second, b);
         blendSpherical(out->rotation, a, b, data->fraction);
-        fn_800F8BA8(stream, 0, data->first, from);
-        fn_800F8BA8(stream, 0, data->second, to);
+        GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(stream, 0, data->first, from);
+        GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(stream, 0, data->second, to);
         blendLinear(between, from, to, data->fraction);
         out->position = AlignedVector3(between.x, between.y, between.z);
     } else if (count == 2) {
@@ -489,19 +489,19 @@ void fn_800F4B08(const Skeleton* self, Vector3& position, Quaternion& rotation, 
         const SkeletonStream* stream2 = streams[1];
         Quaternion q1, q2;
         AlignedVector3 v1, v2;
-        fn_800F873C(stream1, 0, data1->first, a);
-        fn_800F873C(stream1, 0, data1->second, b);
+        GetRotateKey__Q24Anim15CSkeletonStreamCFiiR10quaternion(stream1, 0, data1->first, a);
+        GetRotateKey__Q24Anim15CSkeletonStreamCFiiR10quaternion(stream1, 0, data1->second, b);
         blendSpherical(q1, a, b, data1->fraction);
-        fn_800F873C(stream2, 0, data2->first, a);
-        fn_800F873C(stream2, 0, data2->second, b);
+        GetRotateKey__Q24Anim15CSkeletonStreamCFiiR10quaternion(stream2, 0, data2->first, a);
+        GetRotateKey__Q24Anim15CSkeletonStreamCFiiR10quaternion(stream2, 0, data2->second, b);
         blendSpherical(q2, a, b, data2->fraction);
         blendSpherical(out->rotation, q1, q2, data1->blend);
-        fn_800F8BA8(stream1, 0, data1->first, from);
-        fn_800F8BA8(stream1, 0, data1->second, to);
+        GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(stream1, 0, data1->first, from);
+        GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(stream1, 0, data1->second, to);
         blendLinear(between, from, to, data1->fraction);
         v1 = AlignedVector3(between.x, between.y, between.z);
-        fn_800F8BA8(stream2, 0, data2->first, from);
-        fn_800F8BA8(stream2, 0, data2->second, to);
+        GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(stream2, 0, data2->first, from);
+        GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(stream2, 0, data2->second, to);
         blendLinear(between, from, to, data2->fraction);
         v2 = AlignedVector3(between.x, between.y, between.z);
         blendLinear(out->position, v1, v2, data1->blend);
@@ -529,8 +529,8 @@ void Evaluate__Q24Anim9CSkeletonCFP7matrix4RC7matrix4iPPCQ24Anim15CSkeletonStrea
     if (count == 1) {
         const StreamData* data = datas[0];
         const SkeletonStream* stream = streams[0];
-        const Quaternion* first = fn_800F8950(stream, data->first);
-        const Quaternion* second = fn_800F8950(stream, data->second);
+        const Quaternion* first = GetRotateKeysPtr__Q24Anim15CSkeletonStreamCFi(stream, data->first);
+        const Quaternion* second = GetRotateKeysPtr__Q24Anim15CSkeletonStreamCFi(stream, data->second);
         bone = bones + 1;
         at = local + 1;
         if (stream->onlyRootMoves()) {
@@ -548,8 +548,8 @@ void Evaluate__Q24Anim9CSkeletonCFP7matrix4RC7matrix4iPPCQ24Anim15CSkeletonStrea
                 if (!(stream->tracks[i] & 4)) {
                     at->position.clear();
                 } else {
-                    fn_800F8BA8(stream, i, data->first, from);
-                    fn_800F8BA8(stream, i, data->second, to);
+                    GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(stream, i, data->first, from);
+                    GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(stream, i, data->second, to);
                     blendLinear(between, from, to, data->fraction);
                     at->position = AlignedVector3(between.x, between.y, between.z);
                 }
@@ -558,12 +558,12 @@ void Evaluate__Q24Anim9CSkeletonCFP7matrix4RC7matrix4iPPCQ24Anim15CSkeletonStrea
     } else if (count == 2) {
         const StreamData* data1 = datas[0];
         const SkeletonStream* stream1 = streams[0];
-        const Quaternion* first1 = fn_800F8950(stream1, data1->first);
-        const Quaternion* second1 = fn_800F8950(stream1, data1->second);
+        const Quaternion* first1 = GetRotateKeysPtr__Q24Anim15CSkeletonStreamCFi(stream1, data1->first);
+        const Quaternion* second1 = GetRotateKeysPtr__Q24Anim15CSkeletonStreamCFi(stream1, data1->second);
         const StreamData* data2 = datas[1];
         const SkeletonStream* stream2 = streams[1];
-        const Quaternion* first2 = fn_800F8950(stream2, data2->first);
-        const Quaternion* second2 = fn_800F8950(stream2, data2->second);
+        const Quaternion* first2 = GetRotateKeysPtr__Q24Anim15CSkeletonStreamCFi(stream2, data2->first);
+        const Quaternion* second2 = GetRotateKeysPtr__Q24Anim15CSkeletonStreamCFi(stream2, data2->second);
         bone = bones + 1;
         at = local + 1;
         Quaternion q1, q2;
@@ -591,16 +591,16 @@ void Evaluate__Q24Anim9CSkeletonCFP7matrix4RC7matrix4iPPCQ24Anim15CSkeletonStrea
                 if (!(stream1->tracks[i] & 4)) {
                     v1.clear();
                 } else {
-                    fn_800F8BA8(stream1, i, data1->first, from);
-                    fn_800F8BA8(stream1, i, data1->second, to);
+                    GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(stream1, i, data1->first, from);
+                    GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(stream1, i, data1->second, to);
                     blendLinear(between, from, to, data1->fraction);
                     v1 = AlignedVector3(between.x, between.y, between.z);
                 }
                 if (!(stream2->tracks[i] & 4)) {
                     v2.clear();
                 } else {
-                    fn_800F8BA8(stream2, i, data2->first, from);
-                    fn_800F8BA8(stream2, i, data2->second, to);
+                    GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(stream2, i, data2->first, from);
+                    GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(stream2, i, data2->second, to);
                     blendLinear(between, from, to, data2->fraction);
                     v2 = AlignedVector3(between.x, between.y, between.z);
                 }
@@ -754,7 +754,7 @@ int LoadHeaderInformation__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, 
     self->tracks = new unsigned char[self->bones];
     switch (self->format) {
     case 0:
-        if (!fn_800F7EE4(self, file)) return 0;
+        if (!LoadUnpackedDOF__Q24Anim15CSkeletonStreamFR3Iff(self, file)) return 0;
         break;
     case 1:
         if (!LoadPackedDOF__Q24Anim15CSkeletonStreamFR3Iff(self, file)) return 0;
@@ -805,7 +805,7 @@ int LoadPackedDOF__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk
 }
 
 // 0x800F7EE4 Anim::CSkeletonStream::LoadUnpackedDOF
-int fn_800F7EE4(SkeletonStream* self, IffChunk& file) {
+int LoadUnpackedDOF__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file) {
     seekChunk__3IffFPCci(file, lbl_8026AA9C, 0);
     readU8_pointer(file, self->tracks, self->bones);
     exitChunk__3IffFv(file);
@@ -820,7 +820,7 @@ int fn_800F7EE4(SkeletonStream* self, IffChunk& file) {
 }
 
 // 0x800F807C Anim::CSkeletonStream::LoadUncompressed
-int fn_800F807C(SkeletonStream* self, IffChunk& file) {
+int LoadUncompressed__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file) {
     seekChunk__3IffFPCci(file, lbl_8026AA8C, 0);
     int row = self->frames * sizeof(ShortQuaternion);
     int size = self->bones * row;
@@ -880,7 +880,7 @@ int LoadDeltaCompressed__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, If
 }
 
 // 0x800F8400 Anim::CSkeletonStream::UncompressBlock
-void fn_800F8400(const SkeletonStream* self, int block, Quaternion* rotations, Vector3* translations) {
+void UncompressBlock__Q24Anim15CSkeletonStreamCFiP10quaternionP7vector3(const SkeletonStream* self, int block, Quaternion* rotations, Vector3* translations) {
     const int* offsets = self->blockOffsets.get();
     int start = offsets[block];
     int frames = (block + 1) * self->blockFrames - 1 < self->frames ? self->blockFrames : self->frames - block * self->blockFrames;
@@ -952,13 +952,13 @@ int UpdateTime__Q24Anim15CSkeletonStreamCFRQ24Anim11CStreamDataf(const SkeletonS
 }
 
 // 0x800F873C Anim::CSkeletonStream::GetRotateKey
-void fn_800F873C(const SkeletonStream* self, int bone, int frame, Quaternion& result) {
+void GetRotateKey__Q24Anim15CSkeletonStreamCFiiR10quaternion(const SkeletonStream* self, int bone, int frame, Quaternion& result) {
     if (self->compressed) {
         UncompressedFrame keys;
         int frames = self->blockFrames;
         int block = frame / frames;
         int index = frame - block * frames;
-        fn_800FD594(lbl_802A6348, fn_800F9428(self), block, index, self->bones, self->translated, fn_800F9300, self, keys);
+        fn_800FD594(lbl_802A6348, GetAnimationID__Q24Anim15CSkeletonStreamCFv(self), block, index, self->bones, self->translated, fn_800F9300, self, keys);
         result = keys.rotations[bone];
     } else {
         const char* from = (const char*)self->rotations + (frame * self->bones * 8 + bone);
@@ -976,13 +976,13 @@ void fn_800F873C(const SkeletonStream* self, int bone, int frame, Quaternion& re
 }
 
 // 0x800F8950 Anim::CSkeletonStream::GetRotateKeysPtr
-Quaternion* fn_800F8950(const SkeletonStream* self, int frame) {
+Quaternion* GetRotateKeysPtr__Q24Anim15CSkeletonStreamCFi(const SkeletonStream* self, int frame) {
     if (self->compressed) {
         UncompressedFrame keys;
         int frames = self->blockFrames;
         int block = frame / frames;
         int index = frame - block * frames;
-        fn_800FD594(lbl_802A6348, fn_800F9428(self), block, index, self->bones, self->translated, fn_800F9300, self, keys);
+        fn_800FD594(lbl_802A6348, GetAnimationID__Q24Anim15CSkeletonStreamCFv(self), block, index, self->bones, self->translated, fn_800F9300, self, keys);
         return keys.rotations;
     }
     SMEM_StackPushMarker__Fv();
@@ -1011,13 +1011,13 @@ Quaternion* fn_800F8950(const SkeletonStream* self, int frame) {
 }
 
 // 0x800F8BA8 Anim::CSkeletonStream::GetTranslateKey
-void fn_800F8BA8(const SkeletonStream* self, int bone, int frame, Vector3& result) {
+void GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(const SkeletonStream* self, int bone, int frame, Vector3& result) {
     if (self->compressed) {
         UncompressedFrame keys;
         int frames = self->blockFrames;
         int block = frame / frames;
         int index = frame - block * frames;
-        fn_800FD594(lbl_802A6348, fn_800F9428(self), block, index, self->bones, self->translated, fn_800F9300, self, keys);
+        fn_800FD594(lbl_802A6348, GetAnimationID__Q24Anim15CSkeletonStreamCFv(self), block, index, self->bones, self->translated, fn_800F9300, self, keys);
         const Vector3& key = keys.translations[*self->translationIndex.at(bone)];
         result = Vector3(key.x, key.y, key.z);
     } else {
@@ -1029,13 +1029,13 @@ void fn_800F8BA8(const SkeletonStream* self, int bone, int frame, Vector3& resul
 // 0x800F8DA0 Anim::CSkeletonStream::EvaluateRoot
 void EvaluateRoot__Q24Anim15CSkeletonStreamCFR10quaternionR7vector3RCQ24Anim11CStreamData(const SkeletonStream* self, Quaternion& rotation, Vector3& position, const StreamData& data) {
     Quaternion a, b;
-    fn_800F873C(self, 0, data.first, a);
-    fn_800F873C(self, 0, data.second, b);
+    GetRotateKey__Q24Anim15CSkeletonStreamCFiiR10quaternion(self, 0, data.first, a);
+    GetRotateKey__Q24Anim15CSkeletonStreamCFiiR10quaternion(self, 0, data.second, b);
     blend(rotation, a, b, data.fraction);
     rotation.normalize();
     Vector3 from, to, between;
-    fn_800F8BA8(self, 0, data.first, from);
-    fn_800F8BA8(self, 0, data.second, to);
+    GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(self, 0, data.first, from);
+    GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(self, 0, data.second, to);
     blendLinear(between, from, to, data.fraction);
     position = Vector3(between.x, between.y, between.z);
 }
@@ -1056,7 +1056,7 @@ extern const float lbl_8026A9D0 = 0.0f;
 extern const float lbl_8026A9D4[] = {3.0f, 0.5f};
 
 // 0x800F9048 Anim::CSkeletonStream::CSkeletonStream
-SkeletonStream* fn_800F9048(SkeletonStream* self) {
+SkeletonStream* __ct__Q24Anim15CSkeletonStreamFv(SkeletonStream* self) {
     self->flags = 0;
     self->bones = 0;
     self->field8 = -1;
@@ -1086,7 +1086,7 @@ SkeletonStream* fn_800F9048(SkeletonStream* self) {
 extern const float lbl_8026A9E0 = 1.0f;
 
 // 0x800F90F4 Anim::CSkeletonStream::~CSkeletonStream
-void fn_800F90F4(SkeletonStream* self, int flags) {
+void __dt__Q24Anim15CSkeletonStreamFv(SkeletonStream* self, int flags) {
     if (self->tracks) __builtin_vec_delete(self->tracks);
     self->tracks = 0;
     if (self->ownsData == 1) {
@@ -1100,7 +1100,7 @@ void fn_800F90F4(SkeletonStream* self, int flags) {
 }
 
 // 0x800F919C Anim::CSkeletonStream::SetData
-int fn_800F919C(SkeletonStream* self, char* data) {
+int SetData__Q24Anim15CSkeletonStreamFPv(SkeletonStream* self, char* data) {
     char* at = data;
     self->ownsData = 0;
     switch (self->format) {
@@ -1134,13 +1134,13 @@ int fn_800F919C(SkeletonStream* self, char* data) {
 
 // 0x800F9274 Anim::CSkeletonStream::Load
 int LoadHeaderInformation__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file);
-int fn_800F807C(SkeletonStream* self, IffChunk& file);
+int LoadUncompressed__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file);
 int LoadDeltaCompressed__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file);
 int Load__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file) {
     int result = LoadHeaderInformation__Q24Anim15CSkeletonStreamFR3Iff(self, file);
     if (result == 1) {
         switch (self->format) {
-        case 0: return fn_800F807C(self, file);
+        case 0: return LoadUncompressed__Q24Anim15CSkeletonStreamFR3Iff(self, file);
         case 1: return LoadDeltaCompressed__Q24Anim15CSkeletonStreamFR3Iff(self, file);
         default:
             fn_801FC040("Skeleton Stream (%s) has unknown compression type %d\n", file.name, self->format);
@@ -1151,32 +1151,32 @@ int Load__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file) {
 }
 
 // 0x800F9300 fn_800F9300
-void fn_800F9320(SkeletonStream* self, int block, MemoryPool& pool, CacheMissInfo& info);
-void fn_800F9300(SkeletonStream* self, int block, MemoryPool& pool, CacheMissInfo& info) { fn_800F9320(self, block, pool, info); }
+void UncompressedCacheMiss__Q24Anim15CSkeletonStreamFiR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo(SkeletonStream* self, int block, MemoryPool& pool, CacheMissInfo& info);
+void fn_800F9300(SkeletonStream* self, int block, MemoryPool& pool, CacheMissInfo& info) { UncompressedCacheMiss__Q24Anim15CSkeletonStreamFiR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo(self, block, pool, info); }
 
 // 0x800F9320 Anim::CSkeletonStream::UncompressedCacheMiss
-void fn_800F9320(SkeletonStream* self, int block, MemoryPool& pool, CacheMissInfo& info) {
-    int size = fn_800F9464(self, block);
+void UncompressedCacheMiss__Q24Anim15CSkeletonStreamFiR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo(SkeletonStream* self, int block, MemoryPool& pool, CacheMissInfo& info) {
+    int size = GetBlockRotationBufferSize__Q24Anim15CSkeletonStreamCFi(self, block);
     void* handle = pool.allocate(size, "C:/Projects/NewTech/Shared/World/Anim.cpp", 3307);
     info.rotations.handle = handle;
     info.rotations.size = size;
     Quaternion* rotations = (Quaternion*)pool.resolve(handle);
     Vector3* translations = 0;
     if (self->translated > 0) {
-        int bytes = fn_800F9430(self, block);
+        int bytes = GetBlockTranslationBufferSize__Q24Anim15CSkeletonStreamCFi(self, block);
         void* handle = pool.allocate(bytes, "C:/Projects/NewTech/Shared/World/Anim.cpp", 3323);
         info.translations.handle = handle;
         info.translations.size = bytes;
         translations = (Vector3*)pool.resolve(handle);
     }
-    fn_800F8400(self, block, rotations, translations);
+    UncompressBlock__Q24Anim15CSkeletonStreamCFiP10quaternionP7vector3(self, block, rotations, translations);
 }
 
-// 0x800F9428 fn_800F9428
-int fn_800F9428(const SkeletonStream* self) { return self->id; }
+// 0x800F9428 GetAnimationID__Q24Anim15CSkeletonStreamCFv
+int GetAnimationID__Q24Anim15CSkeletonStreamCFv(const SkeletonStream* self) { return self->id; }
 
 // 0x800F9430 Anim::CSkeletonStream::GetBlockTranslationBufferSize
-int fn_800F9430(const SkeletonStream* self, int block) {
+int GetBlockTranslationBufferSize__Q24Anim15CSkeletonStreamCFi(const SkeletonStream* self, int block) {
     int frames = self->blockFrames;
     if ((block + 1) * frames - 1 >= self->frames) frames = self->frames - block * frames;
     int size = frames * 12;

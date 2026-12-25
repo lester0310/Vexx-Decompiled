@@ -363,14 +363,14 @@ void ExitStunHighMode__9CCreatureFv(Creature* self) {
     self->savedFriction = 0.0f;
 }
 
-int fn_800D5944(Creature*, int);
+int PlayAnyModeAnimationFrom__6CActorFi(Creature*, int);
 float AnimationMultiplier__6CActorCFv(Creature*);
 void setAnimationMultiplier(ActorBase*, int, float);
 
 void EnterStunFuryMode__9CCreatureFv(Creature* self) {
     const float fast = 2.0f;
     fn_801CB6F0(self);
-    fn_800D5944(self, 8);
+    PlayAnyModeAnimationFrom__6CActorFi(self, 8);
     self->savedAnimationSpeed = AnimationMultiplier__6CActorCFv(self);
     setAnimationMultiplier(self, 1, fast);
     self->timer776 = -1.0f;

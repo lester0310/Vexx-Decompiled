@@ -14,7 +14,7 @@ extern const float lbl_8027C32C;
 extern const float lbl_802A7AB0;
 
 void AddPhysics__6CActorFv(void *self);
-void *fn_800D2ACC(void *self);
+void *Mesh__6CActorFv(void *self);
 int GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode(void *self, int value);
 
 void fn_80189668(char *self)
@@ -43,7 +43,7 @@ void fn_80189668(char *self)
 
     if (*(int *)(self + 0xFB0) == 0) {
         *(int *)(self + 0xA64) = 1;
-        char *q = (char *)fn_800D2ACC(self);
+        char *q = (char *)Mesh__6CActorFv(self);
         char *vt = *(char **)(q + 0x58);
         short off = *(short *)(vt + 0xC0);
         typedef void (*Callback)(void *, float);
@@ -51,7 +51,7 @@ void fn_80189668(char *self)
         cb(q + off, lbl_8027C328);
     } else {
         *(int *)(self + 0xA64) = 0;
-        char *q = (char *)fn_800D2ACC(self);
+        char *q = (char *)Mesh__6CActorFv(self);
         char *vt = *(char **)(q + 0x58);
         short off = *(short *)(vt + 0xC0);
         typedef void (*Callback)(void *, float);

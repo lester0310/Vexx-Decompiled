@@ -28,7 +28,7 @@ void fn_8019B83C(char* self, int index, void* val);
 int x_strcmp__FPCcT0(const char* s1, const char* s2);
 void fn_802256C0(void* it);
 void* FindHistoryItem__10CHistoriesCFPCcUs(void* histories, const char* name, unsigned short id);
-int fn_80043CC8(void* game, void* item);
+int HistoryItemValue__5CGameFUi(void* game, void* item);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void* sp);
 void* AddAssociatesIntermediate(void* actor);
 void link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
@@ -132,7 +132,7 @@ extern "C" void Setup__Q28MiniGame16CMiniGameRefereeFv(char* self) {
 
     char* jinxed = (char*)_g_JinxedGame;
     void* hItem = FindHistoryItem__10CHistoriesCFPCcUs(*(void**)(jinxed + 176), lbl_80273C84, 21);
-    int histVal = fn_80043CC8(jinxed, hItem);
+    int histVal = HistoryItemValue__5CGameFUi(jinxed, hItem);
     int shadowCount = 3 - histVal;
 
     int p;

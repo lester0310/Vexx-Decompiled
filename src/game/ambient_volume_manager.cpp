@@ -12,7 +12,7 @@ CLightManager::CLightManager()
       cellX(0.0f), cellY(0.0f), cellZ(0.0f), width(0), height(0), depth(0), updateTime(0),      lowerColor(0.0f, 0.0f, 0.0f, 0.0f), upperColor(0.0f, 0.0f, 0.0f, 0.0f), position(0.0f, 0.0f, 0.0f), unknown156(1), root(0) {
 }
 
-extern "C" int fn_80070BF8(CLightManager* self, int* data, int x, int y, int z);
+extern "C" int GetRawVoxel__FPC21CAmbientVolumeManagerPUiUiUiUi(CLightManager* self, int* data, int x, int y, int z);
 
 // 0x800709E0 (280 bytes)
 void CLightManager::Reset() {
@@ -34,7 +34,7 @@ void CLightManager::Reset() {
     height = 4;
     depth = 4;
     unknown156 = 1;
-    index = fn_80070BF8;
+    index = GetRawVoxel__FPC21CAmbientVolumeManagerPUiUiUiUi;
     if (root) {
         delete root;
         root = 0;
@@ -74,7 +74,7 @@ void CLightManager::DefaultVolume(int volumeId) {
 }
 
 // 0x80070BF8 (40 bytes)
-extern "C" int fn_80070BF8(CLightManager* self, int* data, int x, int y, int z) {
+extern "C" int GetRawVoxel__FPC21CAmbientVolumeManagerPUiUiUiUi(CLightManager* self, int* data, int x, int y, int z) {
     return data[z * (self->width * self->height) + y * self->width + x];
 }
 

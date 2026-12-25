@@ -68,7 +68,7 @@ void HandleSpawnedActor__6CActorFR6CActor(SpawnActor* a, SpawnActor* owner) {
 void HandleBeingSpawned__6CActorFR6CActor() {}
 
 int HotPointCount__14CActorTypeInfoCFv(SpawnType*);
-void fn_800D5340(SpawnActor* a) {
+void CreateMeshHotPoints__6CActorFv(SpawnActor* a) {
     if (a->mesh() && a->type && a->type->points) {
         SpawnMesh* mesh = a->mesh();
         HotPointMethod* method = reinterpret_cast<HotPointMethod*>(mesh->methods + 216);

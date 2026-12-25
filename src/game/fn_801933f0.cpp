@@ -1,5 +1,5 @@
 extern "C" {
-void fn_800D0570(void*, void*);
+void SetJoystick__6CActorFRC9CJoystick(void*, void*);
 void SetJoystickNumber__6CActorFi(void*, int);
 
 struct Node {
@@ -13,7 +13,7 @@ void fn_801933F0(char* self, int val) {
     Node arr[3];
     Node* p = arr;
     p->b = v;
-    fn_800D0570(s, p);
+    SetJoystick__6CActorFRC9CJoystick(s, p);
     arr[1].b = v;
     *(Node*)(s + 0x554) = arr[1];
     SetJoystickNumber__6CActorFi(s, v + 1);

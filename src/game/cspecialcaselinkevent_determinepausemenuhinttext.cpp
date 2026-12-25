@@ -66,10 +66,10 @@ int x_sprintf__FPcPCce(char*, const char*, ...);
 CActorIterator FirstActorByName__10CActorTreeCFPCc(const CActorTree*, const char*, ...);
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const safe_ptr*);
 const CTextGroup* Find__11CTextGroupsCFPCc(const CTextGroups*, const char*);       // Find
-void fn_80082E68(CTextId*, unsigned short);                           // SetNumber
+void SetNumber__7CTextIdFUs(CTextId*, unsigned short);                           // SetNumber
 void SetGroupId__7CTextIdFs(CTextId*, short);                                    // SetGroupId
 void NotifyHeartActors__FR6CLevelPCcPCciif(CLevel*, const char*, const char*, int, int, float); // NotifyHeartActors
-void fn_80052204(CLevel*, int, CActor*);                              // SetFingeredActor
+void SetFingeredActor__6CLevelFiP6CActor(CLevel*, int, CActor*);                              // SetFingeredActor
 }
 
 struct CJinxedGame {
@@ -134,7 +134,7 @@ struct CTextWidget : CActor {
     char pad264[684 - 612];
     CTextId m_text; // 684
 
-    void SetNumber(int number) { fn_80082E68(&m_text, number); }
+    void SetNumber(int number) { SetNumber__7CTextIdFUs(&m_text, number); }
 };
 
 template <const TypeInfo* Type>
@@ -185,7 +185,7 @@ static inline void PointAt(CLevel* level, int number) {
         if (actor == 0) {
             LogWarning__5CGameFPCce(_g_JinxedGame, lbl_80276280, name.Text());
         } else {
-            fn_80052204(level, 1, actor);
+            SetFingeredActor__6CLevelFiP6CActor(level, 1, actor);
         }
     }
 }
@@ -219,7 +219,7 @@ extern "C" void DeterminePauseMenuHintText(void*, CActor* player, CActor* target
     unsigned short number = lbl_80276A64[index].m_number;
     const CTextGroup* group = Find__11CTextGroupsCFPCc(game->m_textGroups, lbl_80276A64[index].m_isAddendum ? lbl_80273DDC : lbl_80273DF8);
     if (group) {
-        fn_80082E68(&widget->m_text, number);
+        SetNumber__7CTextIdFUs(&widget->m_text, number);
         SetGroupId__7CTextIdFs(&widget->m_text, group->m_id);
     }
     CTextWidget* title = ActorCast<CTextWidget, &lbl_802A633C>(widget->LinkedActor());

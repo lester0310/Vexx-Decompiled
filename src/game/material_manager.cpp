@@ -117,7 +117,7 @@ CBaseTexture::~CBaseTexture() {
     if (--references <= 0 && !unowned) {
         for (int i = 0; i < bitmapCount; ++i) {
             if (handles.empty() && bitmaps) {
-                fn_8000D198(&bitmaps[i]);
+                VRAM_UnRegister__FR8x_bitmap(&bitmaps[i]);
                 bitmaps[i].KillBitmap();
             }
         }

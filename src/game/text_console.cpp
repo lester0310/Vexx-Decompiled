@@ -27,7 +27,7 @@ void* x_memset(void* destination, int value, int count);
 
 static inline char* allocate(int size) { return static_cast<char*>(fn_801386E4(size, "", 0)); }
 
-extern "C" void fn_8000DC6C(int screenWidth, int screenHeight, int characterWidth, int characterHeight,
+extern "C" void TEXT_InitModule__FiiiiiiPFiiPCci_v(int screenWidth, int screenHeight, int characterWidth, int characterHeight,
                             int marginX, int marginY, RenderStringFunction render) {
     if (++lbl_8029CB28 == 1) {
         lbl_802E79A0 = characterWidth;
@@ -59,7 +59,7 @@ extern "C" void fn_8000DC6C(int screenWidth, int screenHeight, int characterWidt
     }
 }
 
-extern "C" void fn_8000DEDC() {
+extern "C" void TEXT_SwitchBuffers__Fv() {
     lbl_802E79B4 = 1 - lbl_802E79B4;
     _s_InputBuf = 1 - _s_InputBuf;
     x_memset(s_SmallText[_s_InputBuf], 0, (_s_Width + 1) * _s_Height);

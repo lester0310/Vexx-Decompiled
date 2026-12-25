@@ -8,7 +8,7 @@ extern const float lbl_802810E8;
 extern const float lbl_802810EC;
 extern const float lbl_802810F0;
 extern const float lbl_802810F4;
-char* fn_80116DA4(char*);
+char* Camera__15CCameraBehaviorCFv(char*);
 float x_sqrt__Ff(float);
 float x_1oversqrt__Ff(float);
 void SetPosition__6CActorFRC7vector3(void*, const vector3*);
@@ -26,7 +26,7 @@ void fn_801AD754(char* self) {
     *(int*)&d->z = iz;
     vector3* origin = src;
     src = 0;
-    char* target = fn_80116DA4(self);
+    char* target = Camera__15CCameraBehaviorCFv(self);
     vector3* other = (vector3*)(target + 1356);
     int tx = *(int*)(target + 1356);
     int ty = *(int*)&other->y;
@@ -127,7 +127,7 @@ void fn_801AD754(char* self) {
     step.x *= scale;
     step.y *= scale;
     step.z *= scale;
-    char* anchor = fn_80116DA4(self);
+    char* anchor = Camera__15CCameraBehaviorCFv(self);
     vector3* source = (vector3*)(anchor + 1356);
     int a = *(int*)(anchor + 1356);
     int b = *(int*)&source->y;

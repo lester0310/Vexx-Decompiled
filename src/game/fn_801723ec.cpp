@@ -33,7 +33,7 @@ char* x_strstr__FPCcT0(const char*, const char*);
 int x_strlen__FPCc(const char*);
 int x_strnicmp__FPCcT0i(const char*, const char*, int);
 int x_stricmp__FPCcT0(const char*, const char*);
-void fn_80043490(void* game, void* level);
+void RemoveLevel__5CGameFP6CLevel(void* game, void* level);
 const char* DataFileName__5CGameCFPCc(void* game, const char* path);
 void* FindLevelByFileName__5CGameCFPCc(void* game, const char* name);
 void SetUpdated__6CLevelFi(void* level, int updated);
@@ -174,7 +174,7 @@ extern "C" void fn_801723EC(Player* self, float dt) {
                                             b = (s[7] <= '6');
                                         }
                                         if (b != 0) {
-                                            fn_80043490(game, *(void**)(p + 88));
+                                            RemoveLevel__5CGameFP6CLevel(game, *(void**)(p + 88));
                                             __ct__Q25x_std6stringFPCc(frame.str_buf, DataFileName__5CGameCFPCc(game, lbl_8027A360));
                                             void* foundLevel = FindLevelByFileName__5CGameCFPCc(game, *(char**)frame.str_buf);
                                             if (foundLevel != 0) {

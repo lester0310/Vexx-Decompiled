@@ -1,7 +1,7 @@
 extern "C" {
 extern const float lbl_8027BF14; // 0.0f
 
-void fn_80051F88(void* level, float a, float b, float c);
+void ActivateTimeWarp__6CLevelFfff(void* level, float a, float b, float c);
 void AddFloatingPhysics__6CActor(void* self);
 
 static inline char* EnsureFloatingPhysics(char* self) {
@@ -13,7 +13,7 @@ static inline char* EnsureFloatingPhysics(char* self) {
 void fn_801815D8(char* self) {
     switch (*(int*)(self + 0x8AC)) {
     case 1:
-        fn_80051F88(*(void**)(self + 0x58), 0.0f, 0.0f, 0.0f);
+        ActivateTimeWarp__6CLevelFfff(*(void**)(self + 0x58), 0.0f, 0.0f, 0.0f);
         break;
     case 2:
         *(float*)(EnsureFloatingPhysics(self) + 0x18) = *(float*)(self + 0x8B0);

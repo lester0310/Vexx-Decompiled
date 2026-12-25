@@ -116,8 +116,8 @@ static inline float Abs(float v) { return v < 0.0f ? -v : v; }
 
 extern "C" {
 int CheckHandsAreNotTooFarApartReleaseIfTheyAre__12CPlayerClimbFv(void* timer);
-CPlayerSounds* fn_800D2ACC(CPlayerObject*);
-void fn_800D5944(CPlayerObject*, int sound);
+CPlayerSounds* Mesh__6CActorFv(CPlayerObject*);
+void PlayAnyModeAnimationFrom__6CActorFi(CPlayerObject*, int sound);
 int fn_80188234(CPlayerObject*, float);
 int fn_801E9E6C(CTwoActorGrip*);
 void fn_801966B8(CPlayerObject*);
@@ -149,8 +149,8 @@ extern "C" void fn_80188810(CPlayerObject* self) {
     if (CheckHandsAreNotTooFarApartReleaseIfTheyAre__12CPlayerClimbFv(self->m_timer) || self->ActionProgress() < 0.25f) {
         return;
     }
-    if (fn_800D2ACC(self)->IsIdle()) {
-        fn_800D5944(self, 38);
+    if (Mesh__6CActorFv(self)->IsIdle()) {
+        PlayAnyModeAnimationFrom__6CActorFi(self, 38);
     }
     if (fn_80188234(self, 0.0f) || !UpdateGrip(self)) {
         self->SetState(30);

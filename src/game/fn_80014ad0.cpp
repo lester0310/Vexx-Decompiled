@@ -11,12 +11,12 @@ void (*lbl_802E7E8C)(const char*);
 
 extern "C" {
 
-void fn_80014AD0(void (*fn)(const char*))
+void set_print_function__13x_std_privateFPFPCc_v(void (*fn)(const char*))
 {
     lbl_802E7E8C = fn;
 }
 
-void (*fn_80014ADC(void))(const char*)
+void (*print_function__13x_std_privateFv(void))(const char*)
 {
     return lbl_802E7E8C;
 }

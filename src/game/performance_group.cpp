@@ -41,7 +41,7 @@ void Update__17CPerformanceGroupFf(PerformanceGroup* self, float dt) {
         Performance* performance = (*self)[i];
         void* actor = __opP6CActor__Ct8safe_ptr1Z6CActor(performance->actor);
         if (fn_80129AC0(performance, time) == 1 && actor)
-            fn_8005E254(self, actor);
+            Trigger__26CPerformanceEndedLinkCauseFR17CPerformanceGroupR6CActor(self, actor);
         self->isPlaying = self->isPlaying || performance->isRunning;
         self->isDone = self->isDone || performance->isDone;
     }
@@ -49,7 +49,7 @@ void Update__17CPerformanceGroupFf(PerformanceGroup* self, float dt) {
         self->time += time;
 }
 
-int fn_80079F64(PerformanceGroups* self, int index) {
+int LoadGroup__18CPerformanceGroupsFi(PerformanceGroups* self, int index) {
     int isLoaded = (*self)[index] != 0;
     if (!isLoaded) {
         PerformanceGroup* group = new PerformanceGroup(self->names[index]->data);
@@ -69,7 +69,7 @@ int fn_80079F64(PerformanceGroups* self, int index) {
 extern const char lbl_802615CC[] = "Cannot save performances from this system.";
 extern const char lbl_802615F8[] = " Performance group: '%s' -> '%s'\n";
 
-int fn_8007A0B4(PerformanceGroups* self, const char* file) {
+int LoadIndex__18CPerformanceGroupsFPCc(PerformanceGroups* self, const char* file) {
     int count = 0;
     Clear(self);
     if (file && *file) {
@@ -90,7 +90,7 @@ int PlayGroup__18CPerformanceGroupsFiR6CLevel(PerformanceGroups* self, int index
     int isStarted = 0;
     if (Find(self->active, index) != self->active.End())
         LogWarning__5CGameFPCce(_g_Game, "Performance group '%s' already active.", self->names[index]->data);
-    else if (fn_80079F64(self, index)) {
+    else if (LoadGroup__18CPerformanceGroupsFi(self, index)) {
         PerformanceGroup* group = (*self)[index];
         if (!group->isPlaying && group->Start(argument))
             isStarted = 1;
@@ -100,7 +100,7 @@ int PlayGroup__18CPerformanceGroupsFiR6CLevel(PerformanceGroups* self, int index
     return isStarted;
 }
 
-void fn_8007A38C(PerformanceGroup* self) {
+void Clear__17CPerformanceGroupFv(PerformanceGroup* self) {
     while (!self->IsEmpty()) {
         Performance* performance = self->Back();
         if (performance)
@@ -156,7 +156,7 @@ void fn_8007A600(PerformanceGroups* self, int index) {
     group->isDone = 0;
 }
 
-void fn_8007A690(PerformanceGroups* self, float dt) {
+void Update__18CPerformanceGroupsFf(PerformanceGroups* self, float dt) {
     for (int* it = self->active.Begin(); it != self->active.End();) {
         PerformanceGroup* group = (*self)[*it];
         Update__17CPerformanceGroupFf(group, dt);

@@ -40,7 +40,7 @@ DriverRef* eraseDriver(ConnectionList<DriverRef>*, DriverRef*);
 int HasChannelConnectionThatDrives__6CActorCFPC6CActor(const ChannelActor*, const ChannelActor*);
 void RemoveChannelDriver__6CActorFPC6CActor(ChannelActor*, const ChannelActor*);
 
-int fn_800D4CFC(const ChannelActor* a) {
+int DrivenMachinePartCount__6CActorCFv(const ChannelActor* a) {
     int count;
     if (a->connections) count = a->connections->parts.size();
     else count = 0;
@@ -90,7 +90,7 @@ int RemoveDrivenMachinePart__6CActorFP6CActor(ChannelActor* a, const ChannelActo
     return removed;
 }
 
-int fn_800D4F28(const ChannelActor* a) {
+int ChannelConnectionCount__6CActorCFv(const ChannelActor* a) {
     int count;
     if (a->connections) count = a->connections->channels.size();
     else count = 0;
@@ -121,14 +121,14 @@ int HasChannelConnectionThatDrives__6CActorCFPC6CActor(const ChannelActor* a, co
     return found;
 }
 
-int fn_800D508C(const ChannelActor* a) {
+int ChannelDriverCount__6CActorCFv(const ChannelActor* a) {
     int count;
     if (a->connections) count = a->connections->drivers.size();
     else count = 0;
     return count;
 }
 
-ChannelActor* fn_800D50C4(ChannelActor* a, int index) {
+ChannelActor* ChannelDriver__6CActorCFi(ChannelActor* a, int index) {
     if (a->connections) return __cl__Ct8safe_ptr1Z6CActor(a->connections->drivers.begin + index);
     return 0;
 }

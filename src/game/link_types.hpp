@@ -18,9 +18,9 @@ int x_strnicmp__FPCcT0i(const char*, const char*, int);
 void LogWarning__5CGameFPCce(class CGame* game, const char* format, ...);
 void Print__7CDebugIFiPCce(void* debug, int channel, const char* format, ...);
 CActor* DrivingMachinePart__6CActorCFv(const CActor* actor);         // DrivingMachinePart__6CActorCFv
-int fn_800D4CFC(const CActor* actor);             // DrivenMachinePartCount__6CActorCFv
-const char* fn_800D4518(const CActor* actor);     // ModeName__6CActorCFv
-int fn_800D6180(const CActor* actor);
+int DrivenMachinePartCount__6CActorCFv(const CActor* actor);             // DrivenMachinePartCount__6CActorCFv
+const char* ModeName__6CActorCFv(const CActor* actor);     // ModeName__6CActorCFv
+int AnimationLoopNumber__6CActorCFv(const CActor* actor);
 CActor* DrivenMachinePart__6CActorCFi(const CActor* actor, int index);
 CActor* Player__6CLevelCFi(const CLevel* level, int index);
 CActor* Camera__6CLevelCFi(const CLevel* level, int index);
@@ -208,7 +208,7 @@ public:
     CActor* Parent() const { return relations ? static_cast<CActor*>(relations->parent) : 0; }
     CActor* Second() const { return relations ? static_cast<CActor*>(relations->second) : 0; }
     CActor* DrivingPart() const { return DrivingMachinePart__6CActorCFv(this); }
-    CActor* DrivenPart() const { return fn_800D4CFC(this) ? DrivenMachinePart__6CActorCFi(this, 0) : 0; }
+    CActor* DrivenPart() const { return DrivenMachinePartCount__6CActorCFv(this) ? DrivenMachinePart__6CActorCFi(this, 0) : 0; }
 };
 
 class CLevel {

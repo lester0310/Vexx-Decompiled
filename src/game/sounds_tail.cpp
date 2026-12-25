@@ -23,7 +23,7 @@ struct CSoundEntry {
     unsigned char flag12;     // 0x12
     unsigned char pad13;      // 0x13
     int audioObj;             // 0x14
-    int unk18;                // 0x18 (fn_8007EA24 takes &unk18)
+    int unk18;                // 0x18 (SetPosition__10CSoundInfoFRC7vector3 takes &unk18)
     Vec3 pos;                 // 0x1C
     short defId;              // 0x28
     char pad2A[0x0A];         // 0x2A -> sizeof == 0x34
@@ -75,10 +75,10 @@ void LogWarning__5CGameFPCce(CGameSoundStub*, const char*, ...);
 
 // Forward decls for intra-TU calls
 void fn_80080DC0(CSoundsData* self);
-CSoundEntry* fn_80081148(CSoundsData* self, int handle);
-CSoundEntry* fn_80081184(CSoundsData* self, const CSoundDef* def);
-CSoundEntry* fn_800811C4(CSoundsData* self, int slot);
-CSoundEntry* fn_80081204(CSoundsData* self, int slot);
+CSoundEntry* FindSound__7CSoundsFPUi(CSoundsData* self, int handle);
+CSoundEntry* FindSound__7CSoundsFRC10CSoundInfo(CSoundsData* self, const CSoundDef* def);
+CSoundEntry* FindSound__7CSoundsFi(CSoundsData* self, int slot);
+CSoundEntry* FindSound__7CSoundsCFi(CSoundsData* self, int slot);
 int StopAndFreeSound__7CSoundsFRPQ27CSounds10CSoundListf(CSoundsData* self, CSoundEntry** itPtr, float fade);
 }
 
@@ -127,15 +127,15 @@ int Volume__7CSoundsFPQ27CSounds10CSoundListfif(CSoundsData*, CSoundEntry*, floa
 int Pan__7CSoundsFPQ27CSounds10CSoundListfif(CSoundsData*, CSoundEntry*, float, float, int);
 
 int AAA_GetParameterModulatorValue(int, int, float*);
-void fn_8007EA24(void*, const Vec3*);
+void SetPosition__10CSoundInfoFRC7vector3(void*, const Vec3*);
 int AAA_Get3DParameterModulatorValue(int, int, AAA_Source3DInfo*);
 void AAA_Set3DParameterModulatorValue(int, int, AAA_Source3DInfo*);
 void AAA_GetAudioObjectStatus(int, int*);
 void AAA_Get3dListenerValue(AAA_ListenerInfo*);
 
 // Intra-TU forward decls
-int fn_80081D00(CSoundsData*, CSoundEntry*, short);
-int fn_800822A8(CSoundsData*, CSoundEntry*, short, unsigned char);
+int SetHotPoint__7CSoundsFPQ27CSounds10CSoundListi(CSoundsData*, CSoundEntry*, short);
+int SetSoundDistance__7CSoundsFPQ27CSounds10CSoundListii(CSoundsData*, CSoundEntry*, short, unsigned char);
 void fn_800822C8(CSoundsData*, CSoundEntry*);
 int CSounds_SetOffset(CSoundsData*, CSoundEntry*, const Vec3*);
 int CSounds_SetPosition(CSoundsData*, CSoundEntry*, const Vec3*);
@@ -532,8 +532,8 @@ void SuppressSound__7CSoundsFQ27CSounds19eSoundSuppressState(CSoundsData* self, 
 }
 
 extern "C" {
-// 0x80080D24 (80 bytes): fn_80080D24
-CSoundsData* fn_80080D24(CSoundsData* self) {
+// 0x80080D24 (80 bytes): __ct__7CSoundsFv
+CSoundsData* __ct__7CSoundsFv(CSoundsData* self) {
     unsigned char alloc;
     fn_802311F8(&self->sounds, &alloc);
     self->suppress = 0;
@@ -568,7 +568,7 @@ int PlayASound__7CSoundsFRC10CSoundInfoP6CLevel(CSoundsData* self, const CSoundD
     if (lbl_8030A96C[1] == 0) {
         if (_g_Game->soundMgr->enabled == 0)
             return 0;
-        CSoundEntry* it = fn_80081184(self, def);
+        CSoundEntry* it = FindSound__7CSoundsFRC10CSoundInfo(self, def);
         if (it != self->sounds.m_end)
             ret = PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, &it, level);
     }
@@ -583,7 +583,7 @@ int PlayASound__7CSoundsFiP6CLevel(CSoundsData* self, int slot, void* level) {
     if (lbl_8030A96C[1] == 0) {
         if (_g_Game->soundMgr->enabled == 0)
             return 0;
-        CSoundEntry* it = fn_800811C4(self, slot);
+        CSoundEntry* it = FindSound__7CSoundsFi(self, slot);
         if (it != self->sounds.m_end)
             ret = PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, &it, level);
     }
@@ -595,7 +595,7 @@ extern "C" {
 // 0x80080F40 (88 bytes): SetMaterialType__7CSoundsFPUiUi
 int SetMaterialType__7CSoundsFPUiUi(CSoundsData* self, int handle, void* level) {
     int ret = 0;
-    CSoundEntry* it = fn_80081148(self, handle);
+    CSoundEntry* it = FindSound__7CSoundsFPUi(self, handle);
     if (it != self->sounds.m_end)
         ret = SetMaterialType__7CSoundsFPQ27CSounds10CSoundListUi(self, it, level);
     return ret;
@@ -608,7 +608,7 @@ int SetMaterialType__7CSoundsFRC10CSoundInfoUi(CSoundsData* self, const CSoundDe
     int ret = 0;
     if (_g_Game->soundMgr->enabled == 0)
         return 0;
-    CSoundEntry* it = fn_80081184(self, def);
+    CSoundEntry* it = FindSound__7CSoundsFRC10CSoundInfo(self, def);
     if (it != self->sounds.m_end)
         ret = SetMaterialType__7CSoundsFPQ27CSounds10CSoundListUi(self, it, level);
     return ret;
@@ -621,7 +621,7 @@ int SetMaterialType__7CSoundsFiUi(CSoundsData* self, int slot, void* level) {
     int ret = 0;
     if (_g_Game->soundMgr->enabled == 0)
         return 0;
-    CSoundEntry* it = fn_800811C4(self, slot);
+    CSoundEntry* it = FindSound__7CSoundsFi(self, slot);
     if (it != self->sounds.m_end)
         ret = SetMaterialType__7CSoundsFPQ27CSounds10CSoundListUi(self, it, level);
     return ret;
@@ -669,7 +669,7 @@ extern "C" {
 // 0x80081104 (68 bytes): fn_80081104
 CSoundEntry* fn_80081104(CSoundsData* self, int slot) {
     CSoundEntry* ret = 0;
-    CSoundEntry* it = fn_80081204(self, slot);
+    CSoundEntry* it = FindSound__7CSoundsCFi(self, slot);
     if (it != self->sounds.m_end)
         ret = it;
     return ret;
@@ -677,8 +677,8 @@ CSoundEntry* fn_80081104(CSoundsData* self, int slot) {
 }
 
 extern "C" {
-// 0x80081148 (60 bytes): fn_80081148
-CSoundEntry* fn_80081148(CSoundsData* self, int handle) {
+// 0x80081148 (60 bytes): FindSound__7CSoundsFPUi
+CSoundEntry* FindSound__7CSoundsFPUi(CSoundsData* self, int handle) {
     CSoundVec& v = self->sounds;
     CSoundEntry* it = v.begin();
     for (; it != v.end(); ++it) {
@@ -690,37 +690,37 @@ CSoundEntry* fn_80081148(CSoundsData* self, int handle) {
 }
 
 extern "C" {
-// 0x80081184 (64 bytes): fn_80081184
-CSoundEntry* fn_80081184(CSoundsData* self, const CSoundDef* def) {
+// 0x80081184 (64 bytes): FindSound__7CSoundsFRC10CSoundInfo
+CSoundEntry* FindSound__7CSoundsFRC10CSoundInfo(CSoundsData* self, const CSoundDef* def) {
     return FindSoundByDef(self, def);
 }
 }
 
 extern "C" {
-// 0x800811C4 (64 bytes): fn_800811C4
-CSoundEntry* fn_800811C4(CSoundsData* self, int slot) {
+// 0x800811C4 (64 bytes): FindSound__7CSoundsFi
+CSoundEntry* FindSound__7CSoundsFi(CSoundsData* self, int slot) {
     return FindSoundBySlot(self, slot);
 }
 }
 
 extern "C" {
-// 0x80081204 (64 bytes): fn_80081204
-CSoundEntry* fn_80081204(CSoundsData* self, int slot) {
+// 0x80081204 (64 bytes): FindSound__7CSoundsCFi
+CSoundEntry* FindSound__7CSoundsCFi(CSoundsData* self, int slot) {
     return FindSoundBySlot(self, slot);
 }
 }
 
 extern "C" {
-// 0x80081244 (108 bytes): fn_80081244
-int fn_80081244(CSoundsData* self, const CSoundDef* def, float fade) {
+// 0x80081244 (108 bytes): RemoveSound__7CSoundsFRC10CSoundInfof
+int RemoveSound__7CSoundsFRC10CSoundInfof(CSoundsData* self, const CSoundDef* def, float fade) {
     CSoundEntry* it = FindSoundByDef(self, def);
     return StopAndFreeSound__7CSoundsFRPQ27CSounds10CSoundListf(self, &it, fade);
 }
 }
 
 extern "C" {
-// 0x800812B0 (108 bytes): fn_800812B0
-int fn_800812B0(CSoundsData* self, int slot, float fade) {
+// 0x800812B0 (108 bytes): RemoveSound__7CSoundsFif
+int RemoveSound__7CSoundsFif(CSoundsData* self, int slot, float fade) {
     CSoundEntry* it = FindSoundBySlot(self, slot);
     return StopAndFreeSound__7CSoundsFRPQ27CSounds10CSoundListf(self, &it, fade);
 }
@@ -743,8 +743,8 @@ int StopAndFreeSound__7CSoundsFRPQ27CSounds10CSoundListf(CSoundsData* self, CSou
 }
 
 extern "C" {
-// 0x80081398 (168 bytes): fn_80081398
-int fn_80081398(CSoundsData* self, const CSoundDef* def, float fade) {
+// 0x80081398 (168 bytes): StopSound__7CSoundsFRC10CSoundInfof
+int StopSound__7CSoundsFRC10CSoundInfof(CSoundsData* self, const CSoundDef* def, float fade) {
     int ret = 0;
     CSoundEntry* it = FindByDefEnd(self, def);
     if (it != self->sounds.end()) {
@@ -757,8 +757,8 @@ int fn_80081398(CSoundsData* self, const CSoundDef* def, float fade) {
 }
 
 extern "C" {
-// 0x80081440 (168 bytes): fn_80081440
-int fn_80081440(CSoundsData* self, int slot, float fade) {
+// 0x80081440 (168 bytes): StopSound__7CSoundsFif
+int StopSound__7CSoundsFif(CSoundsData* self, int slot, float fade) {
     int ret = 0;
     CSoundEntry* it = FindBySlotEnd(self, slot);
     if (it != self->sounds.end()) {
@@ -771,8 +771,8 @@ int fn_80081440(CSoundsData* self, int slot, float fade) {
 }
 
 extern "C" {
-// 0x800814E8 (144 bytes): fn_800814E8
-int fn_800814E8(CSoundsData* self, const CSoundDef* def) {
+// 0x800814E8 (144 bytes): PauseSound__7CSoundsFRC10CSoundInfo
+int PauseSound__7CSoundsFRC10CSoundInfo(CSoundsData* self, const CSoundDef* def) {
     int ret = 0;
     CSoundEntry* it = FindByDefEnd(self, def);
     if (it != self->sounds.end()) {
@@ -784,8 +784,8 @@ int fn_800814E8(CSoundsData* self, const CSoundDef* def) {
 }
 
 extern "C" {
-// 0x80081578 (144 bytes): fn_80081578
-int fn_80081578(CSoundsData* self, int slot) {
+// 0x80081578 (144 bytes): PauseSound__7CSoundsFi
+int PauseSound__7CSoundsFi(CSoundsData* self, int slot) {
     int ret = 0;
     CSoundEntry* it = FindBySlotEnd(self, slot);
     if (it != self->sounds.end()) {
@@ -797,8 +797,8 @@ int fn_80081578(CSoundsData* self, int slot) {
 }
 
 extern "C" {
-// 0x80081608 (144 bytes): fn_80081608
-int fn_80081608(CSoundsData* self, const CSoundDef* def) {
+// 0x80081608 (144 bytes): ResumeSound__7CSoundsFRC10CSoundInfo
+int ResumeSound__7CSoundsFRC10CSoundInfo(CSoundsData* self, const CSoundDef* def) {
     int ret = 0;
     CSoundEntry* it = FindByDefEnd(self, def);
     if (it != self->sounds.end()) {
@@ -810,8 +810,8 @@ int fn_80081608(CSoundsData* self, const CSoundDef* def) {
 }
 
 extern "C" {
-// 0x80081698 (144 bytes): fn_80081698
-int fn_80081698(CSoundsData* self, int slot) {
+// 0x80081698 (144 bytes): ResumeSound__7CSoundsFi
+int ResumeSound__7CSoundsFi(CSoundsData* self, int slot) {
     int ret = 0;
     CSoundEntry* it = FindBySlotEnd(self, slot);
     if (it != self->sounds.end()) {
@@ -823,8 +823,8 @@ int fn_80081698(CSoundsData* self, int slot) {
 }
 
 extern "C" {
-// 0x80081728 (152 bytes): fn_80081728
-int fn_80081728(CSoundsData* self, const CSoundDef* def, float a, float b, int c) {
+// 0x80081728 (152 bytes): ChangeVolume__7CSoundsFRC10CSoundInfofif
+int ChangeVolume__7CSoundsFRC10CSoundInfofif(CSoundsData* self, const CSoundDef* def, float a, float b, int c) {
     int ret = 0;
     if (_g_Game->soundMgr->enabled == 0)
         return 0;
@@ -836,8 +836,8 @@ int fn_80081728(CSoundsData* self, const CSoundDef* def, float a, float b, int c
 }
 
 extern "C" {
-// 0x800817C0 (152 bytes): fn_800817C0
-int fn_800817C0(CSoundsData* self, int slot, float a, float b, int c) {
+// 0x800817C0 (152 bytes): ChangeVolume__7CSoundsFifif
+int ChangeVolume__7CSoundsFifif(CSoundsData* self, int slot, float a, float b, int c) {
     int ret = 0;
     if (_g_Game->soundMgr->enabled == 0)
         return 0;
@@ -849,8 +849,8 @@ int fn_800817C0(CSoundsData* self, int slot, float a, float b, int c) {
 }
 
 extern "C" {
-// 0x80081858 (152 bytes): fn_80081858
-int fn_80081858(CSoundsData* self, const CSoundDef* def, float a, float b, int c) {
+// 0x80081858 (152 bytes): ChangePan__7CSoundsFRC10CSoundInfofif
+int ChangePan__7CSoundsFRC10CSoundInfofif(CSoundsData* self, const CSoundDef* def, float a, float b, int c) {
     int ret = 0;
     if (_g_Game->soundMgr->enabled == 0)
         return 0;
@@ -862,8 +862,8 @@ int fn_80081858(CSoundsData* self, const CSoundDef* def, float a, float b, int c
 }
 
 extern "C" {
-// 0x800818F0 (152 bytes): fn_800818F0
-int fn_800818F0(CSoundsData* self, int slot, float a, float b, int c) {
+// 0x800818F0 (152 bytes): ChangePan__7CSoundsFifif
+int ChangePan__7CSoundsFifif(CSoundsData* self, int slot, float a, float b, int c) {
     int ret = 0;
     if (_g_Game->soundMgr->enabled == 0)
         return 0;
@@ -875,8 +875,8 @@ int fn_800818F0(CSoundsData* self, int slot, float a, float b, int c) {
 }
 
 extern "C" {
-// 0x80081988 (128 bytes): fn_80081988
-int fn_80081988(CSoundsData* self, const CSoundDef* def, int mode, float val, float time) {
+// 0x80081988 (128 bytes): ChangePitch__7CSoundsFRC10CSoundInfofif
+int ChangePitch__7CSoundsFRC10CSoundInfofif(CSoundsData* self, const CSoundDef* def, int mode, float val, float time) {
     int ret = 0;
     CSoundEntry* it = FindByDefEnd(self, def);
     if (it != self->sounds.end())
@@ -886,8 +886,8 @@ int fn_80081988(CSoundsData* self, const CSoundDef* def, int mode, float val, fl
 }
 
 extern "C" {
-// 0x80081A08 (128 bytes): fn_80081A08
-int fn_80081A08(CSoundsData* self, int slot, int mode, float val, float time) {
+// 0x80081A08 (128 bytes): ChangePitch__7CSoundsFifif
+int ChangePitch__7CSoundsFifif(CSoundsData* self, int slot, int mode, float val, float time) {
     int ret = 0;
     CSoundEntry* it = FindBySlotEnd(self, slot);
     if (it != self->sounds.end())
@@ -897,8 +897,8 @@ int fn_80081A08(CSoundsData* self, int slot, int mode, float val, float time) {
 }
 
 extern "C" {
-// 0x80081A88 (188 bytes): fn_80081A88
-float fn_80081A88(CSoundsData* self, int slot) {
+// 0x80081A88 (188 bytes): GetVolume__7CSoundsCFi
+float GetVolume__7CSoundsCFi(CSoundsData* self, int slot) {
     float val = lbl_802620EC;
     CSoundEntry* it = FindBySlotEnd(self, slot);
     if (it != self->sounds.end()) {
@@ -913,8 +913,8 @@ float fn_80081A88(CSoundsData* self, int slot) {
 }
 
 extern "C" {
-// 0x80081B44 (188 bytes): fn_80081B44
-float fn_80081B44(CSoundsData* self, int slot) {
+// 0x80081B44 (188 bytes): GetPitch__7CSoundsCFi
+float GetPitch__7CSoundsCFi(CSoundsData* self, int slot) {
     float val = lbl_802620F0;
     CSoundEntry* it = FindBySlotEnd(self, slot);
     if (it != self->sounds.end()) {
@@ -929,30 +929,30 @@ float fn_80081B44(CSoundsData* self, int slot) {
 }
 
 extern "C" {
-// 0x80081C00 (128 bytes): fn_80081C00
-int fn_80081C00(CSoundsData* self, const CSoundDef* def, short val) {
+// 0x80081C00 (128 bytes): SetHotPoint__7CSoundsFRC10CSoundInfoi
+int SetHotPoint__7CSoundsFRC10CSoundInfoi(CSoundsData* self, const CSoundDef* def, short val) {
     int ret = 0;
     CSoundEntry* it = FindByDefEnd(self, def);
     if (it != self->sounds.end())
-        ret = fn_80081D00(self, it, val);
+        ret = SetHotPoint__7CSoundsFPQ27CSounds10CSoundListi(self, it, val);
     return ret;
 }
 }
 
 extern "C" {
-// 0x80081C80 (128 bytes): fn_80081C80
-int fn_80081C80(CSoundsData* self, int slot, short val) {
+// 0x80081C80 (128 bytes): SetHotPoint__7CSoundsFii
+int SetHotPoint__7CSoundsFii(CSoundsData* self, int slot, short val) {
     int ret = 0;
     CSoundEntry* it = FindBySlotEnd(self, slot);
     if (it != self->sounds.end())
-        ret = fn_80081D00(self, it, val);
+        ret = SetHotPoint__7CSoundsFPQ27CSounds10CSoundListi(self, it, val);
     return ret;
 }
 }
 
 extern "C" {
-// 0x80081D00 (28 bytes): fn_80081D00
-int fn_80081D00(CSoundsData* self, CSoundEntry* it, short val) {
+// 0x80081D00 (28 bytes): SetHotPoint__7CSoundsFPQ27CSounds10CSoundListi
+int SetHotPoint__7CSoundsFPQ27CSounds10CSoundListi(CSoundsData* self, CSoundEntry* it, short val) {
     int ret = 0;
     if (it != self->sounds.m_end) {
         it->unk0C = val;
@@ -963,8 +963,8 @@ int fn_80081D00(CSoundsData* self, CSoundEntry* it, short val) {
 }
 
 extern "C" {
-// 0x80081D1C (148 bytes): fn_80081D1C
-int fn_80081D1C(CSoundsData* self, int handle, const Vec3* off) {
+// 0x80081D1C (148 bytes): SetOffset__7CSoundsFPUiRC7vector3
+int SetOffset__7CSoundsFPUiRC7vector3(CSoundsData* self, int handle, const Vec3* off) {
     int ret = 0;
     if (_g_Game->soundMgr->enabled == 0)
         return 0;
@@ -976,8 +976,8 @@ int fn_80081D1C(CSoundsData* self, int handle, const Vec3* off) {
 }
 
 extern "C" {
-// 0x80081DB0 (152 bytes): fn_80081DB0
-int fn_80081DB0(CSoundsData* self, const CSoundDef* def, const Vec3* off) {
+// 0x80081DB0 (152 bytes): SetOffset__7CSoundsFRC10CSoundInfoRC7vector3
+int SetOffset__7CSoundsFRC10CSoundInfoRC7vector3(CSoundsData* self, const CSoundDef* def, const Vec3* off) {
     int ret = 0;
     if (_g_Game->soundMgr->enabled == 0)
         return 0;
@@ -989,8 +989,8 @@ int fn_80081DB0(CSoundsData* self, const CSoundDef* def, const Vec3* off) {
 }
 
 extern "C" {
-// 0x80081E48 (128 bytes): fn_80081E48
-int fn_80081E48(CSoundsData* self, int slot, const Vec3* off) {
+// 0x80081E48 (128 bytes): SetOffset__7CSoundsFiRC7vector3
+int SetOffset__7CSoundsFiRC7vector3(CSoundsData* self, int slot, const Vec3* off) {
     int ret = 0;
     CSoundEntry* it = FindBySlotEnd(self, slot);
     if (it != self->sounds.end())
@@ -1018,8 +1018,8 @@ int CSounds_SetOffset(CSoundsData* self, CSoundEntry* it, const Vec3* off) {
 }
 
 extern "C" {
-// 0x80081F70 (124 bytes): fn_80081F70
-int fn_80081F70(CSoundsData* self, int handle, const Vec3* pos) {
+// 0x80081F70 (124 bytes): SetPosition__7CSoundsFPUiRC7vector3
+int SetPosition__7CSoundsFPUiRC7vector3(CSoundsData* self, int handle, const Vec3* pos) {
     int ret = 0;
     CSoundEntry* it = FindByHandleEnd(self, handle);
     if (it != self->sounds.end())
@@ -1029,8 +1029,8 @@ int fn_80081F70(CSoundsData* self, int handle, const Vec3* pos) {
 }
 
 extern "C" {
-// 0x80081FEC (152 bytes): fn_80081FEC
-int fn_80081FEC(CSoundsData* self, const CSoundDef* def, const Vec3* pos) {
+// 0x80081FEC (152 bytes): SetPosition__7CSoundsFRC10CSoundInfoRC7vector3
+int SetPosition__7CSoundsFRC10CSoundInfoRC7vector3(CSoundsData* self, const CSoundDef* def, const Vec3* pos) {
     int ret = 0;
     if (_g_Game->soundMgr->enabled == 0)
         return 0;
@@ -1042,8 +1042,8 @@ int fn_80081FEC(CSoundsData* self, const CSoundDef* def, const Vec3* pos) {
 }
 
 extern "C" {
-// 0x80082084 (152 bytes): fn_80082084
-int fn_80082084(CSoundsData* self, int slot, const Vec3* pos) {
+// 0x80082084 (152 bytes): SetPosition__7CSoundsFiRC7vector3
+int SetPosition__7CSoundsFiRC7vector3(CSoundsData* self, int slot, const Vec3* pos) {
     int ret = 0;
     if (_g_Game->soundMgr->enabled == 0)
         return 0;
@@ -1060,7 +1060,7 @@ int CSounds_SetPosition(CSoundsData* self, CSoundEntry* it, const Vec3* pos) {
     int ret = 0;
     if (it != self->sounds.m_end) {
         AAA_Source3DInfo info;
-        fn_8007EA24(&it->unk18, pos);
+        SetPosition__10CSoundInfoFRC7vector3(&it->unk18, pos);
         info.x = pos->x;
         info.y = pos->y;
         info.z = pos->z;
@@ -1072,32 +1072,32 @@ int CSounds_SetPosition(CSoundsData* self, CSoundEntry* it, const Vec3* pos) {
 }
 
 extern "C" {
-// 0x80082190 (152 bytes): fn_80082190
-int fn_80082190(CSoundsData* self, const CSoundDef* def, short dist, unsigned char flag) {
+// 0x80082190 (152 bytes): SetSoundDistance__7CSoundsFRC10CSoundInfoii
+int SetSoundDistance__7CSoundsFRC10CSoundInfoii(CSoundsData* self, const CSoundDef* def, short dist, unsigned char flag) {
     int ret = 0;
     if (_g_Game->soundMgr->enabled == 0)
         return 0;
     CSoundEntry* it = FindByDefEnd(self, def);
     if (it != self->sounds.end())
-        ret = fn_800822A8(self, it, dist, flag);
+        ret = SetSoundDistance__7CSoundsFPQ27CSounds10CSoundListii(self, it, dist, flag);
     return ret;
 }
 }
 
 extern "C" {
-// 0x80082228 (128 bytes): fn_80082228
-int fn_80082228(CSoundsData* self, int slot, short dist, unsigned char flag) {
+// 0x80082228 (128 bytes): SetSoundDistance__7CSoundsFiii
+int SetSoundDistance__7CSoundsFiii(CSoundsData* self, int slot, short dist, unsigned char flag) {
     int ret = 0;
     CSoundEntry* it = FindBySlotEnd(self, slot);
     if (it != self->sounds.end())
-        ret = fn_800822A8(self, it, dist, flag);
+        ret = SetSoundDistance__7CSoundsFPQ27CSounds10CSoundListii(self, it, dist, flag);
     return ret;
 }
 }
 
 extern "C" {
-// 0x800822A8 (32 bytes): fn_800822A8
-int fn_800822A8(CSoundsData* self, CSoundEntry* it, short dist, unsigned char flag) {
+// 0x800822A8 (32 bytes): SetSoundDistance__7CSoundsFPQ27CSounds10CSoundListii
+int SetSoundDistance__7CSoundsFPQ27CSounds10CSoundListii(CSoundsData* self, CSoundEntry* it, short dist, unsigned char flag) {
     int ret = 0;
     if (it != self->sounds.m_end) {
         it->dist = dist;

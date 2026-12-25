@@ -27,7 +27,7 @@ extern VideoVTableSlot lbl_802AA408[];
 void __builtin_delete(void*);
 void GetDataFileName__5CGameCFPCcPc(void*, const char*, char*);
 
-int fn_800843C0(CStreamingVideoManagerData* self);
+int Stop__22CStreamingVideoManagerFv(CStreamingVideoManagerData* self);
 }
 
 static inline int VideoCallBoolSlot(CStreamingVideoManagerData* self, int idx) {
@@ -78,7 +78,7 @@ void __dt__22CStreamingVideoManagerFv(CStreamingVideoManagerData* self, int flag
 }
 
 int Play__22CStreamingVideoManagerFPCcf(CStreamingVideoManagerData* self, const char* filename, float volume) {
-    fn_800843C0(self);
+    Stop__22CStreamingVideoManagerFv(self);
     GetDataFileName__5CGameCFPCcPc(_g_Game, filename, self->filename);
     self->volume = volume;
     int ok = VideoCallBoolSlot(self, 7);
@@ -87,7 +87,7 @@ int Play__22CStreamingVideoManagerFPCcf(CStreamingVideoManagerData* self, const 
     return ok;
 }
 
-int fn_800843C0(CStreamingVideoManagerData* self) {
+int Stop__22CStreamingVideoManagerFv(CStreamingVideoManagerData* self) {
     return VideoStopInline(self);
 }
 
@@ -120,7 +120,7 @@ void CStreamingVideoManager_SetPresentMode(CStreamingVideoManagerData* self, int
 void PreRender__22CStreamingVideoManagerFv() {}
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void PostRender__22CStreamingVideoManagerFv() {}
-void fn_80084598() {}
+void PreGameRender__22CStreamingVideoManagerFv() {}
 
 }
 

@@ -15,7 +15,7 @@ void fn_801CF4F0(Creature*, int);
 extern int lbl_802A7D04;
 void UpdateMode__6CActorFf(CCreature*, float);
 int PlayAnyModeAnimation__6CActorFv(Creature*);
-int fn_800D5944(Creature*, int);
+int PlayAnyModeAnimationFrom__6CActorFi(Creature*, int);
 void HandleBeingRemovedFromLevel__6CActorFv(Creature*);
 int fn_800518A4(Level*, const Vec3*);
 void HandleEntryIntoWater__9CCreatureFv(Creature*);
@@ -48,7 +48,7 @@ int PlayAnyModeAnimation__9CCreatureFv(Creature* self) {
         switch (self->ModeId()) {
         case 9:
         case 10:
-            handled = fn_800D5944(self, 8);
+            handled = PlayAnyModeAnimationFrom__6CActorFi(self, 8);
             break;
         }
     }

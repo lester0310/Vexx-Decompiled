@@ -40,7 +40,7 @@ struct CPlatformBehaviour {
     CPlatformBehaviour() __asm__("__ct__18CPlatformBehaviourFv");
     int ParseProperty(CTextFileParser&) __asm__("ParseProperty__18CPlatformBehaviourFR15CTextFileParser");
     int DoesSomething() const __asm__("DoesSomething__18CPlatformBehaviourCFv");
-    static int IsProperty(const CTextFileParser&) __asm__("fn_801127C8");
+    static int IsProperty(const CTextFileParser&) __asm__("IsProperty__18CPlatformBehaviourFRC15CTextFileParser");
 };
 struct CActorMotion : CGameClassAllocator {
     int words[9];     // 4: the base takes the first word
@@ -90,7 +90,7 @@ struct CPrecisePathFollower : CPathFollower, CGameClassAllocator {
     ~CPrecisePathFollower() {}
     virtual int ParseProperty(CTextFileParser&) __asm__("ParseProperty__20CPrecisePathFollowerFR15CTextFileParser");
     int IsEmpty() const __asm__("IsEmpty__20CPrecisePathFollowerCFv");
-    static int IsProperty(const CTextFileParser&) __asm__("fn_801113D0");
+    static int IsProperty(const CTextFileParser&) __asm__("IsProperty__20CPrecisePathFollowerFRC15CTextFileParser");
 };
 struct CBounceBehaviour {
     int words[29];

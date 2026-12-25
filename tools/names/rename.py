@@ -151,6 +151,9 @@ def plan(rows, symbols, sources, fixups, limit=None, correct=False):
             paired[entry[0]].add(entry[1])
     count = collections.Counter(r["name"] for r in rows)
     spelled = collections.Counter(safe(r["name"]) for r in rows)
+    # Names that another row takes away from their function in the same run: a swap is fine.
+    leaving = {current[r["address"]] for r in rows
+               if correct and current.get(r["address"], r["name"]) != r["name"] and mangled(current[r["address"]])}
     mapping, errors = {}, []
     for row in rows:
         address, name = row["address"], row["name"]
@@ -164,11 +167,11 @@ def plan(rows, symbols, sources, fixups, limit=None, correct=False):
             continue
         elif not UNNAMED.fullmatch(old) and not (correct and IDENTIFIER.fullmatch(old) and mangled(old) and not paired[old]):
             errors.append(where + "symbols.txt already names it " + old)
-        elif name in taken:
+        elif name in taken and name not in leaving:
             errors.append(where + "symbols.txt has this name at another address")
         elif paired[safe(name)] - {old}:
             errors.append(where + "sym_fixups.json uses the spelling for " + ", ".join(paired[safe(name)] - {old}))
-        elif safe(name) in words and paired[safe(name)] != {old}:
+        elif safe(name) in words and paired[safe(name)] != {old} and name not in leaving:
             errors.append(where + "the sources already use this name")
         else:
             mapping[old] = name

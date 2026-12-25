@@ -69,7 +69,7 @@ Creature* __rf__17safe_ptrCFv(const ActorPtr*);
 void __t8safe_ptr1Z6CActor(ActorPtr*);
 void link__t8safe_ptr1Z6CActorP6CActor(ActorPtr*, ActorBase*);
 int sym_CCreature_SetMode(Creature*, int);
-int fn_800D2424(const ActorBase*);
+int JoystickIsActive__6CActorCFv(const ActorBase*);
 int HandleMessage__6CActorFP6CActoriPCvPCv(Creature*, int, int);
 void fn_80195D9C(Creature*, Creature*, int);
 int DetectPlayer__9CCreatureFv(Creature*);
@@ -109,7 +109,7 @@ inline Creature* DropPoint(const Creature* self) {
 
 inline bool IsHeld(const Creature* actor) {
     bool held = false;
-    if (actor->hold && fn_800D2424(actor))
+    if (actor->hold && JoystickIsActive__6CActorCFv(actor))
         held = true;
     return held;
 }

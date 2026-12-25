@@ -225,7 +225,7 @@ int HasRecentVictim__20CRecentPlayerAttacksP6CActor(const CRecentPlayerAttacks*,
 void Enclose__Q212Intersection4CBoxFRC7vector3fRC7vector3(CBox*, const vector3& start, float radius, const vector3& delta);
 
 // CLevel::ListCollidingActors
-void fn_8004FE84(const CLevel*, CQuickVector&, const CBox&, int groups);
+void ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(const CLevel*, CQuickVector&, const CBox&, int groups);
 // CActor::ClosestPartWhichIntersectsSphere
 int ClosestPartWhichIntersectsSphere__6CActorCFR7vector3RC7vector3fUi(const CActor*, vector3& hit, const vector3& center, float radius, u32 mask);
 // CActor::FindClosestBlockingCollisionFromSphere, with a mask
@@ -276,7 +276,7 @@ extern "C" void ApplyPlayerAttack__13CPlayerAttackCFRC7vector3R13CPlayerObjecti(
         if (IsDebugOn()) {
             xcolor color(255, 255, 255, 255);
         }
-        fn_8004FE84(level, actors, box, 0x401);
+        ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(level, actors, box, 0x401);
         for (CActor** p = actors.m_pBegin; p != actors.m_pEnd; p++) {
             CActor* actor = *p;
             if (!actor->IsActive())
@@ -348,7 +348,7 @@ extern "C" void ApplyPlayerAttack__13CPlayerAttackCFRC7vector3R13CPlayerObjecti(
             xcolor color(255, 255, 255, 255);
         }
         box.SetSphere(position, radius);
-        fn_8004FE84(level, actors, box, 0x401);
+        ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(level, actors, box, 0x401);
         for (CActor** p = actors.m_pBegin; p != actors.m_pEnd; p++) {
             CActor* actor = *p;
             if (!actor->IsActive())
@@ -379,7 +379,7 @@ extern "C" void ApplyPlayerAttack__13CPlayerAttackCFRC7vector3R13CPlayerObjecti(
             xcolor color(255, 255, 255, 255);
         }
         Enclose__Q212Intersection4CBoxFRC7vector3fRC7vector3(&box, start, radius, delta);
-        fn_8004FE84(level, actors, box, 0x401);
+        ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(level, actors, box, 0x401);
         if (IsDebugOn()) {
             xcolor color(255, 255, 255, 255);
         }

@@ -2,7 +2,7 @@
 // Address: 0x801240EC - 0x80124384, 4 functions.
 
 extern "C" {
-extern void fn_800F054C(void*);
+extern void Update__7CWidgetFf(void*);
 extern void* lbl_802A64E0;
 
 // Retail re-evaluates size() in the loop condition.
@@ -17,7 +17,7 @@ struct FogPtrVector {
 
 // 0x801240EC (284 bytes): Update__18CTimedDebugMessageFf — advance timer at +0x2e0/+0x2e4,
 // accumulate heights of matching entries in lbl_802A64E0 vector into +0x2a0/+0x2a4,
-// and call fn_800F054C(self).
+// and call Update__7CWidgetFf(self).
 void Update__18CTimedDebugMessageFf(void* self, float dt) {
     char* s = (char*)self;
     float limit = 1.0f;
@@ -49,7 +49,7 @@ void Update__18CTimedDebugMessageFf(void* self, float dt) {
         pos[0] = (0.9f - total) + before;
         pos[1] = 0.0f;
     }
-    fn_800F054C(self);
+    Update__7CWidgetFf(self);
 }
 extern void __ct__7CWidgetFUiPCc(void*, int, void*);
 extern void SetTimer__6CActorFf(void*, float);
@@ -77,11 +77,11 @@ void* fn_80124208(void* self, void* a2, float f) {
 extern void* fn_80247A4C(void*, void*, void*);
 extern void fn_80245294(void*, void*);
 extern void fn_802451C4(void*, int);
-extern void fn_800F31B4(void*, int);
+extern void __dt__7CWidgetFv(void*, int);
 
 // 0x801242A4 (172 bytes): __dt__18CTimedDebugMessageFv — dtor: restore vtable lbl_802B11A0,
 // remove self from lbl_802A64E0 vector (deleting vector if empty), chain base
-// dtor fn_800F31B4.
+// dtor __dt__7CWidgetFv.
 void __dt__18CTimedDebugMessageFv(void* self, int flags) {
     char* vec = (char*)lbl_802A64E0;
     *(void**)((char*)self + 608) = lbl_802B11A0;
@@ -101,7 +101,7 @@ void __dt__18CTimedDebugMessageFv(void* self, int flags) {
             lbl_802A64E0 = 0;
         }
     }
-    fn_800F31B4(self, flags);
+    __dt__7CWidgetFv(self, flags);
 }
 
 // 0x80124350 (52 bytes): HandleTimer__18CTimedDebugMessageFv — virtual-call thunk through vtable at +0x260

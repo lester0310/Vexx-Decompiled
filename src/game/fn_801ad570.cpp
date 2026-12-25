@@ -7,19 +7,19 @@ extern const float lbl_802810D8;
 extern float lbl_802810DC;
 extern const float lbl_802810E0;
 
-char* fn_80116DA4(void* self);
+char* Camera__15CCameraBehaviorCFv(void* self);
 void SetPosition__6CActorFRC7vector3(void* self, const vector3& pos);
 float x_1oversqrt__Ff(float);
 
 void fn_801AD570(char* self) {
-    if (!fn_80116DA4(self)) return;
+    if (!Camera__15CCameraBehaviorCFv(self)) return;
     vector3 diff;
     vector3* d = &diff;
-    SetPosition__6CActorFRC7vector3(self, *(vector3*)(fn_80116DA4(self) + 72));
+    SetPosition__6CActorFRC7vector3(self, *(vector3*)(Camera__15CCameraBehaviorCFv(self) + 72));
     vector3* normal = (vector3*)(self + 728);
     diff = *(vector3*)(self + 72);
     {
-        char* target = fn_80116DA4(self);
+        char* target = Camera__15CCameraBehaviorCFv(self);
         vector3 targetPos;
         const vector3* src = (vector3*)(target + 1356);
         int x = *(int*)(target + 1356);
@@ -59,7 +59,7 @@ void fn_801AD570(char* self) {
         }
     }
 
-    char* target = fn_80116DA4(self);
+    char* target = Camera__15CCameraBehaviorCFv(self);
     vector3 pos;
     const vector3* src = (const vector3*)(target + 1356);
     int x1 = *(int*)(target + 1356);

@@ -6,7 +6,7 @@ void* __ct__14CActorDrawInfoFv(void* self);
 void __dt__14CActorDrawInfoFv(void* self, int flags);
 void* __nw__19CGameClassAllocatorUi(unsigned int size);
 
-void fn_800D6AB4(void* self, float alpha)
+void SetAlpha__6CActorFf(void* self, float alpha)
 {
     short pad; (void)&pad;
     void** ppDraw = (void**)((char*)self + 0x1E4);

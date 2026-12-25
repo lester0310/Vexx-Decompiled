@@ -6,7 +6,7 @@
 extern "C" {
 int x_atoi__FPCc(const char*);
 int ParseKeyValuePairs(const char* text, int* count, x_std::strings* pairs) __asm__("ParseKeyValuePairs__13TextKeyValuesFPCcRiPQ25x_std7strings");
-CHistory* fn_80046D78(const CHistories* self, const char* name);
+CHistory* Find__10CHistoriesCFPCc(const CHistories* self, const char* name);
 extern const char lbl_80259CF0[] = "";  // the name of an item that has none; the first string of the file in retail
 // Marks in the item names
 extern const char* lbl_802A4A50;
@@ -24,7 +24,7 @@ int ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(CHistoryItem* self, C
     if (parser->KeyIs(historyKey)) {
         parsed = 1;
         if (*parser->Value()) {
-            CHistory* history = fn_80046D78(_g_Game->histories, parser->Value());
+            CHistory* history = Find__10CHistoriesCFPCc(_g_Game->histories, parser->Value());
             if (history)
                 self->history = history->id;
             else
@@ -155,7 +155,7 @@ inline CHistory::CHistory(int count, const char* name, short number) : CInventor
 
 extern "C" {
 // CHistories::AddByParsing: one history for each line of the file
-int fn_800467B0(CHistories* self, CPlainTextFileParser* parser) {
+int AddByParsing__10CHistoriesFR20CPlainTextFileParser(CHistories* self, CPlainTextFileParser* parser) {
     x_std::string line;
     x_std::strings names;
     int added = 0;
@@ -233,7 +233,7 @@ void CHistory::SetItemDefaultValue(int item, int value) {
 
 CHistories::CHistories(const char* file) {
     CPlainTextFileParser parser(file);
-    fn_800467B0(this, &parser);
+    AddByParsing__10CHistoriesFR20CPlainTextFileParser(this, &parser);
 }
 
 CHistories::~CHistories() { Clear(); }
@@ -248,13 +248,13 @@ void CHistories::Clear() {
 
 extern "C" {
 // CHistories::Reset: gives every item its default value
-void fn_80046CEC(CHistories* self, int keepFlagged) {
+void Reset__10CHistoriesFi(CHistories* self, int keepFlagged) {
     for (int i = 0; i < self->NumberOfHistories(); i++)
         Set__10CHistoriesFUiiii(self, self->histories[i]->id << 16, 0, 1, keepFlagged);
 }
 
 // CHistories::Find
-CHistory* fn_80046D78(const CHistories* self, const char* name) { return self->Find(name); }
+CHistory* Find__10CHistoriesCFPCc(const CHistories* self, const char* name) { return self->Find(name); }
 
 unsigned int FindHistoryItem__10CHistoriesCFPCcUs(const CHistories* self, const char* name, unsigned short item) {
     CHistory* history = self->Find(name);

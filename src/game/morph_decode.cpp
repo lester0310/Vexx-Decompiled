@@ -5,7 +5,7 @@ struct BitReader { char state[24]; };
 void __ct__12CBitInStreamFPCUci(BitReader*, char*, int);
 void DecompressS16__19AnimationCompressorFR12CBitInStreamiPs(BitReader*, int, short*);
 
-void fn_800FC658(MorphStream* stream, int block, float* out) {
+void UncompressBlock__Q25Morph12CMorphStreamCFiPf(MorphStream* stream, int block, float* out) {
     BitReader reader;
     short values[64];
     int* offsets = stream->offsets;

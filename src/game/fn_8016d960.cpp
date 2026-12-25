@@ -17,7 +17,7 @@ void fn_8017A108(void*, float);
 int fn_80251790(void*, int);
 void AddPhysics__6CActorFv(void*);
 extern vector3 m_ZeroVector__6CActor;
-void fn_800D5944(void*, int);
+void PlayAnyModeAnimationFrom__6CActorFi(void*, int);
 int AttemptCliffGrab__13CPlayerObjectFv(void*);
 void fn_8017A820(void*, int);
 void EnterWater__13CPlayerObjectFv(void*);
@@ -133,7 +133,7 @@ void fn_8016D960(char* self, float dt) {
                     }
                     if (next != 85) {
                         *(int*)(self + 2620) = 172;
-                        fn_800D5944(self, 172);
+                        PlayAnyModeAnimationFrom__6CActorFi(self, 172);
                     }
                 }
             }

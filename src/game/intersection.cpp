@@ -625,7 +625,7 @@ void GetSourcePosition__10CCollisionCFR7vector3(const CContact* self, vector3& o
 void ReverseContact(CContact* self) { self->normal.Negate(); }
 
 // Reset of CContact
-void fn_800B65C4(CContact* self) {
+void Reset__Q212Intersection8CContactFv(CContact* self) {
     self->time = 0.0f;
     self->normal.Clear();
     self->position.Clear();

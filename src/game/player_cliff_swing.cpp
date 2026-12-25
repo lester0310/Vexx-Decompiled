@@ -10,7 +10,7 @@ extern const float lbl_80279FB8;
 float x_1oversqrt__Ff(float);
 float x_atan2__Fff(float, float);
 float x_ModAngle2__Ff(float);
-int fn_800D2424(void*);
+int JoystickIsActive__6CActorCFv(void*);
 void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3*, void*);
 
 static inline float ReadYaw(char* self) {
@@ -85,7 +85,7 @@ void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(char* self) {
         if (*(float*)(self + 1444) == zero) idle = *(float*)(self + 1448) == zero;
         if (idle) return;
         int ok = 0;
-        if (*(int*)(self + 552) && fn_800D2424(self)) ok = 1;
+        if (*(int*)(self + 552) && JoystickIsActive__6CActorCFv(self)) ok = 1;
         if (!ok) return;
         target = *(float*)(self + 1496);
         yaw = ReadYaw(self);

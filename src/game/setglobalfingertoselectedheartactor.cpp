@@ -21,7 +21,7 @@ int AbsoluteHeartNumber(int world, int heart);
 int x_sprintf__FPcPCce(char*, const char*, ...);
 CActorIterator FirstActorByName__10CActorTreeCFPCc(const CActorTree*, const char*, ...);
 void LogWarning__5CGameFPCce(CJinxedGame*, const char*, ...);
-void fn_80052204(CLevel*, int, CActor*); // moves the global finger
+void SetFingeredActor__6CLevelFiP6CActor(CLevel*, int, CActor*); // moves the global finger
 
 extern CJinxedGame* _g_JinxedGame;
 extern const char lbl_80276470[]; // "Event to figure out next/previous heart in inventory menu: ..."
@@ -126,7 +126,7 @@ static inline bool PointAt(CLevel* level, int number) {
             LogWarning__5CGameFPCce(_g_JinxedGame, lbl_80276280, name.Text());
         } else {
             found = true;
-            fn_80052204(level, 1, actor);
+            SetFingeredActor__6CLevelFiP6CActor(level, 1, actor);
         }
     }
     return found;

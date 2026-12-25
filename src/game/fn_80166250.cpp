@@ -139,7 +139,7 @@ extern const float lbl_80276FCC;
 extern CDebugFlags lbl_8030A908;
 
 void BuildBoundingBox__20CRecentPlayerAttacksCFRQ212Intersection4CBox(void* self, CBox* box);
-void fn_8004FE84(void* level, CQuickVector* actors, CBox* box, int mask);
+void ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(void* level, CQuickVector* actors, CBox* box, int mask);
 CActor* Player__6CLevelCFi(void* level, int index);
 int ClosestPartWhichIntersectsSphere__6CActorCFR7vector3RC7vector3fUi(CActor* actor, vector3* hit, const vector3* pos, float radius, int mask);
 CActor** fn_80250748(CActor** first, CActor** last, CActor* const* value);
@@ -183,7 +183,7 @@ extern "C" void Update__20CRecentPlayerAttacksFfR6CLevel(CRecentPlayerAttacks* s
             if (!built) {
                 BuildBoundingBox__20CRecentPlayerAttacksCFRQ212Intersection4CBox(self, &box);
                 built = 1;
-                fn_8004FE84(level, &actors, &box, 0x401);
+                ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(level, &actors, &box, 0x401);
             }
 
             const vector3& pos = it->m_Position;

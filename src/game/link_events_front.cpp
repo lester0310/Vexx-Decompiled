@@ -132,7 +132,7 @@ void* __ct__21CLinkEventToPlaySoundFv(void* memory) {
     char* empty = m_EmptyData__Q25x_std6string;
     self->vtable = lbl_802A9998;
     self->hotPoint.data = empty;
-    fn_8007E9D4(&self->sound);
+    __ct__10CSoundInfoFv(&self->sound);
     ++lbl_803078F4[0];
     if (lbl_803078F4[0] > lbl_803078F4[1])
         lbl_803078F4[1] = lbl_803078F4[0];
@@ -184,16 +184,16 @@ int PlayASound__7CSoundsFiP6CLevel(void* sounds, int slot, void* level);
 int SetMaterialType__7CSoundsFPUiUi(void* sounds, int handle, int listener);
 int SetMaterialType__7CSoundsFRC10CSoundInfoUi(void* sounds, const SoundInfo*, int listener);
 int SetMaterialType__7CSoundsFiUi(void* sounds, int slot, int listener);
-int fn_80081C00(void* sounds, const SoundInfo*, int hotPoint);
-int fn_80081C80(void* sounds, int slot, int hotPoint);
-int fn_80081D1C(void* sounds, int handle, const LinkVector3* offset);
-int fn_80081DB0(void* sounds, const SoundInfo*, const LinkVector3* offset);
-int fn_80081E48(void* sounds, int slot, const LinkVector3* offset);
-int fn_80081F70(void* sounds, int handle, const LinkVector3* position);
-int fn_80081FEC(void* sounds, const SoundInfo*, const LinkVector3* position);
-int fn_80082084(void* sounds, int slot, const LinkVector3* position);
-int fn_80082190(void* sounds, const SoundInfo*, int distance, int special);
-int fn_80082228(void* sounds, int slot, int distance, int special);
+int SetHotPoint__7CSoundsFRC10CSoundInfoi(void* sounds, const SoundInfo*, int hotPoint);
+int SetHotPoint__7CSoundsFii(void* sounds, int slot, int hotPoint);
+int SetOffset__7CSoundsFPUiRC7vector3(void* sounds, int handle, const LinkVector3* offset);
+int SetOffset__7CSoundsFRC10CSoundInfoRC7vector3(void* sounds, const SoundInfo*, const LinkVector3* offset);
+int SetOffset__7CSoundsFiRC7vector3(void* sounds, int slot, const LinkVector3* offset);
+int SetPosition__7CSoundsFPUiRC7vector3(void* sounds, int handle, const LinkVector3* position);
+int SetPosition__7CSoundsFRC10CSoundInfoRC7vector3(void* sounds, const SoundInfo*, const LinkVector3* position);
+int SetPosition__7CSoundsFiRC7vector3(void* sounds, int slot, const LinkVector3* position);
+int SetSoundDistance__7CSoundsFRC10CSoundInfoii(void* sounds, const SoundInfo*, int distance, int special);
+int SetSoundDistance__7CSoundsFiii(void* sounds, int slot, int distance, int special);
 int LoadSound__7CSoundsFRC10CSoundInfoii(void* sounds, const SoundInfo*, int slot, int);
 int LoadSound__6CActorFRC10CSoundInfoi(CActor*, const SoundInfo*, int slot);
 int FindHotPointIndex__14CActorTypeInfoCFPCc(const void*, const char*);
@@ -218,19 +218,19 @@ static inline void* GlobalSounds() { return reinterpret_cast<SoundGame*>(_g_Game
 
 #define PLACE_SOUND(sounds, where) \
     if (self->slot == 0) \
-        fn_80081FEC(sounds, &self->sound, where); \
+        SetPosition__7CSoundsFRC10CSoundInfoRC7vector3(sounds, &self->sound, where); \
     else \
-        fn_80082084(sounds, self->slot, where);
+        SetPosition__7CSoundsFiRC7vector3(sounds, self->slot, where);
 #define SET_SOUND_DISTANCE(sounds, special) \
     if (self->slot == 0) \
-        fn_80082190(sounds, &self->sound, self->distance, special); \
+        SetSoundDistance__7CSoundsFRC10CSoundInfoii(sounds, &self->sound, self->distance, special); \
     else \
-        fn_80082228(sounds, self->slot, self->distance, special);
+        SetSoundDistance__7CSoundsFiii(sounds, self->slot, self->distance, special);
 #define SET_SOUND_OFFSET(sounds, vector) \
     if (self->slot == 0) \
-        fn_80081DB0(sounds, &self->sound, vector); \
+        SetOffset__7CSoundsFRC10CSoundInfoRC7vector3(sounds, &self->sound, vector); \
     else \
-        fn_80081E48(sounds, self->slot, vector);
+        SetOffset__7CSoundsFiRC7vector3(sounds, self->slot, vector);
 #define SET_SOUND_LISTENER(sounds, value) \
     if (self->slot == 0) \
         SetMaterialType__7CSoundsFRC10CSoundInfoUi(sounds, &self->sound, value); \
@@ -295,10 +295,10 @@ void Apply__21CLinkEventToPlaySoundCFP6CActorP6CActorP6CActor(const CSoundLinkEv
                     return;
                 if (self->slot == 0) {
                     SetMaterialType__7CSoundsFRC10CSoundInfoUi(target->sounds, &self->sound, listener);
-                    fn_80081DB0(target->sounds, &self->sound, &offset);
+                    SetOffset__7CSoundsFRC10CSoundInfoRC7vector3(target->sounds, &self->sound, &offset);
                 } else {
                     SetMaterialType__7CSoundsFiUi(target->sounds, self->slot, listener);
-                    fn_80081E48(target->sounds, self->slot, &offset);
+                    SetOffset__7CSoundsFiRC7vector3(target->sounds, self->slot, &offset);
                 }
             }
         }
@@ -310,11 +310,11 @@ void Apply__21CLinkEventToPlaySoundCFP6CActorP6CActorP6CActor(const CSoundLinkEv
                 LinkOffset at(matrix.position.x, matrix.position.y, matrix.position.z);
                 if (target->sounds) {
                     if (self->slot == 0) {
-                        fn_80081FEC(target->sounds, &self->sound, &at);
-                        fn_80081C00(target->sounds, &self->sound, hotPoint);
+                        SetPosition__7CSoundsFRC10CSoundInfoRC7vector3(target->sounds, &self->sound, &at);
+                        SetHotPoint__7CSoundsFRC10CSoundInfoi(target->sounds, &self->sound, hotPoint);
                     } else {
-                        fn_80082084(target->sounds, self->slot, &at);
-                        fn_80081C80(target->sounds, self->slot, hotPoint);
+                        SetPosition__7CSoundsFiRC7vector3(target->sounds, self->slot, &at);
+                        SetHotPoint__7CSoundsFii(target->sounds, self->slot, hotPoint);
                     }
                 } else {
                     LogWarning__5CGameFPCce(_g_Game,
@@ -358,10 +358,10 @@ void Apply__21CLinkEventToPlaySoundCFP6CActorP6CActorP6CActor(const CSoundLinkEv
                     LinkOffset offset = target->Carrier()->Position() - position;
                     if (self->slot == 0) {
                         SetMaterialType__7CSoundsFRC10CSoundInfoUi(level->sounds, &self->sound, target->Carrier()->listener);
-                        fn_80081DB0(level->sounds, &self->sound, &offset);
+                        SetOffset__7CSoundsFRC10CSoundInfoRC7vector3(level->sounds, &self->sound, &offset);
                     } else {
                         SetMaterialType__7CSoundsFiUi(level->sounds, self->slot, target->Carrier()->listener);
-                        fn_80081E48(level->sounds, self->slot, &offset);
+                        SetOffset__7CSoundsFiRC7vector3(level->sounds, self->slot, &offset);
                     }
                 }
             }
@@ -397,10 +397,10 @@ void Apply__21CLinkEventToPlaySoundCFP6CActorP6CActorP6CActor(const CSoundLinkEv
                     LinkOffset offset = target->Carrier()->Position() - position;
                     if (self->slot == 0) {
                         SetMaterialType__7CSoundsFRC10CSoundInfoUi(GlobalSounds(), &self->sound, target->Carrier()->listener);
-                        fn_80081DB0(GlobalSounds(), &self->sound, &offset);
+                        SetOffset__7CSoundsFRC10CSoundInfoRC7vector3(GlobalSounds(), &self->sound, &offset);
                     } else {
                         SetMaterialType__7CSoundsFiUi(GlobalSounds(), self->slot, target->Carrier()->listener);
-                        fn_80081E48(GlobalSounds(), self->slot, &offset);
+                        SetOffset__7CSoundsFiRC7vector3(GlobalSounds(), self->slot, &offset);
                     }
                 }
             }
@@ -496,9 +496,9 @@ void Apply__21CLinkEventToPlaySoundCFP9CParticle(const CSoundLinkEvent* self, Li
         if ((self->actions & 0x1001) && !lbl_8030A96C.disabled) {
             int handle = LoadSound__7CSoundsFRC10CSoundInfoii(level->sounds, &self->sound, self->slot, 1);
             if (self->slot == 0)
-                fn_80081F70(level->sounds, handle, &position);
+                SetPosition__7CSoundsFPUiRC7vector3(level->sounds, handle, &position);
             else
-                fn_80082084(level->sounds, self->slot, &position);
+                SetPosition__7CSoundsFiRC7vector3(level->sounds, self->slot, &position);
             SET_SOUND_DISTANCE(level->sounds, special)
             if (self->placement) {
                 if (self->placement & 1) {
@@ -506,9 +506,9 @@ void Apply__21CLinkEventToPlaySoundCFP9CParticle(const CSoundLinkEvent* self, Li
                         return;
                     LinkOffset offset = CameraPosition(level->camera) - position;
                     if (self->slot == 0)
-                        fn_80081D1C(level->sounds, handle, &offset);
+                        SetOffset__7CSoundsFPUiRC7vector3(level->sounds, handle, &offset);
                     else
-                        fn_80081E48(level->sounds, self->slot, &offset);
+                        SetOffset__7CSoundsFiRC7vector3(level->sounds, self->slot, &offset);
                 }
                 if (self->placement & 2) {
                     if (!level->camera)
@@ -554,20 +554,20 @@ void Apply__21CLinkEventToPlaySoundCFP9CParticle(const CSoundLinkEvent* self, Li
 
 extern "C" {
 // 0x80062960 (932 bytes): DoApply__21CLinkEventToPlaySoundCFP7CSoundsP6CLevelP6CActor
-int fn_80081398(void* sounds, const SoundInfo*, float fadeOut);
-int fn_80081440(void* sounds, int slot, float fadeOut);
-int fn_800814E8(void* sounds, const SoundInfo*);
-int fn_80081578(void* sounds, int slot);
-int fn_80081608(void* sounds, const SoundInfo*);
-int fn_80081698(void* sounds, int slot);
-int fn_80081244(void* sounds, const SoundInfo*, float fadeOut);
-int fn_800812B0(void* sounds, int slot, float fadeOut);
-int fn_80081728(void* sounds, const SoundInfo*, float volume, float seconds, int absolute);
-int fn_800817C0(void* sounds, int slot, float volume, float seconds, int absolute);
-int fn_80081858(void* sounds, const SoundInfo*, float pan, float seconds, int absolute);
-int fn_800818F0(void* sounds, int slot, float pan, float seconds, int absolute);
-int fn_80081988(void* sounds, const SoundInfo*, int absolute, float pitch, float seconds);
-int fn_80081A08(void* sounds, int slot, int absolute, float pitch, float seconds);
+int StopSound__7CSoundsFRC10CSoundInfof(void* sounds, const SoundInfo*, float fadeOut);
+int StopSound__7CSoundsFif(void* sounds, int slot, float fadeOut);
+int PauseSound__7CSoundsFRC10CSoundInfo(void* sounds, const SoundInfo*);
+int PauseSound__7CSoundsFi(void* sounds, int slot);
+int ResumeSound__7CSoundsFRC10CSoundInfo(void* sounds, const SoundInfo*);
+int ResumeSound__7CSoundsFi(void* sounds, int slot);
+int RemoveSound__7CSoundsFRC10CSoundInfof(void* sounds, const SoundInfo*, float fadeOut);
+int RemoveSound__7CSoundsFif(void* sounds, int slot, float fadeOut);
+int ChangeVolume__7CSoundsFRC10CSoundInfofif(void* sounds, const SoundInfo*, float volume, float seconds, int absolute);
+int ChangeVolume__7CSoundsFifif(void* sounds, int slot, float volume, float seconds, int absolute);
+int ChangePan__7CSoundsFRC10CSoundInfofif(void* sounds, const SoundInfo*, float pan, float seconds, int absolute);
+int ChangePan__7CSoundsFifif(void* sounds, int slot, float pan, float seconds, int absolute);
+int ChangePitch__7CSoundsFRC10CSoundInfofif(void* sounds, const SoundInfo*, int absolute, float pitch, float seconds);
+int ChangePitch__7CSoundsFifif(void* sounds, int slot, int absolute, float pitch, float seconds);
 
 void DoApply__21CLinkEventToPlaySoundCFP7CSoundsP6CLevelP6CActor(const CSoundLinkEvent* self, void* sounds, CLevel* level, CActor* actor) {
     int special = (self->placement & 8) != 0;
@@ -575,30 +575,30 @@ void DoApply__21CLinkEventToPlaySoundCFP7CSoundsP6CLevelP6CActor(const CSoundLin
         return;
     if (self->slot == 0) {
         if (self->actions & 2)
-            fn_80081398(sounds, &self->sound, self->fadeOut);
+            StopSound__7CSoundsFRC10CSoundInfof(sounds, &self->sound, self->fadeOut);
         else if (self->actions & 4)
-            fn_800814E8(sounds, &self->sound);
+            PauseSound__7CSoundsFRC10CSoundInfo(sounds, &self->sound);
         else if (self->actions & 8)
-            fn_80081608(sounds, &self->sound);
+            ResumeSound__7CSoundsFRC10CSoundInfo(sounds, &self->sound);
         else if (self->actions & 0x10)
-            fn_80081244(sounds, &self->sound, self->fadeOut);
+            RemoveSound__7CSoundsFRC10CSoundInfof(sounds, &self->sound, self->fadeOut);
         if (self->actions & 0x20) {
             if (self->volumeMode == 0)
-                fn_80081728(sounds, &self->sound, self->volume, 0.0f, 1);
+                ChangeVolume__7CSoundsFRC10CSoundInfofif(sounds, &self->sound, self->volume, 0.0f, 1);
             else
-                fn_80081728(sounds, &self->sound, self->volume, 0.0f, 0);
+                ChangeVolume__7CSoundsFRC10CSoundInfofif(sounds, &self->sound, self->volume, 0.0f, 0);
         }
         if (self->actions & 0x80) {
             if (self->panMode == 0)
-                fn_80081858(sounds, &self->sound, self->pan, 0.0f, 1);
+                ChangePan__7CSoundsFRC10CSoundInfofif(sounds, &self->sound, self->pan, 0.0f, 1);
             else
-                fn_80081858(sounds, &self->sound, self->pan, 0.0f, 0);
+                ChangePan__7CSoundsFRC10CSoundInfofif(sounds, &self->sound, self->pan, 0.0f, 0);
         }
         if (self->actions & 0x40) {
             if (self->pitchMode == 0)
-                fn_80081988(sounds, &self->sound, 1, self->pitch, 0.0f);
+                ChangePitch__7CSoundsFRC10CSoundInfofif(sounds, &self->sound, 1, self->pitch, 0.0f);
             else
-                fn_80081988(sounds, &self->sound, 0, self->pitch, 0.0f);
+                ChangePitch__7CSoundsFRC10CSoundInfofif(sounds, &self->sound, 0, self->pitch, 0.0f);
         }
         if (self->actions & 0x2001) {
             PlayASound__7CSoundsFRC10CSoundInfoP6CLevel(sounds, &self->sound, level);
@@ -607,30 +607,30 @@ void DoApply__21CLinkEventToPlaySoundCFP7CSoundsP6CLevelP6CActor(const CSoundLin
         }
     } else {
         if (self->actions & 2)
-            fn_80081440(sounds, self->slot, self->fadeOut);
+            StopSound__7CSoundsFif(sounds, self->slot, self->fadeOut);
         else if (self->actions & 4)
-            fn_80081578(sounds, self->slot);
+            PauseSound__7CSoundsFi(sounds, self->slot);
         else if (self->actions & 8)
-            fn_80081698(sounds, self->slot);
+            ResumeSound__7CSoundsFi(sounds, self->slot);
         else if (self->actions & 0x10)
-            fn_800812B0(sounds, self->slot, self->fadeOut);
+            RemoveSound__7CSoundsFif(sounds, self->slot, self->fadeOut);
         if (self->actions & 0x20) {
             if (self->volumeMode == 0)
-                fn_800817C0(sounds, self->slot, self->volume, 0.0f, 1);
+                ChangeVolume__7CSoundsFifif(sounds, self->slot, self->volume, 0.0f, 1);
             else
-                fn_800817C0(sounds, self->slot, self->volume, 0.0f, 0);
+                ChangeVolume__7CSoundsFifif(sounds, self->slot, self->volume, 0.0f, 0);
         }
         if (self->actions & 0x80) {
             if (self->panMode == 0)
-                fn_800818F0(sounds, self->slot, self->pan, 0.0f, 1);
+                ChangePan__7CSoundsFifif(sounds, self->slot, self->pan, 0.0f, 1);
             else
-                fn_800818F0(sounds, self->slot, self->pan, 0.0f, 0);
+                ChangePan__7CSoundsFifif(sounds, self->slot, self->pan, 0.0f, 0);
         }
         if (self->actions & 0x40) {
             if (self->pitchMode == 0)
-                fn_80081A08(sounds, self->slot, 1, self->pitch, 0.0f);
+                ChangePitch__7CSoundsFifif(sounds, self->slot, 1, self->pitch, 0.0f);
             else
-                fn_80081A08(sounds, self->slot, 0, self->pitch, 0.0f);
+                ChangePitch__7CSoundsFifif(sounds, self->slot, 0, self->pitch, 0.0f);
         }
         if (self->actions & 0x2001) {
             PlayASound__7CSoundsFiP6CLevel(sounds, self->slot, level);
@@ -729,7 +729,7 @@ void Apply__22CLinkEventToChangeModeCFP6CActorP6CActorP6CActor(const CModeLinkEv
     if (self->useChild == 0) {
         if (target) {
             const char* old = self->oldMode.data;
-            if (self->oldMode.IsEmpty() || x_stricmp__FPCcT0(fn_800D4518(target), old) == 0) {
+            if (self->oldMode.IsEmpty() || x_stricmp__FPCcT0(ModeName__6CActorCFv(target), old) == 0) {
                 if (self->newMode.IsEmpty()) {
                     if (DefaultMode(target))
                         target->ResetMode();
@@ -743,8 +743,8 @@ void Apply__22CLinkEventToChangeModeCFP6CActorP6CActorP6CActor(const CModeLinkEv
         void* child = DrivingMachinePart__6CActorCFv(target);
         if (child) {
             const char* mode = self->defaultMode.data;
-            if (HasMode(target, fn_800D4518(child)))
-                mode = fn_800D4518(child);
+            if (HasMode(target, ModeName__6CActorCFv(child)))
+                mode = ModeName__6CActorCFv(child);
             if (mode && *mode) {
                 if (!target->SetMode(mode) && lbl_802A4AC0 > 0) {
                     lbl_802A4AC0--;
@@ -813,9 +813,9 @@ struct CCounterLinkEvent : CLinkEvent {
     int counter;                    // 0x30: 0 selects all counters
     int value;                      // 0x34
 };
-void fn_800CD06C(CActor*, int counter, int value);
-void fn_800CCF8C(CActor*, int counter, int value);
-void fn_800CD154(CActor*, int counter);
+void SetCounter__6CActorFii(CActor*, int counter, int value);
+void AddToCounter__6CActorFii(CActor*, int counter, int value);
+void ToggleCounter__6CActorFi(CActor*, int counter);
 void HoldCounter__6CActorFi(CActor*, int counter);
 void ReleaseCounter__6CActorFi(CActor*, int counter);
 
@@ -835,17 +835,17 @@ void Apply__25CLinkEventToChangeCounterCFP6CActorP6CActorP6CActor(const CCounter
     case 1:
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Counter %i: set to %i", number, self->value);
         for (int i = first; i <= last; i++)
-            fn_800CD06C(target, i, self->value);
+            SetCounter__6CActorFii(target, i, self->value);
         break;
     case 2:
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Counter %i: add %i", number, self->value);
         for (int i = first; i <= last; i++)
-            fn_800CCF8C(target, i, self->value);
+            AddToCounter__6CActorFii(target, i, self->value);
         break;
     case 3:
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Counter %i: toggle", number);
         for (int i = first; i <= last; i++)
-            fn_800CD154(target, i);
+            ToggleCounter__6CActorFi(target, i);
         break;
     case 4:
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Counter %i: hold", number);
@@ -875,7 +875,7 @@ void Apply__25CLinkEventToChangeCounterCFP6CActorP6CActorP6CActor(const CCounter
             NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Counter %i: copy from m1..m5", self->counter);
             int channel = self->action - 10;
             int value = RoundToInt(target->level->calculator->channels[channel]);
-            fn_800CD06C(target, self->counter, value);
+            SetCounter__6CActorFii(target, self->counter, value);
         }
         break;
     }
@@ -907,7 +907,7 @@ void CGeneralClock_SetDays(DayClock*, int days);
 void CGeneralClock_SetHours(DayClock*, int hours);
 void CGeneralClock_SetMinutes(DayClock*, int minutes);
 void SetSeconds__13CGeneralClockFf(DayClock*, float seconds);     // CGeneralClock::SetSeconds
-void fn_8004F94C(CLevel*, const DayTime*);      // CLevel::TriggerClockEvents
+void TriggerClockEvents__6CLevelFPC17CGeneralClockTime(CLevel*, const DayTime*);      // CLevel::TriggerClockEvents
 
 void CLinkEventToChangeTimeOfDay_Apply(const CTimeOfDayLinkEvent* self, CActor*, CActor* source) {
     CLevel* level = source->level;
@@ -924,7 +924,7 @@ void CLinkEventToChangeTimeOfDay_Apply(const CTimeOfDayLinkEvent* self, CActor*,
             AddMinutes__13CGeneralClockFi(clock, self->minutes);
         if (self->seconds != 0.0f)
             AddSeconds__13CGeneralClockFf(clock, self->seconds);
-        fn_8004F94C(level, &before);
+        TriggerClockEvents__6CLevelFPC17CGeneralClockTime(level, &before);
         break;
     case 1:
         NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Time of day: set");
@@ -936,7 +936,7 @@ void CLinkEventToChangeTimeOfDay_Apply(const CTimeOfDayLinkEvent* self, CActor*,
             CGeneralClock_SetMinutes(clock, self->minutes);
         if (self->seconds > 0.0f)
             SetSeconds__13CGeneralClockFf(clock, self->seconds);
-        fn_8004F94C(level, &before);
+        TriggerClockEvents__6CLevelFPC17CGeneralClockTime(level, &before);
         break;
     }
 }
@@ -974,14 +974,14 @@ struct MachineConnection {
     char unknown7C[0x54];
     char target[4];                 // 0xD0: a safe_ptr<CActor>
 };
-int fn_800D4F28(const CActor*);                                      // how many connections
+int ChannelConnectionCount__6CActorCFv(const CActor*);                                      // how many connections
 MachineConnection* ChannelConnection__6CActorFi(CActor*, int);
 void RemoveChannelConnection__6CActorFi(CActor*, int);                                      // removes a connection
-int fn_800D508C(const CActor*);                                      // how many actors connect to this one
-CActor* fn_800D50C4(CActor*, int);
+int ChannelDriverCount__6CActorCFv(const CActor*);                                      // how many actors connect to this one
+CActor* ChannelDriver__6CActorCFi(CActor*, int);
 
 static inline void RemoveConnections(CActor* from, CActor* to, int channel) {
-    for (int i = 0; i < fn_800D4F28(from); i++) {
+    for (int i = 0; i < ChannelConnectionCount__6CActorCFv(from); i++) {
         MachineConnection* connection = ChannelConnection__6CActorFi(from, i);
         if ((to == 0 || __opP6CActor__Ct8safe_ptr1Z6CActor(connection->target) == to) &&
             (channel == 0 || connection->channel == channel)) {
@@ -999,8 +999,8 @@ void RemoveChannelConnections__FR6CActorP6CActorQ219CMachinePartFormula17OutputC
     if (self->actions & 2)
         RemoveConnections(target, source, self->channel);
     if (self->actions & 4) {
-        for (int i = 0; i < fn_800D508C(target); i++)
-            RemoveConnections(fn_800D50C4(target, i), target, self->channel);
+        for (int i = 0; i < ChannelDriverCount__6CActorCFv(target); i++)
+            RemoveConnections(ChannelDriver__6CActorCFi(target, i), target, self->channel);
     }
     if (self->actions & 8)
         RemoveConnections(target, 0, self->channel);

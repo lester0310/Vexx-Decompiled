@@ -10,11 +10,11 @@ extern "C" {
 void* __nw__FUi(unsigned int);
 void* __nwa__FUiPCci(unsigned int);
 void __builtin_vec_delete(void*);
-CSkeletonStream* fn_800F9048(CSkeletonStream*);
-void fn_800F90F4(CSkeletonStream*, int);
+CSkeletonStream* __ct__Q24Anim15CSkeletonStreamFv(CSkeletonStream*);
+void __dt__Q24Anim15CSkeletonStreamFv(CSkeletonStream*, int);
 void Load__Q24Anim15CSkeletonStreamFR3Iff(CSkeletonStream*, Iff*);
 void LoadHeaderInformation__Q24Anim15CSkeletonStreamFR3Iff(CSkeletonStream*, Iff*);
-int fn_800F919C(CSkeletonStream*, char* data);
+int SetData__Q24Anim15CSkeletonStreamFPv(CSkeletonStream*, char* data);
 void fn_801439DC(const void* from, char* to, int size, int);
 void* fn_80143708(int, int, const char*, int);
 void fn_80239928(void*, CMemoryManager*, int, void (*)(const char*, int, int));
@@ -70,7 +70,7 @@ void AsyncCallback__25CAnimationResourceManagerFPCvUiPv(const char* data, int si
     void* handle = memory->Allocate(sizeof(CSkeletonStream));
     CSkeletonStream* stream = static_cast<CSkeletonStream*>(memory->LookUp(handle));
     Iff iff(0);
-    stream = fn_800F9048(stream);
+    stream = __ct__Q24Anim15CSkeletonStreamFv(stream);
     if (size)
         open__3IffFPCcPCv(&iff, "Animation File", data);
     else
@@ -115,7 +115,7 @@ CAnimationPAKFileData* LoadAndParsePAKFile__25CAnimationResourceManagerFPcUiUi(C
             Iff iff(0);
             open__3IffFPCcPCv(&iff, "AnimPAK", stream);
             LoadHeaderInformation__Q24Anim15CSkeletonStreamFR3Iff(&animations[i], &iff);
-            int used = fn_800F919C(&animations[i], samples);
+            int used = SetData__Q24Anim15CSkeletonStreamFPv(&animations[i], samples);
             fn_80239FC4(self, name, &animations[i], pak);
             samples += used;
             stream += fileLength__3IffFv(&iff);
@@ -207,7 +207,7 @@ void fn_800AA558(CAnimationPAKFileData* self) {
         CSkeletonStream* animation = self->animations + reinterpret_cast<int*>(self->animations)[-2];
         while (self->animations != animation) {
             --animation;
-            fn_800F90F4(animation, 0);
+            __dt__Q24Anim15CSkeletonStreamFv(animation, 0);
         }
         __builtin_vec_delete(reinterpret_cast<char*>(self->animations) - 8);
         self->animations = 0;
@@ -221,7 +221,7 @@ int fn_800AA5E8(CAnimationPAKFileData* self, int count) {
     CSkeletonStream* animation = reinterpret_cast<CSkeletonStream*>(block);
     int left = count;
     while (left--) {
-        fn_800F9048(animation);
+        __ct__Q24Anim15CSkeletonStreamFv(animation);
         ++animation;
     }
     self->animations = reinterpret_cast<CSkeletonStream*>(block);

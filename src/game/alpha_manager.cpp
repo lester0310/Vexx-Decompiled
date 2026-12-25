@@ -16,7 +16,7 @@ struct AlphaTri { char field0[4]; char points[96]; char normals[52]; int matrix;
 struct AlphaEntry { AlphaTri* tri; int fields[2]; float depth; };
 struct MatrixData { float rows[4][4]; };
 extern "C" {
-void fn_80011B20(const MatrixData*, int);
+void DRAW_SetL2W__FPC7matrix4PC7matrix4(const MatrixData*, int);
 void fn_80013D7C(int, const void*, const void*, const void*, const void*);
 int x_printf__FPCce(const char*, ...);
 extern const char lbl_802AEFE8[], lbl_802AF370[];
@@ -155,7 +155,7 @@ void CAlphaManager::SetBlinkingStatus(int status) {
 extern "C" {
 
 // 0x800F3EC0 CAlphaManager::AddAlphaTris
-void fn_800F3EC0(AlphaState* self, AlphaTri* tris, int a, int count, int b, float depth) {
+void AddAlphaTris__13CAlphaManagerFP8AlphaTriiiif(AlphaState* self, AlphaTri* tris, int a, int count, int b, float depth) {
     if (count + self->count < 2048) {
         for (int i = 0; i < count; ++i) {
             AlphaEntry& entry = self->entries[self->count];
@@ -170,7 +170,7 @@ void fn_800F3EC0(AlphaState* self, AlphaTri* tris, int a, int count, int b, floa
 
 // 0x800F3F40 CAlphaManager::Render
 void fn_800F3B58(AlphaManager* self, const MatrixData& view);
-void fn_800F3F40(AlphaManager* self, const MatrixData& view) {
+void Render__13CAlphaManagerFRC7matrix4(AlphaManager* self, const MatrixData& view) {
     if (self->count > self->highest) self->highest = self->count;
     fn_800F3B58(self, view);
     self->systemDraw(view);
@@ -188,16 +188,16 @@ int fn_800F3FD4(AlphaState* self, const MatrixData& matrix) {
 }
 
 // 0x800F4070 CAlphaManager::SystemDraw
-void fn_800F4070(AlphaState* self) {
+void SystemDraw__13CAlphaManagerFRC7matrix4(AlphaState* self) {
     int matrix = -1;
     for (int i = self->savedCount[self->level]; i < self->count; ++i) {
         AlphaTri* tri = self->entries[self->order[i * 2 + 1]].tri;
         if (matrix != tri->matrix) {
             matrix = tri->matrix;
-            fn_80011B20(&self->matrices[matrix], 0);
+            DRAW_SetL2W__FPC7matrix4PC7matrix4(&self->matrices[matrix], 0);
         }
         fn_80013D7C(3, tri->field0 + 4, tri->field0 + 40, tri->field0 + 52, tri->field0 + 100);
     }
-    fn_80011B20(0, 0);
+    DRAW_SetL2W__FPC7matrix4PC7matrix4(0, 0);
 }
 }

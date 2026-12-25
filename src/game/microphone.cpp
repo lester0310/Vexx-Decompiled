@@ -38,7 +38,7 @@ Actor* __ct__6CActorFPCcPCcPCc_800BA2D4(Actor*, const char*, const char*, const 
 void __dt__6CActorFv(Actor*, int);
 void Update__6CActorFf(Actor*, float);
 void SetRendered__6CActorFi(Actor*, int);
-Level* fn_800438AC(void*, int, int, int);
+Level* TopmostLevel__5CGameCFUiii(void*, int, int, int);
 void fn_8013B728(int, const Listener*);
 Vector3 ForwardInWorld__6CActorCFv(const Actor*);
 Vector3 UpwardInWorld__6CActorCFv(const Actor*);
@@ -50,7 +50,7 @@ extern const char __vt__11CMicrophone[];
 void Update__11CMicrophoneFf(Actor* self, float seconds) {
     Update__6CActorFf(self, seconds);
     if (self->level->flags & 0x400) return;
-    Level* level = fn_800438AC(_g_Game, 1, 1, 1);
+    Level* level = TopmostLevel__5CGameCFUiii(_g_Game, 1, 1, 1);
     if (self->disabled || (level && level != self->level)) return;
     Listener listener;
     Vector3 position = self->position;

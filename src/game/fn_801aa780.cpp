@@ -6,16 +6,16 @@ extern void* _g_pMaterialManager;
 extern const float lbl_80280B20;
 extern const Curve lbl_80280AAC;
 
-void* fn_800D2ACC(void*);
+void* Mesh__6CActorFv(void*);
 void* GetBaseTextureStageFromMaterial__16CMaterialManagerCFiii(void*, int, int, int);
 void* GetBaseRenderStageFromMaterial__16CMaterialManagerCFii(void*, int, int);
 float x_ceil__Ff(float);
 
 void Update__15CSkyColorSphereFf(char* self) {
-    void* obj = fn_800D2ACC(self);
+    void* obj = Mesh__6CActorFv(self);
     if (obj == 0) return;
 
-    if (*(int*)fn_800D2ACC(self) != 1) return;
+    if (*(int*)Mesh__6CActorFv(self) != 1) return;
 
     char* owner = *(char**)((char*)obj + 92);
     char* list = owner + 16;

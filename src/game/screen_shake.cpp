@@ -198,7 +198,7 @@ float x_sin__Ff(float);
 float x_cos__Ff(float);
 float x_frand__Fff(float, float);
 ActorCamera* Camera__6CLevelCFi(const ActorLevel*, int);
-int fn_80050A00(const ActorLevel*);
+int CameraCount__6CLevelCFv(const ActorLevel*);
 void AddCameraShake__7CCameraFff(ActorCamera*, float, float);
 }
 inline float dot(const Vector3& a, const Vector3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
@@ -248,7 +248,7 @@ void Update__12CScreenShakeFf(ScreenShake* self, float seconds) {
         self->shiftX = 0.0f;
         self->shiftY = 0.0f;
     }
-    for (int i = 0; i < fn_80050A00(self->level); ++i) {
+    for (int i = 0; i < CameraCount__6CLevelCFv(self->level); ++i) {
         ActorCamera* camera = Camera__6CLevelCFi(self->level, i);
         bool reached = true;
         if (self->range != 0.0f) {

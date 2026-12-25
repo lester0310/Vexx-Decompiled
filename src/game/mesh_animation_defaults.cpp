@@ -349,14 +349,14 @@ int IsOverrideBoneActive__5CMeshCFi() {
 }
 
 extern "C" {
-// 0x800FBB00 (4 bytes): fn_800FBB00
-void fn_800FBB00() {
+// 0x800FBB00 (4 bytes): ShowSubspaces__5CMeshFiPCi
+void ShowSubspaces__5CMeshFiPCi() {
 }
 }
 
 extern "C" {
-// 0x800FBB04 (4 bytes): fn_800FBB04
-void fn_800FBB04() {
+// 0x800FBB04 (4 bytes): HideSubspaces__5CMeshFiPCi
+void HideSubspaces__5CMeshFiPCi() {
 }
 }
 
@@ -395,14 +395,14 @@ int GetMaterial__5CMeshFv() {
 }
 
 extern "C" {
-// 0x800FBB2C (4 bytes): fn_800FBB2C
-void fn_800FBB2C() {
+// 0x800FBB2C (4 bytes): SetMaterialVisibility__5CMeshFif
+void SetMaterialVisibility__5CMeshFif() {
 }
 }
 
 extern "C" {
-// 0x800FBB30 (8 bytes): fn_800FBB30
-int fn_800FBB30() {
+// 0x800FBB30 (8 bytes): GetLocalMaterialIndexByName__5CMeshCFPCc
+int GetLocalMaterialIndexByName__5CMeshCFPCc() {
     return -1;
 }
 }

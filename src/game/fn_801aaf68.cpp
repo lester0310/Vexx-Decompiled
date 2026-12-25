@@ -19,7 +19,7 @@ float x_1oversqrt__Ff(float);
 float x_atan2__Fff(float, float);
 void SetRotations__6CActorFfff(void*, float, float, float);
 void fn_80208AD0(void*, vector3*);
-void fn_800D2FEC(void*, float, float, float);
+void SetScale__6CActorFfff(void*, float, float, float);
 void SetPosition__6CActorFRC7vector3(void*, const vector3&);
 
 void fn_801AAF68(char* self) {
@@ -81,7 +81,7 @@ void fn_801AAF68(char* self) {
 
     float scale2 = lbl_80280D4C / l;
     float s = scale2 + scale2;
-    fn_800D2FEC(self, s, s, s);
+    SetScale__6CActorFfff(self, s, s, s);
 
     vector3 delta;
     float dx = *(volatile float*)&dir2->x;

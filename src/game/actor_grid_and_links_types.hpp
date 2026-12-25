@@ -438,9 +438,9 @@ struct Mode {
     int field14, field18, field1C;
     int leaves;             // 32
     int locked;             // 36
-    Mode() __asm__("fn_800D93BC");
-    static void* operator new(Size size) __asm__("fn_800D9428");
-    static void operator delete(void* object) __asm__("fn_800D9478");
+    Mode() __asm__("__ct__10CActorModeFv");
+    static void* operator new(Size size) __asm__("__nw__10CActorModeFUi");
+    static void operator delete(void* object) __asm__("__dl__10CActorModeFPv");
     void Reset() __asm__("Reset__10CActorModeFv");
 };
 
@@ -794,7 +794,7 @@ struct JoystickState {
 struct JoystickChange {
     int kind, data;
     JoystickChange() {}
-    void Set(int active) __asm__("fn_8005E3B4");
+    void Set(int active) __asm__("MakeAssignmentDetails__Q220CControllerLinkCause8CDetailsFi");
 };
 
 struct ChildList;
@@ -933,10 +933,10 @@ struct Actor : ActorPrefix, SiblingLinks {
     void SuppressParticles(int suppress) __asm__("SuppressParticles__6CActorFi");
     void SetRenderGridPlacement() __asm__("SetRenderGridPlacement__6CActorFv");
     const Matrix* Refresh() const __asm__("Refresh__6CActorCFv");
-    ModeInfo* FindMode(int mode) const __asm__("fn_800D4710");
+    ModeInfo* FindMode(int mode) const __asm__("ModeInfo__6CActorCFi");
     void SetModeDetails(int details) __asm__("SetModeTaskList__6CActorFPCPFR6CActor_i");
     void DriveChannel(CMachineConnection* connection, float time) __asm__("fn_800D5490");
-    void GetTransition(int* blend, float* duration, int* first, int* second) const __asm__("fn_800D5B2C");
+    void GetTransition(int* blend, float* duration, int* first, int* second) const __asm__("GetTransitionDataBasedOnModeChange__6CActorCFRQ25CMesh10eBlendTypeRfRiRi");
     int Turn(const Quaternion* rotation, const Vector3* angles, void* subspace, int, void* collision, int*)
         __asm__("Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi");
 
@@ -945,10 +945,10 @@ struct Actor : ActorPrefix, SiblingLinks {
     void AddMode() __asm__("fn_800D19F8");
     void Release() __asm__("Release__6CActorFv");
     void Hold(float time) __asm__("Hold__6CActorFf");
-    void ResetMachineParts() __asm__("fn_800CFA18");
+    void ResetMachineParts() __asm__("ResetMachineParts__6CActorFv");
     void SetMode(const ModeInfo* info) __asm__("SetModeFromInfo__6CActorFPC14CActorModeInfo");
-    const ModeAnimation* ChooseAnimation(const ModeInfo* info) const __asm__("fn_800CC600");
-    int SetAnimation(int animation, float rate, int playMode, int blend, float duration, int first, int second) __asm__("fn_800CFCE4");
+    const ModeAnimation* ChooseAnimation(const ModeInfo* info) const __asm__("GetModeAnimation__6CActorCFPC14CActorModeInfo");
+    int SetAnimation(int animation, float rate, int playMode, int blend, float duration, int first, int second) __asm__("SetAnimation__6CActorFifQ24Anim9ePlayModeQ25CMesh10eBlendTypefii");
     void SetGridPlacements() __asm__("SetGridPlacements__6CActorFv");
     void SetUpdateGridPlacement() __asm__("SetUpdateGridPlacement__6CActorFv");
     void RefreshWorldSphere() __asm__("RefreshWorldSphere__6CActorFv");

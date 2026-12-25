@@ -6,13 +6,13 @@ extern "C" {
 extern const char lbl_80261268[];  // "", an inline function of a header owns it
 
 void fn_800796C4(Argument0_fn_800796C4* argument0) {
-    fn_80079BA0(argument0, 0.0f, 0.0f, 0.0f);
+    SetPosition__9CPathNodeFfff(argument0, 0.0f, 0.0f, 0.0f);
     fn_800797D4(argument0, 0.0f, 0.0f, 0.0f);
-    fn_80079BE0(argument0, 1.0f, 1.0f, 1.0f);
-    fn_80079C04(reinterpret_cast<Argument0_fn_80079C04*>(argument0), 2.0f);
+    SetScale__9CPathNodeFfff(argument0, 1.0f, 1.0f, 1.0f);
+    SetArrivalRadius__9CPathNodeFf(reinterpret_cast<Argument0_fn_80079C04*>(argument0), 2.0f);
     argument0->field72 = 0.0f;
-    fn_80079BD8(reinterpret_cast<Argument0_fn_80079BD8*>(argument0), 0);
-    fn_80079BFC(reinterpret_cast<Argument0_fn_80079BFC*>(argument0), 0);
+    SetUseRotation__9CPathNodeFi(reinterpret_cast<Argument0_fn_80079BD8*>(argument0), 0);
+    SetUseScale__9CPathNodeFi(reinterpret_cast<Argument0_fn_80079BFC*>(argument0), 0);
     argument0->field64 = 0.0f;
     argument0->field60 = 2.0f;
     argument0->field68 = 0.0f;
@@ -66,18 +66,18 @@ int fn_80079B30(Argument0_fn_80079B30* argument0) {
     return reinterpret_cast<int>(argument0);
 }
 
-void fn_80079B6C(Argument0_fn_80079B6C* argument0, int argument1) {
+void __dt__9CPathNodeFv(Argument0_fn_80079B6C* argument0, int argument1) {
     argument0->field168 = reinterpret_cast<int>(&lbl_802A9E90);
     if ((argument1 & 1) != 0) {
         sym_dl__19CGameClassAllocatorPv(argument0);
     }
 }
 
-void fn_80079BA0(Argument0_fn_800796C4* self, float x, float y, float z) {
+void SetPosition__9CPathNodeFfff(Argument0_fn_800796C4* self, float x, float y, float z) {
     reinterpret_cast<PathNode*>(self)->position.Set(x, y, z);
 }
 
-void fn_80079BB0(const PathNode* self, vector3* position) {
+void GetPosition__9CPathNodeCFP7vector3(const PathNode* self, vector3* position) {
     *position = self->position;
 }
 
@@ -85,11 +85,11 @@ const vector3* Position__9CPathNodeCFv(const PathNode* self) {
     return &self->position;
 }
 
-void fn_80079BD8(Argument0_fn_80079BD8* argument0, int argument1) {
+void SetUseRotation__9CPathNodeFi(Argument0_fn_80079BD8* argument0, int argument1) {
     argument0->field76 = argument1;
 }
 
-void fn_80079BE0(Argument0_fn_800796C4* self, float x, float y, float z) {
+void SetScale__9CPathNodeFfff(Argument0_fn_800796C4* self, float x, float y, float z) {
     reinterpret_cast<PathNode*>(self)->scale.Set(x, y, z);
 }
 
@@ -97,7 +97,7 @@ int sym_CSimpleParticle_GetPhyVelocity(int argument0) {
     return argument0 + 28;
 }
 
-void fn_80079BFC(Argument0_fn_80079BFC* argument0, int argument1) {
+void SetUseScale__9CPathNodeFi(Argument0_fn_80079BFC* argument0, int argument1) {
     argument0->field80 = argument1;
 }
 
@@ -127,7 +127,7 @@ extern const CProperty lbl_80261388[] = {
     {0, 0, 0, 0},
 };
 
-void fn_80079C04(Argument0_fn_80079C04* argument0, float number1) {
+void SetArrivalRadius__9CPathNodeFf(Argument0_fn_80079C04* argument0, float number1) {
     argument0->field56 = number1;
     if (!(number1 < 0.25f)) {
         return;
@@ -135,7 +135,7 @@ void fn_80079C04(Argument0_fn_80079C04* argument0, float number1) {
     argument0->field56 = 0.25f;
 }
 
-void fn_80079C20(PathNode* argument0, float number1) {
+void SetStopTime__9CPathNodeFf(PathNode* argument0, float number1) {
     argument0->pause = number1;
 }
 

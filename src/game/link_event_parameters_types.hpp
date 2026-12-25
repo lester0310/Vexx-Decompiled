@@ -22,10 +22,10 @@ CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const void*);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 const float& fn_0x8022DBB4(const float&, const float&);                  // x_std::min<float>
 float ChannelValue__19CMachinePartFormulaFRC6CActorQ219CMachinePartFormula16InputChannelType(const CActor*, int channel);                           // CMachinePartFormula::ChannelValue
-int fn_80043CC8(CGame*, unsigned int history);
+int HistoryItemValue__5CGameFUi(CGame*, unsigned int history);
 void SetTimer__6CActorFf(CActor*, float seconds);                                // CActor::SetTimer
 CLevel* FindLevelByFileName__5CGameCFPCc(const CGame*, const char*);
-void fn_8007E9D4(void*);
+void __ct__10CSoundInfoFv(void*);
 }
 
 inline LinkText::~LinkText() {

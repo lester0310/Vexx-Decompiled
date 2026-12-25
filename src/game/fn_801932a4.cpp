@@ -7,13 +7,13 @@ extern void* _g_pMaterialManager;
 
 void HandleAllResourcesLoaded__6CActorFP9CGeometry(void*);
 void InitializeBoneOverrides__13CPlayerObjectFv(void*);
-void* fn_800D2ACC(void*);
+void* Mesh__6CActorFv(void*);
 void* GetBaseRenderStageFromMaterial__16CMaterialManagerCFii(void*, void*, int);
 
 void HandleAllResourcesLoaded__13CPlayerObjectFP9CGeometry(void* self) {
     HandleAllResourcesLoaded__6CActorFP9CGeometry(self);
     InitializeBoneOverrides__13CPlayerObjectFv(self);
-    void* res = fn_800D2ACC(self);
+    void* res = Mesh__6CActorFv(self);
 
     char* vtable = *(char**)((char*)res + 0x58);
     short offset = *(short*)(vtable + 0x40);

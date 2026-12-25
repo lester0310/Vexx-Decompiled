@@ -54,38 +54,38 @@ struct LinkIterator {
 };
 
 extern "C" {
-void fn_800D0570(LinkActor*, const LinkValue&);
-void fn_8005E3B4(LinkValue*, int);
+void SetJoystick__6CActorFRC9CJoystick(LinkActor*, const LinkValue&);
+void MakeAssignmentDetails__Q220CControllerLinkCause8CDetailsFi(LinkValue*, int);
 void ReleaseJoystick__6CActorFv(LinkActor*);
-LinkValue* fn_800D5F80(LinkActor* a) { return &a->state->value; }
-const LinkValue* fn_800D5F8C(const LinkActor* a) { return &a->state->value; }
+LinkValue* Joystick__6CActorCFv(LinkActor* a) { return &a->state->value; }
+const LinkValue* Joystick__6CActorFv(const LinkActor* a) { return &a->state->value; }
 void SetJoystickNumber__6CActorFi(LinkActor* a, int id) {
     if (!id) ReleaseJoystick__6CActorFv(a);
     else {
         LinkValue value;
         value.data = id - 1;
-        fn_800D0570(a, value);
+        SetJoystick__6CActorFRC9CJoystick(a, value);
     }
 }
 void ReleaseJoystick__6CActorFv(LinkActor* a) {
     if (a->state) {
         a->state->enabled = 0;
         LinkValue value;
-        fn_8005E3B4(&value, 0);
+        MakeAssignmentDetails__Q220CControllerLinkCause8CDetailsFi(&value, 0);
         a->notify(&value);
     }
 }
-void fn_800D6044(LinkActor* a) {
+void RestoreJoystick__6CActorFv(LinkActor* a) {
     if (!a->state) {
         LinkValue value;
         value.data = 0;
-        fn_800D0570(a, value);
+        SetJoystick__6CActorFRC9CJoystick(a, value);
     } else {
         a->state->enabled = 1;
         int stamp = a->level ? a->level->stamp : 0;
         a->state->stamp = stamp;
         LinkValue value;
-        fn_8005E3B4(&value, 1);
+        MakeAssignmentDetails__Q220CControllerLinkCause8CDetailsFi(&value, 1);
         a->notify(&value);
     }
 }
@@ -107,7 +107,7 @@ const char* ChooseParticleName__6CActorFPCc(void*, const char* name) {
     }
     return name;
 }
-void* fn_800D6180(const LinkActor* a) {
+void* AnimationLoopNumber__6CActorCFv(const LinkActor* a) {
     void* result = 0;
     void* mesh = a->geometry ? a->geometry->mesh : 0;
     if (mesh) result = a->data;

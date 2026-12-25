@@ -32,7 +32,7 @@ struct CBox {
 
 extern "C" {
 void ExternalFunctionCallToCircumventPossibleCompilerOptimizationBug__Fv();
-const CBounds* fn_800D680C(const CActor& actor);
+const CBounds* Bounds__6CActorCFv(const CActor& actor);
 int fn_800B6434(const CBox& box, const CSphere& sphere);
 int FirstNode__13CPathFollowerCFv(const CPathFollower* self);
 int fn_80112290(CActor& actor);
@@ -368,7 +368,7 @@ inline int CanCollide(const CActor& actor) { return actor.HasPublicSetting(0x80)
 extern "C" int fn_80112290(CActor& actor) {
     int isFree = 1;
     CLevel* level = actor.m_level;
-    const CBounds* bounds = fn_800D680C(actor);
+    const CBounds* bounds = Bounds__6CActorCFv(actor);
     if (bounds) {
         const vector3& center = bounds->m_center;
         const vector3& size = bounds->m_size;
@@ -458,7 +458,7 @@ void CPlatformBehaviour::DoDisembarkationResponse(CActor& actor) {
     }
 }
 
-extern "C" int fn_801127C8(const CTextFileParser& parser) { return parser.IsProperty(lbl_8026CE7C) != 0; }
+extern "C" int IsProperty__18CPlatformBehaviourFRC15CTextFileParser(const CTextFileParser& parser) { return parser.IsProperty(lbl_8026CE7C) != 0; }
 
 // Not read by any code
 extern const char lbl_8026D0A0[] = "Blocking on an async load for CRC=%x.\n";

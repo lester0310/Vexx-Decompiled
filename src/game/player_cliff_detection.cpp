@@ -103,7 +103,7 @@ CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const safe_ptr*);
 const vector3& fn_800D2394(const CActor*);                             // scale
 void SetObjectToWorld__6CActorFRC7matrix4(CActor*, const matrix4&);                             // SetObjectToWorld
 void Render__6CActorFv(CActor*);                                             // CActor::Render
-void fn_80011B20(const matrix4*, const matrix4*);                      // DRAW_SetL2W
+void DRAW_SetL2W__FPC7matrix4PC7matrix4(const matrix4*, const matrix4*);                      // DRAW_SetL2W
 }
 
 // Reserves ten vtable slots.
@@ -142,7 +142,7 @@ struct CModelHolder {
 // Restores the default local-to-world matrices when it goes out of scope. Inferred: retail reserves a
 // stack slot for an object that no instruction uses, which a plain call at the end does not give.
 struct CDrawScope {
-    ~CDrawScope() { fn_80011B20(0, 0); }
+    ~CDrawScope() { DRAW_SetL2W__FPC7matrix4PC7matrix4(0, 0); }
 };
 
 struct CActor {

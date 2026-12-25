@@ -40,7 +40,7 @@ void AttemptToFormCircuit__9CBlastBugFv(Electricute* self) {
                     self->V13(6, self, lbl_802A7CF0);
                     linkPointer(&self->partner, other);
                     linkPointer(&other->partner, self);
-                    linkPointer(&self->lightning, fn_800E1DFC(self));
+                    linkPointer(&self->lightning, FindFirstInstance__10CLightningFPC6CActor(self));
                     copyPointer(&other->lightning, &self->lightning);
                     self->leads = 1;
                     other->leads = 0;

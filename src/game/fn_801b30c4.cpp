@@ -8,13 +8,13 @@ extern const char lbl_80273BF4[];
 extern "C" {
 extern void* _g_JinxedGame;
 int FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
-int fn_80043CC8(void*, int);
+int HistoryItemValue__5CGameFUi(void*, int);
 
 static inline int GetHistoryState() {
     char* game = (char*)_g_JinxedGame;
     int item = FindHistoryItem__10CHistoriesCFPCcUs(
         *(void**)(game + 0xB0), lbl_80273BF4, 54);
-    return fn_80043CC8(game, item);
+    return HistoryItemValue__5CGameFUi(game, item);
 }
 
 void fn_801B30C4(char* self) {

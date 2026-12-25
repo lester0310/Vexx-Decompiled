@@ -27,7 +27,7 @@ void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void*);
 void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
 float x_ModAngle2__Ff(float);
 void SetRotations__6CActorFRC7radian3(void*, const radian3&);
-void fn_800D5944(void*, int);
+void PlayAnyModeAnimationFrom__6CActorFi(void*, int);
 void UpdateSwimStrokes__13CPlayerObjectFf(void*, float);
 void ForwardInWorld__6CActorCFv(vector3*, void*);
 int GoFromSwimmingToStanding__13CPlayerObjectFv(void*);
@@ -83,12 +83,12 @@ void fn_8016F340(char* self, float dt) {
     if (*(float*)(self + 1436) != lbl_8027A200) {
         if (*(int*)(self + 2620) != 64) {
             *(int*)(self + 2620) = 64;
-            fn_800D5944(self, 64);
+            PlayAnyModeAnimationFrom__6CActorFi(self, 64);
         }
     } else {
         if (*(int*)(self + 2620) != 63) {
             *(int*)(self + 2620) = 63;
-            fn_800D5944(self, 63);
+            PlayAnyModeAnimationFrom__6CActorFi(self, 63);
         }
     }
 

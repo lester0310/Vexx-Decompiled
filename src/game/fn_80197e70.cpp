@@ -5,7 +5,7 @@ extern const float lbl_8027CF04;
 extern const float lbl_8027CF08;
 
 void link__t8safe_ptr1Z6CActorP6CActor(void*);
-void fn_800D3A48(void*);
+void ClearShove__6CActorFv(void*);
 
 void fn_80197E70(char* self) {
     const float* pDmg = &lbl_8027CF08;
@@ -18,6 +18,6 @@ void fn_80197E70(char* self) {
     short offset = *(short*)(vtbl + 0x1d8);
     void (*handler)(void*, CDamageInfo*, int) = *(void (**)(void*, CDamageInfo*, int))(vtbl + 0x1dc);
     handler(self + offset, &damage, 1);
-    fn_800D3A48(self);
+    ClearShove__6CActorFv(self);
 }
 }

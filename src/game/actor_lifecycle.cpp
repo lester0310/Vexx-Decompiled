@@ -37,24 +37,24 @@ void AddLinks__6CActorFv(LifeActor* a) {
 }
 
 void* GetCurrentAnimationFile__5CMeshCFv(void*);
-void* fn_800D4048(LifeActor* a) {
+void* GetCurrentAnimationFile__6CActorFv(LifeActor* a) {
     return GetCurrentAnimationFile__5CMeshCFv(a->mesh());
 }
 
 extern const float lbl_80267C8C, lbl_80267C90, lbl_80267C94, lbl_80267C98;
-float fn_800D4080(const LifeActor* a) {
+float PreviousAnimationTime__6CActorCFv(const LifeActor* a) {
     return a->events ? a->events->animationStart : lbl_80267C8C;
 }
-float fn_800D40A0(const LifeActor* a) {
+float CurrentAnimationTime__6CActorCFv(const LifeActor* a) {
     return a->events ? a->events->animationEnd : lbl_80267C90;
 }
-float fn_800D40C0(const LifeActor* a) {
+float PreviousActorTime__6CActorCFv(const LifeActor* a) {
     return a->events ? a->events->previous : lbl_80267C94;
 }
-float fn_800D40E0(const LifeActor* a) {
+float CurrentActorTime__6CActorCFv(const LifeActor* a) {
     return a->events ? a->events->current : lbl_80267C98;
 }
-int fn_800D4100(const LifeActor* a) {
+int ProcessingAnimationTimeLinks__6CActorCFv(const LifeActor* a) {
     return a->events ? a->events->mode == 2 : 0;
 }
 }

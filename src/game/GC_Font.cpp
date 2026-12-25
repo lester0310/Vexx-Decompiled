@@ -81,7 +81,7 @@ void SetupBitmap(x_bitmap*, s32 format, s32 width, s32 height, s32 physicalWidth
                  s32 dataSize, u8* pPixel, xbool clutOwned, s32 clutSize, u8* pClut, s32 nColors, s32 nMips)
     __asm__("safe_x_bitmap_setup_bitmap");
 void VRAM_Register(x_bitmap*) __asm__("fn_8000D15C");
-void VRAM_UnRegister(x_bitmap*) __asm__("fn_8000D198");
+void VRAM_UnRegister(x_bitmap*) __asm__("VRAM_UnRegister__FR8x_bitmap");
 void VRAM_Activate(x_bitmap*, s32 stage) __asm__("fn_8000D1FC");
 void VRAM_Deactivate(s32 stage) __asm__("fn_8000D244");
 

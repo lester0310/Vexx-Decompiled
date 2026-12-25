@@ -362,7 +362,7 @@ int fn_8012E038(void* self, unsigned char* out, int index) {
     }
     return ok;
 }
-extern void fn_80015884(void*, const char*, ...);
+extern void x_format__Q25x_std6stringFPCce(void*, const char*, ...);
 extern const char lbl_80270028[];
 
 // 0x8012E130 (324 bytes): fn_8012E130 — CCompiledTextPart::Get(x_std::string&).
@@ -376,7 +376,7 @@ int fn_8012E130(void* self, void* out) {
     case 5: {
         signed char v;
         ((unsigned char*)&v)[0] = (**(unsigned char**)((char*)self + 20));
-        fn_80015884(out, lbl_80270028, v);
+        x_format__Q25x_std6stringFPCce(out, lbl_80270028, v);
         ok = 1;
         break;
     }
@@ -385,7 +385,7 @@ int fn_8012E130(void* self, void* out) {
         unsigned char* p = *(unsigned char**)((char*)self + 20);
         ((unsigned char*)&v)[0] = p[0];
         ((unsigned char*)&v)[1] = p[1];
-        fn_80015884(out, lbl_80270028, v);
+        x_format__Q25x_std6stringFPCce(out, lbl_80270028, v);
         ok = 1;
         break;
     }
@@ -396,14 +396,14 @@ int fn_8012E130(void* self, void* out) {
         ((unsigned char*)&v)[1] = p[1];
         ((unsigned char*)&v)[2] = p[2];
         ((unsigned char*)&v)[3] = p[3];
-        fn_80015884(out, lbl_80270028, v);
+        x_format__Q25x_std6stringFPCce(out, lbl_80270028, v);
         ok = 1;
         break;
     }
     case 8: {
         unsigned char v;
         ((unsigned char*)&v)[0] = (**(unsigned char**)((char*)self + 20));
-        fn_80015884(out, lbl_80270028, v);
+        x_format__Q25x_std6stringFPCce(out, lbl_80270028, v);
         ok = 1;
         break;
     }
@@ -412,7 +412,7 @@ int fn_8012E130(void* self, void* out) {
         unsigned char* p = *(unsigned char**)((char*)self + 20);
         ((unsigned char*)&v)[0] = p[0];
         ((unsigned char*)&v)[1] = p[1];
-        fn_80015884(out, lbl_80270028, v);
+        x_format__Q25x_std6stringFPCce(out, lbl_80270028, v);
         ok = 1;
         break;
     }

@@ -101,7 +101,7 @@ public:
 class CActor {
 public:
     void GetCollisionHotPoint(int bone, matrix4& out) const __asm__("GetCollisionHotPoint__6CActorCFiR7matrix4");
-    CSkeleton* Skeleton() const __asm__("fn_800D2AFC");
+    CSkeleton* Skeleton() const __asm__("Skeleton__6CActorCFv");
     vector3 UnscaledWorldPosition(const vector3& point) const __asm__("UnscaledWorldPosition__6CActorCFRC7vector3");
     vector3 UnscaledLocalPosition(const vector3& point) const __asm__("UnscaledLocalPosition__6CActorCFRC7vector3");
     const matrix4* Refresh() const __asm__("Refresh__6CActorCFv");

@@ -4,7 +4,7 @@ class CLevel;
 class CActor;
 
 extern "C" {
-void fn_8004FE84(const void* level, void* actors, const void* box, int mask);
+void ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(const void* level, void* actors, const void* box, int mask);
 const float& minFloat(const float& a, const float& b) __asm__("fn_0x8022DBB4");
 }
 
@@ -28,7 +28,7 @@ public:
 void CCollisionSubspace::SetActors(const CLevel& level, int mask)
 {
     m_Actors.Clear();
-    fn_8004FE84(&level, &m_Actors, this, mask);
+    ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(&level, &m_Actors, this, mask);
 }
 
 struct CylinderShape

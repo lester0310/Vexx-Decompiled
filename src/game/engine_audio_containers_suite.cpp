@@ -1308,9 +1308,9 @@ void fn_8024F11C(int argument0, int argument1, int argument2) {
 
 extern "C" {
 // 0x8024F164 (68 bytes): fn_8024F164
-void fn_80079B6C(void* self, int argument);
+void __dt__9CPathNodeFv(void* self, int argument);
 void fn_8024F164(void* self, int flags) {
-    fn_80079B6C(self, 0);
+    __dt__9CPathNodeFv(self, 0);
     if (flags & 1)
         CGameClassAllocator::operator delete(self);
 }

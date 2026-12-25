@@ -101,9 +101,9 @@ int fn_80246160(const ModeTable* self, unsigned int index) {
 
 extern "C" {
 // 0x802461C4 (60 bytes)
-int fn_800ACD94(const char*, const void*);
+int ResourceSystem_FindFilename__FPCcRCQ25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__(const char*, const void*);
 int FindResource__40TResourceManager_Q25Morph12CMorphStream_CFPCc(const void* self, const char* name) {
-    if (fn_800ACD94(name, self) != -1)
+    if (ResourceSystem_FindFilename__FPCcRCQ25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__(name, self) != -1)
         return 1;
     return 0;
 }

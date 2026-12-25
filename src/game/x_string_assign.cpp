@@ -24,7 +24,7 @@ inline static void Grow(void*obj,unsigned n){
  }
 }
 inline static void ClearAllocation(void*obj){char*data=*(char**)obj;if(data!=m_EmptyData__Q25x_std6string){void*base=data-8;if(!_deallocator_function){if(base)__builtin_vec_delete(base);}else _deallocator_function(base);*(char**)obj=m_EmptyData__Q25x_std6string;}}
-char *fn_80014AE8(void*obj,int pos,int remove,const char*src,int count){
+char *Replace__Q25x_std6stringFUiUiPCcUi(void*obj,int pos,int remove,const char*src,int count){
  struct Frame {int remove;int pad0;int n;int pad1;int zero;int remaining;int tail;} fr;
  int len=Length(obj);fr.remove=remove;fr.remaining=len-pos;fr.zero=0;
  int removed=*fn_802214D4(&fr.zero,fn_802214BC(&fr.remove,&fr.remaining));

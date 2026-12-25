@@ -23,7 +23,7 @@ extern const char lbl_80276464[];
 
 void* fn_8015646C(void* game);
 void LogWarning__5CGameFPCce(void* game, const char* msg, ...);
-void fn_800CD06C(void* actor, int a, int b);
+void SetCounter__6CActorFii(void* actor, int a, int b);
 
 void CorrectWorldAndHeartCounters(void* unused, char* actor, int dirFlag) {
     (void)unused;
@@ -84,8 +84,8 @@ void CorrectWorldAndHeartCounters(void* unused, char* actor, int dirFlag) {
         }
     } while (found == 0);
 
-    fn_800CD06C(actor, 3, 0);
-    fn_800CD06C(actor, 1, w - 1);
+    SetCounter__6CActorFii(actor, 3, 0);
+    SetCounter__6CActorFii(actor, 1, w - 1);
 
     typedef void (*VFn4)(void*, int, void*, const char*);
     tmp = *(char**)(actor + 0x260);

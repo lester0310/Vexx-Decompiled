@@ -25,9 +25,9 @@ void fn_801986F0(void* self);
 float x_sqrt__Ff(float x);
 void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void* self);
 float x_ModAngle2__Ff(float angle);
-void* fn_800D4710(void* self, int id);
-char* fn_800CC600(void* self, void* anim);
-char* fn_800D2ACC(void* self);
+void* ModeInfo__6CActorCFi(void* self, int id);
+char* GetModeAnimation__6CActorCFPC14CActorModeInfo(void* self, void* anim);
+char* Mesh__6CActorFv(void* self);
 void fn_8017A820(void* self, int flag);
 
 static inline const Vec3* GetVel(const char* self) {
@@ -83,10 +83,10 @@ void fn_80173190(char* self) {
             int pad[2];
         } loc;
         float blend = lbl_8027A400;
-        void* animId = fn_800D4710(self, *(int*)(self + 0xA3C));
+        void* animId = ModeInfo__6CActorCFi(self, *(int*)(self + 0xA3C));
         int mode = 4;
         AnimParams* p = &loc.params;
-        char* info = fn_800CC600(self, animId);
+        char* info = GetModeAnimation__6CActorCFPC14CActorModeInfo(self, animId);
 
         int f00 = *(int*)(info + 4);
         int f04 = *(int*)(info + 8);
@@ -98,7 +98,7 @@ void fn_80173190(char* self) {
         p->f14 = blend;
         p->f18 = 2;
 
-        char* mgr = fn_800D2ACC(self);
+        char* mgr = Mesh__6CActorFv(self);
         char* vt = *(char**)(mgr + 0x58);
         ((VFnAnim)*(void**)(vt + 0x84))(mgr + *(short*)(vt + 0x80), p);
     }

@@ -33,10 +33,10 @@ void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void* self);
 void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* outAngles, const void* quat);
 float x_ModAngle2__Ff(float angle);
 void SetRotations__6CActorFRC7radian3(void* self, const Vec3* rot);
-void* fn_800D4710(void* self, int id);
-char* fn_800CC600(void* self, void* anim);
-char* fn_800D2ACC(void* self);
-void fn_800D5944(void* self, int state);
+void* ModeInfo__6CActorCFi(void* self, int id);
+char* GetModeAnimation__6CActorCFPC14CActorModeInfo(void* self, void* anim);
+char* Mesh__6CActorFv(void* self);
+void PlayAnyModeAnimationFrom__6CActorFi(void* self, int state);
 float ReduceVelocity__13CPlayerObjectFf(void* self, float dt);
 float fn_8016B604(void* self);
 float fn_8017F8D8(void* self);
@@ -128,10 +128,10 @@ void IdleAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
                 } loc;
                 float blend = (lbl_8027A074 - d / lbl_8027A070) * *pq + *pq;
                 *(int*)(self + 2620) = target;
-                void* animId = fn_800D4710(self, target);
+                void* animId = ModeInfo__6CActorCFi(self, target);
                 int mode = 4;
                 AnimParams* p = &loc.params;
-                char* info = fn_800CC600(self, animId);
+                char* info = GetModeAnimation__6CActorCFPC14CActorModeInfo(self, animId);
 
                 int f00 = *(int*)(info + 4);
                 int f04 = *(int*)(info + 8);
@@ -143,7 +143,7 @@ void IdleAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
                 loc.params.f14 = blend;
                 p->f18 = 2;
 
-                char* mgr = fn_800D2ACC(self);
+                char* mgr = Mesh__6CActorFv(self);
                 char* vt = *(char**)(mgr + 88);
                 ((VFnAnim)*(void**)(vt + 132))(mgr + *(short*)(vt + 128), p);
                 *(int*)(self + 2624) = 1;
@@ -153,7 +153,7 @@ void IdleAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
         int anim = *(int*)(self + 2620);
         if ((unsigned int)(anim - 227) <= 1 || anim == 225) {
             *(int*)(self + 2620) = 226;
-            fn_800D5944(self, 226);
+            PlayAnyModeAnimationFrom__6CActorFi(self, 226);
             *(int*)(self + 2624) = r;
         }
     }
@@ -169,10 +169,10 @@ void IdleAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
             } loc;
             *(int*)(self + 2620) = 225;
             float blend = lbl_8027A06C;
-            void* animId = fn_800D4710(self, 225);
+            void* animId = ModeInfo__6CActorCFi(self, 225);
             int mode = 4;
             AnimParams* p = &loc.params;
-            char* info = fn_800CC600(self, animId);
+            char* info = GetModeAnimation__6CActorCFPC14CActorModeInfo(self, animId);
 
             int f00 = *(int*)(info + 4);
             int f04 = *(int*)(info + 8);
@@ -184,7 +184,7 @@ void IdleAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
             p->f14 = blend;
             p->f18 = 2;
 
-            char* mgr = fn_800D2ACC(self);
+            char* mgr = Mesh__6CActorFv(self);
             char* vt = *(char**)(mgr + 88);
             ((VFnAnim)*(void**)(vt + 132))(mgr + *(short*)(vt + 128), p);
             *(int*)(self + 2624) = 1;

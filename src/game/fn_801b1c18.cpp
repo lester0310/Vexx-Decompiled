@@ -3,7 +3,7 @@ extern const char lbl_80273BF4[];
 extern "C" {
 extern void* _g_JinxedGame;
 int FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
-int fn_80043CC8(void*, int);
+int HistoryItemValue__5CGameFUi(void*, int);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, int, int, int, int, int, int);
 
 void EndRound__Q26Bosses5CSumoFii(void* arg1, int arg2, int arg3) {
@@ -15,7 +15,7 @@ void EndRound__Q26Bosses5CSumoFii(void* arg1, int arg2, int arg3) {
     void* game = _g_JinxedGame;
     void* histories = *(void**)((char*)game + 0xB0);
     int item = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273BF4, id);
-    int count = fn_80043CC8(game, item) + 1;
+    int count = HistoryItemValue__5CGameFUi(game, item) + 1;
     game = _g_JinxedGame;
     histories = *(void**)((char*)game + 0xB0);
     int item2 = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273BF4, id);
@@ -26,7 +26,7 @@ void EndRound__Q26Bosses5CSumoFii(void* arg1, int arg2, int arg3) {
         game = _g_JinxedGame;
         histories = *(void**)((char*)(*new_var) + 0xB0);
         int item3 = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273BF4, 0x35);
-        int count2 = fn_80043CC8(*new_var, item3) + 1;
+        int count2 = HistoryItemValue__5CGameFUi(*new_var, item3) + 1;
         game = _g_JinxedGame;
         histories = *(void**)((char*)game + 0xB0);
         int item4 = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273BF4, 0x35);

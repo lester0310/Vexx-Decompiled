@@ -21,7 +21,7 @@ void Clear__20CRecentPlayerAttacks(void* attacks);
 void ForwardInWorld__6CActorCFv(Vec3* out, const void* self);
 float x_sqrt__Ff(float x);
 void fn_8019945C(void* self, const Vec3* vec, int flag, float arg);
-void fn_800D5944(void* self, int id);
+void PlayAnyModeAnimationFrom__6CActorFi(void* self, int id);
 
 void fn_8016EC40(char* self, float dt) {
     Vec3 fwd;
@@ -90,7 +90,7 @@ void fn_8016EC40(char* self, float dt) {
         *(int*)(self + 0x58C) = 2;
         anim = 222;
     }
-    fn_800D5944(self, anim);
+    PlayAnyModeAnimationFrom__6CActorFi(self, anim);
     *(float*)(self + 0x588) = *(float*)(self + 0x384);
     *(int*)(self + 0x590) += 1;
 }

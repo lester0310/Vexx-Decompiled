@@ -667,7 +667,7 @@ int EnterAttackOrNextBestMode__9CCreatureFv(BaseCreature* self) {
                     SetModeFinished(self, 0);
                 result = self->V134();
                 if (result)
-                    fn_800D5944(self, 17);
+                    PlayAnyModeAnimationFrom__6CActorFi(self, 17);
                 else if (stunned)
                     SetModeFinished(self, 1);
             } else if (self->mode8) {
@@ -684,7 +684,7 @@ int EnterAttackOrNextBestMode__9CCreatureFv(BaseCreature* self) {
                     SetModeFinished(self, 0);
                 result = self->V135();
                 if (result)
-                    fn_800D5944(self, 17);
+                    PlayAnyModeAnimationFrom__6CActorFi(self, 17);
                 else if (stunned)
                     SetModeFinished(self, 1);
             } else if (self->mode8) {

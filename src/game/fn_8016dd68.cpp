@@ -4,7 +4,7 @@ struct Vector3 {
 
 extern "C" {
 extern Vector3 m_ZeroVector__6CActor;
-void fn_800D5944(void*, int);
+void PlayAnyModeAnimationFrom__6CActorFi(void*, int);
 int fn_80197030(void*);
 void fn_801979FC(void*);
 void fn_8016B124(void*, int, float);
@@ -22,7 +22,7 @@ void fn_8016DD68(void* self, float f1) {
             int state = *(int*)(p + 2620);
             if (state == 0 || state == 86) {
                 *(int*)(p + 2620) = 110;
-                fn_800D5944(self, 110);
+                PlayAnyModeAnimationFrom__6CActorFi(self, 110);
             }
         }
     }
@@ -32,7 +32,7 @@ void fn_8016DD68(void* self, float f1) {
         Vector3* vec = (v != 0) ? (Vector3*)((char*)v + 28) : &m_ZeroVector__6CActor;
         if (vec->y > *(float*)(p + 812)) {
             *(int*)(p + 2620) = 30;
-            fn_800D5944(self, 30);
+            PlayAnyModeAnimationFrom__6CActorFi(self, 30);
         }
     }
 

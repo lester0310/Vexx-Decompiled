@@ -90,7 +90,7 @@ void Render__6CActorFv(ActorBase*);
 GuardedActor* DrivingMachinePart__6CActorCFv(ActorBase*);
 GuardedActor* FindMachineConnection__6CActorCFP6CActor(GuardedActor*, ActorBase*);
 float fn_800D5650(const ActorBase*, const ActorBase*);
-float fn_800D6A94(const ActorBase*);
+float Alpha__6CActorCFv(const ActorBase*);
 void fn_800D6C58(ActorBase*, float);
 void fn_800D6D0C(ActorBase*, float);
 void fn_801C3A0C(Creature*);
@@ -178,7 +178,7 @@ inline float Clamp(float value, float low, float high) { return value <= low ? l
 // Can it hurt the player? The ghost cannot while it is nearly invisible.
 inline bool IsDangerous(const Creature* self) {
     bool dangerous = false;
-    if (Mode(self) == 5 || (Mode(self) == 19 && fn_800D6A94(self) > 0.4f))
+    if (Mode(self) == 5 || (Mode(self) == 19 && Alpha__6CActorCFv(self) > 0.4f))
         dangerous = true;
     return dangerous;
 }

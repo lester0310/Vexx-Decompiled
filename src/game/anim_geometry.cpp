@@ -155,13 +155,13 @@ void fn_800FA318(void* geometry) {
 }
 
 // 0x800FA544 CGeometryResources::CGeometryResources
-int* fn_800FA544(int* self) {
+int* __ct__18CGeometryResourcesFv(int* self) {
     self[2] = self[1] = self[0] = 0;
     return self;
 }
 
 // 0x800FA55C CGeometryResources::~CGeometryResources
-void fn_800FA55C(GeometryResources* self, int flags) {
+void __dt__18CGeometryResourcesFv(GeometryResources* self, int flags) {
     if (self->mesh) self->mesh->destroy(3);
     if (self->model) self->model->destroy(3);
     if (self->streams) fn_800FD150(self->streams, 3);
@@ -286,25 +286,25 @@ int IsOverrideBoneActive__9CGeometryCFi(const Geometry* self, int bone) {
 }
 
 // 0x800FAC34 CGeometry::ForceMaterial
-void fn_800FAC34(Geometry* self, int material) {
+void ForceMaterial__9CGeometryFi(Geometry* self, int material) {
     self->material = material;
     if (self->mesh) self->mesh->forceMaterial(material);
 }
 
 // 0x800FAC78 CGeometry::GetMaterial
-int fn_800FAC78(Geometry* self) {
+int GetMaterial__9CGeometryFv(Geometry* self) {
     if (self->material == -1 && self->mesh) return self->mesh->material();
     return self->material;
 }
 
 // 0x800FACCC CGeometry::SetAnimationMultiplier
-void fn_800FACCC(Geometry* self, float multiplier, int mode) {
+void SetAnimationMultiplier__9CGeometryFfi(Geometry* self, float multiplier, int mode) {
     self->multiplier = *max__H1Zf_5x_stdRCX01T1_RCX01(multiplier, 0.0f);
     self->multiplierMode = mode;
 }
 
 // 0x800FAD20 CGeometry::AnimationMultiplier
-float fn_800FAD20(const float* self) {
+float AnimationMultiplier__9CGeometryCFv(const float* self) {
     return self[7];
 }
 
@@ -316,5 +316,5 @@ void SetAnimation__9CGeometryFRC9CAnimData(Geometry* self, const AnimationData& 
 }
 
 // 0x800FADD8 CGeometry::ReplaceMesh
-void fn_800FADD8(Geometry* self, Mesh* mesh) { self->mesh = mesh; }
+void ReplaceMesh__9CGeometryFP5CMesh(Geometry* self, Mesh* mesh) { self->mesh = mesh; }
 }

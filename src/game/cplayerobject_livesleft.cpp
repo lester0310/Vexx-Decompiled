@@ -1,6 +1,6 @@
 extern "C" {
 extern void* _g_JinxedGame;
-int fn_80043CC8(void*, int);
+int HistoryItemValue__5CGameFUi(void*, int);
 }
 
 class CPlayerObject {
@@ -12,5 +12,5 @@ public:
 };
 
 int CPlayerObject::LivesLeft() {
-    return fn_80043CC8(_g_JinxedGame, m_livesIdx);
+    return HistoryItemValue__5CGameFUi(_g_JinxedGame, m_livesIdx);
 }

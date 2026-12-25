@@ -249,7 +249,7 @@ void RemoveActorTypeInfo__5CPropFv(CProp* self) {
     }
 }
 
-void fn_800E896C(CProp* self, ActorTypeInfo* typeInfo) {
+void SetActorTypeInfo__5CPropFPC14CActorTypeInfo(CProp* self, ActorTypeInfo* typeInfo) {
     if (self->typeInfo) {
         RemoveReference__14CActorTypeInfoCFv(self->typeInfo);
         self->typeInfo = 0;

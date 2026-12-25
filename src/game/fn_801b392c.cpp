@@ -6,13 +6,13 @@ extern "C" {
 extern void* _g_JinxedGame;
 extern const char lbl_80273BF4[];
 int FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
-int fn_80043CC8(void*, int);
+int HistoryItemValue__5CGameFUi(void*, int);
 
 void AssignMovementAttributes__Q26Bosses5CSumoFv(char* self) {
     char* game = (char*)_g_JinxedGame;
     int item = FindHistoryItem__10CHistoriesCFPCcUs(
         *(void**)(game + 0xB0), lbl_80273BF4, 54);
-    int state = fn_80043CC8(game, item);
+    int state = HistoryItemValue__5CGameFUi(game, item);
 
     switch (state) {
     case 0:

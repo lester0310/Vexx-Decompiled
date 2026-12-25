@@ -30,12 +30,12 @@ int x_strnicmp__FPCcT0i(const char*, const char*, int);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const void*, void*);
 void fn_0x8022A12C(void*);
 int Text__10CTextGroupCFUs(void*, int);
-void fn_80082E3C(void*, int);
+void SetTextId__7CTextIdFUi(void*, int);
 void* Find__11CTextGroupsCFPCc(void*, const char*);
 void SetGroupId__7CTextIdFs(void*, short);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 void BuildTextIdList__13CTextIteratorFv(void*);
-void fn_800CB61C(void*, int, void*, const char*);
+void HandleCause__6CActorFsP6CActorPCv(void*, int, void*, const char*);
 }
 
 static inline char* CastPlayer(char* a) {
@@ -104,7 +104,7 @@ void CTextIterator::HandleCause(int cause, void* actor, const char* name) {
         } else if (x_stricmp__FPCcT0(name, lbl_8027DD3C) == 0) {
             void* target = CastPlayer(a);
             if (target != 0) {
-                fn_80082E3C((char*)target + 0x2AC, *(int*)(self + 0x28C));
+                SetTextId__7CTextIdFUi((char*)target + 0x2AC, *(int*)(self + 0x28C));
             } else {
                 LogWarning__5CGameFPCce(_g_Game, lbl_8027DCF8);
             }
@@ -114,7 +114,7 @@ void CTextIterator::HandleCause(int cause, void* actor, const char* name) {
             while (InRange(*p, '0', '9')) { value = value * 10 + (*p - '0'); p++; }
             void* target = CastPlayer(a);
             if (target != 0) {
-                fn_80082E3C((char*)target + 0x2AC, *(int*)(self + 0x28C) + value);
+                SetTextId__7CTextIdFUi((char*)target + 0x2AC, *(int*)(self + 0x28C) + value);
             } else {
                 LogWarning__5CGameFPCce(_g_Game, lbl_8027DCF8);
             }
@@ -139,5 +139,5 @@ void CTextIterator::HandleCause(int cause, void* actor, const char* name) {
             }
         }
     }
-    fn_800CB61C(this, cause, actor, name);
+    HandleCause__6CActorFsP6CActorPCv(this, cause, actor, name);
 }

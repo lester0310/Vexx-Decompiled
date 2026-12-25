@@ -43,12 +43,12 @@ extern int lbl_80320864; // right
 
 void Update__6CActorFf(CActor*, float);
 void DetachChild__6CActorFP6CActor(CActor*, CActor*);
-void fn_800D29A0(CActor*, CActor*);         // CActor::AddChild
+void AddChild__6CActorFP6CActor(CActor*, CActor*);         // CActor::AddChild
 void fn_800D29F4(CActor*, CActor*);         // CActor::RemoveChild
-int fn_800D2424(CActor*);                   // CActor::JoystickIsActive
-int fn_800D247C(CActor*);
+int JoystickIsActive__6CActorCFv(CActor*);                   // CActor::JoystickIsActive
+int InUseJoysticksAreActive__6CActorCFv(CActor*);
 void ReleaseJoystick__6CActorFv(CActor*);                  // CActor::ReleaseJoystick
-void fn_800D6044(CActor*);                  // CActor::RestoreJoystick
+void RestoreJoystick__6CActorFv(CActor*);                  // CActor::RestoreJoystick
 CActor* Player__6CLevelCFi(const CLevel*, int);
 CActor* __rf__17safe_ptrCFv(const CActorLink*);
 void* DialogBackground__17CDialogBackgroundFR6CLevel(CLevel*);                 // CDialogBackground::DialogBackground
@@ -86,8 +86,8 @@ public:
     virtual void slot86(); virtual void slot87(); virtual void slot88(); virtual void slot89(); virtual void slot90();
     virtual ~CActor();  // 91
 
-    bool HasControl() { return m_controller != 0 && fn_800D2424(this); }
-    bool CanReleaseControl() { return m_controller != 0 && fn_800D247C(this); }
+    bool HasControl() { return m_controller != 0 && JoystickIsActive__6CActorCFv(this); }
+    bool CanReleaseControl() { return m_controller != 0 && InUseJoysticksAreActive__6CActorCFv(this); }
     bool Held(int button) const { return (lbl_8031FB30.m_pads[m_controller->m_port].m_held & button) != 0; }
 };
 
@@ -182,7 +182,7 @@ extern "C" void Update__19CTextMessageHandlerFf(CTextMessageHandler* self, float
     if (self->m_joystickNeedsRestored) {
         self->m_restoreTimer -= elapsed;
         if (self->m_restoreTimer <= 0.0f) {
-            fn_800D6044(Player__6CLevelCFi(self->m_level, 0));
+            RestoreJoystick__6CActorFv(Player__6CLevelCFi(self->m_level, 0));
             fn_801A2EF8(self);
         }
     }
@@ -200,7 +200,7 @@ extern "C" void Update__19CTextMessageHandlerFf(CTextMessageHandler* self, float
             if (!m_Messages->empty()) {
                 self->m_message = m_Messages->front();
                 self->m_buttonReleased = 1;
-                fn_800D29A0(self, self->m_message);
+                AddChild__6CActorFP6CActor(self, self->m_message);
                 if (self->m_message->m_needsButton && self->m_level && Player__6CLevelCFi(self->m_level, 0)
                     && Player__6CLevelCFi(self->m_level, 0)->CanReleaseControl()) {
                     if (Player__6CLevelCFi(self->m_level, 0)->HasControl()) {
@@ -244,7 +244,7 @@ extern "C" void Update__19CTextMessageHandlerFf(CTextMessageHandler* self, float
                         }
                     }
                     if (self->m_message) {
-                        fn_800D29A0(self, self->m_message);
+                        AddChild__6CActorFP6CActor(self, self->m_message);
                         fn_80253484(m_Messages, m_Messages->begin());
                         if (self->m_level && Player__6CLevelCFi(self->m_level, 0) && self->m_message->m_needsButton
                             && Player__6CLevelCFi(self->m_level, 0)->CanReleaseControl()) {

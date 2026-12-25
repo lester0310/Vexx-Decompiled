@@ -392,7 +392,7 @@ struct CActorPhysics : CGameClassAllocator {
     CActorPhysics() __asm__("__ct__13CBasicPhysicsFv");
     void Construct() __asm__("__ct__13CBasicPhysicsFv");  // the constructor, for an object that has its place
     int ParseProperty(CTextFileParser&) __asm__("ParseProperty__13CBasicPhysicsFR15CTextFileParser");
-    static int IsProperty(const CTextFileParser&) __asm__("fn_8007B154");
+    static int IsProperty(const CTextFileParser&) __asm__("IsProperty__13CBasicPhysicsFRC15CTextFileParser");
     bool HasFiniteMass() const { return mass > 0.0f && mass < Infinity(); }
     float Mass() const { return mass; }
     float Friction() const { return friction; }

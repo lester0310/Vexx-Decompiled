@@ -356,10 +356,10 @@ class CSounds : public CGameClassAllocator {
 public:
     int m_Words4[5];           // 4 (the empty base takes the first word)
 
-    CSounds() __asm__("fn_80080D24");
+    CSounds() __asm__("__ct__7CSoundsFv");
     ~CSounds();
     void Load(const void* info, int id, int own) __asm__("LoadSound__7CSoundsFRC10CSoundInfoii");
-    void Update(const CMicrophone* microphone, const CParticle* particle) __asm__("fn_8008004C");
+    void Update(const CMicrophone* microphone, const CParticle* particle) __asm__("Update__7CSoundsFPC11CMicrophonePC9CParticle");
 };
 
 struct x_std_PlacementNewDummy;
@@ -625,7 +625,7 @@ public:
 
 class CParticleSystemMemory {
 public:
-    void Delete(CParticle* particle) __asm__("fn_800A42B4");
+    void Delete(CParticle* particle) __asm__("Delete__21CParticleSystemMemoryFP9CParticle");
 };
 
 class CCollision {

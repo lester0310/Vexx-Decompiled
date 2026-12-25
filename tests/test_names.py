@@ -1,5 +1,6 @@
 """The naming tools: spelling conversion, renaming, and the check against the PS2 code."""
 import collections
+import csv
 import json
 import sys
 import tempfile
@@ -87,6 +88,14 @@ class Plan(unittest.TestCase):
         self.assertEqual(self.plan(rows, correct=True), {"Known__6CActorFv": "Better__6CActorFv"})
         plain = SYMBOLS.replace("Known__6CActorFv", "memset")
         self.refused("already names it", rows, symbols=plain, correct=True)
+
+    def test_two_functions_can_swap_their_names(self):
+        symbols = SYMBOLS.replace("fn_80000010", "Stop__6CActorFv")
+        rows = [row("0x80000010", "Known__6CActorFv"), row("0x80000030", "Stop__6CActorFv")]
+        source = "Known__6CActorFv(); Stop__6CActorFv();"
+        mapping = self.plan(rows, source=source, symbols=symbols, correct=True)
+        self.assertEqual(rename.rename_text(source, mapping)[0], "Stop__6CActorFv(); Known__6CActorFv();")
+        self.refused("another address", rows[:1], symbols=symbols, correct=True)
 
     def test_the_other_spelling_of_an_address(self):
         symbols = SYMBOLS.replace("fn_80000010", "fn_0x80000010")
@@ -286,6 +295,12 @@ class Table(unittest.TestCase):
             open_names = ("fn_" + r["address"][2:], "fn_" + r["address"])
             self.assertIn(current.get(r["address"]), (r["name"],) + open_names, r["address"])
         self.assertEqual(len({r["name"] for r in rows}), len(rows))
+
+    def test_a_rejected_name_is_not_applied(self):
+        names = {(r["address"], r["name"]) for r in rename.read_names(ROOT / rename.NAMES)}
+        with open(verify_names.REJECTED, newline="") as f:
+            rejected = list(csv.DictReader(f, delimiter="\t"))
+        self.assertEqual([r for r in rejected if (r["address"], r["name"]) in names or not r["reason"]], [])
 
 
 if __name__ == "__main__":

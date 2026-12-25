@@ -10,7 +10,7 @@ extern "C" {
 // is not a valid C identifier).
 
 void safe_remove_particle_references(void*);
-void fn_800A48FC(void*, void*);
+void Delete__21CParticleSystemMemoryFP11CEmitSimple(void*, void*);
 }
 
 // Minimal CParticle view for Delete__11CEmitSimpleFv: RemoveParticleReferences is defined
@@ -173,7 +173,7 @@ void Spawn__11CEmitSimpleFRC14CSpawnParticle(void* self, void* spawn) {
     *(float*)(s + 0x220) = *(float*)(s + 0xc);
 }
 extern int x_rand__Fv();
-extern void* fn_800A3898(void*);
+extern void* NewBuffer__21CParticleSystemMemoryFi(void*);
 extern int KillForPriority__15CParticleSystemFiii(void*, int, int, int);
 extern void* __nw__FUiP23x_std_PlacementNewDummy(unsigned int, void*);
 extern void __ct__15CSimpleParticleFv(void*);
@@ -237,10 +237,10 @@ void* fn_8012B560(void* self, int priority) {
     if (*(int*)(s + 508) == *(int*)(s + 536) * 6) {
         char* result;
         char* pool = *(char**)(*(char**)(s + 72) + 17472);
-        char* chunk = (char*)fn_800A3898(pool);
+        char* chunk = (char*)NewBuffer__21CParticleSystemMemoryFi(pool);
         if (chunk == 0) {
             if (priority != 4 && KillForPriority__15CParticleSystemFiii(*(void**)(s + 72), priority, 1, 1) != 0) {
-                fn_800A3898(*(void**)(*(char**)(s + 72) + 17472));
+                NewBuffer__21CParticleSystemMemoryFi(*(void**)(*(char**)(s + 72) + 17472));
             }
             result = 0;
         } else {
@@ -320,7 +320,7 @@ int EmitOne__11CEmitSimpleFfiR7matrix4(void* self, void* a2, void* a3, float dt)
 extern void Advance__5CEmitFf(void*, float);
 extern void fn_80249F18(void*, void*, void*, float, void*);
 extern void __dt__15CSimpleParticleFv(void*, int);
-extern void fn_800A4184(void*, void*);
+extern void DeleteBuffer__21CParticleSystemMemoryFPUci(void*, void*);
 
 // 0x8012B7C8 (404 bytes): Advance__11CEmitSimpleFf — CEmitSimple::Update(float time).
 void Advance__11CEmitSimpleFf(void* self, float time) {
@@ -366,7 +366,7 @@ void Advance__11CEmitSimpleFf(void* self, float time) {
                     __dt__15CSimpleParticleFv(p, 2);
                     p += 0x44;
                 }
-                fn_800A4184(*(void**)(*(char**)(s + 0x48) + 0x4440), toFree);
+                DeleteBuffer__21CParticleSystemMemoryFPUci(*(void**)(*(char**)(s + 0x48) + 0x4440), toFree);
                 toFree = 0;
                 *(int*)(s + 0x218) = *(int*)(s + 0x218) - 1;
             }
@@ -445,12 +445,12 @@ void* __ct__11CEmitSimpleFv(void* self) {
 }
 
 // 0x8012BAF8 (60 bytes): Delete__11CEmitSimpleFv — remove particle references, then call
-// fn_800A48FC with the [0x44] particle-array pointer and self. Mirrors the
+// Delete__21CParticleSystemMemoryFP11CEmitSimple with the [0x44] particle-array pointer and self. Mirrors the
 // matched Delete__5CEmitFv shape in scene_effects_swoosh_runtime_suite.
 void Delete__11CEmitSimpleFv(void* self) {
     safe_remove_particle_references(self);
     void* p48 = ((CParticle*)self)->ptr48;
-    fn_800A48FC(*(void**)((char*)p48 + 0x4440), self);
+    Delete__21CParticleSystemMemoryFP11CEmitSimple(*(void**)((char*)p48 + 0x4440), self);
 }
 
 // 0x8012BB34 (232 bytes): fn_8012BB34 — count active particles (bit 0x40000000
@@ -484,7 +484,7 @@ void fn_8012BB34(void* self, int* outCount, void* a3, void* a4, int* outEmitters
 }
 
 // 0x8012BC1C (100 bytes): Delete__21CParticleSystemMemoryFP15CSimpleParticlei — walk 68-byte records from arr+8
-// to arr+416 calling __dt__15CSimpleParticleFv(p, 2), then call fn_800A4184 through
+// to arr+416 calling __dt__15CSimpleParticleFv(p, 2), then call DeleteBuffer__21CParticleSystemMemoryFPUci through
 // the object at self+72's field at +17472 with arr.
 void Delete__21CParticleSystemMemoryFP15CSimpleParticlei(void* self, void* arr) {
     char* p = (char*)arr + 8;
@@ -493,7 +493,7 @@ void Delete__21CParticleSystemMemoryFP15CSimpleParticlei(void* self, void* arr) 
         __dt__15CSimpleParticleFv(p, 2);
         p += 68;
     }
-    fn_800A4184(*(void**)((char*)*(void**)((char*)self + 72) + 17472), arr);
+    DeleteBuffer__21CParticleSystemMemoryFPUci(*(void**)((char*)*(void**)((char*)self + 72) + 17472), arr);
 }
 extern void fn_801F84D4(void*, void*);
 extern void fn_8024A4C4(void*, void*, void*);

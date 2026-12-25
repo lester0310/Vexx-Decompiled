@@ -3,8 +3,8 @@ extern void* _g_pMaterialManager;
 extern const float lbl_80280AA8;
 
 void Setup__6CActorFv(void* self);
-void* fn_800D2ACC(void* self);
-void fn_800D2FEC(void* self, float a, float b, float c);
+void* Mesh__6CActorFv(void* self);
+void SetScale__6CActorFfff(void* self, float a, float b, float c);
 }
 
 struct Vector16 {
@@ -27,14 +27,14 @@ struct CMesh {
 struct CSkyColorSphere {
     void Setup();
     void SetScale(float s) {
-        fn_800D2FEC(this, s, s, s);
+        SetScale__6CActorFfff(this, s, s, s);
     }
 };
 
 void CSkyColorSphere::Setup() {
     Setup__6CActorFv(this);
 
-    CMesh* mesh = (CMesh*)fn_800D2ACC(this);
+    CMesh* mesh = (CMesh*)Mesh__6CActorFv(this);
     if (mesh != 0) {
         mesh->SetShadowType(0);
 
@@ -54,5 +54,5 @@ void CSkyColorSphere::Setup() {
         }
     }
 
-    fn_800D2FEC(this, 195.0f, 195.0f, 195.0f);
+    SetScale__6CActorFfff(this, 195.0f, 195.0f, 195.0f);
 }

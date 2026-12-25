@@ -11,7 +11,7 @@ void fn_8016C84C(void* self);
 int CanStandFromCrouch__13CPlayerObjectFv(void* self);
 void AddPhysics__6CActorFv(void* self);
 int fn_80251790(void* self, int index);
-void fn_800D5944(void* self, int value);
+void PlayAnyModeAnimationFrom__6CActorFi(void* self, int value);
 
 void fn_80194F38(void* self) {
     char* p = static_cast<char*>(self);
@@ -38,7 +38,7 @@ void fn_80194F38(void* self) {
     if (lengthSquared < lbl_8027CD90) {
         if (fn_80251790(p + 0x530, 7) != 0) {
             if (*reinterpret_cast<int*>(p + 0xA3C) != 0x18) {
-                fn_800D5944(self, 0x18);
+                PlayAnyModeAnimationFrom__6CActorFi(self, 0x18);
                 *reinterpret_cast<int*>(p + 0xA3C) = 0x18;
             }
         }

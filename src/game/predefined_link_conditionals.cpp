@@ -18,7 +18,7 @@ extern const CProperty lbl_8025D048[] = {{"C", 14, 28, 0}, {"V1", 4, 32, 0}, {"V
 }
 
 extern "C" {
-// 0x8005F2A0 (368 bytes): fn_8005F2A0
+// 0x8005F2A0 (368 bytes): IsTrue__28CActorChannelLinkConditionalCFR6CActorP6CActorP6CActor
 struct ChannelConditional {
     char unknown00[0x1C];
     int test;                       // 0x1C
@@ -27,7 +27,7 @@ struct ChannelConditional {
     int channel;                    // 0x28
 };
 
-int fn_8005F2A0(const ChannelConditional* self, CActor* target) {
+int IsTrue__28CActorChannelLinkConditionalCFR6CActorP6CActorP6CActor(const ChannelConditional* self, CActor* target) {
     int result = CLinkConditional_IsTrue(self, target);
     if (result) {
         float value = ChannelValue__19CMachinePartFormulaFRC6CActorQ219CMachinePartFormula16InputChannelType(target, self->channel);
@@ -103,7 +103,7 @@ int fn_8005F674(const HistoryConditional* self, CActor* target) {
             LogWarning__5CGameFPCce(_g_Game, "History conditional on actor %s used unrecognized or missing history file",
                                     CActor_IdText(target));
         } else {
-            int value = fn_80043CC8(_g_Game, history);
+            int value = HistoryItemValue__5CGameFUi(_g_Game, history);
             int low = self->low;
             int high = self->high;
             if (self->counters & 1) {
@@ -157,14 +157,14 @@ struct ControllerCountConditional {
     float high;                     // 0x24
     int what;                       // 0x28
 };
-int fn_800447B0(ControllerState*);
+int NumberOfConnectedControllers__16CGameControllersCFv(ControllerState*);
 
 int fn_8005FC9C(const ControllerCountConditional* self, CActor* target) {
     int result = CLinkConditional_IsTrue(self, target);
     if (result) {
         float value;
         if (self->what == 0)
-            value = fn_800447B0(Game()->controllers);
+            value = NumberOfConnectedControllers__16CGameControllersCFv(Game()->controllers);
         else
             value = 0.0f;
         TEST_FLOAT(result, self->test, value, self->low, self->high)
@@ -290,7 +290,7 @@ extern const CProperty lbl_8025D3BC[] = {{"C", 4, 28, 0}, {"LN", 15, 32, 0}, {0,
 }
 
 extern "C" {
-// 0x800601D8 (492 bytes): fn_800601D8
+// 0x800601D8 (492 bytes): IsTrue__25CTimeOfDayLinkConditionalCFR6CActorP6CActorP6CActor
 
 // A range whose first time is after its second time goes past midnight.
 static inline int IsBetween(int now, int first, int second) {
@@ -309,7 +309,7 @@ static inline int IsBetweenLate(int now, int first, int second) {
     return now <= second || now >= first;
 }
 
-int fn_800601D8(const TimeOfDayConditional* self, CActor* target) {
+int IsTrue__25CTimeOfDayLinkConditionalCFR6CActorP6CActorP6CActor(const TimeOfDayConditional* self, CActor* target) {
     int result = CLinkConditional_IsTrue(self, target);
     if (result) {
         const DayClock* clock = reinterpret_cast<const DayClock*>(target->level->clock);
@@ -343,7 +343,7 @@ int fn_800601D8(const TimeOfDayConditional* self, CActor* target) {
 }
 
 extern "C" {
-// 0x800603C4 (476 bytes): fn_800603C4
+// 0x800603C4 (476 bytes): IsTrue__29CInstanceValueLinkConditionalCFR6CActorP6CActorP6CActor
 struct InstanceValueConditional {
     char unknown00[0x1C];
     int test;                       // 0x1C
@@ -352,7 +352,7 @@ struct InstanceValueConditional {
 };
 int fn_80126780(void* values, const CActor*);
 
-int fn_800603C4(const InstanceValueConditional* self, CActor* target) {
+int IsTrue__29CInstanceValueLinkConditionalCFR6CActorP6CActorP6CActor(const InstanceValueConditional* self, CActor* target) {
     int result = CLinkConditional_IsTrue(self, target);
     if (result) {
         int value = fn_80126780(Game()->instanceValues, target);
@@ -375,11 +375,11 @@ struct ViewStatus {
 };
 extern const char lbl_8025D464[];   // the name that stands for the level that was fingered
 const char* CShadowManager_IsCollectingShadows(CGame*);
-int fn_80042B44(CGame*, const char*);
+int FindStandbyLevelByFileName__5CGameCFPCc(CGame*, const char*);
 ViewStatus* Player__6CLevelCFi(const CLevel*, int);
 int PlayerCount__6CLevelCFv(const CLevel*);
 ViewStatus* Camera__6CLevelCFi(const CLevel*, int);
-int fn_80050A00(const CLevel*);
+int CameraCount__6CLevelCFv(const CLevel*);
 int fn_800442D8(CGame*);
 
 static inline const char* LevelName(const char* name) {
@@ -397,7 +397,7 @@ int fn_800605A0(const LevelConditional* self, CActor* target) {
         CGame* game = _g_Game;
         const char* name = LevelName(self->name.data);
         CLevel* level = *name ? FindLevelByFileName__5CGameCFPCc(game, name) : own;
-        bool current = fn_80042B44(game, name) != 0;
+        bool current = FindStandbyLevelByFileName__5CGameCFPCc(game, name) != 0;
         result = 1;
         if (self->tests & 1)
             result = level && !current;
@@ -411,7 +411,7 @@ int fn_800605A0(const LevelConditional* self, CActor* target) {
                 if (status)
                     player = status->inactive == 0;
             }
-            for (int i = 0; !camera && i < fn_80050A00(level); i++) {
+            for (int i = 0; !camera && i < CameraCount__6CLevelCFv(level); i++) {
                 const ViewStatus* status = Camera__6CLevelCFi(level, i);
                 if (status)
                     camera = status->inactive == 0;
@@ -440,28 +440,28 @@ void* fn_800607CC() {
 extern "C" {
 // 0x800607F4 (40 bytes): fn_800607F4
 void* fn_800607F4() {
-    return fn_80060AF4(__nw__19CGameClassAllocatorUi(0x28));
+    return __ct__27CActorGroundLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x28));
 }
 }
 
 extern "C" {
 // 0x8006081C (40 bytes): fn_8006081C
 void* fn_8006081C() {
-    return fn_80060C98(__nw__19CGameClassAllocatorUi(0x2C));
+    return __ct__28CActorChannelLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x2C));
 }
 }
 
 extern "C" {
 // 0x80060844 (40 bytes): fn_80060844
 void* fn_80060844() {
-    return fn_80060D58(__nw__19CGameClassAllocatorUi(0x2C));
+    return __ct__28CActorCounterLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x2C));
 }
 }
 
 extern "C" {
 // 0x8006086C (40 bytes): fn_8006086C
 void* fn_8006086C() {
-    return fn_8006130C(__nw__19CGameClassAllocatorUi(0x28));
+    return __ct__29CInstanceValueLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x28));
 }
 }
 
@@ -475,42 +475,42 @@ void* fn_80060894() {
 extern "C" {
 // 0x800608BC (40 bytes): fn_800608BC
 void* fn_800608BC() {
-    return fn_80060EF8(__nw__19CGameClassAllocatorUi(0x2C));
+    return __ct__26CCalculatorLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x2C));
 }
 }
 
 extern "C" {
 // 0x800608E4 (40 bytes): fn_800608E4
 void* fn_800608E4() {
-    return fn_80060FB4(__nw__19CGameClassAllocatorUi(0x2C));
+    return __ct__28CSpecialValueLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x2C));
 }
 }
 
 extern "C" {
 // 0x8006090C (40 bytes): fn_8006090C
 void* fn_8006090C() {
-    return fn_80061074(__nw__19CGameClassAllocatorUi(0x20));
+    return __ct__26CControllerLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x20));
 }
 }
 
 extern "C" {
 // 0x80060934 (40 bytes): fn_80060934
 void* fn_80060934() {
-    return fn_80061124(__nw__19CGameClassAllocatorUi(0x28));
+    return __ct__25CTimeOfDayLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x28));
 }
 }
 
 extern "C" {
 // 0x8006095C (40 bytes): fn_8006095C
 void* fn_8006095C() {
-    return fn_80061170(__nw__19CGameClassAllocatorUi(0x28));
+    return __ct__24CLanguageLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x28));
 }
 }
 
 extern "C" {
 // 0x80060984 (40 bytes): fn_80060984
 void* fn_80060984() {
-    return fn_800613C0(__nw__19CGameClassAllocatorUi(0x24));
+    return __ct__21CLevelLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x24));
 }
 }
 
@@ -556,12 +556,12 @@ int IsTrue__25CActorModeLinkConditionalCFR6CActorP6CActorP6CActor(const Animatio
         switch (self->test) {
         case 0: {
             const char* name = self->name.data;
-            result = SameText(fn_800D4518(target), name);
+            result = SameText(ModeName__6CActorCFv(target), name);
             break;
         }
         case 1: {
             const char* name = self->name.data;
-            result = !SameText(fn_800D4518(target), name);
+            result = !SameText(ModeName__6CActorCFv(target), name);
             break;
         }
         }
@@ -571,8 +571,8 @@ int IsTrue__25CActorModeLinkConditionalCFR6CActorP6CActorP6CActor(const Animatio
 }
 
 extern "C" {
-// 0x80060AF4 (76 bytes): fn_80060AF4
-void* fn_80060AF4(void* memory) {
+// 0x80060AF4 (76 bytes): __ct__27CActorGroundLinkConditionalFv
+void* __ct__27CActorGroundLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
     *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8E68;
@@ -584,8 +584,8 @@ void* fn_80060AF4(void* memory) {
 }
 
 extern "C" {
-// 0x80060B40 (104 bytes): fn_80060B40
-int fn_80060B40(void* self, void* parser) {
+// 0x80060B40 (104 bytes): ParseProperty__27CActorGroundLinkConditionalFR15CTextFileParser
+int ParseProperty__27CActorGroundLinkConditionalFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025CFA8) != 0) {
         result = 1;
@@ -597,13 +597,13 @@ int fn_80060B40(void* self, void* parser) {
 }
 
 extern "C" {
-// 0x80060BA8 (240 bytes): fn_80060BA8
+// 0x80060BA8 (240 bytes): IsTrue__27CActorGroundLinkConditionalCFR6CActorP6CActorP6CActor
 struct StateConditional {
     char unknown00[0x1C];
     MaterialFilter states;          // 0x1C
 };
 
-int fn_80060BA8(const StateConditional* self, CActor* target) {
+int IsTrue__27CActorGroundLinkConditionalCFR6CActorP6CActorP6CActor(const StateConditional* self, CActor* target) {
     int result = CLinkConditional_IsTrue(self, target);
     if (result) {
         const CauseTarget* actor = reinterpret_cast<const CauseTarget*>(target);
@@ -629,8 +629,8 @@ int fn_80060BA8(const StateConditional* self, CActor* target) {
 }
 
 extern "C" {
-// 0x80060C98 (88 bytes): fn_80060C98
-void* fn_80060C98(void* memory) {
+// 0x80060C98 (88 bytes): __ct__28CActorChannelLinkConditionalFv
+void* __ct__28CActorChannelLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
     float defaultValue1 = 0.0f;
@@ -644,8 +644,8 @@ void* fn_80060C98(void* memory) {
 }
 
 extern "C" {
-// 0x80060CF0 (104 bytes): fn_80060CF0
-int fn_80060CF0(void* self, void* parser) {
+// 0x80060CF0 (104 bytes): ParseProperty__28CActorChannelLinkConditionalFR15CTextFileParser
+int ParseProperty__28CActorChannelLinkConditionalFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025CFF4) != 0) {
         result = 1;
@@ -657,8 +657,8 @@ int fn_80060CF0(void* self, void* parser) {
 }
 
 extern "C" {
-// 0x80060D58 (84 bytes): fn_80060D58
-void* fn_80060D58(void* memory) {
+// 0x80060D58 (84 bytes): __ct__28CActorCounterLinkConditionalFv
+void* __ct__28CActorCounterLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
     *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8E18;
@@ -671,8 +671,8 @@ void* fn_80060D58(void* memory) {
 }
 
 extern "C" {
-// 0x80060DAC (104 bytes): fn_80060DAC
-int fn_80060DAC(void* self, void* parser) {
+// 0x80060DAC (104 bytes): ParseProperty__28CActorCounterLinkConditionalFR15CTextFileParser
+int ParseProperty__28CActorCounterLinkConditionalFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D048) != 0) {
         result = 1;
@@ -712,8 +712,8 @@ int ParseProperty__23CHistoryLinkConditionalFR15CTextFileParser(char* self, char
 }
 
 extern "C" {
-// 0x80060EF8 (84 bytes): fn_80060EF8
-void* fn_80060EF8(void* memory) {
+// 0x80060EF8 (84 bytes): __ct__26CCalculatorLinkConditionalFv
+void* __ct__26CCalculatorLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
     *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8DA0;
@@ -726,8 +726,8 @@ void* fn_80060EF8(void* memory) {
 }
 
 extern "C" {
-// 0x80060F4C (104 bytes): fn_80060F4C
-int fn_80060F4C(void* self, void* parser) {
+// 0x80060F4C (104 bytes): ParseProperty__26CCalculatorLinkConditionalFR15CTextFileParser
+int ParseProperty__26CCalculatorLinkConditionalFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D1BC) != 0) {
         result = 1;
@@ -739,8 +739,8 @@ int fn_80060F4C(void* self, void* parser) {
 }
 
 extern "C" {
-// 0x80060FB4 (88 bytes): fn_80060FB4
-void* fn_80060FB4(void* memory) {
+// 0x80060FB4 (88 bytes): __ct__28CSpecialValueLinkConditionalFv
+void* __ct__28CSpecialValueLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
     float defaultValue1 = 0.0f;
@@ -754,8 +754,8 @@ void* fn_80060FB4(void* memory) {
 }
 
 extern "C" {
-// 0x8006100C (104 bytes): fn_8006100C
-int fn_8006100C(void* self, void* parser) {
+// 0x8006100C (104 bytes): ParseProperty__28CSpecialValueLinkConditionalFR15CTextFileParser
+int ParseProperty__28CSpecialValueLinkConditionalFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D210) != 0) {
         result = 1;
@@ -767,8 +767,8 @@ int fn_8006100C(void* self, void* parser) {
 }
 
 extern "C" {
-// 0x80061074 (72 bytes): fn_80061074
-void* fn_80061074(void* memory) {
+// 0x80061074 (72 bytes): __ct__26CControllerLinkConditionalFv
+void* __ct__26CControllerLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
     *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8D50;
@@ -779,8 +779,8 @@ void* fn_80061074(void* memory) {
 }
 
 extern "C" {
-// 0x800610BC (104 bytes): fn_800610BC
-int fn_800610BC(void* self, void* parser) {
+// 0x800610BC (104 bytes): ParseProperty__26CControllerLinkConditionalFR15CTextFileParser
+int ParseProperty__26CControllerLinkConditionalFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D270) != 0) {
         result = 1;
@@ -792,8 +792,8 @@ int fn_800610BC(void* self, void* parser) {
 }
 
 extern "C" {
-// 0x80061124 (76 bytes): fn_80061124
-void* fn_80061124(void* memory) {
+// 0x80061124 (76 bytes): __ct__25CTimeOfDayLinkConditionalFv
+void* __ct__25CTimeOfDayLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
     *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8D28;
@@ -805,8 +805,8 @@ void* fn_80061124(void* memory) {
 }
 
 extern "C" {
-// 0x80061170 (80 bytes): fn_80061170
-void* fn_80061170(void* memory) {
+// 0x80061170 (80 bytes): __ct__24CLanguageLinkConditionalFv
+void* __ct__24CLanguageLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
     *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8D00;
@@ -818,8 +818,8 @@ void* fn_80061170(void* memory) {
 }
 
 extern "C" {
-// 0x800611C0 (104 bytes): fn_800611C0
-int fn_800611C0(void* self, void* parser) {
+// 0x800611C0 (104 bytes): ParseProperty__24CLanguageLinkConditionalFR15CTextFileParser
+int ParseProperty__24CLanguageLinkConditionalFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D338) != 0) {
         result = 1;
@@ -831,7 +831,7 @@ int fn_800611C0(void* self, void* parser) {
 }
 
 extern "C" {
-// 0x80061228 (228 bytes): fn_80061228
+// 0x80061228 (228 bytes): IsTrue__24CLanguageLinkConditionalCFR6CActorP6CActorP6CActor
 struct PlatformConditional {
     char unknown00[0x1C];
     int test;                       // 0x1C
@@ -849,7 +849,7 @@ static inline int CurrentVideoMode() {
     return mode;
 }
 
-int fn_80061228(const PlatformConditional* self, CActor* target) {
+int IsTrue__24CLanguageLinkConditionalCFR6CActorP6CActorP6CActor(const PlatformConditional* self, CActor* target) {
     int result = CLinkConditional_IsTrue(self, target);
     if (result) {
         unsigned int modes = self->modes;
@@ -874,8 +874,8 @@ int fn_80061228(const PlatformConditional* self, CActor* target) {
 }
 
 extern "C" {
-// 0x8006130C (76 bytes): fn_8006130C
-void* fn_8006130C(void* memory) {
+// 0x8006130C (76 bytes): __ct__29CInstanceValueLinkConditionalFv
+void* __ct__29CInstanceValueLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
     *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8DF0;
@@ -887,8 +887,8 @@ void* fn_8006130C(void* memory) {
 }
 
 extern "C" {
-// 0x80061358 (104 bytes): fn_80061358
-int fn_80061358(void* self, void* parser) {
+// 0x80061358 (104 bytes): ParseProperty__29CInstanceValueLinkConditionalFR15CTextFileParser
+int ParseProperty__29CInstanceValueLinkConditionalFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D378) != 0) {
         result = 1;
@@ -900,8 +900,8 @@ int fn_80061358(void* self, void* parser) {
 }
 
 extern "C" {
-// 0x800613C0 (80 bytes): fn_800613C0
-void* fn_800613C0(void* memory) {
+// 0x800613C0 (80 bytes): __ct__21CLevelLinkConditionalFv
+void* __ct__21CLevelLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
     char* emptyName1 = m_EmptyData__Q25x_std6string;
@@ -913,8 +913,8 @@ void* fn_800613C0(void* memory) {
 }
 
 extern "C" {
-// 0x80061410 (168 bytes): fn_80061410
-int fn_80061410(LevelConditional* self, CTextFileParser* parser) {
+// 0x80061410 (168 bytes): ParseProperty__21CLevelLinkConditionalFR15CTextFileParser
+int ParseProperty__21CLevelLinkConditionalFR15CTextFileParser(LevelConditional* self, CTextFileParser* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D3BC)) {
         result = 1;

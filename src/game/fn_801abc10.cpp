@@ -11,8 +11,8 @@ void fn_80115C74(void *self, void *arg);
 void fn_801ABAA0(void *self);
 int FollowBehavior__13CJinxedCameraCFv(void *cam);
 void *__opP6CActor__Ct8safe_ptr1Z6CActor(void *sp);
-int fn_800D2424(void *act);
-void *fn_800D24B4(void *act);
+int JoystickIsActive__6CActorCFv(void *act);
+void *LastJoystickId__6CActorCFv(void *act);
 void fn_80253ECC(void *self, float dt, void *target);
 void AdvanceFirstPerson__13CJinxedCameraFf(void *self, float dt);
 void Update__18CThirdPersonCameraFf(void *self, float dt);
@@ -54,7 +54,7 @@ void Update__13CJinxedCameraFf(char *self, float dt)
       if ((*((int *) (act + 552))) != 0)
       {
         new_var2 = act;
-        if (fn_800D2424(new_var2) != 0)
+        if (JoystickIsActive__6CActorCFv(new_var2) != 0)
         {
           active = 1;
         }
@@ -63,7 +63,7 @@ void Update__13CJinxedCameraFf(char *self, float dt)
       {
         void *act2 = __opP6CActor__Ct8safe_ptr1Z6CActor(self + 1784);
         char *p1892 = self + 1892;
-        fr.pair.b = fn_800D24B4(act2);
+        fr.pair.b = LastJoystickId__6CActorCFv(act2);
         *((struct Pair *) (p1892 + 36)) = fr.pair;
         fn_80253ECC(p1892, dt, self);
       }

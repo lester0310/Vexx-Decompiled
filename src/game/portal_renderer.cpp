@@ -21,7 +21,7 @@ void fn_801F6E0C(void* actor) {
 int fn_801F6F68(PortalRenderer* self, SceneActor* camera) {
     self->active = 0;
     if (GetFrameStore()->isColorValid == 1) return 1;
-    if (fn_800E7B78(self->manager) || self->portals->size() == 0) return 1;
+    if (GetWorldDepth__14CPortalManagerFv(self->manager) || self->portals->size() == 0) return 1;
     SortObjects objects = EmptyAllocator();
     fn_80243FC8(&objects, self->portals->last - self->portals->first);
     int i;
@@ -37,7 +37,7 @@ int fn_801F6F68(PortalRenderer* self, SceneActor* camera) {
     }
     fn_800E6FFC(self, objects);
     int numOpen = 0;
-    fn_800E7B84(self->manager);
+    IncrementWorldDepth__14CPortalManagerFv(self->manager);
     for (i = objects.size(); i != 0; i--) {
         SceneActor* portal = (*self->portals)[objects[i - 1].portal];
         if (fn_800E75C4(portal)) {
@@ -56,21 +56,21 @@ int fn_801F6F68(PortalRenderer* self, SceneActor* camera) {
             if (!fn_800E7664(portal)) numOpen++;
             if (fn_800E3998(portal, camera) == 1) {
                 if (!fn_800E7664(portal)) {
-                    fn_800E3468(portal, camera, fn_800E7B78(self->manager));
-                    fn_800E35E8(portal, camera, fn_800E7B78(self->manager));
+                    fn_800E3468(portal, camera, GetWorldDepth__14CPortalManagerFv(self->manager));
+                    fn_800E35E8(portal, camera, GetWorldDepth__14CPortalManagerFv(self->manager));
                 }
-                portal->RenderPass(camera, fn_800E7B78(self->manager));
+                portal->RenderPass(camera, GetWorldDepth__14CPortalManagerFv(self->manager));
                 if (!fn_800E7664(portal)) {
                     portal->Slot105();
                     RenderCrossPortalActors__14CPortalManagerFv(self->manager);
                     portal->Slot106();
-                    fn_800E7464(portal, camera, fn_800E7B78(self->manager));
+                    fn_800E7464(portal, camera, GetWorldDepth__14CPortalManagerFv(self->manager));
                     self->active = portal;
                 }
             }
         }
     }
-    fn_800E7B98(self->manager);
+    DecrementWorldDepth__14CPortalManagerFv(self->manager);
     fn_80244404(&objects);
     return 0;
 }
@@ -119,11 +119,11 @@ void fn_801F76AC(Argument0_fn_801F76AC* argument0, int argument1) {
 
 int fn_801F76FC(Argument0_fn_801F76FC* argument0, int argument1) {
     int value18 = argument0->field12;
-    if (fn_800E7B78(value18) == 0) {
+    if (GetWorldDepth__14CPortalManagerFv(value18) == 0) {
         int value28 = argument0->field140;
         if (value28 != 0) {
             int value34 = argument0->field12;
-            fn_800E73B8(value28, argument1, fn_800E7B78(value34));
+            fn_800E73B8(value28, argument1, GetWorldDepth__14CPortalManagerFv(value34));
         }
     }
     return 0;
@@ -135,11 +135,11 @@ int fn_801F7760() {
 
 int fn_801F7768(Argument0_fn_801F7768* argument0, int argument1) {
     int value18 = argument0->field12;
-    if (fn_800E7B78(value18) == 0) {
+    if (GetWorldDepth__14CPortalManagerFv(value18) == 0) {
         Argument0_fn_801F7768_140* value28 = argument0->field140;
         if (value28 != 0) {
             int value34 = argument0->field12;
-            fn_800E7514(value28, argument1, fn_800E7B78(value34));
+            fn_800E7514(value28, argument1, GetWorldDepth__14CPortalManagerFv(value34));
             argument0->field140->Slot105();
             RenderCrossPortalActors__14CPortalManagerFv(argument0->field12);
             argument0->field140->Slot106();

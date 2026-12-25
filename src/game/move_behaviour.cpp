@@ -6,7 +6,7 @@
 
 extern "C" {
 float x_1oversqrt__Ff(float);
-void fn_800D12E8(CActor* self, const vector3& position); // moves without a change of the height
+void SetMovementTowards__6CActorFRC7vector3(CActor* self, const vector3& position); // moves without a change of the height
 const vector3& fn_800D22FC(const CActor* self);          // velocity
 }
 
@@ -255,7 +255,7 @@ void CMoveBehaviour::Update(float dt) {
                 next = isDone ? m_point : m_start + m_speeds * m_time;
             }
             if (m_info.m_flags & 1)
-                fn_800D12E8(m_who.operator->(), next);
+                SetMovementTowards__6CActorFRC7vector3(m_who.operator->(), next);
             else
                 m_who->SetPosition(next);
             break;
@@ -281,7 +281,7 @@ void CMoveBehaviour::Update(float dt) {
                 next = m_who->Position() + step * dt * (1.0f / (dt + time));
             }
             if (m_info.m_flags & 1)
-                fn_800D12E8(m_who.operator->(), next);
+                SetMovementTowards__6CActorFRC7vector3(m_who.operator->(), next);
             else
                 m_who->SetPosition(next);
             break;
@@ -314,7 +314,7 @@ void CMoveBehaviour::Update(float dt) {
                 }
             }
             if (isDone) {
-                fn_800D12E8(m_who.operator->(), m_point);
+                SetMovementTowards__6CActorFRC7vector3(m_who.operator->(), m_point);
                 velocity.SetAll(0.0f);
             }
             break;

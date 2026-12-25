@@ -28,12 +28,12 @@ public:
         CPathNode** m_last;  // 8
     };
 
-    int GetCount() const __asm__("fn_800791A8");
+    int GetCount() const __asm__("GetCount__9CBasePathCFv");
     int GetType() const __asm__("GetType__9CBasePathCFv");
     CPathNode* GetPoint(int number) const __asm__("GetPoint__9CBasePathCFi");
     int IsReturning(float time) const __asm__("IsReturning__9CBasePathCFf");
-    int ClosestNodeIndex(const vector3& position) const __asm__("fn_800791D8");
-    void NormalizeByDistance() __asm__("fn_80078B3C");
+    int ClosestNodeIndex(const vector3& position) const __asm__("ClosestNodeIndex__9CBasePathCFRC7vector3");
+    void NormalizeByDistance() __asm__("NormalizeByDistance__9CBasePathFv");
     void Unitize() __asm__("Unitize__9CBasePathFv");
     vector3 UnitTangent(float time) const __asm__("UnitTangent__9CBasePathCFf");
     // Returns the last node before the time.

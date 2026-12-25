@@ -8,7 +8,7 @@ struct Vec3 {
 };
 extern "C" {
 void SetPosition__6CActorFRC7vector3(void* self, const Vec3* pos);
-void* fn_800D2ACC(void* self);
+void* Mesh__6CActorFv(void* self);
 void fn_80170598(void* self) {
     char* s = (char*)self;
     char* p = *(char**)(s + 0xa90);
@@ -27,7 +27,7 @@ void fn_80170598(void* self) {
         SetPosition__6CActorFRC7vector3(s, &v);
         *last = *(Vec3*)(*(char**)(s + 0xa90) + 0x48);
     }
-    char* r = (char*)fn_800D2ACC(s);
+    char* r = (char*)Mesh__6CActorFv(s);
     void* vt = *(void**)(r + 0x58);
     int (*fn)(void*) = (int (*)(void*))(*(void**)((char*)vt + 0x104));
     if (fn(r + *(short*)((char*)vt + 0x100)) != 0) {

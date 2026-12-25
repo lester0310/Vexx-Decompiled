@@ -92,7 +92,7 @@ checkEnd:
 extern "C" {
 // 0x80052E34 (92 bytes): UnloadActorResources__FP6CActor
 void UnloadActorResources__FP6CActor(FragmentHierarchyNode* node) {
-    fn_800D26A0(node);
+    UnloadGeometry__6CActorFv(node);
     node = node->GetFirstChild();
     if (node != 0) do { UnloadActorResources__FP6CActor(node); node = node->next; } while (node != 0);
 }

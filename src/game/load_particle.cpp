@@ -311,10 +311,10 @@ struct CEffect {
 
 struct CEffectSys {
     CPartDef* FindPartDef(CStringHash name) __asm__("FindPartDef__10CEffectSysF11CStringHash");
-    CEmitDef* FindEmitDef(CStringHash name) __asm__("fn_80086FF8");
+    CEmitDef* FindEmitDef(CStringHash name) __asm__("FindEmitDef__10CEffectSysF11CStringHash");
     CEffect* FindEffect(CStringHash name) __asm__("FindEffect__10CEffectSysF11CStringHash");
     int AddPartDef(CPartDef* definition) __asm__("__dt__17CActorModeDetails");
-    int AddEmitDef(const CEmitDef& definition) __asm__("fn_8008685C");
+    int AddEmitDef(const CEmitDef& definition) __asm__("AddEmitDef__10CEffectSysFRC8CEmitDef");
     int AddEffect(const CEffect& effect) __asm__("AddEffect__10CEffectSysFRC7CEffect");
     int AddSimpleEffect(const x_std::string& name, CPartDef* partDef, CEmitDef* emitDef, Matrix4* matrix, Vector3* scale, Vector3* rotate,
         Vector3* translate) __asm__("AddSimpleEffect__10CEffectSysFRCQ25x_std6stringP8CPartDefP8CEmitDefP7matrix4P7vector3P7vector3P7vector3");

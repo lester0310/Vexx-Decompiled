@@ -352,7 +352,7 @@ void __ct__19CMachinePartFormulaFv(AttachOptions*);
 void ConnectMachineParts__18CMachineConnectionFR6CActorR6CActoriiQ218CMachineConnection14ConnectionTypeRC19CMachinePartFormula(CActor*, CActor*, int sourceHotPoint, int targetHotPoint, int mode, const AttachOptions*);
 CActor* DrivingMachinePart__6CActorCFv(CActor*);                                            // the parent
 int RemoveDrivenMachinePart__6CActorFP6CActor(CActor* parent, CActor*);
-void fn_800CD5C8(CActor*, int);
+void SetDrivingMachinePart__6CActorFP6CActor(CActor*, int);
 
 void CLinkEventToAttach_Apply(const CAttachLinkEvent* self, CActor*, CActor* source, CActor* target) {
     switch (self->action) {
@@ -396,7 +396,7 @@ void CLinkEventToAttach_Apply(const CAttachLinkEvent* self, CActor*, CActor* sou
         if (target) {
             CActor* parent = DrivingMachinePart__6CActorCFv(target);
             if (parent && RemoveDrivenMachinePart__6CActorFP6CActor(parent, target))
-                fn_800CD5C8(target, 0);
+                SetDrivingMachinePart__6CActorFP6CActor(target, 0);
         }
         break;
     case 2:
@@ -1065,7 +1065,7 @@ struct CShakeLinkEvent : CLinkEvent {
 extern int lbl_802A4AB4;
 void ActivateRumble__6CLevelFffffRC7vector3(CLevel*, const LinkVector3& center, float seconds, float magnitude, float edgeMagnitude, float radius);
 void fn_80051CC4(CLevel*, int player, float seconds, float magnitude);
-void fn_800D0B50(CActor*, float seconds, float magnitude);
+void ActivateRumble__6CActorFff(CActor*, float seconds, float magnitude);
 
 // The rumble event for a particle
 void Apply__18CLinkEventToRumbleCFP9CParticle(const CShakeLinkEvent* self, CParticle* particle) {
@@ -1079,7 +1079,7 @@ void Apply__18CLinkEventToRumbleCFP9CParticle(const CShakeLinkEvent* self, CPart
     case 1: {
         CActor* player = reinterpret_cast<const ParticleWorld*>(particle->container)->player;
         if (player)
-            fn_800D0B50(player, self->seconds, self->magnitude);
+            ActivateRumble__6CActorFff(player, self->seconds, self->magnitude);
         break;
     }
     case 2: {
@@ -1110,9 +1110,9 @@ struct ControllerGame {
 };
 void CGameControllers_EnableAllRumbles(void*);
 void CGameControllers_DisableAllRumbles(void*);
-void fn_80044980(void*);
-void fn_800448D8(void*);
-void fn_8004492C(void*);
+void KillAllRumbles__16CGameControllersFv(void*);
+void PauseAllRumbles__16CGameControllersFv(void*);
+void ResumeAllRumbles__16CGameControllersFv(void*);
 
 static inline void* Controllers() { return reinterpret_cast<ControllerGame*>(_g_Game)->controllers; }
 
@@ -1128,15 +1128,15 @@ void CLinkEventToActivateRumbles_Apply(const CRumbleLinkEvent* self, CActor*, CA
         break;
     case 2:
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Rumbles Killed");
-        fn_80044980(Controllers());
+        KillAllRumbles__16CGameControllersFv(Controllers());
         break;
     case 3:
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Rumbles Paused");
-        fn_800448D8(Controllers());
+        PauseAllRumbles__16CGameControllersFv(Controllers());
         break;
     case 4:
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Rumbles Resumed");
-        fn_8004492C(Controllers());
+        ResumeAllRumbles__16CGameControllersFv(Controllers());
         break;
     }
 }
@@ -1166,11 +1166,11 @@ struct CDamageLinkEvent : CLinkEvent {
     int types;                      // 0x40
     LinkString hotPointName;        // 0x44
 };
-void fn_8004EDAC(CLevel*, CActor* source, const float* radius, const float* damage, const float* edgeMultiplier, const float* edgeDamage,
+void DamageActorsWithinRadiusOfActor__6CLevelFPC6CActorRCfRCfRCfRCiiiiiPC6CActor(CLevel*, CActor* source, const float* radius, const float* damage, const float* edgeMultiplier, const float* edgeDamage,
                  int notSource, int notTarget, int hotPoint, int types, CActor* only);
-void fn_8004F024(CLevel*, CParticle* source, const float* radius, const float* damage, const float* edgeMultiplier, const float* edgeDamage,
+void DamageActorsWithinRadiusOfParticle__6CLevelFPC9CParticleRCfRCfRCfRCiiiiPC6CActor(CLevel*, CParticle* source, const float* radius, const float* damage, const float* edgeMultiplier, const float* edgeDamage,
                  int notSource, int notTarget, int types, CActor* only);
-void fn_8005191C(CLevel*, CActor* source, const float* damage, const float* edgeDamage, int notSource, int notTarget, int types,
+void DamageActors__6CLevelFPC6CActorRCfRCiiiiPC6CActor(CLevel*, CActor* source, const float* damage, const float* edgeDamage, int notSource, int notTarget, int types,
                  CActor* only);
 
 static inline bool CanBeDamaged(const CActor* actor) { return (actor->state & 0x2000) == 0; }
@@ -1231,12 +1231,12 @@ void Apply__18CLinkEventToDamageCFP6CActorP6CActorP6CActor(const CDamageLinkEven
                                             CActor_IdText(target));
             }
             int hotPoint = index == -1 ? self->hotPoint : index;
-            fn_8004EDAC(level, attacker, &self->radius, &self->damage, &self->edgeMultiplier, &self->edgeDamage, self->who != 1,
+            DamageActorsWithinRadiusOfActor__6CLevelFPC6CActorRCfRCfRCfRCiiiiiPC6CActor(level, attacker, &self->radius, &self->damage, &self->edgeMultiplier, &self->edgeDamage, self->who != 1,
                         self->who != 0, hotPoint, self->types, only);
             if (lbl_8030A908.IsOn())
                 LinkColorValue color(255, 255, 255, 255);
         } else {
-            fn_8005191C(level, attacker, &self->damage, &self->edgeDamage, self->who != 1, self->who != 0, self->types, only);
+            DamageActors__6CLevelFPC6CActorRCfRCiiiiPC6CActor(level, attacker, &self->damage, &self->edgeDamage, self->who != 1, self->who != 0, self->types, only);
             if (lbl_8030A908.IsOn())
                 LinkColorValue color(255, 255, 255, 255);
         }
@@ -1290,14 +1290,14 @@ void Apply__18CLinkEventToDamageCFP9CParticle(const CDamageLinkEvent* self, CPar
         if (self->who == 0)
             only = owner;
         if (self->radius > 0.0f) {
-            fn_8004F024(level, particle, &self->radius, &self->damage, &self->edgeMultiplier, &self->edgeDamage, self->who != 1,
+            DamageActorsWithinRadiusOfParticle__6CLevelFPC9CParticleRCfRCfRCfRCiiiiPC6CActor(level, particle, &self->radius, &self->damage, &self->edgeMultiplier, &self->edgeDamage, self->who != 1,
                         self->who != 0, self->types, only);
             if (lbl_8030A908.IsOn()) {
                 LinkVector3 center = particle->Position();
                 LinkColorValue color(255, 255, 255, 255);
             }
         } else {
-            fn_8005191C(level, owner, &self->damage, &self->edgeDamage, self->who != 1, self->who != 0, self->types, only);
+            DamageActors__6CLevelFPC6CActorRCfRCiiiiPC6CActor(level, owner, &self->damage, &self->edgeDamage, self->who != 1, self->who != 0, self->types, only);
             if (lbl_8030A908.IsOn()) {
                 LinkVector3 center = particle->Position();
                 LinkColorValue color(255, 255, 255, 255);
@@ -1665,7 +1665,7 @@ struct ActorTreeIterator {
     CActor* actor;
 };
 ActorTreeIterator FirstActorByName__10CActorTreeCFPCc(void* actors, const char* name, ...);
-void fn_80052204(CLevel*, int which, CActor*);
+void SetFingeredActor__6CLevelFiP6CActor(CLevel*, int which, CActor*);
 
 // Fingers an actor, also one of another level.
 void Apply__18CLinkEventToFingerCFP6CActorP6CActorP6CActor(const CFingerLinkEvent* self, CActor*, CActor* source, CActor* target) {
@@ -1701,7 +1701,7 @@ void Apply__18CLinkEventToFingerCFP6CActorP6CActorP6CActor(const CFingerLinkEven
     case 3:
     case 4:
     case 5:
-        fn_80052204(level, self->action, target);
+        SetFingeredActor__6CLevelFiP6CActor(level, self->action, target);
         break;
     }
 }
@@ -1733,7 +1733,7 @@ struct CPathLinkEvent : CLinkEvent {
     int node;                       // 0x30: -1 for the last one
     LinkString path;                // 0x34
 };
-void* fn_80079078(void* paths, const char* name);
+void* PathWithName__6CPathsCFPCc(void* paths, const char* name);
 
 // The path event
 void Apply__22CLinkEventToChangePathCFP6CActorP6CActorP6CActor(const CPathLinkEvent* self, CActor*, CActor*, CActor* target) {
@@ -1753,7 +1753,7 @@ void Apply__22CLinkEventToChangePathCFP6CActorP6CActorP6CActor(const CPathLinkEv
             target->SetPathPoints(follower->path);
             follower->Attach(target);
         } else {
-            void* path = fn_80079078(target->level->paths, self->path.data);
+            void* path = PathWithName__6CPathsCFPCc(target->level->paths, self->path.data);
             if (!path)
                 LogWarning__5CGameFPCce(_g_Game, "Change to path '%s': path not found", self->path.data);
             else
@@ -2008,7 +2008,7 @@ struct CPortalLinkEvent : CLinkEvent {
     unsigned int actions;           // 0x2C
 };
 class CPortal;
-void fn_800E7BF4(void* portals, CActor*);
+void AddCrossPortalActor__14CPortalManagerFP6CActor(void* portals, CActor*);
 void RemoveCrossPortalActor__14CPortalManagerFP6CActor(void* portals, CActor*);
 void fn_800E6308(CPortal*, CActor*, float);
 void fn_800E77EC(CPortal*, CActor*);
@@ -2021,7 +2021,7 @@ static inline CPortal* AsPortal(CActor* actor) {
 void Apply__16CPortalLinkEventCFP6CActorP6CActorP6CActor(const CPortalLinkEvent* self, CActor* actor, CActor*, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Portal");
     if (self->actions & 1)
-        fn_800E7BF4(actor->level->portals, actor);
+        AddCrossPortalActor__14CPortalManagerFP6CActor(actor->level->portals, actor);
     else if (self->actions & 2)
         RemoveCrossPortalActor__14CPortalManagerFP6CActor(actor->level->portals, actor);
     if (self->actions & 4) {
@@ -2086,18 +2086,18 @@ void PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(CGame*, const LevelCre
 void fn_800442AC(CGame*, const char* level);
 void fn_80044330(CGame*);
 void fn_800440C4(CGame*);
-void fn_80043FEC(CGame*, const char* level, int saves, int alone);
-void fn_80043418(CGame*);
+void PushPendingLevel__5CGameFPCcii(CGame*, const char* level, int saves, int alone);
+void PopLevels__5CGameFv(CGame*);
 void CGame_PopLevel(CGame*);
-void fn_800427FC(CGame*, int);
-void fn_80050998(CLevel*, const char* level);
-void fn_80040440(CGame*, const char* level, int, int, CActor*, unsigned int type);
+void UsePendingLevel__5CGameFi(CGame*, int);
+void AddChild__6CLevelFPCc(CLevel*, const char* level);
+void PrepareStandbyLevel__5CGameFPCciiP6CActor(CGame*, const char* level, int, int, CActor*, unsigned int type);
 void DeleteStandbyLevel__5CGameFPCc(CGame*, const char* level);
 void DeleteStandbyLevels__5CGameFUiUi(CGame*, int type, int subtype);
-void fn_800405DC(CGame*, const char* level);
+void MoveLevelToStandby__5CGameFPCc(CGame*, const char* level);
 void MoveLevelsToStandby__5CGameFUiUi(CGame*, int type, int subtype);
-void fn_80042EAC(CGame*, const char* level);
-void fn_800434BC(CGame*, CLevel* except);
+void CancelLevelLoad__5CGameFPCc(CGame*, const char* level);
+void RemoveLevelsExcept__5CGameFP6CLevel(CGame*, CLevel* except);
 void CLevel_SetDead(CLevel*, int);
 void SetAllowsOthersToUpdate__6CLevelFi(CLevel*, int);
 void CLevel_SetPendingReload(CLevel*, int);
@@ -2129,27 +2129,27 @@ void Apply__23CLinkEventToChangeLevelCFP6CActorP6CActorP6CActor(const CLevelLink
         NarrateLink__5CGameFP6CActorPCce(game, target, "Level: clear stack");
     }
     if (self->actions & 4) {
-        fn_80043FEC(game, current->fileName, saves, alone);
+        PushPendingLevel__5CGameFPCcii(game, current->fileName, saves, alone);
         NarrateLink__5CGameFP6CActorPCce(game, target, "Level: push current");
     }
     if (self->actions & 2) {
         if (self->level.IsEmpty()) {
-            fn_80043FEC(game, current->fileName, saves, alone);
+            PushPendingLevel__5CGameFPCcii(game, current->fileName, saves, alone);
             NarrateLink__5CGameFP6CActorPCce(game, target, "Level: push %s", current->fileName);
         } else {
             const char* name = LevelName(self->level.data);
-            fn_80043FEC(game, name, saves, alone);
+            PushPendingLevel__5CGameFPCcii(game, name, saves, alone);
             NarrateLink__5CGameFP6CActorPCce(game, target, "Level: push %s", name);
         }
     }
     if (self->actions & 0x81) {
         if (self->actions & 0x80)
-            fn_80043418(game);
+            PopLevels__5CGameFv(game);
         else
             CGame_PopLevel(game);
         if (self->level.IsEmpty()) {
             NarrateLink__5CGameFP6CActorPCce(game, target, "Level: change pending");
-            fn_800427FC(game, option200);
+            UsePendingLevel__5CGameFi(game, option200);
         } else {
             const char* name = LevelName(self->level.data);
             NarrateLink__5CGameFP6CActorPCce(game, target, "Level: change %s", name);
@@ -2167,7 +2167,7 @@ void Apply__23CLinkEventToChangeLevelCFP6CActorP6CActorP6CActor(const CLevelLink
     if (self->actions & 0x10) {
         if (self->level.IsEmpty()) {
             NarrateLink__5CGameFP6CActorPCce(game, target, "Level: run empty");
-            fn_800427FC(game, option200);
+            UsePendingLevel__5CGameFi(game, option200);
         } else {
             const char* name = LevelName(self->level.data);
             NarrateLink__5CGameFP6CActorPCce(game, target, "Level: run %s", name);
@@ -2189,7 +2189,7 @@ void Apply__23CLinkEventToChangeLevelCFP6CActorP6CActorP6CActor(const CLevelLink
     if ((self->actions & 0x20) && !self->level.IsEmpty()) {
         const char* name = LevelName(self->level.data);
         NarrateLink__5CGameFP6CActorPCce(game, target, "Level: add hud %s", name);
-        fn_80050998(current, name);
+        AddChild__6CLevelFPCc(current, name);
     }
     if (self->actions & 0x100) {
         const char* name = LevelName(self->level.data);
@@ -2222,7 +2222,7 @@ void Apply__23CLinkEventToChangeLevelCFP6CActorP6CActorP6CActor(const CLevelLink
         const char* name = LevelName(self->level.data);
         NarrateLink__5CGameFP6CActorPCce(game, target, "Level: load stand-by %s", name);
         if (*name)
-            fn_80040440(game, name, (self->options & 0x1000) != 0, option200, target, target->level->type);
+            PrepareStandbyLevel__5CGameFPCciiP6CActor(game, name, (self->options & 0x1000) != 0, option200, target, target->level->type);
         else
             LogWarning__5CGameFPCce(game, "Level: load stand-by with empty name.");
     }
@@ -2242,23 +2242,23 @@ void Apply__23CLinkEventToChangeLevelCFP6CActorP6CActorP6CActor(const CLevelLink
         if (!self->level.IsEmpty()) {
             const char* name = LevelName(self->level.data);
             NarrateLink__5CGameFP6CActorPCce(game, target, "Level: move to stand-by %s", name);
-            fn_800405DC(game, name);
+            MoveLevelToStandby__5CGameFPCc(game, name);
         } else if (self->type || self->subtype) {
             NarrateLink__5CGameFP6CActorPCce(game, target, "Level: move to stand-by type=%x subtype=%x", self->type, self->subtype);
             MoveLevelsToStandby__5CGameFUiUi(game, self->type, self->subtype);
         } else {
             NarrateLink__5CGameFP6CActorPCce(game, target, "Level: move top level to stand-by");
-            fn_800405DC(game, 0);
+            MoveLevelToStandby__5CGameFPCc(game, 0);
         }
     }
     if (self->actions & 0x800) {
         const char* name = LevelName(self->level.data);
         NarrateLink__5CGameFP6CActorPCce(game, target, "Level: cancel load %s", name);
-        fn_80042EAC(game, name);
+        CancelLevelLoad__5CGameFPCc(game, name);
     }
     if (self->actions & 0x1000) {
         NarrateLink__5CGameFP6CActorPCce(game, target, "Level: delete others except current");
-        fn_800434BC(game, current);
+        RemoveLevelsExcept__5CGameFP6CLevel(game, current);
     }
     if (self->actions & 0x2000) {
         if (self->actions & ~0x2000) {
@@ -2379,27 +2379,27 @@ struct CControllerLinkEvent : CLinkEvent {
 };
 extern int lbl_802A4AB4;                                                 // the controller used last
 CActor* Player__6CLevelCFi(const CLevel*, int);
-int fn_800D2424(const CActor*);                                          // listens to one controller
-int fn_800D2454(const CActor*);                                          // listens to any controller
-int fn_800D247C(const CActor*);                                          // listens to the controllers in use
-int fn_800D24B4(const CActor*);                                          // the number of its controller, 8 for none
+int JoystickIsActive__6CActorCFv(const CActor*);                                          // listens to one controller
+int JoysticksAreActive__6CActorCFv(const CActor*);                                          // listens to any controller
+int InUseJoysticksAreActive__6CActorCFv(const CActor*);                                          // listens to the controllers in use
+int LastJoystickId__6CActorCFv(const CActor*);                                          // the number of its controller, 8 for none
 void fn_800D06F8(CActor*);                                               // listen to any controller
 void fn_800D0878(CActor*);                                               // listen to the controllers in use
 void SetJoystickNumber__6CActorFi(CActor*, int controller);                               // listen to one controller
 void ReleaseJoystick__6CActorFv(CActor*);                                               // listen to none
-void fn_800D6044(CActor*);                                               // listen to the one before
-int fn_800449D4(void* controllers);                                      // CGameControllers::FindController
+void RestoreJoystick__6CActorFv(CActor*);                                               // listen to the one before
+int FindController__16CGameControllersFUi(void* controllers);                                      // CGameControllers::FindController
 void fn_800447DC(void* controllers, int number, int use);                // CGameControllers::SetUsed
-void fn_80044814(void* controllers);                                     // CGameControllers::SetAllNotUsed
+void SetAllNotUsed__16CGameControllersFv(void* controllers);                                     // CGameControllers::SetAllNotUsed
 void SetAllUsed__16CGameControllersFv(void* controllers);                                     // CGameControllers::SetAllUsed
 void fn_80044830(void* controllers, int number, int disable);            // CGameControllers::Disable
 void fn_80044868(void* controllers, int number, int enable);             // CGameControllers::Enable
-void fn_800448A0(void* controllers);                                     // CGameControllers::EnableAll
+void EnableAll__16CGameControllersFv(void* controllers);                                     // CGameControllers::EnableAll
 void DisableAll__16CGameControllersFv(void* controllers);                                     // CGameControllers::DisableAll
 
 static inline bool UsesOneController(const CActor* actor) {
     bool uses = false;
-    if (actor->input && fn_800D2424(actor))
+    if (actor->input && JoystickIsActive__6CActorCFv(actor))
         uses = true;
     return uses;
 }
@@ -2412,10 +2412,10 @@ void Apply__28CLinkEventToChangeControllerCFP6CActorP6CActorP6CActor(const CCont
         number = self->controller;
     else if (player && UsesOneController(player))
         number = player->input->number + 1;
-    else if (player && fn_800D24B4(player) != 8)
-        number = fn_800D24B4(player) + 1;
+    else if (player && LastJoystickId__6CActorCFv(player) != 8)
+        number = LastJoystickId__6CActorCFv(player) + 1;
     else {
-        int found = fn_800449D4(game->controllers);
+        int found = FindController__16CGameControllersFUi(game->controllers);
         number = found != 8 ? found + 1 : 1;
     }
     switch (self->action) {
@@ -2434,7 +2434,7 @@ void Apply__28CLinkEventToChangeControllerCFP6CActorP6CActorP6CActor(const CCont
         break;
     case 3:
         NarrateLink__5CGameFP6CActorPCce(game, target, "Controller: restore");
-        fn_800D6044(target);
+        RestoreJoystick__6CActorFv(target);
         break;
     case 4:
         NarrateLink__5CGameFP6CActorPCce(game, target, "Controller: disable %i (-1 for all)", number);
@@ -2448,14 +2448,14 @@ void Apply__28CLinkEventToChangeControllerCFP6CActorP6CActorP6CActor(const CCont
         if (number > 0)
             fn_80044868(game->controllers, number - 1, 1);
         else if (number < 0)
-            fn_800448A0(game->controllers);
+            EnableAll__16CGameControllersFv(game->controllers);
         break;
     case 6:
         NarrateLink__5CGameFP6CActorPCce(game, target, "Controller: mark not-in-use %i (-1 for all)", number);
         if (number > 0)
             fn_800447DC(game->controllers, number - 1, 0);
         else if (number < 0)
-            fn_80044814(game->controllers);
+            SetAllNotUsed__16CGameControllersFv(game->controllers);
         break;
     case 7:
         NarrateLink__5CGameFP6CActorPCce(game, target, "Controller: mark in-use %i (-1 for all)", number);
@@ -2490,7 +2490,7 @@ void Apply__28CLinkEventToChangeControllerCFP6CActorP6CActorP6CActor(const CCont
             break;
         case 3:
             NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Controller: player restore");
-            fn_800D6044(player);
+            RestoreJoystick__6CActorFv(player);
             break;
         }
     }
@@ -2551,23 +2551,23 @@ public:
     WidgetColor color;              // 0x300
     WidgetColor shade;              // 0x304
 };
-CWidget* fn_800F24EC(CWidget*, float tolerance, int wrap, int controller); // CWidget::FindFocusAbove
-CWidget* fn_800F2770(CWidget*, float tolerance, int wrap, int controller); // CWidget::FindFocusBelow
-CWidget* fn_800F2268(CWidget*, float tolerance, int wrap, int controller); // CWidget::FindFocusLeft
-CWidget* fn_800F1FF4(CWidget*, float tolerance, int wrap, int controller); // CWidget::FindFocusRight
-const LinkInput* fn_800D5F8C(const CActor*);
-void fn_80052234(CLevel*, CActor*, int notify);                          // CLevel::SetFocus
-void fn_80052340(CLevel*, int controller, CActor*, int notify);          // CLevel::SetFocus for one controller
+CWidget* FindFocusAbove__7CWidgetCFfii(CWidget*, float tolerance, int wrap, int controller); // CWidget::FindFocusAbove
+CWidget* FindFocusBelow__7CWidgetCFfii(CWidget*, float tolerance, int wrap, int controller); // CWidget::FindFocusBelow
+CWidget* FindFocusLeft__7CWidgetCFfii(CWidget*, float tolerance, int wrap, int controller); // CWidget::FindFocusLeft
+CWidget* FindFocusRight__7CWidgetCFfii(CWidget*, float tolerance, int wrap, int controller); // CWidget::FindFocusRight
+const LinkInput* Joystick__6CActorFv(const CActor*);
+void SetFocus__6CLevelFP6CActori(CLevel*, CActor*, int notify);                          // CLevel::SetFocus
+void SetFocus__6CLevelFiP6CActori(CLevel*, int controller, CActor*, int notify);          // CLevel::SetFocus for one controller
 
 static inline bool UsesAnyController(const CActor* actor) {
     bool uses = false;
-    if (actor->input && fn_800D2454(actor))
+    if (actor->input && JoysticksAreActive__6CActorCFv(actor))
         uses = true;
     return uses;
 }
 static inline bool UsesControllersInUse(const CActor* actor) {
     bool uses = false;
-    if (actor->input && fn_800D247C(actor))
+    if (actor->input && InUseJoysticksAreActive__6CActorCFv(actor))
         uses = true;
     return uses;
 }
@@ -2602,7 +2602,7 @@ void Apply__15CFocusLinkEventCFP6CActorP6CActorP6CActor(const CFocusLinkEvent* s
             int controller;
             if (multiple) {
                 if (UsesOneController(target))
-                    controller = fn_800D5F8C(target)->unknown04 + 1;
+                    controller = Joystick__6CActorFv(target)->unknown04 + 1;
                 else
                     controller = 0;
                 if (!controller)
@@ -2611,23 +2611,23 @@ void Apply__15CFocusLinkEventCFP6CActorP6CActorP6CActor(const CFocusLinkEvent* s
                     old = __opP6CActor__Ct8safe_ptr1Z6CActor(&level->focus[controller]);
             } else {
                 if (UsesOneController(target))
-                    controller = fn_800D5F8C(target)->unknown04 + 1;
+                    controller = Joystick__6CActorFv(target)->unknown04 + 1;
                 else
                     controller = 0;
             }
             CWidget* found = 0;
             switch (self->action) {
             case 2:
-                found = fn_800F24EC(widget, self->tolerance, wrap, controller);
+                found = FindFocusAbove__7CWidgetCFfii(widget, self->tolerance, wrap, controller);
                 break;
             case 3:
-                found = fn_800F2770(widget, self->tolerance, wrap, controller);
+                found = FindFocusBelow__7CWidgetCFfii(widget, self->tolerance, wrap, controller);
                 break;
             case 4:
-                found = fn_800F2268(widget, self->tolerance, wrap, controller);
+                found = FindFocusLeft__7CWidgetCFfii(widget, self->tolerance, wrap, controller);
                 break;
             case 5:
-                found = fn_800F1FF4(widget, self->tolerance, wrap, controller);
+                found = FindFocusRight__7CWidgetCFfii(widget, self->tolerance, wrap, controller);
                 break;
             }
             if (found)
@@ -2680,9 +2680,9 @@ void Apply__15CFocusLinkEventCFP6CActorP6CActorP6CActor(const CFocusLinkEvent* s
                 fn_800D0878(focus);
         }
         if (multiple && controller)
-            fn_80052340(level, controller, focus, 1);
+            SetFocus__6CLevelFiP6CActori(level, controller, focus, 1);
         else
-            fn_80052234(level, focus, 1);
+            SetFocus__6CLevelFP6CActori(level, focus, 1);
     }
 }
 }
@@ -3111,10 +3111,10 @@ struct CStreamingVideoManager {
 
 extern CStreamingVideoManager* lbl_802A4B48;
 int Play__22CStreamingVideoManagerFPCcf(CStreamingVideoManager*, const char* name, float volume); // CStreamingVideoManager::Play
-void fn_800843C0(CStreamingVideoManager*);                                // CStreamingVideoManager::Stop
+void Stop__22CStreamingVideoManagerFv(CStreamingVideoManager*);                                // CStreamingVideoManager::Stop
 void fn_80084508(CStreamingVideoManager*);
 void fn_80084544(CStreamingVideoManager*);
-void fn_800520A0(CLevel*); // CLevel::SetHandlerForEndOfVideoStream
+void SetHandlerForEndOfVideoStream__6CLevelFv(CLevel*); // CLevel::SetHandlerForEndOfVideoStream
 
 // CVideoStreamLinkEvent::Apply
 void Apply__21CVideoStreamLinkEventCFP6CActorP6CActorP6CActor(const CVideoStreamLinkEvent* self, CActor*, CActor*, CActor* target) {
@@ -3131,7 +3131,7 @@ void Apply__21CVideoStreamLinkEventCFP6CActorP6CActorP6CActor(const CVideoStream
         } else {
             videos->stream = _g_Game->files->OpenStream(_g_Game->videoStream, self->fileName.data);
             if (Play__22CStreamingVideoManagerFPCcf(videos, self->fileName.data, volume)) {
-                fn_800520A0(target->level);
+                SetHandlerForEndOfVideoStream__6CLevelFv(target->level);
             } else {
                 LogWarning__5CGameFPCce(_g_Game, "Could not play video: %s", self->fileName.data);
             }
@@ -3139,7 +3139,7 @@ void Apply__21CVideoStreamLinkEventCFP6CActorP6CActorP6CActor(const CVideoStream
         break;
     }
     case 1:
-        fn_800843C0(videos);
+        Stop__22CStreamingVideoManagerFv(videos);
         break;
     case 2:
         fn_80084508(videos);
@@ -3260,7 +3260,7 @@ int ParseProperty__20CCalculatorLinkEventFR15CTextFileParser(CCalculatorLinkEven
 }
 
 extern "C" {
-// 0x80069C5C (176 bytes): fn_80069C5C
+// 0x80069C5C (176 bytes): __ct__16CWidgetLinkEventFv
 struct CWidgetLinkEvent : CLinkEvent {
     LinkString text;                // 0x2C
     LinkTextId textId;              // 0x30
@@ -3276,7 +3276,7 @@ struct CWidgetLinkEvent : CLinkEvent {
 extern const char lbl_802A8FD8[];
 void* __ct__7CTextIdFv(LinkTextId*);
 
-void* fn_80069C5C(CWidgetLinkEvent* self) {
+void* __ct__16CWidgetLinkEventFv(CWidgetLinkEvent* self) {
     __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A8FD8;
     self->text.data = m_EmptyData__Q25x_std6string;
@@ -3484,7 +3484,7 @@ int FormatUnit__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_v
 int fn_80085B8C(void* units, const CMemoryUnitRequest*, MemoryUnitCallback, MemoryUnitCall*);
 int fn_80085C68(void* units, const CMemoryUnitRequest*, MemoryUnitCallback, MemoryUnitCall*);
 int fn_80085D00(void* units, const CMemoryUnitRequest*, MemoryUnitCallback, MemoryUnitCall*);
-void fn_8006A67C(CMemoryUnitRequest*, MemoryUnitCall*);
+void MemoryUnitCallback__20CMemoryUnitLinkEventFR15CMemoryUnitDataPCv(CMemoryUnitRequest*, MemoryUnitCall*);
 
 void Apply__20CMemoryUnitLinkEventCFP6CActorP6CActorP6CActor(const CMemoryUnitLinkEvent* self, CActor*, CActor*, CActor* target) {
     if (reinterpret_cast<const LinkMemoryUnits*>(_g_Game->memoryUnits)->isReady) {
@@ -3519,14 +3519,14 @@ void Apply__20CMemoryUnitLinkEventCFP6CActorP6CActorP6CActor(const CMemoryUnitLi
         call->level = target ? target->level : 0;
         call->action = self->action;
         switch (self->action) {
-        case 0: SaveData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;
-        case 1: LoadData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;
-        case 2: DeleteData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;
-        case 3: CheckAvailableSpace__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;
-        case 4: FormatUnit__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;
-        case 5: fn_80085B8C(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;
-        case 6: fn_80085C68(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;
-        case 7: fn_80085D00(_g_Game->memoryUnits, &request, fn_8006A67C, call); break;
+        case 0: SaveData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(_g_Game->memoryUnits, &request, MemoryUnitCallback__20CMemoryUnitLinkEventFR15CMemoryUnitDataPCv, call); break;
+        case 1: LoadData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(_g_Game->memoryUnits, &request, MemoryUnitCallback__20CMemoryUnitLinkEventFR15CMemoryUnitDataPCv, call); break;
+        case 2: DeleteData__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(_g_Game->memoryUnits, &request, MemoryUnitCallback__20CMemoryUnitLinkEventFR15CMemoryUnitDataPCv, call); break;
+        case 3: CheckAvailableSpace__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(_g_Game->memoryUnits, &request, MemoryUnitCallback__20CMemoryUnitLinkEventFR15CMemoryUnitDataPCv, call); break;
+        case 4: FormatUnit__18CMemoryUnitManagerFR15CMemoryUnitDataPFR15CMemoryUnitDataPCv_vPCv(_g_Game->memoryUnits, &request, MemoryUnitCallback__20CMemoryUnitLinkEventFR15CMemoryUnitDataPCv, call); break;
+        case 5: fn_80085B8C(_g_Game->memoryUnits, &request, MemoryUnitCallback__20CMemoryUnitLinkEventFR15CMemoryUnitDataPCv, call); break;
+        case 6: fn_80085C68(_g_Game->memoryUnits, &request, MemoryUnitCallback__20CMemoryUnitLinkEventFR15CMemoryUnitDataPCv, call); break;
+        case 7: fn_80085D00(_g_Game->memoryUnits, &request, MemoryUnitCallback__20CMemoryUnitLinkEventFR15CMemoryUnitDataPCv, call); break;
         default: delete call; break;
         }
     }
@@ -3534,7 +3534,7 @@ void Apply__20CMemoryUnitLinkEventCFP6CActorP6CActorP6CActor(const CMemoryUnitLi
 }
 
 extern "C" {
-// 0x8006A67C (520 bytes): fn_8006A67C
+// 0x8006A67C (520 bytes): MemoryUnitCallback__20CMemoryUnitLinkEventFR15CMemoryUnitDataPCv
 // What the actors get when a memory unit is done: one bit for the action and one for the error.
 struct MemoryUnitMessage {
     int action;
@@ -3557,7 +3557,7 @@ struct ConstDeepIterator {
     CActor* operator->() const { return actor; }
 };
 
-void fn_8006A67C(CMemoryUnitRequest* request, MemoryUnitCall* call) {
+void MemoryUnitCallback__20CMemoryUnitLinkEventFR15CMemoryUnitDataPCv(CMemoryUnitRequest* request, MemoryUnitCall* call) {
     int error = 1 << (request->error + 2);
     int action = 1 << call->action;
     bool send = true;
@@ -3871,23 +3871,23 @@ int ParseProperty__25CLinkEventMorphExpressionFR15CTextFileParser(CMorphLinkEven
 extern "C" {
 extern const float lbl_80260620;   // 1
 // 0x8006ADC4 (484 bytes): Apply__25CLinkEventMorphExpressionCFP6CActorP6CActorP6CActor
-int fn_800D590C(const CActor*, const char* morph);                       // the index of a morph, or -1
-int fn_800D5878(CActor*, const int* morph);
-CMesh* fn_800D2AE4(const CActor*);
+int GetMorphIndex__6CActorCFPCc(const CActor*, const char* morph);                       // the index of a morph, or -1
+int PlayMorph__6CActorFRC20CMorphExpressionData(CActor*, const int* morph);
+CMesh* Mesh__6CActorCFv(const CActor*);
 
 void Apply__25CLinkEventMorphExpressionCFP6CActorP6CActorP6CActor(CMorphLinkEvent* self, CActor*, CActor*, CActor* target) {
     if (target) {
         if (self->isPrepared) {
-            if (!fn_800D5878(target, &self->index))
+            if (!PlayMorph__6CActorFRC20CMorphExpressionData(target, &self->index))
                 LogWarning__5CGameFPCce(_g_Game, "Attempted to change morph expression on Actor: '%s' to Mode: '%s' (index '%d'), but it failed.",
                                         target->name, self->morph.data, self->index);
         } else {
-            int index = fn_800D590C(target, self->morph.data);
+            int index = GetMorphIndex__6CActorCFPCc(target, self->morph.data);
             if (index != -1) {
                 self->index = index;
                 int sampleRate = 30;
-                if (fn_800D2AE4(target)) {
-                    sampleRate = fn_800D2AE4(target)->MorphSampleRate(index);
+                if (Mesh__6CActorCFv(target)) {
+                    sampleRate = Mesh__6CActorCFv(target)->MorphSampleRate(index);
                     if (sampleRate <= 0) {
                         sampleRate = 30;
                         LogWarning__5CGameFPCce(_g_Game, "Attempted to change morph expression on an Actor with an invalid sample rate: '%s' to Mode: '%s'; SampleRate: %d.",
@@ -3902,7 +3902,7 @@ void Apply__25CLinkEventMorphExpressionCFP6CActorP6CActorP6CActor(CMorphLinkEven
                 self->times[1] *= seconds;
                 self->times[2] *= seconds;
                 self->isPrepared = 1;
-                if (!fn_800D5878(target, &self->index))
+                if (!PlayMorph__6CActorFRC20CMorphExpressionData(target, &self->index))
                     LogWarning__5CGameFPCce(_g_Game, "Attempted to change morph expression on Actor: '%s' to Mode: '%s', but it failed.",
                                             target->name, self->morph.data);
             } else {

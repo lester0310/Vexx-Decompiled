@@ -16,7 +16,7 @@ int fn_801F2468(Argument0_fn_801F2468* argument0) {
     argument0->field56 = 0;
     argument0->field32 = reinterpret_cast<int>(&lbl_802D1638);
     x_printf__FPCce(lbl_80287CE8);
-    argument0->field40 = fn_8000630C();
+    argument0->field40 = ENG_GetRenderTarget__Fv();
     if (lbl_802A7E40 == 0) {
         fn_801F6D08();
     }

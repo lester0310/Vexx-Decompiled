@@ -146,11 +146,11 @@ void fn_0x802235C0(int, int);
 void fn_0x8022FE80(int, Local8___ct__6CPathsFv*);
 void fn_800796C4(Argument0_fn_800796C4*);
 void fn_800797D4(Argument0_fn_800796C4*, float, float, float);
-void fn_80079BA0(Argument0_fn_800796C4*, float, float, float);
-void fn_80079BD8(Argument0_fn_80079BD8*, int);
-void fn_80079BE0(Argument0_fn_800796C4*, float, float, float);
-void fn_80079BFC(Argument0_fn_80079BFC*, int);
-void fn_80079C04(Argument0_fn_80079C04*, float);
+void SetPosition__9CPathNodeFfff(Argument0_fn_800796C4*, float, float, float);
+void SetUseRotation__9CPathNodeFi(Argument0_fn_80079BD8*, int);
+void SetScale__9CPathNodeFfff(Argument0_fn_800796C4*, float, float, float);
+void SetUseScale__9CPathNodeFi(Argument0_fn_80079BFC*, int);
+void SetArrivalRadius__9CPathNodeFf(Argument0_fn_80079C04*, float);
 void fn_8007A4B0(struct PerformanceGroups*);
 void fn_80230170(int, int);
 }
@@ -461,7 +461,7 @@ float x_fmod__Fff(float, float);
 void reserve__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FUi(PathNodes*, int);
 void push_back__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FRCP9CPathNode(PathNodes*, PathNode* const&);
 void CalculateSplineCoefficients__9CBasePathCFv(const Path*);
-void fn_80078CB0(Path*);
+void NormalizeBySpeed__9CBasePathFv(Path*);
 PathNode* CreateByParsing__9CPathNodeFR15CTextFileParser(Parser*);
 float x_sqrt__Ff(float);
 void x_sincos__FfRfRf(float, float&, float&);
@@ -469,10 +469,10 @@ float Length__10quaternionCFv(const quaternion*);
 quaternion fn_8022FEF8(const quaternion&, const quaternion&);
 int GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(const Path*, float, vector3*, quaternion*, vector3*);
 void SetTime__9CPathNodeFf(PathNode*, float);
-void fn_80079C20(PathNode*, float);
-void fn_80079BB0(const PathNode*, vector3*);
+void SetStopTime__9CPathNodeFf(PathNode*, float);
+void GetPosition__9CPathNodeCFP7vector3(const PathNode*, vector3*);
 void CalculateTimes__9CBasePathFv(Path*);
-float fn_800789B4(const Path*, int, int);
+float ApproximateSplineDistanceToNextNode__9CBasePathCFii(const Path*, int, int);
 void fn_8022FC70(Items<float>*, unsigned int, float);
 int ReadKeyValuePairs__13TextKeyValuesFPCcRQ25x_std7stringsRQ25x_std7stringsi(const char*, Items<String*>*, Items<String*>*, int);
 void fn_80230554(PerformanceGroups*, unsigned int, PerformanceGroup*);
@@ -497,20 +497,20 @@ void fn_0x80223C50(Items<int>*, const Empty&);
 void clear__Q25x_std7stringsFv(Items<String*>*);
 void fn_0x802306A0(PerformanceGroups*);
 void fn_8022FFB0(Items<Performance*>*, int);
-void fn_8007A38C(PerformanceGroup*);
+void Clear__17CPerformanceGroupFv(PerformanceGroup*);
 void fn_801285B8(Performance*);
 void fn_80129A40(Performance*);
 void StartPlaying__12CPerformanceFR6CLevel(Performance*, void*);
 int fn_80129AC0(Performance*, float);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void*);
-void fn_8005E254(PerformanceGroup*, void* actor);
+void Trigger__26CPerformanceEndedLinkCauseFR17CPerformanceGroupR6CActor(PerformanceGroup*, void* actor);
 int* fn_8023070C(Items<int>*, int*);
 int* fn_802306B0(int*, int*, const int&);
 void push_back__Q25x_std32vector_i_Q25x_std12allocator_i__FRCi(Items<int>*, const int&);
 void fn_802305F8(Items<Performance*>*, const Empty&);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 void Update__17CPerformanceGroupFf(PerformanceGroup*, float);
-int fn_80079F64(PerformanceGroups*, int);
+int LoadGroup__18CPerformanceGroupsFi(PerformanceGroups*, int);
 int sym_CPerformanceGroup_Load(PerformanceGroup*, const char*);
 }
 inline PerformanceItems::~PerformanceItems() { fn_8022FFB0(this, 2); }
@@ -521,7 +521,7 @@ inline PerformanceGroup::PerformanceGroup(const char* newName) {
     isDone = 0;
     name = newName;
 }
-inline PerformanceGroup::~PerformanceGroup() { fn_8007A38C(this); }
+inline PerformanceGroup::~PerformanceGroup() { Clear__17CPerformanceGroupFv(this); }
 inline int PerformanceGroup::Start(void* argument) {
     int isStarted = 1;
     time = 0.0f;

@@ -162,7 +162,7 @@ void CFullscreenEffect::Clear() {}
 
 extern "C" {
 // 0x8007BDBC: CPostProcessing::Install
-void fn_8007BDBC() {
+void Install__15CPostProcessingFii() {
     if (_s_pPostProcessing__15CPostProcessing == 0)
         _s_pPostProcessing__15CPostProcessing = fn_8007B94C(static_cast<CPostProcessing*>(__nw__FUi(148)));
 }
@@ -170,13 +170,13 @@ void fn_8007BDBC() {
 // 0x8007BE00
 void CPostProcessing__Remove() {
     if (_s_pPostProcessing__15CPostProcessing) {
-        fn_8007BE44(_s_pPostProcessing__15CPostProcessing, 3);
+        __dt__15CPostProcessingFv(_s_pPostProcessing__15CPostProcessing, 3);
         _s_pPostProcessing__15CPostProcessing = 0;
     }
 }
 
 // 0x8007BE44
-void fn_8007BE44(CPostProcessing* self, int flags) {
+void __dt__15CPostProcessingFv(CPostProcessing* self, int flags) {
     self->CPostProcessing::~CPostProcessing();
     if (flags & 1)
         __builtin_delete(self);
@@ -231,7 +231,7 @@ void RemoveEffect__15CPostProcessingFPQ215CPostProcessing7CEffect(CPostProcessin
 }
 
 // 0x8007C0B0: StopRender
-void fn_8007C0B0(CPostProcessing* self) {
+void StopRender__15CPostProcessingFv(CPostProcessing* self) {
     if (self->enabled) {
         for (CEffect** item = self->effects.begin(); item != self->effects.end(); ++item)
             (*item)->PostRender();
@@ -241,7 +241,7 @@ void fn_8007C0B0(CPostProcessing* self) {
 }
 
 // 0x8007C15C: StopRenderAfterOverlays
-void fn_8007C15C(CPostProcessing* self) {
+void StopRenderAfterOverlays__15CPostProcessingFv(CPostProcessing* self) {
     if (self->enabled) {
         for (CEffect** item = self->effects.begin(); item != self->effects.end(); ++item)
             (*item)->PostRenderAfterOverlays();

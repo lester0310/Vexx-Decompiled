@@ -122,13 +122,13 @@ void fn_80007A64(s32 port, f64 now);                    // UpdateRumble
 void fn_80007C00(input_event* event);                   // UpdateState
 f32 INPUT_GetLocatorX__Fss(s16 port, s16 gadget);                  // INPUT_GetLocatorX
 void fn_80007E90(void);                                 // INPUT_Update
-void fn_80007F48(void);                                 // INPUT_ClearDebounce
-int fn_80007F70(s16 port, s16 gadget);                  // INPUT_GetButton
+void INPUT_ClearDebounce__Fv(void);                                 // INPUT_ClearDebounce
+int INPUT_GetButton__Fss(s16 port, s16 gadget);                  // INPUT_GetButton
 f32 INPUT_GetLocatorY__Fss(s16 port, s16 gadget);                  // INPUT_GetLocatorY
 void fn_80008018(s32 port, f32 intensity, f32 duration);    // RumbleStart
-void fn_80008108(s32 port);                             // RumbleStop
-void fn_80008158(s32 port);                             // RumblePause
-void fn_800081D4(s32 port);                             // RumbleResume
+void INPUT_RumbleStop__Fi(s32 port);                             // RumbleStop
+void INPUT_RumblePause__Fi(s32 port);                             // RumblePause
+void INPUT_RumbleResume__Fi(s32 port);                             // RumbleResume
 f32 fn_80008250(s32 port);                              // RumbleGetIntensity
 void fn_80008268(s16 port, s32 button, xbool down);     // QueueButton
 void fn_800082EC(s16 port, s16 gadget, f32 x, f32 y);   // QueueStick
@@ -488,14 +488,14 @@ int INPUT_GetNextEvent(input_event& event)
 }
 
 // 0x80007F48
-void fn_80007F48(void)
+void INPUT_ClearDebounce__Fv(void)
 {
     for (s32 i = 0; i < MAX_PADS; i++)
         s_PadState[i].Debounce = 0;
 }
 
 // 0x80007F70
-int fn_80007F70(s16 port, s16 gadget)
+int INPUT_GetButton__Fss(s16 port, s16 gadget)
 {
     if (port < 0 || port >= MAX_PADS)
         return 0;
@@ -556,7 +556,7 @@ void fn_80008018(s32 port, f32 intensity, f32 duration)
 }
 
 // 0x80008108
-void fn_80008108(s32 port)
+void INPUT_RumbleStop__Fi(s32 port)
 {
     if (port < 0 || port >= MAX_PADS)
         return;
@@ -571,7 +571,7 @@ void fn_80008108(s32 port)
 }
 
 // 0x80008158
-void fn_80008158(s32 port)
+void INPUT_RumblePause__Fi(s32 port)
 {
     if (port < 0 || port >= MAX_PADS)
         return;
@@ -584,7 +584,7 @@ void fn_80008158(s32 port)
 }
 
 // 0x800081D4
-void fn_800081D4(s32 port)
+void INPUT_RumbleResume__Fi(s32 port)
 {
     if (port < 0 || port >= MAX_PADS)
         return;

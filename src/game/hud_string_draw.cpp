@@ -7,7 +7,7 @@ int x_stricmp__FPCcT0(const char*, const char*);
 int FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
 int fn_80044D1C(void*);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, int, int, int, int, int, int);
-void fn_800CB61C(void*, int, void*, const char*);
+void HandleCause__6CActorFsP6CActorPCv(void*, int, void*, const char*);
 
 void fn_80159BE0(void* arg1, int arg2, void* arg3, const char* arg4) {
     if (arg2 == 6) {
@@ -23,9 +23,9 @@ void fn_80159BE0(void* arg1, int arg2, void* arg3, const char* arg4) {
                 SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, item, 1, 0, 0, 1, 0);
             }
         }
-        fn_800CB61C(arg1, arg2, arg3, arg4);
+        HandleCause__6CActorFsP6CActorPCv(arg1, arg2, arg3, arg4);
     } else {
-        fn_800CB61C(arg1, arg2, arg3, arg4);
+        HandleCause__6CActorFsP6CActorPCv(arg1, arg2, arg3, arg4);
     }
 }
 }

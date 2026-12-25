@@ -163,7 +163,7 @@ FullScreenEffect* Alloc__27CMotionBlurFullscreenEffectFv();
 FullScreenEffect* Alloc__25CSuckHoleFullscreenEffectFff(float, float);
 void SetCoordinateTarget__25CSuckHoleFullscreenEffectFffi(FullScreenEffect*, int, float, float);
 void fn_8007B340(void*, FullScreenEffect*);
-void fn_8007B568(void*, FullScreenEffect*);
+void DeleteAllEffectsExcept__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(void*, FullScreenEffect*);
 EffectVector fn_8022B8E0(EffectColor);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 }
@@ -194,8 +194,8 @@ extern const CProperty lbl_8025C494[1] = {
 }
 
 extern "C" {
-// 0x8005A3BC (228 bytes): fn_8005A3BC
-void fn_8005A3BC(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
+// 0x8005A3BC (228 bytes): Start__30CRadialBlurPostEffectLinkEventCFR6CLevel
+void Start__30CRadialBlurPostEffectLinkEventCFR6CLevel(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Post effect: start radial blur");
     FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
     if (!effect) {
@@ -207,7 +207,7 @@ void fn_8005A3BC(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
     if (self->behind & 1)
         fn_8007B340(level->postEffects, effect);
     else
-        fn_8007B568(level->postEffects, effect);
+        DeleteAllEffectsExcept__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(level->postEffects, effect);
 }
 }
 
@@ -219,8 +219,8 @@ extern const CProperty lbl_8025C4C8[1] = {
 }
 
 extern "C" {
-// 0x8005A4A0 (228 bytes): fn_8005A4A0
-void fn_8005A4A0(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
+// 0x8005A4A0 (228 bytes): Start__34CPrismEdgedBlurPostEffectLinkEventCFR6CLevel
+void Start__34CPrismEdgedBlurPostEffectLinkEventCFR6CLevel(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Post effect: start prism edged blur");
     FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
     if (!effect) {
@@ -232,7 +232,7 @@ void fn_8005A4A0(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
     if (self->behind & 1)
         fn_8007B340(level->postEffects, effect);
     else
-        fn_8007B568(level->postEffects, effect);
+        DeleteAllEffectsExcept__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(level->postEffects, effect);
 }
 }
 
@@ -257,8 +257,8 @@ extern const CProperty lbl_8025C598[3] = {
 }
 
 extern "C" {
-// 0x8005A584 (304 bytes): fn_8005A584
-void fn_8005A584(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
+// 0x8005A584 (304 bytes): Start__29CWaterWarpPostEffectLinkEventCFR6CLevel
+void Start__29CWaterWarpPostEffectLinkEventCFR6CLevel(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Post effect: start water warp");
     FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
     if (!effect) {
@@ -274,7 +274,7 @@ void fn_8005A584(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
     if (self->behind & 1)
         fn_8007B340(level->postEffects, effect);
     else
-        fn_8007B568(level->postEffects, effect);
+        DeleteAllEffectsExcept__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(level->postEffects, effect);
 }
 }
 
@@ -304,7 +304,7 @@ void Start__28CSuckHolePostEffectLinkEventCFR6CLevel(CSuckHolePostEffectLinkEven
     if (self->behind & 1)
         fn_8007B340(level->postEffects, effect);
     else
-        fn_8007B568(level->postEffects, effect);
+        DeleteAllEffectsExcept__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(level->postEffects, effect);
 }
 }
 
@@ -330,14 +330,14 @@ void* fn_8005A844() {
 extern "C" {
 // 0x8005A86C (40 bytes): fn_8005A86C
 void* fn_8005A86C() {
-    return fn_8005AFC8(__nw__19CGameClassAllocatorUi(0x38));
+    return __ct__30CMotionBlurPostEffectLinkEventFv(__nw__19CGameClassAllocatorUi(0x38));
 }
 }
 
 extern "C" {
 // 0x8005A894 (40 bytes): fn_8005A894
 void* fn_8005A894() {
-    return fn_8005B1FC(__nw__19CGameClassAllocatorUi(0x40));
+    return __ct__34CGaussianFilterPostEffectLinkEventFv(__nw__19CGameClassAllocatorUi(0x40));
 }
 }
 
@@ -377,8 +377,8 @@ void Apply__30CFullScreenPostEffectLinkEventCFP9CParticle(char* self, void* part
 }
 
 extern "C" {
-// 0x8005A990 (92 bytes): fn_8005A990
-int fn_8005A990(void* self, void* parser) {
+// 0x8005A990 (92 bytes): ParseProperty__30CFullScreenPostEffectLinkEventFR15CTextFileParser
+int ParseProperty__30CFullScreenPostEffectLinkEventFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464) != 0) {
         result = 1;
@@ -390,8 +390,8 @@ int fn_8005A990(void* self, void* parser) {
 }
 
 extern "C" {
-// 0x8005A9EC (152 bytes): fn_8005A9EC
-void fn_8005A9EC(char* self) {
+// 0x8005A9EC (152 bytes): Apply__30CFullScreenPostEffectLinkEventCFR6CLevel
+void Apply__30CFullScreenPostEffectLinkEventCFR6CLevel(char* self) {
     const unsigned int mask = *reinterpret_cast<const unsigned int*>(self + 0x2C);
     if (mask & 1) {
         const SceneVirtualEntry& entry = (*reinterpret_cast<SceneVirtualEntry**>(self + 0x28))[6];
@@ -584,16 +584,16 @@ int ParseProperty__34CPrismEdgedBlurPostEffectLinkEventFR15CTextFileParser(CColo
 }
 
 extern "C" {
-// 0x8005AFBC (12 bytes): fn_8005AFBC
+// 0x8005AFBC (12 bytes): EffectClassName__30CMotionBlurPostEffectLinkEventCFv
 extern int lbl_802A4AE8[2];
-int fn_8005AFBC() {
+int EffectClassName__30CMotionBlurPostEffectLinkEventCFv() {
     return lbl_802A4AE8[0];
 }
 }
 
 extern "C" {
-// 0x8005AFC8 (88 bytes): fn_8005AFC8
-void* fn_8005AFC8(void* memory) {
+// 0x8005AFC8 (88 bytes): __ct__30CMotionBlurPostEffectLinkEventFv
+void* __ct__30CMotionBlurPostEffectLinkEventFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkEventFv(object);
     float defaultValue1 = lbl_8025C6B4;
@@ -618,7 +618,7 @@ void Start__30CMotionBlurPostEffectLinkEventCFR6CLevel(CMotionBlurPostEffectLink
     if (self->behind & 1)
         fn_8007B340(level->postEffects, effect);
     else
-        fn_8007B568(level->postEffects, effect);
+        DeleteAllEffectsExcept__12CPostEffectsFPQ215CPostProcessing17CFullscreenEffect(level->postEffects, effect);
 }
 }
 
@@ -664,8 +664,8 @@ const char* EffectClassName__34CGaussianFilterPostEffectLinkEventCFv() {
 }
 
 extern "C" {
-// 0x8005B1FC (100 bytes): fn_8005B1FC
-void* fn_8005B1FC(void* memory) {
+// 0x8005B1FC (100 bytes): __ct__34CGaussianFilterPostEffectLinkEventFv
+void* __ct__34CGaussianFilterPostEffectLinkEventFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkEventFv(object);
     float defaultValue1 = lbl_8025C6B8;

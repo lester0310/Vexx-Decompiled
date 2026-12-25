@@ -10,6 +10,7 @@ SYMBOLS = """main = .text:0x80003000; // type:function size:0x10 scope:global
 SetHideTime__6CActorFf = .text:0x80003010; // type:function size:0x10 scope:global
 Helper = .text:0x80003020; // type:function size:0x10
 fn_80004000 = .text:0x80004000; // type:function size:0x10
+fn_0x80004010 = .text:0x80004010; // type:function size:0x10
 lbl_80005000 = .data:0x80005000; // type:object size:0x4
 _g_Game = .bss:0x80005004; // type:object size:0x4
 """
@@ -26,7 +27,7 @@ class NamingProgressTests(unittest.TestCase):
 
     def test_counts(self):
         r = self.result
-        self.assertEqual((r["named"], r["total"]), (3, 4))
+        self.assertEqual((r["named"], r["total"]), (3, 5))
         self.assertEqual(r["counts"], {"before": 1, "ps2": 1, "inferred": 1, "other": 0})
         self.assertEqual((r["objects_named"], r["objects_total"]), (1, 2))
         self.assertEqual((r["files_named"], r["files_total"]), (1, 2))
@@ -36,7 +37,7 @@ class NamingProgressTests(unittest.TestCase):
 
     def test_areas_add_up(self):
         areas = self.result["areas"]
-        self.assertEqual([(a["number"], a["named"], a["total"]) for a in areas], [(1, 3, 3), (0, 0, 1)])
+        self.assertEqual([(a["number"], a["named"], a["total"]) for a in areas], [(1, 3, 3), (0, 0, 2)])
 
     def test_readable(self):
         self.assertEqual(readable("SetHideTime__6CActorFf"), "CActor::SetHideTime")

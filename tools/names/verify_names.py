@@ -33,6 +33,7 @@ import match_ps2_gc_functions as matcher  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 NAMES = ROOT / "tools/names/names.tsv"
+REJECTED = ROOT / "tools/names/rejected.tsv"  # suggestions that were read and turned down: address, name, date, reason
 
 
 def shared(a, b):
@@ -164,11 +165,15 @@ def compare(gc, ps2):
 
 def suggestions():
     """Yield (address, old name, new name, method, trust, reason) for every function without a recovered name:
-    `fn_...`, or an INFERRED row of names.tsv, which a real name should replace."""
+    `fn_...`, or an INFERRED row of names.tsv, which a real name should replace. The rows of rejected.tsv are left out."""
     inferred = set()
     if NAMES.exists():
         with open(NAMES, newline="") as f:
             inferred = {int(r["address"], 16) for r in csv.DictReader(f, delimiter="\t") if r["evidence"] == "INFERRED"}
+    rejected = set()
+    if REJECTED.exists():
+        with open(REJECTED, newline="") as f:
+            rejected = {(int(r["address"], 16), r["name"]) for r in csv.DictReader(f, delimiter="\t")}
     images = Images()
     gc, ps2 = images.gc, images.ps2
     dol, _ = matcher.load_dol(ROOT / "orig/GJXP51/sys/main.dol")
@@ -190,7 +195,7 @@ def suggestions():
     for g, (p, method) in sorted(pairs.items()):
         address, _, old = gc.f[g]
         name = ps2.f[p][2]
-        if name == old or not matcher.UNK.match(old) and address not in inferred:
+        if (address, name) in rejected or name == old or not matcher.UNK.match(old) and address not in inferred:
             continue
         klass, _ = mangle.split(name)
         self_class = classes.get(old)

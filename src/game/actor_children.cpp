@@ -59,7 +59,7 @@ void DetachChild__6CActorFP6CActor(ChildActor* self, ChildActor* child) {
     child->administrativeParent = child->parent = 0;
 }
 
-void fn_800D29A0(ChildActor* self, ChildActor* child) {
+void AddChild__6CActorFP6CActor(ChildActor* self, ChildActor* child) {
     if (self->level) SpawnActor__6CLevelFP6CActorP6CActor(self->level, child, self);
     else {
         pushChild(&self->children, child);
@@ -86,16 +86,16 @@ ChildActor* fn_800D2A54(ChildActor* self, unsigned index) {
 
 void HandleHey__6CActorFR6CActorP6CActorPCcf(ChildActor*, ChildActor&, ChildActor*, const char*, float) {}
 
-ActorMesh* fn_800D2ACC(ChildActor* self) {
+ActorMesh* Mesh__6CActorFv(ChildActor* self) {
     if (self->geometry) return self->geometry->mesh;
     return 0;
 }
 
-const ActorMesh* fn_800D2AE4(const ChildActor* self) {
+const ActorMesh* Mesh__6CActorCFv(const ChildActor* self) {
     return self->geometry ? self->geometry->mesh : 0;
 }
 
-void* fn_800D2AFC(ChildActor* self) {
+void* Skeleton__6CActorCFv(ChildActor* self) {
     ChildGeometry* geometry = self->geometry;
     void* result = 0;
     ActorMesh* mesh = geometry ? geometry->mesh : 0;

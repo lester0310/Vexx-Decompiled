@@ -134,7 +134,7 @@ inline float clampScale(const float& value, float minimum) {
     return max__H1Zf_5x_stdRCX01T1_RCX01(value, minimum);
 }
 
-void fn_800D2FEC(TransformActor* a, float x, float y, float z) {
+void SetScale__6CActorFfff(TransformActor* a, float x, float y, float z) {
     a->scale.x = clampScale(x, lbl_80267C40);
     a->scale.y = clampScale(y, lbl_80267C40);
     a->scale.z = clampScale(z, lbl_80267C40);

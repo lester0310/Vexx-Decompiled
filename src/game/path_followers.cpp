@@ -4,7 +4,7 @@
 #include "game/path_followers.hpp"
 
 extern "C" {
-CBasePath* fn_80079078(const void* paths, const char* name); // PathWithName__6CPathsCFPCc
+CBasePath* PathWithName__6CPathsCFPCc(const void* paths, const char* name); // PathWithName__6CPathsCFPCc
 extern class CGame* _g_Game;
 void LogWarning__5CGameFPCce(CGame* self, const char* format, ...);
 }
@@ -560,7 +560,7 @@ int CPathFollower::ParseProperty(CTextFileParser& parser) { return ParseBaseProp
 
 int CPathFollower::SetPathByName(const char* name, const CLevel& level) {
     int isFound = 0;
-    CBasePath* path = fn_80079078(level.m_paths, name);
+    CBasePath* path = PathWithName__6CPathsCFPCc(level.m_paths, name);
     if (!path) {
         LogWarning__5CGameFPCce(_g_Game, lbl_8026CB08, name);
     } else {
@@ -665,7 +665,7 @@ void CPrecisePathFollower::SetTime(float time) {
 
 int CPrecisePathFollower::IsEmpty() const { return m_isSliding == 0; }
 
-extern "C" int fn_801113D0(const CTextFileParser& parser) { return parser.IsProperty(lbl_8026CBC4) != 0; }
+extern "C" int IsProperty__20CPrecisePathFollowerFRC15CTextFileParser(const CTextFileParser& parser) { return parser.IsProperty(lbl_8026CBC4) != 0; }
 
 int CPrecisePathFollower::ParseProperty(CTextFileParser& parser) {
     int found = 0;

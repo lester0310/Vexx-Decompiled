@@ -241,18 +241,18 @@ void Print__7CDebugIFiPCce(CDebug*, int, const char*, ...);
 void* fn_800A4668(int, int, int, int);
 void fn_800A470C(CParticleSystemMemory*, void*, float);
 int LogWarning__5CGameFPCce(CGame*, const char*, ...);
-void fn_80042504(CGame*, int);                         // CGame::SetGlobalRenderFlags
+void SetGlobalRenderFlags__5CGameFUi(CGame*, int);                         // CGame::SetGlobalRenderFlags
 void MountTree__16CTreeFileManagerFPCcbUi(CTreeFileManager*, const char*, int, int, int);  // CTreeFileManager::MountTree
 const char* DataFileName__5CGameCFPCc(const CGame*, const char*);
 void Begin__5CGameFP13CGameSettings(CGame*, CGameSettings*);              // CGame::Begin
 void fn_80041FF8(CGame*, const char*);                 // CGame::RestartLevel
-void fn_80043418(CGame*);                              // CGame::PopLevels
-int fn_80043490(CGame*, CLevel*);                      // CGame::RemoveLevel
+void PopLevels__5CGameFv(CGame*);                              // CGame::PopLevels
+int RemoveLevel__5CGameFP6CLevel(CGame*, CLevel*);                      // CGame::RemoveLevel
 void Update__5CGameFf(CGame*, float);                       // CGame::Update
 void HandleChangeInConnectedControllers__5CGameFUiUi(CGame*, unsigned int, unsigned int);  // CGame::HandleChangeInConnectedControllers
 int fn_800442D8(CGame*);
 void DestroyLoadingScreen__5CGameFv(CGame*);
-CLevel* fn_800438AC(const CGame*, int, int, int);      // CGame::TopmostLevel
+CLevel* TopmostLevel__5CGameCFUiii(const CGame*, int, int, int);      // CGame::TopmostLevel
 void PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(CGame*, const CLevelCreationInfo&);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, unsigned int item, int value, int, int, int, CLevel*);  // CGame::SetHistoryItem
 CLinkCause* fn_80043544(CGame*, const char*);
@@ -269,7 +269,7 @@ void CGame__UpdateLoadingScreen(CGame*);
 void CGame__RenderLoadingScreen(CGame*);
 void CGame__ResetHistories(CGame*, int);
 void CActorInstanceValues__ResetValues(void*);
-CHistory* fn_80046D78(CHistories*, const char*);  // CHistories::FindHistory
+CHistory* Find__10CHistoriesCFPCc(CHistories*, const char*);  // CHistories::FindHistory
 unsigned int FindHistoryItem__10CHistoriesCFPCcUs(const CHistories*, const char*, unsigned short);
 void SetRumbleIntensity__16CGameControllersFf(CControllers*, float);           // CGameControllers::SetRumbleIntensity
 int LoadImageFile__16CMaterialManagerFPCcPiPi(CMaterialManager*, const char*, int, int);
@@ -440,7 +440,7 @@ static inline CGeometry* MakeGeometry(const char* name) {
     return geometry;
 }
 static inline CHistory* FindHistory(const char* name) {
-    CHistory* history = fn_80046D78(_g_JinxedGame->histories, name);
+    CHistory* history = Find__10CHistoriesCFPCc(_g_JinxedGame->histories, name);
     if (!history) LogWarning__5CGameFPCce(_g_JinxedGame, lbl_80272EE0, name);
     return history;
 }
@@ -511,7 +511,7 @@ CJinxedGame::CJinxedGame() : CGame("Jinxed") {
     unknown344 = 1;
     unknown348 = 1;
     unknown364 = 1;
-    fn_80042504(this, 0x3030000);
+    SetGlobalRenderFlags__5CGameFUi(this, 0x3030000);
     topmostLevel = -1;
     worldActor = new CWorldActor;
     for (int i = 1; i >= 0; --i) lbl_80320834[i] = -1;
@@ -668,7 +668,7 @@ void fn_80154A58(CJinxedGame* self, const char* file, const char* start) {
     if (!file || !*file) {
         fn_80041FF8(self, start);
     } else {
-        fn_80043418(self);
+        PopLevels__5CGameFv(self);
         CLevelCreationInfo info;
         info.file = file;
         info.dead = 0;
@@ -879,7 +879,7 @@ extern const char lbl_80272F9C[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x8015580C: tells the other world levels that a new level is on top
 void fn_8015580C(CJinxedGame* self) {
-    CLevel* top = fn_800438AC(self, 1, 0, 0);
+    CLevel* top = TopmostLevel__5CGameCFUiii(self, 1, 0, 0);
     int trigger = 2048;
     for (int i = 0; i < int(self->activeLevels.size()); ++i) {
         CLevel* level = self->activeLevels[i];
@@ -895,11 +895,11 @@ void fn_8015580C(CJinxedGame* self) {
 void fn_80155974(CJinxedGame* self) {
     for (int i = 0; i < int(self->activeLevels.size()); ++i) {
         CLevel* level = self->activeLevels[i];
-        if ((level->Flags() & LEVEL_WORLD) && !level->inStandby && (level->state & 1) == 0) fn_80043490(self, level);
+        if ((level->Flags() & LEVEL_WORLD) && !level->inStandby && (level->state & 1) == 0) RemoveLevel__5CGameFP6CLevel(self, level);
     }
     for (int i = 0; i < int(self->standbyLevels.size()); ++i) {
         CLevel* level = self->standbyLevels[i];
-        if ((level->Flags() & LEVEL_WORLD) && !level->inStandby && (level->state & 1) == 0) fn_80043490(self, level);
+        if ((level->Flags() & LEVEL_WORLD) && !level->inStandby && (level->state & 1) == 0) RemoveLevel__5CGameFP6CLevel(self, level);
     }
 }
 
@@ -987,7 +987,7 @@ void Update__11CJinxedGameFf(CJinxedGame* self, float dt) {
     ExecutePreUpdateTasks__11CJinxedGameFv(self);
     CheckForAndHandleControllersBeingUnplugged__11CJinxedGameFv(self);
     Update__5CGameFf(self, dt);
-    CLevel* top = fn_800438AC(self, 1, 0, 0);
+    CLevel* top = TopmostLevel__5CGameCFUiii(self, 1, 0, 0);
     int id = -1;
     if (top) id = top->id;
     if (id != self->topmostLevel) {

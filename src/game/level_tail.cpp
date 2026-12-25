@@ -61,7 +61,7 @@ extern VideoPlayer* lbl_802A4B48;
 
 void reserve__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUi(Vector<CActor*>*, int);
 void reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(Vector<int>*, int);
-Sounds* fn_80080D24(void*);
+Sounds* __ct__7CSoundsFv(void*);
 void __dt__7CSoundsFv(Sounds*, int);
 int Reset__6CLevelFv(Level*);
 ActorType* FindType__14CActorTypeListCFPCc(ActorTypeList*, const char*);
@@ -94,11 +94,11 @@ Prop* __ct__5CPropFPC14CActorTypeInfo(void*, const ActorTypeInfo*);
 void SetupProp__14CActorTypeInfoCFP5CProp(ActorTypeInfo*, Prop*);
 void push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(Vector<CActor*>*, CActor* const&);
 void fn_8022599C(Vector<CActor*>*);         // clear
-void fn_8007F9A8(Sounds*, Level*);          // CSounds::Update
+void Update__7CSoundsFP6CLevel(Sounds*, Level*);          // CSounds::Update
 void Update__4CFogFf(void*);
-void fn_8007A690(PerformanceGroups*, float);    // CPerformanceGroups::Update
+void Update__18CPerformanceGroupsFf(PerformanceGroups*, float);    // CPerformanceGroups::Update
 int Update__13CGeneralClockFf(GeneralClock*, float);      // CGeneralClock::Update
-void fn_8004F94C(Level*, const ClockTime*); // CLevel::TriggerClockEvents
+void TriggerClockEvents__6CLevelFPC17CGeneralClockTime(Level*, const ClockTime*); // CLevel::TriggerClockEvents
 void fn_800EC928(PropTree*);
 void CMaterialManager_DeferredPreRender(MaterialManager*);
 int FollowBehavior__13CJinxedCameraCFv(const Level*);   // CLevel::Flags, the same code
@@ -109,8 +109,8 @@ void CParticleContainer_Render(Particles*, int);
 void TurnOnAllEffects__12CPostEffectsFv(PostEffects*);             // CPostEffects::TurnOnAllEffects
 void TurnOffAllEffects__12CPostEffectsFv(PostEffects*);             // CPostEffects::TurnOffAllEffects
 void StartRender__15CPostProcessingFv(PostProcessing*);          // CPostProcessing::StartRender
-void fn_8007C0B0(PostProcessing*);          // CPostProcessing::StopRender
-void fn_8007C15C(PostProcessing*);          // CPostProcessing::StopRenderAfterOverlays
+void StopRender__15CPostProcessingFv(PostProcessing*);          // CPostProcessing::StopRender
+void StopRenderAfterOverlays__15CPostProcessingFv(PostProcessing*);          // CPostProcessing::StopRenderAfterOverlays
 void Display__15CPostProcessingFv(PostProcessing*);          // CPostProcessing::Display
 void DisplayAfterOverlays__15CPostProcessingFv(PostProcessing*);          // CPostProcessing::DisplayAfterOverlays
 void Clear__15CPostProcessingFv(PostProcessing*);          // CPostProcessing::Clear
@@ -191,7 +191,7 @@ void fn_80050654(Level* level) {
     level->noParticles = 0;
     level->particlesEnabled = 0;
     level->particlesInitialized = 0;
-    Sounds* sounds = fn_80080D24(__nw__19CGameClassAllocatorUi(24));
+    Sounds* sounds = __ct__7CSoundsFv(__nw__19CGameClassAllocatorUi(24));
     if (level->sounds)
         __dt__7CSoundsFv(level->sounds, 3);
     level->sounds = sounds;
@@ -210,7 +210,7 @@ void AddActorInstancesFromType__6CLevelFPCcPC6CActor(Level* level, const char* t
 }
 
 // CLevel::EnableParticleSystem
-void fn_80050780(Level* level) {
+void EnableParticleSystem__6CLevelFv(Level* level) {
     if (!level->noParticles && !level->particlesEnabled) {
         CParticleContainer_EnableParticleSystem(level->particles);
         level->particlesEnabled = 1;
@@ -261,14 +261,14 @@ int CLevel_GetWorldLimits(const Level* level, Vector3& low, Vector3& high) {
 }
 
 // CLevel::AddChild
-void fn_80050998(Level* level, const char* fileName) {
+void AddChild__6CLevelFPCc(Level* level, const char* fileName) {
     Level* child = _g_Game->CreateLevel(0);
     Load__6CLevelFPCc(child, fileName);
     push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLevel(&level->childLevels, child);
 }
 
 // CLevel::CameraCount
-int fn_80050A00(const Level* level) { return level->cameras.Size(); }
+int CameraCount__6CLevelCFv(const Level* level) { return level->cameras.Size(); }
 
 Camera* Camera__6CLevelCFi(const Level* level, int index) {
     return index >= 0 && index < level->cameras.Size() ? level->cameras[index] : 0;
@@ -316,7 +316,7 @@ int fn_80050BD4(Level* level, Microphone* microphone) {
 }
 
 // CLevel::SetMicrophone
-void fn_80050C3C(Level* level, Microphone* microphone) {
+void SetMicrophone__6CLevelFP11CMicrophone(Level* level, Microphone* microphone) {
     fn_8022593C(&level->microphones);
     AddOneMicrophone(level, microphone);
 }
@@ -371,7 +371,7 @@ void EndActor__6CLevelFP6CActor(Level* level, CActor* actor) {
 }
 
 // CLevel::DoNotUpdate
-void fn_80050F80(Level* level) { level->updateTime = lbl_8025A494; }
+void DoNotUpdate__6CLevelFv(Level* level) { level->updateTime = lbl_8025A494; }
 
 void CLevel_UpdateIncrementalLoad() {}
 
@@ -384,13 +384,13 @@ void fn_80050F94(Level* level, CActor* actor) {
 }
 
 // CLevel::UpdateSounds
-void fn_80050FE4(Level* level, float) {
+void UpdateSounds__6CLevelFf(Level* level, float) {
     if (Exists(level->sounds))
-        fn_8007F9A8(level->sounds, level);
+        Update__7CSoundsFP6CLevel(level->sounds, level);
 }
 
 // CLevel::UpdateNavigationData
-void fn_80051024(Level* level, float) {
+void UpdateNavigationData__6CLevelFf(Level* level, float) {
     if (Exists(level->navigation))
         level->navigation->Update(level);
 }
@@ -399,13 +399,13 @@ void fn_80051024(Level* level, float) {
 void fn_80051078(Level* level, float) { Update__4CFogFf(&level->settings.fog); }
 
 // CLevel::UpdatePerformanceGroups
-void fn_8005109C(Level* level, float seconds) { fn_8007A690(level->performances, seconds); }
+void fn_8005109C(Level* level, float seconds) { Update__18CPerformanceGroupsFf(level->performances, seconds); }
 
 // CLevel::UpdateClock
-void fn_800510C0(Level* level, float seconds) {
+void UpdateClock__6CLevelFf(Level* level, float seconds) {
     ClockTime before = level->clock->time;
     if (Update__13CGeneralClockFf(level->clock, seconds * level->clockRate) > 1)
-        fn_8004F94C(level, &before);
+        TriggerClockEvents__6CLevelFPC17CGeneralClockTime(level, &before);
 }
 
 // CLevel::CleanUp
@@ -486,19 +486,19 @@ void fn_80051430(Level*, int& pending) {
 void fn_8005149C() { _g_pMaterialManager->DeferredRender(1, 1); }
 
 // CLevel::TurnOnFog
-void fn_800514E0() {
+void TurnOnFog__6CLevelFv() {
     if (_g_pFogManager)
         _g_pFogManager->TurnOn();
 }
 
 // CLevel::TurnOffFog
-void fn_80051524() {
+void TurnOffFog__6CLevelFv() {
     if (_g_pFogManager)
         _g_pFogManager->TurnOff();
 }
 
 // CLevel::RenderFogPostEffect
-void fn_80051568(Level* level, Camera* camera) {
+void RenderFogPostEffect__6CLevelFP7CCamera(Level* level, Camera* camera) {
     if (camera && camera->portalPass)
         return;
     if (_g_pFogManager && !(FollowBehavior__13CJinxedCameraCFv(level) & 2))
@@ -506,7 +506,7 @@ void fn_80051568(Level* level, Camera* camera) {
 }
 
 // CLevel::RenderDebugInfo
-void fn_800515D8() {}
+void RenderDebugInfo__6CLevelFP7CCamera() {}
 
 // CLevel::RenderPortals
 void RenderPortals__6CLevelFP7CCamera(Level* level, Camera* camera) {
@@ -520,7 +520,7 @@ void RenderPortals__6CLevelFP7CCamera(Level* level, Camera* camera) {
 }
 
 // CLevel::RenderParticlesIfAppropriate
-void fn_8005163C(Level* level, Camera* camera) {
+void RenderParticlesIfAppropriate__6CLevelFP7CCamera(Level* level, Camera* camera) {
     int pass = camera ? camera->portalPass : 0;
     if (pass == 0 || pass == 3) {
         CMaterialManager_DeferredPreRender(_g_pMaterialManager);
@@ -538,14 +538,14 @@ void CLevel_SetupPostRenderSpecialEffects(Level* level, Camera* camera) {
 }
 
 void CLevel_FinishPostRenderSpecialEffects() {
-    fn_8007C0B0(_s_pPostProcessing__15CPostProcessing);
+    StopRender__15CPostProcessingFv(_s_pPostProcessing__15CPostProcessing);
     _s_pPostProcessing__15CPostProcessing->camera = 0;
     _s_pPostProcessing__15CPostProcessing->level = 0;
     Display__15CPostProcessingFv(_s_pPostProcessing__15CPostProcessing);
 }
 
 void CLevel_FinishPostRenderSpecialEffectsAfterOverlays(Level* level) {
-    fn_8007C15C(_s_pPostProcessing__15CPostProcessing);
+    StopRenderAfterOverlays__15CPostProcessingFv(_s_pPostProcessing__15CPostProcessing);
     _s_pPostProcessing__15CPostProcessing->camera = 0;
     _s_pPostProcessing__15CPostProcessing->level = 0;
     DisplayAfterOverlays__15CPostProcessingFv(_s_pPostProcessing__15CPostProcessing);
@@ -561,7 +561,7 @@ int CLevel_GetCurrentCameraMatrix(const Level* level, Matrix4* matrix) {
 }
 
 // CLevel::EndRender
-void fn_800517F8(Level*, Camera* camera) {
+void EndRender__6CLevelFP7CCamera(Level*, Camera* camera) {
     if (camera)
         camera->EndRender();
 }
@@ -583,7 +583,7 @@ bool fn_800518A4(const Level* level, const Vector3& position) {
 void HandleScaleCollisions__6CLevelFR6CActorRC7vector3iPC6CActor() {}
 
 // CLevel::DamageActors
-int fn_8005191C(Level* level, const CActor* attacker, const float& amount, const int& kinds, int damageOthers,
+int DamageActors__6CLevelFPC6CActorRCfRCiiiiPC6CActor(Level* level, const CActor* attacker, const float& amount, const int& kinds, int damageOthers,
                 int damageAttacker, int damageKind, const CActor* except) {
     int damaged = 0;
     for (DeepIteratorAll it(level->actors->First()); it.HasMore(); ++it) {
@@ -642,7 +642,7 @@ CActor* Player__6CLevelCFi(const Level* level, int index) {
 }
 
 // CLevel::ParseProperty
-int fn_80051E0C(Level* level, TextFileParser* parser) {
+int ParseProperty__6CLevelFR15CTextFileParser(Level* level, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, level, &lbl_8025A37C))
         parsed = 1;
@@ -673,7 +673,7 @@ bool IsEmpty__6CLevelCFv(const Level* level) {
 }
 
 // CLevel::ActivateTimeWarp
-void fn_80051F88(Level* level, float warp, float duration, float ramp) {
+void ActivateTimeWarp__6CLevelFfff(Level* level, float warp, float duration, float ramp) {
     level->timeWarp = warp;
     level->timeWarpDuration = duration;
     level->timeWarpRamp = ramp;
@@ -697,7 +697,7 @@ void HandleEndOfVideoStream__FPv(void* owner) {
 }
 
 // CLevel::SetHandlerForEndOfVideoStream
-void fn_800520A0(Level* level) {
+void SetHandlerForEndOfVideoStream__6CLevelFv(Level* level) {
     if (lbl_802A4B48) {
         lbl_802A4A60 = level;
         lbl_802A4B48->Notify(level, HandleEndOfVideoStream__FPv);
@@ -705,7 +705,7 @@ void fn_800520A0(Level* level) {
 }
 
 // CLevel::SetCurrentFragmentNumber
-void fn_800520CC(Level* level, int number) {
+void SetCurrentFragmentNumber__6CLevelFi(Level* level, int number) {
     level->fragmentNumber = number;
     level->fragment = number ? level->fragments->Get(number) : 0;
 }
@@ -731,10 +731,10 @@ int AddFragment__6CLevelFP6CActorPCcPCci(Level* level, CActor* actor, const char
 }
 
 // CLevel::SetFingeredActor
-void fn_80052204(Level* level, int finger, CActor* actor) { level->fingered[finger].link(actor); }
+void SetFingeredActor__6CLevelFiP6CActor(Level* level, int finger, CActor* actor) { level->fingered[finger].link(actor); }
 
 // CLevel::SetFocus of the first focus
-void fn_80052234(Level* level, CActor* actor, int notify) {
+void SetFocus__6CLevelFP6CActori(Level* level, CActor* actor, int notify) {
     ActorPtr& focus = level->focus[0];
     ActorPtr& previous = level->previousFocus[0];
     previous = focus;

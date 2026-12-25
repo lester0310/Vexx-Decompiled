@@ -20,7 +20,7 @@ void Update__11CHobbleTrodFf(Clinger* self, float time) {
                    && distanceSquared(self->Position(), player->Position()) < self->value148 * lbl_8031EC00) {
             self->V13(6, self, lbl_802A7DD4);
             player->V54(self, 5, 0, 0);
-            link__t8safe_ptr1Z6CActorP6CActor(&self->joint, fn_800E1DFC(self));
+            link__t8safe_ptr1Z6CActorP6CActor(&self->joint, FindFirstInstance__10CLightningFPC6CActor(self));
             self->V76(1);
             self->waits = 0;
             self->clingTime = 0.0f;

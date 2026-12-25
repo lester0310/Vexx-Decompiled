@@ -20,7 +20,7 @@ extern const float lbl_8027A55C;
 
 void* fn_80197AB0(void* self);
 unsigned int FollowBehavior__13CJinxedCameraCFv(void* level);
-void fn_8004FE84(void* level, FixedVec* outList, const BBox* box, int flags);
+void ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(void* level, FixedVec* outList, const BBox* box, int flags);
 void fn_801ACC84(void* target, float val);
 
 void fn_80177EDC(char* self) {
@@ -44,7 +44,7 @@ void fn_80177EDC(char* self) {
             list.begin = list.buf;
             list.end = list.buf;
             list.cap = list.buf + 50;
-            fn_8004FE84(*(void**)(self + 0x58), &list, pb, 32);
+            ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(*(void**)(self + 0x58), &list, pb, 32);
 
             float val = lbl_8027A55C;
             if (list.begin != list.end) {

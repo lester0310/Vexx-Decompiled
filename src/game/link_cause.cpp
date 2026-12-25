@@ -81,7 +81,7 @@ static const PredefinedCause lbl_8025B50C[45] = {
     {"VidStr", 46, fn_8005D9C0},
     {"Was reset", 38, 0},
 };
-const char* fn_800D4518(const CActor* actor);
+const char* ModeName__6CActorCFv(const CActor* actor);
 }
 
 #pragma implementation
@@ -168,7 +168,7 @@ extern const char lbl_8025B318[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x800577A8 (64 bytes): ModeMatches__10CLinkCauseCFRC6CActor
 inline int CLinkCause::ModeMatches(const CActor& actor) const {
-    return x_stricmp(fn_800D4518(&actor), mode.data) == 0;
+    return x_stricmp(ModeName__6CActorCFv(&actor), mode.data) == 0;
 }
 
 // 0x800577E8 (8 bytes): ConditionIsTrue__10CLinkCauseCFPC9CParticlePCv

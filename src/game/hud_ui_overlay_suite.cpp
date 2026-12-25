@@ -277,7 +277,7 @@ void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
 void fn_800D6450(CActor*, int);
 void Render__6CActorFv(CActor*);
-void fn_80042504(CGame*, unsigned int);
+void SetGlobalRenderFlags__5CGameFUi(CGame*, unsigned int);
 void fn_80208A94(CActor*);
 }
 inline void SetTable(CActor* self, void** table) { *reinterpret_cast<void***>(&self->unknown116[492]) = table; }
@@ -334,9 +334,9 @@ void fn_80208B54(CActor* self) {
 void fn_80208BE8(CActor* self) {
     self->PlaceAtCamera();
     unsigned int flags = _g_Game->renderFlags;
-    fn_80042504(_g_Game, 0x35000000);
+    SetGlobalRenderFlags__5CGameFUi(_g_Game, 0x35000000);
     Render__6CActorFv(self);
-    fn_80042504(_g_Game, flags);
+    SetGlobalRenderFlags__5CGameFUi(_g_Game, flags);
 }
 }
 
@@ -750,20 +750,20 @@ view* ENG_GetActiveView__Fv();
 int SphereInView__4viewFQ24view6systemRC7vector3f(view*, int, const vector3&, float);
 int SphereOnViewFrustum__4viewFQ24view6systemRC7vector3f(view*, int, const vector3&, float);
 void GetBindMatrix__Q24Anim9CSkeletonCFiR7matrix4(void* skeleton, int bone, matrix4& out);
-void fn_800F4B08(void* skeleton, vector3& position, quaternion& rotation, int count, AnimationStream** streams, StreamControl** controls,
+void EvaluateLocalRoot__Q24Anim9CSkeletonCFR7vector3R10quaternioniPPCQ24Anim15CSkeletonStreamPPCQ24Anim11CStreamDataPQ24Anim16CEvaluatedStreamPQ24Anim16CEvaluatedStreamf(void* skeleton, vector3& position, quaternion& rotation, int count, AnimationStream** streams, StreamControl** controls,
                  BonePose* from, BonePose* to, float blend);
 void Evaluate__Q24Anim9CSkeletonCFP7matrix4RC7matrix4iPPCQ24Anim15CSkeletonStreamPPCQ24Anim11CStreamDataPQ24Anim16CEvaluatedStreamPQ24Anim16CEvaluatedStreamfPQ24Anim13CBoneOverride(void* skeleton, matrix4* bones, const matrix4& root, int count, AnimationStream** streams, StreamControl** controls,
                  BonePose* from, BonePose* to, float blend, MeshOverride* overrides);
 void fn_800F6FA8(void* skeleton, matrix4* bones, const matrix4& root);
 int UpdateTime__Q24Anim15CSkeletonStreamCFRQ24Anim11CStreamDataf(const AnimationStream* stream, StreamControl& control, float time);
-void fn_800F873C(const AnimationStream* stream, int bone, int frame, quaternion& rotation);
-void fn_800F8BA8(const AnimationStream* stream, int bone, int frame, vector3& translation);
+void GetRotateKey__Q24Anim15CSkeletonStreamCFiiR10quaternion(const AnimationStream* stream, int bone, int frame, quaternion& rotation);
+void GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(const AnimationStream* stream, int bone, int frame, vector3& translation);
 vector3 TransformByBindMatrix__Q24Anim9CSkeletonCFiRC7vector3(void* skeleton, int bone, const vector3& offset);
 void __dt__5CMeshFv(CDynamicMeshBase*, int);
 float GetAnimationDuration__5CMeshCFi(const CMesh*, int index);
 void Update__Q25Morph10CLayerDataFf(MorphLayer*, float time);
 void Reset__Q25Morph11CMorphTableFv(MorphTable*);
-void fn_800FC968(void* stream, MorphData*, float time);
+void UpdateKeys__Q25Morph12CMorphStreamCFRQ24Anim11CStreamDataf(void* stream, MorphData*, float time);
 void Evaluate__Q25Morph12CMorphStreamCFRQ25Morph11CMorphTableRCQ25Morph17CMorphTargetsBaseRCQ24Anim11CStreamDatai(void* stream, MorphTable*, void* targets, MorphData*, int layer);
 void Evaluate__Q25Morph12CMorphStreamCFRQ25Morph11CMorphTableRCQ25Morph17CMorphTargetsBasefi(void* stream, MorphTable*, void* targets, float weight, int layer);
 matrix4 fn_802213BC(const matrix4&, const matrix4&);
@@ -995,12 +995,12 @@ void SetInitialAnim__16CDynamicMeshBaseFv(CDynamicMeshBase* self) {
         return;
     const AnimationStream* stream = self->Animation(self->requests[self->current].index);
     vector3 translation;
-    fn_800F8BA8(stream, 0, 0, translation);
+    GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(stream, 0, 0, translation);
     self->poses[0][0].translation = self->poses[1][0].translation = Point(translation);
     self->rootPosition = vector3(translation);
     {
         quaternion rotation;
-        fn_800F873C(stream, 0, 0, rotation);
+        GetRotateKey__Q24Anim15CSkeletonStreamCFiiR10quaternion(stream, 0, 0, rotation);
         self->poses[0][0].rotation = self->poses[1][0].rotation = rotation;
     }
     self->rootRotation = self->poses[0][0].rotation;
@@ -1080,7 +1080,7 @@ void Update__16CDynamicMeshBaseFf(CDynamicMeshBase* self, float time, float& bef
         self->lastOffset = self->offset;
         BonePose* pose = self->poses[self->toPose];
         vector3 translation;
-        fn_800F8BA8(stream, 0, 0, translation);
+        GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(stream, 0, 0, translation);
         vector3 start;
         start = vector3(translation);
         vector4& value = pose->translation;
@@ -1098,21 +1098,21 @@ void Update__16CDynamicMeshBaseFf(CDynamicMeshBase* self, float time, float& bef
         controls[1] = &self->secondControl;
         count = 2;
     }
-    fn_800F4B08(self->resource->Skeleton(), self->rootPosition, self->rootRotation, count, streams, controls, self->poses[self->fromPose],
+    EvaluateLocalRoot__Q24Anim9CSkeletonCFR7vector3R10quaternioniPPCQ24Anim15CSkeletonStreamPPCQ24Anim11CStreamDataPQ24Anim16CEvaluatedStreamPQ24Anim16CEvaluatedStreamf(self->resource->Skeleton(), self->rootPosition, self->rootRotation, count, streams, controls, self->poses[self->fromPose],
                 self->poses[self->toPose], self->poseBlend);
     self->rootPosition.x *= self->control.keep.x;
     self->rootPosition.y *= self->control.keep.y;
     self->rootPosition.z *= self->control.keep.z;
     if (changed) {
         vector3 translation;
-        fn_800F8BA8(stream, 0, 0, translation);
+        GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(stream, 0, 0, translation);
         self->rootMovement = self->rootPosition - vector3(translation);
     } else if (self->state != 2) {
         if (self->state == 1) {
             vector3 translation;
-            fn_800F8BA8(stream, 0, stream->frameCount - 1, translation);
+            GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(stream, 0, stream->frameCount - 1, translation);
             self->rootMovement = vector3(translation) - self->lastRootPosition;
-            fn_800F8BA8(stream, 0, 0, translation);
+            GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(stream, 0, 0, translation);
             self->rootMovement += self->rootPosition - vector3(translation);
         } else {
             self->rootMovement = self->rootPosition - self->lastRootPosition;
@@ -1126,7 +1126,7 @@ void Update__16CDynamicMeshBaseFf(CDynamicMeshBase* self, float time, float& bef
     self->offset.z = self->rootPosition.z * (1.0f - self->control.remove.z);
     {
         vector3 translation;
-        fn_800F8BA8(stream, 0, 0, translation);
+        GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(stream, 0, 0, translation);
         vector3 start;
         start = vector3(translation);
         self->offset.x += start.x * self->control.remove.x;
@@ -1258,12 +1258,12 @@ void GetBoneMatrixAtGivenTime__16CDynamicMeshBaseCFR7matrix4ifi(CDynamicMeshBase
     control.nextFrame = (control.frame + 1 + frames) % frames;
     control.fraction = position - static_cast<int>(position);
     vector3 a, b;
-    fn_800F8BA8(stream, 0, control.frame, a);
-    fn_800F8BA8(stream, 0, control.nextFrame, b);
+    GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(stream, 0, control.frame, a);
+    GetTranslateKey__Q24Anim15CSkeletonStreamCFiiRQ24Anim8CVector3(stream, 0, control.nextFrame, b);
     vector3 translation = Lerp(a, b, control.fraction);
     quaternion c, d;
-    fn_800F873C(stream, 0, control.frame, c);
-    fn_800F873C(stream, 0, control.nextFrame, d);
+    GetRotateKey__Q24Anim15CSkeletonStreamCFiiR10quaternion(stream, 0, control.frame, c);
+    GetRotateKey__Q24Anim15CSkeletonStreamCFiiR10quaternion(stream, 0, control.nextFrame, d);
     quaternion rotation;
     Blend(c, d, control.fraction, rotation);
     rotation.Renormalize();
@@ -1408,7 +1408,7 @@ void LoadMorphExpressionStreams__16CDynamicMeshBaseFPC20CStreamFileNamesList(CDy
 void UpdateMorphs__16CDynamicMeshBaseFf(CDynamicMeshBase* self, float time) {
     void* stream = self->MorphOf(self->control.index);
     if (stream && self->morphData->weight > 0.0f)
-        fn_800FC968(stream, self->morphData, self->control.time);
+        UpdateKeys__Q25Morph12CMorphStreamCFRQ24Anim11CStreamDataf(stream, self->morphData, self->control.time);
     self->activeMorphs = 0;
     if (self->morphLayers) {
         MorphLayer* layer = self->morphLayers;

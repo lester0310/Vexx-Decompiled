@@ -71,7 +71,7 @@ float GetFrame__10CAnimTimerCFf(const AnimTimer* self, float seconds) {
 }
 
 // 0x800F9F5C CAnimTimer::CAnimTimer
-AnimTimer* fn_800F9F5C(AnimTimer* self) {
+AnimTimer* __ct__10CAnimTimerFv(AnimTimer* self) {
     __ct__14CAnimLinkTokenFv(self);
     self->methods = lbl_802AF390;
     self->frame = 0;
@@ -192,7 +192,7 @@ extern const double lbl_8026AB40 = 4503601774854144.0;
 extern const float lbl_8026AB48[] = {0.0f, 0.0001f, 0.0f, 0.0001f, 0.0f};
 
 // 0x800FA260 CAnimTimer::UpdateDuration
-void fn_800FA260(AnimTimer* self) {
+void UpdateDuration__10CAnimTimerFv(AnimTimer* self) {
     float frames = self->looping ? self->loopFrame : self->frameCount;
     if (self->rate > 0.0001f) self->duration = frames / self->rate;
     else self->duration = 0.0f;

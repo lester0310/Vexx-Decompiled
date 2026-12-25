@@ -46,7 +46,7 @@ void clear__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1
 void EndFollowingParticles__6CActorFv(GeometryActor*);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(void*);
 extern void (*lbl_802A6758)();
-void fn_800D26A0(GeometryActor*);
+void UnloadGeometry__6CActorFv(GeometryActor*);
 void RemoveComplexCollisionGeometry__6CActorFv(GeometryActor*);
 ActorGeometry* __ct__9CGeometryFP6CActorPCcPC20CStreamFileNamesList(void*, GeometryActor*, const char*, void*);
 void fn_800D18A0(GeometryActor*, ActorGeometry*);
@@ -55,14 +55,14 @@ const char* GeometryFileName__6CActorCFv(GeometryActor*);
 void RemovePart__18CCollisionGeometryFi(CollisionGeometry*, int);
 void RefreshCollisionGeometry__6CActorFv(GeometryActor*);
 void RefreshWorldSphere__6CActorFv(GeometryActor*);
-void* fn_800D2ACC(GeometryActor*);
-void* fn_800D680C(GeometryActor*);
-void fn_800FB380(void*, void*);
+void* Mesh__6CActorFv(GeometryActor*);
+void* Bounds__6CActorCFv(GeometryActor*);
+void SetBounds__5CMeshFPC7vector3(void*, void*);
 void AddComplexCollisionGeometry__6CActorFv(GeometryActor*);
 int ActorCanSkipTurningCollisions__FRC6CActor(GeometryActor*);
-void fn_800D5340(GeometryActor*);
+void CreateMeshHotPoints__6CActorFv(GeometryActor*);
 void CreateAnimationTransitions__6CActorFv(GeometryActor*);
-void fn_800CF90C(GeometryActor*);
+void LoadMorphExpressions__6CActorFv(GeometryActor*);
 void fn_800D6524(GeometryActor*);
 void SetGridPlacements__6CActorFv(GeometryActor*);
 
@@ -90,16 +90,16 @@ void* DrivingMachinePart__6CActorCFv(GeometryActor* self) {
     return 0;
 }
 
-void fn_800D25F8(GeometryActor* self, const char* name, int wait) {
+void LoadGeometry__6CActorFPCci(GeometryActor* self, const char* name, int wait) {
     if (!name || !*name) return;
-    fn_800D26A0(self);
+    UnloadGeometry__6CActorFv(self);
     char* options = self->type ? self->type + 76 : 0;
     fn_800D18A0(self, __ct__9CGeometryFP6CActorPCcPC20CStreamFileNamesList(__nw__19CGameClassAllocatorUi(56), self, name, options));
     if (wait)
         while (!ResourcesAreLoaded__6CActorCFv(self)) lbl_802A6758();
 }
 
-void fn_800D26A0(GeometryActor* self) {
+void UnloadGeometry__6CActorFv(GeometryActor* self) {
     if (self->geometry) {
         RemoveComplexCollisionGeometry__6CActorFv(self);
         fn_800D18A0(self, 0);
@@ -123,19 +123,19 @@ void RemoveComplexCollisionGeometry__6CActorFv(GeometryActor* self) {
 
 void HandleMeshLoaded__6CActorFP9CGeometry(GeometryActor* self, ActorGeometry* geometry) {
     fn_800D18A0(self, geometry);
-    if (fn_800D2ACC(self)) {
-        void* resource = fn_800D680C(self);
-        if (resource) fn_800FB380(fn_800D2ACC(self), resource);
+    if (Mesh__6CActorFv(self)) {
+        void* resource = Bounds__6CActorCFv(self);
+        if (resource) SetBounds__5CMeshFPC7vector3(Mesh__6CActorFv(self), resource);
     }
     AddComplexCollisionGeometry__6CActorFv(self);
     if (ActorCanSkipTurningCollisions__FRC6CActor(self)) self->flags |= 4;
-    fn_800D5340(self);
+    CreateMeshHotPoints__6CActorFv(self);
 }
 
 void HandleAnimationsLoaded__6CActorFP9CGeometry(GeometryActor* self, ActorGeometry* geometry) {
     fn_800D18A0(self, geometry);
     CreateAnimationTransitions__6CActorFv(self);
-    fn_800CF90C(self);
+    LoadMorphExpressions__6CActorFv(self);
 }
 
 void HandleAllResourcesLoaded__6CActorFP9CGeometry(GeometryActor* self, ActorGeometry* geometry) {

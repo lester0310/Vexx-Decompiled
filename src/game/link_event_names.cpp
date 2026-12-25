@@ -8,18 +8,18 @@ extern "C" {
 extern const float lbl_8025BCBC = 0.0f;
 
 CLinkEvent* MakeEventToFall__Fv();
-CLinkEvent* fn_8005A128();
+CLinkEvent* MakeEventToHide__Fv();
 CLinkEvent* MakeEventToHold__Fv();
 CLinkEvent* MakeEventToRelease__Fv();
-CLinkEvent* fn_8005A1DC();
-CLinkEvent* fn_8005A208();
-CLinkEvent* fn_8005A234();
-CLinkEvent* fn_8005A260();
-CLinkEvent* fn_8005A28C();
-CLinkEvent* fn_8005A2B8();
-CLinkEvent* fn_8005A2E4();
-CLinkEvent* fn_8005A310();
-CLinkEvent* fn_8005A33C();
+CLinkEvent* MakeEventToStartTimer__Fv();
+CLinkEvent* MakeEventToStopTimer__Fv();
+CLinkEvent* MakeEventToTurnInvisible__Fv();
+CLinkEvent* MakeEventToTurnOffCollision__Fv();
+CLinkEvent* MakeEventToTurnOff__Fv();
+CLinkEvent* MakeEventToTurnOnCollision__Fv();
+CLinkEvent* MakeEventToTurnOn__Fv();
+CLinkEvent* MakeEventToTurnVisible__Fv();
+CLinkEvent* MakeEventToUnhide__Fv();
 CLinkEvent* MakeEventToChangeHistory__Fv();
 CLinkEvent* fn_8005A81C();
 CLinkEvent* fn_8005A844();
@@ -114,7 +114,7 @@ extern const PredefinedEvent lbl_8025BFF4[84] = {
     {"Group.", 22, fn_8006B658},
     {"GTFr", 21, fn_8006B518},
     {"Hey", 23, fn_8006B590},
-    {"Hide", 14, fn_8005A128},
+    {"Hide", 14, MakeEventToHide__Fv},
     {"Hist", 24, MakeEventToChangeHistory__Fv},
     {"HistCopy", 25, fn_8006B4F0},
     {"Hold", 26, MakeEventToHold__Fv},
@@ -161,21 +161,21 @@ extern const PredefinedEvent lbl_8025BFF4[84] = {
     {"SndMode", 62, fn_8006B978},
     {"SpawnActor", 66, fn_8006B338},
     {"SpawnParticle", 67, fn_8006B360},
-    {"Start timer", 69, fn_8005A1DC},
-    {"Stop timer", 70, fn_8005A208},
+    {"Start timer", 69, MakeEventToStartTimer__Fv},
+    {"Stop timer", 70, MakeEventToStopTimer__Fv},
     {"Text.", 71, fn_8006B060},
     {"Texture change", 72, fn_8006B4C8},
     {"Timer", 73, fn_8006B088},
     {"TimeWarp", 75, fn_8006B680},
     {"tod.", 74, fn_8006B248},
     {"Turn", 76, fn_8006B720},
-    {"Turn invisible", 77, fn_8005A234},
-    {"Turn off", 78, fn_8005A28C},
-    {"Turn off collision", 80, fn_8005A260},
-    {"Turn on", 79, fn_8005A2E4},
-    {"Turn on collision", 81, fn_8005A2B8},
-    {"Turn visible", 82, fn_8005A310},
-    {"Unhide", 83, fn_8005A33C},
+    {"Turn invisible", 77, MakeEventToTurnInvisible__Fv},
+    {"Turn off", 78, MakeEventToTurnOff__Fv},
+    {"Turn off collision", 80, MakeEventToTurnOffCollision__Fv},
+    {"Turn on", 79, MakeEventToTurnOn__Fv},
+    {"Turn on collision", 81, MakeEventToTurnOnCollision__Fv},
+    {"Turn visible", 82, MakeEventToTurnVisible__Fv},
+    {"Unhide", 83, MakeEventToUnhide__Fv},
     {"Vel.", 85, fn_8006B8B0},
     {"VidStr.", 84, fn_8006B860},
     {"Wdgt.", 86, fn_8006B8D8},

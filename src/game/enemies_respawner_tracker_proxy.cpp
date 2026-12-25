@@ -47,12 +47,12 @@ void SetRendered__6CActorFi(void*, int);
 void* Player__11CJinxedGameCFv(void*);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 void FirstActorByName__10CActorTreeCFPCc(void*, void*, const char*, ...);
-void* fn_800438AC(void*, int, int, int);
+void* TopmostLevel__5CGameCFUiii(void*, int, int, int);
 void* __rf__17safe_ptrCFv(void*);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
 void* fn_80081104(void*, int);
-void* fn_800D2424(void*);
-void* fn_800D5F8C(void*);
+void* JoystickIsActive__6CActorCFv(void*);
+void* Joystick__6CActorFv(void*);
 float fn_800863AC(void*, int);
 void* DrivingMachinePart__6CActorCFv(void*);
 void* FindMachineConnection__6CActorCFP6CActor(void*, void*);
@@ -60,7 +60,7 @@ void GetHotPoint__6CActorCFiR7matrix4(void*, int, void*);
 void SetObjectToWorld__6CActorFRC7matrix4(void*, void*);
 void Render__6CActorFv(void*);
 void HandlePlayedSound__6CActorFRC10CSoundInfoiii(void*, void*, int);
-void fn_800CC3E0(void*);
+void TurnOff__6CActorFv(void*);
 void TurnOn__6CActorFv(void*);
 void SetMode__6CActorFii(void*);
 void CDebugI_PrintToScreen_802269B0(void*, const char*, float, float, ...);
@@ -606,7 +606,7 @@ void TurnOn__18CPlayerLineMonitorFv(char* self) {
 void TurnOff__18CPlayerLineMonitorFv(char* self) {
     *(void**)(self + 616) = 0;
     *(float*)(self + 620) = lbl_80286C64;
-    fn_800CC3E0(self);
+    TurnOff__6CActorFv(self);
     RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
 }
 
@@ -733,7 +733,7 @@ void Update__23CPlayerProximityMonitorFf(char* self, float dt) {
 
 void TurnOff__23CPlayerProximityMonitorFv(char* self) {
     *(void**)(self + 616) = 0;
-    fn_800CC3E0(self);
+    TurnOff__6CActorFv(self);
     RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
 }
 
@@ -914,7 +914,7 @@ int fn_801E600C(void* self, void* parser) {
 void fn_801E6074(void* self, void* actor, int type) {
     HandlePlayedSound__6CActorFRC10CSoundInfoiii(self, actor, type);
     if (type == 5) {
-        char* level = (char*)fn_800438AC(_g_Game, 2, 0, 0);
+        char* level = (char*)TopmostLevel__5CGameCFUiii(_g_Game, 2, 0, 0);
         char* target;
         if (level) {
             char* found;
@@ -1052,10 +1052,10 @@ void fn_801E65D8(int initialize, int priority) {
 
 void Update__9CWindShipFf(char* self, float dt) {
     int active = 0;
-    if (*(void**)(self + 552) && fn_800D2424(self))
+    if (*(void**)(self + 552) && JoystickIsActive__6CActorCFv(self))
         active = 1;
     if (active) {
-        char* state = (char*)fn_800D5F8C(self);
+        char* state = (char*)Joystick__6CActorFv(self);
         float scale = fn_800863AC(*(void**)(state + 4), 128);
         dt *= scale + scale + lbl_80287190;
     }

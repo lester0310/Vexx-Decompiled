@@ -230,7 +230,7 @@ struct WidgetMethods {
 };
 extern "C" {
 void fn_800D6450(Widget*, int);
-void fn_800843C0(VideoPlayer*);
+void Stop__22CStreamingVideoManagerFv(VideoPlayer*);
 extern const char lbl_802ADCE8[], lbl_802AE630[];
 }
 struct Parser {
@@ -297,15 +297,15 @@ void Setup__11CVideoActorFv(VideoActor* self) {
 extern const char lbl_8026A16C[] = "Could not play video: %s";
 
 // 0x800EEF94 CVideoActor::Begin
-void fn_800EF274(Actor*);
+void HandleEndOfVideoStream__11CVideoActorFPv(Actor*);
 void HandleEndOfVideoStream__11CVideoActorFi(VideoActor* self, int stop) {
     if (fn_800EF2A0(self) && lbl_802A4B48) {
         if (!stop && (self->field270 == -1 || --self->field270 >= 0)) {
             Play__22CStreamingVideoManagerFPCcf(lbl_802A4B48, self->fileName.data, 1.0f);
-            lbl_802A4B48->notify(self, fn_800EF274);
+            lbl_802A4B48->notify(self, HandleEndOfVideoStream__11CVideoActorFPv);
         } else {
             lbl_802A4B48->notify(0, 0);
-            fn_800843C0(lbl_802A4B48);
+            Stop__22CStreamingVideoManagerFv(lbl_802A4B48);
             LayerActor* target = ((LayerActor**)self)[22];
             if (target) target->finish();
             if (self->field274) ((WidgetMethods*)self)->refresh();
@@ -355,14 +355,14 @@ extern "C" {
 void Begin__11CVideoActorFv(VideoActor* self) {
     if (self->fileName.length()) {
         if (lbl_802A4B48 && Play__22CStreamingVideoManagerFPCcf(lbl_802A4B48, self->fileName.data, 1.0f)) {
-            lbl_802A4B48->finished = fn_800EF274;
+            lbl_802A4B48->finished = HandleEndOfVideoStream__11CVideoActorFPv;
             lbl_802A4B48->owner = self;
         } else LogWarning__5CGameFPCce(_g_Game, lbl_8026A16C, self->fileName.data);
     }
 }
 
-// 0x800EF274 fn_800EF274
-void fn_800EF274(Actor* self) {
+// 0x800EF274 HandleEndOfVideoStream__11CVideoActorFPv
+void HandleEndOfVideoStream__11CVideoActorFPv(Actor* self) {
     if (self) HandleEndOfVideoStream__11CVideoActorFi((VideoActor*)self, 0);
 }
 

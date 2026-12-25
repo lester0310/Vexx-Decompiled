@@ -113,7 +113,7 @@ extern "C" {
     void fn_80005FE8(int*, int*, int*, int*);
     void fn_8000601C(int, int, int, int);
     void fn_80006190(matrix4*);
-    void fn_8000630C(void);
+    void ENG_GetRenderTarget__Fv(void);
 
     void fn_80013FC4(int, float);
     void fn_800142B8(int);
@@ -224,7 +224,7 @@ int fn_80011A48(void)
     return 1;
 }
 
-void fn_80011B20(const matrix4* m1, const matrix4* m2)
+void DRAW_SetL2W__FPC7matrix4PC7matrix4(const matrix4* m1, const matrix4* m2)
 {
     matrix4 w2v;
     matrix4 prod;
@@ -707,7 +707,7 @@ void fn_800137F8(int p0, int p1, int p2, float z, float alpha, int p3, int p4, i
     }
 
     fn_8002E9CC(1, 1, 0, 3);
-    fn_8000630C();
+    ENG_GetRenderTarget__Fv();
 
     static const float s_zero = 0.0f;
     static const float s_one = 1.0f;

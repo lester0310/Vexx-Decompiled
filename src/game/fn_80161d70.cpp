@@ -8,7 +8,7 @@ extern const void* lbl_802A633C;
 
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const void*, void*);
-void* fn_800F07F0(void*);
+void* FinalText__7CWidgetCFv(void*);
 int x_strlen__FPCc(const char*);
 void SetTimer__6CActorFf(void*, float);
 
@@ -56,7 +56,7 @@ void AdjustCreditTextTimer__21CSpecialCaseLinkEventCFR6CActorR6CActor(void* self
         delay = lbl_80276524;
     }
 
-    char* text = static_cast<char*>(fn_800F07F0(widget));
+    char* text = static_cast<char*>(FinalText__7CWidgetCFv(widget));
     delay = delay + static_cast<float>(x_strlen__FPCc(text)) / lbl_80276528;
     SetTimer__6CActorFf(owner, delay);
 }

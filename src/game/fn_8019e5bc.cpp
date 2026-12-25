@@ -15,7 +15,7 @@ extern const char lbl_8027D8E0[];
 extern const float lbl_8027D8EC;
 
 void* FindHistoryItem__10CHistoriesCFPCcUs(void* histories, const char* name, unsigned short id);
-int fn_80043CC8(void* game, void* item);
+int HistoryItemValue__5CGameFUi(void* game, void* item);
 void* FirstActorByName__10CActorTreeCFPCc(void* outActor, void* tree, const char* name, ...);
 void SetActive__6CActorFi(void* actor, int active);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void* game, void* item, int, int, int, int, int);
@@ -31,7 +31,7 @@ int fn_8019E5BC(void* unused, char* self) {
         void* game = *(void**)&_g_JinxedGame;
         const char* name = lbl_80273C84;
         void* item = FindHistoryItem__10CHistoriesCFPCcUs(*(void**)((char*)game + 176), name, 21);
-        if (fn_80043CC8(game, item) == 3) {
+        if (HistoryItemValue__5CGameFUi(game, item) == 3) {
             void* tree = *(void**)(*(char**)(self + 88) + 172);
             void* found;
             FirstActorByName__10CActorTreeCFPCc(&found, tree, lbl_8027D8E0);

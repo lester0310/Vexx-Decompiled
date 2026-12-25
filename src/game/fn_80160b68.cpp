@@ -139,7 +139,7 @@ int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z
 void fn_80161C30(const CSpecialCaseLinkEvent* self);
 const char* DataFileName__5CGameCFPCc(void* game, const char* path);
 char* FindLevelByFileName__5CGameCFPCc(void* game, const char* filename);
-void fn_80043490(void* game, char* level);
+void RemoveLevel__5CGameFP6CLevel(void* game, char* level);
 }
 
 extern "C" void Apply__21CSpecialCaseLinkEventCFP6CActorP6CActorP6CActor(const CSpecialCaseLinkEvent* self, CActor* unused, CActor* source, CActor* target) {
@@ -244,7 +244,7 @@ extern "C" void Apply__21CSpecialCaseLinkEventCFP6CActorP6CActorP6CActor(const C
         char* found = FindLevelByFileName__5CGameCFPCc(game, name.c_str());
         if (found != 0) {
             *(int*)(found + 72) &= ~0x300;
-            fn_80043490(game, found);
+            RemoveLevel__5CGameFP6CLevel(game, found);
         }
         break;
     }

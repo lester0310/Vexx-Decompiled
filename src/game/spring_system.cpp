@@ -74,7 +74,7 @@ void ApplyForces__13CSpringSystemFfP16CStructuralPoint(SpringSystem* self, Sprin
 }
 
 // 0x800EE678 CSpringSystem::Integrate
-void fn_800EE678(SpringSystem* self, float seconds, SpringPoint* from, SpringPoint* rate, SpringPoint* to) {
+void Integrate__13CSpringSystemFfP16CStructuralPointP16CStructuralPointP16CStructuralPoint(SpringSystem* self, float seconds, SpringPoint* from, SpringPoint* rate, SpringPoint* to) {
     for (int i = 0; i < self->count; ++i) {
         to[i].velocity = from[i].velocity + rate[i].force * (seconds * from[i].mass);
         to[i].mass = from[i].mass;
@@ -134,7 +134,7 @@ SpringSystem* __ct__13CSpringSystemFv(SpringSystem* self) {
 }
 
 // 0x800EEA08 CSpringSystem::~CSpringSystem
-void fn_800EEA08(SpringSystem* self, int flags) {
+void __dt__13CSpringSystemFv(SpringSystem* self, int flags) {
     if (self->first) __builtin_vec_delete(self->first);
     if (self->second) __builtin_vec_delete(self->second);
     if (self->springs) __builtin_vec_delete(self->springs);
@@ -151,10 +151,10 @@ extern const float lbl_80269F88[] = {0.3f, 12.0f};
 
 // 0x800EEABC CSpringSystem::Update
 void ApplyForces__13CSpringSystemFfP16CStructuralPoint(SpringSystem* self, SpringPoint* points);
-void fn_800EE678(SpringSystem* self, float seconds, SpringPoint* from, SpringPoint* at, SpringPoint* to);
+void Integrate__13CSpringSystemFfP16CStructuralPointP16CStructuralPointP16CStructuralPoint(SpringSystem* self, float seconds, SpringPoint* from, SpringPoint* at, SpringPoint* to);
 void Update__13CSpringSystemFf(SpringSystem* self, float seconds) {
     ApplyForces__13CSpringSystemFfP16CStructuralPoint(self, self->current);
-    fn_800EE678(self, seconds, self->current, self->current, self->next);
+    Integrate__13CSpringSystemFfP16CStructuralPointP16CStructuralPointP16CStructuralPoint(self, seconds, self->current, self->current, self->next);
     SpringPoint* previous = self->current;
     self->current = self->next;
     self->next = previous;

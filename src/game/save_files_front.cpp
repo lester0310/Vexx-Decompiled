@@ -287,10 +287,10 @@ int ResolveFile2__16CTreeFileManagerFPCcPPcPiPib(const char* name, const char** 
 void sym_CTreeFileManager_Close(void* file);
 int Write__16CTreeFileManagerFPUiPCUci(void* file, const void* buffer, int size);
 void sym_CTreeFileManager_Flush(void* file);
-int fn_80045C68(void* file, int offset, int origin);
-int fn_80045CD4(void* file);
-int fn_80045CDC(void* file);
-int fn_80045CE4(void* file);
+int Seek__16CTreeFileManagerFPUiii(void* file, int offset, int origin);
+int Tell__16CTreeFileManagerFPUi(void* file);
+int AtEOF__16CTreeFileManagerFPUi(void* file);
+int Filelength__16CTreeFileManagerFPUi(void* file);
 void AsyncLoad__16CTreeFileManagerFPCcPFPCvUiPv_vPvii(const char* name, ReadCallback callback, void* user, int offset, int length);
 void fn_80045D70();
 int fn_80045DA0(const char* name);
@@ -413,7 +413,7 @@ CTreeFileManager::CTreeFileManager()
     x_GetIOHandlers(&open, &close, &read, &write, &flush, &seek, &tell, &endOfFile, &fileLength, &readAsync, &synchronize, &resolveFile,
                     &fileExists);
     x_SetIOHandlers(Open__16CTreeFileManagerFPCcPCc, sym_CTreeFileManager_Close, sym_CTreeFileManager_Read, Write__16CTreeFileManagerFPUiPCUci, sym_CTreeFileManager_Flush,
-                    fn_80045C68, fn_80045CD4, fn_80045CDC, fn_80045CE4, AsyncLoad__16CTreeFileManagerFPCcPFPCvUiPv_vPvii, fn_80045D70, ResolveFile__16CTreeFileManagerFPPCcPiPi, fn_80045DA0);
+                    Seek__16CTreeFileManagerFPUiii, Tell__16CTreeFileManagerFPUi, AtEOF__16CTreeFileManagerFPUi, Filelength__16CTreeFileManagerFPUi, AsyncLoad__16CTreeFileManagerFPCcPFPCvUiPv_vPvii, fn_80045D70, ResolveFile__16CTreeFileManagerFPPCcPiPi, fn_80045DA0);
     m_LookOutsideTreeFiles = 1;
     lbl_803039FC = this;
 }
@@ -643,7 +643,7 @@ int Write__16CTreeFileManagerFPUiPCUci(void* handle, const void* buffer, int siz
 void sym_CTreeFileManager_Flush(void* handle) { lbl_803039FC->flush(static_cast<CTreeFileHandle*>(handle)->handle); }
 
 // CTreeFileManager::Seek
-int fn_80045C68(void* handle, int offset, int origin) {
+int Seek__16CTreeFileManagerFPUiii(void* handle, int offset, int origin) {
     CTreeFileHandle* file = static_cast<CTreeFileHandle*>(handle);
     const int base = origin == 0 ? 0 : origin == 1 ? file->position : file->length;
     const int position = base + offset;
@@ -660,13 +660,13 @@ int fn_80045C68(void* handle, int offset, int origin) {
 }
 
 // CTreeFileManager::Tell
-int fn_80045CD4(void* handle) { return static_cast<CTreeFileHandle*>(handle)->position; }
+int Tell__16CTreeFileManagerFPUi(void* handle) { return static_cast<CTreeFileHandle*>(handle)->position; }
 
 // CTreeFileManager::EndOfFile
-int fn_80045CDC(void* handle) { return static_cast<CTreeFileHandle*>(handle)->endOfFile; }
+int AtEOF__16CTreeFileManagerFPUi(void* handle) { return static_cast<CTreeFileHandle*>(handle)->endOfFile; }
 
 // CTreeFileManager::FileLength
-int fn_80045CE4(void* handle) { return static_cast<CTreeFileHandle*>(handle)->length; }
+int Filelength__16CTreeFileManagerFPUi(void* handle) { return static_cast<CTreeFileHandle*>(handle)->length; }
 
 // CTreeFileManager::AsyncLoad
 void AsyncLoad__16CTreeFileManagerFPCcPFPCvUiPv_vPvii(const char* name, ReadCallback callback, void* user, int fileOffset, int fileLength) {

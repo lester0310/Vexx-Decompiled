@@ -138,7 +138,7 @@ RegisteredIt begin__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_s
 RegisteredIt fn_80244F94(void*, ...);
 RegisteredIt insert__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__FQ35x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__8iteratorRCPQ214CSpringManager16CRegisteredActor(void*, RegisteredIt, RegisteredActor* const*, ...);
 void fn_80244FF0(void*, int);
-void fn_800EEA08(SpringSystem*, int);
+void __dt__13CSpringSystemFv(SpringSystem*, int);
 float x_atan2__Fff(float, float);
 void fn_800EE864(SpringSystem*);
 int size__Q25x_std102list(const void*);
@@ -153,7 +153,7 @@ inline void SpringSystem::connect() {
 }
 extern "C" {
 Actor* __ct__14CSpringManagerFPCcPCcPCc(SpringManager* self, const char* name, const char* a, const char* b);
-void fn_800EDFA0(SpringManager* self);
+void Initialize__14CSpringManagerFv(SpringManager* self);
 void BuildChain__13CSpringSystemFi(SpringSystem* self, int count);
 SpringSystem* __ct__13CSpringSystemFv(SpringSystem* self);
 
@@ -281,7 +281,7 @@ Actor* __ct__14CSpringManagerFPCcPCcPCc(SpringManager* self, const char* name, c
     self->methods = lbl_802AE318;
     __ct__13CSpringSystemFv(&self->system);
     fn_80244FA8(self->list, Allocator());
-    fn_800EDFA0(self);
+    Initialize__14CSpringManagerFv(self);
     return self;
 }
 
@@ -291,12 +291,12 @@ void __dt__14CSpringManagerFv(SpringManager* self, int flags) {
     RegisteredIt it;
     for (it = begin__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv(self->list); it != fn_80244F94(self->list); ++it) __builtin_delete(*it);
     fn_80244FF0(self->list, 2);
-    fn_800EEA08(&self->system, 2);
+    __dt__13CSpringSystemFv(&self->system, 2);
     __dt__6CActorFv(self, flags);
 }
 
 // 0x800EDFA0 CSpringManager::Initialize
-void fn_800EDFA0(SpringManager* self) {
+void Initialize__14CSpringManagerFv(SpringManager* self) {
     SetRendered__6CActorFi(self, 0);
     self->options = 1024;
     SetCollision__6CActorFfi(self, 0.0f, 0);

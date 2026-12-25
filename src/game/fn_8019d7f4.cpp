@@ -6,7 +6,7 @@ void Render__6CActorFv();
 int fn_8019EA50(void*);
 void* Player__6CLevelCFi(void*, int);
 void* fn_8019ECF0(void*, void*);
-void fn_80015884(void*, const char*, ...);
+void x_format__Q25x_std6stringFPCce(void*, const char*, ...);
 void fn_8019DFF0(void*, void*, const char*);
 }
 
@@ -34,7 +34,7 @@ void fn_8019D7F4(void* thisPtr) {
             if (*(unsigned char*)((char*)player + 0x2E) != 0) {
                 x_std::string str;
                 void* arg = fn_8019ECF0(thisPtr, player);
-                fn_80015884(&str, lbl_8027D890, arg);
+                x_format__Q25x_std6stringFPCce(&str, lbl_8027D890, arg);
                 fn_8019DFF0(thisPtr, player, str.m_data);
             }
         }

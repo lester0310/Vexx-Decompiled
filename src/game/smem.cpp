@@ -81,7 +81,7 @@ void SMEM_InitModule(int size) {
     lbl_8029CAF8 = 1;
 }
 
-extern "C" void fn_8000DB34() {
+extern "C" void SMEM_KillModule__Fv() {
     if (lbl_8029CAF8) {
         __dt__8CPosTypeFv(lbl_8029CAFC[0]);
         __dt__8CPosTypeFv(lbl_8029CAFC[1]);

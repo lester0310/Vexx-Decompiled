@@ -221,7 +221,7 @@ struct NameText {
 };
 
 extern "C" {
-int fn_800ACD94(const char*, const ResourceTable*);
+int ResourceSystem_FindFilename__FPCcRCQ25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__(const char*, const ResourceTable*);
 int fn_800ACE48(ResourceTable*);
 unsigned int x_strlen__FPCc(const char*);
 unsigned int x_crc32__FPCUcUiUi(const char*, unsigned int, unsigned int);
@@ -239,7 +239,7 @@ DEFINE_RESOURCE_LOAD(Handle, makeHandle, loadHandle)
 
 #define DEFINE_RESOURCE_NAMED(Handle, makeHandle) \
 Handle makeHandle(ResourceTable* table, const char* name) { \
-    int found = fn_800ACD94(name, table); \
+    int found = ResourceSystem_FindFilename__FPCcRCQ25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__(name, table); \
     if (found != -1) \
         return Handle(found, table); \
     int slot = fn_800ACE48(table); \

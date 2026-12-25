@@ -11,7 +11,7 @@ extern "C" {
     
     
     
-    int fn_800886C0(CEmit*);
+    int CameraDistanceAcceptable__5CEmitFv(CEmit*);
     int fn_80234880(CEmitDef*, unsigned int);
     void EmitSome__5CEmitFUiff(CEmit*, unsigned int, float, float);
     int GetPosFromShape__5CEmitFR7matrix4(CEmit*, matrix4*);
@@ -205,7 +205,7 @@ void CheckEmit__5CEmitFf(CEmit* self, float time) {
         }
     }
     if ((self->unk1E8->GetMaxTotal() != 0 && self->unk1FC >= self->unk1E8->GetMaxTotal()) ||
-        fn_800886C0(self) == 0 ||
+        CameraDistanceAcceptable__5CEmitFv(self) == 0 ||
         (self->unk204 & 2) != 0 ||
         !self->HasFlag(0x8000)) {
         self->unk1F0 = time;

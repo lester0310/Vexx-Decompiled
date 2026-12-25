@@ -23,7 +23,7 @@ MinionTable* Make__13CShadowMinionFPCcPCcPCc(int type, int name, int file) {
 // 0x801DCCB0 (152 bytes)
 // Drops everything it holds.
 void End__13CShadowMinionFv(Creature* self) {
-    for (int left = fn_800D4CFC(self); left > 0; --left) {
+    for (int left = DrivenMachinePartCount__6CActorCFv(self); left > 0; --left) {
         Creature* part = DrivenMachinePart__6CActorCFi(self, 0);
         if (part)
             part->V55();
@@ -172,14 +172,14 @@ void fn_801DD374() {
 
 // 0x801DD378 (96 bytes)
 void fn_801DD378(Creature* self) {
-    int count = fn_800D4CFC(self);
+    int count = DrivenMachinePartCount__6CActorCFv(self);
     for (int i = 0; i < count; i++)
         DrivenMachinePart__6CActorCFi(self, i)->settings548 &= ~8;
 }
 
 // 0x801DD3D8 (96 bytes)
 void fn_801DD3D8(Creature* self) {
-    int count = fn_800D4CFC(self);
+    int count = DrivenMachinePartCount__6CActorCFv(self);
     for (int i = 0; i < count; i++)
         DrivenMachinePart__6CActorCFi(self, i)->settings548 |= 8;
 }

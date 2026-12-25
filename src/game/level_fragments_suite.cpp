@@ -158,7 +158,7 @@ void fn_80050530(int, int);
 int ResourcesAreLoaded__6CActorCFv(const Actor*);
 void SetNeverUpdates__6CActorFi(Actor*, int);
 void SetRendered__6CActorFi(Actor*, int);
-void fn_800D26A0(Actor*);
+void UnloadGeometry__6CActorFv(Actor*);
 void UnloadActorResources__FP6CActor(Actor*);
 void fn_80226934(FragmentNames*, const char*);
 void fn_80226424(FragmentNames*, int);
@@ -175,7 +175,7 @@ static inline void sendEvent(const ActorPtr& to, int event, int sender, const in
 static inline void sendFocus(const ActorPtr& to, int focused) { sendEvent(to, 25, 0, focused); }
 
 // 0x80052340: change the actor a camera follows, telling the old and the new one
-void fn_80052340(Level* self, int camera, Actor* actor, int notify) {
+void SetFocus__6CLevelFiP6CActori(Level* self, int camera, Actor* actor, int notify) {
     ActorPtr& previous = self->previousFocus[camera];
     ActorPtr& focus = self->focus[camera];
     __as__t8safe_ptr1Z6CActorRCt8safe_ptr1Z6CActor(previous, focus);
@@ -207,7 +207,7 @@ int HashedId__6CLevelFPCc(const char* name) {
     return hash.value;
 }
 
-int fn_800524D4(const Level* self) {
+int LastActorId__6CLevelCFv(const Level* self) {
     const ActorList* actors = reinterpret_cast<const ActorList*>(&self->allocator192);
     return (actors->last - actors->first) - 1;
 }
@@ -344,7 +344,7 @@ void Unload__14CLevelFragmentFv(Fragment* self) {
     SetNeverUpdates__6CActorFi(self->actor, 1);
     SetRendered__6CActorFi(self->actor, 0);
     Actor* actor = self->actor;
-    fn_800D26A0(actor);
+    UnloadGeometry__6CActorFv(actor);
     for (Actor* child = actor->FirstChild(); child; child = child->next)
         UnloadActorResources__FP6CActor(child);
     self->state = FRAGMENT_EMPTY;

@@ -2,7 +2,7 @@
 extern "C" {
 extern const float lbl_8027CF34;
 int GetRandomIdleTwitchAnimMode__13CPlayerObjectFv(void*);
-int fn_800D5944(void*, int);
+int PlayAnyModeAnimationFrom__6CActorFi(void*, int);
 float x_frand__Fff(float, float);
 
 int fn_801981DC(char* self, float dt) {
@@ -13,7 +13,7 @@ int fn_801981DC(char* self, float dt) {
         if (v <= lbl_8027CF34) {
             int state = GetRandomIdleTwitchAnimMode__13CPlayerObjectFv(self);
             *(int*)(p + 0xa3c) = state;
-            fn_800D5944(p, *(int*)(p + 0xa3c));
+            PlayAnyModeAnimationFrom__6CActorFi(p, *(int*)(p + 0xa3c));
             *(int*)(p + 0xf54) = 0;
             *(float*)(p + 0x270) =
                 x_frand__Fff(*(float*)(p + 0x4fc), *(float*)(p + 0x500));

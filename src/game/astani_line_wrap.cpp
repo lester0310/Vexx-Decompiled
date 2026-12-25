@@ -3,7 +3,7 @@ extern const float lbl_802750B4;
 extern const float lbl_802750B8;
 
 float* fn_0x8022DBB4(float*, const float*);
-void fn_800F054C(void*, float);
+void Update__7CWidgetFf(void*, float);
 void PrepareTextId__22CAstaniTranslatingTextFv(void*);
 
 void Update__22CAstaniTranslatingTextFf(void* self, float arg)
@@ -19,7 +19,7 @@ void Update__22CAstaniTranslatingTextFf(void* self, float arg)
             reinterpret_cast<float*>(p + 0x348), limit);
         *reinterpret_cast<float*>(p + 0x348) = *clamped;
     }
-    fn_800F054C(self, arg);
+    Update__7CWidgetFf(self, arg);
     PrepareTextId__22CAstaniTranslatingTextFv(self);
 }
 }

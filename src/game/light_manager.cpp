@@ -766,42 +766,42 @@ inline Light* createLight(const char* name, const char* type, const char* tag) {
 void Update__6CLightFf(Light* self, float seconds) { Update__6CActorFf(self, seconds); }
 
 // Static point light.
-Light* fn_800E0768(const char* name, const char* type, const char* tag) {
+Light* MakeStaticPointLight__6CLightFPCcPCcPCc(const char* name, const char* type, const char* tag) {
     Light* light = createLight(name, type, tag);
     light->flags = LIGHT_STATIC | LIGHT_POINT;
     return light;
 }
 
 // Static accent light.
-Light* fn_800E07D4(const char* name, const char* type, const char* tag) {
+Light* MakeAccentLight__6CLightFPCcPCcPCc(const char* name, const char* type, const char* tag) {
     Light* light = createLight(name, type, tag);
     light->flags = LIGHT_STATIC | LIGHT_ACCENT;
     return light;
 }
 
 // Static ambient light.
-Light* fn_800E0840(const char* name, const char* type, const char* tag) {
+Light* MakeAmbientLight__6CLightFPCcPCcPCc(const char* name, const char* type, const char* tag) {
     Light* light = createLight(name, type, tag);
     light->flags = LIGHT_STATIC | LIGHT_AMBIENT;
     return light;
 }
 
 // Static sun light.
-Light* fn_800E08AC(const char* name, const char* type, const char* tag) {
+Light* MakeStaticSun__6CLightFPCcPCcPCc(const char* name, const char* type, const char* tag) {
     Light* light = createLight(name, type, tag);
     light->flags = LIGHT_STATIC | LIGHT_SUN;
     return light;
 }
 
 // Dynamic point light.
-Light* fn_800E0918(const char* name, const char* type, const char* tag) {
+Light* MakeDynamicPointLight__6CLightFPCcPCcPCc(const char* name, const char* type, const char* tag) {
     Light* light = createLight(name, type, tag);
     light->flags = LIGHT_DYNAMIC | LIGHT_POINT;
     return light;
 }
 
 // Dynamic directional light.
-Light* fn_800E0984(const char* name, const char* type, const char* tag) {
+Light* MakeDynamicDirectionalLight__6CLightFPCcPCcPCc(const char* name, const char* type, const char* tag) {
     Light* light = createLight(name, type, tag);
     light->flags = LIGHT_DYNAMIC | LIGHT_DIRECTIONAL;
     return light;

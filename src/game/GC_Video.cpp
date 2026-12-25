@@ -25,7 +25,7 @@ double x_GetTime(void);
 int x_printf(const char* format, ...);
 
 extern "C" {
-x_bitmap* ENG_GetRenderTarget(void) __asm__("fn_8000630C");
+x_bitmap* ENG_GetRenderTarget(void) __asm__("ENG_GetRenderTarget__Fv");
 s64 GetTicks(void) __asm__("fn_8013ACB8");
 void VideoFreeAllocation(void *) __asm__("__dt__8CPosTypeFv");
 

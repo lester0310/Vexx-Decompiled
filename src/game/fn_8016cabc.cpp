@@ -24,7 +24,7 @@ void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
 float x_ModAngle2__Ff(float);
 void fn_80117414(float* val, int ticks, float current, float target, float rate);
 void SetRotations__6CActorFRC7radian3(void*, const radian3&);
-void fn_800D5944(void*, int);
+void PlayAnyModeAnimationFrom__6CActorFi(void*, int);
 
 void fn_8016CABC(char* self, float dt) {
     radian3 rot;
@@ -94,14 +94,14 @@ void fn_8016CABC(char* self, float dt) {
             SetRotations__6CActorFRC7radian3(self, rot);
 
             if (*(int*)(self + 2620) != 175) {
-                fn_800D5944(self, 175);
+                PlayAnyModeAnimationFrom__6CActorFi(self, 175);
                 *(int*)(self + 2620) = 175;
             }
         }
     }
 
     if (*(int*)(self + 2620) != 26 && *(int*)(self + 3448) == 0) {
-        fn_800D5944(self, 26);
+        PlayAnyModeAnimationFrom__6CActorFi(self, 26);
         *(int*)(self + 2620) = 26;
     }
 }

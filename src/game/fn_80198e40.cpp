@@ -4,10 +4,10 @@
 
 extern "C" {
 extern const float lbl_8027CF84;
-void* fn_800D2ACC(void*);
+void* Mesh__6CActorFv(void*);
 
 void fn_80198E40(char* self) {
-    char* r = (char*)fn_800D2ACC(self);
+    char* r = (char*)Mesh__6CActorFv(self);
     char* vt = *(char**)(r + 0x58);
     short delta = *(short*)(vt + 0x100);
     typedef int (*VFn)(void*);

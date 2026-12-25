@@ -12,7 +12,7 @@ extern const float lbl_8027C300;
 extern const Vec3 lbl_8031E428;
 
 void AddPhysics__6CActorFv(void* self);
-void fn_800D5944(void* self, int arg);
+void PlayAnyModeAnimationFrom__6CActorFi(void* self, int arg);
 
 void fn_80188EE4(char* self) {
     *(int*)(self + 0xFBC) = 1;
@@ -30,21 +30,21 @@ void fn_80188EE4(char* self) {
         switch (*(unsigned int*)(self + 0x35AC)) {
         case 0x10000:
         case 0x90000:
-            fn_800D5944(self, 168);
+            PlayAnyModeAnimationFrom__6CActorFi(self, 168);
             break;
         case 0x20000:
         case 0xA0000:
-            fn_800D5944(self, 171);
+            PlayAnyModeAnimationFrom__6CActorFi(self, 171);
             break;
         case 0x40000:
         case 0x50000:
         case 0x60000:
         case 0x80000:
-            fn_800D5944(self, 165);
+            PlayAnyModeAnimationFrom__6CActorFi(self, 165);
             break;
         }
     } else {
-        fn_800D5944(self, 165);
+        PlayAnyModeAnimationFrom__6CActorFi(self, 165);
     }
 
     *(Vec3*)(self + 0x37E0) = lbl_8031E428;

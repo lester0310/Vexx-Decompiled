@@ -53,7 +53,7 @@ void* __nw__FUi(unsigned int);
 char* DataFileName__5CGameCFPCc(Game*, const char*);
 ResourceEntry* GetResourceEntry__38TResourceManagerCFUi(const CGeometryResourceManager*, unsigned int index);
 void* fn_801F787C(Iff*, int, signed char, int*);
-CMeshResource* fn_800FA544(void*);
+CMeshResource* __ct__18CGeometryResourcesFv(void*);
 void SetReadyCallback__13CMeshResourceFPFUiUiUi_vUiUiUi(CMesh*, void (*)(unsigned int, void*, int), unsigned int, void*, int);
 void fn_8023A1E4(CGeometryResourceManager*, CMemoryManager*, int, void (*)(const char*, int, unsigned int));
 void fn_8023A378(CGeometryResourceManager*, int);
@@ -90,7 +90,7 @@ extern "C" {
 int _FindArgs__24CGeometryResourceManagerFUiRQ224CGeometryResourceManager9CArgsLink(CGeometryResourceManager* self, unsigned int index, CArgsLink& args);
 CArgsLink* __ct__Q224CGeometryResourceManager9CArgsLinkFUiiSc(CArgsLink* self, unsigned int index, int argument, signed char flag);
 CArgsLink* __ct__Q224CGeometryResourceManager9CArgsLinkFv(CArgsLink* self);
-CMesh* fn_800AAD5C(Iff* iff, int argument, signed char flag);
+CMesh* LoadMesh__24CGeometryResourceManagerFP3IffiSc(Iff* iff, int argument, signed char flag);
 void fn_800AA970(unsigned int index, void* handle, int bytes);
 }
 
@@ -101,7 +101,7 @@ void CGeometryResourceManager::AsyncCallback(const char* data, int size, unsigne
     void* handle = memory->Allocate(sizeof(CMeshResource));
     void* storage = memory->LookUp(handle);
     Iff iff(0);
-    CMeshResource* resource = fn_800FA544(storage);
+    CMeshResource* resource = __ct__18CGeometryResourcesFv(storage);
     if (size)
         open__3IffFPCcPCv(&iff, "NewGeometry", data);
     else
@@ -111,7 +111,7 @@ void CGeometryResourceManager::AsyncCallback(const char* data, int size, unsigne
             CArgsLink args;
             __ct__Q224CGeometryResourceManager9CArgsLinkFv(&args);
             _FindArgs__24CGeometryResourceManagerFUiRQ224CGeometryResourceManager9CArgsLink(lbl_802A6280, index, args);
-            resource->mesh = fn_800AAD5C(&iff, args.argument, args.flag);
+            resource->mesh = LoadMesh__24CGeometryResourceManagerFP3IffiSc(&iff, args.argument, args.flag);
             exitForm__3IffPointer(&iff);
         }
         if (seekForm__3IffFPCci(&iff, "COLL", 0)) {
@@ -241,7 +241,7 @@ CArgsLink* __ct__Q224CGeometryResourceManager9CArgsLinkFv(CArgsLink* self) {
 }
 
 // 0x800AAD5C (84 bytes): LoadMesh__24CGeometryResourceManagerFP3IffiSc
-CMesh* fn_800AAD5C(Iff* iff, int argument, signed char flag) {
+CMesh* LoadMesh__24CGeometryResourceManagerFP3IffiSc(Iff* iff, int argument, signed char flag) {
     int bytes = 0;
     void* handle = fn_801F787C(iff, argument, flag, &bytes);
     return static_cast<CMesh*>(lbl_802A6280->memory->LookUp(handle));

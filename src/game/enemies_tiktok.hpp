@@ -174,11 +174,11 @@ float fn_801CE118(CreatureCore*);
 void SetTargets__10CGeneralAiFRC7vector3(CreatureCore*, const Vec3&);
 int fn_801CF9AC(CreatureCore*, float);
 float fn_800D55A0(const ActorBase*, const Vec3&);
-float fn_800D56D0(const ActorBase*, const Vec3&);
+float PitchTo__6CActorCFRC7vector3(const ActorBase*, const Vec3&);
 float fn_800D5650(const ActorBase*, const ActorBase*);
 float fn_800D574C(const ActorBase*, const ActorBase*);
 Vec3 fn_800D2BEC(const ActorBase*);
-int fn_800D2424(const ActorBase*);
+int JoystickIsActive__6CActorCFv(const ActorBase*);
 int fn_80196A84(PlayerActor*);
 int fn_80196720(PlayerActor*);
 int fn_8019837C(PlayerActor*);
@@ -431,7 +431,7 @@ inline bool IsDead(const ActorBase* actor) {
 }
 inline bool IsHeld(PlayerActor* player) {
     bool held = false;
-    if (player->hold && fn_800D2424(player))
+    if (player->hold && JoystickIsActive__6CActorCFv(player))
         held = true;
     return held;
 }

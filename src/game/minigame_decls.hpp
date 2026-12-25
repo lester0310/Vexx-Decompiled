@@ -267,7 +267,7 @@ extern Data_lbl_802A7E40* lbl_802A7E40;
 extern int lbl_8031ED30;
 float sym_ct__14CShimmerEffectFP6CLevelP8x_bitmap(Argument0___ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap*, int, int);
 int sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap(Argument0___ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap*, int, int);
-int fn_8000630C(...);
+int ENG_GetRenderTarget__Fv(...);
 float __ct__27CMotionBlurFullscreenEffectFv(Argument0_fn_801F18B4*);
 void __dt__27CMotionBlurFullscreenEffectFv(Argument0_fn_801F192C*, int);
 float __ct__31CPrismEdgedBlurFullscreenEffectFv(Argument0_fn_801F2468*);

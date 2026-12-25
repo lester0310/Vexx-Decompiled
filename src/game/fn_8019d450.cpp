@@ -7,8 +7,8 @@ int FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, int, int, int, int, int, int);
 void Begin__6CActorFv(void*);
 void fn_8019B8A0(void*, void*);
-int fn_800D2424(void*);
-void* fn_800D5F8C(void*);
+int JoystickIsActive__6CActorCFv(void*);
+void* Joystick__6CActorFv(void*);
 void* fn_80198314(void*);
 
 void fn_8019D450(void* thisPtr) {
@@ -27,12 +27,12 @@ void fn_8019D450(void* thisPtr) {
         void* actor = *(void**)(self + 0x314 + r27 * 4);
         int r31 = 0;
         if (*(void**)((char*)actor + 0x228) != 0) {
-            if (fn_800D2424(actor) != 0) {
+            if (JoystickIsActive__6CActorCFv(actor) != 0) {
                 r31 = 1;
             }
         }
         if (r31 != 0) {
-            void* r3 = fn_800D5F8C(actor);
+            void* r3 = Joystick__6CActorFv(actor);
             int idx = *(int*)((char*)r3 + 4);
             int slot = *(int*)((char*)actor + 0x5BC) * 4;
             *(int*)((char*)slots + slot) = base[idx];

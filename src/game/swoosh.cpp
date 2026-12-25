@@ -313,7 +313,7 @@ void Advance__7CSwooshFf(CSwoosh* self, float time);
 void InitShapes__7CSwooshFv();
 void RotateShape__7CSwooshFR8CPosType(CSwoosh* self, CPosType& point);
 int AdvanceSegments__7CSwooshFf(CSwoosh* self, float time);
-void fn_800A8A54(CSwoosh* self);
+void Render__7CSwooshFv(CSwoosh* self);
 void RenderEdge__7CSwooshFR18CRenderSwooshPointRC8CPosTypeRC8CPosTypeUii(CSwoosh* self, CRenderSwooshPoint& point, const CPosType& from, const CPosType& to, unsigned int index,
                  int first);
 SwooshColor SetEdgeColor__7CSwooshFRC8CPosTypeUi(CSwoosh* self, const CPosType& point, unsigned int index);
@@ -929,7 +929,7 @@ int AdvanceSegments__7CSwooshFf(CSwoosh* self, float time) {
 }
 
 // 0x800A8A54 (552 bytes): Render__7CSwooshFv
-void fn_800A8A54(CSwoosh* self) {
+void Render__7CSwooshFv(CSwoosh* self) {
     if (self->dead || self->points.size() <= 1 || !self->visible)
         return;
     if (self->alignScreen)
@@ -1179,7 +1179,7 @@ inline void RenderSwooshes__13CSwooshSystemFR7matrix4(CSwooshSystem* self, const
     for (x_std::list<CSwoosh*>::iterator it = self->swooshes.begin(); it != self->swooshes.end(); ++it) {
         CSwoosh* swoosh = *it;
         if (swoosh->started)
-            fn_800A8A54(swoosh);
+            Render__7CSwooshFv(swoosh);
     }
     fn_801FAAC8(self->table);
 }

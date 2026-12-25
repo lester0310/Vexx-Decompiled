@@ -67,7 +67,7 @@ static const PredefinedConditional lbl_8025B8D4[12] = {
 extern const char lbl_8025B770[];   // "", from a header
 
 // 0x800578E8 (272 bytes): CreatePredefinedConditional__16CLinkConditionalFPCc
-CLinkConditional* fn_800578E8(const char* name) {
+CLinkConditional* CreatePredefinedConditional__16CLinkConditionalFPCc(const char* name) {
     const PredefinedConditional* found = 0;
     int low = 0;
     int high = 11;
