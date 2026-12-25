@@ -73,7 +73,7 @@ struct CMusicTime {
     int m_bar;        // 8
 };
 
-struct CMusicSync {
+struct CGeneralClock {
     int m_barsPerLoop;  // 0
     int m_beatsPerBar;  // 4
     int m_ticksPerBeat; // 8
@@ -87,10 +87,7 @@ struct CMusicSync {
     float Fraction() const { return Ticks(m_time) / TicksPerLoop(); }
 };
 
-struct CLevel {
-    char pad0[420];
-    CMusicSync* m_sync; // 420
-};
+#include "game/level.hpp"
 
 struct CJinxedGame {
     char pad0[472];
@@ -120,7 +117,7 @@ inline void COrbitActor::Update(float elapsed) {
     Update__6CActorFf(this, elapsed);
     float angle = 0.0f;
     if (m_level != 0 && m_period <= 0.0f) {
-        angle = x_ModAngle__Ff((m_level->m_sync->Fraction() + m_phase) * 6.2831855f);
+        angle = x_ModAngle__Ff((m_level->m_clock->Fraction() + m_phase) * 6.2831855f);
     } else {
         angle = x_ModAngle__Ff((_g_JinxedGame->m_time + m_phase) * 6.2831855f / m_period);
     }

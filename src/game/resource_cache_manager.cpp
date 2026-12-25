@@ -79,10 +79,8 @@ public:
 };
 
 class CPreCacheManager;
-struct CLevel {
-    char bytes0[488];
-    CPreCacheManager* preCache;  // 488
-};
+#include "game/vector3_fields.hpp"
+#include "game/level.hpp"
 // The memory of the game with its counters. INFERRED
 struct MainMemory {
     int words0[5];
@@ -122,7 +120,7 @@ inline unsigned int MemoryInUse() {
 
 // Is this resource in a list of the level?
 inline int IsPreCached(CLevel* level, const ResourceEntry& entry) {
-    return DoesFileExistInAPreCacheList__16CPreCacheManagerFUi(level->preCache, entry.hash);
+    return DoesFileExistInAPreCacheList__16CPreCacheManagerFUi(level->m_preCache, entry.hash);
 }
 
 extern "C" {

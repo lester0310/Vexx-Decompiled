@@ -239,18 +239,13 @@ struct CMaterial {
 };
 #include "game/collision_record.hpp"
 
-struct ActorList {
+struct CActorTree {
     CActor* first;
     int unknown4;
     int count;                              // 8
     CActor* First() const { return count ? first : 0; }
 };
-struct CLevel {
-    char unknown0[172];
-    ActorList* actors;                      // 172
-    char unknown176[236];
-    const CCollisionOctree* octree;         // 412
-};
+#include "game/level.hpp"
 struct CollisionMasks {
     int unknown0[5];
     int player;                             // 20
@@ -560,7 +555,7 @@ void CreateWaterSurfaces__22CWaterMeshBaseResourceFRC6CLevelRC7matrix4if(CWaterM
     int height = self->height;
     cells = height - 1;
     float stepZ = extent / cells;
-    const CCollisionOctree* octree = level.octree;
+    const CCollisionOctree* octree = level.m_worldOctree;
     int size = width * height * sizeof(short);
     short* grid;
     bool onStack;
@@ -849,7 +844,7 @@ void Initialize__16CInterestManagerFP6CActori7vector2i(CInterestManager* self, C
     self->limits.Set(limits.x * 0.0174532924f, limits.y * 0.0174532924f);
     self->unknown84 = unknown84;
     self->clear();
-    for (ActorIterator it(actor->level->actors->First()); it != 0; fn_802256C0(&it)) {
+    for (ActorIterator it(actor->level->m_actors->First()); it != 0; fn_802256C0(&it)) {
         if ((*it)->Interest())
             fn_80255538(self, *it);
     }

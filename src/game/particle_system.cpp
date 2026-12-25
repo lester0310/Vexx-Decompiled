@@ -405,18 +405,18 @@ inline void CParticleSystem::SetCullingMode(CullMode mode, float x, float y, flo
 }
 
 void CParticleSystem::GetLeftRightCullPlanes(float extra, Vector4& left, Vector4& right) {
-    Vector3 origin(0.0f, 0.0f, 0.0f);
-    view* camera = level->View();
+    vector3 origin(0.0f, 0.0f, 0.0f);
+    view* camera = ViewOf(level);
     float angle;
     camera->GetXFOV(angle);
     angle += extra;
     angle *= 0.5f;
     angle = x_tan(angle);
-    Vector3 leftSide;
+    vector3 leftSide;
     leftSide.x = -1.0f;
     leftSide.y = 0.0f;
     leftSide.z = angle;
-    Vector3 rightSide;
+    vector3 rightSide;
     rightSide.x = 1.0f;
     rightSide.y = 0.0f;
     rightSide.z = angle;
@@ -432,18 +432,18 @@ void CParticleSystem::GetLeftRightCullPlanes(float extra, Vector4& left, Vector4
 }
 
 void CParticleSystem::GetTopBottomCullPlanes(float extra, Vector4& top, Vector4& bottom) {
-    Vector3 origin(0.0f, 0.0f, 0.0f);
-    view* camera = level->View();
+    vector3 origin(0.0f, 0.0f, 0.0f);
+    view* camera = ViewOf(level);
     float angle;
     camera->GetYFOV(angle);
     angle += extra;
     angle *= 0.5f;
     angle = x_tan(angle);
-    Vector3 topSide;
+    vector3 topSide;
     topSide.x = 0.0f;
     topSide.y = -1.0f;
     topSide.z = angle;
-    Vector3 bottomSide;
+    vector3 bottomSide;
     bottomSide.x = 0.0f;
     bottomSide.y = 1.0f;
     bottomSide.z = angle;
@@ -458,11 +458,11 @@ void CParticleSystem::GetTopBottomCullPlanes(float extra, Vector4& top, Vector4&
 }
 
 void CParticleSystem::GetNearCullPlane(float extra, Vector4& plane) {
-    Vector3 origin(0.0f, 0.0f, 0.0f);
-    Vector3 farPoint(0.0f, 0.0f, 0.0f);
-    Vector3 nearPoint(0.0f, 0.0f, 0.0f);
-    view* camera = level->View();
-    Vector3 normal;
+    vector3 origin(0.0f, 0.0f, 0.0f);
+    vector3 farPoint(0.0f, 0.0f, 0.0f);
+    vector3 nearPoint(0.0f, 0.0f, 0.0f);
+    view* camera = ViewOf(level);
+    vector3 normal;
     normal.x = 0.0f;
     normal.y = 0.0f;
     normal.z = 1.0f;
@@ -476,11 +476,11 @@ void CParticleSystem::GetNearCullPlane(float extra, Vector4& plane) {
 }
 
 void CParticleSystem::GetFarCullPlane(float extra, Vector4& plane) {
-    Vector3 origin(0.0f, 0.0f, 0.0f);
-    Vector3 farPoint(0.0f, 0.0f, 0.0f);
-    Vector3 nearPoint(0.0f, 0.0f, 0.0f);
-    view* camera = level->View();
-    Vector3 normal;
+    vector3 origin(0.0f, 0.0f, 0.0f);
+    vector3 farPoint(0.0f, 0.0f, 0.0f);
+    vector3 nearPoint(0.0f, 0.0f, 0.0f);
+    view* camera = ViewOf(level);
+    vector3 normal;
     normal.x = 0.0f;
     normal.y = 0.0f;
     normal.z = -1.0f;
@@ -495,16 +495,16 @@ void CParticleSystem::GetFarCullPlane(float extra, Vector4& plane) {
 
 void CParticleSystem::SetCullingPlaneToCurrentCamera() {
     planeCount = 0;
-    if (!level->camera)
+    if (!level->m_renderCamera)
         return;
     cullDistance = 0.0f;
     switch (cullMode) {
     case CULL_CAMERA_PLANE: {
         Matrix4 matrix;
-        level->View()->GetMatrix(&matrix);
-        Vector3 position;
-        level->View()->GetPosition(position);
-        Vector3 normal(matrix.m[2][0], matrix.m[2][1], matrix.m[2][2]);
+        ViewOf(level)->GetMatrix(&matrix);
+        vector3 position;
+        ViewOf(level)->GetPosition(position);
+        vector3 normal(matrix.m[2][0], matrix.m[2][1], matrix.m[2][2]);
         planes[0].x = normal.x;
         planes[0].y = normal.y;
         planes[0].z = normal.z;
@@ -635,7 +635,7 @@ inline void CParticleSystem::RenderOneTable() {
 }
 
 inline void CParticleSystem::SortParticleRenderTable(int method) {
-    Vector3 position;
+    vector3 position;
     position = camera.GetTranslation();
     if (renderTable->count)
         renderTable->SortParticleRenderTable(position, method);

@@ -16,12 +16,7 @@ int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const
 int FindProperty__15CTextFileParserFPC9CProperty(const CTextFileParser*, const CProperty*);
 }
 
-class CLevel {
-public:
-    static const vector3& XAxis() __asm__("XAxis__6CLevelFv");
-    static const vector3& YAxis() __asm__("YAxis__6CLevelFv");
-    static const vector3& ZAxis() __asm__("ZAxis__6CLevelFv");
-};
+#include "game/level.hpp"
 
 struct CGame {
     char pad0[132];

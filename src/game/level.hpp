@@ -9,8 +9,11 @@
 // The method table (0x802A83C0) is linked from the retail data section, not emitted here.
 #pragma interface
 
+#include "game/fog.hpp"
+
 class CActor;
 class CActorTree;
+class CCalculator;
 class CCamera;
 class CCollision;
 class CCollisionOctree;
@@ -26,6 +29,7 @@ class CPortalManager;
 class CPreCacheManager;
 class CSounds;
 class CTextFileParser;
+struct CLevelTuning;
 struct matrix4;
 
 // A vector of the game. The files use their own templates for the functions of it.
@@ -50,7 +54,7 @@ struct CLevelProperties {
     const char* unknown32;              // 32: an x_std::string
     int unknown36, unknown40;
     const char* m_performanceIndex;     // 44: an x_std::string, the file name for CPerformanceGroups::LoadIndex
-    int m_fog[13];                      // 48: CFog
+    CFog m_fog;                         // 48
     float unknown100, unknown104;
     int m_particleLimit;                // 108
     int m_swooshLimit;                  // 112
@@ -100,7 +104,7 @@ public:
     const CCollisionOctree* m_worldOctree;                  // 412
     CActor* m_deity;                                        // 416: CDeity
     CGeneralClock* m_clock;                                 // 420
-    void* m_calculator;                                     // 424: the instance values or the events of the clock
+    CCalculator* m_calculator;                              // 424: the values that events and machines share
     float m_clockRate;                                      // 428
     float m_opacity;                                        // 432
     const CCollision* m_collision;                          // 436: that is handled now
@@ -109,7 +113,7 @@ public:
     CLevelList<CLevel*> m_childLevels;                      // 448
     CLightManager* m_lightManager;                          // 464
     CPortalManager* m_portalManager;                        // 468
-    void* m_navigationMap;                                  // 472
+    CLevelTuning* m_tuning;                                 // 472: values that machines set
     void* m_visibility;                                     // 476
     CSounds* m_sounds;                                      // 480
     void* m_fragments;                                      // 484: CLevelFragments
@@ -141,7 +145,7 @@ public:
     // 860: the virtual functions, in the order of the method table
 
     CLevel(const char* name);
-    virtual void Reload();                                                  // 1
+    virtual void Reload(int load);                                               // 1: the PS2 name has no argument
     virtual ~CLevel();                                                      // 2
     virtual void Setup();                                                   // 3
     virtual void InitializeParticleSystem();                                // 4
@@ -172,6 +176,9 @@ public:
     void SetAllowsOthersToUpdate(int allows);
     void SetUpdated(int isUpdated);
     void EndRender(CCamera* camera);
+    void RemoveCamera(void* camera);
+    int GetCurrentCameraMatrix(matrix4* matrix) __asm__("CLevel_GetCurrentCameraMatrix");
+    int Flags() const;                  // m_properties.m_flags
     void SetClockFractionOfDay(float fraction);
     int FindClosestBlockingCollisionFromSphere(CCollision& collision, const CActor* ignored, int kinds, const vector3& start, const vector3& movement, float radius) const;
     int FindClosestBlockingCollisionFromSphere(CCollision& collision, const CCollisionSubspace& subspace, const CActor* ignored, int kinds, const vector3& start,

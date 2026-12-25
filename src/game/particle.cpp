@@ -99,7 +99,7 @@ inline void CParticle::Virtual64(void*, int* count) { ++*count; }
 inline void CParticle::Virtual48() {}
 
 int CParticle::ClipToCollisionSurface() {
-    const CCollision* collision = Level()->m_pCollision;
+    const CCollision* collision = Level()->m_collision;
     CActor* actor = collision->m_target;
     CCollision found;
     vector3 normal = collision->m_contact.m_normal;
@@ -528,15 +528,15 @@ int CParticle::SetNewPhyPos(float time) {
     g_BounceTime = time;
     while (m_Move.x != 0.0f || m_Move.y != 0.0f || m_Move.z != 0.0f) {
         CCollision collision;
-        if (!level->FindCollision(collision, actor, 0x8003, m_NewPosition, m_Move, 32, m_pDef->m_CollisionRadius * Scale().z))
+        if (!level->FindClosestBlockingCollisionFromSphere(collision, actor, 0x8003, m_NewPosition, m_Move, m_pDef->m_CollisionRadius * Scale().z, 32))
             break;
         g_pLastBounced = this;
         vector3 old = CopyOfPosition();
         hit = 1;
         vector3 source = collision.SourcePosition();
         SetPosition(source);
-        CCollision* outer = level->m_pCollision;
-        level->m_pCollision = &collision;
+        const CCollision* outer = level->m_collision;
+        level->m_collision = &collision;
         m_pSystem->m_CollisionPoint = collision.m_contact.m_normal;
         m_Flags.Set(HitGround);
         if (collision.m_target) {
@@ -572,7 +572,7 @@ int CParticle::SetNewPhyPos(float time) {
             previous = actor;
             actor = collision.m_target;
         }
-        level->m_pCollision = outer;
+        level->m_collision = outer;
         g_pLastBounced = 0;
         if (!Is(IsAlive) || Is(WaitForChildren))
             return 1;
@@ -1217,7 +1217,7 @@ void CParticle::Advance(float time) {
             if (def->m_MaxDistance > 0.0f && distance > def->m_MaxDistance)
                 return;
         }
-        if (m_pSystem->m_pLevel->m_Word364 && !m_pDef->IsSet(0x20000)) {
+        if (m_pSystem->m_pLevel->m_renderCamera && !m_pDef->IsSet(0x20000)) {
             float radius;
             if (Scale().x > Scale().y)
                 radius = Scale().x * 1.4142f;
@@ -1457,19 +1457,18 @@ int CParticle::CollideNonBounce() {
         vector3 old = CopyOfPosition();
         for (int i = 0; i <= 4; ++i) {
             vector3 move = Base().GetTranslation() - CopyOfPosition();
-            if (level->FindCollision(collision, ignored, 0x8003, CopyOfPosition(), move, 32,
-                                     m_pDef->m_CollisionRadius * m_Scale.z)) {
+            if (level->FindClosestBlockingCollisionFromSphere(collision, ignored, 0x8003, CopyOfPosition(), move, m_pDef->m_CollisionRadius * m_Scale.z, 32)) {
                 SetPosition(collision.SourcePosition());
-                CCollision* saved = level->m_pCollision;
+                const CCollision* saved = level->m_collision;
                 CCollision* hit = &collision;
-                level->m_pCollision = hit;
+                level->m_collision = hit;
                 m_pSystem->m_CollisionPoint = collision.m_contact.m_normal;
                 if (hit->m_target)
                     isHandled = hit->m_target->HitByParticle(this, hit);
                 if (isHandled)
                     Trigger__6CLinksFsR6CLevelP9CParticlePCv(links, 1, level, this, hit);
                 ignored = hit->m_target;
-                level->m_pCollision = saved;
+                level->m_collision = saved;
                 if (!Is(IsAlive) || Is(WaitForChildren)) {
                     SetPosition(old);
                     return 1;

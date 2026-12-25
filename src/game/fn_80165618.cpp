@@ -17,10 +17,7 @@ struct CActor;
 
 #include "game/collision_record.hpp"
 
-struct CLevel {
-    char pad0[436];
-    CCollision* m_collision; // 436
-};
+#include "game/level.hpp"
 
 struct CHealth {
     char pad0[4];
@@ -133,7 +130,7 @@ void ApplyCreatureAttack__13CPlayerAttackCFRC7vector3P6CActorR13CPlayerObject(CM
         return;
     }
     float before = target->Health();
-    CCollision* previous = level->m_collision;
+    const CCollision* previous = level->m_collision;
     CCollision collision;
     Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(&collision, 0, 0);
     collision.m_targetPart = bone;

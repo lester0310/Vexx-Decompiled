@@ -20,11 +20,7 @@ struct color {
     color() {}
 };
 
-class CLevel {
-public:
-    char field0[432];
-    float opacity;  // 432, INFERRED
-};
+#include "game/level.hpp"
 
 namespace x_std {
 class string {
@@ -417,7 +413,7 @@ void CFont::ActualPrint(const CEntry& entry, int length) const {
     color upper = entry.upper;
     color lower = entry.lower;
     if (entry.level) {
-        float opacity = entry.level->opacity;
+        float opacity = entry.level->m_opacity;
         if (opacity != 1.0f) {
             upper.a = static_cast<int>(upper.a * opacity);
             lower.a = static_cast<int>(lower.a * opacity);

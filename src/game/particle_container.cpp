@@ -102,16 +102,7 @@ public:
     void LogWarning(const char* format, ...) __asm__("LogWarning__5CGameFPCce");
 };
 
-class CLevel {
-public:
-    char field0[160];
-    int particleLimit;          // 160
-    int swooshLimit;            // 164
-    char field168[228];
-    float deltaTime;            // 396
-
-    int GetCurrentCameraMatrix(matrix4* matrix) __asm__("CLevel_GetCurrentCameraMatrix");
-};
+#include "game/level.hpp"
 
 class CSwooshManager {
     char field0[24];
@@ -335,24 +326,24 @@ CParticleContainer::~CParticleContainer() {
 // 0x80053174 (660 bytes): CParticleContainer::EnableParticleSystem
 void CParticleContainer::EnableParticleSystem() {
     int limit;
-    if (level->particleLimit == -1)
+    if (level->m_properties.m_particleLimit == -1)
         limit = 10;
-    else if (level->particleLimit < 10)
+    else if (level->m_properties.m_particleLimit < 10)
         limit = 10;
     else
-        limit = level->particleLimit;
+        limit = level->m_properties.m_particleLimit;
     const float countScale = 0.8f;
     const float tableScale = 1.1f;
     float particles = limit;
     int count = int(particles * countScale);
     int tableSize = int(particles * tableScale);
     int swooshLimit;
-    if (level->swooshLimit == -1)
+    if (level->m_properties.m_swooshLimit == -1)
         swooshLimit = 10;
-    else if (level->swooshLimit < 10)
+    else if (level->m_properties.m_swooshLimit < 10)
         swooshLimit = 10;
     else
-        swooshLimit = level->swooshLimit;
+        swooshLimit = level->m_properties.m_swooshLimit;
 
     table.reset();
     table.reset(new CRenderParticleTable);
@@ -459,7 +450,7 @@ CParticle* CParticleContainer::SpawnParticle(const char* name, int flags, const 
             }
             particles = shimmer->particles;
         }
-        particle = effectSystem->Spawn(spawned, particles, level->deltaTime, flags, matrix, 0, 0, vars);
+        particle = effectSystem->Spawn(spawned, particles, level->m_time, flags, matrix, 0, 0, vars);
     }
     if (!particle) {
         if (lbl_802A4A80 > 0) {
@@ -484,9 +475,9 @@ CParticleContainer::CParticleContainer(CLevel* level_) : level(level_), shimmer(
 // 0x80053A38 (148 bytes): CParticleContainer::Update
 void CParticleContainer::Update() {
     if (system.IsSet()) {
-        system->SetDeltaTime(level->deltaTime);
+        system->SetDeltaTime(level->m_time);
         system->Advance();
-        system->swooshes->Advance(level->deltaTime);
+        system->swooshes->Advance(level->m_time);
     }
 }
 

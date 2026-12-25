@@ -47,22 +47,7 @@ struct CLevelCreationInfo {
 };
 
 enum LevelFlag { LEVEL_WORLD = 1, LEVEL_FREE_CAMERA = 16 };
-class CLevel {
-public:
-    char unknown0[48];
-    int id;  // 48
-    char unknown52[24];
-    int state;  // 76
-    char unknown80[312];
-    unsigned int updates;  // 392
-    char unknown396[453];
-    unsigned char inStandby;  // 849
-    char unknown850[10];
-    // 860: virtual table
-    virtual void Reload(int);
-    virtual ~CLevel();
-    int Flags() const;  // out of line
-};
+#include "game/level.hpp"
 class CJinxedLevel : public CLevel {
 public:
     char unknown864[76];
@@ -883,11 +868,11 @@ void fn_8015580C(CJinxedGame* self) {
     int trigger = 2048;
     for (int i = 0; i < int(self->activeLevels.size()); ++i) {
         CLevel* level = self->activeLevels[i];
-        if (level != top && (level->Flags() & LEVEL_WORLD) && !level->inStandby && level->updates) TriggerLinks__6CLevelFsP6CActorPCv(level, 28, 0, &trigger);
+        if (level != top && (level->Flags() & LEVEL_WORLD) && !level->m_isStandby && level->m_frame) TriggerLinks__6CLevelFsP6CActorPCv(level, 28, 0, &trigger);
     }
     for (int i = 0; i < int(self->standbyLevels.size()); ++i) {
         CLevel* level = self->standbyLevels[i];
-        if (level != top && (level->Flags() & LEVEL_WORLD) && !level->inStandby && level->updates) TriggerLinks__6CLevelFsP6CActorPCv(level, 28, 0, &trigger);
+        if (level != top && (level->Flags() & LEVEL_WORLD) && !level->m_isStandby && level->m_frame) TriggerLinks__6CLevelFsP6CActorPCv(level, 28, 0, &trigger);
     }
 }
 
@@ -895,11 +880,11 @@ void fn_8015580C(CJinxedGame* self) {
 void fn_80155974(CJinxedGame* self) {
     for (int i = 0; i < int(self->activeLevels.size()); ++i) {
         CLevel* level = self->activeLevels[i];
-        if ((level->Flags() & LEVEL_WORLD) && !level->inStandby && (level->state & 1) == 0) RemoveLevel__5CGameFP6CLevel(self, level);
+        if ((level->Flags() & LEVEL_WORLD) && !level->m_isStandby && (level->m_properties.m_state & 1) == 0) RemoveLevel__5CGameFP6CLevel(self, level);
     }
     for (int i = 0; i < int(self->standbyLevels.size()); ++i) {
         CLevel* level = self->standbyLevels[i];
-        if ((level->Flags() & LEVEL_WORLD) && !level->inStandby && (level->state & 1) == 0) RemoveLevel__5CGameFP6CLevel(self, level);
+        if ((level->Flags() & LEVEL_WORLD) && !level->m_isStandby && (level->m_properties.m_state & 1) == 0) RemoveLevel__5CGameFP6CLevel(self, level);
     }
 }
 
@@ -925,11 +910,11 @@ void fn_80155BC8(void) {
     CJinxedGame* game = _g_JinxedGame;
     for (int i = 0; i < int(game->activeLevels.size()); ++i) {
         CLevel* level = game->activeLevels[i];
-        if ((level->Flags() & LEVEL_WORLD) && !level->inStandby && (level->state & 1) == 0) level->Reload(1);
+        if ((level->Flags() & LEVEL_WORLD) && !level->m_isStandby && (level->m_properties.m_state & 1) == 0) level->Reload(1);
     }
     for (int i = 0; i < int(game->standbyLevels.size()); ++i) {
         CLevel* level = game->standbyLevels[i];
-        if ((level->Flags() & LEVEL_WORLD) && !level->inStandby && (level->state & 1) == 0) level->Reload(1);
+        if ((level->Flags() & LEVEL_WORLD) && !level->m_isStandby && (level->m_properties.m_state & 1) == 0) level->Reload(1);
     }
 }
 
@@ -989,7 +974,7 @@ void Update__11CJinxedGameFf(CJinxedGame* self, float dt) {
     Update__5CGameFf(self, dt);
     CLevel* top = TopmostLevel__5CGameCFUiii(self, 1, 0, 0);
     int id = -1;
-    if (top) id = top->id;
+    if (top) id = top->m_id;
     if (id != self->topmostLevel) {
         self->topmostLevel = id;
         fn_8015580C(self);

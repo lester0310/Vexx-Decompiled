@@ -114,13 +114,13 @@ struct CSoundLinkEvent : CLinkEvent {
     int pitchMode;                  // 0x54
     int panMode;                    // 0x58
     LinkString hotPoint;            // 0x5C
-    LinkVector3 offset;             // 0x60
+    vector3 offset;             // 0x60
     int distance;                   // 0x6C
     SoundInfo sound;                // 0x70
 };
 extern const char __vt__21CLinkEventToPlaySound[];
 
-static inline void SetVector(LinkVector3& v, float x, float y, float z) {
+static inline void SetVector(vector3& v, float x, float y, float z) {
     v.x = x;
     v.y = y;
     v.z = z;
@@ -169,7 +169,7 @@ struct SoundGame {
 };
 struct LinkMatrix {
     float m[3][4];
-    LinkVector3 position;           // 0x30
+    vector3 position;           // 0x30
     float w;
 };
 extern SoundSwitch SubsystemControl__13DebugSettings;
@@ -186,12 +186,12 @@ int SetMaterialType__7CSoundsFRC10CSoundInfoUi(void* sounds, const SoundInfo*, i
 int SetMaterialType__7CSoundsFiUi(void* sounds, int slot, int listener);
 int SetHotPoint__7CSoundsFRC10CSoundInfoi(void* sounds, const SoundInfo*, int hotPoint);
 int SetHotPoint__7CSoundsFii(void* sounds, int slot, int hotPoint);
-int SetOffset__7CSoundsFPUiRC7vector3(void* sounds, int handle, const LinkVector3* offset);
-int SetOffset__7CSoundsFRC10CSoundInfoRC7vector3(void* sounds, const SoundInfo*, const LinkVector3* offset);
-int SetOffset__7CSoundsFiRC7vector3(void* sounds, int slot, const LinkVector3* offset);
-int SetPosition__7CSoundsFPUiRC7vector3(void* sounds, int handle, const LinkVector3* position);
-int SetPosition__7CSoundsFRC10CSoundInfoRC7vector3(void* sounds, const SoundInfo*, const LinkVector3* position);
-int SetPosition__7CSoundsFiRC7vector3(void* sounds, int slot, const LinkVector3* position);
+int SetOffset__7CSoundsFPUiRC7vector3(void* sounds, int handle, const vector3* offset);
+int SetOffset__7CSoundsFRC10CSoundInfoRC7vector3(void* sounds, const SoundInfo*, const vector3* offset);
+int SetOffset__7CSoundsFiRC7vector3(void* sounds, int slot, const vector3* offset);
+int SetPosition__7CSoundsFPUiRC7vector3(void* sounds, int handle, const vector3* position);
+int SetPosition__7CSoundsFRC10CSoundInfoRC7vector3(void* sounds, const SoundInfo*, const vector3* position);
+int SetPosition__7CSoundsFiRC7vector3(void* sounds, int slot, const vector3* position);
 int SetSoundDistance__7CSoundsFRC10CSoundInfoii(void* sounds, const SoundInfo*, int distance, int special);
 int SetSoundDistance__7CSoundsFiii(void* sounds, int slot, int distance, int special);
 int LoadSound__7CSoundsFRC10CSoundInfoii(void* sounds, const SoundInfo*, int slot, int);
@@ -205,15 +205,15 @@ void DoApply__21CLinkEventToPlaySoundCFP7CSoundsP6CLevelP6CActor(const CSoundLin
 struct LinkActorIterator {
     CActor* actor;
     LinkActorIterator(const CLevel* level) {
-        actor = level->actors->First();
+        actor = level->m_actors->First();
     }
     bool HasMore() const { return actor != 0; }
     void operator++() { fn_802256C0(&actor); }
 };
-struct LinkOffset : LinkVector3 {
+struct LinkOffset : vector3 {
     LinkOffset(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
 };
-static inline LinkOffset operator-(const LinkVector3& a, const LinkVector3& b) { return LinkOffset(a.x - b.x, a.y - b.y, a.z - b.z); }
+static inline LinkOffset operator-(const vector3& a, const vector3& b) { return LinkOffset(a.x - b.x, a.y - b.y, a.z - b.z); }
 static inline void* GlobalSounds() { return reinterpret_cast<SoundGame*>(_g_Game)->sounds->sounds; }
 
 #define PLACE_SOUND(sounds, where) \
@@ -231,7 +231,7 @@ static inline void* GlobalSounds() { return reinterpret_cast<SoundGame*>(_g_Game
         SetOffset__7CSoundsFRC10CSoundInfoRC7vector3(sounds, &self->sound, vector); \
     else \
         SetOffset__7CSoundsFiRC7vector3(sounds, self->slot, vector);
-#define SET_SOUND_LISTENER(sounds, value) \
+#define SET_SOUND_MATERIAL(sounds, value) \
     if (self->slot == 0) \
         SetMaterialType__7CSoundsFRC10CSoundInfoUi(sounds, &self->sound, value); \
     else \
@@ -241,7 +241,7 @@ static inline int CanPlay(CActor* actor, const SoundInfo& sound) { return actor-
 
 // CSoundLinkEvent::Apply
 void Apply__21CLinkEventToPlaySoundCFP6CActorP6CActorP6CActor(const CSoundLinkEvent* self, CActor*, CActor*, CActor* target) {
-    LinkVector3 position = target->position;
+    vector3 position = target->position;
     int special = 0;
     if (self->placement & 8)
         special = 1;
@@ -263,8 +263,8 @@ void Apply__21CLinkEventToPlaySoundCFP6CActorP6CActorP6CActor(const CSoundLinkEv
                 if (it.actor->sounds)
                     fn_80080DC0(it.actor->sounds);
             }
-            if (target->level->sounds)
-                fn_80080DC0(target->level->sounds);
+            if (target->level->m_sounds)
+                fn_80080DC0(target->level->m_sounds);
         }
     }
     switch (self->owner) {
@@ -276,17 +276,17 @@ void Apply__21CLinkEventToPlaySoundCFP6CActorP6CActorP6CActor(const CSoundLinkEv
             PLACE_SOUND(target->sounds, &position)
             SET_SOUND_DISTANCE(target->sounds, special)
             if (self->placement & 1) {
-                const LinkCamera* camera = target->level->camera;
-                if (!camera)
+                const CCollision* collision = target->level->m_collision;
+                if (!collision)
                     return;
-                LinkOffset offset = camera->position - position;
+                LinkOffset offset = collision->m_contact.m_touchPoint - position;
                 SET_SOUND_OFFSET(target->sounds, &offset)
             }
             if (self->placement & 2) {
-                const LinkCamera* camera = target->level->camera;
-                if (!camera)
+                const CCollision* collision = target->level->m_collision;
+                if (!collision)
                     return;
-                SET_SOUND_LISTENER(target->sounds, camera->listener)
+                SET_SOUND_MATERIAL(target->sounds, collision->m_materialTypes)
             }
             if (self->placement & 4) {
                 int listener = 0;
@@ -335,38 +335,38 @@ void Apply__21CLinkEventToPlaySoundCFP6CActorP6CActorP6CActor(const CSoundLinkEv
         if (!level)
             return;
         if ((self->actions & 0x1001) && !SubsystemControl__13DebugSettings.disabled) {
-            LoadSound__7CSoundsFRC10CSoundInfoii(level->sounds, &self->sound, self->slot, 1);
+            LoadSound__7CSoundsFRC10CSoundInfoii(level->m_sounds, &self->sound, self->slot, 1);
             if (!CanPlay(target, self->sound))
                 return;
-            PLACE_SOUND(level->sounds, &position)
-            SET_SOUND_DISTANCE(level->sounds, special)
+            PLACE_SOUND(level->m_sounds, &position)
+            SET_SOUND_DISTANCE(level->m_sounds, special)
             if (self->placement) {
                 if (self->placement & 1) {
-                    if (!level->camera)
+                    if (!level->m_collision)
                         return;
-                    LinkOffset offset = level->camera->position - position;
-                    SET_SOUND_OFFSET(level->sounds, &offset)
+                    LinkOffset offset = level->m_collision->m_contact.m_touchPoint - position;
+                    SET_SOUND_OFFSET(level->m_sounds, &offset)
                 }
                 if (self->placement & 2) {
-                    if (!level->camera)
+                    if (!level->m_collision)
                         return;
-                    SET_SOUND_LISTENER(level->sounds, level->camera->listener)
+                    SET_SOUND_MATERIAL(level->m_sounds, level->m_collision->m_materialTypes)
                 }
                 if ((self->placement & 4) && target->Carrier()) {
                     if (!target->Carrier()->active)
                         return;
                     LinkOffset offset = target->Carrier()->Position() - position;
                     if (self->slot == 0) {
-                        SetMaterialType__7CSoundsFRC10CSoundInfoUi(level->sounds, &self->sound, target->Carrier()->listener);
-                        SetOffset__7CSoundsFRC10CSoundInfoRC7vector3(level->sounds, &self->sound, &offset);
+                        SetMaterialType__7CSoundsFRC10CSoundInfoUi(level->m_sounds, &self->sound, target->Carrier()->listener);
+                        SetOffset__7CSoundsFRC10CSoundInfoRC7vector3(level->m_sounds, &self->sound, &offset);
                     } else {
-                        SetMaterialType__7CSoundsFiUi(level->sounds, self->slot, target->Carrier()->listener);
-                        SetOffset__7CSoundsFiRC7vector3(level->sounds, self->slot, &offset);
+                        SetMaterialType__7CSoundsFiUi(level->m_sounds, self->slot, target->Carrier()->listener);
+                        SetOffset__7CSoundsFiRC7vector3(level->m_sounds, self->slot, &offset);
                     }
                 }
             }
         }
-        DoApply__21CLinkEventToPlaySoundCFP7CSoundsP6CLevelP6CActor(self, level->sounds, level, 0);
+        DoApply__21CLinkEventToPlaySoundCFP7CSoundsP6CLevelP6CActor(self, level->m_sounds, level, 0);
         break;
     }
     case 2: {
@@ -381,15 +381,15 @@ void Apply__21CLinkEventToPlaySoundCFP6CActorP6CActorP6CActor(const CSoundLinkEv
             SET_SOUND_DISTANCE(GlobalSounds(), special)
             if (self->placement) {
                 if (self->placement & 1) {
-                    if (!level->camera)
+                    if (!level->m_collision)
                         return;
-                    LinkOffset offset = level->camera->position - position;
+                    LinkOffset offset = level->m_collision->m_contact.m_touchPoint - position;
                     SET_SOUND_OFFSET(GlobalSounds(), &offset)
                 }
                 if (self->placement & 2) {
-                    if (!level->camera)
+                    if (!level->m_collision)
                         return;
-                    SET_SOUND_LISTENER(GlobalSounds(), level->camera->listener)
+                    SET_SOUND_MATERIAL(GlobalSounds(), level->m_collision->m_materialTypes)
                 }
                 if ((self->placement & 4) && target->Carrier()) {
                     if (!target->Carrier()->active)
@@ -417,7 +417,7 @@ extern "C" {
 class LinkParticle {
 public:
     char unknown000[0x10];
-    LinkVector3 position;           // 0x010
+    vector3 position;           // 0x010
     char unknown01C[0x1A0];
     void* sounds;                   // 0x1BC
     char unknown1C0[4];
@@ -427,16 +427,16 @@ public:
     virtual void reserved13(); virtual void reserved14(); virtual void reserved15(); virtual void reserved16();
     virtual void reserved17(); virtual void reserved18(); virtual void reserved19();
     virtual void PlaySound(const SoundInfo*, int slot);
-    LinkVector3 Position() const { return position; }
+    vector3 Position() const { return position; }
 };
 CLevel* Level__9CParticle(const LinkParticle*);
 void SuppressSounds__6CLevelFi(CLevel*, int suppress);
 
-static inline const LinkVector3& CameraPosition(const LinkCamera* camera) { return camera->position; }
+static inline const vector3& TouchPointOf(const CCollision* collision) { return collision->m_contact.m_touchPoint; }
 
 // CSoundLinkEvent::Apply for a particle
 void Apply__21CLinkEventToPlaySoundCFP9CParticle(const CSoundLinkEvent* self, LinkParticle* particle) {
-    LinkVector3 position = particle->Position();
+    vector3 position = particle->Position();
     int special = 0;
     if (self->placement & 8)
         special = 1;
@@ -460,8 +460,8 @@ void Apply__21CLinkEventToPlaySoundCFP9CParticle(const CSoundLinkEvent* self, Li
                 if (it.actor->sounds)
                     fn_80080DC0(it.actor->sounds);
             }
-            if (Level__9CParticle(particle)->sounds)
-                fn_80080DC0(Level__9CParticle(particle)->sounds);
+            if (Level__9CParticle(particle)->m_sounds)
+                fn_80080DC0(Level__9CParticle(particle)->m_sounds);
         }
     }
     switch (self->owner) {
@@ -471,17 +471,17 @@ void Apply__21CLinkEventToPlaySoundCFP9CParticle(const CSoundLinkEvent* self, Li
             PLACE_SOUND(particle->sounds, &position)
             SET_SOUND_DISTANCE(particle->sounds, special)
             if (self->placement & 1) {
-                const LinkCamera* camera = Level__9CParticle(particle)->camera;
-                if (!camera)
+                const CCollision* collision = Level__9CParticle(particle)->m_collision;
+                if (!collision)
                     return;
-                LinkOffset offset = CameraPosition(camera) - position;
+                LinkOffset offset = TouchPointOf(collision) - position;
                 SET_SOUND_OFFSET(particle->sounds, &offset)
             }
             if (self->placement & 2) {
-                const LinkCamera* camera = Level__9CParticle(particle)->camera;
-                if (!camera)
+                const CCollision* collision = Level__9CParticle(particle)->m_collision;
+                if (!collision)
                     return;
-                SET_SOUND_LISTENER(particle->sounds, camera->listener)
+                SET_SOUND_MATERIAL(particle->sounds, collision->m_materialTypes)
             }
         }
         if ((self->placement & 1) == 0) {
@@ -494,33 +494,33 @@ void Apply__21CLinkEventToPlaySoundCFP9CParticle(const CSoundLinkEvent* self, Li
         if (!level)
             return;
         if ((self->actions & 0x1001) && !SubsystemControl__13DebugSettings.disabled) {
-            int handle = LoadSound__7CSoundsFRC10CSoundInfoii(level->sounds, &self->sound, self->slot, 1);
+            int handle = LoadSound__7CSoundsFRC10CSoundInfoii(level->m_sounds, &self->sound, self->slot, 1);
             if (self->slot == 0)
-                SetPosition__7CSoundsFPUiRC7vector3(level->sounds, handle, &position);
+                SetPosition__7CSoundsFPUiRC7vector3(level->m_sounds, handle, &position);
             else
-                SetPosition__7CSoundsFiRC7vector3(level->sounds, self->slot, &position);
-            SET_SOUND_DISTANCE(level->sounds, special)
+                SetPosition__7CSoundsFiRC7vector3(level->m_sounds, self->slot, &position);
+            SET_SOUND_DISTANCE(level->m_sounds, special)
             if (self->placement) {
                 if (self->placement & 1) {
-                    if (!level->camera)
+                    if (!level->m_collision)
                         return;
-                    LinkOffset offset = CameraPosition(level->camera) - position;
+                    LinkOffset offset = TouchPointOf(level->m_collision) - position;
                     if (self->slot == 0)
-                        SetOffset__7CSoundsFPUiRC7vector3(level->sounds, handle, &offset);
+                        SetOffset__7CSoundsFPUiRC7vector3(level->m_sounds, handle, &offset);
                     else
-                        SetOffset__7CSoundsFiRC7vector3(level->sounds, self->slot, &offset);
+                        SetOffset__7CSoundsFiRC7vector3(level->m_sounds, self->slot, &offset);
                 }
                 if (self->placement & 2) {
-                    if (!level->camera)
+                    if (!level->m_collision)
                         return;
                     if (self->slot == 0)
-                        SetMaterialType__7CSoundsFPUiUi(level->sounds, handle, level->camera->listener);
+                        SetMaterialType__7CSoundsFPUiUi(level->m_sounds, handle, level->m_collision->m_materialTypes);
                     else
-                        SetMaterialType__7CSoundsFiUi(level->sounds, self->slot, level->camera->listener);
+                        SetMaterialType__7CSoundsFiUi(level->m_sounds, self->slot, level->m_collision->m_materialTypes);
                 }
             }
         }
-        DoApply__21CLinkEventToPlaySoundCFP7CSoundsP6CLevelP6CActor(self, level->sounds, level, 0);
+        DoApply__21CLinkEventToPlaySoundCFP7CSoundsP6CLevelP6CActor(self, level->m_sounds, level, 0);
         break;
     }
     case 2: {
@@ -533,15 +533,15 @@ void Apply__21CLinkEventToPlaySoundCFP9CParticle(const CSoundLinkEvent* self, Li
             SET_SOUND_DISTANCE(GlobalSounds(), special)
             if (self->placement) {
                 if (self->placement & 1) {
-                    if (!level->camera)
+                    if (!level->m_collision)
                         return;
-                    LinkOffset offset = CameraPosition(level->camera) - position;
+                    LinkOffset offset = TouchPointOf(level->m_collision) - position;
                     SET_SOUND_OFFSET(GlobalSounds(), &offset)
                 }
                 if (self->placement & 2) {
-                    if (!level->camera)
+                    if (!level->m_collision)
                         return;
-                    SET_SOUND_LISTENER(GlobalSounds(), level->camera->listener)
+                    SET_SOUND_MATERIAL(GlobalSounds(), level->m_collision->m_materialTypes)
                 }
             }
         }
@@ -863,7 +863,7 @@ void Apply__25CLinkEventToChangeCounterCFP6CActorP6CActorP6CActor(const CCounter
         if (first == last) {
             NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Counter %i: copy into m1..m5", number);
             int channel = self->action - 5;
-            target->level->calculator->channels[channel] = counters->Value(self->counter);
+            target->level->m_calculator->channels[channel] = counters->Value(self->counter);
         }
         break;
     case 11:
@@ -874,7 +874,7 @@ void Apply__25CLinkEventToChangeCounterCFP6CActorP6CActorP6CActor(const CCounter
         if (first == last) {
             NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Counter %i: copy from m1..m5", self->counter);
             int channel = self->action - 10;
-            int value = RoundToInt(target->level->calculator->channels[channel]);
+            int value = RoundToInt(target->level->m_calculator->channels[channel]);
             SetCounter__6CActorFii(target, self->counter, value);
         }
         break;
@@ -911,7 +911,7 @@ void TriggerClockEvents__6CLevelFPC17CGeneralClockTime(CLevel*, const DayTime*);
 
 void CLinkEventToChangeTimeOfDay_Apply(const CTimeOfDayLinkEvent* self, CActor*, CActor* source) {
     CLevel* level = source->level;
-    DayClock* clock = reinterpret_cast<DayClock*>(level->clock);
+    DayClock* clock = reinterpret_cast<DayClock*>(level->m_clock);
     DayTime before = clock->time;
     switch (self->action) {
     case 0:

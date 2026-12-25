@@ -77,10 +77,8 @@ struct CJinxedGame {
     CTextGroups* m_textGroups; // 196
 };
 
-struct CLevel {
-    char pad0[172];
-    CActorTree* m_actors; // 172
-};
+#include "game/vector3_fields.hpp"
+#include "game/level.hpp"
 
 // x_std::vector
 template <class T>

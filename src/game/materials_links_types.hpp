@@ -9,7 +9,7 @@ struct CParticle;
 struct CBehaviour;
 struct CProperty;
 
-struct LinkVector3 {
+struct vector3 {
     float x;
     float y;
     float z;
@@ -63,7 +63,7 @@ struct CActor {
     char unknown38[8];
     unsigned int settings;               // 0x40
     char unknown44[4];
-    LinkVector3 position;                // 0x48
+    vector3 position;                // 0x48
     char unknown54[4];
     CLevel* level;                       // 0x58
     char unknown5C[0x18];
@@ -81,9 +81,9 @@ struct CActor {
 
 struct CParticle {
     char unknown00[0x10];
-    LinkVector3 position;                // 0x10
+    vector3 position;                // 0x10
 
-    LinkVector3 Position() const { return position; }
+    vector3 Position() const { return position; }
 };
 
 struct CTextFileParser {
@@ -177,11 +177,11 @@ struct CLinkEventToChangeChannel : CLinkEvent {
 
 struct CLinkEventToSpawnActor : CLinkEvent {
     int positionKind;                    // 0x2C
-    LinkVector3 offset;                  // 0x30
+    vector3 offset;                  // 0x30
     int rotationKind;                    // 0x3C
-    LinkVector3 rotation;                // 0x40
+    vector3 rotation;                // 0x40
     int velocityKind;                    // 0x4C
-    LinkVector3 velocity;                // 0x50
+    vector3 velocity;                // 0x50
     LinkString name;                     // 0x5C
     LinkString actor;                    // 0x60
     int option;                          // 0x64
@@ -243,7 +243,7 @@ struct CLinkEventToFlashScreen : CLinkEvent {
 };
 
 struct CLinkEventToForceImpulse : CLinkEvent {
-    LinkVector3 force;                   // 0x2C
+    vector3 force;                   // 0x2C
     unsigned int types;                  // 0x38
     float radius;                        // 0x3C
     int kind;                            // 0x40
@@ -358,7 +358,7 @@ struct CVelocityLinkEvent : CLinkEvent {
     float time;                          // 0x38
     float speed;                         // 0x3C
     int ok;                              // 0x40
-    LinkVector3 velocity;                // 0x44
+    vector3 velocity;                // 0x44
     int option;                          // 0x50
 };
 
@@ -552,12 +552,7 @@ struct CGame {
     void SetLanguage(int language);
 };
 
-struct CLevel {
-    char unknown00[0x1A8];
-    float* instanceValues;               // 0x1A8
-    char unknown1AC[8];
-    void* collision;                     // 0x1B4
-};
+#include "game/level.hpp"
 
 struct CMaterialManager {
     char unknown00[4];

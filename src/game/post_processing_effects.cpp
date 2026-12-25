@@ -4,7 +4,7 @@
 // The virtual tables are linked from the retail data section, not emitted here.
 #pragma interface
 
-struct Vec3 {
+struct vector3 {
     float x, y, z;
 };
 
@@ -88,7 +88,7 @@ struct ParticleSystem : ParticleBase {
     ParticleSystem();
 };
 
-struct LevelEffects {
+struct CParticleContainer {
     int unknown0[2];
     void* effects;                  // 8
     void* particleTable;            // 12
@@ -96,11 +96,7 @@ struct LevelEffects {
     void* unknown20;
     void* swooshes;                 // 24
 };
-class CLevel {
-public:
-    char unknown0[492];
-    LevelEffects* effects;          // 492
-};
+#include "game/level.hpp"
 
 extern "C" {
 void Initialise__15CParticleSystemFP10CEffectSysP13CSwooshSystemP13CLoadParticleP20CRenderParticleTableP6CLevelfUiUi(
@@ -117,7 +113,7 @@ struct CShadowManager {
     x_bitmap* lastTarget;           // 1048
     int width, height;              // 1052
     char unknown1060[16];
-    Vec3 light;                     // 1076
+    vector3 light;                     // 1076
     int hasLight;                   // 1088
     view* View() { return reinterpret_cast<view*>(camera); }
     void SetShadowRenderTarget();
@@ -272,7 +268,7 @@ void GarnerZBounds__14CShadowManagerFP6CActor() {}
 void fn_802187AC() { ENG_BeginRenderMode__Fv(); }
 
 // 0x802187CC
-void SetShadowLightSourcePosition__14CShadowManagerF7vector3(CShadowManager* self, const Vec3& light) {
+void SetShadowLightSourcePosition__14CShadowManagerF7vector3(CShadowManager* self, const vector3& light) {
     self->light = light;
     self->hasLight = 1;
 }
@@ -289,7 +285,7 @@ CShimmerEffect::CShimmerEffect(CLevel* level_, x_bitmap* bitmap_) : Effect(s_pCl
     }
     if (level_) {
         particles = new ParticleSystem;
-        LevelEffects* effects = level_->effects;
+        CParticleContainer* effects = level_->m_particles;
         Initialise__15CParticleSystemFP10CEffectSysP13CSwooshSystemP13CLoadParticleP20CRenderParticleTableP6CLevelfUiUi(
             particles, effects->effects, effects->swooshes, effects->particleTable, effects->unknown16, level_, lbl_8028ADD8, 25, 64);
         if (VIRTUAL_CALL(GetCall, _g_Game, _g_Game->table, 52)))

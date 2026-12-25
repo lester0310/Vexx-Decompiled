@@ -50,13 +50,7 @@ struct CGame {
     CModeStack* m_modes;     // 468
 };
 
-struct CLevel {
-    char pad0[72];
-    int m_flags;             // 72
-    char pad4C[168 - 76];
-    const char* m_entrance;  // 168
-    CActorTree* m_actors;    // 172
-};
+#include "game/level.hpp"
 
 struct CModel {
     char pad0[68];
@@ -425,7 +419,7 @@ extern "C" void Setup__13CPlayerObjectFv(CPlayerObject* self) {
     if (!fn_8015936C(modes)) {
         fn_8015938C(modes, __ct__8CGameHUDFPC7CCamera(__nw__FUi(680), 0));
     }
-    if (self->m_level->m_flags & 1) {
+    if (self->m_level->m_properties.m_flags & 1) {
         CActor* message = fn_801A0C3C(__nw__FUi(696));
         link__t8safe_ptr1Z6CActorP6CActor(&self->m_message, message);
         SpawnActor__6CLevelFP6CActorP6CActor(level, message, 0);

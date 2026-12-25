@@ -37,13 +37,13 @@ extern const char lbl_8026073C[];   // "<finger>"
 // --- types ---
 class CShadowManager;
 
-struct Vector : LinkVector3 {
+struct Vector : vector3 {
     Vector() {}
     Vector(float x_, float y_, float z_) { x = x_; y = y_; z = z_; }
-    Vector(const LinkVector3& v) : LinkVector3(v) {}
+    Vector(const vector3& v) : vector3(v) {}
 };
 
-inline void operator+=(LinkVector3& a, const LinkVector3& b) {
+inline void operator+=(vector3& a, const vector3& b) {
     a.x += b.x;
     a.y += b.y;
     a.z += b.z;
@@ -59,18 +59,18 @@ struct LinkMatrix4 {
             m[3][2] = 0.0f;
         m[0][0] = m[1][1] = m[2][2] = m[3][3] = 1.0f;
     }
-    void SetTranslation(const LinkVector3& v) {
+    void SetTranslation(const vector3& v) {
         m[3][0] = v.x;
         m[3][1] = v.y;
         m[3][2] = v.z;
     }
-    void Translate(const LinkVector3& v) {
+    void Translate(const vector3& v) {
         m[3][0] += v.x;
         m[3][1] += v.y;
         m[3][2] += v.z;
     }
     void PreMultiply(const LinkMatrix4& other);
-    void SetRotation(const LinkVector3& angles);
+    void SetRotation(const vector3& angles);
     void RotateX(float angle);
     void RotateY(float angle);
     void RotateZ(float angle);
@@ -81,7 +81,7 @@ LinkMatrix4 fn_802213BC(const LinkMatrix4&, const LinkMatrix4&);         // the 
 }
 
 inline void LinkMatrix4::PreMultiply(const LinkMatrix4& other) { *this = fn_802213BC(other, *this); }
-inline void LinkMatrix4::SetRotation(const LinkVector3& angles) {
+inline void LinkMatrix4::SetRotation(const vector3& angles) {
     float sx, cx, sy, cy, sz, cz;
     x_sincos__FfRfRf(angles.x, sx, cx);
     x_sincos__FfRfRf(angles.y, sy, cy);
@@ -177,9 +177,9 @@ public:
     char unknown000[8];
     unsigned int flags;             // 0x008: 1 for a particle that is not in its container yet
     char unknown00C[4];
-    LinkVector3 position;           // 0x010
+    vector3 position;           // 0x010
     char unknown01C[8];
-    LinkVector3 velocity;           // 0x024
+    vector3 velocity;           // 0x024
     char unknown030[8];
     float scaleFactor;              // 0x038
     char unknown03C[8];
@@ -190,9 +190,9 @@ public:
     char unknown0B8[4];
     int unknown0BC;                 // 0x0BC
     char unknown0C0[8];
-    LinkVector3 startPosition;      // 0x0C8
+    vector3 startPosition;      // 0x0C8
     char unknown0D4[0xC];
-    LinkVector3 startAngles;        // 0x0E0
+    vector3 startAngles;        // 0x0E0
     char unknown0EC[0xC8];
     ParticleLinks followers;        // 0x1B4
     char unknown1BC[8];
@@ -202,7 +202,7 @@ public:
     virtual void reserved13(); virtual void reserved14(); virtual void reserved15(); virtual void reserved16();
     virtual CActor* Owner();
 
-    LinkVector3 Position() const { return position; }
+    vector3 Position() const { return position; }
     void UnlinkFollowers();
 };
 inline void CParticle::UnlinkFollowers() {
@@ -220,12 +220,12 @@ public:
     float damage;
     int types;
     char unknown08[8];
-    void* camera;                   // 0x10
+    const CCollision* collision;                   // 0x10
     char unknown14[4];
 
     CDamageInfo(float damage, int types, CActor* source, CParticle* particle);
 
-    void SetCamera(void* value) { camera = value; }
+    void SetCollision(const CCollision* value) { collision = value; }
 };
 
 extern "C" {
@@ -233,7 +233,7 @@ extern CGame* _g_Game;
 extern char* m_EmptyData__Q25x_std6string;
 extern int m_TotalSoundEvents__21CLinkEventToPlaySound[2];
 extern DebugLines lbl_8030A908;
-extern const LinkVector3 m_ZeroVector__6CActor;
+extern const vector3 m_ZeroVector__6CActor;
 
 void* __nw__FUi(unsigned int);
 void __builtin_delete(void*);
@@ -258,10 +258,10 @@ const char* CActor_IdText(const CActor*);
 const char* FingeredLevelFileName__5CGameCFv(CGame*);
 CLevel* FindLevelByFileName__5CGameCFPCc(const CGame*, const char*);
 int FindHotPointIndex__14CActorTypeInfoCFPCc(const void*, const char*);
-LinkVector3 BuildAngles__15CSchizoRotationFRC10quaternion(const float* quaternion);
-LinkVector3 UnscaledWorldDirection__6CActorCFRC7vector3(const CActor*, const LinkVector3&);
-LinkVector3 UnscaledLocalDirection__6CActorCFRC7vector3(const CActor*, const LinkVector3&);
-LinkVector3 WorldDirection__6CActorCFRC7vector3(const CActor*, const LinkVector3&);
+vector3 BuildAngles__15CSchizoRotationFRC10quaternion(const float* quaternion);
+vector3 UnscaledWorldDirection__6CActorCFRC7vector3(const CActor*, const vector3&);
+vector3 UnscaledLocalDirection__6CActorCFRC7vector3(const CActor*, const vector3&);
+vector3 WorldDirection__6CActorCFRC7vector3(const CActor*, const vector3&);
 void AddPhysics__6CActorFv(CActor*);
 int Value__10CHistoriesFUi(void* histories, unsigned int id);                                        // CHistories::Value
 CLevel* Level__9CParticle(const CParticle*);
@@ -272,14 +272,14 @@ void fn_802256C0(CActor**);                                              // CAct
 
 inline bool HasAny(unsigned int bits, unsigned int mask) { return (bits & mask) != 0; }
 
-inline LinkVector3 Angles(const CActor* actor) {
+inline vector3 Angles(const CActor* actor) {
     if (actor->rotation.isQuaternion)
         return BuildAngles__15CSchizoRotationFRC10quaternion(actor->rotation.quaternion);
     return actor->rotation.angles;
 }
 
 // The angles of an actor, ready for a change.
-inline LinkVector3& EditAngles(CActor* actor) {
+inline vector3& EditAngles(CActor* actor) {
     actor->changes |= 2;
     if (actor->rotation.isQuaternion) {
         actor->rotation.isQuaternion = 0;
@@ -288,7 +288,7 @@ inline LinkVector3& EditAngles(CActor* actor) {
     return actor->rotation.angles;
 }
 
-inline const LinkVector3& Velocity(const CActor* actor) {
+inline const vector3& Velocity(const CActor* actor) {
     return actor->physics ? actor->physics->velocity : m_ZeroVector__6CActor;
 }
 
@@ -449,7 +449,7 @@ float ChannelValue__19CMachinePartFormulaFRC6CActorQ219CMachinePartFormula17Outp
 
 static inline float FromCalculator(const CLevel* level, float value, int channel) {
     if (channel)
-        value *= level->calculator->Channel(channel);
+        value *= level->m_calculator->Channel(channel);
     return value;
 }
 
@@ -518,17 +518,17 @@ extern const CProperty m_MemberProperties__22CLinkEventToSpawnActor[16] = {
 // 0x80063C30 (304 bytes): DoAdditionalSpawnedActorSetup__22CLinkEventToSpawnActorCFP6CActorPC6CActorPC6CActor
 struct CSpawnLinkEvent : CLinkEvent {
     int offsetKind;                 // 0x2C: 0 add, 1 add in the space of the source, 2 absolute
-    LinkVector3 offset;             // 0x30
+    vector3 offset;             // 0x30
     int angleKind;                  // 0x3C: 0 of the source, 1 none, 2 absolute, 3 of the target
-    LinkVector3 angles;             // 0x40
+    vector3 angles;             // 0x40
     int velocityKind;               // 0x4C: 0 world, 1 source space, 2 own space, 3 and 4 from the target
-    LinkVector3 velocity;           // 0x50
+    vector3 velocity;           // 0x50
     LinkString nickname;            // 0x5C
     LinkString actor;               // 0x60
     unsigned int options;           // 0x64: 1 at the camera, 2 the angles of the particle surface
 };
-void ApplyRotation__22CLinkEventToSpawnActorCFR7radian3PC6CActorPC6CActor(const CSpawnLinkEvent*, LinkVector3& angles, const CActor* source, const CActor* target);
-void ApplyVelocity__22CLinkEventToSpawnActorCFR7vector3PC6CActorPC6CActorPC6CActor(const CSpawnLinkEvent*, LinkVector3& velocity, const CActor* source, const CActor* target, const CActor* spawned);
+void ApplyRotation__22CLinkEventToSpawnActorCFR7radian3PC6CActorPC6CActor(const CSpawnLinkEvent*, vector3& angles, const CActor* source, const CActor* target);
+void ApplyVelocity__22CLinkEventToSpawnActorCFR7vector3PC6CActorPC6CActorPC6CActor(const CSpawnLinkEvent*, vector3& velocity, const CActor* source, const CActor* target, const CActor* spawned);
 
 // Turns a new actor and gives it its first velocity.
 void DoAdditionalSpawnedActorSetup__22CLinkEventToSpawnActorCFP6CActorPC6CActorPC6CActor(const CSpawnLinkEvent* self, CActor* spawned, CActor* source, CActor* target) {
@@ -548,7 +548,7 @@ void DoAdditionalSpawnedActorSetup__22CLinkEventToSpawnActorCFP6CActorPC6CActorP
 extern "C" {
 // 0x80063D60 (600 bytes): ApplyVelocity__22CLinkEventToSpawnActorCFR7vector3PC6CActorPC6CActorPC6CActor
 
-void ApplyVelocity__22CLinkEventToSpawnActorCFR7vector3PC6CActorPC6CActorPC6CActor(const CSpawnLinkEvent* self, LinkVector3& velocity, const CActor* source, const CActor* target,
+void ApplyVelocity__22CLinkEventToSpawnActorCFR7vector3PC6CActorPC6CActorPC6CActor(const CSpawnLinkEvent* self, vector3& velocity, const CActor* source, const CActor* target,
                  const CActor* spawned) {
     switch (self->velocityKind) {
     case 0:
@@ -564,7 +564,7 @@ void ApplyVelocity__22CLinkEventToSpawnActorCFR7vector3PC6CActorPC6CActorPC6CAct
         break;
     case 3:
         if (target && spawned) {
-            LinkVector3 other = Velocity(target);
+            vector3 other = Velocity(target);
             other.x *= self->velocity.x;
             other.y *= self->velocity.y;
             other.z *= self->velocity.z;
@@ -573,7 +573,7 @@ void ApplyVelocity__22CLinkEventToSpawnActorCFR7vector3PC6CActorPC6CActorPC6CAct
         break;
     case 4:
         if (target && spawned) {
-            LinkVector3 other = UnscaledLocalDirection__6CActorCFRC7vector3(target, Velocity(target));
+            vector3 other = UnscaledLocalDirection__6CActorCFRC7vector3(target, Velocity(target));
             other.x *= self->velocity.x;
             other.y *= self->velocity.y;
             other.z *= self->velocity.z;
@@ -586,7 +586,7 @@ void ApplyVelocity__22CLinkEventToSpawnActorCFR7vector3PC6CActorPC6CActorPC6CAct
 
 extern "C" {
 // 0x80063FB8 (460 bytes): ApplyRotation__22CLinkEventToSpawnActorCFR7radian3PC6CActorPC6CActor
-void ApplyRotation__22CLinkEventToSpawnActorCFR7radian3PC6CActorPC6CActor(const CSpawnLinkEvent* self, LinkVector3& angles, const CActor* source, const CActor* target) {
+void ApplyRotation__22CLinkEventToSpawnActorCFR7radian3PC6CActorPC6CActor(const CSpawnLinkEvent* self, vector3& angles, const CActor* source, const CActor* target) {
     switch (self->angleKind) {
     case 0:
         if (source) {
@@ -616,7 +616,7 @@ extern "C" {
 struct ActorHotPoint {
     char unknown00[8];
     int bone;                       // 0x08
-    LinkVector3 offset;             // 0x0C
+    vector3 offset;             // 0x0C
 };
 struct ActorAssociates {
     char unknown00[0x30];
@@ -625,7 +625,7 @@ struct ActorAssociates {
 int HasHotPoints__14CActorTypeInfoCFv(const void* typeInfo);                                   // whether the type has hot points
 const ActorHotPoint* HotPoint__14CActorTypeInfoCFi(const void* typeInfo, int);
 CActor* SpawnActor__6CLevelFPCvPCcPCcRC7vector3P6CActor(CLevel*, const void* type, const char* nickname, const char* name,
-                                                       const LinkVector3& position, CActor* parent);
+                                                       const vector3& position, CActor* parent);
 ActorAssociates* AddAssociatesIntermediate(CActor*);
 
 static inline LinkMatrix4 HotPointMatrix(const CActor* actor, int hotPoint) {
@@ -649,7 +649,7 @@ void Apply__22CLinkEventToSpawnActorCFP6CActorP6CActorP6CActor(const CSpawnLinkE
     if (!name || !*name)
         return;
     CLevel* level = place->level;
-    LinkVector3 position = place->position;
+    vector3 position = place->position;
     if (self->hotPoint >= 0 && HasHotPoints__14CActorTypeInfoCFv(source->typeInfo)) {
         const ActorHotPoint* hotPoint = HotPoint__14CActorTypeInfoCFi(source->typeInfo, self->hotPoint);
         if (hotPoint) {
@@ -676,8 +676,8 @@ void Apply__22CLinkEventToSpawnActorCFP6CActorP6CActorP6CActor(const CSpawnLinkE
         break;
     }
     if (self->options & 1) {
-        if (level->camera)
-            position = level->camera->position;
+        if (level->m_collision)
+            position = level->m_collision->m_contact.m_touchPoint;
     }
     const char* nickname = SpawnNickname(self);
     CActor* spawned =
@@ -696,28 +696,28 @@ void Apply__22CLinkEventToSpawnActorCFP6CActorP6CActorP6CActor(const CSpawnLinkE
 extern "C" {
 // 0x800644D0 (676 bytes): Apply__22CLinkEventToSpawnActorCFP9CParticle
 const void* GetTrackingId__9CParticleCFv(const CParticle*);
-int Direction__9CParticleFR7vector3(const CParticle*, LinkVector3* normal);
+int Direction__9CParticleFR7vector3(const CParticle*, vector3* normal);
 
 static inline void SetAngles(CActor* actor, float x, float y, float z) {
-    LinkVector3& angles = EditAngles(actor);
+    vector3& angles = EditAngles(actor);
     angles.x = x;
     angles.y = y;
     angles.z = z;
 }
 
-static inline void Assign(LinkVector3& a, const LinkVector3& b) { a = b; }
+static inline void Assign(vector3& a, const vector3& b) { a = b; }
 // The spawn event for a particle
 void Apply__22CLinkEventToSpawnActorCFP9CParticle(const CSpawnLinkEvent* self, CParticle* particle) {
-    LinkVector3 start = particle->Position();
-    LinkVector3 position = start;
+    vector3 start = particle->Position();
+    vector3 position = start;
     CLevel* level = Level__9CParticle(particle);
     const char* name = self->actor.data;
     if (!name || !*name)
         return;
     const char* nickname = SpawnNickname(self);
     if (self->options & 1) {
-        if (level->camera)
-            position = level->camera->position;
+        if (level->m_collision)
+            position = level->m_collision->m_contact.m_touchPoint;
     }
     switch (self->offsetKind) {
     case 0:
@@ -733,7 +733,7 @@ void Apply__22CLinkEventToSpawnActorCFP9CParticle(const CSpawnLinkEvent* self, C
     if (spawned) {
         DoAdditionalSpawnedActorSetup__22CLinkEventToSpawnActorCFP6CActorPC6CActorPC6CActor(self, spawned, 0, 0);
         if (self->options & 2) {
-            LinkVector3 normal;
+            vector3 normal;
             if (Direction__9CParticleFR7vector3(particle, &normal)) {
                 float zero = 0.0f;
                 float length = x_sqrt__Ff(normal.x * normal.x + normal.z * normal.z);
@@ -781,8 +781,8 @@ struct CParticleSpawnLinkEvent : CLinkEvent {
     int followActor;                // 0x38
     int mimicSource;                // 0x3C
     int addSourceVelocity;          // 0x40
-    LinkVector3 offset;             // 0x44
-    LinkVector3 angles;             // 0x50
+    vector3 offset;             // 0x44
+    vector3 angles;             // 0x50
     LinkString particle;            // 0x5C
     LinkString nickname;            // 0x60
     LinkString hotPointName;        // 0x64
@@ -792,13 +792,13 @@ struct CParticleSpawnLinkEvent : CLinkEvent {
 };
 extern const char __vt__25CLinkEventToSpawnParticle[];
 
-static inline void SetVector(LinkVector3& v, float x, float y, float z) {
+static inline void SetVector(vector3& v, float x, float y, float z) {
     v.x = x;
     v.y = y;
     v.z = z;
 }
 
-static inline void Clear(LinkVector3& v) { v.x = v.y = v.z = 0.0f; }
+static inline void Clear(vector3& v) { v.x = v.y = v.z = 0.0f; }
 void* __ct__25CLinkEventToSpawnParticleFv(void* memory) {
     CParticleSpawnLinkEvent* self = static_cast<CParticleSpawnLinkEvent*>(memory);
     __ct__10CLinkEventFv(self);
@@ -825,14 +825,14 @@ void* __ct__25CLinkEventToSpawnParticleFv(void* memory) {
 
 extern "C" {
 // 0x80064820 (724 bytes): Apply__25CLinkEventToSpawnParticleCFP6CActorP6CActorP6CActor
-void SpawnParticle__18CParticleContainerFPCvPCcRC7vector3(void* particles, const void* type, const char* name, const LinkVector3* position);
+void SpawnParticle__18CParticleContainerFPCvPCcRC7vector3(void* particles, const void* type, const char* name, const vector3* position);
 CParticle* SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7vector3RC7radian3iUi(
-    CActor*, const char* name, int relationship, int, int, int, int, const LinkVector3& offset, const LinkVector3& angles, int hotPoint,
+    CActor*, const char* name, int relationship, int, int, int, int, const vector3& offset, const vector3& angles, int hotPoint,
     unsigned int);
-void Place__5CEmitFRC7vector3RC7radian3f(CParticle*, const LinkVector3& position, const LinkVector3& angles, float scale);
-void Place__9CParticleFRC7vector3RC7radian3f(CParticle*, const LinkVector3& position, const LinkVector3& angles, float scale);
-void AddVelocity__5CEmitFRC7vector3(CParticle*, const LinkVector3& velocity);
-void CParticle_AddVelocity(CParticle*, const LinkVector3& velocity);
+void Place__5CEmitFRC7vector3RC7radian3f(CParticle*, const vector3& position, const vector3& angles, float scale);
+void Place__9CParticleFRC7vector3RC7radian3f(CParticle*, const vector3& position, const vector3& angles, float scale);
+void AddVelocity__5CEmitFRC7vector3(CParticle*, const vector3& velocity);
+void CParticle_AddVelocity(CParticle*, const vector3& velocity);
 
 // The particle event
 void Apply__25CLinkEventToSpawnParticleCFP6CActorP6CActorP6CActor(CParticleSpawnLinkEvent* self, CActor*, CActor* source, CActor* target) {
@@ -846,11 +846,11 @@ void Apply__25CLinkEventToSpawnParticleCFP6CActorP6CActorP6CActor(CParticleSpawn
         return;
     if (self->options & 1) {
         CLevel* level = source->level;
-        const LinkCamera* camera = level->camera;
-        if (!camera)
+        const CCollision* collision = level->m_collision;
+        if (!collision)
             return;
-        LinkVector3 position = camera->position;
-        SpawnParticle__18CParticleContainerFPCvPCcRC7vector3(level->particles, SpawnedType(target), self->particle.data, &position);
+        vector3 position = collision->m_contact.m_touchPoint;
+        SpawnParticle__18CParticleContainerFPCvPCcRC7vector3(level->m_particles, SpawnedType(target), self->particle.data, &position);
     } else {
         int second = (self->options & 2) != 0;
         if (self->hotPoint == -1 && !self->hotPointName.IsEmpty())
@@ -913,7 +913,7 @@ struct SpawnParticleVars {
 };
 struct ParticleWorld {
     char unknown0000[0x4288];
-    LinkVector3 surfaceNormal;      // 0x4288
+    vector3 surfaceNormal;      // 0x4288
     char unknown4294[0x80];
     CActor* player;                 // 0x4314
 };
@@ -926,19 +926,19 @@ int CParticle_ClipToCollisionSurface(CParticle*);
 void SetIsAlive__9CParticleFi(CParticle*, int);
 
 static inline const char* ParticleNameFor(CActor* actor, const char* name) { return actor ? actor->ParticleName(name) : name; }
-static inline void GetAngles(const LinkVector3& way, float& x, float& y) {
+static inline void GetAngles(const vector3& way, float& x, float& y) {
     float distance = x_sqrt__Ff(way.x * way.x + way.z * way.z);
     float pitch = -x_atan2__Fff(way.y, distance);
     float yaw = x_atan2__Fff(way.x, way.z);
     x = pitch;
     y = yaw;
 }
-static inline void ScaleBy(LinkVector3& v, float scale) {
+static inline void ScaleBy(vector3& v, float scale) {
     v.x *= scale;
     v.y *= scale;
     v.z *= scale;
 }
-static inline Vector Way(const LinkVector3& to, const LinkVector3& from) { return Vector(to.x - from.x, to.y - from.y, to.z - from.z); }
+static inline Vector Way(const vector3& to, const vector3& from) { return Vector(to.x - from.x, to.y - from.y, to.z - from.z); }
 
 // The particle event for a particle
 void Apply__25CLinkEventToSpawnParticleCFP9CParticle(const CParticleSpawnLinkEvent* self, CParticle* particle) {
@@ -971,13 +971,13 @@ void Apply__25CLinkEventToSpawnParticleCFP9CParticle(const CParticleSpawnLinkEve
     if ((self->options & 4) && (world = reinterpret_cast<ParticleWorld*>(particle->container), player = world->player)) {
         if (player->removed)
             return;
-        LinkVector3 offset;
-        LinkVector3 angles;
+        vector3 offset;
+        vector3 angles;
         offset = Way(particle->Position(), player->position);
         GetAngles(world->surfaceNormal, angles.x, angles.y);
-        LinkVector3& turn = angles;
+        vector3& turn = angles;
         turn.z = 0.0f;
-        if (player == player->level->player) {
+        if (player == player->level->m_worldActor) {
             int hotPoint = self->hotPoint;
             spawned = SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7vector3RC7radian3iUi(
                 player, self->particle.data, self->relationship, 0, (self->options & 2) != 0, 1, self->followActor, offset, turn,
@@ -994,13 +994,13 @@ void Apply__25CLinkEventToSpawnParticleCFP9CParticle(const CParticleSpawnLinkEve
             matrix.RotateX(-Angles(player).x);
             matrix.RotateZ(-Angles(player).z);
             spawned = SpawnParticle__18CParticleContainerFPCciRC7matrix4PC18CSpawnParticleVars(
-                Level__9CParticle(particle)->particles, self->particle.data, 1, matrix, &vars);
+                Level__9CParticle(particle)->m_particles, self->particle.data, 1, matrix, &vars);
         }
         if (spawned && CParticle_ClipToCollisionSurface(spawned))
             spawned->UnlinkFollowers();
     } else {
         spawned = SpawnParticle__18CParticleContainerFPCciRC7matrix4PC18CSpawnParticleVars(
-            Level__9CParticle(particle)->particles, self->particle.data, 1, matrix, &vars);
+            Level__9CParticle(particle)->m_particles, self->particle.data, 1, matrix, &vars);
     }
     if (spawned) {
         if (self->mimicSource) {
@@ -1063,7 +1063,7 @@ struct CShakeLinkEvent : CLinkEvent {
     int who;                        // 0x3C: 0 everyone in the radius, 1 the first player, 2 one player
 };
 extern int m_LastControllerNumberThatTriggeredCause__26CControllerButtonLinkCause;
-void ActivateRumble__6CLevelFffffRC7vector3(CLevel*, const LinkVector3& center, float seconds, float magnitude, float edgeMagnitude, float radius);
+void ActivateRumble__6CLevelFffffRC7vector3(CLevel*, const vector3& center, float seconds, float magnitude, float edgeMagnitude, float radius);
 void fn_80051CC4(CLevel*, int player, float seconds, float magnitude);
 void ActivateRumble__6CActorFff(CActor*, float seconds, float magnitude);
 
@@ -1198,18 +1198,18 @@ void Apply__18CLinkEventToDamageCFP6CActorP6CActorP6CActor(const CDamageLinkEven
         }
     } else {
         if (self->who >= 3 && self->who <= 5) {
-            LinkCamera* camera = level->camera;
+            const CCollision* collision = level->m_collision;
             CActor* player = 0;
-            if (camera)
-                player = camera->target;
+            if (collision)
+                player = collision->m_target;
             if (player == target) {
                 player = 0;
-                if (camera)
-                    player = camera->secondTarget;
+                if (collision)
+                    player = collision->m_source;
             }
             if (player && CanBeDamaged(player)) {
                 CDamageInfo info(self->damage, self->types, source, 0);
-                info.SetCamera(camera);
+                info.SetCollision(collision);
                 player->Damage(&info, 1);
                 // The original drew the damage here in debug builds.
                 if (lbl_8030A908.IsOn())
@@ -1258,8 +1258,8 @@ void Apply__18CLinkEventToDamageCFP9CParticle(const CDamageLinkEvent* self, CPar
         owner = owner->DamageOwner();
     if (self->who == 7) {
         CActor* player = 0;
-        if (level->camera)
-            player = level->camera->target;
+        if (level->m_collision)
+            player = level->m_collision->m_target;
         if (player && CanBeDamaged(player)) {
             CDamageInfo info(self->damage, self->types, owner, 0);
             player->Damage(&info, 1);
@@ -1271,13 +1271,13 @@ void Apply__18CLinkEventToDamageCFP9CParticle(const CDamageLinkEvent* self, CPar
         }
     } else {
         if (self->who >= 3 && self->who <= 5) {
-            LinkCamera* camera = level->camera;
+            const CCollision* collision = level->m_collision;
             CActor* player = 0;
-            if (camera)
-                player = camera->target;
+            if (collision)
+                player = collision->m_target;
             if (player && CanBeDamaged(player)) {
                 CDamageInfo info(self->damage, self->types, owner, particle);
-                info.SetCamera(camera);
+                info.SetCollision(collision);
                 player->Damage(&info, 1);
                 if (lbl_8030A908.IsOn())
                     LinkColorValue color(255, 255, 255, 255);
@@ -1293,13 +1293,13 @@ void Apply__18CLinkEventToDamageCFP9CParticle(const CDamageLinkEvent* self, CPar
             DamageActorsWithinRadiusOfParticle__6CLevelFPC9CParticleRCfRCfRCfRCiiiiPC6CActor(level, particle, &self->radius, &self->damage, &self->edgeMultiplier, &self->edgeDamage, self->who != 1,
                         self->who != 0, self->types, only);
             if (lbl_8030A908.IsOn()) {
-                LinkVector3 center = particle->Position();
+                vector3 center = particle->Position();
                 LinkColorValue color(255, 255, 255, 255);
             }
         } else {
             DamageActors__6CLevelFPC6CActorRCfRCiiiiPC6CActor(level, owner, &self->damage, &self->edgeDamage, self->who != 1, self->who != 0, self->types, only);
             if (lbl_8030A908.IsOn()) {
-                LinkVector3 center = particle->Position();
+                vector3 center = particle->Position();
                 LinkColorValue color(255, 255, 255, 255);
             }
         }
@@ -1358,27 +1358,27 @@ struct LinkActorIterator {
     CActor* actor;
 
     LinkActorIterator(const CLevel* level) {
-        actor = level->actors->First();
+        actor = level->m_actors->First();
     }
     bool HasMore() const { return actor != 0; }
     CActor* operator*() const { return actor; }
     void operator++() { fn_802256C0(&actor); }
 };
-const LinkVector3& YAxis__6CLevelFv();
+const vector3& YAxis__6CLevelFv();
 
-static inline Vector operator-(const LinkVector3& a, const LinkVector3& b) { return Vector(a.x - b.x, a.y - b.y, a.z - b.z); }
-static inline Vector operator+(const LinkVector3& a, const LinkVector3& b) { return Vector(a.x + b.x, a.y + b.y, a.z + b.z); }
-static inline Vector operator*(const LinkVector3& a, float b) { return Vector(a.x * b, a.y * b, a.z * b); }
-static inline void operator*=(LinkVector3& a, float b) {
+static inline Vector operator-(const vector3& a, const vector3& b) { return Vector(a.x - b.x, a.y - b.y, a.z - b.z); }
+static inline Vector operator+(const vector3& a, const vector3& b) { return Vector(a.x + b.x, a.y + b.y, a.z + b.z); }
+static inline Vector operator*(const vector3& a, float b) { return Vector(a.x * b, a.y * b, a.z * b); }
+static inline void operator*=(vector3& a, float b) {
     a.x *= b;
     a.y *= b;
     a.z *= b;
 }
-static inline Vector Cross(const LinkVector3& a, const LinkVector3& b) {
+static inline Vector Cross(const vector3& a, const vector3& b) {
     return Vector(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
-static inline float LengthSquared(const LinkVector3& v) { return v.x * v.x + v.y * v.y + v.z * v.z; }
-static inline bool Normalize(LinkVector3& v) {
+static inline float LengthSquared(const vector3& v) { return v.x * v.x + v.y * v.y + v.z * v.z; }
+static inline bool Normalize(vector3& v) {
     float squared = LengthSquared(v);
     bool valid = squared >= 1e-25f;
     if (valid) {
@@ -1391,7 +1391,7 @@ static inline bool Normalize(LinkVector3& v) {
 }
 
 // Pushes the actors around a point. Used by the force events of actors and of particles.
-void Apply__24CLinkEventToForceImpulseCFP6CActorP6CLevelRC7vector3(const CForceLinkEvent* self, CActor* source, const CLevel* level, const LinkVector3& center) {
+void Apply__24CLinkEventToForceImpulseCFP6CActorP6CLevelRC7vector3(const CForceLinkEvent* self, CActor* source, const CLevel* level, const vector3& center) {
     float limit = self->radius * self->radius;
     for (LinkActorIterator it(level); it.HasMore(); ++it) {
         CActor* actor = *it;
@@ -1417,7 +1417,7 @@ void Apply__24CLinkEventToForceImpulseCFP6CActorP6CLevelRC7vector3(const CForceL
             forward.y = 0.0f;
         if (!Normalize(forward))
             SetVector(forward, 1.0f, 0.0f, 0.0f);
-        LinkVector3 force, side, up;
+        vector3 force, side, up;
         side = Cross(forward, YAxis__6CLevelFv());
         if (!Normalize(side))
             SetVector(side, 1.0f, 0.0f, 0.0f);
@@ -1519,7 +1519,7 @@ void Apply__29CLinkEventToChangeHistoryItemCFP6CActorP6CActorP6CActor(const CHis
         if (id) {
             int value = Value__10CHistoriesFUi(_g_Game->histories, id);
             NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "History: copy into M%i, value:%i", channel, value);
-            target->level->calculator->channels[channel] = value;
+            target->level->m_calculator->channels[channel] = value;
         } else {
             LogWarning__5CGameFPCce(_g_Game, "History event (copy to calculator memory) with no history file defined");
         }
@@ -1531,7 +1531,7 @@ void Apply__29CLinkEventToChangeHistoryItemCFP6CActorP6CActorP6CActor(const CHis
     case 11:
     case 12: {
         int channel = self->action - 7;
-        int value = RoundToInt(target->level->calculator->Channel(channel));
+        int value = RoundToInt(target->level->m_calculator->Channel(channel));
         if (id) {
             SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, id, value, 0, 0, notify, level);
             NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "History: copy from M%i, new value:%i", channel, value);
@@ -1680,7 +1680,7 @@ void Apply__18CLinkEventToFingerCFP6CActorP6CActorP6CActor(const CFingerLinkEven
         if (!level) {
             LogWarning__5CGameFPCce(_g_Game, "Finger (cross-level): Could not find level '%s'", name);
         } else {
-            target = FirstActorByName__10CActorTreeCFPCc(level->actors, self->actor.data).actor;
+            target = FirstActorByName__10CActorTreeCFPCc(level->m_actors, self->actor.data).actor;
             if (!target)
                 LogWarning__5CGameFPCce(_g_Game, "Finger (cross-level): Could not find target actor '%s'", self->actor.data);
         }
@@ -1753,7 +1753,7 @@ void Apply__22CLinkEventToChangePathCFP6CActorP6CActorP6CActor(const CPathLinkEv
             target->SetPathPoints(follower->path);
             follower->Attach(target);
         } else {
-            void* path = PathWithName__6CPathsCFPCc(target->level->paths, self->path.data);
+            void* path = PathWithName__6CPathsCFPCc(target->level->m_paths, self->path.data);
             if (!path)
                 LogWarning__5CGameFPCce(_g_Game, "Change to path '%s': path not found", self->path.data);
             else
@@ -1864,7 +1864,7 @@ public:
     virtual void StopFollowing(CActor* target); virtual void reserved107();
     virtual void SetFollowRadius(float radius1, float radius2, float radius3, float radius4); virtual void reserved109();
     virtual void SetFieldOfViewLimits(float lower, float upper); virtual void reserved111(); virtual void reserved112();
-    virtual void SetSubject(CActor* target); virtual void LookFrom(LinkVector3 direction, float, float, float);
+    virtual void SetSubject(CActor* target); virtual void LookFrom(vector3 direction, float, float, float);
     virtual void StopLookingFrom();
 
     char unknown264[0x330];
@@ -1889,7 +1889,7 @@ struct CCameraLinkEvent : CLinkEvent {
     float turnSeconds;              // 0x60
     float height;                   // 0x64
     int priority;                   // 0x68
-    LinkVector3 direction;          // 0x6C
+    vector3 direction;          // 0x6C
     float values[3];                // 0x78
 };
 CActor* Camera__6CLevelCFi(const CLevel*, int);
@@ -2021,9 +2021,9 @@ static inline CPortal* AsPortal(CActor* actor) {
 void Apply__16CPortalLinkEventCFP6CActorP6CActorP6CActor(const CPortalLinkEvent* self, CActor* actor, CActor*, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Portal");
     if (self->actions & 1)
-        AddCrossPortalActor__14CPortalManagerFP6CActor(actor->level->portals, actor);
+        AddCrossPortalActor__14CPortalManagerFP6CActor(actor->level->m_portalManager, actor);
     else if (self->actions & 2)
-        RemoveCrossPortalActor__14CPortalManagerFP6CActor(actor->level->portals, actor);
+        RemoveCrossPortalActor__14CPortalManagerFP6CActor(actor->level->m_portalManager, actor);
     if (self->actions & 4) {
         CPortal* portal = AsPortal(target);
         if (portal)
@@ -2076,12 +2076,6 @@ struct LevelCreationInfo {
         Release(level);
     }
 };
-class LinkLevel : public CLevel {
-public:
-    char unknown268[0xF4];
-    virtual void reserved01(); virtual void reserved02(); virtual void reserved03(); virtual void reserved04();
-    virtual void reserved05(); virtual void reserved06(); virtual void PrepareForPlayer(int throughPortal);
-};
 void PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(CGame*, const LevelCreationInfo&);
 void SetFingeredLevelFileName__5CGameFPCc(CGame*, const char* level);
 void CleanLevels__5CGameFv(CGame*);
@@ -2118,7 +2112,7 @@ void Apply__23CLinkEventToChangeLevelCFP6CActorP6CActorP6CActor(const CLevelLink
         if (!self->level.IsEmpty())
             SetFingeredLevelFileName__5CGameFPCc(game, self->level.data);
         else
-            SetFingeredLevelFileName__5CGameFPCc(game, current->fileName);
+            SetFingeredLevelFileName__5CGameFPCc(game, current->m_name);
     }
     if (self->actions & 0x10000) {
         NarrateLink__5CGameFP6CActorPCce(game, target, "Level: clean", self->level.data);
@@ -2129,13 +2123,13 @@ void Apply__23CLinkEventToChangeLevelCFP6CActorP6CActorP6CActor(const CLevelLink
         NarrateLink__5CGameFP6CActorPCce(game, target, "Level: clear stack");
     }
     if (self->actions & 4) {
-        PushPendingLevel__5CGameFPCcii(game, current->fileName, saves, alone);
+        PushPendingLevel__5CGameFPCcii(game, current->m_name, saves, alone);
         NarrateLink__5CGameFP6CActorPCce(game, target, "Level: push current");
     }
     if (self->actions & 2) {
         if (self->level.IsEmpty()) {
-            PushPendingLevel__5CGameFPCcii(game, current->fileName, saves, alone);
-            NarrateLink__5CGameFP6CActorPCce(game, target, "Level: push %s", current->fileName);
+            PushPendingLevel__5CGameFPCcii(game, current->m_name, saves, alone);
+            NarrateLink__5CGameFP6CActorPCce(game, target, "Level: push %s", current->m_name);
         } else {
             const char* name = LevelName(self->level.data);
             PushPendingLevel__5CGameFPCcii(game, name, saves, alone);
@@ -2222,7 +2216,7 @@ void Apply__23CLinkEventToChangeLevelCFP6CActorP6CActorP6CActor(const CLevelLink
         const char* name = LevelName(self->level.data);
         NarrateLink__5CGameFP6CActorPCce(game, target, "Level: load stand-by %s", name);
         if (*name)
-            PrepareStandbyLevel__5CGameFPCciiP6CActor(game, name, (self->options & 0x1000) != 0, option200, target, target->level->type);
+            PrepareStandbyLevel__5CGameFPCciiP6CActor(game, name, (self->options & 0x1000) != 0, option200, target, target->level->m_id);
         else
             LogWarning__5CGameFPCce(game, "Level: load stand-by with empty name.");
     }
@@ -2268,7 +2262,7 @@ void Apply__23CLinkEventToChangeLevelCFP6CActorP6CActorP6CActor(const CLevelLink
             CLevel* level = *name ? FindLevelByFileName__5CGameCFPCc(game, name) : current;
             if (level) {
                 NarrateLink__5CGameFP6CActorPCce(game, target, "Level: prepare for player entry %s", name);
-                static_cast<LinkLevel*>(level)->PrepareForPlayer(0);
+                static_cast<CLevel*>(level)->PrepareForPlayerEntry(0);
             } else {
                 NarrateLink__5CGameFP6CActorPCce(game, target, "Level: prepare for player entry [not found] %s", name);
             }
@@ -2282,7 +2276,7 @@ void Apply__23CLinkEventToChangeLevelCFP6CActorP6CActorP6CActor(const CLevelLink
             CLevel* level = *name ? FindLevelByFileName__5CGameCFPCc(game, name) : current;
             if (level) {
                 NarrateLink__5CGameFP6CActorPCce(game, target, "Level: prepare for player entry %s", name);
-                static_cast<LinkLevel*>(level)->PrepareForPlayer(1);
+                static_cast<CLevel*>(level)->PrepareForPlayerEntry(1);
             } else {
                 NarrateLink__5CGameFP6CActorPCce(game, target, "Level: prepare for player entry [not found] %s", name);
             }
@@ -2322,7 +2316,7 @@ void Apply__20CActorGroupLinkEventCFP6CActorP6CActorP6CActor(const CFragmentLink
     CLevel* level = target->level;
     if (self->fragment.IsEmpty())
         name = target->name;
-    CLevelFragment* fragment = FindByNickName__15CLevelFragmentsFPCc(level->fragments, name);
+    CLevelFragment* fragment = FindByNickName__15CLevelFragmentsFPCc(level->m_fragments, name);
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Actor group");
     if (self->actions & 5) {
         if (fragment)
@@ -2575,7 +2569,7 @@ static inline CWidget* AsWidget(CActor* actor) { return actor && IsWidget(actor)
 
 void Apply__15CFocusLinkEventCFP6CActorP6CActorP6CActor(const CFocusLinkEvent* self, CActor*, CActor*, CActor* target) {
     CLevel* level = target->level;
-    CActor* focus = __opP6CActor__Ct8safe_ptr1Z6CActor(&level->focus[0]);
+    CActor* focus = __opP6CActor__Ct8safe_ptr1Z6CActor(&level->m_focus[0]);
     bool multiple = (self->options & 4) != 0;
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Focus");
     CActor* old = focus;
@@ -2587,7 +2581,7 @@ void Apply__15CFocusLinkEventCFP6CActorP6CActorP6CActor(const CFocusLinkEvent* s
         focus = 0;
         if (multiple) {
             if (self->controller)
-                old = __opP6CActor__Ct8safe_ptr1Z6CActor(&level->focus[self->controller]);
+                old = __opP6CActor__Ct8safe_ptr1Z6CActor(&level->m_focus[self->controller]);
             else
                 old = 0;
         }
@@ -2608,7 +2602,7 @@ void Apply__15CFocusLinkEventCFP6CActorP6CActorP6CActor(const CFocusLinkEvent* s
                 if (!controller)
                     LogWarning__5CGameFPCce(_g_Game, "Focus event with multifocus tried to move focus from widget without controller");
                 else
-                    old = __opP6CActor__Ct8safe_ptr1Z6CActor(&level->focus[controller]);
+                    old = __opP6CActor__Ct8safe_ptr1Z6CActor(&level->m_focus[controller]);
             } else {
                 if (UsesOneController(target))
                     controller = Joystick__6CActorFv(target)->unknown04 + 1;
@@ -2703,9 +2697,9 @@ struct CMoveLinkEvent : CLinkEvent {
 };
 struct MoveBehaviour;
 void GetActors__Q214CMoveBehaviour9CMoveInfoCFRP6CActorRP6CActorP6CActorP6CActorP6CActor(const CMoveInfo*, CActor** who, CActor** target, CActor* self, CActor* sender, CActor* receiver); // CMoveInfo::GetActors
-LinkVector3 Destination__Q214CMoveBehaviour9CMoveInfoCFRC6CActorPC6CActori(const CMoveInfo*, const CActor* who, const CActor* target, int hotPoint);                 // CMoveInfo::PositionToMoveTo
+vector3 Destination__Q214CMoveBehaviour9CMoveInfoCFRC6CActorPC6CActori(const CMoveInfo*, const CActor* who, const CActor* target, int hotPoint);                 // CMoveInfo::PositionToMoveTo
 ChannelBehaviour* __ct__14CMoveBehaviourFRCQ214CMoveBehaviour9CMoveInfoP6CActorP6CActori(void* memory, const CMoveInfo*, CActor* who, CActor* target, int hotPoint);         // CMoveBehaviour::CMoveBehaviour
-void SetPosition__6CActorFRC7vector3(CActor*, const LinkVector3&);
+void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
 
 void Apply__16CLinkEventToMoveCFP6CActorP6CActorP6CActor(const CMoveLinkEvent* self, CActor* actor, CActor* source, CActor* receiver) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, receiver, "Move");
@@ -2720,7 +2714,7 @@ void Apply__16CLinkEventToMoveCFP6CActorP6CActorP6CActor(const CMoveLinkEvent* s
     }
     if (who) {
         if (self->move.time <= 0.0f && self->move.speed == 0.0f) {
-            LinkVector3 position = Destination__Q214CMoveBehaviour9CMoveInfoCFRC6CActorPC6CActori(&self->move, who, target, hotPoint);
+            vector3 position = Destination__Q214CMoveBehaviour9CMoveInfoCFRC6CActorPC6CActori(&self->move, who, target, hotPoint);
             SetPosition__6CActorFRC7vector3(who, position);
         } else {
             ChannelBehaviour* behaviour = __ct__14CMoveBehaviourFRCQ214CMoveBehaviour9CMoveInfoP6CActorP6CActori(__nw__19CGameClassAllocatorUi(0x90), &self->move, who, target, hotPoint);
@@ -2746,12 +2740,12 @@ struct CVelocityLinkEvent : CLinkEvent {
     float time;                     // 0x38
     float speed;                    // 0x3C
     int space;                      // 0x40: 0 level, 1 and 2 target
-    LinkVector3 offset;             // 0x44
+    vector3 offset;             // 0x44
     unsigned int options;           // 0x50: 1 turns the actor
 };
-LinkVector3 UnscaledWorldPosition__6CActorCFRC7vector3(const CActor*, const LinkVector3&);
-const LinkVector3& fn_800D22FC(const CActor*);                           // CActor::Velocity
-LinkVector3 FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(const LinkVector3& way, float time, float gravity); // the speed for an arc
+vector3 UnscaledWorldPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
+const vector3& fn_800D22FC(const CActor*);                           // CActor::Velocity
+vector3 FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(const vector3& way, float time, float gravity); // the speed for an arc
 
 static inline CActor* Owner(const CActor* actor) {
     return actor->associates ? __opP6CActor__Ct8safe_ptr1Z6CActor(&actor->associates->owner) : 0;
@@ -2786,18 +2780,18 @@ static inline CActor* SelectActor(int which, const CLevel* level, CActor* self, 
     }
     return actor;
 }
-static inline float Length(const LinkVector3& v) { return x_sqrt__Ff(LengthSquared(v)); }
-static inline float HorizontalDistance(const LinkVector3& a, const LinkVector3& b) {
+static inline float Length(const vector3& v) { return x_sqrt__Ff(LengthSquared(v)); }
+static inline float HorizontalDistance(const vector3& a, const vector3& b) {
     Vector way = a - b;
     return x_sqrt__Ff(way.x * way.x + way.z * way.z);
 }
-static inline LinkVector3& EditVelocity(CActor* actor) {
+static inline vector3& EditVelocity(CActor* actor) {
     if (!actor->physics)
         AddPhysics__6CActorFv(actor);
     return actor->physics->velocity;
 }
 static inline float GravityEffect(const CActor* actor) { return actor->physics ? actor->physics->gravityEffect : 0.0f; }
-static inline const LinkVector3& Gravity(const CLevel* level) { return level->gravity; }
+static inline const vector3& Gravity(const CLevel* level) { return level->m_properties.m_gravity; }
 
 void Apply__18CVelocityLinkEventCFP6CActorP6CActorP6CActor(const CVelocityLinkEvent* self, CActor* actor, CActor* source, CActor* target) {
     CLevel* level = target->level;
@@ -2806,7 +2800,7 @@ void Apply__18CVelocityLinkEventCFP6CActorP6CActorP6CActor(const CVelocityLinkEv
     if (!who)
         return;
     CActor* to = SelectActor(self->target, level, actor, source, target);
-    LinkVector3 position;
+    vector3 position;
     SetVector(position, 0.0f, 0.0f, 0.0f);
     switch (self->space) {
     case 0:
@@ -2850,7 +2844,7 @@ void Apply__18CVelocityLinkEventCFP6CActorP6CActorP6CActor(const CVelocityLinkEv
         if (gravity <= 0.0f) {
             LogWarning__5CGameFPCce(_g_Game, "Velocity event: actor has no gravity effect, can't move in parabolic arc.");
         } else if (time > 0.0f) {
-            LinkVector3 velocity = FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(position - who->position, time, gravity);
+            vector3 velocity = FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(position - who->position, time, gravity);
             EditVelocity(who) = velocity;
         }
     } else if (self->kind == 2) {
@@ -2859,7 +2853,7 @@ void Apply__18CVelocityLinkEventCFP6CActorP6CActorP6CActor(const CVelocityLinkEv
             LogWarning__5CGameFPCce(_g_Game, "Velocity event: actor has no gravity effect, can't move in parabolic arc.");
         } else if (time > 0.0f) {
             time = time * x_sqrt__Ff(HorizontalDistance(who->position, position)) * 0.2f;
-            LinkVector3 velocity = FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(position - who->position, time, gravity);
+            vector3 velocity = FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(position - who->position, time, gravity);
             EditVelocity(who) = velocity;
         }
     }
@@ -2916,30 +2910,30 @@ public:
     void Apply(CActor*, CActor*, CActor* target) const;
 };
 
-void SetFlags__4CFogFUi(CFogState*, unsigned int);
-void SetDesiredDistances__4CFogFff(CFogState*, float nearDistance, float farDistance); // CFog::SetDesiredDistances
-void SetDesiredThickness__4CFogFf(CFogState*, float thickness);                       // CFog::SetDesiredThickness
-void SetDesiredColor__4CFogF5color(CFogState*, LinkColor color);                       // CFog::SetDesiredColor
+void SetFlags__4CFogFUi(CFog*, unsigned int);
+void SetDesiredDistances__4CFogFff(CFog*, float nearDistance, float farDistance); // CFog::SetDesiredDistances
+void SetDesiredThickness__4CFogFf(CFog*, float thickness);                       // CFog::SetDesiredThickness
+void SetDesiredColor__4CFogF5color(CFog*, LinkColor color);                       // CFog::SetDesiredColor
 
 // CLinkEventToChangeFog::Apply
 void CLinkEventToChangeFog::Apply(CActor*, CActor*, CActor* target) const {
     CLevel* level = target->level;
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Fog");
-    CFogState* fog = &level->fog;
+    CFog* fog = &level->m_properties.m_fog;
     if (changes & 1) {
         SetFlags__4CFogFUi(fog, flags);
     }
     if (changes & 2) {
-        SetFlags__4CFogFUi(fog, fog->flags | flags);
+        SetFlags__4CFogFUi(fog, fog->m_flags | flags);
     }
     if (changes & 4) {
-        SetFlags__4CFogFUi(fog, fog->flags & ~flags);
+        SetFlags__4CFogFUi(fog, fog->m_flags & ~flags);
     }
     if (changes & 8) {
-        SetDesiredDistances__4CFogFff(fog, nearDistance, fog->farDistance);
+        SetDesiredDistances__4CFogFff(fog, nearDistance, fog->m_farthest);
     }
     if (changes & 0x10) {
-        SetDesiredDistances__4CFogFff(fog, fog->nearDistance, farDistance);
+        SetDesiredDistances__4CFogFff(fog, fog->m_nearest, farDistance);
     }
     if (changes & 0x20) {
         SetDesiredThickness__4CFogFf(fog, thickness);
@@ -2988,22 +2982,22 @@ void Apply__24CLinkEventToProcessSoundCFP6CActorP6CActorP6CActor(const CLinkEven
     }
     float value = self->volume.Get(target);
     if (self->categories & 2) {
-        SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(level->sounds, 1, 0, value);
+        SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(level->m_sounds, 1, 0, value);
     }
     if (self->categories & 4) {
-        SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(level->sounds, 2, 0, value);
+        SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(level->m_sounds, 2, 0, value);
     }
     if (self->categories & 8) {
-        SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(level->sounds, 3, 0, value);
+        SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(level->m_sounds, 3, 0, value);
     }
     if (self->categories & 1) {
-        SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(level->sounds, 0, 0, value);
+        SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(level->m_sounds, 0, 0, value);
     }
     if (self->categories & 0x10) {
-        SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(level->sounds, 4, 0, value);
+        SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(level->m_sounds, 4, 0, value);
     }
     if (self->categories & 0x20) {
-        SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(level->sounds, 5, 0, value);
+        SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(level->m_sounds, 5, 0, value);
     }
 }
 }
@@ -3178,7 +3172,7 @@ float ChannelValue__19CMachinePartFormulaFRC6CActorQ219CMachinePartFormula16Inpu
 
 // CCalculatorLinkEvent::Apply
 void Apply__20CCalculatorLinkEventCFP6CActorP6CActorP6CActor(const CCalculatorLinkEvent* self, CActor*, CActor*, CActor* target) {
-    CCalculator* calculator = target->level->calculator;
+    CCalculator* calculator = target->level->m_calculator;
     float input;
     switch (self->input) {
     case 1: {
@@ -3546,7 +3540,7 @@ void __pp__Q210CActorTree18CConstDeepIteratorFv(CActor**);
 struct ConstDeepIterator {
     CActor* actor;
 
-    ConstDeepIterator(const LinkActorTree* actors) : actor(actors->First()) {}
+    ConstDeepIterator(const CActorTree* actors) : actor(actors->First()) {}
     bool HasMore() const {
         bool more = true;
         if (!actor)
@@ -3595,7 +3589,7 @@ void MemoryUnitCallback__20CMemoryUnitLinkEventFR15CMemoryUnitDataPCv(CMemoryUni
         MemoryUnitMessage message;
         message.action = action;
         message.error = error;
-        for (ConstDeepIterator it(call->level->actors); it.HasMore(); ++it)
+        for (ConstDeepIterator it(call->level->m_actors); it.HasMore(); ++it)
             it->SendMessage(29, 0, &message);
     }
     __builtin_delete(call);

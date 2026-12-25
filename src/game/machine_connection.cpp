@@ -342,25 +342,25 @@ float CMachinePartFormula::ChannelValue(const CActor& actor, OutputChannelType c
         value = 0.0f;
         break;
     case kFogThickness:
-        value = actor.m_level->m_fog.m_thickness;
+        value = actor.m_level->m_properties.m_fog.m_thickness;
         break;
     case kFogNearest:
-        value = actor.m_level->m_fog.m_nearest;
+        value = actor.m_level->m_properties.m_fog.m_nearest;
         break;
     case kFogFarthest:
-        value = actor.m_level->m_fog.m_farthest;
+        value = actor.m_level->m_properties.m_fog.m_farthest;
         break;
     case kFogRed:
-        value = actor.m_level->m_fog.m_color.r;
+        value = actor.m_level->m_properties.m_fog.m_red;
         break;
     case kFogGreen:
-        value = actor.m_level->m_fog.m_color.g;
+        value = actor.m_level->m_properties.m_fog.m_green;
         break;
     case kFogBlue:
-        value = actor.m_level->m_fog.m_color.b;
+        value = actor.m_level->m_properties.m_fog.m_blue;
         break;
     case kFogGray:
-        value = actor.m_level->m_fog.m_color.r;
+        value = actor.m_level->m_properties.m_fog.m_red;
         break;
     case kStrength:
         value = actor.Strength();
@@ -628,22 +628,22 @@ float CMachinePartFormula::ChannelValue(const CActor& actor, InputChannelType ch
         value = actor.m_level->m_clock->FractionOfMinute();
         break;
     case kInFogThickness:
-        value = actor.m_level->m_fog.m_thickness;
+        value = actor.m_level->m_properties.m_fog.m_thickness;
         break;
     case kInFogNearest:
-        value = actor.m_level->m_fog.m_nearest;
+        value = actor.m_level->m_properties.m_fog.m_nearest;
         break;
     case kInFogFarthest:
-        value = actor.m_level->m_fog.m_farthest;
+        value = actor.m_level->m_properties.m_fog.m_farthest;
         break;
     case kInFogRed:
-        value = actor.m_level->m_fog.m_color.r;
+        value = actor.m_level->m_properties.m_fog.m_red;
         break;
     case kInFogGreen:
-        value = actor.m_level->m_fog.m_color.g;
+        value = actor.m_level->m_properties.m_fog.m_green;
         break;
     case kInFogBlue:
-        value = actor.m_level->m_fog.m_color.b;
+        value = actor.m_level->m_properties.m_fog.m_blue;
         break;
     case kInStrength:
         value = actor.Strength();
@@ -878,22 +878,22 @@ float CMachinePartFormula::ChannelValue(const CActor& actor, InputChannelType ch
         value = actor.m_level->m_clock->FractionOfMinute();
         break;
     case kInFogThickness:
-        value = actor.m_level->m_fog.m_thickness;
+        value = actor.m_level->m_properties.m_fog.m_thickness;
         break;
     case kInFogNearest:
-        value = actor.m_level->m_fog.m_nearest;
+        value = actor.m_level->m_properties.m_fog.m_nearest;
         break;
     case kInFogFarthest:
-        value = actor.m_level->m_fog.m_farthest;
+        value = actor.m_level->m_properties.m_fog.m_farthest;
         break;
     case kInFogRed:
-        value = actor.m_level->m_fog.m_color.r;
+        value = actor.m_level->m_properties.m_fog.m_red;
         break;
     case kInFogGreen:
-        value = actor.m_level->m_fog.m_color.g;
+        value = actor.m_level->m_properties.m_fog.m_green;
         break;
     case kInFogBlue:
-        value = actor.m_level->m_fog.m_color.b;
+        value = actor.m_level->m_properties.m_fog.m_blue;
         break;
     case kInStrength:
         value = actor.Strength();
@@ -1265,44 +1265,44 @@ void CMachinePartFormula::ApplyValue(float value, CActor& actor, const vector3& 
     }
     case kFogThickness: {
         CLevel& level = *actor.m_level;
-        float thickness = Applied(level.m_fog.m_thickness, value, m_minimum, m_maximum, isSet);
-        level.m_fog.SetThickness(thickness);
+        float thickness = Applied(level.m_properties.m_fog.m_thickness, value, m_minimum, m_maximum, isSet);
+        level.m_properties.m_fog.SetThickness(thickness);
         break;
     }
     case kFogNearest: {
         CLevel& level = *actor.m_level;
-        float nearest = Applied(level.m_fog.m_nearest, value, m_minimum, m_maximum, isSet);
-        level.m_fog.SetNearest(nearest);
+        float nearest = Applied(level.m_properties.m_fog.m_nearest, value, m_minimum, m_maximum, isSet);
+        level.m_properties.m_fog.SetNearest(nearest);
         break;
     }
     case kFogFarthest: {
         CLevel& level = *actor.m_level;
-        float farthest = Applied(level.m_fog.m_farthest, value, m_minimum, m_maximum, isSet);
-        level.m_fog.SetFarthest(farthest);
+        float farthest = Applied(level.m_properties.m_fog.m_farthest, value, m_minimum, m_maximum, isSet);
+        level.m_properties.m_fog.SetFarthest(farthest);
         break;
     }
     case kFogRed: {
         CLevel& level = *actor.m_level;
-        float red = Applied(level.m_fog.m_color.r, value, m_minimum, m_maximum, isSet);
-        level.m_fog.SetRed(red);
+        float red = Applied(level.m_properties.m_fog.m_red, value, m_minimum, m_maximum, isSet);
+        level.m_properties.m_fog.SetRed(red);
         break;
     }
     case kFogGreen: {
         CLevel& level = *actor.m_level;
-        float green = Applied(level.m_fog.m_color.g, value, m_minimum, m_maximum, isSet);
-        level.m_fog.SetGreen(green);
+        float green = Applied(level.m_properties.m_fog.m_green, value, m_minimum, m_maximum, isSet);
+        level.m_properties.m_fog.SetGreen(green);
         break;
     }
     case kFogBlue: {
         CLevel& level = *actor.m_level;
-        float blue = Applied(level.m_fog.m_color.b, value, m_minimum, m_maximum, isSet);
-        level.m_fog.SetBlue(blue);
+        float blue = Applied(level.m_properties.m_fog.m_blue, value, m_minimum, m_maximum, isSet);
+        level.m_properties.m_fog.SetBlue(blue);
         break;
     }
     case kFogGray: {
         CLevel& level = *actor.m_level;
-        float gray = Applied(level.m_fog.Gray(), value, m_minimum, m_maximum, isSet);
-        level.m_fog.SetGray(gray);
+        float gray = Applied(level.m_properties.m_fog.Gray(), value, m_minimum, m_maximum, isSet);
+        level.m_properties.m_fog.SetGray(gray);
         break;
     }
     case kStrength: {
@@ -1569,25 +1569,25 @@ void CMachinePartFormula::SetChannel(CActor& actor, OutputChannelType channel, f
     case kChannel31:
         break;
     case kFogThickness:
-        level.m_fog.SetThickness(value);
+        level.m_properties.m_fog.SetThickness(value);
         break;
     case kFogNearest:
-        level.m_fog.SetNearest(value);
+        level.m_properties.m_fog.SetNearest(value);
         break;
     case kFogFarthest:
-        level.m_fog.SetFarthest(value);
+        level.m_properties.m_fog.SetFarthest(value);
         break;
     case kFogRed:
-        level.m_fog.SetRed(value);
+        level.m_properties.m_fog.SetRed(value);
         break;
     case kFogGreen:
-        level.m_fog.SetGreen(value);
+        level.m_properties.m_fog.SetGreen(value);
         break;
     case kFogBlue:
-        level.m_fog.SetBlue(value);
+        level.m_properties.m_fog.SetBlue(value);
         break;
     case kFogGray:
-        level.m_fog.SetGray(value);
+        level.m_properties.m_fog.SetGray(value);
         break;
     case kStrength:
         actor.SetStrength(value);
@@ -1844,37 +1844,37 @@ void CMachinePartFormula::AddToChannel(CActor& actor, OutputChannelType channel,
     case kChannel31:
         break;
     case kFogThickness: {
-        CFog& fog = level.m_fog;
+        CFog& fog = level.m_properties.m_fog;
         fog.SetThickness(fog.m_thickness + value);
         break;
     }
     case kFogNearest: {
-        CFog& fog = level.m_fog;
+        CFog& fog = level.m_properties.m_fog;
         fog.SetNearest(fog.m_nearest + value);
         break;
     }
     case kFogFarthest: {
-        CFog& fog = level.m_fog;
+        CFog& fog = level.m_properties.m_fog;
         fog.SetFarthest(fog.m_farthest + value);
         break;
     }
     case kFogRed: {
-        CFog& fog = level.m_fog;
-        fog.SetRed(fog.m_color.r + value);
+        CFog& fog = level.m_properties.m_fog;
+        fog.SetRed(fog.m_red + value);
         break;
     }
     case kFogGreen: {
-        CFog& fog = level.m_fog;
-        fog.SetGreen(fog.m_color.g + value);
+        CFog& fog = level.m_properties.m_fog;
+        fog.SetGreen(fog.m_green + value);
         break;
     }
     case kFogBlue: {
-        CFog& fog = level.m_fog;
-        fog.SetBlue(fog.m_color.b + value);
+        CFog& fog = level.m_properties.m_fog;
+        fog.SetBlue(fog.m_blue + value);
         break;
     }
     case kFogGray:
-        level.m_fog.SetGray(level.m_fog.Gray() + value);
+        level.m_properties.m_fog.SetGray(level.m_properties.m_fog.Gray() + value);
         break;
     case kStrength:
         actor.SetStrength(actor.Strength() + value);
@@ -2137,37 +2137,37 @@ void CMachinePartFormula::AddToChannel(CActor& actor, OutputChannelType channel,
     case kChannel31:
         break;
     case kFogThickness: {
-        CFog& fog = level.m_fog;
+        CFog& fog = level.m_properties.m_fog;
         fog.SetThickness(Clamp(fog.m_thickness + value, minimum, maximum));
         break;
     }
     case kFogNearest: {
-        CFog& fog = level.m_fog;
+        CFog& fog = level.m_properties.m_fog;
         fog.SetNearest(Clamp(fog.m_nearest + value, minimum, maximum));
         break;
     }
     case kFogFarthest: {
-        CFog& fog = level.m_fog;
+        CFog& fog = level.m_properties.m_fog;
         fog.SetFarthest(Clamp(fog.m_farthest + value, minimum, maximum));
         break;
     }
     case kFogRed: {
-        CFog& fog = level.m_fog;
-        fog.SetRed(Clamp(fog.m_color.r + value, minimum, maximum));
+        CFog& fog = level.m_properties.m_fog;
+        fog.SetRed(Clamp(fog.m_red + value, minimum, maximum));
         break;
     }
     case kFogGreen: {
-        CFog& fog = level.m_fog;
-        fog.SetGreen(Clamp(fog.m_color.g + value, minimum, maximum));
+        CFog& fog = level.m_properties.m_fog;
+        fog.SetGreen(Clamp(fog.m_green + value, minimum, maximum));
         break;
     }
     case kFogBlue: {
-        CFog& fog = level.m_fog;
-        fog.SetBlue(Clamp(fog.m_color.b + value, minimum, maximum));
+        CFog& fog = level.m_properties.m_fog;
+        fog.SetBlue(Clamp(fog.m_blue + value, minimum, maximum));
         break;
     }
     case kFogGray:
-        level.m_fog.SetGray(Clamp(level.m_fog.Gray() + value, minimum, maximum));
+        level.m_properties.m_fog.SetGray(Clamp(level.m_properties.m_fog.Gray() + value, minimum, maximum));
         break;
     case kStrength:
         actor.SetStrength(Clamp(actor.Strength() + value, minimum, maximum));

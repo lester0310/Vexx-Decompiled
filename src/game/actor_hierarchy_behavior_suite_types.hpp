@@ -956,10 +956,7 @@ struct CLevelGrids {
     char field0[28];
     void* collisionGrid;  // 28
 };
-struct CLevel : CLevelGrids {
-    char field32[332];
-    CActor* camera;       // 364
-};
+#include "game/level.hpp"
 struct CGameSettings {
     char field0[32];
     float updateRadius;     // 32

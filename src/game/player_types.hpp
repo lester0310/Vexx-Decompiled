@@ -62,14 +62,7 @@ struct CPhysics {
     vector3 velocity;  // 28
 };
 
-struct CLevel {
-    char field0[44];
-    const char* name;  // 44
-    char field48[344];
-    unsigned frame;    // 392
-    char field396[544];
-    CActor* field940;  // 940
-};
+#include "game/level.hpp"
 
 struct CActorVector {
     int allocator;

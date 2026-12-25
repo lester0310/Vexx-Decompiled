@@ -202,10 +202,8 @@ struct CActorTree {
     int unknown4;
     int count;                  // 8
 };
-struct CLevel {
-    char unknown0[172];
-    CActorTree* actors;         // 172
-};
+#include "game/vector3_fields.hpp"
+#include "game/level.hpp"
 // CActorTree::CConstDeepIterator
 extern "C" void __pp__Q210CActorTree18CConstDeepIteratorFv(void*);
 struct ActorIterator {
@@ -1276,7 +1274,7 @@ void Update__7CSoundsFP5CGameP6CLevel(CSoundsData* self, CGame*, CLevel* level) 
                     fn_800822C8(self, sound);
                     if (slot) {
                         SoundMessage message(0, slot, 2);
-                        for (ActorIterator it(level->actors); it.valid(); ++it)
+                        for (ActorIterator it(level->m_actors); it.valid(); ++it)
                             (*it)->HandleMessage(40, 0, &message);
                     }
                 }
@@ -1345,7 +1343,7 @@ void Update__7CSoundsFP6CLevel(CSoundsData* self, CLevel* level) {
                     fn_800822C8(self, sound);
                     if (slot) {
                         SoundMessage message(0, slot, 1);
-                        for (ActorIterator it(level->actors); it.valid(); ++it)
+                        for (ActorIterator it(level->m_actors); it.valid(); ++it)
                             (*it)->HandleMessage(40, 0, &message);
                     }
                 }

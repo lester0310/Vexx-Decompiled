@@ -203,10 +203,7 @@ public:
     CSwoosh* swoosh;                        // 280
     void SetIsAlive(int alive);
 };
-struct CLevel {
-    char field0[396];
-    float time;                             // 396
-};
+#include "game/level.hpp"
 class CTextFileParser;
 struct CProperty { const char* name; int type; int offset; const float* scale; };
 
@@ -474,7 +471,7 @@ void CLightning::SwooshifyBranch(float time, CBranch& branch) {
         branch.swoosh = branch.particle->swoosh;
         branch.swoosh->paused = 1;
         float angle = 0.0f;
-        float now = level->time;
+        float now = level->m_time;
         float step = 3.1415927f / branch.count;
         int i;
         for (i = 0; i < branch.count; ++i) {

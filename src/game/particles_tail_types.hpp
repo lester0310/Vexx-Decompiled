@@ -17,7 +17,7 @@ struct LinkString {
     const char* c_str() const { return data; }
 };
 
-struct LinkVector3 {
+struct vector3 {
     float x, y, z;
 };
 
@@ -88,10 +88,10 @@ struct LinkCarrier {
     char unknown00[0x14];
     int active;
     char unknown18[0xC];
-    LinkVector3 position;
+    vector3 position;
     int listener;
 
-    LinkVector3 Position() const { return position; }
+    vector3 Position() const { return position; }
 };
 
 struct CActorSpecialties {
@@ -121,14 +121,14 @@ struct SpecialtiesPtr {
 struct LinkRotation {
     int isQuaternion;
     float quaternion[4];
-    LinkVector3 angles;
+    vector3 angles;
 };
 
 struct LinkPhysics {
     char unknown00[0xC];
     float gravityEffect;            // 0x0C
     char unknown10[0xC];
-    LinkVector3 velocity;
+    vector3 velocity;
 };
 
 struct LinkMatrix4;
@@ -155,12 +155,7 @@ public:
     virtual int MorphSampleRate(int morph);
 };
 
-struct CFogState {
-    unsigned int flags;
-    char unknown04[4];
-    float nearDistance;
-    float farDistance;
-};
+#include "game/fog.hpp"
 
 struct CCalculator {
     float channels[6];
@@ -181,7 +176,7 @@ struct LinkAssociates {
 };
 
 // All actors of a level.
-struct LinkActorTree {
+struct CActorTree {
     CActor* first;
     int unknown04;
     int count;
@@ -201,45 +196,9 @@ struct LinkInput {
     int number;
 };
 
-struct LinkCamera {
-    char unknown00[0x18];
-    LinkVector3 position;
-    char unknown24[0xC];
-    CActor* secondTarget;           // 0x30
-    CActor* target;                 // 0x34
-    char unknown38[0x1C];
-    int listener;
-};
+#include "game/collision_record.hpp"
 
-class CLevel {
-public:
-    char unknown00[0x2C];
-    const char* fileName;           // 0x02C
-    unsigned int type;              // 0x030
-    LinkVector3 gravity;            // 0x034
-    char unknown40[0x24];
-    CFogState fog;
-    char unknown74[0x38];
-    LinkActorTree* actors;
-    char unknownB0[0x20];
-    void* paths;
-    char unknownD4[0xC4];
-    CActor* player;                 // 0x198
-    char unknown19C[8];
-    void* clock;
-    CCalculator* calculator;
-    char unknown1AC[8];
-    LinkCamera* camera;
-    char unknown1B8[0x1C];
-    void* portals;
-    char unknown1D8[8];
-    void* sounds;
-    void* fragments;
-    char unknown1E8[4];
-    void* particles;                // 0x1EC
-    char unknown1F0[0xC];
-    LinkSafePointer focus[9];       // 0x1FC: the widget with the focus, for all and for each controller
-};
+#include "game/level.hpp"
 
 struct CActorDynamicType {
     const CActorDynamicType* parent;
@@ -258,7 +217,7 @@ public:
     char unknown38[8];
     unsigned int state;             // 0x040: 2 active, 0x2000 cannot be damaged
     char unknown44[4];
-    LinkVector3 position;
+    vector3 position;
     char unknown54[4];
     CLevel* level;
     char unknown5C[0x18];
@@ -269,7 +228,7 @@ public:
     char unknown98[4];
     float scaleFactor;              // 0x09C
     char unknownA0[0x48];
-    LinkVector3 addedAngles;        // 0x0E8
+    vector3 addedAngles;        // 0x0E8
     LinkRotation rotation;          // 0x0F4
     LinkPhysics* physics;           // 0x114
     char unknown118[0x2C];
@@ -315,9 +274,9 @@ public:
     virtual void reserved79(); virtual void reserved80(); virtual void reserved81();
     virtual int CanPlaySound(short id);
     virtual void SoundPlayed(const void* sound, int slot, int distance, int special);
-    virtual int SoundPosition(void** level, LinkVector3* offset, const void* sound); virtual void ResetMode();
+    virtual int SoundPosition(void** level, vector3* offset, const void* sound); virtual void ResetMode();
     virtual void reserved86(); virtual void ActorSpawned(CActor* actor); virtual void reserved88();
-    virtual void AddForce(int kind, CActor* source, const LinkVector3& force); virtual CActor* DamageOwner();
+    virtual void AddForce(int kind, CActor* source, const vector3& force); virtual CActor* DamageOwner();
 };
 
 inline int CActor::HistoryId() const {
@@ -349,7 +308,7 @@ struct LinkVolume {
         case 4:
         case 5:
             if (actor->level != 0) {
-                volume = actor->level->calculator->Channel(channel);
+                volume = actor->level->m_calculator->Channel(channel);
             }
             break;
         }

@@ -120,7 +120,7 @@ void AttachEntry(CRenderParticleTable* self, int entry, int bucket) {
     }
 }
 
-void HashSort(CRenderParticleTable* self, const Vector3& view) {
+void HashSort(CRenderParticleTable* self, const vector3& view) {
     RenderEntry* entry = &self->entries[0];
     RenderEntry* end = entry + self->count;
     SortEntry* last = self->sortArray + self->sortCount;
@@ -143,7 +143,7 @@ void HashSort(CRenderParticleTable* self, const Vector3& view) {
 }
 
 // QuickSort
-void QuickSort__20CRenderParticleTableFRC7vector3(CRenderParticleTable* self, const Vector3& view) {
+void QuickSort__20CRenderParticleTableFRC7vector3(CRenderParticleTable* self, const vector3& view) {
     SortEntry* place = self->sortArray;
     RenderEntry* entry = &self->entries[0];
     RenderEntry* end = entry + self->count;
@@ -151,7 +151,7 @@ void QuickSort__20CRenderParticleTableFRC7vector3(CRenderParticleTable* self, co
         if (entry->flags & 16)
             continue;
         place->entry = entry;
-        Vector3 away = view - entry->particle->GetPosition();
+        vector3 away = view - entry->particle->GetPosition();
         place->distance = away.LengthSquared();
         ++place;
     }
@@ -160,7 +160,7 @@ void QuickSort__20CRenderParticleTableFRC7vector3(CRenderParticleTable* self, co
 }
 
 // QuickSortWithinTexture
-void QuickSortWithinTexture__20CRenderParticleTableFRC7vector3(CRenderParticleTable* self, const Vector3& view) {
+void QuickSortWithinTexture__20CRenderParticleTableFRC7vector3(CRenderParticleTable* self, const vector3& view) {
     if (!self->count)
         return;
     IndexEntry* item = &self->index[self->firstIndex];
@@ -172,7 +172,7 @@ void QuickSortWithinTexture__20CRenderParticleTableFRC7vector3(CRenderParticleTa
         RenderEntry* entry = item->head;
         for (; entry; entry = entry->next) {
             place->entry = entry;
-            Vector3 away = view - entry->particle->GetPosition();
+            vector3 away = view - entry->particle->GetPosition();
             place->distance = away.LengthSquared();
             ++place;
         }
@@ -189,7 +189,7 @@ void QuickSortWithinTexture__20CRenderParticleTableFRC7vector3(CRenderParticleTa
 }
 
 // QuickSortWithinTextureAndBlendMode
-void QuickSortWithinTextureAndBlendMode__20CRenderParticleTableFRC7vector3(CRenderParticleTable* self, const Vector3& view) {
+void QuickSortWithinTextureAndBlendMode__20CRenderParticleTableFRC7vector3(CRenderParticleTable* self, const vector3& view) {
     if (!self->count)
         return;
     IndexEntry* item = &self->index[self->firstIndex];
@@ -204,7 +204,7 @@ void QuickSortWithinTextureAndBlendMode__20CRenderParticleTableFRC7vector3(CRend
             SortEntry* place = self->sortArray;
             for (; entry && (entry->flags & 7) == mode; entry = entry->next) {
                 place->entry = entry;
-                Vector3 away = view - entry->particle->GetPosition();
+                vector3 away = view - entry->particle->GetPosition();
                 place->distance = away.LengthSquared();
                 ++place;
             }
@@ -361,7 +361,7 @@ void CreateSortArray__20CRenderParticleTableFi(CRenderParticleTable* self, int c
 }
 
 // SortParticleRenderTable
-void SortParticleRenderTable__20CRenderParticleTableFRC7vector3i(CRenderParticleTable* self, const Vector3& view, int method) {
+void SortParticleRenderTable__20CRenderParticleTableFRC7vector3i(CRenderParticleTable* self, const vector3& view, int method) {
     if (!self->sortArray || self->firstIndex > self->lastIndex)
         return;
     switch (method) {

@@ -4,10 +4,8 @@ extern "C" {
 int InterLevelPortal__7CPortalCFv(CPortal*);
 }
 
-class CLevel {
-public:
-    void RemoveCamera(void* cam);
-};
+#include "game/vector3_fields.hpp"
+#include "game/level.hpp"
 
 class CJinxedCamera {
 public:

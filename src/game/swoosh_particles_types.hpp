@@ -22,26 +22,26 @@ struct string {
 };
 }
 
-struct Vector3 {
+struct vector3 {
     float x, y, z;
-    Vector3() {}
-    Vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    vector3() {}
+    vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
     void Set(float x_, float y_, float z_) {
         x = x_;
         y = y_;
         z = z_;
     }
     float LengthSquared() const { return x * x + y * y + z * z; }
-    float Dot(const Vector3& other) const { return x * other.x + y * other.y + z * other.z; }
-    Vector3& operator-=(const Vector3& other) {
+    float Dot(const vector3& other) const { return x * other.x + y * other.y + z * other.z; }
+    vector3& operator-=(const vector3& other) {
         x -= other.x;
         y -= other.y;
         z -= other.z;
         return *this;
     }
 };
-inline Vector3 operator-(const Vector3& a, const Vector3& b) { return Vector3(a.x - b.x, a.y - b.y, a.z - b.z); }
-inline float DistanceSquared(const Vector3& a, const Vector3& b) {
+inline vector3 operator-(const vector3& a, const vector3& b) { return vector3(a.x - b.x, a.y - b.y, a.z - b.z); }
+inline float DistanceSquared(const vector3& a, const vector3& b) {
     float x = a.x - b.x;
     float y = a.y - b.y;
     float z = a.z - b.z;
@@ -63,7 +63,7 @@ struct Vector4 {
 };
 struct Matrix4 {
     float m[4][4];
-    Vector3 GetTranslation() const { return Vector3(m[3][0], m[3][1], m[3][2]); }
+    vector3 GetTranslation() const { return vector3(m[3][0], m[3][1], m[3][2]); }
 };
 
 // Members are called through the virtual table by slot.
@@ -170,7 +170,7 @@ public:
     int word0, word4;
     unsigned int flags;             // 8
     char bytes12[4];
-    Vector3 position;               // 16
+    vector3 position;               // 16
     char bytes28[40];
     CPartDef* definition;           // 68
     int word72;
@@ -230,7 +230,7 @@ public:
             return 0.0f;
         return GetEffectiveTime() / maxTime;
     }
-    Vector3 GetPosition() const { return position; }
+    vector3 GetPosition() const { return position; }
     bool IsSet(unsigned int mask) const {
         bool set = true;
         if (!(flags & mask))
@@ -480,20 +480,20 @@ public:
     }
     void Clear() __asm__("Clear__20CRenderParticleTableFv");
     void Render3DParticles() __asm__("Render3DParticles__20CRenderParticleTableFv");
-    void SortParticleRenderTable(const Vector3& view, int method) __asm__("SortParticleRenderTable__20CRenderParticleTableFRC7vector3i");
+    void SortParticleRenderTable(const vector3& view, int method) __asm__("SortParticleRenderTable__20CRenderParticleTableFRC7vector3i");
 };
 
 // The parts of the level and camera that are used here.
 class view {
 public:
     enum system { V_WORLD, V_CAMERA };
-    void ConvertPoint(system destination, Vector3& result, system source, const Vector3& point)
+    void ConvertPoint(system destination, vector3& result, system source, const vector3& point)
         __asm__("ConvertPoint__4viewQ24view6systemR7vector3T1RC7vector3");
     void GetXFOV(float& angle) const __asm__("GetXFOV__C4viewRf");
     void GetYFOV(float& angle) const __asm__("GetYFOV__C4viewRf");
     void GetZLimits(float& nearZ, float& farZ) const __asm__("GetZLimits__C4viewRfT1");
     void GetMatrix(Matrix4* matrix) const __asm__("GetMatrix__C4viewP7matrix4");
-    void GetPosition(Vector3& position) const __asm__("GetPosition__C4viewR7vector3");
+    void GetPosition(vector3& position) const __asm__("GetPosition__C4viewR7vector3");
 };
 #define VIRTUAL_10(n)                                                                                                  \
     virtual void Virtual##n##0();                                                                                      \
@@ -546,12 +546,8 @@ public:
         return &m_View;
     }
 };
-class CLevel {
-public:
-    char bytes0[364];
-    CLevelCamera* camera;           // 364
-    view* View() { return camera->View(); }
-};
+#include "game/level.hpp"
+inline view* ViewOf(CLevel* level) { return static_cast<CLevelCamera*>(level->m_renderCamera)->View(); }
 class CGame {
 public:
     char bytes0[184];
@@ -627,7 +623,7 @@ public:
     float declineEndShare[PRIORITIES];          // 12452
     CParticle renderHeads[PRIORITIES];          // 12472
     CParticle renderTails[PRIORITIES];          // 14752
-    Vector3 collisionPoint;         // 17032
+    vector3 collisionPoint;         // 17032
     int warningPriority;            // 17044: only refused spawns below this priority are reported
     CParticle* roots;               // 17048
     Vector4 planes[6];              // 17052

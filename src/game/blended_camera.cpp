@@ -16,7 +16,7 @@ extern "C" void fn_802256C0(CActorIterator* self);
 class CActorIterator {
 public:
     CActorIterator(const CLevel* level) {
-        CLevelActors* actors = level->m_actors;
+        CActorTree* actors = level->m_actors;
         m_actor = actors->m_count != 0 ? actors->m_first : 0;
     }
     bool HasMore() const { return m_actor != 0; }
@@ -433,7 +433,7 @@ vector3 AverageRecentLookAtMovements__14CBlendedCameraFRC7vector3f(CBlendedCamer
     float height = point.y;
     vector3 offset = point;
     offset -= self->LookAtPosition();
-    const int number = (int)(self->m_level->m_updateNumber % 3u);
+    const int number = (int)(self->m_level->m_frame % 3u);
     vector3 change = point;
     change -= self->m_lastLookAt;
     float speed = change.Length();

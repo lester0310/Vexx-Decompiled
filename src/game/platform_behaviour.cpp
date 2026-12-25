@@ -318,7 +318,7 @@ void CPlatformBehaviour::Update(CActor& actor, float dt) {
     int isSagging = m_sag.IsActive();
     int isTipping = IsTipping();
     if (isSagging || isTipping) {
-        const vector3& gravity = actor.m_level->m_gravity;
+        const vector3& gravity = actor.m_level->m_properties.m_gravity;
         float torqueX = 0.0f;
         float mass = 0.0f;
         float torqueZ = 0.0f;

@@ -179,12 +179,7 @@ struct CCollisionSubspace {
 };
 #include "game/collision_record.hpp"
 
-struct CLevel {
-    char unknown0[364];
-    CActor* camera;                         // 364
-    char unknown368[96];
-    struct CLightManager* lights;           // 464
-};
+#include "game/level.hpp"
 struct CLightManager {
     int unknown0[2];
     x_std::vector<void*> lights;            // 8
@@ -1427,7 +1422,7 @@ void fn_80218088(CShadowManager* self, int fromCamera) {
             if (Camera__6CLevelCFi(level, i)->visible) {
                 last = Camera__6CLevelCFi(level, i);
                 self->lastCamera = i;
-                if (last == level->camera) {
+                if (last == level->m_renderCamera) {
                     self->camera = i;
                     camera = last;
                 }
@@ -1441,7 +1436,7 @@ void fn_80218088(CShadowManager* self, int fromCamera) {
         }
         self->cameraPosition = camera->position;
         self->cameraView = camera->View();
-        CLightManager* lights = level->lights;
+        CLightManager* lights = level->m_lightManager;
         self->lightCount = lights->lights.size();
         if (self->lightCount == 0) {
             self->empty = 1;

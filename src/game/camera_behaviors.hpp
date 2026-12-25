@@ -98,26 +98,13 @@ class CTextFileParser;
 class CPathFollower;
 
 // The actors of a level, linked
-struct CLevelActors {
+struct CActorTree {
     CActor* m_first; // 0
     int m_word4;
     int m_count; // 8
 };
 
-class CLevel {
-public:
-    char pad0[52];
-    vector3 m_gravity;      // 52
-    char pad64[108];
-    CLevelActors* m_actors; // 172
-    char pad176[32];
-    void* m_paths;           // 208
-    char pad212[180];
-    int m_updateNumber; // 392
-
-    int PlayerCount() const __asm__("PlayerCount__6CLevelCFv");
-    CActor* Player(int number) const __asm__("Player__6CLevelCFi");
-};
+#include "game/level.hpp"
 
 class CActorList {
 public:

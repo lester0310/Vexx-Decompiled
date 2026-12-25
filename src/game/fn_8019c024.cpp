@@ -65,10 +65,8 @@ void SetRendered__6CActorFi(void*, int);
 void fn_8019EC60(void*, void*);
 }
 
-struct CLevel {
-    char pad0[172];
-    CActorTree* m_actors; // 172
-};
+#include "game/vector3_fields.hpp"
+#include "game/level.hpp"
 
 struct CHealth {
     char pad0[4];

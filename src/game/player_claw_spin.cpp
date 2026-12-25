@@ -79,7 +79,7 @@ static inline float WalkRate(const CPlayerObject* self) { return Min(Fraction(0.
 
 extern "C" void UpdateWalkAnimPair__13CPlayerObjectFv(CPlayerObject* self) {
     if ((AnimationId(self) == 2 || AnimationId(self) == 3 || AnimationId(self) == 4 || AnimationId(self) == 5) && !HasFlag(self, 0x40000)) {
-        unsigned slot = self->level->frame % 25;
+        unsigned slot = self->level->m_frame % 25;
         self->speedHistory[slot] = self->speed;
         float blend = 1.0f;
         float average = 0.0f;

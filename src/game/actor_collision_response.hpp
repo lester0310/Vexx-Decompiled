@@ -795,21 +795,7 @@ public:
     int m_flag;      // 4
 };
 
-class CLevel {
-public:
-    const CMicrophone* Microphone(int number) const __asm__("Microphone__6CLevelCFi");
-
-    char pad0[52];
-    vector3 m_gravity;       // 52
-    float m_friction;        // 64
-    float m_elasticity;      // 68
-    char pad72[136];
-    CPaths* m_paths;         // 208
-    char pad212[180];
-    int m_updateNumber;      // 392
-    char pad396[40];
-    const CCollision* m_collision; // 436: that is handled now
-};
+#include "game/level.hpp"
 struct CameraSettings {
     char pad0[32];
     float m_value32;

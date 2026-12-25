@@ -199,7 +199,7 @@ void Update__15CCameraBehaviorFf(CCameraBehavior* self, float dt) {
     self->m_strength = self->m_blend.Update(dt);
     LimitToOne(self->m_strength);
     Update__6CActorFf(self, dt);
-    self->m_updateNumber = self->m_level->m_updateNumber;
+    self->m_updateNumber = self->m_level->m_frame;
     if (self->m_isShown)
         CColor color(none, 255, none, 255);
     if (self->Slot99()) {

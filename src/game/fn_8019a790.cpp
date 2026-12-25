@@ -65,10 +65,7 @@ struct CActor {
     }
 };
 
-struct CLevel {
-    char pad0[260];
-    CNavData* m_navData; // 260
-};
+#include "game/level.hpp"
 
 struct CRex {
     char pad0[88];

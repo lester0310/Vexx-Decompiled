@@ -59,7 +59,7 @@ struct ActorIterator {
     CActor* operator*() const { return node; }
 };
 
-struct ActorList {
+struct CActorTree {
     CActor* first;
     CActor* last;
     int count;
@@ -67,15 +67,7 @@ struct ActorList {
     CActor* begin() const { return count != 0 ? first : 0; }
 };
 
-class CLevel {
-public:
-    char unknown0[172];
-    ActorList* m_Actors; // 172
-
-    CActor* FindClosestBlockingCollisionFromSphere(CCollision& collision, const CActor* ignore, int flags,
-                                                   const vector3& start, const vector3& move, float radius) const
-        __asm__("FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f");
-};
+#include "game/level.hpp"
 
 extern "C" {
 void* x_memset__FPvii(void* block, int value, int size);
@@ -258,7 +250,7 @@ void CNavData::SetupNegotiatedLink(CNavLink* link, CLevel* level) const {
     vector3 end = NodeAt(to)->Position();
     vector3 center = (start + end) / 2.0f;
     float closest = -1.0f;
-    for (ActorIterator it(level->m_Actors->begin()); it.node; ++it) {
+    for (ActorIterator it(level->m_actors->begin()); it.node; ++it) {
         CActor* actor = *it;
         if (actor->m_Collides && actor->HasPublicSetting(4)) {
             float distance = OffsetSquared(actor->m_Position, center);

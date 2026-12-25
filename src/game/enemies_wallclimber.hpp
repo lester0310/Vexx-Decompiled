@@ -109,10 +109,7 @@ struct matrix4 {
 struct CActor;
 struct CCollision;
 
-struct CLevel {
-    int FindClosestBlockingCollisionFromSphere(CCollision& hit, const CActor* actor, int kinds, const vector3& start, const vector3& step, float radius) const
-        __asm__("FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f");
-};
+#include "game/level.hpp"
 
 struct quaternion {
     float x, y, z, w;

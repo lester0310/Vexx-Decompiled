@@ -312,7 +312,7 @@ static inline int IsBetweenLate(int now, int first, int second) {
 int IsTrue__25CTimeOfDayLinkConditionalCFR6CActorP6CActorP6CActor(const TimeOfDayConditional* self, CActor* target) {
     int result = CLinkConditional_IsTrue(self, target);
     if (result) {
-        const DayClock* clock = reinterpret_cast<const DayClock*>(target->level->clock);
+        const DayClock* clock = reinterpret_cast<const DayClock*>(target->level->m_clock);
         int now = clock->DayMinutes(clock->time);
         switch (self->test) {
         case 0:

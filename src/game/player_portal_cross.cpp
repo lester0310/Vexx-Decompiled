@@ -103,6 +103,6 @@ extern "C" void HandlePortalCrossed__13CPlayerObjectFP7CPortalP6CActor(CPlayerOb
     vector3& velocity = self->Physics()->velocity;
     velocity.z *= 0.4f;
     float distance = 3.5f;
-    if (x_strstr__FPCcT0(oldLevel->name, "ac2_exterior_dry") || x_strstr__FPCcT0(oldLevel->name, "minaret_portal")) distance += 1.7f;
+    if (x_strstr__FPCcT0(oldLevel->m_name, "ac2_exterior_dry") || x_strstr__FPCcT0(oldLevel->m_name, "minaret_portal")) distance += 1.7f;
     MakeAI__13CVexxCinemaAIFP13CPlayerObjectRC7vector3(self, UnscaledWorldPosition__6CActorCFRC7vector3(target, vector3(0.0f, 0.0f, distance)))->duration = 4.0f;
 }

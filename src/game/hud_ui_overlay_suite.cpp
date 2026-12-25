@@ -223,10 +223,7 @@ void fn_802088D4(const matrix4& matrix, vector3& low, vector3& high) {
 
 class CActor;
 class CCamera;
-struct CLevel {
-    char unknown0[364];
-    CCamera* camera;                // 364
-};
+#include "game/level.hpp"
 class CActor {
 public:
     char unknown0[46];
@@ -256,7 +253,7 @@ public:
     vector3 followPosition;         // 1076
     void GetViewPosition(vector3& out) const {
         if (following)
-            out = level->camera->followPosition;
+            out = level->m_renderCamera->followPosition;
         else
             out = position;
     }
@@ -313,8 +310,8 @@ struct Zero {
     static float Get() { return 0.0f; }
 };
 template <class ZeroSource> inline void CameraPosition(const CActor* self, vector3& out) {
-    if (self->level && self->level->camera)
-        self->level->camera->GetViewPosition(out);
+    if (self->level && self->level->m_renderCamera)
+        self->level->m_renderCamera->GetViewPosition(out);
     else
         out.x = out.y = out.z = ZeroSource::Get();
 }
@@ -402,7 +399,7 @@ void fn_80208EF4(CHUD*);
 
 // 0x80208C54: Render
 void Render__4CHUDFv(CHUD* self) {
-    if (self->IsVisible() && lbl_8030A908.showHud && (!self->camera || self->level->camera == self->camera)) {
+    if (self->IsVisible() && lbl_8030A908.showHud && (!self->camera || self->level->m_renderCamera == self->camera)) {
         SpriteIterator it;
         for (it = begin__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(self->Sprites()); it != end__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(self->Sprites()); ++it)
             (*it)->Render();

@@ -677,17 +677,7 @@ extern int g_IsFirstCollision __asm__("lbl_80308258");
 extern int g_BounceCount __asm__("lbl_8030825C");
 extern float g_BounceTime __asm__("g_fTimeSinceStartOfThisVector");
 
-class CLevel {
-public:
-    char m_Bytes0[364];
-    int m_Word364;
-    char m_Bytes368[68];
-    CCollision* m_pCollision;   // 436: the collision that is being handled
-
-    int FindCollision(CCollision& collision, CActor* ignored, int flags, const vector3& start, const vector3& move, int,
-                      float radius) __asm__("FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3fUi");
-    CMicrophone* Microphone(int index) const __asm__("Microphone__6CLevelCFi");
-};
+#include "game/level.hpp"
 
 // One quad or model that is drawn at the end of the frame.
 struct CRenderEntry {

@@ -67,26 +67,7 @@ public:
     int ChangePitch(int sound, float pitch, float time, int) __asm__("ChangePitch__7CSoundsFifif");
 };
 
-class CFog {
-public:
-    void SetThickness(float thickness) __asm__("SetThickness__4CFogFf");
-    void SetDistances(float nearest, float farthest) __asm__("SetDistances__4CFogFff");
-    void SetNearest(float nearest) { SetDistances(nearest, m_farthest); }
-    void SetFarthest(float farthest) { SetDistances(m_nearest, farthest); }
-    void SetColor(float red, float green, float blue) __asm__("SetColor__4CFogFfff");
-    void SetGray(float gray) { SetColor(gray, gray, gray); }
-    float Gray() const { return m_color.r; }
-    void SetRed(float red) __asm__("SetRed__4CFogFf");
-    void SetGreen(float green) __asm__("SetGreen__4CFogFf");
-    void SetBlue(float blue) __asm__("SetBlue__4CFogFf");
-
-    int m_flags;       // 0
-    float m_thickness; // 4
-    float m_nearest;   // 8
-    float m_farthest;  // 12
-    int word16;
-    fcolor3 m_color;   // 20
-};
+#include "game/fog.hpp"
 
 struct CGeneralClockTime {
     float m_seconds;
@@ -120,19 +101,7 @@ struct CLevelTuning {
     vector3 m_vector24; // 24
 };
 
-class CLevel {
-public:
-    void SetClockFractionOfDay(float fraction) __asm__("SetClockFractionOfDay__6CLevelFf");
-
-    char pad0[100];
-    CFog m_fog;              // 100
-    char pad132[288];
-    CGeneralClock* m_clock;  // 420
-    char pad424[4];
-    float m_clockRate;       // 428
-    char pad432[40];
-    CLevelTuning* m_tuning;  // 472
-};
+#include "game/level.hpp"
 
 class CGameControllers {
 public:

@@ -496,8 +496,8 @@ void CActor::Setup() {
             m_specialties->RemoveFollower();
         if (HasKind(2)) {
             AddPhysics();
-            m_physics->m_friction = m_level->m_friction;
-            m_physics->m_elasticity = m_level->m_elasticity;
+            m_physics->m_friction = m_level->m_properties.m_friction;
+            m_physics->m_elasticity = m_level->m_properties.m_elasticity;
         }
         if (IsInvisible() && ActorCanSkipTurningCollisions__FRC6CActor(*this))
             m_options |= 4;
@@ -720,7 +720,7 @@ void CActor::Update(float time) {
         for (CActor* passenger = FirstPassenger(); passenger; passenger = passenger->NextPassenger()) {
             float weight = passenger->Weight();
             if (weight != 0.0f) {
-                vector3 force = m_level->m_gravity * weight;
+                vector3 force = m_level->m_properties.m_gravity * weight;
                 vector3 xAxis = XAxisInWorld();
                 vector3 yAxis = YAxisInWorld();
                 vector3 zAxis = ZAxisInWorld();
@@ -828,7 +828,7 @@ inline int JoystickState2(const CActor& self) { return self.m_joystick && self.J
 inline int JoystickState3(const CActor& self) { return self.m_joystick && self.JoystickTest3(); }
 
 void UpdateJoystick__6CActorFR6CActorf(CActor& self, float) {
-    if (self.m_joystick->m_updateNumber != self.m_level->m_updateNumber) {
+    if (self.m_joystick->m_updateNumber != self.m_level->m_frame) {
         if (JoystickState1(self)) {
             if (!(_g_Game->m_pause->HasPlayer(self.m_joystick->m_player)))
                 self.HandleEvent(2, &self, 0);
@@ -905,7 +905,7 @@ extern "C" {
 
 void UpdateBasicPhysics__6CActorFR6CActorf(CActor& self, float time) {
     if (self.IsMovable() && !self.Holder()) {
-        vector3 gravity = self.m_level->m_gravity;
+        vector3 gravity = self.m_level->m_properties.m_gravity;
         if (self.RegionCount() > 0 && (self.m_flags & 32)) {
             float scale = 1.0f;
             if (self.m_floating.IsSet() && self.m_floating->m_depth > 0.0f)
@@ -1309,11 +1309,11 @@ SpinResult ResolveCollisionToSpinningObject__6CActorFR6CActorR6CActorRC7vector3R
     } else if (self.Carrier() == &other && mass != 1e30f) {
         float time = _g_Game->m_timeStep;
         if (inertia.x != 1e30f)
-            other.m_angularPhysics->EditTorque().x += self.m_level->m_gravity.Dot(xTurn) * mass * radii.x * time;
+            other.m_angularPhysics->EditTorque().x += self.m_level->m_properties.m_gravity.Dot(xTurn) * mass * radii.x * time;
         if (inertia.y != 1e30f)
-            other.m_angularPhysics->EditTorque().y += self.m_level->m_gravity.Dot(yTurn) * mass * radii.y * time;
+            other.m_angularPhysics->EditTorque().y += self.m_level->m_properties.m_gravity.Dot(yTurn) * mass * radii.y * time;
         if (inertia.z != 1e30f)
-            other.m_angularPhysics->EditTorque().z += self.m_level->m_gravity.Dot(zTurn) * mass * radii.z * time;
+            other.m_angularPhysics->EditTorque().z += self.m_level->m_properties.m_gravity.Dot(zTurn) * mass * radii.z * time;
     }
     result.m_isImmovable = mass >= 1e30f;
     return result;

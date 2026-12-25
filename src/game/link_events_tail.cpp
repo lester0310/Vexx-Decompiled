@@ -57,7 +57,7 @@ int ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(void* item, CTextFile
 void SetActive__6CActorFi(CActor*, int);
 void SetRendered__6CActorFi(CActor*, int);
 void SetCollides__6CActorFi(CActor*, int);
-void SetPosition__6CActorFRC7vector3(CActor*, const LinkVector3*);
+void SetPosition__6CActorFRC7vector3(CActor*, const vector3*);
 void SetHideTime__6CActorFf(CActor*, float seconds); // hides the actor
 void SetTimer__6CActorFf(CActor*, float seconds); // CActor::SetTimer
 void fn_800D3EC8(CActor*, CActor*, int, void*, void*);

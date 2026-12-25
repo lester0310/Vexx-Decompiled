@@ -30,10 +30,8 @@ extern const char lbl_80276280[]; // "Could not find actor named '%s'"
 extern const char lbl_802764E4[]; // "HeartChosen"
 }
 
-struct CLevel {
-    char pad0[172];
-    CActorTree* m_actors; // 172
-};
+#include "game/vector3_fields.hpp"
+#include "game/level.hpp"
 
 // x_std::vector
 template <class T>

@@ -235,13 +235,8 @@ public:
     virtual void Start();               // 392
 };
 
-class CLevel {
-public:
-    char field0[408];
-    CLoadingScreen* loadingScreen;      // 408
-    char field412[80];
-    CParticleContainer* particles;      // 492
-};
+#include "game/vector3_fields.hpp"
+#include "game/level.hpp"
 
 extern "C" {
 extern CGame* _g_Game;
@@ -448,7 +443,7 @@ void CPreCacheManager::LoadPreCacheFiles(const x_std::strings& files_) {
                 } else {
                     if (hasTextures && type != kTexture && !hasStarted) {
                         hasStarted = true;
-                        level->loadingScreen->Start();
+                        reinterpret_cast<CLoadingScreen*>(level->m_worldActor)->Start();
                     }
                     switch (type) {
                     case kTexture:
@@ -552,9 +547,9 @@ inline int MemoryNow() { return 0; }
 
 // 0x80054B40 (180 bytes): LoadParticleResource__16CPreCacheManagerFRQ25x_std6string
 void CPreCacheManager::LoadPartDef(x_std::string& file) {
-    CEffectSys* effects = level->particles->effects;
+    CEffectSys* effects = level->m_particles->effects;
     x_std::string name = GetParticleName(file);
-    if (!level->particles->loader->LoadPartDef(*effects, file, name))
+    if (!level->m_particles->loader->LoadPartDef(*effects, file, name))
         _g_Game->LogWarning("PRE-Cache: cant load particle PARTICLE definition [%s] for [%s]", file.data, name.data);
     memoryUsed[kParticle] += MemoryNow();
     ++loaded[kParticle];
@@ -562,9 +557,9 @@ void CPreCacheManager::LoadPartDef(x_std::string& file) {
 
 // 0x80054BF4 (180 bytes): LoadEmmiterResource__16CPreCacheManagerFRQ25x_std6string
 void CPreCacheManager::LoadEmitDef(x_std::string& file) {
-    CEffectSys* effects = level->particles->effects;
+    CEffectSys* effects = level->m_particles->effects;
     x_std::string name = GetParticleName(file);
-    if (!level->particles->loader->LoadEmitDef(*effects, file, name))
+    if (!level->m_particles->loader->LoadEmitDef(*effects, file, name))
         _g_Game->LogWarning("PRE-Cache: cant load particle EMMITER definition [%s] for [%s]", file.data, name.data);
     memoryUsed[kEmitter] += MemoryNow();
     ++loaded[kEmitter];
@@ -572,9 +567,9 @@ void CPreCacheManager::LoadEmitDef(x_std::string& file) {
 
 // 0x80054CA8 (180 bytes): LoadEffectResource__16CPreCacheManagerFRQ25x_std6string
 void CPreCacheManager::LoadEffect(x_std::string& file) {
-    CEffectSys* effects = level->particles->effects;
+    CEffectSys* effects = level->m_particles->effects;
     x_std::string name = GetParticleName(file);
-    if (!level->particles->loader->LoadEffect(*effects, file, name))
+    if (!level->m_particles->loader->LoadEffect(*effects, file, name))
         _g_Game->LogWarning("PRE-Cache: cant load particle EFFECT definition [%s] for [%s]", file.data, name.data);
     memoryUsed[kEffect] += MemoryNow();
     ++loaded[kEffect];
@@ -590,8 +585,8 @@ void CPreCacheManager::LoadParticlePak(const x_std::string& file, const x_std::v
         _STDIO_Close(stream);
         {
             CTreeFile tree(data);
-            CEffectSys* effects = level->particles->effects;
-            CLoadParticle* loader = level->particles->loader;
+            CEffectSys* effects = level->m_particles->effects;
+            CLoadParticle* loader = level->m_particles->loader;
             x_std::string name;
             x_std::string definition;
             loader->tree = &tree;

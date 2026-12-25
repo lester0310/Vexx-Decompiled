@@ -902,7 +902,7 @@ void CheckRegions__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSubspac
     regions.clear();
     if (outside) {
         space.actors.clear();
-        ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RC7vector3i(self->level->collisionGrid, space.actors, position, 128);
+        ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RC7vector3i(self->level->m_collisionGrids, space.actors, position, 128);
     }
     FindRegions__6CLevelCFR20CActorList_7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(self->level, regions, self->position, space, self);
     int inWater = 0;
@@ -970,7 +970,7 @@ static inline float Distance(const vector3& a, const vector3& b) {
 void Render__6CActorFv(CActor* self) {
     CGame* game = _g_Game;
     CGeometry* geometry = self->Geometry();
-    CActor* camera = self->level->camera;
+    CActor* camera = reinterpret_cast<CActor*>(self->level->m_renderCamera);
     // Two separate early returns with the same tail: the compiler joins the tails after the second scheduling pass, and that decides the order
     // of the loads before the Render call (see the playbook, "tail joined after sched2").
     if (!geometry) {

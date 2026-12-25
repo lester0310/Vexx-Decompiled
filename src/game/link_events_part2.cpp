@@ -71,16 +71,16 @@ void ConnectMachineParts__18CMachineConnectionFR6CActorR6CActoriiQ218CMachineCon
                  const CMachinePartFormula* formula);
 void __ct__Q223CChannelChangeBehaviour11CChangeInfoFv(char* channel);
 int ParseProperty__Q223CChannelChangeBehaviour11CChangeInfoFR15CTextFileParser(char* channel, CTextFileParser* parser);
-void BounceEvent__9CParticleFPC10CCollisionff(CParticle* particle, void* collision, float normalMultiplier, float tangentMultiplier);
+void BounceEvent__9CParticleFPC10CCollisionff(CParticle* particle, const CCollision* collision, float normalMultiplier, float tangentMultiplier);
 void ActivateScreenShake__6CLevelFfUiUifffRC7vector3fff(CLevel* level, float time, unsigned int shakeType, unsigned int directions, float magnitude,
-                 float edgeMagnitude, float radius, const LinkVector3& position, float frequency, float inTime,
+                 float edgeMagnitude, float radius, const vector3& position, float frequency, float inTime,
                  float outTime);
 void fn_80051CA0(CLevel* level, CActor* source, float intensity, float time, float radius, float edgeMultiplier);
 void ActivateRumble__6CActorFff(CActor* actor, float intensity, float time);
 void fn_80051CC4(CLevel* level, int player, float intensity, float time);
 void ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(CLevel* level, float red, float green, float blue, float alpha, float time, float fadeInTime,
-                 float fadeOutTime, float radius, const LinkVector3& position, const void* camera);
-void Apply__24CLinkEventToForceImpulseCFP6CActorP6CLevelRC7vector3(const CLinkEventToForceImpulse* self, CActor* source, CLevel* level, const LinkVector3& position);
+                 float fadeOutTime, float radius, const vector3& position, const void* camera);
+void Apply__24CLinkEventToForceImpulseCFP6CActorP6CLevelRC7vector3(const CLinkEventToForceImpulse* self, CActor* source, CLevel* level, const vector3& position);
 CActor* __ct__18CTimedDebugMessageFPCcf(void* memory, const char* text, float time);
 CHistoryItem* __ct__12CHistoryItemFv(CHistoryItem* item);
 int ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(CHistoryItem* item, CTextFileParser* parser, const char* fileProperty, const char* itemProperty);
@@ -553,7 +553,7 @@ void Apply__26CLinkEventToBounceParticleCFP6CActorP6CActorP6CActor(const CLinkEv
 // CLinkEventToBounceParticle::Apply
 void Apply__26CLinkEventToBounceParticleCFP9CParticle(const CLinkEventToBounceParticle* self, CParticle* particle) {
     if (particle) {
-        void* collision = Level__9CParticle(particle)->collision;
+        const CCollision* collision = Level__9CParticle(particle)->m_collision;
         if (collision)
             BounceEvent__9CParticleFPC10CCollisionff(particle, collision, self->normalMultiplier, self->tangentMultiplier);
     }
@@ -1745,7 +1745,7 @@ CLinkEventToSetSoundMode* __ct__24CLinkEventToSetSoundModeFv(CLinkEventToSetSoun
 }
 
 // CLinkEventToSetSoundMode::Apply
-static inline const float& InstanceValue(const CLevel* level, int index) { return level->instanceValues[index]; }
+static inline const float& InstanceValue(const CLevel* level, int index) { return reinterpret_cast<const float*>(level->m_calculator)[index]; }
 
 void Apply__24CLinkEventToSetSoundModeCFP6CActorP6CActorP6CActor(const CLinkEventToSetSoundMode* self, CActor*, CActor*, CActor* target) {
     if (!target)

@@ -22,7 +22,7 @@ struct safe_ptr {
     CActor* Get() const { return m_actor; }
 };
 
-struct CActorList {
+struct CActorTree {
     CActor* m_first; // 0
     int m_4;
     int m_count;     // 8
@@ -36,17 +36,14 @@ void fn_802256C0(CActorIterator*); // advance
 void link__t8safe_ptr1Z6CActorP6CActor(safe_ptr*, CActor*);
 }
 
-struct CLevel {
-    char pad0[172];
-    CActorList* m_actors; // 172
-};
+#include "game/level.hpp"
 
 // Walks the actors of a level.
 struct CActorIterator {
     CActor* m_actor;
 
     CActorIterator(const CLevel* level) {
-        CActorList* list = level->m_actors;
+        CActorTree* list = level->m_actors;
         m_actor = list->m_count != 0 ? list->m_first : 0;
     }
     void operator++() { fn_802256C0(this); }
