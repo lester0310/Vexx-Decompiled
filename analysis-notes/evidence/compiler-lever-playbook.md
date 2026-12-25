@@ -2275,3 +2275,18 @@ When a script counts differences, compare the total, not a shortened list: a lis
 gcse joins two reads of `object.field` when both use the same pointer register. If retail computes the address again, the first read went through a pointer that was still in "memory" for cse:
 an inline function with the parameter `const T* const& pointer`, or a small wrapper object. `static inline vector3 PositionOf(const CActor* const& a) { return a->position; }`, `position = PositionOf(&camera);`.
 Do not pass a function parameter itself this way (`PositionOf(self)`): that puts it on the stack (frame 8 bytes too large).
+
+### Levers of 2026-12-24 (second pass over near matches)
+
+| Symptom | Lever | Example |
+|---|---|---|
+| Constructor: the member values are loaded before the address of the virtual table, although a sister class has the other order | The class derives from the sister class. Expand the base constructor: it stores the base table first, the dead store is deleted, but it moves the final table store to the end | `fn_8005E694` 19/19 |
+| Two spill slots of addresses are swapped, all else is equal | Slots follow the bucket of the address in the gcse hash table (`(register number + constant) % size`, see `-dG`). A parameter with the right type instead of a cast copy lowers all pseudo numbers by one | `fn_80047188` 544/544 |
+| A copied struct is read back through a pointer (`12(r8)`), ours forwards the values from the registers; or an address is computed again | Pass the source in a small object that holds a pointer (`struct Source { const T* value; Source(const T& v) : value(&v) {} }`), or as `const T* const&` | `Turn` 1663/1663, `fn_8004F6CC` 160/160 |
+| `addi` of a member's address stands before `addi rN,r1,X` of a local in a vector subtraction, ours the reverse | Inline getter that returns the member by reference: `CameraPosition(camera) - position` | `fn_80062240` 456/456 |
+| Two uses of a loaded value are in two registers (`mr r8,r10` after the load) | Something with a second jump to its end must stand between the load and the uses: a getter with an early `return`. One use reads the member again, the other the local | `fn_80061228` 57/57 |
+| `extsb r0,r0; cmpwi r0,0; beq; bge` on a `signed char` member, ours `extsb.` | The second test is an inline function (`UpdatesEarly(actor)`) | `fn_8004AEA4` 3 to 1 |
+| Format text address (`addi r3`) one place too early before a variadic call | The function returns `int`. `flip_returns.py` does not see functions behind a macro or with an `__asm__` name: test those by hand | `fn_802054EC` 115/115 |
+| Address of a container is computed for each call before a block, and kept after it | Real class: the container derives from the vector and has an empty inline constructor, elements go in through an inline `Add(text)` | `LoadPreCacheFiles` 87/87 |
+| Registers of two variables are swapped and one gets the preference of the other | Read the operands of `subf rD,rA,rB` (= rB - rA) again: the subtraction can be the wrong way round in our source. Then the code is wrong, not only the registers | `fn_8004F6CC` 4 to 0 |
+| `li r0,1; bgt; li r0,0` after a call, ours sets the 1 before the call in a saved register | `return f() > 0;` instead of a variable set to `true` first | `CLevel::Render` |

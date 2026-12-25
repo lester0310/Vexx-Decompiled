@@ -50,3 +50,13 @@ Not written: 0x80046F80-0x80050268 (`CLevel`), and the gaps listed in the notes.
   Two real `View` locals add constructor calls (78 different). Not committed, it needs an approval; first find the last 7.
 - 2026-12-24: 59 of 66, now also with exact branch targets. Six functions that were counted as exact had one branch 4 bytes too far (`RenderActor`, `UpdateActor`): retail tests a copy of the index
   (`int index = renderIndex;` in a small inline function), so the compiler does not join the two tests. Without the copy the jump skips the second test. Four `ha` relocations in `config.yml` for the two update functions.
+- 2026-12-24 (second pass): 59 to 62 of 66 by `tools/match/check.py`, 97 constants agree.
+  - Exact now: `LoadPreCacheFiles` (`Strings` derives from the vector, its inline constructor calls the vector's; `files.Add(name)`), `fn_80047188` (the parameter has the type `LevelObject*`; the extra
+    pseudo of a cast copy moved one bucket of the gcse hash table and swapped two spill slots), `fn_8004F6CC` (reference in `Now()`, second time read through a small object; also a real error: the
+    direction was `now - target`, retail has `target - now`).
+  - `fn_8004AEA4` 3 to 1 of 251, branch targets right (`UpdatesEarly(actor)` for the first test). Left: retail jumps from the first `push_back` to the `bl` of the last one. In our dump the last call is followed by
+    `(use (const_int 0))`, which flow adds when a call ends a block. So in retail a block with deleted code stood after the first insertion. About 45 forms tried.
+  - `CLevel::Render` 25 to 19 of 194: one `camera` variable for all loops, set to 0 at the top, and `HasCamera` as one `return`. Left: 880 unknown bytes of stack, and the 0 that the default constructor of the iterator
+    stores (retail keeps this dead store). Measured with `char unused[880]` (not in the source): only that store is missing. About 60 forms of the iterator tried.
+  - `fn_8004EDAC` 2 of 158, same as `fn_8005191C`: about 45 more forms (wrapper functions and classes, types of the last parameter, return type of `TakeDamage` and of the constructor). All 2 or worse.
+  - `fn_8004F94C`: unchanged, needs a decision about 8 unused bytes.

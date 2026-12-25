@@ -34,3 +34,11 @@ After the parser split, actor code begins at 0x800BA00C. Unnamed leaf functions 
      `CActor** it = space.actors.last; if (it) it = it + 1;` -/-/5/-. No effect: empty `if`, `goto`, `switch`, bool locals.
   2. Earlier approvals of the same kind: `GC_VRAM` (`do { } while (0)`, 2026-12-22), `skeleton_stream` (inferred loop) and `swoosh` (inferred block), both 2026-12-23. Alike: retail shows that something stood there, not what. Unlike: here it is four functions, and only two become exact.
   3. The functions move and scale an actor and resolve its collisions. The addition does nothing in the game; what stood there (perhaps a debug check) is a guess. A port can drop it.
+- 2026-12-24 (second pass): 17 to 19 of 25 by `tools/match/check.py`.
+  - Exact now: `CheckForSpecialRegionConsiderations` (the second test reads a copy, `int inWater = found;`) and `Turn` 1663/1663 (`Assign` takes a small object that holds a pointer to the quaternion).
+  - `constants.py` reports one wrong string in `fn_800C8D08`, not from this pass: retail lbl_80267848 starts with "WARNING: Actor '%s' was told to render,".
+  - `fn_800C2B9C` 5 of 49: 13 forms of the choice and 55 combinations of material getter and choice; best still 5. `fn_800C812C` 3 of 321: 45 forms (helpers, wrappers for each operand, 8 signatures of `Render`,
+    117 flipped return types); all 3 or worse.
+  - The four functions with a trace at the start. Measured again (Scale / Move / MoveWithoutStepping / MoveWithStepping): none 4/6/121/82; `while (0) Call();` 0/0/121/82; `for (;;) { break; }` 0/0/121/82; `if (0) Call();` 4/6/121/82;
+    `for (int k = 0; k < 0; ++k) { }` and `for (CActor* a = 0; a; a = a->NextPassenger()) { }` 0/0/11/55; a loop that runs 1 or 3 times 3/5/83/58. `Scale` and `Move` need only the loop notes, which are a
+    barrier for the scheduler; the other two need a loop with a start value and a test. An idea, not proven: a debug macro of the original that expands to a loop which never runs. Not added.
