@@ -75,9 +75,23 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
 
 - 2026-12-24 (match/draw): `Render` not worked on in this pass; 40 of 1797 remain.
 
+- 2026-12-24 (Fable pass): `Render` 40 to 26 of 1797. The first place (0x15C, `portalPosition = self->position`) is exact; the matrix copy at 0xC64 is left.
+  - What the dumps showed for 0x15C: before allocation the scheduler prefers the instruction in which more registers die (`rank_for_schedule`, register weight). In ours the address of
+    `portalPosition` (pseudo 151) died in the store of word 2, so that store came before the store of word 1, and 151 had 3 uses (priority 3/14, r5). Retail needs one more use **after** the stores.
+    That use is the copy that gcse adds (`new = 151`, `REG_EQUIV fp+8`) when a later block computes the same address into a pseudo. The copy gets no register, reload deletes it and writes `fp+8` at the use,
+    so it leaves no instruction. With it 151 has 4 uses (8/15, first choice r9) and both stores have the same weight (source order).
+  - Source form: `PreTranslate(through, Difference(savedPosition, portalPosition))`, an inline function with reference parameters, instead of the three subtractions written out. The existing
+    `operator-` (copy, then `-=`) gives 116. A reference or wrapper at the `fn_800E3870` call gives 31: the copy then gets r24 and a `mr` appears. A reference declared right after the copy: 106 to 176 (cse and gcse make it the same register).
+  - 0xC64 (`matrix = Product(mirror, matrix)`): source pointer 901 has 14 uses over 240, destination 900 has 13 over 226 (global priority 0.1750 against 0.1726; retail needs 900 first). The live length
+    follows the first scheduling pass: `901 = 707` is placed at cycle 11 and `900 = 1754` at cycle 15, in free slots between the float operations of `Transform`. Two cycles more between them, or one more
+    use of 900, gives retail's order. 17 forms without effect (26): `Transform` as free function, with locals, not const; `Translate` through a pointer; the product through a reference.
+    Worse: product in a named temporary (86), `Translate` by value (104), `SetPortalPosition` by reference (188), `mirrored` declared before `mirror` (44), `Translate` first (123).
+  - Best next idea: look in the mirror branch for another expression that retail wrote through an inline function with reference parameters (a later address of `matrix` or of the product temporary in a pseudo
+    changes the gcse copies and the free slots), then compare `-dS -fsched-verbose=4` of block 89.
+
 ## Blockers
 
-- `Render__7CPortalFR7CCamera`: 1797/1797 instructions, 40 differ, only register numbers and the order of two stores (2 with register names hidden). No wrong branch target. See the attempt of 2026-12-24 (2).
+- `Render__7CPortalFR7CCamera`: 1797/1797 instructions, 26 differ, only the two address registers of the matrix copy at 0xC64. No wrong branch target. See the Fable pass of 2026-12-24.
 - `.rodata`: the strings "Portal closes while opening" and "Portal closes while waiting" have no code. They are arrays, as in `prop`.
   The order of `.rodata` is not checked.
 

@@ -801,12 +801,14 @@ inline void PreTranslate(matrix4& m, const vector3& v) {
     m.rows[3][3] += m.rows[0][3] * v.x + m.rows[1][3] * v.y + m.rows[2][3] * v.z;
 }
 
+// INFERRED: the name. Reference parameters: the address of `portalPosition` is then a value that gcse shares with the first copy in Render.
+static inline vector3 Difference(const vector3& a, const vector3& b) { return vector3(a.x - b.x, a.y - b.y, a.z - b.z); }
 // INFERRED: the name. The position is written through a reference; a plain assignment gives other registers.
 static inline void CopyPosition(const CActor& a, vector3& to) { to = a.position; }
 // INFERRED: the name. The pointer is passed by reference: retail does not reuse the address of this first read for the later ones.
 static inline vector3 PositionOf(const CActor* const& actor) { return actor->position; }
 // Draws what is seen through the portal: into a texture (Snapshot), as a mirror, or from the target portal.
-// NEAR MATCH: 1797 of 1797 instructions, 40 differ in register numbers and the order of two stores.
+// NEAR MATCH: 1797 of 1797 instructions, 26 differ: the two address registers of one matrix copy are swapped.
 extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
     void* targetPlanes = 0;
     CSceneRenderer* targetRenderer = 0;
@@ -1012,7 +1014,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
         through.Identity();
         through.Rotate(turn);
         through *= half;
-        PreTranslate(through, vector3(savedPosition.x - portalPosition.x, savedPosition.y - portalPosition.y, savedPosition.z - portalPosition.z));
+        PreTranslate(through, Difference(savedPosition, portalPosition));
         CopyPosition(camera, position);
         newPosition = targetPosition + Translation(through);
         matrix.Rotate(turn);
