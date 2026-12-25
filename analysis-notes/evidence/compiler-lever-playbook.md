@@ -2499,3 +2499,11 @@ No form matches yet; these are the rules that a form must meet (SN `flow.c`, `me
 
 Note (2026-12-24): two sections above disagree on whether cross-jumping (jump2) runs before or after the second scheduling pass. Neither was confirmed from a `-dJ`/`-dR` pair. What is measured: in `fn_800C812C` the
 tail written twice gives retail's order before the call, and one shared tail does not. Check the pass order in a dump before building on either statement.
+
+## Addresses of members are computed once before the first test (`addi rA,rSelf,N` before `cmplw`); ours computes them again in each block (`MoveWithoutStepping`, 2026-12-24)
+
+Symptom: retail has `addi r30,r31,284; addi r24,r31,72` in the first block and uses `4(r30)`, `8(r30)` in the whole function, but reads the first field as `284(r31)`. Ours has a new `addi r9,r31,284` in every
+block. Cause: the PRE of gcse (`-dG`, lines `PRE/HOIST: end of bb N, copying expression E`). It is block-based lazy code motion (`lcm.c`) and places a computation only at the entry of a block. If the first
+test is in block 0, together with the parameter copies, nothing can be placed there. Retail had a block boundary after the parameter copies that still existed at gcse time: a loop that never runs
+(start value and test, folded later). `do { } while (0)`, an empty `if` and `goto` vanish in jump1 and do nothing. Reference locals in the source give the `addi` too, but then the first field is read as
+`0(r30)`: that tells the two causes apart. Open: which real statement stood there (see the unit's `index.md`, Fable pass 2).

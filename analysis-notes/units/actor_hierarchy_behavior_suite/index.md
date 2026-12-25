@@ -55,3 +55,21 @@ After the parser split, actor code begins at 0x800BA00C. Unnamed leaf functions 
   different `this` adjustment) and compare the priorities the scheduler prints.
 - 2026-12-24 (Fable pass): `fn_800C812C` 321/321 exact, 21 of 25. The early part is two returns with the same tail (`if (!geometry) { children; return; } if (!camera) { render; children; return; }`).
   The tails are joined after the second scheduling pass, and the `lwz r0` of the tail decides the order before the call. Playbook: "tail joined after sched2". Open: only the four functions with the trace at the start.
+- 2026-12-24 (Fable pass 2, the trace at the start of `Scale`, `Move`, `MoveWithoutStepping`, `MoveWithStepping`): source unchanged, still 21 of 25 (4 / 6 / 121 / 82). The mechanism is now
+  known for both pairs, the original statement is not. About 25 forms measured on `MoveWithoutStepping`, dumps `-dj -ds -dG -dL` read for the base and for the `for (k = 0; k < 0; ++k)` form.
+  - `MoveWithoutStepping` (and `MoveWithStepping`): retail's `addi r30,r31,284; addi r24,r31,72` before the first `cmplw` are placed by the PRE of **gcse** (`PRE/HOIST: end of bb 1 / bb 2, copying expression 5`
+    in the `.gcse` dump), not by cse or loop. PRE here is block-based lazy code motion (`lcm.c`): a computation can only be placed at the *entry* of a block. In our build the first test is in block 0 together
+    with the parameter copies, `self + 284` is not transparent there, so nothing is placed and each later block computes its own address. Retail therefore had a block boundary between the parameter copies and
+    `if (space.Actors().empty())` that was still there at gcse time (after jump1 and cse1) and was removed later. A zero-trip loop does that; `do { } while (0)`, an empty `if`, `goto` and `switch` are gone before gcse.
+  - Measured (different instructions of 439): base 121; the zero-trip `for` before the `if` 11, after the `if` 121, after `response` 128; whole body in `do { } while (0)` or `for (;;) { break; }` 134; in
+    `for (k = 0; k < 1; ++k)` 172; reference locals at the top (`CActorArray& actors`, `vector3& delta`, `const vector3& position`, used everywhere) 103 to 162 in 8 combinations: they give the `addi` before the test,
+    but then x is read as `0(r30)` where retail reads `284(r31)`, so retail's addresses are not source variables. Reference locals plus the `for`: 29 to 152.
+  - With the zero-trip `for`, 6 of the 11 left are at the start: retail copies `space` before `self` (`mr r27,r4; mr r31,r3`) and loads `begin` before `end` (`lwz r11,24(r27); lwz r0,4(r9); cmplw r0,r11`). So the
+    lost statement probably read `space` (its use count is one higher than ours). That fits the earlier measurement `CActor** it = space.actors.last; if (it) ...` (5 left).
+  - `Scale` and `Move`: only the loop notes matter (barrier for sched1), as measured before. On PS2 the guarded initialization of `_RecursionCount` stands there. GameCube keeps the two counters in `.data`
+    (0x802A62E8, 0x802A62EC), which this compiler does only for an explicit initializer (`= 0`), and the compiler source (`cp/decl.c`, `expand_static_init`) always emits a guard variable for a non-constant
+    initializer. So no declaration of the static alone gives loop notes without a guard on GameCube; forms `= 0`, `= int()`, `= const int`, inline function were measured in the first Fable pass. The two builds
+    differ in source at this place, or the trace is a separate statement (a debug or check macro that expands to a loop that never runs) that PS2 does not show. PS2 `MoveWithoutStepping` starts directly
+    with the `empty()` test and shows nothing else.
+  - Not added to the source: every form that works is a guess. The request for an exception above stands; new for it: the stand-in must be a zero-trip loop before the first statement, and for the two
+    `MoveWith...` functions it probably has to read `space`.
