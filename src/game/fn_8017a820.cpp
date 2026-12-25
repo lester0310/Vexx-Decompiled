@@ -1,16 +1,18 @@
+#include "game/player.hpp"
+
 extern "C" {
 extern const float lbl_8027A654; // 3.0f
 extern const float lbl_8027A658; // 0.0f
 
-int GroundClearanceToGlide__13CPlayerObjectFv(void*);
-void fn_801979FC(void*);
+void fn_801979FC(CPlayerObject*);
 
-void Fall__13CPlayerObjectFi(char* self, int arg1)
-{
-    int* p144 = *(int**)(self + 0x144);
+}
+
+void CPlayerObject::Fall(int arg1) {
+    CActorMode* p144 = m_mode.Get();
     int mode = 0;
     if (p144 != 0) {
-        mode = *p144;
+        mode = p144->m_current;
     }
 
     if (mode == 0x1e) {
@@ -18,35 +20,31 @@ void Fall__13CPlayerObjectFi(char* self, int arg1)
     }
 
     int b = 0;
-    if (*(int*)(self + 0x8ac) == 1 && GroundClearanceToGlide__13CPlayerObjectFv(self) != 0) {
+    if (m_powerup == 1 && GroundClearanceToGlide() != 0) {
         b = 1;
     }
 
     if (arg1 == 0) {
         float f13 = lbl_8027A654;
         const float* pf0 = &lbl_8027A658;
-        char* level = *(char**)(self + 0x58);
-        *(float*)(self + 0xb00) = f13;
-        *(float*)(self + 0xafc) = *pf0;
-        *(int*)(self + 0xb04) = *(int*)(level + 0x188);
+        CLevel* level = m_level;
+        m_airControlLockoutTime = f13;
+        m_airControl = *pf0;
+        m_touchFrame = level->m_frame;
     }
 
     if (b != 0) {
-        fn_801979FC(self);
+        fn_801979FC(this);
         return;
     }
 
     int nextMode = 0x1e;
-    bool d30 = *(int*)(self + 0xd30) != 0;
+    bool d30 = m_carried != 0;
     if (d30) {
         nextMode = 0xb;
     } else if (mode == 0x1f) {
         nextMode = 0x20;
     }
 
-    char* vtab = *(char**)(self + 0x260);
-    short offset = *(short*)(vtab + 0x260);
-    void (*fn)(void*, int) = *(void (**)(void*, int))(vtab + 0x264);
-    fn(self + offset, nextMode);
-}
+    SetMode(nextMode);
 }

@@ -1,60 +1,45 @@
+#include "game/player.hpp"
+
 extern "C" {
 extern const float lbl_8027A348;
 extern const float lbl_8027A34C;
-void ReduceVelocity__13CPlayerObjectFf(void* self);
-void ThrowCarriedActor__13CPlayerObjectFv(void* self);
 }
 
-struct PlayerSub {
-    int mode;
-    char pad[0xC];
-    float value; // +0x10
-};
+static inline bool IsNull(const CPlayerObject* player) {
+    return player->m_mode.Get() == 0;
+}
 
-struct Player {
-    char pad[0x144];
-    PlayerSub* sub;
+static inline int GetMode(const CPlayerObject* player) {
+    return IsNull(player) ? 0 : player->m_mode->m_current;
+}
 
-    inline bool IsNull() const {
-        return sub == 0;
-    }
+static inline float GetSubFloat(const CPlayerObject* player) {
+    return !IsNull(player) ? player->m_mode->m_time : lbl_8027A348;
+}
 
-    inline int GetMode() const {
-        return IsNull() ? 0 : sub->mode;
-    }
+void CPlayerObject::ThrowActorAdvance(CActor& actor, float time) {
+    CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
+    if (self->unknown2124 != 0)
+        self->ReduceVelocity(time);
 
-    inline float GetSubFloat() const {
-        return !IsNull() ? sub->value : lbl_8027A348;
-    }
-};
-
-extern "C" void ThrowActorAdvance__13CPlayerObjectFR6CActorf(Player* self)
-{
-    char* p = (char*)self;
-    if (*reinterpret_cast<int*>(p + 0x84C) != 0)
-        ReduceVelocity__13CPlayerObjectFf(self);
-
-    if (self->GetMode() == 13)
+    if (GetMode(self) == 13)
     {
-        int flag = (*reinterpret_cast<int*>(p + 0xD30) != 0);
+        int flag = (self->m_carried != 0);
         if (flag != 0)
-            ThrowCarriedActor__13CPlayerObjectFv(self);
+            self->ThrowCarriedActor();
     }
     else
     {
-        if (self->GetSubFloat() >= lbl_8027A34C)
+        if (GetSubFloat(self) >= lbl_8027A34C)
         {
-            int flag = (*reinterpret_cast<int*>(p + 0xD30) != 0);
+            int flag = (self->m_carried != 0);
             if (flag != 0)
-                ThrowCarriedActor__13CPlayerObjectFv(self);
+                self->ThrowCarriedActor();
         }
     }
 
-    if (*reinterpret_cast<unsigned char*>(p + 0x6C) != 0)
+    if (self->m_animationHasEnded != 0)
     {
-        char* table = *reinterpret_cast<char**>(p + 0x260);
-        short offset = *reinterpret_cast<short*>(table + 0x260);
-        void (*fn)(void*, int) = *reinterpret_cast<void (**)(void*, int)>(table + 0x264);
-        fn(p + offset, 1);
+        self->SetMode(1);
     }
 }

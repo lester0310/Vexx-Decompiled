@@ -1,75 +1,57 @@
 
-struct Vec3 {
-    float x, y, z;
-};
+
+#include "game/player.hpp"
 
 extern "C" {
 extern const float lbl_8027A740; // 0.0f
 extern const float lbl_8027A744; // 1.0f
-extern const Vec3 lbl_8031E464;
+extern const vector3 lbl_8031E464;
 
-void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* out, const void* quat);
-void SetRotations__6CActorFRC7radian3(void* actor, const Vec3* rot);
-void WorldDirection__6CActorCFRC7vector3(Vec3* out, const void* actor, const Vec3* in);
-void SetPosition__6CActorFRC7vector3(void* actor, const Vec3* pos);
-void SetCollides__6CActorFi(void* actor, int flag);
 void SetGravityEffect__6CActorf(void* actor, float val);
-void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void* actor, int flag);
 
-static inline float rotationY(char* self) {
-    Vec3 angles;
-    if (*(int*)(self + 0xF4) != 0) {
-        BuildAngles__15CSchizoRotationFRC10quaternion(&angles, self + 0xF8);
-    } else {
-        const int* src = (const int*)(self + 0x108);
-        *(int*)&angles.x = *(int*)(self + 0x108);
-        *(int*)&angles.y = src[1];
-        *(int*)&angles.z = src[2];
-    }
+static inline float rotationY(CPlayerObject* self) {
+    radian3 angles = self->m_rotation.Angles();
 
     return angles.y;
 }
 
-void DropCarriedActor__13CPlayerObjectFv(char* self) {
-    Vec3 rot;
+}
+
+void CPlayerObject::DropCarriedActor() {
+    radian3 rot;
     float zero = lbl_8027A740;
     rot.x = zero;
-    Vec3* r = &rot;
+    radian3* r = &rot;
     r->y = zero;
     r->z = zero;
 
-    rot.y = rotationY(self);
+    rot.y = rotationY(this);
 
-    Vec3 position;
-    Vec3 dir;
-    const Vec3* myPos = (const Vec3*)(self + 0x48);
-    SetRotations__6CActorFRC7radian3(*(void**)(self + 0xD30), &rot);
+    vector3 position;
+    const vector3* myPos = &m_position;
+    m_carried->SetRotations(rot);
 
-    void* carried = *(void**)(self + 0xD30);
-    WorldDirection__6CActorCFRC7vector3(&dir, self, &lbl_8031E464);
+    CActor* carried = m_carried;
+    vector3 dir = WorldDirection(lbl_8031E464);
 
-    position.x = *(float*)(self + 0x48) + dir.x;
+    position.x = m_position.x + dir.x;
     position.y = myPos->y + dir.y;
     position.z = myPos->z + dir.z;
-    SetPosition__6CActorFRC7vector3(carried, &position);
+    carried->SetPosition(position);
 
-    SetCollides__6CActorFi(*(void**)(self + 0xD30), 1);
-    SetGravityEffect__6CActorf(*(void**)(self + 0xD30), lbl_8027A744);
-    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(*(void**)(self + 0xD30), 0x8000);
+    m_carried->SetCollides(1);
+    SetGravityEffect__6CActorf(m_carried, lbl_8027A744);
+    m_carried->AddPublicSetting(static_cast<CActor::PublicSettingType>(0x8000));
 
-    typedef void (*VFn4)(void*, int, void*, void*);
     {
-        char* vt = *(char**)(self + 0x260);
-        ((VFn4)*(void**)(vt + 0x6C))(self + *(short*)(vt + 0x68), 23, 0, *(void**)(self + 0xD30));
+        HandleCause(23, 0, m_carried);
     }
     {
-        char* c = *(char**)(self + 0xD30);
-        char* vt = *(char**)(c + 0x260);
-        ((VFn4)*(void**)(vt + 0x6C))(c + *(short*)(vt + 0x68), 24, 0, self);
+        CActor* c = m_carried;
+        c->HandleCause(24, 0, this);
     }
 
-    *(void**)(self + 0xD30) = 0;
-    *(void**)(self + 0xD2C) = 0;
-    *(unsigned int*)(self + 0x44) &= ~0x01000000U;
-}
+    m_carried = 0;
+    m_isCarrying = 0;
+    m_privateSettings &= ~0x01000000U;
 }

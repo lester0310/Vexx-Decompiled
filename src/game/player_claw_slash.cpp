@@ -3,15 +3,6 @@
 
 #include "game/player.hpp"
 
-// The method table of CMiniGameReferee goes on after the one of CActor.
-class CMiniGameReferee : public CActor {
-public:
-    virtual void Slot98();
-    virtual void Slot99();
-    virtual void PlayerTouched(CActor* player, CActor* other);  // 100. INFERRED: the name
-    virtual int HandleActionButton(CPlayerObject* player);      // 101. INFERRED: the name
-};
-
 extern "C" {
 void x_sincos__FfRfRf(float, float&, float&);
 float x_sqrt__Ff(float);
@@ -102,7 +93,7 @@ float fn_800D5650(CActor*, CActor*);
 int CPlayerObject::AttemptToHandleActionButtonPress() {
     int before = m_mode.Get() ? m_mode->m_current : 0;
     int changed = 0;
-    if ((FollowBehavior__13CJinxedCameraCFv(m_level) & 16) && static_cast<CMiniGameReferee*>(static_cast<CJinxedLevel*>(m_level)->m_referee)->HandleActionButton(this)) {
+    if ((FollowBehavior__13CJinxedCameraCFv(m_level) & 16) && static_cast<MiniGame::CMiniGameReferee*>(static_cast<CJinxedLevel*>(m_level)->m_referee)->NotifyOfActionButtonPress(this)) {
 
         int now = m_mode.Get() ? m_mode->m_current : 0;
         return before == now;

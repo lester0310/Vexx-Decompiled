@@ -1,23 +1,21 @@
+#include "game/player.hpp"
+
 extern "C" {
 extern const float lbl_802A7AB0;
 
-int CheckHandsAreNotTooFarApartReleaseIfTheyAre__12CPlayerClimbFv(void*);
-int CheckForDropFromWall__13CPlayerObjectFv(void*);
-void MonkeyBarForwardAdvance__12CPlayerClimbFv(void*);
-void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void*);
-void TurnPlayerWhileMonkeybarClimbing__13CPlayerObjectFf(void*, float);
+}
 
-void MonkeyBarForwardAdvance__13CPlayerObjectFR6CActorf(char* self, float arg) {
+void CPlayerObject::MonkeyBarForwardAdvance(CActor& actor, float arg) {
+    CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     char stack_pad[6];
     (void)stack_pad;
-    char* sub = self + 0xf68;
-    if (CheckHandsAreNotTooFarApartReleaseIfTheyAre__12CPlayerClimbFv(sub) == 0 && CheckForDropFromWall__13CPlayerObjectFv(self) == 0) {
+    CPlayerClimb* sub = &self->m_climb;
+    if (sub->CheckHandsAreNotTooFarApartReleaseIfTheyAre() == 0 && self->CheckForDropFromWall() == 0) {
         float val = lbl_802A7AB0;
-        *(float*)(self + 0x35b4) = val;
-        *(float*)(self + 0x36c0) = val;
-        MonkeyBarForwardAdvance__12CPlayerClimbFv(sub);
-        CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(self);
-        TurnPlayerWhileMonkeybarClimbing__13CPlayerObjectFf(self, arg);
+        self->m_climb.unknown9804 = val;
+        *(float*)(reinterpret_cast<char*>(self) + 0x36c0) = val;
+        sub->MonkeyBarForwardAdvance();
+        self->CalculateDesiredChangeInYawScreenRelative();
+        self->TurnPlayerWhileMonkeybarClimbing(arg);
     }
-}
 }

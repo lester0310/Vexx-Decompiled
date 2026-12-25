@@ -1,31 +1,29 @@
-struct Vec3 {
-    float x, y, z;
-    inline void Zero(float f) {
-        z = f;
-        y = f;
-        x = f;
-    }
-};
+
+
+#include "game/player.hpp"
 
 extern "C" {
-extern const Vec3 lbl_8031E428;
+extern const vector3 lbl_8031E428;
 extern const float lbl_8027CF70;
-void AddPhysics__6CActorFv(void*);
-int GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode(void*, int);
 }
 
-extern "C" void ClimbIdleSetup__13CPlayerObjectFR6CActor(void* player)
-{
-    char* p = (char*)player;
-    char* base = p + 0xF68;
-    *(Vec3*)(p + 0x37E0) = lbl_8031E428;
-    *(int*)(base + 0x54) = 1;
+static inline void Zero(vector3& v, float f) {
+    v.z = f;
+    v.y = f;
+    v.x = f;
+}
 
-    if (*(void**)(p + 0x114) == 0)
-        AddPhysics__6CActorFv(p);
+void CPlayerObject::ClimbIdleSetup(CActor& actor) {
+    CPlayerObject* player = static_cast<CPlayerObject*>(&actor);
+    CPlayerClimb* base = &player->m_climb;
+    player->unknown14304 = lbl_8031E428;
+    base->m_isClimbing = 1;
+
+    if (player->m_physics == 0)
+        player->AddPhysics();
     float zero = lbl_8027CF70;
-    ((Vec3*)(*(char**)(p + 0x114) + 0x1C))->Zero(zero);
-    ((Vec3*)(p + 0x11C))->Zero(zero);
-    *(int*)(p + 0xA64) = 2;
-    *(int*)(base + 0x25EC) = GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode(base, 46);
+    Zero(*(&player->m_physics->m_velocity), zero);
+    Zero(*(&player->m_movement), zero);
+    player->m_movingHand = 2;
+    base->m_handPositionSlot = base->GetClimbHandPosSlotFromMode(static_cast<eMascotAIMode>(46));
 }

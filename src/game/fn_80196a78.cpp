@@ -2,10 +2,8 @@
 // Address: 0x80196A78 - 0x80196A80 (size 0x8)
 // Symbol: Summarize__13CPlayerObjectCFPci (Summarize__13CPlayerObjectCFPci)
 
+#include "game/player.hpp"
 
-
-extern "C" {
-void* Summarize__13CPlayerObjectCFPci(void*, void* value) {
+char* CPlayerObject::Summarize(char* value, int) const {
     return value;
-}
 }

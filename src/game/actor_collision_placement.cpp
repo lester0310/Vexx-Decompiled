@@ -69,7 +69,7 @@ void CActor::fn_800D6524() {
     if (m_updatePlace) RemoveActor__17CActorUpdateGridsFR6CActorRPCv(m_level->m_updateGrids, this, m_updatePlace);
 }
 
-void CActor::SetAnimationMultiplier(float multiplier) {
+void CActor::SetAnimationMultiplier(float multiplier, int) {
     if (m_geometry) m_geometry->SetAnimationMultiplier(multiplier);
 }
 

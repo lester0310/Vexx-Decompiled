@@ -1,17 +1,15 @@
-struct Vec3 {
-    int x, y, z;
-};
+
+
+#include "game/player.hpp"
 
 extern "C" {
-extern Vec3 lbl_8031E428;
-void CommonClimbSetup__13CPlayerObjectFv(void* self);
-int GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode(void*, int);
-void ClimbLeftSetup__13CPlayerObjectFR6CActor(char* self);
+extern vector3 lbl_8031E428;
 }
 
-void ClimbLeftSetup__13CPlayerObjectFR6CActor(char* self) {
-    *(Vec3*)(self + 0x37E0) = lbl_8031E428;
-    CommonClimbSetup__13CPlayerObjectFv(self);
-    char* sub = self + 0xF68;
-    *(int*)(sub + 0x25EC) = GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode(sub, 0x2C);
+void CPlayerObject::ClimbLeftSetup(CActor& actor) {
+    CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
+    self->unknown14304 = lbl_8031E428;
+    self->CommonClimbSetup();
+    CPlayerClimb* sub = &self->m_climb;
+    sub->m_handPositionSlot = sub->GetClimbHandPosSlotFromMode(static_cast<eMascotAIMode>(0x2C));
 }

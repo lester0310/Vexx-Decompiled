@@ -288,7 +288,45 @@ public:
     unsigned int m_flags;  // 1476
     char unknown1480[1784 - 1480];
     ActorRef m_subject;    // 1784: the actor that it follows
+
+    // The method table goes on after the one of CActor (0x802B9C28).
+    virtual void HandleLevelPreRender();                                    // 98
+    virtual void HandleLevelPostRender();                                   // 99
+    virtual void ActorCrossedPortal(CActor* actor, CPortal* portal, CActor* target);  // 100
+    virtual void fn_80115460();                                             // 101
+    virtual void UserTakingControlOfCamera();                               // 102
+    virtual void fn_80115478();                                             // 103
+    virtual void SetFocusActor(CActor* actor, int option);                  // 104
+    virtual void AddActorToKeepInView(CActor* actor, int, int, int);        // 105
+    virtual void RemoveActorToKeepInView(CActor* actor);                    // 106
+    virtual void RemoveAllActorsToKeepInView();                             // 107
+    virtual void SetFollowRadii(float, float, float, float);                // 108
+    virtual void SetFollowVerticalDifferenceRange(float low, float high);   // 109
+    virtual void SetFollowVerticalDifferenceRangeOverride(float low, float high);  // 110
+    virtual void DoResetFollowCoordinates();                                // 111
+    virtual void fn_801ACB5C();                                             // 112
+    virtual void fn_801AC0C8();                                             // 113
+    virtual void FollowMaintainRelativeVectorToFocusActor(vector3 offset, float, float);  // 114
+    virtual void EndFollowMaintainRelativeVectorToFocusActor();             // 115
 };
+
+namespace MiniGame {
+// The rules of a mini game. The method table goes on after the one of CActor (0x802B68B8).
+class CMiniGameReferee : public CActor {
+public:
+    virtual int ShouldUpdate() const;                                       // 98
+    virtual void fn_8019E950();                                             // 99
+    virtual void NotifyOfPlayerCollision(CPlayerObject* player, CActor* other);  // 100
+    virtual int NotifyOfActionButtonPress(CPlayerObject* player);           // 101
+    virtual int NoCollisionWith(const CPlayerObject* player, const CActor* other) const;  // 102
+    virtual void NotifyOfPlayerDamage(CPlayerObject* player, float damage, int kind, CActor* source);  // 103
+    virtual void NotifyOfAttackToOtherPlayer(CPlayerObject* player, float damage, int kind, CPlayerObject* other);  // 104
+    virtual float DamageMultiplier(const CActor* actor) const;              // 105
+    virtual void fn_8019EAC8();                                             // 106
+    virtual void ResetHistoryToStartOfGame() const;                         // 107
+    virtual void KnockPlayerBack(CPlayerObject* player, const CActor* source, int option) const;  // 108
+};
+}
 
 class CPlayerObject : public CActor {
 public:

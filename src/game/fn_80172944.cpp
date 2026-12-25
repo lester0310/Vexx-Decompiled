@@ -2,34 +2,31 @@
 // Address: 0x80172944 - 0x80172B90 (size 0x24C)
 // Symbol: OnFireAdvance__13CPlayerObjectFR6CActorf
 
-struct vector3 {
-    float x, y, z;
-};
+#include "game/player.hpp"
 
 extern "C" {
 extern const float lbl_8027A3C8; // 0.0f
 extern const float lbl_8027A3CC; // 0.25f
 extern const float lbl_8027A3D0; // 5.0f
 extern const float lbl_8027A3D4; // 0.15f
-extern const vector3 m_ZeroVector__6CActor;
 
-float CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(void*);
 float x_sqrt__Ff(float);
 void LinearVector3Blend__FRC7vector3RC7vector3fi(vector3* out, const vector3* current, const vector3* target, float rate, int flag);
-void AddPhysics__6CActorFv(void*);
-void SetupFireBounce__13CPlayerObjectFv(void*);
 
-void OnFireAdvance__13CPlayerObjectFR6CActorf(char* self) {
-    char* p324 = *(char**)(self + 324);
-    float f13 = p324 ? *(float*)(p324 + 16) : lbl_8027A3C8;
+}
+
+void CPlayerObject::OnFireAdvance(CActor& actor, float time) {
+    CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
+    CActorMode* p324 = self->m_mode.Get();
+    float f13 = p324 ? p324->m_time : lbl_8027A3C8;
     if (f13 > lbl_8027A3CC) {
         float zero = lbl_8027A3C8;
-        bool bothZero = *(float*)(self + 1444) == zero && *(float*)(self + 1448) == zero;
+        bool bothZero = self->m_stickX == zero && self->m_stickY == zero;
         if (!bothZero) {
             vector3 dir;
             vector3* d = &dir;
-            *d = *(vector3*)(self + 1472);
-            float speed = CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(self) * lbl_8027A3D0;
+            *d = self->m_heading;
+            float speed = self->CalculateDesiredHorizontalVelocityScale() * lbl_8027A3D0;
             float len = x_sqrt__Ff(dir.x * dir.x + d->y * d->y + d->z * d->z);
             if (len > zero) {
                 // Keep the speed in f31 across the square root call.
@@ -46,43 +43,38 @@ void OnFireAdvance__13CPlayerObjectFR6CActorf(char* self) {
             d->y = y;
             d->z = z;
 
-            char* phys = *(char**)(self + 276);
-            vector3 curVel = *(phys ? (vector3*)(phys + 28) : &m_ZeroVector__6CActor);
+            CBasicPhysics* phys = self->m_physics;
+            vector3 curVel = *(phys ? &phys->m_velocity : &CActor::m_ZeroVector);
             curVel.y = lbl_8027A3C8;
 
             vector3 outVel;
             LinearVector3Blend__FRC7vector3RC7vector3fi(&outVel, &curVel, &dir, lbl_8027A3D4, 1);
 
-            char* phys2 = *(char**)(self + 276);
-            const vector3* vel = phys2 ? (vector3*)(phys2 + 28) : &m_ZeroVector__6CActor;
+            CBasicPhysics* phys2 = self->m_physics;
+            const vector3* vel = phys2 ? &phys2->m_velocity : &CActor::m_ZeroVector;
             float origY = vel->y;
 
-            if (*(char**)(self + 276) == 0) {
-                AddPhysics__6CActorFv(self);
+            if (self->m_physics == 0) {
+                self->AddPhysics();
             }
-            *(vector3*)(*(char**)(self + 276) + 28) = outVel;
+            self->m_physics->m_velocity = outVel;
 
-            if (*(char**)(self + 276) == 0) {
-                AddPhysics__6CActorFv(self);
+            if (self->m_physics == 0) {
+                self->AddPhysics();
             }
-            *(float*)(*(char**)(self + 276) + 32) = origY;
+            self->m_physics->m_velocity.y = origY;
         }
     }
 
-    if (*(int*)(self + 2124) != 0 && *(int*)(self + 2128) == 0) {
-        int count = *(int*)(self + 616) - 1;
-        *(int*)(self + 616) = count;
+    if (self->unknown2124 != 0 && self->unknown2128 == 0) {
+        int count = self->m_fireCount - 1;
+        self->m_fireCount = count;
         if (count != 0) {
-            SetupFireBounce__13CPlayerObjectFv(self);
+            self->SetupFireBounce();
         } else {
-            typedef void (*Virt)(void*, int);
-            char* vtbl = *(char**)(self + 608);
-            short adj = *(short*)(vtbl + 608);
-            Virt fn = *(Virt*)(vtbl + 612);
-            fn(self + adj, 1);
+            self->SetMode(1);
         }
     }
 
-    *(float*)(self + 2116) = lbl_8027A3C8;
-}
+    self->m_timeSinceLanding = lbl_8027A3C8;
 }

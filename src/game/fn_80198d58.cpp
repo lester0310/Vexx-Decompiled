@@ -1,28 +1,24 @@
-struct Vec3 {
-    float x, y, z;
-    inline Vec3(float ix, float iy, float iz) : x(ix), y(iy), z(iz) {}
-};
+
+
+#include "game/player.hpp"
 
 extern "C" {
 extern const float lbl_8027CF7C;
 extern const float lbl_802A7AA8;
-extern const Vec3 lbl_8031E434;
-void AddPhysics__6CActorFv(void*);
+extern const vector3 lbl_8031E434;
 }
 
-static inline void SetVelocity(char* p, const Vec3& v)
-{
-    if (*(void**)(p + 0x114) == 0)
-        AddPhysics__6CActorFv(p);
-    *(Vec3*)(*(char**)(p + 0x114) + 0x1C) = v;
+static inline void SetVelocity(CPlayerObject* p, const vector3& v) {
+    if (p->m_physics == 0)
+        p->AddPhysics();
+    p->m_physics->m_velocity = v;
 }
 
-extern "C" void ClimbDownSetup__13CPlayerObjectFR6CActor(void* player)
-{
-    char* p = (char*)player;
-    SetVelocity(p, Vec3(lbl_8027CF7C, lbl_802A7AA8, lbl_8027CF7C));
-    *(int*)(p + 0x37F8) = 0;
-    char* base = p + 0xF68;
+void CPlayerObject::ClimbDownSetup(CActor& actor) {
+    CPlayerObject* player = static_cast<CPlayerObject*>(&actor);
+    SetVelocity(player, vector3(lbl_8027CF7C, lbl_802A7AA8, lbl_8027CF7C));
+    player->unknown14328[0] = 0;
+    char* base = reinterpret_cast<char*>(player) + 0xF68;
     *(int*)(base + 0x54) = 0;
-    *(Vec3*)(p + 0x37E0) = lbl_8031E434;
+    player->unknown14304 = lbl_8031E434;
 }

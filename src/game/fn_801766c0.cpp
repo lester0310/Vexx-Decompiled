@@ -58,14 +58,6 @@ static inline bool CanCollide(const CActor* actor) {
     return result;
 }
 
-// The method table of CMiniGameReferee goes on after the one of CActor.
-class CMiniGameReferee : public CActor {
-public:
-    virtual void Slot98();
-    virtual void Slot99();
-    virtual void PlayerTouched(CActor* player, CActor* other); // 100. INFERRED: the name
-};
-
 static inline void RestartTouches(CPlayerObject* player) {
     player->m_airControlLockoutTime = 0.0f;
     player->m_airControl = 1.0f;
@@ -120,7 +112,7 @@ void CPlayerObject::HandleCollisionToActor(CActor& other, CCollision& collision,
         slides = true;
     }
     if (FollowBehavior__13CJinxedCameraCFv(m_level) & 16) {
-        static_cast<CMiniGameReferee*>(static_cast<CJinxedLevel*>(m_level)->m_referee)->PlayerTouched(this, &other);
+        static_cast<MiniGame::CMiniGameReferee*>(static_cast<CJinxedLevel*>(m_level)->m_referee)->NotifyOfPlayerCollision(this, &other);
     }
     if (m_touchFrame != m_level->m_frame) {
         RestartTouches(this);

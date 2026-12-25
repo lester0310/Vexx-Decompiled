@@ -315,7 +315,7 @@ public:
     void CreateMeshHotPoints();
     void CreateAnimationTransitions();
     void LoadMorphExpressions();
-    void SetAnimationMultiplier(float multiplier);  // INFERRED: the name
+    void SetAnimationMultiplier(float multiplier, int = 0);  // INFERRED: the name. The callers pass 1, the function ignores it
     float AnimationMultiplier() const;
     int MaterialIndex(const char* name) const;
     void SetMaterialVisibility(int material, float visibility);
