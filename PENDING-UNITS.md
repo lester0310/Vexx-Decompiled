@@ -13,14 +13,13 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
 - [x] wall_climber_attach | 100.0% | 3/3 fn | 612 B | ready to promote
 - [x] fn_8018f87c | 100.0% | 1/1 fn | 14.3 KB | ready to promote
-- [x] material_manager | 100.0% | 70/70 fn | 17.3 KB | ready to promote
 - [ ] engine_camera_mesh_transform_suite | 100.0% | 197/198 fn | 28.9 KB | next: `fn_80245BF4` 99.6% (200 B)
 - [ ] engine_audio_containers_suite | 100.0% | 200/202 fn | 18.5 KB | next: `fn_8024CB50` 98.8% (180 B)
+- [ ] scene_level_management_suite | 100.0% | 63/66 fn | 37.7 KB | next: `fn_8004F94C` 99.9% (184 B) | PS2 name: `CLevel::TriggerClockEvents` (high)
 - [ ] particle_container | 100.0% | 8/9 fn | 3.1 KB | next: `SpawnParticle__18CParticleContainerFPCciRC7matrix4PC18CSpawnParticleVars` 99.9% (980 B)
 - [ ] link_event_parameters | 100.0% | 170/171 fn | 30.5 KB | next: `fn_8005E694` 85.2% (76 B)
 - [ ] portal | 100.0% | 70/71 fn | 22.7 KB | next: `Render__7CPortalFR7CCamera` 99.9% (7.0 KB)
 - [ ] pre_cache_manager | 99.9% | 19/22 fn | 9.3 KB | next: `fn_80054B40` 98.9% (180 B) | PS2 name: `CPreCacheManager::LoadParticleResource` (high)
-- [ ] scene_level_management_suite | 99.9% | 62/66 fn | 37.7 KB | next: `fn_8004F94C` 99.9% (184 B) | PS2 name: `CLevel::TriggerClockEvents` (high)
 - [ ] engine_level_runtime_tail | 99.9% | 156/158 fn | 20.3 KB | next: `Add__25CActorInfoList<6CActor,f>FP6CActor` 97.9% (376 B)
 - [ ] font | 99.9% | 19/20 fn | 5.1 KB | next: `fn_800B1CA0` 99.6% (1.1 KB) | PS2 name: `CFont::ActualPrint` (high)
 - [ ] actor_collision_response | 99.9% | 38/40 fn | 32.5 KB | next: `fn_800C13C0` 99.8% (1.8 KB) | PS2 name: `CActor::Nudge` (high)
@@ -32,7 +31,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] actor_grid_setup | 99.5% | 13/15 fn | 7.1 KB | next: `fn_800D739C` 97.9% (660 B) | PS2 name: `CActorGrid::ListCollidingActors` (high)
 - [ ] prism_blur_draw | 99.3% | 1/2 fn | 2.5 KB | next: `fn_801F2008` 98.5% (1.1 KB) | PS2 name: `CPrismEdgedBlurFullscreenEffect::Display` (medium)
 - [ ] level_fragments | 99.0% | 8/9 fn | 920 B | next: `fn_80052EBC` 93.9% (152 B) | PS2 name: `CLevelProperties::CLevelProperties` (high)
-- [ ] actor_hierarchy_behavior_suite | 99.0% | 17/25 fn | 33.9 KB | next: `CheckForSpecialRegionConsiderations__6CActorFRC7vector3PCPC6CActorPCPC6CActor` 100.0% (1.5 KB)
+- [ ] actor_hierarchy_behavior_suite | 99.0% | 18/25 fn | 33.9 KB | next: `Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi` 99.4% (6.5 KB)
 - [ ] pad_opponent_choice | 98.7% | 0/1 fn | 720 B | next: `fn_801EF838` 98.7% (720 B)
 - [ ] scene_post_processing_sounds_suite | 97.5% | 52/58 fn | 16.2 KB | next: `Update__7CSoundsFPC11CMicrophoneP6CActor` 96.9% (888 B)
 - [ ] shimmer_effect_draw | 96.6% | 0/2 fn | 4.1 KB | next: `fn_801F3A50` 96.8% (2.1 KB)
