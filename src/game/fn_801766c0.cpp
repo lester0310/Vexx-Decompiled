@@ -152,7 +152,7 @@ void CPlayerObject::HandleCollisionToActor(CActor& other, CCollision& collision,
         slides = true;
     }
     if (FollowBehavior__13CJinxedCameraCFv(m_level) & 16) {
-        static_cast<CMiniGameReferee*>(m_level->m_referee)->PlayerTouched(this, &other);
+        static_cast<CMiniGameReferee*>(static_cast<CJinxedLevel*>(m_level)->m_referee)->PlayerTouched(this, &other);
     }
     if (m_touchFrame != m_level->m_frame) {
         Restart();

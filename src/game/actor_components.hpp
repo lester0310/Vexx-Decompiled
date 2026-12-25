@@ -113,12 +113,19 @@ public:
     void SetAnimationMultiplier(float multiplier) __asm__("SetAnimationMultiplier__9CGeometryFfi");
 
     CMesh* m_mesh;      // 4: the base takes the first word
-    char unknown8[28];
+    int unknown8;
+    int m_number;       // 12: of the geometry in the file
+    void* m_source;     // 16
+    char unknown20[16];
     int m_isLoaded;     // 36: ResourcesAreLoaded returns it
     char unknown40[12];
     // 52: table of virtual functions
 };
 
+struct CBounds {
+    vector3 m_center;
+    vector3 m_size;
+};
 class CActorModeInfo;
 class CActorTypeInfo {
 public:
@@ -128,7 +135,7 @@ public:
     char unknown28[48];
     char unknown76[176 - 76];    // 76: the names of the streamed files (CStreamFileNamesList)
     char unknown176[12];
-    vector3 m_bounds[2];         // 188: Bounds returns it
+    CBounds m_bounds;            // 188: Bounds returns it
     char unknown212[36];
     CLinks* m_links;             // 248: used when the actor has no link of its own for a cause
     const CActorModeInfo* m_modeTable;  // 252: ModeTable returns it
@@ -271,7 +278,9 @@ public:
 class CFloatingPhysics : public CGameClassAllocator {
 public:
     CFloatingPhysics();
-    float unknown4[6];
+    float m_area;       // 4: scales the drag of a region
+    float unknown8[4];
+    float m_density;    // 24
 };
 class CTumblingPhysics {
 public:

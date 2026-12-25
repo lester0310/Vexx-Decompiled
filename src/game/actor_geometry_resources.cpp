@@ -68,8 +68,8 @@ void CActor::RemoveComplexCollisionGeometry() {
 void CActor::HandleMeshLoaded(CGeometry* geometry) {
     fn_800D18A0(geometry);
     if (Mesh()) {
-        const vector3* bounds = Bounds();
-        if (bounds) Mesh()->SetBounds(bounds);
+        const CBounds* bounds = Bounds();
+        if (bounds) Mesh()->SetBounds(&bounds->m_center);
     }
     AddComplexCollisionGeometry();
     if (ActorCanSkipTurningCollisions__FRC6CActor(this)) m_privateSettings |= 4;

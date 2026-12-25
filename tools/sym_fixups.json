@@ -15458,6 +15458,70 @@
   [
    "__ct__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FRCQ25x_std20allocator_P7CRegion_",
    "__ct__Q25x_std48vector<P7CRegion,Q25x_std20allocator<P7CRegion>>FRCQ25x_std20allocator<P7CRegion>"
+  ],
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "End__6CActor",
+   "End__6CActorFv"
+  ],
+  [
+   "LocalPosition__C6CActorRC7vector3",
+   "LocalPosition__6CActorCFRC7vector3"
+  ],
+  [
+   "ParseProperty__6CActorR15CTextFileParser",
+   "ParseProperty__6CActorFR15CTextFileParser"
+  ],
+  [
+   "SetCollides__6CActori",
+   "SetCollides__6CActorFi"
+  ],
+  [
+   "SetCollision__6CActorfi",
+   "SetCollision__6CActorFfi"
+  ],
+  [
+   "SetPathFollower__6CActorP13CPathFollower",
+   "SetPathFollower__6CActorFP13CPathFollower"
+  ],
+  [
+   "SetPath__6CActorPC5CPath",
+   "SetPath__6CActorFPC5CPath"
+  ],
+  [
+   "SetScale__6CActorfff",
+   "SetScale__6CActorFfff"
+  ],
+  [
+   "SetupPath__6CActorPC5CPath",
+   "SetupPath__6CActorFPC5CPath"
+  ],
+  [
+   "Setup__6CActor",
+   "Setup__6CActorFv"
+  ],
+  [
+   "UnscaledLocalPosition__C6CActorRC7vector3",
+   "UnscaledLocalPosition__6CActorCFRC7vector3"
+  ],
+  [
+   "XAxisInWorld__C6CActor",
+   "XAxisInWorld__6CActorCFv"
+  ],
+  [
+   "YAxisInWorld__C6CActor",
+   "YAxisInWorld__6CActorCFv"
+  ],
+  [
+   "ZAxisInWorld__C6CActor",
+   "ZAxisInWorld__6CActorCFv"
+  ],
+  [
+   "_6CActor.m_ZeroVector",
+   "m_ZeroVector__6CActor"
   ]
  ],
  "prop.o": [
@@ -18099,28 +18163,128 @@
    "fn_80243F2C"
   ],
   [
-   "__ct__17safe_ptr_6CActor_FP6CActor",
-   "__ct__17safe_ptr<6CActor>FP6CActor"
-  ],
-  [
    "clear__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___Fv",
    "clear__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>Fv"
-  ],
-  [
-   "__ct__Q25x_std48vector_P7CPortal_Q25x_std20allocator_P7CPortal__FRCQ25x_std20allocator_P7CPortal_",
-   "__ct__Q25x_std48vector<P7CPortal,Q25x_std20allocator<P7CPortal>>FRCQ25x_std20allocator<P7CPortal>"
   ],
   [
    "push_back__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FRC17safe_ptr_6CActor_",
    "push_back__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>FRC17safe_ptr<6CActor>"
   ],
   [
-   "__ct__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FRCQ25x_std30allocator_17safe_ptr_6CActor__",
-   "__ct__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>FRCQ25x_std30allocator<17safe_ptr<6CActor>>"
+   "AddActor__6CLevelP6CActorT1",
+   "AddActor__6CLevelFP6CActorP6CActor"
   ],
   [
-   "__ct__Q25x_std156list_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal16CNearbyActorInfo__Q25x_std75allocator_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal16CNearbyActorInfo___FRCQ25x_std75allocator_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal16CNearbyActorInfo__",
-   "__ct__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>FRCQ25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>"
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "AddPublicSetting__6CActorQ26CActor17PublicSettingType",
+   "AddPublicSetting__6CActorFQ26CActor17PublicSettingType"
+  ],
+  [
+   "BackwardInWorld__C6CActor",
+   "BackwardInWorld__6CActorCFv"
+  ],
+  [
+   "Bounds__C6CActor",
+   "Bounds__6CActorCFv"
+  ],
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "Camera__C6CLeveli",
+   "Camera__6CLevelCFi"
+  ],
+  [
+   "EndRender__6CLevelP7CCamera",
+   "EndRender__6CLevelFP7CCamera"
+  ],
+  [
+   "ForwardInWorld__C6CActor",
+   "ForwardInWorld__6CActorCFv"
+  ],
+  [
+   "GetRotations__C6CActorP7radian3",
+   "GetRotations__6CActorCFP7radian3"
+  ],
+  [
+   "LocalPosition__C6CActorRC7vector3",
+   "LocalPosition__6CActorCFRC7vector3"
+  ],
+  [
+   "ParseProperty__6CActorR15CTextFileParser",
+   "ParseProperty__6CActorFR15CTextFileParser"
+  ],
+  [
+   "Player__C6CLeveli",
+   "Player__6CLevelCFi"
+  ],
+  [
+   "Refresh__C6CActor",
+   "Refresh__6CActorCFv"
+  ],
+  [
+   "RemoveActor__6CLevelP6CActor",
+   "RemoveActor__6CLevelFP6CActor"
+  ],
+  [
+   "Render__6CActor",
+   "Render__6CActorFv"
+  ],
+  [
+   "SetAllowsOthersToUpdate__6CLeveli",
+   "SetAllowsOthersToUpdate__6CLevelFi"
+  ],
+  [
+   "SetPosition__6CActorRC7vector3",
+   "SetPosition__6CActorFRC7vector3"
+  ],
+  [
+   "SetRendered__6CActori",
+   "SetRendered__6CActorFi"
+  ],
+  [
+   "SetRotations__6CActorRC7radian3",
+   "SetRotations__6CActorFRC7radian3"
+  ],
+  [
+   "SetScale__6CActorRC7vector3",
+   "SetScale__6CActorFRC7vector3"
+  ],
+  [
+   "SetScale__6CActorfff",
+   "SetScale__6CActorFfff"
+  ],
+  [
+   "SetUpdated__6CLeveli",
+   "SetUpdated__6CLevelFi"
+  ],
+  [
+   "Setup__6CActor",
+   "Setup__6CActorFv"
+  ],
+  [
+   "TurnOff__6CActor",
+   "TurnOff__6CActorFv"
+  ],
+  [
+   "UnscaledLocalPosition__C6CActorRC7vector3",
+   "UnscaledLocalPosition__6CActorCFRC7vector3"
+  ],
+  [
+   "Update__6CActorf",
+   "Update__6CActorFf"
+  ],
+  [
+   "_6CActor.m_ZeroVector",
+   "m_ZeroVector__6CActor"
+  ],
+  [
+   "dynamic_cast_type_is_in_hierarchy__6CActorPCQ26CActor22dynamic_cast_info_typeT1",
+   "dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type"
   ]
  ],
  "enemies_blower_modes.o": [

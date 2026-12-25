@@ -4,33 +4,15 @@
 // Types of Portal.cpp. The names of classes and functions come from the symbols of the PS2 build. Member names are INFERRED,
 // except those that a property names (Status, Mirror, Snapshot, XFOV, YFOV, XResolution, YResolution).
 
-struct CActor;
-struct CPortal;
-struct CLevel;
-struct CCamera;
+#include "game/actor.hpp"
 
-struct vector3 {
-    float x, y, z;
-    vector3() {}
-    vector3& operator+=(const vector3& v) { x += v.x; y += v.y; z += v.z; return *this; }
-    vector3& operator-=(const vector3& v) { x -= v.x; y -= v.y; z -= v.z; return *this; }
-    vector3(float a, float b, float c) : x(a), y(b), z(c) {}
-};
-struct radian3 { float x, y, z; };
-struct quaternion { float x, y, z, w; };
-struct matrix4 {
-    float rows[4][4];
-    void Identity() {
-        rows[0][1] = rows[0][2] = rows[0][3] = rows[1][0] = rows[1][2] = rows[1][3] = rows[2][0] = rows[2][1] = rows[2][3] = rows[3][0] = rows[3][1] = rows[3][2] = 0.0f;
-        rows[0][0] = rows[1][1] = rows[2][2] = rows[3][3] = 1.0f;
-    }
-    void RotateX(float angle);
-    void RotateY(float angle);
-    void SetRotation(const radian3& angles);
-    void Rotate(const radian3& angles);
-    bool Invert();
-    void operator*=(const matrix4& other);
-};
+class CPortal;
+class CCamera;
+
+inline void Identity(matrix4& m) {
+    m.M[0][1] = m.M[0][2] = m.M[0][3] = m.M[1][0] = m.M[1][2] = m.M[1][3] = m.M[2][0] = m.M[2][1] = m.M[2][3] = m.M[3][0] = m.M[3][1] = m.M[3][2] = 0.0f;
+    m.M[0][0] = m.M[1][1] = m.M[2][2] = m.M[3][3] = 1.0f;
+}
 struct Allocator { Allocator() {} };                                            // an empty x_std::allocator
 
 // x_std::vector. Its members that are not inline are in the container units.
@@ -96,113 +78,49 @@ struct String {
     String& operator=(const String& other);
 };
 
-struct CBounds { vector3 center; vector3 size; };
+typedef CActor::dynamic_cast_info_type CTypeInfo;
 
-struct CPhysics { char pad0[28]; vector3 velocity; };             // INFERRED
-struct CTypeInfo { const CTypeInfo* parent; };                  // INFERRED
-struct CHealth { int word0; float amount; };
-
-struct CActorBase {
-    char pad0[40];
-    signed char order;                                          // 40
-    char pad41[5];
-    unsigned char isOn;                                         // 46
-    char pad47[2];
-    unsigned char isUpdated;                                    // 49
-    unsigned char inverseIsOld;                                 // 50, INFERRED
-    char pad51;
-    unsigned int kinds;                                         // 52
-    char pad56[12];
-    unsigned int state;                                         // 68
-    vector3 position;                                           // 72
-    int word84;
-    CLevel* level;                                              // 88
-    char pad92[24];
-    const char* name;                                           // 116
-    int word120;
-    CActor* parent;                                             // 124
-    char pad128[16];
-    void* geometry;                                             // 144, INFERRED
-    vector3 scale;                                              // 148
-    char pad160[84];
-    int usesQuaternion;                                         // 244
-    quaternion rotation;                                        // 248
-    radian3 angles;                                             // 264
-    struct CPhysics* physics;                                   // 276
-    int word280;
-    vector3 vector284;                                          // INFERRED: a direction, it turns with the actor
-    char pad296[32];
-    matrix4 inverse;                                            // 328, INFERRED
-    matrix4 matrix392;                                          // INFERRED: belongs to the matrix at 328, updated with it
-    CActor* nextOfName;                                         // 456, INFERRED
-    char pad460[52];
-    CHealth* health;                                            // 512
-    char pad516[92];
-};
-extern "C" void __dl__19CGameClassAllocatorPv(void*);
-extern const vector3 zeroVector __asm__("m_ZeroVector__6CActor");
-extern "C" void AddPhysics__6CActorFv(CActor*);
-extern "C" CActor* Refresh__6CActorCFv(const CActor*);
-struct CActor : CActorBase {                                    // the pointer to the virtual functions is at 608
-    virtual const CTypeInfo* TypeInfo() const;                  // 1
-    virtual void V2(); virtual void V3(); virtual void V4();
-    virtual void Render();                                      // 5
-    virtual void V6(); virtual void V7(); virtual void V8(); virtual void V9(); virtual void V10(); virtual void V11(); virtual void V12();
-    virtual int HandleEvent(int event, const void* sender, const void* data);   // 13
-    virtual void V14();
-    virtual void HandleFingeredActor(CActor* actor);            // 15
-    virtual void V16(); virtual void V17(); virtual void V18(); virtual void V19();
-    VIRTUALS8(B) VIRTUALS8(C) VIRTUALS8(D) VIRTUALS8(E) VIRTUALS8(F) VIRTUALS8(G) VIRTUALS8(H) VIRTUALS8(I)
-    VIRTUALS4(J) virtual void V88(); virtual void V89(); virtual void V90();
-    virtual ~CActor();                                          // 91
-    virtual void V92();
-    virtual void HandlePortalCrossed(CPortal* portal, CActor* actor);   // 93
-    virtual void HandleImpendingPortalCrossing(CPortal* portal);        // 94
-    virtual void V95(); virtual void V96();
-    virtual void UpdateInverse(CActor* parent);                 // 97, INFERRED
-
-    CActor(const char* type, const char* name, const char* values);
-
-    // The rotation as angles.
-    radian3 Angles() const;
-    vector3 Position() const { return position; }
-    bool IsDead() const {
-        bool dead = false;
-        if (!health || health->amount <= 0.0f)
-            dead = true;
-        return dead;
+// The rotation as angles.
+inline radian3 AnglesOf(const CActor* actor) {
+    return actor->m_rotation.m_isQuaternion ? CSchizoRotation::BuildAngles(actor->m_rotation.m_quaternion) : actor->m_rotation.m_angles;
+}
+static inline vector3 CopyOfPosition(const CActor* actor) { return actor->m_position; }
+static inline bool IsDead(const CActor* actor) {
+    bool dead = false;
+    if (!actor->m_health.Get() || actor->m_health->m_health <= 0.0f)
+        dead = true;
+    return dead;
+}
+static inline bool HasState(const CActor* actor, unsigned int mask) {
+    bool has = true;
+    if (!(actor->m_privateSettings & mask))
+        has = false;
+    return has;
+}
+static inline bool IsKind(const CActor* actor, unsigned int mask) {
+    bool is = true;
+    if (!(actor->m_kinds & mask))
+        is = false;
+    return is;
+}
+static inline const vector3& VelocityOf(const CActor* actor) { return actor->m_physics ? actor->m_physics->m_velocity : CActor::m_ZeroVector; }
+static inline void SetVelocity(CActor* actor, const vector3& velocity) {
+    if (!actor->m_physics)
+        actor->AddPhysics();
+    actor->m_physics->m_velocity = velocity;
+}
+static inline void SetMovement(CActor* actor, const vector3& v) { actor->m_movement = v; }
+static inline const matrix4& ObjectToWorldOf(const CActor* actor) {
+    if (actor->m_oldParts) {
+        actor->RecomputeMatrices(actor->m_parent ? actor->m_parent->Refresh() : 0);
+        actor->m_oldParts = 0;
     }
-    bool Has(unsigned int mask) const {
-        bool has = true;
-        if (!(state & mask))
-            has = false;
-        return has;
-    }
-    const vector3& Velocity() const { return physics ? physics->velocity : zeroVector; }
-    void SetVelocity(const vector3& velocity) {
-        if (!physics)
-            AddPhysics__6CActorFv(this);
-        physics->velocity = velocity;
-    }
-    void SetVector284(const vector3& v) { vector284 = v; }
-    bool IsKind(unsigned int mask) const {
-        bool is = true;
-        if (!(kinds & mask))
-            is = false;
-        return is;
-    }
-    const matrix4& Inverse() {
-        if (inverseIsOld) {
-            UpdateInverse(parent ? Refresh__6CActorCFv(parent) : 0);
-            inverseIsOld = 0;
-        }
-        return inverse;
-    }
-    const matrix4& Matrix392() {
-        Inverse();
-        return matrix392;
-    }
-};
+    return actor->m_objectToWorld;
+}
+static inline const matrix4& WorldToObjectOf(const CActor* actor) {
+    ObjectToWorldOf(actor);
+    return actor->m_worldToObject;
+}
 
 // The view of a camera. INFERRED: only its size and its destructor are known here.
 struct CView {
@@ -217,11 +135,11 @@ struct CView {
     void SetPixelSize(float size) __asm__("SetPixelSize__4viewf");
     float CalculatePixelSizeForYFOV(float angle) const __asm__("CalculatePixelSizeForYFOV__C4viewf");
 };
-struct CCamera : CActor {
+class CCamera : public CActor {
+public:
     CCamera(const char* type, const char* name, const char* values);
     virtual void V98(); virtual void V99();
     virtual void ActorCrossedPortal(CActor* actor, CPortal* portal, CActor* target);    // 100
-    int word612;
     CView view;                                                 // 616
     char pad1056[16];
     int renderKind;                                             // 1072, INFERRED: 1 through a portal, 2 mirror, 3 snapshot
@@ -230,7 +148,8 @@ struct CCamera : CActor {
 };
 
 struct CPortalManagerHelper;
-struct CPortalManager {
+class CPortalManager {
+public:
     CPortalManager(CLevel* level);
     ~CPortalManager();
     CLevel* level;
@@ -252,7 +171,7 @@ struct CPortalManagerHelper : CPortalManagerHelperBase {
     virtual CPortal* CreatePortalActor(const char* type, const char* name, const char* values);   // 6
 
     CPortalManagerHelper(CPortalManager* manager, CLevel* level);
-    void operator delete(void* memory) { __dl__19CGameClassAllocatorPv(memory); }
+    void operator delete(void* memory) { CGameClassAllocator::operator delete(memory); }
 };
 
 struct CAutomaticPortalState {
@@ -264,9 +183,8 @@ struct CAutomaticPortalState {
 };
 
 struct CNearbyActorInfo { int isInFront; float distance; };     // INFERRED members
-extern "C" void __dl__19CGameClassAllocatorPv(void*);
 struct CNearbyActorList {                                       // x_std::list
-    void operator delete(void* memory) { __dl__19CGameClassAllocatorPv(memory); }
+    void operator delete(void* memory) { CGameClassAllocator::operator delete(memory); }
     struct Node { Node* next; };
     struct iterator {
         Node* node;
@@ -329,7 +247,8 @@ struct CSnapshotTexture {                                       // an x_bitmap
 void clearTargets(Vector<ActorPtr>* targets) __asm__("clear__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___Fv");
 void addTarget(Vector<ActorPtr>* targets, const ActorPtr& target) __asm__("push_back__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FRC17safe_ptr_6CActor_");
 
-struct CPortal : CActor {
+class CPortal : public CActor {
+public:
     virtual void PreProcess(const matrix4& matrix, unsigned char pass);     // 98
     virtual void V99(const matrix4& matrix, unsigned char pass);
     virtual void V100(CCamera& camera, unsigned char pass);
@@ -343,7 +262,6 @@ struct CPortal : CActor {
     CPortal(const char* type, const char* name, const char* values, CPortalManager* manager);
     virtual ~CPortal();
 
-    int word612;
     int Status;                                                 // 616
     int Mirror;                                                 // 620
     int Snapshot;                                               // 624
