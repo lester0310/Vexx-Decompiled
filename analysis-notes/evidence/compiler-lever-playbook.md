@@ -2443,3 +2443,12 @@ Without the temporary object cse swaps `tmp = mem; near = tmp` and one more `mr`
 When the registers run out, the order of ALL declarations with a start value decides which local is spilled and whether reload takes its constant from another register (`stw r14,124(r1)`
 instead of `li r0,-1; stw r0`). Try all orders of the neighbours too (120 for five), not only of the two variables in the difference. A load that retail does after the `this` adjustment of a
 virtual call is an assignment inside the argument list (`f(a, last = p->x)`).
+## Loop instruction count and leftover givs (2026-12-24)
+
+Evidence: [font](../units/font/index.md), `fn_800B1CA0`, 62 differences to 0.
+
+| Symptom | Cause | Lever |
+|---|---|---|
+| One address fewer (or more) is moved out of a loop (`addi rN,r1,K` before the loop), and the frame and the saved registers shift | `loop.c` `move_movables` moves a value when `threshold * savings * life >= instructions of the loop`, and the threshold drops by 3 for each one moved. `-dL` prints "Loop from A to B: N real insns" for both passes. The second pass also counts the increments that the first pass left for reduced givs | Remove a derived index: `int vertex = quads * 6` with `vertex + k` leaves six increments. A counter of its own (`vertex += 6` beside `quads++`) leaves none. Read the PS2 code: two `addiu` on two registers show two variables |
+| Retail has `fadds fA,..; fmr fB,fA` and compares `fA`, and computes the same sum again in the block of the `||` | gcse PRE: the sum is in the condition and again after it | Write the test plainly and the sum again after it (`float nextX = x + width;`); do not assign inside the condition |
+

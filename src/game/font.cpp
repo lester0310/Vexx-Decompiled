@@ -431,6 +431,7 @@ void CFont::ActualPrint(const CEntry& entry, int length) const {
         int part = length > kQuads ? kQuads : length;
         int next = done + part;
         length -= part;
+        int vertex = 0;
         int quads = 0;
         for (int i = 0; i < part; i++, from++) {
             int letter = *from;
@@ -445,14 +446,11 @@ void CFont::ActualPrint(const CEntry& entry, int length) const {
                 float areaBottom = uvs[letter].bottom;
                 float width = sizes[letter].width * entry.scaleX;
                 float height = sizes[letter].height * entry.scaleY;
-                float nextX;
                 int hidden = 0;
-                if (x > right || (nextX = x + width) < left || y > bottom || y + height < top) {
+                if (x > right || x + width < left || y > bottom || y + height < top)
                     hidden = 1;
-                    nextX = x + width;
-                }
+                float nextX = x + width;
                 if (!hidden) {
-                    int vertex = quads * 6;
                     float nextY = y + height;
                     positions[vertex].x = x;
                     positions[vertex].y = y;
@@ -490,6 +488,7 @@ void CFont::ActualPrint(const CEntry& entry, int length) const {
                     uv[vertex + 5].x = areaLeft;
                     uv[vertex + 5].y = areaBottom;
                     colors[vertex + 5] = lower;
+                    vertex += 6;
                     quads++;
                 }
                 x = nextX;

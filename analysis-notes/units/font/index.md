@@ -1,7 +1,7 @@
 ---
 unit: font
-status: near-match
-score: 19/20
+status: exact, not promoted (coordinator runs the full gates)
+score: 20/20
 updated: 2026-12-24
 ---
 
@@ -12,7 +12,7 @@ Compiled with `-mps-float`. Types stand before `#pragma implementation`, or thei
 
 ## Open
 
-- `fn_800B1CA0` (`ActualPrint`): 293 of 294 instructions. Retail computes `x + width` into f13, copies it to f12 (`fmr`) and compares f13; ours computes it straight into f12.
+- None. `fn_800B1CA0` (`ActualPrint`) is exact since the Fable pass of 2026-12-24.
 
 ## Attempts
 
@@ -30,3 +30,9 @@ Compiled with `-mps-float`. Types stand before `#pragma implementation`, or thei
   The method table is no longer written: `#pragma interface` stands before the class. Only `fn_800B1CA0` (ActualPrint, one `fmr`) blocks `Object(Matching, ...)`.
 - 2026-12-24 (PS2-first pass): `fn_800B1CA0` still 3 of 294. PS2 has no `nextX`: it tests `x + width`, computes it again in the drawing block and ends with `x += width`; the letter is an `unsigned char`. 13 of 36 combinations were
   measured before the search was stopped: 62 to 64, not used. Not measured: `x + width` written out at each vertex. Next idea: that form, with one RTL instruction less in the letter loop (see the attempt above).
+- 2026-12-24 (Fable pass): 19/20 to 20/20, `fn_800B1CA0` 3 of 294 to 0 (`verify_unit.py` 20/20, lint 0). Two changes, both as the PS2 build shows them: the clip test is plain
+  (`if (x > right || x + width < left || ...) hidden = 1; float nextX = x + width;`), and the vertex index is its own counter (`int vertex = 0;` beside `quads`, `vertex += 6;` before
+  `quads++`; PS2 has `addiu s0,s0,6` and `addiu s1,s1,1`). Cause of the old 62: `int vertex = quads * 6` leaves the increments of six reduced givs (`vertex + k`) of the first loop pass
+  in the loop, so the second pass counts 131 instructions and moves two addresses out (`threshold * life >= count`: 142, 136, 130). With the counter it is 130 or less and three move out.
+  Measured before that, all 62 to 63 with the plain test: `letter` as `unsigned char`, `unsigned`, `short`; `from` as `const char*`; `from[i]`. Pointers to `positions` and `uv` gave 34,
+  pointers to all three arrays 93. The counter with the old test (`(nextX = x + width) < left`) stays at 3.
