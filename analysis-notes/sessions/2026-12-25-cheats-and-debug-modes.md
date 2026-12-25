@@ -5,7 +5,7 @@ Asked by the project owner, for use in the port. Read from our matched source, t
 
 | What | GameCube | How to turn it on |
 |---|---|---|
-| God mode, by a variable | complete | set `lbl_802A7A00` to 1 |
+| God mode, by a variable | complete | set `m_bPlayerIsInvincible` (0x802A7A00) to 1 |
 | God mode, saved | complete | set the game history item 130 to 1 |
 | Fly mode (no collision) | complete | set `lbl_802A7A04` to 1, then press L and R together |
 | Bungie-head, Balloon-head | names only | nothing to turn on |
@@ -17,7 +17,7 @@ No button code for the player was found. The retail game never sets any of these
 
 `HandleDamage__13CPlayerObjectFR11CDamageInfoi` (0x80175BFC, `fn_80175bfc.cpp`) ignores the damage when one of these is not zero:
 
-- **`lbl_802A7A00`** (`int`, 0x802A7A00, 0 at the start). The PS2 name is `m_bPlayerIsInvincible__13CPlayerObject` (proposal, high). Two more places read it: `BounceAndDamage` of `CCreature` and `Update` of `CBlastBug`, so creatures also
+- **`m_bPlayerIsInvincible__13CPlayerObject`** (`int`, 0x802A7A00, 0 at the start; the name comes from the PS2 build). Two more places read it: `BounceAndDamage` of `CCreature` and `Update` of `CBlastBug`, so creatures also
   treat the player as invulnerable. No code writes it.
 - **History item 130 of `Game.hst`**, "Player is invincible (save)": 1 is invincible. `Setup` of the player keeps the item at offset 1464 and `HandleDamage` reads it with `HistoryItemValue`. "(save)" means that it goes into the save file.
   No level or actor file refers to it. Item 129, "Cheats on (save)", stands beside it, and neither code nor data was found that uses it.
@@ -28,7 +28,7 @@ The variable is the better choice for a port: it covers more places and does not
 
 Player mode 27, `FLY` in the mode table (0x80277FAC): `FlySetup` 0x8016D41C, `FlyAdvance` 0x8016D55C, `FlyExit` 0x80193CC4. All are matched.
 
-- **Start and stop:** `fn_80196764`. It is `HandleFlyModeJustStarted__13CPlayerObjectFff` of the PS2 build (same code, same row of the button table; not renamed yet). It is row 8 of the player's button table `lbl_80279B6C`, with the mask 0xA0.
+- **Start and stop:** `HandleFlyModeJustStarted__13CPlayerObjectFff` (0x80196764, `fn_80196764.cpp`). It is row 8 of the player's button table `lbl_80279B6C`, with the mask 0xA0.
   It enters mode 27, or goes to mode 1 when the player flies already.
 - **Two conditions:** `lbl_802A7A04` (`int`, 0x802A7A04, 0 at the start, no writer found) is not zero, and the power level is below the power limit (`VexxPowerLevel` < `VexxPowerLimit`, items 96 and 97 of `Game.hst`). So it does nothing with full power.
 - **What it does:** turns off collision, stepping and the fireball mode, and leaves the water. The player goes through walls. `HandleDamage` ignores damage in mode 27.
@@ -64,7 +64,7 @@ The names of the functions are in `vexx_ps2_funcs.tsv`; read them with `tools/na
 
 ## For the port
 
-1. God mode: one switch for `lbl_802A7A00`.
+1. God mode: one switch for `m_bPlayerIsInvincible`.
 2. Fly mode: one switch for `lbl_802A7A04`. The buttons and the mode need no new code. Think about the power condition: with full power the buttons do nothing.
 3. Level select: the PS2 menus show what it did, but the port needs its own.
 4. Bungie-head and Balloon-head: new code, with the old names.
