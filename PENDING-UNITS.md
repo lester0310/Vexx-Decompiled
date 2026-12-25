@@ -13,14 +13,9 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
 - [x] wall_climber_attach | 100.0% | 3/3 fn | 612 B | ready to promote
 - [x] scene_materials_navigation_suite | 100.0% | 19/19 fn | 2.3 KB | ready to promote
-- [x] save_files_front | 100.0% | 32/32 fn | 5.2 KB | ready to promote
-- [x] level_tail | 100.0% | 84/84 fn | 7.3 KB | ready to promote
-- [x] link_event | 100.0% | 36/36 fn | 8.6 KB | ready to promote
-- [x] intersection | 100.0% | 15/15 fn | 9.6 KB | ready to promote
 - [x] scene_paths_physics_suite | 100.0% | 53/53 fn | 13.6 KB | ready to promote
 - [x] fn_8018f87c | 100.0% | 1/1 fn | 14.3 KB | ready to promote
 - [x] material_manager | 100.0% | 70/70 fn | 17.3 KB | ready to promote
-- [x] skeleton | 100.0% | 27/27 fn | 20.8 KB | ready to promote
 - [ ] engine_camera_mesh_transform_suite | 100.0% | 197/198 fn | 28.9 KB | next: `fn_80245BF4` 99.6% (200 B)
 - [ ] actor_grid_and_links | 100.0% | 66/67 fn | 29.7 KB | next: `EndFollowingParticles__6CActorFv` 98.9% (424 B)
 - [ ] engine_audio_containers_suite | 100.0% | 200/202 fn | 18.5 KB | next: `fn_8024CB50` 98.8% (180 B)
@@ -32,7 +27,7 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] font | 99.9% | 19/20 fn | 5.1 KB | next: `fn_800B1CA0` 99.6% (1.1 KB) | PS2 name: `CFont::ActualPrint` (high)
 - [ ] actor_collision_response | 99.9% | 40/42 fn | 33.0 KB | next: `fn_800C13C0` 99.8% (1.8 KB) | PS2 name: `CActor::Nudge` (high)
 - [ ] enemies_world_combat_tail | 99.9% | 115/120 fn | 34.6 KB | next: `fn_802038C4` 99.9% (1.3 KB)
-- [ ] scene_level_management_suite | 99.8% | 60/66 fn | 37.7 KB | next: `fn_80047188` 100.0% (2.1 KB) | PS2 name: `CLevel::Reset` (medium)
+- [ ] scene_level_management_suite | 99.8% | 61/66 fn | 37.7 KB | next: `fn_8004F94C` 99.9% (184 B) | PS2 name: `CLevel::TriggerClockEvents` (high)
 - [ ] predefined_link_causes | 99.7% | 3/4 fn | 1.6 KB | next: `fn_8005B898` 99.3% (712 B)
 - [ ] text_file | 99.7% | 28/29 fn | 7.4 KB | next: `fn_800B0C98` 96.7% (724 B) | PS2 name: `CTextFile::ZS_GetString` (high)
 - [ ] wall_climber_move | 99.6% | 1/3 fn | 2.7 KB | next: `fn_801E8C94` 99.6% (1.5 KB) | PS2 name: `CWallClimber::Move` (high)
