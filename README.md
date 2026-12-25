@@ -22,7 +22,7 @@
 
 <a href="#progress"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/progress/phase-dark.svg">
-  <img src="docs/images/progress/phase-light.svg" alt="Current phase: how many functions have their real name, by area of the game" width="100%">
+  <img src="docs/images/progress/phase-light.svg" alt="Current phase: how many functions have their real name, by area of the game, and how much of the data is in the source" width="100%">
 </picture></a>
 
 > [!NOTE]

@@ -13,6 +13,7 @@ THEMES = {
 }
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
 WIDTH = 900
+DATA_COLORS = {"constants": "#4b83df", "tables": "#d49b37", "memory": "#7470d0"}
 
 
 def percent(part, whole):
@@ -44,13 +45,13 @@ def bar(x, y, w, h, parts, c, key):
     return out + "</g>"
 
 
-def phase_picture(naming, steps, kinds, colors, date, c):
+def phase_picture(naming, data, steps, kinds, colors, date, c):
     """The "Current phase" panel of the overview."""
     total, named = naming["total"], naming["named"]
     pct = percent(named, total)
     out = [rect(28, 24, 122, 24, c["soft"], 12), text(89, 40.5, "CURRENT PHASE", 11, c["accent"], 700, "middle"),
            text(WIDTH - 28, 41, "Updated " + date, 12, c["muted"], 400, "end"),
-           text(28, 80, "Giving functions their real names", 22, c["text"], 650),
+           text(28, 80, "From matching code to readable source", 22, c["text"], 650),
            text(28, 146, "{:.1f}%".format(pct), 58, c["text"], 750),
            text(222, 122, "{:,} of {:,} functions have a name.".format(named, total), 16, c["text"], 600),
            text(222, 145, "{:,} are still called by their address.".format(total - named), 15, c["muted"])]
@@ -70,14 +71,25 @@ def phase_picture(naming, steps, kinds, colors, date, c):
                 text(x + column - 12, 272, {"done": "Done", "current": "Now", "next": "Next"}[state], 11,
                      c["accent"] if state == "current" else c["muted"], 700, "end")]
         out += [text(x, 290 + 15 * k, line, 12, c["muted"]) for k, line in enumerate(wrap(title, (column - 12) / 6.1))]
-    out.append(text(28, 350, "By area of the game", 15, c["text"], 700))
+    out.append(text(28, 350, "Names by area of the game", 15, c["text"], 700))
     for i, area in enumerate(naming["areas"]):
         x, y = 28 + (i % 2) * 432, 376 + (i // 2) * 38
         value = percent(area["named"], area["total"])
         out += [text(x, y, area["title"], 13, c["text"]), text(x + 368, y, "{:,} / {:,}".format(area["named"], area["total"]), 12, c["muted"], 400, "end"),
                 text(x + 412, y + 7, "{:.0f}%".format(value), 14, c["text"], 700, "end"),
                 bar(x, y + 7, 368, 8, [(value, colors[area["number"]])], c, "a{}".format(i))]
-    height = 376 + ((len(naming["areas"]) + 1) // 2) * 38 + 4
+    y = 376 + ((len(naming["areas"]) + 1) // 2) * 38 + 12
+    out += [rect(28, y - 10, WIDTH - 56, 1, c["border"]), text(28, y + 20, "Data inside the program", 15, c["text"], 700),
+            text(28, y + 58, "{:.1f}%".format(percent(data["done"], data["total"])), 30, c["text"], 750),
+            text(28, y + 78, "{:,} of {:,} KB are defined".format(round(data["done"] / 1000), round(data["total"] / 1000)), 12, c["muted"]),
+            text(28, y + 94, "in the source", 12, c["muted"])]
+    for i, kind in enumerate(data["kinds"]):
+        row, value = y + 20 + i * 30, percent(kind["done"], kind["total"])
+        out += [text(230, row, kind["title"], 13, c["text"]),
+                text(WIDTH - 76, row, "{:,} / {:,} KB".format(round(kind["done"] / 1000), round(kind["total"] / 1000)), 12, c["muted"], 400, "end"),
+                text(WIDTH - 28, row + 7, "{:.0f}%".format(value), 14, c["text"], 700, "end"),
+                bar(230, row + 7, WIDTH - 76 - 230, 8, [(value, DATA_COLORS[kind["key"]])], c, "d{}".format(i))]
+    height = y + 112
     return picture(height, "{:.1f}% of the functions have a name: {:,} of {:,}".format(pct, named, total), out, c)
 
 
@@ -116,8 +128,8 @@ def map_picture(sections, rects, naming, c):
     return picture(top + side + 44, "Progress map of the game code, by area", out, c)
 
 
-def write_images(naming, steps, kinds, colors, sections, rects, date, folder=FOLDER):
+def write_images(naming, data, steps, kinds, colors, sections, rects, date, folder=FOLDER):
     folder.mkdir(parents=True, exist_ok=True)
     for theme, c in THEMES.items():
-        (folder / "phase-{}.svg".format(theme)).write_text(phase_picture(naming, steps, kinds, colors, date, c), encoding="utf-8")
+        (folder / "phase-{}.svg".format(theme)).write_text(phase_picture(naming, data, steps, kinds, colors, date, c), encoding="utf-8")
         (folder / "map-{}.svg".format(theme)).write_text(map_picture(sections, rects, naming, c), encoding="utf-8")

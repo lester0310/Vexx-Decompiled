@@ -11,6 +11,7 @@ from readme_images import write_images  # noqa: E402
 
 NAMING = {"total": 200, "named": 50, "counts": {"before": 30, "ps2": 20, "inferred": 0, "other": 0},
           "areas": [{"number": 1, "title": "Actors & paths", "named": 50, "total": 150}, {"number": 0, "title": "Rest", "named": 0, "total": 50}]}
+DATA = {"kinds": [{"key": "constants", "title": "Fixed values", "done": 3000, "total": 12000}], "done": 3000, "total": 12000}
 SECTIONS = [{"key": "span01", "number": 1, "title": "Actors & paths", "matched": 9, "reported": 10, "color": "#111111"},
             {"key": "other", "number": 0, "title": "Rest", "matched": 5, "reported": 5, "color": "#222222"}]
 
@@ -18,7 +19,7 @@ SECTIONS = [{"key": "span01", "number": 1, "title": "Actors & paths", "matched":
 class ReadmeImagesTests(unittest.TestCase):
     def test_files(self):
         with tempfile.TemporaryDirectory() as folder:
-            write_images(NAMING, [("1–2", "Tool", "done"), ("3", "Names", "current")],
+            write_images(NAMING, DATA, [("1–2", "Tool", "done"), ("3", "Names", "current")],
                          [("before", "Known", "#333333"), ("ps2", "PS2", "#444444"), ("inferred", "Ours", "#555555")],
                          ["#222222", "#111111"], SECTIONS, {"span01": (0, 0, 700, 1000), "other": (700, 0, 300, 1000)},
                          "2026-12-25", Path(folder))
@@ -29,6 +30,7 @@ class ReadmeImagesTests(unittest.TestCase):
             self.assertNotIn("<script", value)
         self.assertIn("25.0%", texts["phase-light.svg"])
         self.assertIn("50 of 200 functions have a name.", texts["phase-dark.svg"])
+        self.assertIn("3 of 12 KB are defined", texts["phase-light.svg"])
         self.assertIn("90.0%", texts["map-light.svg"])
 
 

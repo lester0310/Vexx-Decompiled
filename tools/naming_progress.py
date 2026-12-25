@@ -21,7 +21,7 @@ ADDRESS_NAME = re.compile(r"^(fn|lbl|jumptable|gap)_(0x)?[0-9A-Fa-f_]+$")  # als
 STEPS = [
     ("1–2", "Rename tool and known names", "done"),
     ("3–4", "Names from the PS2 build, by area", "done"),
-    ("5a", "Classes and fields", "next"),
+    ("5a", "Classes and fields", "current"),
     ("5b", "Data values", "next"),
     ("6", "Source files", "next"),
     ("7", "Descriptive names for the rest", "next"),

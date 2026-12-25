@@ -32,7 +32,8 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dashboard_history  # noqa: E402
 from naming_progress import STEPS, read_naming, readable  # noqa: E402
-from readme_images import write_images  # noqa: E402
+import data_progress  # noqa: E402
+from readme_images import DATA_COLORS, write_images  # noqa: E402
 from readme_progress import update_readme_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -464,19 +465,35 @@ def naming_areas(naming):
     return '<ul class="naming-areas">' + "".join(rows) + "</ul>"
 
 
-def naming_overview(naming, history):
+def data_overview(data):
+    """Data inside main.dol that the source defines."""
+    rows = "".join('<li><span class="area-name">{title} <small>{about}</small></span><span class="area-count">{done:,} / {total:,} KB</span>'
+                   '<div class="bar" style="--span-color:{color}"><span style="width:{pct:.2f}%"></span></div><b class="area-pct">{pct:.0f}%</b></li>'.format(
+                       title=esc(k["title"]), about=esc(k["about"]), done=round(k["done"] / 1000), total=round(k["total"] / 1000),
+                       color=DATA_COLORS[k["key"]], pct=percent(k["done"], k["total"])) for k in data["kinds"])
+    kept = "; ".join("{} ({:,} bytes)".format(what, size) for _, size, what in data_progress.KEPT_OUT)
+    return ('<div class="naming-data"><h3>Data inside the program</h3>'
+            '<p class="data-figure"><strong>{pct:.1f}%</strong> <span><b>{done:,}</b> of {total:,} KB of data are defined in the source. '
+            'The build takes the rest from the owner’s copy of the game. Levels, sounds and other files of the disc are not counted.</span></p>'
+            '<ul class="naming-areas data-kinds">{rows}</ul>'
+            '<p class="naming-also">About {kept_kb:,} KB of the rest stay out of the source on purpose: {kept}.</p></div>').format(
+                pct=percent(data["done"], data["total"]), done=round(data["done"] / 1000), total=round(data["total"] / 1000),
+                rows=rows, kept_kb=round(data["kept_out"] / 1000), kept=esc(kept))
+
+
+def naming_overview(naming, history, data):
     values = [percent(e["functions_named"], e["functions_nameable"]) for e in history if e.get("functions_nameable")]
     return ('<div class="naming-hero"><div class="naming-head"><div><span class="eyebrow">Current phase</span>'
-            '<h2>Giving functions their real names</h2></div>'
+            '<h2>From matching code to readable source</h2></div>'
             '<div class="naming-trend"><span class="card-label">Trend</span>{trend}</div></div>'
             '<div class="naming-figure"><strong>{pct:.1f}%</strong><p><b>{named:,}</b> of {total:,} functions have a name. '
             '<b>{left:,}</b> are still called by their address.</p></div>{bar}{steps}'
-            '<h3>By area of the game</h3>{areas}'
-            '<p class="naming-also"><b>Later steps:</b> {on:,} of {ot:,} data objects and {fn:,} of {ft:,} source files have a name.</p>'
+            '<h3>Names by area of the game</h3>{areas}{data}'
+            '<p class="naming-also"><b>Names still to come:</b> {on:,} of {ot:,} data objects and {fn:,} of {ft:,} source files have a name.</p>'
             '</div>').format(
         trend=sparkline(values, color=COLOR_MATCHING), pct=percent(naming["named"], naming["total"]),
         named=naming["named"], total=naming["total"], left=naming["total"] - naming["named"], bar=naming_bar(naming),
-        steps=naming_steps(), areas=naming_areas(naming), on=naming["objects_named"], ot=naming["objects_total"],
+        steps=naming_steps(), areas=naming_areas(naming), data=data_overview(data), on=naming["objects_named"], ot=naming["objects_total"],
         fn=naming["files_named"], ft=naming["files_total"])
 
 
@@ -690,7 +707,7 @@ TEMPLATE = """<!doctype html>
 <div class="phase-roadmap" aria-label="Project phases">
 <article class="phase-card done"><div class="phase-step"><span class="phase-index">Phase 1</span><span class="phase-state">Established</span></div><h3>Foundation &amp; coverage</h3><p>Target build, split map, and retail fallback are in place for GJXP51.</p></article>
 <article class="phase-card done"><div class="phase-step"><span class="phase-index">Phase 2</span><span class="phase-state">Nearly complete</span></div><h3>Recover source code</h3><p>@@FN_MATCHED@@ of @@FN_TOTAL@@ game functions are C++98 that compiles to the retail instructions.</p></article>
-<article class="phase-card current" aria-current="step"><div class="phase-step"><span class="phase-index">Phase 3</span><span class="phase-state">Current phase</span></div><h3>Name functions, classes and files</h3><p>Recover the original names from the PS2 build, then describe the rest. The image stays equal to retail.</p></article>
+<article class="phase-card current" aria-current="step"><div class="phase-step"><span class="phase-index">Phase 3</span><span class="phase-state">Current phase</span></div><h3>Names, classes and data</h3><p>Recover the original names from the PS2 build, build real classes, and bring the data into the source. The image stays equal to retail.</p></article>
 <article class="phase-card"><div class="phase-step"><span class="phase-index">Phase 4</span><span class="phase-state">End goal</span></div><h3>Ready for ports</h3><p>Readable source that developers can build for other platforms.</p></article>
 </div>
 <h3>What every change must pass</h3><ul class="gates"><li><b>Exact functions:</b> each function of a linked unit has the retail instructions, checked with relocations.</li><li><b>Exact image:</b> the linked main.dol has the retail SHA-1.</li><li><b>Clean source:</b> no assembly, register pins or tricks outside the approved exceptions.</li><li><b>Honest names:</b> a name that was not recovered is marked INFERRED.</li></ul>
@@ -721,7 +738,7 @@ section{margin:2.4rem 0;scroll-margin-top:1rem}.section-heading{display:flex;ali
 .pager{display:flex;align-items:center;gap:.8rem;margin-top:1rem;flex-wrap:wrap}.pager button{padding:.4rem 1rem}.pager button:disabled{opacity:.45;cursor:default}
 .naming-hero{background:var(--surface);border:1px solid var(--border);border-top:4px solid #43856f;border-radius:1rem;box-shadow:var(--shadow);padding:1.5rem 1.6rem}.naming-head{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}.naming-head h2{font-size:1.5rem;margin-top:.7rem}.naming-trend svg{display:block;margin-top:.3rem}.naming-figure{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;margin:.6rem 0 .9rem}.naming-figure strong{font-size:clamp(3rem,8vw,4.6rem);line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.naming-figure p{margin:0;max-width:26rem;color:var(--muted)}.naming-figure b{color:var(--text)}.naming-track{height:20px}.dot-empty{background:var(--bar);border:1px solid var(--muted)}
 .naming-steps{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.7rem;margin:1.4rem 0;padding:0}.naming-steps li{border-top:3px solid var(--border);padding:.6rem 0 0;font-size:.82rem;color:var(--muted)}.naming-steps b{display:block;color:var(--text)}.step-state{float:right;font-size:.68rem;font-weight:750}.naming-steps .step-done{border-color:#43856f}.naming-steps .step-current{border-color:var(--accent)}.step-current .step-state{color:var(--accent)}
-.naming-hero h3{font-size:.95rem;margin:1.2rem 0 .5rem}.naming-areas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem 2.2rem}.naming-areas li{display:grid;grid-template-columns:1fr auto 2.8rem;gap:.1rem .7rem;align-items:center;font-size:.84rem}.naming-areas .bar{grid-column:1/3;margin:0}.area-count{color:var(--muted);font-variant-numeric:tabular-nums}.area-pct{grid-column:3;grid-row:1/3;text-align:right;font-variant-numeric:tabular-nums}.naming-also{margin:1.2rem 0 0;font-size:.82rem;color:var(--muted)}
+.naming-hero h3{font-size:.95rem;margin:1.2rem 0 .5rem}.naming-data{border-top:1px solid var(--border);margin-top:1.3rem}.data-figure{display:flex;gap:.9rem;align-items:center;margin:.2rem 0 .9rem}.data-figure strong{font-size:1.9rem;letter-spacing:-.03em}.data-figure span{font-size:.86rem;color:var(--muted)}.data-figure b{color:var(--text)}.area-name small{color:var(--muted)}.data-kinds{grid-template-columns:1fr}.naming-areas{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem 2.2rem}.naming-areas li{display:grid;grid-template-columns:1fr auto 2.8rem;gap:.1rem .7rem;align-items:center;font-size:.84rem}.naming-areas .bar{grid-column:1/3;margin:0}.area-count{color:var(--muted);font-variant-numeric:tabular-nums}.area-pct{grid-column:3;grid-row:1/3;text-align:right;font-variant-numeric:tabular-nums}.naming-also{margin:1.2rem 0 0;font-size:.82rem;color:var(--muted)}
 .decomp{margin-top:2rem}.decomp h2{font-size:1.05rem}.decomp .cards{grid-template-columns:repeat(6,minmax(0,1fr));gap:.6rem;margin-top:.7rem}.decomp .card{padding:.7rem .8rem;border-top:1px solid var(--border)}.decomp .card-label{font-size:.63rem;display:block;line-height:1.35}.decomp strong.metric{font-size:1.02rem;margin:.25rem 0}.decomp .card-note{font-size:.68rem;display:block;line-height:1.4;overflow-wrap:anywhere}.decomp .status-overview{padding:.85rem 1rem;margin-top:.6rem}.decomp .status-track{height:7px}.decomp .status-title{font-size:.75rem;margin-bottom:.35rem}.decomp .section-copy{font-size:.76rem;margin:.6rem 0 0}
 .name-ps2{background:#e6effd;color:#2f5f9e}.name-inferred{background:var(--warning);color:#80560c}:root[data-theme="dark"] .name-ps2{background:#26374f;color:#a9c7ff}:root[data-theme="dark"] .name-inferred{color:#f0c987}.names-table td:first-child code{display:block;font-weight:400;color:var(--muted)}.names-table td:first-child{min-width:14rem;overflow-wrap:anywhere}
 .filters .check{flex-direction:row;align-items:center;gap:.5rem;min-height:44px}.filters .check input{min-height:auto;width:1.1rem;height:1.1rem}
@@ -835,6 +852,7 @@ def main():
 
     # History snapshot + trend (history is appended before rendering so the
     # current state is included in the sparklines).
+    data = data_progress.measure(report)
     history = read_history()
     append_history({
         "time": generated,
@@ -847,6 +865,7 @@ def main():
         "functions_named": naming["named"],
         "functions_nameable": naming["total"],
         "names": naming["counts"],
+        "data": [data["done"], data["total"]],
         "dol": dol_text.split(" at generation time")[0],
         "spans": {str(span["number"]): [span["matched_bytes"], span["reported_bytes"]] for span in spans},
     })
@@ -865,7 +884,7 @@ def main():
     game_pct = "{:.2f}".format(100.0 * game_matched / game_total if game_total else 0.0)
     units_pct = "{:.1f}".format(100.0 * completed_units / len(units) if units else 0.0)
     content = (TEMPLATE
-               .replace("@@NAMING_OVERVIEW@@", naming_overview(naming, history))
+               .replace("@@NAMING_OVERVIEW@@", naming_overview(naming, history, data))
                .replace("@@NAMING_SECTION@@", naming_section(naming))
                .replace("@@NAMING_SCRIPT@@", NAMING_SCRIPT)
                .replace("@@HISTORY_SECTION@@", dashboard_history.SECTION.replace("@@HISTORY_MAP@@", map_svg))
@@ -908,7 +927,7 @@ def main():
                            encoding="utf-8")
     print("Generated {} ({} reported game units)".format(OUTPUT, len(units)))
     sections, rects = map_layout(spans, unit_data)
-    write_images(naming, STEPS, NAMING_KINDS, [COLOR_UNKNOWN] + SPAN_COLORS, sections, rects, generated.split(" ")[0])
+    write_images(naming, data, STEPS, NAMING_KINDS, [COLOR_UNKNOWN] + SPAN_COLORS, sections, rects, generated.split(" ")[0])
     readme_stats = {
         "units_matched": completed_units, "units_total": len(units),
         "fn_matched": functions_matched, "fn_total": functions_total,
