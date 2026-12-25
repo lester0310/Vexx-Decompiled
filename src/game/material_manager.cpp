@@ -150,10 +150,10 @@ int CBaseTexture::GetFrameInfo(float time, const CAnimTimer* animation, int& ble
         if (blend) {
             if ((flags & 4) ? (((flags & 1) && position > nextPosition) || !(nextPosition > position)) : !(flags & 1)) {
                 next = nextFrame;
-            } else {
+                nextFrame = frame;
+            } else
                 next = frame;
-                frame = nextFrame;
-            }
+            frame = nextFrame;
         }
     }
     return frame;

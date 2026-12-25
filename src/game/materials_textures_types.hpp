@@ -345,15 +345,8 @@ public:
     float offset;                           // 24
     vector2 value;                          // 28
 
-    CUVModifier() {
-        type = 0;
-        function = 0;
-        speed.Set(0.0f, 0.0f);
-        frequency.Set(0.0f, 0.0f);
-        value.y = 0.0f;
-        amplitude = 1.0f;
-        offset = 0.0f;
-        value.x = 0.0f;
+    CUVModifier() : type(0), function(0), speed(0.0f, 0.0f), frequency(0.0f, 0.0f), amplitude(1.0f), offset(0.0f) {
+        value.y = value.x = 0.0f;
     }
     void Update();
     void Load(Iff& iff) {
