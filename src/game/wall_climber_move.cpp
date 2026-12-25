@@ -27,6 +27,7 @@ int fn_801E894C(const CWallClimber* self, CCollision& found, const vector3& posi
     probe.position = position;
     int result = 0;
     if (probe.MoveBy(normal * (-self->radius * 2.5f))) {
+        const float reach = 4.0f;           // INFERRED: a named constant, because retail stores it before the -1
         vector3 side = direction;
         float length = side.Length();
         if (length > 0.0f) {
@@ -37,7 +38,7 @@ int fn_801E894C(const CWallClimber* self, CCollision& found, const vector3& posi
             if (length > 0.0f)
                 side *= -1.0f / length;
         }
-        if (probe.MoveAlong(side, self->radius * 4.0f)) {
+        if (probe.MoveAlong(side, self->radius * reach)) {
             result = 0;
         } else if (fn_801E87E0(self, probe.collision, &normal, &direction)) {
             result = 1;
@@ -49,9 +50,6 @@ int fn_801E894C(const CWallClimber* self, CCollision& found, const vector3& posi
     }
     return result;
 }
-
-// INFERRED: how far it pushes away from the wall. A named constant, because retail stores it after all others of the function.
-extern const float kWallGap;
 
 // 0x801E8C94 (1572 bytes)
 int fn_801E8C94(CWallClimber* self, float right, float up, const vector3& upDirection) {
@@ -65,10 +63,15 @@ int fn_801E8C94(CWallClimber* self, float right, float up, const vector3& upDire
         wallUp.Normalize();
         vector3 wallSide = wallUp.Cross(normal);
         CSpaceProbe probe(self->level, self->radius, self->mask, vector3(1.0f, 0.0f, 0.0f), vector3(0.0f, 1.0f, 0.0f), vector3(0.0f, 0.0f, 1.0f));
+        // INFERRED: named constants. Retail stores them before the 0.01 of the first use, and only so the registers and the order agree.
+        const float lift = 1.05f;           // in radii: how far the search starts from the wall
+        const float reach = 3.0f;           // in radii: how far it looks past an edge
+        const float least = 0.05f;          // a shorter part of the step is not worth a move
+        const float part = 0.95f;           // stops a little before the obstacle
         vector3 step = wallSide * right + wallUp * up;
-        step += normal * kWallGap;
+        step += normal * 0.01f;
         probe.PutAt(position);
-        probe.WarpBy(normal * (self->radius * 1.05f));
+        probe.WarpBy(normal * (self->radius * lift));
         if (probe.MoveBy(step)) {
             CCollision hit;
             if (fn_801E894C(self, hit, probe.position, normal, step)) {
@@ -77,7 +80,7 @@ int fn_801E8C94(CWallClimber* self, float right, float up, const vector3& upDire
             } else {
                 vector3 ahead = step;
                 ahead.Normalize();
-                if (probe.MoveAlong(ahead, self->radius * 3.0f)) {
+                if (probe.MoveAlong(ahead, self->radius * reach)) {
                     if (fn_801E894C(self, hit, probe.position, normal, step)) {
                         result = 1;
                         sym_CWallClimber_SetCollision(self, hit);
@@ -90,8 +93,8 @@ int fn_801E8C94(CWallClimber* self, float right, float up, const vector3& upDire
         } else if (fn_801E87E0(self, probe.collision, &normal, &step)) {
             result = 1;
             sym_CWallClimber_SetCollision(self, probe.collision);
-        } else if (probe.collision.fraction >= 0.05f) {
-            vector3 place = probe.Position() + step * probe.collision.fraction * 0.95f;
+        } else if (probe.collision.fraction >= least) {
+            vector3 place = probe.Position() + step * probe.collision.fraction * part;
             CCollision hit;
             if (fn_801E894C(self, hit, place, normal, step)) {
                 result = 1;
@@ -102,5 +105,4 @@ int fn_801E8C94(CWallClimber* self, float right, float up, const vector3& upDire
     return result;
 }
 
-extern const float kWallGap = 0.01f;
 }
