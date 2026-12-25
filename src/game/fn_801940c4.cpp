@@ -7,7 +7,7 @@ extern float lbl_802A7A3C;
 extern const float lbl_8027CD28;
 
 void fn_80197400(void* self, int a);
-void fn_80196F8C(void* self, int a, float f1, float f2);
+void SetStepping__13CPlayerObjectFiff(void* self, int a, float f1, float f2);
 void fn_800D5944(void* self, int a);
 
 void fn_801940C4(char* self)
@@ -16,7 +16,7 @@ void fn_801940C4(char* self)
     float rate = lbl_802A7A3C;
     float val = lbl_8027CD28;
     *(float*)(self + 0x59C) = val;
-    fn_80196F8C(self, 1, rate, rate);
+    SetStepping__13CPlayerObjectFiff(self, 1, rate, rate);
     *(int*)(self + 0x58C) = 1;
     *(int*)(self + 0x584) = 0;
     fn_800D5944(self, 0xDD);

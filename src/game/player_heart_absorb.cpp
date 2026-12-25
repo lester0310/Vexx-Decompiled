@@ -7,7 +7,7 @@ extern const float lbl_8027C2CC; // 0.0f
 extern const float lbl_8027C2D0; // 0.5f
 extern const float lbl_8027C2D4; // 0.01f
 
-int fn_801EEE18(void* sub);
+int CheckHandsAreNotTooFarApartReleaseIfTheyAre__12CPlayerClimbFv(void* sub);
 void fn_801EA1A4(void* sub, int idx, float val);
 int fn_80188234(void* self, float arg);
 int fn_801E9E6C(void* sub);
@@ -17,7 +17,7 @@ Vec3 ForwardInWorld__6CActorCFv(const void* self);
 void AddPhysics__6CActorFv(void* self);
 
 void fn_801885CC(char* self, const float* arg) {
-    if (fn_801EEE18(self + 0xF68) != 0)
+    if (CheckHandsAreNotTooFarApartReleaseIfTheyAre__12CPlayerClimbFv(self + 0xF68) != 0)
         return;
 
     float zero = lbl_8027C2CC;

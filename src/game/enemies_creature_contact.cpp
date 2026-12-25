@@ -161,9 +161,9 @@ void fn_801C9414(Creature* self, Creature* other) {
         if (self->value808 != 0.0f)
             ChangeVelocity(self).y += self->value808;
         if (thrown)
-            fn_80182870(player);
+            HandleKnocked__13CPlayerObjectFv(player);
         else
-            fn_80176394(player, self->Position());
+            HandleFlinch__13CPlayerObjectFRC7vector3(player, self->Position());
     }
 }
 

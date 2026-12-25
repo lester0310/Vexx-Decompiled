@@ -6,7 +6,7 @@ extern const float lbl_8027CCB4;
 // The ABI passes current in f1 and the output pointer in r3.
 void fn_80117414(float current, float* result, int steps, float target, float fraction);
 
-void fn_80193624(void *self, float elapsed) {
+void UpdateAirControlLockout__13CPlayerObjectFf(void *self, float elapsed) {
     char *p = (char *)self;
     const float* sentinel = &lbl_8027CCA8;
     float value = *(float *)(p + 0xB00);

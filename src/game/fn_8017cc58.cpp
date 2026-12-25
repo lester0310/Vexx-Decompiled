@@ -149,9 +149,9 @@ public:
 
 extern "C" {
 int InFallingMode__13CPlayerObjectCFv(const CPlayerObject*);
-int fn_8017C96C(CPlayerObject*, const CCollision*);
-int fn_80199054(CPlayerObject*, const CCollision*);
-int fn_80179810(CPlayerObject*, const vector3*, const float*);
+int FeelAboutForWallGrabSuitability__13CPlayerObjectCFRC10CCollision(CPlayerObject*, const CCollision*);
+int IsCollisionClimbable__13CPlayerObjectCFRC10CCollision(CPlayerObject*, const CCollision*);
+int PlayerFacingWall__13CPlayerObjectCFRC7vector3RCf(CPlayerObject*, const vector3*, const float*);
 }
 
 static inline bool CanInteract(CActor* self, CActor* other) {
@@ -165,7 +165,7 @@ static inline bool CanInteract(CActor* self, CActor* other) {
 }
 
 // Decides whether the player grabs the wall it has just hit.
-extern "C" int fn_8017CC58(CPlayerObject* self, const CCollision* col, CActor* other) {
+extern "C" int ShouldGrabWall__13CPlayerObjectCFRC10CCollisionRC6CActor(CPlayerObject* self, const CCollision* col, CActor* other) {
     if (!(col->m_Material->HasFlag(2) || col->m_Material->HasFlag(0x100))) {
         return 0;
     }
@@ -190,10 +190,10 @@ extern "C" int fn_8017CC58(CPlayerObject* self, const CCollision* col, CActor* o
         || !polyOk) {
         return 0;
     }
-    if (!fn_8017C96C(self, col)) {
+    if (!FeelAboutForWallGrabSuitability__13CPlayerObjectCFRC10CCollision(self, col)) {
         return 0;
     }
-    if (fn_80199054(self, col)) {
+    if (IsCollisionClimbable__13CPlayerObjectCFRC10CCollision(self, col)) {
         return 0;
     }
     vector3 normal = col->m_Normal;
@@ -205,7 +205,7 @@ extern "C" int fn_8017CC58(CPlayerObject* self, const CCollision* col, CActor* o
         return 0;
     }
     float angle = self->m_WallAngleDeg * 0.017453292f;
-    if (!fn_80179810(self, &normal, &angle)) {
+    if (!PlayerFacingWall__13CPlayerObjectCFRC7vector3RCf(self, &normal, &angle)) {
         return 0;
     }
     return 1;

@@ -9,7 +9,7 @@ extern "C" {
 extern int lbl_802A6488; // number of ray tests
 extern int lbl_802A648C; // number of ray tests that ended at the plane
 
-bool fn_80120284(const Face* self, Collision& collision, const vector3& start, const vector3& movement) {
+bool FindCollisionWithRay__Q215CollisionOctree5CFaceCFR10CCollisionRC7vector3RC7vector3(const Face* self, Collision& collision, const vector3& start, const vector3& movement) {
     vector3 projected;
     bool found = false;
     float fraction = 0.0f;

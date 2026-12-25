@@ -6,7 +6,7 @@
 
 extern "C" {
 // 0x801EE2D0 (724 bytes)
-int fn_801EE2D0(CPlayerClimb* self) {
+int DoClimbingLeap__12CPlayerClimbFv(CPlayerClimb* self) {
     if (!isPressed(self->player->actions, 0))
         return 0;
     Joystick joystick = self->player->joystick;
@@ -52,7 +52,7 @@ int fn_801EE2D0(CPlayerClimb* self) {
 }
 
 // 0x801EE5A4 (472 bytes)
-int fn_801EE5A4(CPlayerClimb* self) {
+int CanIGrabAWall__12CPlayerClimbFv(CPlayerClimb* self) {
     if (self->grabDelay > 0.0f)
         return 0;
     Vec3 place;
@@ -68,7 +68,7 @@ int fn_801EE5A4(CPlayerClimb* self) {
 }
 
 // 0x801EE77C (416 bytes)
-int fn_801EE77C(CPlayerClimb* self) {
+int MoveActiveClimberProbe__12CPlayerClimbFv(CPlayerClimb* self) {
     if (self->player->movingHand == 2)
         return 0;
     int hand = self->player->movingHand;
@@ -77,19 +77,19 @@ int fn_801EE77C(CPlayerClimb* self) {
     start.y = self->player->position.y;
     Vec3 step = WorldDirection__6CActorCFRC7vector3(self->player, Vec3(0.0f, 0.0f, lbl_802A7ABC * self->elapsed));
     Vec3 place = start + step;
-    fn_801EE91C(self, place);
+    ConstrainArmReach__12CPlayerClimbFR7vector3(self, place);
     probe.SetPosition(place);
     probe.Search();
     if (probe.hasFound)
         return 1;
-    if (probe.isBlocked && fn_80179684(self->player))
+    if (probe.isBlocked && AttemptCliffGrab__13CPlayerObjectFv(self->player))
         return 0;
     self->Probe(hand).SetPosition(start);
     return 0;
 }
 
 // 0x801EE91C (788 bytes)
-void fn_801EE91C(CPlayerClimb* self, Vec3& place) {
+void ConstrainArmReach__12CPlayerClimbFR7vector3(CPlayerClimb* self, Vec3& place) {
     const float outer = 0.15f, inner = 0.05f, high = 0.4f, step = 0.08f;
     place = self->player->ToLocal() * place;
     if (self->player->movingHand == 0) {
@@ -115,7 +115,7 @@ void fn_801EE91C(CPlayerClimb* self, Vec3& place) {
 }
 
 // 0x801EEC30 (488 bytes)
-void fn_801EEC30(CPlayerClimb* self) {
+void PositionPlayerBetweenClimberProbes__12CPlayerClimbFv(CPlayerClimb* self) {
     const float longest = 0.2f;
     Vec3 place;
     if (self->player->ModeId() == kMonkeyBarIdleRight)
@@ -135,7 +135,7 @@ void fn_801EEC30(CPlayerClimb* self) {
 }
 
 // 0x801EEE18 (1492 bytes)
-int fn_801EEE18(CPlayerClimb* self) {
+int CheckHandsAreNotTooFarApartReleaseIfTheyAre__12CPlayerClimbFv(CPlayerClimb* self) {
     const float widest = 1.43f;
     float longest = 1.0f;
     if (self->player->ModeTime() < 0.3f)

@@ -199,7 +199,7 @@ float x_cos__Ff(float);
 float x_frand__Fff(float, float);
 ActorCamera* Camera__6CLevelCFi(const ActorLevel*, int);
 int fn_80050A00(const ActorLevel*);
-void fn_800DDAAC(ActorCamera*, float, float);
+void AddCameraShake__7CCameraFff(ActorCamera*, float, float);
 }
 inline float dot(const Vector3& a, const Vector3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
 inline float distanceSquared(const Vector3& a, const Vector3& b) { Vector3 away = b - a; return dot(away, away); }
@@ -266,7 +266,7 @@ void Update__12CScreenShakeFf(ScreenShake* self, float seconds) {
         if (reached) {
             self->shiftX *= scale;
             self->shiftY *= scale;
-            fn_800DDAAC(camera, self->shiftX, self->shiftY);
+            AddCameraShake__7CCameraFff(camera, self->shiftX, self->shiftY);
         }
     }
 }

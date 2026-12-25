@@ -6,7 +6,7 @@ void* fn_801ACA28(void*);
 int fn_802150D4(void*, void*, void*, void*, void*);
 void fn_801ADF1C(void*, void*);
 
-void fn_801AC874(char* self, void* a, void* b, void* c, void* d) {
+void AddActorToKeepInView__13CJinxedCameraFP6CActoriii(char* self, void* a, void* b, void* c, void* d) {
     if ((FollowBehavior__13CJinxedCameraCFv(*(void**)(self + 0x58)) & 0x10) == 0) {
         void* owner = fn_801ACA04(self);
         if (fn_802150D4(owner, a, b, c, d) != 0) {

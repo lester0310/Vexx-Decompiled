@@ -8,7 +8,7 @@ extern const float lbl_8027A664;
 extern const float lbl_8027A668;
 float x_sqrt__Ff(float);
 
-int fn_8017AC60(const char* self, const char* arg) {
+int CheckForFeetHangingOverEdge__13CPlayerObjectCFRC10CCollision(const char* self, const char* arg) {
     const float* selfPos = (const float*)(self + 72);
     const float* argPos;
     float height;

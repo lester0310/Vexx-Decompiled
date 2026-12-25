@@ -53,7 +53,7 @@ int x_strcmp__FPCcT0(const char*, const char*);
 vector3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion&);
 void AddPhysics__6CActorFv(CActor*);
 vector3 BackwardInWorld__6CActorCFv(const CActor*);
-void fn_80182870(CActor*);
+void HandleKnocked__13CPlayerObjectFv(CActor*);
 CActor* __rf__17safe_ptrCFv(const safe_ptr*);
 CActor* __cl__Ct8safe_ptr1Z6CActor(const safe_ptr*);
 void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
@@ -176,7 +176,7 @@ extern "C" void fn_801B2708(CActor* self, void* a, void* b, const char* event, f
             held->Velocity().x = WithSign(speed, BackwardInWorld__6CActorCFv(self).x);
             held->Velocity().z = WithSign(speed, BackwardInWorld__6CActorCFv(self).z);
             held->Velocity().y = up;
-            fn_80182870(held);
+            HandleKnocked__13CPlayerObjectFv(held);
             self->OnEvent(6, self, lbl_802A7C14);
         } else if (x_strcmp__FPCcT0(event, lbl_802A7BD8) == 0) {
             __rf__17safe_ptrCFv(&self->m_held)->m_collide |= 8;

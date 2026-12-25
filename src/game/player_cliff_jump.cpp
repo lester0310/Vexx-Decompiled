@@ -93,7 +93,7 @@ static inline float Decay(float speed, float step) {
     return Min(speed + step, 0.0f);
 }
 
-extern "C" float fn_8016A064(CPlayerObject* self, float elapsed) {
+extern "C" float ReduceVelocity__13CPlayerObjectFf(CPlayerObject* self, float elapsed) {
     const CPlayerObject* player = self;
     float speed = player->Velocity().Dot(self->m_heading);
     float traction = fn_80196CE0(self) * self->m_physics->m_traction;

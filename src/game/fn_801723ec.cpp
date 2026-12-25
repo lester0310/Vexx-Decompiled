@@ -20,7 +20,7 @@ extern const char lbl_8027A358[]; // ".atr"
 extern const char lbl_8027A360[]; // "$\\data\\levels\\world5\\final\\level3\\pyramid_below\\pyramid_below.atr"
 extern void* _g_JinxedGame;
 
-float fn_8016A064(void* self, float dt);
+float ReduceVelocity__13CPlayerObjectFf(void* self, float dt);
 void AddPhysics__6CActorFv(void* self);
 int FollowBehavior__13CJinxedCameraCFv(void* cam);
 int LivesLeft__13CPlayerObject(void* self);
@@ -92,7 +92,7 @@ extern "C" void fn_801723EC(Player* self, float dt) {
     } frame;
     char* p = (char*)self;
     if (self->GetMode() != 124 && self->GetMode() != 119 && self->GetMode() != 209) {
-        fn_8016A064(self, dt);
+        ReduceVelocity__13CPlayerObjectFf(self, dt);
     } else {
         if (*(int*)(p + 3244) != 0) {
             if (*(void**)(p + 276) == 0) {

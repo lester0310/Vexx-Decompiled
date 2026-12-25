@@ -449,7 +449,7 @@ void fn_80254108(ItemVector* self, int flags) {
         __builtin_delete(self);
 }
 
-Controls* fn_80254174(Controls* self) { return new (reinterpret_cast<InPlace*>(self)) Controls; }
+Controls* __ct__57CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_Fv(Controls* self) { return new (reinterpret_cast<InPlace*>(self)) Controls; }
 
 void fn_802541C4(Controls* self, const Binding* bindings, int count) {
     self->oldBindings = self->bindings;

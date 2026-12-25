@@ -18,7 +18,7 @@ struct Player {
 extern "C" {
 int fn_800D01BC(void*);
 
-int fn_80181ECC(Player* self) {
+int PlayAnyModeAnimation__13CPlayerObjectFv(Player* self) {
     if (self->GetMode() == 2 ||
         self->GetMode() == 3 ||
         self->GetMode() == 4 ||

@@ -11,13 +11,13 @@ extern void* _g_JinxedGame;
 extern const float lbl_80280FF0;
 extern const float lbl_80280FF4;
 
-void fn_801154F4(void*);
+void Render__14CBlendedCameraFv(void*);
 void fn_80011B20(void*, int);
 void fn_80124704(void*, void*, float, float);
 
-void fn_801AC4D0(void* selfv) {
+void Render__13CJinxedCameraFv(void* selfv) {
     char* self = (char*)selfv;
-    fn_801154F4(self);
+    Render__14CBlendedCameraFv(self);
     int v = *(int*)(self + 0x430);
     if (v == 0) {
         fn_80011B20(0, 0);

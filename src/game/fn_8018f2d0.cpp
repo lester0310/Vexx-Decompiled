@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8018f2d0
 // Address: 0x8018F2D0 - 0x8018F564 (size 0x294)
-// Symbol: fn_8018F2D0 (fn_8018F2D0)
+// Symbol: RenderMatrix__13CPlayerObjectCFR7matrix4 (RenderMatrix__13CPlayerObjectCFR7matrix4)
 
 struct matrix4 {
     float M[4][4];
@@ -43,7 +43,7 @@ static inline void scaleRows(matrix4* m, float x, const float* p, const float* q
 }
 
 extern "C" {
-    matrix4* fn_8018F2D0(void* self, matrix4* out) {
+    matrix4* RenderMatrix__13CPlayerObjectCFR7matrix4(void* self, matrix4* out) {
         matrix4 mat;
         *out = *RenderMatrix__6CActorCFR7matrix4(self, &mat);
 

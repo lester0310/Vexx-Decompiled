@@ -334,7 +334,7 @@ void Setup__6CActorFv(CActor*);
 CHistoryItem* FindHistoryItem__10CHistoriesCFPCcUs(const CHistories*, const char*, unsigned short);
 int FollowBehavior__13CJinxedCameraCFv(const CLevel*);
 int FindIndex__10CHotPointsCFPCc(const CHotPoints*, const char*);
-void fn_802518F0(void*, const char*, int);
+void SetActions__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_FPCQ268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_7CActioni(void*, const char*, int);
 void clear__Q25x_std6stringFv(CString*);
 void __as__Q25x_std6stringFPCc(CString*, const char*);
 CActorIterator FirstActorByName__10CActorTreeCFPCc(const CActorTree*, const char*, ...);
@@ -379,7 +379,7 @@ extern "C" void Setup__13CPlayerObjectFv(CPlayerObject* self) {
         self->m_carryPoint = FindIndex__10CHotPointsCFPCc(self->m_model->m_hotPoints, lbl_80279E3C);
     }
     if (!self->HasName()) {
-        fn_802518F0(&self->m_name, lbl_80279B6C, 11);
+        SetActions__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_FPCQ268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_7CActioni(&self->m_name, lbl_80279B6C, 11);
     }
     const char* entrance = self->m_level->m_entrance;
     clear__Q25x_std6stringFv(&self->m_entrance);

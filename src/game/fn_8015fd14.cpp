@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8015fd14
 // Address: 0x8015FD14 - 0x80160020 (size 0x30C)
-// Symbol: fn_8015FD14
+// Symbol: IsTrue__31CVexxSpecialCaseLinkConditionalCFR6CActorP6CActorP6CActor
 // PS2 counterpart (suggested):
 //   CVexxSpecialCaseLinkConditional::IsTrue(CActor&, CActor*, CActor*) const
 //
@@ -69,7 +69,7 @@ struct CSpecialCaseConditional {
 
 extern "C" bool CLinkConditional_IsTrue(const CSpecialCaseConditional* self, CActor* actor);
 
-extern "C" bool fn_8015FD14(const CSpecialCaseConditional* self, CActor* actor) {
+extern "C" bool IsTrue__31CVexxSpecialCaseLinkConditionalCFR6CActorP6CActorP6CActor(const CSpecialCaseConditional* self, CActor* actor) {
     bool result = CLinkConditional_IsTrue(self, actor);
     if (result) {
         float value;
@@ -109,7 +109,7 @@ extern "C" bool fn_8015FD14(const CSpecialCaseConditional* self, CActor* actor) 
     return result;
 }
 
-// Per-TU copy of a shared header string, then the 0.0f that fn_80160020 uses.
+// Per-TU copy of a shared header string, then the 0.0f that __ct__31CVexxSpecialCaseLinkConditionalFv uses.
 // Owning both ends this unit's .rodata on the 8-byte boundary its double needs.
 extern "C" {
 extern const char lbl_80275DDC[] = "Blocking on an async load for CRC=%x.\n";

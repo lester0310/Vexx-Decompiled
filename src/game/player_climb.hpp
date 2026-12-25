@@ -85,22 +85,22 @@ void fn_800D6328(ClimbingPlayer*, int bone);
 void fn_800D62F0(ClimbingPlayer*, int bone);
 void fn_80198F18(ClimbingPlayer*, Vec3);
 void fn_80198F9C(ClimbingPlayer*);
-int fn_80179684(ClimbingPlayer*);
+int AttemptCliffGrab__13CPlayerObjectFv(ClimbingPlayer*);
 int fn_801746A0(ClimbingPlayer*, Vec3 place, float distance);
 
 int fn_801EB9D8(CPlayerClimb*);
-Vec3 fn_801EBA34(CPlayerClimb*, int hand);
-int fn_801EBBF4(CPlayerClimb*, int hand);
-void fn_801EBC9C(CPlayerClimb*, Vec3& move);
-void fn_801EBF80(CPlayerClimb*, Vec3& move);
+Vec3 GetClimbingHandPosition__12CPlayerClimbF26ePlayerCurrentlyMovingHand(CPlayerClimb*, int hand);
+int IsClimbingHandStarted__12CPlayerClimbF26ePlayerCurrentlyMovingHand(CPlayerClimb*, int hand);
+void LimitArmsForClimbRight__12CPlayerClimbFR7vector3(CPlayerClimb*, Vec3& move);
+void LimitArmsForClimbUp__12CPlayerClimbFR7vector3(CPlayerClimb*, Vec3& move);
 void fn_801ED980(CPlayerClimb*, PlayerMode mode);
-void fn_801EDF88(CPlayerClimb*);
-void fn_801EE1A0(CPlayerClimb*);
-int fn_801EE2D0(CPlayerClimb*);
-int fn_801EE77C(CPlayerClimb*);
-void fn_801EE91C(CPlayerClimb*, Vec3& place);
-void fn_801EEC30(CPlayerClimb*);
-int fn_801EF5C4(CPlayerClimb*, Vec3& place, int hand);
+void UpdateArmTrackingStatus__12CPlayerClimbFv(CPlayerClimb*);
+void SetMonkeyBarClimbingMode__12CPlayerClimbFv(CPlayerClimb*);
+int DoClimbingLeap__12CPlayerClimbFv(CPlayerClimb*);
+int MoveActiveClimberProbe__12CPlayerClimbFv(CPlayerClimb*);
+void ConstrainArmReach__12CPlayerClimbFR7vector3(CPlayerClimb*, Vec3& place);
+void PositionPlayerBetweenClimberProbes__12CPlayerClimbFv(CPlayerClimb*);
+int GetRelativeHandPositionForAnim__12CPlayerClimbFR7vector326ePlayerCurrentlyMovingHand(CPlayerClimb*, Vec3& place, int hand);
 void sym_CPlayerClimb_SetupClimbers(CPlayerClimb*);
 }
 

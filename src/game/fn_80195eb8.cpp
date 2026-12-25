@@ -1,9 +1,9 @@
 // Vexx (GJXP51)
 extern "C" {
-void fn_8016A064(void*);
+void ReduceVelocity__13CPlayerObjectFf(void*);
 
 void fn_80195EB8(char* self) {
-    fn_8016A064(self);
+    ReduceVelocity__13CPlayerObjectFf(self);
     if (*(int*)(self + 0xa34) != 0) {
         char* vtable = *(char**)(self + 0x260);
         short offset = *(short*)(vtable + 0x260);

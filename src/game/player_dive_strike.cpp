@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - player_dive_strike
 // Address: 0x8018228C - 0x80182754 (size 0x4C8)
-// Symbol: fn_8018228C
+// Symbol: UpdateCameraTrackingPosition__13CPlayerObjectFf
 //
 // PS2 name: CPlayerObject::UpdateCameraTrackingPosition (high). The unit name is historical.
 // Built with -mps-float. Owns .rodata 0x8027BFF8-0x8027C014, so the float constants must stay literals.
@@ -102,7 +102,7 @@ CPlayerObject* fn_80197AB0(const CPlayerObject*);
 float fn_801980C4(const CPlayerObject*);
 float fn_80183A28(const CPlayerObject*);
 CActor* fn_80182754(const CPlayerObject*);           // the blended camera
-void fn_80182058(CPlayerObject*, float, float); // UpdateCameraTrackingYCoordinate
+void UpdateCameraTrackingYCoordinate__13CPlayerObjectFff(CPlayerObject*, float, float); // UpdateCameraTrackingYCoordinate
 vector3 LinearVector3Blend__FRC7vector3RC7vector3fi(const vector3& from, const vector3& to, float t, int steps); // LinearVector3Blend
 }
 
@@ -113,7 +113,7 @@ static inline float Min(float a, float b) { return a <= b ? a : b; }
 
 // Moves the point the camera tracks ahead of the player. The lead grows with speed and shrinks when the
 // player runs towards the camera.
-extern "C" void fn_8018228C(CPlayerObject* self, float dt) {
+extern "C" void UpdateCameraTrackingPosition__13CPlayerObjectFf(CPlayerObject* self, float dt) {
     if (fn_80197AB0(self) && __opP6CActor__Ct8safe_ptr1Z6CActor(&fn_80197AB0(self)->m_cameraTarget) != self) {
         self->m_trackingOffset.Clear();
     } else {
@@ -141,5 +141,5 @@ extern "C" void fn_8018228C(CPlayerObject* self, float dt) {
         offset.SetLength(amount * 2.0f);
         self->m_trackingOffset = LinearVector3Blend__FRC7vector3RC7vector3fi(self->m_trackingOffset, offset, 0.025f, (int)(dt / lbl_8026D6B8));
     }
-    fn_80182058(self, self->Velocity().y, dt);
+    UpdateCameraTrackingYCoordinate__13CPlayerObjectFff(self, self->Velocity().y, dt);
 }

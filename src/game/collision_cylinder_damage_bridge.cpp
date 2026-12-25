@@ -109,9 +109,9 @@ void __t8safe_ptr1Z6CActor(ActorPtr*);
 void destroyActorPtr(ActorPtr*, int) __asm__("_._t8safe_ptr1Z6CActor");
 void __dl__19CGameClassAllocatorPv(void*);
 void __ct__14CCollisionPartFQ214CCollisionPart8KindType(CollisionPart*, int kind);
-void fn_80122740(CollisionPart*, int flags);
+void __dt__14CCollisionPartFv(CollisionPart*, int flags);
 int FindCollisionFromRay__C16CCollisionOctreeR10CCollisionRC7vector3T2(Octree*, Collision*, const Vec3*, const Vec3*);
-int fn_8011F39C(Octree*, Collision*, const MovingSphere&);
+int FindCollisionFromSphere__16CCollisionOctreeCFR10CCollisionRC11CSphereCast(Octree*, Collision*, const MovingSphere&);
 void SetMaterial__C16CCollisionOctreeR10CCollision(Octree*, Collision*);
 float Radius__C16CCollisionOctree(Octree*);
 float SignedDistanceToBoundary__C16CCollisionOctreeRC7vector3(Octree*, const Vec3*);
@@ -180,7 +180,7 @@ void __dt__11CGroundInfoFv(GroundInfo* self, int flags) {
 extern const char lbl_8026E3C4[72] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp\0OS HALTED in DebugHalt()\n";
 
 // 0x80122DA0: is the point between a floor and a ceiling of the octree?
-bool fn_80122DA0(OctreePart* self, const Vec3& point) {
+bool ContainsPoint__20COctreeCollisionPartCFRC7vector3(OctreePart* self, const Vec3& point) {
     Octree* octree = self->octree;
     bool inside = false;
     const Vec3& low = octree->low;
@@ -210,9 +210,9 @@ OctreePart* __ct__20COctreeCollisionPartFPC16CCollisionOctree(OctreePart* self, 
     return self;
 }
 
-void fn_80122F88(OctreePart* self, int flags) {
+void __dt__20COctreeCollisionPartFv(OctreePart* self, int flags) {
     self->table = lbl_802B10F0;
-    fn_80122740(self, 0);
+    __dt__14CCollisionPartFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
@@ -223,7 +223,7 @@ int fn_80122FD8(OctreePart* self, Collision* collision, const Vec3* start, const
     if (radius == 0.0f) {
         hit = FindCollisionFromRay__C16CCollisionOctreeR10CCollisionRC7vector3T2(self->octree, collision, start, motion);
     } else {
-        hit = fn_8011F39C(self->octree, collision, MovingSphere(*start, radius, *motion));
+        hit = FindCollisionFromSphere__16CCollisionOctreeCFR10CCollisionRC11CSphereCast(self->octree, collision, MovingSphere(*start, radius, *motion));
     }
     if (hit && collision->material)
         SetMaterial__C16CCollisionOctreeR10CCollision(self->octree, collision);
@@ -238,12 +238,12 @@ float fn_801230C8(OctreePart* self, const Vec3* point) {
 
 void fn_801230EC(OctreePart* self, Color color) { Render__C16CCollisionOctreeG5color(self->octree, color); }
 
-bool fn_8012311C(OctreePart* self, const Vec3* point, float distance) {
+bool TestIntersectionWithSphere__20COctreeCollisionPartCFRC7vector3f(OctreePart* self, const Vec3* point, float distance) {
     return SignedDistanceToBoundary__C16CCollisionOctreeRC7vector3(self->octree, point) < distance;
 }
 
 // 0x80123158: nearest point of the octree within a distance
-bool fn_80123158(OctreePart* self, Vec3* nearest, const Vec3* point, float distance) {
+bool FindIntersectionWithSphere__20COctreeCollisionPartCFR7vector3RC7vector3f(OctreePart* self, Vec3* nearest, const Vec3* point, float distance) {
     bool found = false;
     float boundary = SignedDistanceToBoundary__C16CCollisionOctreeRC7vector3(self->octree, point);
     if (boundary < distance) {
@@ -271,7 +271,7 @@ static inline bool isMovingInto(const Vec3& start, const Vec3& motion, const Vec
 
 // 0x801231F8: CSphereCollisionPart::FindCollision, collide a moving sphere with this sphere.
 // The PS2 build has the second half as a function of its own, FinalizeRayCollisionWithSphere.
-int fn_801231F8(CollisionPart* self, Collision* collision, const Vec3* start, const Vec3* motion, float radius) {
+int FindCollision__20CSphereCollisionPartCFR10CCollisionRC7vector3RC7vector3f(CollisionPart* self, Collision* collision, const Vec3* start, const Vec3* motion, float radius) {
     SphereHit hitStorage;
     SphereHit& hit = hitStorage;
     Vec3 center(0.0f, 0.0f, 0.0f);
@@ -309,7 +309,7 @@ void fn_801233E4(SpherePart* self, const Vec3* radii) {
     reinterpret_cast<VirtualPart*>(self)->SetRadius();
 }
 
-float fn_80123434(SpherePart* self, const Vec3* point) {
+float SignedDistanceToBoundary__20CSphereCollisionPartCFRC7vector3(SpherePart* self, const Vec3* point) {
     float distance;
     if (self->isSphere)
         distance = x_sqrt__Ff(point->SquaredLength()) - self->radius;
@@ -318,7 +318,7 @@ float fn_80123434(SpherePart* self, const Vec3* point) {
     return distance;
 }
 
-bool fn_80123498(SpherePart* self, const Vec3* point) {
+bool ContainsPoint__20CSphereCollisionPartCFRC7vector3(SpherePart* self, const Vec3* point) {
     bool inside;
     if (self->isSphere) {
         inside = point->SquaredLength() <= self->radius * self->radius;
@@ -341,7 +341,7 @@ bool fn_80123578(SpherePart* self, const Vec3* point, float distance) {
 }
 
 // 0x801235B0: nearest point of the sphere within a distance
-bool fn_801235B0(SpherePart* self, Vec3* nearest, const Vec3* point, float distance) {
+bool FindIntersectionWithSphere__20CSphereCollisionPartCFR7vector3RC7vector3f(SpherePart* self, Vec3* nearest, const Vec3* point, float distance) {
     bool found = false;
     float squared = point->SquaredLength();
     float reach = distance + self->radius;

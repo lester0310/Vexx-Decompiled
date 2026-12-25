@@ -8,7 +8,7 @@ extern const float lbl_8027A0EC;
 extern float lbl_802A7A3C;
 
 void AddPhysics__6CActorFv(void* self);
-void fn_80196F8C(void* self, int flag, float a, float b);
+void SetStepping__13CPlayerObjectFiff(void* self, int flag, float a, float b);
 void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* out, const void* quat);
 float x_ModAngle2__Ff(float angle);
 void* fn_80182754(void* self);
@@ -24,7 +24,7 @@ void fn_8016C970(char* self) {
     v->z = zero;
     v->y = zero;
     v->x = zero;
-    fn_80196F8C(self, 1, a, a);
+    SetStepping__13CPlayerObjectFiff(self, 1, a, a);
 
     *(float*)(self + 0x59C) = zero;
 

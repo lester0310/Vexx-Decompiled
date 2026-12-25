@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_80197b68
 // Address: 0x80197B68 - 0x80197C18 (size 0xB0)
-// Symbol: fn_80197B68 (fn_80197B68)
+// Symbol: CameraTrackingPosition__13CPlayerObjectFv (CameraTrackingPosition__13CPlayerObjectFv)
 
 struct vector3 {
     float X, Y, Z;
@@ -13,7 +13,7 @@ struct vector3 {
 };
 
 extern "C" {
-vector3 fn_80197B68(char* player) {
+vector3 CameraTrackingPosition__13CPlayerObjectFv(char* player) {
     vector3 result = *(vector3*)(player + 2160);
     vector3* pos = (vector3*)(player + 72);
     void* phys = *(void**)(player + 324);

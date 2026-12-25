@@ -3,7 +3,7 @@ extern "C" {
 void* fn_801ACA04(void*);
 void fn_802152B8(void*, float, float, float, float);
 
-void fn_801AC5A0(void* self, float f1, float f2, float f3, float f4) {
+void SetFollowRadii__13CJinxedCameraFffff(void* self, float f1, float f2, float f3, float f4) {
     float stack_pad[8];
     (void)stack_pad;
     if (fn_801ACA04(self) != 0) {

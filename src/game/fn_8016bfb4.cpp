@@ -18,15 +18,15 @@ extern const float lbl_8027A0B0; // 0.0174533f
 extern const float lbl_8027A0B4; // 3.0f
 
 void fn_8017A820(void*, int);
-void fn_8016A638(void*);
+void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void*);
 void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
 float x_ModAngle2__Ff(float);
 void SetRotations__6CActorFRC7radian3(void*, const radian3&);
 void fn_8016A2E8(void*, int, void*);
-float fn_8016A064(void*, float);
+float ReduceVelocity__13CPlayerObjectFf(void*, float);
 float fn_8016B604(void*);
 float fn_8017F8D8(void*);
-void fn_80169CA0(void*, float, float);
+void AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(void*, float, float);
 int fn_801970A8(void*);
 
 static inline void applyTurn(char* self, float turnStep) {
@@ -80,7 +80,7 @@ void fn_8016BFB4(char* self, float dt) {
         return;
     }
 
-    fn_8016A638(self);
+    CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(self);
     if (*(float*)(self + 1436) > lbl_8027A0AC) {
         typedef void (*Virt)(void*, int);
         char* vtbl = *(char**)(self + 608);
@@ -93,12 +93,12 @@ void fn_8016BFB4(char* self, float dt) {
     float turnStep = *(float*)(self + 676) * lbl_8027A0B0 * dt;
     applyTurn(self, turnStep);
     fn_8016A2E8(self, 1, self + 2368);
-    float motion = fn_8016A064(self, dt);
+    float motion = ReduceVelocity__13CPlayerObjectFf(self, dt);
     float speed = fn_8016B604(self);
     *(float*)(self + 2120) = speed;
     float rate = fn_8017F8D8(self);
     *(float*)(self + 2120) = *(float*)(self + 2120) * rate;
-    fn_80169CA0(self, dt, motion);
+    AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(self, dt, motion);
 
     if (*(float*)(self + 2120) == lbl_8027A0A4 && *(float*)(self + 1428) > lbl_8027A0B4) {
         typedef void (*Virt)(void*, int);

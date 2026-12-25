@@ -6,7 +6,7 @@ extern "C" {
 void* fn_801ACA04(void*);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(void*);
 vector3 BuildAngles__15CSchizoRotationFRC10quaternion(const void* quat);
-void fn_80215458(void*, int, float);
+void SetDesiredYaw__25CFreeFollowCameraBehaviorFfUi(void*, int, float);
 
 static inline vector3 GetRotations(const char* actor) {
     if (*(const int*)(actor + 0xF4) != 0)
@@ -27,6 +27,6 @@ void fn_801AC39C(char* self) {
 
     void* obj = fn_801ACA04(self);
     char* actor = (char*)__opP6CActor__Ct8safe_ptr1Z6CActor(self + 0x6F8);
-    fn_80215458(obj, 1, GetRotations(actor).y);
+    SetDesiredYaw__25CFreeFollowCameraBehaviorFfUi(obj, 1, GetRotations(actor).y);
 }
 }

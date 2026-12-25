@@ -18,7 +18,7 @@ struct Obj {
     float fallback; // 0x7B8
 };
 
-float fn_801976A0(const Obj* self, float t) {
+float GetLiftActorRotationForTime__13CPlayerObjectFf(const Obj* self, float t) {
     FrameLocals locals;
     locals.intpart = lbl_8027CEB8;
     double dprod = (double)(t * lbl_8027CEC0);

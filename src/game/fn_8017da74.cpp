@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - fn_8017da74
 // Address: 0x8017DA74 - 0x8017DF58 (size 0x4E4)
-// Symbol: fn_8017DA74
+// Symbol: HandleWallCollision__13CPlayerObjectFRC10CCollisionR6CActor
 //
 // Built with -mps-float. Owns .rodata 0x8027A710-0x8027A720, so the float constants must stay literals.
 // Member names are descriptive.
@@ -93,14 +93,14 @@ void SetRotations__6CActorFRC7radian3(CActor*, const vector3&);
 void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
 bool InGroundWalkingMode__13CPlayerObjectCFv(const CPlayerObject*);
 bool fn_80175754(CPlayerObject*, CActor*, CCollision&, float);
-bool fn_8017CC58(CPlayerObject*, CCollision&, CActor*);
+bool ShouldGrabWall__13CPlayerObjectCFRC10CCollisionRC6CActor(CPlayerObject*, CCollision&, CActor*);
 void fn_8017C76C(CPlayerObject*, CCollision&);
-void fn_80197A34(CPlayerObject*);
+void ZeroPitchAndRoll__13CPlayerObjectFv(CPlayerObject*);
 void fn_80197548(CPlayerObject*, float);
-bool fn_8017D67C(CPlayerObject*, CCollision&, CActor*);
-bool fn_8017D990(CPlayerObject*, CCollision&, CActor*);
+bool ShouldDoWallKnockback__13CPlayerObjectCFRC10CCollisionRC6CActor(CPlayerObject*, CCollision&, CActor*);
+bool ShouldBeginPushing__13CPlayerObjectCFRC10CCollisionRC6CActor(CPlayerObject*, CCollision&, CActor*);
 void fn_80179970(CPlayerObject*, CCollision&, CActor*);
-bool fn_8017D100(CPlayerObject*, CCollision&, CActor*);
+bool ShouldGoToWallSneak__13CPlayerObjectCFR10CCollisionRC6CActor(CPlayerObject*, CCollision&, CActor*);
 void fn_8017D548(CPlayerObject*, CCollision&);
 }
 
@@ -187,7 +187,7 @@ static inline const CModeInfo* FindModeInfo(int mode) {
 
 // Reacts to a collision: grabs, bounces off a surface hit head-on while in modes 33 to 35, or starts one
 // of the wall moves when walking. Returns whether the collision was handled.
-extern "C" bool fn_8017DA74(CPlayerObject* self, CCollision& collision, CActor* other) {
+extern "C" bool HandleWallCollision__13CPlayerObjectFRC10CCollisionR6CActor(CPlayerObject* self, CCollision& collision, CActor* other) {
     bool handled = false;
     if (collision.m_hasSurface) {
         self->m_surface = collision.m_surface;
@@ -197,7 +197,7 @@ extern "C" bool fn_8017DA74(CPlayerObject* self, CCollision& collision, CActor* 
     if (HasAnyModeFlags__6CActorCFi(self, 0x4000000) && collision.m_actor->IsCharacter() && fn_80175754(self, other, collision, 1.0f)) {
         return true;
     }
-    if (HasAnyModeFlags__6CActorCFi(self, 0x2000000) && fn_8017CC58(self, collision, other)) {
+    if (HasAnyModeFlags__6CActorCFi(self, 0x2000000) && ShouldGrabWall__13CPlayerObjectCFRC10CCollisionRC6CActor(self, collision, other)) {
         fn_8017C76C(self, collision);
         return true;
     }
@@ -216,7 +216,7 @@ extern "C" bool fn_8017DA74(CPlayerObject* self, CCollision& collision, CActor* 
             rotations.y += 3.1415927f;
             SetRotations__6CActorFRC7radian3(self, rotations);
             if (climbable) {
-                fn_80197A34(self);
+                ZeroPitchAndRoll__13CPlayerObjectFv(self);
                 self->Physics().m_velocity.Negate();
                 self->Physics().m_velocity.SetLength(5.0f);
                 self->SetMode(129);
@@ -232,16 +232,16 @@ extern "C" bool fn_8017DA74(CPlayerObject* self, CCollision& collision, CActor* 
     }
     default:
         if (InGroundWalkingMode__13CPlayerObjectCFv(self)) {
-            if (fn_8017D67C(self, collision, other)) {
+            if (ShouldDoWallKnockback__13CPlayerObjectCFRC10CCollisionRC6CActor(self, collision, other)) {
                 self->SetMode(96);
                 handled = true;
-            } else if (fn_8017D990(self, collision, other)) {
+            } else if (ShouldBeginPushing__13CPlayerObjectCFRC10CCollisionRC6CActor(self, collision, other)) {
                 fn_80179970(self, collision, other);
                 SetPosition__6CActorFRC7vector3(self, self->m_ledgePosition);
                 handled = true;
             } else {
                 CCollision wall = collision;
-                if (fn_8017D100(self, wall, other)) {
+                if (ShouldGoToWallSneak__13CPlayerObjectCFR10CCollisionRC6CActor(self, wall, other)) {
                     fn_8017D548(self, wall);
                     handled = true;
                 }

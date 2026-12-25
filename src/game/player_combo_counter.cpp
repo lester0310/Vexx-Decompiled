@@ -7,7 +7,7 @@ extern const float lbl_8027BFCC;
 extern const float lbl_8027BFD0;
 extern const float lbl_8027BFD4;
 
-float fn_80181F74(char* self, float value) {
+float DesiredLookAtYCoordinateOffset__13CPlayerObjectCFf(char* self, float value) {
     const float* base = &lbl_8027BFC4;
     float delta;
     float fraction = lbl_8027BFBC;

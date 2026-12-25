@@ -88,7 +88,7 @@ extern "C" CCollisionPart* CCollisionPart_ct(CCollisionPart* self, CCollisionPar
 
 // CCollisionPart::~CCollisionPart() deleting destructor (vtable slot 1);
 // gcc 2.95 passes the in-charge flag in r4, bit 0 = delete.
-extern "C" void fn_80122740(CCollisionPart* self, int flags)
+extern "C" void __dt__14CCollisionPartFv(CCollisionPart* self, int flags)
 {
     self->CCollisionPart::~CCollisionPart();
     if ((flags & 1) != 0)

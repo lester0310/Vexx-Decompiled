@@ -26,14 +26,14 @@ struct matrix4 {
 };
 
 extern "C" {
-void fn_8016A064(void*);
+void ReduceVelocity__13CPlayerObjectFf(void*);
 vector3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion*);
 int FollowBehavior__13CJinxedCameraCFv(void*);
 vector3 fn_8017F180(void*, float);
 vector3 WorldPosition__6CActorCFRC7vector3(void*, const vector3&);
 vector3 LinearVector3Blend__FRC7vector3RC7vector3fi(void*, const vector3&, float, int);
 void SetPosition__6CActorFRC7vector3(void*, const vector3&);
-float fn_801976A0(void*, float);
+float GetLiftActorRotationForTime__13CPlayerObjectFf(void*, float);
 float x_ModAngle2__Ff(float);
 void SetRotations__6CActorFRC7radian3(void*, const vector3&);
 void GetHotPoint__6CActorCFiR7matrix4(void*, int, matrix4*);
@@ -59,7 +59,7 @@ static inline void Zero(vector3& v) {
 }
 
 extern "C" void fn_80171CB0(char* self, float dt) {
-    fn_8016A064(self);
+    ReduceVelocity__13CPlayerObjectFf(self);
 
     float speed = Speed(self);
     vector3 angles = Rotations(*(char**)(self + 3376));
@@ -71,7 +71,7 @@ extern "C" void fn_80171CB0(char* self, float dt) {
             vector3 target = fn_8017F180(self, Speed(self)) + offset;
             vector3 pos = LinearVector3Blend__FRC7vector3RC7vector3fi(*(char**)(self + 3376) + 72, WorldPosition__6CActorCFRC7vector3(self, target), 0.3f, 1);
             SetPosition__6CActorFRC7vector3(*(void**)(self + 3376), pos);
-            angles.x = fn_801976A0(self, Speed(self)) - speed * -0.20943951606750488f;
+            angles.x = GetLiftActorRotationForTime__13CPlayerObjectFf(self, Speed(self)) - speed * -0.20943951606750488f;
         }
     }
 

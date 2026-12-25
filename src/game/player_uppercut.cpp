@@ -86,7 +86,7 @@ extern const float lbl_8026D6B8; // length of one tick
 void fn_80117414(float* value, int ticks, float current, float target, float rate);
 int HasAnyModeFlags__6CActorCFi(const CActor*, int);
 void AddFollowAdditionalMovement(CJinxedCamera*, const vector3&);
-float fn_80181F74(const CPlayerObject*, float); // desired look-at height
+float DesiredLookAtYCoordinateOffset__13CPlayerObjectCFf(const CPlayerObject*, float); // desired look-at height
 CJinxedCamera* fn_80182754(CPlayerObject*);     // blended camera
 CJinxedCamera* fn_80197AB0(CPlayerObject*);     // game camera
 int fn_801ACA94(CJinxedCamera*);
@@ -94,7 +94,7 @@ float fn_80183A28(const CPlayerObject*);
 float fn_801980C4(const CPlayerObject*);
 int fn_80196A84(const CPlayerObject*);
 float fn_8017F8D8(const CPlayerObject*); // current rate of deceleration
-void fn_8018228C(CPlayerObject*, float); // update the tracking position
+void UpdateCameraTrackingPosition__13CPlayerObjectFf(CPlayerObject*, float); // update the tracking position
 void fn_801AC6D0(CJinxedCamera*, float);
 }
 
@@ -112,8 +112,8 @@ extern const float lbl_8027BFF0; // 5.0f
 extern const float lbl_8027BFF4; // 0.2f
 }
 
-extern "C" void fn_80182058(CPlayerObject* self, float desired, float elapsed) {
-    float target = fn_80181F74(self, desired);
+extern "C" void UpdateCameraTrackingYCoordinate__13CPlayerObjectFff(CPlayerObject* self, float desired, float elapsed) {
+    float target = DesiredLookAtYCoordinateOffset__13CPlayerObjectCFf(self, desired);
     float rate = lbl_8027BFD8;
     if (self->ActionType() == 56) {
         rate = lbl_8027BFDC;

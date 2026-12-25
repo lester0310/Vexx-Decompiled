@@ -7,15 +7,15 @@ extern "C" {
 extern const float lbl_8027A340; // 0.0174533f (deg2rad)
 extern const float lbl_8027A344; // 1.0f
 
-void fn_8016A638(void* self);
+void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void* self);
 void fn_801934FC(void* self, float angle);
 void fn_8016A2E8(void* self, int a, void* b);
-float fn_8016A064(void* self, float dt);
+float ReduceVelocity__13CPlayerObjectFf(void* self, float dt);
 float fn_8016B604(void* self);
 float fn_8017F8D8(void* self);
-void fn_80169CA0(void* self, float dt, float arg);
+void AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(void* self, float dt, float arg);
 void fn_8017A820(void* self, int flag);
-void fn_8017E384(void* self);
+void SetCarriedActorPositionRotation__13CPlayerObjectFv(void* self);
 
 void fn_80172190(char* self, float dt) {
     typedef void (*VFn)(void*, int);
@@ -26,13 +26,13 @@ void fn_80172190(char* self, float dt) {
         return;
     }
 
-    fn_8016A638(self);
+    CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(self);
     fn_801934FC(self, (*(float*)(self + 0x2A4) * lbl_8027A340) * dt);
     fn_8016A2E8(self, 0, self + 0x940);
-    float f31 = fn_8016A064(self, dt);
+    float f31 = ReduceVelocity__13CPlayerObjectFf(self, dt);
     *(float*)(self + 0x848) = fn_8016B604(self);
     *(float*)(self + 0x848) *= fn_8017F8D8(self);
-    fn_80169CA0(self, dt, f31);
+    AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(self, dt, f31);
 
     if (*(int*)(self + 0x84C) == 0) {
         fn_8017A820(self, 0);
@@ -50,6 +50,6 @@ void fn_80172190(char* self, float dt) {
     float ratio = (speed - minSpeed) / (*(float*)(self + 0x45C) - minSpeed);
     float mult = (ratio <= lbl_8027A344) ? ratio : lbl_8027A344;
     ((CActor*)self)->SetAnimationMultiplier(mult, 1);
-    fn_8017E384(self);
+    SetCarriedActorPositionRotation__13CPlayerObjectFv(self);
 }
 }

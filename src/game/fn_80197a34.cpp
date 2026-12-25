@@ -6,7 +6,7 @@ void SetRotations__6CActorFRC7radian3(void*, const void*);
 
 struct Vec3 { int x, y, z; };
 
-void fn_80197A34(char* self) {
+void ZeroPitchAndRoll__13CPlayerObjectFv(char* self) {
     Vec3 q;
     if (*(int*)(self + 0xf4) != 0) {
         BuildAngles__15CSchizoRotationFRC10quaternion(&q, self + 0xf8);

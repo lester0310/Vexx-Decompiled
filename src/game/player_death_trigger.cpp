@@ -6,7 +6,7 @@ extern const float lbl_8027C2B8;
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
     void* level, void* collision, void* actor, int mask, const void* origin,
     const void* direction, float radius);
-int fn_80199054(void* actor, void* collision);
+int IsCollisionClimbable__13CPlayerObjectCFRC10CCollision(void* actor, void* collision);
 }
 
 struct CCollision {
@@ -42,7 +42,7 @@ extern "C" bool fn_80188234(char* player, float f) {
     if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
             level, col, player, 3, &origin, pd, *radius)
         && col->blocking)
-        return fn_80199054(player, col) == 0;
+        return IsCollisionClimbable__13CPlayerObjectCFRC10CCollision(player, col) == 0;
 
     return false;
 }

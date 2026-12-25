@@ -11,7 +11,7 @@ int Parse__10CSoundInfoPv(void*, void*);
 }
 
 extern "C" {
-int fn_80163548(void* self, void* parser) {
+int ParseProperty__23CVexxCountdownLinkEventFR15CTextFileParser(void* self, void* parser) {
     char* p = (char*)self;
     int ret = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802765FC) != 0) {

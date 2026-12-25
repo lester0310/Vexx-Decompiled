@@ -21,7 +21,7 @@ struct Vec3 {
 extern "C" {
 void ForwardInWorld__6CActorCFv(Vec3* out, const void* actor);
 void AddPhysics__6CActorFv(void* actor);
-void fn_80182870(void* actor);
+void HandleKnocked__13CPlayerObjectFv(void* actor);
 
 void fn_8019DE8C(char* self, char* target, void* a3, int mode) {
     Vec3 fwd;
@@ -50,6 +50,6 @@ void fn_8019DE8C(char* self, char* target, void* a3, int mode) {
     char* phys = *(char**)(target + 276);
     *(Vec3*)(phys + 28) = fwd;
 
-    fn_80182870(target);
+    HandleKnocked__13CPlayerObjectFv(target);
 }
 }

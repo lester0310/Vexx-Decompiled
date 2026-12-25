@@ -10,8 +10,8 @@ extern const float lbl_8027C2F4; // pi
 extern const float lbl_802A7AA8; // -3.7f
 
 void AddPhysics__6CActorFv(void* self);
-int fn_8018F064(void* self);
-int fn_80179684(void* self);
+int CheckForDropFromWall__13CPlayerObjectFv(void* self);
+int AttemptCliffGrab__13CPlayerObjectFv(void* self);
 void fn_8017A820(void* self, int flag);
 int fn_801892EC(void* self);
 int fn_80188234(void* self, float arg);
@@ -31,10 +31,10 @@ void fn_80188AF4(char* self) {
     *(Vec3*)(*(char**)(self + 0x114) + 0x1C) = *v;
     *(float*)(self + 0x894) = lbl_8027C2EC;
 
-    if (fn_8018F064(self) == 0) {
+    if (CheckForDropFromWall__13CPlayerObjectFv(self) == 0) {
         if (*(float*)(self + 0x5A8) < lbl_8027C2F0) {
             *(float*)(self + 0x894) = zero;
-            if (fn_80179684(self) == 0) {
+            if (AttemptCliffGrab__13CPlayerObjectFv(self) == 0) {
                 *(float*)(self + 0x284) = zero;
                 fn_8017A820(self, 1);
             }

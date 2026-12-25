@@ -7,16 +7,16 @@ namespace x_std
 }
 
 extern "C" {
-bool fn_8011E05C(const COneWayOctree<CCollisionOctreeNode>* pNode, const vector3& start, const vector3& end);
-bool fn_80120284(const CollisionOctree::CFace* pFace, CCollision* pCollision, const vector3& start, const vector3& end);
+bool TouchesRay__20CCollisionOctreeNodeCFRC7vector3RC7vector3(const COneWayOctree<CCollisionOctreeNode>* pNode, const vector3& start, const vector3& end);
+bool FindCollisionWithRay__Q215CollisionOctree5CFaceCFR10CCollisionRC7vector3RC7vector3(const CollisionOctree::CFace* pFace, CCollision* pCollision, const vector3& start, const vector3& end);
 float fn_802256B8(const CCollision* pCollision);
-bool fn_8011DAD4(const COneWayOctree<CCollisionOctreeNode>* pNode, const CSphereCast& sphereCast);
-bool fn_8011DF38(const COneWayOctree<CCollisionOctreeNode>* pNode, CCollision* pCollision, const CSphereCast& sphereCast);
-bool fn_8011FD18(CCollision& collision,
+bool MightTouchMovingSphere__20CCollisionOctreeNodeCFRC11CSphereCast(const COneWayOctree<CCollisionOctreeNode>* pNode, const CSphereCast& sphereCast);
+bool FindCollisionFromSphere__20CCollisionOctreeNodeCFR10CCollisionRC11CSphereCast(const COneWayOctree<CCollisionOctreeNode>* pNode, CCollision* pCollision, const CSphereCast& sphereCast);
+bool FindCollisionFromSphere__16CCollisionOctreeFR10CCollisionPC37COneWayOctree_20CCollisionOctreeNode_RC11CSphereCastRCQ212Intersection4CBox(CCollision& collision,
                  const COneWayOctree<CCollisionOctreeNode>* pNode,
                  const CSphereCast& sphereCast,
                  const Intersection::CBox& box);
-bool fn_8011FEEC(CCollision& collision,
+bool FindCachedCollisionFromSphere__16CCollisionOctreeFR10CCollisionRC11CSphereCastRC26CCollisionOctreeCachedInfo(CCollision& collision,
                  const CSphereCast& sphereCast,
                  const CCollisionOctreeCachedInfo& cachedInfo);
 }
@@ -167,7 +167,7 @@ bool CCollisionOctree::FindCollisionWithRay(CCollision& collision,
     CCollision* r_collision = &collision;
     bool bHit = false;
 
-    if (fn_8011E05C(pNode_r30, r_start, r_end))
+    if (TouchesRay__20CCollisionOctreeNodeCFRC7vector3RC7vector3(pNode_r30, r_start, r_end))
     {
         bool bHasChildren = (s32)pNode_r30->m_Value.m_Flags > 0;
         if (bHasChildren)
@@ -205,7 +205,7 @@ bool CCollisionOctree::FindCollisionWithRay(CCollision& collision,
             bool leafHit = false;
             for (s32 i = 0; i < (s32)pNode_r30->m_Value.m_FaceCount; i++)
             {
-                if (fn_80120284(faceList[i], &localCol, r_start, r_end))
+                if (FindCollisionWithRay__Q215CollisionOctree5CFaceCFR10CCollisionRC7vector3RC7vector3(faceList[i], &localCol, r_start, r_end))
                 {
                     if (leafHit)
                     {
@@ -228,7 +228,7 @@ bHit = leafHit;
 }
 
 
-extern "C" bool fn_8011FD18(CCollision& collision,
+extern "C" bool FindCollisionFromSphere__16CCollisionOctreeFR10CCollisionPC37COneWayOctree_20CCollisionOctreeNode_RC11CSphereCastRCQ212Intersection4CBox(CCollision& collision,
                             const COneWayOctree<CCollisionOctreeNode>* pNode,
                             const CSphereCast& sphereCast,
                             const Intersection::CBox& box)
@@ -250,7 +250,7 @@ extern "C" bool fn_8011FD18(CCollision& collision,
 
     if (bTouch)
     {
-        if (fn_8011DAD4(pNode, sphereCast))
+        if (MightTouchMovingSphere__20CCollisionOctreeNodeCFRC11CSphereCast(pNode, sphereCast))
         {
             bool bHasChildren = (s32)pNode->m_Value.m_Flags > 0;
             if (bHasChildren)
@@ -263,7 +263,7 @@ extern "C" bool fn_8011FD18(CCollision& collision,
                     const COneWayOctree<CCollisionOctreeNode>* child = *childPtr++;
                     if (child != 0)
                     {
-                        if (fn_8011FD18(localCol, child, sphereCast, box))
+                        if (FindCollisionFromSphere__16CCollisionOctreeFR10CCollisionPC37COneWayOctree_20CCollisionOctreeNode_RC11CSphereCastRCQ212Intersection4CBox(localCol, child, sphereCast, box))
                         {
                             bHit = true;
                             const CCollision* pBest = &localCol;
@@ -281,7 +281,7 @@ extern "C" bool fn_8011FD18(CCollision& collision,
             }
             else
             {
-                bHit = fn_8011DF38(pNode, &collision, sphereCast);
+                bHit = FindCollisionFromSphere__20CCollisionOctreeNodeCFR10CCollisionRC11CSphereCast(pNode, &collision, sphereCast);
             }
         }
     }
@@ -289,7 +289,7 @@ extern "C" bool fn_8011FD18(CCollision& collision,
     return bHit;
 }
 
-extern "C" bool fn_8011FEEC(CCollision& collision,
+extern "C" bool FindCachedCollisionFromSphere__16CCollisionOctreeFR10CCollisionRC11CSphereCastRC26CCollisionOctreeCachedInfo(CCollision& collision,
                             const CSphereCast& sphereCast,
                             const CCollisionOctreeCachedInfo& cachedInfo)
 {
@@ -303,9 +303,9 @@ extern "C" bool fn_8011FEEC(CCollision& collision,
         do
         {
             const COneWayOctree<CCollisionOctreeNode>* pNode = *pCur;
-            if (fn_8011DAD4(pNode, sphereCast))
+            if (MightTouchMovingSphere__20CCollisionOctreeNodeCFRC11CSphereCast(pNode, sphereCast))
             {
-                if (fn_8011DF38(pNode, &localCol, sphereCast))
+                if (FindCollisionFromSphere__20CCollisionOctreeNodeCFR10CCollisionRC11CSphereCast(pNode, &localCol, sphereCast))
                 {
                     bHit = true;
                     const CCollision* pBest = &localCol;
@@ -351,7 +351,7 @@ float CCollisionOctree::Radius() const
     return x_sqrt(maxDistSq);
 }
 
-extern "C" void fn_8012015C(CCollisionOctreeCachedInfo& cachedInfo,
+extern "C" void ListNodesTouchingBox__16CCollisionOctreeFR26CCollisionOctreeCachedInfoPC37COneWayOctree_20CCollisionOctreeNode_(CCollisionOctreeCachedInfo& cachedInfo,
                             const COneWayOctree<CCollisionOctreeNode>* pNode)
 {
     const Intersection::CBox& box = cachedInfo.m_Box;
@@ -382,7 +382,7 @@ extern "C" void fn_8012015C(CCollisionOctreeCachedInfo& cachedInfo,
             const COneWayOctree<CCollisionOctreeNode>* child = *childPtr++;
             if (child != 0)
             {
-                fn_8012015C(cachedInfo, child);
+                ListNodesTouchingBox__16CCollisionOctreeFR26CCollisionOctreeCachedInfoPC37COneWayOctree_20CCollisionOctreeNode_(cachedInfo, child);
             }
             if (++i, cachedInfo.m_Cur >= cachedInfo.m_End)
                 return;

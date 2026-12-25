@@ -27,7 +27,7 @@ extern const float lbl_8027A66C;
 extern const float lbl_8027A670;
 float x_sqrt__Ff(float x);
 
-void fn_8017AD40(char* self, const char* col) {
+void HandleFeetHangingOverEdge__13CPlayerObjectFRC10CCollision(char* self, const char* col) {
     int mode = 0;
     int* pMode = *(int**)(self + 0x144);
     if (pMode != 0)

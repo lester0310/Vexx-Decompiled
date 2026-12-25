@@ -4,7 +4,7 @@
 
 extern "C" {
 void Update__6CActorFf(void* self, float dt);
-int fn_8017FF0C(void* a, void* b);
+int AttemptToHandleButtonPress__13CPlayerObjectFi(void* a, void* b);
 void fn_8019B8A0(void* self, void* arg);
 void fn_80251C3C(void* list);
 
@@ -49,7 +49,7 @@ void fn_8019A564(void* self, float dt) {
     if (active) {
         void* actor = *(void**)(p + 0x268);
         if (*(int*)(entry + 0xC) == 0) {
-            if (fn_8017FF0C(actor, *(void**)entry) != 0) {
+            if (AttemptToHandleButtonPress__13CPlayerObjectFi(actor, *(void**)entry) != 0) {
                 *(int*)(*(char**)(list + 4) + 0xC) = 1;
             }
         }

@@ -10,7 +10,7 @@ static inline bool HasPtr(const void* p) {
     return p != 0;
 }
 
-void fn_80176224(char* self, void* unused, const char* arg2) {
+void HandleKnockedBackSphereCollision__13CPlayerObjectFR6CActorR10CCollisionR18CCollisionResponse(char* self, void* unused, const char* arg2) {
     (void)unused;
     Vec3 pos = *(const Vec3*)(arg2 + 0x24);
     int canTransition = 0;

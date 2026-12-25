@@ -49,7 +49,7 @@ extern const int lbl_80258A38[24];
 extern vector3 lbl_802E79C0[24];
 extern int lbl_802E7AE0;
 void* fn_8003C3E8(void*,int,int,...);
-xbool fn_80136078(vector3*,int&,const vector3*,int,float,float,float,float);
+xbool PolyInView__4viewFP7vector3iR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3Rf(vector3*,int&,const vector3*,int,float,float,float,float);
 }
 inline void* operator new[](__SIZE_TYPE__,vector3* where) { return where; }
 static inline void ViewOrientedFrustum(view* self,float& sx,float& sy) {
@@ -79,22 +79,22 @@ static inline xbool ViewOrientedPoly(vector3* pVert, s32 NVerts,
 
     DstV1 = DstV0 + NVerts * 3;
 
-    fn_80136078(DstV0, NVerts, pVert, NVerts, NearN.X, NearN.Y, NearN.Z, NearD);
+    PolyInView__4viewFP7vector3iR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3Rf(DstV0, NVerts, pVert, NVerts, NearN.X, NearN.Y, NearN.Z, NearD);
     if (NVerts == 0) return FALSE;
 
-    fn_80136078(DstV1, NVerts, DstV0, NVerts, LftN.X, LftN.Y, LftN.Z, LftD);
+    PolyInView__4viewFP7vector3iR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3Rf(DstV1, NVerts, DstV0, NVerts, LftN.X, LftN.Y, LftN.Z, LftD);
     if (NVerts == 0) return FALSE;
 
-    fn_80136078(DstV0, NVerts, DstV1, NVerts, BotN.X, BotN.Y, BotN.Z, BotD);
+    PolyInView__4viewFP7vector3iR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3Rf(DstV0, NVerts, DstV1, NVerts, BotN.X, BotN.Y, BotN.Z, BotD);
     if (NVerts == 0) return FALSE;
 
-    fn_80136078(DstV1, NVerts, DstV0, NVerts, RgtN.X, RgtN.Y, RgtN.Z, RgtD);
+    PolyInView__4viewFP7vector3iR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3Rf(DstV1, NVerts, DstV0, NVerts, RgtN.X, RgtN.Y, RgtN.Z, RgtD);
     if (NVerts == 0) return FALSE;
 
-    fn_80136078(DstV0, NVerts, DstV1, NVerts, TopN.X, TopN.Y, TopN.Z, TopD);
+    PolyInView__4viewFP7vector3iR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3Rf(DstV0, NVerts, DstV1, NVerts, TopN.X, TopN.Y, TopN.Z, TopD);
     if (NVerts == 0) return FALSE;
 
-    fn_80136078(DstV1, NVerts, DstV0, NVerts, FarN.X, FarN.Y, FarN.Z, FarD);
+    PolyInView__4viewFP7vector3iR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3Rf(DstV1, NVerts, DstV0, NVerts, FarN.X, FarN.Y, FarN.Z, FarD);
     if (NVerts == 0) return FALSE;
 
     return TRUE;

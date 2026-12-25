@@ -4,10 +4,10 @@ extern "C" {
 extern const float lbl_802A7A3C;
 extern const float lbl_8027CCEC;
 extern const float lbl_8027CCF0;
-void fn_80196F8C(void* self, int enabled, float first, float second);
+void SetStepping__13CPlayerObjectFiff(void* self, int enabled, float first, float second);
 int fn_800D5944(void* self, int animation);
 void fn_801981A4(void* self);
-void fn_80197A34(void* self);
+void ZeroPitchAndRoll__13CPlayerObjectFv(void* self);
 
 struct State {
     char unknown0[2616];
@@ -19,8 +19,8 @@ struct State {
     float unknown2808;
 };
 
-void fn_80193748(State* self) {
-    fn_80196F8C(self, 1, lbl_802A7A3C, lbl_802A7A3C);
+void IdleSetup__13CPlayerObjectFR6CActor(State* self) {
+    SetStepping__13CPlayerObjectFiff(self, 1, lbl_802A7A3C, lbl_802A7A3C);
     self->unknown2808 = lbl_8027CCEC;
     if (self->current) {
         fn_800D5944(self, self->current);
@@ -30,6 +30,6 @@ void fn_80193748(State* self) {
     fn_801981A4(self);
     self->unknown2624 = 0;
     self->unknown2628 = lbl_8027CCF0;
-    fn_80197A34(self);
+    ZeroPitchAndRoll__13CPlayerObjectFv(self);
 }
 }

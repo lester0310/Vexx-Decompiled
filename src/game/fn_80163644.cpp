@@ -10,7 +10,7 @@ struct Base {
     int a;
 };
 
-void* fn_80163644(Base* self) {
+void* __ct__24CVexxConstraintLinkEventFv(Base* self) {
     __ct__10CLinkEventFv(self);
     self->b = 0;
     self->vtable = &lbl_802B3D10;

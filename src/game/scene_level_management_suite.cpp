@@ -457,8 +457,8 @@ void fn_800E7A60(Portals*, Camera*);
 void CMaterialManager_DeferredPreRender(MaterialManager*);
 void CVisibility_DrawPVSStats(Visibility*);
 void fn_80005388(const View*);
-void fn_800D8D38(ActorGrid*, QuickVector<CActor*>&, const Box&, int kinds);
-void fn_800D8D98(ActorGrid*, QuickVector<Region*>*, const Vector3&, int kinds);
+void ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(ActorGrid*, QuickVector<CActor*>&, const Box&, int kinds);
+void ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RC7vector3i(ActorGrid*, QuickVector<Region*>*, const Vector3&, int kinds);
 void fn_800D8F80(ActorGrid*, QuickVector<CActor*>* normal, QuickVector<CActor*>* special, const Vector3&);
 void fn_800D8FE0(ActorGrid*, QuickVector<CActor*>* normal, QuickVector<CActor*>* special, const Vector3&);
 void ListOverlayActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_(ActorGrid*, QuickVector<CActor*>*);
@@ -475,7 +475,7 @@ void SetSourceAndTargetInfo__10CCollisionFPC6CActorPC6CActorRC7vector3RC7vector3
 void Enclose__Q212Intersection4CBoxFRC7vector3fRC7vector3(Box*, const Vector3&, float, const Vector3&);
 void GetHotPoint__6CActorCFiR7matrix4(const CActor*, int, Matrix4&);
 Camera* __ct__7CCameraFv(void*);                 // CMenuCamera::CMenuCamera
-void fn_800DD9C0(Camera*, const Vector3& eye, const Vector3& target);
+void SetLookAtPoint__7CCameraFRC7vector3RC7vector3(Camera*, const Vector3& eye, const Vector3& target);
 float x_atan__Ff(float);
 int CGame_ScreenWidth(Game*);
 int CGame_ScreenHeight(Game*);
@@ -2107,7 +2107,7 @@ int FindRegions__6CLevelCFR23CQuickVector_P7CRegion_RC7vector3PC18CCollisionSubs
         FixedVector<Region*, 1000> near;
         const QuickVector<Region*>* candidates;
         if (!contacts) {
-            fn_800D8D98(level->collisionGrid, &near, point, 128);
+            ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RC7vector3i(level->collisionGrid, &near, point, 128);
             candidates = &near;
         } else {
             candidates = &contacts->regions;
@@ -2145,7 +2145,7 @@ int FindRegions__6CLevelCFR20CActorList_7CRegion_RC7vector3PC18CCollisionSubspac
         FixedVector<Region*, 1000> near;
         const QuickVector<Region*>* candidates;
         if (!contacts) {
-            fn_800D8D98(level->collisionGrid, &near, point, 128);
+            ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RC7vector3i(level->collisionGrid, &near, point, 128);
             candidates = &near;
         } else {
             candidates = &contacts->regions;
@@ -2528,7 +2528,7 @@ Camera* fn_8004FB04(Level* level) {
         view.SetXFOV(angle + angle);
         camera->SetView(view);
         Vector3 eye = proxy->UnscaledWorldPosition(Vector3(0.0f, 0.0f, distance));
-        fn_800DD9C0(camera, eye, proxy->UnscaledWorldPosition(Vector3(0.0f, 0.0f, 0.0f)));
+        SetLookAtPoint__7CCameraFRC7vector3RC7vector3(camera, eye, proxy->UnscaledWorldPosition(Vector3(0.0f, 0.0f, 0.0f)));
     } else {
         LogWarning__5CGameFPCce(_g_Game, "No screen proxy in menu level: %s", level->fileName.data);
     }
@@ -2567,7 +2567,7 @@ void fn_8004FE84(const Level* level, QuickVector<CActor*>& actors, const Box& bo
         actors.Add(level->collision);
         break;
     default:
-        fn_800D8D38(level->collisionGrid, actors, box, kinds);
+        ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(level->collisionGrid, actors, box, kinds);
         break;
     }
 }

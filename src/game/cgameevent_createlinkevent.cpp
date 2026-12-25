@@ -25,17 +25,17 @@ void* __ct__30CLinkEventToDisplayJinxMessageFv(void*);
 void* __ct__33CLinkEventToLockoutJinxAirControlFv(void*);
 void* __ct__26CJinxNotificationLinkEventFv(void*);
 void* fn_80163358(void*);
-void* fn_80163410(void*);
-void* fn_801634C0(void*);
-void* fn_80163644(void*);
-void* fn_80163794(void*);
+void* __ct__19CVexxTimerLinkEventFv(void*);
+void* __ct__23CVexxCountdownLinkEventFv(void*);
+void* __ct__24CVexxConstraintLinkEventFv(void*);
+void* __ct__22CVexxFeaturesLinkEventFv(void*);
 void* __ct__21CRespawnGameLinkEventFv(void*);
 void* __ct__13CHudLinkEventFv(void*);
 void* __ct__23CLinkEventXBOXDashboardFv(void*);
 void* __ct__28CSpawnOnLevelReloadLinkEventFv(void*);
 void* __ct__28CLinkEventToCheckSavedHeartsFv(void*);
 void* __ct__17CCommandLinkEventFv(void*);
-void* fn_80163D90(void*);
+void* __ct__15CVexxLevelEventFv(void*);
 }
 
 class CGameEvent {
@@ -69,16 +69,16 @@ CGameEvent* CGameEvent::CreateLinkEvent(const char* name)
         event = (CGameEvent*)fn_80163358(__nw__19CGameClassAllocatorUi(0x40));
         id = 0x5C;
     } else if (x_stricmp__FPCcT0(name, lbl_80275E8C) == 0) {
-        event = (CGameEvent*)fn_80163410(__nw__19CGameClassAllocatorUi(0x38));
+        event = (CGameEvent*)__ct__19CVexxTimerLinkEventFv(__nw__19CGameClassAllocatorUi(0x38));
         id = 0x5E;
     } else if (x_stricmp__FPCcT0(name, lbl_80275E94) == 0) {
-        event = (CGameEvent*)fn_80163644(__nw__19CGameClassAllocatorUi(0x34));
+        event = (CGameEvent*)__ct__24CVexxConstraintLinkEventFv(__nw__19CGameClassAllocatorUi(0x34));
         id = 0x5F;
     } else if (x_stricmp__FPCcT0(name, lbl_80275E9C) == 0) {
-        event = (CGameEvent*)fn_80163794(__nw__19CGameClassAllocatorUi(0x30));
+        event = (CGameEvent*)__ct__22CVexxFeaturesLinkEventFv(__nw__19CGameClassAllocatorUi(0x30));
         id = 0x60;
     } else if (x_stricmp__FPCcT0(name, lbl_80275EA4) == 0) {
-        event = (CGameEvent*)fn_801634C0(__nw__19CGameClassAllocatorUi(0x70));
+        event = (CGameEvent*)__ct__23CVexxCountdownLinkEventFv(__nw__19CGameClassAllocatorUi(0x70));
         id = 0x61;
     } else if (x_stricmp__FPCcT0(name, lbl_80275EB0) == 0) {
         event = (CGameEvent*)__ct__21CRespawnGameLinkEventFv(__nw__19CGameClassAllocatorUi(0x38));
@@ -96,7 +96,7 @@ CGameEvent* CGameEvent::CreateLinkEvent(const char* name)
         event = (CGameEvent*)__ct__17CCommandLinkEventFv(__nw__19CGameClassAllocatorUi(0x40));
         id = 0x67;
     } else if (x_stricmp__FPCcT0(name, lbl_80275EE0) == 0) {
-        event = (CGameEvent*)fn_80163D90(__nw__19CGameClassAllocatorUi(0x30));
+        event = (CGameEvent*)__ct__15CVexxLevelEventFv(__nw__19CGameClassAllocatorUi(0x30));
         id = 0x68;
     } else {
         goto end;

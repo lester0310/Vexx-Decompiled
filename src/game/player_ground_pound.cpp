@@ -1,4 +1,4 @@
-// fn_80180F88 (0x80180F88): what the jump button does in each state of the player.
+// AttemptToHandleJumpButtonPress__13CPlayerObjectFv (0x80180F88): what the jump button does in each state of the player.
 // PS2 name suggestion (high): CPlayerObject::AttemptToHandleJumpButtonPress.
 
 #include "game/player_types.hpp"
@@ -44,7 +44,7 @@ static inline vector3& Angles(CPlayerObject* self) {
 static inline void Face(CPlayerObject* self, const vector3& direction) { Angles(self).y = fn_80179A58(self, direction); }
 
 // Returns 1 when the press started another animation.
-extern "C" int fn_80180F88(CPlayerObject* self) {
+extern "C" int AttemptToHandleJumpButtonPress__13CPlayerObjectFv(CPlayerObject* self) {
     int before = AnimationId(self);
     int changed = 0;
     switch (AnimationId(self)) {

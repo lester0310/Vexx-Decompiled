@@ -50,7 +50,7 @@ void fn_80168524(CPlayerObject*, int, int);
 int HasAnyModeFlags__6CActorCFi(const CPlayerObject*, int);
 }
 
-extern "C" void fn_8017FA6C(CPlayerObject* self) {
+extern "C" void SetCollisionForMode__13CPlayerObjectFv(CPlayerObject* self) {
     SetAllActive__18CCollisionGeometryFi(self->m_collision, 0);
     switch (self->Mode()) {
     case 63:

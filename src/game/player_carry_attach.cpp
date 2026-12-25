@@ -10,7 +10,7 @@ void* FindHistoryItem(void* histories, const char* name, unsigned short id)
     __asm__("FindHistoryItem__10CHistoriesCFPCcUs");
 int fn_80043CC8(void* game, void* item);
 
-int fn_80183AE4(void* selfv)
+int GetRandomIdleTwitchAnimMode__13CPlayerObjectFv(void* selfv)
 {
     char* self = static_cast<char*>(selfv);
     int result = 0xB1;

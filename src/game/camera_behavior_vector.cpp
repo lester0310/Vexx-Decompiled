@@ -86,7 +86,7 @@ void fn_8011A838(CCameraVectorBehavior* self) {
     self->m_preventsUserControl = 1;
 }
 
-void fn_8011A864(CCameraVectorBehavior* self) {
+void Setup__21CCameraVectorBehaviorFv(CCameraVectorBehavior* self) {
     self->Setup();
     vector3 backward = Backward();
     self->SetOffset(self->WorldDirection(backward));
@@ -94,11 +94,11 @@ void fn_8011A864(CCameraVectorBehavior* self) {
         self->m_flags |= 1;
 }
 
-int fn_8011A8F0(CCameraVectorBehavior* self, CTextFileParser* parser) {
+int ParseProperty__21CCameraVectorBehaviorFR15CTextFileParser(CCameraVectorBehavior* self, CTextFileParser* parser) {
     int found = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026DCB0))
         found = 1;
-    else if (fn_80116B48(self, parser))
+    else if (ParseProperty__15CCameraBehaviorFR15CTextFileParser(self, parser))
         found = 1;
     return found;
 }

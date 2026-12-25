@@ -8,7 +8,7 @@ extern const float lbl_8027CD8C;
 extern const float lbl_8027CD90;
 
 void fn_8016C84C(void* self);
-int fn_80181D9C(void* self);
+int CanStandFromCrouch__13CPlayerObjectFv(void* self);
 void AddPhysics__6CActorFv(void* self);
 int fn_80251790(void* self, int index);
 void fn_800D5944(void* self, int value);
@@ -16,7 +16,7 @@ void fn_800D5944(void* self, int value);
 void fn_80194F38(void* self) {
     char* p = static_cast<char*>(self);
     fn_8016C84C(self);
-    if (fn_80181D9C(self) == 0) {
+    if (CanStandFromCrouch__13CPlayerObjectFv(self) == 0) {
         if (*reinterpret_cast<void**>(p + 0x114) == 0) {
             AddPhysics__6CActorFv(self);
         }

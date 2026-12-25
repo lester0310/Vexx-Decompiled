@@ -1,7 +1,7 @@
 // Vexx GJXP51: shared-exit and call-signature recovery, 2026-11-19.
 extern "C" {
 extern const float lbl_8027CF34;
-int fn_80183AE4(void*);
+int GetRandomIdleTwitchAnimMode__13CPlayerObjectFv(void*);
 int fn_800D5944(void*, int);
 float x_frand__Fff(float, float);
 
@@ -11,7 +11,7 @@ int fn_801981DC(char* self, float dt) {
         float v = *(float*)(p + 0x270) - dt;
         *(float*)(p + 0x270) = v;
         if (v <= lbl_8027CF34) {
-            int state = fn_80183AE4(self);
+            int state = GetRandomIdleTwitchAnimMode__13CPlayerObjectFv(self);
             *(int*)(p + 0xa3c) = state;
             fn_800D5944(p, *(int*)(p + 0xa3c));
             *(int*)(p + 0xf54) = 0;

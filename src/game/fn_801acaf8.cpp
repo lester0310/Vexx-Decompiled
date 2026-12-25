@@ -6,10 +6,10 @@ struct Pair {
 extern "C" {
 int fn_800D24B4(void*);
 void fn_8011A0DC(void*, void*, void*);
-void fn_801ACAF8(void* self, void* actor, void* arg3);
+void SetFocusActor__13CJinxedCameraFP6CActori(void* self, void* actor, void* arg3);
 }
 
-void fn_801ACAF8(void* self, void* actor, void* arg3) {
+void SetFocusActor__13CJinxedCameraFP6CActori(void* self, void* actor, void* arg3) {
     if (actor != 0) {
         char* sub = (char*)self + 0x764;
         Pair p;

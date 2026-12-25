@@ -31,10 +31,10 @@ float fn_80196C08(void*);
 void fn_80117474(float*, int, float, float, float);
 float fn_80196C28(void*);
 float x_ModAngle2__Ff(float);
-void fn_80178900(void*, float, float, float);
+void Bank__13CPlayerObjectFfff(void*, float, float, float);
 int fn_80196C74(void*);
 void fn_80178A20(void*);
-int fn_80178B20(void*);
+int GoFromSwimmingToStanding__13CPlayerObjectFv(void*);
 float x_sqrt__Ff(float);
 
 static inline void ChangeMode(char* self, int state) {
@@ -159,7 +159,7 @@ void fn_8016F868(char* player, float dt) {
         rot.y = yaw;
         SetRotations__6CActorFRC7radian3(self, &rot);
     }
-    fn_80178900(self, *(float*)(self + 956), lbl_8027A22C, dt);
+    Bank__13CPlayerObjectFfff(self, *(float*)(self + 956), lbl_8027A22C, dt);
 
     if (fn_80196C74(self) != 0) {
         float elapsed = (*(char**)(self + 324) != 0) ? *(float*)(*(char**)(self + 324) + 16) : lbl_8027A20C;
@@ -185,7 +185,7 @@ void fn_8016F868(char* player, float dt) {
         return;
     }
 
-    if (fn_80178B20(self) == 0) {
+    if (GoFromSwimmingToStanding__13CPlayerObjectFv(self) == 0) {
         char* phys = *(char**)(self + 276);
         const vector3* v = phys ? (const vector3*)(phys + 28) : &m_ZeroVector__6CActor;
         float speed = x_sqrt__Ff(v->x * v->x + v->y * v->y + v->z * v->z);

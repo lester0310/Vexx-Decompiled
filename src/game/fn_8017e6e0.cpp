@@ -30,7 +30,7 @@ static inline float rotationY(char* self) {
     return angles.y;
 }
 
-void fn_8017E6E0(char* self) {
+void DropCarriedActor__13CPlayerObjectFv(char* self) {
     Vec3 rot;
     float zero = lbl_8027A740;
     rot.x = zero;

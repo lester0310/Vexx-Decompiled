@@ -4,7 +4,7 @@ extern const float lbl_8027CE78;
 
 void fn_80178398(void*, const void*, float);
 
-void fn_80196B8C(void* player, float strength) {
+void UpdateSwimStrokes__13CPlayerObjectFf(void* player, float strength) {
     char* p = static_cast<char*>(player);
     float pad[4];
     float sum = lbl_8027CE78;

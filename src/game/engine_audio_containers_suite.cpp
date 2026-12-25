@@ -4,7 +4,7 @@
 #include "game/engine_audio_context_types.hpp"
 
 extern "C" {
-void fn_80122740(void* self, int argument);
+void __dt__14CCollisionPartFv(void* self, int argument);
 void __dt__13CGameSettingsFv(void* self, int flags);  // destructor of a class with its table at 108
 void __dt__8CNavDataFv(void* self, int flags);  // CNavData::~CNavData, name from the PS2 version
 }
@@ -160,7 +160,7 @@ void push_back__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimL
 extern "C" {
 // 0x8024B7D4 (68 bytes): fn_8024B7D4
 void fn_8024B7D4(void* self, int flags) {
-    fn_80122740(self, 0);
+    __dt__14CCollisionPartFv(self, 0);
     if (flags & 1)
         CGameClassAllocator::operator delete(self);
 }

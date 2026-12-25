@@ -52,9 +52,9 @@ void fn_80117474(float& value, int ticks, float from, float to, float rate); // 
 float fn_80196C08(CPlayerObject*); // swim force scale
 float fn_80196C28(CPlayerObject*); // turn rate
 bool fn_80196C74(CPlayerObject*);  // out of the water
-void fn_80178900(CPlayerObject*, float, float, float); // banks the body
+void Bank__13CPlayerObjectFfff(CPlayerObject*, float, float, float); // banks the body
 void fn_80178A20(CPlayerObject*); // updates the swim force
-void fn_80178B20(CPlayerObject*); // goes from swimming to standing
+void GoFromSwimmingToStanding__13CPlayerObjectFv(CPlayerObject*); // goes from swimming to standing
 }
 
 static inline float ToRadians(float degrees) { return degrees * 0.017453292f; }
@@ -214,7 +214,7 @@ extern "C" void fn_8016FCC4(CPlayerObject* self, float dt) {
         self->m_turn = 0.0f;
     }
     ApplyTurn(self, 0.0f);
-    fn_80178900(self, self->m_bankRate, 0.03f, dt);
+    Bank__13CPlayerObjectFfff(self, self->m_bankRate, 0.03f, dt);
     fn_80178A20(self);
     if (self->m_swimForce != 0.0f) {
         CPhysics* physics = self->m_physics;
@@ -231,6 +231,6 @@ extern "C" void fn_8016FCC4(CPlayerObject* self, float dt) {
             self->SetMode(63);
         }
     } else {
-        fn_80178B20(self);
+        GoFromSwimmingToStanding__13CPlayerObjectFv(self);
     }
 }

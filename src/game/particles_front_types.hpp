@@ -378,7 +378,7 @@ void* fn_800707DC(void* memory);
 void* __ct__20CLinkEventToActivateFi(void* memory, int);
 void* __ct__28CLinkEventToStartOrStopTimerFi(void* memory, int);
 void* __ct__28CLinkEventToChangeVisibilityFi(void* memory, int);
-void* fn_8006C1A4(void* memory, int);
+void* __ct__27CLinkEventToChangeCollisionFi(void* memory, int);
 void* __ct__23CLinkEventToTurnOnOrOffFi(void* memory, int);
 void* fn_8005AC08(void* memory);
 void* fn_8005ADE8(void* memory);
@@ -395,7 +395,7 @@ void* fn_8005E00C(void* memory, int);
 void* fn_8005E0CC(void* memory);
 void* __ct__26CControllerButtonLinkCauseFv(void* memory);
 void* fn_8005E304(void* memory);
-void* fn_8005E3E4(void* memory);
+void* __ct__19CCollisionLinkCauseFv(void* memory);
 void* fn_8005E444(void* memory);
 void* fn_8005E550(void* memory);
 void* fn_8005E694(void* memory);
@@ -430,7 +430,7 @@ void* fn_8006C338(void* memory);
 void* __ct__25CLinkEventToPlayAnimationFi(void* memory, int);
 void* fn_8006165C(void* memory);
 void* fn_80064774(void* memory);
-void* fn_80066FB8(void* memory);
+void* __ct__24CLinkEventToChangeCameraFv(void* memory);
 void* fn_80069C5C(void* memory);
 }
 

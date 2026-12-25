@@ -1,12 +1,12 @@
-// Vexx (GJXP51) - Span Area 1: fn_80199524
+// Vexx (GJXP51) - Span Area 1: ShouldBeCarriedBy__13CPlayerObjectCFRC6CActorRC10CCollision
 // Address: 0x80199524 - 0x801995AC (size 0x88)
-// Symbol: fn_80199524
+// Symbol: ShouldBeCarriedBy__13CPlayerObjectCFRC6CActorRC10CCollision
 
 extern "C" {
 extern const float lbl_8027CFB0;
 int ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision(void* a, void* b, void* c);
 
-int fn_80199524(char* self, void* p2, char* obj)
+int ShouldBeCarriedBy__13CPlayerObjectCFRC6CActorRC10CCollision(char* self, void* p2, char* obj)
 {
     int ret = 0;
     if (ShouldBeCarriedBy__6CActorCFRC6CActorRC10CCollision(self, p2, obj) != 0)

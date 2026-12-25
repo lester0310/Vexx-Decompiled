@@ -1,8 +1,8 @@
 
 extern "C" {
 extern const float lbl_8027A70C;
-int fn_80179810(char *, char *, float *);
-int fn_8017D990(char *self, char *arg1, char *arg2)
+int PlayerFacingWall__13CPlayerObjectCFRC7vector3RCf(char *, char *, float *);
+int ShouldBeginPushing__13CPlayerObjectCFRC10CCollisionRC6CActor(char *self, char *arg1, char *arg2)
 {
   char *p31 = self;
   char *p30 = arg2;
@@ -11,7 +11,7 @@ int fn_8017D990(char *self, char *arg1, char *arg2)
   float f_buf = f;
   int r28 = 0;
   int r29 = 0;
-  int c = fn_80179810(p31, arg1 + 36, &f_buf);
+  int c = PlayerFacingWall__13CPlayerObjectCFRC7vector3RCf(p31, arg1 + 36, &f_buf);
   char *pCopy = (char *) c;
   if (c != 0)
   {

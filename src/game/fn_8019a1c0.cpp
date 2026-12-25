@@ -5,7 +5,7 @@ void fn_800D5830(void* self, void* object, int a, float b, int c, int d);
 
 typedef void (*Callback)(void*, int, int, int*, float*, int*, int*);
 
-int fn_8019A1C0(void* self) {
+int PlayAnyModeAnimation__12CPlayerProxyFv(void* self) {
     char* p;
     int result;
     void* player;

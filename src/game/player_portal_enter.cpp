@@ -1,4 +1,4 @@
-// player_portal_enter (fn_80182870)
+// player_portal_enter (HandleKnocked__13CPlayerObjectFv)
 // Levers: PortalVector* fp pointer temp for the copy + y/z reads; a second
 // '&forward' pointer before atan2 (gcse PRE emits retail's 'mr r30,r9');
 // static inline wrapper on BuildAngles keeps &angles out of a CSE pseudo;
@@ -14,7 +14,7 @@ float x_sqrt__Ff(float);
 float x_atan2__Fff(float, float);
 struct PortalVector { float x; float y; float z; };
 static inline void build(float* a, const void* q) { BuildAngles__15CSchizoRotationFRC10quaternion(a, q); }
-void fn_80182870(void* self) {
+void HandleKnocked__13CPlayerObjectFv(void* self) {
     char* p = static_cast<char*>(self);
     char* physics = *reinterpret_cast<char**>(p + 0x114);
     const float* src = physics ? reinterpret_cast<const float*>(physics + 0x1C) : m_ZeroVector__6CActor;

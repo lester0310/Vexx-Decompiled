@@ -1,5 +1,5 @@
 extern "C" {
-void fn_80167468(void*, int);
+void Activate__17CVexxFireBallModeFi(void*, int);
 }
 
 class CPlayerObject {
@@ -11,5 +11,5 @@ public:
 };
 
 void CPlayerObject::IgniteGauntletsExit() {
-    fn_80167468(m_gauntlets, 1);
+    Activate__17CVexxFireBallModeFi(m_gauntlets, 1);
 }

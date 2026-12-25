@@ -110,7 +110,7 @@ float fn_80196DEC(CPlayerObject*, CPole*);
 void SetRotations__6CActorFRC7radian3(CPlayerObject*, const radian3&);
 void SetPosition__6CActorFRC7vector3(CPlayerObject*, const vector3&);
 float fn_80178FF0(CPlayerObject*, CPole*);
-void fn_801710F0(CPlayerObject*, float);
+void MoveActiveHandPoleClimbing__13CPlayerObjectFf(CPlayerObject*, float);
 vector3 ForwardInWorld__6CActorCFv(const CPlayerObject*);
 void fn_8019945C(CPlayerObject*, float, const vector3&, int);
 
@@ -144,7 +144,7 @@ void fn_80170988(CPlayerObject* self, float elapsed) {
     if (self->m_stickY > 0.3f) {
         vector3 oldGrip = self->m_grip[self->m_hand];
         vector3 oldPosition = self->Position();
-        fn_801710F0(self, elapsed);
+        MoveActiveHandPoleClimbing__13CPlayerObjectFf(self, elapsed);
         vector3 move = fn_80179508(self);
         move -= self->Position();
         if (!Move__6CActorFRC7vector3P18CCollisionSubspacei(self, move, 0, 0)) {

@@ -39,7 +39,7 @@ struct CylinderShape
 
 // CCylinderCollisionPart::SignedDistanceToBoundary: distance from a local point to an upright
 // cylinder (negative inside). Shapes whose width and depth differ are not cylinders and give 0.
-extern "C" float fn_80122884(const CylinderShape* self, const vector3& point)
+extern "C" float SignedDistanceToBoundary__22CCylinderCollisionPartCFRC7vector3(const CylinderShape* self, const vector3& point)
 {
     float distance;
     const vector3& size = self->size;

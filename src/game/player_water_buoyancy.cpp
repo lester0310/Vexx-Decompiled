@@ -131,14 +131,14 @@ extern "C" {
 CFollowCamera* fn_80197AB0(CPlayerObject*);
 void fn_801AC620(CFollowCamera*, float);
 void fn_801815D8(CPlayerObject*);
-void fn_80197A34(CPlayerObject*);
+void ZeroPitchAndRoll__13CPlayerObjectFv(CPlayerObject*);
 int InGroundWalkingMode__13CPlayerObjectCFv(const CPlayerObject*);
 int fn_80196C74(CPlayerObject*);
 int fn_80251790(void*, int);
-void fn_8017E6E0(CPlayerObject*);
+void DropCarriedActor__13CPlayerObjectFv(CPlayerObject*);
 }
 
-extern "C" int fn_80178534(CPlayerObject* self) {
+extern "C" int EnterWater__13CPlayerObjectFv(CPlayerObject* self) {
     if (self->m_surface == 2) {
         return 0;
     }
@@ -150,7 +150,7 @@ extern "C" int fn_80178534(CPlayerObject* self) {
         fn_801815D8(self);
     }
     int state = 63;
-    fn_80197A34(self);
+    ZeroPitchAndRoll__13CPlayerObjectFv(self);
     self->m_fallTime = 0.0f;
     self->m_waterBlend = -1.0f;
     self->m_treadTime = 0.0f;
@@ -178,7 +178,7 @@ extern "C" int fn_80178534(CPlayerObject* self) {
         erase__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorGQ35x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor8iterator(&self->m_inhibitors, it);
     }
     if (self->m_controlLocked) {
-        fn_8017E6E0(self);
+        DropCarriedActor__13CPlayerObjectFv(self);
     }
     self->m_onLand = 0;
     return 1;

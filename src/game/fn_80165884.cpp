@@ -105,7 +105,7 @@ void AddPhysics__6CActorFv(CActor*);
 const vector3& YAxis__6CLevelFv();
 vector3 ForwardInWorld__6CActorCFv(const CActor*);
 int IsFacing__6CActorCFRC7vector3(const CActor*, const vector3&);    // IsFacing
-void fn_80182870(CActor*);                         // HandleKnocked
+void HandleKnocked__13CPlayerObjectFv(CActor*);                         // HandleKnocked
 float fn_801CC9CC(const CCreature*, int attack);   // push factor
 float fn_801CCA40(const CCreature*, int attack);   // lift factor
 const float& fn_0x8022DBB4(const float&, const float&); // min
@@ -250,7 +250,7 @@ extern "C" void fn_80165884(const CPlayerAttack* self, CActor* victim, const CAc
         }
         victim->SetFlag(true);
         if (victim->IsPlayer()) {
-            fn_80182870(victim);
+            HandleKnocked__13CPlayerObjectFv(victim);
         }
     }
 }

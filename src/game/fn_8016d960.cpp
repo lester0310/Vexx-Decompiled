@@ -11,16 +11,16 @@ extern const float lbl_8027A168;
 extern const float lbl_8027A16C;
 
 void fn_8016B124(void*, int);
-void fn_8016A638(void*);
+void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void*);
 float x_1oversqrt__Ff(float);
 void fn_8017A108(void*, float);
 int fn_80251790(void*, int);
 void AddPhysics__6CActorFv(void*);
 extern vector3 m_ZeroVector__6CActor;
 void fn_800D5944(void*, int);
-int fn_80179684(void*);
+int AttemptCliffGrab__13CPlayerObjectFv(void*);
 void fn_8017A820(void*, int);
-void fn_80178534(void*);
+void EnterWater__13CPlayerObjectFv(void*);
 
 static inline void CopyNormalizedDirection(vector3* dst, char* parent) {
     vector3* d = dst;
@@ -79,7 +79,7 @@ void fn_8016D960(char* self, float dt) {
     }
 
     if ((*(int*)(self + 2668) & 32) != 0) {
-        fn_8016A638(self);
+        CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(self);
 
         float turnStep = *(float*)(self + 736) * lbl_8027A15C * dt;
         void* modeData = *(void**)(self + 324);
@@ -143,7 +143,7 @@ void fn_8016D960(char* self, float dt) {
         vector3* vel2 = phys2 ? (vector3*)((char*)phys2 + 28) : &m_ZeroVector__6CActor;
         if (vel2->y <= lbl_8027A158) {
             *(float*)(self + 2196) = lbl_8027A158;
-            if (fn_80179684(self) == 0) {
+            if (AttemptCliffGrab__13CPlayerObjectFv(self) == 0) {
                 void* o324 = *(void**)(self + 324);
                 int c = o324 ? *(int*)o324 : 0;
                 if (c == 31) goto switch32;
@@ -182,7 +182,7 @@ void fn_8016D960(char* self, float dt) {
             threshold = lbl_8027A16C;
             if (elapsed > threshold) {
                 if ((*(char*)(self + 105) & 32) != 0) {
-                    fn_80178534(self);
+                    EnterWater__13CPlayerObjectFv(self);
                 }
             }
         }

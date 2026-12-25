@@ -1,4 +1,4 @@
-// fn_80180660 (0x80180660): what the action button does in each state of the player.
+// AttemptToHandleActionButtonPress__13CPlayerObjectFv (0x80180660): what the action button does in each state of the player.
 // PS2 name suggestion (high): CPlayerObject::AttemptToHandleActionButtonPress. The unit name is historical.
 
 #include "game/player_types.hpp"
@@ -11,9 +11,9 @@ extern CGame* _g_JinxedGame;
 
 int FollowBehavior__13CJinxedCameraCFv(const CLevel*);
 int VexxPowerIsOn__11CJinxedGameCFv(CGame*);
-void fn_80166940(void*);
-int fn_8017DFC0(CPlayerObject*);
-int fn_8017E854(CPlayerObject*);
+void LaunchFireBall__17CVexxFireBallModeFv(void*);
+int PickUpNearbyCarryableActor__13CPlayerObjectFv(CPlayerObject*);
+int ActivateNearbyInteractiveActor__13CPlayerObjectFv(CPlayerObject*);
 void fn_8017F78C(CPlayerObject*);
 void fn_80179238(CPlayerObject*, CActor*);
 CActor* __rf__17safe_ptrCFv(const safe_ptr*);
@@ -73,7 +73,7 @@ static inline void ClawAttack(CPlayerObject* self) {
 }
 
 // Returns 1 when the press started another animation.
-extern "C" int fn_80180660(CPlayerObject* self) {
+extern "C" int AttemptToHandleActionButtonPress__13CPlayerObjectFv(CPlayerObject* self) {
     int before = self->animation ? self->animation->id : 0;
     int changed = 0;
     if ((FollowBehavior__13CJinxedCameraCFv(self->level) & 16) && self->level->field940->HandleActionButton(self)) {
@@ -84,9 +84,9 @@ extern "C" int fn_80180660(CPlayerObject* self) {
     switch (AnimationId(self)) {
         case 1: case 2: case 3: case 4: case 5:
         case 36: case 224: case 230: case 231: case 232: case 233: case 234:
-            if (!fn_8017DFC0(self) && !fn_8017E854(self) && self->field2220 != 2) {
+            if (!PickUpNearbyCarryableActor__13CPlayerObjectFv(self) && !ActivateNearbyInteractiveActor__13CPlayerObjectFv(self) && self->field2220 != 2) {
                 if (VexxPowerIsOn__11CJinxedGameCFv(_g_JinxedGame)) {
-                    fn_80166940(self->recentAttacks);
+                    LaunchFireBall__17CVexxFireBallModeFv(self->recentAttacks);
                     self->SetState(210);
                 } else {
                     self->SetState(57);
@@ -133,7 +133,7 @@ extern "C" int fn_80180660(CPlayerObject* self) {
                 state = 92;
             } else if (self->hasClaws && self->field2220 != 2) {
                 if (VexxPowerIsOn__11CJinxedGameCFv(_g_JinxedGame)) {
-                    fn_80166940(self->recentAttacks);
+                    LaunchFireBall__17CVexxFireBallModeFv(self->recentAttacks);
                     state = 211;
                 } else {
                     state = 91;

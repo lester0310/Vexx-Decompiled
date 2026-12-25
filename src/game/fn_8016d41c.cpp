@@ -10,13 +10,13 @@ extern float lbl_802A7A3C;
 
 int fn_80196B10(void*);
 void ExitWater__13CPlayerObjectFv(void*);
-void fn_80197A34(void*);
-void fn_80196F8C(void*, int, float, float);
+void ZeroPitchAndRoll__13CPlayerObjectFv(void*);
+void SetStepping__13CPlayerObjectFiff(void*, int, float, float);
 void SetCollides__6CActorFi(void*, int);
 void* fn_80182754(void*);
 void* fn_80197AB0(void*);
 void UseUnderwaterSwimCam__13CJinxedCameraFi(void*, int);
-void fn_80167468(void*, int);
+void Activate__17CVexxFireBallModeFi(void*, int);
 
 void fn_8016D41C(char* self) {
     float f31 = lbl_8027A148;
@@ -36,7 +36,7 @@ void fn_8016D41C(char* self) {
     v1c->y = f31;
     v1c->x = f31;
 
-    fn_80197A34(self);
+    ZeroPitchAndRoll__13CPlayerObjectFv(self);
 
     *(vector3*)(*(char**)(self + 0x114) + 0x28) = *r30;
 
@@ -46,7 +46,7 @@ void fn_8016D41C(char* self) {
     v11c->x = f31;
 
     float f1 = lbl_802A7A3C;
-    fn_80196F8C(self, 0, f1, f1);
+    SetStepping__13CPlayerObjectFiff(self, 0, f1, f1);
     SetCollides__6CActorFi(self, 0);
 
     *(unsigned int*)(self + 0x40) &= ~0x20;
@@ -62,6 +62,6 @@ void fn_8016D41C(char* self) {
 
     *(int*)(self + 0xB10) = 1;
     *(int*)(self + 0xB14) = 1;
-    fn_80167468(self + 0xDA0, 0);
+    Activate__17CVexxFireBallModeFi(self + 0xDA0, 0);
 }
 }

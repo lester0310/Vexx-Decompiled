@@ -108,8 +108,8 @@ struct SweepCollision {
     SweepVec normal;
 };
 
-// 0x80130C54 (1148 bytes): fn_80130C54 — 3-axis AABB sphere sweep collision test.
-int fn_80130C54(SweepBox* self, SweepCollision* col, const SweepVec* pos, const SweepVec* vel, float radius) {
+// 0x80130C54 (1148 bytes): FindCollision__17CBoxCollisionPartCFR10CCollisionRC7vector3RC7vector3f — 3-axis AABB sphere sweep collision test.
+int FindCollision__17CBoxCollisionPartCFR10CCollisionRC7vector3RC7vector3f(SweepBox* self, SweepCollision* col, const SweepVec* pos, const SweepVec* vel, float radius) {
     if (radius == 0.0f) radius = 0.01f;
     float reach = radius + 0.01f;
     int found = 0;

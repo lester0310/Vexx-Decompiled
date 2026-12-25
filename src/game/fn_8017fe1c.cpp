@@ -20,7 +20,7 @@ struct Vec8 {
 extern "C" {
 extern float lbl_802A7A18;
 void fn_802519C4(Vec8* vec, VecEntry* it);
-int fn_8017FF0C(void* self, int id);
+int AttemptToHandleButtonPress__13CPlayerObjectFi(void* self, int id);
 
 void fn_8017FE1C(char* self, float dt) {
     unsigned int i = 0;
@@ -36,7 +36,7 @@ void fn_8017FE1C(char* self, float dt) {
 
     Vec8* vec2 = (Vec8*)(self + 0xA4C);
     if (vec2->Size() != 0) {
-        if (fn_8017FF0C(self, vec2->begin[0].id) != 0) {
+        if (AttemptToHandleButtonPress__13CPlayerObjectFi(self, vec2->begin[0].id) != 0) {
             fn_802519C4(vec2, vec2->begin);
         }
     }

@@ -6,15 +6,15 @@ extern "C" {
 extern const float lbl_8027C28C;
 extern const float lbl_802A7AD8;
 
-int fn_8018F064(void*);
-int fn_801EE2D0(void*);
-void fn_801EE0C8(void*);
+int CheckForDropFromWall__13CPlayerObjectFv(void*);
+int DoClimbingLeap__12CPlayerClimbFv(void*);
+void SetClimbingMode__12CPlayerClimbFv(void*);
 void fn_801744CC(Vec3*, void*);
 int fn_801746A0(void*, const Vec3*, float);
 void OrientPlayerOnCliff(void*);
 
 void fn_80187820(char* self) {
-    if (fn_8018F064(self)) return;
+    if (CheckForDropFromWall__13CPlayerObjectFv(self)) return;
 
     Vec3 input;
     Vec3* p = &input;
@@ -23,7 +23,7 @@ void fn_80187820(char* self) {
     p->y = zero;
     p->z = zero;
     char* part = self + 3944;
-    if (fn_801EE2D0(part) == 1) return;
+    if (DoClimbingLeap__12CPlayerClimbFv(part) == 1) return;
     char* mode = *(char**)(self + 324);
     float time, tmp;
     if (mode) {
@@ -70,7 +70,7 @@ void fn_80187820(char* self) {
         ;
     }
 
-    fn_801EE0C8(part);
+    SetClimbingMode__12CPlayerClimbFv(part);
     Vec3 position;
     fn_801744CC(&position, self);
     Vec3 copy;

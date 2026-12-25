@@ -14,7 +14,7 @@ extern "C" {
 extern float lbl_8027A10C;
 extern const float lbl_8027A110;
 extern const float lbl_8027A114;
-    void fn_8016A064(void*, float);
+    void ReduceVelocity__13CPlayerObjectFf(void*, float);
     void fn_8017A820(void*, int);
     void BuildAngles__15CSchizoRotationFRC10quaternion(vector3*, const quaternion*);
     float x_ModAngle2__Ff(float);
@@ -25,7 +25,7 @@ extern const float lbl_8027A114;
 }
 
 extern "C" void fn_8016CD20(void* self, float dt) {
-    fn_8016A064(self, dt);
+    ReduceVelocity__13CPlayerObjectFf(self, dt);
 
     if (*(int*)((char*)self + 2124) == 0) {
         fn_8017A820(self, 1);

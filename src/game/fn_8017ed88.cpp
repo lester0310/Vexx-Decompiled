@@ -144,7 +144,7 @@ void CDebugI_PrintToScreen_802269B0(void*, const char*, float, float, ...);
 
 static inline void SetMeter(CPlayerObject* self, int value) { SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_JinxedGame, self->m_meter, value, 0, 0, 1, 0); }
 
-extern "C" void fn_8017ED88(CPlayerObject* self, float elapsed) {
+extern "C" void ManageInhibitedState__13CPlayerObjectFf(CPlayerObject* self, float elapsed) {
     bool inhibited = !self->m_inhibitors.empty();
     if (inhibited) {
         for (CActorIterator it = self->m_inhibitors.begin(), end = self->m_inhibitors.end(); it != end; ++it) {

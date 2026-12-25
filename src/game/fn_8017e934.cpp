@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - fn_8017e934
 // Address: 0x8017E934 - 0x8017ED88 (size 0x454)
-// Symbol: fn_8017E934
+// Symbol: ActivateAutoTargetSystem__13CPlayerObjectFv
 //
 // Automatic target selection. Owns .rodata 0x8027A748-0x8027A754, so the float constants must stay
 // literals. Compiled with -mps-float. Member names are descriptive.
@@ -200,7 +200,7 @@ static inline void FindAmongActors(CTargetFinder& finder, CActorIterator first, 
 }
 
 // Picks the target to aim at: from the camera list normally, from all creatures in follow mode 16.
-extern "C" void fn_8017E934(CPlayerObject* self) {
+extern "C" void ActivateAutoTargetSystem__13CPlayerObjectFv(CPlayerObject* self) {
     bool lockedOn = (FollowBehavior__13CJinxedCameraCFv(self->m_level) & 16) != 0;
     if (!lockedOn) {
         CActorPtrList* targets = &self->m_level->m_targets;

@@ -83,12 +83,12 @@ float x_sqrt__Ff(float);
 void SetCollides__6CActorFi(ClimbingPlayer*, int);
 void SetPosition__6CActorFRC7vector3(ClimbingPlayer*, const Vec3&);
 void AddPhysics__6CActorFv(ClimbingPlayer*);
-int fn_801EEE18(ClimbHands*);
-int fn_801EE2D0(ClimbHands*);
-int fn_801EE5A4(ClimbHands*);
-void fn_801EF4AC(ClimbHands*, Vec3& move);
+int CheckHandsAreNotTooFarApartReleaseIfTheyAre__12CPlayerClimbFv(ClimbHands*);
+int DoClimbingLeap__12CPlayerClimbFv(ClimbHands*);
+int CanIGrabAWall__12CPlayerClimbFv(ClimbHands*);
+void LimitArmMovement__12CPlayerClimbFR7vector3(ClimbHands*, Vec3& move);
 int fn_801EB8A4(int*);
-int fn_8018F064(ClimbingPlayer*);
+int CheckForDropFromWall__13CPlayerObjectFv(ClimbingPlayer*);
 void fn_80175520(ClimbingPlayer*);
 void fn_801752F4(ClimbingPlayer*);
 void fn_80174920(ClimbingPlayer*);
@@ -143,17 +143,17 @@ inline int MovesToGrip(ClimbingPlayer* self) {
 
 extern "C" {
 // 0x80187A78 (1980 bytes)
-void fn_80187A78(ClimbingPlayer* self, Vec3& move) {
-    if (fn_801EEE18(&self->climb) || fn_801EE2D0(&self->climb) == 1)
+void CommonClimbAdvance__13CPlayerObjectFR7vector3(ClimbingPlayer* self, Vec3& move) {
+    if (CheckHandsAreNotTooFarApartReleaseIfTheyAre__12CPlayerClimbFv(&self->climb) || DoClimbingLeap__12CPlayerClimbFv(&self->climb) == 1)
         return;
     if (self->ModeTime() < 0.25f)
         return;
-    if (fn_8018F064(self))
+    if (CheckForDropFromWall__13CPlayerObjectFv(self))
         return;
     if (self->movingHand == 2)
         ChooseHand(self, move);
     ClimbHands* climb = &self->climb;
-    if (fn_801EE5A4(climb)) {
+    if (CanIGrabAWall__12CPlayerClimbFv(climb)) {
         TurnAround(self);
         self->V76(52);
         self->word3616 = 1;
@@ -162,7 +162,7 @@ void fn_80187A78(ClimbingPlayer* self, Vec3& move) {
     fn_80175520(self);
     CWallClimber saved = *self->climbers[self->movingHand];
     if (move.x != 0.0f || move.y != 0.0f) {
-        fn_801EF4AC(climb, move);
+        LimitArmMovement__12CPlayerClimbFR7vector3(climb, move);
         Vec3 shoulder = self->climb.places[self->movingHand];
         int isHolding;
         int tries = 0;

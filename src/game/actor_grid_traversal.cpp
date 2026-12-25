@@ -40,14 +40,14 @@ void RemoveActor__20CActorCollisionGridsFR6CActorRPCv(GridSet* grids, GridActor*
 }
 
 void ListCollidingActors__10CActorGridCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(ActorGrid*, GridResults*, const void*, void* options);
-void fn_800D8D38(GridSet* grids, GridResults* results, const void* bounds, void* options) {
+void ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(GridSet* grids, GridResults* results, const void* bounds, void* options) {
     ActorGrid** end = grids->end;
     for (ActorGrid** it = grids->begin; it != end; ++it)
         ListCollidingActors__10CActorGridCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(*it, results, bounds, options);
 }
 
 void ListCollidingActors__10CActorGridCFR22CQuickVector_P6CActor_RC7vector3i(ActorGrid*, GridResults*, const void*, void* options);
-void fn_800D8D98(GridSet* grids, GridResults* results, const void* bounds, void* options) {
+void ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RC7vector3i(GridSet* grids, GridResults* results, const void* bounds, void* options) {
     ActorGrid** end = grids->end;
     for (ActorGrid** it = grids->begin; it != end; ++it)
         ListCollidingActors__10CActorGridCFR22CQuickVector_P6CActor_RC7vector3i(*it, results, bounds, options);

@@ -486,7 +486,7 @@ void* fn_8005D738() {
 extern "C" {
 // 0x8005D760 (40 bytes): fn_8005D760
 void* fn_8005D760() {
-    return fn_8005E3E4(__nw__19CGameClassAllocatorUi(0x2C));
+    return __ct__19CCollisionLinkCauseFv(__nw__19CGameClassAllocatorUi(0x2C));
 }
 }
 
@@ -1007,10 +1007,10 @@ void fn_8005E3D4(LinkEventPair* self, void* value) {
 }
 
 extern "C" {
-// 0x8005E3E4 (96 bytes): fn_8005E3E4
+// 0x8005E3E4 (96 bytes): __ct__19CCollisionLinkCauseFv
 extern const char lbl_802A8AC8[];
 
-void* fn_8005E3E4(void* memory) {
+void* __ct__19CCollisionLinkCauseFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     char* emptyName = m_EmptyData__Q25x_std6string;

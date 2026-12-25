@@ -7,8 +7,8 @@ extern const float lbl_8027A524;
 extern const float lbl_8027A528;
 float x_sqrt__Ff(float);
 int fn_801982B8(void*);
-void fn_80197A34(void*);
-void fn_80184624(void*);
+void ZeroPitchAndRoll__13CPlayerObjectFv(void*);
+void DiveFromWaterSurface__13CPlayerObjectFv(void*);
 
 static inline int ReadMode(char* self) {
     int* m = *(int**)(self + 324);
@@ -27,7 +27,7 @@ static inline float ReadSpeed(char* self) {
     return v;
 }
 
-int fn_8017738C(char* self) {
+int AttemptToHandleCrouchButtonPress__13CPlayerObjectFv(char* self) {
     int old = ReadMode(self);
     int changed = 0;
     int active = 1;
@@ -73,7 +73,7 @@ int fn_8017738C(char* self) {
         }
         case 48: case 30: case 33: case 34: case 35: case 56: case 70: case 92:
             if (!fn_801982B8(self)) break;
-            fn_80197A34(self);
+            ZeroPitchAndRoll__13CPlayerObjectFv(self);
             goto switchMode;
         case 91:
             if (!(ReadSpeed(self) > *(float*)(self + 884))) break;
@@ -88,7 +88,7 @@ int fn_8017738C(char* self) {
             (*(void (**)(void*, int))(table + 612))(self + *(short*)(table + 608), mode);
             break;
         case 63: case 64:
-            fn_80184624(self);
+            DiveFromWaterSurface__13CPlayerObjectFv(self);
             break;
         }
     }

@@ -68,7 +68,7 @@ static inline void CopyNormalizedDirection(Vec3* dst, char* parent) {
     }
 }
 
-void fn_8016A638(char* self) {
+void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(char* self) {
     char* parent = *(char**)(self + 648);
     int active = 1;
     if (!parent) active = 0;

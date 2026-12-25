@@ -110,10 +110,10 @@ void LoadNode__11CVisibilityFP3IffPQ211CVisibility11COctreeNode(
     }
 }
 
-void fn_80083E38(COctreeNode* self, int flags) {
+void __dt__Q211CVisibility11COctreeNodeFv(COctreeNode* self, int flags) {
     for (int i = 0; i < 8; ++i) {
         if (self->children[i] != 0)
-            fn_80083E38(self->children[i], 3);
+            __dt__Q211CVisibility11COctreeNodeFv(self->children[i], 3);
     }
     __dt__9CBitArrayFv(&self->bits, 2);
     if (flags & 1)
@@ -136,7 +136,7 @@ void __dt__11CVisibilityFv(CVisibilityData* self, int flags) {
         do {
             COctreeNode* child = *p++;
             if (child != 0)
-                fn_80083E38(child, 3);
+                __dt__Q211CVisibility11COctreeNodeFv(child, 3);
         } while (--n != 0);
         __dt__9CBitArrayFv(bits, 2);
         __builtin_delete(root);

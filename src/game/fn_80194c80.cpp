@@ -5,9 +5,9 @@
 
 
 extern "C" {
-void fn_80197A34(void *player);
+void ZeroPitchAndRoll__13CPlayerObjectFv(void *player);
 
 void fn_80194C80(void *player) {
-    fn_80197A34(player);
+    ZeroPitchAndRoll__13CPlayerObjectFv(player);
 }
 }

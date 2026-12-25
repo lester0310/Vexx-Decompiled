@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - CPlayerObject::HandleCollisionToActor (suggested name)
 // Address: 0x801766C0 - 0x80176FF4 (size 0x934)
-// Symbol: fn_801766C0
+// Symbol: HandleCollisionToActor__13CPlayerObjectFR6CActorR10CCollisionR18CCollisionResponse
 //
 // Built with -mps-float. Owns .rodata 0x8027A500-0x8027A510, so the float constants must stay literals.
 // Class and member names are descriptive.
@@ -292,13 +292,13 @@ void fn_8017A820(CPlayerObject*, int);
 vector3 BackwardInWorld__6CActorCFv(const CActor*);
 vector3 FaceNormal__10CCollisionCFv(const CCollision*);
 int fn_80197078(CPlayerObject*, const vector3&);
-int fn_8017DA74(CPlayerObject*, CCollision&, CActor*);
+int HandleWallCollision__13CPlayerObjectFRC10CCollisionR6CActor(CPlayerObject*, CCollision&, CActor*);
 void HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse(CActor*, CActor&, CCollision&, CCollisionResponse&);
 vector3 BouncedMovement__10CCollisionCFv(const CCollision*);
-void fn_80176224(CPlayerObject*, CActor&, CCollision&, CCollisionResponse&);
-int fn_80178C30(CPlayerObject*, CCollision&);
-int fn_80176FF4(CPlayerObject*, CCollision&);
-int fn_80174CA4(CPlayerObject*, CActor*, const CCollision&); // GrabLedge
+void HandleKnockedBackSphereCollision__13CPlayerObjectFR6CActorR10CCollisionR18CCollisionResponse(CPlayerObject*, CActor&, CCollision&, CCollisionResponse&);
+int CheckForLeapingFromWaterToShore__13CPlayerObjectFRC10CCollision(CPlayerObject*, CCollision&);
+int NonFootSphereHittingGround__13CPlayerObjectCFRC10CCollision(CPlayerObject*, CCollision&);
+int GrabLedge__13CPlayerObjectFP6CActorRC10CCollision(CPlayerObject*, CActor*, const CCollision&); // GrabLedge
 }
 
 // Whether one actor is stopped by another.
@@ -331,7 +331,7 @@ static inline bool IsLimb(int part) {
 }
 
 // Handles the player touching another actor. Parts: 0 feet, 3 hands, 7 and 8 special probes.
-extern "C" void fn_801766C0(CPlayerObject* self, CActor& other, CCollision& collision, CCollisionResponse& response) {
+extern "C" void HandleCollisionToActor__13CPlayerObjectFR6CActorR10CCollisionR18CCollisionResponse(CPlayerObject* self, CActor& other, CCollision& collision, CCollisionResponse& response) {
     self->m_touches++;
     bool respond = true;
     if (Collides(self, &other)) {
@@ -361,7 +361,7 @@ extern "C" void fn_801766C0(CPlayerObject* self, CActor& other, CCollision& coll
         if (self->Part(collision.m_part).m_isSolid) {
             self->m_touchedSolid = 1;
         }
-        if (fn_8017DA74(self, collision, &other)) {
+        if (HandleWallCollision__13CPlayerObjectFRC10CCollisionR6CActor(self, collision, &other)) {
             return;
         }
     }
@@ -374,13 +374,13 @@ extern "C" void fn_801766C0(CPlayerObject* self, CActor& other, CCollision& coll
         response.m_isBlocked = 1;
     }
     if (part == 8) {
-        fn_80176224(self, other, collision, response);
+        HandleKnockedBackSphereCollision__13CPlayerObjectFR6CActorR10CCollisionR18CCollisionResponse(self, other, collision, response);
         return;
     }
     if (part >= 0 && slides) {
         if (part == 7) {
             self->m_touchedWithSeven = 1;
-            if (fn_80178C30(self, collision)) {
+            if (CheckForLeapingFromWaterToShore__13CPlayerObjectFRC10CCollision(self, collision)) {
                 respond = false;
             }
         }
@@ -394,15 +394,15 @@ extern "C" void fn_801766C0(CPlayerObject* self, CActor& other, CCollision& coll
             respond = true;
         } else if (part == 3) {
             if (lbl_80309FDC.Dot(collision.m_normal) >= 0.8f) {
-                if (collision.m_edge >= 0 && self->State() != 38 && self->State() != 39 && self->State() != 40 && self->State() != 41 && fn_80174CA4(self, &other, collision)) {
+                if (collision.m_edge >= 0 && self->State() != 38 && self->State() != 39 && self->State() != 40 && self->State() != 41 && GrabLedge__13CPlayerObjectFP6CActorRC10CCollision(self, &other, collision)) {
                     respond = false;
                 }
             }
-        } else if (self->State() != 41 && fn_80176FF4(self, collision)) {
+        } else if (self->State() != 41 && NonFootSphereHittingGround__13CPlayerObjectCFRC10CCollision(self, collision)) {
             self->SetState(98);
         }
     } else if (part == 3) {
-        if (collision.m_edge >= 0 && self->State() != 38 && self->State() != 39 && self->State() != 40 && self->State() != 41 && fn_80174CA4(self, &other, collision)) {
+        if (collision.m_edge >= 0 && self->State() != 38 && self->State() != 39 && self->State() != 40 && self->State() != 41 && GrabLedge__13CPlayerObjectFP6CActorRC10CCollision(self, &other, collision)) {
             respond = false;
         }
     }

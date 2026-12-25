@@ -16,8 +16,8 @@ void sym_CPlayerClimb_Setup(CPlayerClimb* self, ClimbingPlayer* player) {
 }
 
 // 0x801EF454 (88 bytes)
-void fn_801EF454(CPlayerClimb* self, float elapsed) {
-    fn_801EDF88(self);
+void Update__12CPlayerClimbFf(CPlayerClimb* self, float elapsed) {
+    UpdateArmTrackingStatus__12CPlayerClimbFv(self);
     float delay = self->grabDelay;
     self->elapsed = elapsed;
     if (delay > 0.0f)
@@ -25,27 +25,27 @@ void fn_801EF454(CPlayerClimb* self, float elapsed) {
 }
 
 // 0x801EF4AC (88 bytes)
-void fn_801EF4AC(CPlayerClimb* self, Vec3& move) {
+void LimitArmMovement__12CPlayerClimbFR7vector3(CPlayerClimb* self, Vec3& move) {
     switch (self->animation) {
         case 0:
-            fn_801EBF80(self, move);
+            LimitArmsForClimbUp__12CPlayerClimbFR7vector3(self, move);
             break;
         case 2:
-            fn_801EBC9C(self, move);
+            LimitArmsForClimbRight__12CPlayerClimbFR7vector3(self, move);
             break;
         case 1:
-            fn_801EBC9C(self, move);
+            LimitArmsForClimbRight__12CPlayerClimbFR7vector3(self, move);
             break;
     }
 }
 
 // 0x801EF504 (108 bytes)
-int fn_801EF504(CPlayerClimb*, PlayerMode mode) {
+int GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode(CPlayerClimb*, PlayerMode mode) {
     return AnimationOfMode(mode);
 }
 
 // 0x801EF570 (84 bytes)
-void fn_801EF570(CPlayerClimb* self) {
+void InitializeClimbAnimationHandPositionsSlotsForIK__12CPlayerClimbFv(CPlayerClimb* self) {
     fn_801ED980(self, kClimbUp);
     fn_801ED980(self, kClimbLeft);
     fn_801ED980(self, kClimbRight);
@@ -53,7 +53,7 @@ void fn_801EF570(CPlayerClimb* self) {
 }
 
 // 0x801EF5C4 (220 bytes)
-int fn_801EF5C4(CPlayerClimb* self, Vec3& place, int hand) {
+int GetRelativeHandPositionForAnim__12CPlayerClimbFR7vector326ePlayerCurrentlyMovingHand(CPlayerClimb* self, Vec3& place, int hand) {
     if (self->animation <= 3 && hand != 2) {
         int sample = static_cast<int>(fn_800D2AE4(self->player)->AnimationTime() / self->animations[self->animation].step);
         if (sample <= 99) {
@@ -72,24 +72,24 @@ void sym_CPlayerClimb_SetupClimbers(CPlayerClimb* self) {
 }
 
 // 0x801EF6DC (100 bytes)
-void fn_801EF6DC(CPlayerClimb* self) {
+void MonkeyBarIdleAdvance__12CPlayerClimbFv(CPlayerClimb* self) {
     self->barTime = 0.0f;
-    fn_801EEC30(self);
-    fn_801EE1A0(self);
-    if (fn_801EE2D0(self) != 0) {
+    PositionPlayerBetweenClimberProbes__12CPlayerClimbFv(self);
+    SetMonkeyBarClimbingMode__12CPlayerClimbFv(self);
+    if (DoClimbingLeap__12CPlayerClimbFv(self) != 0) {
         self->isActive = 0;
         self->grabDelay = lbl_802A7AC0;
     }
 }
 
 // 0x801EF740 (204 bytes)
-void fn_801EF740(CPlayerClimb* self) {
+void MonkeyBarForwardAdvance__12CPlayerClimbFv(CPlayerClimb* self) {
     const float longest = 0.4f;
-    fn_801EEC30(self);
-    fn_801EE1A0(self);
-    if (fn_801EE77C(self) == 1)
+    PositionPlayerBetweenClimberProbes__12CPlayerClimbFv(self);
+    SetMonkeyBarClimbingMode__12CPlayerClimbFv(self);
+    if (MoveActiveClimberProbe__12CPlayerClimbFv(self) == 1)
         self->barTime = 0.0f;
-    if (fn_801EE2D0(self)) {
+    if (DoClimbingLeap__12CPlayerClimbFv(self)) {
         self->isActive = 0;
         self->grabDelay = lbl_802A7AC0;
     }

@@ -6,7 +6,7 @@
 
 extern "C" {
 void fn_8016DD68(void* self);
-void fn_8017E384(void* self);
+void SetCarriedActorPositionRotation__13CPlayerObjectFv(void* self);
 
 void fn_8019549C(void* self) {
     if (*(int*)((char*)self + 0xD30) == 0) {
@@ -18,7 +18,7 @@ void fn_8019549C(void* self) {
         callback((char*)self + delta, 0x1E);
     } else {
         fn_8016DD68(self);
-        fn_8017E384(self);
+        SetCarriedActorPositionRotation__13CPlayerObjectFv(self);
     }
 }
 }

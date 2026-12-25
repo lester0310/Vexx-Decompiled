@@ -1,7 +1,7 @@
 extern "C" {
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void* safePtr);
 
-void* fn_80197C18(char* self) {
+void* CheckForSpecialCarrier__13CPlayerObjectCFv(char* self) {
     char* sub = *(char**)(self + 0x144);
     int mode = 0;
     if (sub != 0) {

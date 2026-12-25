@@ -131,7 +131,7 @@ struct CActor {
 extern "C" {
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
     const CLevel*, CCollision&, const CActor*, int, const vector3&, const vector3&, float);
-int fn_80199054(CActor*, const CCollision&);
+int IsCollisionClimbable__13CPlayerObjectCFRC10CCollision(CActor*, const CCollision&);
 vector3 SourcePosition__10CCollisionCFv(const CCollision*);
 vector3 FaceNormal__10CCollisionCFv(const CCollision*);
 float x_atan2__Fff(float y, float x);
@@ -144,7 +144,7 @@ extern "C" int fn_801892EC(CActor* self) {
     v = self->Transform().Rotate(v);
     vector3 position = self->Position();
     if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(self->m_level, hit, self, 3,
-                                                                                                position, v, radius) && fn_80199054(self, hit)) {
+                                                                                                position, v, radius) && IsCollisionClimbable__13CPlayerObjectCFRC10CCollision(self, hit)) {
         vector3 source = SourcePosition__10CCollisionCFv(&hit);
         v = source - position;
         self->SetVelocity(self->Velocity() + v * 2.0f);

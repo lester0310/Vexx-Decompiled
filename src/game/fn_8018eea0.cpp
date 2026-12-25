@@ -23,7 +23,7 @@ static inline const Vec3* GetVelocity(const char* self) {
     return (phys != 0) ? (const Vec3*)(phys + 0x1C) : &m_ZeroVector__6CActor;
 }
 
-void fn_8018EEA0(char* self) {
+void UpdateLeaning__13CPlayerObjectFf(char* self) {
     if (*(int*)(self + 0x3848) != 0) {
         if (*(int*)(self + 0x3844) != 0) {
             fn_800D62F0(self, 1);

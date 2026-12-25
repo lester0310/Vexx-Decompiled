@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8017d67c
 // Address: 0x8017D67C - 0x8017D990 (size 0x314)
-// Symbol: fn_8017D67C
+// Symbol: ShouldDoWallKnockback__13CPlayerObjectCFRC10CCollisionRC6CActor
 
 struct vector3 {
     float X, Y, Z;
@@ -109,11 +109,11 @@ public:
 };
 
 extern "C" {
-    int fn_80179810(CPlayerObject* player, const vector3* normal, const float* maxAngle);
+    int PlayerFacingWall__13CPlayerObjectCFRC7vector3RCf(CPlayerObject* player, const vector3* normal, const float* maxAngle);
     int WallInFrontOfPlayer__13CPlayerObjectCFRC10CCollision(const CPlayerObject* self, const CCollision* col);
 }
 
-extern "C" int fn_8017D67C(CPlayerObject* self, const CCollision* col, CActor* other) {
+extern "C" int ShouldDoWallKnockback__13CPlayerObjectCFRC10CCollisionRC6CActor(CPlayerObject* self, const CCollision* col, CActor* other) {
     int ret = 0;
     int polyOk = 1;
     if (col->m_Poly != 0) {
@@ -123,7 +123,7 @@ extern "C" int fn_8017D67C(CPlayerObject* self, const CCollision* col, CActor* o
     int success = 0;
     if (polyOk) {
         float angleLimit = self->m_WallAngleDeg * lbl_8027A708;
-        if (fn_80179810(self, &col->m_Normal, &angleLimit)) {
+        if (PlayerFacingWall__13CPlayerObjectCFRC7vector3RCf(self, &col->m_Normal, &angleLimit)) {
             const vector3& vel = self->GetVelocity();
             float speed = x_sqrt__Ff(vel.X * vel.X + vel.Y * vel.Y + vel.Z * vel.Z);
             if (speed >= self->m_MinWallSpeed && self->m_Counter > 10) {

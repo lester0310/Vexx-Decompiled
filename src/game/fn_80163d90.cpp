@@ -3,7 +3,7 @@ extern "C" {
 extern void* lbl_802B3B60;
 void __ct__10CLinkEventFv(void*);
 
-void* fn_80163D90(char* self) {
+void* __ct__15CVexxLevelEventFv(char* self) {
     __ct__10CLinkEventFv(self);
     *(void**)(self + 0x28) = &lbl_802B3B60;
     return self;

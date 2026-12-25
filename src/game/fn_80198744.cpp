@@ -11,7 +11,7 @@ extern "C" {
 extern const Vec3 lbl_8031E428;
 extern const float lbl_8027CF70;
 void AddPhysics__6CActorFv(void*);
-int fn_801EF504(void*, int);
+int GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode(void*, int);
 }
 
 extern "C" void fn_80198744(void* player)
@@ -27,5 +27,5 @@ extern "C" void fn_80198744(void* player)
     ((Vec3*)(*(char**)(p + 0x114) + 0x1C))->Zero(zero);
     ((Vec3*)(p + 0x11C))->Zero(zero);
     *(int*)(p + 0xA64) = 2;
-    *(int*)(base + 0x25EC) = fn_801EF504(base, 46);
+    *(int*)(base + 0x25EC) = GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode(base, 46);
 }

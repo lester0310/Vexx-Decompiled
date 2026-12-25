@@ -10,7 +10,7 @@ void* Player__6CLevelCFi(void* level, int index);
 void NarrateLink__5CGameFP6CActorPCce(void* game, void* actor, const char* msg, ...);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float& a, const float& b);
 const float& fn_0x8022DBB4(const float& a, const float& b);
-void fn_80198054(void* player, int enable);
+void PauseDrowningTimer__13CPlayerObjectFi(void* player, int enable);
 void LogWarning__5CGameFPCce(void* game, const char* msg, ...);
 void fn_8018338C(void* player, float val);
 
@@ -21,7 +21,7 @@ static inline int HasFlag8(const char* p) {
     return v;
 }
 
-void fn_80161E88(char* self, void* a1, void* a2, char* target) {
+void Apply__19CVexxTimerLinkEventCFP6CActorP6CActorP6CActor(char* self, void* a1, void* a2, char* target) {
     (void)a1;
     (void)a2;
     void* game = _g_JinxedGame;
@@ -68,14 +68,14 @@ void fn_80161E88(char* self, void* a1, void* a2, char* target) {
         break;
     case 6:
         if (*(int*)(self + 0x2C) == 1) {
-            fn_80198054(player, 1);
+            PauseDrowningTimer__13CPlayerObjectFi(player, 1);
         } else {
             LogWarning__5CGameFPCce(game, lbl_8027658C);
         }
         break;
     case 7:
         if (*(int*)(self + 0x2C) == 1) {
-            fn_80198054(player, 0);
+            PauseDrowningTimer__13CPlayerObjectFi(player, 0);
         } else {
             LogWarning__5CGameFPCce(game, lbl_802765B8);
         }

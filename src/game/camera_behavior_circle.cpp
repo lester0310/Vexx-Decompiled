@@ -43,7 +43,7 @@ public:
     float YawTo(const vector3& point) const __asm__("fn_8011843C");
     vector3 PositionAt(float yaw) const __asm__("PositionBasedOnYaw__21CCameraCircleBehaviorCFf");
     void SetStartPosition() __asm__("fn_80117748");
-    float MaxYawDifference() const __asm__("fn_80117A20");
+    float MaxYawDifference() const __asm__("MinYawOffset__21CCameraCircleBehaviorCFv");
     float TargetYaw() const __asm__("CurrentlyDesiredYaw__21CCameraCircleBehaviorCFv");
     vector3 NextPosition(float dt) __asm__("CalculateCurrentPosition__21CCameraCircleBehaviorFf");
 
@@ -81,9 +81,9 @@ inline T* ActorCast(CActor* actor) {
 }
 
 extern "C" {
-vector3 FocusPosition(const CBlendedCamera* camera) __asm__("fn_80119A34");
+vector3 FocusPosition(const CBlendedCamera* camera) __asm__("FocusActorPosition__18CThirdPersonCameraCFv");
 
-void fn_801175EC(CCameraCircleBehavior* self) {
+void TurnOn__21CCameraCircleBehaviorFv(CCameraCircleBehavior* self) {
     self->Activate();
     self->SetStartPosition();
     if (self->Camera()) {
@@ -287,11 +287,11 @@ float CircleYawTo(const CCameraCircleBehavior* self, const vector3& point) {
     return -offset.Heading();
 }
 
-int fn_801184C4(CCameraCircleBehavior* self, CTextFileParser* parser) {
+int ParseProperty__21CCameraCircleBehaviorFR15CTextFileParser(CCameraCircleBehavior* self, CTextFileParser* parser) {
     int found = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026D8B0))
         found = 1;
-    else if (fn_80116B48(self, parser))
+    else if (ParseProperty__15CCameraBehaviorFR15CTextFileParser(self, parser))
         found = 1;
     return found;
 }

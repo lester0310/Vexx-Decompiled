@@ -20,7 +20,7 @@ extern const float lbl_8027A2E0;
 
 Actor* fn_800D2ACC(void*);
 
-void fn_801710F0(char* self, float dt) {
+void MoveActiveHandPoleClimbing__13CPlayerObjectFf(char* self, float dt) {
     float f31 = lbl_802A7AFC * dt;
     Actor* act = fn_800D2ACC(self);
     ActorVtbl* vtbl = *(ActorVtbl**)((char*)act + 0x58);

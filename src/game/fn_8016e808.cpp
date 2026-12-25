@@ -25,8 +25,8 @@ extern "C" {
     void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
     float x_ModAngle2__Ff(float);
     void SetRotations__6CActorFRC7radian3(void*, const radian3&);
-    void fn_8016A638(void*);
-    void fn_80196F8C(void*, int, float, float);
+    void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void*);
+    void SetStepping__13CPlayerObjectFiff(void*, int, float, float);
 }
 
 static inline void applyTurn(char* self, float turnStep) {
@@ -94,11 +94,11 @@ extern "C" void fn_8016E808(char* self) {
         *(float*)(self + 1436) += th->delta;
         applyTurn(self, lbl_8027A1A0);
     } else {
-        fn_8016A638(self);
+        CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(self);
         float maxStep = *(float*)(self + 860) * lbl_8027A1A4;
         applyTurn(self, maxStep);
     }
 
     *(float*)(self + 1436) = lbl_8027A1A0;
-    fn_80196F8C(self, 1, lbl_802A7A3C, lbl_802A7A3C);
+    SetStepping__13CPlayerObjectFiff(self, 1, lbl_802A7A3C, lbl_802A7A3C);
 }

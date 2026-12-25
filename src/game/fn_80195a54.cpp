@@ -11,7 +11,7 @@ extern const float lbl_8027CDC8;
 extern float lbl_802A7A3C;
 
 void AddPhysics__6CActorFv(void* actor);
-void fn_80196F8C(void* actor, int a, float f1, float f2);
+void SetStepping__13CPlayerObjectFiff(void* actor, int a, float f1, float f2);
 
 void fn_80195A54(void* self)
 {
@@ -29,6 +29,6 @@ void fn_80195A54(void* self)
     v->x = zero;
     *(float*)((char*)self + 0x848) = zero;
 
-    fn_80196F8C(self, 1, rate, rate);
+    SetStepping__13CPlayerObjectFiff(self, 1, rate, rate);
 }
 }

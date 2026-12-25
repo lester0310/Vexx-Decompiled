@@ -10,7 +10,7 @@ void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3*, const void*);
 void AddFloatingPhysics__6CActor(void*);
 void HandleDeath__6CActorFv(void*);
 
-void fn_80177FFC(char* self) {
+void HandleDeath__13CPlayerObjectFv(char* self) {
     Vec3 rot;
     typedef void (*VFn)(void*, int);
     char* entry = *(char**)(self + 608) + 608;

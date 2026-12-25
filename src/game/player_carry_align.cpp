@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - player_carry_align
 // Address: 0x801847CC - 0x80184B88 (size 0x3BC)
-// Symbol: fn_801847CC
+// Symbol: InitializeBoneOverrides__13CPlayerObjectFv
 //
 // Player setup: registers the action handlers and the limits for bending the upper body.
 // Owns .rodata 0x8027C1DC-0x8027C200, so those float constants must stay literals.
@@ -34,17 +34,17 @@ struct CPlayerClimb {
 extern "C" {
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(CPlayerObject*, int);
 void fn_800D62B8(CPlayerObject*, int action, ActionHandler handler, CPlayerObject* owner, int); // register
-void fn_801EF570(CPlayerClimb*); // apply the climber count
+void InitializeClimbAnimationHandPositionsSlotsForIK__12CPlayerClimbFv(CPlayerClimb*); // apply the climber count
 float x_ModAngle2__Ff(float);
 
-void fn_80184CA8(CPlayerObject*);
+void HeadTrackCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv(CPlayerObject*);
 void fn_80185E04(CPlayerObject*);
 void fn_80186248(CPlayerObject*);
 void fn_801864FC(CPlayerObject*);
 void fn_80187280(CPlayerObject*);
 void fn_8018AFB4(CPlayerObject*);
 void fn_8018C828(CPlayerObject*);
-void fn_8018D5EC(CPlayerObject*);
+void FootTrackingBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv(CPlayerObject*);
 
 // Defined in player_interact_switch.cpp.
 extern const float lbl_8027C200; // 20 degrees
@@ -54,7 +54,7 @@ extern const float lbl_8027C208; // 1.0f
 
 inline void CPlayerClimb::SetClimberCount(int count) {
     m_climberCount = count;
-    fn_801EF570(this);
+    InitializeClimbAnimationHandPositionsSlotsForIK__12CPlayerClimbFv(this);
 }
 
 struct CBoneOverride {
@@ -94,16 +94,16 @@ struct CPlayerObject {
 };
 
 // Sets up the carry, climb and pole actions of the player.
-extern "C" void fn_801847CC(CPlayerObject* self) {
+extern "C" void InitializeBoneOverrides__13CPlayerObjectFv(CPlayerObject* self) {
     self->m_climb.Setup(self);
     self->m_isActive = 1;
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x2000000);
     self->m_hasTarget = 0;
     self->m_target = vector3(0.0f, 0.0f, 0.0f);
 
-    fn_800D62B8(self, 4, fn_80184CA8, self, 0);
-    fn_800D62B8(self, 3, fn_80184CA8, self, 0);
-    fn_800D62B8(self, 2, fn_80184CA8, self, 0);
+    fn_800D62B8(self, 4, HeadTrackCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
+    fn_800D62B8(self, 3, HeadTrackCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
+    fn_800D62B8(self, 2, HeadTrackCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
     fn_800D62B8(self, 9, fn_80185E04, self, 0);
     fn_800D62B8(self, 10, fn_80185E04, self, 0);
     fn_800D62B8(self, 29, fn_801864FC, self, 0);
@@ -116,8 +116,8 @@ extern "C" void fn_801847CC(CPlayerObject* self) {
     fn_800D62B8(self, 19, fn_80186248, self, 0);
     fn_800D62B8(self, 49, fn_80187280, self, 0);
     fn_800D62B8(self, 45, fn_80187280, self, 0);
-    fn_800D62B8(self, 51, fn_8018D5EC, self, 0);
-    fn_800D62B8(self, 47, fn_8018D5EC, self, 0);
+    fn_800D62B8(self, 51, FootTrackingBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
+    fn_800D62B8(self, 47, FootTrackingBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
     fn_800D62B8(self, 0, fn_8018AFB4, self, 0);
     fn_800D62B8(self, 1, fn_8018C828, self, 0);
 

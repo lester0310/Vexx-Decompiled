@@ -17,7 +17,7 @@ void x_sincos__FfRfRf(float angle, float& s, float& c);
 Mat4* fn_80244798(Mat4* dst, const Mat4* rhs);
 void SetObjectToWorld__6CActorFRC7matrix4(void* actor, const Mat4* mat);
 
-void fn_8017E384(const char* self) {
+void SetCarriedActorPositionRotation__13CPlayerObjectFv(const char* self) {
     // Locals in one struct: frame layout mat@8 scale@72 rot@88 s/c@152, 192-byte frame.
     struct { Mat4 mat; Vec3 scale; float p0; Mat4 rot; float s, c; float pad[1]; } L;
     L.scale = *(const Vec3*)(*(const char* const*)(self + 0xD30) + 0x94);

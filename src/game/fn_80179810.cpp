@@ -42,7 +42,7 @@ inline void Vec3::Normalize(const float* q, const Vec3* p) {
     }
 }
 
-extern "C" int fn_80179810(const void* self, const Vec3* targetDir, const float* anglePtr) {
+extern "C" int PlayerFacingWall__13CPlayerObjectCFRC7vector3RCf(const void* self, const Vec3* targetDir, const float* anglePtr) {
     Vec3 fwd = ForwardInWorld__6CActorCFv(self);
     Vec3 dir;
     const Vec3* pd = &dir;

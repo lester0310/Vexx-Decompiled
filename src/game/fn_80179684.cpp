@@ -21,10 +21,10 @@ extern const Vec3 lbl_8031E3C0;
 int fn_80188234(void* self, float arg);
 void WorldDirection__6CActorCFRC7vector3(Vec3* out, const void* self, const Vec3* in);
 SweepProbe* __ct__11CSpaceProbeFPC6CLevelfiRC7vector3RC7vector3RC7vector3(void* probe, void* level, int mask, const Vec3* ax, const Vec3* ay, const Vec3* az, float r);
-int fn_8021671C(void* probe, float x, float y, float z);
+int MoveAsFarAsPossibleBy__11CSpaceProbeFfff(void* probe, float x, float y, float z);
 int fn_80175754(void* self, int flag, void* hitData, float arg);
 
-int fn_80179684(char* self) {
+int AttemptCliffGrab__13CPlayerObjectFv(char* self) {
     if (fn_80188234(self, lbl_8027A604) != 0)
         goto fail;
 
@@ -75,10 +75,10 @@ int fn_80179684(char* self) {
         *(int*)&probe.origin.x = ix;
         *(int*)&probe.origin.y = iy;
         *(int*)&probe.origin.z = iz;
-        if (fn_8021671C(sweep, dirOut.x, dirOut.y, dirOut.z) != 0) {
+        if (MoveAsFarAsPossibleBy__11CSpaceProbeFfff(sweep, dirOut.x, dirOut.y, dirOut.z) != 0) {
             float d2 = lbl_802A7A28;
             dirOut.y = d2 + d2;
-            if (fn_8021671C(sweep, dirOut.x, dirOut.y, dirOut.z) != 0)
+            if (MoveAsFarAsPossibleBy__11CSpaceProbeFfff(sweep, dirOut.x, dirOut.y, dirOut.z) != 0)
                 goto fail;
         }
 

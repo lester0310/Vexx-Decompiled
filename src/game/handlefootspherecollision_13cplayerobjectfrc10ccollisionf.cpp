@@ -278,14 +278,14 @@ int WallInFrontOfPlayer__13CPlayerObjectCFRC10CCollision(const CPlayerObject*, c
 int fn_8017C5CC(CPlayerObject*, CCollision&, float);
 int CheckForGroundJustBelowFeet__13CPlayerObjectFR10CCollision(CPlayerObject*, CCollision&);
 void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
-void fn_80197A34(CPlayerObject*);
+void ZeroPitchAndRoll__13CPlayerObjectFv(CPlayerObject*);
 void fn_80197548(CPlayerObject*, float);
 int fn_8016A2E8(CPlayerObject*, int, const vector3&);
-void fn_80189D38(CPlayerObject*);
+void SlideDownSlope__13CPlayerObjectFv(CPlayerObject*);
 void fn_8016AF80(CPlayerObject*);
 void fn_8017A918(CPlayerObject*);
-int fn_8017AC60(CPlayerObject*, const CCollision&);
-int fn_8017AD40(CPlayerObject*, const CCollision&);
+int CheckForFeetHangingOverEdge__13CPlayerObjectCFRC10CCollision(CPlayerObject*, const CCollision&);
+int HandleFeetHangingOverEdge__13CPlayerObjectFRC10CCollision(CPlayerObject*, const CCollision&);
 }
 
 static inline float Abs(float value) { return value < 0.0f ? -value : value; }
@@ -372,7 +372,7 @@ extern "C" int HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf(CPlaye
     }
     self->m_ground = ground;
     if (self->State() == 33 || self->State() == 34 || self->State() == 35) {
-        fn_80197A34(self);
+        ZeroPitchAndRoll__13CPlayerObjectFv(self);
         vector3 position = collision.m_position;
         position.y += Abs(lbl_8031E3AC) + lbl_802A7A20;
         SetPosition__6CActorFRC7vector3(self, position);
@@ -386,7 +386,7 @@ extern "C" int HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf(CPlaye
             self->m_ground = ground;
             self->SetGround();
             fn_8016A2E8(self, 0, self->m_groundNormal);
-            fn_80189D38(self);
+            SlideDownSlope__13CPlayerObjectFv(self);
         } else {
             switch (self->StateId()) {
             case 32:
@@ -425,7 +425,7 @@ extern "C" int HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf(CPlaye
         }
         stops = 0;
     } else if (self->m_slides) {
-        fn_80189D38(self);
+        SlideDownSlope__13CPlayerObjectFv(self);
     } else {
         switch (self->StateId()) {
         case 11:
@@ -435,12 +435,12 @@ extern "C" int HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf(CPlaye
         case 35:
         case 37:
         case 84:
-            fn_80197A34(self);
+            ZeroPitchAndRoll__13CPlayerObjectFv(self);
             fn_8017A918(self);
             break;
         default:
-            if (fn_8017AC60(self, collision)) {
-                fn_8017AD40(self, collision);
+            if (CheckForFeetHangingOverEdge__13CPlayerObjectCFRC10CCollision(self, collision)) {
+                HandleFeetHangingOverEdge__13CPlayerObjectFRC10CCollision(self, collision);
             }
             break;
         }
@@ -454,7 +454,7 @@ extern "C" int HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf(CPlaye
     // STAND-IN, NOT RECOVERED CODE. A port does not need it: leave MATCHING_BUILD undefined.
     //
     // Why it is here: the original had a block at this point that left no instructions in the game, only traces of it:
-    //  - `collision` stays in use after the call to fn_8017AD40. That puts it in r29 instead of r30, moves two other
+    //  - `collision` stays in use after the call to HandleFeetHangingOverEdge__13CPlayerObjectFRC10CCollision. That puts it in r29 instead of r30, moves two other
     //    variables with it, and swaps the two register copies before that call.
     //  - two vectors shared the stack here. CDamageInfo below reuses their space, so the stack frame is 8 bytes smaller.
     // Without this block the function has the same 737 instructions, but with other registers and stack offsets.

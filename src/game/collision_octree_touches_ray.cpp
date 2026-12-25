@@ -1,7 +1,7 @@
 #include "game/Q_CollisionOctree.hpp"
 
 extern "C" {
-bool fn_8011E05C(const COneWayOctree<CCollisionOctreeNode>* pNode, const vector3& start, const vector3& movement)
+bool TouchesRay__20CCollisionOctreeNodeCFRC7vector3RC7vector3(const COneWayOctree<CCollisionOctreeNode>* pNode, const vector3& start, const vector3& movement)
 {
     const float eps = 0.01f;
 

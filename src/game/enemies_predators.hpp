@@ -134,7 +134,7 @@ void takeDamage(Creature*, Hit*, int) __asm__("fn_801C9754");
 PredatorTable* __ct__9CCreatureFPCcPCcPCc(PredatorTable*, int, int, int);
 void fn_801CF850(PredatorTable*, int);
 void fn_8020EA20(BoneChain*, Creature*, int, Reach, int);
-void fn_8020EB00(BoneChain*, float);
+void Update__16CInterestManagerFf(BoneChain*, float);
 void __ct__16CInterestManagerFv(BoneChain*);
 void fn_8020F08C(BoneChain*, int);
 void fn_801DA270(Predator*, float);

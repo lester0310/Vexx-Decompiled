@@ -17,7 +17,7 @@ float x_acos__Ff(float);
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
     void*, void*, void*, int, void*, Vec3*, float);
 
-int fn_80178C30(char* self, char* collision) {
+int CheckForLeapingFromWaterToShore__13CPlayerObjectFRC10CCollision(char* self, char* collision) {
     char* object = *(char**)collision;
     int allowed = 1;
     if (object) {

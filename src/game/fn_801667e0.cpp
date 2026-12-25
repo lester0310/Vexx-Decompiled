@@ -11,7 +11,7 @@ int VexxPowerLimit__11CJinxedGameCFv(void *game);
 void SetVexxPowerLevel__11CJinxedGameFi(void *game, int val);
 int VexxPowerIsOn__11CJinxedGameCFv(void *game);
 void SetVexxPowerOn__11CJinxedGameFi(void *game, int val);
-void fn_801667E0(char *self, float dt)
+void Update__17CVexxFireBallModeFf(char *self, float dt)
 {
   void *game = _g_JinxedGame;
   *((float *) (self + 4)) -= dt;

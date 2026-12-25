@@ -20,7 +20,7 @@ struct EventData {
     unsigned int field_30;
 };
 
-void fn_8016368C(EventData* self, CActor* a, CActor* b, CActor* target) {
+void Apply__24CVexxConstraintLinkEventCFP6CActorP6CActorP6CActor(EventData* self, CActor* a, CActor* b, CActor* target) {
     CPlayerObject* player =
         (CPlayerObject*)Player__11CJinxedGameCFv(_g_JinxedGame);
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_80276780);

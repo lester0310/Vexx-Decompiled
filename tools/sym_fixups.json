@@ -1036,6 +1036,14 @@
   [
    "ListOverlayActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_",
    "ListOverlayActors__17CActorRenderGridsCFR22CQuickVector<P6CActor>"
+  ],
+  [
+   "ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi",
+   "ListActors__20CActorCollisionGridsCFR22CQuickVector<P6CActor>RCQ212Intersection4CBoxi"
+  ],
+  [
+   "ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RC7vector3i",
+   "ListActors__20CActorCollisionGridsCFR22CQuickVector<P6CActor>RC7vector3i"
   ]
  ],
  "ps2_material_and_shadow_managers.o": [
@@ -3294,6 +3302,10 @@
   [
    "push_back__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_Q25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform__FRCQ48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform",
    "push_back__Q25x_std158vector<Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform,Q25x_std75allocator<Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform>>FRCQ48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform"
+  ],
+  [
+   "__ct__57CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_Fv",
+   "__ct__57CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>Fv"
   ]
  ],
  "minigame_camera_list_copies.o": [
@@ -3822,6 +3834,14 @@
   [
    "erase__62CSimpleInlineFrontList_6CActor_28CActorsInSameUpdateGridLinks_FRP6CActorP6CActor",
    "erase__62CSimpleInlineFrontList<6CActor,28CActorsInSameUpdateGridLinks>FRP6CActorP6CActor"
+  ],
+  [
+   "ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi",
+   "ListActors__20CActorCollisionGridsCFR22CQuickVector<P6CActor>RCQ212Intersection4CBoxi"
+  ],
+  [
+   "ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RC7vector3i",
+   "ListActors__20CActorCollisionGridsCFR22CQuickVector<P6CActor>RC7vector3i"
   ]
  ],
  "actor_collision_placement.o": [
@@ -3906,6 +3926,10 @@
   [
    "HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor",
    "HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector<P6CActor>PC6CActor"
+  ],
+  [
+   "ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RC7vector3i",
+   "ListActors__20CActorCollisionGridsCFR22CQuickVector<P6CActor>RC7vector3i"
   ]
  ],
  "actor_particle_following.o": [
@@ -7473,6 +7497,14 @@
   [
    "reserve__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FUi",
    "reserve__Q25x_std104vector<Q213CPlayerObject18PendingButtonPress,Q25x_std48allocator<Q213CPlayerObject18PendingButtonPress>>FUi"
+  ],
+  [
+   "Update__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_FfP13CPlayerObject",
+   "Update__68CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>FfP13CPlayerObject"
+  ],
+  [
+   "SetActions__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_FPCQ268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_7CActioni",
+   "SetActions__68CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>FPCQ268CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>7CActioni"
   ]
  ],
  "stl_containers_debug_tail.o": [
@@ -10208,7 +10240,7 @@
   ],
   [
    "CircleMaxYawDifference",
-   "fn_80117A20"
+   "MinYawOffset__21CCameraCircleBehaviorCFv"
   ],
   [
    "CircleTargetYaw",
@@ -15947,6 +15979,10 @@
   [
    "empty__Q25x_std66list_17safe_ptr_Q25x_std30allocator_17safe_ptr__CFv",
    "empty__Q25x_std66list<17safe_ptr,Q25x_std30allocator<17safe_ptr>>CFv"
+  ],
+  [
+   "Update__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_FfP13CPlayerObject",
+   "Update__68CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>FfP13CPlayerObject"
   ]
  ],
  "fn_8018f87c.o": [
@@ -18037,6 +18073,38 @@
   [
    "erase__53CSimpleInlineFrontList_5CProp_20CPropRenderGridLinks_FRP5CPropP5CProp",
    "erase__53CSimpleInlineFrontList<5CProp,20CPropRenderGridLinks>FRP5CPropP5CProp"
+  ]
+ ],
+ "collision_octree_query.o": [
+  [
+   "FindCollisionFromSphere__16CCollisionOctreeFR10CCollisionPC37COneWayOctree_20CCollisionOctreeNode_RC11CSphereCastRCQ212Intersection4CBox",
+   "FindCollisionFromSphere__16CCollisionOctreeFR10CCollisionPC37COneWayOctree<20CCollisionOctreeNode>RC11CSphereCastRCQ212Intersection4CBox"
+  ],
+  [
+   "ListNodesTouchingBox__16CCollisionOctreeFR26CCollisionOctreeCachedInfoPC37COneWayOctree_20CCollisionOctreeNode_",
+   "ListNodesTouchingBox__16CCollisionOctreeFR26CCollisionOctreeCachedInfoPC37COneWayOctree<20CCollisionOctreeNode>"
+  ]
+ ],
+ "collision_octree_traverse.o": [
+  [
+   "FindCollisionFromSphere__16CCollisionOctreeFR10CCollisionPC37COneWayOctree_20CCollisionOctreeNode_RC11CSphereCastRCQ212Intersection4CBox",
+   "FindCollisionFromSphere__16CCollisionOctreeFR10CCollisionPC37COneWayOctree<20CCollisionOctreeNode>RC11CSphereCastRCQ212Intersection4CBox"
+  ],
+  [
+   "ListNodesTouchingBox__16CCollisionOctreeFR26CCollisionOctreeCachedInfoPC37COneWayOctree_20CCollisionOctreeNode_",
+   "ListNodesTouchingBox__16CCollisionOctreeFR26CCollisionOctreeCachedInfoPC37COneWayOctree<20CCollisionOctreeNode>"
+  ]
+ ],
+ "setup_13cplayerobjectfv.o": [
+  [
+   "SetActions__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_FPCQ268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_7CActioni",
+   "SetActions__68CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>FPCQ268CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>7CActioni"
+  ]
+ ],
+ "fn_801ac0f8.o": [
+  [
+   "__ct__57CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_Fv",
+   "__ct__57CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>Fv"
   ]
  ]
 }

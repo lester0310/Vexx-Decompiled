@@ -33,7 +33,7 @@ CCylinderCollisionPart* __ct__22CCylinderCollisionPartFv(CCylinderCollisionPart*
 }
 
 // SetRadius
-void fn_80122A24(CCylinderCollisionPart* self)
+void SetRadius__22CCylinderCollisionPartFv(CCylinderCollisionPart* self)
 {
     const CylinderVec3* d = &self->m_Dimensions;
     float width = d->x >= d->z ? d->x : d->z;
@@ -43,7 +43,7 @@ void fn_80122A24(CCylinderCollisionPart* self)
 }
 
 // FindCollision
-int fn_80122A90(const CCylinderCollisionPart*, void*, const CylinderVec3*, const CylinderVec3*, float) { return 0; }
+int FindCollision__22CCylinderCollisionPartCFR10CCollisionRC7vector3RC7vector3f(const CCylinderCollisionPart*, void*, const CylinderVec3*, const CylinderVec3*, float) { return 0; }
 
 // ContainsPoint
 int fn_80122A98(const CCylinderCollisionPart* self, const CylinderVec3* point)
@@ -69,7 +69,7 @@ void fn_80122B28(const CCylinderCollisionPart* self, const unsigned int* color)
 }
 
 // TestIntersectionWithSphere
-int fn_80122B7C(const CCylinderCollisionPart*, const CylinderVec3*, float) { return 0; }
+int TestIntersectionWithSphere__22CCylinderCollisionPartCFRC7vector3f(const CCylinderCollisionPart*, const CylinderVec3*, float) { return 0; }
 // FindIntersectionWithSphere
-int fn_80122B84(const CCylinderCollisionPart*, CylinderVec3*, const CylinderVec3*, float) { return 0; }
+int FindIntersectionWithSphere__22CCylinderCollisionPartCFR7vector3RC7vector3f(const CCylinderCollisionPart*, CylinderVec3*, const CylinderVec3*, float) { return 0; }
 }

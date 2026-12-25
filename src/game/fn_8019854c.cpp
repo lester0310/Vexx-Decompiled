@@ -4,7 +4,7 @@ void fn_80168B1C(void*);
 void UpdateDuringPerformance__6CActorFf(void*, float);
 
 
-void fn_8019854C(void* self, float dt) {
+void UpdateDuringPerformance__13CPlayerObjectFf(void* self, float dt) {
     fn_80168B1C(self);
     UpdateDuringPerformance__6CActorFf(self, dt);
 }

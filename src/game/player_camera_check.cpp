@@ -7,7 +7,7 @@ void fn_80177EDC(void*);
 void* fn_80197AB0(void*);
 
 // 0x80168DB8: Check camera behavior relative to cliff/ledge state
-void fn_80168DB8(void* player)
+void ManageBattleCam__13CPlayerObjectFv(void* player)
 {
     char* p = static_cast<char*>(player);
     int behavior = FollowBehavior__13CJinxedCameraCFv(

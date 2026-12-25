@@ -99,7 +99,7 @@ extern const vector3 lbl_8031ECF4; // zeroed vector (.bss)
 
 int fn_80188234(void*);                                // JinxCanStandHere
 void SetCollides__6CActorFi(void*, int);
-int fn_801EE5A4(void*);                                // CanIGrabAWall
+int CanIGrabAWall__12CPlayerClimbFv(void*);                                // CanIGrabAWall
 int fn_801E968C(void*, const void*);                   // CWallClimber::Start
 int fn_801E8C94(void*, float, float, const vector3&);  // CWallClimber::Move
 void OrientPlayerOnCliff__13CPlayerObjectFv(void*);
@@ -127,7 +127,7 @@ int fn_80175754(CPlayerObject* self, CActor* actor, CCollision* collision) {
         ((material->m_flags & 4) != 0 ||
          (collision->m_polygon != 0 &&
           collision->m_polygon->m_flags & 8) != 0)) {
-        if (fn_801EE5A4(self->m_wallGrab) != 0) {
+        if (CanIGrabAWall__12CPlayerClimbFv(self->m_wallGrab) != 0) {
             self->SetState(52);
         }
         SetCollides__6CActorFi(self, 1);

@@ -8,7 +8,7 @@ void fn_800D5944(void*, int);
 int fn_80197030(void*);
 void fn_801979FC(void*);
 void fn_8016B124(void*, int, float);
-void fn_80178534(void*);
+void EnterWater__13CPlayerObjectFv(void*);
 
 void fn_8016DD68(void* self, float f1) {
     char* p = (char*)self;
@@ -45,7 +45,7 @@ void fn_8016DD68(void* self, float f1) {
     }
 
     if (*(unsigned char*)(p + 105) & 32) {
-        fn_80178534(self);
+        EnterWater__13CPlayerObjectFv(self);
     }
 }
 }

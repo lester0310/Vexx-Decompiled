@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - collision_octree_traverse
 // Address: 0x8011F39C - 0x8011F680 (size 0x2E4)
-// Symbol: fn_8011F39C
+// Symbol: FindCollisionFromSphere__16CCollisionOctreeCFR10CCollisionRC11CSphereCast
 //
 // Owns .rodata 0x8026E0C4-0x8026E0C8, so the float constant must stay a literal.
 // Uses its own small view of the octree classes, limited to the members this function reads.
@@ -19,9 +19,9 @@ class CCollisionOctree;
 
 extern "C" {
 void Enclose__Q212Intersection4CBoxFRC11CSphereCast(CBox*, const CSphereCast&); // encloses a sphere cast
-bool fn_8011FD18(CCollision&, COctreeNode*, const CSphereCast&, const CBox&);
-bool fn_8011FEEC(CCollision&, const CSphereCast&, const CCachedNodes&);
-void fn_8012015C(CCachedNodes&, COctreeNode*); // lists the nodes that touch the cached box
+bool FindCollisionFromSphere__16CCollisionOctreeFR10CCollisionPC37COneWayOctree_20CCollisionOctreeNode_RC11CSphereCastRCQ212Intersection4CBox(CCollision&, COctreeNode*, const CSphereCast&, const CBox&);
+bool FindCachedCollisionFromSphere__16CCollisionOctreeFR10CCollisionRC11CSphereCastRC26CCollisionOctreeCachedInfo(CCollision&, const CSphereCast&, const CCachedNodes&);
+void ListNodesTouchingBox__16CCollisionOctreeFR26CCollisionOctreeCachedInfoPC37COneWayOctree_20CCollisionOctreeNode_(CCachedNodes&, COctreeNode*); // lists the nodes that touch the cached box
 void LogWarning__5CGameFPCce(CGame*, const char*, ...);
 void UseCachedNodes__16CCollisionOctreei(CCollisionOctree*, int);
 
@@ -101,7 +101,7 @@ public:
 // Finds a better collision for a moving sphere. While the node cache is on, only the nodes near the
 // last cast are tested. A cache that overflows is skipped for 100 casts, then switched off for good
 // once its retries run out.
-extern "C" bool fn_8011F39C(CCollisionOctree* self, CCollision& collision, const CSphereCast& cast) {
+extern "C" bool FindCollisionFromSphere__16CCollisionOctreeCFR10CCollisionRC11CSphereCast(CCollisionOctree* self, CCollision& collision, const CSphereCast& cast) {
     lbl_802A6484++;
     CBox box(cast);
     bool found = false;
@@ -119,11 +119,11 @@ extern "C" bool fn_8011F39C(CCollisionOctree* self, CCollision& collision, const
                 self->m_cached->m_box.m_max.x += 1.0f;
                 self->m_cached->m_box.m_max.y += 1.0f;
                 self->m_cached->m_box.m_max.z += 1.0f;
-                fn_8012015C(*self->m_cached, self->m_root);
+                ListNodesTouchingBox__16CCollisionOctreeFR26CCollisionOctreeCachedInfoPC37COneWayOctree_20CCollisionOctreeNode_(*self->m_cached, self->m_root);
             }
             if (!self->m_cached->IsFull()) {
                 usedCache = true;
-                found = fn_8011FEEC(collision, cast, *self->m_cached);
+                found = FindCachedCollisionFromSphere__16CCollisionOctreeFR10CCollisionRC11CSphereCastRC26CCollisionOctreeCachedInfo(collision, cast, *self->m_cached);
             } else {
                 self->m_cached->Clear();
                 usedCache = false;
@@ -138,7 +138,7 @@ extern "C" bool fn_8011F39C(CCollisionOctree* self, CCollision& collision, const
         }
     }
     if (!usedCache) {
-        found = fn_8011FD18(collision, self->m_root, cast, box);
+        found = FindCollisionFromSphere__16CCollisionOctreeFR10CCollisionPC37COneWayOctree_20CCollisionOctreeNode_RC11CSphereCastRCQ212Intersection4CBox(collision, self->m_root, cast, box);
     }
     if (found && collision.m_face) {
         int index = collision.m_face->m_materialIndex;

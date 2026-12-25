@@ -174,7 +174,7 @@ extern const char lbl_802686B0[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_802686CC[] = "Filename not saved in release builds.";
 
 // 0x800DCD78 (356 bytes): Initialize__7CCameraFv
-void fn_800DCD78(CCamera* self) {
+void Initialize__7CCameraFv(CCamera* self) {
     SetZLimits__4viewff(&self->cameraView, 0.1f, 2000.0f);
     SetXFOV__4viewf(&self->cameraView, _g_Game->fieldOfView * 0.017453292f);
     self->shake.Zero();
@@ -196,7 +196,7 @@ inline vector3 Angles(const CActor* self) {
 }
 
 // 0x800DCEDC (1476 bytes): RecomputeMatrices__7CCameraCFPC7matrix4
-void fn_800DCEDC(CCamera* self, const matrix4* parent) {
+void RecomputeMatrices__7CCameraCFPC7matrix4(CCamera* self, const matrix4* parent) {
     matrix4 matrix;
     {
         vector3 angles = Angles(self);
@@ -218,7 +218,7 @@ void fn_800DCEDC(CCamera* self, const matrix4* parent) {
 }
 
 // 0x800DD4A0 (1064 bytes): HandleLevelPreRender__7CCameraFv
-void fn_800DD4A0(CCamera* self) {
+void HandleLevelPreRender__7CCameraFv(CCamera* self) {
     GetMatrix__C4viewP7matrix4(&self->cameraView, &self->viewToWorld);
     self->worldToView = self->viewToWorld;
     self->worldToView.InvertSRT();
@@ -239,16 +239,16 @@ CCamera* __ct__7CCameraFv(CCamera* self) {
     __ct__6CActorFv_800BA1C4(self);
     self->methods = lbl_802AB3A8;
     __ct__4viewFv(&self->cameraView);
-    fn_800DCD78(self);
+    Initialize__7CCameraFv(self);
     return self;
 }
 
 // 0x800DD924 (76 bytes): __ct__7CCameraFPCcPCcPCc
-CCamera* fn_800DD924(CCamera* self, const char* name, const char* type, const char* tag) {
+CCamera* __ct__7CCameraFPCcPCcPCc(CCamera* self, const char* name, const char* type, const char* tag) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, type, tag);
     self->methods = lbl_802AB3A8;
     __ct__4viewFv(&self->cameraView);
-    fn_800DCD78(self);
+    Initialize__7CCameraFv(self);
     return self;
 }
 
@@ -260,7 +260,7 @@ void __dt__7CCameraFv(CCamera* self, int flags) {
 }
 
 // 0x800DD9C0 (132 bytes): SetLookAtPoint__7CCameraFRC7vector3RC7vector3
-void fn_800DD9C0(CCamera* self, const vector3& position, const vector3& target) {
+void SetLookAtPoint__7CCameraFRC7vector3RC7vector3(CCamera* self, const vector3& position, const vector3& target) {
     SetPosition__6CActorFRC7vector3(self, position);
     SetPosition__4viewQ24view6systemRC7vector3(&self->cameraView, 0, position);
     SetLookAtPoint__7CCameraFRC7vector3(self, target + self->shake);
@@ -272,19 +272,19 @@ void SetLookAtPoint__7CCameraFRC7vector3(CCamera* self, const vector3& target) {
 }
 
 // 0x800DDAAC (152 bytes): AddCameraShake__7CCameraFff
-void fn_800DDAAC(CCamera* self, float x, float y) {
+void AddCameraShake__7CCameraFff(CCamera* self, float x, float y) {
     self->shake += WorldDirection__6CActorCFRC7vector3(self, vector3(x, y, 0.0f));
     SetPosition__4viewQ24view6systemRC7vector3(&self->cameraView, 0, self->position);
 }
 
 // 0x800DDB44 (28 bytes). Ends the shake.
-void fn_800DDB44(CCamera* self) { self->shake.Zero(); }
+void HandleLevelPostRender__7CCameraFv(CCamera* self) { self->shake.Zero(); }
 
 // 0x800DDB60 (36 bytes)
 void fn_800DDB60(CCamera* self, matrix4& matrix) { GetV2WMatrix__4viewFR7matrix4(&self->cameraView, matrix); }
 
 // 0x800DDB84 (32 bytes)
-void fn_800DDB84(CCamera* self, float time) { Update__6CActorFf(self, time); }
+void Update__7CCameraFf(CCamera* self, float time) { Update__6CActorFf(self, time); }
 
 // Not read by any code. INFERRED: they belong to functions that the original linker removed.
 extern const float lbl_8026875C[] = {0.0f, 1e8f};

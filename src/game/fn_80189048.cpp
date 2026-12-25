@@ -10,7 +10,7 @@ extern const float lbl_802A7AA0;
 
 void fn_8016B124(void*, int);
 int fn_80251790(void*, int);
-int fn_80179684(void*);
+int AttemptCliffGrab__13CPlayerObjectFv(void*);
 void fn_8017A820(void*, int);
 int fn_801892EC(void*);
 int fn_80188234(void*, float);
@@ -29,7 +29,7 @@ void fn_80189048(char* self, float dt) {
     if (fn_80251790(self + 0x530, 0) == 0) {
         float zero = lbl_8027C304;
         *(float*)(self + 0x894) = zero;
-        if (fn_80179684(self) == 0) {
+        if (AttemptCliffGrab__13CPlayerObjectFv(self) == 0) {
             float val = *(float*)(self + 0xFB4);
             if (val <= zero) {
                 fn_8017A820(self, 1);

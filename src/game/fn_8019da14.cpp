@@ -88,7 +88,7 @@ extern int lbl_802A79F8;
 
 int fn_8019EDB4(CActor*, CActor*);
 int fn_8019EDD8(CActor*, CActor*, CActor*);
-void fn_80176394(CActor*, const vector3*);
+void HandleFlinch__13CPlayerObjectFRC7vector3(CActor*, const vector3*);
 CCamera* fn_80198314(CActor*);
 void fn_801F0798(CCamera*, CActor*);
 
@@ -125,7 +125,7 @@ int fn_8019DA14(CActor* self, CActor* target, float amount, int kind, CActor* so
                     break;
                 case 1:
                     handled = 1;
-                    fn_80176394(player, &target->m_position);
+                    HandleFlinch__13CPlayerObjectFRC7vector3(player, &target->m_position);
                     break;
                 case 2:
                     handled = 0;
@@ -134,10 +134,10 @@ int fn_8019DA14(CActor* self, CActor* target, float amount, int kind, CActor* so
                 if (!handled) {
                     switch (player->State()) {
                     case 57:
-                        fn_80176394(target, &player->m_position);
+                        HandleFlinch__13CPlayerObjectFRC7vector3(target, &player->m_position);
                         break;
                     case 58:
-                        fn_80176394(target, &player->m_position);
+                        HandleFlinch__13CPlayerObjectFRC7vector3(target, &player->m_position);
                         break;
                     case 59:
                         if (TeamMask(team) && !target->IsDead()) {

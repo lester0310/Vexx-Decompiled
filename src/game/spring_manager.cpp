@@ -152,9 +152,9 @@ inline void SpringSystem::connect() {
     x_memcpy_pointer(second, first, count * sizeof(SpringPoint));
 }
 extern "C" {
-Actor* fn_800EDE84(SpringManager* self, const char* name, const char* a, const char* b);
+Actor* __ct__14CSpringManagerFPCcPCcPCc(SpringManager* self, const char* name, const char* a, const char* b);
 void fn_800EDFA0(SpringManager* self);
-void fn_800EE790(SpringSystem* self, int count);
+void BuildChain__13CSpringSystemFi(SpringSystem* self, int count);
 SpringSystem* fn_800EE9B4(SpringSystem* self);
 
 // Strings of the inline functions in x_debug.hpp.
@@ -178,7 +178,7 @@ extern const CProperty lbl_80269E1C[] = {
 // 0x800ED4F4 CSpringManager::SetupSprings
 void fn_800ED4F4(SpringManager* self) {
     self->field2AC = 0;
-    fn_800EE790(&self->system, size__Q25x_std102list(self->list));
+    BuildChain__13CSpringSystemFi(&self->system, size__Q25x_std102list(self->list));
     RegisteredIt it;
     for (it = begin__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv(self->list); it != fn_80244F94(self->list); ++it) {
         RegisteredActor* registered = *it;
@@ -246,7 +246,7 @@ void fn_800ED738(SpringManager* self) {
 }
 
 // 0x800EDB64 CSpringManager::ApplyPassengerForcesToSprings
-void fn_800EDB64(SpringManager* self) {
+void ApplyPassengerForcesToSprings__14CSpringManagerFv(SpringManager* self) {
     RegisteredIt it;
     for (it = begin__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv(self->list); it != fn_80244F94(self->list); ++it) {
         Actor* actor = (*it)->actor;
@@ -272,11 +272,11 @@ extern const char lbl_80269ED8[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x800EDE3C fn_800EDE3C
 Actor* fn_800EDE3C(const char* name, const char* a, const char* b) {
-    return fn_800EDE84((SpringManager*)__nw__FUi(728), name, a, b);
+    return __ct__14CSpringManagerFPCcPCcPCc((SpringManager*)__nw__FUi(728), name, a, b);
 }
 
 // 0x800EDE84 CSpringManager::CSpringManager
-Actor* fn_800EDE84(SpringManager* self, const char* name, const char* a, const char* b) {
+Actor* __ct__14CSpringManagerFPCcPCcPCc(SpringManager* self, const char* name, const char* a, const char* b) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, a, b);
     self->methods = lbl_802AE318;
     fn_800EE9B4(&self->system);
@@ -317,7 +317,7 @@ void fn_800EDFA0(SpringManager* self) {
 }
 
 // 0x800EE030 CSpringManager::ParseProperty
-bool fn_800EE030(SpringManager* self, Parser* parser) {
+bool ParseProperty__14CSpringManagerFR15CTextFileParser(SpringManager* self, Parser* parser) {
     bool parsed = false;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80269E1C)) parsed = true;
     else if (ParseProperty__6CActorFR15CTextFileParser(self, parser)) parsed = true;
@@ -333,7 +333,7 @@ void fn_800EE098(SpringManager* self) {
 }
 
 // 0x800EE0E0 CSpringManager::RegisterActor
-void fn_800EE0E0(SpringManager* self, Actor* actor, int point, float x, float y) {
+void RegisterActor__14CSpringManagerFP6CActoriff(SpringManager* self, Actor* actor, int point, float x, float y) {
     if (self->field2AC) {
         RegisteredActor* added = new RegisteredActor(actor, point, x, y);
         if (empty__Q25x_std102list(self->list)) push_front__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__FRCPQ214CSpringManager16CRegisteredActor(self->list, &added);
@@ -348,19 +348,19 @@ void fn_800EE0E0(SpringManager* self, Actor* actor, int point, float x, float y)
 
 // 0x800EE210 CSpringManager::Update
 void fn_800ED4F4(SpringManager*);
-void fn_800EDB64(SpringManager*);
+void ApplyPassengerForcesToSprings__14CSpringManagerFv(SpringManager*);
 void fn_800ED738(SpringManager*);
-void fn_800EEA74(SpringSystem*);
-void fn_800EEABC(SpringSystem*, float);
-void fn_800EE210(SpringManager* self, float seconds) {
+void ResetForces__13CSpringSystemFv(SpringSystem*);
+void Update__13CSpringSystemFf(SpringSystem*, float);
+void Update__14CSpringManagerFf(SpringManager* self, float seconds) {
     if (self->field2AC) fn_800ED4F4(self);
     if (seconds > 0.033333335f) seconds = 0.033333335f;
     seconds *= self->field2B0;
     seconds *= 3.0f;
     for (int i = 0; i < self->field2BC; ++i) {
-        fn_800EEA74(&self->system);
-        fn_800EDB64(self);
-        fn_800EEABC(&self->system, seconds / self->field2BC);
+        ResetForces__13CSpringSystemFv(&self->system);
+        ApplyPassengerForcesToSprings__14CSpringManagerFv(self);
+        Update__13CSpringSystemFf(&self->system, seconds / self->field2BC);
     }
     fn_800ED738(self);
 }

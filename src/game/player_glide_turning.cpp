@@ -14,7 +14,7 @@ extern const float lbl_8027A020;
 extern const float lbl_8027A024;
 extern const float lbl_8027A028;
 
-void fn_80178900(void*, float, float, float);
+void Bank__13CPlayerObjectFfff(void*, float, float, float);
 void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
 float x_ModAngle2__Ff(float);
 void SetRotations__6CActorFRC7radian3(void*, const radian3&);
@@ -79,6 +79,6 @@ void fn_8016ADB8(char* self, float elapsed) {
     if (pitch > lbl_8027A014) {
         value *= lbl_8027A024 - pitch / *(float*)(self + 1200);
     }
-    fn_80178900(self, value, lbl_8027A028, elapsed);
+    Bank__13CPlayerObjectFfff(self, value, lbl_8027A028, elapsed);
 }
 }

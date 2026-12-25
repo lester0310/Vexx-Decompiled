@@ -7,10 +7,10 @@ extern const Vec3 m_ZeroVector__6CActor;
 extern const float lbl_8027A0DC;
 extern const float lbl_8027A0E0;
 
-float fn_8016A064(void* self);
+float ReduceVelocity__13CPlayerObjectFf(void* self);
 float fn_8016B604(void* self);
 float fn_8017F8D8(void* self);
-void fn_80169CA0(void* self, float dt, float speed);
+void AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(void* self, float dt, float speed);
 void AddPhysics__6CActorFv(void* actor);
 void fn_8017A820(void* self, int arg);
 void ForwardInWorld__6CActorCFv(Vec3*, const void* self);
@@ -25,10 +25,10 @@ static inline const Vec3* GetVel(const char* actor) {
 typedef void (*VFn)(void*, int);
 
 void fn_8016C64C(char* self, float dt) {
-    float motion = fn_8016A064(self);
+    float motion = ReduceVelocity__13CPlayerObjectFf(self);
     *(float*)(self + 2120) = fn_8016B604(self);
     *(float*)(self + 2120) *= fn_8017F8D8(self);
-    fn_80169CA0(self, dt, motion);
+    AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(self, dt, motion);
 
     char* target = *(char**)(self + 2752);
     const Vec3* tvel = GetVel(target);

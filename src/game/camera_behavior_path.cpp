@@ -19,8 +19,8 @@ extern const float lbl_8026DA70;         // 0.0
 extern FollowSpeed lbl_8030A0DC;
 extern char lbl_80309C0C[];              // CDebugI
 void PrintToScreen(void* debug, const char* format, float x, float y, ...) __asm__("fn_print_to_screen");
-int fn_80116B10(void* self, int, int property, const void* value);
-void fn_80116C40(void* self);
+int HandleMessage__15CCameraBehaviorFP6CActoriPCvPCv(void* self, int, int property, const void* value);
+void TurnOff__15CCameraBehaviorFv(void* self);
 }
 
 enum { BEHAVIOR_PATH, BEHAVIOR_MOVE, BEHAVIOR_FOLLOW_ACTOR };
@@ -70,7 +70,7 @@ void CCameraPathBehavior_UpdateFOLLOW_ACTOR(CCameraPathBehavior* self, float) {
     self->m_physics->m_velocity = velocity;
 }
 
-void fn_801187D8(CCameraPathBehavior* self, float dt) {
+void Update__19CCameraPathBehaviorFf(CCameraPathBehavior* self, float dt) {
     self->Update(dt);
     if (self->Weight() > 0.0f) {
         if (self->m_path) {
@@ -147,24 +147,24 @@ void fn_80118BB8(CCameraPathBehavior* self) {
     self->m_preventsUserControl = 1;
 }
 
-int fn_80118BDC(CCameraPathBehavior* self, int kind, int property, const float* value) {
+int HandleMessage__19CCameraPathBehaviorFP6CActoriPCvPCv(CCameraPathBehavior* self, int kind, int property, const float* value) {
     if (property == 1)
         self->m_time = *value;
     else
-        fn_80116B10(self, kind, property, value);
+        HandleMessage__15CCameraBehaviorFP6CActoriPCvPCv(self, kind, property, value);
     return 0;
 }
 
-int fn_80118C14(CCameraPathBehavior* self, CTextFileParser* parser) {
+int ParseProperty__19CCameraPathBehaviorFR15CTextFileParser(CCameraPathBehavior* self, CTextFileParser* parser) {
     int found = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026D9FC))
         found = 1;
-    else if (fn_80116B48(self, parser))
+    else if (ParseProperty__15CCameraBehaviorFR15CTextFileParser(self, parser))
         found = 1;
     return found;
 }
 
-void fn_80118C7C(CCameraPathBehavior* self) {
+void TurnOn__19CCameraPathBehaviorFv(CCameraPathBehavior* self) {
     self->Activate();
     if (self->m_behavior == BEHAVIOR_MOVE)
         self->NestedPathFollower()->Resume();
@@ -172,9 +172,9 @@ void fn_80118C7C(CCameraPathBehavior* self) {
         self->NestedPathFollower()->Reset();
 }
 
-void fn_80118D24(CCameraPathBehavior* self) {
+void TurnOff__19CCameraPathBehaviorFv(CCameraPathBehavior* self) {
     if (self->CheckedPathFollower())
         self->NestedCheckedPathFollower()->Stop();
-    fn_80116C40(self);
+    TurnOff__15CCameraBehaviorFv(self);
 }
 }

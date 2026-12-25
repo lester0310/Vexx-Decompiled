@@ -164,7 +164,7 @@ inline void CPlayerObject::Look(float elapsed) {
     m_lookPitch += m_pitchStep;
 }
 
-extern "C" void fn_8016D0F8(CPlayerObject* self, float elapsed) {
+extern "C" void FirstPersonWaterAdvance__13CPlayerObjectFR6CActorf(CPlayerObject* self, float elapsed) {
     if (!self->m_lookLocked) {
         self->Look(elapsed);
     }

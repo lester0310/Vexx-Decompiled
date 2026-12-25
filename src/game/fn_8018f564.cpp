@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8018f564
 // Address: 0x8018F564 - 0x8018F658 (size 0xF4)
-// Symbol: fn_8018F564
+// Symbol: HandlePlayedSound__13CPlayerObjectFRC10CSoundInfoiii
 // MATCHING: 61/61 instructions (0xF4 bytes)
 
 extern "C" {
@@ -11,7 +11,7 @@ extern const float lbl_8027C4EC;
 int safe_list_empty(const void* list);
 void fn_80081A08(void*, int, float, float, int);
 
-void fn_8018F564(char* self, int unused, int mode)
+void HandlePlayedSound__13CPlayerObjectFRC10CSoundInfoiii(char* self, int unused, int mode)
 {
     if (safe_list_empty(self + 2756) == 1)
         return;

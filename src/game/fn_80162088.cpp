@@ -66,7 +66,7 @@ void fn_801E7E7C(CCountdownTimer*, float);
 void fn_801E86CC(CCountdownTimer*, int);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, CHistoryItem*, int, int, int, int, int);
 
-void fn_80162088(const CVexxCountdownLinkEvent* self, CActor*, CActor*, CActor* actor) {
+void Apply__23CVexxCountdownLinkEventCFP6CActorP6CActorP6CActor(const CVexxCountdownLinkEvent* self, CActor*, CActor*, CActor* actor) {
     CGame* game = _g_JinxedGame;
     CPlayer* player = actor->m_player;
 

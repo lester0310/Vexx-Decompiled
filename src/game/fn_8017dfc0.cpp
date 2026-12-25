@@ -1,7 +1,7 @@
 
 // Vexx (GJXP51) - Span Area 1: fn_8017dfc0
 // Address: 0x8017DFC0 - 0x8017E100 (size 0x140)
-// Symbol: fn_8017DFC0 (fn_8017DFC0)
+// Symbol: PickUpNearbyCarryableActor__13CPlayerObjectFv (PickUpNearbyCarryableActor__13CPlayerObjectFv)
 
 extern "C" {
 extern const float lbl_8027A724;
@@ -29,7 +29,7 @@ public:
 
 // Inline bool member keeps retail's materialised flag (li 1 / bne / li 0 / cmpwi).
 struct Flags { unsigned int v; bool Has(unsigned m) const { return (v & m) != 0; } };
-int fn_8017DFC0(char* self) {
+int PickUpNearbyCarryableActor__13CPlayerObjectFv(char* self) {
     int result = 0;
     // Frame spacer (fn_8019c3c8 lever): its address escapes after the
     // iterator's, so purge_addressof places it at 16(r1) -> 56-byte frame;

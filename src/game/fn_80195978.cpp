@@ -1,6 +1,6 @@
 extern "C" {
 extern const float lbl_8027CDC4;
-void fn_8016B6C0(void*, float);
+void IdleAdvance__13CPlayerObjectFR6CActorf(void*, float);
 
 static inline bool IsStill(const char* p)
 {
@@ -21,6 +21,6 @@ void fn_80195978(void* player, float arg)
         VFn fn = *(VFn*)(vtbl + 0x264);
         fn(p + delta, 1);
     }
-    fn_8016B6C0(p, arg);
+    IdleAdvance__13CPlayerObjectFR6CActorf(p, arg);
 }
 }

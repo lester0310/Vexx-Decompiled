@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - fn_80174ca4
 // Address: 0x80174CA4 - 0x801752F4 (size 0x650)
-// Symbol: fn_80174CA4
+// Symbol: GrabLedge__13CPlayerObjectFP6CActorRC10CCollision
 //
 // PS2 name: CPlayerObject::GrabLedge (medium). Built with -mps-float.
 // Owns .rodata 0x8027A464-0x8027A47C, so the float constants must stay literals.
@@ -112,7 +112,7 @@ extern const vector3 lbl_8031E3CC; // offset of the grabbing hands
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(const CLevel*, CCollision&, const CActor*, int flags, const vector3& start, const vector3& move, float radius);
 vector3 FaceNormal__10CCollisionCFv(const CCollision*);
 void UNREF_color(const color&); // UNREF<color>, renamed by tools/sym_fixups.json
-int fn_80199054(CPlayerObject*, const CCollision&);
+int IsCollisionClimbable__13CPlayerObjectCFRC10CCollision(CPlayerObject*, const CCollision&);
 void SetCollides__6CActorFi(CActor*, int);
 vector3 TargetEdge__10CCollisionCFi(const CCollision*, int edge); // direction of an edge
 int fn_801EAE7C(void*, const vector3& from, const vector3& to);
@@ -237,7 +237,7 @@ static inline void Unused(color c) { UNREF_color(c); }
 static inline void DrawSphere(const vector3&, float, color c) { Unused(c); }
 
 // Grabs the ledge that was hit, when the way to it is free, there is room below, and both hands find an edge.
-extern "C" int fn_80174CA4(CPlayerObject* self, CActor*, const CCollision& hit) {
+extern "C" int GrabLedge__13CPlayerObjectFP6CActorRC10CCollision(CPlayerObject* self, CActor*, const CCollision& hit) {
     if (self->Velocity().y > 0.0f || self->m_grabDelay > 0.0f || self->m_mode == 2) {
         return 0;
     }
@@ -258,7 +258,7 @@ extern "C" int fn_80174CA4(CPlayerObject* self, CActor*, const CCollision& hit) 
     vector3 down(0.0f, -1.6f, 0.0f);
     DrawSphere(top, radius, color(0, 0, 255, 0));
     DrawSphere(top + down, radius, color(0, 255, 0, 0));
-    if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(self->m_level, below, self, 3, top, down, radius) && below.m_actor && !fn_80199054(self, below)) {
+    if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(self->m_level, below, self, 3, top, down, radius) && below.m_actor && !IsCollisionClimbable__13CPlayerObjectCFRC10CCollision(self, below)) {
         SetCollides__6CActorFi(self, 1);
         return 0;
     }

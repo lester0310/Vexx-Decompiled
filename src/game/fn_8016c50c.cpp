@@ -11,13 +11,13 @@ extern const float lbl_8027A0D4;
 extern const float lbl_8027A0D8;
 
 void fn_8017A820(void*, int);
-void fn_8016A638(void*);
+void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void*);
 void fn_801934FC(void*, float);
 void fn_8016A2E8(void*, int, void*);
-float fn_8016A064(void*, float);
+float ReduceVelocity__13CPlayerObjectFf(void*, float);
 float fn_8016B604(void*);
 float fn_8017F8D8(void*);
-void fn_80169CA0(void*, float, float);
+void AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(void*, float, float);
 
 void fn_8016C50C(char* self, float dt) {
     float stack_pad[4];
@@ -28,15 +28,15 @@ void fn_8016C50C(char* self, float dt) {
         return;
     }
 
-    fn_8016A638(self);
+    CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(self);
     fn_801934FC(self, *(float*)(self + 0x2A4) * lbl_8027A0D0 * dt);
     fn_8016A2E8(self, 0, self + 0x940);
-    float f31 = fn_8016A064(self, dt);
+    float f31 = ReduceVelocity__13CPlayerObjectFf(self, dt);
     float f1 = fn_8016B604(self);
     *(float*)(self + 0x848) = f1;
     float mult = fn_8017F8D8(self);
     *(float*)(self + 0x848) = *(float*)(self + 0x848) * mult;
-    fn_80169CA0(self, dt, f31);
+    AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(self, dt, f31);
 
     float f10 = *(float*)(self + 0x848);
     float f13 = *(float*)(self + 0x2A0);

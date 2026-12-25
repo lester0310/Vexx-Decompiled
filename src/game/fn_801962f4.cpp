@@ -1,12 +1,12 @@
 extern "C" {
 extern const float lbl_802A7A3C;
 
-void fn_80196F8C(void*, int, float, float);
+void SetStepping__13CPlayerObjectFiff(void*, int, float, float);
 
 void fn_801962F4(void* actor)
 {
     *reinterpret_cast<int*>(static_cast<char*>(actor) + 0xA3C) = 0xE0;
     float value = lbl_802A7A3C;
-    fn_80196F8C(actor, 1, value, value);
+    SetStepping__13CPlayerObjectFiff(actor, 1, value, value);
 }
 }

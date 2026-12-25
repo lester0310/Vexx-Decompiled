@@ -3,9 +3,9 @@
 // Symbol: fn_80194E90
 
 extern "C" {
-void fn_8017E934(void* self);
+void ActivateAutoTargetSystem__13CPlayerObjectFv(void* self);
 
 void fn_80194E90(void* self) {
-    fn_8017E934(self);
+    ActivateAutoTargetSystem__13CPlayerObjectFv(self);
 }
 }

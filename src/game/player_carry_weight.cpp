@@ -13,7 +13,7 @@ void ForwardInWorld__6CActorCFv(Vec3* out, const void* self);
 float x_sqrt__Ff(float x);
 void AddPhysics__6CActorFv(void* self);
 
-void fn_80184624(char* self) {
+void DiveFromWaterSurface__13CPlayerObjectFv(char* self) {
     Vec3 rot;     // 8(r1)
     Vec3 vec;     // 24(r1)
     Vec3 fwd;     // 40(r1)

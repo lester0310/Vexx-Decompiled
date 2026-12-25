@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801706d0
 // Address: 0x801706D0 - 0x80170988 (size 0x2B8)
-// Symbol: fn_801706D0
+// Symbol: PoleIdleAdvance__13CPlayerObjectFR6CActorf
 // Needs .rodata split 0x8027A27C-0x8027A294 (0.0f, 0.01f, 0.3f, 0.017453292f,
 // 0.7f, 0.1f — owned exclusively by this unit).
 
@@ -147,7 +147,7 @@ static inline float AbsF(float x) {
     return x < 0.0f ? -x : x;
 }
 
-extern "C" void fn_801706D0(CPlayerObject* self, float dt) {
+extern "C" void PoleIdleAdvance__13CPlayerObjectFR6CActorf(CPlayerObject* self, float dt) {
     int res = (fn_80179CA8(self, dt) == 0);
 
     CState* pState = self->m_State;

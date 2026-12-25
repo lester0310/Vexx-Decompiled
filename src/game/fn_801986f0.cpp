@@ -1,12 +1,12 @@
 // Vexx (GJXP51)
 extern "C" {
 extern const float lbl_8027CF6C;
-float fn_8016A064(void*);
-void fn_80169CA0(void*, float, float);
+float ReduceVelocity__13CPlayerObjectFf(void*);
+void AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(void*, float, float);
 
 void fn_801986F0(char* self, float dt) {
-    float f1 = fn_8016A064(self);
+    float f1 = ReduceVelocity__13CPlayerObjectFf(self);
     *(float*)(self + 0x848) = lbl_8027CF6C;
-    fn_80169CA0(self, dt, f1);
+    AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(self, dt, f1);
 }
 }

@@ -6,14 +6,14 @@ extern "C" {
 extern const float lbl_802A7A3C;
 extern const float lbl_8027CDA0;
 
-void fn_80196F8C(void*, int, float, float);
+void SetStepping__13CPlayerObjectFiff(void*, int, float, float);
 void AddPhysics__6CActorFv(void*);
 Vec3 BackwardInWorld__6CActorCFv(const void*);
 void fn_8019945C(void*, const Vec3&, int, float);
 
 void fn_80195514(char* p) {
     float a = lbl_802A7A3C;
-    fn_80196F8C(p, 1, a, a);
+    SetStepping__13CPlayerObjectFiff(p, 1, a, a);
     if (*(void**)(p + 0x114) == 0)
         AddPhysics__6CActorFv(p);
     float* phys = (float*)(*(char**)(p + 0x114) + 0x1C);

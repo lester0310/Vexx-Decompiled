@@ -26,7 +26,7 @@ static inline int ReadMode(int* mode, int missing) {
     return value;
 }
 
-void fn_80178E00(char* self) {
+void CheckForPoleActorCollisions__13CPlayerObjectFv(char* self) {
     int* mode = *(int**)(self + 324);
     int missing = mode == 0;
     if (ReadMode(mode, missing) == 27 || ReadMode(mode, missing) == 73)

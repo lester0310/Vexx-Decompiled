@@ -6,7 +6,7 @@ extern const float lbl_8027A0E4;
 extern const float m_ZeroVector__6CActor[3];
 void fn_801986F0(void*);
 float x_sqrt__Ff(float);
-int fn_80181D9C(void*);
+int CanStandFromCrouch__13CPlayerObjectFv(void*);
 int fn_8019801C(void*);
 void fn_8017A820(void*, int);
 }
@@ -36,7 +36,7 @@ extern "C" void fn_8016C84C(char* self)
         void* q = *reinterpret_cast<void**>(self + 324);
         if (q)
             st = *reinterpret_cast<int*>(q);
-        if (st == 25 && fn_80181D9C(self) == 0)
+        if (st == 25 && CanStandFromCrouch__13CPlayerObjectFv(self) == 0)
             flag = 0;
         if (flag) {
             struct VSlot {

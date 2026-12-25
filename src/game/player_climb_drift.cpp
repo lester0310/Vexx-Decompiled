@@ -11,7 +11,7 @@ int fn_801EB9D8(CPlayerClimb* self) {
 }
 
 // 0x801EBA34 (448 bytes)
-Vec3 fn_801EBA34(CPlayerClimb* self, int hand) {
+Vec3 GetClimbingHandPosition__12CPlayerClimbF26ePlayerCurrentlyMovingHand(CPlayerClimb* self, int hand) {
     if (self->player->ModeId() == kMonkeyBarIdleRight || self->player->ModeId() == kMonkeyBarIdleLeft || self->player->ModeId() == kMonkeyBarMove)
         return self->probes[hand].Hold();
     if (fn_801EB9D8(self) == 1) {
@@ -21,15 +21,15 @@ Vec3 fn_801EBA34(CPlayerClimb* self, int hand) {
 }
 
 // 0x801EBBF4 (168 bytes)
-int fn_801EBBF4(CPlayerClimb* self, int hand) {
+int IsClimbingHandStarted__12CPlayerClimbF26ePlayerCurrentlyMovingHand(CPlayerClimb* self, int hand) {
     if (self->player->ModeId() != kMonkeyBarIdleRight && self->player->ModeId() != kMonkeyBarIdleLeft && self->player->ModeId() != kMonkeyBarMove && !fn_801EB9D8(self))
         return self->player->Climber(hand)->isHolding;
     return 1;
 }
 
 // 0x801EBC9C (740 bytes)
-void fn_801EBC9C(CPlayerClimb* self, Vec3& move) {
-    Vec3 place = self->player->ToLocal() * fn_801EBA34(self, self->player->movingHand);
+void LimitArmsForClimbRight__12CPlayerClimbFR7vector3(CPlayerClimb* self, Vec3& move) {
+    Vec3 place = self->player->ToLocal() * GetClimbingHandPosition__12CPlayerClimbF26ePlayerCurrentlyMovingHand(self, self->player->movingHand);
     const float outer = 0.15f, inner = 0.02f, high = 0.4f, low = 0.05f, step = 0.1f, smallStep = 0.018f;
     place.y -= 0.55f;
     if (self->player->stickY < 0.0f)
@@ -62,8 +62,8 @@ void fn_801EBC9C(CPlayerClimb* self, Vec3& move) {
 }
 
 // 0x801EBF80 (660 bytes)
-void fn_801EBF80(CPlayerClimb* self, Vec3& move) {
-    Vec3 place = self->player->ToLocal() * fn_801EBA34(self, self->player->movingHand);
+void LimitArmsForClimbUp__12CPlayerClimbFR7vector3(CPlayerClimb* self, Vec3& move) {
+    Vec3 place = self->player->ToLocal() * GetClimbingHandPosition__12CPlayerClimbF26ePlayerCurrentlyMovingHand(self, self->player->movingHand);
     const float outer = 0.1f, inner = 0.04f, deep = 0.3f, step = 0.2f;
     place.y -= 0.55f;
     if (self->player->stickX < 0.0f)

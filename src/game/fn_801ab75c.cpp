@@ -17,10 +17,10 @@ void Interpolate__20CCosineInterpolationFf(void* sub, float dt);
 void* Player__6CLevelCFi(void* level, int index);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
     const void* target, const void* base);
-void fn_80115514(void* self, const Vec3Words* pos, int a, int b, const char* name, float t);
-void fn_8011575C(void* self, int idx, float w);
-void fn_801155F8(void* self, const Vec3Words* pos, int a, int b, const char* name, float t);
-void fn_801157D4(void* self, int idx, float w);
+void AddPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPc(void* self, const Vec3Words* pos, int a, int b, const char* name, float t);
+void SetPriorityAttenuation__14CBlendedCameraFQ214CBlendedCamera17ePositionPriorityf(void* self, int idx, float w);
+void AddLookAtPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPCc(void* self, const Vec3Words* pos, int a, int b, const char* name, float t);
+void SetLookAtPriorityAttenuation__14CBlendedCameraFQ214CBlendedCamera17ePositionPriorityf(void* self, int idx, float w);
 
 static inline char* DynamicCastPlayer(char* actor) {
     if (actor == 0)
@@ -41,7 +41,7 @@ static inline char* DynamicCastPlayer(char* actor) {
     return actor;
 }
 
-void fn_801AB75C(char* self, float dt) {
+void AdvanceFirstPerson__13CJinxedCameraFf(char* self, float dt) {
     Interpolate__20CCosineInterpolationFf(self + 0x7C0, dt);
     if (*(float*)(self + 0x7C0) == lbl_80280F5C)
         return;
@@ -94,12 +94,12 @@ void fn_801AB75C(char* self, float dt) {
         tmp.y = y;
         tmp.z = z;
     }
-    fn_80115514(self, &tmp, 4, 0, lbl_80280F50, *(float*)(self + 0x7C0));
+    AddPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPc(self, &tmp, 4, 0, lbl_80280F50, *(float*)(self + 0x7C0));
 
     float w = lbl_80280F60 - *(float*)(self + 0x7C0);
-    fn_8011575C(self, 1, w);
-    fn_8011575C(self, 2, w);
-    fn_8011575C(self, 3, w);
+    SetPriorityAttenuation__14CBlendedCameraFQ214CBlendedCamera17ePositionPriorityf(self, 1, w);
+    SetPriorityAttenuation__14CBlendedCameraFQ214CBlendedCamera17ePositionPriorityf(self, 2, w);
+    SetPriorityAttenuation__14CBlendedCameraFQ214CBlendedCamera17ePositionPriorityf(self, 3, w);
 
     {
         int x = posB->x;
@@ -109,10 +109,10 @@ void fn_801AB75C(char* self, float dt) {
         tmp.y = y;
         tmp.z = z;
     }
-    fn_801155F8(self, &tmp, 4, 0, lbl_80280F50, *(float*)(self + 0x7C0));
+    AddLookAtPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPCc(self, &tmp, 4, 0, lbl_80280F50, *(float*)(self + 0x7C0));
 
-    fn_801157D4(self, 1, w);
-    fn_801157D4(self, 2, w);
-    fn_801157D4(self, 3, w);
+    SetLookAtPriorityAttenuation__14CBlendedCameraFQ214CBlendedCamera17ePositionPriorityf(self, 1, w);
+    SetLookAtPriorityAttenuation__14CBlendedCameraFQ214CBlendedCamera17ePositionPriorityf(self, 2, w);
+    SetLookAtPriorityAttenuation__14CBlendedCameraFQ214CBlendedCamera17ePositionPriorityf(self, 3, w);
 }
 }

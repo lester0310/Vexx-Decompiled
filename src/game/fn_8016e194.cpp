@@ -7,7 +7,7 @@ extern "C" {
 extern const float lbl_8027A188;
 void AddPhysics__6CActorFv(void*);
 void ForwardInWorld__6CActorCFv(vector3* out, const void* self);
-void fn_8016A638(void*);
+void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void*);
 void fn_8017A108(void*, float);
 void fn_8016E194(void* self) {
     char* p = (char*)self;
@@ -33,6 +33,6 @@ void fn_8016E194(void* self) {
     float zero = *pk;
     int stop = 0;
     if (*(float*)(p + 0x5A4) == zero) stop = (*(float*)(p + 0x5A8) == zero);
-    if (!stop) { fn_8016A638(self); fn_8017A108(self, zero); }
+    if (!stop) { CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(self); fn_8017A108(self, zero); }
 }
 }

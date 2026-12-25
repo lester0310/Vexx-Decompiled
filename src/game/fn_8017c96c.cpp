@@ -73,7 +73,7 @@ int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7v
     const CLevel*, CCollision&, const CPlayerObject*, int, const vector3&, const vector3&, float);
 }
 
-extern "C" int fn_8017C96C(const CPlayerObject* self, const CCollision& collision) {
+extern "C" int FeelAboutForWallGrabSuitability__13CPlayerObjectCFRC10CCollision(const CPlayerObject* self, const CCollision& collision) {
     CCollision hit;
     vector3 start;
     vector3 direction = collision.m_normal;

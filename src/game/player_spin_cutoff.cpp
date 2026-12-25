@@ -19,7 +19,7 @@ void BackwardInWorld__6CActorCFv(Vec3*, const void*);
 float x_sqrt__Ff(float);
 void fn_8019945C(char*, Vec3*, int, float);
 
-int fn_80181D9C(char* self) {
+int CanStandFromCrouch__13CPlayerObjectFv(char* self) {
     CCollision hit;
     Vec3 delta;
     Vec3 back;

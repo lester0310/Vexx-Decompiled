@@ -23,7 +23,7 @@ static inline void VCall260(void* player, int arg) {
     func((char*)player + offset, arg);
 }
 
-void fn_80177104(void* self, void* arg2, void* arg3) {
+void HandleCollisionFromActor__13CPlayerObjectFR6CActorRC10CCollision(void* self, void* arg2, void* arg3) {
     if ((FollowBehavior__13CJinxedCameraCFv(*(void**)((char*)self + 0x58)) & 0x10) != 0) {
         void* cam = *(void**)((char*)self + 0x58);
         void* target = *(void**)((char*)cam + 0x3AC);

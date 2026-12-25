@@ -69,7 +69,7 @@ extern "C" { char* x_data__Q25x_std6stringFv(void*); void x_resize__Q25x_std6str
 extern "C" { void ENG_GetResolution__FRiRi(int&, int&); void fn_800831D8(void*); void fn_8008317C(void*); }
 extern "C" { extern char lbl_80259694[]; }
 extern "C" { void* __ct__6CLevelFPCc(void*, void*); }
-extern "C" { void* fn_800DDBB0(void*, void*, void*); }
+extern "C" { void* __ct__6CDeityFPCcPCc(void*, void*, void*); }
 extern "C" { void* __as__Q25x_std6stringFPCc(void*, const char*); }
 extern "C" { void* __nw__19CGameClassAllocatorUi(unsigned int); }
 extern "C" { void* __nw__FUi(unsigned int); }
@@ -2077,7 +2077,7 @@ int fn_800442D8(char* self) { char* data = ((GameLayout*)self)->creation.file.na
 extern "C" {
 // 0x800442F0 (64 bytes): CreateDeity__5CGameFPCcPCcPCc
 void* CreateDeity__5CGameFPCcPCcPCc(void*, void* a, void* b) {
-    return fn_800DDBB0(__nw__FUi(736), a, b);
+    return __ct__6CDeityFPCcPCc(__nw__FUi(736), a, b);
 }
 }
 
@@ -2112,7 +2112,7 @@ void* MakeDeity__FPCcPCcPCc(void* a, void* b, void* c) {
     char* game = _g_Game;
     Slot* table = (Slot*)((GameLayout*)game)->vtable;
     void* result = table[22].call(game + table[22].offset, a, b, c);
-    if (!result) result = fn_800DDBB0(__nw__FUi(736), a, b);
+    if (!result) result = __ct__6CDeityFPCcPCc(__nw__FUi(736), a, b);
     return result;
 }
 }

@@ -3,11 +3,11 @@
 // Symbol: fn_80196080
 
 extern "C" {
-void fn_80197A34(void* self);
+void ZeroPitchAndRoll__13CPlayerObjectFv(void* self);
 void fn_801815D8(void* self);
 
 void fn_80196080(void* self) {
-    fn_80197A34(self);
+    ZeroPitchAndRoll__13CPlayerObjectFv(self);
     fn_801815D8(self);
 }
 }

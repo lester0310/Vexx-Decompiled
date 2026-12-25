@@ -14,9 +14,9 @@ void *__opP6CActor__Ct8safe_ptr1Z6CActor(void *sp);
 int fn_800D2424(void *act);
 void *fn_800D24B4(void *act);
 void fn_80253ECC(void *self, float dt, void *target);
-void fn_801AB75C(void *self, float dt);
-void fn_8011A228(void *self, float dt);
-void fn_801ABC10(char *self, float dt)
+void AdvanceFirstPerson__13CJinxedCameraFf(void *self, float dt);
+void Update__18CThirdPersonCameraFf(void *self, float dt);
+void Update__13CJinxedCameraFf(char *self, float dt)
 {
   char *new_var2;
   void **new_var;
@@ -69,8 +69,8 @@ void fn_801ABC10(char *self, float dt)
       }
     }
   }
-  fn_801AB75C(self, dt);
-  fn_8011A228(self, dt);
+  AdvanceFirstPerson__13CJinxedCameraFf(self, dt);
+  Update__18CThirdPersonCameraFf(self, dt);
 }
 
 }

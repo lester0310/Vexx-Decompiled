@@ -18,17 +18,17 @@ extern "C" {
 extern const float lbl_8027A204; // 0.0174533f
 extern float lbl_8027A208; // 0.0f
 
-void fn_8016A638(void*);
+void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void*);
 void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
 float x_ModAngle2__Ff(float);
 void SetRotations__6CActorFRC7radian3(void*, const radian3&);
-void fn_80196B8C(void*, float);
+void UpdateSwimStrokes__13CPlayerObjectFf(void*, float);
 void ForwardInWorld__6CActorCFv(vector3*, void*);
-int fn_80178B20(void*);
+int GoFromSwimmingToStanding__13CPlayerObjectFv(void*);
 int fn_80196C74(void*);
 void fn_8019863C(void*);
 int fn_801985E4(void*, void*);
-void fn_80198590(void*, float);
+void AdvanceSwimBob__13CPlayerObjectFf(void*, float);
 
 static inline void applyTurn(char* self, float turnStep) {
     float maxTurn = turnStep;
@@ -67,11 +67,11 @@ static inline void applyTurn(char* self, float turnStep) {
 }
 
 void fn_8016F5FC(char* self, float dt) {
-    fn_8016A638(self);
+    CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(self);
 
     float turnStep = *(float*)(self + 972) * lbl_8027A204 * dt;
     applyTurn(self, turnStep);
-    fn_80196B8C(self, dt);
+    UpdateSwimStrokes__13CPlayerObjectFf(self, dt);
 
     float zero = lbl_8027A208;
     if (*(float*)(self + 3236) != zero) {
@@ -98,7 +98,7 @@ void fn_8016F5FC(char* self, float dt) {
         fn(self + adj, 63);
     }
 
-    if (fn_80178B20(self) != 0) {
+    if (GoFromSwimmingToStanding__13CPlayerObjectFv(self) != 0) {
         return;
     }
 
@@ -118,7 +118,7 @@ void fn_8016F5FC(char* self, float dt) {
             Virt fn = *(Virt*)(vtbl + 612);
             fn(self + adj, 1);
         }
-        fn_80198590(self, dt);
+        AdvanceSwimBob__13CPlayerObjectFf(self, dt);
     }
 }
 }

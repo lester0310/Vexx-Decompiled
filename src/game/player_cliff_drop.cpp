@@ -84,7 +84,7 @@ int SlidesOnSurface__13CPlayerObjectCFRC10CCollision(const CPlayerObject*, const
 static inline float Min(float a, float b) { return a <= b ? a : b; }
 static inline float Abs(float v) { return v < 0.0f ? -v : v; }
 
-extern "C" void fn_80169CA0(CPlayerObject* self, float elapsed, float speed) {
+extern "C" void AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(CPlayerObject* self, float elapsed, float speed) {
     const CPlayerObject* player = self;
     float traction = fn_80196CE0(self) * self->m_physics->m_traction;
     float forward = player->Velocity().Dot(self->m_heading);

@@ -254,7 +254,7 @@ struct CSpaceProbe {
     vector3 movement;               // 160
     int mask;                       // 172
     CSpaceProbe(const CLevel* level, float radius, int mask, const vector3& x, const vector3& y, const vector3& z) __asm__("__ct__11CSpaceProbeFPC6CLevelfiRC7vector3RC7vector3RC7vector3");
-    int MoveBy(float x, float y, float z) __asm__("fn_8021657C");
+    int MoveBy(float x, float y, float z) __asm__("MoveBy__11CSpaceProbeFfff");
     void WarpBy(float x, float y, float z) __asm__("fn_802169AC");
     int MoveBy(const vector3& v) { return MoveBy(v.x, v.y, v.z); }
     void WarpBy(const vector3& v) { WarpBy(v.x, v.y, v.z); }

@@ -9,7 +9,7 @@ extern "C" {
 void fn_800D6328(void* player, int action);
 void fn_800D62F0(void* player, int action);
 
-void fn_80184B88(void* player) {
+void UpdateHeadTracking__13CPlayerObjectFf(void* player) {
     fn_800D6328(player, 4);
     fn_800D6328(player, 3);
 

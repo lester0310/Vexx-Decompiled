@@ -3,7 +3,7 @@ extern const char lbl_80280F0C[];
 
 extern "C" {
 int FollowBehavior__13CJinxedCameraCFv(void*);
-void fn_8011A208(void*);
+void Setup__18CThirdPersonCameraFv(void*);
 void* fn_80215558(unsigned int);
 void* __ct__25CFreeFollowCameraBehaviorFPCcPCcPCc(void*, const char*, int, int);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
@@ -23,7 +23,7 @@ static inline void VCall208(void* obj) {
     func((char*)obj + offset);
 }
 
-void fn_801AB340(void* self) {
+void Setup__13CJinxedCameraFv(void* self) {
     char* p = (char*)self;
     int flag = 1;
     if ((*(int*)(p + 0x44) & 0x200) == 0) {
@@ -33,7 +33,7 @@ void fn_801AB340(void* self) {
         return;
     }
 
-    fn_8011A208(self);
+    Setup__18CThirdPersonCameraFv(self);
 
     if ((FollowBehavior__13CJinxedCameraCFv(*(void**)(p + 0x58)) & 0x10) == 0) {
         char* sp = p + 0x7A4;

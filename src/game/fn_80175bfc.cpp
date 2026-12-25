@@ -19,7 +19,7 @@ float* fn_800D231C(void*);
 int fn_80043CC8(void*, void*);
 void HandleDamage__6CActorFR11CDamageInfoi(void*, void*, int);
 int FollowBehavior__13CJinxedCameraCFv(void*);
-void fn_8017E6E0(void*);
+void DropCarriedActor__13CPlayerObjectFv(void*);
 void fn_80197860(void*, int);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const void*, const void*);
 void fn_801C9414(void*, void*);
@@ -201,7 +201,7 @@ extern "C" void fn_80175BFC(char* self, CDamageInfo* info, int arg2) {
 
         int b = (*(int*)(self + 3376) != 0);
         if (b || GetMoveState(self) == 7) {
-            fn_8017E6E0(self);
+            DropCarriedActor__13CPlayerObjectFv(self);
             SetAnimState(self, 1);
         }
 

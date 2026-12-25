@@ -37,7 +37,7 @@ static inline void SphereContainmentFrustum(view* self,f32& FX,f32& FY) {
     }
     FX=self->m_FrustumSX; FY=self->m_FrustumSY;
 }
-extern "C" xbool fn_800111B4(view* self,view::system System,const vector3& P,f32 Radius) {
+extern "C" xbool SphereOnViewFrustum__4viewFQ24view6systemRC7vector3f(view* self,view::system System,const vector3& P,f32 Radius) {
     f32 FX,FY,Offset;
     vector3 V;
     self->ConvertPoint(view::V_CAMERA,V,System,P);

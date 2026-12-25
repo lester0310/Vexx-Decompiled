@@ -7,7 +7,7 @@
 extern "C" {
 // 0x801EC214 (5996 bytes)
 // Places the bones of an arm: the hand goes to its hold, and the elbow follows. Returns the matrix of the bone.
-Matrix44* fn_801EC214(CPlayerClimb* self, const Matrix44& matrix, int bone, int hand) {
+Matrix44* ClimbingArmIKResolve__12CPlayerClimbFPC7matrix4i26ePlayerCurrentlyMovingHand(CPlayerClimb* self, const Matrix44& matrix, int bone, int hand) {
     // The part of the animation in which a hand holds on: a hand that leads and a hand that follows.
     const float leadStart = 0.01f, leadEnd = 0.47f, followStart = 0.48f, followEnd = 0.79f;
     const float upEarly = 0.25f, upLate = 0.75f;
@@ -31,12 +31,12 @@ Matrix44* fn_801EC214(CPlayerClimb* self, const Matrix44& matrix, int bone, int 
     Matrix44 local = matrix;
     Vec3 place = local.Translation();
     if (bone == upperArm) {
-        if (fn_801EBBF4(self, hand)) {
+        if (IsClimbingHandStarted__12CPlayerClimbF26ePlayerCurrentlyMovingHand(self, hand)) {
             int offset = hand * sizeof(Vec3);          // computed before the call
-            Vec3 hold = fn_801EBA34(self, hand);
+            Vec3 hold = GetClimbingHandPosition__12CPlayerClimbF26ePlayerCurrentlyMovingHand(self, hand);
             *(Vec3*)((char*)self->hands + offset) = hold;
             if (self->player->ModeId() != kClimbIdle) {
-                fn_801EF5C4(self, hold, hand);
+                GetRelativeHandPositionForAnim__12CPlayerClimbFR7vector326ePlayerCurrentlyMovingHand(self, hold, hand);
                 Vec3 held = self->player->ToLocal() * self->hands[hand];
                 Vec3 difference = hold - held;
                 float time = self->player->mesh->mesh->AnimationTime();
@@ -198,10 +198,10 @@ void fn_801ED980(CPlayerClimb* self, PlayerMode mode) {
 }
 
 // 0x801EDC84 (772 bytes)
-Vec3 fn_801EDC84(CPlayerClimb* self, int hand) {
+Vec3 ClimbGetNextHandDelta__12CPlayerClimbF26ePlayerCurrentlyMovingHand(CPlayerClimb* self, int hand) {
     Vec3 move(0.0f, 0.0f, 0.0f);
-    if (fn_801EF5C4(self, move, hand) && fn_801EBBF4(self, hand)) {
-        Vec3 place = fn_801EBA34(self, hand);
+    if (GetRelativeHandPositionForAnim__12CPlayerClimbFR7vector326ePlayerCurrentlyMovingHand(self, move, hand) && IsClimbingHandStarted__12CPlayerClimbF26ePlayerCurrentlyMovingHand(self, hand)) {
+        Vec3 place = GetClimbingHandPosition__12CPlayerClimbF26ePlayerCurrentlyMovingHand(self, hand);
         place = self->player->ToLocal() * place;
         move -= place;
         switch (self->player->CurrentMode()) {
@@ -237,7 +237,7 @@ Vec3 fn_801EDC84(CPlayerClimb* self, int hand) {
 }
 
 // 0x801EDF88 (320 bytes)
-void fn_801EDF88(CPlayerClimb* self) {
+void UpdateArmTrackingStatus__12CPlayerClimbFv(CPlayerClimb* self) {
     if (self->isActive || self->player->tracksArms) {
         fn_800D6328(self->player, 29);
         fn_800D6328(self->player, 30);
@@ -266,7 +266,7 @@ void fn_801EDF88(CPlayerClimb* self) {
 }
 
 // 0x801EE0C8 (216 bytes)
-void fn_801EE0C8(CPlayerClimb* self) {
+void SetClimbingMode__12CPlayerClimbFv(CPlayerClimb* self) {
     PlayerMode mode = kClimbIdle;
     if (self->player->stickY < 0.0f) {
         if (distance(self->player->stickX) < 0.5f)

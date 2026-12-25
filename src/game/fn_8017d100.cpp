@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - fn_8017d100
 // Address: 0x8017D100 - 0x8017D548 (size 0x448)
-// Symbol: fn_8017D100
+// Symbol: ShouldGoToWallSneak__13CPlayerObjectCFR10CCollisionRC6CActor
 //
 // Built with -mps-float. Owns .rodata 0x8027A6F0-0x8027A700, so the float constants must stay literals.
 // Member names are descriptive.
@@ -50,7 +50,7 @@ struct CCollision {
 };
 
 extern "C" {
-bool fn_80179810(const CPlayerObject*, const vector3& normal, const float& angle); // faces the wall
+bool PlayerFacingWall__13CPlayerObjectCFRC7vector3RCf(const CPlayerObject*, const vector3& normal, const float& angle); // faces the wall
 vector3 ForwardInWorld__6CActorCFv(const CActor*);
 bool FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
     const CLevel*, CCollision&, const CActor*, int, const vector3&, const vector3&, float);
@@ -164,17 +164,17 @@ static inline bool FindWall(const CPlayerObject* self, CCollision& collision, ve
 
 // Whether the player can use a wall it touched: the two actors collide, the player faces the wall, and
 // a probe in front of it finds a steep enough surface.
-extern "C" bool fn_8017D100(CPlayerObject* self, CCollision& collision, CActor* other) {
+extern "C" bool ShouldGoToWallSneak__13CPlayerObjectCFR10CCollisionRC6CActor(CPlayerObject* self, CCollision& collision, CActor* other) {
     bool result = false;
     if (collision.IsClimbable() && self->m_suit != 2 && CanCollide(other, self) && !other->HasCategory(32) && !self->IsCarrying() &&
         (other->HasCategory(2) || other->HasCategory(256)) && !other->HasCategory2(4) && self->m_1980 == 0) {
-        if (fn_80179810(self, collision.Normal(), 0.17453292f)) {
+        if (PlayerFacingWall__13CPlayerObjectCFRC7vector3RCf(self, collision.Normal(), 0.17453292f)) {
             vector3 start = self->Position();
             start.y += lbl_8031E3C4;
             vector3 forward = ForwardInWorld__6CActorCFv(self);
             forward.SetLength(0.75f);
             if (FindWall(self, collision, start, forward, 0.0f)) {
-                if (fn_80179810(self, collision.Normal(), self->m_wallAngle * 0.017453292f)) {
+                if (PlayerFacingWall__13CPlayerObjectCFRC7vector3RCf(self, collision.Normal(), self->m_wallAngle * 0.017453292f)) {
                     result = true;
                 }
             }

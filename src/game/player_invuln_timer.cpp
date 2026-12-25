@@ -8,7 +8,7 @@ extern const float lbl_8027C290;
 extern const float lbl_8027C294;
 
 void fn_80198ADC(void* self);
-int fn_801EF504(void* state, int id);
+int GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode(void* state, int id);
 void* fn_800D2ACC(void* self);
 CPosition CWallClimber_Position_safe(void* object);
 
@@ -23,7 +23,7 @@ extern "C" void fn_8018798C(void* self)
     fn_80198ADC(self);
 
     char* state = p + 0xF68;
-    *reinterpret_cast<int*>(state + 0x25EC) = fn_801EF504(state, 42);
+    *reinterpret_cast<int*>(state + 0x25EC) = GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode(state, 42);
 
     void** slot = reinterpret_cast<void**>(p + 0x9B4);
     float av = CWallClimber_Position_safe(slot[0]).value;

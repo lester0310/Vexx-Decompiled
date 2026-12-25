@@ -19,15 +19,15 @@ extern const float lbl_8027A0C8; // 0.0174533f
 extern const float lbl_8027A0CC; // 0.001f
 
 void fn_8017A820(void* actor, int arg1);
-void fn_8016A638(void* actor);
+void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void* actor);
 void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
 float x_ModAngle2__Ff(float);
 void SetRotations__6CActorFRC7radian3(void*, const radian3&);
 void fn_8016A2E8(void* actor, int arg1, void* arg2);
-float fn_8016A064(void* actor, float dt);
+float ReduceVelocity__13CPlayerObjectFf(void* actor, float dt);
 float fn_8016B604(void* actor);
 float fn_8017F8D8(void* actor);
-void fn_80169CA0(void* actor, float dt, float arg2);
+void AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(void* actor, float dt, float arg2);
 int fn_801970A8(void* actor);
 
 // Shared caller tmp keeps the two-insn then-arm intact across cse/jump passes.
@@ -95,7 +95,7 @@ void fn_8016C218(char* actor, float dt) {
     }
 
     if (*(int*)(actor + 2632) == 0) {
-        fn_8016A638(actor);
+        CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(actor);
     }
 
     typedef void (*Virt)(void*, int);
@@ -129,10 +129,10 @@ void fn_8016C218(char* actor, float dt) {
             *(int*)(actor + 2632) = 0;
         }
 
-        float f31 = fn_8016A064(actor, dt);
+        float f31 = ReduceVelocity__13CPlayerObjectFf(actor, dt);
         *(float*)(actor + 2120) = fn_8016B604(actor);
         *(float*)(actor + 2120) *= fn_8017F8D8(actor);
-        fn_80169CA0(actor, dt, f31);
+        AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(actor, dt, f31);
 
         if (*(float*)(actor + 2120) == lbl_8027A0B8 && *(float*)(actor + 1428) > lbl_8027A0C4) {
             char* vtbl = *(char**)(actor + 608);

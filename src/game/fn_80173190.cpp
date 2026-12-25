@@ -23,7 +23,7 @@ extern const float lbl_8027A404; // 1.0f
 
 void fn_801986F0(void* self);
 float x_sqrt__Ff(float x);
-void fn_8016A638(void* self);
+void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void* self);
 float x_ModAngle2__Ff(float angle);
 void* fn_800D4710(void* self, int id);
 char* fn_800CC600(void* self, void* anim);
@@ -62,7 +62,7 @@ void fn_80173190(char* self) {
         float zero = lbl_8027A3F8;
         bool zeroIn = (*(float*)(self + 0x5A4) == zero && *(float*)(self + 0x5A8) == zero);
         if (!zeroIn) {
-            fn_8016A638(self);
+            CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(self);
             float a = x_ModAngle2__Ff(*(float*)(self + 0x59C));
             if (a < zero)
                 a = -a;

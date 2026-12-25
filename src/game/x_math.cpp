@@ -739,8 +739,8 @@ static inline float SafeDivide(float a, float b) {
     return a / b;
 }
 
-// 0x80136078 (468 bytes): fn_80136078 — clip polygon against plane (nx,ny,nz,d).
-int fn_80136078(Vec3Clip* dst, int* dstCount, const Vec3Clip* src, int srcCount, float nx, float ny, float nz, float d) {
+// 0x80136078 (468 bytes): PolyInView__4viewFP7vector3iR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3Rf — clip polygon against plane (nx,ny,nz,d).
+int PolyInView__4viewFP7vector3iR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3Rf(Vec3Clip* dst, int* dstCount, const Vec3Clip* src, int srcCount, float nx, float ny, float nz, float d) {
     int outCount = 0;
     int clipped = 0;
     *dstCount = 0;

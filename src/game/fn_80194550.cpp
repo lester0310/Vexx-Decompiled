@@ -18,7 +18,7 @@ struct ActorTarget {
 ActorTarget* fn_80197AB0(void*);
 void fn_801AC824(void*, float);
 
-void fn_80194550(void* self) {
+void WaterSurfaceSwimSetup__13CPlayerObjectFR6CActor(void* self) {
     ActorTarget* target = fn_80197AB0(self);
     VtableTarget* vt = target->vtable;
     void* adjusted = (void*)((char*)target + vt->offset);

@@ -34,7 +34,7 @@ bool MovingSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSe
 // Intersection::MovingSphereCollidesWithPoint
 bool MovingSphereCollidesWithPoint__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3fRC7vector3(Contact& contact, const vector3& start, const vector3& movement, float radius, const vector3& point);
 
-bool fn_801213C0(const Face* self, Collision& collision, const SphereCast& cast) {
+bool FindCollisionFromSphere__Q215CollisionOctree5CFaceCFR10CCollisionRC11CSphereCast(const Face* self, Collision& collision, const SphereCast& cast) {
     vector3 center;
     vector3 projected;
     float fraction = 0.0f;

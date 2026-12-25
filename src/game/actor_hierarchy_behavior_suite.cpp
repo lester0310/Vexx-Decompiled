@@ -56,7 +56,7 @@ const vector3& YAxis__6CLevelFv();
 float x_acos__Ff(float);
 extern int _IsDoingBaseUpdate;
 extern vector3 lbl_8030A020;  // INFERRED: speed that the base update adds
-void fn_800D8D98(void* grid, CActorArray&, const vector3&, int);
+void ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RC7vector3i(void* grid, CActorArray&, const vector3&, int);
 void FindRegions__6CLevelCFR20CActorList_7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(CLevel*, RegionList&, const vector3&, CCollisionSubspace&, CActor*);
 void fn_80042504(CGame*, int);  // CGame::SetGlobalRenderFlags
 int ApplyPosition__22CLinkEventToSpawnActorCFR7vector3PC6CActor(const CActor*, const vector3&);
@@ -902,7 +902,7 @@ void fn_800C7A0C(CActor* self, CCollisionSubspace& space) {
     regions.clear();
     if (outside) {
         space.actors.clear();
-        fn_800D8D98(self->level->collisionGrid, space.actors, position, 128);
+        ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RC7vector3i(self->level->collisionGrid, space.actors, position, 128);
     }
     FindRegions__6CLevelCFR20CActorList_7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(self->level, regions, self->position, space, self);
     int inWater = 0;

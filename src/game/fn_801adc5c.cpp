@@ -10,13 +10,13 @@ char* fn_80116DA4(void* self);
 void fn_801AD570(void* self);
 void fn_80254518(void*);
 void fn_801ACF0C(void* self);
-void fn_801155F8(void*, void*, float, int, int, int);
+void AddLookAtPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPCc(void*, void*, float, int, int, int);
 int size__Q25x_std192list(void*);
 void fn_801AD038(void*);
 void fn_801AD234(void*, float);
 void fn_801AD754(void*);
 void fn_801ADAC0(void*);
-void fn_8011657C(void*, float);
+void Update__15CCameraBehaviorFf(void*, float);
 void fn_801162D0(void*, void*, int, int, int);
 
 void fn_801ADC5C(char* self, float dt) {
@@ -41,7 +41,7 @@ void fn_801ADC5C(char* self, float dt) {
     fn_80254518(targetList);
     fn_801ACF0C(self);
 
-    fn_801155F8(fn_80116DA4(self), self + 0x30C, lbl_8028112C, 1, 0, 0);
+    AddLookAtPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPCc(fn_80116DA4(self), self + 0x30C, lbl_8028112C, 1, 0, 0);
 
     if (dt != lbl_80281130) {
         typedef float (*GetSpeedFn)(char*);
@@ -59,7 +59,7 @@ void fn_801ADC5C(char* self, float dt) {
         }
     }
 
-    fn_8011657C(self, dt);
+    Update__15CCameraBehaviorFf(self, dt);
 
     if (flag != 0) {
         fn_801162D0(self, self + 0x48, 1, 0, 0);

@@ -5,7 +5,7 @@ extern float lbl_8027CD44;
 void* fn_80197AB0(void* self);
 void fn_801AC824(void* self, float value);
 
-void fn_801945B8(char* self) {
+void WaterSurfaceSwimExit__13CPlayerObjectFR6CActor(char* self) {
     char* obj = (char*)fn_80197AB0(self);
     char* vtable = *(char**)(obj + 0x260);
     short offset = *(short*)(vtable + 0x368);

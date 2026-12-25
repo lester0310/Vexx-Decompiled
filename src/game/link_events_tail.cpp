@@ -151,7 +151,7 @@ CTimerLinkEvent* __ct__15CTimerLinkEventFv(CTimerLinkEvent*);
 }
 
 struct CLinkEventToChangeCamera;
-extern "C" CLinkEventToChangeCamera* fn_80066FB8(CLinkEventToChangeCamera*); // CLinkEventToChangeCamera::CLinkEventToChangeCamera
+extern "C" CLinkEventToChangeCamera* __ct__24CLinkEventToChangeCameraFv(CLinkEventToChangeCamera*); // CLinkEventToChangeCamera::CLinkEventToChangeCamera
 
 extern "C" {
 // 0x8006AFA8 (48 bytes): fn_8006AFA8
@@ -434,7 +434,7 @@ void* fn_8006B5B8() {
 extern "C" {
 // 0x8006B5E0 (40 bytes): fn_8006B5E0
 void* fn_8006B5E0() {
-    return fn_80066FB8(static_cast<CLinkEventToChangeCamera*>(__nw__19CGameClassAllocatorUi(0x84)));
+    return __ct__24CLinkEventToChangeCameraFv(static_cast<CLinkEventToChangeCamera*>(__nw__19CGameClassAllocatorUi(0x84)));
 }
 }
 
@@ -874,7 +874,7 @@ struct CLinkEventToChangeCollisionData : CLinkEvent {
 
 extern "C" {
 // 0x8006C1A4 (68 bytes): CLinkEventToChangeCollisionData::CLinkEventToChangeCollisionData
-CLinkEventToChangeCollisionData* fn_8006C1A4(CLinkEventToChangeCollisionData* self, int collides) {
+CLinkEventToChangeCollisionData* __ct__27CLinkEventToChangeCollisionFi(CLinkEventToChangeCollisionData* self, int collides) {
     __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A9A58;
     self->collides = collides;

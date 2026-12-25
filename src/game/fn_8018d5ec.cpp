@@ -1,4 +1,4 @@
-// Vexx (GJXP51): fn_8018D5EC, 0x8018D5EC..0x8018EEA0 (6324 retail bytes).
+// Vexx (GJXP51): FootTrackingBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, 0x8018D5EC..0x8018EEA0 (6324 retail bytes).
 // Paired-single (-mps-float) reconstruction following the engine matrix4/vector3 inlines.
 
 typedef float ps_pair __attribute__((mode(PS)));
@@ -341,7 +341,7 @@ int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7v
 void FaceNormal__10CCollisionCFv(vector3*, const CCollision*);
 }
 
-extern "C" matrix4* fn_8018D5EC(const matrix4* input, int unused4, int unused5, int mode, CActor* actor) {
+extern "C" matrix4* FootTrackingBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv(const matrix4* input, int unused4, int unused5, int mode, CActor* actor) {
     matrix4 product = actor->transform * (*input);
     product.AddTranslate(actor->transform.RotateVector(vector3(0.0f, actor->height, 0.0f)));
     matrix4 productCopy = product;

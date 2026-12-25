@@ -46,11 +46,11 @@ inline Vector3& operator+=(Vector3& a, const Vector3& b) { a.set(a.x + b.x, a.y 
 inline Vector3& operator*=(Vector3& a, float b) { a.x *= b; a.y *= b; a.z *= b; return a; }
 extern "C" {
 
-// 0x800EE2F4 fn_800EE2F4
-void fn_800EE2F4() {}
+// 0x800EE2F4 Render__14CSpringManagerFv
+void Render__14CSpringManagerFv() {}
 
 // 0x800EE2F8 CSpringSystem::ApplyForces
-void fn_800EE2F8(SpringSystem* self, SpringPoint* points) {
+void ApplyForces__13CSpringSystemFfP16CStructuralPoint(SpringSystem* self, SpringPoint* points) {
     Vector3 force, velocity, along;
     int i;
     for (i = 0; i < self->count; ++i) {
@@ -83,7 +83,7 @@ void fn_800EE678(SpringSystem* self, float seconds, SpringPoint* from, SpringPoi
 }
 
 // 0x800EE790 CSpringSystem::BuildChain
-void fn_800EE790(SpringSystem* self, int count) {
+void BuildChain__13CSpringSystemFi(SpringSystem* self, int count) {
     self->count = count;
     self->first = new SpringPoint[count];
     self->second = new SpringPoint[self->count];
@@ -142,7 +142,7 @@ void fn_800EEA08(SpringSystem* self, int flags) {
 }
 
 // 0x800EEA74 CSpringSystem::ResetForces
-void fn_800EEA74(SpringSystem* self) {
+void ResetForces__13CSpringSystemFv(SpringSystem* self) {
     for (int i = 0; i < self->count; ++i) self->current[i].force.set(0.0f, 0.0f, 0.0f);
 }
 
@@ -150,10 +150,10 @@ void fn_800EEA74(SpringSystem* self) {
 extern const float lbl_80269F88[] = {0.3f, 12.0f};
 
 // 0x800EEABC CSpringSystem::Update
-void fn_800EE2F8(SpringSystem* self, SpringPoint* points);
+void ApplyForces__13CSpringSystemFfP16CStructuralPoint(SpringSystem* self, SpringPoint* points);
 void fn_800EE678(SpringSystem* self, float seconds, SpringPoint* from, SpringPoint* at, SpringPoint* to);
-void fn_800EEABC(SpringSystem* self, float seconds) {
-    fn_800EE2F8(self, self->current);
+void Update__13CSpringSystemFf(SpringSystem* self, float seconds) {
+    ApplyForces__13CSpringSystemFfP16CStructuralPoint(self, self->current);
     fn_800EE678(self, seconds, self->current, self->current, self->next);
     SpringPoint* previous = self->current;
     self->current = self->next;

@@ -20,7 +20,7 @@ void fn_801D82E0(Predator* self, float time) {
     if (mode == 19 && FlatDistanceSquared(self, Player(self)) < 7.0f)
         near = true;
     if (!near && ((SettingsOf(self) && UsesChain(SettingsOf(self))) || mode == 5)) {
-        fn_8020EB00(&self->chain, time);
+        Update__16CInterestManagerFf(&self->chain, time);
         fn_800D6328(self, 3);
     } else {
         fn_800D62F0(self, 3);

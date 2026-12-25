@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - fn_80189d38
 // Address: 0x80189D38 - 0x8018A288 (size 0x550)
-// Symbol: fn_80189D38
+// Symbol: SlideDownSlope__13CPlayerObjectFv
 //
 // PS2 name: CPlayerObject::SlideDownSlope (medium)
 // Built with -mps-float. Owns .rodata 0x8027C354-0x8027C37C, so the float constants must stay literals.
@@ -102,7 +102,7 @@ vector3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion&);
 CActor* Refresh__6CActorCFv(const CActor*);
 void AddPhysics__6CActorFv(CActor*);
 vector3 FaceNormal__10CCollisionCFv(const CCollision*);
-void fn_8017E6E0(CPlayerObject*); // drops the carried object
+void DropCarriedActor__13CPlayerObjectFv(CPlayerObject*); // drops the carried object
 }
 
 static inline float Abs(float v) { return v < 0.0f ? -v : v; }
@@ -193,7 +193,7 @@ struct CPlayerObject : CActor {
 
 // Slides the player down a slope: turns the slope angle into a speed, points the velocity downhill and
 // picks the forward or backward sliding animation.
-extern "C" void fn_80189D38(CPlayerObject* self) {
+extern "C" void SlideDownSlope__13CPlayerObjectFv(CPlayerObject* self) {
     if (self->CurrentMode() == 86 || self->CurrentMode() == 87) {
         return;
     }
@@ -202,7 +202,7 @@ extern "C" void fn_80189D38(CPlayerObject* self) {
         return;
     }
     if (self->IsCarrying()) {
-        fn_8017E6E0(self);
+        DropCarriedActor__13CPlayerObjectFv(self);
     }
     float slope = x_acos__Ff(normal.y) * 57.295776f;
     float speed = (slope - 10.0f) / 60.0f * 5.0f + 1.0f;

@@ -17,7 +17,7 @@ float x_ModAngle2__Ff(float);
 float fn_8017F8D8(void*);
 void SetRotations__6CActorFfff(void*, float, float, float);
 
-void fn_8016A490(char* self, float dt) {
+void TurnPlayerWhileMonkeybarClimbing__13CPlayerObjectFf(char* self, float dt) {
     float step = *(float*)(self + 676) * lbl_80279F9C * dt;
     radian3 rot;
     if (*(int*)(self + 244) != 0) {

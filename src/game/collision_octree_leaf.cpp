@@ -1,9 +1,9 @@
 #include "game/Q_CollisionOctree.hpp"
 
 extern "C" {
-bool fn_801213C0(const CollisionOctree::CFace* pFace, CCollision* pCollision, const CSphereCast& sphereCast);
+bool FindCollisionFromSphere__Q215CollisionOctree5CFaceCFR10CCollisionRC11CSphereCast(const CollisionOctree::CFace* pFace, CCollision* pCollision, const CSphereCast& sphereCast);
 
-bool fn_8011DF38(const COneWayOctree<CCollisionOctreeNode>* pNode, CCollision* pCollision, const CSphereCast& sphereCast)
+bool FindCollisionFromSphere__20CCollisionOctreeNodeCFR10CCollisionRC11CSphereCast(const COneWayOctree<CCollisionOctreeNode>* pNode, CCollision* pCollision, const CSphereCast& sphereCast)
 {
     CCollision localCol;
     s32 faceCount = pNode->m_Value.m_FaceCount;
@@ -17,7 +17,7 @@ bool fn_8011DF38(const COneWayOctree<CCollisionOctreeNode>* pNode, CCollision* p
     while (facePtr < faceEnd)
     {
         const CollisionOctree::CFace* face = *facePtr;
-        if (fn_801213C0(face, &localCol, sphereCast))
+        if (FindCollisionFromSphere__Q215CollisionOctree5CFaceCFR10CCollisionRC11CSphereCast(face, &localCol, sphereCast))
         {
             float fraction = localCol.m_Contact.m_Fraction;
             bHit = true;

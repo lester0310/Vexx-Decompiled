@@ -104,7 +104,7 @@ void __ct__4CFogFv(char* fog);
 int ParseProperty__4CFogFR15CTextFileParser(char* fog, CTextFileParser* parser);
 void* AAA_GetDefaultAudioInstance(int soundId);
 int AAA_SetInstanceVariance(void* instance, int variable, int value);
-void fn_800EE0E0(CActor* actor, CActor* source, int springId, float damping, float mass);
+void RegisterActor__14CSpringManagerFP6CActoriff(CActor* actor, CActor* source, int springId, float damping, float mass);
 void fn_80083A3C(CTextSubstitution* substitution);
 int fn_80083A60(CTextSubstitution* substitution, CTextFileParser* parser);
 void fn_800F388C(CActor* widget);
@@ -1053,7 +1053,7 @@ int ParseProperty__22CLinkEventToChangePathFR15CTextFileParser(CLinkEventToChang
 }
 
 // CLinkEventToChangeCamera::~CLinkEventToChangeCamera
-void fn_8006E9E8(CLinkEventToChangeCamera* self, int flags) {
+void __dt__24CLinkEventToChangeCameraFv(CLinkEventToChangeCamera* self, int flags) {
     self->virtualTable = lbl_802A9368;
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
@@ -1061,7 +1061,7 @@ void fn_8006E9E8(CLinkEventToChangeCamera* self, int flags) {
 }
 
 // CLinkEventToChangeCamera::ParseProperty
-int fn_8006EA38(CLinkEventToChangeCamera* self, CTextFileParser* parser) {
+int ParseProperty__24CLinkEventToChangeCameraFR15CTextFileParser(CLinkEventToChangeCamera* self, CTextFileParser* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025F0D0))
         result = 1;
@@ -1509,7 +1509,7 @@ CLinkEventRegisterToSpringManager* __ct__33CLinkEventRegisterToSpringManagerFv(C
 // CLinkEventRegisterToSpringManager::Apply
 void Apply__33CLinkEventRegisterToSpringManagerCFP6CActorP6CActorP6CActor(const CLinkEventRegisterToSpringManager* self, CActor*, CActor* source, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025FDE0);
-    fn_800EE0E0(target, source, self->springId, self->damping, self->mass);
+    RegisterActor__14CSpringManagerFP6CActoriff(target, source, self->springId, self->damping, self->mass);
 }
 
 // CLinkEventRegisterToSpringManager::ParseProperty

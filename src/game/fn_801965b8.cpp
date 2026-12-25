@@ -5,10 +5,10 @@ extern void* _g_JinxedGame;
 
 void AddPhysics__6CActorFv(void*);
 void fn_80197400(void*, int);
-void fn_80196F8C(void*, int, float, float);
+void SetStepping__13CPlayerObjectFiff(void*, int, float, float);
 void SetVexxPowerLevel__11CJinxedGameFi(void*, int);
 
-void fn_801965B8(void* actor)
+void SmartBombSetup__13CPlayerObjectFR6CActor(void* actor)
 {
     char* p = static_cast<char*>(actor);
     if (*reinterpret_cast<void**>(p + 0x114) == 0)
@@ -24,7 +24,7 @@ void fn_801965B8(void* actor)
     fn_80197400(actor, 4);
 
     float angle = lbl_802A7A3C;
-    fn_80196F8C(actor, 1, angle, angle);
+    SetStepping__13CPlayerObjectFiff(actor, 1, angle, angle);
     SetVexxPowerLevel__11CJinxedGameFi(_g_JinxedGame, 0);
 }
 }

@@ -13,7 +13,7 @@ int fn_80251BB4(void*, int);
 CVector BackwardInWorld__6CActorCFv(const void*);
 void AddPhysics__6CActorFv(void*);
 
-int fn_8018F064(char* self) {
+int CheckForDropFromWall__13CPlayerObjectFv(char* self) {
     if (fn_80251BB4(self + 0x530, 1)) {
         float f = *(float*)(self + 0x328);
         *(float*)(self + 0x3800) = f;

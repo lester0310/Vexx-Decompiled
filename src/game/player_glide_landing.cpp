@@ -13,7 +13,7 @@ extern const float m_ZeroVector__6CActor[3];
 
 void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3*, const void*);
 float x_ModAngle2__Ff(float);
-void* fn_80197A34(void*);
+void* ZeroPitchAndRoll__13CPlayerObjectFv(void*);
 
 static inline void ChangeMode(void* self, int mode)
 {
@@ -37,7 +37,7 @@ void fn_8016AF80(void* player)
         int y=*(const int*)&fallback->y,z=*(const int*)&fallback->z;
         *(int*)&angles.y=y;*(int*)&angles.z=z; }
     float pitch = x_ModAngle2__Ff(angles.x) * lbl_8027A02C;
-    fn_80197A34(player);
+    ZeroPitchAndRoll__13CPlayerObjectFv(player);
     *reinterpret_cast<int*>(p + 0x8AC) = 0;
     if (pitch >= lbl_8027A030)
     {

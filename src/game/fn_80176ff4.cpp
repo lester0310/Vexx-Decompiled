@@ -16,7 +16,7 @@ static inline bool HasFlag(const char* p, unsigned int mask) {
     return (*(const unsigned int*)(p + 0x34) & mask) != 0;
 }
 
-int fn_80176FF4(const char* self, const char* col) {
+int NonFootSphereHittingGround__13CPlayerObjectCFRC10CCollision(const char* self, const char* col) {
     WorkFrame frame;
     int ret = 0;
     int ok = 0;

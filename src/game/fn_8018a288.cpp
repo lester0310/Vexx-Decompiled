@@ -10,7 +10,7 @@ extern const float lbl_8027C384;
 extern const float lbl_8027C388;
 
 float x_sqrt__Ff(float x);
-void fn_8018A40C(void* self, float dt);
+void SlopeSlideAdvanceNormal__13CPlayerObjectFf(void* self, float dt);
 
 static inline float GetSpeed(const char* self) {
     const char* phys = *(const char* const*)(self + 0x114);
@@ -52,7 +52,7 @@ void fn_8018A288(char* self, float dt) {
             }
         }
     } else {
-        fn_8018A40C(self, dt);
+        SlopeSlideAdvanceNormal__13CPlayerObjectFf(self, dt);
     }
 }
 }

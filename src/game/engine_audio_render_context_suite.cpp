@@ -327,9 +327,9 @@ VectorPair* fn_80247998(VectorPair* self) { return new (reinterpret_cast<InPlace
 
 extern "C" {
 // 0x802479C4 (68 bytes): fn_802479C4
-void fn_80122740(void* self, int argument);
+void __dt__14CCollisionPartFv(void* self, int argument);
 void fn_802479C4(void* self, int flags) {
-    fn_80122740(self, 0);
+    __dt__14CCollisionPartFv(self, 0);
     if (flags & 1)
         CGameClassAllocator::operator delete(self);
 }
@@ -338,7 +338,7 @@ void fn_802479C4(void* self, int flags) {
 extern "C" {
 // 0x80247A08 (68 bytes): fn_80247A08
 void fn_80247A08(void* self, int flags) {
-    fn_80122740(self, 0);
+    __dt__14CCollisionPartFv(self, 0);
     if (flags & 1)
         CGameClassAllocator::operator delete(self);
 }

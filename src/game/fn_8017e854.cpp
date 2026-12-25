@@ -28,7 +28,7 @@ public:
 extern "C" {
 void __pp__Q210CActorTree18CConstDeepIteratorFv(void* self);
 
-int fn_8017E854(void* player) {
+int ActivateNearbyInteractiveActor__13CPlayerObjectFv(void* player) {
     char* pPlayer = (char*)player;
     char* level = *(char**)(pPlayer + 0x58);
     CActorTree* tree = *(CActorTree**)(level + 0xAC);

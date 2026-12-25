@@ -3,14 +3,14 @@
 // Symbol: fn_801991E4
 
 extern "C" {
-int fn_8018F064(void* self);
+int CheckForDropFromWall__13CPlayerObjectFv(void* self);
 void fn_8018988C(void* self, float f);
-void fn_801EF6DC(void* sub);
+void MonkeyBarIdleAdvance__12CPlayerClimbFv(void* sub);
 
 void fn_801991E4(char* self, float f)
 {
     short pad; (void)&pad;
-    if (fn_8018F064(self) == 0)
+    if (CheckForDropFromWall__13CPlayerObjectFv(self) == 0)
     {
         if (*(int*)(self + 0xBDC) != 0)
         {
@@ -18,7 +18,7 @@ void fn_801991E4(char* self, float f)
         }
         else
         {
-            fn_801EF6DC(self + 0xF68);
+            MonkeyBarIdleAdvance__12CPlayerClimbFv(self + 0xF68);
         }
     }
 }

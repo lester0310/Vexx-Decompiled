@@ -7,7 +7,7 @@ void* __ct__10CLinkEventFv(void*);
 void* __ct__12CHistoryItemFv(void*);
 void* fn_8007E9D4(void*);
 
-void* fn_801634C0(char* self) {
+void* __ct__23CVexxCountdownLinkEventFv(char* self) {
     __ct__10CLinkEventFv(self);
     *(void**)(self + 0x3C) = m_EmptyData__Q25x_std6string;
     *(void**)(self + 0x28) = &lbl_802B3CB0;

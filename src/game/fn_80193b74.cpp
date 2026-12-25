@@ -4,12 +4,12 @@
 
 extern "C" {
 extern const float lbl_802A7A3C;
-void fn_80196F8C(void *self, int enabled, float first, float second);
+void SetStepping__13CPlayerObjectFiff(void *self, int enabled, float first, float second);
 
 void fn_80193B74(void *self) {
     float value = lbl_802A7A3C;
 
     *(unsigned int *)((char *)self + 0xB0C) = 0;
-    fn_80196F8C(self, 0, value, value);
+    SetStepping__13CPlayerObjectFiff(self, 0, value, value);
 }
 }

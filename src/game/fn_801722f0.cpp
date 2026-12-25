@@ -1,7 +1,7 @@
 extern "C" {
 extern const float lbl_8027A348;
 extern const float lbl_8027A34C;
-void fn_8016A064(void* self);
+void ReduceVelocity__13CPlayerObjectFf(void* self);
 void fn_8017E50C(void* self);
 }
 
@@ -28,11 +28,11 @@ struct Player {
     }
 };
 
-extern "C" void fn_801722F0(Player* self)
+extern "C" void ThrowActorAdvance__13CPlayerObjectFR6CActorf(Player* self)
 {
     char* p = (char*)self;
     if (*reinterpret_cast<int*>(p + 0x84C) != 0)
-        fn_8016A064(self);
+        ReduceVelocity__13CPlayerObjectFf(self);
 
     if (self->GetMode() == 13)
     {

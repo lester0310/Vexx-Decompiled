@@ -12,7 +12,7 @@ struct Target {
     float c;
 };
 
-void* fn_80163410(Target* self) {
+void* __ct__19CVexxTimerLinkEventFv(Target* self) {
     __ct__10CLinkEventFv(self);
     self->b = 0;
     self->vtable = &lbl_802B3D40;

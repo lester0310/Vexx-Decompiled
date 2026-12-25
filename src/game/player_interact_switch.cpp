@@ -1,8 +1,8 @@
-// fn_80184CA8 (4444 B, -mps-float)
+// HeadTrackCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv (4444 B, -mps-float)
 // PS2 name suggestion (high): CPlayerObject::HeadTrackCallBack(
 //   const matrix4*, const matrix4*, const vector3&, int, void*)
 
-// The bone setup routine fn_801847CC reads the first three constants in
+// The bone setup routine InitializeBoneOverrides__13CPlayerObjectFv reads the first three constants in
 // this pool. They are the pitch limits (+/-20 degrees) and the up vector's Y.
 extern const float lbl_8027C200 = 0.34906584f;
 extern const float lbl_8027C204 = -0.34906584f;
@@ -382,7 +382,7 @@ static inline HeadLook* GetLook(HeadTrackPlayer* d) {
     return &d->Look;
 }
 
-extern "C" matrix4* fn_80184CA8(const matrix4* parent, const matrix4* local, const vector3&,
+extern "C" matrix4* HeadTrackCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv(const matrix4* parent, const matrix4* local, const vector3&,
                                 int bone, void* player) {
     const float blendSpeed = 0.045f;
     const float turnRate = 0.04f;

@@ -7,7 +7,7 @@ extern const Vec3 m_ZeroVector__6CActor;
 extern const float lbl_8027A30C;
 extern float lbl_8027A310;
 
-void fn_8016A638(void* self);
+void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void* self);
 void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* out, const void* quat);
 float x_ModAngle2__Ff(float angle);
 void SetRotations__6CActorFRC7radian3(void* self, const Vec3* rot);
@@ -58,7 +58,7 @@ static inline void applyTurn(char* self, float turnStep) {
 }
 
 void fn_801719E0(char* self, float dt) {
-    fn_8016A638(self);
+    CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(self);
     applyTurn(self, (*(float*)(self + 0x2E0) * lbl_8027A30C) * dt);
     Vec3 vel, out, dir;
     if (*(float*)(self + 0xB08) == lbl_8027A310) {

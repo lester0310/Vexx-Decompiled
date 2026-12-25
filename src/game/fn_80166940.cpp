@@ -151,7 +151,7 @@ extern "C" {
 float x_atan2__Fff(float, float);
 float x_MinAngleDiff__Fff(float, float);
 // CFireballTargetSearchPolicy::EvaluateTarget
-int fn_80167510(CFireballTargetSearchPolicy*, CActor*, const CTargetData*, const CTargetData*);
+int EvaluateTarget__Q217CVexxFireBallMode27CFireballTargetSearchPolicyFPC6CActorRC11CTargetDataRC11CTargetData(CFireballTargetSearchPolicy*, CActor*, const CTargetData*, const CTargetData*);
 }
 
 struct CTargetSearch : public CFireballTargetSearchPolicy {
@@ -184,7 +184,7 @@ struct CTargetSearch : public CFireballTargetSearchPolicy {
                         target.m_angle = angle;
                         target.m_distanceSq = distanceSq;
                         target.m_offset = offset;
-                        if (fn_80167510(this, m_player, &m_best, &target)) {
+                        if (EvaluateTarget__Q217CVexxFireBallMode27CFireballTargetSearchPolicyFPC6CActorRC11CTargetDataRC11CTargetData(this, m_player, &m_best, &target)) {
                             m_best = target;
                         }
                     }
@@ -246,7 +246,7 @@ struct CVexxFireBallMode {
     }
 };
 
-extern "C" void fn_80166940(CVexxFireBallMode* self) {
+extern "C" void LaunchFireBall__17CVexxFireBallModeFv(CVexxFireBallMode* self) {
     CGame* game = _g_JinxedGame;
     CLevel* level = self->m_player->m_level;
     int power = VexxPowerLevel__11CJinxedGameCFv(game);

@@ -1,4 +1,4 @@
-// player_swim_drift (fn_80178B20)
+// player_swim_drift (GoFromSwimmingToStanding__13CPlayerObjectFv)
 // Levers: dir.Y sum computed into a local before the dir.X store (flips the
 // sched1 lis order: lbl_8027A5BC before lbl_8031E3A8); vector3* d pointer temp
 // for mixed direct/pointer stores + call arg (mr r8,r9); hoisted
@@ -13,7 +13,7 @@ void* FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC
 void SourcePosition__10CCollisionCFv(vector3*, const void*);
 void* FluidRegionContaining__6CLevelCFRC7vector3(void*, const vector3*);
 void SetPosition__6CActorFRC7vector3(void*, const vector3*);
-void fn_80197A34(void*);
+void ZeroPitchAndRoll__13CPlayerObjectFv(void*);
 
 extern const vector3 lbl_8031E3A8;
 extern const float lbl_8027A5B8;
@@ -21,7 +21,7 @@ extern const float lbl_8027A5BC;
 extern const float lbl_802A7A20;
 }
 
-extern "C" int fn_80178B20(void* self) {
+extern "C" int GoFromSwimmingToStanding__13CPlayerObjectFv(void* self) {
     char* p = (char*)self;
     int result = 0;
     vector3 dir;
@@ -50,7 +50,7 @@ extern "C" int fn_80178B20(void* self) {
             typedef void (*Callback)(void*, int);
             Callback callback = *(Callback*)(vtable + 612);
             callback(p + offset, 1);
-            fn_80197A34(p);
+            ZeroPitchAndRoll__13CPlayerObjectFv(p);
         }
     }
     *(int*)(p + 3144) = result;

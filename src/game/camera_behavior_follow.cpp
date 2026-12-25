@@ -373,9 +373,9 @@ struct LocalPointList : PointList {
 extern "C" {
 CThirdPersonCamera* fn_80115E50(const CActor*);     // GetThirdPersonCamera__15CCameraBehaviorCFv
 CThirdPersonCamera* fn_80116DA4(const CActor*);     // Camera__15CCameraBehaviorCFv
-vector3 fn_80119A34(const CActor*);                 // FocusActorPosition__18CThirdPersonCameraCFv
+vector3 FocusActorPosition__18CThirdPersonCameraCFv(const CActor*);                 // FocusActorPosition__18CThirdPersonCameraCFv
 float fn_8020FD30(const CActor*);                   // Radius3__25CFreeFollowCameraBehaviorCFv
-void fn_80116BB0(CActor*);
+void TurnOn__15CCameraBehaviorFv(CActor*);
 void Setup__15CCameraBehaviorFv(CActor*);
 void fn_80117414(float current, float target, float& result, float rate, int ticks);    // FloatBlend__FffRffi
 
@@ -444,7 +444,7 @@ void MaintainLookatVectorRelativeToFocusActor__25CFreeFollowCameraBehaviorFRC7ve
 }
 
 // 0x80213E78: DesiredLookatMaintainingRelativeVector
-vector3 fn_80213E78(const CFreeFollowCameraBehavior* self) {
+vector3 DesiredLookatMaintainingRelativeVector__25CFreeFollowCameraBehaviorFv(const CFreeFollowCameraBehavior* self) {
     vector3 lookat;
     if (!__opP6CActor__Ct8safe_ptr1Z6CActor(&fn_80115E50(self)->focusActor)) {
         lookat = fn_80115E50(self)->LookatPoint();
@@ -517,8 +517,8 @@ PointList& GenerateGeodesicDomePoints__Fv() {
 }
 
 // 0x802148B0: NewBruteForceOcclusionResolution
-vector3 fn_802148B0(CFreeFollowCameraBehavior* self) {
-    vector3 focus = fn_80119A34(fn_80115E50(self));
+vector3 NewBruteForceOcclusionResolution__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* self) {
+    vector3 focus = FocusActorPosition__18CThirdPersonCameraCFv(fn_80115E50(self));
     float radius = fn_8020FD30(self);
     CCollisionSubspace space;
     space.Box().Set(focus, radius);
@@ -716,8 +716,8 @@ void fn_802153F8(CActor* self, const vector3& position);
 extern const float lbl_8028A9A4[] = {0.1f, -1.0f};
 
 // 0x80215314: TurnOn
-void fn_80215314(CFreeFollowCameraBehavior* self) {
-    fn_80116BB0(self);
+void TurnOn__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* self) {
+    TurnOn__15CCameraBehaviorFv(self);
     if (fn_80116DA4(self))
         fn_802153F8(self, fn_80116DA4(self)->position);
 }
@@ -735,7 +735,7 @@ float fn_80215364(const CFreeFollowCameraBehavior* self, float height) {
 void fn_802164CC(CTerrainAvoidanceCone* self, float radius, int unshifted, int count, int againstTerrain);
 
 // 0x802153A0: Setup
-void fn_802153A0(CFreeFollowCameraBehavior* self) {
+void Setup__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* self) {
     Setup__15CCameraBehaviorFv(self);
     self->cone.level = self->level;
     fn_802164CC(&self->cone, 0.75f, 0, 3, 1);
@@ -758,7 +758,7 @@ int fn_80215428(const CFreeFollowCameraBehavior* self) { return self->unknown764
 extern const float lbl_8028A9DC[] = {0.0f, 0.02f, 0.0174532924f, 0.2f, 0.0f, 0.1f};
 
 // 0x80215458: SetDesiredYaw
-void fn_80215458(CFreeFollowCameraBehavior* self, float yaw, unsigned int flags) {
+void SetDesiredYaw__25CFreeFollowCameraBehaviorFfUi(CFreeFollowCameraBehavior* self, float yaw, unsigned int flags) {
     self->yawWanted = 1;
     self->desiredYaw = x_ModAngle__Ff(yaw);
     self->yawFlags = flags;
@@ -1006,7 +1006,7 @@ public:
 
 extern "C" {
 // 0x8021657C: MoveBy
-int fn_8021657C(CSpaceProbe* self, float x, float y, float z) {
+int MoveBy__11CSpaceProbeFfff(CSpaceProbe* self, float x, float y, float z) {
     self->movement.SetZero();
     self->movement += self->axes[0] * x;
     self->movement += self->axes[1] * y;
@@ -1019,7 +1019,7 @@ int fn_8021657C(CSpaceProbe* self, float x, float y, float z) {
 }
 
 // 0x8021671C: MoveAsFarAsPossibleBy
-int fn_8021671C(CSpaceProbe* self, float x, float y, float z) {
+int MoveAsFarAsPossibleBy__11CSpaceProbeFfff(CSpaceProbe* self, float x, float y, float z) {
     self->movement.SetZero();
     self->movement += self->axes[0] * x;
     self->movement += self->axes[1] * y;

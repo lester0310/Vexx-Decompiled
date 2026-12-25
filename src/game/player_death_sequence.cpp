@@ -5,9 +5,9 @@ struct Vec3 {
 extern "C" {
 extern const float lbl_8027C2BC;
 extern const float lbl_8027C2C0;
-int fn_801EF5C4(void*, Vec3*, int);
-int fn_801EBBF4(void*, int);
-void fn_801EBA34(Vec3*, void*, int);
+int GetRelativeHandPositionForAnim__12CPlayerClimbFR7vector326ePlayerCurrentlyMovingHand(void*, Vec3*, int);
+int IsClimbingHandStarted__12CPlayerClimbF26ePlayerCurrentlyMovingHand(void*, int);
+void GetClimbingHandPosition__12CPlayerClimbF26ePlayerCurrentlyMovingHand(Vec3*, void*, int);
 float x_sqrt__Ff(float);
 void fn_801885CC(void*, Vec3*);
 
@@ -22,7 +22,7 @@ void fn_80188304(char* self) {
     m->z = zero;
     char* sub = self + 3944;
     int* side = (int*)(self + 2660);
-    if (fn_801EF5C4(sub, m, index) && fn_801EBBF4(sub, *side)) {
+    if (GetRelativeHandPositionForAnim__12CPlayerClimbFR7vector326ePlayerCurrentlyMovingHand(sub, m, index) && IsClimbingHandStarted__12CPlayerClimbF26ePlayerCurrentlyMovingHand(sub, *side)) {
         Vec3 target;
         Vec3 pos;
         Vec3 delta;
@@ -30,7 +30,7 @@ void fn_80188304(char* self) {
         move.x *= scale;
         m->y *= scale;
         m->z *= scale;
-        fn_801EBA34(&target, sub, *side);
+        GetClimbingHandPosition__12CPlayerClimbF26ePlayerCurrentlyMovingHand(&target, sub, *side);
         pos = *(Vec3*)(self + 72);
         target.y = zero;
         pos.y = zero;

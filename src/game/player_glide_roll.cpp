@@ -10,7 +10,7 @@ struct Vec3f
     float x, y, z;
 };
 
-extern "C" void fn_80178900(void* player, float magnitude, float smoothing, float elapsed)
+extern "C" void Bank__13CPlayerObjectFfff(void* player, float magnitude, float smoothing, float elapsed)
 {
     char* p = static_cast<char*>(player);
     float target = lbl_8027A598;

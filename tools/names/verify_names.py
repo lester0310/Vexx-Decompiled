@@ -52,8 +52,9 @@ def judge(method, gc, ps2, klass="none", more_parameters=False, makes_object=Fal
 
     `method` is the pass that made it, `klass` says whether the source calls the class of `self`
     the "same", an "other" one, or "none" is known. `more_parameters`: our function takes more than the
-    name allows. The GameCube version can have a new one, so methods with other proof stay. Measured on 2026-12-25 with hidden names (8 runs):
-    strong 99.3% right, fair 99.0%, weak 87%. Only strong and fair ones are good enough to use.
+    name allows. The GameCube version can have a new one, so methods with other proof stay. Measured on 2026-12-25 with hidden names
+    (6 runs, no name of this step as a fixed point): strong 708 of 710 right, fair 369 of 370,
+    weak 90%. Only strong and fair ones are good enough to use.
     """
     texts = set(gc["strings"]) & set(ps2["strings"])
     ratio = gc["size"] / max(1, ps2["size"])

@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - player_carry_throw
 // Address: 0x80183DDC - 0x8018409C (size 0x2C0)
-// Symbol: fn_80183DDC
+// Symbol: GetInformationAboutSoundToBePlayed__13CPlayerObjectCFRUiR7vector3RC10CSoundInfo
 //
 // Owns .rodata 0x8027C1AC-0x8027C1B0, so the float constant must stay a literal.
 // Despite the file name this does not throw anything. Member names are descriptive.
@@ -98,7 +98,7 @@ struct CPlayerObject {
 
 // Finds what the current action is attached to: its id, and an offset that depends on the action.
 // Returns false when there is nothing to report.
-extern "C" bool fn_80183DDC(CPlayerObject* self, int& id, vector3& offset) {
+extern "C" bool GetInformationAboutSoundToBePlayed__13CPlayerObjectCFRUiR7vector3RC10CSoundInfo(CPlayerObject* self, int& id, vector3& offset) {
     bool found = false;
     switch (self->ActionType()) {
     case 42:

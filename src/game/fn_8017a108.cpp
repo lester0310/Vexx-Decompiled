@@ -10,7 +10,7 @@ extern "C" {
 extern const Vec3 m_ZeroVector__6CActor;
 extern float lbl_8027A640;
 
-void fn_8016A638(void* self);
+void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void* self);
 void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* rot, const Quat* quat);
 float x_ModAngle2__Ff(float angle);
 void SetRotations__6CActorFRC7radian3(void* self, const Vec3& rot);
@@ -60,7 +60,7 @@ static inline void applyTurn(char* self, float turnStep) {
 }
 
 void fn_8017A108(char* self, float dt) {
-    fn_8016A638(self);
+    CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(self);
     applyTurn(self, dt);
 
     Vec3 rot;

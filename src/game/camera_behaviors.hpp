@@ -367,10 +367,10 @@ class CBlendedCamera : public CActor {
 public:
     virtual void Slot101();
 
-    void AddPosition(const vector3& position, float weight, int priority, int, const char* name) __asm__("fn_80115514");
-    void BlendPosition(int priority, float weight) __asm__("fn_8011575C");
-    void AddLookAt(const vector3& position, float weight, int priority, int, const char* name) __asm__("fn_801155F8");
-    void BlendLookAt(int priority, float weight) __asm__("fn_801157D4");
+    void AddPosition(const vector3& position, float weight, int priority, int, const char* name) __asm__("AddPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPc");
+    void BlendPosition(int priority, float weight) __asm__("SetPriorityAttenuation__14CBlendedCameraFQ214CBlendedCamera17ePositionPriorityf");
+    void AddLookAt(const vector3& position, float weight, int priority, int, const char* name) __asm__("AddLookAtPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPCc");
+    void BlendLookAt(int priority, float weight) __asm__("SetLookAtPriorityAttenuation__14CBlendedCameraFQ214CBlendedCamera17ePositionPriorityf");
     vector3 LookAtPosition() const { return m_lookAt; }
 
     // The view, with a current matrix
@@ -441,12 +441,12 @@ public:
     virtual int Slot101() const;
     virtual int Slot102() const;
 
-    void Update(float dt) __asm__("fn_8011657C");
+    void Update(float dt) __asm__("Update__15CCameraBehaviorFf");
     void Setup() __asm__("Setup__15CCameraBehaviorFv");
-    void Activate() __asm__("fn_80116BB0");
+    void Activate() __asm__("TurnOn__15CCameraBehaviorFv");
     CBlendedCamera* Camera() const __asm__("fn_80116DA4");
     CBlendedCamera* ThirdPersonCamera() const __asm__("fn_80115E50");
-    bool HasSuggestedPosition() const __asm__("fn_80116E4C");
+    bool HasSuggestedPosition() const __asm__("ShouldGenerateSuggestedPosition__15CCameraBehaviorFv");
     vector3 SuggestedPosition() const;
     void SuggestPosition(const vector3& position, int priority, int, const char* name) __asm__("fn_801162D0");
 
@@ -483,7 +483,7 @@ extern const void* const lbl_802AFC40[]; // virtual functions of CCameraBehavior
 void* __nw__FUi(unsigned int size);
 void __dt__6CActorFv(void* self, int flags);
 void* __ct__15CCameraBehaviorFPCcPCcPCc(void* self, const char* a, const char* b, const char* c); // CCameraBehavior::CCameraBehavior
-int fn_80116B48(void* self, CTextFileParser* parser);                      // CCameraBehavior::ParseProperty
+int ParseProperty__15CCameraBehaviorFR15CTextFileParser(void* self, CTextFileParser* parser);                      // CCameraBehavior::ParseProperty
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser* parser, void* object, const void* properties);
 }
 

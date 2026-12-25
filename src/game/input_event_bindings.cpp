@@ -224,7 +224,7 @@ void fn_80250E5C(InputMap* self, InputTarget* target) {
 }
 
 // 0x80251110: reads the pad into the state of every event
-void fn_80251110(InputMap* self, InputTarget* target, float seconds) {
+void Update__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_FfP13CPlayerObject(InputMap* self, InputTarget* target, float seconds) {
     int held = self->pad.Held();
     int pressed = self->pad.Pressed();
     int modifiers = self->pad.Modifiers();
@@ -345,7 +345,7 @@ InputMap* fn_80251878(InputMap* self) { return new (reinterpret_cast<InPlace*>(s
 x_std::vector<int>* CGenerator__Initialize(x_std::vector<int>* self) { return self->init(); }
 
 // 0x802518F0: selects a new set of events, all idle
-void fn_802518F0(InputMap* self, InputEvent* events, int count) {
+void SetActions__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_FPCQ268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_7CActioni(InputMap* self, InputEvent* events, int count) {
     self->previousEvents = self->events;
     self->previousCount = self->count;
     self->events = events;

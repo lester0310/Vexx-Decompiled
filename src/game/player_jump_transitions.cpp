@@ -6,8 +6,8 @@ extern "C" const float lbl_8027CD10;
 extern "C" const float lbl_8027CD14;
 extern "C" float lbl_8027CD18;
 extern "C" const float lbl_8027CD1C;
-extern "C" void* fn_80197A34(void* player);
-extern "C" void fn_8016A638(void* player);
+extern "C" void* ZeroPitchAndRoll__13CPlayerObjectFv(void* player);
+extern "C" void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void* player);
 extern "C" void fn_8017A108(void* player, float value);
 extern "C" void fn_80251C3C(void* list, void* first);
 
@@ -16,7 +16,7 @@ extern "C" void fn_80251C3C(void* list, void* first);
 extern "C" void fn_80193D54(void* player)
 {
     char* p = static_cast<char*>(player);
-    fn_80197A34(player);
+    ZeroPitchAndRoll__13CPlayerObjectFv(player);
     float verticalSpeed = *reinterpret_cast<float*>(p + 0x2B4);
     if (*reinterpret_cast<void**>(p + 0x114) == 0)
         AddPhysics__6CActorFv(player);
@@ -66,7 +66,7 @@ extern "C" void fn_80193E64(void* player)
     int stopped=(*reinterpret_cast<float*>(p+0x5A4)==zero && *reinterpret_cast<float*>(p+0x5A8)==zero);
     if(!stopped)
     {
-        fn_8016A638(player);
+        CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(player);
         fn_8017A108(player, zero);
     }
 }

@@ -13,7 +13,7 @@ extern const float lbl_8027A1C0; // 0.0f
 extern const float lbl_8027A1C4; // 15.0f
 extern const float lbl_8027A1C8; // 0.1f
 
-float fn_8016A064(void* self, float dt);
+float ReduceVelocity__13CPlayerObjectFf(void* self, float dt);
 int link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor); // result ignored; int return sets arg order
 void fn_8017A820(void* self, int flag);
 void fn_80197400(void* self, int flag);
@@ -25,7 +25,7 @@ void fn_800D5944(void* self, int id);
 
 void fn_8016EC40(char* self, float dt) {
     Vec3 fwd;
-    fn_8016A064(self, dt);
+    ReduceVelocity__13CPlayerObjectFf(self, dt);
 
     if (*(int*)(self + 0x84C) == 0) {
         link__t8safe_ptr1Z6CActorP6CActor(self + 0x578, 0);

@@ -34,7 +34,7 @@ void fn_801670C4(void*, int);
 void fn_8025180C(void*, int);
 void __dt__6CActorFv(void*, int);
 
-void fn_80167840(void* thisPtr, int flag) {
+void __dt__13CPlayerObjectFv(void* thisPtr, int flag) {
     char* self = (char*)thisPtr;
     *(void**)(self + 0x260) = &lbl_802B4220;
     void* r30 = self + 0xB44;

@@ -15,7 +15,7 @@ public:
 
 extern "C" {
     float x_sqrt__Ff(float);
-    void fn_8017E934(void* actor);
+    void ActivateAutoTargetSystem__13CPlayerObjectFv(void* actor);
     void fn_8017A820(void* actor, int arg1);
 
     void fn_8016EF28(void* self);
@@ -88,7 +88,7 @@ extern "C" void fn_8016EF28(void* self) {
     }
 
     if (*(int*)(actor + 2612) != 0) {
-        fn_8017E934(actor);
+        ActivateAutoTargetSystem__13CPlayerObjectFv(actor);
         fn_8017A820(actor, 1);
     }
 }

@@ -17,7 +17,7 @@ float fn_8016B604(void*);
 float x_sqrt__Ff(float);
 void LinearVector3Blend__FRC7vector3RC7vector3fi(vector3* out, const vector3* current, const vector3* target, float rate, int flag);
 void AddPhysics__6CActorFv(void*);
-void fn_8017283C(void*);
+void SetupFireBounce__13CPlayerObjectFv(void*);
 
 void fn_80172944(char* self) {
     char* p324 = *(char**)(self + 324);
@@ -73,7 +73,7 @@ void fn_80172944(char* self) {
         int count = *(int*)(self + 616) - 1;
         *(int*)(self + 616) = count;
         if (count != 0) {
-            fn_8017283C(self);
+            SetupFireBounce__13CPlayerObjectFv(self);
         } else {
             typedef void (*Virt)(void*, int);
             char* vtbl = *(char**)(self + 608);

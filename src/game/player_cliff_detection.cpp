@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - player_cliff_detection
 // Address: 0x8016859C - 0x80168A24 (size 0x488)
-// Symbol: fn_8016859C
+// Symbol: Render__13CPlayerObjectFv
 //
 // CPlayerObject::Render (the unit name is historical). Built with -mps-float.
 // Owns .rodata 0x80279ED8-0x80279EF4. Member names are descriptive.
@@ -171,7 +171,7 @@ static inline const CFlashTexture& FlashTexture(int i) { return lbl_8031CFD8[i];
 
 // Player Render: rides the hot point of the machine the player drives, flashes the texture while
 // invulnerable, then draws the actor.
-extern "C" void fn_8016859C(CPlayerObject* self) {
+extern "C" void Render__13CPlayerObjectFv(CPlayerObject* self) {
     if (DrivingMachinePart__6CActorCFv(self)) {
         CActor* machine = DrivingMachinePart__6CActorCFv(self);
         CMachineConnection* link = FindMachineConnection__6CActorCFP6CActor(machine, self);

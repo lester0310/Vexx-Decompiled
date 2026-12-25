@@ -24,7 +24,7 @@ float fn_800D574C(void*, CActor*);
 // Mapped to x_std::find<CActor**, CActor*> by tools/sym_fixups.json.
 CActor** findActor(CActor**, CActor**, CActor* const&);
 
-int fn_80167510(SelectionState* state, void* referenceActor, const Candidate* current,
+int EvaluateTarget__Q217CVexxFireBallMode27CFireballTargetSearchPolicyFPC6CActorRC11CTargetDataRC11CTargetData(SelectionState* state, void* referenceActor, const Candidate* current,
                 const Candidate* candidate) {
     CActor* actor = candidate->actor;
     float angle = fn_800D574C(referenceActor, actor);

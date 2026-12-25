@@ -4,15 +4,15 @@
 extern "C" {
 extern const float lbl_8027A33C;
 
-void fn_8016A638(void* self);
+void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void* self);
 void fn_801934FC(void* self, float value);
 void fn_8016A2E8(void* self, int a, void* b);
-float fn_8016A064(void* self, float dt);
+float ReduceVelocity__13CPlayerObjectFf(void* self, float dt);
 float fn_8016B604(void* self);
 float fn_8017F8D8(void* self);
-void fn_80169CA0(void* self, float dt, float a);
+void AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(void* self, float dt, float a);
 void fn_8017A820(void* self, int a);
-void fn_8017E384(void* self);
+void SetCarriedActorPositionRotation__13CPlayerObjectFv(void* self);
 
 void fn_80172058(void* self, float dt) {
     // Unused 16-byte local: forces the retail 0x30 frame (stfd f30/f31 + r31).
@@ -28,13 +28,13 @@ void fn_80172058(void* self, float dt) {
         return;
     }
 
-    fn_8016A638(s);
+    CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(s);
     fn_801934FC(s, *(float*)(s + 0x2a4) * lbl_8027A33C * dt);
     fn_8016A2E8(s, 0, s + 0x940);
-    float a = fn_8016A064(s, dt);
+    float a = ReduceVelocity__13CPlayerObjectFf(s, dt);
     *(float*)(s + 0x848) = fn_8016B604(s);
     *(float*)(s + 0x848) *= fn_8017F8D8(s);
-    fn_80169CA0(s, dt, a);
+    AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(s, dt, a);
     if (*(float*)(s + 0x848) > *(float*)(s + 0x458)) {
         void* vt = *(void**)(s + 0x260);
         ((void (*)(void*, int))(*(void**)((char*)vt + 0x264)))(
@@ -43,7 +43,7 @@ void fn_80172058(void* self, float dt) {
     if (*(int*)(s + 0x84c) == 0) {
         fn_8017A820(s, 0);
     } else {
-        fn_8017E384(s);
+        SetCarriedActorPositionRotation__13CPlayerObjectFv(s);
     }
 }
 }

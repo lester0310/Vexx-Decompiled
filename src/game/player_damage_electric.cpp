@@ -50,7 +50,7 @@ static inline void AddTranslate(matrix4& m, const vector3& t) {
 
 extern "C" {
 matrix4* fn_801867B0(void* d, const matrix4& a, const matrix4& b, void* c, void* e, int flag);
-matrix4* fn_801EC214(void* p, const matrix4& m, void* e, int flag);
+matrix4* ClimbingArmIKResolve__12CPlayerClimbFPC7matrix4i26ePlayerCurrentlyMovingHand(void* p, const matrix4& m, void* e, int flag);
 
 matrix4* fn_801864FC(const matrix4& a, const matrix4& b, void* c, void* e, char* d) {
     if (*(int*)(d + 14400) != 0) {
@@ -63,7 +63,7 @@ matrix4* fn_801864FC(const matrix4& a, const matrix4& b, void* c, void* e, char*
         if (type == 53) {
             return &(*(matrix4*)(d + 3768) = b);
         } else {
-            return fn_801EC214(d + 3944, m, e, 0);
+            return ClimbingArmIKResolve__12CPlayerClimbFPC7matrix4i26ePlayerCurrentlyMovingHand(d + 3944, m, e, 0);
         }
     }
 }

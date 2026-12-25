@@ -28,7 +28,7 @@ float fn_80196DEC(void*, void*);
 void SetRotations__6CActorFRC7radian3(void*, const radian3*);
 void SetPosition__6CActorFRC7vector3(void*, const vector3*);
 float fn_80178FF0(void*, void*);
-void fn_801710F0(void*, float);
+void MoveActiveHandPoleClimbing__13CPlayerObjectFf(void*, float);
 void fn_80194AF0(void*);
 extern float lbl_802A7B04;
 
@@ -95,7 +95,7 @@ void fn_80170D80(void* self, float dt) {
         vector3 target = ((vector3*)((char*)self + 2712))[*(int*)((char*)self + 2660)];
         vector3 current = *(vector3*)((char*)self + 72);
 
-        fn_801710F0(self, dt);
+        MoveActiveHandPoleClimbing__13CPlayerObjectFf(self, dt);
 
         vector3 v29 = fn_80179508(self);
         v29 -= *(vector3*)((char*)self + 72);

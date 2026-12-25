@@ -20,7 +20,7 @@ extern const char lbl_802AB6D8[], lbl_802A6300[];
 
 const char* fn_800DDBA4() { return lbl_802A6300; }
 
-Deity* fn_800DDBB0(Deity* self, const char* name, const char* type) {
+Deity* __ct__6CDeityFPCcPCc(Deity* self, const char* name, const char* type) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, type, 0);
     self->methods = lbl_802AB6D8;
     __ct__16CLevelPropertiesFv(self->state);
@@ -28,13 +28,13 @@ Deity* fn_800DDBB0(Deity* self, const char* name, const char* type) {
     return self;
 }
 
-int fn_800DDC04(Deity* self, Parser* parser) {
+int ParseProperty__6CDeityFR15CTextFileParser(Deity* self, Parser* parser) {
     int found = 0;
     if (fn_80052F54(self->state, parser) || ParseProperty__6CActorFR15CTextFileParser(self, parser)) found = 1;
     return found;
 }
 
-void fn_800DDC60(Deity* self) {
+void HandleBeingAddedToLevel__6CDeityFv(Deity* self) {
     SetDeity__6CLevelFP6CDeity(self->level, self);
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
 }

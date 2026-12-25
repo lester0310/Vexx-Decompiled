@@ -1,6 +1,6 @@
 // Vexx (GJXP51)
 extern "C" {
-int fn_80199054(void* dummy, char* r4) {
+int IsCollisionClimbable__13CPlayerObjectCFRC10CCollision(void* dummy, char* r4) {
     char* r9 = *(char**)(r4 + 0x50);
     if (r9 != 0) {
         int r0 = *(int*)(r9 + 0xc);

@@ -4,7 +4,7 @@ extern void* m_EmptyData__Q25x_std6string;
 extern void* lbl_802B3AA8;
 void* __ct__10CLinkCauseFv(void*);
 
-void* fn_8015F9D0(char* self) {
+void* __ct__23CVexxCountdownLinkCauseFv(char* self) {
     __ct__10CLinkCauseFv(self);
     *(void**)(self + 0x14) = m_EmptyData__Q25x_std6string;
     *(void**)(self + 0x10) = &lbl_802B3AA8;

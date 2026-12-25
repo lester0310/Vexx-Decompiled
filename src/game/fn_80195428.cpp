@@ -1,6 +1,6 @@
 extern "C" {
 void fn_8016D960(void*);
-void fn_8017E384(void*);
+void SetCarriedActorPositionRotation__13CPlayerObjectFv(void*);
 
 void fn_80195428(void* actor)
 {
@@ -18,7 +18,7 @@ void fn_80195428(void* actor)
     else
     {
         fn_8016D960(actor);
-        fn_8017E384(actor);
+        SetCarriedActorPositionRotation__13CPlayerObjectFv(actor);
     }
 }
 }

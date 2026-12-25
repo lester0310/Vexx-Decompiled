@@ -20,7 +20,7 @@ int InFallingMode__13CPlayerObjectCFv(const void* player)
     return 0;
 }
 
-void fn_8019726C(void* player)
+void HandleEndOfAnimation__13CPlayerObjectFv(void* player)
 {
     *reinterpret_cast<int*>(static_cast<char*>(player) + 0xA34) = 1;
 }

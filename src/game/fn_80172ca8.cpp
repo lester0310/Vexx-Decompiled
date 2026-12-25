@@ -7,7 +7,7 @@ extern float lbl_802A7A3C;
 extern const float lbl_8027A3DC;
 extern const float m_ZeroVector__6CActor[];
 
-void fn_80196F8C(void*, int, float, float);
+void SetStepping__13CPlayerObjectFiff(void*, int, float, float);
 void AddPhysics__6CActorFv(void*);
 
 void fn_80172CA8(void* self) {
@@ -16,7 +16,7 @@ void fn_80172CA8(void* self) {
 
     char* p = (char*)self;
     float rate = lbl_802A7A3C;
-    fn_80196F8C(self, 1, rate, rate);
+    SetStepping__13CPlayerObjectFiff(self, 1, rate, rate);
 
     if (*(void**)(p + 0x114) == 0) {
         AddPhysics__6CActorFv(self);

@@ -1,9 +1,9 @@
-// Vexx (GJXP51) - Span Area 1: fn_80197484
+// Vexx (GJXP51) - Span Area 1: HandleMessage__13CPlayerObjectFP6CActoriPCvPCv
 // Address: 0x80197484 - 0x80197548 (size 0xC4)
-// Symbol: fn_80197484 (fn_80197484)
+// Symbol: HandleMessage__13CPlayerObjectFP6CActoriPCvPCv (HandleMessage__13CPlayerObjectFP6CActoriPCvPCv)
 
 extern "C" {
-void fn_80197574(void*);
+void ContactWithInhibitor__13CPlayerObjectFP6CActor(void*);
 void __ct__17safe_ptr_6CActor_FP6CActor(void*, void*);
 void fn_8025134C(void*, void*);
 void __dt_t8safe_ptr1Z6CActor(void*, int);
@@ -16,10 +16,10 @@ void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, int, int, int, int, int, int);
 void HandleMessage__6CActorFP6CActoriPCvPCv(void*);
 }
 
-extern "C" int fn_80197484(char* self, void* arg2, int arg3) {
+extern "C" int HandleMessage__13CPlayerObjectFP6CActoriPCvPCv(char* self, void* arg2, int arg3) {
     switch (arg3) {
     case 5:
-        fn_80197574(self);
+        ContactWithInhibitor__13CPlayerObjectFP6CActor(self);
         break;
     case 7: {
         char tmp[16];

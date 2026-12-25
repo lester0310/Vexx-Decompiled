@@ -156,7 +156,7 @@ void SetRotations__6CActorFRC7radian3(CActor*, const vector3&);
 void fn_8019945C(CPlayerObject*, float, const vector3&, int);
 }
 
-extern "C" void fn_80176394(CPlayerObject* self, const vector3& source) {
+extern "C" void HandleFlinch__13CPlayerObjectFRC7vector3(CPlayerObject* self, const vector3& source) {
     if (self->IsKnockedBack() || fn_80196A84(self)) {
         return;
     }

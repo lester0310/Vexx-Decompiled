@@ -7,7 +7,7 @@ extern float lbl_8027A2FC;
 extern const float lbl_8027A300;
 
 int fn_8017124C(void* self);
-void fn_8016A638(void* self);
+void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void* self);
 void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* out, const void* quat);
 float x_ModAngle2__Ff(float angle);
 void SetRotations__6CActorFRC7radian3(void* self, const Vec3* rot);
@@ -60,7 +60,7 @@ void fn_801716A4(char* self, float dt) {
     float zero = lbl_8027A2FC;
     bool bothZero = *(float*)(self + 0x5A4) == zero && *(float*)(self + 0x5A8) == zero;
     if (!bothZero) {
-        fn_8016A638(self);
+        CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(self);
     }
 
     applyTurn(self, dt * lbl_8027A300, zero);

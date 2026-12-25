@@ -5,9 +5,9 @@ extern const float lbl_8027C314;
 extern const float lbl_802A7AD8[];
 
 void* fn_800D2ACC(void* self);
-int fn_8018F064(void* self);
+int CheckForDropFromWall__13CPlayerObjectFv(void* self);
 void fn_801744CC(float* position, void* self);
-void fn_801EE2D0(void* subobject);
+void DoClimbingLeap__12CPlayerClimbFv(void* subobject);
 
 struct CliffVector
 {
@@ -40,7 +40,7 @@ void fn_80189190(void* self) {
         return;
     }
 
-    if (fn_8018F064(self) != 0)
+    if (CheckForDropFromWall__13CPlayerObjectFv(self) != 0)
         return;
 
     float position[3];
@@ -83,6 +83,6 @@ void fn_80189190(void* self) {
     }
 
     if (*reinterpret_cast<void**>(p + 0x37FC) != 0)
-        fn_801EE2D0(p + 0xF68);
+        DoClimbingLeap__12CPlayerClimbFv(p + 0xF68);
 }
 }

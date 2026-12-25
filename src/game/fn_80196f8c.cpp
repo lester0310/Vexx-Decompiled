@@ -1,11 +1,11 @@
-// Vexx (GJXP51) - Span Area 1: fn_80196F8C
+// Vexx (GJXP51) - Span Area 1: SetStepping__13CPlayerObjectFiff
 // Address: 0x80196F8C - 0x80197030 (size 0xA4)
-// Symbol: fn_80196F8C (fn_80196F8C)
+// Symbol: SetStepping__13CPlayerObjectFiff (SetStepping__13CPlayerObjectFiff)
 
 extern "C" {
 void UseStep__6CActorFi(void *self, int flag);
 
-void *fn_80196F8C(void *self, int enabled, float first, float second) {
+void *SetStepping__13CPlayerObjectFiff(void *self, int enabled, float first, float second) {
     // Unused 16-byte local: forces the retail 0x30 frame (stfd f30/f31 + stmw r30).
     float stack_pad[4];
 

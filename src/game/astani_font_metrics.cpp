@@ -18,9 +18,9 @@ extern char lbl_80274F90[];
 extern char lbl_80274FA0[];
 
 int GetProperty__15CTextFileParserFPvPC9CProperty(void* parser, void* self, const void* prop);
-int fn_800DDC04(void* self, void* parser);
+int ParseProperty__6CDeityFR15CTextFileParser(void* self, void* parser);
 
-int fn_80159D60(char* self, char* parser) {
+int ParseProperty__10CVexxDeityFR15CTextFileParser(char* self, char* parser) {
     int handled = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80274F90) != 0) {
         handled = 1;
@@ -34,7 +34,7 @@ int fn_80159D60(char* self, char* parser) {
             c.SetFromU32(raw);
             *(Color*)(self + 0x2E0) = c;
             handled = 1;
-        } else if (fn_800DDC04(self, parser) != 0) {
+        } else if (ParseProperty__6CDeityFR15CTextFileParser(self, parser) != 0) {
             handled = 1;
         }
     }

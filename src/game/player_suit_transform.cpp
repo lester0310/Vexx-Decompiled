@@ -115,7 +115,7 @@ struct CPlayerSounds {
 static inline float Abs(float v) { return v < 0.0f ? -v : v; }
 
 extern "C" {
-int fn_801EEE18(void* timer);
+int CheckHandsAreNotTooFarApartReleaseIfTheyAre__12CPlayerClimbFv(void* timer);
 CPlayerSounds* fn_800D2ACC(CPlayerObject*);
 void fn_800D5944(CPlayerObject*, int sound);
 int fn_80188234(CPlayerObject*, float);
@@ -146,7 +146,7 @@ static inline bool UpdateGrip(CPlayerObject* self) {
 }
 
 extern "C" void fn_80188810(CPlayerObject* self) {
-    if (fn_801EEE18(self->m_timer) || self->ActionProgress() < 0.25f) {
+    if (CheckHandsAreNotTooFarApartReleaseIfTheyAre__12CPlayerClimbFv(self->m_timer) || self->ActionProgress() < 0.25f) {
         return;
     }
     if (fn_800D2ACC(self)->IsIdle()) {

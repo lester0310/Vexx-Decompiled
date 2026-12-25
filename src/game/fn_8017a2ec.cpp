@@ -5,10 +5,10 @@ int SetMode__6CActorFi(void*, int);
 void Clear__20CRecentPlayerAttacks(void*);
 int fn_80196EDC(void*, int);
 void fn_80196F14(void*, int);
-void fn_8017FA6C(void*);
+void SetCollisionForMode__13CPlayerObjectFv(void*);
 void fn_800CCCBC(void*, int);
 
-int fn_8017A2EC(void* player, int attackId) {
+int SetMode__13CPlayerObjectFi(void* player, int attackId) {
     char* p = (char*)player;
     EndAttack__13CPlayerObject(player);
     *(int*)(p + 0xA3C) = 0;
@@ -33,7 +33,7 @@ int fn_8017A2EC(void* player, int attackId) {
         Clear__20CRecentPlayerAttacks(p + 0x7C8);
         int mode = fn_80196EDC(player, attackId);
         fn_80196F14(player, mode);
-        fn_8017FA6C(player);
+        SetCollisionForMode__13CPlayerObjectFv(player);
 
         char* game = *(char**)&_g_JinxedGame;
         if (*(int*)(game + 0x110) != 0) {

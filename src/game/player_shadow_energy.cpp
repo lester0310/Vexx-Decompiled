@@ -15,9 +15,9 @@ extern "C" {
 extern const float lbl_8027C2C4; // 1.1f
 extern const float lbl_8027C2C8; // 0.0f
 
-int fn_801EF5C4(void* sub, Vec3* out, int idx);
-int fn_801EBBF4(void* sub, int idx);
-void fn_801EBA34(Vec3* out, void* sub, int idx);
+int GetRelativeHandPositionForAnim__12CPlayerClimbFR7vector326ePlayerCurrentlyMovingHand(void* sub, Vec3* out, int idx);
+int IsClimbingHandStarted__12CPlayerClimbF26ePlayerCurrentlyMovingHand(void* sub, int idx);
+void GetClimbingHandPosition__12CPlayerClimbF26ePlayerCurrentlyMovingHand(Vec3* out, void* sub, int idx);
 float x_sqrt__Ff(float x);
 void fn_801885CC(void* self, const Vec3* vec);
 
@@ -46,14 +46,14 @@ void fn_80188468(char* self) {
     int idx0 = *(int*)(self + 0xA64);
     pv8->z = zero;
 
-    if (fn_801EF5C4(sub, pv8, idx0) != 0 &&
-        fn_801EBBF4(sub, *(int*)(self + 0xA64)) != 0) {
+    if (GetRelativeHandPositionForAnim__12CPlayerClimbFR7vector326ePlayerCurrentlyMovingHand(sub, pv8, idx0) != 0 &&
+        IsClimbingHandStarted__12CPlayerClimbF26ePlayerCurrentlyMovingHand(sub, *(int*)(self + 0xA64)) != 0) {
         float scale = *pscale;
         loc.v8.x *= scale;
         pv8->y *= scale;
         pv8->z *= scale;
 
-        fn_801EBA34(&loc.v24, sub, *(int*)(self + 0xA64));
+        GetClimbingHandPosition__12CPlayerClimbF26ePlayerCurrentlyMovingHand(&loc.v24, sub, *(int*)(self + 0xA64));
         loc.v40 = *(const Vec3*)(self + 0x48);
         loc.v24.y = zero;
         loc.v40.y = zero;

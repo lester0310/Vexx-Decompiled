@@ -1789,7 +1789,7 @@ extern const CProperty lbl_8025EF18[4] = {
 };
 }
 
-// 0x80066FB8 (196 bytes): fn_80066FB8
+// 0x80066FB8 (196 bytes): __ct__24CLinkEventToChangeCameraFv
 extern const char lbl_802A9368[];
 
 struct CLinkEventToChangeCamera : CLinkEvent {
@@ -1818,7 +1818,7 @@ struct CLinkEventToChangeCamera : CLinkEvent {
 };
 
 // CLinkEventToChangeCamera::CLinkEventToChangeCamera
-CLinkEventToChangeCamera* fn_80066FB8(CLinkEventToChangeCamera* self) {
+CLinkEventToChangeCamera* __ct__24CLinkEventToChangeCameraFv(CLinkEventToChangeCamera* self) {
     __ct__10CLinkEventFv(self);
     self->field2C = 0;
     self->field30 = 0;
@@ -1854,7 +1854,7 @@ extern const char lbl_8025EFA4[] = "Radius 3 < Radius 2 in Camera(Set Follow Rad
 extern const char lbl_8025EFDC[] = "Radius 4 < Radius 3 in Camera(Set Follow Radius) Event.";
 }
 
-// 0x8006707C (1112 bytes): fn_8006707C
+// 0x8006707C (1112 bytes): Apply__24CLinkEventToChangeCameraCFP6CActorP6CActorP6CActor
 class CThirdPersonCamera : public CActor {
 public:
     virtual void reserved91(); virtual void reserved92(); virtual void reserved93(); virtual void reserved94();
@@ -1893,15 +1893,15 @@ struct CCameraLinkEvent : CLinkEvent {
     float values[3];                // 0x78
 };
 CActor* Camera__6CLevelCFi(const CLevel*, int);
-void fn_80115AC8(CThirdPersonCamera*, float distance, float seconds);
-void fn_8011596C(CThirdPersonCamera*, float angle, int kind, float seconds);
+void SetupXFOVChange__14CBlendedCameraFff(CThirdPersonCamera*, float distance, float seconds);
+void SetupRoll__14CBlendedCameraFfQ214CBlendedCamera18eRollDirectionTypef(CThirdPersonCamera*, float angle, int kind, float seconds);
 
 static inline CThirdPersonCamera* AsThirdPersonCamera(CActor* actor) {
     return actor && IsThirdPersonCamera(actor) ? static_cast<CThirdPersonCamera*>(actor) : 0;
 }
 
 // The camera event
-void fn_8006707C(const CCameraLinkEvent* self, CActor*, CActor*, CActor* target) {
+void Apply__24CLinkEventToChangeCameraCFP6CActorP6CActorP6CActor(const CCameraLinkEvent* self, CActor*, CActor*, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Camera");
     CThirdPersonCamera* camera = AsThirdPersonCamera(Camera__6CLevelCFi(target->level, 0));
     if (!camera) {
@@ -1940,11 +1940,11 @@ void fn_8006707C(const CCameraLinkEvent* self, CActor*, CActor*, CActor* target)
     if (self->actions & 8)
         camera->SetFieldOfViewLimits(self->lower, self->upper);
     if (self->actions & 0x10)
-        fn_80115AC8(camera, self->distance, self->distanceSeconds);
+        SetupXFOVChange__14CBlendedCameraFff(camera, self->distance, self->distanceSeconds);
     if (self->actions & 0x100)
         camera->turn = 0.0f;
     else if (self->actions & 0x80)
-        fn_8011596C(camera, self->turn * 0.017453293f, self->turnKind, self->turnSeconds);
+        SetupRoll__14CBlendedCameraFfQ214CBlendedCamera18eRollDirectionTypef(camera, self->turn * 0.017453293f, self->turnKind, self->turnSeconds);
     if (self->actions & 0x200)
         camera->height = self->height;
     if (self->actions & 0x400)

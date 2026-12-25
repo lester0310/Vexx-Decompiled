@@ -59,7 +59,7 @@ void FaceNormal__10CCollisionCFv(vector3*, const CCollision*);
 void Move__6CActorFRC7vector3P18CCollisionSubspacei(void*, const vector3*, void*, int);
 float x_acos__Ff(float);
 void CDebugI_PrintToScreen_802269B0(void*, const char*, float, float, ...);
-void fn_8016A638(void*);
+void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void*);
 float x_sqrt__Ff(float);
 void GetRotations__6CActorCFP7radian3(void*, radian3*);
 float x_1oversqrt__Ff(float);
@@ -135,7 +135,7 @@ static inline void Cross(vector3* r, const vector3& a, const vector3& b) {
     InitV(r, a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
 }
 
-void fn_8018A40C(char* self, float dt) {
+void SlopeSlideAdvanceNormal__13CPlayerObjectFf(char* self, float dt) {
     void* sPtr;
     int r22, st;
     sPtr = *(void**)(self + 324);
@@ -183,7 +183,7 @@ void fn_8018A40C(char* self, float dt) {
     float angle = x_acos__Ff(start.y);
     float angleDeg = angle * lbl_8027C3D0;
     CDebugI_PrintToScreen_802269B0(lbl_80309C01, lbl_8027C38C, lbl_8027C3D4, lbl_8027C3D4, angleDeg);
-    fn_8016A638(self);
+    CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(self);
 
     // Reuse this temporary for the speed scale to keep both values in f11.
     float angleOrScale = *(float*)(self + 1436);

@@ -13,7 +13,7 @@ float x_frand__Fff(float, float);
 void x_sincos__FfRfRf(float, float&, float&);
 void AddPhysics__6CActorFv(void*);
 
-void fn_8017283C(char* self) {
+void SetupFireBounce__13CPlayerObjectFv(char* self) {
     const float* p_zero = &lbl_8027A3C0;
     vector3 pos;
     vector3* p_pos = &pos;

@@ -6,7 +6,7 @@ extern "C" {
 extern const float lbl_8027CDB4;
 extern const float lbl_8027CDB0;
 
-void fn_8017283C(void *self);
+void SetupFireBounce__13CPlayerObjectFv(void *self);
 float *fn_8022DBB4(float *a, float *b) __asm__("fn_0x8022DBB4");
 void *fn_800D231C(void *self);
 
@@ -18,7 +18,7 @@ void fn_801956EC(void *object) {
         int pad[4];
     } frame;
     *(unsigned char *)(self + 0x70) = 1;
-    fn_8017283C(self);
+    SetupFireBounce__13CPlayerObjectFv(self);
 
     void *physics = *(void **)(self + 0x200);
     float first = physics != 0

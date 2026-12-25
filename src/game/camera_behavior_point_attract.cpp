@@ -11,7 +11,7 @@ extern "C" {
 extern const TypeInfo lbl_802A6458;
 extern const void* const lbl_802B0600[]; // virtual functions
 
-void fn_80118D9C(CCameraPointAttractBehavior* self, float dt) {
+void Update__27CCameraPointAttractBehaviorFf(CCameraPointAttractBehavior* self, float dt) {
     self->Update(dt);
     if (self->Camera() && self->Weight() > 0.0f) {
         float rest = 1.0f - self->Weight();
@@ -64,7 +64,7 @@ void* CCameraPointAttractBehavior_ct(CCameraPointAttractBehavior* self, const ch
 
 void CCameraPointAttractBehavior_Initialize(CCameraPointAttractBehavior* self) { self->m_preventsUserControl = 1; }
 
-void fn_80119100(CCameraPointAttractBehavior* self) { self->Setup(); }
+void Setup__27CCameraPointAttractBehaviorFv(CCameraPointAttractBehavior* self) { self->Setup(); }
 
-void fn_80119120(CCameraPointAttractBehavior* self) { self->Activate(); }
+void TurnOn__27CCameraPointAttractBehaviorFv(CCameraPointAttractBehavior* self) { self->Activate(); }
 }

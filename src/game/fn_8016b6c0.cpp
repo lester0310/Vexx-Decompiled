@@ -1,4 +1,4 @@
-// fn_8016B6C0 — CPlayerObject::IdleAdvance(CActor&, float) (PS2 name match, high).
+// IdleAdvance__13CPlayerObjectFR6CActorf — CPlayerObject::IdleAdvance(CActor&, float) (PS2 name match, high).
 // Built with -mps-float: retail reserves the paired-single halves of f28-f31.
 struct Vec3 {
     float x, y, z;
@@ -27,9 +27,9 @@ extern const float lbl_8027A07C; // 2.0f
 extern const float lbl_8027A080; // 0.15f
 
 void fn_8017A820(void* self, int flag);
-int fn_80178534(void* self);
+int EnterWater__13CPlayerObjectFv(void* self);
 int fn_801981DC(void* self, float dt);
-void fn_8016A638(void* self);
+void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void* self);
 void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* outAngles, const void* quat);
 float x_ModAngle2__Ff(float angle);
 void SetRotations__6CActorFRC7radian3(void* self, const Vec3* rot);
@@ -37,10 +37,10 @@ void* fn_800D4710(void* self, int id);
 char* fn_800CC600(void* self, void* anim);
 char* fn_800D2ACC(void* self);
 void fn_800D5944(void* self, int state);
-float fn_8016A064(void* self, float dt);
+float ReduceVelocity__13CPlayerObjectFf(void* self, float dt);
 float fn_8016B604(void* self);
 float fn_8017F8D8(void* self);
-void fn_80169CA0(void* self, float dt, float arg);
+void AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(void* self, float dt, float arg);
 int fn_801970A8(void* self);
 
 static inline void TurnTowards(char* self, float step) {
@@ -88,13 +88,13 @@ static inline int GetMode(char* self) {
     return mode;
 }
 
-void fn_8016B6C0(char* self, float dt) {
+void IdleAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
     if (*(int*)(self + 2124) == 0) {
         fn_8017A820(self, 1);
         return;
     }
     if ((*(unsigned char*)(self + 105) & 32) != 0) {
-        if (fn_80178534(self) != 0) {
+        if (EnterWater__13CPlayerObjectFv(self) != 0) {
             return;
         }
     }
@@ -104,7 +104,7 @@ void fn_8016B6C0(char* self, float dt) {
     }
 
     if (*(float*)(self + 1436) == lbl_8027A05C) {
-        fn_8016A638(self);
+        CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(self);
     }
 
     float diff = *(float*)(self + 1436);
@@ -214,12 +214,12 @@ void fn_8016B6C0(char* self, float dt) {
         return;
     }
 
-    float f30 = fn_8016A064(self, dt);
+    float f30 = ReduceVelocity__13CPlayerObjectFf(self, dt);
     *(float*)(self + 2120) = fn_8016B604(self);
     *(float*)(self + 2120) *= fn_8017F8D8(self);
 
     if (*(float*)(self + 2120) == lbl_8027A05C) {
-        fn_80169CA0(self, dt, f30);
+        AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(self, dt, f30);
         *(float*)(self + 2628) = lbl_8027A05C;
         return;
     }

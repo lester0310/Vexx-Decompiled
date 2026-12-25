@@ -1,7 +1,7 @@
 #include "game/Q_CollisionOctree.hpp"
 
 extern "C" {
-bool fn_8011DAD4(const COneWayOctree<CCollisionOctreeNode>* pNode, const CSphereCast& sphereCast)
+bool MightTouchMovingSphere__20CCollisionOctreeNodeCFRC11CSphereCast(const COneWayOctree<CCollisionOctreeNode>* pNode, const CSphereCast& sphereCast)
 {
     float radius = sphereCast.m_Radius;
     const vector3& movement = sphereCast.m_Movement;

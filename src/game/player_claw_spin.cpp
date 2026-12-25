@@ -37,7 +37,7 @@ extern "C" {
 CAnimator* fn_800D2ACC(CActor*);
 int fn_800D4710(CActor*, int);
 const CModeInformation& fn_800CC600(CActor*, int);
-int fn_8019845C(CPlayerObject*, float speed, float& blend);
+int DesiredWalkAnimPair__13CPlayerObjectCFfRf(CPlayerObject*, float speed, float& blend);
 }
 
 static inline float Min(float a, float b) { return a <= b ? a : b; }
@@ -86,7 +86,7 @@ extern "C" void fn_8018173C(CPlayerObject* self) {
         for (int i = 0; i < 25; i++) average += self->speedHistory[i];
         average /= 25.0f;
         CAnimator* animator = fn_800D2ACC(self);
-        int pair = fn_8019845C(self, average, blend);
+        int pair = DesiredWalkAnimPair__13CPlayerObjectCFfRf(self, average, blend);
         if (self->walkPair != pair) {
             float time = PreviousId(self) == 30 ? 0.2f : 0.5f;
             bool start = self->walkPair == 0;

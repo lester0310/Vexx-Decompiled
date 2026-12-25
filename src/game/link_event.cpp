@@ -39,7 +39,7 @@ CLinkEvent* fn_8006BA44(void* memory, const CActorCall* descriptor);
 CLinkEvent* __ct__28CLinkEventToStartOrStopTimerFi(void* memory, int);
 CLinkEvent* __ct__20CLinkEventToActivateFi(void* memory, int);
 CLinkEvent* __ct__28CLinkEventToChangeVisibilityFi(void* memory, int);
-CLinkEvent* fn_8006C1A4(void* memory, int);
+CLinkEvent* __ct__27CLinkEventToChangeCollisionFi(void* memory, int);
 CLinkEvent* __ct__23CLinkEventToTurnOnOrOffFi(void* memory, int);
 CLinkEvent* __ct__29CLinkEventToChangeHistoryItemFv(void* memory);
 
@@ -639,7 +639,7 @@ inline CLinkEvent* fn_8005A234() {
 
 // 0x8005A260 (44 bytes): fn_8005A260
 inline CLinkEvent* fn_8005A260() {
-    return fn_8006C1A4(__nw__19CGameClassAllocatorUi(0x30), 0);
+    return __ct__27CLinkEventToChangeCollisionFi(__nw__19CGameClassAllocatorUi(0x30), 0);
 }
 
 // 0x8005A28C (44 bytes): fn_8005A28C
@@ -649,7 +649,7 @@ inline CLinkEvent* fn_8005A28C() {
 
 // 0x8005A2B8 (44 bytes): fn_8005A2B8
 inline CLinkEvent* fn_8005A2B8() {
-    return fn_8006C1A4(__nw__19CGameClassAllocatorUi(0x30), 1);
+    return __ct__27CLinkEventToChangeCollisionFi(__nw__19CGameClassAllocatorUi(0x30), 1);
 }
 
 // 0x8005A2E4 (44 bytes): fn_8005A2E4

@@ -1,7 +1,7 @@
 extern "C" {
 unsigned int FollowBehavior__13CJinxedCameraCFv(void* self);
 
-int fn_80197F6C(char* self, void* target) {
+int ShouldCollideWith__13CPlayerObjectCFRC6CActor(char* self, void* target) {
     if (FollowBehavior__13CJinxedCameraCFv(*(void**)(self + 0x58)) & 0x10) {
         char* cam = *(char**)(self + 0x58);
         char* obj = *(char**)(cam + 0x3ac);

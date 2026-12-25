@@ -748,7 +748,7 @@ void LogWarning__5CGameFPCce(CGame*, const char*, ...);
 void GetDataFileName__5CGameCFPCcPc(const CGame*, const char*, char*);
 view* ENG_GetActiveView__Fv();
 int SphereInView__4viewFQ24view6systemRC7vector3f(view*, int, const vector3&, float);
-int fn_800111B4(view*, int, const vector3&, float);
+int SphereOnViewFrustum__4viewFQ24view6systemRC7vector3f(view*, int, const vector3&, float);
 void GetBindMatrix__Q24Anim9CSkeletonCFiR7matrix4(void* skeleton, int bone, matrix4& out);
 void fn_800F4B08(void* skeleton, vector3& position, quaternion& rotation, int count, AnimationStream** streams, StreamControl** controls,
                  BonePose* from, BonePose* to, float blend);
@@ -1339,7 +1339,7 @@ int GetFrustumClipTest__16CDynamicMeshBaseFRC7matrix4P4view(const CDynamicMeshBa
         camera = ENG_GetActiveView__Fv();
     if (!SphereInView__4viewFQ24view6systemRC7vector3f(camera, 0, point, radius))
         return 0;
-    if (fn_800111B4(camera, 0, point, radius))
+    if (SphereOnViewFrustum__4viewFQ24view6systemRC7vector3f(camera, 0, point, radius))
         return 2;
     return 1;
 }

@@ -7,7 +7,7 @@ void HandleNudge__6CActorFUif(void*, int);
 typedef void (*VFn)(void*, int);
 struct Entry { short delta; short pad; VFn fn; };
 
-void fn_80197CD8(char* self, int flags, float f) {
+void HandleNudge__13CPlayerObjectFUif(char* self, int flags, float f) {
     char stack_pad[6];
     (void)stack_pad;
     HandleNudge__6CActorFUif(self, flags);

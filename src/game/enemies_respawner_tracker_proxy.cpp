@@ -498,7 +498,7 @@ static inline int normalize(Vector3& v) {
 
 extern "C" {
 // Project the player onto the segment, clamping at both endpoints.
-void fn_801E4DC8(void* actor) {
+void ComputeScale__18CPlayerLineMonitorFv(void* actor) {
     char* self = (char*)actor;
     char* player = (char*)Player__11CJinxedGameCFv(_g_JinxedGame);
     *(float*)(self + 620) = lbl_80286BC8;
@@ -582,7 +582,7 @@ void fn_801E52D8(char* self) {
     SetCollides__6CActorFi(self, 0);
 }
 
-void fn_801E533C(char* self) {
+void TurnOn__18CPlayerLineMonitorFv(char* self) {
     Vector3& pos = *(Vector3*)(self + 72);
     *(Vector3*)(self + 624) = pos;
     Vector3 dir;
@@ -603,21 +603,21 @@ void fn_801E533C(char* self) {
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
 }
 
-void fn_801E5410(char* self) {
+void TurnOff__18CPlayerLineMonitorFv(char* self) {
     *(void**)(self + 616) = 0;
     *(float*)(self + 620) = lbl_80286C64;
     fn_800CC3E0(self);
     RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
 }
 
-void fn_801E545C(char* self, int id, void* value) {
+void HandleTriggeredLinkEvent__18CPlayerLineMonitorFUcP6CActor(char* self, int id, void* value) {
     if (id == 79)
         *(void**)(self + 616) = value;
 }
 
 void fn_801E546C(char* self, float dt) {
     if (self[49]) {
-        fn_801E4DC8(self);
+        ComputeScale__18CPlayerLineMonitorFv(self);
         char* actor = *(char**)(self + 616);
         if (actor) {
             char* table = *(char**)(actor + 608);
@@ -683,21 +683,21 @@ void fn_801E5810(int initialize, int priority) {
 }
 
 void fn_801E58F4(char*);
-void* fn_801E5880(char*, const char* a, const char* b, const char* c);
+void* __ct__23CPlayerProximityMonitorFPCcPCcPCc(char*, const char* a, const char* b, const char* c);
 
 void* fn_801E5838(const char* a, const char* b, const char* c) {
     char* self = (char*)__nw__FUi(640);
-    return fn_801E5880(self, a, b, c);
+    return __ct__23CPlayerProximityMonitorFPCcPCcPCc(self, a, b, c);
 }
 
-void* fn_801E5880(char* self, const char* a, const char* b, const char* c) {
+void* __ct__23CPlayerProximityMonitorFPCcPCcPCc(char* self, const char* a, const char* b, const char* c) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, a, b, c);
     *(void**)(self + 608) = lbl_802CEF50;
     fn_801E58F4(self);
     return self;
 }
 
-void fn_801E58C4(char* self, void* flags) {
+void __dt__23CPlayerProximityMonitorFv(char* self, void* flags) {
     *(void**)(self + 608) = lbl_802CEF50;
     __dt__6CActorFv(self, flags);
 }
@@ -715,7 +715,7 @@ void fn_801E58F4(char* self) {
     (*(Callback*)(table + 540))(self + *(short*)(table + 536));
 }
 
-void fn_801E5968(char* self, float dt) {
+void Update__23CPlayerProximityMonitorFf(char* self, float dt) {
     if (self[49]) {
         fn_801E5550(self);
         char* actor = *(char**)(self + 616);
@@ -731,18 +731,18 @@ void fn_801E5968(char* self, float dt) {
     }
 }
 
-void fn_801E5A34(char* self) {
+void TurnOff__23CPlayerProximityMonitorFv(char* self) {
     *(void**)(self + 616) = 0;
     fn_800CC3E0(self);
     RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
 }
 
-void fn_801E5A74(char* self, int id, void* value) {
+void HandleTriggeredLinkEvent__23CPlayerProximityMonitorFUcP6CActor(char* self, int id, void* value) {
     if (id == 79)
         *(void**)(self + 616) = value;
 }
 
-float fn_801E5A84(char* self) {
+float Strength__23CPlayerProximityMonitorCFv(char* self) {
     return *(float*)(self + 624);
 }
 
@@ -881,7 +881,7 @@ void fn_801E5F44(char* self, void* actor, int type) {
     HandlePlayedSound__6CActorFRC10CSoundInfoiii(self, actor, type);
 }
 
-void fn_801E5F74(char* self, void* flags) {
+void __dt__12CPlayerProxyFv(char* self, void* flags) {
     *(void**)(self + 608) = lbl_802CF268;
     __dt__6CActorFv(self, flags);
 }

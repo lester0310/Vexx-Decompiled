@@ -4,7 +4,7 @@
 extern const char lbl_80275CC0[];
 
 extern "C" {
-void* fn_80160020(void* self);
+void* __ct__31CVexxSpecialCaseLinkConditionalFv(void* self);
 }
 
 class CGameConditional {
@@ -20,7 +20,7 @@ CGameConditional* CGameConditional::CreateLinkConditional(const char* name)
     CGameConditional* cond = 0;
     if (x_stricmp(name, lbl_80275CC0) == 0)
     {
-        cond = (CGameConditional*)fn_80160020(CGameClassAllocator::operator new(0x2C));
+        cond = (CGameConditional*)__ct__31CVexxSpecialCaseLinkConditionalFv(CGameClassAllocator::operator new(0x2C));
         cond->m_type = 0xD;
     }
     return cond;

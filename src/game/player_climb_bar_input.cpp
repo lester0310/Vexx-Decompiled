@@ -6,7 +6,7 @@
 
 extern "C" {
 // 0x801EE1A0 (304 bytes)
-void fn_801EE1A0(CPlayerClimb* self) {
+void SetMonkeyBarClimbingMode__12CPlayerClimbFv(CPlayerClimb* self) {
     PlayerMode mode = self->player->CurrentMode();
     if (mode == kMonkeyBarMove) {
         if (distance(self->player->stickY) < 0.5f && distance(self->player->stickX) < 0.5f) {

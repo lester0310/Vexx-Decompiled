@@ -1,9 +1,9 @@
 extern "C" {
 int* ModeInfo__6CActorCFPCc(void*, void*);
-int fn_80196E78(void* self, void* arg);
+int SetMode__13CPlayerObjectFPCc(void* self, void* arg);
 }
 
-int fn_80196E78(void* self, void* arg) {
+int SetMode__13CPlayerObjectFPCc(void* self, void* arg) {
     int res = 0;
     if (arg != 0) {
         int* p = ModeInfo__6CActorCFPCc(self, arg);

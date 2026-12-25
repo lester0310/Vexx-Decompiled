@@ -60,10 +60,10 @@ void SetLookAtPosition__14CBlendedCameraFRC7vector3(void*, const vector3&);
 void ClearLookAtPositions__14CBlendedCameraFv(void*);
 void fn_800E77EC(CActor* portal, CActor* camera);
 void fn_80113518(void* self, const char*, const char*, const char*);
-void fn_8011390C(void* self);
-void fn_80114C88(void* self, float dt);
-void fn_80115214(void* self);
-void fn_80115498(void* self, int flags);
+void Setup__14CBlendedCameraFv(void* self);
+void Update__14CBlendedCameraFf(void* self, float dt);
+void PutCameraInfluencersOnStandby__14CBlendedCameraFv(void* self);
+void __dt__14CBlendedCameraFv(void* self, int flags);
 void fn_801155D4(void* self);
 }
 
@@ -102,10 +102,10 @@ inline const CRotation& Rotation(const CActor* actor) {
 
 class CThirdPersonCamera : public CBlendedCamera {
 public:
-    vector3 FocusPosition() const __asm__("fn_80119A34");
+    vector3 FocusPosition() const __asm__("FocusActorPosition__18CThirdPersonCameraCFv");
     matrix4 PortalMatrix() const __asm__("fn_80119CF4");
-    void SetPositionWhenFocusActorThroughPortal(float dt) __asm__("fn_80119140");
-    void AdvancePortalSettlingState(float dt) __asm__("fn_801196A4");
+    void SetPositionWhenFocusActorThroughPortal(float dt) __asm__("SetPositionWhenFocusActorThroughPortal__18CThirdPersonCameraFf");
+    void AdvancePortalSettlingState(float dt) __asm__("AdvancePortalSettlingState__18CThirdPersonCameraFf");
     void SetupAdjustingForPortalSettlingState(const CActor& portal)
         __asm__("SetupAdjustingForPortalSettlingState__18CThirdPersonCameraFRC6CActor");
     void ResetFollowCoordinates(int now) __asm__("fn_8011A308");
@@ -162,7 +162,7 @@ inline bool MoveBy(vector3& position, const vector3& offset, float time, float d
 
 extern "C" {
 // Moves the camera to the portal while the focus actor is on the other side: first to 5 units in front of it, then to 0.4 units
-void fn_80119140(CThirdPersonCamera* self, float dt) {
+void SetPositionWhenFocusActorThroughPortal__18CThirdPersonCameraFf(CThirdPersonCamera* self, float dt) {
     float height = 0.0f;
     self->m_stateTime += dt;
     vector3 position = self->Position();
@@ -208,7 +208,7 @@ void HandlePortalCrossed__18CThirdPersonCameraFP7CPortalP6CActor(CThirdPersonCam
     self->SetupAdjustingForPortalSettlingState(*other);
 }
 
-void fn_801196A4(CThirdPersonCamera* self, float dt) {
+void AdvancePortalSettlingState__18CThirdPersonCameraFf(CThirdPersonCamera* self, float dt) {
     if (self->m_settleTime > 0.0f) {
         self->m_settleTime -= dt;
         if (self->m_settleTime < 0.0f) {
@@ -228,7 +228,7 @@ void fn_801196A4(CThirdPersonCamera* self, float dt) {
     }
 }
 
-void fn_80119844(CThirdPersonCamera* self, CActor* actor, CPortal* portal, CActor* other) {
+void ActorCrossedPortal__18CThirdPersonCameraFP6CActorP7CPortalP6CActor(CThirdPersonCamera* self, CActor* actor, CPortal* portal, CActor* other) {
     if (actor != self && self->m_focusActor == actor) {
         if (!self->m_portal) {
             self->m_portal = portal;
@@ -254,7 +254,7 @@ void fn_80119844(CThirdPersonCamera* self, CActor* actor, CPortal* portal, CActo
 }
 
 // The position of the focus actor, seen from this side of the portal
-vector3 fn_80119A34(const CThirdPersonCamera* self) {
+vector3 FocusActorPosition__18CThirdPersonCameraCFv(const CThirdPersonCamera* self) {
     vector3 position(0.0f, 0.0f, 0.0f);
     if (self->m_focusActor) {
         position = static_cast<CActor*>(self->m_focusActor)->Position();
@@ -264,7 +264,7 @@ vector3 fn_80119A34(const CThirdPersonCamera* self) {
     return position;
 }
 
-vector3 fn_80119B7C(const CThirdPersonCamera* self) {
+vector3 FocusActorTrackingPosition__18CThirdPersonCameraFv(const CThirdPersonCamera* self) {
     vector3 position = self->LookAtPosition();
     if (self->m_focusActor) {
         position = static_cast<CActor*>(self->m_focusActor)->FollowPosition();
@@ -306,7 +306,7 @@ void fn_80119FB4() {}
 
 void fn_8011A054(CThirdPersonCamera* self);
 
-void* fn_80119FB8(CThirdPersonCamera* self, const char* a, const char* b, const char* c) {
+void* __ct__18CThirdPersonCameraFPCcPCcPCc(CThirdPersonCamera* self, const char* a, const char* b, const char* c) {
     fn_80113518(self, a, b, c);
     SetVirtualFunctions(self, lbl_802B0940);
     __t8safe_ptr1Z6CActor(&self->m_focusActor);
@@ -314,10 +314,10 @@ void* fn_80119FB8(CThirdPersonCamera* self, const char* a, const char* b, const 
     return self;
 }
 
-void fn_8011A004(CThirdPersonCamera* self, int flags) {
+void __dt__18CThirdPersonCameraFv(CThirdPersonCamera* self, int flags) {
     SetVirtualFunctions(self, lbl_802B0940);
     safe_ptr_dtor(&self->m_focusActor, 2);
-    fn_80115498(self, flags);
+    __dt__14CBlendedCameraFv(self, flags);
 }
 
 void fn_8011A054(CThirdPersonCamera* self) {
@@ -347,16 +347,16 @@ void fn_8011A0DC(CThirdPersonCamera* self, CActor* actor, int moveNow) {
     self->m_height = lbl_8026DC1C;
 }
 
-void fn_8011A208(CThirdPersonCamera* self) { fn_8011390C(self); }
+void Setup__18CThirdPersonCameraFv(CThirdPersonCamera* self) { Setup__14CBlendedCameraFv(self); }
 
-void fn_8011A228(CThirdPersonCamera* self, float dt) {
+void Update__18CThirdPersonCameraFf(CThirdPersonCamera* self, float dt) {
     if (self->m_portal) {
         fn_801155D4(self);
         self->m_portalTime += dt;
         self->SetPositionWhenFocusActorThroughPortal(dt);
     }
     self->AdvancePortalSettlingState(dt);
-    fn_80114C88(self, dt);
+    Update__14CBlendedCameraFf(self, dt);
     if (self->m_followFlags & 1) {
         self->ResetFollow();
         self->m_followFlags &= ~1;
@@ -385,9 +385,9 @@ void SetupAdjustingForPortalSettlingState__18CThirdPersonCameraFRC6CActor(CThird
     self->m_settleTo = UnscaledWorldPosition__6CActorCFRC7vector3(&portal, offset);
 }
 
-void fn_8011A438(CThirdPersonCamera* self) {
+void UserTakingControlOfCamera__18CThirdPersonCameraFv(CThirdPersonCamera* self) {
     if (self->CanTakeControl()) {
-        fn_80115214(self);
+        PutCameraInfluencersOnStandby__14CBlendedCameraFv(self);
         self->m_userControl = 1;
     }
 }

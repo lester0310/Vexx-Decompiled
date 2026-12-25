@@ -20,7 +20,7 @@ void* fn_80197AB0(void*);
 void fn_80177D00(void*);
 void fn_801AC468(void*);
 
-void fn_80177E28(Player* player) {
+void FirstPersonOn__13CPlayerObjectFv(Player* player) {
     void* res = fn_80197AB0(player);
     int arg = 0x1a;
 

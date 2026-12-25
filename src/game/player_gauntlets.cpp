@@ -1,7 +1,7 @@
 extern "C" {
 extern void* _g_JinxedGame;
 int IsActive__17CVexxFireBallMode(void*);
-void fn_80167468(void*, int);
+void Activate__17CVexxFireBallModeFi(void*, int);
 int fn_80180470(void*);
 }
 
@@ -21,7 +21,7 @@ int CPlayerObject::AttemptToHandleMightyGauntlets() {
     if (kind != 0x1B) {
         void* fbMode = p + 0xDA0;
         if (IsActive__17CVexxFireBallMode(fbMode)) {
-            fn_80167468(fbMode, 0);
+            Activate__17CVexxFireBallModeFi(fbMode, 0);
         } else if (fn_80180470(this)) {
             int kind2 = 0;
             char* actor2 = *(char**)(p + 0x144);

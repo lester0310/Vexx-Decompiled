@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - collision_octree_load_nodes
 // Address: 0x8011E8DC - 0x8011ECA0 (size 0x3C4)
-// Symbol: fn_8011E8DC
+// Symbol: LoadOctreeNodes__16CCollisionOctreeFP3Iff
 //
 // CCollisionOctree::LoadOctreeNodes: unpacks the nodes of the octree and links them to their children.
 
@@ -93,7 +93,7 @@ struct CCollisionOctree {
     int m_nodeBytes;        // 104
 };
 
-extern "C" void fn_8011E8DC(CCollisionOctree* self, Iff* iff) {
+extern "C" void LoadOctreeNodes__16CCollisionOctreeFP3Iff(CCollisionOctree* self, Iff* iff) {
     CLoadTimer timer;
     ZeroPair zero = { 0, 0 };
     timer.m_pair = zero;

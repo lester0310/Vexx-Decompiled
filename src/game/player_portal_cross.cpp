@@ -23,7 +23,7 @@ void Spawn__19CTextMessageHandlerFPCc5colorP6CActoriiifPC5color(CActor*, const c
 void RemoveActor__6CLevelFP6CActor(CLevel*, CActor*);
 int SpawnActor__6CLevelFP6CActorP6CActor(CLevel*, CActor*, CActor*);
 void fn_80168304(CPlayerObject*);
-void fn_80182058(CPlayerObject*, float, float);  // UpdateCameraTrackingYCoordinate
+void UpdateCameraTrackingYCoordinate__13CPlayerObjectFff(CPlayerObject*, float, float);  // UpdateCameraTrackingYCoordinate
 vector3 fn_8017F180(CPlayerObject*, float);      // GetLiftActorPositionForTime
 void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
 void* __nw__FUi(unsigned);
@@ -76,7 +76,7 @@ extern "C" void HandlePortalCrossed__13CPlayerObjectFP7CPortalP6CActor(CPlayerOb
     fn_80168304(self);
     self->field2484->SetLevel(self->Level());
     self->field2488->SetLevel(self->Level());
-    fn_80182058(self, 0.0f, 1.0f / 60.0f);
+    UpdateCameraTrackingYCoordinate__13CPlayerObjectFff(self, 0.0f, 1.0f / 60.0f);
     if (self->carried) {
         RemoveActor__6CLevelFP6CActor(portalLevel, self->carried);
         SpawnActor__6CLevelFP6CActorP6CActor(oldLevel, self->carried, 0);

@@ -8,7 +8,7 @@ struct Vec3
 extern "C" {
 extern float lbl_8027A304;
 extern const float lbl_8027A308;
-void fn_8016A638(void *self);
+void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void *self);
 void BuildAngles__15CSchizoRotationFRC10quaternion(struct Vec3 *out, const void *quat);
 float x_ModAngle2__Ff(float rad);
 void SetRotations__6CActorFRC7radian3(void *self, const struct Vec3 *rot);
@@ -61,7 +61,7 @@ void fn_80171858(char *self)
 {
   struct Vec3 dir;
   char *new_var;
-  fn_8016A638(self);
+  CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(self);
   ApplyPendingTurn(self, lbl_8027A304);
   dir.z = -(*((float *) (self + 0x410)));
   dir.x = lbl_8027A304;

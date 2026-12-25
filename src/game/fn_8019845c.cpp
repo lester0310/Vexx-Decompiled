@@ -7,7 +7,7 @@ extern const float lbl_8027CF4C;
 extern const float lbl_8027CF50;
 extern const float lbl_8027CF54;
 
-int fn_8019845C(const void* self, float* outFrac, float val) {
+int DesiredWalkAnimPair__13CPlayerObjectCFfRf(const void* self, float* outFrac, float val) {
     (void)self;
     int tier;
     if (val > lbl_8027CF40) {

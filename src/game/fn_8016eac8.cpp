@@ -2,7 +2,7 @@ extern "C" {
 extern const float lbl_8027A1A8;
 extern const float lbl_8027A1AC;
 
-void fn_8016A064(char* self);
+void ReduceVelocity__13CPlayerObjectFf(char* self);
 void fn_8017A820(char* self, int arg);
 
 static inline int ReadMode(const int* m, int isNull) {
@@ -13,7 +13,7 @@ static inline int ReadMode(const int* m, int isNull) {
 }
 
 void fn_8016EAC8(char* self) {
-    fn_8016A064(self);
+    ReduceVelocity__13CPlayerObjectFf(self);
 
     if (*(int*)(self + 0x84C) == 0) {
         fn_8017A820(self, 1);
