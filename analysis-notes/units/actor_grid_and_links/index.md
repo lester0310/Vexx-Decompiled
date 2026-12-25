@@ -31,3 +31,5 @@ levers: [branch-targets, register-priority, named-member-reference, copy-constru
 ## Sources
 
 - `src/game/effect.cpp` for the paired-single product, `src/game/enemies_mascot.hpp` for the matrix from angles.
+- 2026-12-24: `EndFollowingParticles` again, still 2 of 106 different. Also without effect: an inline `Release(particle)` with and without a result, the pointer by reference, a function that returns 0,
+  `Particle* const`. The form that solved the same swap in `fn_8005191C` (`level_tail`, an inline function whose result is used) has no place here, because nothing uses a result.

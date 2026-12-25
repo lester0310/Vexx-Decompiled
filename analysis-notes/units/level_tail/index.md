@@ -2,7 +2,7 @@
 unit: game/level_tail
 symbol: level_tail
 status: pending
-score: 83/84
+score: 84/84
 updated: 2026-12-24
 levers: []
 ---
@@ -16,6 +16,8 @@ Rear part of Level.cpp (0x80050620-0x80052340). It uses `-mps-float` and shares 
 ## Attempts
 
 - 2026-12-24: 81 to 83 of 84. `fn_80051EB4` now builds its path with the real `String` constructor.
+- 2026-12-24 (2): 84/84. `fn_8005191C` exact: creating the `DamageInfo` and `TakeDamage` stand in an inline function that returns 1 (`damaged = Hurt(...)`, name INFERRED).
+  The same function without the result (`damaged = 1; Hurt(...)`) leaves the two swapped instructions.
 
 ## Blockers
 

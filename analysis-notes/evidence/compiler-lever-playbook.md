@@ -2224,3 +2224,7 @@ are set in an inline function (`Clear`, `Reset`), the others in the constructor 
 Symptom: two instructions fewer than retail, all saved registers shifted by one, and near a `do { } while (actor != start)` loop retail keeps `start` and `actor` apart and tests a condition register that it saved
 in a general register. Lever: declare the value that never changes `const` (`CActor* const start = ...`, or `const CActor* end = start`). 88 of 389 different became 0.
 A `const int` works too: `const int base` keeps `base + offset` as two separate additions (`fn_80045C68`, `save_files_front`).
+
+## `li rN,0` for the last argument comes before `addi r3,r1,X` (`level_tail`, 2026-12-24)
+
+Lever: the constructor call stands in an inline function whose result sets the flag (`damaged = Hurt(...)`, returning 1), not `damaged = 1;` before it. 2 of 74 different became 0.

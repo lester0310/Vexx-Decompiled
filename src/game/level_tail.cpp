@@ -582,6 +582,13 @@ bool fn_800518A4(const Level* level, const Vector3& position) {
 
 void HandleScaleCollisions__6CLevelFR6CActorRC7vector3iPC6CActor() {}
 
+// INFERRED: the name. Retail prepares the arguments of the constructor in the order of an inline function that returns 1.
+static inline int Hurt(CActor* actor, const float& amount, int kind, const CActor* attacker) {
+    DamageInfo damage(amount, kind, attacker, 0);
+    actor->TakeDamage(damage, 1);
+    return 1;
+}
+
 // CLevel::DamageActors
 int fn_8005191C(Level* level, const CActor* attacker, const float& amount, const int& kinds, int damageOthers,
                 int damageAttacker, int damageKind, const CActor* except) {
@@ -590,9 +597,7 @@ int fn_8005191C(Level* level, const CActor* attacker, const float& amount, const
         CActor* actor = *it;
         if (except != actor && actor->IsAlive() && ((actor != attacker && damageOthers) || (actor == attacker && damageAttacker)) &&
             (kinds == 0 || actor->IsDamagedBy(kinds))) {
-            damaged = 1;
-            DamageInfo damage(amount, damageKind, attacker, 0);
-            actor->TakeDamage(damage, 1);
+            damaged = Hurt(actor, amount, damageKind, attacker);
         }
     }
     return damaged;
