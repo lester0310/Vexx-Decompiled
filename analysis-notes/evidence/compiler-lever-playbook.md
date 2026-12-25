@@ -2421,3 +2421,16 @@ Lever: the constructor call stands in an inline function whose result sets the f
 - Lever: use one variable for both values (`factor = material->m_friction` in the test, later `factor = self.m_physics ? ... : 0.0f; friction *= factor;`). The second value must be
   written to the variable directly (a ternary or `if`/`else`); a copy from an inline function (`factor = self.Friction()`) is forwarded by gcse and the variable disappears. 3 to 0 of 458.
 - What does not work, and why: a second variable only for the product (the choice then has no f1 preference: 6), an inline function or a named temporary for the choice (cse and gcse forward single copies: 3 or 6).
+
+## An address is moved out of a loop in ours and computed inside in retail, or the reverse (`Update__6CActorFf`, 2026-12-24)
+
+- Mechanism (`loop.c`, `move_movables`, read in the `-dL` dump as `Insn N: regno R (life L), savings 1 moved / not desirable` and `Loop from A to B: N real insns`): an address with one set moves when
+  `threshold * life >= N`. The threshold starts at 71 in a loop with calls and falls by 3 with each move. The loop pass runs twice; the second pass starts at 71 again with the smaller count. Notes other than line notes count in a life.
+- Lever: change N without changing the code. A `bool` accessor that negates another one (`bool IsValid() const { return !IsNull(); }`, used as `IsValid() ? a : 0`) leaves two instructions until combine. `Get() ? a : 0` is the base, `IsNull() ? 0 : a` gives 2 more, `IsValid()` 4 more.
+- Compute the range first: read the lives and the count in the dump, and solve for the count that moves exactly retail's addresses. 11 to 0 in the passenger loop.
+
+## Retail loads a member before a branch (`lwz` between `cmpwi` and `beq`) or copies it (`mr`) where ours loads it once at the join (`Update__6CActorFf`, 2026-12-24)
+
+- Mechanism: gcse (PRE, `-dG` dump: `PRE/HOIST: end of bb N, copying expression E`) puts the load at the end of every block that enters the join. It does so only when one entry comes from a block where the value is lost (after a call).
+  That entry needs a block of its own. Two labels that follow each other are joined by `mark_jump_label` (jump.c) unless an instruction or `NOTE_INSN_LOOP_BEG` stands between them.
+- So retail had a loop or a statement without code at the end of the inner block (`do { } while (0)` of a debug macro, or a dead assignment). Both are inferred code: they need an approval. Not put in `Update__6CActorFf` (13 of 1599 left, 0 with it).

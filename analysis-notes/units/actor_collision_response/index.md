@@ -53,10 +53,22 @@ The unit needs `-mps-float`. The types are in `src/game/actor_collision_response
     So any record of 16 bytes fits and retail does not say which. The PS2 code keeps no trace of the local. Not changed: `sphere` would be one guess for another.
   - `Update__6CActorFf`: no new form measured for the `m_specialties` tests and the passenger loop (time). The lever above may explain 493/517/620 the same way: look in the `-dg` dump at which pseudo holds `m_specialties`
     and whether retail's r11 at 517 and 620 is one variable with two values.
+- 2026-12-24 (Fable pass 2): `Update__6CActorFf` 24 to 13 of 1599; 39 of 40 exact as before. The passenger loop is exact. The 13 left are the three `m_specialties` places, and their cause is known.
+  - Passenger loop (11 to 0), in the source: `vector3 arm = passenger->Position() - Position();` and `NextPassenger()` through `OwnedPtr::IsValid()` (`return !IsNull();`).
+    Measured in the `-dL` dump: `loop.c` moves an address when `threshold * life >= count`; the threshold is 71 and falls by 3 with each move. The pointer `this + 72` moves in pass 1. In pass 2
+    the address of `xTurn` (life 5) moves when `355 >= count` and that of `yTurn` when `340 >= count`. Retail moves only `xTurn`, so the loop had 341 to 355 instructions: ours had 339. The nested
+    negation leaves two more (scc, then a test of it) that combine removes later. Count 341: `Get() ? :` 337, `IsNull() ? 0 :` 339, `IsSet()` with `? 1 : 0` 341 but 5 more instructions in the code.
+    Not the cause: `bool` for `HasMass`, the spelling of `Mass`, `Weight`, the loop test, `FirstPassenger` (count unchanged, 12 forms). Notes count in a life (`NOTE_INSN_DELETED`, block notes), so a pointer of life 5 was not found (9 forms, 6 at least).
+  - `m_specialties` (493, 517, 620), cause found with the `-dG` dump, NOT in the source. gcse (PRE) removes the load of `m_specialties` at the platform test in retail and puts a load at the end of each block before it:
+    after the first test (`mr r11,r9`), after the `IsUpdated` test (`lwz r11` before `beq`) and in a block of its own after `SetCollides(1)`. That last block exists only when the end label of `if (isFree)` and the end label of the
+    outer `if` stay two labels. `mark_jump_label` (jump.c) joins labels that follow each other unless an instruction or a `NOTE_INSN_LOOP_BEG` stands between them. In ours they are one label, the join block has five entries and PRE leaves the load there.
+    So retail had, at the end of the turn block, a loop or a statement that left no instructions. Each of these gives 0 of 1599 with the rest of the source as it is now:
+    `do { } while (0);`, `while (0) { }`, `for (int i = 0; i < 0; i++) { }`, `isTurned = 1;` after `if (isFree) SetCollides(1);`. Most likely a debug macro that is `do { } while (0)` in the release build.
+    The PS2 code has nothing there (it loads `m_specialties` again at the platform test and shows no trace). This needs a decision (same kind as the `do { } while (0)` blocks of `GC_VRAM`); the three parts of the request are in the report of this pass.
 
 ## Blockers
 
-- `Update__6CActorFf` (1599 instructions): 34 instructions of real difference; `check.py` shows 213 because our frame is 16 bytes larger. What differs:
+- `Update__6CActorFf` (1599 instructions): 13 different since Fable pass 2 (see Attempts; only the `m_specialties` places, cause known, needs a decision). Older text: 34 instructions of real difference; `check.py` shows 213 because our frame is 16 bytes larger. What differs:
   - Frame 4536, retail 4520. A slot of 12 bytes too many: the temporary of the first `Angles()` in the platform block is at r1+4160, retail 4144.
     Everything after it moves. The slot is free with both `operator*` statements of the push block removed, or with the local `push` removed.
     Best idea: find what the unused local `push` is in the original (retail stores 0, then `m_vector296`, and never reads it).
