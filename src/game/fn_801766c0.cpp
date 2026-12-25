@@ -5,7 +5,7 @@
 // Built with -mps-float. Owns .rodata 0x8027A500-0x8027A510, so the float constants must stay literals.
 // Class and member names are descriptive.
 
-#include "game/actor.hpp"
+#include "game/player.hpp"
 
 static inline void Flatten(vector3& v, const vector3& normal) { v -= normal * v.Dot(normal); }
 static inline void SetLength(vector3& v, float newLength) {
@@ -66,43 +66,11 @@ public:
     virtual void PlayerTouched(CActor* player, CActor* other); // 100. INFERRED: the name
 };
 
-class CPlayerObject : public CActor {
-public:
-    const dynamic_cast_info_type* fn_800D221C() const;  // the first override: its unit gets the method table
-    void HandleCollisionToActor(CActor& other, CCollision& collision, CCollisionResponse& response);
-    void Fall(int);
-    int SurfaceIsWall(vector3 normal) const;
-    int HandleWallCollision(const CCollision& collision, CActor& other);
-    void HandleKnockedBackSphereCollision(CActor& other, CCollision& collision, CCollisionResponse& response);
-    int CheckForLeapingFromWaterToShore(const CCollision& collision);
-    int NonFootSphereHittingGround(const CCollision& collision) const;
-    int GrabLedge(CActor* ledge, const CCollision& collision);
-
-    char unknown616[2456 - 616];
-    int m_touchedSolid;     // 2456
-    char pad99C[2468 - 2460];
-    int m_touchedWithSeven; // 2468
-    char pad9A8[2812 - 2472];
-    float m_2812;
-    float m_2816;
-    int m_touchFrame;       // 2820
-    float m_2824;
-    char padB0C[2896 - 2828];
-    int m_groundHits;       // 2896
-    CCollision m_ground;    // 2900
-    int m_touches;          // 3004
-    int m_blockingTouches;  // 3008
-    char padBC4[14340 - 3012];
-    CActor* m_ledge;        // 14340
-    char pad3808[14460 - 14344];
-    float m_14460;
-
-    void Restart() {
-        m_2816 = 0.0f;
-        m_2812 = 1.0f;
-        m_touchFrame = m_level->m_frame;
-    }
-};
+static inline void RestartTouches(CPlayerObject* player) {
+    player->unknown2816 = 0.0f;
+    player->unknown2812 = 1.0f;
+    player->m_touchFrame = player->m_level->m_frame;
+}
 
 extern "C" {
 extern const vector3 lbl_80309FDC; // up
@@ -145,20 +113,20 @@ void CPlayerObject::HandleCollisionToActor(CActor& other, CCollision& collision,
     if (Collides(this, &other)) {
         m_blockingTouches++;
     }
-    m_14460 = 0.0f;
+    unknown14460 = 0.0f;
     bool slides = false;
     int part = collision.m_sourcePart;
     if (PartOf(this, part).m_isSolid && Collides(&other, this)) {
         slides = true;
     }
     if (FollowBehavior__13CJinxedCameraCFv(m_level) & 16) {
-        static_cast<CMiniGameReferee*>(m_level->m_referee)->PlayerTouched(this, &other);
+        static_cast<CMiniGameReferee*>(static_cast<CJinxedLevel*>(m_level)->m_referee)->PlayerTouched(this, &other);
     }
     if (m_touchFrame != m_level->m_frame) {
-        Restart();
+        RestartTouches(this);
     }
-    m_2824 = 0.05f;
-    if (ModeOf(this) == 38 && &other != m_ledge && !IsOfKind(&other, 512)) {
+    unknown2824 = 0.05f;
+    if (ModeOf(this) == 38 && &other != m_grip.m_left && !IsOfKind(&other, 512)) {
         Fall(1);
         vector3 back = BackwardInWorld();
         SetLength(back, 1.0f);
@@ -187,16 +155,16 @@ void CPlayerObject::HandleCollisionToActor(CActor& other, CCollision& collision,
     }
     if (part >= 0 && slides) {
         if (part == 7) {
-            m_touchedWithSeven = 1;
+            unknown2468 = 1;
             if (CheckForLeapingFromWaterToShore(collision)) {
                 respond = false;
             }
         }
         if (part == 0 && !IsLimb(part)) {
             if (m_groundHits == 0) {
-                m_ground = collision;
-            } else if (IsFlatter(collision.FaceNormal(), m_ground.FaceNormal())) {
-                m_ground = collision;
+                m_footCollision = collision;
+            } else if (IsFlatter(collision.FaceNormal(), m_footCollision.FaceNormal())) {
+                m_footCollision = collision;
             }
             m_groundHits++;
             respond = true;

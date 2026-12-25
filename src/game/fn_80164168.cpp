@@ -9,7 +9,7 @@
 typedef int xbool;
 typedef unsigned int u32;
 
-#include "game/actor.hpp"
+#include "game/player.hpp"
 
 typedef CActor::dynamic_cast_info_type TypeInfo;
 
@@ -24,8 +24,6 @@ struct xcolor {
         B = b;
     }
 };
-
-class CPlayerObject;
 
 struct HitEvent {
     int m_Id;
@@ -91,23 +89,6 @@ struct CBox {
     }
 };
 
-class CPlayerAttack {
-public:
-    void ApplyPlayerAttack(const vector3& position, CPlayerObject& player, int index) const;
-    void ApplyPlayerAttack(CActor& actor, const vector3& hit, int part, CPlayerObject& player) const;
-    void BouncePlayerBack(CPlayerObject& player, const vector3& movement) const;
-
-    float m_Damage;                   // 0x00
-    float m_Radius;                   // 0x04
-    float m_ObstacleRadius;           // 0x08
-    char pad0C[0x20 - 0x0C];
-    int m_Id;                         // 0x20
-    int pad24;
-    xbool m_UsePoint;                 // 0x28
-    vector3 m_Point;                  // 0x2C
-    float m_Time;                     // 0x38
-};
-
 struct CRecentAttack {
     CPlayerObject* m_pOwner;          // 0x00
     const CPlayerAttack* m_pAttack;   // 0x04
@@ -123,11 +104,7 @@ struct CRecentPlayerAttacks {
     CRecentAttack* m_pLast;           // 0x08
 };
 
-class CPlayerObject : public CActor {
-public:
-    char unknown616[0x7C8 - 616];
-    CRecentPlayerAttacks m_RecentAttacks; // 0x7C8
-};
+static inline CRecentPlayerAttacks& RecentAttacksOf(CPlayerObject* player) { return *reinterpret_cast<CRecentPlayerAttacks*>(player->m_recentAttacks); }
 
 struct CDebugFlags {
     int On;
@@ -174,16 +151,16 @@ static inline CCreature* CreatureCast(CActor* actor) {
 void CPlayerAttack::ApplyPlayerAttack(const vector3& position, CPlayerObject& playerRef, int index) const {
     CPlayerObject* player = &playerRef;
     CLevel* level = player->m_level;
-    float radius = m_Radius != 0.0f ? m_Radius : 0.5f;
+    float radius = m_radius != 0.0f ? m_radius : 0.5f;
     CBox box;
     CQuickVector actors;
     actors.m_pBegin = actors.m_Data;
     actors.m_pEnd = actors.m_Data;
     actors.m_pCapacity = actors.m_Data + 300;
-    CRecentAttack* recent = index >= 0 ? Find__20CRecentPlayerAttacksCFi(&player->m_RecentAttacks, index) : 0;
+    CRecentAttack* recent = index >= 0 ? Find__20CRecentPlayerAttacksCFi(&RecentAttacksOf(player), index) : 0;
 
-    if (m_UsePoint) {
-        vector3 point = player->WorldPosition(m_Point);
+    if (m_usesPoint) {
+        vector3 point = player->WorldPosition(m_point);
         box.SetSphere(point, radius);
         if (IsDebugOn()) {
             xcolor color(255, 255, 255, 255);
@@ -205,7 +182,7 @@ void CPlayerAttack::ApplyPlayerAttack(const vector3& position, CPlayerObject& pl
             int part = actor->ClosestPartWhichIntersectsSphere(hit, point, radius, 0x40);
             if (part < 0)
                 continue;
-            if (HasRecentVictim__20CRecentPlayerAttacksP6CActor(&player->m_RecentAttacks, actor))
+            if (HasRecentVictim__20CRecentPlayerAttacksP6CActor(&RecentAttacksOf(player), actor))
                 continue;
             if (IsDebugOn()) {
                 xcolor color(255, 255, 255, 255);
@@ -213,8 +190,8 @@ void CPlayerAttack::ApplyPlayerAttack(const vector3& position, CPlayerObject& pl
             ApplyPlayerAttack(*actor, hit, part, *player);
         }
 
-        if (m_ObstacleRadius > 0.0f) {
-            CRecentAttack* last = FindLastObstacleCheck__20CRecentPlayerAttacksCFv(&player->m_RecentAttacks);
+        if (m_obstacleRadius > 0.0f) {
+            CRecentAttack* last = FindLastObstacleCheck__20CRecentPlayerAttacksCFv(&RecentAttacksOf(player));
             if (level->m_worldActor)
                 actors.push_back(level->m_worldActor);
             vector3 start = !last ? player->m_position : last->m_Position;
@@ -237,14 +214,14 @@ void CPlayerAttack::ApplyPlayerAttack(const vector3& position, CPlayerObject& pl
                 CCollision collision;
                 unsigned char flags = NonCollidingFaceFlags__15CollisionOctreev();
                 SetNonCollidingFaceFlags__15CollisionOctreeUc(flags | 0x20);
-                blocked = actor->FindClosestBlockingCollisionFromSphere(collision, start, delta, m_ObstacleRadius);
+                blocked = actor->FindClosestBlockingCollisionFromSphere(collision, start, delta, m_obstacleRadius);
                 SetNonCollidingFaceFlags__15CollisionOctreeUc(flags);
                 if (blocked) {
                     if (IsDebugOn()) {
                         xcolor color(255, 255, 255, 255);
                     }
                     BouncePlayerBack(*player, player->WorldPosition(vector3(0.0f, 0.0f, -1.0f)));
-                    HitEvent event(m_Id, 0, 0, 1);
+                    HitEvent event(m_type, 0, 0, 1);
                     const CCollision* previous = level->m_collision;
                     level->m_collision = &collision;
                     player->HandleCause(47, actor, &event);
@@ -252,8 +229,8 @@ void CPlayerAttack::ApplyPlayerAttack(const vector3& position, CPlayerObject& pl
                 }
             }
         }
-        if (m_Time > 0.0f)
-            Add__20CRecentPlayerAttacksFP13CPlayerObjectPC13CPlayerAttackiRC7vector3RC7vector3(&player->m_RecentAttacks, player, this, -1, m_Point, point);
+        if (m_time > 0.0f)
+            Add__20CRecentPlayerAttacksFP13CPlayerObjectPC13CPlayerAttackiRC7vector3RC7vector3(&RecentAttacksOf(player), player, this, -1, m_point, point);
     } else if (!recent) {
         if (IsDebugOn()) {
             xcolor color(255, 255, 255, 255);
@@ -282,7 +259,7 @@ void CPlayerAttack::ApplyPlayerAttack(const vector3& position, CPlayerObject& pl
             ApplyPlayerAttack(*actor, hit, part, *player);
         }
         if (index >= 0)
-            Add__20CRecentPlayerAttacksFP13CPlayerObjectPC13CPlayerAttackiRC7vector3RC7vector3(&player->m_RecentAttacks, player, this, index, player->LocalPosition(position), position);
+            Add__20CRecentPlayerAttacksFP13CPlayerObjectPC13CPlayerAttackiRC7vector3RC7vector3(&RecentAttacksOf(player), player, this, index, player->LocalPosition(position), position);
     } else {
         vector3 start = recent->m_Position;
         vector3 delta = position - start;
@@ -310,7 +287,7 @@ void CPlayerAttack::ApplyPlayerAttack(const vector3& position, CPlayerObject& pl
                 ApplyPlayerAttack(*actor, collision.m_touchPoint, collision.m_targetPart, *player);
             }
         }
-        if (m_ObstacleRadius > 0.0f) {
+        if (m_obstacleRadius > 0.0f) {
             if (IsDebugOn()) {
                 xcolor color(255, 255, 255, 255);
             }
@@ -323,7 +300,7 @@ void CPlayerAttack::ApplyPlayerAttack(const vector3& position, CPlayerObject& pl
                     continue;
                 if (actor == player)
                     continue;
-                if (actor->FindClosestBlockingCollisionFromSphere(collision, start, delta, m_ObstacleRadius)) {
+                if (actor->FindClosestBlockingCollisionFromSphere(collision, start, delta, m_obstacleRadius)) {
                     blocked = 1;
                     BouncePlayerBack(*player, player->WorldPosition(vector3(0.0f, 0.0f, -1.0f)));
                 }

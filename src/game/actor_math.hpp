@@ -15,6 +15,10 @@ struct vector3 {
         y = newY;
         z = newZ;
     }
+    vector3 operator+(const vector3& v) const { return vector3(x + v.x, y + v.y, z + v.z); }
+    int operator==(const vector3& v) const { return x == v.x && y == v.y && z == v.z; }
+    int operator!=(const vector3& v) const { return !(*this == v); }
+    vector3 operator-() const { return vector3(-x, -y, -z); }
     vector3 operator-(const vector3& v) const { return vector3(x - v.x, y - v.y, z - v.z); }
     vector3 operator*(float s) const { return vector3(x * s, y * s, z * s); }
     vector3& operator+=(const vector3& v) {
@@ -55,6 +59,10 @@ struct radian3 {
 
 struct quaternion {
     float x, y, z, w;
+
+    quaternion() {}
+    quaternion(const radian3& angles) : x(0.0f), y(0.0f), z(0.0f), w(1.0f) { SetAngles(angles); }
+    void SetAngles(const radian3& angles) __asm__("__ct__10quaternionFRC7radian3");  // the constructor of the PS2 build
 };
 
 struct matrix4 {

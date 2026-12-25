@@ -8,7 +8,7 @@ from dashboard_history import compact  # noqa: E402
 
 OLD = {"time": "2026-12-19 06:46 UTC", "matching_units": 1, "total_units": 4, "matched_bytes": 30, "total_bytes": 100,
        "functions_matched": 3, "functions_total": 9, "spans": {"1": [10, 40], "2": [5, 20]}}
-NEW = dict(OLD, time="2026-12-25 17:02 UTC", functions_named=5, functions_nameable=12)
+NEW = dict(OLD, time="2026-12-25 17:02 UTC", functions_named=5, functions_nameable=12, data=[7, 20])
 
 
 class DashboardHistoryTests(unittest.TestCase):
@@ -21,6 +21,8 @@ class DashboardHistoryTests(unittest.TestCase):
     def test_old_snapshots_have_no_names(self):
         self.assertIsNone(compact([OLD])[0]["n"])
         self.assertEqual(compact([NEW])[0]["n"], [5, 12])
+        self.assertIsNone(compact([OLD])[0]["d"])
+        self.assertEqual(compact([NEW])[0]["d"], [7, 20])
 
     def test_incomplete_lines_are_skipped(self):
         self.assertEqual(compact([{"time": "2026-12-19 06:46 UTC"}]), [])

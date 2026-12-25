@@ -1,11 +1,7 @@
-class CPlayerObject {
-public:
-    char pad[0xd80];
-    int m_firstPersonOff;
 
-    void FirstPersonOff();
-};
+
+#include "game/player.hpp"
 
 void CPlayerObject::FirstPersonOff() {
-    m_firstPersonOff = 1;
+    m_firstPersonIsOff = 1;
 }

@@ -21,7 +21,7 @@ void CAttachment::Render() {
     matrix4 place;
     CActor* owner = DrivingMachinePart();
     if (owner) {
-        CPlacedConnection* connection = static_cast<CPlacedConnection*>(owner->FindMachineConnection(this));
+        CMachineConnection* connection = owner->FindMachineConnection(this);
         if (connection && connection->m_bone >= 0 && connection->m_hotPoint >= 0) {
             GetHotPoint__6CActorCFiR7matrix4(owner, connection->m_hotPoint, place);
             SetObjectToWorld__6CActorFRC7matrix4(this, place);

@@ -1089,7 +1089,7 @@ extern "C" const CActor::dynamic_cast_info_type* fn_801E6C38() {
 void CWings::Render() {
     CActor* owner = DrivingMachinePart();
     if (owner) {
-        CPlacedConnection* connection = static_cast<CPlacedConnection*>(owner->FindMachineConnection(this));
+        CMachineConnection* connection = owner->FindMachineConnection(this);
         if (connection && connection->m_bone >= 0 && connection->m_hotPoint >= 0) {
             matrix4 place;
             GetHotPoint__6CActorCFiR7matrix4(owner, connection->m_hotPoint, place);

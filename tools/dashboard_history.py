@@ -8,7 +8,7 @@ def compact(history):
     """Small rows for the page: time, units, code bytes, functions, named functions, areas.
 
     The code outside the ten areas is not stored in a snapshot. It is the total minus the areas.
-    Old snapshots have no names (None) because names were first counted on 2026-12-25.
+    Old snapshots have no names and no data (None): both were first counted on 2026-12-25.
     """
     rows = []
     for entry in history:
@@ -23,16 +23,17 @@ def compact(history):
                      "b": [entry["matched_bytes"], entry["total_bytes"]],
                      "f": [entry.get("functions_matched"), entry.get("functions_total")],
                      "n": [entry["functions_named"], entry["functions_nameable"]] if entry.get("functions_nameable") else None,
+                     "d": entry.get("data"),
                      "s": spans})
     rows.sort(key=lambda row: row["t"])
     return rows
 
 
 SECTION = """<section id="history"><div class="section-heading"><h2>History</h2><span class="eyebrow" id="h-range"></span></div>
-<p class="section-copy">Move the slider to see the project as it was at any earlier snapshot. A snapshot is added each time the dashboard is generated. Names are counted since 25 December 2026.</p>
+<p class="section-copy">Move the slider to see the project as it was at any earlier snapshot. A snapshot is added each time the dashboard is generated. Names and data are counted since 25 December 2026.</p>
 <div class="panel history-panel"><div class="history-days" id="h-days" role="group" aria-label="Jump to the end of a day"></div>
 <svg id="h-chart" viewBox="0 0 1000 200" role="img" aria-label="Progress over time"></svg>
-<div class="status-legend"><span><i class="dot" style="background:#4b83df"></i>Code matched</span><span><i class="dot" style="background:#43856f"></i>Functions exact</span><span><i class="dot" style="background:#d49b37"></i>Functions with a name</span></div>
+<div class="status-legend"><span><i class="dot" style="background:#4b83df"></i>Code matched</span><span><i class="dot" style="background:#43856f"></i>Functions exact</span><span><i class="dot" style="background:#d49b37"></i>Functions with a name</span><span><i class="dot" style="background:#b05fc0"></i>Data in the source</span></div>
 <div class="history-controls"><button type="button" id="h-play">Play</button><button type="button" id="h-back" aria-label="Previous snapshot">‹</button><input type="range" id="h-slider" min="0" value="0" step="1" aria-label="Snapshot"><button type="button" id="h-forward" aria-label="Next snapshot">›</button></div>
 <div class="history-now"><strong id="h-date" aria-live="polite"></strong><label>Compare with <select id="h-compare"></select></label></div></div>
 <div class="history-grid"><div class="panel table-wrap"><table class="history-table"><thead><tr><th>Measure</th><th class="num" id="h-left"></th><th class="num" id="h-right"></th><th class="num">Change</th></tr></thead><tbody id="h-rows"></tbody></table></div>
@@ -58,7 +59,7 @@ $('h-range').textContent=H.length.toLocaleString()+' snapshots since '+short.for
 const X=d=>45+(+d-T0)/(T1-T0)*940,Y=v=>175-v/100*160;let svg='';
 [0,25,50,75,100].forEach(v=>{svg+='<line class="grid" x1="45" x2="985" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text x="38" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'%</text>'});
 days.forEach((d,k)=>{const x=X(when[k?days[k-1].i+1:0]);if(k===0||x-X(when[days[k-1].i])>=0)if(days.length<16||k%Math.ceil(days.length/12)===0)svg+='<text x="'+x.toFixed(1)+'" y="195"'+(x>930?' text-anchor="end"':'')+'>'+d.label+'</text>'});
-[['b','#4b83df'],['f','#43856f'],['n','#d49b37']].forEach(([key,color])=>{const p=H.map((r,i)=>pct(r[key])==null?null:X(when[i]).toFixed(1)+','+Y(pct(r[key])).toFixed(1)).filter(Boolean);
+[['b','#4b83df'],['f','#43856f'],['n','#d49b37'],['d','#b05fc0']].forEach(([key,color])=>{const p=H.map((r,i)=>pct(r[key])==null?null:X(when[i]).toFixed(1)+','+Y(pct(r[key])).toFixed(1)).filter(Boolean);
  svg+=p.length>1?'<polyline fill="none" stroke="'+color+'" stroke-width="2.5" stroke-linejoin="round" points="'+p.join(' ')+'"/>':'';});
 chart.innerHTML=svg+'<line class="cursor" id="h-cursor" y1="15" y2="175"/>';const cursor=$('h-cursor');
 chart.addEventListener('click',e=>{const r=chart.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*1000,t=T0+(x-45)/940*(T1-T0);let best=0;when.forEach((d,i)=>{if(Math.abs(+d-t)<Math.abs(+when[best]-t))best=i});stop();go(best)});
@@ -66,7 +67,7 @@ chart.addEventListener('click',e=>{const r=chart.getBoundingClientRect(),x=(e.cl
 slider.max=last;compare.append(...[{label:'Latest',i:last}].concat(days.slice(0,-1).reverse().map(d=>({label:'End of '+d.label,i:d.i})),[{label:'First snapshot',i:0}]).map(o=>{const e=document.createElement('option');e.value=o.i;e.textContent=o.label;return e}));
 const chips=days.map(d=>{const b=document.createElement('button');b.type='button';b.textContent=d.label;b.addEventListener('click',()=>{stop();go(d.i)});$('h-days').appendChild(b);return b});
 const sections=[...document.querySelectorAll('#h-map .map-section')].map(g=>{const r=g.querySelectorAll('rect');return{n:g.dataset.key==='other'?0:+g.dataset.key.slice(4),fill:r[1],y:+r[0].getAttribute('y'),h:+r[0].getAttribute('height'),label:g.querySelector('.map-pct-label')}});
-const measures=[['Code matched','b',' B'],['Functions exact','f',''],['Complete units','u',''],['Functions with a name','n','']];
+const measures=[['Code matched','b',' B'],['Functions exact','f',''],['Complete units','u',''],['Functions with a name','n',''],['Data in the source','d',' B']];
 function cell(tr,main,note,cls){const td=document.createElement('td');td.className=cls||'num';td.append(main);if(note){const s=document.createElement('small');s.textContent=note;td.append(s)}tr.append(td)}
 function change(a,b){const d=b-a;return Math.abs(d)<.005?'0.00':(d>0?'+':'−')+Math.abs(d).toFixed(2)}
 let at=last,timer=null;

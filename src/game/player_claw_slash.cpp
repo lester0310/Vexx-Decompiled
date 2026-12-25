@@ -1,187 +1,213 @@
-// AttemptToHandleActionButtonPress__13CPlayerObjectFv (0x80180660): what the action button does in each state of the player.
+// 0x80180660->AttemptToHandleActionButtonPress(): what the action button does in each state of the player.
 // PS2 name suggestion (high): CPlayerObject::AttemptToHandleActionButtonPress. The unit name is historical.
 
-#include "game/player_types.hpp"
+#include "game/player.hpp"
 
-
-struct CGame;
+// The method table of CMiniGameReferee goes on after the one of CActor.
+class CMiniGameReferee : public CActor {
+public:
+    virtual void Slot98();
+    virtual void Slot99();
+    virtual void PlayerTouched(CActor* player, CActor* other);  // 100. INFERRED: the name
+    virtual int HandleActionButton(CPlayerObject* player);      // 101. INFERRED: the name
+};
 
 extern "C" {
-extern CGame* _g_JinxedGame;
+void x_sincos__FfRfRf(float, float&, float&);
+float x_sqrt__Ff(float);
+}
 
+struct CGame;
+extern "C" {
+extern CGame* _g_JinxedGame;
 int FollowBehavior__13CJinxedCameraCFv(const CLevel*);
 int VexxPowerIsOn__11CJinxedGameCFv(CGame*);
-void LaunchFireBall__17CVexxFireBallModeFv(void*);
-int PickUpNearbyCarryableActor__13CPlayerObjectFv(CPlayerObject*);
-int ActivateNearbyInteractiveActor__13CPlayerObjectFv(CPlayerObject*);
-void fn_8017F78C(CPlayerObject*);
-void GrabPole__13CPlayerObjectFP6CActor(CPlayerObject*, CActor*);
-CActor* __rf__17safe_ptrCFv(const safe_ptr*);
-CActor* __cl__Ct8safe_ptr1Z6CActor(const safe_ptr*);
-float fn_800D5650(CActor*, CActor*);
-vector3 WorldDirection__6CActorCFRC7vector3(const CActor*, const vector3&);
-void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
+CActor* __rf__17safe_ptrCFv(const ActorRef*);
 }
 
-static inline float Square(float x) { return x * x; }
-static inline float Abs(float x) { return x < 0.0f ? -x : x; }
-
-static inline int AnimationId(const CPlayerObject* self) {
-    bool none = self->animation == 0;
-    return none ? 0 : self->animation->id;
-}
-static inline float AnimationPhase(const CPlayerObject* self) {
-    bool none = self->animation == 0;
-    return !none ? self->animation->phase : 0.0f;
-}
-
-static inline bool IsDead(const CActor* actor) {
-    CHealth* health = actor->health;
-    return !health || health->amount <= 0.0f;
-}
-
-static inline bool HasLivingTarget(const CPlayerObject* self) {
-    bool result = false;
-    if (self->field1380 && self->target.IsSet() && !IsDead(__rf__17safe_ptrCFv(&self->target)) &&
-        !(FollowBehavior__13CJinxedCameraCFv(self->level) & 16))
-        result = true;
-    return result;
+static inline void ClawAttack(CPlayerObject* self) {
+    int state = VexxPowerIsOn__11CJinxedGameCFv(_g_JinxedGame) ? 211 : 91;
+    self->SetMode(state);
 }
 
 static inline CSwing* FreeSwing(CPlayerObject* self) {
     CSwing* free = 0;
     for (int i = 0; i < 5; i++) {
-        if (!self->swings[i].used) {
-            free = &self->swings[i];
+        if (!self->m_swings[i].m_isUsed) {
+            free = &self->m_swings[i];
             break;
         }
     }
     return free;
 }
 
+static inline void Start(CSwing* part) { part->unknown4.x = part->unknown4.y = part->unknown4.z = 0.0f; part->m_isUsed = 1; }
+
 static inline void AddSwing(CPlayerObject* self) {
     CSwing* swing = FreeSwing(self);
     if (swing) {
-        swing->Start();
-        self->swingTime = 0.0f;
+        Start(swing);
+        self->m_swingTime = 0.0f;
     }
 }
 
-static inline void ClawAttack(CPlayerObject* self) {
-    int state = VexxPowerIsOn__11CJinxedGameCFv(_g_JinxedGame) ? 211 : 91;
-    self->SetState(state);
+static inline bool IsDead(const CActor* actor) {
+    CActorHealth* health = actor->m_health.Get();
+    return !health || health->m_health <= 0.0f;
+}
+
+static inline bool IsSet(const ActorRef* part) { return part->m_target != 0; }
+
+static inline bool HasLivingTarget(const CPlayerObject* self) {
+    bool result = false;
+    if (self->unknown1380 && IsSet(&self->m_target) && !IsDead(__rf__17safe_ptrCFv(&self->m_target)) &&
+        !(FollowBehavior__13CJinxedCameraCFv(self->m_level) & 16))
+        result = true;
+    return result;
+}
+
+static inline float AnimationPhase(const CPlayerObject* self) {
+    bool none = self->m_mode.Get() == 0;
+    return !none ? self->m_mode->m_time : 0.0f;
+}
+
+static inline int AnimationId(const CPlayerObject* self) {
+    bool none = self->m_mode.Get() == 0;
+    return none ? 0 : self->m_mode->m_current;
+}
+
+static inline float Abs(float x) { return x < 0.0f ? -x : x; }
+
+static inline float Square(float x) { return x * x; }
+
+static inline void Clear(vector3& v) { v.x = v.y = v.z = 0.0f; }
+
+static inline void Clear(CSwing* part) { Clear(part->unknown4); part->m_isUsed = 0; part->unknown4.x = 0.0f; }
+
+static inline float DistanceSquared(const vector3& v_, const vector3& v) { return (v - v_).LengthSquared(); }
+
+static inline const vector3& PositionOf(const CActor* actor) { return actor->m_position; }
+
+struct CGame;
+
+extern "C" {
+
+void LaunchFireBall__17CVexxFireBallModeFv(void*);
+void fn_8017F78C(CPlayerObject*);
+CActor* __cl__Ct8safe_ptr1Z6CActor(const ActorRef*);
+float fn_800D5650(CActor*, CActor*);
 }
 
 // Returns 1 when the press started another animation.
-extern "C" int AttemptToHandleActionButtonPress__13CPlayerObjectFv(CPlayerObject* self) {
-    int before = self->animation ? self->animation->id : 0;
+int CPlayerObject::AttemptToHandleActionButtonPress() {
+    int before = m_mode.Get() ? m_mode->m_current : 0;
     int changed = 0;
-    if ((FollowBehavior__13CJinxedCameraCFv(self->level) & 16) && self->level->field940->HandleActionButton(self)) {
+    if ((FollowBehavior__13CJinxedCameraCFv(m_level) & 16) && static_cast<CMiniGameReferee*>(static_cast<CJinxedLevel*>(m_level)->m_referee)->HandleActionButton(this)) {
 
-        int now = self->animation ? self->animation->id : 0;
+        int now = m_mode.Get() ? m_mode->m_current : 0;
         return before == now;
     }
-    switch (AnimationId(self)) {
+    switch (AnimationId(this)) {
         case 1: case 2: case 3: case 4: case 5:
         case 36: case 224: case 230: case 231: case 232: case 233: case 234:
-            if (!PickUpNearbyCarryableActor__13CPlayerObjectFv(self) && !ActivateNearbyInteractiveActor__13CPlayerObjectFv(self) && self->field2220 != 2) {
+            if (!PickUpNearbyCarryableActor() && !ActivateNearbyInteractiveActor() && m_powerup != 2) {
                 if (VexxPowerIsOn__11CJinxedGameCFv(_g_JinxedGame)) {
-                    LaunchFireBall__17CVexxFireBallModeFv(self->recentAttacks);
-                    self->SetState(210);
+                    LaunchFireBall__17CVexxFireBallModeFv(m_gauntlets);
+                    SetMode(210);
                 } else {
-                    self->SetState(57);
+                    SetMode(57);
                 }
             }
             break;
         case 57:
-            if (AnimationPhase(self) > self->field840) {
-                self->SetState(58);
-            } else if (HasLivingTarget(self) && self->target.IsSet()) {
+            if (AnimationPhase(this) > m_parameters.fSlash1NoCancelTime) {
+                SetMode(58);
+            } else if (HasLivingTarget(this) && IsSet(&m_target)) {
                 static const float rangeSquared = Square(1.75f);
-                if (__cl__Ct8safe_ptr1Z6CActor(&self->target)->Position().DistanceSquared(self->Position()) < rangeSquared) {
-                    float angle = Abs(fn_800D5650(self, __cl__Ct8safe_ptr1Z6CActor(&self->target)));
-                    if (angle < 1.3089969f) self->SetState(220);
+                if (DistanceSquared(PositionOf(__cl__Ct8safe_ptr1Z6CActor(&m_target)), PositionOf(this)) < rangeSquared) {
+                    float angle = Abs(fn_800D5650(*__cl__Ct8safe_ptr1Z6CActor(&m_target)));
+                    if (angle < 1.3089969f) SetMode(220);
                 }
             }
             break;
         case 58:
-            if (AnimationPhase(self) > self->field844) {
-                if (AnimationPhase(self) < self->field852) self->SetState(59);
-                else self->SetState(212);
+            if (AnimationPhase(this) > m_parameters.fSlash2NoCancelTime) {
+                if (AnimationPhase(this) < m_parameters.fSlash2ToRegularSlash3Window) SetMode(59);
+                else SetMode(212);
             }
             break;
         case 59:
-            if (AnimationPhase(self) > self->field848) self->SetState(57);
+            if (AnimationPhase(this) > m_parameters.fSlash3NoCancelTime) SetMode(57);
             break;
         case 213:
-            if (AnimationPhase(self) > self->field856) self->SetState(61);
+            if (AnimationPhase(this) > m_parameters.fSlash3AltNoCancelTime) SetMode(61);
             break;
         case 60:
-            if (AnimationPhase(self) > self->field856) self->SetState(62);
+            if (AnimationPhase(this) > m_parameters.fSlash3AltNoCancelTime) SetMode(62);
             break;
         case 8: case 9:
-            self->SetState(12);
+            SetMode(12);
             break;
         case 10: case 11:
-            self->SetState(13);
+            SetMode(13);
             break;
         case 28: case 29: case 30: case 33: case 34: case 35:
         case 48: case 70: case 83: case 84: case 100: {
             int state = 0;
-            if (self->field14336 > 0.0f) break;
-            if (self->field644 >= self->field792) {
+            if (unknown14336 > 0.0f) break;
+            if (unknown644 >= m_parameters.fMinTimeBeforeSwanDiveAllowed) {
                 state = 92;
-            } else if (self->hasClaws && self->field2220 != 2) {
+            } else if (unknown2836 && m_powerup != 2) {
                 if (VexxPowerIsOn__11CJinxedGameCFv(_g_JinxedGame)) {
-                    LaunchFireBall__17CVexxFireBallModeFv(self->recentAttacks);
+                    LaunchFireBall__17CVexxFireBallModeFv(m_gauntlets);
                     state = 211;
                 } else {
                     state = 91;
                 }
             }
-            if (state) self->SetState(state);
+            if (state) SetMode(state);
             break;
         }
         case 72:
-            if (AnimationPhase(self) > 0.6f) self->SetState(91);
+            if (AnimationPhase(this) > 0.6f) SetMode(91);
             break;
         case 85:
-            if (self->hasClaws && AnimationPhase(self) > 0.15f) {
+            if (unknown2836 && AnimationPhase(this) > 0.15f) {
                 // INFERRED, approved exception (see AGENTS.md): nothing reads this value, and a port can drop it. Retail shows a second
                 // read of the animation here that left no instructions, but not what it was for.
-                float phase = AnimationPhase(self);
-                ClawAttack(self);
+                float phase = AnimationPhase(this);
+                ClawAttack(this);
             }
             break;
         case 92:
-            if (self->hasClaws) ClawAttack(self);
+            if (unknown2836) ClawAttack(this);
             break;
         case 25:
-            if (self->field2220 != 2) self->SetState(191);
+            if (m_powerup != 2) SetMode(191);
             break;
         case 38: case 39: case 40:
-            if (AnimationPhase(self) > 0.75f) fn_8017F78C(self);
+            if (AnimationPhase(this) > 0.75f) fn_8017F78C(this);
             break;
         case 64:
-            if (self->swingTime > 0.6f) AddSwing(self);
+            if (m_swingTime > 0.6f) AddSwing(this);
             break;
         case 63:
-            if (self->swingTime > 0.6f) {
-                CSwing* swing = FreeSwing(self);
+            if (m_swingTime > 0.6f) {
+                CSwing* swing = FreeSwing(this);
                 if (swing) {
-                    swing->Start();
-                    self->swingTime = 0.0f;
+                    Start(swing);
+                    m_swingTime = 0.0f;
                     changed = 1;
-                    self->SetState(64);
+                    SetMode(64);
                 }
             }
             break;
         case 80:
-            SetPosition__6CActorFRC7vector3(self, self->Position() + WorldDirection__6CActorCFRC7vector3(self, vector3(0.0f, -1.75f, 0.25f)));
-            GrabPole__13CPlayerObjectFP6CActor(self, self->field2704);
+            SetPosition(PositionOf(this) + WorldDirection(vector3(0.0f, -1.75f, 0.25f)));
+            GrabPole(m_pole);
             break;
     }
-    int now = self->animation ? self->animation->id : 0;
+    int now = m_mode.Get() ? m_mode->m_current : 0;
     if (now != before) changed = 1;
     return changed;
 }

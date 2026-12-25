@@ -2,146 +2,66 @@
 // Address: 0x8017D67C - 0x8017D990 (size 0x314)
 // Symbol: ShouldDoWallKnockback__13CPlayerObjectCFRC10CCollisionRC6CActor
 
-struct vector3 {
-    float X, Y, Z;
-};
-
-struct CPoly {
-    char m_Header[25];
-    unsigned char m_Flags; // 0x19
-    int HasFlag(int m) const { return (m_Flags & m); }
-};
-
-class CCollision {
-public:
-    CPoly* m_Poly;         // 0x00
-    char m_Body[32];
-    vector3 m_Normal;      // 0x24
-};
-
-struct CPhysics {
-    char m_Header[28];
-    vector3 m_Velocity;    // 0x1C
-};
+#include "game/player.hpp"
 
 extern "C" {
-    extern const vector3 m_ZeroVector__6CActor;
     extern const float lbl_8027A708;
     float x_sqrt__Ff(float);
 }
 
-class CActor {
-public:
-    char m_Base0[46];
-    unsigned char m_Active; // 0x2E
-    char m_Base2F[5];
-    unsigned int m_Type;    // 0x34
-    unsigned int m_Flags38; // 0x38
-    int m_Field3C;
-    unsigned int m_Flags40; // 0x40
-    unsigned int m_Flags44; // 0x44
-    char m_Base48[164 - 72];
-    void* m_PtrA4;          // 0xA4
-    char m_BaseA8[276 - 168];
-    CPhysics* m_Physics;    // 0x114
-    char m_Base118[540 - 280];
-    unsigned int m_Mask21C; // 0x21C
-    unsigned int m_Mask220; // 0x220
-    unsigned int m_Mask224; // 0x224
-    char m_Base228[608 - 552];
+static inline bool IsLocked(const CPlayerObject* player) { return player->m_carried != 0; }
 
-    bool HasFlag40(unsigned int m) const { return (m_Flags40 & m) != 0; }
-    bool HasFlag44(unsigned int m) const { return (m_Flags44 & m) != 0; }
-    bool HasPtrA4() const { return m_PtrA4 != 0; }
-    bool IsCollidable() const { return HasFlag40(0x80) && m_Active != 0 && HasPtrA4(); }
-    bool MatchesMask(unsigned int m) const { return (m_Type & m) != 0; }
-    bool HasIgnoreMask(unsigned int m) const { return (m & (m_Mask220 | m_Mask224)) != 0; }
-    bool HasType(unsigned int m) const { return (m_Type & m) != 0; }
-    bool HasFlag38(unsigned int m) const { return (m_Flags38 & m) != 0; }
+static inline bool HasFlag40(const CActor* actor, unsigned int m) { return (actor->m_settings & m) != 0; }
 
-    const vector3& GetVelocity() const {
-        return m_Physics ? m_Physics->m_Velocity : m_ZeroVector__6CActor;
-    }
+static inline bool HasFlag44(const CActor* actor, unsigned int m) { return (actor->m_privateSettings & m) != 0; }
 
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
-    virtual void v18();
-    virtual void v19();
-    virtual void v20();
-    virtual void v21();
-    virtual void v22();
-    virtual void v23();
-    virtual void v24();
-    virtual void v25();
-    virtual void v26();
-    virtual void v27();
-    virtual void v28();
-    virtual void v29();
-    virtual int CanInteractWith(CActor* other); // vtable +0xF0
-};
+static inline bool HasPtrA4(const CActor* actor) { return actor->m_collision.Get() != 0; }
 
-class CPlayerObject : public CActor {
-public:
-    char m_Body264[1088 - 612];
-    float m_WallAngleDeg;   // 0x440
-    float m_MinWallSpeed;   // 0x444
-    char m_Body448[2464 - 1096];
-    unsigned int m_Counter; // 0x9A0
-    char m_Body9A4[3376 - 2468];
-    int m_Locked;           // 0xD30
+static inline bool IsCollidable(const CActor* actor) { return HasFlag40(actor, 0x80) && actor->m_isActive != 0 && HasPtrA4(actor); }
 
-    bool IsLocked() const { return m_Locked != 0; }
-};
+static inline bool MatchesMask(const CActor* actor, unsigned int m) { return (actor->m_kinds & m) != 0; }
 
-extern "C" {
-    int PlayerFacingWall__13CPlayerObjectCFRC7vector3RCf(CPlayerObject* player, const vector3* normal, const float* maxAngle);
-    int WallInFrontOfPlayer__13CPlayerObjectCFRC10CCollision(const CPlayerObject* self, const CCollision* col);
+static inline bool HasIgnoreMask(const CActor* actor, unsigned int m) { return (m & (actor->m_ignores | actor->m_alsoIgnores)) != 0; }
+
+static inline bool HasType(const CActor* actor, unsigned int m) { return (actor->m_kinds & m) != 0; }
+
+static inline bool HasFlag38(const CActor* actor, unsigned int m) { return (actor->unknown56 & m) != 0; }
+
+static inline const vector3& GetVelocity(const CActor* actor) {
+    return actor->m_physics ? actor->m_physics->m_velocity : CActor::m_ZeroVector;
 }
 
-extern "C" int ShouldDoWallKnockback__13CPlayerObjectCFRC10CCollisionRC6CActor(CPlayerObject* self, const CCollision* col, CActor* other) {
+static inline int HasFlag(const CCollisionFace* part, int m) { return (part->m_flags & m); }
+
+int CPlayerObject::ShouldDoWallKnockback(const CCollision& col, const CActor& other) const {
     int ret = 0;
     int polyOk = 1;
-    if (col->m_Poly != 0) {
-        polyOk = !col->m_Poly->HasFlag(0x20);
+    if (col.m_face != 0) {
+        polyOk = !HasFlag(col.m_face, 0x20);
     }
 
     int success = 0;
     if (polyOk) {
-        float angleLimit = self->m_WallAngleDeg * lbl_8027A708;
-        if (PlayerFacingWall__13CPlayerObjectCFRC7vector3RCf(self, &col->m_Normal, &angleLimit)) {
-            const vector3& vel = self->GetVelocity();
-            float speed = x_sqrt__Ff(vel.X * vel.X + vel.Y * vel.Y + vel.Z * vel.Z);
-            if (speed >= self->m_MinWallSpeed && self->m_Counter > 10) {
+        float angleLimit = m_parameters.fWallFacingAngle * lbl_8027A708;
+        if (PlayerFacingWall(col.m_normal, angleLimit)) {
+            const vector3& vel = GetVelocity(this);
+            float speed = x_sqrt__Ff(vel.x * vel.x + vel.y * vel.y + vel.z * vel.z);
+            if (speed >= m_parameters.fMinVelocity && unknown2464 > 10) {
                 int canInteract = 0;
-                if (other->IsCollidable()
-                    && self->IsCollidable()
-                    && self->MatchesMask(other->m_Mask21C)
-                    && !self->HasIgnoreMask(other->m_Type)
-                    && !other->HasIgnoreMask(self->m_Type)
-                    && (!other->HasFlag44(2) || other->CanInteractWith(self))
-                    && (!self->HasFlag44(2) || self->CanInteractWith(other))) {
+                if (IsCollidable(&other)
+                    && IsCollidable(this)
+                    && MatchesMask(this, other.m_collidesWith)
+                    && !HasIgnoreMask(this, other.m_kinds)
+                    && !HasIgnoreMask(&other, m_kinds)
+                    && (!HasFlag44(&other, 2) || other.ShouldCollideWith(*this))
+                    && (!HasFlag44(this, 2) || ShouldCollideWith(other))) {
                     canInteract = 1;
                 }
                 if (canInteract) {
-                    if (!self->IsLocked()) {
-                        if (other->HasType(2) || other->HasType(0x100)) {
-                            if (!other->HasFlag38(4)) {
-                                if (WallInFrontOfPlayer__13CPlayerObjectCFRC10CCollision(self, col)) {
+                    if (!IsLocked(this)) {
+                        if (HasType(&other, 2) || HasType(&other, 0x100)) {
+                            if (!HasFlag38(&other, 4)) {
+                                if (WallInFrontOfPlayer(col)) {
                                     success = 1;
                                 }
                             }

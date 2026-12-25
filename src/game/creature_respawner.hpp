@@ -205,14 +205,6 @@ public:
     virtual void Render();
 };
 
-// The place of one actor on another. INFERRED: the name.
-class CPlacedConnection : public CMachineConnection {
-public:
-    char unknown220[12];
-    int m_hotPoint;  // 232
-    int m_bone;      // 236
-};
-
 // The part of a camera that knows what it sees. INFERRED: the names.
 struct CameraView { int unknown0[60]; };
 class CViewingActor : public CActor {

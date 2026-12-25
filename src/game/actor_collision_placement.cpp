@@ -129,8 +129,8 @@ fcolor3 CActor::Color() const {
 }
 void CActor::SetColor(const fcolor3&) {}
 
-const vector3* CActor::Bounds() const {
-    const vector3* result = 0;
-    if (m_typeInfo) result = m_typeInfo->m_bounds;
+const CBounds* CActor::Bounds() const {
+    const CBounds* result = 0;
+    if (m_typeInfo) result = &m_typeInfo->m_bounds;
     return result;
 }

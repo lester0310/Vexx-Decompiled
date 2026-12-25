@@ -1,9 +1,6 @@
-class CActor;
+#include "game/player.hpp"
 
-struct CPlayerObject {
-    char pad[0xa5c];
-    unsigned int field_a5c;
-};
+class CActor;
 
 extern "C" {
 extern void* _g_JinxedGame;
@@ -25,7 +22,7 @@ void Apply__24CVexxConstraintLinkEventCFP6CActorP6CActorP6CActor(EventData* self
         (CPlayerObject*)Player__11CJinxedGameCFv(_g_JinxedGame);
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_80276780);
     if (player) {
-        unsigned int cur = player->field_a5c;
+        unsigned int cur = player->m_allowedActions;
         if (self->field_2c & 1) {
             cur = ~(self->field_30 >> 1) & 0x7fffffff;
         } else if (self->field_30 & 1) {
@@ -33,7 +30,7 @@ void Apply__24CVexxConstraintLinkEventCFP6CActorP6CActorP6CActor(EventData* self
         } else {
             cur = (cur | (self->field_2c >> 1)) & ~(self->field_30 >> 1);
         }
-        player->field_a5c = cur;
+        player->m_allowedActions = cur;
     }
 }
 }

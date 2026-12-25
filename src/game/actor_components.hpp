@@ -7,6 +7,7 @@
 #include "game/actor_math.hpp"
 
 class CActor;
+class CBounceBehaviour;
 class CEmit;
 
 class CGameClassAllocator {
@@ -43,9 +44,8 @@ public:
     CActor* Get() const __asm__("__opP6CActor__Ct8safe_ptr1Z6CActor");
     CActor* operator()() const __asm__("__cl__Ct8safe_ptr1Z6CActor");
 
-private:
     void* m_links[2];
-    void* m_target;
+    void* m_target;  // 8
 };
 
 // The storage of an x_std::vector
@@ -75,7 +75,8 @@ class CCollisionPart {
 public:
     char unknown0[32];
     unsigned char m_kind;     // 32: 4 for a part that comes from the geometry
-    char unknown33[16];
+    char unknown33[15];
+    unsigned char m_isActive; // 48
     unsigned char m_isSolid;  // 49
 };
 class CCollisionGeometry : public CGameClassAllocator {
@@ -112,22 +113,31 @@ public:
     void SetAnimationMultiplier(float multiplier) __asm__("SetAnimationMultiplier__9CGeometryFfi");
 
     CMesh* m_mesh;      // 4: the base takes the first word
-    char unknown8[28];
+    int unknown8;
+    int m_number;       // 12: of the geometry in the file
+    void* m_source;     // 16
+    char unknown20[16];
     int m_isLoaded;     // 36: ResourcesAreLoaded returns it
     char unknown40[12];
     // 52: table of virtual functions
 };
 
+struct CBounds {
+    vector3 m_center;
+    vector3 m_size;
+};
 class CActorModeInfo;
 class CActorTypeInfo {
 public:
     char unknown0[20];
     const char* m_geometryName;  // 20: GeometryFileName returns it
     const char* m_className;     // 24: ClassName returns it
-    char unknown28[48];
+    char unknown28[40];
+    void* m_hotPoints;           // 68: CHotPoints
+    int unknown72;
     char unknown76[176 - 76];    // 76: the names of the streamed files (CStreamFileNamesList)
     char unknown176[12];
-    vector3 m_bounds[2];         // 188: Bounds returns it
+    CBounds m_bounds;            // 188: Bounds returns it
     char unknown212[36];
     CLinks* m_links;             // 248: used when the actor has no link of its own for a cause
     const CActorModeInfo* m_modeTable;  // 252: ModeTable returns it
@@ -187,12 +197,26 @@ public:
     float m_hitStunLeft;    // 24
 };
 
+// A face of the geometry that was hit. INFERRED: the name.
+struct CCollisionFace {
+    char unknown0[25];
+    unsigned char m_flags;  // 25
+};
+class CMaterial {
+public:
+    char unknown0[12];
+    int m_flags;                  // 12
+    float m_friction;             // 16: negative when the actor decides
+    char unknown20[16];
+    CBounceBehaviour* m_bouncer;  // 36
+};
 class CCollision {
 public:
     vector3 FaceNormal() const;
     vector3 BouncedMovement() const;
 
-    char unknown0[20];
+    const CCollisionFace* m_face;  // 0
+    char unknown4[16];
     float m_fraction;      // 20: of the movement, before the collision
     vector3 m_touchPoint;  // 24
     vector3 m_normal;      // 36
@@ -200,7 +224,7 @@ public:
     CActor* m_target;      // 52
     vector3 m_start;       // 56
     vector3 m_movement;    // 68
-    void* m_material;      // 80: CMaterial
+    CMaterial* m_material; // 80
     int m_materialTypes;   // 84
     int m_targetVertex;    // 88
     int m_targetEdge;      // 92
@@ -256,7 +280,9 @@ public:
 class CFloatingPhysics : public CGameClassAllocator {
 public:
     CFloatingPhysics();
-    float unknown4[6];
+    float m_area;       // 4: scales the drag of a region
+    float unknown8[4];
+    float m_density;    // 24
 };
 class CTumblingPhysics {
 public:
@@ -396,7 +422,10 @@ public:
     int Update();
 
     char unknown0[208];
-    ActorRef m_actor;  // 208: the other actor
+    ActorRef m_actor;    // 208: the other actor
+    char unknown220[12];
+    int m_hotPoint;      // 232: Render of the player
+    int m_bone;          // 236: below 0 there is no place
 };
 typedef VectorOf<CMachineConnection*> MachineConnections;
 class CActorChannelConnections : public CGameClassAllocator {

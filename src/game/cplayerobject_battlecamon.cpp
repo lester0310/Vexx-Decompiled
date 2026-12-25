@@ -1,11 +1,7 @@
-class CPlayerObject {
-public:
-    char pad[0x890];
-    int m_battleCam;
 
-    void BattleCamOn();
-};
+
+#include "game/player.hpp"
 
 void CPlayerObject::BattleCamOn() {
-    m_battleCam = 1;
+    m_battleCamIsOn = 1;
 }

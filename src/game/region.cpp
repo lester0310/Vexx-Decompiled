@@ -8,22 +8,8 @@ extern "C" {
 void LogWarning__5CGameFPCce(void* game, const char* format, ...);
 CActor* __ct__6CActorFPCcPCcPCc_800BA2D4(CActor*, const char*, const char*, const char*);
 void __dt__6CActorFv(CActor*, int);
-void Setup__6CActorFv(CActor*);
-void End__6CActorFv(CActor*);
-void SetCollision__6CActorFfi(CActor*, float, int);
-void SetCollides__6CActorFi(CActor*, int);
-void SetScale__6CActorFfff(CActor*, float, float, float);
-void SetPath__6CActorFPC5CPath(CActor*, int);
-void SetPathFollower__6CActorFP13CPathFollower(CActor*, int);
-void SetupPath__6CActorFPC5CPath(CActor*, const CPath*);
 void NormalizeToUnitySeparation__9CBasePathFv(CPath*);
-int ParseProperty__6CActorFR15CTextFileParser(CActor*, CTextFileParser*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const CProperty*);
-vector3 LocalPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
-vector3 UnscaledLocalPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
-vector3 XAxisInWorld__6CActorCFv(const CActor*);
-vector3 YAxisInWorld__6CActorCFv(const CActor*);
-vector3 ZAxisInWorld__6CActorCFv(const CActor*);
 const vector3& XAxis__6CLevelFv();
 const vector3& YAxis__6CLevelFv();
 const vector3& ZAxis__6CLevelFv();
@@ -68,7 +54,7 @@ RegionCount lbl_8030A0A0;
 // CRegion::CRegion, only used by the constructors below.
 static inline void ConstructRegion(CRegion* self, const char* name, const char* a, const char* b) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, a, b);
-    self->methods = lbl_802AD9C8;
+    SetMethodTable(self, lbl_802AD9C8);
     __ct__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FRCQ25x_std20allocator_P7CRegion_(&self->negative, RegionAllocator());
     __ct__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FRCQ25x_std20allocator_P7CRegion_(&self->positive, RegionAllocator());
     __ct__Q27CRegion20CRegionSpatialEffectFv(&self->linear);
@@ -95,7 +81,7 @@ inline CRegion* fn_800EB1CC(const char* name, const char* a) { return fn_800EB8F
 
 // CRegion::~CRegion
 inline void __dt__7CRegionFv(CRegion* self, int flags) {
-    self->methods = lbl_802AD9C8;
+    SetMethodTable(self, lbl_802AD9C8);
     lbl_8030A0A0.Decrement();
     __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->positive, 2);
     __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->negative, 2);
@@ -109,13 +95,13 @@ inline void Initialize__7CRegionFv(CRegion* self) {
     self->drag = 0.0f;
     self->appliesTo = 0;
     self->targetsItself = 0;
-    self->rank = 0;
-    self->rankPower = 0.0f;
+    self->nudge = 0;
+    self->nudgePower = 0.0f;
     self->gravityFactor.Set(0.0f, 0.0f, 0.0f);
-    self->addGravity.Clear();
-    self->options = 128;
-    SetCollision__6CActorFfi(self, 0.0f, 0);
-    SetCollides__6CActorFi(self, 0);
+    Clear(self->addGravity);
+    self->m_kinds = 128;
+    self->SetCollision(0.0f, 0);
+    self->SetCollides(0);
 }
 
 // CRegion::Strength
@@ -126,10 +112,10 @@ inline void SetStrength__7CRegionFf(CRegion* self, float strength) { self->stren
 
 // CRegion::End
 inline void fn_800EB320(CRegion* self) {
-    if (self->mergedInto) LogWarning__5CGameFPCce(_g_Game, "Cannot remove merged region '%s'", self->name);
+    if (self->mergedInto) LogWarning__5CGameFPCce(_g_Game, "Cannot remove merged region '%s'", self->m_name);
     else if (!self->negative.empty() || !self->positive.empty())
-        LogWarning__5CGameFPCce(_g_Game, "Cannot remove region '%s' with positive/negative merged regions", self->name);
-    else End__6CActorFv(self);
+        LogWarning__5CGameFPCce(_g_Game, "Cannot remove region '%s' with positive/negative merged regions", self->m_name);
+    else self->CActor::End();
 }
 
 // CRegion::CRegionScalarEffect::CRegionScalarEffect
@@ -152,8 +138,8 @@ inline CRegionScalarEffect* __ct__Q27CRegion19CRegionScalarEffectFv(CRegionScala
 inline CRegionSpatialEffect* __ct__Q27CRegion20CRegionSpatialEffectFv(CRegionSpatialEffect* self) {
     self->type = 0;
     self->relative = 0;
-    self->field.Clear();
-    self->ramp.Clear();
+    Clear(self->field);
+    Clear(self->ramp);
     return self;
 }
 
@@ -224,7 +210,7 @@ extern const CProperty lbl_80269704[] = {
 inline int ParseProperty__7CRegionFR15CTextFileParser(CRegion* self, CTextFileParser* parser) {
     int found = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80269704)) found = 1;
-    else if (ParseProperty__6CActorFR15CTextFileParser(self, parser)) found = 1;
+    else if (self->CActor::ParseProperty(*parser)) found = 1;
     return found;
 }
 
@@ -232,28 +218,28 @@ inline int ParseProperty__7CRegionFR15CTextFileParser(CRegion* self, CTextFilePa
 inline void CRegion_SetupPath(CRegion* self, CPath* path) {
     if (self->path.type) {
         self->path.path = path;
-        SetPath__6CActorFPC5CPath(self, 0);
-        SetPathFollower__6CActorFP13CPathFollower(self, 0);
+        self->CActor::SetPath(0);
+        self->CActor::SetPathFollower(0);
         NormalizeToUnitySeparation__9CBasePathFv(self->path.path);
-    } else SetupPath__6CActorFPC5CPath(self, path);
+    } else self->CActor::SetupPath(path);
 }
 
 // CRegion::Setup
 inline void CRegion_Setup(CRegion* self) {
-    self->options = 128;
-    Setup__6CActorFv(self);
-    SetCollides__6CActorFi(self, 0);
-    self->options = 128;
-    self->field540 = 0;
-    self->field544 = 0;
-    SetCollides__6CActorFi(self, 0);
+    self->m_kinds = 128;
+    self->CActor::Setup();
+    self->SetCollides(0);
+    self->m_kinds = 128;
+    self->m_collidesWith = 0;
+    self->m_ignores = 0;
+    self->SetCollides(0);
     if (self->appliesTo == 0) self->appliesTo = 1;
 }
 
 // CRegion::Merge
 inline int Merge__7CRegionFR6CActori(CRegion* self, CActor& actor, int negative) {
     int merged = 0;
-    if (actor.HasOptions(128)) {
+    if (HasKinds(actor, 128)) {
         merged = 1;
         static_cast<CRegion&>(actor).mergedInto = self;
         push_back__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FRCP7CRegion(negative ? &self->negative : &self->positive, static_cast<CRegion*>(&actor));
@@ -263,7 +249,7 @@ inline int Merge__7CRegionFR6CActori(CRegion* self, CActor& actor, int negative)
 
 // CRegion::SignedDistanceToBoundary
 inline float SignedDistanceToBoundary__7CRegionCFRC7vector3(const CRegion* self, const vector3& point) {
-    return SignedDistanceToBoundary__18CCollisionGeometryCFRC7vector3(self->collision, LocalPosition__6CActorCFRC7vector3(self, point));
+    return SignedDistanceToBoundary__18CCollisionGeometryCFRC7vector3(self->m_collision.Get(), self->LocalPosition(point));
 }
 
 // CRegion::FirstFluidRegion
@@ -271,7 +257,7 @@ inline CRegion* FirstFluidRegion__7CRegionFRC23CQuickVector_P7CRegion_(const Reg
     CRegion* fluid = 0;
     for (CRegion** region = regions.first; !fluid && region != regions.last; ++region) {
         CRegion* candidate = *region;
-        if (candidate->Density() > 0.0f) fluid = candidate;
+        if (DensityOf(candidate) > 0.0f) fluid = candidate;
     }
     return fluid;
 }
@@ -279,7 +265,7 @@ inline CRegion* FirstFluidRegion__7CRegionFRC23CQuickVector_P7CRegion_(const Reg
 // 0x800E8A5C CRegion::ContainsPoint
 int ContainsPoint__7CRegionCFRC7vector3(const CRegion* self, const vector3& point) {
     int inside = 0;
-    if (self->collides) {
+    if (self->m_isOn) {
         ++lbl_8030A4B8.regionTests;
         int excluded = 0;
         for (unsigned i = 0; !excluded && i < self->positive.size(); ++i)
@@ -288,7 +274,7 @@ int ContainsPoint__7CRegionCFRC7vector3(const CRegion* self, const vector3& poin
             for (unsigned i = 0; !inside && i < self->negative.size(); ++i)
                 inside = ContainsPoint__7CRegionCFRC7vector3(self->negative[i], point);
             if (!inside)
-                inside = ContainsPoint__18CCollisionGeometryCFRC7vector3(self->collision, LocalPosition__6CActorCFRC7vector3(self, point));
+                inside = ContainsPoint__18CCollisionGeometryCFRC7vector3(self->m_collision.Get(), self->LocalPosition(point));
         }
     }
     return inside;
@@ -306,10 +292,10 @@ static inline float Clamp(float value, float low, float high) { return value <= 
 int ApplyTo__7CRegionFR6CActorfR7vector3f(CRegion* self, CActor& actor, float seconds, vector3& gravity, float gravitySeconds) {
     CActor* target = &actor;
     if (self->targetsItself) target = self;
-    if (actor.HasOptions(self->appliesTo)) {
-        vector3 position = actor.position;
-        if (target->HasFiniteMass()) {
-            if (target->GravityFactor() != 0.0f) {
+    if (HasKinds(actor, self->appliesTo)) {
+        vector3 position = actor.m_position;
+        if (HasFiniteMass(target)) {
+            if (GravityFactorOf(target) != 0.0f) {
                 gravity.x *= self->gravityFactor.x * self->strength;
                 gravity.y *= self->gravityFactor.y * self->strength;
                 gravity.z *= self->gravityFactor.z * self->strength;
@@ -317,27 +303,27 @@ int ApplyTo__7CRegionFR6CActorfR7vector3f(CRegion* self, CActor& actor, float se
                 gravity.y += self->addGravity.y * 9.8f * self->strength;
                 gravity.z += self->addGravity.z * 9.8f * self->strength;
             }
-            if (self->Density() > 0.0f && target->Density() > 0.0f) {
-                target->AddForce(gravity * -((self->Density() - target->Density()) * target->Mass() / target->Density()) * gravitySeconds);
-                gravity.Clear();
+            if (DensityOf(self) > 0.0f && DensityOf(target) > 0.0f) {
+                AddForce(target->m_physics, gravity * -((DensityOf(self) - DensityOf(target)) * MassOf(target) / DensityOf(target)) * gravitySeconds);
+                Clear(gravity);
             }
-            if (self->drag > 0.0f && target->Area() > 0.0f && target->HasFiniteMass()) {
+            if (self->drag > 0.0f && AreaOf(target) > 0.0f && HasFiniteMass(target)) {
                 float step = fn_0x8022DBB4(seconds, 1.0f / 60.0f);
-                float speed = target->Velocity().Length();
+                float speed = VelocityOf(target).Length();
                 float base = self->drag * 10.0f;
-                float slowing = target->Area() * base * speed * speed;
-                slowing /= target->Mass();
+                float slowing = AreaOf(target) * base * speed * speed;
+                slowing /= MassOf(target);
                 if (speed >= 0.01f) {
                     float part = Clamp(slowing * step / speed, 0.0f, 1.0f);
-                    target->Physics()->velocity *= 1.0f - part;
+                    PhysicsOf(target)->m_velocity *= 1.0f - part;
                 }
             }
             if (self->linear.type) {
                 vector3 v;
                 if (self->linear.relative) {
-                    vector3 x = XAxisInWorld__6CActorCFv(self);
-                    vector3 y = YAxisInWorld__6CActorCFv(self);
-                    vector3 z = ZAxisInWorld__6CActorCFv(self);
+                    vector3 x = self->XAxisInWorld();
+                    vector3 y = self->YAxisInWorld();
+                    vector3 z = self->ZAxisInWorld();
                     v = x * self->linear.field.x + y * self->linear.field.y + z * self->linear.field.z;
                 } else v = self->linear.field;
                 v *= self->strength;
@@ -347,27 +333,27 @@ int ApplyTo__7CRegionFR6CActorfR7vector3f(CRegion* self, CActor& actor, float se
                     break;
                 case EffectForce:
                     {
-                        CActorPhysics* physics = target->physics;
-                        physics->AddForce(v * 100.0f);
+                        CBasicPhysics* physics = target->m_physics;
+                        AddForce(physics, v * 100.0f);
                     }
                     break;
                 case EffectDragForce:
-                    v *= self->drag * target->Area();
+                    v *= self->drag * AreaOf(target);
                     {
-                        CActorPhysics* physics = target->physics;
-                        physics->AddForce(v * 100.0f);
+                        CBasicPhysics* physics = target->m_physics;
+                        AddForce(physics, v * 100.0f);
                     }
                     break;
                 case EffectDelta:
-                    target->AddDelta(v * seconds);
+                    AddMovement(target, v * seconds);
                     break;
                 case EffectVelocity:
-                    target->Physics()->velocity = v;
+                    PhysicsOf(target)->m_velocity = v;
                     break;
                 }
             }
             if (self->point.type) {
-                vector3 local = UnscaledLocalPosition__6CActorCFRC7vector3(self, position);
+                vector3 local = self->UnscaledLocalPosition(position);
                 float distance = local.Length();
                 float field = self->point.field * self->strength;
                 float sign = SignOf(field);
@@ -379,29 +365,29 @@ int ApplyTo__7CRegionFR6CActorfR7vector3f(CRegion* self, CActor& actor, float se
                     break;
                 case EffectForce:
                     {
-                        CActorPhysics* physics = target->physics;
-                        physics->AddForce(v * 100.0f);
+                        CBasicPhysics* physics = target->m_physics;
+                        AddForce(physics, v * 100.0f);
                     }
                     break;
                 case EffectDragForce:
-                    v *= self->drag * target->Area();
+                    v *= self->drag * AreaOf(target);
                     {
-                        CActorPhysics* physics = target->physics;
-                        physics->AddForce(v * 100.0f);
+                        CBasicPhysics* physics = target->m_physics;
+                        AddForce(physics, v * 100.0f);
                     }
                     break;
                 case EffectDelta:
-                    target->AddDelta(v * seconds);
+                    AddMovement(target, v * seconds);
                     break;
                 case EffectVelocity:
-                    target->Physics()->velocity = v;
+                    PhysicsOf(target)->m_velocity = v;
                     break;
                 }
             }
             if (self->axial.type) {
                 vector3 local;
-                if (self->axial.relative) local = LocalPosition__6CActorCFRC7vector3(self, position);
-                else local = position - self->Position();
+                if (self->axial.relative) local = self->LocalPosition(position);
+                else local = position - PositionOf(self);
                 vector3 fromX(0.0f, local.y, local.z);
                 vector3 fromY(local.x, 0.0f, local.z);
                 vector3 fromZ(local.x, local.y, 0.0f);
@@ -426,29 +412,29 @@ int ApplyTo__7CRegionFR6CActorfR7vector3f(CRegion* self, CActor& actor, float se
                     break;
                 case EffectForce:
                     {
-                        CActorPhysics* physics = target->physics;
-                        physics->AddForce(v * 100.0f);
+                        CBasicPhysics* physics = target->m_physics;
+                        AddForce(physics, v * 100.0f);
                     }
                     break;
                 case EffectDragForce:
-                    v *= self->drag * target->Area();
+                    v *= self->drag * AreaOf(target);
                     {
-                        CActorPhysics* physics = target->physics;
-                        physics->AddForce(v * 100.0f);
+                        CBasicPhysics* physics = target->m_physics;
+                        AddForce(physics, v * 100.0f);
                     }
                     break;
                 case EffectDelta:
-                    target->AddDelta(v * seconds);
+                    AddMovement(target, v * seconds);
                     break;
                 case EffectVelocity:
-                    target->Physics()->velocity = v;
+                    PhysicsOf(target)->m_velocity = v;
                     break;
                 }
             }
             if (self->planar.type) {
                 vector3 local;
-                if (self->planar.relative) local = LocalPosition__6CActorCFRC7vector3(self, position);
-                else local = position - self->Position();
+                if (self->planar.relative) local = self->LocalPosition(position);
+                else local = position - PositionOf(self);
                 float sideX = SignOf(local.x);
                 float sideY = SignOf(local.y);
                 float sideZ = SignOf(local.z);
@@ -466,9 +452,9 @@ int ApplyTo__7CRegionFR6CActorfR7vector3f(CRegion* self, CActor& actor, float se
                 float powerZ = Max(distanceZ * self->planar.ramp.z + Absolute(fieldZ), 0.0f);
                 vector3 v(-powerX * signX * sideX, -powerY * signY * sideY, -powerZ * signZ * sideZ);
                 if (self->planar.relative) {
-                    vector3 x = XAxisInWorld__6CActorCFv(self);
-                    vector3 y = YAxisInWorld__6CActorCFv(self);
-                    vector3 z = ZAxisInWorld__6CActorCFv(self);
+                    vector3 x = self->XAxisInWorld();
+                    vector3 y = self->YAxisInWorld();
+                    vector3 z = self->ZAxisInWorld();
                     v = x * v.x + y * v.y + z * v.z;
                 }
                 switch (self->planar.type) {
@@ -476,29 +462,29 @@ int ApplyTo__7CRegionFR6CActorfR7vector3f(CRegion* self, CActor& actor, float se
                     break;
                 case EffectForce:
                     {
-                        CActorPhysics* physics = target->physics;
-                        physics->AddForce(v * 100.0f);
+                        CBasicPhysics* physics = target->m_physics;
+                        AddForce(physics, v * 100.0f);
                     }
                     break;
                 case EffectDragForce:
-                    v *= self->drag * target->Area();
+                    v *= self->drag * AreaOf(target);
                     {
-                        CActorPhysics* physics = target->physics;
-                        physics->AddForce(v * 100.0f);
+                        CBasicPhysics* physics = target->m_physics;
+                        AddForce(physics, v * 100.0f);
                     }
                     break;
                 case EffectDelta:
-                    target->AddDelta(v * seconds);
+                    AddMovement(target, v * seconds);
                     break;
                 case EffectVelocity:
-                    target->Physics()->velocity = v;
+                    PhysicsOf(target)->m_velocity = v;
                     break;
                 }
             }
             if (self->circular.type) {
                 vector3 local;
-                if (self->circular.relative) local = LocalPosition__6CActorCFRC7vector3(self, position);
-                else local = position - self->Position();
+                if (self->circular.relative) local = self->LocalPosition(position);
+                else local = position - PositionOf(self);
                 vector3 fromX(0.0f, local.y, local.z);
                 vector3 fromY(local.x, 0.0f, local.z);
                 vector3 fromZ(local.x, local.y, 0.0f);
@@ -514,9 +500,9 @@ int ApplyTo__7CRegionFR6CActorfR7vector3f(CRegion* self, CActor& actor, float se
                 float powerX = Max(distanceX * self->circular.ramp.x + Absolute(fieldX), 0.0f);
                 float powerY = Max(distanceY * self->circular.ramp.y + Absolute(fieldY), 0.0f);
                 float powerZ = Max(distanceZ * self->circular.ramp.z + Absolute(fieldZ), 0.0f);
-                vector3 axisX = self->circular.relative ? XAxisInWorld__6CActorCFv(self) : XAxis__6CLevelFv();
-                vector3 axisY = self->circular.relative ? YAxisInWorld__6CActorCFv(self) : YAxis__6CLevelFv();
-                vector3 axisZ = self->circular.relative ? ZAxisInWorld__6CActorCFv(self) : ZAxis__6CLevelFv();
+                vector3 axisX = self->circular.relative ? self->XAxisInWorld() : XAxis__6CLevelFv();
+                vector3 axisY = self->circular.relative ? self->YAxisInWorld() : YAxis__6CLevelFv();
+                vector3 axisZ = self->circular.relative ? self->ZAxisInWorld() : ZAxis__6CLevelFv();
                 vector3 aroundX = distanceX == 0.0f ? vector3(0.0f, 0.0f, 0.0f) : Cross(axisX, fromX) * (signX / distanceX);
                 vector3 aroundY = distanceY == 0.0f ? vector3(0.0f, 0.0f, 0.0f) : Cross(axisY, fromY) * (signY / distanceY);
                 vector3 aroundZ = distanceZ == 0.0f ? vector3(0.0f, 0.0f, 0.0f) : Cross(axisZ, fromZ) * (signZ / distanceZ);
@@ -526,22 +512,22 @@ int ApplyTo__7CRegionFR6CActorfR7vector3f(CRegion* self, CActor& actor, float se
                     break;
                 case EffectForce:
                     {
-                        CActorPhysics* physics = target->physics;
-                        physics->AddForce(v * 100.0f);
+                        CBasicPhysics* physics = target->m_physics;
+                        AddForce(physics, v * 100.0f);
                     }
                     break;
                 case EffectDragForce:
-                    v *= self->drag * target->Area();
+                    v *= self->drag * AreaOf(target);
                     {
-                        CActorPhysics* physics = target->physics;
-                        physics->AddForce(v * 100.0f);
+                        CBasicPhysics* physics = target->m_physics;
+                        AddForce(physics, v * 100.0f);
                     }
                     break;
                 case EffectDelta:
-                    target->AddDelta(v * seconds);
+                    AddMovement(target, v * seconds);
                     break;
                 case EffectVelocity:
-                    target->Physics()->velocity = v;
+                    PhysicsOf(target)->m_velocity = v;
                     break;
                 }
             }
@@ -580,40 +566,40 @@ int ApplyTo__7CRegionFR6CActorfR7vector3f(CRegion* self, CActor& actor, float se
                     break;
                 case EffectForce:
                     {
-                        CActorPhysics* physics = target->physics;
-                        physics->AddForce(tangent * (power * 100.0f * sign));
+                        CBasicPhysics* physics = target->m_physics;
+                        AddForce(physics, tangent * (power * 100.0f * sign));
                     }
                     {
-                        CActorPhysics* physics = target->physics;
-                        physics->AddForce(inward * (inSign * 100.0f));
+                        CBasicPhysics* physics = target->m_physics;
+                        AddForce(physics, inward * (inSign * 100.0f));
                     }
                     break;
                 case EffectDragForce:
-                    power *= self->drag * target->Area();
-                    inward *= self->drag * target->Area();
+                    power *= self->drag * AreaOf(target);
+                    inward *= self->drag * AreaOf(target);
                     {
-                        CActorPhysics* physics = target->physics;
-                        physics->AddForce(tangent * (power * 100.0f * sign));
+                        CBasicPhysics* physics = target->m_physics;
+                        AddForce(physics, tangent * (power * 100.0f * sign));
                     }
                     {
-                        CActorPhysics* physics = target->physics;
-                        physics->AddForce(inward * (inSign * 100.0f));
+                        CBasicPhysics* physics = target->m_physics;
+                        AddForce(physics, inward * (inSign * 100.0f));
                     }
                     break;
                 case EffectDelta:
-                    target->AddDelta(tangent * (power * seconds * sign));
-                    target->AddDelta(inward * (seconds * inSign));
+                    AddMovement(target, tangent * (power * seconds * sign));
+                    AddMovement(target, inward * (seconds * inSign));
                     break;
                 case EffectVelocity:
-                    target->Physics()->velocity = tangent * (power * sign);
-                    target->Physics()->velocity += inward * inSign;
+                    PhysicsOf(target)->m_velocity = tangent * (power * sign);
+                    PhysicsOf(target)->m_velocity += inward * inSign;
                     break;
                 }
             }
         }
-        if (self->DamageBehaviour() && DoesDamageTo__16CDamageBehaviourCFRC6CActor(self->DamageBehaviour(), *target))
-            Apply__16CDamageBehaviourFR6CActorR6CActorf(self->Damage(), *self, *target, seconds);
-        if (self->rank) ((CActorMethods*)target)->ApplyRank(self->rank, self->rankPower);
+        if (CheckedDamagerOf(self) && DoesDamageTo__16CDamageBehaviourCFRC6CActor(CheckedDamagerOf(self), *target))
+            Apply__16CDamageBehaviourFR6CActorR6CActorf(DamagerOf(self), *self, *target, seconds);
+        if (self->nudge) target->HandleNudge(self->nudge, self->nudgePower);
     }
     return 1;
 }
@@ -622,15 +608,15 @@ int ApplyTo__7CRegionFR6CActorfR7vector3f(CRegion* self, CActor& actor, float se
 extern "C" {
 // CSphereRegion::Setup
 void Setup__13CSphereRegionFv(CRegion* self) {
-    SetCollision__6CActorFfi(self, 0.0f, 0);
+    self->SetCollision(0.0f, 0);
     CRegion_Setup(self);
-    if (self->Size().x == self->Size().y && self->Size().x == self->Size().z) SetCollision__6CActorFfi(self, self->Size().x * 0.5f, 1);
+    if (ScaleOf(self).x == ScaleOf(self).y && ScaleOf(self).x == ScaleOf(self).z) self->SetCollision(ScaleOf(self).x * 0.5f, 1);
     else {
-        SetCollision__6CActorFfi(self, Max(Max(self->Size().x, self->Size().y), self->Size().z) * 0.5f, 0);
-        AddEllipsoidPart__18CCollisionGeometryFRC7vector3(self->collision, vector3(self->Size().x * 0.5f, self->Size().y * 0.5f, self->Size().z * 0.5f));
+        self->SetCollision(Max(Max(ScaleOf(self).x, ScaleOf(self).y), ScaleOf(self).z) * 0.5f, 0);
+        AddEllipsoidPart__18CCollisionGeometryFRC7vector3(self->m_collision.Get(), vector3(ScaleOf(self).x * 0.5f, ScaleOf(self).y * 0.5f, ScaleOf(self).z * 0.5f));
     }
-    SetScale__6CActorFfff(self, 1.0f, 1.0f, 1.0f);
-    SetCollides__6CActorFi(self, 0);
+    self->SetScale(1.0f, 1.0f, 1.0f);
+    self->SetCollides(0);
 }
 
 // String of the inline functions that wait for a resource.
@@ -639,31 +625,31 @@ extern const char lbl_80269A58[] = "Blocking on an async load for CRC=%x.\n";
 // CSphereRegion::CSphereRegion
 inline CRegion* fn_800EB6A0(CRegion* self, const char* name, const char* a) {
     ConstructRegion(self, name, a, 0);
-    self->methods = lbl_802AD6A8;
+    SetMethodTable(self, lbl_802AD6A8);
     return self;
 }
 
 // CBoxRegion::CBoxRegion
 inline CRegion* fn_800EB760(CRegion* self, const char* name, const char* a) {
     ConstructRegion(self, name, a, 0);
-    self->methods = lbl_802AD388;
+    SetMethodTable(self, lbl_802AD388);
     return self;
 }
 
 // CBoxRegion::Setup
 inline void fn_800EB820(CRegion* self) {
     CRegion_Setup(self);
-    SetCollision__6CActorFfi(self, 0.0f, 0);
-    float x = self->Size().x, y = self->Size().y, z = self->Size().z;
-    AddBoxPart__18CCollisionGeometryFRC7vector3(self->collision, vector3(x, y, z));
-    SetScale__6CActorFfff(self, 1.0f, 1.0f, 1.0f);
-    SetCollides__6CActorFi(self, 0);
+    self->SetCollision(0.0f, 0);
+    float x = ScaleOf(self).x, y = ScaleOf(self).y, z = ScaleOf(self).z;
+    AddBoxPart__18CCollisionGeometryFRC7vector3(self->m_collision.Get(), vector3(x, y, z));
+    self->SetScale(1.0f, 1.0f, 1.0f);
+    self->SetCollides(0);
 }
 
 // CSplitRegion::CSplitRegion
 inline CRegion* fn_800EB8F4(CRegion* self, const char* name, const char* a) {
     ConstructRegion(self, name, a, 0);
-    self->methods = lbl_802ACA28;
+    SetMethodTable(self, lbl_802ACA28);
     return self;
 }
 
@@ -675,30 +661,30 @@ inline void fn_800EB9B4(CRegion* self) {
 // CCylinderRegion::CCylinderRegion
 inline CRegion* CRegion_ctCylinder(CRegion* self, const char* name, const char* a) {
     ConstructRegion(self, name, a, 0);
-    self->methods = lbl_802AD068;
+    SetMethodTable(self, lbl_802AD068);
     return self;
 }
 
 // CCylinderRegion::Setup
 inline void Setup__15CCylinderRegionFv(CRegion* self) {
     CRegion_Setup(self);
-    SetCollision__6CActorFfi(self, 0.0f, 0);
-    float x = self->Size().x, y = self->Size().y, z = self->Size().z;
-    AddCylinderPart__18CCollisionGeometryFRC7vector3(self->collision, vector3(x, y, z));
-    SetScale__6CActorFfff(self, 1.0f, 1.0f, 1.0f);
-    SetCollides__6CActorFi(self, 0);
+    self->SetCollision(0.0f, 0);
+    float x = ScaleOf(self).x, y = ScaleOf(self).y, z = ScaleOf(self).z;
+    AddCylinderPart__18CCollisionGeometryFRC7vector3(self->m_collision.Get(), vector3(x, y, z));
+    self->SetScale(1.0f, 1.0f, 1.0f);
+    self->SetCollides(0);
 }
 
 // CComplexRegion::CComplexRegion
 inline CRegion* fn_800EBC18(CRegion* self, const char* name, const char* a, const char* b) {
     ConstructRegion(self, name, a, b);
-    self->methods = lbl_802ACD48;
+    SetMethodTable(self, lbl_802ACD48);
     return self;
 }
 
 // CComplexRegion::Setup
 inline void fn_800EBCD4(CRegion* self) {
     CRegion_Setup(self);
-    SetCollides__6CActorFi(self, 0);
+    self->SetCollides(0);
 }
 }
