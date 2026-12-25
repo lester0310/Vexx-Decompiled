@@ -1,4 +1,15 @@
 {
+ "debug_channels.o": [
+  [
+   "__static_initialization_and_destruction_0",
+   "fn_800B17C8"
+  ],
+  [
+   "_GLOBAL_.I.lbl_80309C00",
+   "fn_800B17CC",
+   "ctor"
+  ]
+ ],
  "actor_collision_response.o": [
   [
    "Update__6CActorf",

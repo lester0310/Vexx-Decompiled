@@ -72,3 +72,5 @@ would be a new kind of exception, for the project owner to decide.
 
 Every exception has an entry in `AGENTS.md` or `docs/asm-exceptions.md`. Gaps found on 2026-12-24: the tests for `enemies_creature_update` are not written down,
 those for `enemies_creature_contact` are short, and several notes do not mention a port (the entry in `AGENTS.md` does).
+
+- `sn_console_write`: `-G8` for SN library code (same kind as `sn_heap_grow`), approved by delegation on 2026-12-24. Only this flag gives the `@sda21` access of `lbl_8031FE40`.

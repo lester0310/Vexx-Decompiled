@@ -96,6 +96,7 @@ apply the same bar here.
   - Exception, by decision on 2026-12-22: SN's `libsn` code at 0x80004830-0x800049F8 is three units, built as in the original.
     `sn_heap_grow` alone adds `-G8` (retail reads `__OSCurrHeap` with `@sda21`). `sn_va_arg` uses CodeWarrior like the SDK units (exact only
     with it). `sn_runtime_helpers` is assembly (`docs/asm-exceptions.md`). Another unit needs the project owner's approval.
+    - `sn_console_write` (0x800032A0-0x80003374, `write` and `_exit` of the same library) also adds `-G8`, by delegated decision on 2026-12-24: retail reads `lbl_8031FE40` with `@sda21`; `-G0` differs in every form.
   - Exception, by decision on 2026-12-22: `GC_Engine` alone adds `-finline-functions`. Retail emits its small functions, `main` included,
     after the static initializer, which only this flag does. Another unit needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-22: `GC_Engine` alone has two **stand-in functions** for code that the original linker stripped. Their

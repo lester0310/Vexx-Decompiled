@@ -9,6 +9,9 @@ Sections:
 	.sbss       type:bss align:4
 	.sdata2     type:rodata align:32
 
+game/sn_console_write.cpp:
+	.text       start:0x800032A0 end:0x80003374
+
 game/sn_debugger_stub.cpp:
 	.text       start:0x80003380 end:0x80004830
 
@@ -916,6 +919,10 @@ game/bit_array.cpp:
 game/text_file.cpp:
 	.text       start:0x800AFA60 end:0x800B17C8
 	.rodata     start:0x80266B38 end:0x80266CA0
+
+game/debug_channels.cpp:
+	.text       start:0x800B17C8 end:0x800B17F8
+	.bss        start:0x80309C00 end:0x80309C20
 
 game/font.cpp:
 	.text       start:0x800B17F8 end:0x800B2C2C
