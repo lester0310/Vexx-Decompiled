@@ -359,7 +359,7 @@ inline void CLinkEvent::Send(CLevel& level, CActor* first, CActor* second, int t
             }
         }
     } else if (target == 20) {
-        CActor* start = level.ActorByNumber(targetNumber, second);
+        CActor* const start = level.ActorByNumber(targetNumber, second);
         if (start) {
             CActor* actor = start;
             do {
