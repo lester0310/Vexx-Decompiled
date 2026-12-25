@@ -2,7 +2,7 @@
   <img src="docs/images/hero.jpg" alt="Vexx reaches forward with the Astani War Talons as Dark Yabu’s glowing eyes loom behind him." width="100%">
 </p>
 
-# Vexxed
+# Vexx Decompiled
 
 *A matching decompilation of **Vexx** for the Nintendo GameCube*
 
@@ -31,7 +31,7 @@
 > The build extracts what it needs from that copy on your machine; nothing from the retail
 > disc is redistributed here.
 
-**Vexxed** is a matching decompilation of **Vexx** (Acclaim Studios Austin, 2003) for the
+**Vexx Decompiled** is a matching decompilation of **Vexx** (Acclaim Studios Austin, 2003) for the
 Nintendo GameCube. The goal is to rewrite the game's machine code as clean, readable
 **ISO C++98** that, when compiled with the game's original compiler (SN Systems ProDG 3.9.3,
 GCC 2.95-based), produces **byte-for-byte the same** `main.dol` as the retail release.
@@ -89,8 +89,8 @@ the tracked wrapper [`tools/wibo`](tools/wibo), never through `wine`.
 1. **Clone the repository**
 
    ```bash
-   git clone https://github.com/lester0310/Vexxed.git
-   cd Vexxed
+   git clone https://github.com/lester0310/Vexx-Decompiled.git
+   cd Vexx-Decompiled
    ```
 
 2. **Add your game.** Put your EU disc image in `orig/GJXP51/`
