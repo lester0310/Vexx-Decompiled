@@ -939,8 +939,8 @@ struct ActorLink {
     ActorLink(const ActorLink& other) : next(0), previous(0), target(other.target) { Join(); }
     ~ActorLink() {
         if (target) {
-            ActorLink* before = previous;
             ActorLink* after = next;
+            ActorLink* before = previous;
             after->previous = before;
             before->next = after;
         }
@@ -956,6 +956,18 @@ struct ActorTimeItem {
     ActorTime info;
     ActorTimeItem(const ActorLink& link, const ActorTime& value) : actor(link), info(value) {}
 };
+inline void AppendTime(x_std::inline_list<ActorTimeItem>* self, const ActorTimeItem& value) {
+    x_std::inline_list<ActorTimeItem>::node* node = x_std::inline_list<ActorTimeItem>::newNode();
+    new (reinterpret_cast<x_std_PlacementNewDummy*>(&node->value)) ActorTimeItem(value);
+    x_std::inline_list<ActorTimeItem>::link* entry = &node->links;
+    x_std::inline_list<ActorTimeItem>::link* end = &self->root;
+    x_std::inline_list<ActorTimeItem>::link* last = end->previous;
+    last->next = entry;
+    entry->previous = last;
+    end->previous = entry;
+    entry->next = end;
+    ++self->count;
+}
 struct ModeHandle {
     unsigned int index;
     void* data;
@@ -1318,7 +1330,35 @@ void fn_80242AE8(Items48* self, unsigned int count) {
 extern "C" {
 // 0x80242C60 (1560 bytes): fn_80242C60
 void fn_80242C60(Items48* self, unsigned int index, unsigned int count, const Item48* values) {
-    self->insertRange(index, count, values);
+    // As `insertRange` of x_vector.hpp, but it copies through plain pointers.
+    Item48* oldLast = self->last;
+    Item48* oldFirst = self->first;
+    unsigned int length = static_cast<unsigned int>(oldLast - oldFirst);
+    if (count != 0) {
+        unsigned int space = static_cast<unsigned int>(self->capacity - oldFirst);
+        unsigned int newLength = length + count;
+        unsigned int tail = length - index;
+        if (space < newLength) {
+            self->allocateNew(newLength);
+            Items48::constructCopies(oldFirst, index, self->first);
+            Items48::constructCopies(values, count, self->first + index);
+            Items48::constructCopies(oldFirst + index, tail, self->first + (index + count));
+            for (Item48* item = oldFirst; item < oldLast; ++item)
+                item->~Item48();
+            Deallocate(oldFirst);
+        } else if (count >= tail) {
+            unsigned int extra = count - tail;
+            Items48::constructCopiesBackward(self->last - 1, tail, self->first + newLength - 1);
+            Items48::constructCopies(values + tail, extra, self->first + (index + tail));
+            Items48::copyItems(self->first + index, values, tail);
+        } else {
+            unsigned int rest = length - index - count;
+            Items48::constructCopiesBackward(self->last - 1, count, self->first + newLength - 1);
+            Items48::copyItemsBackward(self->last + (-1 - count), rest, self->last - 1);
+            Items48::copyItems(self->first + index, values, count);
+        }
+        self->last = self->first + newLength;
+    }
 }
 }
 
@@ -1448,7 +1488,7 @@ extern "C" {
 ActorTime* fn_80243AEC(x_std::inline_list<ActorTimeItem>* self, ActorLink* actor) {
     ActorTime* info = 0;
     if (actor) {
-        self->push_back(ActorTimeItem(ActorLink(actor), ActorTime()));
+        AppendTime(self, ActorTimeItem(ActorLink(actor), ActorTime()));
         info = &self->back().info;
     }
     return info;
@@ -1887,12 +1927,13 @@ short fn_80245BF4(BitReader* self, int bits) {
         value = 0;
         break;
     }
+    int mask = ~(-1 << bits);
     int shifted = value >> self->bit;
     int end = bits + self->bit;
     self->data += end >> 3;
     self->bit = end & 7;
     self->left -= bits;
-    return shifted & ~(-1 << bits);
+    return shifted & mask;
 }
 }
 
