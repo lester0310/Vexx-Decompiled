@@ -65,6 +65,17 @@ The unit needs `-mps-float`. The types are in `src/game/actor_collision_response
     So retail had, at the end of the turn block, a loop or a statement that left no instructions. Each of these gives 0 of 1599 with the rest of the source as it is now:
     `do { } while (0);`, `while (0) { }`, `for (int i = 0; i < 0; i++) { }`, `isTurned = 1;` after `if (isFree) SetCollides(1);`. Most likely a debug macro that is `do { } while (0)` in the release build.
     The PS2 code has nothing there (it loads `m_specialties` again at the platform test and shows no trace). This needs a decision (same kind as the `do { } while (0)` blocks of `GC_VRAM`); the three parts of the request are in the report of this pass.
+- 2026-12-24 (Fable pass 3): `Update__6CActorFf` unchanged, 13 of 1599; 39 of 40 exact. 31 forms measured for the end of the turn block, source not changed. No real form found.
+  - PS2 (`ps2_disasm.py`, 0x1e1d2c to 0x1e1d70): test, `SetCollides(0)`, `Turn`, test, `SetCollides(1)`, then at once the `m_specialties` load of the platform test. No call, store or second test after the restore.
+    PS2 keeps `isTurned` and `isFree` in one register (`s1`) and masks `isFree` with 255 (a `bool`).
+  - Still 13: `bool isFree`; `isTurned` reused for `isFree` (`isTurned = IsSolid() && isTurned`); the restore as `isFree ? SetCollides(1) : (void)0`, `isFree && (SetCollides(1), 1)`, `if (!isFree) ; else SetCollides(1)`,
+    with `if (0) SetCollides(0);` after it; the restore as an inline function (`void`, `int` with the result dropped, early `return`); a one-word local class that only holds the flag; `angles` as a class `radian3` (the PS2 type name of `Turn`)
+    with an empty inline destructor, with a constructor only, or filled through a reference.
+  - Worse: the turn block as an inline function, `void`, `int` or with an early `return`: 14. A scope guard class (constructor turns collision off, destructor on): 187 with two members, 202 with one (the object goes to the stack, frame 4528).
+    `SetCollides(isFree)`: 41. Two `Turn` calls in `if`/`else`: 24. Other spellings of the reused `isTurned`: 25 to 45. The whole `if` as an inline function: 44.
+  - So the end of an inline function, a destructor at the scope end and a folded `else` do NOT keep the two end labels apart. Only an instruction that is dead later does: besides the four forms of pass 2,
+    `isTurned = TurnFreely(*this, angles, isTurned);` (an inline function that returns `isFree`; the dead store of the result stands after its last label) gives 1 of 1599 (`addi r5,r1,4128` for `mr r5,r27`, from the reference parameter).
+    That is the same guess as `isTurned = 1;` and is not in the source. The decision asked for in pass 2 is still open.
 
 ## Blockers
 
