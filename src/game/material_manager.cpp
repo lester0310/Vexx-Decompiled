@@ -148,12 +148,26 @@ int CBaseTexture::GetFrameInfo(float time, const CAnimTimer* animation, int& ble
             blend = 0;
         }
         if (blend) {
-            if ((flags & 4) ? (((flags & 1) && position > nextPosition) || !(nextPosition > position)) : !(flags & 1)) {
-                next = nextFrame;
-                nextFrame = frame;
-            } else
+            int first;
+            if (flags & 4) {
+                if ((flags & 1) && position > nextPosition) {
+                    next = nextFrame;
+                    first = frame;
+                } else if (nextPosition > position) {
+                    next = frame;
+                    first = nextFrame;
+                } else {
+                    next = nextFrame;
+                    first = frame;
+                }
+            } else if (flags & 1) {
                 next = frame;
-            frame = nextFrame;
+                first = nextFrame;
+            } else {
+                next = nextFrame;
+                first = frame;
+            }
+            frame = first;
         }
     }
     return frame;
