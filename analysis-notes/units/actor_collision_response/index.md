@@ -19,6 +19,15 @@ The unit needs `-mps-float`. The types are in `src/game/actor_collision_response
 - 2026-12-24: all functions written, 1 to 40 of 42 exact (`check.py`). The addresses and the 205 constants of the exact functions other than
   `fn_800C13C0` agree with retail (compared with a script; `verify_unit.py` shows `FAIL` for functions with constants while the unit does not own its `.rodata`).
 - 2026-12-24: the ramp in `UpdateBasicPhysics` divides by `0.3f - 0.1f` (0x3E4CCCCE), not by `0.2f`.
+- 2026-12-24 (match/navigation): no change, 40/42. Measured with stack offsets ignored, `Update__6CActorFf` has 25 different instructions.
+  - `fn_800C13C0`: about 30 more forms. Allocator dump: the loaded friction (pseudo 93, short) is allocated first and takes f1, because it is copied straight into `friction`, which prefers f1 (argument of the calls).
+    Retail has it in f0. With a second variable for the product (`float product = friction * self.Friction()`) it does get f0, but then so does `friction`, and the friction of `self` gets f1 (6 different).
+    Needed: one more copy between the loaded value and `friction` that is still there at allocation, while `friction *= ...` stays. Accessors of the material that return int or bool: 6 to 13 different.
+  - `Update__6CActorFf`, passenger loop (instructions 767, 819, 822): `const vector3& center = m_sphere.m_center;` and `arm(position.x - center.x, ...)`, as in `fn_800C1AE8`, gives retail's pointer `this + 72`.
+    It is not in the source, because the count rises (25 to 34): the compiler then also moves the address of `yTurn` out of the loop and needs one more saved register. Retail moves only `center` and `xTurn`.
+    Best idea: the loop had more instructions when loop.c ran (its limit depends on their number). Tried: gravity as reference or copy, force by constructor, torque as member, reference or vector, an inline function for the turns (frame 8 smaller, 52).
+  - Clear of the angles: constructors `vector3(float)` (list, assignment, `SetAll`), a static `Zero()`, `vector3().Clear()`: 25 to 33, none better.
+  - Slot of 16 bytes: `push` in a chain or at function level, named temporaries for the products, the angles by constructor: the frame stays 4536 (or 4552).
 
 ## Blockers
 
