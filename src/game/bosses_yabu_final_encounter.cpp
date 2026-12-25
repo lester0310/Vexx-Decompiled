@@ -539,8 +539,16 @@ struct Wraith {
     int field1444;
 };
 // A number that swings around a center.
+extern "C" float x_frand__Fff(float, float);
+extern "C" const float& sym_max_float(const float&, const float&);
 struct Swing {
     float center, range, value, time;
+    float Random() const { return center + x_frand__Fff(-range, range); }
+    void Restart() {
+        value = Random();
+        value = sym_max_float(value, 0.0f);
+        time = 0.0f;
+    }
 };
 inline Vector& PositionOf(Enemy* self) { return *reinterpret_cast<Vector*>(&self->field72); }
 inline const Vector& WaypointOf(Enemy* self) { return *reinterpret_cast<Vector*>(reinterpret_cast<char*>(self) + (self->field1480 * sizeof(Vector) + 1408)); }
@@ -987,8 +995,8 @@ Enemy* fn_801BE168(int type, int name, int level) {
     fn_801DB47C(self, type, name, level);
     *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802C0038;
     fn_8023F044(self->field1432, 0);
-    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802BEB50;
     *reinterpret_cast<int*>(reinterpret_cast<char*>(self) + 1444) = 1;
+    *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802BEB50;
     *reinterpret_cast<int*>(reinterpret_cast<char*>(self) + 1428) = 0;
     *(reinterpret_cast<char*>(self) + 943) = 0;
     return self;
@@ -1690,10 +1698,7 @@ void fn_801BFD04(Enemy* self) {
 }
 
 void fn_801BFD4C(Enemy* self) {
-    Swing& swing = *reinterpret_cast<Swing*>(reinterpret_cast<char*>(self) + 1616);
-    swing.value = swing.center + x_frand__Fff(-swing.range, swing.range);
-    swing.value = sym_max_float(swing.value, 0.0f);
-    swing.time = 0.0f;
+    reinterpret_cast<Swing*>(reinterpret_cast<char*>(self) + 1616)->Restart();
 }
 
 void fn_801BFDC0(int argument0) {
@@ -1711,10 +1716,7 @@ void fn_801BFDE0(Enemy* self) {
 }
 
 void fn_801BFE6C(Enemy* self) {
-    Swing& swing = *reinterpret_cast<Swing*>(reinterpret_cast<char*>(self) + 1632);
-    swing.value = swing.center + x_frand__Fff(-swing.range, swing.range);
-    swing.value = sym_max_float(swing.value, 0.0f);
-    swing.time = 0.0f;
+    reinterpret_cast<Swing*>(reinterpret_cast<char*>(self) + 1632)->Restart();
 }
 
 void fn_801BFEE0(int argument0) {
