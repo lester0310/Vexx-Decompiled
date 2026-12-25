@@ -3,6 +3,15 @@
 // Names without a symbol come from the PS2 match list or are inferred.
 #include "game/level_tail_types.hpp"
 
+extern "C" {
+// Strings of the inline functions in the shared headers. The code that used most of them is gone, but retail keeps one copy for each source file.
+extern const char lbl_80259E00[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80259E2C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80259E48[] = "Filename not saved in release builds.";
+extern const char lbl_80259E70[] = "";    // use it as &lbl_80259E70[0]: with the plain name the compiler makes a second copy
+extern const char lbl_80259E74[] = "***** Heap report requested, but not supported with Main Heap Memory Manager. *****\n";
+}
+
 // An element of the list of actors by number: a one-word structure, passed by value.
 struct ActorSlot {
     CActor* actor;
@@ -986,6 +995,13 @@ void fn_80047188(Level* object) {
     level->actors.reset(new ActorTreeObject);
 }
 
+Level* lbl_802A4A60 = 0;                    // the level that waits for the end of a video
+const char* lbl_802A4A64 = "\001ati";       // what a compiled text file begins with
+int lbl_802A4A68 = 0;                       // set while the actors update
+
+// INFERRED: an inline function. Its string comes before those of CLevel_GetPreCacheFileName in .rodata.
+inline CActor* CreateLevelActor(const Level* level, const ActorInfo* type) { return CreateActor__6CLevelCFPCcPCc(level, "[Level]", type->name); }
+
 // CLevel::GetPreCacheFileName: true if the file exists
 int CLevel_GetPreCacheFileName(const Level* level, char* preCacheName) {
     char name[256];
@@ -1027,6 +1043,12 @@ void LoadPreCacheFiles__6CLevelFv(Level* level) {
     }
 }
 
+// INFERRED: an inline function. Its strings come before those of Load in .rodata.
+inline void ReportAtrBytes() {
+    Print__7CDebugIFiPCce(&lbl_80309C00, 0, "Total game .atr bytes processed: %i\n", CActorTypeList_BytesReadFromAtrFiles(_g_Game->actorTypes));
+    Print__7CDebugIFiPCce(&lbl_80309C00, 0, "Total game .atr bytes saved    : %i\n", fn_800DCC4C(_g_Game->actorTypes));
+}
+
 void Load__6CLevelFPCc(Level* level, const char* name) {
     Print__7CDebugIFiPCce(&lbl_80309C00, 0, "----------------------------------- Start level load: %s\n", name ? name : "<unnamed>");
     _s_pPostProcessing__15CPostProcessing->word144 = 1;
@@ -1045,7 +1067,7 @@ void Load__6CLevelFPCc(Level* level, const char* name) {
             if (!level->collision) {
                 LoadVisibilityInfo__6CLevelFPCc(level, level->fileName.data);
                 level->settings.flags = 1;
-                level->collision = CreateActor__6CLevelCFPCcPCc(level, "[Level]", type->name);
+                level->collision = CreateLevelActor(level, type);
                 AddPublicSetting__6CActorFQ26CActor17PublicSettingType(level->collision, 256);
                 AddActor__6CLevelFP6CActorP6CActor(level, level->collision, 0);
                 SetMass(level->collision, 1e30f);
@@ -1065,8 +1087,7 @@ void Load__6CLevelFPCc(Level* level, const char* name) {
     if (level->loadState != 10) {
         ClearCrossPortalActors__14CPortalManagerFv(level->portals);
         fn_8004878C(level);
-        Print__7CDebugIFiPCce(&lbl_80309C00, 0, "Total game .atr bytes processed: %i\n", CActorTypeList_BytesReadFromAtrFiles(_g_Game->actorTypes));
-        Print__7CDebugIFiPCce(&lbl_80309C00, 0, "Total game .atr bytes saved    : %i\n", fn_800DCC4C(_g_Game->actorTypes));
+        ReportAtrBytes();
         level->loadState = 11;
     }
     Print__7CDebugIFiPCce(&lbl_80309C00, 0, "----------------------------------- End level load\n");
@@ -1325,7 +1346,7 @@ void ParseNextActor__6CLevelFR15CTextFileParserPCcPC6CActor(Level* level, Parser
             if (parser.Is("Actor_Variables")) {
                 parser.Next();
             } else if (actor->ParseProperty(parser)) {
-                parser.Expect("");
+                parser.Expect(&lbl_80259E70[0]);
                 parser.Next();
             } else if (parser.Is("Actor")) {
                 ParseNextActor__6CLevelFR15CTextFileParserPCcPC6CActor(level, parser, actor->name, origin);
@@ -1342,7 +1363,7 @@ void ParseNextActor__6CLevelFR15CTextFileParserPCcPC6CActor(Level* level, Parser
         parser.Next();
         while (!parser.IsAtEnd() && parser.Depth() > depth) {
             if (prop->ParseProperty(parser)) {
-                parser.Expect("");
+                parser.Expect(&lbl_80259E70[0]);
                 parser.Next();
             } else {
                 parser.ReportUnknown("Prop property");
@@ -1413,7 +1434,7 @@ CActor* AddActor__6CLevelFP6CActorP6CActor(Level* level, CActor* actor, CActor* 
         if (actor->fragmentNumber) {
             char name[16];
             x_sprintf__FPcPCce(name, "%i", actor->fragmentNumber);
-            CActor* loaded = level->fragments->Get(AddFragment__6CLevelFP6CActorPCcPCci(level, 0, name, "", 1));
+            CActor* loaded = level->fragments->Get(AddFragment__6CLevelFP6CActorPCcPCci(level, 0, name, lbl_80259E70, 1));
             fragment = loaded;
         } else {
             AddActor__10CActorTreeFP6CActor(level->actors, actor);
@@ -1440,6 +1461,8 @@ CActor* AddActor__6CLevelFP6CActorP6CActor(Level* level, CActor* actor, CActor* 
     AddChildren__6CLevelFP6CActor(level, actor);
     return actor;
 }
+
+extern "C" const char lbl_8025A260[] = "<none>";    // the name of an actor type that has none
 
 void AddChildren__6CLevelFP6CActor(Level* level, CActor* parent) {
     for (CActor* child = parent->FirstChild(); child; child = child->next) {
@@ -2515,6 +2538,9 @@ Microphone* AddMenuMicrophone__6CLevelFv(Level* level) {
     }
     return microphone;
 }
+
+// A string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
+extern "C" const char lbl_8025A45C[] = "Blocking on an async load for CRC=%x.\n";
 
 // CLevel::FindActorsInBox: players, the level itself or, for other kinds, actors of the collision grid
 void fn_8004FE84(const Level* level, QuickVector<CActor*>& actors, const Box& box, int kinds) {
