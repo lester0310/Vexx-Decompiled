@@ -590,6 +590,8 @@ inline void RemoveFrom(Vector<CActor*>& actors, CActor* const& actor) {
 
 inline bool UpdatesBefore(CActor* const& a, CActor* const& b) { return a->updateOrder < b->updateOrder; }
 
+inline bool UpdatesEarly(const CActor* actor) { return actor->updateOrder < 0; }
+
 // Keeps the list in the order of updateOrder.
 inline void InsertByOrder(Vector<CActor*>& actors, CActor* actor) {
     if (actor->active) {
@@ -1694,7 +1696,7 @@ void fn_8004AEA4(Level* level, const float* times, const QuickVector<CActor*>& a
             fn_800C00D4(actor, times[actor->timeKind]);
         } else if (actor->active) {
             if (actor->updateOrder) {
-                if (actor->updateOrder < 0)
+                if (UpdatesEarly(actor))
                     InsertByOrder(level->earlyActors, actor);
                 else
                     InsertByOrder(level->lateActors, actor);
