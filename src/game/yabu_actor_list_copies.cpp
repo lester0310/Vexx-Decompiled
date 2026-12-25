@@ -1,0 +1,73 @@
+// Vexx (GJXP51) - separate copies of the container members of the Yabu bosses: actors with a number
+// Range: 0x80254848 - 0x80254F64. The Yabu files (0x801B7874 and later) are the first that call them.
+#include "game/stl_containers.hpp"
+#include "game/x_list.hpp"
+#include "game/engine_runtime_tail_types.hpp"
+
+extern "C" {
+float* AddActorFloat(ActorFloatList* self, ActorLink* actor) {
+    float* info = 0;
+    if (actor) {
+        self->push_back(ActorFloatList::Item(ActorLink(actor), float()));
+        info = &self->back().info;
+    }
+    return info;
+}
+
+void fn_802549C0(PairVector* self, unsigned int count) { self->reserve(count); }
+
+void fn_80254AEC(PairVector* self, unsigned int count, const PairVector::Item& value) {
+    self->clear();
+    fn_802549C0(self, count);
+    for (; count != 0; --count) {
+        if (self->capacity <= self->last)
+            fn_802549C0(self, self->size() + 1);
+        self->append(value);
+    }
+}
+
+void fn_80254BBC(PairVector* self, int flags) {
+    self->clear();
+    x_std::deallocate(self->first);
+    if (flags & 1)
+        __builtin_delete(self);
+}
+
+void fn_80254C58(RandomTimer* self) {
+    self->left = self->base + x_frand(-self->spread, self->spread);
+    self->left = x_std::max(self->left, 0.0f);
+    self->elapsed = 0.0f;
+}
+
+ListHeader* fn_80254CC8(ListHeader* self) { return self->init(); }
+
+ActorFloatList::iterator BeginActorFloats(ActorFloatList* self) { return self->begin(); }
+
+ActorFloatList::iterator EndActorFloats(ActorFloatList* self) { return self->end(); }
+
+ActorLink* GetActorOfFloat(const ActorFloatList::iterator& position) { return (*position).actor.target; }
+
+LinkList::iterator fn_80254D28(LinkList* self, const LinkList::iterator& position) { return self->erase(position); }
+
+float* GetActorFloat(const ActorFloatList::iterator& position) { return &(*position).info; }
+
+unsigned int CountActorFloats(const ActorFloatList* self) { return self->count; }
+
+FloatPair* fn_80254DE8(FloatPair* self, const float& a, const float& b) { return new (reinterpret_cast<InPlace*>(self)) FloatPair(a, b); }
+
+PairVector* fn_80254E00(PairVector* self, unsigned int count, const PairVector::Item& value) {
+    self->init();
+    fn_80254AEC(self, count, value);
+    return self;
+}
+
+IntPair* fn_80254E48(IntPair* first, IntPair* last, const IntPair& value) { return Find(first, last, value); }
+
+bool fn_80254E8C(const LinkList* self) { return self->count == 0; }
+
+void fn_80254E9C(LinkList* self, int flags) {
+    self->clear();
+    if (flags & 1)
+        __dl__19CGameClassAllocatorPv(self);
+}
+}

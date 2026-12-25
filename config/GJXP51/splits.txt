@@ -696,7 +696,15 @@ game/predefined_link_causes.cpp:
 	.rodata     start:0x8025C738 end:0x8025C918
 
 game/link_event_parameters.cpp:
-	.text       start:0x8005BD80 end:0x80063790
+	.text       start:0x8005BD80 end:0x8005F2A0
+
+game/predefined_link_conditionals.cpp:
+	.text       start:0x8005F2A0 end:0x800614B8
+	.rodata     start:0x8025CEF0 end:0x8025D470
+
+game/link_events_front.cpp:
+	.text       start:0x800614B8 end:0x80063790
+	.rodata     start:0x8025D470 end:0x8025DFB8
 
 game/scene_particles_link_events_suite.cpp:
 	.text       start:0x80063790 end:0x8006AFA8
@@ -7951,5 +7959,14 @@ game/engine_safe_ptr_bridge.cpp:
 game/actor_list_push.cpp:
 	.text       start:0x80251D74 end:0x80251E30
 
+game/minigame_container_copies.cpp:
+	.text       start:0x80251E30 end:0x80254298
+
+game/minigame_camera_list_copies.cpp:
+	.text       start:0x80254298 end:0x80254848
+
+game/yabu_actor_list_copies.cpp:
+	.text       start:0x80254848 end:0x80254F64
+
 game/engine_level_runtime_tail.cpp:
-	.text       start:0x80251E30 end:0x80256F3C
+	.text       start:0x80254F64 end:0x80256F3C

@@ -79,13 +79,15 @@ struct PlaceInfo {
     float x, y;
     PlaceInfo() : x(0.0f), y(0.0f) {}
 };
+extern "C" const float lbl_8027D93C;     // 0.0f; it stands with the file of the first caller
+extern "C" const float lbl_8028A974[];    // 0.0f; it stands with the file of the follow camera
 struct FollowInfo {
     int word0;
     int word4;
     int word8;
     float x, y, z, w;               // 12
     int word28;
-    FollowInfo() : word0(1), word4(0), word8(1), x(0.0f), y(0.0f), z(0.0f), w(0.0f), word28(0) {}
+    FollowInfo() : word0(1), word4(0), word8(1), x(*lbl_8028A974), y(*lbl_8028A974), z(*lbl_8028A974), w(*lbl_8028A974), word28(0) {}
 };
 struct ActorFloatList : x_std::list<ActorInfo<float> > { typedef ActorInfo<float> Item; };
 struct ActorPlaceList : x_std::list<ActorInfo<PlaceInfo> > { typedef ActorInfo<PlaceInfo> Item; };
@@ -361,7 +363,7 @@ struct StageActor : StageModes {
             AddPhysics__6CActorFv(this);
         return physics;
     }
-    bool IsDead() const { return !health || health->points <= 0.0f; }
+    bool IsDead() const { return !health || health->points <= lbl_8027D93C; }
     int ModeId() const { return mode ? mode->id : 0; }
     StageActor* Associate() const;
 };

@@ -2975,7 +2975,11 @@
    "lbl_802AAC90"
   ]
  ],
- "engine_level_runtime_tail.o": [
+ "minigame_container_copies.o": [
+  [
+   "_DT_safe_ptr_CActor",
+   "_._t8safe_ptr1Z6CActor"
+  ],
   [
    "__10TimedValueif",
    "fn_802524CC"
@@ -2995,7 +2999,9 @@
   [
    "PushBackMessage",
    "push_back__Q25x_std68vector<P16CVexxTextMessage,Q25x_std30allocator<P16CVexxTextMessage>>FRCP16CVexxTextMessage"
-  ],
+  ]
+ ],
+ "minigame_camera_list_copies.o": [
   [
    "CountMiniGameActors",
    "size__Q25x_std192list<Q25x_std72pair<17safe_ptr,Q223CMiniGameCameraBehavior17ActorToFollowInfo>,Q25x_std93allocator<Q25x_std72pair<17safe_ptr,Q223CMiniGameCameraBehavior17ActorToFollowInfo>>>CFv"
@@ -3003,7 +3009,9 @@
   [
    "GetMiniGameInfo",
    "Info__70CActorInfoList<6CActor,Q223CMiniGameCameraBehavior17ActorToFollowInfo>FRCQ35x_std192list<Q25x_std72pair<17safe_ptr<6CActor>,Q223CMiniGameCameraBehavior17ActorToFollowInfo>,Q25x_std93allocator<Q25x_std72pair<17safe_ptr<6CActor>,Q223CMiniGameCameraBehavior17ActorToFollowInfo>>>8iterator"
-  ],
+  ]
+ ],
+ "yabu_actor_list_copies.o": [
   [
    "AddActorFloat",
    "Add__25CActorInfoList<6CActor,f>FP6CActor"
@@ -3027,6 +3035,12 @@
   [
    "CountActorFloats",
    "size__Q25x_std102list<Q25x_std27pair<17safe_ptr,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr,f>>>CFv"
+  ]
+ ],
+ "engine_level_runtime_tail.o": [
+  [
+   "_._6CActor",
+   "__dt__6CActorFv"
   ],
   [
    "_._11NamedGroups",
@@ -14926,6 +14940,58 @@
   [
    "Apply__27CLinkEventToChangeCollisionPvT1P6CActor",
    "CLinkEventToChangeCollision::Apply"
+  ]
+ ],
+ "predefined_link_conditionals.o": [
+  [
+   "CLinkConditional_IsTrue",
+   "CLinkConditional::IsTrue"
+  ],
+  [
+   "CActor_IdText",
+   "CActor::IdText"
+  ],
+  [
+   "CShadowManager_IsCollectingShadows",
+   "CShadowManager::IsCollectingShadows"
+  ]
+ ],
+ "link_events_front.o": [
+  [
+   "CSounds_UnSuppressSound",
+   "CSounds::UnSuppressSound"
+  ],
+  [
+   "CSoundManager_PauseAll",
+   "CSoundManager::PauseAll"
+  ],
+  [
+   "CSoundManager_ResumeAll",
+   "CSoundManager::ResumeAll"
+  ],
+  [
+   "CSoundInfo_Parse",
+   "CSoundInfo::Parse"
+  ],
+  [
+   "CLinkEventToChangeTimeOfDay_Apply",
+   "CLinkEventToChangeTimeOfDay::Apply"
+  ],
+  [
+   "CGeneralClock_SetDays",
+   "CGeneralClock::SetDays"
+  ],
+  [
+   "CGeneralClock_SetHours",
+   "CGeneralClock::SetHours"
+  ],
+  [
+   "CGeneralClock_SetMinutes",
+   "CGeneralClock::SetMinutes"
+  ],
+  [
+   "CActor_IdText",
+   "CActor::IdText"
   ]
  ],
  "link_event.o": [
