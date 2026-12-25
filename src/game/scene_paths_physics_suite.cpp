@@ -1,5 +1,4 @@
 // Vexx (GJXP51): scene_paths_physics_suite
-// 15 of 53 functions written. The others are empty stubs.
 //
 // INFERRED: a name such as field324, Slot76 or Argument1_... only tells the place: the byte offset of a field, the number of a virtual
 // function or the position of an argument. The types come from how the code uses the values.
@@ -293,7 +292,6 @@ struct Path {
     vector3 NodePosition(int index) const;
     vector3 NodeScale(int index) const;
     quaternion NodeOrientation(int index) const { return nodes[index]->Orientation(); }
-    void CopyNode(int index, vector3* position, quaternion* rotation, vector3* scale) const;
     virtual ~Path();  // the virtual table pointer is at 68
     virtual int ParseProperty(struct Parser* parser);
 };
@@ -533,19 +531,6 @@ inline vector3 Path::NodePosition(int index) const { return *Position__9CPathNod
 inline int* Find(const Items<int>& items, const int& value) { return fn_802306B0(items.Begin(), items.End(), value); }
 inline void Path::AddNode(PathNode* node) { fn_8022FDB0(&nodes, node); }
 inline vector3 Path::NodeScale(int index) const { return *GetPhyVelocity__15CSimpleParticle(nodes[index]); }
-// The place, rotation and scale of one node.
-inline void Path::CopyNode(int index, vector3* position, quaternion* rotation, vector3* scale) const {
-    const vector3& place = NodePosition(index);
-    *position = place;
-    if (rotation && hasTurns) {
-        const quaternion& turn = NodeOrientation(index);
-        *rotation = turn;
-    }
-    if (scale && hasScales) {
-        const vector3& size = NodeScale(index);
-        *scale = size;
-    }
-}
 inline float Distance(const vector3& a, const vector3& b) {
     float x = a.x - b.x;
     float y = a.y - b.y;
@@ -554,9 +539,9 @@ inline float Distance(const vector3& a, const vector3& b) {
 }
 // A cubic curve a * t^3 + b * t^2 + c * t + d.
 inline void CurvePoint(vector3* point, float t, const vector3& a, const vector3& b, const vector3& c, const vector3& d) {
-    point->x = a.x * t * t * t + (b.x * t * t + (c.x * t + d.x));
-    point->y = a.y * t * t * t + (b.y * t * t + (c.y * t + d.y));
-    point->z = a.z * t * t * t + (b.z * t * t + (c.z * t + d.z));
+    point->x = d.x + c.x * t + b.x * t * t + a.x * t * t * t;
+    point->y = d.y + c.y * t + b.y * t * t + a.y * t * t * t;
+    point->z = d.z + c.z * t + b.z * t * t + a.z * t * t * t;
 }
 // The curve from start to end with the given tangents.
 inline void CurveCoefficients(const vector3& start, const vector3& end, const vector3& leaving, const vector3& arriving, vector3& a, vector3& b, vector3& c, vector3& d) {
@@ -580,7 +565,10 @@ struct Floats : Items<float> {
 };
 inline quaternion::quaternion(const vector3& axis, float newW) : x(axis.x), y(axis.y), z(axis.z), w(newW) {}
 // The rotation between a and b at a part of the way.
-inline quaternion Blend(quaternion a, quaternion b, float part) {
+inline quaternion Blend(const quaternion& from, const quaternion& to, float part) {
+    quaternion result;
+    quaternion a = from;
+    quaternion b = to;
     float cosine = a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
     if (cosine <= 0.0f) {
         b.x = -b.x;
@@ -600,7 +588,6 @@ inline quaternion Blend(quaternion a, quaternion b, float part) {
     float scale = 1.0f / sine;
     float first = x_sin__Ff(angle - turn) * scale;
     float second = x_sin__Ff(turn) * scale;
-    quaternion result;
     result.x = first * a.x + second * b.x;
     result.y = first * a.y + second * b.y;
     result.z = first * a.z + second * b.z;
@@ -744,7 +731,11 @@ int GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(const Path* self, floa
     if (self->type == 1) {
         if (time >= self->length) {
             int last = self->nodes.size() - 1;
-            self->CopyNode(last, position, rotation, scale);
+            *position = self->NodePosition(last);
+            if (rotation && self->hasTurns)
+                *rotation = self->NodeOrientation(last);
+            if (scale && self->hasScales)
+                *scale = self->NodeScale(last);
             return last;
         }
     } else
@@ -754,48 +745,63 @@ int GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(const Path* self, floa
     float start = 0.0f;
     float end = 0.0f;
     int count = self->nodes.size();
-    for (int i = 0; i < count; ++i) {
-        PathNode* node = self->nodes[i];
-        PathNode* next;
-        int nextIndex;
-        start = node->leaveTime;
-        if (i < count - 1) {
-            nextIndex = i + 1;
-            next = self->nodes[nextIndex];
-            end = next->arriveTime;
-        } else if (self->type == 2) {
-            nextIndex = 0;
-            next = self->nodes[0];
-            end = start + next->duration;
-        } else {
-            next = node;
-            nextIndex = i;
-            end = next->arriveTime;
-        }
-        if (time >= node->arriveTime && time < node->leaveTime) {
-            self->CopyNode(i, position, rotation, scale);
-            return i;
-        }
-        if (time >= start && time < end) {
-            index = i;
-            break;
-        }
-        if (self->type == 3) {
-            start = next->returnLeaveTime;
-            end = node->returnArriveTime;
-            if (time >= next->returnArriveTime && time < start) {
-                self->CopyNode(nextIndex, position, rotation, scale);
-                return nextIndex;
+    int i = 0;
+    if (count > 0) {
+        do {
+            PathNode* node = self->nodes[i];
+            PathNode* next;
+            int nextIndex;
+            start = node->leaveTime;
+            if (i < count - 1) {
+                nextIndex = i + 1;
+                next = self->nodes[nextIndex];
+                end = next->arriveTime;
+            } else if (self->type == 2) {
+                nextIndex = 0;
+                next = self->nodes[0];
+                end = start + next->duration;
+            } else {
+                next = node;
+                nextIndex = i;
+                end = next->arriveTime;
+            }
+            if (time >= node->arriveTime && time < node->leaveTime) {
+                *position = self->NodePosition(i);
+                if (rotation && self->hasTurns)
+                    *rotation = self->NodeOrientation(i);
+                if (scale && self->hasScales)
+                    *scale = self->NodeScale(i);
+                return i;
             }
             if (time >= start && time < end) {
-                index = nextIndex;
-                isReturning = 1;
+                index = i;
                 break;
             }
-        }
+            if (self->type == 3) {
+                start = next->returnLeaveTime;
+                end = node->returnArriveTime;
+                if (time >= next->returnArriveTime && time < start) {
+                    *position = self->NodePosition(nextIndex);
+                    if (rotation && self->hasTurns)
+                        *rotation = self->NodeOrientation(nextIndex);
+                    if (scale && self->hasScales)
+                        *scale = self->NodeScale(nextIndex);
+                    return nextIndex;
+                }
+                if (time >= start && time < end) {
+                    index = nextIndex;
+                    isReturning = 1;
+                    break;
+                }
+            }
+        } while (++i < count);
     }
     if (index == -1) {
-        self->CopyNode(0, position, rotation, scale);
+        *position = self->NodePosition(0);
+        if (rotation && self->hasTurns)
+            *rotation = self->NodeOrientation(0);
+        if (scale && self->hasScales)
+            *scale = self->NodeScale(0);
         return 0;
     }
     int nextIndex;
@@ -805,32 +811,44 @@ int GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(const Path* self, floa
         else if (self->type == 2)
             nextIndex = 0;
         else {
-            self->CopyNode(index, position, rotation, scale);
+            *position = self->NodePosition(index);
+            if (rotation && self->hasTurns)
+                *rotation = self->NodeOrientation(index);
+            if (scale && self->hasScales)
+                *scale = self->NodeScale(index);
             return index;
         }
     } else {
         if (index > 0)
             nextIndex = index - 1;
         else {
-            self->CopyNode(index, position, rotation, scale);
+            *position = self->NodePosition(index);
+            if (rotation && self->hasTurns)
+                *rotation = self->NodeOrientation(index);
+            if (scale && self->hasScales)
+                *scale = self->NodeScale(index);
             return index;
         }
     }
     PathNode* node = self->nodes[index];
     PathNode* next = self->nodes[nextIndex];
+    PathNode* first = node;
     float part = (time - start) / (end - start);
     if (self->type == 3 && nextIndex < index) {
-        PathNode* other = node;
         node = next;
-        next = other;
+        next = first;
         part = 1.0f - part;
     }
     if (position)
         CurvePoint(position, part, node->cubic, node->square, node->linear, node->constant);
-    if (rotation && self->hasTurns)
-        *rotation = Blend(node->Orientation(), next->Orientation(), part);
+    if (rotation && self->hasTurns) {
+        quaternion from = node->orientation;
+        quaternion to = next->Orientation();
+        *rotation = Blend(from, to, part);
+    }
     if (scale && self->hasScales) {
-        vector3 change = *GetPhyVelocity__15CSimpleParticle(next) - *GetPhyVelocity__15CSimpleParticle(node);
+        vector3 change;
+        change = *GetPhyVelocity__15CSimpleParticle(next) - *GetPhyVelocity__15CSimpleParticle(node);
         *scale = change * part + *GetPhyVelocity__15CSimpleParticle(node);
     }
     return index;

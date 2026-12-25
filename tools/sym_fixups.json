@@ -5545,6 +5545,22 @@
  ],
  "engine_camera_mesh_transform_suite.o": [
   [
+   "erase__Q25x_stdt4list2ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoZQ25x_stdt9allocator1ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoGQ35x_stdt4list2ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoZQ25x_stdt9allocator1ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfo8iterator",
+   "erase__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>FQ35x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>8iterator"
+  ],
+  [
+   "sym_ReduceNearbyActors",
+   "Reduce__52CActorInfoList<6CActor,Q27CPortal16CNearbyActorInfo>Fv"
+  ],
+  [
+   "sym_ReservePartInfos",
+   "reserve__Q25x_std86vector<Q214CCollisionPart9CPartInfo,Q25x_std39allocator<Q214CCollisionPart9CPartInfo>>FUi"
+  ],
+  [
+   "sym_PushPartInfo",
+   "push_back__Q25x_std86vector<Q214CCollisionPart9CPartInfo,Q25x_std39allocator<Q214CCollisionPart9CPartInfo>>FRCQ214CCollisionPart9CPartInfo"
+  ],
+  [
    "Negate__10quaternion",
    "quaternion::Negate"
   ],
@@ -5677,10 +5693,6 @@
    "erase__Q25x_std72list<Q210CLightning7CBranch,Q25x_std33allocator<Q210CLightning7CBranch>>FQ35x_std72list<Q210CLightning7CBranch,Q25x_std33allocator<Q210CLightning7CBranch>>8iterator"
   ],
   [
-   "erase__Q25x_stdt4list2ZQ25x_std4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoZQ25x_stdt9allocator1ZQ25x_std4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoGQ35x_stdt4list2ZQ25x_std4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoZQ25x_stdt9allocator1ZQ25x_std4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfo8iterator",
-   "erase__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>FQ35x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>8iterator"
-  ],
-  [
    "erase__Q25x_stdt6vector2ZP18CMachineConnectionZQ25x_stdt9allocator1ZP18CMachineConnectionPP18CMachineConnection",
    "erase__Q25x_std72vector<P18CMachineConnection,Q25x_std32allocator<P18CMachineConnection>>FPP18CMachineConnection"
   ],
@@ -5743,10 +5755,6 @@
   [
    "__Q214CActorTypeInfo16CModeInformation",
    "__ct__Q214CActorTypeInfo16CModeInformationFv"
-  ],
-  [
-   "Reduce__t14CActorInfoList2Z6CActorZQ27CPortal16CNearbyActorInfo",
-   "Reduce__52CActorInfoList<6CActor,Q27CPortal16CNearbyActorInfo>Fv"
   ],
   [
    "insert__Q25x_stdt6vector2ZPQ214CActorTypeInfo16CModeInformationZQ25x_stdt9allocator1ZPQ214CActorTypeInfo16CModeInformationUiUiRCPQ214CActorTypeInfo16CModeInformation",
