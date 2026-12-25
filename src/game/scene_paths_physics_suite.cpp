@@ -578,7 +578,7 @@ inline quaternion Blend(const quaternion& from, const quaternion& to, float part
         cosine = a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
     }
     float sine = 1.0f - cosine * cosine;
-    if (sine < 0.001 && sine > -0.001)
+    if (sine < 0.0f)
         sine = -sine;
     sine = x_sqrt__Ff(sine);
     if (sine < 0.001 && sine > -0.001)
