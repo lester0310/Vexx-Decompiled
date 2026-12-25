@@ -21,18 +21,20 @@ int fn_801E87E0(const CWallClimber* self, const CCollision& hit, const vector3* 
 
 // 0x801E894C (840 bytes)
 int fn_801E894C(const CWallClimber* self, CCollision& found, const vector3& position, const vector3& normal, const vector3& direction) {
-    int result = 0;
     CSpaceProbe probe(self->level, self->radius, self->mask, vector3(1.0f, 0.0f, 0.0f), vector3(0.0f, 1.0f, 0.0f), vector3(0.0f, 0.0f, 1.0f));
     probe.position = position;
+    int result = 0;
     if (probe.MoveBy(normal * (-self->radius * 2.5f))) {
         vector3 side = direction;
         float length = side.Length();
-        if (!(length > 0.0f)) {
+        if (length > 0.0f) {
+            side *= -1.0f / length;
+        } else {
             side = normal.Cross(lbl_8031ECF4);
             length = side.Length();
+            if (length > 0.0f)
+                side *= -1.0f / length;
         }
-        if (length > 0.0f)
-            side *= -1.0f / length;
         if (probe.MoveAlong(side, self->radius * 4.0f)) {
             result = 0;
         } else if (fn_801E87E0(self, probe.collision, &normal, &direction)) {
