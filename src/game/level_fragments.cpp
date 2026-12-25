@@ -111,9 +111,6 @@ void fn_80052E90(int initialize, int priority) {
 }
 
 extern "C" {
-extern const float lbl_8025A6E8;
-extern const float lbl_8025A6EC;
-extern const float lbl_8025A6F0;
 void fn_80126170(void* self);
 }
 
@@ -128,9 +125,9 @@ struct FloatVector {
 
     FloatVector() {}
     FloatVector(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
-    void SetDown(float x_, const float& down, float z_) {
+    void Set(float x_, float y_, float z_) {
         x = x_;
-        y = -down;
+        y = y_;
         z = z_;
     }
 };
@@ -152,20 +149,26 @@ class CLevelProperties {
 
 public:
     CLevelProperties();
-    void Clear() {
-        field16 = field12 = 1.0f;
+    // INFERRED: the name. Retail loads the constant of these members later than the constructor's own.
+    void ClearSettings() {
+        field12 = 1.0f;
+        field16 = 1.0f;
         field20 = 0;
         field24 = 0;
         field36 = 0;
         field40 = 0;
-        gravity.SetDown(0.0f, lbl_8025A6EC, 0.0f);
-        field112 = field108 = -1;
     }
 };
 
 // 0x80052EBC (152 bytes): fn_80052EBC
+// INFERRED: the name. Retail negates the loaded value.
+static inline float StandardGravity() { return 9.8f; }
+
 CLevelProperties::CLevelProperties() {
-    Clear();
+    ClearSettings();
+    gravity.Set(0.0f, -StandardGravity(), 0.0f);
+    field108 = -1;
+    field112 = -1;
 }
 
 extern "C" {
