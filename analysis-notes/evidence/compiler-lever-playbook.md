@@ -2412,3 +2412,16 @@ Lever: the constructor call stands in an inline function whose result sets the f
 | Retail loads a field again where ours reuses the first load, and nothing is stored between | One of the two reads goes through a member object that starts before the field (`actor->traits.has(0x80)`), so gcse sees another address. `volatile` also works but is a fake | `fn_800D7084`, `fn_800D739C` |
 | A compare is repeated or copied (`mcrf`) at a loop for no visible reason, or registers differ after a chain of tests | The source has a test or a whole block that is never true and leaves no instructions. Do not guess it: read it in the PS2 code (`tools/names/ps2_disasm.py`) | `fn_800B0C98` 6 to 0, `fn_8005B898` 5 to 0 |
 | `fneg` of a loaded constant, and the order of the constant loads does not fit | The constant comes from an inline function: `-StandardGravity()`. A literal `-9.8f` becomes one constant | `fn_80052EBC` 5 to 0 |
+
+## `lwz r0,END; ...; mr rN,r0; cmpw rI,rN` before a list loop (`pad_opponent_choice`, 2026-12-24)
+
+Retail loads the end of a list into a scratch register and copies it before the first compare; a plain `end` gives a direct `lwz rN`, an iterator structure gives the copy after the branch.
+Lever: the end goes through a long-lived variable that is assigned again in the same block: `IntList::Iterator last(list.end()); near = last.p; int* end = near; for (near = list.begin(); ...)`.
+cse keeps `near` as canonical and writes `end = near`; gcse cannot propagate that copy because `near` changes later in the block; combine and regmove leave `tmp = mem; end = tmp`.
+Without the temporary object cse swaps `tmp = mem; near = tmp` and one more `mr` appears. Evidence: `analysis-notes/units/pad_opponent_choice/index.md`.
+
+## Order of several `li` at the start and which local is on the stack (`ps2_material_and_shadow_managers`, 2026-12-24)
+
+When the registers run out, the order of ALL declarations with a start value decides which local is spilled and whether reload takes its constant from another register (`stw r14,124(r1)`
+instead of `li r0,-1; stw r0`). Try all orders of the neighbours too (120 for five), not only of the two variables in the difference. A load that retail does after the `this` adjustment of a
+virtual call is an assignment inside the argument list (`f(a, last = p->x)`).
