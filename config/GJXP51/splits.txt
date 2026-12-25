@@ -802,6 +802,7 @@ game/emit_shape_tri.cpp:
 
 game/load_particle.cpp:
 	.text       start:0x8008E0C0 end:0x800946F4
+	.rodata     start:0x8026342C end:0x80264CF4
 
 game/part_def.cpp:
 	.text       start:0x800946F4 end:0x800955A4

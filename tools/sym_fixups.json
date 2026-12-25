@@ -6968,6 +6968,13 @@
    "lbl_8026EAD8"
   ]
  ],
+ "simple_particle.o": [
+  [
+   ".rodata",
+   "0x8026FA20",
+   "rodata"
+  ]
+ ],
  "fn_8022b8e0.o": [
   [
    ".rodata",
