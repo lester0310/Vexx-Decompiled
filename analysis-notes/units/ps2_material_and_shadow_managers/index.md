@@ -25,3 +25,8 @@ Materials, lights and shadows on the GameCube, 0x801FEF00-0x80201EE8.
 ## Blockers
 
 - `fn_80200D58`: 13 of 170 differ (not part of this pass).
+- 2026-12-24 (Fable pass, linked): the unit is `Object(Matching, ...)`, 36 of 36, DOL SHA-1 OK, `verify_unit.py --all` 0 FAIL, 0 asm. Steps:
+  - `.rodata` 0x80288CE0-0x80288F50 in `splits.txt`. The last constant (0.5 at 0x80288F50) is `extern const`: our section is aligned to 8 and its padding would push `ps2_system_install`.
+  - The three `x_debug.hpp` strings (0x80288E30) are named arrays in front of the shadow manager's constructor, where retail has them.
+  - `fn_80200D58`: `depth` is declared before `GXBegin`, so its constant comes after 0, 4, 1. The 13 "different" instructions of `check.py` are only the pipe address: retail's split object has the number, ours the symbol `GXWGFifo`; the linked bytes are equal. A cast of 0xCC008000 gives `lis; ori` and is wrong (23).
+  - `config.yml`: one `add_relocations` entry (`ha` at 0x801FF5E0 to `lbl_80288D90`), which the splitter did not find.

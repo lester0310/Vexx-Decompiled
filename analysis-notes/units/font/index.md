@@ -36,3 +36,5 @@ Compiled with `-mps-float`. Types stand before `#pragma implementation`, or thei
   in the loop, so the second pass counts 131 instructions and moves two addresses out (`threshold * life >= count`: 142, 136, 130). With the counter it is 130 or less and three move out.
   Measured before that, all 62 to 63 with the plain test: `letter` as `unsigned char`, `unsigned`, `short`; `from` as `const char*`; `from[i]`. Pointers to `positions` and `uv` gave 34,
   pointers to all three arrays 93. The counter with the old test (`(nextX = x + width) < left`) stays at 3.
+- 2026-12-24 (Fable pass, linked): `Object(Matching, ...)`, 20 of 20, DOL SHA-1 OK, `verify_unit.py --all` 0 FAIL. The local `view` type is `long long[55]` (440 bytes, aligned to 8): retail puts `s_view` at 0x80309C20
+  and leaves 4 bytes free after `debug_channels` (ends at 0x80309C1C). With `char[440]` the object was linked at 0x80309C1C and 11 addresses differed.

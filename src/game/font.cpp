@@ -47,7 +47,8 @@ public:
 
 class view {
 public:
-    char field0[440];
+    // 440 bytes, aligned to 8: retail puts s_view at 0x80309C20 and leaves 4 bytes free before it.
+    long long field0[55];
 
     view() __asm__("__ct__4viewFv");
     ~view();
