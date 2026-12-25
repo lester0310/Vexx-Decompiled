@@ -48,7 +48,7 @@ static inline bool Normalize(vector3& v) {
 extern "C" int fn_801733D8(CPlayerObject* self, const CCollision* col) {
     int state = 1;
     if (!IsStickCentered(self)) {
-        vector3 into = col->m_normal;
+        vector3 into = col->m_contact.m_normal;
         Negate(into);
         vector3 facing = self->m_heading;
         Normalize(facing);

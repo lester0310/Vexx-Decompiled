@@ -115,7 +115,7 @@ static inline int ContactKind(const CActor& actor, int special, int normal) {
 
 int CActor::DetermineCollisionStatus(const CActor& from, const CActor& to, const CCollision& collision) {
     int result = 0;
-    float y = collision.m_normal.y;
+    float y = collision.m_contact.m_normal.y;
     float faceY = collision.FaceNormal().y;
     if (y >= lbl_8030A040 || faceY >= lbl_8030A040)
         result = static_cast<unsigned char>(ContactKind(to, 3, 2));

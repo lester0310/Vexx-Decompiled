@@ -38,7 +38,7 @@ int CPlayerObject::HandleCollisionFromActor(CActor& arg2, const CCollision& arg3
                 flag = 0;
             }
             if (flag != 0) {
-                if (SurfaceIsWall(arg3.m_normal) == 0) {
+                if (SurfaceIsWall(arg3.m_contact.m_normal) == 0) {
                     if (r28 == 0) {
                         cond = 1;
                     }

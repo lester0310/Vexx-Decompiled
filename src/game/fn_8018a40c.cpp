@@ -15,9 +15,7 @@ struct VEnt {
     void (*fn)(void*, void*);
 };
 
-struct CCollision {
-    char data[104];
-};
+#include "game/collision_record.hpp"
 
 extern "C" {
 extern float g_NoControlDelay_22868;

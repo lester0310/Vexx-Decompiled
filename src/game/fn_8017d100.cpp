@@ -28,7 +28,7 @@ static inline bool IsSteep(const vector3& normal) {
     return false;
 }
 
-static inline const vector3& Normal(const CCollision* part) { return part->m_normal; }
+static inline const vector3& Normal(const CCollision* part) { return part->m_contact.m_normal; }
 
 static inline bool FindWall(const CPlayerObject* self, CCollision& collision, vector3 start, const vector3& forward, float radius) {
     bool found = false;
@@ -63,7 +63,7 @@ static inline bool CanCollide(const CActor* a, const CActor* b) {
 
 static inline bool IsCarrying(const CPlayerObject* player) { return player->m_carried != 0; }
 
-static inline bool IsClear(const CCollisionFace* part, unsigned int mask) { return (part->m_flags & mask) == 0; }
+static inline bool IsClear(const CCollision::CFace* part, unsigned int mask) { return (part->m_flags & mask) == 0; }
 
 static inline bool IsClimbable(const CCollision* part) { bool climbable = true;
     if (part->m_face) {

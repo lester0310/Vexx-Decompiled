@@ -216,28 +216,24 @@
    "_6CActor_virtual_table"
   ],
   [
-   "__dt__22safe_ptr_base_6CActor_Fv",
-   "__dt__22safe_ptr_base<6CActor>Fv"
-  ],
-  [
    "clear__41CInlineList_6CActor_18CActorSiblingLinks_Fb",
    "clear__41CInlineList<6CActor,18CActorSiblingLinks>Fb"
   ],
   [
-   "__dt__Q25x_std66vector_16CRechargingCause_Q25x_std29allocator_16CRechargingCause__Fv",
-   "__dt__Q25x_std66vector<16CRechargingCause,Q25x_std29allocator<16CRechargingCause>>Fv"
+   "FaceNormal__C10CCollision",
+   "FaceNormal__10CCollisionCFv"
   ],
   [
-   "__dt__Q25x_std32vector_f_Q25x_std12allocator_f__Fv",
-   "__dt__Q25x_std32vector<f,Q25x_std12allocator<f>>Fv"
+   "GetLeftOverMovement__C10CCollisionR7vector3",
+   "GetLeftOverMovement__10CCollisionCFR7vector3"
   ],
   [
-   "__dt__Q25x_std90vector_Q26CActor19CUpdateFunctionInfo_Q25x_std41allocator_Q26CActor19CUpdateFunctionInfo__Fv",
-   "__dt__Q25x_std90vector<Q26CActor19CUpdateFunctionInfo,Q25x_std41allocator<Q26CActor19CUpdateFunctionInfo>>Fv"
+   "LeftOverMovement__C10CCollision",
+   "LeftOverMovement__10CCollisionCFv"
   ],
   [
-   "__dt__Q25x_std92list_Q26CActor21CParticleOwnedByActor_Q25x_std43allocator_Q26CActor21CParticleOwnedByActor__Fv",
-   "__dt__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>Fv"
+   "UnitTangent__C10CCollision",
+   "UnitTangent__10CCollisionCFv"
   ]
  ],
  "enemies_csliph_modes.o": [
@@ -4856,10 +4852,6 @@
   [
    "ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi",
    "ListCollidingActors__6CLevelCFR22CQuickVector<P6CActor>RCQ212Intersection4CBoxi"
-  ],
-  [
-   "__dt__Q25x_std32vector_f_Q25x_std12allocator_f__Fv",
-   "__dt__Q25x_std32vector<f,Q25x_std12allocator<f>>Fv"
   ],
   [
    "RecursionCount_9430",
@@ -10576,14 +10568,6 @@
    "size__Q25x_std196list<Q25x_std74pair<17safe_ptr,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>,Q25x_std95allocator<Q25x_std74pair<17safe_ptr,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>>>CFv"
   ],
   [
-   "__ct__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRCQ25x_std19allocator_7vector3_",
-   "__ct__Q25x_std46vector<7vector3,Q25x_std19allocator<7vector3>>FRCQ25x_std19allocator<7vector3>"
-  ],
-  [
-   "__dt__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__Fv",
-   "__dt__Q25x_std46vector<7vector3,Q25x_std19allocator<7vector3>>Fv"
-  ],
-  [
    "GenerateGeodesicFacePoints__FRC7vector3RC7vector3RC7vector3RQ25x_std46vector_7vector3_Q25x_std19allocator_7vector3__i",
    "GenerateGeodesicFacePoints__FRC7vector3RC7vector3RC7vector3RQ25x_std46vector<7vector3,Q25x_std19allocator<7vector3>>i"
   ],
@@ -10840,56 +10824,6 @@
   [
    "AbsoluteHeartNumber",
    "CJinxedGame::AbsoluteHeartNumber"
-  ]
- ],
- "fn_8017f34c.o": [
-  [
-   "unused.27",
-   "lbl_8031D0D8"
-  ],
-  [
-   "_.tmp_0.28",
-   "lbl_8031D0E4"
-  ],
-  [
-   "up.29",
-   "lbl_8031D0E8"
-  ],
-  [
-   "_.tmp_1.30",
-   "lbl_8031D0F4"
-  ],
-  [
-   "startOffset.31",
-   "lbl_8031D0F8"
-  ],
-  [
-   "_.tmp_2.32",
-   "lbl_8031D104"
-  ],
-  [
-   "rise.33",
-   "lbl_8031D108"
-  ],
-  [
-   "_.tmp_3.34",
-   "lbl_8031D114"
-  ],
-  [
-   "raised.35",
-   "lbl_8031D118"
-  ],
-  [
-   "_.tmp_4.36",
-   "lbl_8031D124"
-  ],
-  [
-   "back.37",
-   "lbl_8031D128"
-  ],
-  [
-   "_.tmp_5.38",
-   "lbl_8031D134"
   ]
  ],
  "fn_80174ca4.o": [
@@ -13210,14 +13144,6 @@
    "__dt__22CWaterMeshBaseResourceFv"
   ],
   [
-   "down.174",
-   "lbl_8031F494"
-  ],
-  [
-   "_.tmp_0.175",
-   "lbl_8031F4A0"
-  ],
-  [
    "Render__22CWaterMeshBaseResourceFPC7matrix4fPCQ25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__",
    "Render__22CWaterMeshBaseResourceFPC7matrix4fPCQ25x_std56vector<P10CAnimTimer,Q25x_std24allocator<P10CAnimTimer>>"
   ],
@@ -13228,18 +13154,6 @@
   [
    "reserve__Q25x_std32vector_f_Q25x_std12allocator_f__FUi",
    "reserve__Q25x_std32vector<f,Q25x_std12allocator<f>>FUi"
-  ],
-  [
-   "__ct__Q25x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___FRCQ25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__",
-   "__ct__Q25x_std196list<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>,Q25x_std95allocator<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>>>FRCQ25x_std95allocator<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>>"
-  ],
-  [
-   "begin__Q25x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___Fv",
-   "begin__Q25x_std196list<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>,Q25x_std95allocator<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>>>Fv"
-  ],
-  [
-   "end__Q25x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___Fv",
-   "end__Q25x_std196list<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>,Q25x_std95allocator<Q25x_std74pair<17safe_ptr<6CActor>,Q225CFreeFollowCameraBehavior17ActorToFollowInfo>>>Fv"
   ],
   [
    "Actor__72CActorInfoList_6CActor_Q225CFreeFollowCameraBehavior17ActorToFollowInfo_FRCQ35x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___8iterator",
@@ -14117,6 +14031,10 @@
   [
    "IsProperty__16CBounceBehaviourRC15CTextFileParser",
    "IsProperty__16CBounceBehaviourFRC15CTextFileParser"
+  ],
+  [
+   "UnitTangent__C10CCollision",
+   "UnitTangent__10CCollisionCFv"
   ]
  ],
  "channel_change_behaviour.o": [
@@ -16669,6 +16587,10 @@
   [
    "EnableNoCameraCollisionFaceFlags",
    "CCameraBehavior::EnableNoCameraCollisionFaceFlags"
+  ],
+  [
+   "SourcePosition__C10CCollision",
+   "SourcePosition__10CCollisionCFv"
   ]
  ],
  "blended_camera.o": [
@@ -17157,14 +17079,6 @@
   [
    "_19CMachinePartFormula.s_isAngle",
    "lbl_8026C3AC"
-  ],
-  [
-   "AlreadyWarned_9802",
-   "AlreadyWarned$9802"
-  ],
-  [
-   "AlreadyWarned_10216",
-   "AlreadyWarned$10216"
   ]
  ],
  "geometry_resource_manager.o": [
@@ -17619,8 +17533,12 @@
    "stripped"
   ],
   [
-   "clear__Q25x_std44list_7matrix4_Q25x_std19allocator_7matrix4__Fv",
-   "clear__Q25x_std44list<7matrix4,Q25x_std19allocator<7matrix4>>Fv"
+   "SourcePosition__C10CCollision",
+   "SourcePosition__10CCollisionCFv"
+  ],
+  [
+   "UnitTangent__C10CCollision",
+   "UnitTangent__10CCollisionCFv"
   ]
  ],
  "swoosh_definition.o": [
@@ -20398,6 +20316,10 @@
   [
    "__ct__Q25x_std70vector_P17CCountdownDisplay_Q25x_std31allocator_P17CCountdownDisplay__FRCQ25x_std31allocator_P17CCountdownDisplay_",
    "__ct__Q25x_std70vector<P17CCountdownDisplay,Q25x_std31allocator<P17CCountdownDisplay>>FRCQ25x_std31allocator<P17CCountdownDisplay>"
+  ],
+  [
+   "FaceNormal__C10CCollision",
+   "FaceNormal__10CCollisionCFv"
   ]
  ],
  "wall_climber.o": [
@@ -30040,6 +29962,12 @@
   [
    "REAPPEAR_DISTANCE_SQRD__25_unnamed_ShadowCreep_cpp_",
    "REAPPEAR_DISTANCE_SQRD__25@unnamed@ShadowCreep_cpp@"
+  ]
+ ],
+ "enemies_wallclimber.o": [
+  [
+   "FaceNormal__C10CCollision",
+   "FaceNormal__10CCollisionCFv"
   ]
  ]
 }

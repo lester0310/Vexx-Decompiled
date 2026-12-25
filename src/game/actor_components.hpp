@@ -274,11 +274,6 @@ public:
     float m_hitStunLeft;    // 24
 };
 
-// A face of the geometry that was hit. INFERRED: the name.
-struct CCollisionFace {
-    char unknown0[25];
-    unsigned char m_flags;  // 25
-};
 class CMaterial {
 public:
     char unknown0[12];
@@ -287,27 +282,7 @@ public:
     char unknown20[16];
     CBounceBehaviour* m_bouncer;  // 36
 };
-class CCollision {
-public:
-    vector3 FaceNormal() const;
-    vector3 BouncedMovement() const;
-
-    const CCollisionFace* m_face;  // 0
-    char unknown4[16];
-    float m_fraction;      // 20: of the movement, before the collision
-    vector3 m_touchPoint;  // 24
-    vector3 m_normal;      // 36
-    CActor* m_source;      // 48: SetSourceAndTargetInfo
-    CActor* m_target;      // 52
-    vector3 m_start;       // 56
-    vector3 m_movement;    // 68
-    CMaterial* m_material; // 80
-    int m_materialTypes;   // 84
-    int m_targetVertex;    // 88
-    int m_targetEdge;      // 92
-    int m_sourcePart;      // 96
-    int m_targetPart;      // 100
-};
+#include "game/collision_record.hpp"
 class CCollisionResponse {
 public:
     CCollisionResponse() : m_isBlocked(1), m_flags(0), m_mode(4), m_hasVelocity(0) {}

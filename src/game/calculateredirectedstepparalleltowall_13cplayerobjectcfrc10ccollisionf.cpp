@@ -49,7 +49,7 @@ vector3 CPlayerObject::CalculateRedirectedStepParallelToWall(const CCollision& c
     vector3 normal = collision.FaceNormal();
     normal.y = 0.0f;
     if (normal.x == 0.0f && normal.z == 0.0f) {
-        normal = collision.m_normal;
+        normal = collision.m_contact.m_normal;
         normal.y = 0.0f;
         if (normal.x == 0.0f && normal.z == 0.0f) {
             return ForwardInWorld();

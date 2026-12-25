@@ -7,9 +7,9 @@
 extern "C" {
 // 0x801E87E0 (364 bytes)
 int CanGrab__12CWallClimberCFRC10CCollisionPC7vector3PC7vector3(const CWallClimber* self, const CCollision& hit, const vector3* normal, const vector3* direction) {
-    vector3 hitNormal = hit.normal;
+    vector3 hitNormal = hit.m_contact.m_normal;
     int result = 0;
-    if (hit.face && self->CanHold(hit) && hit.edge < 0 && hit.corner < 0) {
+    if (hit.m_face && self->CanHold(hit) && hit.m_targetVertex < 0 && hit.m_targetEdge < 0) {
         if (normal) {
             bool isForward = hitNormal.Dot(*direction) < 0.0f;
 float dot = normal->Dot(hitNormal);
@@ -94,8 +94,8 @@ int Move__12CWallClimberFffRC7vector3(CWallClimber* self, float right, float up,
         } else if (CanGrab__12CWallClimberCFRC10CCollisionPC7vector3PC7vector3(self, probe.collision, &normal, &step)) {
             result = 1;
             sym_CWallClimber_SetCollision(self, probe.collision);
-        } else if (probe.collision.fraction >= least) {
-            vector3 place = probe.Position() + step * probe.collision.fraction * part;
+        } else if (probe.collision.m_contact.m_fraction >= least) {
+            vector3 place = probe.Position() + step * probe.collision.m_contact.m_fraction * part;
             CCollision hit;
             if (CanGrabNearby__12CWallClimberCFR10CCollisionRC7vector3RC7vector3RC7vector3(self, hit, place, normal, step)) {
                 result = 1;

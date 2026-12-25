@@ -51,12 +51,7 @@ private:
     T* m_object;
 };
 
-class CCollision {
-public:
-    vector3 UnitTangent() const __asm__("UnitTangent__10CCollisionCFv");
-    char pad0[36];
-    vector3 m_normal; // 36
-};
+#include "game/collision_record.hpp"
 
 class CActor {
 public:
@@ -179,7 +174,7 @@ void CBounceBehaviour::Apply(const CActor& actor, CActor& target, const CCollisi
             axes.m_z = actor.ZAxisInWorld();
             break;
         case kSurface:
-            axes.m_y = collision.m_normal;
+            axes.m_y = collision.m_contact.m_normal;
             axes.m_z = collision.UnitTangent();
             axes.m_z.Reverse();
             axes.m_x = Cross(axes.m_y, axes.m_z);

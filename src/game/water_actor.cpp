@@ -106,7 +106,7 @@ int CWaterActor::HandleCollisionFromActor(CActor&, const CCollision& collision) 
     if (mesh && mesh->m_kind == 3) {
         vector3 point;
         const float* matrix = WorldToObjectOf(this).M[0];
-        const vector3* from = &collision.m_touchPoint;
+        const vector3* from = &collision.m_contact.m_touchPoint;
         transform(matrix, from, &point, 1);
         ((CWaterMesh*)mesh)->fn_8020E788(point, m_perturbation);
     }

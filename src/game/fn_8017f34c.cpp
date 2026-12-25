@@ -32,9 +32,7 @@ struct matrix4 {
 struct CLevel;
 struct CActor;
 
-struct CCollision {
-    char pad0[104];
-};
+#include "game/collision_record.hpp"
 
 extern "C" {
 CActor* Refresh__6CActorCFv(const CActor*);

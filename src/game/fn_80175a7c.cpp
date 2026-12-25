@@ -27,7 +27,7 @@ float CPlayerObject::BounceBack(CActor& a1, const CCollision& a2) {
             ((v2 = 0), (m = 0), (!isNull ? (v2 = *m2) : 0), (m = (int*)v1), v2 == 87)) {
             vector3 normal, proj;
             vector3* d = &normal;
-            const vector3* src = &a2.m_normal;
+            const vector3* src = &a2.m_contact.m_normal;
             normal = *src;
             vector3* n = d;
             d = 0;

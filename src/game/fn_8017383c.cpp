@@ -75,7 +75,7 @@ extern "C" void WallSneakMoveAdvance__13CPlayerObjectFR6CActorf(CPlayerObject* s
     }
     vector3 direction(0.0f, 0.0f, 0.0f);
     vector3 up(0.0f, 1.0f, 0.0f);
-    vector3 normal = self->m_wall.m_normal;
+    vector3 normal = self->m_wall.m_contact.m_normal;
     normal.y = 0.0f;
     if (ModeOf(self) == 231) {
         direction = Cross(up, normal);
@@ -99,9 +99,9 @@ extern "C" void WallSneakMoveAdvance__13CPlayerObjectFR6CActorf(CPlayerObject* s
     SetLength(backward, 0.5f);
     CCollision hit;
     if (fn_80197160(self, ahead, backward, hit)) {
-        const vector3& aheadNormal = hit.m_normal;
+        const vector3& aheadNormal = hit.m_contact.m_normal;
         const float limit = 0.7853982f;
-        if (x_acos__Ff(self->m_wall.m_normal.Dot(aheadNormal)) > limit) {
+        if (x_acos__Ff(self->m_wall.m_contact.m_normal.Dot(aheadNormal)) > limit) {
             self->SetMode(230);
             return;
         }
@@ -121,7 +121,7 @@ extern "C" void WallSneakMoveAdvance__13CPlayerObjectFR6CActorf(CPlayerObject* s
             return;
         }
     }
-    float yaw = Yaw(self->m_wall.m_normal) + 3.1415927f;
+    float yaw = Yaw(self->m_wall.m_contact.m_normal) + 3.1415927f;
     self->m_yawStep = x_ModAngle2__Ff(yaw - Rotations(self).y);
     TurnToDesiredYaw(self, self->m_parameters.fTurnSpeed * 0.017453292f * elapsed);
     int mode = fn_801733D8(self, self->m_wall);

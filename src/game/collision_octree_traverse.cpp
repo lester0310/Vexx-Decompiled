@@ -47,22 +47,12 @@ struct CMaterial {
     unsigned int m_types; // 8
 };
 
-struct CFace {
-    char pad0[26];
-    unsigned short m_materialIndex; // 26, counted from 1
-};
+#include "game/collision_record.hpp"
 
-struct CCollision {
-    CFace* m_face;                // 0
-    char pad4[80 - 4];
-    CMaterial* m_material;        // 80
-    unsigned int m_materialTypes; // 84
-
-    void SetMaterial(CMaterial* material) {
-        m_material = material;
-        m_materialTypes = material->m_types;
-    }
-};
+inline void SetMaterial(CCollision& collision, CMaterial* material) {
+    collision.m_material = material;
+    collision.m_materialTypes = material->m_types;
+}
 
 struct CMaterialList {
     int m_0;
@@ -143,7 +133,7 @@ extern "C" bool FindCollisionFromSphere__16CCollisionOctreeCFR10CCollisionRC11CS
     if (found && collision.m_face) {
         int index = collision.m_face->m_materialIndex;
         if (index > 0 && self->m_materials && index <= self->m_materials->size()) {
-            collision.SetMaterial((*self->m_materials)[index - 1]);
+            SetMaterial(collision, (*self->m_materials)[index - 1]);
         }
     }
     return found;

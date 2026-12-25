@@ -40,7 +40,7 @@ static inline void Unused(color c) { UNREF_color(c); }
 
 static inline void DrawSphere(const vector3&, float, color c) { Unused(c); }
 
-static inline const vector3& PositionOf(const CCollision* part) { return part->m_touchPoint; }
+static inline const vector3& PositionOf(const CCollision* part) { return part->m_contact.m_touchPoint; }
 
 static inline void Negate(vector3& v) {
     v.x = -v.x;

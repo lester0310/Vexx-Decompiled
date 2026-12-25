@@ -31,7 +31,7 @@ void CPlayerObject::GrabWall(const CCollision& col) {
     unknown2584.y = zero;
 
     vector3* normal = &unknown2596;
-    const vector3* colNorm = &col.m_normal;
+    const vector3* colNorm = &col.m_contact.m_normal;
     *normal = *colNorm;
 
     rot.y = x_atan2__Fff(colNorm->x, colNorm->z);

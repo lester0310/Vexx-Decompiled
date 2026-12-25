@@ -46,7 +46,7 @@ static inline float FallSpeed(const CPlayerObject* player) { return player->m_mo
 
 static inline bool HasFlag(const CActor* part, unsigned int m) { return (part->m_kinds & m) != 0; }
 
-static inline int HasFlag(const CCollisionFace* part, int m) { return part->m_flags & m; }
+static inline int HasFlag(const CCollision::CFace* part, int m) { return part->m_flags & m; }
 
 static inline bool HasType(const CActor* actor, unsigned int m) { return (actor->m_kinds & m) != 0; }
 
@@ -86,7 +86,7 @@ int CPlayerObject::ShouldGrabWall(const CCollision& col, const CActor& other) co
     if (IsCollisionClimbable(col)) {
         return 0;
     }
-    vector3 normal = col.m_normal;
+    vector3 normal = col.m_contact.m_normal;
     normal.y = 0.0f;
     if (normal.Dot(m_heading) > 0.0f) {
         return 0;

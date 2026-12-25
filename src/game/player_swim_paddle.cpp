@@ -49,9 +49,9 @@ int CPlayerObject::CheckForLeapingFromWaterToShore(const CCollision& collision) 
     }
     if (stop) return 0;
     vector3 back = BackwardInWorld();
-    const vector3* n = &collision.m_normal;
+    const vector3* n = &collision.m_contact.m_normal;
     vector3* v = &back;
-    float dot = back.x * collision.m_normal.x + v->y * n->y + v->z * n->z;
+    float dot = back.x * collision.m_contact.m_normal.x + v->y * n->y + v->z * n->z;
     float angle = x_acos__Ff(dot);
     if (!(lbl_8027A5C8 - angle < m_parameters.unknown976[0] * lbl_8027A5CC)) {
         vector3 dir;

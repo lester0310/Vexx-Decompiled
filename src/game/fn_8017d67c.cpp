@@ -31,7 +31,7 @@ static inline const vector3& GetVelocity(const CActor* actor) {
     return actor->m_physics ? actor->m_physics->m_velocity : CActor::m_ZeroVector;
 }
 
-static inline int HasFlag(const CCollisionFace* part, int m) { return (part->m_flags & m); }
+static inline int HasFlag(const CCollision::CFace* part, int m) { return (part->m_flags & m); }
 
 int CPlayerObject::ShouldDoWallKnockback(const CCollision& col, const CActor& other) const {
     int ret = 0;
@@ -43,7 +43,7 @@ int CPlayerObject::ShouldDoWallKnockback(const CCollision& col, const CActor& ot
     int success = 0;
     if (polyOk) {
         float angleLimit = m_parameters.fWallFacingAngle * lbl_8027A708;
-        if (PlayerFacingWall(col.m_normal, angleLimit)) {
+        if (PlayerFacingWall(col.m_contact.m_normal, angleLimit)) {
             const vector3& vel = GetVelocity(this);
             float speed = x_sqrt__Ff(vel.x * vel.x + vel.y * vel.y + vel.z * vel.z);
             if (speed >= m_parameters.fMinVelocity && unknown2464 > 10) {

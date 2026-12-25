@@ -227,7 +227,7 @@ struct xcolor {
 };
 
 class CCollisionOctree;
-struct CollisionFace {
+struct CMaterial {
     int unknown0[10];
     unsigned int flags;                     // 40
     bool IsSet(unsigned int flag) const {
@@ -237,19 +237,7 @@ struct CollisionFace {
         return set;
     }
 };
-struct CCollision {
-    int kind;
-    int unknown4;
-    vector3 position;                       // 8
-    float fraction;                         // 20
-    vector3 movement;                       // 24
-    vector3 normal;                         // 36
-    int unknown48;
-    CActor* actor;                          // 52
-    int unknown56[6];
-    const CollisionFace* face;              // 80
-    int unknown84[5];
-};
+#include "game/collision_record.hpp"
 
 struct ActorList {
     CActor* first;
@@ -603,7 +591,7 @@ void CreateWaterSurfaces__22CWaterMeshBaseResourceFRC6CLevelRC7matrix4if(CWaterM
             static const vector3 down(0.0f, -10000.0f, 0.0f);
             CCollision collision;
             int hit = FindCollisionFromRay__C16CCollisionOctreeR10CCollisionRC7vector3T2(octree, collision, position, down);
-            bool clear = hit && !(collision.face && collision.face->IsSet(4));
+            bool clear = hit && !(collision.m_material && collision.m_material->IsSet(4));
             if (clear && z != height - 1)
                 shown = true;
             if (shown)
@@ -890,7 +878,7 @@ void Update__16CInterestManagerFf(CInterestManager* self, float) {
         CCollision collision;
         if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
                 self->actor->level, collision, self->actor, 3, from, move, 0.1f)) {
-            CActor* blocker = collision.actor;
+            CActor* blocker = collision.m_target;
             if (blocker != self->current)
                 self->found = 0;
         }
@@ -1987,7 +1975,7 @@ void HandleCollisionToActor__25CFreeFollowCameraBehaviorFR6CActorR10CCollisionR1
     HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse(self, other, collision, response);
     vector3 movement;
     GetBouncedMovement__10CCollisionCFR7vector3(&collision, movement);
-    const vector3& normal = collision.normal;
+    const vector3& normal = collision.m_contact.m_normal;
     float along = movement.Dot(normal);
     movement += normal * (along * 0.0f - along);
     if (movement.Dot(self->lastMovement) >= 0.0f) {

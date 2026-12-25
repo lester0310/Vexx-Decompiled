@@ -65,7 +65,7 @@ static inline void* Link(const ActorRef* part) { return part->m_target; }
 static inline void SetHit(CCollision* part, CActor* actor, const vector3& position, int bone) {
     part->m_target = actor;
     part->m_targetPart = bone;
-    part->m_touchPoint = position;
+    part->m_contact.m_touchPoint = position;
 }
 
 static inline float HealthOf(const CActor* actor) { return actor->m_health.Get() ? actor->m_health->m_health : 0.0f; }

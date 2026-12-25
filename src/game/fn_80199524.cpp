@@ -19,7 +19,7 @@ int CPlayerObject::ShouldBeCarriedBy(const CActor& p2, const CCollision& obj) co
             CCollisionPart** c = a4->m_parts.m_first;
             char* node = *(char**)c;
             float f13 = m_position.y;
-            float f10 = obj.m_touchPoint.y;
+            float f10 = obj.m_contact.m_touchPoint.y;
             float prod = *(float*)(node + 0x2C) * lbl_8027CFB0;
             float f12 = *(float*)(node + 0x8);
             if (f10 < (f13 + f12) - prod)

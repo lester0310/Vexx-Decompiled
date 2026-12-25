@@ -2,12 +2,7 @@
 // Range: 0x80115CAC - 0x80117064 (5048 bytes, 28 functions). Built with -mps-float.
 #include "game/camera_core.hpp"
 
-class CCollision {
-public:
-    vector3 SourcePosition() const __asm__("SourcePosition__10CCollisionCFv");
-
-    int m_words[26];
-};
+#include "game/collision_record.hpp"
 
 class CThirdPersonCamera : public CBlendedCamera {
 public:

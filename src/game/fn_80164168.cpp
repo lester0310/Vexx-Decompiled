@@ -284,7 +284,7 @@ void CPlayerAttack::ApplyPlayerAttack(const vector3& position, CPlayerObject& pl
                 if (IsDebugOn()) {
                     xcolor color(255, 255, 255, 255);
                 }
-                ApplyPlayerAttack(*actor, collision.m_touchPoint, collision.m_targetPart, *player);
+                ApplyPlayerAttack(*actor, collision.m_contact.m_touchPoint, collision.m_targetPart, *player);
             }
         }
         if (m_obstacleRadius > 0.0f) {

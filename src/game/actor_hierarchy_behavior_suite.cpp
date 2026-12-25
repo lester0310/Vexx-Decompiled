@@ -144,12 +144,12 @@ float BounceBack__6CActorFR6CActorRC10CCollision(CActor* self, CActor& other, co
     if (self->physics && self->physics->inverseMass != 0.0f) {
         float friction;
         float factor;
-        if (collision.material && (factor = collision.material->friction) >= 0.0f) friction = factor;
+        if (collision.m_material && (factor = collision.m_material->friction) >= 0.0f) friction = factor;
         else friction = other.Friction();
         factor = self->physics->friction;
         friction *= factor;
         float bounce = other.Elasticity() * self->physics->elasticity;
-        result = BounceBack__13CBasicPhysicsFPC13CBasicPhysicsRC7vector3ff(self->physics, other.physics, collision.normal, friction, bounce);
+        result = BounceBack__13CBasicPhysicsFPC13CBasicPhysicsRC7vector3ff(self->physics, other.physics, collision.m_contact.m_normal, friction, bounce);
     }
     return result;
 }
@@ -193,9 +193,9 @@ static inline int NormalizeHorizontal(vector3& v) {
 int HandleFailedStep__6CActorFiRC10CCollisionR7vector3(CActor*, int tries, const CCollision& collision, vector3& move) {
     int again = 0;
     if (tries <= 2) {
-        vector3 normal = collision.normal;
+        vector3 normal = collision.m_contact.m_normal;
         if (NormalizeHorizontal(normal)) {
-            if (collision.normal.Dot(move) <= 0.0f) {
+            if (collision.m_contact.m_normal.Dot(move) <= 0.0f) {
                 move.y = 0.0f;
                 float along = move.Dot(normal);
                 move += normal * (along * -0.01f - along);
@@ -243,11 +243,11 @@ void MoveWithStepping__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSub
     int walks = 1;
     int steps = 1;
     if (FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3RC22CQuickVector_P6CActor_(self->level, collision, *self, move, space.Actors())) {
-        if (!collision.target->HasFlags(256) || collision.fraction >= 0.95f) {
+        if (!collision.m_target->HasFlags(256) || collision.m_contact.m_fraction >= 0.95f) {
             CCollisionResponse response;
             HandleMoveCollision__6CLevelFR6CActorR6CActorR10CCollisionR18CCollisionResponse(
-                self->level, *self, *collision.target, collision, response);
-            if (collision.fraction >= 0.001f) HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor(self->level, self, move * collision.fraction, space.Actors(), collision.target);
+                self->level, *self, *collision.m_target, collision, response);
+            if (collision.m_contact.m_fraction >= 0.001f) HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor(self->level, self, move * collision.m_contact.m_fraction, space.Actors(), collision.m_target);
             self->SetPosition(SourcePosition__10CCollisionCFv(&collision));
             int again = self->HandleFailedStep(1, collision, move);
             if (move == m_ZeroVector__6CActor) {
@@ -273,7 +273,7 @@ void MoveWithStepping__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSub
         up.y += move.y;
         move.y = 0.0f;
         float part = 0.98f;
-        if (FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3RC22CQuickVector_P6CActor_(self->level, collision, *self, up, space.Actors())) part *= collision.fraction;
+        if (FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3RC22CQuickVector_P6CActor_(self->level, collision, *self, up, space.Actors())) part *= collision.m_contact.m_fraction;
         up *= part;
         raised += up;
         self->SetPosition(raised);
@@ -288,10 +288,10 @@ void MoveWithStepping__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSub
                 if (FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3RC22CQuickVector_P6CActor_(self->level, collision, *self, ahead, space.Actors())) {
                     self->SetPosition(start);
                     ++tries;
-                    if (collision.fraction * length <= distance) {
+                    if (collision.m_contact.m_fraction * length <= distance) {
                         CCollisionResponse response;
                         HandleMoveCollision__6CLevelFR6CActorR6CActorR10CCollisionR18CCollisionResponse(
-                            self->level, *self, *collision.target, collision, response);
+                            self->level, *self, *collision.m_target, collision, response);
                     }
                     again = self->HandleFailedStep(tries, collision, move);
                     if (move == m_ZeroVector__6CActor) again = 0;
@@ -309,18 +309,18 @@ void MoveWithStepping__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSub
         if (steps && !again) {
             down -= up;
             if (FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3RC22CQuickVector_P6CActor_(self->level, collision, *self, down, space.Actors())) {
-                if (collision.target->HasFlags(256)) {
+                if (collision.m_target->HasFlags(256)) {
                     CCollisionResponse response;
                     HandleMoveCollision__6CLevelFR6CActorR6CActorR10CCollisionR18CCollisionResponse(
-                        self->level, *self, *collision.target, collision, response);
-                    if (collision.fraction >= 0.001f) HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor(self->level, self, down * collision.fraction, space.Actors(), collision.target);
+                        self->level, *self, *collision.m_target, collision, response);
+                    if (collision.m_contact.m_fraction >= 0.001f) HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor(self->level, self, down * collision.m_contact.m_fraction, space.Actors(), collision.m_target);
                     self->SetPosition(SourcePosition__10CCollisionCFv(&collision));
                 } else {
                     CCollisionResponse response;
                     ++tries;
                     HandleMoveCollision__6CLevelFR6CActorR6CActorR10CCollisionR18CCollisionResponse(
-                        self->level, *self, *collision.target, collision, response);
-                    if (collision.fraction >= 0.001f) HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor(self->level, self, move * collision.fraction, space.Actors(), collision.target);
+                        self->level, *self, *collision.m_target, collision, response);
+                    if (collision.m_contact.m_fraction >= 0.001f) HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor(self->level, self, move * collision.m_contact.m_fraction, space.Actors(), collision.m_target);
                     self->SetPosition(start);
                     again = self->HandleFailedStep(tries, collision, move);
                     if (move == m_ZeroVector__6CActor) again = 0;
@@ -366,35 +366,35 @@ void MoveWithoutStepping__6CActorFR18CCollisionSubspace(CActor* self, CCollision
         else {
             ++hits;
             if (self->IsImmovable()) {
-                CActor* other = collision.target;
+                CActor* other = collision.m_target;
                 if (space.Actors().remove(other) > 0) {
                     passed.push_back(other);
                     response.SetActive(1);
                 } else response.SetActive(0);
                 if (other->HasFiniteMass()) {
                     vector3 push = move;
-                    push *= 1.0f - collision.fraction;
+                    push *= 1.0f - collision.m_contact.m_fraction;
                     CCollisionResponse otherResponse;
                     CCollision otherCollision;
                     other->settings |= 0x80000;
                     if (!Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace(other, push, otherCollision, otherResponse, 0))
-                        GetShoved__6CActorFRC7vector3P6CActorPC7vector3(other, push * (1.1f - otherCollision.fraction), self, &collision.normal);
+                        GetShoved__6CActorFRC7vector3P6CActorPC7vector3(other, push * (1.1f - otherCollision.m_contact.m_fraction), self, &collision.m_contact.m_normal);
                 }
             } else if (response.HasNext()) move = response.Next();
             else {
                 GetBouncedMovement__10CCollisionCFR7vector3(&collision, move);
-                const vector3& normal = collision.normal;
+                const vector3& normal = collision.m_contact.m_normal;
                 float elasticity = self->Elasticity();
                 Bounce(move, normal, elasticity);
             }
             response.UseMove();
-            if (collision.fraction <= 0.001f && lastFraction <= 0.001f) {
-                const vector3& normal = collision.normal;
+            if (collision.m_contact.m_fraction <= 0.001f && lastFraction <= 0.001f) {
+                const vector3& normal = collision.m_contact.m_normal;
                 vector3 away = lastNormal + normal;
                 if (away.SetLength(0.01f)) move += away;
             }
-            lastNormal = collision.normal;
-            lastFraction = collision.fraction;
+            lastNormal = collision.m_contact.m_normal;
+            lastFraction = collision.m_contact.m_fraction;
         }
     }
     if (self->IsImmovable() && hits > 0) {
@@ -485,15 +485,15 @@ int Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubsp
         } else {
             hit = 1;
             if (_IsDoingBaseUpdate) {
-                const vector3& normal = collision.normal;
+                const vector3& normal = collision.m_contact.m_normal;
             float along = lbl_8030A020.Dot(normal);
-                self->EditVelocity() -= normal * (along * (1.0f - collision.fraction));
+                self->EditVelocity() -= normal * (along * (1.0f - collision.m_contact.m_fraction));
             }
-            step *= collision.fraction;
+            step *= collision.m_contact.m_fraction;
             HandleMoveCollision__6CLevelFR6CActorR6CActorR10CCollisionR18CCollisionResponse(
-                self->level, *self, *collision.target, collision, response);
-            if (collision.fraction > 0.0f) {
-                if (collision.fraction >= 0.001f || self->HasSettings(0x8000)) HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor(self->level, self, step, *actors, collision.target);
+                self->level, *self, *collision.m_target, collision, response);
+            if (collision.m_contact.m_fraction > 0.0f) {
+                if (collision.m_contact.m_fraction >= 0.001f || self->HasSettings(0x8000)) HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor(self->level, self, step, *actors, collision.m_target);
                 if (!self->field112 && before == self->Position()) self->SetPosition(SourcePosition__10CCollisionCFv(&collision));
             }
         }
@@ -649,8 +649,8 @@ int Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi(
                     hit = FindClosestSolidCollisionOnTurn__6CLevelCFR10CCollisionR7vector3PC6CActorRC10quaternionRC22CQuickVector_P6CActor_(self->level, collision, move, self, turn, *actors);
                     again = 0;
                     if (hit) {
-                        move *= collision.fraction;
-                        fraction = collision.fraction;
+                        move *= collision.m_contact.m_fraction;
+                        fraction = collision.m_contact.m_fraction;
                         ++tries;
                         hit = 1;
                         quaternion none;
@@ -659,11 +659,11 @@ int Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi(
                         CCollisionResponse response;
                         response.flags = flags;
                         HandleMoveCollision__6CLevelFR6CActorR6CActorR10CCollisionR18CCollisionResponse(
-                            self->level, *self, *collision.target, collision, response);
+                            self->level, *self, *collision.m_target, collision, response);
                         if (result) *result = collision;
                         if (active) *active = response.active;
                         if (self->IsImmovable()) {
-                            CActor* other = collision.target;
+                            CActor* other = collision.m_target;
                             if (actors->remove(other) > 0) {
                                 again = 1;
                                 removed.push_back(other);
@@ -671,7 +671,7 @@ int Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi(
                             if (other->HasFiniteMass()) {
                                 CCollisionResponse response;
                                 CCollision otherCollision;
-                                quaternion rest = Blend(none, turn, 1.0f - collision.fraction);
+                                quaternion rest = Blend(none, turn, 1.0f - collision.m_contact.m_fraction);
                                 vector3 where = UnscaledLocalPosition__6CActorCFRC7vector3(self, other->Position());
                                 vector3 place = UnscaledWorldPosition__6CActorCFRC7vector3(self, rest * where);
                                 vector3 push = place - other->Position();
@@ -683,7 +683,7 @@ int Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi(
                             vector3 left;
                             GetLeftOverMovement__10CCollisionCFR7vector3(&collision, left);
                             left += collision.Normal() * 0.1f;
-                            GetShoved__6CActorFRC7vector3P6CActorPC7vector3(collision.target, left, self, &collision.Normal());
+                            GetShoved__6CActorFRC7vector3P6CActorPC7vector3(collision.m_target, left, self, &collision.Normal());
                         }
                     } else {
                         fraction = 1.0f;
@@ -768,15 +768,15 @@ int Scale__6CActorFRC7vector3iP10CCollision(CActor* self, const vector3& scale, 
         hit = FindClosestSolidCollisionOnScale__6CLevelCFR10CCollisionPC6CActorRC7vector3(self->level, collision, self, factor);
         if (hit) {
             hit = 1;
-            factor *= collision.fraction;
+            factor *= collision.m_contact.m_fraction;
             self->SetScale(factor.x * size.x, factor.y * size.y, factor.z * size.z);
             collision.SetMovement().Clear();
             CCollisionResponse response;
             response.flags = flags;
-            HandleMoveCollision__6CLevelFR6CActorR6CActorR10CCollisionR18CCollisionResponse(self->level, *self, *collision.target, collision, response);
+            HandleMoveCollision__6CLevelFR6CActorR6CActorR10CCollisionR18CCollisionResponse(self->level, *self, *collision.m_target, collision, response);
             if (result) *result = collision;
         } else self->SetScale(scale);
-        HandleScaleCollisions__6CActorFRC7vector3iPC6CActor(self, factor, flags, collision.target);
+        HandleScaleCollisions__6CActorFRC7vector3iPC6CActor(self, factor, flags, collision.m_target);
     }
     if (count > 0) {
         int collidable = self->IsCollidable();
@@ -833,14 +833,14 @@ void CheckForSpecialRegionConsiderations__6CActorFRC7vector3PCPC6CActorPCPC6CAct
                 if (inWater) {
                     self->SetPosition(destination);
                     if (FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3(self->level, collision, *self, move))
-                        self->SetPosition(destination + move * collision.fraction);
+                        self->SetPosition(destination + move * collision.m_contact.m_fraction);
                     else self->SetPosition(point);
                 } else {
                     self->SetPosition(destination);
                     point.y = destination.y;
                     move = point - destination;
                     if (FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3(self->level, collision, *self, move))
-                        self->SetPosition(destination + move * collision.fraction);
+                        self->SetPosition(destination + move * collision.m_contact.m_fraction);
                     else self->SetPosition(point);
                 }
             }
@@ -1095,7 +1095,7 @@ void DrawShadowAsMesh__FRC6CActorP9CGeometryRC7vector3PC10CCollisionff(const CAc
     matrix.Identity();
     matrix.Scale(vector3(width, 1.0f, length));
     if (collision) {
-        const vector3& normal = collision->normal;
+        const vector3& normal = collision->m_contact.m_normal;
         float flat = x_sqrt__Ff(normal.x * normal.x + normal.z * normal.z);
         float pitch = -x_atan2__Fff(normal.y, flat);
         float yaw = x_atan2__Fff(normal.x, normal.z);
@@ -1114,7 +1114,7 @@ void RenderShadow__6CActorFf(CActor* self, float distance) {
             self->level, collision, self, 258, self->position, vector3(0.0f, -shadow->height, 0.0f), 0.0f)) {
         vector3 point = SourcePosition__10CCollisionCFv(&collision);
         point.y += 0.02f;
-        float scale = max__H1Zf_5x_stdRCX01T1_RCX01(collision.fraction * (shadow->strength - 1.0f) + 1.0f, 0.0f);
+        float scale = max__H1Zf_5x_stdRCX01T1_RCX01(collision.m_contact.m_fraction * (shadow->strength - 1.0f) + 1.0f, 0.0f);
         float length = shadow->width * scale * self->size.x;
         float width = shadow->length * scale * self->size.z;
         CShadowMesh* mesh = game->ShadowMesh(0);

@@ -36,7 +36,7 @@ void CPlayerObject::SnapToNearbyGround() {
     if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
             level, col, this, 3, &m_position,
             pDir, radius) != 0) {
-        posFrame.pos = col->m_touchPoint;
+        posFrame.pos = col->m_contact.m_touchPoint;
         const float* pA = &lbl_8031E3AC;
         float a = *pA;
         if (a < radius) {

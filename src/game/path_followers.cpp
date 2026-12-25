@@ -393,11 +393,7 @@ inline float NotBelow(float value, float limit) {
     return result;
 }
 
-struct CCollision {
-    char pad0[20];
-    float m_fraction; // 20: of the step, before the collision
-    char pad24[80];
-};
+#include "game/collision_record.hpp"
 struct CCollisionResponse {
     CCollisionResponse() {
         m_kind = 1;
@@ -470,7 +466,7 @@ void CPrecisePathFollower::AdvanceMovementAlongSlidingPath(CActor& actor, float 
         hasHitStart = isAtStart;
         hasHitEnd = isAtEnd;
     } else {
-        Advance(advance * collision.m_fraction);
+        Advance(advance * collision.m_contact.m_fraction);
     }
 
     vector3 newTangent = path->UnitTangent(m_time);

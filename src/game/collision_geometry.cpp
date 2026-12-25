@@ -132,14 +132,7 @@ public:
 #undef SLOT
 };
 
-struct CCollision {
-    int words0[5];
-    float m_fraction;     // 20
-    vector3 m_touchPoint; // 24
-    vector3 m_normal;     // 36
-    int words48[13];
-    int m_part;           // 100
-};
+#include "game/collision_record.hpp"
 
 struct CGameClassAllocator {
     void* operator new(uint size) __asm__("__nw__19CGameClassAllocatorUi");
@@ -235,9 +228,9 @@ bool CCollisionGeometry::FindClosestBlockingCollisionFromSphere(CCollision& coll
                 found = part->FindClosestBlockingCollisionFromSphere(collision, boneStart, boneMovement, radius);
                 if (found) {
                     const matrix4& world = actor.WorldMatrix();
-                    collision.m_normal = world.Rotate(bone.Rotate(collision.m_normal));
-                    collision.m_normal.Normalize();
-                    collision.m_touchPoint = world.Transform(bone.Transform(collision.m_touchPoint));
+                    collision.m_contact.m_normal = world.Rotate(bone.Rotate(collision.m_contact.m_normal));
+                    collision.m_contact.m_normal.Normalize();
+                    collision.m_contact.m_touchPoint = world.Transform(bone.Transform(collision.m_contact.m_touchPoint));
                 }
             } else {
                 if (!haveWorld) {
@@ -248,7 +241,7 @@ bool CCollisionGeometry::FindClosestBlockingCollisionFromSphere(CCollision& coll
                 }
                 found = part->FindClosestBlockingCollisionFromSphere(collision, worldStart - part->m_position, worldMovement, radius);
             }
-            if (found && (closestPart < 0 || collision.m_fraction < closest.m_fraction)) {
+            if (found && (closestPart < 0 || collision.m_contact.m_fraction < closest.m_contact.m_fraction)) {
                 closestPart = i;
                 closest = collision;
             }
@@ -256,7 +249,7 @@ bool CCollisionGeometry::FindClosestBlockingCollisionFromSphere(CCollision& coll
     }
     if (closestPart >= 0) {
         collision = closest;
-        collision.m_part = closestPart;
+        collision.m_targetPart = closestPart;
     }
     return closestPart >= 0;
 }
@@ -282,9 +275,9 @@ bool CCollisionGeometry::FindClosestBlockingCollisionFromSphere(CCollision& coll
                 found = part->FindClosestBlockingCollisionFromSphere(collision, boneStart, boneMovement, radius);
                 if (found) {
                     const matrix4& world = actor.WorldMatrix();
-                    collision.m_normal = world.Rotate(bone.Rotate(collision.m_normal));
-                    collision.m_normal.Normalize();
-                    collision.m_touchPoint = world.Transform(bone.Transform(collision.m_touchPoint));
+                    collision.m_contact.m_normal = world.Rotate(bone.Rotate(collision.m_contact.m_normal));
+                    collision.m_contact.m_normal.Normalize();
+                    collision.m_contact.m_touchPoint = world.Transform(bone.Transform(collision.m_contact.m_touchPoint));
                 }
             } else {
                 if (!haveWorld) {
@@ -295,7 +288,7 @@ bool CCollisionGeometry::FindClosestBlockingCollisionFromSphere(CCollision& coll
                 }
                 found = part->FindClosestBlockingCollisionFromSphere(collision, worldStart - part->m_position, worldMovement, radius);
             }
-            if (found && (closestPart < 0 || collision.m_fraction < closest.m_fraction)) {
+            if (found && (closestPart < 0 || collision.m_contact.m_fraction < closest.m_contact.m_fraction)) {
                 closestPart = i;
                 closest = collision;
             }
@@ -303,7 +296,7 @@ bool CCollisionGeometry::FindClosestBlockingCollisionFromSphere(CCollision& coll
     }
     if (closestPart >= 0) {
         collision = closest;
-        collision.m_part = closestPart;
+        collision.m_targetPart = closestPart;
     }
     return closestPart >= 0;
 }

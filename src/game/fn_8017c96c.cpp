@@ -42,7 +42,7 @@ static inline void SetLength(vector3& v, float length) {
 int CPlayerObject::FeelAboutForWallGrabSuitability(const CCollision& collision) const {
     CCollision hit;
     vector3 start;
-    vector3 direction = collision.m_normal;
+    vector3 direction = collision.m_contact.m_normal;
     Negate(direction);
     SetLength(direction, 0.75f);
     float radius = 0.0f;

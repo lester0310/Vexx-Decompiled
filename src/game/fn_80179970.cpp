@@ -9,7 +9,7 @@ float x_atan2__Fff(float x, float z);
 
 void CPlayerObject::BeginPushing(const CCollision& arg1, CActor* arg2) {
     m_pushedActor = arg2;
-    float yaw = x_atan2__Fff(arg1.m_normal.x, arg1.m_normal.z);
+    float yaw = x_atan2__Fff(arg1.m_contact.m_normal.x, arg1.m_contact.m_normal.z);
     SetRotations(0.0f, yaw, 0.0f);
     CalculateUnitForwardAlongGround(0, m_groundForward);
 

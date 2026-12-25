@@ -22,7 +22,7 @@ static inline void Zero(vector3& v, float f) {
 
 void CPlayerObject::GoToWallSneak(const CCollision& arg) {
     radian3 v = m_rotation.Angles();
-    v.y = x_atan2__Fff(arg.m_normal.x, arg.m_normal.z) + lbl_8027A700;
+    v.y = x_atan2__Fff(arg.m_contact.m_normal.x, arg.m_contact.m_normal.z) + lbl_8027A700;
     SetRotations(v);
     if (m_physics == 0) {
         AddPhysics();

@@ -279,28 +279,11 @@ struct CSphere {
     vector3 center;
     float radius;
 };
-struct CMaterialInfo {
+struct CMaterial {
     char field0[16];
     float friction;  // 16
 };
-struct CCollision {
-    int face;
-    int flags;
-    char field8[12];
-    float fraction;        // 20
-    vector3 touchPoint;    // 24
-    vector3 normal;        // 36
-    CActor* source;        // 48
-    CActor* target;        // 52
-    vector3 start;         // 56
-    vector3 movement;      // 68
-    const CMaterialInfo* material;  // 80
-    unsigned materialTypes;
-    int targetVertex, targetEdge, sourcePart, targetPart;
-    CCollision() {}
-    const vector3& Normal() const { return normal; }
-    vector3& SetMovement() { return movement; }
-};
+#include "game/collision_record.hpp"
 struct CCollisionResponse {
     int active;
     int flags;

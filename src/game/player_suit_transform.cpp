@@ -16,11 +16,7 @@ struct vector3 {
 struct CActor;
 struct CLevel;
 
-struct CCollision {
-    char pad0[52];
-    CActor* m_actor; // 52
-    char pad38[104 - 56];
-};
+#include "game/collision_record.hpp"
 
 struct CAction {
     char pad0[16];
@@ -176,7 +172,7 @@ extern "C" void LedgeHangAdvance__13CPlayerObjectFR6CActorf(CPlayerObject* self)
         CCollision hit;
         if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
                 self->m_level, hit, self, 3, start, direction, 0.0f) &&
-            GrabCliff__13CPlayerObjectFP6CActorRC10CCollision(self, hit.m_actor, hit, 0.0f)) {
+            GrabCliff__13CPlayerObjectFP6CActorRC10CCollision(self, hit.m_target, hit, 0.0f)) {
             return;
         }
     }

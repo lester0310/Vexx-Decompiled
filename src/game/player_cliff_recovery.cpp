@@ -35,7 +35,7 @@ void CPlayerObject::UpdateBattleCamTargets() {
             d->z = zero;
             if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
                     m_level, &hit, this, 3, p, d, zero)) {
-                if (!SurfaceIsWall(hit.m_normal)) goto done;
+                if (!SurfaceIsWall(hit.m_contact.m_normal)) goto done;
             }
             ok = 1;
         }

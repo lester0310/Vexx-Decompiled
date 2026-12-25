@@ -85,9 +85,7 @@ struct safe_ptr {
     safe_ptr* m_previous;
 };
 
-struct CCollision {
-    char data[104];
-};
+#include "game/collision_record.hpp"
 
 struct CRange {
     int m_low;

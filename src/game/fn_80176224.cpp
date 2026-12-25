@@ -14,7 +14,7 @@ static inline bool HasPtr(const CActorMode* p) {
 void CPlayerObject::HandleKnockedBackSphereCollision(CActor& unused, CCollision& arg2, CCollisionResponse&) {
     (void)&unused;
     int canTransition = 0;
-    int c = SurfaceIsWall(arg2.m_normal);
+    int c = SurfaceIsWall(arg2.m_contact.m_normal);
     int* m2 = (int*)c;
     if (c == 0) {
         CActorMode* m = m_mode.Get();

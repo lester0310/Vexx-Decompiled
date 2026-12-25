@@ -59,7 +59,8 @@ inline bool vector3::Normalize() {
     return valid;
 }
 
-struct CMaterial {
+class CMaterial {
+public:
     char pad0[8];
     int m_types; // 8
 };
@@ -81,7 +82,8 @@ struct CActorSurface {
     int m_materialTypes; // 20
 };
 
-struct CActor {
+class CActor {
+public:
     char pad0[164];
     CCollisionGeometry* m_geometry; // 164
     char pad168[356];
@@ -95,87 +97,39 @@ struct CActor {
     void GetWorldPosition(vector3&) const __asm__("GetWorldPosition__6CActorCFR7vector3");
 };
 
-namespace Intersection {
-struct CContact {
-    float m_fraction;     // 0
-    vector3 m_touchPoint; // 4
-    vector3 m_normal;     // 16
+#include "game/collision_record.hpp"
 
-    void Reset() __asm__("Reset__Q212Intersection8CContactFv");
-    void MovePoint(vector3& out, const vector3& start, const vector3& movement) const
-        __asm__("GetSourcePosition__10CCollisionCFR7vector3");
-    void Reverse();
-};
+inline void GetLeftOver(const CCollision* self, vector3& out, float whole) {
+    float left = whole - self->m_contact.m_fraction;
+    out.x = self->m_movement.x * left;
+    out.y = self->m_movement.y * left;
+    out.z = self->m_movement.z * left;
 }
-
-class CCollision {
-public:
-    struct CFace {
-        vector3 m_normal;             // 0
-        const vector3* m_vertices[3]; // 12
-    };
-
-    void GetBouncedMovement(vector3& out) const;
-    vector3 BouncedMovement() const;
-    void CalculateUnitTangent(vector3& out) const;
-    void SetSourceAndTargetInfo(const CActor* source, const CActor* target, const vector3& start, const vector3& movement);
-    void Reverse(const vector3& start);
-    void Reset(const Intersection::CContact* contact, const CFace* face);
-    vector3 SourcePosition() const;
-    vector3 TargetEdge(int edge) const;
-    vector3 LeftOverMovement() const;
-    void GetLeftOverMovement(vector3& out) const;
-    vector3 UnitTangent() const;
-    vector3 FaceNormal() const;
-
-private:
-    void GetLeftOver(vector3& out, float whole) const {
-        float left = whole - m_contact.m_fraction;
-        out.x = m_movement.x * left;
-        out.y = m_movement.y * left;
-        out.z = m_movement.z * left;
-    }
-    void GetBounced(vector3& out) const {
-        const vector3& normal = m_contact.m_normal;
-        GetLeftOver(out, 1.0f);
-        vector3 along = normal * out.Dot(normal);
-        out -= along * 2.0f;
-    }
-    void GetSourcePosition(vector3& out) const {
-        const Intersection::CContact& contact = m_contact;
-        if (contact.m_fraction <= lbl_8026DDD0)
-            out = m_start;
-        else
-            contact.MovePoint(out, m_start, m_movement);
-    }
-    const CCollisionPart* TargetPart() const {
-        return m_targetPart >= 0 ? m_target->m_geometry->Part(m_targetPart) : 0;
-    }
-
-    const CFace* m_face;                // 0
-    int m_hit;                          // 4
-    char pad8[12];
-    Intersection::CContact m_contact;   // 20
-    const CActor* m_source;             // 48
-    const CActor* m_target;             // 52
-    vector3 m_start;                    // 56
-    vector3 m_movement;                 // 68
-    const CMaterial* m_material;        // 80
-    int m_materialTypes;                // 84
-    int m_targetVertex;                 // 88
-    int m_targetEdge;                   // 92
-    int m_sourcePart;                   // 96
-    int m_targetPart;                   // 100
-};
+inline void GetBounced(const CCollision* self, vector3& out) {
+    const vector3& normal = self->m_contact.m_normal;
+    GetLeftOver(self, out, 1.0f);
+    vector3 along = normal * out.Dot(normal);
+    out -= along * 2.0f;
+}
+inline void GetSourcePosition(const CCollision* self, vector3& out) {
+    const Intersection::CContact& contact = self->m_contact;
+    if (contact.m_fraction <= lbl_8026DDD0)
+        out = self->m_start;
+    else
+        contact.MovePoint(out, self->m_start, self->m_movement);
+}
+inline const CCollisionPart* TargetPart(const CCollision* self) {
+    return self->m_targetPart >= 0 ? self->m_target->m_geometry->Part(self->m_targetPart) : 0;
+}
 
 // The movement that is left after the hit, mirrored in the surface.
 void CCollision::GetBouncedMovement(vector3& out) const {
-    GetBounced(out);
+    GetBounced(this, out);
 }
 
 vector3 CCollision::BouncedMovement() const {
     vector3 bounced;
-    GetBounced(bounced);
+    GetBounced(this, bounced);
     return bounced;
 }
 
@@ -201,8 +155,8 @@ void CCollision::CalculateUnitTangent(vector3& out) const {
 void CCollision::SetSourceAndTargetInfo(const CActor* source, const CActor* target, const vector3& start,
                                         const vector3& movement) {
     bool isLocal = m_target == 0;
-    m_source = source;
-    m_target = target;
+    m_source = const_cast<CActor*>(source);
+    m_target = const_cast<CActor*>(target);
     m_start = start;
     m_movement = movement;
     m_materialTypes = m_material ? m_material->m_types : 0;
@@ -213,7 +167,7 @@ void CCollision::SetSourceAndTargetInfo(const CActor* source, const CActor* targ
         m_target->GetWorldPosition(m_contact.m_touchPoint);
     }
     if (!m_materialTypes) {
-        const CCollisionPart* part = TargetPart();
+        const CCollisionPart* part = TargetPart(this);
         if (part)
             m_materialTypes = part->m_materialTypes;
         if (!m_materialTypes)
@@ -223,7 +177,7 @@ void CCollision::SetSourceAndTargetInfo(const CActor* source, const CActor* targ
 
 // The same collision as the target sees it.
 void CCollision::Reverse(const vector3& start) {
-    const CActor* source = m_source;
+    CActor* source = m_source;
     m_source = m_target;
     m_target = source;
     int sourcePart = m_sourcePart;
@@ -235,7 +189,7 @@ void CCollision::Reverse(const vector3& start) {
     m_targetEdge = -1;
     m_targetVertex = -1;
     m_start = start;
-    const CCollisionPart* part = TargetPart();
+    const CCollisionPart* part = TargetPart(this);
     m_materialTypes = 0;
     if (part)
         m_materialTypes = part->m_materialTypes;
@@ -264,7 +218,7 @@ void CCollision::Reset(const Intersection::CContact* contact, const CFace* face)
 
 vector3 CCollision::SourcePosition() const {
     vector3 position;
-    GetSourcePosition(position);
+    GetSourcePosition(this, position);
     return position;
 }
 
@@ -283,7 +237,7 @@ vector3 CCollision::LeftOverMovement() const {
 }
 
 void CCollision::GetLeftOverMovement(vector3& out) const {
-    GetLeftOver(out, lbl_8026DDD8);
+    GetLeftOver(this, out, lbl_8026DDD8);
 }
 
 vector3 CCollision::UnitTangent() const {

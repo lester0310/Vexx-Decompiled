@@ -209,10 +209,6 @@ struct ActorRef {
     }
 };
 
-struct CFace {
-    char pad0[25];
-    unsigned char kinds;            // 25
-};
 struct CMaterial {
     char pad0[12];
     int kinds;                      // 12
@@ -223,26 +219,7 @@ struct CMaterial {
         return is;
     }
 };
-struct CCollision {
-    const CFace* face;              // 0
-    int words4[4];
-    float fraction;                 // 20
-    vector3 touchPoint;             // 24
-    vector3 normal;                 // 36
-    CActor* source;                 // 48
-    CActor* target;                 // 52
-    int words56[6];
-    const CMaterial* material;      // 80
-    int part;                       // 84
-    int edge, corner;               // 88: below 0 when the face itself was hit
-    int words96[2];
-
-    vector3 FaceNormal() const __asm__("FaceNormal__10CCollisionCFv");
-    const CMaterial* Material() const { return material; }
-    CActor* Target() const { return target; }
-    int Part() const { return part; }
-    const vector3& TouchPoint() const { return touchPoint; }
-};
+#include "game/collision_record.hpp"
 
 // A sphere that moves along its own axes until it touches something.
 struct CSpaceProbe {
@@ -313,16 +290,16 @@ struct CWallClimber {
         }
         return can;
     }
-    bool CanHold(const CFace* face) const {
+    bool CanHold(const CCollision::CFace* face) const {
         bool can = true;
-        if (faceKinds && (!face || !(face->kinds & faceKinds)))
+        if (faceKinds && (!face || !(face->m_flags & faceKinds)))
             can = false;
         return can;
     }
     bool CanHold(const CCollision& hit) const {
-        if (CanHold(hit.material))
+        if (CanHold(hit.m_material))
             return true;
-        if (CanHold(hit.face))
+        if (CanHold(hit.m_face))
             return true;
         return false;
     }

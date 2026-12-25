@@ -1012,14 +1012,14 @@ int CActor::ShouldBeCarriedBy(const CActor& other, const CCollision& collision) 
     int result = 0;
     vector3 up(0.0f, 1.0f, 0.0f);
     int hasLanded = 0;
-    if (Dot(collision.m_normal, up) >= 0.01f) {
+    if (Dot(collision.m_contact.m_normal, up) >= 0.01f) {
         if (Item8() && Item8()->m_isActive)
             hasLanded = 1;
         else {
             const vector3& velocity = Velocity();
             const vector3& otherVelocity = other.Velocity();
             vector3 speed(velocity.x - otherVelocity.x, velocity.y - otherVelocity.y, velocity.z - otherVelocity.z);
-            const vector3& normal = collision.m_normal;
+            const vector3& normal = collision.m_contact.m_normal;
             if (speed.x * normal.x + speed.y * normal.y + speed.z * normal.z <= fastest)
                 hasLanded = 1;
         }
@@ -1062,7 +1062,7 @@ inline int IsTargetPartIgnored(const CCollision& collision) {
 
 // Tells a floor (2) from a steep slope (8), and marks a target with flag 256 too
 inline unsigned char TouchKind(const CActor& other, const CCollision& collision) {
-    float height = collision.m_normal.y;
+    float height = collision.m_contact.m_normal.y;
     unsigned char touch = 0;
     float faceHeight = collision.FaceNormal().y;
     if (height >= s_floorSlope || faceHeight >= s_floorSlope)
@@ -1222,30 +1222,30 @@ float Nudge__6CActorFR6CActorRC10CCollisioni(CActor& self, CActor& other, const 
     if ((!self.Spins() && !other.Spins()) || (!self.Spins() && other.Spins() && other.HasFlag(512))) {
         if (!(self.HasMass() && !flag) || self.Dominates(other)) {
             if (other.HasMass() && other.m_physics) {
-                BounceBack__13CBasicPhysicsFPC13CBasicPhysicsRC7vector3ff(other.m_physics, self.m_physics, -collision.m_normal, friction, elasticity);
+                BounceBack__13CBasicPhysicsFPC13CBasicPhysicsRC7vector3ff(other.m_physics, self.m_physics, -collision.m_contact.m_normal, friction, elasticity);
                 vector3 movement;
                 collision.GetLeftOverMovement(movement);
-                other.GetShoved(movement, &self, &collision.m_normal);
+                other.GetShoved(movement, &self, &collision.m_contact.m_normal);
             }
         } else if (!other.HasMass() || !self.HasKind(other.m_mask540) || other.IsHeld() || other.Dominates(self))
             result = self.HitActor(&other, &collision);
         else if (other.m_physics && self.m_physics)
-            result = Nudge__13CBasicPhysicsFR13CBasicPhysicsRC7vector3ff(self.m_physics, other.m_physics, collision.m_normal, friction, self.m_physics->m_elasticity);
+            result = Nudge__13CBasicPhysicsFR13CBasicPhysicsRC7vector3ff(self.m_physics, other.m_physics, collision.m_contact.m_normal, friction, self.m_physics->m_elasticity);
     } else if (!self.Spins() && other.Spins()) {
         if (&other != self.Actor16()) {
-            SpinResult spin = ResolveCollisionToSpinningObject__6CActorFR6CActorR6CActorRC7vector3RC7vector3i(self, other, collision.m_touchPoint, collision.m_normal, flag);
+            SpinResult spin = ResolveCollisionToSpinningObject__6CActorFR6CActorR6CActorRC7vector3RC7vector3i(self, other, collision.m_contact.m_touchPoint, collision.m_contact.m_normal, flag);
             if (spin.m_isImmovable) {
                 vector3 movement;
                 collision.GetLeftOverMovement(movement);
-                other.GetShoved(movement, &self, &collision.m_normal);
+                other.GetShoved(movement, &self, &collision.m_contact.m_normal);
             }
         }
     } else if (self.Spins() && !other.Spins()) {
-        SpinResult spin = ResolveCollisionFromSpinningObject__6CActorFR6CActorR6CActorRC7vector3RC7vector3i(self, other, collision.m_touchPoint, collision.m_normal, flag);
+        SpinResult spin = ResolveCollisionFromSpinningObject__6CActorFR6CActorR6CActorRC7vector3RC7vector3i(self, other, collision.m_contact.m_touchPoint, collision.m_contact.m_normal, flag);
         if (spin.m_isImmovable) {
             vector3 movement;
             collision.GetLeftOverMovement(movement);
-            other.GetShoved(movement, &self, &collision.m_normal);
+            other.GetShoved(movement, &self, &collision.m_contact.m_normal);
         }
     }
     return result;

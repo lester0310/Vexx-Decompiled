@@ -136,7 +136,7 @@ void CPlayerObject::HandleCollisionToActor(CActor& other, CCollision& collision,
     CActor::HandleCollisionToActor(other, collision, response);
     if (slides) {
         vector3 velocity = collision.BouncedMovement();
-        Flatten(velocity, collision.m_normal);
+        Flatten(velocity, collision.m_contact.m_normal);
         response.m_hasVelocity = 1;
         response.m_velocity = velocity;
         response.m_isBlocked = 1;
@@ -161,7 +161,7 @@ void CPlayerObject::HandleCollisionToActor(CActor& other, CCollision& collision,
             m_groundHits++;
             respond = true;
         } else if (part == 3) {
-            if (m_Upward__6CActor.Dot(collision.m_normal) >= 0.8f) {
+            if (m_Upward__6CActor.Dot(collision.m_contact.m_normal) >= 0.8f) {
                 if (collision.m_targetEdge >= 0 && ModeOf(this) != 38 && ModeOf(this) != 39 && ModeOf(this) != 40 && ModeOf(this) != 41 && GrabLedge(&other, collision)) {
                     respond = false;
                 }

@@ -12,7 +12,7 @@ int CPlayerObject::ShouldBeginPushing(const CCollision& arg1, const CActor& arg2
   float f_buf = f;
   int r28 = 0;
   int r29 = 0;
-  int c = PlayerFacingWall(arg1.m_normal, f_buf);
+  int c = PlayerFacingWall(arg1.m_contact.m_normal, f_buf);
   char *pCopy = (char *) c;
   if (c != 0)
   {

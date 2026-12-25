@@ -155,11 +155,7 @@ struct matrix4 {
 };
 struct CCollisionSubspace;
 class CMachineConnection;
-struct CCollision {
-    char pad0[20];
-    float m_fraction; // 20: of the step, before the collision
-    char pad24[80];
-};
+#include "game/collision_record.hpp"
 // What to do at a collision
 struct CCollisionResponse {
     CCollisionResponse(int word4 = 0, int handled = 0) {

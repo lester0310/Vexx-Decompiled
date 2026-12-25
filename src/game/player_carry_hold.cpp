@@ -42,11 +42,7 @@ struct CActor {
     }
 };
 
-struct CCollision {
-    char pad0[52];
-    CActor* m_actor; // 52
-    char pad38[104 - 56];
-};
+#include "game/collision_record.hpp"
 
 static inline float Abs(float v) { return v < 0.0f ? -v : v; }
 
@@ -66,7 +62,7 @@ extern "C" bool fn_80183BD8(const CActor* self) {
     start.y -= BottomOffset();
     vector3 direction(0.0f, -0.4f, 0.0f);
     CCollision hit;
-    if (!FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(self->m_level, hit, self, 3, start, direction, 0.0f) || self->CanCollide(hit.m_actor)) {
+    if (!FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(self->m_level, hit, self, 3, start, direction, 0.0f) || self->CanCollide(hit.m_target)) {
         clear = true;
     }
     return clear;

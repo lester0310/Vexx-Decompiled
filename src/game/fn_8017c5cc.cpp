@@ -27,7 +27,7 @@ int CPlayerObject::HandleFootSphereWALLCollision(CCollision& col, float dt) {
         Move(sub);
         if (m_groundHits != 0) {
             const Collision104* src = (const Collision104*)(&m_footCollision);
-            vector3 norm = m_footCollision.m_normal;
+            vector3 norm = m_footCollision.m_contact.m_normal;
             float ny = norm.y;
             if (ny < lbl_8027A6C4) ny = -ny;
             int steep = 0;

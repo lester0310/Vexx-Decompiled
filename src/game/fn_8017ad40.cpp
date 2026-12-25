@@ -35,7 +35,7 @@ void CPlayerObject::HandleFeetHangingOverEdge(const CCollision& col) {
     case 1:
     case 109:
     case 112: {
-        vector3 v = col.m_touchPoint;
+        vector3 v = col.m_contact.m_touchPoint;
         vector3* pv = &v;
         float zero = lbl_8027A66C;
         float targetLen = lbl_8027A670;

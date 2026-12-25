@@ -23,7 +23,7 @@ static inline int TrackingId(const CActorSpecialties* actor) {
 
 static inline const vector3& PositionOf(const CPlayerObject* player) { return player->m_position; }
 
-static inline const vector3& PositionOf(const CCollision* part) { return part->m_touchPoint; }
+static inline const vector3& PositionOf(const CCollision* part) { return part->m_contact.m_touchPoint; }
 
 static inline vector3 PositionOf(const CGroundInfo* part) { return part->m_touchPoint; }
 

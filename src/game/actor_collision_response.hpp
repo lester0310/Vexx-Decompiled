@@ -814,28 +814,7 @@ public:
     virtual void Slot2();
     virtual void HandleTouch(CActor* target, CActor* source); // 3
 };
-class CCollision {
-public:
-    vector3 LeftOverMovement() const __asm__("LeftOverMovement__10CCollisionCFv");
-    vector3 UnitTangent() const __asm__("UnitTangent__10CCollisionCFv");
-    vector3 FaceNormal() const __asm__("FaceNormal__10CCollisionCFv");
-    void GetLeftOverMovement(vector3& movement) const __asm__("GetLeftOverMovement__10CCollisionCFR7vector3");
-
-    char pad0[20];
-    float m_fraction;       // 20
-    vector3 m_touchPoint;   // 24
-    vector3 m_normal;       // 36
-    CActor* m_source;       // 48
-    CActor* m_target;       // 52
-    vector3 m_start;        // 56
-    vector3 m_movement;     // 68
-    CMaterial* m_material;  // 80
-    int m_materialTypes;    // 84
-    int m_targetVertex;     // 88
-    int m_targetEdge;       // 92
-    int m_sourcePart;       // 96
-    int m_targetPart;       // 100
-};
+#include "game/collision_record.hpp"
 class CCollisionResponse {
 public:
     int m_movesLeft; // 0

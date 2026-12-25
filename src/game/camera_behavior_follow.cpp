@@ -177,11 +177,7 @@ struct CCollisionSubspace {
     FixedVector<CActor*, 1000> actors;      // 24
     bbox& Box() { return box; }
 };
-struct CCollision {
-    int unknown0[5];
-    float fraction;                         // 20
-    int unknown24[20];
-};
+#include "game/collision_record.hpp"
 
 struct CLevel {
     char unknown0[364];
@@ -885,7 +881,7 @@ int SideCasts__21CTerrainAvoidanceConeFR7vector3(CTerrainAvoidanceCone* self, ve
         move -= origin;
         int hit = FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionRC18CCollisionSubspacePC6CActoriRC7vector3RC7vector3f(self->level, collision, space, 0, self->mask, origin, move, 0.0f);
         if (hit) {
-            average += (self->points[i] - self->base) * collision.fraction;
+            average += (self->points[i] - self->base) * collision.m_contact.m_fraction;
             const CCollision* contact = &collision;
             if (self->debug) {
                 vector3 point = SourcePosition__10CCollisionCFv(contact);
@@ -1028,8 +1024,8 @@ int MoveAsFarAsPossibleBy__11CSpaceProbeFfff(CSpaceProbe* self, float x, float y
         self->level, self->collision, 0, self->mask, self->position, self->movement, self->radius);
     if (!hit)
         self->position += self->movement;
-    else if (self->collision.fraction > 0.0f)
-        self->position += self->movement * self->collision.fraction;
+    else if (self->collision.m_contact.m_fraction > 0.0f)
+        self->position += self->movement * self->collision.m_contact.m_fraction;
     return !hit;
 }
 }

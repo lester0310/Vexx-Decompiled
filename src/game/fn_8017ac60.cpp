@@ -16,7 +16,7 @@ int CPlayerObject::CheckForFeetHangingOverEdge(const CCollision& arg) const {
     float height;
     // This single-pass loop keeps height in f11 and preserves the address order.
     do {
-        argPos = &arg.m_touchPoint.x;
+        argPos = &arg.m_contact.m_touchPoint.x;
         height = selfPos[1];
     } while (0);
 

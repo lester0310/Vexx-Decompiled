@@ -46,14 +46,14 @@ int CPlayerObject::CheckForGroundJustBelowFeet(CCollision& collision) {
     CCollision ground;
     const float gap = 0.03f;
     float distance = fPLAYER_MAX_STEP_HEIGHT + fPLAYER_COLL_SPHERE_FEET_RADIUS + gap;
-    vector3 normal = collision.m_normal;
+    vector3 normal = collision.m_contact.m_normal;
     vector3 up(0.0f, 1.0f, 0.0f);
     vector3 across = Cross(up, normal);
     vector3 downhill = Cross(across, normal);
     if (HasAnyModeFlags(0x80000)) {
         vector3 start = normal;
         SetLength(start, fPLAYER_COLL_SPHERE_FEET_RADIUS);
-        const vector3& foot = collision.m_touchPoint;
+        const vector3& foot = collision.m_contact.m_touchPoint;
         start += foot;
         vector3 lift = normal;
         SetLength(lift, 0.02f);
@@ -72,7 +72,7 @@ int CPlayerObject::CheckForGroundJustBelowFeet(CCollision& collision) {
     } else {
         vector3 lift = normal;
         SetLength(lift, gap);
-        vector3 start = collision.m_touchPoint;
+        vector3 start = collision.m_contact.m_touchPoint;
         start += lift;
         vector3 move = downhill;
         SetLength(move, distance);

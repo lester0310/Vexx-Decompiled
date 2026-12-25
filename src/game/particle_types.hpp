@@ -628,21 +628,7 @@ public:
     void Delete(CParticle* particle) __asm__("Delete__21CParticleSystemMemoryFP9CParticle");
 };
 
-class CCollision {
-public:
-    char m_Bytes0[20];
-    float m_Distance;           // 20
-    vector3 m_Point;            // 24
-    vector3 m_Normal;           // 36
-    int m_Word48;
-    CActor* m_pActor;           // 52
-    char m_Bytes56[48];
-
-    CCollision() {}
-    const vector3& Normal() const { return m_Normal; }
-    vector3 UnitTangent() const __asm__("UnitTangent__10CCollisionCFv");
-    vector3 SourcePosition() const __asm__("SourcePosition__10CCollisionCFv");
-};
+#include "game/collision_record.hpp"
 
 struct CActorPhysics {
     char m_Bytes0[28];

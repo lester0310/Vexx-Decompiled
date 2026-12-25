@@ -24,7 +24,7 @@ int CPlayerObject::WallInFrontOfPlayer(const CCollision& col) const {
     float radius = fPLAYER_COLL_SPHERE_FEET_RADIUS;
     start.y = (start.y - (val + radius)) + (fPLAYER_MAX_STEP_HEIGHT + 0.05f);
 
-    vector3 dir = col.m_touchPoint;
+    vector3 dir = col.m_contact.m_touchPoint;
     vector3 unused; // unused 16-byte local: reproduces the retail frame (playbook "unused local")
     float reach = radius + 0.25f;
     dir.x -= pos.x;

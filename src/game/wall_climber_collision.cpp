@@ -94,10 +94,10 @@ void Pause__17CCountdownDisplayFi(CCountdownDisplay* self, int isPaused) {
 
 // 0x801E86D4 (268 bytes)
 void sym_CWallClimber_SetCollision(CWallClimber* self, const CCollision& hit) {
-    self->actor.Link(hit.target);
+    self->actor.Link(hit.m_target);
     if (self->actor.IsSet()) {
-        self->position = self->actor->LocalPosition(hit.touchPoint);
-        self->normal = self->actor->UnscaledLocalDirection(hit.normal);
+        self->position = self->actor->LocalPosition(hit.m_contact.m_touchPoint);
+        self->normal = self->actor->UnscaledLocalDirection(hit.m_contact.m_normal);
         self->faceNormal = self->actor->UnscaledLocalDirection(hit.FaceNormal());
     }
 }

@@ -100,10 +100,10 @@ inline void CParticle::Virtual48() {}
 
 int CParticle::ClipToCollisionSurface() {
     const CCollision* collision = Level()->m_pCollision;
-    CActor* actor = collision->m_pActor;
+    CActor* actor = collision->m_target;
     CCollision found;
-    vector3 normal = collision->m_Normal;
-    vector3 point = collision->m_Point + normal * 0.01f;
+    vector3 normal = collision->m_contact.m_normal;
+    vector3 point = collision->m_contact.m_touchPoint + normal * 0.01f;
     float half = m_Scale.x * m_Scale.z * 0.5f;
     vector3 move, side, opposite, up, down;
     move = -normal * 0.02f;
@@ -124,7 +124,7 @@ int CParticle::ClipToCollisionSurface() {
     else if (normal.z == 0.0f)
         up.Set(side.x, side.y, -side.z);
     else
-        up = Cross(side, collision->m_Normal);
+        up = Cross(side, collision->m_contact.m_normal);
     if (!actor->FindClosestBlockingCollisionFromSphere(found, point + up, move, 0.0f)) {
         if (!actor->FindClosestBlockingCollisionFromSphere(found, point, up, 0.0f))
             return 1;
@@ -537,11 +537,11 @@ int CParticle::SetNewPhyPos(float time) {
         SetPosition(source);
         CCollision* outer = level->m_pCollision;
         level->m_pCollision = &collision;
-        m_pSystem->m_CollisionPoint = collision.m_Normal;
+        m_pSystem->m_CollisionPoint = collision.m_contact.m_normal;
         m_Flags.Set(HitGround);
-        if (collision.m_pActor) {
-            handled = collision.m_pActor->HitByParticle(this, &collision);
-            m_pSystem->m_pHitActor = collision.m_pActor;
+        if (collision.m_target) {
+            handled = collision.m_target->HitByParticle(this, &collision);
+            m_pSystem->m_pHitActor = collision.m_target;
         }
         m_Flags.Clear(Bounced);
         if (handled) {
@@ -550,14 +550,14 @@ int CParticle::SetNewPhyPos(float time) {
             m_Flags.Clear(InTrigger);
         }
         if (!Is(Bounced)) {
-            if (collision.m_Distance == 0.0f && collision.m_pActor == previous) {
+            if (collision.m_contact.m_fraction == 0.0f && collision.m_target == previous) {
                 m_Velocity.Zero();
                 m_Move.Zero();
                 m_Float236 = 0.0f;
                 m_Float240 = 0.0f;
                 m_RollSpeed = 0.0f;
             }
-            float part = collision.m_Distance;
+            float part = collision.m_contact.m_fraction;
             part += 0.001f;
             if (part > 1.0f)
                 part = 1.0f;
@@ -570,7 +570,7 @@ int CParticle::SetNewPhyPos(float time) {
         }
         if (Is(HitGround)) {
             previous = actor;
-            actor = collision.m_pActor;
+            actor = collision.m_target;
         }
         level->m_pCollision = outer;
         g_pLastBounced = 0;
@@ -586,7 +586,7 @@ int CParticle::SetNewPhyPos(float time) {
 
 void CParticle::BounceEvent(const CCollision* collision, float a, float b) {
     if (!Is(Bounced)) {
-        if (g_pLastBounced == this && collision->m_Distance <= 0.001f && g_BounceCount > 1) {
+        if (g_pLastBounced == this && collision->m_contact.m_fraction <= 0.001f && g_BounceCount > 1) {
             m_Velocity.Zero();
             m_Move.Zero();
             m_Float236 = 0.0f;
@@ -606,7 +606,7 @@ void CParticle::BouncePhysics(const CCollision* collision, float restitution, fl
     bool simple = true;
     float second = 0.0f;
     float first = 0.0f;
-    float part = collision->m_Distance;
+    float part = collision->m_contact.m_fraction;
     if (restitution <= 0.0f)
         part += 0.001f;
     else
@@ -627,7 +627,7 @@ void CParticle::BouncePhysics(const CCollision* collision, float restitution, fl
             if (restitution != 1.0f && g_pLastBounced == this && time >= 0.0f) {
                 force = m_Force;
                 force.y += m_Gravity;
-                normal = collision->m_Normal;
+                normal = collision->m_contact.m_normal;
                 normal.Normalize();
                 float along = force.Dot(normal);
                 if (along != 0.0f) {
@@ -647,10 +647,10 @@ void CParticle::BouncePhysics(const CCollision* collision, float restitution, fl
                     if (hit < 0.0f)
                         hit = 0.0f;
                     velocity.Set(start.x + hit * force.x, start.y + hit * force.y, start.z + hit * force.z);
-                    BounceFast(velocity, velocity, collision->m_Normal, restitution, friction);
+                    BounceFast(velocity, velocity, collision->m_contact.m_normal, restitution, friction);
                     float rest = time - hit;
                     m_Move = velocity * rest + force * 0.5f * rest * rest;
-                    if (m_Move.Dot(collision->m_Normal) <= 0.0f) {
+                    if (m_Move.Dot(collision->m_contact.m_normal) <= 0.0f) {
                         m_Move.Zero();
                         StopMoving();
                         return;
@@ -666,8 +666,8 @@ void CParticle::BouncePhysics(const CCollision* collision, float restitution, fl
         if (left.LengthSquared() < 0.0001f)
             m_Move.Zero();
         else
-            Bounce(m_Move, left, collision->m_Normal, restitution, friction);
-        Bounce(m_Velocity, m_Velocity, collision->m_Normal, restitution, friction);
+            Bounce(m_Move, left, collision->m_contact.m_normal, restitution, friction);
+        Bounce(m_Velocity, m_Velocity, collision->m_contact.m_normal, restitution, friction);
         time = -1.0f;
     }
     float slow = restitution;
@@ -1463,12 +1463,12 @@ int CParticle::CollideNonBounce() {
                 CCollision* saved = level->m_pCollision;
                 CCollision* hit = &collision;
                 level->m_pCollision = hit;
-                m_pSystem->m_CollisionPoint = collision.m_Normal;
-                if (hit->m_pActor)
-                    isHandled = hit->m_pActor->HitByParticle(this, hit);
+                m_pSystem->m_CollisionPoint = collision.m_contact.m_normal;
+                if (hit->m_target)
+                    isHandled = hit->m_target->HitByParticle(this, hit);
                 if (isHandled)
                     Trigger__6CLinksFsR6CLevelP9CParticlePCv(links, 1, level, this, hit);
-                ignored = hit->m_pActor;
+                ignored = hit->m_target;
                 level->m_pCollision = saved;
                 if (!Is(IsAlive) || Is(WaitForChildren)) {
                     SetPosition(old);

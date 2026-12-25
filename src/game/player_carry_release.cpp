@@ -17,7 +17,7 @@ void CPlayerObject::ManageSinkingIntoGroundState() {
 
     bool damaged = false;
     if (unknown2124 != 0) {
-        const CCollisionFace* carrier = m_ground.m_face;
+        const CCollision::CFace* carrier = m_ground.m_face;
         if (carrier != 0 && (carrier->m_flags & 0x80) != 0) {
             damaged = true;
         }

@@ -15,14 +15,7 @@ struct Color {
 
 struct CActor;
 
-struct CCollision {
-    char pad0[24];
-    vector3 m_position; // 24
-    char pad24[52 - 36];
-    CActor* m_actor;    // 52
-    char pad38[100 - 56];
-    int m_bone;         // 100
-};
+#include "game/collision_record.hpp"
 
 struct CLevel {
     char pad0[436];
@@ -143,9 +136,9 @@ void ApplyCreatureAttack__13CPlayerAttackCFRC7vector3P6CActorR13CPlayerObject(CM
     CCollision* previous = level->m_collision;
     CCollision collision;
     Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(&collision, 0, 0);
-    collision.m_bone = bone;
-    collision.m_actor = target;
-    collision.m_position = position;
+    collision.m_targetPart = bone;
+    collision.m_target = target;
+    collision.m_contact.m_touchPoint = position;
     level->m_collision = &collision;
 
     CDamageInfo info(self->m_damage, 0);

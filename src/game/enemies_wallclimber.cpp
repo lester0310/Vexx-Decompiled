@@ -8,15 +8,15 @@ extern "C" {
 int Probe__13CClimberProbeFv(CClimberProbe* self) {
     vector3 offset(0.0f, self->reach, 0.0f);
     self->isAbove = self->actor->level->FindClosestBlockingCollisionFromSphere(self->above, self->actor, 3, self->step, offset, self->radius)
-        && ((self->above.Material() && (self->above.Material()->kinds & 4)) || (self->above.face && (self->above.face->kinds & 8)));
+        && ((self->above.Material() && (self->above.Material()->kinds & 4)) || (self->above.m_face && (self->above.m_face->m_flags & 8)));
     offset.Set(0.0f, 0.0f, -self->reach);
     offset = self->actor->ToLocal().Turn(offset);
     self->isBehind = self->actor->level->FindClosestBlockingCollisionFromSphere(self->behind, self->actor, 3, self->step, offset, self->radius)
-        && ((self->behind.Material() && (self->behind.Material()->kinds & 1)) || (self->behind.face && (self->behind.face->kinds & 4)));
+        && ((self->behind.Material() && (self->behind.Material()->kinds & 1)) || (self->behind.m_face && (self->behind.m_face->m_flags & 4)));
     if (self->isAbove)
-        self->pointAbove = self->above.touchPoint;
+        self->pointAbove = self->above.m_contact.m_touchPoint;
     if (self->isBehind)
-        self->pointBehind = self->behind.touchPoint;
+        self->pointBehind = self->behind.m_contact.m_touchPoint;
     return self->isAbove | self->isBehind;
 }
 
@@ -50,12 +50,12 @@ int TestThisPosition__12CShimmyProbeFi7vector37vector3(LedgeHands* self, int sid
         start.y += height;
         step.Set(0.0f, -0.5f, 0.0f);
         if (self->player->level->FindClosestBlockingCollisionFromSphere(hit, self->player, 3, start, step, radius) && hit.FaceNormal().y > flat) {
-            if ((hit.Material() && (hit.Material()->kinds & 2)) || (hit.face && (hit.face->kinds & 2)))
+            if ((hit.Material() && (hit.Material()->kinds & 2)) || (hit.m_face && (hit.m_face->m_flags & 2)))
                 isLedge = true;
         }
         if (isLedge) {
             self->actors[side] = hit.Target();
-            self->part = hit.Part();
+            self->part = hit.MaterialTypes();
             self->Place(side, angle, hit.TouchPoint());
             result = 1;
         }
@@ -73,13 +73,13 @@ int Validate__12CShimmyProbeFv(LedgeHands* self) {
     leftPoint.y += flat;
     vector3 leftStep(0.0f, below, 0.0f);
     if (self->player->level->FindClosestBlockingCollisionFromSphere(hit, self->player, 3, leftPoint, leftStep, 0.1f)
-        && ((hit.Material() && (hit.Material()->kinds & 2)) || (hit.face && (hit.face->kinds & 2)))
+        && ((hit.Material() && (hit.Material()->kinds & 2)) || (hit.m_face && (hit.m_face->m_flags & 2)))
         && hit.FaceNormal().y > flat) {
         vector3 rightPoint = self->WorldPoint(1);
         rightPoint.y += flat;
         vector3 rightStep(0.0f, below, 0.0f);
         if (self->player->level->FindClosestBlockingCollisionFromSphere(hit, self->player, 3, rightPoint, rightStep, 0.1f)
-            && ((hit.Material() && (hit.Material()->kinds & 2)) || (hit.face && (hit.face->kinds & 2)))
+            && ((hit.Material() && (hit.Material()->kinds & 2)) || (hit.m_face && (hit.m_face->m_flags & 2)))
             && hit.FaceNormal().y > flat)
             result = 1;
     }

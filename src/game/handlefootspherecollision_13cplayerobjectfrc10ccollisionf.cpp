@@ -73,7 +73,7 @@ struct vector3 {
 struct CLevel;
 struct CActor;
 
-struct CSurface {
+struct CMaterial {
     char pad0[16];
     float m_friction; // 16, negative when unset
 };
@@ -85,20 +85,7 @@ struct CPhysics {
     vector3 m_velocity; // 28
 };
 
-struct CCollision {
-    char pad0[24];
-    vector3 m_position;  // 24
-    vector3 m_normal;    // 36
-    char pad30[52 - 48];
-    CActor* m_actor;     // 52
-    char pad38[80 - 56];
-    CSurface* m_surface; // 80
-    char pad54[92 - 84];
-    int m_edge;          // 92
-    char pad60[104 - 96];
-
-    const vector3& Normal() const { return m_normal; }
-};
+#include "game/collision_record.hpp"
 
 struct CDamageInfo {
     char data[24];
@@ -252,15 +239,15 @@ struct CPlayerObject : CActor {
 
     void SetGround() {
         m_groundCollision = &m_ground;
-        const vector3& normal = m_ground.m_normal;
+        const vector3& normal = m_ground.m_contact.m_normal;
         m_groundNormal = normal;
         m_groundNormal.Normalize();
         m_groundFriction = 1.0f;
         const CCollision& found = *m_groundCollision;
-        if (found.m_surface && found.m_surface->m_friction >= 0.0f) {
-            m_groundFriction = found.m_surface->m_friction;
+        if (found.m_material && found.m_material->m_friction >= 0.0f) {
+            m_groundFriction = found.m_material->m_friction;
         } else {
-            m_groundFriction = found.m_actor ? found.m_actor->Friction() : 1.0f;
+            m_groundFriction = found.m_target ? found.m_target->Friction() : 1.0f;
         }
     }
 };
@@ -338,7 +325,7 @@ extern "C" int HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf(CPlaye
     if (self->State() == 86 || self->State() == 87) {
         return 1;
     }
-    if (Blocks(ground.m_normal, self->m_slides)) {
+    if (Blocks(ground.m_contact.m_normal, self->m_slides)) {
         if (InGroundWalkingMode__13CPlayerObjectCFv(self)) {
             if (self->m_isStuck) {
                 ground = self->m_ground;
@@ -363,7 +350,7 @@ extern "C" int HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf(CPlaye
             self->Physics().m_velocity.Clear();
             self->m_isStuck = 1;
         } else {
-            if (collision.m_edge < 0 || !CheckForGroundJustBelowFeet__13CPlayerObjectFR10CCollision(self, ground)) {
+            if (collision.m_targetEdge < 0 || !CheckForGroundJustBelowFeet__13CPlayerObjectFR10CCollision(self, ground)) {
                 return 0;
             }
         }
@@ -373,7 +360,7 @@ extern "C" int HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf(CPlaye
     self->m_ground = ground;
     if (self->State() == 33 || self->State() == 34 || self->State() == 35) {
         ZeroPitchAndRoll__13CPlayerObjectFv(self);
-        vector3 position = collision.m_position;
+        vector3 position = collision.m_contact.m_touchPoint;
         position.y += Abs(lbl_8031E3AC) + fPLAYER_COLL_SPHERE_FEET_RADIUS;
         SetPosition__6CActorFRC7vector3(self, position);
         self->SetState(129);

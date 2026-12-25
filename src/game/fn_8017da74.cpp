@@ -31,9 +31,9 @@ static inline const CModeInfo* FindModeInfo(int mode) {
     return 0;
 }
 
-static inline const vector3& Normal(const CCollision* part) { return part->m_normal; }
+static inline const vector3& Normal(const CCollision* part) { return part->m_contact.m_normal; }
 
-static inline bool IsClear(const CCollisionFace* part, unsigned int mask) { return (part->m_flags & mask) == 0; }
+static inline bool IsClear(const CCollision::CFace* part, unsigned int mask) { return (part->m_flags & mask) == 0; }
 
 static inline bool IsClimbable(const CCollision* part) {
     bool climbable = true;
