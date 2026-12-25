@@ -78,6 +78,36 @@ All rows of `names.tsv` were hidden once as a test: the reliable methods found 7
 **A correction of the counts:** 86 functions are called `fn_0x8022B1A4` and so on. The plan and the table above count them as named. Without them, the numbers are 1,495 before
 step 2 and 2,522 after it.
 
+## Result of step 4 (2026-12-25)
+
+**2,485 functions got their PS2 name and 20 earlier names were corrected.** Now 5,007 of 10,715 functions have a real name (47%); 5,708 still have an address.
+`main.dol` equals retail after every batch, and the 10,698 exact functions are unchanged.
+
+A name of the matcher was used only when `verify_names.py --suggest` graded it `strong` or `fair`. The grade comes from the code: shared texts, callees and callers, constants, size, the class of
+`self` and the number of parameters in our source, and the place in a method table. With hidden names (6 runs, no name of this step as a fixed point) 1,077 of 1,080 accepted names were right.
+`strong` is `high` in `names.tsv`, `fair` is `medium`.
+
+That test has a limit: it cannot see mistakes in a family of functions that has no known member. Three checks of all applied names found such mistakes, and all are corrected:
+
+- **Float constants on both sides.** 23 particle formulas (`Formula_...`) had the name of a neighbour. All 201 formula names were assigned again by their constants and calls, and each one agrees.
+- **Constructors that call `new` first.** 17 were factories (`Make...`) with the constructor inlined.
+- **Number of parameters.** `ENG_SetActiveView` (0x8003A850) is a number formatter: taken back. `FindHistory` (0x8015637C) is `CJinxedGame::GameHistory`.
+
+These checks are part of the grade now. About 50 random names were also read against our source. None contradicted the code. 70 functions named `__dt__...` have the hidden parameter that GCC gives a
+destructor: a second proof for them.
+
+**Left out on purpose:** the 1,802 `weak` suggestions (about 87% right, too low), file initialisers (`__sinit_...`, step 6), names with PS2 hardware types for classes that the GameCube has of its own
+(`PS2MemoryUnitManager`, `CPs2Joystick`), and `PermuteText`, which was suggested twice.
+
+**Not done:** a last matcher run with the newest names as fixed points. It needs the PS2 build in `tools/ref/`, which was lost from the checkout on 2026-12-25 at 11:17 (commit 010bd56b).
+
+**Found on the way:** a start-up stub is called `_GLOBAL_.I.<first symbol of the file>`, so its pair must change with that symbol. `rename.py` does this now. Before, the link failed with code 99.
+
+### What comes next
+
+1. The `weak` suggestions need reading, function by function. Many are right.
+2. Step 5 (classes, fields, data) needs the owner's go-ahead. It can change registers, so every file needs its matching check.
+
 ## Where we are (measured on 2026-12-24)
 
 | What | Count |
