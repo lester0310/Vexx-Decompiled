@@ -28,7 +28,8 @@ Loads the files that a level needs before it starts.
   - Also exact: `int before = MemoryNow();` at the start and `memoryUsed[type] += before - MemoryNow();`. Not exact: a literal `+= 0` (10), an inline `Count(type, 0)` (5 to 7).
   - Evidence: `LoadPreCacheFiles` prints "Memory Used in PreCache" for each type, but nothing in the unit adds to `memoryUsed`. The statement leaves no instructions; it gives `this` one more use before register allocation. The function name and the exact expression are guesses.
   - Port: the statement adds 0, so a port can drop it.
+- 2026-12-25: `MemoryNow` in the three loaders approved by the project owner and in the source: **22 of 22, complete**, `Object(Matching, ...)`. Without it 10 of 45 differ in each.
 
 ## Blockers
 
-- `fn_80054B40`, `fn_80054BF4`, `fn_80054CA8` (one form, three times): 10 of 45 instructions differ, only `r29` and `r31` (`this` and `file`) are swapped. About 36 forms were tried: accessors, `const char*` arguments, `if/else`, counting in both branches (14), an inline counter (15), return types. Saving and restoring `memoryUsed` around the call gives 6, so `this` needs one more use or a shorter life. Best idea: a statement with `this` that left no code.
+- None.

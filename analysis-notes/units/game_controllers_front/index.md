@@ -16,7 +16,8 @@ Four small functions (0x80044584-0x80044618).
 ## Attempts
 
 - 2026-12-24: No change. `fn_800445E0` was measured with `char unused[32]`: exact (the unit is then 4/4); with 24 bytes, 2 instructions differ. Not committed, it needs an approval.
+- 2026-12-25: `char unused[32]` in `fn_800445E0` approved by the project owner and in the source: **4 of 4, complete**, `Object(Matching, ...)`.
 
 ## Blockers
 
-- `fn_800445E0` (3 instructions, 2 different): an empty function that reserves 32 bytes of the stack. Something in it left no instructions; its name and purpose are unknown.
+- None.

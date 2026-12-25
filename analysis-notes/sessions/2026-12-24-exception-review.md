@@ -149,3 +149,8 @@ In the source and for the owner to confirm or revert (pure C++, every statement 
 - `pad_opponent_choice` `fn_801EF838`: `IntList::Iterator last(list.end()); near = last.p; int* end = near; for (near = list.begin(); ...)`. The end of the list passes through the loop variable. It is the only form of about 25 that
   keeps retail's `lwz r0; mr r4,r0`. Contrived, but not dead code. Revert commit `e5035eb1`'s source change to undo (the unit then goes back to NonMatching).
 - `actor_collision_response` `fn_800C13C0` and `actor_hierarchy_behavior_suite` `fn_800C2B9C`: one variable `factor` holds the material's friction and later the actor's. Ordinary reuse of a variable.
+
+### Decisions of 2026-12-25
+
+The project owner approved three requests: `fn_8004F94C` (the PS2 loop after a `return`), the three loaders of `pre_cache_manager` (`MemoryNow`) and `fn_800445E0` (`unused[32]`). They are in the source and in `AGENTS.md`.
+Without them the results are 6 of 46, 10 of 45 (each) and 2 of 3 different. Not decided: the empty loops of `Scale` and `Move`, `fn_8004AEA4`, the empty `do { } while (0)` of `Update__6CActorFf`, and the form of `fn_801EF838` in `pad_opponent_choice`.
