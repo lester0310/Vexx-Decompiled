@@ -463,7 +463,7 @@ void CPrismEdgedBlurFullscreenEffect::Display() {
         if (Length(move) > 0.25f) {
             lbl_802A4B08 = 1;
             if (lbl_802A4B04 > 0.1f)
-                lbl_802A4B04 -= 0.02666667f;
+                lbl_802A4B04 -= 0.026666667f;
             lastPosition = position;
             lastRotation = rotation;
         } else if (lbl_802A4B08 == 1) {
