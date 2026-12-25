@@ -41,6 +41,12 @@ The three stack exceptions already use `-mps-float`, so its larger frame does no
 Not an exception, but worth a look: `material_manager` puts one constructor under `#pragma interface "render_target_texture"`, so that no separate copy is written. Other units use
 `#pragma interface` too; only the name in the quotes is invented.
 
+Strings that no code reads (`lbl_...[] = "Blocking on an async load..."` in many units, `"WARNING: %s"` in `platform_messages`, an empty string in `post_effect_link_events`): their bytes are in retail,
+only the removed code that used them is unknown. They run nothing, and a port can drop them.
+
+`fn_8018f87c` cannot be complete alone: its object always contains the static initializers of `fn_8019961c` and `fn_80199648`. Join the units up to 0x80199674 first. Removing the copies with `symfix.py`
+would be a new kind of exception, for the project owner to decide.
+
 ## C. Assembly
 
 | Code | Question for the review |
@@ -49,6 +55,7 @@ Not an exception, but worth a look: `material_manager` puts one constructor unde
 | `sdk_axfx_reverb` `fn_8015025C` (237) | Is every sign in the table really impossible for CodeWarrior? |
 | `sdk_os_context` `fn_80032084`, `fn_8003208C`, `fn_80032254` | very small; evidence is only the missing frame |
 | `enemies_world_combat_tail`: four skinning functions | approved on 2026-12-24 (paired-single code). SN's built-ins were measured only for `fn_80203244` (best 61/165, with asm 0): try them for `fn_802034D8` and `fn_802038C4` too. Two inferred choices: no block names `"memory"`, the last one in `fn_802038C4` omits `r19` |
+| `skeleton` `fn_800F5454` (150 of 1749) | approved on 2026-12-24: matrix product, built-ins leave 367 different. Check the claim that `r0` and memory need not be named |
 | `x_math` square roots, `x_MemoryInit` trap, `fn_8021929C`, `fn_802192F0` | built-ins were tried first, see `docs/asm-exceptions.md`; low priority. `fn_8021929C` has no unit note |
 | other SDK rows, `sn_debugger_stub`, `sn_runtime_helpers` | privileged, cache or paired-single instructions; low priority |
 

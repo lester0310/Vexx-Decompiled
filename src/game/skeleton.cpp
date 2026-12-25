@@ -1,3 +1,5 @@
+// Vexx (GJXP51) - Anim::CSkeleton and Anim::CSkeletonStream: 0x800F413C - 0x800F9464
+// Owns .rodata 0x8026A798-0x8026A9E8, so the constants and strings must stay literals.
 extern int lbl_802A6348;
 extern "C" {
 void __builtin_delete(void*);
@@ -27,7 +29,6 @@ void* SMEM_StackAlloc__Fi(int);
 void SMEM_StackPopToMarker__Fv();
 void fn_80143AA4(void*, const void*, int);
 void fn_801FC040(const char*, ...);
-extern const char lbl_8026A814[];
 int x_printf__FPCce(const char*, ...);
 void x_memcpy_pointer(void*, const void*, int);
 }
@@ -137,7 +138,6 @@ extern AnimResourceManager* _gAnimResourceManager;
 extern int lbl_802A6340;
 extern const char g_kSkelId__4Anim[], g_kBonesId__4Anim[], g_kBlockByteIndex__4Anim[];
 extern const char lbl_8026AA58[], lbl_8026AA60[], lbl_8026AA68[], lbl_8026AA70[], lbl_8026AA78[], lbl_8026AA8C[], lbl_8026AA9C[];
-extern const char lbl_8026A7A4[], lbl_8026A8AC[], lbl_8026A8D4[], lbl_8026A858[], lbl_8026A8D8[], lbl_8026A904[], lbl_8026A934[];
 int seekForm__3IffFPCci(IffChunk&, const char*, int);
 int seekChunk__3IffFPCci(IffChunk&, const char*, int);
 void exitChunk__3IffFv(IffChunk&);
@@ -182,7 +182,7 @@ template<class T> struct CacheArray {
     void* handle;
     int count;
     void allocate(unsigned size) {
-        void* items = createArray<T>(_gAnimResourceManager->pool, size, lbl_8026A8AC, 98);
+        void* items = createArray<T>(_gAnimResourceManager->pool, size, "C:/Projects/NewTech/Shared/World/anim.h", 98);
         handle = items;
         count = size;
     }
@@ -329,25 +329,62 @@ struct BoneCallback {
     void* data;
     const Matrix16& (*function)(const Matrix16& parent, Matrix16& local, const Vector3& offset, int bone, void* data);
 };
-typedef float FloatPair __attribute__((mode(PS)));
-// out = a * b for affine matrices. out can be a or b.
+// out = a * b for affine matrices, row by row, with paired singles; out can be a or b. Approved assembly, see docs/asm-exceptions.md.
+// A port needs a plain loop: out.m[4 * r + c] = a.m[c] * b.m[4 * r] + a.m[4 + c] * b.m[4 * r + 1] + a.m[8 + c] * b.m[4 * r + 2] (+ a.m[12 + c] in row 3).
 inline void multiply(Matrix16& out, const Matrix16& a, const Matrix16& b) {
-    const FloatPair* pa = (const FloatPair*)&a;
-    const FloatPair* pb = (const FloatPair*)&b;
-    FloatPair* to = (FloatPair*)&out;
-    FloatPair a0 = pa[0], a1 = pa[1], a2 = pa[2], a3 = pa[3], a4 = pa[4], a5 = pa[5], a6 = pa[6], a7 = pa[7];
-    FloatPair xy = pb[0], zw = pb[1];
-    to[0] = __builtin_ps_madds0(a4, zw, __builtin_ps_madds1(a2, xy, __builtin_ps_muls0(a0, xy)));
-    to[1] = __builtin_ps_madds0(a5, zw, __builtin_ps_madds1(a3, xy, __builtin_ps_muls0(a1, xy)));
-    xy = pb[2], zw = pb[3];
-    to[2] = __builtin_ps_madds0(a4, zw, __builtin_ps_madds1(a2, xy, __builtin_ps_muls0(a0, xy)));
-    to[3] = __builtin_ps_madds0(a5, zw, __builtin_ps_madds1(a3, xy, __builtin_ps_muls0(a1, xy)));
-    xy = pb[4], zw = pb[5];
-    to[4] = __builtin_ps_madds0(a4, zw, __builtin_ps_madds1(a2, xy, __builtin_ps_muls0(a0, xy)));
-    to[5] = __builtin_ps_madds0(a5, zw, __builtin_ps_madds1(a3, xy, __builtin_ps_muls0(a1, xy)));
-    xy = pb[6], zw = pb[7];
-    to[6] = __builtin_ps_madds0(a4, zw, __builtin_ps_madds1(a2, xy, __builtin_ps_madds0(a0, xy, a6)));
-    to[7] = __builtin_ps_madds0(a5, zw, __builtin_ps_madds1(a3, xy, __builtin_ps_madds0(a1, xy, a7)));
+    const Matrix16* pb = &b;
+    __asm__ __volatile__(
+        "li 0,0\n"
+        "mtspr 919,0\n"
+        "psq_l 4,0(%0),0,7\n"
+        "psq_l 5,8(%0),1,7\n"
+        "psq_l 6,0(%1),0,7\n"
+        "psq_l 7,8(%1),1,7\n"
+        "ps_muls0 0,6,4\n"
+        "psq_l 8,16(%1),0,7\n"
+        "ps_muls0 1,7,4\n"
+        "psq_l 9,24(%1),1,7\n"
+        "ps_madds1 0,8,4,0\n"
+        "psq_l 10,32(%1),0,7\n"
+        "ps_madds1 1,9,4,1\n"
+        "psq_l 11,40(%1),1,7\n"
+        "ps_madds0 0,10,5,0\n"
+        "psq_l 12,16(%0),0,7\n"
+        "ps_madds0 1,11,5,1\n"
+        "psq_st 0,0(%2),0,7\n"
+        "ps_muls0 2,6,12\n"
+        "psq_st 1,8(%2),1,7\n"
+        "ps_muls0 3,7,12\n"
+        "psq_l 13,24(%0),1,7\n"
+        "ps_madds1 2,8,12,2\n"
+        "psq_l 4,32(%0),0,7\n"
+        "ps_madds1 3,9,12,3\n"
+        "psq_l 5,40(%0),1,7\n"
+        "ps_madds0 2,10,13,2\n"
+        "ps_muls0 0,6,4\n"
+        "psq_st 2,16(%2),0,7\n"
+        "ps_madds0 3,11,13,3\n"
+        "ps_muls0 1,7,4\n"
+        "psq_st 3,24(%2),1,7\n"
+        "ps_madds1 0,8,4,0\n"
+        "ps_madds1 1,9,4,1\n"
+        "psq_l 2,48(%1),0,7\n"
+        "ps_madds0 0,10,5,0\n"
+        "psq_l 12,48(%0),0,7\n"
+        "ps_madds0 1,11,5,1\n"
+        "psq_l 3,56(%1),1,7\n"
+        "ps_madds0 2,6,12,2\n"
+        "psq_l 13,56(%0),1,7\n"
+        "ps_madds0 3,7,12,3\n"
+        "ps_madds1 2,8,12,2\n"
+        "psq_st 0,32(%2),0,7\n"
+        "ps_madds1 3,9,12,3\n"
+        "ps_madds0 2,10,13,2\n"
+        "psq_st 1,40(%2),1,7\n"
+        "psq_st 2,48(%2),0,7\n"
+        "ps_madds0 3,11,13,3\n"
+        "psq_st 3,56(%2),1,7"
+        : : "b"(pb), "b"(&a), "b"(&out) : "fr0", "fr1", "fr2", "fr3", "fr4", "fr5", "fr6", "fr7", "fr8", "fr9", "fr10", "fr11", "fr12", "fr13");
 }
 inline void readCompressed(void* const to, const char* from, const int size) {
     const char* aligned = alignedSource(from);
@@ -400,7 +437,7 @@ int fn_800F452C(Skeleton* self, IffChunk& file) {
     seekChunk__3IffFPCci(file, lbl_8026AA78, 0);
     readS32_pointer(file, &self->count, 1);
     exitChunk__3IffFv(file);
-    self->bones = createArray<Bone>(lbl_802A7E48, self->count, lbl_8026A7A4, 1682);
+    self->bones = createArray<Bone>(lbl_802A7E48, self->count, "C:/Projects/NewTech/Shared/World/Anim.cpp", 1682);
     Bone* bones = (Bone*)lbl_802A7E48->resolve(self->bones);
     seekChunk__3IffFPCci(file, g_kBonesId__4Anim, 0);
     for (int i = 0; i < self->count; ++i) {
@@ -425,7 +462,7 @@ int fn_800F452C(Skeleton* self, IffChunk& file) {
 // 0x800F4938 Anim::CSkeleton::BuildDummySkeleton
 void fn_800F4938(Skeleton* self, const Quaternion& rotation) {
     self->count = 1;
-    self->bones = createArray<Bone>(lbl_802A7E48, self->count, lbl_8026A7A4, 1763);
+    self->bones = createArray<Bone>(lbl_802A7E48, self->count, "C:/Projects/NewTech/Shared/World/Anim.cpp", 1763);
     Bone* bones = (Bone*)lbl_802A7E48->resolve(self->bones);
     bones->offset.clear();
     bones->inverseBind.setRotation(rotation);
@@ -723,7 +760,7 @@ int fn_800F78C8(SkeletonStream* self, IffChunk& file) {
         if (!fn_800F7AF0(self, file)) return 0;
         break;
     default:
-        fn_801FC040(lbl_8026A814, file.name, self->format);
+        fn_801FC040("Skeleton Stream (%s) has unknown compression type %d\n", file.name, self->format);
         return 0;
     }
     self->duration = (float)(self->frames - 1) / (float)self->rate;
@@ -735,15 +772,6 @@ int fn_800F78C8(SkeletonStream* self, IffChunk& file) {
 }
 
 // 0x800F7AF0 Anim::CSkeletonStream::LoadPackedDOF
-static inline void indexTranslations(SkeletonStream* self) {
-    self->translationIndex.allocate(self->bones);
-    short* index = self->translationIndex.get();
-    self->translated = 0;
-    for (int i = 0; i < self->bones; ++i) {
-        if (self->tracks[i] & 4) index[i] = self->translated++;
-        else index[i] = -1;
-    }
-}
 int fn_800F7AF0(SkeletonStream* self, IffChunk& file) {
     SMEM_StackPushMarker__Fv();
     int bits = self->bones * 3;
@@ -760,13 +788,19 @@ int fn_800F7AF0(SkeletonStream* self, IffChunk& file) {
     seekChunk__3IffFPCci(file, g_kBlockByteIndex__4Anim, 0);
     readS32_pointer(file, &count, 1);
     if ((unsigned)count > 8192) {
-        x_printf__FPCce(lbl_8026A858, file.name);
+        x_printf__FPCce("ERROR:compressedBlockByteIndexSize in CED data for (%s) is out of expected range\n", file.name);
         return 0;
     }
     self->blockOffsets.allocate(count + 4);
     readS32_pointer(file, self->blockOffsets.get(), count);
     exitChunk__3IffFv(file);
-    indexTranslations(self);
+    self->translationIndex.allocate(self->bones);
+    short* index = self->translationIndex.get();
+    self->translated = 0;
+    for (int i = 0; i < self->bones; ++i) {
+        if (self->tracks[i] & 4) index[i] = self->translated++;
+        else index[i] = -1;
+    }
     return 1;
 }
 
@@ -775,7 +809,13 @@ int fn_800F7EE4(SkeletonStream* self, IffChunk& file) {
     seekChunk__3IffFPCci(file, lbl_8026AA9C, 0);
     readU8_pointer(file, self->tracks, self->bones);
     exitChunk__3IffFv(file);
-    indexTranslations(self);
+    self->translationIndex.allocate(self->bones);
+    short* index = self->translationIndex.get();
+    self->translated = 0;
+    for (int i = 0; i < self->bones; ++i) {
+        if (self->tracks[i] & 4) index[i] = self->translated++;
+        else index[i] = -1;
+    }
     return 1;
 }
 
@@ -784,7 +824,7 @@ int fn_800F807C(SkeletonStream* self, IffChunk& file) {
     seekChunk__3IffFPCci(file, lbl_8026AA8C, 0);
     int row = self->frames * sizeof(ShortQuaternion);
     int size = self->bones * row;
-    self->rotations = fn_80143708(alignUp(size), 0, lbl_8026A8D4, 0);
+    self->rotations = fn_80143708(alignUp(size), 0, "", 0);
     ShortQuaternion* rotations = new ShortQuaternion[self->bones * self->frames + 2];
     ShortQuaternion* rotation = rotations;
     for (int i = 0; i < self->frames; ++i) {
@@ -794,7 +834,7 @@ int fn_800F807C(SkeletonStream* self, IffChunk& file) {
     fn_801439DC(rotations, self->rotations, alignUp(size), 0);
     delete[] rotations;
     size = self->frames * self->translated * sizeof(Vector3);
-    self->translations = fn_80143708(alignUp(size), 0, lbl_8026A8D4, 0);
+    self->translations = fn_80143708(alignUp(size), 0, "", 0);
     Vector3* translations = new Vector3[self->frames * self->translated + 2];
     Vector3* translation = translations;
     for (int i = 0; i < self->bones; ++i) {
@@ -817,20 +857,20 @@ int fn_800F8288(SkeletonStream* self, IffChunk& file) {
     readF32_pointer(file, &self->rotationScale, 1);
     readF32_pointer(file, &self->translationScale, 1);
     if (self->rotationScale <= 0.0f) {
-        x_printf__FPCce(lbl_8026A8D8, file.name);
+        x_printf__FPCce("ERROR:rotation scale for (%s) is not valid\n", file.name);
         return 0;
     }
     if (self->translationScale <= 0.0f) {
-        x_printf__FPCce(lbl_8026A904, file.name);
+        x_printf__FPCce("ERROR:translation scale for (%s) is not valid\n", file.name);
         return 0;
     }
     readS32_pointer(file, &self->blockSize, 1);
     if (self->blockSize < 0) {
-        x_printf__FPCce(lbl_8026A934, file.name);
+        x_printf__FPCce("ERROR:compressed data size in CED data for (%s) is out of expected range\n", file.name);
         return 0;
     }
     SMEM_StackPushMarker__Fv();
-    self->blocks = fn_80143708(alignUp(self->blockSize), 0, lbl_8026A8D4, 0);
+    self->blocks = fn_80143708(alignUp(self->blockSize), 0, "", 0);
     void* buffer = SMEM_StackAlloc__Fi(alignUp(self->blockSize));
     readU8_pointer(file, buffer, self->blockSize);
     fn_801439DC(buffer, self->blocks, alignUp(self->blockSize), 0);
@@ -1007,6 +1047,14 @@ Vector3 fn_800F8F8C(const Skeleton* self, int bone, const Vector3& position) {
     return matrix.transform(position);
 }
 
+// Constants that no function here reads. The first four belong to fn_802455A8 (quaternion from a matrix), an inline function whose code the linker
+// placed after all files; the last two belong to a function that the original linker removed.
+extern const float lbl_8026A9C4 = 1.0f;
+extern const float lbl_8026A9C8 = 0.25f;
+extern const float lbl_8026A9CC = 0.5f;
+extern const float lbl_8026A9D0 = 0.0f;
+extern const float lbl_8026A9D4[] = {3.0f, 0.5f};
+
 // 0x800F9048 Anim::CSkeletonStream::CSkeletonStream
 SkeletonStream* fn_800F9048(SkeletonStream* self) {
     self->flags = 0;
@@ -1033,6 +1081,9 @@ SkeletonStream* fn_800F9048(SkeletonStream* self) {
     self->id = fn_800FDF5C(lbl_802A6348);
     return self;
 }
+
+// Read by fn_80245818 (Quaternion::Normalize), an inline function whose code the linker placed after all files.
+extern const float lbl_8026A9E0 = 1.0f;
 
 // 0x800F90F4 Anim::CSkeletonStream::~CSkeletonStream
 void fn_800F90F4(SkeletonStream* self, int flags) {
@@ -1092,7 +1143,7 @@ int fn_800F9274(SkeletonStream* self, IffChunk& file) {
         case 0: return fn_800F807C(self, file);
         case 1: return fn_800F8288(self, file);
         default:
-            fn_801FC040(lbl_8026A814, file.name, self->format);
+            fn_801FC040("Skeleton Stream (%s) has unknown compression type %d\n", file.name, self->format);
             return 0;
         }
     }
@@ -1106,14 +1157,14 @@ void fn_800F9300(SkeletonStream* self, int block, MemoryPool& pool, CacheMissInf
 // 0x800F9320 Anim::CSkeletonStream::UncompressedCacheMiss
 void fn_800F9320(SkeletonStream* self, int block, MemoryPool& pool, CacheMissInfo& info) {
     int size = fn_800F9464(self, block);
-    void* handle = pool.allocate(size, lbl_8026A7A4, 3307);
+    void* handle = pool.allocate(size, "C:/Projects/NewTech/Shared/World/Anim.cpp", 3307);
     info.rotations.handle = handle;
     info.rotations.size = size;
     Quaternion* rotations = (Quaternion*)pool.resolve(handle);
     Vector3* translations = 0;
     if (self->translated > 0) {
         int bytes = fn_800F9430(self, block);
-        void* handle = pool.allocate(bytes, lbl_8026A7A4, 3323);
+        void* handle = pool.allocate(bytes, "C:/Projects/NewTech/Shared/World/Anim.cpp", 3323);
         info.translations.handle = handle;
         info.translations.size = bytes;
         translations = (Vector3*)pool.resolve(handle);

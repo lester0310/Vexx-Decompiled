@@ -1,5 +1,6 @@
 // Vexx (GJXP51) - CGameSettings, CHostInfo, CTreeFileManager and CLookAheadBuffer
-// Range: 0x80044A4C - 0x80045EFC (5296 bytes, 32 functions)
+// Range: 0x80044A4C - 0x80045EFC (5296 bytes, 32 functions). Owns .rodata 0x80259A5C-0x80259C80, so the constants must stay literals.
+// Three original files are joined here: each one starts with the strings of x_debug.hpp in .rodata.
 //
 // A tree file is one large file on the disc that holds many game files. The manager replaces the file handlers of
 // x_stdio, so that every open looks into the mounted tree files first. Names without a symbol are inferred.
@@ -49,10 +50,9 @@ public:
     float unknown64, unknown68, unknown72;
     int values[8];                  // 76
     CGameSettings();
-    // INFERRED: two inline functions of the constructor. Their constants load later than those of the constructor itself.
-    void SetDefaults();
-    void SetDefaultRanges();
     virtual ~CGameSettings();       // 108: table of virtual functions
+private:
+    void ResetFirstPart();
 };
 
 class CHostInfo {
@@ -239,18 +239,24 @@ public:
     ~CTreeFileManager();
     int UnmountTree(const char* name);
 };
-extern CTreeFileManager* lbl_803039FC;      // the only manager
+extern CTreeFileManager* lbl_803039FC;      // the only manager; retail has it in .bss, next to those of other files
 
 
 extern "C" {
 extern void* (*_STDIO_Open)(const char* name, const char* mode);
 extern int (*lbl_802A6738)(void* file, void* buffer, int size);     // read
 extern void (*_STDIO_Close)(void* file);
-extern double lbl_802A4A30;                 // the time when the manager was made
-extern int lbl_802A4A38;                    // bytes that were read
-extern int lbl_802A4A3C;                    // calls of Read
-extern int lbl_802A4A40;                    // reads that are larger than the buffer
-extern int lbl_802A4A44;                    // times that a buffer was filled
+extern double lbl_802A4A30;
+extern int lbl_802A4A38;
+extern int lbl_802A4A3C;
+extern int lbl_802A4A40;
+extern int lbl_802A4A44;
+double lbl_802A4A30 = 0.0;                  // the time when the manager was made
+int lbl_802A4A38 = 0;                       // bytes that were read
+int lbl_802A4A3C = 0;                       // calls of Read
+int lbl_802A4A40 = 0;                       // reads that are larger than the buffer
+int lbl_802A4A44 = 0;                       // times that a buffer was filled
+extern const char lbl_80259C34[];           // the report of Read; retail has it after all other strings of the file
 
 double x_GetTime__Fv();
 int x_printf__FPCce(const char* format, ...);
@@ -307,7 +313,15 @@ inline int Resolve(const char* name, const char** path, int* length, int* offset
     return inTree;
 }
 
-inline void CGameSettings::SetDefaults() {
+extern "C" {
+// Strings of the inline functions in the shared headers. The code that used them is gone, but retail keeps one copy for each source file.
+extern const char lbl_80259A5C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80259A88[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80259AA4[] = "Filename not saved in release builds.";
+}
+
+// INFERRED: the name and the split. Retail loads these constants late, as in an inline function.
+inline void CGameSettings::ResetFirstPart() {
     unknown0 = 1.0f;
     unknown4 = 15;
     unknown8 = 0;
@@ -319,28 +333,35 @@ inline void CGameSettings::SetDefaults() {
     unknown32 = 1e28f;
     unknown36 = 1e28f;
     unknown40 = 1e28f;
-}
-
-inline void CGameSettings::SetDefaultRanges() {
     unknown44.low = 15.0f;
     unknown44.high = 25.0f;
     unknown52.low = 20.0f;
     unknown52.high = 25.0f;
-    unknown60 = 0;
 }
 
 CGameSettings::CGameSettings() {
-    SetDefaults();
-    SetDefaultRanges();
+    ResetFirstPart();
+    unknown60 = 0;
     unknown64 = 40.0f;
     unknown68 = 8.94f;
     unknown72 = 1.0f;
     fn_80222C20(values, values + 8, 0);
 }
 
+extern "C" {
+extern const char lbl_80259AE8[] = "Blocking on an async load for CRC=%x.\n";
+// Constants that no function here reads: they belong to a function that the original linker removed.
+extern const float lbl_80259B10[] = {1.0f, 15.0f, 25.0f, 20.0f, 25.0f, 1.0f};
+}
+
 CGameSettings::~CGameSettings() {}
 
 extern "C" int fn_80044B58(const CGameSettings* self, int index) { return self->values[index]; }
+
+extern "C" {
+extern const char lbl_80259B28[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80259B54[] = "OS HALTED in DebugHalt()\n";
+}
 
 CHostInfo::CHostInfo() {
     DetermineHostName();
@@ -373,6 +394,15 @@ void CHostInfo::DetermineLanguage() {
 }
 
 extern "C" int fn_80044D1C() { return 1; }
+
+extern "C" {
+// A constant that no function here reads: it belongs to a function that the original linker removed.
+extern const float lbl_80259B80 = 0.1f;
+extern const char lbl_80259B84[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80259BB0[] = "OS HALTED in DebugHalt()\n";
+}
+
+int CTreeFileManager::m_LookOutsideTreeFiles = 1;
 
 CTreeFileManager::CTreeFileManager()
     : open(0), close(0), read(0), write(0), flush(0), seek(0), tell(0), endOfFile(0), fileLength(0), readAsync(0), synchronize(0),
@@ -513,7 +543,7 @@ int sym_CTreeFileManager_Read(void* handle, void* buffer, int size) {
                     lbl_802A4A3C--;
                     return done + sym_CTreeFileManager_Read(file, buffer, count);
                 }
-                x_printf__FPCce("Big File! Bytes: %d    Read Calls: %d    Big Files: %d   Buffer Loads: %d\n", lbl_802A4A38, lbl_802A4A3C,
+                x_printf__FPCce(lbl_80259C34, lbl_802A4A38, lbl_802A4A3C,
                                 lbl_802A4A40, lbl_802A4A44);
                 lbl_802A4A40++;
                 break;
@@ -687,4 +717,8 @@ unsigned int CLookAheadBuffer::CopyImpression(unsigned int from, unsigned int co
         return copied;
     }
     return 0;
+}
+
+extern "C" {
+extern const char lbl_80259C34[] = "Big File! Bytes: %d    Read Calls: %d    Big Files: %d   Buffer Loads: %d\n";
 }

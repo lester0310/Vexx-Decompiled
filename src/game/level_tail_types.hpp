@@ -8,6 +8,7 @@ struct CActor;
 struct String;
 extern const char* m_EmptyData__Q25x_std6string;
 extern "C" void Delete__Q25x_std6stringFv(String*);
+extern "C" const char lbl_8025A260[];    // "<none>"
 
 struct Vector3 {
     float x, y, z;
@@ -261,7 +262,7 @@ struct ActorBase {
     int collisionTest;              // 568: the last test that saw this actor
     char pad572[36];
 
-    const char* Name() const { return name ? name : "<none>"; }
+    const char* Name() const { return name ? name : lbl_8025A260; }
     // Whether it has a link of a kind, or its fragment has one.
     bool HasLinkOfKind(unsigned int kinds) const {
         const Links* own = Exists(links) ? links : 0;
@@ -505,8 +506,17 @@ struct GeneralClock {
     int word12;
     ClockTime time;                 // 16
     int SecondsPerDay() const { return secondsPerMinute * minutesPerHour * hoursPerDay; }
-    int Now() const { return (int)time.seconds + secondsPerMinute * (time.minutes + minutesPerHour * time.hours); }
+    int Now() const {
+        const ClockTime& now = time;
+        return (int)now.seconds + secondsPerMinute * (now.minutes + minutesPerHour * now.hours);
+    }
     const ClockTime& Time() const { return time; }
+};
+// Retail computes the address of the time again, so one read went through an object like this. (INFERRED)
+struct ClockReader {
+    const GeneralClock* clock;
+    ClockReader(const GeneralClock* source) : clock(source) {}
+    const ClockTime& Time() const { return clock->time; }
 };
 struct SimpleTaskBase { char pad0[12]; int done; };
 struct SimpleTask : SimpleTaskBase {

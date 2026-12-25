@@ -221,7 +221,7 @@ public:
     CEntry& operator[](int index) { return first[index]; }
 };
 
-#pragma implementation
+// The method table is in another place in retail, so the class itself is only an interface here.
 #pragma interface
 
 class CFont {
@@ -254,6 +254,9 @@ public:
     void GetSize(const char* text, float& width, float& height) const;
     float Width(const char* text, int length) const;
 };
+
+#pragma implementation
+#pragma interface
 
 extern "C" {
 void ENG_GetResolution__FRiRi(int& width, int& height);
@@ -550,6 +553,9 @@ inline void CFont::PrintString(const view& source, float x, float y, const char*
     BufferPrint(this, text, CPrintParameters(x, y, length, scaleX, scaleY, left, top, right, bottom, 0, *(newUpper ? newUpper : &upper), newLower ? newLower : &lower));
 }
 
+// Constant of a function that the original linker removed; nothing reads it.
+extern const float lbl_80266F04 = 0.0f;
+
 void CFont::PrintString(const char* text, const CPrintParameters& parameters) const {
     bool noColor = !(parameters.flags & kColor);
     bool noLower = !(parameters.flags & kLower);
@@ -591,8 +597,21 @@ void CFont::PrintString(const char* text, const CPrintParameters& parameters) co
     BufferPrint(this, text, all);
 }
 
+// Constants of functions that the original linker removed; nothing reads them. The string is a debug message of a shared header.
+extern const double lbl_80266F10 = 4503601774854144.0;  // 0x4330000080000000: conversion of an int
+extern const char lbl_80266F18[] = "Blocking on an async load for CRC=%x.\n";
+extern const float lbl_80266F40[4] = { 255.0f, 255.0f, 0.0f, 0.0f };
+
+// The constants of the last three functions come after two more that nothing reads (0x80266F58, 0x80266F60). The compiler cannot put
+// anything between the constants of inline functions, so this file owns the range up to there and reads the rest by their labels.
+extern "C" {
+extern const float lbl_80266F68;  // 0.0f
+extern const float lbl_80266F6C;  // 0.0f
+extern const float lbl_80266F78;  // 0.0f
+}
+
 inline float CFont::Width(const char* text) const {
-    float width = 0.0f;
+    float width = lbl_80266F68;
     if (text) {
         for (; *text; text++) {
             unsigned int letter = static_cast<unsigned char>(*text);
@@ -605,10 +624,10 @@ inline float CFont::Width(const char* text) const {
 }
 
 inline void CFont::GetSize(const char* text, float& width, float& height) const {
-    width = 0.0f;
-    height = 0.0f;
+    width = lbl_80266F6C;
+    height = lbl_80266F6C;
     if (text) {
-        float line = 0.0f;
+        float line = lbl_80266F6C;
         for (const char* p = text; *p; p++) {
             int letter = static_cast<unsigned char>(*p);
             if (letter > static_cast<int>(count))
@@ -616,7 +635,7 @@ inline void CFont::GetSize(const char* text, float& width, float& height) const 
             if (letter == '\n') {
                 height += sizes['A'].height;
                 width = max__H1Zf_5x_stdRCX01T1_RCX01(width, line);
-                line = 0.0f;
+                line = lbl_80266F6C;
             } else {
                 line += sizes[letter].width;
             }
@@ -627,7 +646,7 @@ inline void CFont::GetSize(const char* text, float& width, float& height) const 
 }
 
 inline float CFont::Width(const char* text, int length) const {
-    float width = 0.0f;
+    float width = lbl_80266F78;
     if (text) {
         for (; *text && length > 0; text++, length--) {
             int letter = static_cast<unsigned char>(*text);

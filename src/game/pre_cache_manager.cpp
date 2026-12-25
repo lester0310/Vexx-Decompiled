@@ -263,16 +263,9 @@ void fn_800AB7F8(void* self, int);
 AudioInstance* AAA_GetDefaultAudioInstance(int number);
 int AAA_IsNotPrecacheCandidate(int number);
 void AAA_FreeAudioObject(AudioInstance* sound);
-extern const char lbl_8025A918[], lbl_8025A974[], lbl_8025A990[], lbl_8025A9A4[], lbl_8025A9B8[], lbl_8025A9F0[], lbl_8025AA14[],
-    lbl_8025AA18[], lbl_8025AA20[], lbl_8025AA30[], lbl_8025AA50[], lbl_8025AA78[], lbl_8025AA9C[], lbl_8025AAD0[],
-    lbl_8025AB08[], lbl_8025AB40[], lbl_8025AB78[], lbl_8025ABB0[], lbl_8025ABE8[], lbl_8025AC20[], lbl_8025AC58[],
-    lbl_8025AC90[], lbl_8025ACC4[], lbl_8025ACD4[], lbl_8025ACF8[], lbl_8025AD18[], lbl_8025AD20[], lbl_8025AD4C[],
-    lbl_8025AD6C[], lbl_8025ADAC[], lbl_8025ADEC[], lbl_8025AE2C[], lbl_8025AE30[], lbl_8025AE88[], lbl_8025AEDC[],
-    lbl_8025AF30[], lbl_8025AF74[], lbl_8025AFB4[], lbl_8025AFE0[], lbl_8025AFEC[], lbl_8025AFF4[], lbl_8025AFFC[],
-    lbl_8025B000[], lbl_8025B004[], lbl_8025B008[], lbl_8025B00C[], lbl_8025B010[], lbl_8025B014[], lbl_8025B018[],
-    lbl_8025B020[], lbl_8025B024[], lbl_8025B028[], lbl_8025B02C[], lbl_8025B030[], lbl_8025B034[], lbl_8025B038[],
-    lbl_8025B03C[], lbl_8025B040[], lbl_8025B050[], lbl_8025B058[], lbl_8025B080[], lbl_8025B088[], lbl_8025B090[],
-    lbl_8025B094[];
+extern const char lbl_8025A918[] = "";
+// Nothing reads this one: it belongs to a function that the original linker removed.
+extern const char lbl_8025A91C[] = "***** Heap report requested, but not supported with Main Heap Memory Manager. *****\n";
 }
 
 inline int FileExists(const char* name) { return _STDIO_FileExists(name); }
@@ -366,15 +359,15 @@ void CPreCacheManager::LoadPreCacheFiles(const x_std::strings& files_) {
         loaded[type] = 0;
     }
     bool hasCommonList = false;
-    lbl_80309C00.Print(0, lbl_8025A974);
-    lbl_80309C00.Print(0, lbl_8025A990);
-    lbl_80309C00.Print(0, lbl_8025A974);
+    lbl_80309C00.Print(0, "************************\n");
+    lbl_80309C00.Print(0, "Start pre cache.\n");
+    lbl_80309C00.Print(0, "************************\n");
     listCount = 0;
-    files.insert(0, lbl_8025A9A4);
+    files.insert(0, "y:\\commontree.pcl");
     for (int i = 0; i < int(files.size()); ++i) {
         if (!ParseInputPCL(x_std::string(files[i]->data))) {
             if (i != 0) {
-                _g_Game->LogWarning(lbl_8025A9B8);
+                _g_Game->LogWarning("Could Not Load All Pre-Cache Files. Pre-Cache aborted. ");
                 delete[] lists;
                 lists = 0;
                 return;
@@ -383,7 +376,7 @@ void CPreCacheManager::LoadPreCacheFiles(const x_std::strings& files_) {
             hasCommonList = true;
         }
         if (listCount >= kMaxLists) {
-            _g_Game->LogWarning(lbl_8025A9F0, kMaxLists);
+            _g_Game->LogWarning("Too many pre-cache lists MAX = %d. ", kMaxLists);
             delete[] lists;
             lists = 0;
             return;
@@ -411,7 +404,7 @@ void CPreCacheManager::LoadPreCacheFiles(const x_std::strings& files_) {
     bool hasStarted = false;
     for (int list = 0; list < listCount; ++list) {
         x_std::string treeName(*files[list]);
-        treeName = treeName.substr(0, treeName.find(lbl_8025AA14, 0)) + lbl_8025AA18;
+        treeName = treeName.substr(0, treeName.find(".", 0)) + "0.tre";
         char treePath[256];
         _g_Game->GetDataFileName(treeName.data, treePath);
         bool isMounted = false;
@@ -426,11 +419,11 @@ void CPreCacheManager::LoadPreCacheFiles(const x_std::strings& files_) {
                 _g_Game->GetDataFileName(lists[list][i].file.data, path);
                 x_std::string name(path);
                 EResourceType type = GetResourceTypeFromFileName(name);
-                lbl_80309C01.Print(0, lbl_8025AA20, path);
+                lbl_80309C01.Print(0, "Pre-Cache %s\n", path);
                 if (lists[list][i].isSound) {
                     LoadSoundResource(x_std::string(lists[list][i].file.data));
                 } else if (!FileExists(path)) {
-                    lbl_80309C00.Print(0, lbl_8025AA30, path);
+                    lbl_80309C00.Print(0, "Skipping missing resource %s.\n", path);
                     continue;
                 } else if (lists[list][i].isPak) {
                     switch (type) {
@@ -449,7 +442,7 @@ void CPreCacheManager::LoadPreCacheFiles(const x_std::strings& files_) {
                     case kEmitter:
                     case kEffect:
                     default:
-                        lbl_80309C01.Print(5, lbl_8025AA50, name.data);
+                        lbl_80309C01.Print(5, "Unknown Pre-Cache PAK file type [%s] ", name.data);
                         break;
                     }
                 } else {
@@ -484,7 +477,7 @@ void CPreCacheManager::LoadPreCacheFiles(const x_std::strings& files_) {
                         LoadActorType(name);
                         break;
                     default:
-                        lbl_80309C01.Print(5, lbl_8025AA78, name.data);
+                        lbl_80309C01.Print(5, "Unknown Pre-Cache file type [%s] ", name.data);
                         break;
                     }
                 }
@@ -500,38 +493,38 @@ void CPreCacheManager::LoadPreCacheFiles(const x_std::strings& files_) {
             lists[list].pop_back();
     }
 
-    x_printf(lbl_8025AA9C);
-    x_printf(lbl_8025AAD0, memoryUsed[kTexture], loaded[kTexture]);
-    x_printf(lbl_8025AA9C);
-    x_printf(lbl_8025AB08, memoryUsed[kMesh], loaded[kMesh]);
-    x_printf(lbl_8025AA9C);
-    x_printf(lbl_8025AB40, memoryUsed[kAnim], loaded[kAnim]);
-    x_printf(lbl_8025AA9C);
-    x_printf(lbl_8025AB78, memoryUsed[kParticle], loaded[kParticle]);
-    x_printf(lbl_8025AA9C);
-    x_printf(lbl_8025ABB0, memoryUsed[kEmitter], loaded[kEmitter]);
-    x_printf(lbl_8025AA9C);
-    x_printf(lbl_8025ABE8, memoryUsed[kEffect], loaded[kEffect]);
-    x_printf(lbl_8025AA9C);
-    x_printf(lbl_8025AC20, memoryUsed[kActorType], loaded[kActorType]);
-    x_printf(lbl_8025AA9C);
-    x_printf(lbl_8025AC58, memoryUsed[7], loaded[7]);
-    x_printf(lbl_8025AA9C);
+    x_printf("**************************************************\n");
+    x_printf("** Textures  Memory Used in PreCache   = %d  Count %d \n", memoryUsed[kTexture], loaded[kTexture]);
+    x_printf("**************************************************\n");
+    x_printf("** Geometry  Memory Used in PreCache   = %d  Count %d \n", memoryUsed[kMesh], loaded[kMesh]);
+    x_printf("**************************************************\n");
+    x_printf("** Animation Memory Used in PreCache   = %d  Count %d \n", memoryUsed[kAnim], loaded[kAnim]);
+    x_printf("**************************************************\n");
+    x_printf("** Particles Memory Used in PreCache   = %d  Count %d \n", memoryUsed[kParticle], loaded[kParticle]);
+    x_printf("**************************************************\n");
+    x_printf("** Emiiters  Memory Used in PreCache   = %d  Count %d \n", memoryUsed[kEmitter], loaded[kEmitter]);
+    x_printf("**************************************************\n");
+    x_printf("** Effects   Memory Used in PreCache   = %d  Count %d \n", memoryUsed[kEffect], loaded[kEffect]);
+    x_printf("**************************************************\n");
+    x_printf("** Actors    Memory Used in PreCache   = %d  Count %d \n", memoryUsed[kActorType], loaded[kActorType]);
+    x_printf("**************************************************\n");
+    x_printf("** Sound     Memory Used in PreCache   = %d  Count %d \n", memoryUsed[7], loaded[7]);
+    x_printf("**************************************************\n");
     int memoryFree = x_TotalMemoryFree();
-    x_printf(lbl_8025AC90, memoryFree, x_TotalAllocatedBlocks());
-    x_printf(lbl_8025AA9C);
-    lbl_80309C00.Print(0, lbl_8025A974);
-    lbl_80309C00.Print(0, lbl_8025ACC4);
-    lbl_80309C00.Print(0, lbl_8025A974);
-    x_printf(lbl_8025ACD4, x_TotalMemoryFree());
+    x_printf("** Total Memory Free: %d   Num Current Allocs: %d\n", memoryFree, x_TotalAllocatedBlocks());
+    x_printf("**************************************************\n");
+    lbl_80309C00.Print(0, "************************\n");
+    lbl_80309C00.Print(0, "End pre cache.\n");
+    lbl_80309C00.Print(0, "************************\n");
+    x_printf("Memory Free Before Deleting: %d\n", x_TotalMemoryFree());
     delete[] lists;
     lists = 0;
-    x_printf(lbl_8025ACF8, x_TotalMemoryFree());
+    x_printf("Memory Free After Deleting: %d\n", x_TotalMemoryFree());
 }
 
 // 0x80054A0C (308 bytes): LoadSoundResource__16CPreCacheManagerFRCQ25x_std6string
 void CPreCacheManager::LoadSoundResource(const x_std::string& name) {
-    int end = name.find(lbl_8025AD18, 0);
+    int end = name.find("*sound", 0);
     if (end != -1) {
         x_std::string text = name.substr(0, end - 1);
         int number = x_atoi(text.data);
@@ -543,10 +536,10 @@ void CPreCacheManager::LoadSoundResource(const x_std::string& name) {
             else
                 sounds.push_back(sound);
         } else {
-            _g_Game->LogWarning(lbl_8025AD20, name.data);
+            _g_Game->LogWarning("Already loaded sound pre-cache entry.[%s] ", name.data);
         }
     } else {
-        _g_Game->LogWarning(lbl_8025AD4C, name.data);
+        _g_Game->LogWarning("Bad sound pre-cache entry.[%s] ", name.data);
     }
     lbl_802A6758();
     ++loaded[7];
@@ -557,7 +550,7 @@ void CPreCacheManager::LoadPartDef(x_std::string& file) {
     CEffectSys* effects = level->particles->effects;
     x_std::string name = GetParticleName(file);
     if (!level->particles->loader->LoadPartDef(*effects, file, name))
-        _g_Game->LogWarning(lbl_8025AD6C, file.data, name.data);
+        _g_Game->LogWarning("PRE-Cache: cant load particle PARTICLE definition [%s] for [%s]", file.data, name.data);
     ++loaded[kParticle];
 }
 
@@ -566,7 +559,7 @@ void CPreCacheManager::LoadEmitDef(x_std::string& file) {
     CEffectSys* effects = level->particles->effects;
     x_std::string name = GetParticleName(file);
     if (!level->particles->loader->LoadEmitDef(*effects, file, name))
-        _g_Game->LogWarning(lbl_8025ADAC, file.data, name.data);
+        _g_Game->LogWarning("PRE-Cache: cant load particle EMMITER definition [%s] for [%s]", file.data, name.data);
     ++loaded[kEmitter];
 }
 
@@ -575,16 +568,16 @@ void CPreCacheManager::LoadEffect(x_std::string& file) {
     CEffectSys* effects = level->particles->effects;
     x_std::string name = GetParticleName(file);
     if (!level->particles->loader->LoadEffect(*effects, file, name))
-        _g_Game->LogWarning(lbl_8025ADEC, file.data, name.data);
+        _g_Game->LogWarning("PRE-Cache: cant load particle EFFECT definition [%s] for [%s]", file.data, name.data);
     ++loaded[kEffect];
 }
 
 // 0x80054D5C (864 bytes): fn_80054D5C
 void CPreCacheManager::LoadParticlePak(const x_std::string& file, const x_std::vector<x_std::string>& names) {
-    void* stream = _STDIO_Open(file.data, lbl_8025AE2C);
+    void* stream = _STDIO_Open(file.data, "rb");
     if (stream) {
         int length = _STDIO_FileLength(stream);
-        char* data = static_cast<char*>(Allocate(length, lbl_8025A918, 0));
+        char* data = static_cast<char*>(Allocate(length, &lbl_8025A918[0], 0));
         lbl_802A6738(stream, data, length);
         _STDIO_Close(stream);
         {
@@ -609,22 +602,22 @@ void CPreCacheManager::LoadParticlePak(const x_std::string& file, const x_std::v
                     switch (GetResourceTypeFromFileName(name)) {
                     case kParticle:
                         if (!loader->LoadPartDef(*effects, text, textLength, definition))
-                            _g_Game->LogWarning(lbl_8025AE30, definition.data, file.data);
+                            _g_Game->LogWarning("PRE-Cache: PAK file loader couldn't load particle PARTICLE definition [%s] from [%s]", definition.data, file.data);
                         break;
                     case kEmitter:
                         if (!loader->LoadEmitDef(*effects, text, textLength, definition))
-                            _g_Game->LogWarning(lbl_8025AE88, definition.data, file.data);
+                            _g_Game->LogWarning("PRE-Cache: PAK file loader couldn't load particle EMMITER definition [%s] from [%s]", definition.data, file.data);
                         break;
                     case kEffect:
                         if (!loader->LoadEffect(*effects, text, textLength, definition))
-                            _g_Game->LogWarning(lbl_8025AEDC, definition.data, file.data);
+                            _g_Game->LogWarning("PRE-Cache: PAK file loader couldn't load particle EFFECT definition [%s] from [%s]", definition.data, file.data);
                         break;
                     default:
-                        lbl_80309C00.Print(0, lbl_8025AF30, name.data, file.data);
+                        lbl_80309C00.Print(0, "Couldn't figure out the type of particle [%s] is in PAK file [%s] ", name.data, file.data);
                         break;
                     }
                 } else {
-                    _g_Game->LogWarning(lbl_8025AF74, name.data, file.data);
+                    _g_Game->LogWarning("Unable to find particle file [%s] in particle PAK file [%s]!", name.data, file.data);
                 }
             }
             loader->tree = 0;
@@ -633,116 +626,6 @@ void CPreCacheManager::LoadParticlePak(const x_std::string& file, const x_std::v
     }
 }
 
-// 0x800550BC (472 bytes): GetResourceTypeFromFileName__16CPreCacheManagerFRCQ25x_std6string
-EResourceType CPreCacheManager::GetResourceTypeFromFileName(const x_std::string& name) {
-    unsigned int dot = name.find(lbl_8025AA14, 0);
-    if (dot != npos__Q25x_std6string) {
-        const char* extension = name.data + dot + 1;
-        if (!x_strcmp(extension, lbl_8025AFEC) || !x_strcmp(extension, lbl_8025AFF4) || !x_strcmp(extension, lbl_8025AFFC))
-            return kTexture;
-        if (!x_strcmp(extension, lbl_8025B000) || !x_strcmp(extension, lbl_8025B004))
-            return kMesh;
-        if (!x_strcmp(extension, lbl_8025B008) || !x_strcmp(extension, lbl_8025B00C) || !x_strcmp(extension, lbl_8025B010))
-            return kAnim;
-        if (!x_strcmp(extension, lbl_8025B014))
-            return kSkeleton;
-        if (!x_strcmp(extension, lbl_8025B018) || !x_strcmp(extension, lbl_8025B020))
-            return kParticle;
-        if (!x_strcmp(extension, lbl_8025B024))
-            return kEmitter;
-        if (!x_strcmp(extension, lbl_8025B028))
-            return kEffect;
-        if (!x_strcmp(extension, lbl_8025B02C))
-            return kActorType;
-    }
-    return kUnknown;
-}
-
-// 0x80055294 (224 bytes): ParseInputPCL__16CPreCacheManagerFRCQ25x_std6string
-int CPreCacheManager::ParseInputPCL(const x_std::string& name) {
-    const x_std::string& path = x_std::string(_g_Game->DataFileName(name.data));
-    CPlainTextFileParser parser(path.data);
-    if (parser.HasFile())
-        return ParseInputPCL(parser);
-    return 0;
-}
-
-// 0x80055374 (1516 bytes): ParseInputPCL__16CPreCacheManagerFR20CPlainTextFileParser
-int CPreCacheManager::ParseInputPCL(CPlainTextFileParser& parser) {
-    parser.GetNext();
-    if (parser == lbl_8025B030) {
-        while (parser.GetNext()) {
-            if (parser == lbl_8025B034) {
-                int isTemporary = 0;
-                x_std::string file(parser.Token().name);
-                file.ToLower();
-                parser.GetNext();
-                if (parser == lbl_8025B038)
-                    isTemporary = !x_strcmp(parser.Token().name, lbl_8025B03C);
-                if (file.find(lbl_8025B040, 0) != npos__Q25x_std6string && file.find(lbl_8025B050, 0) != npos__Q25x_std6string) {
-                    lbl_80309C01.Print(0, lbl_8025B058);
-                } else {
-                    CPreCacheEntry entry;
-                    entry.isInCommonList = 0;
-                    entry.isSound = 0;
-                    entry.isPak = 0;
-                    entry.file = file;
-                    entry.isTemporary = isTemporary;
-                    lists[listCount].push_back(entry);
-                }
-            }
-            if (parser == lbl_8025B080) {
-                int isTemporary = 0;
-                x_std::string file(parser.Token().name);
-                file.ToLower();
-                parser.GetNext();
-                if (parser == lbl_8025B038)
-                    isTemporary = !x_strcmp(parser.Token().name, lbl_8025B03C);
-                CPreCacheEntry entry;
-                entry.isInCommonList = 0;
-                entry.isPak = 0;
-                entry.isSound = 1;
-                entry.file = file;
-                entry.isTemporary = isTemporary;
-                lists[listCount].push_back(entry);
-            }
-            if (parser == lbl_8025B088) {
-                CPreCacheEntry entry;
-                entry.isPak = 1;
-                entry.isInCommonList = 0;
-                entry.isSound = 0;
-                entry.file = parser.Token().name;
-                entry.isTemporary = 0;
-                int count = parser.Token().count;
-                for (int i = 0; i < count; ++i) {
-                    parser.GetNext();
-                    if (parser == lbl_8025B090) {
-                        x_std::string file(parser.Token().name);
-                        file.ToLower();
-                        parser.GetNext();
-                        int isTemporary = 0;
-                        if (parser == lbl_8025B038) {
-                            if (!x_strcmp(parser.Token().name, lbl_8025B03C))
-                                isTemporary = 1;
-                            else
-                                isTemporary = 0;
-                        }
-                        entry.names.push_back(file);
-                        entry.temporary.push_back(isTemporary);
-                    } else {
-                        x_printf(lbl_8025B094, parser.Token().name);
-                        return 0;
-                    }
-                }
-                lists[listCount].push_back(entry);
-            }
-        }
-    }
-    ++listCount;
-    return 1;
-}
-
-// The inline functions after this point belong to this file: normal functions in the order of their definitions.
 #pragma implementation
 #pragma interface
 
@@ -808,7 +691,7 @@ inline void CPreCacheManager::LoadActorType(const x_std::string& name) {
     if (!_g_Game->actorTypes->FindType(name.data)) {
         CActorTypeInfo* info = _g_Game->actorTypes->AddTypeInfoFromFile(name.data);
         if (!info)
-            _g_Game->LogWarning(lbl_8025AFB4, name.data);
+            _g_Game->LogWarning("PRE-Cache: Cant load actor type for [%s]", name.data);
         else
             info->AddReference(level);
     }
@@ -817,11 +700,121 @@ inline void CPreCacheManager::LoadActorType(const x_std::string& name) {
 
 // 0x80055E94 (176 bytes): GetParticleName__16CPreCacheManagerFRQ25x_std6string
 inline x_std::string CPreCacheManager::GetParticleName(x_std::string& file) {
-    x_std::string name = file.substr(file.find(lbl_8025AFE0, 0) + 10, npos__Q25x_std6string);
-    name.CutAt(name.find(lbl_8025AA14, 0));
+    x_std::string name = file.substr(file.find("\\particle\\", 0) + 10, npos__Q25x_std6string);
+    name.CutAt(name.find(".", 0));
     return name;
 }
 
+// 0x800550BC (472 bytes): GetResourceTypeFromFileName__16CPreCacheManagerFRCQ25x_std6string
+EResourceType CPreCacheManager::GetResourceTypeFromFileName(const x_std::string& name) {
+    unsigned int dot = name.find(".", 0);
+    if (dot != npos__Q25x_std6string) {
+        const char* extension = name.data + dot + 1;
+        if (!x_strcmp(extension, "tgax") || !x_strcmp(extension, "bmpx") || !x_strcmp(extension, "tpk"))
+            return kTexture;
+        if (!x_strcmp(extension, "mtf") || !x_strcmp(extension, "atf"))
+            return kMesh;
+        if (!x_strcmp(extension, "anm") || !x_strcmp(extension, "amc") || !x_strcmp(extension, "apk"))
+            return kAnim;
+        if (!x_strcmp(extension, "msf"))
+            return kSkeleton;
+        if (!x_strcmp(extension, "parx") || !x_strcmp(extension, "ppk"))
+            return kParticle;
+        if (!x_strcmp(extension, "emi"))
+            return kEmitter;
+        if (!x_strcmp(extension, "eff"))
+            return kEffect;
+        if (!x_strcmp(extension, "atr"))
+            return kActorType;
+    }
+    return kUnknown;
+}
+
+// 0x80055294 (224 bytes): ParseInputPCL__16CPreCacheManagerFRCQ25x_std6string
+int CPreCacheManager::ParseInputPCL(const x_std::string& name) {
+    const x_std::string& path = x_std::string(_g_Game->DataFileName(name.data));
+    CPlainTextFileParser parser(path.data);
+    if (parser.HasFile())
+        return ParseInputPCL(parser);
+    return 0;
+}
+
+// 0x80055374 (1516 bytes): ParseInputPCL__16CPreCacheManagerFR20CPlainTextFileParser
+int CPreCacheManager::ParseInputPCL(CPlainTextFileParser& parser) {
+    parser.GetNext();
+    if (parser == "PF") {
+        while (parser.GetNext()) {
+            if (parser == "PR") {
+                int isTemporary = 0;
+                x_std::string file(parser.Token().name);
+                file.ToLower();
+                parser.GetNext();
+                if (parser == "ST")
+                    isTemporary = !x_strcmp(parser.Token().name, "T");
+                if (file.find("data\\levels\\", 0) != npos__Q25x_std6string && file.find(".mtf", 0) != npos__Q25x_std6string) {
+                    lbl_80309C01.Print(0, "Ignoreing pre-cache item for level mtf");
+                } else {
+                    CPreCacheEntry entry;
+                    entry.isInCommonList = 0;
+                    entry.isSound = 0;
+                    entry.isPak = 0;
+                    entry.file = file;
+                    entry.isTemporary = isTemporary;
+                    lists[listCount].push_back(entry);
+                }
+            }
+            if (parser == "SITEM") {
+                int isTemporary = 0;
+                x_std::string file(parser.Token().name);
+                file.ToLower();
+                parser.GetNext();
+                if (parser == "ST")
+                    isTemporary = !x_strcmp(parser.Token().name, "T");
+                CPreCacheEntry entry;
+                entry.isInCommonList = 0;
+                entry.isPak = 0;
+                entry.isSound = 1;
+                entry.file = file;
+                entry.isTemporary = isTemporary;
+                lists[listCount].push_back(entry);
+            }
+            if (parser == "PRSL") {
+                CPreCacheEntry entry;
+                entry.isPak = 1;
+                entry.isInCommonList = 0;
+                entry.isSound = 0;
+                entry.file = parser.Token().name;
+                entry.isTemporary = 0;
+                int count = parser.Token().count;
+                for (int i = 0; i < count; ++i) {
+                    parser.GetNext();
+                    if (parser == "SI") {
+                        x_std::string file(parser.Token().name);
+                        file.ToLower();
+                        parser.GetNext();
+                        int isTemporary = 0;
+                        if (parser == "ST") {
+                            if (!x_strcmp(parser.Token().name, "T"))
+                                isTemporary = 1;
+                            else
+                                isTemporary = 0;
+                        }
+                        entry.names.push_back(file);
+                        entry.temporary.push_back(isTemporary);
+                    } else {
+                        x_printf("Bad Token Count in %s \n", parser.Token().name);
+                        return 0;
+                    }
+                }
+                lists[listCount].push_back(entry);
+            }
+        }
+    }
+    ++listCount;
+    return 1;
+}
+
+// The inline functions after this point belong to this file: normal functions in the order of their definitions.
 // 0x80055F44 (280 bytes): DoesFileExistInAPreCacheList__16CPreCacheManagerFUi
 inline int CPreCacheManager::DoesFileExistInAPreCacheList(unsigned int hash) {
     if (lists) {
@@ -871,4 +864,11 @@ inline int fn_8005605C(x_std::strings& list, const char* text) {
     }
     return list.size() != 0;
 }
+}
+
+extern "C" {
+// Constants that no code reads: a debug message of a shared header, and two of functions that the original linker removed.
+extern const char lbl_8025B0AC[] = "Blocking on an async load for CRC=%x.\n";
+extern const char lbl_8025B0D4[] = "rb";
+extern const float lbl_8025B0D8 = 0.0f;
 }

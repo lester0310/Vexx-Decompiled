@@ -1534,22 +1534,6 @@ inline void MakeViewRotation(float* out, const WorldMatrix& m) {
 
 inline bool IsBoxVisible(const view* v, const Vector3& low, const Vector3& high) { return fn_80010FAC(v, low, high) != 0; }
 
-inline void LoadSubset(Iff* iff, MeshSubset* subset) {
-    if (seekChunk__3IffFPCci(iff, "SIZE", 1)) readS32_pointer(iff, &subset->numTriangles, 1);
-    subset->triangles = new SubsetTriangle[subset->numTriangles];
-    if (seekChunk__3IffFPCci(iff, "MTRL", 1)) readS32_pointer(iff, &subset->materialIndex, 1);
-    if (seekChunk__3IffFPCci(iff, "SUBS", 0)) {
-        readS32_pointer(iff, &subset->material, 1);
-        exitChunk__3IffFv(iff);
-    }
-    if (seekChunk__3IffFPCci(iff, "TRIS", 1)) {
-        for (int i = 0; i < subset->numTriangles; i++) {
-            readF32_pointer(iff, subset->triangles[i].values, 39);
-        }
-    }
-    subset->hidden = 0;
-}
-
 // The square of the distance from a point to a line, and where on the line it is closest.
 inline float LineDistance(const Vector3& point, const Vector3& start, const Vector3& direction, float* time) {
     Vector3 offset = point - start;

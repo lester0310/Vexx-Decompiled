@@ -1,6 +1,6 @@
 ---
 unit: engine_audio_render_context_suite
-status: near-match
+status: matched
 updated: 2026-12-24
 ---
 
@@ -23,3 +23,4 @@ updated: 2026-12-24
 - 2026-12-24: `fn_80249334`, `fn_80249F18` and `fn_8024A4C4` are exact in `src/game/simple_particle.cpp`, with `KillSimpleParticle`. This unit keeps its empty bodies until 0x80249334-0x8024ACFC is split off. They need `-mps-float`. See [simple_particle](../simple_particle/index.md).
 - 2026-12-24: 88 of 88 exact (86 before). `fn_80247F00` and `fn_80248020` (`reserve` and `insert` of `vector<char>`) are written out: the new size has its own variable, and the
   backward copies and the copy of the rest are small inline functions that take the target first. Other orders of the same sums left 2 to 28 instructions different.
+- 2026-12-24: **complete**, `verify_unit.py --all` 88/88, main.dol SHA-1 OK. The one constant (0x8026E140) belongs to an earlier file: `extern const float`. `fn_80248AC8` calls `Remove` and `fn_80248BD8` calls `fn_8012F5F0`, not `Find`: `check.py` does not compare call targets.

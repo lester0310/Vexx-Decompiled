@@ -1,6 +1,6 @@
 ---
 unit: intersection
-status: match
+status: matched
 score: 15/15
 updated: 2026-12-24
 ---
@@ -23,3 +23,4 @@ they look like copy mistakes of the original.
   `SetPosition`, the position read back from the contact, `SetAlong`, early returns, one exit.
 - 2026-12-24 (2): 15/15. `fn_800B5188` exact with `contact.position = center` after `source`, and `Copy(center - source) / radius` with an `operator/` that computes `1.0f / s` itself. With the
   reciprocal written at the call, its constant load moves before the stores (77 different); without `Copy`, two temporaries swap their stack slots (12 different).
+- 2026-12-24 (3): complete. Owns `.rodata` 0x802672A4-0x80267340. Four constants after `fn_800B5188` and one after `fn_800B630C` belong to functions that the linker removed; they are named constants. Image SHA-1 OK.

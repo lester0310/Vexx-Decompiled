@@ -21,6 +21,7 @@ any other function, still fails the gate.
 | `fn_80203244` | `0x80203244` | `src/game/enemies_world_combat_tail.cpp` | 70 of 165 | Paired-single skinning, one bone for each vertex |
 | `fn_802034D8` | `0x802034D8` | `src/game/enemies_world_combat_tail.cpp` | 130 of 251 | The same with two bones |
 | `fn_802038C4` | `0x802038C4` | `src/game/enemies_world_combat_tail.cpp` | 205 of 331 | The same with three bones |
+| `fn_800F5454` | `0x800F5454` | `src/game/skeleton.cpp` | 150 of 1749 | Paired-single matrix product, one inline helper of 50 instructions used three times |
 
 Everything else in these functions is C++. The square roots live in two inline
 helpers, `PairedSqrtEstimate` and `PairedInvSqrt`. The four skinning functions were approved on 2026-12-24 by the coordinating
@@ -221,6 +222,15 @@ approved these eight functions on 2026-12-22. Every function is assembly in full
 - The loop that looks for the largest free block contains the word `0x00000001`
   at `0x80136A24`. It is not a valid PowerPC instruction, so it stops the console.
 - No C++ statement compiles to it. It is reached only when the size drops to zero.
+
+### Bone matrices (`fn_800F5454`)
+
+- The same 50 instructions stand in three places of the function, in the same order and on the same registers `f0`-`f13`. The compiler does not repeat its
+  register choice like that in different surroundings.
+- The block starts with a write to GQR7 (`mtgqr 7,r0`), and all its loads and stores use GQR7. No built-in writes that register, and the compiler's own code uses GQR0.
+- Built-ins were tried first: with `__builtin_ps_*` 367 of 1749 instructions differ, with the block 0. The rest of the function is C++.
+- The block does not name `r0` or memory as changed: with `r0` named, 10 instructions differ. Evidence and tests: `analysis-notes/units/skeleton/2026-12-24-evaluate-asm-request.md`.
+- **Port:** replace the helper `multiply` with a C++ loop; the comment above it gives the formula. It is an ordinary product of affine matrices.
 
 ### Vertex skinning (`fn_80203208`, `fn_80203244`, `fn_802034D8`, `fn_802038C4`)
 

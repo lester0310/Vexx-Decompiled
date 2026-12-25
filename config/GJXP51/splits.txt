@@ -640,6 +640,8 @@ game/game_controllers.cpp:
 
 game/save_files_front.cpp:
 	.text       start:0x80044A4C end:0x80045EFC
+	.rodata     start:0x80259A5C end:0x80259C80
+	.data       start:0x802A4A30 end:0x802A4A50
 
 game/history.cpp:
 	.text       start:0x80045EFC end:0x80046F80
@@ -678,6 +680,10 @@ game/link_conditional.cpp:
 
 game/link_event.cpp:
 	.text       start:0x80058134 end:0x8005A3BC
+	.rodata     start:0x8025B9D4 end:0x8025BCBC
+
+game/link_event_names.cpp:
+	.rodata     start:0x8025BCBC end:0x8025C3E4
 
 game/post_effect_link_events.cpp:
 	.text       start:0x8005A3BC end:0x8005B6F0
@@ -701,8 +707,13 @@ game/link_events_part2.cpp:
 	.text       start:0x8006C578 end:0x800708D8
 	.rodata     start:0x802606B4 end:0x8026073C
 
-game/scene_materials_navigation_suite.cpp:
-	.text       start:0x800708D8 end:0x800711DC
+game/ambient_volume_manager.cpp:
+	.text       start:0x800708D8 end:0x80070C98
+	.rodata     start:0x802607C0 end:0x802607D0
+
+game/material.cpp:
+	.text       start:0x80070C98 end:0x800711DC
+	.rodata     start:0x8026094C end:0x80260A90
 
 game/material_manager.cpp:
 	.text       start:0x800711DC end:0x800756FC
@@ -720,8 +731,17 @@ game/nav_node.cpp:
 	.text       start:0x80076C80 end:0x8007709C
 	.rodata     start:0x80260F24 end:0x80260FB0
 
-game/scene_paths_physics_suite.cpp:
-	.text       start:0x8007709C end:0x8007A734
+game/path.cpp:
+	.text       start:0x8007709C end:0x800796C4
+	.rodata     start:0x80260FF8 end:0x80261220
+
+game/path_node.cpp:
+	.text       start:0x800796C4 end:0x80079CE0
+	.rodata     start:0x80261274 end:0x802614EC
+
+game/performance_group.cpp:
+	.text       start:0x80079CE0 end:0x8007A734
+	.rodata     start:0x80261540 end:0x80261684
 
 game/basic_physics.cpp:
 	.text       start:0x8007A734 end:0x8007B214
@@ -802,6 +822,7 @@ game/emit_shape_tri.cpp:
 
 game/load_particle.cpp:
 	.text       start:0x8008E0C0 end:0x800946F4
+	.rodata     start:0x8026342C end:0x80264CF4
 
 game/part_def.cpp:
 	.text       start:0x800946F4 end:0x800955A4
@@ -895,6 +916,7 @@ game/iff.cpp:
 
 game/intersection.cpp:
 	.text       start:0x800B4184 end:0x800B680C
+	.rodata     start:0x802672A4 end:0x80267340
 
 game/schizo_rotation.cpp:
 	.text       start:0x800B680C end:0x800B69FC
@@ -906,14 +928,19 @@ game/text_file_parser.cpp:
 game/compiled_text_file_parser.cpp:
 	.text       start:0x800B9768 end:0x800BA00C
 
+game/trajectory.cpp:
+	.text       start:0x800BA00C end:0x800BA1C4
+	.rodata     start:0x80267524 end:0x80267598
+
 game/actor_collision_response.cpp:
-	.text       start:0x800BA00C end:0x800C23E4
+	.text       start:0x800BA1C4 end:0x800C23E4
 
 game/actor_hierarchy_behavior_suite.cpp:
 	.text       start:0x800C23E4 end:0x800CAB80
 
 game/actor_grid_and_links.cpp:
 	.text       start:0x800CAB80 end:0x800D221C
+	.rodata     start:0x80267A70 end:0x80267B9C
 
 game/actor_component_access.cpp:
 	.text       start:0x800D221C end:0x800D24CC
@@ -7663,8 +7690,52 @@ game/snapshot_filter.cpp:
 	.text       start:0x801F43F8 end:0x801F4698
 	.rodata     start:0x80288028 end:0x80288030
 
-game/world_effects_front.cpp:
-	.text       start:0x801F4698 end:0x801FEF00
+game/snapshot_effect_base.cpp:
+	.text       start:0x801F4698 end:0x801F47A8
+	.rodata     start:0x80288058 end:0x8028805C
+
+game/suck_hole_effect.cpp:
+	.text       start:0x801F47A8 end:0x801F4860
+
+game/water_warp.cpp:
+	.text       start:0x801F4860 end:0x801F5930
+	.rodata     start:0x80288168 end:0x802881F0
+
+game/frame_store.cpp:
+	.text       start:0x801F5930 end:0x801F6E0C
+	.rodata     start:0x80288260 end:0x8028850C
+
+game/portal_renderer.cpp:
+	.text       start:0x801F6E0C end:0x801F787C
+	.rodata     start:0x80288584 end:0x80288670
+
+game/mesh_iff_loader.cpp:
+	.text       start:0x801F787C end:0x801F7DBC
+	.rodata     start:0x802886E0 end:0x8028874C
+
+game/quad_renderer.cpp:
+	.text       start:0x801F7DBC end:0x801F856C
+	.rodata     start:0x802887BC end:0x80288800
+
+game/static_mesh_resource.cpp:
+	.text       start:0x801F856C end:0x801FA9A0
+	.rodata     start:0x80288870 end:0x80288A18
+
+game/ribbon_batch.cpp:
+	.text       start:0x801FA9A0 end:0x801FB080
+	.rodata     start:0x80288A88 end:0x80288A9C
+
+game/water_resource.cpp:
+	.text       start:0x801FB080 end:0x801FC040
+	.rodata     start:0x80288B10 end:0x80288BA0
+
+game/platform_messages.cpp:
+	.text       start:0x801FC040 end:0x801FC1FC
+	.rodata     start:0x80288BA0 end:0x80288C08
+
+game/render_stage.cpp:
+	.text       start:0x801FC1FC end:0x801FEF00
+	.rodata     start:0x80288C78 end:0x80288CE0
 
 game/enemies_world_combat_tail.cpp:
 	.text       start:0x801FEF00 end:0x80207978

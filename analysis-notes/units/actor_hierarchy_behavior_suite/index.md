@@ -34,3 +34,5 @@ After the parser split, actor code begins at 0x800BA00C. Unnamed leaf functions 
      `CActor** it = space.actors.last; if (it) it = it + 1;` -/-/5/-. No effect: empty `if`, `goto`, `switch`, bool locals.
   2. Earlier approvals of the same kind: `GC_VRAM` (`do { } while (0)`, 2026-12-22), `skeleton_stream` (inferred loop) and `swoosh` (inferred block), both 2026-12-23. Alike: retail shows that something stood there, not what. Unlike: here it is four functions, and only two become exact.
   3. The functions move and scale an actor and resolve its collisions. The addition does nothing in the game; what stood there (perhaps a debug check) is a guess. A port can drop it.
+- 2026-12-24: .rodata prepared, not promoted: 0x80267734-0x80267A70. Order and values equal retail for all exact functions. Left: `Move` (0.06 and 1e30, 0.01) and `Scale` (0.01), both open.
+  The property table 0x80267910 is defined here now, and the shadow warning has retail's text.

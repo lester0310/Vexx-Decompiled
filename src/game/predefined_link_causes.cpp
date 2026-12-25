@@ -139,8 +139,41 @@ struct CPathNodeLinkCause {
     int PathLength() const { return reinterpret_cast<const int*>(path)[-2]; }
 };
 
+// A field that the text file can set: its name there, its kind and its place in the object.
+class CProperty {
+public:
+    const char* name;
+    int kind;
+    int offset;
+    const float* scale;
+};
+
 extern "C" {
-extern const unsigned int lbl_8025C8D8[2][2][2][2];
+// The constants stand in the order of the retail file. The parsing functions that use the property lists are in link_event_parameters.
+extern const char lbl_8025C738[] = "";
+// CCounterValueLinkCause
+extern const CProperty lbl_8025C750[6] = {
+    {"N", 1, 20, 0}, {"V", 1, 28, 0}, {"C", 14, 24, 0}, {"OV", 1, 36, 0}, {"OC", 14, 32, 0}, {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025C7B8[2] = {
+    {"Types", 1, 20, 0}, {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025C7E0[2] = {
+    {"Time", 13, 20, 0}, {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025C80C[4] = {
+    {"D", 4, 20, 0}, {"H", 4, 24, 0}, {"M", 4, 28, 0}, {0, 0, 0, 0},
+};
+// CTimeOfDayRangeLinkCause
+extern const CProperty lbl_8025C858[8] = {
+    {"C", 4, 20, 0}, {"D", 4, 24, 0}, {"H", 4, 28, 0}, {"M", 4, 32, 0}, {"DC", 4, 36, 0}, {"HC", 4, 40, 0}, {"MC", 4, 44, 0}, {0, 0, 0, 0},
+};
+
+// Which changes of a time range are wanted. Index: first test, the day went back, was inside before, is inside now.
+extern const unsigned int lbl_8025C8D8[2][2][2][2] = {
+    { { { 0, 5 }, { 10, 0 } }, { { 0, 17 }, { 34, 0 } } },
+    { { { 130, 65 }, { 130, 65 } }, { { 130, 65 }, { 130, 65 } } },
+};
 
 // 0x8005B6F0 (424 bytes): CCounterValueLinkCause::ConditionIsTrue
 bool fn_8005B6F0(const CCounterValueLinkCause* self, const CauseActor*, const CauseActor*, const CounterChange* change) {
@@ -161,14 +194,13 @@ bool fn_8005B898(const CTimeOfDayRangeLinkCause* self, const CauseActor*, const 
     bool first = previous == 0;
     int now = clock->Minutes(clock->time);
     int before = previous ? clock->Minutes(*previous) : -1;
-    int hour = self->hour;
-    bool isInside, wasInside;
-    isInside = wasInside = false;
+    bool isInside = false;
+    bool wasInside = false;
+    bool everyHour = self->hour < 0;
     bool everyDay = self->day < 0;
-    bool everyHour = hour < 0;
     if (everyDay && !everyHour) {
         {
-            int start = self->minute + clock->minutesPerHour * hour;
+            int start = self->minute + clock->minutesPerHour * self->hour;
             int end = (start + self->minutes + clock->minutesPerHour * self->hours) %
                       (clock->minutesPerHour * clock->hoursPerDay);
             int old = previous ? clock->DayMinutes(*previous) : -1;
@@ -195,8 +227,8 @@ bool fn_8005B898(const CTimeOfDayRangeLinkCause* self, const CauseActor*, const 
                 wasInside = old >= start && old < end;
             }
         }
-    } else if (!everyDay && !everyHour) {
-        int start = self->minute + clock->minutesPerHour * (hour + clock->hoursPerDay * self->day);
+    } else if (!everyHour) {
+        int start = self->minute + clock->minutesPerHour * (self->hour + clock->hoursPerDay * self->day);
         int end = start + self->minutes + clock->minutesPerHour * (self->hours + clock->hoursPerDay * self->days);
         isInside = now >= start && now < end;
         wasInside = before >= start && before < end;

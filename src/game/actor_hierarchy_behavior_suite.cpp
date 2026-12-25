@@ -94,6 +94,7 @@ struct SpinResult { int field0, field4, field8; };
 
 // CActor::ResolveCollisionFromSpinningObject: `other` touches `self`, which turns.
 SpinResult fn_800C23E4(CActor& self, CActor& other, const vector3& point, const vector3& normal, int) {
+    const float one = 1.0f;
     SpinResult result;
     result.field0 = result.field4 = 0;
     vector3 axisX = XAxisInWorld__6CActorCFv(&self);
@@ -109,9 +110,9 @@ SpinResult fn_800C23E4(CActor& self, CActor& other, const vector3& point, const 
     float speed = other.Velocity().Dot(normal);
     vector3 spin = self.spin.object->velocity;
     // Direction in which the point moves when it turns around each axis.
-    vector3 turnX = radii.x <= 0.0f ? m_ZeroVector__6CActor : Cross(axisX, offset - axisX * offset.Dot(axisX)) * (1.0f / radii.x);
-    vector3 turnY = radii.y <= 0.0f ? m_ZeroVector__6CActor : Cross(axisY, offset - axisY * offset.Dot(axisY)) * (1.0f / radii.y);
-    vector3 turnZ = radii.z <= 0.0f ? m_ZeroVector__6CActor : Cross(axisZ, offset - axisZ * offset.Dot(axisZ)) * (1.0f / radii.z);
+    vector3 turnX = radii.x <= 0.0f ? m_ZeroVector__6CActor : Cross(axisX, offset - axisX * offset.Dot(axisX)) * (one / radii.x);
+    vector3 turnY = radii.y <= 0.0f ? m_ZeroVector__6CActor : Cross(axisY, offset - axisY * offset.Dot(axisY)) * (one / radii.y);
+    vector3 turnZ = radii.z <= 0.0f ? m_ZeroVector__6CActor : Cross(axisZ, offset - axisZ * offset.Dot(axisZ)) * (one / radii.z);
     vector3 along(turnX.Dot(normal), turnY.Dot(normal), turnZ.Dot(normal));
     vector3 arm(along.x * radii.x, along.y * radii.y, along.z * radii.z);
     float surface = spin.Dot(arm);
@@ -858,8 +859,8 @@ float fn_800C77F8(const vector3& point, CActor* const* first, CActor* const* las
             if (upper) depth = 0.3f;
             else if (!lower) depth = 0.0f;
             else {
-                float low = 0.01f;
                 float high = 0.3f - 0.01f;
+                float low = 0.01f;
                 vector3 test = point;
                 int tries = 5;
                 do {
@@ -1120,7 +1121,7 @@ void fn_800C8D08(CActor* self, float distance) {
         } else {
             int material = game->ShadowMaterial(0);
             if (material >= 0) fn_800C8630(material, point, length, width);
-            else LogWarning__5CGameFPCce(game, "Actor \"%s\" requested a shadow, but no shadow is available", self->name);
+            else LogWarning__5CGameFPCce(game, "WARNING: Actor '%s' was told to render with a shadow.  There aren't any shadow meshes or shadow materials\n", self->name);
         }
     }
 }
@@ -1151,7 +1152,7 @@ void fn_800C9084(CActor* self) {
 
 // Parts of the level file that say what an actor is. A part is made only if the file gives it a value that is not the usual one.
 extern "C" {
-extern const CProperty lbl_80267910[];
+extern const float lbl_80267CC8;       // the factor for "TurnOn"
 extern CActorSpin* lbl_802A6360;      // parts in reserve
 extern CActorDrawInfo* lbl_802A6364;
 // Parts with the usual values, each with a flag that tells whether it was made
@@ -1193,6 +1194,12 @@ static inline void SetActive(CActor* self, int active) {
 }
 
 extern "C" {
+// The properties that need no code of their own: name, kind, offset, factor
+extern const CProperty lbl_80267910[] = {
+    {"QRot", 20, 244, 0},  {"Scale", 18, 148, 0}, {"Id", 1, 468, 0},     {"a_fl", 4, 56, 0},   {"TurnOn", 12, 68, &lbl_80267CC8}, {"Name", 15, 116, 0},
+    {"RelRot", 9, 114, 0}, {"a_ndd", 13, 96, 0},  {"a_mdd", 13, 100, 0}, {"au_d", 13, 92, 0}, {0, 0, 0, 0},
+};
+
 // 0x800C9194 (6636 bytes): CActor::ParseProperty
 int fn_800C9194(CActor* self, CTextFileParser& file) {
     int handled = 0;

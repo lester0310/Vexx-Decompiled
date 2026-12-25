@@ -2123,6 +2123,7 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | Retail shares the end of several virtual calls (`li r4,N; b <tail>`) that end a `void` function, ours writes each call out | Call through an inline helper that keeps the result in a local and returns it: `bool changed = TryMode(self, mode); return changed;`. A direct return of the expression does not do it | `ChangeMode` in `enemies_ghost_guard.hpp`; `fn_801DACB4`, `fn_801E3BB4` (this replaced an exception) |
 | A 0.0 in a general register (`lwz`/`stw`), and the address of a local `static float` made before the call that gives its value | The variable is a `static const float` | `minimumCosine` in `fn_801DA548` |
 | Retail stores 0 or 1 to a byte field and later the same value to a word field from one register that lives across calls | The byte is set by an inline setter with an `int` parameter | `SetSolid` in `enemies_rex.hpp` |
+| Strings of a function come before the constants of functions that stand above it in `.text` | Its strings came from an inline function: write the body as an inline function above those functions and call it. A named `extern const char x[] = "..."` that the code uses is emitted twice | `ParsePathProperty` in `path` |
 | Constants of a constructor (0, -1) stand in `.rodata` between two functions, but no function uses them | The separate copy of an inline constructor was stripped by the linker. End one unit before the gap and start the next after it; no stand-in is needed | `enemies_rex_modes`, `enemies_rex_waiting`, `enemies_rex_hidden` |
 | Between two calls retail has `li r4,0; addi r3,rX,N`, ours has `addi r3` first | The callee is declared `void`. Declare it with a return value (`ActorPtr* linkPointer(...)`), even if nobody reads it | `fn_801C1864` in `enemies_electricute_join`, `fn_801C2638` |
 | A copied vector is stored to `8/12/16(r1)` directly and `&copy` gets its own `addi r4`; ours goes through `addi r9,r1,8` | Copy it through an inline function that returns the vector by value: `Vec3 place = CopyOf(position);` | `fn_801C0E5C` (order still open) |
@@ -2158,6 +2159,8 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | An open function in a large file looks like library code | Look for a matched twin: compare the instructions without branch targets with all matched functions of the project. 43 open functions had one on 2026-12-24 | `engine_audio_render_context_suite` 245 to 271 of 294 |
 | The code is exact but the frame is 8 bytes too small for each saved float register | `-mps-float` | `fn_8018F87C`, `fn_801690A8` |
 | A constant used early in a function is stored after all others | A named constant (`extern const float k;`) defined after the function | `fn_801E8C94` (constant order) |
+| The string of an inline function comes before a string that its caller uses earlier | Strings of an inline function are written when it is parsed. Write its body in the callers, or move the inline function | `skeleton` (`fn_800F7AF0`), `scene_level_management_suite` (`ReportAtrBytes`) |
+| `extern const char x[] = "";` is defined first, but a use still makes a second empty string | The compiler replaces the array by its value. Write `&x[0]` | `scene_level_management_suite` (`ParseNextActor`) |
 | Before every call of a series, retail loads a constant argument (`li r5,4`) before an address (`addi r3,rN,K`); ours the other way | Declare the helper with its real return type, even if the result is ignored: `void* x_memcpy_pointer(...)`, not `void`. `tools/search/flip_returns.py UNIT` tests this for each near match | `SL_3DParms::Load3DParmsFromBuffer` 22 to 0 |
 | A null test stands twice (`beq` around stores, then `beq` before `delete`) | An inline function that takes the pointer out and returns it: `delete node->Detach(i);` | `fn_8024783C`, `fn_802478B8` |
 | The score does not change after an edit, and no error is shown | The compiler can crash without a message (an `__asm__` name on a constructor of a class with inline `delete`). ninja then keeps the old object. `tools/match/check.py` now reports it; use plain names and `tools/sym_fixups.json` | `OctreeNode` |
@@ -2323,10 +2326,34 @@ Symptom: `lis` is early, but `lfs` of `1.0f` and its `fdivs` come after earlier 
 not at the call. The scheduler then makes the constant load wait for the stores. If only the order of equal stores to two stack temporaries differs, the temporaries have swapped slots: the outer copy
 (`Copy(a - b)`) gets its slot before the inner result.
 
+The same lever for a constructor (`fn_80044A4C`, `save_files_front`): retail loads the constants of some fields directly before their stores and reuses f0/f13, others all at the top. The fields with late loads
+are set in an inline function (`Clear`, `Reset`), the others in the constructor itself. Move the border one statement at a time, and write `a = x; b = x;` in place of `a = b = x` for the last swap.
+
 ## A second copy of a pointer is missing (`link_event`, 2026-12-24)
 
 Symptom: two instructions fewer than retail, all saved registers shifted by one, and near a `do { } while (actor != start)` loop retail keeps `start` and `actor` apart and tests a condition register that it saved
 in a general register. Lever: declare the value that never changes `const` (`CActor* const start = ...`, or `const CActor* end = start`). 88 of 389 different became 0.
+A `const int` works too: `const int base` keeps `base + offset` as two separate additions (`fn_80045C68`, `save_files_front`).
+
+## `li rN,0` for the last argument comes before `addi r3,r1,X` (`level_tail`, 2026-12-24)
+
+Lever: the constructor call stands in an inline function whose result sets the flag (`damaged = Hurt(...)`, returning 1), not `damaged = 1;` before it. 2 of 74 different became 0.
+
+## Owning `.rodata`: strings and tables in the right order (2026-12-24)
+
+| Symptom | Fix | Example |
+|---|---|---|
+| A named string (`extern const char lbl_X[] = "C";`) appears a second time in our `.rodata` when it is an argument of a call | The compiler replaces the array by its value. Pass `&lbl_X[0]`, or put the literal in a small inline function that stands earlier in the file | `link`, `post_effect_link_events`, `water_warp` |
+| Strings of a late inline function come first in retail, its code comes last | Define the inline function early, in the order of the retail code. A `static const` table inside it makes the compiler emit the function at once: use a named table before it | `link_cause`, `link_conditional` |
+| A table with its strings stands at the end of the file, after the constants of the late functions | A file-level `static const` array: it is written last | `lbl_8025B50C` in `link_cause` |
+| Property tables of functions in another unit stand between the strings of this unit | Several units are one original file. The unit with the ordinary functions owns the whole range, tables included, as named data before the function whose strings follow | `scene_particles_link_events_suite` |
+| The range is a multiple of 8 only without its last `float` | End the range before it and read it through its label | `lbl_80288CE0` in `render_stage`, `lbl_80260620` |
+| One unit repeats the "x_debug.hpp" strings several times in its range | It is several original files: cut it there. Each part owns one run | `world_effects_front`, twelve units |
+| Four saved registers are rotated in a huge function; the allocator needs ONE instruction less in a long life | Change one inline setter at a time in the whole live range and compile all of them at once. Here `Set(const string& text)` in place of `member = string(word)` | `fn_8008FCF4` 3158/3158 |
+| `li rN,0` in one arm is missing in ours, and so is a second copy of an object's address | cse saw through an earlier test. Write the merged code twice: `if (length > 0) scale; else { other way; if (length > 0) scale; }`. The compiler joins the two copies later | `fn_801E894C` 210/210 |
+| A flag is compared twice with `cmpwi r8,0`; ours keeps the comparison in cr7 | The flag comes from an inline function that returns `bool` | `fn_80253ECC` 143/143 |
+| `beq; cmpwi rA,0; b L; cmpwi rB,0; L: beq` for a test with two sources; ours has one more branch | `if (a && b) X; else if (!a && c) X; else Y;` with X written twice, not `a ? b : c` | `fn_80253ECC` 143/143 |
+| Two boolean results have each other's register in a function with several ranges | Leave out a test that the earlier branches have already decided (`else if (!everyHour)`), and try the order of the flags | `fn_8005B898` 31 to 5 |
 
 ## Read the PS2 code first for the order of statements (`level_tail`, `material_manager`, 2026-12-24)
 

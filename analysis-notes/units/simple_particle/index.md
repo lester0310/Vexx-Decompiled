@@ -1,7 +1,7 @@
 ---
 unit: game/simple_particle
 symbol: simple_particle
-status: exact, waiting for the split
+status: matched
 score: 4/4
 updated: 2026-12-24
 levers: []
@@ -23,3 +23,4 @@ The particles of `CEmitSimple`: start (`fn_80249334`), end (`KillSimpleParticle`
   - `cmpwi 4; bne` in front of a switch tree that starts with `bgt`: `if (type == 4) ... else switch (type)`, where the switch also has a `case 4`.
   - Spill slots in another order: they follow the hash table of the PRE pass, and its size depends on the number of instructions. Two equal case bodies instead of one (cross-jumping joins them later) gave retail's order.
   - `tools/match/show.py` printed doubles as floats; 0.00001 looked like 0.44721. `check.py` does not compare constants. Fixed in `show.py`.
+- 2026-12-24: **complete**, `verify_unit.py --all` 4/4, main.dol SHA-1 OK. The code is a shared inline copy, so its constants stay in the retail data: `"rodata"` entry 0x8026FA20 in `tools/sym_fixups.json` (size of `lbl_8026FA74` cut to 4).

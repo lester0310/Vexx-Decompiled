@@ -37,3 +37,4 @@ Measure a source that is not split yet with `python3 tools/diff/range_check.py s
 - 2026-12-24: 19/19 in `check.py`, 0 wrong branches, 0 of 10 constants different. Rewritten as classes (`CLightManager` INFERRED, `CMaterial`, `CMaterials`). Levers: a 64-bit member at 104 of
   `fn_800708D8`; the float members of `CMaterial` are set in an inline `Clear()` (the constants are then loaded late); `IsEmpty()` of the bounce behaviour in `fn_80070C98`. Left for the coordinator: `.rodata` split
   (0x802607C0-0x80260A90, with the property table and the unused strings of x_debug.hpp) and the promotion.
+- 2026-12-24: split into two complete units: [ambient_volume_manager](../ambient_volume_manager/index.md), [material](../material/index.md). This unit is gone.

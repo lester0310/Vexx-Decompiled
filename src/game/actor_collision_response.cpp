@@ -1,49 +1,13 @@
 // Vexx (GJXP51): actor_collision_response
-// Range: 0x800BA00C - 0x800C23E4 (33752 bytes, 42 functions). An empty body is a stub: that function is not written yet.
+// Range: 0x800BA1C4 - 0x800C23E4 (33312 bytes, 40 functions). An empty body is a stub: that function is not written yet.
 #include "game/actor_collision_response.hpp"
 
 extern "C" {
-// 0x800BA00C (340 bytes): fn_800BA00C
-// The slope at the start of the curve through a point at a part of the distance and the end point
-inline float StartSlope(float distance, float part, float end, float height) {
-    float curve = (part * end - height * distance) / (distance - part) / part / distance;
-    return (height - curve * part * part) / part;
-}
-
-// Trajectory::FindLaunchForPath: the speed that reaches an offset, with a given height at a fraction of the way
-int fn_800BA00C(vector3* out, const vector3* offset, float fraction, float height, float gravity) {
-    float distance = x_sqrt__Ff(offset->x * offset->x + offset->z * offset->z);
-    float part = distance * fraction;
-    float end = offset->y;
-    float slope, drop;
-    if (Absolute(part) < 0.001f || Absolute(distance) < 0.001f || Absolute(distance - part) < 0.001f ||
-        (drop = (slope = StartSlope(distance, part, end, height)) * distance - end) <= 0.001f)
-        return 0;
-    float speed = distance * x_sqrt__Ff(gravity * 0.5f / drop);
-    out->y = slope * speed;
-    out->x = speed * offset->x / distance;
-    out->z = speed * offset->z / distance;
-    return 1;
-}
-}
-
-extern "C" {
-extern const float lbl_8026758C, lbl_80267590, lbl_80267594;
-
-// 0x800BA160 (100 bytes): fn_800BA160
-// Scales a vector by 1/s. A non-positive s zeroes the result.
-void fn_800BA160(vector3* out, const vector3* v, float s, float t) {
-    if (s <= lbl_8026758C) {
-        float zero = lbl_80267590;
-        out->z = zero;
-        out->y = zero;
-        out->x = zero;
-    } else {
-        out->x = v->x / s;
-        out->z = v->z / s;
-        out->y = t * s * lbl_80267594 + v->y / s;
-    }
-}
+// Strings of the inline functions in the shared headers. The code that used them is gone, but retail keeps one copy for each source file.
+extern const char lbl_80267598[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802675C4[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_802675E0[] = "Filename not saved in release builds.";
+extern const char lbl_80267608[] = "";    // read by later parts of the file
 }
 
 // 0x800BA1C4 (272 bytes): __ct__6CActorFv
@@ -1277,6 +1241,7 @@ inline vector3 InertiaOf(const vector3* inertia) {
 }
 // Lets an actor hit an actor that spins around its own axes
 SpinResult fn_800C1AE8(CActor& self, CActor& other, const vector3& position, const vector3& normal, int) {
+    const float one = 1.0f;
     SpinResult result;
     result.m_word0 = 0;
     result.m_word4 = 0;
@@ -1297,9 +1262,9 @@ SpinResult fn_800C1AE8(CActor& self, CActor& other, const vector3& position, con
     float speed = self.Velocity().Dot(normal);
     vector3 spin = other.m_angularPhysics->m_spin;
     // The direction in which the point moves when it turns around each axis
-    vector3 xTurn = radii.x <= 0.0f ? CActor::m_ZeroVector : xAxis.Cross(arm - xAxis * arm.Dot(xAxis)) * (1.0f / radii.x);
-    vector3 yTurn = radii.y <= 0.0f ? CActor::m_ZeroVector : yAxis.Cross(arm - yAxis * arm.Dot(yAxis)) * (1.0f / radii.y);
-    vector3 zTurn = radii.z <= 0.0f ? CActor::m_ZeroVector : zAxis.Cross(arm - zAxis * arm.Dot(zAxis)) * (1.0f / radii.z);
+    vector3 xTurn = radii.x <= 0.0f ? CActor::m_ZeroVector : xAxis.Cross(arm - xAxis * arm.Dot(xAxis)) * (one / radii.x);
+    vector3 yTurn = radii.y <= 0.0f ? CActor::m_ZeroVector : yAxis.Cross(arm - yAxis * arm.Dot(yAxis)) * (one / radii.y);
+    vector3 zTurn = radii.z <= 0.0f ? CActor::m_ZeroVector : zAxis.Cross(arm - zAxis * arm.Dot(zAxis)) * (one / radii.z);
     vector3 along(xTurn.Dot(normal), yTurn.Dot(normal), zTurn.Dot(normal));
     vector3 lever(along.x * radii.x, along.y * radii.y, along.z * radii.z);
     float ratio = mass * (lever.x * lever.x / inertia.x + lever.y * lever.y / inertia.y + lever.z * lever.z / inertia.z);

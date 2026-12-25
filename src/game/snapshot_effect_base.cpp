@@ -1,0 +1,37 @@
+// Vexx (GJXP51) - Screen effects: base object and end of the pass
+// Range: 0x801F4698 - 0x801F47A8 (272 bytes, 6 functions). Owns .rodata 0x80288058-0x8028805C.
+#include "game/world_effects_front.hpp"
+#include "game/platform_game_varargs.hpp"
+
+extern "C" {
+int fn_801F4698(Argument0_fn_801F4698* argument0, int argument1) {
+    fn_80218AA0(argument0, argument1);
+    argument0->field32 = reinterpret_cast<int>(&lbl_802D1710);
+    return reinterpret_cast<int>(argument0);
+}
+
+void fn_801F46D4(Argument0_fn_801F46D4* argument0, int argument1) {
+    argument0->field32 = reinterpret_cast<int>(&lbl_802D1710);
+    fn_80218BB0(argument0, argument1);
+}
+
+void fn_801F4704() {
+}
+
+void fn_801F4708() {
+}
+
+void fn_801F470C() {
+}
+
+void fn_801F4710() {
+    if (lbl_802A7E40 == 0) {
+        fn_801F6D08();
+    }
+    lbl_802A7E40->field36 = 0;
+    ENG_SetAlphaBlendEnable__Fi(0);
+    _g_pMaterialManager->Slot10(_g_pMaterialManager->field12496, 0, 0, 0.0f);
+    fn_8002E9CC(1, 4, 5, 0);
+    fn_8002A8BC();
+}
+}

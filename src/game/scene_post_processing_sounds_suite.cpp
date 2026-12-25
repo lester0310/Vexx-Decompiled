@@ -292,7 +292,7 @@ void* sym_nw__19CGameClassAllocatorUi(unsigned int);
 CSoundsData* fn_80080D24(void*);
 void fn_80080D74(CSoundsData*, int);
 AudioInstance* fn_80080754(CSoundsData*, const CSoundInfo&);
-void fn_80081088(CSoundsData*, unsigned int material, int* low, int* high);
+void fn_80081088(CSoundsData*, unsigned int material, int& low, int& high);
 CSoundList* fn_80081184(CSoundsData*, const CSoundInfo&);
 CSoundList* fn_800811C4(CSoundsData*, int slot);
 int fn_8008131C(CSoundsData*, CSoundList*&, float);
@@ -318,7 +318,9 @@ inline CSoundList::CSoundList() {
     hotPoint = -1;
     audio = 0;
     state = 0;
-    offset.Zero();
+    offset.x = 0.0f;
+    offset.y = 0.0f;
+    offset.z = 0.0f;
     distance = 20;
     looped = 0;
 }
@@ -587,12 +589,9 @@ void CRadialBlurFullscreenEffect::Display() {
         points[i * 6 + 5].z = 0.0f;
         texCoords[i * 6 + 5].u = 0.0f;
         texCoords[i * 6 + 5].v = 0.0f;
-        float step = 0.125f;
-        float first = -3.0f;
-        float range = 6.0f;
-        float angle = i * step * range + first;
         for (int j = 0; j < 6; ++j) {
             float sine, cosine;
+            float angle = -3.0f + 6.0f * (i * 0.125f);      // -3 to 3 degrees
             x_sincos__FfRfRf(angle * 0.0174532925f, sine, cosine);
             Turn(points[i * 6 + j], sine, cosine);
             points[i * 6 + j].x += halfWidth;
@@ -668,7 +667,7 @@ CSuckHoleFullscreenEffect::CSuckHoleFullscreenEffect(float number)
     float stepY = height * step;
     float v = 0.0f;
     float y = 0.0f;
-    for (int i = 0; i < 9; ++i) {
+    for (int i = 0; i < 9; ++i, y += stepY, v += step) {
         float x = 0.0f;
         float u = 0.0f;
         for (int j = 0; j < 9; ++j) {
@@ -684,8 +683,6 @@ CSuckHoleFullscreenEffect::CSuckHoleFullscreenEffect(float number)
             x += stepX;
             u += step;
         }
-        y += stepY;
-        v += step;
     }
     SetCoordinateTarget(width * 0.5f, height * 0.5f, 1);
     unknown96 = 4.5f;
@@ -710,11 +707,11 @@ void CSuckHoleFullscreenEffect::Reset() {
             }
         }
     }
-    unknown136 = 0;
     unknown96 = 2.5f;
     unknown92 = 0.0f;
     unknown104 = 0.0f;
     unknown124 = 1;
+    unknown136 = 0;
 }
 
 // 0x8007D890
@@ -927,7 +924,7 @@ struct String {
     char* data;
     allocator memory;
     String() { data = static_cast<char*>(m_EmptyData__Q25x_std6string); }
-    String(const String& other, unsigned int from, unsigned int count) __asm__("fn_80015058");
+    String(const String&);
     ~String() {
         if (data != m_EmptyData__Q25x_std6string)
             Delete();
@@ -936,7 +933,7 @@ struct String {
     String& operator=(const char* text) __asm__("__as__Q25x_std6stringFPCc");
     String& operator=(const String& other) __asm__("__as__Q25x_std6stringFRCQ25x_std6string");
     unsigned int find(const char* text, unsigned int from) const __asm__("find__Q25x_std6stringCFPCcUi");
-    String substr(unsigned int from, unsigned int count = npos__Q25x_std6string) const { return String(*this, from, count); }
+    String substr(unsigned int from, unsigned int count = npos__Q25x_std6string) const __asm__("fn_80015058");
     const char* c_str() const { return data; }
 };
 
@@ -953,27 +950,26 @@ int sym_CSoundInfo_Parse(CSoundInfo* self, const char* text) {
         read = 1;
     } else {
         int id, variance, value;
-        char unused[5];     // INFERRED: third argument of retail's sscanf calls; its purpose is unknown
-        if (fn_801393D8(text, "S=%d", &id, unused) > 0) {
+        char junk;      // the third argument of the sscanf calls; the formats do not use it
+        if (fn_801393D8(text, "S=%d", &id, &junk) > 0) {
             self->id = id;
-            String rest;
-            int from = 0;
-            rest = text;
             read = 1;
-            for (;;) {
-                int at = rest.find("V=", from);
+            int from = 0;
+            String rest;
+            rest = text;
+            int at;
+            do {
+                at = rest.find("V=", from);
                 if (at != -1) {
                     rest = rest.substr(at);
-                    if (fn_801393D8(rest.c_str(), "V=%d,%d", &variance, &value, unused) > 0) {
+                    if (fn_801393D8(rest.c_str(), "V=%d,%d", &variance, &value, &junk) > 0) {
                         ++from;
                         self->variances[self->varianceCount].id = variance;
                         self->variances[self->varianceCount].value = value;
                         ++self->varianceCount;
                     }
-                } else {
-                    break;
                 }
-            }
+            } while (at != -1);
         }
     }
     return read;
@@ -1263,15 +1259,16 @@ int fn_8007F598(CSoundsData* self, CSoundList* sound, unsigned int material) {
         if (material) {
             int low = 0;
             int high = 0;
-            fn_80081088(self, material, &low, &high);
+            fn_80081088(self, material, low, high);
             SetVariance(sound, 0, low);
             SetVariance(sound, 1, high);
+            found = 1;
         } else {
             LogWarning__5CGameFPCce(_g_Game, "no material type for SetMaterialType for sound: %d", sound->info.id);
             SetVariance(sound, 0, 1);
             SetVariance(sound, 1, 1);
+            found = 1;
         }
-        found = 1;
     }
     return found;
 }

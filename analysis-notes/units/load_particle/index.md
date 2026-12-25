@@ -1,7 +1,7 @@
 ---
 unit: game/load_particle
 symbol: load_particle
-status: pending
+status: matched
 score: 19/19
 updated: 2026-12-23
 levers: []
@@ -26,6 +26,7 @@ levers: []
 - 2026-12-24 (match/leftovers): **`fn_8008FCF4` 3158/3158**, 19 of 19 exact, constants and branches equal. The missing step was the assignment of the swoosh name: `definition->SetSwooshName(word)` with an inline setter that takes
   `const x_std::string&` (as `SetTextureName` does), not `swooshName = x_std::string(word)`. It leaves no trace in the code but makes the life of the four color addresses shorter. Found by compiling about 45 single changes at once.
   Left for promotion: the `.rodata` split and the unused string at 0x80264CF4.
+- 2026-12-24: **complete**, `verify_unit.py --all` 19/19, main.dol SHA-1 OK. It owns `.rodata` 0x8026342C-0x80264CF4. The unused string at 0x80264CF4 stands behind that range and needs no source.
 
 ## Blockers
 

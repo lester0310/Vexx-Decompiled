@@ -1,0 +1,104 @@
+// Vexx (GJXP51) - Ribbon batches
+// Range: 0x801FA9A0 - 0x801FB080 (1760 bytes, 7 functions). Owns .rodata 0x80288A88-0x80288A9C.
+#include "game/world_effects_front.hpp"
+#include "game/platform_game_varargs.hpp"
+
+extern "C" {
+void fn_801FA9A0() {
+    WorldMatrix viewMatrix, m;
+    float out[12];
+    GetW2VMatrix__4viewFR7matrix4(ENG_GetActiveView__Fv(), viewMatrix);
+    m = viewMatrix;
+    MakeViewRotation(out, m);
+    fn_8002F03C(out, 18);
+    fn_8002F0B8(18);
+}
+
+void fn_801FAAC8(RibbonBatches* self) {
+    fn_800297F8();
+    fn_80028DE8(9, 1);
+    fn_80028DE8(11, 1);
+    fn_80028DE8(13, 1);
+    fn_80029844(7, 9, 1, 4, 0);
+    fn_80029844(7, 11, 1, 3, 0);
+    fn_80029844(7, 13, 1, 1, 6);
+    Color saved = FOG->color;
+    FOG->SetColor(Color(0, 0, 0, 0));
+    fn_8002AED4(0);
+    fn_8002EB50(1, 3, 0);
+    fn_801FA9A0();
+    fn_80011F2C(0x5333335);
+    lbl_8031ED70 = 0;
+    for (unsigned int i = 0; i < self->count; i++) {
+        fn_801FAFF0(&self->entries.At(i));
+        lbl_8031ED70 = self->entries.At(i).source;
+    }
+    FOG->SetColor(saved);
+    fn_80011F2C(0x5335335);
+    fn_8002E9CC(1, 4, 5, 0);
+}
+
+int fn_801FAC5C(RibbonBatch* self) {
+    switch (self->source->settings->kind) {
+        case 2:
+            break;
+        case 0:
+        case 1:
+        if (self->source->material == -1) {
+            x_std::string path;
+            x_std::string base(self->source->settings->texture);
+            path.format("%s%03d%s", base.Left(base.length() - 4).c_str(), self->source->frame + 1, base.Right(4).c_str());
+            int index = sym_CLoadParticle_FindTexSetNumList(self->source->owner->textures, path);
+            if (index >= 0) self->source->material = self->source->owner->textures->At(index);
+        }
+        if (self->source->material != -1) {
+            MATERIALS->ActivateMaterial(self->source->material, 0, 0, 0.0f);
+        }
+    }
+    return 1;
+}
+
+void fn_801FAE14(RibbonBatch* self) {
+    fn_8002AED4(0);
+    switch (self->source->settings->blend) {
+        case 0:
+            fn_8002E9CC(1, 4, 5, 0);
+            break;
+        case 1:
+            fn_8002E9CC(1, 4, 1, 0);
+            break;
+        case 2:
+            fn_8002E9CC(3, 4, 5, 0);
+            break;
+    }
+    fn_8002AC4C(152, 7, self->count * 2);
+    for (unsigned int i = 0; i < self->count; i++) {
+        const RibbonVertex& vertex = self->vertices[i];
+        unsigned int color0 = vertex.color0;
+        unsigned int color1 = vertex.color1;
+        WritePosition(vertex.position0.x, vertex.position0.y, vertex.position0.z);
+        WriteColor(PackColor(color0));
+        WriteTexCoord(static_cast<int>(vertex.u0 * 64.0f), static_cast<int>(vertex.v * 64.0f));
+        WritePosition(vertex.position1.x, vertex.position1.y, vertex.position1.z);
+        WriteColor(PackColor(color1));
+        WriteTexCoord(static_cast<int>(vertex.u1 * 64.0f), static_cast<int>(vertex.v * 64.0f));
+    }
+}
+
+void fn_801FAFF0(RibbonBatch* self) {
+    if (lbl_8031ED70 != self->source) {
+        fn_801FB040();
+    }
+    fn_801FB044(self);
+    lbl_8031ED70 = self->source;
+}
+
+void fn_801FB040() {
+}
+
+void fn_801FB044(RibbonBatch* self) {
+    if (fn_801FAC5C(self) != 0) {
+        fn_801FAE14(self);
+    }
+}
+}
