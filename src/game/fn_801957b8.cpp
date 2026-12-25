@@ -2,26 +2,26 @@
 // Address: 0x801957B8 - 0x80195830 (size 0x78)
 // Symbol: PutHeartInGateAdvance__13CPlayerObjectFR6CActorf (PutHeartInGateAdvance__13CPlayerObjectFR6CActorf)
 
+#include "game/player.hpp"
+
 extern "C" {
 void Release__6CActorFv(void* actor);
 
-void PutHeartInGateAdvance__13CPlayerObjectFR6CActorf(void* self) {
-    if (*(unsigned char*)((char*)self + 0x6C) == 0) {
+}
+
+void CPlayerObject::PutHeartInGateAdvance(CActor& actor, float) {
+    CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
+    if (self->m_animationHasEnded == 0) {
         return;
     }
 
     Release__6CActorFv(self);
 
-    void* physics = *(void**)((char*)self + 0x144);
+    CActorMode* physics = self->m_mode.Get();
     int hasPhys = (physics != 0);
     if (hasPhys) {
         *(int*)((char*)physics + 0x24) = 0;
     }
 
-    char* vtable = *(char**)((char*)self + 0x260);
-    short offset = *(short*)(vtable + 0x260);
-    typedef void (*Callback)(void*, int);
-    Callback cb = *(Callback*)(vtable + 0x264);
-    cb((char*)self + offset, 1);
-}
+    self->SetMode(1);
 }

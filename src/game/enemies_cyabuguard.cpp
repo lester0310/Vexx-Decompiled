@@ -48,18 +48,6 @@ struct CRenderStage {
     int unknown0[2];
     short m_frameCount;  // 8
 };
-// INFERRED: the names
-class CMaterialMesh : public CMesh {
-public:
-    virtual void unknown1();
-    virtual void unknown2();
-    virtual void unknown3();
-    virtual void unknown4();
-    virtual void unknown5();
-    virtual void unknown6();
-    virtual void unknown7();
-    virtual int MaterialIndex(int part);
-};
 extern "C" {
 extern void* _g_pMaterialManager;
 CRenderStage* GetBaseRenderStageFromMaterial__16CMaterialManagerCFii(void*, int material, int stage);
@@ -70,7 +58,7 @@ void CCreature::HandleAllResourcesLoaded(CGeometry* geometry) {
     CActor::HandleAllResourcesLoaded(geometry);
     if (ModeId() == 0)
         EnterIdleOrNextBestMode();
-    int index = static_cast<CMaterialMesh*>(Mesh())->MaterialIndex(0);
+    int index = Mesh()->fn_800FB8F4(0);
     if (index != -1)
         m_lastSkinFrame = GetBaseRenderStageFromMaterial__16CMaterialManagerCFii(_g_pMaterialManager, index, 0)->m_frameCount - 1;
     else

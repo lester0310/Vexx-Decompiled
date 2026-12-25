@@ -2,10 +2,8 @@
 // Address: 0x8019550C - 0x80195510 (size 0x4)
 // Symbol: ThrowActorSetup__13CPlayerObjectFR6CActor (ThrowActorSetup__13CPlayerObjectFR6CActor)
 
+#include "game/player.hpp"
 
-
-extern "C" {
-void ThrowActorSetup__13CPlayerObjectFR6CActor() {
+void CPlayerObject::ThrowActorSetup(CActor&) {
     // Empty retail leaf confirmed by byte comparison.
-}
 }

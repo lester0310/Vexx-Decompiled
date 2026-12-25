@@ -3,7 +3,6 @@
 
 // A mesh of kind 2. INFERRED: the name.
 struct CSkeletonMesh : CMesh {
-    void* m_methods;      // 88
     char* m_resource;     // 92: the skeleton is at 80
 };
 

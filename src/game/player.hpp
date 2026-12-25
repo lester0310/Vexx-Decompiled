@@ -237,6 +237,48 @@ struct CTwoActorGrip {
     vector3 m_rightOffset;  // 24
 };
 
+// Climbing on walls and bars with inverse kinematics for the hands
+class CPlayerClimb {
+public:
+    void Setup(CPlayerObject* player);  // INFERRED: the name
+    int ShimmyNotClimbing();
+    void GetClimbingHandPosition(ePlayerCurrentlyMovingHand);
+    int IsClimbingHandStarted(ePlayerCurrentlyMovingHand);
+    void LimitArmsForClimbRight(vector3&);
+    void LimitArmsForClimbUp(vector3&);
+    const matrix4* ClimbingArmIKResolve(const matrix4*, int, ePlayerCurrentlyMovingHand);
+    void InitializeAClimbAnimationHandPositionsSlotForIK(eMascotAIMode);
+    void ClimbGetNextHandDelta(ePlayerCurrentlyMovingHand);
+    void UpdateArmTrackingStatus();
+    void SetClimbingMode();
+    void SetMonkeyBarClimbingMode();
+    int DoClimbingLeap();
+    int CanIGrabAWall();
+    int MoveActiveClimberProbe();
+    void ConstrainArmReach(vector3&);
+    void PositionPlayerBetweenClimberProbes();
+    int CheckHandsAreNotTooFarApartReleaseIfTheyAre();
+    void Update(float);
+    void LimitArmMovement(vector3&);
+    int GetClimbHandPosSlotFromMode(eMascotAIMode);
+    void InitializeClimbAnimationHandPositionsSlotsForIK();
+    int GetRelativeHandPositionForAnim(vector3&, ePlayerCurrentlyMovingHand);
+    void MonkeyBarIdleAdvance();
+    void MonkeyBarForwardAdvance();
+
+    char unknown0[76];
+    float m_leapTimer;           // 76: ClimbLeapFallAdvance
+    int unknown80;
+    int m_isClimbing;            // 84: CommonClimbSetup, ClimbExit
+    char unknown88[9620];
+    int m_handPositionSlot;      // 9708: GetClimbHandPosSlotFromMode
+    char unknown9712[72];
+    vector3 m_leapVelocity;      // 9784: ClimbLeapFallSetup
+    unsigned int m_leapDirection; // 9796: ClimbLeapFallSetup
+    int unknown9800;
+    float unknown9804;
+    char unknown9808[16];
+};
 // The camera that follows the player
 class CJinxedCamera : public CActor {
 public:
@@ -438,7 +480,7 @@ public:
     int SurfaceIsWall(vector3) const;
     int DetermineCurrentWalkMode() const;
     int InFallingMode() const;
-    void CheckForCarriedActorDisappearing();
+    int CheckForCarriedActorDisappearing();
     int ActorProximityAllowsActivation(const CActor&) const;
     void ContactWithInhibitor(CActor*);
     void UpdateInhibitorBreakValue(float, int);
@@ -603,15 +645,15 @@ public:
     static void MonkeyBarIdleAdvance(CActor&, float);
     static void SlopeSlideSetup(CActor&);
 
-    int unknown616;
+    int m_fireCount;                         // 616: OnFireSetup
     int unknown620;
-    int unknown624;
+    float m_twitchAnimTimer;                 // 624: SetTwitchAnimTimer
     int m_flashTexture;                      // 628: Render
     int m_flashInterval;                     // 632: Render
     int m_flashOn;                           // 636: Render
     int m_flashOff;                          // 640: Render
     float unknown644;
-    void* unknown648;
+    void* m_miniGameAI;                      // 648: GetMiniGameAI
     int unknown652;
     CPlayerParameters m_parameters;          // 656
     char unknown1328[36];                    // 1328: the button handlers: a CJoystickHandler
@@ -637,7 +679,7 @@ public:
     int m_playerIndex;                       // 1468
     vector3 m_heading;                       // 1472
     vector3 unknown1484;
-    float unknown1496;
+    float m_stickAngle;                      // 1496: HandleJoystickMovementAxes
     vector3 m_climbOffsets[30];              // 1500: the hand position in each frame of the climb
     float m_climbLeans[30];                  // 1860
     int unknown1980;
@@ -645,20 +687,20 @@ public:
     int unknown1988;
     int m_recentAttacks[8];                  // 1992: CRecentPlayerAttacks
     int m_recentVictims[8];                  // 2024: CRecentVictims
-    vector3 unknown2056;
-    float unknown2068;
-    int unknown2072;
-    float unknown2076;
+    vector3 m_velocityOverride;              // 2056: SetVelocityOverride
+    float m_velocityOverrideTime;            // 2068: SetVelocityOverride
+    int m_velocityOverrideKind;              // 2072: SetVelocityOverride
+    float m_velocityOverrideDeceleration;    // 2076: SetVelocityOverride
     const char* m_entrance;                  // 2080: an x_std::string
     float unknown2084;
-    float unknown2088;
-    float unknown2092;
+    float m_drowningTimer;                   // 2088: SetDrowningTimer
+    float m_drowningRate;                    // 2092: PauseDrowningTimer: 0 or 1
     float unknown2096;
     float unknown2100;
     float unknown2104;
     int unknown2108;
-    int unknown2112;
-    float unknown2116;
+    int m_isDying;                           // 2112: DeathSetup
+    float m_timeSinceLanding;                // 2116: UpdateTimeSinceLastLanding
     float m_desiredSpeed;                    // 2120
     int unknown2124;
     int unknown2128;
@@ -672,15 +714,15 @@ public:
     float m_slowTrackingTime;                // 2184: UpdateCameraTrackingYCoordinate
     float m_trackingRate;                    // 2188: UpdateCameraTrackingYCoordinate
     int m_battleCamIsOn;                     // 2192: BattleCamOn
-    float unknown2196;
+    float m_cliffGrabDelay;                  // 2196: AttemptCliffGrab, ClimbLeap
     float unknown2200;
     vector3 unknown2204;
     float unknown2216;
     int m_powerup;                           // 2220: LoseCurrentPowerup, fPowerupMaxUnderwaterSwimForce; 0 for none
-    int unknown2224[2];
+    float unknown2224[2];
     float m_glideSpeed;                      // 2232
     float m_glidePitch;                      // 2236: CalculateGlidingMovement: in degrees
-    int unknown2240;
+    float unknown2240;
     CCollision* m_groundCollision;           // 2244
     CCollision m_ground;                     // 2248
     float m_groundFriction;                  // 2352: FrictionUnderfoot
@@ -708,32 +750,32 @@ public:
     float unknown2560;
     float unknown2564;
     vector3 unknown2568;
-    int unknown2580;
+    float unknown2580;
     vector3 unknown2584;
     vector3 unknown2596;
     int unknown2608;
     int unknown2612;
     int unknown2616;
-    int unknown2620;
+    int m_animationMode;                     // 2620: the mode whose animation plays, for PlayAnyModeAnimationFrom
     int unknown2624;
     float unknown2628;
     int unknown2632;
     int m_pendingButtonPresses[4];           // 2636: a vector of PendingButtonPress
     unsigned int m_allowedActions;           // 2652: CVexxConstraintLinkEvent
     float unknown2656;
-    int unknown2660;
+    int m_movingHand;                        // 2660: ePlayerCurrentlyMovingHand; 2 for none
     int unknown2664;
     unsigned int unknown2668;
     int unknown2672;
     int unknown2676;
     float unknown2680;
-    int unknown2684;
+    float unknown2684;
     int unknown2688[4];                      // 2688: a vector of actors
     CActor* m_pole;                          // 2704: GrabPole
     float unknown2708;
     vector3 unknown2712[3];
     float m_poleYaw;                         // 2748: ComputeRelativeToPoleYaw
-    int unknown2752;
+    CActor* m_pushedActor;                   // 2752: BeginPushing
     int m_inhibitors[5];                     // 2756: ContactWithInhibitor: a list of ActorRef
     int m_wasInhibited;                      // 2776: ManageInhibitedState
     float m_inhibitorDecayTime;              // 2780: UpdateInhibitorBreakValue
@@ -742,8 +784,8 @@ public:
     int unknown2800;
     int unknown2804;
     float unknown2808;
-    float unknown2812;
-    float unknown2816;
+    float m_airControl;                      // 2812: UpdateAirControlLockout
+    float m_airControlLockoutTime;           // 2816: LockoutAirControl
     int m_touchFrame;                        // 2820: HandleCollisionToActor
     float unknown2824;
     int unknown2828;
@@ -767,28 +809,31 @@ public:
     CSwing m_swings[5];                      // 3148
     float m_swingTime;                       // 3228
     float unknown3232;
-    float unknown3236;
-    int unknown3240;
-    int unknown3244;
+    float m_swimForce;                       // 3236: UpdateSwimForce
+    float m_swimBobAngle;                    // 3240: AdvanceSwimBob
+    int m_isDead;                            // 3244: HandleDeath
     int unknown3248;
     float m_grabDelay;                       // 3252
     CCollision m_wall;                       // 3256
     int unknown3360;
     float unknown3364;
     float unknown3368;
-    int unknown3372;
+    int m_isCarrying;                        // 3372: LiftActor, DropCarriedActor
     CActor* m_carried;                       // 3376: LiftActor, ThrowCarriedActor
     int m_carryPoint;                        // 3380: LiftActor
-    int unknown3384[8];
+    vector3 m_liftPosition;                  // 3384: LiftActorAdvance
+    vector3 unknown3396;
+    float m_liftYaw;                         // 3408: LiftActor
+    float m_firstPersonYaw;                  // 3412: FirstPersonSetup
     float m_lookYaw;                         // 3416: first person view
     float m_lookPitch;                       // 3420: first person view
     vector3 m_lookTarget;                    // 3424: UpdateFPCameraPosition
     vector3 m_lookPosition;                  // 3436: UpdateFPCameraPosition
-    int unknown3448;
+    int m_bodyIsTurning;                     // 3448: TurnBodyInFirstPersonMode
     float unknown3452;
     int m_firstPersonIsOff;                  // 3456: FirstPersonOff
     int unknown3460[2];
-    float unknown3468;
+    float m_crushTimer;                      // 3468: StartCrushResponse
     ActorRef unknown3472;
     float unknown3484;
     char m_gauntlets[128];                   // 3488: CVexxFireBallMode
@@ -797,7 +842,7 @@ public:
     CBoneOverride m_bones[4];                // 3644: InitializeBoneOverrides
     int unknown3788[11];
     CInterestManager m_interests;            // 3832
-    char m_climb[9824];                      // 3944: CPlayerClimb
+    CPlayerClimb m_climb;                    // 3944
     CCollision unknown13768;
     char unknown13872[432];
     vector3 unknown14304;
@@ -812,7 +857,7 @@ public:
     int unknown14404;
     int unknown14408;
     int unknown14412;
-    int unknown14416[2];
+    float unknown14416[2];
     vector3 unknown14424;
     float unknown14436;
     float unknown14440;

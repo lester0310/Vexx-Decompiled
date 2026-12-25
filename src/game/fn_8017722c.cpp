@@ -1,16 +1,6 @@
-struct Vec3 {
-    float x, y, z;
-    inline void Zero(float f) {
-        z = f;
-        y = f;
-        x = f;
-    }
-    inline void Set(float _x, float _y, float _z) {
-        x = _x;
-        z = _z;
-        y = _y;
-    }
-};
+
+
+#include "game/player.hpp"
 
 extern "C" {
 extern const float lbl_8027A518;
@@ -18,53 +8,59 @@ extern const float lbl_8027A51C;
 
 float x_sqrt__Ff(float x);
 float x_atan2__Fff(float x, float z);
-void* GetJinxedCamera__13CPlayerObjectFv(void* self);
 float InputRotationAdjust__18CThirdPersonCameraCFv(void* target);
 float x_ModAngle2__Ff(float angle);
 void x_sincos__FfRfRf(float angle, float& s, float& c);
 
-void HandleJoystickMovementAxes__13CPlayerObjectFff(char* self) {
+static inline void Zero(vector3& v, float f) {
+    v.z = f;
+    v.y = f;
+    v.x = f;
+}
+
+}
+
+void CPlayerObject::HandleJoystickMovementAxes(float, float) {
     float zero = lbl_8027A51C;
-    Vec3 v;
+    vector3 v;
     struct { float s, c; int pad[4]; } sc;
-    float inZ0 = *(float*)(self + 0x5A8);
-    v.Set(*(float*)(self + 0x5A4), zero, inZ0);
+    float inZ0 = m_stickY;
+    v.Set(m_stickX, zero, inZ0);
     const float& minLen = lbl_8027A518;
     float len = x_sqrt__Ff(v.x * v.x + zero + inZ0 * inZ0);
     if (len < minLen) {
-        *(float*)(self + 0x5A4) = zero;
-        *(float*)(self + 0x5A8) = zero;
-        ((Vec3*)(self + 0x5C0))->Zero(zero);
-        *(float*)(self + 0x5D8) = zero;
+        m_stickX = zero;
+        m_stickY = zero;
+        Zero(*(&m_heading), zero);
+        m_stickAngle = zero;
         return;
     }
 
-    Vec3* dir = (Vec3*)(self + 0x5C0);
-    float inX = *(float*)(self + 0x5A4);
-    float inZ = -*(float*)(self + 0x5A8);
-    *(float*)(self + 0x5C4) = zero;
-    *(float*)(self + 0x5C8) = inZ;
+    vector3* dir = &m_heading;
+    float inX = m_stickX;
+    float inZ = -m_stickY;
+    m_heading.y = zero;
+    m_heading.z = inZ;
     dir->x = inX;
-    *(float*)(self + 0x5D8) = -x_atan2__Fff(inX, dir->z);
+    m_stickAngle = -x_atan2__Fff(inX, dir->z);
 
-    if (GetJinxedCamera__13CPlayerObjectFv(self) != 0) {
-        *(float*)(self + 0x5D8) += InputRotationAdjust__18CThirdPersonCameraCFv(GetJinxedCamera__13CPlayerObjectFv(self));
+    if (GetJinxedCamera() != 0) {
+        m_stickAngle += InputRotationAdjust__18CThirdPersonCameraCFv(GetJinxedCamera());
     }
-    *(float*)(self + 0x5D8) = x_ModAngle2__Ff(*(float*)(self + 0x5D8));
+    m_stickAngle = x_ModAngle2__Ff(m_stickAngle);
 
     dir->x = zero;
     dir->y = zero;
     dir->z = -len;
 
-    if (*(int*)(self + 0xE20) != 0) {
-        *(float*)(self + 0x5D8) = -*(float*)(self + 0x5D8);
+    if (unknown3616 != 0) {
+        m_stickAngle = -m_stickAngle;
     }
 
-    x_sincos__FfRfRf(*(float*)(self + 0x5D8), sc.s, sc.c);
+    x_sincos__FfRfRf(m_stickAngle, sc.s, sc.c);
 
     float oldX = dir->x;
     float oldZ = dir->z;
     dir->x = sc.c * oldX + sc.s * oldZ;
     dir->z = sc.c * oldZ - sc.s * oldX;
-}
 }

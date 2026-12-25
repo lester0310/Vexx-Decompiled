@@ -1,4 +1,4 @@
-// 0x80180660->AttemptToHandleActionButtonPress(): what the action button does in each state of the player.
+// AttemptToHandleActionButtonPress__13CPlayerObjectFv (0x80180660): what the action button does in each state of the player.
 // PS2 name suggestion (high): CPlayerObject::AttemptToHandleActionButtonPress. The unit name is historical.
 
 #include "game/player.hpp"

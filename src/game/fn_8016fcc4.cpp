@@ -124,9 +124,9 @@ void CPlayerObject::UnderwaterSwimAdvance(CActor& actor, float dt) {
     ApplyTurn(self, 0.0f);
     self->Bank(self->m_parameters.fUnderwaterTurnMaxBank, 0.03f, dt);
     self->UpdateSwimForce();
-    if (self->unknown3236 != 0.0f) {
+    if (self->m_swimForce != 0.0f) {
         CBasicPhysics* physics = self->m_physics;
-        AddForce(physics, self->ForwardInWorld() * self->unknown3236);
+        AddForce(physics, self->ForwardInWorld() * self->m_swimForce);
     } else {
         int mode = self->m_powerup == 3 ? 219 : 65;
         self->SetMode(mode);

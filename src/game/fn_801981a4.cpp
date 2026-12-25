@@ -1,8 +1,12 @@
 // Vexx (GJXP51)
+
+#include "game/player.hpp"
+
 extern "C" {
 float x_frand__Fff(float a, float b);
 
-void SetTwitchAnimTimer__13CPlayerObjectFv(char* self) {
-    *(float*)(self + 0x270) = x_frand__Fff(*(float*)(self + 0x4FC), *(float*)(self + 0x500));
 }
+
+void CPlayerObject::SetTwitchAnimTimer() {
+    m_twitchAnimTimer = x_frand__Fff(m_parameters.fMinTimeBetweenIdleTwitches, m_parameters.fMaxTimeBetweenIdleTwitches);
 }

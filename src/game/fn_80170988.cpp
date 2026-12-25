@@ -56,7 +56,7 @@ void CPlayerObject::PoleDownAdvance(CActor& actor, float elapsed) {
         self->m_poleYaw = self->ComputeRelativeToPoleYaw(self->m_pole);
     }
     if (self->m_stickY > 0.3f) {
-        vector3 oldGrip = self->unknown2712[self->unknown2660];
+        vector3 oldGrip = self->unknown2712[self->m_movingHand];
         vector3 oldPosition = PositionOf(self);
         self->MoveActiveHandPoleClimbing(elapsed);
         vector3 move = self->PositionBetweenHandsOnPole();
@@ -65,7 +65,7 @@ void CPlayerObject::PoleDownAdvance(CActor& actor, float elapsed) {
             if (self->m_pole == 0) {
                 return;
             }
-            self->unknown2712[self->unknown2660] = oldGrip;
+            self->unknown2712[self->m_movingHand] = oldGrip;
             self->SetPosition(oldPosition);
         }
         if (self->m_groundHits) {
@@ -78,7 +78,7 @@ void CPlayerObject::PoleDownAdvance(CActor& actor, float elapsed) {
         } else if (startY == PositionOf(self).y) {
             self->SetMode(30);
         }
-    } else if (self->unknown2660 == 0) {
+    } else if (self->m_movingHand == 0) {
         self->SetMode(77);
     } else {
         self->SetMode(78);

@@ -31,7 +31,7 @@ void CPlayerObject::GrabPole(CActor* pole) {
     if (PositionOf(this).y >= PoleTopExtent(pole) - 0.25f) {
         SetMode(80);
         PlayAnyModeAnimationFrom__6CActorFi(this, 174);
-        unknown2620 = 174;
+        m_animationMode = 174;
         return;
     }
     vector3 position = PositionOf(this);

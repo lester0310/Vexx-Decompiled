@@ -1,4 +1,7 @@
 // 0x8018409C: Drop carried object gently in place
+
+#include "game/player.hpp"
+
 struct ActorIterator
 {
     const void *node;
@@ -12,10 +15,11 @@ ActorIterator safe_end(void *list);
 void *safe_actor(const ActorIterator *it);
 int safe_contains(void *region, const void *point);
 
-int PointIsWithinSameFluidRegionAsPlayer__13CPlayerObjectCFRC7vector3(char *self, void *arg)
-{
+}
+
+int CPlayerObject::PointIsWithinSameFluidRegionAsPlayer(const vector3& arg) const {
     int found = 0;
-    void *listBase = *(void **)(self + 0x208);
+    CActorAssociates* listBase = m_associates.Get();
     char *list = 0;
     if (listBase != 0)
         list = (char *)listBase + 0x3C;
@@ -34,12 +38,11 @@ int PointIsWithinSameFluidRegionAsPlayer__13CPlayerObjectCFRC7vector3(char *self
                     v = *(float *)((char *)info + 0x18);
                 else
                     v = lbl_8027C1B0;
-                if (v > lbl_8027C1B0 && safe_contains(actor, arg) != 0)
+                if (v > lbl_8027C1B0 && safe_contains(actor, &arg) != 0)
                     found = 1;
             }
             it.node = *(const void **)it.node;
         }
     }
     return found;
-}
 }

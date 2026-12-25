@@ -2,16 +2,13 @@
 // Address: 0x80197860 - 0x8019787C (size 0x1C)
 // Symbol: SetSuggestedDeathMode__13CPlayerObjectF13eMascotAIMode (SetSuggestedDeathMode__13CPlayerObjectF13eMascotAIMode)
 
+#include "game/player.hpp"
 
-
-extern "C" {
-void SetSuggestedDeathMode__13CPlayerObjectF13eMascotAIMode(void* object, unsigned int value) {
-    char* bytes = (char*)object;
+void CPlayerObject::SetSuggestedDeathMode(eMascotAIMode value) {
 
     if (value != 0) {
-        *(unsigned int*)(bytes + 0x83C) = value;
+        unknown2108 = value;
     } else {
-        *(unsigned int*)(bytes + 0x83C) = 0x6C;
+        unknown2108 = 0x6C;
     }
-}
 }

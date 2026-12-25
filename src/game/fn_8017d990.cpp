@@ -1,21 +1,22 @@
 
+
+#include "game/player.hpp"
+
 extern "C" {
 extern const float lbl_8027A70C;
-int PlayerFacingWall__13CPlayerObjectCFRC7vector3RCf(char *, char *, float *);
-int ShouldBeginPushing__13CPlayerObjectCFRC10CCollisionRC6CActor(char *self, char *arg1, char *arg2)
-{
-  char *p31 = self;
-  char *p30 = arg2;
+}
+
+int CPlayerObject::ShouldBeginPushing(const CCollision& arg1, const CActor& arg2) const {
   int new_var;
-  float f = (*((float *) (p31 + 1088))) * lbl_8027A70C;
+  float f = (*(&m_parameters.fWallFacingAngle)) * lbl_8027A70C;
   float f_buf = f;
   int r28 = 0;
   int r29 = 0;
-  int c = PlayerFacingWall__13CPlayerObjectCFRC7vector3RCf(p31, arg1 + 36, &f_buf);
+  int c = PlayerFacingWall(arg1.m_normal, f_buf);
   char *pCopy = (char *) c;
   if (c != 0)
   {
-    char *r9 = *((char **) (p31 + 324));
+    char *r9 = *((char **) (&m_mode));
     int isNull = r9 == 0;
     pCopy = r9;
     int r10 = 0;
@@ -35,11 +36,11 @@ int ShouldBeginPushing__13CPlayerObjectCFRC10CCollisionRC6CActor(char *self, cha
       new_var = 4;
       if (r0 != 25)
       {
-        int r0_flags = *((int *) (p30 + 56));
+        int r0_flags = *((int*)&arg2.unknown56);
         int r9_flag = (r0_flags & new_var) != 0;
         if (r9_flag != 0)
         {
-          int r9_zero = (*((int *) (p31 + 648))) != 0;
+          int r9_zero = (*((int*)&m_miniGameAI)) != 0;
           if (r9_zero == 0)
           {
             r29 = 1;
@@ -53,6 +54,4 @@ int ShouldBeginPushing__13CPlayerObjectCFRC10CCollisionRC6CActor(char *self, cha
     r28 = 1;
   }
   return r28;
-}
-
 }

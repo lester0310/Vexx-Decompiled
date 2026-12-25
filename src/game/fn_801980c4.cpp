@@ -1,33 +1,28 @@
-struct Vec3 {
-    float x, y, z;
-    inline float LengthSquared() const {
-        return x * x + y * y + z * z;
-    }
-};
+
+
+#include "game/player.hpp"
 
 extern "C" {
 extern float lbl_8027CF18;        // non-const -> emits second lfs f0 at 0x44
 extern const float lbl_8027CF1C;
 extern const float lbl_8027CF20;
 extern const float lbl_8031E400;
-extern const Vec3 m_ZeroVector__6CActor;
 
-float RunningUphill__13CPlayerObjectCFv(const void* player)
-{
-    const char* p = (const char*)player;
+}
+
+float CPlayerObject::RunningUphill() const {
     float ret = lbl_8027CF18;
-    const char* phys = *(const char* const*)(p + 0x114);
-    Vec3 vel = phys ? *(const Vec3*)(phys + 0x1C) : m_ZeroVector__6CActor;
+    const char* phys = *(const char* const*)(&m_physics);
+    vector3 vel = phys ? *(const vector3*)(phys + 0x1C) : CActor::m_ZeroVector;
     vel.y = lbl_8027CF18;
 
-    if (*(const int*)(p + 0x84C) != 0 && vel.LengthSquared() > lbl_8027CF1C)
+    if (unknown2124 != 0 && vel.LengthSquared() > lbl_8027CF1C)
     {
-        float val = *(const float*)(p + 0x938);
+        float val = m_moveDirection.y;
         if (val > lbl_8027CF20)
         {
             ret = val / lbl_8031E400;
         }
     }
     return ret;
-}
 }

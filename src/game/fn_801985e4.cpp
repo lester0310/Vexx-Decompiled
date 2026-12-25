@@ -2,16 +2,18 @@
 // Address: 0x801985E4 - 0x8019863C (size 0x58)
 // Symbol: PointIsInFluidRegion__13CPlayerObjectCFRC7vector3 (PointIsInFluidRegion__13CPlayerObjectCFRC7vector3)
 
+#include "game/player.hpp"
+
 extern "C" {
-int PointIsWithinSameFluidRegionAsPlayer__13CPlayerObjectCFRC7vector3(void* self, const void* pos);
 void* FluidRegionContaining__6CLevelCFRC7vector3(void* level, const void* pos);
 
-int PointIsInFluidRegion__13CPlayerObjectCFRC7vector3(void* self, const void* pos) {
-    int state = PointIsWithinSameFluidRegionAsPlayer__13CPlayerObjectCFRC7vector3(self, pos);
+}
+
+int CPlayerObject::PointIsInFluidRegion(const vector3& pos) const {
+    int state = PointIsWithinSameFluidRegionAsPlayer(pos);
     int result = 0;
-    if (state || FluidRegionContaining__6CLevelCFRC7vector3(*(void**)((char*)self + 0x58), pos)) {
+    if (state || FluidRegionContaining__6CLevelCFRC7vector3(m_level, &pos)) {
         result = 1;
     }
     return result;
-}
 }

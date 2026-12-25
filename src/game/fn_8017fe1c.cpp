@@ -1,4 +1,7 @@
 
+
+#include "game/player.hpp"
+
 struct VecEntry {
     int id;
     float timer;
@@ -20,12 +23,13 @@ struct Vec8 {
 extern "C" {
 extern float lbl_802A7A18;
 void fn_802519C4(Vec8* vec, VecEntry* it);
-int AttemptToHandleButtonPress__13CPlayerObjectFi(void* self, int id);
 
-void UpdatePendingButtonPresses__13CPlayerObjectFf(char* self, float dt) {
+}
+
+void CPlayerObject::UpdatePendingButtonPresses(float dt) {
     unsigned int i = 0;
-    while (i < ((Vec8*)(self + 0xA4C))->Size()) {
-        Vec8* vec = (Vec8*)(self + 0xA4C);
+    while (i < ((Vec8*)(m_pendingButtonPresses))->Size()) {
+        Vec8* vec = (Vec8*)(m_pendingButtonPresses);
         (*vec)[i].timer += dt;
         if ((*vec)[i].timer >= lbl_802A7A18) {
             fn_802519C4(vec, &(*vec)[i]);
@@ -34,12 +38,14 @@ void UpdatePendingButtonPresses__13CPlayerObjectFf(char* self, float dt) {
         }
     }
 
-    Vec8* vec2 = (Vec8*)(self + 0xA4C);
+    Vec8* vec2 = (Vec8*)(m_pendingButtonPresses);
     if (vec2->Size() != 0) {
-        if (AttemptToHandleButtonPress__13CPlayerObjectFi(self, vec2->begin[0].id) != 0) {
+        if (AttemptToHandleButtonPress(vec2->begin[0].id) != 0) {
             fn_802519C4(vec2, vec2->begin);
         }
     }
 }
+
+extern "C" {
 
 }

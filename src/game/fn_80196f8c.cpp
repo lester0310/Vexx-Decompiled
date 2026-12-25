@@ -2,10 +2,14 @@
 // Address: 0x80196F8C - 0x80197030 (size 0xA4)
 // Symbol: SetStepping__13CPlayerObjectFiff (SetStepping__13CPlayerObjectFiff)
 
+#include "game/player.hpp"
+
 extern "C" {
 void UseStep__6CActorFi(void *self, int flag);
 
-void *SetStepping__13CPlayerObjectFiff(void *self, int enabled, float first, float second) {
+}
+
+void * CPlayerObject::SetStepping(int enabled, float first, float second) {
     // Unused 16-byte local: forces the retail 0x30 frame (stfd f30/f31 + stmw r30).
     float stack_pad[4];
 
@@ -23,10 +27,10 @@ void *SetStepping__13CPlayerObjectFiff(void *self, int enabled, float first, flo
 
     // The enabled flag is passed through in r4; cse folds both argument copies,
     // which lets the scheduler emit `mr r30,r4` before `mr r31,r3`.
-    UseStep__6CActorFi(self, enabled);
+    UseStep__6CActorFi(this, enabled);
 
     if (enabled != 0) {
-        container = *(void **)((char *)self + 0x20C);
+        container = m_specialties.Get();
         if (container != 0) {
             tmp = *(void **)((char *)container + 8);
             v1 = tmp;
@@ -35,7 +39,7 @@ void *SetStepping__13CPlayerObjectFiff(void *self, int enabled, float first, flo
         }
         *(float *)((char *)v1 + 0x8) = first;
 
-        container = *(void **)((char *)self + 0x20C);
+        container = m_specialties.Get();
         if (container != 0) {
             tmp = *(void **)((char *)container + 8);
             v2 = tmp;
@@ -46,7 +50,7 @@ void *SetStepping__13CPlayerObjectFiff(void *self, int enabled, float first, flo
 
         // Separate container pseudo for the last diamond: it coalesces with v3
         // into r3, while the first two diamonds stay in r9.
-        container3 = *(void **)((char *)self + 0x20C);
+        container3 = m_specialties.Get();
         if (container3 != 0) {
             tmp = *(void **)((char *)container3 + 8);
             v3 = tmp;
@@ -56,5 +60,4 @@ void *SetStepping__13CPlayerObjectFiff(void *self, int enabled, float first, flo
         *(float *)((char *)v3 + 0x10) = first;
         return v3;
     }
-}
 }

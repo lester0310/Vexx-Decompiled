@@ -1,4 +1,7 @@
 // 0x80183AE4: choose a carry/attachment animation id from the last history result
+
+#include "game/player.hpp"
+
 extern "C" {
 extern const float lbl_8027C19C;
 extern const float lbl_8027C1A0;
@@ -10,13 +13,13 @@ void* FindHistoryItem(void* histories, const char* name, unsigned short id)
     __asm__("FindHistoryItem__10CHistoriesCFPCcUs");
 int HistoryItemValue__5CGameFUi(void* game, void* item);
 
-int GetRandomIdleTwitchAnimMode__13CPlayerObjectFv(void* selfv)
-{
-    char* self = static_cast<char*>(selfv);
+}
+
+int CPlayerObject::GetRandomIdleTwitchAnimMode() {
     int result = 0xB1;
     int selected = 0;
 
-    if (x_frand(lbl_8027C19C, lbl_8027C1A0) < *(float*)(self + 0x504))
+    if (x_frand(lbl_8027C19C, lbl_8027C1A0) < m_parameters.fWorldSpecificTwitchPercentChance)
         selected = 1;
 
     if (selected != 0) {
@@ -35,5 +38,4 @@ int GetRandomIdleTwitchAnimMode__13CPlayerObjectFv(void* selfv)
     }
 
     return result;
-}
 }

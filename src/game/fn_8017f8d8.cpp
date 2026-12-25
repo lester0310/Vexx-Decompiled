@@ -1,3 +1,5 @@
+#include "game/player.hpp"
+
 struct ModeEntry {
     int id;
     int pad[3];
@@ -18,35 +20,37 @@ static inline ModeEntry* FindModeEntry(int id) {
     return 0;
 }
 
-float CurrentRateOfDeceleration__13CPlayerObjectCFv(char* self) {
-    int* pMode = *(int**)(self + 0x144);
-    int curId = pMode ? *pMode : 0;
+}
+
+float CPlayerObject::CurrentRateOfDeceleration() const {
+    CActorMode* pMode = m_mode.Get();
+    int curId = pMode ? pMode->m_current : 0;
     float speed = *FindModeEntry(curId)->pSpeed;
 
-    pMode = *(int**)(self + 0x144);
+    pMode = m_mode.Get();
     int isNull = (pMode == 0);
     int m = 0;
     if (!isNull)
-        m = *pMode;
+        m = pMode->m_current;
 
     switch (m) {
     case 47:
     case 48:
     case 49:
-        speed = *(float*)(self + 0x3FC);
+        speed = m_parameters.fClimbLeapLeftRightInitialXVelocity;
         break;
     case 33:
     case 34:
     case 35:
-        speed = *(float*)(self + 0x4B4);
+        speed = m_parameters.fGlidingMaximumForwardSpeed;
         break;
     case 30:
-        if (*(int*)(self + 0x8AC) == 2) {
-            speed = *(float*)(self + 0x49C);
+        if (m_powerup == 2) {
+            speed = m_parameters.fStoneMaxHVelocity;
         } else {
             int prevId = 0;
             if (!isNull)
-                prevId = pMode[1];
+                prevId = pMode->m_previous;
             speed = *FindModeEntry(prevId)->pSpeed;
         }
         break;
@@ -56,14 +60,13 @@ float CurrentRateOfDeceleration__13CPlayerObjectCFv(char* self) {
     case 4:
     case 5:
     case 36:
-        if (*(int*)(self + 0x8AC) == 2) {
-            speed = *(float*)(self + 0x49C);
+        if (m_powerup == 2) {
+            speed = m_parameters.fStoneMaxHVelocity;
         }
         if (VexxPowerIsOn__11CJinxedGameCFv(_g_JinxedGame) != 0) {
-            speed *= *(float*)(self + 0x4C8);
+            speed *= m_parameters.unknown1224;
         }
         break;
     }
     return speed;
-}
 }

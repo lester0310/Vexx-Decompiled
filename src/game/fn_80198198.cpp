@@ -2,10 +2,8 @@
 // Address: 0x80198198 - 0x801981A4 (size 0xC)
 // Symbol: TwitchIdleAnimsOff__13CPlayerObjectFv (TwitchIdleAnimsOff__13CPlayerObjectFv)
 
+#include "game/player.hpp"
 
-
-extern "C" {
-void TwitchIdleAnimsOff__13CPlayerObjectFv(void *object) {
-    *(unsigned int *)((char *)object + 0x26C) = 0;
-}
+void CPlayerObject::TwitchIdleAnimsOff() {
+    unknown620 = 0;
 }

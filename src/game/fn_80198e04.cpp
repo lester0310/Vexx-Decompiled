@@ -1,16 +1,16 @@
 // Vexx (GJXP51)
-struct Vec3 {
-    int x, y, z;
-};
+
+#include "game/player.hpp"
 
 extern "C" {
-extern Vec3 lbl_8031E410;
+extern vector3 lbl_8031E410;
 extern const float lbl_8027CF80;
 
-void ClimbDownExit__13CPlayerObjectFR6CActor(void* object) {
-    char* bytes = (char*)object;
-    *(int*)(bytes + 0xFBC) = 0;
-    *(Vec3*)(bytes + 0x37E0) = lbl_8031E410;
-    *(float*)(bytes + 0x894) = lbl_8027CF80;
 }
+
+void CPlayerObject::ClimbDownExit(CActor& actor) {
+    CPlayerObject* object = static_cast<CPlayerObject*>(&actor);
+    object->m_climb.m_isClimbing = 0;
+    object->unknown14304 = lbl_8031E410;
+    object->m_cliffGrabDelay = lbl_8027CF80;
 }

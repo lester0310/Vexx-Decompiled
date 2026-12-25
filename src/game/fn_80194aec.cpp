@@ -2,10 +2,8 @@
 // Address: 0x80194AEC - 0x80194AF0 (size 0x4)
 // Symbol: PoleClimbExit__13CPlayerObjectFR6CActor (PoleClimbExit__13CPlayerObjectFR6CActor)
 
+#include "game/player.hpp"
 
-
-extern "C" {
-void PoleClimbExit__13CPlayerObjectFR6CActor() {
+void CPlayerObject::PoleClimbExit(CActor&) {
     // Empty retail leaf confirmed by byte comparison.
-}
 }

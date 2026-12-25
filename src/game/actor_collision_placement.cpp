@@ -9,16 +9,6 @@ struct MaterialChange {
     float m_value;
     MaterialChange();
 };
-// The part of the method table of CMesh that this file needs
-struct MeshMethod {
-    short m_adjustment, m_index;
-    int (*m_function)(void*, const char*);
-};
-struct MeshWithMethods : CMesh {
-    char* m_methods;  // 88
-    MeshMethod* MaterialIndex() const { return reinterpret_cast<MeshMethod*>(m_methods + 96); }
-};
-
 extern const float lbl_80267CAC, lbl_80267CB0, lbl_80267CB8;
 inline MaterialChange::MaterialChange() : m_material(0), m_value(lbl_80267CB0) {}
 
@@ -89,9 +79,9 @@ float CActor::AnimationMultiplier() const {
 }
 
 int CActor::MaterialIndex(const char* name) const {
-    MeshWithMethods* mesh = static_cast<MeshWithMethods*>(m_geometry ? m_geometry->m_mesh : 0);
+    CMesh* mesh = m_geometry ? m_geometry->m_mesh : 0;
     if (!mesh) return -1;
-    return mesh->MaterialIndex()->m_function(reinterpret_cast<char*>(mesh) + mesh->MaterialIndex()->m_adjustment, name);
+    return mesh->GetLocalMaterialIndexByName(name);
 }
 
 void CActor::SetMaterialVisibility(int material, float visibility) {

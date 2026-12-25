@@ -2,16 +2,15 @@
 // Address: 0x80198EE8
 // Symbol: ClimbLeapCatchExit__13CPlayerObjectFR6CActor
 
-struct Vec3 {
-    int x, y, z;
-};
+#include "game/player.hpp"
 
 extern "C" {
-extern Vec3 lbl_8031E410;
+extern vector3 lbl_8031E410;
 
-void ClimbLeapCatchExit__13CPlayerObjectFR6CActor(void* object) {
-    char* bytes = (char*)object;
-    *(int*)(bytes + 0xFBC) = 0;
-    *(Vec3*)(bytes + 0x37E0) = lbl_8031E410;
 }
+
+void CPlayerObject::ClimbLeapCatchExit(CActor& actor) {
+    CPlayerObject* object = static_cast<CPlayerObject*>(&actor);
+    object->m_climb.m_isClimbing = 0;
+    object->unknown14304 = lbl_8031E410;
 }

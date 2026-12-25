@@ -1,43 +1,16 @@
 // Water actor, 0x800EF35C - 0x800EF804.
 #include "game/actor.hpp"
 
-struct Matrix4;
-struct AnimationData { int id, first, last; float speed; int mode; float blend; int flags; };
-struct Geometry;
-// The method table of CMesh, as far as this file needs it
-struct MeshMethods {
-    char field0[88];
-    virtual void destroy();
-    virtual void update(float seconds, float* from, float* to);
-    virtual void render(const Matrix4& matrix, float alpha);
-#define UNUSED4(n) virtual void n##0(); virtual void n##1(); virtual void n##2(); virtual void n##3();
-    virtual void a0(); virtual void a1(); virtual void a2();
-    virtual int materialIndex(int part);
-    UNUSED4(b) UNUSED4(c)
-    virtual void setAnimation(const AnimationData& data);
-    virtual void d1(); virtual void d2(); virtual void d3();
-    UNUSED4(e)
-    virtual void f0(); virtual void f1();
-    virtual void loadAnimations(const void* streams);
-    virtual void f3();
-    virtual void hotPoint(int index, Matrix4& result) const;
-    virtual void collisionHotPoint(int index, Matrix4& result) const;
-    virtual void bindMatrix(int index, Matrix4& result) const;
-    virtual void boneMatrixAtTime(Matrix4& result, int bone, float time, int flags) const;
-    UNUSED4(g) UNUSED4(h)
-    virtual void g8();
-    virtual void initializeOverrideTable() const;
-    virtual void initializeOverride(int bone, void* callback, const Matrix4& matrix, void* context, int flags) const;
-    virtual void deactivateOverride(int bone) const;
-    virtual void activateOverride(int bone) const;
-    virtual int isOverrideActive(int bone) const;
-    virtual void forceMaterial(int material);
-    virtual int material();
+// The method table goes on after the one of CMesh (0x802D1D80).
+class CWaterMesh : public CMesh {
+public:
+    virtual void Slot48();
+    virtual void SetProperties(const CActor* actor, int columns, int rows);  // 49
+    virtual void fn_8020E6BC(int material);                                  // 50
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void fn_8020E788(const vector3& point, float strength);          // 53: starts a wave
 };
-// Slots 49 and 50 of the method table of the water mesh. INFERRED: the names.
-#define UNUSED16(a) UNUSED4(a##w) UNUSED4(a##x) UNUSED4(a##y) UNUSED4(a##z)
-struct WaterMesh { char field0[88]; UNUSED16(a) UNUSED16(b) UNUSED16(c) virtual void create(CActor* owner, int columns, int rows); virtual void setMaterial(int material);
-    virtual void c1(); virtual void c2(); virtual void disturb(const vector3& point, float strength); };
 struct CProperty { const char* name; int type; int offset; const float* scale; };
 class CTextFileParser {
 public:
@@ -93,10 +66,10 @@ void CWaterActor::Setup() {
     if (Mesh()) {
         CMesh* water = CMeshLoader::CreateWater();
         if (water) {
-            if (m_scale.z > m_scale.x) ((WaterMesh*)water)->create(this, (int)(m_tesselation * m_scale.x / m_scale.z + 0.5f), m_tesselation);
-            else ((WaterMesh*)water)->create(this, m_tesselation, (int)(m_tesselation * m_scale.z / m_scale.x + 0.5f));
+            if (m_scale.z > m_scale.x) ((CWaterMesh*)water)->SetProperties(this, (int)(m_tesselation * m_scale.x / m_scale.z + 0.5f), m_tesselation);
+            else ((CWaterMesh*)water)->SetProperties(this, m_tesselation, (int)(m_tesselation * m_scale.z / m_scale.x + 0.5f));
             m_originalMesh = Mesh();
-            ((WaterMesh*)water)->setMaterial(((MeshMethods*)m_originalMesh)->materialIndex(0));
+            ((CWaterMesh*)water)->fn_8020E6BC(m_originalMesh->fn_800FB8EC(0));
             m_geometry->ReplaceMesh(water);
         }
         SetCollides(0);
@@ -135,7 +108,7 @@ int CWaterActor::HandleCollisionFromActor(CActor&, const CCollision& collision) 
         const float* matrix = WorldToObjectOf(this).M[0];
         const vector3* from = &collision.m_touchPoint;
         transform(matrix, from, &point, 1);
-        ((WaterMesh*)mesh)->disturb(point, m_perturbation);
+        ((CWaterMesh*)mesh)->fn_8020E788(point, m_perturbation);
     }
     return 0;
 }

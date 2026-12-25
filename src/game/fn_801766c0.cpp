@@ -67,8 +67,8 @@ public:
 };
 
 static inline void RestartTouches(CPlayerObject* player) {
-    player->unknown2816 = 0.0f;
-    player->unknown2812 = 1.0f;
+    player->m_airControlLockoutTime = 0.0f;
+    player->m_airControl = 1.0f;
     player->m_touchFrame = player->m_level->m_frame;
 }
 
