@@ -73,7 +73,9 @@ public:
 
 class CCollisionPart {
 public:
-    char unknown0[32];
+    int unknown0;
+    vector3 m_center;         // 4: of a sphere
+    char unknown16[16];
     unsigned char m_kind;     // 32: 4 for a part that comes from the geometry
     char unknown33[15];
     unsigned char m_isActive; // 48

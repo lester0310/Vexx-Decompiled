@@ -1,11 +1,15 @@
 // Vexx (GJXP51)
+
+#include "game/player.hpp"
+
 extern "C" {
 int FollowBehavior__13CJinxedCameraCFv(void*);
 
-void* GetMiniGameAI__13CPlayerObjectCFv(char* self) {
-    if (FollowBehavior__13CJinxedCameraCFv(*(void**)(self + 0x58)) & 0x10) {
-        return *(void**)(self + 0x288);
+}
+
+CActor* CPlayerObject::GetMiniGameAI() const {
+    if (FollowBehavior__13CJinxedCameraCFv(m_level) & 0x10) {
+        return static_cast<CActor*>(m_miniGameAI);
     }
     return 0;
-}
 }

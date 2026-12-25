@@ -1,51 +1,47 @@
-struct Vector3 {
-    float x, y, z;
-};
+
+
+#include "game/player.hpp"
 
 extern "C" {
-extern Vector3 m_ZeroVector__6CActor;
-void PlayAnyModeAnimationFrom__6CActorFi(void*, int);
-int ShouldBeginGliding__13CPlayerObjectFv(void*);
-void fn_801979FC(void*);
-void CalculateAirborneMovement__13CPlayerObjectFfi(void*, int, float);
-void EnterWater__13CPlayerObjectFv(void*);
+void fn_801979FC(CPlayerObject*);
 
-void FallAdvance__13CPlayerObjectFR6CActorf(void* self, float f1) {
-    char* p = (char*)self;
-    float f13 = *(float*)(p + 644);
-    float f0 = *(float*)(p + 788);
+}
+
+void CPlayerObject::FallAdvance(CActor& actor, float f1) {
+    CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
+    float f13 = self->unknown644;
+    float f0 = self->m_parameters.fTimeBeforePanicBegin;
 
     if (f13 >= f0) {
-        Vector3* v = *(Vector3**)(p + 276);
-        Vector3* vec = (v != 0) ? (Vector3*)((char*)v + 28) : &m_ZeroVector__6CActor;
-        if (vec->y < *(float*)(p + 812)) {
-            int state = *(int*)(p + 2620);
+        CBasicPhysics* v = self->m_physics;
+        const vector3* vec = (v != 0) ? &v->m_velocity : &CActor::m_ZeroVector;
+        if (vec->y < self->m_parameters.fMinFallVelocityToTriggerDamage) {
+            int state = self->m_animationMode;
             if (state == 0 || state == 86) {
-                *(int*)(p + 2620) = 110;
-                PlayAnyModeAnimationFrom__6CActorFi(self, 110);
+                self->m_animationMode = 110;
+                self->PlayAnyModeAnimationFrom(110);
             }
         }
     }
 
-    if (*(int*)(p + 2620) == 110) {
-        Vector3* v = *(Vector3**)(p + 276);
-        Vector3* vec = (v != 0) ? (Vector3*)((char*)v + 28) : &m_ZeroVector__6CActor;
-        if (vec->y > *(float*)(p + 812)) {
-            *(int*)(p + 2620) = 30;
-            PlayAnyModeAnimationFrom__6CActorFi(self, 30);
+    if (self->m_animationMode == 110) {
+        CBasicPhysics* v = self->m_physics;
+        const vector3* vec = (v != 0) ? &v->m_velocity : &CActor::m_ZeroVector;
+        if (vec->y > self->m_parameters.fMinFallVelocityToTriggerDamage) {
+            self->m_animationMode = 30;
+            self->PlayAnyModeAnimationFrom(30);
         }
     }
 
-    if (ShouldBeginGliding__13CPlayerObjectFv(self)) {
+    if (self->ShouldBeginGliding()) {
         fn_801979FC(self);
     }
 
-    if (*(int*)(p + 2668) & 1) {
-        CalculateAirborneMovement__13CPlayerObjectFfi(self, 0, f1);
+    if (self->unknown2668 & 1) {
+        self->CalculateAirborneMovement(f1, 0);
     }
 
-    if (*(unsigned char*)(p + 105) & 32) {
-        EnterWater__13CPlayerObjectFv(self);
+    if (self->unknown105 & 32) {
+        self->EnterWater();
     }
-}
 }

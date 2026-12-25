@@ -2,47 +2,46 @@
 // Address: 0x80188DA8 - 0x80188EE4 (size 0x13C)
 // Symbol: ClimbLeapFallSetup__13CPlayerObjectFR6CActor (ClimbLeapFallSetup__13CPlayerObjectFR6CActor)
 
-struct Vec3Words { int x, y, z; };
+#include "game/player.hpp"
+
 extern "C" {
 extern const float lbl_8027C2F8;
 extern const float lbl_8027C2FC;
 
-void AddPhysics__6CActorFv(void* self);
-void PlayAnyModeAnimationFrom__6CActorFi(void* self, int id);
+}
 
-void ClimbLeapFallSetup__13CPlayerObjectFR6CActor(void* self) {
-    char* p = static_cast<char*>(self);
+void CPlayerObject::ClimbLeapFallSetup(CActor& actor) {
+    CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
 
-    const Vec3Words* src = (const Vec3Words*)(p + 0x35A0);
-    if (*(int*)(p + 0x114) == 0) {
-        AddPhysics__6CActorFv(self);
+    const vector3* src = &self->m_climb.m_leapVelocity;
+    if (self->m_physics == 0) {
+        self->AddPhysics();
     }
 
-    char* physics = *(char**)(p + 0x114);
-    Vec3Words* dst = (Vec3Words*)(physics + 0x1C);
+    CBasicPhysics* physics = self->m_physics;
+    vector3* dst = &physics->m_velocity;
     *dst = *src;
 
-    *(int*)(p + 0x37F8) = 0;
-    *(float*)(p + 0xFB4) = lbl_8027C2F8;
-    *(float*)(p + 0x3800) = lbl_8027C2FC;
+    self->unknown14328[0] = 0;
+    self->m_climb.m_leapTimer = lbl_8027C2F8;
+    self->unknown14336 = lbl_8027C2FC;
 
-    switch (*(unsigned*)(p + 0x35AC)) {
+    switch (self->m_climb.m_leapDirection) {
     case 0x40000:
     case 0x50000:
     case 0x60000:
-        PlayAnyModeAnimationFrom__6CActorFi(self, 164);
+        self->PlayAnyModeAnimationFrom(164);
         break;
     case 0x10000:
     case 0x90000:
-        PlayAnyModeAnimationFrom__6CActorFi(self, 167);
+        self->PlayAnyModeAnimationFrom(167);
         break;
     case 0x20000:
     case 0xA0000:
-        PlayAnyModeAnimationFrom__6CActorFi(self, 170);
+        self->PlayAnyModeAnimationFrom(170);
         break;
     case 0x80000:
-        PlayAnyModeAnimationFrom__6CActorFi(self, 164);
+        self->PlayAnyModeAnimationFrom(164);
         break;
     }
-}
 }

@@ -245,6 +245,7 @@ public:
     // Movement and collision
     int Move(const vector3& movement, CCollision& collision, CCollisionResponse& response, CCollisionSubspace* subspace);
     int Move(const vector3& movement, CCollisionSubspace* subspace, int flags);
+    void Move(CCollisionSubspace& subspace);
     void ClearShove();
     void SetCollision(float radius, int isSphere);
     void SetCollides(int collides);

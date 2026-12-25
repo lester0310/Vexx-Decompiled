@@ -7014,16 +7014,42 @@
    "GetTrue2DDistanceBetweenHandsIntoClimbState__13CPlayerObjectFv"
   ]
  ],
- "fn_80175520.o": [
-  [
-   "Position__12CWallClimber",
-   "CWallClimber::Position"
-  ]
- ],
  "fn_8016f868.o": [
   [
    "SetAnimationMultiplier__6CActorfi",
    "CActor::SetAnimationMultiplier"
+  ],
+  [
+   "Bank__13CPlayerObjectfff",
+   "Bank__13CPlayerObjectFfff"
+  ],
+  [
+   "GoFromSwimmingToStanding__13CPlayerObject",
+   "GoFromSwimmingToStanding__13CPlayerObjectFv"
+  ],
+  [
+   "SetRotations__6CActorRC7radian3",
+   "SetRotations__6CActorFRC7radian3"
+  ],
+  [
+   "SwimForceScale__13CPlayerObject",
+   "SwimForceScale__13CPlayerObjectFv"
+  ],
+  [
+   "SwimmingTurnRate__13CPlayerObject",
+   "SwimmingTurnRate__13CPlayerObjectFv"
+  ],
+  [
+   "UnderwaterIdleAdvance__13CPlayerObjectR6CActorf",
+   "UnderwaterIdleAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "UpdateSwimForce__13CPlayerObject",
+   "UpdateSwimForce__13CPlayerObjectFv"
+  ],
+  [
+   "_6CActor.m_ZeroVector",
+   "m_ZeroVector__6CActor"
   ]
  ],
  "fn_801723ec.o": [
@@ -7034,6 +7060,26 @@
   [
    "SetPendingReload__6CLeveli",
    "CLevel::SetPendingReload"
+  ],
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "DeathAdvance__13CPlayerObjectR6CActorf",
+   "DeathAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "GetJinxedCamera__13CPlayerObject",
+   "GetJinxedCamera__13CPlayerObjectFv"
+  ],
+  [
+   "ReduceVelocity__13CPlayerObjectf",
+   "ReduceVelocity__13CPlayerObjectFf"
+  ],
+  [
+   "SetUpdated__6CLeveli",
+   "SetUpdated__6CLevelFi"
   ]
  ],
  "fn_8019d5dc.o": [
@@ -7456,6 +7502,10 @@
   [
    "MoveActiveHandClimbing__13CPlayerObject",
    "CPlayerObject::MoveActiveHandClimbing"
+  ],
+  [
+   "SetCollides__6CActori",
+   "SetCollides__6CActorFi"
   ]
  ],
  "csun_setup.o": [
@@ -7878,12 +7928,60 @@
   [
    "OrientPlayerOnCliff",
    "CPlayerObject::OrientPlayerOnCliff"
+  ],
+  [
+   "CheckForDropFromWall__13CPlayerObject",
+   "CheckForDropFromWall__13CPlayerObjectFv"
+  ],
+  [
+   "ClimbIdleAdvance__13CPlayerObjectR6CActorf",
+   "ClimbIdleAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "DoClimbingLeap__12CPlayerClimb",
+   "DoClimbingLeap__12CPlayerClimbFv"
+  ],
+  [
+   "GetPositionBetweenClimbers__13CPlayerObject",
+   "GetPositionBetweenClimbers__13CPlayerObjectFv"
+  ],
+  [
+   "MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectG7vector3f",
+   "MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectF7vector3f"
+  ],
+  [
+   "SetClimbingMode__12CPlayerClimb",
+   "SetClimbingMode__12CPlayerClimbFv"
   ]
  ],
  "fn_80189190.o": [
   [
    "OrientPlayerOnCliff",
    "CPlayerObject::OrientPlayerOnCliff"
+  ],
+  [
+   "CheckForDropFromWall__13CPlayerObject",
+   "CheckForDropFromWall__13CPlayerObjectFv"
+  ],
+  [
+   "ClimbLeapCatchAdvance__13CPlayerObjectR6CActorf",
+   "ClimbLeapCatchAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "DoClimbingLeap__12CPlayerClimb",
+   "DoClimbingLeap__12CPlayerClimbFv"
+  ],
+  [
+   "GetPositionBetweenClimbers__13CPlayerObject",
+   "GetPositionBetweenClimbers__13CPlayerObjectFv"
+  ],
+  [
+   "Mesh__6CActor",
+   "Mesh__6CActorFv"
+  ],
+  [
+   "MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectG7vector3f",
+   "MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectF7vector3f"
   ]
  ],
  "cgamematerial_apply2.o": [
@@ -7932,6 +8030,10 @@
   [
    "__ct__17safe_ptr_6CActor_FP6CActor",
    "__ct__17safe_ptr<6CActor>FP6CActor"
+  ],
+  [
+   "ContactWithInhibitor__13CPlayerObjectP6CActor",
+   "ContactWithInhibitor__13CPlayerObjectFP6CActor"
   ]
  ],
  "cand_fn_80197574.o": [
@@ -7972,6 +8074,10 @@
   [
    "FaceNormal__12CWallClimber",
    "CWallClimber::FaceNormal"
+  ],
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
   ]
  ],
  "fn_8016c50c.o": [
@@ -8014,6 +8120,22 @@
   [
    "fn_80197478",
    "CPlayerObject::EndAttack"
+  ],
+  [
+   "ActorProximityAllowsActivation__C13CPlayerObjectRC6CActor",
+   "ActorProximityAllowsActivation__13CPlayerObjectCFRC6CActor"
+  ],
+  [
+   "CheckForCarriedActorDisappearing__13CPlayerObject",
+   "CheckForCarriedActorDisappearing__13CPlayerObjectFv"
+  ],
+  [
+   "StartAttack__13CPlayerObjectQ213CPlayerAttack16PlayerAttackType",
+   "StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType"
+  ],
+  [
+   "fn_800D5650__C6CActorRC6CActor",
+   "fn_800D5650"
   ]
  ],
  "player_jump_transitions.o": [
@@ -23197,6 +23319,18 @@
   [
    "remove__Q25x_std66list_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FRC17safe_ptr_6CActor_",
    "remove__Q25x_std66list<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>FRC17safe_ptr<6CActor>"
+  ],
+  [
+   "ContactWithInhibitor__13CPlayerObjectP6CActor",
+   "ContactWithInhibitor__13CPlayerObjectFP6CActor"
+  ],
+  [
+   "HandleMessage__13CPlayerObjectP6CActoriPCvT3",
+   "HandleMessage__13CPlayerObjectFP6CActoriPCvPCv"
+  ],
+  [
+   "HandleMessage__6CActorP6CActoriPCvT3",
+   "HandleMessage__6CActorFP6CActoriPCvPCv"
   ]
  ],
  "fn_8019ac68.o": [
@@ -24037,12 +24171,80 @@
   [
    "IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction",
    "IsActive__68CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>CFQ213CPlayerObject13ePlayerAction"
+  ],
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "CalculateDesiredHorizontalVelocityScale__C13CPlayerObject",
+   "CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv"
+  ],
+  [
+   "FlyAdvance__13CPlayerObjectR6CActorf",
+   "FlyAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "ForwardInWorld__C6CActor",
+   "ForwardInWorld__6CActorCFv"
+  ],
+  [
+   "GetJinxedCamera__13CPlayerObject",
+   "GetJinxedCamera__13CPlayerObjectFv"
+  ],
+  [
+   "SetRotations__6CActorRC7radian3",
+   "SetRotations__6CActorFRC7radian3"
+  ],
+  [
+   "_6CActor.m_ZeroVector",
+   "m_ZeroVector__6CActor"
   ]
  ],
  "fn_8016d960.o": [
   [
    "IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction",
    "IsActive__68CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>CFQ213CPlayerObject13ePlayerAction"
+  ],
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "AttemptCliffGrab__13CPlayerObject",
+   "AttemptCliffGrab__13CPlayerObjectFv"
+  ],
+  [
+   "CalculateAirborneMovement__13CPlayerObjectfi",
+   "CalculateAirborneMovement__13CPlayerObjectFfi"
+  ],
+  [
+   "CalculateDesiredChangeInYawScreenRelative__13CPlayerObject",
+   "CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv"
+  ],
+  [
+   "EnterWater__13CPlayerObject",
+   "EnterWater__13CPlayerObjectFv"
+  ],
+  [
+   "Fall__13CPlayerObjecti",
+   "Fall__13CPlayerObjectFi"
+  ],
+  [
+   "JumpAdvance__13CPlayerObjectR6CActorf",
+   "JumpAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "PlayAnyModeAnimationFrom__6CActori",
+   "PlayAnyModeAnimationFrom__6CActorFi"
+  ],
+  [
+   "_6CActor.m_ZeroVector",
+   "m_ZeroVector__6CActor"
   ]
  ],
  "fn_8016e51c.o": [
@@ -24093,12 +24295,56 @@
   [
    "IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction",
    "IsActive__68CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>CFQ213CPlayerObject13ePlayerAction"
+  ],
+  [
+   "AttemptCliffGrab__13CPlayerObject",
+   "AttemptCliffGrab__13CPlayerObjectFv"
+  ],
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "CalculateAirborneMovement__13CPlayerObjectfi",
+   "CalculateAirborneMovement__13CPlayerObjectFfi"
+  ],
+  [
+   "ClimbLeapFallAdvance__13CPlayerObjectR6CActorf",
+   "ClimbLeapFallAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "Fall__13CPlayerObjecti",
+   "Fall__13CPlayerObjectFi"
+  ],
+  [
+   "LeapFindAndHugWall__13CPlayerObject",
+   "LeapFindAndHugWall__13CPlayerObjectFv"
+  ],
+  [
+   "JinxCanStandHere__13CPlayerObjectf",
+   "JinxCanStandHere__13CPlayerObjectFv"
   ]
  ],
  "fn_80193ad4.o": [
   [
    "IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction",
    "IsActive__68CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>CFQ213CPlayerObject13ePlayerAction"
+  ],
+  [
+   "CanStandFromCrouch__13CPlayerObject",
+   "CanStandFromCrouch__13CPlayerObjectFv"
+  ],
+  [
+   "CrouchedIdleAdvance__13CPlayerObjectR6CActorf",
+   "CrouchedIdleAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "Fall__13CPlayerObjecti",
+   "Fall__13CPlayerObjectFi"
+  ],
+  [
+   "ReduceVelocity__13CPlayerObjectf",
+   "ReduceVelocity__13CPlayerObjectFf"
   ]
  ],
  "fn_80194268.o": [
@@ -24111,6 +24357,30 @@
   [
    "IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction",
    "IsActive__68CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>CFQ213CPlayerObject13ePlayerAction"
+  ],
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "CanStandFromCrouch__13CPlayerObject",
+   "CanStandFromCrouch__13CPlayerObjectFv"
+  ],
+  [
+   "CrouchedSkidAdvance__13CPlayerObjectR6CActorf",
+   "CrouchedSkidAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "PlayAnyModeAnimationFrom__6CActori",
+   "PlayAnyModeAnimationFrom__6CActorFi"
+  ],
+  [
+   "SkidAdvance__13CPlayerObjectR6CActorf",
+   "SkidAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "_6CActor.m_ZeroVector",
+   "m_ZeroVector__6CActor"
   ]
  ],
  "fn_80196814.o": [
@@ -24185,6 +24455,10 @@
   [
    "Measure__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction",
    "Measure__68CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>CFQ213CPlayerObject13ePlayerAction"
+  ],
+  [
+   "UpdateSwimForce__13CPlayerObject",
+   "UpdateSwimForce__13CPlayerObjectFv"
   ]
  ],
  "engine_safe_ptr_bridge.o": [
@@ -24197,6 +24471,18 @@
   [
    "JustStarted__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction",
    "JustStarted__68CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>CFQ213CPlayerObject13ePlayerAction"
+  ],
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "BackwardInWorld__C6CActor",
+   "BackwardInWorld__6CActorCFv"
+  ],
+  [
+   "CheckForDropFromWall__13CPlayerObject",
+   "CheckForDropFromWall__13CPlayerObjectFv"
   ]
  ],
  "fn_8019a4dc.o": [
@@ -26467,12 +26753,6 @@
    "PoleBottomExtent__13CPlayerObjectFP6CActor"
   ]
  ],
- "player_interact_switch.o": [
-  [
-   "Refresh__C6CActor",
-   "Refresh__6CActorCFv"
-  ]
- ],
  "enemies_blower_push.o": [
   [
    "fn_800D55A0__C6CActorRC7vector3",
@@ -27599,6 +27879,1208 @@
   [
    "Make__22CAstaniTranslatingTextPCcN21",
    "Make__22CAstaniTranslatingTextFPCcPCcPCc"
+  ]
+ ],
+ "fn_80175520.o": [
+  [
+   "Position__12CWallClimber",
+   "CWallClimber::Position"
+  ],
+  [
+   "GetClimbState__13CPlayerObject",
+   "GetClimbState__13CPlayerObjectFv"
+  ]
+ ],
+ "fn_8016bfb4.o": [
+  [
+   "AccelerateToDesiredHorizontalVelocity__13CPlayerObjectff",
+   "AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff"
+  ],
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "CalculateDesiredChangeInYawScreenRelative__13CPlayerObject",
+   "CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv"
+  ],
+  [
+   "CalculateDesiredHorizontalVelocityScale__C13CPlayerObject",
+   "CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv"
+  ],
+  [
+   "CalculateUnitForwardAlongGround__13CPlayerObjectiRC7vector3",
+   "CalculateUnitForwardAlongGround__13CPlayerObjectFiRC7vector3"
+  ],
+  [
+   "CurrentRateOfDeceleration__C13CPlayerObject",
+   "CurrentRateOfDeceleration__13CPlayerObjectCFv"
+  ],
+  [
+   "DetermineCurrentWalkMode__C13CPlayerObject",
+   "DetermineCurrentWalkMode__13CPlayerObjectCFv"
+  ],
+  [
+   "Fall__13CPlayerObjecti",
+   "Fall__13CPlayerObjectFi"
+  ],
+  [
+   "JogAdvance__13CPlayerObjectR6CActorf",
+   "JogAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "ReduceVelocity__13CPlayerObjectf",
+   "ReduceVelocity__13CPlayerObjectFf"
+  ],
+  [
+   "SetRotations__6CActorRC7radian3",
+   "SetRotations__6CActorFRC7radian3"
+  ]
+ ],
+ "fn_8016c218.o": [
+  [
+   "AccelerateToDesiredHorizontalVelocity__13CPlayerObjectff",
+   "AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff"
+  ],
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "CalculateDesiredChangeInYawScreenRelative__13CPlayerObject",
+   "CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv"
+  ],
+  [
+   "CalculateDesiredHorizontalVelocityScale__C13CPlayerObject",
+   "CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv"
+  ],
+  [
+   "CalculateUnitForwardAlongGround__13CPlayerObjectiRC7vector3",
+   "CalculateUnitForwardAlongGround__13CPlayerObjectFiRC7vector3"
+  ],
+  [
+   "CurrentRateOfDeceleration__C13CPlayerObject",
+   "CurrentRateOfDeceleration__13CPlayerObjectCFv"
+  ],
+  [
+   "DetermineCurrentWalkMode__C13CPlayerObject",
+   "DetermineCurrentWalkMode__13CPlayerObjectCFv"
+  ],
+  [
+   "Fall__13CPlayerObjecti",
+   "Fall__13CPlayerObjectFi"
+  ],
+  [
+   "ReduceVelocity__13CPlayerObjectf",
+   "ReduceVelocity__13CPlayerObjectFf"
+  ],
+  [
+   "RunAdvance__13CPlayerObjectR6CActorf",
+   "RunAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "SetRotations__6CActorRC7radian3",
+   "SetRotations__6CActorFRC7radian3"
+  ]
+ ],
+ "fn_8016f5fc.o": [
+  [
+   "AdvanceSwimBob__13CPlayerObjectf",
+   "AdvanceSwimBob__13CPlayerObjectFf"
+  ],
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "CalculateDesiredChangeInYawScreenRelative__13CPlayerObject",
+   "CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv"
+  ],
+  [
+   "EnsureMinimumDistanceBelowWaterSurface__13CPlayerObject",
+   "EnsureMinimumDistanceBelowWaterSurface__13CPlayerObjectFv"
+  ],
+  [
+   "ForwardInWorld__C6CActor",
+   "ForwardInWorld__6CActorCFv"
+  ],
+  [
+   "GoFromSwimmingToStanding__13CPlayerObject",
+   "GoFromSwimmingToStanding__13CPlayerObjectFv"
+  ],
+  [
+   "PointIsInFluidRegion__C13CPlayerObjectRC7vector3",
+   "PointIsInFluidRegion__13CPlayerObjectCFRC7vector3"
+  ],
+  [
+   "SetRotations__6CActorRC7radian3",
+   "SetRotations__6CActorFRC7radian3"
+  ],
+  [
+   "UpdateSwimStrokes__13CPlayerObjectf",
+   "UpdateSwimStrokes__13CPlayerObjectFf"
+  ],
+  [
+   "WaterSurfaceSwimAdvance__13CPlayerObjectR6CActorf",
+   "WaterSurfaceSwimAdvance__13CPlayerObjectFR6CActorf"
+  ]
+ ],
+ "fn_801716a4.o": [
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "CalculateDesiredChangeInYawScreenRelative__13CPlayerObject",
+   "CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv"
+  ],
+  [
+   "ComputeRelativeToPoleYaw__C13CPlayerObjectPC6CActor",
+   "ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor"
+  ],
+  [
+   "KeepOnPoleWhileSittingOnIt__13CPlayerObject",
+   "KeepOnPoleWhileSittingOnIt__13CPlayerObjectFv"
+  ],
+  [
+   "PoleSitAdvance__13CPlayerObjectR6CActorf",
+   "PoleSitAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "SetRotations__6CActorRC7radian3",
+   "SetRotations__6CActorFRC7radian3"
+  ]
+ ],
+ "fn_80167990.o": [
+  [
+   "InitializeCollisionSpheres__13CPlayerObject",
+   "InitializeCollisionSpheres__13CPlayerObjectFv"
+  ]
+ ],
+ "fn_8016b6c0.o": [
+  [
+   "AccelerateToDesiredHorizontalVelocity__13CPlayerObjectff",
+   "AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff"
+  ],
+  [
+   "BeginIdleTwitchAnim__13CPlayerObjectf",
+   "BeginIdleTwitchAnim__13CPlayerObjectFf"
+  ],
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "CalculateDesiredChangeInYawScreenRelative__13CPlayerObject",
+   "CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv"
+  ],
+  [
+   "CalculateDesiredHorizontalVelocityScale__C13CPlayerObject",
+   "CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv"
+  ],
+  [
+   "CurrentRateOfDeceleration__C13CPlayerObject",
+   "CurrentRateOfDeceleration__13CPlayerObjectCFv"
+  ],
+  [
+   "DetermineCurrentWalkMode__C13CPlayerObject",
+   "DetermineCurrentWalkMode__13CPlayerObjectCFv"
+  ],
+  [
+   "EnterWater__13CPlayerObject",
+   "EnterWater__13CPlayerObjectFv"
+  ],
+  [
+   "Fall__13CPlayerObjecti",
+   "Fall__13CPlayerObjectFi"
+  ],
+  [
+   "IdleAdvance__13CPlayerObjectR6CActorf",
+   "IdleAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "Mesh__6CActor",
+   "Mesh__6CActorFv"
+  ],
+  [
+   "ModeInfo__C6CActori",
+   "ModeInfo__6CActorCFi"
+  ],
+  [
+   "PlayAnyModeAnimationFrom__6CActori",
+   "PlayAnyModeAnimationFrom__6CActorFi"
+  ],
+  [
+   "ReduceVelocity__13CPlayerObjectf",
+   "ReduceVelocity__13CPlayerObjectFf"
+  ],
+  [
+   "SetRotations__6CActorRC7radian3",
+   "SetRotations__6CActorFRC7radian3"
+  ]
+ ],
+ "fn_8016c84c.o": [
+  [
+   "CanStandFromCrouch__13CPlayerObject",
+   "CanStandFromCrouch__13CPlayerObjectFv"
+  ],
+  [
+   "Fall__13CPlayerObjecti",
+   "Fall__13CPlayerObjectFi"
+  ],
+  [
+   "ModeAfterSkidComplete__13CPlayerObject",
+   "ModeAfterSkidComplete__13CPlayerObjectFv"
+  ],
+  [
+   "SkidAdvance__13CPlayerObjectR6CActorf",
+   "SkidAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "_6CActor.m_ZeroVector",
+   "m_ZeroVector__6CActor"
+  ]
+ ],
+ "fn_8016c970.o": [
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "FirstPersonSetup__13CPlayerObjectR6CActor",
+   "FirstPersonSetup__13CPlayerObjectFR6CActor"
+  ],
+  [
+   "GetBlendedCamera__13CPlayerObject",
+   "GetBlendedCamera__13CPlayerObjectFv"
+  ],
+  [
+   "SetStepping__13CPlayerObjectiff",
+   "SetStepping__13CPlayerObjectFiff"
+  ]
+ ],
+ "fn_8016cfd8.o": [
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "FirstPersonWaterSetup__13CPlayerObjectR6CActor",
+   "FirstPersonWaterSetup__13CPlayerObjectFR6CActor"
+  ],
+  [
+   "GetBlendedCamera__13CPlayerObject",
+   "GetBlendedCamera__13CPlayerObjectFv"
+  ]
+ ],
+ "fn_8016dd68.o": [
+  [
+   "CalculateAirborneMovement__13CPlayerObjectfi",
+   "CalculateAirborneMovement__13CPlayerObjectFfi"
+  ],
+  [
+   "EnterWater__13CPlayerObject",
+   "EnterWater__13CPlayerObjectFv"
+  ],
+  [
+   "FallAdvance__13CPlayerObjectR6CActorf",
+   "FallAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "PlayAnyModeAnimationFrom__6CActori",
+   "PlayAnyModeAnimationFrom__6CActorFi"
+  ],
+  [
+   "ShouldBeginGliding__13CPlayerObject",
+   "ShouldBeginGliding__13CPlayerObjectFv"
+  ],
+  [
+   "_6CActor.m_ZeroVector",
+   "m_ZeroVector__6CActor"
+  ]
+ ],
+ "fn_8017019c.o": [
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "ExitWater__13CPlayerObject",
+   "ExitWater__13CPlayerObjectFv"
+  ],
+  [
+   "GetJinxedCamera__13CPlayerObject",
+   "GetJinxedCamera__13CPlayerObjectFv"
+  ],
+  [
+   "SwimForceScale__13CPlayerObject",
+   "SwimForceScale__13CPlayerObjectFv"
+  ],
+  [
+   "WaterBurstLeapSetup__13CPlayerObjectR6CActor",
+   "WaterBurstLeapSetup__13CPlayerObjectFR6CActor"
+  ],
+  [
+   "_6CActor.m_ZeroVector",
+   "m_ZeroVector__6CActor"
+  ]
+ ],
+ "fn_801704b4.o": [
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "Mesh__6CActor",
+   "Mesh__6CActorFv"
+  ],
+  [
+   "PoleClimbSetup__13CPlayerObjectR6CActor",
+   "PoleClimbSetup__13CPlayerObjectFR6CActor"
+  ]
+ ],
+ "fn_801710f0.o": [
+  [
+   "Mesh__6CActor",
+   "Mesh__6CActorFv"
+  ],
+  [
+   "MoveActiveHandPoleClimbing__13CPlayerObjectf",
+   "MoveActiveHandPoleClimbing__13CPlayerObjectFf"
+  ]
+ ],
+ "fn_80171cb0.o": [
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "GetLiftActorPositionForTime__13CPlayerObjectf",
+   "GetLiftActorPositionForTime__13CPlayerObjectFf"
+  ],
+  [
+   "GetLiftActorRotationForTime__13CPlayerObjectf",
+   "GetLiftActorRotationForTime__13CPlayerObjectFf"
+  ],
+  [
+   "LiftActorAdvance__13CPlayerObjectR6CActorf",
+   "LiftActorAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "LocalPosition__C6CActorRC7vector3",
+   "LocalPosition__6CActorCFRC7vector3"
+  ],
+  [
+   "ReduceVelocity__13CPlayerObjectf",
+   "ReduceVelocity__13CPlayerObjectFf"
+  ],
+  [
+   "SetPosition__6CActorRC7vector3",
+   "SetPosition__6CActorFRC7vector3"
+  ],
+  [
+   "SetRotations__6CActorRC7radian3",
+   "SetRotations__6CActorFRC7radian3"
+  ],
+  [
+   "WorldPosition__C6CActorRC7vector3",
+   "WorldPosition__6CActorCFRC7vector3"
+  ]
+ ],
+ "fn_8016b604.o": [
+  [
+   "CalculateDesiredHorizontalVelocityScale__C13CPlayerObject",
+   "CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv"
+  ]
+ ],
+ "fn_801746a0.o": [
+  [
+   "MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectG7vector3f",
+   "MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectF7vector3f"
+  ],
+  [
+   "Move__6CActorRC7vector3P18CCollisionSubspacei",
+   "Move__6CActorFRC7vector3P18CCollisionSubspacei"
+  ],
+  [
+   "Refresh__C6CActor",
+   "Refresh__6CActorCFv"
+  ],
+  [
+   "SetPosition__6CActorRC7vector3",
+   "SetPosition__6CActorFRC7vector3"
+  ]
+ ],
+ "fn_80175a7c.o": [
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "BounceBack__13CPlayerObjectR6CActorRC10CCollision",
+   "BounceBack__13CPlayerObjectFR6CActorRC10CCollision"
+  ],
+  [
+   "BounceBack__6CActorR6CActorRC10CCollision",
+   "BounceBack__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "_6CActor.m_ZeroVector",
+   "m_ZeroVector__6CActor"
+  ]
+ ],
+ "fn_80176224.o": [
+  [
+   "HandleKnockedBackSphereCollision__13CPlayerObjectR6CActorR10CCollisionR18CCollisionResponse",
+   "HandleKnockedBackSphereCollision__13CPlayerObjectFR6CActorR10CCollisionR18CCollisionResponse"
+  ],
+  [
+   "SurfaceIsWall__C13CPlayerObjectG7vector3",
+   "SurfaceIsWall__13CPlayerObjectCF7vector3"
+  ]
+ ],
+ "fn_80177690.o": [
+  [
+   "Camera__C6CLeveli",
+   "Camera__6CLevelCFi"
+  ],
+  [
+   "CanGoToFirstPersonMode__13CPlayerObject",
+   "CanGoToFirstPersonMode__13CPlayerObjectFv"
+  ],
+  [
+   "dynamic_cast_type_is_in_hierarchy__6CActorPCQ26CActor22dynamic_cast_info_typeT1",
+   "dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type"
+  ]
+ ],
+ "fn_80179810.o": [
+  [
+   "ForwardInWorld__C6CActor",
+   "ForwardInWorld__6CActorCFv"
+  ],
+  [
+   "PlayerFacingWall__C13CPlayerObjectRC7vector3RCf",
+   "PlayerFacingWall__13CPlayerObjectCFRC7vector3RCf"
+  ]
+ ],
+ "fn_8017e100.o": [
+  [
+   "ActorProximityAllowsActivation__C13CPlayerObjectRC6CActor",
+   "ActorProximityAllowsActivation__13CPlayerObjectCFRC6CActor"
+  ],
+  [
+   "CanCarryActor__13CPlayerObjectRC6CActor",
+   "CanCarryActor__13CPlayerObjectFRC6CActor"
+  ]
+ ],
+ "fn_8017e854.o": [
+  [
+   "ActivateNearbyInteractiveActor__13CPlayerObject",
+   "ActivateNearbyInteractiveActor__13CPlayerObjectFv"
+  ],
+  [
+   "ActorProximityAllowsActivation__C13CPlayerObjectRC6CActor",
+   "ActorProximityAllowsActivation__13CPlayerObjectCFRC6CActor"
+  ]
+ ],
+ "fn_80188da8.o": [
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "ClimbLeapFallSetup__13CPlayerObjectR6CActor",
+   "ClimbLeapFallSetup__13CPlayerObjectFR6CActor"
+  ],
+  [
+   "PlayAnyModeAnimationFrom__6CActori",
+   "PlayAnyModeAnimationFrom__6CActorFi"
+  ]
+ ],
+ "fn_801895c8.o": [
+  [
+   "BlendRelativeHandMidpoint__13CPlayerObject",
+   "BlendRelativeHandMidpoint__13CPlayerObjectFv"
+  ]
+ ],
+ "fn_8017a2ec.o": [
+  [
+   "EndAttack__13CPlayerObject",
+   "CPlayerObject::EndAttack"
+  ],
+  [
+   "GetModeData__C13CPlayerObject13eMascotAIMode",
+   "GetModeData__13CPlayerObjectCF13eMascotAIMode"
+  ],
+  [
+   "SetCollisionForMode__13CPlayerObject",
+   "SetCollisionForMode__13CPlayerObjectFv"
+  ],
+  [
+   "SetModeData__13CPlayerObjectPC20PlayerModeDataStruct",
+   "SetModeData__13CPlayerObjectFPC20PlayerModeDataStruct"
+  ],
+  [
+   "SetMode__13CPlayerObjecti",
+   "SetMode__13CPlayerObjectFi"
+  ],
+  [
+   "SetMode__6CActori",
+   "SetMode__6CActorFi"
+  ]
+ ],
+ "fn_8017dfc0.o": [
+  [
+   "CanCarryActor__13CPlayerObjectRC6CActor",
+   "CanCarryActor__13CPlayerObjectFRC6CActor"
+  ],
+  [
+   "LiftActor__13CPlayerObjectP6CActor",
+   "LiftActor__13CPlayerObjectFP6CActor"
+  ],
+  [
+   "PickUpNearbyCarryableActor__13CPlayerObject",
+   "PickUpNearbyCarryableActor__13CPlayerObjectFv"
+  ],
+  [
+   "fn_800D5650__C6CActorRC6CActor",
+   "fn_800D5650"
+  ]
+ ],
+ "fn_8017e50c.o": [
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "AddPublicSetting__6CActorQ26CActor17PublicSettingType",
+   "AddPublicSetting__6CActorFQ26CActor17PublicSettingType"
+  ],
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "SetCollides__6CActori",
+   "SetCollides__6CActorFi"
+  ],
+  [
+   "SetPosition__6CActorRC7vector3",
+   "SetPosition__6CActorFRC7vector3"
+  ],
+  [
+   "SetRotations__6CActorRC7radian3",
+   "SetRotations__6CActorFRC7radian3"
+  ],
+  [
+   "ThrowCarriedActor__13CPlayerObject",
+   "ThrowCarriedActor__13CPlayerObjectFv"
+  ],
+  [
+   "WorldDirection__C6CActorRC7vector3",
+   "WorldDirection__6CActorCFRC7vector3"
+  ]
+ ],
+ "fn_8017c5cc.o": [
+  [
+   "CalculateRedirectedStepParallelToWall__C13CPlayerObjectRC10CCollisionf",
+   "CalculateRedirectedStepParallelToWall__13CPlayerObjectCFRC10CCollisionf"
+  ],
+  [
+   "CheckForGroundJustBelowFeet__13CPlayerObjectR10CCollision",
+   "CheckForGroundJustBelowFeet__13CPlayerObjectFR10CCollision"
+  ],
+  [
+   "HandleFootSphereWALLCollision__13CPlayerObjectR10CCollisionf",
+   "HandleFootSphereWALLCollision__13CPlayerObjectFR10CCollisionf"
+  ],
+  [
+   "InGroundWalkingMode__C13CPlayerObject",
+   "InGroundWalkingMode__13CPlayerObjectCFv"
+  ],
+  [
+   "Move__6CActorR18CCollisionSubspace",
+   "Move__6CActorFR18CCollisionSubspace"
+  ],
+  [
+   "SetPosition__6CActorRC7vector3",
+   "SetPosition__6CActorFRC7vector3"
+  ]
+ ],
+ "fn_8018f14c.o": [
+  [
+   "ManageVelocityOverride__13CPlayerObjectf",
+   "ManageVelocityOverride__13CPlayerObjectFf"
+  ]
+ ],
+ "fn_801931e4.o": [
+  [
+   "ModeTable__C13CPlayerObject",
+   "ModeTable__13CPlayerObjectCFv"
+  ]
+ ],
+ "fn_801931f0.o": [
+  [
+   "PrivateModeTable__13CPlayerObject",
+   "PrivateModeTable__13CPlayerObjectFv"
+  ]
+ ],
+ "fn_801931fc.o": [
+  [
+   "DeleteWallClimbers__13CPlayerObject",
+   "DeleteWallClimbers__13CPlayerObjectFv"
+  ]
+ ],
+ "fn_801932a4.o": [
+  [
+   "HandleAllResourcesLoaded__13CPlayerObjectP9CGeometry",
+   "HandleAllResourcesLoaded__13CPlayerObjectFP9CGeometry"
+  ],
+  [
+   "HandleAllResourcesLoaded__6CActorP9CGeometry",
+   "HandleAllResourcesLoaded__6CActorFP9CGeometry"
+  ],
+  [
+   "InitializeBoneOverrides__13CPlayerObject",
+   "InitializeBoneOverrides__13CPlayerObjectFv"
+  ],
+  [
+   "Mesh__6CActor",
+   "Mesh__6CActorFv"
+  ]
+ ],
+ "fn_80194550.o": [
+  [
+   "GetJinxedCamera__13CPlayerObject",
+   "GetJinxedCamera__13CPlayerObjectFv"
+  ],
+  [
+   "WaterSurfaceSwimSetup__13CPlayerObjectR6CActor",
+   "WaterSurfaceSwimSetup__13CPlayerObjectFR6CActor"
+  ]
+ ],
+ "fn_8018f658.o": [
+  [
+   "Refresh__C6CActor",
+   "Refresh__6CActorCFv"
+  ],
+  [
+   "SetupPlayerShadowLightPosition__13CPlayerObject",
+   "SetupPlayerShadowLightPosition__13CPlayerObjectFv"
+  ]
+ ],
+ "fn_80196a84.o": [
+  [
+   "IsOnWaterSurface__C13CPlayerObject",
+   "IsOnWaterSurface__13CPlayerObjectCFv"
+  ]
+ ],
+ "fn_80196b10.o": [
+  [
+   "WasInWater__C13CPlayerObject",
+   "WasInWater__13CPlayerObjectCFv"
+  ]
+ ],
+ "fn_80196d60.o": [
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "TurnPlayerByRadians__13CPlayerObjectf",
+   "TurnPlayerByRadians__13CPlayerObjectFf"
+  ]
+ ],
+ "fn_80196e78.o": [
+  [
+   "ModeInfo__C6CActorPCc",
+   "ModeInfo__6CActorCFPCc"
+  ],
+  [
+   "SetMode__13CPlayerObjectPCc",
+   "SetMode__13CPlayerObjectFPCc"
+  ]
+ ],
+ "fn_80196edc.o": [
+  [
+   "GetModeData__C13CPlayerObject13eMascotAIMode",
+   "GetModeData__13CPlayerObjectCF13eMascotAIMode"
+  ]
+ ],
+ "fn_80196f14.o": [
+  [
+   "SetModeData__13CPlayerObjectPC20PlayerModeDataStruct",
+   "SetModeData__13CPlayerObjectFPC20PlayerModeDataStruct"
+  ]
+ ],
+ "fn_80197078.o": [
+  [
+   "SurfaceIsWall__C13CPlayerObjectG7vector3",
+   "SurfaceIsWall__13CPlayerObjectCF7vector3"
+  ]
+ ],
+ "fn_80197ab0.o": [
+  [
+   "Camera__C6CLeveli",
+   "Camera__6CLevelCFi"
+  ],
+  [
+   "GetJinxedCamera__13CPlayerObject",
+   "GetJinxedCamera__13CPlayerObjectFv"
+  ],
+  [
+   "dynamic_cast_type_is_in_hierarchy__6CActorPCQ26CActor22dynamic_cast_info_typeT1",
+   "dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type"
+  ]
+ ],
+ "fn_80197c18.o": [
+  [
+   "CheckForSpecialCarrier__C13CPlayerObject",
+   "CheckForSpecialCarrier__13CPlayerObjectCFv"
+  ]
+ ],
+ "fn_80197cd8.o": [
+  [
+   "HandleNudge__13CPlayerObjectUif",
+   "HandleNudge__13CPlayerObjectFUif"
+  ],
+  [
+   "HandleNudge__6CActorUif",
+   "HandleNudge__6CActorFUif"
+  ]
+ ],
+ "fn_80197d78.o": [
+  [
+   "HandleCreatureAttacked__13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeP9CCreaturei",
+   "HandleCreatureAttacked__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackTypeP9CCreaturei"
+  ]
+ ],
+ "fn_80197e38.o": [
+  [
+   "HandleBeingCrushed__13CPlayerObjectP6CActor",
+   "HandleBeingCrushed__13CPlayerObjectFP6CActor"
+  ],
+  [
+   "StartCrushResponse__13CPlayerObjectP6CActor",
+   "StartCrushResponse__13CPlayerObjectFP6CActor"
+  ]
+ ],
+ "fn_80197f6c.o": [
+  [
+   "ShouldCollideWith__C13CPlayerObjectRC6CActor",
+   "ShouldCollideWith__13CPlayerObjectCFRC6CActor"
+  ]
+ ],
+ "fn_8019826c.o": [
+  [
+   "TestForJoystickDirectionSnap__C13CPlayerObject",
+   "TestForJoystickDirectionSnap__13CPlayerObjectCFv"
+  ]
+ ],
+ "fn_80198314.o": [
+  [
+   "GetMiniGameAI__C13CPlayerObject",
+   "GetMiniGameAI__13CPlayerObjectCFv"
+  ]
+ ],
+ "fn_801983f4.o": [
+  [
+   "HandleRootTranslate__13CPlayerObjectRC7vector3",
+   "HandleRootTranslate__13CPlayerObjectFRC7vector3"
+  ],
+  [
+   "HandleRootTranslate__6CActorRC7vector3",
+   "HandleRootTranslate__6CActorFRC7vector3"
+  ]
+ ],
+ "fn_8019845c.o": [
+  [
+   "DesiredWalkAnimPair__C13CPlayerObjectfRf",
+   "DesiredWalkAnimPair__13CPlayerObjectCFfRf"
+  ]
+ ],
+ "fn_80198f18.o": [
+  [
+   "ClimbLeap__13CPlayerObjectG7vector3",
+   "ClimbLeap__13CPlayerObjectF7vector3"
+  ],
+  [
+   "WorldDirection__C6CActorRC7vector3",
+   "WorldDirection__6CActorCFRC7vector3"
+  ]
+ ],
+ "fn_80198900.o": [
+  [
+   "ClimbAdvance__13CPlayerObjectR6CActorf",
+   "ClimbAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "ClimbGetNextHandDelta__12CPlayerClimb26ePlayerCurrentlyMovingHand",
+   "ClimbGetNextHandDelta__12CPlayerClimbF26ePlayerCurrentlyMovingHand"
+  ],
+  [
+   "CommonClimbAdvance__13CPlayerObjectR7vector3",
+   "CommonClimbAdvance__13CPlayerObjectFR7vector3"
+  ],
+  [
+   "SetClimbingMode__12CPlayerClimb",
+   "SetClimbingMode__12CPlayerClimbFv"
+  ]
+ ],
+ "fn_80198970.o": [
+  [
+   "ClimbGetNextHandDelta__12CPlayerClimb26ePlayerCurrentlyMovingHand",
+   "ClimbGetNextHandDelta__12CPlayerClimbF26ePlayerCurrentlyMovingHand"
+  ],
+  [
+   "ClimbRightAdvance__13CPlayerObjectR6CActorf",
+   "ClimbRightAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "CommonClimbAdvance__13CPlayerObjectR7vector3",
+   "CommonClimbAdvance__13CPlayerObjectFR7vector3"
+  ],
+  [
+   "SetClimbingMode__12CPlayerClimb",
+   "SetClimbingMode__12CPlayerClimbFv"
+  ]
+ ],
+ "fn_801989e0.o": [
+  [
+   "ClimbGetNextHandDelta__12CPlayerClimb26ePlayerCurrentlyMovingHand",
+   "ClimbGetNextHandDelta__12CPlayerClimbF26ePlayerCurrentlyMovingHand"
+  ],
+  [
+   "ClimbLeftAdvance__13CPlayerObjectR6CActorf",
+   "ClimbLeftAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "CommonClimbAdvance__13CPlayerObjectR7vector3",
+   "CommonClimbAdvance__13CPlayerObjectFR7vector3"
+  ],
+  [
+   "SetClimbingMode__12CPlayerClimb",
+   "SetClimbingMode__12CPlayerClimbFv"
+  ]
+ ],
+ "fn_80197e70.o": [
+  [
+   "ClearShove__6CActor",
+   "ClearShove__6CActorFv"
+  ],
+  [
+   "StartCrushResponse__13CPlayerObjectP6CActor",
+   "StartCrushResponse__13CPlayerObjectFP6CActor"
+  ]
+ ],
+ "fn_80199054.o": [
+  [
+   "IsCollisionClimbable__C13CPlayerObjectRC10CCollision",
+   "IsCollisionClimbable__13CPlayerObjectCFRC10CCollision"
+  ]
+ ],
+ "fn_801992fc.o": [
+  [
+   "SlopeSlideSetup__13CPlayerObjectR6CActor",
+   "SlopeSlideSetup__13CPlayerObjectFR6CActor"
+  ],
+  [
+   "_6CActor.m_ZeroVector",
+   "m_ZeroVector__6CActor"
+  ]
+ ],
+ "fn_8019945c.o": [
+  [
+   "SetVelocityOverride__13CPlayerObjectRC7vector3fi",
+   "SetVelocityOverride__13CPlayerObjectFRC7vector3fi"
+  ]
+ ],
+ "fn_801994e8.o": [
+  [
+   "GetVelocityOverrideRemaining__C13CPlayerObject",
+   "GetVelocityOverrideRemaining__13CPlayerObjectCFv"
+  ]
+ ],
+ "fn_801995ac.o": [
+  [
+   "CanPickUp__C13CPlayerObjectRC6CActor",
+   "CanPickUp__13CPlayerObjectCFRC6CActor"
+  ],
+  [
+   "CanPickUp__C6CActorRC6CActor",
+   "CanPickUp__6CActorCFRC6CActor"
+  ]
+ ],
+ "player_air_scale.o": [
+  [
+   "AirControlSideAttenuation__13CPlayerObject",
+   "AirControlSideAttenuation__13CPlayerObjectFv"
+  ],
+  [
+   "_6CActor.m_ZeroVector",
+   "m_ZeroVector__6CActor"
+  ]
+ ],
+ "player_attack_air.o": [
+  [
+   "GivePowerup__13CPlayerObjectQ213CPlayerObject17PlayerPowerupType",
+   "GivePowerup__13CPlayerObjectFQ213CPlayerObject17PlayerPowerupType"
+  ]
+ ],
+ "player_attack_release.o": [
+  [
+   "Camera__C6CLeveli",
+   "Camera__6CLevelCFi"
+  ],
+  [
+   "GetBlendedCamera__13CPlayerObject",
+   "GetBlendedCamera__13CPlayerObjectFv"
+  ],
+  [
+   "dynamic_cast_type_is_in_hierarchy__6CActorPCQ26CActor22dynamic_cast_info_typeT1",
+   "dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type"
+  ]
+ ],
+ "player_camera_check.o": [
+  [
+   "GetJinxedCamera__13CPlayerObject",
+   "GetJinxedCamera__13CPlayerObjectFv"
+  ],
+  [
+   "ManageBattleCam__13CPlayerObject",
+   "ManageBattleCam__13CPlayerObjectFv"
+  ]
+ ],
+ "player_carry_pickup.o": [
+  [
+   "RunningDownhill__C13CPlayerObject",
+   "RunningDownhill__13CPlayerObjectCFv"
+  ],
+  [
+   "_6CActor.m_ZeroVector",
+   "m_ZeroVector__6CActor"
+  ]
+ ],
+ "player_carry_release.o": [
+  [
+   "ManageSinkingIntoGroundState__13CPlayerObject",
+   "ManageSinkingIntoGroundState__13CPlayerObjectFv"
+  ]
+ ],
+ "player_carry_throw_angle.o": [
+  [
+   "SetPosition__6CActorRC7vector3",
+   "SetPosition__6CActorFRC7vector3"
+  ],
+  [
+   "SnapToNearbyGround__13CPlayerObject",
+   "SnapToNearbyGround__13CPlayerObjectFv"
+  ]
+ ],
+ "player_carry_walk.o": [
+  [
+   "ApproximateNearbyWaterSurface__C13CPlayerObjectRfRCf",
+   "ApproximateNearbyWaterSurface__13CPlayerObjectCFRfRCf"
+  ],
+  [
+   "PointIsWithinSameFluidRegionAsPlayer__C13CPlayerObjectRC7vector3",
+   "PointIsWithinSameFluidRegionAsPlayer__13CPlayerObjectCFRC7vector3"
+  ]
+ ],
+ "player_carry_weight.o": [
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "DiveFromWaterSurface__13CPlayerObject",
+   "DiveFromWaterSurface__13CPlayerObjectFv"
+  ],
+  [
+   "ForwardInWorld__C6CActor",
+   "ForwardInWorld__6CActorCFv"
+  ],
+  [
+   "SetRotations__6CActorRC7radian3",
+   "SetRotations__6CActorFRC7radian3"
+  ]
+ ],
+ "player_cliff_swing.o": [
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "CalculateDesiredChangeInYawScreenRelative__13CPlayerObject",
+   "CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv"
+  ],
+  [
+   "JoystickIsActive__C6CActor",
+   "JoystickIsActive__6CActorCFv"
+  ]
+ ],
+ "player_cliff_climb_up.o": [
+  [
+   "UpdateDrowningTimersAndApplyAnyDamage__13CPlayerObjectf",
+   "UpdateDrowningTimersAndApplyAnyDamage__13CPlayerObjectFf"
+  ]
+ ],
+ "player_death_trigger.o": [
+  [
+   "IsCollisionClimbable__C13CPlayerObjectRC10CCollision",
+   "IsCollisionClimbable__13CPlayerObjectCFRC10CCollision"
+  ],
+  [
+   "JinxCanStandHere__13CPlayerObjectf",
+   "JinxCanStandHere__13CPlayerObjectFv"
+  ]
+ ],
+ "player_glide_roll.o": [
+  [
+   "Bank__13CPlayerObjectfff",
+   "Bank__13CPlayerObjectFfff"
+  ],
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "_6CActor.m_ZeroVector",
+   "m_ZeroVector__6CActor"
+  ]
+ ],
+ "player_portal_check.o": [
+  [
+   "SetDrowningTimer__13CPlayerObjectf",
+   "SetDrowningTimer__13CPlayerObjectFf"
+  ]
+ ],
+ "player_portal_enter.o": [
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "HandleKnocked__13CPlayerObject",
+   "HandleKnocked__13CPlayerObjectFv"
+  ],
+  [
+   "SetRotations__6CActorRC7radian3",
+   "SetRotations__6CActorFRC7radian3"
+  ],
+  [
+   "_6CActor.m_ZeroVector",
+   "m_ZeroVector__6CActor"
+  ]
+ ],
+ "player_pound_impact.o": [
+  [
+   "LoseCurrentPowerup__13CPlayerObject",
+   "LoseCurrentPowerup__13CPlayerObjectFv"
+  ]
+ ],
+ "player_region_exit.o": [
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "ExitWater__13CPlayerObject",
+   "ExitWater__13CPlayerObjectFv"
+  ],
+  [
+   "HandleExitFromRegion__13CPlayerObjectR7CRegion",
+   "HandleExitFromRegion__13CPlayerObjectFR7CRegion"
+  ],
+  [
+   "HandleExitFromRegion__6CActorR7CRegion",
+   "HandleExitFromRegion__6CActorFR7CRegion"
+  ]
+ ],
+ "player_swim_boost.o": [
+  [
+   "CheckForPoleActorCollisions__13CPlayerObject",
+   "CheckForPoleActorCollisions__13CPlayerObjectFv"
+  ],
+  [
+   "GrabPole__13CPlayerObjectP6CActor",
+   "GrabPole__13CPlayerObjectFP6CActor"
+  ],
+  [
+   "PoleBottomExtent__13CPlayerObjectP6CActor",
+   "PoleBottomExtent__13CPlayerObjectFP6CActor"
+  ],
+  [
+   "PoleTopExtent__13CPlayerObjectP6CActor",
+   "PoleTopExtent__13CPlayerObjectFP6CActor"
+  ]
+ ],
+ "player_water_exit.o": [
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "ExitWater__13CPlayerObject",
+   "ExitWater__13CPlayerObjectFv"
+  ],
+  [
+   "GetJinxedCamera__13CPlayerObject",
+   "GetJinxedCamera__13CPlayerObjectFv"
+  ],
+  [
+   "SetRotations__6CActorRC7radian3",
+   "SetRotations__6CActorFRC7radian3"
+  ]
+ ],
+ "player_water_submerge.o": [
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "ComputeRelativeToPoleYaw__C13CPlayerObjectPC6CActor",
+   "ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor"
+  ]
+ ],
+ "player_heart_absorb.o": [
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "CheckHandsAreNotTooFarApartReleaseIfTheyAre__12CPlayerClimb",
+   "CheckHandsAreNotTooFarApartReleaseIfTheyAre__12CPlayerClimbFv"
+  ],
+  [
+   "ForwardInWorld__C6CActor",
+   "ForwardInWorld__6CActorCFv"
+  ],
+  [
+   "LedgeShimmyCommonAdvance__13CPlayerObjectR7vector3",
+   "LedgeShimmyCommonAdvance__13CPlayerObjectFR7vector3"
+  ],
+  [
+   "JinxCanStandHere__13CPlayerObjectf",
+   "JinxCanStandHere__13CPlayerObjectFv"
+  ]
+ ],
+ "player_interact_switch.o": [
+  [
+   "Refresh__C6CActor",
+   "Refresh__6CActorCFv"
   ]
  ]
 }

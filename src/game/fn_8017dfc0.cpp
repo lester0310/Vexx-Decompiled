@@ -3,13 +3,12 @@
 // Address: 0x8017DFC0 - 0x8017E100 (size 0x140)
 // Symbol: PickUpNearbyCarryableActor__13CPlayerObjectFv (PickUpNearbyCarryableActor__13CPlayerObjectFv)
 
+#include "game/player.hpp"
+
 extern "C" {
 extern const float lbl_8027A724;
 
 void fn_802256C0(void*);
-int CanCarryActor__13CPlayerObjectFRC6CActor(void*, void*);
-void LiftActor__13CPlayerObjectFP6CActor(void*, void*);
-float fn_800D5650(void*, void*);
 
 class CActorTree {
 public:
@@ -29,27 +28,29 @@ public:
 
 // Inline bool member keeps retail's materialised flag (li 1 / bne / li 0 / cmpwi).
 struct Flags { unsigned int v; bool Has(unsigned m) const { return (v & m) != 0; } };
-int PickUpNearbyCarryableActor__13CPlayerObjectFv(char* self) {
+}
+
+int CPlayerObject::PickUpNearbyCarryableActor() {
     int result = 0;
     // Frame spacer (fn_8019c3c8 lever): its address escapes after the
     // iterator's, so purge_addressof places it at 16(r1) -> 56-byte frame;
     // flow then deletes the dead acc cycle.
     long long spacer;
     int acc = 0, acc2 = 0;
-    void* chosen = 0;
+    CActor* chosen = 0;
     float best = lbl_8027A724;
-    if (((Flags*)(self + 0xA5C))->Has(0x1000)) {
-        char* level = *(char**)(self + 0x58);
-        CActorTree* tree = *(CActorTree**)(level + 0xAC);
+    if (((Flags*)(&m_allowedActions))->Has(0x1000)) {
+        CLevel* level = m_level;
+        const CActorTree* tree = reinterpret_cast<const CActorTree*>(level->m_actors);
 
         for (CActorTree::CIterator it(tree); it.HasMore(); fn_802256C0(&it)) {
-            char* actor = (char*)*it;
-            if (actor != self && CanCarryActor__13CPlayerObjectFRC6CActor(self, actor)) {
+            CActor* actor = static_cast<CActor*>(*it);
+            if (actor != this && CanCarryActor(*actor)) {
                 if (chosen == 0) {
                     chosen = actor;
-                    best = fn_800D5650(self, chosen);
+                    best = fn_800D5650(*chosen);
                 } else {
-                    float d = fn_800D5650(self, actor);
+                    float d = fn_800D5650(*actor);
                     float ad = d < lbl_8027A724 ? -d : d;
                     float ab = best < lbl_8027A724 ? -best : best;
                     if (ad < ab) {
@@ -63,9 +64,11 @@ int PickUpNearbyCarryableActor__13CPlayerObjectFv(char* self) {
         acc2 = acc;
     }
     if (chosen != 0) {
-        LiftActor__13CPlayerObjectFP6CActor(self, chosen);
+        LiftActor(chosen);
         result = 1;
     }
     return result;
 }
+
+extern "C" {
 }

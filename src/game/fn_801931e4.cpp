@@ -2,12 +2,13 @@
 // Address: 0x801931E4 - 0x801931F0 (size 0xC)
 // Symbol: ModeTable__13CPlayerObjectCFv (ModeTable__13CPlayerObjectCFv)
 
-
+#include "game/player.hpp"
 
 extern "C" {
-extern const char lbl_80277FAC[];
+extern const CActorModeInfo lbl_80277FAC[];
 
-const char* ModeTable__13CPlayerObjectCFv(void) {
-    return lbl_80277FAC;
 }
+
+const CActorModeInfo* CPlayerObject::ModeTable() const {
+    return lbl_80277FAC;
 }

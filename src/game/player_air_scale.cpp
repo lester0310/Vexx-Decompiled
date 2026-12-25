@@ -1,3 +1,5 @@
+#include "game/player.hpp"
+
 extern "C" {
 extern const float lbl_80279FBC;
 extern const float lbl_80279FC0;
@@ -10,47 +12,31 @@ extern const float lbl_80279FD8;
 extern const float lbl_80279FDC;
 extern const float lbl_80279FE0;
 extern const float lbl_80279FE4;
-extern const float m_ZeroVector__6CActor[3];
 float x_sqrt__Ff(float);
 }
 
-struct V {
-    float x, y, z;
-};
-
 struct Frame {
-    V velocity;
+    float velocity[3];
     char gap[4];
     float scale;
 };
 
-struct PlayerSub {
-    int mode;
-    int prevMode;
-};
+static inline bool IsNull(const CPlayerObject* player) {
+    return player->m_mode.Get() == 0;
+}
 
-struct Player {
-    char pad[0x144];
-    PlayerSub* sub;
+static inline int GetMode(const CPlayerObject* player) {
+    return IsNull(player) ? 0 : player->m_mode->m_current;
+}
 
-    inline bool IsNull() const {
-        return sub == 0;
-    }
+static inline int GetPrevMode(const CPlayerObject* player) {
+    return IsNull(player) ? 0 : player->m_mode->m_previous;
+}
 
-    inline int GetMode() const {
-        return IsNull() ? 0 : sub->mode;
-    }
-
-    inline int GetPrevMode() const {
-        return IsNull() ? 0 : sub->prevMode;
-    }
-};
-
-extern "C" float AirControlSideAttenuation__13CPlayerObjectFv(const Player* player) {
-    const char* p = (const char*)player;
+float CPlayerObject::AirControlSideAttenuation() {
     Frame frame;
-    frame.scale = *(const float*)(p + 0xAFC);
-    int current = player->GetMode();
+    frame.scale = m_airControl;
+    int current = GetMode(this);
     switch (current) {
     case 0x25:
         frame.scale = lbl_80279FBC;
@@ -58,13 +44,13 @@ extern "C" float AirControlSideAttenuation__13CPlayerObjectFv(const Player* play
     case 0x1F:
     case 0x20: {
         float* scale = &frame.scale;
-        const char* physics = *(const char* const*)(p + 0x114);
-        const V* source = physics ? (const V*)(physics + 0x1C) : (const V*)m_ZeroVector__6CActor;
+        CBasicPhysics* physics = m_physics;
+        const vector3* source = physics ? &physics->m_velocity : &CActor::m_ZeroVector;
         int x = *(const int*)&source->x, y = *(const int*)&source->y, z = *(const int*)&source->z;
-        *(int*)&frame.velocity.z = z;
-        *(int*)&frame.velocity.x = x;
-        *(int*)&frame.velocity.y = y;
-        float speed = x_sqrt__Ff(frame.velocity.x * frame.velocity.x + frame.velocity.z * frame.velocity.z);
+        *(int*)&frame.velocity[2] = z;
+        *(int*)&frame.velocity[0] = x;
+        *(int*)&frame.velocity[1] = y;
+        float speed = x_sqrt__Ff(frame.velocity[0] * frame.velocity[0] + frame.velocity[2] * frame.velocity[2]);
         float limit = lbl_80279FC0;
         float clamped = speed;
         if (speed > limit) clamped = limit;
@@ -77,32 +63,31 @@ extern "C" float AirControlSideAttenuation__13CPlayerObjectFv(const Player* play
     return frame.scale;
 }
 
-extern "C" float fn_8016A95C(const Player* player) {
-    const char* p = (const char*)player;
+extern "C" float fn_8016A95C(CPlayerObject* player) {
     Frame frame;
-    frame.scale = AirControlSideAttenuation__13CPlayerObjectFv(player);
-    if (*(const int*)(p + 0x8AC) == 2)
-        frame.scale = *(const float*)(p + 0x4A8);
+    frame.scale = player->AirControlSideAttenuation();
+    if (player->m_powerup == 2)
+        frame.scale = player->m_parameters.fStoneSideAirContAttenuate;
 
-    int current = player->GetMode();
+    int current = GetMode(player);
     switch (current) {
     case 0x25:
         frame.scale = lbl_80279FD0;
         break;
     case 0x1E:
-        if (player->GetPrevMode() == 0x25)
+        if (GetPrevMode(player) == 0x25)
             frame.scale = lbl_80279FD4;
         break;
     case 0x1F:
     case 0x20: {
         float* scale = &frame.scale;
-        const char* physics = *(const char* const*)(p + 0x114);
-        const V* source = physics ? (const V*)(physics + 0x1C) : (const V*)m_ZeroVector__6CActor;
+        CBasicPhysics* physics = player->m_physics;
+        const vector3* source = physics ? &physics->m_velocity : &CActor::m_ZeroVector;
         int x = *(const int*)&source->x, y = *(const int*)&source->y, z = *(const int*)&source->z;
-        *(int*)&frame.velocity.z = z;
-        *(int*)&frame.velocity.x = x;
-        *(int*)&frame.velocity.y = y;
-        float speed = x_sqrt__Ff(frame.velocity.x * frame.velocity.x + frame.velocity.z * frame.velocity.z);
+        *(int*)&frame.velocity[2] = z;
+        *(int*)&frame.velocity[0] = x;
+        *(int*)&frame.velocity[1] = y;
+        float speed = x_sqrt__Ff(frame.velocity[0] * frame.velocity[0] + frame.velocity[2] * frame.velocity[2]);
         float limit = lbl_80279FD8;
         float clamped = speed;
         if (speed > limit) clamped = limit;

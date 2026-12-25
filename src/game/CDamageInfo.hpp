@@ -1,8 +1,8 @@
 #ifndef GAME_CDAMAGEINFO_HPP
 #define GAME_CDAMAGEINFO_HPP
 
-class CActor {};
-class CParticle {};
+class CActor;
+class CParticle;
 
 class CDamageInfo {
     public:

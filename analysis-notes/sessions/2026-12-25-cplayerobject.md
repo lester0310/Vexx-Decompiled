@@ -69,26 +69,17 @@ These use `player.hpp` in place of `void*` and raw offsets. 286 files in this gr
 |---|---|---|
 | 1 | 95 | landed (ff458976) |
 | 2 | 42 | landed with this note. 9 of them still have some casts to `char*`, for places with no known member yet |
-| Left | 149 | old form unchanged. Most did not compile after the script, some compile with other registers or stack |
+| 3 | 100 | landed. Most were rewritten by hand: the method names from the mode tables gave the real signatures |
+| Left | 49 | being tried one by one |
 
 Batch 2 also changed shared headers: `SetAnimationMultiplier` of `CActor` takes a second `int` that it ignores, `CJinxedCamera` has its virtual functions 98-115, and `MiniGame::CMiniGameReferee` is new (functions 98-108).
 Both lists come from the method tables 0x802B9C28 and 0x802B68B8. `minigame_ai_class.hpp` has its own `CMiniGameReferee` with members and without these functions: join the two when a file needs both.
 
 Files left:
 
-`cplayerobject_moveactivehandclimbing`, `cplayerobject_orientplayeroncliff`, `fn_80167840`, `fn_80167990`, `fn_8016b604`, `fn_8016b6c0`, `fn_8016bfb4`, `fn_8016c218`,
-`fn_8016c84c`, `fn_8016c970`, `fn_8016cabc`, `fn_8016cd20`, `fn_8016cfd8`, `fn_8016d41c`, `fn_8016d55c`, `fn_8016d960`, `fn_8016dd68`, `fn_8016f340`, `fn_8016f5fc`, `fn_8016f868`,
-`fn_8017019c`, `fn_801704b4`, `fn_801710f0`, `fn_801715cc`, `fn_801716a4`, `fn_80171cb0`, `fn_801723ec`, `fn_801744cc`, `fn_801746a0`, `fn_80175520`, `fn_80175a7c`, `fn_80175bfc`,
-`fn_80176224`, `fn_80176ff4`, `fn_80177104`, `fn_80177690`, `fn_80179684`, `fn_80179810`, `fn_80179a58`, `fn_8017a2ec`, `fn_8017ad40`, `fn_8017c5cc`, `fn_8017c76c`, `fn_8017dfc0`,
-`fn_8017e100`, `fn_8017e210`, `fn_8017e384`, `fn_8017e50c`, `fn_8017e854`, `fn_8017f180`, `fn_8017ff0c`, `fn_80188da8`, `fn_80189048`, `fn_80189190`, `fn_801895c8`, `fn_8018a40c`,
-`fn_8018afb4`, `fn_8018b1a8`, `fn_8018c828`, `fn_8018ca1c`, `fn_8018d5ec`, `fn_8018f064`, `fn_8018f14c`, `fn_8018f2d0`, `fn_8018f658`, `fn_801931e4`, `fn_801931f0`, `fn_801931fc`,
-`fn_801932a4`, `fn_80193ad4`, `fn_80194550`, `fn_80194f38`, `fn_801956ec`, `fn_801965b8`, `fn_80196a84`, `fn_80196b10`, `fn_80196b8c`, `fn_80196d60`, `fn_80196e78`, `fn_80196edc`,
-`fn_80196f14`, `fn_80197078`, `fn_80197484`, `fn_80197574`, `fn_80197ab0`, `fn_80197c18`, `fn_80197cd8`, `fn_80197d78`, `fn_80197e38`, `fn_80197e70`, `fn_80197f6c`, `fn_8019826c`,
-`fn_80198314`, `fn_801983f4`, `fn_8019845c`, `fn_80198900`, `fn_80198970`, `fn_801989e0`, `fn_80198f18`, `fn_80199054`, `fn_801992fc`, `fn_8019945c`, `fn_801994e8`, `fn_801995ac`,
-`fn_8019a564`, `performance`, `player_air_scale`, `player_attack_air`, `player_attack_end`, `player_attack_release`, `player_camera_check`, `player_carry_pickup`,
-`player_carry_release`, `player_carry_throw_angle`, `player_carry_walk`, `player_carry_weight`, `player_cliff_climb_up`, `player_cliff_recovery`, `player_cliff_swing`,
-`player_climb_update`, `player_damage_burn`, `player_damage_electric`, `player_damage_flinch`, `player_damage_hazard`, `player_death_trigger`, `player_glide_landing`,
-`player_glide_roll`, `player_glide_turning`, `player_health_drain`, `player_health_heal`, `player_heart_absorb`, `player_interact_switch`, `player_invuln_timer`,
-`player_jump_transitions`, `player_ledge_grab`, `player_ledge_hop`, `player_portal_check`, `player_portal_enter`, `player_pound_impact`, `player_region_exit`,
-`player_respawn_point`, `player_spin_cutoff`, `player_suit_revert`, `player_swim_boost`, `player_swim_dive`, `player_swim_input`, `player_swim_paddle`, `player_water_exit`,
-`player_water_submerge`
+`fn_80167840`, `fn_8016cabc`, `fn_8016cd20`, `fn_8016d41c`, `fn_8016f340`, `fn_801715cc`, `fn_801744cc`, `fn_80175bfc`, `fn_80176ff4`, `fn_80177104`, `fn_80179684`,
+`fn_80179a58`, `fn_8017ad40`, `fn_8017c76c`, `fn_8017e210`, `fn_8017e384`, `fn_8017f180`, `fn_8017ff0c`, `fn_8018a40c`, `fn_8018afb4`, `fn_8018b1a8`, `fn_8018c828`,
+`fn_8018ca1c`, `fn_8018d5ec`, `fn_8018f2d0`, `fn_801956ec`, `fn_801965b8`, `fn_80196b8c`, `fn_8019a564`, `performance`, `player_cliff_recovery`, `player_climb_update`,
+`player_damage_burn`, `player_damage_electric`, `player_damage_flinch`, `player_damage_hazard`, `player_glide_landing`, `player_glide_turning`, `player_health_drain`,
+`player_interact_switch`, `player_invuln_timer`, `player_jump_transitions`, `player_ledge_grab`, `player_ledge_hop`, `player_respawn_point`, `player_spin_cutoff`,
+`player_suit_revert`, `player_swim_dive`, `player_swim_paddle`

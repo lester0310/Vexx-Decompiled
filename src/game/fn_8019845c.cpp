@@ -1,4 +1,7 @@
 
+
+#include "game/player.hpp"
+
 extern "C" {
 extern const float lbl_8027CF40;
 extern const float lbl_8027CF44;
@@ -7,8 +10,10 @@ extern const float lbl_8027CF4C;
 extern const float lbl_8027CF50;
 extern const float lbl_8027CF54;
 
-int DesiredWalkAnimPair__13CPlayerObjectCFfRf(const void* self, float* outFrac, float val) {
-    (void)self;
+}
+
+int CPlayerObject::DesiredWalkAnimPair(float val, float& outFrac) const {
+    (void)this;
     int tier;
     if (val > lbl_8027CF40) {
         tier = 5;
@@ -25,7 +30,7 @@ int DesiredWalkAnimPair__13CPlayerObjectCFfRf(const void* self, float* outFrac, 
     }
 
     float low = lbl_8027CF50;
-    *outFrac = low;
+    outFrac = low;
     if (tier >= 2 && tier <= 4) {
         float high = lbl_8027CF54;
         switch (tier) {
@@ -42,8 +47,7 @@ int DesiredWalkAnimPair__13CPlayerObjectCFfRf(const void* self, float* outFrac, 
             high = lbl_8027CF40;
             break;
         }
-        *outFrac = (val - low) / (high - low);
+        outFrac = (val - low) / (high - low);
     }
     return tier;
-}
 }

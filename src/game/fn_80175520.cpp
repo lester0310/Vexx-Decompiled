@@ -1,59 +1,30 @@
+#include "game/player.hpp"
+
 extern "C" {
 extern const float lbl_8027A498; // 0.0f
 float x_sqrt__Ff(float x);
 }
 
-struct Vec3 {
-    float x, y, z;
-
-    inline void Zero() {
-        float zero = lbl_8027A498;
-        x = y = z = zero;
-    }
-
-    inline Vec3& operator-=(const Vec3& rhs) {
-        x -= rhs.x;
-        y -= rhs.y;
-        z -= rhs.z;
-        return *this;
-    }
-
-    inline float Length() const {
-        return x_sqrt__Ff(x * x + y * y + z * z);
-    }
-};
-
 class CWallClimber {
 public:
-    Vec3 Position();
+    vector3 Position();
 };
 
-struct Self80175520 {
-    char pad0[0x9B4];
-    CWallClimber* climbers[3];
-    Vec3 pos0;    // 0x9C0
-    Vec3 pos1;    // 0x9CC
-    Vec3 posA;    // 0x9D8
-    Vec3 posB;    // 0x9E4
-    int lowIdx;   // 0x9F0
-    int highIdx;  // 0x9F4
-    int equal;    // 0x9F8
-    float dist;   // 0x9FC
-    float dy;     // 0xA00
-    float distXZ; // 0xA04
-    char pad1[0xA64 - 0xA08];
-    int idx;      // 0xA64
-};
+static inline void Zero(vector3& v) {
+    float zero = lbl_8027A498;
+    v.x = v.y = v.z = zero;
+}
 
-extern "C" void GetClimbState__13CPlayerObjectFv(Self80175520* self) {
-    self->pos0 = self->climbers[0]->Position();
-    self->pos1 = self->climbers[1]->Position();
+void CPlayerObject::GetClimbState() {
+    unknown2496 = m_leftClimber->Position();
+    unknown2508 = m_rightClimber->Position();
 
-    if (self->idx != 2) {
-        self->posA = self->climbers[self->idx]->Position();
+    if (m_movingHand != 2) {
+        CWallClimber** climbers = &m_leftClimber;
+        unknown2520 = climbers[m_movingHand]->Position();
 
         int other;
-        switch (self->idx) {
+        switch (m_movingHand) {
         case 0:
             other = 1;
             break;
@@ -64,33 +35,33 @@ extern "C" void GetClimbState__13CPlayerObjectFv(Self80175520* self) {
             other = 2;
             break;
         }
-        self->posB = self->climbers[other]->Position();
+        unknown2532 = climbers[other]->Position();
     } else {
-        self->posA.Zero();
-        self->posB.Zero();
+        Zero(unknown2520);
+        Zero(unknown2532);
     }
 
-    float y0 = self->pos0.y;
-    float y1 = self->pos1.y;
-    self->lowIdx = 2;
-    self->highIdx = 2;
-    self->equal = 0;
+    float y0 = unknown2496.y;
+    float y1 = unknown2508.y;
+    unknown2544 = 2;
+    unknown2548 = 2;
+    unknown2552 = 0;
     if (y0 > y1) {
-        self->highIdx = 0;
-        self->lowIdx = 1;
+        unknown2548 = 0;
+        unknown2544 = 1;
     } else if (y0 < y1) {
-        self->lowIdx = 0;
-        self->highIdx = 1;
+        unknown2544 = 0;
+        unknown2548 = 1;
     } else {
-        self->equal = 1;
+        unknown2552 = 1;
     }
 
-    self->dy = self->posA.y - self->posB.y;
+    unknown2560 = unknown2520.y - unknown2532.y;
 
-    Vec3 diff = self->pos0;
-    diff -= self->pos1;
-    self->dist = diff.Length();
+    vector3 diff = unknown2496;
+    diff -= unknown2508;
+    unknown2556 = diff.Length();
 
     diff.y = lbl_8027A498;
-    self->distXZ = diff.Length();
+    unknown2564 = diff.Length();
 }

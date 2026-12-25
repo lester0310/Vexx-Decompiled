@@ -1,18 +1,18 @@
 // Vexx (GJXP51)
+
+#include "game/player.hpp"
+
 extern "C" {
-struct Entry {
-    int id;
-    int pad[4];
-};
 
-extern Entry lbl_8031D470[194];
+extern PlayerModeDataStruct lbl_8031D470[194];
 
-Entry* GetModeData__13CPlayerObjectCF13eMascotAIMode(void* this_ptr, int id) {
+}
+
+const PlayerModeDataStruct* CPlayerObject::GetModeData(eMascotAIMode id) const {
     for (int i = 0; i < 194; i++) {
-        if (lbl_8031D470[i].id == id) {
+        if (lbl_8031D470[i].m_mode == id) {
             return &lbl_8031D470[i];
         }
     }
     return 0;
-}
 }

@@ -1,19 +1,23 @@
+#include "game/player.hpp"
+
 struct Sub {
     int pad;
     int val;
 };
 
 extern "C" {
-int fn_80178218(void*);
+int fn_80178218(const CPlayerObject*);
 
-int IsOnWaterSurface__13CPlayerObjectCFv(void* self) {
+}
+
+int CPlayerObject::IsOnWaterSurface() const {
     int ret = 0;
-    int c = fn_80178218(self);
+    int c = fn_80178218(this);
     Sub* s2 = (Sub*)c;
     if (c != 0) {
         ret = 1;
     } else {
-        Sub* s = *(Sub**)((char*)self + 0x144);
+        Sub* s = reinterpret_cast<Sub*>(m_mode.Get());
 
         int either = 0;
         int v = 0;
@@ -34,5 +38,4 @@ int IsOnWaterSurface__13CPlayerObjectCFv(void* self) {
         if (either) ret = 1;
     }
     return ret;
-}
 }

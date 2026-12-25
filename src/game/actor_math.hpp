@@ -41,6 +41,7 @@ struct vector3 {
     }
     float LengthSquared() const { return x * x + y * y + z * z; }
     float Length() const { return x_sqrt__Ff(LengthSquared()); }
+    vector3 Cross(const vector3& v) const { return vector3(y * v.z - z * v.y, z * v.x - x * v.z, x * v.y - y * v.x); }
     float Dot(const vector3& v) const { return x * v.x + y * v.y + z * v.z; }
 };
 

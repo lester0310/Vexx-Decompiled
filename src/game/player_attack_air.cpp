@@ -1,37 +1,40 @@
+#include "game/player.hpp"
+
 extern "C" {
 extern const float lbl_8027BF18;
 void AddFloatingPhysics__6CActor(void*);
 
-void GivePowerup__13CPlayerObjectFQ213CPlayerObject17PlayerPowerupType(char* p, int arg) {
-    *(int*)(p + 2220) = arg;
+}
+
+void CPlayerObject::GivePowerup(CPlayerObject::PlayerPowerupType arg) {
+    m_powerup = arg;
     if (arg == 2) {
-        char* phys = *(char**)(p + 280);
+        CFloatingPhysics* phys = m_floatingPhysics.Get();
         float v1;
         if (phys != 0) {
-            v1 = *(float*)(phys + 24);
+            v1 = phys->m_density;
         } else {
             v1 = lbl_8027BF18;
         }
-        *(float*)(p + 2224) = v1;
+        unknown2224[0] = v1;
 
-        phys = *(char**)(p + 280);
+        phys = m_floatingPhysics.Get();
         float v2;
         if (phys != 0) {
-            v2 = *(float*)(phys + 4);
+            v2 = phys->m_area;
         } else {
             v2 = lbl_8027BF18;
         }
-        *(float*)(p + 2228) = v2;
+        unknown2224[1] = v2;
 
-        if (*(void**)(p + 280) == 0) {
-            AddFloatingPhysics__6CActor(p);
+        if (m_floatingPhysics.Get() == 0) {
+            AddFloatingPhysics__6CActor(this);
         }
-        *(float*)(*(char**)(p + 280) + 24) = *(float*)(p + 1172);
+        m_floatingPhysics->m_density = m_parameters.fStoneDensity;
 
-        if (*(void**)(p + 280) == 0) {
-            AddFloatingPhysics__6CActor(p);
+        if (m_floatingPhysics.Get() == 0) {
+            AddFloatingPhysics__6CActor(this);
         }
-        *(float*)(*(char**)(p + 280) + 4) = *(float*)(p + 1176);
+        m_floatingPhysics->m_area = m_parameters.fStoneDrag;
     }
-}
 }

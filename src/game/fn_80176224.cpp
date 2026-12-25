@@ -1,26 +1,26 @@
-struct Vec3 {
-    float x, y, z;
-};
+
+
+#include "game/player.hpp"
 
 extern "C" {
 extern const float lbl_8027A4E8;
-int SurfaceIsWall__13CPlayerObjectCF7vector3(void* self, const Vec3* pos);
 
-static inline bool HasPtr(const void* p) {
+static inline bool HasPtr(const CActorMode* p) {
     return p != 0;
 }
 
-void HandleKnockedBackSphereCollision__13CPlayerObjectFR6CActorR10CCollisionR18CCollisionResponse(char* self, void* unused, const char* arg2) {
-    (void)unused;
-    Vec3 pos = *(const Vec3*)(arg2 + 0x24);
+}
+
+void CPlayerObject::HandleKnockedBackSphereCollision(CActor& unused, CCollision& arg2, CCollisionResponse&) {
+    (void)&unused;
     int canTransition = 0;
-    int c = SurfaceIsWall__13CPlayerObjectCF7vector3(self, &pos);
+    int c = SurfaceIsWall(arg2.m_normal);
     int* m2 = (int*)c;
     if (c == 0) {
-        int* m = *(int**)(self + 0x144);
+        CActorMode* m = m_mode.Get();
         int isNull = (m == 0);
         int v1 = 0;
-        m2 = m;
+        m2 = reinterpret_cast<int*>(m);
         if (!isNull)
             v1 = *m2;
         if (v1 != 103) {
@@ -31,7 +31,7 @@ void HandleKnockedBackSphereCollision__13CPlayerObjectFR6CActorR10CCollisionR18C
                 int v3 = 0;
                 m2 = (int*)v3;
                 if (!isNull)
-                    v3 = *m;
+                    v3 = m->m_current;
                 m2 = (int*)v1;
                 if (v3 != 101) {
                     canTransition = 1;
@@ -41,24 +41,20 @@ void HandleKnockedBackSphereCollision__13CPlayerObjectFR6CActorR10CCollisionR18C
     }
 
     if (canTransition != 0) {
-        float* p512 = *(float**)(self + 0x200);
-        int dead = (p512 == 0 || p512[1] <= lbl_8027A4E8);
-        typedef void (*VFn)(void*, int);
+        CActorHealth* p512 = m_health.Get();
+        int dead = (p512 == 0 || p512->m_health <= lbl_8027A4E8);
         if (dead != 0) {
-            char* mode = *(char**)(self + 0x144);
+            CActorMode* mode = m_mode.Get();
             if (HasPtr(mode)) {
-                *(int*)(mode + 0x24) = 0;
+                mode->m_isLocked = 0;
             }
-            char* vt = *(char**)(self + 0x260);
-            ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 190);
-            char* mode2 = *(char**)(self + 0x144);
+            SetMode(190);
+            CActorMode* mode2 = m_mode.Get();
             if (HasPtr(mode2)) {
-                *(int*)(mode2 + 0x24) = 1;
+                mode2->m_isLocked = 1;
             }
         } else {
-            char* vt = *(char**)(self + 0x260);
-            ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 103);
+            SetMode(103);
         }
     }
-}
 }

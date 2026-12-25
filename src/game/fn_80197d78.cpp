@@ -1,19 +1,23 @@
+#include "game/player.hpp"
+
 extern "C" {
-int fn_801983CC(void*);
+int fn_801983CC(CPlayerObject*);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
 
-void HandleCreatureAttacked__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackTypeP9CCreaturei(char* self, int mode, char* actor, int flag) {
+}
+
+void CPlayerObject::HandleCreatureAttacked(CPlayerAttack::PlayerAttackType mode, CCreature* actor, int flag) {
     switch (mode) {
     case 1: {
-        *(int*)(self + 0x564) = mode;
-        if (fn_801983CC(self) == 0) {
-            void* sp = self + 0x578;
-            char* target;
-            if (flag == 0 || (*(int*)(actor + 0x268) & 0x100) == 0) {
+        unknown1380 = mode;
+        if (fn_801983CC(this) == 0) {
+            ActorRef* sp = &m_target;
+            void* target;
+            if (flag == 0 || (*(int*)(reinterpret_cast<char*>(actor) + 0x268) & 0x100) == 0) {
                 target = 0;
             } else {
                 int b = 1;
-                if ((*(unsigned int*)(actor + 0x34) & 0x40) == 0)
+                if ((*(unsigned int*)(reinterpret_cast<char*>(actor) + 0x34) & 0x40) == 0)
                     b = 0;
                 if (b != 0)
                     target = 0;
@@ -25,12 +29,10 @@ void HandleCreatureAttacked__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType
         break;
     }
     case 2:
-        *(int*)(self + 0x568) = 1;
+        *(int*)(unknown1384) = 1;
         break;
     case 3:
-        *(int*)(self + 0x56c) = 1;
+        *(int*)(reinterpret_cast<char*>(this) + 0x56c) = 1;
         break;
     }
 }
-}
-

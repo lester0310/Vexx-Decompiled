@@ -1,29 +1,34 @@
-extern "C" {
-void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void* safePtr);
+#include "game/player.hpp"
 
-void* CheckForSpecialCarrier__13CPlayerObjectCFv(char* self) {
-    char* sub = *(char**)(self + 0x144);
+class CWallClimber {
+public:
+    char unknown0[40];
+    ActorRef m_carrier;  // 40. INFERRED: the name
+};
+
+CActor* CPlayerObject::CheckForSpecialCarrier() const {
+    CActorMode* sub = m_mode.Get();
     int mode = 0;
     if (sub != 0) {
-        mode = *(int*)sub;
+        mode = sub->m_current;
     }
     switch (mode) {
     case 0x26:
     case 0x27:
     case 0x28:
     case 0x29:
-        return *(void**)(self + 0x3804);
+        return m_grip.m_left;
 
     case 0x49:
     case 0x4a:
     case 0x4b:
-        return *(void**)(self + 0xa90);
+        return m_pole;
 
     case 0x4c:
-        return *(void**)(self + 0xa90);
+        return m_pole;
 
     case 0x50:
-        return *(void**)(self + 0xa90);
+        return m_pole;
 
     case 0x2a:
     case 0x2c:
@@ -34,12 +39,11 @@ void* CheckForSpecialCarrier__13CPlayerObjectCFv(char* self) {
     case 0x33:
     case 0x34:
     case 0x35: {
-        char* ptr = *(char**)(self + 0x9b4);
-        return __opP6CActor__Ct8safe_ptr1Z6CActor(ptr + 0x28);
+        CWallClimber* ptr = m_leftClimber;
+        return ptr->m_carrier.Get();
     }
 
     default:
         return 0;
     }
-}
 }

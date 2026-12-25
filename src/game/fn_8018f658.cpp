@@ -1,6 +1,6 @@
-struct Vec3 {
-    float x, y, z;
-};
+
+
+#include "game/player.hpp"
 
 struct Mat4 {
     float m[4][4];
@@ -13,22 +13,23 @@ extern const float lbl_8027C4F4;
 extern const float lbl_8027C4F8;
 extern const float lbl_8027C4FC;
 
-void* Refresh__6CActorCFv(const void* obj);
-void SetShadowLightSourcePosition__14CShadowManagerF7vector3(void* matMgr, Vec3 pos);
+void SetShadowLightSourcePosition__14CShadowManagerF7vector3(void* matMgr, vector3 pos);
 
-static inline int ReadMode(int* m) {
+static inline int ReadMode(CActorMode* m) {
     int isNull = m == 0;
     int v = 0;
     if (!isNull)
-        v = *m;
+        v = m->m_current;
     return v;
 }
 
-void SetupPlayerShadowLightPosition__13CPlayerObjectFv(char* self) {
-    int* mode = *(int**)(self + 0x144);
-    Vec3 offset;
-    Vec3* d = &offset;
-    void* tmp = self;
+}
+
+void CPlayerObject::SetupPlayerShadowLightPosition() {
+    CActorMode* mode = m_mode.Get();
+    vector3 offset;
+    vector3* d = &offset;
+    void* tmp = this;
 
     offset.x = lbl_8027C4F0;
     d->y = lbl_8027C4F4;
@@ -36,7 +37,7 @@ void SetupPlayerShadowLightPosition__13CPlayerObjectFv(char* self) {
 
     int second;
     int missing = mode == 0;
-    Vec3* p = d;
+    vector3* p = d;
     d = 0;
     // Keep the copied mode pointer for 43 through 48. The last read uses the original.
     // Reuse the temporary for the virtual table after the mode checks.
@@ -52,27 +53,26 @@ void SetupPlayerShadowLightPosition__13CPlayerObjectFv(char* self) {
         p->y = lbl_8027C4F8;
         p->z = lbl_8027C4FC;
 
-        if (*(unsigned char*)(self + 0x32) != 0) {
-            typedef void (*VFn1)(void*, void*);
-            tmp = *(char**)(self + 0x260);
+        if (m_oldParts != 0) {
+            typedef void (*VFn1)(void*, const matrix4*);
+            tmp = *(char**)(reinterpret_cast<char*>(this) + 0x260);
             char* vt = (char*)tmp + 0x308;
-            char* adjusted = self + *(short*)vt;
-            void* sub = *(void**)(self + 0x7C);
-            void* ref = (sub != 0) ? Refresh__6CActorCFv(sub) : 0;
+            char* adjusted = reinterpret_cast<char*>(this) + *(short*)vt;
+            CActor* sub = m_parent;
+            const matrix4* ref = (sub != 0) ? sub->Refresh() : 0;
             (*(VFn1*)(vt + 4))(adjusted, ref);
-            *(unsigned char*)(self + 0x32) = 0;
+            m_oldParts = 0;
         }
 
-        const Mat4* mat = (const Mat4*)(self + 0x148);
+        const Mat4* mat = (const Mat4*)(&m_objectToWorld);
         float x = offset.x;
         float y = p->y;
         float z = p->z;
-        Vec3 world;
-        Vec3* w = &world;
+        vector3 world;
+        vector3* w = &world;
         world.x = mat->m[0][0] * x + mat->m[1][0] * y + mat->m[2][0] * z + mat->m[3][0];
         world.y = mat->m[0][1] * x + mat->m[1][1] * y + mat->m[2][1] * z + mat->m[3][1];
         world.z = mat->m[0][2] * x + mat->m[1][2] * y + mat->m[2][2] * z + mat->m[3][2];
         SetShadowLightSourcePosition__14CShadowManagerF7vector3(*(void**)(_g_pMaterialManager + 4), *w);
     }
-}
 }

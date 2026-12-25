@@ -1,34 +1,31 @@
 
-struct Vec3
-{
-  float x;
-  float y;
-  float z;
-};
+
+#include "game/player.hpp"
+
 extern "C" {
 extern const float lbl_8027A04C;
 extern const float lbl_8027A050;
 extern const float lbl_8027A054;
 extern const float lbl_8027A058;
 float x_sqrt__Ff(float);
-inline static int HasTarget(const void *p)
-{
+inline static int HasTarget(const void* p) {
   return p != 0;
 }
 
-float CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(const char *self)
-{
-  const char *target = *((const char * const *) (self + 0x288));
+}
+
+float CPlayerObject::CalculateDesiredHorizontalVelocityScale() const {
+  const char *target = (const char*)m_miniGameAI;
   const float *new_var;
   if (HasTarget(target))
   {
     return *((const float *) (target + 0x2A0));
   }
-  struct Vec3 v;
-  struct Vec3 *pv = &v;
+  vector3 v;
+  vector3 *pv = &v;
   float zero = lbl_8027A04C;
-  v.x = *((const float *) (self + 1444));
-  v.y = *((const float *) (self + 1448));
+  v.x = m_stickX;
+  v.y = m_stickY;
   v.z = zero;
   float len = x_sqrt__Ff(((v.x * v.x) + (pv->y * pv->y)) + (pv->z * pv->z));
   float min_val = lbl_8027A050;
@@ -38,5 +35,4 @@ float CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(const char *se
     result = (len - min_val) * lbl_8027A058;
   }
   return result;
-}
 }

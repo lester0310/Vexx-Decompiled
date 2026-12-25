@@ -37,7 +37,13 @@ public:
     vector3 m_point;         // 44
     float m_time;            // 56
 };
-struct PlayerModeDataStruct;
+// What the player does in one mode. INFERRED: the member names, from GetModeData and SetModeData.
+struct PlayerModeDataStruct {
+    int m_mode;        // 0
+    float m_gravity;   // 4
+    float m_friction;  // 8
+    int unknown12[2];
+};
 enum eMascotAIMode { kNoMode };
 enum ePlayerCurrentlyMovingHand { kNoHand };
 
@@ -242,13 +248,13 @@ class CPlayerClimb {
 public:
     void Setup(CPlayerObject* player);  // INFERRED: the name
     int ShimmyNotClimbing();
-    void GetClimbingHandPosition(ePlayerCurrentlyMovingHand);
+    vector3 GetClimbingHandPosition(ePlayerCurrentlyMovingHand);
     int IsClimbingHandStarted(ePlayerCurrentlyMovingHand);
     void LimitArmsForClimbRight(vector3&);
     void LimitArmsForClimbUp(vector3&);
     const matrix4* ClimbingArmIKResolve(const matrix4*, int, ePlayerCurrentlyMovingHand);
     void InitializeAClimbAnimationHandPositionsSlotForIK(eMascotAIMode);
-    void ClimbGetNextHandDelta(ePlayerCurrentlyMovingHand);
+    vector3 ClimbGetNextHandDelta(ePlayerCurrentlyMovingHand);
     void UpdateArmTrackingStatus();
     void SetClimbingMode();
     void SetMonkeyBarClimbingMode();
@@ -284,7 +290,9 @@ class CJinxedCamera : public CActor {
 public:
     char unknown616[1320 - 616];
     float m_blendTime;     // 1320
-    char unknown1324[1476 - 1324];
+    char unknown1324[1356 - 1324];
+    vector3 m_lookPosition;  // 1356: FirstPersonSetup copies it. INFERRED: the name
+    char unknown1368[1476 - 1368];
     unsigned int m_flags;  // 1476
     char unknown1480[1784 - 1480];
     ActorRef m_subject;    // 1784: the actor that it follows
@@ -331,6 +339,7 @@ public:
 class CPlayerObject : public CActor {
 public:
     enum ePlayerAction { kNoAction };
+    enum PlayerPowerupType { kGlidePowerup };
 
     virtual const dynamic_cast_info_type* fn_800D221C() const;  // 1: fn_80193190
     virtual void Update(float);  // 2
@@ -459,7 +468,7 @@ public:
     int AttemptToHandleActionButtonPress();
     int AttemptToHandleJumpButtonPress();
     void LoseCurrentPowerup();
-    void SetCurrentWalkAnim(eMascotAIMode, int);
+    void GivePowerup(CPlayerObject::PlayerPowerupType);
     void UpdateWalkAnimPair();
     int CanStandFromCrouch();
     float DesiredLookAtYCoordinateOffset(float) const;
@@ -520,6 +529,7 @@ public:
     int InFallingMode() const;
     int CheckForCarriedActorDisappearing();
     int ActorProximityAllowsActivation(const CActor&) const;
+    void StartAttack(CPlayerAttack::PlayerAttackType);
     void ContactWithInhibitor(CActor*);
     void UpdateInhibitorBreakValue(float, int);
     float GetLiftActorRotationForTime(float);
@@ -553,13 +563,8 @@ public:
     void UpdateFootTracking(float);
     void SetVelocityOverride(const vector3&, float, int);
     float GetVelocityOverrideRemaining() const;
-    static void GlideAdvance(CActor&, float);
     int AttemptToHandleMightyGauntlets();
     void InitializeInventory();
-    static void WaterLeapToShoreAdvance(CActor&, float);
-    static void FlinchAdvance(CActor&, float);
-    static void JumpCarryingActorSetup(CActor&);
-    static void IgniteGauntletsExit(CActor&);
     void HandleFirstPersonToggle();
     void FirstPersonOff();
     void BattleCamOn();
@@ -578,21 +583,35 @@ public:
     static void WalkAdvance(CActor&, float);
     static void JogAdvance(CActor&, float);
     static void RunAdvance(CActor&, float);
-    static void CrouchedIdleAdvance(CActor&, float);
+    static void StoneRunAdvance(CActor&, float);
+    static void PushAdvance(CActor&, float);
+    static void SkidAdvance(CActor&, float);
     static void FirstPersonSetup(CActor&);
     static void FirstPersonAdvance(CActor&, float);
     static void FirstPersonWaterSetup(CActor&);
     static void FirstPersonWaterAdvance(CActor&, float);
     static void FlySetup(CActor&);
     static void FlyAdvance(CActor&, float);
+    static void JumpAdvance(CActor&, float);
     static void FallAdvance(CActor&, float);
+    static void GlideSetup(CActor&);
+    static void GlideAdvance(CActor&, float);
+    static void LongJumpSetup(CActor&);
+    static void LedgePullupSetup(CActor&);
+    static void LedgePullupAdvance(CActor&, float);
+    static void GroundBlastAdvance(CActor&, float);
+    static void PunchAttackSetup(CActor&);
+    static void PunchAttackAdvance(CActor&, float);
     static void FuryAttackAdvance(CActor&, float);
+    static void Punch3AltChargeHoldAdvance(CActor&, float);
+    static void DashUppercutAdvance(CActor&, float);
     static void WaterSurfaceIdleSetup(CActor&);
     static void WaterSurfaceIdleAdvance(CActor&, float);
     static void WaterSurfaceSwimAdvance(CActor&, float);
     static void UnderwaterIdleAdvance(CActor&, float);
     static void UnderwaterSwimAdvance(CActor&, float);
     static void WaterBurstLeapSetup(CActor&);
+    static void WaterNormalLeapAdvance(CActor&, float);
     static void PoleClimbSetup(CActor&);
     static void PoleClimbOnAdvance(CActor&, float);
     static void PoleIdleAdvance(CActor&, float);
@@ -600,14 +619,24 @@ public:
     static void PoleClimbAdvance(CActor&, float);
     static void PoleSitSetup(CActor&);
     static void PoleSitAdvance(CActor&, float);
+    static void PoleSitLeapSetup(CActor&);
+    static void WallJumpFallAdvance(CActor&, float);
+    static void FlareKickSetup(CActor&);
     static void LiftActorAdvance(CActor&, float);
     static void IdleCarryingActorAdvance(CActor&, float);
     static void WalkCarryingActorAdvance(CActor&, float);
     static void ThrowActorAdvance(CActor&, float);
     static void DeathAdvance(CActor&, float);
     static void OnFireAdvance(CActor&, float);
+    static void ShockedAdvance(CActor&, float);
+    static void InhibitorShakeSetup(CActor&);
     static void SumoGrabAdvance(CActor&, float);
     static void DangleAdvance(CActor&, float);
+    static void LosePowerupAdvance(CActor&, float);
+    static void SkidToStopAdvance(CActor&, float);
+    static void WallSneakIdleAdvance(CActor&, float);
+    static void WallSneakMoveAdvance(CActor&, float);
+    static void WallSneakPeekAdvance(CActor&, float);
     static const matrix4* HeadTrackCallBack(const matrix4*, const matrix4*, const vector3&, int, void*);
     static const matrix4* IdentityBoneCallBack(const matrix4*, const matrix4*, const vector3&, int, void*);
     static const matrix4* ClimbingRightHandBoneCallBack(const matrix4*, const matrix4*, const vector3&, int, void*);
@@ -615,6 +644,8 @@ public:
     static const matrix4* ClimbingLegsBoneCallBack(const matrix4*, const matrix4*, const vector3&, int, void*);
     static void ClimbIdleAdvance(CActor&, float);
     static void ClimbSetup(CActor&);
+    static void LedgeShimmyRightAdvance(CActor&, float);
+    static void LedgeShimmyLeftAdvance(CActor&, float);
     static void LedgeShimmyExit(CActor&);
     static void LedgeHangAdvance(CActor&, float);
     static void ClimbDownAdvance(CActor&, float);
@@ -623,17 +654,62 @@ public:
     static void ClimbLeapCatchSetup(CActor&);
     static void ClimbLeapFallAdvance(CActor&, float);
     static void ClimbLeapCatchAdvance(CActor&, float);
+    static void MonkeyBarForwardSetup(CActor&);
+    static void MonkeyBarForwardExit(CActor&);
+    static void MonkeyBarIdleExit(CActor&);
     static void SlopeSlideAdvance(CActor&, float);
     static void LeaningRootBoneCallBack(const matrix4*, const matrix4*, const vector3&, int, void*);
     static void LeaningSpineBoneCallBack(const matrix4*, const matrix4*, const vector3&, int, void*);
     static const matrix4* FootTrackingBoneCallBack(const matrix4*, const matrix4*, const vector3&, int, void*);
+    static void* Make(const char*, const char*, const char*);
+    static void LinkEventModeSetup(CActor&);
     static void IdleSetup(CActor&);
     static void IdleExit(CActor&);
-    static void SkidAdvance(CActor&, float);
+    static void SneakSetup(CActor&);
+    static void SneakExit(CActor&);
+    static void WalkSetup(CActor&);
+    static void WalkExit(CActor&);
+    static void JogSetup(CActor&);
+    static void JogExit(CActor&);
+    static void RunSetup(CActor&);
+    static void RunExit(CActor&);
+    static void StoneRunSetup(CActor&);
+    static void StoneRunExit(CActor&);
+    static void PushSetup(CActor&);
+    static void PushExit(CActor&);
+    static void CrouchedIdleSetup(CActor&);
+    static void CrouchedIdleAdvance(CActor&, float);
+    static void CrouchedIdleExit(CActor&);
+    static void SkidSetup(CActor&);
+    static void SkidExit(CActor&);
     static void FirstPersonExit(CActor&);
     static void FirstPersonWaterExit(CActor&);
     static void FlyExit(CActor&);
     static void JumpSetup(CActor&);
+    static void DoubleJumpSetup(CActor&);
+    static void FallSetup(CActor&);
+    static void FallExit(CActor&);
+    static void DeadFallingSetup(CActor&);
+    static void DeadFallingAdvance(CActor&, float);
+    static void DeadFallingExit(CActor&);
+    static void GlideExit(CActor&);
+    static void LedgePullupExit(CActor&);
+    static void GroundBlastSetup(CActor&);
+    static void GroundBlastExit(CActor&);
+    static void PunchAttackExit(CActor&);
+    static void FuryAttackSetup(CActor&);
+    static void FuryAttackExit(CActor&);
+    static void FuryEndSetup(CActor&);
+    static void FuryEndExit(CActor&);
+    static void Punch3AltChargeSetup(CActor&);
+    static void Punch3AltChargeAdvance(CActor&, float);
+    static void Punch3AltChargeExit(CActor&);
+    static void Punch3AltChargeHoldSetup(CActor&);
+    static void Punch3AltChargeHoldExit(CActor&);
+    static void UppercutSetup(CActor&);
+    static void UppercutAdvance(CActor&, float);
+    static void DashUppercutSetup(CActor&);
+    static void DashUppercutExit(CActor&);
     static void WaterSurfaceIdleExit(CActor&);
     static void WaterSurfaceSwimSetup(CActor&);
     static void WaterSurfaceSwimExit(CActor&);
@@ -642,11 +718,55 @@ public:
     static void UnderwaterSwimSetup(CActor&);
     static void UnderwaterSwimExit(CActor&);
     static void WaterBurstLeapAdvance(CActor&, float);
+    static void WaterBurstLeapExit(CActor&);
+    static void WaterNormalLeapSetup(CActor&);
+    static void WaterNormalLeapExit(CActor&);
+    static void WaterLeapToShoreSetup(CActor&);
+    static void WaterLeapToShoreAdvance(CActor&, float);
+    static void WaterLeapToShoreExit(CActor&);
     static void PoleIdleSetup(CActor&);
     static void PoleClimbOnSetup(CActor&);
     static void PoleClimbOnExit(CActor&);
     static void PoleClimbExit(CActor&);
+    static void PoleSitExit(CActor&);
+    static void PoleClimbLeapSetup(CActor&);
+    static void WallGrabSetup(CActor&);
+    static void WallGrabAdvance(CActor&, float);
+    static void WallGrabExit(CActor&);
+    static void WallJumpSetup(CActor&);
+    static void WallJumpFallSetup(CActor&);
+    static void PulseJumpSetup(CActor&);
+    static void SSlideBellySplatSetup(CActor&);
+    static void SSlideBellySplatAdvance(CActor&, float);
+    static void SSlideBellySplatExit(CActor&);
+    static void FlareKickAdvance(CActor&, float);
+    static void FlareKickExit(CActor&);
+    static void SwanDiveSetup(CActor&);
+    static void SwanDiveAdvance(CActor&, float);
+    static void SwanDiveExit(CActor&);
+    static void CrouchedSkidSetup(CActor&);
     static void CrouchedSkidAdvance(CActor&, float);
+    static void CrouchedSkidExit(CActor&);
+    static void NudgedIntentionalSetup(CActor&);
+    static void NudgedIntentionalExit(CActor&);
+    static void NudgedUnintentionalSetup(CActor&);
+    static void NudgedUnintentionalExit(CActor&);
+    static void NudgedWaterSetup(CActor&);
+    static void NudgedWaterAdvance(CActor&, float);
+    static void NudgedWaterExit(CActor&);
+    static void KnockedBackAdvance(CActor&, float);
+    static void KnockedBackLandAdvance(CActor&, float);
+    static void KnockedBackGetupAdvance(CActor&, float);
+    static void FlinchSetup(CActor&);
+    static void FlinchAdvance(CActor&, float);
+    static void FlinchExit(CActor&);
+    static void LiftActorSetup(CActor&);
+    static void LiftActorExit(CActor&);
+    static void IdleCarryingActorSetup(CActor&);
+    static void IdleCarryingActorExit(CActor&);
+    static void WalkCarryingActorSetup(CActor&);
+    static void WalkCarryingActorExit(CActor&);
+    static void JumpCarryingActorSetup(CActor&);
     static void JumpCarryingActorAdvance(CActor&, float);
     static void FallCarryingActorSetup(CActor&);
     static void FallCarryingActorAdvance(CActor&, float);
@@ -654,12 +774,70 @@ public:
     static void ThrowActorExit(CActor&);
     static void WallKnockbackSetup(CActor&);
     static void WallKnockbackAdvance(CActor&, float);
+    static void WallKnockbackExit(CActor&);
     static void DeathSetup(CActor&);
+    static void DeathExit(CActor&);
+    static void FallToDeathSetup(CActor&);
+    static void FallToDeathAdvance(CActor&, float);
+    static void FallToDeathExit(CActor&);
     static void OnFireSetup(CActor&);
     static void OnFireExit(CActor&);
     static void PutHeartInGateSetup(CActor&);
     static void PutHeartInGateAdvance(CActor&, float);
+    static void CelebrateHeartSetup(CActor&);
+    static void CelebrateHeartAdvance(CActor&, float);
+    static void SoftLandingSetup(CActor&);
+    static void SoftLandingAdvance(CActor&, float);
+    static void SoftLandingExit(CActor&);
+    static void HardLandingSetup(CActor&);
+    static void HardLandingAdvance(CActor&, float);
+    static void HardLandingExit(CActor&);
+    static void CancelJumpSetup(CActor&);
+    static void CancelJumpAdvance(CActor&, float);
+    static void ShockedSetup(CActor&);
+    static void ShockedExit(CActor&);
+    static void InhibitorShakeAdvance(CActor&, float);
+    static void InhibitorShakeExit(CActor&);
+    static void InhibitorBreakExit(CActor&);
+    static void DangleSetup(CActor&);
+    static void DangleExit(CActor&);
+    static void InteractSetup(CActor&);
+    static void InteractAdvance(CActor&, float);
+    static void WaitForAnimEndThenGoToIdleMode(CActor&, float);
+    static void GetPowerupSetup(CActor&);
+    static void GetPowerupAdvance(CActor&, float);
+    static void GetGlidePowerupExit(CActor&);
+    static void GetStonePowerupExit(CActor&);
+    static void GetSwimPowerupExit(CActor&);
+    static void LosePowerupSetup(CActor&);
+    static void LosePowerupExit(CActor&);
+    static void LoseGlidePowerupSetup(CActor&);
+    static void LoseGlidePowerupAdvance(CActor&, float);
+    static void LoseGlidePowerupExit(CActor&);
+    static void LoseSwimPowerupSetup(CActor&);
+    static void LoseSwimPowerupAdvance(CActor&, float);
+    static void LoseSwimPowerupExit(CActor&);
+    static void LoseStonePowerupSetup(CActor&);
+    static void LoseStonePowerupAdvance(CActor&, float);
+    static void LoseStonePowerupExit(CActor&);
+    static void MountAdvance(CActor&, float);
+    static void WarpGateModeAdvance(CActor&, float);
+    static void CinemaCrouchSetup(CActor&);
+    static void CinemaCrouchExit(CActor&);
+    static void SkidToStopSetup(CActor&);
+    static void SkidToStopExit(CActor&);
+    static void WallSneakIdleSetup(CActor&);
+    static void WallSneakIdleExit(CActor&);
+    static void WallSneakMoveSetup(CActor&);
+    static void WallSneakMoveExit(CActor&);
+    static void WallSneakPeekSetup(CActor&);
+    static void WallSneakPeekExit(CActor&);
+    static void IgniteGauntletsSetup(CActor&);
+    static void IgniteGauntletsAdvance(CActor&, float);
+    static void IgniteGauntletsExit(CActor&);
     static void SmartBombSetup(CActor&);
+    static void SmartBombAdvance(CActor&, float);
+    static void SmartBombExit(CActor&);
     static void ClimbIdleSetup(CActor&);
     static void ClimbIdleExit(CActor&);
     static void ClimbRightSetup(CActor&);
@@ -679,10 +857,10 @@ public:
     static void ClimbLeapFallExit(CActor&);
     static void ClimbLeapCatchExit(CActor&);
     static void MonkeyBarForwardAdvance(CActor&, float);
-    static void MonkeyBarForwardExit(CActor&);
     static void MonkeyBarIdleSetup(CActor&);
     static void MonkeyBarIdleAdvance(CActor&, float);
     static void SlopeSlideSetup(CActor&);
+    static void SlopeSlideExit(CActor&);
 
     int m_fireCount;                         // 616: OnFireSetup
     int unknown620;
@@ -692,7 +870,7 @@ public:
     int m_flashOn;                           // 636: Render
     int m_flashOff;                          // 640: Render
     float unknown644;
-    void* m_miniGameAI;                      // 648: GetMiniGameAI
+    CActor* m_miniGameAI;                    // 648: GetMiniGameAI
     int unknown652;
     CPlayerParameters m_parameters;          // 656
     char unknown1328[36];                    // 1328: the button handlers: a CJoystickHandler
@@ -760,7 +938,7 @@ public:
     int m_powerup;                           // 2220: LoseCurrentPowerup, fPowerupMaxUnderwaterSwimForce; 0 for none
     float unknown2224[2];
     float m_glideSpeed;                      // 2232
-    float m_glidePitch;                      // 2236: GlideAdvance: in degrees
+    float m_glidePitch;                      // 2236: CalculateGlidingMovement: in degrees
     float unknown2240;
     CCollision* m_groundCollision;           // 2244
     CCollision m_ground;                     // 2248

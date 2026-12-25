@@ -1,18 +1,19 @@
 // Vexx (GJXP51)
-extern "C" {
-int IsCollisionClimbable__13CPlayerObjectCFRC10CCollision(void* dummy, char* r4) {
-    char* r9 = *(char**)(r4 + 0x50);
+
+#include "game/player.hpp"
+
+int CPlayerObject::IsCollisionClimbable(const CCollision& r4) const {
+    CMaterial* r9 = r4.m_material;
     if (r9 != 0) {
-        int r0 = *(int*)(r9 + 0xc);
+        int r0 = r9->m_flags;
         int flag = 1;
         if ((r0 & 1) == 0) flag = 0;
         if (flag != 0) return 1;
     }
-    r4 = *(char**)r4;
-    if (r4 != 0) {
-        if (*(unsigned char*)(r4 + 0x19) & 4)
+    const CCollisionFace* face = r4.m_face;
+    if (face != 0) {
+        if (reinterpret_cast<const unsigned char*>(face)[25] & 4)
             return 1;
     }
     return 0;
-}
 }

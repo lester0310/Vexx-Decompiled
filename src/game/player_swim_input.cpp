@@ -4,6 +4,8 @@
 // shared by `maximum` and `previous` (global-alloc priority -> f12),
 // mutable lbl_8027A5A0 (lfs after the store), -mps-float for the 32-byte frame.
 
+#include "game/player.hpp"
+
 extern "C" {
 extern float lbl_8027A5A0;
 extern const float lbl_8027A5A4;
@@ -15,44 +17,44 @@ extern const float lbl_8027A5B4;
 float Measure__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(const void*, int);
 
 // 0x80178A20
-float UpdateSwimForce__13CPlayerObjectFv(void* player)
-{
-    char* p = static_cast<char*>(player);
+}
+
+float CPlayerObject::UpdateSwimForce() {
     float maximum;
     float desired = lbl_8027A5A0;
     const float* pk = &lbl_8027A5A4;
-    float input = Measure__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(p + 0x530, 11);
+    float input = Measure__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(unknown1328, 11);
 
     if (input > *pk)
     {
         input -= *pk;
         input *= lbl_8027A5AC;
-        int mode = *reinterpret_cast<int*>(p + 0x8AC);
-        maximum = *reinterpret_cast<float*>(p + 0x3AC);
+        int mode = m_powerup;
+        maximum = m_parameters.fMaxUnderwaterSwimForce;
         if (mode == 3)
-            maximum = *reinterpret_cast<float*>(p + 0x3D8);
+            maximum = m_parameters.fPowerupMaxUnderwaterSwimForce;
 
         float curve = input * input * 2.0f;
         float result = lbl_8027A5A8 <= curve ? lbl_8027A5A8 : curve;
         desired = result * maximum;
     }
 
-    float force = *reinterpret_cast<float*>(p + 0xCA4);
+    float force = m_swimForce;
     if (desired > force)
     {
-        maximum = *reinterpret_cast<float*>(p + 0xCA0);
+        maximum = unknown3232;
         float value = maximum + (desired - maximum) * lbl_8027A5B0;
-        *reinterpret_cast<float*>(p + 0xCA4) = value;
+        float& current = m_swimForce;
+        current = value;
 
         float magnitude = value < lbl_8027A5A0 ? -value : value;
         if (magnitude < lbl_8027A5B4)
-            *reinterpret_cast<float*>(p + 0xCA4) = lbl_8027A5A0;
+            m_swimForce = lbl_8027A5A0;
     }
     else
     {
-        *reinterpret_cast<float*>(p + 0xCA4) = desired;
+        m_swimForce = desired;
     }
-    *reinterpret_cast<float*>(p + 0xCA0) = force;
-    return *reinterpret_cast<float*>(p + 0xCA4);
-}
+    unknown3232 = force;
+    return m_swimForce;
 }

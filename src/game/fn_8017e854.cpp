@@ -1,12 +1,4 @@
-extern "C" int ActorProximityAllowsActivation__13CPlayerObjectCFRC6CActor(void*, void*);
-
-class CActor {
-public:
-    char pad[0x31];
-    unsigned char m_active; // 0x31
-    char pad32[6];
-    unsigned int m_flags;   // 0x38
-};
+#include "game/player.hpp"
 
 class CActorTree {
 public:
@@ -28,25 +20,21 @@ public:
 extern "C" {
 void __pp__Q210CActorTree18CConstDeepIteratorFv(void* self);
 
-int ActivateNearbyInteractiveActor__13CPlayerObjectFv(void* player) {
-    char* pPlayer = (char*)player;
-    char* level = *(char**)(pPlayer + 0x58);
-    CActorTree* tree = *(CActorTree**)(level + 0xAC);
+}
+
+int CPlayerObject::ActivateNearbyInteractiveActor() {
+    CLevel* level = m_level;
+    const CActorTree* tree = reinterpret_cast<const CActorTree*>(level->m_actors);
     for (CActorTree::CConstDeepIterator it(tree); it.HasMore();) {
         CActor* actor = *it;
-        if (actor->m_active != 0) {
+        if (actor->m_isOn != 0) {
             int canCarry = 1;
-            if ((actor->m_flags & 2) == 0) {
+            if ((actor->unknown56 & 2) == 0) {
                 canCarry = 0;
             }
             if (canCarry) {
-                if (ActorProximityAllowsActivation__13CPlayerObjectCFRC6CActor(player, actor)) {
-                    char* pActor = (char*)actor;
-                    char* vtable = *(char**)(pActor + 0x260);
-                    short offset = *(short*)(vtable + 0x68);
-                    typedef void (*Callback)(void*, int, void*, int);
-                    Callback callback = *(Callback*)(vtable + 0x6C);
-                    callback(pActor + offset, 0x24, player, 0);
+                if (ActorProximityAllowsActivation(*actor)) {
+                    actor->HandleCause(0x24, this, 0);
                     return 1;
                 }
             }
@@ -54,5 +42,4 @@ int ActivateNearbyInteractiveActor__13CPlayerObjectFv(void* player) {
         __pp__Q210CActorTree18CConstDeepIteratorFv(&it);
     }
     return 0;
-}
 }
