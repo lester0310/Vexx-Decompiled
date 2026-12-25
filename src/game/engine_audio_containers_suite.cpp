@@ -1440,7 +1440,10 @@ struct SizeAllocators {
     SizeLock lock;            // 8
     SizeAllocator** items;    // 12: for the sizes 8, 16, 24 and so on
     CSmallBlockAllocator* blocks;  // 16
-    void Init(SizeLock) { blocks = 0; }  // INFERRED: retail copies the empty member for a call that left no other code
+    void Init(SizeLock source) {  // default construction in place, as the containers do it
+        lock = source;
+        blocks = 0;
+    }
 };
 SizeAllocators* fn_8024F5F8(SizeAllocators* self, int argument0, unsigned int count, int argument1, const SizeLock&, int argument2, int argument3,
                             unsigned int blockCount) {

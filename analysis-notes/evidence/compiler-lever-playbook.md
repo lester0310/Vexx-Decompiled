@@ -2275,3 +2275,5 @@ When a script counts differences, compare the total, not a shortened list: a lis
 gcse joins two reads of `object.field` when both use the same pointer register. If retail computes the address again, the first read went through a pointer that was still in "memory" for cse:
 an inline function with the parameter `const T* const& pointer`, or a small wrapper object. `static inline vector3 PositionOf(const CActor* const& a) { return a->position; }`, `position = PositionOf(&camera);`.
 Do not pass a function parameter itself this way (`PositionOf(self)`): that puts it on the stack (frame 8 bytes too large).
+| `add r9,a,b` has its operands swapped, or a shared `base + n` is computed too early, in a vector `insert` | Expansion order of the arguments of an inline copy | Write the copy as an inline function with the target first, `(to, from, count)`; a backward move takes `(to, distance, count)` (`fn_80248020`) |
+| `lbz r0,8(r31)` ... `stb r0,8(r1)` for an empty class | The empty member is assigned from a by-value parameter | `void Init(Empty source) { member = source; }` (`fn_8024F5F8`) |
