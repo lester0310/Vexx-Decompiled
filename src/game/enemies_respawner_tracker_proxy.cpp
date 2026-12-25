@@ -118,8 +118,7 @@ void __Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CAc
 
 static const CActor::PublicSettingType kAlwaysUpdates = static_cast<CActor::PublicSettingType>(0x80000);  // INFERRED: the name
 
-// CActor's list of the actors of a level: 172
-static inline CActorTree* ActorTreeOf(const CLevel* level) { return *reinterpret_cast<CActorTree* const*>(&level->unknown40[132]); }
+static inline CActorTree* ActorTreeOf(const CLevel* level) { return level->m_actors; }
 
 template <const CActor::dynamic_cast_info_type* Type>
 static inline int IsKindOf(const CActor* actor) {

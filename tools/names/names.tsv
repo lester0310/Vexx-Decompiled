@@ -1087,6 +1087,8 @@ address	name	evidence	confidence	date	note
 0x8004FE84	ListCollidingActors__6CLevelCFR22CQuickVector<P6CActor>RCQ212Intersection4CBoxi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 7 of 8 callers, 67% of 52 constants
 0x800501B4	HandleEndOfVideoStream__6CLevelFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (global): 1 of 1 callees, 25% of 4 constants
 0x80050388	SuppressSounds__6CLevelFi	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callees, 1 of 1 callers, 50% of 4 constants
+0x80050620	PrepareForPlayerEntry__6CLevelFi	PS2	high	2026-12-25	slot 7 of the method table, the neighbours on both sides are equal; empty
+0x8005062C	Print__6CLevelCFPCcii	PS2	high	2026-12-25	slot 13 of the method table (12 on the PS2), the neighbours on both sides are equal; empty
 0x80050780	EnableParticleSystem__6CLevelFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees, 1 of 1 callers
 0x800507D0	InitializeParticleSystem__6CLevelFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x800508B0	DeleteProps__6CLevelFv	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers, 60% of 5 constants
@@ -3390,6 +3392,7 @@ address	name	evidence	confidence	date	note
 0x80157FA8	Reload__12CJinxedLevelFv	PS2	high	2026-12-25	slot of the method table: the same slot is Reload in related classes; class from the tables that hold the function; this PS2 function exists
 0x80158074	SetupMicrophone__12CJinxedLevelFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 texts, 4 of 4 callees, 1 of 1 callers
 0x8015811C	Render__12CJinxedLevelFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees, 0% of 4 constants
+0x801581B0	PrepareForPlayerEntry__12CJinxedLevelFi	PS2	high	2026-12-25	slot 7 of the method table; the portal calls it with 1 when the player enters
 0x8015832C	__dt__15CLevelEntryTaskFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 1 of 1 callers
 0x80158384	__ct__16CLevelEntryTasksFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
 0x801583B8	__dt__16CLevelEntryTasksFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers

@@ -21,7 +21,7 @@ void CPlayerObject::InitializePoleActorList() {
     clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(unknown2688);
 
     CLevel* level = m_level;
-    CActorSiblings* tree = level->m_actors;
+    CActorSiblings* tree = reinterpret_cast<CActorSiblings*>(level->m_actors);
 
     CActor* r11 = 0;
     if (tree->m_count != 0) {

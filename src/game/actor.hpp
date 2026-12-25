@@ -493,63 +493,20 @@ public:
     // 608: table of virtual functions
 };
 
-class CCamera;
-class CPortalManager;
-class CLevel {
-public:
-    void SpawnActor(CActor* actor, CActor* parent);
-    CActor* SpawnActor(const void* trackingId, const char* className, const char* name, const vector3& position, CActor* parent);
-    int AddActor(CActor* actor, CActor* parent);
-    void RemoveActor(CActor* actor);
-    void EndActor(CActor* actor);
-    CActor* Player(int number) const;
-    CActor* Camera(int number) const;
-    void SetAllowsOthersToUpdate(int allows);
-    void SetUpdated(int isUpdated);
-    void EndRender(CCamera* camera);
+#include "game/level.hpp"
 
-    char unknown0[28];
-    void* m_collisionGrids;  // 28: CActorCollisionGrids
-    void* m_updateGrids;     // 32: CActorUpdateGrids
-    void* m_renderGrids;     // 36: CActorRenderGrids
-    char unknown40[4];
-    const char* m_name;      // 44: an x_std::string
-    char unknown48[24];
-    int unknown72;           // a set of flags
-    char unknown76[92];
-    const char* m_entrance;  // 168: Setup of the player
-    CActorSiblings* m_actors;  // 172: CActorTree
-    char unknown176[188];
-    CCamera* m_renderCamera; // 364: the camera that renders now
-    char unknown368[24];
-    int m_frame;             // 392
-    char unknown396[12];
-    CActor* m_worldActor;    // 408: its geometry is the scene
-    char unknown412[24];
-    const CCollision* m_collision;  // 436: that is handled now
-    char unknown440[28];
-    CPortalManager* m_portalManager;  // 468
-    char unknown472[388];
-
-    // 860: the virtual functions, in the order of the method table (0x802A83C0)
-    virtual void Reload();                                                 // 1
-    virtual ~CLevel();                                                     // 2
-    virtual void Setup();                                                  // 3
-    virtual void InitializeParticleSystem();                               // 4
-    virtual void EnableParticleSystem();                                   // 5
-    virtual void Update(float time);                                       // 6
-    virtual void fn_80050620(int isPortalTarget);                          // 7
-    virtual void fn_80052638(CActor* portal, const char* targetFileName);  // 8: a portal starts to open
-    virtual void Render();                                                 // 9
-    virtual void Render(CCamera* camera);                                  // 10
-    virtual void RenderOverlays();                                         // 11
-    virtual void HandleEndOfVideoStream();                                 // 12
-    virtual void fn_8005062C();                                            // 13
+// A list of actors that belongs to the level
+struct ActorList {
+    int words[5];
 };
 class CJinxedLevel : public CLevel {
 public:
-    char unknown864[76];
+    char unknown864[36];
+    ActorList m_chasers;     // 900: INFERRED
+    ActorList m_targets;     // 920: INFERRED
     CActor* m_referee;       // 940: CMiniGameReferee
+
+    CJinxedLevel(const char* name);
 };
 
 // The layout, checked by the compiler

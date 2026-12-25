@@ -23,8 +23,7 @@ extern const char* lbl_802A7C50;
 extern ActorRef m_pCitadelRegion__Q26Bosses9CBaseYabu;
 }
 
-// CLevel has no field for it yet: 172
-inline CActorList* ActorsOf(const CLevel* level) { return *reinterpret_cast<CActorList* const*>(&level->unknown40[132]); }
+inline CActorList* ActorsOf(const CLevel* level) { return reinterpret_cast<CActorList*>(level->m_actors); }
 
 // Walks the actors of a level.
 struct CActorIterator {

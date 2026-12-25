@@ -579,7 +579,7 @@ void Render__12CJinxedLevelFv(CJinxedLevel* self) {
 }
 
 // The level goes on standby or comes back from it.
-void fn_801581B0(CJinxedLevel* self, int standby) {
+void PrepareForPlayerEntry__12CJinxedLevelFi(CJinxedLevel* self, int standby) {
     self->playerEntered = 0;
     self->cameraEntered = 0;
     if (standby) {

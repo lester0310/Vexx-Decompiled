@@ -296,11 +296,9 @@ inline void SetVelocity(CActor* actor, const vector3& velocity) {
     if (!actor->m_physics) actor->AddPhysics();
     actor->m_physics->m_velocity = velocity;
 }
-// CLevel has no fields for them yet
-struct ActorList { int words[5]; };
-inline ActorList& ChasersOf(CLevel* level) { return *reinterpret_cast<ActorList*>(&level->unknown440[460]); }  // 900
-inline ActorList& TargetsOf(CLevel* level) { return *reinterpret_cast<ActorList*>(&level->unknown440[480]); }  // 920
-inline float GravityOf(const CLevel* level) { return *reinterpret_cast<const float*>(&level->unknown40[16]); }
+inline ActorList& ChasersOf(CLevel* level) { return static_cast<CJinxedLevel*>(level)->m_chasers; }
+inline ActorList& TargetsOf(CLevel* level) { return static_cast<CJinxedLevel*>(level)->m_targets; }
+inline float GravityOf(const CLevel* level) { return level->m_properties.m_gravity.y; }
 
 inline bool HasNoSpecialties(const CActor* actor) { return actor->m_specialties.Get() == 0; }
 inline CTouchedGround* Touched(const CActor* actor) {

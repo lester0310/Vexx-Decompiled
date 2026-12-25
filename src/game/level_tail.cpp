@@ -174,12 +174,12 @@ inline void SendEvent(const ActorPtr& to, int event, const void* sender, const i
 inline void SendFocus(const ActorPtr& to, int focused) { SendEvent(to, 25, 0, focused); }
 
 extern "C" {
-void fn_80050620() {}
+void PrepareForPlayerEntry__6CLevelFi() {}
 
 // CLevel::Flags; retail shares the symbol with a camera getter that has the same code
 int FollowBehavior__13CJinxedCameraCFv(const Level* level) { return level->settings.flags; }
 
-void fn_8005062C() {}
+void Print__6CLevelCFPCcii() {}
 
 Vector3* XAxis__6CLevelFv() { return &XAxis; }
 Vector3* YAxis__6CLevelFv() { return &YAxis; }

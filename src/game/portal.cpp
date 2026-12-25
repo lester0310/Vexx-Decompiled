@@ -399,7 +399,7 @@ extern "C" void UpdateAutomaticPortal__7CPortalFf(CPortal* self, float) {
                     state.Set(CAutomaticPortalState::kOpen);
                     targetLevel->SetUpdated(0);
                     level->SetAllowsOthersToUpdate(0);
-                    targetLevel->fn_80050620(1);
+                    targetLevel->PrepareForPlayerEntry(1);
                     self->OpenAutomaticPortal(target);
                 }
             } else if (state.updates % 5 == 0 && !IsLevelPushScheduled__5CGameFv(game)) {
