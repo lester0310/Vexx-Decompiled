@@ -11,7 +11,6 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
-- [x] alpha_and_video_managers | 100.0% | 47/47 fn | 12.1 KB | ready to promote
 - [x] fn_8018f87c | 100.0% | 1/1 fn | 14.3 KB | ready to promote
 - [ ] scene_level_management_suite | 100.0% | 63/66 fn | 37.7 KB | next: `fn_8004F94C` 99.9% (184 B) | PS2 name: `CLevel::TriggerClockEvents` (high)
 - [ ] particle_container | 100.0% | 8/9 fn | 3.1 KB | next: `SpawnParticle__18CParticleContainerFPCciRC7matrix4PC18CSpawnParticleVars` 99.9% (980 B)
@@ -20,9 +19,9 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] font | 99.9% | 19/20 fn | 5.1 KB | next: `fn_800B1CA0` 99.6% (1.1 KB) | PS2 name: `CFont::ActualPrint` (high)
 - [ ] actor_collision_response | 99.9% | 38/40 fn | 32.5 KB | next: `fn_800C13C0` 99.8% (1.8 KB) | PS2 name: `CActor::Nudge` (high)
 - [ ] ps2_material_and_shadow_managers | 99.7% | 35/36 fn | 12.0 KB | next: `fn_801FFBF0` 98.2% (1.9 KB)
+- [ ] scene_post_processing_sounds_suite | 99.4% | 57/58 fn | 16.2 KB | next: `fn_8007DE70` 87.6% (792 B) | PS2 name: `CWaterWarpFullscreenEffect::CWaterWarpFullscreenEffect` (high)
 - [ ] prism_blur_draw | 99.3% | 1/2 fn | 2.5 KB | next: `fn_801F2008` 98.5% (1.1 KB) | PS2 name: `CPrismEdgedBlurFullscreenEffect::Display` (medium)
 - [ ] actor_hierarchy_behavior_suite | 99.1% | 19/25 fn | 33.9 KB | next: `fn_800C812C` 99.2% (1.3 KB) | PS2 name: `CActor::Render` (high)
-- [ ] scene_post_processing_sounds_suite | 99.0% | 55/58 fn | 16.2 KB | next: `Update__7CSoundsFP5CGameP6CLevel` 97.4% (832 B)
 - [ ] pad_opponent_choice | 98.7% | 0/1 fn | 720 B | next: `fn_801EF838` 98.7% (720 B)
-- [ ] shimmer_effect_draw | 96.6% | 0/2 fn | 4.1 KB | next: `fn_801F3A50` 96.8% (2.1 KB)
+- [ ] shimmer_effect_draw | 97.0% | 0/2 fn | 4.1 KB | next: `fn_801F3A50` 97.5% (2.1 KB)
 - [ ] game_controllers_front | 94.6% | 3/4 fn | 148 B | next: `fn_800445E0` 33.3% (12 B)
