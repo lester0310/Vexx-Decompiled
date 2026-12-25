@@ -15,7 +15,7 @@ Result: **yes.** Two classes were done, in two ways.
 - `splits.txt` gives the unit `.data 0x802D0B28-0x802D0B50`. No compiler, flag or linker script changed.
 - The compiler puts a table in `.gnu.linkonce.d._vt.<class>`, and the linker places those after the `.data` of all objects. The rest of the block is `.data` of dtk's objects, so our table came out at
   the end of the block (first full link: checksum wrong). Listing the sections together in the linker script did not help. The pair kind `own_vtable` renames the section to `.data`, after the comparison with retail.
-- Time: about 25 minutes, one compile round for the code, two full links.
+- Time: about 5 minutes from the first look at the file, with one compile round for the code and two full builds of 100 seconds.
 
 ## CPathNode: why it cannot own its table
 
@@ -24,7 +24,7 @@ In the original this was no problem, because the tables were a separate section 
 
 ## What decides where a table comes out
 
-- GCC 2.95 emits it in the file that defines the first virtual function that is not inline. If there is none, every file that uses the class emits it.
+- (Known behaviour of GCC, only seen here with these two classes.) GCC 2.95 emits it in the file that defines the first virtual function that is not inline. If there is none, every file that uses the class emits it.
 - `#pragma interface` in a header stops this for the classes of that header (`history_types.hpp` has it). `CMascotInventory` is declared in its `.cpp`, so its table comes out there.
 - The tables are nearly in the order of the code: 373 of 423 neighbours agree. So the original seems to have made them in the same way, one file after the other.
 - With the table, the compiler also emits separate copies of inline functions of the class that need one. `CPathNode::Orientation()` was such a case.

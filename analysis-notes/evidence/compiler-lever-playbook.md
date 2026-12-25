@@ -287,6 +287,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 | Two expansions of one range test differ (`li 1` without a compare in one of them) | The compare disappears only when the first operand of the `||` is the one that is already known | Use a second inline function with the operands of the `||` in the other order. `fn_800601D8`, 69 → 0 | [link_event_parameters](../units/link_event_parameters/index.md) |
 | A vector assignment stores through the saved pointer of the vector (`stw r0,4(r31)`); ours stores in the frame (`stw r0,28(r1)`) | A plain assignment uses the frame address; a reference parameter keeps the pointer | Assign through an inline function with a reference parameter (`Assign(position, self->offset)`). `fn_800644D0`, 4 → 0 | [suite](../units/scene_particles_link_events_suite/index.md) |
 | The destructor or constructor of a small class is missing from the object | gcc 2.95 does not emit implicit or in-class ones of a class that is defined inside an `extern "C"` block | Define the class outside the block | [suite](../units/scene_particles_link_events_suite/index.md) |
+| A class stores the address of its method table by hand, or the emitted `_vt.<class>` has no place in the image | the table is in `.gnu.linkonce.d`, which the linker places after all `.data` | declare the virtual functions; pair `own_vtable` with a `.data` split, or `vtable` (comparison only) if dtk reports a cyclic link order | `mascot_inventory`, `path_node`, [`2026-12-25-method-table-trial.md`](../sessions/2026-12-25-method-table-trial.md) |
 
 ---
 
