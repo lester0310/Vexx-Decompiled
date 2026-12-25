@@ -1,25 +1,41 @@
-// Vexx (GJXP51) - Simple animations of an actor; the enemy that throws a projectile
+// Vexx (GJXP51) - Simple animations of an actor; Flemblossom 1: throws a projectile
 // Range: 0x801CF960 - 0x801CFDD4 (1140 bytes, 8 functions)
 // Built with -mps-float. Owns .rodata 0x8028454C-0x80284578, so the constants must stay literals.
-#include "game/enemies_projectile_enemies.hpp"
+#include "game/creature_species.hpp"
+
+class CSimpleAnimations;
+struct AnimationPair { int m_id, m_animation; };
 
 extern "C" {
-// 0x801CF960 (76 bytes)
-void ResetTargets__10CGeneralAiFv(Creature* self) {
-    fn_801D3518(&self->target1312, 0);
-    fn_801D3518(&self->target1368, 0);
-    fn_801D3518(&self->target, 0);
+extern const AnimationPair lbl_802A7D20[20];
+int x_strcmp__FPCcT0(const char*, const char*);
+int FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(vector3* velocity, const vector3& way, float, float, float gravity);  // did it find one?
+void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3* velocity, const vector3& way, float time, float gravity);
+void fn_801CC948(int initialize, unsigned short priority);
+CSimpleAnimations* __ct__17CSimpleAnimationsFv(void*);
+void __dt__17CSimpleAnimationsFv(CSimpleAnimations*, int);
+void Add__17CSimpleAnimationsFiPCc(CSimpleAnimations*, int, int);
+int Start__17CSimpleAnimationsFiR16CSimpleAnimationfQ24Anim9ePlayMode(CSimpleAnimations*, int, int, float, int);
+void sym_CSimpleAnimations_Reserve(CSimpleAnimations*, int);
 }
 
-// 0x801CF9AC (112 bytes)
-bool fn_801CF9AC(const Creature* self, float radius) {
-    const Vec3& position = self->position;
-    const Vec3& origin = self->origin;
-    Vec3 way;
-    way.x = position.x - origin.x;
-    way.y = position.y - origin.y;
-    way.z = position.z - origin.z;
-    return way.SquaredLength() <= radius * radius;
+// 0x801CF960 (76 bytes)
+void CGeneralAi::ResetTargets() {
+    Creature().m_enemy.fn_801D3518(0);
+    Creature().m_turnTarget.fn_801D3518(0);
+    Creature().m_moveTarget.fn_801D3518(0);
+}
+
+extern "C" {
+// 0x801CF9AC (112 bytes): is it near its start?
+bool fn_801CF9AC(const CCreature* self, float radius) {
+    const vector3& position = self->m_position;
+    const vector3& start = self->m_startPosition;
+    vector3 way;
+    way.x = position.x - start.x;
+    way.y = position.y - start.y;
+    way.z = position.z - start.z;
+    return way.LengthSquared() <= radius * radius;
 }
 
 // 0x801CFA1C (44 bytes)
@@ -50,38 +66,38 @@ int Start__26CCreatureAnimationOverlaysFR16CSimpleAnimationQ226CCreatureAnimatio
         *self = animations;
         sym_CSimpleAnimations_Reserve(animations, 19);
         for (int i = 1; i <= 19; i++)
-            Add__17CSimpleAnimationsFiPCc(*self, lbl_802A7D20[i].id, lbl_802A7D20[i].animation);
+            Add__17CSimpleAnimationsFiPCc(*self, lbl_802A7D20[i].m_id, lbl_802A7D20[i].m_animation);
     }
     return Start__17CSimpleAnimationsFiR16CSimpleAnimationfQ24Anim9ePlayMode(*self, animation, actor, speed, flags);
 }
+}
 
 // 0x801CFB68 (344 bytes)
-void HandleSpawnedActor__13CFlemblossom1FR6CActor(Creature* self, Projectile* projectile) {
-    HandleSpawnedActor__6CActorFR6CActor(self, projectile);
-    if (!x_strcmp__FPCcT0(projectile->name, "flemshot")) {
-        float gravity = -Gravity(projectile) * self->level->gravity;
-        Vec3 way = Player(self)->position;
-        way -= self->Position();
-        Vec3 velocity;
+void CFlemblossom1::HandleSpawnedActor(CActor& projectile) {
+    CActor::HandleSpawnedActor(projectile);
+    if (!x_strcmp__FPCcT0(projectile.m_name, "flemshot")) {
+        float gravity = -Gravity(&projectile) * GravityOf(m_level);
+        vector3 way = Player(this)->m_position;
+        way -= Position();
+        vector3 velocity;
         FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(&velocity, way, 0.5f, 4.0f, gravity);
         float up = velocity.y;
         FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(&velocity, way, 0.75f, gravity);
         velocity.y = up;
-        if (!projectile->physics)
-            AddPhysics__6CActorFv(projectile);
-        projectile->physics->velocity = velocity;
+        if (!projectile.m_physics)
+            projectile.AddPhysics();
+        projectile.m_physics->m_velocity = velocity;
     }
 }
 
 // 0x801CFCC0 (276 bytes)
-int EnterAttackOrNextBestMode__13CFlemblossom1Fv(Creature* self) {
-    if (TargetActor(self->target1312) && Player(self)->InvulnerableTime() < 0.0001f) {
+int CFlemblossom1::EnterAttackOrNextBestMode() {
+    if (m_enemy.Actor() && HitStunLeft(Player(this)) < 0.0001f) {
         const float height = 5.0f;
-        if (Player(self)->position.y - self->position.y < height && self->V144(1.0f)) {
-            self->V76(5);
+        if (Player(this)->m_position.y - m_position.y < height && TargetIsWithinAttackRange(1.0f)) {
+            SetMode(5);
             return 1;
         }
     }
-    return self->V76(1);
-}
+    return SetMode(1);
 }

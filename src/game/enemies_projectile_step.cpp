@@ -1,59 +1,69 @@
-// Vexx (GJXP51) - Creation of a projectile enemy and its step
+// Vexx (GJXP51) - Flemblossom 1: creation, update, attack mode
 // Range: 0x801D0048 - 0x801D0268 (544 bytes, 8 functions)
 // Built with -mps-float. Owns .rodata 0x80284608-0x80284610, so the constants must stay literals.
-#include "game/enemies_projectile_enemies.hpp"
+#include "game/creature_species.hpp"
 
 extern "C" {
-// 0x801D0048 (72 bytes)
-void fn_801D0048(int type, int name, int file) {
-    __ct__13CFlemblossom1FPCcPCcPCc(static_cast<CreatureTable*>(operator new(1400)), type, name, file);
+extern const CActorModeInfo lbl_8028451C[];
+extern const CActorModeInfoList lbl_80284514;
+extern const CProperty lbl_8028453C[];
+extern const void* const lbl_802C3580[];  // the method table of CFlemblossom1
+void fn_801C3840(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
+void __dt__9CCreatureFv(CCreature* self);
+CFlemblossom1* __ct__13CFlemblossom1FPCcPCcPCc(CFlemblossom1* self, const char* name, const char* className, const char* geometryFileName);
+
+// 0x801D0048 (72 bytes): Make
+void fn_801D0048(const char* name, const char* className, const char* geometryFileName) {
+    __ct__13CFlemblossom1FPCcPCcPCc(static_cast<CFlemblossom1*>(operator new(1400)), name, className, geometryFileName);
+}
 }
 
 // 0x801D0090 (12 bytes)
-const char* ModeTable__13CFlemblossom1CFv() {
+const CActorModeInfo* CFlemblossom1::ModeTable() const {
     return lbl_8028451C;
 }
 
 // 0x801D009C (12 bytes)
-const char* ModeHierarchy__13CFlemblossom1CFv() {
-    return lbl_80284514;
+const CActorModeInfoList* CFlemblossom1::ModeHierarchy() const {
+    return &lbl_80284514;
 }
 
+extern "C" {
 // 0x801D00A8 (68 bytes)
-CreatureTable* __ct__13CFlemblossom1FPCcPCcPCc(CreatureTable* self, int type, int name, int file) {
-    fn_801C3840(self, type, name, file);
-    self->table = lbl_802C3580;
-    reinterpret_cast<FacingTable*>(self)->fixedSpeeds = 1;
+CFlemblossom1* __ct__13CFlemblossom1FPCcPCcPCc(CFlemblossom1* self, const char* name, const char* className, const char* geometryFileName) {
+    fn_801C3840(self, name, className, geometryFileName);
+    SetMethodTable(self, lbl_802C3580);
+    self->m_hasFixedNudges = 1;
     return self;
 }
 
 // 0x801D00EC (48 bytes)
-void __dt__13CFlemblossom1Fv(CreatureTable* self) {
-    self->table = lbl_802C3580;
+void __dt__13CFlemblossom1Fv(CFlemblossom1* self) {
+    SetMethodTable(self, lbl_802C3580);
     __dt__9CCreatureFv(self);
+}
 }
 
 // 0x801D011C (104 bytes)
-int ParseProperty__13CFlemblossom1FR15CTextFileParser(Creature* self, TextFileParser* parser) {
+int CFlemblossom1::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8028453C) != 0)
+    if (parser.GetProperty(this, lbl_8028453C) != 0)
         parsed = 1;
-    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
+    else if (CCreature::ParseProperty(parser) != 0)
         parsed = 1;
     return parsed;
 }
 
 // 0x801D0184 (76 bytes)
-void fn_801D0184(Creature* self, float time) {
-    if (fn_801CD7E8(self))
-        Update__9CCreatureFf(self, time);
+void CFlemblossom1::fn_801D0184(float time) {
+    if (fn_801CD7E8())
+        CCreature::Update(time);
 }
 
 // 0x801D01D0 (152 bytes)
-void AdvanceAttackMode__13CFlemblossom1Ff(Creature* self, float time) {
-    if (Player(self)->InvulnerableTime() < 0.0001f)
-        AdvanceAttackMode__9CCreatureFf(self, time);
+void CFlemblossom1::AdvanceAttackMode(float time) {
+    if (HitStunLeft(Player(this)) < 0.0001f)
+        CCreature::AdvanceAttackMode(time);
     else
-        self->V76(1);
-}
+        SetMode(1);
 }

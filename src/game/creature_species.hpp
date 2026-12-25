@@ -1,0 +1,403 @@
+#ifndef GAME_CREATURE_SPECIES_HPP
+#define GAME_CREATURE_SPECIES_HPP
+
+// The enemies that are made from CCreature. Class names: the symbols of the PS2 build. Overrides: the retail method table of each class.
+//
+// A comment "PS2: X" gives the PS2 name of a function that still has its address as its name; class, order and code agree.
+// Each class declares its destructor first and no file defines it: the compiler puts the method table into the file that defines the
+// first virtual function, and retail has the tables in another place (step 5b).
+#include "game/creature_class.hpp"
+
+// The enemies react to the attacks of the player. These are the only fields of CPlayerObject that they read. The shared class of the
+// player can replace this one.
+class CAttackingPlayer : public CActor {
+public:
+    char unknown616[1364];
+    int m_attackKind;    // 1980: PlayerAttackType, 0 for none
+    int m_attackNumber;  // 1984
+    char unknown1988[232];
+    int m_bounceKind;    // 2220
+};
+inline CCreature* Player(const CActor* actor) { return static_cast<CCreature*>(Player__6CLevelCFi(actor->m_level, 0)); }
+inline const CAttackingPlayer& Attacker(const CActor& player) { return static_cast<const CAttackingPlayer&>(player); }
+
+// Blows the player away or sucks the player in, in a cone in front of it.
+class CSnuffle : public CCreature {
+public:
+    CSnuffle(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CSnuffle();
+
+    int fn_801E0EA4(CTextFileParser& parser);  // slot 46, PS2: ParseProperty
+    int fn_801E0F0C() const;                   // slot 99, PS2: BounceAndDamagePlayerOnCollision
+    int fn_801E0F68();                         // slot 132, PS2: DoAttack
+    void fn_801E0944(float time);              // slot 2, PS2: Update
+    void fn_801E0A08();                        // PS2: ApplySuckBlowForce
+    void fn_801E0FC4();                        // PS2: EnterSuckMode
+    void fn_801E0FD4(float time);              // PS2: AdvanceSuckMode
+    void fn_801E1048();                        // PS2: ExitSuckMode
+    void fn_801E104C();                        // PS2: EnterBlowMode
+    void fn_801E1058(float time);              // PS2: AdvanceBlowMode
+    void fn_801E10CC();                        // PS2: ExitBlowMode
+
+    float m_blowTime;     // 1400: property "sbtm"
+    float m_radius;       // 1404: property "sbrd"
+    float m_nearForce;    // 1408: property "sbcs"
+    float m_farForce;     // 1412: property "sbes"
+    float m_force;        // 1416: property "sbfr"
+    float m_activeForce;  // 1420: negative to suck
+    float m_coneAngle;    // 1424: property "sbdg"
+};
+
+class CKrunk : public CCreature {
+public:
+    CKrunk(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CKrunk();
+    virtual void Update(float time);
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual void Setup();
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual int EnterAlertOrNextBestMode();
+    virtual int EnterApproachOrNextBestMode();
+    virtual int EnterRecoverOrNextBestMode();
+    virtual void HandleCollisionWithPlayer(CActor& player, const CCollision& collision);
+    virtual void DetectAndTargetPlayer();
+    virtual void EnterAlertMode();
+    virtual void AdvanceAlertMode(float time);
+    virtual void ExitAlertMode();
+    virtual void AdvanceApproachMode(float time);
+    virtual void EnterAttackMode();
+    virtual void AdvanceAttackMode(float time);
+    virtual void ExitAttackMode();
+    virtual void AdvanceRecoverMode(float time);
+};
+
+// Walks faster and faster to the player.
+class CHulk : public CCreature {
+public:
+    CHulk(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CHulk();
+    virtual void Update(float time);
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual int BounceAndDamagePlayerOnCollision() const;
+    virtual int EnterApproachOrNextBestMode();
+    virtual int TargetIsWithinAttackRange(float factor) const;
+    virtual int ChooseEvadeAnimationOverlay();
+    virtual void EnterApproachMode();
+    virtual void AdvanceApproachMode(float time);
+    virtual void ExitApproachMode();
+    virtual void AdvanceStunnedMode(float time);
+
+    float m_walkSpeed;  // 1400
+};
+
+class CHobbleTrod : public CCreature {
+public:
+    CHobbleTrod(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CHobbleTrod();
+    virtual void EnterApproachMode();
+    virtual void ExitStunFarMode();
+
+    int unknown1400[4];
+    int unknown1416;
+    int unknown1420;
+};
+
+class CModdax : public CCreature {
+public:
+    CModdax(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CModdax();
+
+    void fn_801D6DD8(float time);  // slot 169, PS2: AdvanceAttackMode
+    void fn_801D6F20(float time);  // slot 2, PS2: Update
+};
+
+class CFlemblossom1 : public CCreature {
+public:
+    CFlemblossom1(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CFlemblossom1();
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual void HandleSpawnedActor(CActor& projectile);
+    virtual int EnterAttackOrNextBestMode();
+    virtual void AdvanceAttackMode(float time);
+    virtual void EnterDieMode();
+
+    void fn_801D0184(float time);  // slot 2, PS2: Update
+};
+
+// Attacks when it faces the player well enough.
+class CFlemblossom2 : public CCreature {
+public:
+    CFlemblossom2(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CFlemblossom2();
+    virtual void Update(float time);
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual void Setup();
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual void HandleSpawnedActor(CActor& projectile);
+    virtual int EnterAlertOrNextBestMode();
+    virtual int EnterAttackOrNextBestMode();
+    virtual int DoAttack();
+    virtual void AdvanceAttackMode(float time);
+    virtual void EnterDieMode();
+
+    float m_maximumAngle;  // 1400: property "cfb2yaw"
+    int m_canAttackNow;    // 1404
+};
+
+// Flies along a curve and leans into it.
+class CFlopper : public CCreature {
+public:
+    CFlopper(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CFlopper();
+    virtual void HandleCollisionWithPlayer(CActor& player, const CCollision& collision);
+    virtual void AdvanceAttackMode(float time);
+
+    void EnterDiveMode();
+    void fn_801D0D08(float time);  // PS2: AdvanceDiveMode
+    void fn_801D0F24();            // PS2: ExitDiveMode
+    void fn_801D1068(float time);  // PS2: AdvanceBumpMode
+
+    vector3 m_lastVelocity;  // 1400
+    vector3 m_velocity;      // 1412
+};
+
+class CGhost : public CCreature {
+public:
+    CGhost(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CGhost();
+    virtual void AdvancePatrolMode(float time);
+
+    void EnterFadeAwayMode();
+
+    int m_wasHit;  // 1400: while it was visible
+};
+
+class CWhisper : public CCreature {
+public:
+    CWhisper(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CWhisper();
+    virtual void EnterAttackMode();
+};
+
+// Jumps to a point behind the player.
+class CSnicker : public CCreature {
+public:
+    CSnicker(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CSnicker();
+    virtual void Update(float time);
+    virtual int BounceAndDamagePlayerOnCollision() const;
+    virtual void AdvanceAttackMode(float time);
+
+    void fn_801E250C();  // PS2: ExitFadeAwayMode
+
+    int unknown1400;
+    int unknown1404;
+    int m_isLunging;  // 1408
+};
+
+class CTikTok : public CCreature {
+public:
+    CTikTok(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CTikTok();
+    virtual void Update(float time);
+};
+
+class CYabuGuard : public CCreature {
+public:
+    CYabuGuard(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CYabuGuard();
+    virtual void Update(float time);
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual void Setup();
+    virtual void HandleDamage(CDamageInfo& damage, int option);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual int BounceAndDamagePlayerOnCollision() const;
+    virtual int EnterRecoverOrNextBestMode();
+    virtual int EnterRetreatOrNextBestMode();
+    virtual void HandleCollisionWithPlayer(CActor& player, const CCollision& collision);
+    virtual void DetectPlayerAttack();
+    virtual int DoAttack();
+    virtual int TargetIsWithinAttackRange(float factor) const;
+    virtual int MovesTowardsTargetDuringAttack() const;
+    virtual int ChooseFlankAnimationOverlay();
+    virtual int ShouldIgnoreObstacleHandling() const;
+    virtual int IsAbleToLeaveStunModeToEnter(int mode) const;
+    virtual void AdvanceIdleMode(float time);
+    virtual void EnterEvadeMode();
+    virtual void AdvanceEvadeMode(float time);
+    virtual void AdvanceFlankMode(float time);
+    virtual void AdvanceStunnedMode(float time);
+    virtual void EnterRecoverMode();
+    virtual void AdvanceRecoverMode(float time);
+    virtual void ExitRecoverMode();
+
+    void EnterSwingAxeMode();
+    void AdvanceSwingAxeMode(float time);
+    void ExitSwingAxeMode();
+    void EnterPullAxeMode();
+    void AdvancePullAxeMode(float time);
+    void ExitPullAxeMode();
+
+    float m_swingTime;         // 1400: property "gxwt"
+    float m_swingElapsed;      // 1404
+    float m_swingProbability;  // 1408: property "csp"
+};
+
+// Tests and small functions that the enemies share. INFERRED: all names in this part. The compiled code tells the spellings apart: a
+// test that returns bool is not the same as one that returns int.
+inline bool HasNoMode(const CActor* actor) { return actor->m_mode.Get() == 0; }
+inline int Mode(const CActor* actor) { return HasNoMode(actor) ? 0 : actor->m_mode->m_current; }
+inline int LacksMode(const CActor* actor) { return actor->m_mode.Get() == 0; }
+inline int ModeNumber(const CActor* actor) { return LacksMode(actor) ? 0 : actor->m_mode->m_current; }
+inline float ModeAge(const CActor* actor) { return LacksMode(actor) ? 0.0f : actor->m_mode->m_time; }
+
+inline const vector3& PositionOf(const CActor* actor) { return actor->m_position; }
+inline float HitStunLeft(const CActor* actor) { return actor->m_health.Get() ? actor->m_health->m_hitStunLeft : 0.0f; }
+inline bool IsDead(const CActor* actor) {
+    bool isDead = false;
+    if (!actor->m_health.Get() || actor->m_health->m_health <= 0.0f) isDead = true;
+    return isDead;
+}
+inline bool IsAttackable(const CActor* actor) { return (actor->m_settings & 0x40000) != 0; }
+
+inline const vector3& Velocity(const CActor* actor) { return actor->m_physics ? actor->m_physics->m_velocity : CActor::m_ZeroVector; }
+inline float Gravity(const CActor* actor) { return actor->m_physics ? actor->m_physics->m_gravity : 0.0f; }
+inline void SetVelocity(CActor* actor, const vector3& velocity) {
+    if (!actor->m_physics) actor->AddPhysics();
+    actor->m_physics->m_velocity = velocity;
+}
+// CLevel has no field for it yet: 56
+inline float GravityOf(const CLevel* level) { return *reinterpret_cast<const float*>(&level->unknown40[16]); }
+
+inline bool HasNoSpecialties(const CActor* actor) { return actor->m_specialties.Get() == 0; }
+inline CTouchedGround* Touched(const CActor* actor) {
+    return HasNoSpecialties(actor) ? 0 : static_cast<CTouchedGround*>(actor->m_specialties->m_groundInfo);
+}
+
+inline float Absolute(float value) { return value < 0.0f ? -value : value; }
+inline float Square(float value) { return value * value; }
+inline void SubtractFlat(vector3& v, const vector3& other) {
+    v.x -= other.x;
+    v.z -= other.z;
+    v.y = 0.0f;
+}
+inline float DistanceSquared(const vector3& a, const vector3& b) {
+    float x = a.x - b.x, y = a.y - b.y, z = a.z - b.z;
+    vector3 way;
+    way.x = x;
+    way.y = y;
+    way.z = z;
+    return x * x + y * y + z * z;
+}
+inline float FlatDistanceSquared(const vector3& a, const vector3& b) {
+    float x = a.x - b.x, z = a.z - b.z;
+    return x * x + z * z;
+}
+inline float FlatDistanceSquared(const CActor* a, const CActor* b) {
+    float x = a->m_position.x - b->m_position.x, z = a->m_position.z - b->m_position.z;
+    return x * x + z * z;
+}
+inline float Dot(const vector3& a, const vector3& b) { return a.x * b.x + a.y * b.y + a.z * b.z; }
+inline vector3 Plus(const vector3& a, const vector3& b) { return vector3(a.x + b.x, a.y + b.y, a.z + b.z); }
+inline vector3 Times(const vector3& a, float s) { return vector3(a.x * s, a.y * s, a.z * s); }
+
+// Makes the direction one unit long in the X-Z plane; false when it is too short.
+inline bool NormalizeOnly(vector3& v) {
+    float lengthSquared = v.x * v.x + v.z * v.z;
+    bool valid = lengthSquared >= 1e-25f;
+    if (valid) {
+        float scale = x_1oversqrt__Ff(lengthSquared);
+        v.x *= scale;
+        v.z *= scale;
+    }
+    return valid;
+}
+inline bool NormalizeFlat(vector3& v) {
+    v.y = 0.0f;
+    return NormalizeOnly(v);
+}
+// Makes the direction one unit long. Scales a very short one up before the second try.
+inline int Normalize(vector3& v) {
+    float square = v.LengthSquared();
+    float scale;
+    if (square >= 1e-7f) {
+        scale = x_1oversqrt__Ff(square);
+        v *= scale;
+        return 1;
+    }
+    float x = v.x * 1e6f, y = v.y * 1e6f, z = v.z * 1e6f;
+    square = x * x + y * y + z * z;
+    if (square >= 1e-7f) {
+        scale = x_1oversqrt__Ff(square);
+        v.Set(x * scale, y * scale, z * scale);
+        return 1;
+    }
+    return 0;
+}
+inline float AngleBetween(const vector3& a, const vector3& b) {
+    float lengths = a.Length() * b.Length();
+    if (lengths == 0.0f) return 0.0f;
+    float cosine = Dot(a, b) / lengths;
+    if (cosine > 1.0f)
+        cosine = 1.0f;
+    else if (cosine < -1.0f)
+        cosine = -1.0f;
+    return x_acos__Ff(cosine);
+}
+inline float Heading(const vector3& direction) { return x_atan2__Fff(direction.x, direction.z); }
+// Up and down angle of a direction
+inline float Pitch(const vector3& v) {
+    float flat = x_sqrt__Ff(v.x * v.x + v.z * v.z);
+    return -x_atan2__Fff(v.y, flat);
+}
+// Goes to the target by one step at most.
+inline float StepTowards(float value, const float& target, float step) {
+    float difference = target - value;
+    if (difference < -step) return value - step;
+    return difference > step ? value + step : target;
+}
+inline float Clamp(float value, float low, float high) { return value <= low ? low : value >= high ? high : value; }
+
+// The angles for changes; the matrices must be made again.
+inline radian3& ChangeAngles(CActor* actor) {
+    actor->m_oldParts |= CActor::kRotated;
+    return actor->m_rotation.EditAngles();
+}
+
+inline char TryMode(CCreature* creature, int mode) { return creature->SetMode(mode) != 0; }
+// INFERRED: that the result goes through a variable. Retail shares the end of these calls, which it never does for a plain call.
+inline bool ChangeMode(CCreature* creature, int mode) {
+    bool changed = TryMode(creature, mode);
+    return changed;
+}
+
+// The same for functions that return the result
+inline int EnterMode(CCreature* creature, int mode) {
+    int entered = creature->SetMode(mode);
+    if (!entered) return 0;
+    return entered;
+}
+
+// Both targets go to one point.
+inline void AimAt(CCreature* creature, const vector3& point) {
+    creature->m_moveTarget.Set(point);
+    creature->m_turnTarget.Set(point);
+}
+// A point on the line from the creature to the player, beyond the player, at the player's height.
+inline void AimBeyondPlayer(CCreature* creature, float factor) {
+    CCreature* player = Player(creature);
+    vector3 toPlayer = player->m_position;
+    toPlayer -= creature->Position();
+    vector3 point(toPlayer.x * factor + player->Position().x, player->Position().y, toPlayer.z * factor + player->Position().z);
+    creature->m_turnTarget.Set(point);
+    creature->m_moveTarget.Set(point);
+}
+
+#endif

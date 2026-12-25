@@ -1,234 +1,277 @@
-// Vexx (GJXP51) - Sliph modes: hides for a random time, then attacks
+// Vexx (GJXP51) - Sliph modes: hides for a random time, then attacks; Snuffle: update
 // Range: 0x801E0134 - 0x801E0A08 (2260 bytes, 41 functions)
 // Built with -mps-float. Owns .rodata 0x802860B0-0x802860F8, so the constants must stay literals.
-#include "game/enemies_creature_modes.hpp"
+#include "game/creature_species.hpp"
 
-struct RandomTimer {
-    float base, spread;
-    float limit;                    // 8
-    float elapsed;                  // 12
+// INFERRED: the name
+struct CRandomTimer {
     void Start() {
-        limit = base + x_frand__Fff(-spread, spread);
-        limit = maxFloat(limit, 0.0f);
-        elapsed = 0.0f;
+        m_limit = m_base + x_frand__Fff(-m_variation, m_variation);
+        m_limit = maxFloat(m_limit, 0.0f);
+        m_elapsed = 0.0f;
     }
     bool Advance(float time) {
-        elapsed += time;
-        return elapsed > limit;
+        m_elapsed += time;
+        return m_elapsed > m_limit;
     }
+
+    float m_base;
+    float m_variation;
+    float m_limit;
+    float m_elapsed;
 };
 
-struct Sliph : Creature {
-    char pad1400[80];
-    Vec3 attackPoint;               // 1480
-    char pad1492[12];
-    RandomTimer hidden;             // 1504
+class CSliph : public CCreature {
+public:
+    CSliph(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CSliph();
+    virtual void EnterAttackMode();
+    virtual int DoIdle();
+    virtual void AdvanceRecoverMode(float time);
+
+    void EnterHideMode();
+    void AdvanceHideMode(float time);
+    void ExitHideMode();
+    void EnterPeekMode();
+    void AdvancePeekMode(float time);
+    void ExitPeekMode();
+    void EnterEnterHoleMode();
+    void AdvanceEnterHoleMode(float time);
+    void ExitEnterHoleMode();
+    void EnterExitHoleMode();
+    void AdvanceExitHoleMode(float time);
+    void ExitExitHoleMode();
+    void fn_801E053C();  // PS2: EnterAttack1Mode
+    void fn_801E0540(float time);  // PS2: AdvanceAttack1Mode
+    void fn_801E05A8();  // PS2: ExitAttack1Mode
+    void fn_801E05AC();  // PS2: EnterAttack2Mode
+    void fn_801E05B0(float time);  // PS2: AdvanceAttack2Mode
+    void fn_801E0618();  // PS2: ExitAttack2Mode
+    void fn_801E061C();  // PS2: EnterAttack3Mode
+    void fn_801E0620(float time);  // PS2: AdvanceAttack3Mode
+    void fn_801E0688();  // PS2: ExitAttack3Mode
+    void fn_801E068C();  // PS2: EnterAttack4Mode
+    void fn_801E0690(float time);  // PS2: AdvanceAttack4Mode
+    void fn_801E06F8();  // PS2: ExitAttack4Mode
+    void fn_801E06FC();  // PS2: EnterAttack5Mode
+    void fn_801E0700(float time);  // PS2: AdvanceAttack5Mode
+    void fn_801E0768();  // PS2: ExitAttack5Mode
+    void fn_801E076C();  // PS2: EnterAttack6Mode
+    void fn_801E0770(float time);  // PS2: AdvanceAttack6Mode
+    void fn_801E07D8();  // PS2: ExitAttack6Mode
+    void fn_801E07DC();  // PS2: EnterAttack7Mode
+    void fn_801E07E0(float time);  // PS2: AdvanceAttack7Mode
+    void fn_801E0848();  // PS2: ExitAttack7Mode
+    void fn_801E084C();  // PS2: EnterThrowMode
+    void fn_801E0850(float time);  // PS2: AdvanceThrowMode
+    void fn_801E0914();  // PS2: ExitThrowMode
+
+    char unknown1400[80];
+    vector3 m_attackPoint;   // 1480
+    char unknown1492[12];
+    CRandomTimer m_hidden;   // 1504
 };
 
-inline void* TargetActor(const ActorTarget& target) {
-    return target.kind == 1 ? __cl__Ct8safe_ptr1Z6CActor(&target.actor) : 0;
-}
+extern "C" void fn_801DF92C(int initialize, int priority);
 
-extern "C" {
 // 0x801E0134 (128 bytes)
-void sym_CSliph_EnterAttackMode(Sliph* self) {
-    ActorTarget* target = &self->target1312;
-    EnterAttackMode__9CCreatureFv(self);
-    fn_801D3518(target, Player__6CLevelCFi(self->level, 0));
-    self->attackPoint = Player__6CLevelCFi(self->level, 0)->position;
-    self->collisionMask |= 0x20;
+void CSliph::EnterAttackMode() {
+    CTarget* enemy = &m_enemy;
+    CCreature::EnterAttackMode();
+    enemy->fn_801D3518(Player(this));
+    m_attackPoint = Player(this)->m_position;
+    m_ignores |= 0x20;
 }
 
 // 0x801E01B4 (144 bytes)
-void EnterHideMode__6CSliphFv(Sliph* self) {
-    SetRendered__6CActorFi(self, 0);
-    self->settings548 |= 8;
-    ResetTargets__10CGeneralAiFv(self);
-    self->hidden.Start();
+void CSliph::EnterHideMode() {
+    SetRendered(0);
+    m_alsoIgnores |= 8;
+    ResetTargets();
+    m_hidden.Start();
 }
 
 // 0x801E0244 (192 bytes)
-void AdvanceHideMode__6CSliphFf(Sliph* self, float time) {
-    if (self->hidden.Advance(time))
-        self->V76(20);
-    void* target = TargetActor(self->target1312);
-    if (target != 0 && !IgnoreThisTarget__9CCreatureCFRC6CActor(self, target))
-        self->V76(22);
+void CSliph::AdvanceHideMode(float time) {
+    if (m_hidden.Advance(time))
+        SetMode(20);
+    CActor* enemy = m_enemy.Actor();
+    if (enemy != 0 && !IgnoreThisTarget(*enemy))
+        SetMode(22);
 }
 
 // 0x801E0304 (128 bytes)
-void ExitHideMode__6CSliphFv(Sliph* self) {
-    self->hidden.Start();
-    self->settings548 &= ~8;
+void CSliph::ExitHideMode() {
+    m_hidden.Start();
+    m_alsoIgnores &= ~8;
 }
 
 // 0x801E0384 (4 bytes)
-void EnterPeekMode__6CSliphFv() {}
+void CSliph::EnterPeekMode() {}
 
 // 0x801E0388 (88 bytes)
-void AdvancePeekMode__6CSliphFf(Creature* self) {
-    SetRendered__6CActorFi(self, 1);
-    if (self->animationDone)
-        self->V76(21);
+void CSliph::AdvancePeekMode(float) {
+    SetRendered(1);
+    if (m_animationHasEnded)
+        SetMode(21);
 }
 
 // 0x801E03E0 (4 bytes)
-void ExitPeekMode__6CSliphFv() {}
+void CSliph::ExitPeekMode() {}
 
 // 0x801E03E4 (4 bytes)
-void EnterEnterHoleMode__6CSliphFv() {}
+void CSliph::EnterEnterHoleMode() {}
 
 // 0x801E03E8 (72 bytes)
-void AdvanceEnterHoleMode__6CSliphFf(Creature* self) {
-    if (self->animationDone)
-        self->V76(19);
+void CSliph::AdvanceEnterHoleMode(float) {
+    if (m_animationHasEnded)
+        SetMode(19);
 }
 
 // 0x801E0430 (4 bytes)
-void ExitEnterHoleMode__6CSliphFv() {}
+void CSliph::ExitEnterHoleMode() {}
 
 // 0x801E0434 (4 bytes)
-void EnterExitHoleMode__6CSliphFv() {}
+void CSliph::EnterExitHoleMode() {}
 
 // 0x801E0438 (88 bytes)
-void AdvanceExitHoleMode__6CSliphFf(Creature* self) {
-    SetRendered__6CActorFi(self, 1);
-    if (self->animationDone)
-        self->V76(1);
+void CSliph::AdvanceExitHoleMode(float) {
+    SetRendered(1);
+    if (m_animationHasEnded)
+        SetMode(1);
 }
 
 // 0x801E0490 (4 bytes)
-void ExitExitHoleMode__6CSliphFv() {}
+void CSliph::ExitExitHoleMode() {}
 
 // 0x801E0494 (96 bytes)
-int DoIdle__6CSliphFv(Creature* self) {
+int CSliph::DoIdle() {
     int changed;
-    if (self->ModeId() == 22)
+    if (ModeId() == 22)
         changed = 0;
     else
-        changed = self->V76(1);
+        changed = SetMode(1);
     return changed;
 }
 
 // 0x801E04F4 (72 bytes)
-void AdvanceRecoverMode__6CSliphFf(Creature* self) {
-    if (self->animationDone)
-        self->V76(1);
+void CSliph::AdvanceRecoverMode(float) {
+    if (m_animationHasEnded)
+        SetMode(1);
 }
 
 // 0x801E053C (4 bytes)
-void fn_801E053C() {}
+void CSliph::fn_801E053C() {}
 
 // 0x801E0540 (104 bytes)
-void fn_801E0540(Creature* self) {
-    if (self->ModeTime() > 0.5f)
-        self->V76(12);
+void CSliph::fn_801E0540(float) {
+    if (ModeTime() > 0.5f)
+        SetMode(12);
 }
 
 // 0x801E05A8 (4 bytes)
-void fn_801E05A8() {}
+void CSliph::fn_801E05A8() {}
 
 // 0x801E05AC (4 bytes)
-void fn_801E05AC() {}
+void CSliph::fn_801E05AC() {}
 
 // 0x801E05B0 (104 bytes)
-void fn_801E05B0(Creature* self) {
-    if (self->ModeTime() > 0.5f)
-        self->V76(12);
+void CSliph::fn_801E05B0(float) {
+    if (ModeTime() > 0.5f)
+        SetMode(12);
 }
 
 // 0x801E0618 (4 bytes)
-void fn_801E0618() {}
+void CSliph::fn_801E0618() {}
 
 // 0x801E061C (4 bytes)
-void fn_801E061C() {}
+void CSliph::fn_801E061C() {}
 
 // 0x801E0620 (104 bytes)
-void fn_801E0620(Creature* self) {
-    if (self->ModeTime() > 0.5f)
-        self->V76(12);
+void CSliph::fn_801E0620(float) {
+    if (ModeTime() > 0.5f)
+        SetMode(12);
 }
 
 // 0x801E0688 (4 bytes)
-void fn_801E0688() {}
+void CSliph::fn_801E0688() {}
 
 // 0x801E068C (4 bytes)
-void fn_801E068C() {}
+void CSliph::fn_801E068C() {}
 
 // 0x801E0690 (104 bytes)
-void fn_801E0690(Creature* self) {
-    if (self->ModeTime() > 0.5f)
-        self->V76(12);
+void CSliph::fn_801E0690(float) {
+    if (ModeTime() > 0.5f)
+        SetMode(12);
 }
 
 // 0x801E06F8 (4 bytes)
-void fn_801E06F8() {}
+void CSliph::fn_801E06F8() {}
 
 // 0x801E06FC (4 bytes)
-void fn_801E06FC() {}
+void CSliph::fn_801E06FC() {}
 
 // 0x801E0700 (104 bytes)
-void fn_801E0700(Creature* self) {
-    if (self->ModeTime() > 0.5f)
-        self->V76(12);
+void CSliph::fn_801E0700(float) {
+    if (ModeTime() > 0.5f)
+        SetMode(12);
 }
 
 // 0x801E0768 (4 bytes)
-void fn_801E0768() {}
+void CSliph::fn_801E0768() {}
 
 // 0x801E076C (4 bytes)
-void fn_801E076C() {}
+void CSliph::fn_801E076C() {}
 
 // 0x801E0770 (104 bytes)
-void fn_801E0770(Creature* self) {
-    if (self->ModeTime() > 0.5f)
-        self->V76(12);
+void CSliph::fn_801E0770(float) {
+    if (ModeTime() > 0.5f)
+        SetMode(12);
 }
 
 // 0x801E07D8 (4 bytes)
-void fn_801E07D8() {}
+void CSliph::fn_801E07D8() {}
 
 // 0x801E07DC (4 bytes)
-void fn_801E07DC() {}
+void CSliph::fn_801E07DC() {}
 
 // 0x801E07E0 (104 bytes)
-void fn_801E07E0(Creature* self) {
-    if (self->ModeTime() > 0.5f)
-        self->V76(12);
+void CSliph::fn_801E07E0(float) {
+    if (ModeTime() > 0.5f)
+        SetMode(12);
 }
 
 // 0x801E0848 (4 bytes)
-void fn_801E0848() {}
+void CSliph::fn_801E0848() {}
 
 // 0x801E084C (4 bytes)
-void fn_801E084C() {}
+void CSliph::fn_801E084C() {}
 
 // 0x801E0850 (196 bytes)
-void fn_801E0850(Creature* self) {
-    self->scale908 = 0.0f;
-    if (self->animationDone) {
-        self->V76(21);
-        self->value1308 = self->attackTime.Pick();
+void CSliph::fn_801E0850(float) {
+    m_turningScale = 0.0f;
+    if (m_animationHasEnded) {
+        SetMode(21);
+        m_ignorePlayerTimeLeft = m_ignorePlayerTime.Pick();
     }
 }
 
 // 0x801E0914 (4 bytes)
-void fn_801E0914() {}
+void CSliph::fn_801E0914() {}
 
 // 0x801E0918 (44 bytes)
-void fn_801E0918() {
+extern "C" void fn_801E0918() {
     fn_801DF92C(1, 0xFFFF);
 }
 
 // 0x801E0944 (196 bytes)
-void fn_801E0944(Creature* self, float time) {
-    if (!fn_801CD7E8(self))
+void CSnuffle::fn_801E0944(float time) {
+    if (!fn_801CD7E8())
         return;
-    if (Mode(self) != 16) {
-        if (Mode(self) != 19 && Mode(self) != 20)
-            MoveTowardsTarget__9CCreatureFf(self, time);
-        self->V122(time);
+    if (Mode(this) != 16) {
+        if (Mode(this) != 19 && Mode(this) != 20)
+            MoveTowardsTarget(time);
+        TurnTowardsTarget(time);
     }
-    Update__9CCreatureFf(self, time);
-}
+    CCreature::Update(time);
 }

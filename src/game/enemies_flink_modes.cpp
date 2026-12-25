@@ -1,264 +1,270 @@
-// Vexx (GJXP51) - Flink: creation, damage and modes; guard: recover mode
+// Vexx (GJXP51) - Yabu guard: creation, damage and modes
 // Range: 0x801E3794 - 0x801E4174 (2528 bytes, 36 functions)
 // Built with -mps-float. Owns .rodata 0x802867B8-0x802867F8, so the constants must stay literals.
-#include "game/enemies_ghost_guard.hpp"
+#include "game/creature_species.hpp"
 
 extern "C" {
-void HandleCollisionWithPlayer__9CCreatureFR6CActorRC10CCollision(Creature*, Attacker*);
-void HandleDamage__9CCreatureFR11CDamageInfoi(Creature*);     // INFERRED: takes more parameters; they pass through here
+extern const CActorModeInfo lbl_802866C8[];
+extern const CActorModeInfoList lbl_802866AC;
+extern const CProperty lbl_80286738[];
+extern const int lbl_802867F8[2];
+extern const void* const lbl_802CDC48[];  // the method table of CYabuGuard
+extern int lbl_8031ECD8;
+void fn_801C3840(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
+void __dt__9CCreatureFv(CCreature* self);
 
 // 0x801E3794 (40 bytes)
 void fn_801E3794(int initialize, unsigned short priority) {
     if (priority == 0xFFFF && initialize != 0)
         lbl_8031ECD8 = 0;
 }
+}
 
 // 0x801E37BC (12 bytes)
-const char* ModeTable__10CYabuGuardCFv() {
+const CActorModeInfo* CYabuGuard::ModeTable() const {
     return lbl_802866C8;
 }
 
 // 0x801E37C8 (12 bytes)
-const char* ModeHierarchy__10CYabuGuardCFv() {
-    return lbl_802866AC;
+const CActorModeInfoList* CYabuGuard::ModeHierarchy() const {
+    return &lbl_802866AC;
 }
 
+extern "C" {
+// The functions of the modes "SwingAxe" and "PullAxe" in the mode table
+
 // 0x801E37D4 (32 bytes)
-void fn_801E37D4(Flink* self) {
-    EnterSwingAxeMode__10CYabuGuardFv(self);
+void fn_801E37D4(CYabuGuard& guard) {
+    guard.EnterSwingAxeMode();
 }
 
 // 0x801E37F4 (32 bytes)
-void fn_801E37F4(Flink* self, float time) {
-    AdvanceSwingAxeMode__10CYabuGuardFf(self, time);
+void fn_801E37F4(CYabuGuard& guard, float time) {
+    guard.AdvanceSwingAxeMode(time);
 }
 
 // 0x801E3814 (32 bytes)
-void fn_801E3814(Creature* self) {
-    ExitSwingAxeMode__10CYabuGuardFv(self);
+void fn_801E3814(CYabuGuard& guard) {
+    guard.ExitSwingAxeMode();
 }
 
 // 0x801E3834 (32 bytes)
-void fn_801E3834(Creature* self) {
-    EnterPullAxeMode__10CYabuGuardFv(self);
+void fn_801E3834(CYabuGuard& guard) {
+    guard.EnterPullAxeMode();
 }
 
 // 0x801E3854 (32 bytes)
-void fn_801E3854(Creature* self) {
-    AdvancePullAxeMode__10CYabuGuardFf(self);
+void fn_801E3854(CYabuGuard& guard, float time) {
+    guard.AdvancePullAxeMode(time);
 }
 
 // 0x801E3874 (32 bytes)
-void fn_801E3874(Creature* self) {
-    ExitPullAxeMode__10CYabuGuardFv(self);
+void fn_801E3874(CYabuGuard& guard) {
+    guard.ExitPullAxeMode();
 }
 
 // 0x801E3894 (48 bytes)
-void __dt__10CYabuGuardFv(CreatureTable* self) {
-    self->table = lbl_802CDC48;
+void __dt__10CYabuGuardFv(CYabuGuard* self) {
+    SetMethodTable(self, lbl_802CDC48);
     __dt__9CCreatureFv(self);
 }
 
 // 0x801E38C4 (120 bytes)
-FlinkTable* Make__10CYabuGuardFPCcPCcPCc(int type, int name, int file) {
-    FlinkTable* enemy = static_cast<FlinkTable*>(operator new(1416));
-    fn_801C3840(reinterpret_cast<CreatureTable*>(enemy), type, name, file);
-    enemy->table = lbl_802CDC48;
-    enemy->modeElapsed = 0.0f;
-    enemy->modeLimit = 0.0f;
-    enemy->chance = 0.0f;
-    enemy->fixedSpeeds = 1;
-    return enemy;
+CYabuGuard* Make__10CYabuGuardFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
+    CYabuGuard* guard = static_cast<CYabuGuard*>(operator new(1416));
+    fn_801C3840(guard, name, className, geometryFileName);
+    SetMethodTable(guard, lbl_802CDC48);
+    guard->m_swingElapsed = 0.0f;
+    guard->m_swingTime = 0.0f;
+    guard->m_swingProbability = 0.0f;
+    guard->m_hasFixedNudges = 1;
+    return guard;
+}
 }
 
 // 0x801E393C (52 bytes)
-void Setup__10CYabuGuardFv(Creature* self) {
-    Setup__9CCreatureFv(self);
-    self->byte109 = 0;
+void CYabuGuard::Setup() {
+    CCreature::Setup();
+    unknown109 = 0;
 }
 
 // 0x801E3970 (104 bytes)
-int ParseProperty__10CYabuGuardFR15CTextFileParser(Creature* self, TextFileParser* parser) {
+int CYabuGuard::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80286738) != 0)
+    if (parser.GetProperty(this, lbl_80286738) != 0)
         parsed = 1;
-    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
+    else if (CCreature::ParseProperty(parser) != 0)
         parsed = 1;
     return parsed;
 }
 
 // 0x801E39D8 (64 bytes)
-int ChooseFlankAnimationOverlay__10CYabuGuardFv() {
-    const int* values = lbl_802867F8;
-    return values[x_rand2(0, 1)];
+int CYabuGuard::ChooseFlankAnimationOverlay() {
+    const int* overlays = lbl_802867F8;
+    return overlays[x_rand2__Fii(0, 1)];
 }
 
 // 0x801E3A18 (68 bytes)
-int ShouldIgnoreObstacleHandling__10CYabuGuardCFv(Creature* self) {
-    return Mode(self) == 19 || Mode(self) == 20;
+int CYabuGuard::ShouldIgnoreObstacleHandling() const {
+    return Mode(this) == 19 || Mode(this) == 20;
 }
 
 // 0x801E3A5C (44 bytes)
-int IsAbleToLeaveStunModeToEnter__10CYabuGuardCFi(Creature* self, int mode) {
+int CYabuGuard::IsAbleToLeaveStunModeToEnter(int mode) const {
     int result = 0;
-    if (mode == 6 || (mode == 16 && self->dying != 0))
+    if (mode == 6 || (mode == 16 && m_isDying != 0))
         result = 1;
     return result;
 }
 
 // 0x801E3A88 (60 bytes)
-void HandleDamage__10CYabuGuardFR11CDamageInfoi(Creature* self) {
-    if (self->ModeId() != 6)
-        HandleDamage__9CCreatureFR11CDamageInfoi(self);
+void CYabuGuard::HandleDamage(CDamageInfo& damage, int option) {
+    if (ModeId() != 6)
+        CCreature::HandleDamage(damage, option);
 }
 
 // 0x801E3AC4 (108 bytes)
-void DoAttack__10CYabuGuardFv(Flink* self) {
+int CYabuGuard::DoAttack() {
     float value = x_frand__Fff(0.0f, 1.0f);
-    int mode = value <= self->chance ? 19 : 5;
-    self->V76(mode);
+    int mode = value <= m_swingProbability ? 19 : 5;
+    return SetMode(mode);
 }
 
 // 0x801E3B30 (116 bytes)
-void HandleCollisionWithPlayer__10CYabuGuardFR6CActorRC10CCollision(Creature* self, Attacker* player) {
-    if (self->ModeId() != 6) {
-        HandleCollisionWithPlayer__9CCreatureFR6CActorRC10CCollision(self, player);
-    } else if (player->bounceKind == 2) {
-        self->dying = 1;
-        SetHealth__6CActorFfii(self, 1, 1, 0.0f);
+void CYabuGuard::HandleCollisionWithPlayer(CActor& player, const CCollision& collision) {
+    if (ModeId() != 6) {
+        CCreature::HandleCollisionWithPlayer(player, collision);
+    } else if (Attacker(player).m_bounceKind == 2) {
+        m_isDying = 1;
+        SetHealth__6CActorFfii(this, 1, 1, 0.0f);
     }
 }
 
 // 0x801E3BA4 (8 bytes)
-int BounceAndDamagePlayerOnCollision__10CYabuGuardCFv() {
+int CYabuGuard::BounceAndDamagePlayerOnCollision() const {
     return 0;
 }
 
 // 0x801E3BAC (8 bytes)
-int MovesTowardsTargetDuringAttack__10CYabuGuardCFv() {
+int CYabuGuard::MovesTowardsTargetDuringAttack() const {
     return 0;
 }
 
 // 0x801E3BB4 (168 bytes)
-void EnterRecoverOrNextBestMode__10CYabuGuardFv(Creature* self) {
-    if (self->ModeId() == 8) {
-        ChangeMode(self, 6);
-    } else if (x_rand2(0, 99) > 69) {
-        ChangeMode(self, 12);
-    } else {
-        self->value1308 = 0.5f;
-        ChangeMode(self, 1);
-    }
+int CYabuGuard::EnterRecoverOrNextBestMode() {
+    if (ModeId() == 8)
+        return EnterMode(this, 6);
+    if (x_rand2__Fii(0, 99) > 69)
+        return EnterMode(this, 12);
+    m_ignorePlayerTimeLeft = 0.5f;
+    return EnterMode(this, 1);
 }
 
 // 0x801E3C5C (56 bytes)
-void EnterRetreatOrNextBestMode__10CYabuGuardFv(Creature* self) {
-    self->V76(1);
+int CYabuGuard::EnterRetreatOrNextBestMode() {
+    return SetMode(1);
 }
 
 // 0x801E3C94 (116 bytes)
-void EnterSwingAxeMode__10CYabuGuardFv(Flink* self) {
-    self->modeElapsed = 0.0f;
-    self->bodyScale = 1.0f;
-    self->target.kind = self->target1312.kind;
-    __as__t8safe_ptr1Z6CActorRCt8safe_ptr1Z6CActor(&self->target.actor, &self->target1312.actor);
-    self->target.point = self->target1312.point;
+void CYabuGuard::EnterSwingAxeMode() {
+    m_swingElapsed = 0.0f;
+    m_increaseScale = 1.0f;
+    m_moveTarget = m_enemy;
 }
 
 // 0x801E3D08 (204 bytes)
-void AdvanceSwingAxeMode__10CYabuGuardFf(Flink* self, float time) {
-    void* target = TargetActor(self->target1312);
-    self->bodyScale = 1.0f;
-    if (!target) {
-        self->scale908 = 1.0f;
-        self->scale904 = 1.0f;
-        self->V100();
-    } else if (self->animationDone) {
-        self->modeElapsed += time;
-        if (self->modeElapsed >= self->modeLimit)
-            self->V76(20);
+void CYabuGuard::AdvanceSwingAxeMode(float time) {
+    CActor* enemy = m_enemy.Actor();
+    m_increaseScale = 1.0f;
+    if (!enemy) {
+        m_turningScale = 1.0f;
+        m_movementScale = 1.0f;
+        EnterIdleOrNextBestMode();
+    } else if (m_animationHasEnded) {
+        m_swingElapsed += time;
+        if (m_swingElapsed >= m_swingTime)
+            SetMode(20);
     }
 }
 
 // 0x801E3DD4 (4 bytes)
-void ExitSwingAxeMode__10CYabuGuardFv(Creature*) {
+void CYabuGuard::ExitSwingAxeMode() {
 }
 
 // 0x801E3DD8 (4 bytes)
-void EnterPullAxeMode__10CYabuGuardFv(Creature*) {
+void CYabuGuard::EnterPullAxeMode() {
 }
 
 // 0x801E3DDC (212 bytes)
-void AdvancePullAxeMode__10CYabuGuardFf(Creature* self) {
-    Creature* target = static_cast<Creature*>(TargetActor(self->target1312));
-    self->bodyScale = 1.0f;
-    if (!target) {
-        self->V100();
-    } else if (self->animationDone) {
-        if (target->InvulnerableTime() > 0.0f)
-            self->V108();
+void CYabuGuard::AdvancePullAxeMode(float) {
+    CActor* enemy = m_enemy.Actor();
+    m_increaseScale = 1.0f;
+    if (!enemy) {
+        EnterIdleOrNextBestMode();
+    } else if (m_animationHasEnded) {
+        if (HitStunLeft(enemy) > 0.0f)
+            EnterRecoverOrNextBestMode();
         else
-            self->V103();
+            EnterApproachOrNextBestMode();
     }
 }
 
 // 0x801E3EB0 (4 bytes)
-void ExitPullAxeMode__10CYabuGuardFv(Creature*) {
+void CYabuGuard::ExitPullAxeMode() {
 }
 
 // 0x801E3EB4 (128 bytes)
-void AdvanceEvadeMode__10CYabuGuardFf(Creature* self) {
-    self->bodyScale = 1.0f;
-    if (self->countdown.expired != 0) {
-        if (Player(self)->ModeId() != 214)
-            self->V103();
+void CYabuGuard::AdvanceEvadeMode(float) {
+    m_increaseScale = 1.0f;
+    if (m_countdown.m_hasExpired != 0) {
+        if (Player(this)->ModeId() != 214)
+            EnterApproachOrNextBestMode();
     }
 }
 
 // 0x801E3F34 (164 bytes)
-void AdvanceFlankMode__10CYabuGuardFf(Creature* self) {
-    if (self->animationDone) {
-        if (!IgnoreThisTarget__9CCreatureCFRC6CActor(self, Player(self)))
-            self->V103();
+void CYabuGuard::AdvanceFlankMode(float) {
+    if (m_animationHasEnded) {
+        if (!IgnoreThisTarget(*Player(this)))
+            EnterApproachOrNextBestMode();
         else
-            self->V111();
+            EnterReturnOrNextBestMode();
     } else {
-        fn_801D3518(&self->target1312, Player(self));
-        FlankTarget__9CCreatureFv(self);
+        m_enemy.fn_801D3518(Player(this));
+        FlankTarget();
     }
 }
 
 // 0x801E3FD8 (56 bytes)
-void EnterRecoverMode__10CYabuGuardFv(Creature* self) {
-    EnterRecoverMode__9CCreatureFv(self);
-    self->speed = 1.5f;
+void CYabuGuard::EnterRecoverMode() {
+    CCreature::EnterRecoverMode();
+    m_speedMultiplier = 1.5f;
 }
 
 // 0x801E4010 (72 bytes)
-void AdvanceRecoverMode__10CYabuGuardFf(Creature* self) {
-    ActorTarget* target = &self->target1368;
-    AdvanceRecoverMode__9CCreatureFf(self);
-    fn_801D3518(target, Player(self));
+void CYabuGuard::AdvanceRecoverMode(float time) {
+    CTarget* turnTarget = &m_turnTarget;
+    CCreature::AdvanceRecoverMode(time);
+    turnTarget->fn_801D3518(Player(this));
 }
 
 // 0x801E4058 (68 bytes)
-void sym_CYabuGuard_ExitRecoverMode(Creature* self) {
-    self->bodyScale = 1.0f;
-    sym_CCreature_ExitRecoverMode();
-    self->speed = 1.0f;
+void CYabuGuard::ExitRecoverMode() {
+    m_increaseScale = 1.0f;
+    CCreature::ExitRecoverMode();
+    m_speedMultiplier = 1.0f;
 }
 
 // 0x801E409C (112 bytes)
-void AdvanceIdleMode__10CYabuGuardFf(Creature* self, float time) {
-    if (fn_801C7760(self) > 0.0f)
-        fn_801D3518(&self->target1368, Player(self));
-    AdvanceIdleMode__9CCreatureFf(self, time);
+void CYabuGuard::AdvanceIdleMode(float time) {
+    if (fn_801C7760() > 0.0f)
+        m_turnTarget.fn_801D3518(Player(this));
+    CCreature::AdvanceIdleMode(time);
 }
 
 // 0x801E410C (104 bytes)
-void AdvanceStunnedMode__10CYabuGuardFf(Creature* self) {
+void CYabuGuard::AdvanceStunnedMode(float) {
     const float shortest = 0.5f;
-    if (self->ModeTime() > shortest)
-        self->V76(6);
-}
+    if (ModeTime() > shortest)
+        SetMode(6);
 }

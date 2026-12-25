@@ -1,121 +1,132 @@
-// Vexx (GJXP51) - Brute: creation and modes
+// Vexx (GJXP51) - Krunk: creation and modes
 // Range: 0x801D68E8 - 0x801D6DAC (1220 bytes, 16 functions)
 // Built with -mps-float. Owns .rodata 0x80285098-0x802850A8, so the constants must stay literals.
-#include "game/enemies_brutes.hpp"
+#include "game/creature_species.hpp"
 
 extern "C" {
+extern const CActorModeInfo lbl_80284FFC[];
+extern const CActorModeInfoList lbl_80284FF4;
+extern const CProperty lbl_80285020[];
+extern const void* const lbl_802C7168[];  // the method table of CKrunk
+extern int lbl_8031EC28;
+int sym_CGeneralAi_CTarget_operator(const CGeneralAi::CTarget*);
+void fn_801C3840(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
+void __dt__9CCreatureFv(CCreature* self);
+
 // 0x801D68E8 (40 bytes)
-void fn_801D68E8(int construct, int priority) {
+void fn_801D68E8(int initialize, int priority) {
     if (priority != 0xFFFF)
         return;
-    if (construct == 0)
+    if (initialize == 0)
         return;
     lbl_8031EC28 = 0;
 }
+}
 
 // 0x801D6910 (12 bytes)
-const char* ModeTable__6CKrunkCFv() {
+const CActorModeInfo* CKrunk::ModeTable() const {
     return lbl_80284FFC;
 }
 
 // 0x801D691C (12 bytes)
-const char* ModeHierarchy__6CKrunkCFv() {
-    return lbl_80284FF4;
+const CActorModeInfoList* CKrunk::ModeHierarchy() const {
+    return &lbl_80284FF4;
 }
 
+extern "C" {
 // 0x801D6928 (48 bytes)
-void __dt__6CKrunkFv(CreatureTable* self) {
-    self->table = lbl_802C7168;
+void __dt__6CKrunkFv(CKrunk* self) {
+    SetMethodTable(self, lbl_802C7168);
     __dt__9CCreatureFv(self);
 }
 
 // 0x801D6958 (92 bytes)
-CreatureTable* Make__6CKrunkFPCcPCcPCc(int type, int name, int file) {
-    CreatureTable* enemy = static_cast<CreatureTable*>(operator new(1400));
-    fn_801C3840(enemy, type, name, file);
-    enemy->table = lbl_802C7168;
-    return enemy;
+CKrunk* Make__6CKrunkFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
+    CKrunk* krunk = static_cast<CKrunk*>(operator new(1400));
+    fn_801C3840(krunk, name, className, geometryFileName);
+    SetMethodTable(krunk, lbl_802C7168);
+    return krunk;
+}
 }
 
 // 0x801D69B4 (64 bytes)
-void Setup__6CKrunkFv(Creature* self) {
-    Setup__9CCreatureFv(self);
-    self->byte944 = 1;
-    self->value1192 = -1.0f;
+void CKrunk::Setup() {
+    CCreature::Setup();
+    unknown944 = 1;
+    unknown1192 = -1.0f;
 }
 
 // 0x801D69F4 (104 bytes)
-int ParseProperty__6CKrunkFR15CTextFileParser(Creature* self, TextFileParser* parser) {
+int CKrunk::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285020) != 0)
+    if (parser.GetProperty(this, lbl_80285020) != 0)
         parsed = 1;
-    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
+    else if (CCreature::ParseProperty(parser) != 0)
         parsed = 1;
     return parsed;
 }
 
 // 0x801D6A5C (60 bytes)
-void DetectAndTargetPlayer__6CKrunkFv(Creature* self) {
-    if (self->ModeId() != 5)
-        DetectAndTargetPlayer__9CCreatureFv(self);
+void CKrunk::DetectAndTargetPlayer() {
+    if (ModeId() != 5)
+        CCreature::DetectAndTargetPlayer();
 }
 
 // 0x801D6A98 (160 bytes)
-int EnterAlertOrNextBestMode__6CKrunkFv(Creature* self) {
-    if (self->ModeId() == 3 || Player(self)->InvulnerableTime() != 0.0f)
+int CKrunk::EnterAlertOrNextBestMode() {
+    if (ModeId() == 3 || HitStunLeft(Player(this)) != 0.0f)
         return 0;
-    return self->V76(3);
+    return SetMode(3);
 }
 
 // 0x801D6B38 (148 bytes)
-int EnterApproachOrNextBestMode__6CKrunkFv(Creature* self) {
+int CKrunk::EnterApproachOrNextBestMode() {
     int result;
-    if (sym_CGeneralAi_CTarget_operator(&self->target1312) == 0)
-        result = self->V100();
-    else if (self->ModeId() != 4)
-        result = self->V76(4);
+    if (sym_CGeneralAi_CTarget_operator(&m_enemy) == 0)
+        result = EnterIdleOrNextBestMode();
+    else if (ModeId() != 4)
+        result = SetMode(4);
     else
         result = 0;
     return result;
 }
 
 // 0x801D6BCC (56 bytes)
-void EnterRecoverOrNextBestMode__6CKrunkFv(Creature* self) {
-    self->V76(1);
+int CKrunk::EnterRecoverOrNextBestMode() {
+    return SetMode(1);
 }
 
 // 0x801D6C04 (56 bytes)
-void EnterAlertMode__6CKrunkFv(Creature* self) {
+void CKrunk::EnterAlertMode() {
     const float speed = 7.0f;
-    EnterAlertMode__9CCreatureFv(self);
-    self->speed = speed;
+    CCreature::EnterAlertMode();
+    m_speedMultiplier = speed;
 }
 
 // 0x801D6C3C (108 bytes)
-void AdvanceAlertMode__6CKrunkFf(Creature* self) {
-    fn_801D3518(&self->target1368, Player(self));
-    if (self->animationDone)
-        self->V76(4);
+void CKrunk::AdvanceAlertMode(float) {
+    m_turnTarget.fn_801D3518(Player(this));
+    if (m_animationHasEnded)
+        SetMode(4);
 }
 
 // 0x801D6CA8 (56 bytes)
-void ExitAlertMode__6CKrunkFv(Creature* self) {
-    ExitAlertMode__9CCreatureFv(self);
-    self->speed = 1.0f;
+void CKrunk::ExitAlertMode() {
+    CCreature::ExitAlertMode();
+    m_speedMultiplier = 1.0f;
 }
 
 // 0x801D6CE0 (4 bytes)
-void ExitAttackMode__6CKrunkFv() {
+void CKrunk::ExitAttackMode() {
 }
 
 // 0x801D6CE4 (200 bytes)
-void AdvanceRecoverMode__6CKrunkFf(Creature* self) {
-    if (self->animationDone) {
-        void* target = TargetActor(self->target1312);
-        if (!target || IgnoreThisTarget__9CCreatureCFRC6CActor(self, target) || !self->V120())
-            self->V76(2);
+void CKrunk::AdvanceRecoverMode(float) {
+    if (m_animationHasEnded) {
+        CActor* enemy = m_enemy.Actor();
+        if (!enemy || IgnoreThisTarget(*enemy) || !DetectPlayer())
+            SetMode(2);
         else
-            self->V76(3);
+            SetMode(3);
     }
-}
 }
