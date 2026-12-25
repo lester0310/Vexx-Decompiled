@@ -321,6 +321,7 @@ public:
 };
 class CRenderTargetTexture : public CBaseTexture {
 public:
+    CRenderTargetTexture();
     virtual ~CRenderTargetTexture();
 };
 // What LoadedCallback needs to know.
@@ -479,9 +480,13 @@ public:
 
     void Initialize();
     void SetDefault();
+    void AddReference() {
+        killTime = -1;
+        ++references;
+    }
     void SetTextureIndex(int stage, int i, int texture);
     CBaseRenderStage* Stage(int i) const {
-return i < stageCount ? stages[i] : 0;
+        return i < stageCount ? stages[i] : 0;
     }
     bool HasBlendMode(int mode) const { return blendMode == mode; }
     bool HasFlag(uint mask) const { return (flags & mask) != 0; }
@@ -540,7 +545,6 @@ public:
         unknown32 = 0;
         alpha = 1.0f;
         unknown74 = 0;
-        unknown68 = 0;
         unknown40[0] = 0;
         unknown40[1] = 0;
         unknown40[2] = 0;
@@ -548,6 +552,7 @@ public:
         unknown40[4] = 0;
         unknown40[5] = 0;
         unknown40[6] = 0;
+        unknown68 = 0;
         unknown72 = -1;
         unknown75 = -1;
     }
