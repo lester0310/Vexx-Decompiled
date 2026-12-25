@@ -54,6 +54,16 @@ Further full-screen effects and the sound manager. Range 0x8007C52C-0x80080610. 
   - `fn_8008004C`: the same, plus `particle->Position().x`, `.y`, `.z` in three separate calls by value (PS2 shows the copies) and a `Velocity()` getter that returns a reference.
 - 2026-12-24 (match/sounds3): open `fn_8007DE70` (36 of 198). An initializer list in declaration order (the PS2 store order), with constants or computed counts and four forms of the tail: 38 in all 20 results looked at (96 forms compiled).
   Next, not measured: a part of that order in an inline `Init()`, for all start and end points, the rest in the list or the body (retail loads 0.03 after the integer stores, which fits constants of an inlined body).
+- 2026-12-24 (match/sounds4): open `fn_8007DE70` (36 of 198, source not changed). About 2500 forms compiled, none exact. Results:
+  - The idea above is measured: all start and end points of `Init()` in PS2 order, constants or computed counts: 26 at best.
+  - `Init()` with everything, order columns to quadCount, oldTarget, speedScaleX, speedScaleY, red, green, blue, depth: **21**. Only the place of the vtable store is then wrong (retail has it later), plus the registers that follow
+    from it. The order was found by search and differs from the PS2 order, so it is not applied. Assignment helpers and named constants also give 21.
+  - Reading (from `alias.c`, `flow.c`, not from a scheduler dump): retail loads the integers first because a later constant load depends on their stores, so that constant has lost its "unchanging" flag (inlined body).
+    The vtable store does not have that priority, so it probably stands after the constant loads in the original.
+  - Forms that put it there: a second base class with the members (28 at best, 199 instructions: one extra `addi` for the pointer to that base); a class between `CFullscreenEffect` and this one with an inline constructor
+    (23 at best, 201 instructions: its own vtable store stays, all 1680 orders tried). `flow.c` removes that first store only if no conflicting load stands between the two; with 3, 3 and 0.03 as parameters it is removed, but 0.03 is then
+    loaded before the base constructor (32).
+  - Next: a form where the vtable store comes after the inlined constants without a first store. The PS2 constructor has one vtable store, before the members, and no trace of a class in between.
 
 ## Blockers
 
