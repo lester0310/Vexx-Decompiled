@@ -87,8 +87,8 @@ void CUVModifier::Update() {
                 value.y = (value.y + value.y) * amplitude - offset;
                 break;
             case 4:
-                value.x = (x_sin(value.x * 6.283185f) + 1.0f) * 0.5f * amplitude - offset;
-                value.y = (x_sin(value.y * 6.283185f) + 1.0f) * 0.5f * amplitude - offset;
+                value.x = (x_sin(value.x * 6.2831853f) + 1.0f) * 0.5f * amplitude - offset;
+                value.y = (x_sin(value.y * 6.2831853f) + 1.0f) * 0.5f * amplitude - offset;
                 break;
             default:
                 value.x = value.y = 0.0f;
