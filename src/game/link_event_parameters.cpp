@@ -2650,20 +2650,27 @@ struct PlatformConditional {
 };
 int fn_80044D1C(void*);
 
+// Mode 0 counts as mode 1. (INFERRED name)
+static inline int CurrentVideoMode() {
+    int mode = Game()->videoMode;
+    if (mode != 0)
+        return mode;
+    mode = 1;
+    return mode;
+}
+
 int fn_80061228(const PlatformConditional* self, CActor* target) {
     int result = CLinkConditional_IsTrue(self, target);
     if (result) {
-        if (self->modes) {
-            int mode = Game()->videoMode;
-            if (mode == 0)
-                mode = 1;
-            unsigned int bit = 1 << (mode - 1);
+        unsigned int modes = self->modes;
+        if (modes) {
+            unsigned int bit = 1 << (CurrentVideoMode() - 1);
             switch (self->test) {
             case 0:
                 result = HasAny(bit, self->modes);
                 break;
             case 1:
-                result = (bit & self->modes) == 0;
+                result = (bit & modes) == 0;
                 break;
             }
         }
@@ -3109,6 +3116,8 @@ public:
 CLevel* Level__9CParticle(const LinkParticle*);
 void fn_80050388(CLevel*, int suppress);
 
+static inline const LinkVector3& CameraPosition(const LinkCamera* camera) { return camera->position; }
+
 // CSoundLinkEvent::Apply for a particle
 void fn_80062240(const CSoundLinkEvent* self, LinkParticle* particle) {
     LinkVector3 position = particle->Position();
@@ -3149,7 +3158,7 @@ void fn_80062240(const CSoundLinkEvent* self, LinkParticle* particle) {
                 const LinkCamera* camera = Level__9CParticle(particle)->camera;
                 if (!camera)
                     return;
-                LinkOffset offset = camera->position - position;
+                LinkOffset offset = CameraPosition(camera) - position;
                 SET_SOUND_OFFSET(particle->sounds, &offset)
             }
             if (self->placement & 2) {
@@ -3179,7 +3188,7 @@ void fn_80062240(const CSoundLinkEvent* self, LinkParticle* particle) {
                 if (self->placement & 1) {
                     if (!level->camera)
                         return;
-                    LinkOffset offset = level->camera->position - position;
+                    LinkOffset offset = CameraPosition(level->camera) - position;
                     if (self->slot == 0)
                         fn_80081D1C(level->sounds, handle, &offset);
                     else
@@ -3210,7 +3219,7 @@ void fn_80062240(const CSoundLinkEvent* self, LinkParticle* particle) {
                 if (self->placement & 1) {
                     if (!level->camera)
                         return;
-                    LinkOffset offset = level->camera->position - position;
+                    LinkOffset offset = CameraPosition(level->camera) - position;
                     SET_SOUND_OFFSET(GlobalSounds(), &offset)
                 }
                 if (self->placement & 2) {
