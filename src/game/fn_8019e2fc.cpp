@@ -16,7 +16,7 @@ extern "C" {
     void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, void*, int, int, int, int, int);
     void* GetMiniGameAI__13CPlayerObjectCFv(void*);
     void* __nw__FUi(unsigned int);
-    void fn_801F06D0(void*, int);
+    void __ct__Q28MiniGame17CJinxedMiniGameAIFUi(void*, int);
     void SpawnActor__6CLevelFP6CActorP6CActor(void*, void*, void*);
     void fn_801936B4(void*, void*);
 }
@@ -88,7 +88,7 @@ extern "C" void fn_8019E2FC(void* unused, char* self) {
             char* act = *acts++;
             void* r29 = GetMiniGameAI__13CPlayerObjectCFv(act);
             char* spawned = (char*)__nw__FUi(752);
-            fn_801F06D0(spawned, 1);
+            __ct__Q28MiniGame17CJinxedMiniGameAIFUi(spawned, 1);
             void* level = *(void**)(self + 88);
             *(void**)(spawned + 608) = &lbl_802B61D8;
             char* vtbl = (char*)(unsigned long)*(unsigned char*)(spawned + 745);

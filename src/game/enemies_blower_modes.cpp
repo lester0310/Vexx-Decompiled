@@ -76,7 +76,7 @@ int fn_801E0EA4(Creature* self, TextFileParser* parser) {
 }
 
 // 0x801E0F0C (92 bytes)
-int fn_801E0F0C(const Creature* self) {
+int DoInfrequentUpdate__9CCreatureFv(const Creature* self) {
     return Mode(self) == 5 || Mode(self) == 20 || Mode(self) == 19;
 }
 

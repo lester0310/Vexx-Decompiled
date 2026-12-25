@@ -444,7 +444,7 @@ void CLevel_SetupPostRenderSpecialEffects(Level*, Camera*);
 void CLevel_FinishPostRenderSpecialEffects(Level*);
 void CLevel_FinishPostRenderSpecialEffectsAfterOverlays(Level*);
 void EndRender__6CLevelFP7CCamera(Level*, Camera*);          // CLevel::EndRender
-int fn_800511E8(Level*, Camera*);           // CLevel::RenderProps
+int RenderProps__6CLevelFP7CCamera(Level*, Camera*);           // CLevel::RenderProps
 void fn_8005124C(Level*, CActor*);
 int fn_80051290(Level*, CActor**& it, const QuickVector<CActor*>&);
 int fn_80051328(Level*, const QuickVector<CActor*>&);
@@ -1846,7 +1846,7 @@ void fn_8004B92C(Level* level, Camera* camera) {
         fn_80051430(level, pending);
         if (fn_8004BE60(level, *lists.normal))
             pending = 1;
-        if (fn_800511E8(level, camera))
+        if (RenderProps__6CLevelFP7CCamera(level, camera))
             pending = 1;
         _g_pMaterialManager->DeferredRender(1, 0);
         pending = fn_8004BF88(level, next, *lists.special);
@@ -1870,7 +1870,7 @@ void fn_8004B92C(Level* level, Camera* camera) {
         fn_80051430(level, pending);
         if (fn_80051328(level, *lists.normal))
             pending = 1;
-        if (fn_800511E8(level, camera))
+        if (RenderProps__6CLevelFP7CCamera(level, camera))
             pending = 1;
         fn_80051430(level, pending);
         pending = fn_80051390(level, next, *lists.special);

@@ -254,16 +254,16 @@ void* fn_80118320(const char* a, const char* b, const char* c) {
 
 int fn_80118368() { return 1; }
 
-void fn_801183B4(CCameraCircleBehavior* self);
+void Initialize__21CCameraCircleBehaviorFv(CCameraCircleBehavior* self);
 
 void* __ct__21CCameraCircleBehaviorFPCcPCcPCc(CCameraCircleBehavior* self, const char* a, const char* b, const char* c) {
     __ct__15CCameraBehaviorFPCcPCcPCc(self, a, b, c);
     SetVirtualFunctions(self, lbl_802AFF80);
-    fn_801183B4(self);
+    Initialize__21CCameraCircleBehaviorFv(self);
     return self;
 }
 
-void fn_801183B4(CCameraCircleBehavior* self) {
+void Initialize__21CCameraCircleBehaviorFv(CCameraCircleBehavior* self) {
     self->m_isYLocked = 0;
     self->m_playerVerticalDifference = lbl_8026D978;
     self->m_maxYawDifference = lbl_8026D978;

@@ -8,7 +8,7 @@ struct VTableEntry1 {
 
 extern "C" {
 extern const float lbl_80281EF8;
-void fn_801B4CC0(char* self) {
+void DoSummonAttack__Q26Bosses6CSumo1Fv(char* self) {
     *(float*)(self + 0x664) = lbl_80281EF8;
     char* vtable = *(char**)(self + 0x260);
     VTableEntry1* entry = (VTableEntry1*)(vtable + 0x260);

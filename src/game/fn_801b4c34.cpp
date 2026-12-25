@@ -1,9 +1,9 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b4c34
 // Address: 0x801B4C34 - 0x801B4CC0 (size 0x8C)
-// Symbol: fn_801B4C34 (fn_801B4C34)
+// Symbol: SelectKnockoutAnim__Q26Bosses6CSumo1Fi (SelectKnockoutAnim__Q26Bosses6CSumo1Fi)
 
 extern "C" {
-void fn_801B4C34(void* self, int arg) {
+void SelectKnockoutAnim__Q26Bosses6CSumo1Fi(void* self, int arg) {
     switch (arg) {
     case 0: {
         char* vtable = *(char**)((char*)self + 0x260);

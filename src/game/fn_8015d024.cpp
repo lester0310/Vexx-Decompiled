@@ -5,11 +5,11 @@ extern const float lbl_802754EC;
 extern const float lbl_802754F0;
 extern void* lbl_802B2EF0;
 
-void fn_8015C578(void*, const char*);
+void __ct__17CInventoryCounterFPCcPCc(void*, const char*);
 void SetPosition__13CScreenSpriteFff(void*, float, float);
 
 char* __ct__13CHeartCounterFv(char* self) {
-    fn_8015C578(self, lbl_80274340);
+    __ct__17CInventoryCounterFPCcPCc(self, lbl_80274340);
 
     float a = lbl_802754E8;
     float b = lbl_802754EC;

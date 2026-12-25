@@ -99,7 +99,7 @@ void Update__4CFogFf(void*);
 void Update__18CPerformanceGroupsFf(PerformanceGroups*, float);    // CPerformanceGroups::Update
 int Update__13CGeneralClockFf(GeneralClock*, float);      // CGeneralClock::Update
 void TriggerClockEvents__6CLevelFPC17CGeneralClockTime(Level*, const ClockTime*); // CLevel::TriggerClockEvents
-void fn_800EC928(PropTree*);
+void RenderProps__16CRenderOptimizerCFR7CCamera(PropTree*);
 void CMaterialManager_DeferredPreRender(MaterialManager*);
 int FollowBehavior__13CJinxedCameraCFv(const Level*);   // CLevel::Flags, the same code
 void fn_800F3DD0(void*);
@@ -420,11 +420,11 @@ void fn_80051134(Level* level) {
 }
 
 // CLevel::RenderProps
-int fn_800511E8(Level* level, Camera* camera) {
+int RenderProps__6CLevelFP7CCamera(Level* level, Camera* camera) {
     int rendered = 0;
     if (!level->props.IsEmpty() && camera && lbl_8030A8BC.renderProps) {
         rendered = 1;
-        fn_800EC928(level->propTree);
+        RenderProps__16CRenderOptimizerCFR7CCamera(level->propTree);
     }
     return rendered;
 }

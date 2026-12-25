@@ -44,7 +44,7 @@ void fn_801D6340(Creature* self, float time) {
 }
 
 // 0x801D6568 (424 bytes)
-void fn_801D6568(Creature* self) {
+void EnterAttackMode__6CKrunkFv(Creature* self) {
     Vec3 way = Player(self)->position;
     way -= self->Position();
     Normalize(way);
@@ -54,7 +54,7 @@ void fn_801D6568(Creature* self) {
 }
 
 // 0x801D6710 (472 bytes)
-void fn_801D6710(Creature* self) {
+void AdvanceAttackMode__6CKrunkFf(Creature* self) {
     if (!IsAttackable(Player(self))) {
         self->V76(1);
         return;

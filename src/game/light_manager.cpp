@@ -743,7 +743,7 @@ int CLightManager::GetBlendedLightsNearPoint(unsigned mode, const Vector3& point
 }
 
 extern "C" {
-Light* fn_800E06D4(Light* self, const char* name, const char* type, const char* tag) {
+Light* __ct__6CLightFPCcPCcPCc(Light* self, const char* name, const char* type, const char* tag) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, type, tag);
     self->methods = lbl_802AB9F0;
     fn_800DDCA0(self);

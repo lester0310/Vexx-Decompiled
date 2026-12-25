@@ -8,7 +8,7 @@ void* __as__Q25x_std6stringFPCc(void*, const char*);
 void SetAlpha__6CActorFf(void*, float);
 void Render__7CWidgetFv(void*);
 
-void fn_80159E28(char* self) {
+void Render__22CAstaniTranslatingTextFv(char* self) {
     char* str29 = self + 0x340;
     const char* r30 = FinalText__7CWidgetCFv(self);
 

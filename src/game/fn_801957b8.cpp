@@ -1,11 +1,11 @@
 // Vexx (GJXP51) - Span Area 1: fn_801957b8
 // Address: 0x801957B8 - 0x80195830 (size 0x78)
-// Symbol: fn_801957B8 (fn_801957B8)
+// Symbol: PutHeartInGateAdvance__13CPlayerObjectFR6CActorf (PutHeartInGateAdvance__13CPlayerObjectFR6CActorf)
 
 extern "C" {
 void Release__6CActorFv(void* actor);
 
-void fn_801957B8(void* self) {
+void PutHeartInGateAdvance__13CPlayerObjectFR6CActorf(void* self) {
     if (*(unsigned char*)((char*)self + 0x6C) == 0) {
         return;
     }

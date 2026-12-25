@@ -767,9 +767,9 @@ IntVector* __ct__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45a
 }
 
 extern "C" {
-// 0x80249118 (108 bytes): fn_80249118
+// 0x80249118 (108 bytes): __dt__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__Fv
 void fn_80248EF4(x_std::vector<Item16>* self);
-void fn_80249118(x_std::vector<Item16>* self, int flags) {
+void __dt__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__Fv(x_std::vector<Item16>* self, int flags) {
     fn_80248EF4(self);
     x_std::deallocate(self->first);
     if (flags & 1)

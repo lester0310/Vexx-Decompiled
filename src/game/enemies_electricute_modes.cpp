@@ -30,7 +30,7 @@ ElectricuteTable* Make__9CBlastBugFPCcPCcPCc(int type, int name, int file) {
 }
 
 // 0x801C21E0 (72 bytes)
-void fn_801C21E0(Electricute* self) {
+void Setup__9CBlastBugFv(Electricute* self) {
     Setup__9CCreatureFv(self);
     PlayerAngle& view = self->view;
     link__t8safe_ptr1Z6CActorP6CActor(&view.actor, self);
@@ -38,8 +38,8 @@ void fn_801C21E0(Electricute* self) {
 }
 
 // 0x801C2228 (124 bytes)
-void fn_801C2228(Electricute* self, int entering) {
-    fn_801CD790(self, entering);
+void HandleChangeInUpdateStatus__9CBlastBugFi(Electricute* self, int entering) {
+    HandleChangeInUpdateStatus__9CCreatureFi(self, entering);
     Level* level = self->level;
     if (!entering) {
         removeActor(Electricutes(level), self);
@@ -69,12 +69,12 @@ int fn_801C2308(Creature* self, TextFileParser* parser) {
 }
 
 // 0x801C2370 (12 bytes)
-const char* fn_801C2370() {
+const char* ModeTable__9CBlastBugCFv() {
     return lbl_80282EA4;
 }
 
 // 0x801C237C (12 bytes)
-const char* fn_801C237C() {
+const char* ModeHierarchy__9CBlastBugCFv() {
     return lbl_80282E9C;
 }
 
@@ -149,7 +149,7 @@ int fn_801C26CC(Electricute* self) {
 }
 
 // 0x801C2714 (120 bytes)
-void fn_801C2714(Electricute* self, float time) {
+void AdvanceFlankMode__9CBlastBugFf(Electricute* self, float time) {
     self->bodyScale = 1.0f;
     self->chargeTime += time;
     if (self->chargeTime > 0.5f) {
@@ -160,7 +160,7 @@ void fn_801C2714(Electricute* self, float time) {
 }
 
 // 0x801C278C (60 bytes)
-void fn_801C278C(Creature* self) {
+void EnterDieMode__9CBlastBugFv(Creature* self) {
     EnterDieMode__9CCreatureFv(self);
     removeActor(Electricutes(self->level), self);
 }

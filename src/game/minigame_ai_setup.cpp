@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801F0ED0 (124 bytes)
-void fn_801F0ED0(int argument0) {
+void Setup__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_Fv(int argument0) {
     fn_801F068C(argument0);
     Result___nw__FUi* value1c = static_cast<Result___nw__FUi*>(operator new(4));
     AddState__13CStateMachineFUiPQ213CStateMachine6CState(argument0, 0, reinterpret_cast<Result___nw__FUi*>(fn_801F0F4C(reinterpret_cast<Argument0_fn_801F0F4C*>(value1c))));
@@ -24,7 +24,7 @@ int fn_801F0F4C(Argument0_fn_801F0F4C* argument0) {
 // 0x801F0F60 (48 bytes)
 void fn_801F0F60(Argument0_fn_801F0F60* argument0, int argument1) {
     argument0->field0 = reinterpret_cast<int>(&lbl_802D1278);
-    fn_801F0870(reinterpret_cast<Argument0_fn_801F0870*>(argument0), argument1);
+    __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(reinterpret_cast<Argument0_fn_801F0870*>(argument0), argument1);
 }
 
 // 0x801F0F90 (4 bytes)
@@ -50,13 +50,13 @@ void fn_801F1014() {
 }
 
 // 0x801F1018 (48 bytes)
-void fn_801F1018(Argument0_fn_801F1018* argument0, int argument1) {
+void __dt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFv(Argument0_fn_801F1018* argument0, int argument1) {
     argument0->field0 = reinterpret_cast<int>(&lbl_802D1230);
-    fn_801F0870(reinterpret_cast<Argument0_fn_801F0870*>(argument0), argument1);
+    __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(reinterpret_cast<Argument0_fn_801F0870*>(argument0), argument1);
 }
 
 // 0x801F1048 (92 bytes)
-void fn_801F1048(AiChaseMode* self, MinigameAi* ai) {
+void Setup__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFP13CStateMachine(AiChaseMode* self, MinigameAi* ai) {
     AiBody* chased = aiGetMinigame(ai)->chased;
     AiTarget_Set(&ai->target, chased);
     MoveTo__11CBaseVexxAIFRC7vector3(ai, &chased->position);
@@ -64,7 +64,7 @@ void fn_801F1048(AiChaseMode* self, MinigameAi* ai) {
 }
 
 // 0x801F10A4 (4 bytes)
-void fn_801F10A4() {
+void Exit__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFP13CStateMachine() {
 }
 
 // 0x801F10A8 (44 bytes)

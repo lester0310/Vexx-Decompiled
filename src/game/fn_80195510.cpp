@@ -1,11 +1,11 @@
-// Vexx (GJXP51) - Span Area 1: fn_80195510
+// Vexx (GJXP51) - Span Area 1: ThrowActorExit__13CPlayerObjectFR6CActor
 // Address: 0x80195510 - 0x80195514 (size 0x4)
-// Symbol: fn_80195510 (fn_80195510)
+// Symbol: ThrowActorExit__13CPlayerObjectFR6CActor (ThrowActorExit__13CPlayerObjectFR6CActor)
 
 
 
 extern "C" {
-void fn_80195510() {
+void ThrowActorExit__13CPlayerObjectFR6CActor() {
     // Empty retail leaf confirmed by byte comparison.
 }
 }

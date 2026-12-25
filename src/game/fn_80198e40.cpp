@@ -1,12 +1,12 @@
 // Vexx (GJXP51) - Span Area 1: fn_80198e40
 // Address: 0x80198E40 - 0x80198EB4 (size 0x74)
-// Symbol: fn_80198E40 (fn_80198e40)
+// Symbol: ClimbLeapAnticipateAdvance__13CPlayerObjectFR6CActorf (fn_80198e40)
 
 extern "C" {
 extern const float lbl_8027CF84;
 void* Mesh__6CActorFv(void*);
 
-void fn_80198E40(char* self) {
+void ClimbLeapAnticipateAdvance__13CPlayerObjectFR6CActorf(char* self) {
     char* r = (char*)Mesh__6CActorFv(self);
     char* vt = *(char**)(r + 0x58);
     short delta = *(short*)(vt + 0x100);

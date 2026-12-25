@@ -14,6 +14,6 @@ struct ModeOwner {
     ModePointer mode;                       // 324
 };
 
-extern "C" int fn_801B2C84(const ModeOwner* self) {
+extern "C" int IsSummoning__Q26Bosses6CSumo1CFv(const ModeOwner* self) {
     return self->mode.Kind() == 31 || self->mode.Kind() == 26 || self->mode.Kind() == 27 || self->mode.Kind() == 28;
 }

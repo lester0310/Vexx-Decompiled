@@ -116,10 +116,8 @@ void SetPlaybackMode__22CStreamingVideoManagerFQ222CStreamingVideoManager13Playb
 }
 
 void CStreamingVideoManager_SetPresentMode(CStreamingVideoManagerData* self, int mode) { self->presentMode = mode; }
-// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
-void PreRender__22CStreamingVideoManagerFv() {}
-// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
-void PostRender__22CStreamingVideoManagerFv() {}
+void BeginRender__22CStreamingVideoManagerFv() {}
+void EndRender__22CStreamingVideoManagerFv() {}
 void PreGameRender__22CStreamingVideoManagerFv() {}
 
 }

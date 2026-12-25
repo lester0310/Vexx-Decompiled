@@ -6,7 +6,7 @@
 
 extern "C" {
 // 0x801F033C (96 bytes)
-void fn_801F033C(PadOpponent* self) {
+void Setup__Q28MiniGame15CFallAwayGameAIFv(PadOpponent* self) {
     PadWait* wait = static_cast<PadWait*>(operator new(12));
     wait->time = -1.0f;
     wait->table = lbl_802D0B50;
@@ -38,19 +38,19 @@ int fn_801F040C(PadOpponent* self) {
 }
 
 // 0x801F048C (48 bytes)
-void fn_801F048C(PadWait* self, int mode) {
+void __dt__Q38MiniGame15CFallAwayGameAI17CStateChaseTargetFv(PadWait* self, int mode) {
     self->table = lbl_802D0B50;
-    fn_801F0870(self, mode);
+    __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(self, mode);
 }
 
 // 0x801F04BC (56 bytes)
-void fn_801F04BC(PadWait* self, PadOpponent* opponent) {
+void Setup__Q38MiniGame15CFallAwayGameAI17CStateChaseTargetFP13CStateMachine(PadWait* self, PadOpponent* opponent) {
     fn_801F04F8(self);
     link__t8safe_ptr1Z6CActorP6CActor(&opponent->target, 0);
 }
 
 // 0x801F04F4 (4 bytes)
-void fn_801F04F4() {
+void Exit__Q38MiniGame15CFallAwayGameAI17CStateChaseTargetFP13CStateMachine() {
 }
 
 // 0x801F04F8 (20 bytes)

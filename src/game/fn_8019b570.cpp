@@ -15,7 +15,7 @@ void __ct__6CActorFv_800BA1C4(void *object);
 unsigned short __ct__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__FUiRCPQ213CStateMachine6CStateRCQ25x_std36allocator_PQ213CStateMachine6CState_(void *vector, unsigned int count, const void *value,
                  const void *allocator);
 void *__ct__17safe_ptr_6CActor_FP6CActor(void *safePointer, void *actor);
-void fn_802525C0(void *vector, void *allocator);
+void __ct__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction_(void *vector, void *allocator);
 
 struct FrameStorage {
     unsigned int initialValue;
@@ -42,7 +42,7 @@ void *fn_8019B570(void *object) {
     fvec[2] = w;
     *(float *)((char *)object + 0x2A0) = v;
     __ct__17safe_ptr_6CActor_FP6CActor((char *)object + 0x2A4, 0);
-    fn_802525C0((char *)object + 0x2B0, &frame.secondAllocatorStorage);
+    __ct__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction_((char *)object + 0x2B0, &frame.secondAllocatorStorage);
     *(unsigned int *)((char *)object + 0x2CC) = 0xFFFFFFFF;
     *(unsigned int *)((char *)object + 0x2D0) = 0xFFFFFFFF;
     *(void **)((char *)object + 0x260) = &lbl_802B4860;

@@ -52,7 +52,7 @@ void fn_802546E0(LinkList* self, int flags) {
         __dl__19CGameClassAllocatorPv(self);
 }
 
-ListHeader* fn_802547A8(ListHeader* self) { return self->init(); }
+ListHeader* __ct__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___FRCQ25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__(ListHeader* self) { return self->init(); }
 
 bool fn_802547E0(TargetList* self, const void* actor) {
     bool found = false;

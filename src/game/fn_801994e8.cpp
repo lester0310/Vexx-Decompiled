@@ -2,7 +2,7 @@
 extern "C" {
 float x_sqrt__Ff(float f);
 
-float fn_801994E8(char* self) {
+float GetVelocityOverrideRemaining__13CPlayerObjectCFv(char* self) {
     float* p = (float*)(self + 0x808);
     float x = p[0];
     float y = p[1];

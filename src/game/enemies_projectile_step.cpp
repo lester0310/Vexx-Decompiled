@@ -34,7 +34,7 @@ void __dt__13CFlemblossom1Fv(CreatureTable* self) {
 }
 
 // 0x801D011C (104 bytes)
-int fn_801D011C(Creature* self, TextFileParser* parser) {
+int ParseProperty__13CFlemblossom1FR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8028453C) != 0)
         parsed = 1;

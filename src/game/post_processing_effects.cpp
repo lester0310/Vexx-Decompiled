@@ -339,11 +339,9 @@ CSnapshotEffect::~CSnapshotEffect() {
 }
 
 // 0x80218C4C
-// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 x_material* CSnapshotEffect::GetOpaque() { return opaque; }
 
 // 0x80218C54
-// Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 x_material* CSnapshotEffect::GetBlended() { return blended; }
 
 // 0x80218C5C - 0x80218C6C

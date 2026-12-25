@@ -1,6 +1,6 @@
 extern "C" {
 void Fall__13CPlayerObjectFi(void*, int);
-float fn_801994E8(void*);
+float GetVelocityOverrideRemaining__13CPlayerObjectCFv(void*);
 
 static inline float GetModeTime(char* self) {
     char* mode = *(char**)(self + 0x144);
@@ -9,13 +9,13 @@ static inline float GetModeTime(char* self) {
     return 0.0f;
 }
 
-void fn_801955C8(char* self) {
+void WallKnockbackAdvance__13CPlayerObjectFR6CActorf(char* self) {
     if (*(int*)(self + 0x84C) == 0) {
         Fall__13CPlayerObjectFi(self, 1);
         return;
     }
 
-    if (fn_801994E8(self) <= 0.0f || GetModeTime(self) > *(float*)(self + 0x44C)) {
+    if (GetVelocityOverrideRemaining__13CPlayerObjectCFv(self) <= 0.0f || GetModeTime(self) > *(float*)(self + 0x44C)) {
         typedef void (*Fn)(void*, int);
         char* vt = *(char**)(self + 0x260);
         ((Fn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 1);
@@ -25,6 +25,6 @@ void fn_801955C8(char* self) {
 // Retail owns the 12-byte constant block at 0x8027CDA4 as {0.0f, 0.0f, 1.0f}.
 // The literal pool above supplies the first float; this tail fills the rest of
 // the symbol so the split .rodata range is complete.  Keep it declared after
-// fn_801955C8 so the pool lands at offset 0.
+// WallKnockbackAdvance__13CPlayerObjectFR6CActorf so the pool lands at offset 0.
 extern const float modeTail[2] = { 0.0f, 1.0f };
 }

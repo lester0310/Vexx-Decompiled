@@ -3,7 +3,7 @@
 
 extern "C" {
 extern void* __ct__13CEventCounterFPCcP13CEventCounter(void*, void*, void*);
-extern void fn_8012E6E4(void*, unsigned int);
+extern void __dt__13CEventCounterFv(void*, unsigned int);
 extern char lbl_8030A468[], lbl_8030A490[], lbl_8030A4B8[], lbl_8030A4E0[];
 extern char lbl_8030A508[], lbl_8030A530[], lbl_8030A558[], lbl_8030A580[];
 extern char lbl_8030A5A8[], lbl_8030A5D0[], lbl_8030A5F8[], lbl_8030A620[];
@@ -48,30 +48,30 @@ void fn_801236B8(int init, int prio) {
         __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A7D8, lbl_8026E604, lbl_8030A710);
         __ct__13CEventCounterFPCcP13CEventCounter(lbl_8030A800, lbl_8026E614, lbl_8030A710);
     } else {
-        fn_8012E6E4(lbl_8030A800, 2);
-        fn_8012E6E4(lbl_8030A7D8, 2);
-        fn_8012E6E4(lbl_8030A7B0, 2);
-        fn_8012E6E4(lbl_8030A788, 2);
-        fn_8012E6E4(lbl_8030A760, 2);
-        fn_8012E6E4(lbl_8030A738, 2);
-        fn_8012E6E4(lbl_8030A710, 2);
-        fn_8012E6E4(lbl_8030A6E8, 2);
-        fn_8012E6E4(lbl_8030A6C0, 2);
-        fn_8012E6E4(lbl_8030A698, 2);
-        fn_8012E6E4(lbl_8030A670, 2);
-        fn_8012E6E4(lbl_8030A648, 2);
-        fn_8012E6E4(lbl_8030A620, 2);
-        fn_8012E6E4(lbl_8030A5F8, 2);
-        fn_8012E6E4(lbl_8030A5D0, 2);
-        fn_8012E6E4(lbl_8030A5A8, 2);
-        fn_8012E6E4(lbl_8030A580, 2);
-        fn_8012E6E4(lbl_8030A558, 2);
-        fn_8012E6E4(lbl_8030A530, 2);
-        fn_8012E6E4(lbl_8030A508, 2);
-        fn_8012E6E4(lbl_8030A4E0, 2);
-        fn_8012E6E4(lbl_8030A4B8, 2);
-        fn_8012E6E4(lbl_8030A490, 2);
-        fn_8012E6E4(lbl_8030A468, 2);
+        __dt__13CEventCounterFv(lbl_8030A800, 2);
+        __dt__13CEventCounterFv(lbl_8030A7D8, 2);
+        __dt__13CEventCounterFv(lbl_8030A7B0, 2);
+        __dt__13CEventCounterFv(lbl_8030A788, 2);
+        __dt__13CEventCounterFv(lbl_8030A760, 2);
+        __dt__13CEventCounterFv(lbl_8030A738, 2);
+        __dt__13CEventCounterFv(lbl_8030A710, 2);
+        __dt__13CEventCounterFv(lbl_8030A6E8, 2);
+        __dt__13CEventCounterFv(lbl_8030A6C0, 2);
+        __dt__13CEventCounterFv(lbl_8030A698, 2);
+        __dt__13CEventCounterFv(lbl_8030A670, 2);
+        __dt__13CEventCounterFv(lbl_8030A648, 2);
+        __dt__13CEventCounterFv(lbl_8030A620, 2);
+        __dt__13CEventCounterFv(lbl_8030A5F8, 2);
+        __dt__13CEventCounterFv(lbl_8030A5D0, 2);
+        __dt__13CEventCounterFv(lbl_8030A5A8, 2);
+        __dt__13CEventCounterFv(lbl_8030A580, 2);
+        __dt__13CEventCounterFv(lbl_8030A558, 2);
+        __dt__13CEventCounterFv(lbl_8030A530, 2);
+        __dt__13CEventCounterFv(lbl_8030A508, 2);
+        __dt__13CEventCounterFv(lbl_8030A4E0, 2);
+        __dt__13CEventCounterFv(lbl_8030A4B8, 2);
+        __dt__13CEventCounterFv(lbl_8030A490, 2);
+        __dt__13CEventCounterFv(lbl_8030A468, 2);
     }
 }
 

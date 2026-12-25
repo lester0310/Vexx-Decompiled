@@ -14,23 +14,23 @@ void fn_801D68E8(int construct, int priority) {
 }
 
 // 0x801D6910 (12 bytes)
-const char* fn_801D6910() {
+const char* ModeTable__6CKrunkCFv() {
     return lbl_80284FFC;
 }
 
 // 0x801D691C (12 bytes)
-const char* fn_801D691C() {
+const char* ModeHierarchy__6CKrunkCFv() {
     return lbl_80284FF4;
 }
 
 // 0x801D6928 (48 bytes)
-void fn_801D6928(CreatureTable* self) {
+void __dt__6CKrunkFv(CreatureTable* self) {
     self->table = lbl_802C7168;
     __dt__9CCreatureFv(self);
 }
 
 // 0x801D6958 (92 bytes)
-CreatureTable* fn_801D6958(int type, int name, int file) {
+CreatureTable* __ct__6CKrunkFPCcPCcPCc(int type, int name, int file) {
     CreatureTable* enemy = static_cast<CreatureTable*>(operator new(1400));
     fn_801C3840(enemy, type, name, file);
     enemy->table = lbl_802C7168;
@@ -38,7 +38,7 @@ CreatureTable* fn_801D6958(int type, int name, int file) {
 }
 
 // 0x801D69B4 (64 bytes)
-void fn_801D69B4(Creature* self) {
+void Setup__6CKrunkFv(Creature* self) {
     Setup__9CCreatureFv(self);
     self->byte944 = 1;
     self->value1192 = -1.0f;
@@ -68,7 +68,7 @@ int fn_801D6A98(Creature* self) {
 }
 
 // 0x801D6B38 (148 bytes)
-int fn_801D6B38(Creature* self) {
+int EnterAlertOrNextBestMode__6CKrunkFv(Creature* self) {
     int result;
     if (sym_CGeneralAi_CTarget_operator(&self->target1312) == 0)
         result = self->V100();
@@ -85,14 +85,14 @@ void fn_801D6BCC(Creature* self) {
 }
 
 // 0x801D6C04 (56 bytes)
-void fn_801D6C04(Creature* self) {
+void EnterAlertMode__6CKrunkFv(Creature* self) {
     const float speed = 7.0f;
     EnterAlertMode__9CCreatureFv(self);
     self->speed = speed;
 }
 
 // 0x801D6C3C (108 bytes)
-void fn_801D6C3C(Creature* self) {
+void AdvanceAlertMode__6CKrunkFf(Creature* self) {
     fn_801D3518(&self->target1368, Player(self));
     if (self->animationDone)
         self->V76(4);
@@ -105,11 +105,11 @@ void ExitAlertMode__6CKrunkFv(Creature* self) {
 }
 
 // 0x801D6CE0 (4 bytes)
-void fn_801D6CE0() {
+void ExitAttackMode__6CKrunkFv() {
 }
 
 // 0x801D6CE4 (200 bytes)
-void fn_801D6CE4(Creature* self) {
+void AdvanceRecoverMode__6CKrunkFf(Creature* self) {
     if (self->animationDone) {
         void* target = TargetActor(self->target1312);
         if (!target || IgnoreThisTarget__9CCreatureCFRC6CActor(self, target) || !self->V120())

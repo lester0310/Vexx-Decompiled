@@ -121,12 +121,12 @@ PerformanceGroups* sym_CPerformanceGroups___ct(PerformanceGroups* self) {
     return self;
 }
 
-void fn_8007A440(int argument0, int argument1) {
+void __dt__18CPerformanceGroupsFv(int argument0, int argument1) {
     fn_8007A4B0(reinterpret_cast<PerformanceGroups*>(argument0));
     __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(argument0 + 48, 2);
     sym_dt__Q25x_std7stringsFv(argument0 + 32, 2);
     sym_dt__Q25x_std7stringsFv(argument0 + 16, 2);
-    fn_80230170(argument0, 2);
+    __dt__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__Fv(argument0, 2);
     if ((argument1 & 1) != 0) {
         operator delete(reinterpret_cast<void*>(argument0));
     }

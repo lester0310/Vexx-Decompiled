@@ -102,7 +102,7 @@ void fn_801BCA50(int, int);
 ActorBase* FindFirstInstance__10CLightningFPC6CActor(ActorBase*);
 int fn_801C5EF8(Creature*);
 void CommonStunSetup__9CCreatureFv(Creature*);
-void fn_801CD790(Creature*, int);
+void HandleChangeInUpdateStatus__9CCreatureFi(Creature*, int);
 int IsOutsideLeashRange__9CCreatureCFv(Creature*);
 bool PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(Creature*, int animation, float blend, int flags);
 float ComputeAngleBetween__13CAngleBetweenCFv(PlayerAngle*);

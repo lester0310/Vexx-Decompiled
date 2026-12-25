@@ -149,7 +149,7 @@ int fn_8005FA38(const CounterConditional* self, CActor* target) {
 }
 
 extern "C" {
-// 0x8005FC9C (428 bytes): fn_8005FC9C
+// 0x8005FC9C (428 bytes): IsTrue__28CSpecialValueLinkConditionalCFR6CActorP6CActorP6CActor
 struct ControllerCountConditional {
     char unknown00[0x1C];
     int test;                       // 0x1C
@@ -159,7 +159,7 @@ struct ControllerCountConditional {
 };
 int NumberOfConnectedControllers__16CGameControllersCFv(ControllerState*);
 
-int fn_8005FC9C(const ControllerCountConditional* self, CActor* target) {
+int IsTrue__28CSpecialValueLinkConditionalCFR6CActorP6CActorP6CActor(const ControllerCountConditional* self, CActor* target) {
     int result = CLinkConditional_IsTrue(self, target);
     if (result) {
         float value;
@@ -179,14 +179,14 @@ extern const CProperty lbl_8025D2A0[] = {{"C", 14, 28, 0}, {0, 0, 0, 0}};
 }
 
 extern "C" {
-// 0x8005FE48 (220 bytes): fn_8005FE48
+// 0x8005FE48 (220 bytes): IsTrue__26CControllerLinkConditionalCFR6CActorP6CActorP6CActor
 struct ControllerConditional {
     char unknown00[0x1C];
     unsigned char test;             // 0x1C
     unsigned char controllers;      // 0x1D
 };
 
-int fn_8005FE48(const ControllerConditional* self, CActor* target) {
+int IsTrue__26CControllerLinkConditionalCFR6CActorP6CActorP6CActor(const ControllerConditional* self, CActor* target) {
     int result = CLinkConditional_IsTrue(self, target);
     if (result) {
         const ControllerState* state = Game()->controllers;
@@ -433,7 +433,7 @@ extern "C" const char lbl_8025D434[] = "Blocking on an async load for CRC=%x.\n"
 extern "C" {
 // 0x800607CC (40 bytes): fn_800607CC
 void* fn_800607CC() {
-    return fn_800609AC(__nw__19CGameClassAllocatorUi(0x24));
+    return __ct__25CActorModeLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x24));
 }
 }
 
@@ -515,8 +515,8 @@ void* fn_80060984() {
 }
 
 extern "C" {
-// 0x800609AC (80 bytes): fn_800609AC
-void* fn_800609AC(void* memory) {
+// 0x800609AC (80 bytes): __ct__25CActorModeLinkConditionalFv
+void* __ct__25CActorModeLinkConditionalFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__16CLinkConditionalFv(object);
     char* emptyName1 = m_EmptyData__Q25x_std6string;
@@ -528,8 +528,8 @@ void* fn_800609AC(void* memory) {
 }
 
 extern "C" {
-// 0x800609FC (104 bytes): fn_800609FC
-int fn_800609FC(void* self, void* parser) {
+// 0x800609FC (104 bytes): ParseProperty__25CActorModeLinkConditionalFR15CTextFileParser
+int ParseProperty__25CActorModeLinkConditionalFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025CF6C) != 0) {
         result = 1;
@@ -838,7 +838,7 @@ struct PlatformConditional {
     unsigned int modes;             // 0x20
     unsigned char languages;        // 0x24
 };
-int fn_80044D1C(void*);
+int VideoSignal__9CHostInfoCFv(void*);
 
 // Mode 0 counts as mode 1. (INFERRED name)
 static inline int CurrentVideoMode() {
@@ -865,7 +865,7 @@ int IsTrue__24CLanguageLinkConditionalCFR6CActorP6CActorP6CActor(const PlatformC
             }
         }
         if (result && self->languages) {
-            unsigned char bit = 1 << fn_80044D1C(Game()->languages);
+            unsigned char bit = 1 << VideoSignal__9CHostInfoCFv(Game()->languages);
             result = HasAny(self->languages, bit);
         }
     }

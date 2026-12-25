@@ -17,7 +17,7 @@ static inline void SetVelocity(char* p, const Vec3& v)
     *(Vec3*)(*(char**)(p + 0x114) + 0x1C) = v;
 }
 
-extern "C" void fn_80198D58(void* player)
+extern "C" void ClimbDownSetup__13CPlayerObjectFR6CActor(void* player)
 {
     char* p = (char*)player;
     SetVelocity(p, Vec3(lbl_8027CF7C, lbl_802A7AA8, lbl_8027CF7C));

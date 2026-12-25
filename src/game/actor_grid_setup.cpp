@@ -189,7 +189,7 @@ void __builtin_vec_delete(void*);
 void fn_8023F99C(GridSet*, const GridAllocator&);
 void __dt__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__Fv(GridSet*, int);
 void fn_8023F9C4(GridSet*);
-void fn_8023F74C(GridSet*, ActorGrid* const&);  // push_back
+void push_back__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FRCP10CActorGrid(GridSet*, ActorGrid* const&);  // push_back
 void getWorldLimits(const Level*, Sphere*, Sphere*);
 unsigned fn_8023F73C(const ActorGrid*, int, int);
 void eraseCollision(GridActor**, GridActor*);
@@ -386,10 +386,10 @@ void Make__13CActorGridSetFRC7vector3RC7vector3ff(GridSet* grids, const Sphere* 
     float limit = 0.3f * largest;
     x_printf__FPCce("Building collision grids for %7.2fx x %7.2fz\n", width, depth);
     for (float cell = size; cell <= limit; cell *= growth) {
-        fn_8023F74C(grids, new ActorGrid(*low, *high, cell, number));
+        push_back__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FRCP10CActorGrid(grids, new ActorGrid(*low, *high, cell, number));
         ++number;
     }
-    fn_8023F74C(grids, new ActorGrid(*low, *high, largest, number));
+    push_back__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FRCP10CActorGrid(grids, new ActorGrid(*low, *high, largest, number));
 }
 
 static inline unsigned keyFor(const ActorGrid* grid, const Sphere& bounds) {

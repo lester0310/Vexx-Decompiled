@@ -261,7 +261,7 @@ void* x_memcpy_pointer(void*, const void*, int);
 // Intra-TU forward declarations
 void TranslateEscapeSequences__7CTextIdFPc(char* str);
 void TranslateEscapeSequences__7CTextIdFRQ25x_std6string(XString* str);
-int fn_800829AC(CTextGroupData* self);
+int LoadLanguageVersion__10CTextGroupFv(CTextGroupData* self);
 int Load__10CTextGroupFPCc(CTextGroupData* self, const char* name);
 void WarnAboutMissingMessage__10CTextGroupCFUs(CTextGroupData* self, int idx);
 unsigned short LastNumber__10CTextGroupCFv(CTextGroupData* self);
@@ -464,7 +464,7 @@ int ParseProperty__7CTextIdFR15CTextFileParserPCcPCc(CTextId* self, CTextFilePar
     return ret;
 }
 
-int fn_800829AC(CTextGroupData* self) {
+int LoadLanguageVersion__10CTextGroupFv(CTextGroupData* self) {
     int ret = 0;
     void* locMgr = _g_Game->locMgr;
     if (locMgr != 0) {
@@ -493,7 +493,7 @@ int Load__10CTextGroupFPCc(CTextGroupData* self, const char* name) {
     } else {
         if (name != 0)
             __as__Q25x_std6stringFPCc(&self->name, name);
-        if (fn_800829AC(self) != 0) {
+        if (LoadLanguageVersion__10CTextGroupFv(self) != 0) {
             ret = 1;
         } else {
             bool loaded=LoadDefault(self);

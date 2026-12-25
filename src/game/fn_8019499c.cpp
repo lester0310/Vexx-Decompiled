@@ -14,7 +14,7 @@ extern const float lbl_8027CD60;
 void AddPhysics__6CActorFv(void*);
 void SetPosition__6CActorFRC7vector3(void*, const Vec3*);
 
-void fn_8019499C(char* p) {
+void PoleClimbOnSetup__13CPlayerObjectFR6CActor(char* p) {
     char* other = *(char**)(p + 0xA90);
     *(Vec3*)(p + 0x3880) = *(Vec3*)(other + 0x48);
 

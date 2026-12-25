@@ -26,7 +26,7 @@ void RemoveProp__16CRenderOptimizerFR5CPropRPCv(RenderOptimizer* self, void* pro
     }
 }
 
-void fn_800EC928(RenderOptimizer* self, void* camera) {
+void RenderProps__16CRenderOptimizerCFR7CCamera(RenderOptimizer* self, void* camera) {
     int count = self->grids->end - self->grids->begin;
     for (int i = 0; i < count; ++i) RenderProps__17CSquareRenderGridCFR7CCamera(self->grids->at(i), camera);
 }

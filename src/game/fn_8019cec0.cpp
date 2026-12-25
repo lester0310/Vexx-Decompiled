@@ -38,7 +38,7 @@ void MoveTo__11CBaseVexxAIFRC7vector3(void* actor, const void* pos);
 void SpawnActor__6CLevelFP6CActorP6CActor(void* level, void* actor, void* parent);
 void* Player__6CLevelCFi(void* level, int idx);
 void fn_801933F0(void* player, int val);
-void fn_801F06D0(void* actor, int val);
+void __ct__Q28MiniGame17CJinxedMiniGameAIFUi(void* actor, int val);
 void BuildAngles__15CSchizoRotationFRC10quaternion(void* outAngles, const void* quat);
 float fn_800D55A0(void* player, const void* pos);
 }
@@ -215,7 +215,7 @@ extern "C" void Setup__Q28MiniGame16CMiniGameRefereeFv(char* self) {
         if (!((CPlayer*)player)->HasController()) {
             fn_801933F0(player, shadowIndex);
             char* actor = (char*)new SpawnStorage;
-            fn_801F06D0(actor, 1);
+            __ct__Q28MiniGame17CJinxedMiniGameAIFUi(actor, 1);
             void* lvl = *(void* volatile*)(self + 88);
             *(void**)(actor + 608) = &lbl_802B6500;
             unsigned char saved[12];

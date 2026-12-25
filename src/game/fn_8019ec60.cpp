@@ -2,7 +2,7 @@ struct ActorStorage { char data[0x2F0]; };
 
 extern "C" {
 extern void* lbl_802B6CC0;
-void fn_801F06D0(void*, int);
+void __ct__Q28MiniGame17CJinxedMiniGameAIFUi(void*, int);
 void SpawnActor__6CLevelFP6CActorP6CActor(void*, void*, void*);
 void fn_801936B4(void*, void*);
 
@@ -10,7 +10,7 @@ void* fn_8019EC60(char* self, void* arg) {
     char* s = self;
     void* a = arg;
     char* actor = reinterpret_cast<char*>(new ActorStorage);
-    fn_801F06D0(actor, 1);
+    __ct__Q28MiniGame17CJinxedMiniGameAIFUi(actor, 1);
     void* level = *(void**)(s + 0x58);
     volatile char dummy = actor[0x2E9];
     

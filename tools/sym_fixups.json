@@ -520,6 +520,10 @@
   [
    "__ct__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRCQ25x_std24allocator_11CEffectItem_",
    "__ct__Q25x_std54list<11CEffectItem,Q25x_std24allocator<11CEffectItem>>FRCQ25x_std24allocator<11CEffectItem>"
+  ],
+  [
+   "__dt__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__Fv",
+   "__dt__Q25x_std98vector<Q213CMaterialList15CImplementation,Q25x_std45allocator<Q213CMaterialList15CImplementation>>Fv"
   ]
  ],
  "engine_audio_containers_suite.o": [
@@ -1111,7 +1115,7 @@
   ],
   [
    "_._17PerformanceObject",
-   "fn_8007A440"
+   "__dt__18CPerformanceGroupsFv"
   ],
   [
    "__17PerformanceObject",
@@ -1941,11 +1945,11 @@
   ],
   [
    "PostRender__22CStreamingVideoManager",
-   "PostRender__22CStreamingVideoManagerFv"
+   "EndRender__22CStreamingVideoManagerFv"
   ],
   [
    "PreRender__22CStreamingVideoManager",
-   "PreRender__22CStreamingVideoManagerFv"
+   "BeginRender__22CStreamingVideoManagerFv"
   ],
   [
    "_._22CStreamingVideoManager",
@@ -2406,6 +2410,10 @@
   [
    "__ct__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__FRCQ25x_std31allocator_P17CPerformanceGroup_",
    "__ct__Q25x_std70vector<P17CPerformanceGroup,Q25x_std31allocator<P17CPerformanceGroup>>FRCQ25x_std31allocator<P17CPerformanceGroup>"
+  ],
+  [
+   "__dt__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__Fv",
+   "__dt__Q25x_std70vector<P17CPerformanceGroup,Q25x_std31allocator<P17CPerformanceGroup>>Fv"
   ]
  ],
  "ambient_volume_manager.o": [
@@ -3902,6 +3910,26 @@
   [
    "SetActions__57CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_FPCQ257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_7CActioni",
    "SetActions__57CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>FPCQ257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>7CActioni"
+  ],
+  [
+   "__ct__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction_",
+   "__ct__Q25x_std92vector<Q211CBaseVexxAI14AIPlayerAction,Q25x_std42allocator<Q211CBaseVexxAI14AIPlayerAction>>FRCQ25x_std42allocator<Q211CBaseVexxAI14AIPlayerAction>"
+  ],
+  [
+   "Setup__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv",
+   "Setup__Q28MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>Fv"
+  ],
+  [
+   "__dt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv",
+   "__dt__Q28MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>Fv"
+  ],
+  [
+   "__dt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFv",
+   "__dt__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHoldFv"
+  ],
+  [
+   "Exit__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFP13CStateMachine",
+   "Exit__Q38MiniGame98CTakeAwayUserControlAI<Q28MiniGame25WaitForRoundStartBehavior,Q28MiniGame22DefaultOnReleasePolicy>10CStateHoldFP13CStateMachine"
   ]
  ],
  "minigame_camera_list_copies.o": [
@@ -3928,6 +3956,10 @@
   [
    "Actor__70CActorInfoList_6CActor_Q223CMiniGameCameraBehavior17ActorToFollowInfo_FRCQ35x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___8iterator",
    "Actor__70CActorInfoList<6CActor,Q223CMiniGameCameraBehavior17ActorToFollowInfo>FRCQ35x_std192list<Q25x_std72pair<17safe_ptr<6CActor>,Q223CMiniGameCameraBehavior17ActorToFollowInfo>,Q25x_std93allocator<Q25x_std72pair<17safe_ptr<6CActor>,Q223CMiniGameCameraBehavior17ActorToFollowInfo>>>8iterator"
+  ],
+  [
+   "__ct__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___FRCQ25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__",
+   "__ct__Q25x_std192list<Q25x_std72pair<17safe_ptr<6CActor>,Q223CMiniGameCameraBehavior17ActorToFollowInfo>,Q25x_std93allocator<Q25x_std72pair<17safe_ptr<6CActor>,Q223CMiniGameCameraBehavior17ActorToFollowInfo>>>FRCQ25x_std93allocator<Q25x_std72pair<17safe_ptr<6CActor>,Q223CMiniGameCameraBehavior17ActorToFollowInfo>>"
   ]
  ],
  "yabu_actor_list_copies.o": [
@@ -5075,11 +5107,11 @@
   ],
   [
    "GetOpaque__15CSnapshotEffect",
-   "GetOpaque__15CSnapshotEffectFv"
+   "GetMaterialIndex__15CSnapshotEffectFv"
   ],
   [
    "GetBlended__15CSnapshotEffect",
-   "GetBlended__15CSnapshotEffectFv"
+   "GetDynamicMaterialIndex__15CSnapshotEffectFv"
   ],
   [
    "Unknown11__15CSnapshotEffect",
@@ -5121,7 +5153,7 @@
  "blocking_collision_timer.o": [
   [
    "__5Timeri",
-   "fn_8021914C"
+   "__ct__11CSimpleTaskFPCv"
   ],
   [
    "__8ActorPtr",
@@ -5133,7 +5165,7 @@
   ],
   [
    "_._5Timer",
-   "fn_8021917C"
+   "__dt__11CSimpleTaskFv"
   ],
   [
    "_._13BlockingTimer",
@@ -5141,19 +5173,19 @@
   ],
   [
    "Unknown2__5Timer",
-   "fn_802191B0"
+   "Begin__11CSimpleTaskFv"
   ],
   [
    "Stop__5Timer",
-   "fn_802191B4"
+   "End__11CSimpleTaskFv"
   ],
   [
    "Reset__5Timer",
-   "fn_802191C0"
+   "Restart__11CSimpleTaskFv"
   ],
   [
    "Advance__5Timerf",
-   "fn_802191DC"
+   "Update__11CSimpleTaskFf"
   ],
   [
    "Reset__13BlockingTimer",
@@ -5175,27 +5207,27 @@
  "effect_timer.o": [
   [
    "__5Timeri",
-   "fn_8021914C"
+   "__ct__11CSimpleTaskFPCv"
   ],
   [
    "_._5Timer",
-   "fn_8021917C"
+   "__dt__11CSimpleTaskFv"
   ],
   [
    "Unknown2__5Timer",
-   "fn_802191B0"
+   "Begin__11CSimpleTaskFv"
   ],
   [
    "Stop__5Timer",
-   "fn_802191B4"
+   "End__11CSimpleTaskFv"
   ],
   [
    "Reset__5Timer",
-   "fn_802191C0"
+   "Restart__11CSimpleTaskFv"
   ],
   [
    "Advance__5Timerf",
-   "fn_802191DC"
+   "Update__11CSimpleTaskFf"
   ],
   [
    "_vt.5Timer",
@@ -5646,6 +5678,10 @@
   [
    "reserve__Q25x_std72vector_P18CMachineConnection_Q25x_std32allocator_P18CMachineConnection__FUi",
    "reserve__Q25x_std72vector<P18CMachineConnection,Q25x_std32allocator<P18CMachineConnection>>FUi"
+  ],
+  [
+   "__dt__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__Fv",
+   "__dt__Q25x_std70vector<P17CPerformanceGroup,Q25x_std31allocator<P17CPerformanceGroup>>Fv"
   ]
  ],
  "text_fonts.o": [
@@ -5772,6 +5808,10 @@
   [
    "__ct__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__FRCQ25x_std45allocator_Q213CMaterialList15CImplementation_",
    "__ct__Q25x_std98vector<Q213CMaterialList15CImplementation,Q25x_std45allocator<Q213CMaterialList15CImplementation>>FRCQ25x_std45allocator<Q213CMaterialList15CImplementation>"
+  ],
+  [
+   "__dt__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__Fv",
+   "__dt__Q25x_std98vector<Q213CMaterialList15CImplementation,Q25x_std45allocator<Q213CMaterialList15CImplementation>>Fv"
   ]
  ],
  "game_language_settings.o": [
@@ -7892,11 +7932,11 @@
   ],
   [
    "push_back__Q25x_stdt6vector2ZPQ25x_std13TTag_8023F74CZQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F74CRCPQ25x_std13TTag_8023F74C",
-   "fn_8023F74C"
+   "push_back__Q25x_std56vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>FRCP10CActorGrid"
   ],
   [
    "reserve__Q25x_stdt6vector2ZPQ25x_std13TTag_8023F74CZQ25x_stdt9allocator1ZPQ25x_std13TTag_8023F74CUi",
-   "fn_8023F618"
+   "reserve__Q25x_std56vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>FUi"
   ],
   [
    "erase__62CSimpleInlineFrontList_6CActor_28CActorsInSameUpdateGridLinks_FRP6CActorP6CActor",
@@ -7909,6 +7949,14 @@
   [
    "__dt__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__Fv",
    "__dt__Q25x_std56vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>Fv"
+  ],
+  [
+   "reserve__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FUi",
+   "reserve__Q25x_std56vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>FUi"
+  ],
+  [
+   "push_back__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FRCP10CActorGrid",
+   "push_back__Q25x_std56vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>FRCP10CActorGrid"
   ]
  ],
  "actor_type_inlines.o": [
@@ -8889,6 +8937,10 @@
   [
    "__dt__Q25x_std204vector_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus_Q25x_std98allocator_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus__Fv",
    "__dt__Q25x_std204vector<Q268CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>13CActionStatus,Q25x_std98allocator<Q268CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>13CActionStatus>>Fv"
+  ],
+  [
+   "__ct__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__FRCQ25x_std36allocator_23CPlayerAttackDamageInfo_",
+   "__ct__Q25x_std80vector<23CPlayerAttackDamageInfo,Q25x_std36allocator<23CPlayerAttackDamageInfo>>FRCQ25x_std36allocator<23CPlayerAttackDamageInfo>"
   ]
  ],
  "stl_containers_debug_tail.o": [
@@ -13106,6 +13158,10 @@
   [
    "__dt__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__Fv",
    "__dt__Q25x_std56vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>Fv"
+  ],
+  [
+   "push_back__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FRCP10CActorGrid",
+   "push_back__Q25x_std56vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>FRCP10CActorGrid"
   ]
  ],
  "level_tail.o": [
@@ -18135,6 +18191,22 @@
   [
    "sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef",
    "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
+  ],
+  [
+   "Setup__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_Fv",
+   "Setup__Q28MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>Fv"
+  ],
+  [
+   "__dt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFv",
+   "__dt__Q38MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>10CStateHoldFv"
+  ],
+  [
+   "Setup__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFP13CStateMachine",
+   "Setup__Q38MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>10CStateHoldFP13CStateMachine"
+  ],
+  [
+   "Exit__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFP13CStateMachine",
+   "Exit__Q38MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>10CStateHoldFP13CStateMachine"
   ]
  ],
  "prism_blur.o": [
@@ -18177,6 +18249,14 @@
   [
    "sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef",
    "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
+  ],
+  [
+   "Update__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFfP13CStateMachine",
+   "Update__Q38MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>10CStateHoldFfP13CStateMachine"
+  ],
+  [
+   "__dt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_Fv",
+   "__dt__Q28MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>Fv"
   ]
  ],
  "shimmer_effect_draw.o": [
@@ -20535,6 +20615,14 @@
   [
    "SetResourceCallback__40TResourceManager_Q25Morph12CMorphStream_F39TResourceHandle_Q25Morph12CMorphStream_PFPv_vPv",
    "SetResourceCallback__40TResourceManager<Q25Morph12CMorphStream>F39TResourceHandle<Q25Morph12CMorphStream>PFPv_vPv"
+  ],
+  [
+   "reserve__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FUi",
+   "reserve__Q25x_std56vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>FUi"
+  ],
+  [
+   "push_back__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FRCP10CActorGrid",
+   "push_back__Q25x_std56vector<P10CActorGrid,Q25x_std24allocator<P10CActorGrid>>FRCP10CActorGrid"
   ]
  ],
  "nav_data_traversal.o": [
@@ -20893,6 +20981,10 @@
   [
    "__ct__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__FUiRCPQ213CStateMachine6CStateRCQ25x_std36allocator_PQ213CStateMachine6CState_",
    "__ct__Q25x_std80vector<PQ213CStateMachine6CState,Q25x_std36allocator<PQ213CStateMachine6CState>>FUiRCPQ213CStateMachine6CStateRCQ25x_std36allocator<PQ213CStateMachine6CState>"
+  ],
+  [
+   "__ct__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction_",
+   "__ct__Q25x_std92vector<Q211CBaseVexxAI14AIPlayerAction,Q25x_std42allocator<Q211CBaseVexxAI14AIPlayerAction>>FRCQ25x_std42allocator<Q211CBaseVexxAI14AIPlayerAction>"
   ]
  ],
  "fn_8019af9c.o": [
@@ -20903,6 +20995,10 @@
   [
    "__ct__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__FUiRCPQ213CStateMachine6CStateRCQ25x_std36allocator_PQ213CStateMachine6CState_",
    "__ct__Q25x_std80vector<PQ213CStateMachine6CState,Q25x_std36allocator<PQ213CStateMachine6CState>>FUiRCPQ213CStateMachine6CStateRCQ25x_std36allocator<PQ213CStateMachine6CState>"
+  ],
+  [
+   "__ct__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction_",
+   "__ct__Q25x_std92vector<Q211CBaseVexxAI14AIPlayerAction,Q25x_std42allocator<Q211CBaseVexxAI14AIPlayerAction>>FRCQ25x_std42allocator<Q211CBaseVexxAI14AIPlayerAction>"
   ]
  ],
  "fn_8019b570.o": [
@@ -20913,6 +21009,10 @@
   [
    "__ct__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__FUiRCPQ213CStateMachine6CStateRCQ25x_std36allocator_PQ213CStateMachine6CState_",
    "__ct__Q25x_std80vector<PQ213CStateMachine6CState,Q25x_std36allocator<PQ213CStateMachine6CState>>FUiRCPQ213CStateMachine6CStateRCQ25x_std36allocator<PQ213CStateMachine6CState>"
+  ],
+  [
+   "__ct__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction_",
+   "__ct__Q25x_std92vector<Q211CBaseVexxAI14AIPlayerAction,Q25x_std42allocator<Q211CBaseVexxAI14AIPlayerAction>>FRCQ25x_std42allocator<Q211CBaseVexxAI14AIPlayerAction>"
   ]
  ],
  "fn_8019bb04.o": [
@@ -20923,6 +21023,10 @@
   [
    "__ct__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__FUiRCPQ213CStateMachine6CStateRCQ25x_std36allocator_PQ213CStateMachine6CState_",
    "__ct__Q25x_std80vector<PQ213CStateMachine6CState,Q25x_std36allocator<PQ213CStateMachine6CState>>FUiRCPQ213CStateMachine6CStateRCQ25x_std36allocator<PQ213CStateMachine6CState>"
+  ],
+  [
+   "__ct__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction_",
+   "__ct__Q25x_std92vector<Q211CBaseVexxAI14AIPlayerAction,Q25x_std42allocator<Q211CBaseVexxAI14AIPlayerAction>>FRCQ25x_std42allocator<Q211CBaseVexxAI14AIPlayerAction>"
   ]
  ],
  "fn_801b0c6c.o": [
@@ -21137,6 +21241,10 @@
   [
    "pop_back__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__Fv",
    "pop_back__Q25x_std64vector<P14CAnimLinkToken,Q25x_std28allocator<P14CAnimLinkToken>>Fv"
+  ],
+  [
+   "__dt__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__Fv",
+   "__dt__Q25x_std98vector<Q213CMaterialList15CImplementation,Q25x_std45allocator<Q213CMaterialList15CImplementation>>Fv"
   ]
  ],
  "world_effects_front.o": [
@@ -21209,6 +21317,10 @@
   [
    "__ct__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__FRCQ25x_std31allocator_P17CPerformanceGroup_",
    "__ct__Q25x_std70vector<P17CPerformanceGroup,Q25x_std31allocator<P17CPerformanceGroup>>FRCQ25x_std31allocator<P17CPerformanceGroup>"
+  ],
+  [
+   "__dt__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__Fv",
+   "__dt__Q25x_std70vector<P17CPerformanceGroup,Q25x_std31allocator<P17CPerformanceGroup>>Fv"
   ]
  ],
  "fn_80167074.o": [
@@ -21219,6 +21331,10 @@
   [
    "__ct__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FRCQ25x_std19allocator_P6CActor_",
    "__ct__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>FRCQ25x_std19allocator<P6CActor>"
+  ],
+  [
+   "__ct__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__FRCQ25x_std36allocator_23CPlayerAttackDamageInfo_",
+   "__ct__Q25x_std80vector<23CPlayerAttackDamageInfo,Q25x_std36allocator<23CPlayerAttackDamageInfo>>FRCQ25x_std36allocator<23CPlayerAttackDamageInfo>"
   ]
  ],
  "text_iterator_step.o": [
@@ -21773,6 +21889,38 @@
   [
    "empty__Q25x_std102list_Q25x_std27pair_17safe_ptr_6CActor__f__Q25x_std48allocator_Q25x_std27pair_17safe_ptr_6CActor__f___CFv",
    "empty__Q25x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>CFv"
+  ]
+ ],
+ "enemies_minigame_ai_camera.o": [
+  [
+   "Update__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFfP13CStateMachine",
+   "Update__Q38MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>10CStateHoldFfP13CStateMachine"
+  ],
+  [
+   "__dt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_Fv",
+   "__dt__Q28MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>Fv"
+  ],
+  [
+   "Setup__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_Fv",
+   "Setup__Q28MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>Fv"
+  ],
+  [
+   "__dt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFv",
+   "__dt__Q38MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>10CStateHoldFv"
+  ],
+  [
+   "Setup__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFP13CStateMachine",
+   "Setup__Q38MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>10CStateHoldFP13CStateMachine"
+  ],
+  [
+   "Exit__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFP13CStateMachine",
+   "Exit__Q38MiniGame144CTakeAwayUserControlAI<Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior,Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl>10CStateHoldFP13CStateMachine"
+  ]
+ ],
+ "fn_801ade40.o": [
+  [
+   "__ct__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___FRCQ25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__",
+   "__ct__Q25x_std192list<Q25x_std72pair<17safe_ptr<6CActor>,Q223CMiniGameCameraBehavior17ActorToFollowInfo>,Q25x_std93allocator<Q25x_std72pair<17safe_ptr<6CActor>,Q223CMiniGameCameraBehavior17ActorToFollowInfo>>>FRCQ25x_std93allocator<Q25x_std72pair<17safe_ptr<6CActor>,Q223CMiniGameCameraBehavior17ActorToFollowInfo>>"
   ]
  ]
 }

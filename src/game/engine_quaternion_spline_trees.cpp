@@ -400,7 +400,7 @@ int FindBuffer__24CParticleSystemMemoryMapFi(int*, int*);
 
 void fn_8022FFB0(x_std::vector<int>* self, int flags);
 void fn_8023004C(x_std::vector<int>* self, unsigned int count);
-void fn_80230170(x_std::vector<int>* self, int flags);
+void __dt__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__Fv(x_std::vector<int>* self, int flags);
 void fn_8023020C(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value);
 void resize__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__FUiP17CPerformanceGroup(x_std::vector<int>* self, unsigned int count, int value);
 x_std::vector<int>* fn_802305F8(x_std::vector<int>* self);
@@ -679,7 +679,7 @@ void fn_8022FFB0(x_std::vector<int>* self, int flags) {
 
 void fn_8023004C(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_80230170(x_std::vector<int>* self, int flags) {
+void __dt__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);

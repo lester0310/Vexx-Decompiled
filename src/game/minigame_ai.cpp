@@ -10,7 +10,7 @@ int sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef(Argument0_MiniGameCJinxedMiniG
 }
 
 // 0x801F06D0 (60 bytes)
-int fn_801F06D0(Enemy* self, int argument1) {
+int __ct__Q28MiniGame17CJinxedMiniGameAIFUi(Enemy* self, int argument1) {
     __ct__11CBaseVexxAIFUi(self, argument1);
     self->field608 = reinterpret_cast<int>(&lbl_802D0F08);
     return reinterpret_cast<int>(self);
@@ -47,21 +47,21 @@ void fn_801F0828(Enemy* self, int argument1) {
 }
 
 // 0x801F0870 (48 bytes)
-void fn_801F0870(Argument0_fn_801F0870* argument0, int argument1) {
+void __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(Argument0_fn_801F0870* argument0, int argument1) {
     argument0->field0 = reinterpret_cast<int>(&lbl_802D0EC0);
     __dt__Q213CStateMachine6CStateFv(argument0, argument1);
 }
 
 // 0x801F08A0 (4 bytes)
-void fn_801F08A0() {
+void HandleDamage__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFPQ28MiniGame17CJinxedMiniGameAIP6CActor() {
 }
 
 // 0x801F08A4 (4 bytes)
-void fn_801F08A4() {
+void HandleSuccessfulAttack__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFPQ28MiniGame17CJinxedMiniGameAIP13CPlayerObject() {
 }
 
 // 0x801F08A8 (4 bytes)
-void fn_801F08A8() {
+void HandleCollision__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFPQ28MiniGame17CJinxedMiniGameAIP6CActor() {
 }
 
 // 0x801F08AC (44 bytes)

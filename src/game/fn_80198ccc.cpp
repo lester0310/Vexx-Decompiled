@@ -8,7 +8,7 @@ extern const float lbl_802A7A28;
 
 void fn_800D1EE8(void*, int);
 
-void fn_80198CCC(void* self) {
+void LedgeHangExit__13CPlayerObjectFR6CActor(void* self) {
     char* p = (char*)self;
     *(Vector3*)(p + 0x37E0) = lbl_8031E410;
 

@@ -7,7 +7,7 @@ extern "C" {
 extern Vec3 lbl_8031E410;
 void ClimbExit__13CPlayerObjectFR6CActor(void* self);
 
-void fn_801987F0(char* self) {
+void ClimbIdleExit__13CPlayerObjectFR6CActor(char* self) {
     *(Vec3*)(self + 0x37E0) = lbl_8031E410;
     ClimbExit__13CPlayerObjectFR6CActor(self);
 }

@@ -514,7 +514,7 @@ void* fn_8005D7D8() {
 extern "C" {
 // 0x8005D800 (40 bytes): fn_8005D800
 void* fn_8005D800() {
-    return fn_8005E774(__nw__19CGameClassAllocatorUi(0x18));
+    return __ct__14CNameLinkCauseFv(__nw__19CGameClassAllocatorUi(0x18));
 }
 }
 
@@ -630,8 +630,8 @@ void* fn_8005DA60(void* memory) {
 }
 
 extern "C" {
-// 0x8005DAB0 (104 bytes): fn_8005DAB0
-int fn_8005DAB0(void* self, void* parser) {
+// 0x8005DAB0 (104 bytes): ParseProperty__22CCounterValueLinkCauseFR15CTextFileParser
+int ParseProperty__22CCounterValueLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C750) != 0) {
         result = 1;
@@ -1170,8 +1170,8 @@ int ConditionIsTrue__26CParentModeChangeLinkCauseCFPC6CActorPC6CActorPCv(const C
 }
 
 extern "C" {
-// 0x8005E774 (72 bytes): fn_8005E774
-void* fn_8005E774(void* memory) {
+// 0x8005E774 (72 bytes): __ct__14CNameLinkCauseFv
+void* __ct__14CNameLinkCauseFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     char* emptyName1 = m_EmptyData__Q25x_std6string;
@@ -1182,8 +1182,8 @@ void* fn_8005E774(void* memory) {
 }
 
 extern "C" {
-// 0x8005E7BC (104 bytes): fn_8005E7BC
-int fn_8005E7BC(void* self, void* parser) {
+// 0x8005E7BC (104 bytes): ParseProperty__14CNameLinkCauseFR15CTextFileParser
+int ParseProperty__14CNameLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CB68) != 0) {
         result = 1;
@@ -1195,8 +1195,8 @@ int fn_8005E7BC(void* self, void* parser) {
 }
 
 extern "C" {
-// 0x8005E824 (48 bytes): fn_8005E824
-int fn_8005E824(const char* self, void*, void*, const char* name) {
+// 0x8005E824 (48 bytes): ConditionIsTrue__14CNameLinkCauseCFPC6CActorPC6CActorPCv
+int ConditionIsTrue__14CNameLinkCauseCFPC6CActorPC6CActorPCv(const char* self, void*, void*, const char* name) {
     return x_stricmp__FPCcT0(name, *reinterpret_cast<const char* const*>(self + 0x14)) == 0;
 }
 }

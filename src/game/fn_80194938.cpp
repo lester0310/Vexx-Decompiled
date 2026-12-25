@@ -1,13 +1,13 @@
-// Vexx (GJXP51) - Span Area 1: fn_80194938
+// Vexx (GJXP51) - Span Area 1: PoleIdleSetup__13CPlayerObjectFR6CActor
 // Address: 0x80194938 - 0x8019499C (size 0x64)
-// Symbol: fn_80194938 (fn_80194938)
+// Symbol: PoleIdleSetup__13CPlayerObjectFR6CActor (PoleIdleSetup__13CPlayerObjectFR6CActor)
 
 extern "C" {
 extern const float lbl_8027CD58;
 
 void AddPhysics__6CActorFv(void*);
 
-void fn_80194938(void* self) {
+void PoleIdleSetup__13CPlayerObjectFR6CActor(void* self) {
     if (*(void**)((char*)self + 0x114) == 0) {
         AddPhysics__6CActorFv(self);
     }

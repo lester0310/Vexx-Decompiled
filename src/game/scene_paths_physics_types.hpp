@@ -144,15 +144,15 @@ void sym_dl__19CGameClassAllocatorPv(Argument0_fn_80079B6C*);
 void sym_dt__Q25x_std7stringsFv(int, int);
 void __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(int, int);
 void __ct__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__FRCQ25x_std18allocator_P5CPath_(int, Local8___ct__6CPathsFv*);
-void fn_800796C4(Argument0_fn_800796C4*);
-void fn_800797D4(Argument0_fn_800796C4*, float, float, float);
+void Initialize__9CPathNodeFv(Argument0_fn_800796C4*);
+void SetRotation__9CPathNodeFfff(Argument0_fn_800796C4*, float, float, float);
 void SetPosition__9CPathNodeFfff(Argument0_fn_800796C4*, float, float, float);
 void SetUseRotation__9CPathNodeFi(Argument0_fn_80079BD8*, int);
 void SetScale__9CPathNodeFfff(Argument0_fn_800796C4*, float, float, float);
 void SetUseScale__9CPathNodeFi(Argument0_fn_80079BFC*, int);
 void SetArrivalRadius__9CPathNodeFf(Argument0_fn_80079C04*, float);
 void fn_8007A4B0(struct PerformanceGroups*);
-void fn_80230170(int, int);
+void __dt__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__Fv(int, int);
 }
 
 inline void Argument0_fn_800796C4_In116::DoArgument0_fn_800796C4_In1160() {

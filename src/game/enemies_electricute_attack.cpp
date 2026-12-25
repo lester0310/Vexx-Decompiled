@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801C1C78 (336 bytes)
-void fn_801C1C78(Electricute* self) {
+void AdvanceApproachMode__9CBlastBugFf(Electricute* self) {
     Creature* player = Player(self);
     SetTargets__10CGeneralAiFP6CActor(self, player);
     if (IgnoreThisTarget__9CCreatureCFRC6CActor(self, player) || (IsEmpty(self->partner) && (player->ModeId() == 130 || player->InvulnerableTime() > 0.0f))) {
@@ -37,7 +37,7 @@ void fn_801C1DC8(Electricute* self) {
 }
 
 // 0x801C1EE0 (364 bytes)
-void fn_801C1EE0(Electricute* self) {
+void AdvanceAttackMode__9CBlastBugFf(Electricute* self) {
     Creature* player = Player(self);
     self->bodyScale = 1.0f;
     fn_801D3518(&self->target1368, Player(self));

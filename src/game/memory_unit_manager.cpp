@@ -142,8 +142,8 @@ int ProcessCheckFileExistState__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
 void __ct__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
 int CMemoryUnitManager_BeginCommand(CMemoryUnitManagerData*, int);
 int UpdateState__18CMemoryUnitManagerFv(CMemoryUnitManagerData*);
-int fn_80085DEC(CMemoryUnitManagerData*, const void*);
-void fn_80085E58(CMemoryUnitManagerData*, SaveHeader*, const void*, int);
+int TestLoadedData__18CMemoryUnitManagerFPv(CMemoryUnitManagerData*, const void*);
+void BuildChecksum__18CMemoryUnitManagerFP14ChecksumHeaderPUci(CMemoryUnitManagerData*, SaveHeader*, const void*, int);
 int fn_80085ED8(CMemoryUnitManagerData*, const SaveHeader*, const void*, int);
 }
 
@@ -330,7 +330,7 @@ int ProcessSaveDataState__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
                     self->userDataSize = sz;
                     SaveHeader hdr;
                     hdr.dataSize = sz;
-                    fn_80085E58(self, &hdr, self->req.userData, sz);
+                    BuildChecksum__18CMemoryUnitManagerFP14ChecksumHeaderPUci(self, &hdr, self->req.userData, sz);
                     x_memcpy_pointer(self->workBuf, &hdr, sizeof(SaveHeader));
                     x_memcpy_pointer(self->workBuf + sizeof(SaveHeader), self->req.userData, hdr.dataSize);
                     break;
@@ -432,7 +432,7 @@ int ProcessLoadDataState__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
                 }
                 case 11:
                     done = 1;
-                    if (fn_80085DEC(self, self->workBuf) == 0) {
+                    if (TestLoadedData__18CMemoryUnitManagerFPv(self, self->workBuf) == 0) {
                         self->cmd.errorCode = 23;
                     } else {
                         x_memcpy_pointer(self->req.userData, self->workBuf + sizeof(SaveHeader), self->userDataSize);
@@ -780,7 +780,7 @@ int UpdateState__18CMemoryUnitManagerFv(CMemoryUnitManagerData* self) {
     return 1;
 }
 
-int fn_80085DEC(CMemoryUnitManagerData* self, const void* buf) {
+int TestLoadedData__18CMemoryUnitManagerFPv(CMemoryUnitManagerData* self, const void* buf) {
     SaveHeader hdr;
     x_memcpy_pointer(&hdr, buf, sizeof(SaveHeader));
     int ok = 0;
@@ -791,7 +791,7 @@ int fn_80085DEC(CMemoryUnitManagerData* self, const void* buf) {
     return ret;
 }
 
-void fn_80085E58(CMemoryUnitManagerData* self, SaveHeader* hdr, const void* data, int size) {
+void BuildChecksum__18CMemoryUnitManagerFP14ChecksumHeaderPUci(CMemoryUnitManagerData* self, SaveHeader* hdr, const void* data, int size) {
     ComputeChecksumInline(hdr, data, size);
 }
 

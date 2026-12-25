@@ -3,7 +3,7 @@
 
 extern "C" {
 extern void* __ct__13CEventCounterFPCcP13CEventCounter(void*, void*, void*);
-extern void fn_8012E6E4(void*, unsigned int);
+extern void __dt__13CEventCounterFv(void*, unsigned int);
 extern void __builtin_delete(void*);
 extern int x_stricmp__FPCcT0(const char*, const char*);
 extern void Reset__13CEventCounterFv(void*);
@@ -26,10 +26,10 @@ void* __ct__13CEventCounterFPCcP13CEventCounter(void* self, void* a, void* b) {
 }
 extern void RemoveFromGlobalList__13CEventCounterFP13CEventCounter(void*);
 
-// 0x8012E6E4 (64 bytes): fn_8012E6E4 — call RemoveFromGlobalList__13CEventCounterFP13CEventCounter(self), then delete
+// 0x8012E6E4 (64 bytes): __dt__13CEventCounterFv — call RemoveFromGlobalList__13CEventCounterFP13CEventCounter(self), then delete
 // self if the low bit of flags is set. Same shape as __dt__Q29Rendering28CBufferedLineSegmentVertexesFv (Render vs
 // RemoveFromGlobalList__13CEventCounterFP13CEventCounter callee); args preserved in callee-saved r31/r30 across the call.
-void fn_8012E6E4(void* self, unsigned int flags) {
+void __dt__13CEventCounterFv(void* self, unsigned int flags) {
     RemoveFromGlobalList__13CEventCounterFP13CEventCounter(self);
     if (flags & 1) {
         __builtin_delete(self);

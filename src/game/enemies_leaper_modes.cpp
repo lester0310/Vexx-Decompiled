@@ -10,7 +10,7 @@ void fn_801C27C8() {
 }
 
 // 0x801C27F4 (272 bytes)
-void fn_801C27F4(Creature* self, int a, int kind, float* value) {
+void EnterReturnOrNextBestMode__9CCreatureFv(Creature* self, int a, int kind, float* value) {
     bool jumping = ModeNumber(self) == 21 || ModeNumber(self) == 8;
     if (!jumping || kind != 8) {
         *value = 0.0f;

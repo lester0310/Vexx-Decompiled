@@ -283,7 +283,7 @@ matrix4 FocusActorPortalUntransformMatrix__18CThirdPersonCameraCFv(const CThirdP
     return result;
 }
 
-float fn_80119EA8(const CThirdPersonCamera* self) {
+float InputRotationAdjust__18CThirdPersonCameraCFv(const CThirdPersonCamera* self) {
     float yaw = 0.0f;
     if (self->m_yawActor) {
         yaw += Rotation(self->m_yawActor).Angles().y;

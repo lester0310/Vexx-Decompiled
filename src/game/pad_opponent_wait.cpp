@@ -6,7 +6,7 @@
 
 extern "C" {
 // 0x801EFB08 (1460 bytes)
-int fn_801EFB08(PadWait* self, PadOpponent* opponent, float elapsed) {
+int Update__Q38MiniGame15CFallAwayGameAI17CStateChaseTargetFfP13CStateMachine(PadWait* self, PadOpponent* opponent, float elapsed) {
     ClimbingPlayer* player = opponent->player;
     PadGame* game = sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef(opponent);
     PadBoard* board = game->board;

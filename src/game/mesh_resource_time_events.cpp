@@ -28,7 +28,7 @@ void __ct__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FRC
 void DeleteAllMaterials__13CMaterialListFv(void*);
 void pop_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(MeshObjectList*);
 void __dt__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(MeshObjectList*, int);
-void fn_80127714(void*, int);
+void __dt__13CMaterialListFv(void*, int);
 void __builtin_delete(void*);
 int AllTexturesLoaded__16CMaterialManagerFP13CMaterialList(void*, CMeshResource*);
 
@@ -54,7 +54,7 @@ void __dt__13CMeshResourceFv(CMeshResource* self, int flags) {
         pop_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(&self->objects);
     }
     __dt__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(&self->objects, 2);
-    fn_80127714(self, 2);
+    __dt__13CMaterialListFv(self, 2);
     if (flags & 1) __builtin_delete(self);
 }
 

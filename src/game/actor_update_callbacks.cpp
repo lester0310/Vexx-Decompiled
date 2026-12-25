@@ -113,7 +113,7 @@ void UpdateHealth__6CActorFR6CActorf(UpdateActor& a, float dt) {
 }
 
 int fn_800D239C(const UpdateActor*);
-void fn_800D33E4(UpdateActor& a, float dt) {
+void UpdateActorMode__6CActorFR6CActorf(UpdateActor& a, float dt) {
     int run = 0;
     if (a.hasState() && a.state->enabled && fn_800D239C(&a)) run = 1;
     if (run) a.methods->update(reinterpret_cast<char*>(&a) + a.methods->updateOffset, dt);

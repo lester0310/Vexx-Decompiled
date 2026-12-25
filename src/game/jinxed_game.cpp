@@ -343,7 +343,7 @@ CActor* fn_801D2A70(const char*, const char*, const char*);
 CActor* fn_801D4468(const char*, const char*, const char*);
 CActor* Make__11CHobbleTrodFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801D5CC8(const char*, const char*, const char*);
-CActor* fn_801D6958(const char*, const char*, const char*);
+CActor* __ct__6CKrunkFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801D469C(const char*, const char*, const char*);
 CActor* fn_801D7008(const char*, const char*, const char*);
 CActor* fn_801D733C(const char*, const char*, const char*);
@@ -1300,7 +1300,7 @@ CActor* fn_801D2A70(const char*, const char*, const char*);
 CActor* fn_801D4468(const char*, const char*, const char*);
 CActor* Make__11CHobbleTrodFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801D5CC8(const char*, const char*, const char*);
-CActor* fn_801D6958(const char*, const char*, const char*);
+CActor* __ct__6CKrunkFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801D469C(const char*, const char*, const char*);
 CActor* fn_801D7008(const char*, const char*, const char*);
 CActor* fn_801D733C(const char*, const char*, const char*);
@@ -1372,7 +1372,7 @@ extern const CreationInfo lbl_802734BC[] = {
     {"Creature: GooBeast", fn_801D4468},
     {"Creature: HobbleTrod", Make__11CHobbleTrodFPCcPCcPCc},
     {"Creature: Hulk", fn_801D5CC8},
-    {"Creature: Krunk", fn_801D6958},
+    {"Creature: Krunk", __ct__6CKrunkFPCcPCcPCc},
     {"Creature: MiniGooBeast", fn_801D469C},
     {"Creature: Moddax", fn_801D7008},
     {"Creature: Podling", fn_801D733C},

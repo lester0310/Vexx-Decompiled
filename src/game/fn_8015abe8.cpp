@@ -56,7 +56,7 @@ struct CHealthMeter : CMeterBase {
     float m_768, m_772, m_776;
 
 };
-extern "C" void fn_8015ABE8(CHealthMeter* self) {
+extern "C" void Initialize__12CHealthMeterFv(CHealthMeter* self) {
     self->m_80 = 0;
     self->m_84 = 0.0f;
     self->m_88 = 0.0f;

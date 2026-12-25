@@ -14,7 +14,7 @@ void AddPhysics__6CActorFv(void*);
 int GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode(void*, int);
 }
 
-extern "C" void fn_80198744(void* player)
+extern "C" void ClimbIdleSetup__13CPlayerObjectFR6CActor(void* player)
 {
     char* p = (char*)player;
     char* base = p + 0xF68;

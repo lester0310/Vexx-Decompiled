@@ -20,7 +20,7 @@ struct Dummy {
 extern "C" {
 extern void* lbl_802B2EA8;
 void* __ct__13CScreenSpriteFi(void*, int);
-void fn_8015ABE8(void*);
+void Initialize__12CHealthMeterFv(void*);
 void LoadTextures__12CHealthMeterFv(void*);
 
 void* __ct__12CHealthMeterFv(void* self) {
@@ -29,7 +29,7 @@ void* __ct__12CHealthMeterFv(void* self) {
     *(void**)((char*)self + 0x4C) = &lbl_802B2EA8;
     new ((char*)self + 0x9C) Dummy;
     *(int*)((char*)self + 0x2D8) = 0;
-    fn_8015ABE8(self);
+    Initialize__12CHealthMeterFv(self);
     LoadTextures__12CHealthMeterFv(self);
     return self;
 }

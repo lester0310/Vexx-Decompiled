@@ -75,12 +75,12 @@ void* safe_material_list_ctor(void* self) {
     __ct__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__FRCQ25x_std45allocator_Q213CMaterialList15CImplementation_((char*)self + 0x10, &b);
     return self;
 }
- extern void fn_80249118(void*, int);
+ extern void __dt__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__Fv(void*, int);
  extern void __dt__Q25x_std7stringsFv(void*, int);
 
-// 0x80127714 (84 bytes): fn_80127714 — tear down sub-objects, delete if flag&1.
-void fn_80127714(void* self, int flag) {
-    fn_80249118((char*)self + 16, 2);
+// 0x80127714 (84 bytes): __dt__13CMaterialListFv — tear down sub-objects, delete if flag&1.
+void __dt__13CMaterialListFv(void* self, int flag) {
+    __dt__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__Fv((char*)self + 16, 2);
     __dt__Q25x_std7stringsFv(self, 2);
     if (flag & 1) {
         __builtin_delete(self);

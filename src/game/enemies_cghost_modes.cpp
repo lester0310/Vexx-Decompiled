@@ -204,12 +204,12 @@ void fn_801E2DE0(Creature* self, float time) {
 }
 
 // 0x801E2E54 (56 bytes)
-void fn_801E2E54(Creature* self) {
+void DoAttack__8CWhisperFv(Creature* self) {
     self->V76(5);
 }
 
 // 0x801E2E8C (104 bytes)
-void fn_801E2E8C(Creature* self) {
+void AdvanceAttackMode__8CWhisperFf(Creature* self) {
     if (self->animationDone || !(Player(self)->flags & 0x40000))
         self->V76(19);
 }

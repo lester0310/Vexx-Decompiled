@@ -14,7 +14,7 @@ void __dt__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__Fv(
 
 extern "C" {
 // 0x8023F618 (292 bytes)
-void fn_8023F618(PointerVector* self, unsigned int count) { self->reserveItems(count); }
+void reserve__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FUi(PointerVector* self, unsigned int count) { self->reserveItems(count); }
 }
 
 extern "C" {
@@ -24,9 +24,9 @@ void* fn_8023F73C(StrideIndex* self, char* base, int index) { return reinterpret
 
 extern "C" {
 // 0x8023F74C (112 bytes)
-void fn_8023F74C(PointerVector* self, void* const& value) {
+void push_back__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FRCP10CActorGrid(PointerVector* self, void* const& value) {
     if (self->capacity <= self->last)
-        fn_8023F618(self, self->size() + 1);
+        reserve__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__FUi(self, self->size() + 1);
     new (reinterpret_cast<x_std_PlacementNewDummy*>(self->last)) Pointer(value);
     ++self->last;
 }

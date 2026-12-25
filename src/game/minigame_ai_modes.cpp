@@ -70,7 +70,7 @@ int fn_801F0B44(AiChaseMode* self, MinigameAi* ai) {
 }
 
 // 0x801F0C50 (448 bytes)
-int fn_801F0C50(AiChaseMode* self, MinigameAi* ai) {
+int Update__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFfP13CStateMachine(AiChaseMode* self, MinigameAi* ai) {
     AiBody* chased = aiGetMinigame(ai)->chased;
     AiBody* body = ai->body;
     if (!chased->isIt || !body->isIt) {
@@ -109,15 +109,15 @@ void fn_801F0E38(Enemy* self) {
 }
 
 // 0x801F0E60 (64 bytes)
-int fn_801F0E60(Enemy* self) {
-    fn_801F06D0(self, 2);
+int __ct__Q28MiniGame12CRingsGameAIFv(Enemy* self) {
+    __ct__Q28MiniGame17CJinxedMiniGameAIFUi(self, 2);
     self->field608 = reinterpret_cast<int>(&lbl_802D12C0);
     return reinterpret_cast<int>(self);
 }
 
 // 0x801F0EA0 (48 bytes)
-void fn_801F0EA0(Enemy* self, int argument1) {
+void __dt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_Fv(Enemy* self, int argument1) {
     self->field608 = reinterpret_cast<int>(&lbl_802D12C0);
-    fn_801F065C(self, argument1);
+    __dt__Q28MiniGame17CJinxedMiniGameAIFv(self, argument1);
 }
 }

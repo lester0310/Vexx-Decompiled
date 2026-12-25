@@ -19,7 +19,7 @@ extern const float lbl_8027A51C;
 float x_sqrt__Ff(float x);
 float x_atan2__Fff(float x, float z);
 void* GetJinxedCamera__13CPlayerObjectFv(void* self);
-float fn_80119EA8(void* target);
+float InputRotationAdjust__18CThirdPersonCameraCFv(void* target);
 float x_ModAngle2__Ff(float angle);
 void x_sincos__FfRfRf(float angle, float& s, float& c);
 
@@ -48,7 +48,7 @@ void HandleJoystickMovementAxes__13CPlayerObjectFff(char* self) {
     *(float*)(self + 0x5D8) = -x_atan2__Fff(inX, dir->z);
 
     if (GetJinxedCamera__13CPlayerObjectFv(self) != 0) {
-        *(float*)(self + 0x5D8) += fn_80119EA8(GetJinxedCamera__13CPlayerObjectFv(self));
+        *(float*)(self + 0x5D8) += InputRotationAdjust__18CThirdPersonCameraCFv(GetJinxedCamera__13CPlayerObjectFv(self));
     }
     *(float*)(self + 0x5D8) = x_ModAngle2__Ff(*(float*)(self + 0x5D8));
 

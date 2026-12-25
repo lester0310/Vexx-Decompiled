@@ -6,9 +6,9 @@
 
 extern "C" {
 void *__nw__FUi(unsigned int size);
-void *fn_801F0260(void *object);
+void *__ct__Q28MiniGame15CFallAwayGameAIFv(void *object);
 
 void *SpawnAI__Q28MiniGame20CFallAwayGameRefereeCFv() {
-    return fn_801F0260(__nw__FUi(0x310));
+    return __ct__Q28MiniGame15CFallAwayGameAIFv(__nw__FUi(0x310));
 }
 }

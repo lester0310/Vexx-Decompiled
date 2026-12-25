@@ -48,7 +48,7 @@ void fn_800FDD00() {
     fn_800FDB70(lbl_802A6348);
 }
 
-void fn_800FDD28() {
+void Remove__21UncompressedAnimationFv() {
     if (lbl_802A6348) __dt__Q221UncompressedAnimation6CCacheFv(lbl_802A6348, 3);
     lbl_802A6348 = 0;
 }

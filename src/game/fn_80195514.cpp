@@ -11,7 +11,7 @@ void AddPhysics__6CActorFv(void*);
 Vec3 BackwardInWorld__6CActorCFv(const void*);
 void SetVelocityOverride__13CPlayerObjectFRC7vector3fi(void*, const Vec3&, int, float);
 
-void fn_80195514(char* p) {
+void WallKnockbackSetup__13CPlayerObjectFR6CActor(char* p) {
     float a = lbl_802A7A3C;
     SetStepping__13CPlayerObjectFiff(p, 1, a, a);
     if (*(void**)(p + 0x114) == 0)

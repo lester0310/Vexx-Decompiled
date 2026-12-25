@@ -3,7 +3,7 @@
 
 // Vexx (GJXP51) - Span Area 1: fn_8015c578
 // Address: 0x8015C578 - 0x8015C6A8 (size 0x130)
-// Symbol: fn_8015C578 (fn_8015C578)
+// Symbol: __ct__17CInventoryCounterFPCcPCc (__ct__17CInventoryCounterFPCcPCc)
 
 extern "C" {
 extern void* lbl_802B3010;
@@ -15,7 +15,7 @@ void SetScale__13CScreenSpriteFff(void*, float, float);
 void SetPosition__13CScreenSpriteFff(void*, float, float);
 float Width__5CFontCFPCc(void*, const void*);
 
-void* fn_8015C578(char* self, void* arg) {
+void* __ct__17CInventoryCounterFPCcPCc(char* self, void* arg) {
     __ct__13CScreenSpriteFi(self, 1);
     *(void**)(self + 0x4C) = &lbl_802B3010;
     *(int*)(self + 0x50) = -1;

@@ -148,7 +148,7 @@ int* fn_80250748(int* first, int* last, const int& value) {
     return first;
 }
 
-x_std::vector<int>* fn_8025077C(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__FRCQ25x_std36allocator_23CPlayerAttackDamageInfo_(x_std::vector<int>* self) { return self->init(); }
 
 void __dt__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__Fv(x_std::vector<Item40>* self, int flags) {
     clear__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__Fv(self);

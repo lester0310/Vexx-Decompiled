@@ -70,8 +70,8 @@ void Evaluate__Q25Morph12CMorphStreamCFRQ25Morph11CMorphTableRCQ25Morph17CMorphT
     float* second = 0;
     MorphSubstream* sub = stream->streams;
     if (stream->compressed) {
-        first = fn_800FCC7C(stream, data->first);
-        second = fn_800FCC7C(stream, data->second);
+        first = GetUncompressedFrame__Q25Morph12CMorphStreamCFi(stream, data->first);
+        second = GetUncompressedFrame__Q25Morph12CMorphStreamCFi(stream, data->second);
     }
     for (int i = 0; i < stream->count; ++sub, ++i) {
         float a, b;

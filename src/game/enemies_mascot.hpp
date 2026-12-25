@@ -489,7 +489,7 @@ int fn_8019ED20(void* player, ClimbingPlayer*);
 IntList* createList(IntList*, unsigned count, const int& value, const ListAllocator& allocator) __asm__("fn_80255CBC");
 void destroyList(IntList*, int) __asm__("__dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv");
 ActorPtr* link__t8safe_ptr1Z6CActorP6CActor(ActorPtr*, void*);
-void fn_801F06D0(PadOpponent*, int);
+void __ct__Q28MiniGame17CJinxedMiniGameAIFUi(PadOpponent*, int);
 void AddState__13CStateMachineFUiPQ213CStateMachine6CState(PadOpponent*, int, PadWait*);
 void SetState__13CStateMachineFPQ213CStateMachine6CState(PadOpponent*, PadWait*);
 void __dt__11CBaseVexxAIFv(PadOpponent*, int);
@@ -501,8 +501,8 @@ int fn_801EF838(PadOpponent*, int& jumps);
 void fn_801F00BC(PadWait*, PadOpponent*);
 void fn_801F04F8(PadWait*);
 void fn_801F01FC(int, int);
-void fn_801F065C(PadOpponent*, int);
-void fn_801F0870(PadWait*, int);
+void __dt__Q28MiniGame17CJinxedMiniGameAIFv(PadOpponent*, int);
+void __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(PadWait*, int);
 }
 
 inline float Square(float x) { return x * x; }

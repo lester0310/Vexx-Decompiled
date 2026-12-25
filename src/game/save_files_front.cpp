@@ -394,7 +394,7 @@ void CHostInfo::DetermineLanguage() {
     }
 }
 
-extern "C" int fn_80044D1C() { return 1; }
+extern "C" int VideoSignal__9CHostInfoCFv() { return 1; }
 
 extern "C" {
 // A constant that no function here reads: it belongs to a function that the original linker removed.

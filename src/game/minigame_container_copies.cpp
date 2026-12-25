@@ -75,7 +75,7 @@ IntVector* __ct__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_
     return self;
 }
 
-x_std::vector<int>* fn_802525C0(IntVector* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std92vector_Q211CBaseVexxAI14AIPlayerAction_Q25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction__FRCQ25x_std42allocator_Q211CBaseVexxAI14AIPlayerAction_(IntVector* self) { return self->init(); }
 
 DeleteObject fn_802525E8(DeletableObject** first, DeletableObject** last, DeleteObject action) {
     for (; first != last; ++first)
@@ -111,32 +111,32 @@ void __dt__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13
         __builtin_delete(self);
 }
 
-void fn_80252AEC(WaitingActor* self) {
+void Setup__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(WaitingActor* self) {
     fn_801F068C(self);
     StateOwner* state = static_cast<StateOwner*>(__nw__FUi(sizeof(StateOwner)));
     state->table = lbl_802B6C78;
     AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, state);
 }
 
-void fn_80252B3C(TableActor* self, int flags) {
+void __dt__Q28MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_Fv(TableActor* self, int flags) {
     self->table = lbl_802B61D8;
-    fn_801F065C(self, flags);
+    __dt__Q28MiniGame17CJinxedMiniGameAIFv(self, flags);
 }
 
 int fn_80252B6C() { return 1; }
 
 void fn_80252B74(WaitingActor* self) { SetState__13CStateMachineFPQ213CStateMachine6CState(self, *self->pending); }
 
-void fn_80252B9C(WaitingActor* self) {
+void Setup__Q28MiniGame12CRingsGameAIFv(WaitingActor* self) {
     fn_801F068C(self);
     StateOwner* state = static_cast<StateOwner*>(__nw__FUi(sizeof(StateOwner)));
     state->table = lbl_802B6C30;
     AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, state);
 }
 
-void fn_80252BEC(TableActor* self, int flags) {
+void __dt__Q28MiniGame12CRingsGameAIFv(TableActor* self, int flags) {
     self->table = lbl_802B6500;
-    fn_801F065C(self, flags);
+    __dt__Q28MiniGame17CJinxedMiniGameAIFv(self, flags);
 }
 
 int fn_80252C1C() { return 1; }
@@ -145,7 +145,7 @@ void fn_80252C24(WaitingActor* self) { SetState__13CStateMachineFPQ213CStateMach
 
 void fn_80252C4C(StateTable* self, int flags) {
     self->table = lbl_802B6C30;
-    fn_801F0870(self, flags);
+    __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(self, flags);
 }
 
 void fn_80252C7C() {}
@@ -161,9 +161,9 @@ int fn_80252C80(void*, StageActor* actor) {
 
 void fn_80252CEC() {}
 
-void fn_80252CF0(StateTable* self, int flags) {
+void __dt__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFv(StateTable* self, int flags) {
     self->table = lbl_802B6C78;
-    fn_801F0870(self, flags);
+    __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(self, flags);
 }
 
 void fn_80252D20(void*, StageActor* actor) {
@@ -210,7 +210,7 @@ int fn_80252DE4(void*, StageActor* actor) {
     return 0;
 }
 
-void fn_80252FA0() {}
+void Exit__Q38MiniGame98CTakeAwayUserControlAI_Q28MiniGame25WaitForRoundStartBehavior_Q28MiniGame22DefaultOnReleasePolicy_10CStateHoldFP13CStateMachine() {}
 
 void fn_80252FA4(WaitingActor* self) {
     fn_801F068C(self);
@@ -219,9 +219,9 @@ void fn_80252FA4(WaitingActor* self) {
     AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, state);
 }
 
-void fn_80252FF4(TableActor* self, int flags) {
+void __dt__Q28MiniGame13CRumbleGameAIFv(TableActor* self, int flags) {
     self->table = lbl_802B6CC0;
-    fn_801F065C(self, flags);
+    __dt__Q28MiniGame17CJinxedMiniGameAIFv(self, flags);
 }
 
 int fn_80253024() { return 1; }
@@ -230,7 +230,7 @@ void fn_8025302C(WaitingActor* self) { SetState__13CStateMachineFPQ213CStateMach
 
 void fn_80253054(StateTable* self, int flags) {
     self->table = lbl_802B6FE8;
-    fn_801F0870(self, flags);
+    __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(self, flags);
 }
 
 void fn_80253084(void*, StageActor* actor) {

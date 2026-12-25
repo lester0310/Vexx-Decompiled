@@ -43,7 +43,7 @@ void UpdateHeldPhysics__6CActorFR6CActorf(Actor&, float);
 void UpdateTimers__6CActorFR6CActorf(Actor&, float);
 void UpdateJoystick__6CActorFR6CActorf(Actor&, float);
 void UpdateGeometry__6CActorFR6CActorf(Actor&, float);
-void fn_800D33E4(Actor&, float);
+void UpdateActorMode__6CActorFR6CActorf(Actor&, float);
 
 void AddActor__20CActorCollisionGridsFR6CActorRPCv(void* grids, Actor&, const void*& place);
 void RemoveActor__20CActorCollisionGridsFR6CActorRPCv(void* grids, Actor&, const void*& place);
@@ -1225,7 +1225,7 @@ void fn_800D18A0(Actor* self, Geometry* geometry) {
 void fn_800D19F8(Actor* self) {
     if (!self->mode.object) {
         self->mode.Set(new Mode);
-        self->AddUpdateFunction(-10, fn_800D33E4);
+        self->AddUpdateFunction(-10, UpdateActorMode__6CActorFR6CActorf);
     }
 }
 

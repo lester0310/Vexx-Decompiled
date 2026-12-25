@@ -274,6 +274,6 @@ bool fn_80256E74(TargetList* self, const void* actor) {
 void fn_80256EDC(TwoLinks* self, int flags) {
     self->second.Unlink();
     self->first.Unlink();
-    fn_8021917C(self, flags);
+    __dt__11CSimpleTaskFv(self, flags);
 }
 }

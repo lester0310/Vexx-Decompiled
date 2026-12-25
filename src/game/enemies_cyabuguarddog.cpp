@@ -22,7 +22,7 @@ void HandleEntryIntoWater__9CCreatureFv(Creature*);
 extern int lbl_802A7D10;
 
 // 0x801CD790: add or remove this creature from the level's chaser list.
-void fn_801CD790(Creature* self, int leaving) {
+void HandleChangeInUpdateStatus__9CCreatureFi(Creature* self, int leaving) {
     fn_800D3670(self, leaving);
     Level* level = self->level;
     if (!leaving)

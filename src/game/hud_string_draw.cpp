@@ -5,7 +5,7 @@ extern "C" {
 extern void* _g_Game;
 int x_stricmp__FPCcT0(const char*, const char*);
 int FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
-int fn_80044D1C(void*);
+int VideoSignal__9CHostInfoCFv(void*);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, int, int, int, int, int, int);
 void HandleCause__6CActorFsP6CActorPCv(void*, int, void*, const char*);
 
@@ -15,7 +15,7 @@ void fn_80159BE0(void* arg1, int arg2, void* arg3, const char* arg4) {
             void* histories = *(void**)((char*)_g_Game + 0xB0);
             int item = FindHistoryItem__10CHistoriesCFPCcUs(histories, lbl_80273C28, 9);
             void* p98 = *(void**)((char*)_g_Game + 0x98);
-            if (fn_80044D1C(p98) == 0) {
+            if (VideoSignal__9CHostInfoCFv(p98) == 0) {
                 SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, item, 0, 0, 0, 1, 0);
             } else if (*(int*)((char*)*(void**)((char*)_g_Game + 0x98) + 0x10) == 4) {
                 SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_Game, item, 2, 0, 0, 1, 0);

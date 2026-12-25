@@ -8,7 +8,7 @@ extern int lbl_8030A908[];
 extern const float lbl_80275F90;
 void ForwardInWorld__6CActorCFv(float* out, const void* actor);
 
-void fn_801607FC(char* self, void* actor, void* param) {
+void Apply__28CLinkEventToApplyJinxImpulseCFP6CActorP6CActorP6CActor(char* self, void* actor, void* param) {
     Vec3 step;
     Vec3 scaled;
     Vec3 forward;

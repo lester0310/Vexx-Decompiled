@@ -3,7 +3,7 @@
 extern "C" {
 extern const char lbl_8026AE00[];
 void UncompressedCacheMiss__Q25Morph12CMorphStreamFiR14CMemoryManagerRQ221UncompressedAnimation14CCacheMissInfo(MorphStream*, unsigned, CacheManager*, LoadedBlocks*);
-void* fn_800FCCF0(MorphStream*);
+void* GetCacheID__Q25Morph12CMorphStreamCFv(MorphStream*);
 unsigned GetBlockBufferSize__Q25Morph12CMorphStreamCFi(MorphStream*, int);
 
 void fn_800FCBC4(void* stream, unsigned index, CacheManager* manager, LoadedBlocks* out) {
@@ -19,14 +19,14 @@ void UncompressedCacheMiss__Q25Morph12CMorphStreamFiR14CMemoryManagerRQ221Uncomp
     UncompressBlock__Q25Morph12CMorphStreamCFiPf(stream, index, reinterpret_cast<float*>(manager->resolve(out->first)));
 }
 
-float* fn_800FCC7C(MorphStream* stream, int frame) {
+float* GetUncompressedFrame__Q25Morph12CMorphStreamCFi(MorphStream* stream, int frame) {
     int block = frame / stream->blockFrames;
     frame -= block * stream->blockFrames;
-    char* data = fn_800FD858(lbl_802A6348, fn_800FCCF0(stream), block, fn_800FCBC4, stream);
+    char* data = fn_800FD858(lbl_802A6348, GetCacheID__Q25Morph12CMorphStreamCFv(stream), block, fn_800FCBC4, stream);
     return reinterpret_cast<float*>(data) + frame * stream->count;
 }
 
-void* fn_800FCCF0(MorphStream* stream) {
+void* GetCacheID__Q25Morph12CMorphStreamCFv(MorphStream* stream) {
     return stream->key;
 }
 

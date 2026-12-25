@@ -5,9 +5,9 @@
 extern "C" {
 extern const char lbl_80261268[];  // "", an inline function of a header owns it
 
-void fn_800796C4(Argument0_fn_800796C4* argument0) {
+void Initialize__9CPathNodeFv(Argument0_fn_800796C4* argument0) {
     SetPosition__9CPathNodeFfff(argument0, 0.0f, 0.0f, 0.0f);
-    fn_800797D4(argument0, 0.0f, 0.0f, 0.0f);
+    SetRotation__9CPathNodeFfff(argument0, 0.0f, 0.0f, 0.0f);
     SetScale__9CPathNodeFfff(argument0, 1.0f, 1.0f, 1.0f);
     SetArrivalRadius__9CPathNodeFf(reinterpret_cast<Argument0_fn_80079C04*>(argument0), 2.0f);
     argument0->field72 = 0.0f;
@@ -30,10 +30,10 @@ void fn_800796C4(Argument0_fn_800796C4* argument0) {
     argument0->field152.DoArgument0_fn_800796C4_In1520();
 }
 
-// Constants of a function that the original linker removed (the same as those of fn_800797D4); nothing here reads them.
+// Constants of a function that the original linker removed (the same as those of SetRotation__9CPathNodeFfff); nothing here reads them.
 extern const float lbl_80261280[] = {0.0174532925f, 0.0f, 1.0f, 0.5f};
 
-void fn_800797D4(Argument0_fn_800796C4* argument0, float x, float y, float z) {
+void SetRotation__9CPathNodeFfff(Argument0_fn_800796C4* argument0, float x, float y, float z) {
     PathNode* self = reinterpret_cast<PathNode*>(argument0);
     self->rotation.Set(x, y, z);
     vector3 angles;
@@ -62,7 +62,7 @@ PathNode* CreateByParsing__9CPathNodeFR15CTextFileParser(Parser* parser) {
 
 int fn_80079B30(Argument0_fn_80079B30* argument0) {
     argument0->field168 = reinterpret_cast<int>(&lbl_802A9E90);
-    fn_800796C4(reinterpret_cast<Argument0_fn_800796C4*>(argument0));
+    Initialize__9CPathNodeFv(reinterpret_cast<Argument0_fn_800796C4*>(argument0));
     return reinterpret_cast<int>(argument0);
 }
 

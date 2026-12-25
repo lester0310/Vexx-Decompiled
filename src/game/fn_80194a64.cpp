@@ -12,7 +12,7 @@ struct vector3 {
 void SetPosition__6CActorFRC7vector3(void*, const vector3*);
 void* GetBlendedCamera__13CPlayerObjectFv(void*);
 
-void fn_80194A64(char* self) {
+void PoleClimbOnExit__13CPlayerObjectFR6CActor(char* self) {
     vector3 pos = *(vector3*)(self + 0x48);
     pos.y += lbl_8027CD64;
     SetPosition__6CActorFRC7vector3(self, &pos);

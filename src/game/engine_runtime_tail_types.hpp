@@ -495,8 +495,8 @@ void reserve__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48
 void fn_8024EAC8(ItemVector* self, unsigned int count);
 void fn_8024EC04(ItemVector* self);
 void fn_801F068C(void* self);
-void fn_801F065C(void* self, int flags);
-void fn_801F0870(void* self, int flags);
+void __dt__Q28MiniGame17CJinxedMiniGameAIFv(void* self, int flags);
+void __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(void* self, int flags);
 void AddState__13CStateMachineFUiPQ213CStateMachine6CState(void* self, int index, StateOwner* state);
 void* __nw__FUi(unsigned int size);
 void fn_801936B4(StageActor* self, StageActor* target);
@@ -521,7 +521,7 @@ void __dt__Q24Anim9CSkeletonFv(void* self, int flags);
 void __dt__13CMeshResourceFv(void* self, int flags);
 void fn_800F3E3C(void* self);
 void __dt__5CMeshFv(void* self);
-void fn_8021917C(void* self, int flags);
+void __dt__11CSimpleTaskFv(void* self, int flags);
 void __dt__6CActorFv(void* self, int flags);
 }
 
