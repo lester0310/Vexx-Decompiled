@@ -535,8 +535,8 @@ def open_section(functions, unlinked):
             unit += '<a class="tag" href="units/{}/index.md">notes</a>'.format(esc(f["unit"]))
         state = ('<span class="state state-linked">Linked</span>' if f["linked"]
                  else '<span class="state state-open">Open</span>')
-        rows.append('<tr><td>{}<code>{}</code></td><td>{}</td><td class="num">{:,}</td><td class="num">{}</td><td>{}</td></tr>'.format(
-            esc(readable(f["name"])), esc(f["name"]) if readable(f["name"]) != f["name"] else "", unit,
+        rows.append('<tr><td>{}{}</td><td>{}</td><td class="num">{:,}</td><td class="num">{}</td><td>{}</td></tr>'.format(
+            esc(readable(f["name"])), "<code>{}</code>".format(esc(f["name"])) if readable(f["name"]) != f["name"] else "", unit,
             f["size"] // 4, floor_percent(f["fuzzy"]), state))
     note = ""
     if linked:
