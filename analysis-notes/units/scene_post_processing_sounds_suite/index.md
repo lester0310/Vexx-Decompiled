@@ -2,7 +2,7 @@
 unit: game/scene_post_processing_sounds_suite
 symbol: scene_post_processing_sounds_suite
 status: near-match
-score: 52/58
+score: 57/58
 updated: 2026-12-24
 levers: []
 ---
@@ -44,10 +44,20 @@ Further full-screen effects and the sound manager. Range 0x8007C52C-0x80080610. 
 - 2026-12-24: open `fn_8007DE70` (36 of 198). Members set in an inline `Init()` called from the constructor give 26, a search over the store order 21; not applied, the order was found by search only. Retail stores columns to quadCount and loads 0.03
   before the table store. Best with a table store placed by hand: 18. Next: two nested inline constructors, base part first. The PS2 order is columns, rows, pointColumns, pointRows, pointCount, amount, quadCount, depth, oldTarget, red, green, blue, speedScaleX, speedScaleY.
 - 2026-12-24: open `fn_8007C52C` (130 of 346): not worked on in this pass.
+- 2026-12-24 (match/sounds3): **52 to 57 of 58** (`check.py`; `verify_unit.py`, `order.py` and the image were not run, the unit is not split). `constants.py` lists 9 differences, all of them the names of the function statics of `fn_8007C52C`
+  (retail `.bss` 0x80307900-0x8030791C). What solved each function:
+  - `fn_8007C52C` (130 to 0): the first material call goes through an inline function with a `float` parameter; `int steps = 16;` stands before the `if (camera)`, so the loop test still exists when gcse runs and no address is
+    moved out of the loop; `u0`-`v1` and `endU` are set before `endW` and `endH`.
+  - `fn_8007F9A8`, `Update(CMicrophone, CActor)`: `++sound` stands in every case and in `default`, as in the PS2 code, not once after the `switch`. The load in `default` lets PRE keep `sound` over the loop end (`compute_redundant` in `lcm.c`
+    skips a value that is not used again later).
+  - `Update(CGame, CLevel)`: the same, plus a message class with a base class (`Message(type)`), and `isLooped()`. Both only change the counts of `loop.c` (life of the zero, number of instructions). The base class and the method are INFERRED.
+  - `fn_8008004C`: the same, plus `particle->Position().x`, `.y`, `.z` in three separate calls by value (PS2 shows the copies) and a `Velocity()` getter that returns a reference.
+- 2026-12-24 (match/sounds3): open `fn_8007DE70` (36 of 198). An initializer list in declaration order (the PS2 store order), with constants or computed counts and four forms of the tail: 38 in all 20 results looked at (96 forms compiled).
+  Next, not measured: a part of that order in an inline `Init()`, for all start and end points, the rest in the list or the body (retail loads 0.03 after the integer stores, which fits constants of an inlined body).
 
 ## Blockers
 
-- See the open functions in the attempt of 2026-12-24. `CEffect` and `CFullscreenEffect` are in `src/game/materials_effects_types.hpp`.
+- `fn_8007DE70` only, see the last attempt. `CEffect` and `CFullscreenEffect` are in `src/game/materials_effects_types.hpp`.
 
 ## Sources
 

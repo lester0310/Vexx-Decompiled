@@ -2402,6 +2402,9 @@ Lever: the constructor call stands in an inline function whose result sets the f
 | Update of a loop variable one instruction too early | Put the updates in the `for` header after the counter | `fn_8007D2EC` |
 | A temporary returned by an inline function has a too early stack slot | Declare the function as an external member that returns the class | `CSoundInfo::Parse` |
 | Address of a local object kept in a saved register up to its destructor | `do { ... } while (at != -1)` instead of `for (;;)` with `break` | `CSoundInfo::Parse` |
+| Retail keeps a stack variable in a register over the loop end (`mr r11,r0` beside the compare), ours loads it again in the `switch` | Put the `++item` in every case and in `default`, not after the `switch` | `fn_8007F9A8` 8 to 0 |
+| `addi rN,r1,X` or another address is moved out of a counted loop, retail computes it inside | Set the count variable (`int steps = 16;`) in an earlier block, before an `if`: the loop test then still exists when gcse runs | `fn_8007C52C` 94 to 8 |
+| A constant 0 or 1 is moved out of a loop in retail and not in ours, or the reverse | `loop.c` compares threshold x life with the instruction count: change the depth of nested constructors (life) or use small `bool` methods (count) | `Update(CGame, CLevel)` 14 to 0 |
 | Order of member stores in a constructor | Search all orders (up to 5 stores) or climb by swaps (9 stores); set vector members one by one | `fn_8007D648`, `fn_8007F0F4` |
 | Order of the first stores of a message object | Pass the slot to the constructor: `SoundMessage(int slot, int kind)` | `Update(CMicrophone, CActor)` 29 to 9 |
 | Retail loads a field again where ours reuses the first load, and nothing is stored between | One of the two reads goes through a member object that starts before the field (`actor->traits.has(0x80)`), so gcse sees another address. `volatile` also works but is a fake | `fn_800D7084`, `fn_800D739C` |
