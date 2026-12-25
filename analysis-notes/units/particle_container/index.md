@@ -28,3 +28,15 @@ Particle systems of a level.
 - 2026-12-24 (match/leftovers): 8 of 9 exact, `SpawnParticle` 4 of 245 differ: `flags` and `matrix` have each other's register (r22, r23). Cause (`-dl`): both have 2 uses and live 146 and 147 instructions, which is the
   same priority, so the first parameter wins. Retail gives `matrix` the first register, so it has one more use there (one that leaves no instruction), or a clearly shorter life. About 28 forms without effect: named locals for the
   arguments, other parameter types of `Spawn`, wrappers for `Spawn`, `return` of the call, `Shimmer()`, a reference to `matrix`.
+- 2026-12-24 (Fable pass): still 8 of 9, `SpawnParticle` 4 of 245 (`r22`/`r23`). About 25 forms measured, none kept. Findings from the compiler source (`GC source code/NGC_GNU_SRC/NGC/gcc`):
+  - `recompute_reg_usage` counts the references again just before `local_alloc`, and haifa `sched1` sets the live lengths. `flags` 2 uses/146, `matrix` 2/147, `vars` 2/147 give 136, 136, 136.
+    Retail's order `matrix`, `flags`, `vars` needs `matrix` between 137 and 436, which is 3 references (204) or a life of 145 or less. `name` (4/183) and `&file` (6/274) are also tied at 437:
+    one more instruction in both lives swaps `r24`/`r25`, one or two fewer keep the tie.
+  - The life cannot change: both blocks are fixed (parameter copies in order; at the call sched1 gives `r3 r5 r6 f1 r7 r10`, weight and luid order). So `matrix` had a third reference that leaves no instruction.
+  - No effect (4 differ): `const matrix4& m = matrix` or a pointer, at the top, after `particle = 0` or inside the `if`; the same for `flags` and `vars`; all three. gcse copy propagation removes them.
+    The whole body as an inline function with 6 parameter orders: 45 (other return code, same registers).
+  - Proof of the cause, guesses and NOT in the source: a block that is never entered and names `matrix`. `if (static_cast<unsigned char>(flags) >> 8) return (CParticle*)&matrix;` as the first statement
+    of the `if` body gives retail's `r22`/`r23` with 245 instructions, but swaps `r24`/`r25` (9 differ). At the end of the function with `particle` in the test: 6 to 10 differ (argument order at `Spawn`).
+    No measured form is exact.
+  - Next idea: find what the original had there: a use of `matrix` that combine deletes (for example a debug check of the matrix that is always false), placed where `name` is not live or is not lengthened.
+

@@ -2412,3 +2412,13 @@ Lever: the constructor call stands in an inline function whose result sets the f
 | Retail loads a field again where ours reuses the first load, and nothing is stored between | One of the two reads goes through a member object that starts before the field (`actor->traits.has(0x80)`), so gcse sees another address. `volatile` also works but is a fake | `fn_800D7084`, `fn_800D739C` |
 | A compare is repeated or copied (`mcrf`) at a loop for no visible reason, or registers differ after a chain of tests | The source has a test or a whole block that is never true and leaves no instructions. Do not guess it: read it in the PS2 code (`tools/names/ps2_disasm.py`) | `fn_800B0C98` 6 to 0, `fn_8005B898` 5 to 0 |
 | `fneg` of a loaded constant, and the order of the constant loads does not fit | The constant comes from an inline function: `-StandardGravity()`. A literal `-9.8f` becomes one constant | `fn_80052EBC` 5 to 0 |
+
+## Loop instruction count and leftover givs (2026-12-24)
+
+Evidence: [font](../units/font/index.md), `fn_800B1CA0`, 62 differences to 0.
+
+| Symptom | Cause | Lever |
+|---|---|---|
+| One address fewer (or more) is moved out of a loop (`addi rN,r1,K` before the loop), and the frame and the saved registers shift | `loop.c` `move_movables` moves a value when `threshold * savings * life >= instructions of the loop`, and the threshold drops by 3 for each one moved. `-dL` prints "Loop from A to B: N real insns" for both passes. The second pass also counts the increments that the first pass left for reduced givs | Remove a derived index: `int vertex = quads * 6` with `vertex + k` leaves six increments. A counter of its own (`vertex += 6` beside `quads++`) leaves none. Read the PS2 code: two `addiu` on two registers show two variables |
+| Retail has `fadds fA,..; fmr fB,fA` and compares `fA`, and computes the same sum again in the block of the `||` | gcse PRE: the sum is in the condition and again after it | Write the test plainly and the sum again after it (`float nextX = x + width;`); do not assign inside the condition |
+
