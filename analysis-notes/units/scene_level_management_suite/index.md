@@ -62,3 +62,16 @@ Not written: 0x80046F80-0x80050268 (`CLevel`), and the gaps listed in the notes.
     stores (retail keeps this dead store). Measured with `char unused[880]` (not in the source): only that store is missing. About 60 forms of the iterator tried.
   - `fn_8004EDAC` 2 of 158, same as `fn_8005191C`: about 45 more forms (wrapper functions and classes, types of the last parameter, return type of `TakeDamage` and of the constructor). All 2 or worse.
   - `fn_8004F94C`: unchanged, needs a decision about 8 unused bytes.
+- 2026-12-24 (Fable pass): 63 of 66 before and after by `tools/match/check.py` (`fn_8004AEA4` 1 of 251, `CLevel::Render` 19 of 194, `fn_8004F94C` 6 of 46). No source change; about 30 forms measured with `tools/search/variants.py`.
+  - `fn_8004F94C`: the 8 bytes are one small object that lives in memory and has no instructions. Measured, each alone before the loop: a local of a class with an empty destructor (`struct Guard { ~Guard() {} }; Guard g;`) 0 of 46;
+    the same with only a user copy constructor 0 of 46; the same inside an inline function 0 of 46; a class with only a constructor, `Vector3`-like 12 bytes, `ClockTime`, `char[4]`, `char[9]`, `char[12]`, an unused `(int)before->seconds`,
+    `level->clock->Now()`: all 6 of 46 (arrays of 9 or more bytes round to 16 and give a frame of 48). The PS2 function walks the whole actor tree with a separately declared `CActorTree::CConstDeepIterator it;`
+    (`it = begin()` is a copy from a temporary at sp+56 to sp+52). A left-over `DeepIterator it;` gives 0 of 46 only when `DeepIterator` gets a destructor or a copy constructor, and that breaks four or five exact functions
+    (`fn_8004F3FC`, `fn_800501B4`, `fn_80050268`, `fn_80050388`, `fn_80048A94`), so the object is of another class. Which class is not known: every form that matches is a guess, nothing is in the source.
+  - `CLevel::Render`: PS2 `Render__6CLevelFv` has a 64-byte frame and the iterator in a register, so the 880 bytes and the iterator in memory are GameCube only. Measured with `char unused[880]` (not in the source): 1 of 194 with the array
+    at the top or just before the iterator; 13 with the array after the iterator, so the 880 bytes were allocated before the iterator. A copy constructor or destructor on `CameraReverseIterator` changes nothing.
+    The dead store `stw r31,888(r1)` is deleted in our build by flow (insn 140 is intact in the cse, loop and cse2 dumps and is a deleted note in the flow dump), although the read of `cameras.last` stands between the two stores. So in retail the two stores
+    were not the same memory rtx for flow, or a block boundary or a call stood between them. Tried without result: a 4-byte object of another type in a block before the iterator that shares its slot (store still deleted),
+    the iterator as the last member of an 884-byte object (36 different). View is 440 bytes with an out-of-line constructor and destructor (`fn_8004C7D0` calls both), so two real views need code that was unreachable.
+    Best idea: an inline function with a `View` local (like `BeginRender` with a constant argument) expanded twice in a place where its body is dead, in front of the declaration of the iterator.
+  - `fn_8004AEA4`: not worked on in this pass beyond reading: retail cross-jumps the first `push_back` to the `bl` of the last one (`b @3c8`), ours keeps two calls.
