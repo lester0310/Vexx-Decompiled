@@ -9,15 +9,6 @@
 
 extern "C" CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const ActorRef*);
 
-struct CJinxedCamera {
-    char pad0[72];
-    vector3 m_position;   // 72
-    char pad54[1320 - 84];
-    float m_blendTime;    // 1320
-    char pad52C[1476 - 1324];
-    unsigned int m_flags; // 1476
-};
-
 extern "C" {
 extern const float lbl_8026D6B8; // length of one tick
 
@@ -41,15 +32,7 @@ static inline void Approach(float& value, float target, float rate, int ticks) {
 
 static inline const vector3& PositionOf(const CActor* actor) { return actor->m_position; }
 
-static inline const vector3& LastPosition(const CActor* actor) { return actor->m_lastPosition; }
-
-static inline bool HasCategory(const CActor* actor, unsigned int mask) { return (actor->m_kinds & mask) != 0; }
-
-static inline bool HasState(const CActor* actor, unsigned int mask) { return (actor->m_privateSettings & mask) != 0; }
-
 static inline int ActionType(const CActor* actor) { return actor->m_mode.Get() != 0 ? actor->m_mode->m_current : 0; }
-
-static inline CActor* Platform(const CActor* actor) { return actor->m_associates.Get() != 0 ? __opP6CActor__Ct8safe_ptr1Z6CActor(&actor->m_associates->m_carrier) : 0; }
 
 void CPlayerObject::UpdateCameraTrackingYCoordinate(float desired, float elapsed) {
     float target = DesiredLookAtYCoordinateOffset(desired);

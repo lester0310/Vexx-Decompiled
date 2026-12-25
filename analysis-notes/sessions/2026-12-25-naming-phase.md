@@ -183,6 +183,7 @@ Step 5 was split into 5a and 5b on 2026-12-25, by the owner's wish, because a po
 - **Fields come from evidence:** accessors, constructors, and the same class in other files. One header for each class; stand-in classes of single files go away. A field without evidence stays `unknownN`.
 - **Risk:** turning functions into methods can change registers. Every file needs its matching checks, and a file that does not match keeps its old form with a note.
 - **Trial with `CActor` done on 2026-12-25:** 20 of 20 files exact. Results and estimate: [`2026-12-25-cactor-trial.md`](2026-12-25-cactor-trial.md). The rest of 5a still needs the go-ahead.
+- **`CPlayerObject` and two hard files, 2026-12-25:** 58 player files, `region` and `portal` exact; 16 files went back. Results and new estimate: [`2026-12-25-cplayerobject.md`](2026-12-25-cplayerobject.md). The rest still needs the go-ahead.
 
 **5b. Data values.** Write the data of `main.dol` in the source, with its type, its name and in the file that owns it. Until now the source mostly points to an address (`lbl_8025C6B4`), and the build takes the value
 from the owner's own copy.

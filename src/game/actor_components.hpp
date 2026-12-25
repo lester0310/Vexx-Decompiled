@@ -132,7 +132,9 @@ public:
     char unknown0[20];
     const char* m_geometryName;  // 20: GeometryFileName returns it
     const char* m_className;     // 24: ClassName returns it
-    char unknown28[48];
+    char unknown28[40];
+    void* m_hotPoints;           // 68: CHotPoints
+    int unknown72;
     char unknown76[176 - 76];    // 76: the names of the streamed files (CStreamFileNamesList)
     char unknown176[12];
     CBounds m_bounds;            // 188: Bounds returns it
@@ -420,7 +422,10 @@ public:
     int Update();
 
     char unknown0[208];
-    ActorRef m_actor;  // 208: the other actor
+    ActorRef m_actor;    // 208: the other actor
+    char unknown220[12];
+    int m_hotPoint;      // 232: Render of the player
+    int unknown236;
 };
 typedef VectorOf<CMachineConnection*> MachineConnections;
 class CActorChannelConnections : public CGameClassAllocator {

@@ -11,7 +11,6 @@
 
 class CCreature;
 class CWallClimber;
-class CJinxedCamera;
 class CPlayerObject;
 
 // One attack of the player. INFERRED: the member names.
@@ -238,6 +237,17 @@ struct CTwoActorGrip {
     vector3 m_rightOffset;  // 24
 };
 
+// The camera that follows the player
+class CJinxedCamera : public CActor {
+public:
+    char unknown616[1320 - 616];
+    float m_blendTime;     // 1320
+    char unknown1324[1476 - 1324];
+    unsigned int m_flags;  // 1476
+    char unknown1480[1784 - 1480];
+    ActorRef m_subject;    // 1784: the actor that it follows
+};
+
 class CPlayerObject : public CActor {
 public:
     enum ePlayerAction { kNoAction };
@@ -307,7 +317,7 @@ public:
     int GrabLedge(CActor*, const CCollision&);
     void GetTrue2DDistanceBetweenHandsIntoClimbState();
     void GetClimbState();
-    int GrabCliff(CActor*, const CCollision&);
+    int GrabCliff(CActor*, const CCollision&, float);  // the callers pass a number that the PS2 signature does not have
     void HandleKnockedBackSphereCollision(CActor&, CCollision&, CCollisionResponse&);
     void HandleFlinch(const vector3&);
     int NonFootSphereHittingGround(const CCollision&) const;
@@ -330,7 +340,7 @@ public:
     int PlayerFacingWall(const vector3&, const float&) const;
     void BeginPushing(const CCollision&, CActor*);
     float WallJumpFacing(vector3) const;
-    int KeepOnPoleWhileClimbingIt();
+    int KeepOnPoleWhileClimbingIt(float);  // the callers pass a number that the PS2 signature does not have
     int GroundClearanceToGlide();
     void Fall(int);
     void LandFromFallMode();
@@ -390,7 +400,7 @@ public:
     void UpdateHeadTracking(float);
     const matrix4* ActualArmTrackEnemyCallBack(const matrix4*, const matrix4*, const vector3&, int, ePlayerCurrentlyMovingHand);
     void CommonClimbAdvance(vector3&);
-    int JinxCanStandHere();
+    int JinxCanStandHere(float);  // the callers pass a number that the PS2 signature does not have
     void LedgeShimmyCommonAdvance(vector3&);
     int LeapFindAndHugWall();
     void BlendRelativeHandMidpoint();
@@ -478,6 +488,9 @@ public:
     void SetHealthInHistory(int);
     int LivesLeft();
     void SetLivesLeft(int);
+    void EndAttack();
+    void CalculateGlidingVelocity(float time);
+    int JinxCanStandHere();
 
     // The functions of the modes and of the bones. They have no object of their own: the player is the first argument, or behind the last.
     static void IdleAdvance(CActor&, float);
@@ -607,8 +620,10 @@ public:
     int unknown1380;
     char unknown1384[16];                    // 1384: a vector of button handlers
     ActorRef m_target;                       // 1400: ActivateAutoTargetSystem
-    char unknown1412[12];
-    int unknown1424;
+    int m_furyEnds;                          // 1412: FuryAttackAdvance
+    float m_furyTimer;                       // 1416: FuryAttackAdvance
+    int m_furyHand;                          // 1420: FuryAttackAdvance: 1 or 2
+    int m_furyPunches;                       // 1424: FuryAttackAdvance
     float m_horizontalSpeed;                 // 1428: ReduceVelocity
     int unknown1432;
     float m_yawStep;                         // 1436
@@ -664,7 +679,8 @@ public:
     int m_powerup;                           // 2220: LoseCurrentPowerup, fPowerupMaxUnderwaterSwimForce; 0 for none
     int unknown2224[2];
     float m_glideSpeed;                      // 2232
-    int unknown2236[2];
+    float m_glidePitch;                      // 2236: CalculateGlidingMovement: in degrees
+    int unknown2240;
     CCollision* m_groundCollision;           // 2244
     CCollision m_ground;                     // 2248
     float m_groundFriction;                  // 2352: FrictionUnderfoot
@@ -675,7 +691,7 @@ public:
     vector3 m_averageGroundNormal;           // 2444
     int m_touchedSolid;                      // 2456: HandleCollisionToActor
     int unknown2460;
-    int unknown2464;
+    unsigned int unknown2464;
     int unknown2468;
     int unknown2472[3];
     CWallClimber* m_leftClimber;             // 2484: DeleteWallClimbers
@@ -715,9 +731,7 @@ public:
     int unknown2688[4];                      // 2688: a vector of actors
     CActor* m_pole;                          // 2704: GrabPole
     float unknown2708;
-    vector3 unknown2712;
-    vector3 unknown2724;
-    vector3 unknown2736;
+    vector3 unknown2712[3];
     float m_poleYaw;                         // 2748: ComputeRelativeToPoleYaw
     int unknown2752;
     int m_inhibitors[5];                     // 2756: ContactWithInhibitor: a list of ActorRef

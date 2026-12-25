@@ -46,12 +46,6 @@ static inline vector3 Rotate(const matrix4& m, const vector3& v) {
                    m.M[0][2] * v.x + m.M[1][2] * v.y + m.M[2][2] * v.z);
 }
 
-static inline bool SetLength(vector3& v, float newLength) {
-    float length = v.Length();
-    v *= length > 0.0f ? newLength / length : 0.0f;
-    return length > 0.0f;
-}
-
 static inline void RotateY(vector3& v, float angle) {
     float s, c;
     x_sincos__FfRfRf(angle, s, c);

@@ -21,27 +21,27 @@ static inline void Negate(vector3& v) {
 }
 
 static inline bool Normalize(vector3& v) {
-float inv;
-float lengthSq = v.x * v.x + v.y * v.y + v.z * v.z;
-if (lengthSq >= 0.0000001f) {
-    inv = x_1oversqrt__Ff(lengthSq);
-    v.x *= inv;
-    v.y *= inv;
-    v.z *= inv;
-    return true;
-}
-float sx = v.x * 1000000.0f;
-float sy = v.y * 1000000.0f;
-float sz = v.z * 1000000.0f;
-lengthSq = sx * sx + sy * sy + sz * sz;
-if (lengthSq >= 0.0000001f) {
-    inv = x_1oversqrt__Ff(lengthSq);
-    v.x = sx * inv;
-    v.y = sy * inv;
-    v.z = sz * inv;
-    return true;
-}
-return false;
+    float inv;
+    float lengthSq = v.x * v.x + v.y * v.y + v.z * v.z;
+    if (lengthSq >= 0.0000001f) {
+        inv = x_1oversqrt__Ff(lengthSq);
+        v.x *= inv;
+        v.y *= inv;
+        v.z *= inv;
+        return true;
+    }
+    float sx = v.x * 1000000.0f;
+    float sy = v.y * 1000000.0f;
+    float sz = v.z * 1000000.0f;
+    lengthSq = sx * sx + sy * sy + sz * sz;
+    if (lengthSq >= 0.0000001f) {
+        inv = x_1oversqrt__Ff(lengthSq);
+        v.x = sx * inv;
+        v.y = sy * inv;
+        v.z = sz * inv;
+        return true;
+    }
+    return false;
 }
 
 // Picks the player state for a push against a wall from the angle to it.

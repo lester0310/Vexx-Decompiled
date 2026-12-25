@@ -27,8 +27,6 @@ static inline vector3 Right(const CTwoActorGrip* part) { return Transform(WorldM
 
 static inline const CTwoActorGrip& Grip(const CPlayerObject* player) { return player->m_grip; }
 
-static inline const vector3& PositionOf(const CActor* actor) { return actor->m_position; }
-
 extern "C" void fn_8016E2C8(CPlayerObject* self) {
     vector3 position = (Left(&Grip(self)) + Right(&Grip(self))) * 0.5f;
     position.y -= 0.7f;

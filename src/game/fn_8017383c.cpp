@@ -43,29 +43,29 @@ static inline radian3 Rotations(const CActor* actor) {
 }
 
 static inline void TurnToDesiredYaw(CPlayerObject* player, float maxTurn) {
-float turn = maxTurn;
-if (player->m_yawStep != 0.0f) {
-    radian3 rotations = Rotations(player);
-    float yaw = rotations.y;
-    float change = x_ModAngle2__Ff(player->m_yawStep);
-    player->m_yawStep = change;
-    if (maxTurn != 0.0f) {
-        if (Abs(change) > maxTurn) {
-            if (change < 0.0f) {
-                turn = -maxTurn;
+    float turn = maxTurn;
+    if (player->m_yawStep != 0.0f) {
+        radian3 rotations = Rotations(player);
+        float yaw = rotations.y;
+        float change = x_ModAngle2__Ff(player->m_yawStep);
+        player->m_yawStep = change;
+        if (maxTurn != 0.0f) {
+            if (Abs(change) > maxTurn) {
+                if (change < 0.0f) {
+                    turn = -maxTurn;
+                }
+                player->m_yawStep = change - turn;
+                yaw += turn;
+            } else {
+                yaw += change;
+                player->m_yawStep = 0.0f;
             }
-            player->m_yawStep = change - turn;
-            yaw += turn;
         } else {
             yaw += change;
-            player->m_yawStep = 0.0f;
         }
-    } else {
-        yaw += change;
+        rotations.y = yaw;
+        player->SetRotations(rotations);
     }
-    rotations.y = yaw;
-    player->SetRotations(rotations);
-}
 }
 
 extern "C" void fn_8017383C(CPlayerObject* self, float elapsed) {

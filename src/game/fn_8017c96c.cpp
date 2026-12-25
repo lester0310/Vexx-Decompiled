@@ -10,8 +10,6 @@
 
 extern "C" float x_sqrt__Ff(float);
 
-struct CActor;
-
 struct CLevel;
 
 extern "C" {
@@ -24,8 +22,6 @@ int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7v
 }
 
 static inline const vector3& PositionOf(const CPlayerObject* player) { return player->m_position; }
-
-static inline CLevel* LevelOf(const CPlayerObject* player) { return player->m_level; }
 
 static inline void Negate(vector3& v) {
     v.x = -v.x;

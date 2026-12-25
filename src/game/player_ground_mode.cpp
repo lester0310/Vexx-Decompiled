@@ -1,40 +1,27 @@
-struct GroundInfo {
-    char pad[4];
-    int active;
+#include "game/player.hpp"
+
+struct Stepper {
+    int unknown0;
+    int m_isActive;
 };
 
-struct CActorSpecialties {
-    char pad[8];
-    GroundInfo* ground;
+static inline Stepper* StepperOf(const CActorSpecialties* specialties) { return reinterpret_cast<Stepper*>(specialties->m_stepper); }
 
-    GroundInfo* GetGround() const {
-        return this != 0 ? ground : 0;
-    }
-};
-
-class CPlayerObject {
-public:
-    char pad[0x144];
-    int* m_mode;
-    char pad2[0x20C - 0x148];
-    CActorSpecialties* m_specialties;
-};
-
-extern "C" int InGroundWalkingMode__13CPlayerObjectCFv(const CPlayerObject* self) {
-    bool no_spec = (self->m_specialties == 0);
-    GroundInfo* g = 0;
+int CPlayerObject::InGroundWalkingMode() const {
+    bool no_spec = (m_specialties.Get() == 0);
+    Stepper* g = 0;
     if (!no_spec) {
-        g = self->m_specialties->ground;
+        g = StepperOf(m_specialties.Get());
     }
     if (g != 0) {
-        GroundInfo* g2 = 0;
+        Stepper* g2 = 0;
         if (!no_spec) {
-            g2 = self->m_specialties->ground;
+            g2 = StepperOf(m_specialties.Get());
         }
-        if (g2->active != 0) {
+        if (g2->m_isActive != 0) {
             return 1;
         }
     }
-    int mode = (self->m_mode != 0) ? *self->m_mode : 0;
+    int mode = (m_mode.Get() != 0) ? m_mode->m_current : 0;
     return mode == 0x18;
 }

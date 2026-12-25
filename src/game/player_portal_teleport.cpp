@@ -1,7 +1,41 @@
-// Initialize__13CPlayerObjectFv (0x80182988): sets every member of a new player to its first value.
+// CPlayerObject::Initialize (0x80182988): sets every member of a new player to its first value.
 // PS2 name suggestion (high): CPlayerObject::Initialize. The unit name is historical.
 
-#include "game/player_types.hpp"
+#include "game/player.hpp"
+
+struct CJoystick {
+    int field0;
+    int number;  // 4
+
+    CJoystick(int n) : number(n) {}
+    CJoystick() {}
+};
+
+struct CControls {
+    char field0[36];
+    CJoystick joystick;  // 36
+    char field44[8];
+
+    void SetJoystick(CJoystick j) { joystick = j; }
+};
+
+extern "C" {
+void x_sincos__FfRfRf(float, float&, float&);
+float x_sqrt__Ff(float);
+}
+
+static inline void SetController(CPlayerObject* self, int number) {
+    self->SetJoystick(CJoystick(number));
+    reinterpret_cast<CControls*>(self->unknown1328)[0].SetJoystick(CJoystick(number));
+    self->SetJoystickNumber(number + 1);
+    CJoystick unused(number);
+}
+
+static inline void Clear(vector3& v) { v.x = v.y = v.z = 0.0f; }
+
+static inline void Clear(CSwing* part) { Clear(part->unknown4); part->m_isUsed = 0; part->unknown4.x = 0.0f; }
+
+static inline const vector3& PositionOf(const CActor* actor) { return actor->m_position; }
 
 struct CGameControllers;
 
@@ -14,12 +48,9 @@ extern "C" {
 extern CGame* _g_JinxedGame;
 
 void AddFloatingPhysics__6CActor(CActor*);
-void CalculateUnitForwardAlongGround__13CPlayerObjectFiRC7vector3(CPlayerObject*, int, const vector3&);  // CalculateUnitForwardAlongGround
-void SetCollision__6CActorFfi(CActor*, float, int);
-void InitializeCollisionSpheres__13CPlayerObjectFv(CPlayerObject*);                      // InitializeCollisionSpheres
 void* x_memset__FPvii(void*, int, int);
 void SetRadius__18CCollisionGeometryFv(void*);                               // CCollisionGeometry::SetRadius
-int link__t8safe_ptr1Z6CActorP6CActor(safe_ptr*, CActor*);
+int link__t8safe_ptr1Z6CActorP6CActor(ActorRef*, CActor*);
 void reserve__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FUi(void*, unsigned);                     // vector<PendingButtonPress>::reserve
 void UseStep__6CActorFi(CActor*, int);                        // CActor::UseStep
 int FindController__16CGameControllersFUi(CGameControllers*);                    // CGameControllers::FindController
@@ -27,199 +58,192 @@ void SetJoystick__6CActorFRC9CJoystick(CActor*, const CJoystick&);           // 
 void SetJoystickNumber__6CActorFi(CActor*, int);                        // CActor::SetJoystickNumber
 }
 
-static inline void SetController(CPlayerObject* self, int number) {
-    SetJoystick__6CActorFRC9CJoystick(self, CJoystick(number));
-    self->controls.SetJoystick(CJoystick(number));
-    SetJoystickNumber__6CActorFi(self, number + 1);
-    CJoystick unused(number);
-}
-
-extern "C" void Initialize__13CPlayerObjectFv(CPlayerObject* self) {
-    self->field632 = 0;
-    self->field636 = 0;
-    self->field640 = 0;
-    self->field628 = -1;
-    AddFloatingPhysics__6CActor(self);
-    AddPhysics__6CActorFv(self);
-    self->field2352 = 1.0f;
-    self->field2380 = 0;
-    self->field3036 = 0;
-    self->field2468 = 0;
-    self->field1424 = 0;
-    self->speed = 0.0f;
-    self->swingTime = 0.0f;
-    self->field2656 = 0.0f;
+void CPlayerObject::Initialize() {
+    m_flashInterval = 0;
+    m_flashOn = 0;
+    m_flashOff = 0;
+    m_flashTexture = -1;
+    AddFloatingPhysics__6CActor(this);
+    AddPhysics();
+    m_groundFriction = 1.0f;
+    unknown2380 = 0;
+    unknown3036 = 0;
+    unknown2468 = 0;
+    m_furyPunches = 0;
+    m_desiredSpeed = 0.0f;
+    m_swingTime = 0.0f;
+    unknown2656 = 0.0f;
     // Set twice in the original: the compiler drops one store, but the order around it shows it.
-    self->field2352 = 1.0f;
-    for (int i = 0; i < 5; i++) self->swings[i].Clear();
-    self->field2624 = 0;
-    self->field2188 = 1.0f;
-    self->field3144 = 0;
-    self->field2608 = 0;
-    self->field3244 = 0;
-    self->field3248 = 0;
-    self->field2708 = 0.0f;
-    self->field616 = 0;
-    self->field3484 = 0.0f;
-    self->field2204 = self->Position();
-    self->field2776 = 0;
-    self->field2800 = 0;
-    self->walkPair = 0;
-    for (int j = 0; j < 25; j++) self->speedHistory[j] = 0.0f;
-    self->field2444.Set(0.0f, 1.0f, 0.0f);
-    for (int k = 0; k < 5; k++) self->groundNormals[k].Set(0.0f, 1.0f, 0.0f);
-    self->field2056.Clear();
-    self->field2880 = -1.0f;
-    self->field1468 = -1;
-    self->field2068 = 0.0f;
-    self->field2072 = 0;
-    self->field2076 = 0.0f;
-    self->field2780 = 0.0f;
-    self->field2784 = 0.0f;
-    self->field2804 = 0;
-    self->field648 = 0;
-    self->field652 = 0;
-    self->field1456 = 0;
-    self->field3252 = 0.0f;
-    self->field3360 = 0;
-    self->field2184 = 0.0f;
-    self->field2244 = 0;
-    CalculateUnitForwardAlongGround__13CPlayerObjectFiRC7vector3(self, 0, vector3(0.0f, 1.0f, 0.0f));
-    self->groundForward.Set(0.0f, 1.0f, 0.0f);
-    self->field2092 = 1.0f;
-    self->field3024 = 0;
-    self->field3028 = 0.0f;
-    self->field1980 = 0;
-    self->field1984 = 0;
-    self->field1988 = 0;
-    self->field644 = 0.0f;
-    self->field2088 = 0.0f;
-    self->field2096 = 0.0f;
-    self->field2112 = 0;
-    self->field2616 = 0;
-    self->field2620 = 0;
-    self->field3468 = 0.0f;
-    self->field2100 = 0.0f;
-    self->field2068 = 0.0f;
-    self->field2072 = 0;
-    self->field2464 = 0;
-    self->field2108 = 108;
-    self->field2104 = 0.1f;
-    self->field2652 = 0x7fffffff;
-    SetCollision__6CActorFfi(self, 0.6f, 0);
-    InitializeCollisionSpheres__13CPlayerObjectFv(self);
-    x_memset__FPvii(self->field2472, 0, 12);
-    self->field3004 = 0;
-    self->field3008 = 0;
-    SetRadius__18CCollisionGeometryFv(self->collision);
-    self->field2672 = 1;
-    self->field2668 = 15;
-    self->field2200 = 0.0f;
-    self->field1452 = 0;
-    self->field2704 = 0;
-    self->field2196 = 0.0f;
-    self->field1432 = 0;
-    self->field2128 = 0;
-    self->field2136.Clear();
-    self->field2612 = 0;
-    self->field2456 = 0;
-    self->field2460 = 0;
-    self->field3368 = 0.0f;
-    self->field3364 = 0.0f;
-    self->field2216 = 0.0f;
-    self->field3372 = 0;
-    self->carried = 0;
-    self->field2752 = 0;
-    link__t8safe_ptr1Z6CActorP6CActor(&self->field2788, 0);
-    self->field3236 = 0.0f;
-    self->field3232 = 0.0f;
-    self->heading.Clear();
-    self->jumpSpeed = -1.0f;
-    self->field2812 = 1.0f;
-    self->field1496 = 0.0f;
-    self->field2816 = 0.0f;
-    self->field2824 = 0.0f;
-    reserve__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FUi(self->pendingButtons, 10);
-    self->field2220 = 0;
-    self->direction.Clear();
-    self->field2180 = self->Position().y;
-    self->field2176 = 0.75f;
-    self->field2172 = 0.0f;
-    self->field2820 = 0;
-    self->field2584.Clear();
-    self->field2596.Clear();
-    self->field2832 = 1;
-    self->hasClaws = 1;
-    self->field2828 = 0;
-    UseStep__6CActorFi(self, 0);
-    self->field2192 = 1;
-    self->field620 = 1;
-    self->field3452 = 0.0f;
-    link__t8safe_ptr1Z6CActorP6CActor(&self->camera, 0);
-    self->climbOffsets[0].Set(0.0f, 0.0f, -0.868869f);
-    self->climbOffsets[1].Set(0.0f, 0.0f, -0.868869f);
-    self->climbOffsets[2].Set(0.0f, 0.0f, -0.868869f);
-    self->climbOffsets[3].Set(0.0f, 0.0f, -0.868869f);
-    self->climbOffsets[4].Set(0.0f, 0.0f, -0.868869f);
-    self->climbOffsets[5].Set(0.0f, 0.0f, -0.868869f);
-    self->climbOffsets[6].Set(0.0f, 0.0f, -0.868869f);
-    self->climbOffsets[7].Set(0.0f, 0.0f, -0.868869f);
-    self->climbOffsets[8].Set(0.0f, 0.0f, -0.868869f);
-    self->climbOffsets[9].Set(0.0f, 0.130222f, -0.848284f);
-    self->climbOffsets[10].Set(0.0f, 0.332461f, -0.813363f);
-    self->climbOffsets[11].Set(0.0f, 0.516737f, -0.791944f);
-    self->climbOffsets[12].Set(0.0f, 0.884186f, -0.612295f);
-    self->climbOffsets[13].Set(0.0f, 1.346429f, -0.325044f);
-    self->climbOffsets[14].Set(0.0f, 1.618767f, -0.148507f);
-    self->climbOffsets[15].Set(0.0f, 1.695159f, -0.093621f);
-    self->climbOffsets[16].Set(0.0f, 1.679196f, -0.077609f);
-    self->climbOffsets[17].Set(0.0f, 1.640927f, -0.037186f);
-    self->climbOffsets[18].Set(0.0f, 1.523843f, -0.017875f);
-    self->climbOffsets[19].Set(0.0f, 1.273881f, -0.0511f);
-    self->climbOffsets[20].Set(0.0f, 0.972469f, -0.133121f);
-    self->climbOffsets[21].Set(0.0f, 0.942737f, -0.148382f);
-    self->climbOffsets[22].Set(0.0f, 0.885322f, -0.168424f);
-    self->climbOffsets[23].Set(0.0f, 0.829609f, -0.187462f);
-    self->climbOffsets[24].Set(0.0f, 0.790864f, -0.19512f);
-    self->climbOffsets[25].Set(0.0f, 0.779832f, -0.211102f);
-    self->climbOffsets[26].Set(0.0f, 0.796078f, -0.218853f);
-    self->climbOffsets[27].Set(0.0f, 0.819723f, -0.218913f);
-    self->climbOffsets[28].Set(0.0f, 0.854938f, -0.218904f);
-    self->climbOffsets[29].Set(0.0f, 0.901352f, -0.219518f);
-    self->climbLeans[0] = 0.0f;
-    self->climbLeans[1] = 0.0f;
-    self->climbLeans[2] = 0.0f;
-    self->climbLeans[3] = 0.0f;
-    self->climbLeans[4] = 0.0f;
-    self->climbLeans[5] = 0.0f;
-    self->climbLeans[6] = 0.0f;
-    self->climbLeans[7] = 0.0f;
-    self->climbLeans[8] = -0.000894f;
-    self->climbLeans[9] = -0.020406f;
-    self->climbLeans[10] = -0.085604f;
-    self->climbLeans[11] = -0.141346f;
-    self->climbLeans[12] = -0.153f;
-    self->climbLeans[13] = -0.133726f;
-    self->climbLeans[14] = -0.100077f;
-    self->climbLeans[15] = -0.05546f;
-    self->climbLeans[16] = -0.007151f;
-    self->climbLeans[17] = 0.036963f;
-    self->climbLeans[18] = 0.069653f;
-    self->climbLeans[19] = 0.094206f;
-    self->climbLeans[20] = 0.090926f;
-    self->climbLeans[21] = 0.016054f;
-    self->climbLeans[22] = -0.046748f;
-    self->climbLeans[23] = -0.02993f;
-    self->climbLeans[24] = -0.008453f;
-    self->climbLeans[25] = 0.021386f;
-    self->climbLeans[26] = 0.04809f;
-    self->climbLeans[27] = 0.057578f;
-    self->climbLeans[28] = 0.046513f;
-    self->climbLeans[29] = 0.03153f;
-    self->field2484 = 0;
-    self->field2488 = 0;
-    link__t8safe_ptr1Z6CActorP6CActor(&self->message, 0);
+    m_groundFriction = 1.0f;
+    for (int i = 0; i < 5; i++) Clear(&m_swings[i]);
+    unknown2624 = 0;
+    m_trackingRate = 1.0f;
+    unknown3144 = 0;
+    unknown2608 = 0;
+    unknown3244 = 0;
+    unknown3248 = 0;
+    unknown2708 = 0.0f;
+    unknown616 = 0;
+    unknown3484 = 0.0f;
+    unknown2204 = PositionOf(this);
+    m_wasInhibited = 0;
+    unknown2800 = 0;
+    m_walkPair = 0;
+    for (int j = 0; j < 25; j++) m_speedHistory[j] = 0.0f;
+    m_averageGroundNormal.Set(0.0f, 1.0f, 0.0f);
+    for (int k = 0; k < 5; k++) m_groundNormals[k].Set(0.0f, 1.0f, 0.0f);
+    Clear(unknown2056);
+    unknown2880 = -1.0f;
+    m_playerIndex = -1;
+    unknown2068 = 0.0f;
+    unknown2072 = 0;
+    unknown2076 = 0.0f;
+    m_inhibitorDecayTime = 0.0f;
+    m_inhibitorBreakValue = 0.0f;
+    unknown2804 = 0;
+    unknown648 = 0;
+    unknown652 = 0;
+    m_livesItem = 0;
+    m_grabDelay = 0.0f;
+    unknown3360 = 0;
+    m_slowTrackingTime = 0.0f;
+    m_groundCollision = 0;
+    CalculateUnitForwardAlongGround(0, vector3(0.0f, 1.0f, 0.0f));
+    m_groundForward.Set(0.0f, 1.0f, 0.0f);
+    unknown2092 = 1.0f;
+    unknown3024 = 0;
+    unknown3028 = 0.0f;
+    unknown1980 = 0;
+    unknown1984 = 0;
+    unknown1988 = 0;
+    unknown644 = 0.0f;
+    unknown2088 = 0.0f;
+    unknown2096 = 0.0f;
+    unknown2112 = 0;
+    unknown2616 = 0;
+    unknown2620 = 0;
+    unknown3468 = 0.0f;
+    unknown2100 = 0.0f;
+    unknown2068 = 0.0f;
+    unknown2072 = 0;
+    unknown2464 = 0;
+    unknown2108 = 108;
+    unknown2104 = 0.1f;
+    m_allowedActions = 0x7fffffff;
+    SetCollision(0.6f, 0);
+    InitializeCollisionSpheres();
+    x_memset__FPvii(unknown2472, 0, 12);
+    m_touches = 0;
+    m_blockingTouches = 0;
+    SetRadius__18CCollisionGeometryFv(m_collision.Get());
+    unknown2672 = 1;
+    unknown2668 = 15;
+    unknown2200 = 0.0f;
+    unknown1452 = 0;
+    m_pole = 0;
+    unknown2196 = 0.0f;
+    unknown1432 = 0;
+    unknown2128 = 0;
+    Clear(unknown2136);
+    unknown2612 = 0;
+    m_touchedSolid = 0;
+    unknown2460 = 0;
+    unknown3368 = 0.0f;
+    unknown3364 = 0.0f;
+    unknown2216 = 0.0f;
+    unknown3372 = 0;
+    m_carried = 0;
+    unknown2752 = 0;
+    link__t8safe_ptr1Z6CActorP6CActor(&unknown2788, 0);
+    unknown3236 = 0.0f;
+    unknown3232 = 0.0f;
+    Clear(m_heading);
+    unknown2808 = -1.0f;
+    unknown2812 = 1.0f;
+    unknown1496 = 0.0f;
+    unknown2816 = 0.0f;
+    unknown2824 = 0.0f;
+    reserve__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FUi(m_pendingButtonPresses, 10);
+    m_powerup = 0;
+    Clear(m_trackingOffset);
+    m_trackingY = PositionOf(this).y;
+    m_carryOffset = 0.75f;
+    m_lookAtOffset = 0.0f;
+    m_touchFrame = 0;
+    Clear(unknown2584);
+    Clear(unknown2596);
+    unknown2832 = 1;
+    unknown2836 = 1;
+    unknown2828 = 0;
+    UseStep__6CActorFi(this, 0);
+    m_battleCamIsOn = 1;
+    unknown620 = 1;
+    unknown3452 = 0.0f;
+    link__t8safe_ptr1Z6CActorP6CActor(&m_camera, 0);
+    m_climbOffsets[0].Set(0.0f, 0.0f, -0.868869f);
+    m_climbOffsets[1].Set(0.0f, 0.0f, -0.868869f);
+    m_climbOffsets[2].Set(0.0f, 0.0f, -0.868869f);
+    m_climbOffsets[3].Set(0.0f, 0.0f, -0.868869f);
+    m_climbOffsets[4].Set(0.0f, 0.0f, -0.868869f);
+    m_climbOffsets[5].Set(0.0f, 0.0f, -0.868869f);
+    m_climbOffsets[6].Set(0.0f, 0.0f, -0.868869f);
+    m_climbOffsets[7].Set(0.0f, 0.0f, -0.868869f);
+    m_climbOffsets[8].Set(0.0f, 0.0f, -0.868869f);
+    m_climbOffsets[9].Set(0.0f, 0.130222f, -0.848284f);
+    m_climbOffsets[10].Set(0.0f, 0.332461f, -0.813363f);
+    m_climbOffsets[11].Set(0.0f, 0.516737f, -0.791944f);
+    m_climbOffsets[12].Set(0.0f, 0.884186f, -0.612295f);
+    m_climbOffsets[13].Set(0.0f, 1.346429f, -0.325044f);
+    m_climbOffsets[14].Set(0.0f, 1.618767f, -0.148507f);
+    m_climbOffsets[15].Set(0.0f, 1.695159f, -0.093621f);
+    m_climbOffsets[16].Set(0.0f, 1.679196f, -0.077609f);
+    m_climbOffsets[17].Set(0.0f, 1.640927f, -0.037186f);
+    m_climbOffsets[18].Set(0.0f, 1.523843f, -0.017875f);
+    m_climbOffsets[19].Set(0.0f, 1.273881f, -0.0511f);
+    m_climbOffsets[20].Set(0.0f, 0.972469f, -0.133121f);
+    m_climbOffsets[21].Set(0.0f, 0.942737f, -0.148382f);
+    m_climbOffsets[22].Set(0.0f, 0.885322f, -0.168424f);
+    m_climbOffsets[23].Set(0.0f, 0.829609f, -0.187462f);
+    m_climbOffsets[24].Set(0.0f, 0.790864f, -0.19512f);
+    m_climbOffsets[25].Set(0.0f, 0.779832f, -0.211102f);
+    m_climbOffsets[26].Set(0.0f, 0.796078f, -0.218853f);
+    m_climbOffsets[27].Set(0.0f, 0.819723f, -0.218913f);
+    m_climbOffsets[28].Set(0.0f, 0.854938f, -0.218904f);
+    m_climbOffsets[29].Set(0.0f, 0.901352f, -0.219518f);
+    m_climbLeans[0] = 0.0f;
+    m_climbLeans[1] = 0.0f;
+    m_climbLeans[2] = 0.0f;
+    m_climbLeans[3] = 0.0f;
+    m_climbLeans[4] = 0.0f;
+    m_climbLeans[5] = 0.0f;
+    m_climbLeans[6] = 0.0f;
+    m_climbLeans[7] = 0.0f;
+    m_climbLeans[8] = -0.000894f;
+    m_climbLeans[9] = -0.020406f;
+    m_climbLeans[10] = -0.085604f;
+    m_climbLeans[11] = -0.141346f;
+    m_climbLeans[12] = -0.153f;
+    m_climbLeans[13] = -0.133726f;
+    m_climbLeans[14] = -0.100077f;
+    m_climbLeans[15] = -0.05546f;
+    m_climbLeans[16] = -0.007151f;
+    m_climbLeans[17] = 0.036963f;
+    m_climbLeans[18] = 0.069653f;
+    m_climbLeans[19] = 0.094206f;
+    m_climbLeans[20] = 0.090926f;
+    m_climbLeans[21] = 0.016054f;
+    m_climbLeans[22] = -0.046748f;
+    m_climbLeans[23] = -0.02993f;
+    m_climbLeans[24] = -0.008453f;
+    m_climbLeans[25] = 0.021386f;
+    m_climbLeans[26] = 0.04809f;
+    m_climbLeans[27] = 0.057578f;
+    m_climbLeans[28] = 0.046513f;
+    m_climbLeans[29] = 0.03153f;
+    m_leftClimber = 0;
+    m_rightClimber = 0;
+    link__t8safe_ptr1Z6CActorP6CActor(&m_message, 0);
     int number = FindController__16CGameControllersFUi(_g_JinxedGame->controllers);
-    if (number == 8) SetController(self, 0);
-    else SetController(self, number);
+    if (number == 8) SetController(this, 0);
+    else SetController(this, number);
 }

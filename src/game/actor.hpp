@@ -320,6 +320,7 @@ public:
     int MaterialIndex(const char* name) const;
     void SetMaterialVisibility(int material, float visibility);
     void SetMaterialPlayAndHoldAtFrame(int material, int frame);
+    int PlayAnyModeAnimationFrom(int mode);
     CMesh* Mesh();
     const CMesh* Mesh() const;
     const void* Skeleton() const;
@@ -373,6 +374,8 @@ public:
     int fn_800D5490(CMachineConnection* connection);
 
     // Joystick
+    void SetJoystick(const CJoystick& joystick);
+    void SetJoystickNumber(int number);
     int JoystickIsActive() const;
     int JoysticksAreActive() const;
     int InUseJoysticksAreActive() const;
@@ -510,7 +513,10 @@ public:
     void* m_renderGrids;     // 36: CActorRenderGrids
     char unknown40[4];
     const char* m_name;      // 44: an x_std::string
-    char unknown48[124];
+    char unknown48[24];
+    int unknown72;           // a set of flags
+    char unknown76[92];
+    const char* m_entrance;  // 168: Setup of the player
     CActorSiblings* m_actors;  // 172: CActorTree
     char unknown176[188];
     CCamera* m_renderCamera; // 364: the camera that renders now

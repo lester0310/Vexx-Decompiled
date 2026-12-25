@@ -33,8 +33,6 @@ static inline vector3 Right(const CTwoActorGrip* part) { return Transform(WorldM
 
 static inline const CTwoActorGrip& Grip(const CPlayerObject* player) { return player->m_grip; }
 
-static inline const vector3& PositionOf(const CActor* actor) { return actor->m_position; }
-
 static inline radian3 Rotations(const CActor* actor) {
     if (actor->m_rotation.m_isQuaternion) {
         return CSchizoRotation::BuildAngles(actor->m_rotation.m_quaternion);

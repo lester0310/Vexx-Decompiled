@@ -6,64 +6,48 @@
 // The two flags at +48/+49 are char: a bool field normalises the return value
 // of HasAnyModeFlags, which retail does not do.
 
-// One collision channel per body part.
-struct CCollisionChannel {
-    char pad0[48];
-    char m_active;  // 48
-    char m_visible; // 49
-    char pad32[52 - 50];
+#include "game/player.hpp"
 
-    virtual void slot1();
-    virtual void SetRadius(float radius); // +16
-
-    void Set(char on) {
-        m_active = m_visible = on;
-    }
-};
-
-struct CCollisionSet {
-    char pad0[12];
-    CCollisionChannel** m_channels; // 12
-
-    CCollisionChannel* Channel(int index) const { return m_channels[index]; }
-};
-
-struct CMode {
-    int m_id;
-};
-
-struct CPlayerObject {
-    char pad0[164];
-    CCollisionSet* m_collision; // 164
-    char padA8[324 - 168];
-    CMode* m_mode;              // 324
-
-    int Mode() const { return m_mode != 0 ? m_mode->m_id : 0; }
-    CCollisionChannel* Channel(int index) const { return m_collision->Channel(index); }
+// A sphere of the player. INFERRED: the name.
+class CSpherePart : public CCollisionPart {
+public:
+    char unknown50[2];
+    // 52: table of virtual functions
+    virtual void Slot1();
+    virtual void SetRadius(float radius);  // 2. INFERRED: the name
 };
 
 extern "C" {
 extern float lbl_802A7A28; // hand radius
 
-void SetAllActive__18CCollisionGeometryFi(CCollisionSet*, int);
+void SetAllActive__18CCollisionGeometryFi(CCollisionGeometry*, int);
 void fn_80168524(CPlayerObject*, int, int);
-int HasAnyModeFlags__6CActorCFi(const CPlayerObject*, int);
 }
 
-extern "C" void SetCollisionForMode__13CPlayerObjectFv(CPlayerObject* self) {
-    SetAllActive__18CCollisionGeometryFi(self->m_collision, 0);
-    switch (self->Mode()) {
+static inline void Set(CCollisionPart* part, char on) {
+    part->m_isActive = part->m_isSolid = on;
+}
+
+static inline int ModeOf(const CPlayerObject* player) { return player->m_mode.Get() != 0 ? player->m_mode->m_current : 0; }
+
+static inline CCollisionPart* Channel(const CCollisionGeometry* part, int index) { return part->m_parts.m_first[index]; }
+
+static inline CCollisionPart* Channel(const CPlayerObject* player, int index) { return Channel(player->m_collision.Get(), index); }
+
+void CPlayerObject::SetCollisionForMode() {
+    SetAllActive__18CCollisionGeometryFi(m_collision.Get(), 0);
+    switch (ModeOf(this)) {
     case 63:
     case 64:
         {
-            CCollisionChannel* c5 = self->Channel(5);
-            CCollisionChannel* c6 = self->Channel(6);
-            CCollisionChannel* c7 = self->Channel(7);
-            c5->Set(1);
-            c6->Set(1);
-            c7->Set(1);
+            CCollisionPart* c5 = Channel(this, 5);
+            CCollisionPart* c6 = Channel(this, 6);
+            CCollisionPart* c7 = Channel(this, 7);
+            Set(c5, 1);
+            Set(c6, 1);
+            Set(c7, 1);
         }
-        self->Channel(7)->SetRadius(lbl_802A7A28);
+        static_cast<CSpherePart*>(Channel(this, 7))->SetRadius(lbl_802A7A28);
         break;
     case 65:
     case 66:
@@ -74,14 +58,14 @@ extern "C" void SetCollisionForMode__13CPlayerObjectFv(CPlayerObject* self) {
     case 218:
     case 219:
         {
-            CCollisionChannel* c5 = self->Channel(5);
-            CCollisionChannel* c6 = self->Channel(6);
-            CCollisionChannel* c7 = self->Channel(7);
-            c5->Set(1);
-            c6->Set(1);
-            c7->Set(1);
+            CCollisionPart* c5 = Channel(this, 5);
+            CCollisionPart* c6 = Channel(this, 6);
+            CCollisionPart* c7 = Channel(this, 7);
+            Set(c5, 1);
+            Set(c6, 1);
+            Set(c7, 1);
         }
-        self->Channel(7)->SetRadius(lbl_802A7A28 * 1.75f);
+        static_cast<CSpherePart*>(Channel(this, 7))->SetRadius(lbl_802A7A28 * 1.75f);
         break;
     case 38:
     case 39:
@@ -93,53 +77,53 @@ extern "C" void SetCollisionForMode__13CPlayerObjectFv(CPlayerObject* self) {
     case 46:
     case 47:
     case 49:
-        fn_80168524(self, 1, 1);
+        fn_80168524(this, 1, 1);
         break;
     case 189:
-        self->Channel(8)->Set(1);
+        Set(Channel(this, 8), 1);
         break;
     case 102:
     case 103:
-        self->Channel(1)->Set(1);
-        self->Channel(2)->Set(1);
-        self->Channel(8)->Set(1);
+        Set(Channel(this, 1), 1);
+        Set(Channel(this, 2), 1);
+        Set(Channel(this, 8), 1);
         break;
     case 51:
         {
-            CCollisionChannel* c0 = self->Channel(0);
-            CCollisionChannel* c1 = self->Channel(1);
-            CCollisionChannel* c2 = self->Channel(2);
-            c0->Set(1);
-            c1->Set(1);
-            c2->Set(0);
+            CCollisionPart* c0 = Channel(this, 0);
+            CCollisionPart* c1 = Channel(this, 1);
+            CCollisionPart* c2 = Channel(this, 2);
+            Set(c0, 1);
+            Set(c1, 1);
+            Set(c2, 0);
         }
         break;
     case 61:
-        self->Channel(1)->Set(1);
-        self->Channel(2)->Set(1);
+        Set(Channel(this, 1), 1);
+        Set(Channel(this, 2), 1);
         break;
     case 24:
     case 25:
     case 112:
         {
-            CCollisionChannel* c0 = self->Channel(0);
-            CCollisionChannel* c1 = self->Channel(1);
-            c0->Set(1);
-            c1->Set(1);
+            CCollisionPart* c0 = Channel(this, 0);
+            CCollisionPart* c1 = Channel(this, 1);
+            Set(c0, 1);
+            Set(c1, 1);
         }
         break;
     default:
         {
-            CCollisionChannel* c0 = self->Channel(0);
-            CCollisionChannel* c1 = self->Channel(1);
-            CCollisionChannel* c2 = self->Channel(2);
-            c0->Set(1);
-            c1->Set(1);
-            c2->Set(1);
+            CCollisionPart* c0 = Channel(this, 0);
+            CCollisionPart* c1 = Channel(this, 1);
+            CCollisionPart* c2 = Channel(this, 2);
+            Set(c0, 1);
+            Set(c1, 1);
+            Set(c2, 1);
         }
         break;
     }
-    CCollisionChannel* channel = self->Channel(3);
-    channel->m_visible = 0;
-    channel->m_active = HasAnyModeFlags__6CActorCFi(self, 0x10000000);
+    CCollisionPart* channel = Channel(this, 3);
+    channel->m_isSolid = 0;
+    channel->m_isActive = HasAnyModeFlags(0x10000000);
 }

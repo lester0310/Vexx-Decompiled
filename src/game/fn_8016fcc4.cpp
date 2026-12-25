@@ -27,23 +27,23 @@ static inline radian3 Rotations(const CActor* actor) {
 }
 
 static inline void BlendPitch(CPlayerObject* self, float pitch, float dt) {
-        radian3 rotations = Rotations(self);
-        float current = rotations.x;
-        float x = current;
-        bool suited = self->m_powerup == 3;
-        float low = self->m_parameters.fUnderwaterPitchBlend;
-        if (suited) {
-            low = self->m_parameters.fPowerupUnderwaterPitchBlend;
-        }
-        float high = self->m_parameters.fUnderwaterMaxPitchBlend;
-        if (suited) {
-            high = self->m_parameters.fPowerupUnderwaterMaxPitchBlend;
-        }
-        float range = high - low;
-        range = low + range * self->SwimForceScale();
-        fn_80117474(x, (int)(dt / lbl_8026D6B8), current, pitch, range);
-        rotations.x = x;
-        self->SetRotations(rotations);
+    radian3 rotations = Rotations(self);
+    float current = rotations.x;
+    float x = current;
+    bool suited = self->m_powerup == 3;
+    float low = self->m_parameters.fUnderwaterPitchBlend;
+    if (suited) {
+        low = self->m_parameters.fPowerupUnderwaterPitchBlend;
+    }
+    float high = self->m_parameters.fUnderwaterMaxPitchBlend;
+    if (suited) {
+        high = self->m_parameters.fPowerupUnderwaterMaxPitchBlend;
+    }
+    float range = high - low;
+    range = low + range * self->SwimForceScale();
+    fn_80117474(x, (int)(dt / lbl_8026D6B8), current, pitch, range);
+    rotations.x = x;
+    self->SetRotations(rotations);
 }
 
 static inline float Abs(float v) { return v < 0.0f ? -v : v; }
