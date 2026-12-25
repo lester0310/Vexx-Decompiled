@@ -704,6 +704,7 @@ void CActor::Update(float time) {
         int turned = Turn(0, &angles, 0, 1, 0, 0);
         if (isFree)
             SetCollides(1);
+        // Nothing reads this. Retail shows that a statement stood here and left no instructions; that it kept the result of Turn is INFERRED. A port can drop it.
         isTurned = turned;
     }
     if (CheckedPlatform() && CheckedPlatform()->Tips()) {
