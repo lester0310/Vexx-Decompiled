@@ -76,6 +76,11 @@ Further full-screen effects and the sound manager. Range 0x8007C52C-0x80080610. 
     29 instructions only: PS2 order with the vtable store first 28, best found 10 to 12 (vtable store after amount and oldTarget). No order gave 0, so one inline body with both loads is not the original shape.
   - Still open: the vtable chain is issued after `li 0` and `li 255` in retail, so its priority is below 9, and `stb 100/101/102` and `stw 68` come after the load of 0.5. Next: a model with the priority of each instruction as the
     unknown (solve for the dependence sets from the retail order of each unit, `iu` and `lsu` apart), then look for the C++ shape that gives these sets; candidates are two inline bodies (integers, then the rest) around the vtable store.
+  - Second round in the unit (51 forms, `build/tmp/warp/v2.py` and `v3.py`, all member pairs in PS2 order; not applied): two inline bodies `InitGrid()` and `InitRest()` 26 to 29 by the place of amount and quadCount; integers inline and
+    the rest plain 34 to 38, the reverse 26 to 38; inline `Init(3, 3)` with computed counts 26 (rest inline) or 34 (rest plain), with 0.03 as a third parameter 38; the computed form directly in the body 38 (cse gives the same stream as
+    constants); `SetColor(64, 128, 255)` and `SetSpeedScale(0.5f, 0.5f)` after an inline integer part 27 with the scales first and 35 with the colours first, in a plain body 38. Best 26, the value known before.
+    `-dS` of the 26 form (`a2`) and the 27 form (`f4`): the vtable chain has priority 17/16/15 and 13/12/11, and its store is issued before the load of 0.03 in both. A member struct with a constructor was not compiled
+    (it renames members that other functions use).
 
 ## Blockers
 
