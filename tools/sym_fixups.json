@@ -5843,6 +5843,10 @@
  ],
  "engine_camera_mesh_transform_suite.o": [
   [
+   "sym_ActorOfPointer",
+   "__opP6CActor__Ct8safe_ptr1Z6CActor"
+  ],
+  [
    "erase__Q25x_stdt4list2ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoZQ25x_stdt9allocator1ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoGQ35x_stdt4list2ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfoZQ25x_stdt9allocator1ZQ25x_stdt4pair2Zt8safe_ptr1Z6CActorZQ27CPortal16CNearbyActorInfo8iterator",
    "erase__Q25x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>FQ35x_std156list<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>,Q25x_std75allocator<Q25x_std54pair<17safe_ptr<6CActor>,Q27CPortal16CNearbyActorInfo>>>8iterator"
   ],
@@ -6309,6 +6313,11 @@
   [
    "reserve__Q25x_stdt6vector2ZUsZQ25x_stdt9allocator1ZUsUi",
    "fn_80245A34"
+  ],
+  [
+   ".rodata",
+   "0x80267CD0",
+   "rodata"
   ]
  ],
  "bosses_cbasenormalyabu.o": [

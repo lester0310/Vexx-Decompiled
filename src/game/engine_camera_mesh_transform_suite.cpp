@@ -396,6 +396,9 @@ public:
     x_std::vector<CBranchNode, x_std::allocator<CBranchNode> > nodes;
 };
 
+// Its separate copy is not here in retail.
+namespace x_std { template <> vector<int, allocator<int> >::~vector(); }
+
 class CActorTypeInfo::CModeInformation {
 public:
     x_std::vector<int, x_std::allocator<int> > vec;
@@ -839,7 +842,7 @@ struct Connection {
     int from[3];  // 640: weak pointer
     int to[3];    // 652: weak pointer
 };
-CActor* ActorOf(const void* pointer) __asm__("__opP6CActor__Ct8safe_ptr1Z6CActor");
+CActor* ActorOf(const void* pointer) __asm__("sym_ActorOfPointer");  // safe_ptr<CActor>::operator CActor*; under its own name the compiler writes a copy here
 struct IsConnectedTo {
     CActor* actor;
     bool operator()(const Connection* connection) const {
@@ -946,10 +949,19 @@ struct ActorLink {
         }
     }
 };
+extern "C" {
+// The functions of this unit are shared copies; their constants stand with the files that first used them.
+extern const float lbl_80269234[];   // 0.0f; as a single float its load moves up in fn_80243AEC
+extern const float lbl_8026A9C4;   // 1.0f
+extern const float lbl_8026A9C8;   // 0.25f
+extern const float lbl_8026A9CC;   // 0.5f
+extern const float lbl_8026A9D0;   // 0.0f
+extern const float lbl_8026A9E0;   // 1.0f
+}
 struct ActorTime {
     int count;
     float time;
-    ActorTime() : count(0), time(0.0f) {}
+    ActorTime() : count(0), time(lbl_80269234[0]) {}
 };
 struct ActorTimeItem {
     ActorLink actor;
@@ -1786,10 +1798,10 @@ float x_sqrt__Ff(float);
 void fn_80245818(quaternion* self);
 // The rotation of a matrix. The largest of the four squares is the root that is divided by.
 void fn_802455A8(quaternion* self, const float (*m)[4]) {
-    float w = (m[0][0] + m[1][1] + m[2][2] + 1.0f) * 0.25f;
-    float x = w - (m[1][1] + m[2][2]) * 0.5f;
-    float y = w - (m[2][2] + m[0][0]) * 0.5f;
-    float z = w - (m[0][0] + m[1][1]) * 0.5f;
+    float w = (m[0][0] + m[1][1] + m[2][2] + lbl_8026A9C4) * lbl_8026A9C8;
+    float x = w - (m[1][1] + m[2][2]) * lbl_8026A9CC;
+    float y = w - (m[2][2] + m[0][0]) * lbl_8026A9CC;
+    float z = w - (m[0][0] + m[1][1]) * lbl_8026A9CC;
     int largest;
     if (w > x)
         largest = w > y ? (w > z ? 0 : 3) : (y > z ? 2 : 3);
@@ -1799,34 +1811,34 @@ void fn_802455A8(quaternion* self, const float (*m)[4]) {
     switch (largest) {
     case 0:
         self->w = x_sqrt__Ff(w);
-        scale = 0.25f / self->w;
+        scale = lbl_8026A9C8 / self->w;
         self->x = (m[1][2] - m[2][1]) * scale;
         self->y = (m[2][0] - m[0][2]) * scale;
         self->z = (m[0][1] - m[1][0]) * scale;
         break;
     case 1:
         self->x = x_sqrt__Ff(x);
-        scale = 0.25f / self->x;
+        scale = lbl_8026A9C8 / self->x;
         self->w = (m[1][2] - m[2][1]) * scale;
         self->y = (m[1][0] + m[0][1]) * scale;
         self->z = (m[2][0] + m[0][2]) * scale;
         break;
     case 2:
         self->y = x_sqrt__Ff(y);
-        scale = 0.25f / self->y;
+        scale = lbl_8026A9C8 / self->y;
         self->w = (m[2][0] - m[0][2]) * scale;
         self->z = (m[2][1] + m[1][2]) * scale;
         self->x = (m[0][1] + m[1][0]) * scale;
         break;
     case 3:
         self->z = x_sqrt__Ff(z);
-        scale = 0.25f / self->z;
+        scale = lbl_8026A9C8 / self->z;
         self->w = (m[0][1] - m[1][0]) * scale;
         self->x = (m[0][2] + m[2][0]) * scale;
         self->y = (m[1][2] + m[2][1]) * scale;
         break;
     }
-    if (self->w < 0.0f)
+    if (self->w < lbl_8026A9D0)
         self->Negate();
     fn_80245818(self);
 }
@@ -1836,7 +1848,7 @@ extern "C" {
 // 0x80245818 (104 bytes): fn_80245818
 float Length__10quaternionCFv(const quaternion* self);
 void fn_80245818(quaternion* self) {
-    float scale = 1.0f / Length__10quaternionCFv(self);
+    float scale = lbl_8026A9E0 / Length__10quaternionCFv(self);
     self->x *= scale;
     self->y *= scale;
     self->z *= scale;

@@ -36,8 +36,8 @@ public:
 // and that the compiler cannot put there. This file therefore owns the range up to there and reads these by their labels.
 extern "C" {
 extern const char lbl_80260C68[];   // "_diswater"
-extern const char lbl_80260C74[];   // "_uv_"
-extern const char lbl_80260C7C[];   // "_uva_"
+extern const char UV[];   // "_uv_"
+extern const char UVA[];   // "_uva_"
 extern const char lbl_80260C84[];   // "atl"
 extern const char lbl_80260C88[];   // "ttf"
 }
@@ -436,21 +436,8 @@ CMaterialManager::CMaterialManager()
     unknown12596 = -1;
 }
 
-// 0x80074D74 (84 bytes)
-inline void CMaterialManager::FinishInitialization() {
-    _g_Game->GetRenderSettings(settings);
-    SetupDefaultMaterial();
-}
-
-// 0x80074DC8 (168 bytes)
-inline void CMaterialManager::SetupDefaultMaterial() {
-    char path[264];
-    _g_Game->GetDataFileName("$/Data/Textures/DefaultMaterialManagerTexture.bmp", path);
-    defaultMaterial = -1;
-    defaultMaterial = LoadImageFile(path, 0, 0);
-    CBaseMaterial* material = materials[defaultMaterial];
-    defaultTexture = material->Stage(0)->GetTextureIndex(0);
-}
+// The name that SetupDefaultMaterial uses. Retail has it at this place.
+extern const char lbl_80260BB8[] = "$/Data/Textures/DefaultMaterialManagerTexture.bmp";
 
 // 0x80072A70 (280 bytes)
 void CMaterialManager::FlushMaterialsMarkedAsKilled(int age) {
@@ -673,7 +660,7 @@ int CMaterialManager::LoadImageFile(const char* path, int blendMode, int* width,
     materials[material]->SetDefault();
     materials[material]->stages[0]->SetTextureIndex(0, texture);
     materials[material]->stages[0]->shader = blendMode;
-    if (x_strstr(path, lbl_80260C74) && x_strlen(path) <= 250) {
+    if (x_strstr(path, UV) && x_strlen(path) <= 250) {
         char file[256];
         char rest[256];
         x_strcpy(file, path);
@@ -681,10 +668,10 @@ int CMaterialManager::LoadImageFile(const char* path, int blendMode, int* width,
         char* next = file;
         do {
             last = next;
-            next = x_strstr(last + 1, lbl_80260C74);
+            next = x_strstr(last + 1, UV);
         } while (next);
         x_strcpy(rest, last + 4);
-        x_strcpy(last, lbl_80260C7C);
+        x_strcpy(last, UVA);
         x_strcat(last, rest);
         x_strcpy(rest, file);
         x_strcat(rest, "x");
@@ -946,6 +933,22 @@ inline void CBaseMaterial::ComputeSortKey() { sortKey = 0; }
 // 0x80074CA0 (212 bytes)
 inline CMaterialManager::~CMaterialManager() {
     DeleteAll(materials, materials + materialCount);
+}
+
+// 0x80074D74 (84 bytes)
+inline void CMaterialManager::FinishInitialization() {
+    _g_Game->GetRenderSettings(settings);
+    SetupDefaultMaterial();
+}
+
+// 0x80074DC8 (168 bytes)
+inline void CMaterialManager::SetupDefaultMaterial() {
+    char path[264];
+    _g_Game->GetDataFileName(&lbl_80260BB8[0], path);
+    defaultMaterial = -1;
+    defaultMaterial = LoadImageFile(path, 0, 0);
+    CBaseMaterial* material = materials[defaultMaterial];
+    defaultTexture = material->Stage(0)->GetTextureIndex(0);
 }
 
 // 0x80074E70 (36 bytes)
