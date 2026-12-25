@@ -312,7 +312,9 @@ public:
         if (bitmaps)
             return true;
         for (int i = 0; i < bitmapCount; ++i) {
-            if (i >= handles.size() || handles[i].IsLoaded() != 1)
+            if (i >= handles.size())
+                return false;
+            if (handles[i].IsLoaded() != 1)
                 return false;
         }
         return true;
@@ -343,15 +345,8 @@ public:
     float offset;                           // 24
     vector2 value;                          // 28
 
-    CUVModifier() {
-        type = 0;
-        function = 0;
-        speed.Set(0.0f, 0.0f);
-        frequency.Set(0.0f, 0.0f);
-        value.y = 0.0f;
-        amplitude = 1.0f;
-        offset = 0.0f;
-        value.x = 0.0f;
+    CUVModifier() : type(0), function(0), speed(0.0f, 0.0f), frequency(0.0f, 0.0f), amplitude(1.0f), offset(0.0f) {
+        value.y = value.x = 0.0f;
     }
     void Update();
     void Load(Iff& iff) {
@@ -411,9 +406,10 @@ public:
     }
     void Initialize() {
         texture = -1;
-        InitializeFlags();
         bias = 1.0f;
-        scale.Set(1.0f, 1.0f);
+        scale.y = 1.0f;
+        scale.x = 1.0f;
+        InitializeFlags();
     }
 };
 

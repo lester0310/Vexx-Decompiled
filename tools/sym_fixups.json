@@ -9269,6 +9269,14 @@
  ],
  "material_manager.o": [
   [
+   "VRAM_UnRegisterRenderTarget__FR8x_bitmap",
+   "UNREF<>__FRCQ25x_std84vector<>"
+  ],
+  [
+   "_._8CShaders",
+   "fn_8022DE9C"
+  ],
+  [
    "Load__16CMaterialManagerR3IffP13CMaterialListPCQ25x_std7stringsP13CMeshResource9mesh_typeP11CAnimTimers",
    "fn_80072F58"
   ],
@@ -9583,10 +9591,6 @@
   [
    "_._13BitmapHandles",
    "fn_0x80229C78"
-  ],
-  [
-   "_._7CShaders",
-   "fn_8022DE9C"
   ],
   [
    "_._9CMatrices",
