@@ -2481,6 +2481,15 @@ void fn_8004F94C(Level* level, const ClockTime* before) {
         actor->HandleEvent(3, 0, before);
         actor->HandleEvent(4, 0, before);
     }
+    return;
+
+    // INFERRED (approved exception, see AGENTS.md): never runs. This is the body of the same function in the PS2 game, which visits all actors
+    // instead of the list. Retail still reserves the stack of its iterator. Only its place after a `return` is a guess. A port can drop it.
+    for (DeepIterator it(level->actors->First()); it.HasMore(); ++it) {
+        CActor* actor = it.actor;
+        actor->HandleEvent(3, 0, before);
+        actor->HandleEvent(4, 0, before);
+    }
 }
 
 // CLevel::UpdateExpensiveTasks

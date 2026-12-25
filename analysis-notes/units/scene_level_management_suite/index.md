@@ -104,3 +104,4 @@ Not written: 0x80046F80-0x80050268 (`CLevel`), and the gaps listed in the notes.
     the reference used for all three loops (10: the address gets `r27`).
   - Best next idea: a conditional jump that `thread_jumps` redirects after cse2, so that the label between `CameraReverseIterator it;` and the loop is unused but still there at flow (jump2 removes it, sched2 then puts `lwz` and `li` in front of the store as in retail).
     That is two tests of the same value with nothing between them, the first jumping to the second; look for it together with the two views, since both are GameCube only.
+- 2026-12-25: the PS2 loop after a `return` in `fn_8004F94C` approved by the project owner and in the source: 0 of 46, unit 64 of 66. Open: `fn_8004AEA4` (1), `CLevel::Render` (19).

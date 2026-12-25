@@ -545,12 +545,18 @@ void CPreCacheManager::LoadSoundResource(const x_std::string& name) {
     ++loaded[7];
 }
 
+// INFERRED (approved exception, see AGENTS.md): LoadPreCacheFiles prints "Memory Used in PreCache" for each type, but no code in the retail
+// game adds to memoryUsed. The three loaders below keep a trace of a use of a member that left no instructions: probably this sum, with a
+// memory counter that is empty in the release build. The name and the exact expression are guesses. It adds 0, so a port can drop it.
+inline int MemoryNow() { return 0; }
+
 // 0x80054B40 (180 bytes): fn_80054B40
 void CPreCacheManager::LoadPartDef(x_std::string& file) {
     CEffectSys* effects = level->particles->effects;
     x_std::string name = GetParticleName(file);
     if (!level->particles->loader->LoadPartDef(*effects, file, name))
         _g_Game->LogWarning("PRE-Cache: cant load particle PARTICLE definition [%s] for [%s]", file.data, name.data);
+    memoryUsed[kParticle] += MemoryNow();
     ++loaded[kParticle];
 }
 
@@ -560,6 +566,7 @@ void CPreCacheManager::LoadEmitDef(x_std::string& file) {
     x_std::string name = GetParticleName(file);
     if (!level->particles->loader->LoadEmitDef(*effects, file, name))
         _g_Game->LogWarning("PRE-Cache: cant load particle EMMITER definition [%s] for [%s]", file.data, name.data);
+    memoryUsed[kEmitter] += MemoryNow();
     ++loaded[kEmitter];
 }
 
@@ -569,6 +576,7 @@ void CPreCacheManager::LoadEffect(x_std::string& file) {
     x_std::string name = GetParticleName(file);
     if (!level->particles->loader->LoadEffect(*effects, file, name))
         _g_Game->LogWarning("PRE-Cache: cant load particle EFFECT definition [%s] for [%s]", file.data, name.data);
+    memoryUsed[kEffect] += MemoryNow();
     ++loaded[kEffect];
 }
 

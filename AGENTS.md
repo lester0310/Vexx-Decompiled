@@ -141,6 +141,12 @@ apply the same bar here.
     A port must replace all four with C++ loops; the comments give the formulas. Evidence: `docs/asm-exceptions.md`. Another function needs the same evidence and approval.
   - Exception, by delegated decision on 2026-12-24: `fn_800F5454` of `skeleton` (the matrices of all bones) contains **assembly**: one inline matrix product of 50 paired-single instructions, used three times (150 of 1749).
     Built-ins leave 367 instructions different. It writes GQR7, which has no built-in. Nothing in it is a guess, and a port replaces it with a C++ loop. Evidence: `docs/asm-exceptions.md`. Another function needs the same evidence and approval.
+  - Exception, by decision on 2026-12-25: `scene_level_management_suite` alone has a **block that never runs** at the end of `fn_8004F94C`: `return;` and then the loop of the same function in the PS2 game.
+    Retail reserves the stack of its iterator. Only the `return` is a guess, and a port can drop the block. Another unit needs the same evidence and the project owner's approval.
+  - Exception, by decision on 2026-12-25: `pre_cache_manager` alone has an **inferred sum** (`memoryUsed[type] += MemoryNow();`, where `MemoryNow` returns 0) in `fn_80054B40`, `fn_80054BF4` and `fn_80054CA8`. The game prints
+    "Memory Used in PreCache", but nothing adds to it. The name and the expression are guesses, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
+  - Exception, by decision on 2026-12-25: `game_controllers_front` alone has an **unused array** (`unused[32]` in `fn_800445E0`). Retail reserves 32 bytes of the stack there and does nothing else (24 bytes give 2 different).
+    The type is a guess, and a port can drop it. Another unit needs the same evidence and the project owner's approval.
   - Exception, by decision on 2026-12-23: `particle` alone puts the unused separate copies of two inline functions (`RenderParticle`, `DiffersFromOne`) in `.stripped`, and
     `symfix.py` removes them (`"stripped"` entry). The original linker removed such copies but kept their constants. The game runs the expanded copies. Both names, and what the
     second function was, are guesses. The attribute sits behind `MATCHING_BUILD`, and a port keeps both functions. Another unit needs the project owner's approval.
