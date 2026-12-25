@@ -415,14 +415,93 @@ void fn_80247DC0(x_std::vector<Item12>* self, unsigned int count) {
 extern "C" {
 // 0x80247F00 (288 bytes): fn_80247F00
 void fn_80247F00(x_std::vector<char>* self, unsigned int count) {
-    self->reserve(count);
+    char* oldFirst = self->first;
+    unsigned int space = self->capacity - oldFirst;
+    if (space >= count)
+        return;
+    char* oldLast = self->last;
+    unsigned int newSpace = count;
+    if (newSpace < 128)
+        newSpace = 128;
+    newSpace = x_std::larger(newSpace, space + space);
+    char* newFirst = x_std::vector<char>::allocateItems(newSpace);
+    char* newLast = newFirst + (oldLast - oldFirst);
+    self->capacity = newFirst + newSpace;
+    self->first = newFirst;
+    self->last = newLast;
+    for (char *to = newFirst, *from = oldFirst; to < newLast; ++to, ++from)
+        x_std::vector<char>::construct(to, *from);
+    for (char* item = oldFirst; item < oldLast; ++item) {
+    }
+    x_std::deallocate(oldFirst);
 }
 }
 
 extern "C" {
 // 0x80248020 (772 bytes): fn_80248020
+// Construct or move characters from the last to the first.
+inline void CopyBackward(char* to, const char* from, unsigned int count) {
+    for (; count != 0; --count) {
+        x_std::vector<char>::construct(to, *from);
+        --to;
+        --from;
+    }
+}
+
+inline void MoveBackward(char* to, unsigned int distance, unsigned int count) {
+    const char* from = to - distance;
+    for (; count != 0; --count) {
+        *to = *from;
+        --to;
+        --from;
+    }
+}
+
+inline void AppendRest(char* to, const char* from, unsigned int count) {
+    for (; count != 0; --count) {
+        x_std::vector<char>::construct(to, *from);
+        ++to;
+        ++from;
+    }
+}
 void fn_80248020(x_std::vector<char>* self, unsigned int index, unsigned int count, const char& value) {
-    self->insert(index, count, value);
+    if (count == 0)
+        return;
+    char* oldFirst = self->first;
+    char* oldLast = self->last;
+    unsigned int length = static_cast<unsigned int>(oldLast - oldFirst);
+    unsigned int space = static_cast<unsigned int>(self->capacity - oldFirst);
+    unsigned int newLength = length + count;
+    unsigned int tail = length - index;
+    if (space < newLength) {
+        unsigned int newSpace = newLength;
+        if (newSpace < 128)
+            newSpace = 128;
+        newSpace = x_std::larger(newSpace, space + space);
+        char* newFirst = x_std::vector<char>::allocateItems(newSpace);
+        self->capacity = newFirst + newSpace;
+        self->first = newFirst;
+        self->last = newFirst;
+        x_std::vector<char>::constructCopies(oldFirst, index, self->first);
+        x_std::vector<char>::constructFill(self->first + index, count, value);
+        AppendRest(self->first + (index + count), oldFirst + index, tail);
+        for (char* item = oldFirst; item < oldLast; ++item) {
+        }
+        x_std::deallocate(oldFirst);
+    }
+    else if (count >= tail) {
+        unsigned int extra = count - tail;
+        CopyBackward(oldFirst + (newLength - 1), oldLast - 1, tail);
+        x_std::vector<char>::constructFill(self->first + (index + tail), extra, value);
+        x_std::vector<char>::fillItems(self->first + index, tail, value);
+    }
+    else {
+        unsigned int rest = length - index - count;
+        CopyBackward(oldFirst + (newLength - 1), oldLast - 1, count);
+        MoveBackward(self->last - 1, count, rest);
+        x_std::vector<char>::fillItems(self->first + index, count, value);
+    }
+    self->last = self->first + newLength;
 }
 }
 
