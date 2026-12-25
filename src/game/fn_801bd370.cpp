@@ -7,7 +7,7 @@ struct VTableEntry {
 };
 
 extern "C" {
-void fn_801BD370(void* self) {
+void ExitSummonWraiths__Q26Bosses15CBaseNormalYabuFR6CActor(void* self) {
     char* vtable = *(char**)((char*)self + 0x260);
     VTableEntry* entry = (VTableEntry*)(vtable + 0x728);
     entry->fn((char*)self + entry->delta);

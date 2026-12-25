@@ -10,7 +10,7 @@ void AddPhysics__6CActorFv(void* self);
 void ForwardInWorld__6CActorCFv(Vec3* out, const void* self);
 int IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(void* sub, int arg);
 
-void fn_8016E51C(char* self) {
+void LedgePullupAdvance__13CPlayerObjectFR6CActorf(char* self) {
     Vec3 v;
     float zero = lbl_8027A194;
     Vec3* p = &v;

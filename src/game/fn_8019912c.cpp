@@ -14,7 +14,7 @@ static inline void Zero(vector3& v, float f) {
 
 }
 
-void CPlayerObject::MonkeyBarForwardExit(CActor& actor) {
+void CPlayerObject::MonkeyBarIdleSetup(CActor& actor) {
     CPlayerObject* player = static_cast<CPlayerObject*>(&actor);
     CPlayerClimb* base = &player->m_climb;
     player->unknown14304 = lbl_8031E440;

@@ -1,7 +1,7 @@
 #include "game/player.hpp"
 
 extern "C" {
-void fn_8016D960(CPlayerObject*);
+void JumpAdvance__13CPlayerObjectFR6CActorf(CPlayerObject*);
 
 }
 
@@ -15,7 +15,7 @@ void CPlayerObject::JumpCarryingActorAdvance(CActor& owner, float) {
     }
     else
     {
-        fn_8016D960(actor);
+        JumpAdvance__13CPlayerObjectFR6CActorf(actor);
         actor->SetCarriedActorPositionRotation();
     }
 }

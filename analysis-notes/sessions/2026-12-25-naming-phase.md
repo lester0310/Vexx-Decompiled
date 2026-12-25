@@ -3,7 +3,7 @@
 Status: **approved by the project owner on 2026-12-24**, including renames in batches under the rules below. This lifts the rule "do not rename symbols in bulk" of `AGENTS.md`
 for this plan only; the first commit of the naming phase changes that sentence. Starts after the Fable run on the last open functions has ended and its work is in `main`.
 
-Found later, not applied: 618 more functions stand next to a text in tables of `main.dol`, and the disc names the history values and sounds: [`2026-12-25-disc-survey.md`](2026-12-25-disc-survey.md).
+Found later and applied: 831 names from tables of `main.dol` that the PS2 build has too, 21 of them corrections. The disc also names the history values and sounds: [`2026-12-25-disc-survey.md`](2026-12-25-disc-survey.md).
 
 ## Result of steps 0 to 2 (2026-12-25)
 

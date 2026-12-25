@@ -7,7 +7,7 @@ struct Vector3 {
     float x, y, z;
 };
 
-void fn_801B4474(void* actor) {
+void AdvanceKnockout3Mode__Q26Bosses5CSumoFf(void* actor) {
     char* p = (char*)actor;
     if (*(void**)(p + 0x114) == 0)
         AddPhysics__6CActorFv(actor);

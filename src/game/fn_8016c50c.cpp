@@ -19,7 +19,7 @@ float CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(void*);
 float CurrentRateOfDeceleration__13CPlayerObjectCFv(void*);
 void AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(void*, float, float);
 
-void fn_8016C50C(char* self, float dt) {
+void StoneRunAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
     float stack_pad[4];
     (void)stack_pad;
 

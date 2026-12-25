@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_80172ca8
 // Address: 0x80172CA8 - 0x80172D98 (size 0xF0)
-// Symbol: fn_80172CA8 (fn_80172CA8)
+// Symbol: InhibitorShakeSetup__13CPlayerObjectFR6CActor (InhibitorShakeSetup__13CPlayerObjectFR6CActor)
 
 extern "C" {
 extern float lbl_802A7A3C;
@@ -10,7 +10,7 @@ extern const float m_ZeroVector__6CActor[];
 void SetStepping__13CPlayerObjectFiff(void*, int, float, float);
 void AddPhysics__6CActorFv(void*);
 
-void fn_80172CA8(void* self) {
+void InhibitorShakeSetup__13CPlayerObjectFR6CActor(void* self) {
     char pad[3];
     (void)pad;
 

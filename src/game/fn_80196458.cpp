@@ -5,7 +5,7 @@ extern const float lbl_8027CDF4;
 void SetStepping__13CPlayerObjectFiff(void*, int, float, float);
 void AddPhysics__6CActorFv(void*);
 
-void fn_80196458(void* actor)
+void WallSneakPeekSetup__13CPlayerObjectFR6CActor(void* actor)
 {
     float angle = lbl_802A7A3C;
     SetStepping__13CPlayerObjectFiff(actor, 1, angle, angle);

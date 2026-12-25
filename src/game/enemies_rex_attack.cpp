@@ -43,7 +43,7 @@ int fn_801DAEE8(Creature* self) {
 }
 
 // 0x801DAFBC (252 bytes)
-void fn_801DAFBC(Rex* self) {
+void AdvanceHideMode__12CShadowCreepFf(Rex* self) {
     if (self->animationDone) {
         if (fn_801C9B84(self)) {
             self->byte943 = 0;

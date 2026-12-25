@@ -57,7 +57,7 @@ static inline void applyTurn(char* self, float turnStep) {
     }
 }
 
-void fn_801719E0(char* self, float dt) {
+void WallJumpFallAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
     CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(self);
     applyTurn(self, (*(float*)(self + 0x2E0) * lbl_8027A30C) * dt);
     Vec3 vel, out, dir;

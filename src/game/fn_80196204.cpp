@@ -7,7 +7,7 @@ struct Vector3 {
     float x, y, z;
 };
 
-void fn_80196204(void* actor) {
+void WarpGateModeAdvance__13CPlayerObjectFR6CActorf(void* actor) {
     char* p = (char*)actor;
     if (*(void**)(p + 0x114) == 0)
         AddPhysics__6CActorFv(actor);

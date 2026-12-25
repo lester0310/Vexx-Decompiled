@@ -31,7 +31,7 @@ void CAttachment::Render() {
 }
 
 // 0x801E4220 (92 bytes): Make
-extern "C" CAttachment* fn_801E4220(const char* name, const char* className, const char* geometryFileName) {
+extern "C" CAttachment* Make__11CAttachmentFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
     CAttachment* attachment = static_cast<CAttachment*>(operator new(616));
     __ct__6CActorFPCcPCcPCc_800BA2D4(attachment, name, className, geometryFileName);
     SetMethodTable(attachment, lbl_802CE2F0);

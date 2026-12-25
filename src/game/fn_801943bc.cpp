@@ -1,11 +1,11 @@
 // Vexx (GJXP51) - Span Area 1: fn_801943bc
 // Address: 0x801943BC
-// Symbol: fn_801943BC
+// Symbol: UppercutSetup__13CPlayerObjectFR6CActor
 
 extern "C" {
-void fn_80197400(void* self, int arg);
+void StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(void* self, int arg);
 
-void fn_801943BC(void* self) {
-    fn_80197400(self, 4);
+void UppercutSetup__13CPlayerObjectFR6CActor(void* self) {
+    StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(self, 4);
 }
 }

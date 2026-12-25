@@ -1,9 +1,9 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b4fac
 // Address: 0x801B4FAC - 0x801B501C (size 0x70)
-// Symbol: fn_801B4FAC (fn_801B4FAC)
+// Symbol: AdvanceTossMode__Q26Bosses6CSumo1Ff (AdvanceTossMode__Q26Bosses6CSumo1Ff)
 
 extern "C" {
-void fn_801B4FAC(void* self) {
+void AdvanceTossMode__Q26Bosses6CSumo1Ff(void* self) {
     if (*(unsigned char*)((char*)self + 0x6C) == 0) {
         return;
     }

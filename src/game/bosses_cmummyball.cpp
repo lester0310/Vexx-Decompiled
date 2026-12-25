@@ -9,7 +9,7 @@ void TransformBackIntoMummy__Q26Bosses10CMummyBallFv(void* self);
 
 namespace Bosses {
 struct CMummyBall {
-    void AdvanceBounceMode();
+    void AdvanceBounceMode(float time);
 };
 }
 
@@ -20,7 +20,7 @@ static inline float GetModeTime(const char* self) {
     return lbl_802815A4;
 }
 
-void Bosses::CMummyBall::AdvanceBounceMode() {
+void Bosses::CMummyBall::AdvanceBounceMode(float) {
     char* self = (char*)this;
     if (GetModeTime(self) > lbl_802815A0) {
 

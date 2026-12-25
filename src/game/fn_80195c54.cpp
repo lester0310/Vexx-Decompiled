@@ -7,7 +7,7 @@ struct Vector3 {
     float x, y, z;
 };
 
-void fn_80195C54(void* actor) {
+void ShockedSetup__13CPlayerObjectFR6CActor(void* actor) {
     char* p = (char*)actor;
     if (*(void**)(p + 0x114) == 0)
         AddPhysics__6CActorFv(actor);

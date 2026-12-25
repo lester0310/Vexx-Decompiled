@@ -1,11 +1,11 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b45cc
 // Address: 0x801B45CC
-// Symbol: fn_801B45CC
+// Symbol: AdvancePunch__Q26Bosses6CSumo1FR6CActorf
 
 extern "C" {
-void fn_801B4ED4(void* self);
+void AdvancePunchMode__Q26Bosses6CSumo1Ff(void* self);
 
-void fn_801B45CC(void* self) {
-    fn_801B4ED4(self);
+void AdvancePunch__Q26Bosses6CSumo1FR6CActorf(void* self) {
+    AdvancePunchMode__Q26Bosses6CSumo1Ff(self);
 }
 }

@@ -10,7 +10,7 @@ static inline void CallVirtual260(void* self, int arg) {
     func(static_cast<char*>(self) + offset, arg);
 }
 
-void fn_80172B90(void* self) {
+void ShockedAdvance__13CPlayerObjectFR6CActorf(void* self) {
     char* p = static_cast<char*>(self);
     char* physics = *reinterpret_cast<char**>(p + 0x144);
     float limit;

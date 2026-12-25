@@ -334,104 +334,104 @@
    "fn_801D3518"
   ],
   [
-   "fn_801E053C__6CSliph",
-   "fn_801E053C"
-  ],
-  [
-   "fn_801E0540__6CSliphf",
-   "fn_801E0540"
-  ],
-  [
-   "fn_801E05A8__6CSliph",
-   "fn_801E05A8"
-  ],
-  [
-   "fn_801E05AC__6CSliph",
-   "fn_801E05AC"
-  ],
-  [
-   "fn_801E05B0__6CSliphf",
-   "fn_801E05B0"
-  ],
-  [
-   "fn_801E0618__6CSliph",
-   "fn_801E0618"
-  ],
-  [
-   "fn_801E061C__6CSliph",
-   "fn_801E061C"
-  ],
-  [
-   "fn_801E0620__6CSliphf",
-   "fn_801E0620"
-  ],
-  [
-   "fn_801E0688__6CSliph",
-   "fn_801E0688"
-  ],
-  [
-   "fn_801E068C__6CSliph",
-   "fn_801E068C"
-  ],
-  [
-   "fn_801E0690__6CSliphf",
-   "fn_801E0690"
-  ],
-  [
-   "fn_801E06F8__6CSliph",
-   "fn_801E06F8"
-  ],
-  [
-   "fn_801E06FC__6CSliph",
-   "fn_801E06FC"
-  ],
-  [
-   "fn_801E0700__6CSliphf",
-   "fn_801E0700"
-  ],
-  [
-   "fn_801E0768__6CSliph",
-   "fn_801E0768"
-  ],
-  [
-   "fn_801E076C__6CSliph",
-   "fn_801E076C"
-  ],
-  [
-   "fn_801E0770__6CSliphf",
-   "fn_801E0770"
-  ],
-  [
-   "fn_801E07D8__6CSliph",
-   "fn_801E07D8"
-  ],
-  [
-   "fn_801E07DC__6CSliph",
-   "fn_801E07DC"
-  ],
-  [
-   "fn_801E07E0__6CSliphf",
-   "fn_801E07E0"
-  ],
-  [
-   "fn_801E0848__6CSliph",
-   "fn_801E0848"
-  ],
-  [
-   "fn_801E084C__6CSliph",
-   "fn_801E084C"
-  ],
-  [
-   "fn_801E0850__6CSliphf",
-   "fn_801E0850"
-  ],
-  [
-   "fn_801E0914__6CSliph",
-   "fn_801E0914"
-  ],
-  [
    "fn_801E0944__8CSnufflef",
    "fn_801E0944"
+  ],
+  [
+   "AdvanceAttack1Mode__6CSliphf",
+   "AdvanceAttack1Mode__6CSliphFf"
+  ],
+  [
+   "AdvanceAttack2Mode__6CSliphf",
+   "AdvanceAttack2Mode__6CSliphFf"
+  ],
+  [
+   "AdvanceAttack3Mode__6CSliphf",
+   "AdvanceAttack3Mode__6CSliphFf"
+  ],
+  [
+   "AdvanceAttack4Mode__6CSliphf",
+   "AdvanceAttack4Mode__6CSliphFf"
+  ],
+  [
+   "AdvanceAttack5Mode__6CSliphf",
+   "AdvanceAttack5Mode__6CSliphFf"
+  ],
+  [
+   "AdvanceAttack6Mode__6CSliphf",
+   "AdvanceAttack6Mode__6CSliphFf"
+  ],
+  [
+   "AdvanceAttack7Mode__6CSliphf",
+   "AdvanceAttack7Mode__6CSliphFf"
+  ],
+  [
+   "AdvanceThrowMode__6CSliphf",
+   "AdvanceThrowMode__6CSliphFf"
+  ],
+  [
+   "EnterAttack1Mode__6CSliph",
+   "EnterAttack1Mode__6CSliphFv"
+  ],
+  [
+   "EnterAttack2Mode__6CSliph",
+   "EnterAttack2Mode__6CSliphFv"
+  ],
+  [
+   "EnterAttack3Mode__6CSliph",
+   "EnterAttack3Mode__6CSliphFv"
+  ],
+  [
+   "EnterAttack4Mode__6CSliph",
+   "EnterAttack4Mode__6CSliphFv"
+  ],
+  [
+   "EnterAttack5Mode__6CSliph",
+   "EnterAttack5Mode__6CSliphFv"
+  ],
+  [
+   "EnterAttack6Mode__6CSliph",
+   "EnterAttack6Mode__6CSliphFv"
+  ],
+  [
+   "EnterAttack7Mode__6CSliph",
+   "EnterAttack7Mode__6CSliphFv"
+  ],
+  [
+   "EnterThrowMode__6CSliph",
+   "EnterThrowMode__6CSliphFv"
+  ],
+  [
+   "ExitAttack1Mode__6CSliph",
+   "ExitAttack1Mode__6CSliphFv"
+  ],
+  [
+   "ExitAttack2Mode__6CSliph",
+   "ExitAttack2Mode__6CSliphFv"
+  ],
+  [
+   "ExitAttack3Mode__6CSliph",
+   "ExitAttack3Mode__6CSliphFv"
+  ],
+  [
+   "ExitAttack4Mode__6CSliph",
+   "ExitAttack4Mode__6CSliphFv"
+  ],
+  [
+   "ExitAttack5Mode__6CSliph",
+   "ExitAttack5Mode__6CSliphFv"
+  ],
+  [
+   "ExitAttack6Mode__6CSliph",
+   "ExitAttack6Mode__6CSliphFv"
+  ],
+  [
+   "ExitAttack7Mode__6CSliph",
+   "ExitAttack7Mode__6CSliphFv"
+  ],
+  [
+   "ExitThrowMode__6CSliph",
+   "ExitThrowMode__6CSliphFv"
   ]
  ],
  "enemies_ctiktok_modes.o": [
@@ -11110,104 +11110,104 @@
    "__nw__FUi"
   ],
   [
-   "fn_801C0004__Q26Bosses12CMonsterYabuf",
-   "fn_801C0004"
-  ],
-  [
-   "fn_801C008C__Q26Bosses12CMonsterYabu",
-   "fn_801C008C"
-  ],
-  [
-   "fn_801C00F8__Q26Bosses12CMonsterYabu",
-   "fn_801C00F8"
-  ],
-  [
-   "fn_801C013C__Q26Bosses12CMonsterYabuf",
-   "fn_801C013C"
-  ],
-  [
-   "fn_801C0184__Q26Bosses12CMonsterYabu",
-   "fn_801C0184"
-  ],
-  [
-   "fn_801C0188__Q26Bosses12CMonsterYabu",
-   "fn_801C0188"
-  ],
-  [
-   "fn_801C018C__Q26Bosses12CMonsterYabuf",
-   "fn_801C018C"
-  ],
-  [
-   "fn_801C0210__Q26Bosses12CMonsterYabu",
-   "fn_801C0210"
-  ],
-  [
-   "fn_801C0284__Q26Bosses12CMonsterYabu",
-   "fn_801C0284"
-  ],
-  [
-   "fn_801C0288__Q26Bosses12CMonsterYabuf",
-   "fn_801C0288"
-  ],
-  [
-   "fn_801C02D0__Q26Bosses12CMonsterYabu",
-   "fn_801C02D0"
-  ],
-  [
-   "fn_801C02D4__Q26Bosses12CMonsterYabu",
-   "fn_801C02D4"
-  ],
-  [
-   "fn_801C0344__Q26Bosses12CMonsterYabu",
-   "fn_801C0344"
-  ],
-  [
-   "fn_801C0370__Q26Bosses12CMonsterYabu",
-   "fn_801C0370"
-  ],
-  [
-   "fn_801C0390__Q26Bosses12CMonsterYabuf",
-   "fn_801C0390"
-  ],
-  [
-   "fn_801C03D8__Q26Bosses12CMonsterYabu",
-   "fn_801C03D8"
-  ],
-  [
-   "fn_801C03DC__Q26Bosses12CMonsterYabu",
-   "fn_801C03DC"
-  ],
-  [
-   "fn_801C03E0__Q26Bosses12CMonsterYabuf",
-   "fn_801C03E0"
-  ],
-  [
-   "fn_801C0428__Q26Bosses12CMonsterYabu",
-   "fn_801C0428"
-  ],
-  [
-   "fn_801C042C__Q26Bosses12CMonsterYabu",
-   "fn_801C042C"
-  ],
-  [
-   "fn_801C0430__Q26Bosses12CMonsterYabuf",
-   "fn_801C0430"
-  ],
-  [
-   "fn_801C04C8__Q26Bosses12CMonsterYabu",
-   "fn_801C04C8"
-  ],
-  [
-   "fn_801C04CC__Q26Bosses12CMonsterYabu",
-   "fn_801C04CC"
-  ],
-  [
-   "fn_801C04DC__Q26Bosses12CMonsterYabuf",
-   "fn_801C04DC"
-  ],
-  [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
    "fn_801D3518"
+  ],
+  [
+   "AdvanceAttackFireBreatheMode__Q26Bosses12CMonsterYabuf",
+   "AdvanceAttackFireBreatheMode__Q26Bosses12CMonsterYabuFf"
+  ],
+  [
+   "AdvanceAttackInhaleMode__Q26Bosses12CMonsterYabuf",
+   "AdvanceAttackInhaleMode__Q26Bosses12CMonsterYabuFf"
+  ],
+  [
+   "AdvanceAttackLandMode__Q26Bosses12CMonsterYabuf",
+   "AdvanceAttackLandMode__Q26Bosses12CMonsterYabuFf"
+  ],
+  [
+   "AdvanceHitInAssMode__Q26Bosses12CMonsterYabuf",
+   "AdvanceHitInAssMode__Q26Bosses12CMonsterYabuFf"
+  ],
+  [
+   "AdvanceHitInFaceMode__Q26Bosses12CMonsterYabuf",
+   "AdvanceHitInFaceMode__Q26Bosses12CMonsterYabuFf"
+  ],
+  [
+   "AdvanceHitReactionMode__Q26Bosses12CMonsterYabuf",
+   "AdvanceHitReactionMode__Q26Bosses12CMonsterYabuFf"
+  ],
+  [
+   "AdvanceOnBackMode__Q26Bosses12CMonsterYabuf",
+   "AdvanceOnBackMode__Q26Bosses12CMonsterYabuFf"
+  ],
+  [
+   "AdvanceSlapHitMode__Q26Bosses12CMonsterYabuf",
+   "AdvanceSlapHitMode__Q26Bosses12CMonsterYabuFf"
+  ],
+  [
+   "EnterAttackFireBreatheMode__Q26Bosses12CMonsterYabu",
+   "EnterAttackFireBreatheMode__Q26Bosses12CMonsterYabuFv"
+  ],
+  [
+   "EnterAttackInhaleMode__Q26Bosses12CMonsterYabu",
+   "EnterAttackInhaleMode__Q26Bosses12CMonsterYabuFv"
+  ],
+  [
+   "EnterHitInAssMode__Q26Bosses12CMonsterYabu",
+   "EnterHitInAssMode__Q26Bosses12CMonsterYabuFv"
+  ],
+  [
+   "EnterHitInFaceMode__Q26Bosses12CMonsterYabu",
+   "EnterHitInFaceMode__Q26Bosses12CMonsterYabuFv"
+  ],
+  [
+   "EnterHitReactionMode__Q26Bosses12CMonsterYabu",
+   "EnterHitReactionMode__Q26Bosses12CMonsterYabuFv"
+  ],
+  [
+   "EnterOnBackMode__Q26Bosses12CMonsterYabu",
+   "EnterOnBackMode__Q26Bosses12CMonsterYabuFv"
+  ],
+  [
+   "EnterSlapHitMode__Q26Bosses12CMonsterYabu",
+   "EnterSlapHitMode__Q26Bosses12CMonsterYabuFv"
+  ],
+  [
+   "EnterSlapMissMode__Q26Bosses12CMonsterYabu",
+   "EnterSlapMissMode__Q26Bosses12CMonsterYabuFv"
+  ],
+  [
+   "ExitAttackFireBreatheMode__Q26Bosses12CMonsterYabu",
+   "ExitAttackFireBreatheMode__Q26Bosses12CMonsterYabuFv"
+  ],
+  [
+   "ExitAttackInhaleMode__Q26Bosses12CMonsterYabu",
+   "ExitAttackInhaleMode__Q26Bosses12CMonsterYabuFv"
+  ],
+  [
+   "ExitAttackLandMode__Q26Bosses12CMonsterYabu",
+   "ExitAttackLandMode__Q26Bosses12CMonsterYabuFv"
+  ],
+  [
+   "ExitHitInAssMode__Q26Bosses12CMonsterYabu",
+   "ExitHitInAssMode__Q26Bosses12CMonsterYabuFv"
+  ],
+  [
+   "ExitHitInFaceMode__Q26Bosses12CMonsterYabu",
+   "ExitHitInFaceMode__Q26Bosses12CMonsterYabuFv"
+  ],
+  [
+   "ExitOnBackMode__Q26Bosses12CMonsterYabu",
+   "ExitOnBackMode__Q26Bosses12CMonsterYabuFv"
+  ],
+  [
+   "ExitSlapHitMode__Q26Bosses12CMonsterYabu",
+   "ExitSlapHitMode__Q26Bosses12CMonsterYabuFv"
+  ],
+  [
+   "ExitSlapMissMode__Q26Bosses12CMonsterYabu",
+   "ExitSlapMissMode__Q26Bosses12CMonsterYabuFv"
   ]
  ],
  "enemies_cwhisper_snicker.o": [
@@ -19295,28 +19295,28 @@
    "fn_801E0F68"
   ],
   [
-   "fn_801E0FC4__8CSnuffle",
-   "fn_801E0FC4"
+   "AdvanceBlowMode__8CSnufflef",
+   "AdvanceBlowMode__8CSnuffleFf"
   ],
   [
-   "fn_801E0FD4__8CSnufflef",
-   "fn_801E0FD4"
+   "AdvanceSuckMode__8CSnufflef",
+   "AdvanceSuckMode__8CSnuffleFf"
   ],
   [
-   "fn_801E1048__8CSnuffle",
-   "fn_801E1048"
+   "EnterBlowMode__8CSnuffle",
+   "EnterBlowMode__8CSnuffleFv"
   ],
   [
-   "fn_801E104C__8CSnuffle",
-   "fn_801E104C"
+   "EnterSuckMode__8CSnuffle",
+   "EnterSuckMode__8CSnuffleFv"
   ],
   [
-   "fn_801E1058__8CSnufflef",
-   "fn_801E1058"
+   "ExitBlowMode__8CSnuffle",
+   "ExitBlowMode__8CSnuffleFv"
   ],
   [
-   "fn_801E10CC__8CSnuffle",
-   "fn_801E10CC"
+   "ExitSuckMode__8CSnuffle",
+   "ExitSuckMode__8CSnuffleFv"
   ]
  ],
  "enemies_cghost_fade_away.o": [
@@ -24967,6 +24967,10 @@
   [
    "Fall__13CPlayerObjecti",
    "Fall__13CPlayerObjectFi"
+  ],
+  [
+   "FlinchAdvance__13CPlayerObjectR6CActorf",
+   "FlinchAdvance__13CPlayerObjectFR6CActorf"
   ]
  ],
  "fn_8016fcc4.o": [
@@ -25011,6 +25015,10 @@
   [
    "Fall__13CPlayerObjecti",
    "Fall__13CPlayerObjectFi"
+  ],
+  [
+   "WaterLeapToShoreAdvance__13CPlayerObjectR6CActorf",
+   "WaterLeapToShoreAdvance__13CPlayerObjectFR6CActorf"
   ]
  ],
  "fn_8016e2c8.o": [
@@ -25281,6 +25289,10 @@
   [
    "AddPhysics__6CActor",
    "AddPhysics__6CActorFv"
+  ],
+  [
+   "JumpCarryingActorSetup__13CPlayerObjectR6CActor",
+   "JumpCarryingActorSetup__13CPlayerObjectFR6CActor"
   ]
  ],
  "fn_80170988.o": [
@@ -25601,6 +25613,10 @@
   [
    "CalculateGlidingVelocity__13CPlayerObjectf",
    "CPlayerObject::CalculateGlidingVelocity"
+  ],
+  [
+   "GlideAdvance__13CPlayerObjectR6CActorf",
+   "GlideAdvance__13CPlayerObjectFR6CActorf"
   ]
  ],
  "cplayerobject_handlefirstpersontoggle.o": [
@@ -26761,20 +26777,20 @@
    "fn_800D5650"
   ],
   [
-   "fn_801D0D08__8CFlopperf",
-   "fn_801D0D08"
-  ],
-  [
-   "fn_801D0F24__8CFlopper",
-   "fn_801D0F24"
-  ],
-  [
-   "fn_801D1068__8CFlopperf",
-   "fn_801D1068"
-  ],
-  [
    "fn_801D3518__Q210CGeneralAi7CTargetP6CActor",
    "fn_801D3518"
+  ],
+  [
+   "AdvanceDiveMode__8CFlopperf",
+   "AdvanceDiveMode__8CFlopperFf"
+  ],
+  [
+   "AdvanceJumpMode__8CFlopperf",
+   "AdvanceJumpMode__8CFlopperFf"
+  ],
+  [
+   "ExitDiveMode__8CFlopper",
+   "ExitDiveMode__8CFlopperFv"
   ]
  ],
  "enemies_lunger_modes.o": [
@@ -27477,8 +27493,8 @@
    "GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode"
   ],
   [
-   "MonkeyBarForwardExit__13CPlayerObjectR6CActor",
-   "MonkeyBarForwardExit__13CPlayerObjectFR6CActor"
+   "MonkeyBarIdleSetup__13CPlayerObjectR6CActor",
+   "MonkeyBarIdleSetup__13CPlayerObjectFR6CActor"
   ]
  ],
  "player_power_gauge.o": [
@@ -27509,6 +27525,80 @@
   [
    "ENG_WaitForGraphicsSynch",
    "ENG_WaitForGraphicsSynch__Fv"
+  ]
+ ],
+ "fn_801a51c0.o": [
+  [
+   "Formula_30",
+   "Formula_30__Fv"
+  ]
+ ],
+ "fn_801a51d8.o": [
+  [
+   "Formula_20TsinBBtT2CT180C",
+   "Formula_20TsinBBtT2CT180C__Fv"
+  ]
+ ],
+ "fn_801a5b24.o": [
+  [
+   "Formula_tA2",
+   "Formula_tA2__Fv"
+  ]
+ ],
+ "fn_801aa280.o": [
+  [
+   "Formula_tT10000000000",
+   "Formula_tT10000000000__Fv"
+  ]
+ ],
+ "fn_801aa3a8.o": [
+  [
+   "Formula_8D10",
+   "Formula_8D10__Fv"
+  ]
+ ],
+ "cplayerobject_ignitegauntletsexit.o": [
+  [
+   "IgniteGauntletsExit__13CPlayerObjectR6CActor",
+   "IgniteGauntletsExit__13CPlayerObjectFR6CActor"
+  ]
+ ],
+ "bosses_cmummyball.o": [
+  [
+   "AdvanceBounceMode__Q26Bosses10CMummyBallf",
+   "AdvanceBounceMode__Q26Bosses10CMummyBallFf"
+  ]
+ ],
+ "bosses_cmummyball_801b07e0.o": [
+  [
+   "AdvanceBounceMode__Q26Bosses10CMummyBallf",
+   "AdvanceBounceMode__Q26Bosses10CMummyBallFf"
+  ],
+  [
+   "AdvanceBounce__Q26Bosses10CMummyBallR6CActorf",
+   "AdvanceBounce__Q26Bosses10CMummyBallFR6CActorf"
+  ]
+ ],
+ "bosses_csumo_801b34a8.o": [
+  [
+   "EnterBellyBounceMode__Q26Bosses5CSumo",
+   "EnterBellyBounceMode__Q26Bosses5CSumoFv"
+  ],
+  [
+   "EnterBellyBounce__Q26Bosses5CSumoR6CActor",
+   "EnterBellyBounce__Q26Bosses5CSumoFR6CActor"
+  ]
+ ],
+ "bosses_csumo_801b4320.o": [
+  [
+   "EnterBellyBounceMode__Q26Bosses5CSumo",
+   "EnterBellyBounceMode__Q26Bosses5CSumoFv"
+  ]
+ ],
+ "astani_text_factory.o": [
+  [
+   "Make__22CAstaniTranslatingTextPCcN21",
+   "Make__22CAstaniTranslatingTextFPCcPCcPCc"
   ]
  ]
 }

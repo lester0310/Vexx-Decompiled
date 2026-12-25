@@ -1,18 +1,18 @@
 // Vexx (GJXP51) - Span Area 1: fn_801940c4
 // Address: 0x801940C4 - 0x80194140 (size 0x7C)
-// Symbol: fn_801940C4 (fn_801940C4)
+// Symbol: FuryAttackSetup__13CPlayerObjectFR6CActor (FuryAttackSetup__13CPlayerObjectFR6CActor)
 
 extern "C" {
 extern float lbl_802A7A3C;
 extern const float lbl_8027CD28;
 
-void fn_80197400(void* self, int a);
+void StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(void* self, int a);
 void SetStepping__13CPlayerObjectFiff(void* self, int a, float f1, float f2);
 void PlayAnyModeAnimationFrom__6CActorFi(void* self, int a);
 
-void fn_801940C4(char* self)
+void FuryAttackSetup__13CPlayerObjectFR6CActor(char* self)
 {
-    fn_80197400(self, 1);
+    StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(self, 1);
     float rate = lbl_802A7A3C;
     float val = lbl_8027CD28;
     *(float*)(self + 0x59C) = val;

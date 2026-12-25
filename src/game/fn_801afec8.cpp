@@ -1,11 +1,11 @@
 // Vexx (GJXP51) - Span Area 1: fn_801afec8
 // Address: 0xfn_801AFEC8
-// Symbol: fn_801AFEC8
+// Symbol: AdvanceUnroll__Q26Bosses6CMummyFR6CActorf
 
 extern "C" {
-void fn_801B05A0(void* self);
+void AdvanceUnrollMode__Q26Bosses6CMummyFf(void* self);
 
-void fn_801AFEC8(void* self) {
-    fn_801B05A0(self);
+void AdvanceUnroll__Q26Bosses6CMummyFR6CActorf(void* self) {
+    AdvanceUnrollMode__Q26Bosses6CMummyFf(self);
 }
 }

@@ -1,5 +1,5 @@
 // Vexx (GJXP51)
-// Symbol: fn_801B0720
+// Symbol: AdvanceSlamAttackLandMode__Q26Bosses6CMummyFf
 
 extern "C" {
 extern const float lbl_8028160C;
@@ -7,7 +7,7 @@ extern const float lbl_80281608;
 
 void ResetTargets__10CGeneralAiFv(void *self);
 
-void fn_801B0720(void *object) {
+void AdvanceSlamAttackLandMode__Q26Bosses6CMummyFf(void *object) {
     char *self = (char *)object;
     void *physics = *(void **)(self + 0x144);
     float value = physics != 0

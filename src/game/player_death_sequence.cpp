@@ -11,7 +11,7 @@ void GetClimbingHandPosition__12CPlayerClimbF26ePlayerCurrentlyMovingHand(Vec3*,
 float x_sqrt__Ff(float);
 void LedgeShimmyCommonAdvance__13CPlayerObjectFR7vector3(void*, Vec3*);
 
-void fn_80188304(char* self) {
+void LedgeShimmyRightAdvance__13CPlayerObjectFR6CActorf(char* self) {
     Vec3 move;
     Vec3* m = &move;
     const float* pScale = &lbl_8027C2BC;

@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_80195a54
 // Address: 0x80195A54 - 0x80195AC4 (size 0x70)
-// Symbol: fn_80195A54
+// Symbol: HardLandingSetup__13CPlayerObjectFR6CActor
 
 struct Vec3 {
     float x, y, z;
@@ -13,7 +13,7 @@ extern float lbl_802A7A3C;
 void AddPhysics__6CActorFv(void* actor);
 void SetStepping__13CPlayerObjectFiff(void* actor, int a, float f1, float f2);
 
-void fn_80195A54(void* self)
+void HardLandingSetup__13CPlayerObjectFR6CActor(void* self)
 {
     if (*(void**)((char*)self + 0x114) == 0)
     {

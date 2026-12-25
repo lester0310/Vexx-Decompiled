@@ -57,7 +57,7 @@ inline static void ApplyPendingTurn(char *self, float maxTurn)
   SetRotations__6CActorFRC7radian3(self, &rot);
 }
 
-void fn_80171858(char *self)
+void PoleSitLeapSetup__13CPlayerObjectFR6CActor(char *self)
 {
   struct Vec3 dir;
   char *new_var;

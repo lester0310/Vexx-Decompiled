@@ -66,7 +66,7 @@ void fn_8011A774(CCameraVectorBehavior* self, int flags) {
 
 void* __ct__21CCameraVectorBehaviorFPCcPCcPCc(CCameraVectorBehavior* self, const char* a, const char* b, const char* c);
 
-void* fn_8011A7A4(const char* a, const char* b, const char* c) {
+void* Make__21CCameraVectorBehaviorFPCcPCcPCc(const char* a, const char* b, const char* c) {
     return __ct__21CCameraVectorBehaviorFPCcPCcPCc(static_cast<CCameraVectorBehavior*>(__nw__FUi(736)), a, b, c);
 }
 

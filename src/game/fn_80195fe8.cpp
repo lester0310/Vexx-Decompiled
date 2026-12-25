@@ -1,9 +1,9 @@
 extern "C" {
-void SetCurrentWalkAnim__13CPlayerObjectF13eMascotAIModei(void*, int);
+void GivePowerup__13CPlayerObjectFQ213CPlayerObject17PlayerPowerupType(void*, int);
 
-void fn_80195FE8(void* self)
+void GetStonePowerupExit__13CPlayerObjectFR6CActor(void* self)
 {
     *reinterpret_cast<int*>(static_cast<char*>(self) + 0x8AC) = 2;
-    SetCurrentWalkAnim__13CPlayerObjectF13eMascotAIModei(self, 2);
+    GivePowerup__13CPlayerObjectFQ213CPlayerObject17PlayerPowerupType(self, 2);
 }
 }

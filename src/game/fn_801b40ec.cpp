@@ -7,7 +7,7 @@ struct VTableEntry1 {
 };
 
 extern "C" {
-void fn_801B40EC(char* self) {
+void AdvanceFlinchMode__Q26Bosses5CSumoFf(char* self) {
     if (*(unsigned char*)(self + 0x6C) != 0) {
         char* vtable = *(char**)(self + 0x260);
         VTableEntry1* entry = (VTableEntry1*)(vtable + 0x260);

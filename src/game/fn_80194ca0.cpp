@@ -5,7 +5,7 @@ extern const float lbl_8027CD84;
 void AddPhysics__6CActorFv(void*);
 vector3 WorldDirection__6CActorCFRC7vector3(void*, const vector3&);
 
-void fn_80194CA0(char* self) {
+void WallJumpSetup__13CPlayerObjectFR6CActor(char* self) {
     vector3 v;
     vector3* pv = &v;
     v.X = lbl_8027CD84;

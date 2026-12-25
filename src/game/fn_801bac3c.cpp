@@ -13,7 +13,7 @@ void ForwardInWorld__6CActorCFv(Vec3* out, const void* self);
 float x_1oversqrt__Ff(float x);
 float x_acos__Ff(float x);
 
-void fn_801BAC3C(char* self) {
+void AdvanceSlapMissMode__Q26Bosses12CMonsterYabuFf(char* self) {
     char* player = (char*)Player__6CLevelCFi(*(void**)(self + 0x58), 0);
     struct {
         Vec3 v0;

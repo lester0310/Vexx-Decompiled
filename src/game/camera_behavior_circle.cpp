@@ -248,7 +248,7 @@ void fn_801182F0(CCameraCircleBehavior* self, int flags) {
 
 void* __ct__21CCameraCircleBehaviorFPCcPCcPCc(CCameraCircleBehavior* self, const char* a, const char* b, const char* c);
 
-void* fn_80118320(const char* a, const char* b, const char* c) {
+void* Make__21CCameraCircleBehaviorFPCcPCcPCc(const char* a, const char* b, const char* c) {
     return __ct__21CCameraCircleBehaviorFPCcPCcPCc(static_cast<CCameraCircleBehavior*>(__nw__FUi(768)), a, b, c);
 }
 

@@ -22,17 +22,17 @@ int fn_801C0B60(Burrower* self) {
 }
 
 // 0x801C0BCC (4 bytes)
-void fn_801C0BCC() {
+void EnterMissingAmuletMode__Q26Bosses12CNormalYabu2Fv() {
 }
 
 // 0x801C0BD0 (72 bytes)
-void fn_801C0BD0(Creature* self) {
+void AdvanceMissingAmuletMode__Q26Bosses12CNormalYabu2Ff(Creature* self) {
     if (self->animationDone)
         self->V76(1);
 }
 
 // 0x801C0C18 (4 bytes)
-void fn_801C0C18() {
+void ExitMissingAmuletMode__Q26Bosses12CNormalYabu2Fv() {
 }
 
 // 0x801C0C1C (72 bytes)

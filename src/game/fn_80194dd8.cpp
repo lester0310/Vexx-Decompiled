@@ -7,7 +7,7 @@ extern const float lbl_802A7A40;
 void CalculateAirborneMovement__13CPlayerObjectFfi(void* self, int mode);
 void Fall__13CPlayerObjectFi(void* self, int mode);
 
-void fn_80194DD8(void* self) {
+void FlareKickAdvance__13CPlayerObjectFR6CActorf(void* self) {
     CalculateAirborneMovement__13CPlayerObjectFfi(self, 0);
 
     void* physics = *(void**)((char*)self + 0x114);

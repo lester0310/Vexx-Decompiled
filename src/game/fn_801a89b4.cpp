@@ -9,7 +9,7 @@ void UpdateEffectiveTime__9CParticleFv(void*);
 float x_ModAngle__Ff(float);
 float x_cos__Ff(float);
 
-float fn_801A89B4(void) {
+float Formula_5TcosB180TtAeirT0C__Fv(void) {
     char stack_pad[6];
     (void)stack_pad;
 

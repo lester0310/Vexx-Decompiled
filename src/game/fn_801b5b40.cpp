@@ -17,7 +17,7 @@ static inline void SetMassHelper(char* p, float mass) {
     SetMass__13CBasicPhysicsFf(*(void**)(p + 0x114), mass);
 }
 
-void fn_801B5B40(char* self) {
+void EnterThrowRockMode__Q26Bosses6CSumo2Fv(char* self) {
     char* mode = *(char**)(self + 0x144);
     if (HasPtr(mode)) {
         *(int*)(mode + 0x24) = 1;

@@ -166,183 +166,183 @@ const void* ModeHierarchy__6CSliphCFv() {
 }
 
 // 0x801DF96C (32 bytes)
-void fn_801DF96C(int argument0) {
+void EnterHide__6CSliphFR6CActor(int argument0) {
     EnterHideMode__6CSliphFv(argument0);
 }
 
 // 0x801DF98C (32 bytes)
-void fn_801DF98C(int argument0, float number1) {
+void AdvanceHide__6CSliphFR6CActorf(int argument0, float number1) {
     AdvanceHideMode__6CSliphFf(argument0, number1);
 }
 
 // 0x801DF9AC (32 bytes)
-void fn_801DF9AC(int argument0) {
+void ExitHide__6CSliphFR6CActor(int argument0) {
     ExitHideMode__6CSliphFv(argument0);
 }
 
 // 0x801DF9CC (32 bytes)
-void fn_801DF9CC() {
+void EnterPeek__6CSliphFR6CActor() {
     EnterPeekMode__6CSliphFv();
 }
 
 // 0x801DF9EC (32 bytes)
-void fn_801DF9EC(int argument0) {
+void AdvancePeek__6CSliphFR6CActorf(int argument0) {
     AdvancePeekMode__6CSliphFf(argument0);
 }
 
 // 0x801DFA0C (32 bytes)
-void fn_801DFA0C() {
+void ExitPeek__6CSliphFR6CActor() {
     ExitPeekMode__6CSliphFv();
 }
 
 // 0x801DFA2C (32 bytes)
-void fn_801DFA2C() {
+void EnterEnterHole__6CSliphFR6CActor() {
     EnterEnterHoleMode__6CSliphFv();
 }
 
 // 0x801DFA4C (32 bytes)
-void fn_801DFA4C(int argument0) {
+void AdvanceEnterHole__6CSliphFR6CActorf(int argument0) {
     AdvanceEnterHoleMode__6CSliphFf(argument0);
 }
 
 // 0x801DFA6C (32 bytes)
-void fn_801DFA6C() {
+void ExitEnterHole__6CSliphFR6CActor() {
     ExitEnterHoleMode__6CSliphFv();
 }
 
 // 0x801DFA8C (32 bytes)
-void fn_801DFA8C() {
+void EnterExitHole__6CSliphFR6CActor() {
     EnterExitHoleMode__6CSliphFv();
 }
 
 // 0x801DFAAC (32 bytes)
-void fn_801DFAAC(int argument0) {
+void AdvanceExitHole__6CSliphFR6CActorf(int argument0) {
     AdvanceExitHoleMode__6CSliphFf(argument0);
 }
 
 // 0x801DFACC (32 bytes)
-void fn_801DFACC() {
+void ExitExitHole__6CSliphFR6CActor() {
     ExitExitHoleMode__6CSliphFv();
 }
 
 // 0x801DFAEC (32 bytes)
-void fn_801DFAEC() {
-    fn_801E084C();
+void EnterThrow__6CSliphFR6CActor() {
+    EnterThrowMode__6CSliphFv();
 }
 
 // 0x801DFB0C (32 bytes)
-void fn_801DFB0C(int argument0) {
-    fn_801E0850(argument0);
+void AdvanceThrow__6CSliphFR6CActorf(int argument0) {
+    AdvanceThrowMode__6CSliphFf(argument0);
 }
 
 // 0x801DFB2C (32 bytes)
-void fn_801DFB2C() {
-    fn_801E0914();
+void ExitThrow__6CSliphFR6CActor() {
+    ExitThrowMode__6CSliphFv();
 }
 
 // 0x801DFB4C (32 bytes)
-void fn_801DFB4C() {
-    fn_801E053C();
+void EnterAttack1__6CSliphFR6CActor() {
+    EnterAttack1Mode__6CSliphFv();
 }
 
 // 0x801DFB6C (32 bytes)
-void fn_801DFB6C(int argument0) {
-    fn_801E0540(argument0);
+void AdvanceAttack1__6CSliphFR6CActorf(int argument0) {
+    AdvanceAttack1Mode__6CSliphFf(argument0);
 }
 
 // 0x801DFB8C (32 bytes)
-void fn_801DFB8C() {
-    fn_801E05A8();
+void ExitAttack1__6CSliphFR6CActor() {
+    ExitAttack1Mode__6CSliphFv();
 }
 
 // 0x801DFBAC (32 bytes)
-void fn_801DFBAC() {
-    fn_801E05AC();
+void EnterAttack2__6CSliphFR6CActor() {
+    EnterAttack2Mode__6CSliphFv();
 }
 
 // 0x801DFBCC (32 bytes)
-void fn_801DFBCC(int argument0) {
-    fn_801E05B0(argument0);
+void AdvanceAttack2__6CSliphFR6CActorf(int argument0) {
+    AdvanceAttack2Mode__6CSliphFf(argument0);
 }
 
 // 0x801DFBEC (32 bytes)
-void fn_801DFBEC() {
-    fn_801E0618();
+void ExitAttack2__6CSliphFR6CActor() {
+    ExitAttack2Mode__6CSliphFv();
 }
 
 // 0x801DFC0C (32 bytes)
-void fn_801DFC0C() {
-    fn_801E061C();
+void EnterAttack3__6CSliphFR6CActor() {
+    EnterAttack3Mode__6CSliphFv();
 }
 
 // 0x801DFC2C (32 bytes)
-void fn_801DFC2C(int argument0) {
-    fn_801E0620(argument0);
+void AdvanceAttack3__6CSliphFR6CActorf(int argument0) {
+    AdvanceAttack3Mode__6CSliphFf(argument0);
 }
 
 // 0x801DFC4C (32 bytes)
-void fn_801DFC4C() {
-    fn_801E0688();
+void ExitAttack3__6CSliphFR6CActor() {
+    ExitAttack3Mode__6CSliphFv();
 }
 
 // 0x801DFC6C (32 bytes)
-void fn_801DFC6C() {
-    fn_801E068C();
+void EnterAttack4__6CSliphFR6CActor() {
+    EnterAttack4Mode__6CSliphFv();
 }
 
 // 0x801DFC8C (32 bytes)
-void fn_801DFC8C(int argument0) {
-    fn_801E0690(argument0);
+void AdvanceAttack4__6CSliphFR6CActorf(int argument0) {
+    AdvanceAttack4Mode__6CSliphFf(argument0);
 }
 
 // 0x801DFCAC (32 bytes)
-void fn_801DFCAC() {
-    fn_801E06F8();
+void ExitAttack4__6CSliphFR6CActor() {
+    ExitAttack4Mode__6CSliphFv();
 }
 
 // 0x801DFCCC (32 bytes)
-void fn_801DFCCC() {
-    fn_801E06FC();
+void EnterAttack5__6CSliphFR6CActor() {
+    EnterAttack5Mode__6CSliphFv();
 }
 
 // 0x801DFCEC (32 bytes)
-void fn_801DFCEC(int argument0) {
-    fn_801E0700(argument0);
+void AdvanceAttack5__6CSliphFR6CActorf(int argument0) {
+    AdvanceAttack5Mode__6CSliphFf(argument0);
 }
 
 // 0x801DFD0C (32 bytes)
-void fn_801DFD0C() {
-    fn_801E0768();
+void ExitAttack5__6CSliphFR6CActor() {
+    ExitAttack5Mode__6CSliphFv();
 }
 
 // 0x801DFD2C (32 bytes)
-void fn_801DFD2C() {
-    fn_801E076C();
+void EnterAttack6__6CSliphFR6CActor() {
+    EnterAttack6Mode__6CSliphFv();
 }
 
 // 0x801DFD4C (32 bytes)
-void fn_801DFD4C(int argument0) {
-    fn_801E0770(argument0);
+void AdvanceAttack6__6CSliphFR6CActorf(int argument0) {
+    AdvanceAttack6Mode__6CSliphFf(argument0);
 }
 
 // 0x801DFD6C (32 bytes)
-void fn_801DFD6C() {
-    fn_801E07D8();
+void ExitAttack6__6CSliphFR6CActor() {
+    ExitAttack6Mode__6CSliphFv();
 }
 
 // 0x801DFD8C (32 bytes)
-void fn_801DFD8C() {
-    fn_801E07DC();
+void EnterAttack7__6CSliphFR6CActor() {
+    EnterAttack7Mode__6CSliphFv();
 }
 
 // 0x801DFDAC (32 bytes)
-void fn_801DFDAC(int argument0) {
-    fn_801E07E0(argument0);
+void AdvanceAttack7__6CSliphFR6CActorf(int argument0) {
+    AdvanceAttack7Mode__6CSliphFf(argument0);
 }
 
 // 0x801DFDCC (32 bytes)
-void fn_801DFDCC() {
-    fn_801E0848();
+void ExitAttack7__6CSliphFR6CActor() {
+    ExitAttack7Mode__6CSliphFv();
 }
 
 // 0x801DFDEC (48 bytes)

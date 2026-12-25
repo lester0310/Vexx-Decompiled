@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8016ef28
 // Address: 0x8016EF28 - 0x8016F20C (size 0x2E4)
-// Symbol: fn_8016EF28 (fn_8016EF28)
+// Symbol: DashUppercutAdvance__13CPlayerObjectFR6CActorf (DashUppercutAdvance__13CPlayerObjectFR6CActorf)
 
 struct vector3 {
     float X, Y, Z;
@@ -18,7 +18,7 @@ extern "C" {
     void ActivateAutoTargetSystem__13CPlayerObjectFv(void* actor);
     void Fall__13CPlayerObjectFi(void* actor, int arg1);
 
-    void fn_8016EF28(void* self);
+    void DashUppercutAdvance__13CPlayerObjectFR6CActorf(void* self);
 }
 
 static inline void SetVel(char* actor, const vector3& v) {
@@ -36,7 +36,7 @@ static inline float Clamp(float v, float lo, float hi) {
     return (v <= lo) ? lo : ((v >= hi) ? hi : v);
 }
 
-extern "C" void fn_8016EF28(void* self) {
+extern "C" void DashUppercutAdvance__13CPlayerObjectFR6CActorf(void* self) {
     char* actor = (char*)self;
     char* physics = *(char**)(actor + 276);
     const vector3* pVel = (physics != 0) ? (const vector3*)(physics + 28) : &CActor::m_ZeroVector;

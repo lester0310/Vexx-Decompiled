@@ -2,7 +2,7 @@
 extern "C" {
 void ReduceVelocity__13CPlayerObjectFf(void*);
 
-void fn_80195EB8(char* self) {
+void WaitForAnimEndThenGoToIdleMode__13CPlayerObjectFR6CActorf(char* self) {
     ReduceVelocity__13CPlayerObjectFf(self);
     if (*(int*)(self + 0xa34) != 0) {
         char* vtable = *(char**)(self + 0x260);

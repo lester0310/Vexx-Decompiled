@@ -30,7 +30,7 @@ extern const float lbl_80281528;
 void __ct__9CCreatureFPCcPCcPCc(void* obj, void* a, void* b, void* c);
 void fn_80226014(float* first, float* last, const float& val);
 
-void* fn_801AE968(void* a, void* b, void* c) {
+void* Make__Q26Bosses10CMummyBallFPCcPCcPCc(void* a, void* b, void* c) {
     ActorStorage801AE968* o = new ActorStorage801AE968;
     __ct__9CCreatureFPCcPCcPCc(o, a, b, c);
 

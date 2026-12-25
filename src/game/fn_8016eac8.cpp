@@ -12,7 +12,7 @@ static inline int ReadMode(const int* m, int isNull) {
     return v;
 }
 
-void fn_8016EAC8(char* self) {
+void PunchAttackAdvance__13CPlayerObjectFR6CActorf(char* self) {
     ReduceVelocity__13CPlayerObjectFf(self);
 
     if (*(int*)(self + 0x84C) == 0) {

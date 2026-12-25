@@ -7,7 +7,7 @@ extern const float m_ZeroVector__6CActor[3];
 extern const float lbl_8027CD8C;
 extern const float lbl_8027CD90;
 
-void CrouchedIdleAdvance__13CPlayerObjectFR6CActorf(void* self);
+void SkidAdvance__13CPlayerObjectFR6CActorf(void* self);
 int CanStandFromCrouch__13CPlayerObjectFv(void* self);
 void AddPhysics__6CActorFv(void* self);
 int IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(void* self, int index);
@@ -15,7 +15,7 @@ void PlayAnyModeAnimationFrom__6CActorFi(void* self, int value);
 
 void CrouchedSkidAdvance__13CPlayerObjectFR6CActorf(void* self) {
     char* p = static_cast<char*>(self);
-    CrouchedIdleAdvance__13CPlayerObjectFR6CActorf(self);
+    SkidAdvance__13CPlayerObjectFR6CActorf(self);
     if (CanStandFromCrouch__13CPlayerObjectFv(self) == 0) {
         if (*reinterpret_cast<void**>(p + 0x114) == 0) {
             AddPhysics__6CActorFv(self);

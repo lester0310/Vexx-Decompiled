@@ -1,7 +1,7 @@
 extern "C" {
 void ResetTargets__10CGeneralAiFv(void* self);
 
-void fn_801B4244(void* self) {
+void EnterComeOnMode__Q26Bosses5CSumoFv(void* self) {
     ResetTargets__10CGeneralAiFv(self);
 }
 }

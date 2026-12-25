@@ -4,7 +4,7 @@ extern const float lbl_802A7A3C;
 void SetStepping__13CPlayerObjectFiff(void*, int, float, float);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
 
-void fn_80194140(char* self) {
+void FuryAttackExit__13CPlayerObjectFR6CActor(char* self) {
     SetStepping__13CPlayerObjectFiff(self, 0, lbl_802A7A3C, lbl_802A7A3C);
     if (*(int*)(self + 0x584) == 0) {
         link__t8safe_ptr1Z6CActorP6CActor(self + 0x578, 0);

@@ -1,11 +1,11 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b3308
 // Address: 0xfn_801B3308
-// Symbol: fn_801B3308
+// Symbol: ExitLaugh__Q26Bosses5CSumoFR6CActor
 
 extern "C" {
-void fn_801B4240(void* self);
+void ExitLaughMode__Q26Bosses5CSumoFv(void* self);
 
-void fn_801B3308(void* self) {
-    fn_801B4240(self);
+void ExitLaugh__Q26Bosses5CSumoFR6CActor(void* self) {
+    ExitLaughMode__Q26Bosses5CSumoFv(self);
 }
 }

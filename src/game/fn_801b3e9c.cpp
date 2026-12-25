@@ -1,8 +1,8 @@
 extern "C" {
-void fn_801B3E9C(void* self);
+void AdvancePresummonMode__Q26Bosses5CSumoFf(void* self);
 }
 
-void fn_801B3E9C(void* self) {
+void AdvancePresummonMode__Q26Bosses5CSumoFf(void* self) {
     char* obj = (char*)self;
     if (*(unsigned char*)(obj + 0x6c) != 0) {
         char* sub = *(char**)(obj + 0x144);

@@ -314,74 +314,74 @@ extern const char lbl_802741E0[];
 extern const char* lbl_802A79B8[3];
 extern const char* lbl_802A79C4[3];
 
-CActor* Make__22CAstaniTranslatingTextPCc(const char*, const char*, const char*);
-CActor* fn_8024EFB4(const char*, const char*, const char*);
-CActor* fn_801E4220(const char*, const char*, const char*);
+CActor* Make__22CAstaniTranslatingTextFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__13CAsteroidBeltFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__11CAttachmentFPCcPCcPCc(const char*, const char*, const char*);
 CActor* CPlayerProxy____ct(const char*, const char*, const char*);
 CActor* Make__Q26Bosses12CMonsterYabuFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q26Bosses6CMummyFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801AE968(const char*, const char*, const char*);
+CActor* Make__Q26Bosses10CMummyBallFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q26Bosses12CNormalYabu1FPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q26Bosses12CNormalYabu2FPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q26Bosses6CSumo1FPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q26Bosses6CSumo2FPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q36Bosses12CNormalYabu216CYabuBigFireballFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801BCE1C(const char*, const char*, const char*);
+CActor* Make__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q36Bosses12CNormalYabu118CYabuShadowWraith2FPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801BE3DC(const char*, const char*, const char*);
-CActor* fn_8024EFFC(const char*, const char*, const char*);
+CActor* Make__Q36Bosses12CNormalYabu118CYabuSmallFireballFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__14CCentralIslandFPCcPCcPCc(const char*, const char*, const char*);
 CActor* CTracker____ct(const char*, const char*, const char*);
-CActor* fn_8024F044(const char*, const char*, const char*);
-CActor* fn_801CC97C(const char*, const char*, const char*);
+CActor* Make__7CCloudsFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__15CSimpleCreatureFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__9CBlastBugFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__14CBoulderDasherFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801D0048(const char*, const char*, const char*);
+CActor* Make__13CFlemblossom1FPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__13CFlemblossom2FPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801D2AC0(const char*, const char*, const char*);
+CActor* Make__6CFlinkFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__8CFlopperFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801D2A70(const char*, const char*, const char*);
-CActor* fn_801D4468(const char*, const char*, const char*);
+CActor* Make__8CFlymbeeFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__9CGooBeastFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__11CHobbleTrodFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801D5CC8(const char*, const char*, const char*);
+CActor* Make__5CHulkFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__6CKrunkFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801D469C(const char*, const char*, const char*);
-CActor* fn_801D7008(const char*, const char*, const char*);
-CActor* fn_801D733C(const char*, const char*, const char*);
+CActor* Make__13CMiniGooBeastFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__7CModdaxFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__8CPodlingFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__7CPuggleFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801D9DAC(const char*, const char*, const char*);
-CActor* fn_801DBC58(const char*, const char*, const char*);
+CActor* Make__4CRexFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__12CShadowCreepFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__13CShadowMinionFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__13CShadowWraithFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__6CSharkFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__6CSliphFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__8CSnickerFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801E0E24(const char*, const char*, const char*);
+CActor* Make__8CSnuffleFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__7CTikTokFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__8CWhisperFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__10CYabuGuardFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801E4CEC(const char*, const char*, const char*);
+CActor* Make__10CGeneratorFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__9CHudProxyFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__10CLightningFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801E524C(const char*, const char*, const char*);
-CActor* fn_8024F08C(const char*, const char*, const char*);
-CActor* fn_8019C7C4(const char*, const char*, const char*);
-CActor* fn_8019C79C(const char*, const char*, const char*);
-CActor* fn_8019FFD4(const char*, const char*, const char*);
-CActor* fn_8019FFAC(const char*, const char*, const char*);
+CActor* Make__18CPlayerLineMonitorFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__7CMeteorFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__Q38MiniGame20CFallAwayGameReferee17CFallAwayPlatformFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__Q28MiniGame20CFallAwayGameRefereeFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__Q28MiniGame11CRingPickupFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__Q28MiniGame17CRingsGameRefereeFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_8019C80C(const char*, const char*, const char*);
-CActor* fn_8024F0D4(const char*, const char*, const char*);
-CActor* fn_8024F11C(const char*, const char*, const char*);
-CActor* fn_8019319C(const char*, const char*, const char*);
-CActor* Make__Q36Bosses12CNormalYabu118CYabuSmallFireballFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801E5838(const char*, const char*, const char*);
+CActor* Make__12COuterIslandFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__7CPlanetFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__13CPlayerObjectFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__12CPlayerProxyFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__23CPlayerProximityMonitorFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__12CScreenSlashFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_80164074(const char*, const char*, const char*);
-CActor* fn_801AA9A8(const char*, const char*, const char*);
-CActor* fn_801AAA58(const char*, const char*, const char*);
-CActor* fn_801AB1A0(const char*, const char*, const char*);
+CActor* Make__12CShardPickupFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__15CSkyColorSphereFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__10CStarFieldFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__4CSunFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801E5B70(const char*, const char*, const char*);
 CActor* Make__13CTextIteratorFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801E64FC(const char*, const char*, const char*);
+CActor* Make__8CTrackerFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__12CAccentLightFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__9CWindShipFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__6CWingsFPCcPCcPCc(const char*, const char*, const char*);
@@ -1271,146 +1271,146 @@ void fn_80156E2C() { fn_80155D18(1, 65535); }
 void fn_80156E58() { fn_80155D18(0, 65535); }
 
 // The actor types that the game can create by name.
-CActor* Make__22CAstaniTranslatingTextPCc(const char*, const char*, const char*);
-CActor* fn_8024EFB4(const char*, const char*, const char*);
-CActor* fn_801E4220(const char*, const char*, const char*);
+CActor* Make__22CAstaniTranslatingTextFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__13CAsteroidBeltFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__11CAttachmentFPCcPCcPCc(const char*, const char*, const char*);
 CActor* CPlayerProxy____ct(const char*, const char*, const char*);
 CActor* Make__Q26Bosses12CMonsterYabuFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q26Bosses6CMummyFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801AE968(const char*, const char*, const char*);
+CActor* Make__Q26Bosses10CMummyBallFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q26Bosses12CNormalYabu1FPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q26Bosses12CNormalYabu2FPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q26Bosses6CSumo1FPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q26Bosses6CSumo2FPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q36Bosses12CNormalYabu216CYabuBigFireballFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801BCE1C(const char*, const char*, const char*);
+CActor* Make__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q36Bosses12CNormalYabu118CYabuShadowWraith2FPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801BE3DC(const char*, const char*, const char*);
-CActor* fn_8024EFFC(const char*, const char*, const char*);
+CActor* Make__Q36Bosses12CNormalYabu118CYabuSmallFireballFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__14CCentralIslandFPCcPCcPCc(const char*, const char*, const char*);
 CActor* CTracker____ct(const char*, const char*, const char*);
-CActor* fn_8024F044(const char*, const char*, const char*);
-CActor* fn_801CC97C(const char*, const char*, const char*);
+CActor* Make__7CCloudsFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__15CSimpleCreatureFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__9CBlastBugFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__14CBoulderDasherFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801D0048(const char*, const char*, const char*);
+CActor* Make__13CFlemblossom1FPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__13CFlemblossom2FPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801D2AC0(const char*, const char*, const char*);
+CActor* Make__6CFlinkFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__8CFlopperFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801D2A70(const char*, const char*, const char*);
-CActor* fn_801D4468(const char*, const char*, const char*);
+CActor* Make__8CFlymbeeFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__9CGooBeastFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__11CHobbleTrodFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801D5CC8(const char*, const char*, const char*);
+CActor* Make__5CHulkFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__6CKrunkFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801D469C(const char*, const char*, const char*);
-CActor* fn_801D7008(const char*, const char*, const char*);
-CActor* fn_801D733C(const char*, const char*, const char*);
+CActor* Make__13CMiniGooBeastFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__7CModdaxFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__8CPodlingFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__7CPuggleFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801D9DAC(const char*, const char*, const char*);
-CActor* fn_801DBC58(const char*, const char*, const char*);
+CActor* Make__4CRexFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__12CShadowCreepFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__13CShadowMinionFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__13CShadowWraithFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__6CSharkFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__6CSliphFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__8CSnickerFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801E0E24(const char*, const char*, const char*);
+CActor* Make__8CSnuffleFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__7CTikTokFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__8CWhisperFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__10CYabuGuardFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801E4CEC(const char*, const char*, const char*);
+CActor* Make__10CGeneratorFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__9CHudProxyFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__10CLightningFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801E524C(const char*, const char*, const char*);
-CActor* fn_8024F08C(const char*, const char*, const char*);
-CActor* fn_8019C7C4(const char*, const char*, const char*);
-CActor* fn_8019C79C(const char*, const char*, const char*);
-CActor* fn_8019FFD4(const char*, const char*, const char*);
-CActor* fn_8019FFAC(const char*, const char*, const char*);
+CActor* Make__18CPlayerLineMonitorFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__7CMeteorFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__Q38MiniGame20CFallAwayGameReferee17CFallAwayPlatformFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__Q28MiniGame20CFallAwayGameRefereeFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__Q28MiniGame11CRingPickupFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__Q28MiniGame17CRingsGameRefereeFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_8019C80C(const char*, const char*, const char*);
-CActor* fn_8024F0D4(const char*, const char*, const char*);
-CActor* fn_8024F11C(const char*, const char*, const char*);
-CActor* fn_8019319C(const char*, const char*, const char*);
-CActor* Make__Q36Bosses12CNormalYabu118CYabuSmallFireballFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801E5838(const char*, const char*, const char*);
+CActor* Make__12COuterIslandFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__7CPlanetFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__13CPlayerObjectFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__12CPlayerProxyFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__23CPlayerProximityMonitorFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__12CScreenSlashFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_80164074(const char*, const char*, const char*);
-CActor* fn_801AA9A8(const char*, const char*, const char*);
-CActor* fn_801AAA58(const char*, const char*, const char*);
-CActor* fn_801AB1A0(const char*, const char*, const char*);
+CActor* Make__12CShardPickupFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__15CSkyColorSphereFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__10CStarFieldFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__4CSunFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801E5B70(const char*, const char*, const char*);
 CActor* Make__13CTextIteratorFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801E64FC(const char*, const char*, const char*);
+CActor* Make__8CTrackerFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__12CAccentLightFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__9CWindShipFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__6CWingsFPCcPCcPCc(const char*, const char*, const char*);
 extern const CreationInfo lbl_802734BC[] = {
-    {"Astani text", Make__22CAstaniTranslatingTextPCc},
-    {"AsteroidBelt", fn_8024EFB4},
-    {"Attachment", fn_801E4220},
+    {"Astani text", Make__22CAstaniTranslatingTextFPCcPCcPCc},
+    {"AsteroidBelt", Make__13CAsteroidBeltFPCcPCcPCc},
+    {"Attachment", Make__11CAttachmentFPCcPCcPCc},
     {"AutoAdmin", CPlayerProxy____ct},
     {"Bosses: MonsterYabu", Make__Q26Bosses12CMonsterYabuFPCcPCcPCc},
     {"Bosses: Mummy", Make__Q26Bosses6CMummyFPCcPCcPCc},
-    {"Bosses: MummyBall", fn_801AE968},
+    {"Bosses: MummyBall", Make__Q26Bosses10CMummyBallFPCcPCcPCc},
     {"Bosses: NormalYabu1", Make__Q26Bosses12CNormalYabu1FPCcPCcPCc},
     {"Bosses: NormalYabu2", Make__Q26Bosses12CNormalYabu2FPCcPCcPCc},
     {"Bosses: Sumo1", Make__Q26Bosses6CSumo1FPCcPCcPCc},
     {"Bosses: Sumo2", Make__Q26Bosses6CSumo2FPCcPCcPCc},
     {"Bosses: YabuBigFireball", Make__Q36Bosses12CNormalYabu216CYabuBigFireballFPCcPCcPCc},
-    {"Bosses: YabuShadowWraith", fn_801BCE1C},
+    {"Bosses: YabuShadowWraith", Make__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFPCcPCcPCc},
     {"Bosses: YabuShadowWraith2", Make__Q36Bosses12CNormalYabu118CYabuShadowWraith2FPCcPCcPCc},
-    {"Bosses: YabuSmallFireball", fn_801BE3DC},
-    {"CentralIsland", fn_8024EFFC},
+    {"Bosses: YabuSmallFireball", Make__Q36Bosses12CNormalYabu118CYabuSmallFireballFPCcPCcPCc},
+    {"CentralIsland", Make__14CCentralIslandFPCcPCcPCc},
     {"CinemaDarby", CTracker____ct},
-    {"Clouds", fn_8024F044},
-    {"Creature", fn_801CC97C},
+    {"Clouds", Make__7CCloudsFPCcPCcPCc},
+    {"Creature", Make__15CSimpleCreatureFPCcPCcPCc},
     {"Creature: BlastBug", Make__9CBlastBugFPCcPCcPCc},
     {"Creature: BoulderDasher", Make__14CBoulderDasherFPCcPCcPCc},
-    {"Creature: Flemblossom1", fn_801D0048},
+    {"Creature: Flemblossom1", Make__13CFlemblossom1FPCcPCcPCc},
     {"Creature: Flemblossom2", Make__13CFlemblossom2FPCcPCcPCc},
-    {"Creature: Flink", fn_801D2AC0},
+    {"Creature: Flink", Make__6CFlinkFPCcPCcPCc},
     {"Creature: Flopper", Make__8CFlopperFPCcPCcPCc},
-    {"Creature: Flymbee", fn_801D2A70},
-    {"Creature: GooBeast", fn_801D4468},
+    {"Creature: Flymbee", Make__8CFlymbeeFPCcPCcPCc},
+    {"Creature: GooBeast", Make__9CGooBeastFPCcPCcPCc},
     {"Creature: HobbleTrod", Make__11CHobbleTrodFPCcPCcPCc},
-    {"Creature: Hulk", fn_801D5CC8},
+    {"Creature: Hulk", Make__5CHulkFPCcPCcPCc},
     {"Creature: Krunk", Make__6CKrunkFPCcPCcPCc},
-    {"Creature: MiniGooBeast", fn_801D469C},
-    {"Creature: Moddax", fn_801D7008},
-    {"Creature: Podling", fn_801D733C},
+    {"Creature: MiniGooBeast", Make__13CMiniGooBeastFPCcPCcPCc},
+    {"Creature: Moddax", Make__7CModdaxFPCcPCcPCc},
+    {"Creature: Podling", Make__8CPodlingFPCcPCcPCc},
     {"Creature: Puggle", Make__7CPuggleFPCcPCcPCc},
-    {"Creature: Rex", fn_801D9DAC},
-    {"Creature: ShadowCreep", fn_801DBC58},
+    {"Creature: Rex", Make__4CRexFPCcPCcPCc},
+    {"Creature: ShadowCreep", Make__12CShadowCreepFPCcPCcPCc},
     {"Creature: ShadowMinion", Make__13CShadowMinionFPCcPCcPCc},
     {"Creature: ShadowWraith", Make__13CShadowWraithFPCcPCcPCc},
     {"Creature: Shark", Make__6CSharkFPCcPCcPCc},
     {"Creature: Sliph", Make__6CSliphFPCcPCcPCc},
     {"Creature: Snicker", Make__8CSnickerFPCcPCcPCc},
-    {"Creature: Snuffle", fn_801E0E24},
+    {"Creature: Snuffle", Make__8CSnuffleFPCcPCcPCc},
     {"Creature: TikTok", Make__7CTikTokFPCcPCcPCc},
     {"Creature: Whisper", Make__8CWhisperFPCcPCcPCc},
     {"Creature: YabuGuard", Make__10CYabuGuardFPCcPCcPCc},
-    {"Generator", fn_801E4CEC},
+    {"Generator", Make__10CGeneratorFPCcPCcPCc},
     {"Hud proxy", Make__9CHudProxyFPCcPCcPCc},
     {"Lightning", Make__10CLightningFPCcPCcPCc},
-    {"LineMonitor", fn_801E524C},
-    {"Meteor", fn_8024F08C},
-    {"MiniGame: FallAwayPlatform", fn_8019C7C4},
-    {"MiniGame: FallAwayReferee", fn_8019C79C},
-    {"MiniGame: RingPickup", fn_8019FFD4},
-    {"MiniGame: RingsReferee", fn_8019FFAC},
+    {"LineMonitor", Make__18CPlayerLineMonitorFPCcPCcPCc},
+    {"Meteor", Make__7CMeteorFPCcPCcPCc},
+    {"MiniGame: FallAwayPlatform", Make__Q38MiniGame20CFallAwayGameReferee17CFallAwayPlatformFPCcPCcPCc},
+    {"MiniGame: FallAwayReferee", Make__Q28MiniGame20CFallAwayGameRefereeFPCcPCcPCc},
+    {"MiniGame: RingPickup", Make__Q28MiniGame11CRingPickupFPCcPCcPCc},
+    {"MiniGame: RingsReferee", Make__Q28MiniGame17CRingsGameRefereeFPCcPCcPCc},
     {"MiniGame: TriggeredPlatform", fn_8019C80C},
-    {"OuterIsland", fn_8024F0D4},
-    {"Planet", fn_8024F11C},
-    {"PLAYER", fn_8019319C},
-    {"PlayerProxy", Make__Q36Bosses12CNormalYabu118CYabuSmallFireballFPCcPCcPCc},
-    {"ProximityMonitor", fn_801E5838},
+    {"OuterIsland", Make__12COuterIslandFPCcPCcPCc},
+    {"Planet", Make__7CPlanetFPCcPCcPCc},
+    {"PLAYER", Make__13CPlayerObjectFPCcPCcPCc},
+    {"PlayerProxy", Make__12CPlayerProxyFPCcPCcPCc},
+    {"ProximityMonitor", Make__23CPlayerProximityMonitorFPCcPCcPCc},
     {"Screen slash", Make__12CScreenSlashFPCcPCcPCc},
-    {"ShardPickup", fn_80164074},
-    {"SkyColorSphere", fn_801AA9A8},
-    {"StarField", fn_801AAA58},
-    {"Sun", fn_801AB1A0},
+    {"ShardPickup", Make__12CShardPickupFPCcPCcPCc},
+    {"SkyColorSphere", Make__15CSkyColorSphereFPCcPCcPCc},
+    {"StarField", Make__10CStarFieldFPCcPCcPCc},
+    {"Sun", Make__4CSunFPCcPCcPCc},
     {"Synchronized", fn_801E5B70},
     {"Text Iterator", Make__13CTextIteratorFPCcPCcPCc},
-    {"Tracker", fn_801E64FC},
+    {"Tracker", Make__8CTrackerFPCcPCcPCc},
     {"Vexx Camera Accent Light", Make__12CAccentLightFPCcPCcPCc},
     {"WindShip", Make__9CWindShipFPCcPCcPCc},
     {"Wings", Make__6CWingsFPCcPCcPCc},

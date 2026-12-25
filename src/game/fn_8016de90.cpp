@@ -12,7 +12,7 @@ void BuildAngles__15CSchizoRotationFRC10quaternion(void*, const void*);
 void SetRotations__6CActorFRC7radian3(void*, const void*);
 
 static inline void BA_(void* o, const void* q) { BuildAngles__15CSchizoRotationFRC10quaternion(o, q); }
-void fn_8016DE90(char* self) {
+void GlideSetup__13CPlayerObjectFR6CActor(char* self) {
     char* phys = *(char**)(self + 276);
     *(float*)(self + 2084) = lbl_8027A170;
     

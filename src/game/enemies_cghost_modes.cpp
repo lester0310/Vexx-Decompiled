@@ -22,17 +22,17 @@ const char* ModeHierarchy__6CGhostCFv() {
 }
 
 // 0x801E2634 (52 bytes)
-void fn_801E2634(Creature* self) {
+void EnterFadeAway__6CGhostFR6CActor(Creature* self) {
     self->V212();
 }
 
 // 0x801E2668 (52 bytes)
-void fn_801E2668(Creature* self) {
+void AdvanceFadeAway__6CGhostFR6CActorf(Creature* self) {
     self->V213();
 }
 
 // 0x801E269C (52 bytes)
-void fn_801E269C(Creature* self) {
+void ExitFadeAway__6CGhostFR6CActor(Creature* self) {
     self->V214();
 }
 
@@ -225,17 +225,17 @@ const char* ModeHierarchy__8CSnickerCFv() {
 }
 
 // 0x801E2F0C (32 bytes)
-void fn_801E2F0C(Creature* self) {
+void EnterSwoopAttack__8CSnickerFR6CActor(Creature* self) {
     EnterSwoopAttackMode__8CSnickerFv(self);
 }
 
 // 0x801E2F2C (32 bytes)
-void fn_801E2F2C(Creature* self) {
+void AdvanceSwoopAttack__8CSnickerFR6CActorf(Creature* self) {
     AdvanceSwoopAttackMode__8CSnickerFf(self);
 }
 
 // 0x801E2F4C (32 bytes)
-void fn_801E2F4C(Creature* self) {
+void ExitSwoopAttack__8CSnickerFR6CActor(Creature* self) {
     ExitSwoopAttackMode__8CSnickerFv(self);
 }
 

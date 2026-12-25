@@ -95,26 +95,26 @@ void EnterApproachMode__13CShadowMinionFv(Creature* self) {
 }
 
 // 0x801DD070 (4 bytes)
-void fn_801DD070() {
+void EnterIdleLookMode__13CShadowMinionFv() {
 }
 
 // 0x801DD074 (68 bytes)
-void fn_801DD074(Creature* self) {
+void AdvanceIdleLookMode__13CShadowMinionFf(Creature* self) {
     if (self->animationDone)
         self->V101();
 }
 
 // 0x801DD0B8 (4 bytes)
-void fn_801DD0B8() {
+void ExitIdleLookMode__13CShadowMinionFv() {
 }
 
 // 0x801DD0BC (32 bytes)
-void fn_801DD0BC(Creature* self) {
+void EnterSwingLowMode__13CShadowMinionFv(Creature* self) {
     EnableWeaponPlayerCollision__13CShadowMinionFv(self);
 }
 
 // 0x801DD0DC (172 bytes)
-void fn_801DD0DC(Creature* self) {
+void AdvanceSwingLowMode__13CShadowMinionFf(Creature* self) {
     ResetTargets__10CGeneralAiFv(self);
     if (self->animationDone) {
         if (Player(self)->InvulnerableTime() > 0.0f)
@@ -125,17 +125,17 @@ void fn_801DD0DC(Creature* self) {
 }
 
 // 0x801DD188 (32 bytes)
-void fn_801DD188(Creature* self) {
+void ExitSwingLowMode__13CShadowMinionFv(Creature* self) {
     DisableWeaponPlayerCollision__13CShadowMinionFv(self);
 }
 
 // 0x801DD1A8 (32 bytes)
-void fn_801DD1A8(Creature* self) {
+void EnterSwingHighMode__13CShadowMinionFv(Creature* self) {
     EnableWeaponPlayerCollision__13CShadowMinionFv(self);
 }
 
 // 0x801DD1C8 (172 bytes)
-void fn_801DD1C8(Creature* self) {
+void AdvanceSwingHighMode__13CShadowMinionFf(Creature* self) {
     ResetTargets__10CGeneralAiFv(self);
     if (self->animationDone) {
         if (Player(self)->InvulnerableTime() > 0.0f)
@@ -146,17 +146,17 @@ void fn_801DD1C8(Creature* self) {
 }
 
 // 0x801DD274 (32 bytes)
-void fn_801DD274(Creature* self) {
+void ExitSwingHighMode__13CShadowMinionFv(Creature* self) {
     DisableWeaponPlayerCollision__13CShadowMinionFv(self);
 }
 
 // 0x801DD294 (32 bytes)
-void fn_801DD294(Creature* self) {
+void EnterThrowMode__13CShadowMinionFv(Creature* self) {
     EnableWeaponPlayerCollision__13CShadowMinionFv(self);
 }
 
 // 0x801DD2B4 (192 bytes)
-void fn_801DD2B4(Creature* self) {
+void AdvanceThrowMode__13CShadowMinionFf(Creature* self) {
     SetTargets__10CGeneralAiFP6CActor(self, Player(self));
     if (self->animationDone) {
         if (Player(self)->InvulnerableTime() > 0.0f)
@@ -167,7 +167,7 @@ void fn_801DD2B4(Creature* self) {
 }
 
 // 0x801DD374 (4 bytes)
-void fn_801DD374() {
+void ExitThrowMode__13CShadowMinionFv() {
 }
 
 // 0x801DD378 (96 bytes)

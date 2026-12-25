@@ -7,7 +7,7 @@ struct Vector3 {
     float x, y, z;
 };
 
-void fn_801936F4(void* actor) {
+void LinkEventModeSetup__13CPlayerObjectFR6CActor(void* actor) {
     char* p = (char*)actor;
     if (*(void**)(p + 0x114) == 0)
         AddPhysics__6CActorFv(actor);

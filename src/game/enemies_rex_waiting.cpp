@@ -56,77 +56,77 @@ const char* ModeHierarchy__12CShadowCreepCFv() {
 }
 
 // 0x801DBA48 (32 bytes)
-void fn_801DBA48(Rex* self) {
-    fn_801DBF2C(self);
+void EnterSink__12CShadowCreepFR6CActor(Rex* self) {
+    EnterSinkMode__12CShadowCreepFv(self);
 }
 
 // 0x801DBA68 (32 bytes)
-void fn_801DBA68(Rex* self) {
-    fn_801DBF74(self);
+void AdvanceSink__12CShadowCreepFR6CActorf(Rex* self) {
+    AdvanceSinkMode__12CShadowCreepFf(self);
 }
 
 // 0x801DBA88 (32 bytes)
-void fn_801DBA88() {
-    fn_801DBFBC();
+void ExitSink__12CShadowCreepFR6CActor() {
+    ExitSinkMode__12CShadowCreepFv();
 }
 
 // 0x801DBAA8 (32 bytes)
-void fn_801DBAA8() {
-    fn_801DBFC0();
+void EnterIdleSink__12CShadowCreepFR6CActor() {
+    EnterIdleSinkMode__12CShadowCreepFv();
 }
 
 // 0x801DBAC8 (32 bytes)
-void fn_801DBAC8(Rex* self) {
-    AdvanceHideMode__12CShadowCreepFf(self);
+void AdvanceIdleSink__12CShadowCreepFR6CActorf(Rex* self) {
+    AdvanceIdleSinkMode__12CShadowCreepFf(self);
 }
 
 // 0x801DBAE8 (32 bytes)
-void fn_801DBAE8() {
-    fn_801DC070();
+void ExitIdleSink__12CShadowCreepFR6CActor() {
+    ExitIdleSinkMode__12CShadowCreepFv();
 }
 
 // 0x801DBB08 (32 bytes)
-void fn_801DBB08(Rex* self) {
-    fn_801DC074(self);
+void EnterHide__12CShadowCreepFR6CActor(Rex* self) {
+    EnterHideMode__12CShadowCreepFv(self);
 }
 
 // 0x801DBB28 (32 bytes)
-void fn_801DBB28(Rex* self) {
-    fn_801DAFBC(self);
+void AdvanceHide__12CShadowCreepFR6CActorf(Rex* self) {
+    AdvanceHideMode__12CShadowCreepFf(self);
 }
 
 // 0x801DBB48 (32 bytes)
-void fn_801DBB48(Rex* self) {
-    fn_801DC0B0(self);
+void ExitHide__12CShadowCreepFR6CActor(Rex* self) {
+    ExitHideMode__12CShadowCreepFv(self);
 }
 
 // 0x801DBB68 (32 bytes)
-void fn_801DBB68() {
-    fn_801DC320();
+void EnterRise1__12CShadowCreepFR6CActor() {
+    EnterRise1Mode__12CShadowCreepFv();
 }
 
 // 0x801DBB88 (32 bytes)
-void fn_801DBB88(Rex* self) {
-    fn_801DC324(self);
+void AdvanceRise1__12CShadowCreepFR6CActorf(Rex* self) {
+    AdvanceRise1Mode__12CShadowCreepFf(self);
 }
 
 // 0x801DBBA8 (32 bytes)
-void fn_801DBBA8() {
-    fn_801DC404();
+void ExitRise1__12CShadowCreepFR6CActor() {
+    ExitRise1Mode__12CShadowCreepFv();
 }
 
 // 0x801DBBC8 (32 bytes)
-void fn_801DBBC8() {
-    fn_801DC408();
+void EnterRise2__12CShadowCreepFR6CActor() {
+    EnterRise2Mode__12CShadowCreepFv();
 }
 
 // 0x801DBBE8 (32 bytes)
-void fn_801DBBE8(Rex* self) {
-    fn_801DC40C(self);
+void AdvanceRise2__12CShadowCreepFR6CActorf(Rex* self) {
+    AdvanceRise2Mode__12CShadowCreepFf(self);
 }
 
 // 0x801DBC08 (32 bytes)
-void fn_801DBC08() {
-    fn_801DC454();
+void ExitRise2__12CShadowCreepFR6CActor() {
+    ExitRise2Mode__12CShadowCreepFv();
 }
 }

@@ -11,7 +11,7 @@ int ModeAfterSkidComplete__13CPlayerObjectFv(void*);
 void Fall__13CPlayerObjectFi(void*, int);
 }
 
-extern "C" void CrouchedIdleAdvance__13CPlayerObjectFR6CActorf(char* self)
+extern "C" void SkidAdvance__13CPlayerObjectFR6CActorf(char* self)
 {
     char stack_pad[5];
     (void)stack_pad;

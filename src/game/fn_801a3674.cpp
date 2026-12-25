@@ -1,4 +1,4 @@
-// Vexx (GJXP51) - fn_801A3674
+// Vexx (GJXP51) - Formula_BtL1CTtTtABtGE1CTt__Fv
 //
 // Matching notes:
 // - The zero constant is read into a local `z` and passed to the inline
@@ -25,7 +25,7 @@ static inline float GetT(float z) {
     return *(float*)(p + 0x108);
 }
 
-float fn_801A3674(void) {
+float Formula_BtL1CTtTtABtGE1CTt__Fv(void) {
     float z = lbl_8027F958;
     float t0 = GetT(z);
     float t1 = GetT(z);

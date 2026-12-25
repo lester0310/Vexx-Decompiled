@@ -37,7 +37,7 @@ extern "C" int ActorProximityAllowsActivation__13CPlayerObjectCFRC6CActor(const 
 }
 
 // Begin an attack and clear the tracked actor except in two player modes.
-extern "C" void fn_80197400(void* player, int attack)
+extern "C" void StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(void* player, int attack)
 {
     char* p = static_cast<char*>(player);
     *reinterpret_cast<int*>(p + 0x7BC) = attack;

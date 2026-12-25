@@ -17,7 +17,7 @@ static inline int GetMode(const char* self) {
     return pMode ? *pMode : 0;
 }
 
-void fn_80173F94(char* self) {
+void WallSneakPeekAdvance__13CPlayerObjectFR6CActorf(char* self) {
     Vec3 pos = *(const Vec3*)(self + 0x48);
     Vec3 back;
     pos.y += lbl_8031E3C4;

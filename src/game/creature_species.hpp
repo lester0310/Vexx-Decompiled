@@ -54,12 +54,12 @@ public:
     int fn_801E0F68();                         // slot 132, PS2: DoAttack
     void fn_801E0944(float time);              // slot 2, PS2: Update
     void fn_801E0A08();                        // PS2: ApplySuckBlowForce
-    void fn_801E0FC4();                        // PS2: EnterSuckMode
-    void fn_801E0FD4(float time);              // PS2: AdvanceSuckMode
-    void fn_801E1048();                        // PS2: ExitSuckMode
-    void fn_801E104C();                        // PS2: EnterBlowMode
-    void fn_801E1058(float time);              // PS2: AdvanceBlowMode
-    void fn_801E10CC();                        // PS2: ExitBlowMode
+    void EnterSuckMode();
+    void AdvanceSuckMode(float time);
+    void ExitSuckMode();
+    void EnterBlowMode();
+    void AdvanceBlowMode(float time);
+    void ExitBlowMode();
 
     float m_blowTime;     // 1400: property "sbtm"
     float m_radius;       // 1404: property "sbrd"
@@ -181,9 +181,9 @@ public:
     virtual void AdvanceAttackMode(float time);
 
     void EnterDiveMode();
-    void fn_801D0D08(float time);  // PS2: AdvanceDiveMode
-    void fn_801D0F24();            // PS2: ExitDiveMode
-    void fn_801D1068(float time);  // PS2: AdvanceBumpMode
+    void AdvanceDiveMode(float time);
+    void ExitDiveMode();
+    void AdvanceJumpMode(float time);
 
     vector3 m_lastVelocity;  // 1400
     vector3 m_velocity;      // 1412

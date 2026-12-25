@@ -4,7 +4,7 @@ extern const float lbl_802A7A3C;
 extern const float lbl_8027CDD0;
 void SetStepping__13CPlayerObjectFiff(void*, int, float, float);
 
-void fn_80195D10(char* self) {
+void InhibitorShakeExit__13CPlayerObjectFR6CActor(char* self) {
     *(float*)(self + 0x59c) = lbl_8027CDD0;
     SetStepping__13CPlayerObjectFiff(self, 0, lbl_802A7A3C, lbl_802A7A3C);
 }

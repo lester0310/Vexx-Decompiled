@@ -1,6 +1,6 @@
 // Vexx (GJXP51)
 extern "C" {
-void fn_801961A4(char* self) {
+void LoseStonePowerupAdvance__13CPlayerObjectFR6CActorf(char* self) {
     if (*(unsigned char*)(self + 0x6c) != 0) {
         int arg = 1;
         if (*(unsigned char*)(self + 0x69) & 0x20) {

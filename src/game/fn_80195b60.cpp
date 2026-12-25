@@ -1,7 +1,7 @@
 extern "C" {
 void AddPhysics__6CActorFv(void*);
 
-void fn_80195B60(void* actor)
+void CancelJumpSetup__13CPlayerObjectFR6CActor(void* actor)
 {
     char* p = static_cast<char*>(actor);
     if (*reinterpret_cast<void**>(p + 0x114) == 0)

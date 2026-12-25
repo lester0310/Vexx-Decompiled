@@ -1,7 +1,7 @@
 extern "C" {
 int IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(void*, int);
 
-void fn_80194268(void* actor) {
+void Punch3AltChargeAdvance__13CPlayerObjectFR6CActorf(void* actor) {
     char* self = (char*)actor;
     void* ptr = self + 0x530;
     if (!IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(ptr, 1)) {

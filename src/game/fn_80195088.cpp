@@ -1,11 +1,11 @@
-// Vexx (GJXP51) - Span Area 1: fn_80195088
+// Vexx (GJXP51) - Span Area 1: NudgedWaterExit__13CPlayerObjectFR6CActor
 // Address: 0x80195088 - 0x8019508C (size 0x4)
-// Symbol: fn_80195088 (fn_80195088)
+// Symbol: NudgedWaterExit__13CPlayerObjectFR6CActor (NudgedWaterExit__13CPlayerObjectFR6CActor)
 
 
 
 extern "C" {
-void fn_80195088() {
+void NudgedWaterExit__13CPlayerObjectFR6CActor() {
     // Empty retail leaf confirmed by byte comparison.
 }
 }

@@ -13,16 +13,16 @@ struct Vector3 {
 
 extern "C" {
 float x_sqrt__Ff(float);
-void fn_80197400(void* self, int arg);
+void StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(void* self, int arg);
 void AddPhysics__6CActorFv(void* self);
 extern float m_ZeroVector__6CActor[3];
 extern const float lbl_8027CD2C;
 extern const float lbl_8027CD30;
 
-void fn_80194424(char* self);
+void DashUppercutSetup__13CPlayerObjectFR6CActor(char* self);
 }
 
-void fn_80194424(char* self) {
+void DashUppercutSetup__13CPlayerObjectFR6CActor(char* self) {
     Vector3* src;
     if (*(void**)(self + 0x114) != 0) {
         src = (Vector3*)(*(char**)(self + 0x114) + 0x1C);
@@ -45,6 +45,6 @@ void fn_80194424(char* self) {
 
     char* phys = *(char**)(self + 0x114);
     *(float*)(phys + 0x20) = c;
-    fn_80197400(self, 4);
+    StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(self, 4);
     *(float*)(self + 0xD88) = lbl_8027CD30;
 }

@@ -2,7 +2,7 @@
 extern "C" {
 void AddPhysics__6CActorFv(void*);
 
-void fn_80194D3C(char* self) {
+void PulseJumpSetup__13CPlayerObjectFR6CActor(char* self) {
     if (*(void**)(self + 0x114) == 0) {
         AddPhysics__6CActorFv(self);
     }

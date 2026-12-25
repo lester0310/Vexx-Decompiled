@@ -3,18 +3,18 @@
 // Functions: 18 functions
 
 extern "C" {
-int fn_801C0BCC();
-int fn_801C0BD0();
-void fn_801C0C18(void*, const char*, const char*, const char*);
-void fn_801C1024(void*, int);
-void* fn_801C1074(const char*, const char*, const char*);
-void fn_801C10BC(void*, float);
-void fn_801C10C0(void*, void*);
-void fn_801C10E8(void*, void*);
-void fn_801C1148(void*, void*, void*);
-void fn_801C114C(void*);
-void fn_801C1150(void*, float);
-void fn_801C1154(void*, const void*, const void*, const void*, int, void*);
+int EnterMissingAmuletMode__Q26Bosses12CNormalYabu2Fv();
+int AdvanceMissingAmuletMode__Q26Bosses12CNormalYabu2Ff();
+void ExitMissingAmuletMode__Q26Bosses12CNormalYabu2Fv(void*, const char*, const char*, const char*);
+void EnterThrowBigFireballMode__Q26Bosses12CNormalYabu2Fv(void*, int);
+void* AdvanceThrowBigFireballMode__Q26Bosses12CNormalYabu2Ff(const char*, const char*, const char*);
+void ExitThrowBigFireballMode__Q26Bosses12CNormalYabu2Fv(void*, float);
+void EnterSummonColumnMode__Q26Bosses12CNormalYabu2Fv(void*, void*);
+void AdvanceSummonColumnMode__Q26Bosses12CNormalYabu2Ff(void*, void*);
+void ExitSummonColumnMode__Q26Bosses12CNormalYabu2Fv(void*, void*, void*);
+void EnterDeathReactionMode__Q26Bosses12CNormalYabu2Fv(void*);
+void AdvanceDeathReactionMode__Q26Bosses12CNormalYabu2Ff(void*, float);
+void ExitDeathReactionMode__Q26Bosses12CNormalYabu2Fv(void*, const void*, const void*, const void*, int, void*);
 
 void* __nw__FUi(unsigned int size);
 void fn_801BC018(void*, void*, void*, void*);
@@ -40,26 +40,26 @@ extern char lbl_80281FC4[];
 
 // Accessor wrappers: the retail slice forwards the untouched argument
 // registers to the shared implementations that follow this unit.
-void fn_801C07A8() { fn_801C0BCC(); }
-void fn_801C07C8() { fn_801C0BD0(); }
-void fn_801C07E8(void* self, const char* a, const char* b, const char* c) {
-    fn_801C0C18(self, a, b, c);
+void EnterMissingAmulet__Q26Bosses12CNormalYabu2FR6CActor() { EnterMissingAmuletMode__Q26Bosses12CNormalYabu2Fv(); }
+void AdvanceMissingAmulet__Q26Bosses12CNormalYabu2FR6CActorf() { AdvanceMissingAmuletMode__Q26Bosses12CNormalYabu2Ff(); }
+void ExitMissingAmulet__Q26Bosses12CNormalYabu2FR6CActor(void* self, const char* a, const char* b, const char* c) {
+    ExitMissingAmuletMode__Q26Bosses12CNormalYabu2Fv(self, a, b, c);
 }
-void fn_801C0808(void* self, int flags) { fn_801C1024(self, flags); }
-void* fn_801C0828(const char* a, const char* b, const char* c) {
-    return fn_801C1074(a, b, c);
+void EnterThrowBigFireball__Q26Bosses12CNormalYabu2FR6CActor(void* self, int flags) { EnterThrowBigFireballMode__Q26Bosses12CNormalYabu2Fv(self, flags); }
+void* AdvanceThrowBigFireball__Q26Bosses12CNormalYabu2FR6CActorf(const char* a, const char* b, const char* c) {
+    return AdvanceThrowBigFireballMode__Q26Bosses12CNormalYabu2Ff(a, b, c);
 }
-void fn_801C0848(void* self, float dt) { fn_801C10BC(self, dt); }
-void fn_801C0868(void* self, void* parser) { fn_801C10C0(self, parser); }
-void fn_801C0888(void* self, void* geometry) { fn_801C10E8(self, geometry); }
-void fn_801C08A8(void* self, void* actor, void* collision) {
-    fn_801C1148(self, actor, collision);
+void ExitThrowBigFireball__Q26Bosses12CNormalYabu2FR6CActor(void* self, float dt) { ExitThrowBigFireballMode__Q26Bosses12CNormalYabu2Fv(self, dt); }
+void EnterSummonColumn__Q26Bosses12CNormalYabu2FR6CActor(void* self, void* parser) { EnterSummonColumnMode__Q26Bosses12CNormalYabu2Fv(self, parser); }
+void AdvanceSummonColumn__Q26Bosses12CNormalYabu2FR6CActorf(void* self, void* geometry) { AdvanceSummonColumnMode__Q26Bosses12CNormalYabu2Ff(self, geometry); }
+void ExitSummonColumn__Q26Bosses12CNormalYabu2FR6CActor(void* self, void* actor, void* collision) {
+    ExitSummonColumnMode__Q26Bosses12CNormalYabu2Fv(self, actor, collision);
 }
-void fn_801C08C8(void* self) { fn_801C114C(self); }
-void fn_801C08E8(void* self, float t) { fn_801C1150(self, t); }
-void fn_801C0908(void* self, const void* m1, const void* m2, const void* v,
+void EnterDeathReaction__Q26Bosses12CNormalYabu2FR6CActor(void* self) { EnterDeathReactionMode__Q26Bosses12CNormalYabu2Fv(self); }
+void AdvanceDeathReaction__Q26Bosses12CNormalYabu2FR6CActorf(void* self, float t) { AdvanceDeathReactionMode__Q26Bosses12CNormalYabu2Ff(self, t); }
+void ExitDeathReaction__Q26Bosses12CNormalYabu2FR6CActor(void* self, const void* m1, const void* m2, const void* v,
                  int i, void* p) {
-    fn_801C1154(self, m1, m2, v, i, p);
+    ExitDeathReactionMode__Q26Bosses12CNormalYabu2Fv(self, m1, m2, v, i, p);
 }
 
 // Destructor chain.

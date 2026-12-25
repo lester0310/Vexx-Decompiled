@@ -141,9 +141,9 @@ void GuardRoom__4CRexFf(Predator*, float);
 
 void fn_801D7314(int, int);
 CreatureTable* __ct__8CPodlingFPCcPCcPCc(CreatureTable*, int, int, int);
-void fn_801D76D4();
-void fn_801D76D8(Creature*);
-void fn_801D771C();
+void EnterStunRecoverMode__8CPodlingFv();
+void AdvanceStunRecoverMode__8CPodlingFf(Creature*);
+void ExitStunRecoverMode__8CPodlingFv();
 void EnterChargeMode__7CPuggleFv(Creature*);
 void AdvanceChargeMode__7CPuggleFf(Creature*);
 void AdvanceMissedMode__7CPuggleFf(Creature*);

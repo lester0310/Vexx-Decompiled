@@ -21,7 +21,7 @@ void GetClimbingHandPosition__12CPlayerClimbF26ePlayerCurrentlyMovingHand(Vec3* 
 float x_sqrt__Ff(float x);
 void LedgeShimmyCommonAdvance__13CPlayerObjectFR7vector3(void* self, const Vec3* vec);
 
-void fn_80188468(char* self) {
+void LedgeShimmyLeftAdvance__13CPlayerObjectFR6CActorf(char* self) {
     struct {
         Vec3 v8;  // 8(r1)
         int pad0;

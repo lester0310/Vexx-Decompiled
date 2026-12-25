@@ -75,16 +75,16 @@ void fn_801DF92C(int, int);
 void sym_CCreature_ExitRecoverMode();
 
 void fn_801E0A08(Blower*);
-void fn_801E0FC4(Blower*);
-void fn_801E0FD4(Blower*);
-void fn_801E1048(Blower*);
-void fn_801E104C(Blower*);
-void fn_801E1058(Blower*);
-void fn_801E10CC(Blower*);
+void EnterSuckMode__8CSnuffleFv(Blower*);
+void AdvanceSuckMode__8CSnuffleFf(Blower*);
+void ExitSuckMode__8CSnuffleFv(Blower*);
+void EnterBlowMode__8CSnuffleFv(Blower*);
+void AdvanceBlowMode__8CSnuffleFf(Blower*);
+void ExitBlowMode__8CSnuffleFv(Blower*);
 void fn_801E13B0(int, int);
-void fn_801E166C(Creature*);
-void fn_801E168C(Creature*);
-void fn_801E16D4(Creature*);
+void EnterIgniteMode__7CTikTokFv(Creature*);
+void AdvanceIgniteMode__7CTikTokFf(Creature*);
+void ExitIgniteMode__7CTikTokFv(Creature*);
 
 // The mode as a test in two steps: is there a mode, then which one.
 inline bool HasNoMode(const Creature* self) { return self->mode == 0; }

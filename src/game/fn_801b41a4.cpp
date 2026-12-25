@@ -6,7 +6,7 @@ struct Sub {
 extern "C" {
 void EndRound__Q26Bosses5CSumoFii(void*, int, void*);
 
-void fn_801B41A4(void* self) {
+void AdvanceLaughMode__Q26Bosses5CSumoFf(void* self) {
     if (*(unsigned char*)((char*)self + 0x6c) != 0) {
         void* vtbl = *(void**)((char*)self + 0x260);
         typedef void* (*VFunc1)(void*);

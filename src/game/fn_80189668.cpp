@@ -4,7 +4,7 @@ struct Vec3 {
 };
 // NONMATCHING: 72/74 instructions (+8 bytes)
 // BLOCKER: register-matrix
-// NOTES: fn_80189668 | 72/74 | 296/296 | store order: only diffs are `stw` order in the 12-byte `lbl_8031E440` copy (`+
+// NOTES: MonkeyBarForwardSetup__13CPlayerObjectFR6CActor | 72/74 | 296/296 | store order: only diffs are `stw` order in the 12-byte `lbl_8031E440` copy (`+
 
 extern "C" {
 extern Vec3 lbl_8031E440;
@@ -17,7 +17,7 @@ void AddPhysics__6CActorFv(void *self);
 void *Mesh__6CActorFv(void *self);
 int GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode(void *self, int value);
 
-void fn_80189668(char *self)
+void MonkeyBarForwardSetup__13CPlayerObjectFR6CActor(char *self)
 {
     *(Vec3 *)(self + 0x37E0) = lbl_8031E440;
 

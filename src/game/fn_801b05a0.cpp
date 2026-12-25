@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b05a0
 // Address: 0x801B05A0 - 0x801B0678 (size 0xD8)
-// Symbol: fn_801B05A0 (fn_801B05A0)
+// Symbol: AdvanceUnrollMode__Q26Bosses6CMummyFf (AdvanceUnrollMode__Q26Bosses6CMummyFf)
 
 struct vector3 {
     float x, y, z;
@@ -21,7 +21,7 @@ struct VtableEntry {
     void (*fn)(void*, int);
 };
 
-void fn_801B05A0(char* self) {
+void AdvanceUnrollMode__Q26Bosses6CMummyFf(char* self) {
     const float* threshold = &lbl_802815F8;
 
     char* vtable = *(char**)(*(char**)(self + 0x588) + 0x260);

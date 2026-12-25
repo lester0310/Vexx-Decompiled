@@ -13,7 +13,7 @@ void __dt__9CCreatureFv(CCreature* self);
 CFlemblossom1* __ct__13CFlemblossom1FPCcPCcPCc(CFlemblossom1* self, const char* name, const char* className, const char* geometryFileName);
 
 // 0x801D0048 (72 bytes): Make
-void fn_801D0048(const char* name, const char* className, const char* geometryFileName) {
+void Make__13CFlemblossom1FPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
     __ct__13CFlemblossom1FPCcPCcPCc(static_cast<CFlemblossom1*>(operator new(1400)), name, className, geometryFileName);
 }
 }

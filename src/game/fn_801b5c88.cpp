@@ -11,7 +11,7 @@ static inline void SetMassHelper(char* p, float mass) {
     SetMass__13CBasicPhysicsFf(*(void**)(p + 0x114), mass);
 }
 
-void fn_801B5C88(char* p) {
+void ExitThrowRockMode__Q26Bosses6CSumo2Fv(char* p) {
     if (*(int*)(p + 0x64C) >= *(int*)(p + 0x648)) {
         float* field = (float*)(p + 0x604);
         float tmp[3];

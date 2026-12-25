@@ -34,32 +34,32 @@ extern "C" {
 // The functions of the modes "SwingAxe" and "PullAxe" in the mode table
 
 // 0x801E37D4 (32 bytes)
-void fn_801E37D4(CYabuGuard& guard) {
+void EnterSwingAxe__10CYabuGuardFR6CActor(CYabuGuard& guard) {
     guard.EnterSwingAxeMode();
 }
 
 // 0x801E37F4 (32 bytes)
-void fn_801E37F4(CYabuGuard& guard, float time) {
+void AdvanceSwingAxe__10CYabuGuardFR6CActorf(CYabuGuard& guard, float time) {
     guard.AdvanceSwingAxeMode(time);
 }
 
 // 0x801E3814 (32 bytes)
-void fn_801E3814(CYabuGuard& guard) {
+void ExitSwingAxe__10CYabuGuardFR6CActor(CYabuGuard& guard) {
     guard.ExitSwingAxeMode();
 }
 
 // 0x801E3834 (32 bytes)
-void fn_801E3834(CYabuGuard& guard) {
+void EnterPullAxe__10CYabuGuardFR6CActor(CYabuGuard& guard) {
     guard.EnterPullAxeMode();
 }
 
 // 0x801E3854 (32 bytes)
-void fn_801E3854(CYabuGuard& guard, float time) {
+void AdvancePullAxe__10CYabuGuardFR6CActorf(CYabuGuard& guard, float time) {
     guard.AdvancePullAxeMode(time);
 }
 
 // 0x801E3874 (32 bytes)
-void fn_801E3874(CYabuGuard& guard) {
+void ExitPullAxe__10CYabuGuardFR6CActor(CYabuGuard& guard) {
     guard.ExitPullAxeMode();
 }
 

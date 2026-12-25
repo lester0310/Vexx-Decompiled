@@ -1,11 +1,11 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b5490
 // Address: 0x801B5490
-// Symbol: fn_801B5490
+// Symbol: ExitEdgeGrab__Q26Bosses6CSumo2FR6CActor
 
 extern "C" {
-void fn_801B5988(void* self);
+void ExitEdgeGrabMode__Q26Bosses6CSumo2Fv(void* self);
 
-void fn_801B5490(void* self) {
-    fn_801B5988(self);
+void ExitEdgeGrab__Q26Bosses6CSumo2FR6CActor(void* self) {
+    ExitEdgeGrabMode__Q26Bosses6CSumo2Fv(self);
 }
 }

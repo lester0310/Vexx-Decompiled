@@ -1,5 +1,5 @@
 extern "C" {
-void fn_8019587C(void* actor)
+void CelebrateHeartAdvance__13CPlayerObjectFR6CActorf(void* actor)
 {
     char* p = static_cast<char*>(actor);
     if (*reinterpret_cast<unsigned char*>(p + 0x6C) != 0)

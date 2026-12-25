@@ -89,7 +89,7 @@ void CFlopper::EnterDiveMode() {
 }
 
 // 0x801D0D08 (540 bytes)
-void CFlopper::fn_801D0D08(float time) {
+void CFlopper::AdvanceDiveMode(float time) {
     float turn = x_MinAngleDiff__Fff(Pitch(m_velocity), Pitch(m_lastVelocity));
     if (Absolute(turn) > 0.17453292f)
         turn = StepTowards(0.0f, turn, time);
@@ -101,7 +101,7 @@ void CFlopper::fn_801D0D08(float time) {
 }
 
 // 0x801D0F24 (324 bytes)
-void CFlopper::fn_801D0F24() {
+void CFlopper::ExitDiveMode() {
     HandleCause(6, this, lbl_802A7DC0);
     ChangeAngles(this).Set(0.0f, 0.0f, 0.0f);
     m_ignorePlayerTimeLeft = m_ignorePlayerTime.Pick();
@@ -111,7 +111,7 @@ void CFlopper::fn_801D0F24() {
 }
 
 // 0x801D1068 (344 bytes)
-void CFlopper::fn_801D1068(float) {
+void CFlopper::AdvanceJumpMode(float) {
     const float shortest = 0.2f;
     if (ModeTime() > shortest && Touched(this) && Touched(this)->m_material
         && Touched(this)->m_actor.Get() != Player(this)) {

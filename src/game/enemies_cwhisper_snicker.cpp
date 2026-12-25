@@ -111,7 +111,7 @@ const CActor::dynamic_cast_info_type* fn_801CC970() { return &lbl_802A7D00; }
 CSimpleCreature* fn_801CF7A0(void*, const char* name, const char* className, const char* geometryFileName);
 
 // 0x801CC97C: Make
-CSimpleCreature* fn_801CC97C(const char* name, const char* className, const char* geometryFileName) {
+CSimpleCreature* Make__15CSimpleCreatureFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
     return fn_801CF7A0(operator new(1400), name, className, geometryFileName);
 }
 
@@ -152,17 +152,17 @@ int fn_801CCB04(CCreature& creature) {
     creature.DetectPlayerAttack();
     return 1;
 }
-void fn_801CCB3C(CCreature& creature) { creature.EnterIdleMode(); }
-void fn_801CCB70(CCreature& creature, float time) { creature.AdvanceIdleMode(time); }
-void fn_801CCBA4(CCreature& creature) { creature.ExitIdleMode(); }
-void fn_801CCBD8(CCreature& creature) { creature.EnterAlertMode(); }
-void fn_801CCC0C(CCreature& creature, float time) { creature.AdvanceAlertMode(time); }
-void fn_801CCC40(CCreature& creature) { creature.ExitAlertMode(); }
-void fn_801CCC74(CCreature& creature) { creature.EnterPatrolMode(); }
-void fn_801CCCA8(CCreature& creature, float time) { creature.AdvancePatrolMode(time); }
-void fn_801CCCDC(CCreature& creature) { creature.ExitPatrolMode(); }
-void fn_801CCD10(CCreature& creature) { creature.EnterApproachMode(); }
-void fn_801CCD44(CCreature& creature, float time) { creature.AdvanceApproachMode(time); }
-void fn_801CCD78(CCreature& creature) { creature.ExitApproachMode(); }
-void fn_801CCDAC(CCreature& creature) { creature.EnterAttackMode(); }
+void EnterIdle__9CCreatureFR6CActor(CCreature& creature) { creature.EnterIdleMode(); }
+void AdvanceIdle__9CCreatureFR6CActorf(CCreature& creature, float time) { creature.AdvanceIdleMode(time); }
+void ExitIdle__9CCreatureFR6CActor(CCreature& creature) { creature.ExitIdleMode(); }
+void EnterAlert__9CCreatureFR6CActor(CCreature& creature) { creature.EnterAlertMode(); }
+void AdvanceAlert__9CCreatureFR6CActorf(CCreature& creature, float time) { creature.AdvanceAlertMode(time); }
+void ExitAlert__9CCreatureFR6CActor(CCreature& creature) { creature.ExitAlertMode(); }
+void EnterPatrol__9CCreatureFR6CActor(CCreature& creature) { creature.EnterPatrolMode(); }
+void AdvancePatrol__9CCreatureFR6CActorf(CCreature& creature, float time) { creature.AdvancePatrolMode(time); }
+void ExitPatrol__9CCreatureFR6CActor(CCreature& creature) { creature.ExitPatrolMode(); }
+void EnterApproach__9CCreatureFR6CActor(CCreature& creature) { creature.EnterApproachMode(); }
+void AdvanceApproach__9CCreatureFR6CActorf(CCreature& creature, float time) { creature.AdvanceApproachMode(time); }
+void ExitApproach__9CCreatureFR6CActor(CCreature& creature) { creature.ExitApproachMode(); }
+void EnterAttack__9CCreatureFR6CActor(CCreature& creature) { creature.EnterAttackMode(); }
 }

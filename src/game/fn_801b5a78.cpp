@@ -1,11 +1,11 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b5a78
 // Address: 0x801B5A78 - 0x801B5AE4 (size 0x6C)
-// Symbol: fn_801B5A78 (fn_801B5A78)
+// Symbol: AdvanceSummonRockMode__Q26Bosses6CSumo2Ff (AdvanceSummonRockMode__Q26Bosses6CSumo2Ff)
 
 
 
 extern "C" {
-void fn_801B5A78(void* actor)
+void AdvanceSummonRockMode__Q26Bosses6CSumo2Ff(void* actor)
 {
     char* p = static_cast<char*>(actor);
     if (*reinterpret_cast<unsigned char*>(p + 0x6C) != 0)

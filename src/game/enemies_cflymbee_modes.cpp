@@ -14,7 +14,7 @@ void fn_801D2A14(int construct, int priority) {
 }
 
 // 0x801D2A70 (72 bytes)
-void fn_801D2A70(int type, int name, int file) {
+void Make__8CFlymbeeFPCcPCcPCc(int type, int name, int file) {
     __ct__8CFlymbeeFPCcPCcPCc(static_cast<FlymbeeTable*>(operator new(1416)), type, name, file);
 }
 
@@ -24,7 +24,7 @@ int fn_801D2AB8() {
 }
 
 // 0x801D2AC0 (72 bytes)
-void fn_801D2AC0(int type, int name, int file) {
+void Make__6CFlinkFPCcPCcPCc(int type, int name, int file) {
     __ct__6CFlinkFPCcPCcPCc(static_cast<CarrierTable*>(operator new(1432)), type, name, file);
 }
 

@@ -1,12 +1,12 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b51b8
 // Address: 0x801B51B8 - 0x801B5234 (size 0x7C)
-// Symbol: fn_801B51B8 (fn_801B51B8)
+// Symbol: EnterKnockoutMode__Q26Bosses6CSumo1Fv (EnterKnockoutMode__Q26Bosses6CSumo1Fv)
 
 extern "C" {
 void* __rf__17safe_ptrCFv(void*);
 extern unsigned int lbl_802A7C24;
 
-void fn_801B51B8(void* self) {
+void EnterKnockoutMode__Q26Bosses6CSumo1Fv(void* self) {
     char* target = (char*)__rf__17safe_ptrCFv((char*)self + 0x654);
     *(unsigned int*)(target + 0x21C) &= ~8;
 

@@ -20,7 +20,7 @@ void ResetTargets__10CGeneralAiFv(void* actor);
 typedef void (*VFn_i)(void*, int);
 typedef void (*VFn_i_p_p)(void*, int, void*, void*);
 
-void fn_801AE520(char* self) {
+void AdvanceRollUpMode__Q26Bosses6CMummyFf(char* self) {
     Vec3 pos;
     Vec3 angles;
     int pad[2];

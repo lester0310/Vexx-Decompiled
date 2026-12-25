@@ -125,7 +125,7 @@ void fn_80118AF4(CCameraPathBehavior* self, int flags) {
 
 void* __ct__19CCameraPathBehaviorFPCcPCcPCc(CCameraPathBehavior* self, const char* a, const char* b, const char* c);
 
-void* fn_80118B24(const char* a, const char* b, const char* c) {
+void* Make__19CCameraPathBehaviorFPCcPCcPCc(const char* a, const char* b, const char* c) {
     return __ct__19CCameraPathBehaviorFPCcPCcPCc(static_cast<CCameraPathBehavior*>(__nw__FUi(736)), a, b, c);
 }
 

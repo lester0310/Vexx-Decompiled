@@ -37,32 +37,32 @@ inline int CLinkConditional::ParseProperty(CTextFileParser& parser) {
 
 extern "C" {
 typedef CPredefined<CLinkConditional, int> PredefinedConditional;
-CLinkConditional* fn_800608BC();
-CLinkConditional* fn_8006081C();
-CLinkConditional* fn_8006090C();
-CLinkConditional* fn_80060844();
-CLinkConditional* fn_800607F4();
-CLinkConditional* fn_80060894();
-CLinkConditional* fn_8006086C();
-CLinkConditional* fn_8006095C();
-CLinkConditional* fn_80060984();
-CLinkConditional* fn_800607CC();
-CLinkConditional* fn_800608E4();
-CLinkConditional* fn_80060934();
+CLinkConditional* Make__26CCalculatorLinkConditionalFv();
+CLinkConditional* Make__28CActorChannelLinkConditionalFv();
+CLinkConditional* Make__26CControllerLinkConditionalFv();
+CLinkConditional* Make__28CActorCounterLinkConditionalFv();
+CLinkConditional* Make__27CActorGroundLinkConditionalFv();
+CLinkConditional* Make__23CHistoryLinkConditionalFv();
+CLinkConditional* Make__29CInstanceValueLinkConditionalFv();
+CLinkConditional* Make__24CLanguageLinkConditionalFv();
+CLinkConditional* Make__21CLevelLinkConditionalFv();
+CLinkConditional* Make__25CActorModeLinkConditionalFv();
+CLinkConditional* Make__28CSpecialValueLinkConditionalFv();
+CLinkConditional* Make__25CTimeOfDayLinkConditionalFv();
 // The conditionals by name, in alphabetical order
 static const PredefinedConditional lbl_8025B8D4[12] = {
-    {"lc_calc", 1, fn_800608BC},
-    {"lc_ch", 2, fn_8006081C},
-    {"lc_cont", 3, fn_8006090C},
-    {"lc_count", 4, fn_80060844},
-    {"lc_grnd", 5, fn_800607F4},
-    {"lc_hist", 6, fn_80060894},
-    {"lc_iv", 7, fn_8006086C},
-    {"lc_lang", 8, fn_8006095C},
-    {"lc_level", 9, fn_80060984},
-    {"lc_mode", 10, fn_800607CC},
-    {"lc_sv", 11, fn_800608E4},
-    {"lc_tod", 12, fn_80060934},
+    {"lc_calc", 1, Make__26CCalculatorLinkConditionalFv},
+    {"lc_ch", 2, Make__28CActorChannelLinkConditionalFv},
+    {"lc_cont", 3, Make__26CControllerLinkConditionalFv},
+    {"lc_count", 4, Make__28CActorCounterLinkConditionalFv},
+    {"lc_grnd", 5, Make__27CActorGroundLinkConditionalFv},
+    {"lc_hist", 6, Make__23CHistoryLinkConditionalFv},
+    {"lc_iv", 7, Make__29CInstanceValueLinkConditionalFv},
+    {"lc_lang", 8, Make__24CLanguageLinkConditionalFv},
+    {"lc_level", 9, Make__21CLevelLinkConditionalFv},
+    {"lc_mode", 10, Make__25CActorModeLinkConditionalFv},
+    {"lc_sv", 11, Make__28CSpecialValueLinkConditionalFv},
+    {"lc_tod", 12, Make__25CTimeOfDayLinkConditionalFv},
 };
 extern const char lbl_8025B770[];   // "", from a header
 

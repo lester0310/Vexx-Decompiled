@@ -27,7 +27,7 @@ static inline vector3 Right(const CTwoActorGrip* part) { return Transform(WorldM
 
 static inline const CTwoActorGrip& Grip(const CPlayerObject* player) { return player->m_grip; }
 
-extern "C" void fn_8016E2C8(CPlayerObject* self) {
+extern "C" void LedgePullupSetup__13CPlayerObjectFR6CActor(CPlayerObject* self) {
     vector3 position = (Left(&Grip(self)) + Right(&Grip(self))) * 0.5f;
     position.y -= 0.7f;
     self->SetPosition(position);

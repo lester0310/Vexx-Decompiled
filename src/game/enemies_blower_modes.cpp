@@ -24,33 +24,33 @@ const CActorModeInfoList* fn_801E0D28() {
 // The functions of the modes "Suck" and "Blow" in the mode table
 
 // 0x801E0D34 (32 bytes)
-void fn_801E0D34(CSnuffle& snuffle) {
-    snuffle.fn_801E0FC4();
+void EnterSuck__8CSnuffleFR6CActor(CSnuffle& snuffle) {
+    snuffle.EnterSuckMode();
 }
 
 // 0x801E0D54 (32 bytes)
-void fn_801E0D54(CSnuffle& snuffle, float time) {
-    snuffle.fn_801E0FD4(time);
+void AdvanceSuck__8CSnuffleFR6CActorf(CSnuffle& snuffle, float time) {
+    snuffle.AdvanceSuckMode(time);
 }
 
 // 0x801E0D74 (32 bytes)
-void fn_801E0D74(CSnuffle& snuffle) {
-    snuffle.fn_801E1048();
+void ExitSuck__8CSnuffleFR6CActor(CSnuffle& snuffle) {
+    snuffle.ExitSuckMode();
 }
 
 // 0x801E0D94 (32 bytes)
-void fn_801E0D94(CSnuffle& snuffle) {
-    snuffle.fn_801E104C();
+void EnterBlow__8CSnuffleFR6CActor(CSnuffle& snuffle) {
+    snuffle.EnterBlowMode();
 }
 
 // 0x801E0DB4 (32 bytes)
-void fn_801E0DB4(CSnuffle& snuffle, float time) {
-    snuffle.fn_801E1058(time);
+void AdvanceBlow__8CSnuffleFR6CActorf(CSnuffle& snuffle, float time) {
+    snuffle.AdvanceBlowMode(time);
 }
 
 // 0x801E0DD4 (32 bytes)
-void fn_801E0DD4(CSnuffle& snuffle) {
-    snuffle.fn_801E10CC();
+void ExitBlow__8CSnuffleFR6CActor(CSnuffle& snuffle) {
+    snuffle.ExitBlowMode();
 }
 
 // 0x801E0DF4 (48 bytes): the destructor
@@ -60,7 +60,7 @@ void fn_801E0DF4(CSnuffle* self) {
 }
 
 // 0x801E0E24 (128 bytes): Make
-CSnuffle* fn_801E0E24(const char* name, const char* className, const char* geometryFileName) {
+CSnuffle* Make__8CSnuffleFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
     CSnuffle* snuffle = static_cast<CSnuffle*>(operator new(1432));
     fn_801C3840(snuffle, name, className, geometryFileName);
     SetMethodTable(snuffle, lbl_802CBAB8);
@@ -97,31 +97,31 @@ int CSnuffle::fn_801E0F68() {
 }
 
 // 0x801E0FC4 (16 bytes)
-void CSnuffle::fn_801E0FC4() {
+void CSnuffle::EnterSuckMode() {
     m_activeForce = -m_force;
 }
 
 // 0x801E0FD4 (116 bytes)
-void CSnuffle::fn_801E0FD4(float) {
+void CSnuffle::AdvanceSuckMode(float) {
     fn_801E0A08();
     if (ModeTime() >= m_blowTime)
         SetMode(1);
 }
 
 // 0x801E1048 (4 bytes)
-void CSnuffle::fn_801E1048() {}
+void CSnuffle::ExitSuckMode() {}
 
 // 0x801E104C (12 bytes)
-void CSnuffle::fn_801E104C() {
+void CSnuffle::EnterBlowMode() {
     m_activeForce = m_force;
 }
 
 // 0x801E1058 (116 bytes)
-void CSnuffle::fn_801E1058(float) {
+void CSnuffle::AdvanceBlowMode(float) {
     fn_801E0A08();
     if (ModeTime() >= m_blowTime)
         SetMode(1);
 }
 
 // 0x801E10CC (4 bytes)
-void CSnuffle::fn_801E10CC() {}
+void CSnuffle::ExitBlowMode() {}

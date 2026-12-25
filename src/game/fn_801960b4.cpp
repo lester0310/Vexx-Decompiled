@@ -7,7 +7,7 @@ struct VTableEntry1 {
 };
 
 extern "C" {
-void fn_801960B4(void* self) {
+void LoseGlidePowerupAdvance__13CPlayerObjectFR6CActorf(void* self) {
     char* vtable = *(char**)((char*)self + 0x260);
     VTableEntry1* entry = (VTableEntry1*)(vtable + 0x260);
     entry->fn((char*)self + entry->delta, 1);

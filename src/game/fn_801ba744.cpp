@@ -35,7 +35,7 @@ struct Timer {
 
 static inline Timer* AsTimer(char* p) { return (Timer*)p; }
 
-extern "C" void fn_801BA744(char* self) {
+extern "C" void ExitAriseMode__Q26Bosses12CMonsterYabuFv(char* self) {
     Locals l;
     Timer* t0 = AsTimer(self + 0x640);
     Timer* t1 = AsTimer(self + 0x650);

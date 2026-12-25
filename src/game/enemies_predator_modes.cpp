@@ -269,7 +269,7 @@ void fn_801D9D84(int construct, int priority) {
 }
 
 // 0x801D9DAC (72 bytes)
-PredatorTable* fn_801D9DAC(int type, int name, int file) {
+PredatorTable* Make__4CRexFPCcPCcPCc(int type, int name, int file) {
     return __ct__4CRexFPCcPCcPCc(static_cast<PredatorTable*>(operator new(1704)), type, name, file);
 }
 

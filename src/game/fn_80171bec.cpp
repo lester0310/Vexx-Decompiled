@@ -23,9 +23,9 @@ extern const float lbl_8027A314;
 extern const float lbl_8027A318;
 
 void AddPhysics__6CActorFv(void* self);
-void fn_80197400(void* self, int a);
+void StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(void* self, int a);
 
-void fn_80171BEC(char* self) {
+void FlareKickSetup__13CPlayerObjectFR6CActor(char* self) {
     Vector3 vec;
     Pad p;
     (void)p;
@@ -57,7 +57,7 @@ void fn_80171BEC(char* self) {
     vec.Set(lbl_8027A314, f, lbl_8027A314);
     *reinterpret_cast<Vector3*>(phys + 0x1c) = vec;
 
-    fn_80197400(self, 7);
+    StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(self, 7);
     *reinterpret_cast<int*>(self + 0xb14) = 0;
 }
 }

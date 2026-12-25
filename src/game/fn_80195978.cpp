@@ -8,7 +8,7 @@ static inline bool IsStill(const char* p)
     return *(const float*)(p + 0x5A4) == z && *(const float*)(p + 0x5A8) == z;
 }
 
-void fn_80195978(void* player, float arg)
+void SoftLandingAdvance__13CPlayerObjectFR6CActorf(void* player, float arg)
 {
     char stack_pad[5];
     (void)stack_pad;

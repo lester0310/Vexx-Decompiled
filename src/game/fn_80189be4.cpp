@@ -15,7 +15,7 @@ void link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(void* sp);
 void fn_801AB574(void* cam);
 
-void fn_80189BE4(char* self) {
+void MonkeyBarIdleExit__13CPlayerObjectFR6CActor(char* self) {
     *(Vec3*)(self + 0x37E0) = lbl_8031E410;
     *(int*)(self + 0xFBC) = 0;
     *(Vec3*)(self + 0x37E0) = lbl_8031E410;

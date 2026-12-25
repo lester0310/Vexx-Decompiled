@@ -1,11 +1,11 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b458c
 // Address: 0x801B458C
-// Symbol: fn_801B458C
+// Symbol: ExitToss__Q26Bosses6CSumo1FR6CActor
 
 extern "C" {
-void fn_801B501C(void* self);
+void ExitTossMode__Q26Bosses6CSumo1Fv(void* self);
 
-void fn_801B458C(void* self) {
-    fn_801B501C(self);
+void ExitToss__Q26Bosses6CSumo1FR6CActor(void* self) {
+    ExitTossMode__Q26Bosses6CSumo1Fv(self);
 }
 }

@@ -23,7 +23,7 @@ static inline Vec3* EnsurePhysicsVel(char* self) {
     return (Vec3*)(*(char**)(self + 0x114) + 0x1C);
 }
 
-void fn_8016E6B8(char* self, float dt) {
+void GroundBlastAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
     if (GetModeTime(self) < *(float*)(self + 0x368)) {
         float xzDamp = *(float*)(self + 0x36C);
         float yDamp = *(float*)(self + 0x370);

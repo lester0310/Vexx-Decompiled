@@ -1,11 +1,11 @@
 // Vexx (GJXP51) - Span Area 1: fn_80195cac
 // Address: 0x80195CAC - 0x80195D10 (size 0x64)
-// Symbol: fn_80195CAC
+// Symbol: InhibitorShakeAdvance__13CPlayerObjectFR6CActorf
 
 extern "C" {
 int safe_list_empty(const void* list);
 
-void fn_80195CAC(char* self)
+void InhibitorShakeAdvance__13CPlayerObjectFR6CActorf(char* self)
 {
     float f13 = *(float*)(self + 0xAE0);
     float f0 = *(float*)(self + 0x520);

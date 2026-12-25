@@ -16,7 +16,7 @@ int ContainsPoint__7CRegionCFRC7vector3(void* reg, const Vec3* pt);
 float x_sqrt__Ff(float x);
 void SetPosition__6CActorFRC7vector3(void* actor, const Vec3* pos);
 
-void fn_801BA9F4(char* self, float dt) {
+void AdvanceAttackJumpMode__Q26Bosses12CMonsterYabuFf(char* self, float dt) {
     typedef void (*VFnFloat)(void*, float);
     typedef void (*VFn25)(void*, int);
 

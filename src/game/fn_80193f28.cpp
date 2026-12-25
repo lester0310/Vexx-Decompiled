@@ -1,12 +1,12 @@
-// Vexx (GJXP51) - Span Area 1: fn_80193F28
+// Vexx (GJXP51) - Span Area 1: DeadFallingAdvance__13CPlayerObjectFR6CActorf
 // Address: 0x80193F28 - 0x80193FE0 (size 0xB8)
-// Symbol: fn_80193F28 (fn_80193F28)
+// Symbol: DeadFallingAdvance__13CPlayerObjectFR6CActorf (DeadFallingAdvance__13CPlayerObjectFR6CActorf)
 
 extern "C" {
 extern const float lbl_8027CD20;
 extern const float lbl_8027CD24;
 
-void fn_80193F28(void *self) {
+void DeadFallingAdvance__13CPlayerObjectFR6CActorf(void *self) {
     void *physics;
     void *callback;
     float value;

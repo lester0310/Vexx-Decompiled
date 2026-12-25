@@ -4,7 +4,7 @@ extern const float lbl_8027CD98;
 
 float x_sqrt__Ff(float);
 
-void fn_80195150(void* actor)
+void KnockedBackLandAdvance__13CPlayerObjectFR6CActorf(void* actor)
 {
     char* p = static_cast<char*>(actor);
     void* physics = *reinterpret_cast<void**>(p + 0x114);

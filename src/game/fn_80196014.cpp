@@ -1,12 +1,12 @@
-// Vexx (GJXP51) - Span Area 1: fn_80196014
+// Vexx (GJXP51) - Span Area 1: GetSwimPowerupExit__13CPlayerObjectFR6CActor
 // Address: 0x80196014
-// Symbol: fn_80196014
+// Symbol: GetSwimPowerupExit__13CPlayerObjectFR6CActor
 
 extern "C" {
-void SetCurrentWalkAnim__13CPlayerObjectF13eMascotAIModei(void* self, int arg);
+void GivePowerup__13CPlayerObjectFQ213CPlayerObject17PlayerPowerupType(void* self, int arg);
 
-void fn_80196014(char* self) {
+void GetSwimPowerupExit__13CPlayerObjectFR6CActor(char* self) {
     *(int*)(self + 0x8AC) = 3;
-    SetCurrentWalkAnim__13CPlayerObjectF13eMascotAIModei(self, 3);
+    GivePowerup__13CPlayerObjectFQ213CPlayerObject17PlayerPowerupType(self, 3);
 }
 }

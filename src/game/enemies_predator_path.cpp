@@ -72,26 +72,26 @@ const char* ModeHierarchy__7CPuggleCFv() {
 }
 
 // 0x801D7E74 (32 bytes)
-void fn_801D7E74(Creature* self) {
+void EnterMissed__7CPuggleFR6CActor(Creature* self) {
     EnterMissedMode__7CPuggleFv(self);
 }
 
 // 0x801D7E94 (32 bytes)
-void fn_801D7E94(Creature* self) {
+void AdvanceMissed__7CPuggleFR6CActorf(Creature* self) {
     AdvanceMissedMode__7CPuggleFf(self);
 }
 
 // 0x801D7EB4 (4 bytes)
-void fn_801D7EB4() {
+void ExitMissed__7CPuggleFR6CActor() {
 }
 
 // 0x801D7EB8 (32 bytes)
-void fn_801D7EB8(Creature* self) {
+void EnterCharge__7CPuggleFR6CActor(Creature* self) {
     EnterChargeMode__7CPuggleFv(self);
 }
 
 // 0x801D7ED8 (32 bytes)
-void fn_801D7ED8(Creature* self) {
+void AdvanceCharge__7CPuggleFR6CActorf(Creature* self) {
     AdvanceChargeMode__7CPuggleFf(self);
 }
 

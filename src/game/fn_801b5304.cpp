@@ -1,12 +1,12 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b5304
 // Address: 0x801B5304 - 0x801B5380 (size 0x7C)
-// Symbol: fn_801B5304 (fn_801B5304)
+// Symbol: EnterKnockout2Mode__Q26Bosses6CSumo1Fv (EnterKnockout2Mode__Q26Bosses6CSumo1Fv)
 
 extern "C" {
 void* __rf__17safe_ptrCFv(void*);
 extern unsigned int lbl_802A7C2C;
 
-void fn_801B5304(void* self) {
+void EnterKnockout2Mode__Q26Bosses6CSumo1Fv(void* self) {
     char* target = (char*)__rf__17safe_ptrCFv((char*)self + 0x654);
     *(unsigned int*)(target + 0x21C) &= ~8;
 

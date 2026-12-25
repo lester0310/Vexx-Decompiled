@@ -4,7 +4,7 @@ extern const float lbl_802A7A3C;
 extern void* _g_JinxedGame;
 
 void AddPhysics__6CActorFv(void*);
-void fn_80197400(void*, int);
+void StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(void*, int);
 void SetStepping__13CPlayerObjectFiff(void*, int, float, float);
 void SetVexxPowerLevel__11CJinxedGameFi(void*, int);
 
@@ -21,7 +21,7 @@ void SmartBombSetup__13CPlayerObjectFR6CActor(void* actor)
     f[1] = zero;
     f[0] = zero;
 
-    fn_80197400(actor, 4);
+    StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(actor, 4);
 
     float angle = lbl_802A7A3C;
     SetStepping__13CPlayerObjectFiff(actor, 1, angle, angle);

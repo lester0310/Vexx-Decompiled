@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b59ac
 // Address: 0x801B59AC - 0x801B5A78 (size 0xCC)
-// Symbol: fn_801B59AC (fn_801B59AC)
+// Symbol: EnterSummonRockMode__Q26Bosses6CSumo2Fv (EnterSummonRockMode__Q26Bosses6CSumo2Fv)
 
 extern "C" {
 extern const float lbl_80281F34;
@@ -11,7 +11,7 @@ void fn_801D3518(void*, void*);
 void AddPhysics__6CActorFv(void*);
 void SetMass__13CBasicPhysicsFf(void*, float);
 
-void fn_801B59AC(char* self) {
+void EnterSummonRockMode__Q26Bosses6CSumo2Fv(char* self) {
     char* target = *(char**)(self + 0x144);
     bool hasTarget = (target != 0);
     if (hasTarget) {

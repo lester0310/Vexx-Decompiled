@@ -14,7 +14,7 @@ static inline void SetMassHelper(char* p, float mass) {
     SetMass__13CBasicPhysicsFf(*(void**)(p + 0x114), mass);
 }
 
-void fn_801B50FC(char* p) {
+void ExitSummonPlayerMode__Q26Bosses6CSumo1Fv(char* p) {
     float* field = (float*)(p + 0x604);
     float tmp[3];
     float rand_val = x_frand__Fff(-field[1], field[1]);

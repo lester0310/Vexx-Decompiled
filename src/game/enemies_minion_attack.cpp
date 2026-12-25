@@ -69,77 +69,77 @@ const void* ModeHierarchy__13CShadowMinionCFv() {
 }
 
 // 0x801DCA30 (32 bytes)
-void fn_801DCA30() {
-    fn_801DD070();
+void EnterIdleLook__13CShadowMinionFR6CActor() {
+    EnterIdleLookMode__13CShadowMinionFv();
 }
 
 // 0x801DCA50 (32 bytes)
-void fn_801DCA50(Creature* self) {
-    fn_801DD074(self);
+void AdvanceIdleLook__13CShadowMinionFR6CActorf(Creature* self) {
+    AdvanceIdleLookMode__13CShadowMinionFf(self);
 }
 
 // 0x801DCA70 (32 bytes)
-void fn_801DCA70() {
-    fn_801DD0B8();
+void ExitIdleLook__13CShadowMinionFR6CActor() {
+    ExitIdleLookMode__13CShadowMinionFv();
 }
 
 // 0x801DCA90 (32 bytes)
-void fn_801DCA90(Creature* self) {
-    fn_801DD0BC(self);
+void EnterSwingLow__13CShadowMinionFR6CActor(Creature* self) {
+    EnterSwingLowMode__13CShadowMinionFv(self);
 }
 
 // 0x801DCAB0 (32 bytes)
-void fn_801DCAB0(Creature* self) {
-    fn_801DD0DC(self);
+void AdvanceSwingLow__13CShadowMinionFR6CActorf(Creature* self) {
+    AdvanceSwingLowMode__13CShadowMinionFf(self);
 }
 
 // 0x801DCAD0 (32 bytes)
-void fn_801DCAD0(Creature* self) {
-    fn_801DD188(self);
+void ExitSwingLow__13CShadowMinionFR6CActor(Creature* self) {
+    ExitSwingLowMode__13CShadowMinionFv(self);
 }
 
 // 0x801DCAF0 (32 bytes)
-void fn_801DCAF0(Creature* self) {
-    fn_801DD1A8(self);
+void EnterSwingHigh__13CShadowMinionFR6CActor(Creature* self) {
+    EnterSwingHighMode__13CShadowMinionFv(self);
 }
 
 // 0x801DCB10 (32 bytes)
-void fn_801DCB10(Creature* self) {
-    fn_801DD1C8(self);
+void AdvanceSwingHigh__13CShadowMinionFR6CActorf(Creature* self) {
+    AdvanceSwingHighMode__13CShadowMinionFf(self);
 }
 
 // 0x801DCB30 (32 bytes)
-void fn_801DCB30(Creature* self) {
-    fn_801DD274(self);
+void ExitSwingHigh__13CShadowMinionFR6CActor(Creature* self) {
+    ExitSwingHighMode__13CShadowMinionFv(self);
 }
 
 // 0x801DCB50 (32 bytes)
-void fn_801DCB50(Creature* self) {
-    fn_801DD294(self);
+void EnterThrow__13CShadowMinionFR6CActor(Creature* self) {
+    EnterThrowMode__13CShadowMinionFv(self);
 }
 
 // 0x801DCB70 (32 bytes)
-void fn_801DCB70(Creature* self) {
-    fn_801DD2B4(self);
+void AdvanceThrow__13CShadowMinionFR6CActorf(Creature* self) {
+    AdvanceThrowMode__13CShadowMinionFf(self);
 }
 
 // 0x801DCB90 (32 bytes)
-void fn_801DCB90() {
-    fn_801DD374();
+void ExitThrow__13CShadowMinionFR6CActor() {
+    ExitThrowMode__13CShadowMinionFv();
 }
 
 // 0x801DCBB0 (32 bytes)
-void fn_801DCBB0() {
+void EnterIdleAttack__13CShadowMinionFR6CActor() {
     EnterIdleAttackMode__13CShadowMinionFv();
 }
 
 // 0x801DCBD0 (32 bytes)
-void fn_801DCBD0(Creature* self) {
+void AdvanceIdleAttack__13CShadowMinionFR6CActorf(Creature* self) {
     AdvanceIdleAttackMode__13CShadowMinionFf(self);
 }
 
 // 0x801DCBF0 (32 bytes)
-void fn_801DCBF0() {
+void ExitIdleAttack__13CShadowMinionFR6CActor() {
     ExitIdleAttackMode__13CShadowMinionFv();
 }
 }

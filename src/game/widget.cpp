@@ -1272,7 +1272,7 @@ inline char* fn_800F3160() { return lbl_802A633C; }
 
 // 0x800F316C CWidget::Make
 void* __ct__7CWidgetFPCcPCcPCc(void* self, const char* name, const char* a, const char* b);
-inline void* fn_800F316C(const char* name, const char* a, const char* b) {
+inline void* Make__7CWidgetFPCcPCcPCc(const char* name, const char* a, const char* b) {
     return __ct__7CWidgetFPCcPCcPCc(__nw__FUi(832), name, a, b);
 }
 

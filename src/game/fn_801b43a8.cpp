@@ -1,9 +1,9 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b43a8
 // Address: 0x801B43A8 - 0x801B4424 (size 0x7C)
-// Symbol: fn_801B43A8 (fn_801B43A8)
+// Symbol: AdvanceBellyBounceMode__Q26Bosses5CSumoFf (AdvanceBellyBounceMode__Q26Bosses5CSumoFf)
 
 extern "C" {
-void fn_801B43A8(void* self) {
+void AdvanceBellyBounceMode__Q26Bosses5CSumoFf(void* self) {
     if (*(unsigned char*)((char*)self + 0x6C) == 0) {
         return;
     }

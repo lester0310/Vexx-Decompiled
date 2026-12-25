@@ -1,4 +1,4 @@
-// Symbol: fn_8019508C (fn_8019508C)
+// Symbol: KnockedBackAdvance__13CPlayerObjectFR6CActorf (KnockedBackAdvance__13CPlayerObjectFR6CActorf)
 // Matches: 49/49 (100.0%)
 
 extern "C" float x_atan2__Fff(float, float);
@@ -31,7 +31,7 @@ struct CSchizoRotation {
     }
 };
 
-void fn_8019508C(void* actor)
+void KnockedBackAdvance__13CPlayerObjectFR6CActorf(void* actor)
 {
     char* p = static_cast<char*>(actor);
     void* physics = *reinterpret_cast<void**>(p + 0x114);

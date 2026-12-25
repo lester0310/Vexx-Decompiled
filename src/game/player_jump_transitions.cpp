@@ -51,7 +51,7 @@ extern "C" void fn_80193DE4(void* player)
 }
 
 // Starts the adjacent jump transition with the configured vertical speed.
-extern "C" void fn_80193E64(void* player)
+extern "C" void DoubleJumpSetup__13CPlayerObjectFR6CActor(void* player)
 {
     char* p = static_cast<char*>(player);
     float verticalSpeed = *reinterpret_cast<float*>(p + 0x2C4);
@@ -71,11 +71,11 @@ extern "C" void fn_80193E64(void* player)
     }
 }
 
-extern "C" void fn_80193F08(void*)
+extern "C" void FallSetup__13CPlayerObjectFR6CActor(void*)
 {
 }
 
-extern "C" void fn_80193F0C(void* player)
+extern "C" void FallExit__13CPlayerObjectFR6CActor(void* player)
 {
     char* p = static_cast<char*>(player);
     *reinterpret_cast<int*>(p + 0x598) = 0;

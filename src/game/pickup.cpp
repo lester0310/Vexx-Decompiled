@@ -42,7 +42,7 @@ Actor* fn_800E2520(Actor* self, const char* name, const char* type, const char* 
 void fn_800E2564(Actor* self);
 extern const char lbl_802AC338[];
 
-Actor* fn_800E24D8(const char* name, const char* type, const char* tag) {
+Actor* Make__7CPickupFPCcPCcPCc(const char* name, const char* type, const char* tag) {
     return fn_800E2520((Actor*)__nw__FUi(616), name, type, tag);
 }
 

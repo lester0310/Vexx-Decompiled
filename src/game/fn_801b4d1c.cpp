@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b4d1c
 // Address: 0x801B4D1C - 0x801B4DD0 (size 0xB4)
-// Symbol: fn_801B4D1C (fn_801B4D1C)
+// Symbol: EnterPickupMode__Q26Bosses6CSumo1Fv (EnterPickupMode__Q26Bosses6CSumo1Fv)
 
 extern "C" {
 extern const float lbl_80281F00;
@@ -9,7 +9,7 @@ void ResetTargets__10CGeneralAiFv(void* self);
 void* Player__6CLevelCFi(void* self, int index);
 void fn_80195D54(void* player, void* self, int mode);
 
-void fn_801B4D1C(void* self) {
+void EnterPickupMode__Q26Bosses6CSumo1Fv(void* self) {
     ResetTargets__10CGeneralAiFv(self);
 
     void* table = *(void**)((char*)self + 0x260);

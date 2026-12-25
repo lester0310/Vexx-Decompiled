@@ -1,6 +1,6 @@
 // Vexx (GJXP51)
 extern "C" {
-void fn_80196124(char* self) {
+void LoseSwimPowerupAdvance__13CPlayerObjectFR6CActorf(char* self) {
     if (*(unsigned char*)(self + 0x6c) != 0) {
         typedef void (*VFn)(void*, int);
         struct VTableEntry { short delta; short dummy; VFn fn; };

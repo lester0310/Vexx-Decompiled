@@ -16,7 +16,7 @@ float SignedDistanceToBoundary__7CRegionCFRC7vector3(void* target, const Vec3* p
 void SetPosition__6CActorFRC7vector3(void* self, const Vec3* pos);
 float x_1oversqrt__Ff(float x);
 
-void fn_801AE710(char* self, float dt) {
+void AdvanceSlamAttackJumpMode__Q26Bosses6CMummyFf(char* self, float dt) {
     struct {
         Vec3 targetPos;         // 8(r1)
         int pad0;

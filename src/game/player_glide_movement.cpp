@@ -23,14 +23,17 @@ void SetRotations__6CActorFRC7radian3(void*, const radian3&);
 void CalculateGlidingTurning__13CPlayerObjectFf(void*, float);
 }
 
+class CActor;
+
 class CPlayerObject {
 public:
-    void CalculateGlidingMovement(float elapsed);
+    static void GlideAdvance(CActor& actor, float elapsed);
     void CalculateGlidingVelocity(float elapsed);
 };
 
-void CPlayerObject::CalculateGlidingMovement(float elapsed) {
-    char* p = (char*)this;
+void CPlayerObject::GlideAdvance(CActor& actor, float elapsed) {
+    CPlayerObject* self = reinterpret_cast<CPlayerObject*>(&actor);
+    char* p = (char*)self;
     float limit = *(float*)(p + 0x4B0);
     float input = *(float*)(p + 0x5A8);
     float negLimit = -limit;
@@ -50,7 +53,7 @@ void CPlayerObject::CalculateGlidingMovement(float elapsed) {
     angles.x = x_ModAngle2__Ff(angles.x);
     SetRotations__6CActorFRC7radian3(p, angles);
 
-    CalculateGlidingVelocity(elapsed);
+    self->CalculateGlidingVelocity(elapsed);
     CalculateGlidingTurning__13CPlayerObjectFf(p, elapsed);
 
     if (*(int*)(p + 0xF4) != 0) {

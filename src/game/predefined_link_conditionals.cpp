@@ -431,85 +431,85 @@ int fn_800605A0(const LevelConditional* self, CActor* target) {
 extern "C" const char lbl_8025D434[] = "Blocking on an async load for CRC=%x.\n";
 
 extern "C" {
-// 0x800607CC (40 bytes): fn_800607CC
-void* fn_800607CC() {
+// 0x800607CC (40 bytes): Make__25CActorModeLinkConditionalFv
+void* Make__25CActorModeLinkConditionalFv() {
     return __ct__25CActorModeLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x24));
 }
 }
 
 extern "C" {
-// 0x800607F4 (40 bytes): fn_800607F4
-void* fn_800607F4() {
+// 0x800607F4 (40 bytes): Make__27CActorGroundLinkConditionalFv
+void* Make__27CActorGroundLinkConditionalFv() {
     return __ct__27CActorGroundLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x28));
 }
 }
 
 extern "C" {
-// 0x8006081C (40 bytes): fn_8006081C
-void* fn_8006081C() {
+// 0x8006081C (40 bytes): Make__28CActorChannelLinkConditionalFv
+void* Make__28CActorChannelLinkConditionalFv() {
     return __ct__28CActorChannelLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x2C));
 }
 }
 
 extern "C" {
-// 0x80060844 (40 bytes): fn_80060844
-void* fn_80060844() {
+// 0x80060844 (40 bytes): Make__28CActorCounterLinkConditionalFv
+void* Make__28CActorCounterLinkConditionalFv() {
     return __ct__28CActorCounterLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x2C));
 }
 }
 
 extern "C" {
-// 0x8006086C (40 bytes): fn_8006086C
-void* fn_8006086C() {
+// 0x8006086C (40 bytes): Make__29CInstanceValueLinkConditionalFv
+void* Make__29CInstanceValueLinkConditionalFv() {
     return __ct__29CInstanceValueLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x28));
 }
 }
 
 extern "C" {
-// 0x80060894 (40 bytes): fn_80060894
-void* fn_80060894() {
+// 0x80060894 (40 bytes): Make__23CHistoryLinkConditionalFv
+void* Make__23CHistoryLinkConditionalFv() {
     return __ct__23CHistoryLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x34));
 }
 }
 
 extern "C" {
-// 0x800608BC (40 bytes): fn_800608BC
-void* fn_800608BC() {
+// 0x800608BC (40 bytes): Make__26CCalculatorLinkConditionalFv
+void* Make__26CCalculatorLinkConditionalFv() {
     return __ct__26CCalculatorLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x2C));
 }
 }
 
 extern "C" {
-// 0x800608E4 (40 bytes): fn_800608E4
-void* fn_800608E4() {
+// 0x800608E4 (40 bytes): Make__28CSpecialValueLinkConditionalFv
+void* Make__28CSpecialValueLinkConditionalFv() {
     return __ct__28CSpecialValueLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x2C));
 }
 }
 
 extern "C" {
-// 0x8006090C (40 bytes): fn_8006090C
-void* fn_8006090C() {
+// 0x8006090C (40 bytes): Make__26CControllerLinkConditionalFv
+void* Make__26CControllerLinkConditionalFv() {
     return __ct__26CControllerLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x20));
 }
 }
 
 extern "C" {
-// 0x80060934 (40 bytes): fn_80060934
-void* fn_80060934() {
+// 0x80060934 (40 bytes): Make__25CTimeOfDayLinkConditionalFv
+void* Make__25CTimeOfDayLinkConditionalFv() {
     return __ct__25CTimeOfDayLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x28));
 }
 }
 
 extern "C" {
-// 0x8006095C (40 bytes): fn_8006095C
-void* fn_8006095C() {
+// 0x8006095C (40 bytes): Make__24CLanguageLinkConditionalFv
+void* Make__24CLanguageLinkConditionalFv() {
     return __ct__24CLanguageLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x28));
 }
 }
 
 extern "C" {
-// 0x80060984 (40 bytes): fn_80060984
-void* fn_80060984() {
+// 0x80060984 (40 bytes): Make__21CLevelLinkConditionalFv
+void* Make__21CLevelLinkConditionalFv() {
     return __ct__21CLevelLinkConditionalFv(__nw__19CGameClassAllocatorUi(0x24));
 }
 }

@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8016e808
 // Address: 0x8016E808 - 0x8016EAC8 (size 0x2C0)
-// Symbol: fn_8016E808 (fn_8016E808)
+// Symbol: PunchAttackSetup__13CPlayerObjectFR6CActor (PunchAttackSetup__13CPlayerObjectFR6CActor)
 
 struct TurnHelper {
     int flag;
@@ -21,7 +21,7 @@ extern "C" {
     extern const float lbl_8027A1A4; // 0.017453292f
     extern const float lbl_802A7A3C; // 0.36f
 
-    void fn_80197400(void*, int);
+    void StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(void*, int);
     void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
     float x_ModAngle2__Ff(float);
     void SetRotations__6CActorFRC7radian3(void*, const radian3&);
@@ -65,27 +65,27 @@ static inline void applyTurn(char* self, float turnStep) {
     }
 }
 
-extern "C" void fn_8016E808(char* self) {
+extern "C" void PunchAttackSetup__13CPlayerObjectFR6CActor(char* self) {
     int* pState = *(int**)(self + 324);
     int state = pState ? *pState : 0;
 
     switch (state) {
         case 57:
         default:
-            fn_80197400(self, 1);
+            StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(self, 1);
             *(int*)(self + 1380) = 0;
             break;
         case 58:
-            fn_80197400(self, 2);
+            StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(self, 2);
             *(int*)(self + 1384) = 0;
             break;
         case 59:
-            fn_80197400(self, 3);
+            StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(self, 3);
             *(int*)(self + 1388) = 0;
             break;
         case 60:
         case 213:
-            fn_80197400(self, 10);
+            StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(self, 10);
             break;
     }
 

@@ -170,25 +170,12 @@ address	name	date	reason
 0x8015AB44	x_deallocate_char__Q25x_std27allocator<P13CScreenSprite>FPvUi	2026-12-25	start-up code of a file
 0x8015ABE8	__ct__17CInventoryCounterFPCcPCc	2026-12-25	read: not supported by the code
 0x8015C578	ContentNaturalSize__7CWidgetCFi	2026-12-25	read: not supported by the code
-0x8016D960	JumpAdvance__13CPlayerObjectFR6CActorf	2026-12-25	read: not supported by the code
-0x8016EE08	Punch3AltChargeHoldAdvance__13CPlayerObjectFR6CActorf	2026-12-25	read: not supported by the code
-0x8016EF28	DashUppercutAdvance__13CPlayerObjectFR6CActorf	2026-12-25	read: not supported by the code
-0x80170358	WaterNormalLeapAdvance__13CPlayerObjectFR6CActorf	2026-12-25	read: not supported by the code
 0x80180470	HandleFlyModeJustStarted__13CPlayerObjectFff	2026-12-25	read: not supported by the code
 0x8019331C	DateMMDD__Fv	2026-12-25	read: not supported by the code
 0x801933F0	SetController__13CPlayerObjectFQ212CPs2Joystick6Number	2026-12-25	PS2 hardware class: the GameCube has its own
 0x801934FC	PitchPlayerUnderWater__13CPlayerObjectFff	2026-12-25	read: not supported by the code
 0x801936B4	TargetClosestRing__Q38MiniGame12CRingsGameAI13CStateCollectFPQ28MiniGame17CJinxedMiniGameAI	2026-12-25	read: not supported by the code
-0x801936F4	LinkEventModeSetup__13CPlayerObjectFR6CActor	2026-12-25	read: not supported by the code
-0x8019393C	RunSetup__13CPlayerObjectFR6CActor	2026-12-25	read: not supported by the code
-0x80194080	PunchAttackExit__13CPlayerObjectFR6CActor	2026-12-25	read: not supported by the code
-0x80194194	FuryEndSetup__13CPlayerObjectFR6CActor	2026-12-25	read: not supported by the code
 0x80194348	PushExit__13CPlayerObjectFR6CActor	2026-12-25	read: not supported by the code
-0x801943E0	UppercutAdvance__13CPlayerObjectFR6CActorf	2026-12-25	read: not supported by the code
-0x80194884	WaterLeapToShoreExit__13CPlayerObjectFR6CActor	2026-12-25	read: not supported by the code
-0x80195150	KnockedBackLandAdvance__13CPlayerObjectFR6CActorf	2026-12-25	read: not supported by the code
-0x80195978	SoftLandingAdvance__13CPlayerObjectFR6CActorf	2026-12-25	read: not supported by the code
-0x80195CAC	InhibitorShakeAdvance__13CPlayerObjectFR6CActorf	2026-12-25	read: not supported by the code
 0x80196640	PositionPlayerOnCliff__13CPlayerObjectFv	2026-12-25	read: not supported by the code
 0x80196688	RoomForPlayersBodyToHangFromLedge__13CPlayerObjectFv	2026-12-25	read: not supported by the code
 0x801966B8	PlaceHandsForClimbing__13CPlayerObjectFP6CActorRC10CCollision	2026-12-25	read: not supported by the code
@@ -199,7 +186,6 @@ address	name	date	reason
 0x80197160	WallToSneakAgainst__13CPlayerObjectCF7vector3RC7vector3R10CCollision	2026-12-25	read: not supported by the code
 0x80197548	EnterLaughMode__Q26Bosses5CSumoFv	2026-12-25	read: not supported by the code
 0x801986F0	SinkIntoGround__13CPlayerObjectCFv	2026-12-25	read: not supported by the code
-0x8019938C	SlopeSlideExit__13CPlayerObjectFR6CActor	2026-12-25	read: not supported by the code
 0x80199978	__sinit_PlayerParms.cpp	2026-12-25	file initialiser: named with the files (step 6)
 0x80199D0C	UpdateSwimStrokeSUSTAIN__13CPlayerObjectFRQ213CPlayerObject10SwimStrokef	2026-12-25	read: not supported by the code
 0x80199DD8	EnterAttackMode__8CWhisperFv	2026-12-25	read: not supported by the code
@@ -228,10 +214,8 @@ address	name	date	reason
 0x801ACD28	destroy_up__Q25x_std182vector<Q257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatus,Q25x_std87allocator<Q257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatus>>FPQ257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatusPQ257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatus	2026-12-25	start-up code of a file
 0x801ACD54	destroy_up_n__Q25x_std182vector<Q257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatus,Q25x_std87allocator<Q257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatus>>FPQ257CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>13CActionStatusUi	2026-12-25	start-up code of a file
 0x801ADE40	__ct__21CCameraVectorBehaviorFPCcPCcPCc	2026-12-25	read: not supported by the code
-0x801B05A0	AdvanceUnrollMode__Q26Bosses6CMummyFf	2026-12-25	read: not supported by the code
 0x801B0A98	EnterModeAfterCollisionWithPlayer__Q26Bosses10CBaseMummyFR6CActor	2026-12-25	the method tables differ: one build overrides what the other inherits, so the class is not proved
 0x801B4138	ChangePerformerSettings__12CPerformanceFi	2026-12-25	read: not supported by the code
-0x801B41A4	AdvanceLaughMode__Q26Bosses5CSumoFf	2026-12-25	read: not supported by the code
 0x801B4898	Setup__Q26Bosses6CSumo1Fv	2026-12-25	read: not supported by the code
 0x801B4944	EnterModeAfterCollisionWithPlayer__Q26Bosses6CSumo1FR6CActor	2026-12-25	read: not supported by the code
 0x801B4AB0	BouncePlayer__Q26Bosses6CSumo1Fv	2026-12-25	read: not supported by the code
@@ -242,8 +226,6 @@ address	name	date	reason
 0x801BD018	ParseProperty__13CShadowWraithFR15CTextFileParser	2026-12-25	read: not supported by the code
 0x801BE1F0	ParseProperty__12CShadowCreepFR15CTextFileParser	2026-12-25	read: not supported by the code
 0x801BF760	HandleSpawnedParticle__Q26Bosses12CMonsterYabuFR9CParticlePCc	2026-12-25	the code does something else
-0x801BFDE0	AdvanceAttackSlapMode__Q26Bosses12CMonsterYabuFf	2026-12-25	read: not supported by the code
-0x801C02D4	EnterSlapMissMode__Q26Bosses12CMonsterYabuFv	2026-12-25	read: not supported by the code
 0x801C0344	EnterFlankMode__9CBlastBugFv	2026-12-25	read: not supported by the code
 0x801C0B60	clear__Q25x_std102list<Q25x_std27pair<17safe_ptr<6CActor>,f>,Q25x_std48allocator<Q25x_std27pair<17safe_ptr<6CActor>,f>>>Fv	2026-12-25	small container function: element type or operation not proved
 0x801C2228	HandleChangeInUpdateStatus__9CCreatureFi	2026-12-25	read: not supported by the code

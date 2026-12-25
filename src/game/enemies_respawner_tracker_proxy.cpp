@@ -338,7 +338,7 @@ void CGenerator::StartCountdown(int hasGenerated) {
 }
 
 // 0x801E4CEC: Make
-extern "C" CGenerator* fn_801E4CEC(const char* name, const char* className, const char* geometryFileName) {
+extern "C" CGenerator* Make__10CGeneratorFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
     CGenerator* generator = static_cast<CGenerator*>(operator new(696));
     __ct__6CActorFPCcPCcPCc_800BA2D4(generator, name, className, geometryFileName);
     SetMethodTable(generator, lbl_802CE920);
@@ -460,7 +460,7 @@ void fn_801E521C(CPlayerLineMonitor* self, int flags) {
 CPlayerLineMonitor* fn_801E5294(CPlayerLineMonitor*, const char* name, const char* className, const char* geometryFileName);
 
 // 0x801E524C: Make
-CPlayerLineMonitor* fn_801E524C(const char* name, const char* className, const char* geometryFileName) {
+CPlayerLineMonitor* Make__18CPlayerLineMonitorFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
     return fn_801E5294(static_cast<CPlayerLineMonitor*>(operator new(648)), name, className, geometryFileName);
 }
 
@@ -586,7 +586,7 @@ void fn_801E5810(int initialize, int priority) {
 CPlayerProximityMonitor* __ct__23CPlayerProximityMonitorFPCcPCcPCc(CPlayerProximityMonitor*, const char* name, const char* className, const char* geometryFileName);
 
 // 0x801E5838: Make
-CPlayerProximityMonitor* fn_801E5838(const char* name, const char* className, const char* geometryFileName) {
+CPlayerProximityMonitor* Make__23CPlayerProximityMonitorFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
     return __ct__23CPlayerProximityMonitorFPCcPCcPCc(static_cast<CPlayerProximityMonitor*>(operator new(640)), name, className, geometryFileName);
 }
 
@@ -903,7 +903,7 @@ void fn_801E64CC(CWavingProjectile* self, int flags) {
 }
 
 // 0x801E64FC: Make
-CWavingProjectile* fn_801E64FC(const char* name, const char* className, const char* geometryFileName) {
+CWavingProjectile* Make__8CTrackerFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
     CWavingProjectile* self = static_cast<CWavingProjectile*>(operator new(624));
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
     SetMethodTable(self, lbl_802CFBB0);

@@ -314,7 +314,7 @@ void HandleEndOfVideoStream__11CVideoActorFi(VideoActor* self, int stop) {
 }
 
 // 0x800EF094 CVideoActor::Make
-Actor* fn_800EF094(const char* name, const char* a, const char* b) {
+Actor* Make__11CVideoActorFPCcPCcPCc(const char* name, const char* a, const char* b) {
     return __ct__11CVideoActorFPCcPCcPCc((VideoActor*)__nw__FUi(632), name, a, b);
 }
 

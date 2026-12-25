@@ -1,11 +1,11 @@
 // Vexx (GJXP51) - Span Area 1: fn_801aff68
 // Address: 0xfn_801AFF68
-// Symbol: fn_801AFF68
+// Symbol: EnterSlamAttackLand__Q26Bosses6CMummyFR6CActor
 
 extern "C" {
-void fn_801B06DC(void* self);
+void EnterSlamAttackLandMode__Q26Bosses6CMummyFv(void* self);
 
-void fn_801AFF68(void* self) {
-    fn_801B06DC(self);
+void EnterSlamAttackLand__Q26Bosses6CMummyFR6CActor(void* self) {
+    EnterSlamAttackLandMode__Q26Bosses6CMummyFv(self);
 }
 }

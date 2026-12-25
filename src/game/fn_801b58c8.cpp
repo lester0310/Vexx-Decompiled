@@ -7,7 +7,7 @@ struct VTableEntry {
 };
 
 extern "C" {
-void fn_801B58C8(void* self) {
+void EnterEdgeGrabMode__Q26Bosses6CSumo2Fv(void* self) {
     char* vtable = *(char**)((char*)self + 0x260);
     VTableEntry* entry = (VTableEntry*)(vtable + 0x6B8);
     entry->fn((char*)self + entry->delta);

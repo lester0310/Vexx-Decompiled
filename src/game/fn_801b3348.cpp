@@ -1,11 +1,11 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b3348
 // Address: 0xfn_801B3348
-// Symbol: fn_801B3348
+// Symbol: AdvanceComeOn__Q26Bosses5CSumoFR6CActorf
 
 extern "C" {
-void fn_801B4264(void* self);
+void AdvanceComeOnMode__Q26Bosses5CSumoFf(void* self);
 
-void fn_801B3348(void* self) {
-    fn_801B4264(self);
+void AdvanceComeOn__Q26Bosses5CSumoFR6CActorf(void* self) {
+    AdvanceComeOnMode__Q26Bosses5CSumoFf(self);
 }
 }

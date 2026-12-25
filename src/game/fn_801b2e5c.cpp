@@ -10,7 +10,7 @@ void* Player__6CLevelCFi(void* level, int index);
 int fn_80198354(void* player);
 void fn_801B2CF4(void* self);
 
-void fn_801B2E5C(char* self, float dt) {
+void AdvanceSummonPlayerMode__Q26Bosses6CSumo1Ff(char* self, float dt) {
     char* player = (char*)Player__6CLevelCFi(*(void**)(self + 0x58), 0);
     float t = *(float*)(self + 0x660);
     if (t >= lbl_80281D04) {

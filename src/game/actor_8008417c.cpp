@@ -13,7 +13,7 @@ void Setup__6CActorFv(void*);
 void* fn_800841C4(void*, const char*, const char*, const char*);
 void fn_80084208(void*);
 
-void* fn_8008417C(const char* a, const char* b, const char* c) {
+void* Make__12CScreenProxyFPCcPCcPCc(const char* a, const char* b, const char* c) {
     void* p = __nw__FUi(616);
     return fn_800841C4(p, a, b, c);
 }

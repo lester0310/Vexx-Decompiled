@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_80194c30
 // Address: 0x80194C30 - 0x80194C80 (size 0x50)
-// Symbol: fn_80194C30 (fn_80194C30)
+// Symbol: WallGrabAdvance__13CPlayerObjectFR6CActorf (WallGrabAdvance__13CPlayerObjectFR6CActorf)
 
 
 
@@ -8,7 +8,7 @@ extern "C" {
 extern const float lbl_8027CD80;
 void Fall__13CPlayerObjectFi(void *self, int enabled);
 
-void fn_80194C30(void *self) {
+void WallGrabAdvance__13CPlayerObjectFR6CActorf(void *self) {
     void *physics = *(void **)((char *)self + 0x144);
     float physicsValue = physics != 0
         ? *(float *)((char *)physics + 0x10)

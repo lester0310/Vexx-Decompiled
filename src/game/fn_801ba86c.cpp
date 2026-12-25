@@ -44,7 +44,7 @@ static inline void Setup(Timer* t, const TimerSpec* table, int hp) {
     t->jitter = j;
 }
 
-void fn_801BA86C(char* self) {
+void EnterAttackJumpMode__Q26Bosses12CMonsterYabuFv(char* self) {
     struct {
         float a, b, c;
         float pad[2];

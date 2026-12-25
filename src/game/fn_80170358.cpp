@@ -18,7 +18,7 @@ static inline const Vec3* GetVelocity(const char* self) {
     return &m_ZeroVector__6CActor;
 }
 
-void fn_80170358(char* self) {
+void WaterNormalLeapAdvance__13CPlayerObjectFR6CActorf(char* self) {
     Vec3 rot;
     if (GetVelocity(self)->y > lbl_8027A26C) {
         float ratio = GetVelocity(self)->y / *(float*)(self + 0xBC8);

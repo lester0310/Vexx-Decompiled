@@ -10,7 +10,7 @@ void UseGroundInfo__6CActorFi(CActor*, int);
 
 namespace Bosses {
 
-void CMonsterYabu::fn_801C0004(float) {
+void CMonsterYabu::AdvanceAttackLandMode(float) {
     const float chaseTime = 0.2f;
     if (ModeTime() > chaseTime)
         m_turnTarget.fn_801D3518(0);
@@ -18,27 +18,27 @@ void CMonsterYabu::fn_801C0004(float) {
         SetMode(4);
 }
 
-void CMonsterYabu::fn_801C008C() {
+void CMonsterYabu::ExitAttackLandMode() {
     if (HealthOf(this) < 2.0f)
         m_isAlmostDead = true;
     TurnOnCollisionWithPlayer();
 }
 
-void CMonsterYabu::fn_801C00F8() {
+void CMonsterYabu::EnterAttackInhaleMode() {
     CLevel* level = m_level;
     CTarget* target = &m_turnTarget;
     target->fn_801D3518(Player__6CLevelCFi(level, 0));
 }
 
-void CMonsterYabu::fn_801C013C(float) {
+void CMonsterYabu::AdvanceAttackInhaleMode(float) {
     if (m_animationHasEnded)
         SetMode(27);
 }
 
-void CMonsterYabu::fn_801C0184() {}
-void CMonsterYabu::fn_801C0188() {}
+void CMonsterYabu::ExitAttackInhaleMode() {}
+void CMonsterYabu::EnterAttackFireBreatheMode() {}
 
-void CMonsterYabu::fn_801C018C(float) {
+void CMonsterYabu::AdvanceAttackFireBreatheMode(float) {
     if (m_animationHasEnded) {
         if (m_repeats > 0) {
             m_repeats--;
@@ -50,52 +50,52 @@ void CMonsterYabu::fn_801C018C(float) {
     }
 }
 
-void CMonsterYabu::fn_801C0210() { m_attackPeriod.Restart(); }
-void CMonsterYabu::fn_801C0284() {}
+void CMonsterYabu::ExitAttackFireBreatheMode() { m_attackPeriod.Restart(); }
+void CMonsterYabu::EnterSlapHitMode() {}
 
-void CMonsterYabu::fn_801C0288(float) {
+void CMonsterYabu::AdvanceSlapHitMode(float) {
     if (m_animationHasEnded)
         SetMode(4);
 }
 
-void CMonsterYabu::fn_801C02D0() {}
+void CMonsterYabu::ExitSlapHitMode() {}
 
-void CMonsterYabu::fn_801C02D4() {
+void CMonsterYabu::EnterSlapMissMode() {
     ResetTargets();
     const CHealthTable<5>& speeds = m_animationSpeeds;
     setAnimationMultiplier(this, 1, speeds.At((int)HealthOf(this) - 1));
 }
 
-void CMonsterYabu::fn_801C0344() { setAnimationMultiplier(this, 1, 1.0f); }
-void CMonsterYabu::fn_801C0370() { ResetTargets(); }
+void CMonsterYabu::ExitSlapMissMode() { setAnimationMultiplier(this, 1, 1.0f); }
+void CMonsterYabu::EnterHitInFaceMode() { ResetTargets(); }
 
-void CMonsterYabu::fn_801C0390(float) {
+void CMonsterYabu::AdvanceHitInFaceMode(float) {
     if (m_animationHasEnded)
         SetMode(8);
 }
 
-void CMonsterYabu::fn_801C03D8() {}
-void CMonsterYabu::fn_801C03DC() {}
+void CMonsterYabu::ExitHitInFaceMode() {}
+void CMonsterYabu::EnterHitInAssMode() {}
 
-void CMonsterYabu::fn_801C03E0(float) {
+void CMonsterYabu::AdvanceHitInAssMode(float) {
     if (m_animationHasEnded)
         SetMode(32);
 }
 
-void CMonsterYabu::fn_801C0428() {}
-void CMonsterYabu::fn_801C042C() {}
+void CMonsterYabu::ExitHitInAssMode() {}
+void CMonsterYabu::EnterOnBackMode() {}
 
-void CMonsterYabu::fn_801C0430(float) {
+void CMonsterYabu::AdvanceOnBackMode(float) {
     float time = ModeTime();
     const CHealthTable<5>& waits = m_waitTimes;
     if (time > waits.At((int)HealthOf(this) - 1))
         SetMode(12);
 }
 
-void CMonsterYabu::fn_801C04C8() {}
-void CMonsterYabu::fn_801C04CC() { m_hitCount++; }
+void CMonsterYabu::ExitOnBackMode() {}
+void CMonsterYabu::EnterHitReactionMode() { m_hitCount++; }
 
-void CMonsterYabu::fn_801C04DC(float) {
+void CMonsterYabu::AdvanceHitReactionMode(float) {
     if (m_animationHasEnded)
         SetMode(12);
 }

@@ -1,11 +1,11 @@
-// Vexx (GJXP51) - Span Area 1: fn_80196200
+// Vexx (GJXP51) - Span Area 1: MountAdvance__13CPlayerObjectFR6CActorf
 // Address: 0x80196200 - 0x80196204 (size 0x4)
-// Symbol: fn_80196200 (fn_80196200)
+// Symbol: MountAdvance__13CPlayerObjectFR6CActorf (MountAdvance__13CPlayerObjectFR6CActorf)
 
 
 
 extern "C" {
-void fn_80196200() {
+void MountAdvance__13CPlayerObjectFR6CActorf() {
     // Empty retail leaf confirmed by byte comparison.
 }
 }

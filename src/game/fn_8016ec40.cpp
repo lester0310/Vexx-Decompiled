@@ -16,7 +16,7 @@ extern const float lbl_8027A1C8; // 0.1f
 float ReduceVelocity__13CPlayerObjectFf(void* self, float dt);
 int link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor); // result ignored; int return sets arg order
 void Fall__13CPlayerObjectFi(void* self, int flag);
-void fn_80197400(void* self, int flag);
+void StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(void* self, int flag);
 void Clear__20CRecentPlayerAttacks(void* attacks);
 void ForwardInWorld__6CActorCFv(Vec3* out, const void* self);
 float x_sqrt__Ff(float x);
@@ -55,7 +55,7 @@ void FuryAttackAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
     }
     const float* pk = &lbl_8027A1C4;
     ((CPlayerObject*)self)->EndAttack();
-    fn_80197400(self, 1);
+    StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(self, 1);
     Clear__20CRecentPlayerAttacks(self + 0x7C8);
 
     ForwardInWorld__6CActorCFv(&fwd, self);

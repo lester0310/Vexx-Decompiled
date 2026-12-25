@@ -5,7 +5,7 @@ extern const float lbl_8027CDEC;
 void SetStepping__13CPlayerObjectFiff(void*, int, float, float);
 void AddPhysics__6CActorFv(void*);
 
-void fn_80196258(void* actor)
+void CinemaCrouchSetup__13CPlayerObjectFR6CActor(void* actor)
 {
     float value = lbl_802A7A3C;
     SetStepping__13CPlayerObjectFiff(actor, 1, value, value);

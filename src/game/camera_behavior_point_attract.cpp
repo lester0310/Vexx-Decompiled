@@ -47,7 +47,7 @@ void fn_80119030(CCameraPointAttractBehavior* self, int flags) {
 
 void* CCameraPointAttractBehavior_ct(CCameraPointAttractBehavior* self, const char* a, const char* b, const char* c);
 
-void* fn_80119060(const char* a, const char* b, const char* c) {
+void* Make__27CCameraPointAttractBehaviorFPCcPCcPCc(const char* a, const char* b, const char* c) {
     return CCameraPointAttractBehavior_ct(static_cast<CCameraPointAttractBehavior*>(__nw__FUi(720)), a, b, c);
 }
 

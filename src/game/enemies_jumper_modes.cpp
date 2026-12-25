@@ -93,7 +93,7 @@ void ExitAttackMode__8CFlopperFv(Creature* self) {
 }
 
 // 0x801D1884 (104 bytes)
-void fn_801D1884(Creature* self) {
+void EnterBumpMode__8CFlopperFv(Creature* self) {
     ResetTargets__10CGeneralAiFv(self);
     self->V116();
     SetRendered__6CActorFi(self, 1);
@@ -102,56 +102,56 @@ void fn_801D1884(Creature* self) {
 }
 
 // 0x801D18EC (72 bytes)
-void fn_801D18EC(Creature* self) {
+void AdvanceBumpMode__8CFlopperFf(Creature* self) {
     if (self->animationDone)
         self->V76(21);
 }
 
 // 0x801D1934 (20 bytes)
-void fn_801D1934(Creature* self) {
+void ExitBumpMode__8CFlopperFv(Creature* self) {
     self->value800 = 1.0f;
     self->value796 = 1.0f;
 }
 
 // 0x801D1948 (64 bytes)
-void fn_801D1948(Creature* self) {
+void EnterLookAroundMode__8CFlopperFv(Creature* self) {
     self->collisionKinds |= 8;
     self->collisionMask &= ~8;
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 512);
 }
 
 // 0x801D1988 (72 bytes)
-void fn_801D1988(Creature* self) {
+void AdvanceLookAroundMode__8CFlopperFf(Creature* self) {
     if (self->animationDone)
         self->V76(22);
 }
 
 // 0x801D19D0 (64 bytes)
-void fn_801D19D0(Creature* self) {
+void ExitLookAroundMode__8CFlopperFv(Creature* self) {
     self->collisionKinds &= ~8;
     self->collisionMask |= 8;
     RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(self, 512);
 }
 
 // 0x801D1A10 (12 bytes)
-void fn_801D1A10(Creature* self) {
+void EnterJumpMode__8CFlopperFv(Creature* self) {
     self->byte943 = 0;
 }
 
 // 0x801D1A1C (92 bytes)
-void fn_801D1A1C(Creature* self) {
+void ExitJumpMode__8CFlopperFv(Creature* self) {
     self->V117(0.0f);
     SetRendered__6CActorFi(self, 0);
     self->byte943 = 1;
 }
 
 // 0x801D1A78 (32 bytes)
-void fn_801D1A78(Creature* self) {
+void EnterHoldPositionMode__8CFlopperFv(Creature* self) {
     ResetTargets__10CGeneralAiFv(self);
 }
 
 // 0x801D1A98 (4 bytes)
-void fn_801D1A98(Creature*) {
+void ExitHoldPositionMode__8CFlopperFv(Creature*) {
 }
 
 // 0x801D1A9C (92 bytes)

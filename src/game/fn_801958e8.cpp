@@ -8,7 +8,7 @@ void PlayAnyModeAnimationFrom__6CActorFi(void* actor, int arg);
 void SetTwitchAnimTimer__13CPlayerObjectFv(void* actor);
 void ZeroPitchAndRoll__13CPlayerObjectFv(void* actor);
 
-void fn_801958E8(char* self) {
+void SoftLandingSetup__13CPlayerObjectFR6CActor(char* self) {
     float rate = lbl_802A7A3C;
     SetStepping__13CPlayerObjectFiff(self, 1, rate, rate);
 

@@ -4,7 +4,7 @@ extern const float lbl_8027CDE4;
 void AddPhysics__6CActorFv(void*);
 void LoseCurrentPowerup__13CPlayerObjectFv(void*);
 
-void fn_80195F0C(void* actor)
+void GetPowerupSetup__13CPlayerObjectFR6CActor(void* actor)
 {
     char* p = static_cast<char*>(actor);
     if (*reinterpret_cast<void**>(p + 0x114) == 0)

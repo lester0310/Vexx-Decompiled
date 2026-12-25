@@ -1265,43 +1265,43 @@ void fn_8024EF44(x_std::vector<Item4>* self, const Item4& value) {
 }
 
 extern "C" {
-// 0x8024EFB4 (72 bytes): fn_8024EFB4
-void fn_8024EFB4(int argument0, int argument1, int argument2) {
+// 0x8024EFB4 (72 bytes): Make__13CAsteroidBeltFPCcPCcPCc
+void Make__13CAsteroidBeltFPCcPCcPCc(int argument0, int argument1, int argument2) {
     fn_801AA3C0(operator new(632), argument0, argument1, argument2);
 }
 }
 
 extern "C" {
-// 0x8024EFFC (72 bytes): fn_8024EFFC
-void fn_8024EFFC(int argument0, int argument1, int argument2) {
+// 0x8024EFFC (72 bytes): Make__14CCentralIslandFPCcPCcPCc
+void Make__14CCentralIslandFPCcPCcPCc(int argument0, int argument1, int argument2) {
     fn_801AA428(operator new(632), argument0, argument1, argument2);
 }
 }
 
 extern "C" {
-// 0x8024F044 (72 bytes): fn_8024F044
-void fn_8024F044(int argument0, int argument1, int argument2) {
+// 0x8024F044 (72 bytes): Make__7CCloudsFPCcPCcPCc
+void Make__7CCloudsFPCcPCcPCc(int argument0, int argument1, int argument2) {
     fn_801AA490(operator new(632), argument0, argument1, argument2);
 }
 }
 
 extern "C" {
-// 0x8024F08C (72 bytes): fn_8024F08C
-void fn_8024F08C(int argument0, int argument1, int argument2) {
+// 0x8024F08C (72 bytes): Make__7CMeteorFPCcPCcPCc
+void Make__7CMeteorFPCcPCcPCc(int argument0, int argument1, int argument2) {
     fn_801AA608(operator new(632), argument0, argument1, argument2);
 }
 }
 
 extern "C" {
-// 0x8024F0D4 (72 bytes): fn_8024F0D4
-void fn_8024F0D4(int argument0, int argument1, int argument2) {
+// 0x8024F0D4 (72 bytes): Make__12COuterIslandFPCcPCcPCc
+void Make__12COuterIslandFPCcPCcPCc(int argument0, int argument1, int argument2) {
     fn_801AA670(operator new(632), argument0, argument1, argument2);
 }
 }
 
 extern "C" {
-// 0x8024F11C (72 bytes): fn_8024F11C
-void fn_8024F11C(int argument0, int argument1, int argument2) {
+// 0x8024F11C (72 bytes): Make__7CPlanetFPCcPCcPCc
+void Make__7CPlanetFPCcPCcPCc(int argument0, int argument1, int argument2) {
     __ct__9CBackdropFPCcPCcPCc(operator new(616), argument0, argument1, argument2);
 }
 }

@@ -24,7 +24,7 @@ static inline const Vec3* GetVel(const char* actor) {
 
 typedef void (*VFn)(void*, int);
 
-void fn_8016C64C(char* self, float dt) {
+void PushAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
     float motion = ReduceVelocity__13CPlayerObjectFf(self);
     *(float*)(self + 2120) = CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(self);
     *(float*)(self + 2120) *= CurrentRateOfDeceleration__13CPlayerObjectCFv(self);

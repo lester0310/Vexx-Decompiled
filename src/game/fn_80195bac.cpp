@@ -2,7 +2,7 @@ extern "C" {
 void CalculateAirborneMovement__13CPlayerObjectFfi(void* self, int);
 void fn_801979FC(void* self);
 
-void fn_80195BAC(void* self) {
+void CancelJumpAdvance__13CPlayerObjectFR6CActorf(void* self) {
     if ((*(unsigned int*)((char*)self + 0xa6c) & 1) != 0) {
         CalculateAirborneMovement__13CPlayerObjectFfi(self, 0);
     }

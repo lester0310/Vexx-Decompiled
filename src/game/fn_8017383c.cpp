@@ -68,7 +68,7 @@ static inline void TurnToDesiredYaw(CPlayerObject* player, float maxTurn) {
     }
 }
 
-extern "C" void fn_8017383C(CPlayerObject* self, float elapsed) {
+extern "C" void WallSneakMoveAdvance__13CPlayerObjectFR6CActorf(CPlayerObject* self, float elapsed) {
     if (!self->unknown2124) {
         self->Fall(1);
         return;

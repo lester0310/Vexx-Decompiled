@@ -7,7 +7,7 @@ void *Player__6CLevelCFi(void *level, int index);
 void fn_801D3518(void *sub, void *player);
 void AddPhysics__6CActorFv(void *actor);
 void SetMass__13CBasicPhysicsFf(void *phys, float mass);
-void fn_801B5050(char *self)
+void EnterSummonPlayerMode__Q26Bosses6CSumo1Fv(char *self)
 {
   float zero = lbl_80281F10;
   char *sub = self + 1368;

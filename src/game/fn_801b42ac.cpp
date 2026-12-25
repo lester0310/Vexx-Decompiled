@@ -12,7 +12,7 @@ extern const float lbl_80281EE0;
 float x_frand__Fff(float min, float max);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float& a, const float& b);
 
-void fn_801B42AC(char *self) {
+void ExitComeOnMode__Q26Bosses5CSumoFv(char *self) {
     float *field = (float *)(self + 0x614);
     float tmp[3];
     float rand_val = x_frand__Fff(-field[1], field[1]);

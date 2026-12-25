@@ -4,44 +4,44 @@
 
 // Each of these runs one virtual function of a mode; the mode table points at them.
 extern "C" {
-void fn_801CCDE0(CCreature& creature, float time) { creature.AdvanceAttackMode(time); }
-void fn_801CCE14(CCreature& creature) { creature.ExitAttackMode(); }
-void fn_801CCE48(CCreature& creature) { creature.EnterFlankMode(); }
-void fn_801CCE7C(CCreature& creature, float time) { creature.AdvanceFlankMode(time); }
-void fn_801CCEB0(CCreature& creature) { creature.ExitFlankMode(); }
-void fn_801CCEE4(CCreature& creature) { creature.EnterEvadeMode(); }
-void fn_801CCF18(CCreature& creature, float time) { creature.AdvanceEvadeMode(time); }
-void fn_801CCF4C(CCreature& creature) { creature.ExitEvadeMode(); }
-void fn_801CCF80(CCreature& creature) { creature.EnterStunnedMode(); }
-void fn_801CCFB4(CCreature& creature, float time) { creature.AdvanceStunnedMode(time); }
-void fn_801CCFE8(CCreature& creature) { creature.fn_801CEBB8(); }
-void fn_801CD01C(CCreature& creature) { creature.EnterStunFarMode(); }
-void fn_801CD050(CCreature& creature, float time) { creature.AdvanceStunFarMode(time); }
-void fn_801CD084(CCreature& creature) { creature.ExitStunFarMode(); }
-void fn_801CD0B8(CCreature& creature) { creature.EnterStunHighMode(); }
-void fn_801CD0EC(CCreature& creature, float time) { creature.AdvanceStunHighMode(time); }
-void fn_801CD120(CCreature& creature) { creature.EnterStunFuryMode(); }
-void fn_801CD154(CCreature& creature, float time) { creature.AdvanceStunFuryMode(time); }
-void fn_801CD188(CCreature& creature) { creature.ExitStunFuryMode(); }
-void fn_801CD1BC(CCreature& creature) { creature.ExitStunHighMode(); }
-void fn_801CD1F0(CCreature& creature) { creature.EnterRecoverMode(); }
-void fn_801CD224(CCreature& creature, float time) { creature.AdvanceRecoverMode(time); }
-void fn_801CD258(CCreature& creature) { creature.ExitRecoverMode(); }
-void fn_801CD28C(CCreature& creature) { creature.EnterTauntMode(); }
-void fn_801CD2C0(CCreature& creature, float time) { creature.AdvanceTauntMode(time); }
-void fn_801CD2F4(CCreature& creature) { creature.ExitTauntMode(); }
-void fn_801CD328(CCreature& creature) { creature.EnterRetreatMode(); }
-void fn_801CD35C(CCreature& creature, float time) { creature.AdvanceRetreatMode(time); }
-void fn_801CD390(CCreature& creature) { creature.ExitRetreatMode(); }
-void fn_801CD3C4(CCreature& creature) { creature.EnterReturnMode(); }
-void fn_801CD3F8(CCreature& creature, float time) { creature.AdvanceReturnMode(time); }
-void fn_801CD42C(CCreature& creature) { creature.ExitReturnMode(); }
-void fn_801CD460(CCreature& creature) { creature.EnterDieMode(); }
-void fn_801CD494(CCreature& creature, float time) { creature.AdvanceDieMode(time); }
-void fn_801CD4C8(CCreature& creature) { creature.ExitDieMode(); }
-void fn_801CD4FC(CCreature& creature) { creature.EnterTurnAwayFromObstacleMode(); }
-void fn_801CD530(CCreature& creature, float time) { creature.AdvanceTurnAwayFromObstacleMode(time); }
-void fn_801CD564(CCreature& creature) { creature.ExitTurnAwayFromObstacleMode(); }
+void AdvanceAttack__9CCreatureFR6CActorf(CCreature& creature, float time) { creature.AdvanceAttackMode(time); }
+void ExitAttack__9CCreatureFR6CActor(CCreature& creature) { creature.ExitAttackMode(); }
+void EnterFlank__9CCreatureFR6CActor(CCreature& creature) { creature.EnterFlankMode(); }
+void AdvanceFlank__9CCreatureFR6CActorf(CCreature& creature, float time) { creature.AdvanceFlankMode(time); }
+void ExitFlank__9CCreatureFR6CActor(CCreature& creature) { creature.ExitFlankMode(); }
+void EnterEvade__9CCreatureFR6CActor(CCreature& creature) { creature.EnterEvadeMode(); }
+void AdvanceEvade__9CCreatureFR6CActorf(CCreature& creature, float time) { creature.AdvanceEvadeMode(time); }
+void ExitEvade__9CCreatureFR6CActor(CCreature& creature) { creature.ExitEvadeMode(); }
+void EnterStunned__9CCreatureFR6CActor(CCreature& creature) { creature.EnterStunnedMode(); }
+void AdvanceStunned__9CCreatureFR6CActorf(CCreature& creature, float time) { creature.AdvanceStunnedMode(time); }
+void ExitStunned__9CCreatureFR6CActor(CCreature& creature) { creature.fn_801CEBB8(); }
+void EnterStunFar__9CCreatureFR6CActor(CCreature& creature) { creature.EnterStunFarMode(); }
+void AdvanceStunFar__9CCreatureFR6CActorf(CCreature& creature, float time) { creature.AdvanceStunFarMode(time); }
+void ExitStunFar__9CCreatureFR6CActor(CCreature& creature) { creature.ExitStunFarMode(); }
+void EnterStunHigh__9CCreatureFR6CActor(CCreature& creature) { creature.EnterStunHighMode(); }
+void AdvanceStunHigh__9CCreatureFR6CActorf(CCreature& creature, float time) { creature.AdvanceStunHighMode(time); }
+void EnterStunFury__9CCreatureFR6CActor(CCreature& creature) { creature.EnterStunFuryMode(); }
+void AdvanceStunFury__9CCreatureFR6CActorf(CCreature& creature, float time) { creature.AdvanceStunFuryMode(time); }
+void ExitStunFury__9CCreatureFR6CActor(CCreature& creature) { creature.ExitStunFuryMode(); }
+void ExitStunHigh__9CCreatureFR6CActor(CCreature& creature) { creature.ExitStunHighMode(); }
+void EnterRecover__9CCreatureFR6CActor(CCreature& creature) { creature.EnterRecoverMode(); }
+void AdvanceRecover__9CCreatureFR6CActorf(CCreature& creature, float time) { creature.AdvanceRecoverMode(time); }
+void ExitRecover__9CCreatureFR6CActor(CCreature& creature) { creature.ExitRecoverMode(); }
+void EnterTaunt__9CCreatureFR6CActor(CCreature& creature) { creature.EnterTauntMode(); }
+void AdvanceTaunt__9CCreatureFR6CActorf(CCreature& creature, float time) { creature.AdvanceTauntMode(time); }
+void ExitTaunt__9CCreatureFR6CActor(CCreature& creature) { creature.ExitTauntMode(); }
+void EnterRetreat__9CCreatureFR6CActor(CCreature& creature) { creature.EnterRetreatMode(); }
+void AdvanceRetreat__9CCreatureFR6CActorf(CCreature& creature, float time) { creature.AdvanceRetreatMode(time); }
+void ExitRetreat__9CCreatureFR6CActor(CCreature& creature) { creature.ExitRetreatMode(); }
+void EnterReturn__9CCreatureFR6CActor(CCreature& creature) { creature.EnterReturnMode(); }
+void AdvanceReturn__9CCreatureFR6CActorf(CCreature& creature, float time) { creature.AdvanceReturnMode(time); }
+void ExitReturn__9CCreatureFR6CActor(CCreature& creature) { creature.ExitReturnMode(); }
+void EnterDie__9CCreatureFR6CActor(CCreature& creature) { creature.EnterDieMode(); }
+void AdvanceDie__9CCreatureFR6CActorf(CCreature& creature, float time) { creature.AdvanceDieMode(time); }
+void ExitDie__9CCreatureFR6CActor(CCreature& creature) { creature.ExitDieMode(); }
+void EnterTurnAwayFromObstacle__9CCreatureFR6CActor(CCreature& creature) { creature.EnterTurnAwayFromObstacleMode(); }
+void AdvanceTurnAwayFromObstacle__9CCreatureFR6CActorf(CCreature& creature, float time) { creature.AdvanceTurnAwayFromObstacleMode(time); }
+void ExitTurnAwayFromObstacle__9CCreatureFR6CActor(CCreature& creature) { creature.ExitTurnAwayFromObstacleMode(); }
 }
 
 struct CRenderStage {

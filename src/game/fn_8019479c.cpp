@@ -16,7 +16,7 @@ extern Vec3 m_ZeroVector__6CActor;
 void BuildAngles__15CSchizoRotationFRC10quaternion(void* out, const void* q);
 void SetRotations__6CActorFRC7radian3(void* self, const void* r);
 
-void fn_8019479C(char* self) {
+void WaterNormalLeapSetup__13CPlayerObjectFR6CActor(char* self) {
     Vec3 r;
     if (*(int*)(self + 0xf4) != 0)
         BuildAngles__15CSchizoRotationFRC10quaternion(&r, self + 0xf8);

@@ -17,7 +17,7 @@ static inline float GetEffectiveTime(float zero) {
     return *(float*)(p + 0x108);
 }
 
-float fn_801A330C() {
+float Formula_cosBtT360T4CDBtTtA1C__Fv() {
     float zero = 0.0f;
     float t0 = GetEffectiveTime(zero);
     float ang = ((t0 * lbl_8027F914) * lbl_8027F918) * lbl_8027F91C;

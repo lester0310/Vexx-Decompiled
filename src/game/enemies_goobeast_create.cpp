@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801D4468 (228 bytes)
-GooBeastTable* fn_801D4468(int type, int name, int file) {
+GooBeastTable* Make__9CGooBeastFPCcPCcPCc(int type, int name, int file) {
     GooBeastTable* self = ConstructGooBeast(static_cast<GooBeastTable*>(operator new(sizeof(GooBeastTable))), type, name, file);
     self->table = lbl_802C56C8;
     return self;

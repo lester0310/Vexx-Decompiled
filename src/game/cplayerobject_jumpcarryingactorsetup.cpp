@@ -1,10 +1,11 @@
 #include "game/player.hpp"
 
-void CPlayerObject::JumpCarryingActorSetup() {
-    CBasicPhysics* physics = m_physics;
-    unknown2668 = 3;
+void CPlayerObject::JumpCarryingActorSetup(CActor& actor) {
+    CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
+    CBasicPhysics* physics = self->m_physics;
+    self->unknown2668 = 3;
     if (physics == 0) {
-        AddPhysics();
+        self->AddPhysics();
     }
-    m_physics->m_velocity.y = m_parameters.fJumpCarryingActorInitialYVelocity;
+    self->m_physics->m_velocity.y = self->m_parameters.fJumpCarryingActorInitialYVelocity;
 }

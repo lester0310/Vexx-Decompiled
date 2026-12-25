@@ -3,7 +3,7 @@ extern const float lbl_8027CD9C;
 
 void AddPhysics__6CActorFv(void*);
 
-void fn_801951D8(void* actor)
+void KnockedBackGetupAdvance__13CPlayerObjectFR6CActorf(void* actor)
 {
     char* p = static_cast<char*>(actor);
     if (*reinterpret_cast<void**>(p + 0x114) == 0)

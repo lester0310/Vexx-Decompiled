@@ -65,46 +65,46 @@ const char* ModeHierarchy__14CBoulderDasherCFv() {
 }
 
 // 0x801C2C20 (32 bytes)
-void fn_801C2C20(Creature* self) {
-    fn_801C30E8(self);
+void EnterPrepareToJump__14CBoulderDasherFR6CActor(Creature* self) {
+    EnterPrepareToJumpMode__14CBoulderDasherFv(self);
 }
 
 // 0x801C2C40 (32 bytes)
-void fn_801C2C40(Creature* self) {
-    fn_801C3108(self);
+void AdvancePrepareToJump__14CBoulderDasherFR6CActorf(Creature* self) {
+    AdvancePrepareToJumpMode__14CBoulderDasherFf(self);
 }
 
 // 0x801C2C60 (32 bytes)
-void fn_801C2C60() {
-    fn_801C3150();
+void ExitPrepareToJump__14CBoulderDasherFR6CActor() {
+    ExitPrepareToJumpMode__14CBoulderDasherFv();
 }
 
 // 0x801C2C80 (32 bytes)
-void fn_801C2C80() {
+void EnterHitGround__14CBoulderDasherFR6CActor() {
     EnterHitGroundMode__14CBoulderDasherFv();
 }
 
 // 0x801C2CA0 (32 bytes)
-void fn_801C2CA0(Creature* self) {
+void AdvanceHitGround__14CBoulderDasherFR6CActorf(Creature* self) {
     AdvanceHitGroundMode__14CBoulderDasherFf(self);
 }
 
 // 0x801C2CC0 (32 bytes)
-void fn_801C2CC0(Creature* self) {
+void ExitHitGround__14CBoulderDasherFR6CActor(Creature* self) {
     ExitHitGroundMode__14CBoulderDasherFv(self);
 }
 
 // 0x801C2CE0 (4 bytes)
-void fn_801C2CE0() {
+void EnterUncurl__14CBoulderDasherFR6CActor() {
 }
 
 // 0x801C2CE4 (32 bytes)
-void fn_801C2CE4(Creature* self) {
+void AdvanceUncurl__14CBoulderDasherFR6CActorf(Creature* self) {
     AdvanceUncurlMode__14CBoulderDasherFf(self);
 }
 
 // 0x801C2D04 (4 bytes)
-void fn_801C2D04() {
+void ExitUncurl__14CBoulderDasherFR6CActor() {
 }
 
 // 0x801C2D08 (48 bytes)

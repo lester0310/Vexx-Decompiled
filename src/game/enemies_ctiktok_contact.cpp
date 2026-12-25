@@ -52,18 +52,18 @@ char* ModeHierarchy__7CTikTokCFv() {
 }
 
 // 0x801E13F0 (32 bytes)
-void fn_801E13F0(Creature* self) {
-    fn_801E166C(self);
+void EnterIgnite__7CTikTokFR6CActor(Creature* self) {
+    EnterIgniteMode__7CTikTokFv(self);
 }
 
 // 0x801E1410 (32 bytes)
-void fn_801E1410(Creature* self) {
-    fn_801E168C(self);
+void AdvanceIgnite__7CTikTokFR6CActorf(Creature* self) {
+    AdvanceIgniteMode__7CTikTokFf(self);
 }
 
 // 0x801E1430 (32 bytes)
-void fn_801E1430(Creature* self) {
-    fn_801E16D4(self);
+void ExitIgnite__7CTikTokFR6CActor(Creature* self) {
+    ExitIgniteMode__7CTikTokFv(self);
 }
 
 // 0x801E1450 (48 bytes)

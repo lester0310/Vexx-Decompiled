@@ -1,11 +1,11 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b54d0
 // Address: 0x801B54D0
-// Symbol: fn_801B54D0
+// Symbol: AdvanceSummonRock__Q26Bosses6CSumo2FR6CActorf
 
 extern "C" {
-void fn_801B5A78(void* self);
+void AdvanceSummonRockMode__Q26Bosses6CSumo2Ff(void* self);
 
-void fn_801B54D0(void* self) {
-    fn_801B5A78(self);
+void AdvanceSummonRock__Q26Bosses6CSumo2FR6CActorf(void* self) {
+    AdvanceSummonRockMode__Q26Bosses6CSumo2Ff(self);
 }
 }

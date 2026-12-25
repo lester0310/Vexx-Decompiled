@@ -35,7 +35,7 @@ static inline const Vec3* GetVel(const char* self) {
     return (phys != 0) ? (const Vec3*)(phys + 0x1C) : &m_ZeroVector__6CActor;
 }
 
-void fn_80173190(char* self) {
+void SkidToStopAdvance__13CPlayerObjectFR6CActorf(char* self) {
     typedef void (*VFn1)(void*, int);
     typedef void (*VFnAnim)(void*, const AnimParams*);
 

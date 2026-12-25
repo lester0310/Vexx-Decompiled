@@ -1,6 +1,6 @@
 // Vexx (GJXP51)
 extern "C" {
-void fn_80194D8C(char* self) {
+void SSlideBellySplatAdvance__13CPlayerObjectFR6CActorf(char* self) {
     if (*(int*)(self + 0xa34) != 0) {
         typedef void (*VFn)(void*, int);
         struct VTableEntry { short delta; short dummy; VFn fn; };

@@ -34,7 +34,7 @@ static inline void CALL_A(char* a_, float value)
 }
 
 // 0x80189790
-extern "C" void fn_80189790(char* self)
+extern "C" void MonkeyBarForwardExit__13CPlayerObjectFR6CActor(char* self)
 {
     char* base = self + 0xF68;
     int zero = 0;

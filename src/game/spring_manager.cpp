@@ -270,8 +270,8 @@ void ApplyPassengerForcesToSprings__14CSpringManagerFv(SpringManager* self) {
 // String of the inline functions that wait for a resource.
 extern const char lbl_80269ED8[] = "Blocking on an async load for CRC=%x.\n";
 
-// 0x800EDE3C fn_800EDE3C
-Actor* fn_800EDE3C(const char* name, const char* a, const char* b) {
+// 0x800EDE3C Make__14CSpringManagerFPCcPCcPCc
+Actor* Make__14CSpringManagerFPCcPCcPCc(const char* name, const char* a, const char* b) {
     return __ct__14CSpringManagerFPCcPCcPCc((SpringManager*)__nw__FUi(728), name, a, b);
 }
 

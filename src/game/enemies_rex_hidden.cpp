@@ -11,7 +11,7 @@ void __dt__12CShadowCreepFv(CreatureTable* self) {
 }
 
 // 0x801DBC58 (180 bytes)
-RexTable* fn_801DBC58(int type, int name, int file) {
+RexTable* Make__12CShadowCreepFPCcPCcPCc(int type, int name, int file) {
     RexTable* self = ConstructRex(static_cast<RexTable*>(operator new(1440)), type, name, file);
     self->table = lbl_802C92B0;
     self->hidden = 1;
@@ -66,27 +66,27 @@ int ShouldIgnoreObstacleHandling__12CShadowCreepCFv(Creature* self) {
 }
 
 // 0x801DBF2C (72 bytes)
-void fn_801DBF2C(Rex* self) {
+void EnterSinkMode__12CShadowCreepFv(Rex* self) {
     ResetTargets__10CGeneralAiFv(self);
     fn_801D3518(&self->target1368, Player(self));
 }
 
 // 0x801DBF74 (72 bytes)
-void fn_801DBF74(Rex* self) {
+void AdvanceSinkMode__12CShadowCreepFf(Rex* self) {
     if (self->animationDone)
         self->V76(20);
 }
 
 // 0x801DBFBC (4 bytes)
-void fn_801DBFBC() {
+void ExitSinkMode__12CShadowCreepFv() {
 }
 
 // 0x801DBFC0 (4 bytes)
-void fn_801DBFC0() {
+void EnterIdleSinkMode__12CShadowCreepFv() {
 }
 
 // 0x801DBFC4 (172 bytes)
-void AdvanceHideMode__12CShadowCreepFf(Rex* self) {
+void AdvanceIdleSinkMode__12CShadowCreepFf(Rex* self) {
     if (ShouldHide__12CShadowCreepCFv(self))
         self->V76(21);
     else if (!self->V120())
@@ -96,16 +96,16 @@ void AdvanceHideMode__12CShadowCreepFf(Rex* self) {
 }
 
 // 0x801DC070 (4 bytes)
-void fn_801DC070() {
+void ExitIdleSinkMode__12CShadowCreepFv() {
 }
 
 // 0x801DC074 (60 bytes)
-void fn_801DC074(Rex* self) {
+void EnterHideMode__12CShadowCreepFv(Rex* self) {
     self->V117(0.0f);
 }
 
 // 0x801DC0B0 (84 bytes)
-void fn_801DC0B0(Rex* self) {
+void ExitHideMode__12CShadowCreepFv(Rex* self) {
     SetSolid(self, 1);
     SetRendered__6CActorFi(self, 1);
     self->V116();
@@ -139,11 +139,11 @@ int ShouldApproachPlayer__12CShadowCreepFv(Rex* self) {
 }
 
 // 0x801DC320 (4 bytes)
-void fn_801DC320() {
+void EnterRise1Mode__12CShadowCreepFv() {
 }
 
 // 0x801DC324 (224 bytes)
-void fn_801DC324(Rex* self) {
+void AdvanceRise1Mode__12CShadowCreepFf(Rex* self) {
     if (ShouldComeOut(self))
         self->V76(21);
     else if (self->animationDone)
@@ -151,20 +151,20 @@ void fn_801DC324(Rex* self) {
 }
 
 // 0x801DC404 (4 bytes)
-void fn_801DC404() {
+void ExitRise1Mode__12CShadowCreepFv() {
 }
 
 // 0x801DC408 (4 bytes)
-void fn_801DC408() {
+void EnterRise2Mode__12CShadowCreepFv() {
 }
 
 // 0x801DC40C (72 bytes)
-void fn_801DC40C(Rex* self) {
+void AdvanceRise2Mode__12CShadowCreepFf(Rex* self) {
     if (self->animationDone)
         self->V76(20);
 }
 
 // 0x801DC454 (4 bytes)
-void fn_801DC454() {
+void ExitRise2Mode__12CShadowCreepFv() {
 }
 }

@@ -16,7 +16,7 @@ void __dt__9CCreatureFv(CCreature* self);
 CHulk* __ct__5CHulkFPCcPCcPCc(CHulk* self, const char* name, const char* className, const char* geometryFileName);
 
 // 0x801D5CC8 (72 bytes): Make
-void fn_801D5CC8(const char* name, const char* className, const char* geometryFileName) {
+void Make__5CHulkFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
     __ct__5CHulkFPCcPCcPCc(static_cast<CHulk*>(operator new(1408)), name, className, geometryFileName);
 }
 }

@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8016e194
 // Address: 0x8016E194 - 0x8016E2C8 (size 0x134)
-// Symbol: fn_8016E194 (fn_8016E194)
+// Symbol: LongJumpSetup__13CPlayerObjectFR6CActor (LongJumpSetup__13CPlayerObjectFR6CActor)
 
 struct vector3 { float x; float y; float z; };
 extern "C" {
@@ -9,7 +9,7 @@ void AddPhysics__6CActorFv(void*);
 void ForwardInWorld__6CActorCFv(vector3* out, const void* self);
 void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void*);
 void fn_8017A108(void*, float);
-void fn_8016E194(void* self) {
+void LongJumpSetup__13CPlayerObjectFR6CActor(void* self) {
     char* p = (char*)self;
     vector3 forward;
     if (*(void**)(p + 0x114) == 0) AddPhysics__6CActorFv(self);

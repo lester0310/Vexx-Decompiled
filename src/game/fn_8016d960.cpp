@@ -67,7 +67,7 @@ static inline void ChangeMode(char* self, int code) {
     (*(void (**)(void*, int))(vtbl + 612))(adj, code);
 }
 
-void fn_8016D960(char* self, float dt) {
+void JumpAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
 
     // Reuse these temporaries after guarded reads to preserve the branch layout.
     int tmp;

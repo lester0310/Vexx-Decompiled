@@ -24,7 +24,7 @@ int fn_801D7000() {
 }
 
 // 0x801D7008 (92 bytes)
-CreatureTable* fn_801D7008(int type, int name, int file) {
+CreatureTable* Make__7CModdaxFPCcPCcPCc(int type, int name, int file) {
     CreatureTable* enemy = static_cast<CreatureTable*>(operator new(1400));
     fn_801C3840(enemy, type, name, file);
     enemy->table = lbl_802C7810;
@@ -78,7 +78,7 @@ void fn_801D7314(int construct, int priority) {
 }
 
 // 0x801D733C (72 bytes)
-CreatureTable* fn_801D733C(int type, int name, int file) {
+CreatureTable* Make__8CPodlingFPCcPCcPCc(int type, int name, int file) {
     return __ct__8CPodlingFPCcPCcPCc(static_cast<CreatureTable*>(operator new(1400)), type, name, file);
 }
 
@@ -93,18 +93,18 @@ const char* ModeHierarchy__8CPodlingCFv() {
 }
 
 // 0x801D739C (32 bytes)
-void fn_801D739C() {
-    fn_801D76D4();
+void EnterStunRecover__8CPodlingFR6CActor() {
+    EnterStunRecoverMode__8CPodlingFv();
 }
 
 // 0x801D73BC (32 bytes)
-void fn_801D73BC(Creature* self) {
-    fn_801D76D8(self);
+void AdvanceStunRecover__8CPodlingFR6CActorf(Creature* self) {
+    AdvanceStunRecoverMode__8CPodlingFf(self);
 }
 
 // 0x801D73DC (32 bytes)
-void fn_801D73DC() {
-    fn_801D771C();
+void ExitStunRecover__8CPodlingFR6CActor() {
+    ExitStunRecoverMode__8CPodlingFv();
 }
 
 // 0x801D73FC (60 bytes)

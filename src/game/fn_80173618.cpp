@@ -19,7 +19,7 @@ int fn_80197160(void* self, const Vec3* pos, const Vec3* dir, void* outHit);
 void BackwardInWorld__6CActorCFv(Vec3* out, const void* self);
 float x_sqrt__Ff(float x);
 
-void fn_80173618(char* self) {
+void WallSneakIdleAdvance__13CPlayerObjectFR6CActorf(char* self) {
     if (*(int*)(self + 0x84C) == 0) {
         Fall__13CPlayerObjectFi(self, 1);
         return;

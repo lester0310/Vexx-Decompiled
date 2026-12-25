@@ -18,7 +18,7 @@ struct TargetCamera {
     float field_3878; // 0x3878
 };
 
-void fn_8019938C(TargetCamera* self) {
+void SlopeSlideExit__13CPlayerObjectFR6CActor(TargetCamera* self) {
     char* actor = self->m_actor;
     float f;
     if ((FollowBehavior__13CJinxedCameraCFv(self->m_behavior) & 0x10) != 0) {

@@ -553,13 +553,13 @@ public:
     void UpdateFootTracking(float);
     void SetVelocityOverride(const vector3&, float, int);
     float GetVelocityOverrideRemaining() const;
-    void CalculateGlidingMovement(float);
+    static void GlideAdvance(CActor&, float);
     int AttemptToHandleMightyGauntlets();
     void InitializeInventory();
-    void WaterLeapToShoreAdvance();
-    void FlinchAdvance();
-    void JumpCarryingActorSetup();
-    void IgniteGauntletsExit();
+    static void WaterLeapToShoreAdvance(CActor&, float);
+    static void FlinchAdvance(CActor&, float);
+    static void JumpCarryingActorSetup(CActor&);
+    static void IgniteGauntletsExit(CActor&);
     void HandleFirstPersonToggle();
     void FirstPersonOff();
     void BattleCamOn();
@@ -680,6 +680,7 @@ public:
     static void ClimbLeapCatchExit(CActor&);
     static void MonkeyBarForwardAdvance(CActor&, float);
     static void MonkeyBarForwardExit(CActor&);
+    static void MonkeyBarIdleSetup(CActor&);
     static void MonkeyBarIdleAdvance(CActor&, float);
     static void SlopeSlideSetup(CActor&);
 
@@ -759,7 +760,7 @@ public:
     int m_powerup;                           // 2220: LoseCurrentPowerup, fPowerupMaxUnderwaterSwimForce; 0 for none
     float unknown2224[2];
     float m_glideSpeed;                      // 2232
-    float m_glidePitch;                      // 2236: CalculateGlidingMovement: in degrees
+    float m_glidePitch;                      // 2236: GlideAdvance: in degrees
     float unknown2240;
     CCollision* m_groundCollision;           // 2244
     CCollision m_ground;                     // 2248

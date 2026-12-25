@@ -69,15 +69,15 @@ static inline void ConstructRegion(CRegion* self, const char* name, const char* 
 
 extern "C" {
 // CSphereRegion::Make
-inline CRegion* fn_800EB0C4(const char* name, const char* a) { return fn_800EB6A0((CRegion*)__nw__FUi(sizeof(CRegion)), name, a); }
+inline CRegion* Make__13CSphereRegionFPCcPCcPCc(const char* name, const char* a) { return fn_800EB6A0((CRegion*)__nw__FUi(sizeof(CRegion)), name, a); }
 // CBoxRegion::Make
-inline CRegion* fn_800EB104(const char* name, const char* a) { return fn_800EB760((CRegion*)__nw__FUi(sizeof(CRegion)), name, a); }
+inline CRegion* Make__10CBoxRegionFPCcPCcPCc(const char* name, const char* a) { return fn_800EB760((CRegion*)__nw__FUi(sizeof(CRegion)), name, a); }
 // CCylinderRegion::Make
-inline CRegion* fn_800EB144(const char* name, const char* a) { return CRegion_ctCylinder((CRegion*)__nw__FUi(sizeof(CRegion)), name, a); }
+inline CRegion* Make__15CCylinderRegionFPCcPCcPCc(const char* name, const char* a) { return CRegion_ctCylinder((CRegion*)__nw__FUi(sizeof(CRegion)), name, a); }
 // CComplexRegion::Make
-inline CRegion* fn_800EB184(const char* name, const char* a, const char* b) { return fn_800EBC18((CRegion*)__nw__FUi(sizeof(CRegion)), name, a, b); }
+inline CRegion* Make__14CComplexRegionFPCcPCcPCc(const char* name, const char* a, const char* b) { return fn_800EBC18((CRegion*)__nw__FUi(sizeof(CRegion)), name, a, b); }
 // CSplitRegion::Make
-inline CRegion* fn_800EB1CC(const char* name, const char* a) { return fn_800EB8F4((CRegion*)__nw__FUi(sizeof(CRegion)), name, a); }
+inline CRegion* Make__12CSplitRegionFPCcPCcPCc(const char* name, const char* a) { return fn_800EB8F4((CRegion*)__nw__FUi(sizeof(CRegion)), name, a); }
 
 // CRegion::~CRegion
 inline void __dt__7CRegionFv(CRegion* self, int flags) {

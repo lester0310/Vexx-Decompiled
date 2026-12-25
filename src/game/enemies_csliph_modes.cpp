@@ -41,30 +41,30 @@ public:
     void EnterExitHoleMode();
     void AdvanceExitHoleMode(float time);
     void ExitExitHoleMode();
-    void fn_801E053C();  // PS2: EnterAttack1Mode
-    void fn_801E0540(float time);  // PS2: AdvanceAttack1Mode
-    void fn_801E05A8();  // PS2: ExitAttack1Mode
-    void fn_801E05AC();  // PS2: EnterAttack2Mode
-    void fn_801E05B0(float time);  // PS2: AdvanceAttack2Mode
-    void fn_801E0618();  // PS2: ExitAttack2Mode
-    void fn_801E061C();  // PS2: EnterAttack3Mode
-    void fn_801E0620(float time);  // PS2: AdvanceAttack3Mode
-    void fn_801E0688();  // PS2: ExitAttack3Mode
-    void fn_801E068C();  // PS2: EnterAttack4Mode
-    void fn_801E0690(float time);  // PS2: AdvanceAttack4Mode
-    void fn_801E06F8();  // PS2: ExitAttack4Mode
-    void fn_801E06FC();  // PS2: EnterAttack5Mode
-    void fn_801E0700(float time);  // PS2: AdvanceAttack5Mode
-    void fn_801E0768();  // PS2: ExitAttack5Mode
-    void fn_801E076C();  // PS2: EnterAttack6Mode
-    void fn_801E0770(float time);  // PS2: AdvanceAttack6Mode
-    void fn_801E07D8();  // PS2: ExitAttack6Mode
-    void fn_801E07DC();  // PS2: EnterAttack7Mode
-    void fn_801E07E0(float time);  // PS2: AdvanceAttack7Mode
-    void fn_801E0848();  // PS2: ExitAttack7Mode
-    void fn_801E084C();  // PS2: EnterThrowMode
-    void fn_801E0850(float time);  // PS2: AdvanceThrowMode
-    void fn_801E0914();  // PS2: ExitThrowMode
+    void EnterAttack1Mode();
+    void AdvanceAttack1Mode(float time);
+    void ExitAttack1Mode();
+    void EnterAttack2Mode();
+    void AdvanceAttack2Mode(float time);
+    void ExitAttack2Mode();
+    void EnterAttack3Mode();
+    void AdvanceAttack3Mode(float time);
+    void ExitAttack3Mode();
+    void EnterAttack4Mode();
+    void AdvanceAttack4Mode(float time);
+    void ExitAttack4Mode();
+    void EnterAttack5Mode();
+    void AdvanceAttack5Mode(float time);
+    void ExitAttack5Mode();
+    void EnterAttack6Mode();
+    void AdvanceAttack6Mode(float time);
+    void ExitAttack6Mode();
+    void EnterAttack7Mode();
+    void AdvanceAttack7Mode(float time);
+    void ExitAttack7Mode();
+    void EnterThrowMode();
+    void AdvanceThrowMode(float time);
+    void ExitThrowMode();
 
     char unknown1400[80];
     vector3 m_attackPoint;   // 1480
@@ -161,94 +161,94 @@ void CSliph::AdvanceRecoverMode(float) {
 }
 
 // 0x801E053C (4 bytes)
-void CSliph::fn_801E053C() {}
+void CSliph::EnterAttack1Mode() {}
 
 // 0x801E0540 (104 bytes)
-void CSliph::fn_801E0540(float) {
+void CSliph::AdvanceAttack1Mode(float) {
     if (ModeTime() > 0.5f)
         SetMode(12);
 }
 
 // 0x801E05A8 (4 bytes)
-void CSliph::fn_801E05A8() {}
+void CSliph::ExitAttack1Mode() {}
 
 // 0x801E05AC (4 bytes)
-void CSliph::fn_801E05AC() {}
+void CSliph::EnterAttack2Mode() {}
 
 // 0x801E05B0 (104 bytes)
-void CSliph::fn_801E05B0(float) {
+void CSliph::AdvanceAttack2Mode(float) {
     if (ModeTime() > 0.5f)
         SetMode(12);
 }
 
 // 0x801E0618 (4 bytes)
-void CSliph::fn_801E0618() {}
+void CSliph::ExitAttack2Mode() {}
 
 // 0x801E061C (4 bytes)
-void CSliph::fn_801E061C() {}
+void CSliph::EnterAttack3Mode() {}
 
 // 0x801E0620 (104 bytes)
-void CSliph::fn_801E0620(float) {
+void CSliph::AdvanceAttack3Mode(float) {
     if (ModeTime() > 0.5f)
         SetMode(12);
 }
 
 // 0x801E0688 (4 bytes)
-void CSliph::fn_801E0688() {}
+void CSliph::ExitAttack3Mode() {}
 
 // 0x801E068C (4 bytes)
-void CSliph::fn_801E068C() {}
+void CSliph::EnterAttack4Mode() {}
 
 // 0x801E0690 (104 bytes)
-void CSliph::fn_801E0690(float) {
+void CSliph::AdvanceAttack4Mode(float) {
     if (ModeTime() > 0.5f)
         SetMode(12);
 }
 
 // 0x801E06F8 (4 bytes)
-void CSliph::fn_801E06F8() {}
+void CSliph::ExitAttack4Mode() {}
 
 // 0x801E06FC (4 bytes)
-void CSliph::fn_801E06FC() {}
+void CSliph::EnterAttack5Mode() {}
 
 // 0x801E0700 (104 bytes)
-void CSliph::fn_801E0700(float) {
+void CSliph::AdvanceAttack5Mode(float) {
     if (ModeTime() > 0.5f)
         SetMode(12);
 }
 
 // 0x801E0768 (4 bytes)
-void CSliph::fn_801E0768() {}
+void CSliph::ExitAttack5Mode() {}
 
 // 0x801E076C (4 bytes)
-void CSliph::fn_801E076C() {}
+void CSliph::EnterAttack6Mode() {}
 
 // 0x801E0770 (104 bytes)
-void CSliph::fn_801E0770(float) {
+void CSliph::AdvanceAttack6Mode(float) {
     if (ModeTime() > 0.5f)
         SetMode(12);
 }
 
 // 0x801E07D8 (4 bytes)
-void CSliph::fn_801E07D8() {}
+void CSliph::ExitAttack6Mode() {}
 
 // 0x801E07DC (4 bytes)
-void CSliph::fn_801E07DC() {}
+void CSliph::EnterAttack7Mode() {}
 
 // 0x801E07E0 (104 bytes)
-void CSliph::fn_801E07E0(float) {
+void CSliph::AdvanceAttack7Mode(float) {
     if (ModeTime() > 0.5f)
         SetMode(12);
 }
 
 // 0x801E0848 (4 bytes)
-void CSliph::fn_801E0848() {}
+void CSliph::ExitAttack7Mode() {}
 
 // 0x801E084C (4 bytes)
-void CSliph::fn_801E084C() {}
+void CSliph::EnterThrowMode() {}
 
 // 0x801E0850 (196 bytes)
-void CSliph::fn_801E0850(float) {
+void CSliph::AdvanceThrowMode(float) {
     m_turningScale = 0.0f;
     if (m_animationHasEnded) {
         SetMode(21);
@@ -257,7 +257,7 @@ void CSliph::fn_801E0850(float) {
 }
 
 // 0x801E0914 (4 bytes)
-void CSliph::fn_801E0914() {}
+void CSliph::ExitThrowMode() {}
 
 // 0x801E0918 (44 bytes)
 extern "C" void fn_801E0918() {

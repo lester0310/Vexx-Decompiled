@@ -9,7 +9,7 @@ static inline void CallVirtual260(void* self, int arg) {
     func((char*)self + offset, arg);
 }
 
-void fn_8017306C(void* self) {
+void LosePowerupAdvance__13CPlayerObjectFR6CActorf(void* self) {
     char* p = (char*)self;
     int arg = 1;
     if (*(int*)(p + 0x8AC) == 0) {

@@ -1,11 +1,11 @@
 // Vexx (GJXP51) - Span Area 1: fn_801afe48
 // Address: 0xfn_801AFE48
-// Symbol: fn_801AFE48
+// Symbol: EnterRollUp__Q26Bosses6CMummyFR6CActor
 
 extern "C" {
-void fn_801B0594(void* self);
+void EnterRollUpMode__Q26Bosses6CMummyFv(void* self);
 
-void fn_801AFE48(void* self) {
-    fn_801B0594(self);
+void EnterRollUp__Q26Bosses6CMummyFR6CActor(void* self) {
+    EnterRollUpMode__Q26Bosses6CMummyFv(self);
 }
 }

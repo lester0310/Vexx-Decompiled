@@ -49,18 +49,18 @@ int IgnoresTargetOutsideLeashRange__7CTikTokCFRC6CActor(Creature* self) {
 }
 
 // 0x801E166C (32 bytes)
-void fn_801E166C(Creature* self) {
+void EnterIgniteMode__7CTikTokFv(Creature* self) {
     ResetTargets__10CGeneralAiFv(self);
 }
 
 // 0x801E168C (72 bytes)
-void fn_801E168C(Creature* self) {
+void AdvanceIgniteMode__7CTikTokFf(Creature* self) {
     if (self->animationDone)
         self->V76(5);
 }
 
 // 0x801E16D4 (4 bytes)
-void fn_801E16D4(Creature*) {}
+void ExitIgniteMode__7CTikTokFv(Creature*) {}
 
 // 0x801E16D8 (56 bytes)
 void EnterAlertOrNextBestMode__7CTikTokFv(Creature* self) {

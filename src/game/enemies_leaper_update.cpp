@@ -87,18 +87,18 @@ void EnterApproachMode__14CBoulderDasherFv(Creature* self) {
 }
 
 // 0x801C30E8 (32 bytes)
-void fn_801C30E8(Creature* self) {
+void EnterPrepareToJumpMode__14CBoulderDasherFv(Creature* self) {
     ResetTargets__10CGeneralAiFv(self);
 }
 
 // 0x801C3108 (72 bytes)
-void fn_801C3108(Creature* self) {
+void AdvancePrepareToJumpMode__14CBoulderDasherFf(Creature* self) {
     if (self->animationDone)
         self->V76(5);
 }
 
 // 0x801C3150 (4 bytes)
-void fn_801C3150() {
+void ExitPrepareToJumpMode__14CBoulderDasherFv() {
 }
 
 // 0x801C3154 (48 bytes)

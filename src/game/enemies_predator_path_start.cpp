@@ -17,17 +17,17 @@ int BounceAndDamagePlayerOnCollision__8CPodlingCFv() {
 }
 
 // 0x801D76D4 (4 bytes)
-void fn_801D76D4() {
+void EnterStunRecoverMode__8CPodlingFv() {
 }
 
 // 0x801D76D8 (68 bytes)
-void fn_801D76D8(Creature* self) {
+void AdvanceStunRecoverMode__8CPodlingFf(Creature* self) {
     if (self->animationDone)
         self->V100();
 }
 
 // 0x801D771C (4 bytes)
-void fn_801D771C() {
+void ExitStunRecoverMode__8CPodlingFv() {
 }
 
 // 0x801D7720 (44 bytes)

@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801D11C0 (264 bytes)
-void fn_801D11C0(Creature* self) {
+void AdvanceHoldPositionMode__8CFlopperFf(Creature* self) {
     static float farthest = Square(5.0f);
     if (Player(self)->InvulnerableTime() < 0.0001f || ActorDistanceSquared(self, Player(self)) > farthest)
         self->V76(5);
@@ -31,78 +31,78 @@ const char* ModeHierarchy__8CFlopperCFv() {
 }
 
 // 0x801D1308 (32 bytes)
-void fn_801D1308(FlyingEnemy* self) {
+void EnterDive__8CFlopperFR6CActor(FlyingEnemy* self) {
     EnterDiveMode__8CFlopperFv(self);
 }
 
 // 0x801D1328 (32 bytes)
-void fn_801D1328(FlyingEnemy* self, float time) {
-    fn_801D0D08(self, time);
+void AdvanceDive__8CFlopperFR6CActorf(FlyingEnemy* self, float time) {
+    AdvanceDiveMode__8CFlopperFf(self, time);
 }
 
 // 0x801D1348 (32 bytes)
-void fn_801D1348(Creature* self) {
-    fn_801D0F24(self);
+void ExitDive__8CFlopperFR6CActor(Creature* self) {
+    ExitDiveMode__8CFlopperFv(self);
 }
 
 // 0x801D1368 (32 bytes)
-void fn_801D1368(Creature* self) {
-    fn_801D1884(self);
+void EnterBump__8CFlopperFR6CActor(Creature* self) {
+    EnterBumpMode__8CFlopperFv(self);
 }
 
 // 0x801D1388 (32 bytes)
-void fn_801D1388(Creature* self) {
-    fn_801D18EC(self);
+void AdvanceBump__8CFlopperFR6CActorf(Creature* self) {
+    AdvanceBumpMode__8CFlopperFf(self);
 }
 
 // 0x801D13A8 (32 bytes)
-void fn_801D13A8(Creature* self) {
-    fn_801D1934(self);
+void ExitBump__8CFlopperFR6CActor(Creature* self) {
+    ExitBumpMode__8CFlopperFv(self);
 }
 
 // 0x801D13C8 (32 bytes)
-void fn_801D13C8(Creature* self) {
-    fn_801D1948(self);
+void EnterLookAround__8CFlopperFR6CActor(Creature* self) {
+    EnterLookAroundMode__8CFlopperFv(self);
 }
 
 // 0x801D13E8 (32 bytes)
-void fn_801D13E8(Creature* self) {
-    fn_801D1988(self);
+void AdvanceLookAround__8CFlopperFR6CActorf(Creature* self) {
+    AdvanceLookAroundMode__8CFlopperFf(self);
 }
 
 // 0x801D1408 (32 bytes)
-void fn_801D1408(Creature* self) {
-    fn_801D19D0(self);
+void ExitLookAround__8CFlopperFR6CActor(Creature* self) {
+    ExitLookAroundMode__8CFlopperFv(self);
 }
 
 // 0x801D1428 (32 bytes)
-void fn_801D1428(Creature* self) {
-    fn_801D1A10(self);
+void EnterJump__8CFlopperFR6CActor(Creature* self) {
+    EnterJumpMode__8CFlopperFv(self);
 }
 
 // 0x801D1448 (32 bytes)
-void fn_801D1448(Creature* self) {
-    fn_801D1068(self);
+void AdvanceJump__8CFlopperFR6CActorf(Creature* self) {
+    AdvanceJumpMode__8CFlopperFf(self);
 }
 
 // 0x801D1468 (32 bytes)
-void fn_801D1468(Creature* self) {
-    fn_801D1A1C(self);
+void ExitJump__8CFlopperFR6CActor(Creature* self) {
+    ExitJumpMode__8CFlopperFv(self);
 }
 
 // 0x801D1488 (32 bytes)
-void fn_801D1488(Creature* self) {
-    fn_801D1A78(self);
+void EnterHoldPosition__8CFlopperFR6CActor(Creature* self) {
+    EnterHoldPositionMode__8CFlopperFv(self);
 }
 
 // 0x801D14A8 (32 bytes)
-void fn_801D14A8(Creature* self) {
-    fn_801D11C0(self);
+void AdvanceHoldPosition__8CFlopperFR6CActorf(Creature* self) {
+    AdvanceHoldPositionMode__8CFlopperFf(self);
 }
 
 // 0x801D14C8 (32 bytes)
-void fn_801D14C8(Creature* self) {
-    fn_801D1A98(self);
+void ExitHoldPosition__8CFlopperFR6CActor(Creature* self) {
+    ExitHoldPositionMode__8CFlopperFv(self);
 }
 
 // 0x801D14E8 (48 bytes)

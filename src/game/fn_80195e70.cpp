@@ -1,5 +1,5 @@
 extern "C" {
-void fn_80195E70(void* actor)
+void InteractAdvance__13CPlayerObjectFR6CActorf(void* actor)
 {
     char* p = static_cast<char*>(actor);
     if (*reinterpret_cast<int*>(p + 0xA34) != 0)

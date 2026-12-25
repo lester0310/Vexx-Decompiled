@@ -11,11 +11,11 @@ extern const float lbl_8027F99C;
 extern const float lbl_8027F9A0;
 void UpdateEffectiveTime__9CParticleFv(void* particle);
 
-float fn_801A3BBC(void);
+float Formula_BtLE1CTtT1o6ABtG1CT1o6__Fv(void);
 }
 
 // 0x801A3BBC
-extern "C" float fn_801A3BBC(void)
+extern "C" float Formula_BtLE1CTtT1o6ABtG1CT1o6__Fv(void)
 {
     float stack_pad[4];
     (void)stack_pad;
