@@ -38,6 +38,9 @@ The three stack exceptions already use `-mps-float`, so its larger frame does no
 | `actor_grid_and_links` | three strings that no code uses | `units/actor_grid_and_links` |
 | `world_effects_front` `fn_801FD0C8` | already in the source: `IsNewStage` is asked although `count` is 0, so it is always true. Ordinary code, but redundant. Without it 48/1934 | `units/world_effects_front` |
 
+Not an exception, but worth a look: `material_manager` puts one constructor under `#pragma interface "render_target_texture"`, so that no separate copy is written. Other units use
+`#pragma interface` too; only the name in the quotes is invented.
+
 ## C. Assembly
 
 | Code | Question for the review |
