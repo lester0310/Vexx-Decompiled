@@ -18,6 +18,7 @@ Adds (2026-12-25):
     (see tools/naming_progress.py). The decompilation figures are below it, smaller.
   - The pending tab lists the open functions; the map and the areas show names
   - History tab with a time slider (see tools/dashboard_history.py)
+  - Pictures for README.md in docs/images/progress (see tools/readme_images.py)
 """
 import argparse
 import datetime
@@ -31,6 +32,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import dashboard_history  # noqa: E402
 from naming_progress import STEPS, read_naming, readable  # noqa: E402
+from readme_images import write_images  # noqa: E402
 from readme_progress import update_readme_file  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -333,12 +335,8 @@ def wrap_text(text, width_px, font_size):
     return lines
 
 
-def build_memory_map(spans, unit_rows, naming=None):
-    """One big square representing the whole DOL code space, divided into
-    sections sized by each span's code bytes. Each section is filled from
-    the bottom by its matched percentage, or by its share of named functions
-    when naming is given. Hover data is attached for the tooltip script."""
-    areas = {area["number"]: area for area in naming["areas"]} if naming else {}
+def map_layout(spans, unit_rows):
+    """(sections, {key: (x, y, w, h)}) of the map, in a square of 1000 by 1000."""
     sections = []
     for span in spans:
         sections.append({"key": "span{:02d}".format(span["number"]), "number": span["number"],
@@ -355,13 +353,22 @@ def build_memory_map(spans, unit_rows, naming=None):
                          "start": None, "end": None, "value": other_value,
                          "matched": sum(u["matched"] for u in outside), "reported": other_value,
                          "units": len(outside), "color": COLOR_UNKNOWN})
-    by_key = {s["key"]: s for s in sections}
     for i, section in enumerate(sections):
         if section["color"] is None:
             section["color"] = SPAN_COLORS[section["number"] - 1]
+    rects = squarify([(s["key"], s["value"]) for s in sections], 1000, 1000)
+    return sections, {key: (rx, ry, rw, rh) for key, rx, ry, rw, rh in rects}
 
+
+def build_memory_map(spans, unit_rows, naming=None):
+    """One big square representing the whole DOL code space, divided into
+    sections sized by each span's code bytes. Each section is filled from
+    the bottom by its matched percentage, or by its share of named functions
+    when naming is given. Hover data is attached for the tooltip script."""
+    areas = {area["number"]: area for area in naming["areas"]} if naming else {}
+    sections, rects = map_layout(spans, unit_rows)
+    by_key = {s["key"]: s for s in sections}
     size = 1000
-    rects = dict((key, (rx, ry, rw, rh)) for key, rx, ry, rw, rh in squarify([(s["key"], s["value"]) for s in sections], size, size))
     parts = ['<svg class="memory-map" viewBox="0 0 {w} {h}" role="img" '
              'aria-label="Treemap of the game code divided into areas, filled by {what}" '
              'preserveAspectRatio="xMidYMid meet">'.format(w=size, h=size, what="named functions" if naming else "matched code")]
@@ -900,6 +907,8 @@ def main():
                            + "window.DASHBOARD_NAMES=" + json.dumps(naming["rows"], ensure_ascii=False, separators=(",", ":")) + ";\n",
                            encoding="utf-8")
     print("Generated {} ({} reported game units)".format(OUTPUT, len(units)))
+    sections, rects = map_layout(spans, unit_data)
+    write_images(naming, STEPS, NAMING_KINDS, [COLOR_UNKNOWN] + SPAN_COLORS, sections, rects, generated.split(" ")[0])
     readme_stats = {
         "units_matched": completed_units, "units_total": len(units),
         "fn_matched": functions_matched, "fn_total": functions_total,

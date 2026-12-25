@@ -17,7 +17,7 @@ __pycache__/
 # Original game assets & extracted binaries (Keep repository clean of proprietary data)
 orig/*/*
 !orig/*/.gitkeep
-GC source code/
+GC source code
 *.dol
 *.rel
 *.elf
@@ -65,7 +65,7 @@ tools/decomp-permuter/nonmatchings/
 # Local agent scratch & reference assets
 .agents/
 .github/copilot-instructions.md
-tools/ref/
+tools/ref
 tools/scratch/
 graphify-out/
 
