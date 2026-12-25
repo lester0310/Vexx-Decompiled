@@ -64,6 +64,12 @@ void fn_801F1A6C(TintedBlurEffect* self) {
     }
 }
 
+struct BlurColor {
+    unsigned char r, g, b, a;
+    BlurColor(unsigned char r_, unsigned char g_, unsigned char b_, unsigned char a_) : r(r_), g(g_), b(b_), a(a_) {}
+};
+void DrawScreen(BlurColor, float x, float y, float z, float width, float height, float u0, float v0, float u1, float v1) __asm__("fn_80012AD8");
+
 // 0x801F2008 (1080 bytes)
 void fn_801F2008(TintedBlurEffect* self, float u0, float v0, float u1, float v1, float width, float height, float x, float y) {
     unsigned char red = static_cast<unsigned char>(self->red * 255.0f);
@@ -72,6 +78,7 @@ void fn_801F2008(TintedBlurEffect* self, float u0, float v0, float u1, float v1,
     float strength = 1.0f;
     float drawnWidth = width;
     float drawnHeight = height;
+    int steps = 16;
     float inset = 0.1f;
     float left = u0;
     float top = v0;
@@ -105,7 +112,6 @@ void fn_801F2008(TintedBlurEffect* self, float u0, float v0, float u1, float v1,
     } else {
         lbl_802A7E34 = 0;
     }
-    int steps = 16;
     float stepWidth = (lastWidth - width) / steps;
     float stepHeight = (lastHeight - height) / steps;
     float stepU = (u1 - u0) * inset / steps;
@@ -121,12 +127,7 @@ void fn_801F2008(TintedBlurEffect* self, float u0, float v0, float u1, float v1,
         } else {
             strength = 1.0f;
         }
-        VertexColor color;
-        color.r = red;
-        color.g = green;
-        color.b = blue;
-        color.a = static_cast<int>(strength * 255.0f);
-        fn_80012AD8(color, x + width * 0.5f - drawnWidth * 0.5f, y + height * 0.5f - drawnHeight * 0.5f, 1.0f, drawnWidth, drawnHeight,
+        DrawScreen(BlurColor(red, green, blue, static_cast<unsigned char>(strength * 255.0f)), x + width * 0.5f - drawnWidth * 0.5f, y + height * 0.5f - drawnHeight * 0.5f, 1.0f, drawnWidth, drawnHeight,
             left, top, right, bottom);
         drawnWidth += stepWidth;
         drawnHeight += stepHeight;
