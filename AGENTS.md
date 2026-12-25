@@ -29,6 +29,7 @@ units (`libm_*`, `libgcc_*`) are `.c`.
 | Diff and dump tools | `tools/diff/` |
 | Shape search (prober, permuter, near-match kit) | `tools/search/`, `tools/decomp-permuter/` |
 | PS2 name matcher and PS2 disassembler (`ps2_disasm.py`) | `tools/names/` |
+| Function names with their evidence, and the only tool that renames (`rename.py`) | `tools/names/names.tsv`, `tools/names/` |
 | Tool tests | `tests/` (`python3 -m unittest discover -s tests`) |
 
 Rebuild one object with `ninja build/GJXP51/src/game/<name>.o`; print its
@@ -54,7 +55,11 @@ Full rules: [`analysis-notes/README.md`](analysis-notes/README.md).
   then `grep -i <fn_name> analysis-notes/runs/ps2-gc-function-matches.tsv`.
   The `confidence` column is high (94–100% correct on held-out names),
   medium (85–95%) or low (about 65%). All are suggestions, not facts: confirm
-  against the code before relying on them, and do not rename symbols in bulk.
+  against the code before relying on them (`python3 tools/names/verify_names.py <address> <name>`).
+- **Renames:** by decision on 2026-12-24, renames in batches are allowed under the approved plan
+  [`2026-12-25-naming-phase.md`](analysis-notes/sessions/2026-12-25-naming-phase.md), and only that way: add a row with its evidence to
+  `tools/names/names.tsv`, run `python3 tools/names/rename.py` (dry run, then `--write`), then the gates.
+  Never rename by hand. Notes keep the old names: search `names.tsv` for the address to find the new one.
 - **Machine output** (dumps, bundles, run logs) goes in `analysis-notes/runs/`,
   which is git-ignored.
 

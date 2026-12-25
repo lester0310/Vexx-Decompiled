@@ -129,7 +129,7 @@
   ],
   [
    "_._7CSounds",
-   "fn_80080D74"
+   "__dt__7CSoundsFv"
   ],
   [
    "_._11TimerVector",
@@ -318,6 +318,10 @@
   [
    "DeleteChildren__10OctreeNode",
    "fn_80247928"
+  ],
+  [
+   "__ct__Q25x_std60list_P13AudioInstance_Q25x_std27allocator_P13AudioInstance__FRCQ25x_std27allocator_P13AudioInstance_",
+   "__ct__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>FRCQ25x_std27allocator<P13AudioInstance>"
   ]
  ],
  "scene_level_management_suite.o": [
@@ -527,7 +531,7 @@
   ],
   [
    "_._11SoundObject",
-   "fn_80080D74"
+   "__dt__7CSoundsFv"
   ],
   [
    "_._12PortalObject",
@@ -901,7 +905,7 @@
   ],
   [
    "Load__16CBaseRenderStageR3IffiiPCi9mesh_type",
-   "fn_8007244C"
+   "Load__16CBaseRenderStageFR3IffiiPCi9mesh_type"
   ],
   [
    "OverrideShaderOnSkybox__16CMaterialManageri",
@@ -1268,10 +1272,6 @@
    "PS2_MPEG::SetOrigin"
   ],
   [
-   "THPPlayerInit__Fi",
-   "fn_802059C8"
-  ],
-  [
    "THPPlayerOpen__FPCc",
    "fn_80205AFC"
   ],
@@ -1365,10 +1365,6 @@
   ]
  ],
  "thp_player.o": [
-  [
-   "THPPlayerInit__Fi",
-   "fn_802059C8"
-  ],
   [
    "THPPlayerOpen__FPCc",
    "fn_80205AFC"
@@ -2130,6 +2126,10 @@
   [
    "GetAnimEntry",
    "GetResourceEntry__27TResourceManagerCFUi"
+  ],
+  [
+   "push_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FRC41TResourceHandle_Q24Anim15CSkeletonStream_",
+   "push_back__Q25x_std116vector<41TResourceHandle<Q24Anim15CSkeletonStream>,Q25x_std54allocator<41TResourceHandle<Q24Anim15CSkeletonStream>>>FRC41TResourceHandle<Q24Anim15CSkeletonStream>"
   ]
  ],
  "texture_resource_manager.o": [
@@ -2671,7 +2671,7 @@
   ],
   [
    "u32ToString__3IffUi",
-   "fn_800B4134"
+   "u32ToString__3IffFUi"
   ],
   [
    "__builtin_vec_new",
@@ -3609,7 +3609,7 @@
   ],
   [
    "_._9CAutoSpin",
-   "fn_80100510"
+   "__dt__9CAutoSpinFv"
   ],
   [
    "_._Q212CActorTimers6Timers",
@@ -4226,6 +4226,10 @@
   [
    "erase__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FP17safe_ptr_6CActor_",
    "erase__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>FP17safe_ptr<6CActor>"
+  ],
+  [
+   "__ct__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__FRCQ25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect_",
+   "__ct__Q25x_std108vector<PQ215CPostProcessing17CFullscreenEffect,Q25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>>FRCQ25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>"
   ]
  ],
  "text_fonts.o": [
@@ -5321,7 +5325,7 @@
   ],
   [
    "__t9AudioList1ZP13AudioInstanceRC14AudioAllocator",
-   "fn_8024C61C"
+   "__ct__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>FRCQ25x_std27allocator<P13AudioInstance>"
   ],
   [
    "begin__t9AudioList1ZP13AudioInstance",
@@ -5363,7 +5367,7 @@
  "accum_timer.o": [
   [
    "__11accum_timer",
-   "fn_8000D390"
+   "__ct__11accum_timerFv"
   ],
   [
    "Clear__11accum_timer",
@@ -6438,7 +6442,7 @@
  "render_grid_inlines.o": [
   [
    "pop_back__Q25x_stdt6vector2ZP7CPortalZQ25x_stdt9allocator1ZP7CPortal",
-   "fn_80244F1C"
+   "pop_back__Q25x_std48vector<P7CPortal,Q25x_std20allocator<P7CPortal>>Fv"
   ],
   [
    "__Q25x_stdt6vector2ZPQ25x_std13TTag_80244E84ZQ25x_stdt9allocator1ZPQ25x_std13TTag_80244E84RCQ25x_stdt9allocator1ZPQ25x_std13TTag_80244E84",
@@ -6455,6 +6459,10 @@
   [
    "reserve__Q25x_stdt6vector2ZPQ25x_std13TTag_80244EACZQ25x_stdt9allocator1ZPQ25x_std13TTag_80244EACUi",
    "fn_80244D50"
+  ],
+  [
+   "pop_back__Q25x_std48vector_P7CPortal_Q25x_std20allocator_P7CPortal__Fv",
+   "pop_back__Q25x_std48vector<P7CPortal,Q25x_std20allocator<P7CPortal>>Fv"
   ]
  ],
  "spring_manager_inlines.o": [
@@ -7236,34 +7244,10 @@
    "view::SetMatrixLocked"
   ]
  ],
- "sdk_gx_framebuffer.o": [
-  [
-   "__cvt_fp2unsigned",
-   "fn_800048A0"
-  ]
- ],
- "sdk_ax_voice.o": [
-  [
-   "__cvt_fp2unsigned",
-   "fn_800048A0"
-  ]
- ],
  "sdk_os_alarm.o": [
   [
    "__div2i",
    "thunk_FUN_8003e414"
-  ]
- ],
- "sdk_gx_pixel.o": [
-  [
-   "__cvt_fp2unsigned",
-   "fn_800048A0"
-  ]
- ],
- "sdk_os_context.o": [
-  [
-   "__cvt_fp2unsigned",
-   "fn_800048A0"
   ]
  ],
  "sdk_os_reset_switch.o": [
@@ -7481,19 +7465,15 @@
   ],
   [
    "_._11accum_timer",
-   "fn_8000D3C0"
+   "__dt__11accum_timerFv"
   ],
   [
    "__11accum_timer",
-   "fn_8000D390"
+   "__ct__11accum_timerFv"
   ],
   [
    "_._4view",
    "fn_8001166C"
-  ],
-  [
-   "__main",
-   "fn_8003E360"
   ],
   [
    "__static_initialization_and_destruction_0",
@@ -8428,7 +8408,7 @@
   ],
   [
    "__t9AudioList1ZP13AudioInstanceRC14AudioAllocator",
-   "fn_8024C61C"
+   "__ct__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>FRCQ25x_std27allocator<P13AudioInstance>"
   ],
   [
    "bBlockingRead",
@@ -9122,7 +9102,7 @@
   ],
   [
    "AddSphereParts__18CCollisionGeometryif",
-   "fn_8011D320"
+   "AddSphereParts__18CCollisionGeometryFif"
   ],
   [
    "AddEllipsoidPart__18CCollisionGeometryRC7vector3",
@@ -9232,7 +9212,7 @@
  "actor_health.o": [
   [
    "__12CActorHealth",
-   "fn_800FE340"
+   "__ct__12CActorHealthFv"
   ],
   [
    "ParseProperty__12CActorHealthR15CTextFileParser",
@@ -9424,7 +9404,7 @@
   ],
   [
    "_._9CAutoSpin",
-   "fn_80100510"
+   "__dt__9CAutoSpinFv"
   ],
   [
    "_._8CCounter",
@@ -9635,7 +9615,7 @@
   ],
   [
    "IsProperty__16CDamageBehaviourRC15CTextFileParser",
-   "fn_80102120"
+   "IsProperty__16CDamageBehaviourFRC15CTextFileParser"
   ],
   [
    "ApplyEntryDamage__16CDamageBehaviourR7CTargetT1",
@@ -9817,7 +9797,7 @@
   ],
   [
    "Load__16CBaseRenderStageR3IffiiPCi9mesh_type",
-   "fn_8007244C"
+   "Load__16CBaseRenderStageFR3IffiiPCi9mesh_type"
   ],
   [
    "Load__13CBaseMaterialR3IffiiPCi9mesh_type",
@@ -10112,6 +10092,10 @@
   [
    "__builtin_vec_new",
    "__nwa__FUiPCci"
+  ],
+  [
+   "pop_back__Q25x_std48vector_P7CPortal_Q25x_std20allocator_P7CPortal__Fv",
+   "pop_back__Q25x_std48vector<P7CPortal,Q25x_std20allocator<P7CPortal>>Fv"
   ]
  ],
  "actor_grid_setup.o": [
@@ -11026,7 +11010,7 @@
   ],
   [
    "PostRender__27CMotionBlurFullscreenEffect",
-   "fn_8007B310"
+   "PostRender__27CMotionBlurFullscreenEffectFv"
   ],
   [
    "Display__27CMotionBlurFullscreenEffect",
@@ -11044,7 +11028,7 @@
  "post_effects.o": [
   [
    "__16FullscreenVectorRC9allocator",
-   "fn_802309D0"
+   "__ct__Q25x_std108vector<PQ215CPostProcessing17CFullscreenEffect,Q25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>>FRCQ25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>"
   ],
   [
    "_._16FullscreenVector",
@@ -11078,7 +11062,7 @@
  "post_processing.o": [
   [
    "__16FullscreenVectorRC9allocator",
-   "fn_802309D0"
+   "__ct__Q25x_std108vector<PQ215CPostProcessing17CFullscreenEffect,Q25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>>FRCQ25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>"
   ],
   [
    "_._16FullscreenVector",
@@ -11372,6 +11356,10 @@
   [
    "__builtin_new",
    "__nw__FUi"
+  ],
+  [
+   "push_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FRC41TResourceHandle_Q24Anim15CSkeletonStream_",
+   "push_back__Q25x_std116vector<41TResourceHandle<Q24Anim15CSkeletonStream>,Q25x_std54allocator<41TResourceHandle<Q24Anim15CSkeletonStream>>>FRC41TResourceHandle<Q24Anim15CSkeletonStream>"
   ]
  ],
  "video_actor.o": [
@@ -11533,7 +11521,7 @@
   ],
   [
    "_._9CAutoSpin",
-   "fn_80100510"
+   "__dt__9CAutoSpinFv"
   ],
   [
    "ParseProperty__9CAutoSpinR15CTextFileParser",
@@ -12379,7 +12367,7 @@
   ],
   [
    "GetTrackingId__C9CParticle",
-   "fn_8009F55C"
+   "GetTrackingId__9CParticleCFv"
   ],
   [
    "SetTrackingId__9CParticlei",
@@ -12415,7 +12403,7 @@
   ],
   [
    "_._7CSounds",
-   "fn_80080D74"
+   "__dt__7CSoundsFv"
   ],
   [
    "RemoveListOne__15CParticleSystemP9CParticle",
@@ -13082,7 +13070,7 @@
   ],
   [
    "__14CActorTypeInfo",
-   "fn_800D94D0"
+   "__ct__14CActorTypeInfoFv"
   ],
   [
    "Setup__14CActorTypeInfo",
@@ -15588,7 +15576,7 @@
   ],
   [
    "LoadParticlePak__16CPreCacheManagerRCQ25x_std6stringRCQ25x_stdt6vector2ZQ25x_std6stringZQ25x_stdt9allocator1ZQ25x_std6string",
-   "fn_80054D5C"
+   "LoadParticlePakFile__16CPreCacheManagerFRQ25x_std6stringRQ25x_std60vector<Q25x_std6string,Q25x_std26allocator<Q25x_std6string>>"
   ],
   [
    "LoadPreCacheFiles__16CPreCacheManagerRCQ25x_std7strings",
@@ -15808,7 +15796,7 @@
   ],
   [
    "push_back__Q25x_stdt6vector2Zt15CResourceHandle1Z20CAnimResourceManagerZQ25x_stdt9allocator1Zt15CResourceHandle1Z20CAnimResourceManagerRCt15CResourceHandle1Z20CAnimResourceManager",
-   "fn_8022A714"
+   "push_back__Q25x_std116vector<41TResourceHandle<Q24Anim15CSkeletonStream>,Q25x_std54allocator<41TResourceHandle<Q24Anim15CSkeletonStream>>>FRC41TResourceHandle<Q24Anim15CSkeletonStream>"
   ],
   [
    "push_back__Q25x_stdt6vector2Zt15CResourceHandle1Z20CMeshResourceManagerZQ25x_stdt9allocator1Zt15CResourceHandle1Z20CMeshResourceManagerRCt15CResourceHandle1Z20CMeshResourceManager",
@@ -15833,6 +15821,24 @@
   [
    "size__CQ25x_std6string",
    "fn_80229BA0"
+  ]
+ ],
+ "actor_skeletal_anim_tail_suite.o": [
+  [
+   "push_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FRC41TResourceHandle_Q24Anim15CSkeletonStream_",
+   "push_back__Q25x_std116vector<41TResourceHandle<Q24Anim15CSkeletonStream>,Q25x_std54allocator<41TResourceHandle<Q24Anim15CSkeletonStream>>>FRC41TResourceHandle<Q24Anim15CSkeletonStream>"
+  ]
+ ],
+ "resource_manager_entries.o": [
+  [
+   "push_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FRC41TResourceHandle_Q24Anim15CSkeletonStream_",
+   "push_back__Q25x_std116vector<41TResourceHandle<Q24Anim15CSkeletonStream>,Q25x_std54allocator<41TResourceHandle<Q24Anim15CSkeletonStream>>>FRC41TResourceHandle<Q24Anim15CSkeletonStream>"
+  ]
+ ],
+ "engine_camera_mesh_transform_suite.o": [
+  [
+   "pop_back__Q25x_std48vector_P7CPortal_Q25x_std20allocator_P7CPortal__Fv",
+   "pop_back__Q25x_std48vector<P7CPortal,Q25x_std20allocator<P7CPortal>>Fv"
   ]
  ]
 }

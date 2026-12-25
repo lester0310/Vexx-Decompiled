@@ -230,7 +230,30 @@ def main() -> int:
     return status
 
 
+def rounds(pairs):
+    """Split the pairs so that no round has a target twice: objcopy refuses that in one call.
+
+    Two spellings of one function in an object are normal: a method and an `extern "C"` name."""
+    split = []
+    for pair in pairs:
+        for part in split:
+            if all(pair[1] != other[1] for other in part):
+                part.append(pair)
+                break
+        else:
+            split.append([pair])
+    return split
+
+
 def rename(obj: Path, pairs) -> int:
+    for part in rounds(pairs):
+        status = rename_round(obj, part)
+        if status:
+            return status
+    return 0
+
+
+def rename_round(obj: Path, pairs) -> int:
     args = [str(OBJCOPY)]
     for old, new, *flags in pairs:
         args += ["--redefine-sym", "%s=%s" % (old, new)]

@@ -31,7 +31,7 @@ ALIASES = {
     "_._t8safe_ptr1Z6CActor": "__dt_t8safe_ptr1Z6CActor",
     # AudioInstance: x_std::list<AudioInstance*> member instantiations live at
     # fn_8024Cxxx in symbols.txt; the retail objects keep the mangled names.
-    "__ct__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>FRCQ25x_std27allocator<P13AudioInstance>": "fn_8024C61C",
+    "__ct__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>FRCQ25x_std27allocator<P13AudioInstance>": "__ct__Q25x_std60list_P13AudioInstance_Q25x_std27allocator_P13AudioInstance__FRCQ25x_std27allocator_P13AudioInstance_",
     "__dt__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv": "fn_8024C558",
     "begin__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv": "fn_8024C600",
     "clear__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv": "fn_8024C4C4",

@@ -815,7 +815,7 @@ void fn_8007C270(Data_ssing__15CPostProcessing*);
 void fn_8007C2D8(Data_ssing__15CPostProcessing*);
 void fn_8007F9A8(int, Enemy*);
 int fn_80080D24(int);
-void fn_80080D74(int, int);
+void __dt__7CSoundsFv(int, int);
 void fn_80086518(int);
 void fn_80086554(int);
 void fn_80086590(int);

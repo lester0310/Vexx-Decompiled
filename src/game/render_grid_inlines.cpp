@@ -39,7 +39,7 @@ void fn_80244EAC(PointerVector* self, void* const& value) {
 
 extern "C" {
 // 0x80244F1C (16 bytes)
-void fn_80244F1C(PointerVector* self) { self->popItem(); }
+void pop_back__Q25x_std48vector_P7CPortal_Q25x_std20allocator_P7CPortal__Fv(PointerVector* self) { self->popItem(); }
 }
 
 extern "C" {

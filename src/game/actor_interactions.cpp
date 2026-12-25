@@ -21,14 +21,14 @@ void fn_800D43D0(LifeActor* a, LifeActor* other) { a->notify(30, other); }
 
 extern int lbl_8030A96C[];
 void* fn_80080D24(void*);
-void fn_80080D74(void*, int);
+void __dt__7CSoundsFv(void*, int);
 int fn_8007F2B4(void*, int, int, int);
 int fn_800D4410(LifeActor* a, int sound, int option) {
     int result = 0;
     if (!lbl_8030A96C[1]) {
         if (!a->sounds) {
             void* sounds = fn_80080D24(__nw__19CGameClassAllocatorUi(24));
-            if (a->sounds) fn_80080D74(a->sounds, 3);
+            if (a->sounds) __dt__7CSoundsFv(a->sounds, 3);
             a->sounds = sounds;
         }
         result = fn_8007F2B4(a->sounds, sound, option, 1);

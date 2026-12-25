@@ -26,7 +26,7 @@ void fn_0x80229DC4(HandleVector<MeshHandle>*, int);
 void fn_0x80229F10(HandleVector<AnimHandle>*, int);
 void fn_8022A604(HandleVector<TextureHandle>*, const TextureHandle&);
 void fn_8022A68C(HandleVector<MeshHandle>*, const MeshHandle&);
-void fn_8022A714(HandleVector<AnimHandle>*, const AnimHandle&);
+void push_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FRC41TResourceHandle_Q24Anim15CSkeletonStream_(HandleVector<AnimHandle>*, const AnimHandle&);
 void fn_0x8022A524(HandleVector<TextureHandle>*);
 void fn_0x8022A558(HandleVector<MeshHandle>*);
 void fn_0x8022A58C(HandleVector<AnimHandle>*);
@@ -155,7 +155,7 @@ void fn_800AC0FC(unsigned int index) {
         for (unsigned int i = 0; i < _gResourceCacheManager->animations.size(); i++)
             if (_gResourceCacheManager->animations[i].index == index)
                 return;
-        fn_8022A714(&_gResourceCacheManager->animations, handle);
+        push_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FRC41TResourceHandle_Q24Anim15CSkeletonStream_(&_gResourceCacheManager->animations, handle);
     }
 }
 

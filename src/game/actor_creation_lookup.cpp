@@ -48,7 +48,7 @@ int fn_800D6E6C(const CreationActor* a, int& value, CreationVector& offset) {
 
 void Update__6CActorFf(CreationActor*, float);
 void SetUpdateGridPlacement__6CActorFv(CreationActor*);
-void fn_80080D74(void*, int);
+void __dt__7CSoundsFv(void*, int);
 void fn_800D20B0(int, int);
 void fn_800D6F20(CreationActor* a, float dt) { Update__6CActorFf(a, dt); }
 void SetNeverUpdates__6CActorFi(CreationActor* a, int never) {
@@ -57,7 +57,7 @@ void SetNeverUpdates__6CActorFi(CreationActor* a, int never) {
     SetUpdateGridPlacement__6CActorFv(a);
 }
 void fn_800D6F80(CreationActor* a) {
-    if (a->sounds) fn_80080D74(a->sounds, 3);
+    if (a->sounds) __dt__7CSoundsFv(a->sounds, 3);
     a->sounds = 0;
 }
 void fn_800D6FC4() { fn_800D20B0(1, 65535); }

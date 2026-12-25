@@ -24,7 +24,7 @@ int Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubsp
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
 void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
 void SuppressParticles__6CActorFi(void*, int);
-void fn_80100510(void*, int);
+void __dt__9CAutoSpinFv(void*, int);
 
 int fn_800D3868() { return 1; }
 void fn_800D3870() {}
@@ -92,6 +92,6 @@ void SetRendered__6CActorFi(char* self, int rendered) {
 }
 
 void fn_800D3AE0() {
-    fn_80100510(lbl_80309E5C, 2);
+    __dt__9CAutoSpinFv(lbl_80309E5C, 2);
 }
 }

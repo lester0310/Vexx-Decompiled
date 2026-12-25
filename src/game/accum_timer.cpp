@@ -23,7 +23,7 @@ accum_timer::accum_timer(void)
     Clear();
 }
 
-extern "C" void fn_8000D3C0(accum_timer* self, int flags)
+extern "C" void __dt__11accum_timerFv(accum_timer* self, int flags)
 {
     if (flags & 1) {
         __builtin_delete(self);

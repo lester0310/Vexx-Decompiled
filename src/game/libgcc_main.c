@@ -1,4 +1,4 @@
-/* fn_8003E2D0: __do_global_ctors, fn_8003E360: __main. From GCC 2.95.3, libgcc2.c (L__main); licence in libgcc.h. */
+/* fn_8003E2D0: __do_global_ctors, __main: __main. From GCC 2.95.3, libgcc2.c (L__main); licence in libgcc.h. */
 
 #include "libgcc.h"
 

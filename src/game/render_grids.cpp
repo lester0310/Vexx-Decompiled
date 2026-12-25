@@ -94,7 +94,7 @@ struct GridVector {
     GridVector(const GridAllocator&);         // fn_80244E84 (tools/sym_fixups.json)
     ~GridVector();                             // fn_80244CB4 (tools/sym_fixups.json)
     void push_back(SquareRenderGrid* const&) __asm__("fn_80244EAC");
-    void pop_back() __asm__("fn_80244F1C");
+    void pop_back() __asm__("pop_back__Q25x_std48vector_P7CPortal_Q25x_std20allocator_P7CPortal__Fv");
     SquareRenderGrid** const& begin() const { return first; }
     SquareRenderGrid** const& end() const { return last; }
     SquareRenderGrid* const& at(unsigned index) const { return first[index]; }

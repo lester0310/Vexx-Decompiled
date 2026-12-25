@@ -62,7 +62,7 @@ struct CAutoSpin : CGameClassAllocator {
 struct CActorHealth : CGameClassAllocator {
     float health;  // 4
     int words[5];
-    CActorHealth() __asm__("fn_800FE340");
+    CActorHealth() __asm__("__ct__12CActorHealthFv");
     int ParseProperty(CTextFileParser&) __asm__("fn_800FE36C");
     static int IsProperty(const CTextFileParser&) __asm__("fn_800FE3BC");
 };
@@ -103,7 +103,7 @@ struct CDamageBehaviour : CGameClassAllocator {
     CDamageBehaviour() __asm__("fn_80102078");
     ~CDamageBehaviour();
     int ParseProperty(CTextFileParser&) __asm__("fn_801020D0");
-    static int IsProperty(const CTextFileParser&) __asm__("fn_80102120");
+    static int IsProperty(const CTextFileParser&) __asm__("IsProperty__16CDamageBehaviourFRC15CTextFileParser");
 };
 struct CActorKeySequence : CGameClassAllocator {
     int kind;                // 4: the base takes the first word

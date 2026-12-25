@@ -695,7 +695,7 @@ void fn_80064184(const CSpawnLinkEvent* self, CActor*, CActor* source, CActor* t
 
 extern "C" {
 // 0x800644D0 (676 bytes): fn_800644D0
-const void* fn_8009F55C(const CParticle*);
+const void* GetTrackingId__9CParticleCFv(const CParticle*);
 int fn_8009D2F8(const CParticle*, LinkVector3* normal);
 
 static inline void SetAngles(CActor* actor, float x, float y, float z) {
@@ -729,7 +729,7 @@ void fn_800644D0(const CSpawnLinkEvent* self, CParticle* particle) {
         Assign(position, self->offset);
         break;
     }
-    CActor* spawned = SpawnActor__6CLevelFPCvPCcPCcRC7vector3P6CActor(level, fn_8009F55C(particle), nickname, name, position, 0);
+    CActor* spawned = SpawnActor__6CLevelFPCvPCcPCcRC7vector3P6CActor(level, GetTrackingId__9CParticleCFv(particle), nickname, name, position, 0);
     if (spawned) {
         fn_80063C30(self, spawned, 0, 0);
         if (self->options & 2) {
@@ -963,7 +963,7 @@ void fn_80064AF4(const CParticleSpawnLinkEvent* self, CParticle* particle) {
     vars.Clear();
     if (self->relationship != 1)
         vars.actor.link(owner);
-    vars.type = fn_8009F55C(particle);
+    vars.type = GetTrackingId__9CParticleCFv(particle);
     vars.unknown1C = particle->unknown0BC;
     CParticle* spawned;
     ParticleWorld* world;

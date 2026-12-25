@@ -413,7 +413,7 @@ int* fn_8023070C(x_std::vector<int>* self, int* position);
 void fn_802307A0(x_std::vector<int>* self, int flags);
 void fn_8023083C(x_std::vector<int>* self, unsigned int count);
 void fn_80230960(x_std::vector<int>* self, const int& value);
-x_std::vector<int>* fn_802309D0(x_std::vector<int>* self);
+x_std::vector<int>* __ct__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__FRCQ25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect_(x_std::vector<int>* self);
 void fn_0x802309F8(x_std::vector<int>* self);
 int* fn_80230A08(x_std::vector<int>* self, int* position);
 int* fn_80230A9C(int* first, int* last, const int& value);
@@ -737,7 +737,7 @@ void fn_80230960(x_std::vector<int>* self, const int& value) {
     self->append(value);
 }
 
-x_std::vector<int>* fn_802309D0(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__FRCQ25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect_(x_std::vector<int>* self) { return self->init(); }
 
 void fn_0x802309F8(x_std::vector<int>* self) { self->pop_back(); }
 

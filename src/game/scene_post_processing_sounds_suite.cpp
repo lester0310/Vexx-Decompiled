@@ -296,7 +296,7 @@ int fn_801393D8(const char* text, const char* format, ...);     // sscanf
 
 void* sym_nw__19CGameClassAllocatorUi(unsigned int);
 CSoundsData* fn_80080D24(void*);
-void fn_80080D74(CSoundsData*, int);
+void __dt__7CSoundsFv(CSoundsData*, int);
 AudioInstance* fn_80080754(CSoundsData*, const CSoundInfo&);
 void fn_80081088(CSoundsData*, unsigned int material, int& low, int& high);
 CSoundList* fn_80081184(CSoundsData*, const CSoundInfo&);
@@ -1014,7 +1014,7 @@ CSoundManager* fn_8007EABC(CSoundManager* self) {
     self->heap = 1;
     CSoundsData* sounds = fn_80080D24(sym_nw__19CGameClassAllocatorUi(24));
     if (self->sounds)
-        fn_80080D74(self->sounds, 3);
+        __dt__7CSoundsFv(self->sounds, 3);
     self->enabled = 0;
     self->sounds = sounds;
     self->frame = 0;
@@ -1025,7 +1025,7 @@ CSoundManager* fn_8007EABC(CSoundManager* self) {
 void fn_8007EB28(CSoundManager* self, int flags) {
     UseHeap(self->heap);
     if (self->sounds)
-        fn_80080D74(self->sounds, 3);
+        __dt__7CSoundsFv(self->sounds, 3);
     if (flags & 1)
         operator delete(self);
 }

@@ -154,7 +154,7 @@ ASM_EXCEPTIONS = {
     # SN Systems debugger stub, one hand-written assembly file, approved on 2026-12-22
     # SN library code that is one assembly file in the original, approved on 2026-12-22
     "src/game/sn_runtime_helpers.cpp": {
-        "fn_800048A0": 18,
+        "__cvt_fp2unsigned": 18,
         "fn_800048E8": 1,
         "thunk_FUN_8003e414": 1,
         "thunk_FUN_8003e394": 1,

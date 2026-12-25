@@ -167,7 +167,7 @@ extern int (*_STDIO_FileExists)(const char*);
 void fn_802291C0(StreamVector* self, int count);
 void fn_80245A34(IndexVector* self, int count);
 StreamToken fn_802290EC(AnimResourceManager* manager, const char* name);
-void fn_8022A714(StreamVector* self, const StreamToken& token);
+void push_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FRC41TResourceHandle_Q24Anim15CSkeletonStream_(StreamVector* self, const StreamToken& token);
 void fn_80245EBC(AnimResourceManager* manager, StreamToken token, void (*loaded)(StreamRequest*), void* context);
 int fn_802461C4(int manager, const char* name);
 MorphToken fn_80229600(int manager, const char* name);
@@ -193,7 +193,7 @@ int fn_800FADE0(MeshAnimations* self, const StreamNames* names, MeshState* mesh)
         for (i = 0; i < self->count; ++i) {
             char path[264];
             const char* file = DataFileName__5CGameCFPCc(_g_Game, (*names)[i].skeleton);
-            fn_8022A714(&self->streams, fn_802290EC(_gAnimResourceManager, file));
+            push_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FRC41TResourceHandle_Q24Anim15CSkeletonStream_(&self->streams, fn_802290EC(_gAnimResourceManager, file));
             bool found = false;
             for (unsigned j = 0; j < (unsigned)(self->streams.size() - 1); ++j) {
                 if (same(self->streams[j], self->streams[self->streams.size() - 1])) {

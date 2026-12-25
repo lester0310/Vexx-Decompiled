@@ -572,7 +572,7 @@ void CPreCacheManager::LoadEffect(x_std::string& file) {
     ++loaded[kEffect];
 }
 
-// 0x80054D5C (864 bytes): fn_80054D5C
+// 0x80054D5C (864 bytes): LoadParticlePakFile__16CPreCacheManagerFRQ25x_std6stringRQ25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__
 void CPreCacheManager::LoadParticlePak(const x_std::string& file, const x_std::vector<x_std::string>& names) {
     void* stream = _STDIO_Open(file.data, "rb");
     if (stream) {

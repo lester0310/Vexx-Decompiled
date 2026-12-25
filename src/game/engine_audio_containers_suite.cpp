@@ -345,8 +345,8 @@ ListPosition fn_8024C610(ItemList* self) { return ListPosition(&self->root); }
 }
 
 extern "C" {
-// 0x8024C61C (56 bytes): fn_8024C61C
-ListHeader* fn_8024C61C(ListHeader* self) { return self->init(); }
+// 0x8024C61C (56 bytes): __ct__Q25x_std60list_P13AudioInstance_Q25x_std27allocator_P13AudioInstance__FRCQ25x_std27allocator_P13AudioInstance_
+ListHeader* __ct__Q25x_std60list_P13AudioInstance_Q25x_std27allocator_P13AudioInstance__FRCQ25x_std27allocator_P13AudioInstance_(ListHeader* self) { return self->init(); }
 }
 
 extern "C" {

@@ -131,7 +131,7 @@ void __dt__20CPlainTextFileParserFv(PlainTextFileParser*, int);
 void __ct__23CCompiledTextFileParserFv(CompiledTextFileParser*);
 int OpenStream__23CCompiledTextFileParserFPCvi(CompiledTextFileParser*, const char*, int);
 void __dt__23CCompiledTextFileParserFv(CompiledTextFileParser*, int);
-CActorTypeInfo* fn_800D94D0(void*);
+CActorTypeInfo* __ct__14CActorTypeInfoFv(void*);
 void fn_800D9878(CActorTypeInfo*, int);
 void fn_800AD76C(int*, const char*);
 int fn_800DBDE0(CActorTypeInfo*, Parser*);
@@ -205,7 +205,7 @@ CActorTypeInfo* CActorTypeList::AddTypeInfo(Parser& parser) {
             parser.next();
             continue;
         }
-        CActorTypeInfo* info = fn_800D94D0(__nw__19CGameClassAllocatorUi(sizeof(CActorTypeInfo)));
+        CActorTypeInfo* info = __ct__14CActorTypeInfoFv(__nw__19CGameClassAllocatorUi(sizeof(CActorTypeInfo)));
         char fileName[264];
         GetDataFileName__5CGameCFPCcPc(_g_Game, parser.value(), fileName);
         fn_800AD76C(&info->fileName, fileName);

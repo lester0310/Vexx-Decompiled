@@ -543,8 +543,8 @@ CSoundsData* fn_80080D24(CSoundsData* self) {
 }
 
 extern "C" {
-// 0x80080D74 (76 bytes): fn_80080D74
-void fn_80080D74(CSoundsData* self, int flags) {
+// 0x80080D74 (76 bytes): __dt__7CSoundsFv
+void __dt__7CSoundsFv(CSoundsData* self, int flags) {
     fn_80080DC0(self);
     fn_80231220(&self->sounds, 2);
     if (flags & 1)

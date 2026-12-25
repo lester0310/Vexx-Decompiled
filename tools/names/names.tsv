@@ -1,0 +1,21 @@
+address	name	evidence	confidence	date	note
+0x800048A0	__cvt_fp2unsigned	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8000D390	__ct__11accum_timerFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x8000D3C0	__dt__11accum_timerFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x8003E360	__main	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80054D5C	LoadParticlePakFile__16CPreCacheManagerFRQ25x_std6stringRQ25x_std60vector<Q25x_std6string,Q25x_std26allocator<Q25x_std6string>>	PS2	high	2026-12-25	matcher (string); code agrees: 5 texts, 11 of 11 callees, 1 of 1 callers, 68% of 19 constants; the source calls it a stand-in
+0x8007244C	Load__16CBaseRenderStageFR3IffiiPCi9mesh_type	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 texts, 3 of 4 callees, 29% of 17 constants
+0x8007B310	PostRender__27CMotionBlurFullscreenEffectFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 25% of 4 constants
+0x80080D74	__dt__7CSoundsFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 5 of 5 callers
+0x8009F55C	GetTrackingId__9CParticleCFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x800B4134	u32ToString__3IffFUi	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x800D94D0	__ct__14CActorTypeInfoFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 1 of 1 callers, 34% of 26 constants
+0x800FE340	__ct__12CActorHealthFv	PS2	high	2026-12-25	source and matcher agree; code differs in 16% of 6 constants
+0x80100510	__dt__9CAutoSpinFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
+0x80102120	IsProperty__16CDamageBehaviourFRC15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x8011D320	AddSphereParts__18CCollisionGeometryFif	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x802059C8	THPPlayerInit__Fi	INFERRED	medium	2026-12-25	name from our source
+0x8022A714	push_back__Q25x_std116vector<41TResourceHandle<Q24Anim15CSkeletonStream>,Q25x_std54allocator<41TResourceHandle<Q24Anim15CSkeletonStream>>>FRC41TResourceHandle<Q24Anim15CSkeletonStream>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 1 of 1 callers, 63% of 11 constants; the source calls it a stand-in
+0x802309D0	__ct__Q25x_std108vector<PQ215CPostProcessing17CFullscreenEffect,Q25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>>FRCQ25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it __ct__16FullscreenVectorFRC9allocator
+0x80244F1C	pop_back__Q25x_std48vector<P7CPortal,Q25x_std20allocator<P7CPortal>>Fv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x8024C61C	__ct__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>FRCQ25x_std27allocator<P13AudioInstance>	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 4 of 4 callers, 40% of 5 constants

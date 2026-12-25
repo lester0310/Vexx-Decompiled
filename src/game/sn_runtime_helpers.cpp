@@ -17,9 +17,9 @@ extern const double lbl_80257108 = 2147483648.0; // 2^31
 asm(
     ".text\n"
     ".align 2\n"
-    ".globl fn_800048A0\n"
-    ".type fn_800048A0,@function\n"
-    "fn_800048A0:\n"
+    ".globl __cvt_fp2unsigned\n"
+    ".type __cvt_fp2unsigned,@function\n"
+    "__cvt_fp2unsigned:\n"
     "stwu 1,-16(1)\n"
     "lis 9,lbl_80257108@ha\n"
     "addi 9,9,lbl_80257108@l\n"
@@ -40,7 +40,7 @@ asm(
     ".Lcvt_done:\n"
     "addi 1,1,16\n"
     "blr\n"
-    ".size fn_800048A0,.-fn_800048A0\n"
+    ".size __cvt_fp2unsigned,.-__cvt_fp2unsigned\n"
 );
 
 // 0x800048E8, __shr2u: unsigned 64-bit value >> shift (libgcc __lshrdi3)

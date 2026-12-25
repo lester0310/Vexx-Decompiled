@@ -9,7 +9,7 @@ extern float lbl_802A7A28;
 extern float lbl_802A7A2C;
 extern float lbl_802A7A38;
 
-void fn_8011D320(void*, int, float);
+void AddSphereParts__18CCollisionGeometryFif(void*, int, float);
 void fn_80167504(void*, void*);
 
 extern vector3 lbl_8031E3A8;
@@ -29,7 +29,7 @@ static inline void SetRadius(void* obj, float f) {
 void fn_80167990(void* self) {
     vector3 temp;
     void* r164 = *(void**)((char*)self + 164);
-    fn_8011D320(r164, 9, 0.0f);
+    AddSphereParts__18CCollisionGeometryFif(r164, 9, 0.0f);
 
     void* arr = *(void**)((char*)*(void**)((char*)self + 164) + 12);
     void* o0 = ((void**)arr)[0];

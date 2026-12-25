@@ -61,7 +61,7 @@ void SetCollides__6CActorFi(CActor* self, int collides);
 void AddPhysics__6CActorFv(CActor* self);
 void SetMass__13CBasicPhysicsFf(CPhysics* self, float mass);
 int Move__6CActorFRC7vector3P18CCollisionSubspacei(CActor* self, const vector3& step, void* subspace, int a);
-void fn_8011D320(CActorCollision* self, int a, float b);
+void AddSphereParts__18CCollisionGeometryFif(CActorCollision* self, int a, float b);
 void fn_800C812C(CActor* self);
 void fn_80247410(CCameraPoints* self, int flags); // destructor
 int fn_801175B0(CCosineInterpolation* self, float from, float to, float duration);
@@ -168,7 +168,7 @@ void fn_801135CC(CBlendedCamera* self) {
     self->m_velocity.SetAll(0.0f);
     self->m_lastTarget = self->Position();
     SetCollision__6CActorFfi(self, lbl_802A63D4, 0);
-    fn_8011D320(self->m_collision, 1, 0.0f);
+    AddSphereParts__18CCollisionGeometryFif(self->m_collision, 1, 0.0f);
     CCollisionPart* part = self->m_collision->m_parts[0];
     part->SetRadius(lbl_802A63D4);
     part->m_offset = vector3(0.0f, 0.0f, 0.0f);

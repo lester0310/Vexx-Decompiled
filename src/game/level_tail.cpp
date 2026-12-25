@@ -62,7 +62,7 @@ extern VideoPlayer* lbl_802A4B48;
 void fn_0x80224618(Vector<CActor*>*, int);
 void fn_0x8022473C(Vector<int>*, int);
 Sounds* fn_80080D24(void*);
-void fn_80080D74(Sounds*, int);
+void __dt__7CSoundsFv(Sounds*, int);
 int fn_80047188(Level*);
 ActorType* FindType__14CActorTypeListCFPCc(ActorTypeList*, const char*);
 int AddActorInstances__6CLevelFPCcPC6CActor(Level*, const char*, const CActor*);
@@ -193,7 +193,7 @@ void fn_80050654(Level* level) {
     level->particlesInitialized = 0;
     Sounds* sounds = fn_80080D24(__nw__19CGameClassAllocatorUi(24));
     if (level->sounds)
-        fn_80080D74(level->sounds, 3);
+        __dt__7CSoundsFv(level->sounds, 3);
     level->sounds = sounds;
     fn_80047188(level);
 }

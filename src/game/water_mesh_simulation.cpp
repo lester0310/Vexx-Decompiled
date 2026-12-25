@@ -1244,7 +1244,7 @@ CThirdPersonCamera* fn_80116DA4(const CActor*);     // Camera__15CCameraBehavior
 vector3 fn_80119A34(const CActor*);                 // FocusActorPosition__18CThirdPersonCameraCFv
 vector3 fn_801171C0(const vector3& current, const vector3& target, float rate, int ticks);  // LinearVector3Blend
 void SetCollision__6CActorFfi(CActor*, float, int);
-void fn_8011D320(CCollisionGeometry*, float, int);  // AddSphereParts
+void AddSphereParts__18CCollisionGeometryFif(CCollisionGeometry*, float, int);  // AddSphereParts
 void AddPhysics__6CActorFv(CActor*);
 void SetMass__13CBasicPhysicsFf(CBasicPhysics*, float);
 void SetCollides__6CActorFi(CActor*, int);
@@ -1355,7 +1355,7 @@ void fn_8020F154(CFreeFollowCameraBehavior* self) {
     self->unknown620 = 0.0f;
     self->unknown624 = 0.0f;
     SetCollision__6CActorFfi(self, lbl_802A63D4, 0);
-    fn_8011D320(self->collision, 0.0f, 1);
+    AddSphereParts__18CCollisionGeometryFif(self->collision, 0.0f, 1);
     CCollisionPart* part = self->collision->parts[0];
     part->SetRadius(lbl_802A63D4);
     part->offset = vector3(0.0f, 0.0f, 0.0f);

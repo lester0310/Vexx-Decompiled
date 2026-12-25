@@ -165,7 +165,7 @@ void fn_8022A68C(x_std::vector<HandleB>* self, const HandleB& value) {
     self->append(value);
 }
 
-void fn_8022A714(x_std::vector<HandleC>* self, const HandleC& value) {
+void push_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FRC41TResourceHandle_Q24Anim15CSkeletonStream_(x_std::vector<HandleC>* self, const HandleC& value) {
     if (self->capacity <= self->last)
         fn_802291C0(self, self->size() + 1);
     self->append(value);
