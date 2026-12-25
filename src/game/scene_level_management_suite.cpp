@@ -662,12 +662,7 @@ inline void UpdateSortedActors(Level* level, Vector<CActor*>& actors, const floa
 inline Camera* CameraAt(const Level* level, int index) {
     return index >= 0 && index < level->cameras.Size() ? level->cameras[index] : 0;
 }
-inline bool HasCamera(const Level* level) {
-    bool has = true;
-    if (!(fn_80050A00(level) > 0))
-        has = false;
-    return has;
-}
+inline bool HasCamera(const Level* level) { return fn_80050A00(level) > 0; }
 
 inline void SetActorId(Level* level, CActor* actor) {
     unsigned int id = actor->id;
@@ -1718,7 +1713,8 @@ void fn_8004AEA4(Level* level, const float* times, const QuickVector<CActor*>& a
 void fn_8004B290(Level* level, const float* times) { UpdateSortedActors(level, level->earlyActors, times); }
 
 void CLevel_Render(Level* level) {
-    level->currentCamera = 0;
+    Camera* camera = 0;
+    level->currentCamera = camera;
     if (lbl_802A4B48)
         lbl_802A4B48->Render();
     if (level->loadState == 0 || level->loadState == 11) {
@@ -1728,7 +1724,7 @@ void CLevel_Render(Level* level) {
                 CLevel_SetupPostRenderSpecialEffects(level, cameras[0]);
             CameraReverseIterator it;
             for (it.position = cameras.last; it != cameras.first; ++it) {
-                Camera* camera = *it;
+                camera = *it;
                 if (camera->active) {
                     level->currentCamera = camera;
                     fn_8004C7D0(level, camera);
@@ -1743,7 +1739,7 @@ void CLevel_Render(Level* level) {
                 fn_800517F8(level, cameras[0]);
             }
             for (it.position = cameras.last; it != cameras.first; ++it) {
-                Camera* camera = *it;
+                camera = *it;
                 if (camera->active) {
                     level->currentCamera = camera;
                     fn_8004C7D0(level, camera);
@@ -1753,7 +1749,7 @@ void CLevel_Render(Level* level) {
                 }
             }
             for (it.position = cameras.last; it != cameras.first; ++it) {
-                Camera* camera = *it;
+                camera = *it;
                 if (camera->active) {
                     level->currentCamera = camera;
                     fn_8004C7D0(level, camera);
