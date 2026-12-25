@@ -39,6 +39,24 @@ Drawing of the shimmer effect, two almost equal functions. Earlier attempts are 
     Test only: an `if/else` at this place that sets an unread float in both arms gives the same 5 and 29 as the dead `else` (13 if only in the loop arm, 73 if only in the else arm). A plain `if` without `else` has no effect.
     So a leftover of this animation is a possible cause, but the PS2 block has no `else` and does not prove the form.
   - With that test block, no form of the two zeros (own variables, shared `u0`/`v0`, set in both arms of a condition) removes the last 5 of `fn_801F3A50`.
+- 2026-12-24 (Fable pass, match/fable-shimmer): 23 measured forms, source unchanged: 84 (`fn_801F3A50`) and 99 (`fn_801F3208`) remain. Test forms only, none kept:
+  - **`fn_801F3A50` is 0 of 525 with two inferred pieces**, so its last 5 are explained. (1) The known dead `if/else` (`float ax; if (self->state == 1) ax = 1.0f; else ax = 2.0f;`), once in the loop arm
+    after `getViewMatrix` and once **anywhere** in the else arm (first statement, before `getViewMatrix`, or even after `SetWarp(1, ...)`: all 0). Only in the loop arm: 8.
+    (2) A float variable of the function that is assigned inside the argument and again in the tail: `float zero;` ... `SetWarp(1, 1.0f, 1.0f, zero = 0.0f, 0.0f);` ... `zero = 0.0f; fn_800137F8(1, 1, 0, 1.0f, zero, ...)`.
+    `fn_801F3208` with both: 27 of 530. Piece (2) alone, without the dead block: 79 and 97.
+  - Mechanism of `fmr f13,f31; stfsx f13` (dumps `-dj -ds -dG -dt`): the four stores of the else arm are `stfsx`, so all four float arguments were constants when `SetWarp` was inlined
+    (`integrate.c` `try_constants` changes the index register to `16` only when the whole store stays valid; a float constant makes it fail. A variable as argument gives `stfs f,16(rN)`, which is why the
+    earlier "zero as a variable" test left 2). An assignment used as argument value (`zero = 0.0f`) returns the constant to the inliner (`store_expr`), and also sets a pseudo that lives past the block.
+    In cse2 the load becomes a copy of the 0.0 of `beginMaterials` (`f31`), and the long-lived pseudo becomes the head of the class (`make_regs_eqv`: used outside the path and last used later), so the
+    stores keep it. A literal gives a block-local pseudo; cse2 replaces it by `f31` (our `stfsx f31`). gcse is not involved: it only shares the `lis`.
+  - The dead block acts in cse1 only: its two arms are deleted right after cse1 (`delete_trivially_dead_insns`), before gcse and cse2.
+  - `fn_801F3208`, the 27 that remain with both pieces: retail reads `_s_pPostProcessing` in the else arm through the `lis r29` of the function start (ours: `lis r9` at the start and a new `lis r30` in the else arm,
+    one instruction more), so the constant 1 is in `r30` (ours `r29`), and the zero copy is `f11` (ours `f13`). In the cse2 dump of `fn_801F3A50` the else arm uses the start's register (reg 93), in `fn_801F3208` it does not.
+    Removing one label on the way (the fog test, test only) does not change it, so it is not the path limit of 10.
+  - No effect on `fn_801F3208`: place of the dead block in the else arm (four places, all 27), block only in the loop arm (28).
+  - Best next idea: (a) for `fn_801F3208`, compare the cse2 path from insn 40 (`high` of `_s_pPostProcessing`) to the else arm between the two functions; the `missing` flag form is the only source difference
+    on that way (`r31` = `missing` is the index 0 in the else arm, so the flag form is right in kind). (b) Find the real statement behind piece (2): a value that is set in the `SetWarp(1, ...)` call of the else arm
+    and again before the last `fn_800137F8`; and behind piece (1): it may stand at the end of the else arm, not only at the manager test.
 
 ## Blockers
 
