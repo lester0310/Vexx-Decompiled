@@ -2,7 +2,7 @@
 unit: game/wall_climber_move
 symbol: fn_801E8C94
 status: near-match
-score: 0/3
+score: 1/3
 updated: 2026-12-24
 levers: []
 ---
@@ -17,10 +17,17 @@ Moves of an enemy that climbs walls. Earlier attempts are in [enemies_wallclimbe
 
 - 2026-12-24: `fn_801E87E0` 6 to 3 differences: `CanHold(hit)` tests material and face in two `if` statements.
 
+- 2026-12-24 (match/leftovers): **`fn_801E894C` 210/210** (1 of 3 exact). `length > 0.0f` has its own arm that scales, and the `else` arm (cross product) tests and scales again: the compiler merges both scalings.
+  With `if (!(length > 0.0f)) {...} if (length > 0.0f)` cse sees through and drops a copy of the address and a `result = 0`. `result` is declared after the position is set.
+- 2026-12-24: `fn_801E87E0` still 3 of 91, about 150 more forms. New: retail's `r3` means that the comparison lives in a variable that the allocator treats as global (used in more than one block) with a copy to
+  `result`. `int ok; if (normal) ok = <test>; else ok = 1; result = ok;` gives `mfcr r3; clrlwi r3; ...; mr r11,r3` but the other arm then also goes through `r3` (4 differ: `li r3,1` in place of `li r11,1`). Missing: a
+  form in which only the second arm writes `result` directly.
+- 2026-12-24: `fn_801E8C94` still 11 of 393, about 60 more forms. Exact cause: address of `hit` (pseudo 286) 6 uses / 131 instructions, address of `normal` in the last part (507) 3 uses / 33. Retail needs 507 first: one
+  instruction less between `fn_801E87E0(self, probe.collision, &normal, &step)` and the last `fn_801E894C`, or two more in the life of `hit` (from the constructor of `probe` on).
+
 ## Blockers
 
 - `fn_801E87E0` (3 of 91): retail makes the last comparison in `r3` and copies it to `r11`; ours has it in `r11` at once. An inline function for the comparison with reference parameters gives the copy, but reads the
   vectors again (30 differ). Tried: 45 forms (inline test with `bool` and `int`, limit first, named result). Best idea: the comparison is the return value of an inline method that also makes both products.
 - `fn_801E8C94` (11 of 393): `r26` (`hit`/`place` at 280) and `r27` (`normal` at 24) are exchanged, and one store is later. Tried here: 12 forms of `step` and `place`, all worse. Best idea: one more use of the normal, or one instruction
   less in the life of the other address (allocator priority).
-- `fn_801E894C` (45 of 210, 3 instructions short): not worked on in this session. Retail keeps the returned address of the probe in `r30` and copies it to `r24`; result 0 is set after the place is copied.
