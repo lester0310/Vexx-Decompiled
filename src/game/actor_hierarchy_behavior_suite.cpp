@@ -823,7 +823,8 @@ void CheckForSpecialRegionConsiderations__6CActorFRC7vector3PCPC6CActorPCPC6CAct
                     }
                 }
                 CCollision collision;
-                if (found) {
+                int inWater = found;  // retail tests a copy
+                if (inWater) {
                     self->SetPosition(destination);
                     if (FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3(self->level, collision, *self, move))
                         self->SetPosition(destination + move * collision.fraction);
