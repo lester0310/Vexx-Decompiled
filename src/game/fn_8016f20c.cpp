@@ -41,13 +41,13 @@ extern const float lbl_8027A1F8;
 
 void AddPhysics__6CActorFv(void*);
 void SetRotations__6CActorFRC7radian3(void*, const radian3*);
-char* fn_80197AB0(void*);
-void fn_801AC824(void*, float);
-void fn_8019863C(void*);
+char* GetJinxedCamera__13CPlayerObjectFv(void*);
+void SetDistanceBelowToBeginVerticalBlendSpeedRampUp__13CJinxedCameraFf(void*, float);
+void EnsureMinimumDistanceBelowWaterSurface__13CPlayerObjectFv(void*);
 int fn_801782D8(void*);
 void UseUnderwaterSwimCam__13CJinxedCameraFi(void*, int);
 
-void fn_8016F20C(Player* self) {
+void WaterSurfaceIdleSetup__13CPlayerObjectFR6CActor(Player* self) {
     char* p = (char*)self;
 
     if (*(void**)(p + 0x114) == 0) {
@@ -60,21 +60,21 @@ void fn_8016F20C(Player* self) {
     angles.x = lbl_8027A1F0;
     SetRotations__6CActorFRC7radian3(self, &angles);
 
-    char* obj = fn_80197AB0(self);
+    char* obj = GetJinxedCamera__13CPlayerObjectFv(self);
     char* vtable = *(char**)(obj + 0x260);
     short offset = *(short*)(vtable + 0x368);
     typedef void (*method_t)(void*, float, float);
     method_t method = *(method_t*)(vtable + 0x36C);
     method(obj + offset, lbl_8027A1F4, lbl_8027A1F8);
 
-    fn_801AC824(fn_80197AB0(self), lbl_8027A1F0);
+    SetDistanceBelowToBeginVerticalBlendSpeedRampUp__13CJinxedCameraFf(GetJinxedCamera__13CPlayerObjectFv(self), lbl_8027A1F0);
     if (self->GetPrevMode() != 0x40) {
         *(float*)(p + 0xCA8) = lbl_8027A1F0;
-        fn_8019863C(self);
+        EnsureMinimumDistanceBelowWaterSurface__13CPlayerObjectFv(self);
     }
 
     if (fn_801782D8(self) != 0) {
-        char* camera = fn_80197AB0(self);
+        char* camera = GetJinxedCamera__13CPlayerObjectFv(self);
         if (camera != 0) {
             UseUnderwaterSwimCam__13CJinxedCameraFi(camera, 0);
         }

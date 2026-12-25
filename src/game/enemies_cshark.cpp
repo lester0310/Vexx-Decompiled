@@ -19,7 +19,7 @@ void fn_801C1154(void*, const void*, const void*, const void*, int, void*);
 void* __nw__FUi(unsigned int size);
 void fn_801BC018(void*, void*, void*, void*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(void* parser, void* target, const void* props);
-int fn_801CDF4C(void*, void*);
+int ParseProperty__9CCreatureFR15CTextFileParser(void*, void*);
 void HandleSpawnedActor__6CActorFR6CActor(void*, void*);
 extern char* lbl_802A7CE8;
 int x_strcmp__FPCcT0(const char* a, const char* b);
@@ -79,7 +79,7 @@ void Make__Q26Bosses12CNormalYabu2FPCcPCcPCc(void* self, void* a2, void* a3) {
     fn_801BC018(mem, self, a2, a3);
 }
 
-bool fn_801C09F0(void* self, void* parser) {
+bool ParseProperty__Q26Bosses12CNormalYabu2FR15CTextFileParser(void* self, void* parser) {
     bool result = false;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80282B74)) {
         result = true;
@@ -92,7 +92,7 @@ bool fn_801C09F0(void* self, void* parser) {
             if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80281FC4)) {
                 c = true;
             } else {
-                if (fn_801CDF4C(self, parser)) {
+                if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser)) {
                     c = true;
                 }
             }

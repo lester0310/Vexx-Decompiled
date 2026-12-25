@@ -13,7 +13,7 @@ float x_sqrt__Ff(float);
 float x_1oversqrt__Ff(float);
 void SetPosition__6CActorFRC7vector3(void*, const vector3*);
 
-void fn_801AD754(char* self) {
+void AdjustLineOfSight__23CMiniGameCameraBehaviorFv(char* self) {
     if (!*(int*)(self + 752)) return;
     vector3 v, temp, dir, step, pos;
     vector3* d = &v;

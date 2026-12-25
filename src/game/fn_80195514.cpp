@@ -9,7 +9,7 @@ extern const float lbl_8027CDA0;
 void SetStepping__13CPlayerObjectFiff(void*, int, float, float);
 void AddPhysics__6CActorFv(void*);
 Vec3 BackwardInWorld__6CActorCFv(const void*);
-void fn_8019945C(void*, const Vec3&, int, float);
+void SetVelocityOverride__13CPlayerObjectFRC7vector3fi(void*, const Vec3&, int, float);
 
 void fn_80195514(char* p) {
     float a = lbl_802A7A3C;
@@ -27,6 +27,6 @@ void fn_80195514(char* p) {
     scaled.x = back.x * factor;
     scaled.y = back.y * factor;
     scaled.z = back.z * factor;
-    fn_8019945C(p, scaled, 1, *(float*)(p + 0x44C));
+    SetVelocityOverride__13CPlayerObjectFRC7vector3fi(p, scaled, 1, *(float*)(p + 0x44C));
 }
 }

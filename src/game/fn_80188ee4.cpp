@@ -14,7 +14,7 @@ extern const Vec3 lbl_8031E428;
 void AddPhysics__6CActorFv(void* self);
 void PlayAnyModeAnimationFrom__6CActorFi(void* self, int arg);
 
-void fn_80188EE4(char* self) {
+void ClimbLeapCatchSetup__13CPlayerObjectFR6CActor(char* self) {
     *(int*)(self + 0xFBC) = 1;
     if (*(void**)(self + 0x114) == 0)
         AddPhysics__6CActorFv(self);

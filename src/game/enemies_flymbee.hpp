@@ -71,10 +71,10 @@ void link__t8safe_ptr1Z6CActorP6CActor(ActorPtr*, ActorBase*);
 int sym_CCreature_SetMode(Creature*, int);
 int JoystickIsActive__6CActorCFv(const ActorBase*);
 int HandleMessage__6CActorFP6CActoriPCvPCv(Creature*, int, int);
-void fn_80195D9C(Creature*, Creature*, int);
+void BeginDangling__13CPlayerObjectFP6CActori(Creature*, Creature*, int);
 int DetectPlayer__9CCreatureFv(Creature*);
 void EnterStunHighMode__9CCreatureFv(Creature*);
-float fn_801CE144(Creature*);
+float MovingSpeed__9CCreatureCFv(Creature*);
 void ExitEvadeMode__9CCreatureFv(Creature*);
 void ExitFlankMode__9CCreatureFv(Creature*);
 void ExitAttackMode__9CCreatureFv(Creature*);
@@ -128,7 +128,7 @@ inline float Mix(float from, float to, float part) { return (to - from) * part +
 // The speed goes a small part of the way to the speed of the current mode.
 inline void EaseSpeed(Carrier* self) {
     const float rate = 0.1f;
-    self->speed = Mix(self->speed, fn_801CE144(self), Square(rate));
+    self->speed = Mix(self->speed, MovingSpeed__9CCreatureCFv(self), Square(rate));
 }
 
 #endif

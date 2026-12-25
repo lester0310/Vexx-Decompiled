@@ -19,17 +19,17 @@ struct radian3 {
 };
 
 extern "C" {
-int fn_80179CA8(void*);
-void fn_80196D60(void*, float);
-vector3 fn_80179508(void*);
+int KeepOnPoleWhileClimbingIt__13CPlayerObjectFv(void*);
+void TurnPlayerByRadians__13CPlayerObjectFf(void*, float);
+vector3 PositionBetweenHandsOnPole__13CPlayerObjectCFv(void*);
 int Move__6CActorFRC7vector3P18CCollisionSubspacei(void*, const vector3*, void*, int);
 void GetRotations__6CActorCFP7radian3(void*, radian3*);
 float fn_80196DEC(void*, void*);
 void SetRotations__6CActorFRC7radian3(void*, const radian3*);
 void SetPosition__6CActorFRC7vector3(void*, const vector3*);
-float fn_80178FF0(void*, void*);
+float ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor(void*, void*);
 void MoveActiveHandPoleClimbing__13CPlayerObjectFf(void*, float);
-void fn_80194AF0(void*);
+void TestForGoingToPoleSit__13CPlayerObjectFv(void*);
 extern float lbl_802A7B04;
 
 static inline void DispatchVtbl(void* self, int code) {
@@ -38,8 +38,8 @@ static inline void DispatchVtbl(void* self, int code) {
     (*(void (**)(void*, int))(vtbl + 612))(adj, code);
 }
 
-void fn_80170D80(void* self, float dt) {
-    if (fn_80179CA8(self) == 0) {
+void PoleClimbAdvance__13CPlayerObjectFR6CActorf(void* self, float dt) {
+    if (KeepOnPoleWhileClimbingIt__13CPlayerObjectFv(self) == 0) {
         if (*(int*)((char*)self + 2660) == 0) {
             DispatchVtbl(self, 77);
         } else {
@@ -66,9 +66,9 @@ void fn_80170D80(void* self, float dt) {
     }
 
     if (arate > 0.3f) {
-        fn_80196D60(self, rate * (lbl_802A7B04 * 0.017453292f) * dt);
+        TurnPlayerByRadians__13CPlayerObjectFf(self, rate * (lbl_802A7B04 * 0.017453292f) * dt);
 
-        vector3 v8 = fn_80179508(self);
+        vector3 v8 = PositionBetweenHandsOnPole__13CPlayerObjectCFv(self);
         vector3 v9 = v8;
         const vector3& p = *(vector3*)((char*)self + 72);
         float px = p.x, py = p.y, pz = p.z;
@@ -84,11 +84,11 @@ void fn_80170D80(void* self, float dt) {
             GetRotations__6CActorCFP7radian3(self, &rot);
             rot.y = fn_80196DEC(self, *(void**)((char*)self + 2704));
             SetRotations__6CActorFRC7radian3(self, &rot);
-            vector3 pos = fn_80179508(self);
+            vector3 pos = PositionBetweenHandsOnPole__13CPlayerObjectCFv(self);
             SetPosition__6CActorFRC7vector3(self, &pos);
         }
 
-        *(float*)((char*)self + 2748) = fn_80178FF0(self, *(void**)((char*)self + 2704));
+        *(float*)((char*)self + 2748) = ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor(self, *(void**)((char*)self + 2704));
     }
 
     if (*(float*)((char*)self + 1448) < -0.3f) {
@@ -97,7 +97,7 @@ void fn_80170D80(void* self, float dt) {
 
         MoveActiveHandPoleClimbing__13CPlayerObjectFf(self, dt);
 
-        vector3 v29 = fn_80179508(self);
+        vector3 v29 = PositionBetweenHandsOnPole__13CPlayerObjectCFv(self);
         v29 -= *(vector3*)((char*)self + 72);
 
         if (Move__6CActorFRC7vector3P18CCollisionSubspacei(self, &v29, 0, 0) == 0) {
@@ -109,7 +109,7 @@ void fn_80170D80(void* self, float dt) {
         }
 
         if (*(int*)((char*)self + 2896) != 0) {
-            fn_80196D60(self, 3.1415927f);
+            TurnPlayerByRadians__13CPlayerObjectFf(self, 3.1415927f);
             DispatchVtbl(self, 1);
         }
     } else {
@@ -120,6 +120,6 @@ void fn_80170D80(void* self, float dt) {
         }
     }
 
-    fn_80194AF0(self);
+    TestForGoingToPoleSit__13CPlayerObjectFv(self);
 }
 }

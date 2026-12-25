@@ -5,7 +5,7 @@ extern "C" float fn_800D5650(const void*, const void*);
 extern "C" float lbl_802A7B10;
 extern "C" float lbl_802A7B14;
 
-extern "C" int fn_801972C8(void* player)
+extern "C" int CheckForCarriedActorDisappearing__13CPlayerObjectFv(void* player)
 {
     char* p = static_cast<char*>(player);
     if (*reinterpret_cast<int*>(p + 0xD2C) != 0 &&
@@ -23,7 +23,7 @@ extern "C" int fn_801972C8(void* player)
     return 0;
 }
 
-extern "C" int fn_80197338(const void* player, const void* actor)
+extern "C" int ActorProximityAllowsActivation__13CPlayerObjectCFRC6CActor(const void* player, const void* actor)
 {
     const float* a = reinterpret_cast<const float*>(static_cast<const char*>(player) + 0x48);
     const float* b = reinterpret_cast<const float*>(static_cast<const char*>(actor) + 0x48);

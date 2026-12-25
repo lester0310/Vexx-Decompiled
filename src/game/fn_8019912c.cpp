@@ -14,7 +14,7 @@ extern const float lbl_8027CF94;
 void AddPhysics__6CActorFv(void*);
 int GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode(void*, int);
 
-void fn_8019912C(void* player) {
+void MonkeyBarForwardExit__13CPlayerObjectFR6CActor(void* player) {
     char* p = (char*)player;
     char* base = p + 0xF68;
     *(Vec3*)(p + 0x37E0) = lbl_8031E440;

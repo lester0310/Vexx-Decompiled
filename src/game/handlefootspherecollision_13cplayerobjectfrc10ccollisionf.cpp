@@ -275,15 +275,15 @@ int InGroundWalkingMode__13CPlayerObjectCFv(const CPlayerObject*);
 int InFallingMode__13CPlayerObjectCFv(const CPlayerObject*);
 vector3 ForwardInWorld__6CActorCFv(const CActor*);
 int WallInFrontOfPlayer__13CPlayerObjectCFRC10CCollision(const CPlayerObject*, const CCollision&);
-int fn_8017C5CC(CPlayerObject*, CCollision&, float);
+int HandleFootSphereWALLCollision__13CPlayerObjectFR10CCollisionf(CPlayerObject*, CCollision&, float);
 int CheckForGroundJustBelowFeet__13CPlayerObjectFR10CCollision(CPlayerObject*, CCollision&);
 void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
 void ZeroPitchAndRoll__13CPlayerObjectFv(CPlayerObject*);
 void fn_80197548(CPlayerObject*, float);
-int fn_8016A2E8(CPlayerObject*, int, const vector3&);
+int CalculateUnitForwardAlongGround__13CPlayerObjectFiRC7vector3(CPlayerObject*, int, const vector3&);
 void SlideDownSlope__13CPlayerObjectFv(CPlayerObject*);
-void fn_8016AF80(CPlayerObject*);
-void fn_8017A918(CPlayerObject*);
+void LandFromGlide__13CPlayerObjectFv(CPlayerObject*);
+void LandFromFallMode__13CPlayerObjectFv(CPlayerObject*);
 int CheckForFeetHangingOverEdge__13CPlayerObjectCFRC10CCollision(CPlayerObject*, const CCollision&);
 int HandleFeetHangingOverEdge__13CPlayerObjectFRC10CCollision(CPlayerObject*, const CCollision&);
 }
@@ -347,7 +347,7 @@ extern "C" int HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf(CPlaye
                     return 0;
                 }
             } else if (WallInFrontOfPlayer__13CPlayerObjectCFRC10CCollision(self, ground)) {
-                if (!fn_8017C5CC(self, ground, time)) {
+                if (!HandleFootSphereWALLCollision__13CPlayerObjectFR10CCollisionf(self, ground, time)) {
                     return 0;
                 }
             } else {
@@ -385,7 +385,7 @@ extern "C" int HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf(CPlaye
         if (self->m_slides) {
             self->m_ground = ground;
             self->SetGround();
-            fn_8016A2E8(self, 0, self->m_groundNormal);
+            CalculateUnitForwardAlongGround__13CPlayerObjectFiRC7vector3(self, 0, self->m_groundNormal);
             SlideDownSlope__13CPlayerObjectFv(self);
         } else {
             switch (self->StateId()) {
@@ -395,7 +395,7 @@ extern "C" int HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf(CPlaye
             case 33:
             case 34:
             case 35:
-                fn_8016AF80(self);
+                LandFromGlide__13CPlayerObjectFv(self);
                 break;
             case 11:
             case 28:
@@ -407,7 +407,7 @@ extern "C" int HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf(CPlaye
             case 92:
             case 98:
             case 110:
-                fn_8017A918(self);
+                LandFromFallMode__13CPlayerObjectFv(self);
                 break;
             case 71:
             case 73:
@@ -436,7 +436,7 @@ extern "C" int HandleFootSphereCollision__13CPlayerObjectFRC10CCollisionf(CPlaye
         case 37:
         case 84:
             ZeroPitchAndRoll__13CPlayerObjectFv(self);
-            fn_8017A918(self);
+            LandFromFallMode__13CPlayerObjectFv(self);
             break;
         default:
             if (CheckForFeetHangingOverEdge__13CPlayerObjectCFRC10CCollision(self, collision)) {

@@ -6,7 +6,7 @@
 
 extern "C" {
 extern const float lbl_8027CD80;
-void fn_8017A820(void *self, int enabled);
+void Fall__13CPlayerObjectFi(void *self, int enabled);
 
 void fn_80194C30(void *self) {
     void *physics = *(void **)((char *)self + 0x144);
@@ -16,6 +16,6 @@ void fn_80194C30(void *self) {
     float actorValue = *(float *)((char *)self + 0x2E4);
 
     if (physicsValue >= actorValue)
-        fn_8017A820(self, 1);
+        Fall__13CPlayerObjectFi(self, 1);
 }
 }

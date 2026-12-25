@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801CF960 (76 bytes)
-void fn_801CF960(Creature* self) {
+void ResetTargets__10CGeneralAiFv(Creature* self) {
     fn_801D3518(&self->target1312, 0);
     fn_801D3518(&self->target1368, 0);
     fn_801D3518(&self->target, 0);
@@ -34,7 +34,7 @@ CSimpleAnimations** sym_CTestPathFollower_Stop(CSimpleAnimations** self) {
 }
 
 // 0x801CFA54 (80 bytes)
-void fn_801CFA54(CSimpleAnimations** self, int flags) {
+void __dt__26CCreatureAnimationOverlaysFv(CSimpleAnimations** self, int flags) {
     if (*self)
         __dt__17CSimpleAnimationsFv(*self, 3);
     if (flags & 1)

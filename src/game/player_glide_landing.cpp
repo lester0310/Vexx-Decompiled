@@ -25,7 +25,7 @@ static inline void ChangeMode(void* self, int mode)
     change(p + adjustment, mode);
 }
 
-void fn_8016AF80(void* player)
+void LandFromGlide__13CPlayerObjectFv(void* player)
 {
     char* p = static_cast<char*>(player);
     Vec3 angles; volatile float padA,padB;

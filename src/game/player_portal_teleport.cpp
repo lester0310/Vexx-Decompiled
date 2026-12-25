@@ -1,4 +1,4 @@
-// fn_80182988 (0x80182988): sets every member of a new player to its first value.
+// Initialize__13CPlayerObjectFv (0x80182988): sets every member of a new player to its first value.
 // PS2 name suggestion (high): CPlayerObject::Initialize. The unit name is historical.
 
 #include "game/player_types.hpp"
@@ -14,9 +14,9 @@ extern "C" {
 extern CGame* _g_JinxedGame;
 
 void AddFloatingPhysics__6CActor(CActor*);
-void fn_8016A2E8(CPlayerObject*, int, const vector3&);  // CalculateUnitForwardAlongGround
+void CalculateUnitForwardAlongGround__13CPlayerObjectFiRC7vector3(CPlayerObject*, int, const vector3&);  // CalculateUnitForwardAlongGround
 void SetCollision__6CActorFfi(CActor*, float, int);
-void fn_80167990(CPlayerObject*);                      // InitializeCollisionSpheres
+void InitializeCollisionSpheres__13CPlayerObjectFv(CPlayerObject*);                      // InitializeCollisionSpheres
 void* x_memset__FPvii(void*, int, int);
 void SetRadius__18CCollisionGeometryFv(void*);                               // CCollisionGeometry::SetRadius
 int link__t8safe_ptr1Z6CActorP6CActor(safe_ptr*, CActor*);
@@ -34,7 +34,7 @@ static inline void SetController(CPlayerObject* self, int number) {
     CJoystick unused(number);
 }
 
-extern "C" void fn_80182988(CPlayerObject* self) {
+extern "C" void Initialize__13CPlayerObjectFv(CPlayerObject* self) {
     self->field632 = 0;
     self->field636 = 0;
     self->field640 = 0;
@@ -84,7 +84,7 @@ extern "C" void fn_80182988(CPlayerObject* self) {
     self->field3360 = 0;
     self->field2184 = 0.0f;
     self->field2244 = 0;
-    fn_8016A2E8(self, 0, vector3(0.0f, 1.0f, 0.0f));
+    CalculateUnitForwardAlongGround__13CPlayerObjectFiRC7vector3(self, 0, vector3(0.0f, 1.0f, 0.0f));
     self->groundForward.Set(0.0f, 1.0f, 0.0f);
     self->field2092 = 1.0f;
     self->field3024 = 0;
@@ -107,7 +107,7 @@ extern "C" void fn_80182988(CPlayerObject* self) {
     self->field2104 = 0.1f;
     self->field2652 = 0x7fffffff;
     SetCollision__6CActorFfi(self, 0.6f, 0);
-    fn_80167990(self);
+    InitializeCollisionSpheres__13CPlayerObjectFv(self);
     x_memset__FPvii(self->field2472, 0, 12);
     self->field3004 = 0;
     self->field3008 = 0;

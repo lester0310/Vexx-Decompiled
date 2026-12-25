@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_80195d9c
 // Address: 0x80195D9C - 0x80195E14 (size 0x78)
-// Symbol: fn_80195D9C (fn_80195D9C)
+// Symbol: BeginDangling__13CPlayerObjectFP6CActori (BeginDangling__13CPlayerObjectFP6CActori)
 
 extern "C" {
 extern const float lbl_8027CDD8;
@@ -13,7 +13,7 @@ extern const float lbl_8027CDDC;
 // and later r3 uses, which reproduces the retail instruction schedule.
 short link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
 
-void fn_80195D9C(void* self, void* linkedActor, void* storedActor)
+void BeginDangling__13CPlayerObjectFP6CActori(void* self, void* linkedActor, void* storedActor)
 {
     char* p = static_cast<char*>(self);
     *reinterpret_cast<float*>(p + 0xAE0) = lbl_8027CDD8;

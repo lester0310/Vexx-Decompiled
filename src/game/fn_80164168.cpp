@@ -235,9 +235,9 @@ void ApplyPlayerAttack__13CPlayerAttackCFR6CActorRC7vector3iR13CPlayerObject(con
 // CPlayerAttack::BouncePlayerBack
 void BouncePlayerBack__13CPlayerAttackCFR13CPlayerObjectRC7vector3(const CPlayerAttack*, CPlayerObject*, const vector3&);
 // CRecentPlayerAttacks::Add, Find and FindLastObstacleCheck
-void fn_801671CC(CRecentPlayerAttacks*, CPlayerObject*, const CPlayerAttack*, int index, const vector3& local, const vector3& world);
-CRecentAttack* fn_80167398(CRecentPlayerAttacks*, int index);
-CRecentAttack* fn_801673D4(const CRecentPlayerAttacks*);
+void Add__20CRecentPlayerAttacksFP13CPlayerObjectPC13CPlayerAttackiRC7vector3RC7vector3(CRecentPlayerAttacks*, CPlayerObject*, const CPlayerAttack*, int index, const vector3& local, const vector3& world);
+CRecentAttack* Find__20CRecentPlayerAttacksCFi(CRecentPlayerAttacks*, int index);
+CRecentAttack* FindLastObstacleCheck__20CRecentPlayerAttacksCFv(const CRecentPlayerAttacks*);
 }
 
 inline bool IsDebugOn() { return lbl_8030A908.Enabled && lbl_8030A908.On; }
@@ -268,7 +268,7 @@ extern "C" void ApplyPlayerAttack__13CPlayerAttackCFRC7vector3R13CPlayerObjecti(
     actors.m_pBegin = actors.m_Data;
     actors.m_pEnd = actors.m_Data;
     actors.m_pCapacity = actors.m_Data + 300;
-    CRecentAttack* recent = index >= 0 ? fn_80167398(&player->m_RecentAttacks, index) : 0;
+    CRecentAttack* recent = index >= 0 ? Find__20CRecentPlayerAttacksCFi(&player->m_RecentAttacks, index) : 0;
 
     if (self->m_UsePoint) {
         vector3 point = WorldPosition__6CActorCFRC7vector3(player, self->m_Point);
@@ -302,7 +302,7 @@ extern "C" void ApplyPlayerAttack__13CPlayerAttackCFRC7vector3R13CPlayerObjecti(
         }
 
         if (self->m_ObstacleRadius > 0.0f) {
-            CRecentAttack* last = fn_801673D4(&player->m_RecentAttacks);
+            CRecentAttack* last = FindLastObstacleCheck__20CRecentPlayerAttacksCFv(&player->m_RecentAttacks);
             if (level->m_pWorldActor)
                 actors.push_back(level->m_pWorldActor);
             vector3 start = !last ? player->m_Position : last->m_Position;
@@ -342,7 +342,7 @@ extern "C" void ApplyPlayerAttack__13CPlayerAttackCFRC7vector3R13CPlayerObjecti(
             }
         }
         if (self->m_Time > 0.0f)
-            fn_801671CC(&player->m_RecentAttacks, player, self, -1, self->m_Point, point);
+            Add__20CRecentPlayerAttacksFP13CPlayerObjectPC13CPlayerAttackiRC7vector3RC7vector3(&player->m_RecentAttacks, player, self, -1, self->m_Point, point);
     } else if (!recent) {
         if (IsDebugOn()) {
             xcolor color(255, 255, 255, 255);
@@ -371,7 +371,7 @@ extern "C" void ApplyPlayerAttack__13CPlayerAttackCFRC7vector3R13CPlayerObjecti(
             ApplyPlayerAttack__13CPlayerAttackCFR6CActorRC7vector3iR13CPlayerObject(self, actor, hit, bone, player);
         }
         if (index >= 0)
-            fn_801671CC(&player->m_RecentAttacks, player, self, index, LocalPosition__6CActorCFRC7vector3(player, position), position);
+            Add__20CRecentPlayerAttacksFP13CPlayerObjectPC13CPlayerAttackiRC7vector3RC7vector3(&player->m_RecentAttacks, player, self, index, LocalPosition__6CActorCFRC7vector3(player, position), position);
     } else {
         vector3 start = recent->m_Position;
         vector3 delta = position - start;

@@ -7,7 +7,7 @@ void* __nw__FUi(unsigned int size);
 void setAnimationMultiplier(ActorBase*, int, float);
 void UseGroundInfo__6CActorFi(ActorBase*, int);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(ActorBase*, int);
-void fn_801CF960(Creature*);
+void ResetTargets__10CGeneralAiFv(Creature*);
 void fn_801D3518(ActorTarget*, Creature*);
 }
 
@@ -93,13 +93,13 @@ void fn_801C0288(ShadowMinion* self) {
 void fn_801C02D0(ShadowMinion*) {}
 
 void fn_801C02D4(ShadowMinion* self) {
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     const HealthTable<15>& speeds = self->speeds;
     setAnimationMultiplier(self, 1, speeds.At((int)self->HealthPoints() - 1));
 }
 
 void fn_801C0344(ShadowMinion* self) { setAnimationMultiplier(self, 1, 1.0f); }
-void fn_801C0370(ShadowMinion* self) { fn_801CF960(self); }
+void fn_801C0370(ShadowMinion* self) { ResetTargets__10CGeneralAiFv(self); }
 
 void fn_801C0390(ShadowMinion* self) {
     if (self->animationDone)
@@ -132,14 +132,14 @@ void fn_801C04DC(ShadowMinion* self) {
         self->V76(12);
 }
 
-void fn_801C0524(ShadowMinion* self) {
+void ExitJumpTurnMode__Q26Bosses12CMonsterYabuFv(ShadowMinion* self) {
     setAnimationMultiplier(self, 1, 1.0f);
     self->speed = 1.0f;
     UseGroundInfo__6CActorFi(self, 0);
     self->charging = false;
 }
 
-void fn_801C0578(ShadowMinion*) {}
+void ExitHitReactionMode__Q26Bosses12CMonsterYabuFv(ShadowMinion*) {}
 
 // The follower code below was a separate source file. Its constants start with
 // this word, which nothing in the game reads.
@@ -168,8 +168,8 @@ struct Follower : ActorBase {
 extern "C" {
 void fn_801C3840(Follower*, const char*, const char*, const char*);
 void __dt__9CCreatureFv(Follower*, int);
-void fn_801C3A0C(Follower*);
-float fn_801CE144(Follower*);
+void Setup__9CCreatureFv(Follower*);
+float MovingSpeed__9CCreatureCFv(Follower*);
 
 void __dt__Q36Bosses12CNormalYabu216CYabuBigFireballFv(Follower* self, int flags) {
     self->modes = lbl_802BD360;
@@ -191,7 +191,7 @@ Follower* Make__Q36Bosses12CNormalYabu216CYabuBigFireballFPCcPCcPCc(const char* 
 }
 
 void Setup__Q36Bosses12CNormalYabu216CYabuBigFireballFv(Follower* self) {
-    fn_801C3A0C(self);
+    Setup__9CCreatureFv(self);
     self->reach = -1.0f;
     self->player = Player__6CLevelCFi(self->level, 0);
     self->lastPosition = Player__6CLevelCFi(self->level, 0)->position;
@@ -199,7 +199,7 @@ void Setup__Q36Bosses12CNormalYabu216CYabuBigFireballFv(Follower* self) {
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
 }
 
-int fn_801C06F0(Follower*) { return 0; }
+int BounceAndDamagePlayerOnCollision__Q36Bosses12CNormalYabu216CYabuBigFireballCFv(Follower*) { return 0; }
 
 struct Slots {
     int word0;
@@ -218,7 +218,7 @@ float MovingSpeed__Q36Bosses12CNormalYabu216CYabuBigFireballCFv(Follower* self) 
     Owner* owner = (Owner*)__cl__Ct8safe_ptr1Z6CActor(&self->owner);
     if (owner && owner->slots.HasRoom() && owner->HealthPoints() == 1.0f && self->flag1429)
         return fastTurn;
-    return fn_801CE144(self);
+    return MovingSpeed__9CCreatureCFv(self);
 }
 
 const char* ModeTable__Q26Bosses12CNormalYabu2CFv() { return lbl_80282BC8; }

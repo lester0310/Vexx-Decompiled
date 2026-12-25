@@ -9,7 +9,7 @@ void HandleHey__6CSliphFR6CActorP6CActorPCcf(Creature* self, Creature* sender, C
     if (message) {
         Creature* player = Player(self);
         if (!x_strcmp__FPCcT0(message, lbl_802A7E04)) {
-            fn_80195D9C(player, self, 0);
+            BeginDangling__13CPlayerObjectFP6CActori(player, self, 0);
         } else if (!x_strcmp__FPCcT0(message, lbl_802A7E08)) {
             player->V54(player, 9, 0, 0);
             self->settings548 &= ~8;

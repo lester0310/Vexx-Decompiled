@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8019fbc0
 // Address: 0x8019FBC0 - 0x8019FE00 (size 0x240)
-// Symbol: fn_8019FBC0
+// Symbol: CalculateRingsClosestToPlayers__Q28MiniGame17CRingsGameRefereeFv
 // PS2 name: MiniGame::CRingsGameReferee::CalculateRingsClosestToPlayers
 
 struct vector3 {
@@ -143,7 +143,7 @@ static inline bool IsFree(CRingsGameReferee* self, CPlayerObject* player, CActor
 
 // Finds the closest ring for each player. A ring that another player already goes for is left
 // to that player, but only if this player is playing.
-extern "C" void fn_8019FBC0(CRingsGameReferee* self) {
+extern "C" void CalculateRingsClosestToPlayers__Q28MiniGame17CRingsGameRefereeFv(CRingsGameReferee* self) {
     int count = self->PlayerCount();
     for (int i = 0; i < count; i++) {
         float range = lbl_8027DBBC;

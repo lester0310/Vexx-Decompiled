@@ -2,10 +2,10 @@ extern "C" {
 extern const float lbl_8027A654; // 3.0f
 extern const float lbl_8027A658; // 0.0f
 
-int fn_8017A784(void*);
+int GroundClearanceToGlide__13CPlayerObjectFv(void*);
 void fn_801979FC(void*);
 
-void fn_8017A820(char* self, int arg1)
+void Fall__13CPlayerObjectFi(char* self, int arg1)
 {
     int* p144 = *(int**)(self + 0x144);
     int mode = 0;
@@ -18,7 +18,7 @@ void fn_8017A820(char* self, int arg1)
     }
 
     int b = 0;
-    if (*(int*)(self + 0x8ac) == 1 && fn_8017A784(self) != 0) {
+    if (*(int*)(self + 0x8ac) == 1 && GroundClearanceToGlide__13CPlayerObjectFv(self) != 0) {
         b = 1;
     }
 

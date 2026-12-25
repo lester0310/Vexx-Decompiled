@@ -8,7 +8,7 @@ extern const float lbl_8026D6B8;
 extern const Vec3 m_ZeroVector__6CActor;
 
 void AddPhysics__6CActorFv(void* self);
-void fn_8017A820(void* self, int flag);
+void Fall__13CPlayerObjectFi(void* self, int flag);
 
 static inline float GetModeTime(const char* self) {
     const char* mode = *(const char* const*)(self + 0x144);
@@ -49,7 +49,7 @@ void fn_8016E6B8(char* self, float dt) {
     }
 
     if (*(int*)(self + 0xA34) != 0) {
-        fn_8017A820(self, 1);
+        Fall__13CPlayerObjectFi(self, 1);
     }
 }
 }

@@ -5,7 +5,7 @@
 extern "C" {
 extern const float lbl_80281F34;
 extern const float lbl_80281F38;
-void fn_801CF960(void*);
+void ResetTargets__10CGeneralAiFv(void*);
 void* Player__6CLevelCFi(void*, int);
 void fn_801D3518(void*, void*);
 void AddPhysics__6CActorFv(void*);
@@ -19,7 +19,7 @@ void fn_801B59AC(char* self) {
     }
 
     char* rotation = self + 0x558;
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
 
     void* player = Player__6CLevelCFi(*(void**)(self + 0x58), 0);
     fn_801D3518(rotation, player);

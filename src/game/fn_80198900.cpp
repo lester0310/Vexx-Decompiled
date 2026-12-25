@@ -1,6 +1,6 @@
-// Vexx (GJXP51) - Span Area 1: fn_80198900
+// Vexx (GJXP51) - Span Area 1: ClimbAdvance__13CPlayerObjectFR6CActorf
 // Address: 0x80198900 - 0x80198970 (size 0x70)
-// Symbol: fn_80198900 (fn_80198900)
+// Symbol: ClimbAdvance__13CPlayerObjectFR6CActorf (ClimbAdvance__13CPlayerObjectFR6CActorf)
 
 
 
@@ -13,7 +13,7 @@ void SetClimbingMode__12CPlayerClimbFv(void* p);
 void ClimbGetNextHandDelta__12CPlayerClimbF26ePlayerCurrentlyMovingHand(Vec3* out, void* p, void* arg);
 void CommonClimbAdvance__13CPlayerObjectFR7vector3(void* self, const Vec3* v);
 
-void fn_80198900(void* self) {
+void ClimbAdvance__13CPlayerObjectFR6CActorf(void* self) {
     Vec3 copy;
     Vec3 v;
     Vec3* pv = &v;

@@ -137,7 +137,7 @@ vector3 FaceNormal__10CCollisionCFv(const CCollision*);
 float x_atan2__Fff(float y, float x);
 }
 
-extern "C" int fn_801892EC(CActor* self) {
+extern "C" int LeapFindAndHugWall__13CPlayerObjectFv(CActor* self) {
     CCollision hit;
     const float radius = 0.2f;
     vector3 v(0.0f, 0.0f, -1.6f);

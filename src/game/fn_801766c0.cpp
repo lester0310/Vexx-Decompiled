@@ -288,10 +288,10 @@ struct CPlayerObject : CActor {
 extern "C" {
 extern const vector3 lbl_80309FDC; // up
 int FollowBehavior__13CJinxedCameraCFv(const CLevel*);
-void fn_8017A820(CPlayerObject*, int);
+void Fall__13CPlayerObjectFi(CPlayerObject*, int);
 vector3 BackwardInWorld__6CActorCFv(const CActor*);
 vector3 FaceNormal__10CCollisionCFv(const CCollision*);
-int fn_80197078(CPlayerObject*, const vector3&);
+int SurfaceIsWall__13CPlayerObjectCF7vector3(CPlayerObject*, const vector3&);
 int HandleWallCollision__13CPlayerObjectFRC10CCollisionR6CActor(CPlayerObject*, CCollision&, CActor*);
 void HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse(CActor*, CActor&, CCollision&, CCollisionResponse&);
 vector3 BouncedMovement__10CCollisionCFv(const CCollision*);
@@ -351,13 +351,13 @@ extern "C" void HandleCollisionToActor__13CPlayerObjectFR6CActorR10CCollisionR18
     }
     self->m_2824 = 0.05f;
     if (self->State() == 38 && &other != self->m_ledge && !other.HasType(512)) {
-        fn_8017A820(self, 1);
+        Fall__13CPlayerObjectFi(self, 1);
         vector3 back = BackwardInWorld__6CActorCFv(self);
         back.SetLength(1.0f);
         self->SetVelocity(back);
         return;
     }
-    if (fn_80197078(self, FaceNormal__10CCollisionCFv(&collision))) {
+    if (SurfaceIsWall__13CPlayerObjectCF7vector3(self, FaceNormal__10CCollisionCFv(&collision))) {
         if (self->Part(collision.m_part).m_isSolid) {
             self->m_touchedSolid = 1;
         }

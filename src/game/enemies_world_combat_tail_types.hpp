@@ -1069,7 +1069,7 @@ public:
     CMeshResourceBase() __asm__("sym_CMeshResource___ct");
     virtual ~CMeshResourceBase();
     virtual void Load(Iff& iff) = 0;
-    void ReleaseMaterials() __asm__("fn_801277A4");
+    void ReleaseMaterials() __asm__("DeleteAllMaterials__13CMaterialListFv");
 };
 class CSkinnedMeshResource : public CMeshResourceBase {
 public:

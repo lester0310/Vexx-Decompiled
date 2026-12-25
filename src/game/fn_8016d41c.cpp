@@ -8,17 +8,17 @@ extern "C" {
 extern const float lbl_8027A148;
 extern float lbl_802A7A3C;
 
-int fn_80196B10(void*);
+int WasInWater__13CPlayerObjectCFv(void*);
 void ExitWater__13CPlayerObjectFv(void*);
 void ZeroPitchAndRoll__13CPlayerObjectFv(void*);
 void SetStepping__13CPlayerObjectFiff(void*, int, float, float);
 void SetCollides__6CActorFi(void*, int);
-void* fn_80182754(void*);
-void* fn_80197AB0(void*);
+void* GetBlendedCamera__13CPlayerObjectFv(void*);
+void* GetJinxedCamera__13CPlayerObjectFv(void*);
 void UseUnderwaterSwimCam__13CJinxedCameraFi(void*, int);
 void Activate__17CVexxFireBallModeFi(void*, int);
 
-void fn_8016D41C(char* self) {
+void FlySetup__13CPlayerObjectFR6CActor(char* self) {
     float f31 = lbl_8027A148;
     vector3 vec;
     vector3* r30 = &vec;
@@ -27,7 +27,7 @@ void fn_8016D41C(char* self) {
     r30->y = f31;
     r30->z = f31;
 
-    if (fn_80196B10(self) != 0) {
+    if (WasInWater__13CPlayerObjectCFv(self) != 0) {
         ExitWater__13CPlayerObjectFv(self);
     }
 
@@ -51,11 +51,11 @@ void fn_8016D41C(char* self) {
 
     *(unsigned int*)(self + 0x40) &= ~0x20;
 
-    if (fn_80182754(self) != 0) {
-        void* r9 = fn_80182754(self);
+    if (GetBlendedCamera__13CPlayerObjectFv(self) != 0) {
+        void* r9 = GetBlendedCamera__13CPlayerObjectFv(self);
         *(unsigned int*)((char*)r9 + 0x5C4) |= 2;
-        if (fn_80197AB0(self) != 0) {
-            void* cam = fn_80197AB0(self);
+        if (GetJinxedCamera__13CPlayerObjectFv(self) != 0) {
+            void* cam = GetJinxedCamera__13CPlayerObjectFv(self);
             UseUnderwaterSwimCam__13CJinxedCameraFi(cam, 0);
         }
     }

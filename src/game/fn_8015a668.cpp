@@ -17,7 +17,7 @@ IThing* __ct__14CLetterBoxBarsFPCc(void*, void*);
 void RemoveSprite__4CHUDFPC13CScreenSprite(void*, void*);
 void Show__14CLetterBoxBarsFv(void*);
 
-void fn_8015A668(CHUD* self, void* arg) {
+void ShowLetterBoxBars__8CGameHUDFPCc(CHUD* self, void* arg) {
     IThing* sprite = __ct__14CLetterBoxBarsFPCc(__nw__FUi(0x64), arg);
     IThing* old = *(IThing**)((char*)self + 0x280);
     if (old != 0) {

@@ -131,7 +131,7 @@ float x_ModAngle2__Ff(float);
 void SetRotations__6CActorFRC7radian3(CActor*, const vector3&);
 void CDebugI_PrintToScreen_802269B0(void*, const char*, float, float, ...);
 void UpdateFPCameraPosition__13CPlayerObjectFv(CPlayerObject*);
-CMiniGameAI* fn_80182754(CPlayerObject*);
+CMiniGameAI* GetBlendedCamera__13CPlayerObjectFv(CPlayerObject*);
 void link__t8safe_ptr1Z6CActorP6CActor(safe_ptr*, CActor*);
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const safe_ptr*);
 void fn_801AB574(CActor*);
@@ -208,8 +208,8 @@ extern "C" void fn_8018988C(CPlayerObject* self, float elapsed) {
         CDebugI_PrintToScreen_802269B0(lbl_80309C0C, lbl_8027A120, 10.0f, 300.0f, self->m_lookYaw);
     }
     UpdateFPCameraPosition__13CPlayerObjectFv(self);
-    fn_80182754(self)->m_flags |= 8;
-    fn_80182754(self)->m_flags |= 16;
+    GetBlendedCamera__13CPlayerObjectFv(self)->m_flags |= 8;
+    GetBlendedCamera__13CPlayerObjectFv(self)->m_flags |= 16;
     if (self->m_lookLocked) {
         self->m_lookTimer = 0;
         fn_801AB574(self->Camera());

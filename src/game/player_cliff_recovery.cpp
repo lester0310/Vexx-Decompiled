@@ -8,10 +8,10 @@ void ForwardInWorld__6CActorCFv(Vec3*, void*);
 float x_sqrt__Ff(float);
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
     void*, void*, void*, int, Vec3*, Vec3*, float);
-int fn_80197078(void*, Vec3*);
+int SurfaceIsWall__13CPlayerObjectCF7vector3(void*, Vec3*);
 void AddPhysics__6CActorFv(void*);
 
-void fn_80168E9C(char* self) {
+void UpdateBattleCamTargets__13CPlayerObjectFv(char* self) {
     int ok = 0;
     if (HasAnyModeFlags__6CActorCFi(self, 0x40000)) {
         char hit[104];
@@ -40,7 +40,7 @@ void fn_80168E9C(char* self) {
             if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
                     *(void**)(self + 88), hit, self, 3, p, d, zero)) {
                 Vec3 normal = *(Vec3*)(hit + 36);
-                if (!fn_80197078(self, &normal)) goto done;
+                if (!SurfaceIsWall__13CPlayerObjectCF7vector3(self, &normal)) goto done;
             }
             ok = 1;
         }

@@ -15,7 +15,7 @@ void LaunchFireBall__17CVexxFireBallModeFv(void*);
 int PickUpNearbyCarryableActor__13CPlayerObjectFv(CPlayerObject*);
 int ActivateNearbyInteractiveActor__13CPlayerObjectFv(CPlayerObject*);
 void fn_8017F78C(CPlayerObject*);
-void fn_80179238(CPlayerObject*, CActor*);
+void GrabPole__13CPlayerObjectFP6CActor(CPlayerObject*, CActor*);
 CActor* __rf__17safe_ptrCFv(const safe_ptr*);
 CActor* __cl__Ct8safe_ptr1Z6CActor(const safe_ptr*);
 float fn_800D5650(CActor*, CActor*);
@@ -178,7 +178,7 @@ extern "C" int AttemptToHandleActionButtonPress__13CPlayerObjectFv(CPlayerObject
             break;
         case 80:
             SetPosition__6CActorFRC7vector3(self, self->Position() + WorldDirection__6CActorCFRC7vector3(self, vector3(0.0f, -1.75f, 0.25f)));
-            fn_80179238(self, self->field2704);
+            GrabPole__13CPlayerObjectFP6CActor(self, self->field2704);
             break;
     }
     int now = self->animation ? self->animation->id : 0;

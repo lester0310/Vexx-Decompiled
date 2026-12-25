@@ -128,9 +128,9 @@ struct CPlayerObject : CActor {
 };
 
 extern "C" {
-CFollowCamera* fn_80197AB0(CPlayerObject*);
-void fn_801AC620(CFollowCamera*, float);
-void fn_801815D8(CPlayerObject*);
+CFollowCamera* GetJinxedCamera__13CPlayerObjectFv(CPlayerObject*);
+void SetFollowLookatYBlendOverride__13CJinxedCameraFf(CFollowCamera*, float);
+void LoseCurrentPowerup__13CPlayerObjectFv(CPlayerObject*);
 void ZeroPitchAndRoll__13CPlayerObjectFv(CPlayerObject*);
 int InGroundWalkingMode__13CPlayerObjectCFv(const CPlayerObject*);
 int fn_80196C74(CPlayerObject*);
@@ -142,12 +142,12 @@ extern "C" int EnterWater__13CPlayerObjectFv(CPlayerObject* self) {
     if (self->m_surface == 2) {
         return 0;
     }
-    if (fn_80197AB0(self)) {
-        fn_801AC620(fn_80197AB0(self), 1.0f);
+    if (GetJinxedCamera__13CPlayerObjectFv(self)) {
+        SetFollowLookatYBlendOverride__13CJinxedCameraFf(GetJinxedCamera__13CPlayerObjectFv(self), 1.0f);
     }
     if (self->m_surface == 1) {
         self->SetState(129);
-        fn_801815D8(self);
+        LoseCurrentPowerup__13CPlayerObjectFv(self);
     }
     int state = 63;
     ZeroPitchAndRoll__13CPlayerObjectFv(self);

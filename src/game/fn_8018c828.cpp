@@ -49,14 +49,14 @@ static inline void AddTranslate(matrix4& m, const vector3& t) {
 }
 
 extern "C" {
-void fn_8018CA1C(void*, const matrix4*, void*, void*);
+void ActualLeaningSpineBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4i(void*, const matrix4*, void*, void*);
 
 // The caller forwards its own fourth argument `e`. It is already in r6,
 // so both copies disappear after allocation, but the extra sched1 insn
 // gives local-alloc the retail FPR order.
-void fn_8018C828(const matrix4& a, void* b, void* c, void* e, char* d) {
+void LeaningSpineBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv(const matrix4& a, void* b, void* c, void* e, char* d) {
     matrix4 m = MulAffinePS(*(const matrix4*)(d + 328), a);
     AddTranslate(m, (*(const matrix4*)(d + 328)).RotateVector(vector3(0.0f, *(float*)(d + 192), 0.0f)));
-    fn_8018CA1C(d, &m, b, e);
+    ActualLeaningSpineBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4i(d, &m, b, e);
 }
 }

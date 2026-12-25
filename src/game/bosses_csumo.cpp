@@ -105,7 +105,7 @@ struct CSumo {
 };
 
 extern "C" {
-void fn_801CF960(CSumo*);
+void ResetTargets__10CGeneralAiFv(CSumo*);
 CSumo* __rf__17safe_ptrCFv(const safe_ptr*);
 void fn_801D3550(CTracker*, const vector3&);
 void AddPhysics__6CActorFv(CSumo*);
@@ -123,7 +123,7 @@ extern "C" void EnterStunnedMode(CSumo* self) {
     self->m_move.Zero();
     self->m_stunTimer = max__H1Zf_5x_stdRCX01T1_RCX01(self->m_stunTime.Get(), 0.0f);
     self->m_stunCount = 0;
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     if (self->HasAnimation()) {
         self->m_animation->m_loop = 1;
     }

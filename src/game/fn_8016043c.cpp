@@ -30,7 +30,7 @@ static inline char* DynamicCastPlayer(char* actor) {
     return target;
 }
 
-void fn_8016043C(char* self, int unused, char* actor) {
+void Apply__33CLinkEventToApplyJinxAttackDamageCFP6CActorP6CActorP6CActor(char* self, int unused, char* actor) {
     if (actor == 0) return;
 
     Vec3 pos;

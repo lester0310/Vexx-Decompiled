@@ -90,7 +90,7 @@ struct CActor {
     }
 };
 
-extern "C" float fn_80178FF0(const CActor* self, const CActor* pole) {
+extern "C" float ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor(const CActor* self, const CActor* pole) {
     float yaw = pole->Orientation().Yaw();
     return yaw - self->Rotations().y;
 }

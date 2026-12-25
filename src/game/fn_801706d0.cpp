@@ -130,15 +130,15 @@ struct CPlayerObject : CActor {
 extern "C" {
     extern const float lbl_802A7B04; // 360.0f
 
-    int fn_80179CA8(void*, float);
-    void fn_80196D60(void*, float);
-    vector3 fn_80179508(void*);
+    int KeepOnPoleWhileClimbingIt__13CPlayerObjectFv(void*, float);
+    void TurnPlayerByRadians__13CPlayerObjectFf(void*, float);
+    vector3 PositionBetweenHandsOnPole__13CPlayerObjectCFv(void*);
     int Move__6CActorFRC7vector3P18CCollisionSubspacei(void*, const vector3&, void*, int);
     void GetRotations__6CActorCFP7radian3(void*, radian3*);
     float fn_80196DEC(void*, void*);
     void SetRotations__6CActorFRC7radian3(void*, const radian3&);
     void SetPosition__6CActorFRC7vector3(void*, const vector3&);
-    float fn_80178FF0(void*, void*);
+    float ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor(void*, void*);
     int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
         void*, CCollision&, void*, int, const vector3&, const vector3&, float);
 }
@@ -148,7 +148,7 @@ static inline float AbsF(float x) {
 }
 
 extern "C" void PoleIdleAdvance__13CPlayerObjectFR6CActorf(CPlayerObject* self, float dt) {
-    int res = (fn_80179CA8(self, dt) == 0);
+    int res = (KeepOnPoleWhileClimbingIt__13CPlayerObjectFv(self, dt) == 0);
 
     CState* pState = self->m_State;
     float timer = pState ? pState->m_Timer : 0.0f;
@@ -180,9 +180,9 @@ extern "C" void PoleIdleAdvance__13CPlayerObjectFR6CActorf(CPlayerObject* self, 
 
     float stickX = self->m_StickX;
     if (AbsF(stickX) > 0.3f) {
-        fn_80196D60(self, stickX * (lbl_802A7B04 * 0.017453292f) * dt);
+        TurnPlayerByRadians__13CPlayerObjectFf(self, stickX * (lbl_802A7B04 * 0.017453292f) * dt);
 
-        vector3 newPos = fn_80179508(self);
+        vector3 newPos = PositionBetweenHandsOnPole__13CPlayerObjectCFv(self);
         vector3 delta = newPos;
         const vector3& pos = self->m_Pos;
         delta.X -= pos.X;
@@ -195,11 +195,11 @@ extern "C" void PoleIdleAdvance__13CPlayerObjectFR6CActorf(CPlayerObject* self, 
             rot.Y = fn_80196DEC(self, self->m_Pole);
             SetRotations__6CActorFRC7radian3(self, rot);
 
-            vector3 pos2 = fn_80179508(self);
+            vector3 pos2 = PositionBetweenHandsOnPole__13CPlayerObjectCFv(self);
             SetPosition__6CActorFRC7vector3(self, pos2);
         }
 
-        self->m_PoleAngle = fn_80178FF0(self, self->m_Pole);
+        self->m_PoleAngle = ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor(self, self->m_Pole);
     }
 
     if (AbsF(self->m_StickY) > 0.3f && res == 0) {

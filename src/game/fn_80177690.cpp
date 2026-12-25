@@ -23,9 +23,9 @@ extern "C" {
 void* Camera__6CLevelCFi(void* level, int index);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const void*, void*);
 int FollowBehavior__13CJinxedCameraCFv(void*);
-int fn_801AB47C(void*);
+int CanGoToFirstPerson__13CJinxedCameraFv(void*);
 
-int fn_80177690(Player* self) {
+int CanGoToFirstPersonMode__13CPlayerObjectFv(Player* self) {
     int ret = 0;
     void* cam = Camera__6CLevelCFi(self->level, 0);
     void* target;
@@ -54,7 +54,7 @@ int fn_80177690(Player* self) {
             self->GetMode() == 0x34 ||
             self->GetMode() == 0x35) {
             if ((FollowBehavior__13CJinxedCameraCFv(self->level) & 0x10) == 0) {
-                if (fn_801AB47C(cam) != 0) {
+                if (CanGoToFirstPerson__13CJinxedCameraFv(cam) != 0) {
                     if ((FollowBehavior__13CJinxedCameraCFv(self->level) & 0x2) == 0) {
                         ret = 1;
                     }

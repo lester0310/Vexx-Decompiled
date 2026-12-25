@@ -3762,13 +3762,13 @@ struct CInstanceValueEvent : CLinkEvent {
     int action;                     // 0x2C: 1 set, 2 add, 3 toggle, 4 nothing, 5 reset all
     int value;                      // 0x30
 };
-int fn_80126780(void* values, const CActor*);                            // CActorInstanceValues::Value
+int FindValue__20CActorInstanceValuesCFRC6CActor(void* values, const CActor*);                            // CActorInstanceValues::Value
 void CActorInstanceValues_SetValue(void* values, const CActor*, unsigned char value);
 void CActorInstanceValues_ResetValues(void* values);
 
 void CInstanceValueLinkEvent_Apply(const CInstanceValueEvent* self, CActor*, CActor*, CActor* target) {
     void* values = _g_Game->instanceValues;
-    int value = fn_80126780(values, target);
+    int value = FindValue__20CActorInstanceValuesCFRC6CActor(values, target);
     switch (self->action) {
     case 1:
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Instance value: set to %i", self->value);

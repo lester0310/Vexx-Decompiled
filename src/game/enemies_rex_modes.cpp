@@ -45,7 +45,7 @@ void __dt__17CBaseShadowWraithFv(CreatureTable* self) {
 // 0x801DB530 (132 bytes)
 void fn_801DB530(Creature* self, float time) {
     if (HasTurnSetting(self))
-        fn_801C7148(self, time);
+        MoveTowardsTarget__9CCreatureFf(self, time);
     self->V122(time);
     Update__9CCreatureFf(self, time);
 }
@@ -55,7 +55,7 @@ int ParseProperty__17CBaseShadowWraithFR15CTextFileParser(Creature* self, TextFi
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285750) != 0)
         parsed = 1;
-    else if (fn_801CDF4C(self, parser) != 0)
+    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;
     return parsed;
 }

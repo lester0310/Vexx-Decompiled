@@ -5,7 +5,7 @@ extern const float lbl_8027CF88;
 
 vector3 WorldDirection__6CActorCFRC7vector3(void*, const vector3&);
 
-void fn_80198F18(char* self, const vector3* dir) {
+void ClimbLeap__13CPlayerObjectF7vector3(char* self, const vector3* dir) {
     vector3 direction = WorldDirection__6CActorCFRC7vector3(self, *dir);
     int* dst = reinterpret_cast<int*>(self + 0x35A0);
     dst[0] = reinterpret_cast<int*>(&direction)[0];

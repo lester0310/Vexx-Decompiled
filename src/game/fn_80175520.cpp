@@ -45,7 +45,7 @@ struct Self80175520 {
     int idx;      // 0xA64
 };
 
-extern "C" void fn_80175520(Self80175520* self) {
+extern "C" void GetClimbState__13CPlayerObjectFv(Self80175520* self) {
     self->pos0 = self->climbers[0]->Position();
     self->pos1 = self->climbers[1]->Position();
 

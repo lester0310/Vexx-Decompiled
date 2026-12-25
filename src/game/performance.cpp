@@ -575,8 +575,8 @@ static inline void perf_actor_set_mode(char* actor, int mode) {
     ((void (*)(void*, int))*(void**)(vt + 0x26C))(actor + *(short*)(vt + 0x268), mode);
 }
 
-// 0x801282E4 (724 bytes): fn_801282E4 — attach actor to track/spline controller.
-void fn_801282E4(void* self, void* actor) {
+// 0x801282E4 (724 bytes): StartPlaying__12CPerformanceFP6CActor — attach actor to track/spline controller.
+void StartPlaying__12CPerformanceFP6CActor(void* self, void* actor) {
     char* s = (char*)self;
     PerfController* c = (PerfController*)self;
     link_safe_ptr_actor_801282e4(s + 0x1C, actor);
@@ -645,9 +645,9 @@ static inline bool safe_ptr_valid(void* sp) {
     return *(void**)((char*)sp + 8) != 0;
 }
 
-// 0x801285B8 (260 bytes): fn_801285B8 — restore actor state saved in self and
+// 0x801285B8 (260 bytes): RestorePerformerSettings__12CPerformanceFv — restore actor state saved in self and
 // unlink safe_ptr at self+0x1c if self+0x30 is nonzero.
-void fn_801285B8(void* self) {
+void RestorePerformerSettings__12CPerformanceFv(void* self) {
     char* s = (char*)self;
     if (*(int*)(s + 0x30) != 0) {
         if (safe_ptr_valid(s + 0x1c)) {
@@ -668,13 +668,13 @@ void fn_801285B8(void* self) {
     }
 }
 
-// 0x801286BC (304 bytes): fn_801286BC — detach actor and dispatch post-detach
+// 0x801286BC (304 bytes): End__12CPerformanceFv — detach actor and dispatch post-detach
 // behavior based on mode at self+0x78 (0..3).
-void fn_801286BC(void* self) {
+void End__12CPerformanceFv(void* self) {
     char* s = (char*)self;
     if (safe_ptr_valid(s + 0x1c)) {
         char* actor = (char*)__ml__17safe_ptrCFv(s + 0x1c);
-        fn_801285B8(self);
+        RestorePerformerSettings__12CPerformanceFv(self);
         switch (*(int*)(s + 0x78)) {
         case 0: {
             void* statePtr = *(void**)(actor + 0x144);
@@ -686,7 +686,7 @@ void fn_801286BC(void* self) {
             break;
         }
         case 1:
-            fn_801282E4(self, actor);
+            StartPlaying__12CPerformanceFP6CActor(self, actor);
             break;
         case 2: {
             char* vt = *(char**)(actor + 0x260);
@@ -704,9 +704,9 @@ void fn_801286BC(void* self) {
     }
 }
 
-// 0x801287EC (240 bytes): fn_801287EC — if safe_ptr at +28 is valid, dispatch
+// 0x801287EC (240 bytes): Abort__12CPerformanceFv — if safe_ptr at +28 is valid, dispatch
 // switch on state at +124 (cases 2, 3, 4).
-void fn_801287EC(void* self) {
+void Abort__12CPerformanceFv(void* self) {
     char* sp = (char*)self + 28;
     int valid = (*(int*)(sp + 8) != 0);
     if (valid) {
@@ -715,11 +715,11 @@ void fn_801287EC(void* self) {
         case 1:
             break;
         case 2:
-            fn_801285B8(self);
-            fn_801282E4(self, actor);
+            RestorePerformerSettings__12CPerformanceFv(self);
+            StartPlaying__12CPerformanceFP6CActor(self, actor);
             break;
         case 3: {
-            fn_801285B8(self);
+            RestorePerformerSettings__12CPerformanceFv(self);
             char* vt1 = *(char**)(actor + 608);
             short d1 = *(short*)(vt1 + 608);
             void (*f1)(void*, int) = *(void (**)(void*, int))(vt1 + 612);
@@ -731,7 +731,7 @@ void fn_801287EC(void* self) {
             break;
         }
         case 4: {
-            fn_801285B8(self);
+            RestorePerformerSettings__12CPerformanceFv(self);
             char* vt = *(char**)(actor + 608);
             short d = *(short*)(vt + 440);
             void (*f)(void*) = *(void (**)(void*))(vt + 444);
@@ -810,7 +810,7 @@ int Blend__12CPerformanceFR6CActorRfRfRC20CPerformanceSnapShotf(void* object, vo
     *remaining = *max__H1Zf_5x_stdRCX01T1_RCX01(&left, &zero);
     return done;
 }
-extern int fn_80129114(void*, float);
+extern int MoveToTarget__12CPerformanceFf(void*, float);
 extern int fn_801299D4(void*);
 extern void* platform_portal_get_attached_actor(void*);
 }
@@ -849,7 +849,7 @@ int AdvancePlaying__12CPerformanceFf(void* self, float dt) {
     char* sp = s + 0x1c;
     char* actor = (char*)__ml__17safe_ptrCFv(sp);
     if (*(int*)(s + 0x8c) == 0 || *(int*)(s + 0x90) == 0) {
-        if (fn_80129114(s, dt) != 0) {
+        if (MoveToTarget__12CPerformanceFf(s, dt) != 0) {
             char* snap = *(char**)(s + 0x54);
             SetPosition__6CActorFRC7vector3(actor, snap);
             SetRotations__6CActorFRC7radian3(actor, snap + 12);
@@ -866,7 +866,7 @@ int AdvancePlaying__12CPerformanceFf(void* self, float dt) {
         }
         result = 0;
     } else if (perf_stream_at_end(s) && *(int*)(s + 0x58) != 0) {
-        fn_801286BC(s);
+        End__12CPerformanceFv(s);
         result = *(int*)(s + 0x30) == 0;
     } else {
         dt *= *(float*)(s + 0x50);
@@ -917,7 +917,7 @@ int AdvancePlaying__12CPerformanceFf(void* self, float dt) {
             if (*(float*)(s + 0x4c) >= length) {
                 if (*(int*)(s + 0x7c) != 0) {
                     if (*(int*)(s + 0x7c) != 1) {
-                        fn_801287EC(s);
+                        Abort__12CPerformanceFv(s);
                     }
                 }
             }
@@ -932,8 +932,8 @@ static inline float perf_abs(float v) { return v < 0.0f ? -v : v; }
 
 static inline float perf_clamp(float v, float lo, float hi) { if (v < lo) return lo; if (v > hi) return hi; return v; }
 
-// 0x80129114 (1148 bytes): fn_80129114 — step actor position & yaw toward target snapshot.
-int fn_80129114(void* object, float dt) {
+// 0x80129114 (1148 bytes): MoveToTarget__12CPerformanceFf — step actor position & yaw toward target snapshot.
+int MoveToTarget__12CPerformanceFf(void* object, float dt) {
     const float defaultSpeed = 10.0f;
     const float defaultTurnSpeed = 6.2831855f;
     const float positionTolerance = 0.02f;
@@ -1080,7 +1080,7 @@ extern void* first_actor_by_name_var(void*, void*, void*, ...)
     __asm__("FirstActorByName__10CActorTreeCFPCc");
 
 // 0x80129A44 (124 bytes): StartPlaying__12CPerformanceFR6CLevel — lookup actor by name; if null log
-// warning and return 0, else attach via fn_801282E4 and return 1.
+// warning and return 0, else attach via StartPlaying__12CPerformanceFP6CActor and return 1.
 inline int StartPlaying__12CPerformanceFR6CLevel(void* self, void* arg2) {
     void* actor;
     int result = 1;
@@ -1089,16 +1089,16 @@ inline int StartPlaying__12CPerformanceFR6CLevel(void* self, void* arg2) {
         result = 0;
         LogWarning__5CGameFPCce(_g_Game, lbl_8026F268, *(void**)self);
     } else {
-        fn_801282E4(self, actor);
+        StartPlaying__12CPerformanceFP6CActor(self, actor);
     }
     return result;
 }
 
-// 0x80129AC0 (76 bytes): fn_80129AC0 — returns 1 when self[0x24] == 0, else 0
+// 0x80129AC0 (76 bytes): Update__12CPerformanceFf — returns 1 when self[0x24] == 0, else 0
 // when self[0x30] == 0, else AdvancePlaying__12CPerformanceFf(self, dt). Single-exit shape: the result
 // pseudo is initialised to 0 before the first test (retail: li r9,0 after the
 // first load) and set to 1 only on the self[0x24] == 0 path.
-inline int fn_80129AC0(void* self, float dt) {
+inline int Update__12CPerformanceFf(void* self, float dt) {
     int result = 0;
     if (((int*)self)[9] == 0) {
         result = 1;

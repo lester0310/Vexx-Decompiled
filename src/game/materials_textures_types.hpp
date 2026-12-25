@@ -172,7 +172,7 @@ public:
     unsigned char hasHeader;                // 31
 
     ~x_bitmap();
-    void KillBitmap() __asm__("fn_801345E0");
+    void KillBitmap() __asm__("KillBitmap__8x_bitmapFv");
     void SetupRenderTargetBitmap(format, int width, int height) __asm__("SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii");
     int Width() const { return hasHeader ? header->width : width; }
     int Height() const { return hasHeader ? header->height : height; }

@@ -89,7 +89,7 @@ void RemoveDrivenMachinePart__6CActorFP6CActor(Creature*, Creature*);
 void fn_800D62F0(Creature*, int bone);
 int fn_801C5EF8(Creature*);
 void Begin__9CCreatureFv(Creature*);
-int fn_801C6DAC(Creature*, float);       // returns a value; the order of the instructions at the call depends on it
+int PitchTowardsTarget__9CCreatureFf(Creature*, float);       // returns a value; the order of the instructions at the call depends on it
 void fn_801CE57C(Creature*);
 void fn_801DB414(int, int);
 const Matrix4* HeadTrackCallBack__6CSharkFPC7matrix4PC7matrix4RC7vector3iPv(const Matrix4*, const Matrix4*, const Vec3&, int bone, void* actor);

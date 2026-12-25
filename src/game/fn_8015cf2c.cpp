@@ -7,7 +7,7 @@ extern char lbl_802B2F50;
 void fn_8015C578(void* self, void* arg);
 void SetPosition__13CScreenSpriteFff(void* self, float a, float b);
 
-void* fn_8015CF2C(char* self) {
+void* __ct__16CFragmentCounterFv(char* self) {
     fn_8015C578(self, &lbl_80274310);
     float a = lbl_802754DC;
     float b = lbl_802754E0;

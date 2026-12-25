@@ -4,7 +4,7 @@ struct Vec3 {
 
 extern "C" {
 extern const float lbl_8027A4E8;
-int fn_80197078(void* self, const Vec3* pos);
+int SurfaceIsWall__13CPlayerObjectCF7vector3(void* self, const Vec3* pos);
 
 static inline bool HasPtr(const void* p) {
     return p != 0;
@@ -14,7 +14,7 @@ void HandleKnockedBackSphereCollision__13CPlayerObjectFR6CActorR10CCollisionR18C
     (void)unused;
     Vec3 pos = *(const Vec3*)(arg2 + 0x24);
     int canTransition = 0;
-    int c = fn_80197078(self, &pos);
+    int c = SurfaceIsWall__13CPlayerObjectCF7vector3(self, &pos);
     int* m2 = (int*)c;
     if (c == 0) {
         int* m = *(int**)(self + 0x144);

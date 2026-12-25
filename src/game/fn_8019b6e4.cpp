@@ -4,7 +4,7 @@
 
 extern "C" {
 void Update__6CActorFf(void *actor, float delta);
-void fn_8019B8A0(void *actor, void *newRelatedObject);
+void SetState__13CStateMachineFPQ213CStateMachine6CState(void *actor, void *newRelatedObject);
 
 struct ActorUpdateGateVTableEntry {
     short thisAdjustment;
@@ -36,7 +36,7 @@ void Update__13CStateMachineFf(void *actor, float delta) {
                 (char *)relatedObject + update->thisAdjustment, actor, delta);
 
             if (replacement != 0)
-                fn_8019B8A0(actor, replacement);
+                SetState__13CStateMachineFPQ213CStateMachine6CState(actor, replacement);
         }
     }
 }

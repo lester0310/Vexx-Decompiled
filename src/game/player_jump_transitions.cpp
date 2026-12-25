@@ -13,7 +13,7 @@ extern "C" void fn_80251C3C(void* list, void* first);
 
 // The preceding jump setup selects the configured vertical speed and records
 // whether the previous mode was 0x56 before entering the jump state.
-extern "C" void fn_80193D54(void* player)
+extern "C" void JumpSetup__13CPlayerObjectFR6CActor(void* player)
 {
     char* p = static_cast<char*>(player);
     ZeroPitchAndRoll__13CPlayerObjectFv(player);

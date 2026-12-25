@@ -353,7 +353,7 @@ void __dt__18CMemoryUnitManagerFv(void*, int);
 void __dt__16CTreeFileManagerFv(void*, int);
 void __dt__11CTextGroupsFv(void*, int);
 void __dt__6CFontsFv(void*, int);
-void fn_801266F0(void*, int);
+void __dt__20CActorInstanceValuesFv(void*, int);
 void __dt__9CHostInfoFv(void*, int);
 void __dt__19CIndexedStringGroupFv(void*, int);
 extern char lbl_802A8190[];
@@ -468,7 +468,7 @@ GameLayout* __ct__5CGameFPCc(GameLayout* self, const char* title) {
     if (self->renderer) __dt__14CActorTypeListFv(self->renderer, 3);
     self->renderer = renderer;
     void* values = platform_actor_values_ctor(__nw__FUi(32));
-    if (*valuesSlot) fn_801266F0(*valuesSlot, 3);
+    if (*valuesSlot) __dt__20CActorInstanceValuesFv(*valuesSlot, 3);
     *valuesSlot = values;
     self->counters.a = 0;
     self->counters.b = 0;
@@ -515,7 +515,7 @@ void __dt__5CGameFv(char* self, int flags) {
     if (((GameLayout*)self)->language) __dt__11CTextGroupsFv(((GameLayout*)self)->language, 3);
     if (((GameLayout*)self)->resource) __dt__10CHistoriesFv(((GameLayout*)self)->resource, 3);
     if (((GameLayout*)self)->fonts) __dt__6CFontsFv(((GameLayout*)self)->fonts, 3);
-    if (((GameLayout*)self)->values) fn_801266F0(((GameLayout*)self)->values, 3);
+    if (((GameLayout*)self)->values) __dt__20CActorInstanceValuesFv(((GameLayout*)self)->values, 3);
     char* manager = ((GameLayout*)self)->config;
     if (manager) {
         struct Slot { short offset, pad; void (*call)(void*, int); };

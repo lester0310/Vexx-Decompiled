@@ -12,7 +12,7 @@ const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float& a, const float& b);
 const float& fn_0x8022DBB4(const float& a, const float& b);
 void PauseDrowningTimer__13CPlayerObjectFi(void* player, int enable);
 void LogWarning__5CGameFPCce(void* game, const char* msg, ...);
-void fn_8018338C(void* player, float val);
+void SetDrowningTimer__13CPlayerObjectFf(void* player, float val);
 
 static inline int HasFlag8(const char* p) {
     int v = 1;
@@ -87,7 +87,7 @@ void Apply__19CVexxTimerLinkEventCFP6CActorP6CActorP6CActor(char* self, void* a1
         *(float*)(player + 0x834) = res;
         break;
     case 1:
-        fn_8018338C(player, res);
+        SetDrowningTimer__13CPlayerObjectFf(player, res);
         break;
     }
 }

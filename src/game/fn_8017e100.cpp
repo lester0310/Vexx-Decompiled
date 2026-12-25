@@ -6,9 +6,9 @@ struct vector3 {
 };
 
 extern "C" {
-int fn_80197338(void*);
+int ActorProximityAllowsActivation__13CPlayerObjectCFRC6CActor(void*);
 
-int fn_8017E100(char* r3, char* r4) {
+int CanCarryActor__13CPlayerObjectFRC6CActor(char* r3, char* r4) {
     vector3 v = *(vector3*)(r4 + 72);
     vector3* pv = &v;
     vector3* r3_pos = (vector3*)(r3 + 72);
@@ -34,7 +34,7 @@ int fn_8017E100(char* r3, char* r4) {
             int b5 = 1;
             if ((*(int*)(r4 + 64) & 0x00100000) == 0) b5 = 0;
             if (b5 != 0) {
-                if (fn_80197338(r3) != 0) {
+                if (ActorProximityAllowsActivation__13CPlayerObjectCFRC6CActor(r3) != 0) {
                     return 1;
                 }
             }

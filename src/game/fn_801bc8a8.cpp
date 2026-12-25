@@ -18,13 +18,13 @@ extern "C" {
 extern char lbl_8031EB48;
 
 Node8* fn_80254E48(Node8* begin, Node8* end, Node8* target);
-void fn_801B6F00(void* self, Vec3* outPos);
+void GetReappearPoint__Q26Bosses15CBaseNormalYabuFR7vector3(void* self, Vec3* outPos);
 void SetPosition__6CActorFRC7vector3(void* actor, const Vec3* pos);
 int x_rand2__Fii(int lo, int hi);
 void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* out, const void* quat);
 void* __cl__Ct8safe_ptr1Z6CActor(const void* sp);
 float fn_800D5650(void* self, void* target);
-void fn_801CF960(void* self);
+void ResetTargets__10CGeneralAiFv(void* self);
 void SetRendered__6CActorFi(void* self, int rendered);
 
 static inline void BuildAnglesW(Vec3* out, const void* q) {
@@ -44,7 +44,7 @@ void EnterReappearMode__Q26Bosses12CNormalYabu2Fv(char* self) {
     } else {
         NodeVec* nv;
         if (*(int*)(self + 0x63C) == 0 || ((nv = (NodeVec*)(self + 0x610))->end <= nv->begin)) {
-            fn_801B6F00(self, &pos);
+            GetReappearPoint__Q26Bosses15CBaseNormalYabuFR7vector3(self, &pos);
             pos.y = *(float*)(self + 0xAC);
             SetPosition__6CActorFRC7vector3(self, &pos);
         } else {
@@ -69,7 +69,7 @@ void EnterReappearMode__Q26Bosses12CNormalYabu2Fv(char* self) {
     void* target = __cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48);
     rot->y += fn_800D5650(self, target);
     *(unsigned int*)(self + 0x21C) |= 2;
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     SetRendered__6CActorFi(self, 1);
 }
 }

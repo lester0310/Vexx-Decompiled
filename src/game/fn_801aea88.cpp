@@ -14,13 +14,13 @@ extern "C" {
     extern const float lbl_80281538;
 
     void* Player__6CLevelCFi(void*, int);
-    void fn_801CF960(void*);
+    void ResetTargets__10CGeneralAiFv(void*);
     int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(const void*);
     void* Region__6CActorCFi(void*, int);
     int x_strcmp__FPCcT0(const char*, const char*);
-    int fn_801C7148(void*, float);
+    int MoveTowardsTarget__9CCreatureFf(void*, float);
     void Update__9CCreatureFf(void*, float);
-    void fn_801AEF60(void*);
+    void TransformBackIntoMummy__Q26Bosses10CMummyBallFv(void*);
     float x_1oversqrt__Ff(float);
     int CliffCheckSphereCast__9CCreatureCFRC7vector3ffff(void*, const vector3*, float, float, float, float);
     float SignedDistanceToBoundary__7CRegionCFRC7vector3(void*, const vector3*);
@@ -35,7 +35,7 @@ extern "C" void Update__Q26Bosses10CMummyBallFf(void* self, float dt) {
     int* pState = *(int**)((char*)self + 324);
     int state = pState ? *pState : 0;
     if (state == 0) {
-        fn_801CF960(self);
+        ResetTargets__10CGeneralAiFv(self);
     }
 
     if (Player__6CLevelCFi(*(void**)((char*)self + 88), 0)) {
@@ -57,7 +57,7 @@ extern "C" void Update__Q26Bosses10CMummyBallFf(void* self, float dt) {
         char* adj = (char*)self + *(short*)desc;
         (*(void (**)(void*, float))(desc + 4))(adj, dt);
 
-        fn_801C7148(self, step);
+        MoveTowardsTarget__9CCreatureFf(self, step);
         Update__9CCreatureFf(self, dt);
     }
 
@@ -73,7 +73,7 @@ extern "C" void Update__Q26Bosses10CMummyBallFf(void* self, float dt) {
         *(float*)((char*)self + 1428) = elapsed;
         if (elapsed > delay) {
             *(int*)((char*)self + 1436) = 0;
-            fn_801AEF60(self);
+            TransformBackIntoMummy__Q26Bosses10CMummyBallFv(self);
         }
     }
 

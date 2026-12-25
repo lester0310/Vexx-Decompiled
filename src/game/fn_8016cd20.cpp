@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8016cd20
 // Address: 0x8016CD20 - 0x8016CFD8 (size 0x2B8)
-// Symbol: fn_8016CD20 (fn_8016CD20)
+// Symbol: FirstPersonAdvance__13CPlayerObjectFR6CActorf (FirstPersonAdvance__13CPlayerObjectFR6CActorf)
 
 struct vector3 {
     float X, Y, Z;
@@ -15,20 +15,20 @@ extern float lbl_8027A10C;
 extern const float lbl_8027A110;
 extern const float lbl_8027A114;
     void ReduceVelocity__13CPlayerObjectFf(void*, float);
-    void fn_8017A820(void*, int);
+    void Fall__13CPlayerObjectFi(void*, int);
     void BuildAngles__15CSchizoRotationFRC10quaternion(vector3*, const quaternion*);
     float x_ModAngle2__Ff(float);
-    void fn_8016CABC(void*, float);
+    void TurnBodyInFirstPersonMode__13CPlayerObjectFf(void*, float);
     void UpdateFPCameraPosition__13CPlayerObjectFv(void*);
-    void* fn_80182754(void*);
+    void* GetBlendedCamera__13CPlayerObjectFv(void*);
     int JoystickIsActive__6CActorCFv(void*);
 }
 
-extern "C" void fn_8016CD20(void* self, float dt) {
+extern "C" void FirstPersonAdvance__13CPlayerObjectFR6CActorf(void* self, float dt) {
     ReduceVelocity__13CPlayerObjectFf(self, dt);
 
     if (*(int*)((char*)self + 2124) == 0) {
-        fn_8017A820(self, 1);
+        Fall__13CPlayerObjectFi(self, 1);
         return;
     }
 
@@ -70,7 +70,7 @@ extern "C" void fn_8016CD20(void* self, float dt) {
         *(float*)((char*)self + 3420) = minPitch;
     }
 
-    fn_8016CABC(self, dt);
+    TurnBodyInFirstPersonMode__13CPlayerObjectFf(self, dt);
     UpdateFPCameraPosition__13CPlayerObjectFv(self);
 
     if (*(int*)((char*)self + 3456) != 0) {
@@ -106,7 +106,7 @@ extern "C" void fn_8016CD20(void* self, float dt) {
     }
     *(float*)((char*)self + 3412) = angles.Y;
 
-    void* act = fn_80182754(self);
+    void* act = GetBlendedCamera__13CPlayerObjectFv(self);
     *(int*)((char*)act + 1476) |= 64;
 
     int flag = 0;

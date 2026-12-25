@@ -5,17 +5,17 @@ extern void* _g_JinxedGame;
 extern const float lbl_8027A3E0;
 extern const float lbl_8027A3E4;
 
-void fn_801975E8(void*, int);
+void UpdateInhibitorBreakValue__13CPlayerObjectFfi(void*, int);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, int, int, int, int, int, int);
 void* __rf__17safe_ptrCFv(void*);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
 
-void fn_80172D98(char* self) {
+void SumoGrabAdvance__13CPlayerObjectFR6CActorf(char* self) {
     if (*(int*)(self + 0xAF0) == 0) {
         return;
     }
 
-    fn_801975E8(self, 0);
+    UpdateInhibitorBreakValue__13CPlayerObjectFfi(self, 0);
 
     float f13 = *(float*)(self + 0xAE0);
     float f12 = *(float*)(self + 0x510);

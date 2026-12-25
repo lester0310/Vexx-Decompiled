@@ -30,7 +30,7 @@ int fn_801DBD0C(Creature* self, TextFileParser* parser) {
 void fn_801DBDA0(Creature* self, float time) {
     if (fn_801CD7E8(self)) {
         if (HasTurnSetting(self))
-            fn_801C7148(self, time);
+            MoveTowardsTarget__9CCreatureFf(self, time);
         self->V122(time);
         Update__9CCreatureFf(self, time);
     }
@@ -67,7 +67,7 @@ int ShouldIgnoreObstacleHandling__12CShadowCreepCFv(Creature* self) {
 
 // 0x801DBF2C (72 bytes)
 void fn_801DBF2C(Rex* self) {
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     fn_801D3518(&self->target1368, Player(self));
 }
 
@@ -133,7 +133,7 @@ int fn_801DC20C(Rex* self) {
 
 // 0x801DC2A0 (128 bytes)
 int ShouldApproachPlayer__12CShadowCreepFv(Rex* self) {
-    if (!fn_801C80E4(self, Player(self)) && PlayerHasBackTurned__12CShadowCreepCFv(self) && self->V120())
+    if (!IgnoreThisTarget__9CCreatureCFRC6CActor(self, Player(self)) && PlayerHasBackTurned__12CShadowCreepCFv(self) && self->V120())
         return 1;
     return 0;
 }

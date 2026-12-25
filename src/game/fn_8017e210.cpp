@@ -17,7 +17,7 @@ float x_ModAngle2__Ff(float angle);
 void SetCollides__6CActorFi(void* actor, int collides);
 void SetGravityEffect__6CActorf(void* actor, float gravity);
 
-void fn_8017E210(char* self, char* other) {
+void LiftActor__13CPlayerObjectFP6CActor(char* self, char* other) {
     *(char**)(self + 0xD30) = other;
     *(unsigned int*)(self + 0x44) |= 0x01000000;
 

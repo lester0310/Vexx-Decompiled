@@ -6,11 +6,11 @@
 
 extern "C" {
 extern const float lbl_802815D0;
-void fn_801C3A0C(void*);
+void Setup__9CCreatureFv(void*);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
 
 void Setup__Q26Bosses10CBaseMummyFv(char* self) {
-    fn_801C3A0C(self);
+    Setup__9CCreatureFv(self);
     *(char*)(self + 0x3b0) = 1;
     *(float*)(self + 0x4a8) = lbl_802815D0;
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 32);

@@ -9,7 +9,7 @@ void* Player__6CLevelCFi(void*, int);
 int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(const void*);
 void* Region__6CActorCFi(void*, int);
 int x_strcmp__FPCcT0(const char*, const char*);
-int fn_801C7148(void*, float);
+int MoveTowardsTarget__9CCreatureFf(void*, float);
 void Update__9CCreatureFf(void*, float);
 
 void Update__Q26Bosses10CBaseMummyFf(void* self, float dt) {
@@ -49,7 +49,7 @@ void Update__Q26Bosses10CBaseMummyFf(void* self, float dt) {
     VFunc vfunc = *(VFunc*)(vtable + 0x3D4);
     vfunc(p + offset, dt);
 
-    fn_801C7148(self, dt);
+    MoveTowardsTarget__9CCreatureFf(self, dt);
     Update__9CCreatureFf(self, dt);
 }
 }

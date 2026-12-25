@@ -45,7 +45,7 @@ extern char lbl_80274948;
 extern char lbl_802B7CF0;
 
 void __ct__6CActorFv_800BA1C4(void* self);
-void fn_801A2EF8(void* self);
+void SetJoystickDoesNotNeedRestored__19CTextMessageHandlerFv(void* self);
 void fn_800D6450(void* self, int value);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void* self, int type);
 void* Add__6CFontsFPCc(void* obj, void* arg);
@@ -80,7 +80,7 @@ void* fn_801A0C3C(void* self) {
     *(float*)(s + 0x298) = f298;
     *(float*)(s + 0x2a8) = f2a8;
 
-    fn_801A2EF8(s);
+    SetJoystickDoesNotNeedRestored__19CTextMessageHandlerFv(s);
     fn_800D6450(s, 115);
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(s, 0x80000);
 

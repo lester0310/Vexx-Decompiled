@@ -5,10 +5,10 @@ struct Vec3 {
 
 extern "C" {
 extern Vec3 lbl_8031E410;
-void fn_80198A50(void* self);
+void ClimbExit__13CPlayerObjectFR6CActor(void* self);
 
 void fn_801987F0(char* self) {
     *(Vec3*)(self + 0x37E0) = lbl_8031E410;
-    fn_80198A50(self);
+    ClimbExit__13CPlayerObjectFR6CActor(self);
 }
 }

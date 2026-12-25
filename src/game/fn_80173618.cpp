@@ -11,7 +11,7 @@ extern const float lbl_8027A418;
 extern const float lbl_8027A41C;
 extern const float lbl_8031E3C4;
 
-void fn_8017A820(void* self, int flag);
+void Fall__13CPlayerObjectFi(void* self, int flag);
 int fn_801733D8(void* self, void* hit);
 void LeftwardInWorld__6CActorCFv(Vec3* out, const void* self);
 void RightwardInWorld__6CActorCFv(Vec3* out, const void* self);
@@ -21,7 +21,7 @@ float x_sqrt__Ff(float x);
 
 void fn_80173618(char* self) {
     if (*(int*)(self + 0x84C) == 0) {
-        fn_8017A820(self, 1);
+        Fall__13CPlayerObjectFi(self, 1);
         return;
     }
 

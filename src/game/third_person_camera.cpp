@@ -103,12 +103,12 @@ inline const CRotation& Rotation(const CActor* actor) {
 class CThirdPersonCamera : public CBlendedCamera {
 public:
     vector3 FocusPosition() const __asm__("FocusActorPosition__18CThirdPersonCameraCFv");
-    matrix4 PortalMatrix() const __asm__("fn_80119CF4");
+    matrix4 PortalMatrix() const __asm__("FocusActorPortalUntransformMatrix__18CThirdPersonCameraCFv");
     void SetPositionWhenFocusActorThroughPortal(float dt) __asm__("SetPositionWhenFocusActorThroughPortal__18CThirdPersonCameraFf");
     void AdvancePortalSettlingState(float dt) __asm__("AdvancePortalSettlingState__18CThirdPersonCameraFf");
     void SetupAdjustingForPortalSettlingState(const CActor& portal)
         __asm__("SetupAdjustingForPortalSettlingState__18CThirdPersonCameraFRC6CActor");
-    void ResetFollowCoordinates(int now) __asm__("fn_8011A308");
+    void ResetFollowCoordinates(int now) __asm__("ResetFollowCoordinates__18CThirdPersonCameraFi");
     float PortalYaw() const {
         float yaw = 0.0f;
         if (m_portal)
@@ -275,7 +275,7 @@ vector3 FocusActorTrackingPosition__18CThirdPersonCameraFv(const CThirdPersonCam
     return position;
 }
 
-matrix4 fn_80119CF4(const CThirdPersonCamera* self) {
+matrix4 FocusActorPortalUntransformMatrix__18CThirdPersonCameraCFv(const CThirdPersonCamera* self) {
     matrix4 result;
     result.SetIdentity();
     if (self->m_portal)
@@ -304,13 +304,13 @@ void fn_80119FB0() {}
 
 void fn_80119FB4() {}
 
-void fn_8011A054(CThirdPersonCamera* self);
+void Initialize__18CThirdPersonCameraFv(CThirdPersonCamera* self);
 
 void* __ct__18CThirdPersonCameraFPCcPCcPCc(CThirdPersonCamera* self, const char* a, const char* b, const char* c) {
     fn_80113518(self, a, b, c);
     SetVirtualFunctions(self, lbl_802B0940);
     __t8safe_ptr1Z6CActor(&self->m_focusActor);
-    fn_8011A054(self);
+    Initialize__18CThirdPersonCameraFv(self);
     return self;
 }
 
@@ -320,7 +320,7 @@ void __dt__18CThirdPersonCameraFv(CThirdPersonCamera* self, int flags) {
     __dt__14CBlendedCameraFv(self, flags);
 }
 
-void fn_8011A054(CThirdPersonCamera* self) {
+void Initialize__18CThirdPersonCameraFv(CThirdPersonCamera* self) {
     link__t8safe_ptr1Z6CActorP6CActor(&self->m_focusActor, 0);
     self->m_height = lbl_8026DC10;
     self->m_portal = 0;
@@ -333,7 +333,7 @@ void fn_8011A054(CThirdPersonCamera* self) {
     self->m_settleTime = lbl_8026DC18;
 }
 
-void fn_8011A0DC(CThirdPersonCamera* self, CActor* actor, int moveNow) {
+void SetFocusActor__18CThirdPersonCameraFP6CActori(CThirdPersonCamera* self, CActor* actor, int moveNow) {
     link__t8safe_ptr1Z6CActorP6CActor(&self->m_focusActor, actor);
     if (moveNow) {
         vector3 position = BackwardInWorld__6CActorCFv(__rf__17safe_ptrCFv(&self->m_focusActor));
@@ -365,7 +365,7 @@ void Update__18CThirdPersonCameraFf(CThirdPersonCamera* self, float dt) {
         self->m_focusPosition = self->FocusPosition();
 }
 
-void fn_8011A308(CThirdPersonCamera* self, int now) {
+void ResetFollowCoordinates__18CThirdPersonCameraFi(CThirdPersonCamera* self, int now) {
     if (now)
         self->ResetFollow();
     else

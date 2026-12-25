@@ -1,12 +1,12 @@
 // MATCHING: 53/53 instructions (100%)
-// Symbol: fn_801BA230
+// Symbol: DoFireballAttack__Q26Bosses12CMonsterYabuFv
 
 extern "C" {
 extern const float lbl_8031EB68;
 void* Player__6CLevelCFi(void* level, int index);
 }
 
-extern "C" int fn_801BA230(char* self) {
+extern "C" int DoFireballAttack__Q26Bosses12CMonsterYabuFv(char* self) {
     void* player = Player__6CLevelCFi(*(void**)(self + 0x58), 0);
     float dx = *(float*)(self + 0x48) - *(float*)((char*)player + 0x48);
     float dz = *(float*)(self + 0x50) - *(float*)((char*)player + 0x50);

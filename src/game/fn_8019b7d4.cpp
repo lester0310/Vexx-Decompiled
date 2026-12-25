@@ -3,7 +3,7 @@ extern char lbl_802B5510;
 void __ct__6CActorFv_800BA1C4(void *object);
 unsigned short fn_80252578(void *vector, unsigned int count, const void *value, const void *allocator);
 
-void *fn_8019B7D4(void *object, unsigned int count)
+void *__ct__13CStateMachineFUi(void *object, unsigned int count)
 {
   unsigned int initialValue;
   unsigned int c;

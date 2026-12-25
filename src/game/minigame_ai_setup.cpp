@@ -8,11 +8,11 @@ extern "C" {
 void fn_801F0ED0(int argument0) {
     fn_801F068C(argument0);
     Result___nw__FUi* value1c = static_cast<Result___nw__FUi*>(operator new(4));
-    fn_8019B83C(argument0, 0, reinterpret_cast<Result___nw__FUi*>(fn_801F0F4C(reinterpret_cast<Argument0_fn_801F0F4C*>(value1c))));
+    AddState__13CStateMachineFUiPQ213CStateMachine6CState(argument0, 0, reinterpret_cast<Result___nw__FUi*>(fn_801F0F4C(reinterpret_cast<Argument0_fn_801F0F4C*>(value1c))));
     Result___nw__FUi* value38 = static_cast<Result___nw__FUi*>(operator new(8));
     value38->field0 = reinterpret_cast<int>(&lbl_802D1230);
     value38->field4 = 0.0f;
-    fn_8019B83C(argument0, 1, value38);
+    AddState__13CStateMachineFUiPQ213CStateMachine6CState(argument0, 1, value38);
 }
 
 // 0x801F0F4C (20 bytes)
@@ -59,7 +59,7 @@ void fn_801F1018(Argument0_fn_801F1018* argument0, int argument1) {
 void fn_801F1048(AiChaseMode* self, MinigameAi* ai) {
     AiBody* chased = aiGetMinigame(ai)->chased;
     AiTarget_Set(&ai->target, chased);
-    fn_8019BA54(ai, &chased->position);
+    MoveTo__11CBaseVexxAIFRC7vector3(ai, &chased->position);
     self->elapsed = 0.0f;
 }
 

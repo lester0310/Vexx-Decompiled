@@ -12,7 +12,7 @@ void Update__13CShadowWraithFf(Creature* self, float time) {
             fn_801D3518(&self->target, 0);
         }
         if (HasTurnSetting(self))
-            fn_801C7148(self, time);
+            MoveTowardsTarget__9CCreatureFf(self, time);
         self->V122(time);
         Update__9CCreatureFf(self, time);
     }

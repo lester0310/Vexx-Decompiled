@@ -15,15 +15,15 @@ struct FlagHelper {
 extern "C" {
 extern const float lbl_8027A65C;
 extern const float lbl_8027A660;
-float fn_8016B604(void*);
-float fn_8017F8D8(void*);
+float CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(void*);
+float CurrentRateOfDeceleration__13CPlayerObjectCFv(void*);
 void AddPhysics__6CActorFv(void*);
 int FollowBehavior__13CJinxedCameraCFv(void*);
 int fn_80251790(void*, int);
-void* fn_80197AB0(void*);
-void fn_801ACB80(void*);
+void* GetJinxedCamera__13CPlayerObjectFv(void*);
+void PlayerLanded__13CJinxedCameraFv(void*);
 
-void fn_8017A918(void* self) {
+void LandFromFallMode__13CPlayerObjectFv(void* self) {
     vector3 stack_add;
     *(float*)((char*)self + 2116) = lbl_8027A65C;
     *(float*)((char*)self + 2808) = lbl_8027A660;
@@ -36,9 +36,9 @@ void fn_8017A918(void* self) {
         cond = (*(float*)((char*)self + 1448) == lbl_8027A65C);
     }
     if (!cond) {
-        float f1_1 = fn_8016B604(self);
+        float f1_1 = CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(self);
         *(float*)((char*)self + 2120) = f1_1;
-        float f1_2 = fn_8017F8D8(self);
+        float f1_2 = CurrentRateOfDeceleration__13CPlayerObjectCFv(self);
         *(float*)((char*)self + 2120) *= f1_2;
 
         if (*(void**)((char*)self + 276) == 0) {
@@ -92,7 +92,7 @@ void fn_8017A918(void* self) {
             }
             state = 25;
         } else {
-            float spd = fn_8016B604(self) * fn_8017F8D8(self);
+            float spd = CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(self) * CurrentRateOfDeceleration__13CPlayerObjectCFv(self);
             if (!(spd < *(float*)((char*)self + 656))) {
                 if (spd < *(float*)((char*)self + 660)) {
                     state = 2;
@@ -129,8 +129,8 @@ void fn_8017A918(void* self) {
     char* adj = (char*)self + *(short*)desc;
     (*(void (**)(void*, int))(desc + 4))(adj, state);
 
-    if (fn_80197AB0(self) != 0) {
-        fn_801ACB80(fn_80197AB0(self));
+    if (GetJinxedCamera__13CPlayerObjectFv(self) != 0) {
+        PlayerLanded__13CJinxedCameraFv(GetJinxedCamera__13CPlayerObjectFv(self));
     }
 }
 }

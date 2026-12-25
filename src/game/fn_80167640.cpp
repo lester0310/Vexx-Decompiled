@@ -1,6 +1,6 @@
 // Vexx (GJXP51): fn_80167640
 // Address: 0x80167640 - 0x80167840 (size 0x200)
-// Player-object constructor (allocated 0x3890 by fn_8019319c; fn_80182988 is
+// Player-object constructor (allocated 0x3890 by fn_8019319c; Initialize__13CPlayerObjectFv is
 // likely CPlayerObject::Initialize). CActor base, then member subobjects in
 // address order; trivial-ctor arrays give the empty bdnz loops.
 // Needs -mps-float (one saved FPR, 8 unused frame bytes), a .rodata split
@@ -22,7 +22,7 @@ void __ct__6CActorFPCcPCcPCc_800BA2D4(void*, const char*, const char*, const cha
 void fn_80251558(void*);
 void fn_80251878(void*);
 void __t8safe_ptr1Z6CActor(void*);
-void fn_80167074(void*);
+void __ct__20CRecentPlayerAttacksFv(void*);
 void fn_8019A480(void*);
 void Initialize__10CGeneratorFv(void*, const Alloc&);
 void fn_80225974(void*, const Alloc&);
@@ -30,7 +30,7 @@ void __Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CAc
 void fn_8016673C(void*);
 void __ct__16CInterestManagerFv(void*);
 void fn_80251670(void*);
-void fn_80182988(void*);
+void Initialize__13CPlayerObjectFv(void*);
 void fn_800D2B60(void*, float, float, float);
 }
 
@@ -50,7 +50,7 @@ struct M80251558 { char pad[1328 - 656]; M80251558() { fn_80251558(this); } };
 struct M80251878 { char pad[1400 - 1328]; M80251878() { fn_80251878(this); } };
 struct SafePtr { int p[3]; SafePtr() { __t8safe_ptr1Z6CActor(this); } };
 struct Triv { int x; Triv() {} };
-struct M80167074 { char pad[32]; M80167074() { fn_80167074(this); } };
+struct M80167074 { char pad[32]; M80167074() { __ct__20CRecentPlayerAttacksFv(this); } };
 struct M8019A480 { char pad[56]; M8019A480() { fn_8019A480(this); } };
 struct XString { char* d; XString() : d(m_EmptyData__Q25x_std6string) {} };
 struct Gen {
@@ -134,7 +134,7 @@ struct CThing : Base {
 };
 
 inline CThing::CThing(const char* a, const char* b, const char* c) : Base(a, b, c) {
-    fn_80182988(this);
+    Initialize__13CPlayerObjectFv(this);
     float y = 50.0f;
     m_594 = 0.0f;
     m_59c = 0.0f;

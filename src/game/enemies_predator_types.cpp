@@ -9,7 +9,7 @@ int fn_801D6F94(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285144) != 0)
         parsed = 1;
-    else if (fn_801CDF4C(self, parser) != 0)
+    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;
     return parsed;
 }
@@ -50,7 +50,7 @@ int TargetIsWithinAttackRange__8CPodlingCFf(Creature* self, float time) {
 // 0x801D7170 (244 bytes)
 void AdvanceApproachMode__8CPodlingFf(Creature* self, float time) {
     ActorBase* prey = static_cast<ActorBase*>(TargetActor(self->target1312));
-    if (!prey || self->ModeTime() < 2.0f || fn_801C80E4(self, prey) || FlatDistanceSquared(self, prey) > 1.0f)
+    if (!prey || self->ModeTime() < 2.0f || IgnoreThisTarget__9CCreatureCFRC6CActor(self, prey) || FlatDistanceSquared(self, prey) > 1.0f)
         AdvanceApproachMode__9CCreatureFf(self, time);
     else
         self->V104();
@@ -137,7 +137,7 @@ void Update__8CPodlingFf(Creature* self, float time) {
         Update__6CActorFf(self, time);
     } else if (fn_801CD7E8(self)) {
         if (HasTurnSetting(self))
-            fn_801C7148(self, time);
+            MoveTowardsTarget__9CCreatureFf(self, time);
         if (self->ModeId() != 5)
             self->V122(time);
         Update__9CCreatureFf(self, time);
@@ -149,7 +149,7 @@ int fn_801D75D4(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8028524C) != 0)
         parsed = 1;
-    else if (fn_801CDF4C(self, parser) != 0)
+    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;
     return parsed;
 }

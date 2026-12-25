@@ -10,7 +10,7 @@ extern const float lbl_80281340; // 0.01f
 
 float x_frand__Fff(float, float);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
-void fn_801CF960(void*);
+void ResetTargets__10CGeneralAiFv(void*);
 
 void EnterRecoverMode__Q26Bosses6CMummyFv(char* self) {
     float zero = lbl_8028133C;
@@ -34,7 +34,7 @@ void EnterRecoverMode__Q26Bosses6CMummyFv(char* self) {
     *(int*)(self + 0x518) = 0;
     *(float*)(self + 0x514) = maxv;
 
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
 
     char* other = *(char**)(self + 0x144);
     bool flag = other != 0;

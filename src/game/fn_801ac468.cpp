@@ -9,7 +9,7 @@ struct Target {
     // 
 };
 
-void fn_801AC468(char* self) {
+void FirstPersonOn__13CJinxedCameraFv(char* self) {
     *(int*)(self + 0x7bc) = 1;
     Setup__20CCosineInterpolationFfff(self + 0x7c0, lbl_80280FE4, lbl_80280FE8, lbl_80280FEC);
     char* vtbl = *(char**)(self + 0x260);

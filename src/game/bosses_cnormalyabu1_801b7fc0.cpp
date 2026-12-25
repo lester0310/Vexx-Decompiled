@@ -23,7 +23,7 @@ void begin_yabu_list(void* out, ...);
 void end_yabu_list(void* out, ...);
 void* __rf__17safe_ptrCFv(void*);
 void* Player__6CLevelCFi(void*, int);
-void fn_8019BA54(void*, void*);
+void MoveTo__11CBaseVexxAIFRC7vector3(void*, void*);
 void TransformIntoMonsterYabu__Q26Bosses12CNormalYabu1Fv(void* self);
 void* FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, void*, int, int, int, int, int);
@@ -58,7 +58,7 @@ void HandleHey__Q26Bosses12CNormalYabu1FR6CActorP6CActorPCcf(
             void* sub = *(void**)((char*)player + 648);
             if (sub != 0) {
                 *(float*)((char*)sub + 672) = lbl_8027D4E0;
-                fn_8019BA54(sub, self + 1444);
+                MoveTo__11CBaseVexxAIFRC7vector3(sub, self + 1444);
                 *(float*)((char*)sub + 748) = lbl_802825A0;
             }
             TransformIntoMonsterYabu__Q26Bosses12CNormalYabu1Fv(self);

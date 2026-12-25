@@ -114,14 +114,14 @@ int MaterialIndex__6CActorCFPCc(const PlacementActor* a) {
     return mesh->methods->query(reinterpret_cast<char*>(mesh) + mesh->methods->offset);
 }
 
-MaterialChange* fn_8012757C(void*, int);
+MaterialChange* Find__16CMaterialChangesFi(void*, int);
 void AddDrawInfo__6CActor(PlacementActor*);
 void Add__14CActorDrawInfoFRC15CMaterialChange(PlacementDrawInfo*, const MaterialChange&);
 void SetMaterialVisibility__6CActorFif(PlacementActor* a, int index, float value) {
     if (index < 0) return;
     int add = 1;
     if (a->hasDrawInfo() && a->draw->changes) {
-        MaterialChange* change = fn_8012757C(a->draw->changes, index);
+        MaterialChange* change = Find__16CMaterialChangesFi(a->draw->changes, index);
         if (change) {
             change->value = value;
             add = 0;

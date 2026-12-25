@@ -1,13 +1,13 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b58fc
 // Address: 0x801B58FC - 0x801B5988 (size 0x8C)
-// Symbol: fn_801B58FC (fn_801B58FC)
+// Symbol: AdvanceEdgeGrabMode__Q26Bosses6CSumo2Ff (AdvanceEdgeGrabMode__Q26Bosses6CSumo2Ff)
 
 extern "C" {
 extern const float lbl_80281F30;
 void AddPhysics__6CActorFv(void*);
 void EndRound__Q26Bosses5CSumoFii(void*, int, int);
 
-void fn_801B58FC(char* self) {
+void AdvanceEdgeGrabMode__Q26Bosses6CSumo2Ff(char* self) {
     if (*(void**)(self + 276) == 0) {
         AddPhysics__6CActorFv(self);
     }

@@ -86,13 +86,13 @@ struct CCamera;
 extern "C" {
 extern int lbl_802A79F8;
 
-int fn_8019EDB4(CActor*, CActor*);
+int IsPlayerKnockedBack__Q28MiniGame16CMiniGameRefereeCFP6CActor(CActor*, CActor*);
 int DetermineAttackResult__Q28MiniGame16CMiniGameRefereeCFP13CPlayerObjectP13CPlayerObject(CActor*, CActor*, CActor*);
 void HandleFlinch__13CPlayerObjectFRC7vector3(CActor*, const vector3*);
-CCamera* fn_80198314(CActor*);
+CCamera* GetMiniGameAI__13CPlayerObjectCFv(CActor*);
 void fn_801F0798(CCamera*, CActor*);
 
-int fn_8019DA14(CActor* self, CActor* target, float amount, int kind, CActor* source) {
+int NotifyOfPlayerDamage__Q28MiniGame16CMiniGameRefereeFP13CPlayerObjectfiP6CActor(CActor* self, CActor* target, float amount, int kind, CActor* source) {
     const float kEqualSpeedRange = 0.5f;
     int handled = 0;
     if ((source && source->IsPlayer() && target->IsControlled() && source->IsControlled()) || kind == 8 || kind == 1) {
@@ -102,7 +102,7 @@ int fn_8019DA14(CActor* self, CActor* target, float amount, int kind, CActor* so
     if (player != target && player) {
         int attack = player->m_attack;
         int same = target->m_lastAttack == attack;
-        handled = handled || same || fn_8019EDB4(self, target);
+        handled = handled || same || IsPlayerKnockedBack__Q28MiniGame16CMiniGameRefereeCFP6CActor(self, target);
         target->m_lastAttack = attack;
         int team = player->m_team;
         if (team == 0) {
@@ -160,7 +160,7 @@ int fn_8019DA14(CActor* self, CActor* target, float amount, int kind, CActor* so
         }
     }
     if (target->IsControlled() && !handled) {
-        fn_801F0798(fn_80198314(target), source);
+        fn_801F0798(GetMiniGameAI__13CPlayerObjectCFv(target), source);
     }
     return handled;
 }

@@ -26,7 +26,7 @@ void* __nwa__FUiPCci(unsigned);
 void x_memcpy_pointer(void*, const void*, unsigned);
 }
 
-extern "C" void fn_8011E6D8(FaceListState* self, void* iff)
+extern "C" void LoadFaceLists__16CCollisionOctreeFP3Iff(FaceListState* self, void* iff)
 {
     FaceListInit init;
     int faceCount = self->faceCount;

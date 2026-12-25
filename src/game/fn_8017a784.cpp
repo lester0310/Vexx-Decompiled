@@ -1,4 +1,4 @@
-// Symbol: fn_8017A784 (fn_8017A784)
+// Symbol: GroundClearanceToGlide__13CPlayerObjectFv (GroundClearanceToGlide__13CPlayerObjectFv)
 // Matches: 39/39 (100.0%)
 
 struct Vec3 {
@@ -17,7 +17,7 @@ extern const float lbl_802A7A20;
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
     void*, void*, void*, int, const Vec3*, const Vec3*, float);
 
-int fn_8017A784(char* self) {
+int GroundClearanceToGlide__13CPlayerObjectFv(char* self) {
     CCollision col;
     Vec3 a;
     const float* const pA = &lbl_8027A650;

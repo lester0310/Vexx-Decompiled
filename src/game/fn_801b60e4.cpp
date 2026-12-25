@@ -7,7 +7,7 @@ const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 void SetHealth__6CActorFfii(void*, int, int, float);
 void fn_801CE574(void*, void*, int, void*);
 
-void fn_801B60E4(void* self, void* a, int b, void* c) {
+void HandleAttackFromPlayer__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(void* self, void* a, int b, void* c) {
     char* s = (char*)self;
     void* actor = __cl__Ct8safe_ptr1Z6CActor(s + 0x598);
     if (*(int*)((char*)actor + 0x600) == 0) {

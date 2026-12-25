@@ -313,16 +313,16 @@ float AnimationMultiplier__6CActorCFv(const ActorBase*);
 void fn_800D6C58(ActorBase*, float);
 void fn_800D6D0C(ActorBase*, float);
 void fn_800D6DC0(ActorBase*, float);
-int fn_80126780(void*, ActorBase*);
+int FindValue__20CActorInstanceValuesCFRC6CActor(void*, ActorBase*);
 int fn_801555B4(JinxedGame*);
 int fn_801983CC(ActorBase*);
-void touchObstacle(ActorBase*, ActorBase*, const Obstacle&) __asm__("fn_801C9EF0");
-void fn_801CA6A8(ActorBase*, ActorBase*, const Obstacle&);
-void fn_801CF4A0(ActorBase*);
+void touchObstacle(ActorBase*, ActorBase*, const Obstacle&) __asm__("HandleObstacle__9CCreatureFR6CActorRC10CCollision");
+void HandleTooCloseToGround__9CCreatureFR6CActorRC10CCollision(ActorBase*, ActorBase*, const Obstacle&);
+void StopAnimationOverlay__9CCreatureFv(ActorBase*);
 void setOverlayList(ActorBase*, OverlayItem*) __asm__("CCreature_SetAnimationOverlayPlayListBegin");
 void PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(ActorBase*, int animation, float speed, int flags);
-unsigned char fn_801CF750();
-void fn_801CFA54(CreatureAnimations*, int);
+unsigned char MakeNextInfrequentUpdateMask__9CCreatureFv();
+void __dt__26CCreatureAnimationOverlaysFv(CreatureAnimations*, int);
 ActorTarget* fn_801D3410(ActorTarget*);
 void __dt__16CSimpleAnimationFv(SimpleAnimation*, int);
 void fn_80219054(BlockingTask*, Level*, ActorBase* from, const Vec3&, ActorBase* to, const Vec3&, float radius, int flags);
@@ -330,7 +330,7 @@ void fn_80226014(float* first, float* last, const float& value);
 void fn_802553F0(int* first, int* last, const int& value);
 ModeTimeRanges* fn_801C356C(ModeTimeRanges*);
 void fn_801C35DC(BaseCreature*);
-void fn_801C5484(BaseCreature*, float);
+void UpdateOutsideOfLeashBehavior__9CCreatureFf(BaseCreature*, float);
 }
 
 inline const ActorView* View(const ActorBase* self) { return reinterpret_cast<const ActorView*>(self); }

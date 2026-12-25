@@ -1,4 +1,4 @@
-// player_swim_input (`fn_80178A20`) -- matches retail 64/64.
+// player_swim_input (`UpdateSwimForce__13CPlayerObjectFv`) -- matches retail 64/64.
 // Levers: hoisted &lbl_8027A5A4 (lis r30 across the call), in-place input
 // -=/*=, min via ternary (separate result reg + fmr), function-scope float
 // shared by `maximum` and `previous` (global-alloc priority -> f12),
@@ -15,7 +15,7 @@ extern const float lbl_8027A5B4;
 float fn_80251A60(const void*, int);
 
 // 0x80178A20
-float fn_80178A20(void* player)
+float UpdateSwimForce__13CPlayerObjectFv(void* player)
 {
     char* p = static_cast<char*>(player);
     float maximum;

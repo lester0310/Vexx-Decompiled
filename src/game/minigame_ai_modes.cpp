@@ -25,7 +25,7 @@ int fn_801F08D8(AiChaseMode* self, MinigameAi* ai) {
                     if (rival) {
                         float angle = aiAbs(fn_800D5650(body, rival));
                         if (angle > 1.527163f && angle < 1.6144296f) {
-                            fn_8019BA54(ai, &target->position);
+                            MoveTo__11CBaseVexxAIFRC7vector3(ai, &target->position);
                             ai->speed = lbl_8027D4E4;
                             AiSteps_Add(&ai->steps, AiStep(7, 0.1f));
                             AiSteps_Add(&ai->steps, AiStep(0, 0.25f));
@@ -105,7 +105,7 @@ void fn_801F0E10(int argument0, int argument1) {
 
 // 0x801F0E38 (40 bytes)
 void fn_801F0E38(Enemy* self) {
-    fn_8019B8A0(self, self->field632->field0);
+    SetState__13CStateMachineFPQ213CStateMachine6CState(self, self->field632->field0);
 }
 
 // 0x801F0E60 (64 bytes)

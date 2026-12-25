@@ -12,7 +12,7 @@ void Normal__12CWallClimber(vector3*, void*);
 void Position__12CWallClimber(vector3*, void*);
 float x_1oversqrt__Ff(float);
 
-void fn_801752F4(char* self) {
+void GetTrue2DDistanceBetweenHandsIntoClimbState__13CPlayerObjectFv(char* self) {
     int idx = *(int*)(self + 2660);
     vector3 n1;
     void** climberArray = (void**)(self + 0x9B4);

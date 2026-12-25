@@ -115,7 +115,7 @@ void fn_80252AEC(WaitingActor* self) {
     fn_801F068C(self);
     StateOwner* state = static_cast<StateOwner*>(__nw__FUi(sizeof(StateOwner)));
     state->table = lbl_802B6C78;
-    fn_8019B83C(self, 0, state);
+    AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, state);
 }
 
 void fn_80252B3C(TableActor* self, int flags) {
@@ -125,13 +125,13 @@ void fn_80252B3C(TableActor* self, int flags) {
 
 int fn_80252B6C() { return 1; }
 
-void fn_80252B74(WaitingActor* self) { fn_8019B8A0(self, *self->pending); }
+void fn_80252B74(WaitingActor* self) { SetState__13CStateMachineFPQ213CStateMachine6CState(self, *self->pending); }
 
 void fn_80252B9C(WaitingActor* self) {
     fn_801F068C(self);
     StateOwner* state = static_cast<StateOwner*>(__nw__FUi(sizeof(StateOwner)));
     state->table = lbl_802B6C30;
-    fn_8019B83C(self, 0, state);
+    AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, state);
 }
 
 void fn_80252BEC(TableActor* self, int flags) {
@@ -141,7 +141,7 @@ void fn_80252BEC(TableActor* self, int flags) {
 
 int fn_80252C1C() { return 1; }
 
-void fn_80252C24(WaitingActor* self) { fn_8019B8A0(self, *self->pending); }
+void fn_80252C24(WaitingActor* self) { SetState__13CStateMachineFPQ213CStateMachine6CState(self, *self->pending); }
 
 void fn_80252C4C(StateTable* self, int flags) {
     self->table = lbl_802B6C30;
@@ -216,7 +216,7 @@ void fn_80252FA4(WaitingActor* self) {
     fn_801F068C(self);
     StateOwner* state = static_cast<StateOwner*>(__nw__FUi(sizeof(StateOwner)));
     state->table = lbl_802B6FE8;
-    fn_8019B83C(self, 0, state);
+    AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, state);
 }
 
 void fn_80252FF4(TableActor* self, int flags) {
@@ -226,7 +226,7 @@ void fn_80252FF4(TableActor* self, int flags) {
 
 int fn_80253024() { return 1; }
 
-void fn_8025302C(WaitingActor* self) { fn_8019B8A0(self, *self->pending); }
+void fn_8025302C(WaitingActor* self) { SetState__13CStateMachineFPQ213CStateMachine6CState(self, *self->pending); }
 
 void fn_80253054(StateTable* self, int flags) {
     self->table = lbl_802B6FE8;
@@ -240,8 +240,8 @@ void fn_80253084(void*, StageActor* actor) {
     if (placed) {
         StageActor* player = actor->level->player;
         int number = held->number;
-        player->replaced[number] = fn_80198314(held);
-        SetActive__6CActorFi(fn_80198314(held), 0);
+        player->replaced[number] = GetMiniGameAI__13CPlayerObjectCFv(held);
+        SetActive__6CActorFi(GetMiniGameAI__13CPlayerObjectCFv(held), 0);
     }
     fn_801936B4(held, actor);
 }
@@ -261,7 +261,7 @@ int fn_80253114(void*, StageActor* actor) {
         RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(released, 8192);
         if (player->replaced[number]) {
             fn_801936B4(released, player->replaced[number]);
-            SetActive__6CActorFi(fn_80198314(released), 1);
+            SetActive__6CActorFi(GetMiniGameAI__13CPlayerObjectCFv(released), 1);
             player->replaced[number] = 0;
         }
         actor->held = 0;

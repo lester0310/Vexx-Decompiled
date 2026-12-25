@@ -1,11 +1,11 @@
 
 extern "C" {
-void fn_80168B1C(void*);
+void ManageCamera__13CPlayerObjectFf(void*);
 void UpdateDuringPerformance__6CActorFf(void*, float);
 
 
 void UpdateDuringPerformance__13CPlayerObjectFf(void* self, float dt) {
-    fn_80168B1C(self);
+    ManageCamera__13CPlayerObjectFf(self);
     UpdateDuringPerformance__6CActorFf(self, dt);
 }
 

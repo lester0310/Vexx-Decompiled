@@ -24,7 +24,7 @@ float x_frand__Fff(float min, float max);
 void x_sincos__FfRfRf(float angle, float& s, float& c);
 void AddPhysics__6CActorFv(void* actor);
 
-void fn_8019F818(char* self, char* parent) {
+void SpawnRing__Q28MiniGame17CRingsGameRefereeFP6CActor(char* self, char* parent) {
     Vec3 pos;
     Vec3 vel1;
     float s1;

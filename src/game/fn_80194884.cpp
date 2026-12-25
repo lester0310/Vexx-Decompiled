@@ -7,7 +7,7 @@ extern const float lbl_8027CD54;
 
 vector3 ForwardInWorld__6CActorCFv(const void*);
 float x_sqrt__Ff(float);
-void fn_8019945C(void*, const vector3&, int, float);
+void SetVelocityOverride__13CPlayerObjectFRC7vector3fi(void*, const vector3&, int, float);
 
 void fn_80194884(char* p) {
     vector3 fwd = ForwardInWorld__6CActorCFv(p);
@@ -23,6 +23,6 @@ void fn_80194884(char* p) {
     pf->x *= s;
     pf->y *= s;
     pf->z *= s;
-    fn_8019945C(p, fwd, 1, *(float*)(p + 928));
+    SetVelocityOverride__13CPlayerObjectFRC7vector3fi(p, fwd, 1, *(float*)(p + 928));
 }
 }

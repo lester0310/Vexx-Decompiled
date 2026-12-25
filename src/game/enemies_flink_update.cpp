@@ -13,7 +13,7 @@ void fn_801E31EC() {
 void Update__10CYabuGuardFf(Creature* self, float time) {
     if (fn_801CD7E8(self)) {
         if (!self->IsDead() && Mode(self) != 5 && Mode(self) != 20 && Mode(self) != 19 && Mode(self) != 8 && Mode(self) != 7) {
-            fn_801C7148(self, time);
+            MoveTowardsTarget__9CCreatureFf(self, time);
             self->V122(time);
             self->V119();
         }

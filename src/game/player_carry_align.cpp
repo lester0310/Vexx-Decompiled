@@ -38,12 +38,12 @@ void InitializeClimbAnimationHandPositionsSlotsForIK__12CPlayerClimbFv(CPlayerCl
 float x_ModAngle2__Ff(float);
 
 void HeadTrackCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv(CPlayerObject*);
-void fn_80185E04(CPlayerObject*);
-void fn_80186248(CPlayerObject*);
-void fn_801864FC(CPlayerObject*);
-void fn_80187280(CPlayerObject*);
-void fn_8018AFB4(CPlayerObject*);
-void fn_8018C828(CPlayerObject*);
+void IdentityBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv(CPlayerObject*);
+void ClimbingRightHandBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv(CPlayerObject*);
+void ClimbingLeftHandBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv(CPlayerObject*);
+void ClimbingLegsBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv(CPlayerObject*);
+void LeaningRootBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv(CPlayerObject*);
+void LeaningSpineBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv(CPlayerObject*);
 void FootTrackingBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv(CPlayerObject*);
 
 // Defined in player_interact_switch.cpp.
@@ -104,22 +104,22 @@ extern "C" void InitializeBoneOverrides__13CPlayerObjectFv(CPlayerObject* self) 
     fn_800D62B8(self, 4, HeadTrackCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
     fn_800D62B8(self, 3, HeadTrackCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
     fn_800D62B8(self, 2, HeadTrackCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
-    fn_800D62B8(self, 9, fn_80185E04, self, 0);
-    fn_800D62B8(self, 10, fn_80185E04, self, 0);
-    fn_800D62B8(self, 29, fn_801864FC, self, 0);
-    fn_800D62B8(self, 30, fn_801864FC, self, 0);
-    fn_800D62B8(self, 31, fn_801864FC, self, 0);
-    fn_800D62B8(self, 32, fn_801864FC, self, 0);
-    fn_800D62B8(self, 16, fn_80186248, self, 0);
-    fn_800D62B8(self, 17, fn_80186248, self, 0);
-    fn_800D62B8(self, 18, fn_80186248, self, 0);
-    fn_800D62B8(self, 19, fn_80186248, self, 0);
-    fn_800D62B8(self, 49, fn_80187280, self, 0);
-    fn_800D62B8(self, 45, fn_80187280, self, 0);
+    fn_800D62B8(self, 9, IdentityBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
+    fn_800D62B8(self, 10, IdentityBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
+    fn_800D62B8(self, 29, ClimbingLeftHandBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
+    fn_800D62B8(self, 30, ClimbingLeftHandBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
+    fn_800D62B8(self, 31, ClimbingLeftHandBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
+    fn_800D62B8(self, 32, ClimbingLeftHandBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
+    fn_800D62B8(self, 16, ClimbingRightHandBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
+    fn_800D62B8(self, 17, ClimbingRightHandBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
+    fn_800D62B8(self, 18, ClimbingRightHandBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
+    fn_800D62B8(self, 19, ClimbingRightHandBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
+    fn_800D62B8(self, 49, ClimbingLegsBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
+    fn_800D62B8(self, 45, ClimbingLegsBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
     fn_800D62B8(self, 51, FootTrackingBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
     fn_800D62B8(self, 47, FootTrackingBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
-    fn_800D62B8(self, 0, fn_8018AFB4, self, 0);
-    fn_800D62B8(self, 1, fn_8018C828, self, 0);
+    fn_800D62B8(self, 0, LeaningRootBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
+    fn_800D62B8(self, 1, LeaningSpineBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
 
     for (int i = 0; i < 4; i++) {
         self->m_bones[i].m_angles.Zero();

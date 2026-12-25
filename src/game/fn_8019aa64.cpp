@@ -11,7 +11,7 @@ extern float lbl_8027D500[1]; // 1e-25f
 extern const float lbl_8027D504; // 0.95f
 
 void SetPosition__6CActorFRC7vector3(void* actor, const Vec3* pos);
-void fn_8019A564(void* self, float dt);
+void Update__11CBaseVexxAIFf(void* self, float dt);
 char* __rf__17safe_ptrCFv(void* sp);
 void fn_801936B4(void* actor, int arg);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void* actor, int flag);
@@ -27,7 +27,7 @@ static inline const Vec3* GetTargetPos(char* self) {
 
 void fn_8019AA64(char* self, float dt) {
     SetPosition__6CActorFRC7vector3(self, (const Vec3*)(*(char**)(self + 0x268) + 0x48));
-    fn_8019A564(self, dt);
+    Update__11CBaseVexxAIFf(self, dt);
 
     char* owner = *(char**)(self + 0x268);
     const Vec3* tp = GetTargetPos(self);

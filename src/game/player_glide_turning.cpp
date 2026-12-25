@@ -54,7 +54,7 @@ static inline void applyTurn(char* self, float pending, float turnStep) {
     }
 }
 
-void fn_8016ADB8(char* self, float elapsed) {
+void CalculateGlidingTurning__13CPlayerObjectFf(char* self, float elapsed) {
     float input = *(float*)(self + 1444);
     float delta = *(volatile float*)&lbl_8027A014;
     float speed = *(volatile float*)(self + 1216);

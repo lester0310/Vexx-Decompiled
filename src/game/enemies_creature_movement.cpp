@@ -19,7 +19,7 @@ int TurnTowardsPlayer__9CCreatureFf(CreatureCore* self, float time) {
 
 // 0x801C7148 (1168 bytes)
 // Moves toward the target, or along the path to it.
-int fn_801C7148(CreatureCore* self, float time) {
+int MoveTowardsTarget__9CCreatureFf(CreatureCore* self, float time) {
     ActorTarget* target = &self->target;
     if (!lbl_802A7D04 && FindsTarget(target) && self->scale904 > 0.0f) {
         Vec3 point = !self->hasLookPoint ? Position__Q210CGeneralAi7CTargetCFv(target) : self->lookPoint;
@@ -219,12 +219,12 @@ int IgnoresTargetOutsideLeashRange__9CCreatureCFRC6CActor(CreatureCore* self, Ac
 
 // 0x801C80E4 (384 bytes)
 // Must the creature leave this actor alone?
-int fn_801C80E4(CreatureCore* self, ActorBase* other) {
+int IgnoreThisTarget__9CCreatureCFRC6CActor(CreatureCore* self, ActorBase* other) {
     int ignore = 0;
     PlayerActor* player = FindPlayer(self->level, 0);
     if (self->value1308 > 0.0f || !(other->flags & 0x40000)
-        || (IsPlayer(other) && (!IsHeld(player) || IsDead(other) || (self->InWater() && !fn_80196A84(player))
-            || (!self->InWater() && fn_80196A84(player))))
+        || (IsPlayer(other) && (!IsHeld(player) || IsDead(other) || (self->InWater() && !IsOnWaterSurface__13CPlayerObjectCFv(player))
+            || (!self->InWater() && IsOnWaterSurface__13CPlayerObjectCFv(player))))
         || self->ModeId() == 8 || (self->V145(other) && self->V143(&other->position)))
         ignore = 1;
     return ignore;

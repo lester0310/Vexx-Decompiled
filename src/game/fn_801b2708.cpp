@@ -57,7 +57,7 @@ void HandleKnocked__13CPlayerObjectFv(CActor*);
 CActor* __rf__17safe_ptrCFv(const safe_ptr*);
 CActor* __cl__Ct8safe_ptr1Z6CActor(const safe_ptr*);
 void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
-void fn_801B1644(CActor*, void*, void*, const char*, float);
+void HandleHey__Q26Bosses5CSumoFR6CActorP6CActorPCcf(CActor*, void*, void*, const char*, float);
 }
 
 // Reserves ten vtable slots.
@@ -156,7 +156,7 @@ struct CActor : CActorBase {
 
 // Magnitude `v` with the sign of `sign`.
 static inline float WithSign(float v, float sign) { return sign < 0.0f ? -v : v; }
-extern "C" void fn_801B2708(CActor* self, void* a, void* b, const char* event, float time) {
+extern "C" void HandleHey__Q26Bosses6CSumo1FR6CActorP6CActorPCcf(CActor* self, void* a, void* b, const char* event, float time) {
     if (event) {
         CActor* player = Player__6CLevelCFi(self->m_level, 0);
         if (x_strcmp__FPCcT0(event, lbl_802A7C04) == 0) {
@@ -201,5 +201,5 @@ extern "C" void fn_801B2708(CActor* self, void* a, void* b, const char* event, f
             }
         }
     }
-    fn_801B1644(self, a, b, event, time);
+    HandleHey__Q26Bosses5CSumoFR6CActorP6CActorPCcf(self, a, b, event, time);
 }

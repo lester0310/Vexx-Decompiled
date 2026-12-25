@@ -7,7 +7,7 @@ extern const float lbl_8027A554;
 void AddPhysics__6CActorFv(void*);
 void BuildAngles__15CSchizoRotationFRC10quaternion(float*, const void*);
 float x_ModAngle2__Ff(float);
-void* fn_80182754(void*);
+void* GetBlendedCamera__13CPlayerObjectFv(void*);
 
 struct WaterVector
 {
@@ -52,7 +52,7 @@ void fn_80177D00(void* player)
     *reinterpret_cast<int*>(p + 0xD80) = 0;
     *reinterpret_cast<float*>(p + 0xE30) = x_ModAngle2__Ff(lbl_8027A554);
 
-    char* other = static_cast<char*>(fn_80182754(p));
+    char* other = static_cast<char*>(GetBlendedCamera__13CPlayerObjectFv(p));
     if (other != 0)
     {
         *reinterpret_cast<WaterVector*>(p + 0xD60) =

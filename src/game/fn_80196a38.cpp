@@ -1,10 +1,10 @@
 // Vexx (GJXP51)
 extern "C" {
-char* fn_80197AB0(void*);
+char* GetJinxedCamera__13CPlayerObjectFv(void*);
 
-void fn_80196A38(char* self) {
+void BattleCamOff__13CPlayerObjectFv(char* self) {
     *(int*)(self + 0x890) = 0;
-    char* obj = fn_80197AB0(self);
+    char* obj = GetJinxedCamera__13CPlayerObjectFv(self);
     char* vtable = *(char**)(obj + 0x260);
     short delta = *(short*)(vtable + 0x358);
     typedef void (*VFn)(void*);

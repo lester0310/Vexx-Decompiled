@@ -6,10 +6,10 @@
 
 extern "C" {
 extern char lbl_802B6888;
-void fn_8019B91C(void *object, unsigned int flags);
+void __dt__Q213CStateMachine6CStateFv(void *object, unsigned int flags);
 
 void fn_8019EEE0(void *object, unsigned int flags) {
     *(void **)object = &lbl_802B6888;
-    fn_8019B91C(object, flags);
+    __dt__Q213CStateMachine6CStateFv(object, flags);
 }
 }

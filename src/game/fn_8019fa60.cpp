@@ -1,7 +1,7 @@
 extern "C" {
 int fn_8019E9F4(void* self);
-int fn_8019DA14(char* self, char* a1, float dt, int a2, char* a3);
-void fn_801A02D0(void* self, void* a1, float val);
+int NotifyOfPlayerDamage__Q28MiniGame16CMiniGameRefereeFP13CPlayerObjectfiP6CActor(char* self, char* a1, float dt, int a2, char* a3);
+void ScatterPlayerRings__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjectf(void* self, void* a1, float val);
 
 static inline int HasPtr(const void* p) {
     int present = 1;
@@ -19,7 +19,7 @@ static inline int HasFlag8(const char* p) {
     return set;
 }
 
-int fn_8019FA60(char* self, char* a1, float dt, int a2, char* a3) {
+int NotifyOfPlayerDamage__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjectfiP6CActor(char* self, char* a1, float dt, int a2, char* a3) {
     int ret = 0;
     if (fn_8019E9F4(self) == 0) {
         int state = 0;
@@ -29,7 +29,7 @@ int fn_8019FA60(char* self, char* a1, float dt, int a2, char* a3) {
             ret = 1;
         }
 
-        fn_8019DA14(self, a1, dt, a2, a3);
+        NotifyOfPlayerDamage__Q28MiniGame16CMiniGameRefereeFP13CPlayerObjectfiP6CActor(self, a1, dt, a2, a3);
 
         if (a3 != 0) {
             state = *(int*)(a3 + 0x7BC);
@@ -43,14 +43,14 @@ int fn_8019FA60(char* self, char* a1, float dt, int a2, char* a3) {
             do {
                 switch (state) {
                 case 8:
-                    fn_801A02D0(self, a1, *(float*)(self + 0x388));
+                    ScatterPlayerRings__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjectf(self, a1, *(float*)(self + 0x388));
                     break;
                 case 4:
                 case 7:
-                    fn_801A02D0(self, a1, *(float*)(self + 0x38C));
+                    ScatterPlayerRings__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjectf(self, a1, *(float*)(self + 0x38C));
                     break;
                 case 3:
-                    fn_801A02D0(self, a1, *(float*)(self + 0x38C));
+                    ScatterPlayerRings__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjectf(self, a1, *(float*)(self + 0x38C));
                     break;
                 }
             } while (0);

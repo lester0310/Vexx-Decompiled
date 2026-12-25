@@ -7,7 +7,7 @@ extern const float lbl_802A7A3C;
 
 void SetStepping__13CPlayerObjectFiff(void *self, int enabled, float first, float second);
 void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void *self);
-void fn_8016A2E8(void *self, int enabled, const void *vector);
+void CalculateUnitForwardAlongGround__13CPlayerObjectFiRC7vector3(void *self, int enabled, const void *vector);
 
 void fn_8019393C(void *self) {
     float value = lbl_802A7A3C;
@@ -16,6 +16,6 @@ void fn_8019393C(void *self) {
     *(unsigned int *)((char *)self + 0xF54) = 0;
     CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(self);
     *(unsigned int *)((char *)self + 0xA48) = 1;
-    fn_8016A2E8(self, 1, (char *)self + 0x940);
+    CalculateUnitForwardAlongGround__13CPlayerObjectFiRC7vector3(self, 1, (char *)self + 0x940);
 }
 }

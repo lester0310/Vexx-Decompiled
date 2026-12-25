@@ -25,7 +25,7 @@ struct ReverseIterator {
     }
 };
 
-Element* fn_801673D4(Container* c) {
+Element* FindLastObstacleCheck__20CRecentPlayerAttacksCFv(Container* c) {
     Element* found = 0;
     ReverseIterator it(c->end);
     while (found == 0 && it.not_equal(c->begin)) {

@@ -399,10 +399,10 @@ struct CActorPhysics : CGameClassAllocator {
     float Elasticity() const { return elasticity; }
 };
 struct CActorBody : CGameClassAllocator {
-    CActorBody() __asm__("fn_8012A600");
-    void Construct() __asm__("fn_8012A600");  // the constructor, for an object that has its place
+    CActorBody() __asm__("__ct__16CFloatingPhysicsFv");
+    void Construct() __asm__("__ct__16CFloatingPhysicsFv");  // the constructor, for an object that has its place
     int ParseProperty(CTextFileParser&) __asm__("ParseProperty__16CFloatingPhysicsFR15CTextFileParser");
-    static int IsProperty(const CTextFileParser&) __asm__("fn_8012A6B0");
+    static int IsProperty(const CTextFileParser&) __asm__("IsProperty__16CFloatingPhysicsFRC15CTextFileParser");
     float area;          // 4
     float splash;        // 8: INFERRED, factor of the vertical speed at the entry
     float buoyancy;      // 12: INFERRED
@@ -617,11 +617,11 @@ struct CActorAnimation {
 };
 // INFERRED: how an actor turns under forces
 struct CActorSpin : CGameClassAllocator {
-    CActorSpin() __asm__("fn_80129BD0");
-    void Construct() __asm__("fn_80129BD0");  // the constructor, for an object that has its place
+    CActorSpin() __asm__("__ct__15CAngularPhysicsFv");
+    void Construct() __asm__("__ct__15CAngularPhysicsFv");  // the constructor, for an object that has its place
     int ParseProperty(CTextFileParser&) __asm__("ParseProperty__15CAngularPhysicsFR15CTextFileParser");
     int IsEmpty() const __asm__("IsEmpty__15CAngularPhysicsCFv");
-    static int IsProperty(const CTextFileParser&) __asm__("fn_8012A448");
+    static int IsProperty(const CTextFileParser&) __asm__("IsProperty__15CAngularPhysicsFRC15CTextFileParser");
     vector3 inertia;   // 4: 0 stands for an axis that nothing turns
     char field16[48];
     vector3 velocity;  // 64: about the three axes of the actor

@@ -89,13 +89,13 @@ int CanIGrabAWall__12CPlayerClimbFv(ClimbHands*);
 void LimitArmMovement__12CPlayerClimbFR7vector3(ClimbHands*, Vec3& move);
 int fn_801EB8A4(int*);
 int CheckForDropFromWall__13CPlayerObjectFv(ClimbingPlayer*);
-void fn_80175520(ClimbingPlayer*);
-void fn_801752F4(ClimbingPlayer*);
+void GetClimbState__13CPlayerObjectFv(ClimbingPlayer*);
+void GetTrue2DDistanceBetweenHandsIntoClimbState__13CPlayerObjectFv(ClimbingPlayer*);
 void fn_80174920(ClimbingPlayer*);
 Vec3 fn_8017416C(ClimbingPlayer*);
-Vec3 fn_801744CC(ClimbingPlayer*);
-int fn_801746A0(ClimbingPlayer*, Vec3 place, float distance);
-int fn_80188234(ClimbingPlayer*, float);
+Vec3 GetPositionBetweenClimbers__13CPlayerObjectFv(ClimbingPlayer*);
+int MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectF7vector3f(ClimbingPlayer*, Vec3 place, float distance);
+int JinxCanStandHere__13CPlayerObjectFv(ClimbingPlayer*, float);
 int sym_CPlayerObject_MoveActiveHandClimbing(ClimbingPlayer*, const Vec3& move);
 void sym_CPlayerObject_OrientPlayerOnCliff(ClimbingPlayer*);
 }
@@ -137,8 +137,8 @@ inline bool Collides(const ClimbingPlayer* self) {
 
 inline void Hang(ClimbingPlayer* self) { SetPosition__6CActorFRC7vector3(self, fn_8017416C(self)); }
 inline int MovesToGrip(ClimbingPlayer* self) {
-    Vec3 place = fn_801744CC(self);
-    return fn_801746A0(self, place, lbl_802A7AD8);
+    Vec3 place = GetPositionBetweenClimbers__13CPlayerObjectFv(self);
+    return MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectF7vector3f(self, place, lbl_802A7AD8);
 }
 
 extern "C" {
@@ -159,7 +159,7 @@ void CommonClimbAdvance__13CPlayerObjectFR7vector3(ClimbingPlayer* self, Vec3& m
         self->word3616 = 1;
         return;
     }
-    fn_80175520(self);
+    GetClimbState__13CPlayerObjectFv(self);
     CWallClimber saved = *self->climbers[self->movingHand];
     if (move.x != 0.0f || move.y != 0.0f) {
         LimitArmMovement__12CPlayerClimbFR7vector3(climb, move);
@@ -181,7 +181,7 @@ void CommonClimbAdvance__13CPlayerObjectFR7vector3(ClimbingPlayer* self, Vec3& m
             isHolding = 0;
         int isHanging = 0;
         self->handMove = self->climbers[self->movingHand]->Position();
-        fn_801752F4(self);
+        GetTrue2DDistanceBetweenHandsIntoClimbState__13CPlayerObjectFv(self);
         if (!isHolding) {
             bool collides = Collides(self);
             SetCollides__6CActorFi(self, 0);
@@ -207,7 +207,7 @@ void CommonClimbAdvance__13CPlayerObjectFR7vector3(ClimbingPlayer* self, Vec3& m
         }
         if (!isHanging) {
             sym_CPlayerObject_OrientPlayerOnCliff(self);
-            if (fn_80188234(self, 0.0f)) {
+            if (JinxCanStandHere__13CPlayerObjectFv(self, 0.0f)) {
                 Turn(self, 3.14159265f);
                 self->V76(1);
                 return;

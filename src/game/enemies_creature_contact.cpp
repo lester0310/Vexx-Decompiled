@@ -7,7 +7,7 @@ extern "C" {
 // 0x801C8368 (312 bytes)
 // The player lands on the head of this creature and jumps off it.
 void sym_CCreature_PlayerBounceOffOfHeadEffect(Creature* self, PlayerActor* player) {
-    if (!fn_80196720(player)) {
+    if (!IsFlinching__13CPlayerObjectFv(player)) {
         if (Mode(player) != 56) {
             int jump = 29;
             bool held = true;
@@ -37,7 +37,7 @@ void fn_801C84A0(Creature* self, PlayerActor* player) {
         SetHealth__6CActorFfii(self, 1, 1, 0.0f);
         return;
     }
-    float feet = player->Position().y - fn_80196D34(player);
+    float feet = player->Position().y - DistanceFromRootToBottomOfFeet__13CPlayerObjectCFv(player);
     float top = self->Position().y;
     const Shape* shape = ShapeOf(self)->shape;
     if (shape)
@@ -45,7 +45,7 @@ void fn_801C84A0(Creature* self, PlayerActor* player) {
     bool collides = CanCollide(self, player);
     if (feet > top && !IsKind(self, 64))
         sym_CCreature_PlayerBounceOffOfHeadEffect(self, player);
-    else if (self->V99() && !fn_801C80E4(self, player)) {
+    else if (self->V99() && !IgnoreThisTarget__9CCreatureCFRC6CActor(self, player)) {
         BounceAndDamage__9CCreatureFR6CActor(self, reinterpret_cast<Attacker*>(player));
         self->V115(player);
     } else if (collides) {
@@ -54,8 +54,8 @@ void fn_801C84A0(Creature* self, PlayerActor* player) {
         if (!NormalizeOnly(way))
             way.Set(1.0f, 0.0f, 0.0f);
         const float speed = 6.0f, time = 0.1f;
-        if (!IsSet(self->settings620, 1) && !fn_80196720(player))
-            fn_8019945C(player, way * speed, 0, time);
+        if (!IsSet(self->settings620, 1) && !IsFlinching__13CPlayerObjectFv(player))
+            SetVelocityOverride__13CPlayerObjectFRC7vector3fi(player, way * speed, 0, time);
     }
 }
 
@@ -218,7 +218,7 @@ void HandleDamage__9CCreatureFR11CDamageInfoi(Creature* self, Hit* hit, int b) {
     }
     if (player) {
         self->V113();
-        fn_80197D78(player, kind, self, hurt);
+        HandleCreatureAttacked__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackTypeP9CCreaturei(player, kind, self, hurt);
     }
 }
 
@@ -294,7 +294,7 @@ void HandleCliffAhead__9CCreatureFRC7vector3RC7vector3(Creature* self, const Vec
 
 // 0x801C9EF0 (772 bytes)
 // Something is in its way: it goes around it or gives up.
-void fn_801C9EF0(Creature* self, Creature* other, const Obstruction& contact) {
+void HandleObstacle__9CCreatureFR6CActorRC10CCollision(Creature* self, Creature* other, const Obstruction& contact) {
     if (self->V154() || ModeNumber(self) == 8 || ModeNumber(self) == 9 || ModeNumber(self) == 10 || ModeNumber(self) == 11 || ModeNumber(self) == 16)
         return;
     if (!IsKind(other, 8) && ModeNumber(self) != 18 && !(ModeNumber(self) == 5 && AsCreature(other)) && self->avoidsObstacles) {

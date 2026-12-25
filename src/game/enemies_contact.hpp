@@ -49,11 +49,11 @@ extern "C" {
 extern void* lbl_802A7D14;
 extern const Vec3 lbl_80309FAC, m_ZeroVector__6CActor;
 Vec3 fn_800D2BEC(const ActorBase*);
-int fn_80196720(ActorBase*);
-float fn_80196D34(ActorBase*);
-void fn_8019945C(ActorBase*, const Vec3&, int, float);
+int IsFlinching__13CPlayerObjectFv(ActorBase*);
+float DistanceFromRootToBottomOfFeet__13CPlayerObjectCFv(ActorBase*);
+void SetVelocityOverride__13CPlayerObjectFRC7vector3fi(ActorBase*, const Vec3&, int, float);
 void NoHeightTuningOnJump__13CPlayerObject(ActorBase*);
-int fn_801C80E4(Creature*, void*);
+int IgnoreThisTarget__9CCreatureCFRC6CActor(Creature*, void*);
 void HandleCollision(ActorBase*, ActorBase*, ActorContact*, void*)
     __asm__("HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse");
 int FindAttack__20CRecentPlayerAttacksCFR10CCollisionRC6CActorRC7vector3RC6CActor(void*, AttackHit&, ActorBase*, const Vec3&, ActorBase*);

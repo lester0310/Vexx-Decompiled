@@ -16,7 +16,7 @@ void fn_8022599C(void*);
 void push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(void*, void*);
 void fn_802256C0(void*);
 
-void fn_80168304(char* player) {
+void InitializePoleActorList__13CPlayerObjectFv(char* player) {
     fn_8022599C(player + 0xA80);
 
     char* level = *(char**)(player + 0x58);

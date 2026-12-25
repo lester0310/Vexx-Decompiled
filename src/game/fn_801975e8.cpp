@@ -1,12 +1,12 @@
 extern "C" {
 extern const float lbl_8027CEB0;
-int fn_8019826C(void*);
+int TestForJoystickDirectionSnap__13CPlayerObjectCFv(void*);
 
-void fn_801975E8(void* player, float step) {
+void UpdateInhibitorBreakValue__13CPlayerObjectFfi(void* player, float step) {
     char pad[5];
     (void)pad;
     char* p = (char*)player;
-    if (*(int*)(p + 0xd30) == 0 && fn_8019826C(p) != 0) {
+    if (*(int*)(p + 0xd30) == 0 && TestForJoystickDirectionSnap__13CPlayerObjectCFv(p) != 0) {
         float z = lbl_8027CEB0;
         *(float*)(p + 0xae0) = *(float*)(p + 0xae0) + *(float*)(p + 0x518);
         *(float*)(p + 0xadc) = z;

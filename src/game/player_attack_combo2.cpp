@@ -13,7 +13,7 @@ static inline int ReadMode(const int* m, int isNull) {
     return v;
 }
 
-int fn_8018023C(char* self) {
+int AttemptToHandlePulseJump__13CPlayerObjectFv(char* self) {
     int* pMode = *(int**)(self + 0x144);
     int isNull = (pMode == 0);
     int startMode = ReadMode(pMode, isNull);

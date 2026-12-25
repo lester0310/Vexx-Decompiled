@@ -5,7 +5,7 @@ extern "C" {
 extern const float lbl_8028160C;
 extern const float lbl_80281608;
 
-void fn_801CF960(void *self);
+void ResetTargets__10CGeneralAiFv(void *self);
 
 void fn_801B0720(void *object) {
     char *self = (char *)object;
@@ -20,7 +20,7 @@ void fn_801B0720(void *object) {
         typedef void (*Callback)(void *);
         Callback cb = *(Callback *)(vtable + 0x3A4);
         cb(self + offset);
-        fn_801CF960(self);
+        ResetTargets__10CGeneralAiFv(self);
     }
 
     if (*(unsigned char *)(self + 0x6C) != 0) {

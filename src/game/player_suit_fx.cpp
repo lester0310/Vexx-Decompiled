@@ -6,7 +6,7 @@ extern const Vec3 lbl_8031E434;
 extern "C" {
 void PlayAnyModeAnimationFrom__6CActorFi(void*, int);
 
-void fn_80188C9C(void* player) {
+void ClimbLeapAnticipateSetup__13CPlayerObjectFR6CActor(void* player) {
     switch (*(unsigned int*)((char*)player + 0x35AC)) {
     case 0x40000:
     case 0x50000:

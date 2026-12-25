@@ -24,7 +24,7 @@ void LogWarning__5CGameFPCce(void* game, const char* fmt, ...);
 int safe_get_world_limits(void* level, void* minPos, void* maxPos);
 void Setup__6CActorFv(void* actor);
 void* __nw__FUi(unsigned int size);
-void fn_8019B83C(char* self, int index, void* val);
+void AddState__13CStateMachineFUiPQ213CStateMachine6CState(char* self, int index, void* val);
 int x_strcmp__FPCcT0(const char* s1, const char* s2);
 void fn_802256C0(void* it);
 void* FindHistoryItem__10CHistoriesCFPCcUs(void* histories, const char* name, unsigned short id);
@@ -34,7 +34,7 @@ void* AddAssociatesIntermediate(void* actor);
 void link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
 void SetPosition__6CActorFRC7vector3(void* actor, const void* pos);
 void fn_801936B4(void* a, void* b);
-void fn_8019BA54(void* actor, const void* pos);
+void MoveTo__11CBaseVexxAIFRC7vector3(void* actor, const void* pos);
 void SpawnActor__6CLevelFP6CActorP6CActor(void* level, void* actor, void* parent);
 void* Player__6CLevelCFi(void* level, int idx);
 void fn_801933F0(void* player, int val);
@@ -100,15 +100,15 @@ extern "C" void Setup__Q28MiniGame16CMiniGameRefereeFv(char* self) {
 
     void* m0 = __nw__FUi(4);
     *(void**)m0 = &lbl_802B6888;
-    fn_8019B83C(self, 0, m0);
+    AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, m0);
 
     void* m1 = __nw__FUi(4);
     *(void**)m1 = &lbl_802B6858;
-    fn_8019B83C(self, 1, m1);
+    AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 1, m1);
 
     void* m2 = __nw__FUi(4);
     *(void**)m2 = &lbl_802B6828;
-    fn_8019B83C(self, 2, m2);
+    AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 2, m2);
 
     void* spawnPoints[3];
     CActorTree* tree = *(CActorTree**)(*(char**)(self + 88) + 172);
@@ -187,7 +187,7 @@ extern "C" void Setup__Q28MiniGame16CMiniGameRefereeFv(char* self) {
             } while (0);
             *ownerSlot = associate;
             fn_801936B4(associate, shadow);
-            fn_8019BA54(shadow, self + 72);
+            MoveTo__11CBaseVexxAIFRC7vector3(shadow, self + 72);
             SpawnActor__6CLevelFP6CActorP6CActor(*(void**)(self + 88), shadow, 0);
             --p;
         }
@@ -231,7 +231,7 @@ extern "C" void Setup__Q28MiniGame16CMiniGameRefereeFv(char* self) {
             fn792(actor + *(short*)(vtbl + 792));
 
             fn_801936B4(player, actor);
-            fn_8019BA54(actor, self + 72);
+            MoveTo__11CBaseVexxAIFRC7vector3(actor, self + 72);
 
             *(unsigned char*)(player + 50) |= 2;
             Vec3* rot = (Vec3*)(player + 264);

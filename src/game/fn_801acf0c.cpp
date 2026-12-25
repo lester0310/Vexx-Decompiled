@@ -17,7 +17,7 @@ inline struct Vec3 inline_fn(char *arg0)
   return *((struct Vec3 *) (arg0 + 0x54C));
 }
 
-void fn_801ACF0C(char *self)
+void CalculateActorsToKeepInViewAvePosition__23CMiniGameCameraBehaviorFv(char *self)
 {
   if (safe_list_size(self + 0x2F8) == 0)
   {

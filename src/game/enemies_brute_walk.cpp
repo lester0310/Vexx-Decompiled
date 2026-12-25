@@ -20,7 +20,7 @@ int TargetIsWithinAttackRange__5CHulkCFf(Creature* self, float time) {
 // 0x801D5BAC (284 bytes)
 void AdvanceApproachMode__5CHulkFf(Brute* self) {
     Creature* player = Player(self);
-    if (fn_801C80E4(self, Player(self)) && player->InvulnerableTime() < 0.0001f) {
+    if (IgnoreThisTarget__9CCreatureCFRC6CActor(self, Player(self)) && player->InvulnerableTime() < 0.0001f) {
         self->V101();
         return;
     }

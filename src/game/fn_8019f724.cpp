@@ -20,7 +20,7 @@ public:
 };
 
 extern "C" {
-void fn_8019F724(void* thisPtr) {
+void CheckOutOfBoundRings__Q28MiniGame17CRingsGameRefereeFv(void* thisPtr) {
     char* p = (char*)thisPtr;
     char* level = *(char**)(p + 0x58);
     CActorTree* tree = *(CActorTree**)(level + 0xAC);

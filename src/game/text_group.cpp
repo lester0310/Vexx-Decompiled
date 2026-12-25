@@ -238,7 +238,7 @@ void replace__Q25x_std6stringFUiUiUic(XString*, unsigned int, unsigned int, unsi
 int x_atoi__FPCc(const char*);
 XString* __ct__Q25x_std6stringFRCQ25x_std6string(XString*, const XString*);
 unsigned int find_last_of__Q25x_std6stringCFPCcUi(const XString*, const char*, unsigned int);
-void* fn_80126BEC(void*);
+void* Info__9LanguagesFQ29Languages12LanguageType(void*);
 void insert__Q25x_std6stringFUiPCc(XString*, unsigned int, const char*);
 void insert__Q25x_std6stringFUiUic(XString*, unsigned int, unsigned int, char);
 void __as__Q25x_std6stringFPCc(XString*, const char*);
@@ -471,7 +471,7 @@ int fn_800829AC(CTextGroupData* self) {
         x_std::string path(*reinterpret_cast<const x_std::string*>(&self->name));
         unsigned int pos = path.find_last_of(lbl_80262180, npos__Q25x_std6string);
         if (pos != npos__Q25x_std6string) {
-            void* langInfo = fn_80126BEC(locMgr);
+            void* langInfo = Info__9LanguagesFQ29Languages12LanguageType(locMgr);
             ret = 1;
             path.insert(pos, *reinterpret_cast<const char**>(static_cast<char*>(langInfo) + 8));
             path.insert(pos, 1, '\\');

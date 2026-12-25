@@ -271,7 +271,7 @@ struct CEmitDef {
     void SetTranslate(const Vector3& v) { translate = v; }
     void SetShapeSize(const Vector4& v) { shapeSize = v; }
     void Streamline() __asm__("StreamlineData__8CEmitDefFv");
-    static int GetShapeType(char* name) __asm__("fn_8012B050");
+    static int GetShapeType(char* name) __asm__("GetShapeType__8CEmitDefFPc");
 };
 
 // A particle definition with its emitter and place, as a part of an effect.
@@ -400,7 +400,7 @@ void* fn_80236358(TreeAllocator* self, unsigned int size);
 void* fn_80236508(TreeAllocator* self, unsigned int size);
 NumberResult fn_802363C4(const NumberIterator& where, const bool& added);
 MeshResult fn_80236574(const MeshIterator& where, const bool& added);
-char* fn_8013A098(const char* format, ...);
+char* fs__FPCce(const char* format, ...);
 void LogWarning__5CGameFPCce(CGame* self, const char* format, ...);
 void GetDataFileName__5CGameCFPCcPc(const CGame* self, const char* name, char* fullName);
 void Print__7CDebugIFiPCce(CDebug* self, int, const char* format, ...);
@@ -1495,7 +1495,7 @@ int CLoadParticle::LoadParticleTextures(CPartDef* definition) {
             definition->geometry = geometry;
         } else {
             if (!LoadPartDefTextures(definition->textureName, count, definition)) {
-                const char* message = fn_8013A098("cant load texset [%s] for partdef [%d]", definition->textureName.c_str(), definition->name.value);
+                const char* message = fs__FPCce("cant load texset [%s] for partdef [%d]", definition->textureName.c_str(), definition->name.value);
                 LogWarning__5CGameFPCce(_g_Game, "%s", message);
                 return 0;
             }
@@ -1573,7 +1573,7 @@ int CLoadParticle::LoadPartDefTextures(const x_std::string& name, int& count, CP
         ++loaded;
         numbered.clear();
         numbered.append(name, 0, dot);
-        numbered += fn_8013A098("%03u", loaded);
+        numbered += fs__FPCce("%03u", loaded);
         numbered += extension;
         textures.push_back(texture);
         textureNumbers.insert(NumberNode::Entry(CStringHash(numbered.c_str()), textures.size() - 1));
@@ -1649,7 +1649,7 @@ int CLoadParticle::LoadSwooshTextures(const x_std::string& name, int& count, CSw
         }
         numbered.clear();
         numbered.append(name, 0, dot);
-        numbered += fn_8013A098("%03u", loaded);
+        numbered += fs__FPCce("%03u", loaded);
         numbered += extension;
         textures.push_back(texture);
         textureNumbers.insert(NumberNode::Entry(CStringHash(numbered.c_str()), textures.size() - 1));

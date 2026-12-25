@@ -18,16 +18,16 @@ extern "C" {
 extern const float lbl_8027A558;
 extern const float lbl_8027A55C;
 
-void* fn_80197AB0(void* self);
+void* GetJinxedCamera__13CPlayerObjectFv(void* self);
 unsigned int FollowBehavior__13CJinxedCameraCFv(void* level);
 void ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(void* level, FixedVec* outList, const BBox* box, int flags);
 void fn_801ACC84(void* target, float val);
 
 void fn_80177EDC(char* self) {
-    void* target = fn_80197AB0(self);
+    void* target = GetJinxedCamera__13CPlayerObjectFv(self);
     if ((FollowBehavior__13CJinxedCameraCFv(*(void**)(self + 0x58)) & 0x10) == 0) {
         if (target != 0) {
-            float t = *(float*)((char*)fn_80197AB0(self) + 0x758);
+            float t = *(float*)((char*)GetJinxedCamera__13CPlayerObjectFv(self) + 0x758);
             float margin = lbl_8027A558;
             float r = t + margin;
             const Vec3* pos = (const Vec3*)(self + 0x48);
@@ -50,7 +50,7 @@ void fn_80177EDC(char* self) {
             if (list.begin != list.end) {
                 val = margin;
             }
-            fn_801ACC84(fn_80197AB0(self), val);
+            fn_801ACC84(GetJinxedCamera__13CPlayerObjectFv(self), val);
         }
     } else if (target != 0) {
         fn_801ACC84(target, lbl_8027A55C);

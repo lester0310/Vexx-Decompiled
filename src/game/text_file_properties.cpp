@@ -24,21 +24,21 @@ void* __ct__13CEventCounterFPCcP13CEventCounter(void* self, void* a, void* b) {
     Reset__13CEventCounterFv(self);
     return self;
 }
-extern void fn_8012E724(void*);
+extern void RemoveFromGlobalList__13CEventCounterFP13CEventCounter(void*);
 
-// 0x8012E6E4 (64 bytes): fn_8012E6E4 — call fn_8012E724(self), then delete
-// self if the low bit of flags is set. Same shape as fn_80125990 (Render vs
-// fn_8012E724 callee); args preserved in callee-saved r31/r30 across the call.
+// 0x8012E6E4 (64 bytes): fn_8012E6E4 — call RemoveFromGlobalList__13CEventCounterFP13CEventCounter(self), then delete
+// self if the low bit of flags is set. Same shape as __dt__Q29Rendering28CBufferedLineSegmentVertexesFv (Render vs
+// RemoveFromGlobalList__13CEventCounterFP13CEventCounter callee); args preserved in callee-saved r31/r30 across the call.
 void fn_8012E6E4(void* self, unsigned int flags) {
-    fn_8012E724(self);
+    RemoveFromGlobalList__13CEventCounterFP13CEventCounter(self);
     if (flags & 1) {
         __builtin_delete(self);
     }
 }
 
-// 0x8012E724 (88 bytes): fn_8012E724 — unlink self from the
+// 0x8012E724 (88 bytes): RemoveFromGlobalList__13CEventCounterFP13CEventCounter — unlink self from the
 // lbl_802A6608 singly-linked list (next pointer at +20).
-void fn_8012E724(void* self) {
+void RemoveFromGlobalList__13CEventCounterFP13CEventCounter(void* self) {
     void* head = lbl_802A6608;
     if (head == 0) {
         return;

@@ -34,7 +34,7 @@ extern int lbl_802A667C, lbl_802A6678, lbl_802A6690;
 extern char* arena_high() __asm__("fn_8003151C");
 extern char* arena_low() __asm__("fn_80031524");
 extern void* heap_alloc(int, int) __asm__("fn_800312B8");
-extern void fn_80136A80(unsigned int, int);
+extern void x_DonateBlock__FPUci(unsigned int, int);
 
 // 0x801368EC (404 bytes): x_MemoryInit — reset the free lists and counters, then
 // claim the largest block the system heap can give (minus 102 KB) as the arena.
@@ -74,7 +74,7 @@ void x_MemoryInit() {
         }
     }
     arena_free = size;
-    fn_80136A80((unsigned int)arena_blocks[0], size);
+    x_DonateBlock__FPUci((unsigned int)arena_blocks[0], size);
     lbl_802A6690 = 1;
     init_done = 1;
 }
@@ -83,10 +83,10 @@ extern void* _GlobalHead;
 extern void* fn_801385F0(void*);
 extern void* lbl_8030AD58[];
 
-// 0x80136A80 (332 bytes): fn_80136A80 — x_AddArena: align arena [base, base+sz)
+// 0x80136A80 (332 bytes): x_DonateBlock__FPUci — x_AddArena: align arena [base, base+sz)
 // to 32B, insert into sorted _GlobalHead list, coalesce via fn_801385F0, and
 // insert into size-bucket free list lbl_8030AD58.
-void fn_80136A80(unsigned int base, int size) {
+void x_DonateBlock__FPUci(unsigned int base, int size) {
     unsigned int end = (base + size) & ~31u;
     unsigned int aligned = (base + 31u) & ~31u;
     int sz = (int)(end - aligned);
@@ -236,7 +236,7 @@ extern const char lbl_80271A10[];
 extern const char lbl_80271A38[];
 extern const char lbl_80271A60[];
 extern const char lbl_80271A88[];
-extern const char* x_format(const char*, ...) __asm__("fn_8013A098");
+extern const char* x_format(const char*, ...) __asm__("fs__FPCce");
 extern void x_fprintf__FPUiPCce(void*, const char*, ...);
 extern void (*lbl_802A6670)(void (*)(const char*));
 extern void* lbl_802A6714;
@@ -293,10 +293,10 @@ static inline int BlocksInUse(BlockAlloc* allocator) {
     return count;
 }
 
-// 0x80136CD0 (2312 bytes): fn_80136CD0 — x_DumpHeapInfo: print every heap block
+// 0x80136CD0 (2312 bytes): x_DumpHeapInfo__FPCci — x_DumpHeapInfo: print every heap block
 // and the block-allocator statistics. H: high memory, B: break in the address
 // range, F/R: front/rear waste.
-void fn_80136CD0(const char*, int) {
+void x_DumpHeapInfo__FPCci(const char*, int) {
     unsigned char* blockEnd = 0;
     int wasted = 0;
     void* file = 0;
@@ -696,7 +696,7 @@ retry:
             void* mem = fn_800312B8(lbl_8031FF80, alignedGrow);
             lbl_802A6694[i] = mem;
             if (mem != 0) {
-                fn_80136A80((unsigned int)mem, alignedGrow);
+                x_DonateBlock__FPUci((unsigned int)mem, alignedGrow);
                 lbl_802A6690++;
                 FindAlignedMemory__FPP11s_mem_blockPPUcii(&blk, &ptr, size, alignShift);
             }
@@ -763,8 +763,8 @@ static inline void FindHighAlignedMemory(void** outBlock, unsigned char** outPtr
     *outPtr = bestPtr;
 }
 
-// 0x801380B8 (484 bytes): fn_801380B8 — high-memory aligned allocator.
-void* fn_801380B8(int size, int alignShift, const char* file, int line) {
+// 0x801380B8 (484 bytes): x_fn_hmalloc_top__FiPCci — high-memory aligned allocator.
+void* x_fn_hmalloc_top__FiPCci(int size, int alignShift, const char* file, int line) {
     if (size == 0) return (void*)-16;
     unsigned int countBefore = lbl_8030AEDC;
     ignore_arena_count__FRCUi(&countBefore);
@@ -908,11 +908,11 @@ void PrintDumpInfo__FPCc(const char* text) {
         x_fprintf__FPUiPCce(lbl_802A6714, text);
     }
 }
-// 0x801385C4 (44 bytes): x_DumpHeapInfo2 — fn_80136CD0("HeapDump.txt", 0).
+// 0x801385C4 (44 bytes): x_DumpHeapInfo2 — x_DumpHeapInfo__FPCci("HeapDump.txt", 0).
 extern const char lbl_80271AB0[];
 
 void x_DumpHeapInfo2() {
-    fn_80136CD0(lbl_80271AB0, 0);
+    x_DumpHeapInfo__FPCci(lbl_80271AB0, 0);
 }
 
 // 0x801385F0 (244 bytes): fn_801385F0 — coalesce adjacent free heap blocks
@@ -970,7 +970,7 @@ void* __ct__8CPosTypeFUi(void* self, int type, const char* file, int line) {
     return x_fn_hmalloc_tail_ref(self, type, file, line);
 }
 // 0x8013875C (32 bytes): fn_8013875C
-extern "C" void fn_801380B8_ref() __asm__("fn_801380B8");
+extern "C" void fn_801380B8_ref() __asm__("x_fn_hmalloc_top__FiPCci");
 
 void fn_8013875C() {
     fn_801380B8_ref();

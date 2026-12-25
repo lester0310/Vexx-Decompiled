@@ -23,7 +23,7 @@ struct FrameStorage {
     char secondAllocatorStorage;
 };
 
-void *fn_8019BB04(void *object, unsigned int count) {
+void *__ct__11CBaseVexxAIFUi(void *object, unsigned int count) {
     FrameStorage frame;
     __ct__6CActorFv_800BA1C4(object);
     *(void **)((char *)object + 0x260) = &lbl_802B5510;

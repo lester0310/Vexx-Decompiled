@@ -73,9 +73,9 @@ struct CPlayerObject : CActor {
 };
 
 extern "C" {
-float fn_80196CE0(const CPlayerObject*); // friction underfoot
-float fn_8017F8D8(const CPlayerObject*); // current rate of deceleration
-float fn_80169F58(const CPlayerObject*); // current maximum horizontal velocity
+float FrictionUnderfoot__13CPlayerObjectCFv(const CPlayerObject*); // friction underfoot
+float CurrentRateOfDeceleration__13CPlayerObjectCFv(const CPlayerObject*); // current rate of deceleration
+float CurrentMaxHorizontalVelocity__13CPlayerObjectCFv(const CPlayerObject*); // current maximum horizontal velocity
 }
 
 static inline float Min(float a, float b) { return a <= b ? a : b; }
@@ -96,8 +96,8 @@ static inline float Decay(float speed, float step) {
 extern "C" float ReduceVelocity__13CPlayerObjectFf(CPlayerObject* self, float elapsed) {
     const CPlayerObject* player = self;
     float speed = player->Velocity().Dot(self->m_heading);
-    float traction = fn_80196CE0(self) * self->m_physics->m_traction;
-    float rate = fn_8017F8D8(self) / fn_80169F58(self);
+    float traction = FrictionUnderfoot__13CPlayerObjectCFv(self) * self->m_physics->m_traction;
+    float rate = CurrentRateOfDeceleration__13CPlayerObjectCFv(self) / CurrentMaxHorizontalVelocity__13CPlayerObjectCFv(self);
     float step = rate * Min(traction, 1.0f) * elapsed;
     if (traction >= 1.0f) {
         vector3& velocity = self->Velocity();

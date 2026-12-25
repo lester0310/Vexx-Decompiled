@@ -33,7 +33,7 @@ int fn_801D5570(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80284DEC))
         parsed = 1;
-    else if (fn_801CDF4C(self, parser))
+    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser))
         parsed = 1;
     return parsed;
 }

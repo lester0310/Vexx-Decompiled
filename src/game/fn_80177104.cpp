@@ -4,7 +4,7 @@ struct Vec3 {
 
 extern "C" {
 int FollowBehavior__13CJinxedCameraCFv(void*);
-int fn_80197078(void*, const Vec3*);
+int SurfaceIsWall__13CPlayerObjectCF7vector3(void*, const Vec3*);
 void HandleCollisionFromActor__6CActorFR6CActorRC10CCollision(void*, void*, void*);
 
 static inline void VCall320(void* target, void* player, void* arg2) {
@@ -43,7 +43,7 @@ void HandleCollisionFromActor__13CPlayerObjectFR6CActorRC10CCollision(void* self
             }
             if (flag != 0) {
                 Vec3 vec = *(Vec3*)((char*)arg3 + 0x24);
-                if (fn_80197078(self, &vec) == 0 && r28 == 0) {
+                if (SurfaceIsWall__13CPlayerObjectCF7vector3(self, &vec) == 0 && r28 == 0) {
                     cond = 1;
                 }
             }

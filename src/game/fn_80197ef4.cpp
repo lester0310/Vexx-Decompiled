@@ -4,7 +4,7 @@ extern const float lbl_8027CF0C;
 int FollowBehavior__13CJinxedCameraCFv(void*);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
 
-void fn_80197EF4(char* self, float dt) {
+void UpdateCrushResponse__13CPlayerObjectFf(char* self, float dt) {
     if (!(*(float*)(self + 0xD8C) > lbl_8027CF0C)) {
         return;
     }

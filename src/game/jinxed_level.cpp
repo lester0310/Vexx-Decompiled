@@ -223,7 +223,7 @@ void fn_80218088(ShadowManager*, int);
 void CJinxedLevel__PrepareForPlayerEntry(CJinxedLevel*);
 void fn_80157D98(int, int);
 void Initialize__12CJinxedLevelFv(CJinxedLevel*);
-void fn_80157F1C(CJinxedLevel*);
+void Reset__12CJinxedLevelFv(CJinxedLevel*);
 extern MaterialManager* _g_pMaterialManager;
 extern int lbl_8030A8B0;  // the time of day chosen in the options
 extern int lbl_8031D00C;
@@ -520,12 +520,12 @@ extern "C" {
 
 // CJinxedLevel::Initialize
 void Initialize__12CJinxedLevelFv(CJinxedLevel* self) {
-    fn_80157F1C(self);
+    Reset__12CJinxedLevelFv(self);
     KillAllRumbles__16CGameControllersFv(_g_JinxedGame->controllers);
 }
 
 // CJinxedLevel::Reset
-void fn_80157F1C(CJinxedLevel* self) {
+void Reset__12CJinxedLevelFv(CJinxedLevel* self) {
     self->unknown940 = 0;
     self->spawnedGooBeasts = 0;
     self->actors880.clear();
@@ -563,10 +563,10 @@ void fn_80157FA8(CJinxedLevel* self, int argument) {
 }
 
 // CJinxedLevel::SetupMicrophone
-void fn_80158074(CJinxedLevel* self) { SetupMicrophone(self); }
+void SetupMicrophone__12CJinxedLevelFv(CJinxedLevel* self) { SetupMicrophone(self); }
 
 // CJinxedLevel::Render
-void fn_8015811C(CJinxedLevel* self) {
+void Render__12CJinxedLevelFv(CJinxedLevel* self) {
     if (self->updates > 1) {
         if (_g_pMaterialManager->shadows && (self->Flags() & LEVEL_WORLD)) {
             _g_pMaterialManager->shadows->enabled = 0;

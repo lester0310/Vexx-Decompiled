@@ -52,7 +52,7 @@ extern "C" {
 matrix4* ActualArmTrackEnemyCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3i26ePlayerCurrentlyMovingHand(void* d, const matrix4& a, const matrix4& b, void* c, void* e, int flag);
 matrix4* ClimbingArmIKResolve__12CPlayerClimbFPC7matrix4i26ePlayerCurrentlyMovingHand(void* p, const matrix4& m, void* e, int flag);
 
-matrix4* fn_80186248(const matrix4& a, const matrix4& b, void* c, void* e, char* d) {
+matrix4* ClimbingRightHandBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv(const matrix4& a, const matrix4& b, void* c, void* e, char* d) {
     if (*(int*)(d + 14400) != 0) {
         return ActualArmTrackEnemyCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3i26ePlayerCurrentlyMovingHand(d, a, b, c, e, 1);
     } else {

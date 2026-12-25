@@ -25,7 +25,7 @@ int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7v
     const Vec3* direction, float radius);
 void SetPosition__6CActorFRC7vector3(void* self, const Vec3* position);
 
-void fn_80184420(void* self) {
+void SnapToNearbyGround__13CPlayerObjectFv(void* self) {
     char* p = static_cast<char*>(self);
     float radius = lbl_8027C1C0;
 

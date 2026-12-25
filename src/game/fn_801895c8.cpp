@@ -7,7 +7,7 @@ static inline vector3* AsVec(char* p) { return (vector3*)p; }
 extern "C" {
 extern const float lbl_802A7AA4;
 
-void fn_801895C8(char* self) {
+void BlendRelativeHandMidpoint__13CPlayerObjectFv(char* self) {
     vector3* v37ec = AsVec(self + 0x37ec);
     vector3* v37e0 = AsVec(self + 0x37e0);
     vector3 res;

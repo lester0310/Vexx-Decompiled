@@ -16,9 +16,9 @@ struct FloatingPhysics {
     float field18;
 };
 
-// 0x8012A600 (40 bytes): fn_8012A600 — CFloatingPhysics ctor: zero six floats
+// 0x8012A600 (40 bytes): __ct__16CFloatingPhysicsFv — CFloatingPhysics ctor: zero six floats
 // at offsets 4..0x18 from lbl_8026F68C (0.0); field 0 untouched.
-void* fn_8012A600(FloatingPhysics* self) {
+void* __ct__16CFloatingPhysicsFv(FloatingPhysics* self) {
     self->field4 = lbl_8026F68C;
     self->fieldC = lbl_8026F68C;
     self->field8 = lbl_8026F68C;
@@ -48,9 +48,9 @@ int ParseProperty__16CFloatingPhysicsFR15CTextFileParser(void* self, void* parse
     return result;
 }
 
-// 0x8012A6B0 (56 bytes): fn_8012A6B0 — IsProperty: same shape as fn_8012A448
+// 0x8012A6B0 (56 bytes): IsProperty__16CFloatingPhysicsFRC15CTextFileParser — IsProperty: same shape as IsProperty__15CAngularPhysicsFRC15CTextFileParser
 // with the FloatingPhysics property-table label.
-int fn_8012A6B0(void* self, void* parser) {
+int IsProperty__16CFloatingPhysicsFRC15CTextFileParser(void* self, void* parser) {
     return FindProperty__15CTextFileParserFPC9CProperty(self, lbl_8026F62C) != 0;
 }
 }

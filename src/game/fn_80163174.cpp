@@ -14,7 +14,7 @@ extern const char lbl_8027607C[];
 void* Player__11CJinxedGameCFv(void* self);
 void NarrateLink__5CGameFP6CActorPCce(void* self, CActor* actor,
                                       const char* text, ...);
-void fn_801935F4(void* player, float value);
+void LockoutAirControl__13CPlayerObjectFf(void* player, float value);
 
 struct EventData {
     char pad[0x2c];
@@ -24,6 +24,6 @@ struct EventData {
 void Apply__33CLinkEventToLockoutJinxAirControlCFP6CActorP6CActorP6CActor(EventData* self, CActor* a, CActor* b, CActor* target) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8027607C,
                                      self->field_2c);
-    fn_801935F4(Player__11CJinxedGameCFv(_g_JinxedGame), self->field_2c);
+    LockoutAirControl__13CPlayerObjectFf(Player__11CJinxedGameCFv(_g_JinxedGame), self->field_2c);
 }
 }

@@ -27,7 +27,7 @@ void fn_801D3518(void*, void*);
 void UseGroundInfo__6CActorFi(void*, int);
 void SetGravityEffect__6CActorf(void*, float);
 
-void fn_801AF708(char* self) {
+void EnterBounceMode__Q26Bosses10CMummyBallFv(char* self) {
     int fallback = 1;
     vector3 pos, vel, predicted, launch;
     if (*(int*)(self + 1408)) {

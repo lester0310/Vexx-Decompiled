@@ -15,9 +15,9 @@ void HandleBeingHurt__7CTikTokFv(Creature* self, Player* other) {
         self->dying = 1;
         SetHealth__6CActorFfii(self, 1, 1, 0.0f);
     } else if (self->ModeId() == 5 && ((other->flags ^ 0x2000) & 0x2000) != 0) {
-        if (!fn_801C80E4(self, other)) {
+        if (!IgnoreThisTarget__9CCreatureCFRC6CActor(self, other)) {
             BounceThisAndPlayer__9CCreatureFR6CActor(self, other);
-            fn_801CE4FC(self, other, 7);
+            ApplyTouchDamageToPlayer__9CCreatureFR6CActori(self, other, 7);
             self->value1308 = self->attackTime.Pick();
             self->V76(12);
         }

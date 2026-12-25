@@ -119,7 +119,7 @@ public:
     int Get(x_std::string& value) const __asm__("fn_8012E130");
     int GetNext(x_std::string& value, int& position) const __asm__("GetNext__17CCompiledTextPartCFRQ25x_std6stringRi");
     int GetBoolean(int& value) const __asm__("GetBoolean__17CCompiledTextPartCFRi");
-    int GetInteger(int& value, int index) const __asm__("fn_8012E640");
+    int GetInteger(int& value, int index) const __asm__("GetInteger__17CCompiledTextPartCFRii");
 };
 
 // The method tables belong to another part of the original file, so this file only refers to them.

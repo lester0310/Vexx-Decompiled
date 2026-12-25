@@ -3,9 +3,9 @@
 // Symbol: TurnOff__9CHudProxyFv
 
 extern "C" {
-void fn_8015AA78(void* self);
+void ReleaseHud__9CHudProxyFv(void* self);
 
 void TurnOff__9CHudProxyFv(void* self) {
-    fn_8015AA78(self);
+    ReleaseHud__9CHudProxyFv(self);
 }
 }

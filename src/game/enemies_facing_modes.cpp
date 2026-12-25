@@ -39,7 +39,7 @@ FacingTable* Make__13CFlemblossom2FPCcPCcPCc(int type, int name, int file) {
 
 // 0x801D0358 (64 bytes)
 void Setup__13CFlemblossom2Fv(FacingEnemy* self) {
-    fn_801C3A0C(self);
+    Setup__9CCreatureFv(self);
     self->maximumAngle *= 0.5f;
 }
 
@@ -48,7 +48,7 @@ int ParseProperty__13CFlemblossom2FR15CTextFileParser(Creature* self, TextFilePa
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802845B0) != 0)
         parsed = 1;
-    else if (fn_801CDF4C(self, parser) != 0)
+    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;
     return parsed;
 }

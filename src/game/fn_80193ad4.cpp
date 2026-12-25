@@ -1,16 +1,16 @@
 // Vexx (GJXP51) - Span Area 1: fn_80193ad4
 // Address: 0x80193AD4 - 0x80193B74 (size 0xA0)
-// Symbol: fn_80193AD4 (fn_80193AD4)
+// Symbol: SkidAdvance__13CPlayerObjectFR6CActorf (SkidAdvance__13CPlayerObjectFR6CActorf)
 
 
 
 extern "C" {
 int fn_80251790(void *subobject, int mode);
 int CanStandFromCrouch__13CPlayerObjectFv(void *self);
-void fn_8017A820(void *self, int enabled);
+void Fall__13CPlayerObjectFi(void *self, int enabled);
 void ReduceVelocity__13CPlayerObjectFf(void *self, float elapsed);
 
-void fn_80193AD4(void *self, float elapsed) {
+void SkidAdvance__13CPlayerObjectFR6CActorf(void *self, float elapsed) {
     if (fn_80251790((char *)self + 0x530, 7) == 0 &&
         CanStandFromCrouch__13CPlayerObjectFv(self) != 0) {
         void *callback = *(void **)((char *)self + 0x260);
@@ -21,7 +21,7 @@ void fn_80193AD4(void *self, float elapsed) {
     }
 
     if (*(unsigned int *)((char *)self + 0x84C) == 0)
-        fn_8017A820(self, 1);
+        Fall__13CPlayerObjectFi(self, 1);
     else
         ReduceVelocity__13CPlayerObjectFf(self, elapsed);
 }

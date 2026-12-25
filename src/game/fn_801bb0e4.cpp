@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801bb0e4
 // Address: 0x801BB0E4 - 0x801BB498 (size 0x3B4)
-// Symbol: fn_801BB0E4
+// Symbol: AdvanceJumpTurnMode__Q26Bosses12CMonsterYabuFf
 //
 // Boss idle/attack chooser: stops residual movement, then picks one of the
 // ranged (21) or close (20) attack states, or returns to state 4.
@@ -149,7 +149,7 @@ struct CBoss : CActor {
     }
 };
 
-extern "C" void fn_801BB0E4(CBoss* self) {
+extern "C" void AdvanceJumpTurnMode__Q26Bosses12CMonsterYabuFf(CBoss* self) {
     if (self->Speed() > 0.5f && self->Target() != 0 && self->Target()->m_active != 0) {
         self->Physics()->m_velocity.Zero();
         self->OnStopped();

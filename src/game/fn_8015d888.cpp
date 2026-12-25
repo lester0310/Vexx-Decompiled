@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - fn_8015d888
 // Address: 0x8015D888 - 0x8015DD20 (size 0x498)
-// Symbol: fn_8015D888
+// Symbol: Render__14CLoadingScreenFv
 //
 // PS2 name: CLoadingScreen::Render (high). Built with -mps-float.
 // Owns .rodata 0x80275670-0x802756F8, so the strings and float constants must stay literals.
@@ -117,7 +117,7 @@ static inline const char* LoadingText(int language, const char* english, const c
 }
 
 // Draws the loading screen: eight dots that turn one step per frame, and the localised loading text.
-extern "C" void fn_8015D888(CLoadingScreen* self) {
+extern "C" void Render__14CLoadingScreenFv(CLoadingScreen* self) {
     const vector2 places[8] = {
         vector2(0.492f, 0.45f), vector2(0.53f, 0.503f), vector2(0.53f, 0.578f), vector2(0.492f, 0.63f),
         vector2(0.439f, 0.63f), vector2(0.4f, 0.578f), vector2(0.4f, 0.503f), vector2(0.439f, 0.45f)

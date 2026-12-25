@@ -83,10 +83,10 @@ extern const char lbl_802A6530[];
 extern int lbl_802A6534[];
 extern int x_strcmp__FPCcT0(const char*, const char*);
 
-// 0x8012B050 (100 bytes): fn_8012B050 — scan the 8-byte (name, value)
+// 0x8012B050 (100 bytes): GetShapeType__8CEmitDefFPc — scan the 8-byte (name, value)
 // table at lbl_802A6530 for 168 bytes; return the matching value, else
 // the fallback word at lbl_802A6534.
-int fn_8012B050(const char* name) {
+int GetShapeType__8CEmitDefFPc(const char* name) {
     const char* const* entry = (const char* const*)lbl_802A6530;
     const char* end = lbl_802A6530 + 168;
     do {

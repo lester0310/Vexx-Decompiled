@@ -14,7 +14,7 @@ int chunkLength__3IffFv(Iff*);
 void readS32_pointer(Iff*, int*, int count);
 void readS32__3IffFPii(Iff*, void*, int);
 int x_memcpy_pointer(void*, const void*, unsigned int); // returning int gives the argument order
-void fn_8011DA38(COctreeNode*, const COctreeNodeFormat&, CFace**); // loads the node's faces
+void Load__20CCollisionOctreeNodeFRCQ220CCollisionFileFormat17COctreeNodeFormatPCQ215CollisionOctree5CFacePPCQ215CollisionOctree5CFace(COctreeNode*, const COctreeNodeFormat&, CFace**); // loads the node's faces
 int fn_8024772C();                                                 // packed size of the flags
 void fn_802478B8(COctreeNode*, int octant, COctreeNode* child);    // changes a child
 }
@@ -116,7 +116,7 @@ extern "C" void LoadOctreeNodes__16CCollisionOctreeFP3Iff(CCollisionOctree* self
         x_memcpy_pointer(&format, input, size);
         COctreeNode* node = &self->m_nodes[i];
         *node = COctreeNode();
-        fn_8011DA38(node, format, self->m_faceLists);
+        Load__20CCollisionOctreeNodeFRCQ220CCollisionFileFormat17COctreeNodeFormatPCQ215CollisionOctree5CFacePPCQ215CollisionOctree5CFace(node, format, self->m_faceLists);
         if (format.ChildCount() != 0) {
             const unsigned char* child = format.m_data + fn_8024772C();
             bool large = format.UsesLargeIndexes();

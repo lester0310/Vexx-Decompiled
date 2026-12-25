@@ -4900,6 +4900,10 @@
   [
    "push_back__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__FRCP10CAllocNode",
    "push_back__Q25x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>FRCP10CAllocNode"
+  ],
+  [
+   "MakeBlockFree__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator",
+   "MakeBlockFree__24CDefraggingMemoryManagerFQ35x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>8iterator"
   ]
  ],
  "aux_defragging_memory_manager.o": [
@@ -8120,6 +8124,14 @@
   [
    "addToCounter",
    "CRenderCounter::operatorplusequal"
+  ],
+  [
+   "GetDefaultNudgeBackMultiplier__22_unnamed_Creature_cpp_FQ213CPlayerAttack16PlayerAttackType",
+   "GetDefaultNudgeBackMultiplier__22@unnamed@Creature_cpp@FQ213CPlayerAttack16PlayerAttackType"
+  ],
+  [
+   "GetDefaultNudgeUpMultiplier__22_unnamed_Creature_cpp_FQ213CPlayerAttack16PlayerAttackType",
+   "GetDefaultNudgeUpMultiplier__22@unnamed@Creature_cpp@FQ213CPlayerAttack16PlayerAttackType"
   ]
  ],
  "enemies_ccreature_core.o": [
@@ -8572,7 +8584,7 @@
   ],
   [
    "__17CWorldActorObjectPCc",
-   "fn_8015A148"
+   "__ct__8CGameHUDFPC7CCamera"
   ],
   [
    "__ml__Ct8safe_ptr1Z6CActor",
@@ -9986,7 +9998,7 @@
  "fn_8019b670.o": [
   [
    "_._9ItemOwner",
-   "fn_8019B670"
+   "__dt__13CStateMachineFv"
   ],
   [
    "_vt.9ItemOwner",
@@ -10024,7 +10036,7 @@
   ],
   [
    "_._9ArenaBase",
-   "fn_8019E768"
+   "__dt__Q28MiniGame16CMiniGameRefereeFv"
   ]
  ],
  "x_string_cstr_ctor.o": [
@@ -10256,7 +10268,7 @@
  "camera_behavior_vector.o": [
   [
    "CalculateCurrentPosition",
-   "fn_8011A498"
+   "CalculateCurrentPosition__21CCameraVectorBehaviorCFf"
   ],
   [
    "CCameraVectorBehavior_Update",
@@ -16060,7 +16072,7 @@
   ],
   [
    "_._7LineSet",
-   "fn_80125990"
+   "__dt__Q29Rendering28CBufferedLineSegmentVertexesFv"
   ],
   [
    "memset",
@@ -18025,6 +18037,10 @@
   [
    "pop_back__41CInlineList_6CActor_18CActorSiblingLinks_Fv",
    "pop_back__41CInlineList<6CActor,18CActorSiblingLinks>Fv"
+  ],
+  [
+   "MakeBlockFree__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator",
+   "MakeBlockFree__24CDefraggingMemoryManagerFQ35x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>8iterator"
   ]
  ],
  "world_effects_front.o": [
@@ -18211,6 +18227,26 @@
   [
    "ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi",
    "ListCollidingActors__6CLevelCFR22CQuickVector<P6CActor>RCQ212Intersection4CBoxi"
+  ]
+ ],
+ "enemies_creature_mode_speeds.o": [
+  [
+   "GetDefaultNudgeBackMultiplier__22_unnamed_Creature_cpp_FQ213CPlayerAttack16PlayerAttackType",
+   "GetDefaultNudgeBackMultiplier__22@unnamed@Creature_cpp@FQ213CPlayerAttack16PlayerAttackType"
+  ],
+  [
+   "GetDefaultNudgeUpMultiplier__22_unnamed_Creature_cpp_FQ213CPlayerAttack16PlayerAttackType",
+   "GetDefaultNudgeUpMultiplier__22@unnamed@Creature_cpp@FQ213CPlayerAttack16PlayerAttackType"
+  ]
+ ],
+ "enemies_csnuffle.o": [
+  [
+   "GetDefaultNudgeBackMultiplier__22_unnamed_Creature_cpp_FQ213CPlayerAttack16PlayerAttackType",
+   "GetDefaultNudgeBackMultiplier__22@unnamed@Creature_cpp@FQ213CPlayerAttack16PlayerAttackType"
+  ],
+  [
+   "GetDefaultNudgeUpMultiplier__22_unnamed_Creature_cpp_FQ213CPlayerAttack16PlayerAttackType",
+   "GetDefaultNudgeUpMultiplier__22@unnamed@Creature_cpp@FQ213CPlayerAttack16PlayerAttackType"
   ]
  ]
 }

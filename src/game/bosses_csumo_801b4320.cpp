@@ -3,7 +3,7 @@
 // Symbol: Bosses::CSumo::EnterBellyBounceMode (EnterBellyBounceMode)
 
 extern "C" {
-void fn_801CF960(void*);
+void ResetTargets__10CGeneralAiFv(void*);
 void* Player__6CLevelCFi(void*, int);
 void fn_801D3518(void*, void*);
 }
@@ -15,7 +15,7 @@ public:
 };
 
 void CSumo::EnterBellyBounceMode() {
-    fn_801CF960(this);
+    ResetTargets__10CGeneralAiFv(this);
 
     void* phys = *(void**)((char*)this + 0x144);
     int state = 0;

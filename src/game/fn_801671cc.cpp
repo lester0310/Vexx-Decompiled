@@ -16,7 +16,7 @@ struct LocalObj {
     float f36;
 };
 
-void fn_801671CC(void* self, int a, void* b, int c, void* v1, void* v2) {
+void Add__20CRecentPlayerAttacksFP13CPlayerObjectPC13CPlayerAttackiRC7vector3RC7vector3(void* self, int a, void* b, int c, void* v1, void* v2) {
     char* s = (char*)self;
     LocalObj local;
     LocalObj* pLocal = &local;

@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - fn_8016fcc4
 // Address: 0x8016FCC4 - 0x8017019C (size 0x4D8)
-// Symbol: fn_8016FCC4
+// Symbol: UnderwaterSwimAdvance__13CPlayerObjectFR6CActorf
 //
 // PS2 name: CPlayerObject::UnderwaterSwimAdvance(CActor&, float) (medium)
 // Built with -mps-float. Owns .rodata 0x8027A234-0x8027A25C, so the float constants must stay literals.
@@ -49,11 +49,11 @@ vector3 ForwardInWorld__6CActorCFv(const CActor*);
 void SetRotations__6CActorFRC7radian3(CActor*, const vector3&);
 float x_ModAngle2__Ff(float);
 void fn_80117474(float& value, int ticks, float from, float to, float rate); // blends an angle
-float fn_80196C08(CPlayerObject*); // swim force scale
-float fn_80196C28(CPlayerObject*); // turn rate
+float SwimForceScale__13CPlayerObjectFv(CPlayerObject*); // swim force scale
+float SwimmingTurnRate__13CPlayerObjectFv(CPlayerObject*); // turn rate
 bool fn_80196C74(CPlayerObject*);  // out of the water
 void Bank__13CPlayerObjectFfff(CPlayerObject*, float, float, float); // banks the body
-void fn_80178A20(CPlayerObject*); // updates the swim force
+void UpdateSwimForce__13CPlayerObjectFv(CPlayerObject*); // updates the swim force
 void GoFromSwimmingToStanding__13CPlayerObjectFv(CPlayerObject*); // goes from swimming to standing
 }
 
@@ -169,7 +169,7 @@ static inline void BlendPitch(CPlayerObject* self, float pitch, float dt) {
             high = self->m_suitPitchRateMax;
         }
         float range = high - low;
-        range = low + range * fn_80196C08(self);
+        range = low + range * SwimForceScale__13CPlayerObjectFv(self);
         fn_80117474(x, (int)(dt / lbl_8026D6B8), current, pitch, range);
         rotations.x = x;
         SetRotations__6CActorFRC7radian3(self, rotations);
@@ -180,7 +180,7 @@ static inline float FromStick(float low, float high, float v) { return (high - l
 
 // Per-frame update while swimming under water: pitches with the stick, picks the matching animation,
 // turns, banks and pushes the player forward, and leaves the water at the surface.
-extern "C" void fn_8016FCC4(CPlayerObject* self, float dt) {
+extern "C" void UnderwaterSwimAdvance__13CPlayerObjectFR6CActorf(CPlayerObject* self, float dt) {
     if (self->PreviousMode() == 92 && self->ModeTime() < 0.02f) {
         vector3 rotations = self->Rotations();
         rotations.x = -1.3962634f;
@@ -207,7 +207,7 @@ extern "C" void fn_8016FCC4(CPlayerObject* self, float dt) {
             return;
         }
     }
-    float rate = fn_80196C28(self);
+    float rate = SwimmingTurnRate__13CPlayerObjectFv(self);
     if (self->m_stickX != 0.0f) {
         self->m_turn = ToRadians(rate) * -self->m_stickX * dt;
     } else {
@@ -215,7 +215,7 @@ extern "C" void fn_8016FCC4(CPlayerObject* self, float dt) {
     }
     ApplyTurn(self, 0.0f);
     Bank__13CPlayerObjectFfff(self, self->m_bankRate, 0.03f, dt);
-    fn_80178A20(self);
+    UpdateSwimForce__13CPlayerObjectFv(self);
     if (self->m_swimForce != 0.0f) {
         CPhysics* physics = self->m_physics;
         physics->AddForce(ForwardInWorld__6CActorCFv(self) * self->m_swimForce);

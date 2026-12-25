@@ -5,12 +5,12 @@
 extern "C" {
 extern const float lbl_80281F00;
 
-void fn_801CF960(void* self);
+void ResetTargets__10CGeneralAiFv(void* self);
 void* Player__6CLevelCFi(void* self, int index);
 void fn_80195D54(void* player, void* self, int mode);
 
 void fn_801B4D1C(void* self) {
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
 
     void* table = *(void**)((char*)self + 0x260);
     short offset = *(short*)((char*)table + 0x3A8);

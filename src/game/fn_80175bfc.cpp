@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - fn_80175bfc
 // Address: 0x80175BFC - 0x80176224 (size 0x628)
-// Symbol: fn_80175BFC (PS2: CPlayerObject::HandleDamage(CDamageInfo&, int))
+// Symbol: HandleDamage__13CPlayerObjectFR11CDamageInfoi (PS2: CPlayerObject::HandleDamage(CDamageInfo&, int))
 
 extern "C" {
 extern const float lbl_8027A4D0; // 0.0f
@@ -12,7 +12,7 @@ extern int lbl_802A7A00;
 extern void* _g_JinxedGame;
 extern char lbl_802A7D00;
 
-int fn_80196A84(void*);
+int IsOnWaterSurface__13CPlayerObjectCFv(void*);
 char* x_strstr__FPCcT0(const char*, const char*);
 void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
 float* fn_800D231C(void*);
@@ -20,7 +20,7 @@ int HistoryItemValue__5CGameFUi(void*, void*);
 void HandleDamage__6CActorFR11CDamageInfoi(void*, void*, int);
 int FollowBehavior__13CJinxedCameraCFv(void*);
 void DropCarriedActor__13CPlayerObjectFv(void*);
-void fn_80197860(void*, int);
+void SetSuggestedDeathMode__13CPlayerObjectF13eMascotAIMode(void*, int);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const void*, const void*);
 void BounceThisAndPlayer__9CCreatureFR6CActor(void*, void*);
 void SetHealthInHistory__13CPlayerObjecti(void*, int);
@@ -69,7 +69,7 @@ static inline char* DynamicCastPlayer(char* actor) {
     return target;
 }
 
-extern "C" void fn_80175BFC(char* self, CDamageInfo* info, int arg2) {
+extern "C" void HandleDamage__13CPlayerObjectFR11CDamageInfoi(char* self, CDamageInfo* info, int arg2) {
     float amount = info->amount;
     if (amount > lbl_8027A4D0) {
         if (amount != (float)(int)amount) {
@@ -84,7 +84,7 @@ extern "C" void fn_80175BFC(char* self, CDamageInfo* info, int arg2) {
     switch (info->type) {
     case 0:
         anim = 0;
-        if (fn_80196A84(self) != 0) {
+        if (IsOnWaterSurface__13CPlayerObjectCFv(self) != 0) {
             anim = 119;
         }
         knock = 0;
@@ -209,10 +209,10 @@ extern "C" void fn_80175BFC(char* self, CDamageInfo* info, int arg2) {
             *(int*)(self + 632) = handled;
             *(int*)(self + 636) = handled;
             *(int*)(self + 640) = handled;
-            fn_80197860(self, anim);
+            SetSuggestedDeathMode__13CPlayerObjectF13eMascotAIMode(self, anim);
             info->amount = amount;
             HandleDamage__6CActorFR11CDamageInfoi(self, info, arg2);
-            fn_80197860(self, 0);
+            SetSuggestedDeathMode__13CPlayerObjectF13eMascotAIMode(self, 0);
 
             if (!IsDead(self)) {
                 switch (info->type) {

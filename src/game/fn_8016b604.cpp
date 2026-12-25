@@ -16,7 +16,7 @@ inline static int HasTarget(const void *p)
   return p != 0;
 }
 
-float fn_8016B604(const char *self)
+float CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(const char *self)
 {
   const char *target = *((const char * const *) (self + 0x288));
   const float *new_var;

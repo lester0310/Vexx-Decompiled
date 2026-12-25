@@ -5,7 +5,7 @@ extern const float lbl_80281EF4;
 
 void* __rf__17safe_ptrCFv(void* sp);
 void* __cl__Ct8safe_ptr1Z6CActor(void* sp);
-void fn_801CF960(void* self);
+void ResetTargets__10CGeneralAiFv(void* self);
 void SetCollides__6CActorFi(void* self, int collides);
 void* Player__6CLevelCFi(void* level, int index);
 void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(void* actor, int setting);
@@ -29,7 +29,7 @@ void fn_801B4B38(char* self) {
         entry->fn(adj, 6, arg2, lbl_802A7BF0[*(int*)(self + 0x5D4)]);
     }
 
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     SetCollides__6CActorFi(self, 0);
 
     float z = lbl_80281EF4;

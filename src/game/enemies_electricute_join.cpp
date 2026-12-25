@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801C1720 (324 bytes)
-void fn_801C1720(Electricute* self) {
+void DetectAndTargetPlayer__9CBlastBugFv(Electricute* self) {
     if (!lbl_802A7D04) {
         if (self->V120()) {
             self->V121(0);

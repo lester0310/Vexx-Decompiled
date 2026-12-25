@@ -26,9 +26,9 @@ extern const float lbl_8027A078; // 1.91986f
 extern const float lbl_8027A07C; // 2.0f
 extern const float lbl_8027A080; // 0.15f
 
-void fn_8017A820(void* self, int flag);
+void Fall__13CPlayerObjectFi(void* self, int flag);
 int EnterWater__13CPlayerObjectFv(void* self);
-int fn_801981DC(void* self, float dt);
+int BeginIdleTwitchAnim__13CPlayerObjectFf(void* self, float dt);
 void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void* self);
 void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* outAngles, const void* quat);
 float x_ModAngle2__Ff(float angle);
@@ -38,10 +38,10 @@ char* GetModeAnimation__6CActorCFPC14CActorModeInfo(void* self, void* anim);
 char* Mesh__6CActorFv(void* self);
 void PlayAnyModeAnimationFrom__6CActorFi(void* self, int state);
 float ReduceVelocity__13CPlayerObjectFf(void* self, float dt);
-float fn_8016B604(void* self);
-float fn_8017F8D8(void* self);
+float CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(void* self);
+float CurrentRateOfDeceleration__13CPlayerObjectCFv(void* self);
 void AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(void* self, float dt, float arg);
-int fn_801970A8(void* self);
+int DetermineCurrentWalkMode__13CPlayerObjectCFv(void* self);
 
 static inline void TurnTowards(char* self, float step) {
     float maxStep = step;
@@ -90,7 +90,7 @@ static inline int GetMode(char* self) {
 
 void IdleAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
     if (*(int*)(self + 2124) == 0) {
-        fn_8017A820(self, 1);
+        Fall__13CPlayerObjectFi(self, 1);
         return;
     }
     if ((*(unsigned char*)(self + 105) & 32) != 0) {
@@ -98,7 +98,7 @@ void IdleAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
             return;
         }
     }
-    int r = fn_801981DC(self, dt);
+    int r = BeginIdleTwitchAnim__13CPlayerObjectFf(self, dt);
     if (r != 0) {
         return;
     }
@@ -215,8 +215,8 @@ void IdleAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
     }
 
     float f30 = ReduceVelocity__13CPlayerObjectFf(self, dt);
-    *(float*)(self + 2120) = fn_8016B604(self);
-    *(float*)(self + 2120) *= fn_8017F8D8(self);
+    *(float*)(self + 2120) = CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(self);
+    *(float*)(self + 2120) *= CurrentRateOfDeceleration__13CPlayerObjectCFv(self);
 
     if (*(float*)(self + 2120) == lbl_8027A05C) {
         AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(self, dt, f30);
@@ -236,7 +236,7 @@ void IdleAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
     }
     return;
 change:
-    int next = fn_801970A8(self);
+    int next = DetermineCurrentWalkMode__13CPlayerObjectCFv(self);
     if (next != GetMode(self)) {
         char* vt = *(char**)(self + 608);
         ((void (*)(void*, int))*(void**)(vt + 612))(self + *(short*)(vt + 608), next);

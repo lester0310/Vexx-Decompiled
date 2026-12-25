@@ -16,12 +16,12 @@ struct Player {
 };
 
 extern "C" {
-void* fn_80197AB0(void*);
+void* GetJinxedCamera__13CPlayerObjectFv(void*);
 void fn_80177D00(void*);
-void fn_801AC468(void*);
+void FirstPersonOn__13CJinxedCameraFv(void*);
 
 void FirstPersonOn__13CPlayerObjectFv(Player* player) {
-    void* res = fn_80197AB0(player);
+    void* res = GetJinxedCamera__13CPlayerObjectFv(player);
     int arg = 0x1a;
 
     if (player->GetMode() == 0x34 || player->GetMode() == 0x35) {
@@ -38,7 +38,7 @@ void FirstPersonOn__13CPlayerObjectFv(Player* player) {
         fn(self + off, arg);
     }
 
-    fn_801AC468(res);
+    FirstPersonOn__13CJinxedCameraFv(res);
 }
 }
 

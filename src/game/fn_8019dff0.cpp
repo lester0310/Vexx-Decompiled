@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8019dff0
 // Address: 0x8019DFF0 - 0x8019E1FC (size 0x20C)
-// Symbol: fn_8019DFF0
+// Symbol: RenderTextOverActor__Q28MiniGame17CRingsGameRefereeFP6CActorPCc
 
 struct vector3 {
     float x, y, z;
@@ -35,7 +35,7 @@ void GetSize__5CFontCFPCcRfRf(void*, const char*, float*, float*);
 void PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters(void*, const char*, TextRenderParams*);
 void __dt__4viewFv(void*, int);
 
-void fn_8019DFF0(char* self, char* targetActor, const char* text) {
+void RenderTextOverActor__Q28MiniGame17CRingsGameRefereeFP6CActorPCc(char* self, char* targetActor, const char* text) {
     char* vtbl = *(char**)(self + 608);
     char* cam = *(char**)(*(char**)(self + 88) + 364);
     short adj = *(short*)(vtbl + 792);

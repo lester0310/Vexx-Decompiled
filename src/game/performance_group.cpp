@@ -40,7 +40,7 @@ void Update__17CPerformanceGroupFf(PerformanceGroup* self, float dt) {
     for (int i = 0; i < self->size(); ++i) {
         Performance* performance = (*self)[i];
         void* actor = __opP6CActor__Ct8safe_ptr1Z6CActor(performance->actor);
-        if (fn_80129AC0(performance, time) == 1 && actor)
+        if (Update__12CPerformanceFf(performance, time) == 1 && actor)
             Trigger__26CPerformanceEndedLinkCauseFR17CPerformanceGroupR6CActor(self, actor);
         self->isPlaying = self->isPlaying || performance->isRunning;
         self->isDone = self->isDone || performance->isDone;
@@ -149,7 +149,7 @@ void fn_8007A600(PerformanceGroups* self, int index) {
     PerformanceGroup* group = (*self)[index];
     for (int i = 0; i < group->size(); ++i) {
         Performance* performance = (*group)[i];
-        fn_801285B8(performance);
+        RestorePerformerSettings__12CPerformanceFv(performance);
         fn_80129A40(performance);
     }
     group->isPlaying = 0;

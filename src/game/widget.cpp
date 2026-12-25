@@ -434,7 +434,7 @@ void insert__Q25x_std6stringFUiPCc(String*, unsigned, const char*);
 void insert__Q25x_std6stringFUiUic(String*, unsigned, unsigned, char);
 extern unsigned npos__Q25x_std6string;
 struct Language { char field0[8]; const char* name; };
-const Language* fn_80126BEC(void*);
+const Language* Info__9LanguagesFQ29Languages12LanguageType(void*);
 const char* DataFileName__5CGameCFPCc(void*, const char*);
 extern int (*_STDIO_FileExists)(const char*);
 extern int lbl_8030A908, lbl_802A6338;
@@ -1230,7 +1230,7 @@ static inline void localize(void* language, String& name) {
     if (language) {
         unsigned slash = find_last_of__Q25x_std6stringCFPCcUi(&name, "\\/", npos__Q25x_std6string);
         if (slash != npos__Q25x_std6string) {
-            insert__Q25x_std6stringFUiPCc(&name, slash, fn_80126BEC(language)->name);
+            insert__Q25x_std6stringFUiPCc(&name, slash, Info__9LanguagesFQ29Languages12LanguageType(language)->name);
             insert__Q25x_std6stringFUiUic(&name, slash, 1, '\\');
         }
     }

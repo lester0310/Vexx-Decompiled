@@ -5,11 +5,11 @@
 
 
 extern "C" {
-int fn_8019EE44(void* self, int arg);
+int AttackModeToAttackStrLevel__Q28MiniGame16CMiniGameRefereeCFPC13CPlayerObject(void* self, int arg);
 
 int DetermineAttackResult__Q28MiniGame16CMiniGameRefereeCFP13CPlayerObjectP13CPlayerObject(void* self, int a, int b) {
-    int v1 = fn_8019EE44(self, a);
-    int v2 = fn_8019EE44(self, b);
+    int v1 = AttackModeToAttackStrLevel__Q28MiniGame16CMiniGameRefereeCFPC13CPlayerObject(self, a);
+    int v2 = AttackModeToAttackStrLevel__Q28MiniGame16CMiniGameRefereeCFPC13CPlayerObject(self, b);
     if (v1 != 0 && v2 != 0) {
         if (v1 == v2)
             goto ret0;

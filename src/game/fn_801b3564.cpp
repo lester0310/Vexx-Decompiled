@@ -5,7 +5,7 @@
 extern "C" {
 extern const float lbl_80281E90;
 
-void fn_801C3A0C(void*);
+void Setup__9CCreatureFv(void*);
 void UseStep__6CActorFi(void*, int);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
 
@@ -17,7 +17,7 @@ void Setup__Q26Bosses5CSumoFv(void* self) {
     short off = *(short*)(t + 1696);
     void (*f)(void*) = *(void (**)(void*))((char*)t + 1700);
     f(p + off);
-    fn_801C3A0C(p);
+    Setup__9CCreatureFv(p);
     *(char*)(p + 943) = 0;
     *(float*)(p + 900) = lbl_80281E90;
     UseStep__6CActorFi(p, 0);

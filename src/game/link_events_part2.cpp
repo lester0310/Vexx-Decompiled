@@ -81,7 +81,7 @@ void fn_80051CC4(CLevel* level, int player, float intensity, float time);
 void ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(CLevel* level, float red, float green, float blue, float alpha, float time, float fadeInTime,
                  float fadeOutTime, float radius, const LinkVector3& position, const void* camera);
 void Apply__24CLinkEventToForceImpulseCFP6CActorP6CLevelRC7vector3(const CLinkEventToForceImpulse* self, CActor* source, CLevel* level, const LinkVector3& position);
-CActor* fn_80124208(void* memory, const char* text, float time);
+CActor* __ct__18CTimedDebugMessageFPCcf(void* memory, const char* text, float time);
 CHistoryItem* __ct__12CHistoryItemFv(CHistoryItem* item);
 int ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(CHistoryItem* item, CTextFileParser* parser, const char* fileProperty, const char* itemProperty);
 void PlayPerformanceGroup__6CLevelFPCc(CLevel* level, const char* name);
@@ -111,8 +111,8 @@ void ClearSubstitutions__7CWidgetFv(CActor* widget);
 extern const int lbl_802A633C[];
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
     const int* wanted, int type);
-const LanguageInfo* fn_80126BEC(int language);
-void fn_8013B870(int configuration, int headphones);
+const LanguageInfo* Info__9LanguagesFQ29Languages12LanguageType(int language);
+void AAA_SetSpeakerConfiguration(int configuration, int headphones);
 void fn_8003444C(int stereo);
 void __ct__7CTextIdFv(CTextId* text);
 int ParseProperty__7CTextIdFR15CTextFileParserPCcPCc(CTextId* text, CTextFileParser* parser, const char* fileProperty, const char* nameProperty);
@@ -793,7 +793,7 @@ void Apply__23CLinkEventToSetHotPointCFP6CActorP6CActorP6CActor(const CLinkEvent
                                      self->state ? lbl_8025E9D0 : lbl_8025E9D4);
     LocalString message;
     x_format__Q25x_std6stringFPCce(reinterpret_cast<LinkString*>(&message), lbl_8025E9D8, self->name.data, self->state ? lbl_8025E9F0 : lbl_8025E9F4);
-    SpawnActor__6CLevelFP6CActorP6CActor(target->level, fn_80124208(__nw__FUi(0x340), message.Text(), 2.0f), 0);
+    SpawnActor__6CLevelFP6CActorP6CActor(target->level, __ct__18CTimedDebugMessageFPCcf(__nw__FUi(0x340), message.Text(), 2.0f), 0);
 }
 
 // CLinkEventToSetHotPoint::ParseProperty
@@ -1695,7 +1695,7 @@ void __dt__18CLanguageLinkEventFv(CLanguageLinkEvent* self, int flags) {
 void CLanguageLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
     CGame* game = _g_Game;
     if ((actions & 1) && language) {
-        NarrateLink__5CGameFP6CActorPCce(game, target, lbl_80260290, fn_80126BEC(language)->name);
+        NarrateLink__5CGameFP6CActorPCce(game, target, lbl_80260290, Info__9LanguagesFQ29Languages12LanguageType(language)->name);
         game->SetLanguage(language);
     }
 }
@@ -1762,19 +1762,19 @@ void Apply__24CLinkEventToSetSoundModeCFP6CActorP6CActorP6CActor(const CLinkEven
     }
     switch (mode) {
     case 0:
-        fn_8013B870(0, self->headphonesActive != 0);
+        AAA_SetSpeakerConfiguration(0, self->headphonesActive != 0);
         fn_8003444C(0);
         break;
     case 1:
-        fn_8013B870(1, self->headphonesActive != 0);
+        AAA_SetSpeakerConfiguration(1, self->headphonesActive != 0);
         fn_8003444C(1);
         break;
     case 2:
-        fn_8013B870(2, self->headphonesActive != 0);
+        AAA_SetSpeakerConfiguration(2, self->headphonesActive != 0);
         fn_8003444C(1);
         break;
     default:
-        fn_8013B870(2, self->headphonesActive != 0);
+        AAA_SetSpeakerConfiguration(2, self->headphonesActive != 0);
         fn_8003444C(1);
         break;
     }

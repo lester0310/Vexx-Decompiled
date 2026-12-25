@@ -3,18 +3,18 @@
 #include "game/creature.hpp"
 
 extern "C" {
-int fn_801C7148(Creature*, float);
-void fn_801C6DAC(Creature*, float);
+int MoveTowardsTarget__9CCreatureFf(Creature*, float);
+void PitchTowardsTarget__9CCreatureFf(Creature*, float);
 void Update__9CCreatureFf(Creature*, float);
 
 
 
 void fn_801CC49C(Creature* self, float dt) {
     if (canReachPlayer(self)) {
-        fn_801C7148(self, dt);
+        MoveTowardsTarget__9CCreatureFf(self, dt);
         self->V122(dt);
         if (self->animation && self->animation->weight > 0.0f)
-            fn_801C6DAC(self, dt);
+            PitchTowardsTarget__9CCreatureFf(self, dt);
         Update__9CCreatureFf(self, dt);
     }
 }
@@ -122,15 +122,15 @@ Creature* fn_801CC97C(const char* name, const char* geometry, const char* animat
 
 float fn_801CC9C4(Creature* self) { return self->bodyScale; }
 
-float fn_801C3410(int mode);
-float fn_801C34C4(int mode);
+float GetDefaultNudgeBackMultiplier__22_unnamed_Creature_cpp_FQ213CPlayerAttack16PlayerAttackType(int mode);
+float GetDefaultNudgeUpMultiplier__22_unnamed_Creature_cpp_FQ213CPlayerAttack16PlayerAttackType(int mode);
 
 float NudgeBackMultiplier__9CCreatureCFQ213CPlayerAttack16PlayerAttackType(Creature* self, int mode) {
     float speed;
     if (self->HasFixedSpeeds() || self->fixedSpeeds)
         speed = self->moveSpeeds[mode];
     else
-        speed = fn_801C3410(mode);
+        speed = GetDefaultNudgeBackMultiplier__22_unnamed_Creature_cpp_FQ213CPlayerAttack16PlayerAttackType(mode);
     return self->speedScale * speed;
 }
 
@@ -139,7 +139,7 @@ float NudgeUpMultiplier__9CCreatureCFQ213CPlayerAttack16PlayerAttackType(Creatur
     if (self->HasFixedSpeeds() || self->fixedSpeeds)
         speed = self->turnSpeeds[mode];
     else
-        speed = fn_801C34C4(mode);
+        speed = GetDefaultNudgeUpMultiplier__22_unnamed_Creature_cpp_FQ213CPlayerAttack16PlayerAttackType(mode);
     return self->speedScale * speed;
 }
 

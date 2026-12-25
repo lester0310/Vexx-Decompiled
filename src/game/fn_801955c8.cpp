@@ -1,5 +1,5 @@
 extern "C" {
-void fn_8017A820(void*, int);
+void Fall__13CPlayerObjectFi(void*, int);
 float fn_801994E8(void*);
 
 static inline float GetModeTime(char* self) {
@@ -11,7 +11,7 @@ static inline float GetModeTime(char* self) {
 
 void fn_801955C8(char* self) {
     if (*(int*)(self + 0x84C) == 0) {
-        fn_8017A820(self, 1);
+        Fall__13CPlayerObjectFi(self, 1);
         return;
     }
 

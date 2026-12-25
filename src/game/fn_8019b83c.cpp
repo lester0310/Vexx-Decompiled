@@ -5,7 +5,7 @@ struct Container {
     char* array;
 };
 
-void fn_8019B83C(char* self, int index, void* val) {
+void AddState__13CStateMachineFUiPQ213CStateMachine6CState(char* self, int index, void* val) {
     Container* c = (Container*)(self + 0x274);
     int offset = index << 2;
     char* item = *(char**)(c->array + offset);

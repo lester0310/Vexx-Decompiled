@@ -1,4 +1,4 @@
-// fn_80185E04 (1092 B), bone callback in the CPlayerObject damage family
+// IdentityBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv (1092 B), bone callback in the CPlayerObject damage family
 // (PS2 name suggestion: CPlayerObject::IdentityBoneCallBack).
 // Builds two bone matrices through a virtual call, strips their translation,
 // inverts the second with matrix4::InvertSRT (x_files/x_math_m4_inline.hpp,
@@ -86,7 +86,7 @@ struct VSlot {
     void (*fn)(void*, int, matrix4*);
 };
 
-extern "C" matrix4* fn_80185E04(void* a, void* b, void* c, int mode, char* d) {
+extern "C" matrix4* IdentityBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv(void* a, void* b, void* c, int mode, char* d) {
     matrix4 m1;
     matrix4 m2;
     char* p = *(char**)(d + 144);

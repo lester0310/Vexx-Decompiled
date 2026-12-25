@@ -19,7 +19,7 @@ int HistoryItemValue__5CGameFUi(void* game, void* item);
 void* FirstActorByName__10CActorTreeCFPCc(void* outActor, void* tree, const char* name, ...);
 void SetActive__6CActorFi(void* actor, int active);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void* game, void* item, int, int, int, int, int);
-void fn_80154A58(void* game, int, int);
+void RestartLevel__11CJinxedGameFPCcPCc(void* game, int, int);
 
 int fn_8019E5BC(void* unused, char* self) {
     (void)unused;
@@ -43,7 +43,7 @@ int fn_8019E5BC(void* unused, char* self) {
         } else {
             void* g = *(void**)&_g_JinxedGame;
             *(int*)(self + 712) = 0;
-            fn_80154A58(g, 0, 0);
+            RestartLevel__11CJinxedGameFPCcPCc(g, 0, 0);
             return 0;
         }
     }
@@ -56,7 +56,7 @@ int fn_8019E5BC(void* unused, char* self) {
 
     if (flag == 0) {
         ((SelfState*)self)->m712 = flag;
-        fn_80154A58(_g_JinxedGame, 0, 0);
+        RestartLevel__11CJinxedGameFPCcPCc(_g_JinxedGame, 0, 0);
     }
     return 0;
 }

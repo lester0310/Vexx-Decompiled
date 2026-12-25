@@ -23,7 +23,7 @@ struct MyStruct {
     float f38;
 };
 
-MyStruct* fn_80166F64(MyStruct* self) {
+MyStruct* __ct__13CPlayerAttackFv(MyStruct* self) {
     SubVec* pSub = &self->sub;
     self->f0 = lbl_80277058;
     self->f4 = lbl_80277058;

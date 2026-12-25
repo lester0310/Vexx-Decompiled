@@ -1,4 +1,4 @@
-// CPlayerObject::PositionBetweenHandsOnPole (fn_80179508, 380 B).
+// CPlayerObject::PositionBetweenHandsOnPole (PositionBetweenHandsOnPole__13CPlayerObjectCFv, 380 B).
 // Midpoint of the two hand positions, moved by the pole actor's position and
 // the actor's world-space offset direction.
 // Declaring `point` before `offset` gives retail's stack layout
@@ -25,7 +25,7 @@ struct CPlayerObject {
     vector3 m_RightHand;    // 2724
 };
 
-extern "C" vector3 fn_80179508(CPlayerObject* self)
+extern "C" vector3 PositionBetweenHandsOnPole__13CPlayerObjectCFv(CPlayerObject* self)
 {
     vector3 point;
     vector3 offset = self->m_RightHand;

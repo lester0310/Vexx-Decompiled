@@ -18,7 +18,7 @@ static inline float GetSpeed(const char* self) {
     return x_sqrt__Ff(v->x * v->x + v->y * v->y + v->z * v->z);
 }
 
-void fn_8018A288(char* self, float dt) {
+void SlopeSlideAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
     float zero = lbl_8027C37C;
     *(float*)(self + 0x284) = zero;
 

@@ -7,7 +7,7 @@ int fn_8019EA50(void*);
 void* Player__6CLevelCFi(void*, int);
 void* fn_8019ECF0(void*, void*);
 void x_format__Q25x_std6stringFPCce(void*, const char*, ...);
-void fn_8019DFF0(void*, void*, const char*);
+void RenderTextOverActor__Q28MiniGame17CRingsGameRefereeFP6CActorPCc(void*, void*, const char*);
 }
 
 namespace x_std {
@@ -24,7 +24,7 @@ public:
 }
 
 extern "C" {
-void fn_8019D7F4(void* thisPtr) {
+void Render__Q28MiniGame17CRingsGameRefereeFv(void* thisPtr) {
     char* p = (char*)thisPtr;
     Render__6CActorFv();
     if (*(int*)(p + 0x2C4) != 0 && fn_8019EA50(thisPtr) == 0) {
@@ -35,7 +35,7 @@ void fn_8019D7F4(void* thisPtr) {
                 x_std::string str;
                 void* arg = fn_8019ECF0(thisPtr, player);
                 x_format__Q25x_std6stringFPCce(&str, lbl_8027D890, arg);
-                fn_8019DFF0(thisPtr, player, str.m_data);
+                RenderTextOverActor__Q28MiniGame17CRingsGameRefereeFP6CActorPCc(thisPtr, player, str.m_data);
             }
         }
     }

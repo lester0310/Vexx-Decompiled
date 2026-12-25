@@ -5,7 +5,7 @@ extern u32 g_RayQueryCount __asm__("lbl_802A6480");
 
 extern "C" {
 void fn_8012595C(void*);
-void fn_80125990(void*, int);
+void __dt__Q29Rendering28CBufferedLineSegmentVertexesFv(void*, int);
 extern u32 lbl_8030A114[8] __asm__("lbl_8030A114");
 extern char lbl_8030A140[0x328] __asm__("lbl_8030A140");
 
@@ -27,7 +27,7 @@ void fn_80121D98(int r3, int r4)
         }
         else
         {
-            fn_80125990(&lbl_8030A140, 2);
+            __dt__Q29Rendering28CBufferedLineSegmentVertexesFv(&lbl_8030A140, 2);
         }
     }
 }

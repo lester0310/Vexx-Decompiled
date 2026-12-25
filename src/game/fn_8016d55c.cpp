@@ -23,10 +23,10 @@ vector3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion*);
 void SetRotations__6CActorFRC7radian3(void*, const radian3*);
 int fn_80251790(void*, int);
 void AddPhysics__6CActorFv(void*);
-float fn_8016B604(void*);
+float CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(void*);
 extern vector3 m_ZeroVector__6CActor;
 vector3 ForwardInWorld__6CActorCFv(void*);
-void* fn_80197AB0(void*);
+void* GetJinxedCamera__13CPlayerObjectFv(void*);
 void AddFollowAdditionalMovement(void*, const vector3*);
 void fn_801AC6D0(void*, float);
 
@@ -83,7 +83,7 @@ static inline vector3 GetAngles(void* self) {
     return *(vector3*)((char*)self + 264);
 }
 
-void fn_8016D55C(void* self) {
+void FlyAdvance__13CPlayerObjectFR6CActorf(void* self) {
     Input inp;
     if (!inp.IsZero(self)) {
         float yaw = *(float*)((char*)self + 1496);
@@ -116,7 +116,7 @@ void fn_8016D55C(void* self) {
         EnsureVel(self)->y = lbl_8027A14C;
     }
 
-    float f1 = fn_8016B604(self);
+    float f1 = CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(self);
     float f31 = f1 * *(float*)((char*)self + 1056);
     if (fn_80251790((char*)self + 1328, 1) != 0) {
         f31 *= lbl_8027A150;
@@ -169,7 +169,7 @@ void fn_8016D55C(void* self) {
     tmp.z = lbl_8027A14C;
     tmp.x = lbl_8027A14C;
 
-    AddFollowAdditionalMovement(fn_80197AB0(self), &tmp);
-    fn_801AC6D0(fn_80197AB0(self), lbl_8027A154);
+    AddFollowAdditionalMovement(GetJinxedCamera__13CPlayerObjectFv(self), &tmp);
+    fn_801AC6D0(GetJinxedCamera__13CPlayerObjectFv(self), lbl_8027A154);
 }
 }

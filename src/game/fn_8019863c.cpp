@@ -8,9 +8,9 @@ struct vector3
 extern "C" {
 extern const float lbl_8027CF60;
 extern const float lbl_8027CF64;
-int fn_80184194(void *, float *, float *);
+int ApproximateNearbyWaterSurface__13CPlayerObjectCFRfRCf(void *, float *, float *);
 void SetPosition__6CActorFRC7vector3(void *, const struct vector3 *);
-void fn_8019863C(char *self)
+void EnsureMinimumDistanceBelowWaterSurface__13CPlayerObjectFv(char *self)
 {
   float *posF = (float *) (self + 0x48);
   const float *new_var;
@@ -19,7 +19,7 @@ void fn_8019863C(char *self)
   {
     float f1c = lbl_8027CF64;
     new_var = &lbl_8027CF60;
-    if (fn_80184194(self, &f18, &f1c))
+    if (ApproximateNearbyWaterSurface__13CPlayerObjectCFRfRCf(self, &f18, &f1c))
     {
       struct vector3 newPos;
       struct vector3 *pos = (struct vector3 *) (self + 0x48);

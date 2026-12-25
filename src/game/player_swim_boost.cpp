@@ -16,9 +16,9 @@ extern const float lbl_8027A5DC;
 extern const float lbl_8027A5E0;
 extern const float lbl_8027A5E4;
 float x_sqrt__Ff(float);
-float fn_80196D00(void*, void*);
-float fn_80196D18(void*, void*);
-void fn_80179238(void*, void*);
+float PoleTopExtent__13CPlayerObjectFP6CActor(void*, void*);
+float PoleBottomExtent__13CPlayerObjectFP6CActor(void*, void*);
+void GrabPole__13CPlayerObjectFP6CActor(void*, void*);
 
 static inline int ReadMode(int* mode, int missing) {
     int value = 0;
@@ -58,12 +58,12 @@ void CheckForPoleActorCollisions__13CPlayerObjectFv(char* self) {
             d->z -= other->z;
             delta.y = zero;
             float len = x_sqrt__Ff(delta.x * delta.x + d->y * d->y + d->z * d->z);
-            if (len < radius && pos->y <= fn_80196D00(self, actor) + height &&
-                pos->y >= fn_80196D18(self, actor) && *(unsigned char*)(actor + 46) &&
+            if (len < radius && pos->y <= PoleTopExtent__13CPlayerObjectFP6CActor(self, actor) + height &&
+                pos->y >= PoleBottomExtent__13CPlayerObjectFP6CActor(self, actor) && *(unsigned char*)(actor + 46) &&
                 !*(void**)(self + 3376)) {
                 int* state = *(int**)(self + 324);
                 if (ReadMode(state, state == 0) != 54)
-                    fn_80179238(self, actor);
+                    GrabPole__13CPlayerObjectFP6CActor(self, actor);
             }
             offset = ++i * 4;
         } while (i < ((Actors*)(self + 2688))->size());

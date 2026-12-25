@@ -7,11 +7,11 @@ extern const float m_ZeroVector__6CActor[3];
 void fn_801986F0(void*);
 float x_sqrt__Ff(float);
 int CanStandFromCrouch__13CPlayerObjectFv(void*);
-int fn_8019801C(void*);
-void fn_8017A820(void*, int);
+int ModeAfterSkidComplete__13CPlayerObjectFv(void*);
+void Fall__13CPlayerObjectFi(void*, int);
 }
 
-extern "C" void fn_8016C84C(char* self)
+extern "C" void CrouchedIdleAdvance__13CPlayerObjectFR6CActorf(char* self)
 {
     char stack_pad[5];
     (void)stack_pad;
@@ -48,12 +48,12 @@ extern "C" void fn_8016C84C(char* self)
             short off = *reinterpret_cast<short*>(tbl + 608);
             VSlot* slot = reinterpret_cast<VSlot*>(tbl + 608);
             char* adjThis = self + off;
-            int arg = fn_8019801C(self);
+            int arg = ModeAfterSkidComplete__13CPlayerObjectFv(self);
             slot->fn(adjThis, arg);
             return;
         }
     }
 
     if (*reinterpret_cast<int*>(self + 2124) == 0)
-        fn_8017A820(self, 1);
+        Fall__13CPlayerObjectFi(self, 1);
 }

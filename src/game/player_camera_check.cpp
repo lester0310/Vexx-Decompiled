@@ -4,7 +4,7 @@ extern void* _g_JinxedGame;
 
 int FollowBehavior__13CJinxedCameraCFv(void*);
 void fn_80177EDC(void*);
-void* fn_80197AB0(void*);
+void* GetJinxedCamera__13CPlayerObjectFv(void*);
 
 // 0x80168DB8: Check camera behavior relative to cliff/ledge state
 void ManageBattleCam__13CPlayerObjectFv(void* player)
@@ -42,9 +42,9 @@ void ManageBattleCam__13CPlayerObjectFv(void* player)
     }
 
 afterCamera:
-    if (fn_80197AB0(player) != 0)
+    if (GetJinxedCamera__13CPlayerObjectFv(player) != 0)
     {
-        char* obj = static_cast<char*>(fn_80197AB0(player));
+        char* obj = static_cast<char*>(GetJinxedCamera__13CPlayerObjectFv(player));
         char* vtbl = *reinterpret_cast<char**>(obj + 0x260);
         short offset = *reinterpret_cast<short*>(vtbl + 0x358);
         void (*fn)(void*) = *reinterpret_cast<void (**)(void*)>(vtbl + 0x35C);

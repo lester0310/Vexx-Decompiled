@@ -7,7 +7,7 @@
 
 class CCameraVectorBehavior : public CCameraBehavior {
 public:
-    vector3 CalculateCurrentPosition(float dt) const __asm__("fn_8011A498");
+    vector3 CalculateCurrentPosition(float dt) const __asm__("CalculateCurrentPosition__21CCameraVectorBehaviorCFf");
 
     void SetOffset(vector3 offset) { m_offset = offset; }
 
@@ -64,24 +64,24 @@ void fn_8011A774(CCameraVectorBehavior* self, int flags) {
     __dt__6CActorFv(self, flags);
 }
 
-void* fn_8011A7F4(CCameraVectorBehavior* self, const char* a, const char* b, const char* c);
+void* __ct__21CCameraVectorBehaviorFPCcPCcPCc(CCameraVectorBehavior* self, const char* a, const char* b, const char* c);
 
 void* fn_8011A7A4(const char* a, const char* b, const char* c) {
-    return fn_8011A7F4(static_cast<CCameraVectorBehavior*>(__nw__FUi(736)), a, b, c);
+    return __ct__21CCameraVectorBehaviorFPCcPCcPCc(static_cast<CCameraVectorBehavior*>(__nw__FUi(736)), a, b, c);
 }
 
 int fn_8011A7EC() { return 1; }
 
-void fn_8011A838(CCameraVectorBehavior* self);
+void Initialize__21CCameraVectorBehaviorFv(CCameraVectorBehavior* self);
 
-void* fn_8011A7F4(CCameraVectorBehavior* self, const char* a, const char* b, const char* c) {
+void* __ct__21CCameraVectorBehaviorFPCcPCcPCc(CCameraVectorBehavior* self, const char* a, const char* b, const char* c) {
     __ct__15CCameraBehaviorFPCcPCcPCc(self, a, b, c);
     SetVirtualFunctions(self, lbl_802B0CE8);
-    fn_8011A838(self);
+    Initialize__21CCameraVectorBehaviorFv(self);
     return self;
 }
 
-void fn_8011A838(CCameraVectorBehavior* self) {
+void Initialize__21CCameraVectorBehaviorFv(CCameraVectorBehavior* self) {
     self->m_offset.Set(lbl_8026DCF8, lbl_8026DCF8, lbl_8026DCFC);
     self->m_preventsUserControl = 1;
 }

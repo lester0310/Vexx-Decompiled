@@ -38,7 +38,7 @@ void NarrateLink__5CGameFP6CActorPCce(CGame*, CActor*, const char*, ...);
 void LogWarning__5CGameFPCce(CGame*, const char*, ...);
 int x_stricmp__FPCcT0(const char*, const char*);
 CActor* CreateActor__6CLevelCFPCcPCc(CLevel*, const char* name, const char* type);
-int fn_801CF768(const CCreature*); // reincarnations left
+int NumberOfReincarnationsLeft__9CCreatureCFv(const CCreature*); // reincarnations left
 void fn_801CF6F0(CCreature*, const CCreature*);
 void SetNumberOfReincarnationsLeft__8CCreatureFi(CCreature*, int);
 void* fn_801CF880(const CCreature*);
@@ -312,7 +312,7 @@ extern "C" void Apply__21CRespawnGameLinkEventCFP6CActorP6CActorP6CActor(const C
     if (actor) {
         bool atStart = self->m_flags & 1;
         CCreature* respawned = ActorCast<CCreature, &lbl_802A7D00>(actor);
-        int lives = creature ? fn_801CF768(creature) : -1;
+        int lives = creature ? NumberOfReincarnationsLeft__9CCreatureCFv(creature) : -1;
         bool dead = creature->IsDead();
         if (!dead || lives != 0) {
             if (respawned) {

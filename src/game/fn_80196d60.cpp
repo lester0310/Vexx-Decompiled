@@ -13,7 +13,7 @@ struct Vector3 {
     float z;
 };
 
-void fn_80196D60(char* self, float dt) {
+void TurnPlayerByRadians__13CPlayerObjectFf(char* self, float dt) {
     *(unsigned char*)(self + 0x32) |= 2;
     unsigned int* flag = (unsigned int*)(self + 0xF4);
     if (*flag) {

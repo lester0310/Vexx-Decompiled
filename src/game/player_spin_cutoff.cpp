@@ -17,7 +17,7 @@ int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7v
     void*, CCollision&, const void*, int, const Vec3&, const Vec3&, float);
 void BackwardInWorld__6CActorCFv(Vec3*, const void*);
 float x_sqrt__Ff(float);
-void fn_8019945C(char*, Vec3*, int, float);
+void SetVelocityOverride__13CPlayerObjectFRC7vector3fi(char*, Vec3*, int, float);
 
 int CanStandFromCrouch__13CPlayerObjectFv(char* self) {
     CCollision hit;
@@ -48,7 +48,7 @@ int CanStandFromCrouch__13CPlayerObjectFv(char* self) {
         back.x *= scale;
         back.y *= scale;
         back.z *= scale;
-        fn_8019945C(self, out, 1, lbl_8027BFB8);
+        SetVelocityOverride__13CPlayerObjectFRC7vector3fi(self, out, 1, lbl_8027BFB8);
     }
     return !blocked;
 }

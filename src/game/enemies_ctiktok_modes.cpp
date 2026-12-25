@@ -21,7 +21,7 @@ int fn_801E1500(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802863A0) != 0)
         parsed = 1;
-    else if (fn_801CDF4C(self, parser) != 0)
+    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;
     return parsed;
 }
@@ -50,7 +50,7 @@ int IgnoresTargetOutsideLeashRange__7CTikTokCFRC6CActor(Creature* self) {
 
 // 0x801E166C (32 bytes)
 void fn_801E166C(Creature* self) {
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
 }
 
 // 0x801E168C (72 bytes)
@@ -75,13 +75,13 @@ void ExitAttackMode__7CTikTokFv(Creature* self) {
 // 0x801E1730 (52 bytes)
 void EnterRecoverMode__7CTikTokFv(Creature* self) {
     EnterRecoverMode__9CCreatureFv(self);
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
 }
 
 // 0x801E1764 (52 bytes)
 void sym_CTikTok_ExitRecoverMode(Creature* self) {
     sym_CCreature_ExitRecoverMode();
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
 }
 
 // 0x801E1798 (44 bytes)

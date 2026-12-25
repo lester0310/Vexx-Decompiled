@@ -13,7 +13,7 @@ void Update__11CHobbleTrodFf(Clinger* self, float time) {
         self->value1308 = 0.0f;
     Creature* player = Player(self);
     if (IsEmpty(self->joint)) {
-        if (fn_80196A84(player) || !IsAttackable(player)) {
+        if (IsOnWaterSurface__13CPlayerObjectCFv(player) || !IsAttackable(player)) {
             if (self->ModeId() != 1)
                 self->V76(1);
         } else if (!player->IsDead() && self->ModeId() != 9 && !(self->value1308 > 0.0f)
@@ -26,7 +26,7 @@ void Update__11CHobbleTrodFf(Clinger* self, float time) {
             self->clingTime = 0.0f;
         }
     } else if (player->ModeId() != 41) {
-        if (!IsAttackable(player) || fn_80196A84(player) || player->IsDead() || distanceSquared(self->Position(), player->Position()) > lbl_8031EC10) {
+        if (!IsAttackable(player) || IsOnWaterSurface__13CPlayerObjectCFv(player) || player->IsDead() || distanceSquared(self->Position(), player->Position()) > lbl_8031EC10) {
             fn_801D576C(self);
         } else {
             self->clingTime += time;
@@ -41,7 +41,7 @@ void Update__11CHobbleTrodFf(Clinger* self, float time) {
             }
         }
     }
-    fn_801C7148(self, time);
+    MoveTowardsTarget__9CCreatureFf(self, time);
     self->V122(time);
     Update__9CCreatureFf(self, time);
     if (IsSet(self->joint))

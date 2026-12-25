@@ -40,7 +40,7 @@ static inline int AngleInRange(char* self, float zero) {
     return ok;
 }
 
-void fn_801B13B0(char* self, void* arg1, int arg2, void* arg3) {
+void HandleAttackFromPlayer__Q26Bosses5CSumoFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(char* self, void* arg1, int arg2, void* arg3) {
     struct {
         float t0;
         float t1;

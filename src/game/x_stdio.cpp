@@ -134,7 +134,7 @@ char lbl_8030B11C[512];
 
 extern "C" {
 // Formats into a shared buffer.
-char* fn_8013A098(const char* format, ...) {
+char* fs__FPCce(const char* format, ...) {
     PlatformVaList arguments;
     platform_va_start(arguments, format);
     fn_8003C0AC(lbl_8030B11C, format, arguments);

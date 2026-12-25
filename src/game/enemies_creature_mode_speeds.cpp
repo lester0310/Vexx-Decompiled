@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801C3410 (180 bytes)
-float fn_801C3410(int mode) {
+float GetDefaultNudgeBackMultiplier__22_unnamed_Creature_cpp_FQ213CPlayerAttack16PlayerAttackType(int mode) {
     const float slow = 0.3f, walk = 0.7f, full = 1.0f, half = 0.5f;
     switch (mode) {
     case 1:
@@ -33,7 +33,7 @@ float fn_801C3410(int mode) {
 }
 
 // 0x801C34C4 (168 bytes)
-float fn_801C34C4(int mode) {
+float GetDefaultNudgeUpMultiplier__22_unnamed_Creature_cpp_FQ213CPlayerAttack16PlayerAttackType(int mode) {
     const float slow = 0.3f, half = 0.5f, twice = 2.0f, full = 1.0f;
     switch (mode) {
     case 1:

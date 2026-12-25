@@ -5,7 +5,7 @@ void fn_8015EE2C(void*, float);
 extern const float lbl_8027517C;
 }
 
-extern "C" void fn_8015A730(char* self, void* arg) {
+extern "C" void DismissCounters__8CGameHUDFv(char* self, void* arg) {
     char* obj1 = *(char**)(self + 0x284);
     if (obj1 != 0) {
         char* vtbl = *(char**)(obj1 + 0x4C);

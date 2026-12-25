@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8016f5fc
 // Address: 0x8016F5FC - 0x8016F868 (size 0x26C)
-// Symbol: fn_8016F5FC
+// Symbol: WaterSurfaceSwimAdvance__13CPlayerObjectFR6CActorf
 
 struct radian3 {
     float x, y, z;
@@ -26,7 +26,7 @@ void UpdateSwimStrokes__13CPlayerObjectFf(void*, float);
 void ForwardInWorld__6CActorCFv(vector3*, void*);
 int GoFromSwimmingToStanding__13CPlayerObjectFv(void*);
 int fn_80196C74(void*);
-void fn_8019863C(void*);
+void EnsureMinimumDistanceBelowWaterSurface__13CPlayerObjectFv(void*);
 int PointIsInFluidRegion__13CPlayerObjectCFRC7vector3(void*, void*);
 void AdvanceSwimBob__13CPlayerObjectFf(void*, float);
 
@@ -66,7 +66,7 @@ static inline void applyTurn(char* self, float turnStep) {
     }
 }
 
-void fn_8016F5FC(char* self, float dt) {
+void WaterSurfaceSwimAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
     CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(self);
 
     float turnStep = *(float*)(self + 972) * lbl_8027A204 * dt;
@@ -110,7 +110,7 @@ void fn_8016F5FC(char* self, float dt) {
         Virt fn = *(Virt*)(vtbl + 612);
         fn(self + adj, state);
     } else {
-        fn_8019863C(self);
+        EnsureMinimumDistanceBelowWaterSurface__13CPlayerObjectFv(self);
         if (PointIsInFluidRegion__13CPlayerObjectCFRC7vector3(self, self + 72) == 0) {
             typedef void (*Virt)(void*, int);
             char* vtbl = *(char**)(self + 608);

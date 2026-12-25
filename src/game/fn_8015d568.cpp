@@ -7,7 +7,7 @@
 extern const float lbl_802755CC;
 
 extern "C" {
-void fn_8015D624(void* object, int mode);
+void ChangeState__14CLetterBoxBarsFQ214CLetterBoxBars9StateType(void* object, int mode);
 
 void Show__14CLetterBoxBarsFv(void* object) {
     char* bytes = (char*)object;
@@ -23,7 +23,7 @@ void Show__14CLetterBoxBarsFv(void* object) {
         if (*(float*)(bytes + 0x58) > lbl_802755CC) {
             target_mode = 0;
         }
-        fn_8015D624(object, target_mode);
+        ChangeState__14CLetterBoxBarsFQ214CLetterBoxBars9StateType(object, target_mode);
         break;
     }
     }

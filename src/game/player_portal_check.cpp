@@ -29,7 +29,7 @@ static inline int IsSpecialMode(char* self) {
     return ret;
 }
 
-void fn_8018338C(char* self, float arg) {
+void SetDrowningTimer__13CPlayerObjectFf(char* self, float arg) {
     if (IsSpecialMode(self) != 0) {
         if (arg <= lbl_8027C138) {
             *(float*)(self + 0x830) = lbl_8027C13C;

@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801704b4
 // Address: 0x801704B4 - 0x80170598 (size 0xE4)
-// Symbol: fn_801704B4 (fn_801704B4)
+// Symbol: PoleClimbSetup__13CPlayerObjectFR6CActor (PoleClimbSetup__13CPlayerObjectFR6CActor)
 
 extern "C" {
 extern const float lbl_8027A270;
@@ -10,7 +10,7 @@ extern const float lbl_8027A278;
 void AddPhysics__6CActorFv(void* self);
 void* Mesh__6CActorFv(void* self);
 
-void fn_801704B4(void* self) {
+void PoleClimbSetup__13CPlayerObjectFR6CActor(void* self) {
     char* p = static_cast<char*>(self);
     if (*reinterpret_cast<void**>(p + 0x114) == 0) {
         AddPhysics__6CActorFv(self);

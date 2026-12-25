@@ -1,5 +1,5 @@
 extern "C" {
-void fn_8017A820(void*, int);
+void Fall__13CPlayerObjectFi(void*, int);
 }
 
 class CPlayerObject {
@@ -12,6 +12,6 @@ public:
 
 void CPlayerObject::WaterLeapToShoreAdvance() {
     if (m_field_a34 != 0) {
-        fn_8017A820(this, 1);
+        Fall__13CPlayerObjectFi(this, 1);
     }
 }

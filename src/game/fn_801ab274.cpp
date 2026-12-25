@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801ab274
 // Address: 0x801AB274 - 0x801AB2E4 (size 0x70)
-// Symbol: fn_801AB274 (fn_801AB274)
+// Symbol: Initialize__4CSunFv (Initialize__4CSunFv)
 
 extern "C" {
 void fn_800D6450(void*, int);
@@ -20,7 +20,7 @@ struct Obj {
     vector3 v284;
 };
 
-void fn_801AB274(Obj* self) {
+void Initialize__4CSunFv(Obj* self) {
     *(signed char*)((char*)self + 0x29) = -0x5F;
     fn_800D6450(self, 3);
     vector3* v1 = &self->v278;

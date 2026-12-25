@@ -290,7 +290,7 @@ extern "C" {
     extern DefragListIter defrag_erase(void*, DefragListIter, ...) __asm__("CombineNodes__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator");
     extern void defrag_push(void*, DefragBlock* const&) __asm__("push_back__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__FRCP10CAllocNode");
     extern void defrag_check(void*) __asm__("fn_8024ACFC");
-    extern DefragListIter defrag_merge_a(void*, DefragListIter, ...) __asm__("fn_8012C6D0");
+    extern DefragListIter defrag_merge_a(void*, DefragListIter, ...) __asm__("MakeBlockFree__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator");
     extern void defrag_list_ctor(void*, DefragTag*) __asm__("fn_8024AF08");
     extern void defrag_base_ctor(void*, DefragTag*) __asm__("fn_8023B628");
 }
@@ -351,9 +351,9 @@ int Defragment__24CDefraggingMemoryManagerFv(void* object) {
     return 1;
 }
 
-// 0x8012C6D0 (500 bytes): fn_8012C6D0 — coalesce free block at *iterPtr with
+// 0x8012C6D0 (500 bytes): MakeBlockFree__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator — coalesce free block at *iterPtr with
 // adjacent free prev/next blocks in list at self+24.
-DefragListIter fn_8012C6D0(DefragManager* self, DefragListIter cur) {
+DefragListIter MakeBlockFree__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator(DefragManager* self, DefragListIter cur) {
     defrag_check(*cur);
     if (cur != defrag_begin(self->list)) {
         DefragListIter prev = cur;
@@ -375,7 +375,7 @@ DefragListIter fn_8012C6D0(DefragManager* self, DefragListIter cur) {
     return cur;
 }
 extern void* __nwa_1arg(unsigned int) __asm__("__nwa__FUiPCci");
-extern DefragIter fn_8012C6D0_sret(void*, DefragIter, ...) __asm__("fn_8012C6D0");
+extern DefragIter fn_8012C6D0_sret(void*, DefragIter, ...) __asm__("MakeBlockFree__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator");
 
 // 0x8012C8C4 (252 bytes): __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb
 void* __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb(DefragManager* self, unsigned int size, void* callback, void* userData, int flag) {
@@ -395,7 +395,7 @@ void* __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb(DefragMana
     return self;
 }
 extern void* fn_8012CA80(void*, void*);
-extern DefragIter fn_8012CA90_sret(void*, void*, ...) __asm__("fn_8012CA90");
+extern DefragIter fn_8012CA90_sret(void*, void*, ...) __asm__("ConvertToIterator__24CDefraggingMemoryManagerFUi");
 
 // 0x8012C9C0 (192 bytes): FreeMemory__24CDefraggingMemoryManagerFUi — free a block in defragging memory
 // manager, subtract its size from self+60, zero its fields, and coalesce.
@@ -416,9 +416,9 @@ int LookUp__24CDefraggingMemoryManagerCFUi(void* first, void* second) {
     return *(int*)((char*)second + 4);
 }
 
-// 0x8012CA90 (180 bytes): fn_8012CA90 — find node in list at arg2+24 whose +8
+// 0x8012CA90 (180 bytes): ConvertToIterator__24CDefraggingMemoryManagerFUi — find node in list at arg2+24 whose +8
 // word equals key; store found iterator (or end) into *out and return out.
-void* fn_8012CA90(void* out, void* self, void* key) {
+void* ConvertToIterator__24CDefraggingMemoryManagerFUi(void* out, void* self, void* key) {
     void* it;
     void* end;
     void* end2;

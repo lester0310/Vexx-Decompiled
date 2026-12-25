@@ -261,28 +261,28 @@ void SetJoystickNumber__6CActorFi(UpdatedPlayer*, int);
 void ReleaseJoystick__6CActorFv(UpdatedPlayer*);
 void Update__20CRecentPlayerAttacksFfR6CLevel(void*, float, Level*);
 void Update__17CVexxFireBallModeFf(void*, float);
-void fn_80168B1C(UpdatedPlayer*, float);
+void ManageCamera__13CPlayerObjectFf(UpdatedPlayer*, float);
 void ManageBattleCam__13CPlayerObjectFv(UpdatedPlayer*);
-void fn_80168E9C(UpdatedPlayer*);
-void fn_80169B70(UpdatedPlayer*, float);
+void UpdateBattleCamTargets__13CPlayerObjectFv(UpdatedPlayer*);
+void UpdateDrowningTimersAndApplyAnyDamage__13CPlayerObjectFf(UpdatedPlayer*, float);
 int fn_80178158(UpdatedPlayer*);
 void CheckForPoleActorCollisions__13CPlayerObjectFv(UpdatedPlayer*);
 void ManageInhibitedState__13CPlayerObjectFf(UpdatedPlayer*, float);
-void fn_8017FE1C(UpdatedPlayer*, float);
-void fn_8018173C(UpdatedPlayer*);
-void fn_8018455C(UpdatedPlayer*);
+void UpdatePendingButtonPresses__13CPlayerObjectFf(UpdatedPlayer*, float);
+void UpdateWalkAnimPair__13CPlayerObjectFv(UpdatedPlayer*);
+void ManageSinkingIntoGroundState__13CPlayerObjectFv(UpdatedPlayer*);
 void UpdateHeadTracking__13CPlayerObjectFf(UpdatedPlayer*, float);
-void fn_801895C8(UpdatedPlayer*);
+void BlendRelativeHandMidpoint__13CPlayerObjectFv(UpdatedPlayer*);
 void UpdateLeaning__13CPlayerObjectFf(UpdatedPlayer*, float);
-void fn_8018F14C(UpdatedPlayer*, float);
-void fn_8018F658(UpdatedPlayer*);
+void ManageVelocityOverride__13CPlayerObjectFf(UpdatedPlayer*, float);
+void SetupPlayerShadowLightPosition__13CPlayerObjectFv(UpdatedPlayer*);
 void UpdateAirControlLockout__13CPlayerObjectFf(UpdatedPlayer*, float);
-void fn_80196A80(UpdatedPlayer*);
-const ModeSettings* fn_80196EDC(UpdatedPlayer*, int mode);
-void fn_801972C8(UpdatedPlayer*);
-void fn_80197770(UpdatedPlayer*, float);
-int fn_80197AB0(UpdatedPlayer*);
-void fn_80197EF4(UpdatedPlayer*, float);
+void PlayerPrintDebugInfo__13CPlayerObjectFv(UpdatedPlayer*);
+const ModeSettings* GetModeData__13CPlayerObjectCF13eMascotAIMode(UpdatedPlayer*, int mode);
+void CheckForCarriedActorDisappearing__13CPlayerObjectFv(UpdatedPlayer*);
+void UpdateTimeSinceLastLanding__13CPlayerObjectFf(UpdatedPlayer*, float);
+int GetJinxedCamera__13CPlayerObjectFv(UpdatedPlayer*);
+void UpdateCrushResponse__13CPlayerObjectFf(UpdatedPlayer*, float);
 void UpdateFootTracking__13CPlayerObjectFf(UpdatedPlayer*, float);
 void Update__12CPlayerClimbFf(void*, float);
 void Update__16CInterestManagerFf(void*, float);
@@ -327,7 +327,7 @@ inline void SetController(UpdatedPlayer* self, int number) {
 extern "C" {
 // 0x801690A8 (2760 bytes)
 void Update__13CPlayerObjectFf(UpdatedPlayer* self, float dt) {
-    fn_8018F658(self);
+    SetupPlayerShadowLightPosition__13CPlayerObjectFv(self);
     if (self->joystickDelay > 0.0f) {
         self->joystickDelay -= dt;
         if (self->joystickDelay <= 0.0f) {
@@ -352,20 +352,20 @@ void Update__13CPlayerObjectFf(UpdatedPlayer* self, float dt) {
     }
     Update__20CRecentPlayerAttacksFfR6CLevel(self->recentAttacks, dt, self->level);
     Update__17CVexxFireBallModeFf(self->part3488, dt);
-    fn_80168E9C(self);
+    UpdateBattleCamTargets__13CPlayerObjectFv(self);
     Update__16CInterestManagerFf(self->interests, dt);
     UpdateHeadTracking__13CPlayerObjectFf(self, dt);
     Update__12CPlayerClimbFf(self->climb, dt);
     UpdateFootTracking__13CPlayerObjectFf(self, dt);
     UpdateLeaning__13CPlayerObjectFf(self, dt);
-    fn_801895C8(self);
+    BlendRelativeHandMidpoint__13CPlayerObjectFv(self);
     ManageBattleCam__13CPlayerObjectFv(self);
     float scale = 1.0f;
     if (self->followsLevelTime == 1 && self->Time()->value0 != 0.0f && self->Time()->value8 > 0.0f) {
         scale = self->Time()->value4 / self->Time()->value8;
         dt *= scale;
     }
-    fn_80197EF4(self, dt);
+    UpdateCrushResponse__13CPlayerObjectFf(self, dt);
 
     if (self->count1988 > 0) {
         --self->count1988;
@@ -384,16 +384,16 @@ void Update__13CPlayerObjectFf(UpdatedPlayer* self, float dt) {
     }
     if (self->V98() > 0.0f)
         self->V99(self->V98() - dt * 5.0f);
-    sym_CPlayerObject_AddNoise(self, fn_80196EDC(self, self->ModeId())->noise);
+    sym_CPlayerObject_AddNoise(self, GetModeData__13CPlayerObjectCF13eMascotAIMode(self, self->ModeId())->noise);
     lbl_802A7A10 = Square(self->Velocity().x) + Square(self->Velocity().z) > Square(5.9f) || lbl_802A7A10;
     self->slideSpeed = Length(self->Velocity() - self->groundNormal * Dot(self->Velocity(), self->groundNormal));
 
-    fn_801972C8(self);
+    CheckForCarriedActorDisappearing__13CPlayerObjectFv(self);
     if (!self->IsFollowing()) {
         self->timer2656 += dt;
         if (self->IsControlled()) {
             Update__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_FfP13CPlayerObject(self->input, self, dt);
-            fn_8017FE1C(self, dt);
+            UpdatePendingButtonPresses__13CPlayerObjectFf(self, dt);
         } else {
             self->value1448 = self->value1444 = 0.0f;
         }
@@ -411,8 +411,8 @@ void Update__13CPlayerObjectFf(UpdatedPlayer* self, float dt) {
             self->record2856.time += dt;
         }
     }
-    fn_80196A80(self);
-    fn_80197770(self, dt);
+    PlayerPrintDebugInfo__13CPlayerObjectFv(self);
+    UpdateTimeSinceLastLanding__13CPlayerObjectFf(self, dt);
     self->timer2680 += dt;
     self->lastTurn = AnglesOf(self->rotation).y;
     if (!fn_80178158(self) && self->timer2708 <= 0.0f && !self->IsDead())
@@ -420,9 +420,9 @@ void Update__13CPlayerObjectFf(UpdatedPlayer* self, float dt) {
     UpdateAirControlLockout__13CPlayerObjectFf(self, dt);
     SetModeUpdated__6CActorFi(self, 0);
     self->V3(dt);
-    fn_8018173C(self);
-    if (fn_80197AB0(self))
-        fn_80168B1C(self, dt);
+    UpdateWalkAnimPair__13CPlayerObjectFv(self);
+    if (GetJinxedCamera__13CPlayerObjectFv(self))
+        ManageCamera__13CPlayerObjectFf(self, dt);
 
     self->wasOnGround = self->onGround;
     self->age14460 += dt;
@@ -453,7 +453,7 @@ void Update__13CPlayerObjectFf(UpdatedPlayer* self, float dt) {
     }
     if (self->timer2196 > 0.0f)
         self->timer2196 -= dt;
-    fn_80169B70(self, dt);
+    UpdateDrowningTimersAndApplyAnyDamage__13CPlayerObjectFf(self, dt);
     ++self->updates;
     if (!self->word2456)
         ++self->count2464;
@@ -469,9 +469,9 @@ void Update__13CPlayerObjectFf(UpdatedPlayer* self, float dt) {
     if (self->direction.SquaredLength() != 0.0f)
         self->lastDirection = self->direction;
     Clear__14CRecentVictims(self->recentVictims);
-    fn_8018F14C(self, dt);
+    ManageVelocityOverride__13CPlayerObjectFf(self, dt);
     self->flags68 &= ~0x80000;
-    fn_8018455C(self);
+    ManageSinkingIntoGroundState__13CPlayerObjectFv(self);
 
     self->normals[self->Time()->frame % 5] = self->groundNormal;
     for (int i = 0; i < 5; ++i)

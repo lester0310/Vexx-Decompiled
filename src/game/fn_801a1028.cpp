@@ -163,9 +163,9 @@ extern CGame* _g_JinxedGame;
 extern "C" {
 extern CMessages* m_Messages__19CTextMessageHandler;
 
-void fn_801A2EEC(CTextMessageHandler*, float x, float y); // CTextMessageHandler::SetPosition
-void fn_801A2EF8(CTextMessageHandler*);                   // CTextMessageHandler::SetJoystickDoesNotNeedRestored
-void fn_801A2F10(CTextMessageHandler*);                   // CTextMessageHandler::SetJoystickNeedsRestored
+void SetPosition__19CTextMessageHandlerFff(CTextMessageHandler*, float x, float y); // CTextMessageHandler::SetPosition
+void SetJoystickDoesNotNeedRestored__19CTextMessageHandlerFv(CTextMessageHandler*);                   // CTextMessageHandler::SetJoystickDoesNotNeedRestored
+void SetJoystickNeedsRestored__19CTextMessageHandlerFv(CTextMessageHandler*);                   // CTextMessageHandler::SetJoystickNeedsRestored
 void fn_80253484(CMessages*, CVexxTextMessage**);         // erase
 CVexxTextMessage** fn_80253518(CVexxTextMessage** first, CVexxTextMessage** last, CVexxTextMessage* const& value); // find
 }
@@ -183,7 +183,7 @@ extern "C" void Update__19CTextMessageHandlerFf(CTextMessageHandler* self, float
         self->m_restoreTimer -= elapsed;
         if (self->m_restoreTimer <= 0.0f) {
             RestoreJoystick__6CActorFv(Player__6CLevelCFi(self->m_level, 0));
-            fn_801A2EF8(self);
+            SetJoystickDoesNotNeedRestored__19CTextMessageHandlerFv(self);
         }
     }
     if (self->HasControl() && self->m_message && !self->m_message->IsTimed()) {
@@ -207,7 +207,7 @@ extern "C" void Update__19CTextMessageHandlerFf(CTextMessageHandler* self, float
                         self->m_message->m_restoresJoystick = 1;
                     }
                     ReleaseJoystick__6CActorFv(Player__6CLevelCFi(self->m_level, 0));
-                    fn_801A2EF8(self);
+                    SetJoystickDoesNotNeedRestored__19CTextMessageHandlerFv(self);
                 }
                 fn_80253484(m_Messages, m_Messages->begin());
             }
@@ -222,7 +222,7 @@ extern "C" void Update__19CTextMessageHandlerFf(CTextMessageHandler* self, float
                 }
                 if (self->m_message->m_needsButton && self->m_message->m_restoresJoystick && self->m_level
                     && Player__6CLevelCFi(self->m_level, 0)) {
-                    fn_801A2F10(self);
+                    SetJoystickNeedsRestored__19CTextMessageHandlerFv(self);
                 }
                 DetachChild__6CActorFP6CActor(self, self->m_message);
                 fn_800D29F4(self, self->m_message);
@@ -252,7 +252,7 @@ extern "C" void Update__19CTextMessageHandlerFf(CTextMessageHandler* self, float
                                 self->m_message->m_restoresJoystick = 1;
                             }
                             ReleaseJoystick__6CActorFv(Player__6CLevelCFi(self->m_level, 0));
-                            fn_801A2EF8(self);
+                            SetJoystickDoesNotNeedRestored__19CTextMessageHandlerFv(self);
                         }
                     }
                 }
@@ -311,7 +311,7 @@ extern "C" void Update__19CTextMessageHandlerFf(CTextMessageHandler* self, float
         float slideY = CosineInterpolate(self->m_startY, self->m_endY, self->m_slide);
         float x = _g_JinxedGame->ScreenWidth() * slideX;
         float y = _g_JinxedGame->ScreenHeight() * slideY;
-        fn_801A2EEC(self, x, y);
+        SetPosition__19CTextMessageHandlerFff(self, x, y);
         float bottom = y + self->m_height - 1.0f;
         float right = x + self->m_width - 1.0f;
         lbl_80320858 = (int)y;

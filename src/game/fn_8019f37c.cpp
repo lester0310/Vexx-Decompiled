@@ -13,9 +13,9 @@ void* fn_8019ECF0(void*, void*);
 extern void* _g_JinxedGame;
 void* FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, void*, void*, int, int, int, int);
-void fn_8019F818(void*, int);
-void fn_8019F724(void*);
-void fn_8019FBC0(void*);
+void SpawnRing__Q28MiniGame17CRingsGameRefereeFP6CActor(void*, int);
+void CheckOutOfBoundRings__Q28MiniGame17CRingsGameRefereeFv(void*);
+void CalculateRingsClosestToPlayers__Q28MiniGame17CRingsGameRefereeFv(void*);
 void fn_802256C0(void*);
 
 extern void* lbl_802A7B68;
@@ -129,7 +129,7 @@ extern "C" void Update__Q28MiniGame17CRingsGameRefereeFf(char* self, float dt) {
                             if (*(float*)(self + 976) >= *(float*)(self + 940)) {
                                 do {
                                     *(float*)(self + 976) -= *(float*)(self + 940);
-                                    fn_8019F818(self, 0);
+                                    SpawnRing__Q28MiniGame17CRingsGameRefereeFP6CActor(self, 0);
                                 } while (*(int*)(self + 972) < *(int*)(self + 936) &&
                                          *(float*)(self + 976) >= *(float*)(self + 940));
                             }
@@ -140,12 +140,12 @@ extern "C" void Update__Q28MiniGame17CRingsGameRefereeFf(char* self, float dt) {
         } else {
             if (*(int*)(self + 972) < *(int*)(self + 928)) {
                 for (int j = 0; j < *(int*)(self + 932); j++) {
-                    fn_8019F818(self, 0);
+                    SpawnRing__Q28MiniGame17CRingsGameRefereeFP6CActor(self, 0);
                 }
             }
         }
-        fn_8019F724(self);
-        fn_8019FBC0(self);
+        CheckOutOfBoundRings__Q28MiniGame17CRingsGameRefereeFv(self);
+        CalculateRingsClosestToPlayers__Q28MiniGame17CRingsGameRefereeFv(self);
     } else if (*(int*)(self + 980) == 0) {
         *(int*)(self + 980) = 1;
         char* tree = *(char**)(*(char**)(self + 88) + 172);

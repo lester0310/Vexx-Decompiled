@@ -108,7 +108,7 @@ void __dt__7CPuggleFv(CreatureTable* self) {
 // 0x801D7F2C (116 bytes)
 void Update__7CPuggleFf(Creature* self, float time) {
     if (fn_801CD7E8(self)) {
-        fn_801C7148(self, time);
+        MoveTowardsTarget__9CCreatureFf(self, time);
         self->V122(time);
         Update__9CCreatureFf(self, time);
     }
@@ -119,7 +119,7 @@ int ParseProperty__7CPuggleFR15CTextFileParser(Creature* self, TextFileParser* p
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285390) != 0)
         parsed = 1;
-    else if (fn_801CDF4C(self, parser) != 0)
+    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;
     return parsed;
 }
@@ -139,7 +139,7 @@ CreatureTable* Make__7CPuggleFPCcPCcPCc(int type, int name, int file) {
 
 // 0x801D80A8 (72 bytes)
 void fn_801D80A8(Creature* self) {
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     fn_801D3518(&self->target1368, Player(self));
 }
 }

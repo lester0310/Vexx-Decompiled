@@ -3,7 +3,7 @@ extern void* _g_JinxedGame;
 extern const float lbl_8027A3E8; // 1.0f
 extern const float lbl_8027A3EC; // 100.0f
 
-void fn_801975E8(void* self, int arg);
+void UpdateInhibitorBreakValue__13CPlayerObjectFfi(void* self, int arg);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void* game, int id, int val, int a, int b, int c, int d);
 void PlayAnyModeAnimationFrom__6CActorFi(void* self, int anim);
 void* __rf__17safe_ptrCFv(void* sp);
@@ -16,11 +16,11 @@ static inline int HasSafePtr(const char* sp) {
     return v;
 }
 
-void fn_80172ED8(char* self) {
+void DangleAdvance__13CPlayerObjectFR6CActorf(char* self) {
     if (*(int*)(self + 0xAF0) == 0)
         return;
 
-    fn_801975E8(self, 0);
+    UpdateInhibitorBreakValue__13CPlayerObjectFfi(self, 0);
     int pct = (int)((lbl_8027A3E8 - (*(float*)(self + 0xAE0) / *(float*)(self + 0x510))) * lbl_8027A3EC);
     SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_JinxedGame, *(int*)(self + 0xAF4), pct, 0, 0, 1, 0);
 

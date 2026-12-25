@@ -4,10 +4,10 @@
 
 extern "C" {
 void ZeroPitchAndRoll__13CPlayerObjectFv(void* self);
-void fn_801815D8(void* self);
+void LoseCurrentPowerup__13CPlayerObjectFv(void* self);
 
 void fn_80196170(void* self) {
     ZeroPitchAndRoll__13CPlayerObjectFv(self);
-    fn_801815D8(self);
+    LoseCurrentPowerup__13CPlayerObjectFv(self);
 }
 }

@@ -8,7 +8,7 @@ extern const struct Vec3 m_ZeroVector__6CActor;
 float BounceBack__6CActorFR6CActorRC10CCollision(void*, void*, void*);
 void AddPhysics__6CActorFv(void* self);
 
-float fn_80175A7C(char* self, void* a1, char* a2) {
+float BounceBack__13CPlayerObjectFR6CActorRC10CCollision(char* self, void* a1, char* a2) {
     float result = lbl_8027A4BC;
     if (!*(int*)(self + 2128)) {
         result = BounceBack__6CActorFR6CActorRC10CCollision(self, a1, a2);

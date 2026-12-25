@@ -73,7 +73,7 @@ void Clear__16CLevelEntryTasksFv(CLevelEntryTasks*);
 CLevelEntryTask* __ct__15CLevelEntryTaskFv(CLevelEntryTask* self) { return new (self) CLevelEntryTask; }
 
 // 0x8015832C (88 bytes): CLevelEntryTask::~CLevelEntryTask
-void fn_8015832C(CLevelEntryTask* self, int flags) {
+void __dt__15CLevelEntryTaskFv(CLevelEntryTask* self, int flags) {
     self->~CLevelEntryTask();
     if (flags & 1) operator delete(self);
 }

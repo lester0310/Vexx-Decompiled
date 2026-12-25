@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801723ec
 // Address: 0x801723EC - 0x8017283C (size 0x450)
-// Symbol: fn_801723EC (fn_801723EC)
+// Symbol: DeathAdvance__13CPlayerObjectFR6CActorf (DeathAdvance__13CPlayerObjectFR6CActorf)
 
 struct vector3 {
     float x, y, z;
@@ -37,7 +37,7 @@ void RemoveLevel__5CGameFP6CLevel(void* game, void* level);
 const char* DataFileName__5CGameCFPCc(void* game, const char* path);
 void* FindLevelByFileName__5CGameCFPCc(void* game, const char* name);
 void SetUpdated__6CLevelFi(void* level, int updated);
-void* fn_80197AB0(void* self);
+void* GetJinxedCamera__13CPlayerObjectFv(void* self);
 void AddFollowAdditionalMovement(void* cam, const vector3* move);
 
 extern char *m_EmptyData__Q25x_std6string;
@@ -81,7 +81,7 @@ struct Player {
     }
 };
 
-extern "C" void fn_801723EC(Player* self, float dt) {
+extern "C" void DeathAdvance__13CPlayerObjectFR6CActorf(Player* self, float dt) {
     union {
         struct {
             vector3 vec;
@@ -201,6 +201,6 @@ extern "C" void fn_801723EC(Player* self, float dt) {
         vector3* mp = &frame.move;
         mp->y = dt;
         mp->z = lbl_8027A3AC;
-        AddFollowAdditionalMovement(fn_80197AB0(self), mp);
+        AddFollowAdditionalMovement(GetJinxedCamera__13CPlayerObjectFv(self), mp);
     }
 }

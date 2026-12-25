@@ -39,7 +39,7 @@ CreatureTable* fn_801D6958(int type, int name, int file) {
 
 // 0x801D69B4 (64 bytes)
 void fn_801D69B4(Creature* self) {
-    fn_801C3A0C(self);
+    Setup__9CCreatureFv(self);
     self->byte944 = 1;
     self->value1192 = -1.0f;
 }
@@ -49,7 +49,7 @@ int fn_801D69F4(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285020) != 0)
         parsed = 1;
-    else if (fn_801CDF4C(self, parser) != 0)
+    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;
     return parsed;
 }
@@ -87,7 +87,7 @@ void fn_801D6BCC(Creature* self) {
 // 0x801D6C04 (56 bytes)
 void fn_801D6C04(Creature* self) {
     const float speed = 7.0f;
-    fn_801CA790(self);
+    EnterAlertMode__9CCreatureFv(self);
     self->speed = speed;
 }
 
@@ -112,7 +112,7 @@ void fn_801D6CE0() {
 void fn_801D6CE4(Creature* self) {
     if (self->animationDone) {
         void* target = TargetActor(self->target1312);
-        if (!target || fn_801C80E4(self, target) || !self->V120())
+        if (!target || IgnoreThisTarget__9CCreatureCFRC6CActor(self, target) || !self->V120())
             self->V76(2);
         else
             self->V76(3);

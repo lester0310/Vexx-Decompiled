@@ -36,7 +36,7 @@ struct x_bitmap {
     x_bitmap() { Reset(); }
     ~x_bitmap();
     void Reset() __asm__("Reset__8x_bitmapFv");
-    void Kill() __asm__("fn_801345E0");
+    void Kill() __asm__("KillBitmap__8x_bitmapFv");
 };
 
 struct BitmapFormatInfo {

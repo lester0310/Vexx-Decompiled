@@ -23,14 +23,14 @@ extern void* m_EmptyData__Q25x_std6string;
 
 void* __rf__17safe_ptrCFv(void*);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
-void fn_801931FC(void*);
+void DeleteWallClimbers__13CPlayerObjectFv(void*);
 void fn_8020F08C(void*, int);
-void fn_80167440(void*, int);
+void __dt__17CVexxFireBallModeFv(void*, int);
 void fn_802243C0(void*, int);
 void fn_80250924(void*, int);
 void Delete__Q25x_std6stringFv(void*);
-void fn_8019A4DC(void*, int);
-void fn_801670C4(void*, int);
+void __dt__14CRecentVictimsFv(void*, int);
+void __dt__20CRecentPlayerAttacksFv(void*, int);
 void fn_8025180C(void*, int);
 void __dt__6CActorFv(void*, int);
 
@@ -53,9 +53,9 @@ void __dt__13CPlayerObjectFv(void* thisPtr, int flag) {
         link__t8safe_ptr1Z6CActorP6CActor(r30, 0);
     }
 
-    fn_801931FC(self);
+    DeleteWallClimbers__13CPlayerObjectFv(self);
     fn_8020F08C(self + 0xEF8, 2);
-    fn_80167440(self + 0xDA0, 2);
+    __dt__17CVexxFireBallModeFv(self + 0xDA0, 2);
     ((safe_ptr<CActor>*)(self + 0xD90))->~safe_ptr();
     ((safe_ptr<CActor>*)r30)->~safe_ptr();
     ((safe_ptr<CActor>*)(self + 0xAE4))->~safe_ptr();
@@ -69,8 +69,8 @@ void __dt__13CPlayerObjectFv(void* thisPtr, int flag) {
         Delete__Q25x_std6stringFv(str);
     }
 
-    fn_8019A4DC(self + 0x7E8, 2);
-    fn_801670C4(self + 0x7C8, 2);
+    __dt__14CRecentVictimsFv(self + 0x7E8, 2);
+    __dt__20CRecentPlayerAttacksFv(self + 0x7C8, 2);
     ((safe_ptr<CActor>*)(self + 0x578))->~safe_ptr();
     fn_8025180C(self + 0x544, 2);
     __dt__6CActorFv(self, flag);

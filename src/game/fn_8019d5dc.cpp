@@ -10,7 +10,7 @@ extern const float lbl_8027D88C;
 void* Player__6CLevelCFi(void* level, int index);
 char* fn_800D231C(void* player);
 int fn_8019EA50(void* self);
-char* fn_80198314(void* player);
+char* GetMiniGameAI__13CPlayerObjectCFv(void* player);
 void fn_801F06D0(void* actor, int flag);
 void SpawnActor__6CLevelFP6CActorP6CActor(void* level, void* actor, void* parent);
 void fn_801936B4(void* player, void* spawned);
@@ -57,7 +57,7 @@ void Update__Q28MiniGame16CMiniGameRefereeFf(char* self, float dt) {
             timers->entries[slot] += dt;
             if (timers->entries[slot] >= lbl_8027D88C) {
                 timers->entries[slot] = lbl_8027D888;
-                char* prev = fn_80198314(player);
+                char* prev = GetMiniGameAI__13CPlayerObjectCFv(player);
                 char* spawned = (char*)new SpawnStorage8019D5DC;
                 fn_801F06D0(spawned, 1);
 

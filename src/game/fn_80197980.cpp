@@ -7,7 +7,7 @@ struct VTableEntry1 {
 };
 
 extern "C" {
-int fn_80197980(char* self) {
+int AttemptToHandleSwanDive__13CPlayerObjectFv(char* self) {
     char* vtable = *(char**)(self + 0x260);
     VTableEntry1* entry = (VTableEntry1*)(vtable + 0x260);
     entry->fn(self + entry->delta, 92);

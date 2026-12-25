@@ -33,7 +33,7 @@ void fn_801F0634(int construct, int priority) {
 // 0x801F065C (48 bytes)
 void fn_801F065C(PadOpponent* self, int mode) {
     self->table = lbl_802D0F08;
-    fn_8019B958(self, mode);
+    __dt__11CBaseVexxAIFv(self, mode);
 }
 
 // 0x801F068C (56 bytes)

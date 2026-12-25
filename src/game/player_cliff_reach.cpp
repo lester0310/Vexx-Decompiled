@@ -14,7 +14,7 @@ extern const float lbl_80279FA8;
 
 void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
 float x_ModAngle2__Ff(float);
-float fn_8017F8D8(void*);
+float CurrentRateOfDeceleration__13CPlayerObjectCFv(void*);
 void SetRotations__6CActorFfff(void*, float, float, float);
 
 void TurnPlayerWhileMonkeybarClimbing__13CPlayerObjectFf(char* self, float dt) {
@@ -45,7 +45,7 @@ void TurnPlayerWhileMonkeybarClimbing__13CPlayerObjectFf(char* self, float dt) {
         return;
     }
 
-    float speed = fn_8017F8D8(self);
+    float speed = CurrentRateOfDeceleration__13CPlayerObjectCFv(self);
     float ratio = *(float*)(self + 1428) / speed;
     float factor = ratio <= lbl_80279FA4 ? ratio : lbl_80279FA4;
     float limit = (factor * lbl_80279FA8 + lbl_80279FA8) * lbl_80279F9C;

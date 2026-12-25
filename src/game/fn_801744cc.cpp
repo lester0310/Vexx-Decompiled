@@ -8,7 +8,7 @@ extern const float lbl_8027A44C;
 void Position__12CWallClimber(vector3*, void*);
 void* Refresh__6CActorCFv(void*);
 
-vector3 fn_801744CC(char* self) {
+vector3 GetPositionBetweenClimbers__13CPlayerObjectFv(char* self) {
     vector3 mid, sum, a, b, transformed;
     vector3* m = &mid;
     Position__12CWallClimber(&a, *(void**)(self + 2484));

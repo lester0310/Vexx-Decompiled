@@ -5,12 +5,12 @@ struct Vector3 {
 extern "C" {
 extern Vector3 m_ZeroVector__6CActor;
 void PlayAnyModeAnimationFrom__6CActorFi(void*, int);
-int fn_80197030(void*);
+int ShouldBeginGliding__13CPlayerObjectFv(void*);
 void fn_801979FC(void*);
-void fn_8016B124(void*, int, float);
+void CalculateAirborneMovement__13CPlayerObjectFfi(void*, int, float);
 void EnterWater__13CPlayerObjectFv(void*);
 
-void fn_8016DD68(void* self, float f1) {
+void FallAdvance__13CPlayerObjectFR6CActorf(void* self, float f1) {
     char* p = (char*)self;
     float f13 = *(float*)(p + 644);
     float f0 = *(float*)(p + 788);
@@ -36,12 +36,12 @@ void fn_8016DD68(void* self, float f1) {
         }
     }
 
-    if (fn_80197030(self)) {
+    if (ShouldBeginGliding__13CPlayerObjectFv(self)) {
         fn_801979FC(self);
     }
 
     if (*(int*)(p + 2668) & 1) {
-        fn_8016B124(self, 0, f1);
+        CalculateAirborneMovement__13CPlayerObjectFfi(self, 0, f1);
     }
 
     if (*(unsigned char*)(p + 105) & 32) {

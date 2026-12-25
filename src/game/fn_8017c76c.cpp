@@ -20,7 +20,7 @@ float x_sqrt__Ff(float x);
 void SetRotations__6CActorFRC7radian3(void* self, const Vec3* rot);
 float x_1oversqrt__Ff(float x);
 
-void fn_8017C76C(char* self, const char* col) {
+void GrabWall__13CPlayerObjectFRC10CCollision(char* self, const char* col) {
     Vec3 rot; // 8(r1)
     Vec3 fwd; // 24(r1)
     if (*(int*)(self + 0xF4) != 0) {

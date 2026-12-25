@@ -6,7 +6,7 @@ extern "C" {
 extern const float lbl_80281630;
 
 void BounceAndDamage__9CCreatureFR6CActor(void* self);
-void fn_801AEF60(void* self);
+void TransformBackIntoMummy__Q26Bosses10CMummyBallFv(void* self);
 
 void fn_801B09F0(void* self)
 {
@@ -31,7 +31,7 @@ void fn_801B09F0(void* self)
         state = *(int*)owner;
     }
     if (state != 19) {
-        fn_801AEF60(self);
+        TransformBackIntoMummy__Q26Bosses10CMummyBallFv(self);
         return;
     }
 

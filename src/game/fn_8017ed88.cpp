@@ -134,9 +134,9 @@ extern const char lbl_8027A75C[]; // "Inhib. Break : %6.3f"
 extern const char lbl_8027A774[]; // "Inhib. Scale : %d"
 extern const char lbl_80273BF4[]; // history path
 
-int fn_8019826C(CPlayerObject*);
+int TestForJoystickDirectionSnap__13CPlayerObjectCFv(CPlayerObject*);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, void* meter, int value, int, int, int, int);
-void fn_8017A820(CPlayerObject*, int);
+void Fall__13CPlayerObjectFi(CPlayerObject*, int);
 CHistoryItem* FindHistoryItem__10CHistoriesCFPCcUs(CHistories*, const char*, unsigned short);
 int HistoryItemValue__5CGameFUi(CGame*, CHistoryItem*);
 void CDebugI_PrintToScreen_802269B0(void*, const char*, float, float, ...);
@@ -152,7 +152,7 @@ extern "C" void ManageInhibitedState__13CPlayerObjectFf(CPlayerObject* self, flo
                 erase__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorGQ35x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor8iterator(&self->m_inhibitors, it);
             }
         }
-        if (!self->m_controlLocked && fn_8019826C(self)) {
+        if (!self->m_controlLocked && TestForJoystickDirectionSnap__13CPlayerObjectCFv(self)) {
             self->m_break += self->m_breakPerMash;
             self->ResetDecay();
         } else {
@@ -176,7 +176,7 @@ extern "C" void ManageInhibitedState__13CPlayerObjectFf(CPlayerObject* self, flo
                 if (self->m_carried) {
                     self->SetState(162);
                 } else {
-                    fn_8017A820(self, 1);
+                    Fall__13CPlayerObjectFi(self, 1);
                 }
             }
         }

@@ -24,7 +24,7 @@ float TurningSpeed__9CCreatureCFv(Creature* self) {
     return value;
 }
 
-float fn_801CE118(Creature* self) {
+float PitchingSpeed__9CCreatureCFv(Creature* self) {
     Animation* animation = self->animation;
     float value;
     if (animation) {
@@ -37,7 +37,7 @@ float fn_801CE118(Creature* self) {
     return value;
 }
 
-float fn_801CE144(Creature* self) {
+float MovingSpeed__9CCreatureCFv(Creature* self) {
     Animation* animation = self->animation;
     float value;
     if (animation) {
@@ -139,12 +139,12 @@ void HandleEntryIntoRegion__9CCreatureFR7CRegion(Creature* self, ActorBase* wate
 
 extern int lbl_802A7A00;
 void BounceThisAndPlayer__9CCreatureFR6CActor(Creature*, Creature*);
-void fn_801CE4FC(Creature*, Creature*, int);
+void ApplyTouchDamageToPlayer__9CCreatureFR6CActori(Creature*, Creature*, int);
 
 void BounceAndDamage__9CCreatureFR6CActor(Creature* self, Creature* other) {
     if (other->InvulnerableTime() == 0.0f && !lbl_802A7A00) {
         BounceThisAndPlayer__9CCreatureFR6CActor(self, other);
-        fn_801CE4FC(self, other, 0);
+        ApplyTouchDamageToPlayer__9CCreatureFR6CActori(self, other, 0);
     }
 }
 
@@ -156,7 +156,7 @@ struct DamageInfo {
 };
 DamageInfo* __11CDamageInfofi(DamageInfo*, float, int);
 
-void fn_801CE4FC(Creature* self, Creature* other, int kind) {
+void ApplyTouchDamageToPlayer__9CCreatureFR6CActori(Creature* self, Creature* other, int kind) {
     if (self->contactDamage > 0.0f) {
         DamageInfo info;
         __11CDamageInfofi(&info, self->contactDamage, kind);
@@ -217,12 +217,12 @@ int IgnoreDeath__9CCreatureCFQ213CPlayerAttack16PlayerAttackType(Creature* self,
     return immune;
 }
 
-void fn_801C9EF0(Creature*, int, ActorBase*);
+void HandleObstacle__9CCreatureFR6CActorRC10CCollision(Creature*, int, ActorBase*);
 void HandleFailedStep__6CActorFiRC10CCollisionR7vector3(Creature*, int, ActorBase*, int);
 
 void CCreature_HandleFailedStep(Creature* self, int step, ActorBase* actor, int flags) {
     if (self->reportsFailedSteps)
-        fn_801C9EF0(self, actor->kinds, actor);
+        HandleObstacle__9CCreatureFR6CActorRC10CCollision(self, actor->kinds, actor);
     HandleFailedStep__6CActorFiRC10CCollisionR7vector3(self, step, actor, flags);
 }
 
@@ -235,17 +235,17 @@ bool IsAbleToLeaveStunModeToEnter__9CCreatureCFi(Creature* self, int mode) {
     return result;
 }
 
-void fn_801CF960(Creature*);
+void ResetTargets__10CGeneralAiFv(Creature*);
 
 void EnterIdleMode__9CCreatureFv(Creature* self) {
     self->StartCountdown(self->waitTime.Pick());
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     self->word824 = 0;
     self->word828 = 0;
 }
 
 ActorBase* __cl__Ct8safe_ptr1Z6CActor(const ActorPtr*);
-int fn_801C80E4(Creature*, ActorBase*);
+int IgnoreThisTarget__9CCreatureCFRC6CActor(Creature*, ActorBase*);
 
 inline ActorBase* targetActor(const ActorTarget& target) {
     return target.kind == 1 ? __cl__Ct8safe_ptr1Z6CActor(&target.actor) : 0;
@@ -253,7 +253,7 @@ inline ActorBase* targetActor(const ActorTarget& target) {
 
 void AdvanceIdleMode__9CCreatureFf(Creature* self) {
     ActorBase* actor = targetActor(self->target1312);
-    if (actor && !fn_801C80E4(self, actor)) {
+    if (actor && !IgnoreThisTarget__9CCreatureCFRC6CActor(self, actor)) {
         self->V102();
     } else if (self->countdown.expired || (self->waitTime.IsUnlimited() && self->animationDone)) {
         self->V101();
@@ -262,7 +262,7 @@ void AdvanceIdleMode__9CCreatureFf(Creature* self) {
 
 void ExitIdleMode__9CCreatureFv(Creature*) {}
 
-void fn_801CE8F0(Creature* self) {
+void AdvanceAlertMode__9CCreatureFf(Creature* self) {
     if (self->countdown.expired || (self->searchTime.IsUnlimited() && self->animationDone))
         self->V103();
 }
@@ -272,7 +272,7 @@ void ExitPatrolMode__9CCreatureFv(Creature*) {}
 
 void AdvanceApproachMode__9CCreatureFf(Creature* self) {
     ActorBase* actor = targetActor(self->target1312);
-    if (!actor || fn_801C80E4(self, actor)) {
+    if (!actor || IgnoreThisTarget__9CCreatureCFRC6CActor(self, actor)) {
         self->V111();
     } else {
         self->bodyScale = 1.0f;
@@ -294,7 +294,7 @@ extern const float lbl_80284334, lbl_80284338;
 const float lbl_80284334 = 1.0f;
 const float lbl_80284338 = 0.0f;
 
-void fn_801CB6F0(Creature*);
+void CommonStunSetup__9CCreatureFv(Creature*);
 float fn_800D5650(Creature*, Creature*);
 
 inline void facePlayer(Creature* self) {
@@ -303,7 +303,7 @@ inline void facePlayer(Creature* self) {
 }
 
 void EnterStunnedMode__9CCreatureFv(Creature* self) {
-    fn_801CB6F0(self);
+    CommonStunSetup__9CCreatureFv(self);
     facePlayer(self);
     self->stunCount++;
 }
@@ -331,7 +331,7 @@ inline void resumeChase(Creature* self) {
 void fn_801CEBB8(Creature* self) { resumeChase(self); }
 
 void EnterStunFarMode__9CCreatureFv(Creature* self) {
-    fn_801CB6F0(self);
+    CommonStunSetup__9CCreatureFv(self);
     self->savedFriction = self->physics->friction;
     self->physics->friction = 1.5f;
     self->value1136 = -1.0f;
@@ -369,7 +369,7 @@ void setAnimationMultiplier(ActorBase*, int, float);
 
 void EnterStunFuryMode__9CCreatureFv(Creature* self) {
     const float fast = 2.0f;
-    fn_801CB6F0(self);
+    CommonStunSetup__9CCreatureFv(self);
     PlayAnyModeAnimationFrom__6CActorFi(self, 8);
     self->savedAnimationSpeed = AnimationMultiplier__6CActorCFv(self);
     setAnimationMultiplier(self, 1, fast);
@@ -390,7 +390,7 @@ void EnterRecoverMode__9CCreatureFv(Creature* self) {
     self->bodyScale = 1.0f;
 }
 
-void fn_801CEFEC(Creature* self) {
+void AdvanceRecoverMode__9CCreatureFf(Creature* self) {
     self->bodyScale = 1.0f;
     if (self->countdown.expired || (self->recoverTime.IsUnlimited() && self->animationDone))
         self->V110();
@@ -434,10 +434,10 @@ void CCreature_EnterReturnMode(Creature* self) {
     self->word828 = 0;
 }
 
-void ExitReturnMode__9CCreatureFv(Creature* self) { fn_801CF960(self); }
+void ExitReturnMode__9CCreatureFv(Creature* self) { ResetTargets__10CGeneralAiFv(self); }
 
 void EnterDieMode__9CCreatureFv(Creature* self) {
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     self->word824 = 0;
     self->word828 = 0;
     self->speedScale = 0.0f;
@@ -446,7 +446,7 @@ void EnterDieMode__9CCreatureFv(Creature* self) {
 }
 
 void AdvanceDieMode__9CCreatureFf(Creature* self) {
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     if (self->animationDone)
         self->V55();
 }
@@ -482,14 +482,14 @@ inline void setOverlay(Creature* self, Overlay* overlay) {
     self->overlay = overlay;
 }
 
-void fn_801CF4A0(Creature* self) { setOverlay(self, 0); }
+void StopAnimationOverlay__9CCreatureFv(Creature* self) { setOverlay(self, 0); }
 
 void CCreature_SetAnimationOverlayPlayListBegin(Creature* self, int* list) {
     self->overlayListBegin = list;
     self->overlayList = list;
 }
 
-void fn_801CF4F0(Creature* self, int* list) {
+void SetAnimationOverlayPlayListNext__9CCreatureFPCQ226CCreatureAnimationOverlays13CPlayListItem(Creature* self, int* list) {
     if (!list)
         self->overlayList = self->overlayListBegin;
     else
@@ -528,7 +528,7 @@ void HandleRootTranslate__9CCreatureFRC7vector3(Creature* self, const Vec3& push
     HandleRootTranslate__6CActorFRC7vector3(self, &scaled);
 }
 
-void fn_801CF660(Creature* self, float time) {
+void RampUpMovementMultiplier__9CCreatureFf(Creature* self, float time) {
     if (time <= 0.0f) {
         self->pushScale = 1.0f;
         self->pushRate = 0.0f;
@@ -542,9 +542,9 @@ void fn_801CF6F0(Creature* self, const Creature* other) { self->range = other->r
 
 extern unsigned char lbl_802A7D18;
 
-int fn_801CF750() { return lbl_802A7D18++ & 31; }
+int MakeNextInfrequentUpdateMask__9CCreatureFv() { return lbl_802A7D18++ & 31; }
 
-int fn_801CF768(const Creature* self) { return self->reincarnationsLeft; }
+int NumberOfReincarnationsLeft__9CCreatureCFv(const Creature* self) { return self->reincarnationsLeft; }
 void CCreature_SetNumberOfReincarnationsLeft(Creature* self, int count) { self->reincarnationsLeft = count; }
 int Next__6CActorCFv(const Creature* self) { return self->originatingActorId; }
 void CCreature_SetOriginatingActorId(Creature* self, int id) { self->originatingActorId = id; }
@@ -602,7 +602,7 @@ void SetTargets__10CGeneralAiFRC7vector3(Creature* self, const Vec3* point) {
     fn_801D3550(&self->target, point);
 }
 
-void fn_801CF914(Creature* self, ActorBase* actor) {
+void SetTargets__10CGeneralAiFP6CActor(Creature* self, ActorBase* actor) {
     fn_801D3518(&self->target1312, actor);
     fn_801D3518(&self->target1368, actor);
     fn_801D3518(&self->target, actor);

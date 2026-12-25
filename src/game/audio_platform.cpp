@@ -127,7 +127,7 @@ int fn_8014E0F4(AudioInstance*);  // the first auxiliary channel
 void fn_8014E174(AudioInstance*);
 
 int fn_801486CC(void*);
-int fn_80149028(AudioInstance*, int);
+int PlatformPlaySound__FP13AudioInstancei(AudioInstance*, int);
 void PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(AudioInstance*, AAA_PARM_NAME, float, bool);
 int PlatformPumpStreamingSound__FP13AudioInstance(AudioInstance*);
 
@@ -766,7 +766,7 @@ static inline void SelectCopy(AudioInstance* instance, int* copy) {
 }
 
 // 0x80149028 (2144 bytes): starts the voices of one copy of a sound. PLAY_ANY_COPY uses the best copy.
-int fn_80149028(AudioInstance* instance, int copy) {
+int PlatformPlaySound__FP13AudioInstancei(AudioInstance* instance, int copy) {
     int index = copy;
     int i;
     if (!instance->voices) return AUDIO_FAILED;
@@ -1118,7 +1118,7 @@ int PlatformIsSamplePlaying__FP13AudioInstance(AudioInstance* instance) {
                         voice->state = VOICE_FREE;
                     } else {
                         for (j = 0; j < count; j++) voice[j].state = VOICE_FREE;
-                        fn_80149028(instance, i);
+                        PlatformPlaySound__FP13AudioInstancei(instance, i);
                         result = 1;
                     }
                     fn_80032A3C(enabled);
@@ -1153,7 +1153,7 @@ int PlatformIsSamplePlaying__FP13AudioInstance(AudioInstance* instance) {
                 voice->state = VOICE_FADED;
             } else if (voice->state == VOICE_FADED) {
                 voice->state = VOICE_FREE;
-                fn_80149028(instance, i);
+                PlatformPlaySound__FP13AudioInstancei(instance, i);
             }
         }
     }
@@ -1191,7 +1191,7 @@ int fn_8014A50C(AudioInstance* instance) {
 static inline void SetStream(AudioInstance* instance, StreamInterface* stream) { instance->stream = stream; }
 
 // 0x8014A6A0 (1416 bytes): makes a stream and its buffers from the header of its file
-int fn_8014A6A0(AudioInstance* instance, const void* data, int) {
+int PlatformGetStreamHeader__FP13AudioInstancePvi(AudioInstance* instance, const void* data, int) {
     const StreamHeader* file = static_cast<const StreamHeader*>(data);
     int count = instance->object->header.NumberOfChannels();
     AudioInstance* proxy = instance->GetProxyInstance();
@@ -1305,7 +1305,7 @@ inline int fn_8014D714(void*, AAAIOP_ReadReply* reply, int) {
 }
 
 // 0x8014D750
-inline void fn_8014D750() {}
+inline void PlatformGetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEPf() {}
 
 // 0x8014D754
 inline void fn_8014D754(AudioInstance* instance) { PlatformIsSamplePlaying__FP13AudioInstance(instance); }
@@ -1500,7 +1500,7 @@ void PlatformEndStream__FP13AudioInstance(AudioInstance* instance) {
 }
 
 // 0x8014B1B0 (324 bytes): stops the voices of a sound, but keeps their positions
-int fn_8014B1B0(AudioInstance* instance) {
+int PlatformPauseSound__FP13AudioInstance(AudioInstance* instance) {
     int copies = instance->NumberOfCopies();
     ItemHeader* header = &instance->object->header;
     int count = header->NumberOfChannels();
@@ -1696,7 +1696,7 @@ void PlatformReleaseSoundMemory__FP10ItemObject(ItemObject* object) {
 }
 
 // 0x8014BAC0: PlatformGetSoundMemHeader: moves the data of a sample to sound memory
-int fn_8014BAC0(ItemObject* object) {
+int PlatformGetSoundMemHeader__FP10ItemObjectPvi(ItemObject* object) {
     int result = 0;
     ItemHeader* info = object->Info();
     if (info->type == ITEM_SAMPLE) {
@@ -2100,7 +2100,7 @@ inline int PlatformGetStreamStatus__FP13AudioInstance(AudioInstance* instance) {
 }
 
 // 0x8014DA88: PlatformSetStreamStatus
-inline void fn_8014DA88(AudioInstance* instance, int status) {
+inline void PlatformSetStreamStatus__FP13AudioInstance18INSTANCELOADSTATUS(AudioInstance* instance, int status) {
     if (instance->object->header.type == ITEM_STREAM) instance->stream->status = status;
 }
 
@@ -2154,7 +2154,7 @@ inline void Cheap3DCalcMicMatrix() {
 }
 
 // 0x8014DC8C: MyExtractPath: the part of a file name before the last separator
-inline void fn_8014DC8C(const char* name, char* path) {
+inline void MyExtractPath__FPCUcPUc(const char* name, char* path) {
     int length = 0;
     int end = 0;
     for (const unsigned char* text = reinterpret_cast<const unsigned char*>(name); *text; ++text) {
@@ -2340,7 +2340,7 @@ int fn_8014CD38(AudioInstance* instance) {
 }
 
 // 0x8014CDFC: PlatformReadFile: the contents of a file, or null
-char* fn_8014CDFC(const char* name) {
+char* PlatformReadFile__FPCc(const char* name) {
     char* data = 0;
     void* file = OpenForReading(name);
     if (file) {

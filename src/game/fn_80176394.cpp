@@ -151,13 +151,13 @@ struct CPlayerObject : CActor {
 };
 
 extern "C" {
-int fn_80196A84(CPlayerObject*);
+int IsOnWaterSurface__13CPlayerObjectCFv(CPlayerObject*);
 void SetRotations__6CActorFRC7radian3(CActor*, const vector3&);
-void fn_8019945C(CPlayerObject*, float, const vector3&, int);
+void SetVelocityOverride__13CPlayerObjectFRC7vector3fi(CPlayerObject*, float, const vector3&, int);
 }
 
 extern "C" void HandleFlinch__13CPlayerObjectFRC7vector3(CPlayerObject* self, const vector3& source) {
-    if (self->IsKnockedBack() || fn_80196A84(self)) {
+    if (self->IsKnockedBack() || IsOnWaterSurface__13CPlayerObjectCFv(self)) {
         return;
     }
     vector3 direction = self->Position();
@@ -178,7 +178,7 @@ extern "C" void HandleFlinch__13CPlayerObjectFRC7vector3(CPlayerObject* self, co
         SetRotations__6CActorFRC7radian3(self, rotations);
         mode = 106;
     }
-    fn_8019945C(self, self->m_knockTime, push, 1);
+    SetVelocityOverride__13CPlayerObjectFRC7vector3fi(self, self->m_knockTime, push, 1);
     self->m_hitCount = 0;
     self->m_hitTimer = 0.5f;
     self->SetState(mode);

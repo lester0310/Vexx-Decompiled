@@ -19,7 +19,7 @@ void Update__13CBaseGooBeastFf(Creature* self, float time) {
     if (lbl_802A7D04) {
         Update__6CActorFf(self, time);
     } else {
-        fn_801C7148(self, time);
+        MoveTowardsTarget__9CCreatureFf(self, time);
         self->V122(time);
         Update__9CCreatureFf(self, time);
     }

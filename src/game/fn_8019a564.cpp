@@ -1,14 +1,14 @@
 // Vexx (GJXP51) - Span Area 1: fn_8019a564
 // Address: 0x8019A564 - 0x8019A6A0 (size 0x13C)
-// Symbol: fn_8019A564 (fn_8019A564)
+// Symbol: Update__11CBaseVexxAIFf (Update__11CBaseVexxAIFf)
 
 extern "C" {
 void Update__6CActorFf(void* self, float dt);
 int AttemptToHandleButtonPress__13CPlayerObjectFi(void* a, void* b);
-void fn_8019B8A0(void* self, void* arg);
+void SetState__13CStateMachineFPQ213CStateMachine6CState(void* self, void* arg);
 void fn_80251C3C(void* list);
 
-void fn_8019A564(void* self, float dt) {
+void Update__11CBaseVexxAIFf(void* self, float dt) {
     char* p = static_cast<char*>(self);
 
     Update__6CActorFf(self, dt);
@@ -26,7 +26,7 @@ void fn_8019A564(void* self, float dt) {
             Fn1 fn1 = *(Fn1*)(vt2 + 0x1C);
             void* r = fn1(obj + adj2, dt, self);
             if (r != 0) {
-                fn_8019B8A0(self, r);
+                SetState__13CStateMachineFPQ213CStateMachine6CState(self, r);
             }
         }
     }

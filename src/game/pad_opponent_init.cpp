@@ -17,7 +17,7 @@ void fn_801F01FC(int construct, int priority) {
 
 // 0x801F0238 (40 bytes)
 void fn_801F0238(PadOpponent* self) {
-    fn_8019B8A0(self, *self->wait);
+    SetState__13CStateMachineFPQ213CStateMachine6CState(self, *self->wait);
 }
 
 // 0x801F0260 (128 bytes)

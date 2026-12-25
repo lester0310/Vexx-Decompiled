@@ -9,9 +9,9 @@ void* Player__11CJinxedGameCFv(void* self);
 void NarrateLink__5CGameFP6CActorPCce(void* self, CActor* actor,
                                       const char* text, ...);
 void BattleCamOn__13CPlayerObject(void* self);
-void fn_80196A38(void*);
+void BattleCamOff__13CPlayerObjectFv(void*);
 void fn_80198170(void*);
-void fn_80198198(void*);
+void TwitchIdleAnimsOff__13CPlayerObjectFv(void*);
 }
 
 class CVexxFeaturesLinkEvent {
@@ -28,12 +28,12 @@ void CVexxFeaturesLinkEvent::Apply(CActor* a, CActor* b, CActor* target) const {
         if (flags & 1) {
             BattleCamOn__13CPlayerObject(player);
         } else if (flags & 2) {
-            fn_80196A38(player);
+            BattleCamOff__13CPlayerObjectFv(player);
         }
         if (flags & 4) {
             fn_80198170(player);
         } else if (flags & 8) {
-            fn_80198198(player);
+            TwitchIdleAnimsOff__13CPlayerObjectFv(player);
         }
     }
 }

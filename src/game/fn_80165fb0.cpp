@@ -8,7 +8,7 @@ extern const float lbl_80276FC0;
 extern const Vec3 lbl_8031D0CC;
 
 float x_1oversqrt__Ff(float x);
-void fn_8019945C(void* actor, const Vec3* impulse, int flag, float arg);
+void SetVelocityOverride__13CPlayerObjectFRC7vector3fi(void* actor, const Vec3* impulse, int flag, float arg);
 
 static inline bool SafeNormalizeXZ(Vec3& v) {
     float sq = v.x * v.x + v.z * v.z;
@@ -43,6 +43,6 @@ void BouncePlayerBack__13CPlayerAttackCFR13CPlayerObjectRC7vector3(const char* s
     impulse.x *= mag;
     impulse.y *= mag;
     impulse.z *= mag;
-    fn_8019945C(actor, &impulse, 1, *(const float*)(self + 0x1C));
+    SetVelocityOverride__13CPlayerObjectFRC7vector3fi(actor, &impulse, 1, *(const float*)(self + 0x1C));
 }
 }

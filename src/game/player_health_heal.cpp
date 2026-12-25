@@ -9,11 +9,11 @@ extern const float lbl_802A7AD8;
 int CheckForDropFromWall__13CPlayerObjectFv(void*);
 int DoClimbingLeap__12CPlayerClimbFv(void*);
 void SetClimbingMode__12CPlayerClimbFv(void*);
-void fn_801744CC(Vec3*, void*);
-int fn_801746A0(void*, const Vec3*, float);
+void GetPositionBetweenClimbers__13CPlayerObjectFv(Vec3*, void*);
+int MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectF7vector3f(void*, const Vec3*, float);
 void OrientPlayerOnCliff(void*);
 
-void fn_80187820(char* self) {
+void ClimbIdleAdvance__13CPlayerObjectFR6CActorf(char* self) {
     if (CheckForDropFromWall__13CPlayerObjectFv(self)) return;
 
     Vec3 input;
@@ -72,12 +72,12 @@ void fn_80187820(char* self) {
 
     SetClimbingMode__12CPlayerClimbFv(part);
     Vec3 position;
-    fn_801744CC(&position, self);
+    GetPositionBetweenClimbers__13CPlayerObjectFv(&position, self);
     Vec3 copy;
     ((int*)&copy)[0] = ((int*)&position)[0];
     ((int*)&copy)[1] = ((int*)&position)[1];
     ((int*)&copy)[2] = ((int*)&position)[2];
-    fn_801746A0(self, &copy, lbl_802A7AD8);
+    MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectF7vector3f(self, &copy, lbl_802A7AD8);
     OrientPlayerOnCliff(self);
 }
 }

@@ -615,7 +615,7 @@ extern int mip_find_color(const void*, const void*, const void*, int) __asm__("f
 extern MipColor mip_clut_color(int) __asm__("fn_80132900");
 extern void mip_read_pixel(MipPixel*, int, int, int, ...) __asm__("fn_80132AD8");
 extern void mip_put_pixel(int, int, const void*, int) __asm__("fn_80132CCC");
-extern void build_mips(PixelBitmap*, int, int, int, unsigned int*) __asm__("fn_80133140");
+extern void build_mips(PixelBitmap*, int, int, int, unsigned int*) __asm__("BuildMips__8x_bitmapFiiiPUi");
 extern unsigned int lbl_802A6610[];
 extern int lbl_8030AC60, lbl_8030AC58;
 }
@@ -718,10 +718,10 @@ static inline void PutColorIndex(int x, int y, int index, int mip) {
 }
 
 extern "C" {
-// 0x80133140 (3448 bytes): fn_80133140 — x_bitmap::BuildMips: allocate a level table plus
+// 0x80133140 (3448 bytes): BuildMips__8x_bitmapFiiiPUi — x_bitmap::BuildMips: allocate a level table plus
 // levels 1..mips, resample each from the RGBA copy, optionally tint it, and write
 // it back in the bitmap format (palette search when the format has a CLUT).
-void fn_80133140(void* selfPtr, int mips, int align32, int tint, unsigned int* tints) {
+void BuildMips__8x_bitmapFiiiPUi(void* selfPtr, int mips, int align32, int tint, unsigned int* tints) {
     PixelBitmap* self = (PixelBitmap*)selfPtr;
     int w[16];
     int h[16];
@@ -976,7 +976,7 @@ void safe_x_bitmap_setup_bitmap(void* selfPtr, int fmt, int w, int h, int pw, in
         mipCount = 0;
     }
     if (mipCount != 0) {
-        fn_80133140(selfPtr, mipCount, 0, 0, 0);
+        BuildMips__8x_bitmapFiiiPUi(selfPtr, mipCount, 0, 0, 0);
     }
 }
 
@@ -1187,9 +1187,9 @@ void Reset__8x_bitmapFv(void* self) {
     reset_bitmap_header(self);
 }
 
-// 0x801345E0 (172 bytes): fn_801345E0 — x_bitmap::Kill: free owned pixel/clut
+// 0x801345E0 (172 bytes): KillBitmap__8x_bitmapFv — x_bitmap::Kill: free owned pixel/clut
 // buffers via __dt__8CPosTypeFv and reset all header fields.
-void fn_801345E0(void* self) {
+void KillBitmap__8x_bitmapFv(void* self) {
     char* s = (char*)self;
     if ((*(unsigned short*)(s + 26) & 1) && *(void**)(s + 4) != 0) {
         __dt__8CPosTypeFv(*(void**)(s + 4));

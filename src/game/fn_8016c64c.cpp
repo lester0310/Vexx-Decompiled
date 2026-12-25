@@ -8,11 +8,11 @@ extern const float lbl_8027A0DC;
 extern const float lbl_8027A0E0;
 
 float ReduceVelocity__13CPlayerObjectFf(void* self);
-float fn_8016B604(void* self);
-float fn_8017F8D8(void* self);
+float CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(void* self);
+float CurrentRateOfDeceleration__13CPlayerObjectCFv(void* self);
 void AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(void* self, float dt, float speed);
 void AddPhysics__6CActorFv(void* actor);
-void fn_8017A820(void* self, int arg);
+void Fall__13CPlayerObjectFi(void* self, int arg);
 void ForwardInWorld__6CActorCFv(Vec3*, const void* self);
 Vec3 BackwardInWorld__6CActorCFv(const void* self);
 void SetPosition__6CActorFRC7vector3(void* self, const Vec3& pos);
@@ -26,8 +26,8 @@ typedef void (*VFn)(void*, int);
 
 void fn_8016C64C(char* self, float dt) {
     float motion = ReduceVelocity__13CPlayerObjectFf(self);
-    *(float*)(self + 2120) = fn_8016B604(self);
-    *(float*)(self + 2120) *= fn_8017F8D8(self);
+    *(float*)(self + 2120) = CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(self);
+    *(float*)(self + 2120) *= CurrentRateOfDeceleration__13CPlayerObjectCFv(self);
     AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(self, dt, motion);
 
     char* target = *(char**)(self + 2752);
@@ -48,7 +48,7 @@ void fn_8016C64C(char* self, float dt) {
     *(float*)(*(char**)(target3 + 276) + 32) = ty;
 
     if (*(int*)(self + 2124) == 0) {
-        fn_8017A820(self, 1);
+        Fall__13CPlayerObjectFi(self, 1);
         return;
     }
 

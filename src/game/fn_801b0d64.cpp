@@ -25,7 +25,7 @@ struct Timer {
     float elapsed;
 };
 
-extern "C" void fn_801B0D64(char* self) {
+extern "C" void InitializeData__Q26Bosses5CSumoFv(char* self) {
 
     // Three address-taken arguments and two words of frame padding.
     float storage[5];

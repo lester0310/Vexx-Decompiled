@@ -73,7 +73,7 @@ FlinkTable* Make__10CYabuGuardFPCcPCcPCc(int type, int name, int file) {
 
 // 0x801E393C (52 bytes)
 void Setup__10CYabuGuardFv(Creature* self) {
-    fn_801C3A0C(self);
+    Setup__9CCreatureFv(self);
     self->byte109 = 0;
 }
 
@@ -82,7 +82,7 @@ int ParseProperty__10CYabuGuardFR15CTextFileParser(Creature* self, TextFileParse
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80286738) != 0)
         parsed = 1;
-    else if (fn_801CDF4C(self, parser) != 0)
+    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;
     return parsed;
 }
@@ -218,7 +218,7 @@ void AdvanceEvadeMode__10CYabuGuardFf(Creature* self) {
 // 0x801E3F34 (164 bytes)
 void AdvanceFlankMode__10CYabuGuardFf(Creature* self) {
     if (self->animationDone) {
-        if (!fn_801C80E4(self, Player(self)))
+        if (!IgnoreThisTarget__9CCreatureCFRC6CActor(self, Player(self)))
             self->V103();
         else
             self->V111();
@@ -237,7 +237,7 @@ void EnterRecoverMode__10CYabuGuardFv(Creature* self) {
 // 0x801E4010 (72 bytes)
 void AdvanceRecoverMode__10CYabuGuardFf(Creature* self) {
     ActorTarget* target = &self->target1368;
-    fn_801CEFEC(self);
+    AdvanceRecoverMode__9CCreatureFf(self);
     fn_801D3518(target, Player(self));
 }
 

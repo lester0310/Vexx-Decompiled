@@ -23,7 +23,7 @@ int ParseProperty__13CMiniGooBeastFR15CTextFileParser(Creature* self, TextFilePa
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80284C60))
         parsed = 1;
-    else if (fn_801CDF4C(self, parser))
+    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser))
         parsed = 1;
     return parsed;
 }

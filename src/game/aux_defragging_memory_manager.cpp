@@ -222,7 +222,7 @@ void fn_8012CF3C(void* self) {
     x_printf__FPCce("------HEAP DUMP END------\n");
 }
 
-// 0x8012D0B0 (500 bytes): fn_8012D0B0 — identical to fn_8012C6D0.
+// 0x8012D0B0 (500 bytes): fn_8012D0B0 — identical to MakeBlockFree__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator.
 DefragListIter fn_8012D0B0(DefragManager* self, DefragListIter cur) {
     defrag_check(*cur);
     if (cur != defrag_begin(self->list)) {
@@ -351,7 +351,7 @@ int fn_8012D698(void* first, void* second) {
     return *(int*)((char*)second + 4);
 }
 
-// 0x8012D6A0 (180 bytes): fn_8012D6A0 — identical to fn_8012CA90.
+// 0x8012D6A0 (180 bytes): fn_8012D6A0 — identical to ConvertToIterator__24CDefraggingMemoryManagerFUi.
 void* fn_8012D6A0(void* out, void* self, void* key) {
     void* it;
     void* end;

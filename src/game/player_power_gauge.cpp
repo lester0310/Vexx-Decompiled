@@ -8,10 +8,10 @@ extern const float lbl_802A7A28;
 extern Vec3 lbl_8031E410;
 
 void fn_800D1EE8(void *self, unsigned int flags);
-void fn_80188774(void *object);
+void LedgeShimmyExit__13CPlayerObjectFR6CActor(void *object);
 }
 
-extern "C" void fn_80188774(void *object) {
+extern "C" void LedgeShimmyExit__13CPlayerObjectFR6CActor(void *object) {
     char *self = (char *)object;
 
     *(int *)(self + 0xA68) = 0;

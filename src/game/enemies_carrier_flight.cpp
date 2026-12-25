@@ -23,7 +23,7 @@ void EnterAttackMode__6CFlinkFv(Carrier* self) {
     point.y += distance(self->offset.y) + 3.0f;
     fn_801D3550(&self->target, point);
     fn_801D3550(&self->target1368, point);
-    fn_80195D9C(Player(self), self, 1);
+    BeginDangling__13CPlayerObjectFP6CActori(Player(self), self, 1);
     RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(Player(self), 0x40000);
     self->liftTime = -1.0f;
     self->speed = self->animation->turn;

@@ -19,7 +19,7 @@ void* __nw__19CGameClassAllocatorUi(unsigned);
 void __ct__14CAnimLinkTokenFv(AnimTimer*);
 void __dt__14CAnimLinkTokenFv(AnimTimer*, int);
 void Init__14CAnimLinkTokenFv(AnimTimer*);
-void fn_80130548(AnimTimer*);
+void CancelLink__14CAnimLinkTokenFv(AnimTimer*);
 void AddLink__9CAnimLinkFP14CAnimLinkTokenUi(AnimTimer*, AnimLinkToken*, int);
 float x_sqrt__Ff(float);
 }
@@ -147,7 +147,7 @@ void fn_800FA144(AnimTimer* self) {
     self->field34 = 0.0f;
     self->field38 = 0.0f;
     self->field3C = 0.0f;
-    fn_80130548(self);
+    CancelLink__14CAnimLinkTokenFv(self);
 }
 
 // 0x800FA194 CAnimTimer::AddLink

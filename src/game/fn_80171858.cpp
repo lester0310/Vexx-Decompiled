@@ -12,7 +12,7 @@ void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void *self);
 void BuildAngles__15CSchizoRotationFRC10quaternion(struct Vec3 *out, const void *quat);
 float x_ModAngle2__Ff(float rad);
 void SetRotations__6CActorFRC7radian3(void *self, const struct Vec3 *rot);
-float fn_8016B604(void *self);
+float CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(void *self);
 void AddPhysics__6CActorFv(void *self);
 void WorldDirection__6CActorCFRC7vector3(struct Vec3 *out, const void *self, const struct Vec3 *in);
 inline static void ApplyPendingTurn(char *self, float maxTurn)
@@ -66,7 +66,7 @@ void fn_80171858(char *self)
   dir.z = -(*((float *) (self + 0x410)));
   dir.x = lbl_8027A304;
   dir.y = *((float *) (self + 0x40C));
-  dir.z *= fn_8016B604(self);
+  dir.z *= CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(self);
   if ((*((void **) (self + 0x114))) == 0)
   {
     AddPhysics__6CActorFv(self);

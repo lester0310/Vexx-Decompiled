@@ -6,7 +6,7 @@ extern const float lbl_802A7AD8[];
 
 void* Mesh__6CActorFv(void* self);
 int CheckForDropFromWall__13CPlayerObjectFv(void* self);
-void fn_801744CC(float* position, void* self);
+void GetPositionBetweenClimbers__13CPlayerObjectFv(float* position, void* self);
 void DoClimbingLeap__12CPlayerClimbFv(void* subobject);
 
 struct CliffVector
@@ -16,7 +16,7 @@ struct CliffVector
     float z;
 };
 
-int fn_801746A0(void* self, const float* position, float distance);
+int MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectF7vector3f(void* self, const float* position, float distance);
 void OrientPlayerOnCliff(void* self);
 
 #define DISPATCH_EVENT(player, event)                                     \
@@ -28,7 +28,7 @@ void OrientPlayerOnCliff(void* self);
         callback((char*)(player) + thisOffset, (event));                   \
     }
 
-void fn_80189190(void* self) {
+void ClimbLeapCatchAdvance__13CPlayerObjectFR6CActorf(void* self) {
     void* queryObject = Mesh__6CActorFv(self);
     char* queryDescriptor = *reinterpret_cast<char**>((char*)queryObject + 0x58);
     short queryOffset = *reinterpret_cast<short*>(queryDescriptor + 0x100);
@@ -44,12 +44,12 @@ void fn_80189190(void* self) {
         return;
 
     float position[3];
-    fn_801744CC(position, self);
+    GetPositionBetweenClimbers__13CPlayerObjectFv(position, self);
     float copy[3];
     reinterpret_cast<int*>(copy)[0] = reinterpret_cast<int*>(position)[0];
     reinterpret_cast<int*>(copy)[1] = reinterpret_cast<int*>(position)[1];
     reinterpret_cast<int*>(copy)[2] = reinterpret_cast<int*>(position)[2];
-    fn_801746A0(self, copy, lbl_802A7AD8[0]);
+    MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectF7vector3f(self, copy, lbl_802A7AD8[0]);
     OrientPlayerOnCliff(self);
 
     char* p = (char*)self;

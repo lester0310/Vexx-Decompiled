@@ -10,7 +10,7 @@ void fn_801D603C(Creature* self, float time) {
         if (Mode(self) != 3 && Mode(self) != 4 && Mode(self) != 5)
             self->bodyScale = 0.0f;
         if (self->ModeId() != 12) {
-            fn_801C7148(self, time);
+            MoveTowardsTarget__9CCreatureFf(self, time);
             self->V122(time);
         }
         Update__9CCreatureFf(self, time);

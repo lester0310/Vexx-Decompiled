@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801ac20c
 // Address: 0x801AC20C - 0x801AC27C (size 0x70)
-// Symbol: fn_801AC20C (fn_801AC20C)
+// Symbol: Initialize__13CJinxedCameraFv (Initialize__13CJinxedCameraFv)
 
 extern "C" {
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
@@ -8,7 +8,7 @@ void fn_802541C4(void*, const void*, int);
 extern const float lbl_80280FE0;
 extern const char lbl_80280DF0[];
 
-void fn_801AC20C(char* self) {
+void Initialize__13CJinxedCameraFv(char* self) {
     int zero = 0;
     link__t8safe_ptr1Z6CActorP6CActor(self + 0x7A4, 0);
     link__t8safe_ptr1Z6CActorP6CActor(self + 0x7B0, 0);

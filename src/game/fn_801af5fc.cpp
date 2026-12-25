@@ -12,7 +12,7 @@ extern const float lbl_80281578;
 int HasReachedMoveTarget__10CGeneralAiCFf(float);
 float SignedDistanceToBoundary__7CRegionCFRC7vector3(void*, void*);
 
-void fn_801AF5FC(char* self) {
+void AdvanceLockedOnMode__Q26Bosses10CMummyBallFf(char* self) {
     if (HasReachedMoveTarget__10CGeneralAiCFf(lbl_802831A4) != 0) {
         char* other = *(char**)(self + 1412);
         vector3* pos_self = (vector3*)(self + 72);

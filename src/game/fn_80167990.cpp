@@ -10,7 +10,7 @@ extern float lbl_802A7A2C;
 extern float lbl_802A7A38;
 
 void AddSphereParts__18CCollisionGeometryFif(void*, int, float);
-void fn_80167504(void*, void*);
+void SetPlayer__17CVexxFireBallModeFP13CPlayerObject(void*, void*);
 
 extern vector3 lbl_8031E3A8;
 extern vector3 lbl_8031E3B4;
@@ -26,7 +26,7 @@ static inline void SetRadius(void* obj, float f) {
     (*(void (**)(void*, float))(vtbl + 20))(adj, f);
 }
 
-void fn_80167990(void* self) {
+void InitializeCollisionSpheres__13CPlayerObjectFv(void* self) {
     vector3 temp;
     void* r164 = *(void**)((char*)self + 164);
     AddSphereParts__18CCollisionGeometryFif(r164, 9, 0.0f);
@@ -108,6 +108,6 @@ void fn_80167990(void* self) {
     *(char*)((char*)o8 + 48) = 0;
     *(float*)((char*)self + 14460) = 0.0f;
 
-    fn_80167504((char*)self + 3488, self);
+    SetPlayer__17CVexxFireBallModeFP13CPlayerObject((char*)self + 3488, self);
 }
 }

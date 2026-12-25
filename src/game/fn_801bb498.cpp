@@ -124,7 +124,7 @@ CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const safe_ptr*);
 void link__t8safe_ptr1Z6CActorP6CActor(safe_ptr*, CActor*);
 CActor* __cl__Ct8safe_ptr1Z6CActor(const safe_ptr*);
 void fn_801D3550(CTracker*, const vector3&);
-void fn_801C7148(CActor*, float);
+void MoveTowardsTarget__9CCreatureFf(CActor*, float);
 void Update__9CCreatureFf(CActor*, float);
 }
 
@@ -137,7 +137,7 @@ static inline float DistanceSquared(const CActor* a, const CActor* b) {
     return offset.LengthSquared();
 }
 
-extern "C" void fn_801BB498(CActor* self, float elapsed) {
+extern "C" void Update__Q36Bosses12CNormalYabu216CYabuBigFireballFf(CActor* self, float elapsed) {
     if (Owner(self) && self->m_leader.IsEmpty()) {
         link__t8safe_ptr1Z6CActorP6CActor(&self->m_leader, Owner(self));
     }
@@ -170,7 +170,7 @@ extern "C" void fn_801BB498(CActor* self, float elapsed) {
         } else {
             fn_801D3550(&self->m_tracker, self->m_goal);
         }
-        fn_801C7148(self, elapsed);
+        MoveTowardsTarget__9CCreatureFf(self, elapsed);
     }
     Update__9CCreatureFf(self, elapsed);
 }

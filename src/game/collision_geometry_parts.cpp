@@ -41,7 +41,7 @@ struct CSphereCollisionPart : CCollisionPart {
     int m_isSphere;       // 56
     vector3 m_radii;      // 60
     CSphereCollisionPart() __asm__("__ct__20CSphereCollisionPartFv");
-    void SetRadii(const vector3& radii) __asm__("fn_801233E4");
+    void SetRadii(const vector3& radii) __asm__("SetRadius__20CSphereCollisionPartFRC7vector3");
 };
 struct CCylinderCollisionPart : CCollisionPart {
     vector3 m_size;       // 56

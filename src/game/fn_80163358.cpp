@@ -1,6 +1,6 @@
-// Vexx (GJXP51) - Span Area 1: fn_80163358
+// Vexx (GJXP51) - Span Area 1: __ct__21CSpecialCaseLinkEventFv
 // Address: 0x80163358 - 0x801633B4 (size 0x5C)
-// Symbol: fn_80163358 (fn_80163358)
+// Symbol: __ct__21CSpecialCaseLinkEventFv (__ct__21CSpecialCaseLinkEventFv)
 
 
 
@@ -9,7 +9,7 @@ extern void* lbl_802B3D70;
 extern const float lbl_80276A58;
 void* __ct__10CLinkEventFv(void*);
 
-void* fn_80163358(char* self) {
+void* __ct__21CSpecialCaseLinkEventFv(char* self) {
     __ct__10CLinkEventFv(self);
     *(void**)(self + 0x28) = &lbl_802B3D70;
     *(int*)(self + 0x2c) = 0;

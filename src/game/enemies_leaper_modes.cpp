@@ -31,7 +31,7 @@ void AdvanceApproachMode__14CBoulderDasherFf(Creature* self) {
 void EnterAttackMode__14CBoulderDasherFv(Creature* self) {
     EnterAttackMode__9CCreatureFv(self);
     const Vec3& to = Player(self)->Position();
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     fn_801D3550(&self->target1368, to);
     self->speed = 4.0f;
     self->byte943 = 0;
@@ -81,7 +81,7 @@ void fn_801C2C60() {
 
 // 0x801C2C80 (32 bytes)
 void fn_801C2C80() {
-    fn_801C3184();
+    EnterHitGroundMode__14CBoulderDasherFv();
 }
 
 // 0x801C2CA0 (32 bytes)
@@ -100,7 +100,7 @@ void fn_801C2CE0() {
 
 // 0x801C2CE4 (32 bytes)
 void fn_801C2CE4(Creature* self) {
-    fn_801C3224(self);
+    AdvanceUncurlMode__14CBoulderDasherFf(self);
 }
 
 // 0x801C2D04 (4 bytes)

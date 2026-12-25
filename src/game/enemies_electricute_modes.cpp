@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801C20CC (104 bytes)
-void fn_801C20CC(ElectricuteTable* self, int flags) {
+void __dt__9CBlastBugFv(ElectricuteTable* self, int flags) {
     self->table = lbl_802C0D90;
     destroyPointer(&self->lightning, 2);
     destroyPointer(&self->partner, 2);
@@ -31,7 +31,7 @@ ElectricuteTable* Make__9CBlastBugFPCcPCcPCc(int type, int name, int file) {
 
 // 0x801C21E0 (72 bytes)
 void fn_801C21E0(Electricute* self) {
-    fn_801C3A0C(self);
+    Setup__9CCreatureFv(self);
     PlayerAngle& view = self->view;
     link__t8safe_ptr1Z6CActorP6CActor(&view.actor, self);
     view.angle = -1.0f;
@@ -44,7 +44,7 @@ void fn_801C2228(Electricute* self, int entering) {
     if (!entering) {
         removeActor(Electricutes(level), self);
         if (IsSet(self->partner))
-            fn_801C2638(self);
+            BreakFromBuddy__9CBlastBugFv(self);
     } else {
         addActor(Electricutes(level), self);
     }
@@ -53,7 +53,7 @@ void fn_801C2228(Electricute* self, int entering) {
 // 0x801C22A4 (100 bytes)
 void End__9CCreatureFv(Electricute* self) {
     if (IsSet(self->partner))
-        fn_801C2638(self);
+        BreakFromBuddy__9CBlastBugFv(self);
     removeActor(Electricutes(self->level), self);
     End__6CActorFv(self);
 }
@@ -63,7 +63,7 @@ int fn_801C2308(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80282ED4) != 0)
         parsed = 1;
-    else if (fn_801CDF4C(self, parser) != 0)
+    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;
     return parsed;
 }
@@ -102,14 +102,14 @@ void fn_801C2424(Electricute* self) {
 }
 
 // 0x801C24D4 (136 bytes)
-void fn_801C24D4(Electricute* self, int a, int kind, float* value) {
+void HandleAttackFromPlayer__9CBlastBugFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(Electricute* self, int a, int kind, float* value) {
     if (kind != 8 && AngleOf(self->view) < 1.5707964f)
         *value = 0.0f;
     fn_801CE574(self, a, kind, value);
 }
 
 // 0x801C255C (148 bytes)
-int fn_801C255C(Electricute* self) {
+int BounceAndDamagePlayerOnCollision__9CBlastBugCFv(Electricute* self) {
     int ahead = 0;
     if (ModeNumber(self) != 8 && ModeNumber(self) != 10 && AngleOf(self->view) < 1.5707964f)
         ahead = 1;
@@ -117,7 +117,7 @@ int fn_801C255C(Electricute* self) {
 }
 
 // 0x801C25F0 (72 bytes)
-int fn_801C25F0(Electricute* self) {
+int ShouldIgnoreObstacleHandling__9CBlastBugCFv(Electricute* self) {
     int charging = 0;
     if (self->ModeId() == 7 && IsSet(self->partner))
         charging = 1;
@@ -125,7 +125,7 @@ int fn_801C25F0(Electricute* self) {
 }
 
 // 0x801C2638 (140 bytes)
-void fn_801C2638(Electricute* self) {
+void BreakFromBuddy__9CBlastBugFv(Electricute* self) {
     __rf__17safe_ptrCFv(&self->lightning)->V55();
     Electricute* partner = PartnerOf(self);
     linkPointer(&partner->lightning, 0);

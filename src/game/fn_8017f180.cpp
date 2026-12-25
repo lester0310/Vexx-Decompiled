@@ -11,7 +11,7 @@ extern const double lbl_8027A7B8; // 1.0
 
 double fn_801357B8(double* outInt, double val);
 
-Vec3 fn_8017F180(const char* self, float t) {
+Vec3 GetLiftActorPositionForTime__13CPlayerObjectFf(const char* self, float t) {
     Vec3 result, a, b, d;
     float scaled = t * lbl_8027A7A8;
     struct { double value, unused; } parts;

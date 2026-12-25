@@ -1,9 +1,9 @@
 // Vexx (GJXP51) - Span Area 1: fn_8015ddc8
 // Address: 0x8015DDC8 - 0x8015DDF8 (size 0x30)
-// Symbol: fn_8015DDC8 (fn_8015DDC8)
+// Symbol: DefaultMemberData__14CLoadingScreenFv (DefaultMemberData__14CLoadingScreenFv)
 
 extern "C" {
-void fn_8015DDC8(void *object) {
+void DefaultMemberData__14CLoadingScreenFv(void *object) {
     char *bytes = (char *)object;
     int *p = (int *)(bytes + 0x2A0);
     for (int i = 8; i > 0; i--) {

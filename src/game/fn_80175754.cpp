@@ -1,6 +1,6 @@
-// Vexx (GJXP51) - Span Area 1: fn_80175754
+// Vexx (GJXP51) - Span Area 1: GrabCliff__13CPlayerObjectFP6CActorRC10CCollision
 // Address: 0x80175754 - 0x80175974 (size 0x220)
-// Symbol: fn_80175754
+// Symbol: GrabCliff__13CPlayerObjectFP6CActorRC10CCollision
 // PS2 counterpart (suggested): CPlayerObject::GrabCliff(CActor*, const CCollision&)
 //   at 0x00170FE0 (tools/ref/vexx_ps2). The GC build ignores its CActor* arg.
 
@@ -97,16 +97,16 @@ extern "C" {
 extern const float lbl_802A7A7C;   // 0.5f (.data)
 extern const vector3 lbl_8031ECF4; // zeroed vector (.bss)
 
-int fn_80188234(void*);                                // JinxCanStandHere
+int JinxCanStandHere__13CPlayerObjectFv(void*);                                // JinxCanStandHere
 void SetCollides__6CActorFi(void*, int);
 int CanIGrabAWall__12CPlayerClimbFv(void*);                                // CanIGrabAWall
 int Start__12CWallClimberFRC10CCollision(void*, const void*);                   // CWallClimber::Start
 int Move__12CWallClimberFffRC7vector3(void*, float, float, const vector3&);  // CWallClimber::Move
 void OrientPlayerOnCliff__13CPlayerObjectFv(void*);
-vector3 fn_801744CC(void* self);                       // GetPositionBetweenClimbers
+vector3 GetPositionBetweenClimbers__13CPlayerObjectFv(void* self);                       // GetPositionBetweenClimbers
 void Move__6CActorFRC7vector3P18CCollisionSubspacei(void*, const vector3&, void*, int);
 
-int fn_80175754(CPlayerObject* self, CActor* actor, CCollision* collision) {
+int GrabCliff__13CPlayerObjectFP6CActorRC10CCollision(CPlayerObject* self, CActor* actor, CCollision* collision) {
     if (self->m_grabDelay > 0.0f) {
         return 0;
     }
@@ -115,7 +115,7 @@ int fn_80175754(CPlayerObject* self, CActor* actor, CCollision* collision) {
         return 0;
     }
 
-    if (fn_80188234(self) != 0) {
+    if (JinxCanStandHere__13CPlayerObjectFv(self) != 0) {
         return 0;
     }
 
@@ -150,7 +150,7 @@ int fn_80175754(CPlayerObject* self, CActor* actor, CCollision* collision) {
 
     self->SetState(49);
 
-    vector3 climberPos = fn_801744CC(self);
+    vector3 climberPos = GetPositionBetweenClimbers__13CPlayerObjectFv(self);
     const vector3& grabPos = climberPos;
     const vector3& playerPos = self->m_position;
     vector3 delta = grabPos - playerPos;

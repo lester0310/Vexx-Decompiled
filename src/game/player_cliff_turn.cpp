@@ -9,7 +9,7 @@ extern const float lbl_802A7B0C;
 int FollowBehavior__13CJinxedCameraCFv(void*);
 
 // 0x80169F58: Determine ledge corner turning and facing direction
-float fn_80169F58(void* player)
+float CurrentMaxHorizontalVelocity__13CPlayerObjectCFv(void* player)
 {
     char* p = static_cast<char*>(player);
     int behavior = FollowBehavior__13CJinxedCameraCFv(

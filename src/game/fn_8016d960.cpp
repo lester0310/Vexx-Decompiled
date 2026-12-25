@@ -10,7 +10,7 @@ extern const float lbl_8027A164;
 extern const float lbl_8027A168;
 extern const float lbl_8027A16C;
 
-void fn_8016B124(void*, int);
+void CalculateAirborneMovement__13CPlayerObjectFfi(void*, int);
 void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void*);
 float x_1oversqrt__Ff(float);
 void fn_8017A108(void*, float);
@@ -19,7 +19,7 @@ void AddPhysics__6CActorFv(void*);
 extern vector3 m_ZeroVector__6CActor;
 void PlayAnyModeAnimationFrom__6CActorFi(void*, int);
 int AttemptCliffGrab__13CPlayerObjectFv(void*);
-void fn_8017A820(void*, int);
+void Fall__13CPlayerObjectFi(void*, int);
 void EnterWater__13CPlayerObjectFv(void*);
 
 static inline void CopyNormalizedDirection(vector3* dst, char* parent) {
@@ -74,7 +74,7 @@ void fn_8016D960(char* self, float dt) {
     float threshold;
     if ((*(int*)(self + 2668) & 1) != 0) {
         if (*(float*)(self + 2816) <= lbl_8027A158) {
-            fn_8016B124(self, 0);
+            CalculateAirborneMovement__13CPlayerObjectFfi(self, 0);
         }
     }
 
@@ -155,7 +155,7 @@ void fn_8016D960(char* self, float dt) {
                 return;
             otherMode:
                 {
-                    fn_8017A820(self, 1);
+                    Fall__13CPlayerObjectFi(self, 1);
                     void* o324_2 = *(void**)(self + 324);
                     int c2 = o324_2 ? *(int*)o324_2 : 0;
                     if (c2 == 37) {

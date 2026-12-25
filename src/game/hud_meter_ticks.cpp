@@ -9,7 +9,7 @@ int FollowBehavior__13CJinxedCameraCFv(void*);
 void FirstActorByName__10CActorTreeCFPCc(void*, void*, const char*, ...);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const void*, void*);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
-void fn_8015A23C(void*, void*);
+void SetHudProxy__8CGameHUDFP6CActor(void*, void*);
 
 static inline void* castHud(void* hud) {
     if (hud != 0) {
@@ -58,7 +58,7 @@ void TurnOn__9CHudProxyFv(void* thisPtr) {
     if (found == 0) {
         LogWarning__5CGameFPCce(game, lbl_8027512C);
     } else {
-        fn_8015A23C(found, thisPtr);
+        SetHudProxy__8CGameHUDFP6CActor(found, thisPtr);
         link__t8safe_ptr1Z6CActorP6CActor(self + 0x268, found);
     }
 }

@@ -7,7 +7,7 @@ extern Vec3 lbl_8031E410;
 extern float lbl_802A7A28;
 extern float lbl_8027CF74;
 
-void fn_80198A50(char* self) {
+void ClimbExit__13CPlayerObjectFR6CActor(char* self) {
     *(int*)(self + 0xFBC) = 0;
     *(Vec3*)(self + 0x37E0) = lbl_8031E410;
 

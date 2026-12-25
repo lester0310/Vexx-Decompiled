@@ -27,13 +27,13 @@ extern const vector3 m_ZeroVector__6CActor;
 
 void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const void*);
 void SetRotations__6CActorFRC7radian3(void*, const radian3*);
-float fn_80196C08(void*);
+float SwimForceScale__13CPlayerObjectFv(void*);
 void fn_80117474(float*, int, float, float, float);
-float fn_80196C28(void*);
+float SwimmingTurnRate__13CPlayerObjectFv(void*);
 float x_ModAngle2__Ff(float);
 void Bank__13CPlayerObjectFfff(void*, float, float, float);
 int fn_80196C74(void*);
-void fn_80178A20(void*);
+void UpdateSwimForce__13CPlayerObjectFv(void*);
 int GoFromSwimmingToStanding__13CPlayerObjectFv(void*);
 float x_sqrt__Ff(float);
 
@@ -49,7 +49,7 @@ static inline void BuildPitchAngles(radian3* rot, const void* q) {
     BuildAngles__15CSchizoRotationFRC10quaternion(rot, q);
 }
 
-void fn_8016F868(char* player, float dt) {
+void UnderwaterIdleAdvance__13CPlayerObjectFR6CActorf(char* player, float dt) {
     radian3 rot;
     radian3 rot2;
     struct {
@@ -106,7 +106,7 @@ void fn_8016F868(char* player, float dt) {
         float high = *(float*)(self + 964);
         if (isMode3) high = *(float*)(self + 1000);
         do { high -= low; } while (0);
-        high = low + high * fn_80196C08(self);
+        high = low + high * SwimForceScale__13CPlayerObjectFv(self);
         targetX = high;
 
         fn_80117474(&angleParam.val, (int)(dt / lbl_8026D6B8), currentPitch, pitch, targetX);
@@ -114,7 +114,7 @@ void fn_8016F868(char* player, float dt) {
         SetRotations__6CActorFRC7radian3(self, &rot2);
 
     }
-    float rate = fn_80196C28(self);
+    float rate = SwimmingTurnRate__13CPlayerObjectFv(self);
     float turnStep;
     if (*(float*)(self + 1444) != lbl_8027A20C) {
         *(float*)(self + 1436) = rate * lbl_8027A228 * -*(float*)(self + 1444) * dt;
@@ -178,7 +178,7 @@ void fn_8016F868(char* player, float dt) {
             return;
         }
     }
-    fn_80178A20(self);
+    UpdateSwimForce__13CPlayerObjectFv(self);
     if (*(float*)(self + 3236) != lbl_8027A20C) {
         int state = (*(int*)(self + 2220) == 3) ? 216 : 66;
         ChangeMode(self, state);

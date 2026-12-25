@@ -126,7 +126,7 @@ void __dt__9CCreatureFv(BaseCreatureTable* self, int flags) {
     self->table = lbl_802C2830;
     if (--lbl_802A7D0C == 0) {
         if (lbl_802A7D08)
-            fn_801CFA54(lbl_802A7D08, 3);
+            __dt__26CCreatureAnimationOverlaysFv(lbl_802A7D08, 3);
         lbl_802A7D08 = 0;
     }
     destroyPointer(&self->target1368.actor, 2);
@@ -141,11 +141,11 @@ void __dt__9CCreatureFv(BaseCreatureTable* self, int flags) {
 }
 
 // 0x801C3A0C (2244 bytes)
-void fn_801C3A0C(BaseCreature* self) {
+void Setup__9CCreatureFv(BaseCreature* self) {
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x40000);
     self->byte109 = 1;
     self->flags68 |= 0x200000;
-    self->frame = fn_801CF750();
+    self->frame = MakeNextInfrequentUpdateMask__9CCreatureFv();
     if (self->times.wait.base != 0.0f && HasMode(self, 1))
         self->mode1 = 1;
     if (self->times.range688.base != 0.0f && HasMode(self, 2))
@@ -180,7 +180,7 @@ void fn_801C3A0C(BaseCreature* self) {
         self->state4000 = 1;
     if (!lbl_802A7D08)
         lbl_802A7D08 = constructAnimations(__nw__FUi(4));
-    if (self->actorId && fn_80126780(_g_JinxedGame->instanceValues, self))
+    if (self->actorId && FindValue__20CActorInstanceValuesCFRC6CActor(_g_JinxedGame->instanceValues, self))
         self->copies++;
     Setup__6CActorFv(self);
     if (self->animation) {
@@ -288,7 +288,7 @@ void FlankTarget__9CCreatureFv(BaseCreature* self) {
 }
 
 // 0x801C46DC (236 bytes)
-void fn_801C46DC(BaseCreature* self) {
+void HandleEndOfAnimationOverlay__9CCreatureFv(BaseCreature* self) {
     SetOverlay(self, 0);
     if (!self->overlayList) {
         if (Mode(self) == 6 || Mode(self) == 7)
@@ -305,7 +305,7 @@ void fn_801C46DC(BaseCreature* self) {
 // CCreature::SetMode
 int sym_CCreature_SetMode(BaseCreature* self, int mode) {
     if (mode != ModeOf(self)) {
-        fn_801CF4A0(self);
+        StopAnimationOverlay__9CCreatureFv(self);
         setOverlayList(self, 0);
     }
     self->pushScale = 1.0f;
@@ -365,12 +365,12 @@ void Update__9CCreatureFf(BaseCreature* self, float time) {
         if (self->heightTask->hit) {
             const Obstacle& obstacle = self->heightTask->obstacle;
             if (obstacle.actor && !IsKind(obstacle.actor, 8))
-                fn_801CA6A8(self, obstacle.actor, obstacle);
+                HandleTooCloseToGround__9CCreatureFR6CActorRC10CCollision(self, obstacle.actor, obstacle);
         }
         self->heightTask->V3();
         AddExpensiveTask__6CLevelFP11CSimpleTaskiP6CActor(self->level, self->heightTask, 0, self);
     }
-    fn_801C5484(self, time);
+    UpdateOutsideOfLeashBehavior__9CCreatureFf(self, time);
     if (self->lifeTime > 0.0f) {
         self->lifeTime -= time;
         if (self->lifeTime <= 0.0f)
@@ -446,7 +446,7 @@ void Update__9CCreatureFf(BaseCreature* self, float time) {
 }
 
 // 0x801C5484 (776 bytes)
-void fn_801C5484(BaseCreature* self, float time) {
+void UpdateOutsideOfLeashBehavior__9CCreatureFf(BaseCreature* self, float time) {
     BaseSlots* player = __opP6CActor__Ct8safe_ptr1Z6CActor(&LevelOf(self)->player);
     if (!self->dying && self->V142() && !self->V120() && player && !IsKind(self, 64)) {
         if (self->lostTime < 0.0f && !self->Setting(16) && !self->hasHome)
@@ -551,7 +551,7 @@ int EnterIdleOrNextBestMode__9CCreatureFv(BaseCreature* self) {
 }
 
 // 0x801C5B90 (184 bytes)
-int fn_801C5B90(BaseCreature* self) {
+int EnterAlertOrNextBestMode__9CCreatureFv(BaseCreature* self) {
     int result = 0;
     if (++lbl_802A7D10 > 5)
         result = self->V126();
@@ -566,7 +566,7 @@ int fn_801C5B90(BaseCreature* self) {
 }
 
 // 0x801C5C48 (308 bytes)
-int fn_801C5C48(BaseCreature* self) {
+int EnterFlankOrNextBestMode__9CCreatureFv(BaseCreature* self) {
     int result = 0;
     if (++lbl_802A7D10 > 5)
         result = self->V126();
@@ -596,7 +596,7 @@ int EnterEvadeOrNextBestMode__9CCreatureFv(BaseCreature* self) {
         && (InvulnerableTime(enemy) > 0.0f || x_frand__Fff(0.0f, 1.0f) <= self->dodgeChance)) {
         if (ModeOf(self) == 7) {
             self->V76(0);
-            fn_801CF4A0(self);
+            StopAnimationOverlay__9CCreatureFv(self);
         }
         result = self->V130();
     }

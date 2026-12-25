@@ -21,7 +21,7 @@ extern void* _g_JinxedGame;
 extern const char lbl_802763F4[];
 extern const char lbl_80276464[];
 
-void* fn_8015646C(void* game);
+void* InventoryHistory__11CJinxedGameCFv(void* game);
 void LogWarning__5CGameFPCce(void* game, const char* msg, ...);
 void SetCounter__6CActorFii(void* actor, int a, int b);
 
@@ -37,7 +37,7 @@ void CorrectWorldAndHeartCounters(void* unused, char* actor, int dirFlag) {
     } else {
         listObj = 0;
     }
-    char* worldData = (char*)fn_8015646C(game);
+    char* worldData = (char*)InventoryHistory__11CJinxedGameCFv(game);
 
     PairVec* vec;
     if (listObj == 0 || (vec = (PairVec*)(listObj + 4))->Size() <= 2) {

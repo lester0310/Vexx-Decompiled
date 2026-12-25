@@ -24,7 +24,7 @@ extern char* m_EmptyData__Q25x_std6string;
 extern char lbl_802B7348[];
 extern const char lbl_80273C84[];
 
-void fn_8019CDCC(void* self, int type);
+void __ct__Q28MiniGame16CMiniGameRefereeFUi(void* self, int type);
 void __t8safe_ptr1Z6CActor(SafeActorPtr*);
 CHistoryItem* FindHistoryItem__10CHistoriesCFPCcUs(const CHistories*, const char*, unsigned short);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, CHistoryItem*, int, int, int, int, int);
@@ -65,7 +65,7 @@ struct CDerivedActor {
 };
 
 extern "C" CDerivedActor* __ct__Q28MiniGame17CRingsGameRefereeFv(CDerivedActor* self) {
-    fn_8019CDCC(self, 3);
+    __ct__Q28MiniGame16CMiniGameRefereeFUi(self, 3);
     self->m_vtable = lbl_802B7348;
     self->m_name = m_EmptyData__Q25x_std6string;
     SafeActorPtr* p = self->m_actors;

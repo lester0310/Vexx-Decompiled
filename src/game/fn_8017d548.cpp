@@ -22,7 +22,7 @@ float x_atan2__Fff(float y, float x);
 void SetRotations__6CActorFRC7radian3(void* self, const void* rot);
 void AddPhysics__6CActorFv(void* self);
 
-void fn_8017D548(void* self, void* arg) {
+void GoToWallSneak__13CPlayerObjectFRC10CCollision(void* self, void* arg) {
     char* s = (char*)self;
     char* a = (char*)arg;
     vector3 v;

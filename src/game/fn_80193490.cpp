@@ -6,7 +6,7 @@
 
 extern "C" {
 extern const float lbl_8027CC74;
-int fn_80196A84(void *self);
+int IsOnWaterSurface__13CPlayerObjectCFv(void *self);
 void EnterWater__13CPlayerObjectFv(void *self);
 
 void HandleEntryIntoRegion__13CPlayerObjectFR7CRegion(void *self, void *source) {
@@ -15,7 +15,7 @@ void HandleEntryIntoRegion__13CPlayerObjectFR7CRegion(void *self, void *source) 
         ? *(float *)((char *)physics + 0x18)
         : lbl_8027CC74;
 
-    if (value > lbl_8027CC74 && fn_80196A84(self) == 0)
+    if (value > lbl_8027CC74 && IsOnWaterSurface__13CPlayerObjectCFv(self) == 0)
         EnterWater__13CPlayerObjectFv(self);
 }
 }

@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8016bfb4
 // Address: 0x8016BFB4 - 0x8016C218 (size 0x264)
-// Symbol: fn_8016BFB4
+// Symbol: JogAdvance__13CPlayerObjectFR6CActorf
 
 struct radian3 {
     float x, y, z;
@@ -17,17 +17,17 @@ extern const float lbl_8027A0AC; // 2.35619f
 extern const float lbl_8027A0B0; // 0.0174533f
 extern const float lbl_8027A0B4; // 3.0f
 
-void fn_8017A820(void*, int);
+void Fall__13CPlayerObjectFi(void*, int);
 void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void*);
 void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
 float x_ModAngle2__Ff(float);
 void SetRotations__6CActorFRC7radian3(void*, const radian3&);
-void fn_8016A2E8(void*, int, void*);
+void CalculateUnitForwardAlongGround__13CPlayerObjectFiRC7vector3(void*, int, void*);
 float ReduceVelocity__13CPlayerObjectFf(void*, float);
-float fn_8016B604(void*);
-float fn_8017F8D8(void*);
+float CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(void*);
+float CurrentRateOfDeceleration__13CPlayerObjectCFv(void*);
 void AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(void*, float, float);
-int fn_801970A8(void*);
+int DetermineCurrentWalkMode__13CPlayerObjectCFv(void*);
 
 static inline void applyTurn(char* self, float turnStep) {
     float maxTurn = turnStep;
@@ -65,7 +65,7 @@ static inline void applyTurn(char* self, float turnStep) {
     }
 }
 
-void fn_8016BFB4(char* self, float dt) {
+void JogAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
     char* state = *(char**)(self + 324);
     float progress = state ? *(float*)(state + 16) : lbl_8027A0A4;
     // Keep the threshold load, flag update and next state check in separate groups.
@@ -76,7 +76,7 @@ void fn_8016BFB4(char* self, float dt) {
 
     do {} while (0);
     if (*(int*)(self + 2124) == 0) {
-        fn_8017A820(self, 1);
+        Fall__13CPlayerObjectFi(self, 1);
         return;
     }
 
@@ -92,11 +92,11 @@ void fn_8016BFB4(char* self, float dt) {
 
     float turnStep = *(float*)(self + 676) * lbl_8027A0B0 * dt;
     applyTurn(self, turnStep);
-    fn_8016A2E8(self, 1, self + 2368);
+    CalculateUnitForwardAlongGround__13CPlayerObjectFiRC7vector3(self, 1, self + 2368);
     float motion = ReduceVelocity__13CPlayerObjectFf(self, dt);
-    float speed = fn_8016B604(self);
+    float speed = CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(self);
     *(float*)(self + 2120) = speed;
-    float rate = fn_8017F8D8(self);
+    float rate = CurrentRateOfDeceleration__13CPlayerObjectCFv(self);
     *(float*)(self + 2120) = *(float*)(self + 2120) * rate;
     AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(self, dt, motion);
 
@@ -109,7 +109,7 @@ void fn_8016BFB4(char* self, float dt) {
         return;
     }
 
-    int res = fn_801970A8(self);
+    int res = DetermineCurrentWalkMode__13CPlayerObjectCFv(self);
     char* current = *(char**)(self + 324);
     int curState = current ? *(int*)current : 0;
     if (res != curState) {

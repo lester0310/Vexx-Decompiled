@@ -118,7 +118,7 @@ extern "C" {
 int CheckHandsAreNotTooFarApartReleaseIfTheyAre__12CPlayerClimbFv(void* timer);
 CPlayerSounds* Mesh__6CActorFv(CPlayerObject*);
 void PlayAnyModeAnimationFrom__6CActorFi(CPlayerObject*, int sound);
-int fn_80188234(CPlayerObject*, float);
+int JinxCanStandHere__13CPlayerObjectFv(CPlayerObject*, float);
 int fn_801E9E6C(CTwoActorGrip*);
 void fn_801966B8(CPlayerObject*);
 void fn_80174920(CPlayerObject*); // face away from the ledge
@@ -126,7 +126,7 @@ vector3 ForwardInWorld__6CActorCFv(const CActor*);
 vector3 WorldDirection__6CActorCFRC7vector3(const CActor*, const vector3&);
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
     const CLevel*, CCollision&, const CActor*, int, const vector3&, const vector3&, float);
-int fn_80175754(CPlayerObject*, CActor*, const CCollision&, float);
+int GrabCliff__13CPlayerObjectFP6CActorRC10CCollision(CPlayerObject*, CActor*, const CCollision&, float);
 }
 
 static inline bool HasGrip(CTwoActorGrip* grip) {
@@ -145,14 +145,14 @@ static inline bool UpdateGrip(CPlayerObject* self) {
     return holding;
 }
 
-extern "C" void fn_80188810(CPlayerObject* self) {
+extern "C" void LedgeHangAdvance__13CPlayerObjectFR6CActorf(CPlayerObject* self) {
     if (CheckHandsAreNotTooFarApartReleaseIfTheyAre__12CPlayerClimbFv(self->m_timer) || self->ActionProgress() < 0.25f) {
         return;
     }
     if (Mesh__6CActorFv(self)->IsIdle()) {
         PlayAnyModeAnimationFrom__6CActorFi(self, 38);
     }
-    if (fn_80188234(self, 0.0f) || !UpdateGrip(self)) {
+    if (JinxCanStandHere__13CPlayerObjectFv(self, 0.0f) || !UpdateGrip(self)) {
         self->SetState(30);
         vector3 velocity = ForwardInWorld__6CActorCFv(self);
         velocity.x = -velocity.x * self->m_letGoVelocity.x;
@@ -176,7 +176,7 @@ extern "C" void fn_80188810(CPlayerObject* self) {
         CCollision hit;
         if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
                 self->m_level, hit, self, 3, start, direction, 0.0f) &&
-            fn_80175754(self, hit.m_actor, hit, 0.0f)) {
+            GrabCliff__13CPlayerObjectFP6CActorRC10CCollision(self, hit.m_actor, hit, 0.0f)) {
             return;
         }
     }

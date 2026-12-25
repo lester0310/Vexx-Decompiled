@@ -277,14 +277,14 @@ void AAA_PauseAll();
 void AAA_ResumeAll();
 int AAA_GetAudioObjectStatus(AudioInstance*, AAA_OBJECTSTATUS*);
 int AAA_Set3DParameterModulatorValue(AudioInstance*, int name, void* value);
-int fn_8013B0F0();
+int AAA_ShutDown();
 AudioInstance* AAA_LoadAudioObject(int id);
 int AAA_PauseAudioObject(AudioInstance*);
 int AAA_ResumeAudioObject(AudioInstance*);
 int AAA_SetInstanceVariance(AudioInstance*, int name, int value);
 int AAA_SetParameterModulatorValue(AudioInstance*, int name, float value, float time);
 int AAA_GetParameterModulatorValue(AudioInstance*, int name, float* value);
-int fn_8013B7F0(int);
+int AAA_ReserveStreamBuffers(int);
 int fn_8013B83C(int);
 int fn_8013B910(int id);
 
@@ -292,7 +292,7 @@ void LogWarning__5CGameFPCce(CGame*, const char*, ...);
 void TriggerAllUniversalSoundLinks__5CGameFv(CGame*);
 int MicrophoneCount__6CLevelCFv(const CLevel*);
 void GetHotPoint__6CActorCFiR7matrix4(const CActor*, int, matrix4&);
-int fn_801393D8(const char* text, const char* format, ...);     // sscanf
+int x_sscanf__FPCcPCce(const char* text, const char* format, ...);     // sscanf
 
 void* sym_nw__19CGameClassAllocatorUi(unsigned int);
 CSoundsData* __ct__7CSoundsFv(void*);
@@ -959,7 +959,7 @@ int sym_CSoundInfo_Parse(CSoundInfo* self, const char* text) {
     } else {
         int id, variance, value;
         char junk;      // the third argument of the sscanf calls; the formats do not use it
-        if (fn_801393D8(text, "S=%d", &id, &junk) > 0) {
+        if (x_sscanf__FPCcPCce(text, "S=%d", &id, &junk) > 0) {
             self->id = id;
             read = 1;
             int from = 0;
@@ -970,7 +970,7 @@ int sym_CSoundInfo_Parse(CSoundInfo* self, const char* text) {
                 at = rest.find("V=", from);
                 if (at != -1) {
                     rest = rest.substr(at);
-                    if (fn_801393D8(rest.c_str(), "V=%d,%d", &variance, &value, &junk) > 0) {
+                    if (x_sscanf__FPCcPCce(rest.c_str(), "V=%d,%d", &variance, &value, &junk) > 0) {
                         ++from;
                         self->variances[self->varianceCount].id = variance;
                         self->variances[self->varianceCount].value = value;
@@ -1032,7 +1032,7 @@ void __dt__13CSoundManagerFv(CSoundManager* self, int flags) {
 }
 
 // 0x8007EB88
-void fn_8007EB88() { fn_8013B0F0(); }
+void fn_8007EB88() { AAA_ShutDown(); }
 
 // INFERRED: limits of the audio driver
 struct AudioSettings {
@@ -1063,7 +1063,7 @@ void Initialize__13CSoundManagerFPCc(CSoundManager* self, const char* path) {
 }
 
 // 0x8007EC34
-void fn_8007EC34(CSoundManager*, int value) { fn_8013B7F0(value); }
+void fn_8007EC34(CSoundManager*, int value) { AAA_ReserveStreamBuffers(value); }
 
 // 0x8007EC58
 void fn_8007EC58(CSoundManager*, const char* path) { AAA_InitializeHelperAppPath(path); }

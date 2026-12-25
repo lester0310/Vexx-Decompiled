@@ -133,8 +133,8 @@ struct CVexxTextMessage : CActorBase {
 };
 
 extern "C" {
-void fn_801A3278(CVexxTextMessage*, float, float);
-int fn_801A32F8(CVexxTextMessage*, int);
+void SetPosition__16CVexxTextMessageFff(CVexxTextMessage*, float, float);
+int InputButtonCanRespond__16CVexxTextMessageFi(CVexxTextMessage*, int);
 
 void Update__16CVexxTextMessageFf(CVexxTextMessage* self, float elapsed) {
     Update__6CActorFf((CActor*)self, elapsed);
@@ -160,7 +160,7 @@ void Update__16CVexxTextMessageFf(CVexxTextMessage* self, float elapsed) {
             self->m_scroll = self->m_topLine * self->m_lineHeight;
         }
     }
-    fn_801A3278(self, owner->m_274, owner->m_278);
+    SetPosition__16CVexxTextMessageFff(self, owner->m_274, owner->m_278);
     self->m_age += elapsed;
     self->m_clock += elapsed;
     if (self->m_age > 0.5f && self->m_shown < self->m_length) {
@@ -217,16 +217,16 @@ void Update__16CVexxTextMessageFf(CVexxTextMessage* self, float elapsed) {
     }
     if (self->m_shown == self->m_length && owner->HasControl()) {
         if (self->m_isMenu) {
-            if (owner->Pressed(0x2000) && fn_801A32F8(self, 4)) {
+            if (owner->Pressed(0x2000) && InputButtonCanRespond__16CVexxTextMessageFi(self, 4)) {
                 self->m_choice = 4;
             }
-            if (owner->Pressed(0x1000) && fn_801A32F8(self, 3)) {
+            if (owner->Pressed(0x1000) && InputButtonCanRespond__16CVexxTextMessageFi(self, 3)) {
                 self->m_choice = 3;
             }
-            if (owner->Pressed(0x800) && fn_801A32F8(self, 2)) {
+            if (owner->Pressed(0x800) && InputButtonCanRespond__16CVexxTextMessageFi(self, 2)) {
                 self->m_choice = 2;
             }
-            if (owner->Pressed(0x400) && fn_801A32F8(self, 1)) {
+            if (owner->Pressed(0x400) && InputButtonCanRespond__16CVexxTextMessageFi(self, 1)) {
                 self->m_choice = 1;
             }
             if (self->m_choice) {

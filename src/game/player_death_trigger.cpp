@@ -21,7 +21,7 @@ struct vector3 {
     vector3(float _x, float _y, float _z) : x(_x), y(_y), z(_z) {}
 };
 
-extern "C" bool fn_80188234(char* player, float f) {
+extern "C" bool JinxCanStandHere__13CPlayerObjectFv(char* player, float f) {
     const float* radius = &lbl_8027C2B0;
     float a = f;
     CCollision collision;

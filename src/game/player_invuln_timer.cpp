@@ -7,20 +7,20 @@ extern const CVec3 lbl_8031E434;
 extern const float lbl_8027C290;
 extern const float lbl_8027C294;
 
-void fn_80198ADC(void* self);
+void CommonClimbSetup__13CPlayerObjectFv(void* self);
 int GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode(void* state, int id);
 void* Mesh__6CActorFv(void* self);
 CPosition CWallClimber_Position_safe(void* object);
 
-void fn_8018798C(void* self);
+void ClimbSetup__13CPlayerObjectFR6CActor(void* self);
 }
 
-extern "C" void fn_8018798C(void* self)
+extern "C" void ClimbSetup__13CPlayerObjectFR6CActor(void* self)
 {
     char* p = static_cast<char*>(self);
 
     *reinterpret_cast<CVec3*>(p + 0x37E0) = lbl_8031E434;
-    fn_80198ADC(self);
+    CommonClimbSetup__13CPlayerObjectFv(self);
 
     char* state = p + 0xF68;
     *reinterpret_cast<int*>(state + 0x25EC) = GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode(state, 42);

@@ -109,7 +109,7 @@ void* __ct__10CMaterialsFv(void* mem);
 void push_back__Q25x_std52vector_P9CMaterial_Q25x_std22allocator_P9CMaterial__FRCP9CMaterial(void* vec, CMaterial** pMat);
 
 void LoadFaces__16CCollisionOctreeFP3Iff(CCollisionOctree* self, void* pIff);
-void fn_8011E6D8(CCollisionOctree* self, void* pIff);
+void LoadFaceLists__16CCollisionOctreeFP3Iff(CCollisionOctree* self, void* pIff);
 void LoadOctreeNodes__16CCollisionOctreeFP3Iff(CCollisionOctree* self, void* pIff);
 }
 
@@ -217,7 +217,7 @@ void CCollisionOctree::Load(Iff* pIff)
         exitChunk__3IffFv(pIff);
 
         seekChunk__3IffFPCci(pIff, lbl_8026E068, 1);
-        fn_8011E6D8(this, (void*)pIff);
+        LoadFaceLists__16CCollisionOctreeFP3Iff(this, (void*)pIff);
         exitChunk__3IffFv(pIff);
 
         seekChunk__3IffFPCci(pIff, lbl_8026E070, 1);

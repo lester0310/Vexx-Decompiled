@@ -6,7 +6,7 @@ void fn_800D62F0(void*, int);
 void* Player__6CLevelCFi(void*, int);
 float fn_801D3288(void*);
 int x_rand2__Fii(int, int);
-void fn_801C7148(void*, float);
+void MoveTowardsTarget__9CCreatureFf(void*, float);
 void Update__9CCreatureFf(void*, float);
 
 extern float lbl_8031EB70;
@@ -115,7 +115,7 @@ player:
         }
         char* table = *(char**)(self + 608);
         (*(void (**)(void*, float))(table + 980))(self + *(short*)(table + 976), dt);
-        if (ReadMode(self) == 4 || ReadMode(self) == 7) fn_801C7148(self, dt);
+        if (ReadMode(self) == 4 || ReadMode(self) == 7) MoveTowardsTarget__9CCreatureFf(self, dt);
         table = *(char**)(self + 608);
         (*(void (**)(void*))(table + 956))(self + *(short*)(table + 952));
     }

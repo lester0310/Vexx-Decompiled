@@ -12,7 +12,7 @@ public:
 class CThirdPersonCamera : public CBlendedCamera {
 public:
     vector3 FocusPosition() const __asm__("FocusActorPosition__18CThirdPersonCameraCFv");
-    void ResetFollowCoordinates(int now) __asm__("fn_8011A308");
+    void ResetFollowCoordinates(int now) __asm__("ResetFollowCoordinates__18CThirdPersonCameraFi");
     int HasFocusActor() const {
         if (static_cast<CActor*>(m_focusActor))
             return 1;

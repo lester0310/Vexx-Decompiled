@@ -34,7 +34,7 @@ void* replace__Q25x_std6stringFUiUiUic(void* str, unsigned int pos, unsigned int
 void* erase__Q25x_std6stringFUiUi(void* str, unsigned int pos, unsigned int n);
 void* insert__Q25x_std6stringFUiUic(void* str, unsigned int pos, unsigned int count, char c);
 void SearchAndReplaceText__16CVexxTextMessageFPCcc(char* self, const char* pattern, char repl);
-void fn_801A32E0(char* self, int index);
+void SetInputButtonCanRespond__16CVexxTextMessageFi(char* self, int index);
 int fn_80082E80(int);
 
 int AssignAndFormatText(char* self, const char* text) {
@@ -89,7 +89,7 @@ int AssignAndFormatText(char* self, const char* text) {
                         char c = *(char*)(*(char**)(self + 700) + pos);
                         unsigned int diff = (unsigned int)((int)c - 49);
                         if (diff <= 3) {
-                            fn_801A32E0(self, (int)c - 48);
+                            SetInputButtonCanRespond__16CVexxTextMessageFi(self, (int)c - 48);
                         }
                         erase__Q25x_std6stringFUiUi(self + 700, pos, 1);
                     } while (pos != npos__Q25x_std6string && *(char*)(*(char**)(self + 700) + pos) != 62);

@@ -52,13 +52,13 @@ float fn_800D5678(const ActorBase*, const Vec3&);
 void PlayAnyModeAnimationFrom__6CActorFi(Creature*, int);
 void SetMovementTowards__6CActorFRC7vector3(ActorBase*, const Vec3&);
 int fn_801983CC(ActorBase* player);
-void fn_80197D78(ActorBase* player, int kind, Creature*, int hurt);
+void HandleCreatureAttacked__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackTypeP9CCreaturei(ActorBase* player, int kind, Creature*, int hurt);
 void HandleDamage__6CActorFR11CDamageInfoi(ActorBase*, Hit*, int);
 extern int lbl_802A79F8;
 int FindBestDirectionToMove__9CCreatureFR7vector3(Creature*, Vec3&);
 int IsOutsidePatrolRange__9CCreatureCFRC7vector3(Creature*, const Vec3&);
 void PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(Creature*, void*, float, int);
-void fn_801CF660(Creature*, float);
+void RampUpMovementMultiplier__9CCreatureFf(Creature*, float);
 void fn_802552E4(ActorList*, ActorBase*);
 }
 

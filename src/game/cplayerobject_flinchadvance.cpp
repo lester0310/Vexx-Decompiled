@@ -1,4 +1,4 @@
-extern "C" void fn_8017A820(void*, int);
+extern "C" void Fall__13CPlayerObjectFi(void*, int);
 
 class CPlayerObject {
 public:
@@ -8,7 +8,7 @@ public:
 void CPlayerObject::FlinchAdvance() {
     char* p = (char*)this;
     if (*(int*)(p + 0x84C) == 0) {
-        fn_8017A820(this, 1);
+        Fall__13CPlayerObjectFi(this, 1);
     } else if (*(unsigned char*)(p + 0x6C) != 0) {
         char* vtable = *(char**)(p + 0x260);
         short thisOffset = *(short*)(vtable + 0x260);

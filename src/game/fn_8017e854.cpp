@@ -1,4 +1,4 @@
-extern "C" int fn_80197338(void*, void*);
+extern "C" int ActorProximityAllowsActivation__13CPlayerObjectCFRC6CActor(void*, void*);
 
 class CActor {
 public:
@@ -40,7 +40,7 @@ int ActivateNearbyInteractiveActor__13CPlayerObjectFv(void* player) {
                 canCarry = 0;
             }
             if (canCarry) {
-                if (fn_80197338(player, actor)) {
+                if (ActorProximityAllowsActivation__13CPlayerObjectCFRC6CActor(player, actor)) {
                     char* pActor = (char*)actor;
                     char* vtable = *(char**)(pActor + 0x260);
                     short offset = *(short*)(vtable + 0x68);

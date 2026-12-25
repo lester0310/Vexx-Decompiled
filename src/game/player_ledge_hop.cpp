@@ -9,7 +9,7 @@ extern const float lbl_80279F98;
 void RightwardInWorld__6CActorCFv(Vec3*, const void*);
 float x_1oversqrt__Ff(float);
 
-void fn_8016A2E8(char* self, int useFacing, const Vec3* n) {
+void CalculateUnitForwardAlongGround__13CPlayerObjectFiRC7vector3(char* self, int useFacing, const Vec3* n) {
     Vec3 cross;
     Vec3 right;
     Vec3* normal;

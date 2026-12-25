@@ -10,7 +10,7 @@ void fn_801936B4(void*, void*);
 void SpawnActor__6CLevelFP6CActorP6CActor(void*, void*, void*);
 void SetPosition__6CActorFRC7vector3(void*, const vector3*);
 
-void* fn_8019BCE4(char* self, const vector3* vec) {
+void* MakeAI__13CVexxCinemaAIFP13CPlayerObjectRC7vector3(char* self, const vector3* vec) {
     void* mem = __nw__FUi(0x2f0);
     char* actor = (char*)fn_8019AC68(mem);
     *(void**)(actor + 0x268) = self;

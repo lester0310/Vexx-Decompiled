@@ -3,9 +3,9 @@
 // Symbol: fn_801B07C0
 
 extern "C" {
-void fn_801AF708(void* self);
+void EnterBounceMode__Q26Bosses10CMummyBallFv(void* self);
 
 void fn_801B07C0(void* self) {
-    fn_801AF708(self);
+    EnterBounceMode__Q26Bosses10CMummyBallFv(self);
 }
 }

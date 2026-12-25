@@ -6,7 +6,7 @@ void fn_8019ED04(void*, void*, int);
 void* fn_8019ECF0(void*, void*);
 void* FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, void*, void*, int, int, int, int);
-void fn_8019F818(void*, void*);
+void SpawnRing__Q28MiniGame17CRingsGameRefereeFP6CActor(void*, void*);
 
 void PlayerLosesRings__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjecti(void* a, void* b, int count) {
     int v = *(int*)((char*)b + 0x5bc);
@@ -19,7 +19,7 @@ void PlayerLosesRings__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjecti(void* a,
     if (count > 0) {
         int i = count;
         do {
-            fn_8019F818(a, b);
+            SpawnRing__Q28MiniGame17CRingsGameRefereeFP6CActor(a, b);
         } while (--i);
     }
 }

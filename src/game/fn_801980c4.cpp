@@ -12,7 +12,7 @@ extern const float lbl_8027CF20;
 extern const float lbl_8031E400;
 extern const Vec3 m_ZeroVector__6CActor;
 
-float fn_801980C4(const void* player)
+float RunningUphill__13CPlayerObjectCFv(const void* player)
 {
     const char* p = (const char*)player;
     float ret = lbl_8027CF18;

@@ -28,12 +28,12 @@ void Update__4CRexFf(Predator* self, float time) {
     if (ModeNumber(self) == 19) {
         self->bodyScale = 1.0f;
         fn_801D3518(&self->target, Player(self));
-        fn_801C7148(self, time);
+        MoveTowardsTarget__9CCreatureFf(self, time);
     } else if (ModeNumber(self) == 15) {
         self->bodyScale = 1.0f;
     } else {
         self->bodyScale = 0.0f;
-        fn_801CF960(self);
+        ResetTargets__10CGeneralAiFv(self);
     }
     if (self->messageTime >= 0.0f) {
         self->messageTime += time;

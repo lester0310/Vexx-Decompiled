@@ -2,7 +2,7 @@
 extern "C" {
 extern const float lbl_80281F10;
 extern const float lbl_80281F14;
-void fn_801CF960();
+void ResetTargets__10CGeneralAiFv();
 void *Player__6CLevelCFi(void *level, int index);
 void fn_801D3518(void *sub, void *player);
 void AddPhysics__6CActorFv(void *actor);
@@ -13,7 +13,7 @@ void fn_801B5050(char *self)
   char *sub = self + 1368;
   char *new_var;
   *((float *) (self + 1632)) = zero;
-  fn_801CF960();
+  ResetTargets__10CGeneralAiFv();
   void *level = *((void **) (self + 88));
   void *player = Player__6CLevelCFi(level, 0);
   fn_801D3518(sub, player);

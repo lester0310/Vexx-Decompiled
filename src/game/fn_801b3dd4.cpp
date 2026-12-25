@@ -1,7 +1,7 @@
 extern "C" {
 extern const float lbl_80281ECC; // 0.0f; const so the SetMass read does not depend on the 0x58C store
 
-void fn_801CF960(void*);
+void ResetTargets__10CGeneralAiFv(void*);
 void AddPhysics__6CActorFv(void*);
 void SetMass__13CBasicPhysicsFf(void*, float);
 
@@ -21,7 +21,7 @@ void fn_801B3DD4(char* self) {
         *(int*)(mode + 0x24) = 1;
     }
 
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
 
     if (*(void**)(self + 0x114) == 0)
         AddPhysics__6CActorFv(self);

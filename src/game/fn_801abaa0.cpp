@@ -29,7 +29,7 @@ inline struct radian3 inline_fn(struct radian3 *arg0)
   return *arg0;
 }
 
-void fn_801ABAA0(void *self)
+void UpdateMicrophone__13CJinxedCameraFv(void *self)
 {
   char *p = (char *) self;
   void *mic = Microphone__6CLevelCFi(*((void **) (p + 0x58)), 0);

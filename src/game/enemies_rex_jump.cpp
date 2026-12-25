@@ -69,13 +69,13 @@ void EnterAttackMode__17CBaseShadowWraithFv(Rex* self) {
     UseGroundInfo__6CActorFi(self, 1);
     self->collisionKinds &= ~0x103;
     self->collisionMask |= 0x103;
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     self->prey = 0;
 }
 
 // 0x801DA93C (372 bytes)
 void AdvanceAttackMode__17CBaseShadowWraithFf(Rex* self, float time) {
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     float turn = x_MinAngleDiff__Fff(Pitch(self->velocity), Pitch(self->lastVelocity));
     float step = StepTo(0.0f, turn, time);
     ChangeAngles(self).x -= step;

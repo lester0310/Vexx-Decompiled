@@ -21,7 +21,7 @@ int x_strcmp__FPCcT0(const char* a, const char* b);
 void link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
 int fn_80198354(void* player);
 int IgnorePlayerOutsideOfRing__Q26Bosses5CSumoCFv(void* self);
-int fn_801C7148(void* self, float dt);
+int MoveTowardsTarget__9CCreatureFf(void* self, float dt);
 
 void Update__Q26Bosses5CSumoFf(char* self, float dt) {
     if (Player__6CLevelCFi(*(void**)(self + 0x58), 0) == 0)
@@ -108,7 +108,7 @@ void Update__Q26Bosses5CSumoFf(char* self, float dt) {
         t2->elapsed += dt;
     }
 
-    fn_801C7148(self, dt);
+    MoveTowardsTarget__9CCreatureFf(self, dt);
     typedef void (*VFnF)(void*, float);
     char* vt = *(char**)(self + 0x260);
     ((VFnF)*(void**)(vt + 0x3D4))(self + *(short*)(vt + 0x3D0), dt);

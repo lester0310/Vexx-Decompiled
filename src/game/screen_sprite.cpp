@@ -13,9 +13,9 @@ extern const float lbl_802702A8;
 extern const float lbl_802702AC;
 extern const float lbl_802702B0;
 
-// 0x8012F758 (300 bytes): fn_8012F758 — map alignment enum (0..8) to (x, y)
+// 0x8012F758 (300 bytes): ComputeHotPointOffset__13CScreenSpriteFQ213CScreenSprite8HotPointP7vector2 — map alignment enum (0..8) to (x, y)
 // anchor floats in out[0..1], or Fatal on invalid value.
-void fn_8012F758(void* self, int align, float* out) {
+void ComputeHotPointOffset__13CScreenSpriteFQ213CScreenSprite8HotPointP7vector2(void* self, int align, float* out) {
     (void)self;
     switch (align) {
     case 0:
@@ -150,7 +150,7 @@ extern "C" {
     extern void* Refresh__6CActorCFv(void*);
     extern int CameraCount(void*) __asm__("CameraCount__6CLevelCFv");
     extern SpriteCamera* LevelCamera(void*, int) __asm__("Camera__6CLevelCFi");
-    extern void sprite_anchor(void*, int, SpriteAnchor&) __asm__("fn_8012F758");
+    extern void sprite_anchor(void*, int, SpriteAnchor&) __asm__("ComputeHotPointOffset__13CScreenSpriteFQ213CScreenSprite8HotPointP7vector2");
     extern void count_render(void*, int) __asm__("platform_render_counter_plus_equal");
     extern char sprite_render_counter[] __asm__("lbl_8030AB0C");
     extern void fn_8000D2D0(int, int);
@@ -231,7 +231,7 @@ void fn_8012F884(void* selfPtr, int align, float x, float y, int index, float al
     saved.Post();
 }
 extern char lbl_802B16E8[];
-extern void fn_801300AC(void*);
+extern void Initialize__13CScreenSpriteFv(void*);
 extern void fn_8024B4D8(void*, void*);
 extern void fn_8024B450(void*, int, void*);
 
@@ -258,7 +258,7 @@ void* __ct__13CScreenSpriteFi(void* self, int count) {
     do {
     } while (i-- != 0);
     SpriteMaterial* initial = &empty;
-    fn_801300AC(self);
+    Initialize__13CScreenSpriteFv(self);
     empty.handle = i;
     fn_8024B450(self, count, initial);
     return self;
@@ -280,7 +280,7 @@ void __dt__13CScreenSpriteFv(void* self, int flags) {
         }
     }
     fn_8024B034(self);
-    fn_801300AC(self);
+    Initialize__13CScreenSpriteFv(self);
     fn_8024B500(self, 2);
     if (flags & 1) {
         __builtin_delete(self);
@@ -289,9 +289,9 @@ void __dt__13CScreenSpriteFv(void* self, int flags) {
 extern float lbl_802702F0;       // 0.0f
 extern const float lbl_802702F4; // 1.0f
 
-// 0x801300AC (108 bytes): fn_801300AC — reset the sprite: no offset, unit scale,
+// 0x801300AC (108 bytes): Initialize__13CScreenSpriteFv — reset the sprite: no offset, unit scale,
 // full texture, white. The zero comes from the unit's lbl_802702F0.
-void fn_801300AC(void* self) {
+void Initialize__13CScreenSpriteFv(void* self) {
     Sprite* sprite = (Sprite*)self;
     *(int*)((char*)self + 16) = -1;
     *(int*)((char*)self + 20) = 0;
@@ -408,8 +408,8 @@ void SetUV__13CScreenSpriteFffff(void* self, float u0, float v0, float u1, float
     sprite->v1 = v1;
 }
 
-// 0x80130308 (8 bytes): fn_80130308 — stfs f1, 0x3c(r3)
-void fn_80130308(void* self, float value) {
+// 0x80130308 (8 bytes): SetAlpha__13CScreenSpriteFf — stfs f1, 0x3c(r3)
+void SetAlpha__13CScreenSpriteFf(void* self, float value) {
     *(float*)((char*)self + 0x3c) = value;
 }
 

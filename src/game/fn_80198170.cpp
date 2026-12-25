@@ -5,10 +5,10 @@
 
 
 extern "C" {
-void fn_801981A4(void *self);
+void SetTwitchAnimTimer__13CPlayerObjectFv(void *self);
 
 void fn_80198170(void *self) {
     *(unsigned int *)((char *)self + 0x26C) = 1;
-    fn_801981A4(self);
+    SetTwitchAnimTimer__13CPlayerObjectFv(self);
 }
 }

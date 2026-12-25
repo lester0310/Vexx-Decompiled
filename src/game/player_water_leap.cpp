@@ -75,26 +75,26 @@ static inline float Abs(float v) { return v < 0.0f ? -v : v; }
 extern "C" {
 extern const vector3 lbl_8031E458; // hand offset
 
-void fn_801815D8(CPlayerObject*);
-float fn_80196D00(CPlayerObject*, const CActor* pole); // height of the pole's top
+void LoseCurrentPowerup__13CPlayerObjectFv(CPlayerObject*);
+float PoleTopExtent__13CPlayerObjectFP6CActor(CPlayerObject*, const CActor* pole); // height of the pole's top
 void PlayAnyModeAnimationFrom__6CActorFi(CPlayerObject*, int sound);
 float x_atan2__Fff(float y, float x);
 void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
 void GetRotations__6CActorCFP7radian3(const CActor*, vector3*);
 void SetRotations__6CActorFRC7radian3(CActor*, const vector3&);
-float fn_80178FF0(const CActor*, const CActor* pole); // yaw relative to the pole
-vector3 fn_80179508(CPlayerObject*); // position on the pole
+float ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor(const CActor*, const CActor* pole); // yaw relative to the pole
+vector3 PositionBetweenHandsOnPole__13CPlayerObjectCFv(CPlayerObject*); // position on the pole
 }
 
-extern "C" void fn_80179238(CPlayerObject* self, CActor* pole) {
+extern "C" void GrabPole__13CPlayerObjectFP6CActor(CPlayerObject* self, CActor* pole) {
     self->m_pole = pole;
     self->m_enteringWater = 1;
     self->m_inWater = 1;
     if (self->m_surface == 1) {
         self->SetState(129);
-        fn_801815D8(self);
+        LoseCurrentPowerup__13CPlayerObjectFv(self);
     }
-    if (self->Position().y >= fn_80196D00(self, pole) - 0.25f) {
+    if (self->Position().y >= PoleTopExtent__13CPlayerObjectFP6CActor(self, pole) - 0.25f) {
         self->SetState(80);
         PlayAnyModeAnimationFrom__6CActorFi(self, 174);
         self->m_sound = 174;
@@ -117,7 +117,7 @@ extern "C" void fn_80179238(CPlayerObject* self, CActor* pole) {
     GetRotations__6CActorCFP7radian3(self, &rotations);
     rotations.y = x_atan2__Fff(toPole.x, toPole.z) + 3.1415927f;
     SetRotations__6CActorFRC7radian3(self, rotations);
-    self->m_poleYaw = fn_80178FF0(self, self->m_pole);
-    SetPosition__6CActorFRC7vector3(self, fn_80179508(self));
+    self->m_poleYaw = ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor(self, self->m_pole);
+    SetPosition__6CActorFRC7vector3(self, PositionBetweenHandsOnPole__13CPlayerObjectCFv(self));
     self->SetState(77);
 }

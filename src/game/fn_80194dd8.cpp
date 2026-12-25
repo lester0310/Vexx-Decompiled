@@ -4,11 +4,11 @@ extern const float m_ZeroVector__6CActor[3];
 extern const float lbl_8027CD88;
 extern const float lbl_802A7A40;
 
-void fn_8016B124(void* self, int mode);
-void fn_8017A820(void* self, int mode);
+void CalculateAirborneMovement__13CPlayerObjectFfi(void* self, int mode);
+void Fall__13CPlayerObjectFi(void* self, int mode);
 
 void fn_80194DD8(void* self) {
-    fn_8016B124(self, 0);
+    CalculateAirborneMovement__13CPlayerObjectFfi(self, 0);
 
     void* physics = *(void**)((char*)self + 0x114);
     const float* source = physics != 0
@@ -28,7 +28,7 @@ void fn_80194DD8(void* self) {
             *(void (**)(void*, int))((char*)table + 0x264);
         method((char*)self + offset, 1);
     } else {
-        fn_8017A820(self, 1);
+        Fall__13CPlayerObjectFi(self, 1);
     }
 }
 }

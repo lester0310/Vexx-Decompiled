@@ -13,7 +13,7 @@ static inline int ReadMode(const int* m, int isNull) {
     return v;
 }
 
-void fn_801AE1B0(char* self, void* a1, void* a2, float* out) {
+void HandleAttackFromPlayer__Q26Bosses6CMummyFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(char* self, void* a1, void* a2, float* out) {
     int* pMode = *(int**)(self + 0x144);
     int isNull = (pMode == 0);
 

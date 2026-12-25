@@ -9,13 +9,13 @@ extern const float lbl_8027D7D8;
 extern float lbl_8027D7DC;
 extern char lbl_802B68B8[];
 
-void fn_8019B7D4(void* self);
+void __ct__13CStateMachineFUi(void* self);
 
-void* fn_8019CDCC(void* selfv)
+void* __ct__Q28MiniGame16CMiniGameRefereeFUi(void* selfv)
 {
     char* self = static_cast<char*>(selfv);
 
-    fn_8019B7D4(self);
+    __ct__13CStateMachineFUi(self);
 
     const float initial = lbl_8027D7D8;
 

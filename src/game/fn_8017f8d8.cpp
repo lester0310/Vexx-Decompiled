@@ -18,7 +18,7 @@ static inline ModeEntry* FindModeEntry(int id) {
     return 0;
 }
 
-float fn_8017F8D8(char* self) {
+float CurrentRateOfDeceleration__13CPlayerObjectCFv(char* self) {
     int* pMode = *(int**)(self + 0x144);
     int curId = pMode ? *pMode : 0;
     float speed = *FindModeEntry(curId)->pSpeed;

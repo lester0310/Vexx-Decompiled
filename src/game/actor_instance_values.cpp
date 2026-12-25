@@ -58,8 +58,8 @@ void* safe_actor_instance_values_ctor(void* self) {
  extern void fn_80247D2C(void*, int);
  extern void fn_80248470(void*, int);
 
-// 0x801266F0 (84 bytes): fn_801266F0 — tear down sub-objects, delete if flag&1.
-void fn_801266F0(void* self, int flag) {
+// 0x801266F0 (84 bytes): __dt__20CActorInstanceValuesFv — tear down sub-objects, delete if flag&1.
+void __dt__20CActorInstanceValuesFv(void* self, int flag) {
     fn_80247D2C((char*)self + 16, 2);
     fn_80248470(self, 2);
     if (flag & 1) {
@@ -76,8 +76,8 @@ void Reserve__20CActorInstanceValuesFii(void* self, void* arg2, void* arg3) {
 }
 extern void* fn_80248534(void*, void*, int*);
 
-// 0x80126780 (144 bytes): fn_80126780 — lookup actor instance byte value.
-unsigned char fn_80126780(void* self, void* actor) {
+// 0x80126780 (144 bytes): FindValue__20CActorInstanceValuesCFRC6CActor — lookup actor instance byte value.
+unsigned char FindValue__20CActorInstanceValuesCFRC6CActor(void* self, void* actor) {
     unsigned char result = 0;
     void* def = *(void**)((char*)actor + 88);
     if (def != 0 && *(int*)((char*)actor + 468) != 0) {

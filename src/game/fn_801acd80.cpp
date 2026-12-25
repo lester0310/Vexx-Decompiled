@@ -5,7 +5,7 @@ extern const float lbl_80281018;
 extern const float lbl_8028101C;
 extern const float lbl_80281020;
 
-void* fn_801ACD80(void* r3) {
+void* __ct__23CJinxedCameraParametersFv(void* r3) {
     const float* p1 = &lbl_80281014;
     const float* p2 = &lbl_80281018;
     const float* p3 = &lbl_8028101C;

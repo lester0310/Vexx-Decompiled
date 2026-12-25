@@ -10,7 +10,7 @@ int DetectPlayer__9CCreatureFv(CreatureCore* self) {
     int seen = 0;
     if (!lbl_802A7D04) {
         ActorBase* player = FindPlayer(self->level, 0);
-        if (player && !fn_801C80E4(self, player))
+        if (player && !IgnoreThisTarget__9CCreatureCFRC6CActor(self, player))
             seen = fn_801C7760(self) > 0.0f;
     }
     if (!seen && self->Setting(8) && self->ModeId() != 15) {
@@ -79,9 +79,9 @@ int TurnTowardsTarget__9CCreatureFf(CreatureCore* self, float time) {
 
 // 0x801C6DAC (628 bytes)
 // Turns up or down toward the target.
-int fn_801C6DAC(CreatureCore* self, float time) {
+int PitchTowardsTarget__9CCreatureFf(CreatureCore* self, float time) {
     ActorTarget* target = &self->target1368;
-    if (!lbl_802A7D04 && FindsTarget(target) && fn_801CE118(self) != 0.0f && self->turnScale > 0.0f) {
+    if (!lbl_802A7D04 && FindsTarget(target) && PitchingSpeed__9CCreatureCFv(self) != 0.0f && self->turnScale > 0.0f) {
         Vec3 point = Position__Q210CGeneralAi7CTargetCFv(target);
         if (TargetActor(self->target1368) && IsPlayer(TargetActor(*target))) {
             float above = 0.7f;
@@ -90,7 +90,7 @@ int fn_801C6DAC(CreatureCore* self, float time) {
         }
         float angle = PitchTo__6CActorCFRC7vector3(self, point);
         float scale = self->turnScale;
-        float turn = scale * ClampAround(angle, 0.0f, fn_801CE118(self) * self->speed * time);
+        float turn = scale * ClampAround(angle, 0.0f, PitchingSpeed__9CCreatureCFv(self) * self->speed * time);
         if (turn != 0.0f) {
             Vec3& angles = EditAngles(self);
             angles.x = Clamp(x_ModAngle2__Ff(CopyAngles(self).x) + turn, -self->lowestPitch, self->highestPitch);

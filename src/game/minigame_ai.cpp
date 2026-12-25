@@ -11,7 +11,7 @@ int sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef(Argument0_MiniGameCJinxedMiniG
 
 // 0x801F06D0 (60 bytes)
 int fn_801F06D0(Enemy* self, int argument1) {
-    fn_8019BB04(self, argument1);
+    __ct__11CBaseVexxAIFUi(self, argument1);
     self->field608 = reinterpret_cast<int>(&lbl_802D0F08);
     return reinterpret_cast<int>(self);
 }
@@ -49,7 +49,7 @@ void fn_801F0828(Enemy* self, int argument1) {
 // 0x801F0870 (48 bytes)
 void fn_801F0870(Argument0_fn_801F0870* argument0, int argument1) {
     argument0->field0 = reinterpret_cast<int>(&lbl_802D0EC0);
-    fn_8019B91C(argument0, argument1);
+    __dt__Q213CStateMachine6CStateFv(argument0, argument1);
 }
 
 // 0x801F08A0 (4 bytes)

@@ -9,7 +9,7 @@ void SetPosition__6CActorFRC7vector3(void* self, const Vec3* pos);
 void CalculateRedirectedStepParallelToWall__13CPlayerObjectCFRC10CCollisionf(Vec3* out, const void* self, const void* col, float dt);
 void Move__6CActorFR18CCollisionSubspace(void* self, CCollisionSubspace* sub);
 int CheckForGroundJustBelowFeet__13CPlayerObjectFR10CCollision(void* self, void* col);
-int fn_8017C5CC(char* self, void* col, float dt) {
+int HandleFootSphereWALLCollision__13CPlayerObjectFR10CCollisionf(char* self, void* col, float dt) {
     int ret = 0;
     if (InGroundWalkingMode__13CPlayerObjectCFv(self) != 0) {
         SetPosition__6CActorFRC7vector3(self, (const Vec3*)(self + 0x89C));

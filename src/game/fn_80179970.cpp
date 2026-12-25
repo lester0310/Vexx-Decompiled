@@ -7,14 +7,14 @@ struct Vec3 {
 extern "C" {
 float x_atan2__Fff(float x, float z);
 void SetRotations__6CActorFfff(void* self, float rx, float ry, float rz);
-void fn_8016A2E8(void* self, int a, void* b);
+void CalculateUnitForwardAlongGround__13CPlayerObjectFiRC7vector3(void* self, int a, void* b);
 void AddPhysics__6CActorFv(void* self);
 
-void fn_80179970(char* self, const char* arg1, char* arg2) {
+void BeginPushing__13CPlayerObjectFRC10CCollisionP6CActor(char* self, const char* arg1, char* arg2) {
     *(char**)(self + 2752) = arg2;
     float yaw = x_atan2__Fff(*(const float*)(arg1 + 36), *(const float*)(arg1 + 44));
     SetRotations__6CActorFfff(self, 0.0f, yaw, 0.0f);
-    fn_8016A2E8(self, 0, self + 2368);
+    CalculateUnitForwardAlongGround__13CPlayerObjectFiRC7vector3(self, 0, self + 2368);
 
     char* other = *(char**)(self + 2752);
     if (*(void**)(other + 276) == 0) {

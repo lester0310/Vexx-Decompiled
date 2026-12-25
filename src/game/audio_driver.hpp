@@ -32,11 +32,11 @@ void PlatformReleaseFileHandleAsNeeded__FPv(void*);
 int PlatformAsyncReadFileBlock__FiPcP10ItemObjectP16AAAIOP_ReadReplyUiUiUi(int, const char*, ItemObject*, AAAIOP_ReadReply*, unsigned int,
                                                                           unsigned int, unsigned int);
 int fn_80148EC0(int, const char*);                                        // starts the sound hardware
-int fn_8014A6A0(AudioInstance*, const void*, int);                        // PlatformGetStreamHeader
-int fn_8014BAC0(ItemObject*);                                         // PlatformGetSoundMemHeader
+int PlatformGetStreamHeader__FP13AudioInstancePvi(AudioInstance*, const void*, int);                        // PlatformGetStreamHeader
+int PlatformGetSoundMemHeader__FP10ItemObjectPvi(ItemObject*);                                         // PlatformGetSoundMemHeader
 void PlatformSet3DListenerParms__FUiP20AAA_THREE_D_LISTENER(unsigned int, AAA_THREE_D_LISTENER*);                    // PlatformSet3DListenerParms
 int fn_8014C984(int);                                                    // PlatformStreamAllocateMemory
-char* fn_8014CDFC(const char*);                                           // PlatformReadFile
+char* PlatformReadFile__FPCc(const char*);                                           // PlatformReadFile
 int fn_8014D410(int);
 void fn_8014D598(void*, AAAIOP_ReadReply*, unsigned int, unsigned int, int);  // a blocking read
 int fn_8014D714(void*, AAAIOP_ReadReply*, int);                           // is the read done?
@@ -48,9 +48,9 @@ void fn_8014D820(AudioInstance*);
 void fn_8014D83C(AudioInstance*, int*, int*);
 int PlatformLoadStreamBuffer__FP13AudioInstancePvi(AudioInstance*, const void*, int);                        // PlatformLoadStreamBuffer
 int PlatformGetStreamStatus__FP13AudioInstance(AudioInstance*);                                          // PlatformGetStreamStatus
-void fn_8014DA88(AudioInstance*, int);                                    // PlatformSetStreamStatus
+void PlatformSetStreamStatus__FP13AudioInstance18INSTANCELOADSTATUS(AudioInstance*, int);                                    // PlatformSetStreamStatus
 void fn_8014DB48();
-void fn_8014DC8C(const char*, char*);                                     // MyExtractPath
+void MyExtractPath__FPCUcPUc(const char*, char*);                                     // MyExtractPath
 int PlatformResolveHWInterface__FP10ItemObject(ItemObject*);                                             // PlatformResolveHWInterface
 void fn_8014E078(int);                                                    // sets the speaker configuration
 

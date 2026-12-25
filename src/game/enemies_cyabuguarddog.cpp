@@ -11,7 +11,7 @@ extern "C" {
 void fn_800D3670(Creature*, int);
 void fn_802551F8(ActorList*, Creature*);
 void fn_802552E4(ActorList*, Creature*);
-void fn_801CF4F0(Creature*, int);
+void SetAnimationOverlayPlayListNext__9CCreatureFPCQ226CCreatureAnimationOverlays13CPlayListItem(Creature*, int);
 extern int lbl_802A7D04;
 void UpdateMode__6CActorFf(CCreature*, float);
 int PlayAnyModeAnimation__6CActorFv(Creature*);
@@ -33,7 +33,7 @@ void fn_801CD790(Creature* self, int leaving) {
 
 bool fn_801CD7E8(Creature* self) { return canReachPlayer(self); }
 
-void fn_801CD88C(Creature* self) { fn_801CF4F0(self, 0); }
+void fn_801CD88C(Creature* self) { SetAnimationOverlayPlayListNext__9CCreatureFPCQ226CCreatureAnimationOverlays13CPlayListItem(self, 0); }
 }
 
 void CCreature::UpdateMode(float dt) {
@@ -101,26 +101,26 @@ int targetIsSet(ActorTarget*);
 Actor* Position__Q210CGeneralAi7CTargetCFv(ActorTarget*);
 int IsOutsidePatrolRange__9CCreatureCFRC7vector3(Creature*, Actor*);
 
-int fn_801CDE5C(Creature* self) {
+int CheckPatrolTarget__9CCreatureFR6CActor(Creature* self) {
     if (targetIsSet(&self->target) && IsOutsidePatrolRange__9CCreatureCFRC7vector3(self, Position__Q210CGeneralAi7CTargetCFv(&self->target)))
         self->V147(0);
     return 1;
 }
 
-int fn_801CDED4(Creature* self) {
+int CheckRetreatTarget__9CCreatureFR6CActor(Creature* self) {
     if (targetIsSet(&self->target) && IsOutsidePatrolRange__9CCreatureCFRC7vector3(self, Position__Q210CGeneralAi7CTargetCFv(&self->target)))
         self->V148(0);
     return 1;
 }
 
-bool fn_801CDF4C(Creature* self, TextFileParser* parser) { return parseCreature(self, parser); }
+bool ParseProperty__9CCreatureFR15CTextFileParser(Creature* self, TextFileParser* parser) { return parseCreature(self, parser); }
 
-void fn_801CF914(Creature*, Creature*);
+void SetTargets__10CGeneralAiFP6CActor(Creature*, Creature*);
 
 void TargetPlayer__9CCreatureFP6CActor(Creature* self, Creature* other) {
     if (!other)
         other = Player__6CLevelCFi(self->level, 0);
     if (other)
-        fn_801CF914(self, other);
+        SetTargets__10CGeneralAiFP6CActor(self, other);
 }
 }

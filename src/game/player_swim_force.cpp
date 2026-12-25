@@ -1,6 +1,6 @@
 // Offsets are from the GameCube player object; the mode and tuning names
 // remain provisional. Mode 3 selects the second set of swimming parameters.
-extern "C" float fn_80196C08(const void* player)
+extern "C" float SwimForceScale__13CPlayerObjectFv(const void* player)
 {
     const char* p = static_cast<const char*>(player);
     int mode = *reinterpret_cast<const int*>(p + 0x8AC);
@@ -10,7 +10,7 @@ extern "C" float fn_80196C08(const void* player)
     return *reinterpret_cast<const float*>(p + 0xCA4) / divisor;
 }
 
-extern "C" float fn_80196C28(const void* player)
+extern "C" float SwimmingTurnRate__13CPlayerObjectFv(const void* player)
 {
     const char* p = static_cast<const char*>(player);
     int mode = *reinterpret_cast<const int*>(p + 0x8AC);

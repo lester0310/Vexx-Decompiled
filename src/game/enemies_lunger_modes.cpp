@@ -25,7 +25,7 @@ void Update__8CSnickerFf(Creature* self, float time) {
             ChangeAngles(self).z = Clamp(CurrentAngles(self).z, -0.7853982f, maximumLean);
         }
         self->bodyScale = Mode(self) != 5 && Mode(self) != 19 ? 0.0f : 1.0f;
-        fn_801C7148(self, time);
+        MoveTowardsTarget__9CCreatureFf(self, time);
         self->V122(time);
         Update__9CCreatureFf(self, time);
     }
@@ -44,7 +44,7 @@ void AdvanceAttackMode__8CSnickerFf(Lunger* self) {
     if (self->countdown.expired || !(Player(self)->flags & 0x40000)) {
         self->V76(19);
     } else if (!self->lunging) {
-        fn_801CF914(self, Player(self));
+        SetTargets__10CGeneralAiFP6CActor(self, Player(self));
         if (FlatDistanceSquared(self, Player(self)) < Square(2.0f)) {
             Vec3 forward = ForwardInWorld__6CActorCFv(self);
             Vec3 toPlayer = Player(self)->position;
@@ -62,7 +62,7 @@ void AdvanceAttackMode__8CSnickerFf(Lunger* self) {
 
 // 0x801E250C (232 bytes)
 void fn_801E250C(Creature* self) {
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     self->value1308 = self->attackTime.Pick();
     ChangeAngles(self).z = 0.0f;
 }

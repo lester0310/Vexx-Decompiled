@@ -339,19 +339,19 @@ void clear__Q25x_std6stringFv(CString*);
 void __as__Q25x_std6stringFPCc(CString*, const char*);
 CActorIterator FirstActorByName__10CActorTreeCFPCc(const CActorTree*, const char*, ...);
 void LogWarning__5CGameFPCce(CGame*, const char*, ...);
-CActor* fn_80197AB0(CPlayerObject*);
+CActor* GetJinxedCamera__13CPlayerObjectFv(CPlayerObject*);
 void fn_8020EA20(void*, CPlayerObject*, int, CRange, int);
 void InitializeInventory__13CPlayerObject(CPlayerObject*);
 void fn_801683AC(CPlayerObject*, CLevel*);
 int fn_8015936C(CModeStack*);
 void fn_8015938C(CModeStack*, void*);
 void* __nw__FUi(unsigned int);
-void* fn_8015A148(void*, int);
+void* __ct__8CGameHUDFPC7CCamera(void*, int);
 CActor* fn_801A0C3C(void*);
 int link__t8safe_ptr1Z6CActorP6CActor(safe_ptr*, CActor*);
 int SpawnActor__6CLevelFP6CActorP6CActor(CLevel*, CActor*, CActor*);
 void Spawn__19CTextMessageHandlerFPCc5colorP6CActoriiifPC5color(CActor*, const char*, color, CActor*, int, int, int, float, const color*, int);
-void fn_80168304(CPlayerObject*);
+void InitializePoleActorList__13CPlayerObjectFv(CPlayerObject*);
 int HealthInHistory__13CPlayerObject(CPlayerObject*);
 const int& fn_80225DFC(const int&, const int&); // max
 void SetHealth__6CActorFfii(CPlayerObject*, int, int, float);
@@ -395,7 +395,7 @@ extern "C" void Setup__13CPlayerObjectFv(CPlayerObject* self) {
             if (it) {
                 LogWarning__5CGameFPCce(game, lbl_80279E70, entrance);
             }
-            fn_80197AB0(self)->PlayerEntered(self, 1);
+            GetJinxedCamera__13CPlayerObjectFv(self)->PlayerEntered(self, 1);
             __as__Q25x_std6stringFPCc(&self->m_entrance, entrance);
         }
     }
@@ -425,7 +425,7 @@ extern "C" void Setup__13CPlayerObjectFv(CPlayerObject* self) {
     self->m_3616 = 0;
     CModeStack* modes = game->m_modes;
     if (!fn_8015936C(modes)) {
-        fn_8015938C(modes, fn_8015A148(__nw__FUi(680), 0));
+        fn_8015938C(modes, __ct__8CGameHUDFPC7CCamera(__nw__FUi(680), 0));
     }
     if (self->m_level->m_flags & 1) {
         CActor* message = fn_801A0C3C(__nw__FUi(696));
@@ -434,9 +434,9 @@ extern "C" void Setup__13CPlayerObjectFv(CPlayerObject* self) {
         Spawn__19CTextMessageHandlerFPCc5colorP6CActoriiifPC5color(message, lbl_802770E8, color(0, 0, 0, 0), 0, 0, 0, 0, -1.0f, 0, 0);
     }
     self->SetState(1);
-    fn_80168304(self);
+    InitializePoleActorList__13CPlayerObjectFv(self);
     if (FollowBehavior__13CJinxedCameraCFv(self->m_level) & 16) {
-        fn_80197AB0(self)->PlayerStarted(self, 1, 0, 1);
+        GetJinxedCamera__13CPlayerObjectFv(self)->PlayerStarted(self, 1, 0, 1);
     } else {
         int health = fn_80225DFC(HealthInHistory__13CPlayerObject(self), 1);
         SetHealth__6CActorFfii(self, 1, 1, (float)health);

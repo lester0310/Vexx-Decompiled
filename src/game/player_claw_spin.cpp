@@ -1,4 +1,4 @@
-// fn_8018173C (0x8018173C): chooses the pair of walk animations for the current speed and blends between them.
+// UpdateWalkAnimPair__13CPlayerObjectFv (0x8018173C): chooses the pair of walk animations for the current speed and blends between them.
 // PS2 name suggestion (high): CPlayerObject::UpdateWalkAnimPair. The unit name is historical.
 
 #include "game/player_types.hpp"
@@ -77,7 +77,7 @@ static inline void PlayTwo(CPlayerObject* self, int first, int second, bool blen
 
 static inline float WalkRate(const CPlayerObject* self) { return Min(Fraction(0.0f, self->field660, self->speed) + 0.1f, 1.0f); }
 
-extern "C" void fn_8018173C(CPlayerObject* self) {
+extern "C" void UpdateWalkAnimPair__13CPlayerObjectFv(CPlayerObject* self) {
     if ((AnimationId(self) == 2 || AnimationId(self) == 3 || AnimationId(self) == 4 || AnimationId(self) == 5) && !HasFlag(self, 0x40000)) {
         unsigned slot = self->level->frame % 25;
         self->speedHistory[slot] = self->speed;

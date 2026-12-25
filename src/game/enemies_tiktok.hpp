@@ -170,7 +170,7 @@ void fn_801D3518(ActorTarget*, ActorBase*);
 void fn_801D3550(ActorTarget*, const Vec3&);
 int HasReachedMoveTarget__10CGeneralAiCFf(CreatureCore*, float);
 float fn_801CC9C4(CreatureCore*);
-float fn_801CE118(CreatureCore*);
+float PitchingSpeed__9CCreatureCFv(CreatureCore*);
 void SetTargets__10CGeneralAiFRC7vector3(CreatureCore*, const Vec3&);
 int fn_801CF9AC(CreatureCore*, float);
 float fn_800D55A0(const ActorBase*, const Vec3&);
@@ -179,8 +179,8 @@ float fn_800D5650(const ActorBase*, const ActorBase*);
 float fn_800D574C(const ActorBase*, const ActorBase*);
 Vec3 fn_800D2BEC(const ActorBase*);
 int JoystickIsActive__6CActorCFv(const ActorBase*);
-int fn_80196A84(PlayerActor*);
-int fn_80196720(PlayerActor*);
+int IsOnWaterSurface__13CPlayerObjectCFv(PlayerActor*);
+int IsFlinching__13CPlayerObjectFv(PlayerActor*);
 int fn_8019837C(PlayerActor*);
 float x_1oversqrt__Ff(float);
 float x_ModAngle2__Ff(float);
@@ -197,9 +197,9 @@ int DoAStarPathfind__8CNavDataFiP6CActor(NavData*, int, CreatureCore*);
 void FillPathfindList__8CNavDataFPii(NavData*, int*, int);
 
 void SetHealth__6CActorFfii(ActorBase*, int, int, float);
-float fn_80196D34(PlayerActor*);
+float DistanceFromRootToBottomOfFeet__13CPlayerObjectCFv(PlayerActor*);
 void BounceAndDamage__9CCreatureFR6CActor(CreatureCore*, PlayerActor*);
-void fn_8019945C(PlayerActor*, const Vec3&, int, float);
+void SetVelocityOverride__13CPlayerObjectFRC7vector3fi(PlayerActor*, const Vec3&, int, float);
 extern const int lbl_802A7D00;      // type of CCreature
 extern const Vec3 lbl_80309FAC, m_ZeroVector__6CActor;
 float x_sqrt__Ff(float);
@@ -215,7 +215,7 @@ Vec3 ForwardInWorld__6CActorCFv(const ActorBase*);
 void fn_801C75D8(CreatureCore*);
 float fn_801C7760(CreatureCore*);
 int IsOutsidePatrolRange__9CCreatureCFRC7vector3(CreatureCore*, const Vec3&);
-int fn_801C80E4(CreatureCore*, ActorBase*);
+int IgnoreThisTarget__9CCreatureCFRC6CActor(CreatureCore*, ActorBase*);
 }
 
 inline ActorBase* TargetActor(const ActorTarget& target) {

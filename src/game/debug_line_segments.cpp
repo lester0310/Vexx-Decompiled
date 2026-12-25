@@ -230,8 +230,8 @@ void RenderEllipsoidWireFrame__9RenderingFRC7vector3RC7vector35colorf(const floa
     lines.Flush();
 }
 
-// 0x80125598 (964 bytes): fn_80125598
-void fn_80125598(const float* center, const float* size, const int* color, float segments) {
+// 0x80125598 (964 bytes): RenderCylinderWireFrame__9RenderingFRC7vector3RC7vector35colorf
+void RenderCylinderWireFrame__9RenderingFRC7vector3RC7vector35colorf(const float* center, const float* size, const int* color, float segments) {
     float step = 6.2831855f / segments;
     int c = *color;
     LineBuffer lines;
@@ -274,11 +274,11 @@ void* fn_8012595C(void* self) {
     return self;
 }
 
-// 0x80125990 (64 bytes): fn_80125990 — call Render(self), then delete self if
+// 0x80125990 (64 bytes): __dt__Q29Rendering28CBufferedLineSegmentVertexesFv — call Render(self), then delete self if
 // the low bit of flags is set (retail: bl Render; andi. r30,1; beq; bl
 // __builtin_delete). ProDG keeps self and flags in callee-saved r31/r30 across
 // the call (stmw r30/lmw r30), matching retail without register pins.
-void fn_80125990(void* self, unsigned int flags) {
+void __dt__Q29Rendering28CBufferedLineSegmentVertexesFv(void* self, unsigned int flags) {
     ((Rendering::CBufferedLineSegmentVertexes*)self)->Render();
     if (flags & 1) {
         __builtin_delete(self);

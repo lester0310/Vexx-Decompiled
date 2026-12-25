@@ -3,9 +3,9 @@
 // Symbol: fn_801B462C
 
 extern "C" {
-void fn_801B5234(void* self);
+void AdvanceKnockoutMode__Q26Bosses6CSumo1Ff(void* self);
 
 void fn_801B462C(void* self) {
-    fn_801B5234(self);
+    AdvanceKnockoutMode__Q26Bosses6CSumo1Ff(self);
 }
 }

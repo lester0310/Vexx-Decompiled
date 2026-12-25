@@ -98,10 +98,10 @@ extern "C" {
 extern const vector3 m_ZeroVector__6CActor;
 extern const float lbl_8026D6B8; // length of one frame
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const safe_ptr*);
-CPlayerObject* fn_80197AB0(const CPlayerObject*);
-float fn_801980C4(const CPlayerObject*);
-float fn_80183A28(const CPlayerObject*);
-CActor* fn_80182754(const CPlayerObject*);           // the blended camera
+CPlayerObject* GetJinxedCamera__13CPlayerObjectFv(const CPlayerObject*);
+float RunningUphill__13CPlayerObjectCFv(const CPlayerObject*);
+float RunningDownhill__13CPlayerObjectCFv(const CPlayerObject*);
+CActor* GetBlendedCamera__13CPlayerObjectFv(const CPlayerObject*);           // the blended camera
 void UpdateCameraTrackingYCoordinate__13CPlayerObjectFff(CPlayerObject*, float, float); // UpdateCameraTrackingYCoordinate
 vector3 LinearVector3Blend__FRC7vector3RC7vector3fi(const vector3& from, const vector3& to, float t, int steps); // LinearVector3Blend
 }
@@ -114,7 +114,7 @@ static inline float Min(float a, float b) { return a <= b ? a : b; }
 // Moves the point the camera tracks ahead of the player. The lead grows with speed and shrinks when the
 // player runs towards the camera.
 extern "C" void UpdateCameraTrackingPosition__13CPlayerObjectFf(CPlayerObject* self, float dt) {
-    if (fn_80197AB0(self) && __opP6CActor__Ct8safe_ptr1Z6CActor(&fn_80197AB0(self)->m_cameraTarget) != self) {
+    if (GetJinxedCamera__13CPlayerObjectFv(self) && __opP6CActor__Ct8safe_ptr1Z6CActor(&GetJinxedCamera__13CPlayerObjectFv(self)->m_cameraTarget) != self) {
         self->m_trackingOffset.Clear();
     } else {
         float speed = self->Velocity().Length();
@@ -122,16 +122,16 @@ extern "C" void UpdateCameraTrackingPosition__13CPlayerObjectFf(CPlayerObject* s
         if (self->m_holdTracking == 0) {
             amount = speed > self->m_runSpeed ? 1.0f : speed / self->m_runSpeed;
         }
-        if (fn_801980C4(self) > 0.1f) {
-            amount *= 1.0f - fn_801980C4(self);
-        } else if (fn_80183A28(self) > 0.1f) {
-            amount *= 1.0f - fn_80183A28(self);
+        if (RunningUphill__13CPlayerObjectCFv(self) > 0.1f) {
+            amount *= 1.0f - RunningUphill__13CPlayerObjectCFv(self);
+        } else if (RunningDownhill__13CPlayerObjectCFv(self) > 0.1f) {
+            amount *= 1.0f - RunningDownhill__13CPlayerObjectCFv(self);
         }
         amount = Max(amount, 0.0f);
         amount = Min(amount, 1.0f);
         vector3 offset = self->Position() - self->LastPosition();
         if (speed > 0.001f) {
-            vector3 camera = fn_80182754(self)->Position();
+            vector3 camera = GetBlendedCamera__13CPlayerObjectFv(self)->Position();
             vector3 view = camera - self->Position();
             vector3 heading = self->Velocity();
             view.Normalize();

@@ -25,7 +25,7 @@ void AdvanceIdleMode__12CShadowCreepFf(Rex* self) {
     fn_801D3518(&self->target1368, Player(self));
     Creature* player = Player(self);
     if (IsHeld(player) && IsAttackable(player)) {
-        if (self->value1308 > 0.0f || (!fn_801C80E4(self, Player(self)) && !PlayerHasBackTurned__12CShadowCreepCFv(self)))
+        if (self->value1308 > 0.0f || (!IgnoreThisTarget__9CCreatureCFRC6CActor(self, Player(self)) && !PlayerHasBackTurned__12CShadowCreepCFv(self)))
             self->V76(19);
         else if (ShouldApproachPlayer__12CShadowCreepFv(self))
             self->V76(4);
@@ -34,7 +34,7 @@ void AdvanceIdleMode__12CShadowCreepFf(Rex* self) {
 
 // 0x801DAEE8 (212 bytes)
 int fn_801DAEE8(Creature* self) {
-    int changed = fn_801C5C48(self);
+    int changed = EnterFlankOrNextBestMode__9CCreatureFv(self);
     if (!changed && self->ModeId() == 18) {
         self->value1308 = self->attackTime.Pick();
         changed = self->V76(19);
@@ -74,7 +74,7 @@ void AdvanceApproachMode__12CShadowCreepFf(Rex* self) {
         } else {
             const float step = 0.015f;
             sym_CActor_SetAnimationMultiplier(self, 1, maxFloat(AnimationMultiplier__6CActorCFv(self) - step, 0.0f));
-            fn_801CF960(self);
+            ResetTargets__10CGeneralAiFv(self);
         }
     } else {
         sym_CActor_SetAnimationMultiplier(self, 1, 1.0f);

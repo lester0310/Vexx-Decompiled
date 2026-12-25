@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - fn_801bb990
 // Address: 0x801BB990 - 0x801BC018 (size 0x688)
-// Symbol: fn_801BB990
+// Symbol: HandleAttackFromPlayer__Q36Bosses12CNormalYabu216CYabuBigFireballFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf
 // PS2 name (order-aligned): Bosses::CNormalYabu2::CYabuBigFireball::HandleAttackFromPlayer(CPlayerObject&,
 // CPlayerAttack::PlayerAttackType, float&)
 //
@@ -167,7 +167,7 @@ static inline float FlatDistanceSquared(const CActor* a, const CActor* b) {
 // it flies back at the target; if that is Yabu himself with 1 health left, he gets the message that he is killed.
 // Otherwise the ball gets a target 100 times as far on the player's side, turned by 30 degrees.
 // The float& parameter of the PS2 version is not used here.
-extern "C" void fn_801BB990(CYabuBigFireball* self, CPlayerObject* player, int attack) {
+extern "C" void HandleAttackFromPlayer__Q36Bosses12CNormalYabu216CYabuBigFireballFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(CYabuBigFireball* self, CPlayerObject* player, int attack) {
     fn_801CE574(self, player, attack);
     if (attack == 8) {
         self->OnEvent(6, self, lbl_802A7C9C);

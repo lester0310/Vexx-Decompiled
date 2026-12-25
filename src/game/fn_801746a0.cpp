@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801746a0
 // Address: 0x801746A0 - 0x80174920 (size 0x280)
-// Symbol: fn_801746A0
+// Symbol: MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectF7vector3f
 // PS2 name suggestion (medium): CPlayerObject::MovePlayerWhileShimmyingOrClimbing
 //
 // MATCHED 160/160: CActor::LocalToWorld performs the dirty-flag UpdateTransform
@@ -101,7 +101,7 @@ int Move__6CActorFRC7vector3P18CCollisionSubspacei(CActor*, const vector3&, CCol
 void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
 }
 
-extern "C" int fn_801746A0(CActor* self, const vector3& target, float distance) {
+extern "C" int MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectF7vector3f(CActor* self, const vector3& target, float distance) {
     vector3 start = self->Position();
     vector3 world;
     vector3 step = target;

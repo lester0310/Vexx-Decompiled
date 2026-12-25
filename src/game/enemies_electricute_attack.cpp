@@ -7,8 +7,8 @@ extern "C" {
 // 0x801C1C78 (336 bytes)
 void fn_801C1C78(Electricute* self) {
     Creature* player = Player(self);
-    fn_801CF914(self, player);
-    if (fn_801C80E4(self, player) || (IsEmpty(self->partner) && (player->ModeId() == 130 || player->InvulnerableTime() > 0.0f))) {
+    SetTargets__10CGeneralAiFP6CActor(self, player);
+    if (IgnoreThisTarget__9CCreatureCFRC6CActor(self, player) || (IsEmpty(self->partner) && (player->ModeId() == 130 || player->InvulnerableTime() > 0.0f))) {
         self->V111();
     } else {
         self->bodyScale = 1.0f;
@@ -47,7 +47,7 @@ void fn_801C1EE0(Electricute* self) {
         if (IsSet(self->partner)) {
             Electricute* partner = PartnerOf(self);
             partner->value1308 = wait;
-            fn_801CF960(partner);
+            ResetTargets__10CGeneralAiFv(partner);
             partner->V76(2);
         }
         BounceAndDamage__9CCreatureFR6CActor(self, reinterpret_cast<Attacker*>(player));

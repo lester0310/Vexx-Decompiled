@@ -1,4 +1,4 @@
-// fn_8018B1A8 (5760 B), bone callback in the CPlayerObject family
+// ActualLeaningRootBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4i (5760 B), bone callback in the CPlayerObject family
 // (PS2 name suggestion: CPlayerObject::ActualLeaningRootBoneCallBack, medium).
 // Smooths the ground normal at this+0x3858 toward the collision/ground
 // normal, then builds the lean: tilt about the horizontal axis (plus an
@@ -235,7 +235,7 @@ static inline vector3 GetGroundNormal(char* d) {
 
 #define OUT (*(matrix4*)(d + 0xEB8))
 
-extern "C" matrix4* fn_8018B1A8(char* d, const matrix4& orient, const matrix4& base, void* e) {
+extern "C" matrix4* ActualLeaningRootBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4i(char* d, const matrix4& orient, const matrix4& base, void* e) {
     vector3 normal(0.0f, 1.0f, 0.0f);
     float blend = 0.26f;
 

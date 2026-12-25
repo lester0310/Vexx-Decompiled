@@ -75,9 +75,9 @@ struct CPlayerObject : CActor {
 };
 
 extern "C" {
-float fn_80196CE0(const CPlayerObject*); // friction underfoot
-float fn_8017F8D8(const CPlayerObject*); // current rate of deceleration
-float fn_80169F58(const CPlayerObject*); // current maximum horizontal velocity
+float FrictionUnderfoot__13CPlayerObjectCFv(const CPlayerObject*); // friction underfoot
+float CurrentRateOfDeceleration__13CPlayerObjectCFv(const CPlayerObject*); // current rate of deceleration
+float CurrentMaxHorizontalVelocity__13CPlayerObjectCFv(const CPlayerObject*); // current maximum horizontal velocity
 int SlidesOnSurface__13CPlayerObjectCFRC10CCollision(const CPlayerObject*, const CCollision&);
 }
 
@@ -86,7 +86,7 @@ static inline float Abs(float v) { return v < 0.0f ? -v : v; }
 
 extern "C" void AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(CPlayerObject* self, float elapsed, float speed) {
     const CPlayerObject* player = self;
-    float traction = fn_80196CE0(self) * self->m_physics->m_traction;
+    float traction = FrictionUnderfoot__13CPlayerObjectCFv(self) * self->m_physics->m_traction;
     float forward = player->Velocity().Dot(self->m_heading);
     float current = speed;
     if (current <= 0.0f) {
@@ -96,8 +96,8 @@ extern "C" void AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(CPlaye
     float desired = slides ? 0.0f : self->m_desiredSpeed;
     float change = desired - current;
     float acceleration = self->m_surface == 2 ? self->m_waterAcceleration : self->m_acceleration;
-    float deceleration = fn_8017F8D8(self);
-    float rate = change > 0.0f ? deceleration / acceleration : deceleration / fn_80169F58(self);
+    float deceleration = CurrentRateOfDeceleration__13CPlayerObjectCFv(self);
+    float rate = change > 0.0f ? deceleration / acceleration : deceleration / CurrentMaxHorizontalVelocity__13CPlayerObjectCFv(self);
     float gain = rate * Min(traction, 1.0f);
     if (slides) {
         gain = rate * 0.3f;

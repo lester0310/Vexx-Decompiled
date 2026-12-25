@@ -8,7 +8,7 @@ extern void *_g_JinxedGame;
 void fn_801ABF44();
 void *fn_801ACA04(void *self);
 void fn_80115C74(void *self, void *arg);
-void fn_801ABAA0(void *self);
+void UpdateMicrophone__13CJinxedCameraFv(void *self);
 int FollowBehavior__13CJinxedCameraCFv(void *cam);
 void *__opP6CActor__Ct8safe_ptr1Z6CActor(void *sp);
 int JoystickIsActive__6CActorCFv(void *act);
@@ -42,7 +42,7 @@ void Update__13CJinxedCameraFf(char *self, float dt)
   *((void **) (self + 1368)) = *((void **) (game + 312));
   *((void **) (self + 1424)) = *((void **) (game + 316));
   fn_80115C74(self, *((void **) (game + 320)));
-  fn_801ABAA0(self);
+  UpdateMicrophone__13CJinxedCameraFv(self);
   if ((FollowBehavior__13CJinxedCameraCFv(*new_var) & 16) == 0)
   {
     void *sp = self + 1784;

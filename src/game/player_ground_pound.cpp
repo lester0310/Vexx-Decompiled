@@ -13,8 +13,8 @@ void fn_8017A3E4(CPlayerObject*);
 void fn_8017A524(CPlayerObject*);
 void fn_8017F78C(CPlayerObject*);
 int fn_8017F34C(CPlayerObject*);
-int fn_80184194(CPlayerObject*, float& height, const float& range);
-float fn_80179A58(CPlayerObject*, vector3 direction);
+int ApproximateNearbyWaterSurface__13CPlayerObjectCFRfRCf(CPlayerObject*, float& height, const float& range);
+float WallJumpFacing__13CPlayerObjectCF7vector3(CPlayerObject*, vector3 direction);
 }
 
 static inline bool IsCarrying(const CPlayerObject* self) { return self->carried != 0; }
@@ -41,7 +41,7 @@ static inline vector3& Angles(CPlayerObject* self) {
     return self->angles;
 }
 
-static inline void Face(CPlayerObject* self, const vector3& direction) { Angles(self).y = fn_80179A58(self, direction); }
+static inline void Face(CPlayerObject* self, const vector3& direction) { Angles(self).y = WallJumpFacing__13CPlayerObjectCF7vector3(self, direction); }
 
 // Returns 1 when the press started another animation.
 extern "C" int AttemptToHandleJumpButtonPress__13CPlayerObjectFv(CPlayerObject* self) {
@@ -89,7 +89,7 @@ extern "C" int AttemptToHandleJumpButtonPress__13CPlayerObjectFv(CPlayerObject* 
         case 63: case 64: {
             float height;
             self->field3144 = 1;
-            if (fn_80184194(self, height, 2.0f)) {
+            if (ApproximateNearbyWaterSurface__13CPlayerObjectCFRfRCf(self, height, 2.0f)) {
                 vector3 position = self->position;
                 position.y = height;
                 SetPosition__6CActorFRC7vector3(self, position);

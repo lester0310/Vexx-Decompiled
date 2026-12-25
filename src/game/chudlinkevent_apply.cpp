@@ -14,8 +14,8 @@ int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_ty
 void* fn_801591F0(void* mgr, void* level);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(void* sp);
 void NarrateLink__5CGameFP6CActorPCce(void* game, void* actor, const char* msg, ...);
-void fn_8015A668(void* hud, int arg);
-void fn_8015A730(void* hud, int arg);
+void ShowLetterBoxBars__8CGameHUDFPCc(void* hud, int arg);
+void DismissCounters__8CGameHUDFv(void* hud, int arg);
 void HideLetterBoxBars__8CGameHUD(void* hud);
 }
 
@@ -64,8 +64,8 @@ extern "C" void Apply__13CHudLinkEventPvN21(char* self, void* a1, void* a2, char
 
     if (*(unsigned int*)(self + 0x2C) & 1) {
         NarrateLink__5CGameFP6CActorPCce(game, target, lbl_8027688C);
-        fn_8015A668(hud, *(int*)(self + 0x30));
-        fn_8015A730(hud, 0);
+        ShowLetterBoxBars__8CGameHUDFPCc(hud, *(int*)(self + 0x30));
+        DismissCounters__8CGameHUDFv(hud, 0);
         if (actor != 0) {
             char* vt = *(char**)(actor + 0x260);
             ((VFn4)*(void**)(vt + 0x6C))(actor + *(short*)(vt + 0x68), 6, 0, lbl_8027689C);
@@ -83,6 +83,6 @@ extern "C" void Apply__13CHudLinkEventPvN21(char* self, void* a1, void* a2, char
 
     if (*(unsigned int*)(self + 0x2C) & 4) {
         NarrateLink__5CGameFP6CActorPCce(game, target, lbl_802768C8);
-        fn_8015A730(hud, 0);
+        DismissCounters__8CGameHUDFv(hud, 0);
     }
 }

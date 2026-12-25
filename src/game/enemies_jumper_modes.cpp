@@ -6,10 +6,10 @@
 extern "C" {
 // 0x801D1518 (180 bytes)
 void Setup__8CFlopperFv(Creature* self) {
-    fn_801C3A0C(self);
+    Setup__9CCreatureFv(self);
     self->V117(0.0f);
     self->V76(1);
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     self->value1192 = -1.0f;
     self->byte944 = 1;
     self->speed = 2.0f;
@@ -21,7 +21,7 @@ void Setup__8CFlopperFv(Creature* self) {
 // 0x801D15CC (116 bytes)
 void Update__8CFlopperFf(Creature* self, float time) {
     if (fn_801CD7E8(self)) {
-        fn_801C7148(self, time);
+        MoveTowardsTarget__9CCreatureFf(self, time);
         self->V122(time);
         Update__9CCreatureFf(self, time);
     }
@@ -32,7 +32,7 @@ int ParseProperty__8CFlopperFR15CTextFileParser(Creature* self, TextFileParser* 
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802847B8) != 0)
         parsed = 1;
-    else if (fn_801CDF4C(self, parser) != 0)
+    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;
     return parsed;
 }
@@ -94,7 +94,7 @@ void ExitAttackMode__8CFlopperFv(Creature* self) {
 
 // 0x801D1884 (104 bytes)
 void fn_801D1884(Creature* self) {
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     self->V116();
     SetRendered__6CActorFi(self, 1);
     self->value800 = 1.5f;
@@ -147,7 +147,7 @@ void fn_801D1A1C(Creature* self) {
 
 // 0x801D1A78 (32 bytes)
 void fn_801D1A78(Creature* self) {
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
 }
 
 // 0x801D1A98 (4 bytes)

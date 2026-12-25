@@ -12,7 +12,7 @@ void Initialize__14CCollisionPartFv(char* self) {
     self[0x31] = 1;
 }
 
-bool fn_801227C0(const CCollisionPart* self, const vector3* pt) {
+bool ContainsPoint__14CCollisionPartCFRC7vector3(const CCollisionPart* self, const vector3* pt) {
     typedef float (*VFn)(const CCollisionPart*, const vector3*);
     struct VTableEntry { short delta; short pad; VFn fn; };
     char* vtbl = *(char**)((char*)self + 0x34);
@@ -21,7 +21,7 @@ bool fn_801227C0(const CCollisionPart* self, const vector3* pt) {
     return dist <= lbl_8026E220;
 }
 
-bool fn_8012280C(const CCollisionPart* self, const void* arg, float radius) {
+bool TestIntersectionWithSphere__14CCollisionPartCFRC7vector3f(const CCollisionPart* self, const void* arg, float radius) {
     typedef bool (*VFn)(const CCollisionPart*, void*, const void*);
     struct VTableEntry { short delta; short pad; VFn fn; };
     char stack_buf[12];

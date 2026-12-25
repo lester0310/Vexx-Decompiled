@@ -9,12 +9,12 @@ extern const float lbl_8027CD74;
 extern const float lbl_8027CD78;
 extern const float lbl_8027CD7C;
 
-void fn_80196D60(void*, float);
+void TurnPlayerByRadians__13CPlayerObjectFf(void*, float);
 void AddPhysics__6CActorFv(void*);
 Vec3 WorldDirection__6CActorCFRC7vector3(const void*, const Vec3&);
 
 void fn_80194B78(char* p) {
-    fn_80196D60(p, lbl_8027CD74);
+    TurnPlayerByRadians__13CPlayerObjectFf(p, lbl_8027CD74);
     Vec3 local(lbl_8027CD78, *(float*)(p + 0x414), -*(float*)(p + 0x418));
     if (*(void**)(p + 0x114) == 0)
         AddPhysics__6CActorFv(p);

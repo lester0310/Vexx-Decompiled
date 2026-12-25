@@ -1440,7 +1440,7 @@ void readF32_pointer(Iff*, float*, int);
 void readU16__3IffFPUsi(Iff*, void*, int);
 void readU32__3IffFPUii(Iff*, int*, int);
 void fn_80031814(void*, int);
-void fn_8012BC80(void*);
+void RenderSimples__11CEmitSimpleFv(void*);
 void UpdateAnimation__9CParticleFv(void*);
 void fn_801F7BA0(const WorldMatrix&, int);
 void fn_801F8138(struct PortalQuad*);

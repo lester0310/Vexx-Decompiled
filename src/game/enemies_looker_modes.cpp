@@ -26,8 +26,8 @@ void Update__6CSharkFf(Creature* self, float time) {
     if (!Player(self))
         return;
     fn_800D6328(self, 13);
-    fn_801C6DAC(self, time);
-    fn_801C7148(self, time);
+    PitchTowardsTarget__9CCreatureFf(self, time);
+    MoveTowardsTarget__9CCreatureFf(self, time);
     self->V122(time);
     Update__9CCreatureFf(self, time);
 }
@@ -37,7 +37,7 @@ int ParseProperty__6CSharkFR15CTextFileParser(Creature* self, TextFileParser* pa
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285C60))
         parsed = 1;
-    else if (fn_801CDF4C(self, parser))
+    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser))
         parsed = 1;
     return parsed;
 }

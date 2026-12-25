@@ -41,7 +41,7 @@ void fn_801C10BC() {
 // 0x801C10C0 (40 bytes)
 void fn_801C10C0(Burrower* self) {
     self->word1604 = 1;
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
 }
 
 // 0x801C10E8 (96 bytes)

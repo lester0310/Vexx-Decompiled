@@ -1,11 +1,11 @@
 extern "C" {
 bool AttemptToHandleJumpButtonPress__13CPlayerObjectFv(void*);
 bool AttemptToHandleActionButtonPress__13CPlayerObjectFv(void*);
-bool fn_80180020(void*);
-bool fn_8018023C(void*);
+bool AttemptToHandleUppercut__13CPlayerObjectFv(void*);
+bool AttemptToHandlePulseJump__13CPlayerObjectFv(void*);
 bool AttemptToHandleCrouchButtonPress__13CPlayerObjectFv(void*);
-bool fn_80197920(void*);
-bool fn_80197980(void*);
+bool AttemptToHandleFlareKick__13CPlayerObjectFv(void*);
+bool AttemptToHandleSwanDive__13CPlayerObjectFv(void*);
 void fn_80180E90(void*);
 }
 
@@ -23,19 +23,19 @@ bool AttemptToHandleButtonPress__13CPlayerObjectFi(void* self, int action) {
             ret = AttemptToHandleActionButtonPress__13CPlayerObjectFv(self);
             break;
         case 2:
-            ret = fn_80180020(self);
+            ret = AttemptToHandleUppercut__13CPlayerObjectFv(self);
             break;
         case 3:
-            ret = fn_8018023C(self);
+            ret = AttemptToHandlePulseJump__13CPlayerObjectFv(self);
             break;
         case 7:
             ret = AttemptToHandleCrouchButtonPress__13CPlayerObjectFv(self);
             break;
         case 9:
-            ret = fn_80197920(self);
+            ret = AttemptToHandleFlareKick__13CPlayerObjectFv(self);
             break;
         case 10:
-            ret = fn_80197980(self);
+            ret = AttemptToHandleSwanDive__13CPlayerObjectFv(self);
             break;
         case 13:
             ret = AttemptToHandleMightyGauntlets__13CPlayerObject(self);

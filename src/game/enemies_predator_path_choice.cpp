@@ -74,7 +74,7 @@ void __dt__4CRexFv(PredatorTable* self, int flags) {
 
 // 0x801D9F64 (152 bytes)
 void Setup__4CRexFv(Predator* self) {
-    fn_801C3A0C(self);
+    Setup__9CCreatureFv(self);
     Reach reach;
     reach.nearest = 90.0f;
     reach.farthest = 140.0f;
@@ -91,7 +91,7 @@ int ParseProperty__4CRexFR15CTextFileParser(Creature* self, TextFileParser* pars
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8028547C) != 0)
         parsed = 1;
-    else if (fn_801CDF4C(self, parser) != 0)
+    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;
     return parsed;
 }

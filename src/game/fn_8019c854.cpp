@@ -4,10 +4,10 @@ extern const float lbl_8027D698;
 extern const float lbl_8027D69C;
 extern void* lbl_802B5E60;
 
-void fn_8019CDCC(void*, int);
+void __ct__Q28MiniGame16CMiniGameRefereeFUi(void*, int);
 
 char* __ct__Q28MiniGame20CFallAwayGameRefereeFv(char* self) {
-    fn_8019CDCC(self, 3);
+    __ct__Q28MiniGame16CMiniGameRefereeFUi(self, 3);
     *(void**)(self + 0x260) = &lbl_802B5E60;
     *(float*)(self + 0x380) = lbl_8027D698;
     *(int*)(self + 0x388) = *(int*)(self + 0x384) = 0;

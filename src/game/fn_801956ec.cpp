@@ -10,7 +10,7 @@ void SetupFireBounce__13CPlayerObjectFv(void *self);
 float *fn_8022DBB4(float *a, float *b) __asm__("fn_0x8022DBB4");
 void *fn_800D231C(void *self);
 
-void fn_801956EC(void *object) {
+void OnFireSetup__13CPlayerObjectFR6CActor(void *object) {
     char *self = (char *)object;
     struct {
         float arg0;

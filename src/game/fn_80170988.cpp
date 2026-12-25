@@ -101,21 +101,21 @@ struct CPlayerObject : CActor {
 extern "C" {
 extern float lbl_802A7B04; // degrees per second
 
-void fn_80179CA8(CPlayerObject*);
-void fn_80196D60(CPlayerObject*, float);
-vector3 fn_80179508(CPlayerObject*);
+void KeepOnPoleWhileClimbingIt__13CPlayerObjectFv(CPlayerObject*);
+void TurnPlayerByRadians__13CPlayerObjectFf(CPlayerObject*, float);
+vector3 PositionBetweenHandsOnPole__13CPlayerObjectCFv(CPlayerObject*);
 int Move__6CActorFRC7vector3P18CCollisionSubspacei(CPlayerObject*, const vector3&, void*, int);
 void GetRotations__6CActorCFP7radian3(const CPlayerObject*, radian3*);
 float fn_80196DEC(CPlayerObject*, CPole*);
 void SetRotations__6CActorFRC7radian3(CPlayerObject*, const radian3&);
 void SetPosition__6CActorFRC7vector3(CPlayerObject*, const vector3&);
-float fn_80178FF0(CPlayerObject*, CPole*);
+float ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor(CPlayerObject*, CPole*);
 void MoveActiveHandPoleClimbing__13CPlayerObjectFf(CPlayerObject*, float);
 vector3 ForwardInWorld__6CActorCFv(const CPlayerObject*);
-void fn_8019945C(CPlayerObject*, float, const vector3&, int);
+void SetVelocityOverride__13CPlayerObjectFRC7vector3fi(CPlayerObject*, float, const vector3&, int);
 
-void fn_80170988(CPlayerObject* self, float elapsed) {
-    fn_80179CA8(self);
+void PoleDownAdvance__13CPlayerObjectFR6CActorf(CPlayerObject* self, float elapsed) {
+    KeepOnPoleWhileClimbingIt__13CPlayerObjectFv(self);
     if (self->Speed() < 0.01f) {
         return;
     }
@@ -125,8 +125,8 @@ void fn_80170988(CPlayerObject* self, float elapsed) {
     }
     float startY = self->Position().y;
     if (Abs(self->m_stickX) > 0.3f) {
-        fn_80196D60(self, self->m_stickX * (lbl_802A7B04 * 0.017453292f) * elapsed);
-        vector3 grip = fn_80179508(self);
+        TurnPlayerByRadians__13CPlayerObjectFf(self, self->m_stickX * (lbl_802A7B04 * 0.017453292f) * elapsed);
+        vector3 grip = PositionBetweenHandsOnPole__13CPlayerObjectCFv(self);
         vector3 move = grip;
         move -= self->Position();
         if (!Move__6CActorFRC7vector3P18CCollisionSubspacei(self, move, 0, 0)) {
@@ -137,15 +137,15 @@ void fn_80170988(CPlayerObject* self, float elapsed) {
             GetRotations__6CActorCFP7radian3(self, &rotations);
             rotations.y = fn_80196DEC(self, self->m_pole);
             SetRotations__6CActorFRC7radian3(self, rotations);
-            SetPosition__6CActorFRC7vector3(self, fn_80179508(self));
+            SetPosition__6CActorFRC7vector3(self, PositionBetweenHandsOnPole__13CPlayerObjectCFv(self));
         }
-        self->m_poleAngle = fn_80178FF0(self, self->m_pole);
+        self->m_poleAngle = ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor(self, self->m_pole);
     }
     if (self->m_stickY > 0.3f) {
         vector3 oldGrip = self->m_grip[self->m_hand];
         vector3 oldPosition = self->Position();
         MoveActiveHandPoleClimbing__13CPlayerObjectFf(self, elapsed);
-        vector3 move = fn_80179508(self);
+        vector3 move = PositionBetweenHandsOnPole__13CPlayerObjectCFv(self);
         move -= self->Position();
         if (!Move__6CActorFRC7vector3P18CCollisionSubspacei(self, move, 0, 0)) {
             if (self->m_pole == 0) {
@@ -155,10 +155,10 @@ void fn_80170988(CPlayerObject* self, float elapsed) {
             SetPosition__6CActorFRC7vector3(self, oldPosition);
         }
         if (self->m_atPoleEnd) {
-            fn_80196D60(self, 3.1415927f);
+            TurnPlayerByRadians__13CPlayerObjectFf(self, 3.1415927f);
             vector3 forward = ForwardInWorld__6CActorCFv(self);
             forward.SetLength(6.0f);
-            fn_8019945C(self, 0.2f, forward, 1);
+            SetVelocityOverride__13CPlayerObjectFRC7vector3fi(self, 0.2f, forward, 1);
             self->SetState(1);
             self->m_poleTimer = 0.25f;
         } else if (startY == self->Position().y) {

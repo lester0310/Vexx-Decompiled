@@ -5,7 +5,7 @@ float Formula_B45TrandCS100__Fv(void) {
     return (float)x_rand__Fv() * 4.6566129e-10f * 45.0f - 100.0f;
 }
 
-float fn_801A9998(void) {
+float Formula_0o075__Fv(void) {
     return 0.075f;
 }
 }

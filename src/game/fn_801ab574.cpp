@@ -19,7 +19,7 @@ void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void* actorRef);
 void BackwardInWorld__6CActorCFv(Vec3*, const void* actor);
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
     void* level, CCollision& col, void* actor, int flags, const Vec3& pos, const Vec3& dir, float radius);
-void fn_8011A308(void* self, int arg);
+void ResetFollowCoordinates__18CThirdPersonCameraFi(void* self, int arg);
 void fn_802153F8(int a, const Vec3* pos);
 
 void fn_801AB574(char* self) {
@@ -58,12 +58,12 @@ void fn_801AB574(char* self) {
 
         if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
                 level, *hit, act, 3, offsetOrOrigin, dir, lbl_80280F4C) != 0) {
-            fn_8011A308(self, 1);
+            ResetFollowCoordinates__18CThirdPersonCameraFi(self, 1);
         } else {
             fn_802153F8(fn_801ACA04(self), dest);
         }
     } else {
-        fn_8011A308(self, 1);
+        ResetFollowCoordinates__18CThirdPersonCameraFi(self, 1);
     }
 }
 }

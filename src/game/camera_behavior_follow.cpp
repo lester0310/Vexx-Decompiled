@@ -377,7 +377,7 @@ vector3 FocusActorPosition__18CThirdPersonCameraCFv(const CActor*);             
 float fn_8020FD30(const CActor*);                   // Radius3__25CFreeFollowCameraBehaviorCFv
 void TurnOn__15CCameraBehaviorFv(CActor*);
 void Setup__15CCameraBehaviorFv(CActor*);
-void fn_80117414(float current, float target, float& result, float rate, int ticks);    // FloatBlend__FffRffi
+void FloatBlend__FffRffi(float current, float target, float& result, float rate, int ticks);    // FloatBlend__FffRffi
 
 void push_back__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRC7vector3(PointList*, const vector3&);       // push_back
 void fn_80256644(PointList*, unsigned int);         // reserve
@@ -778,7 +778,7 @@ void HaltMaintainingLookatRelativeVector__25CFreeFollowCameraBehaviorFv(CFreeFol
 }
 
 // 0x80215500
-void fn_80215500(CFreeFollowCameraBehavior* self) { fn_80117414(self->unknown1816, self->unknown1812, self->unknown1816, 0.1f, 1); }
+void fn_80215500(CFreeFollowCameraBehavior* self) { FloatBlend__FffRffi(self->unknown1816, self->unknown1812, self->unknown1816, 0.1f, 1); }
 
 // 0x8021553C
 void fn_8021553C(CFreeFollowCameraBehavior* self, float value) { self->unknown1804 = value; }

@@ -34,7 +34,7 @@ int fn_801EFB08(PadWait* self, PadOpponent* opponent, float elapsed) {
             }
         }
         const Vec3& place = board->pads[pad].actor->Position();
-        fn_8019BA54(opponent, place);
+        MoveTo__11CBaseVexxAIFRC7vector3(opponent, place);
         opponent->speed = FlatDistance(player, place) > lbl_8031ED18 ? lbl_8027D4E4 : lbl_8027D4E0;
         return 0;
     }
@@ -69,7 +69,7 @@ int fn_801EFB08(PadWait* self, PadOpponent* opponent, float elapsed) {
     opponent->pad = next;
     const Vec3& place = board->pads[next].actor->Position();
     if (jumps) {
-        fn_8019BA54(opponent, place);
+        MoveTo__11CBaseVexxAIFRC7vector3(opponent, place);
         opponent->speed = lbl_8027D4E4;
         opponent->actions.Add(TimedAction(0, FlatDistance(player, place) * 0.0625f));
         return 0;
@@ -84,18 +84,18 @@ int fn_801EFB08(PadWait* self, PadOpponent* opponent, float elapsed) {
         if (x_acos__Ff(Dot(way, direction)) > 0.5235988f) {
             if (opponent->speed > slow) {
                 self->time = 0.0f;
-                fn_8019BA54(opponent, place);
+                MoveTo__11CBaseVexxAIFRC7vector3(opponent, place);
                 opponent->speed = slow;
                 return 0;
             } else {
-                fn_8019BA54(opponent, place);
+                MoveTo__11CBaseVexxAIFRC7vector3(opponent, place);
                 opponent->speed = slow;
                 return 0;
             }
             return 0;
         }
     }
-    fn_8019BA54(opponent, place);
+    MoveTo__11CBaseVexxAIFRC7vector3(opponent, place);
     opponent->speed = lbl_8027D4E4;
     return 0;
 }
@@ -119,7 +119,7 @@ void fn_801F00BC(PadWait*, PadOpponent* opponent) {
     }
     opponent->previousPad = opponent->pad;
     opponent->pad = nearest;
-    fn_8019BA54(opponent, board->pads[nearest].actor->Position());
+    MoveTo__11CBaseVexxAIFRC7vector3(opponent, board->pads[nearest].actor->Position());
     opponent->speed = lbl_8027D4E4;
     opponent->actions.Add(TimedAction(0, best * 0.0625f));
 }

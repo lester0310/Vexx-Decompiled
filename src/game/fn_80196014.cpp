@@ -3,10 +3,10 @@
 // Symbol: fn_80196014
 
 extern "C" {
-void fn_80181688(void* self, int arg);
+void SetCurrentWalkAnim__13CPlayerObjectF13eMascotAIModei(void* self, int arg);
 
 void fn_80196014(char* self) {
     *(int*)(self + 0x8AC) = 3;
-    fn_80181688(self, 3);
+    SetCurrentWalkAnim__13CPlayerObjectF13eMascotAIModei(self, 3);
 }
 }

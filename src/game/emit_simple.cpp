@@ -499,10 +499,10 @@ extern void fn_801F84D4(void*, void*);
 extern void fn_8024A4C4(void*, void*, void*);
 extern void fn_801F84D8();
 
-// 0x8012BC80 (168 bytes): fn_8012BC80 — render particle chunks at self[540]:
+// 0x8012BC80 (168 bytes): RenderSimples__11CEmitSimpleFv — render particle chunks at self[540]:
 // begin effect item list, call fn_801F84D4, iterate 68-byte items in each
 // 416-byte chunk via fn_8024A4C4, finish with fn_801F84D8.
-void fn_8012BC80(void* self) {
+void RenderSimples__11CEmitSimpleFv(void* self) {
     char* it;
     char* p = *(char**)((char*)self + 488);
     safe_list_effect_item_begin(&it, *(char**)(p + 60) + 8);

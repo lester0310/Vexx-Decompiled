@@ -8,7 +8,7 @@ struct Obj {
 };
 
 extern "C" {
-int fn_80196720(Obj* obj) {
+int IsFlinching__13CPlayerObjectFv(Obj* obj) {
     Sub* s = obj->sub;
     int v = 0;
     int ret = 0;

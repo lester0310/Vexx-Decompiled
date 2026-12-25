@@ -12,7 +12,7 @@ struct V {
     float z;
 };
 
-float fn_80183A28(void* self) {
+float RunningDownhill__13CPlayerObjectCFv(void* self) {
     char* s = (char*)self;
     float result = lbl_8027C190;
     char* phys = *(char**)(s + 276);

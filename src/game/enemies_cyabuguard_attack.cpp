@@ -14,7 +14,7 @@ void DetectPlayerAttack__10CYabuGuardFv(Creature* self) {
             && flatDistanceSquared(self->position, player->position) <= reachSquared
             && distance(fn_800D5650(self, player)) <= 1.3962634f) {
             self->seenAttack = number;
-            fn_801CF914(self, player);
+            SetTargets__10CGeneralAiFP6CActor(self, player);
             self->V76(0);
             self->V76(6);
         }

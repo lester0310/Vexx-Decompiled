@@ -6,7 +6,7 @@ extern const char lbl_802BB708[];
 void* __nw__FUi(unsigned int);
 void __ct__Q26Bosses5CSumoFPCcPCcPCc(void*, void*, void*, void*);
 
-void* fn_801B55CC(void* a, void* b, void* c) {
+void* Make__Q26Bosses6CSumo2FPCcPCcPCc(void* a, void* b, void* c) {
     char* p = (char*)__nw__FUi(1632);
     __ct__Q26Bosses5CSumoFPCcPCcPCc(p, a, b, c);
     *(const void**)(p + 0x260) = lbl_802BB708;

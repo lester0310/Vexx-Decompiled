@@ -1,4 +1,4 @@
-// Vexx (GJXP51) - Span Area 1: fn_80170598
+// Vexx (GJXP51) - Span Area 1: PoleClimbOnAdvance__13CPlayerObjectFR6CActorf
 // Address: 0x80170598 - 0x801706D0 (size 0x138)
 
 struct Vec3 {
@@ -9,7 +9,7 @@ struct Vec3 {
 extern "C" {
 void SetPosition__6CActorFRC7vector3(void* self, const Vec3* pos);
 void* Mesh__6CActorFv(void* self);
-void fn_80170598(void* self) {
+void PoleClimbOnAdvance__13CPlayerObjectFR6CActorf(void* self) {
     char* s = (char*)self;
     char* p = *(char**)(s + 0xa90);
     if (((*(unsigned*)(p + 0x21c) | *(unsigned*)(p + 0x220)) & 0x400) == 0) {

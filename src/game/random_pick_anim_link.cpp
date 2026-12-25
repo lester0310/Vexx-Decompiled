@@ -63,16 +63,16 @@ void* __ct__14CAnimLinkTokenFv(void* self) {
     *(int*)base = 0;
     return self;
 }
-extern void fn_801305D4(void*, int);
+extern void __dt__9CAnimLinkFv(void*, int);
 
 // 0x80130488 (92 bytes): __dt__14CAnimLinkTokenFv — install lbl_802B1730 at +4,
-// release the link at +0 via fn_801305D4(link, 3), then delete self
+// release the link at +0 via __dt__9CAnimLinkFv(link, 3), then delete self
 // when flag & 1.
 void __dt__14CAnimLinkTokenFv(void* self, unsigned int flag) {
     *(void**)((char*)self + 4) = (void*)lbl_802B1730;
     void* link = *(void**)self;
     if (link != 0) {
-        fn_801305D4(link, 3);
+        __dt__9CAnimLinkFv(link, 3);
     }
     if (flag & 1) {
         __builtin_delete(self);
@@ -96,14 +96,14 @@ void AddLink__14CAnimLinkTokenFP14CAnimLinkToken(void* self, void* arg) {
     AddLink__9CAnimLinkFP14CAnimLinkTokenUi(*(void**)self, arg, 100);
 }
 
-// 0x80130548 (68 bytes): fn_80130548 — when the link at self[0] is non-null,
-// release it via fn_801305D4(link, 3) (which deletes it), then zero self[0].
+// 0x80130548 (68 bytes): CancelLink__14CAnimLinkTokenFv — when the link at self[0] is non-null,
+// release it via __dt__9CAnimLinkFv(link, 3) (which deletes it), then zero self[0].
 // The loaded link doubles as the compare value and the call's first argument
 // (retail: lwz r3,0(r31); cmpwi r3,0; bl with r3 still holding the link).
-void fn_80130548(void* self) {
+void CancelLink__14CAnimLinkTokenFv(void* self) {
     void* link = *(void**)self;
     if (link != 0) {
-        fn_801305D4(link, 3);
+        __dt__9CAnimLinkFv(link, 3);
     }
     *(void**)self = 0;
 }
@@ -131,10 +131,10 @@ void* __ct__9CAnimLinkFv(void* self) {
 extern void fn_8024B56C(void*, int);
 extern void RemoveLinks__9CAnimLinkFv(void*);
 
-// 0x801305D4 (76 bytes): fn_801305D4 — CAnimLink dtor (suggested name):
+// 0x801305D4 (76 bytes): __dt__9CAnimLinkFv — CAnimLink dtor (suggested name):
 // RemoveLinks__9CAnimLinkFv(self), release the container at self+12 via fn_8024B56C(self+12,
 // 2), then delete self when the low bit of the flag argument is set.
-void fn_801305D4(void* self, int flags) {
+void __dt__9CAnimLinkFv(void* self, int flags) {
     RemoveLinks__9CAnimLinkFv(self);
     fn_8024B56C((char*)self + 12, 2);
     if (flags & 1) {

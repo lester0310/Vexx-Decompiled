@@ -13,7 +13,7 @@ struct Timer {
 extern "C" {
 extern const float lbl_80282A1C; // -1.0f
 
-void fn_801CF960(void* self);
+void ResetTargets__10CGeneralAiFv(void* self);
 float x_frand__Fff(float min, float max);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float& a, const float& b);
 
@@ -50,7 +50,7 @@ void fn_801BA86C(char* self) {
         float pad[2];
     } fr;
 
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     *(float*)(self + 0x690) = lbl_80282A1C;
     const TimerSpec* tbl = (const TimerSpec*)(self + 0x6FC);
     Setup((Timer*)(self + 0x650), tbl, (int)GetHP(self));

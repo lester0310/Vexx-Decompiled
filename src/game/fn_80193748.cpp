@@ -6,7 +6,7 @@ extern const float lbl_8027CCEC;
 extern const float lbl_8027CCF0;
 void SetStepping__13CPlayerObjectFiff(void* self, int enabled, float first, float second);
 int PlayAnyModeAnimationFrom__6CActorFi(void* self, int animation);
-void fn_801981A4(void* self);
+void SetTwitchAnimTimer__13CPlayerObjectFv(void* self);
 void ZeroPitchAndRoll__13CPlayerObjectFv(void* self);
 
 struct State {
@@ -27,7 +27,7 @@ void IdleSetup__13CPlayerObjectFR6CActor(State* self) {
         self->previous = self->current;
         self->current = 0;
     }
-    fn_801981A4(self);
+    SetTwitchAnimTimer__13CPlayerObjectFv(self);
     self->unknown2624 = 0;
     self->unknown2628 = lbl_8027CCF0;
     ZeroPitchAndRoll__13CPlayerObjectFv(self);

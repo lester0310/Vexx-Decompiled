@@ -28,7 +28,7 @@ static inline char* DynamicCastPlayer(char* actor) {
     return target;
 }
 
-void fn_8016062C(char* self, char* particle) {
+void Apply__33CLinkEventToApplyJinxAttackDamageCFP9CParticle(char* self, char* particle) {
     Vec3 pos;
     {
         const int* s = (const int*)(particle + 0x10);

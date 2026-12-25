@@ -1,7 +1,7 @@
 extern "C" {
-void fn_801B3C10(void* self);
+void EnterPreAttackMode__Q26Bosses5CSumoFv(void* self);
 
 void fn_801B3388(void* self) {
-    fn_801B3C10(self);
+    EnterPreAttackMode__Q26Bosses5CSumoFv(self);
 }
 }

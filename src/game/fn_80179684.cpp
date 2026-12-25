@@ -18,14 +18,14 @@ extern const float lbl_8027A60C; // 0.1f
 extern float lbl_802A7A28; // 0.3f
 extern const Vec3 lbl_8031E3C0;
 
-int fn_80188234(void* self, float arg);
+int JinxCanStandHere__13CPlayerObjectFv(void* self, float arg);
 void WorldDirection__6CActorCFRC7vector3(Vec3* out, const void* self, const Vec3* in);
 SweepProbe* __ct__11CSpaceProbeFPC6CLevelfiRC7vector3RC7vector3RC7vector3(void* probe, void* level, int mask, const Vec3* ax, const Vec3* ay, const Vec3* az, float r);
 int MoveAsFarAsPossibleBy__11CSpaceProbeFfff(void* probe, float x, float y, float z);
-int fn_80175754(void* self, int flag, void* hitData, float arg);
+int GrabCliff__13CPlayerObjectFP6CActorRC10CCollision(void* self, int flag, void* hitData, float arg);
 
 int AttemptCliffGrab__13CPlayerObjectFv(char* self) {
-    if (fn_80188234(self, lbl_8027A604) != 0)
+    if (JinxCanStandHere__13CPlayerObjectFv(self, lbl_8027A604) != 0)
         goto fail;
 
     {
@@ -85,7 +85,7 @@ int AttemptCliffGrab__13CPlayerObjectFv(char* self) {
         char* hit = probe.hitData;
         // Keep self in the same saved register through the final call.
         do {
-            return fn_80175754(self, *(int*)(hit + 52), hit, zero);
+            return GrabCliff__13CPlayerObjectFP6CActorRC10CCollision(self, *(int*)(hit + 52), hit, zero);
         } while (0);
     }
 fail:

@@ -43,7 +43,7 @@ void fn_801D6EF0(CreatureTable* self) {
 // 0x801D6F20 (116 bytes)
 void fn_801D6F20(Creature* self, float time) {
     if (fn_801CD7E8(self)) {
-        fn_801C7148(self, time);
+        MoveTowardsTarget__9CCreatureFf(self, time);
         self->V122(time);
         Update__9CCreatureFf(self, time);
     }

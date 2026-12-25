@@ -25,12 +25,12 @@ void HandleEndOfAnimation__13CPlayerObjectFv(void* player)
     *reinterpret_cast<int*>(static_cast<char*>(player) + 0xA34) = 1;
 }
 
-float fn_80197278(const void* player)
+float Noise__13CPlayerObjectCFv(const void* player)
 {
     return *reinterpret_cast<const float*>(static_cast<const char*>(player) + 0x8A8);
 }
 
-void fn_80197280(void* player, float noise)
+void SetNoise__13CPlayerObjectFf(void* player, float noise)
 {
     *reinterpret_cast<float*>(static_cast<char*>(player) + 0x8A8) = noise;
 }

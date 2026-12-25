@@ -2,7 +2,7 @@ extern "C" {
 extern const float lbl_8027BF18;
 void AddFloatingPhysics__6CActor(void*);
 
-void fn_80181688(char* p, int arg) {
+void SetCurrentWalkAnim__13CPlayerObjectF13eMascotAIModei(char* p, int arg) {
     *(int*)(p + 2220) = arg;
     if (arg == 2) {
         char* phys = *(char**)(p + 280);

@@ -350,12 +350,12 @@ struct InstanceValueConditional {
     int low;                        // 0x20
     int high;                       // 0x24
 };
-int fn_80126780(void* values, const CActor*);
+int FindValue__20CActorInstanceValuesCFRC6CActor(void* values, const CActor*);
 
 int IsTrue__29CInstanceValueLinkConditionalCFR6CActorP6CActorP6CActor(const InstanceValueConditional* self, CActor* target) {
     int result = CLinkConditional_IsTrue(self, target);
     if (result) {
-        int value = fn_80126780(Game()->instanceValues, target);
+        int value = FindValue__20CActorInstanceValuesCFRC6CActor(Game()->instanceValues, target);
         TEST_INTEGER(result, self->test, value, self->low, self->high)
     }
     return result;

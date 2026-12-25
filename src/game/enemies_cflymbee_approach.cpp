@@ -7,10 +7,10 @@ extern "C" {
 // 0x801D1B88 (644 bytes)
 void AdvanceApproachMode__8CFlymbeeFf(Flymbee* self, float time) {
     const float longest = 1.0f;
-    fn_801CF914(self, Player(self));
+    SetTargets__10CGeneralAiFP6CActor(self, Player(self));
     if (self->approachTime >= 0.0f)
         self->approachTime += time;
-    if (fn_801C80E4(self, TargetActor(self->target1312))) {
+    if (IgnoreThisTarget__9CCreatureCFRC6CActor(self, TargetActor(self->target1312))) {
         self->V101();
         return;
     }
@@ -54,7 +54,7 @@ void AdvanceAttackMode__8CFlymbeeFf(Creature* self) {
 // 0x801D1F68 (560 bytes)
 void AdvanceFlankMode__8CFlymbeeFf(Flymbee* self) {
     self->bodyScale = 1.0f;
-    if (fn_801C80E4(self, Player(self))) {
+    if (IgnoreThisTarget__9CCreatureCFRC6CActor(self, Player(self))) {
         self->V111();
     } else if (self->countdown.expired) {
         if (self->chargesAgain) {
@@ -87,7 +87,7 @@ void AdvanceFlankMode__8CFlymbeeFf(Flymbee* self) {
 void AdvanceEvadeMode__8CFlymbeeFf(Flymbee* self) {
     Creature* target = static_cast<Creature*>(TargetActor(self->target1312));
     self->bodyScale = 1.0f;
-    if (!target || fn_801C80E4(self, target)) {
+    if (!target || IgnoreThisTarget__9CCreatureCFRC6CActor(self, target)) {
         self->V111();
     } else if (self->countdown.expired) {
         self->V76(4);

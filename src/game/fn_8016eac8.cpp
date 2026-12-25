@@ -3,7 +3,7 @@ extern const float lbl_8027A1A8;
 extern const float lbl_8027A1AC;
 
 void ReduceVelocity__13CPlayerObjectFf(char* self);
-void fn_8017A820(char* self, int arg);
+void Fall__13CPlayerObjectFi(char* self, int arg);
 
 static inline int ReadMode(const int* m, int isNull) {
     int v = 0;
@@ -16,7 +16,7 @@ void fn_8016EAC8(char* self) {
     ReduceVelocity__13CPlayerObjectFf(self);
 
     if (*(int*)(self + 0x84C) == 0) {
-        fn_8017A820(self, 1);
+        Fall__13CPlayerObjectFi(self, 1);
         return;
     }
 

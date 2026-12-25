@@ -7,8 +7,8 @@ extern "C" {
 extern const float lbl_8027A724;
 
 void fn_802256C0(void*);
-int fn_8017E100(void*, void*);
-void fn_8017E210(void*, void*);
+int CanCarryActor__13CPlayerObjectFRC6CActor(void*, void*);
+void LiftActor__13CPlayerObjectFP6CActor(void*, void*);
 float fn_800D5650(void*, void*);
 
 class CActorTree {
@@ -44,7 +44,7 @@ int PickUpNearbyCarryableActor__13CPlayerObjectFv(char* self) {
 
         for (CActorTree::CIterator it(tree); it.HasMore(); fn_802256C0(&it)) {
             char* actor = (char*)*it;
-            if (actor != self && fn_8017E100(self, actor)) {
+            if (actor != self && CanCarryActor__13CPlayerObjectFRC6CActor(self, actor)) {
                 if (chosen == 0) {
                     chosen = actor;
                     best = fn_800D5650(self, chosen);
@@ -63,7 +63,7 @@ int PickUpNearbyCarryableActor__13CPlayerObjectFv(char* self) {
         acc2 = acc;
     }
     if (chosen != 0) {
-        fn_8017E210(self, chosen);
+        LiftActor__13CPlayerObjectFP6CActor(self, chosen);
         result = 1;
     }
     return result;

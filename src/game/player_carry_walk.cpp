@@ -17,7 +17,7 @@ static inline int InWater(char* self, const Vec3* pt) {
     return res;
 }
 
-int fn_80184194(char* self, float* outHeight, const float* range) {
+int ApproximateNearbyWaterSurface__13CPlayerObjectCFRfRCf(char* self, float* outHeight, const float* range) {
     struct {
         Vec3 p1;  // 8(r1)
         int pad0;

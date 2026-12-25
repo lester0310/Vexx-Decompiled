@@ -2,11 +2,11 @@
 extern "C" {
 extern const float lbl_80281EDC;
 
-void fn_801CF960(void*);
+void ResetTargets__10CGeneralAiFv(void*);
 void SetGravityEffect__6CActorf(void*, float);
 
 void fn_801B4138(char* self) {
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     *(int*)(self + 0x5D0) += 1;
     char* p = *(char**)(self + 0x144);
     bool present = p != 0;

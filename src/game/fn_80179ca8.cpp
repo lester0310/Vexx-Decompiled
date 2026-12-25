@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - fn_80179ca8
 // Address: 0x80179CA8 - 0x8017A108 (size 0x460)
-// Symbol: fn_80179CA8
+// Symbol: KeepOnPoleWhileClimbingIt__13CPlayerObjectFv
 //
 // Keeps the player attached to the side of a pole: moves them to their grip point and turns them with
 // the pole. When the second move is blocked they are placed there directly, facing away from the pole.
@@ -105,8 +105,8 @@ struct CPlayerObject;
 struct CPlayerObject;
 
 extern "C" {
-vector3 fn_80179508(const CPlayerObject*); // where the player hangs on the pole
-float fn_80178FF0(const CPlayerObject*, const CActor*);
+vector3 PositionBetweenHandsOnPole__13CPlayerObjectCFv(const CPlayerObject*); // where the player hangs on the pole
+float ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor(const CPlayerObject*, const CActor*);
 int Move__6CActorFRC7vector3P18CCollisionSubspacei(CPlayerObject*, const vector3&, void*, int);
 void GetRotations__6CActorCFP7radian3(const CPlayerObject*, vector3*);
 float x_ModAngle__Ff(float);
@@ -127,8 +127,8 @@ static inline float YawFrom(const vector3& from, const vector3& to) {
     return d.Yaw();
 }
 
-extern "C" int fn_80179CA8(CPlayerObject* self) {
-    vector3 move = fn_80179508(self);
+extern "C" int KeepOnPoleWhileClimbingIt__13CPlayerObjectFv(CPlayerObject* self) {
+    vector3 move = PositionBetweenHandsOnPole__13CPlayerObjectCFv(self);
     move -= self->Position();
     if (move.Length() != 0.0f && !Move__6CActorFRC7vector3P18CCollisionSubspacei(self, move, 0, 0)) {
         return 0;
@@ -137,7 +137,7 @@ extern "C" int fn_80179CA8(CPlayerObject* self) {
     vector3 rotations = self->Rotations();
     if (yaw != rotations.y + self->m_poleAngle) {
         self->Angles().y = yaw - self->m_poleAngle;
-        vector3 target = fn_80179508(self);
+        vector3 target = PositionBetweenHandsOnPole__13CPlayerObjectCFv(self);
         vector3 step = target;
         step -= self->Position();
         if (!Move__6CActorFRC7vector3P18CCollisionSubspacei(self, step, 0, 0)) {
@@ -145,8 +145,8 @@ extern "C" int fn_80179CA8(CPlayerObject* self) {
             GetRotations__6CActorCFP7radian3(self, &angles);
             angles.y = x_ModAngle__Ff(YawFrom(self->Position(), self->m_pole->Position()) + 3.1415927f);
             SetRotations__6CActorFRC7radian3(self, angles);
-            SetPosition__6CActorFRC7vector3(self, fn_80179508(self));
-            self->m_poleAngle = fn_80178FF0(self, self->m_pole);
+            SetPosition__6CActorFRC7vector3(self, PositionBetweenHandsOnPole__13CPlayerObjectCFv(self));
+            self->m_poleAngle = ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor(self, self->m_pole);
         }
     }
     return 1;

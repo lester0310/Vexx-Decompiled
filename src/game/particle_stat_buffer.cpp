@@ -11,9 +11,9 @@ struct StatBuffer {
 extern "C" {
 extern void* x_memset__FPvii(void*, int, int);
 
-// 0x8012BD28 (72 bytes): fn_8012BD28 — CPPStatBuffer ctor (suggested name):
+// 0x8012BD28 (72 bytes): __ct__13CPPStatBufferFv — CPPStatBuffer ctor (suggested name):
 // zero self[0] and self[0x88], then memset(self+8, 0, 128); returns self.
-void* fn_8012BD28(StatBuffer* self) {
+void* __ct__13CPPStatBufferFv(StatBuffer* self) {
     self->field0 = self->field88 = 0;
     x_memset__FPvii(self->data, 0, sizeof(self->data));
     return self;

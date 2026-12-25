@@ -10,7 +10,7 @@ static inline char* EnsureFloatingPhysics(char* self) {
     return *(char**)(self + 0x118);
 }
 
-void fn_801815D8(char* self) {
+void LoseCurrentPowerup__13CPlayerObjectFv(char* self) {
     switch (*(int*)(self + 0x8AC)) {
     case 1:
         ActivateTimeWarp__6CLevelFfff(*(void**)(self + 0x58), 0.0f, 0.0f, 0.0f);

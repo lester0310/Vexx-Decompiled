@@ -128,7 +128,7 @@ extern const char lbl_80276240[]; // "$\\data\\levels\\world4\\gate_beta\\gate_b
 
 void NarrateLink__5CGameFP6CActorPCce(void* game, CActor* actor, const char* fmt, ...);
 void DeterminePauseMenuHintText(const CSpecialCaseLinkEvent* self, CActor* a1, CActor* a2);
-void fn_801986D8(CActor*);
+void MovedByLinkEvent__13CPlayerObjectFv(CActor*);
 void LogWarning__5CGameFPCce(void* game, const char* msg, ...);
 void CorrectWorldAndHeartCounters(const CSpecialCaseLinkEvent* self, CActor* actor, bool flag);
 void AdjustCreditTextTimer__21CSpecialCaseLinkEventCFR6CActorR6CActor(const CSpecialCaseLinkEvent* self, CActor* a1, CActor* a2);
@@ -156,7 +156,7 @@ extern "C" void Apply__21CSpecialCaseLinkEventCFP6CActorP6CActorP6CActor(const C
     case 1: {
         CActor* a = ActorCast<&lbl_802A7A0C>(source);
         if (a != 0) {
-            fn_801986D8(a);
+            MovedByLinkEvent__13CPlayerObjectFv(a);
         }
         break;
     }

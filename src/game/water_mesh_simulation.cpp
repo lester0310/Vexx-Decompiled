@@ -1036,7 +1036,7 @@ struct FollowCameraParameters {
     float unknown52;
 };
 
-extern "C" void fn_80117414(float current, float target, float& result, float rate, int ticks);    // FloatBlend__FffRffi
+extern "C" void FloatBlend__FffRffi(float current, float target, float& result, float rate, int ticks);    // FloatBlend__FffRffi
 
 // Rays from a camera to a ring of points around what it looks at.
 class CTerrainAvoidanceCone {
@@ -1169,13 +1169,13 @@ public:
             target = unknown748 * (unknown1108 * 0.0174532924f);
             rate = 0.2f;
         }
-        fn_80117414(relativeTurn, target, relativeTurn, rate, 1);
+        FloatBlend__FffRffi(relativeTurn, target, relativeTurn, rate, 1);
     }
     void UpdateDesiredYOffset() {
         float target = 0.0f;
         if (unknown752 != 0.0f && unknown1116 != 0.0f)
             target = -unknown752 * unknown1116;
-        fn_80117414(relativeHeight, target, relativeHeight, 0.1f, 1);
+        FloatBlend__FffRffi(relativeHeight, target, relativeHeight, 0.1f, 1);
     }
     float Distance() const { return unknown744; }
     void CalculateCommonDeltas();
@@ -1183,15 +1183,15 @@ public:
     void MarkActorsToBeEnded();
     void RemoveEndedActorsToKeepInView();
     void UpdateActorsToKeepInViewPositions();
-    void BlendActorPullWeightTowardDesired() { fn_80117414(pullWeight, desiredPullWeight, pullWeight, 0.1f, 1); }
-    void BlendAdditionalRadiusTowardsDesired() { fn_80117414(additionalRadius, desiredAdditionalRadius, additionalRadius, 0.1f, 1); }
+    void BlendActorPullWeightTowardDesired() { FloatBlend__FffRffi(pullWeight, desiredPullWeight, pullWeight, 0.1f, 1); }
+    void BlendAdditionalRadiusTowardsDesired() { FloatBlend__FffRffi(additionalRadius, desiredAdditionalRadius, additionalRadius, 0.1f, 1); }
     void CalculateDesiredAdditionalRadius();
     void CalculateCurrentFinalLookatPosition();
     void AdvanceRadii() {
-        fn_80117414(radius1, desiredRadius1, radius1, 0.1f, 1);
-        fn_80117414(radius2, desiredRadius2, radius2, 0.1f, 1);
-        fn_80117414(radius3, desiredRadius3, radius3, 0.1f, 1);
-        fn_80117414(radius4, desiredRadius4, radius4, 0.1f, 1);
+        FloatBlend__FffRffi(radius1, desiredRadius1, radius1, 0.1f, 1);
+        FloatBlend__FffRffi(radius2, desiredRadius2, radius2, 0.1f, 1);
+        FloatBlend__FffRffi(radius3, desiredRadius3, radius3, 0.1f, 1);
+        FloatBlend__FffRffi(radius4, desiredRadius4, radius4, 0.1f, 1);
     }
     void AdvanceVerticalDifferenceRangeExtents() {
         float below = desiredBelow;
@@ -1200,8 +1200,8 @@ public:
         float above = desiredAbove;
         if (overrideAbove != -1.0f)
             above = overrideAbove;
-        fn_80117414(distanceBelow, below, distanceBelow, 0.1f, 1);
-        fn_80117414(distanceAbove, above, distanceAbove, 0.1f, 1);
+        FloatBlend__FffRffi(distanceBelow, below, distanceBelow, 0.1f, 1);
+        FloatBlend__FffRffi(distanceAbove, above, distanceAbove, 0.1f, 1);
     }
     float DesiredDistanceFromFollowPoint(float distance) const;
     bool IsWithinRadius1(float distance) const { return distance < Radius1(); }
@@ -1429,7 +1429,7 @@ void UpdateActorsToKeepInViewWeights__25CFreeFollowCameraBehaviorFv(CFreeFollowC
         } else {
             rate = 0.1f;
         }
-        fn_80117414(info->weight, weight, info->weight, rate, 1);
+        FloatBlend__FffRffi(info->weight, weight, info->weight, rate, 1);
     }
 }
 
@@ -1658,7 +1658,7 @@ vector3 CalculateDesiredPosition__25CFreeFollowCameraBehaviorFf(CFreeFollowCamer
     vector3 from = start;
     from.y = 0.0f;
     vector3 next = LinearVector3Blend__FRC7vector3RC7vector3fi(from, desired, blend, ticks);
-    fn_80117414(start.y, y, next.y, self->verticalBlend, ticks);
+    FloatBlend__FffRffi(start.y, y, next.y, self->verticalBlend, ticks);
     return next;
 }
 
@@ -1905,7 +1905,7 @@ void UpdateLookatYBlend__25CFreeFollowCameraBehaviorFf(CFreeFollowCameraBehavior
     }
     if (self->unknown1804 > 0.0f)
         self->desiredLookatBlend = self->unknown1804;
-    fn_80117414(self->lookatBlend, self->desiredLookatBlend, self->lookatBlend, 0.03f, 1);
+    FloatBlend__FffRffi(self->lookatBlend, self->desiredLookatBlend, self->lookatBlend, 0.03f, 1);
     self->lookatBlend = Greater(0.0f, Lesser(1.0f, self->lookatBlend));
 }
 
@@ -1959,7 +1959,7 @@ void CalculateCurrentDefaultLookatPosition__25CFreeFollowCameraBehaviorFv(CFreeF
         point = FocusActorTrackingPosition__18CThirdPersonCameraFv(GetThirdPersonCamera__15CCameraBehaviorCFv(self));
     }
     if (!(Camera__15CCameraBehaviorCFv(self)->cameraFlags & 16))
-        fn_80117414(self->lookatPrevious.y, point.y, point.y, self->lookatBlend, 1);
+        FloatBlend__FffRffi(self->lookatPrevious.y, point.y, point.y, self->lookatBlend, 1);
     self->lookatPrevious = point;
 }
 }
@@ -2022,7 +2022,7 @@ void UpdateYawSpeed__25CFreeFollowCameraBehaviorFff(CFreeFollowCameraBehavior* s
         }
         if (difference < 0.0f)
             speed = -speed;
-        fn_80117414(self->yawSpeed, speed, self->yawSpeed, turning ? 0.15f : 1.0f, static_cast<int>(time / lbl_8026D6B8));
+        FloatBlend__FffRffi(self->yawSpeed, speed, self->yawSpeed, turning ? 0.15f : 1.0f, static_cast<int>(time / lbl_8026D6B8));
         if ((self->yawFlags & 1) && fn_80210E54(self, speed * 0.25f))
             self->yawWanted = 0;
     } else {
@@ -2034,7 +2034,7 @@ void UpdateYawSpeed__25CFreeFollowCameraBehaviorFff(CFreeFollowCameraBehavior* s
             speed = 0.0f;
         if (speed != 0.0f && self->yawSpeed == 0.0f)
             Camera__15CCameraBehaviorCFv(self)->TurnedByUser();
-        fn_80117414(self->yawSpeed, speed, self->yawSpeed, 0.75f, static_cast<int>(time / lbl_8026D6B8));
+        FloatBlend__FffRffi(self->yawSpeed, speed, self->yawSpeed, 0.75f, static_cast<int>(time / lbl_8026D6B8));
     }
     if (self->debug)
         PrintToScreen(lbl_80309C0C, 10.0f, 360.0f, "Des. Yaw Spd : %6.3f", self->yawSpeed);
@@ -2049,7 +2049,7 @@ void Update__15CCameraBehaviorFf(CCameraBehavior*, float time);     // Update__1
 void AddPositionToCamera__15CCameraBehaviorFRC7vector3Q214CBlendedCamera17ePositionPriorityiPc(CCameraBehavior*, const vector3& position, int priority, int, const char* name);   // AddPositionToCamera
 void AddLookAtPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPCc(CActor* camera, const vector3& point, float weight, int priority, int, const char* name);
 void fn_8011531C(CActor* camera);                   // HandleUserInducedMovementEnding__14CBlendedCameraFv
-const char* fn_8013A098(const char* format, ...);
+const char* fs__FPCce(const char* format, ...);
 void fn_80215500(CFreeFollowCameraBehavior*);
 int fn_80215428(const CFreeFollowCameraBehavior*);  // JustFinishedUserInducedSpin
 vector3 DesiredLookatMaintainingRelativeVector__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior*);    // DesiredLookatMaintainingRelativeVector
@@ -2069,7 +2069,7 @@ inline void CFreeFollowCameraBehavior::UpdatePositionVerticalBlendSpeed() {
     const vector3& place = position;
     vector3 follow = fn_80210670(this);
     desiredVerticalBlend = DesiredPositionVerticalBlendSpeed__25CFreeFollowCameraBehaviorCFf(this, place.y - follow.y);
-    fn_80117414(verticalBlend, desiredVerticalBlend, verticalBlend, 0.1f, 1);
+    FloatBlend__FffRffi(verticalBlend, desiredVerticalBlend, verticalBlend, 0.1f, 1);
 }
 inline void CFreeFollowCameraBehavior::MarkActorsToBeEnded() {
     if (followed.size()) {
@@ -2142,7 +2142,7 @@ void fn_80212A38(CFreeFollowCameraBehavior* self, float time) {
     self->BlendAdditionalRadiusTowardsDesired();
     fn_80215500(self);
     if (self->debug)
-        fn_8013A098("User Add. Rad. : %6.3f", self->unknown1816);
+        fs__FPCce("User Add. Rad. : %6.3f", self->unknown1816);
     UpdateLookatYBlend__25CFreeFollowCameraBehaviorFf(self, time);
     CalculateCurrentDefaultLookatPosition__25CFreeFollowCameraBehaviorFv(self);
     fn_8020F860(self);

@@ -102,8 +102,8 @@ struct CActor {
 struct CPlayerObject;
 
 extern "C" {
-float fn_80196D00(CPlayerObject*, CActor*);
-float fn_80196D34(CPlayerObject*);
+float PoleTopExtent__13CPlayerObjectFP6CActor(CPlayerObject*, CActor*);
+float DistanceFromRootToBottomOfFeet__13CPlayerObjectCFv(CPlayerObject*);
 }
 
 struct CPlayerObject : CActor {
@@ -114,8 +114,8 @@ struct CPlayerObject : CActor {
 
     vector3 PolePoint() {
         vector3 point = m_pole->Position();
-        point.y = fn_80196D00(this, m_pole);
-        point.y += fn_80196D34(this);
+        point.y = PoleTopExtent__13CPlayerObjectFP6CActor(this, m_pole);
+        point.y += DistanceFromRootToBottomOfFeet__13CPlayerObjectCFv(this);
         return point;
     }
 };
@@ -124,7 +124,7 @@ extern "C" {
 int Move__6CActorFRC7vector3P18CCollisionSubspacei(CPlayerObject*, const vector3&, void*, int);
 }
 
-extern "C" int fn_8017124C(CPlayerObject* self) {
+extern "C" int KeepOnPoleWhileSittingOnIt__13CPlayerObjectFv(CPlayerObject* self) {
     vector3 move = self->PolePoint();
     move -= self->Position();
     if (move.Length() != 0.0f && !Move__6CActorFRC7vector3P18CCollisionSubspacei(self, move, 0, 0)) {

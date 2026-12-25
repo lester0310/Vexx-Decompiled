@@ -60,9 +60,9 @@ extern const float lbl_8026E8E8;
 extern const float lbl_8026E8EC;
 extern const float lbl_8026E8F0;
 
-// 0x80124208 (156 bytes): fn_80124208 — ctor calling base __ct__7CWidgetFUiPCc +
+// 0x80124208 (156 bytes): __ct__18CTimedDebugMessageFPCcf — ctor calling base __ct__7CWidgetFUiPCc +
 // SetTimer__6CActorFf, installing vtable lbl_802B11A0 at +608, initializing 6 floats.
-void* fn_80124208(void* self, void* a2, float f) {
+void* __ct__18CTimedDebugMessageFPCcf(void* self, void* a2, float f) {
     __ct__7CWidgetFUiPCc(self, 0x400000, a2);
     *(void**)((char*)self + 608) = lbl_802B11A0;
     SetTimer__6CActorFf(self, f);

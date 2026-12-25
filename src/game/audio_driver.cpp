@@ -116,8 +116,8 @@ AudioDriver::AudioDriver(const char* name, int mode, float rate, unsigned int me
     x_memset__FPvii(&listener, 0, sizeof(listener));
     x_memset__FPvii(&behavior, 0, sizeof(behavior));
     SetFileName(name);
-    fn_8014DC8C(name, path);
-    char* header = fn_8014CDFC(name);
+    MyExtractPath__FPCUcPUc(name, path);
+    char* header = PlatformReadFile__FPCc(name);
     if (header) {
         x_memcpy_pointer(&fileID, header, 4);
         x_memcpy_pointer(&numberOfItems, header + 4, 4);
@@ -428,13 +428,13 @@ int AudioDriver::DiskInterface() {
                     if (object->LoadData(reply.data, reply.size)) {
                         object->state = ITEM_LOADED;
                         if (object->header.type != ITEM_INVALID) {
-                            fn_8014BAC0(object);
+                            PlatformGetSoundMemHeader__FP10ItemObjectPvi(object);
                             if (instance) instance->PostLoadOperations(false);
                         }
                     }
                     break;
                 case ITEM_READ_STREAM_HEADER:
-                    if (fn_8014A6A0(instance, reply.data, reply.size)) {
+                    if (PlatformGetStreamHeader__FP13AudioInstancePvi(instance, reply.data, reply.size)) {
                         object->state = ITEM_FIND_STREAM_SEEK_SET;
                     } else {
                         object->ReleaseDataMemory();
@@ -461,7 +461,7 @@ int AudioDriver::DiskInterface() {
                     if (instance) instance->PostLoadOperations(false);
                     break;
                 case ITEM_LOADED:
-                    if (PlatformGetStreamStatus__FP13AudioInstance(instance) == 12 && PlatformLoadStreamBuffer__FP13AudioInstancePvi(instance, reply.data, reply.size)) fn_8014DA88(instance, 10);
+                    if (PlatformGetStreamStatus__FP13AudioInstance(instance) == 12 && PlatformLoadStreamBuffer__FP13AudioInstancePvi(instance, reply.data, reply.size)) PlatformSetStreamStatus__FP13AudioInstance18INSTANCELOADSTATUS(instance, 10);
                     break;
                 }
                 diskState = DISK_IDLE;

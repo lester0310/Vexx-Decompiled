@@ -29,7 +29,7 @@ extern "C" {
 void ReduceVelocity__13CPlayerObjectFf(void*);
 vector3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion*);
 int FollowBehavior__13CJinxedCameraCFv(void*);
-vector3 fn_8017F180(void*, float);
+vector3 GetLiftActorPositionForTime__13CPlayerObjectFf(void*, float);
 vector3 WorldPosition__6CActorCFRC7vector3(void*, const vector3&);
 vector3 LinearVector3Blend__FRC7vector3RC7vector3fi(void*, const vector3&, float, int);
 void SetPosition__6CActorFRC7vector3(void*, const vector3&);
@@ -58,7 +58,7 @@ static inline void Zero(vector3& v) {
     v.x = v.y = v.z = 0.0f;
 }
 
-extern "C" void fn_80171CB0(char* self, float dt) {
+extern "C" void LiftActorAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
     ReduceVelocity__13CPlayerObjectFf(self);
 
     float speed = Speed(self);
@@ -68,7 +68,7 @@ extern "C" void fn_80171CB0(char* self, float dt) {
         if (Speed(self) > 0.35f) {
             vector3 offset(0.0f, -0.05f, 0.21f);
             offset *= speed;
-            vector3 target = fn_8017F180(self, Speed(self)) + offset;
+            vector3 target = GetLiftActorPositionForTime__13CPlayerObjectFf(self, Speed(self)) + offset;
             vector3 pos = LinearVector3Blend__FRC7vector3RC7vector3fi(*(char**)(self + 3376) + 72, WorldPosition__6CActorCFRC7vector3(self, target), 0.3f, 1);
             SetPosition__6CActorFRC7vector3(*(void**)(self + 3376), pos);
             angles.x = GetLiftActorRotationForTime__13CPlayerObjectFf(self, Speed(self)) - speed * -0.20943951606750488f;

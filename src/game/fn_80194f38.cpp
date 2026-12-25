@@ -1,21 +1,21 @@
 // Vexx (GJXP51) - Span Area 1: fn_80194f38
 // Address: 0x80194F38 - 0x8019501C (size 0xE4)
-// Symbol: fn_80194F38 (fn_80194F38)
+// Symbol: CrouchedSkidAdvance__13CPlayerObjectFR6CActorf (CrouchedSkidAdvance__13CPlayerObjectFR6CActorf)
 
 extern "C" {
 extern const float m_ZeroVector__6CActor[3];
 extern const float lbl_8027CD8C;
 extern const float lbl_8027CD90;
 
-void fn_8016C84C(void* self);
+void CrouchedIdleAdvance__13CPlayerObjectFR6CActorf(void* self);
 int CanStandFromCrouch__13CPlayerObjectFv(void* self);
 void AddPhysics__6CActorFv(void* self);
 int fn_80251790(void* self, int index);
 void PlayAnyModeAnimationFrom__6CActorFi(void* self, int value);
 
-void fn_80194F38(void* self) {
+void CrouchedSkidAdvance__13CPlayerObjectFR6CActorf(void* self) {
     char* p = static_cast<char*>(self);
-    fn_8016C84C(self);
+    CrouchedIdleAdvance__13CPlayerObjectFR6CActorf(self);
     if (CanStandFromCrouch__13CPlayerObjectFv(self) == 0) {
         if (*reinterpret_cast<void**>(p + 0x114) == 0) {
             AddPhysics__6CActorFv(self);

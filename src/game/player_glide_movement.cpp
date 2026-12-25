@@ -20,7 +20,7 @@ void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion*);
 void fn_80117474(radian3*, int, float, float, float);
 float x_ModAngle2__Ff(float);
 void SetRotations__6CActorFRC7radian3(void*, const radian3&);
-void fn_8016ADB8(void*, float);
+void CalculateGlidingTurning__13CPlayerObjectFf(void*, float);
 }
 
 class CPlayerObject {
@@ -51,7 +51,7 @@ void CPlayerObject::CalculateGlidingMovement(float elapsed) {
     SetRotations__6CActorFRC7radian3(p, angles);
 
     CalculateGlidingVelocity(elapsed);
-    fn_8016ADB8(p, elapsed);
+    CalculateGlidingTurning__13CPlayerObjectFf(p, elapsed);
 
     if (*(int*)(p + 0xF4) != 0) {
         BuildAngles__15CSchizoRotationFRC10quaternion(&angles, (const quaternion*)(p + 0xF8));

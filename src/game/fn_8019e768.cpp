@@ -6,9 +6,9 @@ extern const char lbl_80273BF4[];
 void* FindHistoryItem__10CHistoriesCFPCcUs(void* histories, const char* name, unsigned short id);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void* game, void* item, int, int, int, int, int);
 void ResetHistoryToStartOfGame__Q28MiniGame16CMiniGameRefereeCFv(void* self);
-void fn_8019B670(void* self, int flags);
+void __dt__13CStateMachineFv(void* self, int flags);
 
-void fn_8019E768(void* self, int flags) {
+void __dt__Q28MiniGame16CMiniGameRefereeFv(void* self, int flags) {
     void* vtable = &lbl_802B68B8;
     void* game = _g_JinxedGame;
     *(void**)((char*)self + 0x260) = vtable;
@@ -18,6 +18,6 @@ void fn_8019E768(void* self, int flags) {
         *(void**)((char*)self + 0x2C8) = 0;
         ResetHistoryToStartOfGame__Q28MiniGame16CMiniGameRefereeCFv(self);
     }
-    fn_8019B670(self, flags);
+    __dt__13CStateMachineFv(self, flags);
 }
 }

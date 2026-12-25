@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801935f4
 // Address: 0x801935F4 - 0x80193624 (size 0x30)
-// Symbol: fn_801935F4 (fn_801935F4)
+// Symbol: LockoutAirControl__13CPlayerObjectFf (LockoutAirControl__13CPlayerObjectFf)
 
 
 
@@ -8,7 +8,7 @@ extern "C" {
 extern const float lbl_8027CCA0;
 extern const float lbl_8027CCA4;
 
-void fn_801935F4(void *object, float value) {
+void LockoutAirControl__13CPlayerObjectFf(void *object, float value) {
     char *bytes = (char *)object;
     *(float *)(bytes + 0xB00) = value;
     *(float *)(bytes + 0xAFC) = value == lbl_8027CCA0 ?

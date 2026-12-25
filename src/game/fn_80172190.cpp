@@ -9,15 +9,15 @@ extern const float lbl_8027A344; // 1.0f
 
 void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void* self);
 void fn_801934FC(void* self, float angle);
-void fn_8016A2E8(void* self, int a, void* b);
+void CalculateUnitForwardAlongGround__13CPlayerObjectFiRC7vector3(void* self, int a, void* b);
 float ReduceVelocity__13CPlayerObjectFf(void* self, float dt);
-float fn_8016B604(void* self);
-float fn_8017F8D8(void* self);
+float CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(void* self);
+float CurrentRateOfDeceleration__13CPlayerObjectCFv(void* self);
 void AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(void* self, float dt, float arg);
-void fn_8017A820(void* self, int flag);
+void Fall__13CPlayerObjectFi(void* self, int flag);
 void SetCarriedActorPositionRotation__13CPlayerObjectFv(void* self);
 
-void fn_80172190(char* self, float dt) {
+void WalkCarryingActorAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
     typedef void (*VFn)(void*, int);
     if (*(void**)(self + 0xD30) == 0) {
         *(unsigned int*)(self + 0x44) &= ~0x01000000U;
@@ -28,14 +28,14 @@ void fn_80172190(char* self, float dt) {
 
     CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(self);
     fn_801934FC(self, (*(float*)(self + 0x2A4) * lbl_8027A340) * dt);
-    fn_8016A2E8(self, 0, self + 0x940);
+    CalculateUnitForwardAlongGround__13CPlayerObjectFiRC7vector3(self, 0, self + 0x940);
     float f31 = ReduceVelocity__13CPlayerObjectFf(self, dt);
-    *(float*)(self + 0x848) = fn_8016B604(self);
-    *(float*)(self + 0x848) *= fn_8017F8D8(self);
+    *(float*)(self + 0x848) = CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(self);
+    *(float*)(self + 0x848) *= CurrentRateOfDeceleration__13CPlayerObjectCFv(self);
     AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(self, dt, f31);
 
     if (*(int*)(self + 0x84C) == 0) {
-        fn_8017A820(self, 0);
+        Fall__13CPlayerObjectFi(self, 0);
         return;
     }
 

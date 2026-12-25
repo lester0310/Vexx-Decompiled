@@ -1,7 +1,7 @@
 extern "C" {
 extern const float lbl_80281EAC;
 
-void fn_801CF960(void*);
+void ResetTargets__10CGeneralAiFv(void*);
 void SetCollides__6CActorFi(void*, int);
 void* Player__6CLevelCFi(void*, int);
 void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
@@ -18,8 +18,8 @@ struct TargetB38B8 {
     int field_5d4;     // 0x5d4
 };
 
-void fn_801B38B8(TargetB38B8* self) {
-    fn_801CF960(self);
+void CommonKnockoutSetup__Q26Bosses5CSumoFv(TargetB38B8* self) {
+    ResetTargets__10CGeneralAiFv(self);
     SetCollides__6CActorFi(self, 0);
     self->field_450 = lbl_80281EAC;
     self->field_454 = lbl_80281EAC;

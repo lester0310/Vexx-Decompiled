@@ -6,7 +6,7 @@ struct Sub {
 extern "C" {
 int fn_80178218(void*);
 
-int fn_80196A84(void* self) {
+int IsOnWaterSurface__13CPlayerObjectCFv(void* self) {
     int ret = 0;
     int c = fn_80178218(self);
     Sub* s2 = (Sub*)c;

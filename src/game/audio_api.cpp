@@ -61,7 +61,7 @@ public:
 
 extern AudioDriver* DriverPointer __asm__("DriverPointer__11AudioDriver");
 extern "C" char lbl_802A678C[];
-extern "C" void fn_8014DC8C(const char* path, char* result);
+extern "C" void MyExtractPath__FPCUcPUc(const char* path, char* result);
 
 static inline bool HasDriver() { return DriverPointer != 0; }
 
@@ -73,7 +73,7 @@ int AAA_Initialize(char* path, int a, float b, unsigned int c, VECTORBehavior* b
     return DriverPointer->status;
 }
 
-int fn_8013B0F0() {
+int AAA_ShutDown() {
     int result = -2;
     if (DriverPointer)
         result = DriverPointer->fn_801474B0();
@@ -201,7 +201,7 @@ int AAA_Get3DParameterModulatorValue(AudioInstance* instance, int name, void* va
     return instance->Get3DParameterModulatorValue(name, value);
 }
 
-int fn_8013B728(int a, int b) {
+int AAA_Set3dListenerValue(int a, int b) {
     if (!HasDriver())
         return -2;
     return DriverPointer->Set3dListenerValue__11AudioDriverFUiP20AAA_THREE_D_LISTENER(a, b);
@@ -214,10 +214,10 @@ int AAA_Get3dListenerValue(AAA_THREE_D_LISTENER* listener) {
 }
 
 void AAA_InitializeHelperAppPath(const char* path) {
-    fn_8014DC8C(path, lbl_802A678C);
+    MyExtractPath__FPCUcPUc(path, lbl_802A678C);
 }
 
-int fn_8013B7F0(int a) {
+int AAA_ReserveStreamBuffers(int a) {
     if (!HasDriver())
         return -2;
     return DriverPointer->ReserveStreamBuffers__11AudioDriverFi(a);
@@ -230,7 +230,7 @@ int fn_8013B83C(int a) {
     return 0;
 }
 
-int fn_8013B870(int config, bool flag) {
+int AAA_SetSpeakerConfiguration(int config, bool flag) {
     if (!HasDriver())
         return -2;
     return DriverPointer->SpeakerConfig(config, flag);

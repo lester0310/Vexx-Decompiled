@@ -4,7 +4,7 @@ extern const float lbl_8027A594;
 
 void BuildAngles__15CSchizoRotationFRC10quaternion(float*, const void*);
 void SetRotations__6CActorFRC7radian3(void*, const float*);
-void* fn_80197AB0(void*);
+void* GetJinxedCamera__13CPlayerObjectFv(void*);
 void UseUnderwaterSwimCam__13CJinxedCameraFi(void*, int);
 void* FluidRegionContaining__6CLevelCFRC7vector3(void*, const float*);
 
@@ -41,8 +41,8 @@ void ExitWater__13CPlayerObjectFv(void* player)
     SetRotations__6CActorFRC7radian3(
         player, reinterpret_cast<const float*>(&angles));
 
-    if (fn_80197AB0(player) != 0)
-        UseUnderwaterSwimCam__13CJinxedCameraFi(fn_80197AB0(player), 0);
+    if (GetJinxedCamera__13CPlayerObjectFv(player) != 0)
+        UseUnderwaterSwimCam__13CJinxedCameraFi(GetJinxedCamera__13CPlayerObjectFv(player), 0);
 
     if (*reinterpret_cast<int*>(p + 0x8AC) == 3)
     {

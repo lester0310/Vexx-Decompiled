@@ -35,7 +35,7 @@ void AdvanceAttackMode__8CFlopperFf(Creature* self) {
     SetTargets__10CGeneralAiFRC7vector3(self, player->position);
     self->value1192 = -1.0f;
     if (self->V145(player)) {
-        fn_801CF960(self);
+        ResetTargets__10CGeneralAiFv(self);
         self->V76(15);
     } else if (!(self->value1308 > 0.0f) && player->InvulnerableTime() < 0.0001f && !player->IsDead()
         && distance(self->Position().y - player->Position().y) <= self->animation->attackHeight) {
@@ -69,7 +69,7 @@ void AdvanceAttackMode__8CFlopperFf(Creature* self) {
 // 0x801D0B28 (480 bytes)
 void fn_801D0B28(FlyingEnemy* self) {
     const float time = 0.75f;
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     self->V116();
     SetRendered__6CActorFi(self, 1);
     ChangeAngles(self).x += 0.7853982f;

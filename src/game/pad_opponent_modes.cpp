@@ -11,7 +11,7 @@ void fn_801F033C(PadOpponent* self) {
     wait->time = -1.0f;
     wait->table = lbl_802D0B50;
     wait->word8 = -1.0f;
-    fn_8019B83C(self, 0, wait);
+    AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, wait);
 }
 
 // 0x801F039C (112 bytes)

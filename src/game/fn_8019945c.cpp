@@ -6,7 +6,7 @@ extern "C" {
 extern const float lbl_8027CFAC;
 float x_sqrt__Ff(float);
 
-void fn_8019945C(char* self, Vec3* vec, int flag, float f) {
+void SetVelocityOverride__13CPlayerObjectFRC7vector3fi(char* self, Vec3* vec, int flag, float f) {
     *(float*)(self + 0x814) = f;
     Vec3* dst = (Vec3*)(self + 0x808);
     *dst = *vec;

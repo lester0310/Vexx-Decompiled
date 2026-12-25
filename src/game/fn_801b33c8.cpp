@@ -3,9 +3,9 @@
 // Symbol: fn_801B33C8
 
 extern "C" {
-void fn_801B3CF8(void* self);
+void ExitPreAttackMode__Q26Bosses5CSumoFv(void* self);
 
 void fn_801B33C8(void* self) {
-    fn_801B3CF8(self);
+    ExitPreAttackMode__Q26Bosses5CSumoFv(self);
 }
 }

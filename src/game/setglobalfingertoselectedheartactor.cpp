@@ -15,7 +15,7 @@ struct CActorIterator {
 };
 
 extern "C" {
-struct CHeartRecord* fn_801564E4(CJinxedGame*); // progress of the hearts
+struct CHeartRecord* HeartHistory__11CJinxedGameCFv(CJinxedGame*); // progress of the hearts
 int HeartsInWorld(int world);
 int AbsoluteHeartNumber(int world, int heart);
 int x_sprintf__FPcPCce(char*, const char*, ...);
@@ -145,7 +145,7 @@ extern "C" void SetGlobalFingerToSelectedHeartActor(void*, CActor* player, int m
     CJinxedGame* game = _g_JinxedGame;
     CMenuRef ref(player->m_owner);
     CMenu* menu = ref.m_menu;
-    CHeartRecord* record = fn_801564E4(game);
+    CHeartRecord* record = HeartHistory__11CJinxedGameCFv(game);
     if (menu == 0 || menu->m_items.size() <= 2) {
         LogWarning__5CGameFPCce(game, lbl_80276470);
         return;

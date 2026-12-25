@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801bae68
 // Address: 0x801BAE68 - 0x801BB0E4 (size 0x27C)
-// Symbol: fn_801BAE68
+// Symbol: EnterJumpTurnMode__Q26Bosses12CMonsterYabuFv
 
 struct vector3 {
     float x, y, z;
@@ -30,12 +30,12 @@ float x_frand__Fff(float, float);
 void x_sincos__FfRfRf(float, float&, float&);
 void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3*, const vector3*, float, float);
 void AddPhysics__6CActorFv(void*);
-void fn_801CF960(void*);
+void ResetTargets__10CGeneralAiFv(void*);
 void* Player__6CLevelCFi(void*, int);
 void fn_801D3550(void*, const vector3&);
 void UseGroundInfo__6CActorFi(void*, int);
 
-void fn_801BAE68(char* self) {
+void EnterJumpTurnMode__Q26Bosses12CMonsterYabuFv(char* self) {
     if (*(unsigned char*)(self + 1883) == 0) {
         *(int*)(self + 1704) = 0;
         vector3 dir;
@@ -101,7 +101,7 @@ void fn_801BAE68(char* self) {
         *(float*)(self + 900) = lbl_80282A68;
     }
 
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     char* sub = self + 1368;
     char* player = (char*)Player__6CLevelCFi(*(char**)(self + 88), 0);
     fn_801D3550(sub, *(vector3*)(player + 72));

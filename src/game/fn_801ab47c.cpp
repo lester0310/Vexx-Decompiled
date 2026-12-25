@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 2: fn_801ab47c
 // Address: 0x801AB47C - 0x801AB574 (size 0xF8)
-// Symbol: fn_801AB47C (fn_801AB47C)
+// Symbol: CanGoToFirstPerson__13CJinxedCameraFv (CanGoToFirstPerson__13CJinxedCameraFv)
 
 extern "C" {
 extern char lbl_802A7A0C[];
@@ -8,7 +8,7 @@ int FollowBehavior__13CJinxedCameraCFv(void*);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void*);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(void* info, void* base);
 
-int fn_801AB47C(void* thisPtr) {
+int CanGoToFirstPerson__13CJinxedCameraFv(void* thisPtr) {
     char* p = (char*)thisPtr;
     int ret = 0;
     int has;

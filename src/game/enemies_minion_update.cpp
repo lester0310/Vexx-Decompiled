@@ -23,7 +23,7 @@ void Begin__13CShadowMinionFv(Minion* self) {
 void Update__13CShadowMinionFf(Minion* self, float time) {
     if (!fn_801CD7E8(self))
         return;
-    fn_801C7148(self, time);
+    MoveTowardsTarget__9CCreatureFf(self, time);
     self->V122(time);
     if (ModeNumber(self) != 20 && ModeNumber(self) != 19 && ModeNumber(self) != 21)
         self->V119();

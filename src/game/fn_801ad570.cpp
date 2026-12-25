@@ -11,7 +11,7 @@ char* Camera__15CCameraBehaviorCFv(void* self);
 void SetPosition__6CActorFRC7vector3(void* self, const vector3& pos);
 float x_1oversqrt__Ff(float);
 
-void fn_801AD570(char* self) {
+void CalculateLineOfSight__23CMiniGameCameraBehaviorFv(char* self) {
     if (!Camera__15CCameraBehaviorCFv(self)) return;
     vector3 diff;
     vector3* d = &diff;

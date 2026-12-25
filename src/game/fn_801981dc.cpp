@@ -5,7 +5,7 @@ int GetRandomIdleTwitchAnimMode__13CPlayerObjectFv(void*);
 int PlayAnyModeAnimationFrom__6CActorFi(void*, int);
 float x_frand__Fff(float, float);
 
-int fn_801981DC(char* self, float dt) {
+int BeginIdleTwitchAnim__13CPlayerObjectFf(char* self, float dt) {
     char* p = self;
     if (*(int*)(p + 0x26c) != 0 && *(unsigned int*)(p + 0xa3c) <= 1) {
         float v = *(float*)(p + 0x270) - dt;

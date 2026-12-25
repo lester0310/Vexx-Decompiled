@@ -42,7 +42,7 @@ int ChooseEvadeAnimationOverlay__5CHulkFv() {
 void Update__5CHulkFf(Creature* self, float time) {
     if (fn_801CD7E8(self)) {
         if (self->ModeId() != 8) {
-            fn_801C7148(self, time);
+            MoveTowardsTarget__9CCreatureFf(self, time);
             self->V122(time);
         }
         Update__9CCreatureFf(self, time);
@@ -54,7 +54,7 @@ int ParseProperty__5CHulkFR15CTextFileParser(Creature* self, TextFileParser* par
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80284F08) != 0)
         parsed = 1;
-    else if (fn_801CDF4C(self, parser) != 0)
+    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;
     return parsed;
 }
@@ -67,8 +67,8 @@ int fn_801D5ED8() {
 // 0x801D5EE0 (160 bytes)
 int fn_801D5EE0(Creature* self) {
     Creature* player = Player(self);
-    if (!fn_801C80E4(self, player) && player->InvulnerableTime() < 0.0001f)
-        return fn_801C5C48(self);
+    if (!IgnoreThisTarget__9CCreatureCFRC6CActor(self, player) && player->InvulnerableTime() < 0.0001f)
+        return EnterFlankOrNextBestMode__9CCreatureFv(self);
     return self->V76(2);
 }
 

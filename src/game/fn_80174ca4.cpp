@@ -116,7 +116,7 @@ int IsCollisionClimbable__13CPlayerObjectCFRC10CCollision(CPlayerObject*, const 
 void SetCollides__6CActorFi(CActor*, int);
 vector3 TargetEdge__10CCollisionCFi(const CCollision*, int edge); // direction of an edge
 int fn_801EAE7C(void*, const vector3& from, const vector3& to);
-int fn_80188234(CPlayerObject*, float);
+int JinxCanStandHere__13CPlayerObjectFv(CPlayerObject*, float);
 void fn_80174920(CPlayerObject*);
 vector3 fn_8017416C(const CPlayerObject*); // where the player hangs
 void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
@@ -283,7 +283,7 @@ extern "C" int GrabLedge__13CPlayerObjectFP6CActorRC10CCollision(CPlayerObject* 
             }
         }
     }
-    if (fn_80188234(self, 0.0f)) {
+    if (JinxCanStandHere__13CPlayerObjectFv(self, 0.0f)) {
         SetCollides__6CActorFi(self, 1);
         return 0;
     }

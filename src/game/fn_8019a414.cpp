@@ -5,9 +5,9 @@
 
 
 extern "C" {
-const char *fn_801931F0(void);
+const char *PrivateModeTable__13CPlayerObjectFv(void);
 
 const char *ModeTable__12CPlayerProxyCFv(void) {
-    return fn_801931F0();
+    return PrivateModeTable__13CPlayerObjectFv();
 }
 }

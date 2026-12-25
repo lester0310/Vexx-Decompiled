@@ -17,7 +17,7 @@ struct Timer {
 extern "C" {
 extern const float lbl_80282934; // 1.2f
 
-void fn_801C3A0C(void* self);
+void Setup__9CCreatureFv(void* self);
 void link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
 float x_frand__Fff(float min, float max);
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float& a, const float& b);
@@ -52,7 +52,7 @@ static inline void Setup(Timer* t, const TimerSpec* table, int hp) {
 
 void Setup__Q26Bosses12CMonsterYabuFv(char* self) {
     float clampArgs[4];
-    fn_801C3A0C(self);
+    Setup__9CCreatureFv(self);
     link__t8safe_ptr1Z6CActorP6CActor(self + 0x680, self);
 
     const TimerSpec* tbl = (const TimerSpec*)(self + 0x6FC);

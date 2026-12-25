@@ -12,9 +12,9 @@ void SetActive__6CActorFi(void* actor, int active);
 void SetPosition__6CActorFRC7vector3(void* actor, const Vec3* pos);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void* actor, int flag);
 void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* out, const void* quat);
-void fn_801CF960(void* self);
+void ResetTargets__10CGeneralAiFv(void* self);
 
-void fn_801AEF60(char* self) {
+void TransformBackIntoMummy__Q26Bosses10CMummyBallFv(char* self) {
     SetActive__6CActorFi(*(void**)(self + 0x588), 1);
     SetPosition__6CActorFRC7vector3(*(void**)(self + 0x588), (const Vec3*)(self + 0x48));
 
@@ -65,6 +65,6 @@ void fn_801AEF60(char* self) {
         ((VFnF)*(void**)(vt + 0x3AC))(self + *(short*)(vt + 0x3A8), lbl_80281550);
     }
 
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
 }
 }

@@ -7,7 +7,7 @@ int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_ty
 void link__t8safe_ptr1Z6CActorP6CActor(void* safePtr, void* actor);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void* safePtr);
 
-void* fn_80182754(void* player) {
+void* GetBlendedCamera__13CPlayerObjectFv(void* player) {
     char* p = (char*)player;
     char* safePtr = p + 0x864;
     if (*(int*)(safePtr + 8) == 0) {

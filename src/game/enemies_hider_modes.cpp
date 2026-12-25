@@ -6,7 +6,7 @@
 extern "C" {
 // 0x801DFE1C (56 bytes)
 void Setup__6CSliphFv(Creature* self) {
-    fn_801C3A0C(self);
+    Setup__9CCreatureFv(self);
     self->flags68 |= 4096;
 }
 
@@ -33,7 +33,7 @@ int fn_801DFFD8(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285FA4))
         parsed = 1;
-    else if (fn_801CDF4C(self, parser))
+    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser))
         parsed = 1;
     return parsed;
 }
@@ -51,7 +51,7 @@ void fn_801E0048(Creature* self) {
 
 // 0x801E00A8 (140 bytes)
 void AdvanceIdleMode__6CSliphFf(Creature* self) {
-    if (!fn_801C80E4(self, Player(self))) {
+    if (!IgnoreThisTarget__9CCreatureCFRC6CActor(self, Player(self))) {
         self->V132();
     } else if (self->countdown.expired) {
         self->V76(21);

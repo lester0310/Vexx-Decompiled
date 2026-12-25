@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8016cabc
 // Address: 0x8016CABC - 0x8016CD20 (size 0x264)
-// Symbol: fn_8016CABC
+// Symbol: TurnBodyInFirstPersonMode__13CPlayerObjectFf
 
 struct radian3 {
     float x, y, z;
@@ -22,11 +22,11 @@ extern const float lbl_8027A108; // 0.1f
 
 void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
 float x_ModAngle2__Ff(float);
-void fn_80117414(float* val, int ticks, float current, float target, float rate);
+void FloatBlend__FffRffi(float* val, int ticks, float current, float target, float rate);
 void SetRotations__6CActorFRC7radian3(void*, const radian3&);
 void PlayAnyModeAnimationFrom__6CActorFi(void*, int);
 
-void fn_8016CABC(char* self, float dt) {
+void TurnBodyInFirstPersonMode__13CPlayerObjectFf(char* self, float dt) {
     radian3 rot;
     if (*(int*)(self + 244) != 0) {
         BuildAngles__15CSchizoRotationFRC10quaternion(&rot, *(quaternion*)(self + 248));
@@ -64,7 +64,7 @@ void fn_8016CABC(char* self, float dt) {
         } while (0);
 
         int ticks = (int)(dt / lbl_8026D6B8);
-        fn_80117414((float*)(self + 3452), ticks, *(float*)(self + 3452),
+        FloatBlend__FffRffi((float*)(self + 3452), ticks, *(float*)(self + 3452),
                     speedRatio * lbl_8027A0FC + lbl_8027A0F0, lbl_8027A108);
 
         float rotStep = lbl_8027A0F4;

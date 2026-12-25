@@ -19,7 +19,7 @@ static inline void VCall40(void* obj, int arg) {
     func((char*)obj + offset, arg);
 }
 
-void fn_8015A23C(void* thisPtr, void* actor) {
+void SetHudProxy__8CGameHUDFP6CActor(void* thisPtr, void* actor) {
     char* self = (char*)thisPtr;
     void* safePtr = self + 0x298;
     link__t8safe_ptr1Z6CActorP6CActor(safePtr, actor);

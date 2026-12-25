@@ -3,9 +3,9 @@
 // Symbol: fn_801B5470
 
 extern "C" {
-void fn_801B58FC(void* self);
+void AdvanceEdgeGrabMode__Q26Bosses6CSumo2Ff(void* self);
 
 void fn_801B5470(void* self) {
-    fn_801B58FC(self);
+    AdvanceEdgeGrabMode__Q26Bosses6CSumo2Ff(self);
 }
 }

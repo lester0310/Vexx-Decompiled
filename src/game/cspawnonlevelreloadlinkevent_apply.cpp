@@ -18,7 +18,7 @@ void __as__Q25x_std6stringFRCQ25x_std6string(void*, const void*);
 void BuildAngles__15CSchizoRotationFRC10quaternion(Vector3*, const void*);
 void SetHistoryItem__12CHistoryItemFUi(void*, int);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
-void fn_8015832C(void*, int);
+void __dt__15CLevelEntryTaskFv(void*, int);
 void NarrateLink__5CGameFP6CActorPCce(void*, CActor*, const char*, ...);
 void* SetLevelEntryTasks__11CJinxedGameFv(void*);
 void Add__15CLevelEntryTasksFP15CLevelEntryTask(void*, void*);
@@ -79,7 +79,7 @@ void CSpawnOnLevelReloadLinkEvent::Apply(CActor* a, CActor* b, CActor* target) c
     if (*(int*)(name - 8) == 0) {
         LogWarning__5CGameFPCce(game, lbl_80276910);
         if (task != 0) {
-            fn_8015832C(task, 3);
+            __dt__15CLevelEntryTaskFv(task, 3);
         }
     } else {
         NarrateLink__5CGameFP6CActorPCce(game, target, lbl_80276944, name);

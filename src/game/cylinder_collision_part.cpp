@@ -18,7 +18,7 @@ extern const float lbl_8026E30C, lbl_8026E310, lbl_8026E314, lbl_8026E318;
 // Boundary tolerance (zero), origin (zero), and wireframe segments (12).
 extern const float lbl_8026E31C, lbl_8026E320, lbl_8026E324;
 float x_sqrt__Ff(float);
-void fn_80125598(const CylinderVec3*, const CylinderVec3*, const unsigned int*, float);
+void RenderCylinderWireFrame__9RenderingFRC7vector3RC7vector35colorf(const CylinderVec3*, const CylinderVec3*, const unsigned int*, float);
 
 void fn_801229DC(CCylinderCollisionPart* self, float r)
 {
@@ -65,7 +65,7 @@ void Render__22CCylinderCollisionPartCF5color(const CCylinderCollisionPart* self
     p->x = lbl_8026E320;
     p->y = lbl_8026E320;
     p->z = lbl_8026E320;
-    fn_80125598(p, &self->m_Dimensions, &frame.copy, lbl_8026E324);
+    RenderCylinderWireFrame__9RenderingFRC7vector3RC7vector35colorf(p, &self->m_Dimensions, &frame.copy, lbl_8026E324);
 }
 
 // TestIntersectionWithSphere

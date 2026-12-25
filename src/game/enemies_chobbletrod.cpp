@@ -6,7 +6,7 @@
 extern "C" {
 // 0x801D58DC (72 bytes)
 void sym_CHobbleTrod_EnterApproachMode(Brute* self) {
-    fn_801CF914(self, Player(self));
+    SetTargets__10CGeneralAiFP6CActor(self, Player(self));
     self->word1416 = 0;
 }
 

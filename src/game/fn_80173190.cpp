@@ -28,7 +28,7 @@ float x_ModAngle2__Ff(float angle);
 void* ModeInfo__6CActorCFi(void* self, int id);
 char* GetModeAnimation__6CActorCFPC14CActorModeInfo(void* self, void* anim);
 char* Mesh__6CActorFv(void* self);
-void fn_8017A820(void* self, int flag);
+void Fall__13CPlayerObjectFi(void* self, int flag);
 
 static inline const Vec3* GetVel(const char* self) {
     const char* phys = *(const char* const*)(self + 0x114);
@@ -104,7 +104,7 @@ void fn_80173190(char* self) {
     }
 
     if (*(int*)(self + 0x84C) == 0) {
-        fn_8017A820(self, 1);
+        Fall__13CPlayerObjectFi(self, 1);
     }
 }
 }

@@ -38,7 +38,7 @@ void fn_801E269C(Creature* self) {
 
 // 0x801E26D0 (72 bytes)
 void Setup__6CGhostFv(Creature* self) {
-    fn_801C3A0C(self);
+    Setup__9CCreatureFv(self);
     self->byte944 = 1;
     self->fixedSpeeds = 1;
     SetAlpha__6CActorFf(self, 0.0f);
@@ -46,7 +46,7 @@ void Setup__6CGhostFv(Creature* self) {
 
 // 0x801E2718 (96 bytes)
 void Update__6CGhostFf(Creature* self, float time) {
-    fn_801C7148(self, time);
+    MoveTowardsTarget__9CCreatureFf(self, time);
     self->V122(time);
     Update__9CCreatureFf(self, time);
 }
@@ -142,7 +142,7 @@ void AdvanceFadeAwayMode__6CGhostFf(Creature* self) {
 
 // 0x801E2B7C (148 bytes)
 void fn_801E2B7C(Creature* self) {
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     self->value1308 = self->attackTime.Pick();
 }
 
@@ -150,7 +150,7 @@ void fn_801E2B7C(Creature* self) {
 void EnterDieMode__6CGhostFv(Creature* self) {
     self->V13(6, self, lbl_802A7E18);
     self->V117(0.0f);
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
 }
 
 // 0x801E2C88 (68 bytes)
@@ -189,7 +189,7 @@ int fn_801E2D78(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80286528) != 0)
         parsed = 1;
-    else if (fn_801CDF4C(self, parser) != 0)
+    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;
     return parsed;
 }
@@ -197,7 +197,7 @@ int fn_801E2D78(Creature* self, TextFileParser* parser) {
 // 0x801E2DE0 (116 bytes)
 void fn_801E2DE0(Creature* self, float time) {
     if (fn_801CD7E8(self)) {
-        fn_801C7148(self, time);
+        MoveTowardsTarget__9CCreatureFf(self, time);
         self->V122(time);
         Update__9CCreatureFf(self, time);
     }
@@ -260,7 +260,7 @@ int ParseProperty__8CSnickerFR15CTextFileParser(Creature* self, TextFileParser* 
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80286590) != 0)
         parsed = 1;
-    else if (fn_801CDF4C(self, parser) != 0)
+    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser) != 0)
         parsed = 1;
     return parsed;
 }
@@ -272,7 +272,7 @@ void DoAttack__8CSnickerFv(Creature* self) {
 
 // 0x801E30A4 (64 bytes)
 void EnterSwoopAttackMode__8CSnickerFv(Creature* self) {
-    fn_801CF914(self, Player(self));
+    SetTargets__10CGeneralAiFP6CActor(self, Player(self));
 }
 
 // 0x801E30E4 (72 bytes)

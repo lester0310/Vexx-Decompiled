@@ -23,7 +23,7 @@ public:
 extern "C" {
 void fn_80158BF4(int, int);
 void fn_8015938C(CWorldActor*, CActor*);
-void fn_8015A730(CActor*, int);
+void DismissCounters__8CGameHUDFv(CActor*, int);
 void RemoveRenderGridPlacement__6CActorFv(CActor*);
 void CActor__RemoveUpdateGridPlacement(CActor*);
 void SetRenderGridPlacement__6CActorFv(CActor*);
@@ -63,7 +63,7 @@ CActor* fn_801591F0(CWorldActor* self, CLevel* level) {
         SetUpdateGridPlacement__6CActorFv(&actor);
         HideLetterBoxBars__8CGameHUD(&actor);
     }
-    fn_8015A730(self->actor.get(), 1);
+    DismissCounters__8CGameHUDFv(self->actor.get(), 1);
     return self->actor;
 }
 }

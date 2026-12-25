@@ -3,9 +3,9 @@
 // Symbol: fn_80196060
 
 extern "C" {
-void fn_801815D8(void* self);
+void LoseCurrentPowerup__13CPlayerObjectFv(void* self);
 
 void fn_80196060(void* self) {
-    fn_801815D8(self);
+    LoseCurrentPowerup__13CPlayerObjectFv(self);
 }
 }

@@ -83,10 +83,10 @@ Mesh* Mesh__6CActorCFv(ClimbingPlayer*);
 float GetAnimationDuration__5CMeshCFi(Mesh*, int animation);
 void fn_800D6328(ClimbingPlayer*, int bone);
 void fn_800D62F0(ClimbingPlayer*, int bone);
-void fn_80198F18(ClimbingPlayer*, Vec3);
+void ClimbLeap__13CPlayerObjectF7vector3(ClimbingPlayer*, Vec3);
 void fn_80198F9C(ClimbingPlayer*);
 int AttemptCliffGrab__13CPlayerObjectFv(ClimbingPlayer*);
-int fn_801746A0(ClimbingPlayer*, Vec3 place, float distance);
+int MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectF7vector3f(ClimbingPlayer*, Vec3 place, float distance);
 
 int fn_801EB9D8(CPlayerClimb*);
 Vec3 GetClimbingHandPosition__12CPlayerClimbF26ePlayerCurrentlyMovingHand(CPlayerClimb*, int hand);

@@ -279,7 +279,7 @@ void fn_801A0F64();
 void fn_801A2C04();
 int fn_800343CC();
 void fn_8003444C(int);
-int fn_8013B870(int, int);  // sets the speaker configuration
+int AAA_SetSpeakerConfiguration(int, int);  // sets the speaker configuration
 void CSoundManager__PauseAll(CSoundManager*);
 void TriggerLinks__6CLevelFsP6CActorPCv(CLevel*, short, CActor*, const void*);  // CLevel::TriggerLinks
 void fn_80050484(CLevel*);
@@ -319,12 +319,12 @@ CActor* fn_8024EFB4(const char*, const char*, const char*);
 CActor* fn_801E4220(const char*, const char*, const char*);
 CActor* CPlayerProxy____ct(const char*, const char*, const char*);
 CActor* Make__Q26Bosses12CMonsterYabuFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801B0078(const char*, const char*, const char*);
+CActor* Make__Q26Bosses6CMummyFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801AE968(const char*, const char*, const char*);
-CActor* fn_801BE6DC(const char*, const char*, const char*);
+CActor* Make__Q26Bosses12CNormalYabu1FPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q26Bosses12CNormalYabu2FPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801B47AC(const char*, const char*, const char*);
-CActor* fn_801B55CC(const char*, const char*, const char*);
+CActor* Make__Q26Bosses6CSumo1FPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__Q26Bosses6CSumo2FPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q36Bosses12CNormalYabu216CYabuBigFireballFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801BCE1C(const char*, const char*, const char*);
 CActor* fn_801BE168(const char*, const char*, const char*);
@@ -423,11 +423,11 @@ void fn_80155F54(CJinxedGame*);
 void fn_80155F58();
 void ExecutePreUpdateTasks__11CJinxedGameFv(CJinxedGame*);
 CHistory* GameHistory__11CJinxedGameCFv(CJinxedGame*);
-CHistory* fn_801563F4(CJinxedGame*);
-CHistory* fn_8015646C(CJinxedGame*);
-CHistory* fn_801564E4(CJinxedGame*);
-CHistory* fn_8015655C(CJinxedGame*);
-CHistory* fn_801565D4(CJinxedGame*);
+CHistory* CheatHistory__11CJinxedGameCFv(CJinxedGame*);
+CHistory* InventoryHistory__11CJinxedGameCFv(CJinxedGame*);
+CHistory* HeartHistory__11CJinxedGameCFv(CJinxedGame*);
+CHistory* OptionsHistory__11CJinxedGameCFv(CJinxedGame*);
+CHistory* FrontEndHistory__11CJinxedGameCFv(CJinxedGame*);
 int CJinxedGame__AbsoluteHeartNumber(int world, int heart);
 }
 
@@ -579,8 +579,8 @@ void Begin__11CJinxedGameFP13CGameSettings(CJinxedGame* self, CGameSettings* set
     self->inventoryHistory = 0;
     self->heartHistory = 0;
     self->playTime = 0.0f;
-    self->optionsHistory = fn_8015655C(self);
-    self->frontEndHistory = fn_801565D4(self);
+    self->optionsHistory = OptionsHistory__11CJinxedGameCFv(self);
+    self->frontEndHistory = FrontEndHistory__11CJinxedGameCFv(self);
     self->optionsHistory->Item(6).Set(_g_Game->unknown216);
     if (self->frontEndHistory) self->frontEndHistory->Item(6).Set(1);
     self->frontEndHistory->Item(9).Set(0);
@@ -602,24 +602,24 @@ void Begin__11CJinxedGameFP13CGameSettings(CJinxedGame* self, CGameSettings* set
     }
     fn_80085678(self->unknown204, "Vexx");
     GameHistory__11CJinxedGameCFv(self);
-    fn_801563F4(self);
-    fn_8015646C(self);
-    fn_801564E4(self);
-    fn_8015655C(self);
-    fn_801565D4(self);
+    CheatHistory__11CJinxedGameCFv(self);
+    InventoryHistory__11CJinxedGameCFv(self);
+    HeartHistory__11CJinxedGameCFv(self);
+    OptionsHistory__11CJinxedGameCFv(self);
+    FrontEndHistory__11CJinxedGameCFv(self);
     fn_801A0F64();
     unsigned char speakers = fn_800343CC();
     switch (speakers) {
     case 0:
-        fn_8013B870(0, 0);
+        AAA_SetSpeakerConfiguration(0, 0);
         self->optionsHistory->Item(15).Set(speakers);
         break;
     case 1:
-        fn_8013B870(1, 0);
+        AAA_SetSpeakerConfiguration(1, 0);
         self->optionsHistory->Item(15).Set(speakers);
         break;
     default:
-        fn_8013B870(1, 0);
+        AAA_SetSpeakerConfiguration(1, 0);
         self->optionsHistory->Item(15).Set(1);
         break;
     }
@@ -660,7 +660,7 @@ int CheckForAndHandleControllersBeingUnplugged__11CJinxedGameFv(CJinxedGame* sel
 }
 
 // 0x80154A58: CJinxedGame::RestartLevel
-void fn_80154A58(CJinxedGame* self, const char* file, const char* start) {
+void RestartLevel__11CJinxedGameFPCcPCc(CJinxedGame* self, const char* file, const char* start) {
     for (int i = int(self->activeLevels.size()) - 1; i >= 0; --i) {
         CLevel* level = self->activeLevels[i];
         if (level->Flags() & LEVEL_FREE_CAMERA) static_cast<CJinxedLevel*>(level)->unknown940->Reset();
@@ -744,25 +744,25 @@ void HandleLoadDataComplete__11CJinxedGameFR15CMemoryUnitData(CJinxedGame* self,
         unsigned char speakers = fn_800343CC();
         if (speakers == 0) {
             self->optionsHistory->Item(15).Set(speakers);
-            fn_8013B870(0, 0);
+            AAA_SetSpeakerConfiguration(0, 0);
         } else {
             CHistoryValue& item = self->optionsHistory->Item(15);
             switch (item.value) {
             case 0:
                 item.Set(1);
-                fn_8013B870(1, 0);
+                AAA_SetSpeakerConfiguration(1, 0);
                 fn_8003444C(1);
                 break;
             case 1:
-                fn_8013B870(1, 0);
+                AAA_SetSpeakerConfiguration(1, 0);
                 fn_8003444C(1);
                 break;
             case 2:
-                fn_8013B870(2, 0);
+                AAA_SetSpeakerConfiguration(2, 0);
                 fn_8003444C(1);
                 break;
             default:
-                fn_8013B870(1, 0);
+                AAA_SetSpeakerConfiguration(1, 0);
                 fn_8003444C(1);
                 break;
             }
@@ -1075,28 +1075,28 @@ void* CreateNavigationData__11CJinxedGameCFv() { return new CJinxedNavData; }
 CHistory* GameHistory__11CJinxedGameCFv(CJinxedGame* self) { return GameHistory(self); }
 
 // 0x801563F4: CJinxedGame::CheatHistory
-CHistory* fn_801563F4(CJinxedGame* self) {
+CHistory* CheatHistory__11CJinxedGameCFv(CJinxedGame* self) {
     if (!self->cheatHistory) self->cheatHistory = FindHistory(lbl_80273D4C);
     return self->cheatHistory;
 }
 
 // 0x8015646C: CJinxedGame::InventoryHistory
-CHistory* fn_8015646C(CJinxedGame* self) {
+CHistory* InventoryHistory__11CJinxedGameCFv(CJinxedGame* self) {
     if (!self->inventoryHistory) self->inventoryHistory = FindHistory(lbl_80273D68);
     return self->inventoryHistory;
 }
 
 // 0x801564E4: CJinxedGame::HeartHistory
-CHistory* fn_801564E4(CJinxedGame* self) { return HeartHistory(self); }
+CHistory* HeartHistory__11CJinxedGameCFv(CJinxedGame* self) { return HeartHistory(self); }
 
 // 0x8015655C: CJinxedGame::OptionsHistory
-CHistory* fn_8015655C(CJinxedGame* self) {
+CHistory* OptionsHistory__11CJinxedGameCFv(CJinxedGame* self) {
     if (!self->optionsHistory) self->optionsHistory = FindHistory(lbl_80273C0C);
     return self->optionsHistory;
 }
 
 // 0x801565D4: CJinxedGame::FrontEndHistory
-CHistory* fn_801565D4(CJinxedGame* self) { return FrontEndHistory(self); }
+CHistory* FrontEndHistory__11CJinxedGameCFv(CJinxedGame* self) { return FrontEndHistory(self); }
 
 // 0x8015664C: CJinxedGame::VexxPowerLevel
 int VexxPowerLevel__11CJinxedGameCFv(CJinxedGame* self) {
@@ -1146,7 +1146,7 @@ int fn_8015678C(CJinxedGame* self) {
 int fn_801567AC(CJinxedGame* self) { return GameHistory(self)->Item(9).value; }
 
 // 0x8015682C: CJinxedGame::SetTotalHeartsCollected
-void fn_8015682C(CJinxedGame* self, int hearts) { GameHistory(self)->Item(9).Set(hearts); }
+void SetTotalHeartsCollected__11CJinxedGameFi(CJinxedGame* self, int hearts) { GameHistory(self)->Item(9).Set(hearts); }
 
 // 0x801568BC
 int CJinxedGame__HeartWasPickedUp(CJinxedGame* self, int world, int heart) {
@@ -1276,12 +1276,12 @@ CActor* fn_8024EFB4(const char*, const char*, const char*);
 CActor* fn_801E4220(const char*, const char*, const char*);
 CActor* CPlayerProxy____ct(const char*, const char*, const char*);
 CActor* Make__Q26Bosses12CMonsterYabuFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801B0078(const char*, const char*, const char*);
+CActor* Make__Q26Bosses6CMummyFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801AE968(const char*, const char*, const char*);
-CActor* fn_801BE6DC(const char*, const char*, const char*);
+CActor* Make__Q26Bosses12CNormalYabu1FPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q26Bosses12CNormalYabu2FPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801B47AC(const char*, const char*, const char*);
-CActor* fn_801B55CC(const char*, const char*, const char*);
+CActor* Make__Q26Bosses6CSumo1FPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__Q26Bosses6CSumo2FPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__Q36Bosses12CNormalYabu216CYabuBigFireballFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801BCE1C(const char*, const char*, const char*);
 CActor* fn_801BE168(const char*, const char*, const char*);
@@ -1348,12 +1348,12 @@ extern const CreationInfo lbl_802734BC[] = {
     {"Attachment", fn_801E4220},
     {"AutoAdmin", CPlayerProxy____ct},
     {"Bosses: MonsterYabu", Make__Q26Bosses12CMonsterYabuFPCcPCcPCc},
-    {"Bosses: Mummy", fn_801B0078},
+    {"Bosses: Mummy", Make__Q26Bosses6CMummyFPCcPCcPCc},
     {"Bosses: MummyBall", fn_801AE968},
-    {"Bosses: NormalYabu1", fn_801BE6DC},
+    {"Bosses: NormalYabu1", Make__Q26Bosses12CNormalYabu1FPCcPCcPCc},
     {"Bosses: NormalYabu2", Make__Q26Bosses12CNormalYabu2FPCcPCcPCc},
-    {"Bosses: Sumo1", fn_801B47AC},
-    {"Bosses: Sumo2", fn_801B55CC},
+    {"Bosses: Sumo1", Make__Q26Bosses6CSumo1FPCcPCcPCc},
+    {"Bosses: Sumo2", Make__Q26Bosses6CSumo2FPCcPCcPCc},
     {"Bosses: YabuBigFireball", Make__Q36Bosses12CNormalYabu216CYabuBigFireballFPCcPCcPCc},
     {"Bosses: YabuShadowWraith", fn_801BCE1C},
     {"Bosses: YabuShadowWraith2", fn_801BE168},

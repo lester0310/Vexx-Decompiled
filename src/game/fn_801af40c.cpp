@@ -12,7 +12,7 @@ void* Player__6CLevelCFi(void* level, int index);
 float x_1oversqrt__Ff(float x);
 void fn_801D3550(void* sub, const Vec3* vec);
 
-void fn_801AF40C(char* self) {
+void EnterLockedOnMode__Q26Bosses10CMummyBallFv(char* self) {
     Vec3 dst;
     if (*(int*)(self + 0x5A0) == 0) {
         char* p1 = (char*)Player__6CLevelCFi(*(void**)(self + 0x58), 0);

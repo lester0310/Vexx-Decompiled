@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_80196b10
 // Address: 0x80196B10 - 0x80196B8C (size 0x7C)
-// Symbol: fn_80196B10 (fn_80196B10)
+// Symbol: WasInWater__13CPlayerObjectCFv (WasInWater__13CPlayerObjectCFv)
 
 struct Sub {
     int pad;
@@ -10,7 +10,7 @@ struct Sub {
 extern "C" {
 int fn_801782D8(void*);
 
-int fn_80196B10(void* self) {
+int WasInWater__13CPlayerObjectCFv(void* self) {
     int ret = 0;
     int c = fn_801782D8(self);
     Sub* s2 = (Sub*)c;

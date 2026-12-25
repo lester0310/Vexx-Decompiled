@@ -7,7 +7,7 @@ extern const float lbl_8027CF08;
 void link__t8safe_ptr1Z6CActorP6CActor(void*);
 void ClearShove__6CActorFv(void*);
 
-void fn_80197E70(char* self) {
+void StartCrushResponse__13CPlayerObjectFP6CActor(char* self) {
     const float* pDmg = &lbl_8027CF08;
     *(float*)(self + 0xd8c) = lbl_8027CF04;
     link__t8safe_ptr1Z6CActorP6CActor(self + 0xd90);

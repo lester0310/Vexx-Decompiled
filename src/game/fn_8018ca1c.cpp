@@ -1,10 +1,10 @@
-// fn_8018CA1C (3024 B), bone callback in the CPlayerObject family
+// ActualLeaningSpineBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4i (3024 B), bone callback in the CPlayerObject family
 // (PS2 name suggestion: CPlayerObject::ActualLeaningSpineBoneCallBack, low).
 // Inverts the orientation (translation cleared) into the matrix at
 // this+0xEB8, builds a roll about the bone's forward axis (angle this+0x3868)
 // and a tilt about the horizontal axis of the smoothed normal at this+0x3858
 // (angle -this+0x3864), both in that local frame, and stores
-// base * (tilt * roll) at this+0xEB8. Twin of fn_8018B1A8 (same inlines).
+// base * (tilt * roll) at this+0xEB8. Twin of ActualLeaningRootBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4i (same inlines).
 //
 // Matching levers: the InvertSRT result is kept in a local. That adds RTL
 // insns that later vanish, which grows GCSE's expression table from 437 to 439
@@ -215,7 +215,7 @@ static inline const matrix4& GetBone(char* d) {
 
 #define OUT (*(matrix4*)(d + 0xEB8))
 
-extern "C" matrix4* fn_8018CA1C(char* d, const matrix4& orient, const matrix4& base, void* e) {
+extern "C" matrix4* ActualLeaningSpineBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4i(char* d, const matrix4& orient, const matrix4& base, void* e) {
     matrix4 rotation = orient;
     rotation.ClearTranslation();
     OUT = rotation;

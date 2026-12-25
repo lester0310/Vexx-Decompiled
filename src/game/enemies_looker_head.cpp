@@ -54,7 +54,7 @@ const Matrix4* HeadTrackCallBack__6CSharkFPC7matrix4PC7matrix4RC7vector3iPv(cons
 
 // 0x801DE078 (372 bytes)
 void EnterRecoverMode__6CSharkFv(Creature* self) {
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     self->StartCountdown(self->recoverTime.Pick());
     self->bodyScale = 1.0f;
     Vec3 ahead = ForwardInWorld__6CActorCFv(self);
@@ -65,7 +65,7 @@ void EnterRecoverMode__6CSharkFv(Creature* self) {
 
 // 0x801DE1EC (416 bytes)
 void AdvancePatrolMode__6CSharkFf(Creature* self) {
-    if (TargetActor(self->target1312) && !fn_801C80E4(self, Player(self)) && Player(self)->InvulnerableTime() < 0.0001f)
+    if (TargetActor(self->target1312) && !IgnoreThisTarget__9CCreatureCFRC6CActor(self, Player(self)) && Player(self)->InvulnerableTime() < 0.0001f)
         self->V102();
     else if (IsAtHome(self) && IsOutsidePatrolRange__9CCreatureCFRC7vector3(self, Position__Q210CGeneralAi7CTargetCFv(&self->target)))
         self->V76(15);

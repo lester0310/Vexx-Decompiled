@@ -4,10 +4,10 @@
 
 extern "C" {
 void Begin__6CActorFv(void *actor);
-void fn_80184420(void *actor);
+void SnapToNearbyGround__13CPlayerObjectFv(void *actor);
 
 void Begin__13CPlayerObjectFv(void *actor) {
     Begin__6CActorFv(actor);
-    fn_80184420(actor);
+    SnapToNearbyGround__13CPlayerObjectFv(actor);
 }
 }

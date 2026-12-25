@@ -5,7 +5,7 @@
 
 
 extern "C" {
-void fn_8015D624(void* object, int mode);
+void ChangeState__14CLetterBoxBarsFQ214CLetterBoxBars9StateType(void* object, int mode);
 
 void Update__14CLetterBoxBarsFf(void* object, float dt) {
     char* bytes = (char*)object;
@@ -15,12 +15,12 @@ void Update__14CLetterBoxBarsFf(void* object, float dt) {
     switch (mode) {
     case 0:
         if (next >= *(float*)(bytes + 0x58)) {
-            fn_8015D624(object, 2);
+            ChangeState__14CLetterBoxBarsFQ214CLetterBoxBars9StateType(object, 2);
         }
         break;
     case 1:
         if (next >= *(float*)(bytes + 0x58)) {
-            fn_8015D624(object, 3);
+            ChangeState__14CLetterBoxBarsFQ214CLetterBoxBars9StateType(object, 3);
         }
         break;
     case 2:

@@ -4,9 +4,9 @@ public:
 };
 
 extern "C" {
-void fn_8015A730(void*, int);
+void DismissCounters__8CGameHUDFv(void*, int);
 void* Player__6CLevelCFi(void*, int);
-void fn_8015C4F4(void*, int);
+void Show__12CHealthMeterFi(void*, int);
 }
 
 struct Sub280 {
@@ -36,10 +36,10 @@ void CGameHUD::Update() {
         }
     }
     if (cond) {
-        fn_8015A730(this, 0);
+        DismissCounters__8CGameHUDFv(this, 0);
     } else {
         if (Player__6CLevelCFi(m_level, 0) != 0) {
-            fn_8015C4F4(m_sub290, 0);
+            Show__12CHealthMeterFi(m_sub290, 0);
         }
     }
 }

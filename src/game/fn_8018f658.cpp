@@ -24,7 +24,7 @@ static inline int ReadMode(int* m) {
     return v;
 }
 
-void fn_8018F658(char* self) {
+void SetupPlayerShadowLightPosition__13CPlayerObjectFv(char* self) {
     int* mode = *(int**)(self + 0x144);
     Vec3 offset;
     Vec3* d = &offset;

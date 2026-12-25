@@ -108,12 +108,12 @@ void* __ct__10CHotPointsFv(void* self) {
     return self;
 }
 extern void fn_80248C8C(void*, int);
-extern void fn_80127348(void*);
+extern void Clear__10CHotPointsFv(void*);
 
-// 0x801272FC (76 bytes): __dt__10CHotPointsFv — init via fn_80127348(self), attach via
+// 0x801272FC (76 bytes): __dt__10CHotPointsFv — init via Clear__10CHotPointsFv(self), attach via
 // fn_80248C8C(self, 2), then delete self if the low bit of flags is set.
 void __dt__10CHotPointsFv(void* self, int flags) {
-    fn_80127348(self);
+    Clear__10CHotPointsFv(self);
     fn_80248C8C(self, 2);
     if (flags & 1) {
         __builtin_delete(self);
@@ -122,10 +122,10 @@ void __dt__10CHotPointsFv(void* self, int flags) {
 extern void __dl__19CGameClassAllocatorPv(void*);
 extern void fn_80248E74(void*);
 
-// 0x80127348 (132 bytes): fn_80127348 — clear vector of CHotPoint*: delete
+// 0x80127348 (132 bytes): Clear__10CHotPointsFv — clear vector of CHotPoint*: delete
 // each item's string at +4 if != m_EmptyData, free item via CGameClassAllocator,
 // and pop via fn_80248E74.
-void fn_80127348(void* self) {
+void Clear__10CHotPointsFv(void* self) {
     x_std::vector<void*>* points = (x_std::vector<void*>*)self;
     while (points->end() > points->begin()) {
         void* item = points->back();

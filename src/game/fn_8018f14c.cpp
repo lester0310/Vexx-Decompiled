@@ -16,7 +16,7 @@ inline float Vec3::Length() const {
     return x_sqrt__Ff(x * x + y * y + z * z);
 }
 
-extern "C" void fn_8018F14C(char* self, float dt) {
+extern "C" void ManageVelocityOverride__13CPlayerObjectFf(char* self, float dt) {
     Vec3 scaled;
     float zero = 0.0f;
     float timer = *(float*)(self + 0x814);

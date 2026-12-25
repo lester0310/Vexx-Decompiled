@@ -6,19 +6,19 @@ extern void* _g_JinxedGame;
 int FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, int, int, int, int, int, int);
 void Begin__6CActorFv(void*);
-void fn_8019B8A0(void*, void*);
+void SetState__13CStateMachineFPQ213CStateMachine6CState(void*, void*);
 int JoystickIsActive__6CActorCFv(void*);
 void* Joystick__6CActorFv(void*);
-void* fn_80198314(void*);
+void* GetMiniGameAI__13CPlayerObjectCFv(void*);
 
-void fn_8019D450(void* thisPtr) {
+void Begin__Q28MiniGame16CMiniGameRefereeFv(void* thisPtr) {
     char* self = (char*)thisPtr;
     void* game = _g_JinxedGame;
     int item = FindHistoryItem__10CHistoriesCFPCcUs(*(void**)((char*)game + 0xB0), lbl_80273BF4, 0x80);
     SetHistoryItem__5CGameFUiiiiiP6CLevel(game, item, 1, 0, 0, 1, 0);
 
     Begin__6CActorFv(self);
-    fn_8019B8A0(self, **(void***)(self + 0x278));
+    SetState__13CStateMachineFPQ213CStateMachine6CState(self, **(void***)(self + 0x278));
 
     int r27 = 0;
     while (r27 < *(int*)(self + 0x2A4)) {
@@ -43,7 +43,7 @@ void fn_8019D450(void* thisPtr) {
             flag = 0;
         }
         if (flag != 0) {
-            void* cam = fn_80198314(actor);
+            void* cam = GetMiniGameAI__13CPlayerObjectCFv(actor);
             char* vtable = *(char**)((char*)cam + 0x260);
             short offset = *(short*)(vtable + 0x318);
             typedef void (*Func)(void*);

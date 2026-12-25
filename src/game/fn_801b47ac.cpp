@@ -9,7 +9,7 @@ void __t8safe_ptr1Z6CActor(void* self);
 short link__t8safe_ptr1Z6CActorP6CActor(void* self, void* target);
 void* __cl__Ct8safe_ptr1Z6CActor(const void* self);
 
-void* fn_801B47AC(void* a, void* b, void* c) {
+void* Make__Q26Bosses6CSumo1FPCcPCcPCc(void* a, void* b, void* c) {
     char* obj = (char*)__nw__FUi(0x680);
     __ct__Q26Bosses5CSumoFPCcPCcPCc(obj, a, b, c);
     *(void**)(obj + 0x260) = &lbl_802BBDF8;

@@ -19,7 +19,7 @@ extern float x_sqrt__Ff(float);
 
 void* fn_8012595C(void* self);
 
-void fn_80125990(void* self, unsigned int flags);
+void __dt__Q29Rendering28CBufferedLineSegmentVertexesFv(void* self, unsigned int flags);
 
 void fn_80125A1C(void* self, float x, float y, float z, const int* color);
 extern const float* max__H1Zf_5x_stdRCX01T1_RCX01(const float*, const float*);
@@ -73,7 +73,7 @@ void fn_80130958(void* centerArg, void* sizeArg, void* color) {
     fn_80125A1C(buffer, x, y, z + size[2], &tmp);
     tmp = c;
     fn_80125A1C(buffer, x + size[0], y, z + size[2], &tmp);
-    fn_80125990(buffer, 2);
+    __dt__Q29Rendering28CBufferedLineSegmentVertexesFv(buffer, 2);
 }
 extern int MovingSphereCollidesWithAxisAlignedBoxFaceX__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(void*, const void*, const void*, const void*, float);
 extern int MovingSphereCollidesWithAxisAlignedBoxFaceY__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3RC7vector3f(void*, const void*, const void*, const void*, float);
@@ -301,9 +301,9 @@ void* __ct__17CBoxCollisionPartFv(BoxCollisionPart* self) {
     return self;
 }
 
-// 0x801313F8 (80 bytes): fn_801313F8 — store 2 * length of the vector
+// 0x801313F8 (80 bytes): SetRadius__17CBoxCollisionPartFv — store 2 * length of the vector
 // at +56/+60/+64 into +44.
-void fn_801313F8(void* self) {
+void SetRadius__17CBoxCollisionPartFv(void* self) {
     float y = *(float*)((char*)self + 56);
     char* base = (char*)self + 56;
     float x = *(float*)(base + 4);

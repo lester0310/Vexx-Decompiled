@@ -39,7 +39,7 @@ int fn_801DCD48(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285B20))
         parsed = 1;
-    else if (fn_801CDF4C(self, parser))
+    else if (ParseProperty__9CCreatureFR15CTextFileParser(self, parser))
         parsed = 1;
     return parsed;
 }
@@ -91,7 +91,7 @@ void AdvanceIdleMode__13CShadowMinionFf(Creature* self, float time) {
 // 0x801DCFA0 (208 bytes)
 void EnterApproachMode__13CShadowMinionFv(Creature* self) {
     self->StartCountdown(self->range704.Pick());
-    fn_801CF914(self, Player(self));
+    SetTargets__10CGeneralAiFP6CActor(self, Player(self));
 }
 
 // 0x801DD070 (4 bytes)
@@ -115,7 +115,7 @@ void fn_801DD0BC(Creature* self) {
 
 // 0x801DD0DC (172 bytes)
 void fn_801DD0DC(Creature* self) {
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     if (self->animationDone) {
         if (Player(self)->InvulnerableTime() > 0.0f)
             self->V76(13);
@@ -136,7 +136,7 @@ void fn_801DD1A8(Creature* self) {
 
 // 0x801DD1C8 (172 bytes)
 void fn_801DD1C8(Creature* self) {
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     if (self->animationDone) {
         if (Player(self)->InvulnerableTime() > 0.0f)
             self->V76(13);
@@ -157,7 +157,7 @@ void fn_801DD294(Creature* self) {
 
 // 0x801DD2B4 (192 bytes)
 void fn_801DD2B4(Creature* self) {
-    fn_801CF914(self, Player(self));
+    SetTargets__10CGeneralAiFP6CActor(self, Player(self));
     if (self->animationDone) {
         if (Player(self)->InvulnerableTime() > 0.0f)
             self->V76(13);

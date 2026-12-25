@@ -54,7 +54,7 @@ struct CCollision {
 extern "C" {
 extern vector3 lbl_8031E3C0; // eye offset
 
-void fn_8017A820(CPlayerObject*, int); // Fall
+void Fall__13CPlayerObjectFi(CPlayerObject*, int); // Fall
 vector3 BackwardInWorld__6CActorCFv(const CActor*);
 int fn_80197160(const CPlayerObject*, vector3 start, const vector3& direction, CCollision&); // WallToSneakAgainst
 int fn_801733D8(const CPlayerObject*, const CCollision&);                                     // WallSneakMode
@@ -157,7 +157,7 @@ inline void CPlayerObject::TurnToDesiredYaw(float maxTurn) {
 
 extern "C" void fn_8017383C(CPlayerObject* self, float elapsed) {
     if (!self->m_onGround) {
-        fn_8017A820(self, 1);
+        Fall__13CPlayerObjectFi(self, 1);
         return;
     }
     vector3 direction(0.0f, 0.0f, 0.0f);

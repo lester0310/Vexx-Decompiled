@@ -56,9 +56,9 @@ void Update__Q28MiniGame16CMiniGameRefereeFf(void*);                      // CMi
 int fn_8019E9F4(void*);
 int x_strcmp__FPCcT0(const char*, const char*);
 void fn_802256C0(void*);                      // iterator ++
-void fn_8019CA44(void*);
+void ResetPlatforms__Q38MiniGame20CFallAwayGameReferee14CFallAwayArenaFv(void*);
 void fn_8019C594(void*, float);
-struct CMiniGameAI* fn_80198314(void*);                     // CPlayerObject::GetMiniGameAI
+struct CMiniGameAI* GetMiniGameAI__13CPlayerObjectCFv(void*);                     // CPlayerObject::GetMiniGameAI
 void fn_8024EC04(void*);
 void fn_801F039C(void*);
 void SetRendered__6CActorFi(void*, int);
@@ -165,7 +165,7 @@ extern "C" void Update__Q28MiniGame20CFallAwayGameRefereeFf(CReferee* self, floa
                     break;
                 }
             }
-            fn_8019CA44(self->m_arena);
+            ResetPlatforms__Q38MiniGame20CFallAwayGameReferee14CFallAwayArenaFv(self->m_arena);
         }
         return;
     }
@@ -179,7 +179,7 @@ extern "C" void Update__Q28MiniGame20CFallAwayGameRefereeFf(CReferee* self, floa
             if (self->m_timers[idx] < 0.0f) {
                 self->m_timers[idx] = 0.0f;
                 if (actor->HasAI()) {
-                    CPathQueue* path = &fn_80198314(actor)->m_path;
+                    CPathQueue* path = &GetMiniGameAI__13CPlayerObjectCFv(actor)->m_path;
                     if (path->m_end > path->m_begin) {
                         fn_8024EC04(path);
                     }

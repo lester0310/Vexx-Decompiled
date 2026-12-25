@@ -101,7 +101,7 @@ void fn_801BC54C(Creature*);
 void fn_801BCA50(int, int);
 ActorBase* FindFirstInstance__10CLightningFPC6CActor(ActorBase*);
 int fn_801C5EF8(Creature*);
-void fn_801CB6F0(Creature*);
+void CommonStunSetup__9CCreatureFv(Creature*);
 void fn_801CD790(Creature*, int);
 int IsOutsideLeashRange__9CCreatureCFv(Creature*);
 bool PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(Creature*, int animation, float blend, int flags);
@@ -113,16 +113,16 @@ void removeActor(ActorList*, ActorBase*) __asm__("fn_80255000");
 void addActor(ActorList*, ActorBase*) __asm__("fn_802550EC");
 
 void AttemptToFormCircuit__9CBlastBugFv(Electricute*);
-int fn_801C1AE8(Electricute*);
+int LightningCollidedWithPlayer__9CBlastBugCFv(Electricute*);
 void fn_801C204C(int, int);
-void fn_801C2638(Electricute*);
+void BreakFromBuddy__9CBlastBugFv(Electricute*);
 void fn_801C30E8(Creature*);
 void fn_801C3108(Creature*);
 void fn_801C3150();
-void fn_801C3184();
+void EnterHitGroundMode__14CBoulderDasherFv();
 void AdvanceHitGroundMode__14CBoulderDasherFf(Creature*);
 void ExitHitGroundMode__14CBoulderDasherFv(Creature*);
-void fn_801C3224(Creature*);
+void AdvanceUncurlMode__14CBoulderDasherFf(Creature*);
 }
 
 // The list of the Electricutes in the level.

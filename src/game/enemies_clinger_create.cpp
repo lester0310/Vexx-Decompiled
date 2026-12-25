@@ -62,7 +62,7 @@ void HandleDeath__11CHobbleTrodFv(Creature* self) {
 
 // 0x801D58B8 (32 bytes)
 void EnterIdleMode__11CHobbleTrodFv(Creature* self) {
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
 }
 
 // 0x801D58D8 (4 bytes)

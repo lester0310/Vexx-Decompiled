@@ -135,7 +135,7 @@ add_relocations:
   - source: .text:0x801551C8
     type: ha
     target: m_EmptyData__Q25x_std6string
-  # The audio platform layer, fn_8014BAC0: the same case.
+  # The audio platform layer, PlatformGetSoundMemHeader__FP10ItemObjectPvi: the same case.
   - source: .text:0x8014BC0C
     type: ha
     target: DriverPointer__11AudioDriver

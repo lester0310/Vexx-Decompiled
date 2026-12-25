@@ -26,7 +26,7 @@ static inline int wrap6(int idx) {
     return idx;
 }
 
-extern "C" void fn_801B6F00(char* self, vector3* outPos) {
+extern "C" void GetReappearPoint__Q26Bosses15CBaseNormalYabuFR7vector3(char* self, vector3* outPos) {
     void* pLevel = *(void**)(self + 88);
     char* player = (char*)Player__6CLevelCFi(pLevel, 0);
 

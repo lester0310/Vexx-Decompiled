@@ -2,7 +2,7 @@ extern "C" {
 void fn_8016D960(void*);
 void SetCarriedActorPositionRotation__13CPlayerObjectFv(void*);
 
-void fn_80195428(void* actor)
+void JumpCarryingActorAdvance__13CPlayerObjectFR6CActorf(void* actor)
 {
     char* p = static_cast<char*>(actor);
     if (*reinterpret_cast<int*>(p + 0xD30) == 0)

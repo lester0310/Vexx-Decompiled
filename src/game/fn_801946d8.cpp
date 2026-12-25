@@ -5,10 +5,10 @@ extern "C" {
 extern const vector3 m_ZeroVector__6CActor;
 extern const float lbl_8027CD48;
 
-void fn_8016B124(void*, int);
+void CalculateAirborneMovement__13CPlayerObjectFfi(void*, int);
 
-void fn_801946D8(char* self) {
-    fn_8016B124(self, 0);
+void WaterBurstLeapAdvance__13CPlayerObjectFR6CActorf(char* self) {
+    CalculateAirborneMovement__13CPlayerObjectFfi(self, 0);
     char* phys = *(char**)(self + 276);
     const vector3* vel = (phys != 0) ? (const vector3*)(phys + 28) : &m_ZeroVector__6CActor;
     if (vel->Y <= lbl_8027CD48) {

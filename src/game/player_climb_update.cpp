@@ -47,7 +47,7 @@ int DoClimbingLeap__12CPlayerClimbFv(CPlayerClimb* self) {
             fn_80198F9C(self->player);
             return 1;
     }
-    fn_80198F18(self->player, leap);
+    ClimbLeap__13CPlayerObjectF7vector3(self->player, leap);
     return 1;
 }
 
@@ -125,7 +125,7 @@ void PositionPlayerBetweenClimberProbes__12CPlayerClimbFv(CPlayerClimb* self) {
     else
         place = self->Middle();
     place.y -= lbl_802A7AB8;
-    if (!fn_801746A0(self->player, place, 0.02f)) {
+    if (!MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectF7vector3f(self->player, place, 0.02f)) {
         self->blockedTime += self->elapsed;
         if (self->blockedTime > longest && self->player->CurrentMode() == kMonkeyBarMove)
             self->player->SetMode(kFall);

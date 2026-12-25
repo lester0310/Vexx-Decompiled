@@ -25,8 +25,8 @@ extern int FindProperty__15CTextFileParserFPC9CProperty(void*, const CProperty*)
 extern float x_ModAngle2__Ff(float);
 extern void CorrectSpeed__15CAngularPhysicsFv(AngularPhysics*);
 
-// 0x80129BD0 (192 bytes): fn_80129BD0 — CAngularPhysics constructor: clear the vectors.
-AngularPhysics* fn_80129BD0(AngularPhysics* self) {
+// 0x80129BD0 (192 bytes): __ct__15CAngularPhysicsFv — CAngularPhysics constructor: clear the vectors.
+AngularPhysics* __ct__15CAngularPhysicsFv(AngularPhysics* self) {
     self->inertia.Zero();
     self->maxVelocity.Zero();
     self->friction.Zero();
@@ -212,9 +212,9 @@ void CorrectSpeed__15CAngularPhysicsFv(AngularPhysics* self) {
     }
 }
 
-// 0x8012A448 (56 bytes): fn_8012A448 — IsProperty: is this one of the angular
+// 0x8012A448 (56 bytes): IsProperty__15CAngularPhysicsFRC15CTextFileParser — IsProperty: is this one of the angular
 // physics properties?
-int fn_8012A448(void* self, void* parser) {
+int IsProperty__15CAngularPhysicsFRC15CTextFileParser(void* self, void* parser) {
     return FindProperty__15CTextFileParserFPC9CProperty(self, lbl_8026F430) != 0;
 }
 

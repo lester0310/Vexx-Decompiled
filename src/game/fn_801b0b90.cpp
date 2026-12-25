@@ -10,7 +10,7 @@ void SetGravityEffect__6CActorf(void*, float);
 void AddPhysics__6CActorFv(void*);
 void SetActive__6CActorFi(void*, int);
 
-void fn_801B0B90(char* self) {
+void ExitBounceMode__Q26Bosses10CMummyBallFv(char* self) {
     UseGroundInfo__6CActorFi(self, 0);
     SetGravityEffect__6CActorf(self, lbl_80281640);
     if (*(void**)(self + 276) == 0) {

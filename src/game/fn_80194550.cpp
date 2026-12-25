@@ -15,14 +15,14 @@ struct ActorTarget {
     VtableTarget* vtable; // 0x260
 };
 
-ActorTarget* fn_80197AB0(void*);
-void fn_801AC824(void*, float);
+ActorTarget* GetJinxedCamera__13CPlayerObjectFv(void*);
+void SetDistanceBelowToBeginVerticalBlendSpeedRampUp__13CJinxedCameraFf(void*, float);
 
 void WaterSurfaceSwimSetup__13CPlayerObjectFR6CActor(void* self) {
-    ActorTarget* target = fn_80197AB0(self);
+    ActorTarget* target = GetJinxedCamera__13CPlayerObjectFv(self);
     VtableTarget* vt = target->vtable;
     void* adjusted = (void*)((char*)target + vt->offset);
     vt->func(adjusted, lbl_8027CD38, lbl_8027CD3C);
-    fn_801AC824(fn_80197AB0(self), lbl_8027CD40);
+    SetDistanceBelowToBeginVerticalBlendSpeedRampUp__13CJinxedCameraFf(GetJinxedCamera__13CPlayerObjectFv(self), lbl_8027CD40);
 }
 }

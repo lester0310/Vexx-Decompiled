@@ -68,7 +68,7 @@ void fn_801F8138(PortalQuad* first) {
             lbl_802A7E50++;
             if (blend != (quad->flags & 7)) blend = quad->flags & 7;
             if (quad->flags & 8) {
-                fn_8012BC80(quad->texture);
+                RenderSimples__11CEmitSimpleFv(quad->texture);
             } else if (quad->matrix.m[3][3] == 1.0f) {
                 fn_801F7BA0(quad->matrix, 0);
                 fn_8002AC4C(128, 7, 4);

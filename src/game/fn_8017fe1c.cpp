@@ -22,7 +22,7 @@ extern float lbl_802A7A18;
 void fn_802519C4(Vec8* vec, VecEntry* it);
 int AttemptToHandleButtonPress__13CPlayerObjectFi(void* self, int id);
 
-void fn_8017FE1C(char* self, float dt) {
+void UpdatePendingButtonPresses__13CPlayerObjectFf(char* self, float dt) {
     unsigned int i = 0;
     while (i < ((Vec8*)(self + 0xA4C))->Size()) {
         Vec8* vec = (Vec8*)(self + 0xA4C);

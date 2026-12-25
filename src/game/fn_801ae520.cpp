@@ -15,7 +15,7 @@ void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(void* actor, int 
 void SetActive__6CActorFi(void* actor, int active);
 void SetPosition__6CActorFRC7vector3(void* actor, const Vec3& pos);
 void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* angles, const Quat* quat);
-void fn_801CF960(void* actor);
+void ResetTargets__10CGeneralAiFv(void* actor);
 
 typedef void (*VFn_i)(void*, int);
 typedef void (*VFn_i_p_p)(void*, int, void*, void*);
@@ -55,7 +55,7 @@ void fn_801AE520(char* self) {
         }
         r264->y = angles.y;
 
-        fn_801CF960(*(void**)(self + 1416));
+        ResetTargets__10CGeneralAiFv(*(void**)(self + 1416));
 
         char* t = *(char**)(self + 1416);
         char* tvt = *(char**)(t + 608);

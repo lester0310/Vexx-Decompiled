@@ -24,7 +24,7 @@ void* __ct__28CLinkEventToApplyJinxImpulseFv(void*);
 void* __ct__30CLinkEventToDisplayJinxMessageFv(void*);
 void* __ct__33CLinkEventToLockoutJinxAirControlFv(void*);
 void* __ct__26CJinxNotificationLinkEventFv(void*);
-void* fn_80163358(void*);
+void* __ct__21CSpecialCaseLinkEventFv(void*);
 void* __ct__19CVexxTimerLinkEventFv(void*);
 void* __ct__23CVexxCountdownLinkEventFv(void*);
 void* __ct__24CVexxConstraintLinkEventFv(void*);
@@ -66,7 +66,7 @@ CGameEvent* CGameEvent::CreateLinkEvent(const char* name)
         event = (CGameEvent*)__ct__26CJinxNotificationLinkEventFv(__nw__19CGameClassAllocatorUi(0x30));
         id = 0x5D;
     } else if (x_stricmp__FPCcT0(name, lbl_80275E84) == 0) {
-        event = (CGameEvent*)fn_80163358(__nw__19CGameClassAllocatorUi(0x40));
+        event = (CGameEvent*)__ct__21CSpecialCaseLinkEventFv(__nw__19CGameClassAllocatorUi(0x40));
         id = 0x5C;
     } else if (x_stricmp__FPCcT0(name, lbl_80275E8C) == 0) {
         event = (CGameEvent*)__ct__19CVexxTimerLinkEventFv(__nw__19CGameClassAllocatorUi(0x38));

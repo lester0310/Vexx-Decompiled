@@ -5,9 +5,9 @@ void __t8safe_ptr1Z6CActor(void*);
 void Initialize__8CGameHUD(void*);
 void* __nw__FUi(unsigned int);
 void* __ct__13CHeartCounterFv(void*);
-void* fn_8015CF2C(void*);
-void* fn_8015CE34(void*);
-void* fn_8015AB70(void*);
+void* __ct__16CFragmentCounterFv(void*);
+void* __ct__13CShardCounterFv(void*);
+void* __ct__12CHealthMeterFv(void*);
 void* __ct__9CPowerBarFPCcPCc(void*, int, int);
 }
 
@@ -17,7 +17,7 @@ public:
 };
 
 extern "C" {
-void* fn_8015A148(void* self) {
+void* __ct__8CGameHUDFPC7CCamera(void* self) {
     char* p = (char*)self;
     __ct__4CHUDFPC7CCamera(self);
     *(void**)(p + 0x260) = &lbl_802B2B90;
@@ -28,13 +28,13 @@ void* fn_8015A148(void* self) {
     *(void**)(p + 0x284) = __ct__13CHeartCounterFv(m1);
 
     void* m2 = __nw__FUi(0x8C);
-    *(void**)(p + 0x288) = fn_8015CF2C(m2);
+    *(void**)(p + 0x288) = __ct__16CFragmentCounterFv(m2);
 
     void* m3 = __nw__FUi(0x8C);
-    *(void**)(p + 0x28C) = fn_8015CE34(m3);
+    *(void**)(p + 0x28C) = __ct__13CShardCounterFv(m3);
 
     void* m4 = __nw__FUi(0x30C);
-    *(void**)(p + 0x290) = fn_8015AB70(m4);
+    *(void**)(p + 0x290) = __ct__12CHealthMeterFv(m4);
 
     void* m5 = __nw__FUi(0xD0);
     void* s5 = __ct__9CPowerBarFPCcPCc(m5, 0, 0);

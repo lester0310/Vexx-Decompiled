@@ -1,11 +1,11 @@
 // Vexx (GJXP51) - Span Area 1: fn_8019ee44
 // Address: 0x8019EE44 - 0x8019EE80 (size 0x3C)
-// Symbol: fn_8019EE44 (fn_8019EE44)
+// Symbol: AttackModeToAttackStrLevel__Q28MiniGame16CMiniGameRefereeCFPC13CPlayerObject (AttackModeToAttackStrLevel__Q28MiniGame16CMiniGameRefereeCFPC13CPlayerObject)
 
 
 
 extern "C" {
-int fn_8019EE44(void *unused, void *entry) {
+int AttackModeToAttackStrLevel__Q28MiniGame16CMiniGameRefereeCFPC13CPlayerObject(void *unused, void *entry) {
     unsigned int value = 0;
     unsigned int *valuePointer = *(unsigned int **)((char *)entry + 0x144);
     if (valuePointer != 0)

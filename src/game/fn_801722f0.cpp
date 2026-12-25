@@ -2,7 +2,7 @@ extern "C" {
 extern const float lbl_8027A348;
 extern const float lbl_8027A34C;
 void ReduceVelocity__13CPlayerObjectFf(void* self);
-void fn_8017E50C(void* self);
+void ThrowCarriedActor__13CPlayerObjectFv(void* self);
 }
 
 struct PlayerSub {
@@ -38,7 +38,7 @@ extern "C" void ThrowActorAdvance__13CPlayerObjectFR6CActorf(Player* self)
     {
         int flag = (*reinterpret_cast<int*>(p + 0xD30) != 0);
         if (flag != 0)
-            fn_8017E50C(self);
+            ThrowCarriedActor__13CPlayerObjectFv(self);
     }
     else
     {
@@ -46,7 +46,7 @@ extern "C" void ThrowActorAdvance__13CPlayerObjectFR6CActorf(Player* self)
         {
             int flag = (*reinterpret_cast<int*>(p + 0xD30) != 0);
             if (flag != 0)
-                fn_8017E50C(self);
+                ThrowCarriedActor__13CPlayerObjectFv(self);
         }
     }
 

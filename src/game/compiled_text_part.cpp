@@ -585,9 +585,9 @@ int GetBoolean__17CCompiledTextPartCFRi(void* self, int* out) {
 }
 extern int fn_8012DC1C_2arg(void*, void*) __asm__("Get__17CCompiledTextPartCFRii");
 
-// 0x8012E640 (76 bytes): fn_8012E640 — parse via Get__17CCompiledTextPartCFRii(self, &slot);
+// 0x8012E640 (76 bytes): GetInteger__17CCompiledTextPartCFRii — parse via Get__17CCompiledTextPartCFRii(self, &slot);
 // when it returns non-zero, *out = slot and the result is 1, else 0.
-int fn_8012E640(void* self, void* out) {
+int GetInteger__17CCompiledTextPartCFRii(void* self, void* out) {
     int result = 0;
     void* slot;
     if (fn_8012DC1C_2arg(self, &slot) != 0) {

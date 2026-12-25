@@ -12,12 +12,12 @@ extern const float lbl_802A7AA8; // -3.7f
 void AddPhysics__6CActorFv(void* self);
 int CheckForDropFromWall__13CPlayerObjectFv(void* self);
 int AttemptCliffGrab__13CPlayerObjectFv(void* self);
-void fn_8017A820(void* self, int flag);
-int fn_801892EC(void* self);
-int fn_80188234(void* self, float arg);
+void Fall__13CPlayerObjectFi(void* self, int flag);
+int LeapFindAndHugWall__13CPlayerObjectFv(void* self);
+int JinxCanStandHere__13CPlayerObjectFv(void* self, float arg);
 void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* out, const void* quat);
 
-void fn_80188AF4(char* self) {
+void ClimbDownAdvance__13CPlayerObjectFR6CActorf(char* self) {
     Vec3 vel;
     Vec3 tmp;
     float zero = lbl_8027C2E8;
@@ -36,18 +36,18 @@ void fn_80188AF4(char* self) {
             *(float*)(self + 0x894) = zero;
             if (AttemptCliffGrab__13CPlayerObjectFv(self) == 0) {
                 *(float*)(self + 0x284) = zero;
-                fn_8017A820(self, 1);
+                Fall__13CPlayerObjectFi(self, 1);
             }
         }
 
         typedef void (*VFn)(void*, int);
-        if (fn_801892EC(self) == 0) {
+        if (LeapFindAndHugWall__13CPlayerObjectFv(self) == 0) {
             *(float*)(self + 0x284) = lbl_8027C2E8;
             char* vt = *(char**)(self + 0x260);
             ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 30);
         }
 
-        if (fn_80188234(self, lbl_8027C2E8) != 0) {
+        if (JinxCanStandHere__13CPlayerObjectFv(self, lbl_8027C2E8) != 0) {
             *(float*)(self + 0x284) = lbl_8027C2E8;
             *(unsigned char*)(self + 0x32) |= 2;
             float pi = lbl_8027C2F4;

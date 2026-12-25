@@ -46,7 +46,7 @@ struct Player {
     }
 };
 
-extern "C" float fn_8016A860(const Player* player) {
+extern "C" float AirControlSideAttenuation__13CPlayerObjectFv(const Player* player) {
     const char* p = (const char*)player;
     Frame frame;
     frame.scale = *(const float*)(p + 0xAFC);
@@ -80,7 +80,7 @@ extern "C" float fn_8016A860(const Player* player) {
 extern "C" float fn_8016A95C(const Player* player) {
     const char* p = (const char*)player;
     Frame frame;
-    frame.scale = fn_8016A860(player);
+    frame.scale = AirControlSideAttenuation__13CPlayerObjectFv(player);
     if (*(const int*)(p + 0x8AC) == 2)
         frame.scale = *(const float*)(p + 0x4A8);
 

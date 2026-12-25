@@ -158,7 +158,7 @@ struct CSpawnParticle {
     int startNow;                   // 140
     SpawnParticleVars vars;         // 144
 
-    CSpawnParticle() __asm__("fn_8012BD28");
+    CSpawnParticle() __asm__("__ct__13CPPStatBufferFv");
 };
 
 struct SpawnQueue {

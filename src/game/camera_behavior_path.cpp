@@ -123,24 +123,24 @@ void fn_80118AF4(CCameraPathBehavior* self, int flags) {
     __dt__6CActorFv(self, flags);
 }
 
-void* fn_80118B74(CCameraPathBehavior* self, const char* a, const char* b, const char* c);
+void* __ct__19CCameraPathBehaviorFPCcPCcPCc(CCameraPathBehavior* self, const char* a, const char* b, const char* c);
 
 void* fn_80118B24(const char* a, const char* b, const char* c) {
-    return fn_80118B74(static_cast<CCameraPathBehavior*>(__nw__FUi(736)), a, b, c);
+    return __ct__19CCameraPathBehaviorFPCcPCcPCc(static_cast<CCameraPathBehavior*>(__nw__FUi(736)), a, b, c);
 }
 
 int fn_80118B6C() { return 1; }
 
-void fn_80118BB8(CCameraPathBehavior* self);
+void Initialize__19CCameraPathBehaviorFv(CCameraPathBehavior* self);
 
-void* fn_80118B74(CCameraPathBehavior* self, const char* a, const char* b, const char* c) {
+void* __ct__19CCameraPathBehaviorFPCcPCcPCc(CCameraPathBehavior* self, const char* a, const char* b, const char* c) {
     __ct__15CCameraBehaviorFPCcPCcPCc(self, a, b, c);
     SetVirtualFunctions(self, lbl_802B02C0);
-    fn_80118BB8(self);
+    Initialize__19CCameraPathBehaviorFv(self);
     return self;
 }
 
-void fn_80118BB8(CCameraPathBehavior* self) {
+void Initialize__19CCameraPathBehaviorFv(CCameraPathBehavior* self) {
     self->m_time = lbl_8026DA70;
     self->m_path = 0;
     self->m_behavior = 0;

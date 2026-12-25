@@ -39,7 +39,7 @@ void __dt__6CActorFv(Actor*, int);
 void Update__6CActorFf(Actor*, float);
 void SetRendered__6CActorFi(Actor*, int);
 Level* TopmostLevel__5CGameCFUiii(void*, int, int, int);
-void fn_8013B728(int, const Listener*);
+void AAA_Set3dListenerValue(int, const Listener*);
 Vector3 ForwardInWorld__6CActorCFv(const Actor*);
 Vector3 UpwardInWorld__6CActorCFv(const Actor*);
 void Initialize__11CMicrophoneFv(Actor*);
@@ -69,7 +69,7 @@ void Update__11CMicrophoneFf(Actor* self, float seconds) {
     listener.up.x = up.x;
     listener.up.y = -up.y;
     listener.up.z = up.z;
-    fn_8013B728(15, &listener);
+    AAA_Set3dListenerValue(15, &listener);
 }
 
 Actor* __ct__11CMicrophoneFPCcPCcPCc(Actor* self, const char* name, const char* type, const char* tag) {

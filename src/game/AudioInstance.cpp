@@ -6,11 +6,11 @@
 
 // The platform layer (audio_platform.cpp).
 extern "C" {
-int fn_8014B1B0(AudioInstance*);  // PlatformPauseSound
+int PlatformPauseSound__FP13AudioInstance(AudioInstance*);  // PlatformPauseSound
 int fn_8014B2F4(AudioInstance*);  // PlatformResumeSound
 int PlatformAbortPlayBack__FP13AudioInstance(AudioInstance*);
 int x_rand__Fv();
-int fn_80149028(AudioInstance*, int copy);  // PlatformPlaySound
+int PlatformPlaySound__FP13AudioInstancei(AudioInstance*, int copy);  // PlatformPlaySound
 int fn_8014DD14(AudioInstance*);            // PlatformStreamIsReadyToPlay
 void PlatformResetStreamState__FP13AudioInstance(AudioInstance*);
 void SetListenerProperties(ItemObject*);
@@ -24,7 +24,7 @@ void PlatformSwapStreamSegments__FP13AudioInstanceP13AudioInstance(AudioInstance
 void PlatformFreeStreamCaches__FP13AudioInstance(AudioInstance*);
 void PlatformSetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEfb(AudioInstance*, AAA_PARM_NAME, float, bool);
 void PlatformSet3DSampleModulatorValue__FP13AudioInstance15AAA_3DPARM_NAMEPv(AudioInstance*, int, void*);
-void fn_8014D750(AudioInstance*, AAA_PARM_NAME, float*);  // PlatformGetSampleModulatorValue
+void PlatformGetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEPf(AudioInstance*, AAA_PARM_NAME, float*);  // PlatformGetSampleModulatorValue
 int fn_8014D05C(AudioInstance*, void*);
 int fn_8014A50C(AudioInstance*);
 void PlatformShareStreamInterface__FP13AudioInstanceP13AudioInstance(AudioInstance*, AudioInstance*);
@@ -328,7 +328,7 @@ int AudioInstance::StartPlayback(bool force) {
                     SetModulatorValue(PARM_VOLUME, startVolume, true);
                 }
             }
-            if (fn_80149028(this, PLAY_ANY_COPY) == 0) {
+            if (PlatformPlaySound__FP13AudioInstancei(this, PLAY_ANY_COPY) == 0) {
                 playState = PLAY_PLAYING;
                 AudioDriver::DriverPointer->CallBack_Started(this);
             } else {
@@ -344,7 +344,7 @@ int AudioInstance::StartPlayback(bool force) {
         break;
     case ITEM_STREAM:
         if (State() != PLAY_STATE_3 && State() != PLAY_PLAYING && State() != PLAY_STATE_5) {
-            if (fn_8014DD14(this) && fn_80149028(this, PLAY_ANY_COPY) == 0) {
+            if (fn_8014DD14(this) && PlatformPlaySound__FP13AudioInstancei(this, PLAY_ANY_COPY) == 0) {
                 playState = PLAY_PLAYING;
                 AudioDriver::DriverPointer->CallBack_Started(this);
                 if (isNew) object->users++;
@@ -511,7 +511,7 @@ int AudioInstance::PausePlayback() {
         case ITEM_SAMPLE:
         case ITEM_TYPE_16:
         case ITEM_STREAM:
-        case ITEM_TYPE_64: fn_8014B1B0(this); break;
+        case ITEM_TYPE_64: PlatformPauseSound__FP13AudioInstance(this); break;
         case ITEM_LIST_128:
         case ITEM_LIST_129:
         case ITEM_LIST_130:
@@ -1255,7 +1255,7 @@ int AudioInstance::UpdateInstancePlayStatus() {
         switch (playState) {
         case PLAY_STATE_3:
             if (AudioDriver::m_FrameTime >= time) {
-                if (fn_80149028(this, PLAY_ANY_COPY) == 0)
+                if (PlatformPlaySound__FP13AudioInstancei(this, PLAY_ANY_COPY) == 0)
                     playState = PLAY_PLAYING;
                 else
                     playState = PLAY_STATE_8;
@@ -1301,7 +1301,7 @@ int AudioInstance::UpdateInstancePlayStatus() {
         case PLAY_STATE_3:
             if (fn_8014DD54(this)) {
                 bool isNew = State() == PLAY_STOPPED || State() == PLAY_QUEUED;
-                if (fn_80149028(this, PLAY_ANY_COPY) == 0) {
+                if (PlatformPlaySound__FP13AudioInstancei(this, PLAY_ANY_COPY) == 0) {
                     playState = PLAY_PLAYING;
                     if (isNew) object->users++;
                 }
@@ -1883,7 +1883,7 @@ int AudioInstance::GetModulatorValue(AAA_PARM_NAME parm, float* value) {
             case ITEM_STREAM:
             case ITEM_TYPE_64:
                 if (State() == PLAY_PLAYING || State() == PLAY_STATE_5 || State() == PLAY_FADING || State() == PLAY_PAUSED)
-                    fn_8014D750(this, PARM_5, value);
+                    PlatformGetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEPf(this, PARM_5, value);
                 else
                     *value = 0.0f;
                 break;

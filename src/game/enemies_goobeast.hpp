@@ -77,7 +77,7 @@ void* constructPointer(ActorPtr*, ActorBase*) __asm__("__ct__17safe_ptr_6CActor_
 void destroyPointer(ActorPtr*, int) __asm__("_._t8safe_ptr1Z6CActor");
 void destroyCreature(void*, int) __asm__("__dt__9CCreatureFv");
 ActorBase* FindFirstInstance__10CLightningFPC6CActor(ActorBase*);
-int fn_80196A84(Creature*);
+int IsOnWaterSurface__13CPlayerObjectCFv(Creature*);
 void HandleDeath__9CCreatureFv(Creature*);
 int CliffCheckSphereCast__9CCreatureCFRC7vector3ffff(Creature*, const Vec3& direction, float, float, float, float);
 const Matrix4* HeadTrackCallBack__13CBaseGooBeastFPC7matrix4PC7matrix4RC7vector3iPv(const Matrix4*, const Matrix4*, const Vec3&, int bone, void* actor);
@@ -105,7 +105,7 @@ inline GooBeastTable* ConstructGooBeast(GooBeastTable* self, int type, int name,
 
 // One that came out of another does not come back after its death.
 inline void PrepareGooBeast(GooBeast* self) {
-    fn_801C3A0C(self);
+    Setup__9CCreatureFv(self);
     if (TrackingId(self) == -1) {
         self->spawnId = -1;
         sym_CCreature_SetNumberOfReincarnationsLeft(self, 0);

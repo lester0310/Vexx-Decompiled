@@ -4,7 +4,7 @@
 
 extern "C" {
 void FirstPersonOff__13CPlayerObject(void*);
-int fn_80177690(void*);
+int CanGoToFirstPersonMode__13CPlayerObjectFv(void*);
 void FirstPersonOn__13CPlayerObjectFv(void*);
 
 void HandleFirstPersonToggle__13CPlayerObject(void* self) {
@@ -23,7 +23,7 @@ off:
     FirstPersonOff__13CPlayerObject(self);
     goto end;
 cont:
-    if (fn_80177690(self)) FirstPersonOn__13CPlayerObjectFv(self);
+    if (CanGoToFirstPersonMode__13CPlayerObjectFv(self)) FirstPersonOn__13CPlayerObjectFv(self);
 end:
     ;
 }

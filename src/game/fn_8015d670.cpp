@@ -42,10 +42,10 @@ extern const char lbl_80274260[];
 
 void __ct__4CHUDFPC7CCamera(void*, int);
 void __ct__4viewFv(void*);
-void fn_8015DDC8(void*);
+void DefaultMemberData__14CLoadingScreenFv(void*);
 void* __nw__FUi(unsigned int);
 void* __ct__13CScreenSpriteFi(void*, int);
-void fn_80130308(void*, float);
+void SetAlpha__13CScreenSpriteFf(void*, float);
 void AddSprite__4CHUDPv(void*, void*);
 void ENG_GetResolution__FRiRi(int&, int&);
 void SetZLimits__4viewff(void*, float, float);
@@ -55,7 +55,7 @@ LoadingScreen* __ct__14CLoadingScreenFv(LoadingScreen* self) {
     __ct__4CHUDFPC7CCamera(self, 0);
     self->vtbl = &lbl_802B30B8;
     __ct__4viewFv(self->view);
-    fn_8015DDC8(self);
+    DefaultMemberData__14CLoadingScreenFv(self);
 
     for (int i = 0; i < 8; ++i) {
         self->dots[i] = (Sprite*)__ct__13CScreenSpriteFi(__nw__FUi(80), 1);
@@ -64,7 +64,7 @@ LoadingScreen* __ct__14CLoadingScreenFv(LoadingScreen* self) {
         self->dots[i]->flags = 0;
         s = self->dots[i];
         ((SetFFFn)s->vtbl->setSize.fn)((char*)s + s->vtbl->setSize.adj, 1.3f, 1.3f);
-        fn_80130308(self->dots[i], (float)(i + 1) * (1.0f / 9.0f));
+        SetAlpha__13CScreenSpriteFf(self->dots[i], (float)(i + 1) * (1.0f / 9.0f));
         AddSprite__4CHUDPv(self, self->dots[i]);
     }
 

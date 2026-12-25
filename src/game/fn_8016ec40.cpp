@@ -15,21 +15,21 @@ extern const float lbl_8027A1C8; // 0.1f
 
 float ReduceVelocity__13CPlayerObjectFf(void* self, float dt);
 int link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor); // result ignored; int return sets arg order
-void fn_8017A820(void* self, int flag);
+void Fall__13CPlayerObjectFi(void* self, int flag);
 void fn_80197400(void* self, int flag);
 void Clear__20CRecentPlayerAttacks(void* attacks);
 void ForwardInWorld__6CActorCFv(Vec3* out, const void* self);
 float x_sqrt__Ff(float x);
-void fn_8019945C(void* self, const Vec3* vec, int flag, float arg);
+void SetVelocityOverride__13CPlayerObjectFRC7vector3fi(void* self, const Vec3* vec, int flag, float arg);
 void PlayAnyModeAnimationFrom__6CActorFi(void* self, int id);
 
-void fn_8016EC40(char* self, float dt) {
+void FuryAttackAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
     Vec3 fwd;
     ReduceVelocity__13CPlayerObjectFf(self, dt);
 
     if (*(int*)(self + 0x84C) == 0) {
         link__t8safe_ptr1Z6CActorP6CActor(self + 0x578, 0);
-        fn_8017A820(self, 1);
+        Fall__13CPlayerObjectFi(self, 1);
         return;
     }
 
@@ -77,7 +77,7 @@ void fn_8016EC40(char* self, float dt) {
     pFwd->y = y;
     pFwd->z = z;
 
-    fn_8019945C(self, &fwd, 1, lbl_8027A1C8);
+    SetVelocityOverride__13CPlayerObjectFRC7vector3fi(self, &fwd, 1, lbl_8027A1C8);
 
     int anim = 221;
     int state = *(int*)(self + 0x58C);

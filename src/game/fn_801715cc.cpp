@@ -10,13 +10,13 @@ struct Vec3 {
 extern "C" {
 extern const float lbl_8027A2F8;
 
-float fn_80196D00(void*, void*);
-float fn_80196D34(void*);
+float PoleTopExtent__13CPlayerObjectFP6CActor(void*, void*);
+float DistanceFromRootToBottomOfFeet__13CPlayerObjectCFv(void*);
 void SetPosition__6CActorFRC7vector3(void*, const Vec3&);
 void AddPhysics__6CActorFv(void*);
-float fn_80178FF0(void*, void*);
+float ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor(void*, void*);
 
-void fn_801715CC(char* p) {
+void PoleSitSetup__13CPlayerObjectFR6CActor(char* p) {
     Vec3 pos;
     char* target = *(char**)(p + 0xA90);
     Vec3 temp;
@@ -27,8 +27,8 @@ void fn_801715CC(char* p) {
     *(int*)&temp.x = tx;
     *(int*)&temp.y = ty;
     *(int*)&temp.z = tz;
-    temp.y = fn_80196D00(p, target);
-    temp.y += fn_80196D34(p);
+    temp.y = PoleTopExtent__13CPlayerObjectFP6CActor(p, target);
+    temp.y += DistanceFromRootToBottomOfFeet__13CPlayerObjectCFv(p);
     int px = *(int*)&temp.x;
     int py = *(int*)&temp.y;
     int pz = *(int*)&temp.z;
@@ -43,6 +43,6 @@ void fn_801715CC(char* p) {
     ((Vec3*)(*(char**)(p + 0x114) + 0x1C))->Zero(zero);
     ((Vec3*)(p + 0x11C))->Zero(zero);
 
-    *(float*)(p + 0xABC) = fn_80178FF0(p, *(void**)(p + 0xA90));
+    *(float*)(p + 0xABC) = ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor(p, *(void**)(p + 0xA90));
 }
 }

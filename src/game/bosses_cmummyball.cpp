@@ -5,7 +5,7 @@ extern void* lbl_802A7BD0;
 
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(void* sp);
 void* Player__6CLevelCFi(void* level, int index);
-void fn_801AEF60(void* self);
+void TransformBackIntoMummy__Q26Bosses10CMummyBallFv(void* self);
 
 namespace Bosses {
 struct CMummyBall {
@@ -52,7 +52,7 @@ void Bosses::CMummyBall::AdvanceBounceMode() {
     *(int*)(self + 0x5A4) = count;
     if (*(int*)(self + 0x59C) != 0) {
         *(int*)(self + 0x5A4) = 0;
-        fn_801AEF60(self);
+        TransformBackIntoMummy__Q26Bosses10CMummyBallFv(self);
     } else if (count > 2) {
         *(int*)(self + 0x5A4) = 0;
         typedef void (*VFn)(void*, int);

@@ -12,12 +12,12 @@
 // the paired-single half of the saved FPR.
 
 extern "C" {
-float fn_8016B604(void* self);
-float fn_8017F8D8(void* self);
+float CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(void* self);
+float CurrentRateOfDeceleration__13CPlayerObjectCFv(void* self);
 
-int fn_801970A8(void* self) {
+int DetermineCurrentWalkMode__13CPlayerObjectCFv(void* self) {
 
-    float value = fn_8016B604(self) * fn_8017F8D8(self);
+    float value = CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(self) * CurrentRateOfDeceleration__13CPlayerObjectCFv(self);
     if (value < *(float*)((char*)self + 0x290))
         goto ret1;
     if (value < *(float*)((char*)self + 0x294))

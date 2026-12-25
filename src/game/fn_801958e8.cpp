@@ -5,7 +5,7 @@ extern float lbl_8027CDC0;
 
 void SetStepping__13CPlayerObjectFiff(void* actor, int a, float f1, float f2);
 void PlayAnyModeAnimationFrom__6CActorFi(void* actor, int arg);
-void fn_801981A4(void* actor);
+void SetTwitchAnimTimer__13CPlayerObjectFv(void* actor);
 void ZeroPitchAndRoll__13CPlayerObjectFv(void* actor);
 
 void fn_801958E8(char* self) {
@@ -21,7 +21,7 @@ void fn_801958E8(char* self) {
         *(int*)(self + 0xA3C) = val;
     }
 
-    fn_801981A4(self);
+    SetTwitchAnimTimer__13CPlayerObjectFv(self);
 
     *(int*)(self + 0xA40) = 0;
     *(float*)(self + 0xA44) = lbl_8027CDC0;

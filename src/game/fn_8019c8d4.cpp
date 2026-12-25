@@ -2,7 +2,7 @@ extern "C" {
 extern void* lbl_802B5E60;
 void fn_80252A60(void*, int);
 void __builtin_delete(void*);
-void fn_8019E768(void*, int);
+void __dt__Q28MiniGame16CMiniGameRefereeFv(void*, int);
 void __dt__Q28MiniGame20CFallAwayGameRefereeFv(void* self, int flags);
 }
 
@@ -14,5 +14,5 @@ void __dt__Q28MiniGame20CFallAwayGameRefereeFv(void* self, int flags) {
         fn_80252A60(sub + 4, 2);
         __builtin_delete(sub);
     }
-    fn_8019E768(obj, flags);
+    __dt__Q28MiniGame16CMiniGameRefereeFv(obj, flags);
 }

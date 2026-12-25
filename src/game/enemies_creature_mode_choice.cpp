@@ -59,7 +59,7 @@ int EnterRetreatOrNextBestMode__9CCreatureFv(CreatureCore* self) {
     ActorBase* enemy = TargetActor(self->target1312);
     if (lbl_802A7D10 > 5)
         result = self->V126();
-    else if (enemy && !fn_801C80E4(self, enemy))
+    else if (enemy && !IgnoreThisTarget__9CCreatureCFRC6CActor(self, enemy))
         self->V103();
     else if (self->ModeId() != 15) {
         if (self->state4000)

@@ -236,7 +236,7 @@ float fn_801230C8(OctreePart* self, const Vec3* point) {
     return SignedDistanceToBoundary__C16CCollisionOctreeRC7vector3(self->octree, point);
 }
 
-void fn_801230EC(OctreePart* self, Color color) { Render__C16CCollisionOctreeG5color(self->octree, color); }
+void Render__20COctreeCollisionPartCF5color(OctreePart* self, Color color) { Render__C16CCollisionOctreeG5color(self->octree, color); }
 
 bool TestIntersectionWithSphere__20COctreeCollisionPartCFRC7vector3f(OctreePart* self, const Vec3* point, float distance) {
     return SignedDistanceToBoundary__C16CCollisionOctreeRC7vector3(self->octree, point) < distance;
@@ -304,7 +304,7 @@ void SetRadius__20CSphereCollisionPartFf(SpherePart* self, float radius) {
     self->radius = radius;
 }
 
-void fn_801233E4(SpherePart* self, const Vec3* radii) {
+void SetRadius__20CSphereCollisionPartFRC7vector3(SpherePart* self, const Vec3* radii) {
     self->radii = *radii;
     reinterpret_cast<VirtualPart*>(self)->SetRadius();
 }
@@ -331,7 +331,7 @@ bool ContainsPoint__20CSphereCollisionPartCFRC7vector3(SpherePart* self, const V
     return inside;
 }
 
-void fn_80123524(SpherePart* self, Color color) {
+void Render__20CSphereCollisionPartCF5color(SpherePart* self, Color color) {
     RenderEllipsoidWireFrame__9RenderingFRC7vector3RC7vector35colorf(Vec3(0.0f, 0.0f, 0.0f), self->radii, color, 12.0f);
 }
 

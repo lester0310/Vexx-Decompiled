@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_80179a58
 // Address: 0x80179A58 - 0x80179CA8 (size 0x250)
-// Symbol: fn_80179A58
+// Symbol: WallJumpFacing__13CPlayerObjectCF7vector3
 
 struct vector3 {
     float x, y, z;
@@ -25,7 +25,7 @@ static inline void ReadNormal(vector3* dst, const vector3* target) {
     fn_802516EC(dst, target);
 }
 
-float fn_80179A58(char* self, const vec3i target_v) {
+float WallJumpFacing__13CPlayerObjectCF7vector3(char* self, const vec3i target_v) {
     vector3 v, n, proj, twice;
     const vector3* target = (const vector3*)&target_v;
     vector3* d = &v;

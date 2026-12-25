@@ -2087,6 +2087,7 @@ address	name	evidence	confidence	date	note
 0x801171C0	LinearVector3Blend__FRC7vector3RC7vector3fi	PS2	medium	2026-12-25	matcher (callee), fair; code: 9 of 9 callers, 53% of 26 constants
 0x80117300	Interpolate__20CCosineInterpolationFf	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 100% of 14 constants; the source calls it Update__20CCosineInterpolationFf
 0x801173FC	MapLinear__Ffffff	INFERRED	medium	2026-12-25	name from our source
+0x80117414	FloatBlend__FffRffi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 11 of 12 callers, 100% of 3 constants
 0x8011750C	FloatCosBlend__Fffff	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 3 of 3 callers, 100% of 4 constants
 0x801175B0	Setup__20CCosineInterpolationFfff	PS2	high	2026-12-25	matcher (callee), strong; code: 6 of 6 callers, 100% of 7 constants
 0x801175EC	TurnOn__21CCameraCircleBehaviorFv	PS2	high	2026-12-25	matcher (table), strong; code: 7 of 7 callees, 3% of 27 constants
@@ -2095,8 +2096,11 @@ address	name	evidence	confidence	date	note
 0x80117B8C	CurrentlyDesiredYaw__21CCameraCircleBehaviorCFv	PS2	medium	2026-12-25	matcher; the source describes the same with CircleTargetYaw
 0x80117D7C	CalculateCurrentPosition__21CCameraCircleBehaviorFf	PS2	medium	2026-12-25	matcher; the source describes the same with CircleNextPosition
 0x801181D4	Radius__21CCameraCircleBehaviorCFv	PS2	medium	2026-12-25	matcher; the source describes the same with CircleRadius
+0x80118370	__ct__21CCameraCircleBehaviorFPCcPCcPCc	PS2	high	2026-12-25	read: class of self in our source; the matcher was one class off
 0x801184C4	ParseProperty__21CCameraCircleBehaviorFR15CTextFileParser	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 2 of 2 callees
 0x801187D8	Update__19CCameraPathBehaviorFf	PS2	high	2026-12-25	matcher (string-list), strong; code: 1 texts, 9 of 9 callees, 38% of 34 constants
+0x80118B74	__ct__19CCameraPathBehaviorFPCcPCcPCc	PS2	high	2026-12-25	read: class of self in our source; the matcher was one class off
+0x80118BB8	Initialize__19CCameraPathBehaviorFv	PS2	high	2026-12-25	read: class of self in our source; the matcher was one class off
 0x80118BDC	HandleMessage__19CCameraPathBehaviorFP6CActoriPCvPCv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x80118C14	ParseProperty__19CCameraPathBehaviorFR15CTextFileParser	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees
 0x80118C7C	TurnOn__19CCameraPathBehaviorFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 26% of 15 constants
@@ -2109,11 +2113,18 @@ address	name	evidence	confidence	date	note
 0x80119844	ActorCrossedPortal__18CThirdPersonCameraFP6CActorP7CPortalP6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 5 callees, 25% of 20 constants
 0x80119A34	FocusActorPosition__18CThirdPersonCameraCFv	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 14 of 14 callers, 18% of 16 constants
 0x80119B7C	FocusActorTrackingPosition__18CThirdPersonCameraFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees, 1 of 1 callers, 9% of 22 constants
+0x80119CF4	FocusActorPortalUntransformMatrix__18CThirdPersonCameraCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 66% of 12 constants
 0x80119FB8	__ct__18CThirdPersonCameraFPCcPCcPCc	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers
 0x8011A004	__dt__18CThirdPersonCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 1 of 1 callers
+0x8011A054	Initialize__18CThirdPersonCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 7% of 13 constants
+0x8011A0DC	SetFocusActor__18CThirdPersonCameraFP6CActori	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 5 of 6 callees, 1 of 1 callers, 15% of 13 constants
 0x8011A208	Setup__18CThirdPersonCameraFv	PS2	medium	2026-12-25	matcher (table), fair; code: 1 of 1 callers, size 4.0
 0x8011A228	Update__18CThirdPersonCameraFf	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 5 callees, 1 of 1 callers, 0% of 12 constants
+0x8011A308	ResetFollowCoordinates__18CThirdPersonCameraFi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callers, 0% of 4 constants
 0x8011A438	UserTakingControlOfCamera__18CThirdPersonCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
+0x8011A498	CalculateCurrentPosition__21CCameraVectorBehaviorCFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callees, 1 of 1 callers, 11% of 18 constants
+0x8011A7F4	__ct__21CCameraVectorBehaviorFPCcPCcPCc	PS2	high	2026-12-25	read: class of self in our source; the matcher was one class off
+0x8011A838	Initialize__21CCameraVectorBehaviorFv	PS2	high	2026-12-25	read: class of self in our source; the matcher was one class off
 0x8011A864	Setup__21CCameraVectorBehaviorFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 0% of 3 constants
 0x8011A8F0	ParseProperty__21CCameraVectorBehaviorFR15CTextFileParser	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 2 of 2 callees
 0x8011A9FC	BouncedMovement__10CCollisionCFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 30% of 13 constants
@@ -2131,10 +2142,12 @@ address	name	evidence	confidence	date	note
 0x8011D4EC	AddCylinderPart__18CCollisionGeometryFRC7vector3RC7vector3	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers, 33% of 9 constants
 0x8011D6C8	SetAllActive__18CCollisionGeometryFi	PS2	high	2026-12-25	source and matcher agree; code unclear: 75% of 4 constants
 0x8011D854	Load__Q215CollisionOctree5CFaceFRCQ220CCollisionFileFormat11CFaceFormatPC7vector3	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 1 of 1 callers, 57% of 35 constants; the source calls it Load__4FaceFRC10PackedFacePC6Vertex
+0x8011DA38	Load__20CCollisionOctreeNodeFRCQ220CCollisionFileFormat17COctreeNodeFormatPCQ215CollisionOctree5CFacePPCQ215CollisionOctree5CFace	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callers, 86% of 15 constants
 0x8011DAD4	MightTouchMovingSphere__20CCollisionOctreeNodeCFRC11CSphereCast	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callers, 100% of 28 constants
 0x8011DF38	FindCollisionFromSphere__20CCollisionOctreeNodeCFR10CCollisionRC11CSphereCast	PS2	high	2026-12-25	matcher (caller), strong; code: 1 of 1 callees, 2 of 2 callers, 50% of 14 constants
 0x8011E05C	TouchesRay__20CCollisionOctreeNodeCFRC7vector3RC7vector3	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 95% of 41 constants
 0x8011E4E4	LoadFaces__16CCollisionOctreeFP3Iff	PS2	high	2026-12-25	matcher (string); code agrees: 1 texts, 4 of 5 callees, 60% of 15 constants; the source calls it LoadFaces__15CollisionOctreeFR7IffFile
+0x8011E6D8	LoadFaceLists__16CCollisionOctreeFP3Iff	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 3 of 4 callees, 1 of 1 callers, 68% of 16 constants
 0x8011E8DC	LoadOctreeNodes__16CCollisionOctreeFP3Iff	PS2	high	2026-12-25	matcher (caller-order), strong; code: 6 of 8 callees, 1 of 1 callers, 53% of 30 constants
 0x8011F39C	FindCollisionFromSphere__16CCollisionOctreeCFR10CCollisionRC11CSphereCast	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 6 of 6 callees, 1 of 1 callers, 40% of 45 constants
 0x8011FD18	FindCollisionFromSphere__16CCollisionOctreeFR10CCollisionPC37COneWayOctree<20CCollisionOctreeNode>RC11CSphereCastRCQ212Intersection4CBox	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callees, 2 of 2 callers, 88% of 17 constants
@@ -2143,6 +2156,8 @@ address	name	evidence	confidence	date	note
 0x80120284	FindCollisionWithRay__Q215CollisionOctree5CFaceCFR10CCollisionRC7vector3RC7vector3	PS2	medium	2026-12-25	matcher (global), fair; code: 1 of 1 callees, 59% of 124 constants
 0x801213C0	FindCollisionFromSphere__Q215CollisionOctree5CFaceCFR10CCollisionRC11CSphereCast	PS2	high	2026-12-25	matcher (caller), strong; code: 3 of 3 callees, 1 of 1 callers, 50% of 92 constants
 0x80122740	__dt__14CCollisionPartFv	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees, 1 of 1 callers
+0x801227C0	ContainsPoint__14CCollisionPartCFRC7vector3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 33% of 3 constants
+0x8012280C	TestIntersectionWithSphere__14CCollisionPartCFRC7vector3f	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
 0x80122884	SignedDistanceToBoundary__22CCylinderCollisionPartCFRC7vector3	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 72% of 11 constants
 0x80122A24	SetRadius__22CCylinderCollisionPartFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 40% of 5 constants
 0x80122A90	FindCollision__22CCylinderCollisionPartCFR10CCollisionRC7vector3RC7vector3f	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -2153,16 +2168,20 @@ address	name	evidence	confidence	date	note
 0x80122DA0	ContainsPoint__20COctreeCollisionPartCFRC7vector3	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 75% of 16 constants
 0x80122F88	__dt__20COctreeCollisionPartFv	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callees
 0x80122FD8	FindCollision__20COctreeCollisionPartCFR10CCollisionRC7vector3RC7vector3f	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 18% of 11 constants
+0x801230EC	Render__20COctreeCollisionPartCF5color	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees
 0x8012311C	TestIntersectionWithSphere__20COctreeCollisionPartCFRC7vector3f	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x80123158	FindIntersectionWithSphere__20COctreeCollisionPartCFR7vector3RC7vector3f	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 22% of 9 constants
 0x801231F8	FindCollision__20CSphereCollisionPartCFR10CCollisionRC7vector3RC7vector3f	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x80123374	SetRadius__20CSphereCollisionPartFv	PS2	high	2026-12-25	matcher (table), strong; code: 60% of 5 constants
 0x801233CC	SetRadius__20CSphereCollisionPartFf	PS2	high	2026-12-25	matcher (table), strong; code: 50% of 4 constants
+0x801233E4	SetRadius__20CSphereCollisionPartFRC7vector3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 12% of 8 constants
 0x80123434	SignedDistanceToBoundary__20CSphereCollisionPartCFRC7vector3	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 83% of 6 constants
 0x80123498	ContainsPoint__20CSphereCollisionPartCFRC7vector3	PS2	high	2026-12-25	matcher (table), strong; code: 83% of 12 constants
+0x80123524	Render__20CSphereCollisionPartCF5color	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees
 0x80123578	TestIntersectionWithSphere__20CSphereCollisionPartCFRC7vector3f	PS2	high	2026-12-25	matcher (table), strong; code: 100% of 4 constants
 0x801235B0	FindIntersectionWithSphere__20CSphereCollisionPartCFR7vector3RC7vector3f	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 78% of 14 constants
 0x801240EC	Update__18CTimedDebugMessageFf	PS2	high	2026-12-25	matcher (table), strong; code: 40% of 15 constants
+0x80124208	__ct__18CTimedDebugMessageFPCcf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 1 of 1 callers, 20% of 5 constants
 0x801242A4	__dt__18CTimedDebugMessageFv	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees, 50% of 4 constants
 0x80124350	HandleTimer__18CTimedDebugMessageFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 3.2
 0x80124384	Add__6CFontsFPCc	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 7 of 7 callees, 4 of 4 callers, 60% of 5 constants
@@ -2170,6 +2189,8 @@ address	name	evidence	confidence	date	note
 0x801245C4	__dt__6CFontsFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 3 callees, 2 of 2 callers, 66% of 6 constants
 0x80124654	FindFontId__6CFontsCFPCc	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 2 of 2 callers, 60% of 5 constants
 0x80124E74	RenderEllipsoidWireFrame__9RenderingFRC7vector3RC7vector35colorf	PS2	medium	2026-12-25	matcher (callee), fair; code: 3 of 4 callees, 1 of 1 callers, 92% of 26 constants
+0x80125598	RenderCylinderWireFrame__9RenderingFRC7vector3RC7vector35colorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 5 callees, 1 of 1 callers, 87% of 8 constants
+0x80125990	__dt__Q29Rendering28CBufferedLineSegmentVertexesFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 of 2 callees
 0x80125B3C	ColorFromRGB__4CFogCFv	PS2	high	2026-12-25	source name; code agrees: 2 of 2 callers, 78% of 14 constants
 0x80125C18	ParseProperty__4CFogFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 36% of 19 constants
 0x80125E54	Update__4CFogFf	PS2	high	2026-12-25	source name; code agrees: 67% of 40 constants
@@ -2190,57 +2211,82 @@ address	name	evidence	confidence	date	note
 0x80126554	Post__11CFogManagerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
 0x80126558	__dt__11CFogManagerFv	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callers
 0x8012658C	AddLevel__20CActorInstanceValuesFRC6CLevel	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 4 of 4 callees, 2 of 2 callers, 66% of 15 constants
+0x801266F0	__dt__20CActorInstanceValuesFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 2 of 2 callers
 0x80126744	Reserve__20CActorInstanceValuesFii	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers
+0x80126780	FindValue__20CActorInstanceValuesCFRC6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callers, 44% of 9 constants
 0x801268A8	SetValue__20CActorInstanceValuesFUiRC6CLevelUc	PS2	high	2026-12-25	matcher (caller), strong; code: 1 of 1 callees, 1 of 1 callers, 66% of 6 constants
 0x80126960	__ct__9CTreeFileFPCc	PS2	high	2026-12-25	matcher (caller), strong; code: 3 of 3 callees, 1 of 1 callers, 75% of 4 constants
+0x80126BEC	Info__9LanguagesFQ29Languages12LanguageType	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x80126EAC	__ct__10CActorTreeFv	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 100% of 7 constants; the source calls it __ct__15ActorTreeObjectFv
 0x80126F20	__dt__10CActorTreeFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 2 callees, 2 of 2 callers, 50% of 6 constants
 0x80127294	__ct__9CHotPointFiRC7vector3	PS2	high	2026-12-25	source and matcher agree; code unclear: 25% of 8 constants
 0x801272C8	__ct__10CHotPointsFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
 0x801272FC	__dt__10CHotPointsFv	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callers
+0x80127348	Clear__10CHotPointsFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 66% of 3 constants
 0x801273CC	Reserve__10CHotPointsFUi	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
 0x801273EC	Add__10CHotPointsFP9CHotPoint	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x8012757C	Find__16CMaterialChangesFi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 66% of 3 constants
 0x801275B8	AddMaterial__13CMaterialListFPCci	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 5 of 5 callees, 1 of 1 callers, 37% of 8 constants
+0x801277A4	DeleteAllMaterials__13CMaterialListFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 2 of 2 callees, 2 of 2 callers, 33% of 3 constants
 0x80127848	GetSnapShot__18CPerformanceStreamFR20CPerformanceSnapShotff	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callers, 91% of 24 constants
 0x80127D08	__ct__12CPerformanceFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 3 callees, 1 of 1 callers, 70% of 31 constants
 0x80127E18	__dt__12CPerformanceFv	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 3 callees, 1 of 1 callers, 90% of 11 constants
 0x801280FC	SavePerformerSettings__12CPerformanceFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 50% of 26 constants
+0x801282E4	StartPlaying__12CPerformanceFP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 4 of 6 callees, 3 of 3 callers, 52% of 44 constants
+0x801285B8	RestorePerformerSettings__12CPerformanceFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 7 of 7 callees, 1 of 1 callers, 37% of 8 constants
+0x801286BC	End__12CPerformanceFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 3 callees, 1 of 1 callers, 21% of 19 constants
+0x801287EC	Abort__12CPerformanceFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 1 of 1 callers, 25% of 12 constants
 0x801288DC	Blend__12CPerformanceFR6CActorRfRfRC20CPerformanceSnapShotf	PS2	high	2026-12-25	matcher (caller), strong; code: 6 of 6 callees, 1 of 1 callers, 46% of 50 constants
 0x80128CF4	AdvancePlaying__12CPerformanceFf	PS2	medium	2026-12-25	matcher (caller), fair; code: 6 of 8 callees, 1 of 1 callers, 75% of 60 constants
+0x80129114	MoveToTarget__12CPerformanceFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 7 of 7 callees, 1 of 1 callers, 39% of 61 constants
 0x80129A44	StartPlaying__12CPerformanceFR6CLevel	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 3 of 3 callees, 100% of 3 constants
+0x80129AC0	Update__12CPerformanceFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers
+0x80129BD0	__ct__15CAngularPhysicsFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 0% of 27 constants
 0x80129C90	Update__15CAngularPhysicsFRC7radian3f	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 91% of 109 constants
 0x8012A390	CorrectSpeed__15CAngularPhysicsFv	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callers, 73% of 15 constants
+0x8012A448	IsProperty__15CAngularPhysicsFRC15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x8012A480	IsEmpty__15CAngularPhysicsCFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 83% of 6 constants
 0x8012A52C	ParseProperty__15CAngularPhysicsFR15CTextFileParser	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 80% of 10 constants
+0x8012A600	__ct__16CFloatingPhysicsFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 0% of 6 constants
 0x8012A628	ParseProperty__16CFloatingPhysicsFR15CTextFileParser	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 33% of 6 constants
+0x8012A6B0	IsProperty__16CFloatingPhysicsFRC15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x8012AEDC	Clear__8CEmitDefFv	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers, 31% of 19 constants
 0x8012AFD0	__ct__8CEmitDefFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 100% of 3 constants
 0x8012B010	StreamlineData__8CEmitDefFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 66% of 6 constants
+0x8012B050	GetShapeType__8CEmitDefFPc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees, 1 of 1 callers
 0x8012B0B4	__dt__11CEmitSimpleFv	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 5 callees, 1 of 1 callers, 10% of 10 constants
 0x8012B1D0	DePro_UpdateDebugAndProfileInfo__11CEmitSimpleFv	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 59% of 22 constants
 0x8012B6A8	EmitOne__11CEmitSimpleFfiR7matrix4	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 50% of 12 constants
 0x8012B7C8	Advance__11CEmitSimpleFf	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 54% of 11 constants
 0x8012BAF8	Delete__11CEmitSimpleFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x8012BC1C	Delete__21CParticleSystemMemoryFP15CSimpleParticlei	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees, 1 of 1 callers
+0x8012BC80	RenderSimples__11CEmitSimpleFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 of 1 callees, 62% of 8 constants
+0x8012BD28	__ct__13CPPStatBufferFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 of 1 callees, 100% of 3 constants
 0x8012BDEC	__dt__24CDefraggingMemoryManagerFv	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 7 callees, 0% of 8 constants
 0x8012BEE0	AllocateMemory__24CDefraggingMemoryManagerFUiPCci	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 13% of 15 constants
 0x8012C0B4	SplitNode__24CDefraggingMemoryManagerFQ35x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>8iteratorUiPCci	PS2	medium	2026-12-25	matcher (order-aligned), fair; code: 1 of 1 callees, 1 of 1 callers, 100% of 29 constants
 0x8012C220	CheckHeap__24CDefraggingMemoryManagerCFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 1 of 1 callers, 100% of 3 constants
 0x8012C2C8	Report__24CDefraggingMemoryManagerCFv	PS2	medium	2026-12-25	matcher (order-aligned), fair; code: 7 texts, 1 of 2 callees, 50% of 4 constants
 0x8012C43C	Defragment__24CDefraggingMemoryManagerFv	PS2	medium	2026-12-25	matcher (order), fair; code: 3 of 4 callees, 100% of 25 constants
+0x8012C6D0	MakeBlockFree__24CDefraggingMemoryManagerFQ35x_std54list<P10CAllocNode,Q25x_std24allocator<P10CAllocNode>>8iterator	PS2	medium	2026-12-25	container function: placed by its callers, which was right in all tests; our code does the same operation; matcher (callee): 3 of 3 callees, 3 of 3 callers, 100% of 10 constants
 0x8012C9C0	FreeMemory__24CDefraggingMemoryManagerFUi	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 77% of 9 constants
 0x8012CA88	LookUp__24CDefraggingMemoryManagerCFUi	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x8012CA90	ConvertToIterator__24CDefraggingMemoryManagerFUi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 2 callees, 1 of 1 callers, 100% of 3 constants
 0x8012D97C	__ct__12CBitInStreamFPCUci	PS2	medium	2026-12-25	matcher (callee), fair; code: 3 of 3 callers, 100% of 5 constants
 0x8012DC1C	Get__17CCompiledTextPartCFRii	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callers, 100% of 24 constants
 0x8012E4C8	GetNext__17CCompiledTextPartCFRQ25x_std6stringRi	PS2	high	2026-12-25	matcher (caller), strong; code: 1 of 1 callees, 100% of 8 constants
 0x8012E554	GetBoolean__17CCompiledTextPartCFRi	PS2	high	2026-12-25	matcher (string-list), strong; code: 2 texts, 2 of 2 callees, 1 of 1 callers, 100% of 12 constants
+0x8012E640	GetInteger__17CCompiledTextPartCFRii	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees
 0x8012E68C	__ct__13CEventCounterFPCcP13CEventCounter	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 100% of 6 constants
+0x8012E724	RemoveFromGlobalList__13CEventCounterFP13CEventCounter	PS2	medium	2026-12-25	read: the code does what the name says; matcher (global): 100% of 3 constants
 0x8012E77C	Reset__13CEventCounterFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 100% of 4 constants
 0x8012E9EC	GetFloat__7CParserFRPCcRf	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 65% of 32 constants
 0x8012ECAC	__ct__14CRenderCounterFv	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callers, 100% of 5 constants
 0x8012F590	__ct__20CNamedItemSearchTreeFPFPvPCv_PCcPCv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 71% of 7 constants
+0x8012F758	ComputeHotPointOffset__13CScreenSpriteFQ213CScreenSprite8HotPointP7vector2	PS2	medium	2026-12-25	read: the code does what the name says; matcher (string): 1 texts, 1 of 1 callees, 0% of 20 constants
 0x8012FF64	__ct__13CScreenSpriteFi	PS2	medium	2026-12-25	matcher (callee), fair; code: 3 of 3 callees, 8 of 9 callers
 0x8012FFD8	__dt__13CScreenSpriteFv	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 5 callees, 2 of 2 callers, 20% of 5 constants
+0x801300AC	Initialize__13CScreenSpriteFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 15% of 19 constants
 0x80130118	Update__13CScreenSpriteFf	PS2	high	2026-12-25	matcher (vtable), strong; code: nothing to compare
 0x8013011C	Render__13CScreenSpriteFv	PS2	high	2026-12-25	matcher (vtable), strong; code: 1 of 1 callers, 50% of 8 constants
 0x80130168	Load__13CScreenSpriteFiPCc	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees, 60% of 5 constants
@@ -2249,12 +2295,15 @@ address	name	evidence	confidence	date	note
 0x80130270	SetScale__13CScreenSpriteFff	PS2	high	2026-12-25	matcher (vtable), strong; code: nothing to compare
 0x8013027C	SetRectangle__13CScreenSpriteFffff	PS2	high	2026-12-25	matcher (vtable), strong; code: 0% of 4 constants
 0x801302F4	SetUV__13CScreenSpriteFffff	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callers, 75% of 4 constants
+0x80130308	SetAlpha__13CScreenSpriteFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers
 0x8013031C	GetNext__9CAnimLinkFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 58% of 17 constants
 0x8013046C	__ct__14CAnimLinkTokenFv	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callers
 0x80130488	__dt__14CAnimLinkTokenFv	PS2	high	2026-12-25	matcher (vtable), strong; code: 1 of 2 callees, 1 of 1 callers
 0x801304E4	Init__14CAnimLinkTokenFv	PS2	high	2026-12-25	matcher (vtable), strong; code: nothing to compare
 0x801304F0	AddLink__14CAnimLinkTokenFP14CAnimLinkToken	PS2	high	2026-12-25	matcher (vtable), strong; code: 3 of 3 callees, 20% of 5 constants
+0x80130548	CancelLink__14CAnimLinkTokenFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees
 0x8013058C	__ct__9CAnimLinkFv	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees, 1 of 1 callers, 100% of 3 constants
+0x801305D4	__dt__9CAnimLinkFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 2 of 2 callers
 0x80130620	RemoveLinks__9CAnimLinkFv	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees, 1 of 1 callers, 57% of 7 constants
 0x801306B4	AddLink__9CAnimLinkFP14CAnimLinkTokenUi	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 2 of 2 callers
 0x80130710	CheckForCircularLinks__9CAnimLinkFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 75% of 8 constants
@@ -2262,12 +2311,20 @@ address	name	evidence	confidence	date	note
 0x80130810	FindLink__9CAnimLinkFPC9CAnimLink	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 2 of 2 callers, 66% of 9 constants
 0x801308C0	BreakLink__9CAnimLinkFPC9CAnimLink	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 2 of 2 callers, 70% of 10 constants
 0x80130C54	FindCollision__17CBoxCollisionPartCFR10CCollisionRC7vector3RC7vector3f	PS2	high	2026-12-25	matcher (caller), strong; code: 4 of 4 callees, 72% of 61 constants
+0x801313F8	SetRadius__17CBoxCollisionPartFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 of 1 callees, 50% of 4 constants
+0x80133140	BuildMips__8x_bitmapFiiiPUi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 7 callees, 1 of 1 callers, 52% of 101 constants
 0x80134084	__dt__8x_bitmapFv	PS2	high	2026-12-25	source name; code agrees: 1 of 1 callees, 3 of 3 callers, 100% of 5 constants
+0x801345E0	KillBitmap__8x_bitmapFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 100% of 6 constants
 0x8013468C	Load__8x_bitmapFPv	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callers, 100% of 7 constants
 0x80136078	PolyInView__4viewFP7vector3iR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3Rf	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 59% of 27 constants
+0x80136A80	x_DonateBlock__FPUci	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 2 callers, 64% of 14 constants
+0x80136CD0	x_DumpHeapInfo__FPCci	PS2	medium	2026-12-25	read: the code does what the name says; matcher (string): 22 texts, 2 of 3 callees, 0% of 4 constants
 0x801375D8	AllocateBlock__FP11s_mem_blockPUciPCci	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callers, 89% of 49 constants
+0x801380B8	x_fn_hmalloc_top__FiPCci	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 2 callees, 14% of 7 constants
 0x80138964	x_qsort__FPCviiPFPCvPCv_i	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 3 of 3 callers, 60% of 5 constants
 0x80138B24	PseudoQuickSort__FPUcPUc	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 2 of 2 callers, 100% of 8 constants
+0x801393D8	x_sscanf__FPCcPCce	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 2 callees, 1 of 1 callers, 86% of 23 constants
+0x8013A098	fs__FPCce	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 4 callers
 0x8013A3A4	DUMMY_AsyncLoad__FPCcPFPCvUiPv_vPvii	PS2	high	2026-12-25	matcher (vtable), strong; code: 1 of 2 callees
 0x8013AA34	DUMMY_Read__FPUiPUci	PS2	high	2026-12-25	matcher (vtable), strong; code: nothing to compare
 0x8013AA3C	DUMMY_Write__FPUiPCUci	PS2	high	2026-12-25	matcher (vtable), strong; code: nothing to compare
@@ -2277,12 +2334,16 @@ address	name	evidence	confidence	date	note
 0x8013AEF0	insert__Q25x_std7stringsFiPQ25x_std6string	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
 0x8013AF34	erase__Q25x_std7stringsFii	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
 0x8013B008	find__Q25x_std7stringsCFPCci	PS2	medium	2026-12-25	source name, not read again; the matcher suggested FindTextureSlot__16CMaterialManagerFPCc
+0x8013B0F0	AAA_ShutDown	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees
 0x8013B19C	AAA_LoadAudioObject	PS2	high	2026-12-25	matcher (caller), strong; code: 3 of 3 callees, 1 of 1 callers
 0x8013B368	AAA_PauseAudioObject	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 1 of 1 callers
 0x8013B3B4	AAA_ResumeAudioObject	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 1 of 1 callers
 0x8013B4D0	AAA_SetInstanceVariance	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 4 of 4 callers
 0x8013B524	AAA_SetParameterModulatorValue	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 3 of 3 callers
 0x8013B590	AAA_GetParameterModulatorValue	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 5 of 5 callers
+0x8013B728	AAA_Set3dListenerValue	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers
+0x8013B7F0	AAA_ReserveStreamBuffers	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees
+0x8013B870	AAA_SetSpeakerConfiguration	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees, 1 of 1 callers
 0x80143C74	__dt__23ItemInstancePairManagerFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 1 of 1 callers, 50% of 12 constants
 0x80143D34	InsertItem__23ItemInstancePairManagerFP16ItemInstancePair	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callees, 2 of 2 callers, 88% of 9 constants
 0x80143F6C	FindItemOccurrenceIndex__23ItemInstancePairManagerFi	PS2	high	2026-12-25	source and matcher agree; code agrees: 5 of 5 callers, 25% of 4 constants
@@ -2308,12 +2369,20 @@ address	name	evidence	confidence	date	note
 0x80147BA4	SetSpeakers__11AudioDriverFi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
 0x80147C84	GetFlagsFromCache__11AudioDriverFi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
 0x80147CBC	CheckStream__11AudioDriverFi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80149028	PlatformPlaySound__FP13AudioInstancei	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 5 of 6 callees, 3 of 3 callers, 35% of 120 constants
 0x8014A250	PlatformIsSamplePlaying__FP13AudioInstance	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 42% of 49 constants
+0x8014A6A0	PlatformGetStreamHeader__FP13AudioInstancePvi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 1 of 1 callers, 38% of 71 constants
+0x8014B1B0	PlatformPauseSound__FP13AudioInstance	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 41% of 17 constants
+0x8014BAC0	PlatformGetSoundMemHeader__FP10ItemObjectPvi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 4 of 7 callees, 1 of 1 callers, 22% of 31 constants
 0x8014BDCC	PlatformSet3DListenerParms__FUiP20AAA_THREE_D_LISTENER	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 3 callees, 1 of 1 callers, 66% of 27 constants
 0x8014C6D0	PlatformShareStreamInterface__FP13AudioInstanceP13AudioInstance	PS2	high	2026-12-25	matcher (callee), strong; code: 4 of 5 callees, 1 of 1 callers, 37% of 16 constants
+0x8014CDFC	PlatformReadFile__FPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x8014CF08	PlatformDupSIForSharedStream__FP13AudioInstanceP13AudioInstance	PS2	high	2026-12-25	matcher (caller), strong; code: 3 of 4 callees, 2 of 2 callers, 36% of 19 constants
+0x8014D750	PlatformGetSampleModulatorValue__FP13AudioInstance13AAA_PARM_NAMEPf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x8014D8DC	PlatformLoadStreamBuffer__FP13AudioInstancePvi	PS2	medium	2026-12-25	matcher (string), fair; code: 1 texts, 1 of 1 callers, 50% of 16 constants
 0x8014DA00	PlatformGetStreamStatus__FP13AudioInstance	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers, 87% of 8 constants
+0x8014DA88	PlatformSetStreamStatus__FP13AudioInstance18INSTANCELOADSTATUS	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callers, 60% of 5 constants
+0x8014DC8C	MyExtractPath__FPCUcPUc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 100% of 5 constants
 0x8014DEBC	PlatformResolveHWInterface__FP10ItemObject	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers, 40% of 5 constants
 0x8014E178	InsertSample__13SampleManagerFiPv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 100% of 3 constants
 0x8014E29C	LockSample__13SampleManagerFi	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 66% of 3 constants
@@ -2324,6 +2393,7 @@ address	name	evidence	confidence	date	note
 0x80154338	InitializeFileSystem__11CJinxedGameFv	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 0% of 4 constants
 0x80154448	Begin__11CJinxedGameFP13CGameSettings	PS2	high	2026-12-25	matcher (table), strong; code: 1 texts, 13 of 15 callees, 37% of 40 constants
 0x801548B0	CheckForAndHandleControllersBeingUnplugged__11CJinxedGameFv	PS2	medium	2026-12-25	matcher (string), fair; code: 1 texts, 4 of 4 callees, 1 of 1 callers, 28% of 21 constants
+0x80154A58	RestartLevel__11CJinxedGameFPCcPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 5 of 5 callees, 12% of 8 constants
 0x80154EFC	HandleLoadDataComplete__11CJinxedGameFR15CMemoryUnitData	PS2	high	2026-12-25	matcher (caller), strong; code: 1 texts, 8 of 8 callees, 12% of 8 constants
 0x8015509C	HandleCheckAvailableSpaceComplete__11CJinxedGameFR15CMemoryUnitData	PS2	high	2026-12-25	matcher (caller), strong; code: 1 texts, 10 of 10 callees, 61% of 18 constants
 0x801553D0	HandleChangeInConnectedControllers__11CJinxedGameFUiUi	PS2	high	2026-12-25	matcher (string), strong; code: 3 texts, 5 of 5 callees, 50% of 12 constants
@@ -2342,11 +2412,17 @@ address	name	evidence	confidence	date	note
 0x801562F4	CreateNavigationLink__11CJinxedGameCFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x80156338	CreateNavigationData__11CJinxedGameCFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x8015637C	GameHistory__11CJinxedGameCFv	PS2	high	2026-12-25	read: returns the game history of the game object; our source names it too. The matcher took it for the inlined FindHistory
+0x801563F4	CheatHistory__11CJinxedGameCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (string): 1 texts, 1 of 1 callers, 0% of 3 constants
+0x8015646C	InventoryHistory__11CJinxedGameCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (string): 1 texts, 2 of 2 callers, 0% of 3 constants
+0x801564E4	HeartHistory__11CJinxedGameCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 texts, 2 of 2 callers, 0% of 3 constants
+0x8015655C	OptionsHistory__11CJinxedGameCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 texts, 1 of 1 callers, 0% of 3 constants
+0x801565D4	FrontEndHistory__11CJinxedGameCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 texts, 1 of 1 callers, 0% of 3 constants
 0x8015664C	VexxPowerLevel__11CJinxedGameCFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 5 of 5 callers, 66% of 3 constants
 0x80156668	VexxPowerLimit__11CJinxedGameCFv	PS2	medium	2026-12-25	matcher (order), fair; code: 4 of 4 callers, 66% of 3 constants
 0x80156684	VexxPowerIsOn__11CJinxedGameCFv	PS2	medium	2026-12-25	matcher (order), fair; code: 3 of 4 callers, 66% of 3 constants
 0x801566B0	SetVexxPowerOn__11CJinxedGameFi	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 2 of 2 callers
 0x80156708	SetVexxPowerLevel__11CJinxedGameFi	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callers, 50% of 6 constants
+0x8015682C	SetTotalHeartsCollected__11CJinxedGameFi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 40% of 5 constants
 0x80156A6C	HandleSaveDataComplete__11CJinxedGameFR15CMemoryUnitData	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees, 33% of 3 constants
 0x80156AE8	HandleCheckFileExistComplete__11CJinxedGameFR15CMemoryUnitData	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x80156AEC	SetSaveGamesHeartsChecked__11CJinxedGameFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 texts, 2 of 2 callees, 1 of 1 callers
@@ -2360,6 +2436,10 @@ address	name	evidence	confidence	date	note
 0x80157DC0	__ct__12CJinxedLevelFPCc	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees
 0x80157E3C	__dt__12CJinxedLevelFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees
 0x80157EEC	Initialize__12CJinxedLevelFv	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers
+0x80157F1C	Reset__12CJinxedLevelFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 1 of 1 callers, 0% of 7 constants
+0x80158074	SetupMicrophone__12CJinxedLevelFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 texts, 4 of 4 callees, 1 of 1 callers
+0x8015811C	Render__12CJinxedLevelFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees, 0% of 4 constants
+0x8015832C	__dt__15CLevelEntryTaskFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 1 of 1 callers
 0x80158384	__ct__16CLevelEntryTasksFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
 0x801583B8	__dt__16CLevelEntryTasksFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers
 0x801584DC	Clear__16CLevelEntryTasksFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 4 of 5 callees, 2 of 2 callers, 66% of 3 constants
@@ -2373,21 +2453,33 @@ address	name	evidence	confidence	date	note
 0x80158E78	FillSavedGameBuffer__16CMascotSavedGameFv	PS2	high	2026-12-25	matcher (callee), strong; code: 4 of 4 callees, 1 of 1 callers
 0x80158EE0	ProcessSavedGameBuffer__16CMascotSavedGameFv	PS2	high	2026-12-25	matcher (order), strong; code: 5 of 5 callees, 1 of 1 callers, 66% of 6 constants
 0x80158F90	GetSavedGameTime__16CMascotSavedGameFv	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callers
+0x80158F9C	SetSavedGameTime__16CMascotSavedGameFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
+0x80158FB4	ClearSavedGameStream__16CMascotSavedGameFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers
 0x801590EC	SetSaveGamesHeartsCollected__16CMascotSavedGameFii	PS2	high	2026-12-25	matcher (callee), strong; code: 1 texts, 2 of 2 callees, 6 of 6 callers
 0x80159658	BuildGameAllocator__Fv	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callees, 1 of 1 callers, 66% of 6 constants
 0x80159D08	__ct__10CVexxDeityFPCcPCc	PS2	high	2026-12-25	source and matcher agree; code differs in 0% of 5 constants
 0x80159D60	ParseProperty__10CVexxDeityFR15CTextFileParser	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 2 of 2 callees, 16% of 6 constants
+0x8015A008	__dt__22CAstaniTranslatingTextFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 2 callees
 0x8015A068	Update__22CAstaniTranslatingTextFf	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees, 40% of 5 constants
 0x8015A0F0	PrepareTextId__22CAstaniTranslatingTextFv	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 2 of 2 callees, 1 of 1 callers
+0x8015A148	__ct__8CGameHUDFPC7CCamera	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 10 of 10 callees, 1 of 2 callers, 7% of 14 constants
+0x8015A23C	SetHudProxy__8CGameHUDFP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 4% of 25 constants
 0x8015A394	TurnOn__9CHudProxyFv	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 3 of 4 callees, 50% of 6 constants
+0x8015A668	ShowLetterBoxBars__8CGameHUDFPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 5 of 5 callees, 1 of 1 callers, 0% of 9 constants
+0x8015A730	DismissCounters__8CGameHUDFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 0% of 10 constants
 0x8015A7F8	Setup__9CHudProxyFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x8015A830	Update__9CHudProxyFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 40% of 5 constants
 0x8015A8F0	Render__9CHudProxyFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 20% of 5 constants
 0x8015A9A0	__dt__9CHudProxyFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees
 0x8015A9F4	TurnOff__9CHudProxyFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x8015AA14	Make__9CHudProxyFPCcPCcPCc	PS2	high	2026-12-25	read: allocates the object first, so it is the factory with the constructor inlined; the matcher took it for __ct__9CHudProxyFPCcPCcPCc
+0x8015AA78	ReleaseHud__9CHudProxyFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 1 of 1 callers, 40% of 5 constants
+0x8015AB70	__ct__12CHealthMeterFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 2 of 3 callees, 1 of 1 callers, 0% of 3 constants
 0x8015AE28	LoadTextures__12CHealthMeterFv	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 2 of 2 callees, 1 of 1 callers, 24% of 29 constants
+0x8015C4F4	Show__12CHealthMeterFi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 20% of 5 constants
 0x8015C6A8	Update__17CInventoryCounterFf	PS2	high	2026-12-25	matcher (table), strong; code: 38% of 44 constants
+0x8015CE34	__ct__13CShardCounterFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (string): 1 texts, other callees, 1 of 1 callers, 33% of 9 constants
+0x8015CF2C	__ct__16CFragmentCounterFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (string): 1 texts, other callees, 1 of 1 callers, 33% of 9 constants
 0x8015D024	__ct__13CHeartCounterFv	PS2	medium	2026-12-25	matcher (string), fair; code: 1 texts, 1 of 1 callees, 1 of 1 callers, 33% of 9 constants
 0x8015D128	__ct__14CLetterBoxBarsFPCc	PS2	medium	2026-12-25	matcher (string), fair; code: 1 texts, 1 of 1 callees, 1 of 1 callers, 40% of 15 constants
 0x8015D264	Render__14CLetterBoxBarsFv	PS2	high	2026-12-25	matcher (caller), strong; code: 5 of 5 callees, 69% of 26 constants
@@ -2395,8 +2487,11 @@ address	name	evidence	confidence	date	note
 0x8015D4F4	Update__14CLetterBoxBarsFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 50% of 8 constants
 0x8015D568	Show__14CLetterBoxBarsFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 66% of 6 constants
 0x8015D5C4	Hide__14CLetterBoxBarsFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 50% of 6 constants
+0x8015D624	ChangeState__14CLetterBoxBarsFQ214CLetterBoxBars9StateType	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callers, 33% of 3 constants
 0x8015D670	__ct__14CLoadingScreenFv	PS2	high	2026-12-25	source and matcher agree; code agrees: other texts, 3 of 3 callees, 27% of 18 constants
+0x8015D888	Render__14CLoadingScreenFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (string): 1 texts, 5 of 5 callees, 33% of 33 constants
 0x8015DD20	__dt__14CLoadingScreenFv	PS2	high	2026-12-25	matcher (table), strong; code: 6 of 6 callees, 0% of 3 constants
+0x8015DDC8	DefaultMemberData__14CLoadingScreenFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 40% of 5 constants
 0x8015DDF8	__ct__9CPowerBarFPCcPCc	PS2	medium	2026-12-25	matcher (string), fair; code: 1 texts, 2 of 2 callees, 1 of 1 callers, 30% of 40 constants
 0x8015DFD4	Update__9CPowerBarFf	PS2	high	2026-12-25	matcher (vtable), strong; code: 2 of 2 callees, 41% of 56 constants
 0x8015E43C	Render__9CPowerBarFv	PS2	high	2026-12-25	matcher (vtable), strong; code: 2 of 2 callees, 43% of 48 constants
@@ -2427,6 +2522,8 @@ address	name	evidence	confidence	date	note
 0x8015FD14	IsTrue__31CVexxSpecialCaseLinkConditionalCFR6CActorP6CActorP6CActor	PS2	medium	2026-12-25	matcher (string), fair; code: 1 texts, 2 of 2 callees, 35% of 34 constants
 0x80160020	__ct__31CVexxSpecialCaseLinkConditionalFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 50% of 6 constants
 0x80160078	ParseProperty__31CVexxSpecialCaseLinkConditionalFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
+0x8016043C	Apply__33CLinkEventToApplyJinxAttackDamageCFP6CActorP6CActorP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 4 of 4 callees, 35% of 20 constants
+0x8016062C	Apply__33CLinkEventToApplyJinxAttackDamageCFP9CParticle	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 4 of 4 callees, 20% of 15 constants
 0x801609DC	ParseProperty__30CLinkEventToDisplayJinxMessageFR15CTextFileParser	PS2	high	2026-12-25	matcher (string), strong; code: 4 texts, 3 of 3 callees, 40% of 20 constants
 0x80160B68	Apply__21CSpecialCaseLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 3 texts, 8 of 8 callees, 46% of 32 constants
 0x80161050	NotifyHeartActors__FR6CLevelPCcPCciif	PS2	high	2026-12-25	matcher (string), strong; code: 4 texts, 3 of 3 callees, 1 of 1 callers, 30% of 13 constants
@@ -2438,6 +2535,7 @@ address	name	evidence	confidence	date	note
 0x80162F68	__ct__33CLinkEventToApplyJinxAttackDamageFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 1 of 1 callers
 0x80162FAC	ParseProperty__33CLinkEventToApplyJinxAttackDamageFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 3 of 3 callees
 0x8016301C	__ct__28CLinkEventToApplyJinxImpulseFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
+0x80163058	ParseProperty__28CLinkEventToApplyJinxImpulseFR15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 2 of 2 callees
 0x801630B4	__ct__30CLinkEventToDisplayJinxMessageFv	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers
 0x8016312C	__ct__33CLinkEventToLockoutJinxAirControlFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 33% of 3 constants
 0x80163174	Apply__33CLinkEventToLockoutJinxAirControlCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 3 of 3 callees
@@ -2445,6 +2543,8 @@ address	name	evidence	confidence	date	note
 0x8016322C	__ct__26CJinxNotificationLinkEventFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
 0x80163270	Apply__26CJinxNotificationLinkEventCFP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 0% of 6 constants
 0x801632FC	ParseProperty__26CJinxNotificationLinkEventFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
+0x80163358	__ct__21CSpecialCaseLinkEventFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 28% of 7 constants
+0x801633B4	ParseProperty__21CSpecialCaseLinkEventFR15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 2 of 2 callees
 0x80163410	__ct__19CVexxTimerLinkEventFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 60% of 5 constants
 0x80163464	ParseProperty__19CVexxTimerLinkEventFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
 0x801634C0	__ct__23CVexxCountdownLinkEventFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 3 of 3 callees, 1 of 1 callers
@@ -2463,6 +2563,7 @@ address	name	evidence	confidence	date	note
 0x80163BAC	ParseProperty__28CSpawnOnLevelReloadLinkEventFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 3 of 3 callees
 0x80163C2C	__ct__28CLinkEventToCheckSavedHeartsFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
 0x80163CEC	__ct__17CCommandLinkEventFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
+0x80163D34	ParseProperty__17CCommandLinkEventFR15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 2 of 2 callees
 0x80163D90	__ct__15CVexxLevelEventFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
 0x80163EFC	__ct__13CGameMaterialFPCc	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 1 of 1 callers
 0x80163F44	ParseProperty__13CGameMaterialFR15CTextFileParser	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees
@@ -2475,148 +2576,375 @@ address	name	evidence	confidence	date	note
 0x80166250	Update__20CRecentPlayerAttacksFfR6CLevel	PS2	high	2026-12-25	matcher (callee), strong; code: 5 of 5 callees, 1 of 1 callers, 46% of 50 constants
 0x801667E0	Update__17CVexxFireBallModeFf	PS2	high	2026-12-25	matcher (caller-order), strong; code: 5 of 5 callees, 1 of 1 callers, 85% of 14 constants
 0x80166940	LaunchFireBall__17CVexxFireBallModeFv	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 13 of 15 callees, 1 of 1 callers, 46% of 95 constants
+0x80166F64	__ct__13CPlayerAttackFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 28% of 14 constants
 0x80166FB8	ParseProperty__13CPlayerAttackFR15CTextFileParser	PS2	high	2026-12-25	matcher (callee), strong; code: 1 texts, 1 of 1 callees, 1 of 1 callers, 88% of 9 constants
+0x80167074	__ct__20CRecentPlayerAttacksFv	PS2	high	2026-12-25	read: makes the two vectors that the destructor of this class ends
+0x801670C4	__dt__20CRecentPlayerAttacksFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 1 of 1 callers
+0x801671CC	Add__20CRecentPlayerAttacksFP13CPlayerObjectPC13CPlayerAttackiRC7vector3RC7vector3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 12% of 16 constants
 0x80167288	FindAttack__20CRecentPlayerAttacksCFR10CCollisionRC6CActorRC7vector3RC6CActor	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 2 of 2 callers, 81% of 11 constants
+0x80167398	Find__20CRecentPlayerAttacksCFi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 66% of 3 constants
+0x801673D4	FindLastObstacleCheck__20CRecentPlayerAttacksCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 50% of 4 constants
+0x80167440	__dt__17CVexxFireBallModeFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x80167468	Activate__17CVexxFireBallModeFi	PS2	medium	2026-12-25	matcher (caller), fair; code: 1 of 1 callees, 2 of 2 callers, 33% of 6 constants
+0x80167504	SetPlayer__17CVexxFireBallModeFP13CPlayerObject	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x80167510	EvaluateTarget__Q217CVexxFireBallMode27CFireballTargetSearchPolicyFPC6CActorRC11CTargetDataRC11CTargetData	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 52% of 21 constants
 0x80167840	__dt__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (table), strong; code: 13 of 14 callees, 0% of 7 constants
+0x80167990	InitializeCollisionSpheres__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 2 callees, 1 of 1 callers, 40% of 87 constants
+0x80168304	InitializePoleActorList__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 2 of 2 callees, 2 of 2 callers, 0% of 3 constants
 0x8016859C	Render__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (table), strong; code: 8 of 9 callees, 43% of 32 constants
+0x80168B1C	ManageCamera__13CPlayerObjectFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 10 of 11 callees, 2 of 2 callers, 28% of 39 constants
 0x80168DB8	ManageBattleCam__13CPlayerObjectFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 2 callees, 1 of 1 callers, 50% of 10 constants
+0x80168E9C	UpdateBattleCamTargets__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 4 callees, 7% of 28 constants
 0x801690A8	Update__13CPlayerObjectFf	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 38 of 39 callees, 20% of 189 constants
+0x80169B70	UpdateDrowningTimersAndApplyAnyDamage__13CPlayerObjectFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 1 of 1 callers, 16% of 24 constants
 0x80169CA0	AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff	PS2	high	2026-12-25	matcher (caller), strong; code: 5 of 5 callees, 7 of 7 callers, 39% of 41 constants
+0x80169F58	CurrentMaxHorizontalVelocity__13CPlayerObjectCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 5% of 19 constants
 0x8016A064	ReduceVelocity__13CPlayerObjectFf	PS2	high	2026-12-25	matcher (callee), strong; code: 4 of 4 callees, 12 of 13 callers, 37% of 32 constants
+0x8016A2E8	CalculateUnitForwardAlongGround__13CPlayerObjectFiRC7vector3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 6 of 7 callers, 17% of 29 constants
 0x8016A490	TurnPlayerWhileMonkeybarClimbing__13CPlayerObjectFf	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 4 callees, 1 of 1 callers, 33% of 18 constants
 0x8016A638	CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 5 of 5 callees, 14 of 14 callers, 16% of 24 constants
+0x8016A860	AirControlSideAttenuation__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 33% of 15 constants
+0x8016ADB8	CalculateGlidingTurning__13CPlayerObjectFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 3 of 3 callees, 1 of 1 callers, 50% of 12 constants
+0x8016AF80	LandFromGlide__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 4 callees, 1 of 1 callers, 24% of 25 constants
+0x8016B124	CalculateAirborneMovement__13CPlayerObjectFfi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 6 of 7 callees, 4 of 4 callers, 21% of 37 constants
+0x8016B604	CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 4 of 5 callers, 40% of 10 constants
 0x8016B6C0	IdleAdvance__13CPlayerObjectFR6CActorf	PS2	high	2026-12-25	matcher (vtable), strong; code: 9 of 11 callees, 1 of 1 callers, 27% of 84 constants
+0x8016BC9C	SneakAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 5 of 6 callees, 26% of 19 constants
+0x8016BE28	WalkAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 5 of 6 callees, 26% of 19 constants
+0x8016BFB4	JogAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 6 of 7 callees, 25% of 27 constants
+0x8016C218	RunAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 6 of 7 callees, 29% of 41 constants
+0x8016C84C	CrouchedIdleAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 4 callees, 0% of 4 constants
+0x8016C970	FirstPersonSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 5 of 5 callees, 7% of 28 constants
+0x8016CABC	TurnBodyInFirstPersonMode__13CPlayerObjectFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 5 of 5 callees, 1 of 1 callers, 36% of 36 constants
+0x8016CD20	FirstPersonAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 7 of 8 callees, 11% of 45 constants
+0x8016CFD8	FirstPersonWaterSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 4 of 4 callees, 3% of 27 constants
 0x8016D0F8	FirstPersonWaterAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	matcher (order-aligned), fair; code: 1 texts, 7 of 7 callees, 16% of 55 constants
+0x8016D41C	FlySetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 9 of 9 callees, 11% of 18 constants
+0x8016D55C	FlyAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 8 of 8 callees, 15% of 60 constants
+0x8016DD68	FallAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callees, 1 of 1 callers, 27% of 18 constants
+0x8016EC40	FuryAttackAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 8 of 8 callees, 27% of 33 constants
+0x8016F20C	WaterSurfaceIdleSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 7 of 7 callees, 26% of 15 constants
+0x8016F340	WaterSurfaceIdleAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 9 of 9 callees, 26% of 30 constants
+0x8016F5FC	WaterSurfaceSwimAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 7 of 7 callees, 29% of 24 constants
+0x8016F868	UnderwaterIdleAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 8 of 9 callees, 46% of 39 constants
+0x8016FCC4	UnderwaterSwimAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 7 of 8 callees, 37% of 64 constants
+0x8017019C	WaterBurstLeapSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 7 of 8 callees, 25% of 20 constants
+0x801704B4	PoleClimbSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 2 of 2 callees, 15% of 19 constants
+0x80170598	PoleClimbOnAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 2 of 2 callees, 3% of 28 constants
 0x801706D0	PoleIdleAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 9 of 9 callees, 42% of 38 constants
+0x80170988	PoleDownAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 12 of 12 callees, 28% of 52 constants
+0x80170D80	PoleClimbAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 10 of 10 callees, 27% of 48 constants
 0x801710F0	MoveActiveHandPoleClimbing__13CPlayerObjectFf	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 2 of 2 callers, 40% of 22 constants
+0x8017124C	KeepOnPoleWhileSittingOnIt__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 4 of 4 callees, 1 of 1 callers, 19% of 31 constants
+0x801715CC	PoleSitSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 3 of 3 callees, 0% of 11 constants
+0x801716A4	PoleSitAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 3 of 3 callees, 25% of 16 constants
+0x80171CB0	LiftActorAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 11 of 11 callees, 21% of 46 constants
+0x80172058	IdleCarryingActorAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 5 of 7 callees, 12% of 8 constants
+0x80172190	WalkCarryingActorAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 6 of 8 callees, 18% of 11 constants
 0x801722F0	ThrowActorAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees, 45% of 11 constants
+0x801723EC	DeathAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 8 of 8 callees, 33% of 48 constants
 0x8017283C	SetupFireBounce__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callees, 2 of 2 callers, 33% of 15 constants
+0x80172944	OnFireAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 5 of 5 callees, 25% of 39 constants
+0x80172D98	SumoGrabAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 3 of 4 callees, 31% of 16 constants
+0x80172ED8	DangleAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 4 of 5 callees, 33% of 27 constants
+0x801744CC	GetPositionBetweenClimbers__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 1 of 1 callees, 1 of 2 callers, 85% of 7 constants
+0x801746A0	MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectF7vector3f	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 2 callees, 1 of 2 callers, 15% of 33 constants
 0x80174CA4	GrabLedge__13CPlayerObjectFP6CActorRC10CCollision	PS2	high	2026-12-25	matcher (caller), strong; code: 8 of 8 callees, 1 of 1 callers, 31% of 66 constants
+0x801752F4	GetTrue2DDistanceBetweenHandsIntoClimbState__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callees, 1 of 1 callers, 26% of 15 constants
+0x80175520	GetClimbState__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 1 of 1 callers, 8% of 50 constants
+0x80175754	GrabCliff__13CPlayerObjectFP6CActorRC10CCollision	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 7 of 8 callees, 3 of 3 callers, 24% of 25 constants
+0x80175A7C	BounceBack__13CPlayerObjectFR6CActorRC10CCollision	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 2 callees, 22% of 22 constants
+0x80175BFC	HandleDamage__13CPlayerObjectFR11CDamageInfoi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (table): other texts, 5 of 8 callees, 42% of 85 constants
 0x80176224	HandleKnockedBackSphereCollision__13CPlayerObjectFR6CActorR10CCollisionR18CCollisionResponse	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 1 of 1 callers, 50% of 22 constants
 0x80176394	HandleFlinch__13CPlayerObjectFRC7vector3	PS2	high	2026-12-25	matcher (order), strong; code: 7 of 8 callees, 2 of 2 callers, 30% of 26 constants
 0x801766C0	HandleCollisionToActor__13CPlayerObjectFR6CActorR10CCollisionR18CCollisionResponse	PS2	high	2026-12-25	matcher (table), strong; code: 13 of 14 callees, 42% of 142 constants
 0x80176FF4	NonFootSphereHittingGround__13CPlayerObjectCFRC10CCollision	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees, 1 of 1 callers, 45% of 11 constants
 0x80177104	HandleCollisionFromActor__13CPlayerObjectFR6CActorRC10CCollision	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 15% of 13 constants
+0x8017722C	HandleJoystickMovementAxes__13CPlayerObjectFff	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 5 of 5 callees, 10% of 29 constants
 0x8017738C	AttemptToHandleCrouchButtonPress__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callees, 1 of 1 callers, 60% of 61 constants
+0x80177690	CanGoToFirstPersonMode__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 1 of 1 callers, 30% of 13 constants
 0x801777D0	UpdateFPCameraPosition__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (callee), strong; code: 5 of 5 callees, 2 of 2 callers, 14% of 85 constants
 0x80177E28	FirstPersonOn__13CPlayerObjectFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 1 of 1 callers, 37% of 8 constants
 0x80177FFC	HandleDeath__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 15% of 26 constants
 0x80178534	EnterWater__13CPlayerObjectFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 10 of 11 callees, 2 of 2 callers, 17% of 35 constants
 0x80178900	Bank__13CPlayerObjectFfff	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 3 of 3 callers, 20% of 20 constants
+0x80178A20	UpdateSwimForce__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 2 of 2 callers, 27% of 18 constants
 0x80178B20	GoFromSwimmingToStanding__13CPlayerObjectFv	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 5 of 5 callees, 4 of 4 callers, 40% of 10 constants
 0x80178C30	CheckForLeapingFromWaterToShore__13CPlayerObjectFRC10CCollision	PS2	high	2026-12-25	matcher (callee), strong; code: 4 of 4 callees, 1 of 1 callers, 47% of 17 constants
 0x80178E00	CheckForPoleActorCollisions__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (callee), strong; code: 4 of 4 callees, 1 of 1 callers, 33% of 27 constants
+0x80178FF0	ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 7 of 7 callers, 35% of 14 constants
+0x80179238	GrabPole__13CPlayerObjectFP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 8 of 8 callees, 2 of 2 callers, 13% of 61 constants
+0x80179508	PositionBetweenHandsOnPole__13CPlayerObjectCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 5 of 5 callers, 21% of 14 constants
 0x80179684	AttemptCliffGrab__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (caller), strong; code: 5 of 5 callees, 4 of 4 callers, 40% of 10 constants
 0x80179810	PlayerFacingWall__13CPlayerObjectCFRC7vector3RCf	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callees, 4 of 4 callers, 71% of 7 constants
+0x80179970	BeginPushing__13CPlayerObjectFRC10CCollisionP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 4 callees, 1 of 1 callers, 27% of 22 constants
+0x80179A58	WallJumpFacing__13CPlayerObjectCF7vector3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 2 of 2 callees, 30% of 33 constants
+0x80179CA8	KeepOnPoleWhileClimbingIt__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 9 of 9 callees, 3 of 3 callers, 15% of 39 constants
 0x8017A2EC	SetMode__13CPlayerObjectFi	PS2	high	2026-12-25	matcher (table), strong; code: 6 of 6 callees, 41% of 12 constants
+0x8017A784	GroundClearanceToGlide__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 28% of 7 constants
+0x8017A820	Fall__13CPlayerObjectFi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 18 of 18 callers, 66% of 12 constants
+0x8017A918	LandFromFallMode__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 7 callees, 1 of 1 callers, 28% of 69 constants
 0x8017AC60	CheckForFeetHangingOverEdge__13CPlayerObjectCFRC10CCollision	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 1 of 1 callers, 50% of 10 constants
 0x8017AD40	HandleFeetHangingOverEdge__13CPlayerObjectFRC10CCollision	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees, 1 of 1 callers, 37% of 27 constants
+0x8017C5CC	HandleFootSphereWALLCollision__13CPlayerObjectFR10CCollisionf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 5 of 5 callees, 1 of 1 callers, 16% of 25 constants
+0x8017C76C	GrabWall__13CPlayerObjectFRC10CCollision	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 7 of 7 callees, 1 of 1 callers, 7% of 40 constants
 0x8017C96C	FeelAboutForWallGrabSuitability__13CPlayerObjectCFRC10CCollision	PS2	medium	2026-12-25	matcher (callee), fair; code: 4 of 4 callees, 1 of 1 callers, 21% of 42 constants
 0x8017CC58	ShouldGrabWall__13CPlayerObjectCFRC10CCollisionRC6CActor	PS2	medium	2026-12-25	matcher (caller), fair; code: 6 of 6 callees, 1 of 1 callers, 29% of 57 constants
 0x8017D100	ShouldGoToWallSneak__13CPlayerObjectCFR10CCollisionRC6CActor	PS2	medium	2026-12-25	matcher (callee), fair; code: 3 of 4 callees, 1 of 1 callers, 29% of 47 constants
+0x8017D548	GoToWallSneak__13CPlayerObjectFRC10CCollision	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 4 callees, 1 of 1 callers, 23% of 30 constants
 0x8017D67C	ShouldDoWallKnockback__13CPlayerObjectCFRC10CCollisionRC6CActor	PS2	high	2026-12-25	matcher (caller), strong; code: 3 of 3 callees, 1 of 1 callers, 32% of 28 constants
 0x8017D990	ShouldBeginPushing__13CPlayerObjectCFRC10CCollisionRC6CActor	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 1 of 1 callers, 50% of 8 constants
 0x8017DA74	HandleWallCollision__13CPlayerObjectFRC10CCollisionR6CActor	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 17 of 18 callees, 1 of 1 callers, 48% of 56 constants
 0x8017DFC0	PickUpNearbyCarryableActor__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 50% of 4 constants
+0x8017E100	CanCarryActor__13CPlayerObjectFRC6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees, 1 of 1 callers, 0% of 5 constants
+0x8017E210	LiftActor__13CPlayerObjectFP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 6 of 6 callees, 1 of 1 callers, 14% of 27 constants
 0x8017E384	SetCarriedActorPositionRotation__13CPlayerObjectFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees, 4 of 4 callers, 6% of 16 constants
+0x8017E50C	ThrowCarriedActor__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 8 of 8 callees, 1 of 1 callers, 9% of 33 constants
 0x8017E6E0	DropCarriedActor__13CPlayerObjectFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 7 of 7 callees, 3 of 3 callers, 12% of 24 constants
 0x8017E854	ActivateNearbyInteractiveActor__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 33% of 6 constants
 0x8017E934	ActivateAutoTargetSystem__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (callee), strong; code: 6 of 6 callees, 3 of 3 callers, 16% of 53 constants
 0x8017ED88	ManageInhibitedState__13CPlayerObjectFf	PS2	high	2026-12-25	matcher (string), strong; code: 3 texts, 9 of 10 callees, 1 of 1 callers, 41% of 34 constants
+0x8017F180	GetLiftActorPositionForTime__13CPlayerObjectFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 25% of 8 constants
+0x8017F8D8	CurrentRateOfDeceleration__13CPlayerObjectCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 12% of 16 constants
 0x8017FA6C	SetCollisionForMode__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (caller-order), strong; code: 2 of 2 callees, 1 of 1 callers, 58% of 77 constants
+0x8017FE1C	UpdatePendingButtonPresses__13CPlayerObjectFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 1 of 1 callees, 1 of 1 callers, 50% of 10 constants
 0x8017FF0C	AttemptToHandleButtonPress__13CPlayerObjectFi	PS2	high	2026-12-25	matcher (caller), strong; code: 8 of 8 callees, 2 of 2 callers, 85% of 7 constants
+0x80180020	AttemptToHandleUppercut__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 45% of 42 constants
+0x8018023C	AttemptToHandlePulseJump__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 40% of 45 constants
 0x80180660	AttemptToHandleActionButtonPress__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (caller), strong; code: 8 of 8 callees, 1 of 1 callers, 41% of 162 constants
 0x80180F88	AttemptToHandleJumpButtonPress__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 5 callees, 1 of 1 callers, 50% of 99 constants
+0x801815D8	LoseCurrentPowerup__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 1 of 1 callers, 21% of 14 constants
+0x80181688	SetCurrentWalkAnim__13CPlayerObjectF13eMascotAIModei	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 40% of 5 constants
+0x8018173C	UpdateWalkAnimPair__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 5 callees, 1 of 1 callers, 49% of 57 constants
 0x80181D9C	CanStandFromCrouch__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (order), strong; code: 4 of 4 callees, 3 of 3 callers, 50% of 10 constants
 0x80181ECC	PlayAnyModeAnimation__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 80% of 10 constants
 0x80181F74	DesiredLookAtYCoordinateOffset__13CPlayerObjectCFf	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callers, 72% of 11 constants
 0x80182058	UpdateCameraTrackingYCoordinate__13CPlayerObjectFff	PS2	high	2026-12-25	matcher (order), strong; code: 6 of 8 callees, 2 of 2 callers, 40% of 35 constants
 0x8018228C	UpdateCameraTrackingPosition__13CPlayerObjectFf	PS2	high	2026-12-25	matcher (callee), strong; code: 8 of 9 callees, 1 of 1 callers, 36% of 55 constants
+0x80182754	GetBlendedCamera__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 9 of 9 callers, 60% of 5 constants
 0x80182870	HandleKnocked__13CPlayerObjectFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 4 of 4 callees, 4 of 4 callers, 27% of 11 constants
+0x80182988	Initialize__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 9 of 11 callees, 49% of 294 constants
+0x8018338C	SetDrowningTimer__13CPlayerObjectFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 22% of 9 constants
+0x80183A28	RunningDownhill__13CPlayerObjectCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callers, 44% of 9 constants
 0x80183AE4	GetRandomIdleTwitchAnimMode__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (callee), strong; code: 1 texts, 3 of 3 callees, 1 of 1 callers, 64% of 14 constants
 0x80183DDC	GetInformationAboutSoundToBePlayed__13CPlayerObjectCFRUiR7vector3RC10CSoundInfo	PS2	high	2026-12-25	matcher (table), strong; code: 53% of 77 constants
 0x8018409C	PointIsWithinSameFluidRegionAsPlayer__13CPlayerObjectCFRC7vector3	PS2	high	2026-12-25	matcher (caller), strong; code: 4 of 4 callees, 1 of 1 callers, 60% of 5 constants
+0x80184194	ApproximateNearbyWaterSurface__13CPlayerObjectCFRfRCf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 2 callers, 16% of 30 constants
+0x80184420	SnapToNearbyGround__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 1 of 1 callers, 22% of 18 constants
+0x8018455C	ManageSinkingIntoGroundState__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 of 1 callees, 1 of 1 callers, 60% of 10 constants
 0x80184624	DiveFromWaterSurface__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (callee), strong; code: 5 of 5 callees, 1 of 1 callers, 35% of 20 constants
 0x801847CC	InitializeBoneOverrides__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (caller), strong; code: 4 of 4 callees, 1 of 1 callers, 49% of 63 constants
 0x80184B88	UpdateHeadTracking__13CPlayerObjectFf	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callers, 70% of 17 constants
 0x80184CA8	HeadTrackCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv	PS2	medium	2026-12-25	matcher (order), fair; code: 7 of 8 callees, 48% of 166 constants
+0x80185E04	IdentityBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 44% of 18 constants
+0x80186248	ClimbingRightHandBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 2 callees, 28% of 21 constants
+0x801864FC	ClimbingLeftHandBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 2 callees, 28% of 21 constants
 0x801867B0	ActualArmTrackEnemyCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3i26ePlayerCurrentlyMovingHand	PS2	high	2026-12-25	matcher (order), strong; code: 3 of 3 callees, 2 of 2 callers, 53% of 52 constants
+0x80187280	ClimbingLegsBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 4 of 4 callees, 22% of 58 constants
+0x80187820	ClimbIdleAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 4 of 5 callees, 57% of 7 constants
+0x8018798C	ClimbSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 4 of 4 callees, 23% of 13 constants
 0x80187A78	CommonClimbAdvance__13CPlayerObjectFR7vector3	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 17 of 18 callees, 3 of 3 callers, 45% of 134 constants
+0x80188234	JinxCanStandHere__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 5 of 6 callers, 42% of 7 constants
+0x801885CC	LedgeShimmyCommonAdvance__13CPlayerObjectFR7vector3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 3 of 4 callees, 35% of 17 constants
+0x80188774	LedgeShimmyExit__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 14% of 7 constants
+0x80188810	LedgeHangAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 8 of 9 callees, 35% of 40 constants
+0x80188AF4	ClimbDownAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 6 of 7 callees, 21% of 19 constants
+0x80188C9C	ClimbLeapAnticipateSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees, 0% of 8 constants
+0x80188DA8	ClimbLeapFallSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 2 of 2 callees, 11% of 18 constants
+0x80188EE4	ClimbLeapCatchSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 2 of 2 callees, 12% of 16 constants
+0x80189048	ClimbLeapFallAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 6 of 7 callees, 33% of 9 constants
+0x80189190	ClimbLeapCatchAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 4 of 5 callees, 36% of 22 constants
+0x801892EC	LeapFindAndHugWall__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 7 of 7 callees, 2 of 2 callers, 6% of 43 constants
+0x801895C8	BlendRelativeHandMidpoint__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 14% of 7 constants
 0x80189D38	SlideDownSlope__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (caller), strong; code: 9 of 9 callees, 1 of 1 callers, 42% of 68 constants
+0x8018A288	SlopeSlideAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 2 of 2 callees, 24% of 25 constants
 0x8018A40C	SlopeSlideAdvanceNormal__13CPlayerObjectFf	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 14 of 14 callees, 1 of 1 callers, 40% of 127 constants
+0x8018AFB4	LeaningRootBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees, 0% of 11 constants
+0x8018B1A8	ActualLeaningRootBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4i	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 9 of 9 callees, 1 of 1 callers, 18% of 170 constants
+0x8018C828	LeaningSpineBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees, 0% of 11 constants
+0x8018CA1C	ActualLeaningSpineBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4i	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 3 of 3 callees, 1 of 1 callers, 24% of 109 constants
 0x8018D5EC	FootTrackingBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv	PS2	medium	2026-12-25	matcher (order), fair; code: 9 of 9 callees, 35% of 145 constants
 0x8018EEA0	UpdateLeaning__13CPlayerObjectFf	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callees, 1 of 1 callers, 33% of 21 constants
 0x8018F064	CheckForDropFromWall__13CPlayerObjectFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 3 of 3 callees, 6 of 6 callers, 22% of 9 constants
+0x8018F14C	ManageVelocityOverride__13CPlayerObjectFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees, 1 of 1 callers, 12% of 32 constants
 0x8018F2D0	RenderMatrix__13CPlayerObjectCFR7matrix4	PS2	medium	2026-12-25	matcher (table), fair; code: 3 of 3 callees, 76% of 78 constants, size 0.3
 0x8018F564	HandlePlayedSound__13CPlayerObjectFRC10CSoundInfoiii	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 73% of 19 constants
+0x8018F658	SetupPlayerShadowLightPosition__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 47% of 40 constants
 0x801931E4	ModeTable__13CPlayerObjectCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801931F0	PrivateModeTable__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (global): nothing to compare
+0x801931FC	DeleteWallClimbers__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 1 of 1 callers, 0% of 4 constants
 0x80193270	Begin__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x801932A4	HandleAllResourcesLoaded__13CPlayerObjectFP9CGeometry	PS2	medium	2026-12-25	matcher (table), fair; code: 2 of 2 callees, size 2.7
 0x80193490	HandleEntryIntoRegion__13CPlayerObjectFR7CRegion	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees, 50% of 4 constants
+0x801935F4	LockoutAirControl__13CPlayerObjectFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 16% of 6 constants
 0x80193624	UpdateAirControlLockout__13CPlayerObjectFf	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 50% of 10 constants
 0x80193748	IdleSetup__13CPlayerObjectFR6CActor	PS2	high	2026-12-25	matcher (vtable), strong; code: 3 of 3 callees, 12% of 8 constants
 0x801937D8	IdleExit__13CPlayerObjectFR6CActor	PS2	high	2026-12-25	matcher (vtable), strong; code: 1 of 1 callees
+0x80193AD4	SkidAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 4 callees, 0% of 5 constants
 0x80193C14	FirstPersonExit__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	matcher (fingerprint), fair; code: 3 of 3 callees, 50% of 4 constants
+0x80193C78	FirstPersonWaterExit__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 2 of 2 callees, 33% of 3 constants
+0x80193CC4	FlyExit__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 3 of 3 callees, 25% of 8 constants
+0x80193D54	JumpSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees, 33% of 12 constants
 0x801944F0	WaterSurfaceIdleExit__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 2 of 2 callees, 50% of 4 constants
 0x80194550	WaterSurfaceSwimSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 2 of 2 callees, 60% of 5 constants
 0x801945B8	WaterSurfaceSwimExit__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 2 of 2 callees, 50% of 4 constants
+0x80194618	UnderwaterIdleSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 2 callees
+0x80194664	UnderwaterIdleExit__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
+0x80194668	UnderwaterSwimSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 2 callees, 0% of 5 constants
+0x801946D4	UnderwaterSwimExit__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
+0x801946D8	WaterBurstLeapAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 of 1 callees, 40% of 5 constants
+0x80194AF0	TestForGoingToPoleSit__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 37% of 8 constants
+0x80194F38	CrouchedSkidAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 4 of 5 callees, 26% of 15 constants
+0x80195428	JumpCarryingActorAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 2 callees, 25% of 4 constants
+0x80195498	FallCarryingActorSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
+0x8019549C	FallCarryingActorAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 2 callees, 25% of 4 constants
+0x80195694	DeathSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 2 of 2 callees, 25% of 4 constants
+0x801956EC	OnFireSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 2 callees, 30% of 10 constants
+0x80195D9C	BeginDangling__13CPlayerObjectFP6CActori	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 12% of 8 constants
 0x801965B8	SmartBombSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees, 33% of 6 constants
+0x80196720	IsFlinching__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 80% of 5 constants
+0x80196A38	BattleCamOff__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 0% of 3 constants
+0x80196A80	PlayerPrintDebugInfo__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
+0x80196A84	IsOnWaterSurface__13CPlayerObjectCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 80% of 5 constants
+0x80196B10	WasInWater__13CPlayerObjectCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 80% of 5 constants
 0x80196B8C	UpdateSwimStrokes__13CPlayerObjectFf	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callers, 50% of 4 constants
+0x80196C08	SwimForceScale__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 3 callers, 0% of 5 constants
+0x80196C28	SwimmingTurnRate__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 2 callers, 16% of 6 constants
+0x80196CE0	FrictionUnderfoot__13CPlayerObjectCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 33% of 3 constants
+0x80196D00	PoleTopExtent__13CPlayerObjectFP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 33% of 3 constants
+0x80196D18	PoleBottomExtent__13CPlayerObjectFP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 33% of 3 constants
+0x80196D34	DistanceFromRootToBottomOfFeet__13CPlayerObjectCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): other callers
+0x80196D60	TurnPlayerByRadians__13CPlayerObjectFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 3 of 3 callers, 0% of 9 constants
 0x80196E78	SetMode__13CPlayerObjectFPCc	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 33% of 3 constants
+0x80196EDC	GetModeData__13CPlayerObjectCF13eMascotAIMode	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers
+0x80196F14	SetModeData__13CPlayerObjectFPC20PlayerModeDataStruct	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 42% of 7 constants
 0x80196F8C	SetStepping__13CPlayerObjectFiff	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 10 of 10 callers, 55% of 9 constants
+0x80197030	ShouldBeginGliding__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers
+0x80197078	SurfaceIsWall__13CPlayerObjectCF7vector3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 4 callers
+0x801970A8	DetermineCurrentWalkMode__13CPlayerObjectCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 5 of 5 callers, 66% of 12 constants
 0x8019726C	HandleEndOfAnimation__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x80197278	Noise__13CPlayerObjectCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
+0x80197280	SetNoise__13CPlayerObjectFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
+0x801972C8	CheckForCarriedActorDisappearing__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 0% of 5 constants
+0x80197338	ActorProximityAllowsActivation__13CPlayerObjectCFRC6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 2 of 2 callers, 25% of 8 constants
 0x80197484	HandleMessage__13CPlayerObjectFP6CActoriPCvPCv	PS2	high	2026-12-25	matcher (table), strong; code: 6 of 7 callees, 66% of 6 constants
 0x80197574	ContactWithInhibitor__13CPlayerObjectFP6CActor	PS2	high	2026-12-25	matcher (callee), strong; code: 4 of 4 callees, 1 of 1 callers
+0x801975E8	UpdateInhibitorBreakValue__13CPlayerObjectFfi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees, 2 of 2 callers, 6% of 15 constants
 0x801976A0	GetLiftActorRotationForTime__13CPlayerObjectFf	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 50% of 4 constants
+0x80197770	UpdateTimeSinceLastLanding__13CPlayerObjectFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
+0x80197860	SetSuggestedDeathMode__13CPlayerObjectF13eMascotAIMode	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
+0x80197920	AttemptToHandleFlareKick__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 33% of 3 constants
+0x80197980	AttemptToHandleSwanDive__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 33% of 3 constants
 0x80197A34	ZeroPitchAndRoll__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 7 of 7 callers, 0% of 3 constants
+0x80197AB0	GetJinxedCamera__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 24 of 24 callers, 33% of 6 constants
 0x80197B68	CameraTrackingPosition__13CPlayerObjectFv	PS2	high	2026-12-25	matcher (table), strong; code: 30% of 13 constants
 0x80197C18	CheckForSpecialCarrier__13CPlayerObjectCFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 76% of 17 constants
 0x80197CD8	HandleNudge__13CPlayerObjectFUif	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 33% of 6 constants
+0x80197D78	HandleCreatureAttacked__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackTypeP9CCreaturei	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 28% of 7 constants
 0x80197E38	HandleBeingCrushed__13CPlayerObjectFP6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
+0x80197E70	StartCrushResponse__13CPlayerObjectFP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 1 of 1 callers, 42% of 7 constants
+0x80197EF4	UpdateCrushResponse__13CPlayerObjectFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callers, 16% of 6 constants
 0x80197F6C	ShouldCollideWith__13CPlayerObjectCFRC6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 18% of 11 constants
+0x8019801C	ModeAfterSkidComplete__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees
 0x80198054	PauseDrowningTimer__13CPlayerObjectFi	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callers, 50% of 4 constants
 0x8019807C	HandleImpendingPortalCrossing__13CPlayerObjectFP7CPortal	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x801980C4	RunningUphill__13CPlayerObjectCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 44% of 9 constants
+0x80198198	TwitchIdleAnimsOff__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
+0x801981A4	SetTwitchAnimTimer__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 0% of 3 constants
+0x801981DC	BeginIdleTwitchAnim__13CPlayerObjectFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 1 of 1 callers, 12% of 8 constants
+0x8019826C	TestForJoystickDirectionSnap__13CPlayerObjectCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 28% of 7 constants
+0x80198314	GetMiniGameAI__13CPlayerObjectCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 4 callers
 0x801983F4	HandleRootTranslate__13CPlayerObjectFRC7vector3	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 16% of 6 constants
 0x8019845C	DesiredWalkAnimPair__13CPlayerObjectCFfRf	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callers, 90% of 22 constants
 0x8019854C	UpdateDuringPerformance__13CPlayerObjectFf	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x80198590	AdvanceSwimBob__13CPlayerObjectFf	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees, 2 of 2 callers, 40% of 5 constants
 0x801985E4	PointIsInFluidRegion__13CPlayerObjectCFRC7vector3	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 2 of 2 callers
+0x8019863C	EnsureMinimumDistanceBelowWaterSurface__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 3 of 3 callers, 14% of 7 constants
+0x801986D8	MovedByLinkEvent__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 33% of 3 constants
+0x80198838	ClimbRightSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 2 of 2 callees, 20% of 5 constants
+0x8019889C	ClimbLeftSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 2 of 2 callees, 20% of 5 constants
+0x80198900	ClimbAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 3 of 3 callees
+0x80198970	ClimbRightAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 3 of 3 callees
+0x801989E0	ClimbLeftAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 3 of 3 callees
+0x80198A50	ClimbExit__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 0% of 5 constants
+0x80198ADC	CommonClimbSetup__13CPlayerObjectFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 3 of 3 callers, 10% of 10 constants
+0x80198B50	LedgeShimmyLeftSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 2 of 2 callees, 28% of 7 constants
+0x80198BD8	LedgeShimmyRightSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 2 of 2 callees, 28% of 7 constants
+0x80198C60	LedgeHangSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (global): 1 of 1 callees, 20% of 5 constants
+0x80198F18	ClimbLeap__13CPlayerObjectF7vector3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 18% of 11 constants
 0x80199054	IsCollisionClimbable__13CPlayerObjectCFRC10CCollision	PS2	medium	2026-12-25	matcher (callee), fair; code: 3 of 4 callers, 75% of 4 constants
 0x801990A8	MonkeyBarForwardAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	matcher (caller), fair; code: 5 of 5 callees, 33% of 3 constants
+0x8019912C	MonkeyBarForwardExit__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 6% of 15 constants
+0x801991E4	MonkeyBarIdleAdvance__13CPlayerObjectFR6CActorf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 2 callees
+0x801992FC	SlopeSlideSetup__13CPlayerObjectFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees, 0% of 12 constants
 0x801993F8	UpdateFootTracking__13CPlayerObjectFf	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 80% of 5 constants
+0x8019945C	SetVelocityOverride__13CPlayerObjectFRC7vector3fi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 5 of 5 callers, 13% of 15 constants
 0x80199524	ShouldBeCarriedBy__13CPlayerObjectCFRC6CActorRC10CCollision	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 66% of 9 constants
 0x801995AC	CanPickUp__13CPlayerObjectCFRC6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 66% of 3 constants
 0x8019A1C0	PlayAnyModeAnimation__12CPlayerProxyFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees, 44% of 9 constants
 0x8019A2C8	Make__Q36Bosses12CNormalYabu118CYabuSmallFireballFPCcPCcPCc	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees
+0x8019A310	__ct__Q36Bosses12CNormalYabu118CYabuSmallFireballFPCcPCcPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers
 0x8019A358	__dt__Q36Bosses12CNormalYabu118CYabuSmallFireballFv	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees
 0x8019A388	Setup__12CPlayerProxyFv	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 0% of 3 constants
 0x8019A3F4	Begin__12CPlayerProxyFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x8019A414	ModeTable__12CPlayerProxyCFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x8019A434	Update__12CPlayerProxyFf	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
+0x8019A4DC	__dt__14CRecentVictimsFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 1 of 1 callers
+0x8019A564	Update__11CBaseVexxAIFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 1 of 2 callees, 50% of 14 constants
+0x8019B670	__dt__13CStateMachineFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 25% of 4 constants
 0x8019B6E4	Update__13CStateMachineFf	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 1 of 1 callers, 16% of 6 constants
 0x8019B77C	End__13CStateMachineFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 33% of 3 constants
+0x8019B7D4	__ct__13CStateMachineFUi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 2 callees, 1 of 1 callers, 0% of 4 constants
+0x8019B83C	AddState__13CStateMachineFUiPQ213CStateMachine6CState	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callers, 16% of 6 constants
+0x8019B8A0	SetState__13CStateMachineFPQ213CStateMachine6CState	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 33% of 9 constants
+0x8019B91C	__dt__Q213CStateMachine6CStateFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
+0x8019B950	ShouldUpdate__13CStateMachineCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
+0x8019B958	__dt__11CBaseVexxAIFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): other callees
 0x8019B9F0	Begin__11CBaseVexxAIFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 0% of 4 constants
+0x8019BA54	MoveTo__11CBaseVexxAIFRC7vector3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees, other callers, 17% of 17 constants
+0x8019BB04	__ct__11CBaseVexxAIFUi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 25% of 8 constants
 0x8019BBC0	CanCrossNavigationLink__11CBaseVexxAICFRC8CNavLinki	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x8019BC60	MakeAI__13CVexxCinemaAIFP13CPlayerObjectP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 4 of 4 callees, 1 of 1 callers, 0% of 3 constants
+0x8019BCE4	MakeAI__13CVexxCinemaAIFP13CPlayerObjectRC7vector3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callees, 2 of 2 callers, 0% of 9 constants
 0x8019C024	Update__Q28MiniGame20CFallAwayGameRefereeFf	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 6 callees, 20% of 30 constants
 0x8019C3C8	__ct__Q38MiniGame20CFallAwayGameReferee14CFallAwayArenaFP6CLevel	PS2	high	2026-12-25	matcher (caller), strong; code: 6 of 6 callees, 1 of 1 callers, 47% of 19 constants
 0x8019C854	__ct__Q28MiniGame20CFallAwayGameRefereeFv	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees, 28% of 7 constants
 0x8019C8D4	__dt__Q28MiniGame20CFallAwayGameRefereeFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 3 callees
 0x8019C938	ParseProperty__Q28MiniGame20CFallAwayGameRefereeFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
 0x8019C9A0	Begin__Q28MiniGame20CFallAwayGameRefereeFv	PS2	medium	2026-12-25	matcher (table), fair; code: 3 of 3 callees, 28% of 7 constants, size 0.3
+0x8019CA1C	SpawnAI__Q28MiniGame20CFallAwayGameRefereeCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees
+0x8019CA44	ResetPlatforms__Q38MiniGame20CFallAwayGameReferee14CFallAwayArenaFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 of 1 callees, 1 of 1 callers, 100% of 3 constants
+0x8019CDCC	__ct__Q28MiniGame16CMiniGameRefereeFUi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 2 of 2 callers, 28% of 25 constants
 0x8019CEC0	Setup__Q28MiniGame16CMiniGameRefereeFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 texts, 11 of 13 callees, 1 of 1 callers, 11% of 61 constants
+0x8019D450	Begin__Q28MiniGame16CMiniGameRefereeFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): other texts, 6 of 7 callees, 1 of 1 callers, 31% of 16 constants
 0x8019D5DC	Update__Q28MiniGame16CMiniGameRefereeFf	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 3 callees, 2 of 2 callers, 0% of 25 constants
+0x8019D7F4	Render__Q28MiniGame17CRingsGameRefereeFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 4 of 4 callees, 0% of 5 constants
+0x8019DA14	NotifyOfPlayerDamage__Q28MiniGame16CMiniGameRefereeFP13CPlayerObjectfiP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (table): 4 of 4 callees, 1 of 1 callers, 45% of 48 constants
+0x8019DFF0	RenderTextOverActor__Q28MiniGame17CRingsGameRefereeFP6CActorPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 4 of 4 callees, 1 of 1 callers, 36% of 33 constants
+0x8019E768	__dt__Q28MiniGame16CMiniGameRefereeFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 2 of 2 callers
 0x8019E804	ParseProperty__Q28MiniGame16CMiniGameRefereeFR15CTextFileParser	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 2 of 2 callers
+0x8019E974	HandleHey__Q28MiniGame16CMiniGameRefereeFR6CActorP6CActorPCcf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (string): 1 texts
+0x8019EB48	NotifyOfPlayerCollision__Q28MiniGame16CMiniGameRefereeFP13CPlayerObjectP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 of 1 callees, 1 of 1 callers
 0x8019EB9C	NotifyOfActionButtonPress__Q28MiniGame16CMiniGameRefereeFP13CPlayerObject	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x8019EBA4	NoCollisionWith__Q28MiniGame16CMiniGameRefereeCFPC13CPlayerObjectPC6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 50% of 4 constants
+0x8019EC00	NotifyOfAttackToOtherPlayer__Q28MiniGame16CMiniGameRefereeFP13CPlayerObjectfiP13CPlayerObject	PS2	medium	2026-12-25	read: the code does what the name says; matcher (table): 1 of 1 callees
+0x8019EC54	DamageMultiplier__Q28MiniGame17CRingsGameRefereeCFPC6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (table): nothing to compare
+0x8019EDB4	IsPlayerKnockedBack__Q28MiniGame16CMiniGameRefereeCFP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x8019EDD8	DetermineAttackResult__Q28MiniGame16CMiniGameRefereeCFP13CPlayerObjectP13CPlayerObject	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
+0x8019EE44	AttackModeToAttackStrLevel__Q28MiniGame16CMiniGameRefereeCFPC13CPlayerObject	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 60% of 5 constants
 0x8019EE80	ResetHistoryToStartOfGame__Q28MiniGame16CMiniGameRefereeCFv	PS2	medium	2026-12-25	matcher (fingerprint), fair; code: 1 texts, 2 of 2 callees
 0x8019EF88	__ct__Q28MiniGame17CRingsGameRefereeFv	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 2 callees, 25% of 24 constants
 0x8019F194	Setup__Q28MiniGame17CRingsGameRefereeFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 4 callees, 18% of 22 constants
 0x8019F37C	Update__Q28MiniGame17CRingsGameRefereeFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 texts, 7 of 9 callees, 17% of 40 constants
+0x8019F724	CheckOutOfBoundRings__Q28MiniGame17CRingsGameRefereeFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 27% of 11 constants
+0x8019F818	SpawnRing__Q28MiniGame17CRingsGameRefereeFP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 3 of 4 callees, 2 of 2 callers, 30% of 30 constants
+0x8019FA60	NotifyOfPlayerDamage__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjectfiP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (table): 2 of 2 callees, 30% of 13 constants
+0x8019FBC0	CalculateRingsClosestToPlayers__Q28MiniGame17CRingsGameRefereeFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 1 of 1 callers, 5% of 17 constants
 0x801A001C	__dt__Q28MiniGame17CRingsGameRefereeFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 3 callees
+0x801A00AC	ParseProperty__Q28MiniGame17CRingsGameRefereeFR15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 2 of 2 callees
+0x801A01B0	NotifyOfPlayerCollision__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjectP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 2 of 2 callees
 0x801A0220	HandleRingCollision__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjectP6CActor	PS2	high	2026-12-25	matcher (order-aligned), strong; code: 1 texts, 2 of 2 callees, 1 of 1 callers, 40% of 5 constants
+0x801A02D0	ScatterPlayerRings__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjectf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers
 0x801A0390	PlayerLosesRings__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjecti	PS2	high	2026-12-25	matcher (caller-order), strong; code: 1 texts, 3 of 3 callees, 1 of 1 callers
 0x801A0528	__ct__Q28MiniGame19CSubtractRingPickupFPCcPCcPCc	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees
 0x801A0564	__dt__Q28MiniGame19CSubtractRingPickupFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
@@ -2628,9 +2956,17 @@ address	name	evidence	confidence	date	note
 0x801A2BBC	__dt__19CTextMessageHandlerFv	PS2	medium	2026-12-25	matcher (table), fair; code: 2 of 2 callees, size 0.2
 0x801A2DF0	Render__19CTextMessageHandlerFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801A2E40	Setup__19CTextMessageHandlerFv	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 5 callees, 28% of 7 constants
+0x801A2EEC	SetPosition__19CTextMessageHandlerFff	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
+0x801A2EF8	SetJoystickDoesNotNeedRestored__19CTextMessageHandlerFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
+0x801A2F10	SetJoystickNeedsRestored__19CTextMessageHandlerFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x801A3124	__dt__16CVexxTextMessageFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 4 callees, 0% of 3 constants
 0x801A31E8	SearchAndReplaceText__16CVexxTextMessageFPCcc	PS2	high	2026-12-25	matcher (caller), strong; code: 3 of 3 callees, 1 of 1 callers
+0x801A3278	SetPosition__16CVexxTextMessageFff	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x801A3284	ClearAllInputButtonsCanRespond__16CVexxTextMessageFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers
+0x801A32C8	ClearInputButtonCanRespond__16CVexxTextMessageFi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
+0x801A32E0	SetInputButtonCanRespond__16CVexxTextMessageFi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
+0x801A32F8	InputButtonCanRespond__16CVexxTextMessageFi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
+0x801A3E48	Formula_3__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): nothing to compare
 0x801A3E6C	Formula_1__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A3E78	Formula_0o7__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A3E84	Formula_0o75__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
@@ -2640,23 +2976,36 @@ address	name	evidence	confidence	date	note
 0x801A3FCC	Formula_6TsinB7TtAeirT5C__Fv	PS2	high	2026-12-25	matcher (order-aligned), strong; code: 3 of 3 callees, 87% of 8 constants
 0x801A4058	Formula_6TcosB7TtAeirT5C__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A40E4	Formula_0o25__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
+0x801A40F0	Formula_rand__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): 1 of 1 callees
 0x801A4140	Formula_1SBtT0o1C__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A41A4	Formula_10TsinBtT45C__Fv	PS2	high	2026-12-25	matcher (fingerprint), strong; code: 3 of 3 callees, 100% of 6 constants
 0x801A421C	Formula_0o45__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
+0x801A4228	Formula_1Srand__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (order): 1 of 1 callees
+0x801A4284	Formula_1SBtT3o5C__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): 1 of 1 callees, 100% of 5 constants
 0x801A42E8	Formula_0o8__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A42F4	Formula_0o01__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A4300	Formula_eirT200ABtT300C__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A4370	Formula_BsinBtT160CCT0o2__Fv	PS2	high	2026-12-25	matcher (fingerprint), strong; code: 3 of 3 callees, 100% of 6 constants
 0x801A43E8	Formula_90A400Teir__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
+0x801A440C	Formula_0o9__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): nothing to compare
+0x801A4424	Formula_12__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): nothing to compare
+0x801A4430	Formula_0o10__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (order): nothing to compare
+0x801A443C	Formula_1o05__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): nothing to compare
+0x801A4448	Formula_20__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): nothing to compare
 0x801A4454	Formula_0o6__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
+0x801A4460	Formula_tTS6o75__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): 1 of 1 callees, 100% of 4 constants
+0x801A44B8	Formula_tTS2o75__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): 1 of 1 callees, 100% of 4 constants
+0x801A4598	Formula_tTS0o6__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): 1 of 1 callees, 100% of 4 constants
 0x801A45F0	Formula_cosBeirT360CTBtT2C__Fv	PS2	high	2026-12-25	matcher (order), strong; code: 3 of 3 callees, 50% of 6 constants
 0x801A4678	Formula_8AB8TsinBtT320CC__Fv	PS2	high	2026-12-25	matcher (fingerprint), strong; code: 3 of 3 callees, 100% of 6 constants
+0x801A476C	Formula_0o44__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): nothing to compare
 0x801A4AD4	Formula_sinBtT120CT2__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A4B44	Formula_S4Tt__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A4B9C	Formula_sinBtT500CT5__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A4C14	Formula_sinBtT500C__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A4C80	Formula_sinBtT100CT50__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A4CF8	Formula_S3Tt__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
+0x801A4D50	Formula_1o3__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): nothing to compare
 0x801A4D5C	Formula_sinBtT500CA2__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A4DD4	Formula_BsinBtT250CCT2__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A4E44	Formula_tT500__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
@@ -2672,8 +3021,11 @@ address	name	evidence	confidence	date	note
 0x801A519C	Formula_4__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A51A8	Formula_4o5__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A51B4	Formula_0o17__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
+0x801A51C0	Formula_0o05__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (order): nothing to compare
 0x801A51CC	Formula_0o07__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A51D8	Formula_tA2__Fv	PS2	high	2026-12-25	matcher (vtable), strong; code: 1 of 1 callees, 75% of 4 constants
+0x801A5254	Formula_8__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): nothing to compare
+0x801A5288	Formula_25__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): nothing to compare
 0x801A5294	Formula_0o3TsinB12TpiTtC__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A530C	Formula_ttdS0o5__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A5378	Formula_tS0o1__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
@@ -2704,6 +3056,7 @@ address	name	evidence	confidence	date	note
 0x801A5F4C	Formula_12TB1SB1DB8TtA1CCC__Fv	PS2	medium	2026-12-25	matcher (fingerprint), fair; code: 1 of 1 callees, 100% of 6 constants
 0x801A5FC0	Formula_360Trand__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A601C	Formula_8Tt__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
+0x801A6074	Formula_0o02__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): nothing to compare
 0x801A6080	Formula_sinBeirT360CTBtT3C__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A6110	Formula_cosBeirT360CTBtT3C__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A61A0	Formula_0o5SBtD5C__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
@@ -2742,10 +3095,12 @@ address	name	evidence	confidence	date	note
 0x801A72E0	Formula_cosBtT175CD15__Fv	PS2	high	2026-12-25	matcher (fingerprint), strong; code: 3 of 3 callees, 100% of 6 constants
 0x801A7358	Formula_randT180__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A73B4	Formula_B5StCD5__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
+0x801A7418	Formula_35TB1SB1DB10TtA1CCC__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (order): 1 of 1 callees, 60% of 5 constants
 0x801A7484	Formula_tT4__Fv	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees, 100% of 4 constants
 0x801A74DC	Formula_cosBtTradB100CC__Fv	PS2	high	2026-12-25	matcher (order), strong; code: 3 of 3 callees, 100% of 5 constants
 0x801A7548	Formula_0o15TsinBtT200C__Fv	PS2	high	2026-12-25	matcher (order), strong; code: 3 of 3 callees, 100% of 6 constants
 0x801A75C0	Formula_90__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
+0x801A7644	Formula_1o6__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): nothing to compare
 0x801A7650	Formula_0o05TsinBtT90C__Fv	PS2	high	2026-12-25	matcher (fingerprint), strong; code: 3 of 3 callees, 100% of 6 constants
 0x801A7740	Formula_1TB1SB1DB25TtA1CCC__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A77A8	Formula_0o1ABtTtC__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
@@ -2757,6 +3112,7 @@ address	name	evidence	confidence	date	note
 0x801A7A48	Formula_1o75SBtTtCT2__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A7AD4	Formula_tTS500__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A7B2C	Formula_tD25__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
+0x801A7B84	Formula_tT7__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): 1 of 1 callees, 100% of 4 constants
 0x801A7BDC	Formula_4TsinBtT360C__Fv	PS2	high	2026-12-25	matcher (fingerprint), strong; code: 3 of 3 callees, 100% of 6 constants
 0x801A7C54	Formula_tT10__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A7CAC	Formula_tTS2__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
@@ -2779,6 +3135,9 @@ address	name	evidence	confidence	date	note
 0x801A837C	Formula_sinBtT3600C__Fv	PS2	high	2026-12-25	matcher (order), strong; code: 3 of 3 callees, 100% of 5 constants
 0x801A83E8	Formula_4TB1SB1DB5TtA1CCC__Fv	PS2	high	2026-12-25	matcher (order), strong; code: 1 of 1 callees, 100% of 6 constants
 0x801A845C	Formula_tT400__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
+0x801A852C	Formula_0o03__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): nothing to compare
+0x801A8538	Formula_1o2__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): nothing to compare
+0x801A86E8	Formula_1o5__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): nothing to compare
 0x801A8764	Formula_tTS10__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A87BC	Formula_tTtT10__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A8844	Formula_sinBtT100C__Fv	PS2	medium	2026-12-25	matcher (order-aligned), fair; code: 3 of 3 callees, 100% of 5 constants
@@ -2789,9 +3148,11 @@ address	name	evidence	confidence	date	note
 0x801A8C8C	Formula_0o15TsinBtT100C__Fv	PS2	high	2026-12-25	matcher (fingerprint), strong; code: 3 of 3 callees, 100% of 6 constants
 0x801A8D04	Formula_1DBtT8A0o01C__Fv	PS2	medium	2026-12-25	matcher (fingerprint), fair; code: 1 of 1 callees, 100% of 6 constants
 0x801A8D70	Formula_0o65__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
+0x801A8D7C	Formula_tT9999999__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (order): 1 of 1 callees, 75% of 4 constants
 0x801A8DD4	Formula_0o1TsinBtT100CA1o15__Fv	PS2	high	2026-12-25	matcher (fingerprint), strong; code: 3 of 3 callees, 100% of 7 constants
 0x801A8E54	Formula_0o15TsinBtT200CA1o15__Fv	PS2	high	2026-12-25	matcher (fingerprint), strong; code: 3 of 3 callees, 100% of 7 constants
 0x801A8ED4	Formula_5TB1SB1DB4TtA1CCC__Fv	PS2	medium	2026-12-25	matcher (fingerprint), fair; code: 1 of 1 callees, 100% of 6 constants
+0x801A8F48	Formula_1Sttd__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (order-aligned): 1 of 1 callees, 66% of 6 constants
 0x801A8FB4	Formula_randA0o3__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A900C	Formula_randS0o1__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A9064	Formula_randA0o7__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
@@ -2817,8 +3178,10 @@ address	name	evidence	confidence	date	note
 0x801A9764	Formula_ttdDtmaxS0o3__Fv	PS2	medium	2026-12-25	matcher (order-aligned), fair; code: 1 of 1 callees, 85% of 7 constants
 0x801A97E0	Formula_ttdDtmax__Fv	PS2	medium	2026-12-25	matcher (order-aligned), fair; code: 1 of 1 callees, 83% of 6 constants
 0x801A9850	Formula_BtL0o6C__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
+0x801A98C4	Formula_4ABrandT0o1C__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): 1 of 1 callees, 66% of 3 constants
 0x801A9928	Formula_S0o25__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A9934	Formula_B45TrandCS100__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
+0x801A9998	Formula_0o075__Fv	PS2	medium	2026-12-25	formula: same constants as in the PS2 code; matcher (fingerprint): nothing to compare
 0x801A9A10	Formula_2TsinBtT300C__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
 0x801A9A80	Formula_1A12TsinBtT25C__Fv	PS2	high	2026-12-25	matcher (fingerprint), strong; code: 3 of 3 callees, 100% of 7 constants
 0x801A9B00	Formula_0o06__Fv	PS2	high	2026-12-25	formula: same constants and calls as in the PS2 code, and the same place in the list
@@ -2845,47 +3208,73 @@ address	name	evidence	confidence	date	note
 0x801AAAA0	__ct__10CStarFieldFPCcPCcPCc	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees
 0x801AAAE4	__dt__10CStarFieldFv	PS2	high	2026-12-25	matcher (global), strong; code: 1 of 1 callees
 0x801AAC70	Update__4CSunFf	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 5 callees, 45% of 31 constants
+0x801AAF68	UpdatePosition__4CSunFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 6 of 6 callees, 28% of 14 constants
 0x801AB1E8	__ct__4CSunFPCcPCcPCc	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callees
 0x801AB22C	__dt__4CSunFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x801AB274	Initialize__4CSunFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 7% of 13 constants
+0x801AB2E4	ParseProperty__4CSunFR15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 2 of 2 callees
 0x801AB340	Setup__13CJinxedCameraFv	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 7 of 9 callees, 8% of 12 constants
+0x801AB47C	CanGoToFirstPerson__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 25% of 8 constants
 0x801AB75C	AdvanceFirstPerson__13CJinxedCameraFf	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 6 of 6 callees, 1 of 1 callers, 42% of 26 constants
+0x801ABAA0	UpdateMicrophone__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 7 of 7 callees, 1 of 1 callers, 0% of 24 constants
 0x801ABC10	Update__13CJinxedCameraFf	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 14% of 7 constants
 0x801AC0F8	__ct__13CJinxedCameraFPCcPCcPCc	PS2	high	2026-12-25	source and matcher agree; code differs in 0% of 3 constants
 0x801AC184	__dt__13CJinxedCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 5 callees
+0x801AC20C	Initialize__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 1 of 1 callers, 25% of 4 constants
+0x801AC2B8	EndBehaviors__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 1 of 1 callers, 0% of 4 constants
 0x801AC348	TurnOn__13CJinxedCameraFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x801AC39C	HandleCameraChaseJustStarted__13CJinxedCameraFff	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees, 33% of 6 constants
+0x801AC468	FirstPersonOn__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees, 1 of 1 callers, 40% of 5 constants
 0x801AC4D0	Render__13CJinxedCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 28% of 7 constants
 0x801AC5A0	SetFollowRadii__13CJinxedCameraFffff	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801AC620	SetFollowLookatYBlendOverride__13CJinxedCameraFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x801AC720	DoResetFollowCoordinates__13CJinxedCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801AC764	SetFollowVerticalDifferenceRangeOverride__13CJinxedCameraFff	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801AC7C4	SetFollowVerticalDifferenceRange__13CJinxedCameraFff	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801AC824	SetDistanceBelowToBeginVerticalBlendSpeedRampUp__13CJinxedCameraFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 4 callers
 0x801AC874	AddActorToKeepInView__13CJinxedCameraFP6CActoriii	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 0% of 3 constants
 0x801AC90C	RemoveActorToKeepInView__13CJinxedCameraFP6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801AC96C	RemoveAllActorsToKeepInView__13CJinxedCameraFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
+0x801ACA4C	HaltYTravel__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 of 1 callees, 1 of 1 callers
+0x801ACA94	UserMovingCamera__13CJinxedCameraCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers
 0x801ACAF8	SetFocusActor__13CJinxedCameraFP6CActori	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x801ACB80	PlayerLanded__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 1 of 1 callers
+0x801ACC40	EndFollowMaintainRelativeVectorToFocusActor__13CJinxedCameraFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 2 callees
 0x801ACCD4	__nw__13CJinxedCameraFUi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x801ACD80	__ct__23CJinxedCameraParametersFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 33% of 6 constants
 0x801ACDBC	AABBAroundActorsToKeepInView__23CMiniGameCameraBehaviorFR7vector3R7vector3	PS2	high	2026-12-25	matcher (caller), strong; code: 3 of 3 callees, 1 of 1 callers, 70% of 24 constants
+0x801ACF0C	CalculateActorsToKeepInViewAvePosition__23CMiniGameCameraBehaviorFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 4 of 4 callees, 1 of 1 callers, 10% of 19 constants
 0x801AD038	UpdateActorsToKeepInViewScreenCoords__23CMiniGameCameraBehaviorFv	PS2	high	2026-12-25	matcher (callee), strong; code: 7 of 7 callees, 1 of 1 callers
 0x801AD12C	MaxActorScreenCoord__23CMiniGameCameraBehaviorFv	PS2	medium	2026-12-25	matcher (caller-order), fair; code: 4 of 4 callees, 1 of 1 callers, 100% of 4 constants
 0x801AD234	UpdateVelocity__23CMiniGameCameraBehaviorFf	PS2	high	2026-12-25	matcher (callee), strong; code: 4 of 4 callees, 1 of 1 callers, 39% of 23 constants
+0x801AD570	CalculateLineOfSight__23CMiniGameCameraBehaviorFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callees, 1 of 1 callers, 3% of 28 constants
+0x801AD754	AdjustLineOfSight__23CMiniGameCameraBehaviorFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 4 callees, 1 of 1 callers, 19% of 21 constants
 0x801ADAC0	AdjustYCoordinate__23CMiniGameCameraBehaviorFv	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 5 of 5 callees, 1 of 1 callers, 50% of 16 constants
 0x801ADC5C	Update__23CMiniGameCameraBehaviorFf	PS2	high	2026-12-25	matcher (caller), strong; code: 11 of 11 callees, 50% of 10 constants
 0x801ADFF4	TurnOn__23CMiniGameCameraBehaviorFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801AE028	Setup__23CMiniGameCameraBehaviorFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees
 0x801AE064	Update__Q26Bosses6CMummyFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees, 10% of 10 constants
+0x801AE1B0	HandleAttackFromPlayer__Q26Bosses6CMummyFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 31% of 19 constants
 0x801AE2C0	HandleHey__Q26Bosses6CMummyFR6CActorP6CActorPCcf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees, 37% of 8 constants
 0x801AE42C	EnterRecoverMode__Q26Bosses6CMummyFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 33% of 12 constants
 0x801AEA88	Update__Q26Bosses10CMummyBallFf	PS2	high	2026-12-25	matcher (table), strong; code: 6 of 7 callees, 26% of 42 constants
 0x801AED2C	RenderMatrix__Q26Bosses10CMummyBallCFR7matrix4	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 44% of 34 constants
+0x801AEF60	TransformBackIntoMummy__Q26Bosses10CMummyBallFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 5 of 5 callees, 1 of 1 callers, 15% of 32 constants
 0x801AF0F4	EnterAttackMode__Q26Bosses10CMummyBallFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 14% of 7 constants
 0x801AF1E0	AdvanceAttackMode__Q26Bosses10CMummyBallFf	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 26% of 19 constants
+0x801AF40C	EnterLockedOnMode__Q26Bosses10CMummyBallFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 3 of 3 callees, 14% of 41 constants
+0x801AF5FC	AdvanceLockedOnMode__Q26Bosses10CMummyBallFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 2 of 2 callees, 26% of 15 constants
+0x801AF708	EnterBounceMode__Q26Bosses10CMummyBallFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 10 of 10 callees, 16% of 67 constants
 0x801AFC40	Setup__Q26Bosses10CBaseMummyFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 33% of 3 constants
 0x801AFC98	Update__Q26Bosses10CBaseMummyFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 texts, 5 of 6 callees, 12% of 8 constants
+0x801AFD84	DetectAndTargetPlayer__Q26Bosses10CBaseMummyFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
 0x801AFD88	HandleHey__Q26Bosses10CBaseMummyFR6CActorP6CActorPCcf	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees, 0% of 3 constants
 0x801AFFC8	__dt__Q26Bosses6CMummyFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801AFFF8	ParseProperty__Q26Bosses6CMummyFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
 0x801B0060	ModeTable__Q26Bosses6CMummyCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801B006C	ModeHierarchy__Q26Bosses6CMummyCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801B0078	Make__Q26Bosses6CMummyFPCcPCcPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 2 callees
+0x801B0108	Setup__Q26Bosses6CMummyFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (string): 2 texts, 3 of 4 callees, 20% of 10 constants
 0x801B0244	HandleDeath__Q26Bosses6CMummyFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 18% of 11 constants
 0x801B02D0	AdvanceIdleMode__Q26Bosses6CMummyFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 45% of 11 constants
 0x801B038C	AdvanceRecoverMode__Q26Bosses6CMummyFf	PS2	high	2026-12-25	matcher (table), strong; code: 50% of 6 constants
@@ -2904,10 +3293,14 @@ address	name	evidence	confidence	date	note
 0x801B0AB8	TurningSpeed__Q26Bosses10CMummyBallCFv	PS2	high	2026-12-25	matcher (table), strong; code: 50% of 4 constants
 0x801B0B20	MovingSpeed__Q26Bosses10CMummyBallCFv	PS2	high	2026-12-25	matcher (table), strong; code: 50% of 4 constants
 0x801B0B88	ExitAttackMode__Q26Bosses10CMummyBallFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801B0B90	ExitBounceMode__Q26Bosses10CMummyBallFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 4 of 4 callees, 25% of 4 constants
 0x801B0C0C	AdvanceDieMode__Q26Bosses10CMummyBallFf	PS2	medium	2026-12-25	matcher (table), fair; code: size 3.2
 0x801B0C6C	__ct__Q26Bosses5CSumoFPCcPCcPCc	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callees, 0% of 30 constants
+0x801B0D64	InitializeData__Q26Bosses5CSumoFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 2 callees, 2 of 2 callers, 6% of 31 constants
 0x801B0EDC	Update__Q26Bosses5CSumoFf	PS2	medium	2026-12-25	matcher (string), fair; code: 1 texts, 7 of 9 callees, 30% of 30 constants
 0x801B118C	End__Q26Bosses5CSumoFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees, 50% of 4 constants
+0x801B13B0	HandleAttackFromPlayer__Q26Bosses5CSumoFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): other texts, 3 of 4 callees, 26% of 41 constants
+0x801B1644	HandleHey__Q26Bosses5CSumoFR6CActorP6CActorPCcf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (table): other texts, 4 of 5 callees, 1 of 1 callers, 27% of 29 constants
 0x801B18CC	DoBellyBounce__Q26Bosses5CSumoFv	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callees, 3 of 3 callers, 36% of 22 constants
 0x801B1A48	IsCloseToEdgeAndFacingAwayFromCenter__Q26Bosses5CSumoCFf	PS2	medium	2026-12-25	matcher (callee), fair; code: 6 of 6 callees, 2 of 2 callers, 44% of 9 constants
 0x801B1C18	EndRound__Q26Bosses5CSumoFii	PS2	high	2026-12-25	matcher (string-list), strong; code: 1 texts, 3 of 3 callees, 5 of 5 callers, 50% of 8 constants
@@ -2916,6 +3309,7 @@ address	name	evidence	confidence	date	note
 0x801B2040	EnterAttackMode__Q26Bosses5CSumoFv	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 6% of 49 constants
 0x801B21E0	AdvanceTauntMode__Q26Bosses5CSumoFf	PS2	high	2026-12-25	matcher (table), strong; code: 18% of 16 constants
 0x801B263C	HandleCollisionWithPlayer__Q26Bosses5CSumoFR6CActorRC10CCollision	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees, 30% of 13 constants
+0x801B2708	HandleHey__Q26Bosses6CSumo1FR6CActorP6CActorPCcf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (table): 7 of 7 callees, 14% of 63 constants
 0x801B3508	__dt__Q26Bosses5CSumoFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees
 0x801B3564	Setup__Q26Bosses5CSumoFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 14% of 7 constants
 0x801B35E0	Reset__Q26Bosses5CSumoFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 0% of 4 constants
@@ -2923,6 +3317,8 @@ address	name	evidence	confidence	date	note
 0x801B367C	HandleBeingHurt__Q26Bosses5CSumoFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801B3680	HandleDeath__Q26Bosses5CSumoFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x801B36A0	EnterModeAfterCollisionWithPlayer__Q26Bosses5CSumoFR6CActor	PS2	high	2026-12-25	matcher (order), strong; code: 2 of 2 callees, 57% of 7 constants
+0x801B3724	DetectAndTargetPlayer__Q26Bosses5CSumoFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
+0x801B3728	EnterIdleOrNextBestMode__Q26Bosses5CSumoFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 0% of 3 constants
 0x801B3778	DoIdle__Q26Bosses5CSumoFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801B3780	TurningSpeed__Q26Bosses5CSumoCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801B3788	MovingSpeed__Q26Bosses5CSumoCFv	PS2	high	2026-12-25	matcher (table), strong; code: 60% of 5 constants
@@ -2930,6 +3326,7 @@ address	name	evidence	confidence	date	note
 0x801B3838	ParseProperty__Q26Bosses5CSumoFR15CTextFileParser	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
 0x801B38A0	ModeTable__Q26Bosses5CSumoCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801B38AC	ModeHierarchy__Q26Bosses5CSumoCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801B38B8	CommonKnockoutSetup__Q26Bosses5CSumoFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 4 of 4 callees, 37% of 8 constants
 0x801B392C	AssignMovementAttributes__Q26Bosses5CSumoFv	PS2	high	2026-12-25	matcher (order-aligned), strong; code: 1 texts, 2 of 2 callees, 38% of 21 constants
 0x801B39F4	IsAbleToLeaveStunModeToEnter__Q26Bosses5CSumoCFi	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 3 constants
 0x801B3A50	IgnorePlayerOutsideOfRing__Q26Bosses5CSumoCFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 3 of 3 callees, 1 of 1 callers
@@ -2938,27 +3335,41 @@ address	name	evidence	confidence	date	note
 0x801B3B6C	AdvanceReturnMode__Q26Bosses5CSumoFf	PS2	high	2026-12-25	matcher (table), strong; code: 66% of 6 constants
 0x801B3BD4	ExitReturnMode__Q26Bosses5CSumoFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801B3BD8	EnterPatrolMode__Q26Bosses5CSumoFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 2.8
+0x801B3C10	EnterPreAttackMode__Q26Bosses5CSumoFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 2 callees, 25% of 4 constants
+0x801B3C8C	AdvancePreAttackMode__Q26Bosses5CSumoFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 33% of 6 constants
+0x801B3CF8	ExitPreAttackMode__Q26Bosses5CSumoFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
 0x801B3D4C	ExitAttackMode__Q26Bosses5CSumoFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 0% of 6 constants
 0x801B4008	ExitTauntMode__Q26Bosses5CSumoFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801B4018	AdvanceStunnedMode__Q26Bosses5CSumoFf	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 33% of 6 constants
 0x801B4090	ExitStunnedMode__Q26Bosses5CSumoFv	PS2	high	2026-12-25	matcher (table), strong; code: 33% of 3 constants
 0x801B472C	__dt__Q26Bosses6CSumo1Fv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801B47AC	Make__Q26Bosses6CSumo1FPCcPCcPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 3 callees
+0x801B4850	InitializeData__Q26Bosses6CSumo1Fv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees, 0% of 5 constants
 0x801B492C	ModeTable__Q26Bosses6CSumo1CFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801B4938	ModeHierarchy__Q26Bosses6CSumo1CFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801B49C8	HandleMessage__Q26Bosses6CSumo1FP6CActoriPCvPCv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 25% of 12 constants
 0x801B4D04	ExitTauntMode__Q26Bosses6CSumo1Fv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801B5234	AdvanceKnockoutMode__Q26Bosses6CSumo1Ff	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 2 callees, 9% of 11 constants
+0x801B5380	AdvanceKnockout2Mode__Q26Bosses6CSumo1Ff	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 2 callees, 9% of 11 constants
 0x801B5570	__dt__Q26Bosses6CSumo2Fv	PS2	high	2026-12-25	matcher (table), strong; code: other callees
+0x801B55CC	Make__Q26Bosses6CSumo2FPCcPCcPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees
+0x801B563C	InitializeData__Q26Bosses6CSumo2Fv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees
+0x801B5674	ParseProperty__Q26Bosses6CSumo2FR15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 2 callees
 0x801B5708	ModeTable__Q26Bosses6CSumo2CFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801B5714	ModeHierarchy__Q26Bosses6CSumo2CFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801B58FC	AdvanceEdgeGrabMode__Q26Bosses6CSumo2Ff	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 2 callees, 0% of 8 constants
 0x801B5D88	Begin__Q26Bosses9CBaseYabuFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 4 callees, 2 of 2 callers, 9% of 31 constants
 0x801B5FE0	PickNewPatrolTarget__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFPC7vector3	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 26% of 15 constants
+0x801B60E4	HandleAttackFromPlayer__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 3 callees, 62% of 16 constants
 0x801B6234	EnterPatrolMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 33% of 9 constants
 0x801B630C	AdvancePatrolMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFf	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 54% of 11 constants
 0x801B63FC	AdvanceApproachMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFf	PS2	high	2026-12-25	matcher (table), strong; code: 7 of 7 callees, 37% of 24 constants
 0x801B6630	EnterFlankMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFv	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 5 callees, 23% of 34 constants
 0x801B67FC	AdvanceFlankMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFf	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 29% of 24 constants
+0x801B6F00	GetReappearPoint__Q26Bosses15CBaseNormalYabuFR7vector3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 3 of 3 callees, 1 of 2 callers, 15% of 40 constants
 0x801B77A0	EnterTauntMode__Q26Bosses15CBaseNormalYabuFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 37% of 8 constants
 0x801B7874	ExitSummonWraithsMode__Q26Bosses15CBaseNormalYabuFv	PS2	medium	2026-12-25	matcher (table), fair; code: 0% of 5 constants, size 3.1
+0x801B7C10	__ct__Q26Bosses15CBaseNormalYabuFPCcPCcPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 1 of 1 callees, 7% of 13 constants
 0x801B7E9C	Update__Q26Bosses12CNormalYabu1Ff	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees, 6% of 15 constants
 0x801B81B0	TransformIntoMonsterYabu__Q26Bosses12CNormalYabu1Fv	PS2	medium	2026-12-25	matcher (callee), fair; code: 6 of 7 callees, 2 of 2 callers, 4% of 21 constants
 0x801B8354	AdvanceReappearMode__Q26Bosses12CNormalYabu1Ff	PS2	high	2026-12-25	matcher (table), strong; code: 19% of 21 constants
@@ -2968,9 +3379,14 @@ address	name	evidence	confidence	date	note
 0x801B8FD4	HeadTrackCallBack__Q26Bosses12CMonsterYabuFPC7matrix4PC7matrix4RC7vector3iPv	PS2	medium	2026-12-25	matcher (order-aligned), fair; code: 6 of 6 callees, 59% of 71 constants
 0x801B99A4	HandleHey__Q26Bosses12CMonsterYabuFR6CActorP6CActorPCcf	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 10 of 10 callees, 34% of 43 constants
 0x801B9E0C	AttemptAttack__Q26Bosses12CMonsterYabuFv	PS2	high	2026-12-25	matcher (callee), strong; code: 9 of 9 callees, 1 of 1 callers, 30% of 65 constants
+0x801BA230	DoFireballAttack__Q26Bosses12CMonsterYabuFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 28% of 14 constants
 0x801BA304	DetectPlayerAttack__Q26Bosses12CMonsterYabuFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 31% of 16 constants
 0x801BA544	AdvanceFlankMode__Q26Bosses12CMonsterYabuFf	PS2	medium	2026-12-25	matcher (table), fair; code: 3 of 4 callees, 60% of 10 constants, size 3.0
+0x801BAE68	EnterJumpTurnMode__Q26Bosses12CMonsterYabuFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 11 of 11 callees, 22% of 44 constants
+0x801BB0E4	AdvanceJumpTurnMode__Q26Bosses12CMonsterYabuFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 4 callees, 23% of 43 constants
+0x801BB498	Update__Q36Bosses12CNormalYabu216CYabuBigFireballFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (table): 5 of 7 callees, 18% of 32 constants
 0x801BB820	HandleCollisionToActor__Q36Bosses12CNormalYabu216CYabuBigFireballFR6CActorR10CCollisionR18CCollisionResponse	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 27% of 18 constants
+0x801BB990	HandleAttackFromPlayer__Q36Bosses12CNormalYabu216CYabuBigFireballFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 7 of 7 callees, 35% of 94 constants
 0x801BC718	AdvanceIdle2Mode__Q26Bosses12CNormalYabu2Ff	PS2	medium	2026-12-25	matcher (table), fair; code: 1 of 2 callees, 16% of 6 constants, size 2.6
 0x801BC8A8	EnterReappearMode__Q26Bosses12CNormalYabu2Fv	PS2	high	2026-12-25	matcher (table), strong; code: 7 of 7 callees, 12% of 31 constants
 0x801BCB5C	ModeTable__Q26Bosses9CBaseYabuCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -2978,6 +3394,7 @@ address	name	evidence	confidence	date	note
 0x801BCC18	ShouldIgnoreObstacleHandling__Q26Bosses9CBaseYabuCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BCC20	ModeTable__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraithCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BCC2C	ModeHierarchy__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraithCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801BCC3C	ParseProperty__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraithFR15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 2 callees
 0x801BCCA4	HandleBeingHurt__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraithFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BCCA8	ShouldIgnoreObstacleHandling__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraithCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BCCB0	DoRecover__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraithFv	PS2	medium	2026-12-25	matcher (table), fair; code: 33% of 3 constants, size 2.8
@@ -2998,6 +3415,7 @@ address	name	evidence	confidence	date	note
 0x801BD254	ModeTable__Q26Bosses15CBaseNormalYabuCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BD260	ModeHierarchy__Q26Bosses15CBaseNormalYabuCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BD74C	__dt__Q26Bosses15CBaseNormalYabuFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801BD7A8	ParseProperty__Q26Bosses15CBaseNormalYabuFR15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees
 0x801BD83C	HandleAllResourcesLoaded__Q26Bosses15CBaseNormalYabuFP9CGeometry	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801BD8B4	AllYabuSpawnDead__Q26Bosses15CBaseNormalYabuCFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801BD9CC	EnterIdleMode__Q26Bosses15CBaseNormalYabuFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
@@ -3032,6 +3450,9 @@ address	name	evidence	confidence	date	note
 0x801BE458	ModeTable__Q26Bosses12CNormalYabu1CFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BE464	ModeHierarchy__Q26Bosses12CNormalYabu1CFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BE650	__dt__Q26Bosses12CNormalYabu1Fv	PS2	high	2026-12-25	matcher (table), strong; code: other callees
+0x801BE6DC	Make__Q26Bosses12CNormalYabu1FPCcPCcPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 3 callees
+0x801BE73C	ParseProperty__Q26Bosses12CNormalYabu1FR15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 2 callees
+0x801BE7FC	HandleSummonDefeat__Q26Bosses12CNormalYabu1Fv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (string): 1 texts, 25% of 4 constants
 0x801BE8C4	CanInhibitPlayer__Q26Bosses12CNormalYabu1CFv	PS2	high	2026-12-25	matcher (table), strong; code: 66% of 6 constants
 0x801BE924	AdvanceIdleMode__Q26Bosses12CNormalYabu1Ff	PS2	high	2026-12-25	matcher (table), strong; code: 22% of 9 constants
 0x801BE9A0	AdvanceDieMode__Q26Bosses12CNormalYabu1Ff	PS2	medium	2026-12-25	matcher (table), fair; code: size 3.2
@@ -3039,12 +3460,19 @@ address	name	evidence	confidence	date	note
 0x801BEA80	AdvanceDisappearMode__Q26Bosses12CNormalYabu1Ff	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees, 5% of 18 constants
 0x801BEB98	EnterReappearMode__Q26Bosses12CNormalYabu1Fv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 0% of 15 constants
 0x801BEC6C	ExitReappearMode__Q26Bosses12CNormalYabu1Fv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801BEEA8	ExitSummonWraithsToSelf2Mode__Q26Bosses12CNormalYabu1Fv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
+0x801BEEAC	EnterSummonWraiths2Mode__Q26Bosses12CNormalYabu1Fv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
+0x801BEEB0	AdvanceSummonWraiths2Mode__Q26Bosses12CNormalYabu1Ff	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 25% of 4 constants
+0x801BEEF8	ExitSummonWraiths2Mode__Q26Bosses12CNormalYabu1Fv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
 0x801BEEFC	ModeTable__Q26Bosses12CMonsterYabuCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BEF08	ModeHierarchy__Q26Bosses12CMonsterYabuCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BF514	__dt__Q26Bosses12CMonsterYabuFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees
 0x801BF570	Make__Q26Bosses12CMonsterYabuFPCcPCcPCc	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees
+0x801BF5B8	ParseProperty__Q26Bosses12CMonsterYabuFR15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees
 0x801BF6A8	HandleEndOfAnimationOverlay__Q26Bosses12CMonsterYabuFv	PS2	medium	2026-12-25	matcher (table), fair; code: 1 of 1 callees, size 3.7
+0x801BF758	BounceAndDamagePlayerOnCollision__Q26Bosses12CMonsterYabuCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): nothing to compare
 0x801BF79C	IsAbleToLeaveStunModeToEnter__Q26Bosses12CMonsterYabuCFi	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801BF7CC	AttemptSlapAttack__Q26Bosses12CMonsterYabuFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 1 of 1 callers, 22% of 9 constants
 0x801BF8A4	AttemptStabAttack__Q26Bosses12CMonsterYabuFv	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 30% of 10 constants
 0x801BF958	TurningSpeed__Q26Bosses12CMonsterYabuCFv	PS2	high	2026-12-25	matcher (table), strong; code: 66% of 3 constants
 0x801BF9D0	EnterIdleMode__Q26Bosses12CMonsterYabuFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
@@ -3062,14 +3490,18 @@ address	name	evidence	confidence	date	note
 0x801BFBFC	AdvanceTauntMode__Q26Bosses12CMonsterYabuFf	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 3 constants
 0x801BFC44	ExitTauntMode__Q26Bosses12CMonsterYabuFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801BFC48	EnterDieMode__Q26Bosses12CMonsterYabuFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 33% of 3 constants
+0x801C0524	ExitJumpTurnMode__Q26Bosses12CMonsterYabuFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 2 of 2 callees, 33% of 3 constants
+0x801C0578	ExitHitReactionMode__Q26Bosses12CMonsterYabuFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
 0x801C057C	__dt__Q36Bosses12CNormalYabu216CYabuBigFireballFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x801C05CC	Make__Q36Bosses12CNormalYabu216CYabuBigFireballFPCcPCcPCc	PS2	high	2026-12-25	read: allocates the object first, so it is the factory with the constructor inlined; the matcher took it for __ct__Q36Bosses12CNormalYabu216CYabuBigFireballFPCcPCcPCc
 0x801C0660	Setup__Q36Bosses12CNormalYabu216CYabuBigFireballFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 40% of 5 constants
+0x801C06F0	BounceAndDamagePlayerOnCollision__Q36Bosses12CNormalYabu216CYabuBigFireballCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): nothing to compare
 0x801C06F8	MovingSpeed__Q36Bosses12CNormalYabu216CYabuBigFireballCFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 50% of 8 constants
 0x801C0790	ModeTable__Q26Bosses12CNormalYabu2CFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801C079C	ModeHierarchy__Q26Bosses12CNormalYabu2CFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801C0928	__dt__Q26Bosses12CNormalYabu2Fv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees
 0x801C09A8	Make__Q26Bosses12CNormalYabu2FPCcPCcPCc	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees
+0x801C09F0	ParseProperty__Q26Bosses12CNormalYabu2FR15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 2 callees
 0x801C0AB0	HandleSpawnedActor__Q26Bosses12CNormalYabu2FR6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 3 callees
 0x801C0C1C	AdvanceSummonWraithsMode__Q26Bosses12CNormalYabu2Ff	PS2	high	2026-12-25	matcher (table), strong; code: 25% of 4 constants
 0x801C0C64	AdvancePointMode__Q26Bosses12CNormalYabu2Ff	PS2	high	2026-12-25	matcher (table), strong; code: 25% of 4 constants
@@ -3079,10 +3511,17 @@ address	name	evidence	confidence	date	note
 0x801C0F74	AdvanceReappearMode__Q26Bosses12CNormalYabu2Ff	PS2	high	2026-12-25	matcher (table), strong; code: 23% of 13 constants
 0x801C1020	ExitReappearMode__Q26Bosses12CNormalYabu2Fv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801C11B0	Update__9CBlastBugFf	PS2	medium	2026-12-25	matcher (caller), fair; code: 10 of 10 callees, 42% of 69 constants
+0x801C1720	DetectAndTargetPlayer__9CBlastBugFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 2 of 2 callees, 0% of 7 constants
 0x801C1864	AttemptToFormCircuit__9CBlastBugFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 6 of 7 callees, 46% of 28 constants
+0x801C1AE8	LightningCollidedWithPlayer__9CBlastBugCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callees, 1 of 1 callers, 7% of 27 constants
+0x801C20CC	__dt__9CBlastBugFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 2 of 2 callees
 0x801C2134	Make__9CBlastBugFPCcPCcPCc	PS2	high	2026-12-25	read: allocates the object first, so it is the factory with the constructor inlined; the matcher took it for __ct__9CBlastBugFPCcPCcPCc
 0x801C22A4	End__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x801C2388	IsOutsideLeashRange__9CBlastBugCFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees, 0% of 3 constants
+0x801C24D4	HandleAttackFromPlayer__9CBlastBugFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees, 60% of 5 constants
+0x801C255C	BounceAndDamagePlayerOnCollision__9CBlastBugCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees, 75% of 8 constants
+0x801C25F0	ShouldIgnoreObstacleHandling__9CBlastBugCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 50% of 4 constants
+0x801C2638	BreakFromBuddy__9CBlastBugFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 1 of 1 callers
 0x801C2904	AdvanceApproachMode__14CBoulderDasherFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 20% of 10 constants
 0x801C29D0	EnterAttackMode__14CBoulderDasherFv	PS2	high	2026-12-25	matcher (table), strong; code: 6 of 6 callees, 42% of 28 constants
 0x801C2B20	AdvanceAttackMode__14CBoulderDasherFf	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 45% of 11 constants
@@ -3095,22 +3534,33 @@ address	name	evidence	confidence	date	note
 0x801C2F2C	ShouldIgnoreObstacleHandling__14CBoulderDasherCFv	PS2	high	2026-12-25	matcher (table), strong; code: 80% of 5 constants
 0x801C2F70	HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	medium	2026-12-25	matcher (table), fair; code: size 0.2
 0x801C2F74	AdvanceIdleMode__14CBoulderDasherFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 0% of 6 constants
+0x801C3008	EnterApproachOrNextBestMode__14CBoulderDasherFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 2 callees, 25% of 4 constants
+0x801C309C	EnterAttackOrNextBestMode__14CBoulderDasherFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
 0x801C30A4	EnterApproachMode__14CBoulderDasherFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees
 0x801C3154	ExitAttackMode__14CBoulderDasherFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
+0x801C3184	EnterHitGroundMode__14CBoulderDasherFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
 0x801C3188	AdvanceHitGroundMode__14CBoulderDasherFf	PS2	medium	2026-12-25	matcher (order), fair; code: 1 of 1 callees, 66% of 6 constants
 0x801C31FC	ExitHitGroundMode__14CBoulderDasherFv	PS2	medium	2026-12-25	matcher (order), fair; code: 100% of 6 constants
+0x801C3224	AdvanceUncurlMode__14CBoulderDasherFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callees, 25% of 4 constants
 0x801C3278	EnterStunnedMode__14CBoulderDasherFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801C32BC	AdvanceStunnedMode__14CBoulderDasherFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 50% of 4 constants
 0x801C3310	EnterRecoverMode__14CBoulderDasherFv	PS2	medium	2026-12-25	matcher (table), fair; code: size 4.0
 0x801C3330	AdvanceRecoverMode__14CBoulderDasherFf	PS2	high	2026-12-25	matcher (table), strong; code: 25% of 4 constants
 0x801C3378	ExitRecoverMode__14CBoulderDasherFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 33% of 6 constants
+0x801C3410	GetDefaultNudgeBackMultiplier__22@unnamed@Creature_cpp@FQ213CPlayerAttack16PlayerAttackType	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 46% of 13 constants
+0x801C34C4	GetDefaultNudgeUpMultiplier__22@unnamed@Creature_cpp@FQ213CPlayerAttack16PlayerAttackType	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 38% of 13 constants
 0x801C3900	__dt__9CCreatureFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 3 of 4 callees, 19 of 20 callers, 0% of 8 constants
+0x801C3A0C	Setup__9CCreatureFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 10 of 12 callees, 11 of 12 callers, 33% of 140 constants
 0x801C42D0	Begin__9CCreatureFv	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 3 of 4 callees, 3 of 3 callers, 20% of 10 constants
 0x801C43E4	FlankTarget__9CCreatureFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 3 of 3 callees, 4 of 4 callers, 22% of 53 constants
+0x801C46DC	HandleEndOfAnimationOverlay__9CCreatureFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 2 of 2 callees, 35% of 20 constants
 0x801C4A18	Update__9CCreatureFf	PS2	high	2026-12-25	matcher (table), strong; code: 11 of 12 callees, 25 of 26 callers, 23% of 156 constants
+0x801C5484	UpdateOutsideOfLeashBehavior__9CCreatureFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (string): 1 texts, 2 of 3 callees, 1 of 1 callers, 26% of 46 constants
 0x801C5934	Render__9CCreatureFv	PS2	medium	2026-12-25	matcher (table), fair; code: 2 of 2 callees, 1 of 1 callers, size 3.9
 0x801C5A20	BounceAndDamagePlayerOnCollision__9CCreatureCFv	PS2	medium	2026-12-25	matcher (table), fair; code: 75% of 4 constants, size 2.8
 0x801C5AD0	EnterIdleOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 9% of 11 constants
+0x801C5B90	EnterAlertOrNextBestMode__9CCreatureFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 16% of 12 constants
+0x801C5C48	EnterFlankOrNextBestMode__9CCreatureFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 12% of 25 constants
 0x801C5D7C	EnterEvadeOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 8 constants
 0x801C6084	EnterAttackOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 17% of 29 constants
 0x801C63F4	EnterRecoverOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 8% of 12 constants
@@ -3119,26 +3569,34 @@ address	name	evidence	confidence	date	note
 0x801C6828	DetectPlayer__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 1 of 1 callers, 42% of 7 constants
 0x801C6A10	DetectPlayerAttack__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 26% of 23 constants
 0x801C6BAC	TurnTowardsTarget__9CCreatureFf	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 1 of 1 callers, 10% of 28 constants
+0x801C6DAC	PitchTowardsTarget__9CCreatureFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 7 of 7 callees, 1 of 1 callers, 25% of 31 constants
 0x801C7020	TurnTowardsPlayer__9CCreatureFf	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 5 of 5 callers, 5% of 17 constants
+0x801C7148	MoveTowardsTarget__9CCreatureFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 5 of 7 callees, 21 of 22 callers, 33% of 63 constants
 0x801C78E4	TargetIsWithinAttackRange__9CCreatureCFf	PS2	high	2026-12-25	matcher (callee), strong; code: 3 of 3 callees, 4 of 4 callers, 42% of 19 constants
 0x801C7A98	IsOutsidePatrolRange__9CCreatureCFRC7vector3	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 10 of 10 callers, 40% of 22 constants
 0x801C7CC8	PickNewPatrolTarget__9CCreatureFPC7vector3	PS2	medium	2026-12-25	matcher (order), fair; code: 4 of 4 callees, 38% of 18 constants
 0x801C7FD0	IgnoresTargetOutsideLeashRange__9CCreatureCFRC6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callers, 20% of 15 constants
+0x801C80E4	IgnoreThisTarget__9CCreatureCFRC6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 23 of 24 callers, 33% of 15 constants
 0x801C8264	HandleCollisionWithPlayer__9CCreatureFR6CActorRC10CCollision	PS2	medium	2026-12-25	matcher (table), fair; code: 3% of 27 constants, size 0.3
 0x801C88B8	HandleCollisionToActor__9CCreatureFR6CActorR10CCollisionR18CCollisionResponse	PS2	high	2026-12-25	matcher (table), strong; code: 7 of 8 callees, 3 of 3 callers, 38% of 164 constants
 0x801C9414	BounceThisAndPlayer__9CCreatureFR6CActor	PS2	medium	2026-12-25	matcher (callee), fair; code: 4 of 4 callees, 3 of 3 callers, 12% of 57 constants
 0x801C9754	HandleDamage__9CCreatureFR11CDamageInfoi	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 3 of 3 callers, 35% of 39 constants
 0x801C9A50	HandleDeath__9CCreatureFv	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 3 of 3 callees, 2 of 2 callers, 20% of 15 constants
 0x801C9D88	HandleCliffAhead__9CCreatureFRC7vector3RC7vector3	PS2	high	2026-12-25	matcher (caller), strong; code: 4 of 4 callees, 2 of 2 callers, 42% of 26 constants
+0x801C9EF0	HandleObstacle__9CCreatureFR6CActorRC10CCollision	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 3 callees, 2 of 2 callers, 34% of 58 constants
 0x801CA1F4	FindBestDirectionToMove__9CCreatureFR7vector3	PS2	high	2026-12-25	matcher (callee), strong; code: 8 of 8 callees, 1 of 1 callers, 31% of 60 constants
+0x801CA6A8	HandleTooCloseToGround__9CCreatureFR6CActorRC10CCollision	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 29% of 17 constants
+0x801CA790	EnterAlertMode__9CCreatureFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees, 30% of 10 constants
 0x801CA868	EnterPatrolMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 36% of 11 constants
 0x801CA94C	AdvancePatrolMode__9CCreatureFf	PS2	high	2026-12-25	matcher (table), strong; code: 6 of 6 callees, 21% of 14 constants
 0x801CAAA4	EnterApproachMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 5 callees, 1 of 1 callers, 23% of 21 constants
 0x801CAC00	EnterEvadeMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 7 of 7 callees, 23% of 47 constants
 0x801CAE9C	AdvanceEvadeMode__9CCreatureFf	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 30% of 50 constants
+0x801CB194	EnterFlankMode__9CCreatureFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 2 of 2 callees, 45% of 11 constants
 0x801CB290	AdvanceFlankMode__9CCreatureFf	PS2	medium	2026-12-25	matcher (order), fair; code: 3 of 3 callees, 42% of 14 constants
 0x801CB394	EnterAttackMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 3 of 3 callees, 3 of 3 callers, 8% of 23 constants
 0x801CB4E0	AdvanceAttackMode__9CCreatureFf	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 4 of 4 callers, 37% of 27 constants
+0x801CB6F0	CommonStunSetup__9CCreatureFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 4 of 4 callers, 31% of 16 constants
 0x801CB824	AdvanceStunFarMode__9CCreatureFf	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 50% of 18 constants
 0x801CB964	EnterStunHighMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 1 of 1 callers, 10% of 20 constants
 0x801CBA50	AdvanceStunHighMode__9CCreatureFf	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 52% of 21 constants
@@ -3173,15 +3631,21 @@ address	name	evidence	confidence	date	note
 0x801CDD54	DoReturn__9CCreatureFv	PS2	medium	2026-12-25	matcher (table), fair; code: 33% of 3 constants, size 2.8
 0x801CDD8C	DoDie__9CCreatureFv	PS2	medium	2026-12-25	matcher (table), fair; code: 33% of 3 constants, size 2.8
 0x801CDDC4	EnterApproachOrNextBestMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 0% of 11 constants
+0x801CDE5C	CheckPatrolTarget__9CCreatureFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 3 of 3 callees
+0x801CDED4	CheckRetreatTarget__9CCreatureFR6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 3 of 3 callees
+0x801CDF4C	ParseProperty__9CCreatureFR15CTextFileParser	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 16 of 16 callers
 0x801CE038	TargetPlayer__9CCreatureFP6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x801CE084	CanCrossNavigationLink__9CCreatureCFRC8CNavLinki	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801CE0EC	TurningSpeed__9CCreatureCFv	PS2	high	2026-12-25	matcher (table), strong; code: 40% of 5 constants
+0x801CE118	PitchingSpeed__9CCreatureCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callers, 40% of 5 constants
+0x801CE144	MovingSpeed__9CCreatureCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callers, 40% of 5 constants
 0x801CE170	IsOutsideLeashRange__9CCreatureCFv	PS2	medium	2026-12-25	matcher (table), fair; code: 1 of 1 callers, size 2.8
 0x801CE1A8	IsOutsideLeashRange__9CCreatureCFRC7vector3	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 15% of 13 constants
 0x801CE270	HandleCreatureSpawn__9CCreatureFP9CCreature	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801CE280	HandleCollisionFromActor__9CCreatureFR6CActorRC10CCollision	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 25% of 4 constants
 0x801CE400	HandleEntryIntoRegion__9CCreatureFR7CRegion	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 40% of 5 constants
 0x801CE478	BounceAndDamage__9CCreatureFR6CActor	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 6 of 7 callers, 75% of 4 constants
+0x801CE4FC	ApplyTouchDamageToPlayer__9CCreatureFR6CActori	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 16% of 6 constants
 0x801CE5E8	TurnOnCollisionWithPlayer__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 80% of 5 constants
 0x801CE608	IgnoreDeath__9CCreatureCFQ213CPlayerAttack16PlayerAttackType	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 69% of 13 constants
 0x801CE720	ShouldIgnoreObstacleHandling__9CCreatureCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -3189,6 +3653,7 @@ address	name	evidence	confidence	date	note
 0x801CE758	EnterIdleMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 33% of 9 constants
 0x801CE820	AdvanceIdleMode__9CCreatureFf	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 2 callees, 3 of 3 callers, 22% of 9 constants
 0x801CE8EC	ExitIdleMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801CE8F0	AdvanceAlertMode__9CCreatureFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 40% of 5 constants
 0x801CE960	ExitAlertMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callers
 0x801CE964	ExitPatrolMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801CE968	AdvanceApproachMode__9CCreatureFf	PS2	medium	2026-12-25	matcher (order), fair; code: 2 of 2 callees, 2 of 2 callers, 11% of 9 constants
@@ -3203,6 +3668,7 @@ address	name	evidence	confidence	date	note
 0x801CEE40	EnterStunFuryMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 4 of 4 callees, 50% of 4 constants
 0x801CEEA4	ExitStunFuryMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801CEF1C	EnterRecoverMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 2 of 2 callers, 37% of 8 constants
+0x801CEFEC	AdvanceRecoverMode__9CCreatureFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 28% of 7 constants
 0x801CF06C	EnterTauntMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 33% of 9 constants
 0x801CF13C	AdvanceTauntMode__9CCreatureFf	PS2	high	2026-12-25	matcher (table), strong; code: 28% of 7 constants
 0x801CF1B8	ExitTauntMode__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -3220,11 +3686,19 @@ address	name	evidence	confidence	date	note
 0x801CF488	ChooseEvadeAnimationOverlay__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801CF490	ChooseFlankAnimationOverlay__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801CF498	ChooseApproachAnimationOverlay__9CCreatureFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x801CF4A0	StopAnimationOverlay__9CCreatureFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 2 callers
+0x801CF4F0	SetAnimationOverlayPlayListNext__9CCreatureFPCQ226CCreatureAnimationOverlays13CPlayListItem	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
 0x801CF50C	PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees, 4 of 4 callers, 10% of 10 constants
 0x801CF5EC	MovesTowardsTargetDuringAttack__9CCreatureCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801CF5F4	HandleRootTranslate__9CCreatureFRC7vector3	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees, 20% of 10 constants
+0x801CF660	RampUpMovementMultiplier__9CCreatureFf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 42% of 7 constants
+0x801CF750	MakeNextInfrequentUpdateMask__9CCreatureFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
+0x801CF768	NumberOfReincarnationsLeft__9CCreatureCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callers
 0x801CF80C	__ct__9CCreatureFPCcPCcPCc	PS2	medium	2026-12-25	source name, not read again; the matcher suggested AdvanceStunnedMode__Q26Bosses6CMummyFf
 0x801CF8C8	SetTargets__10CGeneralAiFRC7vector3	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 4 of 4 callers
+0x801CF914	SetTargets__10CGeneralAiFP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 14 of 14 callers
+0x801CF960	ResetTargets__10CGeneralAiFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 36 of 37 callers
+0x801CFA54	__dt__26CCreatureAnimationOverlaysFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 2 callees, 1 of 1 callers
 0x801CFB68	HandleSpawnedActor__13CFlemblossom1FR6CActor	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 6 of 6 callees, 23% of 26 constants
 0x801CFDD4	Update__13CFlemblossom2Ff	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 3 callees, 7% of 14 constants
 0x801CFEC8	HandleSpawnedActor__13CFlemblossom2FR6CActor	PS2	high	2026-12-25	matcher (table), strong; code: 5 of 5 callees, 23% of 17 constants

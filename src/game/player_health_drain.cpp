@@ -1,4 +1,4 @@
-// fn_80187280 (1440 B), bone callback in the CPlayerObject family
+// ClimbingLegsBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv (1440 B), bone callback in the CPlayerObject family
 // (PS2 name suggestion: CPlayerObject::ClimbingLegsBoneCallBack, low).
 // Probes forward from the bone with a 0.2 radius sphere; on a hit, yaws the
 // bone matrix at this+3768 by (0.7 - distance) * 100 degrees, then returns
@@ -133,7 +133,7 @@ static inline const matrix4& GetBone(char* d) {
     return *(const matrix4*)(d + 328);
 }
 
-extern "C" matrix4* fn_80187280(void* a, const matrix4& b, void* c, void* e, char* d) {
+extern "C" matrix4* ClimbingLegsBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv(void* a, const matrix4& b, void* c, void* e, char* d) {
     const float radius = 0.2f;
     const float reach = 0.7f;
     CCollision col;

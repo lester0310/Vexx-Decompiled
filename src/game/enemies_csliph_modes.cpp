@@ -43,7 +43,7 @@ void sym_CSliph_EnterAttackMode(Sliph* self) {
 void EnterHideMode__6CSliphFv(Sliph* self) {
     SetRendered__6CActorFi(self, 0);
     self->settings548 |= 8;
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
     self->hidden.Start();
 }
 
@@ -52,7 +52,7 @@ void fn_801E0244(Sliph* self, float time) {
     if (self->hidden.Advance(time))
         self->V76(20);
     void* target = TargetActor(self->target1312);
-    if (target != 0 && !fn_801C80E4(self, target))
+    if (target != 0 && !IgnoreThisTarget__9CCreatureCFRC6CActor(self, target))
         self->V76(22);
 }
 
@@ -226,7 +226,7 @@ void fn_801E0944(Creature* self, float time) {
         return;
     if (Mode(self) != 16) {
         if (Mode(self) != 19 && Mode(self) != 20)
-            fn_801C7148(self, time);
+            MoveTowardsTarget__9CCreatureFf(self, time);
         self->V122(time);
     }
     Update__9CCreatureFf(self, time);

@@ -7,7 +7,7 @@ extern const float lbl_80281A18;
 extern const float lbl_80281A1C;
 
 void* Player__6CLevelCFi(void* level, int index);
-void fn_801CF914(void* self, void* player);
+void SetTargets__10CGeneralAiFP6CActor(void* self, void* player);
 int x_rand2__Fii(int lo, int hi);
 void* __cl__Ct8safe_ptr1Z6CActor(void* sp);
 float SignedDistanceToBoundary__7CRegionCFRC7vector3(void* actor, const void* pos);
@@ -19,7 +19,7 @@ static inline bool IsExpired(const float* timer) {
 }
 
 void AdvanceApproachMode__Q26Bosses5CSumoFf(char* self) {
-    fn_801CF914(self, Player__6CLevelCFi(*(void**)(self + 0x58), 0));
+    SetTargets__10CGeneralAiFP6CActor(self, Player__6CLevelCFi(*(void**)(self + 0x58), 0));
 
     typedef void (*VFn)(void*, int);
     if (*(float*)(self + 0x620) > lbl_80281A08 ||

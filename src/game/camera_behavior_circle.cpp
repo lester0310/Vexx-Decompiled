@@ -246,17 +246,17 @@ void fn_801182F0(CCameraCircleBehavior* self, int flags) {
     __dt__6CActorFv(self, flags);
 }
 
-void* fn_80118370(CCameraCircleBehavior* self, const char* a, const char* b, const char* c);
+void* __ct__21CCameraCircleBehaviorFPCcPCcPCc(CCameraCircleBehavior* self, const char* a, const char* b, const char* c);
 
 void* fn_80118320(const char* a, const char* b, const char* c) {
-    return fn_80118370(static_cast<CCameraCircleBehavior*>(__nw__FUi(768)), a, b, c);
+    return __ct__21CCameraCircleBehaviorFPCcPCcPCc(static_cast<CCameraCircleBehavior*>(__nw__FUi(768)), a, b, c);
 }
 
 int fn_80118368() { return 1; }
 
 void fn_801183B4(CCameraCircleBehavior* self);
 
-void* fn_80118370(CCameraCircleBehavior* self, const char* a, const char* b, const char* c) {
+void* __ct__21CCameraCircleBehaviorFPCcPCcPCc(CCameraCircleBehavior* self, const char* a, const char* b, const char* c) {
     __ct__15CCameraBehaviorFPCcPCcPCc(self, a, b, c);
     SetVirtualFunctions(self, lbl_802AFF80);
     fn_801183B4(self);

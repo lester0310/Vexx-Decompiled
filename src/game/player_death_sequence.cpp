@@ -9,7 +9,7 @@ int GetRelativeHandPositionForAnim__12CPlayerClimbFR7vector326ePlayerCurrentlyMo
 int IsClimbingHandStarted__12CPlayerClimbF26ePlayerCurrentlyMovingHand(void*, int);
 void GetClimbingHandPosition__12CPlayerClimbF26ePlayerCurrentlyMovingHand(Vec3*, void*, int);
 float x_sqrt__Ff(float);
-void fn_801885CC(void*, Vec3*);
+void LedgeShimmyCommonAdvance__13CPlayerObjectFR7vector3(void*, Vec3*);
 
 void fn_80188304(char* self) {
     Vec3 move;
@@ -51,6 +51,6 @@ void fn_80188304(char* self) {
         m->y = zero;
         m->z = zero;
     }
-    fn_801885CC(self, &move);
+    LedgeShimmyCommonAdvance__13CPlayerObjectFR7vector3(self, &move);
 }
 }

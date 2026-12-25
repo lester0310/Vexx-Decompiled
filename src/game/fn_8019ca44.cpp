@@ -8,7 +8,7 @@ struct Container {
     char* end;
 };
 
-void fn_8019CA44(char* self) {
+void ResetPlatforms__Q38MiniGame20CFallAwayGameReferee14CFallAwayArenaFv(char* self) {
     Container* c = (Container*)(self + 4);
     char* end = c->end;
     char* cur = c->cur;

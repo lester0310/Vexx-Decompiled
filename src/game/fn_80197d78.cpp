@@ -2,7 +2,7 @@ extern "C" {
 int fn_801983CC(void*);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
 
-void fn_80197D78(char* self, int mode, char* actor, int flag) {
+void HandleCreatureAttacked__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackTypeP9CCreaturei(char* self, int mode, char* actor, int flag) {
     switch (mode) {
     case 1: {
         *(int*)(self + 0x564) = mode;

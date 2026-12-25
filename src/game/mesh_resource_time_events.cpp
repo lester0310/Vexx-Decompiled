@@ -25,7 +25,7 @@ void safe_material_list_ctor(CMaterialList*);
 extern char lbl_802AF5B8[];
 extern void* _g_pMaterialManager;
 void __ct__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FRCQ25x_std24allocator_P10CAnimTimer_(MeshObjectList*, const x_std::allocator*);
-void fn_801277A4(void*);
+void DeleteAllMaterials__13CMaterialListFv(void*);
 void pop_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(MeshObjectList*);
 void __dt__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(MeshObjectList*, int);
 void fn_80127714(void*, int);
@@ -48,7 +48,7 @@ CMeshResource* CMeshResource::__ct() {
 extern "C" {
 void __dt__13CMeshResourceFv(CMeshResource* self, int flags) {
     self->table = lbl_802AF5B8;
-    fn_801277A4(self);
+    DeleteAllMaterials__13CMaterialListFv(self);
     while (self->objects.end() > self->objects.begin()) {
         delete self->objects.back();
         pop_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(&self->objects);

@@ -10,7 +10,7 @@ inline float DistanceSquared(const Vec3& a, const Vec3& b) {
 
 extern "C" {
 // 0x801C1AE8 (400 bytes)
-int fn_801C1AE8(Electricute* self) {
+int LightningCollidedWithPlayer__9CBlastBugCFv(Electricute* self) {
     Vec3 middle = self->Position();
     middle += __rf__17safe_ptrCFv(&self->partner)->Position();
     middle *= 0.5f;

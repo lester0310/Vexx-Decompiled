@@ -1,19 +1,19 @@
 // MATCHING
-// Vexx (GJXP51) - Span Area 1: fn_80189048
+// Vexx (GJXP51) - Span Area 1: ClimbLeapFallAdvance__13CPlayerObjectFR6CActorf
 // Address: 0x80189048 - 0x80189190 (size 0x148)
-// Symbol: fn_80189048 (fn_80189048)
+// Symbol: ClimbLeapFallAdvance__13CPlayerObjectFR6CActorf (ClimbLeapFallAdvance__13CPlayerObjectFR6CActorf)
 
 extern "C" {
 extern const float lbl_8027C304;
 extern const float lbl_8027C308;
 extern const float lbl_802A7AA0;
 
-void fn_8016B124(void*, int);
+void CalculateAirborneMovement__13CPlayerObjectFfi(void*, int);
 int fn_80251790(void*, int);
 int AttemptCliffGrab__13CPlayerObjectFv(void*);
-void fn_8017A820(void*, int);
-int fn_801892EC(void*);
-int fn_80188234(void*, float);
+void Fall__13CPlayerObjectFi(void*, int);
+int LeapFindAndHugWall__13CPlayerObjectFv(void*);
+int JinxCanStandHere__13CPlayerObjectFv(void*, float);
 void BuildAngles__15CSchizoRotationFRC10quaternion(float*, const void*);
 
 static inline void CallUpdate(char* self, int mode) {
@@ -23,8 +23,8 @@ static inline void CallUpdate(char* self, int mode) {
     method(self + offset, mode);
 }
 
-void fn_80189048(char* self, float dt) {
-    fn_8016B124(self, 1);
+void ClimbLeapFallAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
+    CalculateAirborneMovement__13CPlayerObjectFfi(self, 1);
 
     if (fn_80251790(self + 0x530, 0) == 0) {
         float zero = lbl_8027C304;
@@ -32,18 +32,18 @@ void fn_80189048(char* self, float dt) {
         if (AttemptCliffGrab__13CPlayerObjectFv(self) == 0) {
             float val = *(float*)(self + 0xFB4);
             if (val <= zero) {
-                fn_8017A820(self, 1);
+                Fall__13CPlayerObjectFi(self, 1);
             } else {
                 *(float*)(self + 0xFB4) = val - dt;
             }
         }
     }
 
-    if (fn_801892EC(self) != 0) {
+    if (LeapFindAndHugWall__13CPlayerObjectFv(self) != 0) {
         *(float*)(self + 0xFB4) = lbl_802A7AA0;
     }
 
-    if (fn_80188234(self, lbl_8027C304) != 0) {
+    if (JinxCanStandHere__13CPlayerObjectFv(self, lbl_8027C304) != 0) {
         *(unsigned char*)(self + 0x32) |= 2;
         float* pRot = (float*)(self + 0x108);
         const float f31 = lbl_8027C308;

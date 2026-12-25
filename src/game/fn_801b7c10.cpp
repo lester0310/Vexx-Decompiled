@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b7c10
 // Address: 0x801B7C10 - 0x801B7D4C (size 0x13C)
-// Symbol: fn_801B7C10 (fn_801B7C10)
+// Symbol: __ct__Q26Bosses15CBaseNormalYabuFPCcPCcPCc (__ct__Q26Bosses15CBaseNormalYabuFPCcPCcPCc)
 
 extern "C" {
 extern float lbl_8028252C;
@@ -16,7 +16,7 @@ void __ct__17safe_ptr_6CActor_FP6CActor(void* self, void* arg);
 void fn_80254C58(void* self);
 void __t8safe_ptr1Z6CActor(void* self);
 
-void* fn_801B7C10(void* self) {
+void* __ct__Q26Bosses15CBaseNormalYabuFPCcPCcPCc(void* self) {
     char* p = static_cast<char*>(self);
 
     __ct__9CCreatureFPCcPCcPCc(self);

@@ -127,7 +127,7 @@ inline RexTable* ConstructRex(RexTable* self, int type, int name, int file) {
 
 inline bool ParseRex(Creature* self, TextFileParser* parser) {
     bool parsed = false;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285750) || fn_801CDF4C(self, parser))
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285750) || ParseProperty__9CCreatureFR15CTextFileParser(self, parser))
         parsed = true;
     return parsed;
 }

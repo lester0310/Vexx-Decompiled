@@ -129,7 +129,7 @@ void Load__Q215CollisionOctree5CFaceFRCQ220CCollisionFileFormat11CFaceFormatPC7v
 }
 
 // 0x8011DA38: only leaves have faces
-void fn_8011DA38(Node* self, const PackedNode& packed, const Face** faceLists) {
+void Load__20CCollisionOctreeNodeFRCQ220CCollisionFileFormat17COctreeNodeFormatPCQ215CollisionOctree5CFacePPCQ215CollisionOctree5CFace(Node* self, const PackedNode& packed, const Face** faceLists) {
     if (packed.IsLeaf()) {
         self->m_faces = faceLists + packed.FaceListIndex();
         self->m_faceCount = packed.FaceCount();

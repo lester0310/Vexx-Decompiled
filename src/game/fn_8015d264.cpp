@@ -3,7 +3,7 @@ extern "C" {
 extern const float lbl_802755A0;
 extern void* _g_Game;
 
-void fn_80130308(void* self, float t);
+void SetAlpha__13CScreenSpriteFf(void* self, float t);
 int ScreenWidth__5CGameCFv(void*);
 int ScreenHeight__5CGameCFv(void*);
 float x_cos__Ff(float);
@@ -34,7 +34,7 @@ void Render__14CLetterBoxBarsFv(char* self) {
         t = 1.0f;
     }
 
-    fn_80130308(self, t);
+    SetAlpha__13CScreenSpriteFf(self, t);
 
     float screenW = (float)ScreenWidth__5CGameCFv(_g_Game);
     float screenH = (float)ScreenHeight__5CGameCFv(_g_Game);

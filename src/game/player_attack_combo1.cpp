@@ -21,7 +21,7 @@ static inline float ReadModeTime(const char* m, int isNull) {
     return lbl_8027BEB8;
 }
 
-int fn_80180020(char* self) {
+int AttemptToHandleUppercut__13CPlayerObjectFv(char* self) {
     int* pMode = *(int**)(self + 0x144);
     int isNull = (pMode == 0);
     int startMode = ReadMode(pMode, isNull);

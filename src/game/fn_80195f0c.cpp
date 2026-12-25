@@ -2,7 +2,7 @@ extern "C" {
 extern const float lbl_8027CDE4;
 
 void AddPhysics__6CActorFv(void*);
-void fn_801815D8(void*);
+void LoseCurrentPowerup__13CPlayerObjectFv(void*);
 
 void fn_80195F0C(void* actor)
 {
@@ -16,7 +16,7 @@ void fn_80195F0C(void* actor)
     f[2] = zero;
     f[1] = zero;
     f[0] = zero;
-    fn_801815D8(actor);
+    LoseCurrentPowerup__13CPlayerObjectFv(actor);
     *reinterpret_cast<unsigned int*>(p + 0x44) |= 0x01000000;
 }
 }

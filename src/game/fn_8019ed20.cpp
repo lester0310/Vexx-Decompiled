@@ -8,10 +8,10 @@ struct Obj {
 };
 
 extern "C" {
-int fn_80196720(Obj*);
+int IsFlinching__13CPlayerObjectFv(Obj*);
 int fn_8019ED20(void* dummy, Obj* obj) {
     int ret = 0;
-    int c = fn_80196720(obj);
+    int c = IsFlinching__13CPlayerObjectFv(obj);
     Sub* s2 = (Sub*)c;
     if (c) {
         ret = 1;

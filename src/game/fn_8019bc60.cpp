@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8019bc60
 // Address: 0x8019BC60 - 0x8019BCE4 (size 0x84)
-// Symbol: fn_8019BC60 (fn_8019BC60)
+// Symbol: MakeAI__13CVexxCinemaAIFP13CPlayerObjectP6CActor (MakeAI__13CVexxCinemaAIFP13CPlayerObjectP6CActor)
 
 
 
@@ -14,7 +14,7 @@ void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(void *actor,
                                                                unsigned int setting);
 void SetPosition__6CActorFRC7vector3(void *actor, const void *position);
 
-void *fn_8019BC60(void *parent, void *target) {
+void *MakeAI__13CVexxCinemaAIFP13CPlayerObjectP6CActor(void *parent, void *target) {
     void *actor = fn_8019AC68(__nw__FUi(0x2F0));
     *(void **)((char *)actor + 0x268) = parent;
     link__t8safe_ptr1Z6CActorP6CActor((char *)actor + 0x2A4, target);

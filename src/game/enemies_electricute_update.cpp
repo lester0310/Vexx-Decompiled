@@ -22,10 +22,10 @@ void Update__9CBlastBugFf(Electricute* self, float time) {
                     self->V76(2);
                 if (!partnerJoining)
                     __rf__17safe_ptrCFv(&self->partner)->V76(2);
-                fn_801C2638(self);
+                BreakFromBuddy__9CBlastBugFv(self);
             } else {
                 if (self->leads && player->InvulnerableTime() == 0.0f && !lbl_802A7A00 && !player->IsDead() && self->ModeId() != 5
-                    && __rf__17safe_ptrCFv(&self->partner)->ModeId() != 5 && player->ModeId() != 130 && fn_801C1AE8(self)) {
+                    && __rf__17safe_ptrCFv(&self->partner)->ModeId() != 5 && player->ModeId() != 130 && LightningCollidedWithPlayer__9CBlastBugCFv(self)) {
                     self->V76(5);
                     __rf__17safe_ptrCFv(&self->partner)->V76(5);
                     player->V76(130);
@@ -45,7 +45,7 @@ void Update__9CBlastBugFf(Electricute* self, float time) {
             AttemptToFormCircuit__9CBlastBugFv(self);
         }
         if (self->ModeId() != 5)
-            fn_801C7148(self, time);
+            MoveTowardsTarget__9CCreatureFf(self, time);
         self->V122(time);
         Update__9CCreatureFf(self, time);
     }

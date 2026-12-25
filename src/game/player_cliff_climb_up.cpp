@@ -1,4 +1,4 @@
-// player_cliff_climb_up (`fn_80169B70`)
+// player_cliff_climb_up (`UpdateDrowningTimersAndApplyAnyDamage__13CPlayerObjectFf`)
 // The clamp helper is inlined while initializing `damage`, so `damage` gets
 // the first frame slot (+8) and the helper's explicit max-argument frame
 // (a, b, pad) follows it at +32..+56, which reproduces the retail 80-byte frame.
@@ -40,7 +40,7 @@ static inline float ApplyClimbClamp(char* p, float current, float k)
 }
 
 // 0x80169B70
-void fn_80169B70(void* player, float progress)
+void UpdateDrowningTimersAndApplyAnyDamage__13CPlayerObjectFf(void* player, float progress)
 {
     char* p = static_cast<char*>(player);
     const float* pk = &lbl_80279F5C;

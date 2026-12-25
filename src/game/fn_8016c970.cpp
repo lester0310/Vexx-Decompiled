@@ -11,9 +11,9 @@ void AddPhysics__6CActorFv(void* self);
 void SetStepping__13CPlayerObjectFiff(void* self, int flag, float a, float b);
 void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* out, const void* quat);
 float x_ModAngle2__Ff(float angle);
-void* fn_80182754(void* self);
+void* GetBlendedCamera__13CPlayerObjectFv(void* self);
 
-void fn_8016C970(char* self) {
+void FirstPersonSetup__13CPlayerObjectFR6CActor(char* self) {
     if (*(void**)(self + 0x114) == 0)
         AddPhysics__6CActorFv(self);
 
@@ -49,7 +49,7 @@ void fn_8016C970(char* self) {
     *(float*)(self + 0xD54) = yaw;
     *(float*)(self + 0xE30) = x_ModAngle2__Ff(lbl_8027A0EC);
 
-    char* actor = (char*)fn_80182754(self);
+    char* actor = (char*)GetBlendedCamera__13CPlayerObjectFv(self);
     if (actor != 0) {
         *(Vec3*)(self + 0xD60) = *(const Vec3*)(actor + 0x48);
         const int* src = (const int*)(actor + 0x54C);

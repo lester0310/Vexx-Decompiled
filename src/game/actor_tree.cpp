@@ -6,8 +6,8 @@ extern void* __nw__FUi(unsigned int);
 extern void __builtin_delete(void*);
 extern const char lbl_8026EE14[];
 
-// 0x80126BEC (20 bytes): fn_80126BEC — mulli r0,r3,0xc; base lbl_8026EE14; add
-void* fn_80126BEC(unsigned int index) {
+// 0x80126BEC (20 bytes): Info__9LanguagesFQ29Languages12LanguageType — mulli r0,r3,0xc; base lbl_8026EE14; add
+void* Info__9LanguagesFQ29Languages12LanguageType(unsigned int index) {
     return (void*)((const char*)lbl_8026EE14 + index * 12);
 }
 extern void* fn_80248AA8(void*, void*);

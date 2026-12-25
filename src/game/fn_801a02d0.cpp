@@ -3,7 +3,7 @@ extern "C" {
 int fn_8019ECF0(void*);
 void PlayerLosesRings__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjecti(void*, void*, int);
 
-void fn_801A02D0(void* a, void* b, float f) {
+void ScatterPlayerRings__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjectf(void* a, void* b, float f) {
 
     if (f > 0.0f) {
         int n = fn_8019ECF0(a);

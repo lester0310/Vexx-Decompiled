@@ -7,7 +7,7 @@
 extern "C" {
 void *__nw__FUi(unsigned int size);
 void *__ct__Q38MiniGame20CFallAwayGameReferee14CFallAwayArenaFP6CLevel(void *storage, void *level);
-void *fn_8019D450(void *object);
+void *Begin__Q28MiniGame16CMiniGameRefereeFv(void *object);
 
 void *Begin__Q28MiniGame20CFallAwayGameRefereeFv(void *object) {
     void *storage = __nw__FUi(0x14);
@@ -20,6 +20,6 @@ void *Begin__Q28MiniGame20CFallAwayGameRefereeFv(void *object) {
     *(float *)((char *)object + 0x380) =
         *(float *)((char *)record + 0x4C);
 
-    return fn_8019D450(object);
+    return Begin__Q28MiniGame16CMiniGameRefereeFv(object);
 }
 }

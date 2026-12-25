@@ -1,10 +1,10 @@
 extern "C" {
-void fn_8016B124(void* self, int);
+void CalculateAirborneMovement__13CPlayerObjectFfi(void* self, int);
 void fn_801979FC(void* self);
 
 void fn_80195BAC(void* self) {
     if ((*(unsigned int*)((char*)self + 0xa6c) & 1) != 0) {
-        fn_8016B124(self, 0);
+        CalculateAirborneMovement__13CPlayerObjectFfi(self, 0);
     }
     if (*(int*)((char*)self + 0xa34) != 0) {
         if (*(int*)((char*)self + 0x84c) != 0) {

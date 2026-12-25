@@ -8,7 +8,7 @@ int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7v
     void*, void*, void*, int, const vector3*, const vector3*, float);
 void SourcePosition__10CCollisionCFv(vector3*, const void*);
 void SetPosition__6CActorFRC7vector3(void*, const vector3*);
-void fn_8011A308(void*, int);
+void ResetFollowCoordinates__18CThirdPersonCameraFi(void*, int);
 
 void fn_801ABF44(char* self) {
     safe_ptr<CActor>& sp = *(safe_ptr<CActor>*)(self + 0x6f8);
@@ -33,7 +33,7 @@ void fn_801ABF44(char* self) {
             vector3 sourcePos;
             SourcePosition__10CCollisionCFv(&sourcePos, pcol);
             SetPosition__6CActorFRC7vector3(self, &sourcePos);
-            fn_8011A308(self, 1);
+            ResetFollowCoordinates__18CThirdPersonCameraFi(self, 1);
         }
     }
 }

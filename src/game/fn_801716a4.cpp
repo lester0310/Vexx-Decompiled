@@ -6,12 +6,12 @@ extern "C" {
 extern float lbl_8027A2FC;
 extern const float lbl_8027A300;
 
-int fn_8017124C(void* self);
+int KeepOnPoleWhileSittingOnIt__13CPlayerObjectFv(void* self);
 void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void* self);
 void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* out, const void* quat);
 float x_ModAngle2__Ff(float angle);
 void SetRotations__6CActorFRC7radian3(void* self, const Vec3* rot);
-float fn_80178FF0(void* self, int arg);
+float ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor(void* self, int arg);
 
 static inline void applyTurn(char* self, float turnStep, float zero) {
     float maxTurn = turnStep;
@@ -49,8 +49,8 @@ static inline void applyTurn(char* self, float turnStep, float zero) {
     }
 }
 
-void fn_801716A4(char* self, float dt) {
-    if (fn_8017124C(self) == 0) {
+void PoleSitAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
+    if (KeepOnPoleWhileSittingOnIt__13CPlayerObjectFv(self) == 0) {
         char* vt = *(char**)(self + 0x260);
         typedef void (*VFn)(void*, int);
         ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 1);
@@ -65,7 +65,7 @@ void fn_801716A4(char* self, float dt) {
 
     applyTurn(self, dt * lbl_8027A300, zero);
 
-    float res = fn_80178FF0(self, *(int*)(self + 0xA90));
+    float res = ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor(self, *(int*)(self + 0xA90));
     *(float*)(self + 0xABC) = res;
 
     if (*(int*)(self + 0xA3C) == 174 && *(unsigned char*)(self + 0x6C) != 0) {

@@ -1,7 +1,7 @@
 
 extern "C" {
 extern const float lbl_802815F4;
-void fn_801CF960(void*);
+void ResetTargets__10CGeneralAiFv(void*);
 
 void EnterStunnedMode__Q26Bosses6CMummyFv(char* self) {
     const float* pf = &lbl_802815F4;
@@ -11,6 +11,6 @@ void EnterStunnedMode__Q26Bosses6CMummyFv(char* self) {
     float f = *pf;
     v[1] = v[2] = f;
     *(float*)(self + 0x490) = f;
-    fn_801CF960(self);
+    ResetTargets__10CGeneralAiFv(self);
 }
 }

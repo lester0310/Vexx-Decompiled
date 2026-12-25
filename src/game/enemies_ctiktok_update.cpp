@@ -14,7 +14,7 @@ void Update__7CTikTokFf(Creature* self, float time) {
         self->speedRate = speed;
         self->bodyScale = 0.0f;
     }
-    fn_801C7148(self, time);
+    MoveTowardsTarget__9CCreatureFf(self, time);
     self->V122(time);
     Update__9CCreatureFf(self, time);
 }

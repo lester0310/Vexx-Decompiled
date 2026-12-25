@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801b5234
 // Address: 0x801B5234 - 0x801B52E0 (size 0xAC)
-// Symbol: fn_801B5234 (fn_801B5234)
+// Symbol: AdvanceKnockoutMode__Q26Bosses6CSumo1Ff (AdvanceKnockoutMode__Q26Bosses6CSumo1Ff)
 
 extern "C" {
 extern const float lbl_80281F20;
@@ -9,7 +9,7 @@ extern const unsigned int lbl_802A7C28;
 void AddPhysics__6CActorFv(void*);
 void EndRound__Q26Bosses5CSumoFii(void*, int, int);
 
-void fn_801B5234(char* self) {
+void AdvanceKnockoutMode__Q26Bosses6CSumo1Ff(char* self) {
     if (*(int*)(self + 0x114) == 0)
         AddPhysics__6CActorFv(self);
 

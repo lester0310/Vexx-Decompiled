@@ -19,8 +19,8 @@ extern const float lbl_802829C0;
 void* Player__6CLevelCFi(void*, int);
 int fn_80198354(void*);
 int x_rand2__Fii(int, int);
-int fn_801BA230(char*);
-int fn_801BF7CC(void*, float);
+int DoFireballAttack__Q26Bosses12CMonsterYabuFv(char*);
+int AttemptSlapAttack__Q26Bosses12CMonsterYabuFf(void*, float);
 int AttemptStabAttack__Q26Bosses12CMonsterYabuFv(void*);
 float fn_801D3288(void*);
 float x_1oversqrt__Ff(float);
@@ -56,14 +56,14 @@ int AttemptAttack__Q26Bosses12CMonsterYabuFv(void* self) {
                     *(int*)((char*)self + 1700) = 4;
                 }
             }
-            return fn_801BA230((char*)self);
+            return DoFireballAttack__Q26Bosses12CMonsterYabuFv((char*)self);
         }
 
         if (*(char*)((char*)self + 1882) == 0) {
             float* p1632 = (float*)((char*)self + 1632);
             bool ready1632 = p1632[3] > p1632[2];
             if (ready1632) {
-                if (fn_801BF7CC(self, lbl_802829D0) != 0) {
+                if (AttemptSlapAttack__Q26Bosses12CMonsterYabuFf(self, lbl_802829D0) != 0) {
                     return 1;
                 }
             }

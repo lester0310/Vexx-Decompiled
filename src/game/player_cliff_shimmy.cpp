@@ -84,27 +84,27 @@ struct CPlayerObject : CActor {
 extern "C" {
 extern const float lbl_8026D6B8; // length of one tick
 
-void fn_80117414(float* value, int ticks, float current, float target, float rate);
+void FloatBlend__FffRffi(float* value, int ticks, float current, float target, float rate);
 int HasAnyModeFlags__6CActorCFi(const CActor*, int);
 void AddFollowAdditionalMovement(CJinxedCamera*, const vector3&);
 float DesiredLookAtYCoordinateOffset__13CPlayerObjectCFf(const CPlayerObject*, float); // desired look-at height
-CJinxedCamera* fn_80182754(CPlayerObject*);     // blended camera
-CJinxedCamera* fn_80197AB0(CPlayerObject*);     // game camera
-int fn_801ACA94(CJinxedCamera*);
-float fn_80183A28(const CPlayerObject*);
-float fn_801980C4(const CPlayerObject*);
-int fn_80196A84(const CPlayerObject*);
-float fn_8017F8D8(const CPlayerObject*); // current rate of deceleration
+CJinxedCamera* GetBlendedCamera__13CPlayerObjectFv(CPlayerObject*);     // blended camera
+CJinxedCamera* GetJinxedCamera__13CPlayerObjectFv(CPlayerObject*);     // game camera
+int UserMovingCamera__13CJinxedCameraCFv(CJinxedCamera*);
+float RunningDownhill__13CPlayerObjectCFv(const CPlayerObject*);
+float RunningUphill__13CPlayerObjectCFv(const CPlayerObject*);
+int IsOnWaterSurface__13CPlayerObjectCFv(const CPlayerObject*);
+float CurrentRateOfDeceleration__13CPlayerObjectCFv(const CPlayerObject*); // current rate of deceleration
 void UpdateCameraTrackingPosition__13CPlayerObjectFf(CPlayerObject*, float); // update the tracking position
 void fn_801AC6D0(CJinxedCamera*, float);
 }
 
-static inline void Approach(float& value, float target, float rate, int ticks) { fn_80117414(&value, ticks, value, target, rate); }
+static inline void Approach(float& value, float target, float rate, int ticks) { FloatBlend__FffRffi(&value, ticks, value, target, rate); }
 static inline float Min(float a, float b) { return a <= b ? a : b; }
 
-extern "C" void fn_80168B1C(CPlayerObject* self, float elapsed) {
+extern "C" void ManageCamera__13CPlayerObjectFf(CPlayerObject* self, float elapsed) {
     if (self->HasState(0x80000)) {
-        CJinxedCamera* camera = fn_80182754(self);
+        CJinxedCamera* camera = GetBlendedCamera__13CPlayerObjectFv(self);
         if (camera) {
             camera->m_blendTime = 0.07f;
         }
@@ -119,14 +119,14 @@ extern "C" void fn_80168B1C(CPlayerObject* self, float elapsed) {
     if (self->Platform() && !self->Platform()->HasCategory(2)) {
         vector3 movement = self->Position();
         movement -= self->LastPosition();
-        AddFollowAdditionalMovement(fn_80197AB0(self), movement);
-        fn_801AC6D0(fn_80197AB0(self), 0.5f);
-    } else if (!fn_80196A84(self) && (fn_801980C4(self) > 0.1f || fn_80183A28(self) > 0.1f) && !fn_801ACA94(fn_80197AB0(self))) {
+        AddFollowAdditionalMovement(GetJinxedCamera__13CPlayerObjectFv(self), movement);
+        fn_801AC6D0(GetJinxedCamera__13CPlayerObjectFv(self), 0.5f);
+    } else if (!IsOnWaterSurface__13CPlayerObjectCFv(self) && (RunningUphill__13CPlayerObjectCFv(self) > 0.1f || RunningDownhill__13CPlayerObjectCFv(self) > 0.1f) && !UserMovingCamera__13CJinxedCameraCFv(GetJinxedCamera__13CPlayerObjectFv(self))) {
         vector3 movement = self->Position();
         movement -= self->LastPosition();
         movement.x = 0.0f;
         movement.z = 0.0f;
-        AddFollowAdditionalMovement(fn_80197AB0(self), movement);
-        fn_801AC6D0(fn_80197AB0(self), 0.5f);
+        AddFollowAdditionalMovement(GetJinxedCamera__13CPlayerObjectFv(self), movement);
+        fn_801AC6D0(GetJinxedCamera__13CPlayerObjectFv(self), 0.5f);
     }
 }

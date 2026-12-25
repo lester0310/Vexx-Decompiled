@@ -49,8 +49,8 @@ CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const safe_ptr*);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const TypeInfo*, const TypeInfo*);
 void LogWarning__5CGameFPCce(CGame*, const char*, ...);
 void fn_801CE08C(CCreature*, const vector3&);
-void fn_8019BC60(CPlayerObject*, CActor*);         // CVexxCinemaAI::MakeAI
-void fn_8019BCE4(CPlayerObject*, const vector3&); // CVexxCinemaAI::MakeAI
+void MakeAI__13CVexxCinemaAIFP13CPlayerObjectP6CActor(CPlayerObject*, CActor*);         // CVexxCinemaAI::MakeAI
+void MakeAI__13CVexxCinemaAIFP13CPlayerObjectRC7vector3(CPlayerObject*, const vector3&); // CVexxCinemaAI::MakeAI
 }
 
 inline CActor* CActor::LinkedActor() const { return m_link != 0 ? __opP6CActor__Ct8safe_ptr1Z6CActor(&m_link->m_actor) : 0; }
@@ -90,7 +90,7 @@ extern "C" void Apply__17CCommandLinkEventCFP6CActorP6CActorP6CActor(const CComm
             } else {
                 player = ActorCast<CPlayerObject, &lbl_802A7A0C>(target);
                 if (player) {
-                    fn_8019BC60(player, source);
+                    MakeAI__13CVexxCinemaAIFP13CPlayerObjectP6CActor(player, source);
                 }
             }
         } else {
@@ -106,7 +106,7 @@ extern "C" void Apply__17CCommandLinkEventCFP6CActorP6CActorP6CActor(const CComm
         } else {
             player = ActorCast<CPlayerObject, &lbl_802A7A0C>(target);
             if (player) {
-                fn_8019BCE4(player, position);
+                MakeAI__13CVexxCinemaAIFP13CPlayerObjectRC7vector3(player, position);
             }
         }
         break;

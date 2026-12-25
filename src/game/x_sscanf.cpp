@@ -131,7 +131,7 @@ static inline void Copy(char* to, const char* from) {
 
 // Reads values from `text`. Supports %c, %s, %d, %i, %u, %e, %f and %g without a width.
 // x_sscanf
-extern "C" int fn_801393D8(const char* text, const char* format, ...) {
+extern "C" int x_sscanf__FPCcPCce(const char* text, const char* format, ...) {
     int count = 0;
     if (!format || !text)
         return 0;

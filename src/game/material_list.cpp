@@ -108,9 +108,9 @@ struct MaterialEntries {
     char* Begin() const { return first; }
 };
 
-// 0x801277A4 (164 bytes): fn_801277A4 — delete all materials in vector at +16
+// 0x801277A4 (164 bytes): DeleteAllMaterials__13CMaterialListFv — delete all materials in vector at +16
 // if _g_pMaterialManager != 0, then clear strings and vector.
-void fn_801277A4(void* self) {
+void DeleteAllMaterials__13CMaterialListFv(void* self) {
     if (_g_pMaterialManager != 0) {
         unsigned int i;
         for (i = 0; i < (unsigned int)((MaterialEntries*)((char*)self + 16))->Count(); i++) {

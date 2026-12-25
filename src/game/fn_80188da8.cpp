@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_80188da8
 // Address: 0x80188DA8 - 0x80188EE4 (size 0x13C)
-// Symbol: fn_80188DA8 (fn_80188DA8)
+// Symbol: ClimbLeapFallSetup__13CPlayerObjectFR6CActor (ClimbLeapFallSetup__13CPlayerObjectFR6CActor)
 
 struct Vec3Words { int x, y, z; };
 extern "C" {
@@ -10,7 +10,7 @@ extern const float lbl_8027C2FC;
 void AddPhysics__6CActorFv(void* self);
 void PlayAnyModeAnimationFrom__6CActorFi(void* self, int id);
 
-void fn_80188DA8(void* self) {
+void ClimbLeapFallSetup__13CPlayerObjectFR6CActor(void* self) {
     char* p = static_cast<char*>(self);
 
     const Vec3Words* src = (const Vec3Words*)(p + 0x35A0);

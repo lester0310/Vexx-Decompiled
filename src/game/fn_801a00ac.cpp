@@ -3,10 +3,10 @@ extern const char lbl_8027DAD8[];
 extern "C" {
 int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const void*);
 int ParseProperty__Q28MiniGame16CMiniGameRefereeFR15CTextFileParser(void*, void*);
-int fn_801A00AC(void* self, void* parser);
+int ParseProperty__Q28MiniGame17CRingsGameRefereeFR15CTextFileParser(void* self, void* parser);
 }
 
-int fn_801A00AC(void* self, void* parser) {
+int ParseProperty__Q28MiniGame17CRingsGameRefereeFR15CTextFileParser(void* self, void* parser) {
     int res = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8027DAD8)) {
         res = 1;

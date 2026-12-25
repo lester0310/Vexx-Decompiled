@@ -5,9 +5,9 @@
 
 
 extern "C" {
-void fn_8011A308(void* object, int mode);
+void ResetFollowCoordinates__18CThirdPersonCameraFi(void* object, int mode);
 
 void fn_801ACB5C(void* object) {
-    fn_8011A308(object, 1);
+    ResetFollowCoordinates__18CThirdPersonCameraFi(object, 1);
 }
 }

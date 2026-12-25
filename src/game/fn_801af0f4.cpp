@@ -4,7 +4,7 @@ extern const float lbl_80281554;
 
 float x_frand__Fff(float, float);
 void* Player__6CLevelCFi(void*, int);
-void fn_801CF914(void*, void*);
+void SetTargets__10CGeneralAiFP6CActor(void*, void*);
 
 void EnterAttackMode__Q26Bosses10CMummyBallFv(char* self) {
     float value;
@@ -31,6 +31,6 @@ void EnterAttackMode__Q26Bosses10CMummyBallFv(char* self) {
 
     void* level = *(void**)(self + 0x58);
     void* player = Player__6CLevelCFi(level, 0);
-    fn_801CF914(self, player);
+    SetTargets__10CGeneralAiFP6CActor(self, player);
 }
 }

@@ -1,6 +1,6 @@
 // Vexx (GJXP51)
 extern "C" {
-void fn_8019B8A0(char* self, char* new_item) {
+void SetState__13CStateMachineFPQ213CStateMachine6CState(char* self, char* new_item) {
     char* old_item = *(char**)(self + 0x26c);
     if (old_item != 0) {
         typedef void (*VFn)(void*, void*);

@@ -1,4 +1,4 @@
-extern "C" void fn_80117414(float*, int, float, float, float);
+extern "C" void FloatBlend__FffRffi(float*, int, float, float, float);
 extern "C" void BuildAngles__15CSchizoRotationFRC10quaternion(float*, const void*);
 extern "C" const float lbl_8027A598;
 extern "C" const float lbl_8026D6B8;
@@ -26,7 +26,7 @@ extern "C" void Bank__13CPlayerObjectFfff(void* player, float magnitude, float s
     }
     float* roll = reinterpret_cast<float*>(p + 0x824);
     float* saved = reinterpret_cast<float*>(p + 0x108);
-    fn_80117414(roll, static_cast<int>(elapsed / lbl_8026D6B8),
+    FloatBlend__FffRffi(roll, static_cast<int>(elapsed / lbl_8026D6B8),
                 *roll, target, smoothing);
     *reinterpret_cast<unsigned char*>(p + 0x32) |= 2;
     if (*reinterpret_cast<int*>(p + 0xF4) != 0)

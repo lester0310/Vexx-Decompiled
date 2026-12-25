@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8017e50c
 // Address: 0x8017E50C - 0x8017E6E0 (size 0x1D4)
-// Symbol: fn_8017E50C
+// Symbol: ThrowCarriedActor__13CPlayerObjectFv
 
 struct vector3 {
     float x, y, z;
@@ -33,7 +33,7 @@ static inline void ReadAngles(vector3* out, const char* self) {
     BuildAngles__15CSchizoRotationFRC10quaternion((radian3*)out, (const quaternion*)(self + 0xF8));
 }
 
-void fn_8017E50C(char* self) {
+void ThrowCarriedActor__13CPlayerObjectFv(char* self) {
     radian3 angles;
     radian3* a = &angles;
     angles.x = lbl_8027A738;

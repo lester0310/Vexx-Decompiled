@@ -2,7 +2,7 @@ extern "C" float lbl_8026D788;
 extern "C" float lbl_8026D78C;
 extern "C" const float lbl_8026D7A0;
 
-extern "C" void fn_80117414(float* result, int steps, float current,
+extern "C" void FloatBlend__FffRffi(float* result, int steps, float current,
                             float target, float fraction)
 {
     int count = 1;

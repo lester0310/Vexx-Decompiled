@@ -9,9 +9,9 @@ extern const float lbl_8027C1C8;
 extern const float lbl_8027C1CC;
 extern float lbl_8031E3A8[];
 
-void fn_80117414(float*, int, float, float, float);
+void FloatBlend__FffRffi(float*, int, float, float, float);
 
-void fn_8018455C(char* self) {
+void ManageSinkingIntoGroundState__13CPlayerObjectFv(char* self) {
     char* obj = *(char**)(*(char**)(*(char**)(self + 0xA4) + 0xC));
     float height = *(float*)(obj + 8);
 
@@ -26,7 +26,7 @@ void fn_8018455C(char* self) {
     if (damaged) {
         if (height < lbl_8027C1C8) {
             float blended;
-            fn_80117414(&blended, 1, height, lbl_8027C1C8, lbl_8027C1CC);
+            FloatBlend__FffRffi(&blended, 1, height, lbl_8027C1C8, lbl_8027C1CC);
             *(float*)(obj + 8) = blended;
         }
     } else if (height > lbl_8031E3A8[1]) {

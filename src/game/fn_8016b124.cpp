@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - fn_8016b124
 // Address: 0x8016B124 - 0x8016B604 (size 0x4E0)
-// Symbol: fn_8016B124
+// Symbol: CalculateAirborneMovement__13CPlayerObjectFfi
 //
 // PS2 name: CPlayerObject::CalculateAirborneMovement (high)
 // Built with -mps-float. Owns .rodata 0x8027A040-0x8027A04C, so the float constants must stay literals.
@@ -66,9 +66,9 @@ vector3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion&);
 vector3 ForwardInWorld__6CActorCFv(const CActor*);
 vector3 RightwardInWorld__6CActorCFv(const CActor*);
 void AddPhysics__6CActorFv(CActor*);
-float fn_8017F8D8(const CPlayerObject*); // top speed in the air
-float fn_8016B604(const CPlayerObject*); // how far the stick is pushed
-float fn_8016A860(const CPlayerObject*); // forward control in the air
+float CurrentRateOfDeceleration__13CPlayerObjectCFv(const CPlayerObject*); // top speed in the air
+float CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(const CPlayerObject*); // how far the stick is pushed
+float AirControlSideAttenuation__13CPlayerObjectFv(const CPlayerObject*); // forward control in the air
 float fn_8016A95C(const CPlayerObject*); // sideways control in the air
 }
 
@@ -113,7 +113,7 @@ struct CPlayerObject : CActor {
 
     bool IsStickCentered() const { return m_stickX == 0.0f && m_stickY == 0.0f; }
     bool IsAutoRunning() const { return m_autoRun != 0; }
-    float TopSpeed() const { return m_topSpeed != -1.0f ? m_topSpeed : fn_8017F8D8(this); }
+    float TopSpeed() const { return m_topSpeed != -1.0f ? m_topSpeed : CurrentRateOfDeceleration__13CPlayerObjectCFv(this); }
 };
 
 // Scales the part of a vector that points along an axis.
@@ -124,7 +124,7 @@ static inline void ScaleAlong(vector3& v, const vector3& axis, float scale) {
 
 // Accelerates the player towards the stick direction while in the air. Forward and sideways control are
 // weighted separately, and the vertical speed is left alone.
-extern "C" void fn_8016B124(CPlayerObject* self, bool useStick, float dt) {
+extern "C" void CalculateAirborneMovement__13CPlayerObjectFfi(CPlayerObject* self, bool useStick, float dt) {
     float speed = 0.0f;
     self->m_2824 -= dt;
     if (self->m_frozenTime > speed) {
@@ -132,7 +132,7 @@ extern "C" void fn_8016B124(CPlayerObject* self, bool useStick, float dt) {
     }
     float topSpeed = self->TopSpeed();
     if (!self->IsStickCentered() || self->IsAutoRunning()) {
-        speed = fn_8016B604(self) * topSpeed;
+        speed = CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(self) * topSpeed;
     }
     vector3 velocity = self->Velocity();
     float acceleration = topSpeed / self->m_accelerationTime;
@@ -148,11 +148,11 @@ extern "C" void fn_8016B124(CPlayerObject* self, bool useStick, float dt) {
     vector3 delta = direction - velocity;
     if (delta.Length() > velocity.Length() / 50.0f) {
         delta.SetLength(acceleration);
-        ScaleAlong(delta, ForwardInWorld__6CActorCFv(self), fn_8016A860(self));
+        ScaleAlong(delta, ForwardInWorld__6CActorCFv(self), AirControlSideAttenuation__13CPlayerObjectFv(self));
         ScaleAlong(delta, RightwardInWorld__6CActorCFv(self), fn_8016A95C(self));
         velocity += delta;
         if (velocity.Length() > topSpeed) {
-            velocity.SetLength(fn_8017F8D8(self));
+            velocity.SetLength(CurrentRateOfDeceleration__13CPlayerObjectCFv(self));
         }
         velocity.y = self->Velocity().y;
         self->Physics().m_velocity = velocity;

@@ -5,7 +5,7 @@ extern void* lbl_802BA9B8;
 void* __nw__FUi(unsigned int);
 void __ct__9CCreatureFPCcPCcPCc(void*, void*, void*, void*);
 
-void* fn_801B0078(void* arg1, void* arg2, void* arg3) {
+void* Make__Q26Bosses6CMummyFPCcPCcPCc(void* arg1, void* arg2, void* arg3) {
     char* obj = (char*)__nw__FUi(1440);
     __ct__9CCreatureFPCcPCcPCc(obj, arg1, arg2, arg3);
 

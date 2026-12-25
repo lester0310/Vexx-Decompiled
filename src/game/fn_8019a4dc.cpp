@@ -3,7 +3,7 @@ extern "C" {
 void fn_802521B8(void*, int);
 void __builtin_delete(void*);
 
-void fn_8019A4DC(char* self, int flags) {
+void __dt__14CRecentVictimsFv(char* self, int flags) {
     fn_802521B8(self + 0x10, 2);
     fn_802521B8(self, 2);
     if (flags & 1) {

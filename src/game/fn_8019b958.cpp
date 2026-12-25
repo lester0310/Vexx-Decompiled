@@ -15,7 +15,7 @@ struct AllocData {
     char pad_alloc[8];
 };
 
-void fn_8019B958(void *object, unsigned int flags) {
+void __dt__11CBaseVexxAIFv(void *object, unsigned int flags) {
     AllocData alloc;
 
     *(void **)((char *)object + 0x260) = &lbl_802B51C0;
