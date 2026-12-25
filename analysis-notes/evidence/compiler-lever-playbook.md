@@ -2464,3 +2464,10 @@ Evidence: [font](../units/font/index.md), `fn_800B1CA0`, 62 differences to 0.
 - Mechanism: gcse (PRE, `-dG` dump: `PRE/HOIST: end of bb N, copying expression E`) puts the load at the end of every block that enters the join. It does so only when one entry comes from a block where the value is lost (after a call).
   That entry needs a block of its own. Two labels that follow each other are joined by `mark_jump_label` (jump.c) unless an instruction or `NOTE_INSN_LOOP_BEG` stands between them.
 - So retail had a loop or a statement without code at the end of the inner block (`do { } while (0)` of a debug macro, or a dead assignment). Both are inferred code: they need an approval. Not put in `Update__6CActorFf` (13 of 1599 left, 0 with it).
+
+## Two stores of the same constant: which one comes first tells the source order (`fn_8007DE70`, 2026-12-24)
+
+- Before reload, `rank_for_schedule` compares priority first and then `INSN_REG_WEIGHT`: of two ready stores with the same priority, the one that ends the life of its register is issued first. When one `li` feeds two stores,
+  that is the store that came LAST in the source. So retail `stw r9,40; ...; stw r9,36` means the member at 36 was assigned before the member at 40. The same holds for one `lfs` and two `stfs`.
+- Registers that are used twice in one block (`li r9,3` ... `lis r9,vtable`) show the order of the first pass: the first value was dead before the second was loaded. The second pass cannot change that order.
+- Dump both passes with `-dS -dR -fsched-verbose-6` (a hyphen; `=N` is refused).
