@@ -140,7 +140,7 @@ struct SoundMessage {
     int type;
     int slot;
     int kind;
-    SoundMessage(int kind_) : type(0), kind(kind_) {}
+    SoundMessage(int slot_, int kind_) : type(0), slot(slot_), kind(kind_) {}
 };
 
 struct CActorPhysics {
@@ -1300,8 +1300,7 @@ void Update__7CSoundsFP5CGameP6CLevel(CSoundsData* self, CGame*, CLevel* level) 
                     int slot = sound->slot;
                     fn_800822C8(self, sound);
                     if (slot) {
-                        SoundMessage message(2);
-                        message.slot = slot;
+                        SoundMessage message(slot, 2);
                         for (ActorIterator it(level->actors); it.valid(); ++it)
                             (*it)->HandleMessage(40, 0, &message);
                     }
@@ -1365,8 +1364,7 @@ void fn_8007F9A8(CSoundsData* self, CLevel* level) {
                     int slot = sound->slot;
                     fn_800822C8(self, sound);
                     if (slot) {
-                        SoundMessage message(1);
-                        message.slot = slot;
+                        SoundMessage message(slot, 1);
                         for (ActorIterator it(level->actors); it.valid(); ++it)
                             (*it)->HandleMessage(40, 0, &message);
                     }
@@ -1433,8 +1431,7 @@ void Update__7CSoundsFPC11CMicrophoneP6CActor(CSoundsData* self, const CMicropho
                     int slot = sound->slot;
                     fn_800822C8(self, sound);
                     if (slot) {
-                        SoundMessage message(0);
-                        message.slot = slot;
+                        SoundMessage message(slot, 0);
                         actor->HandleMessage(40, 0, &message);
                     }
                     continue;
@@ -1531,10 +1528,9 @@ void fn_8008004C(CSoundsData* self, const CActor* microphone, const CParticle* p
                 source.position.x = position.x + sound->offset.x;
                 source.position.y = position.y + sound->offset.y;
                 source.position.z = position.z + sound->offset.z;
-                const Vec3& velocity = particle->velocity;
-                source.velocity.x = velocity.x;
-                source.velocity.y = velocity.y;
-                source.velocity.z = velocity.z;
+                source.velocity.x = particle->velocity.x;
+                source.velocity.y = particle->velocity.y;
+                source.velocity.z = particle->velocity.z;
                 AAA_Set3DParameterModulatorValue(sound->audio, 0, &source.position);
                 AAA_Set3DParameterModulatorValue(sound->audio, 1, &source.velocity);
             }

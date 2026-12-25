@@ -655,7 +655,7 @@ inline Vector& AnglesOf(Enemy* self) {
     }
     return self->field264;
 }
-inline Vector PlaceOf(const Enemy* self) { return *reinterpret_cast<const Vector*>(&self->field72); }
+inline void SetByte943(Enemy* self, int value) { *(reinterpret_cast<char*>(self) + 943) = value; }
 float fn_800D5650(Enemy*, void*);
 void fn_801B81B0(Enemy*);
 void fn_801B8FD4();
@@ -1006,8 +1006,8 @@ Enemy* fn_801BE168(int type, int name, int level) {
     fn_8023F044(self->field1432, 0);
     *reinterpret_cast<int*>(reinterpret_cast<char*>(self) + 1444) = 1;
     *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802BEB50;
+    SetByte943(self, 0);
     *reinterpret_cast<int*>(reinterpret_cast<char*>(self) + 1428) = 0;
-    *(reinterpret_cast<char*>(self) + 943) = 0;
     return self;
 }
 
@@ -1207,25 +1207,27 @@ void fn_801BE9D4(Enemy* self) {
     }
 }
 
-void fn_801BEA80(Enemy* self, float seconds) {
+// The body of fn_801BEA80 is an inline function in the original: its constants are loaded after the stores before them. INFERRED name.
+inline void SinkAway(Enemy* self, float seconds) {
     if (self->field108) {
         SetRendered__6CActorFi(self, 0);
         self->field548 |= 40;
         if (!self->field1548) {
             self->field1548 = 1;
-            Vector position = PlaceOf(self);
+            Vector position = PositionOf(self);
             position.y -= 3.0f;
             SetPosition__6CActorFRC7vector3(self, position);
         }
         self->field1488 -= seconds;
         if (self->field1488 < 0.0f) {
-            Vector position = PlaceOf(self);
+            Vector position = PositionOf(self);
             position.y += 3.0f;
             SetPosition__6CActorFRC7vector3(self, position);
             self->Slot76(25);
         }
     }
 }
+void fn_801BEA80(Enemy* self, float seconds) { SinkAway(self, seconds); }
 
 void fn_801BEB98(Enemy* self) {
     Vector position = self->field1588;

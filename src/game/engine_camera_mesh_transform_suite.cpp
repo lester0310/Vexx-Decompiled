@@ -1939,13 +1939,12 @@ short fn_80245BF4(BitReader* self, int bits) {
         value = 0;
         break;
     }
-    int mask = ~(-1 << bits);
-    int shifted = value >> self->bit;
+    int result = value >> self->bit & ~(-1 << bits);
     int end = bits + self->bit;
     self->data += end >> 3;
-    self->bit = end & 7;
     self->left -= bits;
-    return shifted & mask;
+    self->bit = end & 7;
+    return result;
 }
 }
 
