@@ -24,3 +24,5 @@ Compiled with `-mps-float` (`StrToFloat`: frame 32 bytes larger for 4 saved regi
   - `ReadTokenElement`: one `c` and one `i` for the whole function; `IsDelimiter` tests element 0 first.
   - `StrToFloat`: `fraction / divisor` written in both returns, not in a variable.
   - `LoadTextFile`: opening through an inline wrapper moves the store of `external`.
+- 2026-12-24 (match/leftovers): `fn_800B0C98` still 6 of 181, 25 more forms (`for (;;)` with `break`, `if` + `do`, flag for `;`, inline tests for `;` or for the others, `switch`, `continue`, nested loops). None gives the test of `;` before the
+  jump into the loop test. `mcrf cr6,cr0` in both places means that the result of `c == ';'` is one value that is set before the loop and at its end and read at the loop head. A flag of type `int` or `bool` makes `xori/subfic/adde` instead.

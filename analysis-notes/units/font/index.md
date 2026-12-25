@@ -25,3 +25,7 @@ Compiled with `-mps-float`. Types stand before `#pragma implementation`, or thei
   - `PrintString` with parameters: `all.flags |= noView ? parameters.flags & kView : 0`; the form with `if` places the store too early.
   - `PrintString` in a view needs a constructor that takes the color by value, the other two one that takes a reference. That there were two constructors is a guess.
   - Tried for the `fmr` without effect: a second variable for the sum, comma forms, casts to `float`; an inline helper, `double` and separate `if`s are worse (37 to 98).
+- 2026-12-24 (match/leftovers): `fn_800B1CA0` still 293/294 (3 differ). New best idea: the source is most likely `if (x > right || x + width < left || ...) hidden = 1; float nextX = x + width;`. The compiler shares the sum
+  itself, which gives retail's `fmr f12,f13` and `fcmpu f13` and 294 instructions, but then 62 others differ for ONE reason: the second loop pass counts 131 instructions in the letter loop and moves two addresses
+  out (`uv`/`colors` + constant); retail moved three, which needs 130 or fewer (see `-dL`, "Loop from"). So this form needs one RTL instruction less in the loop body. `from[i]` in place of `*from` gives 130 but another
+  loop (63). About 300 pairs of small changes tried (order of statements, `hidden` as bool or inverted, references to the tables, loop forms, `quads++` first).
