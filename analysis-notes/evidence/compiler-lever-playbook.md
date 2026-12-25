@@ -2185,6 +2185,19 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | A vector result is copied with direct frame addresses | A setter with `const Vector3&`: `hit->SetPoint(start + direction * time)` | `world_effects_front` |
 | `fmr` or `mr` in the prologue in another order | The place of the float parameters in the signature | `world_effects_front` |
 | `verify_unit.py` reports one compiled symbol too many (`__Q2...0_3...`) | A struct inside a function has members with constructors. Move it to file scope | `fn_801F8138` |
+
+### Levers of 2026-12-24 (paths, mesh containers)
+
+| Symptom | Cause | Lever |
+|---|---|---|
+| Two saved registers are swapped in the whole function | `global.c` priorities (`log2(refs) * refs / live length`) are nearly equal | Read both from the `-dl` dump. One more instruction before allocation turns the order: a separate variable for a changed parameter (`fn_80242AE8`), or `return self` (`fn_80243278`) |
+| `ble` on the count before a loop, ours compares `i` with the count | A `for` loop with a zero that another variable holds too | `int i = 0; if (count > 0) do { } while (++i < count);` (`CPath::GetPosition`) |
+| A struct returned by value is copied through the stack; ours forwards the values | The copy sits in a nested inline function | Write the statement in the function itself (`CPath::GetPosition`) |
+| Fields of a returned struct are read through a pointer (`4(r29)`), stores are direct (`12(r1)`) | A reference is bound to the returned value | `const vector3& start = path->NodePosition(0);` (`fn_800785A0`) |
+| Copies `mr rX,r3` differ and `li r0,1; cmpwi r0,0` follows an inline call | The inline function returns a variable that is set at its top | `int result = 1; ... return result;` (`fn_8007A248`) |
+| A local array or class has `addi r3,r1,8` again before each use | Its constructor and destructor are separate functions | Declare them without a body and rename them in `sym_fixups.json` (`fn_80078B3C`) |
+| The compiler writes no object and no message | A declared C function has the mangled name of an inline member (`__opP6CActor__Ct8safe_ptr1Z6CActor`) | Use another name with an `__asm__` label |
+
 | An address or counter gets another saved register, and the block that uses it is shared by several failed tests | Each test had its own copy of the statement (`if (a) ++skipped; else if (b) ++skipped; else ...`); the compiler merges the copies, but counts every use for the priority | `fn_8004CE00` 270/270 |
 | `cmpw r9,r6`-like order of a compare in an inlined loop over parts, two registers with the same address | Call the getter each time (`file->Parts().Size()`, `file->Parts()[i]`) instead of a local reference | `fn_8004DC2C` 372/372 |
 | `found = 1` is scheduled into the struct copy before a call | Put the assignment after the call; the scheduler moves it before the `bl` | `fn_8004CE00`, `FindClosestSolidCollision` |

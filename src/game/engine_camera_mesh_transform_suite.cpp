@@ -451,6 +451,102 @@ public:
     }
 };
 
+// An actor as the list deletes it: only the place of the virtual destructor matters.
+struct DeletableActor {
+    char unknown0[0x260];
+    virtual void Slot1();
+    virtual void Slot2();
+    virtual void Slot3();
+    virtual void Slot4();
+    virtual void Slot5();
+    virtual void Slot6();
+    virtual void Slot7();
+    virtual void Slot8();
+    virtual void Slot9();
+    virtual void Slot10();
+    virtual void Slot11();
+    virtual void Slot12();
+    virtual void Slot13();
+    virtual void Slot14();
+    virtual void Slot15();
+    virtual void Slot16();
+    virtual void Slot17();
+    virtual void Slot18();
+    virtual void Slot19();
+    virtual void Slot20();
+    virtual void Slot21();
+    virtual void Slot22();
+    virtual void Slot23();
+    virtual void Slot24();
+    virtual void Slot25();
+    virtual void Slot26();
+    virtual void Slot27();
+    virtual void Slot28();
+    virtual void Slot29();
+    virtual void Slot30();
+    virtual void Slot31();
+    virtual void Slot32();
+    virtual void Slot33();
+    virtual void Slot34();
+    virtual void Slot35();
+    virtual void Slot36();
+    virtual void Slot37();
+    virtual void Slot38();
+    virtual void Slot39();
+    virtual void Slot40();
+    virtual void Slot41();
+    virtual void Slot42();
+    virtual void Slot43();
+    virtual void Slot44();
+    virtual void Slot45();
+    virtual void Slot46();
+    virtual void Slot47();
+    virtual void Slot48();
+    virtual void Slot49();
+    virtual void Slot50();
+    virtual void Slot51();
+    virtual void Slot52();
+    virtual void Slot53();
+    virtual void Slot54();
+    virtual void Slot55();
+    virtual void Slot56();
+    virtual void Slot57();
+    virtual void Slot58();
+    virtual void Slot59();
+    virtual void Slot60();
+    virtual void Slot61();
+    virtual void Slot62();
+    virtual void Slot63();
+    virtual void Slot64();
+    virtual void Slot65();
+    virtual void Slot66();
+    virtual void Slot67();
+    virtual void Slot68();
+    virtual void Slot69();
+    virtual void Slot70();
+    virtual void Slot71();
+    virtual void Slot72();
+    virtual void Slot73();
+    virtual void Slot74();
+    virtual void Slot75();
+    virtual void Slot76();
+    virtual void Slot77();
+    virtual void Slot78();
+    virtual void Slot79();
+    virtual void Slot80();
+    virtual void Slot81();
+    virtual void Slot82();
+    virtual void Slot83();
+    virtual void Slot84();
+    virtual void Slot85();
+    virtual void Slot86();
+    virtual void Slot87();
+    virtual void Slot88();
+    virtual void Slot89();
+    virtual void Slot90();
+    virtual ~DeletableActor();
+};
+
 template <class T, class Links> class CInlineList {
     static inline T*& Next(T* item) { return static_cast<Links*>(item)->next; }
     static inline T*& Prev(T* item) { return static_cast<Links*>(item)->prev; }
@@ -487,13 +583,8 @@ public:
         } else {
             Prev(next) = prev;
         }
-        if (destroy && item) {
-            typedef void (*VFunc)(void*, int);
-            char* vtable = *(char**)((char*)item + 0x260);
-            short off = *(short*)(vtable + 0x2D8);
-            VFunc fn = *(VFunc*)(vtable + 0x2DC);
-            fn((char*)item + off, 3);
-        }
+        if (destroy)
+            delete reinterpret_cast<DeletableActor*>(item);
         --count;
         return iterator(next, this);
     }
@@ -848,8 +939,8 @@ struct ActorLink {
     ActorLink(const ActorLink& other) : next(0), previous(0), target(other.target) { Join(); }
     ~ActorLink() {
         if (target) {
-            ActorLink* before = previous;
             ActorLink* after = next;
+            ActorLink* before = previous;
             after->previous = before;
             before->next = after;
         }
@@ -865,6 +956,18 @@ struct ActorTimeItem {
     ActorTime info;
     ActorTimeItem(const ActorLink& link, const ActorTime& value) : actor(link), info(value) {}
 };
+inline void AppendTime(x_std::inline_list<ActorTimeItem>* self, const ActorTimeItem& value) {
+    x_std::inline_list<ActorTimeItem>::node* node = x_std::inline_list<ActorTimeItem>::newNode();
+    new (reinterpret_cast<x_std_PlacementNewDummy*>(&node->value)) ActorTimeItem(value);
+    x_std::inline_list<ActorTimeItem>::link* entry = &node->links;
+    x_std::inline_list<ActorTimeItem>::link* end = &self->root;
+    x_std::inline_list<ActorTimeItem>::link* last = end->previous;
+    last->next = entry;
+    entry->previous = last;
+    end->previous = entry;
+    entry->next = end;
+    ++self->count;
+}
 struct ModeHandle {
     unsigned int index;
     void* data;
@@ -1201,14 +1304,61 @@ void fn_80242934(Vector4* self) { self->clear(); }
 extern "C" {
 // 0x80242AE8 (376 bytes): fn_80242AE8
 void fn_80242AE8(Items48* self, unsigned int count) {
-    self->reserve(count);
+    // As `reserve` of x_vector.hpp, with the new size in its own variable: that decides the order of the saved registers.
+    Item48* oldFirst = self->first;
+    unsigned int space = self->capacity - oldFirst;
+    if (space >= count)
+        return;
+    Item48* oldLast = self->last;
+    unsigned int newSpace = count;
+    if (newSpace < 128 / sizeof(Item48))
+        newSpace = 128 / sizeof(Item48);
+    newSpace = x_std::larger(newSpace, space + space);
+    Item48* newFirst = Items48::allocateItems(newSpace);
+    Item48* newLast = newFirst + (oldLast - oldFirst);
+    self->capacity = newFirst + newSpace;
+    self->first = newFirst;
+    self->last = newLast;
+    for (Item48 *to = newFirst, *from = oldFirst; to < newLast; ++to, ++from)
+        Items48::construct(to, *from);
+    for (Item48* item = oldFirst; item < oldLast; ++item)
+        item->~Item48();
+    Deallocate(oldFirst);
 }
 }
 
 extern "C" {
 // 0x80242C60 (1560 bytes): fn_80242C60
 void fn_80242C60(Items48* self, unsigned int index, unsigned int count, const Item48* values) {
-    self->insertRange(index, count, values);
+    // As `insertRange` of x_vector.hpp, but it copies through plain pointers.
+    Item48* oldLast = self->last;
+    Item48* oldFirst = self->first;
+    unsigned int length = static_cast<unsigned int>(oldLast - oldFirst);
+    if (count != 0) {
+        unsigned int space = static_cast<unsigned int>(self->capacity - oldFirst);
+        unsigned int newLength = length + count;
+        unsigned int tail = length - index;
+        if (space < newLength) {
+            self->allocateNew(newLength);
+            Items48::constructCopies(oldFirst, index, self->first);
+            Items48::constructCopies(values, count, self->first + index);
+            Items48::constructCopies(oldFirst + index, tail, self->first + (index + count));
+            for (Item48* item = oldFirst; item < oldLast; ++item)
+                item->~Item48();
+            Deallocate(oldFirst);
+        } else if (count >= tail) {
+            unsigned int extra = count - tail;
+            Items48::constructCopiesBackward(self->last - 1, tail, self->first + newLength - 1);
+            Items48::constructCopies(values + tail, extra, self->first + (index + tail));
+            Items48::copyItems(self->first + index, values, tail);
+        } else {
+            unsigned int rest = length - index - count;
+            Items48::constructCopiesBackward(self->last - 1, count, self->first + newLength - 1);
+            Items48::copyItemsBackward(self->last + (-1 - count), rest, self->last - 1);
+            Items48::copyItems(self->first + index, values, count);
+        }
+        self->last = self->first + newLength;
+    }
 }
 }
 
@@ -1216,10 +1366,10 @@ extern "C" {
 // 0x80243278 (228 bytes): fn_80243278
 void fn_80242AA4(Items48* self);
 ItemGroup* fn_80243278(ItemGroup* self, const ItemGroup* other) {
+    *reinterpret_cast<int*>(&self->items) = *reinterpret_cast<const int*>(&other->items);  // the allocator, as one word
     self->items.first = 0;
     self->items.last = 0;
     self->items.capacity = 0;
-    *reinterpret_cast<int*>(&self->items) = *reinterpret_cast<const int*>(&other->items);  // the allocator, as one word
     fn_80242AE8(&self->items, other->items.size());
     const Item48* first = other->items.first;
     const Item48* last = other->items.last;
@@ -1338,7 +1488,7 @@ extern "C" {
 ActorTime* fn_80243AEC(x_std::inline_list<ActorTimeItem>* self, ActorLink* actor) {
     ActorTime* info = 0;
     if (actor) {
-        self->push_back(ActorTimeItem(ActorLink(actor), ActorTime()));
+        AppendTime(self, ActorTimeItem(ActorLink(actor), ActorTime()));
         info = &self->back().info;
     }
     return info;
@@ -1545,8 +1695,8 @@ void fn_80244F5C(LinkNode* self, LinkNode* arg) {
 
 extern "C" {
 // 0x80244F94 (12 bytes): fn_80244F94
-void fn_80244F94(void** self, void* arg) {
-    *self = (char*)arg + 8;
+void fn_80244F94(ListNode** self, NodeList* list) {
+    *self = &list->root;
 }
 }
 
@@ -1616,8 +1766,8 @@ Item4* fn_80245294(Vector4* self, Item4* position) {
 
 extern "C" {
 // 0x802454E8 (12 bytes): fn_802454E8
-void* fn_802454E8(void* self) {
-    return *(void**)((char*)*(void**)((char*)self + 4) + 4);
+int fn_802454E8(const Vector8* self) {
+    return self->first->b;
 }
 }
 
@@ -1777,12 +1927,13 @@ short fn_80245BF4(BitReader* self, int bits) {
         value = 0;
         break;
     }
-    value >>= self->bit;
+    int mask = ~(-1 << bits);
+    int shifted = value >> self->bit;
     int end = bits + self->bit;
     self->data += end >> 3;
     self->bit = end & 7;
     self->left -= bits;
-    return value & ~(-1 << bits);
+    return shifted & mask;
 }
 }
 
