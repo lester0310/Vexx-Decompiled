@@ -2323,7 +2323,15 @@ Symptom: `lis` is early, but `lfs` of `1.0f` and its `fdivs` come after earlier 
 not at the call. The scheduler then makes the constant load wait for the stores. If only the order of equal stores to two stack temporaries differs, the temporaries have swapped slots: the outer copy
 (`Copy(a - b)`) gets its slot before the inner result.
 
+The same lever for a constructor (`fn_80044A4C`, `save_files_front`): retail loads the constants of some fields directly before their stores and reuses f0/f13, others all at the top. The fields with late loads
+are set in an inline function (`Clear`, `Reset`), the others in the constructor itself. Move the border one statement at a time, and write `a = x; b = x;` in place of `a = b = x` for the last swap.
+
 ## A second copy of a pointer is missing (`link_event`, 2026-12-24)
 
 Symptom: two instructions fewer than retail, all saved registers shifted by one, and near a `do { } while (actor != start)` loop retail keeps `start` and `actor` apart and tests a condition register that it saved
 in a general register. Lever: declare the value that never changes `const` (`CActor* const start = ...`, or `const CActor* end = start`). 88 of 389 different became 0.
+A `const int` works too: `const int base` keeps `base + offset` as two separate additions (`fn_80045C68`, `save_files_front`).
+
+## `li rN,0` for the last argument comes before `addi r3,r1,X` (`level_tail`, 2026-12-24)
+
+Lever: the constructor call stands in an inline function whose result sets the flag (`damaged = Hurt(...)`, returning 1), not `damaged = 1;` before it. 2 of 74 different became 0.

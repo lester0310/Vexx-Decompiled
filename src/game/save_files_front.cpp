@@ -50,6 +50,8 @@ public:
     int values[8];                  // 76
     CGameSettings();
     virtual ~CGameSettings();       // 108: table of virtual functions
+private:
+    void ResetFirstPart();
 };
 
 class CHostInfo {
@@ -304,7 +306,8 @@ inline int Resolve(const char* name, const char** path, int* length, int* offset
     return inTree;
 }
 
-CGameSettings::CGameSettings() {
+// INFERRED: the name and the split. Retail loads these constants late, as in an inline function.
+inline void CGameSettings::ResetFirstPart() {
     unknown0 = 1.0f;
     unknown4 = 15;
     unknown8 = 0;
@@ -313,11 +316,17 @@ CGameSettings::CGameSettings() {
     unknown20 = 0;
     unknown24 = 0;
     unknown28 = 0;
-    unknown32 = unknown36 = unknown40 = 1e28f;
+    unknown32 = 1e28f;
+    unknown36 = 1e28f;
+    unknown40 = 1e28f;
     unknown44.low = 15.0f;
     unknown44.high = 25.0f;
     unknown52.low = 20.0f;
     unknown52.high = 25.0f;
+}
+
+CGameSettings::CGameSettings() {
+    ResetFirstPart();
     unknown60 = 0;
     unknown64 = 40.0f;
     unknown68 = 8.94f;
