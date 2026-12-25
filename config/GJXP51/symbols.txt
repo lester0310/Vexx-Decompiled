@@ -21601,6 +21601,7 @@ lbl_80287554 = .rodata:0x80287554; // type:object size:0x4 align:4 data:float
 lbl_80287558 = .rodata:0x80287558; // type:object size:0x4 align:4 data:float
 lbl_8028755C = .rodata:0x8028755C; // type:object size:0x4 align:4 data:float
 lbl_80287560 = .rodata:0x80287560; // type:object size:0x4 align:4 data:float
+lbl_80287564 = .rodata:0x80287564; // type:object size:0x27 data:string
 lbl_8028758C = .rodata:0x8028758C; // type:object size:0x4 align:4 data:float
 lbl_80287590 = .rodata:0x80287590; // type:object size:0x4 align:4 data:float
 lbl_80287594 = .rodata:0x80287594; // type:object size:0x4 align:4 data:float
