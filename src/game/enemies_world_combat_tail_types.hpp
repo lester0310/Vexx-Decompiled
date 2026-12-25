@@ -1,5 +1,6 @@
 #ifndef GAME_ENEMIES_WORLD_COMBAT_TAIL_TYPES_HPP
 #define GAME_ENEMIES_WORLD_COMBAT_TAIL_TYPES_HPP
+#pragma interface
 // Types of enemies_world_combat_tail.cpp: the GameCube side of materials, shadows, dynamic meshes, fog and movies.
 // Class and method names come from the PS2 build where it has the class ("PS2" stayed in the names of the GameCube
 // classes). INFERRED: a name such as unknown12 only tells the byte offset.
