@@ -6,7 +6,7 @@ regenerates the dashboard, passing the same game-code figures it renders, so
 the README and the dashboard always report the same numbers.
 
 Two parts of README.md are rewritten:
-  - the `![Units]`, `![Functions]`, `![Code]` and `![DOL]` badge lines;
+  - the `![Names]`, `![Units]`, `![Functions]`, `![Code]` and `![DOL]` badge lines;
   - everything between the `<!-- progress:start ... -->` and
     `<!-- progress:end -->` markers in the Progress section.
 Anything else in the README is left untouched. If a badge or the markers are
@@ -42,11 +42,13 @@ def badge(alt, label, message, color):
 def render_badges(stats):
     s = stats
     return {
+        "Names": badge("Names", "Functions with a name", "{} / {} ({:.1f}%)".format(
+            s["fn_named"], s["fn_nameable"], pct(s["fn_named"], s["fn_nameable"])), AMBER),
         "Units": badge("Units", "Game units", "{} / {} ({:.1f}%)".format(
             s["units_matched"], s["units_total"], pct(s["units_matched"], s["units_total"])), GREEN),
         "Functions": badge("Functions", "Game functions", "{} / {} ({:.1f}%)".format(
             s["fn_matched"], s["fn_total"], pct(s["fn_matched"], s["fn_total"])), LIGHT_GREEN),
-        "Code": badge("Code", "Game code", "{:.1f}%".format(pct(s["code_matched"], s["code_total"])), AMBER),
+        "Code": badge("Code", "Game code", "{:.1f}%".format(pct(s["code_matched"], s["code_total"])), LIGHT_GREEN),
         "DOL": badge("DOL", "main.dol", "SHA-1 OK" if s["dol_ok"] else "SHA-1 FAIL",
                      GREEN if s["dol_ok"] else RED),
     }
@@ -72,6 +74,9 @@ def render_block(stats):
         lines.append("| {} | {:,} | {:,} | {:.1f}% |".format(label, part, whole, pct(part, whole)))
     lines.append("| `main.dol` SHA-1 | — | — | {} |".format("OK" if s["dol_ok"] else "**FAIL**"))
     lines += [
+        "",
+        "Naming phase: {:,} of {:,} functions of the whole DOL have a name instead of an address ({:.1f}%).".format(
+            s["fn_named"], s["fn_nameable"], pct(s["fn_named"], s["fn_nameable"])),
         "",
         "These cover the game code only. Counting the whole DOL, including the SDK and runtime",
         "libraries, the report has {:,} units, {:,} functions and {:,} code bytes.".format(

@@ -10,12 +10,14 @@ STATS = {
     "units_matched": 1870, "units_total": 1957,
     "fn_matched": 3700, "fn_total": 10260,
     "code_matched": 600000, "code_total": 2366308,
+    "fn_named": 2608, "fn_nameable": 10715,
     "dol_ok": True, "report_date": "2026-12-22",
     "dol_units": 2115, "dol_functions": 10715, "dol_code": 2440192,
 }
 
 SAMPLE = """intro
 ![Status](https://img.shields.io/badge/Status-WIP-orange?style=flat-square)
+![Names](https://img.shields.io/badge/old-0-d29922?style=flat-square)
 ![Units](https://img.shields.io/badge/old-1-2ea44f?style=flat-square)
 ![Functions](https://img.shields.io/badge/old-2-3fb950?style=flat-square)
 ![Code](https://img.shields.io/badge/old-3-d29922?style=flat-square)
@@ -36,10 +38,12 @@ class ReadmeProgressTests(unittest.TestCase):
         out = update_readme(SAMPLE, STATS)
         self.assertIn("badge/Game%20units-1870%20%2F%201957%20(95.6%25)-2ea44f", out)
         self.assertIn("badge/Game%20functions-3700%20%2F%2010260%20(36.1%25)-3fb950", out)
-        self.assertIn("badge/Game%20code-25.4%25-d29922", out)
+        self.assertIn("badge/Game%20code-25.4%25-3fb950", out)
         self.assertIn("badge/main.dol-SHA--1%20OK-2ea44f", out)
         self.assertIn("| Units configured `Matching` | 1,870 | 1,957 | 95.6% |", out)
         self.assertIn("`build/GJXP51/report.json` (2026-12-22):", out)
+        self.assertIn("badge/Functions%20with%20a%20name-2608%20%2F%2010715%20(24.3%25)-d29922", out)
+        self.assertIn("2,608 of 10,715 functions of the whole DOL have a name", out)
         self.assertNotIn("stale table", out)
         self.assertIn("![Status](https://img.shields.io/badge/Status-WIP-orange?style=flat-square)", out)
         self.assertTrue(out.endswith("Hand-written text after the block.\n"))
