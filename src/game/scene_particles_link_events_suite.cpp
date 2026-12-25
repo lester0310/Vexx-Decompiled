@@ -1,6 +1,38 @@
 // Vexx (GJXP51): scene_particles_link_events_suite
-// Range: 0x80063790 - 0x8006AFA8 (30744 bytes, 44 functions). An empty body is a stub: that function is not written yet.
+// Range: 0x80063790 - 0x8006AFA8 (30744 bytes, 44 functions).
+// Owns .rodata 0x8025DFB8-0x80260620. The property tables and strings that no function here uses belong to inline functions of the same
+// original file, which are in link_events_tail.cpp and link_events_part2.cpp. The order of the retail file must stay.
 #include "game/particles_tail_types.hpp"
+
+extern "C" {
+extern const char lbl_8025D5F4[];
+extern const char lbl_8025D5F8[];
+extern const char lbl_8025D87C[];
+extern const char lbl_8025DA9C[];
+extern const char lbl_8025DB24[];
+extern const char lbl_8025DC2C[];
+extern const char lbl_8025DDE8[];
+extern const char lbl_8025DDEC[];
+extern const char lbl_8025DE5C[];
+extern const char lbl_8025DE64[];
+extern const char lbl_8025DE68[];
+extern const float lbl_80260748;
+}
+
+class CProperty {
+public:
+    const char* name;
+    int kind;
+    int offset;
+    const float* scale;
+};
+
+// The constants of the original file start before this unit and end after it, and those outside are read through their labels.
+extern "C" {
+extern const char lbl_8025D4E4[];   // "Special level name %s was specified but there was no fingered level."
+extern const char lbl_8025D550[];   // "F"
+extern const char lbl_8026073C[];   // "<finger>"
+}
 
 // --- types ---
 class CShadowManager;
@@ -292,13 +324,13 @@ DEFINE_TYPE_TEST(IsThirdPersonCamera, lbl_802A6460)
 DEFINE_TYPE_TEST(IsPortal, lbl_802A6310)
 DEFINE_TYPE_TEST(IsWidget, lbl_802A633C)
 
-// Replaces the name "<finger>" by the level that was chosen before.
+// Replaces the name lbl_8026073C by the level that was chosen before.
 inline const char* LevelName(const char* text) {
     const char* name = text;
-    if (x_stricmp__FPCcT0(name, "<finger>") == 0) {
+    if (x_stricmp__FPCcT0(name, lbl_8026073C) == 0) {
         name = CShadowManager_IsCollectingShadows(_g_Game);
         if (!*name)
-            LogWarning__5CGameFPCce(_g_Game, "Special level name %s was specified but there was no fingered level.", "<finger>");
+            LogWarning__5CGameFPCce(_g_Game, lbl_8025D4E4, lbl_8026073C);
     }
     return name;
 }
@@ -375,6 +407,14 @@ void CLinkEventToAttach_Apply(const CAttachLinkEvent* self, CActor*, CActor* sou
 }
 
 extern "C" {
+extern "C" {
+extern const CProperty lbl_8025E03C[3] = {
+    {"RV", 13, 88, 0},
+    {lbl_8025DE64, 4, 92, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x80063A08 (552 bytes): fn_80063A08
 struct CChannelChange {
     int kind;                       // 0x00: 0 set, 1 add, 2 multiply
@@ -454,6 +494,27 @@ void fn_80063A08(const CChannelLinkEvent* self, CActor*, CActor*, CActor* target
 }
 
 extern "C" {
+extern "C" {
+extern const CProperty lbl_8025E0E0[16] = {
+    {"PKind", 14, 44, 0},
+    {"OffsetX", 13, 48, 0},
+    {"OffsetY", 13, 52, 0},
+    {"OffsetZ", 13, 56, 0},
+    {"RKind", 14, 60, 0},
+    {"RotP", 13, 64, &lbl_80260748},
+    {"RotY", 13, 68, &lbl_80260748},
+    {"RotR", 13, 72, &lbl_80260748},
+    {"Actor", 15, 96, 0},
+    {lbl_8025DB24, 15, 92, 0},
+    {"VKind", 14, 76, 0},
+    {"VX", 13, 80, 0},
+    {"VY", 13, 84, 0},
+    {"VZ", 13, 88, 0},
+    {lbl_8025D550, 4, 100, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x80063C30 (304 bytes): fn_80063C30
 struct CSpawnLinkEvent : CLinkEvent {
     int offsetKind;                 // 0x2C: 0 add, 1 add in the space of the source, 2 absolute
@@ -689,6 +750,29 @@ void fn_800644D0(const CSpawnLinkEvent* self, CParticle* particle) {
 }
 
 extern "C" {
+extern "C" {
+extern const CProperty lbl_8025E2CC[18] = {
+    {"FollowActor", 8, 44, 0},
+    {"UseOffset", 8, 48, 0},
+    {"OffsetX", 13, 68, 0},
+    {"OffsetY", 13, 72, 0},
+    {"OffsetZ", 13, 76, 0},
+    {"OffsetPitch", 13, 80, &lbl_80260748},
+    {"OffsetYaw", 13, 84, &lbl_80260748},
+    {"OffsetRoll", 13, 88, &lbl_80260748},
+    {"MimmicSource", 8, 60, 0},
+    {"AddSourceVelocity", 8, 64, 0},
+    {lbl_8025DB24, 15, 92, 0},
+    {"OffsetRelative", 8, 56, 0},
+    {"HPName", 15, 100, 0},
+    {"KillAfter", 8, 104, 0},
+    {lbl_8025D550, 4, 108, 0},
+    {"NN", 15, 96, 0},
+    {"AR", 14, 112, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x80064774 (172 bytes): fn_80064774
 struct CParticleSpawnLinkEvent : CLinkEvent {
     int unknown2C;                  // 0x2C
@@ -938,6 +1022,38 @@ void fn_80064AF4(const CParticleSpawnLinkEvent* self, CParticle* particle) {
 }
 
 extern "C" {
+extern "C" {
+extern const CProperty lbl_8025E408[3] = {
+    {"NormM", 13, 44, 0},
+    {"TangM", 13, 48, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025E498[11] = {
+    {lbl_8025DC2C, 13, 44, 0},
+    {"InTime", 13, 48, 0},
+    {"OutTime", 13, 52, 0},
+    {"ShakeType", 1, 56, 0},
+    {"ShakeDirections", 1, 60, 0},
+    {"Magnitude", 13, 64, 0},
+    {"Radius", 13, 68, 0},
+    {"EdgeMagnitude", 13, 72, 0},
+    {"Affect", 1, 76, 0},
+    {"Freq", 13, 80, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025E548[] = "Screen shake";
+extern const char lbl_8025E558[] = "Screen shake (particle)";
+extern const CProperty lbl_8025E588[6] = {
+    {lbl_8025DC2C, 13, 44, 0},
+    {"Ints", 13, 48, 0},
+    {"Rad", 13, 52, 0},
+    {"EMlt", 13, 56, 0},
+    {"Who", 1, 60, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025E5E8[] = "Rumble";
+}
+
 // 0x80065668 (256 bytes): fn_80065668
 struct CShakeLinkEvent : CLinkEvent {
     float magnitude;                // 0x2C
@@ -953,7 +1069,7 @@ void fn_800D0B50(CActor*, float seconds, float magnitude);
 
 // The rumble event for a particle
 void fn_80065668(const CShakeLinkEvent* self, CParticle* particle) {
-    NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Rumble");
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, &lbl_8025E5E8[0]);
     if (!particle)
         return;
     switch (self->who) {
@@ -977,6 +1093,13 @@ void fn_80065668(const CShakeLinkEvent* self, CParticle* particle) {
 }
 
 extern "C" {
+extern "C" {
+extern const CProperty lbl_8025E5F8[2] = {
+    {"Actn", 1, 44, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x80065768 (292 bytes): CLinkEventToActivateRumbles::Apply
 struct CRumbleLinkEvent : CLinkEvent {
     int action;                     // 0x2C
@@ -1020,6 +1143,19 @@ void CLinkEventToActivateRumbles_Apply(const CRumbleLinkEvent* self, CActor*, CA
 }
 
 extern "C" {
+extern "C" {
+extern const CProperty lbl_8025E694[8] = {
+    {"Damage", 13, 44, 0},
+    {"Types", 1, 48, 0},
+    {"Radius", 13, 52, 0},
+    {"EdgeDamage", 13, 56, 0},
+    {"Who", 1, 60, 0},
+    {"Kind", 4, 64, 0},
+    {lbl_8025D87C, 15, 68, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x8006588C (960 bytes): fn_8006588C
 struct CDamageLinkEvent : CLinkEvent {
     float damage;                   // 0x2C
@@ -1172,6 +1308,37 @@ void fn_80065C4C(const CDamageLinkEvent* self, CParticle* particle) {
 }
 
 extern "C" {
+extern "C" {
+extern const CProperty lbl_8025E790[10] = {
+    {lbl_8025DC2C, 13, 44, 0},
+    {"Red", 13, 56, 0},
+    {"Green", 13, 60, 0},
+    {"Blue", 13, 64, 0},
+    {"Alpha", 13, 68, 0},
+    {"FadeInTime", 13, 48, 0},
+    {"FadeOutTime", 13, 52, 0},
+    {"Radius", 13, 72, 0},
+    {"Affect", 1, 76, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025E830[] = "Screen flash";
+extern const char lbl_8025E840[] = "Screen flash (particle)";
+extern const CProperty lbl_8025E898[12] = {
+    {"FrcX", 13, 44, 0},
+    {"FrcY", 13, 48, 0},
+    {"FrcZ", 13, 52, 0},
+    {"Types", 1, 56, 0},
+    {"Rad", 13, 60, 0},
+    {"Cntr", 13, 68, 0},
+    {"Edge", 13, 72, 0},
+    {"Kind", 1, 64, 0},
+    {"VDir", 1, 76, 0},
+    {"NudK", 4, 80, 0},
+    {"NudP", 13, 84, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x80065FE8 (1448 bytes): fn_80065FE8
 struct CForceLinkEvent : CLinkEvent {
     float forward;                  // 0x2C: along the line from the center
@@ -1269,6 +1436,33 @@ void fn_80065FE8(const CForceLinkEvent* self, CActor* source, const CLevel* leve
 }
 
 extern "C" {
+extern "C" {
+extern const char lbl_8025E968[] = "Force";
+extern const char lbl_8025E970[] = "Force (particle)";
+extern const CProperty lbl_8025E98C[3] = {
+    {lbl_8025DB24, 15, 48, 0},
+    {"State", 1, 44, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025E9BC[] = "Hotpoint %s = %s";
+extern const char lbl_8025E9D0[] = "on";
+extern const char lbl_8025E9D4[] = "off";
+extern const char lbl_8025E9D8[] = "Hotpoint %s turned %s";
+extern const char lbl_8025E9F0[] = "ON";
+extern const char lbl_8025E9F4[] = "OFF";
+extern const CProperty lbl_8025E9F8[1] = {
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025EA08[] = "Texture";
+extern const char lbl_8025EA10[] = "Texture change is not supported";
+extern const CProperty lbl_8025EA38[4] = {
+    {"Val", 1, 56, 0},
+    {"Fnc", 1, 44, 0},
+    {lbl_8025D550, 5, 60, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x80066590 (1004 bytes): fn_80066590
 struct CHistoryLinkEvent : CLinkEvent {
     int action;                     // 0x2C: 0 set, 1 add, 2 clear, 3 to 12 copy, 13 set the default item, 14 reset
@@ -1399,6 +1593,15 @@ void fn_8006697C(const CHistoryLinkEvent* self, CParticle* particle) {
 }
 
 extern "C" {
+extern "C" {
+extern const char lbl_8025EC98[] = "HstF";
+extern const char lbl_8025ECA0[] = "Itm";
+extern const CProperty lbl_8025ECA8[2] = {
+    {"S2", 1, 52, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x80066B00 (244 bytes): fn_80066B00
 struct CHistoryCopyLinkEvent : CLinkEvent {
     LinkHistoryId first;            // 0x2C
@@ -1433,6 +1636,24 @@ void fn_80066B00(const CHistoryCopyLinkEvent* self, CActor*, CActor*, CActor* ta
 }
 
 extern "C" {
+extern "C" {
+extern const char lbl_8025ECE8[] = "SF";
+extern const char lbl_8025ECEC[] = "S1";
+extern const char lbl_8025ECF0[] = "TF";
+extern const char lbl_8025ECF4[] = "T1";
+extern const CProperty lbl_8025ECF8[2] = {
+    {lbl_8025DC2C, 13, 44, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025ED18[] = "Perf. group: play %s";
+extern const char lbl_8025ED30[] = "Perf. group: stop %s";
+extern const CProperty lbl_8025ED48[3] = {
+    {lbl_8025DB24, 15, 44, 0},
+    {lbl_8025D5F4, 14, 48, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x80066BF4 (496 bytes): fn_80066BF4
 struct CFingerLinkEvent : CLinkEvent {
     int action;                     // 0x2C: 0 fingers the actor, 1 to 5 make it a special actor of the level
@@ -1487,6 +1708,25 @@ void fn_80066BF4(const CFingerLinkEvent* self, CActor*, CActor* source, CActor* 
 }
 
 extern "C" {
+extern "C" {
+extern const char lbl_8025EE40[] = "K";
+extern const char lbl_8025EE44[] = "L";
+extern const CProperty lbl_8025EE48[5] = {
+    {lbl_8025EE40, 14, 44, 0},
+    {lbl_8025D550, 4, 48, 0},
+    {lbl_8025DDE8, 15, 52, 0},
+    {lbl_8025EE44, 15, 56, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025EE98[] = "Hey!";
+extern const CProperty lbl_8025EEA0[4] = {
+    {lbl_8025EE40, 14, 44, 0},
+    {lbl_8025DE64, 15, 52, 0},
+    {lbl_8025DDEC, 13, 48, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x80066DE4 (468 bytes): fn_80066DE4
 struct CPathLinkEvent : CLinkEvent {
     unsigned int actions;           // 0x2C: 2 changes the path, the rest moves the actor along it
@@ -1540,6 +1780,15 @@ void fn_80066DE4(const CPathLinkEvent* self, CActor*, CActor*, CActor* target) {
 }
 
 extern "C" {
+extern "C" {
+extern const CProperty lbl_8025EF18[4] = {
+    {"Do", 4, 44, 0},
+    {"Node", 4, 48, 0},
+    {lbl_8025DA9C, 15, 52, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x80066FB8 (196 bytes): fn_80066FB8
 extern const char lbl_802A9368[];
 
@@ -1599,6 +1848,12 @@ CLinkEventToChangeCamera* fn_80066FB8(CLinkEventToChangeCamera* self) {
 }
 
 extern "C" {
+extern "C" {
+extern const char lbl_8025EF6C[] = "Radius 2 < Radius 1 in Camera(Set Follow Radius) Event.";
+extern const char lbl_8025EFA4[] = "Radius 3 < Radius 2 in Camera(Set Follow Radius) Event.";
+extern const char lbl_8025EFDC[] = "Radius 4 < Radius 3 in Camera(Set Follow Radius) Event.";
+}
+
 // 0x8006707C (1112 bytes): fn_8006707C
 class CThirdPersonCamera : public CActor {
 public:
@@ -1668,15 +1923,15 @@ void fn_8006707C(const CCameraLinkEvent* self, CActor*, CActor*, CActor* target)
         float radius3 = self->radius3;
         float radius4 = self->radius4;
         if (radius2 < radius1) {
-            LogWarning__5CGameFPCce(_g_Game, "Radius 2 < Radius 1 in Camera(Set Follow Radius) Event.");
+            LogWarning__5CGameFPCce(_g_Game, &lbl_8025EF6C[0]);
             valid = false;
         }
         if (radius3 < radius2) {
-            LogWarning__5CGameFPCce(_g_Game, "Radius 3 < Radius 2 in Camera(Set Follow Radius) Event.");
+            LogWarning__5CGameFPCce(_g_Game, &lbl_8025EFA4[0]);
             valid = false;
         }
         if (radius4 < radius3) {
-            LogWarning__5CGameFPCce(_g_Game, "Radius 4 < Radius 3 in Camera(Set Follow Radius) Event.");
+            LogWarning__5CGameFPCce(_g_Game, &lbl_8025EFDC[0]);
             valid = false;
         }
         if (valid)
@@ -1716,6 +1971,38 @@ void fn_8006707C(const CCameraLinkEvent* self, CActor*, CActor*, CActor* target)
 }
 
 extern "C" {
+extern "C" {
+extern const CProperty lbl_8025F0D0[23] = {
+    {"Do", 4, 44, 0},
+    {"Wt", 13, 52, 0},
+    {"Pri", 4, 48, 0},
+    {"FR1", 13, 56, 0},
+    {"FR2", 13, 60, 0},
+    {"FR3", 13, 64, 0},
+    {"FR4", 13, 68, 0},
+    {"FVL", 13, 72, 0},
+    {"FVU", 13, 76, 0},
+    {"RDT", 13, 88, 0},
+    {"RDR", 4, 92, 0},
+    {"RTM", 13, 96, 0},
+    {"AYO", 13, 100, 0},
+    {"TFV", 13, 80, 0},
+    {"FVCT", 13, 84, 0},
+    {"TGTA", 8, 104, 0},
+    {"FV3X", 13, 108, 0},
+    {"FV3Y", 13, 112, 0},
+    {"FV3Z", 13, 116, 0},
+    {"FV3MB", 13, 120, 0},
+    {"FV3MT", 13, 124, 0},
+    {"FV3MYO", 13, 128, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025F240[2] = {
+    {"Do", 4, 44, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x800674D4 (396 bytes): fn_800674D4
 struct CPortalLinkEvent : CLinkEvent {
     unsigned int actions;           // 0x2C
@@ -2005,6 +2292,19 @@ void fn_80067660(const CLevelLinkEvent* self, CActor*, CActor*, CActor* target) 
 }
 
 extern "C" {
+extern "C" {
+extern const char lbl_8025F5AC[] = "LN";
+extern const CProperty lbl_8025F5BC[7] = {
+    {"Do", 4, 44, 0},
+    {lbl_8025F5AC, 15, 48, 0},
+    {"EN", 15, 52, 0},
+    {lbl_8025D550, 4, 56, 0},
+    {"Ty", 4, 60, 0},
+    {"Su", 4, 64, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x8006827C (292 bytes): fn_8006827C
 struct CFragmentLinkEvent : CLinkEvent {
     unsigned int actions;           // 0x2C: 1 and 4 update, 2 and 8 stop, 1 and 16 show, 2 and 32 hide, 64, 128
@@ -2050,6 +2350,27 @@ void fn_8006827C(const CFragmentLinkEvent* self, CActor*, CActor*, CActor* targe
 }
 
 extern "C" {
+extern "C" {
+extern const CProperty lbl_8025F63C[3] = {
+    {lbl_8025D5F4, 4, 44, 0},
+    {"G", 15, 48, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025F66C[] = "Time warp";
+extern const CProperty lbl_8025F680[4] = {
+    {lbl_8025DE5C, 13, 44, 0},
+    {"C", 13, 48, 0},
+    {"O", 13, 52, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025F6D8[4] = {
+    {"TAct", 14, 44, 0},
+    {"PAct", 14, 48, 0},
+    {"CNum", 4, 52, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x800683A0 (1008 bytes): fn_800683A0
 struct CControllerLinkEvent : CLinkEvent {
     int action;                     // 0x2C
@@ -2177,6 +2498,16 @@ void fn_800683A0(const CControllerLinkEvent* self, CActor*, CActor*, CActor* tar
 }
 
 extern "C" {
+extern "C" {
+extern const CProperty lbl_8025F88C[5] = {
+    {lbl_8025D5F4, 14, 44, 0},
+    {lbl_8025D550, 4, 48, 0},
+    {"mt", 13, 52, 0},
+    {"CN", 4, 56, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x80068790 (1360 bytes): fn_80068790
 struct CFocusLinkEvent : CLinkEvent {
     int action;                     // 0x2C: 0 focus, 1 no focus, 2-5 above, below, left, right, 6 and 7 the state
@@ -2400,6 +2731,13 @@ void fn_80068CE0(const CMoveLinkEvent* self, CActor* actor, CActor* source, CAct
 }
 
 extern "C" {
+extern "C" {
+extern const CProperty lbl_8025F9A0[2] = {
+    {"HP", 15, 88, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x80068E1C (1636 bytes): fn_80068E1C
 struct CVelocityLinkEvent : CLinkEvent {
     int who;                        // 0x2C: see SelectActor
@@ -2529,6 +2867,42 @@ void fn_80068E1C(const CVelocityLinkEvent* self, CActor* actor, CActor* source, 
 }
 
 extern "C" {
+extern "C" {
+extern const char lbl_8025FA64[] = "Ac";
+extern const CProperty lbl_8025FA80[11] = {
+    {lbl_8025FA64, 14, 44, 0},
+    {"To", 14, 48, 0},
+    {"P", 14, 52, 0},
+    {lbl_8025D5F8, 13, 56, 0},
+    {lbl_8025DE68, 13, 60, 0},
+    {"ok", 14, 64, 0},
+    {lbl_8025D550, 4, 80, 0},
+    {"X", 13, 68, 0},
+    {"Y", 13, 72, 0},
+    {"Z", 13, 76, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025FB30[] = "Turn";
+extern const CProperty lbl_8025FB38[1] = {
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025FB48[] = "Settings";
+extern const CProperty lbl_8025FB54[3] = {
+    {lbl_8025E9D0, 14, 44, 0},
+    {lbl_8025E9D4, 14, 48, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025FB90[5] = {
+    {"MN", 15, 44, 0},
+    {lbl_8025D5F4, 4, 48, 0},
+    {"Al", 13, 52, 0},
+    {"fn", 4, 56, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025FBE0[] = "Material %s";
+extern const char lbl_8025FBEC[] = "Material change: '%s' not found";
+}
+
 // 0x80069480 (276 bytes): CLinkEventToChangeFog::Apply
 class CLinkEventToChangeFog : public CLinkEvent {
     unsigned int changes;
@@ -2577,6 +2951,19 @@ void CLinkEventToChangeFog::Apply(CActor*, CActor*, CActor* target) const {
 }
 
 extern "C" {
+extern "C" {
+extern const CProperty lbl_8025FC10[2] = {
+    {lbl_8025D5F4, 4, 44, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025FC30[4] = {
+    {"C", 4, 44, 0},
+    {lbl_8025DDEC, 13, 48, 0},
+    {"Fnc", 1, 52, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x80069594 (372 bytes): fn_80069594
 struct CLinkEventToProcessSound : CLinkEvent {
     unsigned int categories;
@@ -2622,6 +3009,16 @@ void fn_80069594(const CLinkEventToProcessSound* self, CActor*, CActor*, CActor*
 }
 
 extern "C" {
+extern "C" {
+extern const CProperty lbl_8025FC80[4] = {
+    {"Id", 4, 44, 0},
+    {"Vr", 4, 48, 0},
+    {"Vl", 4, 52, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025FCC0[] = "Cound not Change sound property: ID=%d; Var=%d; Val=%d (return code = %d)";
+}
+
 // 0x80069708 (348 bytes): fn_80069708
 struct CLinkEventToChangeKeySequence : CLinkEvent {
     unsigned int changes;
@@ -2678,6 +3075,21 @@ void fn_80069708(const CLinkEventToChangeKeySequence* self, CActor* source, CAct
 }
 
 extern "C" {
+extern "C" {
+extern const CProperty lbl_8025FD60[3] = {
+    {lbl_8025D5F4, 4, 44, 0},
+    {lbl_8025DE68, 15, 48, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_8025FDA0[4] = {
+    {"Id", 1, 44, 0},
+    {"Mass", 13, 48, 0},
+    {"Damping", 13, 52, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025FDE0[] = "Spring manager";
+}
+
 // 0x80069864 (360 bytes): fn_80069864
 struct CVideoStreamLinkEvent : CLinkEvent {
     int action;
@@ -2737,6 +3149,16 @@ void fn_80069864(const CVideoStreamLinkEvent* self, CActor*, CActor*, CActor* ta
 }
 
 extern "C" {
+extern "C" {
+extern const CProperty lbl_8025FE1C[5] = {
+    {lbl_8025D5F4, 14, 44, 0},
+    {"VN", 15, 48, 0},
+    {lbl_8025DDEC, 13, 52, 0},
+    {"Fnc", 1, 56, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x800699CC (368 bytes): fn_800699CC
 struct CCompiledCalculation {
     char unknown00[8];
@@ -2803,21 +3225,32 @@ void fn_800699CC(const CCalculatorLinkEvent* self, CActor*, CActor*, CActor* tar
 }
 
 extern "C" {
+extern "C" {
+extern const CProperty lbl_8025FEB4[4] = {
+    {"x", 14, 52, 0},
+    {"co", 4, 64, 0},
+    {"ch", 14, 68, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025FEF4[] = "Cannot compile calculation: %s";
+extern const char lbl_8025FF14[] = "hf";
+extern const char lbl_8025FF18[] = "hi";
+}
+
 // 0x80069B3C (288 bytes): fn_80069B3C
-extern const CProperty lbl_8025FEB4;
 int fn_80045EFC(void* item, CTextFileParser*, const char* fileKey, const char* itemKey); // CHistoryItem::ParseProperty
 int AddOpcodesAndConstants(CCompiledCalculation*, const char* text);
 
 // CCalculatorLinkEvent::ParseProperty
 int fn_80069B3C(CCalculatorLinkEvent* self, CTextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025FEB4)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025FEB4)) {
         parsed = 1;
-    } else if (parser->IsProperty("F")) {
+    } else if (parser->IsProperty(lbl_8025D550)) {
         if (!AddOpcodesAndConstants(&self->calculation, parser->Value())) {
-            LogWarning__5CGameFPCce(_g_Game, "Cannot compile calculation: %s", parser->Value());
+            LogWarning__5CGameFPCce(_g_Game, &lbl_8025FEF4[0], parser->Value());
         }
-    } else if (fn_80045EFC(&self->history, parser, "hf", "hi")) {
+    } else if (fn_80045EFC(&self->history, parser, &lbl_8025FF14[0], &lbl_8025FF18[0])) {
         parsed = 1;
     } else {
         parsed = fn_800588B4(self, parser);
@@ -2912,8 +3345,20 @@ void fn_80069D0C(const CWidgetLinkEvent* self, CActor*, CActor*, CActor* target)
 }
 
 extern "C" {
+extern "C" {
+extern const CProperty lbl_8025FF94[6] = {
+    {"w_t", 15, 44, 0},
+    {"w_bm", 15, 84, 0},
+    {"w_fsx", 13, 56, 0},
+    {"w_fsy", 13, 60, 0},
+    {"w_ba", 13, 68, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_8025FFF4[] = "w_tmf";
+extern const char lbl_8025FFFC[] = "w_tmn";
+}
+
 // 0x80069FCC (820 bytes): fn_80069FCC
-extern const CProperty lbl_8025FF94;
 void fn_800825F8(LinkString*);
 int fn_800827C4(LinkTextId*, CTextFileParser*, const char* fileKey, const char* itemKey);
 int fn_80124384(void* fonts, const char* name);
@@ -2938,11 +3383,11 @@ static inline void ReadColor(CTextFileParser* parser, WidgetColor& color) {
 // CWidgetLinkEvent::ParseProperty
 int fn_80069FCC(CWidgetLinkEvent* self, CTextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025FF94)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025FF94)) {
         parsed = 1;
         if (parser->IsProperty("w_t"))
             fn_800825F8(&self->text);
-    } else if (fn_800827C4(&self->textId, parser, "w_tmf", "w_tmn")) {
+    } else if (fn_800827C4(&self->textId, parser, &lbl_8025FFF4[0], &lbl_8025FFFC[0])) {
         parsed = 1;
     } else if (parser->IsProperty("w_fon")) {
         self->font = fn_80124384(_g_Game->fonts, parser->Value());
@@ -3158,6 +3603,40 @@ void fn_8006A67C(CMemoryUnitRequest* request, MemoryUnitCall* call) {
 }
 
 extern "C" {
+extern "C" {
+extern const CProperty lbl_80260054[5] = {
+    {"U", 4, 44, 0},
+    {lbl_8025D5F4, 4, 48, 0},
+    {lbl_8025DDEC, 4, 52, 0},
+    {"FNam", 15, 64, 0},
+    {0, 0, 0, 0},
+};
+extern const char lbl_802600A4[] = "Target of widget substitution event was not a widget";
+extern const char lbl_802600DC[] = "Widget substitution";
+extern const CProperty lbl_802600F0[2] = {
+    {lbl_8025D5F4, 4, 44, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_80260168[16] = {
+    {"shpn", 15, 44, 0},
+    {"thpn", 15, 48, 0},
+    {"pfn", 15, 52, 0},
+    {"sws", 13, 56, 0},
+    {"sv", 13, 60, 0},
+    {"sl", 13, 64, 0},
+    {"slv", 13, 68, 0},
+    {"mbf", 1, 72, 0},
+    {"lt", 1, 76, 0},
+    {"minsbl", 1, 80, 0},
+    {"maxsbl", 1, 84, 0},
+    {"minsbns", 1, 88, 0},
+    {"maxsbns", 1, 92, 0},
+    {"sb", 8, 96, 0},
+    {"turnon", 8, 100, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x8006A884 (524 bytes): fn_8006A884
 struct CLightningLinkEvent : CLinkEvent {
     LinkString sourceHotPoint;      // 0x2C
@@ -3269,6 +3748,15 @@ void fn_8006A884(const CLightningLinkEvent* self, CActor*, CActor* source, CActo
 }
 
 extern "C" {
+extern "C" {
+extern const char lbl_80260290[] = "Language: %s";
+extern const CProperty lbl_802602A0[3] = {
+    {lbl_8025D5F4, 4, 44, 0},
+    {lbl_8025EE44, 14, 48, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x8006AA90 (312 bytes): CInstanceValueLinkEvent::Apply
 struct CInstanceValueEvent : CLinkEvent {
     int action;                     // 0x2C: 1 set, 2 add, 3 toggle, 4 nothing, 5 reset all
@@ -3305,6 +3793,25 @@ void CInstanceValueLinkEvent_Apply(const CInstanceValueEvent* self, CActor*, CAc
 }
 
 extern "C" {
+extern "C" {
+extern const CProperty lbl_80260338[3] = {
+    {lbl_8025D5F4, 14, 44, 0},
+    {lbl_8025DDEC, 4, 48, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_8026036C[4] = {
+    {lbl_8025DE64, 4, 44, 0},
+    {"Fnc", 1, 48, 0},
+    {"HpA", 8, 52, 0},
+    {0, 0, 0, 0},
+};
+extern const CProperty lbl_802603AC[3] = {
+    {lbl_8025DDE8, 15, 48, 0},
+    {lbl_8025DE64, 13, 60, 0},
+    {0, 0, 0, 0},
+};
+}
+
 // 0x8006ABC8 (508 bytes): fn_8006ABC8
 struct CMorphLinkEvent : CLinkEvent {
     int isPrepared;                 // 0x2C: the index is known and the times are in seconds
@@ -3314,21 +3821,18 @@ struct CMorphLinkEvent : CLinkEvent {
     int unknown3C;                  // 0x3C
     float times[3];                 // 0x40: in frames, later in seconds
 };
-extern const CProperty lbl_802603AC;
-extern const char lbl_8025FA6C[];
 extern const char lbl_8025D5F4[];
 extern const char lbl_8025DE68[];
-extern const char lbl_802603DC[];
 
 // CMorphLinkEvent::ParseProperty
 int fn_8006ABC8(CMorphLinkEvent* self, CTextFileParser* parser) {
     int parsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802603AC)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_802603AC)) {
         parsed = 1;
     } else {
         int mode = 0;
         int frames;
-        if (parser->GetInteger(lbl_8025FA6C, &mode)) {
+        if (parser->GetInteger("P", &mode)) {
             switch (mode) {
             case 0:
                 self->mode = 0;
@@ -3354,7 +3858,7 @@ int fn_8006ABC8(CMorphLinkEvent* self, CTextFileParser* parser) {
             self->times[0] = frames;
         } else if (parser->GetInteger(lbl_8025DE68, &frames)) {
             self->times[1] = frames;
-        } else if (parser->GetInteger(lbl_802603DC, &frames)) {
+        } else if (parser->GetInteger("R", &frames)) {
             self->times[2] = frames;
         } else {
             parsed = fn_800588B4(self, parser);
@@ -3365,6 +3869,7 @@ int fn_8006ABC8(CMorphLinkEvent* self, CTextFileParser* parser) {
 }
 
 extern "C" {
+extern const float lbl_80260620;   // 1
 // 0x8006ADC4 (484 bytes): fn_8006ADC4
 int fn_800D590C(const CActor*, const char* morph);                       // the index of a morph, or -1
 int fn_800D5878(CActor*, const int* morph);
@@ -3392,7 +3897,7 @@ void fn_8006ADC4(CMorphLinkEvent* self, CActor*, CActor*, CActor* target) {
                     LogWarning__5CGameFPCce(_g_Game, "Attempted to change morph expression on an Actor without a mesh: '%s' to Mode: '%s'.",
                                             target->name, self->morph.data);
                 }
-                float seconds = 1.0f / sampleRate;
+                float seconds = lbl_80260620 / sampleRate;
                 self->times[0] *= seconds;
                 self->times[1] *= seconds;
                 self->times[2] *= seconds;

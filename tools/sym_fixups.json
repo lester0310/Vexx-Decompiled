@@ -4249,6 +4249,10 @@
  ],
  "scene_particles_link_events_suite.o": [
   [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
    "CParticle_ClipToCollisionSurface",
    "CParticle::ClipToCollisionSurface"
   ],
