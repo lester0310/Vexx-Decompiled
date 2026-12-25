@@ -312,7 +312,9 @@ public:
         if (bitmaps)
             return true;
         for (int i = 0; i < bitmapCount; ++i) {
-            if (i >= handles.size() || handles[i].IsLoaded() != 1)
+            if (i >= handles.size())
+                return false;
+            if (handles[i].IsLoaded() != 1)
                 return false;
         }
         return true;
@@ -411,9 +413,10 @@ public:
     }
     void Initialize() {
         texture = -1;
-        InitializeFlags();
         bias = 1.0f;
-        scale.Set(1.0f, 1.0f);
+        scale.y = 1.0f;
+        scale.x = 1.0f;
+        InitializeFlags();
     }
 };
 

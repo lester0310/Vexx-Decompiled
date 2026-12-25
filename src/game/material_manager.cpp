@@ -779,7 +779,7 @@ int CMaterialManager::AllTexturesLoaded(CMaterialList* list) {
     uint count = list->entries.size();
     for (uint i = 0; i < count; ++i) {
         CBaseMaterial* material = materials[list->GetMaterial(i)];
-        if (material) {
+        if (material && material->stageCount > 0) {
             for (int j = 0; j < material->stageCount; ++j) {
                 CBaseRenderStage* stage = material->stages[j];
                 for (int k = 0; k < stage->stageCount; ++k) {
