@@ -48,6 +48,7 @@ struct Matrix16 {
     inline void setRotation(const Quaternion& q);
     inline void translate(const Vector3& v);
     inline void invert();
+    void addTranslation(const Vector3& v) { m[12] += v.x; m[13] += v.y; m[14] += v.z; }
     void setTranslation(const Vector3& v) { m[12] = v.x; m[13] = v.y; m[14] = v.z; }
     void scale(const Vector3& s) {
         m[0] *= s.x; m[1] *= s.y; m[2] *= s.z;
@@ -203,6 +204,7 @@ struct SkeletonStream {
     int blockSize, id;
     float duration;
     int rate, format;
+    bool onlyRootMoves() const { bool only = false; if (flags & 1) only = true; return only; }
 };
 inline void* alignDown(const void* p) { return (void*)((unsigned)p & ~31); }
 inline void* alignUp(const void* p) { return (void*)(((unsigned)p + 31) & ~31); }
@@ -214,7 +216,7 @@ inline void Quaternion::normalize() {
     float scale = 2.043719f - square * 1.611413f + square * 0.56835127f * square;
     set(x * scale, y * scale, z * scale, w * scale);
 }
-struct AlignedVector3 : Vector3 { float w; AlignedVector3() {} AlignedVector3(float a, float b, float c) : Vector3(a, b, c), w(0.0f) {} };
+struct AlignedVector3 : Vector3 { float w; AlignedVector3() {} AlignedVector3(float a, float b, float c) : Vector3(a, b, c), w(0.0f) {} void clear() { x = y = z = w = 0.0f; } };
 struct EvaluatedStream { Quaternion rotation; AlignedVector3 position; };
 // Rotation and position of a bone, as separate values
 struct BoneTransform {
@@ -321,6 +323,32 @@ inline void Matrix16::invert() {
         m[15] = 1.0f;
     }
 }
+// A callback that replaces the matrix of a bone
+struct BoneCallback {
+    int active, field4;
+    void* data;
+    const Matrix16& (*function)(const Matrix16& parent, Matrix16& local, const Vector3& offset, int bone, void* data);
+};
+typedef float FloatPair __attribute__((mode(PS)));
+// out = a * b for affine matrices. out can be a or b.
+inline void multiply(Matrix16& out, const Matrix16& a, const Matrix16& b) {
+    const FloatPair* pa = (const FloatPair*)&a;
+    const FloatPair* pb = (const FloatPair*)&b;
+    FloatPair* to = (FloatPair*)&out;
+    FloatPair a0 = pa[0], a1 = pa[1], a2 = pa[2], a3 = pa[3], a4 = pa[4], a5 = pa[5], a6 = pa[6], a7 = pa[7];
+    FloatPair xy = pb[0], zw = pb[1];
+    to[0] = __builtin_ps_madds0(a4, zw, __builtin_ps_madds1(a2, xy, __builtin_ps_muls0(a0, xy)));
+    to[1] = __builtin_ps_madds0(a5, zw, __builtin_ps_madds1(a3, xy, __builtin_ps_muls0(a1, xy)));
+    xy = pb[2], zw = pb[3];
+    to[2] = __builtin_ps_madds0(a4, zw, __builtin_ps_madds1(a2, xy, __builtin_ps_muls0(a0, xy)));
+    to[3] = __builtin_ps_madds0(a5, zw, __builtin_ps_madds1(a3, xy, __builtin_ps_muls0(a1, xy)));
+    xy = pb[4], zw = pb[5];
+    to[4] = __builtin_ps_madds0(a4, zw, __builtin_ps_madds1(a2, xy, __builtin_ps_muls0(a0, xy)));
+    to[5] = __builtin_ps_madds0(a5, zw, __builtin_ps_madds1(a3, xy, __builtin_ps_muls0(a1, xy)));
+    xy = pb[6], zw = pb[7];
+    to[6] = __builtin_ps_madds0(a4, zw, __builtin_ps_madds1(a2, xy, __builtin_ps_madds0(a0, xy, a6)));
+    to[7] = __builtin_ps_madds0(a5, zw, __builtin_ps_madds1(a3, xy, __builtin_ps_madds0(a1, xy, a7)));
+}
 inline void readCompressed(void* const to, const char* from, const int size) {
     const char* aligned = alignedSource(from);
     int offset = from - aligned;
@@ -339,6 +367,7 @@ int fn_800F9428(const SkeletonStream* self);
 int fn_800F9430(const SkeletonStream* self, int block);
 int fn_800F9464(const SkeletonStream* self, int block);
 
+Quaternion* fn_800F8950(const SkeletonStream* self, int frame);
 void fn_800F873C(const SkeletonStream* self, int bone, int frame, Quaternion& result);
 void fn_800F8BA8(const SkeletonStream* self, int bone, int frame, Vector3& result);
 
@@ -450,7 +479,144 @@ void fn_800F4B08(const Skeleton* self, Vector3& position, Quaternion& rotation, 
 }
 
 // 0x800F5454 Anim::CSkeleton::Evaluate
-void fn_800F5454() {}
+void fn_800F5454(const Skeleton* self, Matrix16* out, const Matrix16& base, int count, const SkeletonStream** streams, const StreamData** datas, EvaluatedStream* local, const EvaluatedStream* previous, float t, const BoneCallback* callbacks) {
+    const Bone* bones = (const Bone*)lbl_802A7E48->resolve(self->bones);
+    SMEM_StackPushMarker__Fv();
+    Quaternion a, b;
+    Vector3 from, to, between;
+    Matrix16* matrix;
+    const Bone* bone;
+    EvaluatedStream* at;
+    const Matrix16* parent;
+    int i;
+    if (count == 1) {
+        const StreamData* data = datas[0];
+        const SkeletonStream* stream = streams[0];
+        const Quaternion* first = fn_800F8950(stream, data->first);
+        const Quaternion* second = fn_800F8950(stream, data->second);
+        bone = bones + 1;
+        at = local + 1;
+        if (stream->onlyRootMoves()) {
+            for (i = 1; i < self->count; ++bone, ++at, ++i) {
+                a = first[i];
+                b = second[i];
+                blendSpherical(at->rotation, a, b, data->fraction);
+                at->position.clear();
+            }
+        } else {
+            for (i = 1; i < self->count; ++bone, ++at, ++i) {
+                a = first[i];
+                b = second[i];
+                blendSpherical(at->rotation, a, b, data->fraction);
+                if (!(stream->tracks[i] & 4)) {
+                    at->position.clear();
+                } else {
+                    fn_800F8BA8(stream, i, data->first, from);
+                    fn_800F8BA8(stream, i, data->second, to);
+                    blendLinear(between, from, to, data->fraction);
+                    at->position = AlignedVector3(between.x, between.y, between.z);
+                }
+            }
+        }
+    } else if (count == 2) {
+        const StreamData* data1 = datas[0];
+        const SkeletonStream* stream1 = streams[0];
+        const Quaternion* first1 = fn_800F8950(stream1, data1->first);
+        const Quaternion* second1 = fn_800F8950(stream1, data1->second);
+        const StreamData* data2 = datas[1];
+        const SkeletonStream* stream2 = streams[1];
+        const Quaternion* first2 = fn_800F8950(stream2, data2->first);
+        const Quaternion* second2 = fn_800F8950(stream2, data2->second);
+        bone = bones + 1;
+        at = local + 1;
+        Quaternion q1, q2;
+        if (stream1->onlyRootMoves()) {
+            for (i = 1; i < self->count; ++bone, ++at, ++i) {
+                a = first1[i];
+                b = second1[i];
+                blendSpherical(q1, a, b, data1->fraction);
+                a = first2[i];
+                b = second2[i];
+                blendSpherical(q2, a, b, data2->fraction);
+                blendSpherical(at->rotation, q1, q2, data1->blend);
+                at->position.clear();
+            }
+        } else {
+            AlignedVector3 v1, v2;
+            for (i = 1; i < self->count; ++bone, ++at, ++i) {
+                a = first1[i];
+                b = second1[i];
+                blendSpherical(q1, a, b, data1->fraction);
+                a = first2[i];
+                b = second2[i];
+                blendSpherical(q2, a, b, data2->fraction);
+                blendSpherical(at->rotation, q1, q2, data1->blend);
+                if (!(stream1->tracks[i] & 4)) {
+                    v1.clear();
+                } else {
+                    fn_800F8BA8(stream1, i, data1->first, from);
+                    fn_800F8BA8(stream1, i, data1->second, to);
+                    blendLinear(between, from, to, data1->fraction);
+                    v1 = AlignedVector3(between.x, between.y, between.z);
+                }
+                if (!(stream2->tracks[i] & 4)) {
+                    v2.clear();
+                } else {
+                    fn_800F8BA8(stream2, i, data2->first, from);
+                    fn_800F8BA8(stream2, i, data2->second, to);
+                    blendLinear(between, from, to, data2->fraction);
+                    v2 = AlignedVector3(between.x, between.y, between.z);
+                }
+                blendLinear(at->position, v1, v2, data1->blend);
+            }
+        }
+    }
+    if (t < 1.0f) {
+        at = local;
+        for (i = 0; i < self->count; ++at, ++i) {
+            blendSpherical(at->rotation, previous[i].rotation, at->rotation, t);
+            blendLinear(at->position, previous[i].position, at->position, t);
+        }
+    }
+    matrix = out + 1;
+    bone = bones + 1;
+    at = local + 1;
+    if (!callbacks) {
+        out->setRotation(local->rotation);
+        out->addTranslation(Vector3(base.m[12], base.m[13], base.m[14]));
+        for (i = 1; i < self->count; ++i) {
+            parent = &out[bone->parent];
+            matrix->setRotation(at->rotation);
+            matrix->setTranslation(Vector3(at->position.x, at->position.y, at->position.z));
+            matrix->addTranslation(bone->offset);
+            multiply(*matrix, *parent, *matrix);
+            ++bone;
+            ++at;
+            ++matrix;
+        }
+    } else {
+        out->setRotation(local->rotation);
+        if (callbacks->active) *out = callbacks->function(base, *out, bones->offset, 0, callbacks->data);
+        out->addTranslation(Vector3(base.m[12], base.m[13], base.m[14]));
+        const BoneCallback* callback = callbacks + 1;
+        for (i = 1; i < self->count; ++i) {
+            parent = &out[bone->parent];
+            matrix->setRotation(at->rotation);
+            matrix->setTranslation(Vector3(at->position.x, at->position.y, at->position.z));
+            if (callback->active) *matrix = callback->function(*parent, *matrix, bone->offset, i, callback->data);
+            matrix->addTranslation(bone->offset);
+            multiply(*matrix, *parent, *matrix);
+            ++bone;
+            ++at;
+            ++matrix;
+            ++callback;
+        }
+    }
+    matrix = out;
+    bone = bones;
+    for (i = 0; i < self->count; ++i, ++bone, ++matrix) multiply(*matrix, *matrix, bone->getInverseBind());
+    SMEM_StackPopToMarker__Fv();
+}
 
 // 0x800F6FA8 Anim::CSkeleton::EvaluateZeroPose
 void fn_800F6FA8(const Skeleton* self, Matrix16* out, const Matrix16& base) {

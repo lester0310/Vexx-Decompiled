@@ -2259,3 +2259,19 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | Symptom | Lever | Example |
 |---|---|---|
 | Same instructions, but `branches.py` shows a `bne cr7` that lands one instruction too far: it skips the second test of the same value (`beq cr7`) | Jump threading joined the tests. Test a copy: the second test stands in an inline function with a local, `int index = renderIndex; if (index) ...`. A parameter alone (also `const`, `unsigned`) is replaced by the original value | `RenderActor` and `UpdateActor` in `scene_level_management_suite`, six functions |
+
+## Function-scope pointers and allocation order (`skeleton`, 2026-12-24)
+
+- **Loads are repeated after each store through a pointer, but ours are kept:** the base of the pointer must be unknown to cse. A pointer variable that is set again with `p = param + 1` at several
+  places of the function has no known base; `param[i]` or a new variable for each loop does.
+- **Two saved registers are swapped (`REG_N_REFS`):** give one of the loops its own copy of the pointer (`const Bone* bone = bones;`). Place the copy after the last use of the first name, else a `mr` stays.
+- **`param + 1` is computed and spilled before a call at the top of a branch:** the assignment stands after the last call of that block. gcse inserts the shared value at the end of the block, combine merges
+  the two only if no call is between them, and sched1 moves the result up.
+- **A pointer increment stays next to a reduced address in a loop:** the address has no benefit for loop.c. A second use inside the loop (local `const T* p = &b;` in the inline helper) removes the increment.
+- **Order of the `addi` at the end of a loop:** it follows the order in the `for` header, with the addresses that belong to a counter directly after that counter. Try `++pointer, ++i`.
+
+## An address is computed a second time (`mr` in ours, `addi rX,rObj,off` in retail; `portal`, 2026-12-24)
+
+gcse joins two reads of `object.field` when both use the same pointer register. If retail computes the address again, the first read went through a pointer that was still in "memory" for cse:
+an inline function with the parameter `const T* const& pointer`, or a small wrapper object. `static inline vector3 PositionOf(const CActor* const& a) { return a->position; }`, `position = PositionOf(&camera);`.
+Do not pass a function parameter itself this way (`PositionOf(self)`): that puts it on the stack (frame 8 bytes too large).

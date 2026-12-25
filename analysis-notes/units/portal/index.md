@@ -3,7 +3,7 @@ unit: game/portal
 symbol: CPortal, CPortalManager, CPortalManagerHelper
 status: pending
 score: 65/71
-updated: 2026-12-23
+updated: 2026-12-24
 levers: [pragma-implementation-inlines, real-constructors, front-back-accessors]
 ---
 
@@ -63,12 +63,18 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
 - 2026-12-24: `Render`, about 100 more forms of the first two position reads (value, reference, pointer and out-parameter accessors, initialized or assigned, for camera and portal, with each form of the late reads). None is
   better than the committed one. The late `addi r20,r27,72` stands before the first copy loop with the addresses of `savedView` and `matrix`; gcse must not see the first read as the same expression.
 
+- 2026-12-24 (2): `Render` 72 to 40 different, branch targets all right. The first read goes through an inline function that takes the **pointer by reference** (`PositionOf(const CActor* const& actor)`):
+  the pointer is still a separate register when gcse builds its table, so the second address of `camera.position` is computed again, as in retail.
+  Left, two places, and in both the **destination** address of a struct copy gets its register before the source in retail:
+  - 0x15C, `portalPosition = self->position`: `&portalPosition` is r9 in retail (first choice), r5 in ours. By the numbers of local-alloc it has 3 uses over 15 instructions; a fourth use would give retail's order.
+  - 0xC64, `matrix = Product(mirror, matrix)`: source r6 and destination r7; ours has them the other way round.
+  About 35 forms without effect: assignment through reference, pointer, inline function (either order), returned reference, by value, `const vector3&` first, order of the declarations, place of `plane = 0`;
+  for the product also a `PsMatrix` or reference for the result, `operator*`, `PreMultiply`. Worse: `mirrored` initialised at its declaration (207), `Translate` first (137).
+  Best idea: something that adds a use of the destination address and is combined away later, the same in both places (perhaps a member `operator=` with its own body).
+
 ## Blockers
 
-- `Render__7CPortalFR7CCamera`: draft, 1797/1797 instructions, exact frame. Seven differences with register names hidden, all from one cause. Retail computes the address of `camera.position`
-  (`addi r20,r27,72`) again after `camera.Inverse()`; ours keeps the address of the first read (`mr r20,r9`), because gcse sees both. The scratch registers of that part follow from it.
-  Needed: a first read of `camera.position` that gcse does not connect with the second one. No effect: by value, copy constructor, reference, helper for both positions, order, a named reference.
-  By components (`vector3(p.x, p.y, p.z)`) the late `addi` was not checked on its own: 39 lines, but fewer with registers.
+- `Render__7CPortalFR7CCamera`: 1797/1797 instructions, 40 differ, only register numbers and the order of two stores (2 with register names hidden). No wrong branch target. See the attempt of 2026-12-24 (2).
 - `.rodata`: the strings "Portal closes while opening" and "Portal closes while waiting" have no code. They are arrays, as in `prop`.
   The order of `.rodata` is not checked.
 
