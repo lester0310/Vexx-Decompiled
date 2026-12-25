@@ -1,8 +1,8 @@
 ---
 unit: game/minigame_camera_list_copies
 symbol: minigame_camera_list_copies
-status: near
-score: 11/12
+status: matched
+score: 12/12
 updated: 2026-12-24
 levers: []
 ---
@@ -16,7 +16,8 @@ Separate copies of the camera list members of the minigames, 0x80254298-0x802548
 ## Attempts
 
 - 2026-12-24: 11/12, split from `engine_level_runtime_tail`; the history of the open function is in that note.
+- 2026-12-24 (match/linkup): **complete**, 12/12, main.dol SHA-1 OK. `fn_80254298`: `Append` with a local `position`, 7 to 0. The zero of `PlaceInfo` is read by label (0x8028115C), declared as an array; as a plain float 5 instructions differ.
 
 ## Blockers
 
-- `fn_80254298`: 7 of 101 differ (alias base of the new item).
+- None.

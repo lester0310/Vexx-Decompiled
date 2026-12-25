@@ -659,6 +659,7 @@ game/level_fragments_suite.cpp:
 
 game/level_fragments.cpp:
 	.text       start:0x80052C50 end:0x80052FE8
+	.rodata     start:0x8025A6E8 end:0x8025A6F4
 
 game/particle_container.cpp:
 	.text       start:0x80052FE8 end:0x80053C28
@@ -7184,6 +7185,7 @@ game/fn_801bd6b0.cpp:
 
 game/bosses_yabu_final_encounter.cpp:
 	.text       start:0x801BD6E4 end:0x801C0004
+	.rodata     start:0x80282D2C end:0x80282DD4
 
 game/enemies_cshadowminion.cpp:
 	.text       start:0x801C0004 end:0x801C07A8

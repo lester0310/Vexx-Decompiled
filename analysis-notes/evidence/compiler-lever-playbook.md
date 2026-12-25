@@ -1479,7 +1479,7 @@ templates first: most of this region repeats them. Units: `spatial_partition_tre
 | List walk stores the next link to the stack and tests `li r0,1; cmpw; li r0,0; cmpwi r0,0` | One-member iterator class with `operator!=` written as `position != other.position` (not `!(a == b)`) and `end()` called in the loop test |
 | `mr. r3,r3` after a call | Keep the call result in a variable and return it |
 | Copy loop has the two `addi` in the other order | Swap `++to` and `++from` |
-| List insert: retail loads the old last link before it stores the new item, ours after | Write the linking code in the function with a local `position` (`fn_8023AE88`, `fn_802232CC`). Through an inline helper the alias analysis loses the base of the list head |
+| List insert: retail loads the old last link before it stores the new item, ours after | Write the linking code in the function with a local `position` (`fn_8023AE88`, `fn_802232CC`). One inline level also works: `Append` in `engine_runtime_tail_types.hpp` (`fn_80254298`, `Add__25CActorInfoList<6CActor,f>`). Through an inline helper the alias analysis loses the base of the list head |
 | Two saved registers swapped in `reserve` or similar code with a limit | Take the larger value with an inline by-value `max` helper instead of an `if` (`larger` in `x_vector.hpp`, `fn_80222684`) |
 | A copied item clears one word of its source | An `auto_ptr` member whose copy calls `release()`, with no other hand-written copy code (`fn_802232CC`) |
 | Paired-single code with `stfd` of `f26`-`f31`, instructions interleaved | Not hand assembly: `__builtin_ps_*` with `-mps-float` (`fn_802213BC`, `fn_8018afb4`) |

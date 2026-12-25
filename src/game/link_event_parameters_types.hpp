@@ -217,7 +217,7 @@ inline CauseGame* Game() { return reinterpret_cast<CauseGame*>(_g_Game); }
     int result = 0; \
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &properties)) { \
         result = 1; \
-        if (parser->IsProperty("S") && !field.IsEmpty()) \
+        if (parser->IsProperty(lbl_8025CA6C) && !field.IsEmpty()) \
             __as__Q25x_std6stringFRCQ25x_std6string(&field, MakeDataFileName__5CGameCFPCc(_g_Game, field.data)); \
     } else if (fn_80057698(self, parser)) { \
         result = 1; \
@@ -226,6 +226,7 @@ inline CauseGame* Game() { return reinterpret_cast<CauseGame*>(_g_Game); }
 
 extern "C" {
 extern const CProperty lbl_8025CA88, lbl_8025CC10, lbl_8025CC50, lbl_8025CCB0, lbl_8025CCF4, lbl_8025C9D8;
+extern const char lbl_8025CA6C[];  // "S"
 }
 
 // A row of a property table. The table ends with a row of zeros.
