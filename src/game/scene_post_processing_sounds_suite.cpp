@@ -926,6 +926,7 @@ void CWaterWarpFullscreenEffect::Clear() {
 
 struct String {
     char* data;
+    allocator memory;
     String() { data = static_cast<char*>(m_EmptyData__Q25x_std6string); }
     String(const String& other, unsigned int from, unsigned int count) __asm__("fn_80015058");
     ~String() {
@@ -957,9 +958,9 @@ int sym_CSoundInfo_Parse(CSoundInfo* self, const char* text) {
         if (fn_801393D8(text, "S=%d", &id, unused) > 0) {
             self->id = id;
             String rest;
+            int from = 0;
             rest = text;
             read = 1;
-            int from = 0;
             for (;;) {
                 int at = rest.find("V=", from);
                 if (at != -1) {
