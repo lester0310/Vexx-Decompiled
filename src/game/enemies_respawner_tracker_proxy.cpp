@@ -1,88 +1,67 @@
-// Enemies respawner / tracker / player-proxy unit.
-//
-// Retail: 0x801E4414 - 0x801E6E30 (73 functions).
-// CCreatureRespawner, CTracker and CPlayerProxy are CActor-derived in
-// retail; their bodies are written here with raw offsets into the actor
-// block (vptr at +608), as in other matched units.
-struct Vector3 {
-    float x, y, z;
-};
+// Vexx (GJXP51) - Actors around the creatures: respawner, generator, monitors of the player, tracker, wind ship, dialog background
+// Range: 0x801E4414 - 0x801E6E30 (73 functions)
+#include "game/creature_respawner.hpp"
+
+class CSound;
+class CActorTree;
+struct CCurrentView;
+struct CDebugI;
+struct CGame;
 
 extern "C" {
-void* __nw__FUi(unsigned int);
-void __ct__6CActorFv_800BA1C4(void*);
-void __ct__6CActorFPCcPCcPCc_800BA2D4(void*, const char*, const char*, const char*);
-void __dt__6CActorFv(void*, void*);
-void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
-void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(void*, int);
-void SetPosition__6CActorFRC7vector3(void*, const void*);
-void Setup__6CActorFv(void*);
-void Update__6CActorFf(void*, float);
-void WorldPosition__6CActorCFRC7vector3(void*, void*, const Vector3&);
-const float* fn_0x8022DBB4(const float*, const float*);
-int BBoxInView__4viewFRC7vector3RC7vector3(void*, const void*, void*);
-void* Camera__6CLevelCFi(int, int);
+void __ct__6CActorFv_800BA1C4(CActor*);
+void __ct__6CActorFPCcPCcPCc_800BA2D4(CActor*, const char* name, const char* className, const char* geometryFileName);
+void __dt__6CActorFv(CActor*, int flags);
+void WorldPosition__6CActorCFRC7vector3(vector3* result, const CActor*, const vector3& position);
 void Reduce__19CActorList_6CActor_Fv(void*);
-void* Refresh__6CActorCFv(void*);
-void UnscaledWorldDirection__6CActorCFRC7vector3(void*, void*, const Vector3*);
-void* SpawnActor__6CActorFPCcPCcPC7vector3PC7vector3(void*, const char*, void*, int, Vector3*);
-void SetNumberOfReincarnationsLeft__8CCreatureFi(void*, int);
-int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const void*, const void*);
-void fn_801CF8A4(void*, void*);
+int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser&, void*, const CProperty*);
 unsigned int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(void*);
-void* fn_801E4518(void*, void*);
-void* ParseProperty__6CActorFR15CTextFileParser(void*, void*);
-int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const void*);
-float x_frand__Fff(float, float);
-void* __ct__Q210CGenerator11CSpawnedSetFv(void*);
-int Generate__10CGeneratorFv(char*);
-int fn_802557C0(void*, void*);
-void fn_80255644(void*, void*);
-void fn_80255538(void*, void*);
-void StartCountdown__10CGeneratorFi(void*, int);
-void Initialize__8CTracker(void*);
-void Initialize__12CPlayerProxy(void*);
-void SetCollides__6CActorFi(void*, int);
-void SetRendered__6CActorFi(void*, int);
-void* Player__11CJinxedGameCFv(void*);
-void LogWarning__5CGameFPCce(void*, const char*, ...);
-void FirstActorByName__10CActorTreeCFPCc(void*, void*, const char*, ...);
-void* TopmostLevel__5CGameCFUiii(void*, int, int, int);
-void* __rf__17safe_ptrCFv(void*);
-void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
-void* fn_80081104(void*, int);
-void* JoystickIsActive__6CActorCFv(void*);
-void* Joystick__6CActorFv(void*);
+void fn_801CF8A4(CCreature*, CGenerator*);
+int fn_802557C0(void* list, CCreature*);
+void fn_80255644(void* list, CCreature*);
+void fn_80255538(void* list, CActor*);
+CActor* Player__11CJinxedGameCFv(CGame*);
+void LogWarning__5CGameFPCce(CGame*, const char*, ...);
+void FirstActorByName__10CActorTreeCFPCc(CActor** found, CActorTree*, const char* name, ...);
+CLevel* TopmostLevel__5CGameCFUiii(CGame*, unsigned int, int, int);
+CSound* fn_80081104(CSounds*, int kind);
+void* Joystick__6CActorFv(CActor*);
 float fn_800863AC(void*, int);
-void* DrivingMachinePart__6CActorCFv(void*);
-void* FindMachineConnection__6CActorCFP6CActor(void*, void*);
-void GetHotPoint__6CActorCFiR7matrix4(void*, int, void*);
-void SetObjectToWorld__6CActorFRC7matrix4(void*, void*);
-void Render__6CActorFv(void*);
-void HandlePlayedSound__6CActorFRC10CSoundInfoiii(void*, void*, int);
-void TurnOff__6CActorFv(void*);
-void TurnOn__6CActorFv(void*);
-void SetMode__6CActorFii(void*);
-void CDebugI_PrintToScreen_802269B0(void*, const char*, float, float, ...);
-void Print__7CDebugIFiPCce(void*, int, const char*, ...);
-float x_sqrt__Ff(float);
-float x_1oversqrt__Ff(float);
-void* SpawnActor__6CLevelFP6CActorP6CActor(void*, void*, void*);
-void* __ct__13CScreenSpriteFi(void*, int);
-void fn_800D6450(void*, int);
+void GetHotPoint__6CActorCFiR7matrix4(CActor*, int, matrix4&);
+void SetObjectToWorld__6CActorFRC7matrix4(CActor*, const matrix4&);
+void HandlePlayedSound__6CActorFRC10CSoundInfoiii(CActor*, const CSoundInfo*, int);
+void SetMode__6CActorFii(CActor*);
+void CDebugI_PrintToScreen_802269B0(CDebugI*, const char*, float, float, ...);
+void Print__7CDebugIFiPCce(CDebugI*, int, const char*, ...);
 int fn_8013B95C(void*, void*);
-extern void* _g_JinxedGame;
-extern void* _g_Game;
-extern char lbl_802CE608[];
-extern char lbl_802CF580[];
-extern char lbl_802CF268[];
-extern char lbl_802CE920[];
-extern void* m_EmptyData__Q25x_std6string;
+extern CGame* _g_JinxedGame;
+extern CGame* _g_Game;
+extern const char* m_EmptyData__Q25x_std6string;
+
+// The method tables
+extern const void* const lbl_802CE608[];  // CCreatureRespawner
+extern const void* const lbl_802CE920[];  // CGenerator
+extern const void* const lbl_802CEC38[];  // CPlayerLineMonitor
+extern const void* const lbl_802CEF50[];  // CPlayerProximityMonitor
+extern const void* const lbl_802CF898[];  // CSoundFollower
+extern const void* const lbl_802CF580[];  // CTracker
+extern const void* const lbl_802CF268[];  // CPlayerProxy
+extern const void* const lbl_802CFBB0[];  // CWavingProjectile
+extern const void* const lbl_802CFEC8[];  // CWindShip
+extern const void* const lbl_802D01E0[];  // CDialogBackground
+extern const void* const lbl_802D04F8[];  // CWings
+
+extern const CProperty lbl_802869FC[];
+extern const CProperty lbl_80286ED8[];
+extern const CProperty lbl_80286FBC[];
+extern const CProperty lbl_80286FCC[];
+extern const CProperty lbl_80286FDC[];
+extern const CProperty lbl_8028709C[];
+
 extern const float lbl_80286938;
 extern const float lbl_80286B34;
 extern const float lbl_8028693C;
 extern float lbl_80286B2C;
-extern const char lbl_802869FC[];
 extern const float lbl_80286B30;
 extern const float lbl_80286B38;
 extern const float lbl_80286B3C;
@@ -96,34 +75,23 @@ extern const float lbl_80286AD8;
 extern const float lbl_80286AF4;
 extern const float lbl_80286AF8;
 extern const char lbl_802869B0[];
-extern char lbl_802A7D00[];
-extern char lbl_802A7E20[];
-extern char lbl_802CEC38[];
-extern char lbl_802CEF50[];
-extern char lbl_802CF898[];
-extern char lbl_802CFEC8[];
-extern char lbl_802D04F8[];
-extern char lbl_802D01E0[];
+extern const CActor::dynamic_cast_info_type lbl_802A7D00;  // CCreature
+extern const CActor::dynamic_cast_info_type lbl_802A7E20;  // CDialogBackground
 extern const float lbl_80287024;
-extern char lbl_80286BE0[];
-extern char lbl_80286BB8[];
-extern char lbl_80286CE8[];
-extern char lbl_80286D28[];
-extern char lbl_80286D84[];
-extern char lbl_80286DDC[];
-extern char lbl_80286E38[];
-extern char lbl_80286E70[];
+extern const char lbl_80286BE0[];
+extern const char lbl_80286BB8[];
+extern const char lbl_80286CE8[];
+extern const char lbl_80286D28[];
+extern const char lbl_80286D84[];
+extern const char lbl_80286DDC[];
+extern const char lbl_80286E38[];
+extern const char lbl_80286E70[];
 extern const float lbl_80286EAC;
-extern char lbl_80286ED8[];
-extern char lbl_80286FBC[];
-extern char lbl_80286FCC[];
-extern char lbl_80286FDC[];
-extern char lbl_80286FEC[];
-extern char lbl_8028709C[];
-extern char lbl_80287224[];
-extern char lbl_80274374[];
-extern char lbl_80309C00[];
-extern char lbl_80309C0C[];
+extern const char lbl_80286FEC[];
+extern const char lbl_80287224[];
+extern const char lbl_80274374[];
+extern CDebugI lbl_80309C00;
+extern CDebugI lbl_80309C0C;
 extern int lbl_8031ECE0;
 extern int lbl_8031ECE8;
 extern int lbl_8031ECF0;
@@ -146,329 +114,264 @@ extern const float lbl_80286F44;
 extern const float lbl_80286EA8;
 extern const float lbl_80287190;
 void __Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorRCQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(void*, const void*);
-void __dt__Q25x_std60list_t8safe_ptr1Z6CActorFv(void*);
-const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 }
 
-typedef void (*VFn1)(void*, int);
+static const CActor::PublicSettingType kAlwaysUpdates = static_cast<CActor::PublicSettingType>(0x80000);  // INFERRED: the name
 
-class CCreatureRespawner {
-public:
-    CCreatureRespawner(void* actor, float range);
-};
+// CActor's list of the actors of a level: 172
+static inline CActorTree* ActorTreeOf(const CLevel* level) { return *reinterpret_cast<CActorTree* const*>(&level->unknown40[132]); }
 
-// 0x801E4414: CCreatureRespawner::__ct
-CCreatureRespawner::CCreatureRespawner(void* actor, float range) {
-    char* self = (char*)this;
+template <const CActor::dynamic_cast_info_type* Type>
+static inline int IsKindOf(const CActor* actor) {
+    const CActor::dynamic_cast_info_type* type = actor->fn_800D221C();
+    int matches = 0;
+    const CActor::dynamic_cast_info_type* wanted = Type;
+    if (wanted == type || (type != 0 && CActor::dynamic_cast_type_is_in_hierarchy(wanted, type->m_parent) != 0))
+        matches = 1;
+    return matches;
+}
+
+// 0x801E4414: CCreatureRespawner::CCreatureRespawner
+extern "C" CCreatureRespawner* __18CCreatureRespawnerPvf(CCreatureRespawner* self, CActor* subject, float delay) {
     __ct__6CActorFv_800BA1C4(self);
-    *(void**)(self + 608) = lbl_802CE608;
-    *(void**)(self + 616) = actor;
-    if (range <= lbl_80286938) {
-        *(float*)(self + 620) = lbl_8028693C;
+    SetMethodTable(self, lbl_802CE608);
+    self->m_subject = subject;
+    if (delay <= lbl_80286938) {
+        self->m_delay = lbl_8028693C;
     } else {
-        *(float*)(self + 620) = range;
+        self->m_delay = delay;
     }
-    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
-    SetPosition__6CActorFRC7vector3(self, (char*)actor + 72);
+    self->AddPublicSetting(kAlwaysUpdates);
+    self->SetPosition(PositionOf(subject));
+    return self;
+}
+
+// 0x801E44A4: the destructor
+extern "C" void fn_801E44A4(CCreatureRespawner* self, int flags) {
+    SetMethodTable(self, lbl_802CE608);
+    delete self->m_subject;
+    self->m_subject = 0;
+    __dt__6CActorFv(self, flags);
+}
+
+static inline float RandomPlace(const float& range, const float& scale) {
+    float limit = range;
+    return limit < lbl_80286ACC ? lbl_80286ACC
+         : limit == lbl_80286ACC ? x_frand__Fff(-scale, scale) * lbl_80286AD0
+         : x_frand__Fff(-limit, limit) * lbl_80286AD0;
+}
+
+// 0x801E4518
+vector3 CGenerator::fn_801E4518() const {
+    vector3 place;
+    place.x = RandomPlace(m_range.x, m_scale.x);
+    place.y = RandomPlace(m_range.y, m_scale.y);
+    place.z = RandomPlace(m_range.z, m_scale.z);
+    return place;
+}
+
+// Writes through a plain reference: the compiler keeps the order of the stores.
+template <class T>
+static inline void Assign(T& field, const T& value) { field = value; }
+
+// 0x801E461C
+int CGenerator::fn_801E461C(void* view) const {
+    vector3 first, second, low, high;
+    // Two opposite corners. Each result goes straight to its place, so the variable of one corner is used again for the next result.
+    float* corner = &second.x;
+    corner[0] = lbl_80286AD4;
+    corner[1] = lbl_80286AD4;
+    corner[2] = lbl_80286AD4;
+    WorldPosition__6CActorCFRC7vector3(&first, this, second);
+    float* otherCorner = &low.x;
+    otherCorner[0] = lbl_80286AD8;
+    otherCorner[1] = lbl_80286AD8;
+    otherCorner[2] = lbl_80286AD8;
+    WorldPosition__6CActorCFRC7vector3(&second, this, low);
+    low.Set(minFloat(first.x, second.x), minFloat(first.y, second.y), minFloat(first.z, second.z));
+    high.Set(maxFloat(first.x, second.x), maxFloat(first.y, second.y), maxFloat(first.z, second.z));
+    return BBoxInView__4viewFRC7vector3RC7vector3(*static_cast<CameraView*>(view), low, high);
+}
+
+// 0x801E4740
+int CGenerator::Generate() {
+    int result = 0;
+    if (m_isOn) {
+        CViewingActor* camera = static_cast<CViewingActor*>(Camera__6CLevelCFi(m_level, 0));
+        void* actors = m_set.m_actors;
+        CSpawnedSet* set = &m_set;
+        Reduce__19CActorList_6CActor_Fv(actors);
+        float zero = lbl_80286AF4;
+        int ok = 1;
+        if (set->m_probability != zero)
+            ok = (x_frand__Fff(zero, lbl_80286AF8) <= set->m_probability);
+        if (ok == 0)
+            goto done;
+        if (set->m_maximumMade > 0)
+            ok = (set->m_madeCount < set->m_maximumMade);
+        if (ok == 0)
+            goto done;
+        if (set->m_maximumAlive > 0)
+            ok = ((unsigned int)set->m_maximumAlive > size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(actors));
+        if (ok == 0)
+            goto done;
+        if (camera != 0 && m_minimumCameraDistance > lbl_80286AF4) {
+            float radius = m_minimumCameraDistance;
+            radius = radius * radius;
+            const vector3* a = &m_position;
+            const vector3* b = &camera->m_position;
+            vector3 way;
+            float x = a->x - b->x;
+            float y = a->y - b->y;
+            float z = a->z - b->z;
+            way.x = x;
+            way.y = y;
+            way.z = z;
+            ok = (way.x * way.x + way.y * way.y + way.z * way.z > radius);
+        }
+        if (!ok)
+            goto done;
+        if (camera && (m_flags & 1))
+            ok = fn_801E461C(&camera->View()) == 0;
+        if (!ok)
+            goto done;
+        if (camera && (m_flags & 2))
+            ok = fn_801E461C(&camera->View());
+        if (!ok)
+            goto done;
+        result = 1;
+        vector3 place = fn_801E4518();
+        vector3 direction = UnscaledWorldDirection(place);
+        CActor* spawned = SpawnActor(lbl_802869B0, set->m_className, 0, &direction);
+        if (spawned != 0) {
+            if (set->m_maximumAlive > 0) {
+                fn_80255538(set->m_actors, spawned);
+                set->m_madeCount += 1;
+            }
+            if (IsKindOf<&lbl_802A7D00>(spawned))
+                goto typed;
+        }
+        spawned = 0;
+    typed:
+        CCreature* creature = static_cast<CCreature*>(spawned);
+        if (creature) {
+            creature->SetNumberOfReincarnationsLeft(0);
+            fn_801CF8A4(creature, this);
+        }
+    }
+done:
+    return result;
+}
+
+// 0x801E4A8C
+void CGenerator::fn_801E4A8C() {
+    float zero = lbl_80286B24;
+    vector3& range = m_range;
+    m_time = zero;
+    m_timeVariation = zero;
+    range.z = zero;
+    range.y = zero;
+    range.x = zero;
+    m_timeLeft = zero;
+    m_minimumCameraDistance = zero;
+    unknown684 = zero;
+    m_flags = 0;
+}
+
+// The shared end of the ParseProperty functions here
+template <class T>
+static inline int ParseOwnOrActorProperty(T* self, CTextFileParser& parser, const CProperty* properties) {
+    int parsed = 0;
+    if (parser.GetProperty(self, properties) != 0)
+        parsed = 1;
+    else if (self->CActor::ParseProperty(parser) != 0)
+        parsed = 1;
+    return parsed;
+}
+
+// 0x801E4AC4
+int CGenerator::fn_801E4AC4(CTextFileParser& parser) { return ParseOwnOrActorProperty(this, parser, lbl_802869FC); }
+
+// 0x801E4B2C: the constructor of CGenerator::CSpawnedSet
+extern "C" CGenerator::CSpawnedSet* __ct__Q210CGenerator11CSpawnedSetFv(CGenerator::CSpawnedSet* self) {
+    Assign(self->m_className, m_EmptyData__Q25x_std6string);
+    self->m_probability = lbl_80286B2C;
+    self->m_maximumAlive = 0;
+    self->m_maximumMade = 0;
+    char allocator[4];
+    __Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorRCQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(self->m_actors, allocator);
+    self->m_madeCount = 0;
+    return self;
+}
+
+// 0x801E4B8C
+void CGenerator::Update(float time) {
+    CActor::Update(time);
+    if (m_isOn != 0) {
+        float left = m_timeLeft - time;
+        m_timeLeft = left;
+        if (left <= lbl_80286B30)
+            StartCountdown(Generate());
+    }
+}
+
+// 0x801E4C04
+void CGenerator::Setup() {
+    CActor::Setup();
+    if (m_time == lbl_80286B34)
+        m_time = lbl_80286B38;
+    StartCountdown(0);
+}
+
+// 0x801E4C5C
+void CGenerator::StartCountdown(int hasGenerated) {
+    if (hasGenerated != 0) {
+        m_timeLeft = m_time;
+        float variation = m_timeVariation;
+        if (variation != lbl_80286B3C)
+            m_timeLeft = m_timeLeft + x_frand__Fff(-variation, variation);
+    } else {
+        m_timeLeft = lbl_80286B40;
+    }
+    float shortest = lbl_80286B44;
+    m_timeLeft = maxFloat(m_timeLeft, shortest);
+}
+
+// 0x801E4CEC: Make
+extern "C" CGenerator* fn_801E4CEC(const char* name, const char* className, const char* geometryFileName) {
+    CGenerator* generator = static_cast<CGenerator*>(operator new(696));
+    __ct__6CActorFPCcPCcPCc_800BA2D4(generator, name, className, geometryFileName);
+    SetMethodTable(generator, lbl_802CE920);
+    CGenerator::CSpawnedSet* set = &generator->m_set;
+    int n = 0;
+    do {
+        __ct__Q210CGenerator11CSpawnedSetFv(set);
+        set++;
+    } while (n-- != 0);
+    generator->fn_801E4A8C();
+    return generator;
+}
+
+// 0x801E4D70
+void CGenerator::fn_801E4D70(CCreature* from, CCreature* to) {
+    void* actors = m_set.m_actors;
+    if (fn_802557C0(actors, from) != 0) {
+        fn_80255644(actors, from);
+        fn_80255538(actors, to);
+    }
 }
 
 extern "C" {
-
-// 0x801E44A4: fn_801E44A4
-void fn_801E44A4(void* self, void* arg2) {
-    char* s = (char*)self;
-    *(void**)(s + 608) = lbl_802CE608;
-    void* actor = *(void**)(s + 616);
-    if (actor != 0) {
-        char* vtbl = *(char**)((char*)actor + 608);
-        ((VFn1)*(void**)(vtbl + 732))((char*)actor + *(short*)(vtbl + 728), 3);
-    }
-    *(int*)(s + 616) = 0;
-    __dt__6CActorFv(self, arg2);
+void __t8safe_ptr1Z6CActor(ActorRef*);
+void destroy_actor_ptr(ActorRef*, int);
 }
 
-// 0x801E4518: fn_801E4518
-void* fn_801E4518(void* self, void* arg2) {
-    char* a = (char*)arg2;
-    Vector3 v;
-    float lim = *(float*)(a + 664);
-    v.x = lim < lbl_80286ACC ? lbl_80286ACC
-          : lim == lbl_80286ACC ? x_frand__Fff(-*(float*)(a + 148), *(float*)(a + 148)) * lbl_80286AD0
-          : x_frand__Fff(-lim, lim) * lbl_80286AD0;
-    lim = *(float*)(a + 668);
-    v.y = lim < lbl_80286ACC ? lbl_80286ACC
-          : lim == lbl_80286ACC ? x_frand__Fff(-*(float*)(a + 152), *(float*)(a + 152)) * lbl_80286AD0
-          : x_frand__Fff(-lim, lim) * lbl_80286AD0;
-    lim = *(float*)(a + 672);
-    v.z = lim < lbl_80286ACC ? lbl_80286ACC
-          : lim == lbl_80286ACC ? x_frand__Fff(-*(float*)(a + 156), *(float*)(a + 156)) * lbl_80286AD0
-          : x_frand__Fff(-lim, lim) * lbl_80286AD0;
-    *(Vector3*)self = v;
-    return self;
-}
-
-// 0x801E461C: fn_801E461C
-int fn_801E461C(void* self, void* arg2) {
-    Vector3 wp1, a, b, c;
-    float* ap = (float*)&a;
-    ap[0] = lbl_80286AD4; ap[1] = lbl_80286AD4; ap[2] = lbl_80286AD4;
-    WorldPosition__6CActorCFRC7vector3(&wp1, self, a);
-    float* bp = (float*)&b;
-    bp[0] = lbl_80286AD8; bp[1] = lbl_80286AD8; bp[2] = lbl_80286AD8;
-    WorldPosition__6CActorCFRC7vector3(&a, self, b);
-    const float* p1 = fn_0x8022DBB4(&wp1.x, &a.x);
-    const float* p2 = fn_0x8022DBB4(&wp1.y, &a.y);
-    const float* p3 = fn_0x8022DBB4(&wp1.z, &a.z);
-    float bx = *p1; float by = *p2; float bz = *p3;
-    b.x = bx; b.y = by; b.z = bz;
-    const float* rx = &max__H1Zf_5x_stdRCX01T1_RCX01(wp1.x, a.x);
-    const float* ry = &max__H1Zf_5x_stdRCX01T1_RCX01(wp1.y, a.y);
-    const float* rz = &max__H1Zf_5x_stdRCX01T1_RCX01(wp1.z, a.z);
-    float cx = *rx; float cy = *ry; float cz = *rz;
-    c.x = cx; c.y = cy; c.z = cz;
-    return BBoxInView__4viewFRC7vector3RC7vector3(arg2, &b, &c);
-}
-
-// 0x801E4740: Generate__10CGeneratorFv
-int Generate__10CGeneratorFv(char* self) {
-    void* camera;
-    char* list;
-    char* hdr;
-    float lo;
-    int ok;
-    int result;
-    result = 0;
-    if (*(char*)(self + 49) == 0)
-        goto done;
-    camera = Camera__6CLevelCFi(*(int*)(self + 88), 0);
-    list = self + 632;
-    hdr = self + 616;
-    Reduce__19CActorList_6CActor_Fv(list);
-    lo = lbl_80286AF4;
-    ok = 1;
-    if (*(float*)(hdr + 4) != lo)
-        ok = (x_frand__Fff(lo, lbl_80286AF8) <= *(float*)(hdr + 4));
-    if (ok == 0)
-        goto done;
-    if (*(int*)(hdr + 12) > 0)
-        ok = (*(int*)(hdr + 36) < *(int*)(hdr + 12));
-    if (ok == 0)
-        goto done;
-    if (*(int*)(hdr + 8) > 0)
-        ok = (*(unsigned int*)(hdr + 8) > (unsigned int)size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(list));
-    if (ok == 0)
-        goto done;
-    if (camera != 0 && *(float*)(self + 680) > lbl_80286AF4) {
-        float radius = *(float*)(self + 680);
-        radius = radius * radius;
-        Vector3* a = (Vector3*)(self + 72);
-        Vector3* b = (Vector3*)((char*)camera + 72);
-        Vector3 diff;
-        float dx = a->x - b->x;
-        float dy = a->y - b->y;
-        float dz = a->z - b->z;
-        diff.x = dx;
-        diff.y = dy;
-        diff.z = dz;
-        float d2 = diff.x * diff.x + diff.y * diff.y + diff.z * diff.z;
-        ok = (d2 > radius);
-    }
-    if (!ok)
-        goto done;
-    if (camera && (*(int*)(self + 688) & 1)) {
-        if (*((char*)camera + 50)) {
-            void* vt = *(void**)((char*)camera + 608);
-            void* base = (char*)vt + 776;
-            short adj = *(short*)base;
-            void* adj_this = (char*)camera + adj;
-            void* arg;
-            if (*(void**)((char*)camera + 124) != 0)
-                arg = (void*)Refresh__6CActorCFv(*(void**)((char*)camera + 124));
-            else
-                arg = 0;
-            typedef void (*Fn)(void*, void*);
-            ((Fn)((void**)base)[1])(adj_this, arg);
-            *(char*)((char*)camera + 50) = 0;
-        }
-        ok = fn_801E461C(self, (char*)camera + 616) == 0;
-    }
-    if (!ok)
-        goto done;
-    if (camera && (*(int*)(self + 688) & 2)) {
-        if (*((char*)camera + 50)) {
-            void* vt = *(void**)((char*)camera + 608);
-            void* base = (char*)vt + 776;
-            short adj = *(short*)base;
-            void* adj_this = (char*)camera + adj;
-            void* arg;
-            if (*(void**)((char*)camera + 124) != 0)
-                arg = (void*)Refresh__6CActorCFv(*(void**)((char*)camera + 124));
-            else
-                arg = 0;
-            typedef void (*Fn)(void*, void*);
-            ((Fn)((void**)base)[1])(adj_this, arg);
-            *(char*)((char*)camera + 50) = 0;
-        }
-        ok = fn_801E461C(self, (char*)camera + 616);
-    }
-    if (!ok)
-        goto done;
-    result = 1;
-    void* spawned;
-    Vector3 tmp;
-    fn_801E4518(&tmp, self);
-    Vector3 dir;
-    UnscaledWorldDirection__6CActorCFRC7vector3(&dir, self, &tmp);
-    spawned = SpawnActor__6CActorFPCcPCcPC7vector3PC7vector3(self, lbl_802869B0, *(void**)(hdr), 0, &dir);
-    if (spawned != 0) {
-        if (*(int*)(hdr + 8) > 0) {
-            fn_80255538(hdr + 16, spawned);
-            *(int*)(hdr + 36) += 1;
-        }
-        void* vt = *(void**)((char*)spawned + 608);
-        short adj = *(short*)((char*)vt + 8);
-        typedef const void* (*Fn2)(void*);
-        const void* info = ((Fn2)*(void**)((char*)vt + 12))((char*)spawned + adj);
-        int matches = 0;
-        const void* type = lbl_802A7D00;
-        if ((type == info) ||
-            (info != 0 && dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(type, *(const void* const*)info) != 0))
-            matches = 1;
-        if (matches)
-            goto typed;
-    }
-    spawned = 0;
-  typed:
-    if (spawned) {
-        SetNumberOfReincarnationsLeft__8CCreatureFi(spawned, 0);
-        fn_801CF8A4(spawned, self);
-    }
-  done:
-    return result;
-}
-
-// 0x801E4A8C: fn_801E4A8C
-void fn_801E4A8C(void* self) {
-    char* s = (char*)self;
-    float v = lbl_80286B24;
-    Vector3& offset = *(Vector3*)(s + 664);
-    *(float*)(s + 656) = v;
-    *(float*)(s + 660) = v;
-    offset.z = v;
-    offset.y = v;
-    offset.x = v;
-    *(float*)(s + 676) = v;
-    *(float*)(s + 680) = v;
-    *(float*)(s + 684) = v;
-    *(int*)(s + 688) = 0;
-}
-
-// 0x801E4AC4: fn_801E4AC4
-int fn_801E4AC4(void* self, void* parser) {
-    int result = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_802869FC) != 0) {
-        result = 1;
-    } else if (ParseProperty__6CActorFR15CTextFileParser(self, parser) != 0) {
-        result = 1;
-    }
-    return result;
-}
-
-// 0x801E4B2C: __ct__Q210CGenerator11CSpawnedSetFv
-void* __ct__Q210CGenerator11CSpawnedSetFv(void* self) {
-    char* s = (char*)self;
-    *(void**)s = m_EmptyData__Q25x_std6string;
-    *(float*)(s + 4) = lbl_80286B2C;
-    *(int*)(s + 8) = 0;
-    *(int*)(s + 12) = 0;
-    char allocator[4];
-    __Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorRCQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(s + 16, allocator);
-    *(int*)(s + 36) = 0;
-    return self;
-}
-
-// 0x801E4B8C: Update__10CGeneratorFf
-void Update__10CGeneratorFf(void* self, float dt) {
-    char* s = (char*)self;
-
-    Update__6CActorFf(self, dt);
-    if (*(unsigned char*)(s + 49) != 0) {
-        float t = *(float*)(s + 676) - dt;
-        *(float*)(s + 676) = t;
-        if (t <= lbl_80286B30) {
-            StartCountdown__10CGeneratorFi(self, Generate__10CGeneratorFv((char*)self));
-        }
-    }
-}
-
-// 0x801E4C04: Setup__10CGeneratorFv
-void Setup__10CGeneratorFv(void* self) {
-    char* s = (char*)self;
-    Setup__6CActorFv(self);
-    if (*(float*)(s + 656) == lbl_80286B34) {
-        *(float*)(s + 656) = lbl_80286B38;
-    }
-    StartCountdown__10CGeneratorFi(self, 0);
-}
-
-// 0x801E4C5C: StartCountdown__10CGeneratorFi
-void StartCountdown__10CGeneratorFi(void* self, int flag) {
-    char* s = (char*)self;
-    if (flag != 0) {
-        *(float*)(s + 676) = *(float*)(s + 656);
-        float bound = *(float*)(s + 660);
-        if (bound != lbl_80286B3C) {
-            *(float*)(s + 676) = *(float*)(s + 676) + x_frand__Fff(-bound, bound);
-        }
-    } else {
-        *(float*)(s + 676) = lbl_80286B40;
-    }
-    float tmp = lbl_80286B44;
-    *(float*)(s + 676) = max__H1Zf_5x_stdRCX01T1_RCX01(*(float*)(s + 676), tmp);
-}
-
-// 0x801E4CEC: fn_801E4CEC
-void* fn_801E4CEC(const char* a, const char* b, const char* c) {
-    char* obj = (char*)__nw__FUi(696);
-    __ct__6CActorFPCcPCcPCc_800BA2D4(obj, a, b, c);
-    *(void**)(obj + 608) = lbl_802CE920;
-    char* p = obj + 616;
-    int n = 0;
-    do {
-        __ct__Q210CGenerator11CSpawnedSetFv(p);
-        p += 40;
-    } while (n-- != 0);
-    fn_801E4A8C(obj);
-    return obj;
-}
-
-// 0x801E4D70: fn_801E4D70
-void fn_801E4D70(void* self, void* arg2, void* arg3) {
-    char* p = (char*)self + 632;
-    if (fn_802557C0(p, arg2) != 0) {
-        fn_80255644(p, arg2);
-        fn_80255538(p, arg3);
-    }
-}
-
-extern char lbl_802CFBB0[];
-void __t8safe_ptr1Z6CActor(void*);
-void destroy_actor_ptr(void*, int);
-Vector3 WorldDirection__6CActorCFRC7vector3(void*, const Vector3*);
-static inline void subtract(Vector3& v, const Vector3& other) {
-    v.x -= other.x;
-    v.y -= other.y;
-    v.z -= other.z;
-}
-
-static inline float dot(const Vector3& a, const Vector3& b) {
+static inline float dot(const vector3& a, const vector3& b) {
     return a.x * b.x + a.y * b.y + a.z * b.z;
 }
 
-}
-
 template <const float& threshold, const float& scale>
-static inline int normalize(Vector3& v) {
+static inline int NormalizeWith(vector3& v) {
     // Retry at a larger scale when the original vector is too short.
     float square = dot(v, v);
     if (square >= threshold) {
@@ -496,24 +399,22 @@ static inline int normalize(Vector3& v) {
     return 0;
 }
 
-extern "C" {
-// Project the player onto the segment, clamping at both endpoints.
-void ComputeScale__18CPlayerLineMonitorFv(void* actor) {
-    char* self = (char*)actor;
-    char* player = (char*)Player__11CJinxedGameCFv(_g_JinxedGame);
-    *(float*)(self + 620) = lbl_80286BC8;
-    const Vector3& pos = *(Vector3*)(player + 72);
+// Projects the player onto the line and stops at both ends.
+void CPlayerLineMonitor::ComputeScale() {
+    CActor* player = Player__11CJinxedGameCFv(_g_JinxedGame);
+    m_fraction = lbl_80286BC8;
+    const vector3& position = player->m_position;
 
-    Vector3 a = pos;
-    subtract(a, *(Vector3*)(self + 624));
-    Vector3 b = pos;
-    subtract(b, *(Vector3*)(self + 636));
-    Vector3 axis = *(Vector3*)(self + 636);
-    subtract(axis, *(Vector3*)(self + 624));
+    vector3 a = position;
+    a -= m_start;
+    vector3 b = position;
+    b -= m_end;
+    vector3 axis = m_end;
+    axis -= m_start;
     float projection = dot(axis, a);
     if (projection < lbl_80286BC8) {
-        *(float*)(self + 620) = lbl_80286BC8;
-        CDebugI_PrintToScreen_802269B0(lbl_80309C0C, lbl_80286BB8, lbl_80286BCC, lbl_80286BD0, *(float*)(self + 620));
+        m_fraction = lbl_80286BC8;
+        CDebugI_PrintToScreen_802269B0(&lbl_80309C0C, lbl_80286BB8, lbl_80286BCC, lbl_80286BD0, m_fraction);
         return;
     } else {
         float nx = -axis.x;
@@ -527,437 +428,415 @@ void ComputeScale__18CPlayerLineMonitorFv(void* actor) {
         axis.z = nz;
         projection = nx * bx + ny * by + nz * bz;
         if (projection < lbl_80286BC8) {
-            *(float*)(self + 620) = lbl_80286BD4;
-            CDebugI_PrintToScreen_802269B0(lbl_80309C0C, lbl_80286BB8, lbl_80286BCC, lbl_80286BD0, *(float*)(self + 620));
+            m_fraction = lbl_80286BD4;
+            CDebugI_PrintToScreen_802269B0(&lbl_80309C0C, lbl_80286BB8, lbl_80286BCC, lbl_80286BD0, m_fraction);
             return;
         } else {
             float distance = x_sqrt__Ff(dot(a, a));
-            normalize<lbl_80286BD8, lbl_80286BDC>(a);
-            axis = *(Vector3*)(self + 636);
-            subtract(axis, *(Vector3*)(self + 624));
+            NormalizeWith<lbl_80286BD8, lbl_80286BDC>(a);
+            axis = m_end;
+            axis -= m_start;
             float length = x_sqrt__Ff(dot(axis, axis));
-            normalize<lbl_80286BD8, lbl_80286BDC>(axis);
-            *(float*)(self + 620) = dot(a, axis) * distance / length;
+            NormalizeWith<lbl_80286BD8, lbl_80286BDC>(axis);
+            m_fraction = dot(a, axis) * distance / length;
         }
     }
-    CDebugI_PrintToScreen_802269B0(lbl_80309C0C, lbl_80286BB8, lbl_80286BCC, lbl_80286BD0, *(float*)(self + 620));
+    CDebugI_PrintToScreen_802269B0(&lbl_80309C0C, lbl_80286BB8, lbl_80286BCC, lbl_80286BD0, m_fraction);
 }
 
+extern "C" {
+// 0x801E51F4
 void fn_801E51F4(int initialize, int priority) {
     if (priority == 65535 && initialize)
         lbl_8031ECE0 = 0;
 }
 
-void fn_801E521C(char* self, void* flags) {
-    *(void**)(self + 608) = lbl_802CEC38;
+// 0x801E521C: the destructor of CPlayerLineMonitor
+void fn_801E521C(CPlayerLineMonitor* self, int flags) {
+    SetMethodTable(self, lbl_802CEC38);
     __dt__6CActorFv(self, flags);
 }
 
-void fn_801E52D8(char*);
-void* fn_801E5294(char*, const char* a, const char* b, const char* c);
+CPlayerLineMonitor* fn_801E5294(CPlayerLineMonitor*, const char* name, const char* className, const char* geometryFileName);
 
-void* fn_801E524C(const char* a, const char* b, const char* c) {
-    char* self = (char*)__nw__FUi(648);
-    return fn_801E5294(self, a, b, c);
+// 0x801E524C: Make
+CPlayerLineMonitor* fn_801E524C(const char* name, const char* className, const char* geometryFileName) {
+    return fn_801E5294(static_cast<CPlayerLineMonitor*>(operator new(648)), name, className, geometryFileName);
 }
 
-void* fn_801E5294(char* self, const char* a, const char* b, const char* c) {
-    __ct__6CActorFPCcPCcPCc_800BA2D4(self, a, b, c);
-    *(void**)(self + 608) = lbl_802CEC38;
-    fn_801E52D8(self);
+// 0x801E5294: the constructor
+CPlayerLineMonitor* fn_801E5294(CPlayerLineMonitor* self, const char* name, const char* className, const char* geometryFileName) {
+    __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
+    SetMethodTable(self, lbl_802CEC38);
+    self->fn_801E52D8();
     return self;
 }
+}
 
-void fn_801E52D8(char* self) {
-    *(void**)(self + 616) = 0;
-    *(float*)(self + 620) = lbl_80286C4C;
-    Vector3& start = *(Vector3*)(self + 624);
-    Vector3& end = *(Vector3*)(self + 636);
+// 0x801E52D8
+void CPlayerLineMonitor::fn_801E52D8() {
+    m_listener = 0;
+    m_fraction = lbl_80286C4C;
+    vector3& start = m_start;
+    vector3& end = m_end;
     start.z = lbl_80286C4C;
     start.y = lbl_80286C4C;
     start.x = lbl_80286C4C;
     end.x = lbl_80286C4C;
     end.y = lbl_80286C4C;
     end.z = lbl_80286C50;
-    SetCollides__6CActorFi(self, 0);
+    SetCollides(0);
 }
 
-void TurnOn__18CPlayerLineMonitorFv(char* self) {
-    Vector3& pos = *(Vector3*)(self + 72);
-    *(Vector3*)(self + 624) = pos;
-    Vector3 dir;
+void CPlayerLineMonitor::TurnOn() {
+    vector3& position = m_position;
+    m_start = position;
+    vector3 direction;
     const float* zero = &lbl_80286C5C;
     const float* forward = &lbl_80286C60;
-    dir.x = *zero;
-    dir.y = *zero;
-    dir.z = *forward;
-    Vector3 world = WorldDirection__6CActorCFRC7vector3(self, &dir);
-    Vector3& end = *(Vector3*)(self + 636);
-    *(unsigned int*)&end.x = *(unsigned int*)&world.x;
-    *(unsigned int*)&end.y = *(unsigned int*)&world.y;
-    *(unsigned int*)&end.z = *(unsigned int*)&world.z;
-    end.x += pos.x;
-    end.y += pos.y;
-    end.z += pos.z;
-    TurnOn__6CActorFv(self);
-    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
+    direction.x = *zero;
+    direction.y = *zero;
+    direction.z = *forward;
+    vector3 world = WorldDirection(direction);
+    vector3& end = m_end;
+    Assign(end, world);
+    end += position;
+    CActor::TurnOn();
+    AddPublicSetting(kAlwaysUpdates);
 }
 
-void TurnOff__18CPlayerLineMonitorFv(char* self) {
-    *(void**)(self + 616) = 0;
-    *(float*)(self + 620) = lbl_80286C64;
-    TurnOff__6CActorFv(self);
-    RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
+void CPlayerLineMonitor::TurnOff() {
+    m_listener = 0;
+    m_fraction = lbl_80286C64;
+    CActor::TurnOff();
+    RemovePublicSetting(kAlwaysUpdates);
 }
 
-void HandleTriggeredLinkEvent__18CPlayerLineMonitorFUcP6CActor(char* self, int id, void* value) {
-    if (id == 79)
-        *(void**)(self + 616) = value;
+void CPlayerLineMonitor::HandleTriggeredLinkEvent(unsigned char event, CActor* other) {
+    if (event == 79)
+        m_listener = other;
 }
 
-void Update__18CPlayerLineMonitorFf(char* self, float dt) {
-    if (self[49]) {
-        ComputeScale__18CPlayerLineMonitorFv(self);
-        char* actor = *(char**)(self + 616);
-        if (actor) {
-            char* table = *(char**)(actor + 608);
-            typedef void (*Notify)(void*, void*, int, void*, int);
-            (*(Notify*)(table + 436))(actor + *(short*)(table + 432), self, 1, self + 620, 0);
+void CPlayerLineMonitor::Update(float) {
+    if (m_isOn) {
+        ComputeScale();
+        CActor* listener = m_listener;
+        if (listener) {
+            listener->HandleMessage(this, 1, &m_fraction, 0);
         } else {
-            Vector3 pos = *(Vector3*)(self + 72);
-            Print__7CDebugIFiPCce(lbl_80309C00, 0, lbl_80286BE0, pos.x, pos.y, pos.z);
+            vector3 position = m_position;
+            Print__7CDebugIFiPCce(&lbl_80309C00, 0, lbl_80286BE0, position.x, position.y, position.z);
         }
     }
 }
 
-void fn_801E5524() {
+extern "C" void fn_801E5524() {
     fn_801E51F4(1, 65535);
 }
 
-// Radial falloff can ignore height or invert the resulting weight.
-void ComputeScale__23CPlayerProximityMonitorFv(void* actor) {
-    char* self = (char*)actor;
-    char* player = (char*)Player__11CJinxedGameCFv(_g_JinxedGame);
-    *(float*)(self + 624) = lbl_80286CDC;
+// Can ignore the height or turn the result around.
+void CPlayerProximityMonitor::ComputeScale() {
+    CActor* player = Player__11CJinxedGameCFv(_g_JinxedGame);
+    m_nearness = lbl_80286CDC;
     if (player) {
-        Vector3 delta = *(Vector3*)(self + 72);
-        subtract(delta, *(Vector3*)(player + 72));
-        if (*(int*)(self + 628))
-            delta.y = lbl_80286CDC;
-        float square = dot(delta, delta);
-        float radius = *(float*)(self + 148) * lbl_80286CE0;
+        vector3 way = m_position;
+        way -= player->m_position;
+        if (m_ignoresHeight)
+            way.y = lbl_80286CDC;
+        float square = dot(way, way);
+        float radius = m_scale.x * lbl_80286CE0;
         if (square <= radius * radius) {
             float distance = x_sqrt__Ff(square);
-            float inner = *(float*)(self + 620);
-            distance = (distance - inner) / (*(float*)(self + 148) * lbl_80286CE0 - inner);
+            float inner = m_minimumRadius;
+            distance = (distance - inner) / (m_scale.x * lbl_80286CE0 - inner);
             inner = lbl_80286CE4 - distance;
-            *(float*)(self + 624) = inner;
-            *(float*)(self + 624) = *(float*)(self + 624) > lbl_80286CE4 ? lbl_80286CE4 : *(float*)(self + 624);
+            m_nearness = inner;
+            m_nearness = m_nearness > lbl_80286CE4 ? lbl_80286CE4 : m_nearness;
         }
-        if (*(int*)(self + 632))
-            *(float*)(self + 624) = lbl_80286CE4 - *(float*)(self + 624);
+        if (m_isInverted)
+            m_nearness = lbl_80286CE4 - m_nearness;
     }
 }
 
-void TurnOn__23CPlayerProximityMonitorFv(char* self) {
-    TurnOn__6CActorFv(self);
-    Vector3& scale = *(Vector3*)(self + 148);
+void CPlayerProximityMonitor::TurnOn() {
+    CActor::TurnOn();
+    vector3& scale = m_scale;
     if (scale.x != scale.y || scale.x != scale.z) {
-        Vector3 pos = *(Vector3*)(self + 72);
-        Print__7CDebugIFiPCce(lbl_80309C00, 0, lbl_80286D28, pos.x, pos.y, pos.z);
-        Print__7CDebugIFiPCce(lbl_80309C00, 0, lbl_80286D84, *(float*)(self + 148) * lbl_80286EA8);
+        vector3 position = m_position;
+        Print__7CDebugIFiPCce(&lbl_80309C00, 0, lbl_80286D28, position.x, position.y, position.z);
+        Print__7CDebugIFiPCce(&lbl_80309C00, 0, lbl_80286D84, m_scale.x * lbl_80286EA8);
     }
-    if (*(float*)(self + 620) > *(float*)(self + 148) * lbl_80286EA8) {
-        Vector3 pos = *(Vector3*)(self + 72);
-        Print__7CDebugIFiPCce(lbl_80309C00, 0, lbl_80286DDC, pos.x, pos.y, pos.z);
-        Print__7CDebugIFiPCce(lbl_80309C00, 0, lbl_80286E38, *(float*)(self + 148) * lbl_80286EA8);
-        *(float*)(self + 620) = lbl_80286EAC;
-        Print__7CDebugIFiPCce(lbl_80309C00, 0, lbl_80286E70);
+    if (m_minimumRadius > m_scale.x * lbl_80286EA8) {
+        vector3 position = m_position;
+        Print__7CDebugIFiPCce(&lbl_80309C00, 0, lbl_80286DDC, position.x, position.y, position.z);
+        Print__7CDebugIFiPCce(&lbl_80309C00, 0, lbl_80286E38, m_scale.x * lbl_80286EA8);
+        m_minimumRadius = lbl_80286EAC;
+        Print__7CDebugIFiPCce(&lbl_80309C00, 0, lbl_80286E70);
     }
-    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
+    AddPublicSetting(kAlwaysUpdates);
 }
 
+extern "C" {
+// 0x801E5810
 void fn_801E5810(int initialize, int priority) {
     if (priority == 65535 && initialize)
         lbl_8031ECE8 = 0;
 }
 
-void Init__23CPlayerProximityMonitorFv(char*);
-void* __ct__23CPlayerProximityMonitorFPCcPCcPCc(char*, const char* a, const char* b, const char* c);
+CPlayerProximityMonitor* __ct__23CPlayerProximityMonitorFPCcPCcPCc(CPlayerProximityMonitor*, const char* name, const char* className, const char* geometryFileName);
 
-void* fn_801E5838(const char* a, const char* b, const char* c) {
-    char* self = (char*)__nw__FUi(640);
-    return __ct__23CPlayerProximityMonitorFPCcPCcPCc(self, a, b, c);
+// 0x801E5838: Make
+CPlayerProximityMonitor* fn_801E5838(const char* name, const char* className, const char* geometryFileName) {
+    return __ct__23CPlayerProximityMonitorFPCcPCcPCc(static_cast<CPlayerProximityMonitor*>(operator new(640)), name, className, geometryFileName);
 }
 
-void* __ct__23CPlayerProximityMonitorFPCcPCcPCc(char* self, const char* a, const char* b, const char* c) {
-    __ct__6CActorFPCcPCcPCc_800BA2D4(self, a, b, c);
-    *(void**)(self + 608) = lbl_802CEF50;
-    Init__23CPlayerProximityMonitorFv(self);
+CPlayerProximityMonitor* __ct__23CPlayerProximityMonitorFPCcPCcPCc(CPlayerProximityMonitor* self, const char* name, const char* className, const char* geometryFileName) {
+    __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
+    SetMethodTable(self, lbl_802CEF50);
+    self->Init();
     return self;
 }
 
-void __dt__23CPlayerProximityMonitorFv(char* self, void* flags) {
-    *(void**)(self + 608) = lbl_802CEF50;
+void __dt__23CPlayerProximityMonitorFv(CPlayerProximityMonitor* self, int flags) {
+    SetMethodTable(self, lbl_802CEF50);
     __dt__6CActorFv(self, flags);
 }
-
-void Init__23CPlayerProximityMonitorFv(char* self) {
-    *(int*)(self + 628) = 0;
-    *(int*)(self + 632) = 0;
-    *(float*)(self + 620) = lbl_80286F44;
-    *(float*)(self + 624) = lbl_80286F44;
-    SetRendered__6CActorFi(self, 0);
-    SetCollides__6CActorFi(self, 0);
-    *(void**)(self + 616) = 0;
-    char* table = *(char**)(self + 608);
-    typedef void (*Callback)(void*);
-    (*(Callback*)(table + 540))(self + *(short*)(table + 536));
 }
 
-void Update__23CPlayerProximityMonitorFf(char* self, float dt) {
-    if (self[49]) {
-        ComputeScale__23CPlayerProximityMonitorFv(self);
-        char* actor = *(char**)(self + 616);
-        if (actor) {
-            char* table = *(char**)(actor + 608);
-            typedef void (*Notify)(void*, void*, int, void*, int);
-            (*(Notify*)(table + 436))(actor + *(short*)(table + 432), self, 1, self + 624, 0);
+void CPlayerProximityMonitor::Init() {
+    m_ignoresHeight = 0;
+    m_isInverted = 0;
+    m_minimumRadius = lbl_80286F44;
+    m_nearness = lbl_80286F44;
+    SetRendered(0);
+    SetCollides(0);
+    m_listener = 0;
+    TurnOff();
+}
+
+void CPlayerProximityMonitor::Update(float time) {
+    if (m_isOn) {
+        ComputeScale();
+        CActor* listener = m_listener;
+        if (listener) {
+            listener->HandleMessage(this, 1, &m_nearness, 0);
         } else {
-            Vector3 pos = *(Vector3*)(self + 72);
-            LogWarning__5CGameFPCce(_g_JinxedGame, lbl_80286CE8, pos.x, pos.y, pos.z);
+            vector3 position = m_position;
+            LogWarning__5CGameFPCce(_g_JinxedGame, lbl_80286CE8, position.x, position.y, position.z);
         }
-        Update__6CActorFf(self, dt);
+        CActor::Update(time);
     }
 }
 
-void TurnOff__23CPlayerProximityMonitorFv(char* self) {
-    *(void**)(self + 616) = 0;
-    TurnOff__6CActorFv(self);
-    RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
+void CPlayerProximityMonitor::TurnOff() {
+    m_listener = 0;
+    CActor::TurnOff();
+    RemovePublicSetting(kAlwaysUpdates);
 }
 
-void HandleTriggeredLinkEvent__23CPlayerProximityMonitorFUcP6CActor(char* self, int id, void* value) {
-    if (id == 79)
-        *(void**)(self + 616) = value;
+void CPlayerProximityMonitor::HandleTriggeredLinkEvent(unsigned char event, CActor* other) {
+    if (event == 79)
+        m_listener = other;
 }
 
-float Strength__23CPlayerProximityMonitorCFv(char* self) {
-    return *(float*)(self + 624);
+float CPlayerProximityMonitor::Strength() const {
+    return m_nearness;
 }
 
-int ParseProperty__23CPlayerProximityMonitorFR15CTextFileParser(void* self, void* parser) {
-    int handled = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80286ED8))
-        handled = 1;
-    else if (ParseProperty__6CActorFR15CTextFileParser(self, parser))
-        handled = 1;
-    return handled;
-}
+int CPlayerProximityMonitor::ParseProperty(CTextFileParser& parser) { return ParseOwnOrActorProperty(this, parser, lbl_80286ED8); }
 
+extern "C" {
+// 0x801E5AF4
 void fn_801E5AF4() {
     fn_801E5810(1, 65535);
 }
 
-void fn_801E5B20(char* self, void* flags) {
-    *(void**)(self + 608) = lbl_802CF898;
-    destroy_actor_ptr(self + 616, 2);
+// 0x801E5B20: the destructor of CSoundFollower
+void fn_801E5B20(CSoundFollower* self, int flags) {
+    SetMethodTable(self, lbl_802CF898);
+    destroy_actor_ptr(&self->m_source, 2);
     __dt__6CActorFv(self, flags);
 }
 
-void fn_801E5BDC(char*);
-
-void* fn_801E5B70(const char* a, const char* b, const char* c) {
-    char* self = (char*)__nw__FUi(632);
-    __ct__6CActorFPCcPCcPCc_800BA2D4(self, a, b, c);
-    *(void**)(self + 608) = lbl_802CF898;
-    __t8safe_ptr1Z6CActor(self + 616);
-    fn_801E5BDC(self);
+// 0x801E5B70: Make
+CSoundFollower* fn_801E5B70(const char* name, const char* className, const char* geometryFileName) {
+    CSoundFollower* self = static_cast<CSoundFollower*>(operator new(632));
+    __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
+    SetMethodTable(self, lbl_802CF898);
+    __t8safe_ptr1Z6CActor(&self->m_source);
+    self->fn_801E5BDC();
     return self;
 }
-
-void fn_801E5BDC(char* self) {
-    *(int*)(self + 628) = 0;
 }
 
-void fn_801E5BE8(void* self) {
+// 0x801E5BDC
+void CSoundFollower::fn_801E5BDC() {
+    m_isPlaying = 0;
+}
+
+// 0x801E5BE8: slot 78 of the method table, SetMode. Gives its arguments on.
+extern "C" void fn_801E5BE8(CActor* self) {
     SetMode__6CActorFii(self);
 }
 
-int fn_801E5C08(void* self, void* parser) {
-    int handled = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80286FBC))
-        handled = 1;
-    else if (ParseProperty__6CActorFR15CTextFileParser(self, parser))
-        handled = 1;
-    return handled;
+int CSoundFollower::fn_801E5C08(CTextFileParser& parser) { return ParseOwnOrActorProperty(this, parser, lbl_80286FBC); }
+
+extern "C" const float lbl_80287020;
+
+// INFERRED: the names
+class CSound {
+public:
+    char unknown0[20];
+    void* m_stream;  // 20
+};
+static inline void* StreamOf(CSounds* sounds, int kind) {
+    CSound* sound = sounds ? fn_80081104(sounds, kind) : 0;
+    return sound ? sound->m_stream : 0;
 }
+static inline bool IsEmpty(const ActorRef& ref) { return reinterpret_cast<void* const*>(&ref)[2] == 0; }
 
-extern const float lbl_80287020;
-
-void fn_801E5C70(char* self, float dt) {
-    char* ptr = self + 616;
-    void* list;
-    if (!*(void**)(ptr + 8))
-        list = 0;
+// 0x801E5C70: the time stands still while the sound plays.
+void CSoundFollower::fn_801E5C70(float time) {
+    ActorRef* source = &m_source;
+    CSounds* sounds;
+    if (IsEmpty(*source))
+        sounds = 0;
     else
-        list = *(void**)((char*)__rf__17safe_ptrCFv(ptr) + 504);
-    char* entry = list ? (char*)fn_80081104(list, 5) : 0;
-    int advance = 0;
-    if (*(int*)(self + 628)) {
-        void* target = entry ? *(void**)(entry + 20) : 0;
-        unsigned int result[4];
-        if (target && !fn_8013B95C(target, result)) {
-            *(int*)(self + 628) = 0;
-            advance = 1;
+        sounds = (*source)->m_sounds.Get();
+    CSound* sound = sounds ? fn_80081104(sounds, 5) : 0;
+    int advances = 0;
+    if (m_isPlaying) {
+        void* stream = sound ? sound->m_stream : 0;
+        unsigned int state[4];
+        if (stream && !fn_8013B95C(stream, state)) {
+            m_isPlaying = 0;
+            advances = 1;
         }
-        if (!advance)
-            Update__6CActorFf(self, lbl_80287020);
+        if (!advances)
+            CActor::Update(lbl_80287020);
     } else {
-        advance = 1;
+        advances = 1;
     }
-    if (advance)
-        Update__6CActorFf(self, dt);
-}
-
-void __dt__8CTrackerFv(char* self, void* flags) {
-    *(void**)(self + 608) = lbl_802CF580;
-    __dt__6CActorFv(self, flags);
-}
-
-}
-
-// 0x801E5D84: CTracker::__ct
-extern "C" void* __8CTracker(const char* a, const char* b, const char* c) {
-    char* self = (char*)__nw__FUi(624);
-    __ct__6CActorFPCcPCcPCc_800BA2D4(self, a, b, c);
-    *(void**)(self + 608) = lbl_802CF580;
-    Initialize__8CTracker(self);
-    return self;
-}
-
-// 0x801E5DE8: CTracker::Initialize
-void Initialize__8CTracker(void* self) {
-    *(int*)((char*)self + 616) = 0;
+    if (advances)
+        CActor::Update(time);
 }
 
 extern "C" {
-void fn_801E5DF4(void* self) {
+void __dt__8CTrackerFv(CTracker* self, int flags) {
+    SetMethodTable(self, lbl_802CF580);
+    __dt__6CActorFv(self, flags);
+}
+
+// 0x801E5D84: Make
+CTracker* __8CTracker(const char* name, const char* className, const char* geometryFileName) {
+    CTracker* self = static_cast<CTracker*>(operator new(624));
+    __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
+    SetMethodTable(self, lbl_802CF580);
+    self->Initialize();
+    return self;
+}
+}
+
+// 0x801E5DE8
+void CTracker::Initialize() {
+    m_isPlaying = 0;
+}
+
+// 0x801E5DF4: slot 78, as above
+extern "C" void fn_801E5DF4(CActor* self) {
     SetMode__6CActorFii(self);
 }
 
-int ParseProperty__8CTrackerFR15CTextFileParser(void* self, void* parser) {
-    int handled = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80286FCC))
-        handled = 1;
-    else if (ParseProperty__6CActorFR15CTextFileParser(self, parser))
-        handled = 1;
-    return handled;
-}
+int CTracker::ParseProperty(CTextFileParser& parser) { return ParseOwnOrActorProperty(this, parser, lbl_80286FCC); }
 
-void Update__8CTrackerFf(char* self, float dt) {
-    int advance = 0;
-    if (*(int*)(self + 616)) {
-        void* list = *(void**)(self + 504);
-        char* entry = list ? (char*)fn_80081104(list, 5) : 0;
-        void* target = entry ? *(void**)(entry + 20) : 0;
-        unsigned int result[4];
-        if (target && !fn_8013B95C(target, result)) {
-            *(int*)(self + 616) = 0;
-            advance = 1;
+void CTracker::Update(float time) {
+    int advances = 0;
+    if (m_isPlaying) {
+        void* stream = StreamOf(m_sounds.Get(), 5);
+        unsigned int state[4];
+        if (stream && !fn_8013B95C(stream, state)) {
+            m_isPlaying = 0;
+            advances = 1;
         }
-        if (!advance)
-            Update__6CActorFf(self, lbl_80287024);
+        if (!advances)
+            CActor::Update(lbl_80287024);
     } else {
-        advance = 1;
+        advances = 1;
     }
-    if (advance)
-        Update__6CActorFf(self, dt);
+    if (advances)
+        CActor::Update(time);
 }
 
-void fn_801E5F44(char* self, void* actor, int type) {
-    if (type == 5)
-        *(int*)(self + 616) = 1;
-    HandlePlayedSound__6CActorFRC10CSoundInfoiii(self, actor, type);
+void CTracker::fn_801E5F44(const CSoundInfo& sound, int kind, int count, int isEnabled) {
+    if (kind == 5)
+        m_isPlaying = 1;
+    CActor::HandlePlayedSound(sound, kind, count, isEnabled);
 }
 
-void __dt__12CPlayerProxyFv(char* self, void* flags) {
-    *(void**)(self + 608) = lbl_802CF268;
+extern "C" {
+void __dt__12CPlayerProxyFv(CPlayerProxy* self, int flags) {
+    SetMethodTable(self, lbl_802CF268);
     __dt__6CActorFv(self, flags);
 }
-}
 
-// 0x801E5FA4: CPlayerProxy::__ct
-extern "C" void* __12CPlayerProxy(const char* a, const char* b, const char* c) {
-    char* self = (char*)__nw__FUi(616);
-    __ct__6CActorFPCcPCcPCc_800BA2D4(self, a, b, c);
-    *(void**)(self + 608) = lbl_802CF268;
-    Initialize__12CPlayerProxy(self);
+// 0x801E5FA4: Make
+CPlayerProxy* __12CPlayerProxy(const char* name, const char* className, const char* geometryFileName) {
+    CPlayerProxy* self = static_cast<CPlayerProxy*>(operator new(616));
+    __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
+    SetMethodTable(self, lbl_802CF268);
+    self->Initialize();
     return self;
 }
-
-// 0x801E6008: CPlayerProxy::Initialize
-void Initialize__12CPlayerProxy(void* self) {
-    (void)self;
 }
 
-extern "C" {
-int fn_801E600C(void* self, void* parser) {
-    int handled = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80286FDC))
-        handled = 1;
-    else if (ParseProperty__6CActorFR15CTextFileParser(self, parser))
-        handled = 1;
-    return handled;
-}
+// 0x801E6008
+void CPlayerProxy::Initialize() {}
 
-void fn_801E6074(void* self, void* actor, int type) {
-    HandlePlayedSound__6CActorFRC10CSoundInfoiii(self, actor, type);
-    if (type == 5) {
-        char* level = (char*)TopmostLevel__5CGameCFUiii(_g_Game, 2, 0, 0);
-        char* target;
+// 0x801E600C
+int CPlayerProxy::fn_801E600C(CTextFileParser& parser) { return ParseOwnOrActorProperty(this, parser, lbl_80286FDC); }
+
+// 0x801E6074: the follower of the sounds waits for this one.
+void CPlayerProxy::fn_801E6074(const CSoundInfo& sound, int kind, int count, int isEnabled) {
+    CActor::HandlePlayedSound(sound, kind, count, isEnabled);
+    if (kind == 5) {
+        CLevel* level = TopmostLevel__5CGameCFUiii(_g_Game, 2, 0, 0);
+        CSoundFollower* follower;
         if (level) {
-            char* found;
-            FirstActorByName__10CActorTreeCFPCc(&found, *(void**)(level + 172), lbl_80286FEC);
-            target = found;
+            CActor* found;
+            FirstActorByName__10CActorTreeCFPCc(&found, ActorTreeOf(level), lbl_80286FEC);
+            follower = static_cast<CSoundFollower*>(found);
         } else {
-            target = 0;
+            follower = 0;
         }
-        if (target) {
-            link__t8safe_ptr1Z6CActorP6CActor(target + 616, self);
-            *(int*)(target + 628) = 1;
+        if (follower) {
+            follower->m_source.Link(this);
+            follower->m_isPlaying = 1;
         }
     }
 }
-}
 
 extern "C" {
-
 extern const float lbl_802870AC, lbl_802870B0, lbl_802870B4, lbl_802870B8;
 extern const float lbl_802870BC, lbl_802870C0, lbl_802870C4;
-extern const Vector3 m_ZeroVector__6CActor;
-char* __opP6CActor__Ct8safe_ptr1Z6CActor(void*);
 float x_ModAngle__Ff(float);
-Vector3* fn_800D22FC(void*);
-void AddPhysics__6CActorFv(void*);
-void x_sincos__FfRfRf(float, float&, float&);
+}
 
-void fn_801E610C(char* self, float dt) {
-    char* owner = *(char**)(self + 520);
-    char* target = owner ? __opP6CActor__Ct8safe_ptr1Z6CActor(owner + 36) : 0;
-    *(float*)(self + 616) = x_ModAngle__Ff(*(float*)(self + 616) + dt * lbl_802870AC);
-    Vector3 direction, adjusted;
+// 0x801E610C
+void CWavingProjectile::fn_801E610C(float time) {
+    CActor* target = m_associates.Get() ? m_associates->m_fingered.Get() : 0;
+    m_angle = x_ModAngle__Ff(m_angle + time * lbl_802870AC);
+    vector3 direction, adjusted;
 
-    // Redirect the current speed toward the target before applying oscillation.
+    // Turns the speed to the target before the wave.
     if (target) {
-        Vector3& velocity = *fn_800D22FC(self);
+        const vector3& velocity = *fn_800D22FC();
         float speed = x_sqrt__Ff(dot(velocity, velocity));
-        Vector3& dest = *(Vector3*)(target + 72);
-        Vector3& pos = *(Vector3*)(self + 72);
-        Vector3& heading = direction;
-        float dx = dest.x - pos.x;
-        float dy = dest.y - pos.y;
-        float dz = dest.z - pos.z;
+        const vector3& destination = target->m_position;
+        const vector3& position = m_position;
+        vector3& heading = direction;
+        float dx = destination.x - position.x;
+        float dy = destination.y - position.y;
+        float dz = destination.z - position.z;
         direction.x = dx;
         direction.y = dy;
         direction.z = dz;
@@ -965,31 +844,30 @@ void fn_801E610C(char* self, float dt) {
         float square = dot(heading, heading);
         int valid = square >= lbl_802870B4;
         if (valid) {
-            float inv = x_1oversqrt__Ff(square);
-            heading.x *= inv;
-            heading.y *= inv;
-            heading.z *= inv;
+            float scale = x_1oversqrt__Ff(square);
+            heading.x *= scale;
+            heading.y *= scale;
+            heading.z *= scale;
         }
-        if (!*(void**)(self + 276))
-            AddPhysics__6CActorFv(self);
+        if (!m_physics)
+            AddPhysics();
         float vx = heading.x * speed;
         float vy = heading.y * speed;
         float vz = heading.z * speed;
         adjusted.x = vx;
         adjusted.y = vy;
         adjusted.z = vz;
-        *(Vector3*)(*(char**)(self + 276) + 28) = adjusted;
+        m_physics->m_velocity = adjusted;
     }
-    char* physics = *(char**)(self + 276);
-    direction = physics ? *(Vector3*)(physics + 28) : m_ZeroVector__6CActor;
+    direction = Velocity(this);
     direction.y = lbl_802870B8;
-    if (normalize<lbl_802870BC, lbl_802870C0>(direction)) {
-        Vector3 up, side, offset, vertical, lateral;
-        Vector3& verticalAxis = up;
+    if (NormalizeWith<lbl_802870BC, lbl_802870C0>(direction)) {
+        vector3 up, side, offset, vertical, lateral;
+        vector3& verticalAxis = up;
         verticalAxis.x = lbl_802870B8;
         verticalAxis.y = lbl_802870C4;
         verticalAxis.z = lbl_802870B8;
-        Vector3& forward = direction;
+        vector3& forward = direction;
         float sideX = forward.y * up.z - forward.z * up.y;
         float sideY = forward.z * up.x - forward.x * up.z;
         float sideZ = forward.x * up.y - forward.y * up.x;
@@ -997,9 +875,9 @@ void fn_801E610C(char* self, float dt) {
         side.y = sideY;
         side.z = sideZ;
         float sine, cosine;
-        x_sincos__FfRfRf(*(float*)(self + 616), sine, cosine);
-        float height = (cosine + cosine) * dt;
-        float width = sine * dt;
+        x_sincos__FfRfRf(m_angle, sine, cosine);
+        float height = (cosine + cosine) * time;
+        float width = sine * time;
         vertical.x = up.x * height;
         vertical.y = up.y * height;
         vertical.z = up.z * height;
@@ -1009,261 +887,237 @@ void fn_801E610C(char* self, float dt) {
         offset.x = vertical.x + lateral.x;
         offset.y = vertical.y + lateral.y;
         offset.z = vertical.z + lateral.z;
-        Vector3& motion = *(Vector3*)(self + 284);
-        motion.x += offset.x;
-        motion.y += offset.y;
-        motion.z += offset.z;
+        vector3& movement = m_movement;
+        movement.x += offset.x;
+        movement.y += offset.y;
+        movement.z += offset.z;
     }
-    Update__6CActorFf(self, dt);
+    CActor::Update(time);
 }
 
-void fn_801E64CC(char* self, void* flags) {
-    *(void**)(self + 608) = lbl_802CFBB0;
+extern "C" {
+// 0x801E64CC: the destructor
+void fn_801E64CC(CWavingProjectile* self, int flags) {
+    SetMethodTable(self, lbl_802CFBB0);
     __dt__6CActorFv(self, flags);
 }
 
-void fn_801E6560(char*);
-
-void* fn_801E64FC(const char* a, const char* b, const char* c) {
-    char* self = (char*)__nw__FUi(624);
-    __ct__6CActorFPCcPCcPCc_800BA2D4(self, a, b, c);
-    *(void**)(self + 608) = lbl_802CFBB0;
-    fn_801E6560(self);
+// 0x801E64FC: Make
+CWavingProjectile* fn_801E64FC(const char* name, const char* className, const char* geometryFileName) {
+    CWavingProjectile* self = static_cast<CWavingProjectile*>(operator new(624));
+    __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
+    SetMethodTable(self, lbl_802CFBB0);
+    self->fn_801E6560();
     return self;
 }
-
-void fn_801E6560(char* self) {
-    *(float*)(self + 616) = lbl_802870F0;
 }
 
-int fn_801E6570(void* self, void* parser) {
-    int handled = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8028709C))
-        handled = 1;
-    else if (ParseProperty__6CActorFR15CTextFileParser(self, parser))
-        handled = 1;
-    return handled;
+// 0x801E6560
+void CWavingProjectile::fn_801E6560() {
+    m_angle = lbl_802870F0;
 }
 
-void fn_801E65D8(int initialize, int priority) {
+// 0x801E6570
+int CWavingProjectile::fn_801E6570(CTextFileParser& parser) { return ParseOwnOrActorProperty(this, parser, lbl_8028709C); }
+
+// 0x801E65D8
+extern "C" void fn_801E65D8(int initialize, int priority) {
     if (priority == 65535 && initialize)
         lbl_8031ECF0 = 0;
 }
 
-void Update__9CWindShipFf(char* self, float dt) {
+struct CJoystick {
+    int unknown0;
+    void* m_state;  // 4
+};
+
+// The time goes faster while the button is held.
+void CWindShip::Update(float time) {
     int active = 0;
-    if (*(void**)(self + 552) && JoystickIsActive__6CActorCFv(self))
+    if (m_joystick && JoystickIsActive())
         active = 1;
     if (active) {
-        char* state = (char*)Joystick__6CActorFv(self);
-        float scale = fn_800863AC(*(void**)(state + 4), 128);
-        dt *= scale + scale + lbl_80287190;
+        CJoystick* joystick = static_cast<CJoystick*>(Joystick__6CActorFv(this));
+        float scale = fn_800863AC(joystick->m_state, 128);
+        time *= scale + scale + lbl_80287190;
     }
-    Update__6CActorFf(self, dt);
+    CActor::Update(time);
 }
 
-void* Make__9CWindShipFPCcPCcPCc(const char* a, const char* b, const char* c) {
-    char* self = (char*)__nw__FUi(616);
-    __ct__6CActorFPCcPCcPCc_800BA2D4(self, a, b, c);
-    *(void**)(self + 608) = lbl_802CFEC8;
+extern "C" {
+CWindShip* Make__9CWindShipFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
+    CWindShip* self = static_cast<CWindShip*>(operator new(616));
+    __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
+    SetMethodTable(self, lbl_802CFEC8);
     return self;
 }
 
+// 0x801E66EC
 void fn_801E66EC() {
     fn_801E65D8(1, 65535);
 }
-
-struct FadeActor {
-    char actor[608];
-    void* vtable;
-    int reserved;
-    float startX, startY, endX, endY;
-    float rise, fall, hold, elapsed;
-    int phase;
-    float blend;
-    char* effect;
-    int requested;
-};
 
 extern float lbl_80287204, lbl_80287208;
 extern float lbl_8028720C, lbl_80287210;
 extern float lbl_80287214, lbl_80287218, lbl_8028721C, lbl_80287220;
 extern const float lbl_80287238, lbl_8028723C, lbl_80287240, lbl_80287244, lbl_80287248;
-int fn_801555B4(void*);
-float x_cos__Ff(float);
+int fn_801555B4(CGame*);
 void fn_8000D2D0(int, int);
-void DrawTexture__13CScreenSpriteFf(void*, float);
+void DrawTexture__13CScreenSpriteFf(CScreenSprite*, float);
+CScreenSprite* __ct__13CScreenSpriteFi(void*, int kind);
 
-static inline void releaseEffect(char* effect) {
-    if (effect) {
-        char* table = *(char**)(effect + 76);
-        (*(VFn1*)(table + 12))(effect + *(short*)(table + 8), 3);
-    }
-}
-
-typedef void (*EffectPair)(void*, float, float);
-
-static inline void setPair(char* effect, float x, float y) {
-    char* table = *(char**)(effect + 76);
-    (*(EffectPair*)(table + 44))(effect + *(short*)(table + 40), x, y);
-}
-
-FadeActor* __ct__17CDialogBackgroundFPCcPCcPCc(FadeActor* self, const char* name, const char* asset, const char* texture) {
-    __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, asset, 0);
-    *(void**)((char*)self + 608) = lbl_802D01E0;
-    *(char**)((char*)self + 656) = 0;
+// The constructor. The third name is a texture here.
+CDialogBackground* __ct__17CDialogBackgroundFPCcPCcPCc(CDialogBackground* self, const char* name, const char* className, const char* texture) {
+    __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, 0);
+    SetMethodTable(self, lbl_802D01E0);
+    Assign<CScreenSprite*>(self->m_sprite, 0);
     float initialX = lbl_80287204;
     float initialY = lbl_80287208;
-    *(float*)((char*)self + 616) = initialX;
-    *(float*)((char*)self + 620) = initialY;
+    Assign(self->m_startX, initialX);
+    Assign(self->m_startY, initialY);
     float endY = lbl_8028720C;
-    *(float*)((char*)self + 624) = initialX;
-    *(float*)((char*)self + 628) = endY;
-    *(float*)((char*)self + 632) = lbl_80287210;
-    *(float*)((char*)self + 636) = lbl_80287214;
-    *(float*)((char*)self + 640) = lbl_80287218;
-    *(float*)((char*)self + 652) = *(float*)((char*)self + 644) = lbl_8028721C;
-    *(int*)((char*)self + 648) = 1;
-    *(int*)((char*)self + 660) = 0;
-    fn_800D6450(self, 114);
-    self->actor[115] = 2;
-    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
-    char* effect = (char*)__ct__13CScreenSpriteFi(__nw__FUi(80), 1);
-    releaseEffect(*(char**)((char*)self + 656));
-    *(char**)((char*)self + 656) = effect;
+    Assign(self->m_endX, initialX);
+    Assign(self->m_endY, endY);
+    Assign(self->m_riseTime, lbl_80287210);
+    Assign(self->m_fallTime, lbl_80287214);
+    Assign(self->m_holdTime, lbl_80287218);
+    self->m_blend = self->m_elapsed = lbl_8028721C;
+    self->m_phase = CDialogBackground::kRising;
+    self->m_isRequested = 0;
+    self->fn_800D6450(114);
+    self->unknown115 = 2;
+    self->AddPublicSetting(kAlwaysUpdates);
+    CScreenSprite* sprite = __ct__13CScreenSpriteFi(operator new(80), 1);
+    delete self->m_sprite;
+    self->m_sprite = sprite;
     if (texture) {
-        typedef void (*SetTexture)(void*, int, const char*);
-        char* table = *(char**)(effect + 76);
-        (*(SetTexture*)(table + 36))(effect + *(short*)(table + 32), 0, texture);
-        char* current = *(char**)((char*)self + 656);
-        char* vtable = *(char**)(current + 76);
-        (*(EffectPair*)(vtable + 52))(current + *(short*)(vtable + 48), initialY, lbl_80287220);
-        *(int*)(*(char**)((char*)self + 656) + 20) = 4;
-        *(int*)(*(char**)((char*)self + 656) + 16) = 0;
-        setPair(*(char**)((char*)self + 656), *(float*)((char*)self + 624), *(float*)((char*)self + 628));
+        sprite->SetTexture(0, texture);
+        self->m_sprite->SetSize(initialY, lbl_80287220);
+        self->m_sprite->unknown20 = 4;
+        self->m_sprite->unknown16 = 0;
+        self->m_sprite->SetPosition(self->m_endX, self->m_endY);
     }
     return self;
 }
+}
 
-static inline char* asFadeActor(char* actor) {
+static inline CDialogBackground* AsDialogBackground(CActor* actor) {
     if (actor) {
-        char* table = *(char**)(actor + 608);
-        typedef void* (*TypeInfo)(void*);
-        int matches = 0;
-        void* info = (*(TypeInfo*)(table + 12))(actor + *(short*)(table + 8));
-        const void* type = lbl_802A7E20;
-        if (type == info || (info &&
-            dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(lbl_802A7E20, *(void**)info)))
-            matches = 1;
-        if (matches)
-            return actor;
+        if (IsKindOf<&lbl_802A7E20>(actor))
+            return static_cast<CDialogBackground*>(actor);
     }
     return 0;
 }
 
-char* DialogBackground__17CDialogBackgroundFR6CLevel(char* level) {
-    char* found;
+// Finds the background of the level, or makes it.
+extern "C" CDialogBackground* DialogBackground__17CDialogBackgroundFR6CLevel(CLevel& level) {
+    CActor* found;
     const char* name = lbl_80287224;
-    FirstActorByName__10CActorTreeCFPCc(&found, *(void**)(level + 172), name);
-    char* actor = found;
+    FirstActorByName__10CActorTreeCFPCc(&found, ActorTreeOf(&level), name);
+    CActor* actor = found;
     if (!actor) {
-        actor = (char*)__ct__17CDialogBackgroundFPCcPCcPCc((FadeActor*)__nw__FUi(664), name, 0, lbl_80274374);
-        SpawnActor__6CLevelFP6CActorP6CActor(level, actor, 0);
+        actor = __ct__17CDialogBackgroundFPCcPCcPCc(static_cast<CDialogBackground*>(operator new(664)), name, 0, lbl_80274374);
+        level.SpawnActor(actor, 0);
     }
-    return asFadeActor(actor);
+    return AsDialogBackground(actor);
 }
 
-void fn_801E69A0(FadeActor* self, float dt) {
-    Update__6CActorFf(self, dt);
-    self->elapsed += dt;
-    // Idle, rising, holding, then falling. A request can reverse the fade.
-    switch (self->phase) {
-    case 0:
-        if (self->requested) {
-            self->phase = 1;
-            self->elapsed = self->blend = lbl_80287238;
+// 0x801E69A0
+void CDialogBackground::fn_801E69A0(float time) {
+    CActor::Update(time);
+    m_elapsed += time;
+    // Idle, rising, holding, then falling. A request can reverse the fall.
+    switch (m_phase) {
+    case kIdle:
+        if (m_isRequested) {
+            m_phase = kRising;
+            m_elapsed = m_blend = lbl_80287238;
         }
         break;
-    case 1:
-        if (self->elapsed >= self->rise) {
-            self->phase = 2;
-            self->blend = lbl_8028723C;
-            self->elapsed = lbl_80287238;
+    case kRising:
+        if (m_elapsed >= m_riseTime) {
+            m_phase = kHolding;
+            m_blend = lbl_8028723C;
+            m_elapsed = lbl_80287238;
         } else {
-            self->blend = self->elapsed / self->rise;
+            m_blend = m_elapsed / m_riseTime;
         }
         break;
-    case 2:
-        if (self->requested) {
-            self->elapsed = lbl_80287238;
-        } else if (self->elapsed >= self->hold) {
-            self->phase = 3;
-            self->blend = lbl_8028723C;
-            self->elapsed = lbl_80287238;
+    case kHolding:
+        if (m_isRequested) {
+            m_elapsed = lbl_80287238;
+        } else if (m_elapsed >= m_holdTime) {
+            m_phase = kFalling;
+            m_blend = lbl_8028723C;
+            m_elapsed = lbl_80287238;
         }
         break;
-    case 3:
-        if (self->requested) {
-            self->phase = 1;
-            self->elapsed = self->blend * self->rise;
-        } else if (self->elapsed >= self->fall) {
-            self->phase = 0;
-            self->elapsed = self->blend = lbl_80287238;
+    case kFalling:
+        if (m_isRequested) {
+            m_phase = kRising;
+            m_elapsed = m_blend * m_riseTime;
+        } else if (m_elapsed >= m_fallTime) {
+            m_phase = kIdle;
+            m_elapsed = m_blend = lbl_80287238;
         } else {
-            self->blend = lbl_8028723C - self->elapsed / self->fall;
+            m_blend = lbl_8028723C - m_elapsed / m_fallTime;
         }
         break;
     }
-    self->requested = 0;
+    m_isRequested = 0;
 }
 
-void fn_801E6B1C(FadeActor* self) {
+// 0x801E6B1C
+void CDialogBackground::fn_801E6B1C() {
     if (!fn_801555B4(_g_JinxedGame)) {
-        Render__6CActorFv(self);
-        float x0 = self->startX, x1 = self->endX;
-        float x = x0 + (lbl_80287244 - x_cos__Ff(self->blend * lbl_80287240)) * lbl_80287248 * (x1 - x0);
-        float y0 = self->startY, y1 = self->endY;
-        float y = y0 + (lbl_80287244 - x_cos__Ff(self->blend * lbl_80287240)) * lbl_80287248 * (y1 - y0);
-        setPair(self->effect, x, y);
+        CActor::Render();
+        float x0 = m_startX, x1 = m_endX;
+        float x = x0 + (lbl_80287244 - x_cos__Ff(m_blend * lbl_80287240)) * lbl_80287248 * (x1 - x0);
+        float y0 = m_startY, y1 = m_endY;
+        float y = y0 + (lbl_80287244 - x_cos__Ff(m_blend * lbl_80287240)) * lbl_80287248 * (y1 - y0);
+        m_sprite->SetPosition(x, y);
         fn_8000D2D0(0, 0);
-        DrawTexture__13CScreenSpriteFf(self->effect, lbl_80287244);
+        DrawTexture__13CScreenSpriteFf(m_sprite, lbl_80287244);
     }
 }
 
-void* fn_801E6C38() {
-    return lbl_802A7E20;
+// 0x801E6C38: slot 1 of the method table. A plain function: the file that defines the first virtual function gets the method table.
+extern "C" const CActor::dynamic_cast_info_type* fn_801E6C38() {
+    return &lbl_802A7E20;
 }
 
-void Render__6CWingsFv(void* self) {
-    void* parent = DrivingMachinePart__6CActorCFv(self);
-    if (parent) {
-        char* link = (char*)FindMachineConnection__6CActorCFP6CActor(parent, self);
-        if (link && *(int*)(link + 236) >= 0 && *(int*)(link + 232) >= 0) {
-            float matrix[16];
-            GetHotPoint__6CActorCFiR7matrix4(parent, *(int*)(link + 232), matrix);
-            SetObjectToWorld__6CActorFRC7matrix4(self, matrix);
+void CWings::Render() {
+    CActor* owner = DrivingMachinePart();
+    if (owner) {
+        CPlacedConnection* connection = static_cast<CPlacedConnection*>(owner->FindMachineConnection(this));
+        if (connection && connection->m_bone >= 0 && connection->m_hotPoint >= 0) {
+            matrix4 place;
+            GetHotPoint__6CActorCFiR7matrix4(owner, connection->m_hotPoint, place);
+            SetObjectToWorld__6CActorFRC7matrix4(this, place);
         }
     }
-    Render__6CActorFv(self);
+    CActor::Render();
 }
 
-void* Make__6CWingsFPCcPCcPCc(const char* a, const char* b, const char* c) {
-    char* self = (char*)__nw__FUi(616);
-    __ct__6CActorFPCcPCcPCc_800BA2D4(self, a, b, c);
-    *(void**)(self + 608) = lbl_802D04F8;
+extern "C" {
+CWings* Make__6CWingsFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
+    CWings* self = static_cast<CWings*>(operator new(616));
+    __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, className, geometryFileName);
+    SetMethodTable(self, lbl_802D04F8);
     return self;
 }
 
-void fn_801E6D20(FadeActor* self, void* flags) {
-    self->vtable = lbl_802D01E0;
-    releaseEffect(self->effect);
+// 0x801E6D20: the destructor of CDialogBackground
+void fn_801E6D20(CDialogBackground* self, int flags) {
+    SetMethodTable(self, lbl_802D01E0);
+    delete self->m_sprite;
     __dt__6CActorFv(self, flags);
 }
 
-char* fn_801E6D8C(char* level) {
-    char* actor;
-    FirstActorByName__10CActorTreeCFPCc(&actor, *(void**)(level + 172), lbl_80287224);
-    return asFadeActor(actor);
+// 0x801E6D8C: finds the background of the level.
+CDialogBackground* fn_801E6D8C(CLevel& level) {
+    CActor* actor;
+    FirstActorByName__10CActorTreeCFPCc(&actor, ActorTreeOf(&level), lbl_80287224);
+    return AsDialogBackground(actor);
 }
-
 }

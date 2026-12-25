@@ -1,98 +1,87 @@
-// Vexx (GJXP51) - Span Area 1: fn_801b6f00
-struct vector3 {
-    float X, Y, Z;
-    vector3(float x, float y, float z) : X(x), Y(y), Z(z) {}
-    vector3() {}
-};
+// Vexx (GJXP51) - Bosses: where the normal Yabu comes back
+// Address: 0x801B6F00
+#include "game/creature_bosses.hpp"
 
-struct Boss {
-    char pad[1408];
-    vector3 pillars[6];
-};
-
-extern "C" {
-    void* Player__6CLevelCFi(void*, int);
-    float x_sqrt__Ff(float);
-    int x_rand2__Fii(int, int);
+static inline int WrapPoint(int point) {
+    if (point < 0) {
+        point = 6 - point;
+    }
+    if (point > 5) {
+        point -= 6;
+    }
+    return point;
 }
 
-static inline int wrap6(int idx) {
-    if (idx < 0) {
-        idx = 6 - idx;
-    }
-    if (idx > 5) {
-        idx -= 6;
-    }
-    return idx;
-}
+namespace Bosses {
 
-extern "C" void GetReappearPoint__Q26Bosses15CBaseNormalYabuFR7vector3(char* self, vector3* outPos) {
-    void* pLevel = *(void**)(self + 88);
-    char* player = (char*)Player__6CLevelCFi(pLevel, 0);
+// The point that is farthest from the player, or one next to it, but not the point where Yabu is.
+void CBaseNormalYabu::GetReappearPoint(vector3& point) {
+    CActor* player = Player__6CLevelCFi(m_level, 0);
 
-    vector3* pillars = (vector3*)(self + 1408);
-    vector3* bossPos = (vector3*)(self + 72);
-    vector3* playerPos = (vector3*)(player + 72);
+    vector3* points = m_points;
+    const vector3* position = &m_position;
+    const vector3* playerPosition = &player->m_position;
 
-    float dy0 = pillars[0].Y - playerPos->Y;
-    float dx0 = pillars[0].X - playerPos->X;
-    float dz0 = pillars[0].Z - playerPos->Z;
-    float maxDist = x_sqrt__Ff(dx0 * dx0 + dy0 * dy0 + dz0 * dz0);
-    int targetIdx = 0;
+    float dy0 = points[0].y - playerPosition->y;
+    float dx0 = points[0].x - playerPosition->x;
+    float dz0 = points[0].z - playerPosition->z;
+    float farthest = x_sqrt__Ff(dx0 * dx0 + dy0 * dy0 + dz0 * dz0);
+    int target = 0;
 
-    float by0 = pillars[0].Y - bossPos->Y;
-    float bx0 = pillars[0].X - bossPos->X;
-    float bz0 = pillars[0].Z - bossPos->Z;
-    float minDist = x_sqrt__Ff(bx0 * bx0 + by0 * by0 + bz0 * bz0);
-    int minDistIdx = 0;
+    float by0 = points[0].y - position->y;
+    float bx0 = points[0].x - position->x;
+    float bz0 = points[0].z - position->z;
+    float nearest = x_sqrt__Ff(bx0 * bx0 + by0 * by0 + bz0 * bz0);
+    int own = 0;
 
     for (int i = 1; i <= 5; ++i) {
-        char* pl = (char*)Player__6CLevelCFi(*(void**)(self + 88), 0);
-        vector3* plPos = (vector3*)(pl + 72);
-        float d = x_sqrt__Ff(
-            (pillars[i].X - plPos->X) * (pillars[i].X - plPos->X) +
-            (pillars[i].Y - plPos->Y) * (pillars[i].Y - plPos->Y) +
-            (pillars[i].Z - plPos->Z) * (pillars[i].Z - plPos->Z));
-        if (d > maxDist) {
-            maxDist = d;
-            targetIdx = i;
+        const vector3* playerNow = &Player__6CLevelCFi(m_level, 0)->m_position;
+        float distance = x_sqrt__Ff(
+            (points[i].x - playerNow->x) * (points[i].x - playerNow->x) +
+            (points[i].y - playerNow->y) * (points[i].y - playerNow->y) +
+            (points[i].z - playerNow->z) * (points[i].z - playerNow->z));
+        if (distance > farthest) {
+            farthest = distance;
+            target = i;
         }
 
-        vector3* bossPos2 = (vector3*)(self + 72);
-        float by = pillars[i].Y - bossPos2->Y;
-        float bx = pillars[i].X - *(float*)(self + 72);
-        float bz = pillars[i].Z - bossPos2->Z;
-        float bd = x_sqrt__Ff(bx * bx + by * by + bz * bz);
-        if (bd < minDist) {
-            minDist = bd;
-            minDistIdx = i;
+        const vector3* positionNow = &m_position;
+        float by = points[i].y - positionNow->y;
+        float bx = points[i].x - m_position.x;
+        float bz = points[i].z - positionNow->z;
+        float ownDistance = x_sqrt__Ff(bx * bx + by * by + bz * bz);
+        if (ownDistance < nearest) {
+            nearest = ownDistance;
+            own = i;
         }
     }
 
-    targetIdx = targetIdx + x_rand2__Fii(-1, 1);
-    targetIdx = wrap6(targetIdx);
+    target = target + x_rand2__Fii(-1, 1);
+    target = WrapPoint(target);
 
-    if (targetIdx == minDistIdx) {
-        targetIdx += (x_rand2__Fii(0, 1) == 0) ? -1 : 1;
-        targetIdx = wrap6(targetIdx);
+    if (target == own) {
+        target += (x_rand2__Fii(0, 1) == 0) ? -1 : 1;
+        target = WrapPoint(target);
     }
 
-    if (targetIdx == *(int*)(self + 1480)) {
-        if (*(int*)(self + 1512) <= 0 && *(int*)(self + 1520) == *(int*)(self + 1524) - 1) {
+    if (target == m_point) {
+        if (unknown1512 <= 0 && unknown1520 == unknown1524 - 1) {
             int sign = (x_rand2__Fii(0, 1) == 0) ? 1 : -1;
-            targetIdx += sign;
-            targetIdx = wrap6(targetIdx);
-            if (targetIdx == minDistIdx) {
+            target += sign;
+            target = WrapPoint(target);
+            if (target == own) {
                 if (sign > 0) {
-                    targetIdx -= 2;
+                    target -= 2;
                 } else {
-                    targetIdx += 2;
+                    target += 2;
                 }
-                targetIdx = wrap6(targetIdx);
+                target = WrapPoint(target);
             }
         }
     }
 
-    int off = targetIdx * 12 + 1408;
-    *outPos = *(vector3*)(self + off);
+    vector3* found = m_points + target;
+    point = *found;
+}
+
 }

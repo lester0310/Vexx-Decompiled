@@ -346,6 +346,11 @@ public:
         return has;
     }
     bool IsInWater() const { return m_isInWater; }
+    bool MovesVertically() const {
+        bool moves = false;
+        if (m_motion && MotionHas(0xA0)) moves = true;
+        return moves;
+    }
 
     // 616: the modes that the creature has (Setup), and its state
     unsigned unknown616 : 12;

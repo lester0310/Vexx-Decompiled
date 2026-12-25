@@ -1,226 +1,174 @@
-// Vexx (GJXP51) - Shadow minion modes and its companion creature
+// Vexx (GJXP51) - Bosses: modes of the monster Yabu; the big fireball of the second normal Yabu
 // Range: 0x801C0004 - 0x801C07A8 (1956 bytes, 33 functions)
-#include "game/creature.hpp"
+#include "game/creature_bosses.hpp"
 
+// CActor::SetAnimationMultiplier and UseGroundInfo. The shared class does not have the first number, nor the second function.
 extern "C" {
-void* __nw__FUi(unsigned int size);
-void setAnimationMultiplier(ActorBase*, int, float);
-void UseGroundInfo__6CActorFi(ActorBase*, int);
-void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(ActorBase*, int);
-void ResetTargets__10CGeneralAiFv(Creature*);
-void fn_801D3518(ActorTarget*, Creature*);
+void setAnimationMultiplier(CActor*, int, float);
+void UseGroundInfo__6CActorFi(CActor*, int);
 }
 
-// A delay picked at random around a base value.
-struct RandomDelay {
-    float base, spread, duration, elapsed;
-    void Reset() {
-        duration = base + x_frand__Fff(-spread, spread);
-        duration = maxFloat(duration, 0.0f);
-        elapsed = 0.0f;
-    }
-};
+namespace Bosses {
 
-// One value per remaining health point.
-template <int N> struct HealthTable {
-    float values[N];
-    float At(int index) const { return values[index]; }
-};
-
-struct ShadowMinion : Creature {
-    int word1400[62];
-    RandomDelay attackDelay;        // 1648
-    int word1664[8];
-    int hitCount;                   // 1696
-    int repeats;                    // 1700
-    int word1704;
-    HealthTable<15> speeds;         // 1708
-    HealthTable<28> waits;          // 1768
-    char byte1880[2];
-    unsigned char wounded;                  // 1882
-    unsigned char charging;                 // 1883
-};
-
-extern "C" {
-void fn_801C0004(ShadowMinion* self) {
+void CMonsterYabu::fn_801C0004(float) {
     const float chaseTime = 0.2f;
-    if (self->ModeTime() > chaseTime)
-        fn_801D3518(&self->target1368, 0);
-    if (self->animationDone)
-        self->V76(4);
+    if (ModeTime() > chaseTime)
+        m_turnTarget.fn_801D3518(0);
+    if (m_animationHasEnded)
+        SetMode(4);
 }
 
-void fn_801C008C(ShadowMinion* self) {
-    if (self->HealthPoints() < 2.0f)
-        self->wounded = true;
-    self->V116();
+void CMonsterYabu::fn_801C008C() {
+    if (HealthOf(this) < 2.0f)
+        m_isAlmostDead = true;
+    TurnOnCollisionWithPlayer();
 }
 
-void fn_801C00F8(ShadowMinion* self) {
-    Level* level = self->level;
-    ActorTarget* prey = &self->target1368;
-    fn_801D3518(prey, Player__6CLevelCFi(level, 0));
+void CMonsterYabu::fn_801C00F8() {
+    CLevel* level = m_level;
+    CTarget* target = &m_turnTarget;
+    target->fn_801D3518(Player__6CLevelCFi(level, 0));
 }
 
-void fn_801C013C(ShadowMinion* self) {
-    if (self->animationDone)
-        self->V76(27);
+void CMonsterYabu::fn_801C013C(float) {
+    if (m_animationHasEnded)
+        SetMode(27);
 }
 
-void fn_801C0184(ShadowMinion*) {}
-void fn_801C0188(ShadowMinion*) {}
+void CMonsterYabu::fn_801C0184() {}
+void CMonsterYabu::fn_801C0188() {}
 
-void fn_801C018C(ShadowMinion* self) {
-    if (self->animationDone) {
-        if (self->repeats > 0) {
-            self->repeats--;
-            self->V76(26);
+void CMonsterYabu::fn_801C018C(float) {
+    if (m_animationHasEnded) {
+        if (m_repeats > 0) {
+            m_repeats--;
+            SetMode(26);
         } else {
-            self->repeats = -1;
-            self->V76(4);
+            m_repeats = -1;
+            SetMode(4);
         }
     }
 }
 
-void fn_801C0210(ShadowMinion* self) { self->attackDelay.Reset(); }
-void fn_801C0284(ShadowMinion*) {}
+void CMonsterYabu::fn_801C0210() { m_attackPeriod.Restart(); }
+void CMonsterYabu::fn_801C0284() {}
 
-void fn_801C0288(ShadowMinion* self) {
-    if (self->animationDone)
-        self->V76(4);
+void CMonsterYabu::fn_801C0288(float) {
+    if (m_animationHasEnded)
+        SetMode(4);
 }
 
-void fn_801C02D0(ShadowMinion*) {}
+void CMonsterYabu::fn_801C02D0() {}
 
-void fn_801C02D4(ShadowMinion* self) {
-    ResetTargets__10CGeneralAiFv(self);
-    const HealthTable<15>& speeds = self->speeds;
-    setAnimationMultiplier(self, 1, speeds.At((int)self->HealthPoints() - 1));
+void CMonsterYabu::fn_801C02D4() {
+    ResetTargets();
+    const CHealthTable<5>& speeds = m_animationSpeeds;
+    setAnimationMultiplier(this, 1, speeds.At((int)HealthOf(this) - 1));
 }
 
-void fn_801C0344(ShadowMinion* self) { setAnimationMultiplier(self, 1, 1.0f); }
-void fn_801C0370(ShadowMinion* self) { ResetTargets__10CGeneralAiFv(self); }
+void CMonsterYabu::fn_801C0344() { setAnimationMultiplier(this, 1, 1.0f); }
+void CMonsterYabu::fn_801C0370() { ResetTargets(); }
 
-void fn_801C0390(ShadowMinion* self) {
-    if (self->animationDone)
-        self->V76(8);
+void CMonsterYabu::fn_801C0390(float) {
+    if (m_animationHasEnded)
+        SetMode(8);
 }
 
-void fn_801C03D8(ShadowMinion*) {}
-void fn_801C03DC(ShadowMinion*) {}
+void CMonsterYabu::fn_801C03D8() {}
+void CMonsterYabu::fn_801C03DC() {}
 
-void fn_801C03E0(ShadowMinion* self) {
-    if (self->animationDone)
-        self->V76(32);
+void CMonsterYabu::fn_801C03E0(float) {
+    if (m_animationHasEnded)
+        SetMode(32);
 }
 
-void fn_801C0428(ShadowMinion*) {}
-void fn_801C042C(ShadowMinion*) {}
+void CMonsterYabu::fn_801C0428() {}
+void CMonsterYabu::fn_801C042C() {}
 
-void fn_801C0430(ShadowMinion* self) {
-    float time = self->ModeTime();
-    const HealthTable<28>& waits = self->waits;
-    if (time > waits.At((int)self->HealthPoints() - 1))
-        self->V76(12);
+void CMonsterYabu::fn_801C0430(float) {
+    float time = ModeTime();
+    const CHealthTable<5>& waits = m_waitTimes;
+    if (time > waits.At((int)HealthOf(this) - 1))
+        SetMode(12);
 }
 
-void fn_801C04C8(ShadowMinion*) {}
-void fn_801C04CC(ShadowMinion* self) { self->hitCount++; }
+void CMonsterYabu::fn_801C04C8() {}
+void CMonsterYabu::fn_801C04CC() { m_hitCount++; }
 
-void fn_801C04DC(ShadowMinion* self) {
-    if (self->animationDone)
-        self->V76(12);
+void CMonsterYabu::fn_801C04DC(float) {
+    if (m_animationHasEnded)
+        SetMode(12);
 }
 
-void ExitJumpTurnMode__Q26Bosses12CMonsterYabuFv(ShadowMinion* self) {
-    setAnimationMultiplier(self, 1, 1.0f);
-    self->speed = 1.0f;
-    UseGroundInfo__6CActorFi(self, 0);
-    self->charging = false;
+void CMonsterYabu::ExitJumpTurnMode() {
+    setAnimationMultiplier(this, 1, 1.0f);
+    m_speedMultiplier = 1.0f;
+    UseGroundInfo__6CActorFi(this, 0);
+    m_isCharging = false;
 }
 
-void ExitHitReactionMode__Q26Bosses12CMonsterYabuFv(ShadowMinion*) {}
+void CMonsterYabu::ExitHitReactionMode() {}
 
-// The follower code below was a separate source file. Its constants start with
-// this word, which nothing in the game reads.
+}
+
+// The code below was a separate source file. Its constants start with this word, which nothing in the game reads.
+extern "C" {
 extern const float lbl_80282DF8;
 const float lbl_80282DF8 = 0.0f;
 
-void __dt_t8safe_ptr1Z6CActor(ActorPtr*, int);
-void __ct__17safe_ptr_6CActor_FP6CActor(ActorPtr*, void*);
-Creature* __cl__Ct8safe_ptr1Z6CActor(const ActorPtr*);
-extern void* const lbl_802BD360[];
-extern const char lbl_80282BC8[], lbl_80282B84[];
-}
+typedef Bosses::CNormalYabu2::CYabuBigFireball CYabuBigFireball;
 
-// A minion that follows the player and belongs to another creature.
-struct Follower : ActorBase {
-    void* const* modes;             // 608
-    int word612[145];
-    float reach;                    // 1192
-    int word1196[51];
-    Creature* player;               // 1400
-    Vec3 lastPosition;              // 1404
-    ActorPtr owner;                 // 1416
-    unsigned char flag1428, flag1429, flag1430;
-};
+void __dt_t8safe_ptr1Z6CActor(ActorRef*, int);
+void __ct__17safe_ptr_6CActor_FP6CActor(ActorRef*, CActor*);
+extern const void* const lbl_802BD360[];  // the method table of CYabuBigFireball
+extern const CActorModeInfo lbl_80282BC8[];
+extern const CActorModeInfoList lbl_80282B84;
+void fn_801C3840(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
+void __dt__9CCreatureFv(CCreature*, int);
 
-extern "C" {
-void fn_801C3840(Follower*, const char*, const char*, const char*);
-void __dt__9CCreatureFv(Follower*, int);
-void Setup__9CCreatureFv(Follower*);
-float MovingSpeed__9CCreatureCFv(Follower*);
-
-void __dt__Q36Bosses12CNormalYabu216CYabuBigFireballFv(Follower* self, int flags) {
-    self->modes = lbl_802BD360;
-    __dt_t8safe_ptr1Z6CActor(&self->owner, 2);
+void __dt__Q36Bosses12CNormalYabu216CYabuBigFireballFv(CYabuBigFireball* self, int flags) {
+    SetMethodTable(self, lbl_802BD360);
+    __dt_t8safe_ptr1Z6CActor(&self->m_owner, 2);
     __dt__9CCreatureFv(self, flags);
 }
 
-Follower* Make__Q36Bosses12CNormalYabu216CYabuBigFireballFPCcPCcPCc(const char* name, const char* geometry, const char* animation) {
-    Follower* self = (Follower*)__nw__FUi(sizeof(Follower));
-    fn_801C3840(self, name, geometry, animation);
-    self->modes = lbl_802BD360;
-    self->player = 0;
-    self->lastPosition.Set(0.0f, 0.0f, 0.0f);
-    __ct__17safe_ptr_6CActor_FP6CActor(&self->owner, 0);
-    self->flag1428 = false;
-    self->flag1429 = false;
-    self->flag1430 = false;
+CYabuBigFireball* Make__Q36Bosses12CNormalYabu216CYabuBigFireballFPCcPCcPCc(const char* name, const char* className, const char* geometryFileName) {
+    CYabuBigFireball* self = static_cast<CYabuBigFireball*>(operator new(sizeof(CYabuBigFireball)));
+    fn_801C3840(self, name, className, geometryFileName);
+    SetMethodTable(self, lbl_802BD360);
+    self->m_player = 0;
+    self->m_lastPosition.Set(0.0f, 0.0f, 0.0f);
+    __ct__17safe_ptr_6CActor_FP6CActor(&self->m_owner, 0);
+    self->unknown1428 = false;
+    self->m_isFast = false;
+    self->unknown1430 = false;
     return self;
 }
-
-void Setup__Q36Bosses12CNormalYabu216CYabuBigFireballFv(Follower* self) {
-    Setup__9CCreatureFv(self);
-    self->reach = -1.0f;
-    self->player = Player__6CLevelCFi(self->level, 0);
-    self->lastPosition = Player__6CLevelCFi(self->level, 0)->position;
-    self->settings548 |= 0x140;
-    AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
 }
 
-int BounceAndDamagePlayerOnCollision__Q36Bosses12CNormalYabu216CYabuBigFireballCFv(Follower*) { return 0; }
+namespace Bosses {
 
-struct Slots {
-    int word0;
-    unsigned capacity, used;
-    bool HasRoom() const { return used <= capacity; }
-};
-
-struct Owner : Creature {
-    int word1400[38];
-    Slots slots;                    // 1552
-};
-
-// 0x801C06F8: turn speed; faster while the owner is at full strength.
-float MovingSpeed__Q36Bosses12CNormalYabu216CYabuBigFireballCFv(Follower* self) {
-    const float fastTurn = 7.0f;
-    Owner* owner = (Owner*)__cl__Ct8safe_ptr1Z6CActor(&self->owner);
-    if (owner && owner->slots.HasRoom() && owner->HealthPoints() == 1.0f && self->flag1429)
-        return fastTurn;
-    return MovingSpeed__9CCreatureCFv(self);
+void CNormalYabu2::CYabuBigFireball::Setup() {
+    CCreature::Setup();
+    unknown1192 = -1.0f;
+    m_player = Player__6CLevelCFi(m_level, 0);
+    m_lastPosition = Player__6CLevelCFi(m_level, 0)->m_position;
+    m_alsoIgnores |= 0x140;
+    AddPublicSetting(static_cast<PublicSettingType>(0x80000));
 }
 
-const char* ModeTable__Q26Bosses12CNormalYabu2CFv() { return lbl_80282BC8; }
-const char* ModeHierarchy__Q26Bosses12CNormalYabu2CFv() { return lbl_80282B84; }
+int CNormalYabu2::CYabuBigFireball::BounceAndDamagePlayerOnCollision() const { return 0; }
+
+// 0x801C06F8: faster for a boss with one health point.
+float CNormalYabu2::CYabuBigFireball::MovingSpeed() const {
+    const float fastSpeed = 7.0f;
+    const CBaseNormalYabu* owner = static_cast<const CBaseNormalYabu*>(m_owner());
+    if (owner && owner->m_fireballs.HasRoom() && HealthOf(owner) == 1.0f && m_isFast)
+        return fastSpeed;
+    return CCreature::MovingSpeed();
+}
+
+const CActorModeInfo* CNormalYabu2::ModeTable() const { return lbl_80282BC8; }
+const CActorModeInfoList* CNormalYabu2::ModeHierarchy() const { return &lbl_80282B84; }
+
 }

@@ -21,6 +21,28 @@ public:
 inline CCreature* Player(const CActor* actor) { return static_cast<CCreature*>(Player__6CLevelCFi(actor->m_level, 0)); }
 inline const CAttackingPlayer& Attacker(const CActor& player) { return static_cast<const CAttackingPlayer&>(player); }
 
+// The simplest enemy: no field and no mode of its own
+class CSimpleCreature : public CCreature {
+public:
+    CSimpleCreature(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CSimpleCreature();
+
+    void fn_801CC49C(float time);              // slot 2, PS2: Update
+    int fn_801CC5B0(CTextFileParser& parser);  // slot 46, PS2: ParseProperty
+};
+
+// The base of the bosses. The symbol of its constructor at 0x801CF80C has the name of CCreature by mistake: it sets the table
+// lbl_802C1AE0, and __dt__Q26Bosses9CBaseYabuFv of the PS2 build calls the destructor of CBossCreature.
+class CBossCreature : public CCreature {
+public:
+    CBossCreature(const char* name, const char* className, const char* geometryFileName) __asm__("__ct__9CCreatureFPCcPCcPCc");
+    virtual ~CBossCreature();
+
+    void fn_801CC6C8();  // slot 5, PS2: Render
+
+    int m_drawsShadow;  // 1400; the alignment makes the class 1408 bytes long
+};
+
 // Blows the player away or sucks the player in, in a cone in front of it.
 class CSnuffle : public CCreature {
 public:
@@ -265,6 +287,7 @@ inline bool IsDead(const CActor* actor) {
     if (!actor->m_health.Get() || actor->m_health->m_health <= 0.0f) isDead = true;
     return isDead;
 }
+inline float HealthOf(const CActor* actor) { return actor->m_health.Get() ? actor->m_health->m_health : 0.0f; }
 inline bool IsAttackable(const CActor* actor) { return (actor->m_settings & 0x40000) != 0; }
 
 inline const vector3& Velocity(const CActor* actor) { return actor->m_physics ? actor->m_physics->m_velocity : CActor::m_ZeroVector; }
@@ -273,12 +296,19 @@ inline void SetVelocity(CActor* actor, const vector3& velocity) {
     if (!actor->m_physics) actor->AddPhysics();
     actor->m_physics->m_velocity = velocity;
 }
-// CLevel has no field for it yet: 56
+// CLevel has no fields for them yet
+struct ActorList { int words[5]; };
+inline ActorList& ChasersOf(CLevel* level) { return *reinterpret_cast<ActorList*>(&level->unknown440[460]); }  // 900
+inline ActorList& TargetsOf(CLevel* level) { return *reinterpret_cast<ActorList*>(&level->unknown440[480]); }  // 920
 inline float GravityOf(const CLevel* level) { return *reinterpret_cast<const float*>(&level->unknown40[16]); }
 
 inline bool HasNoSpecialties(const CActor* actor) { return actor->m_specialties.Get() == 0; }
 inline CTouchedGround* Touched(const CActor* actor) {
     return HasNoSpecialties(actor) ? 0 : static_cast<CTouchedGround*>(actor->m_specialties->m_groundInfo);
+}
+
+inline int HasShadow(const CActor* actor) {
+    return actor->m_specialties.Get() ? reinterpret_cast<int>(actor->m_specialties->m_shadow) : 0;
 }
 
 inline float Absolute(float value) { return value < 0.0f ? -value : value; }
@@ -398,6 +428,38 @@ inline void AimBeyondPlayer(CCreature* creature, float factor) {
     vector3 point(toPlayer.x * factor + player->Position().x, player->Position().y, toPlayer.z * factor + player->Position().z);
     creature->m_turnTarget.Set(point);
     creature->m_moveTarget.Set(point);
+}
+
+// Is there a player, at a height that this creature can reach?
+inline bool FliesFree(const CActor* actor) {
+    bool flies = true;
+    if (!(actor->m_settings & 0x80000)) flies = false;
+    return flies;
+}
+inline bool HasReachablePlayer(const CActor* actor) {
+    if (!Player__6CLevelCFi(actor->m_level, 0)) return false;
+    if (!FliesFree(actor)) {
+        const float reach = 20.0f;
+        if (Absolute(Player__6CLevelCFi(actor->m_level, 0)->m_position.y - actor->m_position.y) > reach) return false;
+    }
+    return true;
+}
+
+extern "C" {
+extern const CProperty lbl_80283B54[], lbl_802831B8[], lbl_80283218[], lbl_80283354[];
+}
+// The property tables of CCreature. Three of them count from the first field of a group.
+inline bool ParsePropertyGroup(CTextFileParser& parser, void* group, const CProperty* properties) {
+    bool parsed = false;
+    if (parser.GetProperty(group, properties)) parsed = true;
+    return parsed;
+}
+inline bool ParseCreatureProperty(CCreature* creature, CTextFileParser& parser) {
+    return parser.GetProperty(creature, lbl_80283B54)
+        || ParsePropertyGroup(parser, &creature->unknown640, lbl_802831B8)
+        || ParsePropertyGroup(parser, &creature->m_leashDistance, lbl_80283218)
+        || ParsePropertyGroup(parser, &creature->m_idleTime, lbl_80283354)
+        || creature->CActor::ParseProperty(parser);
 }
 
 #endif
