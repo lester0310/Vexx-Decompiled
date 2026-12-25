@@ -183,6 +183,7 @@ Step 5 was split into 5a and 5b on 2026-12-25, by the owner's wish, because a po
 - **Fields come from evidence:** accessors, constructors, and the same class in other files. One header for each class; stand-in classes of single files go away. A field without evidence stays `unknownN`.
 - **Risk:** turning functions into methods can change registers. Every file needs its matching checks, and a file that does not match keeps its old form with a note.
 - **Trial with `CActor` done on 2026-12-25:** 20 of 20 files exact. Results and estimate: [`2026-12-25-cactor-trial.md`](2026-12-25-cactor-trial.md). The rest of 5a still needs the go-ahead.
+- **Creatures, 2026-12-25:** 37 files use `CCreature`; 22 of the list have no creature code. Results and wanted additions to `actor.hpp`: [`2026-12-25-creature-classes.md`](2026-12-25-creature-classes.md).
 - **`CPlayerObject` and two hard files, 2026-12-25:** 58 player files, `region` and `portal` exact; 16 files went back. Results and new estimate: [`2026-12-25-cplayerobject.md`](2026-12-25-cplayerobject.md). The rest still needs the go-ahead.
 
 **5b. Data values.** Write the data of `main.dol` in the source, with its type, its name and in the file that owns it. Until now the source mostly points to an address (`lbl_8025C6B4`), and the build takes the value
@@ -192,6 +193,8 @@ from the owner's own copy.
   a size and a type; (5) what is not identified yet, by reading the code that uses it.
 - **Rule for original content:** small constants, texts and tables that the code needs go in the source. Large blocks of original content stay out of this repository; a port reads them from the player's own
   `main.dol` and converts byte order and addresses. Each such block gets an entry here with its address, size and use. In doubt, ask the owner.
+- **Survey done on 2026-12-25** (what each piece is, which file owns it, risks, recommended order): [`2026-12-25-data-survey.md`](2026-12-25-data-survey.md). Kept out: 0x8028B4E0 (65,536, debug font), 0x8029B500 (5,408, its glyph table),
+  0x8029E6A0 (7,968, Nintendo's AX sound program). Try one method table before the rest of 5a: all 428 lie in one block, which may give a cyclic link order.
 - **Check:** `main.dol` stays identical, and `complete_data` in `report.json` rises. Changing who owns `.rodata` can break the link order: see the note on `.rodata` in `AGENTS.md`.
 
 Data that is not complete in the source, measured on 2026-12-25 (complete: 234,052 of 828,936 bytes, 28.2%). The kinds come from an automatic sorting and are estimates:
@@ -209,6 +212,7 @@ Data that is not complete in the source, measured on 2026-12-25 (complete: 234,0
 Joining changes the order of code and constants, so it goes one file at a time and last.
 
 **7. The rest.** Functions without a PS2 counterpart (GameCube code, copies, removed features) get an INFERRED name from what they do, or keep their address.
+860 names for the two areas with the fewest names are researched and approved, not applied yet: [`2026-12-25-name-proposals.md`](2026-12-25-name-proposals.md).
 
 ## Goals
 
