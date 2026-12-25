@@ -60,7 +60,7 @@ void __dt__10CYabuGuardFv(CreatureTable* self) {
 }
 
 // 0x801E38C4 (120 bytes)
-FlinkTable* __ct__10CYabuGuardFPCcPCcPCc(int type, int name, int file) {
+FlinkTable* Make__10CYabuGuardFPCcPCcPCc(int type, int name, int file) {
     FlinkTable* enemy = static_cast<FlinkTable*>(operator new(1416));
     fn_801C3840(reinterpret_cast<CreatureTable*>(enemy), type, name, file);
     enemy->table = lbl_802CDC48;
@@ -230,7 +230,7 @@ void AdvanceFlankMode__10CYabuGuardFf(Creature* self) {
 
 // 0x801E3FD8 (56 bytes)
 void EnterRecoverMode__10CYabuGuardFv(Creature* self) {
-    fn_801CEF1C(self);
+    EnterRecoverMode__9CCreatureFv(self);
     self->speed = 1.5f;
 }
 

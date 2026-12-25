@@ -10,7 +10,7 @@ extern const char* lbl_802A7B88;
 extern const char* lbl_802A7B8C;
 extern const float lbl_8027DA48; // 1.0f
 
-void fn_8019CEC0(void* self);
+void Setup__Q28MiniGame16CMiniGameRefereeFv(void* self);
 void link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
 int x_strcmp__FPCcT0(const char* a, const char* b);
 void fn_802256C0(char** it);
@@ -26,7 +26,7 @@ void fn_8019F194(char* self) {
     char* cur;
     char** pCur = &cur;
     char* sp = self + 0x3D8;
-    fn_8019CEC0(self);
+    Setup__Q28MiniGame16CMiniGameRefereeFv(self);
 
     for (int i = 0; i < 4; i++) {
         link__t8safe_ptr1Z6CActorP6CActor(sp, 0);

@@ -69,7 +69,7 @@ void fn_8023AD50(CGeometryResourceManager*, unsigned int index, const char* path
 ArgsIterator fn_8023AE1C(ArgsList*);
 ArgsIterator fn_8023AE2C(ArgsList*);
 ArgsIterator fn_8023AE38(ArgsIterator first, ArgsIterator last, ArgsIndex index);
-void fn_8023AE88(ArgsList*, const CArgsLink&);
+void push_back__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FRCQ224CGeometryResourceManager9CArgsLink(ArgsList*, const CArgsLink&);
 ArgsIterator fn_8023AF28(ArgsList*, ArgsIterator);
 void RegisterGeometryResource__21CResourceCacheManagerFUi();
 extern Game* _g_Game;
@@ -87,7 +87,7 @@ public:
 };
 
 extern "C" {
-int fn_800AAC5C(CGeometryResourceManager* self, unsigned int index, CArgsLink& args);
+int _FindArgs__24CGeometryResourceManagerFUiRQ224CGeometryResourceManager9CArgsLink(CGeometryResourceManager* self, unsigned int index, CArgsLink& args);
 CArgsLink* __ct__Q224CGeometryResourceManager9CArgsLinkFUiiSc(CArgsLink* self, unsigned int index, int argument, signed char flag);
 CArgsLink* __ct__Q224CGeometryResourceManager9CArgsLinkFv(CArgsLink* self);
 CMesh* fn_800AAD5C(Iff* iff, int argument, signed char flag);
@@ -110,7 +110,7 @@ void CGeometryResourceManager::AsyncCallback(const char* data, int size, unsigne
         if (seekForm__3IffFPCci(&iff, "MESH", 0)) {
             CArgsLink args;
             __ct__Q224CGeometryResourceManager9CArgsLinkFv(&args);
-            fn_800AAC5C(lbl_802A6280, index, args);
+            _FindArgs__24CGeometryResourceManagerFUiRQ224CGeometryResourceManager9CArgsLink(lbl_802A6280, index, args);
             resource->mesh = fn_800AAD5C(&iff, args.argument, args.flag);
             exitForm__3IffPointer(&iff);
         }
@@ -141,12 +141,12 @@ struct GeometryManagerWords {
 };
 
 extern "C" {
-CGeometryResourceManager* fn_800AA9AC(void* storage, CMemoryManager* memory);
+CGeometryResourceManager* __ct__24CGeometryResourceManagerFR14CMemoryManager(void* storage, CMemoryManager* memory);
 
 // 0x800AA8C0 (88 bytes): Install__24CGeometryResourceManagerFv
-void fn_800AA8C0() {
+void Install__24CGeometryResourceManagerFv() {
     CGeometryResourceManager** slot = &lbl_802A6280;
-    CGeometryResourceManager* manager = fn_800AA9AC(__nw__FUi(116), lbl_803097F4);
+    CGeometryResourceManager* manager = __ct__24CGeometryResourceManagerFR14CMemoryManager(__nw__FUi(116), lbl_803097F4);
     CMemoryManager* memory = manager->memory;
     *slot = manager;
     lbl_802A7E48 = memory;
@@ -165,7 +165,7 @@ void fn_800AA970(unsigned int index, void* handle, int bytes) {
 }
 
 // 0x800AA9AC (120 bytes): __ct__24CGeometryResourceManagerFR14CMemoryManager
-CGeometryResourceManager* fn_800AA9AC(void* storage, CMemoryManager* memory) {
+CGeometryResourceManager* __ct__24CGeometryResourceManagerFR14CMemoryManager(void* storage, CMemoryManager* memory) {
     GeometryManagerWords* self = static_cast<GeometryManagerWords*>(storage);
     fn_8023A1E4(reinterpret_cast<CGeometryResourceManager*>(self), memory, 1000,
                 CGeometryResourceManager::AsyncCallback);
@@ -211,12 +211,12 @@ void _PreserveArgs__24CGeometryResourceManagerFUiiSc(CGeometryResourceManager* s
     if (found == fn_8023AE2C(&self->arguments)) {
         CArgsLink args;
         __ct__Q224CGeometryResourceManager9CArgsLinkFUiiSc(&args, index, argument, flag);
-        fn_8023AE88(&self->arguments, args);
+        push_back__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FRCQ224CGeometryResourceManager9CArgsLink(&self->arguments, args);
     }
 }
 
 // 0x800AAC5C (216 bytes): _FindArgs__24CGeometryResourceManagerFUiRQ224CGeometryResourceManager9CArgsLink
-int fn_800AAC5C(CGeometryResourceManager* self, unsigned int index, CArgsLink& args) {
+int _FindArgs__24CGeometryResourceManagerFUiRQ224CGeometryResourceManager9CArgsLink(CGeometryResourceManager* self, unsigned int index, CArgsLink& args) {
     ArgsIterator found = fn_8023AE38(fn_8023AE1C(&self->arguments), fn_8023AE2C(&self->arguments), index);
     if (found == fn_8023AE2C(&self->arguments))
         return 0;

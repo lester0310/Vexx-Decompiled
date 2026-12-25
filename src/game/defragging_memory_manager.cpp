@@ -164,9 +164,9 @@ void* SplitNode__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_st
 extern void fn_8024AEEC(void*, void*, ...);
 extern void fn_8024AEFC(void*, void*, ...);
 
-// 0x8012C220 (168 bytes): fn_8012C220 — iterate list at self+24; for each
+// 0x8012C220 (168 bytes): CheckHeap__24CDefraggingMemoryManagerCFv — iterate list at self+24; for each
 // item whose +20 word is 0, call fn_8024ACFC(item).
-void fn_8012C220(void* self) {
+void CheckHeap__24CDefraggingMemoryManagerCFv(void* self) {
     char* list = (char*)self + 24;
     void* tmp;
     void* it;
@@ -196,7 +196,7 @@ extern int print_defrag_usage(const char*, ...) __asm__("x_printf__FPCce");
 // 0x8012C2C8 (372 bytes): Report__24CDefraggingMemoryManagerCFv — dump defragging memory manager stats
 // and block list via x_printf.
 void Report__24CDefraggingMemoryManagerCFv(void* self) {
-    fn_8012C220(self);
+    CheckHeap__24CDefraggingMemoryManagerCFv(self);
     x_printf__FPCce("-----HEAP DUMP BEGIN-----\n");
     DefragUsage* usage = (DefragUsage*)self;
     print_defrag_usage("Heap status: %d/%d or %5.3f full.\n", usage->total - usage->used, usage->total,
@@ -313,8 +313,8 @@ static inline void DefragAbsorb(void* list, DefragListIter into, DefragListIter 
 }
 
 extern "C" {
-// 0x8012C43C (660 bytes): fn_8012C43C — compact/defragment two free blocks.
-int fn_8012C43C(void* object) {
+// 0x8012C43C (660 bytes): Defragment__24CDefraggingMemoryManagerFv — compact/defragment two free blocks.
+int Defragment__24CDefraggingMemoryManagerFv(void* object) {
     DefragManager* self = (DefragManager*)object;
     DefragListIter first = defrag_end(self->list);
     DefragListIter second = defrag_end(self->list);
@@ -397,9 +397,9 @@ void* __ct__24CDefraggingMemoryManagerFUiPFR14CMemoryManagerPvUi_vPvb(DefragMana
 extern void* fn_8012CA80(void*, void*);
 extern DefragIter fn_8012CA90_sret(void*, void*, ...) __asm__("fn_8012CA90");
 
-// 0x8012C9C0 (192 bytes): fn_8012C9C0 — free a block in defragging memory
+// 0x8012C9C0 (192 bytes): FreeMemory__24CDefraggingMemoryManagerFUi — free a block in defragging memory
 // manager, subtract its size from self+60, zero its fields, and coalesce.
-void fn_8012C9C0(void* self, void* handle) {
+void FreeMemory__24CDefraggingMemoryManagerFUi(void* self, void* handle) {
     DefragBlockInfo* blk = (DefragBlockInfo*)fn_8012CA80(self, handle);
     *(unsigned int*)((char*)self + 60) -= blk->size;
     *blk = DefragBlockInfo(blk->size, blk->ptr, 0, 0, 0, 0);
@@ -411,8 +411,8 @@ void* fn_8012CA80(void* first, void* second) {
     return second;
 }
 
-// 0x8012CA88 (8 bytes): fn_8012CA88 — lwz r3, 0x4(r4): reads offset 4 of the second argument
-int fn_8012CA88(void* first, void* second) {
+// 0x8012CA88 (8 bytes): LookUp__24CDefraggingMemoryManagerCFUi — lwz r3, 0x4(r4): reads offset 4 of the second argument
+int LookUp__24CDefraggingMemoryManagerCFUi(void* first, void* second) {
     return *(int*)((char*)second + 4);
 }
 

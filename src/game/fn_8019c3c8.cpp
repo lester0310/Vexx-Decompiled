@@ -67,7 +67,7 @@ static inline void pushNode(void* v, const NodeT& n) {
 }
 
 extern "C" {
-void* fn_8019C3C8(char* self, char* level) {
+void* __ct__Q38MiniGame20CFallAwayGameReferee14CFallAwayArenaFP6CLevel(char* self, char* level) {
     CActorTree::CIterator it; // 36(r1)
     int j;                    // 40(r1)
     // Frame spacer: an 8-byte local whose address escapes only after j's,

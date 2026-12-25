@@ -4,7 +4,7 @@ extern "C" {
 extern void* lbl_802BC4E8;
 void fn_801CF850(void*, int);
 
-void fn_801B3508(char* self, int flags) {
+void __dt__Q26Bosses5CSumoFv(char* self, int flags) {
     *(void**)(self + 0x260) = &lbl_802BC4E8;
     ((safe_ptr<CActor>*)(self + 0x5e4))->~safe_ptr();
     ((safe_ptr<CActor>*)(self + 0x580))->~safe_ptr();

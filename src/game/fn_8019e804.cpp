@@ -4,7 +4,7 @@ extern const int lbl_8027D788[];                    // property table
 int GetProperty__15CTextFileParserFPvPC9CProperty(void* parser, void* object, const void* properties);
 int ParseProperty__6CActorFR15CTextFileParser(void* self, void* parser);
 
-int fn_8019E804(void* self, void* parser) {
+int ParseProperty__Q28MiniGame16CMiniGameRefereeFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8027D788))
         result = 1;

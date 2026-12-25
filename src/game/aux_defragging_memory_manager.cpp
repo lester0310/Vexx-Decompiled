@@ -185,7 +185,7 @@ void* fn_8012CD28(void* out, void* self, void** iterPtr, unsigned int size, void
     return out;
 }
 
-// 0x8012CE94 (168 bytes): fn_8012CE94 — identical to fn_8012C220.
+// 0x8012CE94 (168 bytes): fn_8012CE94 — identical to CheckHeap__24CDefraggingMemoryManagerCFv.
 void fn_8012CE94(void* self) {
     char* list = (char*)self + 24;
     void* tmp;
@@ -333,7 +333,7 @@ extern void* fn_8012D690(void*, void*);
 extern DefragIter fn_8012D6A0_sret(void*, void*, ...) __asm__("fn_8012D6A0");
 extern DefragIter fn_8012D0B0_sret(void*, DefragIter, ...) __asm__("fn_8012D0B0");
 
-// 0x8012D5D0 (192 bytes): fn_8012D5D0 — identical to fn_8012C9C0.
+// 0x8012D5D0 (192 bytes): fn_8012D5D0 — identical to FreeMemory__24CDefraggingMemoryManagerFUi.
 void fn_8012D5D0(void* self, void* handle) {
     DefragBlockInfo* blk = (DefragBlockInfo*)fn_8012D690(self, handle);
     *(unsigned int*)((char*)self + 60) -= blk->size;

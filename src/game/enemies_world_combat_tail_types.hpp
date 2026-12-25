@@ -656,7 +656,7 @@ public:
     virtual void unused11();
     virtual void unused12();
     bool HasTarget() const { return !disabled && actor; }
-    void Finish() __asm__("fn_80218614");
+    void Finish() __asm__("ResetRenderToTexture__14CShadowManagerFv");
     int IsDrawing() const __asm__("fn_80218690");
 };
 class CPS2ShadowManager : public CShadowManager {

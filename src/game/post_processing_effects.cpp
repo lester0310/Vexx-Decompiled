@@ -222,7 +222,7 @@ extern "C" {
 void InitRenderToTexture__14CShadowManagerFv(CShadowManager* self) { self->active = 1; }
 
 // 0x80218614: keeps the far plane in front of the near plane
-void fn_80218614(CShadowManager* self) {
+void ResetRenderToTexture__14CShadowManagerFv(CShadowManager* self) {
     float nearest, farthest;
     self->active = 0;
     view* camera = self->View();

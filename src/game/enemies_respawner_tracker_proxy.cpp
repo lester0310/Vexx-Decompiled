@@ -401,8 +401,8 @@ void fn_801E4B8C(void* self, float dt) {
     }
 }
 
-// 0x801E4C04: fn_801E4C04
-void fn_801E4C04(void* self) {
+// 0x801E4C04: Setup__10CGeneratorFv
+void Setup__10CGeneratorFv(void* self) {
     char* s = (char*)self;
     Setup__6CActorFv(self);
     if (*(float*)(s + 656) == lbl_80286B34) {

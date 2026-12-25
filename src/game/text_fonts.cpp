@@ -8,7 +8,7 @@ extern void* _g_Game;
 extern void __ct__Q25x_std6stringFPCc(void*, const char*);
 extern void NormalizePath__5CGameFRQ25x_std6string(void*);
 extern void* __nw__FUi(unsigned int);
-extern int fn_80124654(void*, const char*);
+extern int FindFontId__6CFontsCFPCc(void*, const char*);
 extern void* safe_cfont_ctor(void*, void*);
 extern void push_back__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__FRCP5CFont(void*, void*);
 extern void Print__7CDebugIFiPCce(void*, int, const char*, ...);
@@ -17,9 +17,9 @@ extern void Delete__Q25x_std6stringFv(void*);
 extern const char lbl_8026E954[];
 extern char lbl_80309C00[];
 
-// 0x80124384 (256 bytes): fn_80124384 — look up or load a CFont by normalized
+// 0x80124384 (256 bytes): Add__6CFontsFPCc — look up or load a CFont by normalized
 // path into the font vector at self+4/+8, returning its index (or 0 on empty name).
-int fn_80124384(void* self, const char* name) {
+int Add__6CFontsFPCc(void* self, const char* name) {
     int idx = 0;
     if (name != 0 && name[0] != 0) {
         char buf[0x108];
@@ -30,7 +30,7 @@ int fn_80124384(void* self, const char* name) {
         int str[2];
         __ct__Q25x_std6stringFPCc(str, fullPath);
         NormalizePath__5CGameFRQ25x_std6string(str);
-        idx = fn_80124654(self, (const char*)str[0]);
+        idx = FindFontId__6CFontsCFPCc(self, (const char*)str[0]);
         if (idx == 0) {
             idx = (*(void***)((char*)self + 8) - *(void***)((char*)self + 4));
             void* font = safe_cfont_ctor(__nw__FUi(0x20), (void*)str[0]);
@@ -56,9 +56,9 @@ static inline bool parser_is_open(void* p) {
     return *(void**)((char*)p + 0x894) != 0;
 }
 
-// 0x80124484 (248 bytes): fn_80124484 — open text file via CPlainTextFileParser,
-// report error if file handle at +0x894 is null, else load each font line via fn_80124384.
-void fn_80124484(void* self, const char* filename) {
+// 0x80124484 (248 bytes): AddListedFonts__6CFontsFPCc — open text file via CPlainTextFileParser,
+// report error if file handle at +0x894 is null, else load each font line via Add__6CFontsFPCc.
+void AddListedFonts__6CFontsFPCc(void* self, const char* filename) {
     char parser[0x14c0];
     const char* path = DataFileName__5CGameCFPCc(_g_Game, filename);
     __ct__20CPlainTextFileParserFPCc(parser, path);
@@ -67,7 +67,7 @@ void fn_80124484(void* self, const char* filename) {
     } else {
         int str = m_EmptyData__Q25x_std6string;
         while (GetNext__20CPlainTextFileParserFPQ25x_std6string(parser, &str) != 0) {
-            fn_80124384(self, (const char*)str);
+            Add__6CFontsFPCc(self, (const char*)str);
             Print__7CDebugIFiPCce(lbl_80309C00, 0, lbl_8026E98C, (void*)str);
         }
         if (str != m_EmptyData__Q25x_std6string) {
@@ -92,10 +92,10 @@ extern void fn_80247CD8(void*);
 extern void fn_80247A80(void*, int);
 extern void __builtin_delete(void*);
 
-// 0x801245C4 (144 bytes): fn_801245C4 — CFonts dtor: delete each element via
+// 0x801245C4 (144 bytes): __dt__6CFontsFv — CFonts dtor: delete each element via
 // virtual dtor at +28 (vtable +8/+12, arg 3), pop via fn_80247CD8, destroy
 // vector via fn_80247A80(self, 2), and conditionally __builtin_delete(self).
-void fn_801245C4(void* self, int flags) {
+void __dt__6CFontsFv(void* self, int flags) {
     x_std::vector<void*>* fonts = (x_std::vector<void*>*)self;
     while (fonts->end() > fonts->begin()) {
         void* item = fonts->back();
@@ -123,9 +123,9 @@ struct PointerEntries {
     char*& At(int i) { return first[i]; }
 };
 
-// 0x80124654 (176 bytes): fn_80124654 — CFonts::FindFont: search entries
+// 0x80124654 (176 bytes): FindFontId__6CFontsCFPCc — CFonts::FindFont: search entries
 // 1..N-1 for x_stricmp(entry->name, name) == 0; returns index or 0.
-int fn_80124654(void* self, const char* name) {
+int FindFontId__6CFontsCFPCc(void* self, const char* name) {
     int result = 0;
     if (name != 0 && name[0] != 0) {
         int i = 1;

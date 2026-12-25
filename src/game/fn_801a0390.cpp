@@ -8,7 +8,7 @@ void* FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, void*, void*, int, int, int, int);
 void fn_8019F818(void*, void*);
 
-void fn_801A0390(void* a, void* b, int count) {
+void PlayerLosesRings__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjecti(void* a, void* b, int count) {
     int v = *(int*)((char*)b + 0x5bc);
     fn_8019ED04(a, b, -count);
     void* res = fn_8019ECF0(a, b);

@@ -64,7 +64,7 @@ struct CDerivedActor {
     int m_408;               // 1032
 };
 
-extern "C" CDerivedActor* fn_8019EF88(CDerivedActor* self) {
+extern "C" CDerivedActor* __ct__Q28MiniGame17CRingsGameRefereeFv(CDerivedActor* self) {
     fn_8019CDCC(self, 3);
     self->m_vtable = lbl_802B7348;
     self->m_name = m_EmptyData__Q25x_std6string;

@@ -118,8 +118,8 @@ void Open__17CCompiledTextPartFPCv(CompiledTextPart* self, const void* data) {
     }
 }
 
-// 0x8012DC1C (268 bytes): fn_8012DC1C — CCompiledTextPart::Get(int&, int).
-int fn_8012DC1C(void* self, int* out, int index) {
+// 0x8012DC1C (268 bytes): Get__17CCompiledTextPartCFRii — CCompiledTextPart::Get(int&, int).
+int Get__17CCompiledTextPartCFRii(void* self, int* out, int index) {
     int ok = 1;
     switch (((int*)self)[1]) {
     case 5: {
@@ -423,7 +423,7 @@ int fn_8012E130(void* self, void* out) {
 // 0x8012E274 (52 bytes): Initialize__23CCompiledTextFileParserFv — zero ten
 // words. Self-return keeps the destination pseudo live (mr r9,r3 base copy);
 // ascending stores let ProDG's scheduler emit retail's 0x24-first order
-// (initializer-return lever, as fn_8012ECAC).
+// (initializer-return lever, as __ct__14CRenderCounterFv).
 void* Initialize__23CCompiledTextFileParserFv(void* self) {
     int* p = (int*)self;
     p[0] = 0;
@@ -529,10 +529,10 @@ int fn_8012E46C(void* self, void* out, int index) {
 }
 extern void fn_80015E00(void*, const void*, unsigned int);
 
-// 0x8012E4C8 (140 bytes): fn_8012E4C8 — for format 12 and *offset < self[8],
+// 0x8012E4C8 (140 bytes): GetNext__17CCompiledTextPartCFRQ25x_std6stringRi — for format 12 and *offset < self[8],
 // read 2-byte length from data + *offset, copy string via fn_80015E00, and
 // advance *offset by length + 3.
-int fn_8012E4C8(void* self, void* out, int* offset) {
+int GetNext__17CCompiledTextPartCFRQ25x_std6stringRi(void* self, void* out, int* offset) {
     int result = 0;
     if (((int*)self)[1] == 12) {
         int off = *offset;
@@ -552,9 +552,9 @@ int fn_8012E4C8(void* self, void* out, int* offset) {
 extern const char lbl_8027002C[];
 extern const char lbl_80270034[];
 
-// 0x8012E554 (236 bytes): fn_8012E554 — CCompiledTextPart::Get(bool&):
-// handle tag 4 (raw bool byte), numeric via fn_8012DC1C, or tag 11 ("true"/"false").
-int fn_8012E554(void* self, int* out) {
+// 0x8012E554 (236 bytes): GetBoolean__17CCompiledTextPartCFRi — CCompiledTextPart::Get(bool&):
+// handle tag 4 (raw bool byte), numeric via Get__17CCompiledTextPartCFRii, or tag 11 ("true"/"false").
+int GetBoolean__17CCompiledTextPartCFRi(void* self, int* out) {
     char* s = (char*)self;
     int ok = 0;
     if (*(int*)(s + 4) == 4) {
@@ -562,7 +562,7 @@ int fn_8012E554(void* self, int* out) {
         ok = 1;
     } else {
         int tmp;
-        if (fn_8012DC1C(self, &tmp, 0) != 0) {
+        if (Get__17CCompiledTextPartCFRii(self, &tmp, 0) != 0) {
             *out = (tmp != 0) ? 1 : 0;
             ok = 1;
         } else if (*(int*)(s + 4) == 11) {
@@ -583,9 +583,9 @@ int fn_8012E554(void* self, int* out) {
     }
     return ok;
 }
-extern int fn_8012DC1C_2arg(void*, void*) __asm__("fn_8012DC1C");
+extern int fn_8012DC1C_2arg(void*, void*) __asm__("Get__17CCompiledTextPartCFRii");
 
-// 0x8012E640 (76 bytes): fn_8012E640 — parse via fn_8012DC1C(self, &slot);
+// 0x8012E640 (76 bytes): fn_8012E640 — parse via Get__17CCompiledTextPartCFRii(self, &slot);
 // when it returns non-zero, *out = slot and the result is 1, else 0.
 int fn_8012E640(void* self, void* out) {
     int result = 0;

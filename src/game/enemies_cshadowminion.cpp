@@ -177,7 +177,7 @@ void __dt__Q36Bosses12CNormalYabu216CYabuBigFireballFv(Follower* self, int flags
     __dt__9CCreatureFv(self, flags);
 }
 
-Follower* __ct__Q36Bosses12CNormalYabu216CYabuBigFireballFPCcPCcPCc(const char* name, const char* geometry, const char* animation) {
+Follower* Make__Q36Bosses12CNormalYabu216CYabuBigFireballFPCcPCcPCc(const char* name, const char* geometry, const char* animation) {
     Follower* self = (Follower*)__nw__FUi(sizeof(Follower));
     fn_801C3840(self, name, geometry, animation);
     self->modes = lbl_802BD360;

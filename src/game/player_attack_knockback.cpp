@@ -16,7 +16,7 @@ struct Player {
 };
 
 extern "C" {
-int fn_800D01BC(void*);
+int PlayAnyModeAnimation__6CActorFv(void*);
 
 int PlayAnyModeAnimation__13CPlayerObjectFv(Player* self) {
     if (self->GetMode() == 2 ||
@@ -30,7 +30,7 @@ int PlayAnyModeAnimation__13CPlayerObjectFv(Player* self) {
             goto ret_one;
         }
     }
-    return fn_800D01BC(self);
+    return PlayAnyModeAnimation__6CActorFv(self);
 ret_one:
     return 1;
 }

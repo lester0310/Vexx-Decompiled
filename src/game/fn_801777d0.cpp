@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - fn_801777d0
 // Address: 0x801777D0 - 0x80177D00 (size 0x530)
-// Symbol: fn_801777D0
+// Symbol: UpdateFPCameraPosition__13CPlayerObjectFv
 //
 // PS2 name: CPlayerObject::UpdateFPCameraPosition (medium)
 // Built with -mps-float. Owns .rodata 0x8027A52C-0x8027A550, so the float constants must stay literals.
@@ -116,7 +116,7 @@ struct CPlayerObject : CActor {
 
 // Places the first-person camera: a point beside and in front of the head, pulled back to the head when a
 // wall or fluid is in the way, with both camera points eased towards their goals.
-extern "C" void fn_801777D0(CPlayerObject* self) {
+extern "C" void UpdateFPCameraPosition__13CPlayerObjectFv(CPlayerObject* self) {
     const float side = 0.75f;
     bool blocked = false;
     float height = 0.8f;

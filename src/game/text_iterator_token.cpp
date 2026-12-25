@@ -1,7 +1,7 @@
 extern "C" {
 void Update__6CActorFf(void*, float);
 
-void fn_801A0B64(void* self, float dt) {
+void Update__13CTextIteratorFf(void* self, float dt) {
     Update__6CActorFf(self, dt);
 }
 }

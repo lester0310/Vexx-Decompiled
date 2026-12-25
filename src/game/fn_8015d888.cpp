@@ -86,7 +86,7 @@ struct CHUDItem {
 struct CHUD {
     char pad0[640];
 };
-extern "C" void fn_80208C54(CHUD*); // CHUD::Render
+extern "C" void Render__4CHUDFv(CHUD*); // CHUD::Render
 
 struct view {
     int m_0;
@@ -148,7 +148,7 @@ extern "C" void fn_8015D888(CLoadingScreen* self) {
     float textWidth = Width__5CFontCFPCc(font, text);
     PrintString__5CFontCFRC4viewffPCcffiiiiP5colorP5color(font, self->m_view, text, (width - textWidth * scale) * 0.5f, height * 0.75f, scale, scale, 0, 0, 0, 0,
                 color(255, 255, 0, 255), color(255, 0, 0, 255));
-    fn_80208C54(self);
+    Render__4CHUDFv(self);
     fn_800AD6B4(&lbl_803038D8, 1, 0);
     fn_800AD6B0(&lbl_803038D8, 1, 99999, 99999, 99999, 99999);
     if (_g_Game->m_platform->m_isRendering == 0) {

@@ -6,7 +6,7 @@ extern void* lbl_802B5E60;
 
 void fn_8019CDCC(void*, int);
 
-char* fn_8019C854(char* self) {
+char* __ct__Q28MiniGame20CFallAwayGameRefereeFv(char* self) {
     fn_8019CDCC(self, 3);
     *(void**)(self + 0x260) = &lbl_802B5E60;
     *(float*)(self + 0x380) = lbl_8027D698;

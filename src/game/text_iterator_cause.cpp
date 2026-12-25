@@ -29,12 +29,12 @@ int x_stricmp__FPCcT0(const char*, const char*);
 int x_strnicmp__FPCcT0i(const char*, const char*, int);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const void*, void*);
 void fn_0x8022A12C(void*);
-int fn_80082BD8(void*, int);
+int Text__10CTextGroupCFUs(void*, int);
 void fn_80082E3C(void*, int);
-void* fn_800830D0(void*, const char*);
-void fn_80082E50(void*, short);
+void* Find__11CTextGroupsCFPCc(void*, const char*);
+void SetGroupId__7CTextIdFs(void*, short);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
-void fn_801A0998(void*);
+void BuildTextIdList__13CTextIteratorFv(void*);
 void fn_800CB61C(void*, int, void*, const char*);
 }
 
@@ -91,7 +91,7 @@ void CTextIterator::HandleCause(int cause, void* actor, const char* name) {
                 } else {
                     *(int*)(self + 0x28C) = *(int*)((char*)end - 4);
                     fn_0x8022A12C(self + 0x27C);
-                    if (fn_80082BD8(*(void**)((char*)_g_Game + 0xC4), *(int*)(self + 0x28C)) != 0) {
+                    if (Text__10CTextGroupCFUs(*(void**)((char*)_g_Game + 0xC4), *(int*)(self + 0x28C)) != 0) {
                         char* vtable = *(char**)(a + 0x260);
                         short offset = *(short*)(vtable + 0x68);
                         typedef void (*VFunc)(void*, int, void*, const char*);
@@ -129,13 +129,13 @@ void CTextIterator::HandleCause(int cause, void* actor, const char* name) {
                     p++;
                 } while (*p == ' ');
             }
-            void* item = fn_800830D0(*(void**)((char*)_g_Game + 0xC4), p);
+            void* item = Find__11CTextGroupsCFPCc(*(void**)((char*)_g_Game + 0xC4), p);
             if (item == 0) {
                 LogWarning__5CGameFPCce(_g_Game, lbl_8027DD60, p);
             } else {
-                fn_80082E50(self + 0x26C, *(short*)item);
+                SetGroupId__7CTextIdFs(self + 0x26C, *(short*)item);
                 *(int*)(self + 0x28C) = 0;
-                fn_801A0998(this);
+                BuildTextIdList__13CTextIteratorFv(this);
             }
         }
     }

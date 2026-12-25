@@ -16,7 +16,7 @@ char* Player__6CLevelCFi(void* level, int idx);
 void Update__6CActorFf(void* self, float dt);
 void Update__9CCreatureFf(void* self, float dt);
 int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(void* list);
-char* fn_800D5BB0(void* self, int idx);
+char* Region__6CActorCFi(void* self, int idx);
 int x_strcmp__FPCcT0(const char* a, const char* b);
 void link__t8safe_ptr1Z6CActorP6CActor(void* sp, void* actor);
 int fn_80198354(void* player);
@@ -49,7 +49,7 @@ void Update__Q26Bosses5CSumoFf(char* self, float dt) {
                         ? size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(p520 + 0x3C)
                         : 0;
         for (int i = 0; i < count; i++) {
-            char* linked = fn_800D5BB0(self, i);
+            char* linked = Region__6CActorCFi(self, i);
             if (linked != 0 && x_strcmp__FPCcT0(lbl_802819A8, *(const char**)(linked + 0x74)) == 0) {
                 link__t8safe_ptr1Z6CActorP6CActor(self + 0x580, linked);
                 break;

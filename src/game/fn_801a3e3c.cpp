@@ -1,12 +1,12 @@
 // Vexx (GJXP51) - Span Area 1: fn_801a3e3c
 // Address: 0x801A3E3C - 0x801A3E48 (size 0xC)
-// Symbol: Formula_0o7__Fv (Formula_0o7__Fv)
+// Symbol: fn_801A3E3C (fn_801A3E3C)
 
 
 
 extern "C" {
 extern const float lbl_8027F9F8;
-float Formula_0o7__Fv() {
+float fn_801A3E3C() {
     return lbl_8027F9F8;
 }
 }

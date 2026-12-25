@@ -305,7 +305,7 @@ void fn_800F31B4(Widget* self, int flags);
 
 // 0x800EEB20 CTextMessage::CTextMessage
 void* __ct__7CWidgetFUiPCc(void*, unsigned, const char*);
-Widget* fn_800EEB20(Widget* self, const char* text, float seconds, float scale, int color, float x, int horizontal, float y, int vertical) {
+Widget* __ct__12CTextMessageFPCcffiffii(Widget* self, const char* text, float seconds, float scale, int color, float x, int horizontal, float y, int vertical) {
     __ct__7CWidgetFUiPCc(self, 0x400000, text);
     self->methods = lbl_802AE630;
     if (seconds >= 0.0f) SetTimer__6CActorFf((Actor*)self, seconds);
@@ -336,7 +336,7 @@ Widget* fn_800EEB20(Widget* self, const char* text, float seconds, float scale, 
 extern const float lbl_8026A034[] = {0.0f, -0.5f, -1.0f};
 
 // 0x800EEC48 CTextMessage::~CTextMessage
-void fn_800EEC48(Widget* self, int flags) {
+void __dt__17CCommonSelectMenuFv(Widget* self, int flags) {
     self->methods = lbl_802AE630;
     if (lbl_802A6328) {
         Widget* message = self;
@@ -353,11 +353,11 @@ void fn_800EEC48(Widget* self, int flags) {
 // 0x800EECF4 fn_800EECF4
 void fn_800EECF4(Widget* self) { self->call()->refresh(); }
 
-// 0x800EED28 fn_800EED28
+// 0x800EED28 Update__17CCommonSelectMenuFf
 void fn_800F054C(Widget* self, float seconds);
-void fn_800EED28(Widget* self, float seconds) { fn_800F054C(self, seconds); }
+void Update__17CCommonSelectMenuFf(Widget* self, float seconds) { fn_800F054C(self, seconds); }
 
-// 0x800EED48 fn_800EED48
+// 0x800EED48 Render__17CCommonSelectMenuFv
 void fn_800F02DC(Widget* self);
-void fn_800EED48(Widget* self) { fn_800F02DC(self); }
+void Render__17CCommonSelectMenuFv(Widget* self) { fn_800F02DC(self); }
 }

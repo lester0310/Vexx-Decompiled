@@ -5,7 +5,7 @@ extern const char lbl_80273BF4[];
 
 void* FindHistoryItem__10CHistoriesCFPCcUs(void* histories, const char* name, unsigned short id);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void* game, void* item, int, int, int, int, int);
-void fn_8019EE80(void* self);
+void ResetHistoryToStartOfGame__Q28MiniGame16CMiniGameRefereeCFv(void* self);
 void fn_8019B670(void* self, int flags);
 
 void fn_8019E768(void* self, int flags) {
@@ -16,7 +16,7 @@ void fn_8019E768(void* self, int flags) {
     SetHistoryItem__5CGameFUiiiiiP6CLevel(game, item, 0, 0, 0, 1, 0);
     if (*(void**)((char*)self + 0x2C8) != 0) {
         *(void**)((char*)self + 0x2C8) = 0;
-        fn_8019EE80(self);
+        ResetHistoryToStartOfGame__Q28MiniGame16CMiniGameRefereeCFv(self);
     }
     fn_8019B670(self, flags);
 }

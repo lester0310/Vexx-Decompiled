@@ -37,7 +37,7 @@ void fn_801DBDA0(Creature* self, float time) {
 }
 
 // 0x801DBE30 (56 bytes)
-int fn_801DBE30(Rex* self) {
+int TurnTowardsTarget__12CShadowCreepFf(Rex* self) {
     return self->hidden ? TurnTowardsTarget__9CCreatureFf(self) : 1;
 }
 

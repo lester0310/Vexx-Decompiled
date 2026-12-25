@@ -40,7 +40,7 @@ extern void* lbl_802B30B8;
 extern const char lbl_80274218[];
 extern const char lbl_80274260[];
 
-void fn_80208E2C(void*, int);
+void __ct__4CHUDFPC7CCamera(void*, int);
 void __ct__4viewFv(void*);
 void fn_8015DDC8(void*);
 void* __nw__FUi(unsigned int);
@@ -52,7 +52,7 @@ void SetZLimits__4viewff(void*, float, float);
 void SetViewport__4viewiiii(void*, int, int, int, int);
 
 LoadingScreen* __ct__14CLoadingScreenFv(LoadingScreen* self) {
-    fn_80208E2C(self, 0);
+    __ct__4CHUDFPC7CCamera(self, 0);
     self->vtbl = &lbl_802B30B8;
     __ct__4viewFv(self->view);
     fn_8015DDC8(self);

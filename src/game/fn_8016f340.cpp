@@ -34,7 +34,7 @@ int GoFromSwimmingToStanding__13CPlayerObjectFv(void*);
 int fn_80196C74(void*);
 void AdvanceSwimBob__13CPlayerObjectFf(void*, float);
 void fn_8019863C(void*);
-int fn_801985E4(void*, void*);
+int PointIsInFluidRegion__13CPlayerObjectCFRC7vector3(void*, void*);
 void AddPhysics__6CActorFv(void*);
 
 static inline void applyTurn(char* self, float turnStep) {
@@ -124,7 +124,7 @@ void fn_8016F340(char* self, float dt) {
     AdvanceSwimBob__13CPlayerObjectFf(self, dt);
     fn_8019863C(self);
 
-    if (fn_801985E4(self, self + 72) == 0) {
+    if (PointIsInFluidRegion__13CPlayerObjectCFRC7vector3(self, self + 72) == 0) {
         char* vtbl = *(char**)(self + 608);
         char* desc = vtbl + 608;
         char* adj = self + *(short*)desc;

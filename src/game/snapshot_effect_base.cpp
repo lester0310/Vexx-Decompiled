@@ -10,7 +10,7 @@ int __ct__18CSnapshotEffectPS2FP8x_bitmap(Argument0_fn_801F4698* argument0, int 
     return reinterpret_cast<int>(argument0);
 }
 
-void fn_801F46D4(Argument0_fn_801F46D4* argument0, int argument1) {
+void __dt__18CSnapshotEffectPS2Fv(Argument0_fn_801F46D4* argument0, int argument1) {
     argument0->field32 = reinterpret_cast<int>(&lbl_802D1710);
     __dt__15CSnapshotEffectFv(argument0, argument1);
 }

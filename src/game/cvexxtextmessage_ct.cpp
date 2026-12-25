@@ -58,7 +58,7 @@ extern void* m_EmptyData__Q25x_std6string;
 
 void __ct__6CActorFv_800BA1C4(void* self);
 void __t8safe_ptr1Z6CActor(void* ptr);
-void fn_801A3284(void* self);
+void ClearAllInputButtonsCanRespond__16CVexxTextMessageFv(void* self);
 void link__t8safe_ptr1Z6CActorP6CActor(void* ptr, CActor* actor);
 int AssignAndFormatText__16CVexxTextMessageFPCc(void* self, const char* text);
 void* __nwa__FUiPCci(unsigned int size);
@@ -89,7 +89,7 @@ void* __ct__16CVexxTextMessageFPCc5colorP6CActoriiifPC5color(
     self->f2EC = 0;
     self->f2BC = m_EmptyData__Q25x_std6string;
 
-    fn_801A3284(self);
+    ClearAllInputButtonsCanRespond__16CVexxTextMessageFv(self);
 
     self->f2E0 = b;
     self->f2E4 = c;

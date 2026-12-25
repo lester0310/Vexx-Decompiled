@@ -48,7 +48,7 @@ extern "C" {
 extern const vector3 m_ZeroVector__6CActor;
 
 CMiniGameCamera* fn_80116DA4(CCameraActor*);
-float fn_801AD12C(CCameraActor*);
+float MaxActorScreenCoord__23CMiniGameCameraBehaviorFv(CCameraActor*);
 void AddPhysics__6CActorFv(CCameraActor*);
 }
 
@@ -77,13 +77,13 @@ struct CCameraActor {
     }
 };
 
-extern "C" void fn_801AD234(CCameraActor* self) {
+extern "C" void UpdateVelocity__23CMiniGameCameraBehaviorFf(CCameraActor* self) {
     vector3 offset = self->Position();
     offset -= fn_80116DA4(self)->Focus();
     vector3 flat = offset;
     flat.y = 0.0f;
     vector3 move = self->Velocity();
-    float size = fn_801AD12C(self);
+    float size = MaxActorScreenCoord__23CMiniGameCameraBehaviorFv(self);
     float distance = flat.Length();
     float speed = 0.0f;
     if (size > self->m_maxSize) {

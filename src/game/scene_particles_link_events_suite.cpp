@@ -415,7 +415,7 @@ extern const CProperty lbl_8025E03C[3] = {
 };
 }
 
-// 0x80063A08 (552 bytes): fn_80063A08
+// 0x80063A08 (552 bytes): Apply__25CLinkEventToChangeChannelCFP6CActorP6CActorP6CActor
 struct CChannelChange {
     int kind;                       // 0x00: 0 set, 1 add, 2 multiply
     int channel;                    // 0x04
@@ -453,7 +453,7 @@ static inline float FromCalculator(const CLevel* level, float value, int channel
     return value;
 }
 
-void fn_80063A08(const CChannelLinkEvent* self, CActor*, CActor*, CActor* target) {
+void Apply__25CLinkEventToChangeChannelCFP6CActorP6CActorP6CActor(const CChannelLinkEvent* self, CActor*, CActor*, CActor* target) {
     CLevel* level = target->level;
     float value = FromCalculator(level, self->change.value + (self->random != 0.0f ? x_frand__Fff(-self->random, self->random) : 0.0f), self->calculatorChannel);
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Channel change");
@@ -773,7 +773,7 @@ extern const CProperty lbl_8025E2CC[18] = {
 };
 }
 
-// 0x80064774 (172 bytes): fn_80064774
+// 0x80064774 (172 bytes): __ct__25CLinkEventToSpawnParticleFv
 struct CParticleSpawnLinkEvent : CLinkEvent {
     int unknown2C;                  // 0x2C
     int unknown30;                  // 0x30
@@ -799,7 +799,7 @@ static inline void SetVector(LinkVector3& v, float x, float y, float z) {
 }
 
 static inline void Clear(LinkVector3& v) { v.x = v.y = v.z = 0.0f; }
-void* fn_80064774(void* memory) {
+void* __ct__25CLinkEventToSpawnParticleFv(void* memory) {
     CParticleSpawnLinkEvent* self = static_cast<CParticleSpawnLinkEvent*>(memory);
     __ct__10CLinkEventFv(self);
     char* empty = m_EmptyData__Q25x_std6string;
@@ -1063,7 +1063,7 @@ struct CShakeLinkEvent : CLinkEvent {
     int who;                        // 0x3C: 0 everyone in the radius, 1 the first player, 2 one player
 };
 extern int lbl_802A4AB4;
-void fn_8004F234(CLevel*, const LinkVector3& center, float seconds, float magnitude, float edgeMagnitude, float radius);
+void ActivateRumble__6CLevelFffffRC7vector3(CLevel*, const LinkVector3& center, float seconds, float magnitude, float edgeMagnitude, float radius);
 void fn_80051CC4(CLevel*, int player, float seconds, float magnitude);
 void fn_800D0B50(CActor*, float seconds, float magnitude);
 
@@ -1074,7 +1074,7 @@ void Apply__18CLinkEventToRumbleCFP9CParticle(const CShakeLinkEvent* self, CPart
         return;
     switch (self->who) {
     case 0:
-        fn_8004F234(Level__9CParticle(particle), particle->Position(), self->seconds, self->magnitude, self->edgeMagnitude, self->radius);
+        ActivateRumble__6CLevelFffffRC7vector3(Level__9CParticle(particle), particle->Position(), self->seconds, self->magnitude, self->edgeMagnitude, self->radius);
         break;
     case 1: {
         CActor* player = reinterpret_cast<const ParticleWorld*>(particle->container)->player;
@@ -2975,7 +2975,7 @@ struct SoundCategoryOptions {
     SoundCategoryOptions(int v) : value(v) {}
 };
 
-void fn_80082360(void* sounds, int category, const SoundCategoryOptions&, float); // CSounds::SetCategoryValue
+void SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(void* sounds, int category, const SoundCategoryOptions&, float); // CSounds::SetCategoryValue
 
 // CLinkEventToProcessSound::Apply
 void fn_80069594(const CLinkEventToProcessSound* self, CActor*, CActor*, CActor* target) {
@@ -2988,22 +2988,22 @@ void fn_80069594(const CLinkEventToProcessSound* self, CActor*, CActor*, CActor*
     }
     float value = self->volume.Get(target);
     if (self->categories & 2) {
-        fn_80082360(level->sounds, 1, 0, value);
+        SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(level->sounds, 1, 0, value);
     }
     if (self->categories & 4) {
-        fn_80082360(level->sounds, 2, 0, value);
+        SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(level->sounds, 2, 0, value);
     }
     if (self->categories & 8) {
-        fn_80082360(level->sounds, 3, 0, value);
+        SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(level->sounds, 3, 0, value);
     }
     if (self->categories & 1) {
-        fn_80082360(level->sounds, 0, 0, value);
+        SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(level->sounds, 0, 0, value);
     }
     if (self->categories & 0x10) {
-        fn_80082360(level->sounds, 4, 0, value);
+        SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(level->sounds, 4, 0, value);
     }
     if (self->categories & 0x20) {
-        fn_80082360(level->sounds, 5, 0, value);
+        SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(level->sounds, 5, 0, value);
     }
 }
 }
@@ -3274,13 +3274,13 @@ struct CWidgetLinkEvent : CLinkEvent {
     LinkString style;               // 0x54
 };
 extern const char lbl_802A8FD8[];
-void* fn_80082E20(LinkTextId*);
+void* __ct__7CTextIdFv(LinkTextId*);
 
 void* fn_80069C5C(CWidgetLinkEvent* self) {
     __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A8FD8;
     self->text.data = m_EmptyData__Q25x_std6string;
-    fn_80082E20(&self->textId);
+    __ct__7CTextIdFv(&self->textId);
     self->style.data = m_EmptyData__Q25x_std6string;
     self->scaleX = -1.0f;
     self->scaleY = -1.0f;
@@ -3294,12 +3294,12 @@ void* fn_80069C5C(CWidgetLinkEvent* self) {
 }
 
 extern "C" {
-// 0x80069D0C (704 bytes): fn_80069D0C
-void fn_800F3820(CWidget*, const char* style);
+// 0x80069D0C (704 bytes): Apply__16CWidgetLinkEventCFP6CActorP6CActorP6CActor
+void SetSprite__7CWidgetFPCc(CWidget*, const char* style);
 
 static inline bool IsUnset(WidgetColor color) { return color.r == 0 && color.g == 0 && color.b == 0; }
 
-void fn_80069D0C(const CWidgetLinkEvent* self, CActor*, CActor*, CActor* target) {
+void Apply__16CWidgetLinkEventCFP6CActorP6CActorP6CActor(const CWidgetLinkEvent* self, CActor*, CActor*, CActor* target) {
     CWidget* widget = AsWidget(target);
     if (!widget) {
         LogWarning__5CGameFPCce(_g_Game, "Target of widget event was not a widget");
@@ -3337,9 +3337,9 @@ void fn_80069D0C(const CWidgetLinkEvent* self, CActor*, CActor*, CActor* target)
     if (!self->style.IsEmpty()) {
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Widget: use %s", self->style.data);
         if (x_stricmp__FPCcT0(self->style.data, "None") == 0)
-            fn_800F3820(widget, 0);
+            SetSprite__7CWidgetFPCc(widget, 0);
         else
-            fn_800F3820(widget, self->style.data);
+            SetSprite__7CWidgetFPCc(widget, self->style.data);
     }
 }
 }
@@ -3358,10 +3358,10 @@ extern const char lbl_8025FFF4[] = "w_tmf";
 extern const char lbl_8025FFFC[] = "w_tmn";
 }
 
-// 0x80069FCC (820 bytes): fn_80069FCC
-void fn_800825F8(LinkString*);
-int fn_800827C4(LinkTextId*, CTextFileParser*, const char* fileKey, const char* itemKey);
-int fn_80124384(void* fonts, const char* name);
+// 0x80069FCC (820 bytes): ParseProperty__16CWidgetLinkEventFR15CTextFileParser
+void TranslateEscapeSequences__7CTextIdFRQ25x_std6string(LinkString*);
+int ParseProperty__7CTextIdFR15CTextFileParserPCcPCc(LinkTextId*, CTextFileParser*, const char* fileKey, const char* itemKey);
+int Add__6CFontsFPCc(void* fonts, const char* name);
 
 // A color in one word, red in the low byte.
 struct PackedColor : WidgetColor {
@@ -3381,16 +3381,16 @@ static inline void ReadColor(CTextFileParser* parser, WidgetColor& color) {
 }
 
 // CWidgetLinkEvent::ParseProperty
-int fn_80069FCC(CWidgetLinkEvent* self, CTextFileParser* parser) {
+int ParseProperty__16CWidgetLinkEventFR15CTextFileParser(CWidgetLinkEvent* self, CTextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025FF94)) {
         parsed = 1;
         if (parser->IsProperty("w_t"))
-            fn_800825F8(&self->text);
-    } else if (fn_800827C4(&self->textId, parser, &lbl_8025FFF4[0], &lbl_8025FFFC[0])) {
+            TranslateEscapeSequences__7CTextIdFRQ25x_std6string(&self->text);
+    } else if (ParseProperty__7CTextIdFR15CTextFileParserPCcPCc(&self->textId, parser, &lbl_8025FFF4[0], &lbl_8025FFFC[0])) {
         parsed = 1;
     } else if (parser->IsProperty("w_fon")) {
-        self->font = fn_80124384(_g_Game->fonts, parser->Value());
+        self->font = Add__6CFontsFPCc(_g_Game->fonts, parser->Value());
     } else if (parser->IsProperty("w_fc")) {
         ReadColor(parser, self->color);
         parsed = 1;

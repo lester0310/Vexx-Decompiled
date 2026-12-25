@@ -218,7 +218,7 @@ void __dt__20COctreeCollisionPartFv(OctreePart* self, int flags) {
 }
 
 // 0x80122FD8: collide a moving point or sphere with the octree
-int fn_80122FD8(OctreePart* self, Collision* collision, const Vec3* start, const Vec3* motion, float radius) {
+int FindCollision__20COctreeCollisionPartCFR10CCollisionRC7vector3RC7vector3f(OctreePart* self, Collision* collision, const Vec3* start, const Vec3* motion, float radius) {
     int hit;
     if (radius == 0.0f) {
         hit = FindCollisionFromRay__C16CCollisionOctreeR10CCollisionRC7vector3T2(self->octree, collision, start, motion);
@@ -294,12 +294,12 @@ SpherePart* __ct__20CSphereCollisionPartFv(SpherePart* self) {
     return self;
 }
 
-void fn_80123374(SpherePart* self) {
+void SetRadius__20CSphereCollisionPartFv(SpherePart* self) {
     self->radius = maxFloat(self->radii.x, maxFloat(self->radii.y, self->radii.z));
     self->isSphere = self->radii.x == self->radii.y && self->radii.x == self->radii.z;
 }
 
-void fn_801233CC(SpherePart* self, float radius) {
+void SetRadius__20CSphereCollisionPartFf(SpherePart* self, float radius) {
     self->radii.Set(radius, radius, radius);
     self->radius = radius;
 }
@@ -335,7 +335,7 @@ void fn_80123524(SpherePart* self, Color color) {
     RenderEllipsoidWireFrame__9RenderingFRC7vector3RC7vector35colorf(Vec3(0.0f, 0.0f, 0.0f), self->radii, color, 12.0f);
 }
 
-bool fn_80123578(SpherePart* self, const Vec3* point, float distance) {
+bool TestIntersectionWithSphere__20CSphereCollisionPartCFRC7vector3f(SpherePart* self, const Vec3* point, float distance) {
     float reach = distance + self->radius;
     return point->SquaredLength() <= reach * reach;
 }

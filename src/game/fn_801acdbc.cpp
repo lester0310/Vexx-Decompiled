@@ -10,10 +10,10 @@ MiniCamIterator fn_802545F8(void* list);
 MiniCamIterator fn_80254608(void* list);
 void* fn_80254614(void* iterator);
 
-void fn_801ACDBC(char* self, vector3* minVec, vector3* maxVec);
+void AABBAroundActorsToKeepInView__23CMiniGameCameraBehaviorFR7vector3R7vector3(char* self, vector3* minVec, vector3* maxVec);
 }
 
-extern "C" void fn_801ACDBC(char* self, vector3* minVec, vector3* maxVec)
+extern "C" void AABBAroundActorsToKeepInView__23CMiniGameCameraBehaviorFR7vector3R7vector3(char* self, vector3* minVec, vector3* maxVec)
 {
     MiniCamIterator it = fn_802545F8(self + 0x2F8);
     vector3* pos = (vector3*)((char*)fn_80254614(&it) + 0x48);

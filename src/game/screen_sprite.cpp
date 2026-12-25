@@ -266,10 +266,10 @@ void* __ct__13CScreenSpriteFi(void* self, int count) {
 extern void fn_8024B034(void*);
 extern void fn_8024B500(void*, int);
 
-// 0x8012FFD8 (212 bytes): fn_8012FFD8 — dtor: restore vtable lbl_802B16E8 at
+// 0x8012FFD8 (212 bytes): __dt__13CScreenSpriteFv — dtor: restore vtable lbl_802B16E8 at
 // +76, delete valid materials in 12-byte vector, clear/reset/destroy vector,
 // conditionally __builtin_delete(self).
-void fn_8012FFD8(void* self, int flags) {
+void __dt__13CScreenSpriteFv(void* self, int flags) {
     SpriteMaterials* entries = (SpriteMaterials*)self;
     *(void**)((char*)self + 76) = lbl_802B16E8;
     unsigned int i;

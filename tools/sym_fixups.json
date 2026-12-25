@@ -4666,6 +4666,10 @@
   [
    "erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FP37TResourceHandle_18CGeometryResources_",
    "erase__Q25x_std108vector<37TResourceHandle<18CGeometryResources>,Q25x_std50allocator<37TResourceHandle<18CGeometryResources>>>FP37TResourceHandle<18CGeometryResources>"
+  ],
+  [
+   "push_back__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FRCQ224CGeometryResourceManager9CArgsLink",
+   "push_back__Q25x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>FRCQ224CGeometryResourceManager9CArgsLink"
   ]
  ],
  "text_fonts.o": [
@@ -6254,6 +6258,10 @@
   [
    "__builtin_new",
    "__nw__FUi"
+  ],
+  [
+   "Apply__17CTextSubstitutionFRCQ25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__PCc",
+   "Apply__17CTextSubstitutionFRCQ25x_std70vector<P17CTextSubstitution,Q25x_std31allocator<P17CTextSubstitution>>PCc"
   ]
  ],
  "spawnshadowwraiths_q26bosses15cbasenormalyabufrc7vector3.o": [
@@ -9956,7 +9964,7 @@
  "fn_801a001c.o": [
   [
    "_._5Arena",
-   "fn_801A001C"
+   "__dt__Q28MiniGame17CRingsGameRefereeFv"
   ],
   [
    "_vt.5Arena",
@@ -10771,7 +10779,7 @@
   ],
   [
    "ParseProperty__11CChangeInfoR15CTextFileParser",
-   "fn_80101E18"
+   "ParseProperty__Q223CChannelChangeBehaviour11CChangeInfoFR15CTextFileParser"
   ],
   [
    "__10CBehaviourP6CActori",
@@ -12536,6 +12544,10 @@
   [
    "push_back__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__FRCP17CTextSubstitution",
    "push_back__Q25x_std70vector<P17CTextSubstitution,Q25x_std31allocator<P17CTextSubstitution>>FRCP17CTextSubstitution"
+  ],
+  [
+   "Apply__17CTextSubstitutionFRCQ25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__PCc",
+   "Apply__17CTextSubstitutionFRCQ25x_std70vector<P17CTextSubstitution,Q25x_std31allocator<P17CTextSubstitution>>PCc"
   ]
  ],
  "alpha_manager.o": [
@@ -13380,6 +13392,10 @@
   [
    "SetLoadedStatus__38TResourceManager_18CGeometryResources_FUiUiUi",
    "SetLoadedStatus__38TResourceManager<18CGeometryResources>FUiUiUi"
+  ],
+  [
+   "push_back__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FRCQ224CGeometryResourceManager9CArgsLink",
+   "push_back__Q25x_std104list<Q224CGeometryResourceManager9CArgsLink,Q25x_std49allocator<Q224CGeometryResourceManager9CArgsLink>>FRCQ224CGeometryResourceManager9CArgsLink"
   ]
  ],
  "emit_shape_tri.o": [
@@ -17471,6 +17487,10 @@
   [
    "FindResource__40TResourceManager_Q25Morph12CMorphStream_CFPCc",
    "FindResource__40TResourceManager<Q25Morph12CMorphStream>CFPCc"
+  ],
+  [
+   "Apply__17CTextSubstitutionFRCQ25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__PCc",
+   "Apply__17CTextSubstitutionFRCQ25x_std70vector<P17CTextSubstitution,Q25x_std31allocator<P17CTextSubstitution>>PCc"
   ]
  ],
  "resource_manager_entries.o": [

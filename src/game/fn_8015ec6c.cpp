@@ -7,7 +7,7 @@
 extern void* lbl_802B33D0[];
 
 extern "C" {
-void fn_8012FFD8(void* self, int flag);
+void __dt__13CScreenSpriteFv(void* self, int flag);
 
 void __dt__9CPowerBarFv(void* self, int flag) {
     *(void**)((char*)self + 0x4C) = lbl_802B33D0;
@@ -18,6 +18,6 @@ void __dt__9CPowerBarFv(void* self, int flag) {
         void (*fn)(void*, int) = *(void(**)(void*, int))(vtbl + 0xC);
         fn((char*)child + delta, 3);
     }
-    fn_8012FFD8(self, flag);
+    __dt__13CScreenSpriteFv(self, flag);
 }
 }

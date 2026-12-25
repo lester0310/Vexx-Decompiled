@@ -42,7 +42,7 @@ extern "C" {
 ParticleIterator beginRegions(const void*, ...);
 ParticleIterator endRegions(const void*, ...);
 ParticleActor* regionActor(const ParticleIterator&);
-ParticleActor* fn_800D5BB0(const ParticleActor* a, int index) {
+ParticleActor* Region__6CActorCFi(const ParticleActor* a, int index) {
     ParticleActor* result = 0;
     const void* regions = a->associates ? a->associates + 60 : 0;
     if (regions) {

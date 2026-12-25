@@ -14,7 +14,7 @@ static inline vector3 GetRotations(const char* actor) {
     return *(const vector3*)(actor + 0x108);
 }
 
-void fn_801AC39C(char* self) {
+void HandleCameraChaseJustStarted__13CJinxedCameraFff(char* self) {
     if (fn_801ACA04(self) == 0)
         return;
 

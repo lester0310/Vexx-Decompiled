@@ -79,7 +79,7 @@ Actor* __ct__11CMicrophoneFPCcPCcPCc(Actor* self, const char* name, const char* 
     return self;
 }
 
-void fn_800E21AC(Actor* self, int flags) {
+void __dt__11CMicrophoneFv(Actor* self, int flags) {
     self->methods = __vt__11CMicrophone;
     __dt__6CActorFv(self, flags);
 }

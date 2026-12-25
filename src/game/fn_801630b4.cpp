@@ -4,14 +4,14 @@ extern void* lbl_802B3E00;
 extern const float lbl_80276A50;
 
 void __ct__10CLinkEventFv(void*);
-void fn_80082E20(void*);
+void __ct__7CTextIdFv(void*);
 
 struct TargetClass {
     char pad0[0x28];
     void* vtable;      // 0x28
     void* str_data;    // 0x2c
     char pad1[0x8];    // 0x30..0x38
-    char sub_38[0x8];  // 0x38 passed to fn_80082E20
+    char sub_38[0x8];  // 0x38 passed to __ct__7CTextIdFv
     int field_40;      // 0x40
     int field_44;      // 0x44
     int field_48;      // 0x48
@@ -24,7 +24,7 @@ TargetClass* __ct__30CLinkEventToDisplayJinxMessageFv(TargetClass* self) {
     __ct__10CLinkEventFv(self);
     self->vtable = &lbl_802B3E00;
     self->str_data = m_EmptyData__Q25x_std6string;
-    fn_80082E20(&self->sub_38);
+    __ct__7CTextIdFv(&self->sub_38);
     self->field_44 = 1;
     self->field_54 = lbl_80276A50;
     self->field_48 = 0;

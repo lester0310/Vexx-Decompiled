@@ -7,7 +7,7 @@
 extern "C" {
 void fn_8019EB48(void* a, void* b, void* c);
 int fn_8019E9F4(void* a);
-void fn_801A0220(void* a, void* b, void* c);
+void HandleRingCollision__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjectP6CActor(void* a, void* b, void* c);
 
 struct CActor {
     char pad[0x34];
@@ -25,7 +25,7 @@ void fn_801A01B0(void* self, void* b, CActor* c) {
         check = 0;
     }
     if (check && fn_8019E9F4(self) == 0) {
-        fn_801A0220(self, b, c);
+        HandleRingCollision__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjectP6CActor(self, b, c);
     }
 }
 }

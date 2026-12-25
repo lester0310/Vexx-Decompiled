@@ -48,7 +48,7 @@ int TargetIsWithinAttackRange__8CPodlingCFf(Creature* self, float time) {
 }
 
 // 0x801D7170 (244 bytes)
-void fn_801D7170(Creature* self, float time) {
+void AdvanceApproachMode__8CPodlingFf(Creature* self, float time) {
     ActorBase* prey = static_cast<ActorBase*>(TargetActor(self->target1312));
     if (!prey || self->ModeTime() < 2.0f || fn_801C80E4(self, prey) || FlatDistanceSquared(self, prey) > 1.0f)
         AdvanceApproachMode__9CCreatureFf(self, time);

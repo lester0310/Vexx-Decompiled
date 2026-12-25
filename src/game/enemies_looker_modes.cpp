@@ -43,7 +43,7 @@ int ParseProperty__6CSharkFR15CTextFileParser(Creature* self, TextFileParser* pa
 }
 
 // 0x801DE4D0 (100 bytes)
-void fn_801DE4D0(Creature* self, int a) {
+void HandleAllResourcesLoaded__6CSharkFP9CGeometry(Creature* self, int a) {
     HandleAllResourcesLoaded__9CCreatureFP9CGeometry(self, a);
     fn_800D62B8(self, 13, HeadTrackCallBack__6CSharkFPC7matrix4PC7matrix4RC7vector3iPv, self, 0);
     self->V76(2);
@@ -83,7 +83,7 @@ int fn_801DE690() {
 }
 
 // 0x801DE698 (84 bytes)
-void fn_801DE698(Creature* self) {
+void AdvanceRecoverMode__6CSharkFf(Creature* self) {
     self->bodyScale = 1.0f;
     if (self->countdown.expired)
         self->V76(2);

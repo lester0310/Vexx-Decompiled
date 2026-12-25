@@ -208,7 +208,7 @@ void fn_80050C3C(CLevel*, CActor*);  // CLevel::SetMicrophone
 int ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(CLevel*, float, float, float, float, float, float, float, float, const vector3&, CActor*);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
 void CLevelEntryTask__Execute(CLevelEntryTasks*, CLevel*);
-void* fn_8015637C(CJinxedGame*);  // CJinxedGame::GameHistory
+void* GameHistory__11CJinxedGameCFv(CJinxedGame*);  // CJinxedGame::GameHistory
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, int item, int value, int, int, int, void*);
 void TriggerLinks__6CLevelFsP6CActorPCv(CLevel*, short link, CActor*, const void*);  // CLevel::TriggerLinks
 void fn_801591F0(CWorldActor*, CLevel*);
@@ -439,7 +439,7 @@ void fn_801576BC(CJinxedLevel* self, float dt) {
         int world = WorldNumber(self->fileName);
         if (world) {
             struct History { char unknown0[20]; short id; };
-            int item = (static_cast<History*>(fn_8015637C(_g_JinxedGame))->id << 16) | 52;
+            int item = (static_cast<History*>(GameHistory__11CJinxedGameCFv(_g_JinxedGame))->id << 16) | 52;
             SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_JinxedGame, item, world, 0, 0, 1, self);
         }
         if (self->updates > 1 && Player__6CLevelCFi(self, 0)) {

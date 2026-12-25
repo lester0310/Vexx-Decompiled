@@ -9,8 +9,8 @@ extern const float lbl_802750B0;
 
 void __ct__7CWidgetFPCcPCcPCc(void*, const char*, int, int);
 void reserve__Q25x_std6stringFUi(void*, unsigned int);
-void* fn_80124654(void*, const char*);
-void* fn_800830D0(void*, const char*);
+void* FindFontId__6CFontsCFPCc(void*, const char*);
+void* Find__11CTextGroupsCFPCc(void*, const char*);
 
 void* __ct__22CAstaniTranslatingTextPCc(char* self, const char* arg1) {
     __ct__7CWidgetFPCcPCcPCc(self, arg1, 0, 0);
@@ -18,9 +18,9 @@ void* __ct__22CAstaniTranslatingTextPCc(char* self, const char* arg1) {
     *(void**)(self + 0x260) = &lbl_802B24F0;
     char* game = (char*)_g_JinxedGame;
     reserve__Q25x_std6stringFUi(self + 0x340, 300);
-    *(void**)(self + 0x344) = fn_80124654(*(void**)(game + 0xA4), lbl_80274928);
-    *(void**)(self + 0x34C) = fn_800830D0(*(void**)(game + 0xC4), lbl_80273DF8);
-    *(void**)(self + 0x350) = fn_800830D0(*(void**)(game + 0xC4), lbl_80273DDC);
+    *(void**)(self + 0x344) = FindFontId__6CFontsCFPCc(*(void**)(game + 0xA4), lbl_80274928);
+    *(void**)(self + 0x34C) = Find__11CTextGroupsCFPCc(*(void**)(game + 0xC4), lbl_80273DF8);
+    *(void**)(self + 0x350) = Find__11CTextGroupsCFPCc(*(void**)(game + 0xC4), lbl_80273DDC);
     *(float*)(self + 0x348) = lbl_802750B0;
     return self;
 }

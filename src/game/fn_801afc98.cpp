@@ -7,7 +7,7 @@ extern const char* lbl_8028120C;
 
 void* Player__6CLevelCFi(void*, int);
 int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(const void*);
-void* fn_800D5BB0(void*, int);
+void* Region__6CActorCFi(void*, int);
 int x_strcmp__FPCcT0(const char*, const char*);
 int fn_801C7148(void*, float);
 void Update__9CCreatureFf(void*, float);
@@ -32,7 +32,7 @@ void Update__Q26Bosses10CBaseMummyFf(void* self, float dt) {
         }
 
         for (int i = 0; i < total; ++i) {
-            char* item = (char*)fn_800D5BB0(self, i);
+            char* item = (char*)Region__6CActorCFi(self, i);
             if (item != 0) {
                 const char* itemName = *(const char**)(item + 0x74);
                 if (x_strcmp__FPCcT0((const char*)&lbl_8028120C, itemName) == 0) {

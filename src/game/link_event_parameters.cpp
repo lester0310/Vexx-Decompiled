@@ -237,14 +237,14 @@ int CControllerLinkCause_ConditionIsTrue(const CControllerLinkCauseData* self, v
 }
 
 extern "C" {
-// 0x8005C944 (228 bytes): fn_8005C944
+// 0x8005C944 (228 bytes): ParseProperty__19CCollisionLinkCauseFR15CTextFileParser
 struct CActorContactCause {
     char unknown00[0x14];
     ActorFilter actor;              // 0x14
     MaterialFilter materials;       // 0x20
 };
 
-int fn_8005C944(CActorContactCause* self, CTextFileParser* parser) {
+int ParseProperty__19CCollisionLinkCauseFR15CTextFileParser(CActorContactCause* self, CTextFileParser* parser) {
     PARSE_CAUSE_WITH_FILE(self, parser, lbl_8025CA88, self->actor.type)
 }
 }
@@ -341,13 +341,13 @@ int fn_8005CD28(const CHealthLinkCause* self, const CauseTarget* source, const C
 }
 
 extern "C" {
-// 0x8005CEBC (228 bytes): fn_8005CEBC
+// 0x8005CEBC (228 bytes): ParseProperty__27CRegionEntryOrExitLinkCauseFR15CTextFileParser
 struct CActorLinkCause {
     char unknown00[0x14];
     ActorFilter actor;              // 0x14
 };
 
-int fn_8005CEBC(CActorLinkCause* self, CTextFileParser* parser) {
+int ParseProperty__27CRegionEntryOrExitLinkCauseFR15CTextFileParser(CActorLinkCause* self, CTextFileParser* parser) {
     PARSE_CAUSE_WITH_FILE(self, parser, lbl_8025CC10, self->actor.type)
 }
 }
@@ -361,8 +361,8 @@ bool ConditionIsTrue__27CRegionEntryOrExitLinkCauseCFPC6CActorPC6CActorPCv(const
 }
 
 extern "C" {
-// 0x8005D07C (228 bytes): fn_8005D07C
-int fn_8005D07C(CActorLinkCause* self, CTextFileParser* parser) {
+// 0x8005D07C (228 bytes): ParseProperty__21CEmbarkationLinkCauseFR15CTextFileParser
+int ParseProperty__21CEmbarkationLinkCauseFR15CTextFileParser(CActorLinkCause* self, CTextFileParser* parser) {
     PARSE_CAUSE_WITH_FILE(self, parser, lbl_8025CC50, self->actor.type)
 }
 }
@@ -376,8 +376,8 @@ bool ConditionIsTrue__21CEmbarkationLinkCauseCFPC6CActorPC6CActorPCv(const CActo
 }
 
 extern "C" {
-// 0x8005D23C (228 bytes): fn_8005D23C
-int fn_8005D23C(CActorLinkCause* self, CTextFileParser* parser) {
+// 0x8005D23C (228 bytes): ParseProperty__22CActorSpawnedLinkCauseFR15CTextFileParser
+int ParseProperty__22CActorSpawnedLinkCauseFR15CTextFileParser(CActorLinkCause* self, CTextFileParser* parser) {
     PARSE_CAUSE_WITH_FILE(self, parser, lbl_8025CCB0, self->actor.type)
 }
 }
@@ -393,14 +393,14 @@ bool ConditionIsTrue__22CActorSpawnedLinkCauseCFPC6CActorPC6CActorPCv(const CAct
 }
 
 extern "C" {
-// 0x8005D410 (228 bytes): fn_8005D410
+// 0x8005D410 (228 bytes): ParseProperty__14CDropLinkCauseFR15CTextFileParser
 struct CTriggerLinkCause {
     char unknown00[0x14];
     int entering;                   // 0x14
     ActorFilter actor;              // 0x18
 };
 
-int fn_8005D410(CTriggerLinkCause* self, CTextFileParser* parser) {
+int ParseProperty__14CDropLinkCauseFR15CTextFileParser(CTriggerLinkCause* self, CTextFileParser* parser) {
     PARSE_CAUSE_WITH_FILE(self, parser, lbl_8025CCF4, self->actor.type)
 }
 }
@@ -430,7 +430,7 @@ void* fn_8005D5F0() {
 extern "C" {
 // 0x8005D618 (40 bytes): fn_8005D618
 void* fn_8005D618() {
-    return fn_8005DD2C(__nw__19CGameClassAllocatorUi(0x20));
+    return __ct__19CTimeOfDayLinkCauseFv(__nw__19CGameClassAllocatorUi(0x20));
 }
 }
 
@@ -732,8 +732,8 @@ bool ConditionIsTrue__14CTimeLinkCauseCFPC6CActorPC6CActorPCv(const CAnimationTi
 }
 
 extern "C" {
-// 0x8005DD2C (76 bytes): fn_8005DD2C
-void* fn_8005DD2C(void* memory) {
+// 0x8005DD2C (76 bytes): __ct__19CTimeOfDayLinkCauseFv
+void* __ct__19CTimeOfDayLinkCauseFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8C18;
@@ -745,8 +745,8 @@ void* fn_8005DD2C(void* memory) {
 }
 
 extern "C" {
-// 0x8005DD78 (104 bytes): fn_8005DD78
-int fn_8005DD78(void* self, void* parser) {
+// 0x8005DD78 (104 bytes): ParseProperty__19CTimeOfDayLinkCauseFR15CTextFileParser
+int ParseProperty__19CTimeOfDayLinkCauseFR15CTextFileParser(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C80C) != 0) {
         result = 1;
@@ -1611,8 +1611,8 @@ int ParseProperty__18CTestPathLinkCauseFR15CTextFileParser(void* self, void* par
 }
 
 extern "C" {
-// 0x8005F244 (92 bytes): fn_8005F244
-int fn_8005F244(const char* self, void*, void*, const char* target) {
+// 0x8005F244 (92 bytes): ConditionIsTrue__18CTestPathLinkCauseCFPC6CActorPC6CActorPCv
+int ConditionIsTrue__18CTestPathLinkCauseCFPC6CActorPC6CActorPCv(const char* self, void*, void*, const char* target) {
     if (target == 0) {
         target = lbl_8025C738;
     }

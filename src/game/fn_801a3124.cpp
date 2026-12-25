@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801a3124
 // Address: 0x801A3124 - 0x801A31F0 (size 0xCC)
-// Symbol: fn_801A3124 (fn_801A3124)
+// Symbol: __dt__16CVexxTextMessageFv (__dt__16CVexxTextMessageFv)
 
 extern "C" {
 extern void* m_Messages__19CTextMessageHandler;
@@ -13,7 +13,7 @@ void Delete__Q25x_std6stringFv(void*);
 void destroy_safe_actor_pointer(void*, int) __asm__("_._t8safe_ptr1Z6CActor");
 void __dt__6CActorFv(void*, int);
 
-void fn_801A3124(char* self, int flag) {
+void __dt__16CVexxTextMessageFv(char* self, int flag) {
     *(void**)(self + 0x260) = lbl_802B79D8;
     if (*(int*)(self + 0x7C) != 0) {
         void* msgs = m_Messages__19CTextMessageHandler;

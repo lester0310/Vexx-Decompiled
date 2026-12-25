@@ -7,7 +7,7 @@ void* __ct__9CCreatureFPCcPCcPCc(void*, void*, void*, void*);
 void __t8safe_ptr1Z6CActor(void*);
 void __ct__17safe_ptr_6CActor_FP6CActor(void*, void*);
 
-void* fn_801B0C6C(char* self, void* a, void* b, void* c) {
+void* __ct__Q26Bosses5CSumoFPCcPCcPCc(char* self, void* a, void* b, void* c) {
     char* p29 = self + 0x5e4;
     __ct__9CCreatureFPCcPCcPCc(self, a, b, c);
 

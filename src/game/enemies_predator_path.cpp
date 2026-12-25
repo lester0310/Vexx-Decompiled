@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801D774C (544 bytes)
-void fn_801D774C(Creature* self, float time) {
+void AdvanceAttackMode__7CPuggleFf(Creature* self, float time) {
     if (FlatDistanceSquared(self, Player(self)) < Square(1.5f)) {
         static float minimumCosine = x_cos__Ff(0.2617994f);
         Vec3 forward = ForwardInWorld__6CActorCFv(self);
@@ -130,7 +130,7 @@ int fn_801D8008(Creature* self) {
 }
 
 // 0x801D804C (92 bytes)
-CreatureTable* __ct__7CPuggleFPCcPCcPCc(int type, int name, int file) {
+CreatureTable* Make__7CPuggleFPCcPCcPCc(int type, int name, int file) {
     CreatureTable* enemy = static_cast<CreatureTable*>(operator new(1400));
     fn_801C3840(enemy, type, name, file);
     enemy->table = lbl_802C8560;

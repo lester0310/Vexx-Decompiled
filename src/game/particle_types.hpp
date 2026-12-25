@@ -358,7 +358,7 @@ public:
 
     CSounds() __asm__("fn_80080D24");
     ~CSounds();
-    void Load(const void* info, int id, int own) __asm__("fn_8007F2B4");
+    void Load(const void* info, int id, int own) __asm__("LoadSound__7CSoundsFRC10CSoundInfoii");
     void Update(const CMicrophone* microphone, const CParticle* particle) __asm__("fn_8008004C");
 };
 

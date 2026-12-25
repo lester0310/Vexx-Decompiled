@@ -7,7 +7,7 @@ struct IThing : public BaseData {
 };
 
 extern void* lbl_802B2EA8[];
-extern "C" void fn_8012FFD8(void*, int);
+extern "C" void __dt__13CScreenSpriteFv(void*, int);
 
 extern "C" void fn_8015C3AC(void* self, int flag) {
     IThing* sub2d8 = *(IThing**)((char*)self + 0x2d8);
@@ -19,5 +19,5 @@ extern "C" void fn_8015C3AC(void* self, int flag) {
     if (sub98) {
         delete sub98;
     }
-    fn_8012FFD8(self, flag);
+    __dt__13CScreenSpriteFv(self, flag);
 }

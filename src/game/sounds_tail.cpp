@@ -69,7 +69,7 @@ void __dl__19CGameClassAllocatorPv(void*);
 void CSoundMgr_StopAudioObject(CSoundManagerStub*, int, float);
 void fn_8007EFF0(CSoundManagerStub*, int);
 int PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(CSoundsData*, CSoundEntry**, void*);
-int fn_8007F598(CSoundsData*, CSoundEntry*, void*);
+int SetMaterialType__7CSoundsFPQ27CSounds10CSoundListUi(CSoundsData*, CSoundEntry*, void*);
 int fn_8013B5DC(int, int);
 void LogWarning__5CGameFPCce(CGameSoundStub*, const char*, ...);
 
@@ -121,10 +121,10 @@ extern const float lbl_802620F8; // -1.0f
 extern const char lbl_80261F24[];
 extern const char lbl_80261F40[];
 
-void fn_8007EEE4(CSoundManagerStub*, int);
-void fn_8007EF38(CSoundManagerStub*, int);
-int fn_80080388(CSoundsData*, CSoundEntry*, float, float, int);
-int fn_800804CC(CSoundsData*, CSoundEntry*, float, float, int);
+void PauseAudioObject__13CSoundManagerFPv(CSoundManagerStub*, int);
+void ResumeAudioObject__13CSoundManagerFPv(CSoundManagerStub*, int);
+int Volume__7CSoundsFPQ27CSounds10CSoundListfif(CSoundsData*, CSoundEntry*, float, float, int);
+int Pan__7CSoundsFPQ27CSounds10CSoundListfif(CSoundsData*, CSoundEntry*, float, float, int);
 
 int AAA_GetParameterModulatorValue(int, int, float*);
 void fn_8007EA24(void*, const Vec3*);
@@ -370,7 +370,7 @@ public:
 };
 
 extern "C" {
-// 0x80080610 (324 bytes): fn_80080610
+// 0x80080610 (324 bytes): Pitch__7CSoundsFPQ27CSounds10CSoundListfif
 static inline void ClampRange(float& v, const float& lo, const float& hi) {
     if (v > hi)
         v = hi;
@@ -379,7 +379,7 @@ static inline void ClampRange(float& v, const float& lo, const float& hi) {
 }
 
 
-int fn_80080610(CSoundsData* self, CSoundEntry* it, int relative, float pitch, float time) {
+int Pitch__7CSoundsFPQ27CSounds10CSoundListfif(CSoundsData* self, CSoundEntry* it, int relative, float pitch, float time) {
     struct { float target; } frame;
     if (relative == 1) {
         if (AAA_GetParameterModulatorValue(it->audioObj, 3, &frame.target) == 0) {
@@ -401,8 +401,8 @@ int fn_80080610(CSoundsData* self, CSoundEntry* it, int relative, float pitch, f
 }
 
 extern "C" {
-// 0x80080754 (200 bytes): fn_80080754
-int fn_80080754(CSoundsData* self, const CSoundDef* def) {
+// 0x80080754 (200 bytes): SetModulatorValues__7CSoundsFRC10CSoundInfoPUi
+int SetModulatorValues__7CSoundsFRC10CSoundInfoPUi(CSoundsData* self, const CSoundDef* def) {
     int audioObj = 0;
     if (_g_Game->soundMgr->enabled == 1)
         audioObj = LoadAudioObject__13CSoundManagerFi(_g_Game->soundMgr, def->id, 0);
@@ -498,11 +498,11 @@ int IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(
 }
 
 extern "C" {
-// 0x80080BC0 (356 bytes): fn_80080BC0
+// 0x80080BC0 (356 bytes): SuppressSound__7CSoundsFQ27CSounds19eSoundSuppressState
 static inline int IsSoundSuppressedInline(CSoundsData* self) { int ret=1; if (self->suppress==0) ret=0; return ret; }
 static inline void StopAndEraseIter(CSoundsData* self, CSoundEntry*& it, float fade) { if (it != self->sounds.end()) { CSoundMgr_StopAudioObject(_g_Game->soundMgr,it->audioObj,fade); fn_8007EFF0(_g_Game->soundMgr,it->audioObj); it=fn_80231024(&self->sounds,it); } }
 
-void fn_80080BC0(CSoundsData* self, int suppressMode) {
+void SuppressSound__7CSoundsFQ27CSounds19eSoundSuppressState(CSoundsData* self, int suppressMode) {
     if (IsSoundSuppressedInline(self) == 1)
         return;
     self->suppress = suppressMode;
@@ -562,8 +562,8 @@ void fn_80080DC0(CSoundsData* self) {
 }
 
 extern "C" {
-// 0x80080E28 (140 bytes): fn_80080E28
-int fn_80080E28(CSoundsData* self, const CSoundDef* def, void* level) {
+// 0x80080E28 (140 bytes): PlayASound__7CSoundsFRC10CSoundInfoP6CLevel
+int PlayASound__7CSoundsFRC10CSoundInfoP6CLevel(CSoundsData* self, const CSoundDef* def, void* level) {
     int ret = 0;
     if (lbl_8030A96C[1] == 0) {
         if (_g_Game->soundMgr->enabled == 0)
@@ -577,8 +577,8 @@ int fn_80080E28(CSoundsData* self, const CSoundDef* def, void* level) {
 }
 
 extern "C" {
-// 0x80080EB4 (140 bytes): fn_80080EB4
-int fn_80080EB4(CSoundsData* self, int slot, void* level) {
+// 0x80080EB4 (140 bytes): PlayASound__7CSoundsFiP6CLevel
+int PlayASound__7CSoundsFiP6CLevel(CSoundsData* self, int slot, void* level) {
     int ret = 0;
     if (lbl_8030A96C[1] == 0) {
         if (_g_Game->soundMgr->enabled == 0)
@@ -592,44 +592,44 @@ int fn_80080EB4(CSoundsData* self, int slot, void* level) {
 }
 
 extern "C" {
-// 0x80080F40 (88 bytes): fn_80080F40
-int fn_80080F40(CSoundsData* self, int handle, void* level) {
+// 0x80080F40 (88 bytes): SetMaterialType__7CSoundsFPUiUi
+int SetMaterialType__7CSoundsFPUiUi(CSoundsData* self, int handle, void* level) {
     int ret = 0;
     CSoundEntry* it = fn_80081148(self, handle);
     if (it != self->sounds.m_end)
-        ret = fn_8007F598(self, it, level);
+        ret = SetMaterialType__7CSoundsFPQ27CSounds10CSoundListUi(self, it, level);
     return ret;
 }
 }
 
 extern "C" {
-// 0x80080F98 (120 bytes): fn_80080F98
-int fn_80080F98(CSoundsData* self, const CSoundDef* def, void* level) {
+// 0x80080F98 (120 bytes): SetMaterialType__7CSoundsFRC10CSoundInfoUi
+int SetMaterialType__7CSoundsFRC10CSoundInfoUi(CSoundsData* self, const CSoundDef* def, void* level) {
     int ret = 0;
     if (_g_Game->soundMgr->enabled == 0)
         return 0;
     CSoundEntry* it = fn_80081184(self, def);
     if (it != self->sounds.m_end)
-        ret = fn_8007F598(self, it, level);
+        ret = SetMaterialType__7CSoundsFPQ27CSounds10CSoundListUi(self, it, level);
     return ret;
 }
 }
 
 extern "C" {
-// 0x80081010 (120 bytes): fn_80081010
-int fn_80081010(CSoundsData* self, int slot, void* level) {
+// 0x80081010 (120 bytes): SetMaterialType__7CSoundsFiUi
+int SetMaterialType__7CSoundsFiUi(CSoundsData* self, int slot, void* level) {
     int ret = 0;
     if (_g_Game->soundMgr->enabled == 0)
         return 0;
     CSoundEntry* it = fn_800811C4(self, slot);
     if (it != self->sounds.m_end)
-        ret = fn_8007F598(self, it, level);
+        ret = SetMaterialType__7CSoundsFPQ27CSounds10CSoundListUi(self, it, level);
     return ret;
 }
 }
 
 extern "C" {
-// 0x80081088 (124 bytes): fn_80081088
+// 0x80081088 (124 bytes): GetCollisionMaterialTypeAndModifierSoundIndex__7CSoundsFUiRiRi
 static inline void CountBits(unsigned int bits, int* out) {
     *out = 0;
     if (bits != 0) {
@@ -640,7 +640,7 @@ static inline void CountBits(unsigned int bits, int* out) {
     (*out)++;
 }
 
-void fn_80081088(CSoundsData* self, unsigned int val, int* outLow, int* outHigh) {
+void GetCollisionMaterialTypeAndModifierSoundIndex__7CSoundsFUiRiRi(CSoundsData* self, unsigned int val, int* outLow, int* outHigh) {
     unsigned int low = 0;
     unsigned int high = 0;
     if (val != 0) {
@@ -776,7 +776,7 @@ int fn_800814E8(CSoundsData* self, const CSoundDef* def) {
     int ret = 0;
     CSoundEntry* it = FindByDefEnd(self, def);
     if (it != self->sounds.end()) {
-        fn_8007EEE4(_g_Game->soundMgr, it->audioObj);
+        PauseAudioObject__13CSoundManagerFPv(_g_Game->soundMgr, it->audioObj);
         ret = 1;
     }
     return ret;
@@ -789,7 +789,7 @@ int fn_80081578(CSoundsData* self, int slot) {
     int ret = 0;
     CSoundEntry* it = FindBySlotEnd(self, slot);
     if (it != self->sounds.end()) {
-        fn_8007EEE4(_g_Game->soundMgr, it->audioObj);
+        PauseAudioObject__13CSoundManagerFPv(_g_Game->soundMgr, it->audioObj);
         ret = 1;
     }
     return ret;
@@ -802,7 +802,7 @@ int fn_80081608(CSoundsData* self, const CSoundDef* def) {
     int ret = 0;
     CSoundEntry* it = FindByDefEnd(self, def);
     if (it != self->sounds.end()) {
-        fn_8007EF38(_g_Game->soundMgr, it->audioObj);
+        ResumeAudioObject__13CSoundManagerFPv(_g_Game->soundMgr, it->audioObj);
         ret = 1;
     }
     return ret;
@@ -815,7 +815,7 @@ int fn_80081698(CSoundsData* self, int slot) {
     int ret = 0;
     CSoundEntry* it = FindBySlotEnd(self, slot);
     if (it != self->sounds.end()) {
-        fn_8007EF38(_g_Game->soundMgr, it->audioObj);
+        ResumeAudioObject__13CSoundManagerFPv(_g_Game->soundMgr, it->audioObj);
         ret = 1;
     }
     return ret;
@@ -830,7 +830,7 @@ int fn_80081728(CSoundsData* self, const CSoundDef* def, float a, float b, int c
         return 0;
     CSoundEntry* it = FindByDefEnd(self, def);
     if (it != self->sounds.end())
-        ret = fn_80080388(self, it, a, b, c);
+        ret = Volume__7CSoundsFPQ27CSounds10CSoundListfif(self, it, a, b, c);
     return ret;
 }
 }
@@ -843,7 +843,7 @@ int fn_800817C0(CSoundsData* self, int slot, float a, float b, int c) {
         return 0;
     CSoundEntry* it = FindBySlotEnd(self, slot);
     if (it != self->sounds.end())
-        ret = fn_80080388(self, it, a, b, c);
+        ret = Volume__7CSoundsFPQ27CSounds10CSoundListfif(self, it, a, b, c);
     return ret;
 }
 }
@@ -856,7 +856,7 @@ int fn_80081858(CSoundsData* self, const CSoundDef* def, float a, float b, int c
         return 0;
     CSoundEntry* it = FindByDefEnd(self, def);
     if (it != self->sounds.end())
-        ret = fn_800804CC(self, it, a, b, c);
+        ret = Pan__7CSoundsFPQ27CSounds10CSoundListfif(self, it, a, b, c);
     return ret;
 }
 }
@@ -869,7 +869,7 @@ int fn_800818F0(CSoundsData* self, int slot, float a, float b, int c) {
         return 0;
     CSoundEntry* it = FindBySlotEnd(self, slot);
     if (it != self->sounds.end())
-        ret = fn_800804CC(self, it, a, b, c);
+        ret = Pan__7CSoundsFPQ27CSounds10CSoundListfif(self, it, a, b, c);
     return ret;
 }
 }
@@ -880,7 +880,7 @@ int fn_80081988(CSoundsData* self, const CSoundDef* def, int mode, float val, fl
     int ret = 0;
     CSoundEntry* it = FindByDefEnd(self, def);
     if (it != self->sounds.end())
-        ret = fn_80080610(self, it, mode, val, time);
+        ret = Pitch__7CSoundsFPQ27CSounds10CSoundListfif(self, it, mode, val, time);
     return ret;
 }
 }
@@ -891,7 +891,7 @@ int fn_80081A08(CSoundsData* self, int slot, int mode, float val, float time) {
     int ret = 0;
     CSoundEntry* it = FindBySlotEnd(self, slot);
     if (it != self->sounds.end())
-        ret = fn_80080610(self, it, mode, val, time);
+        ret = Pitch__7CSoundsFPQ27CSounds10CSoundListfif(self, it, mode, val, time);
     return ret;
 }
 }
@@ -1122,8 +1122,8 @@ void fn_800822C8(CSoundsData* self, CSoundEntry* it) {
 }
 
 extern "C" {
-// 0x80082360 (72 bytes): fn_80082360
-void fn_80082360(CSoundsData* self, int arg1, const int* arg2) {
+// 0x80082360 (72 bytes): SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf
+void SetCategoryValue__7CSoundsFQ27CSounds14eCategoryIndexRC13AAA_PARM_NAMEf(CSoundsData* self, int arg1, const int* arg2) {
     if (fn_8013B5DC(arg1, *arg2) != 0)
         LogWarning__5CGameFPCce(_g_Game, lbl_80262090);
 }

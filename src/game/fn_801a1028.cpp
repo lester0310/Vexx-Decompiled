@@ -177,7 +177,7 @@ inline float CosineInterpolate(float from, float to, float t) {
     return from + (1.0f - x_cos__Ff(t * 3.14159265f)) * 0.5f * (to - from);
 }
 
-extern "C" void fn_801A1028(CTextMessageHandler* self, float elapsed) {
+extern "C" void Update__19CTextMessageHandlerFf(CTextMessageHandler* self, float elapsed) {
     self->m_elapsed = elapsed;
     if (self->m_joystickNeedsRestored) {
         self->m_restoreTimer -= elapsed;

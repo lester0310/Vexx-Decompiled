@@ -8,14 +8,14 @@ public:
 
 extern "C" {
 extern CJinxedGame* _g_JinxedGame;
-void fn_8019EE80();
+void ResetHistoryToStartOfGame__Q28MiniGame16CMiniGameRefereeCFv();
 int FindHistoryItem__10CHistoriesCFPCcUs(const void*, const char*, unsigned short);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, int, int, int, int, int, int);
 void fn_801A04C4();
 }
 
 void fn_801A04C4() {
-    fn_8019EE80();
+    ResetHistoryToStartOfGame__Q28MiniGame16CMiniGameRefereeCFv();
     CJinxedGame* game = _g_JinxedGame;
     int item = FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, lbl_80273C84, 0xc);
     SetHistoryItem__5CGameFUiiiiiP6CLevel(game, item, 3, 0, 0, 1, 0);

@@ -3,7 +3,7 @@ extern void* lbl_802A7C20;
 void* Player__6CLevelCFi(void*, int);
 int HandleMessage__6CActorFP6CActoriPCvPCv(void*, void*, int);
 
-int fn_801B49C8(void* thisPtr, void* arg2, int arg3) {
+int HandleMessage__Q26Bosses6CSumo1FP6CActoriPCvPCv(void* thisPtr, void* arg2, int arg3) {
     char* p = (char*)thisPtr;
     if (arg3 == 8) {
         void* level = *(void**)(p + 0x58);

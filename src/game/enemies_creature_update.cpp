@@ -521,7 +521,7 @@ void Render__9CCreatureFv(BaseCreature* self) {
 }
 
 // 0x801C5A20 (176 bytes)
-int fn_801C5A20(BaseCreature* self) {
+int BounceAndDamagePlayerOnCollision__9CCreatureCFv(BaseCreature* self) {
     int result = 0;
     if (++lbl_802A7D10 > 5)
         result = self->V126();
@@ -536,7 +536,7 @@ int fn_801C5A20(BaseCreature* self) {
 }
 
 // 0x801C5AD0 (192 bytes)
-int fn_801C5AD0(BaseCreature* self) {
+int EnterIdleOrNextBestMode__9CCreatureFv(BaseCreature* self) {
     int result = 0;
     if (++lbl_802A7D10 > 5)
         result = self->V126();

@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801a7740
 // Address: 0x801A7740 - 0x801A77A8 (size 0x68)
-// Symbol: fn_801A7740 (fn_801A7740)
+// Symbol: Formula_1TB1SB1DB25TtA1CCC__Fv (Formula_1TB1SB1DB25TtA1CCC__Fv)
 
 
 
@@ -11,7 +11,7 @@ extern float lbl_8028018C;
 extern float lbl_80280190;
 void UpdateEffectiveTime__9CParticleFv(void* self);
 
-float fn_801A7740() {
+float Formula_1TB1SB1DB25TtA1CCC__Fv() {
     char* p = (char*)_m_pParticle__23CParticleFormulaHandler;
     if (*(float*)(p + 0x108) < lbl_80280188) {
         UpdateEffectiveTime__9CParticleFv(p);

@@ -7,7 +7,7 @@ void* fn_8019ECF0(void*, void*);
 void* FindHistoryItem__10CHistoriesCFPCcUs(void*, const char*, unsigned short);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, void*, void*, int, int, int, int);
 
-void fn_801A0220(void* a, void* b, void* c) {
+void HandleRingCollision__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjectP6CActor(void* a, void* b, void* c) {
     int v = *(int*)((char*)b + 0x5bc);
     fn_8019ED04(a, b, 1);
     *(int*)((char*)a + 0x3cc) -= 1;

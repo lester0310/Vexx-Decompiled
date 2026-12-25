@@ -12,7 +12,7 @@ ActorIterator safe_end(void *list);
 void *safe_actor(const ActorIterator *it);
 int safe_contains(void *region, const void *point);
 
-int fn_8018409C(char *self, void *arg)
+int PointIsWithinSameFluidRegionAsPlayer__13CPlayerObjectCFRC7vector3(char *self, void *arg)
 {
     int found = 0;
     void *listBase = *(void **)(self + 0x208);

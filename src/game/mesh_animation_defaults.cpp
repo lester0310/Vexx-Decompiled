@@ -204,104 +204,104 @@ void* GetCurrentAnimationFile__5CMeshCFv(CMesh* self) {
 }
 
 extern "C" {
-// 0x800FBA40 (4 bytes): fn_800FBA40
-void fn_800FBA40() {
+// 0x800FBA40 (4 bytes): SetCurrentAnimationTime__5CMeshFf
+void SetCurrentAnimationTime__5CMeshFf() {
 }
 }
 
 extern "C" {
-// 0x800FBA44 (4 bytes): fn_800FBA44
-void fn_800FBA44() {
+// 0x800FBA44 (4 bytes): SetAnimationSpeedScaler__5CMeshFf
+void SetAnimationSpeedScaler__5CMeshFf() {
 }
 }
 
 extern "C" {
-// 0x800FBA48 (4 bytes): fn_800FBA48
-void fn_800FBA48() {
+// 0x800FBA48 (4 bytes): SetHotPoints__5CMeshFPC17CHotPointResourcei
+void SetHotPoints__5CMeshFPC17CHotPointResourcei() {
 }
 }
 
 extern "C" {
-// 0x800FBA4C (4 bytes): fn_800FBA4C
-void fn_800FBA4C() {
+// 0x800FBA4C (4 bytes): GetBindMatrix__5CMeshCFiR7matrix4
+void GetBindMatrix__5CMeshCFiR7matrix4() {
 }
 }
 
 extern "C" {
-// 0x800FBA50 (4 bytes): fn_800FBA50
-void fn_800FBA50() {
+// 0x800FBA50 (4 bytes): GetHotPoint__5CMeshCFiR7matrix4
+void GetHotPoint__5CMeshCFiR7matrix4() {
 }
 }
 
 extern "C" {
-// 0x800FBA54 (4 bytes): fn_800FBA54
-void fn_800FBA54() {
+// 0x800FBA54 (4 bytes): GetCollisionHotPoint__5CMeshCFiR7matrix4
+void GetCollisionHotPoint__5CMeshCFiR7matrix4() {
 }
 }
 
 extern "C" {
-// 0x800FBA58 (4 bytes): fn_800FBA58
-void fn_800FBA58() {
+// 0x800FBA58 (4 bytes): GetBoneMatrixAtGivenTime__5CMeshCFR7matrix4ifi
+void GetBoneMatrixAtGivenTime__5CMeshCFR7matrix4ifi() {
 }
 }
 
 extern "C" {
-// 0x800FBA5C (8 bytes): fn_800FBA5C
-int fn_800FBA5C() {
+// 0x800FBA5C (8 bytes): GetAnimReachedEnd__5CMeshCFv
+int GetAnimReachedEnd__5CMeshCFv() {
     return 0;
 }
 }
 
 extern "C" {
-// 0x800FBA64 (8 bytes): fn_800FBA64
-int fn_800FBA64() {
+// 0x800FBA64 (8 bytes): GetAnimLooped__5CMeshCFv
+int GetAnimLooped__5CMeshCFv() {
     return 0;
 }
 }
 
 extern "C" {
-// 0x800FBA6C (4 bytes): fn_800FBA6C
-void fn_800FBA6C() {
+// 0x800FBA6C (4 bytes): LoadMorphStreams__5CMeshFPC20CStreamFileNamesList
+void LoadMorphStreams__5CMeshFPC20CStreamFileNamesList() {
 }
 }
 
 extern "C" {
-// 0x800FBA70 (4 bytes): fn_800FBA70
-void fn_800FBA70() {
+// 0x800FBA70 (4 bytes): LoadMorphExpressionStreams__5CMeshFPC20CStreamFileNamesList
+void LoadMorphExpressionStreams__5CMeshFPC20CStreamFileNamesList() {
 }
 }
 
 extern "C" {
-// 0x800FBA74 (8 bytes): fn_800FBA74
-int fn_800FBA74() {
+// 0x800FBA74 (8 bytes): SetMorphLayerAnimation__5CMeshFRC20CMorphExpressionData
+int SetMorphLayerAnimation__5CMeshFRC20CMorphExpressionData() {
     return -1;
 }
 }
 
 extern "C" {
-// 0x800FBA7C (8 bytes): fn_800FBA7C
-int fn_800FBA7C() {
+// 0x800FBA7C (8 bytes): GetMorphSampleRate__5CMeshCFi
+int GetMorphSampleRate__5CMeshCFi() {
     return 30;
 }
 }
 
 extern "C" {
-// 0x800FBA84 (24 bytes): fn_800FBA84
-void fn_800FBA84(void*, float* out) {
+// 0x800FBA84 (24 bytes): GetAbsoluteRootTranslate__5CMeshCFR7vector3
+void GetAbsoluteRootTranslate__5CMeshCFR7vector3(void*, float* out) {
     out[0] = out[1] = out[2] = lbl_8026AD00;
 }
 }
 
 extern "C" {
-// 0x800FBA9C (24 bytes): fn_800FBA9C
-void fn_800FBA9C(void*, float* out) {
+// 0x800FBA9C (24 bytes): GetRelativeRootTranslate__5CMeshCFR7vector3
+void GetRelativeRootTranslate__5CMeshCFR7vector3(void*, float* out) {
     out[0] = out[1] = out[2] = lbl_8026AD04;
 }
 }
 
 extern "C" {
-// 0x800FBAB4 (36 bytes): fn_800FBAB4
-void fn_800FBAB4(void*, float* out) {
+// 0x800FBAB4 (36 bytes): GetAbsoluteRootRotate__5CMeshCFR10quaternion
+void GetAbsoluteRootRotate__5CMeshCFR10quaternion(void*, float* out) {
     out[0] = out[1] = out[2] = lbl_8026AD08;
     out[3] = lbl_8026AD0C[0];
 }
@@ -318,32 +318,32 @@ int CMesh::GetShadowType() {
 }
 
 extern "C" {
-// 0x800FBAE8 (4 bytes): fn_800FBAE8
-void fn_800FBAE8() {
+// 0x800FBAE8 (4 bytes): InitializeBoneOverrideTable__5CMeshCFv
+void InitializeBoneOverrideTable__5CMeshCFv() {
 }
 }
 
 extern "C" {
-// 0x800FBAEC (4 bytes): fn_800FBAEC
-void fn_800FBAEC() {
+// 0x800FBAEC (4 bytes): InitializeBoneOverride__5CMeshCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi
+void InitializeBoneOverride__5CMeshCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi() {
 }
 }
 
 extern "C" {
-// 0x800FBAF0 (4 bytes): fn_800FBAF0
-void fn_800FBAF0() {
+// 0x800FBAF0 (4 bytes): DeactivateOverrideBone__5CMeshCFi
+void DeactivateOverrideBone__5CMeshCFi() {
 }
 }
 
 extern "C" {
-// 0x800FBAF4 (4 bytes): fn_800FBAF4
-void fn_800FBAF4() {
+// 0x800FBAF4 (4 bytes): ActivateOverrideBone__5CMeshCFi
+void ActivateOverrideBone__5CMeshCFi() {
 }
 }
 
 extern "C" {
-// 0x800FBAF8 (8 bytes): fn_800FBAF8
-int fn_800FBAF8() {
+// 0x800FBAF8 (8 bytes): IsOverrideBoneActive__5CMeshCFi
+int IsOverrideBoneActive__5CMeshCFi() {
     return 1;
 }
 }
@@ -361,35 +361,35 @@ void fn_800FBB04() {
 }
 
 extern "C" {
-// 0x800FBB08 (8 bytes): fn_800FBB08
-int fn_800FBB08() {
+// 0x800FBB08 (8 bytes): GetNRenderTargetMaterials__5CMeshFv
+int GetNRenderTargetMaterials__5CMeshFv() {
     return 0;
 }
 }
 
 extern "C" {
-// 0x800FBB10 (8 bytes): fn_800FBB10
-int fn_800FBB10() {
+// 0x800FBB10 (8 bytes): GetRenderTargetMaterialN__5CMeshFi
+int GetRenderTargetMaterialN__5CMeshFi() {
     return 0;
 }
 }
 
 extern "C" {
-// 0x800FBB18 (4 bytes): fn_800FBB18
-void fn_800FBB18() {
+// 0x800FBB18 (4 bytes): SetMaterialNToRenderTargetAtN__5CMeshFii
+void SetMaterialNToRenderTargetAtN__5CMeshFii() {
 }
 }
 
 extern "C" {
-// 0x800FBB1C (8 bytes): fn_800FBB1C
-void fn_800FBB1C(CMesh* self, int value) {
+// 0x800FBB1C (8 bytes): ForceMaterial__5CMeshFi
+void ForceMaterial__5CMeshFi(CMesh* self, int value) {
     self->field54 = value;
 }
 }
 
 extern "C" {
-// 0x800FBB24 (8 bytes): fn_800FBB24
-int fn_800FBB24() {
+// 0x800FBB24 (8 bytes): GetMaterial__5CMeshFv
+int GetMaterial__5CMeshFv() {
     return 0;
 }
 }

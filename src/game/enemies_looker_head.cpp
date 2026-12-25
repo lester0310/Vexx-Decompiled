@@ -64,7 +64,7 @@ void EnterRecoverMode__6CSharkFv(Creature* self) {
 }
 
 // 0x801DE1EC (416 bytes)
-void fn_801DE1EC(Creature* self) {
+void AdvancePatrolMode__6CSharkFf(Creature* self) {
     if (TargetActor(self->target1312) && !fn_801C80E4(self, Player(self)) && Player(self)->InvulnerableTime() < 0.0001f)
         self->V102();
     else if (IsAtHome(self) && IsOutsidePatrolRange__9CCreatureCFRC7vector3(self, Position__Q210CGeneralAi7CTargetCFv(&self->target)))

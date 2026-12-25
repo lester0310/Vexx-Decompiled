@@ -24,7 +24,7 @@ void* fn_8024FADC(void* list);
 void pop_front__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(void* list);
 void fn_8015DDC8(void* self);
 void __dt__4viewFv(void* member, int flag);
-void fn_80208EA0(void* self, int flag);
+void __dt__4CHUDFv(void* self, int flag);
 
 void __dt__14CLoadingScreenFv(void* self, int flag) {
     *(void***)((char*)self + 0x260) = lbl_802B30B8;
@@ -38,6 +38,6 @@ void __dt__14CLoadingScreenFv(void* self, int flag) {
     }
     fn_8015DDC8(self);
     __dt__4viewFv((char*)self + 0x2a8, 2);
-    fn_80208EA0(self, flag);
+    __dt__4CHUDFv(self, flag);
 }
 }

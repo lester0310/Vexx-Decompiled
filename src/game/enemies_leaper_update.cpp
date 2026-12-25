@@ -57,7 +57,7 @@ void HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16Playe
 }
 
 // 0x801C2F74 (148 bytes)
-void fn_801C2F74(Creature* self, float time) {
+void AdvanceIdleMode__14CBoulderDasherFf(Creature* self, float time) {
     if (HasSetting8(self) && self->animationDone) {
         self->V76(0);
         self->V76(1);

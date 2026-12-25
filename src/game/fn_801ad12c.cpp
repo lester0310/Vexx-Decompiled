@@ -14,10 +14,10 @@ MiniCamIterator fn_802545F8(void* list);
 MiniCamIterator fn_80254608(void* list);
 void* Info_safe(void* iterator);
 
-float fn_801AD12C(char* self);
+float MaxActorScreenCoord__23CMiniGameCameraBehaviorFv(char* self);
 }
 
-extern "C" float fn_801AD12C(char* self)
+extern "C" float MaxActorScreenCoord__23CMiniGameCameraBehaviorFv(char* self)
 {
     void* list = self + 0x2F8;
     float result = lbl_802810B8;

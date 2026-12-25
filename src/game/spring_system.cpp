@@ -119,7 +119,7 @@ void fn_800EE864(SpringSystem* self) {
 }
 
 // 0x800EE9B4 CSpringSystem::CSpringSystem
-SpringSystem* fn_800EE9B4(SpringSystem* self) {
+SpringSystem* __ct__13CSpringSystemFv(SpringSystem* self) {
     self->first = 0;
     self->second = 0;
     self->springs = 0;

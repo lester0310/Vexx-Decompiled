@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801C11B0 (1392 bytes)
-void fn_801C11B0(Electricute* self, float time) {
+void Update__9CBlastBugFf(Electricute* self, float time) {
     if (fn_801CD7E8(self)) {
         if (lbl_802A7D04) {
             Update__6CActorFf(self, time);

@@ -10,7 +10,7 @@ extern const float lbl_802810A8;
 extern const float lbl_802810AC;
 int safe_list_size(const void *list);
 char *fn_80116DA4(char *self);
-void fn_801ACDBC(char *self, struct Vec3 *a, struct Vec3 *b);
+void AABBAroundActorsToKeepInView__23CMiniGameCameraBehaviorFR7vector3R7vector3(char *self, struct Vec3 *a, struct Vec3 *b);
 struct Vec3 LinearVector3Blend__FRC7vector3RC7vector3fi(char *current, const struct Vec3 *target, int mode, float rate);
 inline struct Vec3 inline_fn(char *arg0)
 {
@@ -30,7 +30,7 @@ void fn_801ACF0C(char *self)
     struct Vec3 a;
     struct Vec3 b;
     struct Vec3 c;
-    fn_801ACDBC(self, &a, &b);
+    AABBAroundActorsToKeepInView__23CMiniGameCameraBehaviorFR7vector3R7vector3(self, &a, &b);
     c = a;
     c.x = (c.x + b.x) * lbl_802810A8;
     c.y = (c.y + b.y) * lbl_802810A8;

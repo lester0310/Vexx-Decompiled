@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801D1518 (180 bytes)
-void fn_801D1518(Creature* self) {
+void Setup__8CFlopperFv(Creature* self) {
     fn_801C3A0C(self);
     self->V117(0.0f);
     self->V76(1);
@@ -38,7 +38,7 @@ int fn_801D1640(Creature* self, TextFileParser* parser) {
 }
 
 // 0x801D16A8 (132 bytes)
-TwoVectorTable* __ct__8CFlopperFPCcPCcPCc(int type, int name, int file) {
+TwoVectorTable* Make__8CFlopperFPCcPCcPCc(int type, int name, int file) {
     TwoVectorTable* enemy = static_cast<TwoVectorTable*>(operator new(1424));
     fn_801C3840(reinterpret_cast<CreatureTable*>(enemy), type, name, file);
     enemy->table = lbl_802C3C28;

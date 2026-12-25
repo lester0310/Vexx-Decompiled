@@ -20,7 +20,7 @@ void CDebugI_PrintToScreen_802269B0(void* debug, float x, float y, const char* f
 void LinearVector3Blend__FRC7vector3RC7vector3fi(vector3*, const vector3*, const vector3*, float, int);
 void SetPosition__6CActorFRC7vector3(void* actor, const vector3& pos);
 
-void fn_801ADAC0(char* self) {
+void AdjustYCoordinate__23CMiniGameCameraBehaviorFv(char* self) {
     vector3 diff;
     vector3* d = &diff;
     const float* limit = &lbl_80281114;

@@ -396,7 +396,7 @@ void fn_8007A0B4(PerformanceGroups*, const char*);
 void fn_80042FBC(Game*, const char*);
 Level* fn_80043970(Game*, int id);          // CGame::FindLevel
 void CGame_MoveLevelToStandby(Game*, Level*);
-void fn_80080BC0(Sounds*, int);             // CSounds::SuppressSound
+void SuppressSound__7CSoundsFQ27CSounds19eSoundSuppressState(Sounds*, int);             // CSounds::SuppressSound
 void CSounds_UnSuppressSound(Sounds*);
 void Apply__4CFogCFv(const Fog*);
 void SetNonCollidingFaceFlags__15CollisionOctreeUc(unsigned char);
@@ -2367,7 +2367,7 @@ int fn_8004F024(Level* level, Particle* particle, const float& radius, const flo
 }
 
 // CLevel::ActivateRumble: the strength falls with the distance from a point, down to `falloff` at the radius
-void fn_8004F234(Level* level, float strength, float duration, float radius, float falloff, const Vector3& position) {
+void ActivateRumble__6CLevelFffffRC7vector3(Level* level, float strength, float duration, float radius, float falloff, const Vector3& position) {
     float scaled = strength;
     float squaredRadius = radius * radius;
     for (int i = 0; i < PlayerCount__6CLevelCFv(level); ++i) {
@@ -2601,12 +2601,12 @@ void fn_80050268(Level* level, int standby) {
 }
 
 // CLevel::SuppressSounds
-void fn_80050388(Level* level, int suppress) {
+void SuppressSounds__6CLevelFi(Level* level, int suppress) {
     if (suppress) {
-        fn_80080BC0(level->sounds, 1);
+        SuppressSound__7CSoundsFQ27CSounds19eSoundSuppressState(level->sounds, 1);
         for (DeepIterator it(level->actors->First()); it.HasMore(); ++it) {
             if (it.actor->sounds)
-                fn_80080BC0(it.actor->sounds, 1);
+                SuppressSound__7CSoundsFQ27CSounds19eSoundSuppressState(it.actor->sounds, 1);
         }
     } else {
         CSounds_UnSuppressSound(level->sounds);

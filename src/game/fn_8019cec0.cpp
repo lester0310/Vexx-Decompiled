@@ -72,7 +72,7 @@ struct CActorTree {
     };
 };
 
-extern "C" void fn_8019CEC0(char* self) {
+extern "C" void Setup__Q28MiniGame16CMiniGameRefereeFv(char* self) {
     char* level = *(char**)(self + 88);
     *(int*)(self + 708) = 0;
     if (*(void**)(level + 940) != 0) {

@@ -597,7 +597,7 @@ int fn_801BE1F0(Enemy* self, Parser* parser);
 int fn_801BF5B8(Enemy* self, Parser* parser);
 int fn_801BE73C(Enemy* self, Parser* parser);
 void fn_801BD884(Enemy* self, int kind, int value, float* damage);
-void fn_801BE118(Enemy* self, int flags);
+void __dt__Q36Bosses12CNormalYabu118CYabuShadowWraith2Fv(Enemy* self, int flags);
 void fn_801BE3AC(Enemy* self, int flags);
 void sym_CSnicker_EnterSwoopAttack(Enemy* self);
 void __dt__Q26Bosses15CBaseNormalYabuFv(Enemy* self, int flags);
@@ -994,7 +994,7 @@ int ModeHierarchy__Q36Bosses12CNormalYabu118CYabuShadowWraith2CFv() {
     return reinterpret_cast<int>(&lbl_802823A0);
 }
 
-void fn_801BE118(Enemy* self, int flags) {
+void __dt__Q36Bosses12CNormalYabu118CYabuShadowWraith2Fv(Enemy* self, int flags) {
     *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802C0038;
     sym_t8safe_ptr1Z6CActor(self->field1432, 2);
     __dt__17CBaseShadowWraithFv(self, flags);

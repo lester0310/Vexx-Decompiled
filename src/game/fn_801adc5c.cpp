@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801adc5c
 // Address: 0x801ADC5C - 0x801ADDD8 (size 0x17C)
-// Symbol: fn_801ADC5C
+// Symbol: Update__23CMiniGameCameraBehaviorFf
 
 extern "C" {
 extern const float lbl_8028112C;
@@ -13,13 +13,13 @@ void fn_801ACF0C(void* self);
 void AddLookAtPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPCc(void*, void*, float, int, int, int);
 int size__Q25x_std192list(void*);
 void fn_801AD038(void*);
-void fn_801AD234(void*, float);
+void UpdateVelocity__23CMiniGameCameraBehaviorFf(void*, float);
 void fn_801AD754(void*);
-void fn_801ADAC0(void*);
+void AdjustYCoordinate__23CMiniGameCameraBehaviorFv(void*);
 void Update__15CCameraBehaviorFf(void*, float);
 void fn_801162D0(void*, void*, int, int, int);
 
-void fn_801ADC5C(char* self, float dt) {
+void Update__23CMiniGameCameraBehaviorFf(char* self, float dt) {
 
     if (*(int*)(self + 0x2F4) == 0 ||
         *(int*)(fn_80116DA4(self) + 0x574) != 0 ||
@@ -53,9 +53,9 @@ void fn_801ADC5C(char* self, float dt) {
         if (speed != lbl_80281130 && size__Q25x_std192list(targetList) != 0) {
             flag = 1;
             fn_801AD038(self);
-            fn_801AD234(self, dt);
+            UpdateVelocity__23CMiniGameCameraBehaviorFf(self, dt);
             fn_801AD754(self);
-            fn_801ADAC0(self);
+            AdjustYCoordinate__23CMiniGameCameraBehaviorFv(self);
         }
     }
 

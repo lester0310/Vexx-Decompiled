@@ -186,7 +186,7 @@ void fn_801D96C4(Predator* self) {
 
 // 0x801D97F8 (504 bytes)
 // Walks from node to node by chance.
-void fn_801D97F8(Predator* self) {
+void Patrol__4CRexFv(Predator* self) {
     Player(self);
     if (self->nextNode == -1) {
         self->lastNode = self->nextNode;

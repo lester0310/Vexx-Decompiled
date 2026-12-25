@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801E1D64 (1076 bytes)
-void fn_801E1D64(Creature* self, float time) {
+void Update__8CSnickerFf(Creature* self, float time) {
     const float maximumLean = 0.7853982f;
     if (fn_801CD7E8(self)) {
         if (Mode(self) == 19) {

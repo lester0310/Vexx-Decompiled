@@ -13,7 +13,7 @@ void* Player__6CLevelCFi(void* level, int index);
 void fn_801D3518(void* sub, void* player);
 void HandleCliffAhead__9CCreatureFRC7vector3RC7vector3(void* self, Vec3* v, void* out);
 
-void fn_801B67FC(char* self) {
+void AdvanceFlankMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFf(char* self) {
     const float* zero = &lbl_80282134;
     const float* epsilon = &lbl_80282138;
     Vec3 diff = *(const Vec3*)(self + 72);

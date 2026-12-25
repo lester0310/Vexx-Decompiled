@@ -226,7 +226,7 @@ void CCreature_HandleFailedStep(Creature* self, int step, ActorBase* actor, int 
     HandleFailedStep__6CActorFiRC10CCollisionR7vector3(self, step, actor, flags);
 }
 
-int fn_801CE720(Creature*) { return 0; }
+int ShouldIgnoreObstacleHandling__9CCreatureCFv(Creature*) { return 0; }
 
 bool IsAbleToLeaveStunModeToEnter__9CCreatureCFi(Creature* self, int mode) {
     bool result = false;
@@ -283,7 +283,7 @@ void AdvanceApproachMode__9CCreatureFf(Creature* self) {
 
 void CCreature_ExitApproachMode(Creature*) {}
 void ExitEvadeMode__9CCreatureFv(Creature*) {}
-void fn_801CEA30(Creature*) {}
+void ExitFlankMode__9CCreatureFv(Creature*) {}
 
 void ExitAttackMode__9CCreatureFv(Creature* self) {
     self->scale908 = 1.0f;
@@ -308,7 +308,7 @@ void EnterStunnedMode__9CCreatureFv(Creature* self) {
     self->stunCount++;
 }
 
-void fn_801CEAF0(Creature* self) {
+void AdvanceStunnedMode__9CCreatureFf(Creature* self) {
     if (self->countdown.expired || (self->stunTime.IsUnlimited() && self->animationDone)) {
         if (self->IsDead()) {
             self->dying = true;
@@ -384,7 +384,7 @@ void ExitStunFuryMode__9CCreatureFv(Creature* self) {
 void fn_801D3518(ActorTarget*, ActorBase*);
 void fn_801D3550(ActorTarget*, const Vec3*);
 
-void fn_801CEF1C(Creature* self) {
+void EnterRecoverMode__9CCreatureFv(Creature* self) {
     self->StartCountdown(self->recoverTime.Pick());
     fn_801D3518(&self->target, 0);
     self->bodyScale = 1.0f;

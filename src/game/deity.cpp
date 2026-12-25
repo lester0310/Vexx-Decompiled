@@ -11,7 +11,7 @@ extern const char lbl_802687AC[] = "Filename not saved in release builds.";
 
 Actor* __ct__6CActorFPCcPCcPCc_800BA2D4(Actor*, const char*, const char*, const char*);
 void __ct__16CLevelPropertiesFv(int*);
-int fn_80052F54(int*, Parser*);
+int ParseProperty__16CLevelPropertiesFR15CTextFileParser(int*, Parser*);
 int ParseProperty__6CActorFR15CTextFileParser(Actor*, Parser*);
 void SetRendered__6CActorFi(Actor*, int);
 void SetDeity__6CLevelFP6CDeity(Level*, Deity*);
@@ -30,7 +30,7 @@ Deity* __ct__6CDeityFPCcPCc(Deity* self, const char* name, const char* type) {
 
 int ParseProperty__6CDeityFR15CTextFileParser(Deity* self, Parser* parser) {
     int found = 0;
-    if (fn_80052F54(self->state, parser) || ParseProperty__6CActorFR15CTextFileParser(self, parser)) found = 1;
+    if (ParseProperty__16CLevelPropertiesFR15CTextFileParser(self->state, parser) || ParseProperty__6CActorFR15CTextFileParser(self, parser)) found = 1;
     return found;
 }
 

@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801DB7AC (48 bytes)
-void fn_801DB7AC(CreatureTable* self) {
+void __dt__13CShadowWraithFv(CreatureTable* self) {
     self->table = lbl_802CA010;
     __dt__9CCreatureFv(self);
 }
@@ -41,7 +41,7 @@ void TargetPlayer__13CShadowWraithFP6CActor(int self, int time) {
 }
 
 // 0x801DB9F0 (64 bytes)
-void fn_801DB9F0(Rex* self) {
+void EnterAttackOrNextBestMode__13CShadowWraithFv(Rex* self) {
     AttemptToAttackActor__17CBaseShadowWraithFP6CActor(self, Player(self));
 }
 

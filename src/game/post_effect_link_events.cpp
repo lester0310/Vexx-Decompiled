@@ -410,8 +410,8 @@ void fn_8005A9EC(char* self) {
 }
 
 extern "C" {
-// 0x8005AA84 (136 bytes): fn_8005AA84
-void fn_8005AA84(char* self, char* level) {
+// 0x8005AA84 (136 bytes): Stop__30CFullScreenPostEffectLinkEventCFR6CLevel
+void Stop__30CFullScreenPostEffectLinkEventCFR6CLevel(char* self, char* level) {
     void* processing = _s_pPostProcessing__15CPostProcessing;
     const SceneEffectIdEntry& getId = (*reinterpret_cast<const SceneEffectIdEntry**>(self + 0x28))[10];
     int effectId = getId.call(self + getId.adjustment);
@@ -425,8 +425,8 @@ void fn_8005AA84(char* self, char* level) {
 }
 
 extern "C" {
-// 0x8005AB0C (120 bytes): fn_8005AB0C
-void fn_8005AB0C(char* self) {
+// 0x8005AB0C (120 bytes): Pause__30CFullScreenPostEffectLinkEventCFR6CLevel
+void Pause__30CFullScreenPostEffectLinkEventCFR6CLevel(char* self) {
     void* processing = _s_pPostProcessing__15CPostProcessing;
     const SceneEffectIdEntry& getId = (*reinterpret_cast<const SceneEffectIdEntry**>(self + 0x28))[10];
     int effectId = getId.call(self + getId.adjustment);
@@ -439,8 +439,8 @@ void fn_8005AB0C(char* self) {
 }
 
 extern "C" {
-// 0x8005AB84 (120 bytes): fn_8005AB84
-void fn_8005AB84(char* self) {
+// 0x8005AB84 (120 bytes): Unpause__30CFullScreenPostEffectLinkEventCFR6CLevel
+void Unpause__30CFullScreenPostEffectLinkEventCFR6CLevel(char* self) {
     void* processing = _s_pPostProcessing__15CPostProcessing;
     const SceneEffectIdEntry& getId = (*reinterpret_cast<const SceneEffectIdEntry**>(self + 0x28))[10];
     int effectId = getId.call(self + getId.adjustment);

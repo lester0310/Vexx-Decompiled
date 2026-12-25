@@ -588,7 +588,7 @@ void fn_8023AD50(ResourceTable* self, unsigned int index, const char* source, in
 x_std::list<int>::iterator fn_8023AE1C(x_std::list<int>* self);
 x_std::list<int>::iterator fn_8023AE2C(x_std::list<int>* self);
 ListStep<int> fn_8023AE38(ListStep<int> first, ListStep<int> last, IntValue value);
-void fn_8023AE88(x_std::list<ResourceRequest>* self, const ResourceRequest& value);
+void push_back__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FRCQ224CGeometryResourceManager9CArgsLink(x_std::list<ResourceRequest>* self, const ResourceRequest& value);
 x_std::list<int>::iterator fn_8023AF28(x_std::list<int>* self, x_std::list<int>::iterator position);
 void fn_8023AFB4(x_std::vector<Pair>* self, int flags);
 void fn_8023B050(x_std::vector<Pair>* self, unsigned int count);
@@ -1621,7 +1621,7 @@ ListStep<int> fn_8023AE38(ListStep<int> first, ListStep<int> last, IntValue valu
     return first;
 }
 
-void fn_8023AE88(x_std::list<ResourceRequest>* self, const ResourceRequest& value) {
+void push_back__Q25x_std104list_Q224CGeometryResourceManager9CArgsLink_Q25x_std49allocator_Q224CGeometryResourceManager9CArgsLink__FRCQ224CGeometryResourceManager9CArgsLink(x_std::list<ResourceRequest>* self, const ResourceRequest& value) {
     typedef x_std::list<ResourceRequest> List;
     List::node* entry = self->newNode();
     ::new (reinterpret_cast<x_std_PlacementNewDummy*>(&entry->value)) ResourceRequest(value);

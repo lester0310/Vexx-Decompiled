@@ -14,7 +14,7 @@ void push_back__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCUi(void*, const v
 void fn_802532B8(void*, void*);
 void fn_802532F8(void*, void*, void*);
 
-void fn_801A0998(void* self) {
+void BuildTextIdList__13CTextIteratorFv(void* self) {
     char* p = (char*)self;
     fn_8023D040(p + 0x27C);
     char* p26c = p + 0x26C;

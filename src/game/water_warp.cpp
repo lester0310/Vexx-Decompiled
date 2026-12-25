@@ -187,7 +187,7 @@ int fn_801F5804(Argument0_fn_801F5804* argument0) {
     return reinterpret_cast<int>(argument0);
 }
 
-void fn_801F5874(Argument0_fn_801F5804* argument0, int argument1) {
+void __dt__29CWaterWarpFullscreenEffectPS2Fv(Argument0_fn_801F5804* argument0, int argument1) {
     argument0->field32 = reinterpret_cast<int>(&lbl_802D17E0);
     if (lbl_802A7E40 == 0) {
         fn_801F6D08();

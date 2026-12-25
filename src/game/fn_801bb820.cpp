@@ -17,7 +17,7 @@ static inline int HasFlag8(const char* p) {
     return f;
 }
 
-void fn_801BB820(char* self, char* a1, void* a2, void* a3) {
+void HandleCollisionToActor__Q36Bosses12CNormalYabu216CYabuBigFireballFR6CActorR10CCollisionR18CCollisionResponse(char* self, char* a1, void* a2, void* a3) {
     char* sp = self + 0x588;
     char* target = (char*)__cl__Ct8safe_ptr1Z6CActor(sp);
     if (*(unsigned char*)(self + 0x595) != 0) {

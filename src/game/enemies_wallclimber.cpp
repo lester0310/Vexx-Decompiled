@@ -29,11 +29,11 @@ int fn_801E9984(LedgeHands* self, int side) {
               : point.MoveScaled(way, self->player->RightwardInWorld(), reach);
     point.y += reach;
     way.SetScaled(self->player->ForwardInWorld(), 0.5f);
-    return fn_801E9B04(self, side, point, way);
+    return TestThisPosition__12CShimmyProbeFi7vector37vector3(self, side, point, way);
 }
 
 // 0x801E9B04 (872 bytes)
-int fn_801E9B04(LedgeHands* self, int side, vector3 start, vector3 step) {
+int TestThisPosition__12CShimmyProbeFi7vector37vector3(LedgeHands* self, int side, vector3 start, vector3 step) {
     CCollision hit;
     int result = 0;
     const float radius = 0.1f;
@@ -173,21 +173,21 @@ int fn_801EB168(LedgeHands* self, int side) {
     step.RotateY(self->WorldAngle(side));
     start -= step;
     start.y += below;
-            if (!fn_801E9B04(self, side, start, step)) {
+            if (!TestThisPosition__12CShimmyProbeFi7vector37vector3(self, side, start, step)) {
         start = self->WorldPoint(side);
         step.Set(0.0f, 0.0f, back);
         step.RotateY(self->WorldAngle(side) + 1.134464f);
         start -= step;
         start.y += below;
         step *= 4.0f;
-        if (!fn_801E9B04(self, side, start, step)) {
+        if (!TestThisPosition__12CShimmyProbeFi7vector37vector3(self, side, start, step)) {
             start = self->WorldPoint(side);
             step.Set(0.0f, 0.0f, back);
             step.RotateY(self->WorldAngle(side) - 1.134464f);
             start -= step;
             start.y += below;
             step *= 4.0f;
-            if (!fn_801E9B04(self, side, start, step))
+            if (!TestThisPosition__12CShimmyProbeFi7vector37vector3(self, side, start, step))
                 result = 0;
         }
     }

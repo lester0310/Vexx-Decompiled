@@ -22,7 +22,7 @@ void HandleNotBeingPickedUp__6CActorFR6CActor(LifeActor* a, LifeActor* other) { 
 extern int lbl_8030A96C[];
 void* fn_80080D24(void*);
 void __dt__7CSoundsFv(void*, int);
-int fn_8007F2B4(void*, int, int, int);
+int LoadSound__7CSoundsFRC10CSoundInfoii(void*, int, int, int);
 int LoadSound__6CActorFRC10CSoundInfoi(LifeActor* a, int sound, int option) {
     int result = 0;
     if (!lbl_8030A96C[1]) {
@@ -31,14 +31,14 @@ int LoadSound__6CActorFRC10CSoundInfoi(LifeActor* a, int sound, int option) {
             if (a->sounds) __dt__7CSoundsFv(a->sounds, 3);
             a->sounds = sounds;
         }
-        result = fn_8007F2B4(a->sounds, sound, option, 1);
+        result = LoadSound__7CSoundsFRC10CSoundInfoii(a->sounds, sound, option, 1);
     }
     return result;
 }
 void HandlePlayedSound__6CActorFRC10CSoundInfoiii(LifeActor* a, int, int, int count, int enabled) {
     if (enabled && count > 0) a->options |= 0x200000;
 }
-int fn_800D44BC(LifeActor* a) {
+int ModeTable__6CActorCFv(LifeActor* a) {
     return a->component ? a->component->value : 0;
 }
 int ModeHierarchy__6CActorCFv() { return 0; }

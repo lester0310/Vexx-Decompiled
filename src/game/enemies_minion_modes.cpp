@@ -11,7 +11,7 @@ void __dt__13CShadowMinionFv(MinionTable* self, int) {
 }
 
 // 0x801DCC40 (112 bytes)
-MinionTable* __ct__13CShadowMinionFPCcPCcPCc(int type, int name, int file) {
+MinionTable* Make__13CShadowMinionFPCcPCcPCc(int type, int name, int file) {
     MinionTable* self = static_cast<MinionTable*>(operator new(sizeof(MinionTable)));
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
     self->table = lbl_802CA6C0;

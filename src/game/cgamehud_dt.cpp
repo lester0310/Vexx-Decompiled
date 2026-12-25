@@ -25,7 +25,7 @@ extern void* lbl_802B2B90[];
 void* fn_8024FADC(void* list);
 void pop_front__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(void* list);
 void Initialize__8CGameHUD(void* self);
-void fn_80208EA0(void* self, int flag);
+void __dt__4CHUDFv(void* self, int flag);
 
 void __dt__8CGameHUD(void* self, int flag) {
     *(void***)((char*)self + 0x260) = lbl_802B2B90;
@@ -40,6 +40,6 @@ void __dt__8CGameHUD(void* self, int flag) {
     *(int*)((char*)self + 0x280) = 0;
     Initialize__8CGameHUD(self);
     ((safe_ptr<CActor>*)((char*)self + 0x298))->~safe_ptr();
-    fn_80208EA0(self, flag);
+    __dt__4CHUDFv(self, flag);
 }
 }

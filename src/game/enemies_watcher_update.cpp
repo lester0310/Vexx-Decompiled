@@ -26,7 +26,7 @@ void fn_801DA270(Watcher* self, float time) {
         fn_801D99F0(self, time);
     } else {
         self->waiting = 1;
-        fn_801D97F8(self);
+        Patrol__4CRexFv(self);
     }
 }
 }

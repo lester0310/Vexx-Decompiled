@@ -62,15 +62,15 @@ int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser* parser, void*
 
 CLevel* Level__9CParticle(CParticle* particle);
 CActor* SpawnActor__6CLevelFP6CActorP6CActor(CLevel* level, CActor* actor, CActor* parent);
-CActor* fn_800EEB20(void* memory, const char* text, float time, float scale, int font, int horizontal, float screenX,
+CActor* __ct__12CTextMessageFPCcffiffii(void* memory, const char* text, float time, float scale, int font, int horizontal, float screenX,
                     float screenY, int vertical);
-int fn_80124384(void* fonts, const char* name);
+int Add__6CFontsFPCc(void* fonts, const char* name);
 void __ct__19CMachinePartFormulaFv(CMachinePartFormula* formula);
 int ParseProperty__19CMachinePartFormulaFR15CTextFileParser(CMachinePartFormula* formula, CTextFileParser* parser);
 void ConnectMachineParts__18CMachineConnectionFR6CActorR6CActoriiQ218CMachineConnection14ConnectionTypeRC19CMachinePartFormula(CActor* source, CActor* target, int sourcePart, int targetPart, int type,
                  const CMachinePartFormula* formula);
 void fn_80101CFC(char* channel);
-int fn_80101E18(char* channel, CTextFileParser* parser);
+int ParseProperty__Q223CChannelChangeBehaviour11CChangeInfoFR15CTextFileParser(char* channel, CTextFileParser* parser);
 void BounceEvent__9CParticleFPC10CCollisionff(CParticle* particle, void* collision, float normalMultiplier, float tangentMultiplier);
 void ActivateScreenShake__6CLevelFfUiUifffRC7vector3fff(CLevel* level, float time, unsigned int shakeType, unsigned int directions, float magnitude,
                  float edgeMagnitude, float radius, const LinkVector3& position, float frequency, float inTime,
@@ -105,19 +105,19 @@ int ParseProperty__4CFogFR15CTextFileParser(char* fog, CTextFileParser* parser);
 void* AAA_GetDefaultAudioInstance(int soundId);
 int AAA_SetInstanceVariance(void* instance, int variable, int value);
 void RegisterActor__14CSpringManagerFP6CActoriff(CActor* actor, CActor* source, int springId, float damping, float mass);
-void fn_80083A3C(CTextSubstitution* substitution);
-int fn_80083A60(CTextSubstitution* substitution, CTextFileParser* parser);
-void fn_800F388C(CActor* widget);
+void __ct__17CTextSubstitutionFv(CTextSubstitution* substitution);
+int ParseProperty__17CTextSubstitutionFR15CTextFileParser(CTextSubstitution* substitution, CTextFileParser* parser);
+void ClearSubstitutions__7CWidgetFv(CActor* widget);
 extern const int lbl_802A633C[];
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
     const int* wanted, int type);
 const LanguageInfo* fn_80126BEC(int language);
 void fn_8013B870(int configuration, int headphones);
 void fn_8003444C(int stereo);
-void fn_80082E20(CTextId* text);
-int fn_800827C4(CTextId* text, CTextFileParser* parser, const char* fileProperty, const char* nameProperty);
+void __ct__7CTextIdFv(CTextId* text);
+int ParseProperty__7CTextIdFR15CTextFileParserPCcPCc(CTextId* text, CTextFileParser* parser, const char* fileProperty, const char* nameProperty);
 CTextGroup* fn_80083148(void* textGroups, short group);
-void fn_80082AB0(CTextGroup* group, const char* fileName);
+void Load__10CTextGroupFPCc(CTextGroup* group, const char* fileName);
 void EndFollowingParticles__6CActorFv(CActor* actor);
 void fn_8006AFA8(int initialize, int priority);
 
@@ -245,7 +245,7 @@ void Apply__26CLinkEventToDisplayMessageCFP6CActorP6CActorP6CActor(const CLinkEv
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025DBD4, self->time, self->text.data);
     CLevel* level = target->level;
     SpawnActor__6CLevelFP6CActorP6CActor(level,
-        fn_800EEB20(__nw__FUi(0x340), self->text.data, self->time, self->scale, self->font, self->horizontal,
+        __ct__12CTextMessageFPCcffiffii(__nw__FUi(0x340), self->text.data, self->time, self->scale, self->font, self->horizontal,
                     self->screenX, self->screenY, self->vertical), 0);
 }
 }
@@ -254,7 +254,7 @@ void CLinkEventToDisplayMessage::Apply(CParticle* particle) const {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025DBF8, time, text.data);
     CLevel* level = Level__9CParticle(particle);
     SpawnActor__6CLevelFP6CActorP6CActor(level,
-        fn_800EEB20(__nw__FUi(0x340), text.data, time, scale, font, horizontal, screenX, screenY, vertical), 0);
+        __ct__12CTextMessageFPCcffiffii(__nw__FUi(0x340), text.data, time, scale, font, horizontal, screenX, screenY, vertical), 0);
 }
 
 extern "C" {
@@ -269,7 +269,7 @@ int ParseProperty__26CLinkEventToDisplayMessageFR15CTextFileParser(CLinkEventToD
             result = 1;
             void* fonts = _g_Game->fonts;
             const VirtualEntry<ParserText>& text = reinterpret_cast<VirtualEntry<ParserText>*>(parser->virtualTable)[10];
-            self->font = fn_80124384(fonts, text.call(reinterpret_cast<char*>(parser) + text.adjustment));
+            self->font = Add__6CFontsFPCc(fonts, text.call(reinterpret_cast<char*>(parser) + text.adjustment));
         } else {
             result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
         }
@@ -408,7 +408,7 @@ int ParseProperty__17CLinkEventToMergeFR15CTextFileParser(CLinkEventToMerge* sel
 }
 
 // CLinkEventToConnectChannels::CLinkEventToConnectChannels
-CLinkEventToConnectChannels* fn_8006D014(CLinkEventToConnectChannels* self) {
+CLinkEventToConnectChannels* __ct__27CLinkEventToConnectChannelsFv(CLinkEventToConnectChannels* self) {
     __ct__10CLinkEventFv(self);
     self->virtualTable = lbl_802A97B8;
     __ct__19CMachinePartFormulaFv(&self->formula);
@@ -416,7 +416,7 @@ CLinkEventToConnectChannels* fn_8006D014(CLinkEventToConnectChannels* self) {
 }
 
 // CLinkEventToConnectChannels::Apply
-void fn_8006D058(const CLinkEventToConnectChannels* self, CActor*, CActor* source, CActor* target) {
+void Apply__27CLinkEventToConnectChannelsCFP6CActorP6CActorP6CActor(const CLinkEventToConnectChannels* self, CActor*, CActor* source, CActor* target) {
     if (source && target) {
         NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025DEFC, source->name);
         ConnectMachineParts__18CMachineConnectionFR6CActorR6CActoriiQ218CMachineConnection14ConnectionTypeRC19CMachinePartFormula(source, target, -1, -1, 0, &self->formula);
@@ -424,7 +424,7 @@ void fn_8006D058(const CLinkEventToConnectChannels* self, CActor*, CActor* sourc
 }
 
 // CLinkEventToConnectChannels::ParseProperty
-int fn_8006D0D0(CLinkEventToConnectChannels* self, CTextFileParser* parser) {
+int ParseProperty__27CLinkEventToConnectChannelsFR15CTextFileParser(CLinkEventToConnectChannels* self, CTextFileParser* parser) {
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025DEEC)
         || ParseProperty__19CMachinePartFormulaFR15CTextFileParser(&self->formula, parser))
         return 1;
@@ -441,7 +441,7 @@ CLinkEventToDisconnectChannels* fn_8006D140(CLinkEventToDisconnectChannels* self
 }
 
 // CLinkEventToDisconnectChannels::ParseProperty
-int fn_8006D188(CLinkEventToDisconnectChannels* self, CTextFileParser* parser) {
+int ParseProperty__30CLinkEventToDisconnectChannelsFR15CTextFileParser(CLinkEventToDisconnectChannels* self, CTextFileParser* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025DF1C)) {
         result = 1;
@@ -466,7 +466,7 @@ CLinkEventToAttach* __ct__18CLinkEventToAttachFv(CLinkEventToAttach* self) {
 }
 
 // CLinkEventToAttach::ParseProperty
-int fn_8006D254(CLinkEventToAttach* self, CTextFileParser* parser) {
+int ParseProperty__18CLinkEventToAttachFR15CTextFileParser(CLinkEventToAttach* self, CTextFileParser* parser) {
     int result = 0;
     int type = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025DF68)) {
@@ -484,7 +484,7 @@ int fn_8006D254(CLinkEventToAttach* self, CTextFileParser* parser) {
 }
 
 // CLinkEventToChangeChannel::CLinkEventToChangeChannel
-CLinkEventToChangeChannel* fn_8006D2F8(CLinkEventToChangeChannel* self) {
+CLinkEventToChangeChannel* __ct__25CLinkEventToChangeChannelFv(CLinkEventToChangeChannel* self) {
     __ct__10CLinkEventFv(self);
     self->virtualTable = lbl_802A96F8;
     fn_80101CFC(self->channel);
@@ -496,13 +496,13 @@ CLinkEventToChangeChannel* fn_8006D2F8(CLinkEventToChangeChannel* self) {
 // CLinkEventToChangeChannel::ParseProperty
 int fn_8006D350(CLinkEventToChangeChannel* self, CTextFileParser* parser) {
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025E03C)
-        || fn_80101E18(self->channel, parser))
+        || ParseProperty__Q223CChannelChangeBehaviour11CChangeInfoFR15CTextFileParser(self->channel, parser))
         return 1;
     return ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
 }
 
 // CLinkEventToSpawnActor::CLinkEventToSpawnActor
-CLinkEventToSpawnActor* fn_8006D3C0(CLinkEventToSpawnActor* self) {
+CLinkEventToSpawnActor* __ct__22CLinkEventToSpawnActorFv(CLinkEventToSpawnActor* self) {
     __ct__10CLinkEventFv(self);
     self->virtualTable = lbl_802A96C8;
     self->name.data = m_EmptyData__Q25x_std6string;
@@ -538,7 +538,7 @@ int ParseProperty__25CLinkEventToSpawnParticleFR15CTextFileParser(CLinkEventToSp
 }
 
 // CLinkEventToBounceParticle::CLinkEventToBounceParticle
-CLinkEventToBounceParticle* fn_8006D510(CLinkEventToBounceParticle* self) {
+CLinkEventToBounceParticle* __ct__26CLinkEventToBounceParticleFv(CLinkEventToBounceParticle* self) {
     __ct__10CLinkEventFv(self);
     self->virtualTable = lbl_802A9668;
     self->normalMultiplier = 0.0f;
@@ -612,7 +612,7 @@ int ParseProperty__23CLinkEventToShakeScreenFR15CTextFileParser(CLinkEventToShak
 }
 
 // CLinkEventToRumble::CLinkEventToRumble
-CLinkEventToRumble* fn_8006D7FC(CLinkEventToRumble* self) {
+CLinkEventToRumble* __ct__18CLinkEventToRumbleFv(CLinkEventToRumble* self) {
     __ct__10CLinkEventFv(self);
     self->virtualTable = lbl_802A9608;
     self->time = 1.0f;
@@ -650,7 +650,7 @@ int ParseProperty__18CLinkEventToRumbleFR15CTextFileParser(CLinkEventToRumble* s
 }
 
 // CLinkEventToActivateRumbles::CLinkEventToActivateRumbles
-CLinkEventToActivateRumbles* fn_8006D978(CLinkEventToActivateRumbles* self) {
+CLinkEventToActivateRumbles* __ct__27CLinkEventToActivateRumblesFv(CLinkEventToActivateRumbles* self) {
     __ct__10CLinkEventFv(self);
     self->virtualTable = lbl_802A95D8;
     self->action = 0;
@@ -1430,7 +1430,7 @@ int ParseProperty__21CLinkEventToChangeFogFR15CTextFileParser(CLinkEventToChange
 }
 
 // CLinkEventToProcessSound::CLinkEventToProcessSound
-CLinkEventToProcessSound* fn_8006F8C4(CLinkEventToProcessSound* self) {
+CLinkEventToProcessSound* __ct__24CLinkEventToProcessSoundFv(CLinkEventToProcessSound* self) {
     __ct__10CLinkEventFv(self);
     self->virtualTable = lbl_802A9128;
     self->channel = 2;
@@ -1440,7 +1440,7 @@ CLinkEventToProcessSound* fn_8006F8C4(CLinkEventToProcessSound* self) {
 }
 
 // CLinkEventToProcessSound::ParseProperty
-int fn_8006F91C(CLinkEventToProcessSound* self, CTextFileParser* parser) {
+int ParseProperty__24CLinkEventToProcessSoundFR15CTextFileParser(CLinkEventToProcessSound* self, CTextFileParser* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025FC30))
         result = 1;
@@ -1450,7 +1450,7 @@ int fn_8006F91C(CLinkEventToProcessSound* self, CTextFileParser* parser) {
 }
 
 // CLinkEventToChangeSoundProperties::CLinkEventToChangeSoundProperties
-CLinkEventToChangeSoundProperties* fn_8006F978(CLinkEventToChangeSoundProperties* self) {
+CLinkEventToChangeSoundProperties* __ct__33CLinkEventToChangeSoundPropertiesFv(CLinkEventToChangeSoundProperties* self) {
     __ct__10CLinkEventFv(self);
     self->virtualTable = lbl_802A90F8;
     self->soundId = 0;
@@ -1460,7 +1460,7 @@ CLinkEventToChangeSoundProperties* fn_8006F978(CLinkEventToChangeSoundProperties
 }
 
 // CLinkEventToChangeSoundProperties::Apply
-void fn_8006F9C4(const CLinkEventToChangeSoundProperties* self, CActor*, CActor*, CActor*) {
+void Apply__33CLinkEventToChangeSoundPropertiesCFP6CActorP6CActorP6CActor(const CLinkEventToChangeSoundProperties* self, CActor*, CActor*, CActor*) {
     void* instance = AAA_GetDefaultAudioInstance(self->soundId);
     if (instance) {
         int code = AAA_SetInstanceVariance(instance, self->variable, self->value);
@@ -1470,7 +1470,7 @@ void fn_8006F9C4(const CLinkEventToChangeSoundProperties* self, CActor*, CActor*
 }
 
 // CLinkEventToChangeSoundProperties::ParseProperty
-int fn_8006FA34(CLinkEventToChangeSoundProperties* self, CTextFileParser* parser) {
+int ParseProperty__33CLinkEventToChangeSoundPropertiesFR15CTextFileParser(CLinkEventToChangeSoundProperties* self, CTextFileParser* parser) {
     int result = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025FC80);
     if (!result)
         result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
@@ -1590,10 +1590,10 @@ int ParseProperty__20CMemoryUnitLinkEventFR15CTextFileParser(CMemoryUnitLinkEven
 }
 
 // CWidgetSubstitutionLinkEvent::CWidgetSubstitutionLinkEvent
-CWidgetSubstitutionLinkEvent* fn_8006FEA8(CWidgetSubstitutionLinkEvent* self) {
+CWidgetSubstitutionLinkEvent* __ct__28CWidgetSubstitutionLinkEventFv(CWidgetSubstitutionLinkEvent* self) {
     __ct__10CLinkEventFv(self);
     self->virtualTable = lbl_802A8FA8;
-    fn_80083A3C(&self->substitution);
+    __ct__17CTextSubstitutionFv(&self->substitution);
     self->actions = 0;
     return self;
 }
@@ -1618,7 +1618,7 @@ void CWidgetSubstitutionLinkEvent::Apply(CActor*, CActor*, CActor* target) const
     }
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_802600DC);
     if (actions & 2)
-        fn_800F388C(reinterpret_cast<CActor*>(widget));
+        ClearSubstitutions__7CWidgetFv(reinterpret_cast<CActor*>(widget));
     if (actions & 1) {
         CTextSubstitution* copy = new CTextSubstitution(substitution);
         widget->AddTextSubstitution(copy);
@@ -1627,9 +1627,9 @@ void CWidgetSubstitutionLinkEvent::Apply(CActor*, CActor*, CActor* target) const
 
 extern "C" {
 // CWidgetSubstitutionLinkEvent::ParseProperty
-int fn_80070024(CWidgetSubstitutionLinkEvent* self, CTextFileParser* parser) {
+int ParseProperty__28CWidgetSubstitutionLinkEventFR15CTextFileParser(CWidgetSubstitutionLinkEvent* self, CTextFileParser* parser) {
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802600F0)
-        || fn_80083A60(&self->substitution, parser))
+        || ParseProperty__17CTextSubstitutionFR15CTextFileParser(&self->substitution, parser))
         return 1;
     return ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
 }
@@ -1675,7 +1675,7 @@ int ParseProperty__25CLinkEventLightningStrikeFR15CTextFileParser(CLinkEventLigh
 }
 
 // CLanguageLinkEvent::CLanguageLinkEvent
-CLanguageLinkEvent* fn_800701EC(CLanguageLinkEvent* self) {
+CLanguageLinkEvent* __ct__18CLanguageLinkEventFv(CLanguageLinkEvent* self) {
     __ct__10CLinkEventFv(self);
     self->virtualTable = lbl_802A8F48;
     self->actions = 0;
@@ -1684,7 +1684,7 @@ CLanguageLinkEvent* fn_800701EC(CLanguageLinkEvent* self) {
 }
 
 // CLanguageLinkEvent::~CLanguageLinkEvent
-void fn_80070234(CLanguageLinkEvent* self, int flags) {
+void __dt__18CLanguageLinkEventFv(CLanguageLinkEvent* self, int flags) {
     self->virtualTable = lbl_802A8F48;
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
@@ -1702,7 +1702,7 @@ void CLanguageLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
 
 extern "C" {
 // CLanguageLinkEvent::ParseProperty
-int fn_800702FC(CLanguageLinkEvent* self, CTextFileParser* parser) {
+int ParseProperty__18CLanguageLinkEventFR15CTextFileParser(CLanguageLinkEvent* self, CTextFileParser* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_802602A0))
         result = 1;
@@ -1735,7 +1735,7 @@ int ParseProperty__23CInstanceValueLinkEventFR15CTextFileParser(CInstanceValueLi
 }
 
 // CLinkEventToSetSoundMode::CLinkEventToSetSoundMode
-CLinkEventToSetSoundMode* fn_80070438(CLinkEventToSetSoundMode* self) {
+CLinkEventToSetSoundMode* __ct__24CLinkEventToSetSoundModeFv(CLinkEventToSetSoundMode* self) {
     __ct__10CLinkEventFv(self);
     self->virtualTable = lbl_802A8F18;
     self->mode = 2;
@@ -1747,7 +1747,7 @@ CLinkEventToSetSoundMode* fn_80070438(CLinkEventToSetSoundMode* self) {
 // CLinkEventToSetSoundMode::Apply
 static inline const float& InstanceValue(const CLevel* level, int index) { return level->instanceValues[index]; }
 
-void fn_80070488(const CLinkEventToSetSoundMode* self, CActor*, CActor*, CActor* target) {
+void Apply__24CLinkEventToSetSoundModeCFP6CActorP6CActorP6CActor(const CLinkEventToSetSoundMode* self, CActor*, CActor*, CActor* target) {
     if (!target)
         return;
     CLevel* level = target->level;
@@ -1781,7 +1781,7 @@ void fn_80070488(const CLinkEventToSetSoundMode* self, CActor*, CActor*, CActor*
 }
 
 // CLinkEventToSetSoundMode::ParseProperty
-int fn_800705A8(CLinkEventToSetSoundMode* self, CTextFileParser* parser) {
+int ParseProperty__24CLinkEventToSetSoundModeFR15CTextFileParser(CLinkEventToSetSoundMode* self, CTextFileParser* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8026036C))
         result = 1;
@@ -1807,27 +1807,27 @@ CLinkEventMorphExpression* __ct__25CLinkEventMorphExpressionFv(CLinkEventMorphEx
 }
 
 // CTextLinkEvent::CTextLinkEvent
-CTextLinkEvent* fn_80070698(CTextLinkEvent* self) {
+CTextLinkEvent* __ct__14CTextLinkEventFv(CTextLinkEvent* self) {
     __ct__10CLinkEventFv(self);
     self->virtualTable = lbl_802A9B18;
-    fn_80082E20(&self->text);
+    __ct__7CTextIdFv(&self->text);
     self->actions = 0;
     return self;
 }
 
 // CTextLinkEvent::Apply
-void fn_800706E4(const CTextLinkEvent* self, CActor*, CActor*, CActor*) {
+void Apply__14CTextLinkEventCFP6CActorP6CActorP6CActor(const CTextLinkEvent* self, CActor*, CActor*, CActor*) {
     CTextGroup* group = fn_80083148(_g_Game->textGroups, self->text.group);
     if ((self->actions & 2) && group)
         group->Unload();
     if ((self->actions & 1) && group)
-        fn_80082AB0(group, 0);
+        Load__10CTextGroupFPCc(group, 0);
 }
 
 // CTextLinkEvent::ParseProperty
-int fn_8007075C(CTextLinkEvent* self, CTextFileParser* parser) {
+int ParseProperty__14CTextLinkEventFR15CTextFileParser(CTextLinkEvent* self, CTextFileParser* parser) {
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80260624)
-        || fn_800827C4(&self->text, parser, lbl_8025FFF4, lbl_8025FFFC))
+        || ParseProperty__7CTextIdFR15CTextFileParserPCcPCc(&self->text, parser, lbl_8025FFF4, lbl_8025FFFC))
         return 1;
     return ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
 }

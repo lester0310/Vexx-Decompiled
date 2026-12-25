@@ -5,7 +5,7 @@
 
 extern "C" {
 int x_atoi__FPCc(const char*);
-int ParseKeyValuePairs(const char* text, int* count, x_std::strings* pairs) __asm__("fn_80083414");
+int ParseKeyValuePairs(const char* text, int* count, x_std::strings* pairs) __asm__("ParseKeyValuePairs__13TextKeyValuesFPCcRiPQ25x_std7strings");
 CHistory* fn_80046D78(const CHistories* self, const char* name);
 extern const char lbl_80259CF0[] = "";  // the name of an item that has none; the first string of the file in retail
 // Marks in the item names

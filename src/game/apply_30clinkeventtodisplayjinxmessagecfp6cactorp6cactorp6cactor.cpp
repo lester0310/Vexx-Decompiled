@@ -15,7 +15,7 @@ extern const char lbl_80275F94[];
 
 void NarrateLink__5CGameFP6CActorPCce(void* game, void* actor, const char* fmt, ...);
 void* Player__11CJinxedGameCFv(void* game);
-const char* fn_80082BD8(void* table, int id);
+const char* Text__10CTextGroupCFUs(void* table, int id);
 void* get__17safe_ptrCFv(void* sp);
 void Spawn__19CTextMessageHandlerFPCc5colorP6CActoriiifPC5color(
     void* handler, const char* msg, color col, void* actor,
@@ -32,7 +32,7 @@ void Apply__30CLinkEventToDisplayJinxMessageCFP6CActorP6CActorP6CActor(
     const char* s = *(const char* const*)(self + 0x2C);
     const char* msg = (*(const int*)(s - 8) != 0)
         ? s
-        : ((*(const int*)(self + 0x38) != 0) ? fn_80082BD8(_g_Game->table, *(const int*)(self + 0x38)) : (const char*)0);
+        : ((*(const int*)(self + 0x38) != 0) ? Text__10CTextGroupCFUs(_g_Game->table, *(const int*)(self + 0x38)) : (const char*)0);
 
     Spawn__19CTextMessageHandlerFPCc5colorP6CActoriiifPC5color(
         get__17safe_ptrCFv(player + 0xB44),

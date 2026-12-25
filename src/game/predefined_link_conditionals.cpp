@@ -699,8 +699,8 @@ void* __ct__23CHistoryLinkConditionalFv(void* memory) {
 }
 
 extern "C" {
-// 0x80060E6C (140 bytes): fn_80060E6C
-int fn_80060E6C(char* self, char* parser) {
+// 0x80060E6C (140 bytes): ParseProperty__23CHistoryLinkConditionalFR15CTextFileParser
+int ParseProperty__23CHistoryLinkConditionalFR15CTextFileParser(char* self, char* parser) {
     int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D0DC);
     int result = 0;
     if (found != 0 || ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(self + 0x2C, parser, lbl_8025D12C, "N") != 0 ||

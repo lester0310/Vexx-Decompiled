@@ -77,7 +77,7 @@ extern const char lbl_802A9368[], lbl_802A9998[], lbl_802A99C8[], lbl_802A99F8[]
 
 // Allocation and constructor entry points used by the link factories below.
 extern "C" {
-void* fn_80070698(void* memory);
+void* __ct__14CTextLinkEventFv(void* memory);
 void* __ct__22CLinkEventToChangeModeFv(void* memory);
 void* __ct__23CLinkEventToTriggerNameFv(void* memory);
 void* __ct__31CLinkEventToSetShadowParametersFv(void* memory);
@@ -87,15 +87,15 @@ void* __ct__25CLinkEventToChangeCounterFv(void* memory);
 void* __ct__23CInstanceValueLinkEventFv(void* memory);
 void* __ct__27CLinkEventToChangeTimeOfDayFv(void* memory);
 void* __ct__17CLinkEventToMergeFv(void* memory);
-void* fn_8006D014(void* memory);
+void* __ct__27CLinkEventToConnectChannelsFv(void* memory);
 void* fn_8006D140(void* memory);
 void* __ct__18CLinkEventToAttachFv(void* memory);
-void* fn_8006D2F8(void* memory);
-void* fn_8006D3C0(void* memory);
-void* fn_8006D510(void* memory);
+void* __ct__25CLinkEventToChangeChannelFv(void* memory);
+void* __ct__22CLinkEventToSpawnActorFv(void* memory);
+void* __ct__26CLinkEventToBounceParticleFv(void* memory);
 void* fn_8006D610(void* memory);
-void* fn_8006D7FC(void* memory);
-void* fn_8006D978(void* memory);
+void* __ct__18CLinkEventToRumbleFv(void* memory);
+void* __ct__27CLinkEventToActivateRumblesFv(void* memory);
 void* __ct__18CLinkEventToDamageFv(void* memory);
 void* __ct__23CLinkEventToFlashScreenFv(void* memory);
 void* __ct__24CLinkEventToForceImpulseFv(void* memory);
@@ -118,21 +118,21 @@ void* __ct__16CLinkEventToTurnFv(void* memory);
 void* __ct__24CPublicSettingsLinkEventFv(void* memory);
 void* __ct__18CMaterialLinkEventFv(void* memory);
 void* __ct__21CLinkEventToChangeFogFv(void* memory);
-void* fn_8006F8C4(void* memory);
-void* fn_8006F978(void* memory);
+void* __ct__24CLinkEventToProcessSoundFv(void* memory);
+void* __ct__33CLinkEventToChangeSoundPropertiesFv(void* memory);
 void* __ct__29CLinkEventToChangeKeySequenceFv(void* memory);
 void* __ct__33CLinkEventRegisterToSpringManagerFv(void* memory);
 void* __ct__21CVideoStreamLinkEventFv(void* memory);
 void* __ct__20CCalculatorLinkEventFv(void* memory);
 void* __ct__18CVelocityLinkEventFv(void* memory);
-void* fn_8006FEA8(void* memory);
+void* __ct__28CWidgetSubstitutionLinkEventFv(void* memory);
 void* __ct__20CMemoryUnitLinkEventFv(void* memory);
-void* fn_800701EC(void* memory);
-void* fn_80070438(void* memory);
+void* __ct__18CLanguageLinkEventFv(void* memory);
+void* __ct__24CLinkEventToSetSoundModeFv(void* memory);
 void* __ct__25CLinkEventMorphExpressionFv(void* memory);
 void* fn_800707DC(void* memory);
-void* fn_8006165C(void* memory);
-void* fn_80064774(void* memory);
+void* __ct__21CLinkEventToPlaySoundFv(void* memory);
+void* __ct__25CLinkEventToSpawnParticleFv(void* memory);
 void* fn_80069C5C(void* memory);
 }
 
@@ -189,7 +189,7 @@ void* fn_8006B01C() {
 extern "C" {
 // 0x8006B060 (40 bytes): fn_8006B060
 void* fn_8006B060() {
-    return fn_80070698(__nw__19CGameClassAllocatorUi(0x38));
+    return __ct__14CTextLinkEventFv(__nw__19CGameClassAllocatorUi(0x38));
 }
 }
 
@@ -217,7 +217,7 @@ void* fn_8006B0D8() {
 extern "C" {
 // 0x8006B104 (40 bytes): fn_8006B104
 void* fn_8006B104() {
-    return fn_8006165C(__nw__19CGameClassAllocatorUi(0x8C));
+    return __ct__21CLinkEventToPlaySoundFv(__nw__19CGameClassAllocatorUi(0x8C));
 }
 }
 
@@ -287,7 +287,7 @@ void* fn_8006B270() {
 extern "C" {
 // 0x8006B298 (40 bytes): fn_8006B298
 void* fn_8006B298() {
-    return fn_8006D014(__nw__19CGameClassAllocatorUi(0xB8));
+    return __ct__27CLinkEventToConnectChannelsFv(__nw__19CGameClassAllocatorUi(0xB8));
 }
 }
 
@@ -308,28 +308,28 @@ void* fn_8006B2E8() {
 extern "C" {
 // 0x8006B310 (40 bytes): fn_8006B310
 void* fn_8006B310() {
-    return fn_8006D2F8(__nw__19CGameClassAllocatorUi(0x60));
+    return __ct__25CLinkEventToChangeChannelFv(__nw__19CGameClassAllocatorUi(0x60));
 }
 }
 
 extern "C" {
 // 0x8006B338 (40 bytes): fn_8006B338
 void* fn_8006B338() {
-    return fn_8006D3C0(__nw__19CGameClassAllocatorUi(0x68));
+    return __ct__22CLinkEventToSpawnActorFv(__nw__19CGameClassAllocatorUi(0x68));
 }
 }
 
 extern "C" {
 // 0x8006B360 (40 bytes): fn_8006B360
 void* fn_8006B360() {
-    return fn_80064774(__nw__19CGameClassAllocatorUi(0x74));
+    return __ct__25CLinkEventToSpawnParticleFv(__nw__19CGameClassAllocatorUi(0x74));
 }
 }
 
 extern "C" {
 // 0x8006B388 (40 bytes): fn_8006B388
 void* fn_8006B388() {
-    return fn_8006D510(__nw__19CGameClassAllocatorUi(0x34));
+    return __ct__26CLinkEventToBounceParticleFv(__nw__19CGameClassAllocatorUi(0x34));
 }
 }
 
@@ -343,14 +343,14 @@ void* fn_8006B3B0() {
 extern "C" {
 // 0x8006B3D8 (40 bytes): fn_8006B3D8
 void* fn_8006B3D8() {
-    return fn_8006D7FC(__nw__19CGameClassAllocatorUi(0x40));
+    return __ct__18CLinkEventToRumbleFv(__nw__19CGameClassAllocatorUi(0x40));
 }
 }
 
 extern "C" {
 // 0x8006B400 (40 bytes): fn_8006B400
 void* fn_8006B400() {
-    return fn_8006D978(__nw__19CGameClassAllocatorUi(0x30));
+    return __ct__27CLinkEventToActivateRumblesFv(__nw__19CGameClassAllocatorUi(0x30));
 }
 }
 
@@ -518,14 +518,14 @@ void* fn_8006B798() {
 extern "C" {
 // 0x8006B7C0 (40 bytes): fn_8006B7C0
 void* fn_8006B7C0() {
-    return fn_8006F8C4(__nw__19CGameClassAllocatorUi(0x38));
+    return __ct__24CLinkEventToProcessSoundFv(__nw__19CGameClassAllocatorUi(0x38));
 }
 }
 
 extern "C" {
 // 0x8006B7E8 (40 bytes): fn_8006B7E8
 void* fn_8006B7E8() {
-    return fn_8006F978(__nw__19CGameClassAllocatorUi(0x38));
+    return __ct__33CLinkEventToChangeSoundPropertiesFv(__nw__19CGameClassAllocatorUi(0x38));
 }
 }
 
@@ -574,7 +574,7 @@ void* fn_8006B8D8() {
 extern "C" {
 // 0x8006B900 (40 bytes): fn_8006B900
 void* fn_8006B900() {
-    return fn_8006FEA8(__nw__19CGameClassAllocatorUi(0x40));
+    return __ct__28CWidgetSubstitutionLinkEventFv(__nw__19CGameClassAllocatorUi(0x40));
 }
 }
 
@@ -588,14 +588,14 @@ void* fn_8006B928() {
 extern "C" {
 // 0x8006B950 (40 bytes): fn_8006B950
 void* fn_8006B950() {
-    return fn_800701EC(__nw__19CGameClassAllocatorUi(0x34));
+    return __ct__18CLanguageLinkEventFv(__nw__19CGameClassAllocatorUi(0x34));
 }
 }
 
 extern "C" {
 // 0x8006B978 (40 bytes): fn_8006B978
 void* fn_8006B978() {
-    return fn_80070438(__nw__19CGameClassAllocatorUi(0x38));
+    return __ct__24CLinkEventToSetSoundModeFv(__nw__19CGameClassAllocatorUi(0x38));
 }
 }
 
@@ -987,7 +987,7 @@ inline void DestroyString(LinkString* text) {
 
 extern "C" {
 // 0x8006C4F8 (128 bytes): CLinkEventToPlaySound::~CLinkEventToPlaySound
-void fn_8006C4F8(CLinkEventToPlaySound* self, int flags) {
+void __dt__21CLinkEventToPlaySoundFv(CLinkEventToPlaySound* self, int flags) {
     self->vtable = lbl_802A9998;
     --lbl_803078F4[0];
     DestroyString(&self->soundName);

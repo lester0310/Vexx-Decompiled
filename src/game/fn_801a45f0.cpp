@@ -8,7 +8,7 @@ float x_ModAngle__Ff(float);
 float x_cos__Ff(float);
 void UpdateEffectiveTime__9CParticleFv(void*);
 
-float Formula_S4TcosBBtCT180C__Fv() {
+float fn_801A45F0() {
     char stack_pad[6];
     (void)stack_pad;
     char* p1 = (char*)_m_pParticle__23CParticleFormulaHandler;

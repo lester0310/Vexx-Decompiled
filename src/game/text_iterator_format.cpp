@@ -46,7 +46,7 @@ void SetActive__6CActorFi(void* self, int value);
 void fn_801A2EF8(void* self);
 void fn_800D6450(void* self, int value);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void* self, int type);
-void* fn_80124384(void* obj, void* arg);
+void* Add__6CFontsFPCc(void* obj, void* arg);
 
 void fn_801A0E30(void* self) {
     char* s = (char*)self;
@@ -81,7 +81,7 @@ void fn_801A0E30(void* self) {
     mgr = *(void**)((char*)_g_Game + 0xa4);
     m_MaximumTextWidth__19CTextMessageHandler = w;
     lbl_8032084C = lbl_8027DE7C;
-    lbl_80320850 = fn_80124384(mgr, &lbl_80274928);
-    lbl_80320854 = fn_80124384(*(void**)((char*)_g_Game + 0xa4), &lbl_80274948);
+    lbl_80320850 = Add__6CFontsFPCc(mgr, &lbl_80274928);
+    lbl_80320854 = Add__6CFontsFPCc(*(void**)((char*)_g_Game + 0xa4), &lbl_80274948);
 }
 }

@@ -4,9 +4,9 @@ extern const float lbl_802750B8;
 
 float* fn_0x8022DBB4(float*, const float*);
 void fn_800F054C(void*, float);
-void fn_8015A0F0(void*);
+void PrepareTextId__22CAstaniTranslatingTextFv(void*);
 
-void fn_8015A068(void* self, float arg)
+void Update__22CAstaniTranslatingTextFf(void* self, float arg)
 {
     char* p = static_cast<char*>(self);
     if (*reinterpret_cast<float*>(p + 0x348) < lbl_802750B4)
@@ -20,6 +20,6 @@ void fn_8015A068(void* self, float arg)
         *reinterpret_cast<float*>(p + 0x348) = *clamped;
     }
     fn_800F054C(self, arg);
-    fn_8015A0F0(self);
+    PrepareTextId__22CAstaniTranslatingTextFv(self);
 }
 }

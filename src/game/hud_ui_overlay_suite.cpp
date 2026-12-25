@@ -401,7 +401,7 @@ extern "C" {
 void fn_80208EF4(CHUD*);
 
 // 0x80208C54: Render
-void fn_80208C54(CHUD* self) {
+void Render__4CHUDFv(CHUD* self) {
     if (self->IsVisible() && lbl_8030A908.showHud && (!self->camera || self->level->camera == self->camera)) {
         SpriteIterator it;
         for (it = fn_80255E10(self->Sprites()); it != fn_80255E20(self->Sprites()); ++it)
@@ -410,7 +410,7 @@ void fn_80208C54(CHUD* self) {
 }
 
 // 0x80208D58: RemoveSprite
-bool fn_80208D58(CHUD* self, const CScreenSprite* sprite) {
+bool RemoveSprite__4CHUDFPC13CScreenSprite(CHUD* self, const CScreenSprite* sprite) {
     CScreenSprite* found = 0;
     SpriteIterator position;
     if (sprite) {
@@ -426,7 +426,7 @@ bool fn_80208D58(CHUD* self, const CScreenSprite* sprite) {
 }
 
 // 0x80208E2C: constructor
-CHUD* fn_80208E2C(CHUD* self, CCamera* camera) {
+CHUD* __ct__4CHUDFPC7CCamera(CHUD* self, CCamera* camera) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, "[Hud]", 0, 0);
     SetTable(self, lbl_802D2768);
     fn_80255EB8(self->Sprites(), x_std::allocator());
@@ -437,7 +437,7 @@ CHUD* fn_80208E2C(CHUD* self, CCamera* camera) {
 }
 
 // 0x80208EA0: destructor
-void fn_80208EA0(CHUD* self, int flags) {
+void __dt__4CHUDFv(CHUD* self, int flags) {
     SetTable(self, lbl_802D2768);
     fn_80208EF4(self);
     fn_80255EF0(self->Sprites(), 2);
@@ -765,14 +765,14 @@ void Update__Q25Morph10CLayerDataFf(MorphLayer*, float time);
 void Reset__Q25Morph11CMorphTableFv(MorphTable*);
 void fn_800FC968(void* stream, MorphData*, float time);
 void Evaluate__Q25Morph12CMorphStreamCFRQ25Morph11CMorphTableRCQ25Morph17CMorphTargetsBaseRCQ24Anim11CStreamDatai(void* stream, MorphTable*, void* targets, MorphData*, int layer);
-void fn_800FCB20(void* stream, MorphTable*, void* targets, float weight, int layer);
+void Evaluate__Q25Morph12CMorphStreamCFRQ25Morph11CMorphTableRCQ25Morph17CMorphTargetsBasefi(void* stream, MorphTable*, void* targets, float weight, int layer);
 matrix4 fn_802213BC(const matrix4&, const matrix4&);
 void fn_802296D4(x_std::vector<HandleD>*, unsigned int);
 HandleD fn_80229600(ResourceTable*, const char*);
 void push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(x_std::vector<HandleD>*, const HandleD&);
 int FindResource__40TResourceManager_Q25Morph12CMorphStream_CFPCc(ResourceTable*, const char*);
 void fn_802092D4(CDynamicMeshBase*);
-void fn_80209D04(CDynamicMeshBase*);
+void SetInitialAnim__16CDynamicMeshBaseFv(CDynamicMeshBase*);
 void SetupNextAnim__16CDynamicMeshBaseFf(CDynamicMeshBase*, float);
 void UpdateMorphs__16CDynamicMeshBaseFf(CDynamicMeshBase*, float);
 void GetTranslationMasks__16CDynamicMeshBaseFUiR7vector3R7vector3(CDynamicMeshBase*, unsigned int masks, vector3& keep, vector3& remove);
@@ -944,7 +944,7 @@ void SetAnimation__16CDynamicMeshBaseFRC9CAnimData(CDynamicMeshBase* self, const
     if (!self->started) {
         self->secondRequests[0].blendCurve = 0;
         self->requests[0].blendCurve = 0;
-        fn_80209D04(self);
+        SetInitialAnim__16CDynamicMeshBaseFv(self);
         self->started = 1;
     }
 }
@@ -990,7 +990,7 @@ void SetAnimation__16CDynamicMeshBaseFRCQ25x_std50vector_9CAnimData_Q25x_std21al
 }
 
 // 0x80209D04: SetInitialAnim
-void fn_80209D04(CDynamicMeshBase* self) {
+void SetInitialAnim__16CDynamicMeshBaseFv(CDynamicMeshBase* self) {
     if (self->current == -1)
         return;
     const AnimationStream* stream = self->Animation(self->requests[self->current].index);
@@ -1433,7 +1433,7 @@ void EvaluateMorphs__16CDynamicMeshBaseFi(CDynamicMeshBase* self, int target) {
         MorphLayer* layer = self->morphLayers;
         for (int i = 0; i < 6; ++i, ++layer) {
             if (layer->active && layer->weight > 0.0f)
-                fn_800FCB20(MorphAt(layer->stream, self->resource), self->morphTable, resource->morphTargets, layer->weight, target);
+                Evaluate__Q25Morph12CMorphStreamCFRQ25Morph11CMorphTableRCQ25Morph17CMorphTargetsBasefi(MorphAt(layer->stream, self->resource), self->morphTable, resource->morphTargets, layer->weight, target);
         }
     }
 }

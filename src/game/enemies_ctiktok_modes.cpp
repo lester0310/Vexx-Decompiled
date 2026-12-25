@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801E1480 (128 bytes)
-CreatureTable* __ct__7CTikTokFPCcPCcPCc(int type, int name, int file) {
+CreatureTable* Make__7CTikTokFPCcPCcPCc(int type, int name, int file) {
     CreatureTable* enemy = static_cast<CreatureTable*>(operator new(1400));
     fn_801C3840(enemy, type, name, file);
     enemy->table = lbl_802CC160;
@@ -74,7 +74,7 @@ void ExitAttackMode__7CTikTokFv(Creature* self) {
 
 // 0x801E1730 (52 bytes)
 void EnterRecoverMode__7CTikTokFv(Creature* self) {
-    fn_801CEF1C(self);
+    EnterRecoverMode__9CCreatureFv(self);
     fn_801CF960(self);
 }
 

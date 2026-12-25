@@ -111,14 +111,14 @@ public:
     int Get(quaternion& value, int index) const __asm__("fn_8012E46C");
     int Get(double& value, int index) const __asm__("fn_8012E2C8");
     int Get(float& value, int index) const __asm__("fn_8012E310");
-    int Get(int& value, int index) const __asm__("fn_8012DC1C");
+    int Get(int& value, int index) const __asm__("Get__17CCompiledTextPartCFRii");
     int Get(short& value, int index) const __asm__("fn_8012DD28");
     int Get(signed char& value, int index) const __asm__("fn_8012DE34");
     int Get(unsigned short& value, int index) const __asm__("fn_8012DF2C");
     int Get(unsigned char& value, int index) const __asm__("fn_8012E038");
     int Get(x_std::string& value) const __asm__("fn_8012E130");
-    int GetNext(x_std::string& value, int& position) const __asm__("fn_8012E4C8");
-    int GetBoolean(int& value) const __asm__("fn_8012E554");
+    int GetNext(x_std::string& value, int& position) const __asm__("GetNext__17CCompiledTextPartCFRQ25x_std6stringRi");
+    int GetBoolean(int& value) const __asm__("GetBoolean__17CCompiledTextPartCFRi");
     int GetInteger(int& value, int index) const __asm__("fn_8012E640");
 };
 

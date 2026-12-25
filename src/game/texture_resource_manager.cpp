@@ -163,7 +163,7 @@ void fn_800AD2AC(CPAKFileData* self, int flags) {
         __builtin_delete(self);
 }
 
-CResourceManager* fn_800AD4DC(void* self, CMemoryManager* memory);
+CResourceManager* __ct__23CTextureResourceManagerFR14CMemoryManager(void* self, CMemoryManager* memory);
 
 void fn_800AD304() { lbl_802A629C->Slot56(); }
 
@@ -172,7 +172,7 @@ void fn_800AD340() {
     CResourceManager** slot = &_gTextureResourceManager;
     lbl_802A62A0 = fn_8012D2A4(__nw__FUi(68), 0x700000, 0, 0, 0);
     lbl_802A629C = fn_800AB3D4(__nw__FUi(68), lbl_803097F4, lbl_802A62A0, 0x6C0000);
-    CResourceManager* manager = fn_800AD4DC(__nw__FUi(76), lbl_802A629C);
+    CResourceManager* manager = __ct__23CTextureResourceManagerFR14CMemoryManager(__nw__FUi(76), lbl_802A629C);
     *slot = manager;
     manager->release = RegisterTextureResource__21CResourceCacheManagerFUi;
 }
@@ -192,7 +192,7 @@ void fn_800AD3D0(const void* data, int size, int index) {
 }
 
 // Constructor
-CResourceManager* fn_800AD4DC(void* storage, CMemoryManager* memory) {
+CResourceManager* __ct__23CTextureResourceManagerFR14CMemoryManager(void* storage, CMemoryManager* memory) {
     ManagerWords* self = static_cast<ManagerWords*>(storage);
     fn_8023C1E8(self, memory, 2000, fn_800AD3D0);
     self->table = lbl_802AA9E0;

@@ -19,7 +19,7 @@ int fn_801F18B4(Argument0_fn_801F18B4* argument0) {
 }
 
 // 0x801F192C (136 bytes)
-void fn_801F192C(Argument0_fn_801F192C* argument0, int argument1) {
+void __dt__30CMotionBlurFullscreenEffectPS2Fv(Argument0_fn_801F192C* argument0, int argument1) {
     argument0->field32 = reinterpret_cast<int>(&lbl_802D15E8);
     if (lbl_802A7E40 == 0) {
         fn_801F6D08();

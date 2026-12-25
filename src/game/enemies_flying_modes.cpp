@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801D05E8 (48 bytes)
-void fn_801D05E8(Creature* self) {
+void EnterDieMode__13CFlemblossom2Fv(Creature* self) {
     self->settings548 |= 8;
     EnterDieMode__9CCreatureFv(self);
 }

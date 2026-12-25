@@ -19,7 +19,7 @@ extern const float lbl_8027A114;
     void BuildAngles__15CSchizoRotationFRC10quaternion(vector3*, const quaternion*);
     float x_ModAngle2__Ff(float);
     void fn_8016CABC(void*, float);
-    void fn_801777D0(void*);
+    void UpdateFPCameraPosition__13CPlayerObjectFv(void*);
     void* fn_80182754(void*);
     int fn_800D2424(void*);
 }
@@ -71,7 +71,7 @@ extern "C" void fn_8016CD20(void* self, float dt) {
     }
 
     fn_8016CABC(self, dt);
-    fn_801777D0(self);
+    UpdateFPCameraPosition__13CPlayerObjectFv(self);
 
     if (*(int*)((char*)self + 3456) != 0) {
         if (*(int*)((char*)self + 244) != 0) {

@@ -474,7 +474,7 @@ void fn_80079BB0(const PathNode*, vector3*);
 void CalculateTimes__9CBasePathFv(Path*);
 float fn_800789B4(const Path*, int, int);
 void fn_8022FC70(Items<float>*, unsigned int, float);
-int fn_80083248(const char*, Items<String*>*, Items<String*>*, int);
+int ReadKeyValuePairs__13TextKeyValuesFPCcRQ25x_std7stringsRQ25x_std7stringsi(const char*, Items<String*>*, Items<String*>*, int);
 void fn_80230554(PerformanceGroups*, unsigned int, PerformanceGroup*);
 int x_stricmp__FPCcT0(const char*, const char*);
 void fn_8022FE70(PathNodes*);

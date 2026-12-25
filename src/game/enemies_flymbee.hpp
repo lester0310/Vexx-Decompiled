@@ -76,7 +76,7 @@ int DetectPlayer__9CCreatureFv(Creature*);
 void EnterStunHighMode__9CCreatureFv(Creature*);
 float fn_801CE144(Creature*);
 void ExitEvadeMode__9CCreatureFv(Creature*);
-void fn_801CEA30(Creature*);
+void ExitFlankMode__9CCreatureFv(Creature*);
 void ExitAttackMode__9CCreatureFv(Creature*);
 void ExitStunHighMode__9CCreatureFv(Creature*);
 void fn_801D0B28(FlyingEnemy*);

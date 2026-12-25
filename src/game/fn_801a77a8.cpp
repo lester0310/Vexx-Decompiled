@@ -1,13 +1,13 @@
 // Vexx (GJXP51)
 // Address: 0x801A77A8 - 0x801A782C (size 0x84)
-// Symbol: fn_801A77A8 (fn_801A77A8)
+// Symbol: Formula_0o1ABtTtC__Fv (Formula_0o1ABtTtC__Fv)
 
 extern "C" {
 extern void *_m_pParticle__23CParticleFormulaHandler;
 
 void UpdateEffectiveTime__9CParticleFv(void *particle);
 
-float fn_801A77A8(void) {
+float Formula_0o1ABtTtC__Fv(void) {
     float stack_pad[4];
     (void)stack_pad;
     char *firstParticle = (char *)_m_pParticle__23CParticleFormulaHandler;

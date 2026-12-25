@@ -371,7 +371,7 @@ int CanGrab__12CWallClimberCFRC10CCollisionPC7vector3PC7vector3(const CWallClimb
 int CanGrabNearby__12CWallClimberCFR10CCollisionRC7vector3RC7vector3RC7vector3(const CWallClimber*, CCollision& found, const vector3& position, const vector3& normal, const vector3& direction);
 void fn_801E92B8(int, int);
 int fn_801E9984(LedgeHands*, int side);
-int fn_801E9B04(LedgeHands*, int side, vector3 start, vector3 step);
+int TestThisPosition__12CShimmyProbeFi7vector37vector3(LedgeHands*, int side, vector3 start, vector3 step);
 void fn_801EB87C(int, int);
 int fn_801EB168(LedgeHands*, int side);
 }

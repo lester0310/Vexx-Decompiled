@@ -80,7 +80,7 @@ int fn_801DB6B0() {
 }
 
 // 0x801DB6B8 (220 bytes)
-void fn_801DB6B8(Creature* self) {
+void ExitAttackMode__17CBaseShadowWraithFv(Creature* self) {
     ChangeAngles(self).x = 0.0f;
     if (!self->physics)
         AddPhysics__6CActorFv(self);

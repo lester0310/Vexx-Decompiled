@@ -489,7 +489,7 @@ void fn_801FA970(Argument0_fn_801FA970*, int, int);
 void fn_801FB040();
 int __ct__10CWaterMeshFv(void*);
 void fn_801FEF00(Enemy*, Local8_fn_80200B18*, int, int);
-int fn_802028C4(void*, Argument0_fn_801F7B18*);
+int __ct__12CDynamicMeshFP13CMeshResource(void*, Argument0_fn_801F7B18*);
 void __ct__15CStaticMeshBaseFP13CMeshResource(Argument0_fn_801FA7B8*, Argument0_fn_801F7B18*);
 void __dt__14CWaterMeshBaseFv(Argument0_fn_801FBD8C*, int);
 void Destroy__22CWaterMeshBaseResourceFv(int);

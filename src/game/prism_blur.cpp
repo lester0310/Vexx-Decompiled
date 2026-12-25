@@ -25,7 +25,7 @@ int fn_801F2468(Argument0_fn_801F2468* argument0) {
 }
 
 // 0x801F24E0 (112 bytes)
-void fn_801F24E0(Argument0_fn_801F24E0* argument0, int argument1) {
+void __dt__34CPrismEdgedBlurFullscreenEffectPS2Fv(Argument0_fn_801F24E0* argument0, int argument1) {
     argument0->field32 = reinterpret_cast<int>(&lbl_802D1638);
     if (lbl_802A7E40 == 0) {
         fn_801F6D08();

@@ -14,7 +14,7 @@ void fn_801C20CC(ElectricuteTable* self, int flags) {
 }
 
 // 0x801C2134 (172 bytes)
-ElectricuteTable* __ct__9CBlastBugFPCcPCcPCc(int type, int name, int file) {
+ElectricuteTable* Make__9CBlastBugFPCcPCcPCc(int type, int name, int file) {
     ElectricuteTable* self = static_cast<ElectricuteTable*>(operator new(1456));
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
     self->table = lbl_802C0D90;

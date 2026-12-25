@@ -1,11 +1,11 @@
-// Vexx (GJXP51) - Span Area 1: fn_80163270
+// Vexx (GJXP51) - Span Area 1: Apply__26CJinxNotificationLinkEventCFP6CActorP6CActorP6CActor
 // Address: 0x80163270 - 0x801632FC (size 0x8C)
-// Symbol: fn_80163270 (fn_80163270)
+// Symbol: Apply__26CJinxNotificationLinkEventCFP6CActorP6CActorP6CActor (Apply__26CJinxNotificationLinkEventCFP6CActorP6CActorP6CActor)
 
 extern "C" {
 void* Player__6CLevelCFi(void* level, int index);
 
-void fn_80163270(void* self, int a2, int a3, void* a4) {
+void Apply__26CJinxNotificationLinkEventCFP6CActorP6CActorP6CActor(void* self, int a2, int a3, void* a4) {
     void* level = *(void**)((char*)a4 + 0x58);
     void* player = Player__6CLevelCFi(level, 0);
     if (player != 0) {

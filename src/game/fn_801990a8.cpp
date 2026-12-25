@@ -7,7 +7,7 @@ void MonkeyBarForwardAdvance__12CPlayerClimbFv(void*);
 void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void*);
 void TurnPlayerWhileMonkeybarClimbing__13CPlayerObjectFf(void*, float);
 
-void fn_801990A8(char* self, float arg) {
+void MonkeyBarForwardAdvance__13CPlayerObjectFR6CActorf(char* self, float arg) {
     char stack_pad[6];
     (void)stack_pad;
     char* sub = self + 0xf68;

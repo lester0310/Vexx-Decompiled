@@ -284,7 +284,7 @@ int ScreenHeight__5CGameCFv(const CGame*);
 void DrawTexture__13CScreenSpriteFf(CScreenSprite*, float alpha);
 int LoadSound__6CActorFRC10CSoundInfoi(void*, CSoundInfo*, int);
 int fn_80082190(void* sounds, CSoundInfo*, int, int);
-int fn_80080E28(void* sounds, CSoundInfo*, int);
+int PlayASound__7CSoundsFRC10CSoundInfoP6CLevel(void* sounds, CSoundInfo*, int);
 
 void Update__Q217CCountdownDisplay17CSlideInBehaviourFf(CSlide*, float dt);
 void fn_801E7350(CCountdownDisplay*, float dt);

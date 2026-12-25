@@ -136,7 +136,7 @@ extern "C" {
 void fn_801A3278(CVexxTextMessage*, float, float);
 int fn_801A32F8(CVexxTextMessage*, int);
 
-void fn_801A18CC(CVexxTextMessage* self, float elapsed) {
+void Update__16CVexxTextMessageFf(CVexxTextMessage* self, float elapsed) {
     Update__6CActorFf((CActor*)self, elapsed);
     CActor* owner = self->m_owner;
     if (self->m_waiting || (self->m_shown == self->m_length && !self->IsTimed() && !self->m_isMenu)) {

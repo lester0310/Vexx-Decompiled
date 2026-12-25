@@ -46,7 +46,7 @@ void SetRadius__22CCylinderCollisionPartFv(CCylinderCollisionPart* self)
 int FindCollision__22CCylinderCollisionPartCFR10CCollisionRC7vector3RC7vector3f(const CCylinderCollisionPart*, void*, const CylinderVec3*, const CylinderVec3*, float) { return 0; }
 
 // ContainsPoint
-int fn_80122A98(const CCylinderCollisionPart* self, const CylinderVec3* point)
+int ContainsPoint__22CCylinderCollisionPartCFRC7vector3(const CCylinderCollisionPart* self, const CylinderVec3* point)
 {
     const CylinderVec3* d = &self->m_Dimensions;
     float x = point->x / (d->x * lbl_8026E310);
@@ -57,7 +57,7 @@ int fn_80122A98(const CCylinderCollisionPart* self, const CylinderVec3* point)
 }
 
 // Render
-void fn_80122B28(const CCylinderCollisionPart* self, const unsigned int* color)
+void Render__22CCylinderCollisionPartCF5color(const CCylinderCollisionPart* self, const unsigned int* color)
 {
     struct { unsigned int copy, pad; CylinderVec3 origin; } frame;
     frame.copy = *color;

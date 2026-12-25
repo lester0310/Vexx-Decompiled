@@ -1,7 +1,7 @@
 // MATCHING: 48/48 instructions with owned .rodata; frame via -mps-float.
 extern "C" {
 int fn_8019ECF0(void*);
-void fn_801A0390(void*, void*, int);
+void PlayerLosesRings__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjecti(void*, void*, int);
 
 void fn_801A02D0(void* a, void* b, float f) {
 
@@ -15,7 +15,7 @@ void fn_801A02D0(void* a, void* b, float f) {
             if (m == 0) {
                 m = 1;
             }
-            fn_801A0390(a, b, m);
+            PlayerLosesRings__Q28MiniGame17CRingsGameRefereeFP13CPlayerObjecti(a, b, m);
         }
     }
 }

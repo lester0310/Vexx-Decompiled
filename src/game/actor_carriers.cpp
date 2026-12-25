@@ -68,7 +68,7 @@ struct ActorBehaviour {
 extern "C" {
 void Hold__9CCountersFi(void*);
 void Release__9CCountersFi(void*);
-void fn_800D4900(CarrierActor* a) {
+void HoldCounter__6CActorFi(CarrierActor* a) {
     int missing = a->noSpecialties();
     void* component = missing ? 0 : a->specialties->getBehaviour();
     if (component) Hold__9CCountersFi(a->behaviour());

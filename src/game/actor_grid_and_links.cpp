@@ -316,7 +316,7 @@ void Release__6CActorFv(Actor* self) {
 }
 
 // 0x800CBEBC (280 bytes): CActor::Fall()
-void fn_800CBEBC(Actor* self) {
+void Fall__6CActorFv(Actor* self) {
     if (!self->IsHeld()) {
         if (!(self->physics && self->physics->HasFiniteMass())) self->SetMass(100.0f);
         if (self->physics->gravity == 0.0f) self->physics->gravity = 1.0f;
@@ -985,7 +985,7 @@ const ModeAnimation* fn_800D00AC(const Actor* self, int id) {
 }
 
 // 0x800D01BC (200 bytes): CActor::PlayAnyModeAnimation()
-int fn_800D01BC(Actor* self) {
+int PlayAnyModeAnimation__6CActorFv(Actor* self) {
     const ModeAnimation* animation = 0;
     if (self->CurrentModeInfo()) animation = self->ChooseAnimation(self->CurrentModeInfo());
     if (animation) {

@@ -28,12 +28,12 @@ extern const unsigned int npos__Q25x_std6string;
 
 void* fn_802454E8(void*);
 void* __as__Q25x_std6stringFPCc(void* str, const char* s);
-void fn_800825F8(void*);
+void TranslateEscapeSequences__7CTextIdFRQ25x_std6string(void*);
 unsigned int find__Q25x_std6stringCFPCcUi(const void* str, const char* s, unsigned int pos);
 void* replace__Q25x_std6stringFUiUiUic(void* str, unsigned int pos, unsigned int n, unsigned int count, char c);
 void* erase__Q25x_std6stringFUiUi(void* str, unsigned int pos, unsigned int n);
 void* insert__Q25x_std6stringFUiUic(void* str, unsigned int pos, unsigned int count, char c);
-void fn_801A31E8(char* self, const char* pattern, char repl);
+void SearchAndReplaceText__16CVexxTextMessageFPCcc(char* self, const char* pattern, char repl);
 void fn_801A32E0(char* self, int index);
 int fn_80082E80(int);
 
@@ -53,7 +53,7 @@ int AssignAndFormatText(char* self, const char* text) {
     unsigned int r26 = 0;
     *(int*)(self + 656) = 1;
     int r25 = 0;
-    fn_800825F8(self + 700);
+    TranslateEscapeSequences__7CTextIdFRQ25x_std6string(self + 700);
 
     unsigned int pos = find__Q25x_std6stringCFPCcUi(self + 700, PauseControlText, 0);
     while (pos != npos__Q25x_std6string) {
@@ -61,21 +61,21 @@ int AssignAndFormatText(char* self, const char* text) {
         pos = find__Q25x_std6stringCFPCcUi(self + 700, PauseControlText, 0);
     }
 
-    fn_801A31E8(self, lbl_8027DF00, (char)-15);
-    fn_801A31E8(self, lbl_8027DF04, (char)-14);
-    fn_801A31E8(self, lbl_8027DF08, (char)-13);
-    fn_801A31E8(self, lbl_8027DF0C, (char)-12);
-    fn_801A31E8(self, lbl_8027DF10, (char)-11);
-    fn_801A31E8(self, lbl_8027DF14, (char)-10);
-    fn_801A31E8(self, lbl_8027DF18, (char)-9);
-    fn_801A31E8(self, lbl_8027DF1C, (char)-8);
-    fn_801A31E8(self, lbl_8027DF20, (char)-7);
-    fn_801A31E8(self, ButtonGraphic10Text, (char)-6);
-    fn_801A31E8(self, ButtonGraphic11Text, (char)-5);
+    SearchAndReplaceText__16CVexxTextMessageFPCcc(self, lbl_8027DF00, (char)-15);
+    SearchAndReplaceText__16CVexxTextMessageFPCcc(self, lbl_8027DF04, (char)-14);
+    SearchAndReplaceText__16CVexxTextMessageFPCcc(self, lbl_8027DF08, (char)-13);
+    SearchAndReplaceText__16CVexxTextMessageFPCcc(self, lbl_8027DF0C, (char)-12);
+    SearchAndReplaceText__16CVexxTextMessageFPCcc(self, lbl_8027DF10, (char)-11);
+    SearchAndReplaceText__16CVexxTextMessageFPCcc(self, lbl_8027DF14, (char)-10);
+    SearchAndReplaceText__16CVexxTextMessageFPCcc(self, lbl_8027DF18, (char)-9);
+    SearchAndReplaceText__16CVexxTextMessageFPCcc(self, lbl_8027DF1C, (char)-8);
+    SearchAndReplaceText__16CVexxTextMessageFPCcc(self, lbl_8027DF20, (char)-7);
+    SearchAndReplaceText__16CVexxTextMessageFPCcc(self, ButtonGraphic10Text, (char)-6);
+    SearchAndReplaceText__16CVexxTextMessageFPCcc(self, ButtonGraphic11Text, (char)-5);
 
     if (*(int*)(self + 744) != 0) {
-        fn_801A31E8(self, lbl_8027DF34, 32);
-        fn_801A31E8(self, lbl_8027DF38, 32);
+        SearchAndReplaceText__16CVexxTextMessageFPCcc(self, lbl_8027DF34, 32);
+        SearchAndReplaceText__16CVexxTextMessageFPCcc(self, lbl_8027DF38, 32);
     }
 
     pos = find__Q25x_std6stringCFPCcUi(self + 700, lbl_8027DF3C, 0);

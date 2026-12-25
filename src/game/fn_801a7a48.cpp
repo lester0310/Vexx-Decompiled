@@ -1,13 +1,13 @@
 // Vexx (GJXP51) - Span Area 1: fn_801a7a48
 // Address: 0x801A7A48 - 0x801A7AD4 (size 0x8C)
-// Symbol: fn_801A7A48 (fn_801A7A48)
+// Symbol: Formula_1o75SBtTtCT2__Fv (Formula_1o75SBtTtCT2__Fv)
 
 extern "C" {
 extern void *_m_pParticle__23CParticleFormulaHandler;
 
 void UpdateEffectiveTime__9CParticleFv(void *particle);
 
-float fn_801A7A48(void) {
+float Formula_1o75SBtTtCT2__Fv(void) {
     float stack_pad[4];
     (void)stack_pad;
 

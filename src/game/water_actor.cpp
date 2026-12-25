@@ -133,7 +133,7 @@ extern const CProperty lbl_8026A270[] = {
 };
 
 // 0x800EF35C CWaterActor::Setup
-void fn_800EF35C(WaterActor* self) {
+void Setup__11CWaterActorFv(WaterActor* self) {
     Setup__6CActorFv(self);
     if (fn_800D2ACC(self)) {
         Mesh* water = CreateWater__11CMeshLoaderFv();

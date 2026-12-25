@@ -797,7 +797,7 @@ void Clear__10CHistoriesFv(int);
 void Reset__6CLevelFv(Enemy*);
 void SetupActors__6CLevelFv(Enemy*);
 int FindRegions__6CLevelCFR23CQuickVector_P7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(Enemy*, void*, int, int, int);
-void fn_8004F234(int, int, float, float, float, float);
+void ActivateRumble__6CLevelFffffRC7vector3(int, int, float, float, float, float);
 void TriggerAllHistoryEvents__6CLevelFv(Enemy*);
 void fn_8004F94C(Enemy*, int);
 int fn_8004FB04(Enemy*);

@@ -47,6 +47,17 @@ def near(a, b):
     return len(places) < 3 or good >= (len(places) - 1) / 2
 
 
+def other_numbers(a, b):
+    """True when both sides use float constants of their own and share none."""
+    a, b = ({float(k[1:]) for k in side if k[0] == "F"} - {0.0, 1.0, -1.0, 2.0, 0.5} for side in (a, b))
+    return bool(a and b) and not any(abs(x - y) <= 2e-3 * abs(x) for x in a for y in b)
+
+
+def allocates(side, i):
+    """True when the function first calls operator new."""
+    return bool(side.calls[i]) and side.f[side.calls[i][0]][2].startswith(("__nw__", "__builtin_new"))
+
+
 def judge(method, gc, ps2, klass="none", more_parameters=False, makes_object=False):
     """How far to trust a suggestion of the matcher: strong, fair or weak.
 
@@ -58,6 +69,12 @@ def judge(method, gc, ps2, klass="none", more_parameters=False, makes_object=Fal
     """
     texts = set(gc["strings"]) & set(ps2["strings"])
     ratio = gc["size"] / max(1, ps2["size"])
+    weak_pass = method in ("caller-order", "fingerprint", "order-aligned")
+    if weak_pass and gc["callers"] and ps2["callers"] and not set(gc["callers"]) & set(ps2["callers"]):
+        return "weak"
+    # Neighbours of one family (the particle formulas) differ only in their numbers.
+    if not texts and len(set(gc["callees"]) & set(ps2["callees"])) < 2 and other_numbers(gc["constants"], ps2["constants"]):
+        return "weak"
     if klass == "other" or more_parameters and method not in ("table", "vtable", "string"):
         return "weak"
     if gc["strings"] and ps2["strings"] and not texts:
@@ -79,7 +96,7 @@ def judge(method, gc, ps2, klass="none", more_parameters=False, makes_object=Fal
     if low >= 4:
         part = shared(gc["constants"], ps2["constants"]) / low
         points += 2 if part >= 0.7 and low >= 6 else 1 if part >= 0.5 else 0 if part >= 0.3 else -1.5
-    points += 0.5 * (0.8 <= ratio <= 1.25) + (klass == "same") - 1.5 * (method in ("caller-order", "fingerprint", "order-aligned"))
+    points += 0.5 * (0.8 <= ratio <= 1.25) + (klass == "same") - 1.5 * weak_pass
     return "strong" if points >= 3 else "fair" if points >= 2 else "weak"
 
 
@@ -184,7 +201,10 @@ def suggestions():
         allowed = mangle.parameters(name)
         extra = allowed is not None and parameters.get(old, 0) > allowed + name.startswith("__dt__")
         a, b = describe(gc, g, label_gc), describe(ps2, p, label_ps2)
-        yield address, old, name, method, judge(method, a, b, relation, extra, name.startswith(("__ct__", "__dt__"))), compare(a, b)[1]
+        trust = judge(method, a, b, relation, extra, name.startswith(("__ct__", "__dt__")))
+        if name.startswith("__ct__") and allocates(gc, g) and not allocates(ps2, p):
+            trust = "weak"  # a factory (Make...) with the constructor inlined
+        yield address, old, name, method, trust, compare(a, b)[1]
 
 
 def describe(side, i, labels):

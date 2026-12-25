@@ -47,7 +47,7 @@ extern int lbl_8031D014;
 void SaveHistory__16CMascotSavedGameFv(CMascotSavedGame*);
 void LoadHistory__16CMascotSavedGameFv(CMascotSavedGame*);
 int GetHeartsCollectedFromSavedGameStream__16CMascotSavedGameFv(CMascotSavedGame*);
-int fn_801589C4(CMascotSavedGame*);
+int GetHeartsCollectedFromHistories__16CMascotSavedGameFv(CMascotSavedGame*);
 void CMascotSavedGame__Initialize(CMascotSavedGame*);
 float GetSavedGameTime__16CMascotSavedGameFv(CMascotSavedGame*);
 void fn_80158F9C(CMascotSavedGame*, float);
@@ -61,7 +61,7 @@ void CMascotSavedGame__RequestLoadForSavedGame(CMascotSavedGame*, int);
 void SaveHistory__16CMascotSavedGameFv(CMascotSavedGame* self) {
     if (_g_JinxedGame->HistoriesExist()) {
         x_memset__FPvii(self->savedGame + STREAM_ITEMS, 0, self->savedItemCount * 4);
-        int hearts = fn_801589C4(self);
+        int hearts = GetHeartsCollectedFromHistories__16CMascotSavedGameFv(self);
         fn_8015682C(_g_JinxedGame, hearts);
         int saved = 0;
         int count = _g_JinxedGame->histories->NumberOfHistories();
@@ -127,7 +127,7 @@ int GetHeartsCollectedFromSavedGameStream__16CMascotSavedGameFv(CMascotSavedGame
 }
 
 // 0x801589C4 (308 bytes): CMascotSavedGame::GetHeartsCollectedFromHistories
-int fn_801589C4(CMascotSavedGame*) {
+int GetHeartsCollectedFromHistories__16CMascotSavedGameFv(CMascotSavedGame*) {
     int hearts = 0;
     if (_g_JinxedGame->HistoriesExist()) {
         int count = _g_JinxedGame->histories->NumberOfHistories();

@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8015f284
 // Address: 0x8015F284 - 0x8015F2F0 (size 0x6C)
-// Symbol: __ct__12CAccentLightFPCcPCcPCc (__ct__12CAccentLightFPCcPCcPCc)
+// Symbol: Make__12CAccentLightFPCcPCcPCc (Make__12CAccentLightFPCcPCcPCc)
 
 
 
@@ -11,7 +11,7 @@ void* __nw__FUi(unsigned int size);
 void fn_800E06D4(void* obj, void* a, void* b, void* c);
 void fn_8015F238(void* obj);
 
-void* __ct__12CAccentLightFPCcPCcPCc(void* a, void* b, void* c) {
+void* Make__12CAccentLightFPCcPCcPCc(void* a, void* b, void* c) {
     void* obj = __nw__FUi(0x2F0);
     fn_800E06D4(obj, a, b, c);
     *(void**)((char*)obj + 0x260) = lbl_802B3730;

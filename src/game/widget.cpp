@@ -337,14 +337,14 @@ struct JoystickState { char field0[24]; unsigned held; char field1C[4]; unsigned
 struct Joystick { int field0, index; Joystick() {} Joystick(int i) : index(i) {}
     unsigned held() const; unsigned pressed() const; unsigned released() const; };
 extern "C" {
-void* fn_80082E20(void*);
+void* __ct__7CTextIdFv(void*);
 void* __ct__12CHistoryItemFv(void*);
 void* __ct__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__FRCQ25x_std31allocator_P17CTextSubstitution_(void*, const Allocator&);
 void fn_800D2FEC(void*, float, float, float);
 void Begin__6CActorFv(void*);
 void Update__6CActorFf(void*, float);
 const Joystick& fn_800D5F8C(void*);
-void fn_800F0698(Widget*, float, Joystick);
+void UpdateInput__7CWidgetFf9CJoystick(Widget*, float, Joystick);
 Widget* fn_800F1EDC(Widget*, Widget*, int);
 extern JoystickState lbl_8031FB30[];
 }
@@ -356,7 +356,7 @@ struct ActorPart { char field0[608];
     ActorPart() { __ct__6CActorFv_800BA1C4((Actor*)this); }
     ActorPart(const char* a, const char* b, const char* c) { __ct__6CActorFPCcPCcPCc_800BA2D4((Actor*)this, a, b, c); } };
 struct OwnedString { const char* data; OwnedString() : data(m_EmptyData__Q25x_std6string) {} };
-struct TextId { int fields[2]; TextId() { fn_80082E20(this); } };
+struct TextId { int fields[2]; TextId() { __ct__7CTextIdFv(this); } };
 struct HistoryItem { int fields[2]; HistoryItem() { __ct__12CHistoryItemFv(this); } };
 struct OwnedList { int fields[4]; OwnedList() { __ct__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__FRCQ25x_std31allocator_P17CTextSubstitution_(this, Allocator()); } };
 struct OwnedSprite { void* sprite; OwnedSprite() : sprite(0) {} };
@@ -402,12 +402,12 @@ float Width__5CFontCFPCc(Font*, const char*);
 float fn_800D6A94(void*);
 char* fn_800F07F0(const Widget*);
 Vector2 fn_800F1C08(const Widget*, int);
-Widget* fn_800F3798(const Widget*, unsigned);
+Widget* PreviousActiveSibling__7CWidgetFUi(const Widget*, unsigned);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const TypeInfo*, const TypeInfo*);
 void __pp__Q210CActorTree18CConstDeepIteratorFv(DeepIterator*);
 int Value__10CHistoriesFUi(void*, int);
-char* fn_80082BD8(void*, unsigned);
-char* fn_80083B70(const void*, const char*);
+char* Text__10CTextGroupCFUs(void*, unsigned);
+char* Apply__17CTextSubstitutionFRCQ25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__PCc(const void*, const char*);
 extern ByteColor lbl_8030A0A8, lbl_8030A0AC, lbl_8030A0B0;
 }
 inline void DeepIterator::next() { __pp__Q210CActorTree18CConstDeepIteratorFv(this); }
@@ -453,13 +453,13 @@ struct Parser {
 };
 extern "C" {
 void PrintString__5CFontCFPCcRCQ25CFont16CPrintParameters(Font*, const char*, const PrintParameters*);
-void fn_800825F8(String*);
-int fn_800827C4(void*, Parser*, const char*, const char*);
+void TranslateEscapeSequences__7CTextIdFRQ25x_std6string(String*);
+int ParseProperty__7CTextIdFR15CTextFileParserPCcPCc(void*, Parser*, const char*, const char*);
 int fn_80083B38(Parser*);
-int fn_80083AB0(Parser*);
-Substitution* fn_80083A3C(void*);
-void fn_80083A60(Substitution*, Parser*);
-int fn_80124384(FontManager*, const char*);
+int IsStartedBy__17CTextSubstitutionFRC15CTextFileParser(Parser*);
+Substitution* __ct__17CTextSubstitutionFv(void*);
+void ParseProperty__17CTextSubstitutionFR15CTextFileParser(Substitution*, Parser*);
+int Add__6CFontsFPCc(FontManager*, const char*);
 int ParseProperty__12CHistoryItemFR15CTextFileParserPCcPCc(void*, Parser*, const char*, const char*);
 int x_strlen__FPCc(const char*);
 }
@@ -475,7 +475,7 @@ inline void Parser::read(ByteColor& color) {
 extern "C" {
 void fn_800F3494(Widget* self);
 Widget* fn_800F35E0(const Widget* self);
-void fn_800F388C(Widget* self);
+void ClearSubstitutions__7CWidgetFv(Widget* self);
 
 // 0x800EF804 CWidget::Initialize
 void SuppressParticles__6CActorFi(void*, int);
@@ -621,9 +621,9 @@ int fn_800EFE54(Widget* self) {
     return handled;
 }
 
-// 0x800EFF44 fn_800EFF44
+// 0x800EFF44 HandleButtonsJustPressed__7CWidgetFUiUi
 static inline int test(unsigned value, unsigned mask) { if (!(value & mask)) return 0; return 1; }
-int fn_800EFF44(Widget* self, unsigned pressed, unsigned held) {
+int HandleButtonsJustPressed__7CWidgetFUiUi(Widget* self, unsigned pressed, unsigned held) {
     int handled = 0;
     if (pressed & 0x100) handled = self->call()->moveNext();
     else if (pressed & 0x1000) handled = self->call()->activate();
@@ -639,8 +639,8 @@ int fn_800EFF44(Widget* self, unsigned pressed, unsigned held) {
     return handled;
 }
 
-// 0x800F00BC fn_800F00BC
-void fn_800F00BC(Widget* self) {
+// 0x800F00BC Begin__7CWidgetFv
+void Begin__7CWidgetFv(Widget* self) {
     Widget* root = self->layer->root;
     if (self->isB(0x800000)) {
         self->size.copy(self->scaleX, self->scaleY);
@@ -658,7 +658,7 @@ void fn_800F00BC(Widget* self) {
 
 // 0x800F01C4 CWidget::RenderBackgroundFill
 static inline float clamp(float value, float low, float high) { return value <= low ? low : value >= high ? high : value; }
-void fn_800F01C4(Widget* self) {
+void RenderBackgroundFill__7CWidgetFv(Widget* self) {
     ByteColor color = self->background;
     color.a = (int)clamp((int)color.a * fn_800D6A94(self), 0.0f, 255.0f);
     if (color.a) {
@@ -671,7 +671,7 @@ void fn_800F01C4(Widget* self) {
 void fn_800F02DC(Widget* self) {
     if (self->active) {
         if (!self->finalized) self->call()->finalize();
-        if (self->background.a) fn_800F01C4(self);
+        if (self->background.a) RenderBackgroundFill__7CWidgetFv(self);
         char* text = fn_800F07F0(self);
         fn_800F0EC0(self, text != 0);
         if (self->shadowX != 0.0f || self->shadowY != 0.0f) fn_800F08A0(self, text, self->shadow, self->shadowX, self->shadowY, lbl_8030A0B0);
@@ -698,24 +698,24 @@ void fn_800F054C(Widget* self, float seconds) {
         self->shown.x = self->scaleX;
         self->shown.y = self->scaleY;
         self->age += seconds;
-        if (self->usesInput1() && !self->parent) fn_800F0698(self, seconds, fn_800D5F8C(self));
+        if (self->usesInput1() && !self->parent) UpdateInput__7CWidgetFf9CJoystick(self, seconds, fn_800D5F8C(self));
         else if (self->usesInput2() && !self->parent) {
-            for (int i = 0; i <= 7; ++i) fn_800F0698(self, seconds, Joystick(i));
+            for (int i = 0; i <= 7; ++i) UpdateInput__7CWidgetFf9CJoystick(self, seconds, Joystick(i));
         }
         Update__6CActorFf(self, seconds);
         if (!self->parent) self->call()->finalize();
     }
 }
 
-// 0x800F0698 fn_800F0698
-void fn_800F37F0(Widget*);
-void fn_800F0698(Widget* self, float seconds, Joystick joystick) {
+// 0x800F0698 UpdateInput__7CWidgetFf9CJoystick
+void RestartAutoRepeat__7CWidgetFv(Widget*);
+void UpdateInput__7CWidgetFf9CJoystick(Widget* self, float seconds, Joystick joystick) {
     unsigned pressed = joystick.pressed();
     unsigned released = joystick.released();
     unsigned held = joystick.held();
     if (self->repeat) {
         if (self->repeat->count != held) {
-            fn_800F37F0(self);
+            RestartAutoRepeat__7CWidgetFv(self);
             self->repeat->count = held;
         } else if (self->repeat->time > 0.0f) {
             self->repeat->next -= seconds;
@@ -733,7 +733,7 @@ void fn_800F0698(Widget* self, float seconds, Joystick joystick) {
 // 0x800F07F0 CWidget::FinalText
 static inline const char* findText(unsigned id, int history) {
     if (history) id = (id & 0xFFFF0000) | (((id & 0xFFFF) + Value__10CHistoriesFUi(GAME->histories, history)) & 0xFFFF);
-    return fn_80082BD8(GAME->texts, id);
+    return Text__10CTextGroupCFUs(GAME->texts, id);
 }
 static inline const char* textOf(const Widget* self) {
     if (self->text.length()) return self->text.data;
@@ -753,7 +753,7 @@ static inline const char* textOf4(const Widget* self) {
 }
 char* fn_800F07F0(const Widget* self) {
     const char* text = textOf(self);
-    if (self->substitutions.filled()) text = fn_80083B70(&self->substitutions, text);
+    if (self->substitutions.filled()) text = Apply__17CTextSubstitutionFRCQ25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__PCc(&self->substitutions, text);
     return (char*)text;
 }
 
@@ -900,8 +900,8 @@ void fn_800F11B8(Widget* self) {
     }
     self->width = 0.0f;
     bool fixed = self->size.x != 0.0f;
-    Widget* sizeBase = self->in(0x100) ? fn_800F3798(self, 0x1000) : parent;
-    Widget* base = self->in(0x10) ? fn_800F3798(self, 0x1000) : parent;
+    Widget* sizeBase = self->in(0x100) ? PreviousActiveSibling__7CWidgetFUi(self, 0x1000) : parent;
+    Widget* base = self->in(0x10) ? PreviousActiveSibling__7CWidgetFUi(self, 0x1000) : parent;
     float x = base ? base->x : 0.0f;
     if (self->in(0x40)) {
         x = self->position.x;
@@ -909,7 +909,7 @@ void fn_800F11B8(Widget* self) {
     } else if (!base && self->in(0x10) && parent) {
         x = fn_800F1C08(parent, parent->font).x * parent->scale.x + parent->x;
     } else if (self->in(4)) {
-        Widget* before = fn_800F3798(self, 0x1000);
+        Widget* before = PreviousActiveSibling__7CWidgetFUi(self, 0x1000);
         if (before) x = before->x + before->width;
     }
     float extent = parent && !base ? 0.0f : !base ? (float)screen : base->width;
@@ -940,8 +940,8 @@ void fn_800F1674(Widget* self) {
     Widget* parent = self->parent;
     self->height = 0.0f;
     bool fixed = self->size.y != 0.0f;
-    Widget* sizeBase = self->in(0x200) ? fn_800F3798(self, 0x1000) : parent;
-    Widget* base = self->in(0x20) ? fn_800F3798(self, 0x1000) : parent;
+    Widget* sizeBase = self->in(0x200) ? PreviousActiveSibling__7CWidgetFUi(self, 0x1000) : parent;
+    Widget* base = self->in(0x20) ? PreviousActiveSibling__7CWidgetFUi(self, 0x1000) : parent;
     float y = base ? base->y : 0.0f;
     if (self->in(0x80)) {
         y = self->anchor.x;
@@ -949,7 +949,7 @@ void fn_800F1674(Widget* self) {
     } else if (!base && self->in(0x20) && parent) {
         y = fn_800F1C08(parent, parent->font).y * parent->scale.y + parent->y;
     } else if (self->in(8)) {
-        Widget* before = fn_800F3798(self, 0x1000);
+        Widget* before = PreviousActiveSibling__7CWidgetFUi(self, 0x1000);
         if (before) y = before->y + before->height;
     }
     float extent = parent && !base ? 0.0f : !base ? (float)screen : base->height;
@@ -1168,7 +1168,7 @@ bool CWidget::ParseProperty(Parser* parser) {
     bool parsed = false;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8026A4B8)) {
         parsed = true;
-        if (parser->is("w_t")) fn_800825F8(&self->text);
+        if (parser->is("w_t")) TranslateEscapeSequences__7CTextIdFRQ25x_std6string(&self->text);
         else if (parser->is("w_sp")) {
             if (self->field27C & 1) self->state |= 1;
             else self->state &= ~1;
@@ -1176,17 +1176,17 @@ bool CWidget::ParseProperty(Parser* parser) {
             else self->state &= ~0x800000;
         }
     } else if (ParseProperty__6CActorFR15CTextFileParser((Actor*)self, parser)) parsed = true;
-    else if (fn_800827C4(&self->textId, parser, "w_tmf", "w_tmn")) parsed = true;
+    else if (ParseProperty__7CTextIdFR15CTextFileParserPCcPCc(&self->textId, parser, "w_tmf", "w_tmn")) parsed = true;
     else if (fn_80083B38(parser)) {
-        if (fn_80083AB0(parser)) {
+        if (IsStartedBy__17CTextSubstitutionFRC15CTextFileParser(parser)) {
             SubstitutionList& list = self->substitutions;
-            Substitution* substitution = fn_80083A3C(__nw__FUi(16));
+            Substitution* substitution = __ct__17CTextSubstitutionFv(__nw__FUi(16));
             push_back__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__FRCP17CTextSubstitution(&list, &substitution);
-            fn_80083A60(list.back(), parser);
-        } else { SubstitutionList& list = self->substitutions; if (list.any()) fn_80083A60(list.back(), parser); }
+            ParseProperty__17CTextSubstitutionFR15CTextFileParser(list.back(), parser);
+        } else { SubstitutionList& list = self->substitutions; if (list.any()) ParseProperty__17CTextSubstitutionFR15CTextFileParser(list.back(), parser); }
         parsed = true;
     } else if (parser->is("w_fon")) {
-        self->style = fn_80124384(GAME->fontManager, parser->value());
+        self->style = Add__6CFontsFPCc(GAME->fontManager, parser->value());
     } else if (parser->is("w_fc")) {
         parser->read(self->color);
         self->color.a = 255;
@@ -1281,7 +1281,7 @@ inline void fn_800F31B4(Widget* self, int flags) {
     self->methods = lbl_802AEFE8;
     __builtin_delete(self->repeat);
     self->repeat = 0;
-    fn_800F388C(self);
+    ClearSubstitutions__7CWidgetFv(self);
     self->spriteName.destroy();
     if (self->sprite) self->sprite->destroy(3);
     fn_80245328(&self->substitutions, 2);
@@ -1298,30 +1298,30 @@ inline int fn_800F3278(Widget* self) {
     return handled;
 }
 
-// 0x800F330C fn_800F330C
-inline int fn_800F330C(Widget* self) {
+// 0x800F330C HandleSelect__17CCommonSelectMenuFv
+inline int HandleSelect__17CCommonSelectMenuFv(Widget* self) {
     int handled = 0;
     if (self->focus) handled = self->focus->call()->moveNext();
     return handled;
 }
 
-// 0x800F3350 fn_800F3350
-inline int fn_800F3350(Widget* self) {
+// 0x800F3350 HandleStart__7CWidgetFv
+inline int HandleStart__7CWidgetFv(Widget* self) {
     int handled = 0;
     if (self->focus) handled = self->focus->call()->movePrevious();
     return handled;
 }
 
-// 0x800F3394 fn_800F3394
-inline int fn_800F3394(Widget* self) {
+// 0x800F3394 HandleCancel__17CCommonSelectMenuFv
+inline int HandleCancel__17CCommonSelectMenuFv(Widget* self) {
     int handled = 0;
     if (self->focus) handled = self->focus->call()->accept();
     if (self->in(0x20000)) fn_800F3494(self);
     return handled;
 }
 
-// 0x800F3410 fn_800F3410
-inline int fn_800F3410(Widget* self) {
+// 0x800F3410 HandleQuit__7CWidgetFv
+inline int HandleQuit__7CWidgetFv(Widget* self) {
     if (self->parent) self->parent->call()->cancel();
     if (self->in(0x80000)) self->call()->refresh();
     return 1;
@@ -1330,11 +1330,11 @@ inline int fn_800F3410(Widget* self) {
 // 0x800F3494 fn_800F3494
 inline void fn_800F3494(Widget* self) { self->call()->cancel(); }
 
-// 0x800F34C8 fn_800F34C8
-inline int fn_800F34C8() { return 0; }
+// 0x800F34C8 HandleButtonsJustReleased__7CWidgetFUiUi
+inline int HandleButtonsJustReleased__7CWidgetFUiUi() { return 0; }
 
 // 0x800F34D0 CWidget::HandleGotFocus
-inline bool fn_800F34D0(Widget* self) {
+inline bool HandleGotFocus__7CWidgetFv(Widget* self) {
     bool handled = false;
     if (fn_800F1DD0(self, 0, 0)) {
         fn_800F3618(self, fn_800F1DD0(self, 0, 0));
@@ -1344,10 +1344,10 @@ inline bool fn_800F34D0(Widget* self) {
 }
 
 // 0x800F3534 CWidget::HandleLosingFocus
-inline int fn_800F3534() { return 0; }
+inline int HandleLosingFocus__7CWidgetFv() { return 0; }
 
 // 0x800F353C CWidget::Setup
-inline void fn_800F353C(Widget* self) {
+inline void Setup__7CWidgetFv(Widget* self) {
     Setup__6CActorFv((Actor*)self);
     fn_800D6450(self, 114);
     self->options |= 0x2000;
@@ -1395,7 +1395,7 @@ inline void fn_800F3618(Widget* self, Widget* target) {
 }
 
 // 0x800F3708 CWidget::Finalize
-inline void fn_800F3708(Widget* self) {
+inline void Finalize__7CWidgetFv(Widget* self) {
     if (self->active) {
         fn_800F19EC(self);
         fn_800F11B8(self);
@@ -1406,7 +1406,7 @@ inline void fn_800F3708(Widget* self) {
 }
 
 // 0x800F3798 CWidget::PreviousActiveSibling
-inline Widget* fn_800F3798(const Widget* self, unsigned skip) {
+inline Widget* PreviousActiveSibling__7CWidgetFUi(const Widget* self, unsigned skip) {
     Widget* found = 0;
     for (ListIterator it(self->previous); !found && it.node; it.previous())
         if (it.node->active && !it.node->in(skip)) found = it.node;
@@ -1414,7 +1414,7 @@ inline Widget* fn_800F3798(const Widget* self, unsigned skip) {
 }
 
 // 0x800F37F0 CWidget::RestartAutoRepeat
-inline void fn_800F37F0(Widget* self) {
+inline void RestartAutoRepeat__7CWidgetFv(Widget* self) {
     if (self->repeat) {
         self->repeat->count = 0;
         self->repeat->time = self->repeat->delay;
@@ -1423,7 +1423,7 @@ inline void fn_800F37F0(Widget* self) {
 }
 
 // 0x800F3820 CWidget::SetSprite
-inline void fn_800F3820(Widget* self, const char* name) {
+inline void SetSprite__7CWidgetFPCc(Widget* self, const char* name) {
     __as__Q25x_std6stringFPCc(&self->spriteName, name);
     fn_800F2E98(self);
 }
@@ -1443,7 +1443,7 @@ static inline void destroy(Substitution* substitution) {
         __builtin_delete(substitution);
     }
 }
-inline void fn_800F388C(Widget* self) {
+inline void ClearSubstitutions__7CWidgetFv(Widget* self) {
     while (self->substitutions.any()) {
         destroy(self->substitutions.back());
         self->substitutions.pop();

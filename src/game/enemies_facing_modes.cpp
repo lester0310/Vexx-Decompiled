@@ -27,7 +27,7 @@ void __dt__13CFlemblossom2Fv(CreatureTable* self) {
 }
 
 // 0x801D02E0 (120 bytes)
-FacingTable* __ct__13CFlemblossom2FPCcPCcPCc(int type, int name, int file) {
+FacingTable* Make__13CFlemblossom2FPCcPCcPCc(int type, int name, int file) {
     FacingTable* enemy = static_cast<FacingTable*>(operator new(1408));
     fn_801C3840(reinterpret_cast<CreatureTable*>(enemy), type, name, file);
     enemy->table = lbl_802C2ED8;
@@ -61,7 +61,7 @@ int DoAttack__13CFlemblossom2Fv(Creature* self) {
 }
 
 // 0x801D0488 (176 bytes)
-void fn_801D0488(FacingEnemy* self, float time) {
+void AdvanceAttackMode__13CFlemblossom2Ff(FacingEnemy* self, float time) {
     if (Player(self)->InvulnerableTime() > 0.0001f) {
         self->V76(1);
         return;

@@ -28,7 +28,7 @@ void AdvanceApproachMode__14CBoulderDasherFf(Creature* self) {
 }
 
 // 0x801C29D0 (336 bytes)
-void fn_801C29D0(Creature* self) {
+void EnterAttackMode__14CBoulderDasherFv(Creature* self) {
     EnterAttackMode__9CCreatureFv(self);
     const Vec3& to = Player(self)->Position();
     fn_801CF960(self);
@@ -114,7 +114,7 @@ void __dt__14CBoulderDasherFv(CreatureTable* self) {
 }
 
 // 0x801C2D38 (92 bytes)
-JumperTable* __ct__14CBoulderDasherFPCcPCcPCc(int type, int name, int file) {
+JumperTable* Make__14CBoulderDasherFPCcPCcPCc(int type, int name, int file) {
     JumperTable* self = static_cast<JumperTable*>(operator new(1400));
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
     self->table = lbl_802C1438;

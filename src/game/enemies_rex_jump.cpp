@@ -7,7 +7,7 @@ extern "C" {
 void HandleCollisionToActor__9CCreatureFR6CActorR10CCollisionR18CCollisionResponse(Creature*, DamageInfo*, int, int);
 // 0x801DA364 (84 bytes)
 void AdvanceStunnedMode__4CRexFf(Creature* self) {
-    fn_801CEAF0(self);
+    AdvanceStunnedMode__9CCreatureFf(self);
     if (self->animationDone)
         self->V76(19);
 }
@@ -48,7 +48,7 @@ int AttemptToAttackActor__17CBaseShadowWraithFP6CActor(Rex* self, Creature* play
 }
 
 // 0x801DA76C (464 bytes)
-void fn_801DA76C(Rex* self) {
+void EnterAttackMode__17CBaseShadowWraithFv(Rex* self) {
     const float farthest = 2.0f;
     const float time = 0.65f;
     float gravity = -Gravity(self) * self->level->gravity;

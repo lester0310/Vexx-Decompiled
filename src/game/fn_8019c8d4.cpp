@@ -3,10 +3,10 @@ extern void* lbl_802B5E60;
 void fn_80252A60(void*, int);
 void __builtin_delete(void*);
 void fn_8019E768(void*, int);
-void fn_8019C8D4(void* self, int flags);
+void __dt__Q28MiniGame20CFallAwayGameRefereeFv(void* self, int flags);
 }
 
-void fn_8019C8D4(void* self, int flags) {
+void __dt__Q28MiniGame20CFallAwayGameRefereeFv(void* self, int flags) {
     char* obj = (char*)self;
     char* sub = *(char**)(obj + 0x384);
     *(void**)(obj + 0x260) = &lbl_802B5E60;

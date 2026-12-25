@@ -143,7 +143,7 @@ extern const vector3 lbl_8031E3C0; // eye offset
 float x_ModAngle2__Ff(float);
 void SetRotations__6CActorFRC7radian3(CActor*, const vector3&);
 void CDebugI_PrintToScreen_802269B0(void*, const char*, float, float, ...);
-void fn_801777D0(CPlayerObject*);
+void UpdateFPCameraPosition__13CPlayerObjectFv(CPlayerObject*);
 CMiniGameAI* fn_80182754(CPlayerObject*);
 }
 
@@ -190,7 +190,7 @@ extern "C" void FirstPersonWaterAdvance__13CPlayerObjectFR6CActorf(CPlayerObject
         Color color(255, 0, 255, 255);
         CDebugI_PrintToScreen_802269B0(lbl_80309C0C, lbl_8027A120, 10.0f, 300.0f, self->m_lookYaw);
     }
-    fn_801777D0(self);
+    UpdateFPCameraPosition__13CPlayerObjectFv(self);
     fn_80182754(self)->m_flags |= 8;
     fn_80182754(self)->m_flags |= 16;
     if (self->m_lookLocked) {

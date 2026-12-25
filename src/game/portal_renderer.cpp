@@ -75,7 +75,7 @@ int fn_801F6F68(PortalRenderer* self, SceneActor* camera) {
     return 0;
 }
 
-void fn_801F75A4(Enemy* self, int argument1) {
+void __dt__10CPS2PortalFv(Enemy* self, int argument1) {
     self->field608 = reinterpret_cast<int>(&lbl_802D1830);
     __dt__7CPortalFv(self, argument1);
 }
@@ -148,7 +148,7 @@ int fn_801F7768(Argument0_fn_801F7768* argument0, int argument1) {
     return 0;
 }
 
-int __ct__10CPS2PortalFPCcPCcPCcP14CPortalManager(Argument0_fn_801F780C* argument0, int argument1, int argument2, int argument3) {
+int CreatePortalActor__20CPortalManagerHelperFPCcPCcPCc(Argument0_fn_801F780C* argument0, int argument1, int argument2, int argument3) {
     Result___nw__FUi* value24 = static_cast<Result___nw__FUi*>(operator new(904));
     __ct__7CPortalFPCcPCcPCcP14CPortalManager(value24, argument1, argument2, argument3, argument0->field12);
     value24->field888 = 0;

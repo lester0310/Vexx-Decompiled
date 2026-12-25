@@ -161,14 +161,14 @@ void actorTimeUpdate(UpdateActor& a, float dt) {
 }
 
 void unsuppressSound(void*);
-void fn_80080BC0(void*, int);
+void SuppressSound__7CSoundsFQ27CSounds19eSoundSuppressState(void*, int);
 void fn_800D3670(UpdateActor* a, int active) {
     if (active) {
         if (a->hasSounds()) unsuppressSound(a->sounds);
         int value = 1;
         a->notify(8, &value);
     } else {
-        if (a->hasSounds()) fn_80080BC0(a->sounds, 2);
+        if (a->hasSounds()) SuppressSound__7CSoundsFQ27CSounds19eSoundSuppressState(a->sounds, 2);
         int value = 2;
         a->notify(8, &value);
     }

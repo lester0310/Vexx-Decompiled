@@ -65,9 +65,9 @@ int HeartWasPickedUp(CJinxedGame*, int world, int heart);
 int x_sprintf__FPcPCce(char*, const char*, ...);
 CActorIterator FirstActorByName__10CActorTreeCFPCc(const CActorTree*, const char*, ...);
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const safe_ptr*);
-const CTextGroup* fn_800830D0(const CTextGroups*, const char*);       // Find
+const CTextGroup* Find__11CTextGroupsCFPCc(const CTextGroups*, const char*);       // Find
 void fn_80082E68(CTextId*, unsigned short);                           // SetNumber
-void fn_80082E50(CTextId*, short);                                    // SetGroupId
+void SetGroupId__7CTextIdFs(CTextId*, short);                                    // SetGroupId
 void NotifyHeartActors__FR6CLevelPCcPCciif(CLevel*, const char*, const char*, int, int, float); // NotifyHeartActors
 void fn_80052204(CLevel*, int, CActor*);                              // SetFingeredActor
 }
@@ -217,10 +217,10 @@ extern "C" void DeterminePauseMenuHintText(void*, CActor* player, CActor* target
     Normalize(world, heart);
     int index = AbsoluteHeartNumber(world + 1, heart + 1);
     unsigned short number = lbl_80276A64[index].m_number;
-    const CTextGroup* group = fn_800830D0(game->m_textGroups, lbl_80276A64[index].m_isAddendum ? lbl_80273DDC : lbl_80273DF8);
+    const CTextGroup* group = Find__11CTextGroupsCFPCc(game->m_textGroups, lbl_80276A64[index].m_isAddendum ? lbl_80273DDC : lbl_80273DF8);
     if (group) {
         fn_80082E68(&widget->m_text, number);
-        fn_80082E50(&widget->m_text, group->m_id);
+        SetGroupId__7CTextIdFs(&widget->m_text, group->m_id);
     }
     CTextWidget* title = ActorCast<CTextWidget, &lbl_802A633C>(widget->LinkedActor());
     if (title) {

@@ -90,7 +90,7 @@ void Evaluate__Q25Morph12CMorphStreamCFRQ25Morph11CMorphTableRCQ25Morph17CMorphT
     }
 }
 
-void fn_800FCB20(MorphStream* stream, MorphTable* table, MorphTargets* targets, float weight, int layer) {
+void Evaluate__Q25Morph12CMorphStreamCFRQ25Morph11CMorphTableRCQ25Morph17CMorphTargetsBasefi(MorphStream* stream, MorphTable* table, MorphTargets* targets, float weight, int layer) {
     MorphSubstream* sub = stream->streams;
     for (int i = 0; i < stream->count; ++i, ++sub) {
         if (weight >= lbl_8026B020)

@@ -10,10 +10,10 @@ extern "C" {
 extern CJinxedGame* _g_JinxedGame;
 int FindHistoryItem__10CHistoriesCFPCcUs(const void*, const char*, unsigned short);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(void*, int, int, int, int, int, int);
-void fn_8019EE80();
+void ResetHistoryToStartOfGame__Q28MiniGame16CMiniGameRefereeCFv();
 }
 
-void fn_8019EE80() {
+void ResetHistoryToStartOfGame__Q28MiniGame16CMiniGameRefereeCFv() {
     CJinxedGame* game = _g_JinxedGame;
     int item = FindHistoryItem__10CHistoriesCFPCcUs(game->m_histories, lbl_80273C84, 0x15);
     SetHistoryItem__5CGameFUiiiiiP6CLevel(game, item, 0, 0, 0, 1, 0);

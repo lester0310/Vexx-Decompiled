@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801CFEC8 (384 bytes)
-void fn_801CFEC8(Creature* self, Projectile* projectile) {
+void HandleSpawnedActor__13CFlemblossom2FR6CActor(Creature* self, Projectile* projectile) {
     const float speed = 15.0f;
     HandleSpawnedActor__6CActorFR6CActor(self, projectile);
     SetPosition__6CActorFRC7vector3(projectile, self->Position());

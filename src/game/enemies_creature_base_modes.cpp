@@ -32,7 +32,7 @@ void EnterPatrolMode__9CCreatureFv(Creature* self) {
 }
 
 // 0x801CA94C (344 bytes)
-void fn_801CA94C(Creature* self) {
+void AdvancePatrolMode__9CCreatureFf(Creature* self) {
     if (Prey(self) && !fn_801C80E4(self, Player(self))) {
         self->V102();
     } else if (IsNearHome(self) && IsOutsidePatrolRange__9CCreatureCFRC7vector3(self, Position__Q210CGeneralAi7CTargetCFv(&self->target))) {

@@ -1,6 +1,6 @@
 extern "C" {
 extern void* lbl_802B2B90;
-void* fn_80208E2C(void*);
+void* __ct__4CHUDFPC7CCamera(void*);
 void __t8safe_ptr1Z6CActor(void*);
 void Initialize__8CGameHUD(void*);
 void* __nw__FUi(unsigned int);
@@ -19,7 +19,7 @@ public:
 extern "C" {
 void* fn_8015A148(void* self) {
     char* p = (char*)self;
-    fn_80208E2C(self);
+    __ct__4CHUDFPC7CCamera(self);
     *(void**)(p + 0x260) = &lbl_802B2B90;
     __t8safe_ptr1Z6CActor(p + 0x298);
     Initialize__8CGameHUD(self);

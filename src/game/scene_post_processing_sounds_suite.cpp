@@ -297,8 +297,8 @@ int fn_801393D8(const char* text, const char* format, ...);     // sscanf
 void* sym_nw__19CGameClassAllocatorUi(unsigned int);
 CSoundsData* fn_80080D24(void*);
 void __dt__7CSoundsFv(CSoundsData*, int);
-AudioInstance* fn_80080754(CSoundsData*, const CSoundInfo&);
-void fn_80081088(CSoundsData*, unsigned int material, int& low, int& high);
+AudioInstance* SetModulatorValues__7CSoundsFRC10CSoundInfoPUi(CSoundsData*, const CSoundInfo&);
+void GetCollisionMaterialTypeAndModifierSoundIndex__7CSoundsFUiRiRi(CSoundsData*, unsigned int material, int& low, int& high);
 CSoundList* fn_80081184(CSoundsData*, const CSoundInfo&);
 CSoundList* fn_800811C4(CSoundsData*, int slot);
 int fn_8008131C(CSoundsData*, CSoundList*&, float);
@@ -315,7 +315,7 @@ void Update__7CSoundsFP5CGameP6CLevel(CSoundsData*, CGame*, CLevel*);
 int PlayAudioObject__13CSoundManagerFPvi(CSoundManager*, AudioInstance*, int);
 void sym_CSoundManager_StopAudioObject(CSoundManager*, AudioInstance*, float);
 void fn_8007EFF0(CSoundManager*, AudioInstance*);
-AudioInstance* fn_8007F0F4(CSoundsData*, const CSoundInfo&, CSoundList*& sound, int slot, int always);
+AudioInstance* LoadSound__7CSoundsFRC10CSoundInfoRPQ27CSounds10CSoundListii(CSoundsData*, const CSoundInfo&, CSoundList*& sound, int slot, int always);
 int PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(CSoundsData*, CSoundList*&, CLevel*);
 }
 inline CSoundInfo::CSoundInfo() { fn_8007E9D4(this); }
@@ -1009,7 +1009,7 @@ void fn_8007EA44(CSoundInfo* self, const CSoundInfo& other) {
 }
 
 // 0x8007EABC: constructor
-CSoundManager* fn_8007EABC(CSoundManager* self) {
+CSoundManager* __ct__13CSoundManagerFv(CSoundManager* self) {
     self->sounds = 0;
     self->heap = 1;
     CSoundsData* sounds = fn_80080D24(sym_nw__19CGameClassAllocatorUi(24));
@@ -1022,7 +1022,7 @@ CSoundManager* fn_8007EABC(CSoundManager* self) {
 }
 
 // 0x8007EB28: destructor
-void fn_8007EB28(CSoundManager* self, int flags) {
+void __dt__13CSoundManagerFv(CSoundManager* self, int flags) {
     UseHeap(self->heap);
     if (self->sounds)
         __dt__7CSoundsFv(self->sounds, 3);
@@ -1046,7 +1046,7 @@ struct AudioSettings {
     int unknown32;
 };
 // 0x8007EBA8: Initialize
-void fn_8007EBA8(CSoundManager* self, const char* path) {
+void Initialize__13CSoundManagerFPCc(CSoundManager* self, const char* path) {
     AudioSettings settings;
     settings.voices = 36;
     settings.streams = 25;
@@ -1087,7 +1087,7 @@ void Update__13CSoundManagerFP5CGameP6CLevel(CSoundManager* self, CGame* game, C
 }
 
 // 0x8007ED84: CleanupAfterLevelDeletion
-void fn_8007ED84(CSoundManager* self) {
+void CleanupAfterLevelDeletion__13CSoundManagerFv(CSoundManager* self) {
     if (self->enabled == 1) {
         UseHeap(self->heap);
         for (int i = 0; i < 100; ++i)
@@ -1118,14 +1118,14 @@ int PlayAudioObject__13CSoundManagerFPvi(CSoundManager* self, AudioInstance* aud
 }
 
 // 0x8007EEE4: PauseAudioObject
-void fn_8007EEE4(CSoundManager* self, AudioInstance* audio) {
+void PauseAudioObject__13CSoundManagerFPv(CSoundManager* self, AudioInstance* audio) {
     UseHeap(self->heap);
     AAA_PauseAudioObject(audio);
     UseHeap(self->heap);
 }
 
 // 0x8007EF38: ResumeAudioObject
-void fn_8007EF38(CSoundManager* self, AudioInstance* audio) {
+void ResumeAudioObject__13CSoundManagerFPv(CSoundManager* self, AudioInstance* audio) {
     UseHeap(self->heap);
     AAA_ResumeAudioObject(audio);
     UseHeap(self->heap);
@@ -1162,7 +1162,7 @@ void sym_CSoundManager_ResumeAll(CSoundManager* self) {
 }
 
 // 0x8007F0F4: LoadSound
-AudioInstance* fn_8007F0F4(CSoundsData* self, const CSoundInfo& info, CSoundList*& sound, int slot, int always) {
+AudioInstance* LoadSound__7CSoundsFRC10CSoundInfoRPQ27CSounds10CSoundListii(CSoundsData* self, const CSoundInfo& info, CSoundList*& sound, int slot, int always) {
     if (!_g_Game->soundManager->enabled)
         return 0;
     if (info.id == -1) {
@@ -1177,7 +1177,7 @@ AudioInstance* fn_8007F0F4(CSoundsData* self, const CSoundInfo& info, CSoundList
     if (sound == self->sounds.end() || always == 0) {
         CSoundList entry;
         fn_8007EA44(&entry.info, info);
-        audio = fn_80080754(self, info);
+        audio = SetModulatorValues__7CSoundsFRC10CSoundInfoPUi(self, info);
         entry.slot = slot;
         entry.audio = audio;
         if (!audio) {
@@ -1200,7 +1200,7 @@ AudioInstance* fn_8007F0F4(CSoundsData* self, const CSoundInfo& info, CSoundList
 }
 
 // 0x8007F2B4: LoadSound
-AudioInstance* fn_8007F2B4(CSoundsData* self, const CSoundInfo& info, int slot, int always) {
+AudioInstance* LoadSound__7CSoundsFRC10CSoundInfoii(CSoundsData* self, const CSoundInfo& info, int slot, int always) {
     CSoundList* sound = self->sounds.end();
     if (!_g_Game->soundManager->enabled)
         return 0;
@@ -1224,7 +1224,7 @@ AudioInstance* fn_8007F2B4(CSoundsData* self, const CSoundInfo& info, int slot, 
         fn_8007EFF0(_g_Game->soundManager, sound->audio);
         fn_80231024(&self->sounds, sound);
     }
-    return fn_8007F0F4(self, info, sound, slot, always);
+    return LoadSound__7CSoundsFRC10CSoundInfoRPQ27CSounds10CSoundListii(self, info, sound, slot, always);
 }
 
 // 0x8007F418
@@ -1260,13 +1260,13 @@ int PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(CSoundsData* self, CSo
 }
 
 // 0x8007F598: SetMaterialType
-int fn_8007F598(CSoundsData* self, CSoundList* sound, unsigned int material) {
+int SetMaterialType__7CSoundsFPQ27CSounds10CSoundListUi(CSoundsData* self, CSoundList* sound, unsigned int material) {
     int found = 0;
     if (sound != self->sounds.end()) {
         if (material) {
             int low = 0;
             int high = 0;
-            fn_80081088(self, material, low, high);
+            GetCollisionMaterialTypeAndModifierSoundIndex__7CSoundsFUiRiRi(self, material, low, high);
             SetVariance(sound, 0, low);
             SetVariance(sound, 1, high);
             found = 1;
@@ -1575,7 +1575,7 @@ void fn_8008004C(CSoundsData* self, const CActor* microphone, const CParticle* p
 }
 
 // 0x80080388: Volume
-int fn_80080388(CSoundsData*, CSoundList* sound, int relative, float volume, float time) {
+int Volume__7CSoundsFPQ27CSounds10CSoundListfif(CSoundsData*, CSoundList* sound, int relative, float volume, float time) {
     float value;
     if (relative == 1) {
         if (AAA_GetParameterModulatorValue(sound->audio, 0, &value) == 0) {
@@ -1602,7 +1602,7 @@ int fn_80080388(CSoundsData*, CSoundList* sound, int relative, float volume, flo
 }
 
 // 0x800804CC: Pan
-int fn_800804CC(CSoundsData*, CSoundList* sound, int relative, float pan, float time) {
+int Pan__7CSoundsFPQ27CSounds10CSoundListfif(CSoundsData*, CSoundList* sound, int relative, float pan, float time) {
     float value;
     if (relative == 1) {
         if (AAA_GetParameterModulatorValue(sound->audio, 1, &value) == 0) {

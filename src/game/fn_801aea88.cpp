@@ -16,7 +16,7 @@ extern "C" {
     void* Player__6CLevelCFi(void*, int);
     void fn_801CF960(void*);
     int size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(const void*);
-    void* fn_800D5BB0(void*, int);
+    void* Region__6CActorCFi(void*, int);
     int x_strcmp__FPCcT0(const char*, const char*);
     int fn_801C7148(void*, float);
     void Update__9CCreatureFf(void*, float);
@@ -43,7 +43,7 @@ extern "C" void Update__Q26Bosses10CMummyBallFf(void* self, float dt) {
             void* links = *(void**)((char*)self + 520);
             int count = links ? size__CQ25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor((char*)links + 60) : 0;
             for (int i = 0; i < count; i++) {
-                void* actor = fn_800D5BB0(self, i);
+                void* actor = Region__6CActorCFi(self, i);
                 if (actor && x_strcmp__FPCcT0(lbl_8028120C, *(char**)((char*)actor + 116)) == 0) {
                     *(void**)((char*)self + 1412) = actor;
                     break;

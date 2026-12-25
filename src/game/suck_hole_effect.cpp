@@ -15,7 +15,7 @@ int __ct__28CSuckHoleFullscreenEffectPS2Fff(Argument0_fn_801F47F0* argument0, fl
     return reinterpret_cast<int>(argument0);
 }
 
-void fn_801F482C(Argument0_fn_801F482C* argument0, int argument1) {
+void __dt__28CSuckHoleFullscreenEffectPS2Fv(Argument0_fn_801F482C* argument0, int argument1) {
     argument0->field32 = reinterpret_cast<int>(&lbl_802D1790);
     __dt__25CSuckHoleFullscreenEffectFv(argument0, argument1);
 }

@@ -4,10 +4,10 @@
 
 extern "C" {
 extern void* lbl_802B3070;
-void fn_8012FFD8(void* self);
+void __dt__13CScreenSpriteFv(void* self);
 
 void __dt__14CLetterBoxBarsFv(char* self) {
     *(void**)(self + 0x4C) = &lbl_802B3070;
-    fn_8012FFD8(self);
+    __dt__13CScreenSpriteFv(self);
 }
 }

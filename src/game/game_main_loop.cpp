@@ -66,7 +66,7 @@ extern "C" { int NormalizePath__5CGameFRQ25x_std6string(char**); }
 struct RecoveredSafePointer { void* p; operator bool() const { return p != 0; } };
 extern "C" { void fn_80046CEC(void*); int Value__10CHistoriesFUi(void*, void*); int TotalSavedItems__10CHistoriesFv(void*); }
 extern "C" { char* x_data__Q25x_std6stringFv(void*); void x_resize__Q25x_std6stringFUi(void*, unsigned int); }
-extern "C" { void ENG_GetResolution__FRiRi(int&, int&); void fn_800831D8(void*); void fn_8008317C(void*); }
+extern "C" { void ENG_GetResolution__FRiRi(int&, int&); void fn_800831D8(void*); void LoadAllGroups__11CTextGroupsFv(void*); }
 extern "C" { extern char lbl_80259694[]; }
 extern "C" { void* __ct__6CLevelFPCc(void*, void*); }
 extern "C" { void* __ct__6CDeityFPCcPCc(void*, void*, void*); }
@@ -218,7 +218,7 @@ void Install__21CResourceCacheManagerFii(int, int);
 void fn_800AA2E4();
 void fn_800ABCD0();
 void fn_800AD340();
-void fn_800AA8C0();
+void Install__24CGeometryResourceManagerFv();
 char* MakeGame();
 void fn_8007BDBC(int, int);
 void Install__5CFontFv();
@@ -269,7 +269,7 @@ int QuagMain__FiPPc(int, char**) {
     fn_800AA2E4();
     fn_800ABCD0();
     fn_800AD340();
-    fn_800AA8C0();
+    Install__24CGeometryResourceManagerFv();
     _g_Game = MakeGame();
     fn_8007BDBC(width, height);
     IntSlot* init = (IntSlot*)((GameLayout*)_g_Game)->vtable;
@@ -348,11 +348,11 @@ int fn_8003FE30() { return fn_8003FD80(0, 65535); }
 extern "C" {
 // 0x8003FE5C (872 bytes): __ct__5CGameFPCc
 void __dt__14CActorTypeListFv(void*, int);
-void fn_8007EB28(void*, int);
+void __dt__13CSoundManagerFv(void*, int);
 void fn_800855B4(void*, int);
 void __dt__16CTreeFileManagerFv(void*, int);
 void fn_80083020(void*, int);
-void fn_801245C4(void*, int);
+void __dt__6CFontsFv(void*, int);
 void fn_801266F0(void*, int);
 void __dt__9CHostInfoFv(void*, int);
 void __dt__19CIndexedStringGroupFv(void*, int);
@@ -374,7 +374,7 @@ void* platform_fonts_ctor(void*);
 void* __ct__19CIndexedStringGroupFv(void*);
 void* platform_tree_files_ctor(void*);
 void* fn_80085504(void*);
-void* fn_8007EABC(void*);
+void* __ct__13CSoundManagerFv(void*);
 void* __ct__14CActorTypeListFPCc(void*, int);
 void* platform_actor_values_ctor(void*);
 void __ct__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCQ25x_std19allocator_P6CLevel_(void*, void*);
@@ -448,7 +448,7 @@ GameLayout* __ct__5CGameFPCc(GameLayout* self, const char* title) {
     if (self->language) fn_80083020(self->language, 3);
     self->language = language;
     void* fonts = platform_fonts_ctor(__nw__FUi(16));
-    if (self->fonts) fn_801245C4(self->fonts, 3);
+    if (self->fonts) __dt__6CFontsFv(self->fonts, 3);
     self->fonts = fonts;
     void* system = __ct__19CIndexedStringGroupFv(__nw__FUi(20));
     if (self->system) __dt__19CIndexedStringGroupFv(self->system, 3);
@@ -459,8 +459,8 @@ GameLayout* __ct__5CGameFPCc(GameLayout* self, const char* title) {
     void* memory = fn_80085504(__nw__FUi(300));
     if (self->memory) fn_800855B4(self->memory, 3);
     self->memory = memory;
-    void* sound = fn_8007EABC(__nw__FUi(12));
-    if (self->sound) fn_8007EB28(self->sound, 3);
+    void* sound = __ct__13CSoundManagerFv(__nw__FUi(12));
+    if (self->sound) __dt__13CSoundManagerFv(self->sound, 3);
     self->sound = sound;
     self->enabled = 0;
     self->locale = ((HostLayout*)self->host)->locale;
@@ -509,12 +509,12 @@ void __dt__5CGameFv(char* self, int flags) {
     if (*str != empty) Delete__Q25x_std6stringFv(str);
     if (((GameLayout*)self)->renderer) __dt__14CActorTypeListFv(((GameLayout*)self)->renderer, 3);
     __builtin_delete(((GameLayout*)self)->input);
-    if (((GameLayout*)self)->sound) fn_8007EB28(((GameLayout*)self)->sound, 3);
+    if (((GameLayout*)self)->sound) __dt__13CSoundManagerFv(((GameLayout*)self)->sound, 3);
     if (((GameLayout*)self)->memory) fn_800855B4(((GameLayout*)self)->memory, 3);
     if (((GameLayout*)self)->files) __dt__16CTreeFileManagerFv(((GameLayout*)self)->files, 3);
     if (((GameLayout*)self)->language) fn_80083020(((GameLayout*)self)->language, 3);
     if (((GameLayout*)self)->resource) __dt__10CHistoriesFv(((GameLayout*)self)->resource, 3);
-    if (((GameLayout*)self)->fonts) fn_801245C4(((GameLayout*)self)->fonts, 3);
+    if (((GameLayout*)self)->fonts) __dt__6CFontsFv(((GameLayout*)self)->fonts, 3);
     if (((GameLayout*)self)->values) fn_801266F0(((GameLayout*)self)->values, 3);
     char* manager = ((GameLayout*)self)->config;
     if (manager) {
@@ -926,12 +926,12 @@ char* __ct__13CGameSettingsFv(void*);
 void Reserve__20CActorInstanceValuesFii(void*, int, int);
 void Clear__19CIndexedStringGroupFv(void*);
 void FinishInitialization__16CMaterialManagerFv(void*);
-void fn_80124484(void*, const char*);
+void AddListedFonts__6CFontsFPCc(void*, const char*);
 void InitializeHistory__5CGameFv(char*);
-void fn_80082CC0(void*, const char*);
+void AddListedGroups__11CTextGroupsFPCc(void*, const char*);
 void MountTree__16CTreeFileManagerFPCcbUi(void*, const char*, int, int, int);
 void fn_8007EC58(void*, const char*);
-void fn_8007EBA8(void*, const char*);
+void Initialize__13CSoundManagerFPCc(void*, const char*);
 void fn_8007EC34(void*, const char*);
 void platform_memory_unit_initialize(void*, const char*);
 char* DataFileName__5CGameCFPCc(void*, const char*);
@@ -956,16 +956,16 @@ void Begin__5CGameFP13CGameSettings(char* self, char* config) {
     table[13].call(self + table[13].offset);
     if (!self[226]) {
         FinishInitialization__16CMaterialManagerFv(_g_pMaterialManager);
-        fn_80124484(((GameLayout*)self)->fonts, lbl_8025957C);
+        AddListedFonts__6CFontsFPCc(((GameLayout*)self)->fonts, lbl_8025957C);
     }
     InitializeHistory__5CGameFv(self);
-    fn_80082CC0(((GameLayout*)self)->language, lbl_80259598);
-    fn_8008317C(((GameLayout*)self)->language);
+    AddListedGroups__11CTextGroupsFPCc(((GameLayout*)self)->language, lbl_80259598);
+    LoadAllGroups__11CTextGroupsFv(((GameLayout*)self)->language);
     if (!self[226]) {
         if (!lbl_8030A96C[1]) {
             MountTree__16CTreeFileManagerFPCcbUi(((GameLayout*)self)->files, DataFileName__5CGameCFPCc(self, lbl_802595B4), 0, 0, 0);
             fn_8007EC58(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, lbl_802595CC));
-            fn_8007EBA8(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, lbl_802595E4));
+            Initialize__13CSoundManagerFPCc(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, lbl_802595E4));
             fn_8007EC34(((GameLayout*)self)->sound, DataFileName__5CGameCFPCc(self, lbl_802595B4));
         }
         platform_memory_unit_initialize(((GameLayout*)self)->memory, DataFileName__5CGameCFPCc(self, lbl_802595FC));
@@ -1034,7 +1034,7 @@ void RemoveReferences__14CActorTypeListFPC6CLevel(void*, void*);
 void DeleteUnusedTypes__14CActorTypeListFv(void*);
 void fn_80043114(void*);
 void FlushMaterialsMarkedAsKilled__16CMaterialManagerFi(void*, int);
-void fn_8007ED84(void*);
+void CleanupAfterLevelDeletion__13CSoundManagerFv(void*);
 inline void releaseLevel(void* game, void* object, int materials, int flush, int sound) {
     char* self = (char*)game;
     char* level = (char*)object;
@@ -1055,7 +1055,7 @@ inline void releaseLevel(void* game, void* object, int materials, int flush, int
         Slot* method = table + 7;
         method->call(manager + method->offset);
     }
-    if (sound) fn_8007ED84(((GameLayout*)self)->sound);
+    if (sound) CleanupAfterLevelDeletion__13CSoundManagerFv(((GameLayout*)self)->sound);
 }
 void fn_80051134(void*);
 int IsEmpty__6CLevelCFv(void*);
@@ -2024,7 +2024,7 @@ void DestroyLoadingScreen__5CGameFv(char* p) {
 }
 
 // 0x8004418C (84 bytes): CGame::SetLanguage
-void CGame::SetLanguage(int language) { char* p = (char*)this; if (((GameLayout*)p)->locale != language && language) { fn_800831D8(((GameLayout*)p)->language); ((GameLayout*)p)->locale = language; fn_8008317C(((GameLayout*)p)->language); } }
+void CGame::SetLanguage(int language) { char* p = (char*)this; if (((GameLayout*)p)->locale != language && language) { fn_800831D8(((GameLayout*)p)->language); ((GameLayout*)p)->locale = language; LoadAllGroups__11CTextGroupsFv(((GameLayout*)p)->language); } }
 
 extern "C" {
 // 0x800441E0 (8 bytes): StartupLevelFileName__5CGameCFv

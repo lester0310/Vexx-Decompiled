@@ -4,11 +4,11 @@ extern const float lbl_80281F2C;
 extern const char lbl_802BB708[];
 
 void* __nw__FUi(unsigned int);
-void fn_801B0C6C(void*, void*, void*, void*);
+void __ct__Q26Bosses5CSumoFPCcPCcPCc(void*, void*, void*, void*);
 
 void* fn_801B55CC(void* a, void* b, void* c) {
     char* p = (char*)__nw__FUi(1632);
-    fn_801B0C6C(p, a, b, c);
+    __ct__Q26Bosses5CSumoFPCcPCcPCc(p, a, b, c);
     *(const void**)(p + 0x260) = lbl_802BB708;
     *(float*)(p + 0x650) = lbl_80281F2C;
     *(float*)(p + 0x654) = lbl_80281F2C;

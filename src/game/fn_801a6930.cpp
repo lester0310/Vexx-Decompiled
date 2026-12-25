@@ -3,7 +3,7 @@ extern void* _m_pParticle__23CParticleFormulaHandler;
 
 void UpdateEffectiveTime__9CParticleFv(void*);
 
-float fn_801A6930(void) {
+float Formula_BBtTtCT2CT30__Fv(void) {
     float stack_pad[4];
     (void)stack_pad;
 

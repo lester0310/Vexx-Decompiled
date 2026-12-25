@@ -1,7 +1,7 @@
 extern "C" {
 int x_rand__Fv(void);
 
-float fn_801A9934(void) {
+float Formula_B45TrandCS100__Fv(void) {
     return (float)x_rand__Fv() * 4.6566129e-10f * 45.0f - 100.0f;
 }
 

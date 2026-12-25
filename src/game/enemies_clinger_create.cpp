@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801D55D8 (128 bytes)
-ClingerTable* __ct__11CHobbleTrodFPCcPCcPCc(int type, int name, int file) {
+ClingerTable* Make__11CHobbleTrodFPCcPCcPCc(int type, int name, int file) {
     ClingerTable* self = static_cast<ClingerTable*>(operator new(sizeof(ClingerTable)));
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
     self->table = lbl_802C6418;

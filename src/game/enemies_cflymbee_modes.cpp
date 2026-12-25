@@ -135,7 +135,7 @@ void sym_CFlymbee_ExitApproachMode(Flymbee* self) {
 
 // 0x801D2E4C (52 bytes)
 void ExitFlankMode__8CFlymbeeFv(Flymbee* self) {
-    fn_801CEA30(self);
+    ExitFlankMode__9CCreatureFv(self);
     self->chargesAgain = 0;
 }
 

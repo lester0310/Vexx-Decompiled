@@ -7,12 +7,12 @@ extern const float lbl_8027C1B4; // 0.01f
 extern const float lbl_8027C1B8; // 0.0f
 extern const float lbl_8027C1BC; // 0.5f
 
-int fn_8018409C(void* self, const Vec3* pt);
+int PointIsWithinSameFluidRegionAsPlayer__13CPlayerObjectCFRC7vector3(void* self, const Vec3* pt);
 void* FluidRegionContaining__6CLevelCFRC7vector3(void* level, const Vec3* pt);
 
 static inline int InWater(char* self, const Vec3* pt) {
     int res = 0;
-    if (fn_8018409C(self, pt) != 0) res = 1;
+    if (PointIsWithinSameFluidRegionAsPlayer__13CPlayerObjectCFRC7vector3(self, pt) != 0) res = 1;
     else if (FluidRegionContaining__6CLevelCFRC7vector3(*(void**)(self + 0x58), pt) != 0) res = 1;
     return res;
 }

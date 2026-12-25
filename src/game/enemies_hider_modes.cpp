@@ -24,7 +24,7 @@ void HandleAllResourcesLoaded__6CSliphFP9CGeometry(Creature* self, int a) {
 }
 
 // 0x801DFF20 (184 bytes)
-HiderTable* __ct__6CSliphFPCcPCcPCc(int type, int name, int file) {
+HiderTable* Make__6CSliphFPCcPCcPCc(int type, int name, int file) {
     return ConstructHider(static_cast<HiderTable*>(operator new(sizeof(HiderTable))), type, name, file);
 }
 

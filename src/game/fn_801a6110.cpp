@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801a6110
 // Address: 0x801A6110 - 0x801A61A0 (size 0x90)
-// Symbol: fn_801A6110 (fn_801A6110)
+// Symbol: Formula_cosBeirT360CTBtT3C__Fv (Formula_cosBeirT360CTBtT3C__Fv)
 
 extern "C" {
 extern void* _m_pParticle__23CParticleFormulaHandler;
@@ -13,7 +13,7 @@ void UpdateEffectiveTime__9CParticleFv(void*);
 float x_ModAngle__Ff(float);
 float x_cos__Ff(float);
 
-float fn_801A6110(void) {
+float Formula_cosBeirT360CTBtT3C__Fv(void) {
     char stack_pad[6];
     (void)stack_pad;
     char* p1 = (char*)_m_pParticle__23CParticleFormulaHandler;

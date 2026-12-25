@@ -6,9 +6,9 @@
 
 extern "C" {
 void *__nw__FUi(unsigned int size);
-void *fn_8019C854(void *object);
+void *__ct__Q28MiniGame20CFallAwayGameRefereeFv(void *object);
 
 void *fn_8019C79C() {
-    return fn_8019C854(__nw__FUi(0x390));
+    return __ct__Q28MiniGame20CFallAwayGameRefereeFv(__nw__FUi(0x390));
 }
 }

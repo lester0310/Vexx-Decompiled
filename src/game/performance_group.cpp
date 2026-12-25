@@ -73,7 +73,7 @@ int fn_8007A0B4(PerformanceGroups* self, const char* file) {
     int count = 0;
     Clear(self);
     if (file && *file) {
-        count = fn_80083248(file, &self->names, &self->files, 0);
+        count = ReadKeyValuePairs__13TextKeyValuesFPCcRQ25x_std7stringsRQ25x_std7stringsi(file, &self->names, &self->files, 0);
         fn_80230554(self, count, 0);
         for (int i = 0; i < self->files.size(); ++i) {
             String& name = *self->files[i];

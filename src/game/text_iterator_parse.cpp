@@ -7,14 +7,14 @@ extern char lbl_8027DC98[];
 extern char lbl_8027DCD8[];
 extern char lbl_8027DCE0[];
 int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, void*);
-int fn_800827C4(void*, void*, void*, void*);
+int ParseProperty__7CTextIdFR15CTextFileParserPCcPCc(void*, void*, void*, void*);
 int ParseProperty__6CActorFR15CTextFileParser(void*, void*);
 
 int ParseProperty__13CTextIteratorP9CProperty(void* self, void* prop) {
     int ret = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(prop, self, lbl_8027DC98) != 0) {
         ret = 1;
-    } else if (fn_800827C4((char*)self + 0x26C, prop, lbl_8027DCD8, lbl_8027DCE0) != 0) {
+    } else if (ParseProperty__7CTextIdFR15CTextFileParserPCcPCc((char*)self + 0x26C, prop, lbl_8027DCD8, lbl_8027DCE0) != 0) {
         ret = 1;
     } else if (ParseProperty__6CActorFR15CTextFileParser(self, prop) != 0) {
         ret = 1;

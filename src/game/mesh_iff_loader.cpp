@@ -56,7 +56,7 @@ int fn_801F7B18(Argument0_fn_801F7B18* argument0) {
             break;
         }
         case 2: {
-            value74r3 = fn_802028C4(operator new(1008), argument0);
+            value74r3 = __ct__12CDynamicMeshFP13CMeshResource(operator new(1008), argument0);
             break;
         }
         case 3: {

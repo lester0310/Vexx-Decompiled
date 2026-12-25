@@ -15,7 +15,7 @@ Mat4* RenderMatrix__9CCreatureCFR7matrix4(void* self, Mat4* out);
 void x_sincos__FfRfRf(float angle, float& s, float& c);
 void fn_80244798(Mat4* dst, const Mat4* rhs);
 
-Mat4* fn_801AED2C(char* self, Mat4* out) {
+Mat4* RenderMatrix__Q26Bosses10CMummyBallCFR7matrix4(char* self, Mat4* out) {
     if (fn_801555B4(_g_JinxedGame) == 0) {
         // Locals in one struct: mat@8 rot@72 s/c@136 + pad, 176-byte frame.
         struct { Mat4 mat; Mat4 rot; float s, c; float pad[2]; } L;

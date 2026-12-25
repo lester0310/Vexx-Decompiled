@@ -6,11 +6,11 @@
 
 extern "C" {
 extern char lbl_802B3010[];
-void fn_8012FFD8(void *self, void *arg1);
+void __dt__13CScreenSpriteFv(void *self, void *arg1);
 
 void fn_8015CFAC(void *self, void *arg1) {
     char *bytes = (char *)self;
     *(void **)(bytes + 0x4C) = lbl_802B3010;
-    fn_8012FFD8(self, arg1);
+    __dt__13CScreenSpriteFv(self, arg1);
 }
 }

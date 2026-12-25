@@ -119,7 +119,7 @@ int FindRegions__6CLevelCFR23CQuickVector_P7CRegion_RC7vector3PC18CCollisionSubs
 Region* FirstFluidRegion__7CRegionFRC23CQuickVector_P7CRegion_(const QuickVector<Region*>&);   // CRegion::FirstFluidRegion
 CActor* __ct__12CScreenShakeFfUiUiffffff(void*, float, unsigned int, unsigned int, float, float, float, float, float, float);
 CActor* __ct__12CScreenFlashFffffffffPC7CCamera(void*, float, float, float, float, float, float, float, float, const Camera*);
-void fn_8004F234(Level*, float, float, float, float, const Vector3&);   // CLevel::ActivateRumble
+void ActivateRumble__6CLevelFffffRC7vector3(Level*, float, float, float, float, const Vector3&);   // CLevel::ActivateRumble
 void fn_8008646C(int, int, float);          // CInputManager::RumblePlay
 int GetProperty__15CTextFileParserFPvPC9CProperty(TextFileParser*, void*, const Property*);
 String* __ct__Q25x_std6stringFPCc(String*, const char*);
@@ -617,7 +617,7 @@ CActor* ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(Level* level, 
 
 // CLevel::ActivateRumble at an actor
 void fn_80051CA0(Level* level, CActor* actor, float a, float b, float c, float d) {
-    fn_8004F234(level, a, b, c, d, actor->position);
+    ActivateRumble__6CLevelFffffRC7vector3(level, a, b, c, d, actor->position);
 }
 
 void fn_80051CC4(Level*, int player, float strength) {

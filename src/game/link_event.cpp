@@ -25,7 +25,7 @@ extern "C" {
 typedef CPredefined<CLinkEvent, unsigned char> PredefinedEvent;
 extern const PredefinedEvent lbl_8025BFF4[84];  // in link_event_names.cpp
 
-void fn_800CBEBC(CActor* actor);  // Fall__6CActorFv
+void Fall__6CActorFv(CActor* actor);  // Fall__6CActorFv
 void Hold__6CActorFf(CActor* actor);
 void Release__6CActorFv(CActor* actor);
 
@@ -45,7 +45,7 @@ CLinkEvent* __ct__29CLinkEventToChangeHistoryItemFv(void* memory);
 
 // The first constants of the file in retail
 extern const char lbl_8025B9D4[] = "";
-extern const CActorCall lbl_8025B9D8 = {0, -1, fn_800CBEBC};
+extern const CActorCall lbl_8025B9D8 = {0, -1, Fall__6CActorFv};
 extern const CActorCall lbl_8025B9E0 = {0, -1, Hold__6CActorFf};
 extern const CActorCall lbl_8025B9E8 = {0, -1, Release__6CActorFv};
 

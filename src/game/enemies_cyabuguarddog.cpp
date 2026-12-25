@@ -14,7 +14,7 @@ void fn_802552E4(ActorList*, Creature*);
 void fn_801CF4F0(Creature*, int);
 extern int lbl_802A7D04;
 void UpdateMode__6CActorFf(CCreature*, float);
-int fn_800D01BC(Creature*);
+int PlayAnyModeAnimation__6CActorFv(Creature*);
 int fn_800D5944(Creature*, int);
 void HandleBeingRemovedFromLevel__6CActorFv(Creature*);
 int fn_800518A4(Level*, const Vec3*);
@@ -43,7 +43,7 @@ void CCreature::UpdateMode(float dt) {
 
 extern "C" {
 int PlayAnyModeAnimation__9CCreatureFv(Creature* self) {
-    int handled = fn_800D01BC(self);
+    int handled = PlayAnyModeAnimation__6CActorFv(self);
     if (!handled) {
         switch (self->ModeId()) {
         case 9:

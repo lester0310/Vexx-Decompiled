@@ -19,7 +19,7 @@ void Update__13CShadowWraithFf(Creature* self, float time) {
 }
 
 // 0x801DAB94 (288 bytes)
-void fn_801DAB94(Rex* self) {
+void AdvanceApproachMode__13CShadowWraithFf(Rex* self) {
     Creature* player = Player(self);
     if (IsOutsidePatrolRange__9CCreatureCFRC7vector3(self, self->position) && self->V145(player))
         self->V76(15);

@@ -172,10 +172,10 @@ CLevelProperties::CLevelProperties() {
 }
 
 extern "C" {
-// 0x80052F54 (104 bytes): fn_80052F54
+// 0x80052F54 (104 bytes): ParseProperty__16CLevelPropertiesFR15CTextFileParser
 int ParseProperty__4CFogFR15CTextFileParser(void*, void*);
 
-int fn_80052F54(char* self, void* parser) {
+int ParseProperty__16CLevelPropertiesFR15CTextFileParser(char* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025A5D4) != 0) {
         result = 1;

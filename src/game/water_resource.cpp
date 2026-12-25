@@ -170,7 +170,7 @@ WaterResource* __ct__18CWaterMeshResourceFP10CWaterMesh(WaterResource* self, voi
     return self;
 }
 
-void fn_801FBECC(WaterResource* self, int flags) {
+void __dt__18CWaterMeshResourceFv(WaterResource* self, int flags) {
     *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 312) = &lbl_802D1F38;
     if (self->vertices) __builtin_vec_delete(self->vertices);
     self->vertices = 0;
