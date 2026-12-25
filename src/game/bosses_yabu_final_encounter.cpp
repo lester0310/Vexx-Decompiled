@@ -1213,13 +1213,13 @@ void fn_801BEA80(Enemy* self, float seconds) {
         self->field548 |= 40;
         if (!self->field1548) {
             self->field1548 = 1;
-            Vector position = PositionOf(self);
+            Vector position = PlaceOf(self);
             position.y -= 3.0f;
             SetPosition__6CActorFRC7vector3(self, position);
         }
         self->field1488 -= seconds;
         if (self->field1488 < 0.0f) {
-            Vector position = PositionOf(self);
+            Vector position = PlaceOf(self);
             position.y += 3.0f;
             SetPosition__6CActorFRC7vector3(self, position);
             self->Slot76(25);
