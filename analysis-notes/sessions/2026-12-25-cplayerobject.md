@@ -32,11 +32,11 @@ After the change in `tools/wibo` (trial) all 2,461 objects were compiled again; 
 
 ## The 16 files that went back
 
-Their old form is unchanged. A half-converted version compiled or nearly compiled for most of them.
+Seven of them are converted now (with the method names from the mode tables and the forms listed at the end of this note): `fn_8016b124`, `fn_801706d0`, `fn_8016527c`, `fn_8017da74`, `fn_8019c594`, `player_glide_movement`, `fn_8016ec40`.
 
 | Reason | Files |
 |---|---|
-| Compiles, but the stack or some registers differ; the form was not found yet | `fn_8016b124`, `fn_801706d0`, `fn_8016527c`, `fn_8017da74`, `fn_8019c594`, `player_glide_movement`, `fn_8016ec40`, `handlefootspherecollision_*` (2 of 737) |
+| 2 of 737 instructions differ (the order of two moves before a call) | `handlefootspherecollision_*` |
 | Needs another shared class first (lists of actors, camera, animator, wall climber, text messages, referee) | `fn_8017e934`, `fn_8019fbc0`, `fn_801bb990`, `player_claw_spin`, `player_cliff_detection`, `player_portal_cross`, `player_suit_transform`, `setup_13cplayerobjectfv` |
 
 ## How it was done

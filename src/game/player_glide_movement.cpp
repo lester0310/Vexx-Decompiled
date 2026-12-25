@@ -1,14 +1,9 @@
-struct radian3 {
-    float x, y, z;
-};
 
-struct quaternion {
-    float x, y, z, w;
-};
 
-typedef void (*ChangeModeFn)(void*, int);
+#include "game/player.hpp"
 
 extern "C" {
+void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion&);
 extern const float lbl_8027A174; // 1.0f
 extern const float lbl_8027A178; // 0.5f
 extern const float lbl_8027A17C; // 0.0174533f
@@ -16,78 +11,46 @@ extern const float lbl_8026D6B8; // 0.0166667f
 extern const float lbl_8027A180; // 0.05f
 extern const float lbl_8027A184; // 57.2958f
 
-void BuildAngles__15CSchizoRotationFRC10quaternion(radian3*, const quaternion*);
 void fn_80117474(radian3*, int, float, float, float);
 float x_ModAngle2__Ff(float);
-void SetRotations__6CActorFRC7radian3(void*, const radian3&);
-void CalculateGlidingTurning__13CPlayerObjectFf(void*, float);
 }
 
-class CActor;
-
-class CPlayerObject {
-public:
-    static void GlideAdvance(CActor& actor, float elapsed);
-    void CalculateGlidingVelocity(float elapsed);
-};
+static inline radian3 RotationsOf(const CActor* actor) {
+    if (actor->m_rotation.m_isQuaternion) return CSchizoRotation::BuildAngles(actor->m_rotation.m_quaternion);
+    return actor->m_rotation.m_angles;
+}
+static inline int ModeOf(const CActor* actor) { return actor->m_mode.Get() ? actor->m_mode->m_current : 0; }
 
 void CPlayerObject::GlideAdvance(CActor& actor, float elapsed) {
-    CPlayerObject* self = reinterpret_cast<CPlayerObject*>(&actor);
-    char* p = (char*)self;
-    float limit = *(float*)(p + 0x4B0);
-    float input = *(float*)(p + 0x5A8);
+    CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
+    float limit = self->m_parameters.fGlidingMaxPitch;
+    float input = self->m_stickY;
     float negLimit = -limit;
     float target = (negLimit + (limit - negLimit) * ((input + lbl_8027A174) * lbl_8027A178)) * lbl_8027A17C;
-
-    radian3 angles;
-    if (*(int*)(p + 0xF4) != 0) {
-        BuildAngles__15CSchizoRotationFRC10quaternion(&angles, (const quaternion*)(p + 0xF8));
-    } else {
-        const int* src = (const int*)(p + 0x108);
-        *(int*)&angles.x = *(int*)(p + 0x108);
-        *(int*)&angles.y = src[1];
-        *(int*)&angles.z = src[2];
-    }
-
+    radian3 angles = RotationsOf(self);
     fn_80117474(&angles, (int)(elapsed / lbl_8026D6B8), angles.x, target, lbl_8027A180);
     angles.x = x_ModAngle2__Ff(angles.x);
-    SetRotations__6CActorFRC7radian3(p, angles);
+    self->SetRotations(angles);
 
     self->CalculateGlidingVelocity(elapsed);
-    CalculateGlidingTurning__13CPlayerObjectFf(p, elapsed);
+    self->CalculateGlidingTurning(elapsed);
 
-    if (*(int*)(p + 0xF4) != 0) {
-        BuildAngles__15CSchizoRotationFRC10quaternion(&angles, (const quaternion*)(p + 0xF8));
+    if (self->m_rotation.m_isQuaternion != 0) {
+        BuildAngles__15CSchizoRotationFRC10quaternion(&angles, self->m_rotation.m_quaternion);
     } else {
-        const int* src = (const int*)(p + 0x108);
-        *(int*)&angles.x = *(int*)(p + 0x108);
+        const int* src = reinterpret_cast<const int*>(&self->m_rotation.m_angles);
+        *(int*)&angles.x = src[0];
         *(int*)&angles.y = src[1];
         *(int*)&angles.z = src[2];
     }
-
     float degrees = x_ModAngle2__Ff(angles.x) * lbl_8027A184;
-    float halfLimit = *(float*)(p + 0x4B0) * lbl_8027A178;
-
-    int mode;
+    float halfLimit = self->m_parameters.fGlidingMaxPitch * lbl_8027A178;
     if (degrees < -halfLimit) {
-        mode = *(int**)(p + 0x144) != 0 ? **(int**)(p + 0x144) : 0;
-        if (mode != 0x22) {
-            char* vt = *(char**)(p + 0x260);
-            ((ChangeModeFn)*(void**)(vt + 0x264))(p + *(short*)(vt + 0x260), 0x22);
-        }
+        if (ModeOf(self) != 34) self->SetMode(34);
     } else if (degrees > halfLimit) {
-        mode = *(int**)(p + 0x144) != 0 ? **(int**)(p + 0x144) : 0;
-        if (mode != 0x23) {
-            char* vt = *(char**)(p + 0x260);
-            ((ChangeModeFn)*(void**)(vt + 0x264))(p + *(short*)(vt + 0x260), 0x23);
-        }
+        if (ModeOf(self) != 35) self->SetMode(35);
     } else {
-        mode = *(int**)(p + 0x144) != 0 ? **(int**)(p + 0x144) : 0;
-        if (mode != 0x21) {
-            char* vt = *(char**)(p + 0x260);
-            ((ChangeModeFn)*(void**)(vt + 0x264))(p + *(short*)(vt + 0x260), 0x21);
-        }
+        if (ModeOf(self) != 33) self->SetMode(33);
     }
-
-    *(float*)(p + 0x8BC) = degrees;
+    self->m_glidePitch = degrees;
 }

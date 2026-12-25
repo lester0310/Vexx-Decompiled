@@ -3,28 +3,11 @@
 // Symbol: fn_8019C594. Built with -mps-float. Owns .rodata 0x8027D660-0x8027D698.
 // Names come from the PS2 build; member names are descriptive.
 
-struct vector3 {
-    float x, y, z;
-};
+#include "game/player.hpp"
 
-struct CActor {
-    char unk0[72];
-    vector3 m_position;  // 72
-    char unk54[116 - 84];
-    const char* m_name;  // 116
-    char unk78[616 - 120];
-    int m_platformIndex; // 616, for the platforms of the arena
-};
-
-struct CPlayerObject : CActor {
-    char unk26C[1468 - 620];
-    int m_playerIndex; // 1468
-};
-
-struct CCollision {
-    char unk0[52];
-    CActor* m_actor; // 52
-    char unk38[104 - 56];
+class CArenaPlatform : public CActor {
+public:
+    int m_platformIndex;  // 616
 };
 
 struct CMiniGameReferee {
@@ -41,13 +24,7 @@ struct CRefereePtr {
     CMiniGameReferee* m_referee;
     operator CMiniGameReferee*() const { return m_referee; }
 };
-
-struct CLevel {
-    char unk0[940];
-    CRefereePtr m_referee; // 940
-
-    CRefereePtr Referee() const { return m_referee; }
-};
+static inline CRefereePtr Referee(const CLevel* level) { return *reinterpret_cast<const CRefereePtr*>(&static_cast<const CJinxedLevel*>(level)->m_referee); }
 
 struct ArenaPlatform {
     CActor* m_actor;
@@ -98,7 +75,7 @@ int x_strcmp__FPCcT0(const char*, const char*);
 
 // Finds the platform under each player.
 void fn_8019C594(CFallAwayArena* self, float) {
-    CMiniGameReferee* referee = self->m_level->Referee();
+    CMiniGameReferee* referee = Referee(self->m_level);
     ArenaPlatform* platform = self->m_platforms.begin();
     ArenaPlatform* end = self->m_platforms.end();
     for (; platform != end; ++platform) {
@@ -119,12 +96,12 @@ void fn_8019C594(CFallAwayArena* self, float) {
 
         if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
                 level, *hit, player, 256, player->m_position, *down, 0.25f)) {
-            if (x_strcmp__FPCcT0(hit->m_actor->m_name, lbl_802A7B38) == 0) {
-                int index = referee->m_playerPlatforms[player->m_playerIndex] = hit->m_actor->m_platformIndex;
+            if (x_strcmp__FPCcT0(hit->m_target->m_name, lbl_802A7B38) == 0) {
+                int index = referee->m_playerPlatforms[player->m_playerIndex] = static_cast<CArenaPlatform*>(hit->m_target)->m_platformIndex;
                 self->m_platforms[index].m_player = player;
-            } else if (x_strcmp__FPCcT0(hit->m_actor->m_name, lbl_802A7B3C) == 0) {
+            } else if (x_strcmp__FPCcT0(hit->m_target->m_name, lbl_802A7B3C) == 0) {
                 referee->m_playerPlatforms[player->m_playerIndex] =
-                    self->GetNearestPlatform(hit->m_actor->m_position)->m_platformIndex;
+                    static_cast<CArenaPlatform*>(self->GetNearestPlatform(hit->m_target->m_position))->m_platformIndex;
             } else {
                 referee->m_playerPlatforms[player->m_playerIndex] = -1;
             }

@@ -5,6 +5,8 @@ for this plan only; the first commit of the naming phase changes that sentence. 
 
 Found later and applied: 831 names from tables of `main.dol` that the PS2 build has too, 21 of them corrections. The disc also names the history values and sounds: [`2026-12-25-disc-survey.md`](2026-12-25-disc-survey.md).
 
+Data names for step 5b, proposals only: 1,023 rows from the PS2 build, [`2026-12-25-data-names.md`](2026-12-25-data-names.md).
+
 ## Result of steps 0 to 2 (2026-12-25)
 
 This is the approved plan `2026-12-24-naming-plan.md`, committed under a new name because an uncommitted copy of that file is in the owner's checkout.

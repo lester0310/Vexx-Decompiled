@@ -8354,6 +8354,22 @@
   [
    "CActorInstanceValues_SetValue",
    "CActorInstanceValues::SetValue"
+  ],
+  [
+   "ApplyPlayerAttack__C13CPlayerAttackR6CActorRC7vector3iR13CPlayerObject",
+   "ApplyPlayerAttack__13CPlayerAttackCFR6CActorRC7vector3iR13CPlayerObject"
+  ],
+  [
+   "BouncePlayerBack__C13CPlayerAttackR13CPlayerObjectRC7vector3",
+   "BouncePlayerBack__13CPlayerAttackCFR13CPlayerObjectRC7vector3"
+  ],
+  [
+   "BounceVictimBack__C13CPlayerAttackR6CActorP6CActorRC7vector3",
+   "BounceVictimBack__13CPlayerAttackCFR6CActorP6CActorRC7vector3"
+  ],
+  [
+   "dynamic_cast_type_is_in_hierarchy__6CActorPCQ26CActor22dynamic_cast_info_typeT1",
+   "dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type"
   ]
  ],
  "text_group.o": [
@@ -25921,6 +25937,34 @@
   [
    "EndAttack__13CPlayerObject",
    "CPlayerObject::EndAttack"
+  ],
+  [
+   "Fall__13CPlayerObjecti",
+   "Fall__13CPlayerObjectFi"
+  ],
+  [
+   "ForwardInWorld__C6CActor",
+   "ForwardInWorld__6CActorCFv"
+  ],
+  [
+   "FuryAttackAdvance__13CPlayerObjectR6CActorf",
+   "FuryAttackAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "PlayAnyModeAnimationFrom__6CActori",
+   "PlayAnyModeAnimationFrom__6CActorFi"
+  ],
+  [
+   "ReduceVelocity__13CPlayerObjectf",
+   "ReduceVelocity__13CPlayerObjectFf"
+  ],
+  [
+   "SetVelocityOverride__13CPlayerObjectRC7vector3fi",
+   "SetVelocityOverride__13CPlayerObjectFRC7vector3fi"
+  ],
+  [
+   "StartAttack__13CPlayerObjectQ213CPlayerAttack16PlayerAttackType",
+   "StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType"
   ]
  ],
  "player_glide_movement.o": [
@@ -25931,6 +25975,18 @@
   [
    "GlideAdvance__13CPlayerObjectR6CActorf",
    "GlideAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "CalculateGlidingTurning__13CPlayerObjectf",
+   "CalculateGlidingTurning__13CPlayerObjectFf"
+  ],
+  [
+   "SetRotations__6CActorRC7radian3",
+   "SetRotations__6CActorFRC7radian3"
   ]
  ],
  "cplayerobject_handlefirstpersontoggle.o": [
@@ -29483,6 +29539,152 @@
   [
    "FootTrackingBoneCallBack__13CPlayerObjectPC7matrix4T1RC7vector3iPv",
    "FootTrackingBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv"
+  ]
+ ],
+ "fn_8017da74.o": [
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "BeginPushing__13CPlayerObjectRC10CCollisionP6CActor",
+   "BeginPushing__13CPlayerObjectFRC10CCollisionP6CActor"
+  ],
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "ForwardInWorld__C6CActor",
+   "ForwardInWorld__6CActorCFv"
+  ],
+  [
+   "GoToWallSneak__13CPlayerObjectRC10CCollision",
+   "GoToWallSneak__13CPlayerObjectFRC10CCollision"
+  ],
+  [
+   "GrabWall__13CPlayerObjectRC10CCollision",
+   "GrabWall__13CPlayerObjectFRC10CCollision"
+  ],
+  [
+   "HandleWallCollision__13CPlayerObjectRC10CCollisionR6CActor",
+   "HandleWallCollision__13CPlayerObjectFRC10CCollisionR6CActor"
+  ],
+  [
+   "HasAnyModeFlags__C6CActori",
+   "HasAnyModeFlags__6CActorCFi"
+  ],
+  [
+   "InGroundWalkingMode__C13CPlayerObject",
+   "InGroundWalkingMode__13CPlayerObjectCFv"
+  ],
+  [
+   "SetPosition__6CActorRC7vector3",
+   "SetPosition__6CActorFRC7vector3"
+  ],
+  [
+   "SetRotations__6CActorRC7radian3",
+   "SetRotations__6CActorFRC7radian3"
+  ],
+  [
+   "ShouldBeginPushing__C13CPlayerObjectRC10CCollisionRC6CActor",
+   "ShouldBeginPushing__13CPlayerObjectCFRC10CCollisionRC6CActor"
+  ],
+  [
+   "ShouldDoWallKnockback__C13CPlayerObjectRC10CCollisionRC6CActor",
+   "ShouldDoWallKnockback__13CPlayerObjectCFRC10CCollisionRC6CActor"
+  ],
+  [
+   "ShouldGoToWallSneak__C13CPlayerObjectR10CCollisionRC6CActor",
+   "ShouldGoToWallSneak__13CPlayerObjectCFR10CCollisionRC6CActor"
+  ],
+  [
+   "ShouldGrabWall__C13CPlayerObjectRC10CCollisionRC6CActor",
+   "ShouldGrabWall__13CPlayerObjectCFRC10CCollisionRC6CActor"
+  ],
+  [
+   "ZeroPitchAndRoll__13CPlayerObject",
+   "ZeroPitchAndRoll__13CPlayerObjectFv"
+  ],
+  [
+   "GrabCliff__13CPlayerObjectP6CActorRC10CCollisionf",
+   "GrabCliff__13CPlayerObjectFP6CActorRC10CCollision"
+  ]
+ ],
+ "fn_801706d0.o": [
+  [
+   "ComputeRelativeToPoleYaw__C13CPlayerObjectPC6CActor",
+   "ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor"
+  ],
+  [
+   "Move__6CActorRC7vector3P18CCollisionSubspacei",
+   "Move__6CActorFRC7vector3P18CCollisionSubspacei"
+  ],
+  [
+   "PoleIdleAdvance__13CPlayerObjectR6CActorf",
+   "PoleIdleAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "PositionBetweenHandsOnPole__C13CPlayerObject",
+   "PositionBetweenHandsOnPole__13CPlayerObjectCFv"
+  ],
+  [
+   "SetPosition__6CActorRC7vector3",
+   "SetPosition__6CActorFRC7vector3"
+  ],
+  [
+   "SetRotations__6CActorRC7radian3",
+   "SetRotations__6CActorFRC7radian3"
+  ],
+  [
+   "TurnPlayerByRadians__13CPlayerObjectf",
+   "TurnPlayerByRadians__13CPlayerObjectFf"
+  ],
+  [
+   "KeepOnPoleWhileClimbingIt__13CPlayerObjectf",
+   "KeepOnPoleWhileClimbingIt__13CPlayerObjectFv"
+  ],
+  [
+   "GetRotations__C6CActorP7radian3",
+   "GetRotations__6CActorCFP7radian3"
+  ]
+ ],
+ "fn_8016b124.o": [
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "AirControlSideAttenuation__13CPlayerObject",
+   "AirControlSideAttenuation__13CPlayerObjectFv"
+  ],
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "CalculateAirborneMovement__13CPlayerObjectfi",
+   "CalculateAirborneMovement__13CPlayerObjectFfi"
+  ],
+  [
+   "CalculateDesiredHorizontalVelocityScale__C13CPlayerObject",
+   "CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv"
+  ],
+  [
+   "CurrentRateOfDeceleration__C13CPlayerObject",
+   "CurrentRateOfDeceleration__13CPlayerObjectCFv"
+  ],
+  [
+   "ForwardInWorld__C6CActor",
+   "ForwardInWorld__6CActorCFv"
+  ],
+  [
+   "RightwardInWorld__C6CActor",
+   "RightwardInWorld__6CActorCFv"
+  ],
+  [
+   "_6CActor.m_ZeroVector",
+   "m_ZeroVector__6CActor"
   ]
  ]
 }
