@@ -133,3 +133,19 @@ likely one. None of the entries below has a form without such a statement.
 | `skeleton_stream` `fn_800F94A4` | Keep, and it hardly counts as a guess: `skipAny` is correct general code (whole bytes, then the rest). | records and source |
 | `light_manager`, `player_claw_slash` | Keep. Same forced kind (a value that nothing reads); many forms are recorded and I have no new lever. | records only |
 | `HandleFootSphereCollision`, `particle`, `GC_Engine` | Keep. For the two `.stripped` cases the constants are in retail and their code is not, so no source without removed code can own them. | records only |
+
+### Third part: requests from the Fable night (none is in the source)
+
+| Function | What matches | Evidence | Recommendation |
+|---|---|---|---|
+| `scene_level_management_suite` `fn_8004F94C` (6 of 46) | After the list loop: `return;` followed by the actor-tree walk of the PS2 function (`for (DeepIterator it(...); it.HasMore(); ++it) { HandleEvent(3 ...); HandleEvent(4 ...); }`). 0 of 46. | PS2 `TriggerClockEvents` is exactly this walk; only the `return` in front of it is inferred. The 8 bytes of stack are its iterator. Replaces the earlier request for `char[5]`. | **Approve** (kind: block that never runs, as `HandleFootSphereCollision`). Best supported of all requests. |
+| `scene_level_management_suite` `fn_8004AEA4` (1 of 251) | `actor = 0;` (or `actor = *it;`) after the early `InsertByOrder` in the `then` branch. | The compiler marks a call that is followed by a label; retail's merged calls need that mark on the early path, so a statement stood there. What it was is a guess. | Approve if the owner accepts one more value that nothing reads; else leave open. |
+| `actor_collision_response` `Update__6CActorFf` (13 of 1599, was 24) | An empty `do { } while (0);` (or an empty `for`) at the end of the turn block. | gcse needs a separate block after `if (isFree) SetCollides(1);`; two labels stay apart only with an instruction or loop note between. | Same kind as `GC_VRAM`. Approve or leave open; the other 11 were solved with real code. |
+| `particle_container` `SpawnParticle` (4 of 245) | Nothing exact. `flags`, `matrix`, `vars` have equal priority; retail needs a third reference of `matrix` that leaves no instruction. | allocator dump | Leave open. |
+| `CLevel::Render` (19 of 194) | `char unused[880]` before the iterator leaves 1 (a dead store that our `flow` deletes). 880 is two `View` objects. Untested idea: PS2-style code after a `return`, as in `fn_8004F94C`. | allocator and flow dumps | Leave open; try the `fn_8004F94C` lever first. |
+
+In the source and for the owner to confirm or revert (pure C++, every statement runs, lint passes):
+
+- `pad_opponent_choice` `fn_801EF838`: `IntList::Iterator last(list.end()); near = last.p; int* end = near; for (near = list.begin(); ...)`. The end of the list passes through the loop variable. It is the only form of about 25 that
+  keeps retail's `lwz r0; mr r4,r0`. Contrived, but not dead code. Revert commit `e5035eb1`'s source change to undo (the unit then goes back to NonMatching).
+- `actor_collision_response` `fn_800C13C0` and `actor_hierarchy_behavior_suite` `fn_800C2B9C`: one variable `factor` holds the material's friction and later the actor's. Ordinary reuse of a variable.
