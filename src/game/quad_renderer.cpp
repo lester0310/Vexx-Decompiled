@@ -1,0 +1,159 @@
+// Vexx (GJXP51) - Quad renderer
+// Range: 0x801F7DBC - 0x801F856C (1968 bytes, 6 functions). Owns .rodata 0x802887BC-0x80288800.
+#include "game/world_effects_front.hpp"
+#include "game/platform_game_varargs.hpp"
+
+extern "C" {
+void fn_801F7DBC(QuadRenderer* self) {
+    fn_80200B78(MATERIALS, 0, 1.0f);
+    if (lbl_802A7E54) lbl_802A7E54 = 0;
+    if (self->count) {
+        Color grey;
+        grey.r = 127;
+        grey.g = 127;
+        grey.b = 127;
+        grey.a = 255;
+        fn_8002C0F4(0, grey);
+        fn_8002C25C(0, grey);
+        fn_8002C410(0, 1, 0, 1, 0, 0, 2);
+        fn_8002C410(2, 0, 1, 1, 0, 0, 2);
+        fn_800297F8();
+        fn_80028DE8(9, 1);
+        fn_80028DE8(11, 1);
+        fn_80028DE8(13, 1);
+        fn_8002F0B8(18);
+        fn_80029844(7, 9, 1, 4, 0);
+        fn_80029844(7, 11, 1, 5, 0);
+        fn_80029844(7, 13, 1, 4, 0);
+        Color saved = FOG->color;
+        for (int i = self->firstList; i <= self->lastList; i++) {
+            PortalQuad* quad = self->lists.At(i).first;
+            if (quad) {
+                MATERIALS->ActivateMaterial(static_cast<QuadTexture*>(quad->texture)->owner->set->At(i), 0, 0, 0.0f);
+                switch (quad->flags & 7) {
+                    case 0:
+                        fn_8002E9CC(1, 4, 5, 0);
+                        break;
+                    case 1:
+                        fn_8002E9CC(1, 4, 1, 0);
+                        FOG->SetColor(Color(0, 0, 0, 0));
+                        break;
+                    case 2:
+                        fn_8002E9CC(3, 4, 5, 0);
+                        FOG->SetColor(Color(0, 0, 0, 0));
+                        break;
+                }
+                fn_8002EB50(1, 3, 0);
+                fn_8002AED4(0);
+                fn_8002C410(0, 0, 1, 1, 0, 0, 2);
+                fn_8002C410(2, 0, 1, 1, 0, 0, 2);
+                fn_801F8138(quad);
+                FOG->SetColor(saved);
+            }
+        }
+        fn_80011F2C(0x5335335);
+        fn_8002EB50(1, 6, 0);
+        lbl_802A7E50 = 0;
+    }
+}
+
+void fn_801F8138(PortalQuad* first) {
+    int count = 0;
+    int blend = -1;
+    PortalVertex vertices[4];
+    PortalQuad* quad;
+    for (quad = first; quad; quad = quad->next) count++;
+    if (count) {
+        for (quad = first; quad; quad = quad->next) {
+            lbl_802A7E50++;
+            if (blend != (quad->flags & 7)) blend = quad->flags & 7;
+            if (quad->flags & 8) {
+                fn_8012BC80(quad->texture);
+            } else if (quad->matrix.m[3][3] == 1.0f) {
+                fn_801F7BA0(quad->matrix, 0);
+                fn_8002AC4C(128, 7, 4);
+                QuadTexture* texture = static_cast<QuadTexture*>(quad->texture);
+                FrameSheet* sheet = texture->sheet;
+                if (!texture->IsSet(0x100000)) fn_80099D20(texture);
+                FrameRect& rect = sheet->frames[texture->frame & (sheet->size * sheet->size - 1)];
+                Vector2 topLeft, bottomRight;
+                topLeft.Set(rect.left, rect.top);
+                bottomRight.Set(rect.right, rect.bottom);
+                vertices[0].uv.Set(topLeft.x, bottomRight.y);
+                vertices[1].uv.Set(bottomRight.x, bottomRight.y);
+                vertices[2].uv.Set(bottomRight.x, topLeft.y);
+                vertices[3].uv.Set(topLeft.x, topLeft.y);
+                for (int i = 0; i < 4; i++) {
+                    vertices[i].position.x = quad->corners[i].x;
+                    vertices[i].position.y = quad->corners[i].y;
+                    vertices[i].position.z = 0.0f;
+                    vertices[i].color = quad->color;
+                    WritePosition(vertices[i].position.x, vertices[i].position.y, vertices[i].position.z);
+                    WRITE_PIPE.u32 = vertices[i].color;
+                    WRITE_PIPE.f32 = vertices[i].uv.x;
+                    WRITE_PIPE.f32 = vertices[i].uv.y;
+                }
+            }
+        }
+        fn_8002A62C();
+        fn_8002E9CC(1, 4, 5, 0);
+    }
+}
+
+void fn_801F8364(const WorldMatrix& matrix, const unsigned int& color, const Vector2& a, const Vector2& b, const Vector2& c, const Vector2& d, const Vector2& uvMin, const Vector2& uvMax) {
+    Vector3 positions[4];
+    Vector2 uvs[4];
+    positions[0].x = a.x;
+    positions[0].y = a.y;
+    positions[0].z = 0.0f;
+    uvs[0].x = uvMin.x;
+    uvs[0].y = uvMax.y;
+    positions[1].x = b.x;
+    positions[1].y = b.y;
+    positions[1].z = 0.0f;
+    uvs[1] = uvMax;
+    positions[2].x = c.x;
+    positions[2].y = c.y;
+    positions[2].z = 0.0f;
+    uvs[2].x = uvMax.x;
+    uvs[2].y = uvMin.y;
+    positions[3].x = d.x;
+    positions[3].y = d.y;
+    positions[3].z = 0.0f;
+    uvs[3] = uvMin;
+    unsigned int value = color;
+    fn_801F7BA0(matrix, 0);
+    fn_8002AC4C(128, 7, 4);
+    for (int i = 0; i < 4; i++) {
+        WritePosition(positions[i].x, positions[i].y, positions[i].z);
+        WRITE_PIPE.u32 = value;
+        WRITE_PIPE.f32 = uvs[i].x;
+        WRITE_PIPE.f32 = uvs[i].y;
+    }
+}
+
+void fn_801F84D4() {
+}
+
+void fn_801F84D8() {
+}
+
+// INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
+extern const char lbl_802887D0[] = "Blocking on an async load for CRC=%x.\n";
+
+void fn_801F84DC(int argument0, int argument1, int argument2, int argument3, int argument4, int argument5) {
+    if (lbl_8031ED5C == 0) {
+        lbl_8031ED54.field0 = 0.0f;
+        lbl_8031ED5C = 1;
+        lbl_8031ED54.field4 = 0.0f;
+    }
+    if (lbl_8031ED68 == 0) {
+        lbl_8031ED60.field0 = 1.0f;
+        lbl_8031ED68 = 1;
+        lbl_8031ED60.field4 = 1.0f;
+    }
+    fn_801F8364(*reinterpret_cast<const WorldMatrix*>(argument0), *reinterpret_cast<const unsigned int*>(argument1), *reinterpret_cast<const Vector2*>(argument2),
+                *reinterpret_cast<const Vector2*>(argument3), *reinterpret_cast<const Vector2*>(argument4), *reinterpret_cast<const Vector2*>(argument5),
+                reinterpret_cast<const Vector2&>(lbl_8031ED54), reinterpret_cast<const Vector2&>(lbl_8031ED60));
+}
+}

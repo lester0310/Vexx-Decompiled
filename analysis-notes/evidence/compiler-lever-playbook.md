@@ -2202,3 +2202,14 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | The constant for a static vector is loaded late, just before the stores | Clear it in an inline function of its own | `UpdateBasicPhysics` 433/433 |
 | A zero register is shared by two arms that end in the same test and body | The original wrote test and body in both arms; the compiler merged them. Put the vector temporary in an inline helper, so that both copies use the same stack slots | `HandleCollisionToActor` 611/611 |
 | `li rN,0` stands after the `cmpwi` of a null test, not before it (or the reverse) | `Get() ? p->Accessor() : 0` with a nested accessor, or `IsNull() ? 0 : p->member` | many functions in `actor_collision_response` |
+
+## Owning `.rodata`: strings and tables in the right order (2026-12-24)
+
+| Symptom | Fix | Example |
+|---|---|---|
+| A named string (`extern const char lbl_X[] = "C";`) appears a second time in our `.rodata` when it is an argument of a call | The compiler replaces the array by its value. Pass `&lbl_X[0]`, or put the literal in a small inline function that stands earlier in the file | `link`, `post_effect_link_events`, `water_warp` |
+| Strings of a late inline function come first in retail, its code comes last | Define the inline function early, in the order of the retail code. A `static const` table inside it makes the compiler emit the function at once: use a named table before it | `link_cause`, `link_conditional` |
+| A table with its strings stands at the end of the file, after the constants of the late functions | A file-level `static const` array: it is written last | `lbl_8025B50C` in `link_cause` |
+| Property tables of functions in another unit stand between the strings of this unit | Several units are one original file. The unit with the ordinary functions owns the whole range, tables included, as named data before the function whose strings follow | `scene_particles_link_events_suite` |
+| The range is a multiple of 8 only without its last `float` | End the range before it and read it through its label | `lbl_80288CE0` in `render_stage`, `lbl_80260620` |
+| One unit repeats the "x_debug.hpp" strings several times in its range | It is several original files: cut it there. Each part owns one run | `world_effects_front`, twelve units |

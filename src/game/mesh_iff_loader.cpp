@@ -1,0 +1,81 @@
+// Vexx (GJXP51) - Mesh files: loading by type
+// Range: 0x801F787C - 0x801F7DBC (1344 bytes, 5 functions). Owns .rodata 0x802886E0-0x8028874C.
+#include "game/world_effects_front.hpp"
+#include "game/platform_game_varargs.hpp"
+
+extern "C" {
+void* fn_801F787C(Iff* iff, int argument1, int argument2, int* sizeOut) {
+    int type = -1;
+    CacheManager* manager;
+    StaticMeshResource* resource = 0;
+    int size = 0;
+    void* handle = 0;
+    seekChunk__3IffFPCci(iff, "TYPE", 1);
+    readS32_pointer(iff, &type, 1);
+    exitChunk__3IffFv(iff);
+    switch (type) {
+        case 1:
+            size = 200;
+            manager = lbl_802A7E48;
+            handle = manager->AllocateCounted(200, "C:/Projects/NewTech/Shared/System/GC/Render/MeshLoader.cpp", 67);
+            fn_801FA5A4(static_cast<Argument0_fn_801FA5A4*>(manager->Resolve(handle)));
+            resource = static_cast<StaticMeshResource*>(lbl_802A7E48->Resolve(handle));
+            resource->Slot2(iff, argument1, argument2);
+            break;
+        case 2:
+            size = 164;
+            manager = lbl_802A7E48;
+            handle = manager->AllocateCounted(164, "C:/Projects/NewTech/Shared/System/GC/Render/MeshLoader.cpp", 75);
+            fn_80203DF0(manager->Resolve(handle));
+            resource = static_cast<StaticMeshResource*>(lbl_802A7E48->Resolve(handle));
+            resource->Slot2(iff, argument1, argument2);
+            break;
+        case 3:
+            break;
+    }
+    resource->type = type;
+    if (sizeOut) *sizeOut = size;
+    return handle;
+}
+
+void fn_801F7AA8() {
+    *reinterpret_cast<int*>(fn_801FBD2C(operator new(360))) = 3;
+}
+
+void fn_801F7AD8(Argument0_fn_801F7AD8* argument0) {
+    if (argument0 != 0) {
+        argument0->Slot1(3);
+    }
+}
+
+int fn_801F7B18(Argument0_fn_801F7B18* argument0) {
+    int value74r3 = 0;
+    switch (argument0->field32) {
+        case 1: {
+            value74r3 = fn_801FA7B8(static_cast<Argument0_fn_801FA7B8*>(operator new(360)), argument0);
+            break;
+        }
+        case 2: {
+            value74r3 = fn_802028C4(operator new(1008), argument0);
+            break;
+        }
+        case 3: {
+            value74r3 = fn_801FBD2C(operator new(360));
+            break;
+        }
+    }
+    return value74r3;
+}
+
+void fn_801F7BA0(const WorldMatrix& world, int) {
+    WorldMatrix viewMatrix, m;
+    float out[12];
+    GetW2VMatrix__4viewFR7matrix4(ENG_GetActiveView__Fv(), viewMatrix);
+    m = MulAffine(viewMatrix, world);
+    MakeViewRotation(out, m);
+    fn_8002F03C(out, 18);
+}
+
+// INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
+extern const char lbl_80288724[] = "Blocking on an async load for CRC=%x.\n";
+}

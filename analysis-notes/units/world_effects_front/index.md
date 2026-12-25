@@ -32,3 +32,10 @@ The code of all 120 functions is exact. The unit is still `NonMatching`: it owns
 ## Sources
 
 - Levers: "Shared variables and loops that vanish" in `analysis-notes/evidence/compiler-lever-playbook.md`.
+
+## Split (2026-12-24)
+
+The unit held about ten original files. It is now twelve units, all complete (120 of 120 functions, `main.dol` equal): snapshot_effect_base, suck_hole_effect,
+water_warp, frame_store, portal_renderer, mesh_iff_loader, quad_renderer, static_mesh_resource, ribbon_batch, water_resource, platform_messages, render_stage.
+The order problems above had these causes: the "SIZE" strings came from an inline function in the shared header (moved to static_mesh_resource.cpp); the water warp strings come
+from inline functions in the original; 0.0625 in `fn_801FB080` is a `const float` before the loops.
