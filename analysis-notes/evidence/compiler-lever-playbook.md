@@ -2337,3 +2337,19 @@ A `const int` works too: `const int base` keeps `base + offset` as two separate 
 ## `li rN,0` for the last argument comes before `addi r3,r1,X` (`level_tail`, 2026-12-24)
 
 Lever: the constructor call stands in an inline function whose result sets the flag (`damaged = Hurt(...)`, returning 1), not `damaged = 1;` before it. 2 of 74 different became 0.
+
+## Owning `.rodata`: strings and tables in the right order (2026-12-24)
+
+| Symptom | Fix | Example |
+|---|---|---|
+| A named string (`extern const char lbl_X[] = "C";`) appears a second time in our `.rodata` when it is an argument of a call | The compiler replaces the array by its value. Pass `&lbl_X[0]`, or put the literal in a small inline function that stands earlier in the file | `link`, `post_effect_link_events`, `water_warp` |
+| Strings of a late inline function come first in retail, its code comes last | Define the inline function early, in the order of the retail code. A `static const` table inside it makes the compiler emit the function at once: use a named table before it | `link_cause`, `link_conditional` |
+| A table with its strings stands at the end of the file, after the constants of the late functions | A file-level `static const` array: it is written last | `lbl_8025B50C` in `link_cause` |
+| Property tables of functions in another unit stand between the strings of this unit | Several units are one original file. The unit with the ordinary functions owns the whole range, tables included, as named data before the function whose strings follow | `scene_particles_link_events_suite` |
+| The range is a multiple of 8 only without its last `float` | End the range before it and read it through its label | `lbl_80288CE0` in `render_stage`, `lbl_80260620` |
+| One unit repeats the "x_debug.hpp" strings several times in its range | It is several original files: cut it there. Each part owns one run | `world_effects_front`, twelve units |
+| Four saved registers are rotated in a huge function; the allocator needs ONE instruction less in a long life | Change one inline setter at a time in the whole live range and compile all of them at once. Here `Set(const string& text)` in place of `member = string(word)` | `fn_8008FCF4` 3158/3158 |
+| `li rN,0` in one arm is missing in ours, and so is a second copy of an object's address | cse saw through an earlier test. Write the merged code twice: `if (length > 0) scale; else { other way; if (length > 0) scale; }`. The compiler joins the two copies later | `fn_801E894C` 210/210 |
+| A flag is compared twice with `cmpwi r8,0`; ours keeps the comparison in cr7 | The flag comes from an inline function that returns `bool` | `fn_80253ECC` 143/143 |
+| `beq; cmpwi rA,0; b L; cmpwi rB,0; L: beq` for a test with two sources; ours has one more branch | `if (a && b) X; else if (!a && c) X; else Y;` with X written twice, not `a ? b : c` | `fn_80253ECC` 143/143 |
+| Two boolean results have each other's register in a function with several ranges | Leave out a test that the earlier branches have already decided (`else if (!everyHour)`), and try the order of the flags | `fn_8005B898` 31 to 5 |

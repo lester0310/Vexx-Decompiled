@@ -56,9 +56,13 @@ struct Visibility {
     ~Visibility();
     int isValid() __asm__("isValid__11CVisibilityFv");
 };
-struct Strings {
+// The vector that the list of strings is made of. (INFERRED name)
+struct StringPointers {
     char pad0[16];
-    Strings(const Allocator& allocator = Allocator()) __asm__("fn_0x80223C28");
+    StringPointers(const Allocator& allocator = Allocator()) __asm__("fn_0x80223C28");
+};
+struct Strings : StringPointers {
+    Strings() {}
     ~Strings();
     void push_back(String*) __asm__("push_back__Q25x_std7stringsFPQ25x_std6string");
     void Add(const char* text) { push_back(new String(text)); }
@@ -498,7 +502,8 @@ void AddActorInstancesFromType__6CLevelFPCcPC6CActor(Level*, const char*, const 
 void AddActorInstances__6CLevelFPCcPC6CActor(Level*, const char*, const CActor* parent);
 void ParseNextActor__6CLevelFR15CTextFileParserPCcPC6CActor(Level*, Parser&, const char* parentName, const CActor* origin);
 void HandleMoveCollision__6CLevelFR6CActorR6CActorR10CCollisionR18CCollisionResponse(Level*, CActor&, CActor&, Collision&, CollisionResponse&);
-void fn_80047188(Level*);
+struct LevelObject;
+void fn_80047188(LevelObject*);
 void fn_8004878C(Level*);
 void fn_800489C0(Level*);
 void CLevel_SetupActor(Level*, CActor*);
@@ -598,6 +603,8 @@ inline void RemoveFrom(Vector<CActor*>& actors, CActor* const& actor) {
 }
 
 inline bool UpdatesBefore(CActor* const& a, CActor* const& b) { return a->updateOrder < b->updateOrder; }
+
+inline bool UpdatesEarly(const CActor* actor) { return actor->updateOrder < 0; }
 
 // Keeps the list in the order of updateOrder.
 inline void InsertByOrder(Vector<CActor*>& actors, CActor* actor) {
@@ -892,8 +899,7 @@ LevelObject::LevelObject(const char* name) {
 extern "C" {
 
 // CLevel::Reset: empties the level and gives it new managers
-void fn_80047188(Level* object) {
-    LevelObject* level = reinterpret_cast<LevelObject*>(object);
+void fn_80047188(LevelObject* level) {
     ENG_BeginRenderMode();
     lbl_802A629C->V7();
 
@@ -971,15 +977,15 @@ void fn_80047188(Level* object) {
         List<CActor*> none;
         swapActors(level->timedActors, none);
     }
-    fn_800508B0(object);
+    fn_800508B0(reinterpret_cast<Level*>(level));
     level->propTree.reset(0);
     fn_80225B54(level->focus, level->focus + 9, 0);
     fn_80225B54(level->previousFocus, level->previousFocus + 9, 0);
     fn_80225B54(level->fingered, level->fingered + 5, 0);
     level->word360 = 0;
     level->performances.reset(new PerformanceObject);
-    level->lights.reset(new LightObject(object));
-    level->portals.reset(new PortalObject(object));
+    level->lights.reset(new LightObject(reinterpret_cast<Level*>(level)));
+    level->portals.reset(new PortalObject(reinterpret_cast<Level*>(level)));
     level->clock.reset(new ClockObject(1.0f, 60, 60, 24));
     level->clockEvents.reset(new ClockEvents);
     level->fragments.reset(new FragmentObject);
@@ -987,10 +993,10 @@ void fn_80047188(Level* object) {
     level->navigationMap.reset(new NavigationMap);
     level->paths.reset(new Paths);
     level->preCache.reset(0);
-    level->particles.reset(new Particles(object));
+    level->particles.reset(new Particles(reinterpret_cast<Level*>(level)));
     level->collisionGrid.reset(new Grid);
     level->updateGrid.reset(new Grid);
-    level->renderGrid.reset(new RenderingGrid(object));
+    level->renderGrid.reset(new RenderingGrid(reinterpret_cast<Level*>(level)));
     level->propTree.reset(new PropTreeObject);
     level->actors.reset(new ActorTreeObject);
 }
@@ -1028,7 +1034,7 @@ void LoadPreCacheFiles__6CLevelFv(Level* level) {
             char name[256];
             if (CLevel_GetPreCacheFileName(level, name)) {
                 Strings files;
-                files.push_back(new String(&name[0]));
+                files.Add(name);
                 PreCacheManager* manager = new PreCacheManager(level);
                 delete level->preCache;
                 level->preCache = manager;
@@ -1120,7 +1126,7 @@ void fn_80047F90(Level* level, int load) {
         level->collision = 0;
         RemoveActor__6CLevelFP6CActor(level, collision);
     }
-    fn_80047188(level);
+    fn_80047188(reinterpret_cast<LevelObject*>(level));
     delete level->preCache;
     level->preCache = preCache;
     delete level->particles;
@@ -1717,7 +1723,7 @@ void fn_8004AEA4(Level* level, const float* times, const QuickVector<CActor*>& a
             fn_800C00D4(actor, times[actor->timeKind]);
         } else if (actor->active) {
             if (actor->updateOrder) {
-                if (actor->updateOrder < 0)
+                if (UpdatesEarly(actor))
                     InsertByOrder(level->earlyActors, actor);
                 else
                     InsertByOrder(level->lateActors, actor);
@@ -2445,7 +2451,7 @@ void fn_8004F6CC(Level* level, float fraction) {
     int target = (int)exact;
     float rest = exact - target;
     if (target != now) {
-        int seconds = now - target;
+        int seconds = target - now;
         int backwards = seconds < 0;
         seconds = abs(seconds);
         if (seconds > half) {
@@ -2461,7 +2467,7 @@ void fn_8004F6CC(Level* level, float fraction) {
         }
         if (seconds > 0) {
             float step = seconds;
-            ClockTime before = clock->Time();
+            ClockTime before = ClockReader(clock).Time();
             if (backwards)
                 step = -step;
             if (fn_800B2C2C(clock, step) > 1)

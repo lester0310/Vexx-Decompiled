@@ -292,7 +292,7 @@ void* sym_nw__19CGameClassAllocatorUi(unsigned int);
 CSoundsData* fn_80080D24(void*);
 void fn_80080D74(CSoundsData*, int);
 AudioInstance* fn_80080754(CSoundsData*, const CSoundInfo&);
-void fn_80081088(CSoundsData*, unsigned int material, int* low, int* high);
+void fn_80081088(CSoundsData*, unsigned int material, int& low, int& high);
 CSoundList* fn_80081184(CSoundsData*, const CSoundInfo&);
 CSoundList* fn_800811C4(CSoundsData*, int slot);
 int fn_8008131C(CSoundsData*, CSoundList*&, float);
@@ -318,7 +318,9 @@ inline CSoundList::CSoundList() {
     hotPoint = -1;
     audio = 0;
     state = 0;
-    offset.Zero();
+    offset.x = 0.0f;
+    offset.y = 0.0f;
+    offset.z = 0.0f;
     distance = 20;
     looped = 0;
 }
@@ -587,12 +589,9 @@ void CRadialBlurFullscreenEffect::Display() {
         points[i * 6 + 5].z = 0.0f;
         texCoords[i * 6 + 5].u = 0.0f;
         texCoords[i * 6 + 5].v = 0.0f;
-        float step = 0.125f;
-        float first = -3.0f;
-        float range = 6.0f;
-        float angle = i * step * range + first;
         for (int j = 0; j < 6; ++j) {
             float sine, cosine;
+            float angle = -3.0f + 6.0f * (i * 0.125f);      // -3 to 3 degrees
             x_sincos__FfRfRf(angle * 0.0174532925f, sine, cosine);
             Turn(points[i * 6 + j], sine, cosine);
             points[i * 6 + j].x += halfWidth;
@@ -668,7 +667,7 @@ CSuckHoleFullscreenEffect::CSuckHoleFullscreenEffect(float number)
     float stepY = height * step;
     float v = 0.0f;
     float y = 0.0f;
-    for (int i = 0; i < 9; ++i) {
+    for (int i = 0; i < 9; ++i, y += stepY, v += step) {
         float x = 0.0f;
         float u = 0.0f;
         for (int j = 0; j < 9; ++j) {
@@ -684,8 +683,6 @@ CSuckHoleFullscreenEffect::CSuckHoleFullscreenEffect(float number)
             x += stepX;
             u += step;
         }
-        y += stepY;
-        v += step;
     }
     SetCoordinateTarget(width * 0.5f, height * 0.5f, 1);
     unknown96 = 4.5f;
@@ -710,11 +707,11 @@ void CSuckHoleFullscreenEffect::Reset() {
             }
         }
     }
-    unknown136 = 0;
     unknown96 = 2.5f;
     unknown92 = 0.0f;
     unknown104 = 0.0f;
     unknown124 = 1;
+    unknown136 = 0;
 }
 
 // 0x8007D890
@@ -1263,15 +1260,16 @@ int fn_8007F598(CSoundsData* self, CSoundList* sound, unsigned int material) {
         if (material) {
             int low = 0;
             int high = 0;
-            fn_80081088(self, material, &low, &high);
+            fn_80081088(self, material, low, high);
             SetVariance(sound, 0, low);
             SetVariance(sound, 1, high);
+            found = 1;
         } else {
             LogWarning__5CGameFPCce(_g_Game, "no material type for SetMaterialType for sound: %d", sound->info.id);
             SetVariance(sound, 0, 1);
             SetVariance(sound, 1, 1);
+            found = 1;
         }
-        found = 1;
     }
     return found;
 }

@@ -1,0 +1,25 @@
+// Vexx (GJXP51) - Suck-hole screen effect: construction
+// Range: 0x801F47A8 - 0x801F4860 (184 bytes, 4 functions)
+#include "game/world_effects_front.hpp"
+#include "game/platform_game_varargs.hpp"
+
+extern "C" {
+int fn_801F47A8(float number1, float number2) {
+    Result___nw__FUi* value20 = static_cast<Result___nw__FUi*>(operator new(140));
+    return fn_801F47F0(reinterpret_cast<Argument0_fn_801F47F0*>(value20), number1, number2);
+}
+
+int fn_801F47F0(Argument0_fn_801F47F0* argument0, float number1, float number2) {
+    fn_8007D2EC(argument0, number1);
+    argument0->field32 = reinterpret_cast<int>(&lbl_802D1790);
+    return reinterpret_cast<int>(argument0);
+}
+
+void fn_801F482C(Argument0_fn_801F482C* argument0, int argument1) {
+    argument0->field32 = reinterpret_cast<int>(&lbl_802D1790);
+    fn_8007D890(argument0, argument1);
+}
+
+void fn_801F485C() {
+}
+}

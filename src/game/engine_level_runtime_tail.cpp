@@ -391,6 +391,14 @@ void fn_80253C18(Controls* self, Bindable* object) {
     self->stopped = 0;
 }
 
+// INFERRED name.
+static inline bool UsesAxis(const Binding& binding) {
+    bool uses = true;
+    if (binding.axis == kNoAxis)
+        uses = false;
+    return uses;
+}
+
 void fn_80253ECC(Controls* self, Bindable* object, float seconds) {
     int held = self->pad.Held();
     int pressed = self->pad.Pressed();
@@ -400,9 +408,7 @@ void fn_80253ECC(Controls* self, Bindable* object, float seconds) {
         BindingState& state = self->states.State(i);
         int wasDown = state.down;
         int hadChanged = state.changed;
-        int usesAxis = 1;
-        if (binding.axis == kNoAxis)
-            usesAxis = 0;
+        bool usesAxis = UsesAxis(binding);
         float level = usesAxis ? self->pad.Axis(binding.axis) : 0.0f;
         int down = 0;
         int buttons = binding.buttons & held;
@@ -411,7 +417,9 @@ void fn_80253ECC(Controls* self, Bindable* object, float seconds) {
             down = 1;
         state.down = down;
         state.changed = down != wasDown;
-        if (down ? state.changed : hadChanged)
+        if (down && state.changed)
+            state.time = 0.0f;
+        else if (!down && hadChanged)
             state.time = 0.0f;
         else
             state.time += seconds;

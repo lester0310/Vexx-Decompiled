@@ -41,6 +41,12 @@ The three stack exceptions already use `-mps-float`, so its larger frame does no
 Not an exception, but worth a look: `material_manager` puts one constructor under `#pragma interface "render_target_texture"`, so that no separate copy is written. Other units use
 `#pragma interface` too; only the name in the quotes is invented.
 
+Strings that no code reads (`lbl_...[] = "Blocking on an async load..."` in many units, `"WARNING: %s"` in `platform_messages`, an empty string in `post_effect_link_events`): their bytes are in retail,
+only the removed code that used them is unknown. They run nothing, and a port can drop them.
+
+`fn_8018f87c` cannot be complete alone: its object always contains the static initializers of `fn_8019961c` and `fn_80199648`. Join the units up to 0x80199674 first. Removing the copies with `symfix.py`
+would be a new kind of exception, for the project owner to decide.
+
 ## C. Assembly
 
 | Code | Question for the review |

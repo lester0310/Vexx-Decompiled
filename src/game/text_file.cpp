@@ -32,7 +32,7 @@ struct vector3 { float x, y, z; };
 struct vector4 { float x, y, z, w; };
 struct quaternion { float x, y, z, w; };
 
-extern const char Delimiters[] __asm__("Delimiters");
+static const char Delimiters[] = ",[](){}";
 
 enum { kTokenSymbol = 1, kTokenText = 2, kTokenString = 3, kTokenNumber = 4, kTokenEnd = 5 };
 enum { kNumberFloat = 1, kNumberInt = 2 };
@@ -200,61 +200,16 @@ public:
         upper[0] = 0;
     }
 
-    int Get(double* value) {
-        return fastsscanf("%lf", value) == 1;
-    }
-
-    int Get(float* value) {
-        return fastsscanf("%f", value) == 1;
-    }
-
-    int Get(int* value) {
-        return fastsscanf("%d", value) == 1;
-    }
-
-    int Get(unsigned int* value) {
-        return fastsscanf("%d", value) == 1;
-    }
-
-    int Get(char* value) {
-        if (fastsscanf("%s", value) != 1)
-            return 0;
-        int size = x_strlen(value);
-        if (size == 0)
-            return 0;
-        if (value[0] == '"') {
-            x_memcpy(value, value + 1, size);
-            size--;
-        }
-        if (size > 0 && value[size - 1] == '"')
-            value[size - 1] = 0;
-        return 1;
-    }
-
-    int Get(vector2* v) {
-        return fastsscanf("%f %f", &v->x, &v->y) == 2;
-    }
-
-    int Get(vector3* v) {
-        return fastsscanf("%f %f %f", &v->x, &v->y, &v->z) == 3;
-    }
-
-    int Get(vector4* v) {
-        return fastsscanf("%f %f %f %f", &v->x, &v->y, &v->z, &v->w) == 4;
-    }
-
-    int Get(quaternion* v) {
-        return fastsscanf("%f %f %f %f", &v->x, &v->y, &v->z, &v->w) == 4;
-    }
-
-    int Get(x_std::string* value) {
-        char* space = buffer;
-        if (!Get(space))
-            return 0;
-        *value = space;
-        return 1;
-    }
-
+    int Get(double* value);
+    int Get(float* value);
+    int Get(int* value);
+    int Get(unsigned int* value);
+    int Get(char* value);
+    int Get(vector2* v);
+    int Get(vector3* v);
+    int Get(vector4* v);
+    int Get(quaternion* v);
+    int Get(x_std::string* value);
     int LoadTextFile(const char* name, char* space);
     float StrToFloat(const char* number);
     int ReadTokenElement(int whole);
@@ -297,12 +252,10 @@ static inline int IsDelimiter(char c) {
     int i = 0;
     if (c == '*')
         return '*';
-    if (Delimiters[0]) {
-        do {
-            if (c == *(Delimiters + i))
-                return c;
-            i++;
-        } while (*(Delimiters + i));
+    while (Delimiters[i]) {
+        if (c == Delimiters[i])
+            return c;
+        i++;
     }
     return 0;
 }
@@ -342,10 +295,14 @@ int CTextFile::LoadTextFile(const char* name, char* space) {
     return 1;
 }
 
+// Modes of a function that the original linker removed; nothing reads them.
+extern const char lbl_80266B40[] = "wt";
+extern const char lbl_80266B44[] = "at";
+
 float CTextFile::StrToFloat(const char* number) {
+    float fraction = 0.0f;
     float sign = 1.0f;
     float divisor = 1.0f;
-    float fraction = 0.0f;
     while (*number == ' ')
         number++;
     if (*number == '-') {
@@ -497,6 +454,87 @@ int CTextFile::ReadTokenElement(int whole) {
     return kTokenText;
 }
 
+// Formats of the print and read functions that the original linker removed. Only "%s" and "%f" are used here.
+extern const char lbl_80266B6C[] = "%c%s";
+extern const char lbl_80266B74[] = "[ %d ]";
+extern const char lbl_80266B7C[] = " = ";
+extern const char lbl_80266B80[] = "\"%s\"";
+extern const char lbl_80266B88[] = "{\n";
+extern const char lbl_80266B8C[] = "%s";
+extern const char lbl_80266B90[] = "%f";
+extern const char lbl_80266B94[] = "}\n\n";
+extern const char lbl_80266B98[] = "%c%s = %d\n";
+extern const char lbl_80266BA4[] = "%c%s = %s\n";
+extern const char lbl_80266BB0[] = "%c%s = %f\n";
+extern const char lbl_80266BBC[] = "%c%s = \"%s\"\n";
+extern const char lbl_80266BCC[] = "%lf, ";
+extern const char lbl_80266BD4[] = "%s, ";
+extern const char lbl_80266BDC[] = "%f, ";
+extern const char lbl_80266BE4[] = "%d, ";
+extern const char lbl_80266BEC[] = "%u, ";
+extern const char lbl_80266BF4[] = "%s, %s, ";
+extern const char lbl_80266C00[] = "%f, %f, ";
+extern const char lbl_80266C0C[] = "%s, %s, %s, ";
+extern const char lbl_80266C1C[] = "%f, %f, %f, ";
+extern const char lbl_80266C2C[] = "%s, %s, %s, %s, ";
+extern const char lbl_80266C40[] = "%f, %f, %f, %f, ";
+extern const char lbl_80266C54[] = ";%s\n";
+
+inline int CTextFile::Get(double* value) {
+    return fastsscanf("%lf", value) == 1;
+}
+
+inline int CTextFile::Get(float* value) {
+    return fastsscanf(&lbl_80266B90[0], value) == 1;
+}
+
+inline int CTextFile::Get(int* value) {
+    return fastsscanf("%d", value) == 1;
+}
+
+inline int CTextFile::Get(unsigned int* value) {
+    return fastsscanf("%d", value) == 1;
+}
+
+inline int CTextFile::Get(char* value) {
+    if (fastsscanf(&lbl_80266B8C[0], value) != 1)
+        return 0;
+    int size = x_strlen(value);
+    if (size == 0)
+        return 0;
+    if (value[0] == '"') {
+        x_memcpy(value, value + 1, size);
+        size--;
+    }
+    if (size > 0 && value[size - 1] == '"')
+        value[size - 1] = 0;
+    return 1;
+}
+
+inline int CTextFile::Get(vector2* v) {
+    return fastsscanf("%f %f", &v->x, &v->y) == 2;
+}
+
+inline int CTextFile::Get(vector3* v) {
+    return fastsscanf("%f %f %f", &v->x, &v->y, &v->z) == 3;
+}
+
+inline int CTextFile::Get(vector4* v) {
+    return fastsscanf("%f %f %f %f", &v->x, &v->y, &v->z, &v->w) == 4;
+}
+
+inline int CTextFile::Get(quaternion* v) {
+    return fastsscanf("%f %f %f %f", &v->x, &v->y, &v->z, &v->w) == 4;
+}
+
+inline int CTextFile::Get(x_std::string* value) {
+    char* space = buffer;
+    if (!Get(space))
+        return 0;
+    *value = space;
+    return 1;
+}
+
 int CTextFile::GetToken(tokentype* token, int whole) {
     token->count = 0;
     x_strcpy(token->value, "");
@@ -636,6 +674,9 @@ int CTextFile::GetSectionToken(tokentype* token) {
     }
     return 1;
 }
+
+// Nothing reads this one: it belongs to a function that the original linker removed.
+extern const char lbl_80266C8C[] = "\t";
 
 int CTextFile::fastsscanf(const char* newFormat, ...) {
     PlatformVaList args;
