@@ -6,7 +6,8 @@
 
 extern "C" {
 // 0x8001E1F8: the blocks are taken; fill in the directory entry
-static void fn_8001E1F8(s32 channel, s32 result) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void CreateCallbackFat(s32 channel, s32 result) {
     CardControl* card;
     CardEntry* dir;
     CardEntry* entry;
@@ -16,10 +17,10 @@ static void fn_8001E1F8(s32 channel, s32 result) {
     card->apiCallback = 0;
     if (result < 0)
         goto error;
-    dir = fn_8001B9D8(card);
+    dir = __CARDGetDirBlock(card);
     entry = &dir[card->freeNumber];
-    fn_8003C258(entry->gameName, card->diskId->gameName, 4);
-    fn_8003C258(entry->company, card->diskId->company, 2);
+    memcpy(entry->gameName, card->diskId->gameName, 4);
+    memcpy(entry->company, card->diskId->company, 2);
     entry->permission = 4;
     entry->copyTimes = 0;
     entry->startBlock = card->startBlock;
@@ -32,18 +33,19 @@ static void fn_8001E1F8(s32 channel, s32 result) {
     card->fileInfo->offset = 0;
     card->fileInfo->block = entry->startBlock;
     entry->time = (u32)TICKS_TO_SECONDS(OSGetTime());
-    result = fn_8001BB78(channel, callback);
+    result = __CARDUpdateDir(channel, callback);
     if (result < 0)
         goto error;
     return;
 error:
-    fn_8001B308(card, result);
+    __CARDPutControlBlock(card, result);
     if (callback)
         callback(channel, result);
 }
 
 // 0x8001E328
-s32 fn_8001E328(s32 channel, const char* name, u32 size, CardFile* file, CardCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 CARDCreateAsync(s32 channel, const char* name, u32 size, CardFile* file, CardCallback callback) {
     CardControl* card;
     CardEntry* dir;
     CardEntry* entry;
@@ -51,49 +53,50 @@ s32 fn_8001E328(s32 channel, const char* name, u32 size, CardFile* file, CardCal
     u16 number;
     u16 freeNumber;
     u16* fat;
-    if (fn_8003C47C(name) > 32)
+    if (strlen(name) > 32)
         return CARD_NAME_TOO_LONG;
-    result = fn_8001B250(channel, &card);
+    result = __CARDGetControlBlock(channel, &card);
     if (result < 0)
         return result;
     if (size <= 0 || (size % card->sectorSize) != 0)
         return CARD_FATAL;
     freeNumber = 0xFFFF;
-    dir = fn_8001B9D8(card);
+    dir = __CARDGetDirBlock(card);
     for (number = 0; number < 127; number++) {
         entry = &dir[number];
         if (entry->gameName[0] == 0xFF) {
             if (freeNumber == 0xFFFF)
                 freeNumber = number;
-        } else if (fn_8003C1C8(entry->gameName, card->diskId->gameName, 4) == 0
-                   && fn_8003C1C8(entry->company, card->diskId->company, 2) == 0 && fn_8001DDA4(entry, name)) {
-            return fn_8001B308(card, CARD_EXISTS);
+        } else if (memcmp(entry->gameName, card->diskId->gameName, 4) == 0
+                   && memcmp(entry->company, card->diskId->company, 2) == 0 && __CARDCompareFileName(entry, name)) {
+            return __CARDPutControlBlock(card, CARD_EXISTS);
         }
     }
     if (freeNumber == 0xFFFF)
-        return fn_8001B308(card, CARD_NO_ENTRY);
-    fat = fn_8001B5D4(card);
+        return __CARDPutControlBlock(card, CARD_NO_ENTRY);
+    fat = __CARDGetFatBlock(card);
     if (card->sectorSize * fat[3] < size)
-        return fn_8001B308(card, CARD_NO_SPACE);
-    card->apiCallback = callback ? callback : fn_8001A308;
+        return __CARDPutControlBlock(card, CARD_NO_SPACE);
+    card->apiCallback = callback ? callback : __CARDDefaultApiCallback;
     card->freeNumber = freeNumber;
     entry = &dir[freeNumber];
     entry->length = (u16)(size / card->sectorSize);
-    fn_8003C4E8((char*)entry->fileName, name, 32);
+    strncpy((char*)entry->fileName, name, 32);
     card->fileInfo = file;
     file->channel = channel;
     file->number = freeNumber;
-    result = fn_8001B778(channel, size / card->sectorSize, fn_8001E1F8);
+    result = __CARDAllocBlock(channel, size / card->sectorSize, CreateCallbackFat);
     if (result < 0)
-        return fn_8001B308(card, result);
+        return __CARDPutControlBlock(card, result);
     return result;
 }
 
 // 0x8001E548
-s32 fn_8001E548(s32 channel, const char* name, u32 size, CardFile* file) {
-    s32 result = fn_8001E328(channel, name, size, file, fn_8001A30C);
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 CARDCreate(s32 channel, const char* name, u32 size, CardFile* file) {
+    s32 result = CARDCreateAsync(channel, name, size, file, __CARDSyncCallback);
     if (result < 0)
         return result;
-    return fn_8001B4EC(channel);
+    return __CARDSync(channel);
 }
 }

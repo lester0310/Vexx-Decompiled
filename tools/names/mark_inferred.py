@@ -56,7 +56,7 @@ def source_names(name):
     names = {rename.safe(name)}
     klass, method = mangle.split(name)
     if klass is None:
-        return names
+        return names | {"__ieee754_" + name}  # newlib's sources of log, log10 and fmod
     if not klass:
         return names | {method}
     last = mangle.readable(klass).split("::")[-1].split("<")[0]

@@ -10,10 +10,11 @@ typedef void (*Destructor)();
 
 extern "C" {
 extern Destructor lbl_8028B1D8[];
-void fn_8001A2A0();
+void PPCHalt();
 void _ExitProcess();
 
-void fn_80035590() { _ExitProcess(); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void abort() { _ExitProcess(); }
 
 // Name from the official library, identified by use; not in the PS2 symbols.
 void exit(int) {
@@ -23,5 +24,5 @@ void exit(int) {
 }
 
 // Name from the official library, identified by use; not in the PS2 symbols.
-void _ExitProcess() { fn_8001A2A0(); }
+void _ExitProcess() { PPCHalt(); }
 }

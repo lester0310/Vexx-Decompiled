@@ -67,7 +67,7 @@ public:
     bool empty() const { return !(last > first); }
 };
 
-extern "C" int fn_8003C0AC(char* buffer, const char* format, PlatformVaList arguments);  // x_vsprintf
+extern "C" int vsprintf(char* buffer, const char* format, PlatformVaList arguments);  // x_vsprintf
 
 // Marks a value as not used.
 void UNREF(const int&);
@@ -137,7 +137,7 @@ extern "C" {
 char* fs__FPCce(const char* format, ...) {
     PlatformVaList arguments;
     platform_va_start(arguments, format);
-    fn_8003C0AC(lbl_8030B11C, format, arguments);
+    vsprintf(lbl_8030B11C, format, arguments);
     platform_va_end(arguments);
     return lbl_8030B11C;
 }
@@ -146,7 +146,7 @@ char* fs__FPCce(const char* format, ...) {
 int x_printf(const char* format, ...) {
     PlatformVaList arguments;
     platform_va_start(arguments, format);
-    int count = fn_8003C0AC(lbl_8030AF00, format, arguments);
+    int count = vsprintf(lbl_8030AF00, format, arguments);
     platform_va_end(arguments);
     _STDIO_Print(lbl_8030AF00);
     return count;
@@ -156,7 +156,7 @@ extern "C" {
 int fn_8013A210(int x, int y, const char* format, ...) {
     PlatformVaList arguments;
     platform_va_start(arguments, format);
-    int count = fn_8003C0AC(lbl_8030AF00, format, arguments);
+    int count = vsprintf(lbl_8030AF00, format, arguments);
     platform_va_end(arguments);
     _STDIO_PrintAt(lbl_8030AF00, x, y);
     return count;
@@ -166,7 +166,7 @@ int fn_8013A210(int x, int y, const char* format, ...) {
 int x_fprintf(FileHandle file, const char* format, ...) {
     PlatformVaList arguments;
     platform_va_start(arguments, format);
-    int count = fn_8003C0AC(lbl_8030AF00, format, arguments);
+    int count = vsprintf(lbl_8030AF00, format, arguments);
     platform_va_end(arguments);
     return lbl_802A673C(file, lbl_8030AF00, count);
 }

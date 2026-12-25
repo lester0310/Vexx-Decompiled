@@ -88,16 +88,16 @@ void fn_801FB750(WaterRenderer* self) {
         WaterVertex* vertices = self->vertices;
         if (format != MATERIALS->vertexFormat) {
             MATERIALS->vertexFormat = format;
-            fn_800297F8();
-            fn_80028DE8(9, 1);
-            fn_80028DE8(10, 1);
-            fn_80028DE8(13, 3);
-            fn_80029844(5, 9, 1, 4, 0);
-            fn_80029844(5, 10, 0, 1, 6);
-            fn_80029844(5, 13, 1, 4, 0);
+            GXClearVtxDesc();
+            GXSetVtxDesc(9, 1);
+            GXSetVtxDesc(10, 1);
+            GXSetVtxDesc(13, 3);
+            GXSetVtxAttrFmt(5, 9, 1, 4, 0);
+            GXSetVtxAttrFmt(5, 10, 0, 1, 6);
+            GXSetVtxAttrFmt(5, 13, 1, 4, 0);
         }
-        fn_8002A200(13, &vertices->u, 36);
-        fn_8002AC4C(128, 5, 1024);
+        GXSetArray(13, &vertices->u, 36);
+        GXBegin(128, 5, 1024);
         for (unsigned int y = 0; y < 16; y++) {
             unsigned int index = y * 17;
             for (unsigned int x = 0; x < 16; x++) {

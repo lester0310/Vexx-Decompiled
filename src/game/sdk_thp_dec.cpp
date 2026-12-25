@@ -45,9 +45,9 @@ typedef s16 THPCoeff;
 
 extern "C" {
 u32 PPCMfhid2(); // PPCMfhid2
-void fn_800318AC(void*, u32);       // DCZeroRange
-void fn_80031A88(void*, void*, u32); // LCStoreData
-void fn_80031B34(u32);              // LCQueueWait
+void DCZeroRange(void*, u32);       // DCZeroRange
+void LCStoreData(void*, void*, u32); // LCStoreData
+void LCQueueWait(u32);              // LCQueueWait
 
 s32 fn_802193F0(void* file, void* tileY, void* tileU, void* tileV, void* work);
 void fn_80219634();
@@ -122,7 +122,7 @@ s32 fn_802193F0(void* file, void* tileY, void* tileU, void* tileV, void* work) {
     workArea = (u8*)work;
     fileInfo = (THPFileInfo*)(((u32)workArea + 31) & ~31);
     workArea = (u8*)(((u32)workArea + 31) & ~31) + sizeof(THPFileInfo);
-    fn_800318AC(fileInfo, sizeof(THPFileInfo));
+    DCZeroRange(fileInfo, sizeof(THPFileInfo));
 
     fileInfo->cnt = 33;
     fileInfo->startLine = 0;
@@ -1355,7 +1355,7 @@ void fn_8021A52C() {
     u8 mcu;
     u32 x;
 
-    fn_80031B34(3);
+    LCQueueWait(3);
     for (mcu = 0; mcu < fileInfo->xMCU; mcu++) {
         fn_8021F4EC(fileInfo, mcuBuffer[0]);
         fn_8021F4EC(fileInfo, mcuBuffer[1]);
@@ -1396,9 +1396,9 @@ void fn_8021A52C() {
         }
     }
 
-    fn_80031A88(fileInfo->dLC[0], lcWork512[0], 0x2000);
-    fn_80031A88(fileInfo->dLC[1], lcWork512[1], 0x800);
-    fn_80031A88(fileInfo->dLC[2], lcWork512[2], 0x800);
+    LCStoreData(fileInfo->dLC[0], lcWork512[0], 0x2000);
+    LCStoreData(fileInfo->dLC[1], lcWork512[1], 0x800);
+    LCStoreData(fileInfo->dLC[2], lcWork512[2], 0x800);
     fileInfo->dLC[0] += 0x2000;
     fileInfo->dLC[1] += 0x800;
     fileInfo->dLC[2] += 0x800;
@@ -1408,7 +1408,7 @@ void fn_8021BFB4() {
     u8 mcu;
     u32 x;
 
-    fn_80031B34(3);
+    LCQueueWait(3);
     for (mcu = 0; mcu < fileInfo->xMCU; mcu++) {
         fn_8021F4EC(fileInfo, mcuBuffer[0]);
         fn_8021F4EC(fileInfo, mcuBuffer[1]);
@@ -1450,9 +1450,9 @@ void fn_8021BFB4() {
         }
     }
 
-    fn_80031A88(fileInfo->dLC[0], lcWork640[0], 0x2800);
-    fn_80031A88(fileInfo->dLC[1], lcWork640[1], 0xA00);
-    fn_80031A88(fileInfo->dLC[2], lcWork640[2], 0xA00);
+    LCStoreData(fileInfo->dLC[0], lcWork640[0], 0x2800);
+    LCStoreData(fileInfo->dLC[1], lcWork640[1], 0xA00);
+    LCStoreData(fileInfo->dLC[2], lcWork640[2], 0xA00);
     fileInfo->dLC[0] += 0x2800;
     fileInfo->dLC[1] += 0xA00;
     fileInfo->dLC[2] += 0xA00;
@@ -1464,7 +1464,7 @@ void fn_8021DA40() {
     u32 width = fileInfo->xPixelSize;
     u32 x;
 
-    fn_80031B34(3);
+    LCQueueWait(3);
     for (mcu = 0; mcu < fileInfo->xMCU; mcu++) {
         fn_8021F4EC(fileInfo, mcuBuffer[0]);
         fn_8021F4EC(fileInfo, mcuBuffer[1]);
@@ -1509,9 +1509,9 @@ void fn_8021DA40() {
         }
     }
 
-    fn_80031A88(fileInfo->dLC[0], lcWork640[0], width / 16 * 256);
-    fn_80031A88(fileInfo->dLC[1], lcWork640[1], width / 16 * 64);
-    fn_80031A88(fileInfo->dLC[2], lcWork640[2], width / 16 * 64);
+    LCStoreData(fileInfo->dLC[0], lcWork640[0], width / 16 * 256);
+    LCStoreData(fileInfo->dLC[1], lcWork640[1], width / 16 * 64);
+    LCStoreData(fileInfo->dLC[2], lcWork640[2], width / 16 * 64);
     fileInfo->dLC[0] += width / 16 * 256;
     fileInfo->dLC[1] += width / 16 * 64;
     fileInfo->dLC[2] += width / 16 * 64;

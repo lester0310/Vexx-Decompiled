@@ -962,7 +962,7 @@ extern float lbl_8028720C, lbl_80287210;
 extern float lbl_80287214, lbl_80287218, lbl_8028721C, lbl_80287220;
 extern const float lbl_80287238, lbl_8028723C, lbl_80287240, lbl_80287244, lbl_80287248;
 int fn_801555B4(CGame*);
-void fn_8000D2D0(int, int);
+void VRAM_SetWrapMode__Fii(int, int);
 void DrawTexture__13CScreenSpriteFf(CScreenSprite*, float);
 CScreenSprite* __ct__13CScreenSpriteFi(void*, int kind);
 
@@ -1076,7 +1076,7 @@ void CDialogBackground::fn_801E6B1C() {
         float y0 = m_startY, y1 = m_endY;
         float y = y0 + (lbl_80287244 - x_cos__Ff(m_blend * lbl_80287240)) * lbl_80287248 * (y1 - y0);
         m_sprite->SetPosition(x, y);
-        fn_8000D2D0(0, 0);
+        VRAM_SetWrapMode__Fii(0, 0);
         DrawTexture__13CScreenSpriteFf(m_sprite, lbl_80287244);
     }
 }

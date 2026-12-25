@@ -9,7 +9,8 @@ extern "C" {
 #pragma peephole off
 
 // ASM EXCEPTION (docs/asm-exceptions.md): loads all floating point registers
-asm void fn_80031E38(Context*, Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void __OSLoadFPUContext(Context*, Context* context) {
     nofralloc
     lhz r5, 0x1a2(r4)
     clrlwi. r5, r5, 31
@@ -89,7 +90,8 @@ at_80031F58:
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): saves all floating point registers
-asm void fn_80031F5C(Context*, Context*, Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void __OSSaveFPUContext(Context*, Context*, Context* context) {
     nofralloc
     lhz r3, 0x1a2(r5)
     ori r3, r3, 0x1
@@ -168,22 +170,25 @@ at_80032080:
     blr
 }
 
-// ASM EXCEPTION (docs/asm-exceptions.md): jumps to fn_80031E38 without a frame
-asm void fn_80032084(Context* context) {
+// ASM EXCEPTION (docs/asm-exceptions.md): jumps to __OSLoadFPUContext without a frame
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void OSLoadFPUContext(Context* context) {
     nofralloc
     addi r4, r3, 0x0
-    b fn_80031E38
+    b __OSLoadFPUContext
 }
 
-// ASM EXCEPTION (docs/asm-exceptions.md): jumps to fn_80031F5C without a frame
-asm void fn_8003208C(Context* context) {
+// ASM EXCEPTION (docs/asm-exceptions.md): jumps to __OSSaveFPUContext without a frame
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void OSSaveFPUContext(Context* context) {
     nofralloc
     addi r5, r3, 0x0
-    b fn_80031F5C
+    b __OSSaveFPUContext
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): changes the floating point bit of MSR
-asm void fn_80032094(Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void OSSetCurrentContext(Context* context) {
     nofralloc
     lis r4, 0x8000
     stw r3, 0xd4(r4)
@@ -212,10 +217,12 @@ at_800320CC:
 }
 
 // 0x800320F0
-Context* fn_800320F0() { return currentContext; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+Context* OSGetCurrentContext() { return currentContext; }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): saves the processor registers
-asm int fn_800320FC(Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm int OSSaveContext(Context* context) {
     nofralloc
     stmw r13, 0x34(r3)
     mfspr r0, GQR1
@@ -252,15 +259,16 @@ asm int fn_800320FC(Context* context) {
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): loads the processor registers and returns from the exception
-asm void fn_8003217C(Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void OSLoadContext(Context* context) {
     nofralloc
-    lis r4, fn_80032A14@ha
+    lis r4, OSDisableInterrupts@ha
     lwz r6, 0x198(r3)
-    addi r5, r4, fn_80032A14@l
+    addi r5, r4, OSDisableInterrupts@l
     cmplw r6, r5
     blt at_800321A4
-    lis r4, fn_80032A14+0x10@ha
-    addi r0, r4, fn_80032A14+0x10@l
+    lis r4, OSDisableInterrupts+0x10@ha
+    addi r0, r4, OSDisableInterrupts+0x10@l
     cmplw r6, r0
     bgt at_800321A4
     stw r5, 0x198(r3)
@@ -314,14 +322,16 @@ at_800321D0:
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): reads the stack pointer
-asm u32 fn_80032254() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm u32 OSGetStackPointer() {
     nofralloc
     mr r3, r1
     blr
 }
 
 // 0x8003225C
-void fn_8003225C(Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSClearContext(Context* context) {
     context->mode = 0;
     context->state = 0;
     if (context == fpuContext)
@@ -329,43 +339,45 @@ void fn_8003225C(Context* context) {
 }
 
 // 0x80032280: prints a context and its stack
-void fn_80032280(Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSDumpContext(Context* context) {
     u32 i;
     u32* frame;
-    fn_800325F4("------------------------- Context 0x%08x -------------------------\n", context);
+    OSReport("------------------------- Context 0x%08x -------------------------\n", context);
     for (i = 0; i < 16; ++i)
-        fn_800325F4("r%-2d  = 0x%08x (%14d)  r%-2d  = 0x%08x (%14d)\n", i, context->gpr[i], context->gpr[i], i + 16,
+        OSReport("r%-2d  = 0x%08x (%14d)  r%-2d  = 0x%08x (%14d)\n", i, context->gpr[i], context->gpr[i], i + 16,
                     context->gpr[i + 16], context->gpr[i + 16]);
-    fn_800325F4("LR   = 0x%08x                   CR   = 0x%08x\n", context->lr, context->cr);
-    fn_800325F4("SRR0 = 0x%08x                   SRR1 = 0x%08x\n", context->srr0, context->srr1);
-    fn_800325F4("\nGQRs----------\n");
+    OSReport("LR   = 0x%08x                   CR   = 0x%08x\n", context->lr, context->cr);
+    OSReport("SRR0 = 0x%08x                   SRR1 = 0x%08x\n", context->srr0, context->srr1);
+    OSReport("\nGQRs----------\n");
     for (i = 0; i < 4; ++i)
-        fn_800325F4("gqr%d = 0x%08x \t gqr%d = 0x%08x\n", i, context->gqr[i], i + 4, context->gqr[i + 4]);
+        OSReport("gqr%d = 0x%08x \t gqr%d = 0x%08x\n", i, context->gqr[i], i + 4, context->gqr[i + 4]);
     if ((u32)context->state & 1) {
         Context* current;
         int enabled;
         Context temporary;
-        enabled = fn_80032A14();
-        current = fn_800320F0();
-        fn_8003225C(&temporary);
-        fn_80032094(&temporary);
-        fn_800325F4("\n\nFPRs----------\n");
+        enabled = OSDisableInterrupts();
+        current = OSGetCurrentContext();
+        OSClearContext(&temporary);
+        OSSetCurrentContext(&temporary);
+        OSReport("\n\nFPRs----------\n");
         for (i = 0; i < 32; i += 2)
-            fn_800325F4("fr%d \t= %d \t fr%d \t= %d\n", i, (u32)context->fpr[i], i + 1, (u32)context->fpr[i + 1]);
-        fn_800325F4("\n\nPSFs----------\n");
+            OSReport("fr%d \t= %d \t fr%d \t= %d\n", i, (u32)context->fpr[i], i + 1, (u32)context->fpr[i + 1]);
+        OSReport("\n\nPSFs----------\n");
         for (i = 0; i < 32; i += 2)
-            fn_800325F4("ps%d \t= 0x%x \t ps%d \t= 0x%x\n", i, (u32)context->paired[i], i + 1, (u32)context->paired[i + 1]);
-        fn_8003225C(&temporary);
-        fn_80032094(current);
-        fn_80032A3C(enabled);
+            OSReport("ps%d \t= 0x%x \t ps%d \t= 0x%x\n", i, (u32)context->paired[i], i + 1, (u32)context->paired[i + 1]);
+        OSClearContext(&temporary);
+        OSSetCurrentContext(current);
+        OSRestoreInterrupts(enabled);
     }
-    fn_800325F4("\nAddress:      Back Chain    LR Save\n");
+    OSReport("\nAddress:      Back Chain    LR Save\n");
     for (i = 0, frame = (u32*)context->gpr[1]; frame && (u32)frame != 0xFFFFFFFF && i++ < 16; frame = (u32*)*frame)
-        fn_800325F4("0x%08x:   0x%08x    0x%08x\n", frame, frame[0], frame[1]);
+        OSReport("0x%08x:   0x%08x    0x%08x\n", frame, frame[0], frame[1]);
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): exception handler that switches the floating point owner
-asm void fn_80032528(u8 exception, Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void OSSwitchFPUContext(u8 exception, Context* context) {
     nofralloc
     mfmsr r5
     ori r5, r5, 0x2000
@@ -381,9 +393,9 @@ asm void fn_80032528(u8 exception, Context* context) {
     beq at_80032568
     cmpwi r5, 0x0
     beq at_80032564
-    bl fn_80031F5C
+    bl __OSSaveFPUContext
 at_80032564:
-    bl fn_80031E38
+    bl __OSLoadFPUContext
 at_80032568:
     lwz r3, 0x80(r4)
     mtcrf 255, r3
@@ -405,9 +417,10 @@ at_80032568:
 }
 
 // 0x800325AC
-void fn_800325AC() {
-    fn_800309F0(7, fn_80032528);
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __OSContextInit() {
+    __OSSetExceptionHandler(7, OSSwitchFPUContext);
     fpuContext = 0;
-    fn_800209C8("FPU-unavailable handler installed\n");
+    DBPrintf("FPU-unavailable handler installed\n");
 }
 }

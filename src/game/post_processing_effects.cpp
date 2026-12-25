@@ -34,8 +34,8 @@ void SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(x_bitmap*, int form
 void VRAM_RegisterRenderTarget__FR8x_bitmapi(x_bitmap*, int);
 void VRAM_UnRegisterRenderTarget(x_bitmap*) __asm__("UNREF__FRCQ25x_std84vector_");
 x_bitmap* ENG_GetRenderTarget__Fv();
-void fn_80006318(int, int);
-void fn_80006164();
+void ENG_ClearRenderTarget__Fii(int, int);
+void ENG_BeginRenderMode__Fv();
 void ENG_SetRenderTarget__FP8x_bitmap(x_bitmap*);
 void GetZLimits__C4viewRfT1(const view*, float& nearest, float& farthest);
 void SetZLimits__4viewff(view*, float nearest, float farthest);
@@ -269,7 +269,7 @@ int WasVisible__14CShadowManagerFP5CMeshP6CActor() { return 1; }
 void GarnerZBounds__14CShadowManagerFP6CActor() {}
 
 // 0x802187AC
-void fn_802187AC() { fn_80006164(); }
+void fn_802187AC() { ENG_BeginRenderMode__Fv(); }
 
 // 0x802187CC
 void SetShadowLightSourcePosition__14CShadowManagerF7vector3(CShadowManager* self, const Vec3& light) {
@@ -354,7 +354,7 @@ void CSnapshotEffect::Unknown8() {}
 void CSnapshotEffect::Snap() {
     x_bitmap* target = ENG_GetRenderTarget__Fv();
     ENG_SetRenderTarget__FP8x_bitmap(bitmap);
-    fn_80006318(1, 1);
+    ENG_ClearRenderTarget__Fii(1, 1);
     x_bitmap* from = Source();
     Screen* onto = Onto();
     if (onto && from)

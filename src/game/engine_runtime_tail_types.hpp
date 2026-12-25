@@ -441,9 +441,9 @@ inline float PadReader::Pressure(int button) const { return fn_800863AC(port, bu
 struct BindingStates : x_std::vector<Item16> {
     BindingState& State(int index) { return reinterpret_cast<BindingState&>(first[index]); }
 };
-extern "C" void* fn_8003C3E8(void* to, int value, int size, ...);  // memset
+extern "C" void* memset(void* to, int value, int size, ...);  // memset
 struct EmptyState : Item16 {
-    EmptyState() { fn_8003C3E8(this, 0, sizeof(*this)); }
+    EmptyState() { memset(this, 0, sizeof(*this)); }
 };
 struct Controls {
     int stopped;

@@ -7829,11 +7829,7 @@
   ],
   [
    "GC_CheckForReset",
-   "fn_8000511C"
-  ],
-  [
-   "DVDGetDriveStatus",
-   "fn_80023B28"
+   "ENG_CheckResetButton__Fv"
   ],
   [
    "x_printf",
@@ -11528,12 +11524,12 @@
    "fn_80006B2C"
   ],
   [
-   "_GLOBAL_.I.fn_800063A8",
+   "_GLOBAL_.I.FONT_InitModule__Fv",
    "fn_80006D7C",
    "ctor"
   ],
   [
-   "_GLOBAL_.D.fn_800063A8",
+   "_GLOBAL_.D.FONT_InitModule__Fv",
    "fn_80006DA8",
    "dtor"
   ]
@@ -11583,16 +11579,10 @@
    "ENG_GetPageFlipCount__Fv"
   ]
  ],
- "crt_exception.o": [
-  [
-   "memset",
-   "fn_8003C3E8"
-  ]
- ],
  "GC_MemoryCard.o": [
   [
    "__19GCMemoryUnitManagerPc",
-   "fn_80008508"
+   "MC_ConstructManager__FP19GCMemoryUnitManagerPc"
   ]
  ],
  "GC_VRAM.o": [
@@ -12793,10 +12783,6 @@
   [
    "UpdateInstancePlayStatus__13AudioInstance",
    "UpdateInstancePlayStatus__13AudioInstanceFv"
-  ],
-  [
-   "memset",
-   "fn_8003C3E8"
   ],
   [
    "ResumeAll__11AudioDriver",
@@ -20597,10 +20583,6 @@
   [
    "_._7LineSet",
    "__dt__Q29Rendering28CBufferedLineSegmentVertexesFv"
-  ],
-  [
-   "memset",
-   "fn_8003C3E8"
   ]
  ],
  "game_controllers_front.o": [

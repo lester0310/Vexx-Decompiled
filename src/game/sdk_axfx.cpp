@@ -9,14 +9,14 @@ extern int lbl_8031FF80;                // current heap
 extern void* (*lbl_803201B8)(u32 size); // allocate
 extern void (*lbl_803201BC)(void*);     // free
 
-void* fn_800312B8(int heap, u32 size);
-void fn_800313B4(int heap, void* block);
+void* OSAllocFromHeap(int heap, u32 size);
+void OSFreeToHeap(int heap, void* block);
 
 // 0x80150864: default allocator
-void* fn_80150864(u32 size) { return fn_800312B8(lbl_8031FF80, size); }
+void* fn_80150864(u32 size) { return OSAllocFromHeap(lbl_8031FF80, size); }
 
 // 0x8015088C: default free
-void fn_8015088C(void* block) { fn_800313B4(lbl_8031FF80, block); }
+void fn_8015088C(void* block) { OSFreeToHeap(lbl_8031FF80, block); }
 
 // 0x801508B4: set the allocator
 void fn_801508B4(void* (*allocate)(u32 size), void (*release)(void*)) {

@@ -8,30 +8,35 @@ extern "C" {
 extern int lbl_80320360; // the library is set up
 
 // 0x80020A18: tells if the DSP has not read the last mail
-u32 fn_80020A18() { return (u32)(dspInterface[0] & (1 << 15)) >> 15; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 DSPCheckMailToDSP() { return (u32)(dspInterface[0] & (1 << 15)) >> 15; }
 
 // 0x80020A28: tells if the DSP sent a mail
-u32 fn_80020A28() { return (u32)(dspInterface[2] & (1 << 15)) >> 15; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 DSPCheckMailFromDSP() { return (u32)(dspInterface[2] & (1 << 15)) >> 15; }
 
 // 0x80020A38
-u32 fn_80020A38() { return (dspInterface[2] << 16) | dspInterface[3]; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 DSPReadMailFromDSP() { return (dspInterface[2] << 16) | dspInterface[3]; }
 
 // 0x80020A50
-void fn_80020A50(u32 mail) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void DSPSendMailToDSP(u32 mail) {
     dspInterface[0] = (u16)(mail >> 16);
     dspInterface[1] = (u16)(mail & 0xFFFF);
 }
 
 // 0x80020A64
-void fn_80020A64() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void DSPInit() {
     int enabled;
     u16 control;
-    fn_80020CF4("DSPInit(): Build Date: %s %s\n", "Dec 17 2001", "18:25:00");
+    __DSP_debug_printf("DSPInit(): Build Date: %s %s\n", "Dec 17 2001", "18:25:00");
     if (lbl_80320360 == 1)
         return;
-    enabled = fn_80032A14();
-    fn_80032A60(7, fn_80020D44);
-    fn_80032E64(0x1000000);
+    enabled = OSDisableInterrupts();
+    __OSSetInterruptHandler(7, __DSPHandler);
+    __OSUnmaskInterrupts(0x1000000);
     control = dspInterface[5];
     control = (u16)((control & ~0xA8) | 0x800);
     dspInterface[5] = control;
@@ -43,69 +48,75 @@ void fn_80020A64() {
     lbl_80320380 = 0;
     lbl_80320384 = 0;
     lbl_80320360 = 1;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
 // 0x80020B1C
-int fn_80020B1C() { return lbl_80320360; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+int DSPCheckInit() { return lbl_80320360; }
 
 // 0x80020B24
-void fn_80020B24() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void DSPReset() {
     int enabled;
     u16 control;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     control = dspInterface[5];
     control = (u16)((control & ~0xA8) | 0x801);
     dspInterface[5] = control;
     lbl_80320360 = 0;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
 // 0x80020B6C
-void fn_80020B6C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void DSPHalt() {
     int enabled;
     u16 control;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     control = dspInterface[5];
     control = (u16)((control & ~0xA8) | 4);
     dspInterface[5] = control;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
 // 0x80020BAC
-u32 fn_80020BAC() { return (u32)(dspInterface[5] & 0x200); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 DSPGetDMAStatus() { return (u32)(dspInterface[5] & 0x200); }
 
 // 0x80020BBC
-DspTask* fn_80020BBC(DspTask* task) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+DspTask* DSPAddTask(DspTask* task) {
     int enabled;
-    enabled = fn_80032A14();
-    fn_80021494(task);
+    enabled = OSDisableInterrupts();
+    __DSP_insert_task(task);
     task->state = 0;
     task->flags = 1;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     if (task == lbl_80320384)
-        fn_80021308(task);
+        __DSP_boot_task(task);
     return task;
 }
 
 static inline void interruptDsp() {
     int enabled;
     u16 control;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     control = dspInterface[5];
     control = (u16)((control & ~0xA8) | 2);
     dspInterface[5] = control;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
 // 0x80020C2C: runs a task before the others
-DspTask* fn_80020C2C(DspTask* task) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+DspTask* DSPAssertTask(DspTask* task) {
     int enabled;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     if (lbl_80320388 == task) {
         lbl_80320378 = task;
         lbl_80320374 = 1;
-        fn_80032A3C(enabled);
+        OSRestoreInterrupts(enabled);
         return task;
     }
     if (task->priority < lbl_80320388->priority) {
@@ -113,10 +124,10 @@ DspTask* fn_80020C2C(DspTask* task) {
         lbl_80320374 = 1;
         if (lbl_80320388->state == 1)
             interruptDsp();
-        fn_80032A3C(enabled);
+        OSRestoreInterrupts(enabled);
         return task;
     }
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return 0;
 }
 }

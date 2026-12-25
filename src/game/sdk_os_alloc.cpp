@@ -47,7 +47,8 @@ inline Cell* extract(Cell* list, Cell* cell) {
 }
 
 // 0x8003120C: insert a cell in address order, joining it to its neighbours.
-Cell* fn_8003120C(Cell* list, Cell* cell) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+Cell* DLInsert(Cell* list, Cell* cell) {
     Cell* prev;
     Cell* next;
 
@@ -81,7 +82,8 @@ Cell* fn_8003120C(Cell* list, Cell* cell) {
 }
 
 // 0x800312B8: allocate from a heap, splitting the block when enough is left.
-void* fn_800312B8(int heapIndex, unsigned long size) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void* OSAllocFromHeap(int heapIndex, unsigned long size) {
     Heap* heap = &lbl_803204F8[heapIndex];
     long needed = alignUp(size + HEADER_SIZE);
     Cell* cell;
@@ -114,22 +116,25 @@ void* fn_800312B8(int heapIndex, unsigned long size) {
 }
 
 // 0x800313B4: free a block.
-void fn_800313B4(int heapIndex, void* block) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSFreeToHeap(int heapIndex, void* block) {
     Cell* cell = (Cell*)((unsigned long)block - HEADER_SIZE);
     Heap* heap = &lbl_803204F8[heapIndex];
     heap->allocated = extract(heap->allocated, cell);
-    heap->free = fn_8003120C(heap->free, cell);
+    heap->free = DLInsert(heap->free, cell);
 }
 
 // 0x80031430: select the current heap and return the previous one.
-int fn_80031430(int heapIndex) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int OSSetCurrentHeap(int heapIndex) {
     int previous = lbl_8031FF80;
     lbl_8031FF80 = heapIndex;
     return previous;
 }
 
 // 0x80031440: put the heap table at the start of the arena and mark all slots unused.
-void* fn_80031440(void* arenaStart, void* arenaEnd, int maxHeaps) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void* OSInitAlloc(void* arenaStart, void* arenaEnd, int maxHeaps) {
     unsigned long tableSize = maxHeaps * sizeof(Heap);
     lbl_803204F8 = (Heap*)arenaStart;
     lbl_803204FC = maxHeaps;
@@ -147,7 +152,8 @@ void* fn_80031440(void* arenaStart, void* arenaEnd, int maxHeaps) {
 }
 
 // 0x800314B0: make a heap from a memory range; returns its index or -1.
-int fn_800314B0(void* start, void* end) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int OSCreateHeap(void* start, void* end) {
     Cell* cell = (Cell*)alignUp((unsigned long)start);
     end = (void*)alignDown((unsigned long)end);
     for (int i = 0; i < lbl_803204FC; ++i) {

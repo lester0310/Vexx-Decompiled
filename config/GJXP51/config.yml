@@ -61,50 +61,50 @@ add_relocations:
     target: lbl_8027C0A8
   - source: .text:0x80003E4C
     type: abs
-    target: fn_80003910
+    target: cmdNop
   - source: .text:0x80003E50
     type: abs
-    target: fn_80003958
+    target: cmdRecvRegs
   - source: .text:0x80003E54
     type: abs
-    target: fn_8000399C
+    target: cmdSendRegs
   - source: .text:0x80003E58
     type: abs
-    target: fn_800039F0
+    target: cmdRecvMem
   - source: .text:0x80003E5C
     type: abs
-    target: fn_80003A88
+    target: cmdSendMem
   - source: .text:0x80003E60
     type: abs
-    target: fn_80003D7C
+    target: cmdGo
   - source: .text:0x80003E64
     type: abs
-    target: fn_80003914
+    target: cmdStop
   - source: .text:0x80003E68
     type: abs
-    target: fn_80003910
+    target: cmdNop
   - source: .text:0x80003E6C
     type: abs
-    target: fn_80003B58
+    target: cmdSendStatus
   - source: .text:0x80003E70
     type: abs
-    target: fn_80003910
+    target: cmdNop
   - source: .text:0x80003E74
     type: abs
-    target: fn_80003910
+    target: cmdNop
   - source: .text:0x80003E78
     type: abs
-    target: fn_80003B98
+    target: cmdModuleList
   - source: .text:0x80003E7C
     type: abs
-    target: fn_80003C40
+    target: cmdThreadList
   - source: .text:0x80004480
     type: hi
-    target: fn_80004460
+    target: SNExceptionVector
     addend: 0x54
   - source: .text:0x80004484
     type: l
-    target: fn_80004460
+    target: SNExceptionVector
     addend: 0x54
   - source: .text:0x800044B4
     type: hi
@@ -195,3 +195,6 @@ add_relocations:
   - source: .text:0x800D784C
     type: ha
     target: lbl_80267DD8
+# Our table is complete. Without this, dtk recognises SDK functions by their names and then renames and resizes their variables
+# in symbols.txt, but not in the sources.
+symbols_known: true

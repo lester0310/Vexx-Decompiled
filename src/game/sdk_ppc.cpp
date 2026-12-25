@@ -6,63 +6,72 @@ typedef unsigned long u32;
 
 extern "C" {
 // ASM EXCEPTION (docs/asm-exceptions.md): reads MSR
-asm u32 fn_8001A260() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm u32 PPCMfmsr() {
     nofralloc
     mfmsr r3
     blr
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): writes MSR
-asm void fn_8001A268(u32) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void PPCMtmsr(u32) {
     nofralloc
     mtmsr r3
     blr
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): reads HID0
-asm u32 fn_8001A270() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm u32 PPCMfhid0() {
     nofralloc
     mfspr r3, HID0
     blr
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): writes HID0
-asm void fn_8001A278(u32) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void PPCMthid0(u32) {
     nofralloc
     mtspr HID0, r3
     blr
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): reads L2CR
-asm u32 fn_8001A280() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm u32 PPCMfl2cr() {
     nofralloc
     mfspr r3, L2CR
     blr
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): writes L2CR
-asm void fn_8001A288(u32) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void PPCMtl2cr(u32) {
     nofralloc
     mtspr L2CR, r3
     blr
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): writes the decrementer
-asm void fn_8001A290(u32) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void PPCMtdec(u32) {
     nofralloc
     mtdec r3
     blr
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): system call
-asm void fn_8001A298() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void PPCSync() {
     nofralloc
     sc
     blr
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): stops the program in an endless loop for the debugger
-asm void fn_8001A2A0() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void PPCHalt() {
     nofralloc
     sync
 at_8001A2A4:
@@ -88,7 +97,8 @@ asm void PPCMthid2(u32) {
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): reads WPAR
-asm u32 fn_8001A2C4() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm u32 PPCMfwpar() {
     nofralloc
     sync
     mfspr r3, WPAR
@@ -103,15 +113,18 @@ asm void PPCMtwpar(u32) {
 }
 
 // 0x8001A2D8: turn speculative fetching off
-void fn_8001A2D8() { fn_8001A278(fn_8001A270() | 0x200); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void PPCDisableSpeculation() { PPCMthid0(PPCMfhid0() | 0x200); }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): sets the non-IEEE bit of FPSCR
-asm void fn_8001A300() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void PPCSetFpNonIEEEMode() {
     nofralloc
     mtfsb1 29
     blr
 }
 
 // 0x8001A308
-void fn_8001A308() {}
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __CARDDefaultApiCallback() {}
 }

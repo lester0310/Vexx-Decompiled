@@ -10,22 +10,22 @@ void fn_801FA9A0() {
     GetW2VMatrix__4viewFR7matrix4(ENG_GetActiveView__Fv(), viewMatrix);
     m = viewMatrix;
     MakeViewRotation(out, m);
-    fn_8002F03C(out, 18);
-    fn_8002F0B8(18);
+    GXLoadPosMtxImm(out, 18);
+    GXSetCurrentMtx(18);
 }
 
 void RenderSwooshTable__FR18CRenderSwooshTable(RibbonBatches* self) {
-    fn_800297F8();
-    fn_80028DE8(9, 1);
-    fn_80028DE8(11, 1);
-    fn_80028DE8(13, 1);
-    fn_80029844(7, 9, 1, 4, 0);
-    fn_80029844(7, 11, 1, 3, 0);
-    fn_80029844(7, 13, 1, 1, 6);
+    GXClearVtxDesc();
+    GXSetVtxDesc(9, 1);
+    GXSetVtxDesc(11, 1);
+    GXSetVtxDesc(13, 1);
+    GXSetVtxAttrFmt(7, 9, 1, 4, 0);
+    GXSetVtxAttrFmt(7, 11, 1, 3, 0);
+    GXSetVtxAttrFmt(7, 13, 1, 1, 6);
     Color saved = FOG->color;
     FOG->SetColor(Color(0, 0, 0, 0));
-    fn_8002AED4(0);
-    fn_8002EB50(1, 3, 0);
+    GXSetCullMode(0);
+    GXSetZMode(1, 3, 0);
     fn_801FA9A0();
     DRAW_SetMode__FUi(0x5333335);
     lbl_8031ED70 = 0;
@@ -35,7 +35,7 @@ void RenderSwooshTable__FR18CRenderSwooshTable(RibbonBatches* self) {
     }
     FOG->SetColor(saved);
     DRAW_SetMode__FUi(0x5335335);
-    fn_8002E9CC(1, 4, 5, 0);
+    GXSetBlendMode(1, 4, 5, 0);
 }
 
 int fn_801FAC5C(RibbonBatch* self) {
@@ -59,19 +59,19 @@ int fn_801FAC5C(RibbonBatch* self) {
 }
 
 void fn_801FAE14(RibbonBatch* self) {
-    fn_8002AED4(0);
+    GXSetCullMode(0);
     switch (self->source->settings->blend) {
         case 0:
-            fn_8002E9CC(1, 4, 5, 0);
+            GXSetBlendMode(1, 4, 5, 0);
             break;
         case 1:
-            fn_8002E9CC(1, 4, 1, 0);
+            GXSetBlendMode(1, 4, 1, 0);
             break;
         case 2:
-            fn_8002E9CC(3, 4, 5, 0);
+            GXSetBlendMode(3, 4, 5, 0);
             break;
     }
-    fn_8002AC4C(152, 7, self->count * 2);
+    GXBegin(152, 7, self->count * 2);
     for (unsigned int i = 0; i < self->count; i++) {
         const RibbonVertex& vertex = self->vertices[i];
         unsigned int color0 = vertex.color0;

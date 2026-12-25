@@ -1,4 +1,4 @@
-/* fn_8003CE60: __ieee754_log. Built from newlib 1.8.2, libm/math/e_log.c. */
+/* log: __ieee754_log. Built from newlib 1.8.2, libm/math/e_log.c. */
 
 /* @(#)e_log.c 5.1 93/09/24 */
 /*
@@ -79,6 +79,7 @@ Lg7 = 1.479819860511658591e-01;  /* 3FC2F112 DF3E5244 */
 
 static const double zero   =  0.0;
 
+	// Name from the official library, identified by use; not in the PS2 symbols.
 	double __ieee754_log(double x)
 {
 	double hfsq,f,s,z,R,w,t1,t2,dk;

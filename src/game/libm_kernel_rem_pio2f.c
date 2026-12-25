@@ -1,4 +1,4 @@
-/* fn_8003D81C: __kernel_rem_pio2f. Built from newlib 1.8.2, libm/math/kf_rem_pio2.c. */
+/* __kernel_rem_pio2f: __kernel_rem_pio2f. Built from newlib 1.8.2, libm/math/kf_rem_pio2.c. */
 
 /* kf_rem_pio2.c -- float version of k_rem_pio2.c
  * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
@@ -42,6 +42,7 @@ one    = 1.0,
 two8   =  2.5600000000e+02, /* 0x43800000 */
 twon8  =  3.9062500000e-03; /* 0x3b800000 */
 
+	// Name from the official library, identified by use; not in the PS2 symbols.
 	int __kernel_rem_pio2f(float *x, float *y, int e0, int nx, int prec, const __int32_t *ipio2)
 {
 	__int32_t jz,jx,jv,jp,jk,carry,n,iq[20],i,j,k,m,q0,ih;

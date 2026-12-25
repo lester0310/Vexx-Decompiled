@@ -8,7 +8,8 @@ extern "C" {
 u32 lbl_802A1E38[8] = {0, 1, 2, 3, 4, 4, 4, 5}; // pixel format numbers of the chip
 
 // 0x8002E71C: fog
-void fn_8002E71C(int type, f32 start, f32 end, f32 nearest, f32 farthest, GxColor color) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetFog(int type, f32 start, f32 end, f32 nearest, f32 farthest, GxColor color) {
     u32 fog0;
     u32 fog1;
     u32 fog2;
@@ -83,7 +84,8 @@ void fn_8002E71C(int type, f32 start, f32 end, f32 nearest, f32 farthest, GxColo
 }
 
 // 0x8002E8CC: fog correction toward the screen edges
-void fn_8002E8CC(u8 enable, u16 center, const u16* table) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetFogRangeAdj(u8 enable, u16 center, const u16* table) {
     u32 i;
     u32 value;
     if (enable) {
@@ -104,7 +106,8 @@ void fn_8002E8CC(u8 enable, u16 center, const u16* table) {
 }
 
 // 0x8002E9CC
-void fn_8002E9CC(int type, int source, int destination, int operation) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetBlendMode(int type, int source, int destination, int operation) {
     SET_FIELD(gx->blendMode, 1, 0, type == 1 || type == 3);
     SET_FIELD(gx->blendMode, 1, 11, type == 3);
     SET_FIELD(gx->blendMode, 1, 1, type == 2);
@@ -117,21 +120,24 @@ void fn_8002E9CC(int type, int source, int destination, int operation) {
 }
 
 // 0x8002EAD0
-void fn_8002EAD0(u8 enable) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetColorUpdate(u8 enable) {
     SET_FIELD(gx->blendMode, 1, 3, enable);
     SEND_PIXEL_REGISTER(gx->blendMode);
     gx->bpSent = 0;
 }
 
 // 0x8002EB10
-void fn_8002EB10(u8 enable) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetAlphaUpdate(u8 enable) {
     SET_FIELD(gx->blendMode, 1, 4, enable);
     SEND_PIXEL_REGISTER(gx->blendMode);
     gx->bpSent = 0;
 }
 
 // 0x8002EB50
-void fn_8002EB50(u8 enable, int compare, u8 update) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetZMode(u8 enable, int compare, u8 update) {
     SET_FIELD(gx->depthMode, 1, 0, enable);
     SET_FIELD(gx->depthMode, 3, 1, compare);
     SET_FIELD(gx->depthMode, 1, 4, update);
@@ -140,14 +146,16 @@ void fn_8002EB50(u8 enable, int compare, u8 update) {
 }
 
 // 0x8002EBC8
-void fn_8002EBC8(u8 enable) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetZCompLoc(u8 enable) {
     SET_FIELD(gx->pixelControl, 1, 6, enable);
     SEND_PIXEL_REGISTER(gx->pixelControl);
     gx->bpSent = 0;
 }
 
 // 0x8002EC08
-void fn_8002EC08(int format, int depthFormat) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetPixelFmt(int format, int depthFormat) {
     u32 previous;
     previous = gx->pixelControl;
     SET_FIELD(gx->pixelControl, 3, 0, lbl_802A1E38[format]);
@@ -166,14 +174,16 @@ void fn_8002EC08(int format, int depthFormat) {
 }
 
 // 0x8002ED18
-void fn_8002ED18(u8 enable) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetDither(u8 enable) {
     SET_FIELD(gx->blendMode, 1, 2, enable);
     SEND_PIXEL_REGISTER(gx->blendMode);
     gx->bpSent = 0;
 }
 
 // 0x8002ED58
-void fn_8002ED58(u8 enable, u8 alpha) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetDstAlpha(u8 enable, u8 alpha) {
     SET_FIELD(gx->destinationAlpha, 8, 0, alpha);
     SET_FIELD(gx->destinationAlpha, 1, 8, enable);
     SEND_PIXEL_REGISTER(gx->destinationAlpha);
@@ -181,7 +191,8 @@ void fn_8002ED58(u8 enable, u8 alpha) {
 }
 
 // 0x8002EDAC
-void fn_8002EDAC(u8 odd, u8 even) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetFieldMask(u8 odd, u8 even) {
     u32 value;
     value = 0;
     SET_FIELD(value, 1, 0, even);
@@ -192,7 +203,8 @@ void fn_8002EDAC(u8 odd, u8 even) {
 }
 
 // 0x8002EDE4
-void fn_8002EDE4(u8 fields, u8 halfAspect) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetFieldMode(u8 fields, u8 halfAspect) {
     u32 value;
     SET_FIELD(gx->lineSize, 1, 22, halfAspect);
     SEND_PIXEL_REGISTER(gx->lineSize);

@@ -8,17 +8,18 @@ extern "C" {
 
 extern volatile int lbl_8031FF80; // __OSCurrHeap
 
-void* fn_800312B8(int heap, u32 size); // OSAllocFromHeap
-char* fn_8003151C(void);               // OSGetArenaHi
-char* fn_80031524(void);               // OSGetArenaLo
-void fn_80031534(void* pNewLo);        // OSSetArenaLo
+void* OSAllocFromHeap(int heap, u32 size); // OSAllocFromHeap
+char* OSGetArenaHi(void);               // OSGetArenaHi
+char* OSGetArenaLo(void);               // OSGetArenaLo
+void OSSetArenaLo(void* pNewLo);        // OSSetArenaLo
 
 // 0x80004830: take memory from the OS arena, or from the current heap when the arena is too small
-void* fn_80004830(u32 size)
+// Name from the official library, identified by use; not in the PS2 symbols.
+void* sbrk(u32 size)
 {
     void* pMem;
-    char* pLo = fn_80031524();
-    char* pHi = fn_8003151C();
+    char* pLo = OSGetArenaLo();
+    char* pHi = OSGetArenaHi();
 
     pLo = (char*)(((u32)pLo + 31) & ~31);
     pHi = (char*)((u32)pHi & ~31);
@@ -26,11 +27,11 @@ void* fn_80004830(u32 size)
 
     if ((int)size > pHi - pLo)
     {
-        pMem = fn_800312B8(lbl_8031FF80, size);
+        pMem = OSAllocFromHeap(lbl_8031FF80, size);
     }
     else
     {
-        fn_80031534(pLo + size);
+        OSSetArenaLo(pLo + size);
         pMem = pLo;
     }
     return pMem;

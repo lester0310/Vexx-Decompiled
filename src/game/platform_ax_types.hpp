@@ -99,51 +99,51 @@ typedef void (*AuxiliaryCallback)(void* channels, void* context);
 
 extern "C" {
 // Voice allocation
-Voice* fn_80017594(u32 priority);
-void fn_800175AC();
-void fn_800176D4();
-void fn_80017788(Voice* voice);
-void fn_800177A8(Voice* voice);
-Voice* fn_800177B8();
-void fn_800177D4(Voice* voice);
+Voice* __AXGetStackHead(u32 priority);
+void __AXServiceCallbackStack();
+void __AXAllocQuit();
+void __AXPushFreeStack(Voice* voice);
+void __AXPushCallbackStack(Voice* voice);
+Voice* __AXPopCallbackStack();
+void __AXRemoveFromStack(Voice* voice);
 
 // Auxiliary buffers
-void fn_80017B40();
-void fn_80017B50(u32* address);
-void fn_80017B84(u32* address);
-void fn_80017BA4(u32* address);
-void fn_80017BC0(u32* address);
-void fn_80017BE0(u32* address);
-void fn_80017C00(u32* address);
-void fn_80017C20(u32* address);
-void fn_80017C54(u32* address);
-void fn_80017C70(u32* address);
-void fn_80017C8C(u32* address);
-void fn_80017CA8();
+void __AXAuxQuit();
+void __AXGetAuxAInput(u32* address);
+void __AXGetAuxAInputDpl2(u32* address);
+void __AXGetAuxAOutput(u32* address);
+void __AXGetAuxAOutputDpl2R(u32* address);
+void __AXGetAuxAOutputDpl2Ls(u32* address);
+void __AXGetAuxAOutputDpl2Rs(u32* address);
+void __AXGetAuxBInput(u32* address);
+void __AXGetAuxBOutput(u32* address);
+void __AXGetAuxBForDPL2(u32* address);
+void __AXGetAuxBOutputDPL2(u32* address);
+void __AXProcessAux();
 
 // Command list
 extern u32 lbl_803202E8;                // output mode
-u32 fn_80017EF0();
-u32 fn_80017EF8();
-void fn_80017F34(void* surround, void* stereo);
-void fn_80018608();
+u32 __AXGetCommandListCycles();
+u32 __AXGetCommandListAddress();
+void __AXNextFrame(void* surround, void* stereo);
+void __AXClQuit();
 
 // Output
-void fn_80018C84();
+void __AXOutQuit();
 
 // Studio
-u32 fn_80018CE0();
-void fn_80018CEC();
-void fn_80019110();
-void fn_80019114(VoiceBlock* block);
+u32 __AXGetStudio();
+void __AXPrintStudio();
+void __AXSPBQuit();
+void __AXDepopVoice(VoiceBlock* block);
 
 // Voices
-u32 fn_800191A8();
-void fn_800198AC(u32 cycles);
-u32 fn_80019B14();
-void fn_80019B20(Voice* voice);
-void fn_80019D58();
+u32 __AXGetNumVoices();
+void __AXSyncPBs(u32 cycles);
+u32 __AXGetPBs();
+void __AXSetPBDefault(Voice* voice);
+void __AXVPBQuit();
 
 // Profile
-MixerProfile* fn_8001A218();
+MixerProfile* __AXGetCurrentProfile();
 }

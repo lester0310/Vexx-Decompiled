@@ -6,22 +6,23 @@
 #pragma peephole off
 extern "C" {
 // Register accessors in the platform support unit.
-unsigned fn_8001A260();
-void fn_8001A268(unsigned);
-unsigned fn_8001A270();
-void fn_8001A278(unsigned);
-unsigned fn_8001A280();
-void fn_8001A288(unsigned);
-void fn_8001A298();
+unsigned PPCMfmsr();
+void PPCMtmsr(unsigned);
+unsigned PPCMfhid0();
+void PPCMthid0(unsigned);
+unsigned PPCMfl2cr();
+void PPCMtl2cr(unsigned);
+void PPCSync();
 unsigned PPCMfhid2();
 void PPCMthid2(unsigned);
-void fn_80031914();
+void ICFlashInvalidate();
 extern volatile unsigned discInterface[16] : 0xCC006000;
 
-// 0x80030B14 (56 bytes): fn_80030B14
-void fn_80030B14() {
+// 0x80030B14 (56 bytes): __OSPSInit
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __OSPSInit() {
     PPCMthid2(PPCMfhid2() | 0xa0000000u);
-    fn_80031914();
+    ICFlashInvalidate();
     __sync();
     // ASM EXCEPTION (docs/asm-exceptions.md): clears GQR0
     asm {
@@ -32,8 +33,9 @@ void fn_80030B14() {
 }
 
 extern "C" {
-// 0x80030B4C (20 bytes): fn_80030B4C
-unsigned fn_80030B4C() {
+// 0x80030B4C (20 bytes): __OSGetDIConfig
+// Name from the official library, identified by use; not in the PS2 symbols.
+unsigned __OSGetDIConfig() {
     return discInterface[9] & 0xff;
 }
 }
@@ -61,9 +63,9 @@ struct SystemAlarm {
     long long period;
     long long start;
 };
-int fn_80032A14();
-int fn_80032A3C(int);
-long long fn_8003552C();
+int OSDisableInterrupts();
+int OSRestoreInterrupts(int);
+long long __OSGetSystemTime();
 
 struct AlarmQueue {
     SystemAlarm* head;
@@ -71,44 +73,47 @@ struct AlarmQueue {
 };
 extern AlarmQueue lbl_803204F0;
 typedef void (*ExternalExceptionHandler)(unsigned char, SchedulerContext*);
-ExternalExceptionHandler fn_800309F0(unsigned char, ExternalExceptionHandler);
-ExternalExceptionHandler fn_80030A0C(unsigned char);
-void fn_800311BC(unsigned char, SchedulerContext*);
+ExternalExceptionHandler __OSSetExceptionHandler(unsigned char, ExternalExceptionHandler);
+ExternalExceptionHandler __OSGetExceptionHandler(unsigned char);
+void DecrementerExceptionHandler(unsigned char, SchedulerContext*);
 
-// 0x80030B60 (76 bytes): fn_80030B60
-void fn_80030B60() {
-    if (fn_80030A0C(8) != fn_800311BC) {
+// 0x80030B60 (76 bytes): OSInitAlarm
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSInitAlarm() {
+    if (__OSGetExceptionHandler(8) != DecrementerExceptionHandler) {
         lbl_803204F0.tail = 0;
         lbl_803204F0.head = 0;
-        fn_800309F0(8, fn_800311BC);
+        __OSSetExceptionHandler(8, DecrementerExceptionHandler);
     }
 }
 }
 
 extern "C" {
-// 0x80030BAC (12 bytes): fn_80030BAC
-void fn_80030BAC(SystemAlarm* alarm) {
+// 0x80030BAC (12 bytes): OSCreateAlarm
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSCreateAlarm(SystemAlarm* alarm) {
     alarm->handler = 0;
 }
 }
 
 extern "C" {
-// 0x80030BB8 (592 bytes): fn_80030BB8
-void fn_8001A290(unsigned);
+// 0x80030BB8 (592 bytes): InsertAlarm
+void PPCMtdec(unsigned);
 
 inline void programAlarm(SystemAlarm* alarm) {
-    long long remaining = alarm->fire - fn_8003552C();
+    long long remaining = alarm->fire - __OSGetSystemTime();
     if (remaining < 0)
-        fn_8001A290(0);
+        PPCMtdec(0);
     else if (remaining < 0x80000000LL)
-        fn_8001A290((unsigned)remaining);
+        PPCMtdec((unsigned)remaining);
     else
-        fn_8001A290(0x7fffffff);
+        PPCMtdec(0x7fffffff);
 }
 
-void fn_80030BB8(SystemAlarm* alarm, long long fire, AlarmHandler handler) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void InsertAlarm(SystemAlarm* alarm, long long fire, AlarmHandler handler) {
     if (alarm->period > 0) {
-        long long now = fn_8003552C();
+        long long now = __OSGetSystemTime();
         fire = alarm->start;
         if (alarm->start < now)
             fire += alarm->period * ((now - alarm->start) / alarm->period + 1);
@@ -144,21 +149,23 @@ void fn_80030BB8(SystemAlarm* alarm, long long fire, AlarmHandler handler) {
 }
 
 extern "C" {
-// 0x80030E08 (104 bytes): fn_80030E08
-void fn_80030E08(SystemAlarm* alarm, long long delay, AlarmHandler handler) {
-    int enabled = fn_80032A14();
+// 0x80030E08 (104 bytes): OSSetAlarm
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSSetAlarm(SystemAlarm* alarm, long long delay, AlarmHandler handler) {
+    int enabled = OSDisableInterrupts();
     alarm->period = 0;
-    fn_80030BB8(alarm, fn_8003552C() + delay, handler);
-    fn_80032A3C(enabled);
+    InsertAlarm(alarm, __OSGetSystemTime() + delay, handler);
+    OSRestoreInterrupts(enabled);
 }
 }
 
 extern "C" {
-// 0x80030E70 (284 bytes): fn_80030E70
-void fn_80030E70(SystemAlarm* alarm) {
-    int enabled = fn_80032A14();
+// 0x80030E70 (284 bytes): OSCancelAlarm
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSCancelAlarm(SystemAlarm* alarm) {
+    int enabled = OSDisableInterrupts();
     if (alarm->handler == 0) {
-        fn_80032A3C(enabled);
+        OSRestoreInterrupts(enabled);
         return;
     }
     SystemAlarm* next = alarm->next;
@@ -174,28 +181,29 @@ void fn_80030E70(SystemAlarm* alarm) {
             programAlarm(next);
     }
     alarm->handler = 0;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 }
 
 extern "C" {
-void fn_8003217C(SchedulerContext*);
-void fn_8003225C(SchedulerContext*);
-void fn_80032094(SchedulerContext*);
-int fn_80034854();
-int fn_80034894();
-void fn_80034D38();
+void OSLoadContext(SchedulerContext*);
+void OSClearContext(SchedulerContext*);
+void OSSetCurrentContext(SchedulerContext*);
+int OSDisableScheduler();
+int OSEnableScheduler();
+void __OSReschedule();
 
-// 0x80030F8C (560 bytes): fn_80030F8C
-void fn_80030F8C(unsigned char, SchedulerContext* interrupted) {
-    long long now = fn_8003552C();
+// 0x80030F8C (560 bytes): DecrementerExceptionCallback
+// Name from the official library, identified by use; not in the PS2 symbols.
+void DecrementerExceptionCallback(unsigned char, SchedulerContext* interrupted) {
+    long long now = __OSGetSystemTime();
     SystemAlarm* alarm = lbl_803204F0.head;
-    // fn_8003217C does not return: it resumes the interrupted program.
+    // OSLoadContext does not return: it resumes the interrupted program.
     if (!alarm)
-        fn_8003217C(interrupted);
+        OSLoadContext(interrupted);
     if (now < alarm->fire) {
         programAlarm(alarm);
-        fn_8003217C(interrupted);
+        OSLoadContext(interrupted);
     }
     SystemAlarm* next = alarm->next;
     lbl_803204F0.head = next;
@@ -206,27 +214,28 @@ void fn_80030F8C(unsigned char, SchedulerContext* interrupted) {
     AlarmHandler handler = alarm->handler;
     alarm->handler = 0;
     if (alarm->period > 0)
-        fn_80030BB8(alarm, 0, handler);
+        InsertAlarm(alarm, 0, handler);
     if (lbl_803204F0.head)
         programAlarm(lbl_803204F0.head);
 
-    fn_80034854();
+    OSDisableScheduler();
     SchedulerContext temporary;
-    fn_8003225C(&temporary);
-    fn_80032094(&temporary);
+    OSClearContext(&temporary);
+    OSSetCurrentContext(&temporary);
     handler(alarm, interrupted);
-    fn_8003225C(&temporary);
-    fn_80032094(interrupted);
-    fn_80034894();
-    fn_80034D38();
-    fn_8003217C(interrupted);
+    OSClearContext(&temporary);
+    OSSetCurrentContext(interrupted);
+    OSEnableScheduler();
+    __OSReschedule();
+    OSLoadContext(interrupted);
 }
 }
 
 extern "C" {
-// 0x800311BC (80 bytes): fn_800311BC
+// 0x800311BC (80 bytes): DecrementerExceptionHandler
 // ASM EXCEPTION (docs/asm-exceptions.md): exception entry, saves all registers and GQRs
-asm void fn_800311BC(unsigned char exception, SchedulerContext* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void DecrementerExceptionHandler(unsigned char exception, SchedulerContext* context) {
     nofralloc
     stw r0, 0x0(r4)
     stw r1, 0x4(r4)
@@ -247,6 +256,6 @@ asm void fn_800311BC(unsigned char exception, SchedulerContext* context) {
     mfspr r0, GQR7
     stw r0, 0x1c0(r4)
     stwu r1, -0x8(r1)
-    b fn_80030F8C
+    b DecrementerExceptionCallback
 }
 }

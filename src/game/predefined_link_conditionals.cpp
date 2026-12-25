@@ -380,7 +380,7 @@ ViewStatus* Player__6CLevelCFi(const CLevel*, int);
 int PlayerCount__6CLevelCFv(const CLevel*);
 ViewStatus* Camera__6CLevelCFi(const CLevel*, int);
 int CameraCount__6CLevelCFv(const CLevel*);
-int fn_800442D8(CGame*);
+int IsLevelPushScheduled__5CGameFv(CGame*);
 
 static inline const char* LevelName(const char* name) {
     if (x_stricmp__FPCcT0(name, lbl_8025D464) == 0) {
@@ -419,9 +419,9 @@ int fn_800605A0(const LevelConditional* self, CActor* target) {
             result = player && camera;
         }
         if (result && (self->tests & 8))
-            result = fn_800442D8(_g_Game);
+            result = IsLevelPushScheduled__5CGameFv(_g_Game);
         if (result && (self->tests & 0x10))
-            result = fn_800442D8(_g_Game) == 0;
+            result = IsLevelPushScheduled__5CGameFv(_g_Game) == 0;
     }
     return result;
 }

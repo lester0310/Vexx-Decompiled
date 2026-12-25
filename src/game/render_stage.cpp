@@ -56,14 +56,14 @@ void fn_801FC1FC(AnimatedTexture* self, int stage, float time, const TextureTime
                 first = frame;
                 second = next;
             }
-            if (first > self->bitmapCount || first < 0) fn_8000D220(Bitmap__12CBaseTextureFi(self, 0), stage);
-            else fn_8000D220(Bitmap__12CBaseTextureFi(self, first), stage);
-            if (second > self->bitmapCount || second < 0) fn_8000D220(Bitmap__12CBaseTextureFi(self, 0), stage);
-            else fn_8000D220(Bitmap__12CBaseTextureFi(self, second), stage + 1);
+            if (first > self->bitmapCount || first < 0) VRAM_ActivateTextureOnly__FP8x_bitmapi(Bitmap__12CBaseTextureFi(self, 0), stage);
+            else VRAM_ActivateTextureOnly__FP8x_bitmapi(Bitmap__12CBaseTextureFi(self, first), stage);
+            if (second > self->bitmapCount || second < 0) VRAM_ActivateTextureOnly__FP8x_bitmapi(Bitmap__12CBaseTextureFi(self, 0), stage);
+            else VRAM_ActivateTextureOnly__FP8x_bitmapi(Bitmap__12CBaseTextureFi(self, second), stage + 1);
             lbl_802A7E68 = fraction;
         } else {
-            if (frame > self->bitmapCount || frame < 0) fn_8000D220(Bitmap__12CBaseTextureFi(self, 0), stage);
-            else fn_8000D220(Bitmap__12CBaseTextureFi(self, frame), stage);
+            if (frame > self->bitmapCount || frame < 0) VRAM_ActivateTextureOnly__FP8x_bitmapi(Bitmap__12CBaseTextureFi(self, 0), stage);
+            else VRAM_ActivateTextureOnly__FP8x_bitmapi(Bitmap__12CBaseTextureFi(self, frame), stage);
         }
     }
 }
@@ -89,199 +89,199 @@ void fn_801FC4FC(int stage, int mode, int isDetailed, int, int isAdded, int isMo
     switch (mode) {
         case 20:
             fn_80014860(stage, 13);
-            fn_8002DE88(stage, 15, 15, 12, 0);
-            fn_8002DF08(stage, 7, 6, 0, 7);
-            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
-            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(stage, 15, 15, 12, 0);
+            GXSetTevAlphaIn(stage, 7, 6, 0, 7);
+            GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             break;
         case 21:
             fn_80014860(stage, 14);
-            fn_8002DE88(stage, 15, 15, 12, 0);
-            fn_8002DF08(stage, 7, 6, 0, 7);
-            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
-            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(stage, 15, 15, 12, 0);
+            GXSetTevAlphaIn(stage, 7, 6, 0, 7);
+            GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             break;
         case 9:
             alpha = 5;
             if (opacity < 1.0f) alpha = 6;
             if (isDetailed) {
-                fn_8002DE88(stage, 15, 8, 4, isAdded ? 0 : 15);
+                GXSetTevColorIn(stage, 15, 8, 4, isAdded ? 0 : 15);
                 if (isModulated) {
-                    fn_8002DF08(stage, 7, 6, 6, isAdded ? 0 : 7);
+                    GXSetTevAlphaIn(stage, 7, 6, 6, isAdded ? 0 : 7);
                 } else {
-                    fn_8002DF08(stage, 7, 4, isAlphaFixed ? 6 : (isAlphaKept ? 6 : alpha), isAdded ? 0 : 7);
+                    GXSetTevAlphaIn(stage, 7, 4, isAlphaFixed ? 6 : (isAlphaKept ? 6 : alpha), isAdded ? 0 : 7);
                 }
             } else {
-                fn_8002DE88(stage, 15, 8, 10, isAdded ? 0 : 15);
-                fn_8002DF08(stage, 7, isModulated ? 6 : 4, isAlphaFixed ? 6 : (isAlphaKept ? 6 : alpha), isAdded ? 0 : 7);
+                GXSetTevColorIn(stage, 15, 8, 10, isAdded ? 0 : 15);
+                GXSetTevAlphaIn(stage, 7, isModulated ? 6 : 4, isAlphaFixed ? 6 : (isAlphaKept ? 6 : alpha), isAdded ? 0 : 7);
             }
             if (isDetailed) {
-                fn_8002DF8C(stage, 0, 0, 1, 1, 0);
+                GXSetTevColorOp(stage, 0, 0, 1, 1, 0);
             } else {
-                fn_8002DF8C(stage, 0, 0, 0, 1, 0);
+                GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
             }
-            fn_8002E04C(stage, 0, 0, 0, 1, isAlphaFixed ? 1 : 0);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, isAlphaFixed ? 1 : 0);
             break;
         case 10:
             if (isDetailed) {
-                fn_8002DE88(stage, 15, 8, 12, 15);
-                fn_8002DF08(stage, 7, isModulated ? 6 : 4, isAlphaKept ? 6 : 5, 7);
+                GXSetTevColorIn(stage, 15, 8, 12, 15);
+                GXSetTevAlphaIn(stage, 7, isModulated ? 6 : 4, isAlphaKept ? 6 : 5, 7);
             } else {
-                fn_8002DE88(stage, 15, 8, 12, 15);
-                fn_8002DF08(stage, 7, isModulated ? 6 : 4, isAlphaKept ? 6 : 5, 7);
+                GXSetTevColorIn(stage, 15, 8, 12, 15);
+                GXSetTevAlphaIn(stage, 7, isModulated ? 6 : 4, isAlphaKept ? 6 : 5, 7);
             }
-            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
-            fn_8002E04C(stage, 0, 0, 0, 1, isAlphaFixed ? 1 : 0);
+            GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, isAlphaFixed ? 1 : 0);
             break;
         case 11:
-            fn_8002DE88(stage, 8, 0, isChained ? previous : 11, 15);
-            fn_8002DF08(stage, 7, isAlphaKept ? 6 : 5, isAlphaKept ? 6 : 0, 7);
-            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
-            fn_8002E04C(stage, 0, 0, 0, 1, isAlphaFixed ? 1 : 0);
+            GXSetTevColorIn(stage, 8, 0, isChained ? previous : 11, 15);
+            GXSetTevAlphaIn(stage, 7, isAlphaKept ? 6 : 5, isAlphaKept ? 6 : 0, 7);
+            GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, isAlphaFixed ? 1 : 0);
             break;
         case 12:
-            fn_8002DE88(stage, 15, 14, 8, 15);
-            fn_8002DF08(stage, 7, 6, 4, 7);
-            fn_8002DF8C(stage, 0, 0, 0, 1, 1);
-            fn_8002E04C(stage, 0, 0, 0, 1, 1);
+            GXSetTevColorIn(stage, 15, 14, 8, 15);
+            GXSetTevAlphaIn(stage, 7, 6, 4, 7);
+            GXSetTevColorOp(stage, 0, 0, 0, 1, 1);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, 1);
             break;
         case 13:
-            fn_8002DE88(stage, 15, previous, 8, 0);
-            fn_8002DF08(stage, 7, 7, 7, alpha);
-            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
-            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(stage, 15, previous, 8, 0);
+            GXSetTevAlphaIn(stage, 7, 7, 7, alpha);
+            GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             break;
         case 14:
-            fn_8002DE88(stage, 15, isChained ? previous : 14, 8, 0);
-            fn_8002DF08(stage, 7, 7, 7, isChained ? 5 : alpha);
-            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
-            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(stage, 15, isChained ? previous : 14, 8, 0);
+            GXSetTevAlphaIn(stage, 7, 7, 7, isChained ? 5 : alpha);
+            GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             break;
         case 15:
             {
                 int source = isChained ? 5 : 0;
-                fn_8002DE88(stage, 15, 8, 0, 15);
-                fn_8002DF08(stage, 7, 4, source, 7);
-                fn_8002DF8C(stage, 0, 0, 0, 1, 0);
-                fn_8002E04C(stage, 0, 0, 0, 1, 0);
+                GXSetTevColorIn(stage, 15, 8, 0, 15);
+                GXSetTevAlphaIn(stage, 7, 4, source, 7);
+                GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+                GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             }
             break;
         case 1:
             if (stage == 0) {
-                fn_8002DE88(stage, 15, 13, 8, 15);
-                fn_8002DF08(stage, 7, 4, 5, 7);
+                GXSetTevColorIn(stage, 15, 13, 8, 15);
+                GXSetTevAlphaIn(stage, 7, 4, 5, 7);
             } else {
-                fn_8002DE88(stage, 15, isChained ? previous : 14, 8, 0);
-                fn_8002DF08(stage, 7, 6, isChained ? 6 : 4, alpha);
+                GXSetTevColorIn(stage, 15, isChained ? previous : 14, 8, 0);
+                GXSetTevAlphaIn(stage, 7, 6, isChained ? 6 : 4, alpha);
             }
-            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
-            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             break;
         case 16:
-            fn_8002DE88(stage, 15, 0, 4, 15);
-            fn_8002DF08(stage, 7, 7, 7, 0);
-            fn_8002DF8C(stage, 0, 0, 1, 1, 0);
-            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(stage, 15, 0, 4, 15);
+            GXSetTevAlphaIn(stage, 7, 7, 7, 0);
+            GXSetTevColorOp(stage, 0, 0, 1, 1, 0);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             break;
         case 17:
-            fn_8002DE88(stage, 15, 0, 10, 15);
-            fn_8002DF08(stage, 7, 7, 7, 6);
-            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
-            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(stage, 15, 0, 10, 15);
+            GXSetTevAlphaIn(stage, 7, 7, 7, 6);
+            GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             break;
         case 6:
-            fn_8002DE88(stage, 15, 12, 13, 10);
-            fn_8002DF08(stage, 7, 6, 6, 7);
-            fn_8002DF8C(stage, 1, 0, 1, 0, 2);
-            fn_8002E04C(stage, 0, 0, 0, 1, 2);
+            GXSetTevColorIn(stage, 15, 12, 13, 10);
+            GXSetTevAlphaIn(stage, 7, 6, 6, 7);
+            GXSetTevColorOp(stage, 1, 0, 1, 0, 2);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, 2);
             break;
         case 7:
             if (lbl_802A7E64) {
-                fn_8002DE88(1, 8, 12, 14, 4);
-                fn_8002DF08(1, 7, 6, 6, 7);
-                fn_8002DF8C(1, 0, 0, 0, 1, 2);
-                fn_8002E04C(1, 0, 0, 0, 1, 0);
+                GXSetTevColorIn(1, 8, 12, 14, 4);
+                GXSetTevAlphaIn(1, 7, 6, 6, 7);
+                GXSetTevColorOp(1, 0, 0, 0, 1, 2);
+                GXSetTevAlphaOp(1, 0, 0, 0, 1, 0);
             } else {
-                fn_8002DE88(stage, 15, 8, 10, 15);
-                fn_8002DF08(stage, 7, 6, 6, 7);
-                fn_8002DF8C(stage, 0, 0, 0, 1, 2);
-                fn_8002E04C(stage, 0, 0, 0, 1, 0);
+                GXSetTevColorIn(stage, 15, 8, 10, 15);
+                GXSetTevAlphaIn(stage, 7, 6, 6, 7);
+                GXSetTevColorOp(stage, 0, 0, 0, 1, 2);
+                GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             }
             break;
         case 8:
             if (lbl_802A7E64) {
-                fn_8002DE88(stage, 8, 15, 7, 4);
-                fn_8002DF08(stage, 7, 6, 6, 7);
-                fn_8002DF8C(stage, 0, 0, 0, 1, 2);
-                fn_8002E04C(stage, 0, 0, 0, 1, 0);
+                GXSetTevColorIn(stage, 8, 15, 7, 4);
+                GXSetTevAlphaIn(stage, 7, 6, 6, 7);
+                GXSetTevColorOp(stage, 0, 0, 0, 1, 2);
+                GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             } else {
-                fn_8002DE88(stage, 15, 8, 10, 15);
-                fn_8002DF08(stage, 7, 6, 6, 7);
-                fn_8002DF8C(stage, 0, 0, 0, 1, 2);
-                fn_8002E04C(stage, 0, 0, 0, 1, 0);
+                GXSetTevColorIn(stage, 15, 8, 10, 15);
+                GXSetTevAlphaIn(stage, 7, 6, 6, 7);
+                GXSetTevColorOp(stage, 0, 0, 0, 1, 2);
+                GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             }
             break;
         case 0:
-            fn_8002DE88(stage, 15, 0, 8, 15);
-            fn_8002DF08(stage, 7, 4, alpha, 7);
-            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
-            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(stage, 15, 0, 8, 15);
+            GXSetTevAlphaIn(stage, 7, 4, alpha, 7);
+            GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             break;
         case 2:
-            fn_8002DE88(stage, color, 8, 9, 15);
-            fn_8002DF08(stage, 7, 7, 7, alpha);
-            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
-            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(stage, color, 8, 9, 15);
+            GXSetTevAlphaIn(stage, 7, 7, 7, alpha);
+            GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             break;
         case 3:
-            fn_8002DE88(stage, color, 12, 8, 15);
-            fn_8002DF08(stage, 7, 4, alpha, 7);
-            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
-            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(stage, color, 12, 8, 15);
+            GXSetTevAlphaIn(stage, 7, 4, alpha, 7);
+            GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             break;
         case 4:
-            fn_8002DE88(stage, 15, 15, 15, 8);
-            fn_8002DF08(stage, 7, 7, 7, 4);
-            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
-            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(stage, 15, 15, 15, 8);
+            GXSetTevAlphaIn(stage, 7, 7, 7, 4);
+            GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             break;
         case 5:
-            fn_8002DE88(stage, 15, 15, 15, color);
-            fn_8002DF08(stage, 7, 7, 7, alpha);
-            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
-            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(stage, 15, 15, 15, color);
+            GXSetTevAlphaIn(stage, 7, 7, 7, alpha);
+            GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             break;
         case 18:
             fn_800147E4(stage, 12);
-            fn_8002DE88(stage, 15, 14, 8, 15);
-            fn_8002DF08(stage, 7, 6, 4, 7);
-            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
-            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(stage, 15, 14, 8, 15);
+            GXSetTevAlphaIn(stage, 7, 6, 4, 7);
+            GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             break;
         case 19:
             fn_800147E4(stage, 12);
-            fn_8002DE88(stage, 8, 14, 15, 0);
-            fn_8002DF08(stage, 7, 4, 6, 0);
-            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
-            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(stage, 8, 14, 15, 0);
+            GXSetTevAlphaIn(stage, 7, 4, 6, 0);
+            GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             break;
         case 22:
-            fn_8002DE88(stage, 15, 15, 15, 15);
-            fn_8002DF08(stage, 7, 5, 4, 7);
-            fn_8002DF8C(stage, 0, 0, 0, 1, 3);
-            fn_8002E04C(stage, 0, 0, 0, 1, 3);
+            GXSetTevColorIn(stage, 15, 15, 15, 15);
+            GXSetTevAlphaIn(stage, 7, 5, 4, 7);
+            GXSetTevColorOp(stage, 0, 0, 0, 1, 3);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, 3);
             break;
         case 23:
-            fn_8002DE88(stage, 0, 15, 7, 15);
-            fn_8002DF08(stage, 7, 7, 7, 0);
-            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
-            fn_8002E04C(stage, 0, 0, 0, 1, 3);
+            GXSetTevColorIn(stage, 0, 15, 7, 15);
+            GXSetTevAlphaIn(stage, 7, 7, 7, 0);
+            GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, 3);
             break;
         case 24:
-            fn_8002DE88(stage, 15, 10, 8, 15);
-            fn_8002DF08(stage, 7, 4, 5, 7);
-            fn_8002DF8C(stage, 0, 0, 0, 1, 0);
-            fn_8002E04C(stage, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(stage, 15, 10, 8, 15);
+            GXSetTevAlphaIn(stage, 7, 4, 5, 7);
+            GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+            GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
             break;
     }
 }
@@ -296,10 +296,10 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
     int order[16] = {-1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1};
     int i;
     float identity[3][4];
-    fn_8002FE50(identity);
+    PSMTXIdentity(identity);
     if (lbl_802A7E70 == 1) {
-        fn_8002DB48(0);
-        fn_8002DB1C(0);
+        GXSetTevDirect(0);
+        GXSetNumIndStages(0);
         lbl_802A7E70 = 0;
     }
     for (i = 0; i < self->stageCount; i++) {
@@ -309,12 +309,12 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
     if (lbl_802A7E6C) {
         fn_80013FC4(12, lbl_802A7E68);
         if (!ENG_GetAlphaBlendEnable()) {
-            fn_8002A29C(lbl_802A7F14[0], 0, 4, 60, 0, 125);
-            fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[0], lbl_802A7EF4[0], 4);
+            GXSetTexCoordGen2(lbl_802A7F14[0], 0, 4, 60, 0, 125);
+            GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[0], lbl_802A7EF4[0], 4);
         }
         fn_801FC4FC(lbl_802A7EB4[numTev], 18, 0, 0, 0, 0, 0, 1.0f, 0, 1);
         numTev++;
-        if (!ENG_GetAlphaBlendEnable()) fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[0], lbl_802A7EF4[1], 4);
+        if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[0], lbl_802A7EF4[1], 4);
         fn_801FC4FC(lbl_802A7EB4[numTev], 19, 0, 0, 0, 0, 0, 1.0f, 0, 1);
         numTev++;
         lastMap = 1;
@@ -448,18 +448,18 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
             if (i == 1024) {
                 i = self->stageCount;
                 if (i > lastMap) lastMap = i;
-                fn_8000D26C(0, 0, i);
-                fn_8000D220(*reinterpret_cast<void**>(MATERIALS->shadowView + 456), i);
-                fn_8000D26C(1, 1, i);
+                VRAM_SetStageWrapMode__Fiii(0, 0, i);
+                VRAM_ActivateTextureOnly__FP8x_bitmapi(*reinterpret_cast<void**>(MATERIALS->shadowView + 456), i);
+                VRAM_SetStageWrapMode__Fiii(1, 1, i);
                 if (!ENG_GetAlphaBlendEnable()) {
-                    fn_8002A29C(lbl_802A7F14[i], 0, 0, lbl_802A7F34[9], 0, 125);
-                    fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 5);
+                    GXSetTexCoordGen2(lbl_802A7F14[i], 0, 0, lbl_802A7F34[9], 0, 125);
+                    GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 5);
                 }
                 fn_801FC4FC(lbl_802A7EB4[numTev], 22, 0, 0, 0, 0, 0, 1.0f, 0, 1);
                 numTev++;
                 position++;
             } else if (i == 1025) {
-                if (!ENG_GetAlphaBlendEnable()) fn_8002E50C(lbl_802A7EB4[numTev], 255, 255, 4);
+                if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(lbl_802A7EB4[numTev], 255, 255, 4);
                 fn_801FC4FC(lbl_802A7EB4[numTev], 23, 0, 0, 0, 0, 0, 1.0f, 0, 1);
                 numTev++;
                 position++;
@@ -469,16 +469,16 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                     if (i > lastMap) lastMap = i;
                     if (lbl_802A7E64) {
                         if (!ENG_GetAlphaBlendEnable()) {
-                            fn_8002A29C(lbl_802A7F14[i], 1, filter, 60, 0, 125);
-                            fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
+                            GXSetTexCoordGen2(lbl_802A7F14[i], 1, filter, 60, 0, 125);
+                            GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
                         }
                         fn_801FC4FC(lbl_802A7EB4[numTev], 6, hasDetail, 0, 0, 0, 0, 1.0f, 0, 1);
                         numTev++;
                         position++;
                     }
                     if (!ENG_GetAlphaBlendEnable()) {
-                        fn_8002A29C(lbl_802A7F14[i], 1, filter, 60, 0, 125);
-                        fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
+                        GXSetTexCoordGen2(lbl_802A7F14[i], 1, filter, 60, 0, 125);
+                        GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
                     }
                     fn_801FC4FC(lbl_802A7EB4[numTev], 7, hasDetail, 0, 0, 0, 0, 1.0f, 0, 1);
                     numTev++;
@@ -509,15 +509,15 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                             float scale[3][4];
                             float translation[3][4];
                             float matrix[3][4];
-                            fn_80030078(scale, self->stages[i].scale.x, self->stages[i].scale.y, 0.0f);
-                            fn_80030044(translation, self->stages[i].uv.value.x, self->stages[i].uv.value.y, 1.0f);
-                            fn_8002FEB0(scale, translation, matrix);
-                            if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(matrix, lbl_802A7F34[i], 1);
+                            PSMTXScale(scale, self->stages[i].scale.x, self->stages[i].scale.y, 0.0f);
+                            PSMTXTrans(translation, self->stages[i].uv.value.x, self->stages[i].uv.value.y, 1.0f);
+                            PSMTXConcat(scale, translation, matrix);
+                            if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(matrix, lbl_802A7F34[i], 1);
                         }
                         if (i > lastMap) lastMap = i;
                         if (!ENG_GetAlphaBlendEnable()) {
-                            fn_8002A29C(lbl_802A7F14[i], 1, filter, lbl_802A7F34[i], 0, 125);
-                            fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
+                            GXSetTexCoordGen2(lbl_802A7F14[i], 1, filter, lbl_802A7F34[i], 0, 125);
+                            GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
                         }
                         if (numTextures == 0) {
                             if (numColors > 1) {
@@ -540,15 +540,15 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                         float scale[3][4];
                         float translation[3][4];
                         float matrix[3][4];
-                        fn_80030078(scale, self->stages[i].scale.x, self->stages[i].scale.y, 0.0f);
-                        fn_80030044(translation, self->stages[i].uv.value.x, self->stages[i].uv.value.y, 1.0f);
-                        fn_8002FEB0(scale, translation, matrix);
-                        if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(matrix, lbl_802A7F34[i], 1);
+                        PSMTXScale(scale, self->stages[i].scale.x, self->stages[i].scale.y, 0.0f);
+                        PSMTXTrans(translation, self->stages[i].uv.value.x, self->stages[i].uv.value.y, 1.0f);
+                        PSMTXConcat(scale, translation, matrix);
+                        if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(matrix, lbl_802A7F34[i], 1);
                     }
                     if (i > lastMap) lastMap = i;
                     if (!ENG_GetAlphaBlendEnable()) {
-                        fn_8002A29C(lbl_802A7F14[i], 1, filter, lbl_802A7F34[i], 0, 125);
-                        fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
+                        GXSetTexCoordGen2(lbl_802A7F14[i], 1, filter, lbl_802A7F34[i], 0, 125);
+                        GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
                     }
                     fn_801FC4FC(lbl_802A7EB4[numTev], 1, hasDetail, 1, isMasked, 0, 0, stage->bias, wasPair, 1);
                     numTev++;
@@ -561,15 +561,15 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                         float scale[3][4];
                         float translation[3][4];
                         float matrix[3][4];
-                        fn_80030078(scale, self->stages[i].scale.x, self->stages[i].scale.y, 0.0f);
-                        fn_80030044(translation, self->stages[i].uv.value.x, self->stages[i].uv.value.y, 1.0f);
-                        fn_8002FEB0(scale, translation, matrix);
-                        if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(matrix, lbl_802A7F34[i], 1);
+                        PSMTXScale(scale, self->stages[i].scale.x, self->stages[i].scale.y, 0.0f);
+                        PSMTXTrans(translation, self->stages[i].uv.value.x, self->stages[i].uv.value.y, 1.0f);
+                        PSMTXConcat(scale, translation, matrix);
+                        if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(matrix, lbl_802A7F34[i], 1);
                     }
                     if (i > lastMap) lastMap = i;
                     if (!ENG_GetAlphaBlendEnable()) {
-                        fn_8002A29C(lbl_802A7F14[i], 1, filter, lbl_802A7F34[i], 0, 125);
-                        fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
+                        GXSetTexCoordGen2(lbl_802A7F14[i], 1, filter, lbl_802A7F34[i], 0, 125);
+                        GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
                     }
                     if (numTextures == 0) {
                         if (numColors > 1) {
@@ -589,15 +589,15 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                         float scale[3][4];
                         float translation[3][4];
                         float matrix[3][4];
-                        fn_80030078(scale, self->stages[i].scale.x, self->stages[i].scale.y, 0.0f);
-                        fn_80030044(translation, self->stages[i].uv.value.x, self->stages[i].uv.value.y, 1.0f);
-                        fn_8002FEB0(scale, translation, matrix);
-                        if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(matrix, lbl_802A7F34[i], 1);
+                        PSMTXScale(scale, self->stages[i].scale.x, self->stages[i].scale.y, 0.0f);
+                        PSMTXTrans(translation, self->stages[i].uv.value.x, self->stages[i].uv.value.y, 1.0f);
+                        PSMTXConcat(scale, translation, matrix);
+                        if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(matrix, lbl_802A7F34[i], 1);
                     }
                     if (i > lastMap) lastMap = i;
                     if (!ENG_GetAlphaBlendEnable()) {
-                        fn_8002A29C(lbl_802A7F14[i], 1, filter, lbl_802A7F34[i], 0, 125);
-                        fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
+                        GXSetTexCoordGen2(lbl_802A7F14[i], 1, filter, lbl_802A7F34[i], 0, 125);
+                        GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
                     }
                     fn_801FC4FC(lbl_802A7EB4[numTev], 24, hasDetail, 0, isMasked, 0, 0, 1.0f, 0, 1);
                     numTev++;
@@ -610,15 +610,15 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                         float scale[3][4];
                         float translation[3][4];
                         float matrix[3][4];
-                        fn_80030078(scale, self->stages[i].scale.x, self->stages[i].scale.y, 0.0f);
-                        fn_80030044(translation, self->stages[i].uv.value.x, self->stages[i].uv.value.y, 1.0f);
-                        fn_8002FEB0(scale, translation, matrix);
-                        if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(matrix, lbl_802A7F34[i], 1);
+                        PSMTXScale(scale, self->stages[i].scale.x, self->stages[i].scale.y, 0.0f);
+                        PSMTXTrans(translation, self->stages[i].uv.value.x, self->stages[i].uv.value.y, 1.0f);
+                        PSMTXConcat(scale, translation, matrix);
+                        if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(matrix, lbl_802A7F34[i], 1);
                     }
                     if (i > lastMap) lastMap = i;
                     if (!ENG_GetAlphaBlendEnable()) {
-                        fn_8002A29C(lbl_802A7F14[i], 1, filter, lbl_802A7F34[i], 0, 125);
-                        fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
+                        GXSetTexCoordGen2(lbl_802A7F14[i], 1, filter, lbl_802A7F34[i], 0, 125);
+                        GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
                     }
                     isPair = 1;
                     fn_801FC4FC(lbl_802A7EB4[numTev], 12, hasDetail, 1, 0, 0, 0, nextStage->bias, 0, 1);
@@ -634,19 +634,19 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
                         WorldMatrix camera;
                         float normal[3][4];
                         GetCurrentCameraMatrix(MATERIALS->level, camera.m);
-                        fn_8002FE7C(camera.m, normal);
-                        if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(normal, lbl_802A7F34[i], 0);
+                        PSMTXCopy(camera.m, normal);
+                        if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(normal, lbl_802A7F34[i], 0);
                         float translation[3][4];
                         float scale[3][4];
                         float matrix[3][4];
-                        fn_80030078(scale, 0.5f, -0.5f, 0.0f);
-                        fn_80030044(translation, 0.5f, 0.5f, 1.0f);
-                        fn_8002FEB0(translation, scale, matrix);
-                        if (!ENG_GetAlphaBlendEnable()) fn_8002F0F4(matrix, lbl_802A7F5C[i], 0);
+                        PSMTXScale(scale, 0.5f, -0.5f, 0.0f);
+                        PSMTXTrans(translation, 0.5f, 0.5f, 1.0f);
+                        PSMTXConcat(translation, scale, matrix);
+                        if (!ENG_GetAlphaBlendEnable()) GXLoadTexMtxImm(matrix, lbl_802A7F5C[i], 0);
                         if (i > lastMap) lastMap = i;
                         if (!ENG_GetAlphaBlendEnable()) {
-                            fn_8002A29C(lbl_802A7F14[i], 0, 1, lbl_802A7F34[i], 0, lbl_802A7F5C[i]);
-                            fn_8002E50C(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
+                            GXSetTexCoordGen2(lbl_802A7F14[i], 0, 1, lbl_802A7F34[i], 0, lbl_802A7F5C[i]);
+                            GXSetTevOrder(lbl_802A7EB4[numTev], lbl_802A7F14[i], lbl_802A7EF4[i], 4);
                         }
                         if (isMaskReady) {
                             fn_801FC4FC(lbl_802A7EB4[numTev], 13, hasDetail, 1, 0, 0, 0, stage->bias, 1, 1);
@@ -669,54 +669,54 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
         }
         if (numTextures > 1) {
             if (hasDetail) {
-                if (!ENG_GetAlphaBlendEnable()) fn_8002E50C(lbl_802A7EB4[numTev], 255, 255, 4);
+                if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(lbl_802A7EB4[numTev], 255, 255, 4);
                 fn_801FC4FC(lbl_802A7EB4[numTev], 16, hasDetail, 0, 0, 0, 0, 1.0f, 0, 1);
                 numTev++;
             } else {
-                if (!ENG_GetAlphaBlendEnable()) fn_8002E50C(lbl_802A7EB4[numTev], 255, 255, 4);
+                if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(lbl_802A7EB4[numTev], 255, 255, 4);
                 fn_801FC4FC(lbl_802A7EB4[numTev], 17, 0, 0, 0, 0, 0, 1.0f, 0, 1);
                 numTev++;
             }
         }
         if (opacity < 1.0f && MATERIALS->isFogged) {
-            if (!ENG_GetAlphaBlendEnable()) fn_8002E50C(lbl_802A7EB4[numTev], 255, 255, 4);
+            if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(lbl_802A7EB4[numTev], 255, 255, 4);
             fn_80013FC4(14, opacity);
             fn_801FC4FC(lbl_802A7EB4[numTev], 21, 0, 0, 0, 0, 0, 1.0f, 0, 1);
             numTev++;
         } else if (MATERIALS->isFogged) {
-            if (!ENG_GetAlphaBlendEnable()) fn_8002E50C(lbl_802A7EB4[numTev], 255, 255, 4);
+            if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(lbl_802A7EB4[numTev], 255, 255, 4);
             fn_801FC4FC(lbl_802A7EB4[numTev], 20, 0, 0, 0, 0, 0, 1.0f, 0, 1);
             numTev++;
         } else if (opacity < 1.0f) {
-            if (!ENG_GetAlphaBlendEnable()) fn_8002E50C(lbl_802A7EB4[numTev], 255, 255, 4);
+            if (!ENG_GetAlphaBlendEnable()) GXSetTevOrder(lbl_802A7EB4[numTev], 255, 255, 4);
             fn_80013FC4(14, opacity);
             fn_801FC4FC(lbl_802A7EB4[numTev], 21, 0, 0, 0, 0, 0, 1.0f, 0, 1);
             numTev++;
         }
     }
     if (!ENG_GetAlphaBlendEnable()) {
-        if (MATERIALS->hasShadow) fn_8002C3C4(2);
-        else fn_8002C3C4(1);
+        if (MATERIALS->hasShadow) GXSetNumChans(2);
+        else GXSetNumChans(1);
     }
     if (numTev == 0) {
         if (!ENG_GetAlphaBlendEnable()) {
-            fn_8002E6E8(self->stageCount);
-            fn_8002A56C(self->stageCount);
+            GXSetNumTevStages(self->stageCount);
+            GXSetNumTexGens(self->stageCount);
         }
     } else if (!ENG_GetAlphaBlendEnable()) {
-        fn_8002E6E8(numTev);
-        fn_8002A56C(lastMap + 1);
+        GXSetNumTevStages(numTev);
+        GXSetNumTexGens(lastMap + 1);
     }
     if (self->isShadowed) {
         fn_80013FC4(0, 0.8980392f);
         fn_80014860(lbl_802A7EB4[0], 0);
-        fn_8002DF08(lbl_802A7EB4[0], 7, 6, 5, 7);
-        fn_8002E04C(lbl_802A7EB4[0], 0, 0, 0, 1, 0);
-        fn_8002A56C(2);
-        fn_8002A29C(lbl_802A7F14[1], 1, 4, 60, 0, 125);
-        fn_8002D9E4(0, lbl_802A7F14[1], lbl_802A7EF4[1]);
-        fn_8002D810(0, 0, 0);
-        fn_8002DB90(lbl_802A7EB4[0], 0, 1, 0, 1);
+        GXSetTevAlphaIn(lbl_802A7EB4[0], 7, 6, 5, 7);
+        GXSetTevAlphaOp(lbl_802A7EB4[0], 0, 0, 0, 1, 0);
+        GXSetNumTexGens(2);
+        GXSetTexCoordGen2(lbl_802A7F14[1], 1, 4, 60, 0, 125);
+        GXSetIndTexOrder(0, lbl_802A7F14[1], lbl_802A7EF4[1]);
+        GXSetIndTexCoordScale(0, 0, 0);
+        GXSetTevIndWarp(lbl_802A7EB4[0], 0, 1, 0, 1);
         float matrix[2][3];
         float size = lbl_80288CE0;
         matrix[0][2] = 0.0f;
@@ -725,8 +725,8 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
         matrix[1][2] = 0.0f;
         matrix[1][0] = 0.0f;
         matrix[0][1] = 0.0f;
-        fn_8002DB1C(1);
-        fn_8002D6B0(1, matrix, 1);
+        GXSetNumIndStages(1);
+        GXSetIndTexMtx(1, matrix, 1);
         lbl_802A7E70 = 1;
     }
     fn_800142B8(0);
@@ -738,53 +738,53 @@ void fn_801FD0C8(RenderStage* self, int, int mode, float, float opacity) {
             {0, 0, 255, 255}, {0, 128, 128, 255}, {0, 192, 0, 255}, {255, 255, 0, 255}, {255, 128, 0, 255},
             {255, 0, 0, 255}, {255, 0, 255, 255}, {255, 255, 255, 255}, {GetFlash(isBright), 0, 0, 255}, {GetFlash(isBright), GetFlash(isBright), 0, 255},
         };
-        fn_8002E6E8(1);
-        fn_8002A56C(0);
-        fn_8002E1F4(0, reinterpret_cast<const Color&>(colors[numTev]));
-        fn_8002DE88(0, 15, 15, 15, 14);
-        fn_8002DF08(0, 7, 7, 7, 6);
-        fn_8002DF8C(0, 0, 0, 0, 1, 0);
-        fn_8002E04C(0, 0, 0, 0, 1, 0);
-        fn_8002E268(0, 12);
-        fn_8002E2D4(0, 0);
+        GXSetNumTevStages(1);
+        GXSetNumTexGens(0);
+        GXSetTevKColor(0, reinterpret_cast<const Color&>(colors[numTev]));
+        GXSetTevColorIn(0, 15, 15, 15, 14);
+        GXSetTevAlphaIn(0, 7, 7, 7, 6);
+        GXSetTevColorOp(0, 0, 0, 0, 1, 0);
+        GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
+        GXSetTevKColorSel(0, 12);
+        GXSetTevKAlphaSel(0, 0);
     } else if (debug[11]) {
         PlainColor color = {0, 0, 32, 32};
-        fn_8002E6E8(1);
-        fn_8002A56C(0);
-        fn_8002E1F4(0, reinterpret_cast<const Color&>(color));
-        fn_8002DE88(0, 15, 15, 15, 14);
-        fn_8002DF08(0, 7, 7, 7, 6);
-        fn_8002DF8C(0, 0, 0, 0, 1, 0);
-        fn_8002E04C(0, 0, 0, 0, 1, 0);
-        fn_8002E268(0, 12);
-        fn_8002E2D4(0, 28);
-        fn_8002E9CC(1, 4, 1, 0);
+        GXSetNumTevStages(1);
+        GXSetNumTexGens(0);
+        GXSetTevKColor(0, reinterpret_cast<const Color&>(color));
+        GXSetTevColorIn(0, 15, 15, 15, 14);
+        GXSetTevAlphaIn(0, 7, 7, 7, 6);
+        GXSetTevColorOp(0, 0, 0, 0, 1, 0);
+        GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
+        GXSetTevKColorSel(0, 12);
+        GXSetTevKAlphaSel(0, 28);
+        GXSetBlendMode(1, 4, 1, 0);
     } else if (debug[9]) {
         if (hasDetail) {
-            fn_8002E6E8(2);
-            fn_8002A56C(1);
+            GXSetNumTevStages(2);
+            GXSetNumTexGens(1);
             for (int i = 0; i < numTev; i++) {
                 if (self->stages[i].operation == 3) {
-                    fn_8002A29C(0, 1, 5, 60, 0, 125);
-                    fn_8002E50C(0, 0, lbl_802A7EF4[i], 4);
-                    fn_8002E50C(1, 0, lbl_802A7EF4[i], 4);
+                    GXSetTexCoordGen2(0, 1, 5, 60, 0, 125);
+                    GXSetTevOrder(0, 0, lbl_802A7EF4[i], 4);
+                    GXSetTevOrder(1, 0, lbl_802A7EF4[i], 4);
                 }
             }
-            fn_8002DE88(0, 15, 12, 13, 10);
-            fn_8002DF08(0, 7, 6, 6, 7);
-            fn_8002DF8C(0, 1, 0, 1, 0, 0);
-            fn_8002E04C(0, 0, 0, 0, 1, 0);
-            fn_8002DE88(1, 15, 12, 8, 0);
-            fn_8002DF08(1, 7, 6, 6, 7);
-            fn_8002DF8C(1, 0, 0, 0, 1, 0);
-            fn_8002E04C(1, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(0, 15, 12, 13, 10);
+            GXSetTevAlphaIn(0, 7, 6, 6, 7);
+            GXSetTevColorOp(0, 1, 0, 1, 0, 0);
+            GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
+            GXSetTevColorIn(1, 15, 12, 8, 0);
+            GXSetTevAlphaIn(1, 7, 6, 6, 7);
+            GXSetTevColorOp(1, 0, 0, 0, 1, 0);
+            GXSetTevAlphaOp(1, 0, 0, 0, 1, 0);
         } else {
-            fn_8002E6E8(1);
-            fn_8002A56C(0);
-            fn_8002DE88(0, 15, 12, 10, 15);
-            fn_8002DF08(0, 7, 6, 6, 7);
-            fn_8002DF8C(0, 0, 0, 0, 1, 0);
-            fn_8002E04C(0, 0, 0, 0, 1, 0);
+            GXSetNumTevStages(1);
+            GXSetNumTexGens(0);
+            GXSetTevColorIn(0, 15, 12, 10, 15);
+            GXSetTevAlphaIn(0, 7, 6, 6, 7);
+            GXSetTevColorOp(0, 0, 0, 0, 1, 0);
+            GXSetTevAlphaOp(0, 0, 0, 0, 1, 0);
         }
     }
 }

@@ -76,53 +76,53 @@ extern u32 busClock : 0x800000F8;
 extern volatile u32 driveInterface[10] : 0xCC006000;
 
 // Drive
-void fn_80023AE4();
-s32 fn_80023B28();
-int fn_80023BE4(DvdCommand* command, DvdCommandCallback callback);
-int fn_80023870(DvdCommand* command, void* address, s32 length, s32 offset, DvdCommandCallback callback);
-int fn_80023940(DvdCommand* command, DvdDiskId* id, DvdCommandCallback callback);
-DvdDiskId* fn_80023F24();
+void DVDReset();
+s32 DVDGetDriveStatus();
+int DVDCancelAsync(DvdCommand* command, DvdCommandCallback callback);
+int DVDReadAbsAsyncForBS(DvdCommand* command, void* address, s32 length, s32 offset, DvdCommandCallback callback);
+int DVDReadDiskID(DvdCommand* command, DvdDiskId* id, DvdCommandCallback callback);
+DvdDiskId* DVDGetCurrentDiskID();
 
 // Waiting queue
-void fn_8002412C();
-int fn_80024164(s32 priority, DvdCommand* command);
-DvdCommand* fn_800241CC();
-int fn_8002426C();
-int fn_800242C4(DvdCommand* command);
+void __DVDClearWaitingQueue();
+int __DVDPushWaitingQueue(s32 priority, DvdCommand* command);
+DvdCommand* __DVDPopWaitingQueue();
+int __DVDCheckWaitingQueue();
+int __DVDDequeueWaitingQueue(DvdCommand* command);
 
 // Errors, file table loader and low level
-void fn_80024440(u32 error);
-void fn_80024594();
-void fn_800246FC();
-void fn_8002473C(s16 interrupt, Context* context);
-int fn_80024CB4(void* address, u32 length, u32 offset, DvdCallback callback);
-int fn_80024F4C(u32 offset, DvdCallback callback);
-int fn_80024FE0(DvdCallback callback);
-int fn_8002500C(DvdDiskId* id, DvdCallback callback);
-int fn_800250B0(DvdCallback callback);
-int fn_8002513C(DvdCallback callback);
-int fn_800251C8(void* information, DvdCallback callback);
-int fn_80025264(u32 subcommand, u32 length, u32 offset, DvdCallback callback);
-int fn_800252FC(u32 subcommand, DvdCallback callback);
-int fn_80025388(int enable, u32 size, DvdCallback callback);
-void fn_80025424();
-int fn_800254E0();
-DvdCallback fn_800254F4();
-void fn_8002550C(u32 type, u32 location);
+void __DVDStoreErrorCode(u32 error);
+void __fstLoad();
+void __DVDInitWA();
+void __DVDInterruptHandler(s16 interrupt, Context* context);
+int DVDLowRead(void* address, u32 length, u32 offset, DvdCallback callback);
+int DVDLowSeek(u32 offset, DvdCallback callback);
+int DVDLowWaitCoverClose(DvdCallback callback);
+int DVDLowReadDiskID(DvdDiskId* id, DvdCallback callback);
+int DVDLowStopMotor(DvdCallback callback);
+int DVDLowRequestError(DvdCallback callback);
+int DVDLowInquiry(void* information, DvdCallback callback);
+int DVDLowAudioStream(u32 subcommand, u32 length, u32 offset, DvdCallback callback);
+int DVDLowRequestAudioStatus(u32 subcommand, DvdCallback callback);
+int DVDLowAudioBufferConfig(int enable, u32 size, DvdCallback callback);
+void DVDLowReset();
+int DVDLowBreak();
+DvdCallback DVDLowClearCallback();
+void __DVDLowSetWAType(u32 type, u32 location);
 
 // Other files
-void fn_800215C8();
-void fn_80030B60();
-void fn_80030BAC(SystemAlarm* alarm);
-void fn_80030E08(SystemAlarm* alarm, s64 delay, DvdAlarmHandler handler);
-void fn_80030E70(SystemAlarm* alarm);
-void* fn_8003151C();
-void fn_8003152C(void* address);
-SettingsEx* fn_80034010();
-int fn_80034398(int commit);
-void fn_80034838(ThreadQueue* queue);
-void fn_8003531C(ThreadQueue* queue);
-void fn_80035408(ThreadQueue* queue);
-s64 fn_8003552C();
-int fn_8003C1C8(const void*, const void*, u32);
+void __DVDFSInit();
+void OSInitAlarm();
+void OSCreateAlarm(SystemAlarm* alarm);
+void OSSetAlarm(SystemAlarm* alarm, s64 delay, DvdAlarmHandler handler);
+void OSCancelAlarm(SystemAlarm* alarm);
+void* OSGetArenaHi();
+void OSSetArenaHi(void* address);
+SettingsEx* __OSLockSramEx();
+int __OSUnlockSramEx(int commit);
+void OSInitThreadQueue(ThreadQueue* queue);
+void OSSleepThread(ThreadQueue* queue);
+void OSWakeupThread(ThreadQueue* queue);
+s64 __OSGetSystemTime();
+int memcmp(const void*, const void*, u32);
 }

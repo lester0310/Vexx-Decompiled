@@ -65,8 +65,8 @@ int INPUT_GetNextEvent__FR11input_event(input_event&);
 void* x_memset__FPvii(void*, int, int);
 int INPUT_GetButton__Fss(short, short);
 void INPUT_ClearDebounce__Fv(void);
-float fn_80008250(short);
-void fn_80008018(short, float, float);
+float INPUT_GetRumbleIntensity__Fi(short);
+void INPUT_RumblePlay__Fiff(short, float, float);
 void INPUT_RumbleStop__Fi(short);
 void INPUT_RumblePause__Fi(short);
 void INPUT_RumbleResume__Fi(short);
@@ -222,8 +222,8 @@ void fn_8008646C(int devIdx, int motor, float intensity, float duration) {
         // Retail checks >= 0.0f || <= 1.0f verbatim.
         if (intensity >= lbl_80263028 || intensity <= lbl_8026302C) {
             short devNum = lbl_8031FB30[devIdx].deviceNum;
-            if (intensity >= fn_80008250(devNum))
-                fn_80008018(devNum, intensity, duration);
+            if (intensity >= INPUT_GetRumbleIntensity__Fi(devNum))
+                INPUT_RumblePlay__Fiff(devNum, intensity, duration);
         }
     }
 }

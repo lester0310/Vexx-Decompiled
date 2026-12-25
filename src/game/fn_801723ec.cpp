@@ -27,7 +27,7 @@ int LivesLeft__13CPlayerObject(void* self);
 void SetLivesLeft__13CPlayerObjecti(void* self, int lives);
 void ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(void* cam, vector3* p, float f1, float f2, float f3, float f4, float f5, float f6, float f7, float f8, int arg);
 void AddFloatingPhysics__6CActor(void* self);
-void fn_80044330(void* game);
+void CleanLevels__5CGameFv(void* game);
 void fn_80155AA0(void* game);
 char* x_strstr__FPCcT0(const char*, const char*);
 int x_strlen__FPCc(const char*);
@@ -157,7 +157,7 @@ extern "C" void DeathAdvance__13CPlayerObjectFR6CActorf(Player* self, float dt) 
                         SetLivesLeft__13CPlayerObjecti(self, LivesLeft__13CPlayerObject(self) - 1);
                         void* level = *(void**)(p + 88);
                         ((CLevel*)level)->SetRendered(1);
-                        fn_80044330(game);
+                        CleanLevels__5CGameFv(game);
                         fn_80155AA0(game);
 
                         const char* filename = *(const char**)(*(char**)(p + 88) + 44);

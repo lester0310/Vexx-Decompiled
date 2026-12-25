@@ -72,7 +72,8 @@ static inline u32 shiftLeft(u32 data, u32 count) {
 }
 
 // 0x8001F44C: reverses the bits of a word
-u32 fn_8001F44C(u32 data) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 bitrev(u32 data) {
     u32 result;
     u32 i;
     u32 k = 0;
@@ -95,15 +96,16 @@ u32 fn_8001F44C(u32 data) {
 }
 
 // 0x8001F5B8: reads from a locked card
-s32 fn_8001F5B8(s32 channel, u32 data, void* buffer, s32 length, int mode) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 ReadArrayUnlock(s32 channel, u32 data, void* buffer, s32 length, int mode) {
     CardControl* card;
     int error;
     u8 command[5];
     card = &lbl_80300F00[channel];
-    if (!fn_80026198(channel, 0, 4))
+    if (!EXISelect(channel, 0, 4))
         return CARD_NO_CARD;
     data &= 0xFFFFF000;
-    fn_8003C3E8(command, 0, 5);
+    memset(command, 0, 5);
     command[0] = 0x52;
     if (mode == 0) {
         command[1] = (u8)((data >> 29) & 0x3);
@@ -115,26 +117,27 @@ s32 fn_8001F5B8(s32 channel, u32 data, void* buffer, s32 length, int mode) {
         command[2] = (u8)((data >> 16) & 0xFF);
     }
     error = 0;
-    error |= !fn_800258A0(channel, command, 5, 1);
-    error |= !fn_800258A0(channel, (u8*)card->workArea + sizeof(CardId), card->latency, 1);
-    error |= !fn_800258A0(channel, buffer, length, 0);
-    error |= !fn_800262C4(channel);
+    error |= !EXIImmEx(channel, command, 5, 1);
+    error |= !EXIImmEx(channel, (u8*)card->workArea + sizeof(CardId), card->latency, 1);
+    error |= !EXIImmEx(channel, buffer, length, 0);
+    error |= !EXIDeselect(channel);
     return error ? CARD_NO_CARD : CARD_READY;
 }
 
 // 0x8001F6FC: a random length of at least four bytes
-s32 fn_8001F6FC() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 DummyLen() {
     u32 tick;
     u32 shift = 1;
     s32 length;
     u32 count = 0;
-    tick = fn_80035524();
+    tick = OSGetTick();
     seedRandom(tick);
     length = nextRandom();
     length &= 0x1F;
     length += 1;
     while (length < 4 && count < 10) {
-        tick = fn_80035524();
+        tick = OSGetTick();
         length = (s32)(tick << shift);
         shift++;
         if (shift > 16)
@@ -150,13 +153,13 @@ s32 fn_8001F6FC() {
     return length;
 }
 
-static void fn_80020318(void* task);
-static void fn_80020388(void* task);
+static void InitCallback(void* task);
+static void DoneCallback(void* task);
 
 static inline u32 firstAddress() {
     u32 tick;
     u32 address;
-    tick = fn_80035524();
+    tick = OSGetTick();
     seedRandom(tick);
     address = 0x7FEC8000;
     address |= nextRandom();
@@ -165,7 +168,8 @@ static inline u32 firstAddress() {
 }
 
 // 0x8001F7C0: unlocks a card and reads its identity
-s32 fn_8001F7C0(s32 channel, u8* id) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 __CARDUnlock(s32 channel, u8* id) {
     u32 first;
     u32 physicalProgram; // the DSP reads memory by physical address
     u32 work;
@@ -195,20 +199,20 @@ s32 fn_8001F7C0(s32 channel, u8* id) {
     output = input + 32;
 
     address = firstAddress();
-    dummy = fn_8001F6FC();
+    dummy = DummyLen();
     length = dummy;
-    if (fn_8001F5B8(channel, address, buffer, length, 0) < 0)
+    if (ReadArrayUnlock(channel, address, buffer, length, 0) < 0)
         return CARD_NO_CARD;
     count = (u32)(dummy * 8 + 1);
     work = shiftRight(address, count);
     bit = ~(work ^ (work >> 7) ^ (work >> 15) ^ (work >> 23));
     first = (bit << 31) & 0x80000000;
     card->scramble = work | first;
-    card->scramble = fn_8001F44C(card->scramble);
-    dummy = fn_8001F6FC();
+    card->scramble = bitrev(card->scramble);
+    dummy = DummyLen();
     length = 20 + dummy;
     data = 0;
-    if (fn_8001F5B8(channel, data, buffer, length, 1) < 0)
+    if (ReadArrayUnlock(channel, data, buffer, length, 1) < 0)
         return CARD_NO_CARD;
     words = (u32*)buffer;
     id0 = *words++;
@@ -252,20 +256,20 @@ s32 fn_8001F7C0(s32 channel, u8* id) {
     parameters->inputLength = 8;
     parameters->output = output;
     parameters->aramAddress = 0;
-    fn_80031814(input, 8);
-    fn_800317E4(output, 4);
-    fn_80031814(parameters, sizeof(DecodeParameters));
+    DCFlushRange(input, 8);
+    DCInvalidateRange(output, 4);
+    DCFlushRange(parameters, sizeof(DecodeParameters));
     task->priority = 255;
     physicalProgram = (u32)lbl_802A0620 - 0x80000000;
     task->programAddress = (u16*)physicalProgram;
     task->programLength = 0x160;
     task->programTarget = 0;
     task->initVector = 0x10;
-    task->onInit = fn_80020318;
+    task->onInit = InitCallback;
     task->onResume = 0;
-    task->onDone = fn_80020388;
+    task->onDone = DoneCallback;
     task->onRequest = 0;
-    fn_80020BBC(task);
+    DSPAddTask(task);
     *(u32*)&id[0] = id0;
     *(u32*)&id[4] = id1;
     *(u32*)&id[8] = id2;
@@ -273,7 +277,8 @@ s32 fn_8001F7C0(s32 channel, u8* id) {
 }
 
 // 0x80020318: the DSP program started; send it the parameters
-static void fn_80020318(void* data) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void InitCallback(void* data) {
     s32 channel;
     CardControl* card;
     DspTask* task;
@@ -285,16 +290,17 @@ static void fn_80020318(void* data) {
             break;
     }
     parameters = (DecodeParameters*)card->workArea;
-    fn_80020A50(0xFF000000);
-    while (fn_80020A18())
+    DSPSendMailToDSP(0xFF000000);
+    while (DSPCheckMailToDSP())
         ;
-    fn_80020A50((u32)parameters);
-    while (fn_80020A18())
+    DSPSendMailToDSP((u32)parameters);
+    while (DSPCheckMailToDSP())
         ;
 }
 
 // 0x80020388: the DSP program ended; send the answer to the card
-static void fn_80020388(void* data) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void DoneCallback(void* data) {
     u8 buffer[64];
     u8 status;
     u8* output;
@@ -323,37 +329,37 @@ static void fn_80020388(void* data) {
     input = (u8*)(((u32)input + 31) & ~31);
     output = input + 32;
     answer = *(u32*)output;
-    dummy = fn_8001F6FC();
+    dummy = DummyLen();
     length = dummy;
     address = (answer ^ card->scramble) & 0xFFFF0000;
-    if (fn_8001F5B8(channel, address, buffer, length, 1) < 0) {
-        fn_80026984(channel);
-        fn_8001D1D0(channel, CARD_NO_CARD);
+    if (ReadArrayUnlock(channel, address, buffer, length, 1) < 0) {
+        EXIUnlock(channel);
+        __CARDMountCallback(channel, CARD_NO_CARD);
         return;
     }
     count = (u32)((4 + dummy + card->latency) * 8 + 1);
     work = shiftLeft(card->scramble, count);
     bit = ~(work ^ (work << 7) ^ (work << 15) ^ (work << 23));
     card->scramble = work | ((bit >> 31) & 0x00000001);
-    dummy = fn_8001F6FC();
+    dummy = DummyLen();
     length = dummy;
     lower = answer << 16;
     address = (lower ^ card->scramble) & 0xFFFF0000;
-    if (fn_8001F5B8(channel, address, buffer, length, 1) < 0) {
-        fn_80026984(channel);
-        fn_8001D1D0(channel, CARD_NO_CARD);
+    if (ReadArrayUnlock(channel, address, buffer, length, 1) < 0) {
+        EXIUnlock(channel);
+        __CARDMountCallback(channel, CARD_NO_CARD);
         return;
     }
-    result = fn_8001A71C(channel, &status);
-    if (!fn_80025E9C(channel)) {
-        fn_80026984(channel);
-        fn_8001D1D0(channel, CARD_NO_CARD);
+    result = __CARDReadStatus(channel, &status);
+    if (!EXIProbe(channel)) {
+        EXIUnlock(channel);
+        __CARDMountCallback(channel, CARD_NO_CARD);
         return;
     }
     if (result == CARD_READY && !(status & 0x40)) {
-        fn_80026984(channel);
+        EXIUnlock(channel);
         result = CARD_IO_ERROR;
     }
-    fn_8001D1D0(channel, result);
+    __CARDMountCallback(channel, result);
 }
 }

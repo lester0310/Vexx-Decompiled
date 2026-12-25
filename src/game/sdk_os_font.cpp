@@ -5,7 +5,8 @@
 extern "C" {
 unsigned short lbl_8031FF98 = 0xFFFF;  // font encoding, not known yet
 
-unsigned short fn_800329BC() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+unsigned short OSGetFontEncode() {
     if (lbl_8031FF98 <= 1)
         return lbl_8031FF98;
     switch (*(int*)0x800000CC) {

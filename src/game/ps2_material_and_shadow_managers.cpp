@@ -588,7 +588,7 @@ extern "C" {
 void fn_80200D58(CPS2ShadowManager* self) {
     int left, top, right, bottom;
     self->light.GetViewport(left, top, right, bottom);
-    fn_8000601C(left + 4, top + 4, right - 4, bottom - 4);
+    ENG_Set2DClipArea__Fiiii(left + 4, top + 4, right - 4, bottom - 4);
     GXSetZMode(1, 7, 1);
     GXSetZCompLoc(1);
     GXSetAlphaCompare(7, 0, 0, 7, 255);
@@ -596,7 +596,7 @@ void fn_80200D58(CPS2ShadowManager* self) {
     Mtx34 identity;
     float ortho[4][4];
     float saved[4][4];
-    fn_80006190(saved);
+    ENG_GetProjection__FR7matrix4(saved);
     C_MTXOrtho(ortho, 0.0f, 4.0f, 0.0f, 4.0f, 0.0f, 1.0f);
     GXSetProjection(ortho, 1);
     PSMTXIdentity(identity);
@@ -649,7 +649,7 @@ void fn_80201000(CPS2ShadowManager* self, const Matrix* world) {
 
 // 0x802011EC (524 bytes): Begin
 void InitRenderToTexture__17CPS2ShadowManagerFv(CPS2ShadowManager* self) {
-    fn_80006318(1, 1);
+    ENG_ClearRenderTarget__Fii(1, 1);
     if (!self->disabled) {
         self->active = 1;
         fn_80200D58(self);
@@ -769,7 +769,7 @@ void CPS2ShadowManager::End() {
         GXPixModeSync();
         GXInvalidateTexAll();
         GXDrawDone();
-        fn_80005FE8(&left, &top, &right, &bottom);
+        ENG_GetViewport__FRiRiRiRi(&left, &top, &right, &bottom);
         GXSetTexCopySrc(left, top, right, bottom);
         GXSetTexCopyDst(width, height, 32, 0);
         GXCopyTex(bitmap->Pixels(), 1);
@@ -783,7 +783,7 @@ void CPS2ShadowManager::CreateBitmap() {
     int size = GXGetTexBufferSize(width, height, 0, 0, 0);
     bitmap->SetupBitmap(46, width, height, width, height, 1, size, new char[size], 0, 0, 0, 0, 0);
     bitmap->Flags() |= 64;
-    fn_8000D15C(bitmap);
+    VRAM_Register__FR8x_bitmap(bitmap);
 }
 
 // 0x80201DDC (84 bytes)
@@ -799,7 +799,7 @@ void CPS2ShadowManager::DestroyBitmap() {
 void CPS2ShadowManager::unused9() {}
 
 // 0x80201E34 (32 bytes)
-void CPS2ShadowManager::unused10() { fn_80006174(); }
+void CPS2ShadowManager::unused10() { ENG_EndRenderMode__Fv(); }
 
 // A string of the inline functions in a resource header; nothing here reads it.
 extern "C" const char lbl_80288F28[] = "Blocking on an async load for CRC=%x.\n";

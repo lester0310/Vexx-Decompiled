@@ -419,12 +419,12 @@ void THPPlayerMix(short* to, short* from, uint samples) {
                     if (!samples)
                         break;
                 } else {
-                    fn_8003C258(to, from, samples << 2);
+                    memcpy(to, from, samples << 2);
                     break;
                 }
             }
         } else {
-            fn_8003C258(to, from, samples << 2);
+            memcpy(to, from, samples << 2);
         }
     } else {
         if (g_Player.open && g_Player.audioState == 1 && g_Player.audioExists) {

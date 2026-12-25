@@ -8,12 +8,12 @@ struct PollingRate {
 };
 
 extern "C" {
-int fn_80032A14();
-int fn_80032A3C(int);
-unsigned fn_8003A5BC();
-void fn_800325F4(const char*, ...);
-void fn_800380D8(unsigned, unsigned);
-void fn_80038B74(unsigned rate);
+int OSDisableInterrupts();
+int OSRestoreInterrupts(int);
+unsigned VIGetTvFormat();
+void OSReport(const char*, ...);
+void SISetXY(unsigned, unsigned);
+void SISetSamplingRate(unsigned rate);
 
 unsigned lbl_803205C0;  // requested rate
 
@@ -25,13 +25,14 @@ PollingRate palRates[12] = {
     {296, 2}, {15, 21}, {29, 11}, {45, 7}, {52, 6}, {63, 5}, {78, 4}, {104, 3}, {104, 3}, {104, 3}, {104, 3}, {156, 2},
 };
 
-void fn_80038B74(unsigned rate) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void SISetSamplingRate(unsigned rate) {
     PollingRate* table;
     if (rate > 11)
         rate = 11;
-    int enabled = fn_80032A14();
+    int enabled = OSDisableInterrupts();
     lbl_803205C0 = rate;
-    switch (fn_8003A5BC()) {
+    switch (VIGetTvFormat()) {
     case 0:
     case 2:
     case 5:
@@ -41,14 +42,15 @@ void fn_80038B74(unsigned rate) {
         table = palRates;
         break;
     default:
-        fn_800325F4("SISetSamplingRate: unknown TV format. Use default.");
+        OSReport("SISetSamplingRate: unknown TV format. Use default.");
         rate = 0;
         table = lbl_802A4388;
         break;
     }
-    fn_800380D8((((volatile unsigned short*)0xCC002000)[54] & 1 ? 2 : 1) * table[rate].lines, table[rate].count);
-    fn_80032A3C(enabled);
+    SISetXY((((volatile unsigned short*)0xCC002000)[54] & 1 ? 2 : 1) * table[rate].lines, table[rate].count);
+    OSRestoreInterrupts(enabled);
 }
 
-void fn_80038C58() { fn_80038B74(lbl_803205C0); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void SIRefreshSamplingRate() { SISetSamplingRate(lbl_803205C0); }
 }

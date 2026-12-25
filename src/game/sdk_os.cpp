@@ -73,38 +73,38 @@ extern s64 lbl_803204E8;
 extern int lbl_803203A4;
 extern u32 lbl_803205A8;
 
-void fn_8000369C();
-void fn_8001A2D8();
-void fn_8001A300();
-int fn_800209AC(u8 exception);
-void fn_80021CF4();
-int fn_80023A14(DriveCommand* command, void* information, DriveCallback callback);
-void fn_8002677C();
-void fn_80030748();
-void fn_800309C8();
-void fn_800309EC();
-void fn_80030A20();
-void fn_80030ABC(u8 exception, Context* context);
-void fn_80030B60();
-void* fn_8003151C();
-void* fn_80031524();
-void fn_8003152C(void*);
-void fn_80031534(void*);
-void fn_8003153C();
-void fn_800325AC();
-void fn_80031D44();
-void fn_80032A90();
-void fn_80033280();
-u32 fn_8003392C();
-void fn_80033458();
-void fn_8003395C(s16, Context*);
-void fn_80033E80();
-void fn_800346AC();
-void fn_80034710();
-s64 fn_8003552C();
-void fn_80037D88();
+void EnableMetroTRKInterrupts();
+void PPCDisableSpeculation();
+void PPCSetFpNonIEEEMode();
+int __DBIsExceptionMarked(u8 exception);
+void DVDInit();
+int DVDInquiryAsync(DriveCommand* command, void* information, DriveCallback callback);
+void EXIInit();
+void OSExceptionInit();
+void __OSDBIntegrator();
+void __OSDBJump();
+void OSExceptionVector();
+void OSDefaultExceptionHandler(u8 exception, Context* context);
+void OSInitAlarm();
+void* OSGetArenaHi();
+void* OSGetArenaLo();
+void OSSetArenaHi(void*);
+void OSSetArenaLo(void*);
+void __OSInitAudioSystem();
+void __OSContextInit();
+void __OSCacheInit();
+void __OSInterruptInit();
+void __OSModuleInit();
+u32 OSGetResetCode();
+void __OSInitMemoryProtection();
+void __OSResetSWInterruptHandler(s16, Context*);
+void __OSInitSram();
+void __OSInitSystemCall();
+void __OSThreadInit();
+s64 __OSGetSystemTime();
+void SIInit();
 
-void lbl_80030A78();                    // places inside the exception vector fn_80030A20
+void lbl_80030A78();                    // places inside the exception vector OSExceptionVector
 void lbl_80030A88();
 void lbl_80030AB8();
 
@@ -113,37 +113,40 @@ static DriveCommand driveCommand;
 
 #pragma peephole off
 // 0x80030204
-u32 fn_80030204() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 OSGetConsoleType() {
     if (lbl_803204B8 == 0 || lbl_803204B8->consoleType == 0)
         return CONSOLE_ARTHUR;
     return lbl_803204B8->consoleType;
 }
 
 // 0x8003022C: clear the arena, except the region that a restart asked to keep
-void fn_8003022C() {
-    if (fn_8003392C() != 0x80000000) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void ClearArena() {
+    if (OSGetResetCode() != 0x80000000) {
         lbl_803204DC = 0;
         lbl_803204D8 = 0;
-        fn_8003C3E8(fn_80031524(), 0, (u32)fn_8003151C() - (u32)fn_80031524());
+        memset(OSGetArenaLo(), 0, (u32)OSGetArenaHi() - (u32)OSGetArenaLo());
         return;
     }
     lbl_803204DC = savedRegionStart;
     lbl_803204D8 = savedRegionEnd;
     if (lbl_803204DC == 0) {
-        fn_8003C3E8(fn_80031524(), 0, (u32)fn_8003151C() - (u32)fn_80031524());
-    } else if (fn_80031524() < lbl_803204DC) {
-        if (fn_8003151C() <= lbl_803204DC) {
-            fn_8003C3E8(fn_80031524(), 0, (u32)fn_8003151C() - (u32)fn_80031524());
+        memset(OSGetArenaLo(), 0, (u32)OSGetArenaHi() - (u32)OSGetArenaLo());
+    } else if (OSGetArenaLo() < lbl_803204DC) {
+        if (OSGetArenaHi() <= lbl_803204DC) {
+            memset(OSGetArenaLo(), 0, (u32)OSGetArenaHi() - (u32)OSGetArenaLo());
         } else {
-            fn_8003C3E8(fn_80031524(), 0, (u32)lbl_803204DC - (u32)fn_80031524());
-            if (fn_8003151C() > lbl_803204D8)
-                fn_8003C3E8(lbl_803204D8, 0, (u32)fn_8003151C() - (u32)lbl_803204D8);
+            memset(OSGetArenaLo(), 0, (u32)lbl_803204DC - (u32)OSGetArenaLo());
+            if (OSGetArenaHi() > lbl_803204D8)
+                memset(lbl_803204D8, 0, (u32)OSGetArenaHi() - (u32)lbl_803204D8);
         }
     }
 }
 
 // 0x80030354: the drive has identified itself
-void fn_80030354(s32, DriveCommand* command) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void InquiryCallback(s32, DriveCommand* command) {
     switch (command->state) {
     case 0:
         bootDriveCode = driveInformation.code | 0x8000;
@@ -155,16 +158,17 @@ void fn_80030354(s32, DriveCommand* command) {
 }
 
 // 0x80030390: start the operating system
-void fn_80030390() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSInit() {
     u32* debug;
     u32 type;
     if (lbl_803204D0)
         return;
     lbl_803204D0 = 1;
-    lbl_803204E8 = fn_8003552C();
-    fn_80032A14();
-    fn_8001A2D8();
-    fn_8001A300();
+    lbl_803204E8 = __OSGetSystemTime();
+    OSDisableInterrupts();
+    PPCDisableSpeculation();
+    PPCSetFpNonIEEEMode();
     lbl_803204BC = 0;
     lbl_803204B8 = (BootInfo*)0x80000000;
     lbl_803203A4 = 0;
@@ -180,23 +184,23 @@ void fn_80030390() {
         lbl_803205A8 = bootPadSpec;
     }
     lbl_803203A4 = 1;
-    fn_80031534(lbl_803204B8->arenaLow == 0 ? __ArenaLo : lbl_803204B8->arenaLow);
+    OSSetArenaLo(lbl_803204B8->arenaLow == 0 ? __ArenaLo : lbl_803204B8->arenaLow);
     if (lbl_803204B8->arenaLow == 0 && lbl_803204BC && *lbl_803204BC < 2)
-        fn_80031534((void*)(((u32)_stack_addr + 31) & ~31));
-    fn_8003152C(lbl_803204B8->arenaHigh == 0 ? __ArenaHi : lbl_803204B8->arenaHigh);
-    fn_80030748();
-    fn_800346AC();
-    fn_80030B60();
-    fn_80033280();
-    fn_80032A90();
-    fn_80032A60(22, fn_8003395C);
-    fn_800325AC();
-    fn_80031D44();
-    fn_8002677C();
-    fn_80037D88();
-    fn_80033E80();
-    fn_80034710();
-    fn_8003153C();
+        OSSetArenaLo((void*)(((u32)_stack_addr + 31) & ~31));
+    OSSetArenaHi(lbl_803204B8->arenaHigh == 0 ? __ArenaHi : lbl_803204B8->arenaHigh);
+    OSExceptionInit();
+    __OSInitSystemCall();
+    OSInitAlarm();
+    __OSModuleInit();
+    __OSInterruptInit();
+    __OSSetInterruptHandler(22, __OSResetSWInterruptHandler);
+    __OSContextInit();
+    __OSCacheInit();
+    EXIInit();
+    SIInit();
+    __OSInitSram();
+    __OSThreadInit();
+    __OSInitAudioSystem();
     PPCMthid2(PPCMfhid2() & 0xBFFFFFFF);
     if ((lbl_803204B8->consoleType & CONSOLE_DEVELOPMENT) != 0)
         lbl_803204B8->consoleType = CONSOLE_HARDWARE1;
@@ -204,45 +208,45 @@ void fn_80030390() {
         lbl_803204B8->consoleType = CONSOLE_RETAIL1;
     lbl_803204B8->consoleType += (processorInterface[11] & 0xF0000000) >> 28;
     if (!lbl_803204E0)
-        fn_80033458();
-    fn_800325F4("\nDolphin OS $Revision: 54 $.\n");
-    fn_800325F4("Kernel built : %s %s\n", "Jun  5 2002", "02:09:12");
-    fn_800325F4("Console Type : ");
-    type = fn_80030204();
+        __OSInitMemoryProtection();
+    OSReport("\nDolphin OS $Revision: 54 $.\n");
+    OSReport("Kernel built : %s %s\n", "Jun  5 2002", "02:09:12");
+    OSReport("Console Type : ");
+    type = OSGetConsoleType();
     if ((type & CONSOLE_DEVELOPMENT) == 0) {
-        fn_800325F4("Retail %d\n", type);
+        OSReport("Retail %d\n", type);
     } else {
         switch (type) {
         case CONSOLE_MAC:
-            fn_800325F4("Mac Emulator\n");
+            OSReport("Mac Emulator\n");
             break;
         case CONSOLE_PC:
-            fn_800325F4("PC Emulator\n");
+            OSReport("PC Emulator\n");
             break;
         case CONSOLE_ARTHUR:
-            fn_800325F4("EPPC Arthur\n");
+            OSReport("EPPC Arthur\n");
             break;
         case CONSOLE_MINNOW:
-            fn_800325F4("EPPC Minnow\n");
+            OSReport("EPPC Minnow\n");
             break;
         default:
-            fn_800325F4("Development HW%d\n", type - CONSOLE_MINNOW);
+            OSReport("Development HW%d\n", type - CONSOLE_MINNOW);
             break;
         }
     }
-    fn_800325F4("Memory %d MB\n", lbl_803204B8->memorySize >> 20);
-    fn_800325F4("Arena : 0x%x - 0x%x\n", fn_80031524(), fn_8003151C());
+    OSReport("Memory %d MB\n", lbl_803204B8->memorySize >> 20);
+    OSReport("Arena : 0x%x - 0x%x\n", OSGetArenaLo(), OSGetArenaHi());
     if (lbl_803204BC && *lbl_803204BC >= 2)
-        fn_8000369C();
-    fn_8003022C();
-    fn_80032A28();
+        EnableMetroTRKInterrupts();
+    ClearArena();
+    OSEnableInterrupts();
     if (!lbl_803204E0) {
-        fn_80021CF4();
+        DVDInit();
         if (lbl_803204C4) {
             bootDriveCode = 0x9000;
         } else {
-            fn_800317E4(&driveInformation, 32);
-            fn_80023A14(&driveCommand, &driveInformation, fn_80030354);
+            DCInvalidateRange(&driveInformation, 32);
+            DVDInquiryAsync(&driveCommand, &driveInformation, InquiryCallback);
         }
     }
 }
@@ -250,7 +254,8 @@ void fn_80030390() {
 static u32 exceptionVectors[EXCEPTION_COUNT] = {0x100, 0x200, 0x300, 0x400, 0x500, 0x600, 0x700, 0x800, 0x900, 0xC00, 0xD00, 0xF00, 0x1300, 0x1400, 0x1700};
 
 // 0x80030748: install the exception vectors
-void fn_80030748() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSExceptionInit() {
     u8 exception;
     u32* number;
     u32 instruction;
@@ -259,46 +264,47 @@ void fn_80030748() {
     void* destination;
     number = (u32*)(void*)lbl_80030A88;
     instruction = *number;
-    start = (u8*)fn_80030A20;
-    size = (u8*)lbl_80030AB8 - (u8*)fn_80030A20;
+    start = (u8*)OSExceptionVector;
+    size = (u8*)lbl_80030AB8 - (u8*)OSExceptionVector;
     destination = CACHED(0x60);
     if (*(u32*)destination == 0) {
-        fn_800209C8("Installing OSDBIntegrator\n");
-        fn_8003C258(destination, (void*)fn_800309C8, (u8*)fn_800309EC - (u8*)fn_800309C8);
-        fn_8003187C(destination, (u8*)fn_800309EC - (u8*)fn_800309C8);
+        DBPrintf("Installing OSDBIntegrator\n");
+        memcpy(destination, (void*)__OSDBIntegrator, (u8*)__OSDBJump - (u8*)__OSDBIntegrator);
+        DCFlushRangeNoSync(destination, (u8*)__OSDBJump - (u8*)__OSDBIntegrator);
         __sync();
-        fn_800318DC(destination, (u8*)fn_800309EC - (u8*)fn_800309C8);
+        ICInvalidateRange(destination, (u8*)__OSDBJump - (u8*)__OSDBIntegrator);
     }
     for (exception = 0; exception < EXCEPTION_COUNT; exception++) {
-        if (lbl_803204BC && *lbl_803204BC >= 2 && fn_800209AC(exception)) {
-            fn_800209C8(">>> OSINIT: exception %d commandeered by TRK\n", exception);
+        if (lbl_803204BC && *lbl_803204BC >= 2 && __DBIsExceptionMarked(exception)) {
+            DBPrintf(">>> OSINIT: exception %d commandeered by TRK\n", exception);
             continue;
         }
         *number = instruction | exception;
-        if (fn_800209AC(exception)) {
-            fn_800209C8(">>> OSINIT: exception %d vectored to debugger\n", exception);
-            fn_8003C258((void*)lbl_80030A78, (void*)fn_800309EC, (u8*)fn_800309F0 - (u8*)fn_800309EC);
+        if (__DBIsExceptionMarked(exception)) {
+            DBPrintf(">>> OSINIT: exception %d vectored to debugger\n", exception);
+            memcpy((void*)lbl_80030A78, (void*)__OSDBJump, (u8*)__OSSetExceptionHandler - (u8*)__OSDBJump);
         } else {
             u32* word = (u32*)(void*)lbl_80030A78;
             u32 offset;
-            for (offset = 0; offset < (u8*)fn_800309F0 - (u8*)fn_800309EC; offset += 4)
+            for (offset = 0; offset < (u8*)__OSSetExceptionHandler - (u8*)__OSDBJump; offset += 4)
                 *word++ = NOP;
         }
         destination = CACHED(exceptionVectors[exception]);
-        fn_8003C258(destination, start, size);
-        fn_8003187C(destination, size);
+        memcpy(destination, start, size);
+        DCFlushRangeNoSync(destination, size);
         __sync();
-        fn_800318DC(destination, size);
+        ICInvalidateRange(destination, size);
     }
     lbl_803204D4 = (ExceptionHandler*)CACHED(0x3000);
     for (exception = 0; exception < EXCEPTION_COUNT; exception++)
-        fn_800309F0(exception, fn_80030ABC);
+        __OSSetExceptionHandler(exception, OSDefaultExceptionHandler);
     *number = instruction;
-    fn_800209C8("Exceptions initialized...\n");
+    DBPrintf("Exceptions initialized...\n");
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): debugger entry in low memory
-asm void fn_800309C8() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void __OSDBIntegrator() {
     nofralloc
     li r5, 0x40
     mflr r3
@@ -312,13 +318,15 @@ asm void fn_800309C8() {
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): jump that is copied into the exception vectors
-asm void fn_800309EC() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void __OSDBJump() {
     nofralloc
     bla 0x60
 }
 
 // 0x800309F0
-ExceptionHandler fn_800309F0(u8 exception, ExceptionHandler handler) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+ExceptionHandler __OSSetExceptionHandler(u8 exception, ExceptionHandler handler) {
     ExceptionHandler previous;
     previous = lbl_803204D4[exception];
     lbl_803204D4[exception] = handler;
@@ -326,10 +334,12 @@ ExceptionHandler fn_800309F0(u8 exception, ExceptionHandler handler) {
 }
 
 // 0x80030A0C
-ExceptionHandler fn_80030A0C(u8 exception) { return lbl_803204D4[exception]; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+ExceptionHandler __OSGetExceptionHandler(u8 exception) { return lbl_803204D4[exception]; }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): exception vector that is copied to low memory
-asm void fn_80030A20() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void OSExceptionVector() {
     nofralloc
     mtsprg 0, r4
     lwz r4, 0xc0(r0)
@@ -363,8 +373,8 @@ asm void fn_80030A20() {
     lwz r4, 0xd4(r0)
     rlwinm. r5, r5, 0, 30, 30
     bne at_80030AA8
-    lis r5, fn_80030ABC@ha
-    addi r5, r5, fn_80030ABC@l
+    lis r5, OSDefaultExceptionHandler@ha
+    addi r5, r5, OSDefaultExceptionHandler@l
     mtsrr0 r5
     rfi
 at_80030AA8:
@@ -377,7 +387,8 @@ at_80030AA8:
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): default exception entry, saves all registers and GQRs
-asm void fn_80030ABC(u8 exception, Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void OSDefaultExceptionHandler(u8 exception, Context* context) {
     nofralloc
     stw r0, 0x0(r4)
     stw r1, 0x4(r4)
@@ -400,6 +411,6 @@ asm void fn_80030ABC(u8 exception, Context* context) {
     mfdsisr r5
     mfdar r6
     stwu r1, -0x8(r1)
-    b fn_800327BC
+    b __OSUnhandledException
 }
 }

@@ -1,25 +1,174 @@
 address	name	evidence	confidence	date	note
 0x80003350	read	INFERRED	medium	2026-12-25	library function of SN's libsn, next to write; passes its arguments to host call 4
+0x80003380	snFileserver	INFERRED	medium	2026-12-25	library function; calls to it use this name; SN debugger stub, the name comes from public symbol lists of games with a later version of the stub
+0x8000347C	cmdFS_ACK	INFERRED	medium	2026-12-25	library function; calls to it use this name; SN debugger stub, the name comes from public symbol lists of games with a later version of the stub
+0x800034D0	cmdFS_STOP	INFERRED	medium	2026-12-25	library function; calls to it use this name; SN debugger stub, the name comes from public symbol lists of games with a later version of the stub
+0x800034E4	snInitFileserver	INFERRED	medium	2026-12-25	library function; calls to it use this name; SN debugger stub, the name comes from public symbol lists of games with a later version of the stub
+0x80003558	snFileserverNotAvailable	INFERRED	medium	2026-12-25	our name: SN debugger stub, official name not known
+0x80003584	PCinit	INFERRED	medium	2026-12-25	library function; calls to it use this name; SN debugger stub, the name comes from public symbol lists of games with a later version of the stub
+0x8000358C	PCcreat	INFERRED	medium	2026-12-25	library function; calls to it use this name; SN debugger stub, the name comes from public symbol lists of games with a later version of the stub
+0x80003594	PCopen	INFERRED	medium	2026-12-25	library function; calls to it use this name; SN debugger stub, the name comes from public symbol lists of games with a later version of the stub
+0x8000359C	PCclose	INFERRED	medium	2026-12-25	library function; calls to it use this name; SN debugger stub, the name comes from public symbol lists of games with a later version of the stub
+0x800035A4	PCread	INFERRED	medium	2026-12-25	library function; calls to it use this name; SN debugger stub, the name comes from public symbol lists of games with a later version of the stub
+0x800035AC	PCwrite	INFERRED	medium	2026-12-25	library function; calls to it use this name; SN debugger stub, the name comes from public symbol lists of games with a later version of the stub
+0x800035B4	PClseek	INFERRED	medium	2026-12-25	library function; calls to it use this name; SN debugger stub, the name comes from public symbol lists of games with a later version of the stub
+0x800035C0	SNCopyMemory	INFERRED	medium	2026-12-25	our name: SN debugger stub, official name not known
+0x80003618	DBcallback	INFERRED	medium	2026-12-25	library function; calls to it use this name; SN debugger stub, the name comes from public symbol lists of games with a later version of the stub
+0x8000369C	EnableMetroTRKInterrupts	INFERRED	medium	2026-12-25	library function; calls to it use this name; SN debugger stub, the name comes from public symbol lists of games with a later version of the stub
+0x800036EC	SNDebugInit	INFERRED	medium	2026-12-25	library function; calls to it use this name; SN debugger stub, the name comes from public symbol lists of games with a later version of the stub
+0x80003834	SNCommandLoop	INFERRED	medium	2026-12-25	our name: SN debugger stub, official name not known
+0x800038F8	SNCommsError	INFERRED	medium	2026-12-25	our name: SN debugger stub, official name not known
+0x80003910	cmdNop	INFERRED	medium	2026-12-25	library function; calls to it use this name; SN debugger stub, the name comes from public symbol lists of games with a later version of the stub
+0x80003914	cmdStop	INFERRED	medium	2026-12-25	our name: SN debugger stub, official name not known
+0x80003958	cmdRecvRegs	INFERRED	medium	2026-12-25	our name: SN debugger stub, official name not known
+0x8000399C	cmdSendRegs	INFERRED	medium	2026-12-25	our name: SN debugger stub, official name not known
+0x800039F0	cmdRecvMem	INFERRED	medium	2026-12-25	library function; calls to it use this name; SN debugger stub, the name comes from public symbol lists of games with a later version of the stub
+0x80003A88	cmdSendMem	INFERRED	medium	2026-12-25	library function; calls to it use this name; SN debugger stub, the name comes from public symbol lists of games with a later version of the stub
+0x80003B58	cmdSendStatus	INFERRED	medium	2026-12-25	our name: SN debugger stub, official name not known
+0x80003B98	cmdModuleList	INFERRED	medium	2026-12-25	our name: SN debugger stub, official name not known
+0x80003C40	cmdThreadList	INFERRED	medium	2026-12-25	library function; calls to it use this name; SN debugger stub, the name comes from public symbol lists of games with a later version of the stub
+0x80003D7C	cmdGo	INFERRED	medium	2026-12-25	library function; calls to it use this name; SN debugger stub, the name comes from public symbol lists of games with a later version of the stub
+0x80003E80	SNRestoreSpecialRegs	INFERRED	medium	2026-12-25	our name: SN debugger stub, official name not known
+0x80003EC4	SNRestoreFloatRegs	INFERRED	medium	2026-12-25	our name: SN debugger stub, official name not known
+0x80004088	SNSaveFloatRegs	INFERRED	medium	2026-12-25	our name: SN debugger stub, official name not known
+0x8000424C	SNSaveSpecialRegs	INFERRED	medium	2026-12-25	our name: SN debugger stub, official name not known
+0x80004460	SNExceptionVector	INFERRED	medium	2026-12-25	our name: SN debugger stub, official name not known
+0x8000458C	SNHandleException	INFERRED	medium	2026-12-25	our name: SN debugger stub, official name not known
+0x800046AC	SNInstallVectors	INFERRED	medium	2026-12-25	our name: SN debugger stub, official name not known
+0x80004748	ISIentry	INFERRED	medium	2026-12-25	library function; calls to it use this name; SN debugger stub, the name comes from public symbol lists of games with a later version of the stub
+0x80004774	SNSaveContext	INFERRED	medium	2026-12-25	our name: SN debugger stub, official name not known
+0x80004830	sbrk	INFERRED	medium	2026-12-25	library function; calls to it use this name; the C library calls it
 0x800048A0	__cvt_fp2unsigned	INFERRED	high	2026-12-25	library function; calls to it use this name
 0x800048E8	__shr2u	INFERRED	high	2026-12-25	library function; calls to it use this name
 0x800048EC	__div2i	INFERRED	high	2026-12-25	library function; calls to it use this name; one jump to __divdi3
 0x800048F0	__shl2i	INFERRED	high	2026-12-25	library function; calls to it use this name; one jump to __ashldi3
+0x800048F4	__mod2i	INFERRED	high	2026-12-25	library function; calls to it use this name
 0x800048F8	__shr2i	INFERRED	high	2026-12-25	library function; calls to it use this name; one jump to __ashrdi3
+0x800048FC	__div2u	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80004900	__mod2u	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80004904	__va_arg	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800049F8	ENG_DrawMessage__Fii	INFERRED	medium	2026-12-25	our name, from what the code does
+0x80004CC0	ENG_HandleDiscError__Fi	INFERRED	high	2026-12-25	our name, from what the code does
+0x8000511C	ENG_CheckResetButton__Fv	INFERRED	high	2026-12-25	our name, from what the code does
+0x80005288	ENG_PageFlip__Fv	PS2	high	2026-12-25	read; verify_names: agrees, 5 of 5 callees, 2 of 2 callers
+0x80005388	ENG_SetActiveView__FRC4view	PS2	high	2026-12-25	read; 4 of 4 callers and the call order in QuagMain (the PS2 body differs); the source passes a pointer
+0x80005538	ENG_SetViewport__Fiiii	INFERRED	high	2026-12-25	our name, from what the code does
 0x800056FC	ENG_FillZBufferArea__Fif	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 5 callees, 1 of 1 callers, 6% of 30 constants
+0x80005EE8	ENG_Deactivate__Fv	PS2	high	2026-12-25	read; verify_names: agrees, 3 of 3 callees, 1 of 1 callers
+0x80005FE8	ENG_GetViewport__FRiRiRiRi	INFERRED	high	2026-12-25	our name, from what the code does
+0x8000601C	ENG_Set2DClipArea__Fiiii	PS2	high	2026-12-25	read; pair of ENG_Get2DClipArea, same place in the file order
+0x80006164	ENG_BeginRenderMode__Fv	PS2	high	2026-12-25	read; same place in QuagMain and ENG_PageFlip, 3 of 3 callers; 0x8000C94C has this name without arguments by mistake
+0x80006174	ENG_EndRenderMode__Fv	PS2	high	2026-12-25	read; same place in QuagMain and ENG_PageFlip, 3 of 3 callers
+0x80006190	ENG_GetProjection__FR7matrix4	INFERRED	high	2026-12-25	our name, from what the code does
 0x80006244	ENG_GetPageFlipCount__Fv	PS2	medium	2026-12-25	read: returns the frame counter; was APP_Quitting by mistake
 0x8000630C	ENG_GetRenderTarget__Fv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 16 of 16 callers
+0x80006318	ENG_ClearRenderTarget__Fii	PS2	high	2026-12-25	read; verify_names: agrees, 4 of 4 callers; empty on GameCube
+0x8000632C	ENG_Print__FPCc	INFERRED	high	2026-12-25	our name, from what the code does
+0x800063A8	FONT_InitModule__Fv	INFERRED	high	2026-12-25	our name, from what the code does; module name from our source; PS2 counterpart PS2FONT_InitModule
+0x800064F4	FONT_BeginRender__Fv	INFERRED	high	2026-12-25	our name, from what the code does; module name from our source; PS2 counterpart PS2FONT_BeginRender
+0x80006798	FONT_Render__FPCcii5color	INFERRED	high	2026-12-25	our name, from what the code does; module name from our source; PS2 counterpart PS2FONT_Render; the source calls the type xcolor
+0x80006B80	FONT_KillModule__Fv	INFERRED	high	2026-12-25	our name, from what the code does; module name from our source; PS2 counterpart PS2FONT_KillModule
+0x80006BB8	FONT_EndRender__Fv	INFERRED	high	2026-12-25	our name, from what the code does; module name from our source; PS2 counterpart PS2FONT_EndRender
+0x80006C34	FONT_GetTextWidth__FPCc	INFERRED	high	2026-12-25	our name, from what the code does; module name from our source
+0x80006CF0	FONT_RenderText__FiiPCc	INFERRED	high	2026-12-25	our name, from what the code does; module name from our source; PS2 counterpart PS2FONT_RenderText
+0x80006DD4	INPUT_UpdateConnections__Fv	INFERRED	high	2026-12-25	our name, from what the code does
+0x80006EF4	INPUT_ReadPad__Fi	INFERRED	high	2026-12-25	our name, from what the code does
+0x80007A64	INPUT_UpdateRumble__Fid	INFERRED	high	2026-12-25	our name, from what the code does
+0x80007C00	INPUT_ApplyEvent__FP11input_event	INFERRED	high	2026-12-25	our name, from what the code does
 0x80007D0C	INPUT_GetLocatorX__Fss	PS2	high	2026-12-25	matcher (vtable), strong; code: 50% of 4 constants
+0x80007E90	INPUT_CheckDevices__Fv	PS2	medium	2026-12-25	read; same place in ENG_PageFlip, same work (reads the pads, runs the motors); other hardware code
 0x80007F48	INPUT_ClearDebounce__Fv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x80007F70	INPUT_GetButton__Fss	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x80007FC0	INPUT_GetLocatorY__Fss	PS2	high	2026-12-25	matcher (vtable), strong; code: 40% of 5 constants
+0x80008018	INPUT_RumblePlay__Fiff	PS2	high	2026-12-25	read; same arguments, next to INPUT_RumbleStop, Pause and Resume
 0x80008108	INPUT_RumbleStop__Fi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x80008158	INPUT_RumblePause__Fi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 0% of 3 constants
 0x800081D4	INPUT_RumbleResume__Fi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 0% of 3 constants
+0x80008250	INPUT_GetRumbleIntensity__Fi	INFERRED	high	2026-12-25	our name, from what the code does
+0x80008268	INPUT_QueueButtonEvent__Fsii	INFERRED	high	2026-12-25	our name, from what the code does
+0x800082EC	INPUT_QueueStickEvent__Fssff	INFERRED	high	2026-12-25	our name, from what the code does
+0x80008358	INPUT_QueueAnalogEvent__Fssf	INFERRED	high	2026-12-25	our name, from what the code does
+0x800083CC	INPUT_QueueConnectEvent__Fs	INFERRED	high	2026-12-25	our name, from what the code does
+0x80008444	INPUT_QueueDisconnectEvent__Fs	INFERRED	high	2026-12-25	our name, from what the code does
+0x80008508	MC_ConstructManager__FP19GCMemoryUnitManagerPc	INFERRED	medium	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000868C	MC_LoadResourceFile__FP19GCMemoryUnitManagerPc	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x80008894	MC_Update__FP19GCMemoryUnitManager	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x800089A8	MC_MountHandler__FP19GCMemoryUnitManager	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x80008D8C	MC_MountHandlerGetSavedGames__FP19GCMemoryUnitManager	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x80008FE8	MC_FormatHandler__FP19GCMemoryUnitManager	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x800090F8	MC_SaveGameHandler__FP19GCMemoryUnitManager	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x800093AC	MC_LoadGameHandler__FP19GCMemoryUnitManager	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x800095D0	MC_DeleteGameHandler__FP19GCMemoryUnitManager	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000982C	MC_ConvertCardResult__FP19GCMemoryUnitManageri	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x80009924	MC_PrepareTransfer__FP19GCMemoryUnitManagerii	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x80009AE0	MC_OpenSavedGameFile__FP19GCMemoryUnitManageri	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x80009C10	MC_ContinueRead__FP19GCMemoryUnitManagerPi	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x80009D6C	MC_ContinueWrite__FP19GCMemoryUnitManagerPi	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
 0x80009F5C	MEMORY_UNIT_Create__FPc	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers
 0x80009FAC	MEMORY_UNIT_Initialize__FPc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers
+0x8000A0C0	MEMORY_UNIT_EnableSerialCheck__Fi	INFERRED	medium	2026-12-25	our name, from what the code does
+0x8000A0EC	MEMORY_UNIT_DisableSerialCheck__Fi	INFERRED	medium	2026-12-25	our name, from what the code does
+0x8000A1A8	MEMORY_UNIT_GetFreeBlocks__Fv	PS2	high	2026-12-25	read; returns the free blocks of the active unit, called before MEMORY_UNIT_GetFreeFiles by the same two callers
+0x8000A1D0	MEMORY_UNIT_GetFreeFiles__Fv	PS2	high	2026-12-25	read; returns the free files of the active unit
 0x8000A1F8	MEMORY_UNIT_GetRequiredBlocks	INFERRED	medium	2026-12-25	read: writes the number of blocks that a save needs; was MEMORY_UNIT_GetSaveGameList, but it returns no list
+0x8000A3F8	MEMORY_UNIT_SetBrowserTitleText__FPc	PS2	high	2026-12-25	read; stores the title that is written to the file header
+0x8000A424	MC_ReleaseIconData__FPv	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000A468	MC_ResetUnit__FPv	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000A490	MC_CardRemovedCallback__Fii	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000A4D8	MC_DestroyManager__FPvi	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000A590	MC_SetComment__FPvPCc	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000A604	MC_IsUnitConnected__FPvi	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000A614	MC_IsActiveUnitConnected__FPv	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000A62C	MC_EnableSerialCheck__FPvi	INFERRED	medium	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000A680	MC_DisableSerialCheck__FPvi	INFERRED	medium	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000A6D0	MC_GetFreeBlocks__FPv	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000A6E8	MC_GetFreeFiles__FPv	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000A700	MC_SelectActiveUnit__FPviPUci	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000A810	MC_ReleaseActiveUnit__FPv	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000A8A4	MC_GetRequiredBlocks__FPviPii	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000A92C	MC_GetSavedGameDataSize__FPvi	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000A940	MC_FormatCard__FPv	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000A974	MC_SaveGame__FPviiPvPc	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000AA0C	MC_LoadGame__FPviiPv	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000AA7C	MC_DeleteGame__FPvii	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000AADC	MC_GetSavedGameList__FPviPiPv	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000AB44	MC_IsCommandComplete__FPv	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000AB78	MC_GetLastCommandValues__FPvPiPi	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000ABE4	MC_CompleteCommand__FPvii	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000ABFC	MC_RequestNewCommand__FPvi	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000ACD4	MC_IsCommandInProgress__FPc	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000ACEC	MC_SetRequestedCommandHandler__FPci	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000ADB0	MC_ProcessCardConnected__FiPc	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000ADE8	MC_ProcessCardDisconnected__FPcPc	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000AEB4	MC_StoreSerialNumber__FPc	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000AF48	MC_CompareSerialNumber__FPc	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000B004	MC_GetSlotOfUnit__FPci	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000B02C	MC_GetUnitOfSlot__FPci	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000B054	MC_ClearAvailableGamesList__FPc	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000B0C0	MC_MakeSavedGameFileName__FPciiPc	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000B104	MC_GetCommandName__FPcUi	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000B12C	MC_AppendToSector__FPcPCviPi	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000B19C	MC_CheckOpenResult__FPci	INFERRED	medium	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000B218	MC_CheckTransferResult__FPci	INFERRED	medium	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000B298	MC_SetIconData__FPcPCiPCv	INFERRED	high	2026-12-25	our name: method of the memory card manager, whose class name is not known; MC_ is the prefix of the module (MC_PRINT)
+0x8000C14C	VIDEO_InitModule__Fv	INFERRED	high	2026-12-25	our name, from what the code does; pair of VIDEO_KillModule
+0x8000C498	VIDEO_DampenFrameRate__Fv	PS2	high	2026-12-25	read; called after the flip like on PS2, evens out the frame time
+0x8000C5B8	VIDEO_PageFlip__Fi	INFERRED	high	2026-12-25	our name, from what the code does
 0x8000C94C	ENG_WaitForGraphicsSynch__Fv	PS2	high	2026-12-25	read: writes a token to the graphics chip and waits until it arrives; was ENG_BeginRenderMode by mistake
+0x8000CAA4	VRAM_AddTexture__FP8x_bitmap	INFERRED	high	2026-12-25	our name, from what the code does
+0x8000CB58	VRAM_InitTextureObject__FP8x_bitmapiP8GXTexObjP9GXTlutObjPi	INFERRED	high	2026-12-25	our name, from what the code does
+0x8000CF6C	VRAM_LoadTexture__FP8x_bitmapii	INFERRED	high	2026-12-25	our name, from what the code does
+0x8000D0A8	VRAM_Init__Fv	PS2	high	2026-12-25	read; 1 of 1 callers (ENG_Activate)
+0x8000D124	VRAM_KillModule__Fv	INFERRED	high	2026-12-25	our name, from what the code does
+0x8000D15C	VRAM_Register__FR8x_bitmap	PS2	high	2026-12-25	read; verify_names: agrees, 3 of 3 callers; the source passes a pointer
 0x8000D198	VRAM_UnRegister__FR8x_bitmap	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers
+0x8000D1D4	VRAM_Activate__FRC8x_bitmap	PS2	high	2026-12-25	read; the source passes a pointer
+0x8000D1FC	VRAM_ActivateStage__FRC8x_bitmapi	PS2	high	2026-12-25	read; 1 of 1 callers; the source passes a pointer
+0x8000D220	VRAM_ActivateTextureOnly__FP8x_bitmapi	INFERRED	high	2026-12-25	our name, from what the code does
+0x8000D244	VRAM_DeactivateStage__Fi	PS2	high	2026-12-25	read; 1 of 1 callers
+0x8000D26C	VRAM_SetStageWrapMode__Fiii	INFERRED	high	2026-12-25	our name, from what the code does
+0x8000D2D0	VRAM_SetWrapMode__Fii	PS2	high	2026-12-25	read
+0x8000D32C	VRAM_SetLODBias__Ff	INFERRED	high	2026-12-25	our name, from what the code does
 0x8000D390	__ct__11accum_timerFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
 0x8000D3C0	__dt__11accum_timerFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
 0x8000D3E8	Clear__11accum_timerFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callers, 100% of 3 constants
@@ -50,16 +199,713 @@ address	name	evidence	confidence	date	note
 0x80015884	x_format__Q25x_std6stringFPCce	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 6 of 6 callers, 0% of 3 constants
 0x80015938	__pl__5x_stdFRCQ25x_std6stringPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 6 callees, 2 of 2 callers
 0x80015E00	assign__Q25x_std6stringFPCcUi	PS2	medium	2026-12-25	matcher (callee), fair; code: 2 of 3 callees, 1 of 1 callers, 80% of 10 constants
+0x80016A84	DBClose	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80016A88	DBOpen	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80016A8C	DBWrite	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80016CEC	DBRead	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80016D78	DBQueryData	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80016E14	DBInitInterrupts	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80016E68	DBInitComm	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80016EE0	DBGHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80016F20	MWCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80016F5C	DBGReadStatus	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80017008	DBGWrite	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800170E4	DBGRead	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800171C0	DBGReadMailbox	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001726C	DBGEXIImm	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80017504	EXI2_Init	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80017508	EXI2_EnableInterrupts	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001750C	EXI2_Poll	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80017514	EXI2_ReadN	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001751C	EXI2_WriteN	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80017524	EXI2_Reserve	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80017528	EXI2_Unreserve	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001752C	AXInit	INFERRED	high	2026-12-25	library function; calls to it use this name
 0x80017560	AXQuit	INFERRED	high	2026-12-25	library function; the shutdown calls of all AX parts; was _InitSys by mistake
+0x80017594	__AXGetStackHead	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800175AC	__AXServiceCallbackStack	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80017620	__AXAllocInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800176D4	__AXAllocQuit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80017788	__AXPushFreeStack	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800177A8	__AXPushCallbackStack	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800177B8	__AXPopCallbackStack	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800177D4	__AXRemoveFromStack	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80017868	AXFreeVoice	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800178E8	AXAcquireVoice	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80017A5C	__AXAuxInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80017B40	__AXAuxQuit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80017B50	__AXGetAuxAInput	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80017B84	__AXGetAuxAInputDpl2	INFERRED	medium	2026-12-25	library function; calls to it use this name
+0x80017BA4	__AXGetAuxAOutput	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80017BC0	__AXGetAuxAOutputDpl2R	INFERRED	medium	2026-12-25	library function; calls to it use this name
+0x80017BE0	__AXGetAuxAOutputDpl2Ls	INFERRED	medium	2026-12-25	library function; calls to it use this name
+0x80017C00	__AXGetAuxAOutputDpl2Rs	INFERRED	medium	2026-12-25	library function; calls to it use this name
+0x80017C20	__AXGetAuxBInput	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80017C54	__AXGetAuxBOutput	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80017C70	__AXGetAuxBForDPL2	INFERRED	medium	2026-12-25	library function; calls to it use this name
+0x80017C8C	__AXGetAuxBOutputDPL2	INFERRED	medium	2026-12-25	library function; calls to it use this name
+0x80017CA8	__AXProcessAux	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80017EE4	AXRegisterAuxACallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80017EF0	__AXGetCommandListCycles	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80017EF8	__AXGetCommandListAddress	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80017F34	__AXNextFrame	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800185E4	__AXClInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80018608	__AXClQuit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001860C	AXSetMode	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80018620	__AXOutNewFrame	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800187A8	__AXOutAiCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80018810	__AXDSPInitCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001881C	__AXDSPResumeCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80018874	__AXDSPDoneCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80018880	__AXOutInitDSP	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80018944	__AXOutInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80018C84	__AXOutQuit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80018CD8	AXRegisterCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80018CE0	__AXGetStudio	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80018CEC	__AXPrintStudio	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800190E4	__AXSPBInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80019110	__AXSPBQuit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80019114	__AXDepopVoice	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800191A8	__AXGetNumVoices	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800191B0	__AXServiceVPB	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800198AC	__AXSyncPBs	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80019B14	__AXGetPBs	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80019B20	__AXSetPBDefault	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80019B5C	__AXVPBInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80019D58	__AXVPBQuit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80019D5C	AXSetVoiceSrcType	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80019E20	AXSetVoiceState	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80019E7C	AXSetVoiceType	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80019EC8	AXSetVoiceAddr	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80019FD8	AXSetVoiceAdpcm	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A07C	AXSetVoiceSrc	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A114	AXSetVoiceSrcRatio	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A1AC	AXSetVoiceAdpcmLoop	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A218	__AXGetCurrentProfile	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A260	PPCMfmsr	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A268	PPCMtmsr	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A270	PPCMfhid0	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A278	PPCMthid0	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A280	PPCMfl2cr	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A288	PPCMtl2cr	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A290	PPCMtdec	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A298	PPCSync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A2A0	PPCHalt	INFERRED	high	2026-12-25	library function; calls to it use this name
 0x8001A2B4	PPCMfhid2	INFERRED	high	2026-12-25	library function; one instruction, mfhid2; was Clear__17CRealTimeProfilerFv by mistake
+0x8001A2C4	PPCMfwpar	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A2D8	PPCDisableSpeculation	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A300	PPCSetFpNonIEEEMode	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A308	__CARDDefaultApiCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A30C	__CARDSyncCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A340	__CARDExtHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A418	__CARDExiHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A530	__CARDTxHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A5D8	__CARDUnlockedHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A65C	__CARDEnableInterrupt	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A71C	__CARDReadStatus	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A80C	__CARDClearStatus	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A8B8	TimeoutHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001A95C	Retry	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001AB88	UnlockedCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001AC98	__CARDStart	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001AE4C	__CARDReadSegment	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001AF80	__CARDWritePage	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001B09C	__CARDEraseSector	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001B17C	CARDInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001B218	__CARDSetDiskID	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001B250	__CARDGetControlBlock	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001B308	__CARDPutControlBlock	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001B36C	CARDGetResultCode	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001B39C	CARDFreeBlocks	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001B4EC	__CARDSync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001B584	OnReset_8001B584	INFERRED	high	2026-12-25	library function; calls to it use this name; static function, the library has several with this name
+0x8001B5D4	__CARDGetFatBlock	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001B5DC	WriteCallback_8001B5DC	INFERRED	high	2026-12-25	library function; calls to it use this name; static function, the library has several with this name
+0x8001B6B0	EraseCallback_8001B6B0	INFERRED	high	2026-12-25	library function; calls to it use this name; static function, the library has several with this name
+0x8001B778	__CARDAllocBlock	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001B890	__CARDFreeBlock	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001B92C	__CARDUpdateFatBlock	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001B9D8	__CARDGetDirBlock	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001B9E0	WriteCallback_8001B9E0	INFERRED	high	2026-12-25	library function; calls to it use this name; static function, the library has several with this name
+0x8001BAB0	EraseCallback_8001BAB0	INFERRED	high	2026-12-25	library function; calls to it use this name; static function, the library has several with this name
+0x8001BB78	__CARDUpdateDir	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001BC3C	__CARDCheckSum	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001BDEC	VerifyID	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001C070	VerifyDir	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001C2B0	VerifyFAT	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001C534	__CARDVerify	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001C5C0	CARDCheckExAsync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001CB50	CARDCheckAsync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001CB78	IsCard	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001CC44	CARDProbeEx	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001CDC0	DoMount	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001D1D0	__CARDMountCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001D2D8	CARDMountAsync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001D478	DoUnmount	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001D514	CARDUnmount	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001D5C0	FormatCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001D704	__CARDFormatRegionAsync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001DD5C	CARDFormatAsync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001DDA4	__CARDCompareFileName	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001DE0C	__CARDAccess	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001DEA4	__CARDIsPublic	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001DED4	__CARDGetFileNo	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001E024	CARDOpen	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001E19C	CARDClose	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001E1F0	__CARDIsOpened	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001E1F8	CreateCallbackFat	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001E328	CARDCreateAsync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001E548	CARDCreate	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001E590	__CARDSeek	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001E748	ReadCallback_8001E748	INFERRED	high	2026-12-25	library function; calls to it use this name; address added, the name is too general
+0x8001E878	CARDReadAsync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001E9C0	WriteCallback_8001E9C0	INFERRED	high	2026-12-25	library function; calls to it use this name; static function, the library has several with this name
+0x8001EB30	EraseCallback_8001EB30	INFERRED	high	2026-12-25	library function; calls to it use this name; static function, the library has several with this name
+0x8001EBE0	CARDWriteAsync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001ECF4	DeleteCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001ED98	CARDDeleteAsync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001EEA8	UpdateIconOffsets	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001F0A0	CARDGetStatus	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001F1CC	CARDSetStatusAsync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001F340	CARDSetStatus	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001F388	CARDGetSerialNo	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001F44C	bitrev	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001F5B8	ReadArrayUnlock	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001F6FC	DummyLen	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8001F7C0	__CARDUnlock	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80020318	InitCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80020388	DoneCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800206AC	BlockReadCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80020788	__CARDRead	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800207EC	BlockWriteCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800208C8	__CARDWrite	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002092C	DBInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80020954	__DBExceptionDestinationAux	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002099C	__DBExceptionDestination	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800209AC	__DBIsExceptionMarked	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800209C8	DBPrintf	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80020A18	DSPCheckMailToDSP	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80020A28	DSPCheckMailFromDSP	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80020A38	DSPReadMailFromDSP	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80020A50	DSPSendMailToDSP	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80020A64	DSPInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80020B1C	DSPCheckInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80020B24	DSPReset	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80020B6C	DSPHalt	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80020BAC	DSPGetDMAStatus	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80020BBC	DSPAddTask	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80020C2C	DSPAssertTask	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80020CF4	__DSP_debug_printf	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80020D44	__DSPHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80021168	__DSP_exec_task	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80021308	__DSP_boot_task	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80021494	__DSP_insert_task	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80021534	__DSP_remove_task	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800215C8	__DVDFSInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80021600	DVDConvertPathToEntrynum	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800218F4	DVDOpen	INFERRED	high	2026-12-25	library function; calls to it use this name
 0x800219BC	DVDClose	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800219E0	entryToPath	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80021B40	DVDGetCurrentDir	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80021C04	DVDReadAsyncPrio	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80021CC4	cbForReadAsync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80021CF4	DVDInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80021DF0	stateReadingFST	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80021E44	cbForStateReadingFST	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80021EC4	cbForStateError	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80021F6C	stateTimeout	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80022008	stateGettingError	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80022030	CategorizeError	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800220E4	cbForStateGettingError	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80022378	cbForUnrecoveredError	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800223E0	cbForUnrecoveredErrorRetry	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80022478	stateGoToRetry	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800224A0	cbForStateGoToRetry	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800225F8	stateCheckID	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800226DC	stateCheckID3	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80022710	stateCheckID2	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80022748	cbForStateCheckID1	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002285C	cbForStateCheckID2	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80022900	cbForStateCheckID3	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800229FC	AlarmHandler_800229FC	INFERRED	high	2026-12-25	library function; calls to it use this name; static function, the library has several with this name
+0x80022A40	stateCoverClosed	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80022B0C	stateCoverClosed_CMD	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80022B3C	cbForStateCoverClosed	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80022BAC	stateMotorStopped	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80022BD4	cbForStateMotorStopped	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80022CB8	stateReady	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80022F00	stateBusy	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800231C0	cbForStateBusy	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80023794	DVDReadAbsAsyncPrio	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80023870	DVDReadAbsAsyncForBS	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80023940	DVDReadDiskID	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80023A14	DVDInquiryAsync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80023AE4	DVDReset	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80023B28	DVDGetDriveStatus	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80023BD4	DVDSetAutoInvalidation	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80023BE4	DVDCancelAsync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80023E54	DVDCancel	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80023F00	cbForCancelSync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80023F24	DVDGetCurrentDiskID	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80023F2C	DVDCheckDisk	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80024010	__DVDPrepareResetAsync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002412C	__DVDClearWaitingQueue	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80024164	__DVDPushWaitingQueue	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800241CC	__DVDPopWaitingQueue	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002426C	__DVDCheckWaitingQueue	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800242C4	__DVDDequeueWaitingQueue	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80024324	ErrorCode2Num	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80024440	__DVDStoreErrorCode	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800244BC	cb_800244BC	INFERRED	high	2026-12-25	library function; calls to it use this name; address added, the name is too general
+0x80024594	__fstLoad	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800246FC	__DVDInitWA	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002473C	__DVDInterruptHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80024A30	AlarmHandler_80024A30	INFERRED	high	2026-12-25	library function; calls to it use this name; static function, the library has several with this name
+0x80024AB4	AlarmHandlerForTimeout	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80024B24	Read_80024B24	INFERRED	high	2026-12-25	library function; calls to it use this name; address added, the name is too general
+0x80024C34	SeekTwiceBeforeRead	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80024CB4	DVDLowRead	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80024F4C	DVDLowSeek	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80024FE0	DVDLowWaitCoverClose	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002500C	DVDLowReadDiskID	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800250B0	DVDLowStopMotor	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002513C	DVDLowRequestError	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800251C8	DVDLowInquiry	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80025264	DVDLowAudioStream	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800252FC	DVDLowRequestAudioStatus	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80025388	DVDLowAudioBufferConfig	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80025424	DVDLowReset	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800254E0	DVDLowBreak	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800254F4	DVDLowClearCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002550C	__DVDLowSetWAType	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80025550	SetExiInterruptMask	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80025644	EXIImm	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800258A0	EXIImmEx	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80025940	EXIDma	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80025A2C	EXISync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80025C64	EXIClearInterrupts	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80025CAC	EXISetExiCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80025D28	__EXIProbe	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80025E9C	EXIProbe	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80025F1C	EXIProbeEx	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80025FD0	EXIAttach	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800260DC	EXIDetach	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80026198	EXISelect	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800262C4	EXIDeselect	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800263D4	EXIIntrruptHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002649C	TCIntrruptHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800266B4	EXTIntrruptHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002677C	EXIInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80026890	EXILock	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80026984	EXIUnlock	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80026A60	EXIGetState	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80026A78	UnlockedHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80026AA0	EXIGetID	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80026E1C	InitializeUART	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80026E8C	WriteUARTN	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002708C	__GXDefaultTexRegionCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80027108	__GXDefaultTlutRegionCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002817C	GXCPInterruptHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80028324	GXInitFifoPtrs	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80028394	GXInitFifoLimits	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80028628	GXGetFifoPtrs	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800286C0	GXEnableBreakPt	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800287A4	__GXFifoReadEnable	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800287CC	__GXFifoReadDisable	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800287F0	__GXFifoLink	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80028834	__GXWriteFifoIntEnable	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80028880	__GXWriteFifoIntReset	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800288CC	__GXCleanGPFifo	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800289D0	GXGetGPFifo	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800289D8	GXRedirectWriteGatherPipe	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80028ADC	GXRestoreWriteGatherPipe	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80028C90	__GXXfVtxSpecs	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80028DE8	GXSetVtxDesc	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80029148	GXSetVtxDescv	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800294CC	__GXSetVCD	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80029520	__GXCalculateVLim	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80029644	GXGetVtxDesc	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800297F8	GXClearVtxDesc	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80029844	GXSetVtxAttrFmt	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80029BA0	GXSetVtxAttrFmtv	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80029F1C	__GXSetVAT	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80029FB8	GXGetVtxAttrFmt	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002A200	GXSetArray	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002A28C	GXInvalidateVtxCache	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002A29C	GXSetTexCoordGen2	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002A56C	GXSetNumTexGens	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002A62C	GXFlush	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002A688	GXAbortFrame	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002A754	GXSetDrawSync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002A80C	GXReadDrawSync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002A818	GXDrawDone	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002A898	GXPixModeSync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002A8BC	GXTexModeSync	INFERRED	medium	2026-12-25	library function; calls to it use this name
+0x8002A8E0	GXPokeAlphaMode	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002A8F4	GXPokeAlphaRead	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002A908	GXPokeAlphaUpdate	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002A924	GXPokeBlendMode	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002A9AC	GXPokeColorUpdate	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002A9C8	GXPokeDstAlpha	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002A9DC	GXPokeDither	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002A9F8	GXPokeZMode	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002AA20	GXTokenInterruptHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002AAA8	GXFinishInterruptHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002ABAC	__GXSetDirtyState	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002AC4C	GXBegin	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002AD3C	__GXSendFlushPrim	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002ADC4	GXSetLineWidth	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002AE1C	GXSetPointSize	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002AE70	GXEnableTexOffsets	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002AED4	GXSetCullMode	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002AF24	GXSetCoPlanar	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002AF68	__GXSetGenMode	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002AF8C	GXSetDispCopySrc	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002B04C	GXSetTexCopySrc	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002B10C	GXSetDispCopyDst	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002B150	GXSetTexCopyDst	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002B2C0	GXSetDispCopyFrame2Field	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002B2EC	GXSetCopyClamp	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002B368	GXGetNumXfbLines	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002B3F8	GXGetYScaleFactor	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002B630	GXSetDispCopyYScale	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002B704	GXSetCopyClear	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002B76C	GXSetCopyFilter	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002B994	GXSetDispCopyGamma	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002B9B0	GXCopyDisp	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002BB20	GXCopyTex	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002BCB0	GXClearBoundingBox	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002BCE8	GXInitLightAttnA	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002BCF8	GXInitLightAttnK	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002BD08	GXInitLightSpot	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002BE88	GXInitLightDistAttn	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002BF58	GXInitLightPos	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002BF68	GXInitLightDir	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002BF84	GXInitLightColor	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002BFAC	GXLoadLightObjImm	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002C0F4	GXSetChanAmbColor	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002C25C	GXSetChanMatColor	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002C3C4	GXSetNumChans	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002C410	GXSetChanCtrl	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002C5F4	__GXGetTexTileShift	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002C658	GXGetTexBufferSize	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002C7B4	__GetImageTileCount	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002C87C	GXInitTexObj	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002CAF0	GXInitTexObjCI	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002CB38	GXInitTexObjLOD	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002CCCC	GXGetTexObjFmt	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002CCD4	GXLoadTexObjPreLoaded	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002CE7C	GXLoadTexObj	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002CED0	GXInitTlutObj	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002CF18	GXLoadTlut	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002D11C	GXInvalidateTexAll	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002D164	GXSetTexRegionCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002D178	GXSetTlutRegionCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002D18C	__SetSURegs	INFERRED	medium	2026-12-25	library function; calls to it use this name
+0x8002D258	__GXSetSUTexRegs	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002D614	GXSetTevIndirect	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002D6B0	GXSetIndTexMtx	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002D810	GXSetIndTexCoordScale	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002D9E4	GXSetIndTexOrder	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002DB1C	GXSetNumIndStages	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002DB48	GXSetTevDirect	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002DB90	GXSetTevIndWarp	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002DBF4	__GXUpdateBPMask	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002DCE4	GXSetTevOp	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002DE88	GXSetTevColorIn	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002DF08	GXSetTevAlphaIn	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002DF8C	GXSetTevColorOp	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002E04C	GXSetTevAlphaOp	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002E10C	GXSetTevColor	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002E180	GXSetTevColorS10	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002E1F4	GXSetTevKColor	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002E268	GXSetTevKColorSel	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002E2D4	GXSetTevKAlphaSel	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002E340	GXSetTevSwapMode	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002E398	GXSetTevSwapModeTable	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002E438	GXSetAlphaCompare	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002E488	GXSetZTexture	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002E50C	GXSetTevOrder	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002E6E8	GXSetNumTevStages	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002E71C	GXSetFog	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002E8CC	GXSetFogRangeAdj	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002E9CC	GXSetBlendMode	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002EAD0	GXSetColorUpdate	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002EB10	GXSetAlphaUpdate	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002EB50	GXSetZMode	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002EBC8	GXSetZCompLoc	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002EC08	GXSetPixelFmt	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002ED18	GXSetDither	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002ED58	GXSetDstAlpha	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002EDAC	GXSetFieldMask	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002EDE4	GXSetFieldMode	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002EE64	GXSetProjection	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002EF38	GXGetProjectionv	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002EFB0	WriteMTXPS4x3	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002EFE4	WriteMTXPS3x3from3x4	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002F018	WriteMTXPS4x2	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002F03C	GXLoadPosMtxImm	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002F078	GXLoadNrmMtxImm	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002F0B8	GXSetCurrentMtx	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002F0F4	GXLoadTexMtxImm	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002F178	GXSetViewportJitter	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002F294	GXSetViewport	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002F2B8	GXSetScissor	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002F368	GXSetScissorBoxOffset	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002F3AC	GXSetClipMode	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002F3D4	__GXSetMatrixIndex	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002F458	GXSetGPMetric	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002FCF0	GXReadGPMetric	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002FE3C	GXClearGPMetric	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002FE4C	__GXSetRange	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002FE50	PSMTXIdentity	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002FE7C	PSMTXCopy	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002FEB0	PSMTXConcat	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8002FF7C	PSMTXInvXpose	INFERRED	medium	2026-12-25	library function; calls to it use this name
+0x80030044	PSMTXTrans	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80030078	PSMTXScale	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800300A0	C_MTXLightPerspective	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003016C	C_MTXOrtho	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80030204	OSGetConsoleType	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003022C	ClearArena	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80030354	InquiryCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80030390	OSInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80030748	OSExceptionInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800309C8	__OSDBIntegrator	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800309EC	__OSDBJump	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800309F0	__OSSetExceptionHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80030A0C	__OSGetExceptionHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80030A20	OSExceptionVector	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80030ABC	OSDefaultExceptionHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80030B14	__OSPSInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80030B4C	__OSGetDIConfig	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80030B60	OSInitAlarm	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80030BAC	OSCreateAlarm	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80030BB8	InsertAlarm	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80030E08	OSSetAlarm	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80030E70	OSCancelAlarm	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80030F8C	DecrementerExceptionCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800311BC	DecrementerExceptionHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003120C	DLInsert	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800312B8	OSAllocFromHeap	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800313B4	OSFreeToHeap	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80031430	OSSetCurrentHeap	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80031440	OSInitAlloc	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800314B0	OSCreateHeap	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003151C	OSGetArenaHi	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80031524	OSGetArenaLo	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003152C	OSSetArenaHi	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80031534	OSSetArenaLo	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003153C	__OSInitAudioSystem	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800316F8	__OSStopAudioSystem	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800317D0	DCEnable	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800317E4	DCInvalidateRange	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80031814	DCFlushRange	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80031848	DCStoreRange	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003187C	DCFlushRangeNoSync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800318AC	DCZeroRange	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800318DC	ICInvalidateRange	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80031914	ICFlashInvalidate	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80031924	ICEnable	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80031938	__LCEnable	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80031A04	LCEnable	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80031A3C	LCDisable	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80031A64	LCStoreBlocks	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80031A88	LCStoreData	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80031B34	LCQueueWait	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80031B4C	L2GlobalInvalidate	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80031BE4	DMAErrorHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80031D44	__OSCacheInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80031E38	__OSLoadFPUContext	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80031F5C	__OSSaveFPUContext	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80032084	OSLoadFPUContext	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003208C	OSSaveFPUContext	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80032094	OSSetCurrentContext	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800320F0	OSGetCurrentContext	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800320FC	OSSaveContext	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003217C	OSLoadContext	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80032254	OSGetStackPointer	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003225C	OSClearContext	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80032280	OSDumpContext	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80032528	OSSwitchFPUContext	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800325AC	__OSContextInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800325F4	OSReport	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80032674	OSPanic	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800327A0	OSSetErrorHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800327BC	__OSUnhandledException	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800329BC	OSGetFontEncode	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80032A14	OSDisableInterrupts	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80032A28	OSEnableInterrupts	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80032A3C	OSRestoreInterrupts	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80032A60	__OSSetInterruptHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80032A7C	__OSGetInterruptHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80032A90	__OSInterruptInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80032B04	SetInterruptMask	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80032DDC	__OSMaskInterrupts	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80032E64	__OSUnmaskInterrupts	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80032EEC	__OSDispatchInterrupt	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80033230	ExternalInterruptHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80033280	__OSModuleInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80033298	OnReset_80033298	INFERRED	high	2026-12-25	library function; calls to it use this name; static function, the library has several with this name
+0x800332D4	MEMIntrruptHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80033340	Config24MB	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800333C0	Config48MB	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80033440	RealMode	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80033458	__OSInitMemoryProtection	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80033578	OSRegisterResetFunction	INFERRED	high	2026-12-25	library function; calls to it use this name
 0x800335FC	Reset	INFERRED	medium	2026-12-25	library function; the hardware reset of OSReset; was thunk_FUN_80033600
+0x8003366C	__OSDoHotReset	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800336B4	OSResetSystem	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003392C	OSGetResetCode	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003395C	__OSResetSWInterruptHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80033A50	OSGetResetButtonState	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80033CE8	OSGetResetSwitchState	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80033D08	WriteSramCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80033D68	WriteSram	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80033E80	__OSInitSram	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80033FB4	__OSLockSram	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80034010	__OSLockSramEx	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003406C	UnlockSram	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80034374	__OSUnlockSram	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80034398	__OSUnlockSramEx	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800343BC	__OSSyncSram	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800343CC	OSGetSoundMode	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003444C	OSSetSoundMode	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800344F0	OSGetLanguage	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003455C	OSGetWirelessID	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800345E0	OSSetWirelessID	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003468C	SystemCallVector	INFERRED	medium	2026-12-25	library function; calls to it use this name
+0x800346AC	__OSInitSystemCall	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80034710	__OSThreadInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80034838	OSInitThreadQueue	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80034848	OSGetCurrentThread	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80034854	OSDisableScheduler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80034894	OSEnableScheduler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800348D4	UnsetRun	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003493C	__OSGetEffectivePriority	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80034978	SetEffectivePriority	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80034B38	SelectThread	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80034D38	__OSReschedule	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80034D68	OSCancelThread	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80034F24	OSResumeThread	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800351AC	OSSuspendThread	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003531C	OSSleepThread	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80035408	OSWakeupThread	INFERRED	high	2026-12-25	library function; calls to it use this name
 0x8003550C	OSGetTime	INFERRED	high	2026-12-25	library function; the loop that reads the time base; the PS2 build has x_GetTimerTicks__Fv in its place
+0x80035524	OSGetTick	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003552C	__OSGetSystemTime	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80035590	abort	INFERRED	medium	2026-12-25	library function; calls to it use this name
 0x800355B0	exit	INFERRED	high	2026-12-25	library function; was Exit
 0x80035604	_ExitProcess	INFERRED	high	2026-12-25	library function; was _Exit
+0x80035624	__OSUnlockAllMutex	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80035694	Run_80035694	INFERRED	medium	2026-12-25	library function; calls to it use this name; address added, the name is too general
+0x800356D4	Callback_800356D4	INFERRED	medium	2026-12-25	library function; calls to it use this name; address added, the name is too general
+0x800356E0	__OSReboot	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800358A0	UpdateOrigin	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80035A44	PADOriginCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80035B08	PADOriginUpdateCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80035BC8	PADProbeCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80035CA0	PADTypeAndStatusCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80035FCC	PADReceiveCheckCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80036100	PADReset	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80036200	PADRecalibrate	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80036304	PADInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80036514	PADRead	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800368C0	PADControlAllMotors	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80036978	PADControlMotor	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80036A1C	PADSetSpec	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80036A7C	SPEC0_MakeStatus	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80036BF0	SPEC1_MakeStatus	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80036D64	SPEC2_MakeStatus	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003715C	PADSetAnalogMode	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800371D0	OnReset_800371D0	INFERRED	high	2026-12-25	library function; calls to it use this name; static function, the library has several with this name
+0x80037364	SamplingHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800373C4	PADSetSamplingCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80037418	__PADDisableRecalibration	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80037494	SIBusy	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800374B4	SIIsChanBusy	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800374F0	CompleteTransfer	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800377EC	SIInterruptHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80037B30	SIEnablePollingInterrupt	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80037BC8	SIRegisterPollingHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80037C94	SIUnregisterPollingHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80037D88	SIInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80037E2C	__SITransfer	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80038038	SIGetStatus	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800380B4	SISetCommand	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800380C8	SITransferCommands	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800380D8	SISetXY	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80038144	SIEnablePolling	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800381E0	SIDisablePolling	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003824C	SIGetResponseRaw	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80038320	SIGetResponse	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800383E4	AlarmHandler_800383E4	INFERRED	high	2026-12-25	library function; calls to it use this name; static function, the library has several with this name
+0x80038470	SITransfer	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800385DC	GetTypeCallback	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80038874	SIGetType	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80038A38	SIGetTypeAsync	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80038B74	SISetSamplingRate	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80038C58	SIRefreshSamplingRate	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80038C7C	__VIRetraceHandler	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80038EA4	getTiming	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80038F34	__VIInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003912C	VIInit	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800395A4	VIWaitForRetrace	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800395F8	setFbbRegs	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x800398CC	setVerticalRegs	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x80039A6C	VIConfigure	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003A208	VIFlush	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003A324	VISetNextFrameBuffer	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003A390	VISetBlack	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003A40C	VIGetRetraceCount	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003A414	getCurrentFieldEvenOdd	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003A47C	VIGetNextField	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003A524	VIGetCurrentLine	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003A5BC	VIGetTvFormat	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003A638	tolower	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003A72C	strround	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003A788	strrev	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003A7D4	itoa	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003A850	fftoa	INFERRED	medium	2026-12-25	library function; calls to it use this name
+0x8003C078	vprintf	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003C0AC	vsprintf	INFERRED	medium	2026-12-25	library function; calls to it use this name; turned down before, new evidence: same body as x_sprintf without va_start, same size (0x5C) as in two other games
+0x8003C108	memchr	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003C1C8	memcmp	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003C258	memcpy	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003C2FC	memmove	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003C3E8	memset	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003C47C	strlen	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003C4E8	strncpy	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003C5B4	_localeconv_r	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003C5C0	localeconv	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003C5E4	_mbtowc_r	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003C638	strcmp	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003C6E0	fmod	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003CA6C	log10	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003CB98	floor	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003CD04	cosf	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003CDE0	tanf	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003CE60	log	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003D0F0	__kernel_cosf	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003D1D8	__kernel_sinf	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003D284	__kernel_tanf	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003D4A8	__ieee754_rem_pio2f	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003D7F8	fabsf	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003D81C	__kernel_rem_pio2f	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003E0A8	floorf	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003E180	scalbnf	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003E29C	copysignf	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003E2D0	__do_global_ctors	INFERRED	high	2026-12-25	library function; calls to it use this name
 0x8003E360	__main	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003E394	__ashldi3	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003E3D4	__ashrdi3	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003E414	__divdi3	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003EA00	__lshrdi3	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003EA40	__moddi3	INFERRED	high	2026-12-25	library function; calls to it use this name
 0x8003EF84	__udivdi3	INFERRED	high	2026-12-25	library function; calls to it use this name
 0x8003F49C	__umoddi3	INFERRED	high	2026-12-25	library function; calls to it use this name
+0x8003F964	ShowSplashScreen__Fv	INFERRED	high	2026-12-25	our name, from what the code does
+0x8003FDE4	InstallGameAllocator__Fv	INFERRED	medium	2026-12-25	our name, from what the code does
 0x8003FE5C	__ct__5CGameFPCc	PS2	high	2026-12-25	source and matcher agree; code agrees: 13 of 13 callees, 1 of 1 callers, 55% of 45 constants
 0x800401C4	__dt__5CGameFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 7 of 7 callees, 1 of 1 callers, 31% of 29 constants
 0x80040440	PrepareStandbyLevel__5CGameFPCciiP6CActor	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller-order): 7 of 7 callees, 1 of 1 callers, 33% of 18 constants
@@ -73,6 +919,8 @@ address	name	evidence	confidence	date	note
 0x800416C0	RemoveEmptyLevels__5CGameFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 1 of 1 callers, 0% of 8 constants
 0x800417F8	Update__5CGameFf	PS2	high	2026-12-25	matcher (table), strong; code: 15 of 15 callees, 1 of 1 callers, 27% of 48 constants
 0x80041BB0	DoUpdate__5CGameFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (string): 1 texts, 5 of 6 callees, 1 of 1 callers, 7% of 26 constants
+0x80041DD4	TriggerCausesForLevelsFinishedLoading__5CGameFv	PS2	high	2026-12-25	read; same place in CGame::Update, 1 of 1 callers
+0x80041FF8	RestartLevel__5CGameFPCc	PS2	high	2026-12-25	read; slot of the method table; verify_names: agrees
 0x80042150	Render__5CGameFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 21% of 23 constants
 0x80042504	SetGlobalRenderFlags__5CGameFUi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 4 of 4 callers, 13% of 15 constants
 0x80042604	RemovePathLead__5CGameFPc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees, 1 of 1 callers, 100% of 11 constants
@@ -85,6 +933,8 @@ address	name	evidence	confidence	date	note
 0x80042CB8	DeleteStandbyLevel__5CGameFPCc	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 1 of 1 callers, 50% of 4 constants
 0x80042D64	MoveLevelsToStandby__5CGameFUiUi	PS2	high	2026-12-25	matcher (callee), strong; code: 2 of 2 callees, 1 of 1 callers, 55% of 9 constants
 0x80042EAC	CancelLevelLoad__5CGameFPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
+0x80042FBC	SetPreviousLevelName__5CGameFPCc	PS2	high	2026-12-25	read; 1 of 1 callers; CGame::RestartLevel loads this name
+0x80042FE4	LoadDebugFrontEndLevel__5CGameFv	PS2	medium	2026-12-25	slot 36 of the method table, both neighbours equal; empty
 0x80043048	DeleteLevel__5CGameFP6CLevel	PS2	high	2026-12-25	read: the code does what the name says; 2 of 2 callees, 4 of 4 callers agree
 0x80043114	FlushMemory__5CGameFv	PS2	high	2026-12-25	read: the code does what the name says; was DeleteLevel__5CGameFP6CLevel by mistake, which is 0x80043048
 0x80043160	AdjustedUpdateTime__5CGameCFf	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -96,6 +946,9 @@ address	name	evidence	confidence	date	note
 0x80043490	RemoveLevel__5CGameFP6CLevel	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): nothing to compare
 0x800434BC	RemoveLevelsExcept__5CGameFP6CLevel	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 0% of 3 constants
 0x80043540	Print__5CGameCFPCcii	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x80043544	CreateLinkCause__5CGameFPCc	PS2	high	2026-12-25	slot 22 of the method table; the override of CJinxedGame calls it
+0x80043568	CreateLinkEvent__5CGameFPCc	PS2	high	2026-12-25	slot 23 of the method table; the override of CJinxedGame calls it
+0x8004358C	CreateLinkConditional__5CGameFPCc	PS2	high	2026-12-25	slot 24 of the method table; the override of CJinxedGame calls it
 0x800435B0	GetLightingParameters__5CGameCFR19CLightingParameters	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x800435B4	CreateMaterial__5CGameFPCc	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
 0x800435EC	CreateActorModeDetails__5CGameCFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
@@ -103,6 +956,7 @@ address	name	evidence	confidence	date	note
 0x800437CC	RemovePathLead__5CGameFRQ25x_std6string	PS2	medium	2026-12-25	matcher (fingerprint), fair; code: 3 of 3 callees, 100% of 4 constants
 0x80043848	Version__5CGameCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (table): other texts
 0x800438AC	TopmostLevel__5CGameCFUiii	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 22% of 9 constants
+0x80043970	FindLevelById__5CGameFi	INFERRED	high	2026-12-25	class is in the PS2 build, the method name is ours
 0x80043A28	CreatePath__5CGameCFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x80043A50	CreatePathNode__5CGameCFv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 2 callees
 0x80043A78	CreateNavigationNode__5CGameCFv	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
@@ -118,11 +972,13 @@ address	name	evidence	confidence	date	note
 0x80043E58	TriggerHistoryLinksInLevels__5CGameFUiiP6CLevel	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 2 of 2 callers, 12% of 8 constants
 0x80043FE4	ShouldActorUpdate__5CGameFP6CLevelP6CActor	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x80043FEC	PushPendingLevel__5CGameFPCcii	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 3 of 4 callees, 1 of 1 callers, 75% of 4 constants
+0x800440C4	ClearPendingLevels__5CGameFv	PS2	high	2026-12-25	read; the caller prints "Level: clear stack"
 0x80044104	PrelistedLevelCount__5CGameCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callers, 66% of 3 constants
 0x80044120	PrelistedLevelName__5CGameCFi	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 100% of 3 constants
 0x8004414C	AssignMemoryUnitData__5CGameFR15CMemoryUnitData	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (table): nothing to compare
 0x80044150	HandleSaveDataComplete__5CGameFR15CMemoryUnitData	PS2	high	2026-12-25	slot of the method table: the same slot is HandleSaveDataComplete in related classes; class from the tables that hold the function; this PS2 function exists
 0x80044154	HandleLoadDataComplete__5CGameFR15CMemoryUnitData	PS2	high	2026-12-25	slot of the method table: the same slot is HandleLoadDataComplete in related classes; class from the tables that hold the function; this PS2 function exists
+0x8004415C	HandleDeleteDataComplete__5CGameFR15CMemoryUnitData	PS2	high	2026-12-25	slot 44: CJinxedGame::HandleDeleteDataComplete overrides it; empty
 0x80044160	HandleCheckAvailableSpaceComplete__5CGameFR15CMemoryUnitData	PS2	high	2026-12-25	slot of the method table: the same slot is HandleCheckAvailableSpaceComplete in related classes; class from the tables that hold the function; this PS2 function exists
 0x80044164	HandleFormatComplete__5CGameFR15CMemoryUnitData	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x80044168	HandleCheckFileExistComplete__5CGameFR15CMemoryUnitData	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
@@ -132,8 +988,12 @@ address	name	evidence	confidence	date	note
 0x800441EC	PrepareLevelSelectionList__5CGameFRQ25x_std80vector<Q25CGame15CPrelistedLevel,Q25x_std36allocator<Q25CGame15CPrelistedLevel>>	PS2	high	2026-12-25	matcher (string), strong; code: 1 texts, 4 of 4 callees, 66% of 3 constants
 0x8004429C	LevelDebugDisplayName__5CGameCFPCc	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x800442A4	FingeredLevelFileName__5CGameCFv	PS2	high	2026-12-25	read: returns the string at 228 of CGame that 0x800442AC sets, and the callers use it as a level name; was CShadowManager::IsCollectingShadows by mistake
+0x800442AC	SetFingeredLevelFileName__5CGameFPCc	PS2	high	2026-12-25	read; the caller prints "Level: finger %s"
 0x800442D0	ReplacementFont__5CGameCFPCcPc	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
+0x800442D8	IsLevelPushScheduled__5CGameFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
 0x800442F0	CreateDeity__5CGameFPCcPCcPCc	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees
+0x80044330	CleanLevels__5CGameFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours; the caller prints "Level: clean"
+0x8004440C	ParticleSystemMemory__5CGameFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours; slot 51: the override of CJinxedGame returns its particle memory
 0x80044414	MakeDeity__FPCcPCcPCc	PS2	medium	2026-12-25	matcher (caller), fair; code: 2 of 2 callees
 0x80044584	__vd__19CGameClassAllocatorFPv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
 0x80044778	__ct__16CGameControllersFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callers, 80% of 5 constants

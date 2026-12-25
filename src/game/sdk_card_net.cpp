@@ -6,7 +6,8 @@
 
 extern "C" {
 // 0x8001F388: folds the identity of a card into 64 bits
-s32 fn_8001F388(s32 channel, unsigned long long* serial) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 CARDGetSerialNo(s32 channel, unsigned long long* serial) {
     CardControl* card;
     CardId* id;
     int i;
@@ -14,7 +15,7 @@ s32 fn_8001F388(s32 channel, unsigned long long* serial) {
     s32 result;
     if (channel < 0 || channel >= 2)
         return CARD_FATAL;
-    result = fn_8001B250(channel, &card);
+    result = __CARDGetControlBlock(channel, &card);
     if (result < 0)
         return result;
     id = (CardId*)card->workArea;
@@ -22,6 +23,6 @@ s32 fn_8001F388(s32 channel, unsigned long long* serial) {
     for (i = 0; i < 32; i += 8)
         code ^= *(unsigned long long*)&id->serial[i];
     *serial = code;
-    return fn_8001B308(card, CARD_READY);
+    return __CARDPutControlBlock(card, CARD_READY);
 }
 }

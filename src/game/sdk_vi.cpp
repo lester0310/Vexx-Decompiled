@@ -86,19 +86,19 @@ extern "C" {
 extern volatile u16 videoRegisters[59] : 0xCC002000;
 extern u32 bootFormat : 0x800000CC;
 
-int fn_80032A14();
-int fn_80032A3C(int);
-InterruptHandler fn_80032A60(s16 interrupt, InterruptHandler handler);
-u32 fn_80032E64(u32 mask);
-void fn_8003225C(Context*);
-void fn_80032094(Context*);
-void fn_80034838(ThreadQueue*);
-void fn_8003531C(ThreadQueue*);
-void fn_80035408(ThreadQueue*);
-Settings* fn_80033FB4();
-int fn_80034374(int commit);
-void fn_80038C58();
-void fn_800325F4(const char* format, ...);
+int OSDisableInterrupts();
+int OSRestoreInterrupts(int);
+InterruptHandler __OSSetInterruptHandler(s16 interrupt, InterruptHandler handler);
+u32 __OSUnmaskInterrupts(u32 mask);
+void OSClearContext(Context*);
+void OSSetCurrentContext(Context*);
+void OSInitThreadQueue(ThreadQueue*);
+void OSSleepThread(ThreadQueue*);
+void OSWakeupThread(ThreadQueue*);
+Settings* __OSLockSram();
+int __OSUnlockSram(int commit);
+void SIRefreshSamplingRate();
+void OSReport(const char* format, ...);
 
 VideoTiming lbl_802A4420[8] = {
     {6, 240, 24, 25, 3, 2, 12, 13, 12, 13, 520, 519, 520, 519, 525, 429, 64, 71, 105, 162, 373, 122, 412},
@@ -137,7 +137,7 @@ DisplayState lbl_80303800;
 
 #define CHANGED(index) lbl_803205F0 |= REGISTER_BIT(index)
 
-static u32 fn_8003A414();
+static u32 getCurrentFieldEvenOdd();
 
 static inline s32 firstBit(u64 bits) {
     u32 high;
@@ -153,7 +153,7 @@ static inline s32 firstBit(u64 bits) {
 
 static inline int writeRegisters() {
     s32 index;
-    if (!(lbl_803205F8 == 1 && fn_8003A414() == 0)) {
+    if (!(lbl_803205F8 == 1 && getCurrentFieldEvenOdd() == 0)) {
         while (lbl_80320600) {
             index = firstBit(lbl_80320600);
             videoRegisters[index] = lbl_80303788[index];
@@ -167,7 +167,8 @@ static inline int writeRegisters() {
     return 0;
 }
 
-static void fn_80038C7C(s16, Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void __VIRetraceHandler(s16, Context* context) {
     Context temporary;
     u16 value;
     int written;
@@ -193,32 +194,33 @@ static void fn_80038C7C(s16, Context* context) {
         source |= 8;
     }
     if (source & 4 || source & 8) {
-        fn_80032094(context);
+        OSSetCurrentContext(context);
         return;
     }
     lbl_803205C8++;
-    fn_8003225C(&temporary);
-    fn_80032094(&temporary);
+    OSClearContext(&temporary);
+    OSSetCurrentContext(&temporary);
     if (lbl_803205D8)
         lbl_803205D8(lbl_803205C8);
     if (lbl_803205CC) {
         written = writeRegisters();
         if (written) {
             lbl_803205CC = 0;
-            fn_80038C58();
+            SIRefreshSamplingRate();
         }
     }
     if (lbl_803205DC) {
-        fn_8003225C(&temporary);
+        OSClearContext(&temporary);
         lbl_803205DC(lbl_803205C8);
     }
-    fn_80035408(&lbl_803205D0);
-    fn_8003225C(&temporary);
-    fn_80032094(context);
+    OSWakeupThread(&lbl_803205D0);
+    OSClearContext(&temporary);
+    OSSetCurrentContext(context);
 }
 
 #pragma dont_inline on
-static VideoTiming* fn_80038EA4(u32 mode) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static VideoTiming* getTiming(u32 mode) {
     switch (mode) {
     case 0:
         return &lbl_802A4420[0];
@@ -250,7 +252,8 @@ static VideoTiming* fn_80038EA4(u32 mode) {
 }
 #pragma dont_inline reset
 
-void fn_80038F34(s32 mode) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __VIInit(s32 mode) {
     VideoTiming* timing;
     u32 scanMode;
     u32 format;
@@ -261,7 +264,7 @@ void fn_80038F34(s32 mode) {
     scanMode = mode & 2;
     format = (u32)mode >> 2;
     bootFormat = format;
-    timing = fn_80038EA4(mode);
+    timing = getTiming(mode);
     videoRegisters[1] = 2;
     for (delay = 0; delay < 1000; delay++)
         ;
@@ -318,19 +321,20 @@ static inline void adjustPosition(u16 activeLines) {
 
 static inline void readSettings() {
     Settings* settings;
-    settings = fn_80033FB4();
+    settings = __OSLockSram();
     lbl_803205E4 = settings->displayOffset;
     lbl_803205E6 = 0;
-    fn_80034374(0);
+    __OSUnlockSram(0);
 }
 
-void fn_8003912C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void VIInit() {
     u16 control;
     u32 format;
     u16 value;
     lbl_803205E0 = 1;
     if (!(videoRegisters[1] & 1))
-        fn_80038F34(0);
+        __VIInit(0);
     lbl_803205C8 = 0;
     lbl_803205F0 = 0;
     lbl_80320600 = 0;
@@ -357,7 +361,7 @@ void fn_8003912C() {
     lbl_80303800.scanMode = (u32)(control >> 2 & 1);
     lbl_80303800.format = (u32)(control >> 8 & 3);
     format = lbl_80303800.format == FORMAT_DEBUG ? FORMAT_NTSC : lbl_80303800.format;
-    lbl_80303800.timing = fn_80038EA4((format << 2) + lbl_80303800.scanMode);
+    lbl_80303800.timing = getTiming((format << 2) + lbl_80303800.scanMode);
     lbl_80303710[1] = control;
     lbl_80320608 = lbl_80303800.timing;
     lbl_8032060C = lbl_80303800.format;
@@ -379,7 +383,7 @@ void fn_8003912C() {
     lbl_80303800.xOffset = 0;
     lbl_80303800.black = 1;
     lbl_80303800.stereo = 0;
-    fn_80034838(&lbl_803205D0);
+    OSInitThreadQueue(&lbl_803205D0);
     value = videoRegisters[24];
     value = (u16)(value & 0x7FFF);
     videoRegisters[24] = value;
@@ -388,19 +392,20 @@ void fn_8003912C() {
     videoRegisters[26] = value;
     lbl_803205D8 = 0;
     lbl_803205DC = 0;
-    fn_80032A60(24, fn_80038C7C);
-    fn_80032E64(0x80);
+    __OSSetInterruptHandler(24, __VIRetraceHandler);
+    __OSUnmaskInterrupts(0x80);
 }
 
-void fn_800395A4() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void VIWaitForRetrace() {
     int enabled;
     u32 count;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     count = lbl_803205C8;
     do {
-        fn_8003531C(&lbl_803205D0);
+        OSSleepThread(&lbl_803205D0);
     } while (count == lbl_803205C8);
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
 static inline void fieldAddresses(u32 buffer, u16 panX, u16 panY, u8 wordsPerLine, s32 fieldMode, u16 y, u32* top,
@@ -420,7 +425,8 @@ static inline void fieldAddresses(u32 buffer, u16 panX, u16 panY, u8 wordsPerLin
     *bottom = *bottom & 0x3FFFFFFF;
 }
 
-static void fn_800395F8(DisplayState* state, u32* top, u32* bottom, u32* rightTop, u32* rightBottom) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void setFbbRegs(DisplayState* state, u32* top, u32* bottom, u32* rightTop, u32* rightBottom) {
     u32 blocks;
     fieldAddresses(state->buffer, state->panX, state->adjustedPanY, state->wordsPerLine, state->fieldMode,
                    state->adjustedY, top, bottom);
@@ -457,7 +463,8 @@ static void fn_800395F8(DisplayState* state, u32* top, u32* bottom, u32* rightTo
     }
 }
 
-static void fn_800398CC(u16 y, u16 height, u8 equalization, u16 activeLines, u16 preOdd, u16 preEven, u16 postOdd,
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void setVerticalRegs(u16 y, u16 height, u8 equalization, u16 activeLines, u16 preOdd, u16 preEven, u16 postOdd,
                         u16 postEven, s32 black) {
     u16 firstBefore, secondBefore, firstAfter, secondAfter;
     u16 lines;
@@ -572,14 +579,15 @@ static inline void setPicture(u16 bufferWidth, s32 fieldMode, u16 panX, u16 panW
     CHANGED(36);
 }
 
-void fn_80039A6C(RenderMode* mode) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void VIConfigure(RenderMode* mode) {
     VideoTiming* timing;
     int enabled;
     u32 scanMode;
     u32 bootedFormat, format;
     u32 control;
     u16 clock;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     scanMode = (u32)mode->mode & 3;
     if (lbl_80303800.scanMode != scanMode) {
         lbl_803205E8 = 1;
@@ -591,13 +599,13 @@ void fn_80039A6C(RenderMode* mode) {
         static u32 lbl_80320614;        // the warning was printed
         if (lbl_80320614 == 0) {
             lbl_80320614 = 1;
-            fn_800325F4("***************************************\n");
-            fn_800325F4(" ! ! ! C A U T I O N ! ! !             \n");
-            fn_800325F4("This TV format \"DEBUG_PAL\" is only for \n");
-            fn_800325F4("temporary solution until PAL DAC board \n");
-            fn_800325F4("is available. Please do NOT use this   \n");
-            fn_800325F4("mode in real games!!!                  \n");
-            fn_800325F4("***************************************\n");
+            OSReport("***************************************\n");
+            OSReport(" ! ! ! C A U T I O N ! ! !             \n");
+            OSReport("This TV format \"DEBUG_PAL\" is only for \n");
+            OSReport("temporary solution until PAL DAC board \n");
+            OSReport("is available. Please do NOT use this   \n");
+            OSReport("mode in real games!!!                  \n");
+            OSReport("***************************************\n");
         }
     }
     if (format == FORMAT_NTSC || format == FORMAT_MPAL)
@@ -619,7 +627,7 @@ void fn_80039A6C(RenderMode* mode) {
                                 : lbl_80303800.fieldMode == 0             ? (u16)(2 * lbl_80303800.panHeight)
                                                                           : lbl_80303800.panHeight);
     lbl_80303800.stereo = lbl_80303800.scanMode == SCAN_STEREO ? 1 : 0;
-    timing = fn_80038EA4((lbl_80303800.format << 2) + lbl_80303800.scanMode);
+    timing = getTiming((lbl_80303800.format << 2) + lbl_80303800.scanMode);
     lbl_80303800.timing = timing;
     adjustPosition(timing->activeLines);
     if (lbl_803205E0 == 0)
@@ -650,17 +658,18 @@ void fn_80039A6C(RenderMode* mode) {
     setPicture(lbl_80303800.bufferWidth, lbl_80303800.fieldMode, lbl_80303800.panX, lbl_80303800.panWidth,
                &lbl_80303800.wordsPerLine, &lbl_80303800.stride, &lbl_80303800.visibleWords, &lbl_80303800.xOffset);
     if (lbl_80320610)
-        fn_800395F8(&lbl_80303800, &lbl_80303800.top, &lbl_80303800.bottom, &lbl_80303800.rightTop,
+        setFbbRegs(&lbl_80303800, &lbl_80303800.top, &lbl_80303800.bottom, &lbl_80303800.rightTop,
                     &lbl_80303800.rightBottom);
-    fn_800398CC(lbl_80303800.adjustedY, lbl_80303800.adjustedHeight, timing->equalization, timing->activeLines,
+    setVerticalRegs(lbl_80303800.adjustedY, lbl_80303800.adjustedHeight, timing->equalization, timing->activeLines,
                 timing->preOdd, timing->preEven, timing->postOdd, timing->postEven, lbl_80303800.black);
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
-void fn_8003A208() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void VIFlush() {
     int enabled;
     s32 index;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     lbl_803205F8 |= lbl_803205E8;
     lbl_803205E8 = 0;
     lbl_80320600 |= lbl_803205F0;
@@ -670,30 +679,33 @@ void fn_8003A208() {
         lbl_803205F0 &= ~REGISTER_BIT(index);
     }
     lbl_803205CC = 1;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
-void fn_8003A324(void* buffer) {
-    int enabled = fn_80032A14();
+// Name from the official library, identified by use; not in the PS2 symbols.
+void VISetNextFrameBuffer(void* buffer) {
+    int enabled = OSDisableInterrupts();
     lbl_80303800.buffer = (u32)buffer;
     lbl_80320610 = 1;
-    fn_800395F8(&lbl_80303800, &lbl_80303800.top, &lbl_80303800.bottom, &lbl_80303800.rightTop,
+    setFbbRegs(&lbl_80303800, &lbl_80303800.top, &lbl_80303800.bottom, &lbl_80303800.rightTop,
                 &lbl_80303800.rightBottom);
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
-void fn_8003A390(s32 black) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void VISetBlack(s32 black) {
     int enabled;
     VideoTiming* timing;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     lbl_80303800.black = black;
     timing = lbl_80303800.timing;
-    fn_800398CC(lbl_80303800.adjustedY, lbl_80303800.height, timing->equalization, timing->activeLines, timing->preOdd,
+    setVerticalRegs(lbl_80303800.adjustedY, lbl_80303800.height, timing->equalization, timing->activeLines, timing->preOdd,
                 timing->preEven, timing->postOdd, timing->postEven, lbl_80303800.black);
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
-u32 fn_8003A40C() { return lbl_803205C8; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 VIGetRetraceCount() { return lbl_803205C8; }
 
 static inline u32 currentHalfLine() {
     u32 horizontal;
@@ -708,34 +720,38 @@ static inline u32 currentHalfLine() {
     return (vertical - 1) * 2 + (horizontal - 1) / lbl_80320608->halfLineWidth;
 }
 
-static u32 fn_8003A414() { return currentHalfLine() < lbl_80320608->halfLines ? 1 : 0; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+static u32 getCurrentFieldEvenOdd() { return currentHalfLine() < lbl_80320608->halfLines ? 1 : 0; }
 
-u32 fn_8003A47C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 VIGetNextField() {
     u32 next;
     int enabled;
-    enabled = fn_80032A14();
-    next = fn_8003A414() ^ 1;
-    fn_80032A3C(enabled);
+    enabled = OSDisableInterrupts();
+    next = getCurrentFieldEvenOdd() ^ 1;
+    OSRestoreInterrupts(enabled);
     return next ^ (lbl_80303800.adjustedY & 1);
 }
 
-u32 fn_8003A524() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 VIGetCurrentLine() {
     u32 halfLine;
     VideoTiming* timing;
     int enabled;
     timing = lbl_80320608;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     halfLine = currentHalfLine();
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     if (halfLine >= timing->halfLines)
         halfLine -= timing->halfLines;
     return halfLine >> 1;
 }
 
-u32 fn_8003A5BC() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 VIGetTvFormat() {
     u32 format;
     int enabled;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     switch (lbl_8032060C) {
     case FORMAT_NTSC:
     case FORMAT_DEBUG:
@@ -750,7 +766,7 @@ u32 fn_8003A5BC() {
         format = lbl_8032060C;
         break;
     }
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return format;
 }
 }

@@ -6,19 +6,19 @@ extern "C" {
 
 extern int lbl_8031FE40; // 1 until the serial console is ready
 
-int fn_80026E1C(...);                    // InitializeUART
-int fn_80026E8C(const char* pText, int length); // WriteUARTN
-int fn_800035AC(...);                    // host call: write to a file of the debugger
-int fn_800035A4(...);                    // host call: exit
+int InitializeUART(...);                    // InitializeUART
+int WriteUARTN(const char* pText, int length); // WriteUARTN
+int PCwrite(...);                    // host call: write to a file of the debugger
+int PCread(...);                    // host call: exit
 
 // 0x800032A0: write text to the serial console
 int fn_800032A0(const char* pText, int length)
 {
     if (lbl_8031FE40) {
         lbl_8031FE40 = 0;
-        fn_80026E1C(0);
+        InitializeUART(0);
     }
-    fn_80026E8C(pText, length);
+    WriteUARTN(pText, length);
     return length;
 }
 
@@ -29,14 +29,14 @@ int fn_800032FC(int file, const char* pText, int length)
         return fn_800032A0(pText, length);
     if (file == 0)
         return -1;
-    return fn_800035AC(file, pText, length);
+    return PCwrite(file, pText, length);
 }
 
 // 0x80003350: a call to the host (number 4 of the debugger stub, reading a file); the other arguments stay in their registers
 // Name from the official library, identified by use; not in the PS2 symbols.
 void read(int code)
 {
-    fn_800035A4(code);
+    PCread(code);
 }
 
 }

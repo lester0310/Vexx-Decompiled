@@ -30,14 +30,14 @@ Boston, MA 02111-1307, USA.  */
 #define GAME_LIBGCC_H
 
 /* The library names, given as the symbols the project uses. */
-#define __ashldi3             fn_8003E394
-#define __ashrdi3             fn_8003E3D4
-#define __divdi3              fn_8003E414
-#define __lshrdi3             fn_8003EA00
-#define __moddi3              fn_8003EA40
+#define __ashldi3             __ashldi3
+#define __ashrdi3             __ashrdi3
+#define __divdi3              __divdi3
+#define __lshrdi3             __lshrdi3
+#define __moddi3              __moddi3
 #define __udivdi3             __udivdi3
 #define __umoddi3             __umoddi3
-#define __do_global_ctors     fn_8003E2D0
+#define __do_global_ctors     __do_global_ctors
 #define __main                __main
 
 #define BITS_PER_UNIT 8

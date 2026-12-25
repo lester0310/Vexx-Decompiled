@@ -14,10 +14,10 @@ enum { RESET_RELEASED = 0x10000 };
 extern "C" {
 extern unsigned BUS_CLOCK : 0x800000F8;
 extern unsigned char resetSetting : 0x800030E3;  // minutes before the button state alternates
-int fn_80032A14();
-int fn_80032A3C(int);
-int fn_80032DDC(unsigned);
-long long fn_8003552C();
+int OSDisableInterrupts();
+int OSRestoreInterrupts(int);
+int __OSMaskInterrupts(unsigned);
+long long __OSGetSystemTime();
 extern long long lbl_803204E8;  // time the console started
 
 ResetCallback lbl_80320540;     // called once when the button goes down
@@ -26,15 +26,16 @@ int lbl_80320548;               // last reported state
 long long lbl_80320550;         // time the button came up
 long long lbl_80320558;         // time the button went down
 
-void fn_8003395C(short, Context*) {
-    lbl_80320558 = fn_8003552C();
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __OSResetSWInterruptHandler(short, Context*) {
+    lbl_80320558 = __OSGetSystemTime();
     unsigned delay = MICROSECONDS_TO_TICKS(100);
-    while (fn_8003552C() - lbl_80320558 < delay && !(processorInterface[0] & RESET_RELEASED))
+    while (__OSGetSystemTime() - lbl_80320558 < delay && !(processorInterface[0] & RESET_RELEASED))
         ;
     if (!(processorInterface[0] & RESET_RELEASED)) {
         lbl_80320544 = 1;
         lbl_80320548 = 1;
-        fn_80032DDC(0x200);
+        __OSMaskInterrupts(0x200);
         if (lbl_80320540) {
             ResetCallback callback = lbl_80320540;
             lbl_80320540 = 0;
@@ -44,10 +45,11 @@ void fn_8003395C(short, Context*) {
     processorInterface[0] = 2;
 }
 
-int fn_80033A50() {
-    int enabled = fn_80032A14();
+// Name from the official library, identified by use; not in the PS2 symbols.
+int OSGetResetButtonState() {
+    int enabled = OSDisableInterrupts();
     int state;
-    long long now = fn_8003552C();
+    long long now = __OSGetSystemTime();
     unsigned status = processorInterface[0];
     if (!(status & RESET_RELEASED)) {
         if (!lbl_80320544) {
@@ -86,9 +88,10 @@ int fn_80033A50() {
                 state = 0;
         }
     }
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return state;
 }
 
-int fn_80033CE8() { return fn_80033A50(); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+int OSGetResetSwitchState() { return OSGetResetButtonState(); }
 }

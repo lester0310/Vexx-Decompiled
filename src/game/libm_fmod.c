@@ -1,4 +1,4 @@
-/* fn_8003C6E0: __ieee754_fmod. Built from newlib 1.8.2, libm/math/e_fmod.c. */
+/* fmod: __ieee754_fmod. Built from newlib 1.8.2, libm/math/e_fmod.c. */
 
 /* @(#)e_fmod.c 5.1 93/09/24 */
 /*
@@ -22,6 +22,7 @@
 
 static const double one = 1.0, Zero[2] = {0.0, -0.0,};
 
+	// Name from the official library, identified by use; not in the PS2 symbols.
 	double __ieee754_fmod(double x, double y)
 {
 	__int32_t n,hx,hy,hz,ix,iy,sx,i;

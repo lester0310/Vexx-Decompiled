@@ -40,14 +40,15 @@ static SystemAlarm breakAlarm;
 static ReadRequest previousRead;
 static ReadRequest currentRead;
 
-static void fn_80024B24(void* address, u32 length, u32 offset, DvdCallback callback);
+static void Read_80024B24(void* address, u32 length, u32 offset, DvdCallback callback);
 
 // 0x800246FC
-void fn_800246FC() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __DVDInitWA() {
     lbl_8032045C = 0;
     commandList[0].command = -1;
-    fn_8002550C(0, 0);
-    fn_80030B60();
+    __DVDLowSetWAType(0, 0);
+    OSInitAlarm();
 }
 
 static inline int runNextCommand() {
@@ -55,27 +56,28 @@ static inline int runNextCommand() {
     number = (s32)lbl_8032045C;
     if (commandList[number].command == 1) {
         ++lbl_8032045C;
-        fn_80024B24(commandList[number].address, commandList[number].length, commandList[number].offset, commandList[number].callback);
+        Read_80024B24(commandList[number].address, commandList[number].length, commandList[number].offset, commandList[number].callback);
         return 1;
     } else if (commandList[number].command == 2) {
         ++lbl_8032045C;
-        fn_80024F4C(commandList[number].offset, commandList[number].callback);
+        DVDLowSeek(commandList[number].offset, commandList[number].callback);
         return 1;
     }
     return 0;
 }
 
 // 0x8002473C
-void fn_8002473C(s16, Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __DVDInterruptHandler(s16, Context* context) {
     DvdCallback callback;
     Context exceptionContext;
     u32 cause = 0;
     u32 value;
     u32 interrupts;
     u32 mask;
-    fn_80030E70(&timeoutAlarm);
+    OSCancelAlarm(&timeoutAlarm);
     if (lbl_80320458) {
-        lbl_80320448 = fn_8003552C();
+        lbl_80320448 = __OSGetSystemTime();
         lbl_8031FED0 = 0;
         previousRead.address = currentRead.address;
         previousRead.length = currentRead.length;
@@ -97,7 +99,7 @@ void fn_8002473C(s16, Context* context) {
     if (cause)
         lbl_80320430 = 0;
     driveInterface[0] = interrupts | mask;
-    if (lbl_80320430 && (fn_8003552C() - lbl_80320428) < MILLISECONDS(200)) {
+    if (lbl_80320430 && (__OSGetSystemTime() - lbl_80320428) < MILLISECONDS(200)) {
         value = driveInterface[1];
         mask = value & 2;
         interrupts = (value & 4) & (mask << 1);
@@ -127,8 +129,8 @@ void fn_8002473C(s16, Context* context) {
         commandList[0].command = -1;
         lbl_8032045C = 0;
     }
-    fn_8003225C(&exceptionContext);
-    fn_80032094(&exceptionContext);
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(&exceptionContext);
     if (cause) {
         callback = lbl_80320420;
         lbl_80320420 = 0;
@@ -136,39 +138,42 @@ void fn_8002473C(s16, Context* context) {
             callback(cause);
         lbl_80320438 = 0;
     }
-    fn_8003225C(&exceptionContext);
-    fn_80032094(context);
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(context);
 }
 
 // 0x80024A30
-static void fn_80024A30(SystemAlarm*, Context*) { runNextCommand(); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void AlarmHandler_80024A30(SystemAlarm*, Context*) { runNextCommand(); }
 
 // 0x80024AB4: a command takes too long
-static void fn_80024AB4(SystemAlarm*, Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void AlarmHandlerForTimeout(SystemAlarm*, Context* context) {
     Context exceptionContext;
     DvdCallback callback;
-    fn_80032DDC(0x400);
-    fn_8003225C(&exceptionContext);
-    fn_80032094(&exceptionContext);
+    __OSMaskInterrupts(0x400);
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(&exceptionContext);
     callback = lbl_80320420;
     lbl_80320420 = 0;
     if (callback)
         callback(16);
-    fn_8003225C(&exceptionContext);
-    fn_80032094(context);
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(context);
 }
 
 static inline void startTimeout(s64 delay) {
-    fn_80030BAC(&timeoutAlarm);
-    fn_80030E08(&timeoutAlarm, delay, fn_80024AB4);
+    OSCreateAlarm(&timeoutAlarm);
+    OSSetAlarm(&timeoutAlarm, delay, AlarmHandlerForTimeout);
 }
 
 // 0x80024B24
-static void fn_80024B24(void* address, u32 length, u32 offset, DvdCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void Read_80024B24(void* address, u32 length, u32 offset, DvdCallback callback) {
     lbl_80320418 = 0;
     lbl_80320458 = 1;
     lbl_80320420 = callback;
-    lbl_80320450 = fn_8003552C();
+    lbl_80320450 = __OSGetSystemTime();
     driveInterface[2] = 0xA8000000;
     driveInterface[3] = offset / 4;
     driveInterface[4] = length;
@@ -188,14 +193,15 @@ static inline int isInCache(ReadRequest* current, ReadRequest* previous) {
     u32 cacheBlocks;
     lastBlock = (previous->offset + previous->length - 1) >> 15;
     firstBlock = current->offset >> 15;
-    cacheBlocks = (fn_80023F24()->streaming ? 1 : 0) ? 5 : 15;
+    cacheBlocks = (DVDGetCurrentDiskID()->streaming ? 1 : 0) ? 5 : 15;
     if (firstBlock > lastBlock - 2 || firstBlock < lastBlock + cacheBlocks + 3)
         return 1;
     return 0;
 }
 
 // 0x80024C34: seeks before a read
-static void fn_80024C34(void* address, u32 length, u32 offset, DvdCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void SeekTwiceBeforeRead(void* address, u32 length, u32 offset, DvdCallback callback) {
     u32 position;
     if ((offset & ~0x7FFF) == 0)
         position = 0;
@@ -211,13 +217,13 @@ static void fn_80024C34(void* address, u32 length, u32 offset, DvdCallback callb
     commandList[1].callback = callback;
     commandList[2].command = -1;
     lbl_8032045C = 0;
-    fn_80024F4C(position, callback);
+    DVDLowSeek(position, callback);
 }
 
 static inline void readNow(void* address, u32 length, u32 offset, DvdCallback callback) {
     commandList[0].command = -1;
     lbl_8032045C = 0;
-    fn_80024B24(address, length, offset, callback);
+    Read_80024B24(address, length, offset, callback);
 }
 
 static inline void readLater(void* address, u32 length, u32 offset, DvdCallback callback, s64 delay) {
@@ -228,12 +234,13 @@ static inline void readLater(void* address, u32 length, u32 offset, DvdCallback 
     commandList[0].callback = callback;
     commandList[1].command = -1;
     lbl_8032045C = 0;
-    fn_80030BAC(&delayAlarm);
-    fn_80030E08(&delayAlarm, delay, fn_80024A30);
+    OSCreateAlarm(&delayAlarm);
+    OSSetAlarm(&delayAlarm, delay, AlarmHandler_80024A30);
 }
 
 // 0x80024CB4
-int fn_80024CB4(void* address, u32 length, u32 offset, DvdCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int DVDLowRead(void* address, u32 length, u32 offset, DvdCallback callback) {
     s64 elapsed;
     u32 previousBlock;
     driveInterface[6] = length;
@@ -244,19 +251,19 @@ int fn_80024CB4(void* address, u32 length, u32 offset, DvdCallback callback) {
         readNow(address, length, offset, callback);
     } else if (lbl_8032043C == 1) {
         if (lbl_8031FED0) {
-            fn_80024C34(address, length, offset, callback);
+            SeekTwiceBeforeRead(address, length, offset, callback);
         } else if (!isInCache(&currentRead, &previousRead)) {
             readNow(address, length, offset, callback);
         } else {
             previousBlock = (previousRead.offset + previousRead.length - 1) >> 15;
             if (previousBlock == currentRead.offset >> 15 || previousBlock + 1 == currentRead.offset >> 15) {
-                elapsed = fn_8003552C() - lbl_80320448;
+                elapsed = __OSGetSystemTime() - lbl_80320448;
                 if (MILLISECONDS(5) < elapsed)
                     readNow(address, length, offset, callback);
                 else
                     readLater(address, length, offset, callback, MILLISECONDS(5) - elapsed + MICROSECONDS(500));
             } else {
-                fn_80024C34(address, length, offset, callback);
+                SeekTwiceBeforeRead(address, length, offset, callback);
             }
         }
     }
@@ -264,7 +271,8 @@ int fn_80024CB4(void* address, u32 length, u32 offset, DvdCallback callback) {
 }
 
 // 0x80024F4C: seek
-int fn_80024F4C(u32 offset, DvdCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int DVDLowSeek(u32 offset, DvdCallback callback) {
     lbl_80320420 = callback;
     lbl_80320418 = 0;
     driveInterface[2] = 0xAB000000;
@@ -275,7 +283,8 @@ int fn_80024F4C(u32 offset, DvdCallback callback) {
 }
 
 // 0x80024FE0: wait for the cover to close
-int fn_80024FE0(DvdCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int DVDLowWaitCoverClose(DvdCallback callback) {
     lbl_80320420 = callback;
     lbl_80320434 = 1;
     lbl_80320418 = 0;
@@ -284,7 +293,8 @@ int fn_80024FE0(DvdCallback callback) {
 }
 
 // 0x8002500C: read the disc id
-int fn_8002500C(DvdDiskId* id, DvdCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int DVDLowReadDiskID(DvdDiskId* id, DvdCallback callback) {
     lbl_80320420 = callback;
     lbl_80320418 = 0;
     driveInterface[2] = 0xA8000040;
@@ -298,7 +308,8 @@ int fn_8002500C(DvdDiskId* id, DvdCallback callback) {
 }
 
 // 0x800250B0: stop the motor
-int fn_800250B0(DvdCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int DVDLowStopMotor(DvdCallback callback) {
     lbl_80320420 = callback;
     lbl_80320418 = 0;
     driveInterface[2] = 0xE3000000;
@@ -308,7 +319,8 @@ int fn_800250B0(DvdCallback callback) {
 }
 
 // 0x8002513C: ask for the error
-int fn_8002513C(DvdCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int DVDLowRequestError(DvdCallback callback) {
     lbl_80320420 = callback;
     lbl_80320418 = 0;
     driveInterface[2] = 0xE0000000;
@@ -318,7 +330,8 @@ int fn_8002513C(DvdCallback callback) {
 }
 
 // 0x800251C8: ask what drive it is
-int fn_800251C8(void* information, DvdCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int DVDLowInquiry(void* information, DvdCallback callback) {
     lbl_80320420 = callback;
     lbl_80320418 = 0;
     driveInterface[2] = 0x12000000;
@@ -331,7 +344,8 @@ int fn_800251C8(void* information, DvdCallback callback) {
 }
 
 // 0x80025264: control the audio stream
-int fn_80025264(u32 subcommand, u32 length, u32 offset, DvdCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int DVDLowAudioStream(u32 subcommand, u32 length, u32 offset, DvdCallback callback) {
     lbl_80320420 = callback;
     lbl_80320418 = 0;
     driveInterface[2] = 0xE1000000 | subcommand;
@@ -343,7 +357,8 @@ int fn_80025264(u32 subcommand, u32 length, u32 offset, DvdCallback callback) {
 }
 
 // 0x800252FC: ask for the state of the audio stream
-int fn_800252FC(u32 subcommand, DvdCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int DVDLowRequestAudioStatus(u32 subcommand, DvdCallback callback) {
     lbl_80320420 = callback;
     lbl_80320418 = 0;
     driveInterface[2] = 0xE2000000 | subcommand;
@@ -353,7 +368,8 @@ int fn_800252FC(u32 subcommand, DvdCallback callback) {
 }
 
 // 0x80025388: set up the audio buffer
-int fn_80025388(int enable, u32 size, DvdCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int DVDLowAudioBufferConfig(int enable, u32 size, DvdCallback callback) {
     lbl_80320420 = callback;
     lbl_80320418 = 0;
     driveInterface[2] = 0xE4000000 | (enable ? 0x10000 : 0) | size;
@@ -363,29 +379,32 @@ int fn_80025388(int enable, u32 size, DvdCallback callback) {
 }
 
 // 0x80025424: resets the drive
-void fn_80025424() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void DVDLowReset() {
     u32 value;
     s64 start;
     driveInterface[1] = 2;
     value = processorInterface[9];
     processorInterface[9] = (value & ~4) | 1;
-    start = fn_8003552C();
-    while ((fn_8003552C() - start) < MICROSECONDS(12))
+    start = __OSGetSystemTime();
+    while ((__OSGetSystemTime() - start) < MICROSECONDS(12))
         ;
     processorInterface[9] = value | 4 | 1;
     lbl_80320430 = 1;
-    lbl_80320428 = fn_8003552C();
+    lbl_80320428 = __OSGetSystemTime();
 }
 
 // 0x800254E0
-int fn_800254E0() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int DVDLowBreak() {
     lbl_80320418 = 1;
     lbl_80320438 = 1;
     return 1;
 }
 
 // 0x800254F4
-DvdCallback fn_800254F4() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+DvdCallback DVDLowClearCallback() {
     DvdCallback previous;
     driveInterface[1] = 0;
     previous = lbl_80320420;
@@ -394,11 +413,12 @@ DvdCallback fn_800254F4() {
 }
 
 // 0x8002550C
-void fn_8002550C(u32 type, u32 location) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __DVDLowSetWAType(u32 type, u32 location) {
     int enabled;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     lbl_8032043C = type;
     lbl_80320440 = location;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 }

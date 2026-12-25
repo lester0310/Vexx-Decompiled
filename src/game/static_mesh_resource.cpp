@@ -85,11 +85,11 @@ void fn_801F88FC(StaticMeshResource* self, Iff* iff, MeshLod* lod) {
         if (lod->isShortPosition) {
             lod->positions = new short[lod->field12 * 3];
             readS16__3IffFPsi(iff, static_cast<short*>(lod->positions), lod->field12 * 3);
-            fn_80031814(lod->positions, lod->field12 * 6);
+            DCFlushRange(lod->positions, lod->field12 * 6);
         } else {
             lod->positions = new float[lod->field12 * 3];
             readF32_pointer(iff, static_cast<float*>(lod->positions), lod->field12 * 3);
-            fn_80031814(lod->positions, lod->field12 * 12);
+            DCFlushRange(lod->positions, lod->field12 * 12);
         }
         exitChunk__3IffFv(iff);
     }
@@ -99,11 +99,11 @@ void fn_801F88FC(StaticMeshResource* self, Iff* iff, MeshLod* lod) {
         if (lod->isShortTexture) {
             lod->textures = new short[lod->field24 * 2];
             readS16__3IffFPsi(iff, static_cast<short*>(lod->textures), lod->field24 * 2);
-            fn_80031814(lod->textures, lod->field24 * 4);
+            DCFlushRange(lod->textures, lod->field24 * 4);
         } else {
             lod->textures = new float[lod->field24 * 2];
             readF32_pointer(iff, static_cast<float*>(lod->textures), lod->field24 * 2);
-            fn_80031814(lod->textures, lod->field24 * 8);
+            DCFlushRange(lod->textures, lod->field24 * 8);
         }
         exitChunk__3IffFv(iff);
     }
@@ -114,12 +114,12 @@ void fn_801F88FC(StaticMeshResource* self, Iff* iff, MeshLod* lod) {
             lod->textures2 = new short[lod->field36 * 2];
             readS16__3IffFPsi(iff, static_cast<short*>(lod->textures2), lod->field36 * 2);
             exitChunk__3IffFv(iff);
-            fn_80031814(lod->textures2, lod->field36 * 4);
+            DCFlushRange(lod->textures2, lod->field36 * 4);
         } else {
             lod->textures2 = new float[lod->field36 * 2];
             readF32_pointer(iff, static_cast<float*>(lod->textures2), lod->field36 * 2);
             exitChunk__3IffFv(iff);
-            fn_80031814(lod->textures2, lod->field36 * 8);
+            DCFlushRange(lod->textures2, lod->field36 * 8);
         }
     }
     if (seekChunk__3IffFPCci(iff, "RGBA", 1)) {
@@ -127,7 +127,7 @@ void fn_801F88FC(StaticMeshResource* self, Iff* iff, MeshLod* lod) {
         lod->colors = new int[lod->numColors];
         readU32__3IffFPUii(iff, static_cast<int*>(lod->colors), lod->numColors);
         exitChunk__3IffFv(iff);
-        fn_80031814(lod->colors, lod->numColors * 4);
+        DCFlushRange(lod->colors, lod->numColors * 4);
     }
     for (int i = 0; i < lod->numColors; i++) {
         unsigned int color = static_cast<unsigned int*>(lod->colors)[i];
@@ -148,13 +148,13 @@ void fn_801F88FC(StaticMeshResource* self, Iff* iff, MeshLod* lod) {
         color = (r << 24) | (g << 16) | (b << 8) | a;
         static_cast<unsigned int*>(lod->colors)[i] = color;
     }
-    fn_80031814(lod->colors, lod->numColors * 4);
+    DCFlushRange(lod->colors, lod->numColors * 4);
     if (seekChunk__3IffFPCci(iff, "NORM", 1)) {
         if (!isShared) readS32_pointer(iff, &lod->numNormals, 1);
         lod->normals = new char[lod->numNormals * 3];
         sceSifLoadStartModule(iff, static_cast<char*>(lod->normals), lod->numNormals * 3);
         exitChunk__3IffFv(iff);
-        fn_80031814(lod->normals, lod->numNormals * 3);
+        DCFlushRange(lod->normals, lod->numNormals * 3);
     }
 }
 
@@ -178,14 +178,14 @@ void fn_801F9028(StaticMeshResource* self, Iff* iff, MeshBucket* bucket) {
         bucket->strips = new short[bucket->stripLength / 2];
         readU16__3IffFPUsi(iff, bucket->strips, bucket->stripLength / 2);
         exitChunk__3IffFv(iff);
-        fn_80031814(bucket->strips, bucket->stripLength / 2 * 2);
+        DCFlushRange(bucket->strips, bucket->stripLength / 2 * 2);
     }
     if (seekChunk__3IffFPCci(iff, "TRIS", 0)) {
         bucket->triangleLength = chunkLength__3IffFv(iff);
         bucket->triangles = new short[bucket->triangleLength / 2];
         readU16__3IffFPUsi(iff, bucket->triangles, bucket->triangleLength / 2);
         exitChunk__3IffFv(iff);
-        fn_80031814(bucket->triangles, bucket->triangleLength / 2 * 2);
+        DCFlushRange(bucket->triangles, bucket->triangleLength / 2 * 2);
     }
     if (seekChunk__3IffFPCci(iff, "CENT", 0)) {
         int length = chunkLength__3IffFv(iff);
@@ -343,29 +343,29 @@ void fn_801F9B74(BucketRenderer* self) {
         if (isShortTexture2) format |= 32;
         if (format != MATERIALS->vertexFormat) {
             MATERIALS->vertexFormat = format;
-            fn_800297F8();
-            fn_80028DE8(9, 3);
-            fn_80028DE8(10, 3);
-            fn_80028DE8(11, 3);
-            fn_80028DE8(13, 3);
-            fn_80028DE8(14, 3);
-            if (isShortPosition) fn_80029844(6, 9, 1, 3, 9);
-            else fn_80029844(6, 9, 1, 4, 0);
-            fn_80029844(6, 10, 0, 1, 0);
-            fn_80029844(6, 11, 1, 5, 0);
-            if (isShortTexture) fn_80029844(6, 13, 1, 3, 9);
-            else fn_80029844(6, 13, 1, 4, 0);
-            if (isShortTexture2) fn_80029844(6, 14, 1, 3, 9);
-            else fn_80029844(6, 14, 1, 4, 0);
+            GXClearVtxDesc();
+            GXSetVtxDesc(9, 3);
+            GXSetVtxDesc(10, 3);
+            GXSetVtxDesc(11, 3);
+            GXSetVtxDesc(13, 3);
+            GXSetVtxDesc(14, 3);
+            if (isShortPosition) GXSetVtxAttrFmt(6, 9, 1, 3, 9);
+            else GXSetVtxAttrFmt(6, 9, 1, 4, 0);
+            GXSetVtxAttrFmt(6, 10, 0, 1, 0);
+            GXSetVtxAttrFmt(6, 11, 1, 5, 0);
+            if (isShortTexture) GXSetVtxAttrFmt(6, 13, 1, 3, 9);
+            else GXSetVtxAttrFmt(6, 13, 1, 4, 0);
+            if (isShortTexture2) GXSetVtxAttrFmt(6, 14, 1, 3, 9);
+            else GXSetVtxAttrFmt(6, 14, 1, 4, 0);
         }
-        if (isShortPosition) fn_8002A200(9, bucket->lod->positions, 6);
-        else fn_8002A200(9, bucket->lod->positions, 12);
-        fn_8002A200(10, bucket->lod->normals, 3);
-        fn_8002A200(11, bucket->lod->colors, 4);
-        if (isShortTexture) fn_8002A200(13, bucket->lod->textures, 4);
-        else fn_8002A200(13, bucket->lod->textures, 8);
-        if (isShortTexture2) fn_8002A200(14, bucket->lod->textures2, 4);
-        else fn_8002A200(14, bucket->lod->textures2, 8);
+        if (isShortPosition) GXSetArray(9, bucket->lod->positions, 6);
+        else GXSetArray(9, bucket->lod->positions, 12);
+        GXSetArray(10, bucket->lod->normals, 3);
+        GXSetArray(11, bucket->lod->colors, 4);
+        if (isShortTexture) GXSetArray(13, bucket->lod->textures, 4);
+        else GXSetArray(13, bucket->lod->textures, 8);
+        if (isShortTexture2) GXSetArray(14, bucket->lod->textures2, 4);
+        else GXSetArray(14, bucket->lod->textures2, 8);
         if (bucket->strips) fn_8021922C(bucket->strips, bucket->stripLength);
         if (bucket->triangles) fn_8021922C(bucket->triangles, bucket->triangleLength);
     }

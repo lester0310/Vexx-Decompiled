@@ -14,10 +14,10 @@ unsigned short lbl_802A26F0[64] = {
     0x02FF, 0x02FF, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000,
 };
 
-void* fn_8003C258(void* to, const void* from, unsigned long size);  // memcpy
-void fn_80031814(void* address, unsigned long size);                // flush data cache
-void* fn_8003151C();                                                // arena high address
-unsigned long fn_80035524();                                        // time base, low word
+void* memcpy(void* to, const void* from, unsigned long size);  // memcpy
+void DCFlushRange(void* address, unsigned long size);                // flush data cache
+void* OSGetArenaHi();                                                // arena high address
+unsigned long OSGetTick();                                        // time base, low word
 
 extern volatile unsigned short DSP_REGS[32] : 0xCC005000;
 #define DSP_MAIL_TO DSP_REGS[0]
@@ -42,16 +42,17 @@ enum {
 };
 
 // 0x8003153C: load the boot program into the DSP and wait for its reply.
-void fn_8003153C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __OSInitAudioSystem() {
     unsigned short control;
     unsigned short high;
     unsigned long mail;
     unsigned long start;
 
     // The boot area is borrowed for the program and restored below.
-    fn_8003C258((char*)fn_8003151C() - 128, BOOT_AREA, 128);
-    fn_8003C258(BOOT_AREA, lbl_802A26F0, 128);
-    fn_80031814(BOOT_AREA, 128);
+    memcpy((char*)OSGetArenaHi() - 128, BOOT_AREA, 128);
+    memcpy(BOOT_AREA, lbl_802A26F0, 128);
+    DCFlushRange(BOOT_AREA, 128);
 
     ARAM_SIZE = 67;
     DSP_CONTROL = 0x8AC;
@@ -70,8 +71,8 @@ void fn_8003153C() {
         control = DSP_CONTROL;
     DSP_CONTROL = control;
 
-    start = fn_80035524();
-    while ((long)(fn_80035524() - start) < 2194)
+    start = OSGetTick();
+    while ((long)(OSGetTick() - start) < 2194)
         ;
 
     ARAM_DMA_MAIN = 0x1000000;
@@ -98,11 +99,12 @@ void fn_8003153C() {
     DSP_CONTROL |= DSP_RESET;
     while (DSP_CONTROL & DSP_RESET)
         ;
-    fn_8003C258(BOOT_AREA, (char*)fn_8003151C() - 128, 128);
+    memcpy(BOOT_AREA, (char*)OSGetArenaHi() - 128, 128);
 }
 
 // 0x800316F8: halt the DSP and leave it in reset.
-void fn_800316F8() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __OSStopAudioSystem() {
     unsigned short control;
     unsigned long start;
 
@@ -118,8 +120,8 @@ void fn_800316F8() {
     DSP_MAIL_TO = 0;
     while (((DSP_MAIL_FROM_HIGH << 16) | DSP_MAIL_FROM_LOW) & 0x80000000)
         ;
-    start = fn_80035524();
-    while ((long)(fn_80035524() - start) < 44)
+    start = OSGetTick();
+    while ((long)(OSGetTick() - start) < 44)
         ;
     DSP_CONTROL |= DSP_RESET;
     control = DSP_CONTROL;

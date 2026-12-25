@@ -56,13 +56,13 @@ struct InputEvent {
     int id;                         // 60
     bool HasAxis() const { return axis != 4; }
 };
-extern "C" void* fn_8003C3E8(...);
+extern "C" void* memset(...);
 struct InputState {
     int active;
     int changed;
     float time;
     float value;
-    InputState() { fn_8003C3E8(this, 0, sizeof(*this)); }
+    InputState() { memset(this, 0, sizeof(*this)); }
 };
 extern "C" float fn_800863AC(int, int);
 struct PadState {

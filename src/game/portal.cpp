@@ -96,7 +96,7 @@ void fn_800E77EC(CPortal*, CActor*);
 void fn_800E6308(CPortal*, CActor*, float);
 void CLevel_SetPendingReload(CLevel*, int);
 void PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(CGame*, const CLevelCreationInfo&);
-int fn_800442D8(CGame*);                                        // INFERRED: the number of levels that still have to load
+int IsLevelPushScheduled__5CGameFv(CGame*);                                        // INFERRED: the number of levels that still have to load
 CNearbyActorInfo* fn_80243AEC(CNearbyActors*, CActor*);         // INFERRED: Add
 CActor* infoListActor(const CNearbyActorList::iterator&);
 CNearbyActorInfo* infoListInfo(const CNearbyActorList::iterator&);
@@ -402,7 +402,7 @@ extern "C" void UpdateAutomaticPortal__7CPortalFf(CPortal* self, float) {
                     targetLevel->fn_80050620(1);
                     self->OpenAutomaticPortal(target);
                 }
-            } else if (state.updates % 5 == 0 && !fn_800442D8(game)) {
+            } else if (state.updates % 5 == 0 && !IsLevelPushScheduled__5CGameFv(game)) {
                 LogWarning__5CGameFPCce(_g_Game, lbl_80268EA8, fileName.data);
                 PushTargetLevel(fileName);
             }

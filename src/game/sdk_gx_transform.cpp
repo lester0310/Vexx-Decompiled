@@ -5,17 +5,18 @@
 #include "game/platform_gx_types.hpp"
 
 extern "C" {
-void fn_8002EFB0(const f32* matrix, volatile GxPipe* pipe);
-void fn_8002EFE4(const f32* matrix, volatile GxPipe* pipe);
-void fn_8002F018(const f32* matrix, volatile GxPipe* pipe);
-void fn_8002F3D4(int attribute);
-void fn_8002FE4C(f32 nearest, f32 side);
+void WriteMTXPS4x3(const f32* matrix, volatile GxPipe* pipe);
+void WriteMTXPS3x3from3x4(const f32* matrix, volatile GxPipe* pipe);
+void WriteMTXPS4x2(const f32* matrix, volatile GxPipe* pipe);
+void __GXSetMatrixIndex(int attribute);
+void __GXSetRange(f32 nearest, f32 side);
 
 // 0.5, shared with a function that the linker removed
 extern const f32 lbl_803209F8;
 
 // 0x8002EE64
-void fn_8002EE64(const f32 matrix[4][4], int type) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetProjection(const f32 matrix[4][4], int type) {
     gx->projectionType = type;
     gx->projection[0] = matrix[0][0];
     gx->projection[2] = matrix[1][1];
@@ -41,7 +42,8 @@ void fn_8002EE64(const f32 matrix[4][4], int type) {
 }
 
 // 0x8002EF38
-void fn_8002EF38(f32* values) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXGetProjectionv(f32* values) {
     values[0] = (f32)(u32)gx->projectionType;
     values[1] = gx->projection[0];
     values[2] = gx->projection[1];
@@ -52,7 +54,8 @@ void fn_8002EF38(f32* values) {
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): copies a matrix to the pipe with paired singles
-asm void fn_8002EFB0(const f32* matrix, volatile GxPipe* pipe) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void WriteMTXPS4x3(const f32* matrix, volatile GxPipe* pipe) {
     nofralloc
     psq_l f0, 0x0(r3), 0, 0
     psq_l f1, 0x8(r3), 0, 0
@@ -70,7 +73,8 @@ asm void fn_8002EFB0(const f32* matrix, volatile GxPipe* pipe) {
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): copies a matrix to the pipe with paired singles
-asm void fn_8002EFE4(const f32* matrix, volatile GxPipe* pipe) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void WriteMTXPS3x3from3x4(const f32* matrix, volatile GxPipe* pipe) {
     nofralloc
     psq_l f0, 0x0(r3), 0, 0
     lfs f1, 0x8(r3)
@@ -88,7 +92,8 @@ asm void fn_8002EFE4(const f32* matrix, volatile GxPipe* pipe) {
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): copies a matrix to the pipe with paired singles
-asm void fn_8002F018(const f32* matrix, volatile GxPipe* pipe) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void WriteMTXPS4x2(const f32* matrix, volatile GxPipe* pipe) {
     nofralloc
     psq_l f0, 0x0(r3), 0, 0
     psq_l f1, 0x8(r3), 0, 0
@@ -103,31 +108,35 @@ asm void fn_8002F018(const f32* matrix, volatile GxPipe* pipe) {
 
 #pragma peephole off // CodeWarrior leaves it off after an assembly function
 // 0x8002F03C
-void fn_8002F03C(const f32* matrix, u32 id) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXLoadPosMtxImm(const f32* matrix, u32 id) {
     u32 address;
     address = id * 4;
     gxPipe.b = 0x10;
     gxPipe.w = address | 0xB0000;
-    fn_8002EFB0(matrix, &gxPipe);
+    WriteMTXPS4x3(matrix, &gxPipe);
 }
 
 // 0x8002F078
-void fn_8002F078(const f32* matrix, u32 id) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXLoadNrmMtxImm(const f32* matrix, u32 id) {
     u32 address;
     address = id * 3 + 0x400;
     gxPipe.b = 0x10;
     gxPipe.w = address | 0x80000;
-    fn_8002EFE4(matrix, &gxPipe);
+    WriteMTXPS3x3from3x4(matrix, &gxPipe);
 }
 
 // 0x8002F0B8
-void fn_8002F0B8(u32 id) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetCurrentMtx(u32 id) {
     SET_FIELD(gx->matrixIndexA, 6, 0, id);
-    fn_8002F3D4(0);
+    __GXSetMatrixIndex(0);
 }
 
 // 0x8002F0F4
-void fn_8002F0F4(const f32* matrix, u32 id, int type) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXLoadTexMtxImm(const f32* matrix, u32 id, int type) {
     u32 address;
     u32 count;
     if (id >= 64)
@@ -138,13 +147,14 @@ void fn_8002F0F4(const f32* matrix, u32 id, int type) {
     gxPipe.b = 0x10;
     gxPipe.w = address | ((count - 1) << 16);
     if (type == 0)
-        fn_8002EFB0(matrix, &gxPipe);
+        WriteMTXPS4x3(matrix, &gxPipe);
     else
-        fn_8002F018(matrix, &gxPipe);
+        WriteMTXPS4x2(matrix, &gxPipe);
 }
 
 // 0x8002F178: viewport
-void fn_8002F178(f32 left, f32 top, f32 width, f32 height, f32 nearest, f32 farthest, u32 field) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetViewportJitter(f32 left, f32 top, f32 width, f32 height, f32 nearest, f32 farthest, u32 field) {
     f32 sx;
     f32 sy;
     f32 sz;
@@ -170,7 +180,7 @@ void fn_8002F178(f32 left, f32 top, f32 width, f32 height, f32 nearest, f32 fart
     gx->viewport[4] = nearest;
     gx->viewport[5] = farthest;
     if (gx->rangeEnabled)
-        fn_8002FE4C(nearest, gx->rangeSide);
+        __GXSetRange(nearest, gx->rangeSide);
     gxPipe.b = 0x10;
     gxPipe.w = 0x5101A;
     gxPipe.f = sx;
@@ -183,12 +193,14 @@ void fn_8002F178(f32 left, f32 top, f32 width, f32 height, f32 nearest, f32 fart
 }
 
 // 0x8002F294
-void fn_8002F294(f32 left, f32 top, f32 width, f32 height, f32 nearest, f32 farthest) {
-    fn_8002F178(left, top, width, height, nearest, farthest, 1);
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetViewport(f32 left, f32 top, f32 width, f32 height, f32 nearest, f32 farthest) {
+    GXSetViewportJitter(left, top, width, height, nearest, farthest, 1);
 }
 
 // 0x8002F2B8
-void fn_8002F2B8(u32 left, u32 top, u32 width, u32 height) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetScissor(u32 left, u32 top, u32 width, u32 height) {
     u32 y0;
     u32 x0;
     u32 y1;
@@ -207,7 +219,8 @@ void fn_8002F2B8(u32 left, u32 top, u32 width, u32 height) {
 }
 
 // 0x8002F368
-void fn_8002F368(int x, int y) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetScissorBoxOffset(int x, int y) {
     u32 value;
     u32 halfX;
     u32 halfY;
@@ -222,13 +235,15 @@ void fn_8002F368(int x, int y) {
 }
 
 // 0x8002F3AC
-void fn_8002F3AC(int mode) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetClipMode(int mode) {
     SEND_TRANSFORM_REGISTER(0x1005, mode);
     gx->bpSent = 1;
 }
 
 // 0x8002F3D4
-void fn_8002F3D4(int attribute) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __GXSetMatrixIndex(int attribute) {
     if (attribute < 5) {
         gxPipe.b = 8;
         gxPipe.b = 0x30;

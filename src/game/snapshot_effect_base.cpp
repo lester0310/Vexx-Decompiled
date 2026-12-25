@@ -31,7 +31,7 @@ void FinishUsingMaterial__18CSnapshotEffectPS2Fv() {
     lbl_802A7E40->field36 = 0;
     ENG_SetAlphaBlendEnable__Fi(0);
     _g_pMaterialManager->Slot10(_g_pMaterialManager->field12496, 0, 0, 0.0f);
-    fn_8002E9CC(1, 4, 5, 0);
-    fn_8002A8BC();
+    GXSetBlendMode(1, 4, 5, 0);
+    GXTexModeSync();
 }
 }

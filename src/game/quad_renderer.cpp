@@ -13,18 +13,18 @@ void RenderParticleTable__FR20CRenderParticleTableiiP8x_bitmap(QuadRenderer* sel
         grey.g = 127;
         grey.b = 127;
         grey.a = 255;
-        fn_8002C0F4(0, grey);
-        fn_8002C25C(0, grey);
-        fn_8002C410(0, 1, 0, 1, 0, 0, 2);
-        fn_8002C410(2, 0, 1, 1, 0, 0, 2);
-        fn_800297F8();
-        fn_80028DE8(9, 1);
-        fn_80028DE8(11, 1);
-        fn_80028DE8(13, 1);
-        fn_8002F0B8(18);
-        fn_80029844(7, 9, 1, 4, 0);
-        fn_80029844(7, 11, 1, 5, 0);
-        fn_80029844(7, 13, 1, 4, 0);
+        GXSetChanAmbColor(0, grey);
+        GXSetChanMatColor(0, grey);
+        GXSetChanCtrl(0, 1, 0, 1, 0, 0, 2);
+        GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
+        GXClearVtxDesc();
+        GXSetVtxDesc(9, 1);
+        GXSetVtxDesc(11, 1);
+        GXSetVtxDesc(13, 1);
+        GXSetCurrentMtx(18);
+        GXSetVtxAttrFmt(7, 9, 1, 4, 0);
+        GXSetVtxAttrFmt(7, 11, 1, 5, 0);
+        GXSetVtxAttrFmt(7, 13, 1, 4, 0);
         Color saved = FOG->color;
         for (int i = self->firstList; i <= self->lastList; i++) {
             PortalQuad* quad = self->lists.At(i).first;
@@ -32,27 +32,27 @@ void RenderParticleTable__FR20CRenderParticleTableiiP8x_bitmap(QuadRenderer* sel
                 MATERIALS->ActivateMaterial(static_cast<QuadTexture*>(quad->texture)->owner->set->At(i), 0, 0, 0.0f);
                 switch (quad->flags & 7) {
                     case 0:
-                        fn_8002E9CC(1, 4, 5, 0);
+                        GXSetBlendMode(1, 4, 5, 0);
                         break;
                     case 1:
-                        fn_8002E9CC(1, 4, 1, 0);
+                        GXSetBlendMode(1, 4, 1, 0);
                         FOG->SetColor(Color(0, 0, 0, 0));
                         break;
                     case 2:
-                        fn_8002E9CC(3, 4, 5, 0);
+                        GXSetBlendMode(3, 4, 5, 0);
                         FOG->SetColor(Color(0, 0, 0, 0));
                         break;
                 }
-                fn_8002EB50(1, 3, 0);
-                fn_8002AED4(0);
-                fn_8002C410(0, 0, 1, 1, 0, 0, 2);
-                fn_8002C410(2, 0, 1, 1, 0, 0, 2);
+                GXSetZMode(1, 3, 0);
+                GXSetCullMode(0);
+                GXSetChanCtrl(0, 0, 1, 1, 0, 0, 2);
+                GXSetChanCtrl(2, 0, 1, 1, 0, 0, 2);
                 fn_801F8138(quad);
                 FOG->SetColor(saved);
             }
         }
         DRAW_SetMode__FUi(0x5335335);
-        fn_8002EB50(1, 6, 0);
+        GXSetZMode(1, 6, 0);
         lbl_802A7E50 = 0;
     }
 }
@@ -71,7 +71,7 @@ void fn_801F8138(PortalQuad* first) {
                 RenderSimples__11CEmitSimpleFv(quad->texture);
             } else if (quad->matrix.m[3][3] == 1.0f) {
                 fn_801F7BA0(quad->matrix, 0);
-                fn_8002AC4C(128, 7, 4);
+                GXBegin(128, 7, 4);
                 QuadTexture* texture = static_cast<QuadTexture*>(quad->texture);
                 FrameSheet* sheet = texture->sheet;
                 if (!texture->IsSet(0x100000)) UpdateAnimation__9CParticleFv(texture);
@@ -95,8 +95,8 @@ void fn_801F8138(PortalQuad* first) {
                 }
             }
         }
-        fn_8002A62C();
-        fn_8002E9CC(1, 4, 5, 0);
+        GXFlush();
+        GXSetBlendMode(1, 4, 5, 0);
     }
 }
 
@@ -123,7 +123,7 @@ void fn_801F8364(const WorldMatrix& matrix, const unsigned int& color, const Vec
     uvs[3] = uvMin;
     unsigned int value = color;
     fn_801F7BA0(matrix, 0);
-    fn_8002AC4C(128, 7, 4);
+    GXBegin(128, 7, 4);
     for (int i = 0; i < 4; i++) {
         WritePosition(positions[i].x, positions[i].y, positions[i].z);
         WRITE_PIPE.u32 = value;

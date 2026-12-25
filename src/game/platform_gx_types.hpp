@@ -150,40 +150,40 @@ extern volatile u16* __memReg;
 
 // Fifo
 void GXInitFifoBase(GxFifo* fifo, void* base, u32 size);
-void fn_80028324(GxFifo* fifo, void* read, void* write);
-void fn_80028394(GxFifo* fifo, u32 high, u32 low);
+void GXInitFifoPtrs(GxFifo* fifo, void* read, void* write);
+void GXInitFifoLimits(GxFifo* fifo, u32 high, u32 low);
 void GXSetCPUFifo(GxFifo* fifo);
 void GXSetGPFifo(GxFifo* fifo);
 void __GXFifoInit();
-void fn_800288CC();
+void __GXCleanGPFifo();
 GxFifo* GXGetCPUFifo();
-GxFifo* fn_800289D0();
+GxFifo* GXGetGPFifo();
 
 // Attributes, commands and geometry
-void fn_8002C7B4(int format, u16 width, u16 height, u32* rows, u32* columns, u32* tiles);
-void fn_800294CC();
-void fn_80029520();
-void fn_80029F1C();
+void __GetImageTileCount(int format, u16 width, u16 height, u32* rows, u32* columns, u32* tiles);
+void __GXSetVCD();
+void __GXCalculateVLim();
+void __GXSetVAT();
 void GXSetMisc(int token, u32 value);
-void fn_8002A62C();
+void GXFlush();
 void __GXPEInit();
-void fn_8002ABAC();
-void fn_8002AD3C();
-void fn_8002AF68();
-void fn_8002D258();
-void fn_8002DBF4();
+void __GXSetDirtyState();
+void __GXSendFlushPrim();
+void __GXSetGenMode();
+void __GXSetSUTexRegs();
+void __GXUpdateBPMask();
 
 void __GXFlushTextureState();
 
 // Other files
-void fn_8001A298();
-u32 fn_8001A2C4();
+void PPCSync();
+u32 PPCMfwpar();
 void PPCMtwpar(u32);
-u32 fn_80030204();
-Thread* fn_80034848();
-s32 fn_80034F24(Thread*);
-s32 fn_800351AC(Thread*);
-void fn_80034838(ThreadQueue*);
-void fn_8003531C(ThreadQueue*);
-void fn_80035408(ThreadQueue*);
+u32 OSGetConsoleType();
+Thread* OSGetCurrentThread();
+s32 OSResumeThread(Thread*);
+s32 OSSuspendThread(Thread*);
+void OSInitThreadQueue(ThreadQueue*);
+void OSSleepThread(ThreadQueue*);
+void OSWakeupThread(ThreadQueue*);
 }

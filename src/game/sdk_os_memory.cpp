@@ -7,16 +7,18 @@
 
 extern "C" {
 // 0x80033298: reset function
-int fn_80033298(int final) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int OnReset_80033298(int final) {
     if (final) {
         memoryInterface[8] = 0xFF;
-        fn_80032DDC(0xF0000000);
+        __OSMaskInterrupts(0xF0000000);
     }
     return 1;
 }
 
 // 0x800332D4: memory protection interrupt
-void fn_800332D4(s16, Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void MEMIntrruptHandler(s16, Context* context) {
     u32 address;
     u32 cause;
     cause = memoryInterface[15];
@@ -26,14 +28,15 @@ void fn_800332D4(s16, Context* context) {
         lbl_80302A10[15](15, context, cause, address);
         return;
     }
-    fn_800327BC(15, context, cause, address);
+    __OSUnhandledException(15, context, cause, address);
 }
 
 // This SDK file holds asm functions, after which CodeWarrior skips its peephole pass.
 #pragma peephole off
 
 // ASM EXCEPTION (docs/asm-exceptions.md): sets the BAT registers for 24 MB
-asm void fn_80033340() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void Config24MB() {
     nofralloc
     li r7, 0x0
     lis r4, 0x0
@@ -70,7 +73,8 @@ asm void fn_80033340() {
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): sets the BAT registers for 48 MB
-asm void fn_800333C0() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void Config48MB() {
     nofralloc
     li r7, 0x0
     lis r4, 0x0
@@ -107,7 +111,8 @@ asm void fn_800333C0() {
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): runs a function with address translation off
-asm void fn_80033440(void (*)()) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void RealMode(void (*)()) {
     nofralloc
     clrlwi r3, r3, 2
     mtsrr0 r3
@@ -131,27 +136,28 @@ static inline u32 getPhysicalSize() {
     return size;
 }
 
-void fn_80033458() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __OSInitMemoryProtection() {
     u32 size;
     int enabled;
     size = getSimulatedSize();
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     if (size <= 0x1800000)
-        fn_80033440(fn_80033340);
+        RealMode(Config24MB);
     else if (size <= 0x3000000)
-        fn_80033440(fn_800333C0);
+        RealMode(Config48MB);
     memoryInterface[16] = 0;
     memoryInterface[8] = 0xFF;
-    fn_80032DDC(0xF0000000);
-    fn_80032A60(0, fn_800332D4);
-    fn_80032A60(1, fn_800332D4);
-    fn_80032A60(2, fn_800332D4);
-    fn_80032A60(3, fn_800332D4);
-    fn_80032A60(4, fn_800332D4);
-    fn_80033578(&lbl_802A3A28);
+    __OSMaskInterrupts(0xF0000000);
+    __OSSetInterruptHandler(0, MEMIntrruptHandler);
+    __OSSetInterruptHandler(1, MEMIntrruptHandler);
+    __OSSetInterruptHandler(2, MEMIntrruptHandler);
+    __OSSetInterruptHandler(3, MEMIntrruptHandler);
+    __OSSetInterruptHandler(4, MEMIntrruptHandler);
+    OSRegisterResetFunction(&lbl_802A3A28);
     if (getSimulatedSize() < getPhysicalSize() && getSimulatedSize() == 0x1800000)
         memoryInterface[20] = 2;
-    fn_80032E64(0x08000000);
-    fn_80032A3C(enabled);
+    __OSUnmaskInterrupts(0x08000000);
+    OSRestoreInterrupts(enabled);
 }
 }

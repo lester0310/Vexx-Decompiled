@@ -197,7 +197,7 @@ void Reload__6CLevelFv(CLevel*, int);    // CLevel::Reload
 char* GetDataFileName__5CGameCFPCcPc(CGame*, const char* name, char* path);
 void* AddTypeInfoFromFile__14CActorTypeListFPCc(CActorTypeList*, const char* path);
 void AddReference__14CActorTypeInfoCFPC6CLevel(void*, CLevel*);
-CLevel* fn_80043970(CGame*, int id);  // CGame::FindLevel
+CLevel* FindLevelById__5CGameFi(CGame*, int id);  // CGame::FindLevel
 CLevel* FindLevelByFileName__5CGameCFPCc(CGame*, const char*);
 void fn_800525D8(CLevel*, int id);
 void Set__13CGeneralClockFfiii(CGeneralClock*, float, int, int, int);  // CGeneralClock::Set
@@ -396,7 +396,7 @@ void Setup__12CJinxedLevelFv(CJinxedLevel* self) {
         const bool world = (self->Flags() & LEVEL_WORLD) && !standby;
         const bool popup = !world && x_strstr(self->fileName, "darbypopuphead.atr");
         if (world || popup) {
-            CLevel* parent = fn_80043970(game, self->parentLevel);
+            CLevel* parent = FindLevelById__5CGameFi(game, self->parentLevel);
             bool parentActive = false;
             if (parent && (parent->Flags() & LEVEL_WORLD)) parentActive = parent->IsActive();
             if (parentActive || popup) fn_800525D8(parent, self->id);

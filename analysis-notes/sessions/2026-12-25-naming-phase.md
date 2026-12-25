@@ -212,7 +212,7 @@ Data that is not complete in the source, measured on 2026-12-25 (complete: 234,0
 Joining changes the order of code and constants, so it goes one file at a time and last.
 
 **7. The rest.** Functions without a PS2 counterpart (GameCube code, copies, removed features) get an INFERRED name from what they do, or keep their address.
-860 names for the two areas with the fewest names are researched and approved, not applied yet: [`2026-12-25-name-proposals.md`](2026-12-25-name-proposals.md).
+860 names for the two areas with the fewest names were applied on 2026-12-25, with 15 corrections of wrong names: [`2026-12-25-name-proposals.md`](2026-12-25-name-proposals.md).
 
 ## Goals
 

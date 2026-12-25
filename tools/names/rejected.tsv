@@ -44,7 +44,6 @@ address	name	date	reason
 0x8003493C	Initialize__23CMiniGameCameraBehaviorFv	2026-12-25	read: not supported by the code
 0x8003A524	GetUncompressedFrame__Q25Morph12CMorphStreamCFi	2026-12-25	read: not supported by the code
 0x8003A850	ENG_SetActiveView__FRC4view	2026-12-25	read: not supported by the code
-0x8003C0AC	vsprintf	2026-12-25	read: not supported by the code
 0x8003C3E8	resize__Q25x_std204vector<Q268CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>13CActionStatus,Q25x_std98allocator<Q268CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>13CActionStatus>>FUiQ268CJoystickHandler<13CPlayerObject,Q213CPlayerObject13ePlayerAction,i>13CActionStatus	2026-12-25	is the C library function memset
 0x8003C5C0	WriteToBuffer__FPPcPci	2026-12-25	read: not supported by the code
 0x8003C5E4	GetSignARG__FPPci	2026-12-25	read: not supported by the code

@@ -289,7 +289,7 @@ void fn_80150A50(Voice* voice, u32 flags, int input, int auxA, int auxB, int pan
         control |= 0x4000;
         break;
     }
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     voice->volume = channel->input.current;
     voice->volumeDelta = 0;
     mix = voice->mix;
@@ -322,7 +322,7 @@ void fn_80150A50(Voice* voice, u32 flags, int input, int auxA, int auxB, int pan
     *mix++ = 0;
     voice->mixerControl = control;
     voice->changed |= 0x212;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
 // 0x801518C4: release the channel of a voice

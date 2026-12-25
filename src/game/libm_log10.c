@@ -1,4 +1,4 @@
-/* fn_8003CA6C: __ieee754_log10. Built from newlib 1.8.2, libm/math/e_log10.c. */
+/* log10: __ieee754_log10. Built from newlib 1.8.2, libm/math/e_log10.c. */
 
 /* @(#)e_log10.c 5.1 93/09/24 */
 /*
@@ -55,6 +55,7 @@ log10_2lo  =  3.69423907715893078616e-13; /* 0x3D59FEF3, 0x11F12B36 */
 
 static const double zero   =  0.0;
 
+	// Name from the official library, identified by use; not in the PS2 symbols.
 	double __ieee754_log10(double x)
 {
 	double y,z;

@@ -14,24 +14,27 @@ struct GxLight {
 };
 
 extern "C" {
-f32 fn_8003CD04(f32 angle);             // cosine
+f32 cosf(f32 angle);             // cosine
 
 // 0x8002BCE8
-void fn_8002BCE8(GxLight* light, f32 a0, f32 a1, f32 a2) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXInitLightAttnA(GxLight* light, f32 a0, f32 a1, f32 a2) {
     light->angle[0] = a0;
     light->angle[1] = a1;
     light->angle[2] = a2;
 }
 
 // 0x8002BCF8
-void fn_8002BCF8(GxLight* light, f32 k0, f32 k1, f32 k2) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXInitLightAttnK(GxLight* light, f32 k0, f32 k1, f32 k2) {
     light->distance[0] = k0;
     light->distance[1] = k1;
     light->distance[2] = k2;
 }
 
 // 0x8002BD08: shape of a spot light
-void fn_8002BD08(GxLight* light, f32 cutoff, int function) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXInitLightSpot(GxLight* light, f32 cutoff, int function) {
     f32 a0;
     f32 a1;
     f32 a2;
@@ -39,7 +42,7 @@ void fn_8002BD08(GxLight* light, f32 cutoff, int function) {
     f32 divisor;
     if (cutoff <= 0.0f || cutoff > 90.0f)
         function = 0;
-    cosine = fn_8003CD04(3.1415927f * cutoff / 180.0f);
+    cosine = cosf(3.1415927f * cutoff / 180.0f);
     switch (function) {
     case 1:
         a0 = -1000.0f * cosine;
@@ -87,7 +90,8 @@ void fn_8002BD08(GxLight* light, f32 cutoff, int function) {
 }
 
 // 0x8002BE88: brightness at a distance
-void fn_8002BE88(GxLight* light, f32 distance, f32 brightness, int function) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXInitLightDistAttn(GxLight* light, f32 distance, f32 brightness, int function) {
     f32 k0;
     f32 k1;
     f32 k2;
@@ -124,26 +128,30 @@ void fn_8002BE88(GxLight* light, f32 distance, f32 brightness, int function) {
 }
 
 // 0x8002BF58
-void fn_8002BF58(GxLight* light, f32 x, f32 y, f32 z) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXInitLightPos(GxLight* light, f32 x, f32 y, f32 z) {
     light->position[0] = x;
     light->position[1] = y;
     light->position[2] = z;
 }
 
 // 0x8002BF68
-void fn_8002BF68(GxLight* light, f32 x, f32 y, f32 z) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXInitLightDir(GxLight* light, f32 x, f32 y, f32 z) {
     light->direction[0] = -x;
     light->direction[1] = -y;
     light->direction[2] = -z;
 }
 
 // 0x8002BF84
-void fn_8002BF84(GxLight* light, GxColor color) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXInitLightColor(GxLight* light, GxColor color) {
     light->color = ((u32)color.r << 24) | ((u32)color.g << 16) | ((u32)color.b << 8) | color.a;
 }
 
 // 0x8002BFAC
-void fn_8002BFAC(const GxLight* light, int id) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXLoadLightObjImm(const GxLight* light, int id) {
     u32 address;
     u32 index;
     switch (id) {
@@ -198,7 +206,8 @@ void fn_8002BFAC(const GxLight* light, int id) {
 }
 
 // 0x8002C0F4: ambient color
-void fn_8002C0F4(int channel, GxColor color) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetChanAmbColor(int channel, GxColor color) {
     u32 value;
     u32 index;
     switch (channel) {
@@ -253,7 +262,8 @@ void fn_8002C0F4(int channel, GxColor color) {
 }
 
 // 0x8002C25C: material color
-void fn_8002C25C(int channel, GxColor color) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetChanMatColor(int channel, GxColor color) {
     u32 value;
     u32 index;
     switch (channel) {
@@ -308,14 +318,16 @@ void fn_8002C25C(int channel, GxColor color) {
 }
 
 // 0x8002C3C4
-void fn_8002C3C4(u8 count) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetNumChans(u8 count) {
     SET_FIELD(gx->generalMode, 3, 4, count);
     SEND_TRANSFORM_REGISTER(0x1009, count);
     gx->dirty |= 4;
 }
 
 // 0x8002C410
-void fn_8002C410(int channel, u8 enable, int ambient, int material, u32 lights, int diffuse, int attenuation) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetChanCtrl(int channel, u8 enable, int ambient, int material, u32 lights, int diffuse, int attenuation) {
     u32 value;
     u32 index;
     if (channel == 4)

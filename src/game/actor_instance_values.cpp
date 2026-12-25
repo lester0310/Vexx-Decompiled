@@ -9,7 +9,7 @@ extern void __builtin_delete(void*);
 extern const char lbl_8026EC34[];
 extern const char lbl_8026EC9C[];
 extern void LogWarning__5CGameFPCce(void*, const char*, ...);
-extern void* fn_8003C3E8(void*, int, int, ...);
+extern void* memset(void*, int, int, ...);
 extern void push_back__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FRCQ220CActorInstanceValues12CLevelLookup(void*, void*);
 extern int LastActorId__6CLevelCFv(void*);
 extern void resize__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUiUc(void*, unsigned int, int);
@@ -26,7 +26,7 @@ void* AddLevel__20CActorInstanceValuesFRC6CLevel(void* self, void* def) {
     }
     ValueEntry entry;
     ValueEntry* p = &entry;
-    fn_8003C3E8(p, 0, sizeof(entry));
+    memset(p, 0, sizeof(entry));
     char* bufVec = s + 16;
     push_back__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FRCQ220CActorInstanceValues12CLevelLookup(self, p);
     ValueEntry* item = *(ValueEntry**)(s + 8) - 1;

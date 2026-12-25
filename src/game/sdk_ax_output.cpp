@@ -8,14 +8,14 @@ extern "C" {
 extern u16 lbl_8029E6A0[];              // DSP program
 extern u16 lbl_8031FE50;                // its length
 
-int fn_80020B1C();
-void fn_80020A64();
-void fn_80020B24();
-void fn_80020B6C();
-u32 fn_80020BAC();
-DspTask* fn_80020BBC(DspTask* task);
-DspTask* fn_80020C2C(DspTask* task);
-s64 fn_8003552C();
+int DSPCheckInit();
+void DSPInit();
+void DSPReset();
+void DSPHalt();
+u32 DSPGetDMAStatus();
+DspTask* DSPAddTask(DspTask* task);
+DspTask* DSPAssertTask(DspTask* task);
+s64 __OSGetSystemTime();
 void* fn_8014E46C(void (*callback)());
 void fn_8014E4B0(u32 address, u32 length);
 void fn_8014E538();
@@ -37,36 +37,37 @@ static volatile int isDone;
 static volatile u32 isDebugging;
 
 // 0x80018620: mix a frame
-void fn_80018620(u32 lostCycles) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXOutNewFrame(u32 lostCycles) {
     u32 commands;
     u8* to;
     u8* from;
     u32 i;
     times.frameStart = OSGetTime();
-    fn_800198AC(lostCycles);
-    fn_80018CEC();
-    commands = fn_80017EF8();
-    fn_80020A50(0xBABE0180);
-    while (fn_80020A18())
+    __AXSyncPBs(lostCycles);
+    __AXPrintStudio();
+    commands = __AXGetCommandListAddress();
+    DSPSendMailToDSP(0xBABE0180);
+    while (DSPCheckMailToDSP())
         ;
-    fn_80020A50(commands);
-    while (fn_80020A18())
+    DSPSendMailToDSP(commands);
+    while (DSPCheckMailToDSP())
         ;
-    fn_800175AC();
+    __AXServiceCallbackStack();
     times.auxiliaryStart = OSGetTime();
-    fn_80017CA8();
+    __AXProcessAux();
     times.auxiliaryEnd = OSGetTime();
     times.userStart = OSGetTime();
     if (userCallback)
         userCallback();
     times.userEnd = OSGetTime();
-    fn_80017F34(surround, stereo[frame]);
+    __AXNextFrame(surround, stereo[frame]);
     frame++;
     frame &= 1;
     fn_8014E4B0((u32)stereo[frame], sizeof(stereo[0]));
     times.frameEnd = OSGetTime();
-    times.voiceCount = fn_800191A8();
-    to = (u8*)fn_8001A218();
+    times.voiceCount = __AXGetNumVoices();
+    to = (u8*)__AXGetCurrentProfile();
     if (to) {
         from = (u8*)&times;
         for (i = sizeof(MixerProfile); i; i--)
@@ -75,36 +76,41 @@ void fn_80018620(u32 lostCycles) {
 }
 
 // 0x800187A8: the audio interface wants the next frame
-void fn_800187A8() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXOutAiCallback() {
     if (dspState == DSP_WAITS)
         lateTime = OSGetTime();
     if (dspState == DSP_FINISHED) {
         dspState = DSP_WAITS;
-        fn_80018620(0);
+        __AXOutNewFrame(0);
     } else {
         dspState = DSP_LATE;
-        fn_80020C2C(&task);
+        DSPAssertTask(&task);
     }
 }
 
 // 0x80018810
-void fn_80018810(void*) { isReady = 1; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXDSPInitCallback(void*) { isReady = 1; }
 
 // 0x8001881C: the DSP has finished its commands
-void fn_8001881C(void*) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXDSPResumeCallback(void*) {
     if (dspState == DSP_LATE) {
         dspState = DSP_WAITS;
-        fn_80018620((u32)(OSGetTime() - lateTime) / 4);
+        __AXOutNewFrame((u32)(OSGetTime() - lateTime) / 4);
     } else {
         dspState = DSP_FINISHED;
     }
 }
 
 // 0x80018874
-void fn_80018874(void*) { isDone = 1; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXDSPDoneCallback(void*) { isDone = 1; }
 
 // 0x80018880: start the DSP program
-void fn_80018880() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXOutInitDSP() {
     task.programAddress = lbl_8029E6A0;
     task.programLength = lbl_8031FE50;
     task.programTarget = 0;
@@ -113,34 +119,35 @@ void fn_80018880() {
     task.dataTarget = 0;
     task.initVector = 16;
     task.resumeVector = 48;
-    task.onInit = fn_80018810;
-    task.onResume = fn_8001881C;
-    task.onDone = fn_80018874;
+    task.onInit = __AXDSPInitCallback;
+    task.onResume = __AXDSPResumeCallback;
+    task.onDone = __AXDSPDoneCallback;
     task.onRequest = 0;
     task.priority = 0;
     isReady = 0;
     isDone = 0;
-    if (!fn_80020B1C())
-        fn_80020A64();
-    fn_80020BBC(&task);
+    if (!DSPCheckInit())
+        DSPInit();
+    DSPAddTask(&task);
     while (!isReady)
         ;
 }
 
 // 0x80018944
-void fn_80018944() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXOutInit() {
     u32 i;
     frame = 0;
     isDebugging = 0;
     for (i = 0; i < 2 * FRAME_SAMPLES; i++)
         stereo[0][i] = 0;
-    fn_80031814(stereo, sizeof(stereo));
+    DCFlushRange(stereo, sizeof(stereo));
     for (i = 0; i < FRAME_SAMPLES; i++)
         surround[i] = 0;
-    fn_80031814(surround, sizeof(surround));
-    fn_80018880();
-    fn_8014E46C(fn_800187A8);
-    fn_80017F34(surround, stereo[1]);
+    DCFlushRange(surround, sizeof(surround));
+    __AXOutInitDSP();
+    fn_8014E46C(__AXOutAiCallback);
+    __AXNextFrame(surround, stereo[1]);
     dspState = DSP_FINISHED;
     userCallback = 0;
     fn_8014E4B0((u32)stereo[frame], sizeof(stereo[0]));
@@ -148,18 +155,20 @@ void fn_80018944() {
 }
 
 // 0x80018C84
-void fn_80018C84() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXOutQuit() {
     int enabled;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     userCallback = 0;
     fn_8014E550();
-    fn_80020B6C();
-    while (fn_80020BAC())
+    DSPHalt();
+    while (DSPGetDMAStatus())
         ;
-    fn_80020B24();
-    fn_80032A3C(enabled);
+    DSPReset();
+    OSRestoreInterrupts(enabled);
 }
 
 // 0x80018CD8
-void fn_80018CD8(void (*callback)()) { userCallback = callback; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AXRegisterCallback(void (*callback)()) { userCallback = callback; }
 }

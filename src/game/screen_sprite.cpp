@@ -71,7 +71,7 @@ struct view {
     ~view();
     void SetViewport(int left, int top, int width, int height) __asm__("SetViewport__4viewiiii");
     void GetViewport(int& left, int& top, int& right, int& bottom) const __asm__("GetViewport__C4viewRiN31");
-    void Post() __asm__("fn_80005388");
+    void Post() __asm__("ENG_SetActiveView__FRC4view");
 };
 
 struct SpriteCameraCall {
@@ -153,7 +153,7 @@ extern "C" {
     extern void sprite_anchor(void*, int, SpriteAnchor&) __asm__("ComputeHotPointOffset__13CScreenSpriteFQ213CScreenSprite8HotPointP7vector2");
     extern void count_render(void*, int) __asm__("platform_render_counter_plus_equal");
     extern char sprite_render_counter[] __asm__("lbl_8030AB0C");
-    extern void fn_8000D2D0(int, int);
+    extern void VRAM_SetWrapMode__Fii(int, int);
     extern void draw_sprite_quad(SpriteColor, float, float, float, float, float, float, float, float, float) __asm__("fn_80012AD8");
 
     static inline void CameraRefresh(SpriteCamera* cam) {
@@ -220,14 +220,14 @@ void fn_8012F884(void* selfPtr, int align, float x, float y, int index, float al
     call->fn((char*)sprite_materials + call->delta, self->Entry(index).handle, sprite_game->time, 0, 0);
     DRAW_SetMode__FUi(useActive ? 0x05353333 : 0x05553333);
     if (self->opaque) {
-        fn_8000D2D0(0, 0);
+        VRAM_SetWrapMode__Fii(0, 0);
     } else {
-        fn_8000D2D0(1, 1);
+        VRAM_SetWrapMode__Fii(1, 1);
     }
     self->color.a = (unsigned char)(alpha * 255.0f);
     draw_sprite_quad(self->color, x, y, -1.0f, w, h, self->u0, self->v0, self->u1, self->v1);
     DRAW_SetMode__FUi(0x05335335);
-    fn_8000D2D0(1, 1);
+    VRAM_SetWrapMode__Fii(1, 1);
     saved.Post();
 }
 extern char lbl_802B16E8[];

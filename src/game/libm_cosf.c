@@ -1,4 +1,4 @@
-/* fn_8003CD04: cosf. Built from newlib 1.8.2, libm/math/sf_cos.c. */
+/* cosf: cosf. Built from newlib 1.8.2, libm/math/sf_cos.c. */
 
 /* sf_cos.c -- float version of s_cos.c.
  * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
@@ -19,6 +19,7 @@
 
 static const float one=1.0;
 
+	// Name from the official library, identified by use; not in the PS2 symbols.
 	float cosf(float x)
 {
 	float y[2],z=0.0;

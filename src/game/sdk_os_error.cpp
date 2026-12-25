@@ -23,15 +23,15 @@ extern "C" {
 extern volatile unsigned short dspInterface[32] : 0xCC005000;
 extern volatile unsigned discInterface[16] : 0xCC006000;
 
-int fn_8003C078(const char* format, PlatformVaList arguments);
-int fn_80032A14();
-unsigned fn_80032254();
-void fn_8001A2A0();
-int fn_80034854();
-int fn_80034894();
-void fn_80034D38();
-void fn_8003217C(Context*);
-void fn_80032280(Context*);
+int vprintf(const char* format, PlatformVaList arguments);
+int OSDisableInterrupts();
+unsigned OSGetStackPointer();
+void PPCHalt();
+int OSDisableScheduler();
+int OSEnableScheduler();
+void __OSReschedule();
+void OSLoadContext(Context*);
+void OSDumpContext(Context*);
 long long OSGetTime();
 
 extern volatile unsigned lbl_80320524;           // where the last interrupt came
@@ -40,78 +40,82 @@ extern volatile long long lbl_80320530;          // its time
 
 ErrorHandler lbl_80302A10[ERROR_COUNT];
 
-void fn_800325F4(const char* format, ...) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSReport(const char* format, ...) {
     PlatformVaList arguments;
     platform_va_start(arguments, format);
-    fn_8003C078(format, arguments);
+    vprintf(format, arguments);
     platform_va_end(arguments);
 }
 
-void fn_80032674(const char* file, int line, const char* format, ...) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSPanic(const char* file, int line, const char* format, ...) {
     PlatformVaList arguments;
     unsigned depth;
     StackFrame* frame;
-    fn_80032A14();
+    OSDisableInterrupts();
     platform_va_start(arguments, format);
-    fn_8003C078(format, arguments);
+    vprintf(format, arguments);
     platform_va_end(arguments);
-    fn_800325F4(" in \"%s\" on line %d.\n", file, line);
-    fn_800325F4("\nAddress:      Back Chain    LR Save\n");
-    for (depth = 0, frame = (StackFrame*)fn_80032254(); frame && (unsigned)frame != 0xFFFFFFFF && depth++ < 16;
+    OSReport(" in \"%s\" on line %d.\n", file, line);
+    OSReport("\nAddress:      Back Chain    LR Save\n");
+    for (depth = 0, frame = (StackFrame*)OSGetStackPointer(); frame && (unsigned)frame != 0xFFFFFFFF && depth++ < 16;
          frame = frame->back)
-        fn_800325F4("0x%08x:   0x%08x    0x%08x\n", frame, frame->back, frame->lr);
-    fn_8001A2A0();
+        OSReport("0x%08x:   0x%08x    0x%08x\n", frame, frame->back, frame->lr);
+    PPCHalt();
 }
 
-ErrorHandler fn_800327A0(unsigned short error, ErrorHandler handler) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+ErrorHandler OSSetErrorHandler(unsigned short error, ErrorHandler handler) {
     ErrorHandler previous = lbl_80302A10[error];
     lbl_80302A10[error] = handler;
     return previous;
 }
 
-void fn_800327BC(unsigned char error, Context* context, unsigned dsisr, unsigned dar) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __OSUnhandledException(unsigned char error, Context* context, unsigned dsisr, unsigned dar) {
     if (!(context->srr1 & SRR1_RECOVERABLE)) {
-        fn_800325F4("Non-recoverable Exception %d", error);
+        OSReport("Non-recoverable Exception %d", error);
     } else {
         if (lbl_80302A10[error]) {
-            fn_80034854();
+            OSDisableScheduler();
             lbl_80302A10[error](error, context, dsisr, dar);
-            fn_80034894();
-            fn_80034D38();
-            fn_8003217C(context);
+            OSEnableScheduler();
+            __OSReschedule();
+            OSLoadContext(context);
         }
         if (error == 8)
-            fn_8003217C(context);
-        fn_800325F4("Unhandled Exception %d", error);
+            OSLoadContext(context);
+        OSReport("Unhandled Exception %d", error);
     }
-    fn_800325F4("\n");
-    fn_80032280(context);
-    fn_800325F4("\nDSISR = 0x%08x                   DAR  = 0x%08x\n", dsisr, dar);
-    fn_800325F4("TB = 0x%016llx\n", OSGetTime());
+    OSReport("\n");
+    OSDumpContext(context);
+    OSReport("\nDSISR = 0x%08x                   DAR  = 0x%08x\n", dsisr, dar);
+    OSReport("TB = 0x%016llx\n", OSGetTime());
     switch (error) {
     case 2:
-        fn_800325F4("\nInstruction at 0x%x (read from SRR0) attempted to access invalid address 0x%x (read from DAR)\n",
+        OSReport("\nInstruction at 0x%x (read from SRR0) attempted to access invalid address 0x%x (read from DAR)\n",
                     context->srr0, dar);
         break;
     case 3:
-        fn_800325F4("\nAttempted to fetch instruction from invalid address 0x%x (read from SRR0)\n", context->srr0);
+        OSReport("\nAttempted to fetch instruction from invalid address 0x%x (read from SRR0)\n", context->srr0);
         break;
     case 5:
-        fn_800325F4("\nInstruction at 0x%x (read from SRR0) attempted to access unaligned address 0x%x (read from DAR)\n",
+        OSReport("\nInstruction at 0x%x (read from SRR0) attempted to access unaligned address 0x%x (read from DAR)\n",
                     context->srr0, dar);
         break;
     case 6:
-        fn_800325F4("\nProgram exception : Possible illegal instruction/operation at or around 0x%x (read from SRR0)\n",
+        OSReport("\nProgram exception : Possible illegal instruction/operation at or around 0x%x (read from SRR0)\n",
                     context->srr0, dar);
         break;
     case 15:
-        fn_800325F4("\n");
-        fn_800325F4("AI DMA Address =   0x%04x%04x\n", dspInterface[24], dspInterface[25]);
-        fn_800325F4("ARAM DMA Address = 0x%04x%04x\n", dspInterface[16], dspInterface[17]);
-        fn_800325F4("DI DMA Address =   0x%08x\n", discInterface[5]);
+        OSReport("\n");
+        OSReport("AI DMA Address =   0x%04x%04x\n", dspInterface[24], dspInterface[25]);
+        OSReport("ARAM DMA Address = 0x%04x%04x\n", dspInterface[16], dspInterface[17]);
+        OSReport("DI DMA Address =   0x%08x\n", discInterface[5]);
         break;
     }
-    fn_800325F4("\nLast interrupt (%d): SRR0 = 0x%08x  TB = 0x%016llx\n", lbl_80320528, lbl_80320524, lbl_80320530);
-    fn_8001A2A0();
+    OSReport("\nLast interrupt (%d): SRR0 = 0x%08x  TB = 0x%016llx\n", lbl_80320528, lbl_80320524, lbl_80320530);
+    PPCHalt();
 }
 }

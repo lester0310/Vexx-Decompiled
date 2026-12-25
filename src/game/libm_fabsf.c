@@ -1,4 +1,4 @@
-/* fn_8003D7F8: fabsf. Built from newlib 1.8.2, libm/math/sf_fabs.c. */
+/* fabsf: fabsf. Built from newlib 1.8.2, libm/math/sf_fabs.c. */
 
 /* sf_fabs.c -- float version of s_fabs.c.
  * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
@@ -21,6 +21,7 @@
 
 #include "libm.h"
 
+	// Name from the official library, identified by use; not in the PS2 symbols.
 	float fabsf(float x)
 {
 	__uint32_t ix;

@@ -101,83 +101,83 @@ void MEMORY_UNIT_Destroy__Fv(void);
 void MEMORY_UNIT_Update__Fv(void);
 void INPUT_InitModule__Fv(void);
 void INPUT_KillModule__Fv(void);
-void INPUT_Update(void) __asm__("fn_80007E90");
+void INPUT_Update(void) __asm__("INPUT_CheckDevices__Fv");
 void DVD_InitModule(void (*errorCallback)(s32 status));
-void VIDEO_InitModule(void) __asm__("fn_8000C14C");
+void VIDEO_InitModule(void) __asm__("VIDEO_InitModule__Fv");
 void VIDEO_KillModule(void);
 xbool VIDEO_IsFieldMode(void);
-void VIDEO_PageFlip(void) __asm__("fn_8000C5B8");
+void VIDEO_PageFlip(void) __asm__("VIDEO_PageFlip__Fi");
 void DRAW_Init(void) __asm__("fn_80011A48");
 void DRAW_Kill(void) __asm__("fn_80013D2C");
 void SMEM_InitModule__Fi(s32 bytes);
 void SMEM_Toggle__Fv(void);
 void SMEM_Kill(void) __asm__("SMEM_KillModule__Fv");
-void VRAM_Init(void) __asm__("fn_8000D0A8");
-void VRAM_Kill(void) __asm__("fn_8000D124");
-xbool FONT_Init(void) __asm__("fn_800063A8");
-void FONT_Kill(void) __asm__("fn_80006B80");
-void FONT_Begin(void) __asm__("fn_800064F4");
-void FONT_End(void) __asm__("fn_80006BB8");
-s32 FONT_Width(const char*) __asm__("fn_80006C34");
-void FONT_Draw(const char*, s32 x, s32 y, xcolor color) __asm__("fn_80006798");
-void FONT_DrawShadowed(s32 x, s32 y, const char*) __asm__("fn_80006CF0");
+void VRAM_Init(void) __asm__("VRAM_Init__Fv");
+void VRAM_Kill(void) __asm__("VRAM_KillModule__Fv");
+xbool FONT_Init(void) __asm__("FONT_InitModule__Fv");
+void FONT_Kill(void) __asm__("FONT_KillModule__Fv");
+void FONT_Begin(void) __asm__("FONT_BeginRender__Fv");
+void FONT_End(void) __asm__("FONT_EndRender__Fv");
+s32 FONT_Width(const char*) __asm__("FONT_GetTextWidth__FPCc");
+void FONT_Draw(const char*, s32 x, s32 y, xcolor color) __asm__("FONT_Render__FPCcii5color");
+void FONT_DrawShadowed(s32 x, s32 y, const char*) __asm__("FONT_RenderText__FiiPCc");
 void TEXT_Init(s32 xRes, s32 yRes, s32, s32, s32, s32, void (*draw)(s32 x, s32 y, const char*)) __asm__("TEXT_InitModule__FiiiiiiPFiiPCci_v");
 void TEXT_Render(void) __asm__("fn_8000DFA0");
 void TEXT_Update(void) __asm__("TEXT_SwitchBuffers__Fv");
 void TEXT_PrintStringAt__FPCcii(const char*, s32 x, s32 y);
 
-void GXClearVtxDesc(void) __asm__("fn_800297F8");
-void GXSetVtxDesc(int attribute, int type) __asm__("fn_80028DE8");
-void GXSetVtxAttrFmt(int format, int attribute, int count, int type, u8 fraction) __asm__("fn_80029844");
-void GXSetNumTexGens(u8) __asm__("fn_8002A56C");
+void GXClearVtxDesc(void) __asm__("GXClearVtxDesc");
+void GXSetVtxDesc(int attribute, int type) __asm__("GXSetVtxDesc");
+void GXSetVtxAttrFmt(int format, int attribute, int count, int type, u8 fraction) __asm__("GXSetVtxAttrFmt");
+void GXSetNumTexGens(u8) __asm__("GXSetNumTexGens");
 void AXQuit(void) __asm__("AXQuit");
-void GXAbortFrame(void) __asm__("fn_8002A688");
-void GXBegin(int primitive, int format, u16 count) __asm__("fn_8002AC4C");
-void GXSetCullMode(int) __asm__("fn_8002AED4");
-void GXSetCopyClear(GXColor color, u32 depth) __asm__("fn_8002B704");
-void GXSetNumChans(u8) __asm__("fn_8002C3C4");
-void GXSetChanCtrl(int, u8, int, int, u32, int, int) __asm__("fn_8002C410");
-void GXSetTevColorIn(int stage, int a, int b, int c, int d) __asm__("fn_8002DE88");
-void GXSetTevAlphaIn(int stage, int a, int b, int c, int d) __asm__("fn_8002DF08");
-void GXSetTevColorOp(int stage, int operation, int bias, int scale, u8 clamps, int target) __asm__("fn_8002DF8C");
-void GXSetTevAlphaOp(int stage, int operation, int bias, int scale, u8 clamps, int target) __asm__("fn_8002E04C");
-void GXSetTevColor(int id, GXColor color) __asm__("fn_8002E10C");
-void GXSetAlphaCompare(int, u8, int, int, u8) __asm__("fn_8002E438");
-void GXSetTevOrder(int stage, int coordinate, int map, int color) __asm__("fn_8002E50C");
-void GXSetNumTevStages(u8) __asm__("fn_8002E6E8");
-void GXSetColorUpdate(u8) __asm__("fn_8002EAD0");
-void GXSetAlphaUpdate(u8) __asm__("fn_8002EB10");
-void GXSetZMode(u8, int, u8) __asm__("fn_8002EB50");
-void GXSetZCompLoc(u8) __asm__("fn_8002EBC8");
-void GXSetProjection(const matrix4*, int type) __asm__("fn_8002EE64");
-void GXGetProjectionv(f32*) __asm__("fn_8002EF38");
-void GXLoadPosMtxImm(f32 m[3][4], u32 id) __asm__("fn_8002F03C");
-void GXLoadNrmMtxImm(f32 m[3][4], u32 id) __asm__("fn_8002F078");
-void GXSetCurrentMtx(u32 id) __asm__("fn_8002F0B8");
-void GXSetViewportJitter(f32, f32, f32, f32, f32, f32, u32 field) __asm__("fn_8002F178");
-void GXSetViewport(f32, f32, f32, f32, f32, f32) __asm__("fn_8002F294");
-void GXSetScissor(u32 left, u32 top, u32 width, u32 height) __asm__("fn_8002F2B8");
-void PSMTXIdentity(f32 m[3][4]) __asm__("fn_8002FE50");
-void C_MTXOrtho(matrix4*, f32 top, f32 bottom, f32 left, f32 right, f32 nearZ, f32 farZ) __asm__("fn_8003016C");
+void GXAbortFrame(void) __asm__("GXAbortFrame");
+void GXBegin(int primitive, int format, u16 count) __asm__("GXBegin");
+void GXSetCullMode(int) __asm__("GXSetCullMode");
+void GXSetCopyClear(GXColor color, u32 depth) __asm__("GXSetCopyClear");
+void GXSetNumChans(u8) __asm__("GXSetNumChans");
+void GXSetChanCtrl(int, u8, int, int, u32, int, int) __asm__("GXSetChanCtrl");
+void GXSetTevColorIn(int stage, int a, int b, int c, int d) __asm__("GXSetTevColorIn");
+void GXSetTevAlphaIn(int stage, int a, int b, int c, int d) __asm__("GXSetTevAlphaIn");
+void GXSetTevColorOp(int stage, int operation, int bias, int scale, u8 clamps, int target) __asm__("GXSetTevColorOp");
+void GXSetTevAlphaOp(int stage, int operation, int bias, int scale, u8 clamps, int target) __asm__("GXSetTevAlphaOp");
+void GXSetTevColor(int id, GXColor color) __asm__("GXSetTevColor");
+void GXSetAlphaCompare(int, u8, int, int, u8) __asm__("GXSetAlphaCompare");
+void GXSetTevOrder(int stage, int coordinate, int map, int color) __asm__("GXSetTevOrder");
+void GXSetNumTevStages(u8) __asm__("GXSetNumTevStages");
+void GXSetColorUpdate(u8) __asm__("GXSetColorUpdate");
+void GXSetAlphaUpdate(u8) __asm__("GXSetAlphaUpdate");
+void GXSetZMode(u8, int, u8) __asm__("GXSetZMode");
+void GXSetZCompLoc(u8) __asm__("GXSetZCompLoc");
+void GXSetProjection(const matrix4*, int type) __asm__("GXSetProjection");
+void GXGetProjectionv(f32*) __asm__("GXGetProjectionv");
+void GXLoadPosMtxImm(f32 m[3][4], u32 id) __asm__("GXLoadPosMtxImm");
+void GXLoadNrmMtxImm(f32 m[3][4], u32 id) __asm__("GXLoadNrmMtxImm");
+void GXSetCurrentMtx(u32 id) __asm__("GXSetCurrentMtx");
+void GXSetViewportJitter(f32, f32, f32, f32, f32, f32, u32 field) __asm__("GXSetViewportJitter");
+void GXSetViewport(f32, f32, f32, f32, f32, f32) __asm__("GXSetViewport");
+void GXSetScissor(u32 left, u32 top, u32 width, u32 height) __asm__("GXSetScissor");
+void PSMTXIdentity(f32 m[3][4]) __asm__("PSMTXIdentity");
+void C_MTXOrtho(matrix4*, f32 top, f32 bottom, f32 left, f32 right, f32 nearZ, f32 farZ) __asm__("C_MTXOrtho");
 
-void OSInit(void) __asm__("fn_80030390");
-void DVDInit(void) __asm__("fn_80021CF4");
-u32 OSGetLanguage(void) __asm__("fn_800344F0");
-xbool OSGetResetSwitchState(void) __asm__("fn_80033CE8");
-void OSResetSystem(int reset, u32 code, int menu) __asm__("fn_800336B4");
-void OSReport(const char* format, ...) __asm__("fn_800325F4");
-void* OSGetArenaLo(void) __asm__("fn_80031524");
-void* OSGetArenaHi(void) __asm__("fn_8003151C");
-void OSSetArenaLo(void*) __asm__("fn_80031534");
-void* OSInitAlloc(void* arenaStart, void* arenaEnd, int maxHeaps) __asm__("fn_80031440");
-int OSCreateHeap(void* start, void* end) __asm__("fn_800314B0");
-int OSSetCurrentHeap(int heap) __asm__("fn_80031430");
-void PADControlAllMotors(const u32* commands) __asm__("fn_800368C0");
-void PADInit(void) __asm__("fn_8003FDE4");
-void VISetBlack(int) __asm__("fn_8003A390");
-void VIFlush(void) __asm__("fn_8003A208");
-void VIWaitForRetrace(void) __asm__("fn_800395A4");
-u32 VIGetNextField(void) __asm__("fn_8003A47C");
+void OSInit(void) __asm__("OSInit");
+void DVDInit(void) __asm__("DVDInit");
+u32 OSGetLanguage(void) __asm__("OSGetLanguage");
+xbool OSGetResetSwitchState(void) __asm__("OSGetResetSwitchState");
+void OSResetSystem(int reset, u32 code, int menu) __asm__("OSResetSystem");
+void OSReport(const char* format, ...) __asm__("OSReport");
+void* OSGetArenaLo(void) __asm__("OSGetArenaLo");
+void* OSGetArenaHi(void) __asm__("OSGetArenaHi");
+void OSSetArenaLo(void*) __asm__("OSSetArenaLo");
+void* OSInitAlloc(void* arenaStart, void* arenaEnd, int maxHeaps) __asm__("OSInitAlloc");
+int OSCreateHeap(void* start, void* end) __asm__("OSCreateHeap");
+int OSSetCurrentHeap(int heap) __asm__("OSSetCurrentHeap");
+void PADControlAllMotors(const u32* commands) __asm__("PADControlAllMotors");
+void PADInit(void) __asm__("InstallGameAllocator__Fv");
+void VISetBlack(int) __asm__("VISetBlack");
+void VIFlush(void) __asm__("VIFlush");
+void VIWaitForRetrace(void) __asm__("VIWaitForRetrace");
+u32 VIGetNextField(void) __asm__("VIGetNextField");
 
 void x_Init(void);
 void x_Kill(void);
@@ -189,10 +189,10 @@ void* x_memcpy(void*, const void*, s32) __asm__("x_memcpy_pointer");
 s32 QuagMain__FiPPc(s32 argc, char** argv);
 
 void ENG_GetResolution__FRiRi(s32& width, s32& height);
-void fn_8000601C(s32 left, s32 top, s32 right, s32 bottom);     // ENG_Set2DClipArea
-void fn_80005538(s32 left, s32 top, s32 width, s32 height);     // ENG_SetViewport
-void fn_80006164(void);
-void fn_80006174(void);
+void ENG_Set2DClipArea__Fiiii(s32 left, s32 top, s32 right, s32 bottom);     // ENG_Set2DClipArea
+void ENG_SetViewport__Fiiii(s32 left, s32 top, s32 width, s32 height);     // ENG_SetViewport
+void ENG_BeginRenderMode__Fv(void);
+void ENG_EndRenderMode__Fv(void);
 void ENG_SetRenderFlags(s32 flags, s32 mask);
 void safe_eng_set_render_mode(s32 mode);                        // ENG_SetRenderMode
 }
@@ -428,7 +428,8 @@ static inline const char* GetLine(const char* pText, s32 line)
 extern "C" {
 
 // 0x800049F8: draw a message in the middle of the screen
-void fn_800049F8(s32 language, s32 message)
+// Name INFERRED (not recovered): describes what the code does.
+void ENG_DrawMessage__Fii(s32 language, s32 message)
 {
     char buffer[ENG_MAX_MESSAGE];
     xcolor color(235, 235, 235, 255);
@@ -472,7 +473,8 @@ void fn_800049F8(s32 language, s32 message)
 }
 
 // 0x80004CC0: report an error of the disc drive, to the game if it asked for it
-void fn_80004CC0(s32 status)
+// Name INFERRED (not recovered): describes what the code does.
+void ENG_HandleDiscError__Fi(s32 status)
 {
     s32 language, message;
     xbool flip = 1;
@@ -561,7 +563,7 @@ void fn_80004CC0(s32 status)
             message = MESSAGE_FATAL_ERROR;
             break;
         }
-        fn_800049F8(language, message);
+        ENG_DrawMessage__Fii(language, message);
     }
 
     u32 commands[4] = { 2, 2, 2, 2 };
@@ -585,7 +587,7 @@ xbool ENG_Activate__Fiiii(s32, s32, s32 mode, s32)
     x_printf("ENGINE: Initializing render environment.\n");
     VIDEO_InitModule();
     x_printf("ENGINE: Initializing filesystem.\n");
-    DVD_InitModule(fn_80004CC0);
+    DVD_InitModule(ENG_HandleDiscError__Fi);
     x_printf("ENGINE: Initializing draw.\n");
     DRAW_Init();
     x_printf("ENGINE: Initializing scratch memory.\n");
@@ -606,23 +608,23 @@ xbool ENG_Activate__Fiiii(s32, s32, s32 mode, s32)
 
     s_Initialized = 1;
     s_StartTime = OSGetTime();
-    fn_8000601C(0, 0, ENG_XRES - 1, ENG_YRES - 1);
-    fn_80005538(0, 0, ENG_XRES, ENG_YRES);
+    ENG_Set2DClipArea__Fiiii(0, 0, ENG_XRES - 1, ENG_YRES - 1);
+    ENG_SetViewport__Fiiii(0, 0, ENG_XRES, ENG_YRES);
     s_FirstFrame = 1;
     s_Unknown5FC4 = 0;
     s_Unknown5FC8 = 0;
     s_Unknown5FCC = 0;
     s_InTask = 0;
-    fn_80006164();
+    ENG_BeginRenderMode__Fv();
     safe_eng_set_render_mode(165);
     ENG_SetRenderFlags(1, 0);
-    fn_80006174();
+    ENG_EndRenderMode__Fv();
     GXSetCullMode(0);
     return 1;
 }
 
 // 0x80005EE8: stop every module
-void fn_80005EE8(void)
+void ENG_Deactivate__Fv(void)
 {
     x_printf("---------------------------------------\n");
     x_printf("ENGINE: Closing...\n");
@@ -646,7 +648,8 @@ void fn_80005EE8(void)
 }
 
 // 0x8000511C: restart the console when the reset button is released and no save is running
-void fn_8000511C(void)
+// Name INFERRED (not recovered): describes what the code does.
+void ENG_CheckResetButton__Fv(void)
 {
     xbool idle = !MemoryUnitIsBusy(_gpGCNMemoryUnitManager);
     xbool pressed = OSGetResetSwitchState();
@@ -654,7 +657,7 @@ void fn_8000511C(void)
     {
         AXQuit();
         GXAbortFrame();
-        fn_80005EE8();
+        ENG_Deactivate__Fv();
         VISetBlack(1);
         VIFlush();
         VIWaitForRetrace();
@@ -665,25 +668,25 @@ void fn_8000511C(void)
 }
 
 // 0x80005288: finish the frame and show it
-void fn_80005288(void)
+void ENG_PageFlip__Fv(void)
 {
     s_FlipCount++;
     if (s_FlipCount > 10)
         s_ShowLogo = 0;
 
     s_FrameTimer.EndTiming();
-    fn_8000511C();
-    fn_80006164();
+    ENG_CheckResetButton__Fv();
+    ENG_BeginRenderMode__Fv();
     FONT_Begin();
     TEXT_Render();
     FONT_End();
-    fn_80006174();
+    ENG_EndRenderMode__Fv();
 
     GXColor color = { s_BackColor.R, s_BackColor.G, s_BackColor.B, s_BackColor.A };
     GXSetCopyClear(color, 0xFFFFFF);
-    fn_8000511C();
+    ENG_CheckResetButton__Fv();
     VIDEO_PageFlip();
-    fn_8000511C();
+    ENG_CheckResetButton__Fv();
     s_CPUTimer.EndTiming();
     s_CPUTimer.StartTiming();
     s_FrameCount++;
@@ -708,7 +711,7 @@ extern const f32 lbl_80257E70[7] = { 1.2f, 8.0f, 16.0f, 0.0f, 0.5f, 0.25f, 15.0f
 extern "C" {
 
 // 0x80005388: make a view active
-void fn_80005388(const view* pView)
+void ENG_SetActiveView__FRC4view(const view* pView)
 {
     matrix4 projection;
     s32 left, top, right, bottom;
@@ -721,8 +724,8 @@ void fn_80005388(const view* pView)
     s_View.GetZLimits(nearest, farthest);
     s_View.GetXFOV(xFOV);
     s_View.GetYFOV(yFOV);
-    fn_8000601C(left, top, right, bottom);
-    fn_80005538(left, top, right - left, bottom - top);
+    ENG_Set2DClipArea__Fiiii(left, top, right, bottom);
+    ENG_SetViewport__Fiiii(left, top, right - left, bottom - top);
 
     projection.Identity();
     x_sincos__FfRfRf(xFOV * 0.5f, sine, cosine);
@@ -745,7 +748,8 @@ view* ENG_GetActiveView__Fv(void)
 }
 
 // 0x80005538: set the viewport
-void fn_80005538(s32 left, s32 top, s32 width, s32 height)
+// Name INFERRED (not recovered): describes what the code does.
+void ENG_SetViewport__Fiiii(s32 left, s32 top, s32 width, s32 height)
 {
     if (width <= 0)
         width = 1;
@@ -762,7 +766,8 @@ void fn_80005538(s32 left, s32 top, s32 width, s32 height)
 }
 
 // 0x80005FE8
-void fn_80005FE8(s32& left, s32& top, s32& width, s32& height)
+// Name INFERRED (not recovered): describes what the code does.
+void ENG_GetViewport__FRiRiRiRi(s32& left, s32& top, s32& width, s32& height)
 {
     left = s_ViewportL;
     top = s_ViewportT;
@@ -771,7 +776,7 @@ void fn_80005FE8(s32& left, s32& top, s32& width, s32& height)
 }
 
 // 0x8000601C: set the area that is drawn, clamped to the screen
-void fn_8000601C(s32 left, s32 top, s32 right, s32 bottom)
+void ENG_Set2DClipArea__Fiiii(s32 left, s32 top, s32 right, s32 bottom)
 {
     if (left < 0)
         left = 0;
@@ -809,13 +814,13 @@ void ENG_Get2DClipArea(s32& left, s32& top, s32& right, s32& bottom)
 }
 
 // 0x80006164
-void fn_80006164(void)
+void ENG_BeginRenderMode__Fv(void)
 {
     s_InTask = 1;
 }
 
 // 0x80006174
-void fn_80006174(void)
+void ENG_EndRenderMode__Fv(void)
 {
     s_InTask = 0;
 }
@@ -836,7 +841,8 @@ void ENG_SetGlobalAlpha__Ff(f32)
 }
 
 // 0x80006190: read the projection matrix back
-void fn_80006190(matrix4& projection)
+// Name INFERRED (not recovered): describes what the code does.
+void ENG_GetProjection__FR7matrix4(matrix4& projection)
 {
     f32 values[7];
     GXGetProjectionv(values);
@@ -884,8 +890,8 @@ void ENG_FillZBufferArea__Fif(s32 area, f32 depth)
     }
 
     s32 viewportL, viewportT, viewportW, viewportH;
-    fn_80005FE8(viewportL, viewportT, viewportW, viewportH);
-    fn_80005538(0, 0, width, height);
+    ENG_GetViewport__FRiRiRiRi(viewportL, viewportT, viewportW, viewportH);
+    ENG_SetViewport__Fiiii(0, 0, width, height);
 
     GXColor black = { 0, 0, 0, 0 };
     GXSetZMode(1, 7, 1);
@@ -894,7 +900,7 @@ void ENG_FillZBufferArea__Fif(s32 area, f32 depth)
     GXSetColorUpdate(0);
     GXSetAlphaUpdate(0);
     GXSetChanCtrl(4, 0, 0, 0, 0, 0, 2);
-    fn_80006190(projection);
+    ENG_GetProjection__FR7matrix4(projection);
     C_MTXOrtho(&ortho, 0.0f, height - 1, 0.0f, width - 1, 0.0f, 1.0f);
     GXSetProjection(&ortho, 1);
     f32 identity[3][4];
@@ -927,7 +933,7 @@ void ENG_FillZBufferArea__Fif(s32 area, f32 depth)
     GXPosition3f32(right, bottom, depth);
     GXPosition3f32(left, bottom, depth);
     GXSetProjection(&projection, 0);
-    fn_80005538(viewportL, viewportT, viewportW, viewportH);
+    ENG_SetViewport__Fiiii(viewportL, viewportT, viewportW, viewportH);
     GXSetColorUpdate(1);
     GXSetAlphaUpdate(1);
 }
@@ -954,7 +960,7 @@ s32 ENG_GetPageFlipCount(void)
     return s_FrameCount;
 }
 
-void fn_8000632C(const char*);
+void ENG_Print__FPCc(const char*);
 
 // 0x80006250
 s32 main(s32 argc, char** argv)
@@ -972,7 +978,7 @@ s32 main(s32 argc, char** argv)
 
     x_Init();
     PADInit();
-    x_SetPrintHandlers__FPFPCc_vPFPCcii_v(fn_8000632C, TEXT_PrintStringAt__FPCcii);
+    x_SetPrintHandlers__FPFPCc_vPFPCcii_v(ENG_Print__FPCc, TEXT_PrintStringAt__FPCcii);
     s32 result = QuagMain__FiPPc(argc, argv);
     x_SmallBlockKill();
     x_Kill();
@@ -986,7 +992,7 @@ x_bitmap* ENG_GetRenderTarget__Fv(void)
 }
 
 // 0x80006318
-void fn_80006318(s32, s32)
+void ENG_ClearRenderTarget__Fii(s32, s32)
 {
 }
 
@@ -1002,7 +1008,8 @@ void fn_80006328(void)
 }
 
 // 0x8000632C: print handler
-void fn_8000632C(const char* pText)
+// Name INFERRED (not recovered): describes what the code does.
+void ENG_Print__FPCc(const char* pText)
 {
     OSReport(pText);
 }

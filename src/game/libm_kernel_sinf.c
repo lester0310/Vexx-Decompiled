@@ -1,4 +1,4 @@
-/* fn_8003D1D8: __kernel_sinf. Built from newlib 1.8.2, libm/math/kf_sin.c. */
+/* __kernel_sinf: __kernel_sinf. Built from newlib 1.8.2, libm/math/kf_sin.c. */
 
 /* kf_sin.c -- float version of k_sin.c
  * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
@@ -26,6 +26,7 @@ S4  =  2.7557314297e-06, /* 0x3638ef1b */
 S5  = -2.5050759689e-08, /* 0xb2d72f34 */
 S6  =  1.5896910177e-10; /* 0x2f2ec9d3 */
 
+	// Name from the official library, identified by use; not in the PS2 symbols.
 	float __kernel_sinf(float x, float y, int iy)
 {
 	float z,r,v;

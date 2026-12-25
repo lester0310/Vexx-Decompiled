@@ -14,16 +14,16 @@ void Display__34CPrismEdgedBlurFullscreenEffectPS2Fv(TintedBlurEffect* self) {
     DRAW_SetMode__FUi(0x05555333);
     if (fn_801F6988(ScreenCopies::Get(), 1, 0, 0, 1, 0)) {
         beginMaterials();
-        fn_8002E6E8(1);
-        fn_8002CE7C(ScreenCopies::Get()->Screen(), 0);
-        fn_8002A56C(1);
-        fn_8002A29C(0, 1, 4, 60, 0, 125);
-        fn_8002E50C(0, 0, 0, 4);
-        fn_8002DCE4(0, 0);
+        GXSetNumTevStages(1);
+        GXLoadTexObj(ScreenCopies::Get()->Screen(), 0);
+        GXSetNumTexGens(1);
+        GXSetTexCoordGen2(0, 1, 4, 60, 0, 125);
+        GXSetTevOrder(0, 0, 0, 4);
+        GXSetTevOp(0, 0);
         ENG_SetAlphaBlendEnable__Fi(1);
-        fn_8002EB50(1, 7, 1);
-        fn_8002E9CC(1, 1, 0, 3);
-        fn_8002AED4(0);
+        GXSetZMode(1, 7, 1);
+        GXSetBlendMode(1, 1, 0, 3);
+        GXSetCullMode(0);
         float u0, v0, u1, v1;
         if (!self->cameras.empty()) {
             for (ScreenCamera** item = self->cameras.begin(); item != self->cameras.end(); ++item) {
@@ -57,8 +57,8 @@ void Display__34CPrismEdgedBlurFullscreenEffectPS2Fv(TintedBlurEffect* self) {
             u1 = v1 = 1.0f;
             Display__34CPrismEdgedBlurFullscreenEffectPS2Fffffffff(self, u0, v0, u1, v1, width, height, 0.0f, 0.0f);
         }
-        fn_8002EB50(1, 3, 1);
-        fn_8002E9CC(1, 4, 5, 0);
+        GXSetZMode(1, 3, 1);
+        GXSetBlendMode(1, 4, 5, 0);
         ENG_SetAlphaBlendEnable__Fi(0);
         beginMaterials();
     }

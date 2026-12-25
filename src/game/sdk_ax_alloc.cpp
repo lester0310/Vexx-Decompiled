@@ -10,23 +10,26 @@ static Voice* lastVoices[PRIORITY_COUNT];
 static Voice* stolenVoices;
 
 // 0x80017594
-Voice* fn_80017594(u32 priority) { return firstVoices[priority]; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+Voice* __AXGetStackHead(u32 priority) { return firstVoices[priority]; }
 
 // 0x800175AC: tell the owners of the voices that ran out of time
-void fn_800175AC() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXServiceCallbackStack() {
     Voice* voice;
-    for (voice = fn_800177B8(); voice; voice = fn_800177B8()) {
+    for (voice = __AXPopCallbackStack(); voice; voice = __AXPopCallbackStack()) {
         if (voice->priority) {
             if (voice->callback)
                 voice->callback(voice);
-            fn_800177D4(voice);
-            fn_80017788(voice);
+            __AXRemoveFromStack(voice);
+            __AXPushFreeStack(voice);
         }
     }
 }
 
 // 0x80017620
-void fn_80017620() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXAllocInit() {
     u32 i;
     stolenVoices = 0;
     for (i = 0; i < PRIORITY_COUNT; i++)
@@ -34,7 +37,8 @@ void fn_80017620() {
 }
 
 // 0x800176D4
-void fn_800176D4() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXAllocQuit() {
     u32 i;
     stolenVoices = 0;
     for (i = 0; i < PRIORITY_COUNT; i++)
@@ -42,7 +46,8 @@ void fn_800176D4() {
 }
 
 // 0x80017788: add to the free voices
-void fn_80017788(Voice* voice) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXPushFreeStack(Voice* voice) {
     voice->next = firstVoices[0];
     firstVoices[0] = voice;
     voice->priority = 0;
@@ -57,13 +62,15 @@ static inline Voice* takeFree() {
 }
 
 // 0x800177A8
-void fn_800177A8(Voice* voice) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXPushCallbackStack(Voice* voice) {
     voice->nextStolen = stolenVoices;
     stolenVoices = voice;
 }
 
 // 0x800177B8
-Voice* fn_800177B8() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+Voice* __AXPopCallbackStack() {
     Voice* voice;
     voice = stolenVoices;
     if (voice)
@@ -72,7 +79,8 @@ Voice* fn_800177B8() {
 }
 
 // 0x800177D4: take a voice out of its list
-void fn_800177D4(Voice* voice) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXRemoveFromStack(Voice* voice) {
     u32 priority;
     Voice* first;
     Voice* last;
@@ -128,23 +136,25 @@ static inline Voice* takeLast(u32 priority) {
 }
 
 // 0x80017868: free a voice
-void fn_80017868(Voice* voice) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AXFreeVoice(Voice* voice) {
     int enabled;
-    enabled = fn_80032A14();
-    fn_800177D4(voice);
+    enabled = OSDisableInterrupts();
+    __AXRemoveFromStack(voice);
     if (voice->block.state == 1)
         voice->leavesResidue = 1;
-    fn_80019B20(voice);
-    fn_80017788(voice);
-    fn_80032A3C(enabled);
+    __AXSetPBDefault(voice);
+    __AXPushFreeStack(voice);
+    OSRestoreInterrupts(enabled);
 }
 
 // 0x800178E8: get a free voice, or steal one of a lower priority
-Voice* fn_800178E8(u32 priority, VoiceCallback callback, u32 userData) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+Voice* AXAcquireVoice(u32 priority, VoiceCallback callback, u32 userData) {
     int enabled;
     Voice* voice;
     u32 i;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     voice = takeFree();
     if (voice == 0) {
         for (i = 1; i < priority; i++) {
@@ -162,9 +172,9 @@ Voice* fn_800178E8(u32 priority, VoiceCallback callback, u32 userData) {
         addFirst(voice, priority);
         voice->callback = callback;
         voice->userData = userData;
-        fn_80019B20(voice);
+        __AXSetPBDefault(voice);
     }
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return voice;
 }
 }

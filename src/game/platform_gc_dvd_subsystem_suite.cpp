@@ -19,10 +19,10 @@ extern const char lbl_80258618[];
 void  GC_CheckForReset(void);
 void  fn_80220E60(const s32 &);
 s32   DVDGetDriveStatus(void);
-void  DVDInit(void) __asm__("fn_80021CF4");
+void  DVDInit(void) __asm__("DVDInit");
 xbool DVDClose(DVDFileInfo *pFileInfo);
-s32   fn_80021C04(DVDFileInfo *pFileInfo, void *addr, s32 length, s32 offset, DVDCallback callback, s32 prio);
-xbool fn_800218F4(const char *fileName, DVDFileInfo *fileInfo);
+s32   DVDReadAsyncPrio(DVDFileInfo *pFileInfo, void *addr, s32 length, s32 offset, DVDCallback callback, s32 prio);
+xbool DVDOpen(const char *fileName, DVDFileInfo *fileInfo);
 u32   DVDGetLength(DVDFileInfo *fileInfo);
 int   x_printf(const char *format, ...);
 void  x_SetIOHandlers(void *openFn, void *closeFn, void *readFn, void *writeFn,
@@ -87,7 +87,7 @@ void fn_8000B318(void *pDest, u32 fileOffset, u32 bytesToRead, DVDFileInfo *pFil
 {
     if (((uintptr_t)pDest & 0x1F) == 0 && (fileOffset & 0x03) == 0 && (bytesToRead & 0x1F) == 0)
     {
-        fn_80220E60(fn_80021C04(pFileInfo, pDest, bytesToRead, fileOffset, 0, 2));
+        fn_80220E60(DVDReadAsyncPrio(pFileInfo, pDest, bytesToRead, fileOffset, 0, 2));
         WaitForDrive();
         return;
     }
@@ -95,7 +95,7 @@ void fn_8000B318(void *pDest, u32 fileOffset, u32 bytesToRead, DVDFileInfo *pFil
     if (bytesToRead <= 0x10000)
     {
         u32 pad = (fileOffset & 0x03) + 0x1F;
-        fn_80220E60(fn_80021C04(pFileInfo, (void *)((uintptr_t)s_ReadProxyBufferAlign & ~0x1F), (bytesToRead + pad) & ~0x1F, fileOffset & ~0x03, 0, 2));
+        fn_80220E60(DVDReadAsyncPrio(pFileInfo, (void *)((uintptr_t)s_ReadProxyBufferAlign & ~0x1F), (bytesToRead + pad) & ~0x1F, fileOffset & ~0x03, 0, 2));
         WaitForDrive();
         x_memcpy_pointer(pDest, (void *)(((uintptr_t)s_ReadProxyBufferAlign & ~0x1F) | (fileOffset & 0x03)), bytesToRead);
         return;
@@ -115,7 +115,7 @@ void fn_8000B318(void *pDest, u32 fileOffset, u32 bytesToRead, DVDFileInfo *pFil
         u32 chunk = n + ((n + lead + 0x1F) & 0x1F);
         if (chunk > remaining)
             chunk = remaining;
-        fn_80220E60(fn_80021C04(pFileInfo, bounce, (chunk + lead + 0x1F) & ~0x1F, readOffset, 0, 2));
+        fn_80220E60(DVDReadAsyncPrio(pFileInfo, bounce, (chunk + lead + 0x1F) & ~0x1F, readOffset, 0, 2));
         WaitForDrive();
         x_memcpy_pointer(dst, (void *)(((uintptr_t)s_ReadProxyBufferAlign & ~0x1F) | lead), chunk);
         remaining -= chunk;
@@ -160,7 +160,7 @@ CBufferedFile *GAMECUBE_Open(const char *pFilename, const char *pMode)
 
     x_std::string filename = ProcessFilename(pFilename);
     DVDFileInfo fileInfo;
-    if (!fn_800218F4(filename.c_str(), &fileInfo))
+    if (!DVDOpen(filename.c_str(), &fileInfo))
     {
         return 0;
     }
@@ -247,7 +247,7 @@ void GAMECUBE_Synchronize(void)
 // 0x8000BB08 (size 0x110): Internal worker initiating asynchronous read for request
 s32 InitAsyncLoad(CAsyncRequest *pReq)
 {
-    s32 opened = fn_800218F4((const char *)pReq->m_Filename.c_str(), &s_AsyncFileInfo);
+    s32 opened = DVDOpen((const char *)pReq->m_Filename.c_str(), &s_AsyncFileInfo);
     if (!opened || s_AsyncFileInfo.length == 0)
     {
         pReq->m_Callback(0, 0, pReq->m_UserData);
@@ -280,7 +280,7 @@ s32 InitAsyncLoad(CAsyncRequest *pReq)
     alignedAddress &= ~0x1F;
     readLength &= ~0x1F;
 
-    s32 readRes = fn_80021C04(&s_AsyncFileInfo, (void *)alignedAddress, readLength, readOffset, GCDVD_AsyncCallback, 2);
+    s32 readRes = DVDReadAsyncPrio(&s_AsyncFileInfo, (void *)alignedAddress, readLength, readOffset, GCDVD_AsyncCallback, 2);
     fn_80220E60(readRes);
     return 1;
 }

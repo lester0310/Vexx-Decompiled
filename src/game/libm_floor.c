@@ -1,4 +1,4 @@
-/* fn_8003CB98: floor. Built from newlib 1.8.2, libm/math/s_floor.c. */
+/* floor: floor. Built from newlib 1.8.2, libm/math/s_floor.c. */
 
 /* @(#)s_floor.c 5.1 93/09/24 */
 /*
@@ -77,6 +77,7 @@ PORTABILITY
 
 static const double huge = 1.0e300;
 
+	// Name from the official library, identified by use; not in the PS2 symbols.
 	double floor(double x)
 {
 	__int32_t i0,i1,j0;

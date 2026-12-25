@@ -19,7 +19,7 @@ void Reset__8x_bitmapFv(x_bitmap*);
 void* x_memcpy_pointer(void* to, const void* from, int size);
 void Load__8x_bitmapFPv(x_bitmap*, x_bitmap*);
 void fn_80134578(x_bitmap*, char* pixels);
-void fn_8000D15C(x_bitmap*);  // makes the texture known to the graphics chip
+void VRAM_Register__FR8x_bitmap(x_bitmap*);  // makes the texture known to the graphics chip
 void VRAM_UnRegister__FR8x_bitmap(x_bitmap*);
 x_bitmap* fn_8022DCC8();
 void* fn_8012D2A4(void*, int size, int, int, int);
@@ -113,7 +113,7 @@ void fn_800ACF5C(CResourceManager* self, int index, const char* path) {
     Reset__8x_bitmapFv(bitmap);
     lbl_802A6738(file, bitmap, size);
     Load__8x_bitmapFPv(bitmap, bitmap);
-    fn_8000D15C(bitmap);
+    VRAM_Register__FR8x_bitmap(bitmap);
     int bytes = memory->EndCount();
     fn_8023C6A8(self, index, handle, bytes);
     _STDIO_Close(file);
@@ -145,7 +145,7 @@ CPAKFileData* LoadAndParsePAKFile__23CTextureResourceManagerFPcUiUi(CResourceMan
                 padding = 16 - padding;
             fn_80134578(bitmap, reinterpret_cast<char*>(bitmap) + (padding + 32));
             bitmap->flags |= kInPak;
-            fn_8000D15C(bitmap);
+            VRAM_Register__FR8x_bitmap(bitmap);
             fn_8023C764(self, entry.hash, bitmap, pak);
         }
     }
@@ -186,7 +186,7 @@ void AsyncCallback__23CTextureResourceManagerFPCvUiPv(const void* data, int size
     Reset__8x_bitmapFv(bitmap);
     x_memcpy_pointer(bitmap, data, size);
     Load__8x_bitmapFPv(bitmap, bitmap);
-    fn_8000D15C(bitmap);
+    VRAM_Register__FR8x_bitmap(bitmap);
     int bytes = memory->EndCount();
     fn_8023C6A8(_gTextureResourceManager, index, handle, bytes);
 }

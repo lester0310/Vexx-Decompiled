@@ -1,4 +1,4 @@
-/* fn_8003E0A8: floorf. Built from newlib 1.8.2, libm/math/sf_floor.c. */
+/* floorf: floorf. Built from newlib 1.8.2, libm/math/sf_floor.c. */
 
 /* sf_floor.c -- float version of s_floor.c.
  * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
@@ -28,6 +28,7 @@
 
 static const float huge = 1.0e30;
 
+	// Name from the official library, identified by use; not in the PS2 symbols.
 	float floorf(float x)
 {
 	__int32_t i0,j0;

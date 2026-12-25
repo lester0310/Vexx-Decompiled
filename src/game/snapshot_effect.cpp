@@ -59,25 +59,25 @@ void CSnapshotEffect::ConstrainXY(int& x, int& y)
 extern "C" {
 
 void fn_80013E98(void);
-void fn_8002AED4(int);
-void fn_8002E268(int, int);
-void fn_8002E2D4(int, int);
-void fn_8002E9CC(int, int, int, int);
+void GXSetCullMode(int);
+void GXSetTevKColorSel(int, int);
+void GXSetTevKAlphaSel(int, int);
+void GXSetBlendMode(int, int, int, int);
 
 void fn_800144DC(int mode)
 {
     switch (mode) {
     case 0:
-        fn_8002E9CC(1, 1, 0, 15);
+        GXSetBlendMode(1, 1, 0, 15);
         break;
     case 1:
-        fn_8002E9CC(1, 2, 0, 15);
+        GXSetBlendMode(1, 2, 0, 15);
         break;
     case 2:
-        fn_8002E9CC(1, 2, 2, 15);
+        GXSetBlendMode(1, 2, 2, 15);
         break;
     case 3:
-        fn_8002E9CC(1, 4, 4, 15);
+        GXSetBlendMode(1, 4, 4, 15);
         break;
     }
 }
@@ -86,13 +86,13 @@ void fn_80014570(int mode)
 {
     switch (mode) {
     case 0:
-        fn_8002AED4(0);
+        GXSetCullMode(0);
         break;
     case 1:
-        fn_8002AED4(1);
+        GXSetCullMode(1);
         break;
     case 2:
-        fn_8002AED4(2);
+        GXSetCullMode(2);
         break;
     }
 }
@@ -166,7 +166,7 @@ void fn_800147E4(int arg, int index)
         19, 23, 27, 31,
         0, 0,
     };
-    fn_8002E268(arg, modes[index]);
+    GXSetTevKColorSel(arg, modes[index]);
 }
 
 void fn_80014860(int arg, int index)
@@ -178,7 +178,7 @@ void fn_80014860(int arg, int index)
         19, 23, 27, 31,
         0, 0,
     };
-    fn_8002E2D4(arg, modes[index]);
+    GXSetTevKAlphaSel(arg, modes[index]);
 }
 
 extern const int lbl_80258CF0[7] = { 0, 1, 2, 3, 4, 6, 7 };

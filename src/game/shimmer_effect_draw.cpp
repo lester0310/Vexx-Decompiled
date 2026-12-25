@@ -76,32 +76,32 @@ void PostRender__17CShimmerEffectPS2Fv(ShimmerEffect* self) {
                 _g_pMaterialManager->RenderDeferred(1, 1);
         }
         if (!fn_801F6B88(ScreenCopies::Get(), 1, 0, 1, 1)) {
-            fn_8002E9CC(1, 4, 5, 0);
+            GXSetBlendMode(1, 4, 5, 0);
             return;
         }
-        fn_8002E6E8(1);
-        fn_8002CE7C(ScreenCopies::Get()->Screen(), 0);
-        fn_8002CE7C(ScreenCopies::Get()->Bumps(), 1);
-        fn_8002E50C(0, 0, 0, 255);
-        fn_8002DCE4(0, 3);
-        fn_8002A56C(1);
-        fn_8002A29C(0, 1, 4, 60, 0, 125);
-        fn_8002DB1C(1);
-        fn_8002D9E4(0, 0, 1);
-        fn_8002D810(0, 1, 1);
-        fn_8002DB90(0, 0, 1, 0, 1);
+        GXSetNumTevStages(1);
+        GXLoadTexObj(ScreenCopies::Get()->Screen(), 0);
+        GXLoadTexObj(ScreenCopies::Get()->Bumps(), 1);
+        GXSetTevOrder(0, 0, 0, 255);
+        GXSetTevOp(0, 3);
+        GXSetNumTexGens(1);
+        GXSetTexCoordGen2(0, 1, 4, 60, 0, 125);
+        GXSetNumIndStages(1);
+        GXSetIndTexOrder(0, 0, 1);
+        GXSetIndTexCoordScale(0, 1, 1);
+        GXSetTevIndWarp(0, 0, 1, 0, 1);
         float amount = 0.1f;
         float half = 0.5f;
         float warp[2][3] = {
             { amount * half, 0.0f, 0.0f },
             { 0.0f, amount * half, 0.0f },
         };
-        fn_8002D6B0(1, warp, 1);
+        GXSetIndTexMtx(1, warp, 1);
         fn_800137F8(1, 1, 0, 1.0f, 0.0f, 0, 0, 0, 0, 0, 1);
-        fn_8002DB48(0);
-        fn_8002DB1C(0);
+        GXSetTevDirect(0);
+        GXSetNumIndStages(0);
     }
-    fn_8002E9CC(1, 4, 5, 0);
+    GXSetBlendMode(1, 4, 5, 0);
 }
 
 // 0x801F3A50 (2100 bytes)
@@ -173,31 +173,31 @@ void PostRenderAfterOverlays__17CShimmerEffectPS2Fv(ShimmerEffect* self) {
                 _g_pMaterialManager->RenderDeferred(1, 1);
         }
         if (!fn_801F6B88(ScreenCopies::Get(), 1, 0, 1, 1)) {
-            fn_8002E9CC(1, 4, 5, 0);
+            GXSetBlendMode(1, 4, 5, 0);
             return;
         }
-        fn_8002E6E8(1);
-        fn_8002CE7C(ScreenCopies::Get()->Screen(), 0);
-        fn_8002CE7C(ScreenCopies::Get()->Bumps(), 1);
-        fn_8002E50C(0, 0, 0, 255);
-        fn_8002DCE4(0, 3);
-        fn_8002A56C(1);
-        fn_8002A29C(0, 1, 4, 60, 0, 125);
-        fn_8002DB1C(1);
-        fn_8002D9E4(0, 0, 1);
-        fn_8002D810(0, 1, 1);
-        fn_8002DB90(0, 0, 1, 0, 1);
+        GXSetNumTevStages(1);
+        GXLoadTexObj(ScreenCopies::Get()->Screen(), 0);
+        GXLoadTexObj(ScreenCopies::Get()->Bumps(), 1);
+        GXSetTevOrder(0, 0, 0, 255);
+        GXSetTevOp(0, 3);
+        GXSetNumTexGens(1);
+        GXSetTexCoordGen2(0, 1, 4, 60, 0, 125);
+        GXSetNumIndStages(1);
+        GXSetIndTexOrder(0, 0, 1);
+        GXSetIndTexCoordScale(0, 1, 1);
+        GXSetTevIndWarp(0, 0, 1, 0, 1);
         float amount = 0.1f;
         float half = 0.5f;
         float warp[2][3] = {
             { amount * half, 0.0f, 0.0f },
             { 0.0f, amount * half, 0.0f },
         };
-        fn_8002D6B0(1, warp, 1);
+        GXSetIndTexMtx(1, warp, 1);
         fn_800137F8(1, 1, 0, 1.0f, 0.0f, 0, 0, 0, 0, 0, 1);
-        fn_8002DB48(0);
-        fn_8002DB1C(0);
+        GXSetTevDirect(0);
+        GXSetNumIndStages(0);
     }
-    fn_8002E9CC(1, 4, 5, 0);
+    GXSetBlendMode(1, 4, 5, 0);
 }
 }

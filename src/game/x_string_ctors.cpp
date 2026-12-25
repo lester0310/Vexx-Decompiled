@@ -8,7 +8,7 @@ void* __as__Q25x_std6stringFRCQ25x_std6string(void* object, const void* other);
 void* __as__Q25x_std6stringFPCc(void* object, const char* text);
 const int& fn_802214BC(const int& a, const int& b);                     // std::min<int>
 const unsigned int& fn_80221504(const unsigned int& a, const unsigned int& b);  // std::min<unsigned>
-int fn_8003C0AC(char* buffer, const char* format, PlatformVaList arguments);   // vsprintf
+int vsprintf(char* buffer, const char* format, PlatformVaList arguments);   // vsprintf
 }
 
 const unsigned int npos = 0xFFFFFFFF;
@@ -195,7 +195,7 @@ String& x_format__Q25x_std6stringFPCce(String& self, const char* format, ...) {
     char buffer[5001];
     PlatformVaList arguments;
     platform_va_start(arguments, format);
-    fn_8003C0AC(buffer, format, arguments);
+    vsprintf(buffer, format, arguments);
     platform_va_end(arguments);
     __as__Q25x_std6stringFPCc(&self, buffer);
     return self;

@@ -979,7 +979,7 @@ void DynamicMeshClient::Render(int chunk) const {
 extern "C" {
 // 0x80204090 (140 bytes)
 void fn_80204090(CDynamicMesh* self, void* vertices) {
-    int fifo = fn_800289D8(vertices);
+    int fifo = GXRedirectWriteGatherPipe(vertices);
     CDynamicMeshResource* resource = self->resource;
     fn_80203208(self);
     if (resource->count1)
@@ -988,7 +988,7 @@ void fn_80204090(CDynamicMesh* self, void* vertices) {
         fn_802034D8(self, fifo);
     if (resource->count3)
         fn_802038C4(self, fifo);
-    fn_80028ADC();
+    GXRestoreWriteGatherPipe();
 }
 
 // 0x8020411C (12 bytes)

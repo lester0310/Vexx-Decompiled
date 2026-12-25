@@ -49,19 +49,19 @@ static inline void WriteRightVolume(u8 volume) {
 // 0x8014E46C: set the DMA callback
 AudioCallback fn_8014E46C(AudioCallback callback) {
     AudioCallback previous = lbl_80320624;
-    int enabled = fn_80032A14();
+    int enabled = OSDisableInterrupts();
     lbl_80320624 = callback;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return previous;
 }
 
 // 0x8014E4B0: set the DMA buffer
 void fn_8014E4B0(u32 address, u32 length) {
-    int enabled = fn_80032A14();
+    int enabled = OSDisableInterrupts();
     dspInterface[24] = (dspInterface[24] & ~0x3FF) | (address >> 16);
     dspInterface[25] = (dspInterface[25] & ~0xFFE0) | (address & 0xFFFF);
     dspInterface[27] = (dspInterface[27] & ~0x7FFF) | (u16)(length >> 5);
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
 // 0x8014E538: start the DMA
@@ -83,11 +83,11 @@ void fn_8014E584(u32 state) {
         u8 left = fn_8014E860();
         fn_8014E870(0);
         fn_8014E844(0);
-        enabled = fn_80032A14();
+        enabled = OSDisableInterrupts();
         fn_8014EB64();
         audioInterface[0] = (audioInterface[0] & ~0x20) | 0x20;
         audioInterface[0] = (audioInterface[0] & ~1) | 1;
-        fn_80032A3C(enabled);
+        OSRestoreInterrupts(enabled);
         fn_8014E844(right);
         fn_8014E870(left);
     } else {
@@ -112,13 +112,13 @@ void fn_8014E66C(u32 rate) {
         streamRate = fn_8014E834();
         fn_8014E844(0);
         fn_8014E870(0);
-        int enabled = fn_80032A14();
+        int enabled = OSDisableInterrupts();
         fn_8014EB64();
         audioInterface[0] = (audioInterface[0] & ~0x20) | 0x20;
         audioInterface[0] = (audioInterface[0] & ~2) | (streamRate << 1);
         audioInterface[0] = (audioInterface[0] & ~1) | state;
         audioInterface[0] |= 0x40;
-        fn_80032A3C(enabled);
+        OSRestoreInterrupts(enabled);
         fn_8014E844(left);
         fn_8014E870(right);
     }
@@ -139,12 +139,12 @@ void fn_8014E760(u32 rate) {
     fn_8014E844(0);
     u32 dspRate = audioInterface[0] & 0x40;
     audioInterface[0] &= ~0x40;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     fn_8014EB64();
     audioInterface[0] |= dspRate;
     audioInterface[0] = (audioInterface[0] & ~0x20) | 0x20;
     audioInterface[0] = (audioInterface[0] & ~2) | (rate << 1);
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     fn_8014E584(state);
     fn_8014E844(left);
     fn_8014E870(right);
@@ -179,10 +179,10 @@ void fn_8014E89C(u8* stack) {
     lbl_80320620 = 0;
     lbl_80320624 = 0;
     lbl_80320628 = stack;
-    fn_80032A60(5, fn_8014EA7C);
-    fn_80032E64(0x04000000);
-    fn_80032A60(8, fn_8014EA00);
-    fn_80032E64(0x00800000);
+    __OSSetInterruptHandler(5, fn_8014EA7C);
+    __OSUnmaskInterrupts(0x04000000);
+    __OSSetInterruptHandler(8, fn_8014EA00);
+    __OSUnmaskInterrupts(0x00800000);
     lbl_80320630 = 1;
 }
 
@@ -190,12 +190,12 @@ void fn_8014E89C(u8* stack) {
 void fn_8014EA00(s16, Context* context) {
     Context exceptionContext;
     audioInterface[0] |= 8;
-    fn_8003225C(&exceptionContext);
-    fn_80032094(&exceptionContext);
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(&exceptionContext);
     if (lbl_80320620)
         lbl_80320620(audioInterface[2]);
-    fn_8003225C(&exceptionContext);
-    fn_80032094(context);
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(context);
 }
 
 // 0x8014EA7C: the audio DMA ended
@@ -203,16 +203,16 @@ void fn_8014EA7C(s16, Context* context) {
     Context exceptionContext;
     u16 control = dspInterface[5];
     dspInterface[5] = (control & ~0xA0) | 8;
-    fn_8003225C(&exceptionContext);
-    fn_80032094(&exceptionContext);
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(&exceptionContext);
     if (lbl_80320624) {
         if (lbl_80320628)
             fn_8014EB0C(lbl_80320624);
         else
             lbl_80320624();
     }
-    fn_8003225C(&exceptionContext);
-    fn_80032094(context);
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(context);
 }
 
 // 0x8014EB0C: run a callback on its own stack

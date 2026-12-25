@@ -14,13 +14,13 @@ extern const char lbl_80289A74[];  // "%4i %6i %7i %7i %7i %7i %7i %7i %7i\n"
 extern const char lbl_80289A9C[];  // " Used  Free  Total [Item size: %4i] Depiction: %s\n"
 extern const char lbl_80289AD0[];  // " ----- ----- ----- \n"
 extern const char lbl_80289AE8[];  // " %5i %5i %5i\n"
-int fn_8003C0AC(char* buffer, const char* format, PlatformVaState* arguments);
+int vsprintf(char* buffer, const char* format, PlatformVaState* arguments);
 
 void Print__FPCce(const char* format, ...) {
     char text[4000];
     PlatformVaList arguments;
     platform_va_start(arguments, format);
-    fn_8003C0AC(text, format, arguments);
+    vsprintf(text, format, arguments);
     platform_va_end(arguments);
     if (!lbl_8031F480)
         lbl_80309C00.Print(0, lbl_80289798, text);

@@ -12,7 +12,8 @@ struct QueueLink {
 QueueLink lbl_80302218[4]; // one ring for each priority
 
 // 0x8002412C
-void fn_8002412C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __DVDClearWaitingQueue() {
     u32 i;
     DvdCommand* queue;
     for (i = 0; i < 4; i++) {
@@ -23,16 +24,17 @@ void fn_8002412C() {
 }
 
 // 0x80024164
-int fn_80024164(s32 priority, DvdCommand* command) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int __DVDPushWaitingQueue(s32 priority, DvdCommand* command) {
     int enabled;
     DvdCommand* queue;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     queue = (DvdCommand*)&lbl_80302218[priority];
     queue->previous->next = command;
     command->previous = queue->previous;
     command->next = queue;
     queue->previous = command;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return 1;
 }
 
@@ -40,66 +42,69 @@ static inline DvdCommand* takeFirst(s32 priority) {
     DvdCommand* first;
     int enabled;
     DvdCommand* queue;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     queue = (DvdCommand*)&lbl_80302218[priority];
     first = queue->next;
     queue->next = first->next;
     first->next->previous = queue;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     first->next = 0;
     first->previous = 0;
     return first;
 }
 
 // 0x800241CC
-DvdCommand* fn_800241CC() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+DvdCommand* __DVDPopWaitingQueue() {
     u32 i;
     int enabled;
     DvdCommand* queue;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     for (i = 0; i < 4; i++) {
         queue = (DvdCommand*)&lbl_80302218[i];
         if (queue->next != queue) {
-            fn_80032A3C(enabled);
+            OSRestoreInterrupts(enabled);
             return takeFirst((s32)i);
         }
     }
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return 0;
 }
 
 // 0x8002426C: tells if a command is waiting
-int fn_8002426C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int __DVDCheckWaitingQueue() {
     u32 i;
     int enabled;
     DvdCommand* queue;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     for (i = 0; i < 4; i++) {
         queue = (DvdCommand*)&lbl_80302218[i];
         if (queue->next != queue) {
-            fn_80032A3C(enabled);
+            OSRestoreInterrupts(enabled);
             return 1;
         }
     }
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return 0;
 }
 
 // 0x800242C4
-int fn_800242C4(DvdCommand* command) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int __DVDDequeueWaitingQueue(DvdCommand* command) {
     int enabled;
     DvdCommand* previous;
     DvdCommand* next;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     previous = command->previous;
     next = command->next;
     if (previous == 0 || next == 0) {
-        fn_80032A3C(enabled);
+        OSRestoreInterrupts(enabled);
         return 0;
     }
     previous->next = next;
     next->previous = previous;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return 1;
 }
 }

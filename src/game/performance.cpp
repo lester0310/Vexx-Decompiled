@@ -11,7 +11,7 @@ extern void __builtin_delete(void*);
 extern float x_sqrt__Ff(float);
 extern int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, void*);
 extern void LogWarning__5CGameFPCce(void*, const char*, ...);
-extern void* fn_8003C3E8(void*, int, int, ...);
+extern void* memset(void*, int, int, ...);
 extern void __as__Q25x_std6stringFPCc(void*, const char*);
 extern char lbl_80309C16[];
 extern int x_memcpy__FPvPCvi(void*, const void*, int);
@@ -977,7 +977,7 @@ int MoveToTarget__12CPerformanceFf(void* object, float dt) {
 }
 }
 
-static inline void ClearProperty(void* entry, const int& size) { fn_8003C3E8(entry, 0, size); }
+static inline void ClearProperty(void* entry, const int& size) { memset(entry, 0, size); }
 
 extern "C" {
 // Strings of the inline functions in x_debug.hpp, emitted by this file.

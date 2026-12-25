@@ -21,10 +21,11 @@ struct Thread {
 };
 
 extern "C" {
-void fn_80035408(ThreadQueue* queue);
+void OSWakeupThread(ThreadQueue* queue);
 
 // Releases every mutex of a thread that ends.
-void fn_80035624(Thread* thread) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __OSUnlockAllMutex(Thread* thread) {
     Mutex* mutex;
     Mutex* next;
     while (thread->firstMutex) {
@@ -37,7 +38,7 @@ void fn_80035624(Thread* thread) {
         thread->firstMutex = next;
         mutex->count = 0;
         mutex->owner = 0;
-        fn_80035408(&mutex->waiting);
+        OSWakeupThread(&mutex->waiting);
     }
 }
 }

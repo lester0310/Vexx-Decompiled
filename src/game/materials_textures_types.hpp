@@ -36,7 +36,7 @@ int SMEM_StackPushMarker() __asm__("SMEM_StackPushMarker__Fv");
 void* SMEM_StackAlloc(int size) __asm__("SMEM_StackAlloc__Fi");
 void SMEM_StackPopToMarker() __asm__("SMEM_StackPopToMarker__Fv");
 int GetFrameCounter() __asm__("ENG_GetPageFlipCount__Fv");
-extern "C" void* fn_8003C3E8(void* to, int value, int size, ...);     // memset
+extern "C" void* memset(void* to, int value, int size, ...);     // memset
 void* operator new[](uint size);
 
 namespace x_std {
@@ -179,10 +179,10 @@ public:
 };
 extern "C" {
 extern int lbl_802A4AD4;                    // set while bitmaps must not be sent to video memory
-void fn_8000D15C(x_bitmap*);                // registers the bitmap in video memory
+void VRAM_Register__FR8x_bitmap(x_bitmap*);                // registers the bitmap in video memory
 void VRAM_UnRegister__FR8x_bitmap(x_bitmap*);                // removes it
-void fn_8000D1FC(x_bitmap*, int stage);     // activates it
-void fn_8000D244(int stage);                // clears a stage
+void VRAM_ActivateStage__FRC8x_bitmapi(x_bitmap*, int stage);     // activates it
+void VRAM_DeactivateStage__Fi(int stage);                // clears a stage
 }
 x_bitmap::format VRAM_GetRenderTargetBitmapFormat() __asm__("VRAM_GetRenderTargetBitmapFormat__Fv");
 void VRAM_RegisterRenderTarget(x_bitmap&, int) __asm__("VRAM_RegisterRenderTarget__FR8x_bitmapi");
@@ -301,7 +301,7 @@ public:
                 bitmap = handles[index].Get();
         }
         if (bitmap && bitmap->textureId == -1 && !lbl_802A4AD4)
-            fn_8000D15C(bitmap);
+            VRAM_Register__FR8x_bitmap(bitmap);
         return bitmap;
     }
     bool IsLoaded() const {
@@ -548,7 +548,7 @@ public:
         unknown72 = -1;
         unknown75 = -1;
     }
-    CDeferredClient() { fn_8003C3E8(this, 0, sizeof(CDeferredClient)); }
+    CDeferredClient() { memset(this, 0, sizeof(CDeferredClient)); }
 };
 class CDeferredClients : public x_std::vector_base<CDeferredClient> {
 public:

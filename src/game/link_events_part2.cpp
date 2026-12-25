@@ -113,7 +113,7 @@ int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_ty
     const int* wanted, int type);
 const LanguageInfo* Info__9LanguagesFQ29Languages12LanguageType(int language);
 void AAA_SetSpeakerConfiguration(int configuration, int headphones);
-void fn_8003444C(int stereo);
+void OSSetSoundMode(int stereo);
 void __ct__7CTextIdFv(CTextId* text);
 int ParseProperty__7CTextIdFR15CTextFileParserPCcPCc(CTextId* text, CTextFileParser* parser, const char* fileProperty, const char* nameProperty);
 CTextGroup* Group__11CTextGroupsCFs(void* textGroups, short group);
@@ -1763,19 +1763,19 @@ void Apply__24CLinkEventToSetSoundModeCFP6CActorP6CActorP6CActor(const CLinkEven
     switch (mode) {
     case 0:
         AAA_SetSpeakerConfiguration(0, self->headphonesActive != 0);
-        fn_8003444C(0);
+        OSSetSoundMode(0);
         break;
     case 1:
         AAA_SetSpeakerConfiguration(1, self->headphonesActive != 0);
-        fn_8003444C(1);
+        OSSetSoundMode(1);
         break;
     case 2:
         AAA_SetSpeakerConfiguration(2, self->headphonesActive != 0);
-        fn_8003444C(1);
+        OSSetSoundMode(1);
         break;
     default:
         AAA_SetSpeakerConfiguration(2, self->headphonesActive != 0);
-        fn_8003444C(1);
+        OSSetSoundMode(1);
         break;
     }
 }

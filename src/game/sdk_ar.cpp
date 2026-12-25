@@ -16,23 +16,23 @@ extern u32 lbl_80320684;                // free blocks
 extern u32* lbl_80320688;               // block lengths
 extern int lbl_8032068C;                // initialized
 
-void fn_8001A298();
-void* fn_8003C3E8(void* destination, int value, u32 length);
+void PPCSync();
+void* memset(void* destination, int value, u32 length);
 void fn_8014EF48(s16 interrupt, Context* context);
 void fn_8014EFC0();
 
 // 0x8014ED48: set the transfer callback
 TransferCallback fn_8014ED48(TransferCallback callback) {
     TransferCallback previous = lbl_80320670;
-    int enabled = fn_80032A14();
+    int enabled = OSDisableInterrupts();
     lbl_80320670 = callback;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return previous;
 }
 
 // 0x8014ED8C: start a transfer
 void fn_8014ED8C(u32 type, u32 mainAddress, u32 audioAddress, u32 length) {
-    int enabled = fn_80032A14();
+    int enabled = OSDisableInterrupts();
     dspInterface[16] = (dspInterface[16] & ~0x3FF) | (mainAddress >> 16);
     dspInterface[17] = (dspInterface[17] & ~0xFFE0) | (mainAddress & 0xFFFF);
     dspInterface[18] = (dspInterface[18] & ~0x3FF) | (audioAddress >> 16);
@@ -40,24 +40,24 @@ void fn_8014ED8C(u32 type, u32 mainAddress, u32 audioAddress, u32 length) {
     dspInterface[20] = (dspInterface[20] & ~0x8000) | (type << 15);
     dspInterface[20] = (dspInterface[20] & ~0x3FF) | (length >> 16);
     dspInterface[21] = (dspInterface[21] & ~0xFFE0) | (length & 0xFFFF);
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
 // 0x8014EE7C: start the audio RAM and its allocator
 u32 fn_8014EE7C(u32* lengths, u32 count) {
     if (lbl_8032068C == 1)
         return 0x4000;
-    int enabled = fn_80032A14();
+    int enabled = OSDisableInterrupts();
     lbl_80320670 = 0;
-    fn_80032A60(6, fn_8014EF48);
-    fn_80032E64(0x02000000);
+    __OSSetInterruptHandler(6, fn_8014EF48);
+    __OSUnmaskInterrupts(0x02000000);
     lbl_80320680 = 0x4000;
     lbl_80320684 = count;
     lbl_80320688 = lengths;
     dspInterface[13] = (dspInterface[13] & 0xFF) | (dspInterface[13] & ~0xFF);
     fn_8014EFC0();
     lbl_8032068C = 1;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return lbl_80320680;
 }
 
@@ -72,12 +72,12 @@ void fn_8014EF48(s16, Context* context) {
     Context exceptionContext;
     u16 control = dspInterface[5];
     dspInterface[5] = (control & ~0x88) | 0x20;
-    fn_8003225C(&exceptionContext);
-    fn_80032094(&exceptionContext);
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(&exceptionContext);
     if (lbl_80320670)
         lbl_80320670();
-    fn_8003225C(&exceptionContext);
-    fn_80032094(context);
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(context);
 }
 
 static inline void WaitForTransfer() {
@@ -138,51 +138,51 @@ void fn_8014EFC0() {
         test[i] = 0xDEADBEEF;
         dummy[i] = 0xBAD0BAD0;
     }
-    fn_80031814(test, 32);
-    fn_80031814(dummy, 32);
+    DCFlushRange(test, 32);
+    DCFlushRange(dummy, 32);
     lbl_8032067C = 0;
     WriteBlock((u32)dummy, size, 32);
     WriteBlock((u32)dummy, size + 0x200000, 32);
     WriteBlock((u32)dummy, size + 0x1000000, 32);
     WriteBlock((u32)dummy, size + 0x200, 32);
     WriteBlock((u32)dummy, size + 0x400000, 32);
-    fn_8003C3E8(buffer, 0, 32);
-    fn_80031814(buffer, 32);
+    memset(buffer, 0, 32);
+    DCFlushRange(buffer, 32);
     WriteBlock((u32)test, size, 32);
-    fn_800317E4(buffer, 32);
+    DCInvalidateRange(buffer, 32);
     ReadBlock((u32)buffer, size, 32);
-    fn_8001A298();
+    PPCSync();
     if (buffer[0] == test[0]) {
-        fn_8003C3E8(buffer, 0, 32);
-        fn_80031814(buffer, 32);
+        memset(buffer, 0, 32);
+        DCFlushRange(buffer, 32);
         ReadBlock((u32)buffer, size + 0x200000, 32);
-        fn_8001A298();
+        PPCSync();
         if (buffer[0] == test[0]) {
             lbl_8032067C = 0x200000;
             size += 0x200000;
         } else {
-            fn_8003C3E8(buffer, 0, 32);
-            fn_80031814(buffer, 32);
+            memset(buffer, 0, 32);
+            DCFlushRange(buffer, 32);
             ReadBlock((u32)buffer, size + 0x1000000, 32);
-            fn_8001A298();
+            PPCSync();
             if (buffer[0] == test[0]) {
                 lbl_8032067C = 0x400000;
                 mode |= 8;
                 size += 0x400000;
             } else {
-                fn_8003C3E8(buffer, 0, 32);
-                fn_80031814(buffer, 32);
+                memset(buffer, 0, 32);
+                DCFlushRange(buffer, 32);
                 ReadBlock((u32)buffer, size + 0x200, 32);
-                fn_8001A298();
+                PPCSync();
                 if (buffer[0] == test[0]) {
                     lbl_8032067C = 0x800000;
                     mode |= 0x10;
                     size += 0x800000;
                 } else {
-                    fn_8003C3E8(buffer, 0, 32);
-                    fn_80031814(buffer, 32);
+                    memset(buffer, 0, 32);
+                    DCFlushRange(buffer, 32);
                     ReadBlock((u32)buffer, size + 0x400000, 32);
-                    fn_8001A298();
+                    PPCSync();
                     if (buffer[0] == test[0]) {
                         lbl_8032067C = 0x1000000;
                         mode |= 0x18;

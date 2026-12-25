@@ -52,10 +52,19 @@ No build was run, so nothing here is tested with `rename.py`.
 
 ## State and checks by the coordinating session (2026-12-25)
 
-- **Not applied yet.** The owner approved it ("Apply them after"): it waits until the player batch in work is on `main`. Nobody else edits sources while the names go in.
+- **Applied on 2026-12-25**, with the owner's approval ("Apply them after"): all 860 rows, and 15 corrections of wrong names (item 1) with `rename.py --correct`. `main.dol` is identical, no function was lost.
 - The rows are in `analysis-notes/runs/name-proposals-2026-12-25/` (`proposals.tsv`, `open.tsv`) on the owner's computer, git-ignored. Applied rows go to `tools/names/names.tsv`.
 - No name is used twice, none is in `symbols.txt` at another address, and all 860 functions still have an address for a name.
 - **Wrong names, item 1:** read in the retail code, and the corrections fit (`mfhid2` in 0x8001A2B4, the time base loop in 0x8003550C, the calls of `AXQuit`, the jumps of 0x800048EC/F0/F8). Do these first.
 - **Trial of `rename.py` (nothing written):** it stops at 151 names that the sources already use. Nearly all are the same function, declared with `__asm__("fn_...")`: `thp_draw`, `thp_player` and the shadow manager
-  call `GXSetTevOrder`, `DVDOpen`, `OSDisableInterrupts` and so on by their real names. This supports the names. `rename.py` needs an option for reviewed names.
+  call `GXSetTevOrder`, `DVDOpen`, `OSDisableInterrupts` and so on by their real names. This supports the names. `rename.py` now accepts the functions listed in `tools/names/reviewed.tsv`.
 - Too general, so they get the address as suffix: `ReadCallback`, `Callback`, `Read`, `Run`, `cb`.
+
+## What the build showed
+
+- **One real clash:** a helper of ours was called `entryToPath`; it is `DVDConvertEntrynumToPath` (the text of its own error message says so).
+- **`memcpy` in `x_vsprintf`:** the compiler expands copies of a few bytes when it knows the name; retail calls it. The file uses `CopyBytes ... __asm__("memcpy")` there. No other function in the game changed.
+- **dtk** recognises SDK functions by name and then renames and resizes about 70 variables in `symbols.txt`, but not in the sources. `symbols_known: true` in `config.yml` stops this.
+  Its names are official and useful for step 5b (`BootInfo`, `FstStart`, `RunQueue`, `LastResetEnd`): `analysis-notes/runs/data-survey-2026-12-25/splitter_names.txt`. Some occur twice (static variables of different files).
+- Three 8-byte variables were split in two halves in `symbols.txt`; 0x80320428 (`LastResetEnd`) is joined. The other two are 0x803204E8 (`__OSStartTime`) and 0x80320530 (`__OSLastInterruptTime`).
+- `vsprintf` left `rejected.tsv`: it has the same body as `x_sprintf` without `va_start`.

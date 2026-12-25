@@ -5,11 +5,12 @@
 #include "game/platform_dolphin_sdk_types.hpp"
 
 extern "C" {
-void fn_8003468C();
+void SystemCallVector();
 void lbl_800346A8();                    // end of the vector
 
 // ASM EXCEPTION (docs/asm-exceptions.md): system call vector, waits until the caches are written
-asm void fn_8003468C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void SystemCallVector() {
     nofralloc
     mfspr r9, HID0
     ori r10, r9, 0x8
@@ -23,11 +24,12 @@ asm void fn_8003468C() {
 }
 
 // 0x800346AC: installs the vector
-void fn_800346AC() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __OSInitSystemCall() {
     void* destination = (void*)0x80000C00;
-    fn_8003C258(destination, (void*)fn_8003468C, (u32)lbl_800346A8 - (u32)fn_8003468C);
-    fn_8003187C(destination, 0x100);
+    memcpy(destination, (void*)SystemCallVector, (u32)lbl_800346A8 - (u32)SystemCallVector);
+    DCFlushRangeNoSync(destination, 0x100);
     __sync();
-    fn_800318DC(destination, 0x100);
+    ICInvalidateRange(destination, 0x100);
 }
 }

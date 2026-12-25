@@ -253,7 +253,7 @@ extern const unsigned int npos__Q25x_std6string;
 
 x_bitmap* ENG_GetRenderTarget__Fv();                // the render target
 void ENG_SetRenderTarget__FP8x_bitmap(x_bitmap*);
-void fn_80006318(int, int);
+void ENG_ClearRenderTarget__Fii(int, int);
 void DRAW_SetMode__FUi(unsigned int mode);
 void ENG_SetFogLocked__Fi(x_bitmap*);   // INFERRED: sets the texture. The name of the symbol does not fit this use.
 void ConstrainXY__15CSnapshotEffectFRiRi(int);
@@ -541,7 +541,7 @@ void CPrismEdgedBlurFullscreenEffect::PostRender() {
 // 0x8007CC04
 void CPrismEdgedBlurFullscreenEffect::Clear() {
     if (isActive() && depth > 0 && users.empty())
-        fn_80006318(1, 1);
+        ENG_ClearRenderTarget__Fii(1, 1);
 }
 
 // 0x8007CC5C: draws the screen eight times, turned a little further each time
@@ -642,7 +642,7 @@ void CRadialBlurFullscreenEffect::PostRender() {
 // 0x8007D294
 void CRadialBlurFullscreenEffect::Clear() {
     if (isActive() && depth > 0 && users.empty())
-        fn_80006318(1, 1);
+        ENG_ClearRenderTarget__Fii(1, 1);
 }
 
 // 0x8007D2EC
@@ -753,7 +753,7 @@ void CSuckHoleFullscreenEffect::PreRender() {
         if (depth == 0 && unknown128 == 0) {
             oldTarget = ENG_GetRenderTarget__Fv();
             ENG_SetRenderTarget__FP8x_bitmap(lbl_802A4AF8);
-            fn_80006318(1, 1);
+            ENG_ClearRenderTarget__Fii(1, 1);
             view screen;
             screen = _s_pPostProcessing__15CPostProcessing->camera->View();
             screen.SetViewport(0, 0, lbl_802A4AF8->Width(), lbl_802A4AF8->Height());
@@ -924,7 +924,7 @@ CWaterWarpFullscreenEffect::~CWaterWarpFullscreenEffect() {
 // 0x8007E7E4
 void CWaterWarpFullscreenEffect::Clear() {
     if (isActive() && depth > 0 && users.empty())
-        fn_80006318(0, 1);
+        ENG_ClearRenderTarget__Fii(0, 1);
 }
 
 struct String {

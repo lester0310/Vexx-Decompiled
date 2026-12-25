@@ -50,7 +50,7 @@ asm(
     ".globl __shr2u\n"
     ".type __shr2u,@function\n"
     "__shr2u:\n"
-    "b fn_8003EA00\n"
+    "b __lshrdi3\n"
     ".size __shr2u,.-__shr2u\n"
 );
 
@@ -60,7 +60,7 @@ asm(
     ".globl __div2i\n"
     ".type __div2i,@function\n"
     "__div2i:\n"
-    "b fn_8003E414\n"
+    "b __divdi3\n"
     ".size __div2i,.-__div2i\n"
 );
 
@@ -70,17 +70,18 @@ asm(
     ".globl __shl2i\n"
     ".type __shl2i,@function\n"
     "__shl2i:\n"
-    "b fn_8003E394\n"
+    "b __ashldi3\n"
     ".size __shl2i,.-__shl2i\n"
 );
 
 // 0x800048F4, __mod2i: signed 64-bit a % b (libgcc __moddi3)
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_800048F4\n"
-    ".type fn_800048F4,@function\n"
-    "fn_800048F4:\n"
-    "b fn_8003EA40\n"
-    ".size fn_800048F4,.-fn_800048F4\n"
+    ".globl __mod2i\n"
+    ".type __mod2i,@function\n"
+    "__mod2i:\n"
+    "b __moddi3\n"
+    ".size __mod2i,.-__mod2i\n"
 );
 
 // 0x800048F8, __shr2i: signed 64-bit value >> shift (libgcc __ashrdi3)
@@ -89,24 +90,26 @@ asm(
     ".globl __shr2i\n"
     ".type __shr2i,@function\n"
     "__shr2i:\n"
-    "b fn_8003E3D4\n"
+    "b __ashrdi3\n"
     ".size __shr2i,.-__shr2i\n"
 );
 
 // 0x800048FC, __div2u: unsigned 64-bit a / b (libgcc __udivdi3)
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_800048FC\n"
-    ".type fn_800048FC,@function\n"
-    "fn_800048FC:\n"
+    ".globl __div2u\n"
+    ".type __div2u,@function\n"
+    "__div2u:\n"
     "b __udivdi3\n"
-    ".size fn_800048FC,.-fn_800048FC\n"
+    ".size __div2u,.-__div2u\n"
 );
 
 // 0x80004900, __mod2u: unsigned 64-bit a % b (libgcc __umoddi3)
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_80004900\n"
-    ".type fn_80004900,@function\n"
-    "fn_80004900:\n"
+    ".globl __mod2u\n"
+    ".type __mod2u,@function\n"
+    "__mod2u:\n"
     "b __umoddi3\n"
-    ".size fn_80004900,.-fn_80004900\n"
+    ".size __mod2u,.-__mod2u\n"
 );

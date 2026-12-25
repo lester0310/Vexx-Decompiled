@@ -105,36 +105,36 @@ extern f32 s_Saturation __asm__("lbl_8029CA2C");
 extern PADStatus s_PadStatus[MAX_PADS] __asm__("lbl_802D6168");
 extern pad_state s_PadState[MAX_PADS] __asm__("lbl_802D6198");
 
-int PADReset(u32 mask) __asm__("fn_80036100");
-int PADRecalibrate(u32 mask) __asm__("fn_80036200");
-int PADInit(void) __asm__("fn_80036304");
-u32 PADRead(PADStatus*) __asm__("fn_80036514");
-void PADControlMotor(int channel, u32 command) __asm__("fn_80036978");
-void PADSetSpec(u32 spec) __asm__("fn_8003715C");
+int PADReset(u32 mask) __asm__("PADReset");
+int PADRecalibrate(u32 mask) __asm__("PADRecalibrate");
+int PADInit(void) __asm__("PADInit");
+u32 PADRead(PADStatus*) __asm__("PADRead");
+void PADControlMotor(int channel, u32 command) __asm__("PADControlMotor");
+void PADSetSpec(u32 spec) __asm__("PADSetAnalogMode");
 
 #define PAD_MOTOR_STOP 0
 #define PAD_MOTOR_RUMBLE 1
 #define PAD_MOTOR_STOP_HARD 2
 
-void fn_80006DD4(void);                                 // CheckConnections
-void fn_80006EF4(s32 port);                             // ReadPad
-void fn_80007A64(s32 port, f64 now);                    // UpdateRumble
-void fn_80007C00(input_event* event);                   // UpdateState
+void INPUT_UpdateConnections__Fv(void);                                 // CheckConnections
+void INPUT_ReadPad__Fi(s32 port);                             // ReadPad
+void INPUT_UpdateRumble__Fid(s32 port, f64 now);                    // UpdateRumble
+void INPUT_ApplyEvent__FP11input_event(input_event* event);                   // UpdateState
 f32 INPUT_GetLocatorX__Fss(s16 port, s16 gadget);                  // INPUT_GetLocatorX
-void fn_80007E90(void);                                 // INPUT_Update
+void INPUT_CheckDevices__Fv(void);                                 // INPUT_Update
 void INPUT_ClearDebounce__Fv(void);                                 // INPUT_ClearDebounce
 int INPUT_GetButton__Fss(s16 port, s16 gadget);                  // INPUT_GetButton
 f32 INPUT_GetLocatorY__Fss(s16 port, s16 gadget);                  // INPUT_GetLocatorY
-void fn_80008018(s32 port, f32 intensity, f32 duration);    // RumbleStart
+void INPUT_RumblePlay__Fiff(s32 port, f32 intensity, f32 duration);    // RumbleStart
 void INPUT_RumbleStop__Fi(s32 port);                             // RumbleStop
 void INPUT_RumblePause__Fi(s32 port);                             // RumblePause
 void INPUT_RumbleResume__Fi(s32 port);                             // RumbleResume
-f32 fn_80008250(s32 port);                              // RumbleGetIntensity
-void fn_80008268(s16 port, s32 button, xbool down);     // QueueButton
-void fn_800082EC(s16 port, s16 gadget, f32 x, f32 y);   // QueueStick
-void fn_80008358(s16 port, s16 gadget, f32 value);      // QueueAnalog
-void fn_800083CC(s16 port);                             // QueueConnect
-void fn_80008444(s16 port);                             // QueueDisconnect
+f32 INPUT_GetRumbleIntensity__Fi(s32 port);                              // RumbleGetIntensity
+void INPUT_QueueButtonEvent__Fsii(s16 port, s32 button, xbool down);     // QueueButton
+void INPUT_QueueStickEvent__Fssff(s16 port, s16 gadget, f32 x, f32 y);   // QueueStick
+void INPUT_QueueAnalogEvent__Fssf(s16 port, s16 gadget, f32 value);      // QueueAnalog
+void INPUT_QueueConnectEvent__Fs(s16 port);                             // QueueConnect
+void INPUT_QueueDisconnectEvent__Fs(s16 port);                             // QueueDisconnect
 }
 
 f64 x_GetTime(void);
@@ -145,14 +145,15 @@ void INPUT_KillModule(void);
 int INPUT_GetNextEvent(input_event& event);
 
 // Stand-in, approved by the project owner on 2026-12-22. Retail keeps the trace of a removed call for one other
-// pad error in fn_80006DD4. Most likely it was a debug message that the release build emptied. The name, and the
+// pad error in INPUT_UpdateConnections__Fv. Most likely it was a debug message that the release build emptied. The name, and the
 // choice of -2 (not ready) over -3 (transfer), are guesses: both give the same code.
 static inline void ReportPadError(s32 port, s32 err)
 {
 }
 
 // 0x80006DD4
-void fn_80006DD4(void)
+// Name INFERRED (not recovered): describes what the code does.
+void INPUT_UpdateConnections__Fv(void)
 {
     u32 resetMask = 0;
     for (s32 i = 0; i < MAX_PADS; i++)
@@ -164,7 +165,7 @@ void fn_80006DD4(void)
             {
                 x_printf("PAD CONNECT: %d\n", i);
                 s_PadState[i].Connected = 1;
-                fn_800083CC(i);
+                INPUT_QueueConnectEvent__Fs(i);
             }
         }
         else if (s_PadStatus[i].err == -1)
@@ -175,7 +176,7 @@ void fn_80006DD4(void)
                 x_printf("PAD DISCONNECT: %d\n", i);
                 x_memset(&s_PadState[i], 0, sizeof(pad_state));
                 s_PadState[i].Connected = 0;
-                fn_80008444(i);
+                INPUT_QueueDisconnectEvent__Fs(i);
             }
         }
         else if (s_PadStatus[i].err == -2)
@@ -225,7 +226,8 @@ static inline f32 NormalizeCStick(const s8& value)
 }
 
 // 0x80006EF4: read one pad and queue an event for each change
-void fn_80006EF4(s32 port)
+// Name INFERRED (not recovered): describes what the code does.
+void INPUT_ReadPad__Fi(s32 port)
 {
     pad_state& state = s_PadState[port];
     PADStatus& status = s_PadStatus[port];
@@ -248,38 +250,38 @@ void fn_80006EF4(s32 port)
                 case INPUT_GCN_L:
                     break;      // the analog values of the triggers decide these, see below
                 default:
-                    fn_80008268(port, i, (state.Buttons >> i) & 1);
+                    INPUT_QueueButtonEvent__Fsii(port, i, (state.Buttons >> i) & 1);
                     break;
                 }
                 switch (gadget)
                 {
                 case INPUT_GCN_Z:
                     state.AnalogZ = (state.Buttons >> i) & 1;
-                    fn_80008358(port, INPUT_GCN_ANALOG_Z, state.AnalogZ);
+                    INPUT_QueueAnalogEvent__Fssf(port, INPUT_GCN_ANALOG_Z, state.AnalogZ);
                     break;
                 case INPUT_GCN_R:
                     state.AnalogR = (state.Buttons >> i) & 1;
-                    fn_80008358(port, INPUT_GCN_ANALOG_R, state.AnalogR);
+                    INPUT_QueueAnalogEvent__Fssf(port, INPUT_GCN_ANALOG_R, state.AnalogR);
                     break;
                 case INPUT_GCN_L:
                     state.AnalogL = (state.Buttons >> i) & 1;
-                    fn_80008358(port, INPUT_GCN_ANALOG_L, state.AnalogL);
+                    INPUT_QueueAnalogEvent__Fssf(port, INPUT_GCN_ANALOG_L, state.AnalogL);
                     break;
                 case INPUT_GCN_A:
                     state.AnalogA = (state.Buttons >> i) & 1;
-                    fn_80008358(port, INPUT_GCN_ANALOG_A, state.AnalogA);
+                    INPUT_QueueAnalogEvent__Fssf(port, INPUT_GCN_ANALOG_A, state.AnalogA);
                     break;
                 case INPUT_GCN_B:
                     state.AnalogB = (state.Buttons >> i) & 1;
-                    fn_80008358(port, INPUT_GCN_ANALOG_B, state.AnalogB);
+                    INPUT_QueueAnalogEvent__Fssf(port, INPUT_GCN_ANALOG_B, state.AnalogB);
                     break;
                 case INPUT_GCN_X:
                     state.AnalogX = (state.Buttons >> i) & 1;
-                    fn_80008358(port, INPUT_GCN_ANALOG_X, state.AnalogX);
+                    INPUT_QueueAnalogEvent__Fssf(port, INPUT_GCN_ANALOG_X, state.AnalogX);
                     break;
                 case INPUT_GCN_Y:
                     state.AnalogY = (state.Buttons >> i) & 1;
-                    fn_80008358(port, INPUT_GCN_ANALOG_Y, state.AnalogY);
+                    INPUT_QueueAnalogEvent__Fssf(port, INPUT_GCN_ANALOG_Y, state.AnalogY);
                     break;
                 }
             }
@@ -296,25 +298,25 @@ void fn_80006EF4(s32 port)
     state.TriggerR.Current = ApplyDeadZone((f32)status.triggerR / 223.0f);
 
     if (state.StickX.Previous != state.StickX.Current || state.StickY.Previous != state.StickY.Current)
-        fn_800082EC(port, INPUT_GCN_STICK, state.StickX.Current, state.StickY.Current);
+        INPUT_QueueStickEvent__Fssff(port, INPUT_GCN_STICK, state.StickX.Current, state.StickY.Current);
     if (state.CStickX.Previous != state.CStickX.Current || state.CStickY.Previous != state.CStickY.Current)
-        fn_800082EC(port, INPUT_GCN_CSTICK, state.CStickX.Current, state.CStickY.Current);
+        INPUT_QueueStickEvent__Fssff(port, INPUT_GCN_CSTICK, state.CStickX.Current, state.CStickY.Current);
 
     if (state.TriggerL.Previous != state.TriggerL.Current)
     {
-        fn_80008358(port, INPUT_GCN_L, state.TriggerL.Current);
+        INPUT_QueueAnalogEvent__Fssf(port, INPUT_GCN_L, state.TriggerL.Current);
         if (state.TriggerL.Previous < 0.08f && state.TriggerL.Current >= 0.08f)
-            fn_80008268(port, INPUT_GCN_L - INPUT_GCN_BUTTONS, 1);
+            INPUT_QueueButtonEvent__Fsii(port, INPUT_GCN_L - INPUT_GCN_BUTTONS, 1);
         else if (state.TriggerL.Previous >= 0.08f && state.TriggerL.Current < 0.08f)
-            fn_80008268(port, INPUT_GCN_L - INPUT_GCN_BUTTONS, 0);
+            INPUT_QueueButtonEvent__Fsii(port, INPUT_GCN_L - INPUT_GCN_BUTTONS, 0);
     }
     if (state.TriggerR.Previous != state.TriggerR.Current)
     {
-        fn_80008358(port, INPUT_GCN_R, state.TriggerR.Current);
+        INPUT_QueueAnalogEvent__Fssf(port, INPUT_GCN_R, state.TriggerR.Current);
         if (state.TriggerR.Previous < 0.08f && state.TriggerR.Current >= 0.08f)
-            fn_80008268(port, INPUT_GCN_R - INPUT_GCN_BUTTONS, 1);
+            INPUT_QueueButtonEvent__Fsii(port, INPUT_GCN_R - INPUT_GCN_BUTTONS, 1);
         else if (state.TriggerR.Previous >= 0.08f && state.TriggerR.Current < 0.08f)
-            fn_80008268(port, INPUT_GCN_R - INPUT_GCN_BUTTONS, 0);
+            INPUT_QueueButtonEvent__Fsii(port, INPUT_GCN_R - INPUT_GCN_BUTTONS, 0);
     }
 
     state.StickX.Previous = state.StickX.Current;
@@ -327,7 +329,8 @@ void fn_80006EF4(s32 port)
 }
 
 // 0x80007A64: the motor is only on or off, so weaker rumbles switch it on for a part of the time
-void fn_80007A64(s32 port, f64 now)
+// Name INFERRED (not recovered): describes what the code does.
+void INPUT_UpdateRumble__Fid(s32 port, f64 now)
 {
     pad_state& state = s_PadState[port];
     if (!state.Connected)
@@ -380,7 +383,8 @@ void fn_80007A64(s32 port, f64 now)
 }
 
 // 0x80007C00: apply a queued event to the state that the game reads
-void fn_80007C00(input_event* event)
+// Name INFERRED (not recovered): describes what the code does.
+void INPUT_ApplyEvent__FP11input_event(input_event* event)
 {
     pad_state& state = s_PadState[event->port];
     if (event->type == EVENT_DIGITAL)
@@ -465,16 +469,16 @@ void INPUT_KillModule(void)
 }
 
 // 0x80007E90
-void fn_80007E90(void)
+void INPUT_CheckDevices__Fv(void)
 {
     PADRead(s_PadStatus);
     f64 now = x_GetTime();
     for (s32 i = 0; i < MAX_PADS; i++)
     {
-        fn_80006EF4(i);
-        fn_80007A64(i, now);
+        INPUT_ReadPad__Fi(i);
+        INPUT_UpdateRumble__Fid(i, now);
     }
-    fn_80006DD4();
+    INPUT_UpdateConnections__Fv();
 }
 
 // 0x80007EF8
@@ -483,7 +487,7 @@ int INPUT_GetNextEvent(input_event& event)
     if (INPUTQ_GetNEvents() == 0)
         return 0;
     int result = INPUTQ_DeQueue(event);
-    fn_80007C00(&event);
+    INPUT_ApplyEvent__FP11input_event(&event);
     return result;
 }
 
@@ -530,7 +534,7 @@ f32 INPUT_GetLocatorY__Fss(s16 port, s16 gadget)
 extern const f32 lbl_802580C0 = 0.0f;
 
 // 0x80008018
-void fn_80008018(s32 port, f32 intensity, f32 duration)
+void INPUT_RumblePlay__Fiff(s32 port, f32 intensity, f32 duration)
 {
     if (port < 0 || port >= MAX_PADS)
         return;
@@ -599,13 +603,15 @@ void INPUT_RumbleResume__Fi(s32 port)
 }
 
 // 0x80008250
-f32 fn_80008250(s32 port)
+// Name INFERRED (not recovered): describes what the code does.
+f32 INPUT_GetRumbleIntensity__Fi(s32 port)
 {
     return s_PadState[port].RumbleIntensity;
 }
 
 // 0x80008268
-void fn_80008268(s16 port, s32 button, xbool down)
+// Name INFERRED (not recovered): describes what the code does.
+void INPUT_QueueButtonEvent__Fsii(s16 port, s32 button, xbool down)
 {
     input_event event;
     event.device = DEVICE_GCN_PAD;
@@ -621,7 +627,8 @@ void fn_80008268(s16 port, s32 button, xbool down)
 }
 
 // 0x800082EC
-void fn_800082EC(s16 port, s16 gadget, f32 x, f32 y)
+// Name INFERRED (not recovered): describes what the code does.
+void INPUT_QueueStickEvent__Fssff(s16 port, s16 gadget, f32 x, f32 y)
 {
     input_event event;
     event.device = DEVICE_GCN_PAD;
@@ -637,7 +644,8 @@ void fn_800082EC(s16 port, s16 gadget, f32 x, f32 y)
 }
 
 // 0x80008358
-void fn_80008358(s16 port, s16 gadget, f32 value)
+// Name INFERRED (not recovered): describes what the code does.
+void INPUT_QueueAnalogEvent__Fssf(s16 port, s16 gadget, f32 value)
 {
     input_event event;
     event.device = DEVICE_GCN_PAD;
@@ -653,7 +661,8 @@ void fn_80008358(s16 port, s16 gadget, f32 value)
 }
 
 // 0x800083CC
-void fn_800083CC(s16 port)
+// Name INFERRED (not recovered): describes what the code does.
+void INPUT_QueueConnectEvent__Fs(s16 port)
 {
     input_event event;
     event.device = DEVICE_GCN_PAD;
@@ -669,7 +678,8 @@ void fn_800083CC(s16 port)
 }
 
 // 0x80008444
-void fn_80008444(s16 port)
+// Name INFERRED (not recovered): describes what the code does.
+void INPUT_QueueDisconnectEvent__Fs(s16 port)
 {
     input_event event;
     event.device = DEVICE_GCN_PAD;

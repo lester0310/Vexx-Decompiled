@@ -7,13 +7,13 @@ extern "C" {
 // 0x801F43F8 (272 bytes)
 void SetupToUseMaterial__18CSnapshotEffectPS2Fv() {
     beginMaterials();
-    fn_8002E6E8(1);
-    fn_8002CE7C(ScreenCopies::Get()->Screen(), 0);
-    fn_8002A56C(1);
-    fn_8002A29C(0, 1, 4, 60, 0, 125);
-    fn_8002E50C(0, 0, 0, 255);
-    fn_8002DCE4(0, 3);
-    fn_8002E9CC(1, 1, 0, 3);
+    GXSetNumTevStages(1);
+    GXLoadTexObj(ScreenCopies::Get()->Screen(), 0);
+    GXSetNumTexGens(1);
+    GXSetTexCoordGen2(0, 1, 4, 60, 0, 125);
+    GXSetTevOrder(0, 0, 0, 255);
+    GXSetTevOp(0, 3);
+    GXSetBlendMode(1, 1, 0, 3);
     ENG_SetAlphaBlendEnable__Fi(1);
 }
 

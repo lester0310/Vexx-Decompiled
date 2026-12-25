@@ -3,9 +3,9 @@
 // Symbol: fn_80163AD4
 
 extern "C" {
-void fn_800336B4(int a, int b, int c);
+void OSResetSystem(int a, int b, int c);
 
 void fn_80163AD4(void) {
-    fn_800336B4(1, 0, 1);
+    OSResetSystem(1, 0, 1);
 }
 }

@@ -37,18 +37,19 @@ extern u32 lbl_8032039C;                // entry count
 extern u32 lbl_803203A0;                // current directory
 extern u32 lbl_803203A4;                // long file names are allowed
 
-int fn_8003A638(int character);
-void fn_80032674(const char* file, int line, const char* message, ...);
-int fn_80023794(DvdCommand* command, void* address, s32 length, s32 offset, DvdCommandCallback callback, s32 priority);
-s32 fn_80023E54(DvdCommand* command);
-int fn_80021B40(char* path, u32 size);
-static void fn_80021CC4(s32 result, DvdCommand* command);
+int tolower(int character);
+void OSPanic(const char* file, int line, const char* message, ...);
+int DVDReadAbsAsyncPrio(DvdCommand* command, void* address, s32 length, s32 offset, DvdCommandCallback callback, s32 priority);
+s32 DVDCancel(DvdCommand* command);
+int DVDGetCurrentDir(char* path, u32 size);
+static void cbForReadAsync(s32 result, DvdCommand* command);
 
 #define IS_DIRECTORY(entry) ((lbl_80320394[entry].nameOffset & 0xFF000000) == 0 ? 0 : 1)
 #define ENTRY_NAME(entry) (lbl_80320398 + (lbl_80320394[entry].nameOffset & ~0xFF000000))
 
 // 0x800215C8
-void fn_800215C8() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __DVDFSInit() {
     lbl_80320390 = (BootInfo*)0x80000000;
     lbl_80320394 = lbl_80320390->entries;
     if (lbl_80320394) {
@@ -59,7 +60,7 @@ void fn_800215C8() {
 
 static inline int isSame(const char* path, const char* name) {
     while (*name != 0) {
-        if (fn_8003A638(*path++) != fn_8003A638(*name++))
+        if (tolower(*path++) != tolower(*name++))
             return 0;
     }
     if (*path == '/' || *path == 0)
@@ -68,7 +69,8 @@ static inline int isSame(const char* path, const char* name) {
 }
 
 // 0x80021600: finds the entry number of a path
-s32 fn_80021600(const char* path) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 DVDConvertPathToEntrynum(const char* path) {
     const char* end;
     int isDirectory;
     s32 length;
@@ -121,7 +123,7 @@ s32 fn_80021600(const char* path) {
             if (hasExtension == 1 && end - extension > 3)
                 illegal = 1;
             if (illegal)
-                fn_80032674("dvdfs.c", 376,
+                OSPanic("dvdfs.c", 376,
                             "DVDConvertEntrynumToPath(possibly DVDOpen or DVDChangeDir or DVDOpenDir): specified directory "
                             "or file (%s) doesn't match standard 8.3 format. This is a temporary restriction and will be "
                             "removed soon\n",
@@ -150,13 +152,14 @@ s32 fn_80021600(const char* path) {
 }
 
 // 0x800218F4
-int fn_800218F4(const char* name, DvdFile* file) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int DVDOpen(const char* name, DvdFile* file) {
     s32 entry;
     char directory[128];
-    entry = fn_80021600(name);
+    entry = DVDConvertPathToEntrynum(name);
     if (entry < 0) {
-        fn_80021B40(directory, 128);
-        fn_800325F4("Warning: DVDOpen(): file '%s' was not found under %s.\n", name, directory);
+        DVDGetCurrentDir(directory, 128);
+        OSReport("Warning: DVDOpen(): file '%s' was not found under %s.\n", name, directory);
         return 0;
     }
     if (IS_DIRECTORY(entry))
@@ -171,7 +174,7 @@ int fn_800218F4(const char* name, DvdFile* file) {
 // 0x800219BC
 // Name from the official library, identified by use; not in the PS2 symbols.
 int DVDClose(DvdFile* file) {
-    fn_80023E54(&file->command);
+    DVDCancel(&file->command);
     return 1;
 }
 
@@ -185,13 +188,14 @@ static inline u32 copyName(char* to, const char* from, u32 size) {
 }
 
 // 0x800219E0
-static u32 fn_800219E0(u32 entry, char* path, u32 size) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static u32 entryToPath(u32 entry, char* path, u32 size) {
     char* name;
     u32 position;
     if (entry == 0)
         return 0;
     name = ENTRY_NAME(entry);
-    position = fn_800219E0(lbl_80320394[entry].position, path, size);
+    position = entryToPath(lbl_80320394[entry].position, path, size);
     if (position == size)
         return position;
     path[position++] = '/';
@@ -199,9 +203,9 @@ static u32 fn_800219E0(u32 entry, char* path, u32 size) {
     return position;
 }
 
-static inline int entryToPath(s32 entry, char* path, u32 size) {
+static inline int DVDConvertEntrynumToPath(s32 entry, char* path, u32 size) {
     u32 position;
-    position = fn_800219E0(entry, path, size);
+    position = entryToPath(entry, path, size);
     if (position == size) {
         path[size - 1] = 0;
         return 0;
@@ -218,21 +222,24 @@ static inline int entryToPath(s32 entry, char* path, u32 size) {
 }
 
 // 0x80021B40: the path of the current directory
-int fn_80021B40(char* path, u32 size) { return entryToPath((s32)lbl_803203A0, path, size); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+int DVDGetCurrentDir(char* path, u32 size) { return DVDConvertEntrynumToPath((s32)lbl_803203A0, path, size); }
 
 // 0x80021C04
-int fn_80021C04(DvdFile* file, void* address, s32 length, s32 offset, DvdFileCallback callback, s32 priority) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int DVDReadAsyncPrio(DvdFile* file, void* address, s32 length, s32 offset, DvdFileCallback callback, s32 priority) {
     if (!(0 <= offset && offset < file->length))
-        fn_80032674("dvdfs.c", 739, "DVDReadAsync(): specified area is out of the file  ");
+        OSPanic("dvdfs.c", 739, "DVDReadAsync(): specified area is out of the file  ");
     if (!(0 <= offset + length && offset + length < file->length + 32))
-        fn_80032674("dvdfs.c", 745, "DVDReadAsync(): specified area is out of the file  ");
+        OSPanic("dvdfs.c", 745, "DVDReadAsync(): specified area is out of the file  ");
     file->callback = callback;
-    fn_80023794(&file->command, address, length, (s32)(file->startAddress + offset), fn_80021CC4, priority);
+    DVDReadAbsAsyncPrio(&file->command, address, length, (s32)(file->startAddress + offset), cbForReadAsync, priority);
     return 1;
 }
 
 // 0x80021CC4
-static void fn_80021CC4(s32 result, DvdCommand* command) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void cbForReadAsync(s32 result, DvdCommand* command) {
     DvdFile* file = (DvdFile*)command;
     if (file->callback)
         file->callback(result, file);

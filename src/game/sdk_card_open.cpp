@@ -6,7 +6,8 @@
 
 extern "C" {
 // 0x8001DDA4: compares a file name with a directory entry
-int fn_8001DDA4(CardEntry* entry, const char* name) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int __CARDCompareFileName(CardEntry* entry, const char* name) {
     char* entryName;
     char c1;
     char c2;
@@ -25,18 +26,20 @@ int fn_8001DDA4(CardEntry* entry, const char* name) {
 }
 
 // 0x8001DE0C: tells if the game owns a file
-s32 fn_8001DE0C(CardControl* card, CardEntry* entry) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 __CARDAccess(CardControl* card, CardEntry* entry) {
     if (entry->gameName[0] == 0xFF)
         return CARD_NO_FILE;
     if (card->diskId == &lbl_80301120
-        || (fn_8003C1C8(entry->gameName, card->diskId->gameName, 4) == 0
-            && fn_8003C1C8(entry->company, card->diskId->company, 2) == 0))
+        || (memcmp(entry->gameName, card->diskId->gameName, 4) == 0
+            && memcmp(entry->company, card->diskId->company, 2) == 0))
         return CARD_READY;
     return CARD_NO_PERMISSION;
 }
 
 // 0x8001DEA4: tells if every game may read a file
-s32 fn_8001DEA4(CardEntry* entry) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 __CARDIsPublic(CardEntry* entry) {
     if (entry->gameName[0] == 0xFF)
         return CARD_NO_FILE;
     if (entry->permission & 4)
@@ -45,20 +48,21 @@ s32 fn_8001DEA4(CardEntry* entry) {
 }
 
 // 0x8001DED4: finds a file by name
-s32 fn_8001DED4(CardControl* card, const char* name, s32* number) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 __CARDGetFileNo(CardControl* card, const char* name, s32* number) {
     CardEntry* dir;
     CardEntry* entry;
     s32 file;
     s32 result;
     if (!card->attached)
         return CARD_NO_CARD;
-    dir = fn_8001B9D8(card);
+    dir = __CARDGetDirBlock(card);
     for (file = 0; file < 127; file++) {
         entry = &dir[file];
-        result = fn_8001DE0C(card, entry);
+        result = __CARDAccess(card, entry);
         if (result < 0)
             continue;
-        if (fn_8001DDA4(entry, name)) {
+        if (__CARDCompareFileName(entry, name)) {
             *number = file;
             return CARD_READY;
         }
@@ -67,19 +71,20 @@ s32 fn_8001DED4(CardControl* card, const char* name, s32* number) {
 }
 
 // 0x8001E024
-s32 fn_8001E024(s32 channel, const char* name, CardFile* file) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 CARDOpen(s32 channel, const char* name, CardFile* file) {
     CardControl* card;
     s32 result;
     s32 number;
     CardEntry* dir;
     CardEntry* entry;
     file->channel = -1;
-    result = fn_8001B250(channel, &card);
+    result = __CARDGetControlBlock(channel, &card);
     if (result < 0)
         return result;
-    result = fn_8001DED4(card, name, &number);
+    result = __CARDGetFileNo(card, name, &number);
     if (result >= 0) {
-        dir = fn_8001B9D8(card);
+        dir = __CARDGetDirBlock(card);
         entry = &dir[number];
         if (!IS_VALID_BLOCK(card, entry->startBlock)) {
             result = CARD_BROKEN;
@@ -90,20 +95,22 @@ s32 fn_8001E024(s32 channel, const char* name, CardFile* file) {
             file->block = entry->startBlock;
         }
     }
-    return fn_8001B308(card, result);
+    return __CARDPutControlBlock(card, result);
 }
 
 // 0x8001E19C
-s32 fn_8001E19C(CardFile* file) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 CARDClose(CardFile* file) {
     CardControl* card;
     s32 result;
-    result = fn_8001B250(file->channel, &card);
+    result = __CARDGetControlBlock(file->channel, &card);
     if (result < 0)
         return result;
     file->channel = -1;
-    return fn_8001B308(card, CARD_READY);
+    return __CARDPutControlBlock(card, CARD_READY);
 }
 
 // 0x8001E1F0: the library does not track open files
-int fn_8001E1F0(CardControl*, s32) { return 0; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+int __CARDIsOpened(CardControl*, s32) { return 0; }
 }

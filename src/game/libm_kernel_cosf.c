@@ -1,4 +1,4 @@
-/* fn_8003D0F0: __kernel_cosf. Built from newlib 1.8.2, libm/math/kf_cos.c. */
+/* __kernel_cosf: __kernel_cosf. Built from newlib 1.8.2, libm/math/kf_cos.c. */
 
 /* kf_cos.c -- float version of k_cos.c
  * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
@@ -26,6 +26,7 @@ C4  = -2.7557314297e-07, /* 0xb493f27c */
 C5  =  2.0875723372e-09, /* 0x310f74f6 */
 C6  = -1.1359647598e-11; /* 0xad47d74e */
 
+	// Name from the official library, identified by use; not in the PS2 symbols.
 	float __kernel_cosf(float x, float y)
 {
 	float a,hz,z,r,qx;

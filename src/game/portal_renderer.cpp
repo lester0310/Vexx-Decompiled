@@ -7,7 +7,7 @@ extern "C" {
 void fn_801F6E0C(void* actor) {
     if (FOG) FOG->Slot3();
     fn_800137F8(0, 1, 0, 1.0f, 1.0f, 0, 0, 0, 0, 0, 1);
-    fn_8002EAD0(0);
+    GXSetColorUpdate(0);
     if (MATERIALS) MATERIALS->DeferredRender(1, 1);
     if (MATERIALS) sym_CMaterialManager_DeferredPreRender(MATERIALS);
     SetRendered__6CActorFi(actor, 1);
@@ -15,7 +15,7 @@ void fn_801F6E0C(void* actor) {
     if (MATERIALS) MATERIALS->DeferredRender(1, 1);
     SetRendered__6CActorFi(actor, 0);
     MATERIALS->ActivateMaterial(MATERIALS->defaultMaterial, 0, 0, 0.0f);
-    fn_8002EAD0(1);
+    GXSetColorUpdate(1);
 }
 
 int fn_801F6F68(PortalRenderer* self, SceneActor* camera) {

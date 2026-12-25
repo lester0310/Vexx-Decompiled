@@ -35,17 +35,17 @@ void Display__29CWaterWarpFullscreenEffectPS2Fv(WaterWarp* self) {
         }
         {
             MATERIALS->ActivateMaterial(MATERIALS->defaultMaterial, 0, 0, 0.0f);
-            fn_8002E6E8(1);
-            if (lbl_802A7E38 == 1) fn_8002CE7C(GetHalfColorTexture(GetFrameStore()), 0);
-            else fn_8002CE7C(GetColorTexture(GetFrameStore()), 0);
-            fn_8002A56C(1);
-            fn_8002A29C(0, 1, 4, 60, 0, 125);
-            fn_8002E50C(0, 0, 0, 4);
-            fn_8002DCE4(0, 0);
+            GXSetNumTevStages(1);
+            if (lbl_802A7E38 == 1) GXLoadTexObj(GetHalfColorTexture(GetFrameStore()), 0);
+            else GXLoadTexObj(GetColorTexture(GetFrameStore()), 0);
+            GXSetNumTexGens(1);
+            GXSetTexCoordGen2(0, 1, 4, 60, 0, 125);
+            GXSetTevOrder(0, 0, 0, 4);
+            GXSetTevOp(0, 0);
             ENG_SetAlphaBlendEnable__Fi(1);
-            fn_8002EB50(1, 7, 1);
-            fn_8002E9CC(1, 1, 0, 3);
-            fn_8002AED4(0);
+            GXSetZMode(1, 7, 1);
+            GXSetBlendMode(1, 1, 0, 3);
+            GXSetCullMode(0);
             float u, v;
             if (!self->cameras.empty()) {
                 for (SceneActor** it = self->cameras.begin(); it != self->cameras.end(); ++it) {
@@ -75,8 +75,8 @@ void Display__29CWaterWarpFullscreenEffectPS2Fv(WaterWarp* self) {
                 v = 0.0f;
                 fn_801F4F64(self, u, v, 1.0f, 1.0f, width, height, 0.0f, 0.0f);
             }
-            fn_8002EB50(1, 3, 1);
-            fn_8002E9CC(1, 4, 5, 0);
+            GXSetZMode(1, 3, 1);
+            GXSetBlendMode(1, 4, 5, 0);
             ENG_SetAlphaBlendEnable__Fi(0);
             MATERIALS->ActivateMaterial(MATERIALS->defaultMaterial, 0, 0, 0.0f);
         }
@@ -165,9 +165,9 @@ void fn_801F4F64(WaterWarp* self, float u0, float v0, float u1, float v1, float 
     int clipLeft, clipTop, clipRight, clipBottom, screenWidth, screenHeight;
     ENG_Get2DClipArea(clipLeft, clipTop, clipRight, clipBottom);
     ENG_GetResolution__FRiRi(screenWidth, screenHeight);
-    fn_8000601C(0, 0, screenWidth, screenHeight);
+    ENG_Set2DClipArea__Fiiii(0, 0, screenWidth, screenHeight);
     fn_80013DC0(self->numTriangles * 6, self->vertices, self->vertexColors, self->vertexUvs, 0, 0);
-    fn_8000601C(clipLeft, clipTop, clipRight, clipBottom);
+    ENG_Set2DClipArea__Fiiii(clipLeft, clipTop, clipRight, clipBottom);
 }
 
 int Alloc__26CWaterWarpFullscreenEffectFv() {

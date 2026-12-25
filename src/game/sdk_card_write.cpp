@@ -5,10 +5,11 @@
 #include "game/platform_card_types.hpp"
 
 extern "C" {
-static void fn_8001EB30(s32 channel, s32 result);
+static void EraseCallback_8001EB30(s32 channel, s32 result);
 
 // 0x8001E9C0: a sector was written; erase the next one
-static void fn_8001E9C0(s32 channel, s32 result) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void WriteCallback_8001E9C0(s32 channel, s32 result) {
     CardControl* card;
     CardCallback callback;
     u16* fat;
@@ -25,21 +26,21 @@ static void fn_8001E9C0(s32 channel, s32 result) {
     }
     file->length -= card->sectorSize;
     if (file->length <= 0) {
-        dir = fn_8001B9D8(card);
+        dir = __CARDGetDirBlock(card);
         entry = &dir[file->number];
         entry->time = (u32)TICKS_TO_SECONDS(OSGetTime());
         callback = card->apiCallback;
         card->apiCallback = 0;
-        result = fn_8001BB78(channel, callback);
+        result = __CARDUpdateDir(channel, callback);
     } else {
-        fat = fn_8001B5D4(card);
+        fat = __CARDGetFatBlock(card);
         file->offset += card->sectorSize;
         file->block = fat[file->block];
         if (!IS_VALID_BLOCK(card, file->block)) {
             result = CARD_BROKEN;
             goto error;
         }
-        result = fn_8001B09C(channel, card->sectorSize * (u32)file->block, fn_8001EB30);
+        result = __CARDEraseSector(channel, card->sectorSize * (u32)file->block, EraseCallback_8001EB30);
     }
     if (result < 0)
         goto error;
@@ -47,12 +48,13 @@ static void fn_8001E9C0(s32 channel, s32 result) {
 error:
     callback = card->apiCallback;
     card->apiCallback = 0;
-    fn_8001B308(card, result);
+    __CARDPutControlBlock(card, result);
     callback(channel, result);
 }
 
 // 0x8001EB30: a sector was erased; write it
-static void fn_8001EB30(s32 channel, s32 result) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void EraseCallback_8001EB30(s32 channel, s32 result) {
     CardControl* card;
     CardCallback callback;
     CardFile* file;
@@ -60,39 +62,40 @@ static void fn_8001EB30(s32 channel, s32 result) {
     if (result < 0)
         goto error;
     file = card->fileInfo;
-    result = fn_800208C8(channel, card->sectorSize * (u32)file->block, card->sectorSize, card->buffer, fn_8001E9C0);
+    result = __CARDWrite(channel, card->sectorSize * (u32)file->block, card->sectorSize, card->buffer, WriteCallback_8001E9C0);
     if (result < 0)
         goto error;
     return;
 error:
     callback = card->apiCallback;
     card->apiCallback = 0;
-    fn_8001B308(card, result);
+    __CARDPutControlBlock(card, result);
     callback(channel, result);
 }
 
 // 0x8001EBE0
-s32 fn_8001EBE0(CardFile* file, void* buffer, s32 length, s32 offset, CardCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 CARDWriteAsync(CardFile* file, void* buffer, s32 length, s32 offset, CardCallback callback) {
     CardControl* card;
     s32 result;
     CardEntry* dir;
     CardEntry* entry;
-    result = fn_8001E590(file, length, offset, &card);
+    result = __CARDSeek(file, length, offset, &card);
     if (result < 0)
         return result;
     if (REMAINDER(offset, card->sectorSize) != 0 || REMAINDER(length, card->sectorSize) != 0)
-        return fn_8001B308(card, CARD_FATAL);
-    dir = fn_8001B9D8(card);
+        return __CARDPutControlBlock(card, CARD_FATAL);
+    dir = __CARDGetDirBlock(card);
     entry = &dir[file->number];
-    result = fn_8001DE0C(card, entry);
+    result = __CARDAccess(card, entry);
     if (result < 0)
-        return fn_8001B308(card, result);
-    fn_80031848(buffer, (u32)length);
-    card->apiCallback = callback ? callback : fn_8001A308;
+        return __CARDPutControlBlock(card, result);
+    DCStoreRange(buffer, (u32)length);
+    card->apiCallback = callback ? callback : __CARDDefaultApiCallback;
     card->buffer = buffer;
-    result = fn_8001B09C(file->channel, card->sectorSize * (u32)file->block, fn_8001EB30);
+    result = __CARDEraseSector(file->channel, card->sectorSize * (u32)file->block, EraseCallback_8001EB30);
     if (result < 0)
-        fn_8001B308(card, result);
+        __CARDPutControlBlock(card, result);
     return result;
 }
 }

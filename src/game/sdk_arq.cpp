@@ -113,7 +113,7 @@ void fn_8014FB0C(Request* request, u32 owner, u32 type, u32 priority, u32 source
         request->callback = callback;
     else
         request->callback = fn_8014F9D4;
-    int enabled = fn_80032A14();
+    int enabled = OSDisableInterrupts();
     switch (priority) {
     case 0:
         if (lbl_80320698)
@@ -135,6 +135,6 @@ void fn_8014FB0C(Request* request, u32 owner, u32 type, u32 priority, u32 source
         if (lbl_803206A8 == 0)
             fn_8014F8D4();
     }
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 }

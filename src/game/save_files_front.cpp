@@ -267,7 +267,7 @@ int x_tolower__Fi(int);
 void* x_memcpy_pointer(void*, const void*, int);
 void UNREF__FRCi(const int&);
 void fn_802233B0(const int&);               // UNREF
-int fn_800344F0();                          // OSGetLanguage
+int OSGetLanguage();                          // OSGetLanguage
 void fn_80222C20(int* first, int* last, const int& value);          // fill
 void x_GetIOHandlers(void* (**)(const char*, const char*), void (**)(void*), int (**)(void*, void*, int),
                      int (**)(void*, const void*, int), void (**)(void*), int (**)(void*, int, int), int (**)(void*), int (**)(void*),
@@ -384,7 +384,7 @@ void CHostInfo::DetermineHostName() {
 // Name INFERRED (not recovered): class from the PS2 build, method name is ours.
 void CHostInfo::DetermineLanguage() {
     language = 1;
-    switch (fn_800344F0()) {
+    switch (OSGetLanguage()) {
     case 0: language = 1; break;
     case 1: language = 4; break;
     case 2: language = 3; break;

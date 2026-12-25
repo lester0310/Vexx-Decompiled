@@ -136,9 +136,10 @@ asm(
 
 // 0x80003380: a host call (trap words 0x10 - 0x16; r3 = the low digit): send its number and the saved r3-r5 to
 // the host, then serve commands until the answer comes
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_80003380\n"
-    "fn_80003380:\n"
+    ".globl snFileserver\n"
+    "snFileserver:\n"
     "    slwi r7, r3, 2\n"
     "    lis r6, lbl_8028B1E0@h\n"
     "    ori r6, r6, lbl_8028B1E0@l\n"
@@ -189,7 +190,7 @@ asm(
     "    beq .L_80003444\n"
     "    lis r3, lbl_8028B24C@h\n"
     "    ori r3, r3, lbl_8028B24C@l\n"
-    "    bl fn_800325F4\n"
+    "    bl OSReport\n"
     "    b .L_800033E4\n"
     ".L_80003444:\n"
     "    lbz r3, PACKET(r31)\n"
@@ -197,7 +198,7 @@ asm(
     "    blt .L_80003460\n"
     "    lis r3, lbl_8028B268@h\n"
     "    ori r3, r3, lbl_8028B268@l\n"
-    "    bl fn_800325F4\n"
+    "    bl OSReport\n"
     "    b .L_800033E4\n"
     ".L_80003460:\n"
     "    slwi r3, r3, 2\n"
@@ -211,9 +212,10 @@ asm(
 
 // 0x8000347C: command during a host call: the answer. Put it in the saved r3 and continue after the trap,
 // or stop there if the host asked for that
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_8000347C\n"
-    "fn_8000347C:\n"
+    ".globl cmdFS_ACK\n"
+    "cmdFS_ACK:\n"
     "    li r4, 0x0\n"
     "    sth r4, PACKET_LENGTH(r31)\n"
     "    addi r3, r31, PACKET\n"
@@ -230,17 +232,18 @@ asm(
     "    ori r3, r3, lbl_8028B248@l\n"
     "    lwz r3, 0x0(r3)\n"
     "    cmpwi r3, 0x0\n"
-    "    beq fn_80003D7C\n"
+    "    beq cmdGo\n"
     "    lwz r3, 0x378(r31)\n"
     "    ori r3, r3, 0x400\n"
     "    stw r3, 0x378(r31)\n"
-    "    b fn_80003D7C\n"
+    "    b cmdGo\n"
 );
 
 // 0x800034D0: command during a host call: remember to stop after the answer
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_800034D0\n"
-    "fn_800034D0:\n"
+    ".globl cmdFS_STOP\n"
+    "cmdFS_STOP:\n"
     "    li r4, 0x1\n"
     "    lis r3, lbl_8028B248@h\n"
     "    ori r3, r3, lbl_8028B248@l\n"
@@ -249,50 +252,52 @@ asm(
 );
 
 // 0x800034E4: write the trap words 0x10 - 0x16 over the branches of the seven host calls below
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_800034E4\n"
-    "fn_800034E4:\n"
+    ".globl snInitFileserver\n"
+    "snInitFileserver:\n"
     "    li r3, 0x10\n"
-    "    lis r4, fn_80003584@h\n"
-    "    ori r4, r4, fn_80003584@l\n"
+    "    lis r4, PCinit@h\n"
+    "    ori r4, r4, PCinit@l\n"
     "    stw r3, 0x0(r4)\n"
     "    addi r3, r3, 0x1\n"
-    "    lis r4, fn_8000358C@h\n"
-    "    ori r4, r4, fn_8000358C@l\n"
+    "    lis r4, PCcreat@h\n"
+    "    ori r4, r4, PCcreat@l\n"
     "    stw r3, 0x0(r4)\n"
     "    addi r3, r3, 0x1\n"
-    "    lis r4, fn_80003594@h\n"
-    "    ori r4, r4, fn_80003594@l\n"
+    "    lis r4, PCopen@h\n"
+    "    ori r4, r4, PCopen@l\n"
     "    stw r3, 0x0(r4)\n"
     "    addi r3, r3, 0x1\n"
-    "    lis r4, fn_8000359C@h\n"
-    "    ori r4, r4, fn_8000359C@l\n"
+    "    lis r4, PCclose@h\n"
+    "    ori r4, r4, PCclose@l\n"
     "    stw r3, 0x0(r4)\n"
     "    addi r3, r3, 0x1\n"
-    "    lis r4, fn_800035A4@h\n"
-    "    ori r4, r4, fn_800035A4@l\n"
+    "    lis r4, PCread@h\n"
+    "    ori r4, r4, PCread@l\n"
     "    stw r3, 0x0(r4)\n"
     "    addi r3, r3, 0x1\n"
-    "    lis r4, fn_800035AC@h\n"
-    "    ori r4, r4, fn_800035AC@l\n"
+    "    lis r4, PCwrite@h\n"
+    "    ori r4, r4, PCwrite@l\n"
     "    stw r3, 0x0(r4)\n"
     "    addi r3, r3, 0x1\n"
-    "    lis r4, fn_800035B4@h\n"
-    "    ori r4, r4, fn_800035B4@l\n"
+    "    lis r4, PClseek@h\n"
+    "    ori r4, r4, PClseek@l\n"
     "    stw r3, 0x0(r4)\n"
     "    blr\n"
 );
 
 // 0x80003558: what a host call does while there is no debugger: print a message and return -1
+// Name INFERRED (not recovered): describes what the code does.
 asm(
-    ".globl fn_80003558\n"
-    "fn_80003558:\n"
+    ".globl snFileserverNotAvailable\n"
+    "snFileserverNotAvailable:\n"
     "    mflr r0\n"
     "    stw r0, 0x4(r1)\n"
     "    stwu r1, -0x8(r1)\n"
     "    lis r3, lbl_8028B281@h\n"
     "    ori r3, r3, lbl_8028B281@l\n"
-    "    bl fn_800325F4\n"
+    "    bl OSReport\n"
     "    li r3, -0x1\n"
     "    addi r1, r1, 0x8\n"
     "    lwz r0, 0x4(r1)\n"
@@ -301,73 +306,81 @@ asm(
 );
 
 // 0x80003584: host call 0
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_80003584\n"
-    "fn_80003584:\n"
-    "    b fn_80003558\n"
+    ".globl PCinit\n"
+    "PCinit:\n"
+    "    b snFileserverNotAvailable\n"
 );
 
 extern "C" void fn_80003588() {}
 
 // 0x8000358C: host call 1
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_8000358C\n"
-    "fn_8000358C:\n"
-    "    b fn_80003558\n"
+    ".globl PCcreat\n"
+    "PCcreat:\n"
+    "    b snFileserverNotAvailable\n"
 );
 
 extern "C" void fn_80003590() {}
 
 // 0x80003594: host call 2
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_80003594\n"
-    "fn_80003594:\n"
-    "    b fn_80003558\n"
+    ".globl PCopen\n"
+    "PCopen:\n"
+    "    b snFileserverNotAvailable\n"
 );
 
 extern "C" void fn_80003598() {}
 
 // 0x8000359C: host call 3
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_8000359C\n"
-    "fn_8000359C:\n"
-    "    b fn_80003558\n"
+    ".globl PCclose\n"
+    "PCclose:\n"
+    "    b snFileserverNotAvailable\n"
 );
 
 extern "C" void fn_800035A0() {}
 
 // 0x800035A4: host call 4
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_800035A4\n"
-    "fn_800035A4:\n"
-    "    b fn_80003558\n"
+    ".globl PCread\n"
+    "PCread:\n"
+    "    b snFileserverNotAvailable\n"
 );
 
 extern "C" void fn_800035A8() {}
 
 // 0x800035AC: host call 5
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_800035AC\n"
-    "fn_800035AC:\n"
-    "    b fn_80003558\n"
+    ".globl PCwrite\n"
+    "PCwrite:\n"
+    "    b snFileserverNotAvailable\n"
 );
 
 extern "C" void fn_800035B0() {}
 
 // 0x800035B4: host call 6
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_800035B4\n"
-    "fn_800035B4:\n"
-    "    b fn_80003558\n"
+    ".globl PClseek\n"
+    "PClseek:\n"
+    "    b snFileserverNotAvailable\n"
 );
 
 extern "C" void fn_800035B8() {}
 
 // 0x800035C0: copy r5 bytes from r4 to r3, by words when all three are aligned
+// Name INFERRED (not recovered): describes what the code does.
 asm(
     ".balign 16\n"
-    ".globl fn_800035C0\n"
-    "fn_800035C0:\n"
+    ".globl SNCopyMemory\n"
+    "SNCopyMemory:\n"
     "    andi. r6, r3, 0x3\n"
     "    bne .L_800035F8\n"
     "    andi. r6, r4, 0x3\n"
@@ -396,10 +409,11 @@ asm(
 );
 
 // 0x80003618: driver callback: ask for a stop in the interrupted context (r4); if it stopped inside
-// fn_80032A14, move it to the start of that function and remember the register it saves the MSR in
+// OSDisableInterrupts, move it to the start of that function and remember the register it saves the MSR in
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_80003618\n"
-    "fn_80003618:\n"
+    ".globl DBcallback\n"
+    "DBcallback:\n"
     "    lis r6, lbl_8028B2C0@h\n"
     "    ori r6, r6, lbl_8028B2C0@l\n"
     "    lwz r5, 0x0(r6)\n"
@@ -413,12 +427,12 @@ asm(
     "    li r5, 0x1\n"
     "    stw r5, STOP_STATE(r6)\n"
     "    lwz r10, 0x198(r4)\n"
-    "    lis r7, fn_80032A14@h\n"
-    "    ori r7, r7, fn_80032A14@l\n"
+    "    lis r7, OSDisableInterrupts@h\n"
+    "    ori r7, r7, OSDisableInterrupts@l\n"
     "    cmplw r10, r7\n"
     "    blt .L_80003674\n"
-    "    lis r8, (fn_80032A14+0x10)@h\n"
-    "    ori r8, r8, (fn_80032A14+0x10)@l\n"
+    "    lis r8, (OSDisableInterrupts+0x10)@h\n"
+    "    ori r8, r8, (OSDisableInterrupts+0x10)@l\n"
     "    cmplw r10, r8\n"
     "    bgt .L_80003674\n"
     "    stw r7, 0x198(r4)\n"
@@ -438,9 +452,10 @@ asm(
 );
 
 // 0x8000369C: let the driver use interrupts and print "Int mode enabled"
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_8000369C\n"
-    "fn_8000369C:\n"
+    ".globl EnableMetroTRKInterrupts\n"
+    "EnableMetroTRKInterrupts:\n"
     "    mflr r0\n"
     "    stw r0, 0x4(r1)\n"
     "    stwu r1, -0x10(r1)\n"
@@ -455,7 +470,7 @@ asm(
     "    mr r4, r3\n"
     "    lis r3, lbl_8028B2F0@h\n"
     "    ori r3, r3, lbl_8028B2F0@l\n"
-    "    bl fn_800325F4\n"
+    "    bl OSReport\n"
     "    lwz r31, 0x8(r1)\n"
     "    addi r1, r1, 0x10\n"
     "    lwz r0, 0x4(r1)\n"
@@ -465,9 +480,10 @@ asm(
 
 // 0x800036EC: start the stub: choose the driver table (r3 = 2 or 3), install the exception vectors and patch
 // the PPCHalt loop with a trap
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_800036EC\n"
-    "fn_800036EC:\n"
+    ".globl SNDebugInit\n"
+    "SNDebugInit:\n"
     "    mflr r0\n"
     "    stw r0, 0x4(r1)\n"
     "    stwu r1, -0x10(r1)\n"
@@ -490,13 +506,13 @@ asm(
     "    ori r31, r31, lbl_802D44E0@l\n"
     "    addi r3, r31, DRIVER_INIT\n"
     "    li r5, 0x1c\n"
-    "    bl fn_800035C0\n"
+    "    bl SNCopyMemory\n"
     "    li r5, 0x0\n"
     "    stw r5, STOP_STATE(r31)\n"
     "    addi r3, r31, 0x6b0\n"
     "    stw r5, 0x0(r3)\n"
-    "    lis r4, fn_80003618@h\n"
-    "    ori r4, r4, fn_80003618@l\n"
+    "    lis r4, DBcallback@h\n"
+    "    ori r4, r4, DBcallback@l\n"
     "    lwz r0, DRIVER_INIT(r31)\n"
     "    mtlr r0\n"
     "    blrl\n"
@@ -507,13 +523,13 @@ asm(
     "    ori r3, r3, 0x106c\n"
     "    lis r4, 0x0\n"
     "    ori r4, r4, 0x146c\n"
-    "    bl fn_800046AC\n"
+    "    bl SNInstallVectors\n"
     "    li r3, 0x0\n"
     "    stw r3, 0x688(r31)\n"
     "    stw r3, 0x68c(r31)\n"
     "    stw r3, 0x690(r31)\n"
-    "    lis r5, fn_8001A2A0@h\n"
-    "    ori r5, r5, fn_8001A2A0@l\n"
+    "    lis r5, PPCHalt@h\n"
+    "    ori r5, r5, PPCHalt@l\n"
     "    lis r3, lbl_8028B360@h\n"
     "    ori r3, r3, lbl_8028B360@l\n"
     ".L_800037A8:\n"
@@ -527,28 +543,28 @@ asm(
     "    addi r5, r5, 0x4\n"
     "    b .L_800037A8\n"
     ".L_800037CC:\n"
-    "    lis r3, fn_8001A2A0@h\n"
-    "    ori r3, r3, fn_8001A2A0@l\n"
+    "    lis r3, PPCHalt@h\n"
+    "    ori r3, r3, PPCHalt@l\n"
     "    li r31, 0x1\n"
     "    stw r31, 0xc(r3)\n"
     ".L_800037DC:\n"
-    "    bl fn_800034E4\n"
-    "    lis r3, fn_80026E8C@h\n"
-    "    ori r3, r3, fn_80026E8C@l\n"
+    "    bl snInitFileserver\n"
+    "    lis r3, WriteUARTN@h\n"
+    "    ori r3, r3, WriteUARTN@l\n"
     "    li r4, 0x100\n"
-    "    bl fn_80031814\n"
-    "    lis r3, fn_80003584@h\n"
-    "    ori r3, r3, fn_80003584@l\n"
+    "    bl DCFlushRange\n"
+    "    lis r3, PCinit@h\n"
+    "    ori r3, r3, PCinit@l\n"
     "    li r4, 0x100\n"
-    "    bl fn_80031814\n"
-    "    lis r3, fn_80026E8C@h\n"
-    "    ori r3, r3, fn_80026E8C@l\n"
+    "    bl DCFlushRange\n"
+    "    lis r3, WriteUARTN@h\n"
+    "    ori r3, r3, WriteUARTN@l\n"
     "    li r4, 0x100\n"
-    "    bl fn_800318DC\n"
-    "    lis r3, fn_80003584@h\n"
-    "    ori r3, r3, fn_80003584@l\n"
+    "    bl ICInvalidateRange\n"
+    "    lis r3, PCinit@h\n"
+    "    ori r3, r3, PCinit@l\n"
     "    li r4, 0x100\n"
-    "    bl fn_800318DC\n"
+    "    bl ICInvalidateRange\n"
     "    lwz r31, 0x8(r1)\n"
     "    addi r1, r1, 0x10\n"
     "    lwz r0, 0x4(r1)\n"
@@ -557,9 +573,10 @@ asm(
 );
 
 // 0x80003834: command loop: wait for a packet, read it and call its handler until the program continues
+// Name INFERRED (not recovered): describes what the code does.
 asm(
-    ".globl fn_80003834\n"
-    "fn_80003834:\n"
+    ".globl SNCommandLoop\n"
+    "SNCommandLoop:\n"
     "    lis r1, lbl_802D44C0@h\n"
     "    ori r1, r1, lbl_802D44C0@l\n"
     "    lis r31, lbl_802D44E0@h\n"
@@ -588,8 +605,8 @@ asm(
     "    beq .L_800038A4\n"
     "    lis r3, lbl_8028B378@h\n"
     "    ori r3, r3, lbl_8028B378@l\n"
-    "    bl fn_800325F4\n"
-    "    b fn_80003834\n"
+    "    bl OSReport\n"
+    "    b SNCommandLoop\n"
     ".L_800038A4:\n"
     "    lwz r3, BYTES_WAITING(r31)\n"
     "    lwz r4, PACKET_SIZE(r31)\n"
@@ -600,8 +617,8 @@ asm(
     "    blt .L_800038D0\n"
     "    lis r3, lbl_8028B391@h\n"
     "    ori r3, r3, lbl_8028B391@l\n"
-    "    bl fn_800325F4\n"
-    "    b fn_80003834\n"
+    "    bl OSReport\n"
+    "    b SNCommandLoop\n"
     ".L_800038D0:\n"
     "    slwi r3, r3, 2\n"
     "    lis r4, lbl_80003E4C@h\n"
@@ -611,29 +628,32 @@ asm(
     "    blrl\n"
     "    lwz r5, STOP_STATE(r31)\n"
     "    cmpwi r5, 0x0\n"
-    "    beq fn_80003834\n"
-    "    b fn_80003D7C\n"
+    "    beq SNCommandLoop\n"
+    "    b cmdGo\n"
 );
 
 // 0x800038F8: a send failed: print the message and return 2
+// Name INFERRED (not recovered): describes what the code does.
 asm(
-    ".globl fn_800038F8\n"
-    "fn_800038F8:\n"
+    ".globl SNCommsError\n"
+    "SNCommsError:\n"
     "    lis r3, lbl_8028B3C8@h\n"
     "    ori r3, r3, lbl_8028B3C8@l\n"
-    "    bl fn_800325F4\n"
+    "    bl OSReport\n"
     "    mtlr r30\n"
     "    li r3, 0x2\n"
     "    blr\n"
 );
 
 // 0x80003910: command without an action
-extern "C" void fn_80003910() {}
+// Name from the official library, identified by use; not in the PS2 symbols.
+extern "C" void cmdNop() {}
 
 // 0x80003914: command 6: acknowledge, report the stop and stay in the loop
+// Name INFERRED (not recovered): describes what the code does.
 asm(
-    ".globl fn_80003914\n"
-    "fn_80003914:\n"
+    ".globl cmdStop\n"
+    "cmdStop:\n"
     "    mflr r30\n"
     "    addi r3, r31, PACKET\n"
     "    li r4, 0x8\n"
@@ -654,9 +674,10 @@ asm(
 );
 
 // 0x80003958: command 1: write saved registers
+// Name INFERRED (not recovered): describes what the code does.
 asm(
-    ".globl fn_80003958\n"
-    "fn_80003958:\n"
+    ".globl cmdRecvRegs\n"
+    "cmdRecvRegs:\n"
     "    mflr r30\n"
     "    li r6, PACKET_ADDRESS\n"
     "    lwbrx r3, r6, r31\n"
@@ -665,7 +686,7 @@ asm(
     "    addi r4, r31, PACKET_DATA\n"
     "    li r6, PACKET_LENGTH\n"
     "    lhbrx r5, r6, r31\n"
-    "    bl fn_800035C0\n"
+    "    bl SNCopyMemory\n"
     "    addi r3, r31, PACKET\n"
     "    li r4, 0x8\n"
     "    lwz r0, DRIVER_WRITE(r31)\n"
@@ -677,9 +698,10 @@ asm(
 );
 
 // 0x8000399C: command 2: read saved registers
+// Name INFERRED (not recovered): describes what the code does.
 asm(
-    ".globl fn_8000399C\n"
-    "fn_8000399C:\n"
+    ".globl cmdSendRegs\n"
+    "cmdSendRegs:\n"
     "    mflr r30\n"
     "    li r6, PACKET_ADDRESS\n"
     "    lwbrx r4, r6, r31\n"
@@ -689,7 +711,7 @@ asm(
     "    li r6, PACKET_LENGTH\n"
     "    lhbrx r5, r6, r31\n"
     "    mr r29, r5\n"
-    "    bl fn_800035C0\n"
+    "    bl SNCopyMemory\n"
     "    addi r3, r31, PACKET\n"
     "    mr r4, r29\n"
     "    addi r4, r4, 0x8\n"
@@ -697,16 +719,17 @@ asm(
     "    mtlr r0\n"
     "    blrl\n"
     "    cmpwi r3, 0x0\n"
-    "    bne fn_800038F8\n"
+    "    bne SNCommsError\n"
     "    mtlr r30\n"
     "    li r3, 0x0\n"
     "    blr\n"
 );
 
 // 0x800039F0: command 3: write memory (the locked cache only when it is enabled)
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_800039F0\n"
-    "fn_800039F0:\n"
+    ".globl cmdRecvMem\n"
+    "cmdRecvMem:\n"
     "    mflr r30\n"
     "    li r6, PACKET_ADDRESS\n"
     "    lwbrx r3, r6, r31\n"
@@ -731,13 +754,13 @@ asm(
     ".L_80003A44:\n"
     "    mr r28, r3\n"
     "    mr r29, r5\n"
-    "    bl fn_800035C0\n"
+    "    bl SNCopyMemory\n"
     "    mr r3, r28\n"
     "    mr r4, r29\n"
-    "    bl fn_80031814\n"
+    "    bl DCFlushRange\n"
     "    mr r3, r28\n"
     "    mr r4, r29\n"
-    "    bl fn_800318DC\n"
+    "    bl ICInvalidateRange\n"
     "    addi r3, r31, PACKET\n"
     ".L_80003A6C:\n"
     "    li r4, 0x8\n"
@@ -750,9 +773,10 @@ asm(
 );
 
 // 0x80003A88: command 4: read memory (the locked cache only when it is enabled)
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_80003A88\n"
-    "fn_80003A88:\n"
+    ".globl cmdSendMem\n"
+    "cmdSendMem:\n"
     "    mflr r30\n"
     "    li r6, PACKET_LENGTH\n"
     "    lis r3, 0x0\n"
@@ -783,11 +807,11 @@ asm(
     "    li r4, 0x8\n"
     "    b .L_80003B38\n"
     ".L_80003AF8:\n"
-    "    bl fn_800035C0\n"
+    "    bl SNCopyMemory\n"
     "    b .L_80003B2C\n"
     ".L_80003B00:\n"
     "    mr r28, r4\n"
-    "    bl fn_800035C0\n"
+    "    bl SNCopyMemory\n"
     "    lis r7, 0xe000\n"
     "    cmplw r4, r7\n"
     "    blt .L_80003B20\n"
@@ -797,7 +821,7 @@ asm(
     ".L_80003B20:\n"
     "    mr r3, r28\n"
     "    mr r4, r29\n"
-    "    bl fn_80031814\n"
+    "    bl DCFlushRange\n"
     ".L_80003B2C:\n"
     "    addi r3, r31, PACKET\n"
     "    mr r4, r29\n"
@@ -807,16 +831,17 @@ asm(
     "    mtlr r0\n"
     "    blrl\n"
     "    cmpwi r3, 0x0\n"
-    "    bne fn_800038F8\n"
+    "    bne SNCommsError\n"
     "    mtlr r30\n"
     "    li r3, 0x0\n"
     "    blr\n"
 );
 
 // 0x80003B58: command 8: send the run state
+// Name INFERRED (not recovered): describes what the code does.
 asm(
-    ".globl fn_80003B58\n"
-    "fn_80003B58:\n"
+    ".globl cmdSendStatus\n"
+    "cmdSendStatus:\n"
     "    mflr r30\n"
     "    lwz r3, STOP_STATE(r31)\n"
     "    stw r3, PACKET_DATA(r31)\n"
@@ -829,16 +854,17 @@ asm(
     "    mtlr r0\n"
     "    blrl\n"
     "    cmpwi r3, 0x0\n"
-    "    bne fn_800038F8\n"
+    "    bne SNCommsError\n"
     "    mtlr r30\n"
     "    li r3, 0x0\n"
     "    blr\n"
 );
 
 // 0x80003B98: command 11: send the list of loaded modules (at most 64)
+// Name INFERRED (not recovered): describes what the code does.
 asm(
-    ".globl fn_80003B98\n"
-    "fn_80003B98:\n"
+    ".globl cmdModuleList\n"
+    "cmdModuleList:\n"
     "    mflr r30\n"
     "    li r4, 0x0\n"
     "    addi r5, r31, 0x6d8\n"
@@ -878,7 +904,7 @@ asm(
     "    mtlr r0\n"
     "    blrl\n"
     "    cmpwi r3, 0x0\n"
-    "    bne fn_800038F8\n"
+    "    bne SNCommsError\n"
     "    mtlr r30\n"
     "    li r3, 0x0\n"
     "    blr\n"
@@ -888,13 +914,14 @@ asm(
 asm(
     ".globl fn_80003C3C\n"
     "fn_80003C3C:\n"
-    "    b fn_800038F8\n"
+    "    b SNCommsError\n"
 );
 
 // 0x80003C40: command 12: send the list of threads (at most 64) with their queues and mutexes
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_80003C40\n"
-    "fn_80003C40:\n"
+    ".globl cmdThreadList\n"
+    "cmdThreadList:\n"
     "    mflr r30\n"
     "    li r4, 0x0\n"
     "    addi r5, r31, 0x6d8\n"
@@ -972,7 +999,7 @@ asm(
     "    mtlr r0\n"
     "    blrl\n"
     "    cmpwi r3, 0x0\n"
-    "    bne fn_800038F8\n"
+    "    bne SNCommsError\n"
     "    mtlr r30\n"
     "    li r3, 0x0\n"
     "    blr\n"
@@ -989,17 +1016,18 @@ asm(
 );
 
 // 0x80003D7C: command 5: restore the whole context and continue the program
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_80003D7C\n"
-    "fn_80003D7C:\n"
+    ".globl cmdGo\n"
+    "cmdGo:\n"
     "    lis r5, 0xcc00\n"
     "    li r4, 0x1000\n"
     "    stw r4, 0x3000(r5)\n"
     "    li r5, 0x0\n"
     "    stw r5, STOP_STATE(r31)\n"
     "    mr r3, r31\n"
-    "    bl fn_80003E80\n"
-    "    bl fn_80003EC4\n"
+    "    bl SNRestoreSpecialRegs\n"
+    "    bl SNRestoreFloatRegs\n"
     "    lwz r5, 0x360(r3)\n"
     "    mtcrf 255, r5\n"
     "    lwz r5, 0x358(r3)\n"
@@ -1052,25 +1080,26 @@ asm(
     ".type lbl_80003E4C,@object\n"
     ".size lbl_80003E4C,52\n"
     "lbl_80003E4C:\n"
-    "    .long fn_80003910\n"
-    "    .long fn_80003958\n"
-    "    .long fn_8000399C\n"
-    "    .long fn_800039F0\n"
-    "    .long fn_80003A88\n"
-    "    .long fn_80003D7C\n"
-    "    .long fn_80003914\n"
-    "    .long fn_80003910\n"
-    "    .long fn_80003B58\n"
-    "    .long fn_80003910\n"
-    "    .long fn_80003910\n"
-    "    .long fn_80003B98\n"
-    "    .long fn_80003C40\n"
+    "    .long cmdNop\n"
+    "    .long cmdRecvRegs\n"
+    "    .long cmdSendRegs\n"
+    "    .long cmdRecvMem\n"
+    "    .long cmdSendMem\n"
+    "    .long cmdGo\n"
+    "    .long cmdStop\n"
+    "    .long cmdNop\n"
+    "    .long cmdSendStatus\n"
+    "    .long cmdNop\n"
+    "    .long cmdNop\n"
+    "    .long cmdModuleList\n"
+    "    .long cmdThreadList\n"
 );
 
 // 0x80003E80: restore the special registers
+// Name INFERRED (not recovered): describes what the code does.
 asm(
-    ".globl fn_80003E80\n"
-    "fn_80003E80:\n"
+    ".globl SNRestoreSpecialRegs\n"
+    "SNRestoreSpecialRegs:\n"
     "    lwz r5, 0x390(r3)\n"
     "    mtspr HID2, r5\n"
     "    lwz r5, 0x388(r3)\n"
@@ -1091,9 +1120,10 @@ asm(
 );
 
 // 0x80003EC4: restore the floating-point and paired-single registers
+// Name INFERRED (not recovered): describes what the code does.
 asm(
-    ".globl fn_80003EC4\n"
-    "fn_80003EC4:\n"
+    ".globl SNRestoreFloatRegs\n"
+    "SNRestoreFloatRegs:\n"
     "    mfmsr r5\n"
     "    ori r5, r5, 0x900\n"
     "    xori r5, r5, 0x900\n"
@@ -1106,14 +1136,14 @@ asm(
     "    cmpw r3, r30\n"
     "    beq .L_80003F1C\n"
     "    mflr r29\n"
-    "    bl fn_8003208C\n"
+    "    bl OSSaveFPUContext\n"
     "    cmpwi r30, 0x0\n"
     "    beq .L_80003F18\n"
     "    mr r3, r30\n"
     "    lhz r30, 0x1a2(r3)\n"
     "    ori r4, r30, 0x1\n"
     "    sth r4, 0x1a2(r3)\n"
-    "    bl fn_80032084\n"
+    "    bl OSLoadFPUContext\n"
     "    sth r30, 0x1a2(r3)\n"
     ".L_80003F18:\n"
     "    mtlr r29\n"
@@ -1213,9 +1243,10 @@ asm(
 );
 
 // 0x80004088: save the floating-point and paired-single registers
+// Name INFERRED (not recovered): describes what the code does.
 asm(
-    ".globl fn_80004088\n"
-    "fn_80004088:\n"
+    ".globl SNSaveFloatRegs\n"
+    "SNSaveFloatRegs:\n"
     "    mfmsr r5\n"
     "    ori r5, r5, 0x900\n"
     "    xori r5, r5, 0x900\n"
@@ -1230,13 +1261,13 @@ asm(
     "    mflr r29\n"
     "    cmpwi r3, 0x0\n"
     "    beq .L_800040C4\n"
-    "    bl fn_8003208C\n"
+    "    bl OSSaveFPUContext\n"
     ".L_800040C4:\n"
     "    mr r3, r30\n"
     "    lhz r30, 0x1a2(r3)\n"
     "    ori r4, r30, 0x1\n"
     "    sth r4, 0x1a2(r3)\n"
-    "    bl fn_80032084\n"
+    "    bl OSLoadFPUContext\n"
     "    sth r30, 0x1a2(r3)\n"
     "    mtlr r29\n"
     ".L_800040E0:\n"
@@ -1335,9 +1366,10 @@ asm(
 );
 
 // 0x8000424C: save the special registers
+// Name INFERRED (not recovered): describes what the code does.
 asm(
-    ".globl fn_8000424C\n"
-    "fn_8000424C:\n"
+    ".globl SNSaveSpecialRegs\n"
+    "SNSaveSpecialRegs:\n"
     "    mfxer r5\n"
     "    stw r5, 0x348(r3)\n"
     "    mfctr r5\n"
@@ -1473,11 +1505,12 @@ asm(
     "    blr\n"
 );
 
-// 0x80004460: exception vector: fn_800046AC copies the first 0x54 bytes to low memory. It turns address
+// 0x80004460: exception vector: SNInstallVectors copies the first 0x54 bytes to low memory. It turns address
 // translation on and continues at +0x54, which saves the context
+// Name INFERRED (not recovered): describes what the code does.
 asm(
-    ".globl fn_80004460\n"
-    "fn_80004460:\n"
+    ".globl SNExceptionVector\n"
+    "SNExceptionVector:\n"
     "    stw r3, 0x7c0(r0)\n"
     "    mfsrr0 r3\n"
     "    stw r3, 0x7c4(r0)\n"
@@ -1486,8 +1519,8 @@ asm(
     "    mfmsr r3\n"
     "    ori r3, r3, 0x30\n"
     "    mtsrr1 r3\n"
-    "    lis r3, (fn_80004460+0x54)@h\n"
-    "    ori r3, r3, (fn_80004460+0x54)@l\n"
+    "    lis r3, (SNExceptionVector+0x54)@h\n"
+    "    ori r3, r3, (SNExceptionVector+0x54)@l\n"
     "    mtsrr0 r3\n"
     "    mflr r3\n"
     "    stw r3, 0x7cc(r0)\n"
@@ -1540,8 +1573,8 @@ asm(
     "    stw r5, 0x360(r3)\n"
     "    mfmsr r5\n"
     "    stw r5, 0x368(r3)\n"
-    "    bl fn_8000424C\n"
-    "    bl fn_80004088\n"
+    "    bl SNSaveSpecialRegs\n"
+    "    bl SNSaveFloatRegs\n"
     "    mfmsr r9\n"
     "    xori r0, r9, 0x10\n"
     "    mtmsr r0\n"
@@ -1557,9 +1590,10 @@ asm(
 );
 
 // 0x8000458C: an exception stopped the program: r4-r8 are its r3, lr, srr0, srr1 and vector number
+// Name INFERRED (not recovered): describes what the code does.
 asm(
-    ".globl fn_8000458C\n"
-    "fn_8000458C:\n"
+    ".globl SNHandleException\n"
+    "SNHandleException:\n"
     "    stw r4, 0x18(r3)\n"
     "    stw r5, 0x358(r3)\n"
     "    stw r6, 0x370(r3)\n"
@@ -1601,7 +1635,7 @@ asm(
     "    stw r4, 0x370(r3)\n"
     "    lis r3, (lbl_8028B391+0x20)@h\n"
     "    ori r3, r3, (lbl_8028B391+0x20)@l\n"
-    "    bl fn_800325F4\n"
+    "    bl OSReport\n"
     "    mr r3, r31\n"
     "    b .L_8000466C\n"
     ".L_80004638:\n"
@@ -1610,7 +1644,7 @@ asm(
     "    cmpwi r5, 0x16\n"
     "    bgt .L_8000466C\n"
     "    andi. r3, r5, 0xf\n"
-    "    b fn_80003380\n"
+    "    b snFileserver\n"
     ".L_80004650:\n"
     "    cmpwi r8, 0x3\n"
     "    bne .L_8000466C\n"
@@ -1629,20 +1663,21 @@ asm(
     "    stw r4, 0x0(r5)\n"
     "    lwz r4, STOP_STATE(r3)\n"
     "    cmpwi r4, 0x0\n"
-    "    bne fn_80003834\n"
+    "    bne SNCommandLoop\n"
     "    lis r3, lbl_8028B3D8@h\n"
     "    ori r3, r3, lbl_8028B3D8@l\n"
     "    li r4, 0x8\n"
     "    lwz r0, DRIVER_WRITE(r31)\n"
     "    mtlr r0\n"
     "    blrl\n"
-    "    b fn_80003834\n"
+    "    b SNCommandLoop\n"
 );
 
 // 0x800046AC: copy the vector code to each exception in the mask r3 (r4 = the mask for the OS)
+// Name INFERRED (not recovered): describes what the code does.
 asm(
-    ".globl fn_800046AC\n"
-    "fn_800046AC:\n"
+    ".globl SNInstallVectors\n"
+    "SNInstallVectors:\n"
     "    mflr r0\n"
     "    stw r0, 0x4(r1)\n"
     "    stwu r1, -0x8(r1)\n"
@@ -1656,8 +1691,8 @@ asm(
     ".L_800046D4:\n"
     "    and. r4, r3, r6\n"
     "    beq .L_800046FC\n"
-    "    lis r7, (fn_80004460-4)@h\n"
-    "    ori r7, r7, (fn_80004460-4)@l\n"
+    "    lis r7, (SNExceptionVector-4)@h\n"
+    "    ori r7, r7, (SNExceptionVector-4)@l\n"
     "    subi r8, r5, 0x4\n"
     "    addi r9, r7, 0x54\n"
     ".L_800046EC:\n"
@@ -1672,15 +1707,15 @@ asm(
     "    lis r3, 0x8000\n"
     "    ori r3, r3, 0x100\n"
     "    li r4, 0x2000\n"
-    "    bl fn_80031814\n"
+    "    bl DCFlushRange\n"
     "    lis r3, 0x8000\n"
     "    ori r3, r3, 0x100\n"
     "    li r4, 0x2000\n"
-    "    bl fn_800318DC\n"
+    "    bl ICInvalidateRange\n"
     "    lis r3, 0x0\n"
     "    ori r3, r3, 0x0\n"
     "    li r4, 0x2000\n"
-    "    bl fn_800318DC\n"
+    "    bl ICInvalidateRange\n"
     "    addi r1, r1, 0x8\n"
     "    lwz r0, 0x4(r1)\n"
     "    mtlr r0\n"
@@ -1688,15 +1723,16 @@ asm(
 );
 
 // 0x80004748: entries for two other exceptions (vectors 4 and 3)
+// Name from the official library, identified by use; not in the PS2 symbols.
 asm(
-    ".globl fn_80004748\n"
-    "fn_80004748:\n"
+    ".globl ISIentry\n"
+    "ISIentry:\n"
     "    mtsprg 1, r3\n"
     "    li r3, 0x4\n"
     "    mtsprg 2, r3\n"
     "    lis r3, lbl_802D44E0@h\n"
     "    ori r3, r3, lbl_802D44E0@l\n"
-    "    b fn_80004774\n"
+    "    b SNSaveContext\n"
     "    mtsprg 1, r3\n"
     "    li r3, 0x3\n"
     "    mtsprg 2, r3\n"
@@ -1705,9 +1741,10 @@ asm(
 );
 
 // 0x80004774: save the context at r3 for the entries above
+// Name INFERRED (not recovered): describes what the code does.
 asm(
-    ".globl fn_80004774\n"
-    "fn_80004774:\n"
+    ".globl SNSaveContext\n"
+    "SNSaveContext:\n"
     "    stw r0, 0x0(r3)\n"
     "    stw r1, 0x8(r3)\n"
     "    stw r2, 0x10(r3)\n"
@@ -1747,12 +1784,12 @@ asm(
     "    stw r5, 0x360(r3)\n"
     "    mfmsr r5\n"
     "    stw r5, 0x368(r3)\n"
-    "    bl fn_8000424C\n"
-    "    bl fn_80004088\n"
+    "    bl SNSaveSpecialRegs\n"
+    "    bl SNSaveFloatRegs\n"
     "    mfsprg r4, 1\n"
     "    mr r5, r30\n"
     "    mfsrr0 r6\n"
     "    mfsrr1 r7\n"
     "    mfsprg r8, 2\n"
-    "    b fn_8000458C\n"
+    "    b SNHandleException\n"
 );

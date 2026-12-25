@@ -11,7 +11,8 @@ static u32 profileIndex;
 static u32 profiling;
 
 // 0x8001A218: place for the times of this frame
-MixerProfile* fn_8001A218() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+MixerProfile* __AXGetCurrentProfile() {
     MixerProfile* profile;
     if (profiling) {
         profile = &profiles[profileIndex];

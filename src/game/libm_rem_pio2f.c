@@ -1,4 +1,4 @@
-/* fn_8003D4A8: __ieee754_rem_pio2f. Built from newlib 1.8.2, libm/math/ef_rem_pio2.c. */
+/* __ieee754_rem_pio2f: __ieee754_rem_pio2f. Built from newlib 1.8.2, libm/math/ef_rem_pio2.c. */
 
 /* ef_rem_pio2.c -- float version of e_rem_pio2.c
  * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
@@ -85,6 +85,7 @@ pio2_2t =  6.0770999344e-11, /* 0x2e85a308 */
 pio2_3  =  6.0770943833e-11, /* 0x2e85a300 */
 pio2_3t =  6.1232342629e-17; /* 0x248d3132 */
 
+	// Name from the official library, identified by use; not in the PS2 symbols.
 	__int32_t __ieee754_rem_pio2f(float x, float *y)
 {
 	float z,w,t,r,fn;

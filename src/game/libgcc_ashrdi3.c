@@ -1,7 +1,8 @@
-/* fn_8003E3D4: __ashrdi3. From GCC 2.95.3, libgcc2.c (L_ashrdi3); licence in libgcc.h. */
+/* __ashrdi3: __ashrdi3. From GCC 2.95.3, libgcc2.c (L_ashrdi3); licence in libgcc.h. */
 
 #include "libgcc.h"
 
+// Name from the official library, identified by use; not in the PS2 symbols.
 DItype
 __ashrdi3 (DItype u, word_type b)
 {

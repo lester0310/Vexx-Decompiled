@@ -1,4 +1,4 @@
-/* fn_8003E2D0: __do_global_ctors, __main: __main. From GCC 2.95.3, libgcc2.c (L__main); licence in libgcc.h. */
+/* __do_global_ctors: __do_global_ctors, __main: __main. From GCC 2.95.3, libgcc2.c (L__main); licence in libgcc.h. */
 
 #include "libgcc.h"
 
@@ -8,6 +8,7 @@ typedef void (*func_ptr) (void);
 extern func_ptr lbl_80256F40[];
 
 /* Run all the global constructors on entry to the program.  */
+// Name from the official library, identified by use; not in the PS2 symbols.
 void
 __do_global_ctors ()
 {

@@ -12,7 +12,8 @@ struct ResetQueue {
 extern ResetQueue lbl_80320538;
 
 // 0x80033578: inserts by priority
-void fn_80033578(ResetFunction* entry) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSRegisterResetFunction(ResetFunction* entry) {
     ResetFunction* next = lbl_80320538.head;
     while (next && next->priority <= entry->priority)
         next = next->next;
@@ -85,10 +86,11 @@ at_80033668:
 }
 
 // 0x8003366C
-void fn_8003366C(u32 code) {
-    fn_80032A14();
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __OSDoHotReset(u32 code) {
+    OSDisableInterrupts();
     videoInterface[1] = 0;
-    fn_80031914();
+    ICFlashInvalidate();
     Reset(code << 3);
 }
 
@@ -102,7 +104,7 @@ static inline int callReset(int final) {
         failed |= !entry->function(final);
         entry = entry->next;
     }
-    failed |= !fn_800343BC();
+    failed |= !__OSSyncSram();
     if (failed)
         return 0;
     return 1;
@@ -117,7 +119,7 @@ static inline void cancelThreads() {
         switch (thread->state) {
         case 1:
         case 4:
-            fn_80034D68(thread);
+            OSCancelThread(thread);
             break;
         default:
             break;
@@ -125,44 +127,46 @@ static inline void cancelThreads() {
     }
 }
 
-void fn_800336B4(int mode, u32 code, int menu) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSResetSystem(int mode, u32 code, int menu) {
     int recalibration;
     Settings* settings;
-    fn_80034854();
-    fn_800316F8();
+    OSDisableScheduler();
+    __OSStopAudioSystem();
     if (mode == 2)
-        recalibration = fn_80037418(1);
+        recalibration = __PADDisableRecalibration(1);
     while (!callReset(0))
         ;
     if (mode == 1 && menu) {
-        settings = fn_80033FB4();
+        settings = __OSLockSram();
         settings->flags |= 0x40;
-        fn_80034374(1);
-        while (!fn_800343BC())
+        __OSUnlockSram(1);
+        while (!__OSSyncSram())
             ;
     }
-    fn_80032A14();
+    OSDisableInterrupts();
     callReset(1);
-    fn_80031A3C();
+    LCDisable();
     if (mode == 1) {
-        fn_8003366C(code);
+        __OSDoHotReset(code);
     } else if (mode == 0) {
         cancelThreads();
-        fn_80034894();
-        fn_800356E0(code, menu);
+        OSEnableScheduler();
+        __OSReboot(code, menu);
     }
     cancelThreads();
-    fn_8003C3E8((void*)0x80000040, 0, 140);
-    fn_8003C3E8((void*)0x800000D4, 0, 20);
-    fn_8003C3E8((void*)0x800000F4, 0, 4);
-    fn_8003C3E8((void*)0x80003000, 0, 192);
-    fn_8003C3E8((void*)0x800030C8, 0, 12);
-    fn_8003C3E8((void*)0x800030E2, 0, 1);
-    fn_80037418(recalibration);
+    memset((void*)0x80000040, 0, 140);
+    memset((void*)0x800000D4, 0, 20);
+    memset((void*)0x800000F4, 0, 4);
+    memset((void*)0x80003000, 0, 192);
+    memset((void*)0x800030C8, 0, 12);
+    memset((void*)0x800030E2, 0, 1);
+    __PADDisableRecalibration(recalibration);
 }
 
 // 0x8003392C: the code the last reset stored
-u32 fn_8003392C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 OSGetResetCode() {
     if (rebootFlag)
         return 0x80000000;
     return (processorInterface[9] & ~7) >> 3;

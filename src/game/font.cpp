@@ -55,7 +55,7 @@ public:
     void SetZLimits(float nearest, float farthest) __asm__("SetZLimits__4viewff");
     void SetViewport(int left, int top, int right, int bottom) __asm__("SetViewport__4viewiiii");
     void GetViewport(int& left, int& top, int& right, int& bottom) const __asm__("GetViewport__C4viewRiN31");
-    void Apply() __asm__("fn_80005388");
+    void Apply() __asm__("ENG_SetActiveView__FRC4view");
 };
 
 class Iff {

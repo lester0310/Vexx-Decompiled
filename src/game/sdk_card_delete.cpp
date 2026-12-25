@@ -6,7 +6,8 @@
 
 extern "C" {
 // 0x8001ECF4: the directory is written; free the blocks
-static void fn_8001ECF4(s32 channel, s32 result) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void DeleteCallback(s32 channel, s32 result) {
     CardControl* card;
     CardCallback callback;
     card = &lbl_80300F00[channel];
@@ -14,39 +15,40 @@ static void fn_8001ECF4(s32 channel, s32 result) {
     card->apiCallback = 0;
     if (result < 0)
         goto error;
-    result = fn_8001B890(channel, card->startBlock, callback);
+    result = __CARDFreeBlock(channel, card->startBlock, callback);
     if (result < 0)
         goto error;
     return;
 error:
-    fn_8001B308(card, result);
+    __CARDPutControlBlock(card, result);
     if (callback)
         callback(channel, result);
 }
 
 // 0x8001ED98
-s32 fn_8001ED98(s32 channel, const char* name, CardCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 CARDDeleteAsync(s32 channel, const char* name, CardCallback callback) {
     CardControl* card;
     s32 number;
     s32 result;
     CardEntry* dir;
     CardEntry* entry;
-    result = fn_8001B250(channel, &card);
+    result = __CARDGetControlBlock(channel, &card);
     if (result < 0)
         return result;
-    result = fn_8001DED4(card, name, &number);
+    result = __CARDGetFileNo(card, name, &number);
     if (result < 0)
-        return fn_8001B308(card, result);
-    if (fn_8001E1F0(card, number))
-        return fn_8001B308(card, CARD_BUSY);
-    dir = fn_8001B9D8(card);
+        return __CARDPutControlBlock(card, result);
+    if (__CARDIsOpened(card, number))
+        return __CARDPutControlBlock(card, CARD_BUSY);
+    dir = __CARDGetDirBlock(card);
     entry = &dir[number];
     card->startBlock = entry->startBlock;
-    fn_8003C3E8(entry, 0xFF, sizeof(CardEntry));
-    card->apiCallback = callback ? callback : fn_8001A308;
-    result = fn_8001BB78(channel, fn_8001ECF4);
+    memset(entry, 0xFF, sizeof(CardEntry));
+    card->apiCallback = callback ? callback : __CARDDefaultApiCallback;
+    result = __CARDUpdateDir(channel, DeleteCallback);
     if (result < 0)
-        fn_8001B308(card, result);
+        __CARDPutControlBlock(card, result);
     return result;
 }
 }

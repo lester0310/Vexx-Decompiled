@@ -1,4 +1,4 @@
-/* fn_8003D284: __kernel_tanf. Built from newlib 1.8.2, libm/math/kf_tan.c. */
+/* __kernel_tanf: __kernel_tanf. Built from newlib 1.8.2, libm/math/kf_tan.c. */
 
 /* kf_tan.c -- float version of k_tan.c
  * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
@@ -36,6 +36,7 @@ T[13] =  {
   2.5907305826e-05, /* 0x37d95384 */
 };
 
+	// Name from the official library, identified by use; not in the PS2 symbols.
 	float __kernel_tanf(float x, float y, int iy)
 {
 	float z,r,v,w,s;

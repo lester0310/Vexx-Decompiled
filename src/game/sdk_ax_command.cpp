@@ -28,10 +28,12 @@ u32 lbl_803202E8;
     nextCommand++
 
 // 0x80017EF0
-u32 fn_80017EF0() { return cycles; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 __AXGetCommandListCycles() { return cycles; }
 
 // 0x80017EF8: the finished list; the other one is next
-u32 fn_80017EF8() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 __AXGetCommandListAddress() {
     u32 address;
     address = (u32)commands[commandFrame];
     commandFrame++;
@@ -41,12 +43,13 @@ u32 fn_80017EF8() {
 }
 
 // 0x80017F34: write the commands of one frame
-void fn_80017F34(void* surround, void* stereo) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXNextFrame(void* surround, void* stereo) {
     u32 address;
     u16* start;
     start = nextCommand;
     cycles = 425;
-    address = fn_80018CE0();
+    address = __AXGetStudio();
     PUT(0);
     PUT_ADDRESS(address);
     cycles += 11844;
@@ -64,48 +67,48 @@ void fn_80017F34(void* surround, void* stereo) {
     case 2:
         break;
     }
-    address = fn_80019B14();
+    address = __AXGetPBs();
     PUT(2);
     PUT_ADDRESS(address);
     PUT(3);
     if (lbl_803202E8 == 2) {
-        fn_80017B50(&address);
+        __AXGetAuxAInput(&address);
         if (address) {
             PUT(19);
             PUT_ADDRESS(address);
-            fn_80017B84(&address);
+            __AXGetAuxAInputDpl2(&address);
             PUT_ADDRESS(address);
-            fn_80017BA4(&address);
+            __AXGetAuxAOutput(&address);
             PUT_ADDRESS(address);
-            fn_80017BC0(&address);
+            __AXGetAuxAOutputDpl2R(&address);
             PUT_ADDRESS(address);
-            fn_80017BE0(&address);
+            __AXGetAuxAOutputDpl2Ls(&address);
             PUT_ADDRESS(address);
-            fn_80017C00(&address);
+            __AXGetAuxAOutputDpl2Rs(&address);
             PUT_ADDRESS(address);
             cycles += 3565;
         }
         PUT(16);
-        fn_80017C70(&address);
+        __AXGetAuxBForDPL2(&address);
         PUT_ADDRESS(address);
-        fn_80017C8C(&address);
+        __AXGetAuxBOutputDPL2(&address);
         PUT_ADDRESS(address);
         cycles += 3565;
     } else {
-        fn_80017B50(&address);
+        __AXGetAuxAInput(&address);
         if (address) {
             PUT(4);
             PUT_ADDRESS(address);
-            fn_80017BA4(&address);
+            __AXGetAuxAOutput(&address);
             PUT_ADDRESS(address);
             cycles += 3565;
         }
-        fn_80017C20(&address);
+        __AXGetAuxBInput(&address);
         if (address) {
             PUT(5);
             cycles += 3565;
             PUT_ADDRESS(address);
-            fn_80017C54(&address);
+            __AXGetAuxBOutput(&address);
             PUT_ADDRESS(address);
         }
     }
@@ -122,11 +125,12 @@ void fn_80017F34(void* surround, void* stereo) {
     cycles += 10000;
     PUT(15);
     cycles += 2;
-    fn_80031814(start, sizeof(commands[0]));
+    DCFlushRange(start, sizeof(commands[0]));
 }
 
 // 0x800185E4
-void fn_800185E4() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXClInit() {
     lbl_803202E8 = 0;
     commandFrame = 0;
     nextCommand = commands[0];
@@ -134,10 +138,12 @@ void fn_800185E4() {
 }
 
 // 0x80018608
-void fn_80018608() {}
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXClQuit() {}
 
 // 0x8001860C
-void fn_8001860C(u32 mode) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AXSetMode(u32 mode) {
     if (lbl_803202E8 == mode)
         return;
     lbl_803202E8 = mode;

@@ -48,7 +48,7 @@ extern const float lbl_80258A98,lbl_80258A9C,lbl_80258AA0;
 extern const int lbl_80258A38[24];
 extern vector3 lbl_802E79C0[24];
 extern int lbl_802E7AE0;
-void* fn_8003C3E8(void*,int,int,...);
+void* memset(void*,int,int,...);
 xbool PolyInView__4viewFP7vector3iR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3Rf(vector3*,int&,const vector3*,int,float,float,float,float);
 }
 inline void* operator new[](__SIZE_TYPE__,vector3* where) { return where; }
@@ -185,13 +185,13 @@ xbool view::OrientedBBoxInView(vector3& Corner, vector3* pAxis)
     // Use the 8 verts and do TRIVIAL REJECTION & ACCEPTANCE
     {
         s32 VertInCount[8];
-        fn_8003C3E8(VertInCount,0,32);
+        memset(VertInCount,0,32);
         // Preserve the retail 456-byte clipping frame.
         struct {
             s32 planeOutCount[6];
             
         } counts;
-        fn_8003C3E8(counts.planeOutCount,0,24);
+        memset(counts.planeOutCount,0,24);
 
         for (i = 0; i < 6; i++)
         {

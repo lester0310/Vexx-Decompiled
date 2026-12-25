@@ -39,10 +39,10 @@ unsigned int fn_8014EF40();                                   // ARGetSize
 void fn_8014FAA4();                                           // ARQInit
 void fn_8014FB0C(ARQRequest*, unsigned int owner, unsigned int type, unsigned int priority, void* source, void* destination,
                  unsigned int length, void (*callback)(void*));  // ARQPostRequest
-int fn_80032A14();                                            // OSDisableInterrupts
-int fn_80032A3C(int);                                         // OSRestoreInterrupts
-void fn_80031848(void*, unsigned int);                        // DCFlushRange
-void fn_800317E4(void*, unsigned int);                        // DCInvalidateRange
+int OSDisableInterrupts();                                            // OSDisableInterrupts
+int OSRestoreInterrupts(int);                                         // OSRestoreInterrupts
+void DCStoreRange(void*, unsigned int);                        // DCFlushRange
+void DCInvalidateRange(void*, unsigned int);                        // DCInvalidateRange
 
 void fn_80143C4C(void*);
 void fn_80143C60(void*);
@@ -149,9 +149,9 @@ void GCNFreeSPUMemory__FP6VAGMEM(unsigned int address) {
 
 // Counts one more transfer to ARAM. The end-of-transfer callback changes the count too, so interrupts are off.
 static inline void BeginTransfer() {
-    int enabled = fn_80032A14() != 0;
+    int enabled = OSDisableInterrupts() != 0;
     lbl_802A677C++;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
 static inline void WaitForTransfers() {
@@ -164,7 +164,7 @@ static inline void WaitForTransfers() {
 void fn_801439DC(void* source, void* destination, unsigned int length, int async) {
     while (lbl_802A677C) continue;  // until the interrupt
     BeginTransfer();
-    fn_80031848(source, length);
+    DCStoreRange(source, length);
     fn_8014FB0C(&lbl_8030B3AC, 0, 0, 1, source, destination, length, fn_80143C4C);
     while (lbl_802A677C && !async) continue;  // until the interrupt
 }
@@ -172,7 +172,7 @@ void fn_801439DC(void* source, void* destination, unsigned int length, int async
 // 0x80143AA4 (144 bytes): copies ARAM to main memory and waits for the end
 void fn_80143AA4(void* destination, void* source, unsigned int length) {
     lbl_802A6780++;
-    fn_800317E4(destination, length);
+    DCInvalidateRange(destination, length);
     fn_8014FB0C(&lbl_8030B3AC, 0, 1, 1, source, destination, length, fn_80143C60);
     while (lbl_802A6780) continue;  // until the interrupt
 }
@@ -183,7 +183,7 @@ void* fn_80143B34(void* destination, int value, unsigned int length) {
     x_memset__FPvii(buffer, value, length);
     WaitForTransfers();
     BeginTransfer();
-    fn_80031848(buffer, length);
+    DCStoreRange(buffer, length);
     fn_8014FB0C(&lbl_8030B3AC, 0, 0, 1, buffer, destination, length, fn_80143C4C);
     WaitForTransfers();
     __dt__8CPosTypeFv(buffer);

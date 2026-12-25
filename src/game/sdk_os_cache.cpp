@@ -10,7 +10,8 @@ extern "C" {
 #pragma peephole off
 
 // ASM EXCEPTION (docs/asm-exceptions.md): turns the data cache on
-asm void fn_800317D0() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void DCEnable() {
     nofralloc
     sync
     mfspr r3, HID0
@@ -20,7 +21,8 @@ asm void fn_800317D0() {
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): invalidates data cache blocks
-asm void fn_800317E4(void* address, u32 size) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void DCInvalidateRange(void* address, u32 size) {
     nofralloc
     cmplwi r4, 0x0
     blelr
@@ -39,7 +41,8 @@ at_80031804:
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): flushes data cache blocks
-asm void fn_80031814(void* address, u32 size) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void DCFlushRange(void* address, u32 size) {
     nofralloc
     cmplwi r4, 0x0
     blelr
@@ -59,7 +62,8 @@ at_80031834:
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): stores data cache blocks
-asm void fn_80031848(void* address, u32 size) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void DCStoreRange(void* address, u32 size) {
     nofralloc
     cmplwi r4, 0x0
     blelr
@@ -79,7 +83,8 @@ at_80031868:
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): flushes data cache blocks without waiting
-asm void fn_8003187C(void* address, u32 size) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void DCFlushRangeNoSync(void* address, u32 size) {
     nofralloc
     cmplwi r4, 0x0
     blelr
@@ -98,7 +103,8 @@ at_8003189C:
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): clears data cache blocks
-asm void fn_800318AC(void* address, u32 size) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void DCZeroRange(void* address, u32 size) {
     nofralloc
     cmplwi r4, 0x0
     blelr
@@ -117,7 +123,8 @@ at_800318CC:
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): invalidates instruction cache blocks
-asm void fn_800318DC(void* address, u32 size) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void ICInvalidateRange(void* address, u32 size) {
     nofralloc
     cmplwi r4, 0x0
     blelr
@@ -138,7 +145,8 @@ at_800318FC:
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): freezes the instruction cache (HID0)
-asm void fn_80031914() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void ICFlashInvalidate() {
     nofralloc
     mfspr r3, HID0
     ori r3, r3, 0x800
@@ -147,7 +155,8 @@ asm void fn_80031914() {
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): turns the instruction cache on
-asm void fn_80031924() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void ICEnable() {
     nofralloc
     isync
     mfspr r3, HID0
@@ -157,7 +166,8 @@ asm void fn_80031924() {
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): sets the locked cache up
-asm void fn_80031938() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void __LCEnable() {
     nofralloc
     mfmsr r5
     ori r5, r5, 0x1000
@@ -215,14 +225,16 @@ at_800319C4:
 }
 
 // 0x80031A04: enables the locked cache
-void fn_80031A04() {
-    int enabled = fn_80032A14();
-    fn_80031938();
-    fn_80032A3C(enabled);
+// Name from the official library, identified by use; not in the PS2 symbols.
+void LCEnable() {
+    int enabled = OSDisableInterrupts();
+    __LCEnable();
+    OSRestoreInterrupts(enabled);
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): turns the locked cache off
-asm void fn_80031A3C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void LCDisable() {
     nofralloc
     lis r3, 0xe000
     li r4, 0x200
@@ -238,7 +250,8 @@ at_80031A48:
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): starts a locked cache transfer
-asm void fn_80031A64(void* to, void* from, u32 blocks) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void LCStoreBlocks(void* to, void* from, u32 blocks) {
     nofralloc
     extrwi r6, r5, 5, 25
     clrlwi r3, r3, 4
@@ -252,17 +265,18 @@ asm void fn_80031A64(void* to, void* from, u32 blocks) {
 }
 
 // 0x80031A88: queues transfers of up to 128 cache blocks each and returns their number
-u32 fn_80031A88(u8* to, u8* from, u32 size) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 LCStoreData(u8* to, u8* from, u32 size) {
     u32 blocks;
     u32 transactions;
     blocks = (size + 31) / 32;
     transactions = (blocks + 127) / 128;
     while (blocks) {
         if (blocks < 128) {
-            fn_80031A64(to, from, blocks);
+            LCStoreBlocks(to, from, blocks);
             blocks = 0;
         } else {
-            fn_80031A64(to, from, 0);
+            LCStoreBlocks(to, from, 0);
             blocks -= 128;
             to += 4096;
             from += 4096;
@@ -272,7 +286,8 @@ u32 fn_80031A88(u8* to, u8* from, u32 size) {
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): reads HID2 until the transfer queue is short enough
-asm void fn_80031B34(u32 length) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void LCQueueWait(u32 length) {
     nofralloc
     addi r3, r3, 0x1
 at_80031B38:
@@ -284,65 +299,68 @@ at_80031B38:
 }
 
 // 0x80031B4C: invalidates the L2 cache
-void fn_80031B4C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void L2GlobalInvalidate() {
     __sync();
-    fn_8001A288(fn_8001A280() & 0x7FFFFFFF);
+    PPCMtl2cr(PPCMfl2cr() & 0x7FFFFFFF);
     __sync();
-    fn_8001A288(fn_8001A280() | 0x200000);
-    while (fn_8001A280() & 1)
+    PPCMtl2cr(PPCMfl2cr() | 0x200000);
+    while (PPCMfl2cr() & 1)
         ;
-    fn_8001A288(fn_8001A280() & ~0x200000);
-    while (fn_8001A280() & 1)
-        fn_800209C8(">>> L2 INVALIDATE : SHOULD NEVER HAPPEN\n");
+    PPCMtl2cr(PPCMfl2cr() & ~0x200000);
+    while (PPCMfl2cr() & 1)
+        DBPrintf(">>> L2 INVALIDATE : SHOULD NEVER HAPPEN\n");
 }
 
 // 0x80031BE4: machine check handler for the locked cache DMA
-void fn_80031BE4(u16, Context* context, ...) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void DMAErrorHandler(u16, Context* context, ...) {
     u32 hid2 = PPCMfhid2();
-    fn_800325F4("Machine check received\n");
-    fn_800325F4("HID2 = 0x%x   SRR1 = 0x%x\n", hid2, context->srr1);
+    OSReport("Machine check received\n");
+    OSReport("HID2 = 0x%x   SRR1 = 0x%x\n", hid2, context->srr1);
     if (!(hid2 & 0x00F00000) || !(context->srr1 & 0x00200000)) {
-        fn_800325F4("Machine check was not DMA/locked cache related\n");
-        fn_80032280(context);
-        fn_8001A2A0();
+        OSReport("Machine check was not DMA/locked cache related\n");
+        OSDumpContext(context);
+        PPCHalt();
     }
-    fn_800325F4("DMAErrorHandler(): An error occurred while processing DMA.\n");
-    fn_800325F4("The following errors have been detected and cleared :\n");
+    OSReport("DMAErrorHandler(): An error occurred while processing DMA.\n");
+    OSReport("The following errors have been detected and cleared :\n");
     if (hid2 & 0x00800000)
-        fn_800325F4("\t- Requested a locked cache tag that was already in the cache\n");
+        OSReport("\t- Requested a locked cache tag that was already in the cache\n");
     if (hid2 & 0x00400000)
-        fn_800325F4("\t- DMA attempted to access normal cache\n");
+        OSReport("\t- DMA attempted to access normal cache\n");
     if (hid2 & 0x00200000)
-        fn_800325F4("\t- DMA missed in data cache\n");
+        OSReport("\t- DMA missed in data cache\n");
     if (hid2 & 0x00100000)
-        fn_800325F4("\t- DMA queue overflowed\n");
+        OSReport("\t- DMA queue overflowed\n");
     PPCMthid2(hid2);
 }
 
 // 0x80031D44: turns the caches on
-void fn_80031D44() {
-    if (!(fn_8001A270() & 0x8000)) {
-        fn_80031924();
-        fn_800209C8("L1 i-caches initialized\n");
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __OSCacheInit() {
+    if (!(PPCMfhid0() & 0x8000)) {
+        ICEnable();
+        DBPrintf("L1 i-caches initialized\n");
     }
-    if (!(fn_8001A270() & 0x4000)) {
-        fn_800317D0();
-        fn_800209C8("L1 d-caches initialized\n");
+    if (!(PPCMfhid0() & 0x4000)) {
+        DCEnable();
+        DBPrintf("L1 d-caches initialized\n");
     }
-    if (!(fn_8001A280() & 0x80000000)) {
-        u32 state = fn_8001A260();
+    if (!(PPCMfl2cr() & 0x80000000)) {
+        u32 state = PPCMfmsr();
         __sync();
-        fn_8001A268(0x30);
+        PPCMtmsr(0x30);
         __sync();
         __sync();
-        fn_8001A288(fn_8001A280() & 0x7FFFFFFF);
+        PPCMtl2cr(PPCMfl2cr() & 0x7FFFFFFF);
         __sync();
-        fn_80031B4C();
-        fn_8001A268(state);
-        fn_8001A288((fn_8001A280() | 0x80000000) & ~0x200000);
-        fn_800209C8("L2 cache initialized\n");
+        L2GlobalInvalidate();
+        PPCMtmsr(state);
+        PPCMtl2cr((PPCMfl2cr() | 0x80000000) & ~0x200000);
+        DBPrintf("L2 cache initialized\n");
     }
-    fn_800327A0(1, fn_80031BE4);
-    fn_800209C8("Locked cache machine check handler installed\n");
+    OSSetErrorHandler(1, DMAErrorHandler);
+    DBPrintf("Locked cache machine check handler installed\n");
 }
 }

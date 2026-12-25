@@ -11,8 +11,9 @@ extern "C" { extern const char lbl_802A46E4[]; }
 extern "C" { int x_vsprintf__FPcPCcPc(char*, void*, const char*, void*); }
 extern "C" { extern char lbl_80258EA0[]; }
 extern "C" {
-// 0x8003A638 (28 bytes): fn_8003A638
-int fn_8003A638(int c) { const unsigned char* p=platform_ctype_offset+c; return (*p & 1) ? c+32 : c; }
+// 0x8003A638 (28 bytes): tolower
+// Name from the official library, identified by use; not in the PS2 symbols.
+int tolower(int c) { const unsigned char* p=platform_ctype_offset+c; return (*p & 1) ? c+32 : c; }
 }
 
 extern "C" {
@@ -21,29 +22,33 @@ int x_sprintf__FPcPCce(char* dest, const char* format, ...) { PlatformVaList arg
 }
 
 extern "C" {
-// 0x8003A72C (92 bytes): fn_8003A72C
-int fn_8003A72C(char* str, int n) { if (n > 0) { --n; if (str[n] > '4') { do { str[n] = '0'; --n; } while (n > 0 && str[n] == '9'); if (str[n] == '9') return 0; str[n]++; } } return 1; }
+// 0x8003A72C (92 bytes): strround
+// Name from the official library, identified by use; not in the PS2 symbols.
+int strround(char* str, int n) { if (n > 0) { --n; if (str[n] > '4') { do { str[n] = '0'; --n; } while (n > 0 && str[n] == '9'); if (str[n] == '9') return 0; str[n]++; } } return 1; }
 }
 
 extern "C" {
-// 0x8003A788 (76 bytes): fn_8003A788
-void fn_8003A788(char* str) {
+// 0x8003A788 (76 bytes): strrev
+// Name from the official library, identified by use; not in the PS2 symbols.
+void strrev(char* str) {
     int i = 0; while (str[i]) ++i; int j = 0; --i; while (j < i) { char c = str[j]; str[j] = str[i]; str[i] = c; ++j; --i; }
 }
 }
 
 extern "C" {
-// 0x8003A7D4 (124 bytes): fn_8003A7D4
-void fn_8003A7D4(unsigned int number, char* out, int base) { unsigned int negative = number >> 31; if (negative && base == 10) number = -number; int i = 0; do { out[i++] = lbl_802A46E4[number % (unsigned int)base]; number /= (unsigned int)base; } while (number); if (negative) out[i++] = '-'; out[i] = 0; fn_8003A788(out); }
+// 0x8003A7D4 (124 bytes): itoa
+// Name from the official library, identified by use; not in the PS2 symbols.
+void itoa(unsigned int number, char* out, int base) { unsigned int negative = number >> 31; if (negative && base == 10) number = -number; int i = 0; do { out[i++] = lbl_802A46E4[number % (unsigned int)base]; number /= (unsigned int)base; } while (number); if (negative) out[i++] = '-'; out[i] = 0; strrev(out); }
 }
 
 extern "C" {
-// 0x8003A850 (1152 bytes): fn_8003A850
+// 0x8003A850 (1152 bytes): fftoa
 extern char* lbl_80320618 __attribute__((section(".sbss")));
-double fn_8003CB98(double);
-double fn_8003C6E0(double, double);
+double floor(double);
+double fmod(double, double);
 
-char* fn_8003A850(char* out, double value, int precision, int format, int trim) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+char* fftoa(char* out, double value, int precision, int format, int trim) {
     int remaining = precision;
     int count = 0;
     int digit;
@@ -57,10 +62,10 @@ char* fn_8003A850(char* out, double value, int precision, int format, int trim) 
 
     // Extract the whole part from least to most significant digit.
     if (value >= 1.0) {
-        double whole = fn_8003CB98(value);
+        double whole = floor(value);
         value -= whole;
         do {
-            digit = int(fn_8003C6E0(whole, 10.0));
+            digit = int(fmod(whole, 10.0));
             lbl_80320618[count++] = '0' + digit;
             whole -= digit;
             whole /= 10.0;
@@ -114,7 +119,7 @@ char* fn_8003A850(char* out, double value, int precision, int format, int trim) 
     lbl_80320618[count++] = '0' + digit;
     while (count <= last)
         lbl_80320618[count++] = '0';
-    if (!fn_8003A72C(lbl_80320618, last + 1)) {
+    if (!strround(lbl_80320618, last + 1)) {
         lbl_80320618[0] = '1';
         ++last;
         ++exponent;
@@ -156,7 +161,7 @@ char* fn_8003A850(char* out, double value, int precision, int format, int trim) 
             exponent = -exponent;
         }
         ++last;
-        fn_8003A7D4(exponent, lbl_80320618 + last, 10);
+        itoa(exponent, lbl_80320618 + last, 10);
     } else {
         lbl_80320618[last + 1] = 0;
     }
@@ -173,12 +178,13 @@ int x_vsprintf_pointer(char* p, const char* format, void* args) { return x_vspri
 extern "C" {
 extern unsigned lbl_8031FFD8 __attribute__((section(".sdata")));
 extern char lbl_80303858[128];
-void* fn_8003C108(const void*, int, unsigned);
-void* fn_8003C258(void*, const void*, unsigned);
-unsigned fn_8003C47C(const char*);
-char* fn_8003C5C0();
-int fn_8003C5E4(void*, int*, const unsigned char*, unsigned, int*);
-double fn_8003CA6C(double);
+void* memchr(const void*, int, unsigned);
+// memcpy under another name: retail always calls it, but the compiler expands copies of a few bytes when it knows the name.
+void* CopyBytes(void*, const void*, unsigned) __asm__("memcpy");
+unsigned strlen(const char*);
+char* localeconv();
+int _mbtowc_r(void*, int*, const unsigned char*, unsigned, int*);
+double log10(double);
 int fn_800032FC(int, const char*, int);
 }
 
@@ -197,7 +203,7 @@ int fn_800032FC(int, const char*, int);
     if (FPR(ap) < 8) { p = (double*)((ap)->saved + 32 + FPR(ap) * 8); FPR(ap)++; } \
     else { p = (double*)(ap)->overflow; (ap)->overflow += 8; } p; }))
 #define PRINT(ptr, len) { \
-    if (fp->flags & 0x200) { fn_8003C258(fp->cursor, (ptr), (len)); fp->cursor += (len); } \
+    if (fp->flags & 0x200) { CopyBytes(fp->cursor, (ptr), (len)); fp->cursor += (len); } \
     else { if (!fp->flags && !fp->descriptor) fp->descriptor = 1; fn_800032FC(fp->descriptor, (ptr), (len)); } }
 #define PAD(howmany, with) { if ((n = (howmany)) > 0) { while (n > 16) { PRINT(with, 16); n -= 16; } PRINT(with, n); } }
 #define SARG() (flags & 32 ? VA_LL(ap, long long) : flags & 16 ? VA_INT(ap, long) : flags & 64 ? (long)(short)VA_INT(ap, int) : (long)VA_INT(ap, int))
@@ -229,13 +235,13 @@ extern "C" int x_vsprintf__FPcPCcPc(char* data, void* stream, const char* fmt0, 
     static const char blanks[16] = { ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ', ' ' };
     static const char zeroes[16] = { '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0', '0' };
 
-    fn_8003C5C0();
+    localeconv();
     state = 0;
     fmt = fmt0;
     ret = 0;
     for (;;) {
         cp = fmt;
-        while ((n = fn_8003C5E4(lbl_8031FFEC, &wc, (const unsigned char*)fmt, lbl_8031FFD8, &state)) > 0) {
+        while ((n = _mbtowc_r(lbl_8031FFEC, &wc, (const unsigned char*)fmt, lbl_8031FFD8, &state)) > 0) {
             fmt += n;
             if (wc == '%') { fmt--; break; }
         }
@@ -280,13 +286,13 @@ reswitch:
             if (prec == -1) prec = 6;
             double value = VA_DBL(ap);
             if (ch == 'g' || ch == 'G') {
-                double mag = value == 0.0 ? 1.0 : fn_8003CA6C(value < 0.0 ? -value : value);
+                double mag = value == 0.0 ? 1.0 : log10(value < 0.0 ? -value : value);
                 if (mag < -4.0 || mag >= prec) ch = ch == 'g' ? 'e' : 'E'; else ch = 'f';
                 trim = 1;
             }
             if (flags & 1) { if (prec == 0) prec = 1; trim = 0; }
-            cp = fn_8003A850(lbl_80303858, value, prec, (signed char)ch, trim);
-            size = fn_8003C47C(cp);
+            cp = fftoa(lbl_80303858, value, prec, (signed char)ch, trim);
+            size = strlen(cp);
             break;
         }
         case 'n':
@@ -301,9 +307,9 @@ reswitch:
         case 's':
             if ((cp = VA_INT(ap, char*)) == 0) cp = "(null)";
             if (prec >= 0) {
-                char* p = (char*)fn_8003C108(cp, 0, prec);
+                char* p = (char*)memchr(cp, 0, prec);
                 if (p != 0) { size = p - cp; if (size > prec) size = prec; } else size = prec;
-            } else size = fn_8003C47C(cp);
+            } else size = strlen(cp);
             sign = 0;
             break;
         case 'U': flags |= 16;
@@ -328,7 +334,7 @@ number:     if ((dprec = prec) >= 0) flags &= ~128;
                 case HEX:
                     do { *(char*)--cp = xdigs[uquad & 15]; uquad >>= 4; } while (uquad);
                     break;
-                default: cp = "bug in vfprintf: bad base"; size = fn_8003C47C(cp); goto skipsize;
+                default: cp = "bug in vfprintf: bad base"; size = strlen(cp); goto skipsize;
                 }
             }
             size = buf + 348 - cp;
@@ -354,27 +360,31 @@ done:
 }
 
 extern "C" {
-// 0x8003C078 (52 bytes): fn_8003C078
-int fn_8003C078(const char* format, void* args) {
+// 0x8003C078 (52 bytes): vprintf
+// Name from the official library, identified by use; not in the PS2 symbols.
+int vprintf(const char* format, void* args) {
     return x_vsprintf_pointer(lbl_8031FFEC[2], format, args);
 }
 }
 
 extern "C" {
-// 0x8003C0AC (92 bytes): fn_8003C0AC
-int fn_8003C0AC(char* dest, const char* format, void* args) { RecoveryFormatBuffer stream; stream.limit1 = 0x7fffffff; stream.flags = 520; stream.limit2 = 0x7fffffff; stream.cursor = dest; stream.begin = dest; stream.state = lbl_8031FFEC; int result = x_vsprintf_pointer((char*)&stream, format, args); *stream.cursor = 0; return result; }
+// 0x8003C0AC (92 bytes): vsprintf
+// Name from the official library, identified by use; not in the PS2 symbols.
+int vsprintf(char* dest, const char* format, void* args) { RecoveryFormatBuffer stream; stream.limit1 = 0x7fffffff; stream.flags = 520; stream.limit2 = 0x7fffffff; stream.cursor = dest; stream.begin = dest; stream.state = lbl_8031FFEC; int result = x_vsprintf_pointer((char*)&stream, format, args); *stream.cursor = 0; return result; }
 }
 
 extern "C" {
-// 0x8003C108 (192 bytes): fn_8003C108
-void *fn_8003C108(const void *src_void, int c, unsigned int length) {
+// 0x8003C108 (192 bytes): memchr
+// Name from the official library, identified by use; not in the PS2 symbols.
+void *memchr(const void *src_void, int c, unsigned int length) {
     const unsigned char *src = (const unsigned char*)src_void; unsigned long *asrc; unsigned long buffer, mask; unsigned char d; int i,j; d=c; if (length >= sizeof(long) && !((long)src & (sizeof(long)-1))) { asrc=(unsigned long*)src; mask=0; for(i=0;i<sizeof(long);i++) mask=(mask<<8)+d; while(length>=sizeof(long)) { buffer=*asrc; buffer^=mask; if (((buffer-0x01010101) & ~buffer & 0x80808080)) { src=(unsigned char*)asrc; for(j=0;j<sizeof(long);j++) { if(*src==d) return (void*)src; src++; } } length-=sizeof(long); asrc++; } src=(unsigned char*)asrc; } while(length--) { if(*src==d) return (void*)src; src++; } return 0;
 }
 }
 
 extern "C" {
-// 0x8003C1C8 (144 bytes): fn_8003C1C8
-int fn_8003C1C8(const void *m1, const void *m2, unsigned int n) {
+// 0x8003C1C8 (144 bytes): memcmp
+// Name from the official library, identified by use; not in the PS2 symbols.
+int memcmp(const void *m1, const void *m2, unsigned int n) {
     unsigned char *s1 = (unsigned char *)m1; unsigned char *s2 = (unsigned char *)m2; unsigned long *a1; unsigned long *a2;
  if (n >= sizeof(long) && !(((long)s1 & (sizeof(long)-1)) | ((long)s2 & (sizeof(long)-1)))) { a1 = (unsigned long*)s1; a2 = (unsigned long*)s2; while (n >= sizeof(long)) { if (*a1 != *a2) break; a1++; a2++; n -= sizeof(long); } s1 = (unsigned char*)a1; s2 = (unsigned char*)a2; }
  while (n--) { if (*s1 != *s2) return *s1 - *s2; s1++; s2++; } return 0;
@@ -382,19 +392,22 @@ int fn_8003C1C8(const void *m1, const void *m2, unsigned int n) {
 }
 
 extern "C" {
-// 0x8003C258 (164 bytes): fn_8003C258
-void* fn_8003C258(void* dst0, const void* src0, unsigned int len0) { char* dst = (char*)dst0; const char* src = (const char*)src0; long* aligned_dst; const long* aligned_src; if (len0 >= 16 && !(((long)src & 3) | ((long)dst & 3))) { aligned_dst = (long*)dst; aligned_src = (const long*)src; while (len0 >= 16) { *aligned_dst++ = *aligned_src++; *aligned_dst++ = *aligned_src++; *aligned_dst++ = *aligned_src++; *aligned_dst++ = *aligned_src++; len0 -= 16; } while (len0 >= 4) { *aligned_dst++ = *aligned_src++; len0 -= 4; } dst = (char*)aligned_dst; src = (const char*)aligned_src; } while (len0--) *dst++ = *src++; return dst0; }
+// 0x8003C258 (164 bytes): memcpy
+// Name from the official library, identified by use; not in the PS2 symbols.
+void* memcpy(void* dst0, const void* src0, unsigned int len0) { char* dst = (char*)dst0; const char* src = (const char*)src0; long* aligned_dst; const long* aligned_src; if (len0 >= 16 && !(((long)src & 3) | ((long)dst & 3))) { aligned_dst = (long*)dst; aligned_src = (const long*)src; while (len0 >= 16) { *aligned_dst++ = *aligned_src++; *aligned_dst++ = *aligned_src++; *aligned_dst++ = *aligned_src++; *aligned_dst++ = *aligned_src++; len0 -= 16; } while (len0 >= 4) { *aligned_dst++ = *aligned_src++; len0 -= 4; } dst = (char*)aligned_dst; src = (const char*)aligned_src; } while (len0--) *dst++ = *src++; return dst0; }
 }
 
 extern "C" {
-// 0x8003C2FC (236 bytes): fn_8003C2FC
-void* fn_8003C2FC(void* dst_void, const void* src_void, unsigned int length) { char* dst = (char*)dst_void; const char* src = (const char*)src_void; long* aligned_dst; const long* aligned_src; unsigned int len = length; if (src < dst && dst < src + len) { src += len; dst += len; while (len--) *--dst = *--src; } else { if (len >= 16 && !(((long)src & 3) | ((long)dst & 3))) { aligned_dst = (long*)dst; aligned_src = (const long*)src; while (len >= 16) { *aligned_dst++ = *aligned_src++; *aligned_dst++ = *aligned_src++; *aligned_dst++ = *aligned_src++; *aligned_dst++ = *aligned_src++; len -= 16; } while (len >= 4) { *aligned_dst++ = *aligned_src++; len -= 4; } dst = (char*)aligned_dst; src = (const char*)aligned_src; } while (len--) *dst++ = *src++; } return dst_void; }
+// 0x8003C2FC (236 bytes): memmove
+// Name from the official library, identified by use; not in the PS2 symbols.
+void* memmove(void* dst_void, const void* src_void, unsigned int length) { char* dst = (char*)dst_void; const char* src = (const char*)src_void; long* aligned_dst; const long* aligned_src; unsigned int len = length; if (src < dst && dst < src + len) { src += len; dst += len; while (len--) *--dst = *--src; } else { if (len >= 16 && !(((long)src & 3) | ((long)dst & 3))) { aligned_dst = (long*)dst; aligned_src = (const long*)src; while (len >= 16) { *aligned_dst++ = *aligned_src++; *aligned_dst++ = *aligned_src++; *aligned_dst++ = *aligned_src++; *aligned_dst++ = *aligned_src++; len -= 16; } while (len >= 4) { *aligned_dst++ = *aligned_src++; len -= 4; } dst = (char*)aligned_dst; src = (const char*)aligned_src; } while (len--) *dst++ = *src++; } return dst_void; }
 }
 
 extern "C" {
-// 0x8003C3E8 (148 bytes): fn_8003C3E8
+// 0x8003C3E8 (148 bytes): memset
 // Adapted from newlib libc/string/memset.c.
-void* fn_8003C3E8(void *m, int c, unsigned int n)
+// Name from the official library, identified by use; not in the PS2 symbols.
+void* memset(void *m, int c, unsigned int n)
 {
     char *s = (char *)m;
     int i;
@@ -444,37 +457,43 @@ void* fn_8003C3E8(void *m, int c, unsigned int n)
 }
 
 extern "C" {
-// 0x8003C47C (108 bytes): fn_8003C47C
-unsigned int fn_8003C47C(const char* s) { const char* start = s; if (((unsigned int)s & 3) == 0) { unsigned int x = *(const unsigned int*)s; x = (x - 0x01010101) & ~x; while (!(x & 0x80808080)) { s += 4; x = *(const unsigned int*)s; x = (x - 0x01010101) & ~x; } } while (*s) ++s; return s - start; }
+// 0x8003C47C (108 bytes): strlen
+// Name from the official library, identified by use; not in the PS2 symbols.
+unsigned int strlen(const char* s) { const char* start = s; if (((unsigned int)s & 3) == 0) { unsigned int x = *(const unsigned int*)s; x = (x - 0x01010101) & ~x; while (!(x & 0x80808080)) { s += 4; x = *(const unsigned int*)s; x = (x - 0x01010101) & ~x; } } while (*s) ++s; return s - start; }
 }
 
 extern "C" {
-// 0x8003C4E8 (204 bytes): fn_8003C4E8
-char* fn_8003C4E8(char* dst0, const char* src0, unsigned int count) { char* dst = dst0; const char* src = src0; long* aligned_dst; const long* aligned_src; if (!(((long)src & 3) | ((long)dst & 3)) && count >= sizeof(long)) { aligned_dst = (long*)dst; aligned_src = (const long*)src; while (count >= sizeof(long) && !(((*aligned_src - 0x01010101) & ~*aligned_src & 0x80808080))) { count -= sizeof(long); *aligned_dst++ = *aligned_src++; } dst = (char*)aligned_dst; src = (char*)aligned_src; } while (count > 0) { --count; if ((*dst++ = *src++) == '\0') break; } while (count-- > 0) *dst++ = '\0'; return dst0; }
+// 0x8003C4E8 (204 bytes): strncpy
+// Name from the official library, identified by use; not in the PS2 symbols.
+char* strncpy(char* dst0, const char* src0, unsigned int count) { char* dst = dst0; const char* src = src0; long* aligned_dst; const long* aligned_src; if (!(((long)src & 3) | ((long)dst & 3)) && count >= sizeof(long)) { aligned_dst = (long*)dst; aligned_src = (const long*)src; while (count >= sizeof(long) && !(((*aligned_src - 0x01010101) & ~*aligned_src & 0x80808080))) { count -= sizeof(long); *aligned_dst++ = *aligned_src++; } dst = (char*)aligned_dst; src = (char*)aligned_src; } while (count > 0) { --count; if ((*dst++ = *src++) == '\0') break; } while (count-- > 0) *dst++ = '\0'; return dst0; }
 }
 
 extern "C" {
-// 0x8003C5B4 (12 bytes): fn_8003C5B4
-char* fn_8003C5B4(void*) {
+// 0x8003C5B4 (12 bytes): _localeconv_r
+// Name from the official library, identified by use; not in the PS2 symbols.
+char* _localeconv_r(void*) {
     return lbl_80258EA0;
 }
 }
 
 extern "C" {
-// 0x8003C5C0 (36 bytes): fn_8003C5C0
-char* fn_8003C5C0() {
-    return fn_8003C5B4(lbl_8031FFEC);
+// 0x8003C5C0 (36 bytes): localeconv
+// Name from the official library, identified by use; not in the PS2 symbols.
+char* localeconv() {
+    return _localeconv_r(lbl_8031FFEC);
 }
 }
 
 extern "C" {
-// 0x8003C5E4 (84 bytes): fn_8003C5E4
-int fn_8003C5E4(void*, int* out, const unsigned char* str, unsigned int n, int*) { int temp; if (!out) out = &temp; if (str) { if (!n) return -1; *out = *str; int r = 0; if (*str) r = 1; return r; } return 0; }
+// 0x8003C5E4 (84 bytes): _mbtowc_r
+// Name from the official library, identified by use; not in the PS2 symbols.
+int _mbtowc_r(void*, int* out, const unsigned char* str, unsigned int n, int*) { int temp; if (!out) out = &temp; if (str) { if (!n) return -1; *out = *str; int r = 0; if (*str) r = 1; return r; } return 0; }
 }
 
 extern "C" {
-// 0x8003C638 (168 bytes): fn_8003C638
-int fn_8003C638(const char *s1, const char *s2) {
+// 0x8003C638 (168 bytes): strcmp
+// Name from the official library, identified by use; not in the PS2 symbols.
+int strcmp(const char *s1, const char *s2) {
     unsigned long *a1; unsigned long *a2; if (!(((long)s1 & (sizeof(long)-1)) | ((long)s2 & (sizeof(long)-1)))) { a1=(unsigned long*)s1; a2=(unsigned long*)s2; while (*a1 == *a2) { if (((*a1 - 0x01010101) & ~*a1 & 0x80808080)) return 0; a1++; a2++; } s1=(char*)a1; s2=(char*)a2; } while (*s1 != '\0' && *s1 == *s2) { s1++; s2++; } return (*(unsigned char*)s1)-(*(unsigned char*)s2);
 }
 }

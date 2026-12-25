@@ -4,5 +4,6 @@
 
 extern "C" {
 // 0x80020CF4: debug output, empty in the released library
-void fn_80020CF4(const char*, ...) {}
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __DSP_debug_printf(const char*, ...) {}
 }

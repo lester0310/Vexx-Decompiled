@@ -789,7 +789,7 @@ int sym_nw__19CGameClassAllocatorUi(int);
 void sym_erase__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera_FPP7CCamera(Argument0_RemoveCamera__6CLevelPv_In212*, int);
 void reserve__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUi(void*, int);
 void reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(void*, int);
-void fn_80042FBC(Data__g_Game*, int);
+void SetPreviousLevelName__5CGameFPCc(Data__g_Game*, int);
 void fn_80044488(int, int);
 void DetermineHostName__9CHostInfoFv(Argument0_fn_80044C64*);
 void DetermineLanguage__9CHostInfoFv(Argument0_fn_80044B68*);

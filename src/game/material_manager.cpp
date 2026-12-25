@@ -285,16 +285,16 @@ void CBaseTexture::Activate(int stage, float time, const CAnimTimer* animation, 
         float fraction;
         int frame = GetFrameInfo(time, animation, blend, next, fraction);
         if (frame >= 0) {
-            fn_8000D1FC(ReadyBitmap(frame), stage);
+            VRAM_ActivateStage__FRC8x_bitmapi(ReadyBitmap(frame), stage);
             if (blend) {
                 if (next >= 0 && next < bitmapCount)
-                    fn_8000D1FC(ReadyBitmap(next), stage + 1);
+                    VRAM_ActivateStage__FRC8x_bitmapi(ReadyBitmap(next), stage + 1);
                 else
-                    fn_8000D1FC(ReadyBitmap(0), stage + 1);
+                    VRAM_ActivateStage__FRC8x_bitmapi(ReadyBitmap(0), stage + 1);
             }
         }
     } else if (bitmapCount == 1) {
-        fn_8000D1FC(ReadyBitmap(0), stage);
+        VRAM_ActivateStage__FRC8x_bitmapi(ReadyBitmap(0), stage);
     }
 }
 
@@ -972,7 +972,7 @@ inline void CMaterialManager::ActivateMaterial(int index, int stage, float time,
         for (i = 0; i < count; ++i)
             ActivateTexture(textureStages[i].texture, i, time, timer, blend);
         for (; i < oldCount; ++i)
-            fn_8000D244(i);
+            VRAM_DeactivateStage__Fi(i);
         activeStageCount = count;
         material->Activate(stage, time, timer);
     }

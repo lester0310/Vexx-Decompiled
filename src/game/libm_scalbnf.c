@@ -1,4 +1,4 @@
-/* fn_8003E180: scalbnf. Built from newlib 1.8.2, libm/common/sf_scalbn.c. */
+/* scalbnf: scalbnf. Built from newlib 1.8.2, libm/common/sf_scalbn.c. */
 
 /* sf_scalbn.c -- float version of s_scalbn.c.
  * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
@@ -30,6 +30,7 @@ twom25  =  2.9802322388e-08,	/* 0x33000000 */
 huge   = 1.0e+30,
 tiny   = 1.0e-30;
 
+	// Name from the official library, identified by use; not in the PS2 symbols.
 	float scalbnf (float x, int n)
 {
 	__int32_t  k,ix;

@@ -6,10 +6,12 @@
 
 extern "C" {
 // 0x8001B9D8
-CardEntry* fn_8001B9D8(CardControl* card) { return card->currentDir; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+CardEntry* __CARDGetDirBlock(CardControl* card) { return card->currentDir; }
 
 // 0x8001B9E0: a directory was written; switch to the other copy
-static void fn_8001B9E0(s32 channel, s32 result) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void WriteCallback_8001B9E0(s32 channel, s32 result) {
     CardControl* card;
     CardCallback callback;
     CardEntry* dir0;
@@ -20,14 +22,14 @@ static void fn_8001B9E0(s32 channel, s32 result) {
         dir1 = (CardEntry*)((u8*)card->workArea + 0x4000);
         if (card->currentDir == dir0) {
             card->currentDir = dir1;
-            fn_8003C258(dir1, dir0, 0x2000);
+            memcpy(dir1, dir0, 0x2000);
         } else {
             card->currentDir = dir0;
-            fn_8003C258(dir0, dir1, 0x2000);
+            memcpy(dir0, dir1, 0x2000);
         }
     }
     if (card->apiCallback == 0)
-        fn_8001B308(card, result);
+        __CARDPutControlBlock(card, result);
     callback = card->eraseCallback;
     if (callback) {
         card->eraseCallback = 0;
@@ -36,7 +38,8 @@ static void fn_8001B9E0(s32 channel, s32 result) {
 }
 
 // 0x8001BAB0: the sector is erased; write the directory
-static void fn_8001BAB0(s32 channel, s32 result) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void EraseCallback_8001BAB0(s32 channel, s32 result) {
     CardControl* card;
     CardCallback callback;
     CardEntry* dir;
@@ -45,16 +48,16 @@ static void fn_8001BAB0(s32 channel, s32 result) {
     card = &lbl_80300F00[channel];
     if (result < 0)
         goto error;
-    dir = fn_8001B9D8(card);
+    dir = __CARDGetDirBlock(card);
     workArea = card->workArea;
     address = ((u32)dir - (u32)workArea) / 0x2000 * card->sectorSize;
-    result = fn_800208C8(channel, address, 0x2000, dir, fn_8001B9E0);
+    result = __CARDWrite(channel, address, 0x2000, dir, WriteCallback_8001B9E0);
     if (result < 0)
         goto error;
     return;
 error:
     if (card->apiCallback == 0)
-        fn_8001B308(card, result);
+        __CARDPutControlBlock(card, result);
     callback = card->eraseCallback;
     if (callback) {
         card->eraseCallback = 0;
@@ -63,7 +66,8 @@ error:
 }
 
 // 0x8001BB78: stores the directory
-s32 fn_8001BB78(s32 channel, CardCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 __CARDUpdateDir(s32 channel, CardCallback callback) {
     CardControl* card;
     CardDirCheck* check;
     u32 address;
@@ -72,14 +76,14 @@ s32 fn_8001BB78(s32 channel, CardCallback callback) {
     card = &lbl_80300F00[channel];
     if (!card->attached)
         return CARD_NO_CARD;
-    dir = fn_8001B9D8(card);
+    dir = __CARDGetDirBlock(card);
     check = (CardDirCheck*)&dir[127];
     ++check->checkCode;
-    fn_8001BC3C((u16*)dir, 0x1FFC, &check->checkSum, &check->checkSumInverse);
-    fn_80031848(dir, 0x2000);
+    __CARDCheckSum((u16*)dir, 0x1FFC, &check->checkSum, &check->checkSumInverse);
+    DCStoreRange(dir, 0x2000);
     card->eraseCallback = callback;
     workArea = card->workArea;
     address = ((u32)dir - (u32)workArea) / 0x2000 * card->sectorSize;
-    return fn_8001B09C(channel, address, fn_8001BAB0);
+    return __CARDEraseSector(channel, address, EraseCallback_8001BAB0);
 }
 }

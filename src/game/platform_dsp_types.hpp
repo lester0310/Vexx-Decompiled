@@ -33,14 +33,14 @@ extern DspTask* lbl_80320380;           // last task
 extern DspTask* lbl_80320384;           // first task
 extern DspTask* lbl_80320388;           // current task
 
-u32 fn_80020A18();
-u32 fn_80020A28();
-u32 fn_80020A38();
-void fn_80020A50(u32 mail);
-void fn_80020CF4(const char* format, ...);
-void fn_80020D44(s16 interrupt, Context* context);
-void fn_80021168(DspTask* current, DspTask* next);
-void fn_80021308(DspTask* task);
-void fn_80021494(DspTask* task);
-void fn_80021534(DspTask* task);
+u32 DSPCheckMailToDSP();
+u32 DSPCheckMailFromDSP();
+u32 DSPReadMailFromDSP();
+void DSPSendMailToDSP(u32 mail);
+void __DSP_debug_printf(const char* format, ...);
+void __DSPHandler(s16 interrupt, Context* context);
+void __DSP_exec_task(DspTask* current, DspTask* next);
+void __DSP_boot_task(DspTask* task);
+void __DSP_insert_task(DspTask* task);
+void __DSP_remove_task(DspTask* task);
 }

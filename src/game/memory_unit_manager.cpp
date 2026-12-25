@@ -101,16 +101,16 @@ extern const char lbl_80262D10[];
 
 void MEMORY_UNIT_Initialize__FPc(void*);
 void MEMORY_UNIT_EnableScanning__Fv(void);
-void fn_8000A3F8(int);
+void MEMORY_UNIT_SetBrowserTitleText__FPc(int);
 int MEMORY_UNIT_GetNextEvent__FP15MemoryUnitEvent(MemoryUnitEvent*);
 int MEMORY_UNIT_IsConnected__Fi(int);
-int fn_8000A0C0(int);
-int fn_8000A0EC(int);
+int MEMORY_UNIT_EnableSerialCheck__Fi(int);
+int MEMORY_UNIT_DisableSerialCheck__Fi(int);
 int MEMORY_UNIT_GetSaveGameUserDataSizeInBytes__Fi(int);
 int MEMORY_UNIT_SelectActiveMemoryUnit__FiPUci(int, unsigned char*, int);
 int MEMORY_UNIT_ReleaseActiveMemoryUnit__Fv(void);
-int fn_8000A1A8(void);
-int fn_8000A1D0(void);
+int MEMORY_UNIT_GetFreeBlocks__Fv(void);
+int MEMORY_UNIT_GetFreeFiles__Fv(void);
 int MEMORY_UNIT_GetRequiredBlocks(int, int*, int);
 int MEMORY_UNIT_Format__Fv(void);
 int MEMORY_UNIT_SaveGame__FiiPvPci(int, int, void*, char*, int);
@@ -229,7 +229,7 @@ static inline void DoReleaseActive(CMemoryUnitManagerData* self) {
 static inline int DoGetFreeFiles(CMemoryUnitManagerData* self) {
     self->cmd.resultVal = 0;
     if (CMemoryUnitManager_BeginCommand(self, 7) == 1)
-        self->cmd.resultVal = fn_8000A1D0();
+        self->cmd.resultVal = MEMORY_UNIT_GetFreeFiles__Fv();
     self->cmd.errorCode = 0;
     return self->cmd.resultVal;
 }
@@ -237,7 +237,7 @@ static inline int DoGetFreeFiles(CMemoryUnitManagerData* self) {
 static inline int DoGetFreeBlocks(CMemoryUnitManagerData* self) {
     self->cmd.resultVal = 0;
     if (CMemoryUnitManager_BeginCommand(self, 6) == 1)
-        self->cmd.resultVal = fn_8000A1A8();
+        self->cmd.resultVal = MEMORY_UNIT_GetFreeBlocks__Fv();
     self->cmd.errorCode = 0;
     return self->cmd.resultVal;
 }
@@ -614,7 +614,7 @@ void CMemoryUnitManager_Initialize(CMemoryUnitManagerData* self, void* arg) {
 }
 
 void fn_80085678(CMemoryUnitManagerData* self, int arg) {
-    fn_8000A3F8(arg);
+    MEMORY_UNIT_SetBrowserTitleText__FPc(arg);
 }
 
 int CMemoryUnitManager_BeginCommand(CMemoryUnitManagerData* self, int cmdId) {
@@ -744,7 +744,7 @@ int fn_80085C68(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCal
         fn_802315B8(&self->req, req);
         self->callback = cb;
         self->callbackData = cbData;
-        if (fn_8000A0C0(self->req.unitId) != 0)
+        if (MEMORY_UNIT_EnableSerialCheck__Fi(self->req.unitId) != 0)
             self->req.resultError = 0;
         else
             self->req.resultError = 1;
@@ -759,7 +759,7 @@ int fn_80085D00(CMemoryUnitManagerData* self, const SaveRequest* req, MemUnitCal
     fn_802315B8(&self->req, req);
     self->callback = cb;
     self->callbackData = cbData;
-    if (fn_8000A0EC(self->req.unitId) != 0)
+    if (MEMORY_UNIT_DisableSerialCheck__Fi(self->req.unitId) != 0)
         self->req.resultError = 0;
     else
         self->req.resultError = 1;

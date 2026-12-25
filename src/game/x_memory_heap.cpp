@@ -31,9 +31,9 @@ extern int low_mem_tail __asm__("lbl_8030AD54");
 extern int _NumAllocs;
 extern int _TinyBlockOverflows, _SmallBlockOverflows, _MediumBlockOverflows, _LargeBlockOverflows;
 extern int lbl_802A667C, lbl_802A6678, lbl_802A6690;
-extern char* arena_high() __asm__("fn_8003151C");
-extern char* arena_low() __asm__("fn_80031524");
-extern void* heap_alloc(int, int) __asm__("fn_800312B8");
+extern char* arena_high() __asm__("OSGetArenaHi");
+extern char* arena_low() __asm__("OSGetArenaLo");
+extern void* heap_alloc(int, int) __asm__("OSAllocFromHeap");
 extern void x_DonateBlock__FPUci(unsigned int, int);
 
 // 0x801368EC (404 bytes): x_MemoryInit — reset the free lists and counters, then
@@ -632,7 +632,7 @@ extern int lbl_802A667C;
 extern int lbl_802A6690;
 extern void* lbl_802A6694[];
 extern void* lbl_8031FF80;
-extern void* fn_800312B8(void*, int);
+extern void* OSAllocFromHeap(void*, int);
 extern int fn_800AD304();
 
 // 0x80137D8C (812 bytes): x_fn_hmalloc__FiPCci — main heap allocator.
@@ -693,7 +693,7 @@ retry:
             i++;
         }
         if (i <= 31) {
-            void* mem = fn_800312B8(lbl_8031FF80, alignedGrow);
+            void* mem = OSAllocFromHeap(lbl_8031FF80, alignedGrow);
             lbl_802A6694[i] = mem;
             if (mem != 0) {
                 x_DonateBlock__FPUci((unsigned int)mem, alignedGrow);
@@ -832,11 +832,11 @@ void* fn_8013838C(void* a, void* b, void* c) {
 }
 extern void (*lbl_802A6674)();
 extern void* lbl_802A6694[32];
-extern void fn_800313B4(void*, void*);
+extern void OSFreeToHeap(void*, void*);
 extern int lbl_802A6678;
 
 // 0x801383B8 (144 bytes): x_MemoryKill__Fv — invoke kill callback if set,
-// free up to 32 arenas in lbl_802A6694 via fn_800313B4, ignore arena count,
+// free up to 32 arenas in lbl_802A6694 via OSFreeToHeap, ignore arena count,
 // and clear lbl_802A6678.
 void x_MemoryKill__Fv() {
     if (lbl_802A6674 != 0) {
@@ -847,7 +847,7 @@ void x_MemoryKill__Fv() {
     int i;
     for (i = 0; i < 32; i++) {
         if (lbl_802A6694[i] != 0) {
-            fn_800313B4(lbl_8031FF80, lbl_802A6694[i]);
+            OSFreeToHeap(lbl_8031FF80, lbl_802A6694[i]);
         }
     }
     cnt = lbl_8030AEDC;

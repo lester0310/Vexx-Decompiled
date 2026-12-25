@@ -54,21 +54,21 @@ s32 x_sprintf__FPcPCce(char* pDest, const char* pFormat, ...);
 f64 x_GetTime__Fv(void);
 
 // Dolphin SDK, memory card
-void fn_8001B17C(void);                                                       // CARDInit
-s32 fn_8001B36C(s32 chan);                                                    // CARDGetResultCode
-s32 fn_8001B39C(s32 chan, s32* pBytes, s32* pFiles);                          // CARDFreeBlocks
-s32 fn_8001CB50(s32 chan, void* pCallback);                                   // CARDCheckAsync
-s32 fn_8001CC44(s32 chan, s32* pMemSize, s32* pSectorSize);                   // CARDProbeEx
-s32 fn_8001D2D8(s32 chan, void* pWork, void (*pDetach)(s32, s32), void* pAttach);    // CARDMountAsync
-s32 fn_8001DD5C(s32 chan, void* pCallback);                                   // CARDFormatAsync
-s32 fn_8001E024(s32 chan, const char* pName, CARDFileInfo* pFile);            // CARDOpen
-s32 fn_8001E19C(CARDFileInfo* pFile);                                         // CARDClose
-s32 fn_8001E548(s32 chan, const char* pName, u32 size, CARDFileInfo* pFile);  // CARDCreate
-s32 fn_8001E878(CARDFileInfo* pFile, void* pBuffer, s32 length, s32 offset, void* pCallback);    // CARDReadAsync
-s32 fn_8001EBE0(CARDFileInfo* pFile, void* pBuffer, s32 length, s32 offset, void* pCallback);    // CARDWriteAsync
-s32 fn_8001ED98(s32 chan, const char* pName, void* pCallback);                // CARDDeleteAsync
-s32 fn_8001F0A0(s32 chan, s32 fileNo, CARDStat* pStat);                       // CARDGetStatus
-s32 fn_8001F340(s32 chan, s32 fileNo, CARDStat* pStat);                       // CARDSetStatus
+void CARDInit(void);                                                       // CARDInit
+s32 CARDGetResultCode(s32 chan);                                                    // CARDGetResultCode
+s32 CARDFreeBlocks(s32 chan, s32* pBytes, s32* pFiles);                          // CARDFreeBlocks
+s32 CARDCheckAsync(s32 chan, void* pCallback);                                   // CARDCheckAsync
+s32 CARDProbeEx(s32 chan, s32* pMemSize, s32* pSectorSize);                   // CARDProbeEx
+s32 CARDMountAsync(s32 chan, void* pWork, void (*pDetach)(s32, s32), void* pAttach);    // CARDMountAsync
+s32 CARDFormatAsync(s32 chan, void* pCallback);                                   // CARDFormatAsync
+s32 CARDOpen(s32 chan, const char* pName, CARDFileInfo* pFile);            // CARDOpen
+s32 CARDClose(CARDFileInfo* pFile);                                         // CARDClose
+s32 CARDCreate(s32 chan, const char* pName, u32 size, CARDFileInfo* pFile);  // CARDCreate
+s32 CARDReadAsync(CARDFileInfo* pFile, void* pBuffer, s32 length, s32 offset, void* pCallback);    // CARDReadAsync
+s32 CARDWriteAsync(CARDFileInfo* pFile, void* pBuffer, s32 length, s32 offset, void* pCallback);    // CARDWriteAsync
+s32 CARDDeleteAsync(s32 chan, const char* pName, void* pCallback);                // CARDDeleteAsync
+s32 CARDGetStatus(s32 chan, s32 fileNo, CARDStat* pStat);                       // CARDGetStatus
+s32 CARDSetStatus(s32 chan, s32 fileNo, CARDStat* pStat);                       // CARDSetStatus
 
 extern const char lbl_80258150[];    // "Memory Card in Memory Card Slot %c"
 extern const char lbl_80258174[];    // ""
@@ -199,7 +199,7 @@ struct MemoryUnit
         id = -1;
         bScanned = 0;
         serialNumber = 0;
-        fn_8000A468(this);
+        MC_ResetUnit__FPv(this);
     }
 };
 
@@ -319,7 +319,7 @@ public:
 
     void CloseFile()
     {
-        fn_8001E19C(&io.file);
+        CARDClose(&io.file);
         io.Clear();
     }
 
@@ -336,7 +336,7 @@ public:
         {
             if (pActive->bMounted && pActive->bFormatted)
             {
-                if (fn_8001B39C(slot, &pActive->freeBytes, &pActive->freeFiles))
+                if (CARDFreeBlocks(slot, &pActive->freeBytes, &pActive->freeFiles))
                 {
                     pActive->freeBytes = 0;
                     pActive->freeBlocks = 0;
@@ -380,23 +380,23 @@ public:
 
 extern "C" {
 
-s32 fn_8000ACD4(GCMemoryUnitManager* pManager);
-void fn_8000ADB0(GCMemoryUnitManager* pManager, MemoryUnit* pUnit);
-void fn_8000ADE8(GCMemoryUnitManager* pManager, MemoryUnit* pUnit);
-s32 fn_8000AEB4(GCMemoryUnitManager* pManager);
-s32 fn_8000AF48(GCMemoryUnitManager* pManager);
-void fn_8000B054(GCMemoryUnitManager* pManager);
-s32 fn_8000B12C(GCMemoryUnitManager* pManager, const char* pData, s32 size, s32* pLeft);
-s32 fn_8000B19C(GCMemoryUnitManager* pManager, s32 result);
-s32 fn_8000B218(GCMemoryUnitManager* pManager, s32 result);
-void fn_8000B298(GCMemoryUnitManager* pManager, char* pIcon, char* pPalette);
+s32 MC_IsCommandInProgress__FPc(GCMemoryUnitManager* pManager);
+void MC_ProcessCardConnected__FiPc(GCMemoryUnitManager* pManager, MemoryUnit* pUnit);
+void MC_ProcessCardDisconnected__FPcPc(GCMemoryUnitManager* pManager, MemoryUnit* pUnit);
+s32 MC_StoreSerialNumber__FPc(GCMemoryUnitManager* pManager);
+s32 MC_CompareSerialNumber__FPc(GCMemoryUnitManager* pManager);
+void MC_ClearAvailableGamesList__FPc(GCMemoryUnitManager* pManager);
+s32 MC_AppendToSector__FPcPCviPi(GCMemoryUnitManager* pManager, const char* pData, s32 size, s32* pLeft);
+s32 MC_CheckOpenResult__FPci(GCMemoryUnitManager* pManager, s32 result);
+s32 MC_CheckTransferResult__FPci(GCMemoryUnitManager* pManager, s32 result);
+void MC_SetIconData__FPcPCiPCv(GCMemoryUnitManager* pManager, char* pIcon, char* pPalette);
 
-s32 fn_80008D8C(GCMemoryUnitManager* pManager);
-s32 fn_8000982C(GCMemoryUnitManager* pManager, s32 result);
-s32 fn_80009924(GCMemoryUnitManager* pManager, s32 bWrite, s32 bHeaderOnly);
-s32 fn_80009AE0(GCMemoryUnitManager* pManager, s32 bCreate);
-s32 fn_80009C10(GCMemoryUnitManager* pManager, s32* pError);
-s32 fn_80009D6C(GCMemoryUnitManager* pManager, s32* pError);
+s32 MC_MountHandlerGetSavedGames__FP19GCMemoryUnitManager(GCMemoryUnitManager* pManager);
+s32 MC_ConvertCardResult__FP19GCMemoryUnitManageri(GCMemoryUnitManager* pManager, s32 result);
+s32 MC_PrepareTransfer__FP19GCMemoryUnitManagerii(GCMemoryUnitManager* pManager, s32 bWrite, s32 bHeaderOnly);
+s32 MC_OpenSavedGameFile__FP19GCMemoryUnitManageri(GCMemoryUnitManager* pManager, s32 bCreate);
+s32 MC_ContinueRead__FP19GCMemoryUnitManagerPi(GCMemoryUnitManager* pManager, s32* pError);
+s32 MC_ContinueWrite__FP19GCMemoryUnitManagerPi(GCMemoryUnitManager* pManager, s32* pError);
 
 // 0x800084BC: debug output, removed in the retail build
 void MC_PRINT__FUcPce(const char*, ...)
@@ -406,10 +406,11 @@ void MC_PRINT__FUcPce(const char*, ...)
 }
 
 // 0x80008508
+// Name INFERRED (not recovered): describes what the code does.
 GCMemoryUnitManager::GCMemoryUnitManager(char* pName)
 {
     MC_PRINT__FUcPce(lbl_80258178);
-    fn_8001B17C();
+    CARDInit();
     units[0].id = 0;
     x_sprintf__FPcPCce(units[0].name, lbl_80258150, 'A');
     pWork = fn_801386E4(CARD_WORK_SIZE, lbl_80258174, 0);
@@ -429,7 +430,7 @@ GCMemoryUnitManager::GCMemoryUnitManager(char* pName)
     slot = -1;
     io.Reset();
     x_strncpy__FPcPCcUi(title, pName, sizeof(title));
-    fn_8000A590(this, lbl_80258188);
+    MC_SetComment__FPvPCc(this, lbl_80258188);
     bScanning = 0;
     unknown64 = 0;
 }
@@ -442,7 +443,8 @@ static inline s32 ReadFile(void* pBuffer, s32 size, s32 count, s32 file)
 extern "C" {
 
 // 0x8000868C: load the resource file with the save game types and the icons
-s32 fn_8000868C(GCMemoryUnitManager* pManager, char* pFileName)
+// Name INFERRED (not recovered): describes what the code does.
+s32 MC_LoadResourceFile__FP19GCMemoryUnitManagerPc(GCMemoryUnitManager* pManager, char* pFileName)
 {
     ResourceHeader header;
     char* pResource = 0;
@@ -464,8 +466,8 @@ s32 fn_8000868C(GCMemoryUnitManager* pManager, char* pFileName)
                     pManager->pTypes = (SaveGameType*)__nwa__FUiPCci(header.nTypes * sizeof(SaveGameType));
                     x_memcpy_pointer(pManager->pTypes, pResource + header.typesOffset, pManager->nTypes * sizeof(SaveGameType));
                     pManager->pSaved = (SavedGames*)__nwa__FUiPCci(pManager->nTypes * sizeof(SavedGames));
-                    fn_8000B054(pManager);
-                    fn_8000B298(pManager, pResource + header.iconOffset, pResource + header.iconPaletteOffset);
+                    MC_ClearAvailableGamesList__FPc(pManager);
+                    MC_SetIconData__FPcPCiPCv(pManager, pResource + header.iconOffset, pResource + header.iconPaletteOffset);
                     bSuccess = 1;
                 }
                 else
@@ -506,33 +508,34 @@ s32 fn_8000868C(GCMemoryUnitManager* pManager, char* pFileName)
 }
 
 // 0x80008894: look for inserted and removed cards, or continue the current command
-void fn_80008894(GCMemoryUnitManager* pManager)
+// Name INFERRED (not recovered): describes what the code does.
+void MC_Update__FP19GCMemoryUnitManager(GCMemoryUnitManager* pManager)
 {
-    if (!fn_8000ACD4(pManager))
+    if (!MC_IsCommandInProgress__FPc(pManager))
     {
         for (u32 i = 0; i < 1; i++)
         {
             MemoryUnit* pUnit = &pManager->units[i];
-            s32 result = fn_8001CC44(fn_8000B004(pManager, pUnit->id), &pUnit->totalSize, &pUnit->sectorSize);
+            s32 result = CARDProbeEx(MC_GetSlotOfUnit__FPci(pManager, pUnit->id), &pUnit->totalSize, &pUnit->sectorSize);
             pUnit->totalSize <<= 17;
             if (result == CARD_READY || result == CARD_WRONGDEVICE)
             {
                 if (!pUnit->bConnected)
                 {
-                    fn_8000ADB0(pManager, pUnit);
+                    MC_ProcessCardConnected__FiPc(pManager, pUnit);
                     if (result == CARD_WRONGDEVICE)
                         pUnit->bMemoryCard = 1;
                 }
             }
             else if (pUnit->bConnected)
             {
-                fn_8000ADE8(pManager, pUnit);
+                MC_ProcessCardDisconnected__FPcPc(pManager, pUnit);
             }
         }
     }
     else if (!pManager->pActive)
     {
-        fn_8000ABE4(pManager, 0, MU_NOT_CONNECTED);
+        MC_CompleteCommand__FPvii(pManager, 0, MU_NOT_CONNECTED);
     }
     else if (pManager->handler)
     {
@@ -541,7 +544,8 @@ void fn_80008894(GCMemoryUnitManager* pManager)
 }
 
 // 0x800089A8: command 1, mount the card and list its saved games
-void fn_800089A8(GCMemoryUnitManager* pManager)
+// Name INFERRED (not recovered): describes what the code does.
+void MC_MountHandler__FP19GCMemoryUnitManager(GCMemoryUnitManager* pManager)
 {
     switch (pManager->state)
     {
@@ -565,7 +569,7 @@ void fn_800089A8(GCMemoryUnitManager* pManager)
         break;
 
     case 1:
-        fn_8001D2D8(pManager->slot, pManager->pWork, fn_8000A490, 0);
+        CARDMountAsync(pManager->slot, pManager->pWork, MC_CardRemovedCallback__Fii, 0);
         pManager->state = 2;
         break;
 
@@ -573,7 +577,7 @@ void fn_800089A8(GCMemoryUnitManager* pManager)
     {
         s32 bMounted = 0;
         s32 error = MU_OK;
-        pManager->result = fn_8001B36C(pManager->slot);
+        pManager->result = CARDGetResultCode(pManager->slot);
         if (pManager->result == CARD_BUSY)
             break;
         switch (pManager->result)
@@ -589,7 +593,7 @@ void fn_800089A8(GCMemoryUnitManager* pManager)
         case CARD_NOCARD:
         case CARD_IOERROR:
         case CARD_FATAL_ERROR:
-            error = fn_8000982C(pManager, pManager->result);
+            error = MC_ConvertCardResult__FP19GCMemoryUnitManageri(pManager, pManager->result);
             break;
         default:
             error = MU_FATAL;
@@ -598,7 +602,7 @@ void fn_800089A8(GCMemoryUnitManager* pManager)
         if (bMounted)
         {
             MC_PRINT__FUcPce(lbl_8025837C, pManager->pActive->name);
-            fn_8001CB50(pManager->slot, 0);
+            CARDCheckAsync(pManager->slot, 0);
             pManager->state = 3;
             pManager->subState = 0;
         }
@@ -613,7 +617,7 @@ void fn_800089A8(GCMemoryUnitManager* pManager)
     {
         s32 error = MU_OK;
         s32 bChecked = 0;
-        pManager->result = fn_8001B36C(pManager->slot);
+        pManager->result = CARDGetResultCode(pManager->slot);
         if (pManager->result == CARD_BUSY)
             break;
         switch (pManager->result)
@@ -635,7 +639,7 @@ void fn_800089A8(GCMemoryUnitManager* pManager)
         case CARD_NOCARD:
         case CARD_IOERROR:
         case CARD_FATAL_ERROR:
-            error = fn_8000982C(pManager, pManager->result);
+            error = MC_ConvertCardResult__FP19GCMemoryUnitManageri(pManager, pManager->result);
             break;
         default:
             error = MU_FATAL;
@@ -658,7 +662,7 @@ void fn_800089A8(GCMemoryUnitManager* pManager)
     }
 
     case 4:
-        if (fn_80008D8C(pManager))
+        if (MC_MountHandlerGetSavedGames__FP19GCMemoryUnitManager(pManager))
         {
             pManager->state = 5;
             pManager->subState = 0;
@@ -670,9 +674,9 @@ void fn_800089A8(GCMemoryUnitManager* pManager)
         s32 error = MU_OK;
         pManager->UpdateFreeSpace();
         if (pManager->pActive->bScanned && pManager->pActive->id != -1)
-            error = fn_8000AF48(pManager);
+            error = MC_CompareSerialNumber__FPc(pManager);
         else
-            error = fn_8000AEB4(pManager);
+            error = MC_StoreSerialNumber__FPc(pManager);
         pManager->Finish(1, error);
         break;
     }
@@ -680,7 +684,8 @@ void fn_800089A8(GCMemoryUnitManager* pManager)
 }
 
 // 0x80008D8C: read the comment of every saved game; true when all are done
-s32 fn_80008D8C(GCMemoryUnitManager* pManager)
+// Name INFERRED (not recovered): describes what the code does.
+s32 MC_MountHandlerGetSavedGames__FP19GCMemoryUnitManager(GCMemoryUnitManager* pManager)
 {
     s32 error;
 
@@ -690,7 +695,7 @@ s32 fn_80008D8C(GCMemoryUnitManager* pManager)
         pManager->type = 0;
         pManager->index = 0;
         pManager->subState = 1;
-        fn_8000B054(pManager);
+        MC_ClearAvailableGamesList__FPc(pManager);
         break;
 
     case 1:
@@ -709,7 +714,7 @@ s32 fn_80008D8C(GCMemoryUnitManager* pManager)
 
     case 2:
     {
-        s32 result = fn_80009AE0(pManager, 0);
+        s32 result = MC_OpenSavedGameFile__FP19GCMemoryUnitManageri(pManager, 0);
         switch (result)
         {
         case MU_OK:
@@ -728,7 +733,7 @@ s32 fn_80008D8C(GCMemoryUnitManager* pManager)
 
     case 3:
     {
-        s32 result = fn_80009924(pManager, 0, 1);
+        s32 result = MC_PrepareTransfer__FP19GCMemoryUnitManagerii(pManager, 0, 1);
         if (result == MU_OK)
             pManager->subState = 4;
         else
@@ -737,7 +742,7 @@ s32 fn_80008D8C(GCMemoryUnitManager* pManager)
     }
 
     case 4:
-        if (fn_80009C10(pManager, &error))
+        if (MC_ContinueRead__FP19GCMemoryUnitManagerPi(pManager, &error))
         {
             if (error == MU_OK)
             {
@@ -770,17 +775,18 @@ s32 fn_80008D8C(GCMemoryUnitManager* pManager)
 }
 
 // 0x80008FE8: command 2, format the card
-void fn_80008FE8(GCMemoryUnitManager* pManager)
+// Name INFERRED (not recovered): describes what the code does.
+void MC_FormatHandler__FP19GCMemoryUnitManager(GCMemoryUnitManager* pManager)
 {
     switch (pManager->state)
     {
     case 0:
-        pManager->result = fn_8001DD5C(pManager->slot, 0);
+        pManager->result = CARDFormatAsync(pManager->slot, 0);
         pManager->state = 1;
         break;
 
     case 1:
-        pManager->result = fn_8001B36C(pManager->slot);
+        pManager->result = CARDGetResultCode(pManager->slot);
         if (pManager->result == CARD_BUSY)
             break;
         switch (pManager->result)
@@ -795,7 +801,7 @@ void fn_80008FE8(GCMemoryUnitManager* pManager)
         case CARD_BROKEN:
         case CARD_ENCODING:
         case CARD_FATAL_ERROR:
-            pManager->Finish(0, fn_8000982C(pManager, pManager->result));
+            pManager->Finish(0, MC_ConvertCardResult__FP19GCMemoryUnitManageri(pManager, pManager->result));
             break;
         default:
             pManager->Finish(0, MU_FATAL);
@@ -806,7 +812,8 @@ void fn_80008FE8(GCMemoryUnitManager* pManager)
 }
 
 // 0x800090F8: command 3, save a game
-void fn_800090F8(GCMemoryUnitManager* pManager)
+// Name INFERRED (not recovered): describes what the code does.
+void MC_SaveGameHandler__FP19GCMemoryUnitManager(GCMemoryUnitManager* pManager)
 {
     s32 error;
 
@@ -819,10 +826,10 @@ void fn_800090F8(GCMemoryUnitManager* pManager)
         }
         else
         {
-            s32 result = fn_80009AE0(pManager, 1);
+            s32 result = MC_OpenSavedGameFile__FP19GCMemoryUnitManageri(pManager, 1);
             if (result == MU_OK)
             {
-                result = fn_80009924(pManager, 1, 0);
+                result = MC_PrepareTransfer__FP19GCMemoryUnitManagerii(pManager, 1, 0);
                 if (result == MU_OK)
                     pManager->state = 1;
                 else
@@ -836,7 +843,7 @@ void fn_800090F8(GCMemoryUnitManager* pManager)
         break;
 
     case 1:
-        if (fn_80009D6C(pManager, &error))
+        if (MC_ContinueWrite__FP19GCMemoryUnitManagerPi(pManager, &error))
         {
             if (error == MU_OK)
             {
@@ -852,7 +859,7 @@ void fn_800090F8(GCMemoryUnitManager* pManager)
             {
                 pManager->Finish(0, error);
             }
-            fn_8001F340(pManager->slot, pManager->io.file.fileNo, &pManager->io.stat);
+            CARDSetStatus(pManager->slot, pManager->io.file.fileNo, &pManager->io.stat);
             pManager->CloseFile();
         }
         break;
@@ -860,7 +867,7 @@ void fn_800090F8(GCMemoryUnitManager* pManager)
     case 2:
     {
         f64 elapsed = x_GetTime__Fv() - pManager->startTime;
-        if (fn_8000A614(_gpGCNMemoryUnitManager))
+        if (MC_IsActiveUnitConnected__FPv(_gpGCNMemoryUnitManager))
         {
             if (elapsed > lbl_802583A8)
                 pManager->Finish(1, MU_OK);
@@ -875,7 +882,8 @@ void fn_800090F8(GCMemoryUnitManager* pManager)
 }
 
 // 0x800093AC: command 4, load a game
-void fn_800093AC(GCMemoryUnitManager* pManager)
+// Name INFERRED (not recovered): describes what the code does.
+void MC_LoadGameHandler__FP19GCMemoryUnitManager(GCMemoryUnitManager* pManager)
 {
     s32 error;
 
@@ -883,10 +891,10 @@ void fn_800093AC(GCMemoryUnitManager* pManager)
     {
     case 0:
     {
-        s32 result = fn_80009AE0(pManager, 0);
+        s32 result = MC_OpenSavedGameFile__FP19GCMemoryUnitManageri(pManager, 0);
         if (result == MU_OK)
         {
-            result = fn_80009924(pManager, 0, 0);
+            result = MC_PrepareTransfer__FP19GCMemoryUnitManagerii(pManager, 0, 0);
             if (result == MU_OK)
                 pManager->state = 1;
             else
@@ -900,7 +908,7 @@ void fn_800093AC(GCMemoryUnitManager* pManager)
     }
 
     case 1:
-        if (fn_80009C10(pManager, &error))
+        if (MC_ContinueRead__FP19GCMemoryUnitManagerPi(pManager, &error))
         {
             if (error == MU_OK)
             {
@@ -918,7 +926,7 @@ void fn_800093AC(GCMemoryUnitManager* pManager)
     case 2:
     {
         f64 elapsed = x_GetTime__Fv() - pManager->startTime;
-        if (fn_8000A614(_gpGCNMemoryUnitManager))
+        if (MC_IsActiveUnitConnected__FPv(_gpGCNMemoryUnitManager))
         {
             if (elapsed > lbl_802583B0)
                 pManager->Finish(1, MU_OK);
@@ -933,18 +941,19 @@ void fn_800093AC(GCMemoryUnitManager* pManager)
 }
 
 // 0x800095D0: command 5, delete a saved game
-void fn_800095D0(GCMemoryUnitManager* pManager)
+// Name INFERRED (not recovered): describes what the code does.
+void MC_DeleteGameHandler__FP19GCMemoryUnitManager(GCMemoryUnitManager* pManager)
 {
     switch (pManager->state)
     {
     case 0:
-        pManager->result = fn_8001ED98(pManager->slot, pManager->io.fileName, 0);
+        pManager->result = CARDDeleteAsync(pManager->slot, pManager->io.fileName, 0);
         pManager->state = 1;
         break;
 
     case 1:
     {
-        s32 result = fn_8001B36C(pManager->slot);
+        s32 result = CARDGetResultCode(pManager->slot);
         pManager->result = result;
         if (result == CARD_BUSY)
             break;
@@ -962,7 +971,7 @@ void fn_800095D0(GCMemoryUnitManager* pManager)
         case CARD_NOPERM:
         case CARD_ENCODING:
         case CARD_FATAL_ERROR:
-            pManager->Finish(0, fn_8000982C(pManager, pManager->result));
+            pManager->Finish(0, MC_ConvertCardResult__FP19GCMemoryUnitManageri(pManager, pManager->result));
             break;
         }
         break;
@@ -972,7 +981,7 @@ void fn_800095D0(GCMemoryUnitManager* pManager)
     {
         f64 elapsed = x_GetTime__Fv() - pManager->startTime;
         s32 none = -1;
-        if (fn_8000A614(_gpGCNMemoryUnitManager))
+        if (MC_IsActiveUnitConnected__FPv(_gpGCNMemoryUnitManager))
         {
             if (elapsed > lbl_802583B8)
             {
@@ -990,7 +999,8 @@ void fn_800095D0(GCMemoryUnitManager* pManager)
 }
 
 // 0x8000982C: the error code for a result of the card library
-s32 fn_8000982C(GCMemoryUnitManager*, s32 result)
+// Name INFERRED (not recovered): describes what the code does.
+s32 MC_ConvertCardResult__FP19GCMemoryUnitManageri(GCMemoryUnitManager*, s32 result)
 {
     switch (result)
     {
@@ -1031,7 +1041,8 @@ s32 fn_8000982C(GCMemoryUnitManager*, s32 result)
 }
 
 // 0x80009924: prepare to read or write the open file
-s32 fn_80009924(GCMemoryUnitManager* pManager, s32 bWrite, s32 bHeaderOnly)
+// Name INFERRED (not recovered): describes what the code does.
+s32 MC_PrepareTransfer__FP19GCMemoryUnitManagerii(GCMemoryUnitManager* pManager, s32 bWrite, s32 bHeaderOnly)
 {
     CARDFileInfo* pFile = &pManager->io.file;
     CARDStat* pStat = &pManager->io.stat;
@@ -1046,9 +1057,9 @@ s32 fn_80009924(GCMemoryUnitManager* pManager, s32 bWrite, s32 bHeaderOnly)
 
     if (bWrite)
     {
-        result = fn_8001F0A0(pManager->slot, pFile->fileNo, pStat);
+        result = CARDGetStatus(pManager->slot, pFile->fileNo, pStat);
         if (result)
-            return fn_8000B218(pManager, result);
+            return MC_CheckTransferResult__FPci(pManager, result);
 
         pStat->bannerFormat &= 0xF8;
         pStat->commentAddr = 0;
@@ -1060,9 +1071,9 @@ s32 fn_80009924(GCMemoryUnitManager* pManager, s32 bWrite, s32 bHeaderOnly)
         }
 
         s32 left;
-        fn_8000B12C(pManager, pManager->title, sizeof(pManager->title), &left);
-        fn_8000B12C(pManager, pManager->comment, sizeof(pManager->comment), &left);
-        fn_8000B12C(pManager, pManager->icon.pData, pManager->icon.size, &left);
+        MC_AppendToSector__FPcPCviPi(pManager, pManager->title, sizeof(pManager->title), &left);
+        MC_AppendToSector__FPcPCviPi(pManager, pManager->comment, sizeof(pManager->comment), &left);
+        MC_AppendToSector__FPcPCviPi(pManager, pManager->icon.pData, pManager->icon.size, &left);
         pManager->io.headerLeft = pManager->icon.size - left;
         pManager->io.dataLeft = pManager->io.dataSize;
         pManager->io.bSectorDone = 0;
@@ -1070,9 +1081,9 @@ s32 fn_80009924(GCMemoryUnitManager* pManager, s32 bWrite, s32 bHeaderOnly)
     }
     else
     {
-        result = fn_8001F0A0(pManager->slot, pFile->fileNo, pStat);
+        result = CARDGetStatus(pManager->slot, pFile->fileNo, pStat);
         if (result)
-            return fn_8000B218(pManager, result);
+            return MC_CheckTransferResult__FPci(pManager, result);
 
         if (bHeaderOnly)
         {
@@ -1091,7 +1102,8 @@ s32 fn_80009924(GCMemoryUnitManager* pManager, s32 bWrite, s32 bHeaderOnly)
 }
 
 // 0x80009AE0: open or create the file of the current saved game
-s32 fn_80009AE0(GCMemoryUnitManager* pManager, s32 bCreate)
+// Name INFERRED (not recovered): describes what the code does.
+s32 MC_OpenSavedGameFile__FP19GCMemoryUnitManageri(GCMemoryUnitManager* pManager, s32 bCreate)
 {
     s32 result;
 
@@ -1103,7 +1115,7 @@ s32 fn_80009AE0(GCMemoryUnitManager* pManager, s32 bCreate)
         if (pManager->GetRequiredBlocks(pManager->type, &pManager->io.fileSize) == MU_OK)
         {
             pManager->io.fileSize *= CARD_SECTOR_SIZE;
-            result = fn_8001E548(pManager->slot, pManager->io.fileName, pManager->io.fileSize, &pManager->io.file);
+            result = CARDCreate(pManager->slot, pManager->io.fileName, pManager->io.fileSize, &pManager->io.file);
         }
         else
         {
@@ -1112,25 +1124,26 @@ s32 fn_80009AE0(GCMemoryUnitManager* pManager, s32 bCreate)
     }
     else
     {
-        result = fn_8001E024(pManager->slot, pManager->io.fileName, &pManager->io.file);
+        result = CARDOpen(pManager->slot, pManager->io.fileName, &pManager->io.file);
     }
     pManager->result = result;
-    return fn_8000B19C(pManager, result);
+    return MC_CheckOpenResult__FPci(pManager, result);
 }
 
 // 0x80009C10: continue reading; true when it has ended
-s32 fn_80009C10(GCMemoryUnitManager* pManager, s32* pError)
+// Name INFERRED (not recovered): describes what the code does.
+s32 MC_ContinueRead__FP19GCMemoryUnitManagerPi(GCMemoryUnitManager* pManager, s32* pError)
 {
     switch (pManager->io.state)
     {
     case 0:
-        pManager->result = fn_8001E878(&pManager->io.file, pManager->io.pSector, CARD_SECTOR_SIZE, pManager->io.cardOffset, 0);
+        pManager->result = CARDReadAsync(&pManager->io.file, pManager->io.pSector, CARD_SECTOR_SIZE, pManager->io.cardOffset, 0);
         pManager->io.state = 1;
         break;
 
     case 1:
     {
-        s32 result = fn_8001B36C(pManager->slot);
+        s32 result = CARDGetResultCode(pManager->slot);
         pManager->result = result;
         if (result == CARD_BUSY)
             break;
@@ -1166,7 +1179,7 @@ s32 fn_80009C10(GCMemoryUnitManager* pManager, s32* pError)
         }
         else
         {
-            *pError = fn_8000B218(pManager, result);
+            *pError = MC_CheckTransferResult__FPci(pManager, result);
             return 1;
         }
         break;
@@ -1176,7 +1189,8 @@ s32 fn_80009C10(GCMemoryUnitManager* pManager, s32* pError)
 }
 
 // 0x80009D6C: continue writing; true when it has ended
-s32 fn_80009D6C(GCMemoryUnitManager* pManager, s32* pError)
+// Name INFERRED (not recovered): describes what the code does.
+s32 MC_ContinueWrite__FP19GCMemoryUnitManagerPi(GCMemoryUnitManager* pManager, s32* pError)
 {
     switch (pManager->io.state)
     {
@@ -1210,7 +1224,7 @@ s32 fn_80009D6C(GCMemoryUnitManager* pManager, s32* pError)
             if (pManager->io.bSectorDone || pManager->io.dataLeft == pManager->io.passSize)
             {
                 pManager->io.cardOffset = pManager->io.sector * CARD_SECTOR_SIZE;
-                pManager->result = fn_8001EBE0(&pManager->io.file, pManager->io.pSector, CARD_SECTOR_SIZE, pManager->io.cardOffset, 0);
+                pManager->result = CARDWriteAsync(&pManager->io.file, pManager->io.pSector, CARD_SECTOR_SIZE, pManager->io.cardOffset, 0);
                 pManager->io.state = 3;
             }
             break;
@@ -1219,7 +1233,7 @@ s32 fn_80009D6C(GCMemoryUnitManager* pManager, s32* pError)
 
     case 3:
     {
-        s32 result = fn_8001B36C(pManager->slot);
+        s32 result = CARDGetResultCode(pManager->slot);
         pManager->result = result;
         if (result == CARD_BUSY)
             break;
@@ -1239,7 +1253,7 @@ s32 fn_80009D6C(GCMemoryUnitManager* pManager, s32* pError)
         }
         else
         {
-            *pError = fn_8000B218(pManager, result);
+            *pError = MC_CheckTransferResult__FPci(pManager, result);
             return 1;
         }
         break;

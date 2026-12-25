@@ -5,7 +5,8 @@
 
 extern "C" {
 // 0x8003016C: orthographic projection
-void fn_8003016C(float matrix[4][4], float top, float bottom, float left, float right, float nearest, float farthest) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void C_MTXOrtho(float matrix[4][4], float top, float bottom, float left, float right, float nearest, float farthest) {
     float scale;
     scale = 1.0f / (right - left);
     matrix[0][0] = 2.0f * scale;

@@ -6,7 +6,8 @@
 
 extern "C" {
 // 0x8002F458: chooses what the two counters measure
-void fn_8002F458(int source0, int source1) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetGPMetric(int source0, int source1) {
     switch (gx->perfSource0) {
     case 0:
     case 1:
@@ -296,7 +297,8 @@ void fn_8002F458(int source0, int source1) {
 }
 
 // 0x8002FCF0
-void fn_8002FCF0(u32* value0, u32* value1) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXReadGPMetric(u32* value0, u32* value1) {
     u32 counter0;
     u32 counter1;
     u32 counter2;
@@ -407,5 +409,6 @@ void fn_8002FCF0(u32* value0, u32* value1) {
 }
 
 // 0x8002FE3C: clears the counters
-void fn_8002FE3C() { __cpReg[2] = 4; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXClearGPMetric() { __cpReg[2] = 4; }
 }

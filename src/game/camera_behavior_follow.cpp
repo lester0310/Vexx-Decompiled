@@ -1158,7 +1158,7 @@ void SetZLimits__4viewff(view*, float, float);
 void SetPixelSize__4viewf(view*, float);
 void SetViewport__4viewiiii(view*, int, int, int, int);
 void GetW2VMatrix__4viewFR7matrix4(view*, matrix4&);
-void fn_80005388(view*);                                                // makes a view the current one
+void ENG_SetActiveView__FRC4view(view*);                                                // makes a view the current one
 void SetLookAtPoint__7CCameraFRC7vector3(CCamera*, const vector3&);
 void GetPrimaryLightNearPoint__13CLightManagerFiR7vector3fR7vector3R7vector3R7vector3(CLightManager*, int, const vector3& point, vector3& position, vector3&, vector3&, float radius);    // GetPrimaryLightNearPoint
 int CameraCount__6CLevelCFv(const CLevel*);                                         // number of cameras
@@ -1461,7 +1461,7 @@ void fn_80218088(CShadowManager* self, int fromCamera) {
             self->SetupShadowCamera(lights, player, camera, fromCamera);
             self->SetShadowRenderTarget();
             camera->world = self->light;
-            fn_80005388(&camera->View());
+            ENG_SetActiveView__FRC4view(&camera->View());
             self->BeginRender();
             CMaterialManager__DeferredPreRender(_g_pMaterialManager);
             player->PreRender();
@@ -1469,10 +1469,10 @@ void fn_80218088(CShadowManager* self, int fromCamera) {
             _g_pMaterialManager->Render(1, 1);
             self->ResetRenderToTexture();
             self->Slot10();
-            fn_80005388(&saved);
+            ENG_SetActiveView__FRC4view(&saved);
             SetPosition__6CActorFRC7vector3(camera, self->cameraPosition);
             camera->world = self->cameraView;
-            fn_80005388(&camera->View());
+            ENG_SetActiveView__FRC4view(&camera->View());
             self->Slot12();
         } else {
             self->empty = 1;

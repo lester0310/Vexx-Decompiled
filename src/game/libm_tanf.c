@@ -1,4 +1,4 @@
-/* fn_8003CDE0: tanf. Built from newlib 1.8.2, libm/math/sf_tan.c. */
+/* tanf: tanf. Built from newlib 1.8.2, libm/math/sf_tan.c. */
 
 /* sf_tan.c -- float version of s_tan.c.
  * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
@@ -17,6 +17,7 @@
 
 #include "libm.h"
 
+	// Name from the official library, identified by use; not in the PS2 symbols.
 	float tanf(float x)
 {
 	float y[2],z=0.0;

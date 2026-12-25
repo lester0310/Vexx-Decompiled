@@ -61,10 +61,10 @@ extern CJinxedGame* _g_JinxedGame;
 extern CRenderer lbl_803038D8;
 
 void ENG_GetResolution__FRiRi(int&, int&);
-void fn_80005388(view*);
-void fn_80006164();
-void fn_80006174();
-void fn_80005288();
+void ENG_SetActiveView__FRC4view(view*);
+void ENG_BeginRenderMode__Fv();
+void ENG_EndRenderMode__Fv();
+void ENG_PageFlip__Fv();
 float Width__5CFontCFPCc(CFont*, const char*); // Width
 void PrintString__5CFontCFRC4viewffPCcffiiiiP5colorP5color(CFont*, const view&, const char*, float x, float y, float scaleX, float scaleY, int, int, int, int,
                  const color&, const color&); // PrintString
@@ -131,9 +131,9 @@ extern "C" void Render__14CLoadingScreenFv(CLoadingScreen* self) {
             self->m_dots[i]->SetPosition(places[place & 7].x, places[place & 7].y);
         }
     }
-    fn_80005388(&self->m_view);
+    ENG_SetActiveView__FRC4view(&self->m_view);
     if (_g_Game->m_platform->m_isRendering == 0) {
-        fn_80006164();
+        ENG_BeginRenderMode__Fv();
     }
     char english[] = "Loading";
     char french[] = "Chargement";
@@ -153,7 +153,7 @@ extern "C" void Render__14CLoadingScreenFv(CLoadingScreen* self) {
     fn_800AD6B0(&lbl_803038D8, 1, 99999, 99999, 99999, 99999);
     if (_g_Game->m_platform->m_isRendering == 0) {
         Render__5CFontFPC6CLeveli(0, 1);
-        fn_80006174();
-        fn_80005288();
+        ENG_EndRenderMode__Fv();
+        ENG_PageFlip__Fv();
     }
 }

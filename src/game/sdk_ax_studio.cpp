@@ -22,7 +22,8 @@ static s32 rightResidueB;
 static s32 surroundResidueB;
 
 // 0x80018CE0
-u32 fn_80018CE0() { return (u32)studio; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 __AXGetStudio() { return (u32)studio; }
 
 #define FADE(channel, residue)                    \
     if ((step = residue / FRAME_SAMPLES) != 0) {                                   \
@@ -40,7 +41,8 @@ u32 fn_80018CE0() { return (u32)studio; }
     }
 
 // 0x80018CEC
-void fn_80018CEC() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXPrintStudio() {
     s32 step;
     FADE(0, leftResidue)
     FADE(1, rightResidue)
@@ -51,19 +53,22 @@ void fn_80018CEC() {
     FADE(6, leftResidueB)
     FADE(7, rightResidueB)
     FADE(8, surroundResidueB)
-    fn_80031814(studio, sizeof(studio));
+    DCFlushRange(studio, sizeof(studio));
 }
 
 // 0x800190E4
-void fn_800190E4() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXSPBInit() {
     leftResidue = rightResidue = surroundResidue = leftResidueA = rightResidueA = surroundResidueA = leftResidueB = rightResidueB = surroundResidueB = 0;
 }
 
 // 0x80019110
-void fn_80019110() {}
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXSPBQuit() {}
 
 // 0x80019114: a voice stops, so its last samples have to fade out
-void fn_80019114(VoiceBlock* block) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXDepopVoice(VoiceBlock* block) {
     leftResidue += (s16)block->residue[0];
     leftResidueA += (s16)block->residue[1];
     leftResidueB += (s16)block->residue[2];

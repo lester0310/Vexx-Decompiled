@@ -79,20 +79,20 @@ extern f32 s_LODBias __asm__("lbl_8029CAEC");
 extern const BitmapFormatInfo s_FormatInfo[] __asm__("lbl_80270420");
 
 int ENG_GetAlphaBlendEnable(void);
-void DCFlushRange(void*, u32) __asm__("fn_80031814");
+void DCFlushRange(void*, u32) __asm__("DCFlushRange");
 
-void GXSetNumChans(u8) __asm__("fn_8002C3C4");
-void GXSetNumTexGens(u8) __asm__("fn_8002A56C");
-void GXSetNumTevStages(u8) __asm__("fn_8002E6E8");
-void GXSetTevOp(int stage, int mode) __asm__("fn_8002DCE4");
-void GXSetTevOrder(int stage, int coordinate, int map, int color) __asm__("fn_8002E50C");
-void GXSetTexCoordGen2(int, int, int, u32, u8, u32) __asm__("fn_8002A29C");
-void GXInitTexObj(GXTexObj*, void*, u16, u16, int, int, int, u8) __asm__("fn_8002C87C");
-void GXInitTexObjCI(GXTexObj*, void*, u16, u16, int, int, int, u8, u32) __asm__("fn_8002CAF0");
-void GXInitTexObjLOD(GXTexObj*, int, int, f32, f32, f32, u8, u8, int) __asm__("fn_8002CB38");
-void GXInitTlutObj(GXTlutObj*, void*, int, u16) __asm__("fn_8002CED0");
-void GXLoadTlut(GXTlutObj*, u32) __asm__("fn_8002CF18");
-void GXLoadTexObj(GXTexObj*, int) __asm__("fn_8002CE7C");
+void GXSetNumChans(u8) __asm__("GXSetNumChans");
+void GXSetNumTexGens(u8) __asm__("GXSetNumTexGens");
+void GXSetNumTevStages(u8) __asm__("GXSetNumTevStages");
+void GXSetTevOp(int stage, int mode) __asm__("GXSetTevOp");
+void GXSetTevOrder(int stage, int coordinate, int map, int color) __asm__("GXSetTevOrder");
+void GXSetTexCoordGen2(int, int, int, u32, u8, u32) __asm__("GXSetTexCoordGen2");
+void GXInitTexObj(GXTexObj*, void*, u16, u16, int, int, int, u8) __asm__("GXInitTexObj");
+void GXInitTexObjCI(GXTexObj*, void*, u16, u16, int, int, int, u8, u32) __asm__("GXInitTexObjCI");
+void GXInitTexObjLOD(GXTexObj*, int, int, f32, f32, f32, u8, u8, int) __asm__("GXInitTexObjLOD");
+void GXInitTlutObj(GXTlutObj*, void*, int, u16) __asm__("GXInitTlutObj");
+void GXLoadTlut(GXTlutObj*, u32) __asm__("GXLoadTlut");
+void GXLoadTexObj(GXTexObj*, int) __asm__("GXLoadTexObj");
 }
 
 void* operator new(unsigned int, const char* file, int line) __asm__("fn_801386E4");
@@ -104,20 +104,20 @@ static const int s_TexMaps[VRAM_MAX_STAGES] = { 0, 1, 2, 3, 4, 5, 6, 7 };
 static const u32 s_Tluts[VRAM_MAX_STAGES] = { 0, 1, 2, 3, 4, 5, 6, 7 };
 
 extern "C" {
-s32 fn_8000CAA4(x_bitmap*);                                                       // AddTexture
-void fn_8000CB58(x_bitmap*, s32 stage, GXTexObj*, GXTlutObj*, xbool* pUseTlut);   // InitTexture
-void fn_8000CF6C(x_bitmap*, s32 stage, xbool textureOnly);                        // VRAM_GC_Activate
-void fn_8000D0A8(void);                                                           // VRAM_Init
-void fn_8000D124(void);                                                           // VRAM_Kill
-void fn_8000D15C(x_bitmap*);                                                      // VRAM_Register
+s32 VRAM_AddTexture__FP8x_bitmap(x_bitmap*);                                                       // AddTexture
+void VRAM_InitTextureObject__FP8x_bitmapiP8GXTexObjP9GXTlutObjPi(x_bitmap*, s32 stage, GXTexObj*, GXTlutObj*, xbool* pUseTlut);   // InitTexture
+void VRAM_LoadTexture__FP8x_bitmapii(x_bitmap*, s32 stage, xbool textureOnly);                        // VRAM_GC_Activate
+void VRAM_Init__Fv(void);                                                           // VRAM_Init
+void VRAM_KillModule__Fv(void);                                                           // VRAM_Kill
+void VRAM_Register__FR8x_bitmap(x_bitmap*);                                                      // VRAM_Register
 void VRAM_UnRegister__FR8x_bitmap(x_bitmap*);                                                      // VRAM_UnRegister
-void fn_8000D1D4(x_bitmap*);                                                      // VRAM_Activate
-void fn_8000D1FC(x_bitmap*, s32 stage);                                           // VRAM_Activate, with a stage
-void fn_8000D220(x_bitmap*, s32 stage);                                           // VRAM_Activate, texture only
-void fn_8000D244(s32 stage);                                                      // VRAM_Deactivate
-void fn_8000D26C(s32 u, s32 v, s32 stage);                                        // VRAM_SetWrapMode, with a stage
-void fn_8000D2D0(s32 u, s32 v);                                                   // VRAM_SetWrapMode
-void fn_8000D32C(f32 bias);                                                       // GC_SetMipK
+void VRAM_Activate__FRC8x_bitmap(x_bitmap*);                                                      // VRAM_Activate
+void VRAM_ActivateStage__FRC8x_bitmapi(x_bitmap*, s32 stage);                                           // VRAM_Activate, with a stage
+void VRAM_ActivateTextureOnly__FP8x_bitmapi(x_bitmap*, s32 stage);                                           // VRAM_Activate, texture only
+void VRAM_DeactivateStage__Fi(s32 stage);                                                      // VRAM_Deactivate
+void VRAM_SetStageWrapMode__Fiii(s32 u, s32 v, s32 stage);                                        // VRAM_SetWrapMode, with a stage
+void VRAM_SetWrapMode__Fii(s32 u, s32 v);                                                   // VRAM_SetWrapMode
+void VRAM_SetLODBias__Ff(f32 bias);                                                       // GC_SetMipK
 }
 
 static inline s32 FindFreeTexture()
@@ -131,7 +131,8 @@ static inline s32 FindFreeTexture()
 }
 
 // 0x8000CAA4: give the bitmap a texture slot and write its data out of the cache
-s32 fn_8000CAA4(x_bitmap* pBitmap)
+// Name INFERRED (not recovered): describes what the code does.
+s32 VRAM_AddTexture__FP8x_bitmap(x_bitmap* pBitmap)
 {
     s32 id = FindFreeTexture();
     if (id == -1)
@@ -153,7 +154,8 @@ s32 fn_8000CAA4(x_bitmap* pBitmap)
 //   the last three registers rotate. The first block moves colors up, the second keeps pTexture ahead of it.
 // The original most likely had macros here. Their names and exact extent are not in the binary: the second block could
 // also hold only the last GXInitTexObj or GXInitTexObjLOD call. Replace the blocks if the real macros are found.
-void fn_8000CB58(x_bitmap* pBitmap, s32 stage, GXTexObj* pTexture, GXTlutObj* pTlut, xbool* pUseTlut)
+// Name INFERRED (not recovered): describes what the code does.
+void VRAM_InitTextureObject__FP8x_bitmapiP8GXTexObjP9GXTlutObjPi(x_bitmap* pBitmap, s32 stage, GXTexObj* pTexture, GXTlutObj* pTlut, xbool* pUseTlut)
 {
     int minFilter;
     xbool sharp;
@@ -243,7 +245,8 @@ void fn_8000CB58(x_bitmap* pBitmap, s32 stage, GXTexObj* pTexture, GXTlutObj* pT
 }
 
 // 0x8000CF6C: load a registered bitmap as the texture of a stage
-void fn_8000CF6C(x_bitmap* pBitmap, s32 stage, xbool textureOnly)
+// Name INFERRED (not recovered): describes what the code does.
+void VRAM_LoadTexture__FP8x_bitmapii(x_bitmap* pBitmap, s32 stage, xbool textureOnly)
 {
     if (ENG_GetAlphaBlendEnable() == 1)
         return;
@@ -267,14 +270,14 @@ void fn_8000CF6C(x_bitmap* pBitmap, s32 stage, xbool textureOnly)
     GXTexObj texture;
     GXTlutObj tlut;
     xbool useTlut;
-    fn_8000CB58(pBitmap, stage, &texture, &tlut, &useTlut);
+    VRAM_InitTextureObject__FP8x_bitmapiP8GXTexObjP9GXTlutObjPi(pBitmap, stage, &texture, &tlut, &useTlut);
     if (useTlut)
         GXLoadTlut(&tlut, s_Tluts[stage]);
     GXLoadTexObj(&texture, s_TexMaps[stage]);
 }
 
 // 0x8000D0A8
-void fn_8000D0A8(void)
+void VRAM_Init__Fv(void)
 {
     s_pVRAM = new ("", 0) TextureMemory;
     x_memset(s_pVRAM, 0, sizeof(TextureMemory));
@@ -287,17 +290,18 @@ void fn_8000D0A8(void)
 }
 
 // 0x8000D124
-void fn_8000D124(void)
+// Name INFERRED (not recovered): describes what the code does.
+void VRAM_KillModule__Fv(void)
 {
     x_free(s_pVRAM);
     s_pVRAM = 0;
 }
 
 // 0x8000D15C
-void fn_8000D15C(x_bitmap* pBitmap)
+void VRAM_Register__FR8x_bitmap(x_bitmap* pBitmap)
 {
     if (pBitmap->m_VRAMID == -1)
-        pBitmap->m_VRAMID = fn_8000CAA4(pBitmap);
+        pBitmap->m_VRAMID = VRAM_AddTexture__FP8x_bitmap(pBitmap);
 }
 
 // 0x8000D198
@@ -312,32 +316,34 @@ void VRAM_UnRegister__FR8x_bitmap(x_bitmap* pBitmap)
 }
 
 // 0x8000D1D4
-void fn_8000D1D4(x_bitmap* pBitmap)
+void VRAM_Activate__FRC8x_bitmap(x_bitmap* pBitmap)
 {
-    fn_8000CF6C(pBitmap, 0, 0);
+    VRAM_LoadTexture__FP8x_bitmapii(pBitmap, 0, 0);
 }
 
 // 0x8000D1FC
-void fn_8000D1FC(x_bitmap* pBitmap, s32 stage)
+void VRAM_ActivateStage__FRC8x_bitmapi(x_bitmap* pBitmap, s32 stage)
 {
-    fn_8000CF6C(pBitmap, stage, 0);
+    VRAM_LoadTexture__FP8x_bitmapii(pBitmap, stage, 0);
 }
 
 // 0x8000D220
-void fn_8000D220(x_bitmap* pBitmap, s32 stage)
+// Name INFERRED (not recovered): describes what the code does.
+void VRAM_ActivateTextureOnly__FP8x_bitmapi(x_bitmap* pBitmap, s32 stage)
 {
-    fn_8000CF6C(pBitmap, stage, 1);
+    VRAM_LoadTexture__FP8x_bitmapii(pBitmap, stage, 1);
 }
 
 // 0x8000D244
-void fn_8000D244(s32 stage)
+void VRAM_DeactivateStage__Fi(s32 stage)
 {
     if (s_pVRAM->Stages[stage].VRAMID != -1)
         s_pVRAM->Stages[stage].VRAMID = -1;
 }
 
 // 0x8000D26C: 0 clamps, 1 repeats, 2 mirrors; other values leave the mode unchanged
-void fn_8000D26C(s32 u, s32 v, s32 stage)
+// Name INFERRED (not recovered): describes what the code does.
+void VRAM_SetStageWrapMode__Fiii(s32 u, s32 v, s32 stage)
 {
     TextureStage* pStage = &s_pVRAM->Stages[stage];
     switch (u)
@@ -355,7 +361,7 @@ void fn_8000D26C(s32 u, s32 v, s32 stage)
 }
 
 // 0x8000D2D0
-void fn_8000D2D0(s32 u, s32 v)
+void VRAM_SetWrapMode__Fii(s32 u, s32 v)
 {
     TextureStage* pStage = &s_pVRAM->Stages[0];
     switch (u)
@@ -373,7 +379,8 @@ void fn_8000D2D0(s32 u, s32 v)
 }
 
 // 0x8000D32C
-void fn_8000D32C(f32 bias)
+// Name INFERRED (not recovered): describes what the code does.
+void VRAM_SetLODBias__Ff(f32 bias)
 {
     s_LODBias = bias;
     if (s_LODBias < -3.95f)

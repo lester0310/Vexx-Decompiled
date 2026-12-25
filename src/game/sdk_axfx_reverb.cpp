@@ -41,7 +41,7 @@ extern s32 lbl_802A68D8[4];             // delay line lengths
 extern void* (*lbl_803201B8)(u32 size); // allocate
 extern void (*lbl_803201BC)(void*);     // free
 
-void* fn_8003C3E8(void* destination, int value, u32 length);
+void* memset(void* destination, int value, u32 length);
 float fn_80153704(float base, float exponent);
 
 static inline void SetDelay(DelayLine* line, s32 lag) {
@@ -53,7 +53,7 @@ static inline void SetDelay(DelayLine* line, s32 lag) {
 static inline void CreateDelay(DelayLine* line, s32 length) {
     line->length = length * 4;
     line->inputs = (float*)lbl_803201B8(length * 4);
-    fn_8003C3E8(line->inputs, 0, length * 4);
+    memset(line->inputs, 0, length * 4);
     line->lastOutput = 0.0f;
     SetDelay(line, length >> 1);
     line->inPoint = 0;
@@ -69,7 +69,7 @@ int fn_8014FC68(Reverb* reverb, float coloration, float time, float mix, float d
     if (coloration < 0.0f || coloration > 1.0f || time < 0.01f || time > 10.0f || mix < 0.0f || mix > 1.0f ||
         damping < 0.0f || damping > 1.0f || preDelay < 0.0f || preDelay > 0.1f)
         return 0;
-    fn_8003C3E8(reverb, 0, sizeof(Reverb));
+    memset(reverb, 0, sizeof(Reverb));
     for (k = 0; k < 3; k++) {
         for (i = 0; i < 2; i++) {
             CreateDelay(&reverb->comb[i + k * 2], lbl_802A68D8[i] + 2);
@@ -92,7 +92,7 @@ int fn_8014FC68(Reverb* reverb, float coloration, float time, float mix, float d
         reverb->preDelayTime = 32000.0f * preDelay;
         for (i = 0; i < 3; i++) {
             reverb->preDelayLine[i] = (float*)lbl_803201B8(reverb->preDelayTime * 4);
-            fn_8003C3E8(reverb->preDelayLine[i], 0, reverb->preDelayTime * 4);
+            memset(reverb->preDelayLine[i], 0, reverb->preDelayTime * 4);
             reverb->preDelayPointer[i] = reverb->preDelayLine[i];
         }
     } else {
@@ -411,29 +411,29 @@ void fn_80150610(Reverb* reverb) {
 // 0x8015070C: create the effect
 int fn_8015070C(ReverbEffect* effect) {
     int result;
-    int enabled = fn_80032A14();
+    int enabled = OSDisableInterrupts();
     effect->disabled = 0;
     result = fn_8014FC68(&effect->reverb, effect->coloration, effect->time, effect->mix, effect->damping,
                              effect->preDelay);
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return result;
 }
 
 // 0x80150778: remove the effect
 int fn_80150778(ReverbEffect* effect) {
-    int enabled = fn_80032A14();
+    int enabled = OSDisableInterrupts();
     fn_80150610(&effect->reverb);
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return 1;
 }
 
 // 0x801507C4: apply changed settings
 int fn_801507C4(ReverbEffect* effect) {
-    int enabled = fn_80032A14();
+    int enabled = OSDisableInterrupts();
     effect->disabled = 1;
     fn_80150074(&effect->reverb, effect->coloration, effect->time, effect->mix, effect->damping, effect->preDelay);
     effect->disabled = 0;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return 1;
 }
 

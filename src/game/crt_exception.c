@@ -8,7 +8,7 @@
 #define SMALL_DATA __attribute__((section(".sdata")))
 #define SMALL_BSS __attribute__((section(".sbss")))
 
-void fn_80035590(void) __attribute__((__noreturn__));  // abort
+void abort(void) __attribute__((__noreturn__));  // abort
 void* memset(void*, int, unsigned int);
 
 // From eh-common.h.
@@ -28,7 +28,7 @@ eh_context* fn_80153FC8(void);
 void fn_80153F40(void) { fn_80153F70(); }
 
 // 0x80153F60 (16 bytes): __default_terminate
-void fn_80153F60(void) { fn_80035590(); }
+void fn_80153F60(void) { abort(); }
 
 // __terminate_func
 void (*lbl_80320268)(void) SMALL_DATA = fn_80153F60;

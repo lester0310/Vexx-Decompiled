@@ -74,82 +74,82 @@ extern volatile u32 externalInterface[16] : 0xCC006800;
 extern volatile u32 audioInterface[8] : 0xCC006C00;
 
 // Register accessors
-u32 fn_8001A260();
-void fn_8001A268(u32);
-u32 fn_8001A270();
-void fn_8001A278(u32);
-u32 fn_8001A280();
-void fn_8001A288(u32);
-void fn_8001A2A0();
+u32 PPCMfmsr();
+void PPCMtmsr(u32);
+u32 PPCMfhid0();
+void PPCMthid0(u32);
+u32 PPCMfl2cr();
+void PPCMtl2cr(u32);
+void PPCHalt();
 u32 PPCMfhid2();
 void PPCMthid2(u32);
 
-void fn_800209C8(const char*, ...);
-ExceptionHandler fn_800309F0(u8, ExceptionHandler);
-void fn_800316F8();
+void DBPrintf(const char*, ...);
+ExceptionHandler __OSSetExceptionHandler(u8, ExceptionHandler);
+void __OSStopAudioSystem();
 
 // Caches
-void fn_800317D0();
-void fn_800317E4(void*, u32);
-void fn_80031814(void*, u32);
-void fn_8003187C(void*, u32);
-void fn_800318DC(void*, u32);
-void fn_80031914();
-void fn_80031924();
-void fn_80031938();
-void fn_80031A3C();
-void fn_80031A64(void*, void*, u32);
+void DCEnable();
+void DCInvalidateRange(void*, u32);
+void DCFlushRange(void*, u32);
+void DCFlushRangeNoSync(void*, u32);
+void ICInvalidateRange(void*, u32);
+void ICFlashInvalidate();
+void ICEnable();
+void __LCEnable();
+void LCDisable();
+void LCStoreBlocks(void*, void*, u32);
 
 // Contexts
-void fn_80031E38(Context*, Context*);
-void fn_80031F5C(Context*, Context*, Context*);
-void fn_80032094(Context*);
-Context* fn_800320F0();
-void fn_8003217C(Context*);
-void fn_8003225C(Context*);
-void fn_80032280(Context*);
-void fn_80032528(u8, Context*);
+void __OSLoadFPUContext(Context*, Context*);
+void __OSSaveFPUContext(Context*, Context*, Context*);
+void OSSetCurrentContext(Context*);
+Context* OSGetCurrentContext();
+void OSLoadContext(Context*);
+void OSClearContext(Context*);
+void OSDumpContext(Context*);
+void OSSwitchFPUContext(u8, Context*);
 
 // Errors
-void fn_800325F4(const char*, ...);
-ErrorHandler fn_800327A0(u16, ErrorHandler);
-void fn_800327BC(u16, Context*, u32, u32);
+void OSReport(const char*, ...);
+ErrorHandler OSSetErrorHandler(u16, ErrorHandler);
+void __OSUnhandledException(u16, Context*, u32, u32);
 extern ErrorHandler lbl_80302A10[20];
 
 // Interrupts
-int fn_80032A14();
-int fn_80032A28();
-int fn_80032A3C(int);
-InterruptHandler fn_80032A60(s16, InterruptHandler);
-InterruptHandler fn_80032A7C(s16);
-u32 fn_80032B04(u32, u32);
-u32 fn_80032DDC(u32);
-u32 fn_80032E64(u32);
-void fn_80032EEC(u8, Context*);
-void fn_80033230(u8, Context*);
+int OSDisableInterrupts();
+int OSEnableInterrupts();
+int OSRestoreInterrupts(int);
+InterruptHandler __OSSetInterruptHandler(s16, InterruptHandler);
+InterruptHandler __OSGetInterruptHandler(s16);
+u32 SetInterruptMask(u32, u32);
+u32 __OSMaskInterrupts(u32);
+u32 __OSUnmaskInterrupts(u32);
+void __OSDispatchInterrupt(u8, Context*);
+void ExternalInterruptHandler(u8, Context*);
 
 // Memory and reset
-void fn_80033340();
-void fn_800333C0();
-void fn_80033440(void (*)());
-void fn_80033578(ResetFunction*);
+void Config24MB();
+void Config48MB();
+void RealMode(void (*)());
+void OSRegisterResetFunction(ResetFunction*);
 void Reset(u32);
-void fn_8003366C(u32);
-Settings* fn_80033FB4();
-int fn_80034374(int);
-int fn_800343BC();
+void __OSDoHotReset(u32);
+Settings* __OSLockSram();
+int __OSUnlockSram(int);
+int __OSSyncSram();
 
 // Threads, time and reboot
-s32 fn_80034854();
-s32 fn_80034894();
-void fn_80034D38();
-void fn_80034D68(Thread*);
+s32 OSDisableScheduler();
+s32 OSEnableScheduler();
+void __OSReschedule();
+void OSCancelThread(Thread*);
 s64 OSGetTime();
-u32 fn_80035524();
-void fn_80035694(void*);
-void fn_800356E0(u32, int);
+u32 OSGetTick();
+void Run_80035694(void*);
+void __OSReboot(u32, int);
 
-int fn_80037418(int);
-void* fn_8003C258(void*, const void*, u32);
-void* fn_8003C3E8(void*, int, u32);
+int __PADDisableRecalibration(int);
+void* memcpy(void*, const void*, u32);
+void* memset(void*, int, u32);
 }

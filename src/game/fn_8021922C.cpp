@@ -12,16 +12,16 @@ union WriteGatherPipe {
 
 extern "C" {
 extern GXData* gx;
-void fn_8002ABAC();
-void fn_8002AD3C();
+void __GXSetDirtyState();
+void __GXSendFlushPrim();
 
 #define WRITE_PIPE (*reinterpret_cast<volatile WriteGatherPipe*>(0xCC008000))
 
 void fn_8021922C(void* list, unsigned int size) {
     if (gx->dirtyState)
-        fn_8002ABAC();
+        __GXSetDirtyState();
     if (!gx->hasNoPrimitive)
-        fn_8002AD3C();
+        __GXSendFlushPrim();
     WRITE_PIPE.u8 = 0x40;
     WRITE_PIPE.u32 = reinterpret_cast<unsigned int>(list);
     WRITE_PIPE.u32 = size;

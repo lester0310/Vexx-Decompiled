@@ -1,7 +1,8 @@
-/* fn_8003EA00: __lshrdi3. From GCC 2.95.3, libgcc2.c (L_lshrdi3); licence in libgcc.h. */
+/* __lshrdi3: __lshrdi3. From GCC 2.95.3, libgcc2.c (L_lshrdi3); licence in libgcc.h. */
 
 #include "libgcc.h"
 
+// Name from the official library, identified by use; not in the PS2 symbols.
 DItype
 __lshrdi3 (DItype u, word_type b)
 {

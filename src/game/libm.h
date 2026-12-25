@@ -4,21 +4,21 @@
 #define GAME_LIBM_H
 
 /* The library names, given as the symbols the project uses. */
-#define __ieee754_fmod        fn_8003C6E0
-#define __ieee754_log10       fn_8003CA6C
-#define floor                 fn_8003CB98
-#define cosf                  fn_8003CD04
-#define tanf                  fn_8003CDE0
-#define __ieee754_log         fn_8003CE60
-#define __kernel_cosf         fn_8003D0F0
-#define __kernel_sinf         fn_8003D1D8
-#define __kernel_tanf         fn_8003D284
-#define __ieee754_rem_pio2f   fn_8003D4A8
-#define fabsf                 fn_8003D7F8
-#define __kernel_rem_pio2f    fn_8003D81C
-#define floorf                fn_8003E0A8
-#define scalbnf               fn_8003E180
-#define copysignf             fn_8003E29C
+#define __ieee754_fmod        fmod
+#define __ieee754_log10       log10
+#define floor                 floor
+#define cosf                  cosf
+#define tanf                  tanf
+#define __ieee754_log         log
+#define __kernel_cosf         __kernel_cosf
+#define __kernel_sinf         __kernel_sinf
+#define __kernel_tanf         __kernel_tanf
+#define __ieee754_rem_pio2f   __ieee754_rem_pio2f
+#define fabsf                 fabsf
+#define __kernel_rem_pio2f    __kernel_rem_pio2f
+#define floorf                floorf
+#define scalbnf               scalbnf
+#define copysignf             copysignf
 #define __ieee754_powf        fn_80153704
 #define __ieee754_sqrtf       fn_80153E34
 

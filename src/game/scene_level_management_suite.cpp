@@ -393,8 +393,8 @@ void fn_800C00D4(CActor*, float seconds);   // CActor::UpdateDelay
 int FindFileName__18CPerformanceGroupsCFPCc(PerformanceGroups*, const char*);   // CPerformanceGroups::FindFileName
 int PlayGroup__18CPerformanceGroupsFiR6CLevel(PerformanceGroups*, int, Level*);   // CPerformanceGroups::Play
 void LoadIndex__18CPerformanceGroupsFPCc(PerformanceGroups*, const char*);
-void fn_80042FBC(Game*, const char*);
-Level* fn_80043970(Game*, int id);          // CGame::FindLevel
+void SetPreviousLevelName__5CGameFPCc(Game*, const char*);
+Level* FindLevelById__5CGameFi(Game*, int id);          // CGame::FindLevel
 void CGame_MoveLevelToStandby(Game*, Level*);
 void SuppressSound__7CSoundsFQ27CSounds19eSoundSuppressState(Sounds*, int);             // CSounds::SuppressSound
 void CSounds_UnSuppressSound(Sounds*);
@@ -456,7 +456,7 @@ void Render__13CAlphaManagerFRC7matrix4(AlphaManager*, const Matrix4&);
 void fn_800E7A60(Portals*, Camera*);
 void CMaterialManager_DeferredPreRender(MaterialManager*);
 void CVisibility_DrawPVSStats(Visibility*);
-void fn_80005388(const View*);
+void ENG_SetActiveView__FRC4view(const View*);
 void ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(ActorGrid*, QuickVector<CActor*>&, const Box&, int kinds);
 void ListActors__20CActorCollisionGridsCFR22CQuickVector_P6CActor_RC7vector3i(ActorGrid*, QuickVector<Region*>*, const Vector3&, int kinds);
 void ListNearPortalRenderingActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(ActorGrid*, QuickVector<CActor*>* normal, QuickVector<CActor*>* special, const Vector3&);
@@ -1247,7 +1247,7 @@ void Setup__6CLevelFv(Level* level) {
             AddMenuMicrophone__6CLevelFv(level);
     }
     if (FollowBehavior__13CJinxedCameraCFv(level) & 1)
-        fn_80042FBC(_g_Game, level->fileName.data);
+        SetPreviousLevelName__5CGameFPCc(_g_Game, level->fileName.data);
 }
 
 // CLevel::SetupWorldCollisionOctree
@@ -1998,9 +1998,9 @@ void fn_8004C7D0(Level*, Camera* camera) {
                 view.SetXFOV(lbl_8030A8BC.fieldOfView * 0.017453292f);
             if (lbl_8030A8BC.changeLimits)
                 view.SetZLimits(lbl_8030A8BC.nearLimit, lbl_8030A8BC.farLimit);
-            fn_80005388(&view);
+            ENG_SetActiveView__FRC4view(&view);
         } else {
-            fn_80005388(&camera->CurrentView());
+            ENG_SetActiveView__FRC4view(&camera->CurrentView());
         }
     }
 }
@@ -2592,7 +2592,7 @@ void fn_80050268(Level* level, int standby) {
             SendToAll(level, 28, 0, &reason);
             Vector<int>& children = level->standbyChildren;
             for (int* it = children.first; it != children.last; ++it) {
-                Level* child = fn_80043970(game, *it);
+                Level* child = FindLevelById__5CGameFi(game, *it);
                 if (child)
                     fn_80050268(child, 1);
             }

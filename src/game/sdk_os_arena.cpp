@@ -6,11 +6,15 @@ void* lbl_80320508;                     // arena high address
 void* lbl_8031FF88 = (void*)-1;         // arena low address
 
 // 0x8003151C
-void* fn_8003151C() { return lbl_80320508; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void* OSGetArenaHi() { return lbl_80320508; }
 // 0x80031524
-void* fn_80031524() { return lbl_8031FF88; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void* OSGetArenaLo() { return lbl_8031FF88; }
 // 0x8003152C
-void fn_8003152C(void* address) { lbl_80320508 = address; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSSetArenaHi(void* address) { lbl_80320508 = address; }
 // 0x80031534
-void fn_80031534(void* address) { lbl_8031FF88 = address; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSSetArenaLo(void* address) { lbl_8031FF88 = address; }
 }

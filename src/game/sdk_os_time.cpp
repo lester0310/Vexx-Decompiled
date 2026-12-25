@@ -22,20 +22,22 @@ asm s64 OSGetTime() {
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): reads the time base
-asm u32 fn_80035524() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm u32 OSGetTick() {
     nofralloc
     mftb r3, 268
     blr
 }
 
 // 0x8003552C: time since the epoch
-s64 fn_8003552C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+s64 __OSGetSystemTime() {
     int enabled;
     s64 time;
     s64* offset = &systemTime;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     time = *offset + OSGetTime();
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return time;
 }
 }

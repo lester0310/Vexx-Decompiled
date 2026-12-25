@@ -12,8 +12,8 @@ void fn_80012624(int,int,int,int,int,int);
 void fn_80012AD8(Color,float,float,float,float,float,float,float,float,float);
 void *ENG_GetActiveView__Fv();
 void GetZLimits__C4viewRfT1(void*,float*,float*);
-void fn_8002E71C(int,Color,float,float,float,float);
-void fn_8002E1F4(int,Color);
+void GXSetFog(int,Color,float,float,float,float);
+void GXSetTevKColor(int,Color);
 void fn_80013D28(int,int) {}
 void fn_80013D2C(int) {_s_bEND_FogLocked=0;}
 void ENG_SetFogLocked__Fi(int locked){_s_bEND_FogLocked=locked;}
@@ -28,9 +28,9 @@ void fn_80013E98(){Color color;
   unsigned packed=lbl_802E7DDC.Get();
   color.r=packed>>24;color.g=(packed&0x00ff0000)>>16;color.b=(packed&0x0000ff00)>>8;color.a=255;
   float nearZ,farZ;GetZLimits__C4viewRfT1(ENG_GetActiveView__Fv(),&nearZ,&farZ);
-  fn_8002E71C(lbl_80258D0C[lbl_802E7DB0.Get()],color,
+  GXSetFog(lbl_80258D0C[lbl_802E7DB0.Get()],color,
    ((float*)lbl_802E7E08.value)[lbl_802E7E08.index],((float*)lbl_802E7E34.value)[lbl_802E7E34.index],nearZ,farZ);
- }else{color.r=0;color.g=0;color.b=0;color.a=0;fn_8002E71C(0,color,0.0f,1.0f,0.1f,1.0f);}
+ }else{color.r=0;color.g=0;color.b=0;color.a=0;GXSetFog(0,color,0.0f,1.0f,0.1f,1.0f);}
 }
 struct Color4 { unsigned char c[4]; };
 extern unsigned char lbl_8029CB34;
@@ -86,9 +86,9 @@ case 16:break;case 15:lbl_8029CB43=(int)(value*lbl_80258CA4);break;
 }}
 inline static bool different(const Color4&a,const Color4&b){return a.c[0]!=b.c[0] || a.c[1]!=b.c[1] || a.c[2]!=b.c[2] || a.c[3]!=b.c[3];}
 void fn_800142B8(int force){
-if(force || ((Color4*)&lbl_8029CB44)->c[0]!=((Color4*)&lbl_8029CB34)->c[0] || ((Color4*)&lbl_8029CB44)->c[1]!=((Color4*)&lbl_8029CB34)->c[1] || ((Color4*)&lbl_8029CB44)->c[2]!=((Color4*)&lbl_8029CB34)->c[2] || ((Color4*)&lbl_8029CB44)->c[3]!=((Color4*)&lbl_8029CB34)->c[3]){fn_8002E1F4(0,*(Color*)&lbl_8029CB34);*(Color4*)&lbl_8029CB44=*(Color4*)&lbl_8029CB34;}
-if(force || ((Color4*)&lbl_8029CB48)->c[0]!=((Color4*)&lbl_8029CB38)->c[0] || ((Color4*)&lbl_8029CB48)->c[1]!=((Color4*)&lbl_8029CB38)->c[1] || ((Color4*)&lbl_8029CB48)->c[2]!=((Color4*)&lbl_8029CB38)->c[2] || ((Color4*)&lbl_8029CB48)->c[3]!=((Color4*)&lbl_8029CB38)->c[3]){fn_8002E1F4(1,*(Color*)&lbl_8029CB38);*(Color4*)&lbl_8029CB48=*(Color4*)&lbl_8029CB38;}
-if(force || ((Color4*)&lbl_8029CB4C)->c[0]!=((Color4*)&lbl_8029CB3C)->c[0] || ((Color4*)&lbl_8029CB4C)->c[1]!=((Color4*)&lbl_8029CB3C)->c[1] || ((Color4*)&lbl_8029CB4C)->c[2]!=((Color4*)&lbl_8029CB3C)->c[2] || ((Color4*)&lbl_8029CB4C)->c[3]!=((Color4*)&lbl_8029CB3C)->c[3]){fn_8002E1F4(2,*(Color*)&lbl_8029CB3C);*(Color4*)&lbl_8029CB48=*(Color4*)&lbl_8029CB38;}
-if(force || ((Color4*)&lbl_8029CB50)->c[0]!=((Color4*)&lbl_8029CB40)->c[0] || ((Color4*)&lbl_8029CB50)->c[1]!=((Color4*)&lbl_8029CB40)->c[1] || ((Color4*)&lbl_8029CB50)->c[2]!=((Color4*)&lbl_8029CB40)->c[2] || ((Color4*)&lbl_8029CB50)->c[3]!=((Color4*)&lbl_8029CB40)->c[3]){fn_8002E1F4(3,*(Color*)&lbl_8029CB40);*(Color4*)&lbl_8029CB50=*(Color4*)&lbl_8029CB40;}
+if(force || ((Color4*)&lbl_8029CB44)->c[0]!=((Color4*)&lbl_8029CB34)->c[0] || ((Color4*)&lbl_8029CB44)->c[1]!=((Color4*)&lbl_8029CB34)->c[1] || ((Color4*)&lbl_8029CB44)->c[2]!=((Color4*)&lbl_8029CB34)->c[2] || ((Color4*)&lbl_8029CB44)->c[3]!=((Color4*)&lbl_8029CB34)->c[3]){GXSetTevKColor(0,*(Color*)&lbl_8029CB34);*(Color4*)&lbl_8029CB44=*(Color4*)&lbl_8029CB34;}
+if(force || ((Color4*)&lbl_8029CB48)->c[0]!=((Color4*)&lbl_8029CB38)->c[0] || ((Color4*)&lbl_8029CB48)->c[1]!=((Color4*)&lbl_8029CB38)->c[1] || ((Color4*)&lbl_8029CB48)->c[2]!=((Color4*)&lbl_8029CB38)->c[2] || ((Color4*)&lbl_8029CB48)->c[3]!=((Color4*)&lbl_8029CB38)->c[3]){GXSetTevKColor(1,*(Color*)&lbl_8029CB38);*(Color4*)&lbl_8029CB48=*(Color4*)&lbl_8029CB38;}
+if(force || ((Color4*)&lbl_8029CB4C)->c[0]!=((Color4*)&lbl_8029CB3C)->c[0] || ((Color4*)&lbl_8029CB4C)->c[1]!=((Color4*)&lbl_8029CB3C)->c[1] || ((Color4*)&lbl_8029CB4C)->c[2]!=((Color4*)&lbl_8029CB3C)->c[2] || ((Color4*)&lbl_8029CB4C)->c[3]!=((Color4*)&lbl_8029CB3C)->c[3]){GXSetTevKColor(2,*(Color*)&lbl_8029CB3C);*(Color4*)&lbl_8029CB48=*(Color4*)&lbl_8029CB38;}
+if(force || ((Color4*)&lbl_8029CB50)->c[0]!=((Color4*)&lbl_8029CB40)->c[0] || ((Color4*)&lbl_8029CB50)->c[1]!=((Color4*)&lbl_8029CB40)->c[1] || ((Color4*)&lbl_8029CB50)->c[2]!=((Color4*)&lbl_8029CB40)->c[2] || ((Color4*)&lbl_8029CB50)->c[3]!=((Color4*)&lbl_8029CB40)->c[3]){GXSetTevKColor(3,*(Color*)&lbl_8029CB40);*(Color4*)&lbl_8029CB50=*(Color4*)&lbl_8029CB40;}
 }
 }

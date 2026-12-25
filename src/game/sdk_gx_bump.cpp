@@ -7,7 +7,8 @@
 extern "C" {
 
 // 0x8002D614: indirect lookup of a stage
-void fn_8002D614(int stage, int source, int format, int bias, int matrix, int wrapS, int wrapT, u8 addPrevious, u8 plainLevel, int alpha) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetTevIndirect(int stage, int source, int format, int bias, int matrix, int wrapS, int wrapT, u8 addPrevious, u8 plainLevel, int alpha) {
     u32 value;
     value = 0;
     SET_FIELD(value, 2, 0, source);
@@ -25,7 +26,8 @@ void fn_8002D614(int stage, int source, int format, int bias, int matrix, int wr
 }
 
 // 0x8002D6B0: indirect texture matrix
-void fn_8002D6B0(int id, const f32 matrix[2][3], s8 scale) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetIndTexMtx(int id, const f32 matrix[2][3], s8 scale) {
     u32 value;
     u32 index;
     int fixed[6];
@@ -78,7 +80,8 @@ void fn_8002D6B0(int id, const f32 matrix[2][3], s8 scale) {
 }
 
 // 0x8002D810
-void fn_8002D810(int stage, int scaleS, int scaleT) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetIndTexCoordScale(int stage, int scaleS, int scaleT) {
     switch (stage) {
     case 0:
         SET_FIELD(gx->indirectScale0, 4, 0, scaleS);
@@ -109,7 +112,8 @@ void fn_8002D810(int stage, int scaleS, int scaleT) {
 }
 
 // 0x8002D9E4
-void fn_8002D9E4(int stage, int coordinate, int map) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetIndTexOrder(int stage, int coordinate, int map) {
     switch (stage) {
     case 0:
         SET_FIELD(gx->indirectOrder, 3, 0, map);
@@ -134,28 +138,32 @@ void fn_8002D9E4(int stage, int coordinate, int map) {
 }
 
 // 0x8002DB1C
-void fn_8002DB1C(u8 count) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetNumIndStages(u8 count) {
     SET_FIELD(gx->generalMode, 3, 16, count);
     gx->dirty |= 6;
 }
 
 #pragma dont_inline on
 // 0x8002DB48
-void fn_8002DB48(int stage) {
-    fn_8002D614(stage, 0, 0, 0, 0, 0, 0, 0, 0, 0);
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetTevDirect(int stage) {
+    GXSetTevIndirect(stage, 0, 0, 0, 0, 0, 0, 0, 0, 0);
 }
 
 // 0x8002DB90
-void fn_8002DB90(int stage, int source, u8 isSigned, u8 replaces, int matrix) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetTevIndWarp(int stage, int source, u8 isSigned, u8 replaces, int matrix) {
     int wrap;
     wrap = replaces ? 6 : 0;
-    fn_8002D614(stage, source, 0, isSigned ? 7 : 0, matrix, wrap, wrap, 0, 0, 0);
+    GXSetTevIndirect(stage, source, 0, isSigned ? 7 : 0, matrix, wrap, wrap, 0, 0, 0);
 }
 
 #pragma dont_inline reset
 
 // 0x8002DBF4
-void fn_8002DBF4() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __GXUpdateBPMask() {
     u32 i;
     u32 map;
     u32 maps;

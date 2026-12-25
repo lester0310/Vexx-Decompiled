@@ -14,37 +14,42 @@ struct DebugInterface {
 extern "C" {
 extern DebugInterface* lbl_80320358;
 extern int lbl_8032035C;
-void fn_8002099C();
+void __DBExceptionDestination();
 
 // 0x8002092C
-void fn_8002092C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void DBInit() {
     lbl_80320358 = (DebugInterface*)0x80000040;
-    lbl_80320358->destination = (void*)((u32)fn_8002099C - 0x80000000);
+    lbl_80320358->destination = (void*)((u32)__DBExceptionDestination - 0x80000000);
     lbl_8032035C = 1;
 }
 
 // 0x80020954: shows the context of an exception
-void fn_80020954() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __DBExceptionDestinationAux() {
     u32* address = (u32*)0x000000C0; // address translation is off here
     Context* context;
     context = (Context*)(*address + 0x80000000);
-    fn_800325F4("DBExceptionDestination\n");
-    fn_80032280(context);
-    fn_8001A2A0();
+    OSReport("DBExceptionDestination\n");
+    OSDumpContext(context);
+    PPCHalt();
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): turns address translation on in MSR
-asm void fn_8002099C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void __DBExceptionDestination() {
     nofralloc
     mfmsr r3
     ori r3, r3, 0x30
     mtmsr r3
-    b fn_80020954
+    b __DBExceptionDestinationAux
 }
 
 // 0x800209AC
-int fn_800209AC(u8 exception) { return (int)(lbl_80320358->exceptionMask & (1 << exception)); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+int __DBIsExceptionMarked(u8 exception) { return (int)(lbl_80320358->exceptionMask & (1 << exception)); }
 
 // 0x800209C8: debug output, empty in the released library
-void fn_800209C8(const char*, ...) {}
+// Name from the official library, identified by use; not in the PS2 symbols.
+void DBPrintf(const char*, ...) {}
 }

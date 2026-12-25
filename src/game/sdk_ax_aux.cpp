@@ -23,7 +23,8 @@ static u32 surroundReadFrame;
 static u32 userFrame;
 
 // 0x80017A5C
-void fn_80017A5C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXAuxInit() {
     u32 i;
     s32* a;
     s32* b;
@@ -45,13 +46,15 @@ void fn_80017A5C() {
 }
 
 // 0x80017B40
-void fn_80017B40() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXAuxQuit() {
     callbackA = 0;
     callbackB = 0;
 }
 
 // 0x80017B50
-void fn_80017B50(u32* address) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXGetAuxAInput(u32* address) {
     if (callbackA)
         *address = (u32)samplesA[writeFrame][0];
     else
@@ -59,22 +62,28 @@ void fn_80017B50(u32* address) {
 }
 
 // 0x80017B84
-void fn_80017B84(u32* address) { *address = (u32)samplesB[writeFrame][2]; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXGetAuxAInputDpl2(u32* address) { *address = (u32)samplesB[writeFrame][2]; }
 
 // 0x80017BA4
-void fn_80017BA4(u32* address) { *address = (u32)samplesA[readFrame][0]; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXGetAuxAOutput(u32* address) { *address = (u32)samplesA[readFrame][0]; }
 
 // 0x80017BC0
-void fn_80017BC0(u32* address) { *address = (u32)samplesA[readFrame][1]; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXGetAuxAOutputDpl2R(u32* address) { *address = (u32)samplesA[readFrame][1]; }
 
 // 0x80017BE0
-void fn_80017BE0(u32* address) { *address = (u32)samplesA[readFrame][2]; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXGetAuxAOutputDpl2Ls(u32* address) { *address = (u32)samplesA[readFrame][2]; }
 
 // 0x80017C00
-void fn_80017C00(u32* address) { *address = (u32)samplesB[readFrame][2]; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXGetAuxAOutputDpl2Rs(u32* address) { *address = (u32)samplesB[readFrame][2]; }
 
 // 0x80017C20
-void fn_80017C20(u32* address) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXGetAuxBInput(u32* address) {
     if (callbackB)
         *address = (u32)samplesB[writeFrame][0];
     else
@@ -82,16 +91,20 @@ void fn_80017C20(u32* address) {
 }
 
 // 0x80017C54
-void fn_80017C54(u32* address) { *address = (u32)samplesB[readFrame][0]; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXGetAuxBOutput(u32* address) { *address = (u32)samplesB[readFrame][0]; }
 
 // 0x80017C70
-void fn_80017C70(u32* address) { *address = (u32)samplesB[surroundWriteFrame][0]; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXGetAuxBForDPL2(u32* address) { *address = (u32)samplesB[surroundWriteFrame][0]; }
 
 // 0x80017C8C
-void fn_80017C8C(u32* address) { *address = (u32)samplesB[surroundReadFrame][0]; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXGetAuxBOutputDPL2(u32* address) { *address = (u32)samplesB[surroundReadFrame][0]; }
 
 // 0x80017CA8: let the user process a frame of each bus
-void fn_80017CA8() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXProcessAux() {
     writeA = samplesA[writeFrame][0];
     readA = samplesA[readFrame][0];
     writeB = samplesB[writeFrame][0];
@@ -103,19 +116,19 @@ void fn_80017CA8() {
             channels[1] = samplesA[userFrame][1];
             channels[2] = samplesA[userFrame][2];
             channels[3] = samplesB[userFrame][2];
-            fn_800317E4(channels[0], sizeof(samplesA[0]));
-            fn_800317E4(channels[3], sizeof(samplesA[0][0]));
+            DCInvalidateRange(channels[0], sizeof(samplesA[0]));
+            DCInvalidateRange(channels[3], sizeof(samplesA[0][0]));
             callbackA(channels, contextA);
-            fn_8003187C(channels[0], sizeof(samplesA[0]));
-            fn_8003187C(channels[3], sizeof(samplesA[0][0]));
+            DCFlushRangeNoSync(channels[0], sizeof(samplesA[0]));
+            DCFlushRangeNoSync(channels[3], sizeof(samplesA[0][0]));
         } else {
             s32* channels[3];
             channels[0] = samplesA[userFrame][0];
             channels[1] = samplesA[userFrame][1];
             channels[2] = samplesA[userFrame][2];
-            fn_800317E4(channels[0], sizeof(samplesA[0]));
+            DCInvalidateRange(channels[0], sizeof(samplesA[0]));
             callbackA(channels, contextA);
-            fn_8003187C(channels[0], sizeof(samplesA[0]));
+            DCFlushRangeNoSync(channels[0], sizeof(samplesA[0]));
         }
     }
     if (callbackB && lbl_803202E8 != 2) {
@@ -123,9 +136,9 @@ void fn_80017CA8() {
         channels[0] = samplesB[userFrame][0];
         channels[1] = samplesB[userFrame][1];
         channels[2] = samplesB[userFrame][2];
-        fn_800317E4(channels[0], sizeof(samplesB[0]));
+        DCInvalidateRange(channels[0], sizeof(samplesB[0]));
         callbackB(channels, contextB);
-        fn_8003187C(channels[0], sizeof(samplesB[0]));
+        DCFlushRangeNoSync(channels[0], sizeof(samplesB[0]));
     }
     writeFrame++;
     writeFrame %= 3;
@@ -140,7 +153,8 @@ void fn_80017CA8() {
 }
 
 // 0x80017EE4
-void fn_80017EE4(AuxiliaryCallback callback, void* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AXRegisterAuxACallback(AuxiliaryCallback callback, void* context) {
     callbackA = callback;
     contextA = context;
 }

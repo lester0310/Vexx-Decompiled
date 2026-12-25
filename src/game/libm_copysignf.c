@@ -1,4 +1,4 @@
-/* fn_8003E29C: copysignf. Built from newlib 1.8.2, libm/common/sf_copysign.c. */
+/* copysignf: copysignf. Built from newlib 1.8.2, libm/common/sf_copysign.c. */
 
 /* sf_copysign.c -- float version of s_copysign.c.
  * Conversion to float by Ian Lance Taylor, Cygnus Support, ian@cygnus.com.
@@ -23,6 +23,7 @@
 
 #include "libm.h"
 
+	// Name from the official library, identified by use; not in the PS2 symbols.
 	float copysignf(float x, float y)
 {
 	__uint32_t ix,iy;

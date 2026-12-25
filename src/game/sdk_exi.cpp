@@ -29,46 +29,47 @@ extern "C" {
 extern s32 probeStartTime[2] : 0x800030C0;
 extern u16 deviceCode : 0x800030E6;
 extern u32 busClock : 0x800000F8;
-u32 fn_80030B4C();
-u32 fn_80030204();
-void* fn_8003C2FC(void*, const void*, u32);
+u32 __OSGetDIConfig();
+u32 OSGetConsoleType();
+void* memmove(void*, const void*, u32);
 
 #define EXI_REGISTER(channel, index) externalInterface[(channel)*5 + (index)]
 #define TICKS_TO_MILLISECONDS(ticks) ((ticks) / ((busClock / 4) / 1000))
 
 ExiControl lbl_80302378[3];
 
-int fn_80025644(s32 channel, void* buffer, s32 length, u32 type, ExiCallback callback);
-int fn_80025A2C(s32 channel);
-u32 fn_80025C64(s32 channel, int interrupt, int transfer, int removed);
-int fn_80025D28(s32 channel);
-int fn_80026198(s32 channel, u32 device, u32 frequency);
-int fn_800262C4(s32 channel);
-int fn_80026890(s32 channel, u32 device, ExiCallback callback);
-s32 fn_80026AA0(s32 channel, u32 device, u32* id);
+int EXIImm(s32 channel, void* buffer, s32 length, u32 type, ExiCallback callback);
+int EXISync(s32 channel);
+u32 EXIClearInterrupts(s32 channel, int interrupt, int transfer, int removed);
+int __EXIProbe(s32 channel);
+int EXISelect(s32 channel, u32 device, u32 frequency);
+int EXIDeselect(s32 channel);
+int EXILock(s32 channel, u32 device, ExiCallback callback);
+s32 EXIGetID(s32 channel, u32 device, u32* id);
 
 // 0x80025550
-static void fn_80025550(s32 channel, ExiControl* control) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void SetExiInterruptMask(s32 channel, ExiControl* control) {
     ExiControl* third;
     third = &lbl_80302378[2];
     switch (channel) {
     case 0:
         if ((control->interruptCallback == 0 && third->interruptCallback == 0) || (control->state & STATE_LOCKED))
-            fn_80032DDC(0x410000);
+            __OSMaskInterrupts(0x410000);
         else
-            fn_80032E64(0x410000);
+            __OSUnmaskInterrupts(0x410000);
         break;
     case 1:
         if (control->interruptCallback == 0 || (control->state & STATE_LOCKED))
-            fn_80032DDC(0x80000);
+            __OSMaskInterrupts(0x80000);
         else
-            fn_80032E64(0x80000);
+            __OSUnmaskInterrupts(0x80000);
         break;
     case 2:
-        if (fn_80032A7C(25) == 0 || (control->state & STATE_LOCKED))
-            fn_80032DDC(0x40);
+        if (__OSGetInterruptHandler(25) == 0 || (control->state & STATE_LOCKED))
+            __OSMaskInterrupts(0x40);
         else
-            fn_80032E64(0x40);
+            __OSUnmaskInterrupts(0x40);
         break;
     }
 }
@@ -91,20 +92,21 @@ static inline void completeTransfer(s32 channel) {
 }
 
 // 0x80025644: transfers up to four bytes
-int fn_80025644(s32 channel, void* buffer, s32 length, u32 type, ExiCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int EXIImm(s32 channel, void* buffer, s32 length, u32 type, ExiCallback callback) {
     ExiControl* control = &lbl_80302378[channel];
     int enabled;
     u32 data;
     int i;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     if ((control->state & STATE_BUSY) || !(control->state & STATE_SELECTED)) {
-        fn_80032A3C(enabled);
+        OSRestoreInterrupts(enabled);
         return 0;
     }
     control->transferCallback = callback;
     if (control->transferCallback) {
-        fn_80025C64(channel, 0, 1, 0);
-        fn_80032E64(0x200000u >> (3 * channel));
+        EXIClearInterrupts(channel, 0, 1, 0);
+        __OSUnmaskInterrupts(0x200000u >> (3 * channel));
     }
     control->state |= STATE_IMMEDIATE;
     if (type != 0) {
@@ -116,18 +118,19 @@ int fn_80025644(s32 channel, void* buffer, s32 length, u32 type, ExiCallback cal
     control->buffer = (u8*)buffer;
     control->length = (type != 1) ? length : 0;
     EXI_REGISTER(channel, 3) = (type << 2) | 1 | ((length - 1) << 4);
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return 1;
 }
 
 // 0x800258A0: transfers any number of bytes, four at a time
-int fn_800258A0(s32 channel, void* buffer, s32 length, u32 type) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int EXIImmEx(s32 channel, void* buffer, s32 length, u32 type) {
     s32 part;
     while (length) {
         part = (length < 4) ? length : 4;
-        if (!fn_80025644(channel, buffer, part, type, 0))
+        if (!EXIImm(channel, buffer, part, type, 0))
             return 0;
-        if (!fn_80025A2C(channel))
+        if (!EXISync(channel))
             return 0;
         buffer = (u8*)buffer + part;
         length -= part;
@@ -136,45 +139,47 @@ int fn_800258A0(s32 channel, void* buffer, s32 length, u32 type) {
 }
 
 // 0x80025940
-int fn_80025940(s32 channel, void* buffer, s32 length, u32 type, ExiCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int EXIDma(s32 channel, void* buffer, s32 length, u32 type, ExiCallback callback) {
     ExiControl* control = &lbl_80302378[channel];
     int enabled;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     if ((control->state & STATE_BUSY) || !(control->state & STATE_SELECTED)) {
-        fn_80032A3C(enabled);
+        OSRestoreInterrupts(enabled);
         return 0;
     }
     control->transferCallback = callback;
     if (control->transferCallback) {
-        fn_80025C64(channel, 0, 1, 0);
-        fn_80032E64(0x200000u >> (3 * channel));
+        EXIClearInterrupts(channel, 0, 1, 0);
+        __OSUnmaskInterrupts(0x200000u >> (3 * channel));
     }
     control->state |= STATE_DMA;
     EXI_REGISTER(channel, 1) = (u32)buffer & 0x03FFFFE0;
     EXI_REGISTER(channel, 2) = (u32)length;
     EXI_REGISTER(channel, 3) = (type << 2) | 3;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return 1;
 }
 
 // 0x80025A2C: waits for a transfer
-int fn_80025A2C(s32 channel) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int EXISync(s32 channel) {
     ExiControl* control = &lbl_80302378[channel];
     int done;
     int enabled;
     done = 0;
     while (control->state & STATE_SELECTED) {
         if ((EXI_REGISTER(channel, 3) & 1) == 0) {
-            enabled = fn_80032A14();
+            enabled = OSDisableInterrupts();
             if (control->state & STATE_SELECTED) {
                 completeTransfer(channel);
-                if (fn_80030B4C() != 0xFF || control->length != 4 || (EXI_REGISTER(channel, 0) & 0x70)
+                if (__OSGetDIConfig() != 0xFF || control->length != 4 || (EXI_REGISTER(channel, 0) & 0x70)
                     || (EXI_REGISTER(channel, 4) != 0x01010000 && EXI_REGISTER(channel, 4) != 0x05070000
                         && EXI_REGISTER(channel, 4) != 0x04220001)
                     || deviceCode == 0x8200)
                     done = 1;
             }
-            fn_80032A3C(enabled);
+            OSRestoreInterrupts(enabled);
             break;
         }
     }
@@ -182,7 +187,8 @@ int fn_80025A2C(s32 channel) {
 }
 
 // 0x80025C64
-u32 fn_80025C64(s32 channel, int interrupt, int transfer, int removed) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 EXIClearInterrupts(s32 channel, int interrupt, int transfer, int removed) {
     u32 previous;
     u32 status;
     previous = status = EXI_REGISTER(channel, 0);
@@ -198,23 +204,25 @@ u32 fn_80025C64(s32 channel, int interrupt, int transfer, int removed) {
 }
 
 // 0x80025CAC
-ExiCallback fn_80025CAC(s32 channel, ExiCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+ExiCallback EXISetExiCallback(s32 channel, ExiCallback callback) {
     ExiControl* control = &lbl_80302378[channel];
     ExiCallback previous;
     int enabled;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     previous = control->interruptCallback;
     control->interruptCallback = callback;
     if (channel != 2)
-        fn_80025550(channel, control);
+        SetExiInterruptMask(channel, control);
     else
-        fn_80025550(0, &lbl_80302378[0]);
-    fn_80032A3C(enabled);
+        SetExiInterruptMask(0, &lbl_80302378[0]);
+    OSRestoreInterrupts(enabled);
     return previous;
 }
 
 // 0x80025D28: tells if a device has been in the slot for 0.3 seconds
-int fn_80025D28(s32 channel) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int __EXIProbe(s32 channel) {
     ExiControl* control = &lbl_80302378[channel];
     int enabled;
     int found;
@@ -223,11 +231,11 @@ int fn_80025D28(s32 channel) {
     if (channel == 2)
         return 1;
     found = 1;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     status = EXI_REGISTER(channel, 0);
     if (!(control->state & STATE_ATTACHED)) {
         if (status & 0x800) {
-            fn_80025C64(channel, 0, 0, 1);
+            EXIClearInterrupts(channel, 0, 0, 1);
             control->idTime = 0;
             probeStartTime[channel] = 0;
         }
@@ -247,24 +255,26 @@ int fn_80025D28(s32 channel) {
         probeStartTime[channel] = 0;
         found = 0;
     }
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return found;
 }
 
 // 0x80025E9C
-int fn_80025E9C(s32 channel) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int EXIProbe(s32 channel) {
     ExiControl* control = &lbl_80302378[channel];
     int found;
     u32 id;
-    found = fn_80025D28(channel);
+    found = __EXIProbe(channel);
     if (found && control->idTime == 0)
-        found = fn_80026AA0(channel, 0, &id) ? 1 : 0;
+        found = EXIGetID(channel, 0, &id) ? 1 : 0;
     return found;
 }
 
 // 0x80025F1C: 1 ready, 0 still settling, -1 empty
-s32 fn_80025F1C(s32 channel) {
-    if (fn_80025E9C(channel))
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 EXIProbeEx(s32 channel) {
+    if (EXIProbe(channel))
         return 1;
     else if (probeStartTime[channel] != 0)
         return 0;
@@ -275,65 +285,68 @@ s32 fn_80025F1C(s32 channel) {
 static inline int attach(s32 channel, ExiCallback callback) {
     ExiControl* control = &lbl_80302378[channel];
     int enabled;
-    enabled = fn_80032A14();
-    if ((control->state & STATE_ATTACHED) || fn_80025D28(channel) == 0) {
-        fn_80032A3C(enabled);
+    enabled = OSDisableInterrupts();
+    if ((control->state & STATE_ATTACHED) || __EXIProbe(channel) == 0) {
+        OSRestoreInterrupts(enabled);
         return 0;
     }
-    fn_80025C64(channel, 1, 0, 0);
+    EXIClearInterrupts(channel, 1, 0, 0);
     control->removeCallback = callback;
-    fn_80032E64(0x100000u >> (3 * channel));
+    __OSUnmaskInterrupts(0x100000u >> (3 * channel));
     control->state |= STATE_ATTACHED;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return 1;
 }
 
 // 0x80025FD0
-int fn_80025FD0(s32 channel, ExiCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int EXIAttach(s32 channel, ExiCallback callback) {
     ExiControl* control = &lbl_80302378[channel];
     int enabled;
     int attached;
-    fn_80025E9C(channel);
-    enabled = fn_80032A14();
+    EXIProbe(channel);
+    enabled = OSDisableInterrupts();
     if (control->idTime == 0) {
-        fn_80032A3C(enabled);
+        OSRestoreInterrupts(enabled);
         return 0;
     }
     attached = attach(channel, callback);
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return attached;
 }
 
 // 0x800260DC
-int fn_800260DC(s32 channel) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int EXIDetach(s32 channel) {
     ExiControl* control = &lbl_80302378[channel];
     int enabled;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     if (!(control->state & STATE_ATTACHED)) {
-        fn_80032A3C(enabled);
+        OSRestoreInterrupts(enabled);
         return 1;
     }
     if ((control->state & STATE_LOCKED) && control->device == 0) {
-        fn_80032A3C(enabled);
+        OSRestoreInterrupts(enabled);
         return 0;
     }
     control->state &= ~STATE_ATTACHED;
-    fn_80032DDC(0x700000u >> (3 * channel));
-    fn_80032A3C(enabled);
+    __OSMaskInterrupts(0x700000u >> (3 * channel));
+    OSRestoreInterrupts(enabled);
     return 1;
 }
 
 // 0x80026198
-int fn_80026198(s32 channel, u32 device, u32 frequency) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int EXISelect(s32 channel, u32 device, u32 frequency) {
     ExiControl* control = &lbl_80302378[channel];
     u32 status;
     int enabled;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     if ((control->state & STATE_SELECTED)
         || (channel != 2
-            && ((device == 0 && !(control->state & STATE_ATTACHED) && !fn_80025D28(channel))
+            && ((device == 0 && !(control->state & STATE_ATTACHED) && !__EXIProbe(channel))
                 || !(control->state & STATE_LOCKED) || control->device != device))) {
-        fn_80032A3C(enabled);
+        OSRestoreInterrupts(enabled);
         return 0;
     }
     control->state |= STATE_SELECTED;
@@ -344,25 +357,26 @@ int fn_80026198(s32 channel, u32 device, u32 frequency) {
     if (control->state & STATE_ATTACHED) {
         switch (channel) {
         case 0:
-            fn_80032DDC(0x100000);
+            __OSMaskInterrupts(0x100000);
             break;
         case 1:
-            fn_80032DDC(0x20000);
+            __OSMaskInterrupts(0x20000);
             break;
         }
     }
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return 1;
 }
 
 // 0x800262C4
-int fn_800262C4(s32 channel) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int EXIDeselect(s32 channel) {
     ExiControl* control = &lbl_80302378[channel];
     u32 status;
     int enabled;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     if (!(control->state & STATE_SELECTED)) {
-        fn_80032A3C(enabled);
+        OSRestoreInterrupts(enabled);
         return 0;
     }
     control->state &= ~STATE_SELECTED;
@@ -371,116 +385,121 @@ int fn_800262C4(s32 channel) {
     if (control->state & STATE_ATTACHED) {
         switch (channel) {
         case 0:
-            fn_80032E64(0x100000);
+            __OSUnmaskInterrupts(0x100000);
             break;
         case 1:
-            fn_80032E64(0x20000);
+            __OSUnmaskInterrupts(0x20000);
             break;
         }
     }
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     if (channel != 2 && (status & 0x80))
-        return fn_80025D28(channel) ? 1 : 0;
+        return __EXIProbe(channel) ? 1 : 0;
     return 1;
 }
 
 // 0x800263D4
-static void fn_800263D4(s16 interrupt, Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void EXIIntrruptHandler(s16 interrupt, Context* context) {
     s32 channel;
     ExiControl* control;
     ExiCallback callback;
     channel = (interrupt - 9) / 3;
     control = &lbl_80302378[channel];
-    fn_80025C64(channel, 1, 0, 0);
+    EXIClearInterrupts(channel, 1, 0, 0);
     callback = control->interruptCallback;
     if (callback) {
         Context exceptionContext;
-        fn_8003225C(&exceptionContext);
-        fn_80032094(&exceptionContext);
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(&exceptionContext);
         callback(channel, context);
-        fn_8003225C(&exceptionContext);
-        fn_80032094(context);
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(context);
     }
 }
 
 // 0x8002649C
-static void fn_8002649C(s16 interrupt, Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void TCIntrruptHandler(s16 interrupt, Context* context) {
     Context exceptionContext;
     s32 channel;
     ExiControl* control;
     ExiCallback callback;
     channel = (interrupt - 10) / 3;
     control = &lbl_80302378[channel];
-    fn_80032DDC(0x80000000u >> interrupt);
-    fn_80025C64(channel, 0, 1, 0);
+    __OSMaskInterrupts(0x80000000u >> interrupt);
+    EXIClearInterrupts(channel, 0, 1, 0);
     callback = control->transferCallback;
     if (callback) {
         control->transferCallback = 0;
         completeTransfer(channel);
-        fn_8003225C(&exceptionContext);
-        fn_80032094(&exceptionContext);
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(&exceptionContext);
         callback(channel, context);
-        fn_8003225C(&exceptionContext);
-        fn_80032094(context);
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(context);
     }
 }
 
 // 0x800266B4
-static void fn_800266B4(s16 interrupt, Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void EXTIntrruptHandler(s16 interrupt, Context* context) {
     s32 channel;
     ExiControl* control;
     ExiCallback callback;
     channel = (interrupt - 11) / 3;
-    fn_80032DDC(0x700000u >> (3 * channel));
+    __OSMaskInterrupts(0x700000u >> (3 * channel));
     EXI_REGISTER(channel, 0) = 0;
     control = &lbl_80302378[channel];
     callback = control->removeCallback;
     control->state &= ~STATE_ATTACHED;
     if (callback) {
         Context exceptionContext;
-        fn_8003225C(&exceptionContext);
-        fn_80032094(&exceptionContext);
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(&exceptionContext);
         control->removeCallback = 0;
         callback(channel, context);
-        fn_8003225C(&exceptionContext);
-        fn_80032094(context);
+        OSClearContext(&exceptionContext);
+        OSSetCurrentContext(context);
     }
 }
 
 // 0x8002677C
-void fn_8002677C() {
-    fn_80032DDC(0x7F8000);
+// Name from the official library, identified by use; not in the PS2 symbols.
+void EXIInit() {
+    __OSMaskInterrupts(0x7F8000);
     EXI_REGISTER(0, 0) = 0;
     EXI_REGISTER(1, 0) = 0;
     EXI_REGISTER(2, 0) = 0;
     EXI_REGISTER(0, 0) = 0x2000;
-    fn_80032A60(9, fn_800263D4);
-    fn_80032A60(10, fn_8002649C);
-    fn_80032A60(11, fn_800266B4);
-    fn_80032A60(12, fn_800263D4);
-    fn_80032A60(13, fn_8002649C);
-    fn_80032A60(14, fn_800266B4);
-    fn_80032A60(15, fn_800263D4);
-    fn_80032A60(16, fn_8002649C);
-    if (fn_80030204() & 0x10000000) {
+    __OSSetInterruptHandler(9, EXIIntrruptHandler);
+    __OSSetInterruptHandler(10, TCIntrruptHandler);
+    __OSSetInterruptHandler(11, EXTIntrruptHandler);
+    __OSSetInterruptHandler(12, EXIIntrruptHandler);
+    __OSSetInterruptHandler(13, TCIntrruptHandler);
+    __OSSetInterruptHandler(14, EXTIntrruptHandler);
+    __OSSetInterruptHandler(15, EXIIntrruptHandler);
+    __OSSetInterruptHandler(16, TCIntrruptHandler);
+    if (OSGetConsoleType() & 0x10000000) {
         probeStartTime[0] = probeStartTime[1] = 0;
         lbl_80302378[0].idTime = lbl_80302378[1].idTime = 0;
-        fn_80025D28(0);
-        fn_80025D28(1);
+        __EXIProbe(0);
+        __EXIProbe(1);
     }
 }
 
 // 0x80026890
-int fn_80026890(s32 channel, u32 device, ExiCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int EXILock(s32 channel, u32 device, ExiCallback callback) {
     ExiControl* control = &lbl_80302378[channel];
     int enabled;
     int i;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     if (control->state & STATE_LOCKED) {
         if (callback) {
             for (i = 0; i < control->waiterCount; i++) {
                 if (control->waiters[i].device == device) {
-                    fn_80032A3C(enabled);
+                    OSRestoreInterrupts(enabled);
                     return 0;
                 }
             }
@@ -488,59 +507,63 @@ int fn_80026890(s32 channel, u32 device, ExiCallback callback) {
             control->waiters[control->waiterCount].device = device;
             control->waiterCount++;
         }
-        fn_80032A3C(enabled);
+        OSRestoreInterrupts(enabled);
         return 0;
     }
     control->state |= STATE_LOCKED;
     control->device = device;
-    fn_80025550(channel, control);
-    fn_80032A3C(enabled);
+    SetExiInterruptMask(channel, control);
+    OSRestoreInterrupts(enabled);
     return 1;
 }
 
 // 0x80026984
-int fn_80026984(s32 channel) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int EXIUnlock(s32 channel) {
     ExiControl* control = &lbl_80302378[channel];
     int enabled;
     ExiCallback callback;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     if (!(control->state & STATE_LOCKED)) {
-        fn_80032A3C(enabled);
+        OSRestoreInterrupts(enabled);
         return 0;
     }
     control->state &= ~STATE_LOCKED;
-    fn_80025550(channel, control);
+    SetExiInterruptMask(channel, control);
     if (control->waiterCount > 0) {
         callback = control->waiters[0].callback;
         if (--control->waiterCount > 0)
-            fn_8003C2FC(&control->waiters[0], &control->waiters[1], sizeof(ExiWaiter) * control->waiterCount);
+            memmove(&control->waiters[0], &control->waiters[1], sizeof(ExiWaiter) * control->waiterCount);
         callback(channel, 0);
     }
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return 1;
 }
 
 // 0x80026A60
-u32 fn_80026A60(s32 channel) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 EXIGetState(s32 channel) {
     ExiControl* control = &lbl_80302378[channel];
     return control->state;
 }
 
 // 0x80026A78
-static void fn_80026A78(s32 channel, Context*) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void UnlockedHandler(s32 channel, Context*) {
     u32 id;
-    fn_80026AA0(channel, 0, &id);
+    EXIGetID(channel, 0, &id);
 }
 
 // 0x80026AA0: reads what kind of device is in the slot
-s32 fn_80026AA0(s32 channel, u32 device, u32* id) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 EXIGetID(s32 channel, u32 device, u32* id) {
     ExiControl* control = &lbl_80302378[channel];
     int error;
     u32 command;
     s32 startTime;
     int enabled;
     if (channel < 2 && device == 0) {
-        if (!fn_80025D28(channel))
+        if (!__EXIProbe(channel))
             return 0;
         if (control->idTime == probeStartTime[channel]) {
             *id = control->id;
@@ -550,28 +573,28 @@ s32 fn_80026AA0(s32 channel, u32 device, u32* id) {
             return 0;
         startTime = probeStartTime[channel];
     }
-    error = !fn_80026890(channel, device, (channel < 2 && device == 0) ? fn_80026A78 : 0);
+    error = !EXILock(channel, device, (channel < 2 && device == 0) ? UnlockedHandler : 0);
     if (!error) {
-        error = !fn_80026198(channel, device, 0);
+        error = !EXISelect(channel, device, 0);
         if (!error) {
             command = 0;
-            error |= !fn_80025644(channel, &command, 2, 1, 0);
-            error |= !fn_80025A2C(channel);
-            error |= !fn_80025644(channel, id, 4, 0, 0);
-            error |= !fn_80025A2C(channel);
-            error |= !fn_800262C4(channel);
+            error |= !EXIImm(channel, &command, 2, 1, 0);
+            error |= !EXISync(channel);
+            error |= !EXIImm(channel, id, 4, 0, 0);
+            error |= !EXISync(channel);
+            error |= !EXIDeselect(channel);
         }
-        fn_80026984(channel);
+        EXIUnlock(channel);
     }
     if (channel < 2 && device == 0) {
-        fn_800260DC(channel);
-        enabled = fn_80032A14();
+        EXIDetach(channel);
+        enabled = OSDisableInterrupts();
         error |= probeStartTime[channel] != startTime;
         if (!error) {
             control->id = *id;
             control->idTime = startTime;
         }
-        fn_80032A3C(enabled);
+        OSRestoreInterrupts(enabled);
         return error ? 0 : control->idTime;
     }
     return error ? 0 : 1;

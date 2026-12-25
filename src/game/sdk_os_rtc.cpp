@@ -36,25 +36,26 @@ struct SettingsControl {
 };
 
 extern "C" {
-int fn_80032A14();
-int fn_80032A3C(int);
-void fn_800317E4(void*, unsigned);
-int fn_80026890(int channel, unsigned device, TransferCallback unlocked);
-int fn_80026984(int channel);
-int fn_80026198(int channel, unsigned device, unsigned frequency);
-int fn_800262C4(int channel);
-int fn_80025644(int channel, void* data, int length, unsigned type, TransferCallback done);
-int fn_80025940(int channel, void* data, int length, unsigned type, TransferCallback done);
-int fn_800258A0(int channel, void* data, int length, unsigned type);
-int fn_80025A2C(int channel);
+int OSDisableInterrupts();
+int OSRestoreInterrupts(int);
+void DCInvalidateRange(void*, unsigned);
+int EXILock(int channel, unsigned device, TransferCallback unlocked);
+int EXIUnlock(int channel);
+int EXISelect(int channel, unsigned device, unsigned frequency);
+int EXIDeselect(int channel);
+int EXIImm(int channel, void* data, int length, unsigned type, TransferCallback done);
+int EXIDma(int channel, void* data, int length, unsigned type, TransferCallback done);
+int EXIImmEx(int channel, void* data, int length, unsigned type);
+int EXISync(int channel);
 
 SettingsControl lbl_80302A60;
 
-static int fn_80033D68(void* data, unsigned offset, unsigned length);
+static int WriteSram(void* data, unsigned offset, unsigned length);
 
-static void fn_80033D08(int, Context*) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void WriteSramCallback(int, Context*) {
     lbl_80302A60.synced =
-        fn_80033D68(lbl_80302A60.data + lbl_80302A60.offset, lbl_80302A60.offset, SRAM_SIZE - lbl_80302A60.offset);
+        WriteSram(lbl_80302A60.data + lbl_80302A60.offset, lbl_80302A60.offset, SRAM_SIZE - lbl_80302A60.offset);
     if (lbl_80302A60.synced)
         lbl_80302A60.offset = SRAM_SIZE;
 }
@@ -62,54 +63,56 @@ static void fn_80033D08(int, Context*) {
 inline int readSettings(void* data) {
     int failed;
     unsigned command;
-    fn_800317E4(data, SRAM_SIZE);
-    if (!fn_80026890(0, 1, 0))
+    DCInvalidateRange(data, SRAM_SIZE);
+    if (!EXILock(0, 1, 0))
         return 0;
-    if (!fn_80026198(0, 1, 3)) {
-        fn_80026984(0);
+    if (!EXISelect(0, 1, 3)) {
+        EXIUnlock(0);
         return 0;
     }
     command = 0x20000100;
     failed = 0;
-    failed |= !fn_80025644(0, &command, 4, 1, 0);
-    failed |= !fn_80025A2C(0);
-    failed |= !fn_80025940(0, data, SRAM_SIZE, 0, 0);
-    failed |= !fn_80025A2C(0);
-    failed |= !fn_800262C4(0);
-    fn_80026984(0);
+    failed |= !EXIImm(0, &command, 4, 1, 0);
+    failed |= !EXISync(0);
+    failed |= !EXIDma(0, data, SRAM_SIZE, 0, 0);
+    failed |= !EXISync(0);
+    failed |= !EXIDeselect(0);
+    EXIUnlock(0);
     return !failed;
 }
 
-static int fn_80033D68(void* data, unsigned offset, unsigned length) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static int WriteSram(void* data, unsigned offset, unsigned length) {
     int failed;
     unsigned command;
-    if (!fn_80026890(0, 1, fn_80033D08))
+    if (!EXILock(0, 1, WriteSramCallback))
         return 0;
-    if (!fn_80026198(0, 1, 3)) {
-        fn_80026984(0);
+    if (!EXISelect(0, 1, 3)) {
+        EXIUnlock(0);
         return 0;
     }
     offset <<= 6;
     command = 0xA0000000 | (offset + 0x100);
     failed = 0;
-    failed |= !fn_80025644(0, &command, 4, 1, 0);
-    failed |= !fn_80025A2C(0);
-    failed |= !fn_800258A0(0, data, length, 1);
-    failed |= !fn_800262C4(0);
-    fn_80026984(0);
+    failed |= !EXIImm(0, &command, 4, 1, 0);
+    failed |= !EXISync(0);
+    failed |= !EXIImmEx(0, data, length, 1);
+    failed |= !EXIDeselect(0);
+    EXIUnlock(0);
     return !failed;
 }
 
-void fn_80033E80() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __OSInitSram() {
     lbl_80302A60.locked = lbl_80302A60.interrupts = 0;
     lbl_80302A60.synced = readSettings(lbl_80302A60.data);
     lbl_80302A60.offset = SRAM_SIZE;
 }
 
 static inline void* lockSettings(unsigned offset) {
-    int enabled = fn_80032A14();
+    int enabled = OSDisableInterrupts();
     if (lbl_80302A60.locked) {
-        fn_80032A3C(enabled);
+        OSRestoreInterrupts(enabled);
         return 0;
     }
     lbl_80302A60.interrupts = enabled;
@@ -117,11 +120,14 @@ static inline void* lockSettings(unsigned offset) {
     return lbl_80302A60.data + offset;
 }
 
-Settings* fn_80033FB4() { return (Settings*)lockSettings(0); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+Settings* __OSLockSram() { return (Settings*)lockSettings(0); }
 
-ExtendedSettings* fn_80034010() { return (ExtendedSettings*)lockSettings(EXTENDED_OFFSET); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+ExtendedSettings* __OSLockSramEx() { return (ExtendedSettings*)lockSettings(EXTENDED_OFFSET); }
 
-static int fn_8003406C(int commit, unsigned offset) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static int UnlockSram(int commit, unsigned offset) {
     unsigned short* word;
     if (commit) {
         if (offset == 0) {
@@ -137,62 +143,70 @@ static int fn_8003406C(int commit, unsigned offset) {
         if (offset < lbl_80302A60.offset)
             lbl_80302A60.offset = offset;
         lbl_80302A60.synced =
-            fn_80033D68(lbl_80302A60.data + lbl_80302A60.offset, lbl_80302A60.offset, SRAM_SIZE - lbl_80302A60.offset);
+            WriteSram(lbl_80302A60.data + lbl_80302A60.offset, lbl_80302A60.offset, SRAM_SIZE - lbl_80302A60.offset);
         if (lbl_80302A60.synced)
             lbl_80302A60.offset = SRAM_SIZE;
     }
     lbl_80302A60.locked = 0;
-    fn_80032A3C(lbl_80302A60.interrupts);
+    OSRestoreInterrupts(lbl_80302A60.interrupts);
     return lbl_80302A60.synced;
 }
 
-int fn_80034374(int commit) { return fn_8003406C(commit, 0); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+int __OSUnlockSram(int commit) { return UnlockSram(commit, 0); }
 
-int fn_80034398(int commit) { return fn_8003406C(commit, EXTENDED_OFFSET); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+int __OSUnlockSramEx(int commit) { return UnlockSram(commit, EXTENDED_OFFSET); }
 
-int fn_800343BC() { return lbl_80302A60.synced; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+int __OSSyncSram() { return lbl_80302A60.synced; }
 
-unsigned fn_800343CC() {
-    Settings* settings = fn_80033FB4();
+// Name from the official library, identified by use; not in the PS2 symbols.
+unsigned OSGetSoundMode() {
+    Settings* settings = __OSLockSram();
     unsigned stereo = settings->flags & 4 ? 1 : 0;
-    fn_8003406C(0, 0);
+    UnlockSram(0, 0);
     return stereo;
 }
 
-void fn_8003444C(unsigned mode) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSSetSoundMode(unsigned mode) {
     int bits = mode << 2;
     unsigned stereo = bits & 4;
-    Settings* settings = fn_80033FB4();
+    Settings* settings = __OSLockSram();
     if (stereo == (settings->flags & 4)) {
-        fn_80034374(0);
+        __OSUnlockSram(0);
         return;
     }
     settings->flags &= ~4;
     settings->flags |= stereo;
-    fn_80034374(1);
+    __OSUnlockSram(1);
 }
 
-unsigned char fn_800344F0() {
-    Settings* settings = fn_80033FB4();
+// Name from the official library, identified by use; not in the PS2 symbols.
+unsigned char OSGetLanguage() {
+    Settings* settings = __OSLockSram();
     unsigned char language = settings->language;
-    fn_8003406C(0, 0);
+    UnlockSram(0, 0);
     return language;
 }
 
-unsigned short fn_8003455C(int channel) {
-    ExtendedSettings* settings = fn_80034010();
+// Name from the official library, identified by use; not in the PS2 symbols.
+unsigned short OSGetWirelessID(int channel) {
+    ExtendedSettings* settings = __OSLockSramEx();
     unsigned short id = settings->wirelessPad[channel];
-    fn_8003406C(0, EXTENDED_OFFSET);
+    UnlockSram(0, EXTENDED_OFFSET);
     return id;
 }
 
-void fn_800345E0(int channel, unsigned short id) {
-    ExtendedSettings* settings = fn_80034010();
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSSetWirelessID(int channel, unsigned short id) {
+    ExtendedSettings* settings = __OSLockSramEx();
     if (settings->wirelessPad[channel] != id) {
         settings->wirelessPad[channel] = id;
-        fn_8003406C(1, EXTENDED_OFFSET);
+        UnlockSram(1, EXTENDED_OFFSET);
         return;
     }
-    fn_8003406C(0, EXTENDED_OFFSET);
+    UnlockSram(0, EXTENDED_OFFSET);
 }
 }

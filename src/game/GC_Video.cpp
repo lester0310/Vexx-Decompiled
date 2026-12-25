@@ -29,43 +29,44 @@ x_bitmap* ENG_GetRenderTarget(void) __asm__("ENG_GetRenderTarget__Fv");
 s64 GetTicks(void) __asm__("fn_8013ACB8");
 void VideoFreeAllocation(void *) __asm__("__dt__8CPosTypeFv");
 
-void VIInit(void) __asm__("fn_8003912C");
-void VIConfigure(GXRenderModeObj*) __asm__("fn_80039A6C");
-void VISetNextFrameBuffer(void*) __asm__("fn_8003A324");
-void VIFlush(void) __asm__("fn_8003A208");
-void VISetBlack(int) __asm__("fn_8003A390");
-void VIWaitForRetrace(void) __asm__("fn_800395A4");
+void VIInit(void) __asm__("VIInit");
+void VIConfigure(GXRenderModeObj*) __asm__("VIConfigure");
+void VISetNextFrameBuffer(void*) __asm__("VISetNextFrameBuffer");
+void VIFlush(void) __asm__("VIFlush");
+void VISetBlack(int) __asm__("VISetBlack");
+void VIWaitForRetrace(void) __asm__("VIWaitForRetrace");
 
 GXFifoObj* GXInit(void*, u32);
-f32 GXGetYScaleFactor(u16 drawn, u16 shown) __asm__("fn_8002B3F8");
-u32 GXGetNumXfbLines(u16 drawn, f32 scale) __asm__("fn_8002B368");
-void GXSetViewport(f32, f32, f32, f32, f32, f32) __asm__("fn_8002F294");
-void GXSetScissor(u32, u32, u32, u32) __asm__("fn_8002F2B8");
-void GXSetDispCopySrc(u16, u16, u16, u16) __asm__("fn_8002AF8C");
-void GXSetDispCopyDst(u16, u16) __asm__("fn_8002B10C");
-u32 GXSetDispCopyYScale(f32) __asm__("fn_8002B630");
-void GXSetCopyFilter(u8 aa, u8 samples[12][2], u8 filter, u8 weights[7]) __asm__("fn_8002B76C");
-void GXSetCopyClamp(int mode) __asm__("fn_8002AED4");
-void GXSetPixelFmt(int pixel, int depth) __asm__("fn_8002EC08");
-void GXSetDispCopyGamma(int gamma) __asm__("fn_8002B994");
-void GXSetColorUpdate(u8 enable) __asm__("fn_8002EAD0");
-void GXSetCopyClear(GXColor color, u32 depth) __asm__("fn_8002B704");
-void GXCopyDisp(void*, u8 clear) __asm__("fn_8002B9B0");
-void GXDrawDone(void) __asm__("fn_8002A818");
-void GXSetDrawSync(u16 token) __asm__("fn_8002A754");
-u16 GXReadDrawSync(void) __asm__("fn_8002A80C");
-void GXFlush(void) __asm__("fn_8002A62C");
+f32 GXGetYScaleFactor(u16 drawn, u16 shown) __asm__("GXGetYScaleFactor");
+u32 GXGetNumXfbLines(u16 drawn, f32 scale) __asm__("GXGetNumXfbLines");
+void GXSetViewport(f32, f32, f32, f32, f32, f32) __asm__("GXSetViewport");
+void GXSetScissor(u32, u32, u32, u32) __asm__("GXSetScissor");
+void GXSetDispCopySrc(u16, u16, u16, u16) __asm__("GXSetDispCopySrc");
+void GXSetDispCopyDst(u16, u16) __asm__("GXSetDispCopyDst");
+u32 GXSetDispCopyYScale(f32) __asm__("GXSetDispCopyYScale");
+void GXSetCopyFilter(u8 aa, u8 samples[12][2], u8 filter, u8 weights[7]) __asm__("GXSetCopyFilter");
+void GXSetCopyClamp(int mode) __asm__("GXSetCullMode");
+void GXSetPixelFmt(int pixel, int depth) __asm__("GXSetPixelFmt");
+void GXSetDispCopyGamma(int gamma) __asm__("GXSetDispCopyGamma");
+void GXSetColorUpdate(u8 enable) __asm__("GXSetColorUpdate");
+void GXSetCopyClear(GXColor color, u32 depth) __asm__("GXSetCopyClear");
+void GXCopyDisp(void*, u8 clear) __asm__("GXCopyDisp");
+void GXDrawDone(void) __asm__("GXDrawDone");
+void GXSetDrawSync(u16 token) __asm__("GXSetDrawSync");
+u16 GXReadDrawSync(void) __asm__("GXReadDrawSync");
+void GXFlush(void) __asm__("GXFlush");
 GXFifoObj *GXGetCPUFifo(void);
-void GXGetFifoPtrs(GXFifoObj *, void **, void **) __asm__("fn_80028628");
-void GXSetBreakPt(void *) __asm__("fn_800286C0");
-void GXInvalidateVtxCache(void) __asm__("fn_8002A28C");
-void GXInvalidateTexAll(void) __asm__("fn_8002D11C");
+void GXGetFifoPtrs(GXFifoObj *, void **, void **) __asm__("GXGetFifoPtrs");
+void GXSetBreakPt(void *) __asm__("GXEnableBreakPt");
+void GXInvalidateVtxCache(void) __asm__("GXInvalidateVtxCache");
+void GXInvalidateTexAll(void) __asm__("GXInvalidateTexAll");
 }
 
 #define FIFO_SIZE 0x100000
 
 // 0x8000C14C: allocate two frame buffers and the command FIFO, and set the display up
-err fn_8000C14C(void)
+// Name INFERRED (not recovered): describes what the code does.
+err VIDEO_InitModule__Fv(void)
 {
     int width;
     int height;
@@ -137,7 +138,7 @@ static inline void ShowSkipText(void)
 
 // 0x8000C498: follow the frame time. A frame that is a little longer sets a new interval; a shorter one
 // waits for the interval, unless frames have been short for three seconds.
-void fn_8000C498(void)
+void VIDEO_DampenFrameRate__Fv(void)
 {
     if (s_LastFlipTime != -1.0)
     {
@@ -170,7 +171,8 @@ void fn_8000C498(void)
 }
 
 // 0x8000C5B8: copy the frame out, show it and start the next one
-void fn_8000C5B8(xbool)
+// Name INFERRED (not recovered): describes what the code does.
+void VIDEO_PageFlip__Fi(xbool)
 {
     u8 weights[7];
     void* readPtr;
@@ -209,7 +211,7 @@ void fn_8000C5B8(xbool)
     VISetNextFrameBuffer(s_pEngineCurrentBuffer);
     VIFlush();
     VIWaitForRetrace();
-    fn_8000C498();
+    VIDEO_DampenFrameRate__Fv();
 
     if (s_pEngineCurrentBuffer == s_pEngineFrameBuffer1)
         s_pEngineCurrentBuffer = s_pEngineFrameBuffer2;

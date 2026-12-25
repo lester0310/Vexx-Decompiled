@@ -62,7 +62,7 @@ void fn_801F5BC8(FrameStore* self) {
             fn_801F6DA4(self);
             return;
         }
-        self->color->capacity = fn_8002C658(self->width, self->height, 6, 0, 0);
+        self->color->capacity = GXGetTexBufferSize(self->width, self->height, 6, 0, 0);
         self->color->pixels = new char[self->color->capacity];
         if (!self->color || !self->color->pixels) {
             if (self->color) {
@@ -75,10 +75,10 @@ void fn_801F5BC8(FrameStore* self) {
             fn_801F6DA4(self);
             return;
         }
-        fn_8002C87C(self->color->object, self->color->pixels, self->width, self->height, 6, 0, 0, 0);
-        fn_8002CB38(self->color->object, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
-        fn_8002C87C(self->color->halfObject, self->color->pixels, self->width / 2, self->height / 2, 6, 0, 0, 0);
-        fn_8002CB38(self->color->halfObject, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+        GXInitTexObj(self->color->object, self->color->pixels, self->width, self->height, 6, 0, 0, 0);
+        GXInitTexObjLOD(self->color->object, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+        GXInitTexObj(self->color->halfObject, self->color->pixels, self->width / 2, self->height / 2, 6, 0, 0, 0);
+        GXInitTexObjLOD(self->color->halfObject, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     }
 }
 
@@ -92,7 +92,7 @@ void fn_801F5D8C(FrameStore* self) {
             fn_801F6DA4(self);
             return;
         }
-        self->depth->capacity = fn_8002C658(self->width, self->height, 22, 0, 0);
+        self->depth->capacity = GXGetTexBufferSize(self->width, self->height, 22, 0, 0);
         self->depth->pixels = new char[self->depth->capacity];
         if (!self->depth || !self->depth->pixels) {
             if (self->depth) {
@@ -105,8 +105,8 @@ void fn_801F5D8C(FrameStore* self) {
             fn_801F6DA4(self);
             return;
         }
-        fn_8002C87C(self->depth->object, self->depth->pixels, self->width, self->height, 22, 0, 0, 0);
-        fn_8002CB38(self->depth->object, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+        GXInitTexObj(self->depth->object, self->depth->pixels, self->width, self->height, 22, 0, 0, 0);
+        GXInitTexObjLOD(self->depth->object, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     }
 }
 
@@ -120,7 +120,7 @@ void fn_801F5EE4(FrameStore* self) {
             fn_801F6DA4(self);
             return;
         }
-        self->alphaMask->capacity = fn_8002C658(self->width, self->height, 0, 0, 0);
+        self->alphaMask->capacity = GXGetTexBufferSize(self->width, self->height, 0, 0, 0);
         self->alphaMask->pixels = new char[self->alphaMask->capacity];
         if (!self->alphaMask || !self->alphaMask->pixels) {
             if (self->alphaMask) {
@@ -133,8 +133,8 @@ void fn_801F5EE4(FrameStore* self) {
             fn_801F6DA4(self);
             return;
         }
-        fn_8002C87C(self->alphaMask->object, self->alphaMask->pixels, self->width, self->height, 0, 0, 0, 0);
-        fn_8002CB38(self->alphaMask->object, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+        GXInitTexObj(self->alphaMask->object, self->alphaMask->pixels, self->width, self->height, 0, 0, 0, 0);
+        GXInitTexObjLOD(self->alphaMask->object, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     }
 }
 
@@ -149,9 +149,9 @@ void fn_801F603C(FrameStore* self, int width, int height, int opaque, int isHalf
         self->auxOpaque = opaque;
         if (self->auxColor) {
             if (opaque == 0)
-                self->auxColor->capacity = fn_8002C658(self->auxWidth, self->auxHeight, 4, 0, 0);
+                self->auxColor->capacity = GXGetTexBufferSize(self->auxWidth, self->auxHeight, 4, 0, 0);
             else
-                self->auxColor->capacity = fn_8002C658(self->auxWidth, self->auxHeight, 3, 0, 0);
+                self->auxColor->capacity = GXGetTexBufferSize(self->auxWidth, self->auxHeight, 3, 0, 0);
             if (self->auxColor->size < self->auxColor->capacity) {
                 if (self->auxColor->pixels) __builtin_vec_delete(self->auxColor->pixels);
                 self->auxColor->size = self->auxColor->capacity;
@@ -170,19 +170,19 @@ void fn_801F603C(FrameStore* self, int width, int height, int opaque, int isHalf
             }
             if (((self->auxWidth - 1) & self->auxWidth) == 0 && ((self->auxHeight - 1) & self->auxHeight) == 0) {
                 if (self->auxOpaque == 0)
-                    fn_8002C87C(self->auxColor->object, self->auxColor->pixels, self->auxWidth, self->auxHeight, 4, 1, 1, 0);
+                    GXInitTexObj(self->auxColor->object, self->auxColor->pixels, self->auxWidth, self->auxHeight, 4, 1, 1, 0);
                 else
-                    fn_8002C87C(self->auxColor->object, self->auxColor->pixels, self->auxWidth, self->auxHeight, 3, 1, 1, 0);
+                    GXInitTexObj(self->auxColor->object, self->auxColor->pixels, self->auxWidth, self->auxHeight, 3, 1, 1, 0);
             } else {
                 if (self->auxOpaque == 0)
-                    fn_8002C87C(self->auxColor->object, self->auxColor->pixels, self->auxWidth, self->auxHeight, 4, 0, 0, 0);
+                    GXInitTexObj(self->auxColor->object, self->auxColor->pixels, self->auxWidth, self->auxHeight, 4, 0, 0, 0);
                 else
-                    fn_8002C87C(self->auxColor->object, self->auxColor->pixels, self->auxWidth, self->auxHeight, 3, 0, 0, 0);
+                    GXInitTexObj(self->auxColor->object, self->auxColor->pixels, self->auxWidth, self->auxHeight, 3, 0, 0, 0);
             }
-            fn_8002CB38(self->auxColor->object, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+            GXInitTexObjLOD(self->auxColor->object, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
         }
         if (self->auxDepth) {
-            self->auxDepth->capacity = fn_8002C658(self->auxWidth, self->auxHeight, 22, 0, 0);
+            self->auxDepth->capacity = GXGetTexBufferSize(self->auxWidth, self->auxHeight, 22, 0, 0);
             if (self->auxDepth->size < self->auxDepth->capacity) {
                 if (self->auxDepth->pixels) __builtin_vec_delete(self->auxDepth->pixels);
                 self->auxDepth->size = self->auxDepth->capacity;
@@ -199,10 +199,10 @@ void fn_801F603C(FrameStore* self, int width, int height, int opaque, int isHalf
                     return;
                 }
             }
-            fn_8002C87C(self->auxDepth->object, self->auxDepth->pixels, self->auxWidth, self->auxHeight, 22, 0, 0, 0);
+            GXInitTexObj(self->auxDepth->object, self->auxDepth->pixels, self->auxWidth, self->auxHeight, 22, 0, 0, 0);
         }
-        fn_8002A898();
-        fn_8002D11C();
+        GXPixModeSync();
+        GXInvalidateTexAll();
     }
 }
 
@@ -217,9 +217,9 @@ void fn_801F6370(FrameStore* self) {
             return;
         }
         if (self->auxOpaque == 0)
-            self->auxColor->capacity = fn_8002C658(self->auxWidth, self->auxHeight, 4, 0, 0);
+            self->auxColor->capacity = GXGetTexBufferSize(self->auxWidth, self->auxHeight, 4, 0, 0);
         else
-            self->auxColor->capacity = fn_8002C658(self->auxWidth, self->auxHeight, 3, 0, 0);
+            self->auxColor->capacity = GXGetTexBufferSize(self->auxWidth, self->auxHeight, 3, 0, 0);
         self->auxColor->size = self->auxColor->capacity;
         self->auxColor->pixels = new char[self->auxColor->capacity];
         if (!self->auxColor || !self->auxColor->pixels) {
@@ -235,16 +235,16 @@ void fn_801F6370(FrameStore* self) {
         }
         if (((self->auxWidth - 1) & self->auxWidth) == 0 && ((self->auxHeight - 1) & self->auxHeight) == 0) {
             if (self->auxOpaque == 0)
-                fn_8002C87C(self->auxColor->object, self->auxColor->pixels, self->auxWidth, self->auxHeight, 4, 1, 1, 0);
+                GXInitTexObj(self->auxColor->object, self->auxColor->pixels, self->auxWidth, self->auxHeight, 4, 1, 1, 0);
             else
-                fn_8002C87C(self->auxColor->object, self->auxColor->pixels, self->auxWidth, self->auxHeight, 3, 1, 1, 0);
+                GXInitTexObj(self->auxColor->object, self->auxColor->pixels, self->auxWidth, self->auxHeight, 3, 1, 1, 0);
         } else {
             if (self->auxOpaque == 0)
-                fn_8002C87C(self->auxColor->object, self->auxColor->pixels, self->auxWidth, self->auxHeight, 4, 0, 0, 0);
+                GXInitTexObj(self->auxColor->object, self->auxColor->pixels, self->auxWidth, self->auxHeight, 4, 0, 0, 0);
             else
-                fn_8002C87C(self->auxColor->object, self->auxColor->pixels, self->auxWidth, self->auxHeight, 3, 0, 0, 0);
+                GXInitTexObj(self->auxColor->object, self->auxColor->pixels, self->auxWidth, self->auxHeight, 3, 0, 0, 0);
         }
-        fn_8002CB38(self->auxColor->object, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
+        GXInitTexObjLOD(self->auxColor->object, 0, 0, 0.0f, 0.0f, 0.0f, 0, 0, 0);
     }
 }
 
@@ -258,7 +258,7 @@ void fn_801F6594(FrameStore* self) {
             fn_801F6DA4(self);
             return;
         }
-        self->auxDepth->capacity = fn_8002C658(self->auxWidth, self->auxHeight, 22, 0, 0);
+        self->auxDepth->capacity = GXGetTexBufferSize(self->auxWidth, self->auxHeight, 22, 0, 0);
         self->auxDepth->size = self->auxDepth->capacity;
         self->auxDepth->pixels = new char[self->auxDepth->capacity];
         if (!self->auxDepth || !self->auxDepth->pixels) {
@@ -272,12 +272,12 @@ void fn_801F6594(FrameStore* self) {
             fn_801F6DA4(self);
             return;
         }
-        fn_8002C87C(self->auxDepth->object, self->auxDepth->pixels, self->auxWidth, self->auxHeight, 22, 0, 0, 0);
+        GXInitTexObj(self->auxDepth->object, self->auxDepth->pixels, self->auxWidth, self->auxHeight, 22, 0, 0, 0);
     }
 }
 
 void fn_801F66C8(FrameStore* self, void* color, void* depth, void* alphaMask, int useColor, int useDepth, int useAlphaMask, int width, int height, int isCleared, int isHalf) {
-    fn_8002B76C(0, 0, 0, 0);
+    GXSetCopyFilter(0, 0, 0, 0);
     if (useColor == 1) {
         void* auxPixels = 0;
         if (self->auxColor) auxPixels = self->auxColor->pixels;
@@ -285,48 +285,48 @@ void fn_801F66C8(FrameStore* self, void* color, void* depth, void* alphaMask, in
             if (self->auxOpaque == 0) {
                 int clear = isCleared;
                 if (useDepth == 1 || useAlphaMask == 1) clear = 0;
-                fn_8002B04C(0, 0, self->width, self->height);
-                if (isHalf) fn_8002B150(width, height, 4, 1);
-                else fn_8002B150(width, height, 4, 0);
-                fn_8002BB20(color, clear == 1);
+                GXSetTexCopySrc(0, 0, self->width, self->height);
+                if (isHalf) GXSetTexCopyDst(width, height, 4, 1);
+                else GXSetTexCopyDst(width, height, 4, 0);
+                GXCopyTex(color, clear == 1);
             } else {
                 int clear = isCleared;
                 if (useDepth == 1 || useAlphaMask == 1) clear = 0;
-                fn_8002B04C(0, 0, self->width, self->height);
-                if (isHalf) fn_8002B150(width, height, 43, 1);
-                else fn_8002B150(width, height, 43, 0);
-                fn_8002BB20(color, clear == 1);
+                GXSetTexCopySrc(0, 0, self->width, self->height);
+                if (isHalf) GXSetTexCopyDst(width, height, 43, 1);
+                else GXSetTexCopyDst(width, height, 43, 0);
+                GXCopyTex(color, clear == 1);
             }
         } else {
             int clear = isCleared;
             if (useDepth == 1 || useAlphaMask == 1) clear = 0;
             if (isHalf) {
-                fn_8002B04C(0, 0, self->width, self->height);
-                fn_8002B150(width / 2, height / 2, 6, 1);
-                fn_8002BB20(color, clear == 1);
+                GXSetTexCopySrc(0, 0, self->width, self->height);
+                GXSetTexCopyDst(width / 2, height / 2, 6, 1);
+                GXCopyTex(color, clear == 1);
             } else {
-                fn_8002B04C(0, 0, self->width, self->height);
-                fn_8002B150(width, height, 6, 0);
-                fn_8002BB20(color, clear == 1);
+                GXSetTexCopySrc(0, 0, self->width, self->height);
+                GXSetTexCopyDst(width, height, 6, 0);
+                GXCopyTex(color, clear == 1);
             }
         }
     }
     if (useDepth == 1) {
         int clear = isCleared;
         if (useAlphaMask == 1) clear = 0;
-        fn_8002B04C(0, 0, self->width, self->height);
-        fn_8002B150(width, height, 22, 0);
-        fn_8002BB20(depth, clear == 1);
+        GXSetTexCopySrc(0, 0, self->width, self->height);
+        GXSetTexCopyDst(width, height, 22, 0);
+        GXCopyTex(depth, clear == 1);
     }
     if (useAlphaMask == 1) {
-        fn_8002B04C(0, 0, self->width, self->height);
-        fn_8002B150(width, height, 32, 0);
-        fn_8002BB20(alphaMask, isCleared == 1);
+        GXSetTexCopySrc(0, 0, self->width, self->height);
+        GXSetTexCopyDst(width, height, 32, 0);
+        GXCopyTex(alphaMask, isCleared == 1);
     }
-    fn_8002A898();
-    fn_8002D11C();
+    GXPixModeSync();
+    GXInvalidateTexAll();
     unsigned char* mode = VIDEO_GetRenderMode();
-    fn_8002B76C(mode[25], mode + 26, 1, mode + 50);
+    GXSetCopyFilter(mode[25], mode + 26, 1, mode + 50);
 }
 
 int fn_801F6988(FrameStore* self, int useColor, int useDepth, int useAlphaMask, int isCleared, int isHalf) {

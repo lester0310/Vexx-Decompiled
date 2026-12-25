@@ -31,9 +31,10 @@ void GXSetMisc(int token, u32 value) {
 }
 
 // 0x8002A62C
-void fn_8002A62C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXFlush() {
     if (gx->dirty)
-        fn_8002ABAC();
+        __GXSetDirtyState();
     gxPipe.w = 0;
     gxPipe.w = 0;
     gxPipe.w = 0;
@@ -42,7 +43,7 @@ void fn_8002A62C() {
     gxPipe.w = 0;
     gxPipe.w = 0;
     gxPipe.w = 0;
-    fn_8001A298();
+    PPCSync();
 }
 
 static inline void waitTicks(u32 ticks) {
@@ -55,78 +56,86 @@ static inline void waitTicks(u32 ticks) {
 }
 
 // 0x8002A688
-void fn_8002A688() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXAbortFrame() {
     __piReg[6] = 1;
     waitTicks(50);
     __piReg[6] = 0;
     waitTicks(5);
-    fn_800288CC();
+    __GXCleanGPFifo();
 }
 
 // 0x8002A754
-void fn_8002A754(u16 token) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetDrawSync(u16 token) {
     int enabled;
     u32 value;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     value = token | 0x48000000;
     SEND_PIXEL_REGISTER(value);
     SET_FIELD(value, 16, 0, token);
     SET_FIELD(value, 8, 24, 0x47);
     SEND_PIXEL_REGISTER(value);
-    fn_8002A62C();
-    fn_80032A3C(enabled);
+    GXFlush();
+    OSRestoreInterrupts(enabled);
     gx->bpSent = 0;
 }
 
 // 0x8002A80C
-u16 fn_8002A80C() { return __peReg[7]; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+u16 GXReadDrawSync() { return __peReg[7]; }
 
 static inline void askFinish() {
     int enabled;
     u32 value;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     value = 0x45000002;
     SEND_PIXEL_REGISTER(value);
-    fn_8002A62C();
+    GXFlush();
     lbl_803204A8 = 0;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
 static inline void waitFinish() {
     int enabled;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     while (!lbl_803204A8)
-        fn_8003531C(&lbl_803204AC);
-    fn_80032A3C(enabled);
+        OSSleepThread(&lbl_803204AC);
+    OSRestoreInterrupts(enabled);
 }
 
 // 0x8002A818
-void fn_8002A818() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXDrawDone() {
     askFinish();
     waitFinish();
 }
 
 // 0x8002A898
-void fn_8002A898() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXPixModeSync() {
     SEND_PIXEL_REGISTER(gx->pixelControl);
     gx->bpSent = 0;
 }
 
 // 0x8002A8BC
-void fn_8002A8BC() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXTexModeSync() {
     SEND_PIXEL_REGISTER(0x63000000);
     gx->bpSent = 0;
 }
 
 // 0x8002A8E0
-void fn_8002A8E0(int function, u8 threshold) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXPokeAlphaMode(int function, u8 threshold) {
     u32 value;
     value = (function << 8) | threshold;
     __peReg[3] = (u16)value;
 }
 
 // 0x8002A8F4
-void fn_8002A8F4(int mode) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXPokeAlphaRead(int mode) {
     u32 value;
     value = 0;
     SET_FIELD(value, 2, 0, mode);
@@ -135,7 +144,8 @@ void fn_8002A8F4(int mode) {
 }
 
 // 0x8002A908
-void fn_8002A908(u8 enable) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXPokeAlphaUpdate(u8 enable) {
     u32 value;
     value = __peReg[1];
     SET_FIELD(value, 1, 4, enable);
@@ -143,7 +153,8 @@ void fn_8002A908(u8 enable) {
 }
 
 // 0x8002A924
-void fn_8002A924(int type, int source, int destination, int operation) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXPokeBlendMode(int type, int source, int destination, int operation) {
     u32 value;
     value = __peReg[1];
     SET_FIELD(value, 1, 0, type == 1 || type == 3);
@@ -157,7 +168,8 @@ void fn_8002A924(int type, int source, int destination, int operation) {
 }
 
 // 0x8002A9AC
-void fn_8002A9AC(u8 enable) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXPokeColorUpdate(u8 enable) {
     u32 value;
     value = __peReg[1];
     SET_FIELD(value, 1, 3, enable);
@@ -165,7 +177,8 @@ void fn_8002A9AC(u8 enable) {
 }
 
 // 0x8002A9C8
-void fn_8002A9C8(u8 enable, u8 alpha) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXPokeDstAlpha(u8 enable, u8 alpha) {
     u32 value;
     value = 0;
     SET_FIELD(value, 8, 0, alpha);
@@ -174,7 +187,8 @@ void fn_8002A9C8(u8 enable, u8 alpha) {
 }
 
 // 0x8002A9DC
-void fn_8002A9DC(u8 enable) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXPokeDither(u8 enable) {
     u32 value;
     value = __peReg[1];
     SET_FIELD(value, 1, 2, enable);
@@ -182,7 +196,8 @@ void fn_8002A9DC(u8 enable) {
 }
 
 // 0x8002A9F8
-void fn_8002A9F8(u8 compare, int function, u8 update) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXPokeZMode(u8 compare, int function, u8 update) {
     u32 value;
     value = 0;
     SET_FIELD(value, 1, 0, compare);
@@ -192,17 +207,18 @@ void fn_8002A9F8(u8 compare, int function, u8 update) {
 }
 
 // 0x8002AA20
-static void fn_8002AA20(s16, Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void GXTokenInterruptHandler(s16, Context* context) {
     u16 token;
     Context callbackContext;
     u32 value;
     token = __peReg[7];
     if (lbl_803204A0) {
-        fn_8003225C(&callbackContext);
-        fn_80032094(&callbackContext);
+        OSClearContext(&callbackContext);
+        OSSetCurrentContext(&callbackContext);
         lbl_803204A0(token);
-        fn_8003225C(&callbackContext);
-        fn_80032094(context);
+        OSClearContext(&callbackContext);
+        OSSetCurrentContext(context);
     }
     value = __peReg[5];
     SET_FIELD(value, 1, 2, 1);
@@ -210,7 +226,8 @@ static void fn_8002AA20(s16, Context* context) {
 }
 
 // 0x8002AAA8
-static void fn_8002AAA8(s16, Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void GXFinishInterruptHandler(s16, Context* context) {
     Context callbackContext;
     u32 value;
     value = __peReg[5];
@@ -218,23 +235,23 @@ static void fn_8002AAA8(s16, Context* context) {
     __peReg[5] = (u16)value;
     lbl_803204A8 = 1;
     if (lbl_803204A4) {
-        fn_8003225C(&callbackContext);
-        fn_80032094(&callbackContext);
+        OSClearContext(&callbackContext);
+        OSSetCurrentContext(&callbackContext);
         lbl_803204A4();
-        fn_8003225C(&callbackContext);
-        fn_80032094(context);
+        OSClearContext(&callbackContext);
+        OSSetCurrentContext(context);
     }
-    fn_80035408(&lbl_803204AC);
+    OSWakeupThread(&lbl_803204AC);
 }
 
 // 0x8002AB2C
 void __GXPEInit() {
     u32 value;
-    fn_80032A60(18, fn_8002AA20);
-    fn_80032A60(19, fn_8002AAA8);
-    fn_80034838(&lbl_803204AC);
-    fn_80032E64(0x2000);
-    fn_80032E64(0x1000);
+    __OSSetInterruptHandler(18, GXTokenInterruptHandler);
+    __OSSetInterruptHandler(19, GXFinishInterruptHandler);
+    OSInitThreadQueue(&lbl_803204AC);
+    __OSUnmaskInterrupts(0x2000);
+    __OSUnmaskInterrupts(0x1000);
     value = __peReg[5];
     SET_FIELD(value, 1, 2, 1);
     SET_FIELD(value, 1, 3, 1);

@@ -64,13 +64,13 @@ struct VideoFrameTiming
 };
 extern VideoFrameTiming s_FrameTiming __asm__("lbl_802E6508");
 
-err fn_8000C14C(void);
-void fn_8000C498(void);
-void fn_8000C5B8(xbool bClearScreen);
+err VIDEO_InitModule__Fv(void);
+void VIDEO_DampenFrameRate__Fv(void);
+void VIDEO_PageFlip__Fi(xbool bClearScreen);
 
-inline err VIDEO_InitModule(void) { return fn_8000C14C(); }
-inline void VIDEO_UpdateTime(void) { fn_8000C498(); }
-inline void VIDEO_PageFlip(xbool bClearScreen) { fn_8000C5B8(bClearScreen); }
+inline err VIDEO_InitModule(void) { return VIDEO_InitModule__Fv(); }
+inline void VIDEO_UpdateTime(void) { VIDEO_DampenFrameRate__Fv(); }
+inline void VIDEO_PageFlip(xbool bClearScreen) { VIDEO_PageFlip__Fi(bClearScreen); }
 
 // Recovered names are provisional except the existing alpha-blend symbol.
 void ENG_SetFPS(int mode, int param); // 52 B

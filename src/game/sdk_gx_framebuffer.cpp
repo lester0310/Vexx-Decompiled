@@ -6,7 +6,8 @@
 
 extern "C" {
 // 0x8002AF8C
-void fn_8002AF8C(u16 left, u16 top, u16 width, u16 height) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetDispCopySrc(u16 left, u16 top, u16 width, u16 height) {
     gx->displaySource = 0;
     SET_FIELD(gx->displaySource, 10, 0, left);
     SET_FIELD(gx->displaySource, 10, 10, top);
@@ -18,7 +19,8 @@ void fn_8002AF8C(u16 left, u16 top, u16 width, u16 height) {
 }
 
 // 0x8002B04C
-void fn_8002B04C(u16 left, u16 top, u16 width, u16 height) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetTexCopySrc(u16 left, u16 top, u16 width, u16 height) {
     gx->textureSource = 0;
     SET_FIELD(gx->textureSource, 10, 0, left);
     SET_FIELD(gx->textureSource, 10, 10, top);
@@ -30,7 +32,8 @@ void fn_8002B04C(u16 left, u16 top, u16 width, u16 height) {
 }
 
 // 0x8002B10C
-void fn_8002B10C(u16 width, u16) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetDispCopyDst(u16 width, u16) {
     s32 stride;
     stride = (u16)(width * 2) >> 5;
     gx->displayStride = 0;
@@ -39,7 +42,8 @@ void fn_8002B10C(u16 width, u16) {
 }
 
 // 0x8002B150
-void fn_8002B150(u16 width, u16 height, int format, u8 half) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetTexCopyDst(u16 width, u16 height, int format, u8 half) {
     u32 rows;
     u32 columns;
     u32 tiles;
@@ -65,7 +69,7 @@ void fn_8002B150(u16 width, u16 height, int format, u8 half) {
     gx->copiesDepth = (depth == 0x10);
     SET_FIELD(gx->textureCopy, 1, 3, (pixelFormat & 8) >> 3);
     pixelFormat = pixelFormat & 7;
-    fn_8002C7B4(format, width, height, &rows, &columns, &tiles);
+    __GetImageTileCount(format, width, height, &rows, &columns, &tiles);
     gx->textureStride = 0;
     SET_FIELD(gx->textureStride, 10, 0, rows * tiles);
     SET_FIELD(gx->textureStride, 8, 24, 0x4D);
@@ -74,13 +78,15 @@ void fn_8002B150(u16 width, u16 height, int format, u8 half) {
 }
 
 // 0x8002B2C0
-void fn_8002B2C0(int mode) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetDispCopyFrame2Field(int mode) {
     SET_FIELD(gx->displayCopy, 2, 12, mode);
     SET_FIELD(gx->textureCopy, 2, 12, 0);
 }
 
 // 0x8002B2EC
-void fn_8002B2EC(int clamp) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetCopyClamp(int clamp) {
     u8 top;
     u8 bottom;
     top = ((clamp & 1) == 1);
@@ -110,14 +116,16 @@ static inline u32 scaledLines(u32 height, u32 scale) {
 }
 
 // 0x8002B368
-u16 fn_8002B368(u16 height, f32 scale) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u16 GXGetNumXfbLines(u16 height, f32 scale) {
     u32 step;
     step = (u32)(256.0f / scale) & 0x1FF;
     return (u16)scaledLines(height, step);
 }
 
 // 0x8002B3F8
-f32 fn_8002B3F8(u16 drawn, u16 shown) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+f32 GXGetYScaleFactor(u16 drawn, u16 shown) {
     f32 result;
     f32 scale;
     u32 step;
@@ -145,7 +153,8 @@ f32 fn_8002B3F8(u16 drawn, u16 shown) {
 }
 
 // 0x8002B630
-u32 fn_8002B630(f32 scale) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 GXSetDispCopyYScale(f32 scale) {
     u8 scaled;
     u32 step;
     u32 height;
@@ -163,7 +172,8 @@ u32 fn_8002B630(f32 scale) {
 }
 
 // 0x8002B704
-void fn_8002B704(GxColor color, u32 depth) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetCopyClear(GxColor color, u32 depth) {
     u32 value;
     value = 0;
     SET_FIELD(value, 8, 0, color.r);
@@ -183,7 +193,8 @@ void fn_8002B704(GxColor color, u32 depth) {
 }
 
 // 0x8002B76C
-void fn_8002B76C(u8 antialias, const u8 samples[12][2], u8 filter, const u8 weights[7]) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetCopyFilter(u8 antialias, const u8 samples[12][2], u8 filter, const u8 weights[7]) {
     u32 locations[4];
     u32 first;
     u32 second;
@@ -257,10 +268,12 @@ void fn_8002B76C(u8 antialias, const u8 samples[12][2], u8 filter, const u8 weig
 }
 
 // 0x8002B994
-void fn_8002B994(int gamma) { SET_FIELD(gx->displayCopy, 2, 7, gamma); }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetDispCopyGamma(int gamma) { SET_FIELD(gx->displayCopy, 2, 7, gamma); }
 
 // 0x8002B9B0
-void fn_8002B9B0(void* destination, u8 clear) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXCopyDisp(void* destination, u8 clear) {
     u32 value;
     u32 address;
     u8 changed;
@@ -304,7 +317,8 @@ void fn_8002B9B0(void* destination, u8 clear) {
 }
 
 // 0x8002BB20
-void fn_8002BB20(void* destination, u8 clear) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXCopyTex(void* destination, u8 clear) {
     u32 value;
     u32 address;
     u8 changed;
@@ -354,7 +368,8 @@ void fn_8002BB20(void* destination, u8 clear) {
 }
 
 // 0x8002BCB0
-void fn_8002BCB0() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXClearBoundingBox() {
     SEND_PIXEL_REGISTER(0x550003FF);
     SEND_PIXEL_REGISTER(0x560003FF);
     gx->bpSent = 0;

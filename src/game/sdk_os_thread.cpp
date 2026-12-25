@@ -114,15 +114,15 @@ extern Context* floatingPointOwner : 0x800000D8;
 extern ThreadQueue activeThreads : 0x800000DC;
 extern Thread* currentThread : 0x800000E4;
 
-int fn_80032A14();
-int fn_80032A28();
-int fn_80032A3C(int);
-Context* fn_800320F0();
-void fn_80032094(Context*);
-unsigned fn_800320FC(Context*);
-void fn_8003217C(Context*);
-void fn_8003225C(Context*);
-void fn_80035624(Thread*);
+int OSDisableInterrupts();
+int OSEnableInterrupts();
+int OSRestoreInterrupts(int);
+Context* OSGetCurrentContext();
+void OSSetCurrentContext(Context*);
+unsigned OSSaveContext(Context*);
+void OSLoadContext(Context*);
+void OSClearContext(Context*);
+void __OSUnlockAllMutex(Thread*);
 
 ThreadQueue lbl_80302AB8[LOWEST_PRIORITY + 1];
 Thread idleThread;
@@ -132,10 +132,11 @@ volatile unsigned lbl_80320560;     // one bit for each priority with a ready th
 volatile int lbl_80320564;          // a switch may be needed
 int lbl_80320568;                   // switching is off while positive
 
-void fn_80034838(ThreadQueue* queue);
-void fn_80035408(ThreadQueue* queue);
+void OSInitThreadQueue(ThreadQueue* queue);
+void OSWakeupThread(ThreadQueue* queue);
 
-void fn_80034710() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __OSThreadInit() {
     Thread* thread = &defaultThread;
     int priority;
     thread->state = THREAD_RUNNING;
@@ -144,11 +145,11 @@ void fn_80034710() {
     thread->suspendCount = 0;
     thread->result = (void*)-1;
     thread->mutex = 0;
-    fn_80034838(&thread->join);
+    OSInitThreadQueue(&thread->join);
     thread->owned.head = thread->owned.tail = 0;
     floatingPointOwner = &thread->context;
-    fn_8003225C(&thread->context);
-    fn_80032094(&thread->context);
+    OSClearContext(&thread->context);
+    OSSetCurrentContext(&thread->context);
     thread->stackBase = (unsigned char*)0x80331580;
     thread->stackEnd = (unsigned*)0x80321580;
     *thread->stackEnd = 0xDEADBABE;
@@ -156,28 +157,32 @@ void fn_80034710() {
     lbl_80320560 = 0;
     lbl_80320564 = 0;
     for (priority = 0; priority <= LOWEST_PRIORITY; priority++)
-        fn_80034838(&lbl_80302AB8[priority]);
-    fn_80034838(&activeThreads);
+        OSInitThreadQueue(&lbl_80302AB8[priority]);
+    OSInitThreadQueue(&activeThreads);
     APPEND(&activeThreads, thread, activeLink)
-    fn_8003225C(&idleContext);
+    OSClearContext(&idleContext);
     lbl_80320568 = 0;
 }
 
-void fn_80034838(ThreadQueue* queue) { queue->head = queue->tail = 0; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSInitThreadQueue(ThreadQueue* queue) { queue->head = queue->tail = 0; }
 
-Thread* fn_80034848() { return currentThread; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+Thread* OSGetCurrentThread() { return currentThread; }
 
-int fn_80034854() {
-    int enabled = fn_80032A14();
+// Name from the official library, identified by use; not in the PS2 symbols.
+int OSDisableScheduler() {
+    int enabled = OSDisableInterrupts();
     int previous = lbl_80320568++;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return previous;
 }
 
-int fn_80034894() {
-    int enabled = fn_80032A14();
+// Name from the official library, identified by use; not in the PS2 symbols.
+int OSEnableScheduler() {
+    int enabled = OSDisableInterrupts();
     int previous = lbl_80320568--;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return previous;
 }
 
@@ -190,7 +195,8 @@ static inline void makeReady(Thread* thread) {
 
 // Every caller in the original calls this one, although it is no larger than makeReady.
 #pragma dont_inline on
-static void fn_800348D4(Thread* thread) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void UnsetRun(Thread* thread) {
     ThreadQueue* queue = thread->queue;
     REMOVE(queue, thread, link)
     if (queue->head == 0)
@@ -200,7 +206,8 @@ static void fn_800348D4(Thread* thread) {
 #pragma dont_inline reset
 
 // A thread that owns a mutex runs at the priority of the most urgent waiter.
-int fn_8003493C(Thread* thread) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+int __OSGetEffectivePriority(Thread* thread) {
     int priority = thread->basePriority;
     for (Mutex* mutex = thread->owned.head; mutex; mutex = mutex->next) {
         Thread* waiter = mutex->waiters.head;
@@ -210,10 +217,11 @@ int fn_8003493C(Thread* thread) {
     return priority;
 }
 
-static Thread* fn_80034978(Thread* thread, int priority) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static Thread* SetEffectivePriority(Thread* thread, int priority) {
     switch (thread->state) {
     case THREAD_READY:
-        fn_800348D4(thread);
+        UnsetRun(thread);
         thread->priority = priority;
         makeReady(thread);
         break;
@@ -236,18 +244,19 @@ static inline void updatePriority(Thread* thread) {
     do {
         if (thread->suspendCount > 0)
             break;
-        int priority = fn_8003493C(thread);
+        int priority = __OSGetEffectivePriority(thread);
         if (thread->priority == priority)
             break;
-        thread = fn_80034978(thread, priority);
+        thread = SetEffectivePriority(thread, priority);
     } while (thread);
 }
 
-static Thread* fn_80034B38(int yield) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static Thread* SelectThread(int yield) {
     if (lbl_80320568 > 0)
         return 0;
-    Context* context = fn_800320F0();
-    Thread* thread = fn_80034848();
+    Context* context = OSGetCurrentContext();
+    Thread* thread = OSGetCurrentThread();
     if (context != &thread->context)
         return 0;
     if (thread) {
@@ -260,20 +269,20 @@ static Thread* fn_80034B38(int yield) {
             thread->state = THREAD_READY;
             makeReady(thread);
         }
-        if (!(thread->context.state & 2) && fn_800320FC(&thread->context))
+        if (!(thread->context.state & 2) && OSSaveContext(&thread->context))
             return 0;
     }
 
     currentThread = 0;
     if (lbl_80320560 == 0) {
-        fn_80032094(&idleContext);
+        OSSetCurrentContext(&idleContext);
         do {
-            fn_80032A28();
+            OSEnableInterrupts();
             while (lbl_80320560 == 0)
                 ;
-            fn_80032A14();
+            OSDisableInterrupts();
         } while (lbl_80320560 == 0);
-        fn_8003225C(&idleContext);
+        OSClearContext(&idleContext);
     }
     lbl_80320564 = 0;
     int priority = __cntlzw(lbl_80320560);
@@ -285,22 +294,24 @@ static Thread* fn_80034B38(int yield) {
     next->queue = 0;
     next->state = THREAD_RUNNING;
     currentThread = next;
-    fn_80032094(&next->context);
-    fn_8003217C(&next->context);
+    OSSetCurrentContext(&next->context);
+    OSLoadContext(&next->context);
     return next;
 }
 
-void fn_80034D38() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __OSReschedule() {
     if (lbl_80320564)
-        fn_80034B38(0);
+        SelectThread(0);
 }
 
-void fn_80034D68(Thread* thread) {
-    int enabled = fn_80032A14();
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSCancelThread(Thread* thread) {
+    int enabled = OSDisableInterrupts();
     switch (thread->state) {
     case THREAD_READY:
         if (thread->suspendCount <= 0)
-            fn_800348D4(thread);
+            UnsetRun(thread);
         break;
     case THREAD_RUNNING:
         lbl_80320564 = 1;
@@ -312,49 +323,51 @@ void fn_80034D68(Thread* thread) {
             updatePriority(thread->mutex->owner);
         break;
     default:
-        fn_80032A3C(enabled);
+        OSRestoreInterrupts(enabled);
         return;
     }
-    fn_8003225C(&thread->context);
+    OSClearContext(&thread->context);
     if (thread->attributes & DETACHED) {
         REMOVE(&activeThreads, thread, activeLink)
         thread->state = 0;
     } else {
         thread->state = THREAD_FINISHED;
     }
-    fn_80035624(thread);
-    fn_80035408(&thread->join);
-    fn_80034D38();
-    fn_80032A3C(enabled);
+    __OSUnlockAllMutex(thread);
+    OSWakeupThread(&thread->join);
+    __OSReschedule();
+    OSRestoreInterrupts(enabled);
 }
 
-int fn_80034F24(Thread* thread) {
-    int enabled = fn_80032A14();
+// Name from the official library, identified by use; not in the PS2 symbols.
+int OSResumeThread(Thread* thread) {
+    int enabled = OSDisableInterrupts();
     int previous = thread->suspendCount--;
     if (thread->suspendCount < 0) {
         thread->suspendCount = 0;
     } else if (thread->suspendCount == 0) {
         switch (thread->state) {
         case THREAD_READY:
-            thread->priority = fn_8003493C(thread);
+            thread->priority = __OSGetEffectivePriority(thread);
             makeReady(thread);
             break;
         case THREAD_WAITING:
             REMOVE(thread->queue, thread, link)
-            thread->priority = fn_8003493C(thread);
+            thread->priority = __OSGetEffectivePriority(thread);
             INSERT(thread->queue, thread, link)
             if (thread->mutex)
                 updatePriority(thread->mutex->owner);
             break;
         }
-        fn_80034D38();
+        __OSReschedule();
     }
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return previous;
 }
 
-int fn_800351AC(Thread* thread) {
-    int enabled = fn_80032A14();
+// Name from the official library, identified by use; not in the PS2 symbols.
+int OSSuspendThread(Thread* thread) {
+    int enabled = OSDisableInterrupts();
     int previous = thread->suspendCount++;
     if (previous == 0) {
         switch (thread->state) {
@@ -363,7 +376,7 @@ int fn_800351AC(Thread* thread) {
             thread->state = THREAD_READY;
             break;
         case THREAD_READY:
-            fn_800348D4(thread);
+            UnsetRun(thread);
             break;
         case THREAD_WAITING:
             REMOVE(thread->queue, thread, link)
@@ -373,25 +386,27 @@ int fn_800351AC(Thread* thread) {
                 updatePriority(thread->mutex->owner);
             break;
         }
-        fn_80034D38();
+        __OSReschedule();
     }
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
     return previous;
 }
 
-void fn_8003531C(ThreadQueue* queue) {
-    int enabled = fn_80032A14();
-    Thread* thread = fn_80034848();
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSSleepThread(ThreadQueue* queue) {
+    int enabled = OSDisableInterrupts();
+    Thread* thread = OSGetCurrentThread();
     thread->state = THREAD_WAITING;
     thread->queue = queue;
     INSERT(queue, thread, link)
     lbl_80320564 = 1;
-    fn_80034D38();
-    fn_80032A3C(enabled);
+    __OSReschedule();
+    OSRestoreInterrupts(enabled);
 }
 
-void fn_80035408(ThreadQueue* queue) {
-    int enabled = fn_80032A14();
+// Name from the official library, identified by use; not in the PS2 symbols.
+void OSWakeupThread(ThreadQueue* queue) {
+    int enabled = OSDisableInterrupts();
     while (queue->head) {
         Thread* thread;
         TAKE_FIRST(queue, thread, link)
@@ -399,7 +414,7 @@ void fn_80035408(ThreadQueue* queue) {
         if (thread->suspendCount <= 0)
             makeReady(thread);
     }
-    fn_80034D38();
-    fn_80032A3C(enabled);
+    __OSReschedule();
+    OSRestoreInterrupts(enabled);
 }
 }

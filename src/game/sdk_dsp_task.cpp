@@ -6,7 +6,8 @@
 
 extern "C" {
 // 0x80020D44: the DSP sent a mail about the current task
-void fn_80020D44(s16, Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __DSPHandler(s16, Context* context) {
     u32 mail;
     u16 control;
     u16 acknowledged;
@@ -14,11 +15,11 @@ void fn_80020D44(s16, Context* context) {
     control = dspInterface[5];
     acknowledged = (u16)((control & ~0x28) | 0x80);
     dspInterface[5] = acknowledged;
-    fn_8003225C(&exceptionContext);
-    fn_80032094(&exceptionContext);
-    while (!fn_80020A28())
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(&exceptionContext);
+    while (!DSPCheckMailFromDSP())
         ;
-    mail = fn_80020A38();
+    mail = DSPReadMailFromDSP();
     if ((lbl_80320388->flags & 2) && mail == 0xDCD10002)
         mail = 0xDCD10003;
     switch (mail) {
@@ -35,18 +36,18 @@ void fn_80020D44(s16, Context* context) {
     case 0xDCD10002: // gives up the DSP
         if (lbl_80320374) {
             if (lbl_80320388 == lbl_80320378) {
-                fn_80020A50(0xCDD10003);
-                while (fn_80020A18())
+                DSPSendMailToDSP(0xCDD10003);
+                while (DSPCheckMailToDSP())
                     ;
                 lbl_80320378 = 0;
                 lbl_80320374 = 0;
                 if (lbl_80320388->onResume)
                     lbl_80320388->onResume(lbl_80320388);
             } else {
-                fn_80020A50(0xCDD10001);
-                while (fn_80020A18())
+                DSPSendMailToDSP(0xCDD10001);
+                while (DSPCheckMailToDSP())
                     ;
-                fn_80021168(lbl_80320388, lbl_80320378);
+                __DSP_exec_task(lbl_80320388, lbl_80320378);
                 lbl_80320388->state = 2;
                 lbl_80320388 = lbl_80320378;
                 lbl_80320374 = 0;
@@ -54,24 +55,24 @@ void fn_80020D44(s16, Context* context) {
             }
         } else if (lbl_80320388->next == 0) {
             if (lbl_80320388 == lbl_80320384) {
-                fn_80020A50(0xCDD10003);
-                while (fn_80020A18())
+                DSPSendMailToDSP(0xCDD10003);
+                while (DSPCheckMailToDSP())
                     ;
                 if (lbl_80320388->onResume)
                     lbl_80320388->onResume(lbl_80320388);
             } else {
-                fn_80020A50(0xCDD10001);
-                while (fn_80020A18())
+                DSPSendMailToDSP(0xCDD10001);
+                while (DSPCheckMailToDSP())
                     ;
-                fn_80021168(lbl_80320388, lbl_80320384);
+                __DSP_exec_task(lbl_80320388, lbl_80320384);
                 lbl_80320388->state = 2;
                 lbl_80320388 = lbl_80320384;
             }
         } else {
-            fn_80020A50(0xCDD10001);
-            while (fn_80020A18())
+            DSPSendMailToDSP(0xCDD10001);
+            while (DSPCheckMailToDSP())
                 ;
-            fn_80021168(lbl_80320388, lbl_80320388->next);
+            __DSP_exec_task(lbl_80320388, lbl_80320388->next);
             lbl_80320388->state = 2;
             lbl_80320388 = lbl_80320388->next;
         }
@@ -80,11 +81,11 @@ void fn_80020D44(s16, Context* context) {
         if (lbl_80320374) {
             if (lbl_80320388->onDone)
                 lbl_80320388->onDone(lbl_80320388);
-            fn_80020A50(0xCDD10001);
-            while (fn_80020A18())
+            DSPSendMailToDSP(0xCDD10001);
+            while (DSPCheckMailToDSP())
                 ;
-            fn_80021168(0, lbl_80320378);
-            fn_80021534(lbl_80320388);
+            __DSP_exec_task(0, lbl_80320378);
+            __DSP_remove_task(lbl_80320388);
             lbl_80320388 = lbl_80320378;
             lbl_80320374 = 0;
             lbl_80320378 = 0;
@@ -92,32 +93,32 @@ void fn_80020D44(s16, Context* context) {
             if (lbl_80320388 == lbl_80320384) {
                 if (lbl_80320388->onDone)
                     lbl_80320388->onDone(lbl_80320388);
-                fn_80020A50(0xCDD10002);
-                while (fn_80020A18())
+                DSPSendMailToDSP(0xCDD10002);
+                while (DSPCheckMailToDSP())
                     ;
                 lbl_80320388->state = 3;
-                fn_80021534(lbl_80320388);
+                __DSP_remove_task(lbl_80320388);
             } else {
                 if (lbl_80320388->onDone)
                     lbl_80320388->onDone(lbl_80320388);
-                fn_80020A50(0xCDD10001);
-                while (fn_80020A18())
+                DSPSendMailToDSP(0xCDD10001);
+                while (DSPCheckMailToDSP())
                     ;
                 lbl_80320388->state = 3;
-                fn_80021168(0, lbl_80320384);
+                __DSP_exec_task(0, lbl_80320384);
                 lbl_80320388 = lbl_80320384;
-                fn_80021534(lbl_80320380);
+                __DSP_remove_task(lbl_80320380);
             }
         } else {
             if (lbl_80320388->onDone)
                 lbl_80320388->onDone(lbl_80320388);
-            fn_80020A50(0xCDD10001);
-            while (fn_80020A18())
+            DSPSendMailToDSP(0xCDD10001);
+            while (DSPCheckMailToDSP())
                 ;
             lbl_80320388->state = 3;
-            fn_80021168(0, lbl_80320388->next);
+            __DSP_exec_task(0, lbl_80320388->next);
             lbl_80320388 = lbl_80320388->next;
-            fn_80021534(lbl_80320388->previous);
+            __DSP_remove_task(lbl_80320388->previous);
         }
         break;
     case 0xDCD10004: // asks for something
@@ -125,117 +126,120 @@ void fn_80020D44(s16, Context* context) {
             lbl_80320388->onRequest(lbl_80320388);
         break;
     }
-    fn_8003225C(&exceptionContext);
-    fn_80032094(context);
+    OSClearContext(&exceptionContext);
+    OSSetCurrentContext(context);
 }
 
 // 0x80021168: saves one task and loads another
-void fn_80021168(DspTask* current, DspTask* next) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __DSP_exec_task(DspTask* current, DspTask* next) {
     if (current) {
-        fn_80020A50((u32)current->dataAddress);
-        while (fn_80020A18())
+        DSPSendMailToDSP((u32)current->dataAddress);
+        while (DSPCheckMailToDSP())
             ;
-        fn_80020A50(current->dataLength);
-        while (fn_80020A18())
+        DSPSendMailToDSP(current->dataLength);
+        while (DSPCheckMailToDSP())
             ;
-        fn_80020A50(current->dataTarget);
-        while (fn_80020A18())
+        DSPSendMailToDSP(current->dataTarget);
+        while (DSPCheckMailToDSP())
             ;
     } else {
-        fn_80020A50(0);
-        while (fn_80020A18())
+        DSPSendMailToDSP(0);
+        while (DSPCheckMailToDSP())
             ;
-        fn_80020A50(0);
-        while (fn_80020A18())
+        DSPSendMailToDSP(0);
+        while (DSPCheckMailToDSP())
             ;
-        fn_80020A50(0);
-        while (fn_80020A18())
+        DSPSendMailToDSP(0);
+        while (DSPCheckMailToDSP())
             ;
     }
-    fn_80020A50((u32)next->programAddress);
-    while (fn_80020A18())
+    DSPSendMailToDSP((u32)next->programAddress);
+    while (DSPCheckMailToDSP())
         ;
-    fn_80020A50(next->programLength);
-    while (fn_80020A18())
+    DSPSendMailToDSP(next->programLength);
+    while (DSPCheckMailToDSP())
         ;
-    fn_80020A50(next->programTarget);
-    while (fn_80020A18())
+    DSPSendMailToDSP(next->programTarget);
+    while (DSPCheckMailToDSP())
         ;
     if (next->state == 0) {
-        fn_80020A50((u32)next->initVector);
-        while (fn_80020A18())
+        DSPSendMailToDSP((u32)next->initVector);
+        while (DSPCheckMailToDSP())
             ;
-        fn_80020A50(0);
-        while (fn_80020A18())
+        DSPSendMailToDSP(0);
+        while (DSPCheckMailToDSP())
             ;
-        fn_80020A50(0);
-        while (fn_80020A18())
+        DSPSendMailToDSP(0);
+        while (DSPCheckMailToDSP())
             ;
-        fn_80020A50(0);
-        while (fn_80020A18())
+        DSPSendMailToDSP(0);
+        while (DSPCheckMailToDSP())
             ;
     } else {
-        fn_80020A50((u32)next->resumeVector);
-        while (fn_80020A18())
+        DSPSendMailToDSP((u32)next->resumeVector);
+        while (DSPCheckMailToDSP())
             ;
-        fn_80020A50((u32)next->dataAddress);
-        while (fn_80020A18())
+        DSPSendMailToDSP((u32)next->dataAddress);
+        while (DSPCheckMailToDSP())
             ;
-        fn_80020A50(next->dataLength);
-        while (fn_80020A18())
+        DSPSendMailToDSP(next->dataLength);
+        while (DSPCheckMailToDSP())
             ;
-        fn_80020A50(next->dataTarget);
-        while (fn_80020A18())
+        DSPSendMailToDSP(next->dataTarget);
+        while (DSPCheckMailToDSP())
             ;
     }
 }
 
 // 0x80021308: loads the first task
-void fn_80021308(DspTask* task) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __DSP_boot_task(DspTask* task) {
     volatile u32 mail;
-    while (!fn_80020A28())
+    while (!DSPCheckMailFromDSP())
         ;
-    mail = fn_80020A38();
-    fn_80020A50(0x80F3A001);
-    while (fn_80020A18())
+    mail = DSPReadMailFromDSP();
+    DSPSendMailToDSP(0x80F3A001);
+    while (DSPCheckMailToDSP())
         ;
-    fn_80020A50((u32)task->programAddress);
-    while (fn_80020A18())
+    DSPSendMailToDSP((u32)task->programAddress);
+    while (DSPCheckMailToDSP())
         ;
-    fn_80020A50(0x80F3C002);
-    while (fn_80020A18())
+    DSPSendMailToDSP(0x80F3C002);
+    while (DSPCheckMailToDSP())
         ;
-    fn_80020A50((u32)(task->programTarget & 0xFFFF));
-    while (fn_80020A18())
+    DSPSendMailToDSP((u32)(task->programTarget & 0xFFFF));
+    while (DSPCheckMailToDSP())
         ;
-    fn_80020A50(0x80F3A002);
-    while (fn_80020A18())
+    DSPSendMailToDSP(0x80F3A002);
+    while (DSPCheckMailToDSP())
         ;
-    fn_80020A50(task->programLength);
-    while (fn_80020A18())
+    DSPSendMailToDSP(task->programLength);
+    while (DSPCheckMailToDSP())
         ;
-    fn_80020A50(0x80F3B002);
-    while (fn_80020A18())
+    DSPSendMailToDSP(0x80F3B002);
+    while (DSPCheckMailToDSP())
         ;
-    fn_80020A50(0);
-    while (fn_80020A18())
+    DSPSendMailToDSP(0);
+    while (DSPCheckMailToDSP())
         ;
-    fn_80020A50(0x80F3D001);
-    while (fn_80020A18())
+    DSPSendMailToDSP(0x80F3D001);
+    while (DSPCheckMailToDSP())
         ;
-    fn_80020A50((u32)(0xFFFF & task->initVector));
-    while (fn_80020A18())
+    DSPSendMailToDSP((u32)(0xFFFF & task->initVector));
+    while (DSPCheckMailToDSP())
         ;
-    fn_80020CF4("DSP is booting task: 0x%08X\n", task);
-    fn_80020CF4("__DSP_boot_task()  : IRAM MMEM ADDR: 0x%08X\n", (u32)task->programAddress);
-    fn_80020CF4("__DSP_boot_task()  : IRAM DSP ADDR : 0x%08X\n", task->programTarget);
-    fn_80020CF4("__DSP_boot_task()  : IRAM LENGTH   : 0x%08X\n", task->programLength);
-    fn_80020CF4("__DSP_boot_task()  : DRAM MMEM ADDR: 0x%08X\n", task->dataLength);
-    fn_80020CF4("__DSP_boot_task()  : Start Vector  : 0x%08X\n", task->initVector);
+    __DSP_debug_printf("DSP is booting task: 0x%08X\n", task);
+    __DSP_debug_printf("__DSP_boot_task()  : IRAM MMEM ADDR: 0x%08X\n", (u32)task->programAddress);
+    __DSP_debug_printf("__DSP_boot_task()  : IRAM DSP ADDR : 0x%08X\n", task->programTarget);
+    __DSP_debug_printf("__DSP_boot_task()  : IRAM LENGTH   : 0x%08X\n", task->programLength);
+    __DSP_debug_printf("__DSP_boot_task()  : DRAM MMEM ADDR: 0x%08X\n", task->dataLength);
+    __DSP_debug_printf("__DSP_boot_task()  : Start Vector  : 0x%08X\n", task->initVector);
 }
 
 // 0x80021494: adds a task in order of priority
-void fn_80021494(DspTask* task) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __DSP_insert_task(DspTask* task) {
     DspTask* other;
     if (lbl_80320384 == 0) {
         lbl_80320384 = lbl_80320380 = lbl_80320388 = task;
@@ -265,7 +269,8 @@ void fn_80021494(DspTask* task) {
 }
 
 // 0x80021534
-void fn_80021534(DspTask* task) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __DSP_remove_task(DspTask* task) {
     task->flags = 0;
     task->state = 3;
     if (lbl_80320384 == task) {

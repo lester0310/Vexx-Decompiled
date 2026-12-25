@@ -1,7 +1,8 @@
-/* fn_8003EA40: __moddi3. From GCC 2.95.3, libgcc2.c (L_moddi3); licence in libgcc.h. */
+/* __moddi3: __moddi3. From GCC 2.95.3, libgcc2.c (L_moddi3); licence in libgcc.h. */
 
 #include "libgcc_divide.h"
 
+// Name from the official library, identified by use; not in the PS2 symbols.
 DItype
 __moddi3 (DItype u, DItype v)
 {

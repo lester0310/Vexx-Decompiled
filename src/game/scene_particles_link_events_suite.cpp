@@ -2083,9 +2083,9 @@ public:
     virtual void reserved05(); virtual void reserved06(); virtual void PrepareForPlayer(int throughPortal);
 };
 void PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(CGame*, const LevelCreationInfo&);
-void fn_800442AC(CGame*, const char* level);
-void fn_80044330(CGame*);
-void fn_800440C4(CGame*);
+void SetFingeredLevelFileName__5CGameFPCc(CGame*, const char* level);
+void CleanLevels__5CGameFv(CGame*);
+void ClearPendingLevels__5CGameFv(CGame*);
 void PushPendingLevel__5CGameFPCcii(CGame*, const char* level, int saves, int alone);
 void PopLevels__5CGameFv(CGame*);
 void CGame_PopLevel(CGame*);
@@ -2116,16 +2116,16 @@ void Apply__23CLinkEventToChangeLevelCFP6CActorP6CActorP6CActor(const CLevelLink
     if (self->actions & 0x8000) {
         NarrateLink__5CGameFP6CActorPCce(game, target, "Level: finger %s", self->level.data);
         if (!self->level.IsEmpty())
-            fn_800442AC(game, self->level.data);
+            SetFingeredLevelFileName__5CGameFPCc(game, self->level.data);
         else
-            fn_800442AC(game, current->fileName);
+            SetFingeredLevelFileName__5CGameFPCc(game, current->fileName);
     }
     if (self->actions & 0x10000) {
         NarrateLink__5CGameFP6CActorPCce(game, target, "Level: clean", self->level.data);
-        fn_80044330(game);
+        CleanLevels__5CGameFv(game);
     }
     if (self->actions & 8) {
-        fn_800440C4(game);
+        ClearPendingLevels__5CGameFv(game);
         NarrateLink__5CGameFP6CActorPCce(game, target, "Level: clear stack");
     }
     if (self->actions & 4) {

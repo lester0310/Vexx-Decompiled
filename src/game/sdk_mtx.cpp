@@ -4,7 +4,7 @@
 
 
 extern "C" {
-float fn_8003CDE0(float); // tanf
+float tanf(float); // tanf
 
 // Constants, shared with functions that the linker removed
 extern const float lbl_80320A30;        // 1
@@ -14,12 +14,14 @@ extern const float lbl_80320A44;        // 0.5
 extern const float lbl_80320A48;        // pi / 180
 
 // 0x8002FE4C
-void fn_8002FE4C() {}
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __GXSetRange() {}
 
 static float unit01[2] = {0.0f, 1.0f};
 
 // 0x8002FE50: identity
-void fn_8002FE50(register float matrix[3][4]) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void PSMTXIdentity(register float matrix[3][4]) {
     register float zero = lbl_80320A34;
     register float one = lbl_80320A30;
     register float oneZero;
@@ -38,7 +40,8 @@ void fn_8002FE50(register float matrix[3][4]) {
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): copies a matrix with paired singles
-asm void fn_8002FE7C(const float source[3][4], float target[3][4]) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void PSMTXCopy(const float source[3][4], float target[3][4]) {
     nofralloc
     psq_l f0, 0x0(r3), 0, 0
     psq_st f0, 0x0(r4), 0, 0
@@ -56,7 +59,8 @@ asm void fn_8002FE7C(const float source[3][4], float target[3][4]) {
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): multiplies matrices with paired singles
-asm void fn_8002FEB0(const float a[3][4], const float b[3][4], float target[3][4]) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void PSMTXConcat(const float a[3][4], const float b[3][4], float target[3][4]) {
     nofralloc
     stwu r1, -0x40(r1)
     psq_l f0, 0x0(r3), 0, 0
@@ -112,7 +116,8 @@ asm void fn_8002FEB0(const float a[3][4], const float b[3][4], float target[3][4
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): inverts a matrix with paired singles
-asm unsigned long fn_8002FF7C(const float source[3][4], float target[3][4]) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm unsigned long PSMTXInvXpose(const float source[3][4], float target[3][4]) {
     nofralloc
     psq_l f0, 0x0(r3), 1, 0
     psq_l f1, 0x4(r3), 0, 0
@@ -168,7 +173,8 @@ at_8002FFF0:
 }
 
 // 0x80030044: translation
-void fn_80030044(register float matrix[3][4], register float x, register float y, register float z) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void PSMTXTrans(register float matrix[3][4], register float x, register float y, register float z) {
     register float zero = lbl_80320A34;
     register float one = lbl_80320A30;
     // ASM EXCEPTION (docs/asm-exceptions.md): paired singles
@@ -187,7 +193,8 @@ void fn_80030044(register float matrix[3][4], register float x, register float y
 }
 
 // 0x80030078: scale
-void fn_80030078(register float matrix[3][4], register float x, register float y, register float z) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void PSMTXScale(register float matrix[3][4], register float x, register float y, register float z) {
     register float zero = lbl_80320A34;
     // ASM EXCEPTION (docs/asm-exceptions.md): paired singles
     asm {
@@ -203,12 +210,13 @@ void fn_80030078(register float matrix[3][4], register float x, register float y
 }
 
 // 0x800300A0: projection for a light's texture
-void fn_800300A0(float matrix[3][4], float fieldOfView, float aspect, float scaleS, float scaleT, float offsetS, float offsetT) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void C_MTXLightPerspective(float matrix[3][4], float fieldOfView, float aspect, float scaleS, float scaleT, float offsetS, float offsetT) {
     float angle;
     float cotangent;
     angle = lbl_80320A44 * fieldOfView;
     angle = lbl_80320A48 * angle;
-    cotangent = lbl_80320A30 / fn_8003CDE0(angle);
+    cotangent = lbl_80320A30 / tanf(angle);
     matrix[0][0] = scaleS * (cotangent / aspect);
     matrix[0][1] = lbl_80320A34;
     matrix[0][2] = -offsetS;

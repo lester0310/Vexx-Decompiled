@@ -11,7 +11,8 @@ extern "C" {
 extern ModuleList moduleList : 0x800030C8;
 extern void* moduleNames : 0x800030D0;
 
-void fn_80033280() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __OSModuleInit() {
     moduleList.first = moduleList.last = 0;
     moduleNames = 0;
 }

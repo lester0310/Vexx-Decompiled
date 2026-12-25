@@ -6,7 +6,8 @@
 
 extern "C" {
 // 0x8001EEA8: works out where the pictures are
-static void fn_8001EEA8(CardEntry* entry, CardStatus* status) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void UpdateIconOffsets(CardEntry* entry, CardStatus* status) {
     u32 offset;
     int hasPalette;
     int i;
@@ -61,39 +62,41 @@ static void fn_8001EEA8(CardEntry* entry, CardStatus* status) {
 }
 
 // 0x8001F0A0
-s32 fn_8001F0A0(s32 channel, s32 number, CardStatus* status) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 CARDGetStatus(s32 channel, s32 number, CardStatus* status) {
     CardControl* card;
     CardEntry* dir;
     CardEntry* entry;
     s32 result;
     if (number < 0 || number >= 127)
         return CARD_FATAL;
-    result = fn_8001B250(channel, &card);
+    result = __CARDGetControlBlock(channel, &card);
     if (result < 0)
         return result;
-    dir = fn_8001B9D8(card);
+    dir = __CARDGetDirBlock(card);
     entry = &dir[number];
-    result = fn_8001DE0C(card, entry);
+    result = __CARDAccess(card, entry);
     if (result == CARD_NO_PERMISSION)
-        result = fn_8001DEA4(entry);
+        result = __CARDIsPublic(entry);
     if (result >= 0) {
-        fn_8003C258(status->gameName, entry->gameName, 4);
-        fn_8003C258(status->company, entry->company, 2);
+        memcpy(status->gameName, entry->gameName, 4);
+        memcpy(status->company, entry->company, 2);
         status->length = (u32)entry->length * card->sectorSize;
-        fn_8003C258(status->fileName, entry->fileName, 32);
+        memcpy(status->fileName, entry->fileName, 32);
         status->time = entry->time;
         status->bannerFormat = entry->bannerFormat;
         status->iconAddress = entry->iconAddress;
         status->iconFormat = entry->iconFormat;
         status->iconSpeed = entry->iconSpeed;
         status->commentAddress = entry->commentAddress;
-        fn_8001EEA8(entry, status);
+        UpdateIconOffsets(entry, status);
     }
-    return fn_8001B308(card, result);
+    return __CARDPutControlBlock(card, result);
 }
 
 // 0x8001F1CC
-s32 fn_8001F1CC(s32 channel, s32 number, CardStatus* status, CardCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 CARDSetStatusAsync(s32 channel, s32 number, CardStatus* status, CardCallback callback) {
     CardControl* card;
     CardEntry* dir;
     CardEntry* entry;
@@ -101,34 +104,35 @@ s32 fn_8001F1CC(s32 channel, s32 number, CardStatus* status, CardCallback callba
     if (number < 0 || number >= 127 || (status->iconAddress != 0xFFFFFFFF && status->iconAddress >= 512)
         || (status->commentAddress != 0xFFFFFFFF && status->commentAddress % 0x2000 > 0x2000 - 64))
         return CARD_FATAL;
-    result = fn_8001B250(channel, &card);
+    result = __CARDGetControlBlock(channel, &card);
     if (result < 0)
         return result;
-    dir = fn_8001B9D8(card);
+    dir = __CARDGetDirBlock(card);
     entry = &dir[number];
-    result = fn_8001DE0C(card, entry);
+    result = __CARDAccess(card, entry);
     if (result < 0)
-        return fn_8001B308(card, result);
+        return __CARDPutControlBlock(card, result);
     entry->bannerFormat = status->bannerFormat;
     entry->iconAddress = status->iconAddress;
     entry->iconFormat = status->iconFormat;
     entry->iconSpeed = status->iconSpeed;
     entry->commentAddress = status->commentAddress;
-    fn_8001EEA8(entry, status);
+    UpdateIconOffsets(entry, status);
     if (entry->iconAddress == 0xFFFFFFFF)
         SET_ICON_SPEED(entry, 0, 1);
     entry->time = (u32)TICKS_TO_SECONDS(OSGetTime());
-    result = fn_8001BB78(channel, callback);
+    result = __CARDUpdateDir(channel, callback);
     if (result < 0)
-        fn_8001B308(card, result);
+        __CARDPutControlBlock(card, result);
     return result;
 }
 
 // 0x8001F340
-s32 fn_8001F340(s32 channel, s32 number, CardStatus* status) {
-    s32 result = fn_8001F1CC(channel, number, status, fn_8001A30C);
+// Name from the official library, identified by use; not in the PS2 symbols.
+s32 CARDSetStatus(s32 channel, s32 number, CardStatus* status) {
+    s32 result = CARDSetStatusAsync(channel, number, status, __CARDSyncCallback);
     if (result < 0)
         return result;
-    return fn_8001B4EC(channel);
+    return __CARDSync(channel);
 }
 }

@@ -91,7 +91,7 @@ extern CScreenSprite* lbl_8031FDE0[];   // button icons
 
 void ENG_GetResolution__FRiRi(int& width, int& height);
 const view& ENG_GetActiveView__Fv();
-void fn_80005388(const view&);          // ENG_SetActiveView
+void ENG_SetActiveView__FRC4view(const view&);          // ENG_SetActiveView
 void DRAW_SetMode__FUi(unsigned int mode);    // DRAW_SetMode
 char fn_80082E80(char c);                // CTextId::NormalCharacter
 }
@@ -197,7 +197,7 @@ void CVexxTextMessage::Render() {
                         v = ENG_GetActiveView__Fv();
                         if (left || top || right || bottom) {
                             v.SetViewport(left, top, right, bottom);
-                            fn_80005388(v);
+                            ENG_SetActiveView__FRC4view(v);
                             DRAW_SetMode__FUi(0x05353333);
                         } else {
                             DRAW_SetMode__FUi(0x05553333);
@@ -205,7 +205,7 @@ void CVexxTextMessage::Render() {
                         sprite->DrawTexture(CScreenSprite::TOP_LEFT, (x - left) / (right - left),
                                             (y + -4.0f - top) / (bottom - top), 0, 1.0f, 1.0f, 1.0f, 1);
                         v.SetViewport(0, 0, screenWidth, screenHeight);
-                        fn_80005388(v);
+                        ENG_SetActiveView__FRC4view(v);
                     }
                 } else {
                     CFont* face = _g_Game->m_fonts->Font(font);

@@ -80,42 +80,42 @@ extern u32 s_FontData[] __asm__("lbl_8029B500");
 void SetupBitmap(x_bitmap*, s32 format, s32 width, s32 height, s32 physicalWidth, s32 physicalHeight, xbool dataOwned,
                  s32 dataSize, u8* pPixel, xbool clutOwned, s32 clutSize, u8* pClut, s32 nColors, s32 nMips)
     __asm__("safe_x_bitmap_setup_bitmap");
-void VRAM_Register(x_bitmap*) __asm__("fn_8000D15C");
+void VRAM_Register(x_bitmap*) __asm__("VRAM_Register__FR8x_bitmap");
 void VRAM_UnRegister(x_bitmap*) __asm__("VRAM_UnRegister__FR8x_bitmap");
-void VRAM_Activate(x_bitmap*, s32 stage) __asm__("fn_8000D1FC");
-void VRAM_Deactivate(s32 stage) __asm__("fn_8000D244");
+void VRAM_Activate(x_bitmap*, s32 stage) __asm__("VRAM_ActivateStage__FRC8x_bitmapi");
+void VRAM_Deactivate(s32 stage) __asm__("VRAM_DeactivateStage__Fi");
 
-void ENG_GetProjection(matrix4*) __asm__("fn_80006190");
-void ENG_GetViewport(s32&, s32&, s32&, s32&) __asm__("fn_80005FE8");
-void ENG_SetViewport(s32, s32, s32, s32) __asm__("fn_80005538");
+void ENG_GetProjection(matrix4*) __asm__("ENG_GetProjection__FR7matrix4");
+void ENG_GetViewport(s32&, s32&, s32&, s32&) __asm__("ENG_GetViewport__FRiRiRiRi");
+void ENG_SetViewport(s32, s32, s32, s32) __asm__("ENG_SetViewport__Fiiii");
 void ENG_Get2DClipArea(s32&, s32&, s32&, s32&);
-void ENG_Set2DClipArea(s32, s32, s32, s32) __asm__("fn_8000601C");
+void ENG_Set2DClipArea(s32, s32, s32, s32) __asm__("ENG_Set2DClipArea__Fiiii");
 
-void GXClearVtxDesc(void) __asm__("fn_800297F8");
-void GXSetVtxDesc(int attribute, int type) __asm__("fn_80028DE8");
-void GXSetVtxAttrFmt(int format, int attribute, int count, int type, u8 fraction) __asm__("fn_80029844");
-void GXSetTexCoordGen2(int, int, int, u32, u8, u32) __asm__("fn_8002A29C");
-void GXSetNumTexGens(u8) __asm__("fn_8002A56C");
-void GXFlush(void) __asm__("fn_8002A62C");
-void GXBegin(int primitive, int format, u16 count) __asm__("fn_8002AC4C");
-void GXSetCullMode(int) __asm__("fn_8002AED4");
-void GXSetNumChans(u8) __asm__("fn_8002C3C4");
-void GXSetChanCtrl(int, u8, int, int, u32, int, int) __asm__("fn_8002C410");
-void GXSetTevOp(int stage, int mode) __asm__("fn_8002DCE4");
-void GXSetAlphaCompare(int, u8, int, int, u8) __asm__("fn_8002E438");
-void GXSetTevOrder(int stage, int coordinate, int map, int color) __asm__("fn_8002E50C");
-void GXSetNumTevStages(u8) __asm__("fn_8002E6E8");
-void GXSetBlendMode(int, int, int, int) __asm__("fn_8002E9CC");
-void GXSetColorUpdate(u8) __asm__("fn_8002EAD0");
-void GXSetAlphaUpdate(u8) __asm__("fn_8002EB10");
-void GXSetZMode(u8, int, u8) __asm__("fn_8002EB50");
-void GXSetZCompLoc(u8) __asm__("fn_8002EBC8");
-void GXSetProjection(const matrix4*, int type) __asm__("fn_8002EE64");
-void GXLoadPosMtxImm(f32 m[3][4], u32 id) __asm__("fn_8002F03C");
-void GXLoadNrmMtxImm(f32 m[3][4], u32 id) __asm__("fn_8002F078");
-void GXSetCurrentMtx(u32 id) __asm__("fn_8002F0B8");
-void PSMTXIdentity(f32 m[3][4]) __asm__("fn_8002FE50");
-void C_MTXOrtho(matrix4*, f32 top, f32 bottom, f32 left, f32 right, f32 nearZ, f32 farZ) __asm__("fn_8003016C");
+void GXClearVtxDesc(void) __asm__("GXClearVtxDesc");
+void GXSetVtxDesc(int attribute, int type) __asm__("GXSetVtxDesc");
+void GXSetVtxAttrFmt(int format, int attribute, int count, int type, u8 fraction) __asm__("GXSetVtxAttrFmt");
+void GXSetTexCoordGen2(int, int, int, u32, u8, u32) __asm__("GXSetTexCoordGen2");
+void GXSetNumTexGens(u8) __asm__("GXSetNumTexGens");
+void GXFlush(void) __asm__("GXFlush");
+void GXBegin(int primitive, int format, u16 count) __asm__("GXBegin");
+void GXSetCullMode(int) __asm__("GXSetCullMode");
+void GXSetNumChans(u8) __asm__("GXSetNumChans");
+void GXSetChanCtrl(int, u8, int, int, u32, int, int) __asm__("GXSetChanCtrl");
+void GXSetTevOp(int stage, int mode) __asm__("GXSetTevOp");
+void GXSetAlphaCompare(int, u8, int, int, u8) __asm__("GXSetAlphaCompare");
+void GXSetTevOrder(int stage, int coordinate, int map, int color) __asm__("GXSetTevOrder");
+void GXSetNumTevStages(u8) __asm__("GXSetNumTevStages");
+void GXSetBlendMode(int, int, int, int) __asm__("GXSetBlendMode");
+void GXSetColorUpdate(u8) __asm__("GXSetColorUpdate");
+void GXSetAlphaUpdate(u8) __asm__("GXSetAlphaUpdate");
+void GXSetZMode(u8, int, u8) __asm__("GXSetZMode");
+void GXSetZCompLoc(u8) __asm__("GXSetZCompLoc");
+void GXSetProjection(const matrix4*, int type) __asm__("GXSetProjection");
+void GXLoadPosMtxImm(f32 m[3][4], u32 id) __asm__("GXLoadPosMtxImm");
+void GXLoadNrmMtxImm(f32 m[3][4], u32 id) __asm__("GXLoadNrmMtxImm");
+void GXSetCurrentMtx(u32 id) __asm__("GXSetCurrentMtx");
+void PSMTXIdentity(f32 m[3][4]) __asm__("PSMTXIdentity");
+void C_MTXOrtho(matrix4*, f32 top, f32 bottom, f32 left, f32 right, f32 nearZ, f32 farZ) __asm__("C_MTXOrtho");
 }
 
 void ENG_GetResolution(s32& width, s32& height) __asm__("ENG_GetResolution__FRiRi");
@@ -173,7 +173,8 @@ static inline void SetupStaticBitmap(x_bitmap& bitmap, s32 format, s32 width, s3
 extern "C" {
 
 // 0x800063A8: set up the font bitmap and read the header of the glyph data
-xbool fn_800063A8(void)
+// Name INFERRED (not recovered): describes what the code does.
+xbool FONT_InitModule__Fv(void)
 {
     SetupStaticBitmap(s_Bitmap, x_bitmap::FMT_FONT, FONT_BITMAP_SIZE, FONT_BITMAP_SIZE, FONT_BITMAP_SIZE, FONT_BITMAP_SIZE,
                       0, s_FontPixels, s_FontClut, FONT_BITMAP_COLORS);
@@ -202,7 +203,8 @@ xbool fn_800063A8(void)
 }
 
 // 0x800064F4: save the view and set up the GX state to draw text
-void fn_800064F4(void)
+// Name INFERRED (not recovered): describes what the code does.
+void FONT_BeginRender__Fv(void)
 {
     matrix4 ortho;
     f32 identity[3][4];
@@ -248,7 +250,8 @@ void fn_800064F4(void)
 }
 
 // 0x80006798: draw a string in one color
-void fn_80006798(const char* pString, s32 xPos, s32 yPos, xcolor color)
+// Name INFERRED (not recovered): describes what the code does.
+void FONT_Render__FPCcii5color(const char* pString, s32 xPos, s32 yPos, xcolor color)
 {
     f32 x = xPos;
     f32 y = yPos;
@@ -295,7 +298,7 @@ void fn_80006798(const char* pString, s32 xPos, s32 yPos, xcolor color)
 
 }
 
-// Constants of a function that the original linker dropped as unused: the same set that fn_80006798 has.
+// Constants of a function that the original linker dropped as unused: the same set that FONT_Render__FPCcii5color has.
 extern const f64 lbl_80257FB0[2] = { 4503601774854144.0, 4503599627370496.0 };     // signed and unsigned bias
 extern const f32 lbl_80257FC0[3] = { 0.5f, 1.0f, 0.0f };
 
@@ -306,14 +309,16 @@ extern const f32 lbl_80257FC0[3] = { 0.5f, 1.0f, 0.0f };
 extern "C" {
 
 // 0x80006B80: free the font bitmap
-inline void fn_80006B80(void)
+// Name INFERRED (not recovered): describes what the code does.
+inline void FONT_KillModule__Fv(void)
 {
     VRAM_UnRegister(&s_Bitmap);
     s_Bitmap.Kill();
 }
 
-// 0x80006BB8: restore the view that fn_800064F4 saved
-inline void fn_80006BB8(void)
+// 0x80006BB8: restore the view that FONT_BeginRender__Fv saved
+// Name INFERRED (not recovered): describes what the code does.
+inline void FONT_EndRender__Fv(void)
 {
     GXSetProjection(&s_Projection, 0);
     ENG_SetViewport(s_ViewportL, s_ViewportT, s_ViewportR, s_ViewportB);
@@ -322,7 +327,8 @@ inline void fn_80006BB8(void)
 }
 
 // 0x80006C34: width of a string
-inline s32 fn_80006C34(const char* pString)
+// Name INFERRED (not recovered): describes what the code does.
+inline s32 FONT_GetTextWidth__FPCc(const char* pString)
 {
     f32 width = 0.0f;
     while (*pString)
@@ -338,10 +344,11 @@ inline s32 fn_80006C34(const char* pString)
 }
 
 // 0x80006CF0: draw a yellow string with a shadow
-inline void fn_80006CF0(s32 x, s32 y, const char* pString)
+// Name INFERRED (not recovered): describes what the code does.
+inline void FONT_RenderText__FiiPCc(s32 x, s32 y, const char* pString)
 {
-    fn_80006798(pString, x + 2, y + 2, xcolor(0, 0, 0, 180));
-    fn_80006798(pString, x, y, xcolor(255, 220, 0, 255));
+    FONT_Render__FPCcii5color(pString, x + 2, y + 2, xcolor(0, 0, 0, 180));
+    FONT_Render__FPCcii5color(pString, x, y, xcolor(255, 220, 0, 255));
 }
 
 }

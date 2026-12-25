@@ -20,10 +20,11 @@ extern "C" {
 u8 lbl_8031FF20[4] = {0, 4, 1, 2}; // bytes of a color: none, direct, 8 or 16-bit index
 u8 lbl_8031FF24[4] = {0, 8, 1, 2}; // bytes of a texture coordinate
 u8 lbl_8031FF28[4] = {0, 12, 1, 2}; // bytes of a position or normal
-void fn_8002F3D4(int attribute);
+void __GXSetMatrixIndex(int attribute);
 
 // 0x80028C90: what a vertex holds
-void fn_80028C90() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __GXXfVtxSpecs() {
     u32 colors;
     u32 normals;
     u32 coordinates;
@@ -45,7 +46,8 @@ void fn_80028C90() {
 }
 
 // 0x80028DE8
-void fn_80028DE8(int attribute, int type) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetVtxDesc(int attribute, int type) {
     switch (attribute) {
     case 0:
         SET_FIELD(gx->descriptorLow, 1, 0, type);
@@ -218,7 +220,8 @@ static inline void setDescriptor(GxAttribute attribute, int type) {
 }
 
 // 0x80029148
-void fn_80029148(const GxDescriptor* list) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetVtxDescv(const GxDescriptor* list) {
     while (list->attribute != GX_ATTRIBUTE_END) {
         setDescriptor(list->attribute, list->type);
         list++;
@@ -233,20 +236,22 @@ void fn_80029148(const GxDescriptor* list) {
 
 #pragma dont_inline on
 // 0x800294CC
-void fn_800294CC() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __GXSetVCD() {
     gxPipe.b = 8;
     gxPipe.b = 0x50;
     gxPipe.w = gx->descriptorLow;
     gxPipe.b = 8;
     gxPipe.b = 0x60;
     gxPipe.w = gx->descriptorHigh;
-    fn_80028C90();
+    __GXXfVtxSpecs();
 }
 
 #pragma dont_inline reset
 
 // 0x80029520: bytes in a vertex
-void fn_80029520() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __GXCalculateVLim() {
     u32 low;
     int normals;
     u32 size;
@@ -283,7 +288,8 @@ void fn_80029520() {
 }
 
 // 0x80029644
-void fn_80029644(int attribute, u32* type) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXGetVtxDesc(int attribute, u32* type) {
     u32 value;
     switch (attribute) {
     case 0:
@@ -360,7 +366,8 @@ void fn_80029644(int attribute, u32* type) {
 }
 
 // 0x800297F8
-void fn_800297F8() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXClearVtxDesc() {
     gx->descriptorLow = 0;
     SET_FIELD(gx->descriptorLow, 2, 9, 1);
     gx->descriptorHigh = 0;
@@ -370,7 +377,8 @@ void fn_800297F8() {
 }
 
 // 0x80029844
-void fn_80029844(int format, int attribute, int count, int type, u8 fraction) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetVtxAttrFmt(int format, int attribute, int count, int type, u8 fraction) {
     u32* wordA;
     u32* wordB;
     u32* wordC;
@@ -517,7 +525,8 @@ static inline void setFormat(u32* wordA, u32* wordB, u32* wordC, GxAttribute att
 }
 
 // 0x80029BA0
-void fn_80029BA0(int format, const GxFormat* list) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetVtxAttrFmtv(int format, const GxFormat* list) {
     u32* wordA;
     u32* wordB;
     u32* wordC;
@@ -533,7 +542,8 @@ void fn_80029BA0(int format, const GxFormat* list) {
 }
 
 // 0x80029F1C
-void fn_80029F1C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __GXSetVAT() {
     u8 i;
     for (i = 0; i < 8; i++) {
         if (gx->dirtyFormats & (1 << i)) {
@@ -552,7 +562,8 @@ void fn_80029F1C() {
 }
 
 // 0x80029FB8
-void fn_80029FB8(int format, int attribute, int* count, int* type, u8* fraction) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXGetVtxAttrFmt(int format, int attribute, int* count, int* type, u8* fraction) {
     u32* wordA;
     u32* wordB;
     u32* wordC;
@@ -632,7 +643,8 @@ void fn_80029FB8(int format, int attribute, int* count, int* type, u8* fraction)
 }
 
 // 0x8002A200
-void fn_8002A200(int attribute, void* base, u8 stride) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetArray(int attribute, void* base, u8 stride) {
     int index;
     int saved;
     u32 address;
@@ -653,12 +665,14 @@ void fn_8002A200(int attribute, void* base, u8 stride) {
 }
 
 // 0x8002A28C
-void fn_8002A28C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXInvalidateVtxCache() {
     gxPipe.b = 0x48;
 }
 
 // 0x8002A29C: how a texture coordinate is made
-void fn_8002A29C(int target, int function, int source, u32 matrix, u8 normalizes, u32 postMatrix) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetTexCoordGen2(int target, int function, int source, u32 matrix, u8 normalizes, u32 postMatrix) {
     u32 value;
     u32 row;
     u32 form;
@@ -783,11 +797,12 @@ void fn_8002A29C(int target, int function, int source, u32 matrix, u8 normalizes
         SET_FIELD(gx->matrixIndexB, 6, 18, matrix);
         break;
     }
-    fn_8002F3D4(target + 1);
+    __GXSetMatrixIndex(target + 1);
 }
 
 // 0x8002A56C
-void fn_8002A56C(u8 count) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetNumTexGens(u8 count) {
     SET_FIELD(gx->generalMode, 4, 0, count);
     SEND_TRANSFORM_REGISTER(0x103F, count);
     gx->dirty |= 4;

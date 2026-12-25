@@ -49,10 +49,12 @@ static u32 usedCycles;
 static u32 voiceCount;
 
 // 0x800191A8
-u32 fn_800191A8() { return voiceCount; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 __AXGetNumVoices() { return voiceCount; }
 
 // 0x800191B0: exchange a voice with the DSP
-void fn_800191B0(Voice* voice) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXServiceVPB(Voice* voice) {
     VoiceBlock* to;
     VoiceBlock* from;
     u32 changes;
@@ -289,19 +291,20 @@ void fn_800191B0(Voice* voice) {
 }
 
 // 0x800198AC: prepare the voices for the next frame
-void fn_800198AC(u32 lostCycles) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXSyncPBs(u32 lostCycles) {
     u32 cycles;
     u32 priority;
     Voice* voice;
     VoiceBlock* block;
     voiceCount = 0;
-    fn_800317E4(blocks, sizeof(blocks));
-    fn_800317E4(delays, sizeof(delays));
-    cycles = fn_80017EF0() + 43536 + lostCycles;
+    DCInvalidateRange(blocks, sizeof(blocks));
+    DCInvalidateRange(delays, sizeof(delays));
+    cycles = __AXGetCommandListCycles() + 43536 + lostCycles;
     for (priority = PRIORITY_COUNT - 1; priority; priority--) {
-        for (voice = fn_80017594(priority); voice; voice = voice->next) {
+        for (voice = __AXGetStackHead(priority); voice; voice = voice->next) {
             if (voice->leavesResidue)
-                fn_80019114(&blocks[voice->index]);
+                __AXDepopVoice(&blocks[voice->index]);
             if (voice->block.state == STATE_RUNNING || voice->updateCount) {
                 if (voice->block.rateType != RATE_NONE)
                     cycles += rateCycles[voice->block.rate.ratioHigh];
@@ -309,16 +312,16 @@ void fn_800198AC(u32 lostCycles) {
                           auxiliaryMixCycles[(voice->block.mixerControl >> 4) & 31] +
                           auxiliaryMixCycles[(voice->block.mixerControl >> 9) & 31] + 140;
                 if (maximumCycles > cycles) {
-                    fn_800191B0(voice);
+                    __AXServiceVPB(voice);
                 } else {
                     if ((block = &blocks[voice->index])->state == STATE_RUNNING)
-                        fn_80019114(block);
+                        __AXDepopVoice(block);
                     block->update.counts[0] = block->update.counts[1] = block->update.counts[2] = block->update.counts[3] = block->update.counts[4] = 0;
                     voice->block.state = block->state = STATE_STOPPED;
-                    fn_800177A8(voice);
+                    __AXPushCallbackStack(voice);
                 }
             } else {
-                fn_800191B0(voice);
+                __AXServiceVPB(voice);
             }
             voice->changes = 0;
             voice->leavesResidue = 0;
@@ -328,9 +331,9 @@ void fn_800198AC(u32 lostCycles) {
         }
     }
     usedCycles = cycles;
-    for (voice = fn_80017594(0); voice; voice = voice->next) {
+    for (voice = __AXGetStackHead(0); voice; voice = voice->next) {
         if (voice->leavesResidue)
-            fn_80019114(&blocks[voice->index]);
+            __AXDepopVoice(&blocks[voice->index]);
         voice->leavesResidue = 0;
         blocks[voice->index].update.counts[4] = 0;
         blocks[voice->index].update.counts[3] = 0;
@@ -339,16 +342,18 @@ void fn_800198AC(u32 lostCycles) {
         blocks[voice->index].update.counts[0] = 0;
         blocks[voice->index].state = STATE_STOPPED;
     }
-    fn_80031814(blocks, sizeof(blocks));
-    fn_80031814(delays, sizeof(delays));
-    fn_80031814(updates, sizeof(updates));
+    DCFlushRange(blocks, sizeof(blocks));
+    DCFlushRange(delays, sizeof(delays));
+    DCFlushRange(updates, sizeof(updates));
 }
 
 // 0x80019B14
-u32 fn_80019B14() { return (u32)blocks; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 __AXGetPBs() { return (u32)blocks; }
 
 // 0x80019B20: default state of a voice
-void fn_80019B20(Voice* voice) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXSetPBDefault(Voice* voice) {
     voice->block.state = STATE_STOPPED;
     voice->block.delay.enabled = 0;
     voice->changes = CHANGE_STATE | CHANGE_DELAY | CHANGE_UPDATE;
@@ -359,7 +364,8 @@ void fn_80019B20(Voice* voice) {
 }
 
 // 0x80019B5C
-void fn_80019B5C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXVPBInit() {
     u32 i;
     u32* word;
     VoiceBlock* block;
@@ -385,7 +391,7 @@ void fn_80019B5C() {
         voice->index = i;
         voice->updateWrite = voice->updateData;
         voice->delayBuffer = delay;
-        fn_80019B20(voice);
+        __AXSetPBDefault(voice);
         if (i == VOICE_COUNT - 1) {
             block->nextHigh = block->nextLow = 0;
             voice->block.nextHigh = voice->block.nextLow = 0;
@@ -408,19 +414,21 @@ void fn_80019B5C() {
         block->update.dataHigh = (u16)((u32)update >> 16);
         block->update.dataLow = (u16)(u32)update;
         voice->priority = 1;
-        fn_80017788(voice);
+        __AXPushFreeStack(voice);
     }
-    fn_80031814(blocks, sizeof(blocks));
+    DCFlushRange(blocks, sizeof(blocks));
 }
 
 // 0x80019D58
-void fn_80019D58() {}
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __AXVPBQuit() {}
 
 // 0x80019D5C
-void fn_80019D5C(Voice* voice, int type) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AXSetVoiceSrcType(Voice* voice, int type) {
     int enabled;
     VoiceBlock* block;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     block = &voice->block;
     switch (type) {
     case 0:
@@ -443,37 +451,40 @@ void fn_80019D5C(Voice* voice, int type) {
         break;
     }
     voice->changes |= CHANGE_RATE_TYPE;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
 // 0x80019E20
-void fn_80019E20(Voice* voice, u16 state) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AXSetVoiceState(Voice* voice, u16 state) {
     int enabled;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     voice->block.state = state;
     voice->changes |= CHANGE_STATE;
     if (state == STATE_STOPPED)
         voice->leavesResidue = 1;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
 // 0x80019E7C
-void fn_80019E7C(Voice* voice, u16 type) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AXSetVoiceType(Voice* voice, u16 type) {
     int enabled;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     voice->block.type = type;
     voice->changes |= CHANGE_TYPE;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
 // 0x80019EC8: samples to play
-void fn_80019EC8(Voice* voice, VoiceAddress* address) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AXSetVoiceAddr(Voice* voice, VoiceAddress* address) {
     u32* from;
     u32* to;
     int enabled;
     from = (u32*)address;
     to = (u32*)&voice->block.address;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     to[0] = from[0];
     to[1] = from[1];
     to[2] = from[2];
@@ -508,17 +519,18 @@ void fn_80019EC8(Voice* voice, VoiceAddress* address) {
     }
     voice->changes &= ~(CHANGE_LOOPS | CHANGE_LOOP_ADDRESS | CHANGE_END_ADDRESS | CHANGE_CURRENT_ADDRESS);
     voice->changes |= CHANGE_ADDRESS | CHANGE_ADPCM;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
 // 0x80019FD8
-void fn_80019FD8(Voice* voice, VoiceAdpcm* adpcm) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AXSetVoiceAdpcm(Voice* voice, VoiceAdpcm* adpcm) {
     u32* from;
     u32* to;
     int enabled;
     from = (u32*)adpcm;
     to = (u32*)&voice->block.adpcm;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     *to++ = *from++;
     *to++ = *from++;
     *to++ = *from++;
@@ -530,17 +542,18 @@ void fn_80019FD8(Voice* voice, VoiceAdpcm* adpcm) {
     *to++ = *from++;
     *to++ = *from++;
     voice->changes |= CHANGE_ADPCM;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
 // 0x8001A07C
-void fn_8001A07C(Voice* voice, VoiceRate* rate) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AXSetVoiceSrc(Voice* voice, VoiceRate* rate) {
     u16* from;
     u16* to;
     int enabled;
     from = (u16*)rate;
     to = (u16*)&voice->block.rate;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     *to++ = *from++;
     *to++ = *from++;
     *to++ = *from++;
@@ -550,14 +563,15 @@ void fn_8001A07C(Voice* voice, VoiceRate* rate) {
     *to++ = *from++;
     voice->changes &= ~CHANGE_RATIO;
     voice->changes |= CHANGE_RATE;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
 // 0x8001A114
-void fn_8001A114(Voice* voice, float ratio) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AXSetVoiceSrcRatio(Voice* voice, float ratio) {
     u32 value;
     int enabled;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     ratio = 65536.0f * ratio;
     value = (u32)ratio;
     if ((u32)ratio > 0x40000)
@@ -565,21 +579,22 @@ void fn_8001A114(Voice* voice, float ratio) {
     voice->block.rate.ratioHigh = (u16)(value >> 16);
     voice->block.rate.ratioLow = (u16)value;
     voice->changes |= CHANGE_RATIO;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 
 // 0x8001A1AC
-void fn_8001A1AC(Voice* voice, VoiceAdpcmLoop* loop) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void AXSetVoiceAdpcmLoop(Voice* voice, VoiceAdpcmLoop* loop) {
     u16* from;
     u16* to;
     int enabled;
     from = (u16*)loop;
     to = (u16*)&voice->block.adpcmLoop;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     *to++ = *from++;
     *to++ = *from++;
     *to++ = *from++;
     voice->changes |= CHANGE_ADPCM_LOOP;
-    fn_80032A3C(enabled);
+    OSRestoreInterrupts(enabled);
 }
 }

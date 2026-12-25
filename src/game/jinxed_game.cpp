@@ -245,19 +245,19 @@ void SetGlobalRenderFlags__5CGameFUi(CGame*, int);                         // CG
 void MountTree__16CTreeFileManagerFPCcbUi(CTreeFileManager*, const char*, int, int, int);  // CTreeFileManager::MountTree
 const char* DataFileName__5CGameCFPCc(const CGame*, const char*);
 void Begin__5CGameFP13CGameSettings(CGame*, CGameSettings*);              // CGame::Begin
-void fn_80041FF8(CGame*, const char*);                 // CGame::RestartLevel
+void RestartLevel__5CGameFPCc(CGame*, const char*);                 // CGame::RestartLevel
 void PopLevels__5CGameFv(CGame*);                              // CGame::PopLevels
 int RemoveLevel__5CGameFP6CLevel(CGame*, CLevel*);                      // CGame::RemoveLevel
 void Update__5CGameFf(CGame*, float);                       // CGame::Update
 void HandleChangeInConnectedControllers__5CGameFUiUi(CGame*, unsigned int, unsigned int);  // CGame::HandleChangeInConnectedControllers
-int fn_800442D8(CGame*);
+int IsLevelPushScheduled__5CGameFv(CGame*);
 void DestroyLoadingScreen__5CGameFv(CGame*);
 CLevel* TopmostLevel__5CGameCFUiii(const CGame*, int, int, int);      // CGame::TopmostLevel
 void PushLevelSoon__5CGameFRCQ25CGame18CLevelCreationInfo(CGame*, const CLevelCreationInfo&);
 void SetHistoryItem__5CGameFUiiiiiP6CLevel(CGame*, unsigned int item, int value, int, int, int, CLevel*);  // CGame::SetHistoryItem
-CLinkCause* fn_80043544(CGame*, const char*);
-CLinkEvent* fn_80043568(CGame*, const char*);
-CLinkConditional* fn_8004358C(CGame*, const char*);
+CLinkCause* CreateLinkCause__5CGameFPCc(CGame*, const char*);
+CLinkEvent* CreateLinkEvent__5CGameFPCc(CGame*, const char*);
+CLinkConditional* CreateLinkConditional__5CGameFPCc(CGame*, const char*);
 CLinkCause* CreateCause__10CGameCausePCc(const char*);
 CLinkEvent* CreateLinkEvent__10CGameEventPCc(const char*);
 CLinkConditional* CreateLinkConditional__16CGameConditionalPCc(const char*);
@@ -277,8 +277,8 @@ void CMaterialManager__DeleteMaterial(CMaterialManager*, int);
 void fn_80085678(void*, const char*);
 void fn_801A0F64();
 void fn_801A2C04();
-int fn_800343CC();
-void fn_8003444C(int);
+int OSGetSoundMode();
+void OSSetSoundMode(int);
 int AAA_SetSpeakerConfiguration(int, int);  // sets the speaker configuration
 void CSoundManager__PauseAll(CSoundManager*);
 void TriggerLinks__6CLevelFsP6CActorPCv(CLevel*, short, CActor*, const void*);  // CLevel::TriggerLinks
@@ -608,7 +608,7 @@ void Begin__11CJinxedGameFP13CGameSettings(CJinxedGame* self, CGameSettings* set
     OptionsHistory__11CJinxedGameCFv(self);
     FrontEndHistory__11CJinxedGameCFv(self);
     fn_801A0F64();
-    unsigned char speakers = fn_800343CC();
+    unsigned char speakers = OSGetSoundMode();
     switch (speakers) {
     case 0:
         AAA_SetSpeakerConfiguration(0, 0);
@@ -633,7 +633,7 @@ const char* lbl_802A78FC = "options";  // the name of the options file
 // 0x801548B0: CJinxedGame::CheckForAndHandleControllersBeingUnplugged
 int CheckForAndHandleControllersBeingUnplugged__11CJinxedGameFv(CJinxedGame* self) {
     int handled = 0;
-    if (!fn_800442D8(self) && self->frontEndHistory && self->frame > 1 && self->frontEndHistory->Item(6).value == 0) {
+    if (!IsLevelPushScheduled__5CGameFv(self) && self->frontEndHistory && self->frame > 1 && self->frontEndHistory->Item(6).value == 0) {
         unsigned int now = self->controllers->connected;
         for (int i = 0; i < 8; ++i) {
             int connected = now & (1 << i);
@@ -666,7 +666,7 @@ void RestartLevel__11CJinxedGameFPCcPCc(CJinxedGame* self, const char* file, con
         if (level->Flags() & LEVEL_FREE_CAMERA) static_cast<CJinxedLevel*>(level)->unknown940->Reset();
     }
     if (!file || !*file) {
-        fn_80041FF8(self, start);
+        RestartLevel__5CGameFPCc(self, start);
     } else {
         PopLevels__5CGameFv(self);
         CLevelCreationInfo info;
@@ -741,7 +741,7 @@ void HandleLoadDataComplete__11CJinxedGameFR15CMemoryUnitData(CJinxedGame* self,
         SetSaveGamesHeartsCollected__16CMascotSavedGameFii(self->savedGame, lbl_802A78F4, hearts);
     } else {
         ProcessOptionsSaveBuffer__16CMascotSavedGameFv(self->savedGame);
-        unsigned char speakers = fn_800343CC();
+        unsigned char speakers = OSGetSoundMode();
         if (speakers == 0) {
             self->optionsHistory->Item(15).Set(speakers);
             AAA_SetSpeakerConfiguration(0, 0);
@@ -751,19 +751,19 @@ void HandleLoadDataComplete__11CJinxedGameFR15CMemoryUnitData(CJinxedGame* self,
             case 0:
                 item.Set(1);
                 AAA_SetSpeakerConfiguration(1, 0);
-                fn_8003444C(1);
+                OSSetSoundMode(1);
                 break;
             case 1:
                 AAA_SetSpeakerConfiguration(1, 0);
-                fn_8003444C(1);
+                OSSetSoundMode(1);
                 break;
             case 2:
                 AAA_SetSpeakerConfiguration(2, 0);
-                fn_8003444C(1);
+                OSSetSoundMode(1);
                 break;
             default:
                 AAA_SetSpeakerConfiguration(1, 0);
-                fn_8003444C(1);
+                OSSetSoundMode(1);
                 break;
             }
         }
@@ -1035,21 +1035,21 @@ CActor* CreateActor__11CJinxedGameFP6CLevelPCcPCcPCc(CJinxedGame* self, CLevel* 
 
 // 0x801560AC
 CLinkCause* CJinxedGame__CreateLinkCause(CJinxedGame* self, const char* name) {
-    CLinkCause* cause = fn_80043544(self, name);
+    CLinkCause* cause = CreateLinkCause__5CGameFPCc(self, name);
     if (!cause) cause = CreateCause__10CGameCausePCc(name);
     return cause;
 }
 
 // 0x801560E8
 CLinkEvent* CJinxedGame__CreateLinkEvent(CJinxedGame* self, const char* name) {
-    CLinkEvent* event = fn_80043568(self, name);
+    CLinkEvent* event = CreateLinkEvent__5CGameFPCc(self, name);
     if (!event) event = CreateLinkEvent__10CGameEventPCc(name);
     return event;
 }
 
 // 0x80156124
 CLinkConditional* CJinxedGame__CreateLinkConditional(CJinxedGame* self, const char* name) {
-    CLinkConditional* conditional = fn_8004358C(self, name);
+    CLinkConditional* conditional = CreateLinkConditional__5CGameFPCc(self, name);
     if (!conditional) conditional = CreateLinkConditional__16CGameConditionalPCc(name);
     return conditional;
 }

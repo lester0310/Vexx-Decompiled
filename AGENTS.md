@@ -59,6 +59,7 @@ Full rules: [`analysis-notes/README.md`](analysis-notes/README.md).
 - **Renames:** by decision on 2026-12-24, renames in batches are allowed under the approved plan
   [`2026-12-25-naming-phase.md`](analysis-notes/sessions/2026-12-25-naming-phase.md), and only that way: add a row with its evidence to
   `tools/names/names.tsv`, run `python3 tools/names/rename.py` (dry run, then `--write`), then the gates.
+  A name that the sources use already, or the correction of a wrong name (`--correct`), needs a line with the reason in `tools/names/reviewed.tsv`.
   Never rename by hand. Notes keep the old names: search `names.tsv` for the address to find the new one.
   Every name with the evidence `INFERRED` needs the comment `// Name INFERRED (not recovered): ...` directly above the function. `rename.py` writes and removes it, and
   `tests/test_names.py` checks it.

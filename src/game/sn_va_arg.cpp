@@ -28,7 +28,8 @@ enum EVaArgType
 };
 
 // 0x80004904: __va_arg, the address of the next argument
-void* fn_80004904(SVaList* pList, u8 type)
+// Name from the official library, identified by use; not in the PS2 symbols.
+void* __va_arg(SVaList* pList, u8 type)
 {
     char* pReg = &pList->gpr;
     int reg = pList->gpr;

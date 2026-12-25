@@ -19,7 +19,8 @@ extern u32 lbl_802A39A8[];                      // interrupt masks by priority
 
 // These return the previous state of the interrupt bit.
 // ASM EXCEPTION (docs/asm-exceptions.md): changes the interrupt bit of MSR
-asm int fn_80032A14() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm int OSDisableInterrupts() {
     nofralloc
     mfmsr r3
     rlwinm r4, r3, 0, 17, 15
@@ -29,7 +30,8 @@ asm int fn_80032A14() {
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): changes the interrupt bit of MSR
-asm int fn_80032A28() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm int OSEnableInterrupts() {
     nofralloc
     mfmsr r3
     ori r4, r3, 0x8000
@@ -39,7 +41,8 @@ asm int fn_80032A28() {
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): changes the interrupt bit of MSR
-asm int fn_80032A3C(int enabled) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm int OSRestoreInterrupts(int enabled) {
     nofralloc
     cmpwi r3, 0x0
     mfmsr r4
@@ -55,7 +58,8 @@ at_80032A54:
 }
 
 // 0x80032A60
-InterruptHandler fn_80032A60(s16 interrupt, InterruptHandler handler) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+InterruptHandler __OSSetInterruptHandler(s16 interrupt, InterruptHandler handler) {
     InterruptHandler previous = lbl_80320520[interrupt];
     lbl_80320520[interrupt] = handler;
     return previous;
@@ -64,21 +68,24 @@ InterruptHandler fn_80032A60(s16 interrupt, InterruptHandler handler) {
 static inline InterruptHandler getHandler(s16 interrupt) { return lbl_80320520[interrupt]; }
 
 // 0x80032A7C
-InterruptHandler fn_80032A7C(s16 interrupt) { return lbl_80320520[interrupt]; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+InterruptHandler __OSGetInterruptHandler(s16 interrupt) { return lbl_80320520[interrupt]; }
 
 // 0x80032A90
-void fn_80032A90() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __OSInterruptInit() {
     lbl_80320520 = (InterruptHandler*)0x80003040;
-    fn_8003C3E8(lbl_80320520, 0, 128);
+    memset(lbl_80320520, 0, 128);
     ((u32*)0x80000000)[49] = 0;                 // interruptMask
     ((u32*)0x80000000)[50] = 0;                 // interruptUserMask
     processorInterface[1] = 0xF0;
-    fn_80032DDC(0xFFFFFFE0);
-    fn_800309F0(4, fn_80033230);
+    __OSMaskInterrupts(0xFFFFFFE0);
+    __OSSetExceptionHandler(4, ExternalInterruptHandler);
 }
 
 // 0x80032B04: writes the mask of the first pending device, returns the bits left to do
-u32 fn_80032B04(u32 pending, u32 mask) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 SetInterruptMask(u32 pending, u32 mask) {
     u32 enables;
     switch (__cntlzw(pending)) {
     case 0:
@@ -175,13 +182,14 @@ u32 fn_80032B04(u32 pending, u32 mask) {
 }
 
 // 0x80032DDC: masks interrupts
-u32 fn_80032DDC(u32 mask) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 __OSMaskInterrupts(u32 mask) {
     u32 user;
     u32 current;
     int enabled;
     u32 previous;
     u32 pending;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     previous = interruptMask;
     user = interruptUserMask;
     pending = mask & ~(previous | user);
@@ -189,19 +197,20 @@ u32 fn_80032DDC(u32 mask) {
     interruptMask = mask;
     current = mask | user;
     while (pending)
-        pending = fn_80032B04(pending, current);
-    fn_80032A3C(enabled);
+        pending = SetInterruptMask(pending, current);
+    OSRestoreInterrupts(enabled);
     return previous;
 }
 
 // 0x80032E64: unmasks interrupts
-u32 fn_80032E64(u32 mask) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 __OSUnmaskInterrupts(u32 mask) {
     u32 user;
     u32 current;
     int enabled;
     u32 previous;
     u32 pending;
-    enabled = fn_80032A14();
+    enabled = OSDisableInterrupts();
     previous = interruptMask;
     user = interruptUserMask;
     pending = mask & (previous | user);
@@ -209,13 +218,14 @@ u32 fn_80032E64(u32 mask) {
     interruptMask = mask;
     current = mask | user;
     while (pending)
-        pending = fn_80032B04(pending, current);
-    fn_80032A3C(enabled);
+        pending = SetInterruptMask(pending, current);
+    OSRestoreInterrupts(enabled);
     return previous;
 }
 
 // 0x80032EEC: finds the cause and calls its handler
-void fn_80032EEC(u8, Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __OSDispatchInterrupt(u8, Context* context) {
     InterruptHandler handler;
     s16 interrupt;
     u32 source;
@@ -226,7 +236,7 @@ void fn_80032EEC(u8, Context* context) {
     source = processorInterface[0];
     source &= ~0x00010000;
     if (source == 0 || (source & processorInterface[1]) == 0)
-        fn_8003217C(context);
+        OSLoadContext(context);
     cause = 0;
     if (source & 0x80) {
         status = memoryInterface[15];
@@ -284,18 +294,19 @@ void fn_80032EEC(u8, Context* context) {
                 lbl_80320530 = OSGetTime();
                 lbl_80320524 = context->srr0;
             }
-            fn_80034854();
+            OSDisableScheduler();
             handler(interrupt, context);
-            fn_80034894();
-            fn_80034D38();
-            fn_8003217C(context);
+            OSEnableScheduler();
+            __OSReschedule();
+            OSLoadContext(context);
         }
     }
-    fn_8003217C(context);
+    OSLoadContext(context);
 }
 
 // ASM EXCEPTION (docs/asm-exceptions.md): exception entry, saves all registers and GQRs
-asm void fn_80033230(u8 exception, Context* context) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+asm void ExternalInterruptHandler(u8 exception, Context* context) {
     nofralloc
     stw r0, 0x0(r4)
     stw r1, 0x4(r4)
@@ -316,6 +327,6 @@ asm void fn_80033230(u8 exception, Context* context) {
     mfspr r0, GQR7
     stw r0, 0x1c0(r4)
     stwu r1, -0x8(r1)
-    b fn_80032EEC
+    b __OSDispatchInterrupt
 }
 }

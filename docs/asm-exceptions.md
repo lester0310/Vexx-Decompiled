@@ -51,70 +51,70 @@ Game code still needs approval function by function.
 | `fn_8021929C` | `fn_802192F0` | 21 of 21 | `psq_l`, `ps_mul`, `ps_sum0`, `ps_madd`, `psq_st` |
 | `sdk_ai` | `fn_8014EB0C` | 22 of 22 | saves `r1` and loads another stack pointer into it |
 | `sdk_axfx_reverb` | `fn_8015025C` | 237 of 237 | `stfiwx`; saves `f14`-`f20` upwards below the saved GPRs' normal place; one compare result kept in `cr7` across the loop |
-| `sdk_db` | `fn_8002099C` | 4 of 4 | `mfmsr`, `mtmsr` |
-| `sdk_gx_transform` | `fn_8002EFB0` | 13 of 13 | `psq_l`, `psq_st` |
-| `sdk_gx_transform` | `fn_8002EFE4` | 13 of 13 | `psq_l`, `psq_st` |
-| `sdk_gx_transform` | `fn_8002F018` | 9 of 9 | `psq_l`, `psq_st` |
-| `sdk_mtx` | `fn_8002FE50` | 8 of 11 | `psq_st`, `ps_merge01`, `ps_merge10` |
-| `sdk_mtx` | `fn_8002FE7C` | 13 of 13 | `psq_l`, `psq_st` |
-| `sdk_mtx` | `fn_8002FEB0` | 51 of 51 | `psq_l`, `ps_muls0`, `ps_madds1`, `ps_madds0`, `psq_st` |
-| `sdk_mtx` | `fn_8002FF7C` | 50 of 50 | `psq_l`, `ps_merge10`, `ps_mul`, `ps_msub`, `ps_sub`, `ps_madd` ... |
-| `sdk_mtx` | `fn_80030044` | 10 of 13 | `psq_st` |
-| `sdk_mtx` | `fn_80030078` | 8 of 10 | `psq_st` |
-| `sdk_os` | `fn_800309C8` | 9 of 9 | `mtmsr` |
-| `sdk_os` | `fn_800309EC` | 1 of 1 | `bla 0x60`: an absolute call to low memory |
-| `sdk_os` | `fn_80030A20` | 39 of 39 | `mtsprg`, `mfsprg`, `mfcr`, `mfxer`, `mfsrr0`, `mfsrr1` ... |
-| `sdk_os` | `fn_80030ABC` | 22 of 22 | `mfspr`, `mfdsisr`, `mfdar` |
-| `sdk_os_alarm` | `fn_80030B14` | 2 of 14 | `sync`, `mtspr` |
-| `sdk_os_alarm` | `fn_800311BC` | 20 of 20 | `mfspr` |
-| `sdk_os_cache` | `fn_800317D0` | 5 of 5 | `sync`, `mfspr`, `mtspr` |
-| `sdk_os_cache` | `fn_800317E4` | 12 of 12 | `dcbi` |
-| `sdk_os_cache` | `fn_80031814` | 13 of 13 | `dcbf`, `sc` |
-| `sdk_os_cache` | `fn_80031848` | 13 of 13 | `dcbst`, `sc` |
-| `sdk_os_cache` | `fn_8003187C` | 12 of 12 | `dcbf` |
-| `sdk_os_cache` | `fn_800318AC` | 12 of 12 | `dcbz` |
-| `sdk_os_cache` | `fn_800318DC` | 14 of 14 | `icbi`, `sync`, `isync` |
-| `sdk_os_cache` | `fn_80031914` | 4 of 4 | `mfspr`, `mtspr` |
-| `sdk_os_cache` | `fn_80031924` | 5 of 5 | `isync`, `mfspr`, `mtspr` |
-| `sdk_os_cache` | `fn_80031938` | 51 of 51 | `mfmsr`, `mtmsr`, `dcbt`, `dcbst`, `mfspr`, `mtspr` ... |
-| `sdk_os_cache` | `fn_80031A3C` | 10 of 10 | `dcbi`, `mfspr`, `mtspr` |
-| `sdk_os_cache` | `fn_80031A64` | 9 of 9 | `mtspr` |
-| `sdk_os_cache` | `fn_80031B34` | 6 of 6 | `mfspr` |
-| `sdk_os_context` | `fn_80031E38` | 73 of 73 | `mtfsf`, `mfspr`, `psq_l` |
-| `sdk_os_context` | `fn_80031F5C` | 74 of 74 | `mffs`, `mfspr`, `psq_st` |
-| `sdk_os_context` | `fn_80032084` | 2 of 2 | `addi` and a jump without a frame: CodeWarrior always calls |
-| `sdk_os_context` | `fn_8003208C` | 2 of 2 | `addi` and a jump without a frame: CodeWarrior always calls |
-| `sdk_os_context` | `fn_80032094` | 23 of 23 | `mfmsr`, `mtmsr`, `isync` |
-| `sdk_os_context` | `fn_800320FC` | 32 of 32 | `mfspr`, `mfcr`, `mfmsr`, `mfxer` |
-| `sdk_os_context` | `fn_8003217C` | 54 of 54 | `mtspr`, `mtxer`, `mfmsr`, `mtmsr`, `mtsrr0`, `mtsrr1` ... |
-| `sdk_os_context` | `fn_80032254` | 2 of 2 | reads the stack pointer |
-| `sdk_os_context` | `fn_80032528` | 33 of 33 | `mfmsr`, `mtmsr`, `isync`, `mtsrr1`, `mtsrr0`, `mtxer` ... |
-| `sdk_os_interrupt` | `fn_80032A14` | 5 of 5 | `mfmsr`, `mtmsr` |
-| `sdk_os_interrupt` | `fn_80032A28` | 5 of 5 | `mfmsr`, `mtmsr` |
-| `sdk_os_interrupt` | `fn_80032A3C` | 9 of 9 | `mfmsr`, `mtmsr` |
-| `sdk_os_interrupt` | `fn_80033230` | 20 of 20 | `mfspr` |
-| `sdk_os_memory` | `fn_80033340` | 32 of 32 | `isync`, `mtdbatu`, `mtdbatl`, `mtibatu`, `mtibatl`, `mfmsr` ... |
-| `sdk_os_memory` | `fn_800333C0` | 32 of 32 | `isync`, `mtdbatu`, `mtdbatl`, `mtibatu`, `mtibatl`, `mfmsr` ... |
-| `sdk_os_memory` | `fn_80033440` | 6 of 6 | `mtsrr0`, `mfmsr`, `mtsrr1`, `rfi` |
-| `sdk_os_reboot` | `fn_80035694` | 4 of 16 | `sync`, `isync` |
+| `sdk_db` | `__DBExceptionDestination` | 4 of 4 | `mfmsr`, `mtmsr` |
+| `sdk_gx_transform` | `WriteMTXPS4x3` | 13 of 13 | `psq_l`, `psq_st` |
+| `sdk_gx_transform` | `WriteMTXPS3x3from3x4` | 13 of 13 | `psq_l`, `psq_st` |
+| `sdk_gx_transform` | `WriteMTXPS4x2` | 9 of 9 | `psq_l`, `psq_st` |
+| `sdk_mtx` | `PSMTXIdentity` | 8 of 11 | `psq_st`, `ps_merge01`, `ps_merge10` |
+| `sdk_mtx` | `PSMTXCopy` | 13 of 13 | `psq_l`, `psq_st` |
+| `sdk_mtx` | `PSMTXConcat` | 51 of 51 | `psq_l`, `ps_muls0`, `ps_madds1`, `ps_madds0`, `psq_st` |
+| `sdk_mtx` | `PSMTXInvXpose` | 50 of 50 | `psq_l`, `ps_merge10`, `ps_mul`, `ps_msub`, `ps_sub`, `ps_madd` ... |
+| `sdk_mtx` | `PSMTXTrans` | 10 of 13 | `psq_st` |
+| `sdk_mtx` | `PSMTXScale` | 8 of 10 | `psq_st` |
+| `sdk_os` | `__OSDBIntegrator` | 9 of 9 | `mtmsr` |
+| `sdk_os` | `__OSDBJump` | 1 of 1 | `bla 0x60`: an absolute call to low memory |
+| `sdk_os` | `OSExceptionVector` | 39 of 39 | `mtsprg`, `mfsprg`, `mfcr`, `mfxer`, `mfsrr0`, `mfsrr1` ... |
+| `sdk_os` | `OSDefaultExceptionHandler` | 22 of 22 | `mfspr`, `mfdsisr`, `mfdar` |
+| `sdk_os_alarm` | `__OSPSInit` | 2 of 14 | `sync`, `mtspr` |
+| `sdk_os_alarm` | `DecrementerExceptionHandler` | 20 of 20 | `mfspr` |
+| `sdk_os_cache` | `DCEnable` | 5 of 5 | `sync`, `mfspr`, `mtspr` |
+| `sdk_os_cache` | `DCInvalidateRange` | 12 of 12 | `dcbi` |
+| `sdk_os_cache` | `DCFlushRange` | 13 of 13 | `dcbf`, `sc` |
+| `sdk_os_cache` | `DCStoreRange` | 13 of 13 | `dcbst`, `sc` |
+| `sdk_os_cache` | `DCFlushRangeNoSync` | 12 of 12 | `dcbf` |
+| `sdk_os_cache` | `DCZeroRange` | 12 of 12 | `dcbz` |
+| `sdk_os_cache` | `ICInvalidateRange` | 14 of 14 | `icbi`, `sync`, `isync` |
+| `sdk_os_cache` | `ICFlashInvalidate` | 4 of 4 | `mfspr`, `mtspr` |
+| `sdk_os_cache` | `ICEnable` | 5 of 5 | `isync`, `mfspr`, `mtspr` |
+| `sdk_os_cache` | `__LCEnable` | 51 of 51 | `mfmsr`, `mtmsr`, `dcbt`, `dcbst`, `mfspr`, `mtspr` ... |
+| `sdk_os_cache` | `LCDisable` | 10 of 10 | `dcbi`, `mfspr`, `mtspr` |
+| `sdk_os_cache` | `LCStoreBlocks` | 9 of 9 | `mtspr` |
+| `sdk_os_cache` | `LCQueueWait` | 6 of 6 | `mfspr` |
+| `sdk_os_context` | `__OSLoadFPUContext` | 73 of 73 | `mtfsf`, `mfspr`, `psq_l` |
+| `sdk_os_context` | `__OSSaveFPUContext` | 74 of 74 | `mffs`, `mfspr`, `psq_st` |
+| `sdk_os_context` | `OSLoadFPUContext` | 2 of 2 | `addi` and a jump without a frame: CodeWarrior always calls |
+| `sdk_os_context` | `OSSaveFPUContext` | 2 of 2 | `addi` and a jump without a frame: CodeWarrior always calls |
+| `sdk_os_context` | `OSSetCurrentContext` | 23 of 23 | `mfmsr`, `mtmsr`, `isync` |
+| `sdk_os_context` | `OSSaveContext` | 32 of 32 | `mfspr`, `mfcr`, `mfmsr`, `mfxer` |
+| `sdk_os_context` | `OSLoadContext` | 54 of 54 | `mtspr`, `mtxer`, `mfmsr`, `mtmsr`, `mtsrr0`, `mtsrr1` ... |
+| `sdk_os_context` | `OSGetStackPointer` | 2 of 2 | reads the stack pointer |
+| `sdk_os_context` | `OSSwitchFPUContext` | 33 of 33 | `mfmsr`, `mtmsr`, `isync`, `mtsrr1`, `mtsrr0`, `mtxer` ... |
+| `sdk_os_interrupt` | `OSDisableInterrupts` | 5 of 5 | `mfmsr`, `mtmsr` |
+| `sdk_os_interrupt` | `OSEnableInterrupts` | 5 of 5 | `mfmsr`, `mtmsr` |
+| `sdk_os_interrupt` | `OSRestoreInterrupts` | 9 of 9 | `mfmsr`, `mtmsr` |
+| `sdk_os_interrupt` | `ExternalInterruptHandler` | 20 of 20 | `mfspr` |
+| `sdk_os_memory` | `Config24MB` | 32 of 32 | `isync`, `mtdbatu`, `mtdbatl`, `mtibatu`, `mtibatl`, `mfmsr` ... |
+| `sdk_os_memory` | `Config48MB` | 32 of 32 | `isync`, `mtdbatu`, `mtdbatl`, `mtibatu`, `mtibatl`, `mfmsr` ... |
+| `sdk_os_memory` | `RealMode` | 6 of 6 | `mtsrr0`, `mfmsr`, `mtsrr1`, `rfi` |
+| `sdk_os_reboot` | `Run_80035694` | 4 of 16 | `sync`, `isync` |
 | `sdk_os_reset` | `Reset` | 28 of 28 | `mfspr`, `mtspr`, `isync`, `sync`, `mftb` |
-| `sdk_os_sync` | `fn_8003468C` | 8 of 8 | `mfspr`, `mtspr`, `isync`, `sync`, `rfi` |
+| `sdk_os_sync` | `SystemCallVector` | 8 of 8 | `mfspr`, `mtspr`, `isync`, `sync`, `rfi` |
 | `sdk_os_time` | `OSGetTime` | 6 of 6 | `mftb` |
-| `sdk_os_time` | `fn_80035524` | 2 of 2 | `mftb` |
-| `sdk_ppc` | `fn_8001A260` | 2 of 2 | `mfmsr` |
-| `sdk_ppc` | `fn_8001A268` | 2 of 2 | `mtmsr` |
-| `sdk_ppc` | `fn_8001A270` | 2 of 2 | `mfspr` |
-| `sdk_ppc` | `fn_8001A278` | 2 of 2 | `mtspr` |
-| `sdk_ppc` | `fn_8001A280` | 2 of 2 | `mfspr` |
-| `sdk_ppc` | `fn_8001A288` | 2 of 2 | `mtspr` |
-| `sdk_ppc` | `fn_8001A290` | 2 of 2 | `mtdec` |
-| `sdk_ppc` | `fn_8001A298` | 2 of 2 | `sc` |
-| `sdk_ppc` | `fn_8001A2A0` | 5 of 5 | `sync` |
+| `sdk_os_time` | `OSGetTick` | 2 of 2 | `mftb` |
+| `sdk_ppc` | `PPCMfmsr` | 2 of 2 | `mfmsr` |
+| `sdk_ppc` | `PPCMtmsr` | 2 of 2 | `mtmsr` |
+| `sdk_ppc` | `PPCMfhid0` | 2 of 2 | `mfspr` |
+| `sdk_ppc` | `PPCMthid0` | 2 of 2 | `mtspr` |
+| `sdk_ppc` | `PPCMfl2cr` | 2 of 2 | `mfspr` |
+| `sdk_ppc` | `PPCMtl2cr` | 2 of 2 | `mtspr` |
+| `sdk_ppc` | `PPCMtdec` | 2 of 2 | `mtdec` |
+| `sdk_ppc` | `PPCSync` | 2 of 2 | `sc` |
+| `sdk_ppc` | `PPCHalt` | 5 of 5 | `sync` |
 | `sdk_ppc` | `PPCMfhid2` | 2 of 2 | `mfspr` |
 | `sdk_ppc` | `PPCMthid2` | 2 of 2 | `mtspr` |
-| `sdk_ppc` | `fn_8001A2C4` | 3 of 3 | `sync`, `mfspr` |
+| `sdk_ppc` | `PPCMfwpar` | 3 of 3 | `sync`, `mfspr` |
 | `sdk_ppc` | `PPCMtwpar` | 2 of 2 | `mtspr` |
-| `sdk_ppc` | `fn_8001A300` | 2 of 2 | `mtfsb1` |
+| `sdk_ppc` | `PPCSetFpNonIEEEMode` | 2 of 2 | `mtfsb1` |
 | `sdk_thp_dec` | `fn_8021A420` | 10 of 67 | `mfspr`, `mtspr` (graphics quantization registers) |
 | `sdk_thp_dec` | `fn_802208B8` | 12 of 30 | `mtspr` (graphics quantization registers) |
 | `sdk_thp_dec` | `InverseDCTTopLuma`, `InverseDCTTopChroma`, `InverseDCTBottom` (inline helpers in `fn_8021A52C`, `fn_8021BFB4` and `fn_8021DA40`) | 253, 253, 254 | `psq_l`, `ps_mul`, `ps_madd`, `ps_nmsub`, `ps_merge10`, `psq_st` ... Also 57, 57 and 58 ordinary instructions (`lwz`, `lhz`, `addi`, `add`, `or`, `cmpwi`, `bne`, `mtctr`, `bdnz`): the row and column loops, their pointers and the tests for empty rows. They stand between the paired-single instructions, whose values stay in registers over the whole loop, so they cannot move to C. The rest of the three functions is C. |
@@ -143,45 +143,45 @@ without a prologue.
 
 | Function | Asm instructions | Evidence in the retail code |
 |---|---:|---|
-| `fn_80003380` | 63 | reads `r31` unset, never returns |
-| `fn_8000347C` | 21 | reads `r31` unset, ends in jumps without a frame |
-| `fn_800034D0` | 5 | jumps into the middle of `fn_80003380` |
-| `fn_800034E4` | 29 | addresses with `lis @h`/`ori @l`, into code that it overwrites |
-| `fn_80003558` | 11 | `lis @h`/`ori @l` between the prologue and the call; 11 instructions where both compilers give 12 |
-| `fn_80003584` | 1 | a lone jump into another function; both compilers make a call with a frame |
-| `fn_8000358C` | 1 | a lone jump into another function; both compilers make a call with a frame |
-| `fn_80003594` | 1 | a lone jump into another function; both compilers make a call with a frame |
-| `fn_8000359C` | 1 | a lone jump into another function; both compilers make a call with a frame |
-| `fn_800035A4` | 1 | a lone jump into another function; both compilers make a call with a frame |
-| `fn_800035AC` | 1 | a lone jump into another function; both compilers make a call with a frame |
-| `fn_800035B4` | 1 | a lone jump into another function; both compilers make a call with a frame |
-| `fn_800035C0` | 22 | part of the same file; its loops use `lwzu`/`stwu` with a pointer compare |
-| `fn_80003618` | 33 | reads the state address with `lis @h`/`ori @l` |
-| `fn_8000369C` | 20 | saves `lr` before `stwu`, addresses with `ori @l` |
-| `fn_800036EC` | 82 | two different epilogues, `r31` saved after the first exit |
-| `fn_80003834` | 49 | loads `r1`, never returns, branches to itself as a loop |
-| `fn_800038F8` | 6 | returns through `r30` without saving it |
-| `fn_80003914` | 17 | returns through `r30`, reads `r31` unset |
-| `fn_80003958` | 17 | returns through `r30`, reads `r31` unset |
-| `fn_8000399C` | 21 | returns through `r30`, reads `r31` unset |
-| `fn_800039F0` | 38 | returns through `r30`, reads `r31` unset |
-| `fn_80003A88` | 52 | returns through `r30`, reads `r31` unset |
-| `fn_80003B58` | 16 | returns through `r30`, reads `r31` unset |
-| `fn_80003B98` | 41 | returns through `r30`, reads `r31` unset |
+| `snFileserver` | 63 | reads `r31` unset, never returns |
+| `cmdFS_ACK` | 21 | reads `r31` unset, ends in jumps without a frame |
+| `cmdFS_STOP` | 5 | jumps into the middle of `snFileserver` |
+| `snInitFileserver` | 29 | addresses with `lis @h`/`ori @l`, into code that it overwrites |
+| `snFileserverNotAvailable` | 11 | `lis @h`/`ori @l` between the prologue and the call; 11 instructions where both compilers give 12 |
+| `PCinit` | 1 | a lone jump into another function; both compilers make a call with a frame |
+| `PCcreat` | 1 | a lone jump into another function; both compilers make a call with a frame |
+| `PCopen` | 1 | a lone jump into another function; both compilers make a call with a frame |
+| `PCclose` | 1 | a lone jump into another function; both compilers make a call with a frame |
+| `PCread` | 1 | a lone jump into another function; both compilers make a call with a frame |
+| `PCwrite` | 1 | a lone jump into another function; both compilers make a call with a frame |
+| `PClseek` | 1 | a lone jump into another function; both compilers make a call with a frame |
+| `SNCopyMemory` | 22 | part of the same file; its loops use `lwzu`/`stwu` with a pointer compare |
+| `DBcallback` | 33 | reads the state address with `lis @h`/`ori @l` |
+| `EnableMetroTRKInterrupts` | 20 | saves `lr` before `stwu`, addresses with `ori @l` |
+| `SNDebugInit` | 82 | two different epilogues, `r31` saved after the first exit |
+| `SNCommandLoop` | 49 | loads `r1`, never returns, branches to itself as a loop |
+| `SNCommsError` | 6 | returns through `r30` without saving it |
+| `cmdStop` | 17 | returns through `r30`, reads `r31` unset |
+| `cmdRecvRegs` | 17 | returns through `r30`, reads `r31` unset |
+| `cmdSendRegs` | 21 | returns through `r30`, reads `r31` unset |
+| `cmdRecvMem` | 38 | returns through `r30`, reads `r31` unset |
+| `cmdSendMem` | 52 | returns through `r30`, reads `r31` unset |
+| `cmdSendStatus` | 16 | returns through `r30`, reads `r31` unset |
+| `cmdModuleList` | 41 | returns through `r30`, reads `r31` unset |
 | `fn_80003C3C` | 1 | a lone jump into another function |
-| `fn_80003C40` | 75 | returns through `r30`, reads `r31` unset |
+| `cmdThreadList` | 75 | returns through `r30`, reads `r31` unset |
 | `fn_80003D6C` | 4 | returns through `r30` |
-| `fn_80003D7C` | 52 | loads every register, `rfi` |
+| `cmdGo` | 52 | loads every register, `rfi` |
 | `lbl_80003E4C` | 13 | the command table: 13 addresses between the functions |
-| `fn_80003E80` | 17 | `mtspr`, `mtsrr0`, `mtsrr1` |
-| `fn_80003EC4` | 113 | `mtmsr`, `isync`, `psq_l` |
-| `fn_80004088` | 113 | `mtmsr`, `isync`, `psq_st` |
-| `fn_8000424C` | 133 | `mfspr`, `mfsr`, `mfsprg`, `mfdar` |
-| `fn_80004460` | 75 | `mfsrr0`, `rfi`, four data words, position-independent start |
-| `fn_8000458C` | 72 | takes the state in `r3` and `r31`, ends in a jump to the command loop |
-| `fn_800046AC` | 39 | copies the code of `fn_80004460` by address |
-| `fn_80004748` | 11 | `mtsprg`, a second entry point in the middle |
-| `fn_80004774` | 47 | `mfsrr0`, `mfsprg`, ends in a jump |
+| `SNRestoreSpecialRegs` | 17 | `mtspr`, `mtsrr0`, `mtsrr1` |
+| `SNRestoreFloatRegs` | 113 | `mtmsr`, `isync`, `psq_l` |
+| `SNSaveFloatRegs` | 113 | `mtmsr`, `isync`, `psq_st` |
+| `SNSaveSpecialRegs` | 133 | `mfspr`, `mfsr`, `mfsprg`, `mfdar` |
+| `SNExceptionVector` | 75 | `mfsrr0`, `rfi`, four data words, position-independent start |
+| `SNHandleException` | 72 | takes the state in `r3` and `r31`, ends in a jump to the command loop |
+| `SNInstallVectors` | 39 | copies the code of `SNExceptionVector` by address |
+| `ISIentry` | 11 | `mtsprg`, a second entry point in the middle |
+| `SNSaveContext` | 47 | `mfsrr0`, `mfsprg`, ends in a jump |
 
 ## SN Systems runtime functions for CodeWarrior code
 
@@ -195,10 +195,10 @@ approved these eight functions on 2026-12-22. Every function is assembly in full
 | `__shr2u` | `__shr2u` | 1 | a lone jump into libgcc; the compilers make a call with a frame |
 | `__div2i` | `__div2i` | 1 | the same |
 | `__shl2i` | `__shl2i` | 1 | the same |
-| `fn_800048F4` | `__mod2i` | 1 | the same |
+| `__mod2i` | `__mod2i` | 1 | the same |
 | `__shr2i` | `__shr2i` | 1 | the same |
-| `fn_800048FC` | `__div2u` | 1 | the same |
-| `fn_80004900` | `__mod2u` | 1 | the same |
+| `__div2u` | `__div2u` | 1 | the same |
+| `__mod2u` | `__mod2u` | 1 | the same |
 
 ## Evidence
 

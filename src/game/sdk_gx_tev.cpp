@@ -9,15 +9,16 @@ struct GxColor16 {
 };
 
 extern "C" {
-void fn_8002DE88(int stage, int a, int b, int c, int d);
-void fn_8002DF08(int stage, int a, int b, int c, int d);
-void fn_8002DF8C(int stage, int operation, int bias, int scale, u8 clamps, int target);
-void fn_8002E04C(int stage, int operation, int bias, int scale, u8 clamps, int target);
+void GXSetTevColorIn(int stage, int a, int b, int c, int d);
+void GXSetTevAlphaIn(int stage, int a, int b, int c, int d);
+void GXSetTevColorOp(int stage, int operation, int bias, int scale, u8 clamps, int target);
+void GXSetTevAlphaOp(int stage, int operation, int bias, int scale, u8 clamps, int target);
 
 u32 lbl_802A1E10[10] = {0, 1, 0, 1, 0, 1, 7, 5, 6, 0}; // color channel numbers of the chip
 
 // 0x8002DCE4: modulate, decal, blend, replace or pass
-void fn_8002DCE4(int stage, int mode) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetTevOp(int stage, int mode) {
     int color;
     int alpha;
     color = 10;
@@ -28,32 +29,33 @@ void fn_8002DCE4(int stage, int mode) {
     }
     switch (mode) {
     case 0:
-        fn_8002DE88(stage, 15, 8, color, 15);
-        fn_8002DF08(stage, 7, 4, alpha, 7);
+        GXSetTevColorIn(stage, 15, 8, color, 15);
+        GXSetTevAlphaIn(stage, 7, 4, alpha, 7);
         break;
     case 1:
-        fn_8002DE88(stage, color, 8, 9, 15);
-        fn_8002DF08(stage, 7, 7, 7, alpha);
+        GXSetTevColorIn(stage, color, 8, 9, 15);
+        GXSetTevAlphaIn(stage, 7, 7, 7, alpha);
         break;
     case 2:
-        fn_8002DE88(stage, color, 12, 8, 15);
-        fn_8002DF08(stage, 7, 4, alpha, 7);
+        GXSetTevColorIn(stage, color, 12, 8, 15);
+        GXSetTevAlphaIn(stage, 7, 4, alpha, 7);
         break;
     case 3:
-        fn_8002DE88(stage, 15, 15, 15, 8);
-        fn_8002DF08(stage, 7, 7, 7, 4);
+        GXSetTevColorIn(stage, 15, 15, 15, 8);
+        GXSetTevAlphaIn(stage, 7, 7, 7, 4);
         break;
     case 4:
-        fn_8002DE88(stage, 15, 15, 15, color);
-        fn_8002DF08(stage, 7, 7, 7, alpha);
+        GXSetTevColorIn(stage, 15, 15, 15, color);
+        GXSetTevAlphaIn(stage, 7, 7, 7, alpha);
         break;
     }
-    fn_8002DF8C(stage, 0, 0, 0, 1, 0);
-    fn_8002E04C(stage, 0, 0, 0, 1, 0);
+    GXSetTevColorOp(stage, 0, 0, 0, 1, 0);
+    GXSetTevAlphaOp(stage, 0, 0, 0, 1, 0);
 }
 
 // 0x8002DE88
-void fn_8002DE88(int stage, int a, int b, int c, int d) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetTevColorIn(int stage, int a, int b, int c, int d) {
     u32* word;
     word = &gx->colorCombiner[stage];
     SET_FIELD(*word, 4, 12, a);
@@ -65,7 +67,8 @@ void fn_8002DE88(int stage, int a, int b, int c, int d) {
 }
 
 // 0x8002DF08
-void fn_8002DF08(int stage, int a, int b, int c, int d) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetTevAlphaIn(int stage, int a, int b, int c, int d) {
     u32* word;
     word = &gx->alphaCombiner[stage];
     SET_FIELD(*word, 3, 13, a);
@@ -77,7 +80,8 @@ void fn_8002DF08(int stage, int a, int b, int c, int d) {
 }
 
 // 0x8002DF8C
-void fn_8002DF8C(int stage, int operation, int bias, int scale, u8 clamps, int target) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetTevColorOp(int stage, int operation, int bias, int scale, u8 clamps, int target) {
     u32* word;
     word = &gx->colorCombiner[stage];
     SET_FIELD(*word, 1, 18, operation & 1);
@@ -95,7 +99,8 @@ void fn_8002DF8C(int stage, int operation, int bias, int scale, u8 clamps, int t
 }
 
 // 0x8002E04C
-void fn_8002E04C(int stage, int operation, int bias, int scale, u8 clamps, int target) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetTevAlphaOp(int stage, int operation, int bias, int scale, u8 clamps, int target) {
     u32* word;
     word = &gx->alphaCombiner[stage];
     SET_FIELD(*word, 1, 18, operation & 1);
@@ -113,7 +118,8 @@ void fn_8002E04C(int stage, int operation, int bias, int scale, u8 clamps, int t
 }
 
 // 0x8002E10C
-void fn_8002E10C(int id, GxColor color) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetTevColor(int id, GxColor color) {
     u32 redAlpha;
     u32 blueGreen;
     redAlpha = 0;
@@ -132,7 +138,8 @@ void fn_8002E10C(int id, GxColor color) {
 }
 
 // 0x8002E180
-void fn_8002E180(int id, GxColor16 color) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetTevColorS10(int id, GxColor16 color) {
     u32 redAlpha;
     u32 blueGreen;
     redAlpha = 0;
@@ -151,7 +158,8 @@ void fn_8002E180(int id, GxColor16 color) {
 }
 
 // 0x8002E1F4
-void fn_8002E1F4(int id, GxColor color) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetTevKColor(int id, GxColor color) {
     u32 redAlpha;
     u32 blueGreen;
     redAlpha = 0;
@@ -170,7 +178,8 @@ void fn_8002E1F4(int id, GxColor color) {
 }
 
 // 0x8002E268
-void fn_8002E268(int stage, int selection) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetTevKColorSel(int stage, int selection) {
     u32* word;
     word = &gx->combinerSelect[stage >> 1];
     if (stage & 1)
@@ -182,7 +191,8 @@ void fn_8002E268(int stage, int selection) {
 }
 
 // 0x8002E2D4
-void fn_8002E2D4(int stage, int selection) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetTevKAlphaSel(int stage, int selection) {
     u32* word;
     word = &gx->combinerSelect[stage >> 1];
     if (stage & 1)
@@ -194,7 +204,8 @@ void fn_8002E2D4(int stage, int selection) {
 }
 
 // 0x8002E340
-void fn_8002E340(int stage, int raster, int texture) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetTevSwapMode(int stage, int raster, int texture) {
     u32* word;
     word = &gx->alphaCombiner[stage];
     SET_FIELD(*word, 2, 0, raster);
@@ -204,7 +215,8 @@ void fn_8002E340(int stage, int raster, int texture) {
 }
 
 // 0x8002E398
-void fn_8002E398(int table, int red, int green, int blue, int alpha) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetTevSwapModeTable(int table, int red, int green, int blue, int alpha) {
     u32* word;
     int index;
     index = table * 2;
@@ -220,7 +232,8 @@ void fn_8002E398(int table, int red, int green, int blue, int alpha) {
 }
 
 // 0x8002E438: alpha test
-void fn_8002E438(int compare0, u8 reference0, int operation, int compare1, u8 reference1) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetAlphaCompare(int compare0, u8 reference0, int operation, int compare1, u8 reference1) {
     u32 value;
     value = 0;
     SET_FIELD(value, 8, 0, reference0);
@@ -234,7 +247,8 @@ void fn_8002E438(int compare0, u8 reference0, int operation, int compare1, u8 re
 }
 
 // 0x8002E488: depth texture
-void fn_8002E488(int operation, int format, u32 bias) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetZTexture(int operation, int format, u32 bias) {
     u32 value0;
     u32 value1;
     u32 type;
@@ -265,7 +279,8 @@ void fn_8002E488(int operation, int format, u32 bias) {
 }
 
 // 0x8002E50C: inputs of a stage
-void fn_8002E50C(int stage, int coordinate, int map, int color) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetTevOrder(int stage, int coordinate, int map, int color) {
     u32* word;
     u32 index;
     word = &gx->textureOrder[stage / 2];
@@ -295,7 +310,8 @@ void fn_8002E50C(int stage, int coordinate, int map, int color) {
 }
 
 // 0x8002E6E8
-void fn_8002E6E8(u8 count) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXSetNumTevStages(u8 count) {
     SET_FIELD(gx->generalMode, 4, 10, count - 1);
     gx->dirty |= 4;
 }

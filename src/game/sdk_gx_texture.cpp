@@ -16,7 +16,8 @@ u8 lbl_8031FF68[6] = {0, 4, 1, 5, 2, 6}; // filter numbers of the chip
 #define PHYSICAL(address) ((u32)(address) & 0x3FFFFFFF)
 
 // 0x8002C5F4: tile size of a format, as shifts
-void fn_8002C5F4(int format, u32* rowShift, u32* columnShift) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __GXGetTexTileShift(int format, u32* rowShift, u32* columnShift) {
     switch (format) {
     case 0:
     case 8:
@@ -62,7 +63,8 @@ void fn_8002C5F4(int format, u32* rowShift, u32* columnShift) {
 }
 
 // 0x8002C658
-u32 fn_8002C658(u16 width, u16 height, u32 format, u8 mipmaps, u8 levels) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+u32 GXGetTexBufferSize(u16 width, u16 height, u32 format, u8 mipmaps, u8 levels) {
     u32 rowShift;
     u32 columnShift;
     u32 tileSize;
@@ -70,7 +72,7 @@ u32 fn_8002C658(u16 width, u16 height, u32 format, u8 mipmaps, u8 levels) {
     u32 level;
     u32 rows;
     u32 columns;
-    fn_8002C5F4(format, &rowShift, &columnShift);
+    __GXGetTexTileShift(format, &rowShift, &columnShift);
     if (format == 6 || format == 22)
         tileSize = 64;
     else
@@ -95,10 +97,11 @@ u32 fn_8002C658(u16 width, u16 height, u32 format, u8 mipmaps, u8 levels) {
 }
 
 // 0x8002C7B4
-void fn_8002C7B4(int format, u16 width, u16 height, u32* rows, u32* columns, u32* tiles) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __GetImageTileCount(int format, u16 width, u16 height, u32* rows, u32* columns, u32* tiles) {
     u32 rowShift;
     u32 columnShift;
-    fn_8002C5F4(format, &rowShift, &columnShift);
+    __GXGetTexTileShift(format, &rowShift, &columnShift);
     if (width == 0)
         width = 1;
     if (height == 0)
@@ -109,7 +112,8 @@ void fn_8002C7B4(int format, u16 width, u16 height, u32* rows, u32* columns, u32
 }
 
 // 0x8002C87C
-void fn_8002C87C(void* object, void* data, u16 width, u16 height, int format, int wrapS, int wrapT, u8 mipmaps) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXInitTexObj(void* object, void* data, u16 width, u16 height, int format, int wrapS, int wrapT, u8 mipmaps) {
     GxTexture* texture;
     u32 address;
     u32 largest;
@@ -119,7 +123,7 @@ void fn_8002C87C(void* object, void* data, u16 width, u16 height, int format, in
     u32 columns;
     u8 level;
     texture = (GxTexture*)object;
-    fn_8003C3E8(texture, 0, sizeof(GxTexture));
+    memset(texture, 0, sizeof(GxTexture));
     SET_FIELD(texture->mode, 2, 0, wrapS);
     SET_FIELD(texture->mode, 2, 2, wrapT);
     SET_FIELD(texture->mode, 1, 4, 1);
@@ -189,14 +193,16 @@ void fn_8002C87C(void* object, void* data, u16 width, u16 height, int format, in
 }
 
 // 0x8002CAF0
-void fn_8002CAF0(GxTexture* texture, void* data, u16 width, u16 height, int format, int wrapS, int wrapT, u8 mipmaps, u32 palette) {
-    fn_8002C87C(texture, data, width, height, format, wrapS, wrapT, mipmaps);
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXInitTexObjCI(GxTexture* texture, void* data, u16 width, u16 height, int format, int wrapS, int wrapT, u8 mipmaps, u32 palette) {
+    GXInitTexObj(texture, data, width, height, format, wrapS, wrapT, mipmaps);
     texture->flags &= ~2;
     texture->palette = palette;
 }
 
 // 0x8002CB38
-void fn_8002CB38(GxTexture* texture, int shrink, int grow, f32 lowest, f32 highest, f32 bias, u8 clampBias, u8 edges, int anisotropy) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXInitTexObjLOD(GxTexture* texture, int shrink, int grow, f32 lowest, f32 highest, f32 bias, u8 clampBias, u8 edges, int anisotropy) {
     u8 lowestLevel;
     u8 highestLevel;
     u8 levelBias;
@@ -228,10 +234,12 @@ void fn_8002CB38(GxTexture* texture, int shrink, int grow, f32 lowest, f32 highe
 }
 
 // 0x8002CCCC
-int fn_8002CCCC(GxTexture* texture) { return texture->format; }
+// Name from the official library, identified by use; not in the PS2 symbols.
+int GXGetTexObjFmt(GxTexture* texture) { return texture->format; }
 
 // 0x8002CCD4
-void fn_8002CCD4(GxTexture* texture, GxTextureRegion* region, int map) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXLoadTexObjPreLoaded(GxTexture* texture, GxTextureRegion* region, int map) {
     GxPaletteRegion* palette;
     SET_FIELD(texture->mode, 8, 24, lbl_8031FF30[map]);
     SET_FIELD(texture->levels, 8, 24, lbl_8031FF38[map]);
@@ -257,14 +265,16 @@ void fn_8002CCD4(GxTexture* texture, GxTextureRegion* region, int map) {
 }
 
 // 0x8002CE7C
-void fn_8002CE7C(GxTexture* texture, int map) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXLoadTexObj(GxTexture* texture, int map) {
     GxTextureRegion* region;
     region = gx->textureRegionCallback(texture, map);
-    fn_8002CCD4(texture, region, map);
+    GXLoadTexObjPreLoaded(texture, region, map);
 }
 
 // 0x8002CED0
-void fn_8002CED0(GxPalette* palette, void* colors, int format, u16 count) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXInitTlutObj(GxPalette* palette, void* colors, int format, u16 count) {
     palette->format = 0;
     SET_FIELD(palette->format, 2, 10, format);
     SET_FIELD(palette->address, 21, 0, PHYSICAL(colors) >> 5);
@@ -273,7 +283,8 @@ void fn_8002CED0(GxPalette* palette, void* colors, int format, u16 count) {
 }
 
 // 0x8002CF18
-void fn_8002CF18(GxPalette* palette, u32 index) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXLoadTlut(GxPalette* palette, u32 index) {
     GxPaletteRegion* region;
     u32 offset;
     region = gx->paletteRegionCallback(index);
@@ -337,7 +348,8 @@ void GXInitTlutRegion(GxPaletteRegion* region, u32 address, int size) {
 }
 
 // 0x8002D11C
-void fn_8002D11C() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void GXInvalidateTexAll() {
     __GXFlushTextureState();
     SEND_PIXEL_REGISTER(0x66001000);
     SEND_PIXEL_REGISTER(0x66001100);
@@ -345,7 +357,8 @@ void fn_8002D11C() {
 }
 
 // 0x8002D164
-GxTextureRegionCallback fn_8002D164(GxTextureRegionCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+GxTextureRegionCallback GXSetTexRegionCallback(GxTextureRegionCallback callback) {
     GxTextureRegionCallback previous;
     previous = gx->textureRegionCallback;
     gx->textureRegionCallback = callback;
@@ -353,7 +366,8 @@ GxTextureRegionCallback fn_8002D164(GxTextureRegionCallback callback) {
 }
 
 // 0x8002D178
-GxPaletteRegionCallback fn_8002D178(GxPaletteRegionCallback callback) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+GxPaletteRegionCallback GXSetTlutRegionCallback(GxPaletteRegionCallback callback) {
     GxPaletteRegionCallback previous;
     previous = gx->paletteRegionCallback;
     gx->paletteRegionCallback = callback;
@@ -362,7 +376,8 @@ GxPaletteRegionCallback fn_8002D178(GxPaletteRegionCallback callback) {
 
 // 0x8002D18C
 #pragma dont_inline on
-static void fn_8002D18C(int map, int coordinate) {
+// Name from the official library, identified by use; not in the PS2 symbols.
+static void __SetSURegs(int map, int coordinate) {
     u32 width;
     u32 height;
     u8 repeatsS;
@@ -383,7 +398,8 @@ static void fn_8002D18C(int map, int coordinate) {
 #pragma dont_inline reset
 
 // 0x8002D258
-void fn_8002D258() {
+// Name from the official library, identified by use; not in the PS2 symbols.
+void __GXSetSUTexRegs() {
     u32 stages;
     u32 indirectStages;
     u32 i;
@@ -415,7 +431,7 @@ void fn_8002D258() {
             break;
         }
         if ((gx->manualScale & (1 << coordinate)) == 0)
-            fn_8002D18C(map, coordinate);
+            __SetSURegs(map, coordinate);
     }
     for (i = 0; i < stages; i++) {
         order = &gx->textureOrder[i / 2];
@@ -426,7 +442,7 @@ void fn_8002D258() {
         else
             coordinate = (*order >> 3) & 7;
         if (map != 0xFF && (gx->manualScale & (1 << coordinate)) == 0 && (gx->stageCoordinates & (1 << i)))
-            fn_8002D18C(map, coordinate);
+            __SetSURegs(map, coordinate);
     }
 }
 

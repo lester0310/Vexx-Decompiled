@@ -73,7 +73,7 @@ void fn_801F7BA0(const WorldMatrix& world, int) {
     GetW2VMatrix__4viewFR7matrix4(ENG_GetActiveView__Fv(), viewMatrix);
     m = MulAffine(viewMatrix, world);
     MakeViewRotation(out, m);
-    fn_8002F03C(out, 18);
+    GXLoadPosMtxImm(out, 18);
 }
 
 // INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.

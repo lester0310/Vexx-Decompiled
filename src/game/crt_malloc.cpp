@@ -32,7 +32,7 @@ void fn_80153370(_reent*, void*);
 int fn_80153600(_reent*, unsigned int);
 void fn_801536FC(_reent*);
 void fn_80153700(_reent*);
-char* fn_80004830(int);  // _sbrk
+char* sbrk(int);  // _sbrk
 
 #define av_ lbl_802A74A8
 #define SIZE_SZ 4
@@ -310,7 +310,7 @@ void* fn_80152DCC(_reent* reent_ptr, unsigned int bytes) {
 char* fn_80153320(_reent* ptr, int incr) {
     char* ret;
     lbl_80320830 = 0;
-    if ((ret = (char*)fn_80004830(incr)) == (void*)-1 && lbl_80320830 != 0) ptr->_errno = lbl_80320830;
+    if ((ret = (char*)sbrk(incr)) == (void*)-1 && lbl_80320830 != 0) ptr->_errno = lbl_80320830;
     return ret;
 }
 

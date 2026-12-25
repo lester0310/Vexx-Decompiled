@@ -8,10 +8,10 @@ void Log__FPCce(const char* format, ...) {
     char text[4096];
     PlatformVaList arguments;
     platform_va_start(arguments, format);
-    fn_8003C0AC(text, format, arguments);
+    vsprintf(text, format, arguments);
     platform_va_end(arguments);
     fn_80219344("%s", text);
-    fn_800325F4(text);
+    OSReport(text);
 }
 
 // INFERRED: no code uses this string; the print of the warning was removed.
@@ -21,12 +21,12 @@ void Fatal__FPCce(const char* format, ...) {
     char text[4096];
     PlatformVaList arguments;
     platform_va_start(arguments, format);
-    fn_8003C0AC(text, format, arguments);
+    vsprintf(text, format, arguments);
     platform_va_end(arguments);
     fn_80219344("FATAL: %s\n", text);
-    fn_800325F4("FATAL : ");
-    fn_800325F4(text);
-    fn_800325F4("\n");
-    fn_80032674("C:/Projects/NewTech/Shared/System/GC/first.cpp", 61, "HALTED");
+    OSReport("FATAL : ");
+    OSReport(text);
+    OSReport("\n");
+    OSPanic("C:/Projects/NewTech/Shared/System/GC/first.cpp", 61, "HALTED");
 }
 }
