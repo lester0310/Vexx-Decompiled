@@ -11,7 +11,9 @@ int fn_801E87E0(const CWallClimber* self, const CCollision& hit, const vector3* 
     if (hit.face && self->CanHold(hit) && hit.edge < 0 && hit.corner < 0) {
         if (normal) {
             bool isForward = hitNormal.Dot(*direction) < 0.0f;
-            result = normal->Dot(hitNormal) >= -(isForward ? self->forwardLimit : self->backwardLimit);
+float dot = normal->Dot(hitNormal);
+            bool isWithin = isForward ? dot >= -self->forwardLimit : dot >= -self->backwardLimit;
+            result = isWithin;
         } else {
             result = 1;
         }
