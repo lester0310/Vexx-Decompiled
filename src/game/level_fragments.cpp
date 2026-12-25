@@ -128,6 +128,11 @@ struct FloatVector {
 
     FloatVector() {}
     FloatVector(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    void SetDown(float x_, const float& down, float z_) {
+        x = x_;
+        y = -down;
+        z = z_;
+    }
 };
 
 class CLevelProperties {
@@ -148,14 +153,13 @@ class CLevelProperties {
 public:
     CLevelProperties();
     void Clear() {
-        field12 = field16 = 1.0f;
+        field16 = field12 = 1.0f;
         field20 = 0;
         field24 = 0;
         field36 = 0;
         field40 = 0;
-        gravity.x = gravity.z = 0.0f;
-        gravity.y = -9.8f;
-        field108 = field112 = -1;
+        gravity.SetDown(0.0f, lbl_8025A6EC, 0.0f);
+        field112 = field108 = -1;
     }
 };
 
