@@ -701,9 +701,10 @@ void CActor::Update(float time) {
         int isFree = IsSolid() && isTurned;
         if (isFree)
             SetCollides(0);
-        Turn(0, &angles, 0, 1, 0, 0);
+        int turned = Turn(0, &angles, 0, 1, 0, 0);
         if (isFree)
             SetCollides(1);
+        isTurned = turned;
     }
     if (CheckedPlatform() && CheckedPlatform()->Tips()) {
         vector3 angles;

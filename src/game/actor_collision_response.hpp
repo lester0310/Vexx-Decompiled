@@ -1035,7 +1035,7 @@ public:
     void MoveWithStepping(CCollisionSubspace& subspace) __asm__("MoveWithStepping__6CActorFR18CCollisionSubspace");
     void MoveWithoutStepping(CCollisionSubspace& subspace) __asm__("MoveWithoutStepping__6CActorFR18CCollisionSubspace");
     void SetCollides(int collides) __asm__("SetCollides__6CActorFi");
-    void Turn(const quaternion* rotation, const vector3* angles, CCollisionSubspace* subspace, int, CCollision* collision, int)
+    int Turn(const quaternion* rotation, const vector3* angles, CCollisionSubspace* subspace, int, CCollision* collision, int)
         __asm__("Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi");
     void AddAssociates() __asm__("AddAssociates__6CActor");
     void UpdateChildren(float time) __asm__("UpdateChildren__6CActorFf");

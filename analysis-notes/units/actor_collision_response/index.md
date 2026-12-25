@@ -76,6 +76,11 @@ The unit needs `-mps-float`. The types are in `src/game/actor_collision_response
   - So the end of an inline function, a destructor at the scope end and a folded `else` do NOT keep the two end labels apart. Only an instruction that is dead later does: besides the four forms of pass 2,
     `isTurned = TurnFreely(*this, angles, isTurned);` (an inline function that returns `isFree`; the dead store of the result stands after its last label) gives 1 of 1599 (`addi r5,r1,4128` for `mr r5,r27`, from the reference parameter).
     That is the same guess as `isTurned = 1;` and is not in the source. The decision asked for in pass 2 is still open.
+- 2026-12-25 (check after the naming phase): `Update__6CActorFf` 13 to 0 of 1599, 40 of 40 exact, same order; the 10 "different" constants are other names for the same addresses. On the branch `match/actor-update`, NOT merged: needs the owner's decision.
+  - `Turn` returns `int` (its definition in `actor_hierarchy_behavior_suite`, and PS2), but this unit declared it `void`. With the right type: `int turned = Turn(...); if (isFree) SetCollides(1); isTurned = turned;` gives 0.
+  - It is still a guess: nothing reads `isTurned` after that, and PS2 does not keep the result of `Turn`. But the value is real, not an invented constant, and a port can keep or drop the line.
+  - Measured with the `int` type: result unused, `isTurned = Turn(...)` or `|=` directly: 13. `if (turned) isTurned = 1;` after the restore: 2. An inline function that returns the result: 14, or 1 with `isTurned = ` in front.
+  - Without effect in other open functions: `insert` (`fn_80225FB4`) returning its iterator in `UpdateRegularActors` (1; `it = insert(...)` 34 to 37), `AddSimpleEffect` returning `int` in `SpawnParticle` (4).
 
 ## Blockers
 
