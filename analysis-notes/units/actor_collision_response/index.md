@@ -31,6 +31,11 @@ The unit needs `-mps-float`. The types are in `src/game/actor_collision_response
 - 2026-12-24: .rodata prepared, not promoted. Order and values equal retail over 0x80267524-0x80267734, except in `Update` (open: 1e30 and 0.5 swapped). **Two original files**: Trajectory.cpp is
   0x800BA00C-0x800BA1C4 with .rodata 0x80267524-0x80267598, both functions exact. It is the unit `trajectory` now, so 38 of 40 are left here. Actor.cpp starts at 0x800BA1C4 / 0x80267598 and goes on in `actor_hierarchy_behavior_suite`
   (0x80267734) and later units. In `fn_800C1AE8`, 1.0 comes first with `const float one = 1.0f;` at the start.
+- 2026-12-24 (PS2-first pass): `fn_800C13C0` still 3 of 458. PS2 tests `material && !(friction < 0)` and then loads the friction again. 26 forms gave 3 to 49. With the product in a second variable (`friction = chosen * self.Friction()`)
+  the first load goes to f0 as in retail, but then the whole choice is in f0 (5 or 6 differ). Next idea: a form between the two, where only the tested value has its own register.
+- 2026-12-24 (PS2-first pass): `Update__6CActorFf` still 213 of 1599 (25 with frame offsets hidden). PS2 uses one accessor (`IsNull() ? 0 : ...`) for all tests of the turn times and of the platform. An unfinished search over the accessors of these
+  11 places: 23 at best (`Get() ? ... : 0` in the platform test, but 1597 instructions), not used. Reading of retail (not confirmed with dumps): `mr r11,r9` at 493 and the loads into r11 at 517 and 620 look like one value that gcse shares
+  (copy, insertion, insertion), so the load at the platform test was removed there. Next idea: compare the `-dG` dump and find why gcse does not share ours.
 
 ## Blockers
 

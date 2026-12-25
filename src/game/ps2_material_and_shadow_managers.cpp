@@ -55,6 +55,12 @@ static inline float LimitColor(vector4& c) {
 }
 
 extern "C" {
+// The three messages of CPS2Material::Load stand before the constants of all functions.
+extern const float lbl_80288CE0 = 0.05f;  // render_stage.cpp reads it; both are probably one original file
+extern const char lbl_80288CE4[] = "GCMaterialManager: Diswater found\n";
+extern const char lbl_80288D08[] = "GCMaterialManager: Diswater accepted\n";
+extern const char lbl_80288D30[] = "GCMaterialManager: Diswater texture accepted\n";
+
 // 0x801FEF00 (1356 bytes): BuildLights
 void fn_801FEF00(CPS2MaterialManager* self, LightSet* lights, const Matrix* world, int type) {
     vector4 positions[4];
@@ -394,6 +400,10 @@ void fn_801FFBF0(CPS2MaterialManager* self, int material, int transparent, int p
     }
     self->shadowed = savedShadowed;
 }
+
+// A string and a constant of inline functions in shared headers; nothing here reads them.
+extern const char lbl_80288DC4[] = "Blocking on an async load for CRC=%x.\n";
+extern const float lbl_80288DEC = 1.0f;
 }
 
 // 0x802003B0 (80 bytes)
@@ -415,14 +425,14 @@ void CPS2Material::Load(Iff& iff, int index, int textureCount, const int* textur
         uint64 distortion = _g_pMaterialManager->staticDistortion;
         if ((uint)distortion != (uint)_g_pMaterialManager->GetStaticDistortionWaterSUID())
             return;
-        x_printf("GCMaterialManager: Diswater found\n");
+        x_printf(&lbl_80288CE4[0]);
         if (stageCount == 1) {
             CPS2RenderStage* stage = (CPS2RenderStage*)stages[0];
             if (stage->stageCount > 2) {
-                x_printf("GCMaterialManager: Diswater accepted\n");
+                x_printf(&lbl_80288D08[0]);
                 CPS2Texture* texture = (CPS2Texture*)g_Materials->GetTexture(stage->GetStage(1)->texture);
                 if (texture) {
-                    x_printf("GCMaterialManager: Diswater texture accepted\n");
+                    x_printf(&lbl_80288D30[0]);
                     texture->distortion = 1;
                 }
                 stage->distortion = 1;
@@ -548,6 +558,9 @@ void CPS2MaterialManager::SetMaterialAlpha(int material, float value) {
 uint64 CPS2MaterialManager::GetStaticDistortionWaterSUID() { return 0xFFFFFFFAu; }
 
 // ================================================================ CPS2ShadowManager
+
+// The numbers of the position matrices, GX_PNMTX0 to GX_PNMTX9. Only the first one is used, as lbl_80288E08.
+extern "C" const uint kPositionMatrices[10] __asm__("lbl_80288E08") = { 0, 3, 6, 9, 12, 15, 18, 21, 24, 27 };
 
 // 0x80200C80 (216 bytes)
 CPS2ShadowManager::CPS2ShadowManager() {
@@ -777,6 +790,9 @@ void CPS2ShadowManager::unused9() {}
 
 // 0x80201E34 (32 bytes)
 void CPS2ShadowManager::unused10() { fn_80006174(); }
+
+// A string of the inline functions in a resource header; nothing here reads it.
+extern "C" const char lbl_80288F28[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x80201E54 (148 bytes)
 int CPS2ShadowManager::WasVisible(void*, const ShadowActor* actor) {

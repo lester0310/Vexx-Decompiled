@@ -1,8 +1,8 @@
 ---
 unit: game/actor_grid_setup
 symbol: fn_800D739C
-status: partial
-score: 13/15
+status: matched-instructions
+score: 15/15
 updated: 2026-12-23
 levers: []
 ---
@@ -28,3 +28,5 @@ levers: []
 - INFERRED: the meaning of `isVisible`, the statistics field names, and the functions behind the unused constants.
 - 2026-12-23 (night/matching-progress): fn_800D739C re-tried. Playbook checked (CSE/PRE sharing; `mr r7,r0` row at playbook line 1974 — label/compiled-away code between reads). Ruled out this run: nested-if form (still `mr r7,r0`, 109/165), `bool solid/trig` locals (size 680/660), `actor->flags.test(0x80)` (109/165), direct `actor->nextCollision` walk (644/660). Restored original; still 109/165 — the `mr r7,r0` flags save instead of retail's second `lwz 52(r10)`.
 - 2026-12-24 (match/navigation): not changed, no new form tried. The loaded value that is loaded again in retail (`flags`) may have the same cause as the friction in `fn_800C13C0` (actor_collision_response).
+- 2026-12-24 (PS2-first pass): 15/15. `fn_800D7084` and `fn_800D739C` exact. The kinds are read directly in one place and through a member object (`actor->traits.has(0x80)`) in the other, so gcse sees two addresses
+  and does not share the load. A `volatile` field also gives an exact match, but it is a fake (`docs/matching-method.md`), so it is not used. The struct `ActorTraits` is INFERRED.

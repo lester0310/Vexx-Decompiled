@@ -13,10 +13,6 @@ Compiled with `-mps-float`. Types stand before `#pragma implementation`, or thei
 ## Open
 
 - `fn_800B1CA0` (`ActualPrint`): 293 of 294 instructions. Retail computes `x + width` into f13, copies it to f12 (`fmr`) and compares f13; ours computes it straight into f12.
-- The constants (0x80266E78-0x80266FC8) include leftovers of functions that the original linker removed: "Blocking on an async load for CRC=%x." and "OS HALTED in DebugHalt()". The unit does not own the range yet.
-  `verify_unit.py` therefore gives 9/20 (relocations to constants), although 19 functions have retail's instructions. Two leftover doubles (0x80266F58, 0x80266F60) stand between constants
-  of functions that the compiler emits at the end of the file, so `extern const` definitions cannot reproduce them.
-  Its view object (0x80309C20, 440 bytes of `.bss`) and method table (0x802AAA88) are also outside.
 
 ## Attempts
 
@@ -29,3 +25,8 @@ Compiled with `-mps-float`. Types stand before `#pragma implementation`, or thei
   itself, which gives retail's `fmr f12,f13` and `fcmpu f13` and 294 instructions, but then 62 others differ for ONE reason: the second loop pass counts 131 instructions in the letter loop and moves two addresses
   out (`uv`/`colors` + constant); retail moved three, which needs 130 or fewer (see `-dL`, "Loop from"). So this form needs one RTL instruction less in the loop body. `from[i]` in place of `*from` gives 130 but another
   loop (63). About 300 pairs of small changes tried (order of statements, `hidden` as bool or inverted, references to the tables, loop forms, `quads++` first).
+- 2026-12-24 (constants): the unit owns `.rodata` 0x80266E70-0x80266F58 and `.bss` 0x80309C20-0x80309DD8 in `splits.txt`; every word equals retail and `verify_unit.py` gives 19/20.
+  Constants that nothing reads are named constants. The last three (0x80266F68, 0x80266F6C, 0x80266F78) come after two doubles that the compiler cannot place, so they are read by their labels.
+  The method table is no longer written: `#pragma interface` stands before the class. Only `fn_800B1CA0` (ActualPrint, one `fmr`) blocks `Object(Matching, ...)`.
+- 2026-12-24 (PS2-first pass): `fn_800B1CA0` still 3 of 294. PS2 has no `nextX`: it tests `x + width`, computes it again in the drawing block and ends with `x += width`; the letter is an `unsigned char`. 13 of 36 combinations were
+  measured before the search was stopped: 62 to 64, not used. Not measured: `x + width` written out at each vertex. Next idea: that form, with one RTL instruction less in the letter loop (see the attempt above).

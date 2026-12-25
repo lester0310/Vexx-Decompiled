@@ -149,7 +149,12 @@ struct CSchizoRotation {
         isQuaternion = 1;
         turn = q;
     }
-    void Assign(const quaternion& q) { turn = q; }
+    // Retail reads the result of the product through a pointer that the compiler cannot follow, so it was in an object like this. (INFERRED)
+    struct Source {
+        const quaternion* value;
+        Source(const quaternion& q) : value(&q) {}
+    };
+    void Assign(const Source& q) { turn = *q.value; }
     quaternion Quaternion() const {
         if (isQuaternion) return turn;
         return quaternion(angles);

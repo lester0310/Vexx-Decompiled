@@ -662,9 +662,11 @@ game/level_fragments.cpp:
 
 game/particle_container.cpp:
 	.text       start:0x80052FE8 end:0x80053C28
+	.rodata     start:0x8025A768 end:0x8025A8A8
 
 game/pre_cache_manager.cpp:
 	.text       start:0x80053C28 end:0x80056184
+	.rodata     start:0x8025A918 end:0x8025B0DC
 
 game/link.cpp:
 	.text       start:0x80056184 end:0x80057438
@@ -691,6 +693,7 @@ game/post_effect_link_events.cpp:
 
 game/predefined_link_causes.cpp:
 	.text       start:0x8005B6F0 end:0x8005BD80
+	.rodata     start:0x8025C738 end:0x8025C918
 
 game/link_event_parameters.cpp:
 	.text       start:0x8005BD80 end:0x8005F2A0
@@ -715,11 +718,17 @@ game/link_events_part2.cpp:
 	.text       start:0x8006C578 end:0x800708D8
 	.rodata     start:0x802606B4 end:0x8026073C
 
-game/scene_materials_navigation_suite.cpp:
-	.text       start:0x800708D8 end:0x800711DC
+game/ambient_volume_manager.cpp:
+	.text       start:0x800708D8 end:0x80070C98
+	.rodata     start:0x802607C0 end:0x802607D0
+
+game/material.cpp:
+	.text       start:0x80070C98 end:0x800711DC
+	.rodata     start:0x8026094C end:0x80260A90
 
 game/material_manager.cpp:
 	.text       start:0x800711DC end:0x800756FC
+	.rodata     start:0x80260B10 end:0x80260C68
 
 game/nav_data.cpp:
 	.text       start:0x800756FC end:0x800769AC
@@ -734,8 +743,17 @@ game/nav_node.cpp:
 	.text       start:0x80076C80 end:0x8007709C
 	.rodata     start:0x80260F24 end:0x80260FB0
 
-game/scene_paths_physics_suite.cpp:
-	.text       start:0x8007709C end:0x8007A734
+game/path.cpp:
+	.text       start:0x8007709C end:0x800796C4
+	.rodata     start:0x80260FF8 end:0x80261220
+
+game/path_node.cpp:
+	.text       start:0x800796C4 end:0x80079CE0
+	.rodata     start:0x80261274 end:0x802614EC
+
+game/performance_group.cpp:
+	.text       start:0x80079CE0 end:0x8007A734
+	.rodata     start:0x80261540 end:0x80261684
 
 game/basic_physics.cpp:
 	.text       start:0x8007A734 end:0x8007B214
@@ -896,9 +914,12 @@ game/bit_array.cpp:
 
 game/text_file.cpp:
 	.text       start:0x800AFA60 end:0x800B17C8
+	.rodata     start:0x80266B38 end:0x80266CA0
 
 game/font.cpp:
 	.text       start:0x800B17F8 end:0x800B2C2C
+	.rodata     start:0x80266E70 end:0x80266F58
+	.bss        start:0x80309C20 end:0x80309DD8
 
 game/general_clock.cpp:
 	.text       start:0x800B2C2C end:0x800B3150
@@ -934,6 +955,7 @@ game/actor_hierarchy_behavior_suite.cpp:
 
 game/actor_grid_and_links.cpp:
 	.text       start:0x800CAB80 end:0x800D221C
+	.rodata     start:0x80267A70 end:0x80267B9C
 
 game/actor_component_access.cpp:
 	.text       start:0x800D221C end:0x800D24CC
@@ -7578,17 +7600,9 @@ game/countdown_display_render.cpp:
 game/wall_climber_collision.cpp:
 	.text       start:0x801E8308 end:0x801E87E0
 
-game/wall_climber_move.cpp:
-	.text       start:0x801E87E0 end:0x801E92B8
-	.rodata     start:0x80287528 end:0x80287564
-
-game/wall_climber_vectors.cpp:
-	.text       start:0x801E92B8 end:0x801E94B4
-	.rodata     start:0x8028758C end:0x80287594
-
-game/wall_climber_attach.cpp:
-	.text       start:0x801E94B4 end:0x801E9718
-	.rodata     start:0x80287594 end:0x802875AC
+game/wall_climber.cpp:
+	.text       start:0x801E87E0 end:0x801E9718
+	.rodata     start:0x80287528 end:0x802875B0
 
 game/enemies_wallclimber.cpp:
 	.text       start:0x801E9718 end:0x801EB928
@@ -7911,8 +7925,56 @@ game/engine_actor_list_begin_bridge.cpp:
 game/actor_list_const.cpp:
 	.text       start:0x8023EEBC end:0x8023EED8
 
-game/engine_camera_mesh_transform_suite.cpp:
-	.text       start:0x8023EED8 end:0x80246270
+game/actor_inlines.cpp:
+	.text       start:0x8023EED8 end:0x8023F57C
+
+game/actor_grid_inlines.cpp:
+	.text       start:0x8023F57C end:0x8023F9D4
+
+game/actor_type_inlines.cpp:
+	.text       start:0x8023F9D4 end:0x80241EE4
+
+game/actor_type_list_inlines.cpp:
+	.text       start:0x80241EE4 end:0x8024227C
+
+game/light_inlines.cpp:
+	.text       start:0x8024227C end:0x80242AA4
+
+game/lightning_inlines.cpp:
+	.text       start:0x80242AA4 end:0x802439AC
+
+game/portal_inlines.cpp:
+	.text       start:0x802439AC end:0x80244798
+
+game/prop_inlines.cpp:
+	.text       start:0x80244798 end:0x80244840
+
+game/region_inlines.cpp:
+	.text       start:0x80244840 end:0x80244CB4
+
+game/render_grid_inlines.cpp:
+	.text       start:0x80244CB4 end:0x80244F84
+
+game/spring_manager_inlines.cpp:
+	.text       start:0x80244F84 end:0x802451C4
+
+game/text_message_inlines.cpp:
+	.text       start:0x802451C4 end:0x80245328
+
+game/widget_inlines.cpp:
+	.text       start:0x80245328 end:0x802455A8
+
+game/skeleton_inlines.cpp:
+	.text       start:0x802455A8 end:0x80245A34
+
+game/mesh_vector_inlines.cpp:
+	.text       start:0x80245A34 end:0x80245BF4
+
+game/bit_stream_read.cpp:
+	.text       start:0x80245BF4 end:0x80245CBC
+
+game/mesh_inlines.cpp:
+	.text       start:0x80245CBC end:0x80246270
 
 game/actor_list_init.cpp:
 	.text       start:0x80246270 end:0x802462A8

@@ -1,0 +1,157 @@
+// Vexx (GJXP51) - the nodes of a path
+// Range: 0x800796C4 - 0x80079CE0. Owns .rodata 0x80261274 - 0x802614EC.
+#include "game/scene_paths_physics_types.hpp"
+
+extern "C" {
+extern const char lbl_80261268[];  // "", an inline function of a header owns it
+
+void fn_800796C4(Argument0_fn_800796C4* argument0) {
+    fn_80079BA0(argument0, 0.0f, 0.0f, 0.0f);
+    fn_800797D4(argument0, 0.0f, 0.0f, 0.0f);
+    fn_80079BE0(argument0, 1.0f, 1.0f, 1.0f);
+    fn_80079C04(reinterpret_cast<Argument0_fn_80079C04*>(argument0), 2.0f);
+    argument0->field72 = 0.0f;
+    fn_80079BD8(reinterpret_cast<Argument0_fn_80079BD8*>(argument0), 0);
+    fn_80079BFC(reinterpret_cast<Argument0_fn_80079BFC*>(argument0), 0);
+    argument0->field64 = 0.0f;
+    argument0->field60 = 2.0f;
+    argument0->field68 = 0.0f;
+    argument0->field84 = 0.0f;
+    argument0->field88 = 0.0f;
+    argument0->field92 = 0.0f;
+    argument0->field96 = 0.0f;
+    argument0->field100 = 0.0f;
+    argument0->field104 = 0.0f;
+    argument0->field108 = 0.0f;
+    argument0->field112 = 0.0f;
+    argument0->field116.DoArgument0_fn_800796C4_In1160();
+    argument0->field128.DoArgument0_fn_800796C4_In1280();
+    argument0->field140.DoArgument0_fn_800796C4_In1400();
+    argument0->field152.DoArgument0_fn_800796C4_In1520();
+}
+
+// Constants of a function that the original linker removed (the same as those of fn_800797D4); nothing here reads them.
+extern const float lbl_80261280[] = {0.0174532925f, 0.0f, 1.0f, 0.5f};
+
+void fn_800797D4(Argument0_fn_800796C4* argument0, float x, float y, float z) {
+    PathNode* self = reinterpret_cast<PathNode*>(argument0);
+    self->rotation.Set(x, y, z);
+    vector3 angles;
+    angles.x = x * 0.0174532925f;
+    angles.y = y * 0.0174532925f;
+    angles.z = z * 0.0174532925f;
+    self->orientation.SetAngles(angles);
+}
+
+PathNode* fn_800799C4(Parser* parser) {
+    PathNode* node = _g_Game->CreatePathNode();
+    Print__7CDebugIFiPCce(lbl_80309C16, 0, "Loading path node...\n");
+    int depth = parser->Depth();
+    parser->Next();
+    while (!parser->IsAtEnd() && parser->Depth() >= depth + 1) {
+        if (node->ParseProperty(parser)) {
+            parser->Message456(lbl_80261268);
+            parser->Next();
+        } else {
+            parser->Message464("Path node property");
+            parser->Next();
+        }
+    }
+    return node;
+}
+
+int fn_80079B30(Argument0_fn_80079B30* argument0) {
+    argument0->field168 = reinterpret_cast<int>(&lbl_802A9E90);
+    fn_800796C4(reinterpret_cast<Argument0_fn_800796C4*>(argument0));
+    return reinterpret_cast<int>(argument0);
+}
+
+void fn_80079B6C(Argument0_fn_80079B6C* argument0, int argument1) {
+    argument0->field168 = reinterpret_cast<int>(&lbl_802A9E90);
+    if ((argument1 & 1) != 0) {
+        sym_dl__19CGameClassAllocatorPv(argument0);
+    }
+}
+
+void fn_80079BA0(Argument0_fn_800796C4* self, float x, float y, float z) {
+    reinterpret_cast<PathNode*>(self)->position.Set(x, y, z);
+}
+
+void fn_80079BB0(const PathNode* self, vector3* position) {
+    *position = self->position;
+}
+
+const vector3* Position__9CPathNodeCFv(const PathNode* self) {
+    return &self->position;
+}
+
+void fn_80079BD8(Argument0_fn_80079BD8* argument0, int argument1) {
+    argument0->field76 = argument1;
+}
+
+void fn_80079BE0(Argument0_fn_800796C4* self, float x, float y, float z) {
+    reinterpret_cast<PathNode*>(self)->scale.Set(x, y, z);
+}
+
+int sym_CSimpleParticle_GetPhyVelocity(int argument0) {
+    return argument0 + 28;
+}
+
+void fn_80079BFC(Argument0_fn_80079BFC* argument0, int argument1) {
+    argument0->field80 = argument1;
+}
+
+// The properties of a path node.
+extern const CProperty lbl_80261388[] = {
+    {"Pos", 18, 4, 0},
+    {"QRot", 20, 40, 0},
+    {"Scale", 18, 28, 0},
+    {"Tension", 13, 104, 0},
+    {"Bias", 13, 108, 0},
+    {"Continuity", 13, 112, 0},
+    {"Time", 13, 84, 0},
+    {"StopTime", 13, 72, 0},
+    {"ArrivalRadius", 13, 56, 0},
+    {"EnterTime", 13, 88, 0},
+    {"ExitTime", 13, 92, 0},
+    {"LAT", 13, 60, 0},
+    {"CrX", 13, 64, 0},
+    {"CrY", 13, 68, 0},
+    {"ReverseEnterTime", 13, 96, 0},
+    {"ReverseExitTime", 13, 100, 0},
+    {"EnterTime", 13, 88, 0},
+    {"SplineA", 18, 116, 0},
+    {"SplineB", 18, 128, 0},
+    {"SplineC", 18, 140, 0},
+    {"SplineD", 18, 152, 0},
+    {0, 0, 0, 0},
+};
+
+void fn_80079C04(Argument0_fn_80079C04* argument0, float number1) {
+    argument0->field56 = number1;
+    if (!(number1 < 0.25f)) {
+        return;
+    }
+    argument0->field56 = 0.25f;
+}
+
+void fn_80079C20(PathNode* argument0, float number1) {
+    argument0->pause = number1;
+}
+
+void SetTime__9CPathNodeFf(PathNode* argument0, float number1) {
+    argument0->duration = number1;
+}
+
+int fn_80079C30(PathNode* self, Parser* parser) {
+    int isUsed = 0;
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_80261388)) {
+        isUsed = 1;
+        if (parser->Is("QRot"))
+            self->isTurn = 1;
+        else if (parser->Is("Scale"))
+            self->isJump = 1;
+    }
+    return isUsed;
+}
+}

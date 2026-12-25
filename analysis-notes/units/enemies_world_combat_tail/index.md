@@ -83,3 +83,25 @@ coordinating session under the delegated authority, for exactly these four funct
   `alpha_and_video_managers` (44/47). This unit is now the dynamic mesh, 0x802020CC-0x80204170, 18/18, complete, and owns .rodata 0x80288FF0-0x802891E0. It keeps its name because the approved assembly exceptions are recorded for this file.
 
 - 2026-12-24: NOT promoted. With our object the image differs: undefined `__pure_virtual`, two vtable copies and a separate copy of `~CSkinnedMeshResource` (linkonce, 140 bytes). Next step: make the unit own its vtable data range, or declare the class so that this file does not write the vtable, then promote.
+- 2026-12-24 (second pass): 115 to 116 of 120. `fn_802054EC` (MPEG_Load) is exact: `x_printf` returns `int`, not `void`.
+  `fn_801FFBF0` stays at 19 of 496: all 24 combinations of declaration order, test order, assignment order and mask order of `lastForce` and `lastThrough`, 24 chained or copied starts, a struct for both, 11 forms of the
+  `ActivateMaterial` block. In retail reload takes the -1 for the stack variable `lastForce` from the register of `lastThrough`, so `lastThrough` is set first and still has the higher priority: it needs one more use.
+
+## Link state and split plan (2026-12-24)
+
+- The 17 extra functions and 10 virtual tables are gone (`#pragma interface` in the types header). The order of the functions equals retail.
+- The constants equal retail except one: in `fn_80200D58` -0.9999995f must come after 0, 4 and 1 (0x80288EB8). It is not fixed here because that body belongs to another task. Tried: the literal
+  in the call in place of `const float depth` puts more instructions wrong (13 to 26).
+- Not split and not linked yet; no image check. The runs of "x_debug.hpp" strings show the original files. Plan (code; own `.rodata`):
+  1. material manager 0x801FEF00-0x80200C80; 0x80288CE0-0x80288E30 (blocked by `fn_801FFBF0`)
+  2. shadow manager 0x80200C80-0x80201EE8; 0x80288EA0-0x80288F54 (that length is not a multiple of 8: check the alignment)
+  3. system start 0x80201EE8-0x802020CC; 0x80288FC4-0x80288FEC
+  4. dynamic mesh 0x802020CC-0x80204170; 0x80289060-0x802891DC
+  5. fog 0x80204170-0x802046AC; 0x80289228-0x80289250
+  6. morph targets 0x802046AC-0x8020492C; 0x80289298-0x80289300
+  7. sorted triangles 0x8020492C-0x80204DF8; 0x80289370-0x80289378
+  8. streaming video and GC_MPEG 0x80204DF8-0x802059C8; 0x802893C0-0x80289694 (blocked by `fn_802054EC`; may be two files, cut at 0x8020542C / 0x80289508)
+  9. THP player 0x802059C8-0x80207100; 0x80289698-0x802896B8
+  10. THP drawing 0x80207100-0x80207978; 0x802896B8-0x802896E0
+  Parts 2, 7 and 10 have functions that differ only in the address of `GXWGFifo`; the link should resolve it.
+  The exact cuts of the code between 2/3 and 3/4 are INFERRED: no constant proves them.

@@ -140,7 +140,7 @@ struct SoundMessage {
     int type;
     int slot;
     int kind;
-    SoundMessage(int kind_) : type(0), kind(kind_) {}
+    SoundMessage(int slot_, int kind_) : type(0), slot(slot_), kind(kind_) {}
 };
 
 struct CActorPhysics {
@@ -924,7 +924,7 @@ struct String {
     char* data;
     allocator memory;
     String() { data = static_cast<char*>(m_EmptyData__Q25x_std6string); }
-    String(const String& other, unsigned int from, unsigned int count) __asm__("fn_80015058");
+    String(const String&);
     ~String() {
         if (data != m_EmptyData__Q25x_std6string)
             Delete();
@@ -933,7 +933,7 @@ struct String {
     String& operator=(const char* text) __asm__("__as__Q25x_std6stringFPCc");
     String& operator=(const String& other) __asm__("__as__Q25x_std6stringFRCQ25x_std6string");
     unsigned int find(const char* text, unsigned int from) const __asm__("find__Q25x_std6stringCFPCcUi");
-    String substr(unsigned int from, unsigned int count = npos__Q25x_std6string) const { return String(*this, from, count); }
+    String substr(unsigned int from, unsigned int count = npos__Q25x_std6string) const __asm__("fn_80015058");
     const char* c_str() const { return data; }
 };
 
@@ -950,27 +950,26 @@ int sym_CSoundInfo_Parse(CSoundInfo* self, const char* text) {
         read = 1;
     } else {
         int id, variance, value;
-        char unused[5];     // INFERRED: third argument of retail's sscanf calls; its purpose is unknown
-        if (fn_801393D8(text, "S=%d", &id, unused) > 0) {
+        char junk;      // the third argument of the sscanf calls; the formats do not use it
+        if (fn_801393D8(text, "S=%d", &id, &junk) > 0) {
             self->id = id;
-            String rest;
-            int from = 0;
-            rest = text;
             read = 1;
-            for (;;) {
-                int at = rest.find("V=", from);
+            int from = 0;
+            String rest;
+            rest = text;
+            int at;
+            do {
+                at = rest.find("V=", from);
                 if (at != -1) {
                     rest = rest.substr(at);
-                    if (fn_801393D8(rest.c_str(), "V=%d,%d", &variance, &value, unused) > 0) {
+                    if (fn_801393D8(rest.c_str(), "V=%d,%d", &variance, &value, &junk) > 0) {
                         ++from;
                         self->variances[self->varianceCount].id = variance;
                         self->variances[self->varianceCount].value = value;
                         ++self->varianceCount;
                     }
-                } else {
-                    break;
                 }
-            }
+            } while (at != -1);
         }
     }
     return read;
@@ -1301,8 +1300,7 @@ void Update__7CSoundsFP5CGameP6CLevel(CSoundsData* self, CGame*, CLevel* level) 
                     int slot = sound->slot;
                     fn_800822C8(self, sound);
                     if (slot) {
-                        SoundMessage message(2);
-                        message.slot = slot;
+                        SoundMessage message(slot, 2);
                         for (ActorIterator it(level->actors); it.valid(); ++it)
                             (*it)->HandleMessage(40, 0, &message);
                     }
@@ -1366,8 +1364,7 @@ void fn_8007F9A8(CSoundsData* self, CLevel* level) {
                     int slot = sound->slot;
                     fn_800822C8(self, sound);
                     if (slot) {
-                        SoundMessage message(1);
-                        message.slot = slot;
+                        SoundMessage message(slot, 1);
                         for (ActorIterator it(level->actors); it.valid(); ++it)
                             (*it)->HandleMessage(40, 0, &message);
                     }
@@ -1434,8 +1431,7 @@ void Update__7CSoundsFPC11CMicrophoneP6CActor(CSoundsData* self, const CMicropho
                     int slot = sound->slot;
                     fn_800822C8(self, sound);
                     if (slot) {
-                        SoundMessage message(0);
-                        message.slot = slot;
+                        SoundMessage message(slot, 0);
                         actor->HandleMessage(40, 0, &message);
                     }
                     continue;
@@ -1532,10 +1528,9 @@ void fn_8008004C(CSoundsData* self, const CActor* microphone, const CParticle* p
                 source.position.x = position.x + sound->offset.x;
                 source.position.y = position.y + sound->offset.y;
                 source.position.z = position.z + sound->offset.z;
-                const Vec3& velocity = particle->velocity;
-                source.velocity.x = velocity.x;
-                source.velocity.y = velocity.y;
-                source.velocity.z = velocity.z;
+                source.velocity.x = particle->velocity.x;
+                source.velocity.y = particle->velocity.y;
+                source.velocity.z = particle->velocity.z;
                 AAA_Set3DParameterModulatorValue(sound->audio, 0, &source.position);
                 AAA_Set3DParameterModulatorValue(sound->audio, 1, &source.velocity);
             }

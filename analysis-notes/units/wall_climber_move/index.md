@@ -1,8 +1,10 @@
 ---
 unit: game/wall_climber_move
 symbol: fn_801E8C94
+status: matched (joined into wall_climber)
+score: 3/3
 status: near-match
-score: 1/3
+score: 2/3
 updated: 2026-12-24
 levers: []
 ---
@@ -24,6 +26,8 @@ Moves of an enemy that climbs walls. Earlier attempts are in [enemies_wallclimbe
   form in which only the second arm writes `result` directly.
 - 2026-12-24: `fn_801E8C94` still 11 of 393, about 60 more forms. Exact cause: address of `hit` (pseudo 286) 6 uses / 131 instructions, address of `normal` in the last part (507) 3 uses / 33. Retail needs 507 first: one
   instruction less between `fn_801E87E0(self, probe.collision, &normal, &step)` and the last `fn_801E894C`, or two more in the life of `hit` (from the constructor of `probe` on).
+- 2026-12-24: `fn_801E8C94` still 11 of 393 (`fn_801E87E0` is exact since a3516c37). 42 more forms of the last part (inline functions for the place and the test, `hit` before `place`, place in two steps, three forms of the fraction test): 11 to 63.
+  Next: the middle part between `fn_801E87E0(self, probe.collision, ...)` and the last `fn_801E894C`, one instruction less.
 
 ## Blockers
 
@@ -31,3 +35,5 @@ Moves of an enemy that climbs walls. Earlier attempts are in [enemies_wallclimbe
   vectors again (30 differ). Tried: 45 forms (inline test with `bool` and `int`, limit first, named result). Best idea: the comparison is the return value of an inline method that also makes both products.
 - `fn_801E8C94` (11 of 393): `r26` (`hit`/`place` at 280) and `r27` (`normal` at 24) are exchanged, and one store is later. Tried here: 12 forms of `step` and `place`, all worse. Best idea: one more use of the normal, or one instruction
   less in the life of the other address (allocator priority).
+
+**Closed on 2026-12-24:** exact, and joined into [`wall_climber`](../wall_climber/index.md). See there for the solution.

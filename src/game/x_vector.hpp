@@ -95,10 +95,9 @@ template <class T> struct vector {
     inline void erase(unsigned int index, unsigned int count) {
         unsigned int length = size();
         if (index < length) {
-            unsigned int tail = length - index;
             if (index + count > length)
-                count = tail;
-            copyItems(first + index, first + (index + count), tail - count);
+                count = length - index;
+            copyItems(first + index, first + (index + count), length - index - count);
             T* item = last - count;
             last = item;
             destroyItems(item, count);

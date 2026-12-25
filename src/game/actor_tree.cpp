@@ -212,7 +212,7 @@ void fn_80126F20(void* self, int flags) {
 }
 // 0x80126FC0 (32 bytes): AddActor__10CActorTreeFP6CActor — tail call to
 // CInlineList<CActor,CActorSiblingLinks>::push_back (instantiated in
-// engine_camera_mesh_transform_suite; symfix renames the safe reference).
+// actor_inlines; symfix renames the safe reference).
 extern void safe_inline_list_push_back_actor(void* list, void* item);
 
 void AddActor__10CActorTreeFP6CActor(void* self, void* actor) {

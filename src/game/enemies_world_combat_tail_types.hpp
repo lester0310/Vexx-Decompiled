@@ -1,5 +1,6 @@
 #ifndef GAME_ENEMIES_WORLD_COMBAT_TAIL_TYPES_HPP
 #define GAME_ENEMIES_WORLD_COMBAT_TAIL_TYPES_HPP
+#pragma interface
 // Types of enemies_world_combat_tail.cpp: the GameCube side of materials, shadows, dynamic meshes, fog and movies.
 // Class and method names come from the PS2 build where it has the class ("PS2" stayed in the names of the GameCube
 // classes). INFERRED: a name such as unknown12 only tells the byte offset.
@@ -134,7 +135,7 @@ float x_sqrt(float) __asm__("x_sqrt__Ff");
 float x_asin(float) __asm__("x_asin__Ff");
 double x_GetTime() __asm__("x_GetTime__Fv");
 char* x_strrchr(const char*, int) __asm__("x_strrchr__FPCci");
-extern "C" void x_printf__FPCce(const char*, ...);
+extern "C" int x_printf__FPCce(const char*, ...);
 #define x_printf x_printf__FPCce
 
 inline bool vector3::Normalize() {
@@ -957,9 +958,6 @@ void readU16(Iff&, u16*, int) __asm__("fn_800B3FE4");
 int readS32(Iff&, void*, int) __asm__("readS32__3IffFPii");
 extern "C" {
 void ReportSeriousError__5CGameFPCce(void*, const char*, ...);
-extern const char g_kTargetId[];
-extern const char g_kChunksId[];
-extern const char g_kMorphId[];
 }
 struct SkinIndex {                          // vertices that one bone moves
     u16 bone;
@@ -1199,7 +1197,7 @@ void fn_801FF7B8(CPS2MaterialManager*, const Matrix* world, Matrix* result);
 void fn_801FFBF0(CPS2MaterialManager*, int material, int transparent, int pass);
 void fn_801F9B74(const void* mesh);
 void fn_801FB750(const void* mesh);
-extern uint lbl_80288E08;                 // the number of the position matrix
+extern uint lbl_80288E08;                 // the number of the position matrix: the first of kPositionMatrices
 extern uint lbl_802A7F58;                       // the number of the texture matrix of the shadow
 void fn_80204090(CDynamicMesh*, void* to);
 void fn_80201000(CPS2ShadowManager*, const Matrix* world);

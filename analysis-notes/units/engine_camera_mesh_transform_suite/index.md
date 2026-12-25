@@ -1,7 +1,9 @@
 ---
 unit: game/engine_camera_mesh_transform_suite
 symbol: engine_camera_mesh_transform_suite
-status: in-progress
+status: matched instructions; not linked by this pass
+score: 198/198
+status: split (197 of 198 complete)
 score: 4 exact of 198 retail symbols (session batch; unit not promoted)
 updated: 2026-12-23
 levers: []
@@ -35,6 +37,13 @@ stubs first; 4 functions verified exact, the rest near-matches pending.
   different saved registers), `fn_8024335C` (removal of a value from a list; the comparison of iterators in retail goes through a 0/1 value in `cr7`), and
   `Reduce`, which has the same comparison. Not written: resizing with an element that holds strings (`fn_8023F1C8`, `fn_80241CFC`), `fn_80243278`,
   `fn_8024342C`, `fn_802438DC`, `fn_802458C8`, `fn_80245BF4` (bit reader) and the longer ones.
+- 2026-12-24 (constants): the unit cannot own `.rodata`: its functions are shared copies, and their constants stand with earlier files in four places. The double and 255.0f of `fn_8023F274` go to 0x80267CD0
+  with a `"rodata"` entry in `tools/sym_fixups.json`; the others are read by their labels (0x80269234, 0x8026A9C4-0x8026A9D0, 0x8026A9E0). `lbl_80269234` must be declared as an array, or its load moves up in `fn_80243AEC`.
+  The two sections `.gnu.linkonce.t` are gone (declared specialization of `~vector<int>`, another assembler name for `safe_ptr<CActor>::operator CActor*`). Still 197 of 198.
+  **What blocks it:** `fn_80245BF4`, and the *order of the functions*, which `check.py` does not show because it compares by name. Our object has the functions in the order in which the compiler makes the
+  templates, retail in the order of the linker, and ours has 8 functions more (`Next`/`Prev` of the inline lists and others): `verify_unit.py` stops with "symbol count target=198 compiled=206".
+  The unit must be split into small units, or its functions put in the order of retail, before it can be linked.
+- 2026-12-24 (match/sounds2): **198 of 198**, 0 of 12 constants differ, 0 wrong calls. `fn_80245BF4`: the masked result is one `int` expression before the updates, and the updates are in the order data, left, bit.
 
 ## Blockers
 
@@ -60,3 +69,13 @@ stubs first; 4 functions verified exact, the rest near-matches pending.
   Open: `fn_80245BF4` (bit reader, 4 of 50 different). Only the place of `stw left` differs: retail stores it last, after `extsh`. Tried without effect: all orders of the three
   field updates, `int` or `short` results, unsigned fields, an inline `Skip`, `left` in a local. Best idea: something makes the store of `left` later in source order than the
   conversion to `short`, but every such form also changes the mask registers.
+
+- 2026-12-24: **split into 17 units**, 16 complete (197 functions), main.dol SHA-1 OK. The region holds the separate copies of inline and template functions. The linker kept each
+  copy with the first object file that had it, so the address of the first caller gives the original file: these addresses rise in groups. The units, with their first address:
+  `actor_inlines` 0x8023EED8, `actor_grid_inlines` 0x8023F57C, `actor_type_inlines` 0x8023F9D4, `actor_type_list_inlines` 0x80241EE4, `light_inlines` 0x8024227C, `lightning_inlines` 0x80242AA4,
+  `portal_inlines` 0x802439AC, `prop_inlines` 0x80244798, `region_inlines` 0x80244840, `render_grid_inlines` 0x80244CB4, `spring_manager_inlines` 0x80244F84, `text_message_inlines` 0x802451C4,
+  `widget_inlines` 0x80245328, `skeleton_inlines` 0x802455A8, `mesh_vector_inlines` 0x80245A34, `bit_stream_read` 0x80245BF4 (`fn_80245BF4`, open: 4 of 50), `mesh_inlines` 0x80245CBC to 0x80246270.
+  INFERRED: copies without a caller (0x802421E0, 0x8024397C) and the exact cuts next to them.
+  Shared types: `src/game/shared_inlines.hpp`. No unit owns `.rodata`; `actor_inlines` keeps the `"rodata"` entry for 0x80267CD0.
+- Lever for the order: the compiler writes explicit template instantiations last and in its own order, but a full specialization of a member (`template <> void vector<X>::reserve(...) { reserveItems(n); }`)
+  at its place in the file. The body stays in an inline member. Members that are defined inside the class must only be declared there, or the specialization is not written.

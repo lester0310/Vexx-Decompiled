@@ -1,0 +1,128 @@
+// Vexx (GJXP51) - separate copies of inline functions that were first used by the skeletal meshes (mesh.cpp, anim_geometry.cpp), second part
+// Range: 0x80245CBC - 0x80246270 (12 functions)
+
+#include "game/shared_inlines.hpp"
+
+extern "C" {
+// 0x80245CBC (112 bytes)
+void fn_80245A34(ShortVector* self, unsigned int count);
+void fn_80245CBC(ShortVector* self, const unsigned short& value) {
+    if (self->capacity <= self->last)
+        fn_80245A34(self, self->size() + 1);
+    new (reinterpret_cast<x_std_PlacementNewDummy*>(self->last)) unsigned short(value);
+    ++self->last;
+}
+}
+
+extern "C" {
+// 0x80245D2C (40 bytes)
+PointerVector* fn_80245D2C(PointerVector* self) { return self->init(); }
+}
+
+extern "C" {
+// 0x80245D54 (260 bytes)
+void fn_0x80229CF8(void* data, unsigned int index);
+void fn_80245D54(ModeTable* self, const ModeHandle* handle, void (*function)(void*), void* argument) {
+    const ModeTable::Entry& entry = self->at(handle->index);
+    if (entry.isNone() && !entry.isEmpty()) {
+        ModeTable::Waiting call;
+        call.index = handle->index;
+        call.function = function;
+        call.argument = argument;
+        reinterpret_cast<x_std::inline_list<ModeTable::Waiting>*>(&self->waiting)->push_back(call);
+    } else
+        function(argument);
+    fn_0x80229CF8(handle->data, handle->index);
+}
+}
+
+extern "C" {
+// 0x80245E58 (100 bytes)
+int fn_80245E58(const ModeTable* self, unsigned int index) {
+    unsigned int unused = index;
+    ignore_arena_count__FRCUi(unused);
+    UNREF__FRCUi(self);
+    return !self->at(index).isNone();
+}
+}
+
+extern "C" {
+// 0x80245EBC (260 bytes)
+void fn_0x80229E44(void* data, unsigned int index);
+void fn_80245EBC(ModeTable* self, const ModeHandle* handle, void (*function)(void*), void* argument) {
+    const ModeTable::Entry& entry = self->at(handle->index);
+    if (entry.isNone() && !entry.isEmpty()) {
+        ModeTable::Waiting call;
+        call.index = handle->index;
+        call.function = function;
+        call.argument = argument;
+        reinterpret_cast<x_std::inline_list<ModeTable::Waiting>*>(&self->waiting)->push_back(call);
+    } else
+        function(argument);
+    fn_0x80229E44(handle->data, handle->index);
+}
+}
+
+extern "C" {
+// 0x80245FC0 (260 bytes)
+void fn_0x80229F90(void* data, unsigned int index);
+void fn_80245FC0(ModeTable* self, const ModeHandle* handle, void (*function)(void*), void* argument) {
+    const ModeTable::Entry& entry = self->at(handle->index);
+    if (entry.isNone() && !entry.isEmpty()) {
+        ModeTable::Waiting call;
+        call.index = handle->index;
+        call.function = function;
+        call.argument = argument;
+        reinterpret_cast<x_std::inline_list<ModeTable::Waiting>*>(&self->waiting)->push_back(call);
+    } else
+        function(argument);
+    fn_0x80229F90(handle->data, handle->index);
+}
+}
+
+extern "C" {
+// 0x802460C4 (156 bytes)
+void fn_802460C4(PointerVector* self, int flags) {
+    self->destroy();
+    if (flags & 1)
+        __builtin_delete(self);
+}
+}
+
+extern "C" {
+// 0x80246160 (100 bytes)
+int fn_80246160(const ModeTable* self, unsigned int index) {
+    unsigned int unused = index;
+    ignore_arena_count__FRCUi(unused);
+    UNREF__FRCUi(self);
+    return !self->at(index).isNone();
+}
+}
+
+extern "C" {
+// 0x802461C4 (60 bytes)
+int fn_800ACD94(const char*, const void*);
+int fn_802461C4(const void* self, const char* name) {
+    if (fn_800ACD94(name, self) != -1)
+        return 1;
+    return 0;
+}
+}
+
+extern "C" {
+// 0x80246200 (40 bytes)
+PointerVector* fn_80246200(PointerVector* self) { return self->init(); }
+}
+
+extern "C" {
+// 0x80246228 (56 bytes)
+void fn_0x80227458(VecPtr*, unsigned int, unsigned int);
+void fn_80246228(AllocatorVecPtr* self) {
+    fn_0x80227458(reinterpret_cast<VecPtr*>(self), 0, static_cast<unsigned int>(((char*)self->last - (char*)self->first) >> 3));
+}
+}
+
+extern "C" {
+// 0x80246260 (16 bytes)
+void fn_80246260(PointerVector* self) { self->popItem(); }
+}

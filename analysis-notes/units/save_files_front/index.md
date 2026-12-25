@@ -16,6 +16,7 @@ levers: []
 ## Attempts
 
 - 2026-12-24: 10 to 30 of 32.
+- 2026-12-24: `fn_80044A4C` (constructor of `CGameSettings`) 49 to 0: 32 of 32. Two inline functions without parameters hold the constants, and 1e28 is stored in three statements (the PS2 code loads it three times).
 - 2026-12-24 (2): 32/32. `fn_80045C68` (Seek): `const int base`, `const int position`, and `Smaller` written as `if (a <= b) return a; return b;`. With `a > b ? b : a` the compare is in the
   wrong order (4 to 13 different); without `const` the last `base + offset` is folded away (12 different).
   `fn_80044A4C`: the first fields are set in an inline function (`ResetFirstPart`, INFERRED), up to `unknown56`, one statement for each of the three 1e28 values. The rest stands in the constructor.

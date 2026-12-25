@@ -304,6 +304,11 @@ void MPEG_Init() {
     }
 }
 
+extern "C" {
+extern const char lbl_80289508[] = "GC_MPEG::Remove()...";
+extern const char lbl_80289520[] = "done\n";
+}
+
 // 0x802054EC (460 bytes)
 int MPEG_Load(const char* name) {
     if (lbl_802A7FA0 == 1) {
@@ -353,6 +358,8 @@ int MPEG_Load(const char* name) {
     return 0;
 }
 
+extern "C" const char lbl_80289638[] = "GC_MPEG::Unload()...";
+
 // 0x802056B8 (332 bytes)
 int MPEG_Frame() {
     if (lbl_802A7FA0 == 1) {
@@ -389,9 +396,9 @@ int MPEG_Frame() {
 void MPEG_Remove() {
     if (lbl_802A7FA0 == 1) {
         MPEG_Unload();
-        x_printf("GC_MPEG::Remove()...");
+        x_printf(&lbl_80289508[0]);
         THPPlayerQuit();
-        x_printf("done\n");
+        x_printf(&lbl_80289520[0]);
         VIDEO_GC_EnableTextureCopyFiltering(1);
         lbl_802A7FA0 = 0;
     }
@@ -400,13 +407,13 @@ void MPEG_Remove() {
 // 0x80205870 (144 bytes)
 void MPEG_Unload() {
     if (lbl_802A7FA0 == 1 && lbl_802A7FA4 == 1) {
-        x_printf("GC_MPEG::Unload()...");
+        x_printf(&lbl_80289638[0]);
         THPPlayerStopSound();
         THPPlayerStop();
         THPPlayerClose();
         delete[] lbl_802A7FB4;
         lbl_802A7FB4 = 0;
-        x_printf("done\n");
+        x_printf(&lbl_80289520[0]);
         lbl_802A7FA4 = 0;
     }
 }
@@ -1049,6 +1056,11 @@ int THPPlayerGetFrameCount() {
     return g_Player.header.numFrames;
 }
 
+extern "C" {
+extern const GXColorS10 lbl_802896B8 = { 255, 255, 255, 255 };
+extern const GXColorS10 lbl_802896C0 = { -90, 0, -114, 135 };  // the offsets of the YUV conversion
+}
+
 // 0x80207100 (432 bytes)
 void THPDrawEnd() {
     GXSetZMode(1, 7, 0);
@@ -1066,8 +1078,7 @@ void THPDrawEnd() {
     GXSetTevSwapModeTable(1, 0, 0, 0, 3);
     GXSetTevSwapModeTable(2, 1, 1, 1, 3);
     GXSetTevSwapModeTable(3, 2, 2, 2, 3);
-    static const GXColorS10 white = { 255, 255, 255, 255 };
-    GXSetTevColorS10(1, white);
+    GXSetTevColorS10(1, lbl_802896B8);
     GXSetTevKColor(0, (GXColor){ 255, 255, 255, 255 });
     GXSetTevKColor(1, (GXColor){ 255, 255, 255, 255 });
     GXSetTevKColor(2, (GXColor){ 255, 255, 255, 255 });
@@ -1135,8 +1146,7 @@ void THPDrawBegin(const GXRenderModeObj* mode) {
     GXSetTevAlphaOp(3, 0, 0, 0, 1, 0);
     GXSetTevSwapMode(3, 0, 0);
     GXSetTevKColorSel(3, 14);
-    static const GXColorS10 offset = { -90, 0, -114, 135 };
-    GXSetTevColorS10(1, offset);
+    GXSetTevColorS10(1, lbl_802896C0);
     GXSetTevKColor(0, (GXColor){ 0, 0, 226, 88 });
     GXSetTevKColor(1, (GXColor){ 179, 0, 0, 182 });
     GXSetTevKColor(2, (GXColor){ 255, 0, 255, 128 });
