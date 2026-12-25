@@ -20,6 +20,8 @@ levers: []
   wrong order (4 to 13 different); without `const` the last `base + offset` is folded away (12 different).
   `fn_80044A4C`: the first fields are set in an inline function (`ResetFirstPart`, INFERRED), up to `unknown56`, one statement for each of the three 1e28 values. The rest stands in the constructor.
   All fields in the inline function: 29 different; none: 49; first nine in one and the ranges in a second function, or the three values as `a = b = c`: 2.
+- 2026-12-24 (3): **complete**, `Object(Matching, ...)`, owns .rodata 0x80259A5C-0x80259C80 and .data 0x802A4A30-0x802A4A50. Three original files are joined here (each starts with the strings of `x_debug.hpp`).
+  The "Big File!" report comes after all other strings in retail: a named constant defined at the end of the file. 0x80259C80-0x80259CF0 are the header strings of `history` (not owned yet).
 
 ## Blockers
 

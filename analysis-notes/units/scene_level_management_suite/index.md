@@ -50,3 +50,5 @@ Not written: 0x80046F80-0x80050268 (`CLevel`), and the gaps listed in the notes.
   Two real `View` locals add constructor calls (78 different). Not committed, it needs an approval; first find the last 7.
 - 2026-12-24: 59 of 66, now also with exact branch targets. Six functions that were counted as exact had one branch 4 bytes too far (`RenderActor`, `UpdateActor`): retail tests a copy of the index
   (`int index = renderIndex;` in a small inline function), so the compiler does not join the two tests. Without the copy the jump skips the second test. Four `ha` relocations in `config.yml` for the two update functions.
+- 2026-12-24: .rodata range is 0x80259E00-0x8025A498 (shared with `level_tail`; joining plan in `level_tail/index.md`). The order of our constants now equals retail, except for those that belong to `level_tail`
+  (0x8025A210, A37C, A38C) and the unread 1e30 and 0.0 at 0x8025A48C. Levers: `CreateLevelActor` and `ReportAtrBytes` are inline functions, `lbl_802A4A64 = "\001ati"` is defined after `fn_80047188`.
