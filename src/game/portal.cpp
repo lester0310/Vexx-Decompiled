@@ -808,7 +808,7 @@ static inline void CopyPosition(const CActor& a, vector3& to) { to = a.position;
 // INFERRED: the name. The pointer is passed by reference: retail does not reuse the address of this first read for the later ones.
 static inline vector3 PositionOf(const CActor* const& actor) { return actor->position; }
 // Draws what is seen through the portal: into a texture (Snapshot), as a mirror, or from the target portal.
-// NEAR MATCH: 1797 of 1797 instructions, 40 differ in register numbers and the order of two stores.
+// NEAR MATCH: 1797 of 1797 instructions, 26 differ: the two address registers of one matrix copy are swapped.
 extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
     void* targetPlanes = 0;
     CSceneRenderer* targetRenderer = 0;

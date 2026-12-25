@@ -2412,6 +2412,7 @@ Lever: the constructor call stands in an inline function whose result sets the f
 | Retail loads a field again where ours reuses the first load, and nothing is stored between | One of the two reads goes through a member object that starts before the field (`actor->traits.has(0x80)`), so gcse sees another address. `volatile` also works but is a fake | `fn_800D7084`, `fn_800D739C` |
 | A compare is repeated or copied (`mcrf`) at a loop for no visible reason, or registers differ after a chain of tests | The source has a test or a whole block that is never true and leaves no instructions. Do not guess it: read it in the PS2 code (`tools/names/ps2_disasm.py`) | `fn_800B0C98` 6 to 0, `fn_8005B898` 5 to 0 |
 | `fneg` of a loaded constant, and the order of the constant loads does not fit | The constant comes from an inline function: `-StandardGravity()`. A literal `-9.8f` becomes one constant | `fn_80052EBC` 5 to 0 |
+| After a small struct copy the destination address is in the first register (`addi r9,r1,N`) and the stores are in source order; ours has them swapped | A later use of the same local goes through an inline function with reference parameters: gcse adds a copy of the address that reload deletes | `portal` `Render`, section at the end |
 
 ## A loaded value goes straight into the register of the variable it is copied to; retail has `lfs f0` ... `fmr f1,f0` (`fn_800C13C0`, 2026-12-24)
 
@@ -2443,3 +2444,14 @@ Without the temporary object cse swaps `tmp = mem; near = tmp` and one more `mr`
 When the registers run out, the order of ALL declarations with a start value decides which local is spilled and whether reload takes its constant from another register (`stw r14,124(r1)`
 instead of `li r0,-1; stw r0`). Try all orders of the neighbours too (120 for five), not only of the two variables in the difference. A load that retail does after the `this` adjustment of a
 virtual call is an assignment inside the argument list (`f(a, last = p->x)`).
+
+## The destination address of a struct copy gets the first register (`addi r9,r1,N`) and the stores are in source order (`portal` `Render`, 2026-12-24)
+
+- Symptom: after `a = b` of a small struct retail has `stw x,4(r9); stw y,8(r9)` with the destination address in the first register; ours has the two stores the other way round and the address in a late register.
+- Mechanism: the destination address must have one more use after the stores. Before allocation `rank_for_schedule` prefers the instruction with more `REG_DEAD` notes, so the store in which the address dies comes first;
+  and local-alloc gives 3 uses a lower priority than 4. The extra use is the copy that gcse adds after the block copy when a later block computes the same stack address into a pseudo (`(set new addr)` with
+  `REG_EQUAL (plus fp N)`). local-alloc makes the note `REG_EQUIV`; when the new pseudo gets no hard register, reload deletes the copy and writes `fp+N` at each use. Nothing of it is left in the code.
+- Lever: a later use of the same local goes through an inline function with **reference parameters** (`Difference(saved, portalPosition)` instead of `saved.x - portalPosition.x, ...`). A direct member read or a
+  direct call argument (`r4 = fp+8`) is not a pseudo and gives no copy. 40 to 26 of 1797.
+- Limits: a reference declared in the same block as the copy becomes the same register (cse), and the address then lives in a saved register. If the gcse copy gets a hard register, a `mr rN,r9` appears.
+
