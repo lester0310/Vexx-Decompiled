@@ -55,6 +55,12 @@ static inline float LimitColor(vector4& c) {
 }
 
 extern "C" {
+// The three messages of CPS2Material::Load stand before the constants of all functions.
+extern const float lbl_80288CE0 = 0.05f;  // render_stage.cpp reads it; both are probably one original file
+extern const char lbl_80288CE4[] = "GCMaterialManager: Diswater found\n";
+extern const char lbl_80288D08[] = "GCMaterialManager: Diswater accepted\n";
+extern const char lbl_80288D30[] = "GCMaterialManager: Diswater texture accepted\n";
+
 // 0x801FEF00 (1356 bytes): BuildLights
 void fn_801FEF00(CPS2MaterialManager* self, LightSet* lights, const Matrix* world, int type) {
     vector4 positions[4];
@@ -394,6 +400,10 @@ void fn_801FFBF0(CPS2MaterialManager* self, int material, int transparent, int p
     }
     self->shadowed = savedShadowed;
 }
+
+// A string and a constant of inline functions in shared headers; nothing here reads them.
+extern const char lbl_80288DC4[] = "Blocking on an async load for CRC=%x.\n";
+extern const float lbl_80288DEC = 1.0f;
 }
 
 // 0x802003B0 (80 bytes)
@@ -415,14 +425,14 @@ void CPS2Material::Load(Iff& iff, int index, int textureCount, const int* textur
         uint64 distortion = _g_pMaterialManager->staticDistortion;
         if ((uint)distortion != (uint)_g_pMaterialManager->GetStaticDistortionWaterSUID())
             return;
-        x_printf("GCMaterialManager: Diswater found\n");
+        x_printf(&lbl_80288CE4[0]);
         if (stageCount == 1) {
             CPS2RenderStage* stage = (CPS2RenderStage*)stages[0];
             if (stage->stageCount > 2) {
-                x_printf("GCMaterialManager: Diswater accepted\n");
+                x_printf(&lbl_80288D08[0]);
                 CPS2Texture* texture = (CPS2Texture*)g_Materials->GetTexture(stage->GetStage(1)->texture);
                 if (texture) {
-                    x_printf("GCMaterialManager: Diswater texture accepted\n");
+                    x_printf(&lbl_80288D30[0]);
                     texture->distortion = 1;
                 }
                 stage->distortion = 1;
@@ -548,6 +558,9 @@ void CPS2MaterialManager::SetMaterialAlpha(int material, float value) {
 uint64 CPS2MaterialManager::GetStaticDistortionWaterSUID() { return 0xFFFFFFFAu; }
 
 // ================================================================ CPS2ShadowManager
+
+// The numbers of the position matrices, GX_PNMTX0 to GX_PNMTX9. Only the first one is used, as lbl_80288E08.
+extern "C" const uint kPositionMatrices[10] __asm__("lbl_80288E08") = { 0, 3, 6, 9, 12, 15, 18, 21, 24, 27 };
 
 // 0x80200C80 (216 bytes)
 CPS2ShadowManager::CPS2ShadowManager() {
@@ -778,6 +791,9 @@ void CPS2ShadowManager::unused9() {}
 // 0x80201E34 (32 bytes)
 void CPS2ShadowManager::unused10() { fn_80006174(); }
 
+// A string of the inline functions in a resource header; nothing here reads it.
+extern "C" const char lbl_80288F28[] = "Blocking on an async load for CRC=%x.\n";
+
 // 0x80201E54 (148 bytes)
 int CPS2ShadowManager::WasVisible(void*, const ShadowActor* actor) {
     vector3 position = actor->position;
@@ -845,6 +861,9 @@ CStreamingVideoManager* fn_80202074() {
 
 // ================================================================ CDynamicMeshResource
 
+// A string of the inline functions in a resource header; nothing here reads it.
+extern "C" const char lbl_80288FC4[] = "Blocking on an async load for CRC=%x.\n";
+
 // 0x802020CC (380 bytes)
 CDynamicMeshResource::~CDynamicMeshResource() {
     delete[] texturePoints;
@@ -886,7 +905,7 @@ void CDynamicMeshResource::Load(Iff& iff) {
     }
     iff.seekChunk("DATE", 0);
     iff.exitChunk();
-    iff.seekChunk(g_kTargetId, 0);
+    iff.seekChunk("TGET", 0);
     iff.read(&target, 1);
     iff.exitChunk();
     skeleton.Load(iff);
@@ -940,7 +959,7 @@ void CDynamicMeshResource::Load(Iff& iff) {
     readS32(iff, lists, listSize);
     DCFlushRange(lists, listSize);
     iff.exitChunk();
-    iff.seekChunk(g_kChunksId, 0);
+    iff.seekChunk("CNKS", 0);
     readU16(iff, &chunkCount, 1);
     chunks = new MeshChunk[chunkCount];
     readS32(iff, chunks, chunkCount * sizeof(MeshChunk));
@@ -950,7 +969,7 @@ void CDynamicMeshResource::Load(Iff& iff) {
         chunk.list = (int)&lists[chunk.list];
     }
     iff.exitChunk();
-    if (iff.seekForm(g_kMorphId, 0)) {
+    if (iff.seekForm("MORP", 0)) {
         morphTargets = new CMorphTargets;
         morphTargets->Load(iff);
         iff.exitForm();
@@ -1800,6 +1819,20 @@ int fn_8020413C(CDynamicMesh* self, int chunk) {
 
 // ================================================================ CPS2FogManager
 
+// Strings and constants of debug functions that the original linker removed (they print the matrices of the skinned meshes); nothing reads them.
+extern "C" {
+extern const float lbl_8028911C[2] = { 0.0f, 1.0f };
+extern const char lbl_80289124[] = "\n\n\n----------\n";
+extern const char lbl_80289134[] = "mC\n";
+extern const char lbl_80289138[] = "%.3f %.3f %.3f %.3f\n";
+extern const char lbl_80289150[] = "mD\n";
+extern const char lbl_80289154[] = "\n----------\n\n";
+extern const char lbl_80289164[] = "%f\n";
+extern const char lbl_80289168[] = "\n\nA :%f\nB :%f\n";
+extern const float lbl_80289178[15] = { 0.0f, 1.0f, -3.14159265f, 3.14159265f, -100.0f, 100.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f, 7.0f, 8.0f, 9.0f, 10.0f };
+extern const char lbl_802891B4[] = "Blocking on an async load for CRC=%x.\n";
+}
+
 struct packed_color {
     u8 r, g, b, a;
     packed_color(u8 red, u8 green, u8 blue, u8 alpha) {
@@ -2224,6 +2257,11 @@ void MPEG_Init() {
     }
 }
 
+extern "C" {
+extern const char lbl_80289508[] = "GC_MPEG::Remove()...";
+extern const char lbl_80289520[] = "done\n";
+}
+
 // 0x802054EC (460 bytes)
 int MPEG_Load(const char* name) {
     if (lbl_802A7FA0 == 1) {
@@ -2273,6 +2311,8 @@ int MPEG_Load(const char* name) {
     return 0;
 }
 
+extern "C" const char lbl_80289638[] = "GC_MPEG::Unload()...";
+
 // 0x802056B8 (332 bytes)
 int MPEG_Frame() {
     if (lbl_802A7FA0 == 1) {
@@ -2309,9 +2349,9 @@ int MPEG_Frame() {
 void MPEG_Remove() {
     if (lbl_802A7FA0 == 1) {
         MPEG_Unload();
-        x_printf("GC_MPEG::Remove()...");
+        x_printf(&lbl_80289508[0]);
         THPPlayerQuit();
-        x_printf("done\n");
+        x_printf(&lbl_80289520[0]);
         VIDEO_GC_EnableTextureCopyFiltering(1);
         lbl_802A7FA0 = 0;
     }
@@ -2320,13 +2360,13 @@ void MPEG_Remove() {
 // 0x80205870 (144 bytes)
 void MPEG_Unload() {
     if (lbl_802A7FA0 == 1 && lbl_802A7FA4 == 1) {
-        x_printf("GC_MPEG::Unload()...");
+        x_printf(&lbl_80289638[0]);
         THPPlayerStopSound();
         THPPlayerStop();
         THPPlayerClose();
         delete[] lbl_802A7FB4;
         lbl_802A7FB4 = 0;
-        x_printf("done\n");
+        x_printf(&lbl_80289520[0]);
         lbl_802A7FA4 = 0;
     }
 }
@@ -2969,6 +3009,11 @@ int THPPlayerGetFrameCount() {
     return g_Player.header.numFrames;
 }
 
+extern "C" {
+extern const GXColorS10 lbl_802896B8 = { 255, 255, 255, 255 };
+extern const GXColorS10 lbl_802896C0 = { -90, 0, -114, 135 };  // the offsets of the YUV conversion
+}
+
 // 0x80207100 (432 bytes)
 void THPDrawEnd() {
     GXSetZMode(1, 7, 0);
@@ -2986,8 +3031,7 @@ void THPDrawEnd() {
     GXSetTevSwapModeTable(1, 0, 0, 0, 3);
     GXSetTevSwapModeTable(2, 1, 1, 1, 3);
     GXSetTevSwapModeTable(3, 2, 2, 2, 3);
-    static const GXColorS10 white = { 255, 255, 255, 255 };
-    GXSetTevColorS10(1, white);
+    GXSetTevColorS10(1, lbl_802896B8);
     GXSetTevKColor(0, (GXColor){ 255, 255, 255, 255 });
     GXSetTevKColor(1, (GXColor){ 255, 255, 255, 255 });
     GXSetTevKColor(2, (GXColor){ 255, 255, 255, 255 });
@@ -3055,8 +3099,7 @@ void THPDrawBegin(const GXRenderModeObj* mode) {
     GXSetTevAlphaOp(3, 0, 0, 0, 1, 0);
     GXSetTevSwapMode(3, 0, 0);
     GXSetTevKColorSel(3, 14);
-    static const GXColorS10 offset = { -90, 0, -114, 135 };
-    GXSetTevColorS10(1, offset);
+    GXSetTevColorS10(1, lbl_802896C0);
     GXSetTevKColor(0, (GXColor){ 0, 0, 226, 88 });
     GXSetTevKColor(1, (GXColor){ 179, 0, 0, 182 });
     GXSetTevKColor(2, (GXColor){ 255, 0, 255, 128 });

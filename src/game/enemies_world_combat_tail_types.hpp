@@ -958,9 +958,6 @@ void readU16(Iff&, u16*, int) __asm__("fn_800B3FE4");
 int readS32(Iff&, void*, int) __asm__("readS32__3IffFPii");
 extern "C" {
 void ReportSeriousError__5CGameFPCce(void*, const char*, ...);
-extern const char g_kTargetId[];
-extern const char g_kChunksId[];
-extern const char g_kMorphId[];
 }
 struct SkinIndex {                          // vertices that one bone moves
     u16 bone;
@@ -1200,7 +1197,7 @@ void fn_801FF7B8(CPS2MaterialManager*, const Matrix* world, Matrix* result);
 void fn_801FFBF0(CPS2MaterialManager*, int material, int transparent, int pass);
 void fn_801F9B74(const void* mesh);
 void fn_801FB750(const void* mesh);
-extern uint lbl_80288E08;                 // the number of the position matrix
+extern uint lbl_80288E08;                 // the number of the position matrix: the first of kPositionMatrices
 extern uint lbl_802A7F58;                       // the number of the texture matrix of the shadow
 void fn_80204090(CDynamicMesh*, void* to);
 void fn_80201000(CPS2ShadowManager*, const Matrix* world);

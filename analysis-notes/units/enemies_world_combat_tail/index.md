@@ -78,3 +78,22 @@ coordinating session under the delegated authority, for exactly these four funct
 ## Sources
 
 - `src/game/camera_behavior_follow.cpp`, `fn_80216BA4`: sister function of `SetTarget` (`edges[5]`, division by 2.0f).
+
+## Link state and split plan (2026-12-24)
+
+- The 17 extra functions and 10 virtual tables are gone (`#pragma interface` in the types header). The order of the functions equals retail.
+- The constants equal retail except one: in `fn_80200D58` -0.9999995f must come after 0, 4 and 1 (0x80288EB8). It is not fixed here because that body belongs to another task. Tried: the literal
+  in the call in place of `const float depth` puts more instructions wrong (13 to 26).
+- Not split and not linked yet; no image check. The runs of "x_debug.hpp" strings show the original files. Plan (code; own `.rodata`):
+  1. material manager 0x801FEF00-0x80200C80; 0x80288CE0-0x80288E30 (blocked by `fn_801FFBF0`)
+  2. shadow manager 0x80200C80-0x80201EE8; 0x80288EA0-0x80288F54 (that length is not a multiple of 8: check the alignment)
+  3. system start 0x80201EE8-0x802020CC; 0x80288FC4-0x80288FEC
+  4. dynamic mesh 0x802020CC-0x80204170; 0x80289060-0x802891DC
+  5. fog 0x80204170-0x802046AC; 0x80289228-0x80289250
+  6. morph targets 0x802046AC-0x8020492C; 0x80289298-0x80289300
+  7. sorted triangles 0x8020492C-0x80204DF8; 0x80289370-0x80289378
+  8. streaming video and GC_MPEG 0x80204DF8-0x802059C8; 0x802893C0-0x80289694 (blocked by `fn_802054EC`; may be two files, cut at 0x8020542C / 0x80289508)
+  9. THP player 0x802059C8-0x80207100; 0x80289698-0x802896B8
+  10. THP drawing 0x80207100-0x80207978; 0x802896B8-0x802896E0
+  Parts 2, 7 and 10 have functions that differ only in the address of `GXWGFifo`; the link should resolve it.
+  The exact cuts of the code between 2/3 and 3/4 are INFERRED: no constant proves them.
