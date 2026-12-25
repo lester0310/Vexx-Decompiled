@@ -2496,3 +2496,6 @@ No form matches yet; these are the rules that a form must meet (SN `flow.c`, `me
 - The same store at the end of both arms of an `if` is joined by cross-jumping (jump2) and is kept, at the start of the join block.
 - No jump pass runs between cse2 and flow. A label that loses its last use in `thread_jumps` is still a block boundary for flow and is removed by jump2, before sched2.
 - Use `-da` and count the insn in each dump to find the pass that deletes it (order: jump, cse, addressof, gcse, loop, cse2, flow, combine, regmove, sched, lreg, greg, flow2, jump2, sched2).
+
+Note (2026-12-24): two sections above disagree on whether cross-jumping (jump2) runs before or after the second scheduling pass. Neither was confirmed from a `-dJ`/`-dR` pair. What is measured: in `fn_800C812C` the
+tail written twice gives retail's order before the call, and one shared tail does not. Check the pass order in a dump before building on either statement.
