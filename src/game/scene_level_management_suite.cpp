@@ -2428,7 +2428,7 @@ void fn_8004F6CC(Level* level, float fraction) {
     int target = (int)exact;
     float rest = exact - target;
     if (target != now) {
-        int seconds = now - target;
+        int seconds = target - now;
         int backwards = seconds < 0;
         seconds = abs(seconds);
         if (seconds > half) {
@@ -2444,7 +2444,7 @@ void fn_8004F6CC(Level* level, float fraction) {
         }
         if (seconds > 0) {
             float step = seconds;
-            ClockTime before = clock->Time();
+            ClockTime before = ClockReader(clock).Time();
             if (backwards)
                 step = -step;
             if (fn_800B2C2C(clock, step) > 1)

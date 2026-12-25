@@ -505,8 +505,17 @@ struct GeneralClock {
     int word12;
     ClockTime time;                 // 16
     int SecondsPerDay() const { return secondsPerMinute * minutesPerHour * hoursPerDay; }
-    int Now() const { return (int)time.seconds + secondsPerMinute * (time.minutes + minutesPerHour * time.hours); }
+    int Now() const {
+        const ClockTime& now = time;
+        return (int)now.seconds + secondsPerMinute * (now.minutes + minutesPerHour * now.hours);
+    }
     const ClockTime& Time() const { return time; }
+};
+// Retail computes the address of the time again, so one read went through an object like this. (INFERRED)
+struct ClockReader {
+    const GeneralClock* clock;
+    ClockReader(const GeneralClock* source) : clock(source) {}
+    const ClockTime& Time() const { return clock->time; }
 };
 struct SimpleTaskBase { char pad0[12]; int done; };
 struct SimpleTask : SimpleTaskBase {
