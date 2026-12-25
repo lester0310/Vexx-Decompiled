@@ -2483,3 +2483,16 @@ Evidence: [font](../units/font/index.md), `fn_800B1CA0`, 62 differences to 0.
   that is the store that came LAST in the source. So retail `stw r9,40; ...; stw r9,36` means the member at 36 was assigned before the member at 40. The same holds for one `lfs` and two `stfs`.
 - Registers that are used twice in one block (`li r9,3` ... `lis r9,vtable`) show the order of the first pass: the first value was dead before the second was loaded. The second pass cannot change that order.
 - Dump both passes with `-dS -dR -fsched-verbose-6` (a hyphen; `=N` is refused).
+
+## A dead store that retail keeps (`stw rA,N(r1)` directly before `stw rB,N(r1)`; `CLevel::Render`, 2026-12-24)
+
+No form matches yet; these are the rules that a form must meet (SN `flow.c`, `mem_set_list`, and `toplev.c`; measured on `scene_level_management_suite`).
+
+- flow deletes the first store when a later store of the same basic block has an `rtx_equal_p` address. Between the two, only these keep it: a call, a label, a store that may alias, or a read that may alias.
+  A read through an argument (`level->x`, a reference to a member) never aliases a stack slot. A read through a pointer that was loaded from memory (`cameras[0]`, a member of `*it`, a variable that is set twice) does.
+- Unreachable code does not make the label: gcse deletes unreachable blocks, the jump pass before cse2 deletes the unused label, and cse2 ignores loop notes. Only its stack slots are left.
+  Two objects in one dead block each get a slot; two dead blocks share one. The place of the dead block in the function does not change the offsets.
+- A reference to the object made before a label gives `(mem (reg))` after cse1 only; cse2 makes the direct address again when the label is gone. If the label stays, the address gets its own register (`addi r27,r1,N`).
+- The same store at the end of both arms of an `if` is joined by cross-jumping (jump2) and is kept, at the start of the join block.
+- No jump pass runs between cse2 and flow. A label that loses its last use in `thread_jumps` is still a block boundary for flow and is removed by jump2, before sched2.
+- Use `-da` and count the insn in each dump to find the pass that deletes it (order: jump, cse, addressof, gcse, loop, cse2, flow, combine, regmove, sched, lreg, greg, flow2, jump2, sched2).
