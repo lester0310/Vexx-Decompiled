@@ -2,7 +2,7 @@
 unit: game/wall_climber_move
 symbol: fn_801E8C94
 status: near-match
-score: 1/3
+score: 2/3
 updated: 2026-12-24
 levers: []
 ---
@@ -24,6 +24,8 @@ Moves of an enemy that climbs walls. Earlier attempts are in [enemies_wallclimbe
   form in which only the second arm writes `result` directly.
 - 2026-12-24: `fn_801E8C94` still 11 of 393, about 60 more forms. Exact cause: address of `hit` (pseudo 286) 6 uses / 131 instructions, address of `normal` in the last part (507) 3 uses / 33. Retail needs 507 first: one
   instruction less between `fn_801E87E0(self, probe.collision, &normal, &step)` and the last `fn_801E894C`, or two more in the life of `hit` (from the constructor of `probe` on).
+- 2026-12-24: `fn_801E8C94` still 11 of 393 (`fn_801E87E0` is exact since a3516c37). 42 more forms of the last part (inline functions for the place and the test, `hit` before `place`, place in two steps, three forms of the fraction test): 11 to 63.
+  Next: the middle part between `fn_801E87E0(self, probe.collision, ...)` and the last `fn_801E894C`, one instruction less.
 
 ## Blockers
 

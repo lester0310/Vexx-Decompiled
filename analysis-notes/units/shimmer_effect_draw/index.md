@@ -16,6 +16,7 @@ Drawing of the shimmer effect, two almost equal functions. Earlier attempts are 
 ## Attempts
 
 - 2026-12-24: 17 more forms of the scale and of the first `SetWarp` (inline functions, plain division, scale used at once): 88 (`fn_801F3A50`) and 106 (`fn_801F3208`) stay the best.
+- 2026-12-24 (match/sounds2): not worked on in this pass; 106 (`fn_801F3208`) and 88 (`fn_801F3A50`) remain. Call targets checked: 0 wrong.
 
 ## Blockers
 

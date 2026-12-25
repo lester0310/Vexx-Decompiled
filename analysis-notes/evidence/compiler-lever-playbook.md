@@ -2354,3 +2354,19 @@ Lever: the constructor call stands in an inline function whose result sets the f
 | A flag is compared twice with `cmpwi r8,0`; ours keeps the comparison in cr7 | The flag comes from an inline function that returns `bool` | `fn_80253ECC` 143/143 |
 | `beq; cmpwi rA,0; b L; cmpwi rB,0; L: beq` for a test with two sources; ours has one more branch | `if (a && b) X; else if (!a && c) X; else Y;` with X written twice, not `a ? b : c` | `fn_80253ECC` 143/143 |
 | Two boolean results have each other's register in a function with several ranges | Leave out a test that the earlier branches have already decided (`else if (!everyHour)`), and try the order of the flags | `fn_8005B898` 31 to 5 |
+
+## 2026-12-24: sounds suite, containers, Yabu
+
+| Symptom in the diff | Source lever | Evidence |
+|---|---|---|
+| A constant is loaded too early, before stores that stand above it in the source | Put the code in an inline function: constants of an inlined body lose their "unchanging" flag and stay after earlier stores. The whole body of the function can be the inline one | `fn_801BEA80` 15 to 0 |
+| A byte store of 0 stands after a word store of 0 in ours, before or after it in retail | Set the byte through an inline function with an `int` parameter | `fn_801BE168` 2 to 0 |
+| `first` and `count` registers swapped in an inlined `erase` | No variable for a repeated difference: write `length - index` twice, cse merges it | `fn_8024CB50`, `fn_8024E92C` 11 to 0 |
+| A field update stands one place too early near the return | Compute the full result in one expression before the updates; then test all orders of the updates | `fn_80245BF4` 4 to 0 |
+| Two branches end with the same call; retail shares `extsb; bl`, ours repeats it | Put the statement after the call in both branches, not after the `if` | `fn_8007F598` 5 to 0 |
+| Loop constants in another load or pool order | Write the whole expression with literals inside the inner loop; loop.c hoists it | `fn_8007CC5C` 2 to 0 |
+| Update of a loop variable one instruction too early | Put the updates in the `for` header after the counter | `fn_8007D2EC` |
+| A temporary returned by an inline function has a too early stack slot | Declare the function as an external member that returns the class | `CSoundInfo::Parse` |
+| Address of a local object kept in a saved register up to its destructor | `do { ... } while (at != -1)` instead of `for (;;)` with `break` | `CSoundInfo::Parse` |
+| Order of member stores in a constructor | Search all orders (up to 5 stores) or climb by swaps (9 stores); set vector members one by one | `fn_8007D648`, `fn_8007F0F4` |
+| Order of the first stores of a message object | Pass the slot to the constructor: `SoundMessage(int slot, int kind)` | `Update(CMicrophone, CActor)` 29 to 9 |

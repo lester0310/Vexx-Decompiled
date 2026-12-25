@@ -1,8 +1,8 @@
 ---
 unit: game/engine_camera_mesh_transform_suite
 symbol: engine_camera_mesh_transform_suite
-status: in-progress
-score: 4 exact of 198 retail symbols (session batch; unit not promoted)
+status: matched instructions; not linked by this pass
+score: 198/198
 updated: 2026-12-23
 levers: []
 ---
@@ -35,6 +35,7 @@ stubs first; 4 functions verified exact, the rest near-matches pending.
   different saved registers), `fn_8024335C` (removal of a value from a list; the comparison of iterators in retail goes through a 0/1 value in `cr7`), and
   `Reduce`, which has the same comparison. Not written: resizing with an element that holds strings (`fn_8023F1C8`, `fn_80241CFC`), `fn_80243278`,
   `fn_8024342C`, `fn_802438DC`, `fn_802458C8`, `fn_80245BF4` (bit reader) and the longer ones.
+- 2026-12-24 (match/sounds2): **198 of 198**, 0 of 12 constants differ, 0 wrong calls. `fn_80245BF4`: the masked result is one `int` expression before the updates, and the updates are in the order data, left, bit.
 
 ## Blockers
 
