@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - CHistoryItem, CHistory and CHistories: the numbered values that the game remembers
-// Range: 0x80045EFC - 0x80046F80
+// Range: 0x80045EFC - 0x80046F80. Owns .rodata 0x80259CF0-0x80259DFC and .data 0x802A4A50-0x802A4A60.
 #pragma interface
 #include "game/history_types.hpp"
 
@@ -7,10 +7,16 @@ extern "C" {
 int x_atoi__FPCc(const char*);
 int ParseKeyValuePairs(const char* text, int* count, x_std::strings* pairs) __asm__("fn_80083414");
 CHistory* fn_80046D78(const CHistories* self, const char* name);
-extern const char* lbl_802A4A50;    // "(save"
-extern const char* lbl_802A4A54;    // "(persistent)"
-extern const char* lbl_802A4A58;    // "<"
-extern const char* lbl_802A4A5C;    // ">"
+extern const char lbl_80259CF0[] = "";  // the name of an item that has none; the first string of the file in retail
+// Marks in the item names
+extern const char* lbl_802A4A50;
+extern const char* lbl_802A4A54;
+extern const char* lbl_802A4A58;
+extern const char* lbl_802A4A5C;
+const char* lbl_802A4A50 = "(save";
+const char* lbl_802A4A54 = "(persistent)";
+const char* lbl_802A4A58 = "<";
+const char* lbl_802A4A5C = ">";
 
 // CHistoryItem::ParseProperty
 int fn_80045EFC(CHistoryItem* self, CTextFileParser* parser, const char* historyKey, const char* itemKey) {
@@ -202,7 +208,7 @@ void CHistory::ClearHistory() { Clear(1, NumberOfItems()); }
 const char* CHistory::ItemName(int item) const {
     if (item < names.size())
         return names[item]->data;
-    return "";
+    return lbl_80259CF0;
 }
 
 void CHistory::SetItemSaveFlag(int item) {
@@ -263,7 +269,7 @@ const char* fn_80046EC0(const CHistories* self, unsigned int id) {
     CHistory* history = self->History(id);
     if (history && item)
         return history->ItemName(item);
-    return "";
+    return lbl_80259CF0;
 }
 }
 
@@ -277,4 +283,9 @@ int fn_80046F40(const CHistories* self) {
         total += self->histories[i]->savedItems;
     return total;
 }
+}
+
+extern "C" {
+// INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
+extern const char lbl_80259DD4[] = "Blocking on an async load for CRC=%x.\n";
 }

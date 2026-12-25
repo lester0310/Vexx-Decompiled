@@ -1,9 +1,10 @@
 // Vexx (GJXP51) - textures, render stages, materials and their manager
 // Range: 0x800711DC - 0x800756FC
-// Not written yet: 0x80072B88, 0x80072F58, 0x800736D4, 0x80073B48, 0x80073C78, 0x80073E90 and 0x80073FB4.
 #include "game/materials_textures_types.hpp"
 
-inline float Wrap(float time, float period) {
+inline int FileExists(const char* path) { return _STDIO_FileExists(path); }
+
+inline float Wrap(float time, const float& period) {
     if (period > 0.0f)
         return x_fmod(time, period) / period;
     return x_fmod(time, -period) / period + 1.0f;
@@ -31,13 +32,73 @@ public:
     void LoadedATexture() __asm__("fn_800FBCA4");
 };
 
-// 0x800711DC (648 bytes): CUVModifier::Update. Incomplete: only the first tests are written.
+// The inline functions after this point belong to this file: normal functions in the order of their definitions.
+#pragma implementation
+#pragma interface
+
+// 0x80074588 (108 bytes)
+inline CBaseTexture::CBaseTexture(CMeshResource* resource)
+    : timer(0), bitmapCount(0), format(0), unowned(0), references(0), bitmaps(0), meshResource(resource) {}
+
+// 0x800745F4 (132 bytes)
+inline CBaseTexture::CBaseTexture(x_bitmap* bitmap)
+    : name("<unowned>"), timer(0), bitmapCount(1), format(0), unowned(1), references(0), bitmaps(bitmap), meshResource(0) {}
+
+// The original has no separate copy of this constructor.
+#pragma interface "render_target_texture"
+inline CRenderTargetTexture::CRenderTargetTexture() {
+    bitmapCount = 1;
+    references = 1;
+    handles.reserve(0);
+    bitmaps->SetupRenderTargetBitmap(VRAM_GetRenderTargetBitmapFormat(), 512, 256);
+    VRAM_RegisterRenderTarget(*bitmaps, 0);
+}
+#pragma interface
+
+// The functions of the source file.
+
+// 0x800711DC (648 bytes)
 void CUVModifier::Update() {
     switch (type) {
+    case 0:
+        break;
     case 1:
         if (function && _g_Game->level) {
             float time = _g_Game->level->time;
+            if (frequency.x != 0.0f)
+                value.x = Wrap(time, frequency.x);
+            if (frequency.y != 0.0f)
+                value.y = Wrap(time, frequency.y);
+            switch (function) {
+            case 1:
+                value.x = value.x * amplitude - offset;
+                value.y = value.y * amplitude - offset;
+                break;
+            case 2:
+                value.x = (1.0f - value.x) * amplitude - offset;
+                value.y = (1.0f - value.y) * amplitude - offset;
+                break;
+            case 3:
+                if (value.x > 0.5f)
+                    value.x = 1.0f - value.x;
+                value.x = (value.x + value.x) * amplitude - offset;
+                if (value.y > 0.5f)
+                    value.y = 1.0f - value.y;
+                value.y = (value.y + value.y) * amplitude - offset;
+                break;
+            case 4:
+                value.x = (x_sin(value.x * 6.283185f) + 1.0f) * 0.5f * amplitude - offset;
+                value.y = (x_sin(value.y * 6.283185f) + 1.0f) * 0.5f * amplitude - offset;
+                break;
+            default:
+                value.Set(0.0f, 0.0f);
+                break;
+            }
+            break;
         }
+    case 2:
+        value.Set(0.0f, 0.0f);
+        break;
     }
 }
 
@@ -77,8 +138,8 @@ int CBaseTexture::GetFrameInfo(float time, const CAnimTimer* animation, int& ble
                 fraction -= x_ceil(fraction);
             }
             int last = bitmapCount - 1;
-            frame = (int)(last * position);
-            nextFrame = (int)(last * nextPosition);
+            frame = (int)(bitmapCount * position);
+            nextFrame = (int)(bitmapCount * nextPosition);
             if (frame > last)
                 frame = last;
             if (nextFrame > last)
@@ -108,7 +169,7 @@ int CBaseTexture::Load(const char** paths, int count) {
         char file[264];
         x_strcpy(file, paths[i]);
         x_strcat(file, "x");
-        if (_STDIO_FileExists(file)) {
+        if (FileExists(file)) {
             handles.push_back(_gTextureResourceManager->LoadResource(file));
             BitmapRequest* request = new BitmapRequest(this, handles.size() - 1);
             _gTextureResourceManager->SetResourceCallback(handles.back(), LoadedCallback, request);
@@ -128,7 +189,7 @@ int CBaseTexture::Load(const char* path, int mode) {
     float rate = 30.0f;
     int timerFlags = 2;
     if (mode == 1) {
-        if (_gTextureResourceManager->FindResource(file) || _STDIO_FileExists(file)) {
+        if (_gTextureResourceManager->FindResource(file) || FileExists(file)) {
             bitmapCount = 1;
             references = 0;
             name = path;
@@ -202,9 +263,12 @@ void CBaseTexture::Activate(int stage, float time, const CAnimTimer* animation, 
         if (frame >= 0) {
             fn_8000D1FC(ReadyBitmap(frame), stage);
             if (blend) {
-                if (next < 0 || next >= bitmapCount)
-                    next = 0;
-                fn_8000D1FC(ReadyBitmap(next), stage + 1);
+                x_bitmap* bitmap;
+                if (next >= 0 && next < bitmapCount)
+                    bitmap = BitmapPointer(next);
+                else
+                    bitmap = BitmapPointer(0);
+                fn_8000D1FC(Ready(bitmap), stage + 1);
             }
         }
     } else if (bitmapCount == 1) {
@@ -213,10 +277,7 @@ void CBaseTexture::Activate(int stage, float time, const CAnimTimer* animation, 
 }
 
 // 0x80071FCC (116 bytes)
-CBaseTextureStage::CBaseTextureStage() {
-    texture = -1;
-    bias = 1.0f;
-    scale.Set(1.0f, 1.0f);
+CBaseTextureStage::CBaseTextureStage() : texture(-1), bias(1.0f), scale(1.0f, 1.0f) {
     InitializeFlags();
 }
 
@@ -225,27 +286,17 @@ bool CBaseTextureStage::operator==(const CBaseTextureStage& other) const {
     return texture == other.texture && bias == other.bias && scale == other.scale && uv == other.uv && flags == other.flags;
 }
 
-inline void CUVModifier::Load(Iff& iff) {
-    int number;
-    float unused;
-    iff.read(&number, 1);
-    type = number;
-    iff.read(&number, 1);
-    function = number;
-    iff.read(&speed.x, 2);
-    iff.read(&frequency.x, 2);
-    iff.read(&unused, 1);
-    iff.read(&amplitude, 1);
-    iff.read(&offset, 1);
-    value.Set(0.0f, 0.0f);
-}
-
 // 0x80072190 (700 bytes)
 void CBaseTextureStage::Load(Iff& iff, int index_, int textureCount, const int* textures) {
     if (index_ == -1)
         return;
     index = (signed char)index_;
-    if (iff.seekChunkIndex("TXST", index_) && iff.seekNextChunk("TXST", 0)) {
+    int found = iff.seekFirstChunk("TXST", 0);
+    for (int n = 0; n < index_ && found; ++n) {
+        iff.exitChunk();
+        found = iff.seekNextChunk("TXST", 0);
+    }
+    if (found && iff.seekNextChunk("TXST", 0)) {
         int number;
         uint unused;
         iff.read(&number, 1);
@@ -256,13 +307,13 @@ void CBaseTextureStage::Load(Iff& iff, int index_, int textureCount, const int* 
         iff.read(&unused, 1);
         iff.read(&bias, 1);
         iff.read(&number, 1);
-        unknownA = number;
+        unknownA = (unsigned char)number;
         iff.read(&number, 1);
-        unknownB = number;
+        unknownB = (unsigned char)number;
         iff.read(&number, 1);
-        unknownC = number;
+        unknownC = (unsigned char)number;
         iff.read(&number, 1);
-        unknownD = number;
+        unknownD = (unsigned char)number;
         iff.read(&scale.x, 2);
         uv.Load(iff);
         if (textures && texture != -1 && texture < textureCount) {
@@ -278,7 +329,13 @@ void CBaseTextureStage::Load(Iff& iff, int index_, int textureCount, const int* 
 // 0x8007244C (556 bytes)
 void CBaseRenderStage::Load(Iff& iff, int index, int textureCount, const int* textures, mesh_type type) {
     int indices[4];
-    if (iff.seekChunkIndex("RNST", index) && iff.seekNextChunk("RNST", 0)) {
+    int i;
+    int found = iff.seekFirstChunk("RNST", 0);
+    for (i = 0; i < index && found; ++i) {
+        iff.exitChunk();
+        found = iff.seekNextChunk("RNST", 0);
+    }
+    if (found && iff.seekNextChunk("RNST", 0)) {
         int number;
         float unused;
         uint64 id;
@@ -294,14 +351,20 @@ void CBaseRenderStage::Load(Iff& iff, int index, int textureCount, const int* te
         iff.exitChunk();
     }
     stages = new CBaseTextureStage[stageCount];
-    for (int i = 0; i < stageCount; ++i)
+    for (i = 0; i < stageCount; ++i)
         stages[i].Load(iff, indices[i], textureCount, textures);
 }
 
 // 0x80072678 (452 bytes)
 void CBaseMaterial::Load(Iff& iff, int index, int textureCount, const int* textures, mesh_type type_) {
     int indices[4];
-    if (iff.seekChunkIndex("MTRL", index) && iff.seekNextChunk("MTRL", 0)) {
+    int i;
+    int found = iff.seekFirstChunk("MTRL", 0);
+    for (i = 0; i < index && found; ++i) {
+        iff.exitChunk();
+        found = iff.seekNextChunk("MTRL", 0);
+    }
+    if (found && iff.seekNextChunk("MTRL", 0)) {
         int number;
         iff.read(&flags, 1);
         iff.read(&alpha, 1);
@@ -314,7 +377,7 @@ void CBaseMaterial::Load(Iff& iff, int index, int textureCount, const int* textu
     }
     flags |= 2048;
     type = type_;
-    for (int i = 0; i < stageCount; ++i) {
+    for (i = 0; i < stageCount; ++i) {
         stages[i] = CreateRenderStage();
         stages[i]->Load(iff, indices[i], textureCount, textures, type_);
     }
@@ -334,15 +397,18 @@ void CBaseMaterial::SetDefault() {
         stage->stages[0].Initialize();
 }
 
-// 0x80072914 (348 bytes). Incomplete: the lists, tables and later fields are not initialized yet.
-CMaterialManager::CMaterialManager() {
-    textureCount = 0;
-    materialCount = 0;
-    firstKilled = -1;
-    activeStageCount = -1;
-    defaultMaterial = -1;
-    defaultTexture = -1;
-    unknown12504 = 45.0f;
+// 0x80072914 (348 bytes)
+CMaterialManager::CMaterialManager()
+    : textureCount(0), materialCount(0), firstKilled(-1), activeStageCount(-1), defaultMaterial(-1), defaultTexture(-1),
+      unknown12504(45.0f), opaqueMaterials(0), transparentMaterials(0), minimumOrder(0x7FFFFFFF), matrixCount(0), clientCount(0),
+      client(0), clientMaterial(0), staticDistortion(0), unknown12600(-1), unknown12604(-1) {
+    x_memset(textures, 0, sizeof(textures));
+    x_memset(materials, 0, sizeof(materials));
+    clients.resize(2048, CDeferredClient());
+    unknown12584 = -1;
+    unknown12588 = -1;
+    unknown12592 = -1;
+    unknown12596 = -1;
 }
 
 // 0x80072A70 (280 bytes)
@@ -362,27 +428,351 @@ void CMaterialManager::FlushMaterialsMarkedAsKilled(int age) {
     }
 }
 
+// 0x80072B88 (976 bytes)
+void CMaterialManager::Load(Iff& iff, int** list, int* count, const x_std::strings* names, CMeshResource* resource, mesh_type type) {
+    int textures[1280];
+    int materialCount = 0;
+    int found = iff.seekFirstChunk("MTRL", 0);
+    int textureCount = 0;
+    while (found) {
+        ++materialCount;
+        iff.exitChunk();
+        found = iff.seekNextChunk("MTRL", 0);
+    }
+    int i;
+    if (materialCount) {
+        *list = new int[materialCount];
+        *count = materialCount;
+        for (i = 0; i < materialCount; ++i) {
+            int material = CreateNewMaterial();
+            if (material == -1)
+                material = defaultMaterial;
+            (*list)[i] = material;
+        }
+        if (!names || names->empty()) {
+            found = iff.seekFirstChunk("TXTR", 0);
+            while (found) {
+                ++textureCount;
+                iff.exitChunk();
+                found = iff.seekNextChunk("TXTR", 0);
+            }
+            found = iff.seekFirstChunk("TXTR", 0);
+            int n = 0;
+            while (found) {
+                char file[264];
+                char path[264];
+                int length = iff.chunkLength();
+                iff.read(file, length);
+                file[length] = 0;
+                _g_Game->GetDataFileName(file, path);
+                textures[n++] = LoadTexture(path, resource, 1);
+                iff.exitChunk();
+                found = iff.seekNextChunk("TXTR", 0);
+            }
+        } else {
+            textureCount = names->size();
+            for (i = 0; i < textureCount; ++i)
+                textures[i] = LoadTexture((*names)[i]->c_str(), resource, 1);
+        }
+        if (iff.seekFirstChunk("LIVO", 0)) {
+            char text[264];
+            uint length;
+            iff.read(&length, 1);
+            iff.read(text, length);
+            text[length] = 0;
+            iff.exitChunk();
+        }
+        for (i = 0; i < materialCount; ++i) {
+            int index = (*list)[i];
+            if (index != defaultMaterial) {
+                CBaseMaterial* material = materials[index];
+                material->Load(iff, i, textureCount, textures, type);
+                if (material->HasFlag(32)) {
+                    int target = AllocRenderTargetTexture();
+                    material->stages[0]->SetTextureIndex(0, target);
+                }
+            }
+        }
+    } else {
+        *list = 0;
+        *count = 0;
+    }
+}
+
+// 0x80072F58 (1916 bytes)
+void CMaterialManager::Load(Iff& iff, CMaterialList* list, const x_std::strings* names, CMeshResource* resource, mesh_type type,
+                            CAnimTimers* timers) {
+    char file[264];
+    char path[264];
+    int textureNumbers[1280];
+    int count = 0;
+    int textureTotal = 0;
+    char** materialNames;
+    SMEM_StackPushMarker();
+    if (iff.seekFirstChunk("MNMS", 0)) {
+        iff.read(&count, 1);
+        materialNames = (char**)SMEM_StackAlloc(count * 4);
+        for (int i = 0; i < count; ++i) {
+            int length;
+            iff.read(&length, 1);
+            char* name = (char*)SMEM_StackAlloc(length + 1);
+            iff.read(name, length);
+            name[length] = 0;
+            materialNames[i] = name;
+        }
+    } else {
+        int found = iff.seekFirstChunk("MTRL", 0);
+        while (found) {
+            iff.exitChunk();
+            ++count;
+            found = iff.seekNextChunk("MTRL", 0);
+        }
+        materialNames = (char**)SMEM_StackAlloc(count * 4);
+        x_memset(materialNames, 0, count * 4);
+    }
+    int i;
+    if (count) {
+        list->Reserve(count + list->entries.size());
+        for (i = 0; i < count; ++i) {
+            int material = CreateNewMaterial();
+            if (material == -1)
+                material = defaultMaterial;
+            list->AddMaterial(materialNames[i], material);
+        }
+        if (!names || names->empty()) {
+            int found = iff.seekFirstChunk("TXTR", 0);
+            while (found) {
+                ++textureTotal;
+                iff.exitChunk();
+                found = iff.seekNextChunk("TXTR", 0);
+            }
+            found = iff.seekFirstChunk("TXTR", 0);
+            int n = 0;
+            while (found) {
+                int length = iff.chunkLength();
+                iff.read(file, length);
+                file[length] = 0;
+                _g_Game->GetDataFileName(file, path);
+                textureNumbers[n++] = LoadTexture(path, resource, 1);
+                iff.exitChunk();
+                found = iff.seekNextChunk("TXTR", 0);
+            }
+        } else {
+            textureTotal = names->size();
+            for (i = 0; i < textureTotal; ++i)
+                textureNumbers[i] = LoadTexture((*names)[i]->c_str(), resource, 1);
+        }
+        if (iff.seekFirstChunk("LIVO", 0)) {
+            uint length;
+            iff.read(&length, 1);
+            iff.read(file, length);
+            file[length] = 0;
+            iff.exitChunk();
+        }
+        for (i = 0; i < count; ++i) {
+            int index = list->GetMaterial(i);
+            if (index != defaultMaterial) {
+                CBaseMaterial* material = materials[index];
+                if (x_strstr(materialNames[i], "_diswater"))
+                    staticDistortion = GetStaticDistortionWaterSUID();
+                material->Load(iff, i, textureTotal, textureNumbers, type);
+                if (x_strstr(materialNames[i], "_diswater")) {
+                    material->stages[0]->stages[1].wrapU = 1;
+                    material->stages[0]->stages[1].wrapV = 1;
+                }
+                staticDistortion = 0;
+                // Use an equal material that is already loaded.
+                int same;
+                for (same = 0; same < materialCount; ++same) {
+                    if (same != index && materials[same] && *materials[same] == *material)
+                        break;
+                }
+                if (same != materialCount) {
+                    list->SetMaterial(i, same);
+                    materials[same]->AddReference();
+                    KillMaterial(index);
+                }
+            }
+        }
+        if (list && timers) {
+            int total = list->entries.size();
+            timers->reserve(total + timers->size());
+            for (i = 0; i < total; ++i) {
+                CAnimTimer* timer = 0;
+                CBaseMaterial* material = materials[list->GetMaterial(i)];
+                if (material && (material->flags & 256)) {
+                    list->SetFlag(i, 1);
+                    for (int j = 0; !timer && j < material->stageCount; ++j) {
+                        CBaseRenderStage* stage = material->stages[j];
+                        for (int k = 0; !timer && k < stage->stageCount; ++k) {
+                            CBaseTexture* texture = textures[stage->stages[k].texture];
+                            if (texture && texture->bitmapCount > 1)
+                                timer = new CAnimTimer(*texture->timer);
+                        }
+                    }
+                }
+                timers->push_back(timer);
+            }
+        }
+    }
+    SMEM_StackPopToMarker();
+}
+
+// 0x800736D4 (1140 bytes)
+int CMaterialManager::LoadImageFile(const char* path, int blendMode, int* width, int* height) {
+    int texture = LoadTexture(path, 0, 1);
+    if (texture == -1)
+        return defaultMaterial;
+    ReferenceTexture(texture);
+    int material = CreateNewMaterial();
+    if (material == -1) {
+        DeleteTexture(texture);
+        return defaultMaterial;
+    }
+    materials[material]->SetDefault();
+    materials[material]->stages[0]->SetTextureIndex(0, texture);
+    materials[material]->stages[0]->shader = blendMode;
+    if (x_strstr(path, "_uv_") && x_strlen(path) <= 250) {
+        char file[256];
+        char rest[256];
+        x_strcpy(file, path);
+        char* last = file;
+        char* next = file;
+        do {
+            last = next;
+            next = x_strstr(last + 1, "_uv_");
+        } while (next);
+        x_strcpy(rest, last + 4);
+        x_strcpy(last, "_uva_");
+        x_strcat(last, rest);
+        x_strcpy(rest, file);
+        x_strcat(rest, "x");
+        if (FileExists(rest)) {
+            materials[material]->stages[0]->SetStageCount(2);
+            int second = LoadTexture(file, 0, 1);
+            ReferenceTexture(second);
+            materials[material]->stages[0]->SetTextureIndex(1, second);
+        }
+    }
+    if (width || height) {
+        x_bitmap* bitmap = textures[materials[material]->stages[0]->stages[0].texture]->ReadyBitmap(0);
+        if (width)
+            *width = bitmap ? bitmap->Width() : 0;
+        if (height)
+            *height = bitmap ? bitmap->Height() : 0;
+    }
+    return material;
+}
+
+// 0x80073B48 (304 bytes)
+void CMaterialManager::DeferredBegin(const CDeferredRenderBase* renderer, int material) {
+    if (material < 0)
+        material = defaultMaterial;
+    if (clientCount >= clients.size()) {
+        CDeferredClient empty;
+        clients.resize(clients.size() * 2, empty);
+    }
+    client = &clients[clientCount++];
+    client->Begin(renderer);
+    clientMaterial = material;
+}
+
+// 0x80073C78 (536 bytes)
+void CMaterialManager::DeferredEnd() {
+    CBaseMaterial* material = materials[clientMaterial];
+    if (client->alpha >= 0.003921569f && material->HasFlag(2048)) {
+        CDeferredClient** list;
+        if (!material->HasBlendMode(2) && !material->HasBlendMode(1) && client->alpha >= 1.0f && !(client->flags & 2)) {
+            CDeferredClient** first = &material->opaqueClients;
+            if (!*first) {
+                CBaseMaterial** place = &opaqueMaterials;
+                int key = material->sortKey;
+                while (*place && (*place)->sortKey < key)
+                    place = &(*place)->nextOpaque;
+                material->nextOpaque = *place;
+                *place = material;
+            }
+            list = first;
+        } else {
+            CDeferredClient** first = &material->transparentClients;
+            if (!*first) {
+                CBaseMaterial** place = &transparentMaterials;
+                int key = material->sortKey;
+                while (*place && (*place)->sortKey < key)
+                    place = &(*place)->nextTransparent;
+                material->nextTransparent = *place;
+                *place = material;
+            }
+            if (material->blendMode == 1 && client->alpha >= 1.0f)
+                client->unknown16 = 1;
+            list = first;
+            minimumOrder = x_min(minimumOrder, client->order);
+        }
+        CDeferredClient* next = *list;
+        while (next && next->order < client->order) {
+            list = &next->next;
+            next = *list;
+        }
+        client->next = *list;
+        *list = client;
+    } else
+        clientCount = x_max(0, clientCount - 1);
+    client = 0;
+    clientMaterial = -1;
+}
+
+// 0x80073E90 (292 bytes)
+x_bitmap* CMaterialManager::GetTextureFromMaterial(int material, int stage, int i) const {
+    x_bitmap* bitmap = 0;
+    if (material >= 0) {
+        int texture = materials[material]->stages[stage]->GetTextureIndex(i);
+        if (texture >= 0 && texture < textureCount && textures[texture])
+            bitmap = textures[texture]->ReadyBitmap(0);
+    }
+    return bitmap;
+}
+
+// 0x80073FB4 (304 bytes)
+int CMaterialManager::LoadTexture(const char* path, CMeshResource* resource, int mode) {
+    int slot = FindTextureSlot(path);
+    if (slot >= 0) {
+        if (!textures[slot]) {
+            int kind = mode;
+            textures[slot] = CreateNewTexture(resource);
+            int length = x_strlen(path);
+            if (length > 4) {
+                const char* extension = &path[length - 3];
+                if (x_strcmp(extension, "atl") == 0)
+                    kind = 2;
+                if (x_strcmp(extension, "ttf") == 0)
+                    kind = 2;
+            }
+            if (!textures[slot]->Load(path, kind)) {
+                delete textures[slot];
+                textures[slot] = 0;
+                slot = -1;
+            }
+        }
+    } else
+        slot = -1;
+    return slot;
+}
+
 // 0x800740E4 (224 bytes)
 int CMaterialManager::AllocRenderTargetTexture() {
     int slot = FindTextureSlot();
-    CRenderTargetTexture* texture = new CRenderTargetTexture;
-    texture->bitmapCount = 1;
-    texture->references = 1;
-    texture->handles.reserve(0);
-    texture->bitmaps->SetupRenderTargetBitmap(VRAM_GetRenderTargetBitmapFormat(), 512, 256);
-    VRAM_RegisterRenderTarget(*texture->bitmaps, 0);
-    textures[slot] = texture;
+    textures[slot] = new CRenderTargetTexture;
     return slot;
 }
 
 // 0x800741C4 (184 bytes)
-void CMaterialManager::DeleteShader(int shader) { KillShader(shader, shaders); }
+void CMaterialManager::DeleteShader(int shader) { if (shader >= 0) KillShader(shader, shaders); }
 
 // 0x8007427C (184 bytes)
-void CMaterialManager::DeleteShadowedShader(int shader) { KillShader(shader, casterShaders); }
+void CMaterialManager::DeleteShadowedShader(int shader) { if (shader >= 0) KillShader(shader, casterShaders); }
 
 // 0x80074334 (184 bytes)
-void CMaterialManager::DeleteCasterShader(int shader) { KillShader(shader, shadowedShaders); }
+void CMaterialManager::DeleteCasterShader(int shader) { if (shader >= 0) KillShader(shader, shadowedShaders); }
 
 // 0x800743EC (412 bytes)
 int CMaterialManager::AllTexturesLoaded(CMaterialList* list) {
@@ -403,29 +793,7 @@ int CMaterialManager::AllTexturesLoaded(CMaterialList* list) {
     return 1;
 }
 
-// The inline functions after this point belong to this file: normal functions in the order of their definitions.
-#pragma implementation
-#pragma interface
-
-// 0x80074588 (108 bytes)
-inline CBaseTexture::CBaseTexture(CMeshResource* resource) : timer(0) {
-    bitmapCount = 0;
-    format = 0;
-    unowned = 0;
-    references = 0;
-    bitmaps = 0;
-    meshResource = resource;
-}
-
-// 0x800745F4 (132 bytes)
-inline CBaseTexture::CBaseTexture(x_bitmap* bitmap) : name("<unowned>"), timer(0) {
-    bitmapCount = 1;
-    format = 0;
-    unowned = 1;
-    references = 0;
-    bitmaps = bitmap;
-    meshResource = 0;
-}
+// The inline functions that the source file only calls.
 
 // 0x80074678 (184 bytes)
 inline x_bitmap* CBaseTexture::Bitmap(int index) { return ReadyBitmap(index); }
@@ -491,9 +859,7 @@ inline CBaseMaterial::CBaseMaterial(int id_) {
 
 // 0x80074A20 (152 bytes)
 inline CBaseMaterial::~CBaseMaterial() {
-    CBaseRenderStage** end = stages + stageCount;
-    for (CBaseRenderStage** stage = stages; stage != end; ++stage)
-        delete *stage;
+    DeleteAll(stages, stages + stageCount);
 }
 
 // 0x80074AB8 (60 bytes)
@@ -526,11 +892,11 @@ inline void CBaseMaterial::SetTextureIndex(int stage, int i, int texture) { stag
 // 0x80074C94 (12 bytes)
 inline void CBaseMaterial::ComputeSortKey() { sortKey = 0; }
 
+// The manager's inline functions.
+
 // 0x80074CA0 (212 bytes)
 inline CMaterialManager::~CMaterialManager() {
-    CBaseMaterial** end = materials + materialCount;
-    for (CBaseMaterial** material = materials; material != end; ++material)
-        delete *material;
+    DeleteAll(materials, materials + materialCount);
 }
 
 // 0x80074D74 (84 bytes)
@@ -546,10 +912,7 @@ inline void CMaterialManager::SetupDefaultMaterial() {
     defaultMaterial = -1;
     defaultMaterial = LoadImageFile(path, 0, 0);
     CBaseMaterial* material = materials[defaultMaterial];
-    CBaseRenderStage* stage = 0;
-    if (0 < material->stageCount)
-        stage = material->stages[0];
-    defaultTexture = stage->GetTextureIndex(0);
+    defaultTexture = material->Stage(0)->GetTextureIndex(0);
 }
 
 // 0x80074E70 (36 bytes)
@@ -595,13 +958,13 @@ inline void CMaterialManager::UpdateMaterial(int index, int stage, float time, c
 
 // 0x800750CC (48 bytes)
 inline void CMaterialManager::DeferredPreRender() {
+    client = 0;
+    clientCount = 0;
+    clientMaterial = -1;
+    matrixCount = 0;
     opaqueMaterials = 0;
     transparentMaterials = 0;
     minimumOrder = 0x7FFFFFFF;
-    matrixCount = 0;
-    clientCount = 0;
-    client = 0;
-    clientMaterial = -1;
 }
 
 // 0x800750FC (108 bytes)
@@ -631,12 +994,10 @@ inline CBaseTexture* CMaterialManager::GetBaseTextureFromMaterial(int material, 
 
 // 0x80075208 (120 bytes)
 inline CBaseTextureStage* CMaterialManager::GetBaseTextureStageFromMaterial(int material, int stage, int i) const {
-    if (material >= 0 && materials[material] && stage >= 0 && stage < materials[material]->stageCount) {
-        CBaseRenderStage* renderStage = materials[material]->stages[stage];
-        if (i >= 0 && i < renderStage->stageCount && renderStage->stages)
-            return &renderStage->stages[i];
-    }
-    return 0;
+    CBaseTextureStage* result = 0;
+    if (material >= 0 && materials[material] && stage >= 0 && stage < materials[material]->stageCount)
+        result = materials[material]->stages[stage]->TextureStage(i);
+    return result;
 }
 
 // 0x80075280 (72 bytes)

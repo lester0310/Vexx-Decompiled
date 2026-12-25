@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - link_conditional
-// Range: 0x800578E8 - 0x80058134
+// Range: 0x800578E8 - 0x80058134. Owns .rodata 0x8025B79C-0x8025B964.
 #include "game/link_types.hpp"
 
 #pragma implementation
@@ -12,13 +12,59 @@ inline CLinkConditional::CLinkConditional() {
     targetNumber = 0;
     lbl_803078E4.Add();
 }
+// 0x80057EBC (116 bytes): fn_80057EBC
+inline CLinkConditional::~CLinkConditional() {
+    lbl_803078E4.Remove();
+}
+
+extern "C" {
+extern const CProperty lbl_8025B7B0[4] = {
+    {"lcG", 4, 16, 0},
+    {"lcT", 14, 12, 0},
+    {"TargetId", 4, 20, 0},
+    {0, 0, 0, 0}
+};
+}
+
+// 0x80057F30 (80 bytes): fn_80057F30
+inline int CLinkConditional::ParseProperty(CTextFileParser& parser) {
+    int result = 0;
+    if (parser.GetProperty(this, lbl_8025B7B0))
+        result = 1;
+    return result;
+}
 #pragma interface
 
 extern "C" {
 typedef CPredefined<CLinkConditional, int> PredefinedConditional;
-extern const PredefinedConditional lbl_8025B8D4[12];
-extern const char lbl_8025B7F0[], lbl_8025B7F4[], lbl_8025B818[], lbl_8025B770[], lbl_8025B830[];
-extern const CProperty lbl_8025B7B0;
+CLinkConditional* fn_800608BC();
+CLinkConditional* fn_8006081C();
+CLinkConditional* fn_8006090C();
+CLinkConditional* fn_80060844();
+CLinkConditional* fn_800607F4();
+CLinkConditional* fn_80060894();
+CLinkConditional* fn_8006086C();
+CLinkConditional* fn_8006095C();
+CLinkConditional* fn_80060984();
+CLinkConditional* fn_800607CC();
+CLinkConditional* fn_800608E4();
+CLinkConditional* fn_80060934();
+// The conditionals by name, in alphabetical order
+static const PredefinedConditional lbl_8025B8D4[12] = {
+    {"lc_calc", 1, fn_800608BC},
+    {"lc_ch", 2, fn_8006081C},
+    {"lc_cont", 3, fn_8006090C},
+    {"lc_count", 4, fn_80060844},
+    {"lc_grnd", 5, fn_800607F4},
+    {"lc_hist", 6, fn_80060894},
+    {"lc_iv", 7, fn_8006086C},
+    {"lc_lang", 8, fn_8006095C},
+    {"lc_level", 9, fn_80060984},
+    {"lc_mode", 10, fn_800607CC},
+    {"lc_sv", 11, fn_800608E4},
+    {"lc_tod", 12, fn_80060934},
+};
+extern const char lbl_8025B770[];   // "", from a header
 
 // 0x800578E8 (272 bytes): CreatePredefinedConditional__16CLinkConditionalFPCc
 CLinkConditional* fn_800578E8(const char* name) {
@@ -52,13 +98,13 @@ CLinkConditional* fn_800578E8(const char* name) {
 // 0x800579F8 (520 bytes): CreateByParsing__16CLinkConditionalFR15CTextFileParser
 CLinkConditional* CLinkConditional::CreateByParsing(CTextFileParser& parser) {
     CLinkConditional* result = 0;
-    if (x_strnicmp__FPCcT0i(lbl_8025B7F0, parser.Value(), 3) == 0) {
+    if (x_strnicmp__FPCcT0i("lc_", parser.Value(), 3) == 0) {
         result = _g_Game->CreateLinkConditional(parser.Value());
         if (result == 0)
-            LogWarning__5CGameFPCce(_g_Game, lbl_8025B7F4, parser.Value());
+            LogWarning__5CGameFPCce(_g_Game, "Unrecognized link conditional: %s", parser.Value());
     }
     if (result) {
-        Print__7CDebugIFiPCce(lbl_80309C16, 0, lbl_8025B818);
+        Print__7CDebugIFiPCce(lbl_80309C16, 0, "Parsing conditional...\n");
         int indentation = parser.Indentation();
         parser.GetNext();
         while (!parser.IsDone() && parser.Indentation() >= indentation + 1) {
@@ -66,7 +112,7 @@ CLinkConditional* CLinkConditional::CreateByParsing(CTextFileParser& parser) {
                 parser.NoteSuccess(lbl_8025B770);
                 parser.GetNext();
             } else {
-                parser.NoteFailure(lbl_8025B830);
+                parser.NoteFailure("NavNode property");
                 parser.GetNext();
             }
         }
@@ -138,20 +184,9 @@ void fn_80057E38(int initialize, int priority) {
         lbl_803078E4.highest = 0;
     }
 }
-}
 
-
-// 0x80057EBC (116 bytes): fn_80057EBC
-inline CLinkConditional::~CLinkConditional() {
-    lbl_803078E4.Remove();
-}
-
-// 0x80057F30 (80 bytes): fn_80057F30
-inline int CLinkConditional::ParseProperty(CTextFileParser& parser) {
-    int result = 0;
-    if (parser.GetProperty(this, &lbl_8025B7B0))
-        result = 1;
-    return result;
+// INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
+extern const char lbl_8025B844[] = "Blocking on an async load for CRC=%x.\n";
 }
 
 // 0x80057F80 (8 bytes)

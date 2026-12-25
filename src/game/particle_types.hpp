@@ -484,6 +484,11 @@ struct x_string {
     const char* c_str() const { return m_p; }
 };
 
+// The two corners of a part of a texture.
+struct TextureRect {
+    float left, top, right, bottom;
+};
+
 struct CPartDef {
     int m_Word0;
     const char* m_pName;        // 4
@@ -574,7 +579,7 @@ struct CPartDef {
     float (*m_pAlphaFunction)();        // 564
     CLinks m_Links;             // 568
     unsigned int m_BaseTexture; // 592
-    char m_Bytes596[4];
+    const struct TextureRect* m_pFrameRects;    // 596: the part of the texture of each frame of a simple particle
     int m_FrameShift;           // 600
     char m_Bytes604[20];
     float m_CollisionRadius;    // 624
@@ -730,7 +735,9 @@ public:
     int m_Word0;
     float m_TimeStep;           // 4
     float m_Time;               // 8
-    char m_Bytes12[36];
+    char m_Bytes12[28];
+    int m_SimpleParticles;      // 40: particles without an object of their own
+    int m_Word44;
     int m_Overflows;            // 48
     char m_Bytes52[12];
     float m_Gravity;            // 64
@@ -1030,6 +1037,10 @@ public:
 struct CEmitDef {
     char m_Bytes0[12];
     unsigned int m_Count;       // 12
+    char m_Bytes16[104];
+    matrix4 m_Matrix;           // 120
+
+    int IsSet(int flag) const __asm__("fn_80234880");
 };
 
 template <class T> class safe_ptr {

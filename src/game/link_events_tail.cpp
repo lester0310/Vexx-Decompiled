@@ -3,6 +3,29 @@
 
 #include "game/particles_tail_types.hpp"
 
+// The strings of this file stand between those of the other link events (scene_particles_link_events_suite.cpp and link_events_part2.cpp
+// are parts of the same original file), so they are read through their labels.
+extern "C" {
+extern const char lbl_8025D550[];   // "F"
+extern const char lbl_8025D574[];   // "Remove"
+extern const char lbl_8025D57C[];   // "You must not remove a portal from a level: %s"
+extern const char lbl_8025D5C0[];   // "Introduce from %s"
+extern const char lbl_8025D5D4[];   // "Start timer: %6.3fS"
+extern const char lbl_8025D5E8[];   // "Stop timer"
+extern const char lbl_8025D6E4[];   // "Hide event has 'continue with pending events' flag - this is no longer supported."
+extern const char lbl_8025D738[];   // "Unhide"
+extern const char lbl_8025D740[];   // "Hide"
+extern const char lbl_8025D748[];   // "Visible on"
+extern const char lbl_8025D754[];   // "Visible off"
+extern const char lbl_8025D760[];   // "Collision on"
+extern const char lbl_8025D770[];   // "Collision off"
+extern const char lbl_8025D780[];   // "On"
+extern const char lbl_8025D784[];   // "Off"
+extern const char lbl_8025D788[];   // "Reset"
+extern const char lbl_8025D790[];   // "Play animation %i"
+extern const char lbl_8025D7A4[];   // "Animation"
+}
+
 extern "C" {
 extern CGame* _g_Game;
 extern char* m_EmptyData__Q25x_std6string;
@@ -659,9 +682,9 @@ void fn_8006BB10(const CLinkEventToCallFunction* self, CActor*, CActor*, CActor*
 extern "C" {
 // 0x8006BBF8 (148 bytes): CLinkEventToDestroy::Apply
 void fn_8006BBF8(const CLinkEvent*, CActor*, CActor*, CActor* target) {
-    NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Remove");
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D574);
     if (target->Has(0x4000)) {
-        LogWarning__5CGameFPCce(_g_Game, "You must not remove a portal from a level: %s", target->name);
+        LogWarning__5CGameFPCce(_g_Game, lbl_8025D57C, target->name);
     } else {
         target->Remove();
     }
@@ -682,7 +705,7 @@ void fn_8006BC8C(const char* self, void* particle) {
 extern "C" {
 // 0x8006BCC8 (100 bytes): CLinkEventToIntroduce::Apply
 void fn_8006BCC8(const CLinkEvent*, CActor*, CActor* source, CActor* target) {
-    NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Introduce from %s", source->name);
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D5C0, source->name);
     fn_800D3EC8(source, target, 2, 0, 0);
 }
 }
@@ -710,10 +733,10 @@ extern "C" {
 void fn_8006BD7C(const CLinkEventToStartOrStopTimer* self, CActor*, CActor*, CActor* target) {
     float seconds = 0.0f;
     if (self->start) {
-        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Start timer: %6.3fS", self->seconds);
+        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D5D4, self->seconds);
         seconds = LargerOf(self->seconds, 0.0001f);
     } else {
-        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Stop timer");
+        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D5E8);
     }
     fn_800D3F98(target, seconds);
 }
@@ -789,9 +812,9 @@ int fn_8006BF94(CLinkEventToActivate* self, CTextFileParser* parser) {
     int parsed;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025D6B4)) {
         parsed = 1;
-        if (parser->IsProperty("F") && self->continuePending) {
+        if (parser->IsProperty(lbl_8025D550) && self->continuePending) {
             LogWarning__5CGameFPCce(_g_Game,
-                "Hide event has 'continue with pending events' flag - this is no longer supported.");
+                lbl_8025D6E4);
         }
     } else {
         parsed = fn_800588B4(self, parser);
@@ -804,10 +827,10 @@ extern "C" {
 // 0x8006C044 (176 bytes): CLinkEventToActivate::Apply
 void fn_8006C044(const CLinkEventToActivate* self, CActor*, CActor*, CActor* target) {
     if (self->activate) {
-        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Unhide");
+        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D738);
         SetActive__6CActorFi(target, 1);
     } else {
-        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Hide");
+        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D740);
         if (self->seconds > 0.0f) {
             fn_800BC8E4(target, self->seconds);
         } else {
@@ -840,7 +863,7 @@ public:
 
 // 0x8006C138 (108 bytes): CLinkEventToChangeVisibility::Apply
 void CLinkEventToChangeVisibility::Apply(void*, void*, CActor* actor) {
-    NarrateLink__5CGameFP6CActorPCce(_g_Game, actor, visible ? "Visible on" : "Visible off");
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, actor, visible ? lbl_8025D748 : lbl_8025D754);
     SetRendered__6CActorFi(actor, visible);
 }
 
@@ -867,7 +890,7 @@ public:
 
 // 0x8006C1E8 (108 bytes): CLinkEventToChangeCollision::Apply
 void CLinkEventToChangeCollision::Apply(void*, void*, CActor* actor) {
-    NarrateLink__5CGameFP6CActorPCce(_g_Game, actor, collides ? "Collision on" : "Collision off");
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, actor, collides ? lbl_8025D760 : lbl_8025D770);
     SetCollides__6CActorFi(actor, collides);
 }
 
@@ -889,10 +912,10 @@ extern "C" {
 // 0x8006C298 (160 bytes): CLinkEventToTurnOnOrOff::Apply
 void fn_8006C298(const CLinkEventToTurnOnOrOff* self, CActor*, CActor*, CActor* target) {
     if (self->on) {
-        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "On");
+        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D780);
         target->TurnOn();
     } else {
-        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Off");
+        NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D784);
         target->TurnOff();
     }
 }
@@ -910,7 +933,7 @@ CLinkEvent* fn_8006C338(CLinkEvent* self) {
 extern "C" {
 // 0x8006C374 (92 bytes): CLinkEventToReset::Apply
 void fn_8006C374(const CLinkEvent*, CActor*, CActor*, CActor* target) {
-    NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Reset");
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D788);
     target->Reset();
 }
 }
@@ -932,7 +955,7 @@ CLinkEventToPlayAnimation* fn_8006C3D0(CLinkEventToPlayAnimation* self, int anim
 extern "C" {
 // 0x8006C414 (120 bytes): CLinkEventToPlayAnimation::Apply
 void fn_8006C414(const CLinkEventToPlayAnimation* self, CActor*, CActor*, CActor* target) {
-    NarrateLink__5CGameFP6CActorPCce(_g_Game, target, "Play animation %i", self->animation);
+    NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025D790, self->animation);
     fn_800CFCE4(target, self->animation, 0, 0, 0, 0, 1.0f, 0.0f);
 }
 }
@@ -941,7 +964,7 @@ extern "C" {
 // 0x8006C48C (108 bytes): CLinkEventToPlayAnimation::ParseProperty
 int fn_8006C48C(CLinkEventToPlayAnimation* self, CTextFileParser* parser) {
     int parsed = 0;
-    if (parser->GetInteger("Animation", &self->animation)) {
+    if (parser->GetInteger(lbl_8025D7A4, &self->animation)) {
         parsed = 1;
     } else {
         parsed = fn_800588B4(self, parser);

@@ -105,9 +105,9 @@ SpinResult fn_800C23E4(CActor& self, CActor& other, const vector3& point, const 
                   x_sqrt__Ff(local.x * local.x + local.z * local.z),
                   x_sqrt__Ff(local.x * local.x + local.y * local.y));
     float mass = other.Mass() == 0.0f ? Infinity() : other.Mass();
-    vector3 inertia = RealInertia(self.spin->Inertia());
+    vector3 inertia = RealInertia(self.spin.object->Inertia());
     float speed = other.Velocity().Dot(normal);
-    vector3 spin = self.spin->velocity;
+    vector3 spin = self.spin.object->velocity;
     // Direction in which the point moves when it turns around each axis.
     vector3 turnX = radii.x <= 0.0f ? m_ZeroVector__6CActor : Cross(axisX, offset - axisX * offset.Dot(axisX)) * (1.0f / radii.x);
     vector3 turnY = radii.y <= 0.0f ? m_ZeroVector__6CActor : Cross(axisY, offset - axisY * offset.Dot(axisY)) * (1.0f / radii.y);
@@ -125,9 +125,9 @@ SpinResult fn_800C23E4(CActor& self, CActor& other, const vector3& point, const 
         if (mass != Infinity() && other.physics)
             other.physics->velocity += normal * (newSpeed * other.physics->elasticity - speed);
         if (!self.HasSettings(4)) {
-            if (inertia.x != Infinity()) self.spin->velocity.x = newSpin.x;
-            if (inertia.y != Infinity()) self.spin->velocity.y = newSpin.y;
-            if (inertia.z != Infinity()) self.spin->velocity.z = newSpin.z;
+            if (inertia.x != Infinity()) self.spin.object->velocity.x = newSpin.x;
+            if (inertia.y != Infinity()) self.spin.object->velocity.y = newSpin.y;
+            if (inertia.z != Infinity()) self.spin.object->velocity.z = newSpin.z;
         }
     }
     result.field8 = 0;
@@ -223,9 +223,9 @@ void MoveWithStepping__6CActorFR18CCollisionSubspace(CActor* self, CCollisionSub
     down.y = -info->drop;
     float reach = distance;
     reach += max__H1Zf_5x_stdRCX01T1_RCX01(up.LengthSquared(), down.LengthSquared());
-    if (self->field500) {
-        reach += self->field500->reach;
-        if (self->HasBody() && self->body->buoyancy != 1.0f) reach += 0.3f;
+    if (self->motion.object) {
+        reach += self->motion.object->wallHeight;
+        if (self->HasBody() && self->body.object->buoyancy != 1.0f) reach += 0.3f;
     }
     if (space.Actors().empty()) CollectActors(self, space, self->radius + reach + 0.2f);
     vector3 start = self->Position();
@@ -681,7 +681,7 @@ int Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi(
                         }
                     } else {
                         fraction = 1.0f;
-                        if (self->HasSpin()) self->spin->field76.Clear();
+                        if (self->HasSpin()) self->spin.object->field76.Clear();
                         part = turn;
                     }
                 } while (again && tries <= 3);
@@ -793,9 +793,9 @@ int Scale__6CActorFRC7vector3iP10CCollision(CActor* self, const vector3& scale, 
 
 void CheckForSpecialRegionConsiderations__6CActorFRC7vector3PCPC6CActorPCPC6CActor(
     CActor* self, const vector3& destination, CActor* const* first, CActor* const* last) {
-    if (self->flags & 32 && self->HasBody() && self->regionFlags & 32 && self->body->buoyancy != 1.0f && self->HasFiniteMass()
-        && self->body->density != 0.0f
-        && (self->body->jumpSpeed == 0.0f || self->Velocity().LengthSquared() <= self->body->jumpSpeed * self->body->jumpSpeed)
+    if (self->flags & 32 && self->HasBody() && self->regionFlags & 32 && self->body.object->buoyancy != 1.0f && self->HasFiniteMass()
+        && self->body.object->density != 0.0f
+        && (self->body.object->jumpSpeed == 0.0f || self->Velocity().LengthSquared() <= self->body.object->jumpSpeed * self->body.object->jumpSpeed)
         && destination.y < self->Position().y) {
         int inside = 0;
         if (first) {
@@ -806,9 +806,9 @@ void CheckForSpecialRegionConsiderations__6CActorFRC7vector3PCPC6CActorPCPC6CAct
             }
         }
         if (!inside) {
-            self->EditVelocity().y *= self->body->buoyancy;
-            float limit = self->body->jumpSpeed;
-            if (limit == 0.0f) limit = self->body->buoyancy * 0.5f;
+            self->EditVelocity().y *= self->body.object->buoyancy;
+            float limit = self->body.object->jumpSpeed;
+            if (limit == 0.0f) limit = self->body.object->buoyancy * 0.5f;
             if (Abs(self->Velocity().y) <= limit) {
                 vector3 old = self->Position();
                 vector3 move = old - destination;
@@ -859,7 +859,7 @@ float fn_800C77F8(const vector3& point, CActor* const* first, CActor* const* las
             else if (!lower) depth = 0.0f;
             else {
                 float low = 0.01f;
-                float high = 0.29f;
+                float high = 0.3f - 0.01f;
                 vector3 test = point;
                 int tries = 5;
                 do {
@@ -916,12 +916,12 @@ void fn_800C7A0C(CActor* self, CCollisionSubspace& space) {
     if (self->HasBody()) {
         if (inWater) {
             self->regionFlags |= 32;
-            float depth = self->body->buoyancy != 1.0f ? fn_800C77F8(position, space.actors.first, space.actors.last) : 0.0f;
-            self->body->depth = depth;
+            float depth = self->body.object->buoyancy != 1.0f ? fn_800C77F8(position, space.actors.first, space.actors.last) : 0.0f;
+            self->body.object->depth = depth;
             if (depth > 0.0f && depth <= 0.12f) self->regionFlags |= 16;
-        } else self->body->depth = 0.0f;
+        } else self->body.object->depth = 0.0f;
     }
-    if (inWater && !wasInWater && self->HasBody()) self->EditVelocity().y *= self->body->splash;
+    if (inWater && !wasInWater && self->HasBody()) self->EditVelocity().y *= self->body.object->splash;
     for (int i = 0; i < removedCount; ++i) {
         CActor* region = removed[i];
         if (region) {
@@ -983,14 +983,14 @@ void fn_800C812C(CActor* self) {
     float oldAlpha = 0.0f;
     int hasAlpha = 0;
     if (self->HasDrawInfo()) {
-        alpha = self->drawInfo->alpha;
+        alpha = self->drawInfo.object->alpha;
         if (alpha != 1.0f) {
             oldAlpha = game->alpha;
             hasAlpha = 1;
         }
-        renderFlags = self->drawInfo->renderFlags;
+        renderFlags = self->drawInfo.object->renderFlags;
         if (renderFlags) oldFlags = game->renderFlags;
-        if (self->drawInfo->materials && !self->drawInfo->materials->empty()) hasMaterials = 1;
+        if (self->drawInfo.object->materials && !self->drawInfo.object->materials->empty()) hasMaterials = 1;
     }
     if (!self->HasSettings(8192) && !(distance <= self->fadeStart)) {
         oldAlpha = game->alpha;
@@ -1010,7 +1010,7 @@ void fn_800C812C(CActor* self) {
     if (hasAlpha) game->SetAlpha(alpha * oldAlpha);
     geometry->distance = distance;
     if (hasMaterials) {
-        CMaterialChanges* changes = self->drawInfo->materials;
+        CMaterialChanges* changes = self->drawInfo.object->materials;
         for (CMaterialChange* it = changes->first; it != changes->last; ++it) geometry->SetMaterial(it->index, it->value);
     }
     {
@@ -1019,7 +1019,7 @@ void fn_800C812C(CActor* self) {
         geometry->Render(matrix, self->field464);
     }
     if (hasMaterials) {
-        CMaterialChanges* changes = self->drawInfo->materials;
+        CMaterialChanges* changes = self->drawInfo.object->materials;
         for (CMaterialChange* it = changes->first; it != changes->last; ++it) geometry->SetMaterial(it->index, 1.0f);
     }
     if (renderFlags) fn_80042504(game, oldFlags);
@@ -1088,7 +1088,7 @@ void fn_800C898C(const CActor& actor, CShadowMesh* mesh, const vector3& position
         float flat = x_sqrt__Ff(normal.x * normal.x + normal.z * normal.z);
         float pitch = -x_atan2__Fff(normal.y, flat);
         float yaw = x_atan2__Fff(normal.x, normal.z);
-        matrix.Rotate(radian3(Clamp(pitch + 1.570796f, -0.7853982f, 0.7853982f), yaw, 0.0f));
+        matrix.Rotate(radian3(Clamp(pitch + 1.5707964f, -0.7853982f, 0.7853982f), yaw, 0.0f));
     }
     matrix.SetTranslation(position);
     mesh->Render(matrix, actor.field464);
@@ -1097,25 +1097,23 @@ void fn_800C898C(const CActor& actor, CShadowMesh* mesh, const vector3& position
 // CActor::RenderShadow
 void fn_800C8D08(CActor* self, float distance) {
     CGame* game = _g_Game;
-    CActorShadow* shadow = self->Shadow();
+    CActorShadow* shadow = self->HasShadow();
     CCollision collision;
-    vector3 down(0.0f, -shadow->height, 0.0f);
     if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-            self->level, collision, self, 258, self->position, down, 0.0f)) {
+            self->level, collision, self, 258, self->position, vector3(0.0f, -shadow->height, 0.0f), 0.0f)) {
         vector3 point = SourcePosition__10CCollisionCFv(&collision);
         point.y += 0.02f;
         float scale = max__H1Zf_5x_stdRCX01T1_RCX01(collision.fraction * (shadow->strength - 1.0f) + 1.0f, 0.0f);
-        float width = shadow->length * scale * self->size.z;
         float length = shadow->width * scale * self->size.x;
+        float width = shadow->length * scale * self->size.z;
         CShadowMesh* mesh = game->ShadowMesh(0);
         if (mesh) {
             float alpha = game->alpha;
             int faded = 0;
-            float start = game->drawing->shadowFadeStart;
-            float end = game->drawing->shadowDistance;
-            if (distance > start && start < end) {
+            const CGameSettings* settings = game->drawing;
+            if (distance > settings->shadowFadeStart && settings->shadowFadeStart < settings->shadowDistance) {
                 faded = 1;
-                game->SetAlpha(1.0f - (distance - start) / (end - start));
+                game->SetAlpha(1.0f - (distance - settings->shadowFadeStart) / (settings->shadowDistance - settings->shadowFadeStart));
             }
             fn_800C898C(*self, mesh, point, &collision, length, width);
             if (faded) game->SetAlpha(alpha);
@@ -1149,7 +1147,309 @@ void fn_800C9084(CActor* self) {
     }
 }
 
+}
+
+// Parts of the level file that say what an actor is. A part is made only if the file gives it a value that is not the usual one.
+extern "C" {
+extern const CProperty lbl_80267910[];
+extern CActorSpin* lbl_802A6360;      // parts in reserve
+extern CActorDrawInfo* lbl_802A6364;
+// Parts with the usual values, each with a flag that tells whether it was made
+extern CActorMotion lbl_80309E20 __asm__("lbl_80309E20");
+extern int lbl_80309E58;
+extern CAutoSpin lbl_80309E5C __asm__("lbl_80309E5C");
+extern int lbl_80309E90;
+extern CActorPhysics lbl_80309E94 __asm__("lbl_80309E94");
+extern int lbl_80309ED4;
+extern CActorBody lbl_80309ED8 __asm__("lbl_80309ED8");
+extern int lbl_80309EF4;
+extern CActorSpin lbl_80309EF8 __asm__("lbl_80309EF8");
+extern int lbl_80309F74;
+int fn_80152B44(void (*)());  // atexit
+void fn_800D3AE0();           // destroys lbl_80309E5C
+int fn_800CCEB0(CActor*, int);  // CActor::AddCounters
+void AddTimers__6CActorFv(CActor*);
+void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
+void RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
+void SetUpdateGridPlacement__6CActorFv(CActor*);
+void SetRenderGridPlacement__6CActorFv(CActor*);
+void fn_800BC8E4(CActor*, float);
+}
+static inline void Show(CActor* self, bool on) {
+    if (on) AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 64);
+    else RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(self, 64);
+    if (!self->HasSettings(0x1000)) SuppressParticles__6CActorFi(self, !on);
+}
+static inline void SetActive(CActor* self, int active) {
+    int before = self->active;
+    self->active = active;
+    if (active != before) SuppressParticles__6CActorFi(self, !active);
+    if (self->HasTimers()) {
+        if (self->HasNoTimers()) AddTimers__6CActorFv(self);
+        self->timers->hide = 0.0f;
+    }
+    SetUpdateGridPlacement__6CActorFv(self);
+    SetRenderGridPlacement__6CActorFv(self);
+}
+
+extern "C" {
 // 0x800C9194 (6636 bytes): CActor::ParseProperty
-int fn_800C9194(CActor*, CTextFileParser*) {
+int fn_800C9194(CActor* self, CTextFileParser& file) {
+    int handled = 0;
+    int value = 0;
+    int flag = 0;
+    float number = 0.0f;
+    if (file.GetProperty(self, lbl_80267910)) {
+        handled = 1;
+        if (file.Is("a_ndd")) {
+            if (self->fadeStart == 0.0f) self->fadeStart = _g_Game->drawing->fadeStart;
+            if (self->fadeStart < 0.0f) self->fadeStart = 1e28f;
+        } else if (file.Is("a_mdd")) {
+            if (self->drawRadius == 0.0f) self->drawRadius = _g_Game->drawing->drawRadius;
+            if (self->drawRadius < 0.0f) self->drawRadius = 1e28f;
+        }
+        if (self->fadeStart > 0.0f) self->drawRadius = max__H1Zf_5x_stdRCX01T1_RCX01(self->drawRadius, self->fadeStart);
+        if (file.Is("au_d")) {
+            if (self->updateRadius == 0.0f) self->updateRadius = _g_Game->drawing->updateRadius;
+            else if (self->updateRadius < 0.0f) self->updateRadius = 1e28f;
+        }
+    } else if (file.Is("Rot")) {
+        handled = 1;
+        vector3 degrees;
+        file.Get("Rot", degrees);
+        self->SetTurn(radian3(degrees.x * 0.017453292f, degrees.y * 0.017453292f, degrees.z * 0.017453292f));
+    } else if (file.Is("Pos")) {
+        handled = file.Get("Pos", self->position);
+    } else if (file.GetInt("a_gn", value)) {
+        handled = 1;
+        self->gridNumber = value;
+    } else if (file.GetBool("Invisible", flag)) {
+        handled = 1;
+        Show(self, !flag);
+    } else if (self->updateInfo.ParseProperty(file)) {
+        handled = 1;
+    } else if (file.GetInt("Type", value)) {
+        handled = 1;
+        self->options = value;
+    } else if (file.GetInt("Collides", value)) {
+        handled = 1;
+        self->collideMask1 = value;
+    } else if (file.GetInt("Touches", value)) {
+        handled = 1;
+        self->collideMask2 = value;
+    } else if (file.GetInt("Ignores", value)) {
+        handled = 1;
+        self->ignoreMask = value;
+    } else if (file.GetInt("Counters", value)) {
+        handled = 1;
+        fn_800CCEB0(self, value);
+    } else if (file.GetFloat("SpinX", number)) {
+        handled = 1;
+        if (number != 0.0f) self->Specialties()->Spin()->x = number;
+    } else if (file.GetFloat("SpinY", number)) {
+        handled = 1;
+        if (number != 0.0f) self->Specialties()->Spin()->y = number;
+    } else if (file.GetFloat("SpinZ", number)) {
+        handled = 1;
+        if (number != 0.0f) self->Specialties()->Spin()->z = number;
+    } else if (file.GetInt("a_mt", value)) {
+        handled = 1;
+        if (value) self->Specialties()->material = value;
+    } else if (file.GetInt("PathId", value)) {
+        handled = 1;
+        if (value) self->Specialties()->pathId = value;
+    } else if (file.GetBool("IsWorld", flag)) {
+        handled = 1;
+        if (flag) {
+            self->options = 2;
+            self->collideMask1 |= 1;
+        }
+    } else if (file.GetInt("a_son", value)) {
+        handled = 1;
+        self->flags |= value;
+    } else if (file.GetInt("a_soff", value)) {
+        handled = 1;
+        self->flags &= ~value;
+        if (value & 128) self->settings |= 32;
+        if (value & 32) self->settings |= 64;
+    } else if (file.Is("a_hif")) {
+        handled = 1;
+        if (*file.Value()) self->Specialties()->history.ParseProperty(file, "a_hif", "a_hii");
+    } else if (file.GetInt("a_hii", value)) {
+        handled = 1;
+        if (value) self->Specialties()->history.ParseProperty(file, "a_hif", "a_hii");
+    } else {
+        if (!handled) {
+            if (self->HasPlatform()) handled = self->Platform()->ParseProperty(file);
+            else if (CPlatformBehaviour::IsProperty(file)) {
+                CPlatformBehaviour platform;
+                if (platform.ParseProperty(file) && platform.DoesSomething()) {
+                    CActorSpecialties* parts = self->Specialties();
+                    if (!parts->platform) parts->AddPlatform(platform);
+                }
+                handled = 1;
+            }
+        }
+        if (!handled) {
+            if (self->HasMotion()) handled = self->motion.object->ParseProperty(file);
+            else if (CActorMotion::IsProperty(file)) {
+                if (!lbl_80309E58) {
+                    lbl_80309E20.Construct();
+                    lbl_80309E58 = 1;
+                }
+                CActorMotion motion;
+                if (motion.ParseProperty(file) && x_memcmp__FPCvT0i(&motion, &lbl_80309E20, sizeof(motion)))
+                    self->motion.Set(new CActorMotion(motion));
+                handled = 1;
+            }
+        }
+        if (!handled) {
+            if (self->HasAutoSpin()) handled = self->AutoSpin()->ParseProperty(file);
+            else if (CAutoSpin::IsProperty(file)) {
+                if (!lbl_80309E90) {
+                    lbl_80309E5C.Construct();
+                    lbl_80309E90 = 1;
+                    fn_80152B44(fn_800D3AE0);
+                }
+                CAutoSpin spin;
+                if (spin.ParseProperty(file) && x_memcmp__FPCvT0i(&spin, &lbl_80309E5C, sizeof(spin)))
+                    self->Specialties()->autoSpin.Set(new CAutoSpin(spin));
+                handled = 1;
+            }
+        }
+        if (!handled) {
+            if (self->HasDrawing()) handled = self->drawInfo.object->ParseProperty(file);
+            else if (CActorDrawInfo::IsProperty(file)) {
+                self->drawInfo.Set(lbl_802A6364);
+                lbl_802A6364 = 0;
+                if (!self->drawInfo.object) self->drawInfo.Set(new CActorDrawInfo);
+                else *self->drawInfo.object = CActorDrawInfo();
+                handled = self->drawInfo.object->ParseProperty(file);
+            }
+        }
+        if (!handled) {
+            if (self->HasShadowPart()) handled = self->ShadowPart()->ParseProperty(file);
+            else if (CActorShadow::IsProperty(file)) {
+                CActorShadow shadow;
+                if (shadow.ParseProperty(file) && !shadow.IsEmpty()) self->Specialties()->shadow.Set(new CActorShadow(shadow));
+                handled = 1;
+            }
+        }
+        if (!handled) {
+            if (self->physics) handled = self->physics->ParseProperty(file);
+            else if (CActorPhysics::IsProperty(file)) {
+                if (!lbl_80309ED4) {
+                    lbl_80309E94.Construct();
+                    lbl_80309ED4 = 1;
+                }
+                CActorPhysics physics;
+                if (physics.ParseProperty(file) && x_memcmp__FPCvT0i(&physics, &lbl_80309E94, sizeof(physics)))
+                    self->physics = new CActorPhysics(physics);
+                handled = 1;
+            }
+        }
+        if (!handled) {
+            if (self->HasHealth()) handled = self->health.object->ParseProperty(file);
+            else if (CActorHealth::IsProperty(file)) {
+                CActorHealth health;
+                if (health.ParseProperty(file) && health.health != 0.0f) self->health.Set(new CActorHealth(health));
+                handled = 1;
+            }
+        }
+        if (!handled) {
+            if (self->HasTimers()) handled = self->timers->ParseProperty(file);
+            else if (CActorTimers::IsProperty(file)) {
+                CActorTimers timers;
+                if (timers.ParseProperty(file) && !timers.IsEmpty()) {
+                    AddTimers__6CActorFv(self);
+                    self->timers->ParseProperty(file);
+                }
+                handled = 1;
+            }
+            if (handled && file.Is("Hide")) {
+                if (!self->timers || self->timers->hide == 0.0f) SetActive(self, 1);
+                else fn_800BC8E4(self, self->timers->hide);
+            }
+        }
+        if (!handled) {
+            if (self->HasBody()) handled = self->body.object->ParseProperty(file);
+            else if (CActorBody::IsProperty(file)) {
+                if (!lbl_80309EF4) {
+                    lbl_80309ED8.Construct();
+                    lbl_80309EF4 = 1;
+                }
+                CActorBody body;
+                if (body.ParseProperty(file) && x_memcmp__FPCvT0i(&body, &lbl_80309ED8, sizeof(body)))
+                    self->body.Set(new CActorBody(body));
+                handled = 1;
+            }
+        }
+        if (!handled) {
+            if (self->HasSpin()) handled = self->spin.object->ParseProperty(file);
+            else if (CActorSpin::IsProperty(file)) {
+                if (!lbl_80309F74) {
+                    lbl_80309EF8.Construct();
+                    lbl_80309F74 = 1;
+                }
+                CActorSpin spin;
+                if (spin.ParseProperty(file) && !spin.IsEmpty()) {
+                    self->spin.Set(lbl_802A6360);
+                    lbl_802A6360 = 0;
+                    if (!self->spin.object) self->spin.Set(new CActorSpin(spin));
+                    else *self->spin.object = spin;
+                }
+                handled = 1;
+            }
+        }
+        if (!handled) {
+            if (self->HasPathFollower()) handled = self->PathFollower()->ParseProperty(file);
+            else if (CPrecisePathFollower::IsProperty(file)) {
+                CPrecisePathFollower follower;
+                if (follower.CPrecisePathFollower::ParseProperty(file) && !follower.IsEmpty())
+                    self->Specialties()->pathFollower.Set(new CPrecisePathFollower(follower));
+                handled = 1;
+            }
+        }
+        if (!handled) {
+            if (self->HasBounce()) handled = self->Bounce()->ParseProperty(file);
+            else if (CBounceBehaviour::IsProperty(file)) {
+                CBounceBehaviour bounce;
+                if (bounce.ParseProperty(file)) {
+                    CActorSpecialties* parts = self->Specialties();
+                    if (!parts->bounce) parts->AddBounce(bounce);
+                }
+                handled = 1;
+            }
+        }
+        if (!handled) {
+            if (self->HasDamage()) handled = self->DamagePart()->ParseProperty(file);
+            else if (CDamageBehaviour::IsProperty(file)) {
+                CDamageBehaviour damage;
+                if (damage.ParseProperty(file)) {
+                    CActorSpecialties* parts = self->Specialties();
+                    if (!parts->damage) parts->AddDamage(damage);
+                }
+                handled = 1;
+            }
+        }
+        if (!handled) {
+            if (self->HasKeys()) handled = self->Keys()->ParseProperty(file);
+            else if (CActorKeySequence::IsProperty(file)) {
+                CActorKeySequence keys;
+                if (keys.ParseProperty(file) && !keys.IsEmpty()) self->Specialties()->keys.Set(new CActorKeySequence(keys));
+                handled = 1;
+            }
+        }
+        if (!handled) {
+            if (self->HasInterest()) handled = self->Interest()->ParseProperty(file);
+            else if (CInterest::IsProperty(file)) {
+                CInterest interest;
+                if (interest.ParseProperty(file) && !interest.IsEmpty()) self->Specialties()->interest.Set(new CInterest(interest));
+                handled = 1;
+            }
+        }
+    }
+    if (handled) self->dirty |= 15;
+    return handled;
 }
 }

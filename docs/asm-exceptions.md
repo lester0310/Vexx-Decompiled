@@ -17,9 +17,14 @@ any other function, still fails the gate.
 | `x_asin__Ff` | `0x80135B40` | `src/game/x_math.cpp` | 11 of 59 | The same square root, inlined |
 | `x_1oversqrt__Ff` | `0x801364CC` | `src/game/x_math.cpp` | 6 of 19 | Paired-single reciprocal square root |
 | `x_MemoryInit` | `0x801368EC` | `src/game/x_memory_heap.cpp` | 1 of 101 | `.long 1` trap when no memory is left |
+| `fn_80203208` | `0x80203208` | `src/game/enemies_world_combat_tail.cpp` | 2 of 15 | Writes GQR6 and GQR7, the number formats of the skinning |
+| `fn_80203244` | `0x80203244` | `src/game/enemies_world_combat_tail.cpp` | 70 of 165 | Paired-single skinning, one bone for each vertex |
+| `fn_802034D8` | `0x802034D8` | `src/game/enemies_world_combat_tail.cpp` | 130 of 251 | The same with two bones |
+| `fn_802038C4` | `0x802038C4` | `src/game/enemies_world_combat_tail.cpp` | 205 of 331 | The same with three bones |
 
 Everything else in these functions is C++. The square roots live in two inline
-helpers, `PairedSqrtEstimate` and `PairedInvSqrt`.
+helpers, `PairedSqrtEstimate` and `PairedInvSqrt`. The four skinning functions were approved on 2026-12-24 by the coordinating
+session, under the authority that the project owner delegated to it (`AGENTS.md`).
 
 ## Dolphin SDK functions
 
@@ -216,6 +221,35 @@ approved these eight functions on 2026-12-22. Every function is assembly in full
 - The loop that looks for the largest free block contains the word `0x00000001`
   at `0x80136A24`. It is not a valid PowerPC instruction, so it stops the console.
 - No C++ statement compiles to it. It is reached only when the size drops to zero.
+
+### Vertex skinning (`fn_80203208`, `fn_80203244`, `fn_802034D8`, `fn_802038C4`)
+
+- `fn_80203208` writes two graphics quantization registers. No C++ statement does that. The values are ordinary bit fields in C++.
+- The other three use `psq_l`, `psq_lu`, `psq_st` (the vertices with the formats in GQR6 and GQR7) and `ps_madds0`, `ps_madds1`, `ps_muls1`. That
+  alone does not prove assembly: the compiler emits all of them through its built-ins. The evidence is the **fixed registers**. All
+  three functions use `r14`-`r20` for the same roles and `f24`-`f31` for the vertex and the results, although `f8`-`f13` are free in `fn_80203244`.
+- Built-ins (`__builtin_ps_*`, `__builtin_psq_*`), measured on 2026-12-24 in `fn_80203244`. Instructions different of 165:
+
+  | Form | Different | Ours has |
+  |---|---:|---|
+  | Empty body | 164 | 1 |
+  | Vertex block with `psq_l`, pointer stepped before each load; the two morph blocks stay asm | 65 | 174 |
+  | The same with `psq_lu` | 65 | 174 |
+  | Vertex block with plain loads of the matrix rows and `psq_l` at `in`, `in + 2`, `in + 4`; morph blocks stay asm | 61 | 170 |
+  | That form, and the two morph blocks with built-ins too: no asm | 148 | 162 |
+  | Asm blocks (the present source) | 0 | 165 |
+
+  The arithmetic of the vertex loop comes out as the same operations in the same order, but in `f0`-`f13`, never in `f24`-`f31`. `__builtin_psq_l` and
+  `__builtin_psq_lu` always address `0(rX)` with an `addi` before it, where retail has `psq_l f1,8(r14),1,0` and `psq_lu f24,8(r20),0,6`. Without
+  asm the frame is 80 bytes and saves no float register; retail has 176 bytes and saves `f24`-`f31` and `r14`-`r31`. The other two functions
+  were not measured with built-ins. A form that nobody tried could still be closer.
+- The original was C++ with GCC asm blocks, not whole assembly functions. The blocks use the same registers in all
+  three functions, and the code around them has a compiled prologue and compiled register choices. With three blocks in each function
+  (first morph target, further morph targets, the vertices) and C++ for the rest, all three match exactly.
+- The blocks name no `"memory"` change, and the last one in `fn_802038C4` does not name `r19`. Both follow from retail: `morphs->sets` is
+  loaded once before a loop that contains a block, and `count` is in `r18`, not `r19`. Both are harmless with this compiler.
+- **Port:** replace all four. `fn_80203208` only sets formats (floats in, `s16` out with `vertexShift` and 14 bits of fraction), and
+  the others become plain C++ loops. The comment above each block gives the formula.
 
 ## Adding an exception
 

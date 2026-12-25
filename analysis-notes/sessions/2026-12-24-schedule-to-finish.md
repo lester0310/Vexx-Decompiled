@@ -27,4 +27,5 @@ Measured cost: about 3 KB of matched code for 1% of a 5-hour window (Max plan, 2
 1. Now: as much quick progress as possible. Leave a function after about 3 failed forms and write down what was tried.
 2. Then the Fable model takes the most difficult functions. Start from the near matches in [open-functions.md](open-functions.md)
    (refresh with `python3 tools/match/open_list.py`), the unit's `index.md` and the playbook. The agent guide has the method and the three checks.
-
+3. Fable also reviews every exception, to make sure that there is no way around it: [2026-12-24-exception-review.md](2026-12-24-exception-review.md).
+   Until then, new exceptions that rest on a guess stay out of the source and go to part B of that list.

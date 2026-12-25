@@ -2,8 +2,8 @@
 unit: game/scene_materials_navigation_suite
 symbol: scene_materials_navigation_suite
 status: pending
-score: 10/89
-updated: 2026-12-23
+score: 19/19
+updated: 2026-12-24
 levers: []
 ---
 
@@ -34,3 +34,6 @@ Measure a source that is not split yet with `python3 tools/diff/range_check.py s
 - 2026-12-23: ten agents wrote the sources above, one address range each, until the usage limit stopped them. Suite score by `verify_unit.py --all`: 22/467.
 - 2026-12-23: eight files (267 functions) were finished and split into matching units, and two more suites were made for the ranges behind them. What is left here: `verify_unit.py --all` → 10/89.
 - 2026-12-24: split. These files have their own units now, checked by `verify_unit.py` and the report: material_manager (0x800711DC-0x800756FC). This unit keeps the rest.
+- 2026-12-24: 19/19 in `check.py`, 0 wrong branches, 0 of 10 constants different. Rewritten as classes (`CLightManager` INFERRED, `CMaterial`, `CMaterials`). Levers: a 64-bit member at 104 of
+  `fn_800708D8`; the float members of `CMaterial` are set in an inline `Clear()` (the constants are then loaded late); `IsEmpty()` of the bounce behaviour in `fn_80070C98`. Left for the coordinator: `.rodata` split
+  (0x802607C0-0x80260A90, with the property table and the unused strings of x_debug.hpp) and the promotion.

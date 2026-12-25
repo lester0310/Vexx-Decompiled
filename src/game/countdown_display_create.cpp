@@ -12,8 +12,8 @@ CCountdownDisplay* fn_801E6F30(CCountdownDisplay* self, float startTime, const c
     self->name.Init();
     __t8safe_ptr1Z6CActor(&self->owner);
     self->sprite = 0;
-    bool countsDown = rate > 0.0f;
     self->slide.Init();
+    bool countsDown = rate > 0.0f;
     self->name = name;
     self->startTime = startTime;
     if (countsDown)

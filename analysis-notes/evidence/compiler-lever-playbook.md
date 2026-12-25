@@ -2197,3 +2197,59 @@ When a script counts differences, compare the total, not a shortened list: a lis
 | Copies `mr rX,r3` differ and `li r0,1; cmpwi r0,0` follows an inline call | The inline function returns a variable that is set at its top | `int result = 1; ... return result;` (`fn_8007A248`) |
 | A local array or class has `addi r3,r1,8` again before each use | Its constructor and destructor are separate functions | Declare them without a body and rename them in `sym_fixups.json` (`fn_80078B3C`) |
 | The compiler writes no object and no message | A declared C function has the mangled name of an inline member (`__opP6CActor__Ct8safe_ptr1Z6CActor`) | Use another name with an `__asm__` label |
+
+| An address or counter gets another saved register, and the block that uses it is shared by several failed tests | Each test had its own copy of the statement (`if (a) ++skipped; else if (b) ++skipped; else ...`); the compiler merges the copies, but counts every use for the priority | `fn_8004CE00` 270/270 |
+| `cmpw r9,r6`-like order of a compare in an inlined loop over parts, two registers with the same address | Call the getter each time (`file->Parts().Size()`, `file->Parts()[i]`) instead of a local reference | `fn_8004DC2C` 372/372 |
+| `found = 1` is scheduled into the struct copy before a call | Put the assignment after the call; the scheduler moves it before the `bl` | `fn_8004CE00`, `FindClosestSolidCollision` |
+| One pair of instructions before a call is swapped, no source form helps | Change the return type of that callee (`void*` for `memset`, `strcpy`), then of the others, one at a time | `LoadVisibilityInfo` 119/119 |
+| `crclr` missing and the stack slots of two temporaries swapped at `resize(n, 0)` | The value is a one-word class with a default constructor, passed by value (`ActorSlot()`) | `AddChildren` 62/62 |
+| A global set by a function in the static initializer: retail loads its address before the call | The global is `unsigned int` and the function returns `int` (the conversion does it) | `fn_80050530` 60/60 |
+| A vector is emptied with a temporary: constructor, `swap`, destructor; the address of the member comes after the constructor | A named empty vector in its own block, then `swap(member, none)` | `fn_80047188` |
+| `x *= y` for vectors: all products first, then all stores | `v.Set(v.x * s.x, v.y * s.y, v.z * s.z)` at the call, with a named reference to `s` | `ParseNextActor` 482/482 |
+| Retail moves a constant out of a loop (`lfs f25` before it), ours loads it at each use | Let an inline function return the constant (`static float InfiniteMass() { return 1e30f; }`): the value then gets its own register with a longer life | `CActor::Update` 1e30 |
+| Ours moves one address too many out of a loop | The loop has too many instructions before optimization. Write a vector sum out in the constructor (`vector3 arm(a.x - b.x, ...)`) in place of `a - b` | `CActor::Update` |
+| `x += v` or `x.Dot(v)` on a member: y and z are loaded in another order and other registers | An inline accessor that returns the member by reference (`EditMove() -= ...`, `Position() + move`) | `CActor::Update` (28 instructions) |
+| A static struct is addressed as `symbol+12`, retail uses `addi r7,r30,12` | Fill the struct in one member function of its own (`s_update.Start(*this)`) | `CActor::Update` (30 instructions) |
+| Retail reads the end of a list again at each step of a loop, ours once | `end()` as inline member of the list, called on the member itself, not through a local reference | `CActor::Update` |
+| A product of quaternions: other registers in all 30 instructions | A named result that is filled in the order w, x, y, z | `CActor::Update` |
+| The constant for a static vector is loaded late, just before the stores | Clear it in an inline function of its own | `UpdateBasicPhysics` 433/433 |
+| A zero register is shared by two arms that end in the same test and body | The original wrote test and body in both arms; the compiler merged them. Put the vector temporary in an inline helper, so that both copies use the same stack slots | `HandleCollisionToActor` 611/611 |
+| `li rN,0` stands after the `cmpwi` of a null test, not before it (or the reverse) | `Get() ? p->Accessor() : 0` with a nested accessor, or `IsNull() ? 0 : p->member` | many functions in `actor_collision_response` |
+| `lwz r0,N(r28); mr r3,r0; cmpwi r0,0` before a call on a part of an object | The test is `parts ? parts->Part() : 0` with an inline accessor. With a plain member instead, the default goes first and the copy is gone | `fn_800C9194` 1659/1659 |
+| `subfic`/`adde`, then `lwz r3,N(r3); b; li r3,0` (value first, 0 last) | `bool none = IsNull(p); return !none ? p->Part() : 0;` with an accessor. `none ? 0 : ...` puts 0 first; a plain member gives `li r0,0` and `mr r3,r0` | `fn_800C9194` 1659/1659 |
+| `mr r3,rX` of the object is one instruction late before an assignment of a whole structure | Declare `operator=` with its usual result `T&`, not `void` | `fn_800C9194` 1659/1659 |
+| Two member loads through one pointer are in the wrong order (y before x) | No locals for the members: a pointer to their structure, and each member written where it is used | `fn_800C8D08` 136/136 |
+| Address of a vector argument is computed late, and saved registers are rotated | Pass the vector as a temporary (`f(..., vector3(0.0f, -h, 0.0f), ...)`), not as a named local | `fn_800C8D08` 136/136 |
+| A comparison appears twice with cr0 and then cr4 | An extra `int` copy of the test through an inline function that returns bool | `Turn__6CActor...` |
+| A constant differs from the decimal value by one in the last bit | The original computed it: `0.3f - 0.01f` is 0x3E947AE2, `0.29f` is 0x3E947AE1 | `fn_800C77F8` |
+## 2026-12-24: constants inside inline functions, and other order levers
+
+| Symptom in the diff | Verified source lever | Evidence |
+|---|---|---|
+| A float constant is loaded after a store or late in the block; ours loads it earlier, all else is equal | Put the statement WITH its constant in an inline function. A constant that is passed as an argument does not help | `fn_801C0E5C` 15 to 0, `fn_80249F18` 27 to 17, `fn_80249334` |
+| The old value is loaded before the factors of `value += speed * time` | Inline function `value + speed * time` with three `float` parameters | `fn_80249F18` |
+| `fsubs` of a squared distance one load later, two register pairs exchanged | Write each difference twice: `(a.x - b.x) * (a.x - b.x) + ...` | `fn_801C1AE8` 8 to 0 |
+| `addi rN,r1,X` of the first array element's field, and stores to `0(rN)`, `16(rN)`, `32(rN)`; ours stores to the stack directly | The index is a variable with known values (`side = 1; ways[side].x = ...`) | `fn_801CA1F4` 34 to 4 |
+| Loads or `li` of the start values of a loop in another order | Declare the counter before the last start value: `float a; int i = 0; int best = -1; for (; ...)` | `fn_801CA1F4` 4 to 0 |
+| A comparison stands between the stores of a neighbour's start values | Compare after the initialiser and also change the store order in it; test both together | `fn_801E6F30` 12 to 0 |
+| `cmpwi rX,4; bne`, the body, then a switch tree that starts with `bgt` on the same comparison | `if (type == 4) {...} else { switch (type) { case 4: default: ... } }` | `fn_8024A4C4` |
+| Only the spill slots of addresses are in another order | They follow the hash table of the PRE pass, whose size is half the number of instructions. A form with a few more instructions that later passes remove changes it, for example two equal case bodies | `fn_80249334` 24 to 0 |
+
+| One address or load is made a little too early and lives in a saved register across a loop | Remove the local that caches it (`lights = &self->lights`) and write the expression at each use; the compiler shares it itself | `fn_80202C7C` 355/355 |
+| A constant is stored to two members and the order of all stores around it differs | `a = b = K` stores `b` first. Try both chains with the natural order of the other stores before a search over orders | `THPPlayerOpen` 274/274 |
+| Two float registers are swapped in a function that wraps an inline function | Write the body out, with an early `return` for the range check. The inline can still be right elsewhere | `SetMaterialAlpha` 63/63 |
+| A last argument move, or a jump to the end, differs in nested `if`s | Early `return` for the failure case | `fn_80200958` |
+| A float stays in `f1` before a call without a visible use | The prototype lacks an argument: compare with the definition | `enemies_world_combat_tail` |
+| Loop with `count - saved[level]` in the test: other registers throughout | Write the expression out in each loop test, not in an inline function | `fn_8020492C` 143 to 15 (the rest is the write-gather pipe) |
+| One zero register is shared by `stb` and `stw` | An inline setter with several `int` parameters | `fn_80202C7C` 57 to 8 |
+| `u8 * float` converts with an extra `xoris` | `(uint)` before the `u8` | `fn_8020492C` |
+| Ring-buffer loop reads its index again each time | `volatile int` for the member that an interrupt changes | `fn_80206078`, `fn_80206508` |
+| `li r0,-1; stw` again for each call with a colour | A struct with one `GXColor`, built from a literal | `fn_80207100`, `fn_802072B0` |
+| Order of the pointer sums of an array element | Take the element by reference (`MeshChunk& chunk = chunks[i]`) | `CDynamicMeshResource::Load` |
+| Shifted index in `r0`, pointer in `r11`, sum in `r9`; ours ties the sum to the index | One variable takes the sums of two statements: it is then allocated globally and not tied | `fn_80203244`, `fn_802034D8`, `fn_802038C4` |
+| `mr rX,rY` of a loaded member before a loop that holds an (approved) asm block | The block does not name `"memory"`: the load is moved out of the loop and becomes a copy | the same three |
+| Approved asm: loop branch is 0x4200 and not 0x4220, or the object file is missing without a message | SN's assembler ignores the hint of `bdnz-`: write `bc 17,0,1b`. It does not know `mtgqr`: write `mtspr 912+n`. `check.py` does not see the hint, `verify_unit.py --symbol` does | the same three, `fn_80203208` |
+| `addi rN,r1,X` (address of a local object) is set just before the loop and used only after it; ours keeps a `lis` in rN instead | The test after the loop goes through an inline method: `if (!bounce.IsEmpty()) p = new C(bounce);`. Its `this` is the pseudo that gcse moves up | `fn_80070C98` 149/149 |
+| `li r6,0; li r7,0` stored in two neighbouring words, although r0 holds 0 already | One 64-bit member: `unsigned long long time` set to 0 | `fn_800708D8` 66/66 |
+| The compiler writes an object without functions and without a message | Do not put `__asm__` names on constructors, destructors and methods that the unit defines. Use the mangled names in `tools/sym_fixups.json` | `scene_materials_navigation_suite` |
+| Paired singles: built-in or assembly? | `__builtin_psq_l(p, W, GQR)` and `__builtin_psq_lu` always give `addi` and `0(rX)`; a plain load through a `mode(PS)` type gives `psq_l f,8(rX),0,0`; `__builtin_psq_st(p, value, W, GQR)` does fold the displacement. Retail `psq_lu f24,8(r20),0,6` on fixed registers is therefore probably an asm block | `fn_80203244` |

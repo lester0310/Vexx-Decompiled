@@ -20,3 +20,4 @@ updated: 2026-12-24
 - 2026-12-24: 286 of 294 exact (271 before). New: collision octree nodes, actor chain (`fn_80248AE8`, `fn_80248C18`), containers, bitmap setup, `Load3DParmsFromBuffer`, `fn_8024EE1C`.
   Open: `fn_80249334` (744), `fn_80249F18` (363) and `fn_8024A4C4` (526): start, update and drawing of one simple particle, called by `emit_simple.cpp`, no body yet; best done by whoever
   works on `load_particle`. `fn_80247F00` (3, place of `mr r3,r4`), `fn_80248020` (28), `fn_8024CB50` and `fn_8024E92C` (11, registers), `fn_8024F5F8` (11, a copy of the empty member at 8).
+- 2026-12-24: `fn_80249334`, `fn_80249F18` and `fn_8024A4C4` are exact in `src/game/simple_particle.cpp`, with `KillSimpleParticle`. This unit keeps its empty bodies until 0x80249334-0x8024ACFC is split off. They need `-mps-float`. See [simple_particle](../simple_particle/index.md).

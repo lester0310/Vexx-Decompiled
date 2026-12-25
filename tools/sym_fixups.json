@@ -263,6 +263,44 @@
    "x_bitmap::SetupBitmap"
   ]
  ],
+ "engine_audio_containers_suite.o": [
+  [
+   "sym_CPlayerObject_SpeedUsedToDetermineWalkingMode",
+   "CPlayerObject::SpeedUsedToDetermineWalkingMode"
+  ],
+  [
+   "sym_dt__Q220CNamedItemSearchTree5CNodeFv",
+   "__dt__Q220CNamedItemSearchTree5CNodeFv"
+  ],
+  [
+   "Load3DParmsFromBuffer__10SL_3DParmsPCc",
+   "SL_3DParms::Load3DParmsFromBuffer"
+  ],
+  [
+   "sym_dl__19CGameClassAllocatorPv",
+   "__dl__19CGameClassAllocatorPv"
+  ],
+  [
+   "_._10OctreeNode",
+   "fn_8024783C"
+  ],
+  [
+   "__10OctreeBase",
+   "fn_80247998"
+  ],
+  [
+   "__10OctreeNode",
+   "fn_802477E8"
+  ],
+  [
+   "DeleteChildren__10OctreeNode",
+   "fn_80247928"
+  ],
+  [
+   "SetupBitmap__8x_bitmapiiiiiiiPviiPvii",
+   "x_bitmap::SetupBitmap"
+  ]
+ ],
  "scene_level_management_suite.o": [
   [
    "CLevel_GetPreCacheFileName",
@@ -497,7 +535,7 @@
    "fn_80052B60"
   ],
   [
-   "__14ParticleObjectP5Level",
+   "__9ParticlesP5Level",
    "fn_80053A0C"
   ],
   [
@@ -753,6 +791,10 @@
   [
    "__17CPS2ShadowManager",
    "fn_80200C80"
+  ],
+  [
+   "SetTarget__17CPS2ShadowManageriP12ShadowTarget",
+   "fn_80201714"
   ],
   [
    "_._17CPS2ShadowManager",
@@ -1307,6 +1349,142 @@
   [
    "sym_nw__19CGameClassAllocatorUi",
    "__nw__19CGameClassAllocatorUi"
+  ],
+  [
+   "__17CFullscreenEffectPCc",
+   "fn_8007B84C"
+  ],
+  [
+   "_._17CFullscreenEffect",
+   "fn_8007BCE4"
+  ],
+  [
+   "__31CPrismEdgedBlurFullscreenEffect",
+   "fn_8007CA94"
+  ],
+  [
+   "_._31CPrismEdgedBlurFullscreenEffect",
+   "fn_8007CAF8"
+  ],
+  [
+   "_vt.31CPrismEdgedBlurFullscreenEffect",
+   "lbl_802A9FB0"
+  ],
+  [
+   "PreRender__31CPrismEdgedBlurFullscreenEffect",
+   "fn_8007CB28"
+  ],
+  [
+   "PostRender__31CPrismEdgedBlurFullscreenEffect",
+   "fn_8007CBA0"
+  ],
+  [
+   "Clear__31CPrismEdgedBlurFullscreenEffect",
+   "fn_8007CC04"
+  ],
+  [
+   "Display__31CPrismEdgedBlurFullscreenEffect",
+   "fn_8007C52C"
+  ],
+  [
+   "__27CRadialBlurFullscreenEffect",
+   "fn_8007D124"
+  ],
+  [
+   "_._27CRadialBlurFullscreenEffect",
+   "fn_8007D188"
+  ],
+  [
+   "_vt.27CRadialBlurFullscreenEffect",
+   "lbl_802AA000"
+  ],
+  [
+   "PreRender__27CRadialBlurFullscreenEffect",
+   "fn_8007D1B8"
+  ],
+  [
+   "PostRender__27CRadialBlurFullscreenEffect",
+   "fn_8007D230"
+  ],
+  [
+   "Clear__27CRadialBlurFullscreenEffect",
+   "fn_8007D294"
+  ],
+  [
+   "Display__27CRadialBlurFullscreenEffect",
+   "fn_8007CC5C"
+  ],
+  [
+   "__25CSuckHoleFullscreenEffectf",
+   "fn_8007D2EC"
+  ],
+  [
+   "_._25CSuckHoleFullscreenEffect",
+   "fn_8007D890"
+  ],
+  [
+   "_vt.25CSuckHoleFullscreenEffect",
+   "lbl_802AA050"
+  ],
+  [
+   "PreRender__25CSuckHoleFullscreenEffect",
+   "fn_8007D990"
+  ],
+  [
+   "PostRender__25CSuckHoleFullscreenEffect",
+   "fn_8007DB9C"
+  ],
+  [
+   "Set__25CSuckHoleFullscreenEffecti",
+   "fn_8007DDA8"
+  ],
+  [
+   "Clear__25CSuckHoleFullscreenEffect",
+   "fn_8007DE6C"
+  ],
+  [
+   "Display__25CSuckHoleFullscreenEffect",
+   "fn_8007DE68"
+  ],
+  [
+   "Reset__25CSuckHoleFullscreenEffect",
+   "fn_8007D648"
+  ],
+  [
+   "SetCoordinateTarget__25CSuckHoleFullscreenEffectffi",
+   "fn_8007DDB0"
+  ],
+  [
+   "__26CWaterWarpFullscreenEffect",
+   "fn_8007DE70"
+  ],
+  [
+   "_._26CWaterWarpFullscreenEffect",
+   "fn_8007E70C"
+  ],
+  [
+   "_vt.26CWaterWarpFullscreenEffect",
+   "lbl_802AA0A0"
+  ],
+  [
+   "PreRender__26CWaterWarpFullscreenEffect",
+   "fn_8007E188"
+  ],
+  [
+   "PostRender__26CWaterWarpFullscreenEffect",
+   "fn_8007E390"
+  ],
+  [
+   "Clear__26CWaterWarpFullscreenEffect",
+   "fn_8007E7E4"
+  ],
+  [
+   "Update__26CWaterWarpFullscreenEffect",
+   "fn_8007E588"
+  ],
+  [
+   "_._4view",
+   "fn_8001166C"
   ]
  ],
  "scene_paths_physics_suite.o": [
@@ -1377,32 +1555,92 @@
  ],
  "scene_materials_navigation_suite.o": [
   [
-   "sym_CAmbientVolumeManager_DefaultVolume",
+   "__13CLightManager",
+   "fn_800708D8"
+  ],
+  [
+   "Reset__13CLightManager",
+   "fn_800709E0"
+  ],
+  [
+   "_._13CLightManager",
+   "fn_80070AF8"
+  ],
+  [
+   "SetPosition__13CLightManager",
+   "fn_80070B74"
+  ],
+  [
+   "SetLights__13CLightManager",
+   "fn_80070B78"
+  ],
+  [
+   "SetMeshType__13CLightManager",
+   "fn_80070B7C"
+  ],
+  [
+   "Update__13CLightManager",
+   "fn_80070B80"
+  ],
+  [
+   "GetLights__13CLightManager",
+   "fn_80070B84"
+  ],
+  [
+   "DefaultVolume__13CLightManageri",
    "CAmbientVolumeManager::DefaultVolume"
   ],
   [
-   "sym_CBaseTexture_Load",
-   "CBaseTexture::Load"
+   "_._11CVolumeNode",
+   "fn_80070C20"
   ],
   [
-   "sym_CBaseTextureStage_Load",
-   "CBaseTextureStage::Load"
+   "CreateByParsing__9CMaterialR15CTextFileParser",
+   "fn_80070C98"
   ],
   [
-   "sym_CMaterialManager_LoadImageFile",
-   "CMaterialManager::LoadImageFile"
+   "_._9CMaterial",
+   "fn_80070EEC"
   ],
   [
-   "sym_CMaterialManager_SetupDefaultMaterial",
-   "CMaterialManager::SetupDefaultMaterial"
+   "__9CMaterialPCc",
+   "fn_80070F60"
   ],
   [
-   "sym_CMaterialManager_DeferredPreRender",
-   "CMaterialManager::DeferredPreRender"
+   "ParseProperty__9CMaterialR15CTextFileParser",
+   "fn_80070FE4"
   ],
   [
-   "sym_CMaterialManager_DeleteMaterial",
-   "CMaterialManager::DeleteMaterial"
+   "Apply__9CMaterialR6CActorT1",
+   "fn_80071034"
+  ],
+  [
+   "Apply2__9CMaterialRC6CActorR6CActor",
+   "fn_80071038"
+  ],
+  [
+   "__10CMaterials",
+   "fn_80071118"
+  ],
+  [
+   "_._10CMaterials",
+   "fn_8007114C"
+  ],
+  [
+   "__Q25x_std14materials_baseRCQ25x_std9allocator",
+   "fn_8022DC90"
+  ],
+  [
+   "_._Q25x_std14materials_base",
+   "fn_8022DBF4"
+  ],
+  [
+   "_vt.13CLightManager",
+   "lbl_802A9C08"
+  ],
+  [
+   "_vt.9CMaterial",
+   "lbl_802A9C50"
   ]
  ],
  "bosses_yabu_final_encounter.o": [
@@ -2938,6 +3176,46 @@
   ]
  ],
  "actor_hierarchy_behavior_suite.o": [
+  [
+   "__11CGroundInfo",
+   "__ct__11CGroundInfoFv"
+  ],
+  [
+   "_._11CGroundInfo",
+   "__dt__11CGroundInfoFv"
+  ],
+  [
+   "_._12CActorShadow",
+   "fn_800FEBFC"
+  ],
+  [
+   "_._13CPathFollower",
+   "fn_80110F04"
+  ],
+  [
+   "_._14CActorDrawInfo",
+   "fn_800FE1F8"
+  ],
+  [
+   "_._16CDamageBehaviour",
+   "fn_801020A8"
+  ],
+  [
+   "_._9CAutoSpin",
+   "fn_80100510"
+  ],
+  [
+   "_._Q212CActorTimers6Timers",
+   "fn_0x8022F88C"
+  ],
+  [
+   "_vt.13CPathFollower",
+   "lbl_802AF7D8"
+  ],
+  [
+   "_vt.20CPrecisePathFollower",
+   "lbl_802AF710"
+  ],
   [
    "beginParticles",
    "begin__Q25x_std92list<Q26CActor21CParticleOwnedByActor,Q25x_std43allocator<Q26CActor21CParticleOwnedByActor>>Fv"
@@ -8991,6 +9269,30 @@
  ],
  "material_manager.o": [
   [
+   "Load__16CMaterialManagerR3IffP13CMaterialListPCQ25x_std7stringsP13CMeshResource9mesh_typeP11CAnimTimers",
+   "fn_80072F58"
+  ],
+  [
+   "DeferredBegin__16CMaterialManagerPC19CDeferredRenderBasei",
+   "fn_80073B48"
+  ],
+  [
+   "DeferredEnd__16CMaterialManager",
+   "fn_80073C78"
+  ],
+  [
+   "GetTextureFromMaterial__C16CMaterialManageriii",
+   "fn_80073E90"
+  ],
+  [
+   "LoadTexture__16CMaterialManagerPCcP13CMeshResourcei",
+   "fn_80073FB4"
+  ],
+  [
+   "Load__16CMaterialManagerR3IffPPiPiPCQ25x_std7stringsP13CMeshResource9mesh_type",
+   "fn_80072B88"
+  ],
+  [
    "Update__11CUVModifier",
    "fn_800711DC"
   ],
@@ -13700,12 +14002,6 @@
    "MiniGame::CJinxedMiniGameAI::GetMiniGameRef"
   ]
  ],
- "motion_blur_render.o": [
-  [
-   "__builtin_new",
-   "__nw__FUi"
-  ]
- ],
  "prism_blur.o": [
   [
    "__builtin_new",
@@ -13771,6 +14067,10 @@
   ]
  ],
  "motion_blur_draw.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
   [
    "_._4view",
    "fn_8001166C"
@@ -13963,6 +14263,14 @@
   ]
  ],
  "save_files_front.o": [
+  [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ],
   [
    "sym_CTreeFileManager_Read",
    "CTreeFileManager::Read"

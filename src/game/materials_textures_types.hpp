@@ -12,6 +12,7 @@ class CGame;
 class CMeshResource;
 class CMaterial;
 class CMaterialManager;
+class CDeferredClient;
 class CTextFileParser;
 struct CProperty;
 
@@ -27,7 +28,7 @@ const int& x_min(const int&, const int&) __asm__("fn_8022F1F8");
 uint x_strlen(const char* text) __asm__("x_strlen__FPCc");
 char* x_strcpy(char* to, const char* from) __asm__("x_strcpy__FPcPCc");
 char* x_strcat(char* to, const char* from) __asm__("x_strcat__FPcPCc");
-char* x_strstr(char* text, const char* part) __asm__("x_strstr__FPCcT0");
+char* x_strstr(const char* text, const char* part) __asm__("x_strstr__FPCcT0");
 int x_strcmp(const char* a, const char* b) __asm__("x_strcmp__FPCcT0");
 void x_memset(void* to, int value, int size) __asm__("x_memset__FPvii");
 void* x_memcpy(void* to, const void* from, int size) __asm__("x_memcpy_pointer");
@@ -78,6 +79,10 @@ public:
 class strings : public vector_base<string*> {};
 }
 
+template <class T> inline void DeleteAll(T first, T last) {
+    for (; first != last; ++first)
+        delete *first;
+}
 class CGameClassAllocator {
 public:
     void* operator new(uint size);
@@ -88,6 +93,8 @@ public:
 
 struct vector2 {
     float x, y;
+    vector2() {}
+    vector2(float x_, float y_) : x(x_), y(y_) {}
     void Set(float x_, float y_) {
         x = x_;
         y = y_;
@@ -119,11 +126,11 @@ public:
     void exitForm() __asm__("exitForm__3IffPointer");
     void exitChunk() __asm__("exitChunk__3IffFv");
     int chunkLength() __asm__("chunkLength__3IffFv");
-    int read(int* values, int count) __asm__("readS32_pointer");
-    int read(uint* values, int count) __asm__("fn_800B402C");
-    int read(float* values, int count) __asm__("readF32_pointer");
-    int read(uint64* values, int count) __asm__("fn_800B4050");
-    int read(char* text, int count) __asm__("fn_800B4098");
+    void read(int* values, int count) __asm__("readS32_pointer");
+    void read(uint* values, int count) __asm__("fn_800B402C");
+    void read(float* values, int count) __asm__("readF32_pointer");
+    void read(uint64* values, int count) __asm__("fn_800B4050");
+    void read(char* text, int count) __asm__("fn_800B4098");
 
     int countChunks(const char* id) {
         int count = 0;
@@ -208,7 +215,7 @@ public:
     TResourceHandle(const TResourceHandle& other) : id(other.id), manager(other.manager) { manager->AddReference(id); }
     ~TResourceHandle() { manager->RemoveReference(id); }
     TResourceHandle& operator=(const TResourceHandle& other) {
-        if (this != &other) {
+        if (&other != this) {
             manager->RemoveReference(id);
             manager = other.manager;
             id = other.id;
@@ -272,7 +279,7 @@ public:
     CMeshResource* meshResource;            // 36
     // 40: table of virtual functions
 
-    CBaseTexture(CMeshResource* resource);
+    CBaseTexture(CMeshResource* resource = 0);
     CBaseTexture(x_bitmap* bitmap);
     virtual ~CBaseTexture();                                                // 1
     virtual int Load(const char* path, int mode);                           // 2
@@ -295,12 +302,12 @@ public:
         return bitmap;
     }
     // The bitmap, after it is registered in video memory.
-    x_bitmap* ReadyBitmap(int index) {
-        x_bitmap* bitmap = BitmapPointer(index);
+    static x_bitmap* Ready(x_bitmap* bitmap) {
         if (bitmap && bitmap->textureId == -1 && !lbl_802A4AD4)
             fn_8000D15C(bitmap);
         return bitmap;
     }
+    x_bitmap* ReadyBitmap(int index) { return Ready(BitmapPointer(index)); }
     bool IsLoaded() const {
         if (bitmaps)
             return true;
@@ -314,13 +321,14 @@ public:
 };
 class CRenderTargetTexture : public CBaseTexture {
 public:
-    CRenderTargetTexture() : CBaseTexture((CMeshResource*)0) {}
+    CRenderTargetTexture();
     virtual ~CRenderTargetTexture();
 };
 // What LoadedCallback needs to know.
 struct BitmapRequest {
     CBaseTexture* texture;
     int index;                              // 4
+    ~BitmapRequest() {}
     BitmapRequest(CBaseTexture* texture_, int index_) : texture(texture_), index(index_) {}
 };
 
@@ -346,7 +354,21 @@ public:
         value.x = 0.0f;
     }
     void Update();
-    void Load(Iff& iff);
+    void Load(Iff& iff) {
+        int number;
+        float unused;
+        iff.read(&number, 1);
+        type = number;
+        iff.read(&number, 1);
+        function = number;
+        iff.read(&speed.x, 2);
+        iff.read(&frequency.x, 2);
+        iff.read(&unused, 1);
+        iff.read(&amplitude, 1);
+        iff.read(&offset, 1);
+        value.y = 0.0f;
+        value.x = 0.0f;
+    }
     bool operator==(const CUVModifier& other) const {
         return *reinterpret_cast<const int*>(this) == *reinterpret_cast<const int*>(&other) && speed == other.speed &&
                frequency == other.frequency && amplitude == other.amplitude && offset == other.offset &&
@@ -395,6 +417,7 @@ public:
     }
 };
 
+extern "C" CBaseTextureStage* fn_8022F07C(CBaseTextureStage* first, CBaseTextureStage* last, CBaseTextureStage* to);   // x_std::copy
 class CBaseRenderStage : public CGameClassAllocator {
 public:
     short shader;                           // 2
@@ -415,7 +438,18 @@ public:
             return stages[i].texture;
         return -1;
     }
+    CBaseTextureStage* TextureStage(int i) const { if (i >= 0 && i < stageCount && stages) return &stages[i]; return 0; }
     inline void SetTextureIndex(int i, int texture);
+    void SetStageCount(int count) {
+        if (count > stageCount) {
+            CBaseTextureStage* larger = new CBaseTextureStage[count];
+            if (stages)
+                fn_8022F07C(stages, stages + stageCount, larger);
+            delete[] stages;
+            stages = larger;
+        }
+        stageCount = count;
+    }
 };
 
 class CBaseMaterial : public CGameClassAllocator {
@@ -431,9 +465,9 @@ public:
     int stageCount;                         // 28
     CBaseRenderStage* stages[4];            // 32
     CBaseMaterial* nextOpaque;              // 48
-    int opaqueClients;                      // 52
+    CDeferredClient* opaqueClients;         // 52
     CBaseMaterial* nextTransparent;         // 56
-    int transparentClients;                 // 60
+    CDeferredClient* transparentClients;    // 60
     // 64: table of virtual functions
 
     CBaseMaterial(int id);
@@ -446,7 +480,15 @@ public:
 
     void Initialize();
     void SetDefault();
+    void AddReference() {
+        killTime = -1;
+        ++references;
+    }
     void SetTextureIndex(int stage, int i, int texture);
+    CBaseRenderStage* Stage(int i) const {
+        return i < stageCount ? stages[i] : 0;
+    }
+    bool HasBlendMode(int mode) const { return blendMode == mode; }
     bool HasFlag(uint mask) const { return (flags & mask) != 0; }
 };
 
@@ -491,6 +533,30 @@ public:
     signed char unknown74;
     signed char unknown75;
     int unknown76[3];
+
+    void Begin(const CDeferredRenderBase* renderer_) {
+        next = 0;
+        renderer = renderer_;
+        flags = 0;
+        unknown8 = 0;
+        unknown20 = 0;
+        order = 0;
+        unknown28 = 0.0f;
+        unknown32 = 0;
+        alpha = 1.0f;
+        unknown74 = 0;
+        unknown40[0] = 0;
+        unknown40[1] = 0;
+        unknown40[2] = 0;
+        unknown40[3] = 0;
+        unknown40[4] = 0;
+        unknown40[5] = 0;
+        unknown40[6] = 0;
+        unknown68 = 0;
+        unknown72 = -1;
+        unknown75 = -1;
+    }
+    CDeferredClient() { fn_8003C3E8(this, 0, sizeof(CDeferredClient)); }
 };
 class CDeferredClients : public x_std::vector_base<CDeferredClient> {
 public:
@@ -535,9 +601,13 @@ struct RenderSettings {
     RenderSettings() : unknown0(4), unknown4(4), unknown8(4) {}
 };
 
-class CMaterialManager {
+// The first data of the manager; nothing that is known reads it.
+struct MaterialManagerBase {
+    int unknown0, unknown4, unknown8, unknown12;
+    MaterialManagerBase() : unknown0(0), unknown4(0), unknown8(0), unknown12(0) {}
+};
+class CMaterialManager : public MaterialManagerBase {
 public:
-    int unknown0[4];
     CBaseTexture* textures[1280];           // 16
     CBaseMaterial* materials[1824];         // 5136
     CShaders shaders;                       // 12432
@@ -561,7 +631,12 @@ public:
     int clientMaterial;                     // 12564
     int unknown12568[2];
     uint64 staticDistortion;                // 12576
-    int unknown12584[6];
+    int unknown12584;                       // four shaders or materials, -1: none
+    int unknown12588;
+    int unknown12592;
+    int unknown12596;
+    int unknown12600;
+    int unknown12604;
     RenderSettings settings;                // 12608
     // 12620: table of virtual functions
 
@@ -625,7 +700,7 @@ public:
             --textureCount;
     }
     static void KillShader(int shader, CShaders& list) {
-        if (shader >= 0 && list[shader]) {
+        if (list[shader]) {
             if (--list[shader]->references <= 0) {
                 delete list[shader];
                 list[shader] = 0;

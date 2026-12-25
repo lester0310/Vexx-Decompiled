@@ -266,6 +266,10 @@ template <class T> struct OwnedPtr {
     }
 };
 
+#define SLOT(n) virtual void Slot##n();
+#define SLOT4(n) SLOT(n##0) SLOT(n##1) SLOT(n##2) SLOT(n##3)
+#include "game/actor_hierarchy_behavior_suite_parts.hpp"
+
 struct CSphere {
     vector3 center;
     float radius;
@@ -369,8 +373,7 @@ struct CCollisionSubspace {
 static inline float Abs(float v) { return v < 0.0f ? -v : v; }
 static inline float Infinity() { return 1e30f; }
 
-struct CActorPhysics {
-    int field0;
+struct CActorPhysics : CGameClassAllocator {
     float mass;         // 4
     float inverseMass;  // 8
     float gravity;      // 12
@@ -381,13 +384,20 @@ struct CActorPhysics {
     vector3 field40;
     vector3 force;      // 52
 
+    CActorPhysics() __asm__("__ct__13CBasicPhysicsFv");
+    void Construct() __asm__("__ct__13CBasicPhysicsFv");  // the constructor, for an object that has its place
+    int ParseProperty(CTextFileParser&) __asm__("fn_8007A734");
+    static int IsProperty(const CTextFileParser&) __asm__("fn_8007B154");
     bool HasFiniteMass() const { return mass > 0.0f && mass < Infinity(); }
     float Mass() const { return mass; }
     float Friction() const { return friction; }
     float Elasticity() const { return elasticity; }
 };
-struct CActorBody {
-    int field0;
+struct CActorBody : CGameClassAllocator {
+    CActorBody() __asm__("fn_8012A600");
+    void Construct() __asm__("fn_8012A600");  // the constructor, for an object that has its place
+    int ParseProperty(CTextFileParser&) __asm__("fn_8012A628");
+    static int IsProperty(const CTextFileParser&) __asm__("fn_8012A6B0");
     float area;          // 4
     float splash;        // 8: INFERRED, factor of the vertical speed at the entry
     float buoyancy;      // 12: INFERRED
@@ -415,31 +425,70 @@ struct CGroundInfo : CGameClassAllocator {
     int words[15];
     int field68;
 };
-struct CDamageBehaviour;
-struct CActorShadow {
-    int field0;
+struct CActorShadow : CGameClassAllocator {
+    CActorShadow() __asm__("fn_800FEBC0");
+    ~CActorShadow();
+    int ParseProperty(CTextFileParser&) __asm__("fn_800FEC24");
+    int IsEmpty() const __asm__("fn_800FEBE0");
+    static int IsProperty(const CTextFileParser&) __asm__("fn_800FEC94");
     float length;    // 4
     float width;     // 8
     float strength;  // 12
     float height;    // 16
 };
 struct CActorSpecialties {
-    int field0, field4;
+    int field0;
+    OwnedPtr<vector3> spin;        // 4: speeds about the three axes
     OwnedPtr<CStepInfo> step;      // 8
     OwnedPtr<CGroundInfo> ground;  // 12
-    char field16[24];
-    CActorShadow* shadow;          // 40
-    int field44;
+    int field16;
+    int material;                  // 20
+    CHistoryItem history;          // 24
+    int field32;
+    OwnedPtr<CPathFollower> pathFollower;  // 36
+    OwnedPtr<CActorShadow> shadow;  // 40
+    CBounceBehaviour* bounce;      // 44
     CDamageBehaviour* damage;      // 48
+    OwnedPtr<CActorKeySequence> keys;  // 52
+    int field56;
+    int pathId;                    // 60
+    int field64, field68;
+    CPlatformBehaviour* platform;  // 72
+    OwnedPtr<CAutoSpin> autoSpin;  // 76
+    OwnedPtr<CInterest> interest;  // 80
 
+    void AddSpin() __asm__("fn_800FEF78");
+    void AddBounce(const CBounceBehaviour&) __asm__("fn_800FF010");
+    void AddDamage(const CDamageBehaviour&) __asm__("fn_800FF16C");
+    void AddPlatform(const CPlatformBehaviour&) __asm__("fn_800FF29C");
+    vector3* Spin() {
+        if (!spin.object) AddSpin();
+        return spin.object;
+    }
+    CPlatformBehaviour* Platform() const { return platform; }
+    CPathFollower* PathFollower() const { return pathFollower.object; }
+    CBounceBehaviour* Bounce() const { return bounce; }
+    CActorKeySequence* Keys() const { return keys.object; }
+    CAutoSpin* AutoSpin() const { return autoSpin.object; }
+    CInterest* Interest() const { return interest.object; }
     CStepInfo* Step() const { return step.Get(); }
     CGroundInfo* Ground() const { return ground.Get(); }
-    CActorShadow* Shadow() const { return shadow; }
+    CActorShadow* Shadow() const { return shadow.object; }
     CDamageBehaviour* DamagePart() const { return damage; }
 };
-struct CActorTimers {
-    int field0;
-    float hold;  // 4
+struct CActorTimers : CGameClassAllocator {
+    struct Timers {
+        int words[4];
+        ~Timers();
+    };
+    float hold;     // 4: the base takes the first word
+    float hide;     // 8
+    float time;
+    Timers timers;  // 16
+    CActorTimers() __asm__("__ct__12CActorTimersFv");
+    int ParseProperty(CTextFileParser&) __asm__("fn_800FF8EC");
+    int IsEmpty() const __asm__("fn_800FF89C");
+    static int IsProperty(const CTextFileParser&) __asm__("fn_800FF93C");
 };
 
 struct ActorListIterator {
@@ -489,8 +538,12 @@ struct CMaterialChanges {
     unsigned size() const { return last - first; }
     bool empty() const { return last <= first; }
 };
-struct CActorDrawInfo {
-    int field0;
+struct CActorDrawInfo : CGameClassAllocator {
+    CActorDrawInfo& operator=(const CActorDrawInfo&) __asm__("fn_800FE1A8");
+    CActorDrawInfo() __asm__("fn_800FE158");
+    ~CActorDrawInfo();
+    int ParseProperty(CTextFileParser&) __asm__("fn_800FE248");
+    static int IsProperty(const CTextFileParser&) __asm__("fn_800FE298");
     float alpha;      // 4
     int renderFlags;  // 8
     CMaterialChanges* materials;  // 12
@@ -500,8 +553,6 @@ struct CGeometry {
     char field0[12];
     float distance;  // 12
     char field16[72];
-#define SLOT(n) virtual void Slot##n();
-#define SLOT4(n) SLOT(n##0) SLOT(n##1) SLOT(n##2) SLOT(n##3)
     SLOT(1) SLOT(2)
     virtual void Render(const matrix4&, float);  // 3
     SLOT4(a) SLOT(b0) SLOT(b1) SLOT(b2)
@@ -559,18 +610,18 @@ struct CActorAnimation {
     CAnimationState* state;  // 12
     CAnimationState* State() const { return state; }
 };
-// INFERRED: only the distance that CActor::MoveWithStepping adds is known.
-struct CActorWave {
-    char field0[40];
-    float reach;  // 40
-};
 // INFERRED: how an actor turns under forces
-struct CActorSpin {
-    int field0;
+struct CActorSpin : CGameClassAllocator {
+    CActorSpin() __asm__("fn_80129BD0");
+    void Construct() __asm__("fn_80129BD0");  // the constructor, for an object that has its place
+    int ParseProperty(CTextFileParser&) __asm__("fn_8012A52C");
+    int IsEmpty() const __asm__("fn_8012A480");
+    static int IsProperty(const CTextFileParser&) __asm__("fn_8012A448");
     vector3 inertia;   // 4: 0 stands for an axis that nothing turns
     char field16[48];
     vector3 velocity;  // 64: about the three axes of the actor
     vector3 field76;
+    int words88[9];
     const vector3* Inertia() const { return &inertia; }
 };
 struct CActorLink {
@@ -630,12 +681,14 @@ struct CActorData : CActorPrefix, ChildLinks {
     vector3 position;           // 72
     float radius;               // 84
     CLevel* level;              // 88
-    char field92[4];
+    float updateRadius;         // 92
     float fadeStart;            // 96
     float drawRadius;           // 100
     char field104;
     unsigned char regionFlags;  // 105
-    char field106[6];
+    char field106;
+    unsigned char gridNumber;   // 107: INFERRED
+    char field108[4];
     unsigned char field112;     // 112
     unsigned char particlesSuppressed;  // 113
     char field114[2];
@@ -654,21 +707,22 @@ struct CActorData : CActorPrefix, ChildLinks {
     char field196[48];
     CSchizoRotation turn;       // 244
     CActorPhysics* physics;     // 276
-    CActorBody* body;           // 280
+    OwnedPtr<CActorBody> body;  // 280
     vector3 delta;              // 284
     vector3 shove;              // 296
     char shovedBy[12];          // 308: safe_ptr
-    CActorSpin* spin;           // 320
+    OwnedPtr<CActorSpin> spin;  // 320
     CActorAnimation* animation;  // 324
     matrix4 world;              // 328
     matrix4 inverse;            // 392
     char field456[8];
     float field464;             // 464
     char field468[16];
-    CActorDrawInfo* drawInfo;   // 484
-    char field488[12];
-    CActorWave* field500;       // 500
-    char field504[12];
+    OwnedPtr<CActorDrawInfo> drawInfo;  // 484
+    CActorUpdateInfo updateInfo;  // 488
+    OwnedPtr<CActorMotion> motion;  // 500
+    char field504[8];
+    OwnedPtr<CActorHealth> health;  // 512
     CActorTimers* timers;       // 516
     CActorAssociates* associates;    // 520
     CActorSpecialties* specialties;  // 524
@@ -677,7 +731,8 @@ struct CActorData : CActorPrefix, ChildLinks {
     int field536;
     unsigned collideMask1;      // 540
     unsigned collideMask2;      // 544
-    char field548[40];
+    unsigned ignoreMask;        // 548
+    char field552[36];
     ParticleList particles;     // 588
 };
 struct CActor : CActorData {
@@ -709,11 +764,12 @@ struct CActor : CActorData {
     bool IsRendered() const { return HasFlags(64) && active; }
     bool IsLive() const { return !fn_800D2358(this, 0x4000) && active; }
     bool HasTimers() const { return timers != 0; }
+    bool HasNoTimers() const { return timers == 0; }
     bool IsHeld() const { return HasTimers() && timers->hold != 0.0f; }
     bool HasFiniteMass() const { return physics && physics->HasFiniteMass(); }
     bool IsImmovable() const { return !physics || physics->inverseMass == 0.0f; }
-    int HasDrawInfo() const { return drawInfo ? 1 : 0; }
-    bool HasSpin() const { return spin != 0; }
+    int HasDrawInfo() const { return drawInfo.object ? 1 : 0; }
+    bool HasSpin() const { return spin.object != 0; }
     // INFERRED: flag 0x8000 lets an actor turn.
     bool CanTurn() const { return !IsHeld() && (flags & 0x8000); }
     void SetTurn(const quaternion& q) {
@@ -738,13 +794,13 @@ struct CActor : CActorData {
             angles.z += a.z;
         }
     }
-    bool HasBody() const { return body != 0; }
+    bool HasBody() const { return body.object != 0; }
     bool HasLinks() const { return links != 0; }
 
     float Mass() const { return physics ? physics->Mass() : 0.0f; }
     float Friction() const { return physics ? physics->Friction() : 0.0f; }
     float Elasticity() const { return physics ? physics->Elasticity() : 0.0f; }
-    float Density() const { return body ? body->density : 0.0f; }
+    float Density() const { return body.object ? body.object->density : 0.0f; }
     const vector3& Position() const { return position; }
     const CSphere& Sphere() const { return reinterpret_cast<const CSphere&>(position); }
     vector3& Delta() { return delta; }
@@ -778,11 +834,69 @@ struct CActor : CActorData {
         if (!none) return specialties->Step();
         return 0;
     }
-    CStepInfo* Step() const {
-        CStepInfo* step = 0;
-        if (specialties) step = specialties->step.object;
-        return step;
+    CStepInfo* Step() const { return specialties ? specialties->step.object : 0; }
+    CPlatformBehaviour* HasPlatform() const {
+        bool none = HasNoSpecialties();
+        return none ? 0 : specialties->platform;
     }
+    CPlatformBehaviour* Platform() const {
+        bool none = HasNoSpecialties();
+        return !none ? specialties->Platform() : 0;
+    }
+    CActorShadow* HasShadowPart() const {
+        bool none = HasNoSpecialties();
+        return none ? 0 : specialties->shadow.object;
+    }
+    CActorShadow* ShadowPart() const {
+        bool none = HasNoSpecialties();
+        return !none ? specialties->Shadow() : 0;
+    }
+    CPathFollower* HasPathFollower() const {
+        bool none = HasNoSpecialties();
+        return none ? 0 : specialties->pathFollower.object;
+    }
+    CPathFollower* PathFollower() const {
+        bool none = HasNoSpecialties();
+        if (!none) return specialties->pathFollower.object;
+        return 0;
+    }
+    CBounceBehaviour* HasBounce() const {
+        bool none = HasNoSpecialties();
+        return none ? 0 : specialties->bounce;
+    }
+    CBounceBehaviour* Bounce() const {
+        bool none = HasNoSpecialties();
+        return !none ? specialties->Bounce() : 0;
+    }
+    CDamageBehaviour* HasDamage() const {
+        bool none = HasNoSpecialties();
+        return none ? 0 : specialties->damage;
+    }
+    CDamageBehaviour* DamagePart() const {
+        bool none = HasNoSpecialties();
+        return !none ? specialties->DamagePart() : 0;
+    }
+    CActorKeySequence* HasKeys() const {
+        bool none = HasNoSpecialties();
+        return none ? 0 : specialties->keys.object;
+    }
+    CActorKeySequence* Keys() const {
+        bool none = HasNoSpecialties();
+        return !none ? specialties->Keys() : 0;
+    }
+    CInterest* HasInterest() const {
+        bool none = HasNoSpecialties();
+        return none ? 0 : specialties->interest.object;
+    }
+    CInterest* Interest() const {
+        bool none = HasNoSpecialties();
+        return !none ? specialties->Interest() : 0;
+    }
+    CAutoSpin* HasAutoSpin() const { return specialties ? specialties->AutoSpin() : 0; }
+    CAutoSpin* AutoSpin() const { return specialties ? specialties->AutoSpin() : 0; }
+    bool HasMotion() const { return motion.object != 0; }
+    bool HasHealth() const { return health.object != 0; }
+    bool HasDrawing() const { return drawInfo.object != 0; }
     CGroundInfo* HasGround() const {
         bool none = HasNoSpecialties();
         return none ? 0 : specialties->ground.object;
@@ -796,7 +910,7 @@ struct CActor : CActorData {
     CActorShadow* Shadow() const { return specialties ? specialties->Shadow() : 0; }
     CActorShadow* HasShadow() const {
         CActorShadow* shadow = 0;
-        if (specialties) shadow = specialties->shadow;
+        if (specialties) shadow = specialties->shadow.object;
         return shadow;
     }
     const CActorChildren& Children() const { return children; }
@@ -859,7 +973,11 @@ struct CLevel : CLevelGrids {
     CActor* camera;       // 364
 };
 struct CGameSettings {
-    char field0[52];
+    char field0[32];
+    float updateRadius;     // 32
+    float fadeStart;        // 36
+    float drawRadius;       // 40
+    char field44[8];
     float shadowFadeStart;  // 52
     float shadowDistance;   // 56
 };

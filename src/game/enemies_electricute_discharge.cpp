@@ -3,13 +3,18 @@
 // Built with -mps-float. Owns .rodata 0x80282EF4-0x80282EF8, so the constants must stay literals.
 #include "game/enemies_electricute.hpp"
 
+// INFERRED: the name. As SquaredDistance, but every difference is written twice; retail's order of the subtractions needs that.
+inline float DistanceSquared(const Vec3& a, const Vec3& b) {
+    return (a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y) + (a.z - b.z) * (a.z - b.z);
+}
+
 extern "C" {
 // 0x801C1AE8 (400 bytes)
 int fn_801C1AE8(Electricute* self) {
     Vec3 middle = self->Position();
     middle += __rf__17safe_ptrCFv(&self->partner)->Position();
     middle *= 0.5f;
-    if (SquaredDistance(middle, Player(self)->Position()) > lbl_8031EB88)
+    if (DistanceSquared(middle, Player(self)->Position()) > lbl_8031EB88)
         return 0;
     Vec3 way = __rf__17safe_ptrCFv(&self->partner)->Position();
     way -= self->Position();
