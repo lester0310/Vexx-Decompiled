@@ -9,7 +9,7 @@ extern "C" {
 extern int lbl_802A6488; // number of ray tests
 extern int lbl_802A648C; // number of ray tests that ended at the plane
 
-bool FindCollisionWithRay__Q215CollisionOctree5CFaceCFR10CCollisionRC7vector3RC7vector3(const Face* self, Collision& collision, const vector3& start, const vector3& movement) {
+bool FindCollisionWithRay__Q215CollisionOctree5CFaceCFR10CCollisionRC7vector3RC7vector3(const Face* self, CCollision& collision, const vector3& start, const vector3& movement) {
     vector3 projected;
     bool found = false;
     float fraction = 0.0f;
@@ -23,7 +23,7 @@ bool FindCollisionWithRay__Q215CollisionOctree5CFaceCFR10CCollisionRC7vector3RC7
         ++lbl_802A648C;
         return false;
     }
-    if (lbl_802A6478 && (self->m_flagBytes[1] & lbl_802A6478))
+    if (lbl_802A6478 && (self->m_flagBytes[Face::KINDS_BYTE] & lbl_802A6478))
         return false;
 
     bool isAtPlane = false;
@@ -69,10 +69,10 @@ bool FindCollisionWithRay__Q215CollisionOctree5CFaceCFR10CCollisionRC7vector3RC7
             found = true;
     }
     if (found) {
-        collision.Reset(0, self);
-        collision.m_normal = self->m_normal;
-        collision.m_fraction = fraction;
-        collision.m_touchPoint = point;
+        Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(&collision, 0, self);
+        collision.m_contact.m_normal = self->m_normal;
+        collision.m_contact.m_fraction = fraction;
+        collision.m_contact.m_touchPoint = point;
     }
     return found;
 }

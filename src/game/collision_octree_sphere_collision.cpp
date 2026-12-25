@@ -34,7 +34,7 @@ bool MovingSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSe
 // Intersection::MovingSphereCollidesWithPoint
 bool MovingSphereCollidesWithPoint__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3fRC7vector3(Contact& contact, const vector3& start, const vector3& movement, float radius, const vector3& point);
 
-bool FindCollisionFromSphere__Q215CollisionOctree5CFaceCFR10CCollisionRC11CSphereCast(const Face* self, Collision& collision, const SphereCast& cast) {
+bool FindCollisionFromSphere__Q215CollisionOctree5CFaceCFR10CCollisionRC11CSphereCast(const Face* self, CCollision& collision, const SphereCast& cast) {
     vector3 center;
     vector3 projected;
     float fraction = 0.0f;
@@ -51,7 +51,7 @@ bool FindCollisionFromSphere__Q215CollisionOctree5CFaceCFR10CCollisionRC11CSpher
         ++lbl_802A6494;
         return false;
     }
-    if (lbl_802A6478 && (self->m_flagBytes[1] & lbl_802A6478))
+    if (lbl_802A6478 && (self->m_flagBytes[Face::KINDS_BYTE] & lbl_802A6478))
         return false;
 
     if (startDistance <= radius) {
@@ -67,10 +67,10 @@ bool FindCollisionFromSphere__Q215CollisionOctree5CFaceCFR10CCollisionRC11CSpher
     bool testEdges = false;
     bool found = self->IsInside(projected, *self->m_vertices[0], *self->m_vertices[1], *self->m_vertices[2], 0.01f);
     if (found) {
-        collision.Reset(0, self);
-        collision.m_normal = self->m_normal;
-        collision.m_fraction = fraction;
-        collision.m_touchPoint = projected;
+        Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(&collision, 0, self);
+        collision.m_contact.m_normal = self->m_normal;
+        collision.m_contact.m_fraction = fraction;
+        collision.m_contact.m_touchPoint = projected;
     } else {
         testEdges = true;
     }
@@ -109,8 +109,8 @@ bool FindCollisionFromSphere__Q215CollisionOctree5CFaceCFR10CCollisionRC11CSpher
         if (count && closest >= 0) {
             testVertices = false;
             found = true;
-            collision.Reset(&contacts[closest], self);
-            collision.m_edge = closest;
+            Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(&collision, &contacts[closest], self);
+            collision.m_targetEdge = closest;
         }
     }
     if (!found && testVertices) {
@@ -127,8 +127,8 @@ bool FindCollisionFromSphere__Q215CollisionOctree5CFaceCFR10CCollisionRC11CSpher
         }
         if (closest >= 0) {
             found = true;
-            collision.Reset(&contacts[closest], self);
-            collision.m_vertex = closest;
+            Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(&collision, &contacts[closest], self);
+            collision.m_targetVertex = closest;
         }
     }
     return found;

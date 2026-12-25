@@ -26,9 +26,16 @@ public:
     struct CFace {
         vector3 m_normal;               // 0
         const vector3* m_vertices[3];   // 12
+        // One 32-bit number from the file. The order of its parts in memory depends on the byte order of the processor.
+#ifdef TARGET_GC
         unsigned char m_byte24;         // 24
         unsigned char m_flags;          // 25
         unsigned short m_materialIndex; // 26: counted from 1
+#else
+        unsigned short m_materialIndex;
+        unsigned char m_flags;
+        unsigned char m_byte24;
+#endif
     };
 
     const CFace* m_face;                // 0

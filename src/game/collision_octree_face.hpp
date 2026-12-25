@@ -16,21 +16,12 @@ inline vector3 operator+(const vector3& a, const vector3& b) { return vector3(a.
 inline vector3 operator-(const vector3& a, const vector3& b) { return vector3(a.x - b.x, a.y - b.y, a.z - b.z); }
 inline vector3 operator*(const vector3& v, float s) { return vector3(v.x * s, v.y * s, v.z * s); }
 
+#include "game/collision_record.hpp"
+
 struct Face;
-struct Collision {
-    int words0[5];
-    float m_fraction;     // 20
-    vector3 m_touchPoint; // 24
-    vector3 m_normal;     // 36
-    int words48[10];
-    int m_vertex;         // 88
-    int m_edge;           // 92
-
-    void Reset(const void* contact, const Face* face) __asm__("Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace");
-};
-
 extern "C" {
 extern unsigned char lbl_802A6478; // kinds of faces that do not collide
+void Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(CCollision*, const void* contact, const Face* face);
 }
 
 struct Face {
@@ -40,6 +31,12 @@ struct Face {
         unsigned int m_flags;     // 24
         unsigned char m_flagBytes[4];
     };
+    // The kinds are bits 16 to 23 of the flags. Which byte that is depends on the byte order of the processor.
+#ifdef TARGET_GC
+    enum { KINDS_BYTE = 1 };
+#else
+    enum { KINDS_BYTE = 2 };
+#endif
 
     // Is the point inside the edge from a to b, or at most `radius` away from it?
     bool IsInsideEdge(const vector3& point, const vector3& a, const vector3& b, float radius) const {

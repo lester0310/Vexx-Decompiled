@@ -94,6 +94,9 @@ void CCollisionOctree::Render(color col) const
 {
 }
 
+// The size of a pointer as a shift. Retail has a shift here, and a plain index gives other instructions.
+enum { POINTER_SHIFT = sizeof(void*) == 8 ? 3 : 2 };
+
 void CCollisionOctree::SetMaterial(CCollision& collision) const
 {
     const CollisionOctree::CFace* face = (const CollisionOctree::CFace*)collision.m_face;
@@ -103,10 +106,9 @@ void CCollisionOctree::SetMaterial(CCollision& collision) const
     if (m_Materials == 0) return;
     struct VectorHead { void* p; CMaterial** start; CMaterial** finish; };
     VectorHead* vec = (VectorHead*)m_Materials;
-    s32 count = (s32)vec->finish - (s32)vec->start;
-    count >>= 2;
+    s32 count = vec->finish - vec->start;
     if (matIndex > count) return;
-    CMaterial* mat = *(CMaterial**)((char*)vec->start + ((matIndex - 1) << 2));
+    CMaterial* mat = *(CMaterial**)((char*)vec->start + ((matIndex - 1) << POINTER_SHIFT));
     collision.m_material = mat;
     collision.m_materialTypes = mat->m_MaterialTypes;
 }
@@ -126,10 +128,9 @@ bool CCollisionOctree::FindCollisionFromRay(CCollision& collision,
         if (m_Materials == 0) return res;
         struct VectorHead { void* p; CMaterial** start; CMaterial** finish; };
         VectorHead* vec = (VectorHead*)m_Materials;
-        s32 count = (s32)vec->finish - (s32)vec->start;
-        count >>= 2;
+        s32 count = vec->finish - vec->start;
         if (matIndex > count) return res;
-        CMaterial* mat = *(CMaterial**)((char*)vec->start + ((matIndex - 1) << 2));
+        CMaterial* mat = *(CMaterial**)((char*)vec->start + ((matIndex - 1) << POINTER_SHIFT));
         collision.m_material = mat;
         collision.m_materialTypes = mat->m_MaterialTypes;
     }

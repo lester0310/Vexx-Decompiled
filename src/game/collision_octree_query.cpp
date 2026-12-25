@@ -1,4 +1,5 @@
 #include "game/Q_CollisionOctree.hpp"
+#include "game/game_allocator.hpp"
 
 namespace x_std
 {
@@ -59,7 +60,7 @@ float CCollisionOctree::SignedDistanceToBoundary(const COneWayOctree<CCollisionO
             {
                 maxDist = SignedDistanceToBoundary(child, point, maxDist);
             }
-        } while ((s32)childPtr <= (s32)endChild);
+        } while ((game_ptrdiff_t)childPtr <= (game_ptrdiff_t)endChild);
         return maxDist;
     }
 
@@ -277,7 +278,7 @@ extern "C" bool FindCollisionFromSphere__16CCollisionOctreeFR10CCollisionPC37COn
                             }
                         }
                     }
-                } while ((s32)childPtr <= (s32)endChild);
+                } while ((game_ptrdiff_t)childPtr <= (game_ptrdiff_t)endChild);
             }
             else
             {

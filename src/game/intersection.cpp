@@ -198,6 +198,11 @@ int MovingSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSeg
     float lengthSquared = edge.LengthSquared();
     float motionSquared = motion.LengthSquared();
     m_DebugCountForMovingSphereCollidesWithLine__12Intersection++;
+#ifndef TARGET_GC
+    // A bug of the original: it does not set this for a moving sphere, but the test of a face reads it, and so gets what
+    // was left on the stack. A port has to set it. The value is a guess: 1 lets the face test its corners.
+    contact.nearSegment = 1;
+#endif
     if (motionSquared <= Square(0.001f)) {
         hit = FixedSphereCollidesWithLine__12IntersectionFRQ212Intersection23CSphereToSegmentContactRC7vector3fRC7vector3RC7vector3(contact, center, radius, a, b);
     } else if (lengthSquared <= Square(0.001f)) {

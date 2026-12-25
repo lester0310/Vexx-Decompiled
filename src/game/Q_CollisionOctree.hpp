@@ -223,8 +223,14 @@ namespace CollisionOctree
         // Layout: 28 bytes (0x1C)
         vector3              m_Normal;           // 0x00 - 0x0C (12 bytes)
         const vector3*       m_Vertices[3];      // 0x0C - 0x18 (12 bytes)
+        // One 32-bit number from the file. The order of its halves in memory depends on the byte order of the processor.
+#ifdef TARGET_GC
         u16                  m_Flags;            // 0x18 - 0x1A (2 bytes)
         u16                  m_MaterialIndex;    // 0x1A - 0x1C (2 bytes)
+#else
+        u16                  m_MaterialIndex;
+        u16                  m_Flags;
+#endif
     };
 
     // Debug instrumentation counters (0x802A6480..0x802A64B4)

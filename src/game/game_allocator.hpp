@@ -1,11 +1,16 @@
 #ifndef GAME_GAME_ALLOCATOR_HPP
 #define GAME_GAME_ALLOCATOR_HPP
 typedef __SIZE_TYPE__ game_size_t;
+typedef __PTRDIFF_TYPE__ game_ptrdiff_t; // a signed number that can hold a pointer
 #ifdef TARGET_GC
 #define VEXX_ALLOC_NOEXCEPT
 #else
 // The observed dispatch returns the backend result unchanged, including null.
+#if __cplusplus >= 201103L
 #define VEXX_ALLOC_NOEXCEPT noexcept
+#else
+#define VEXX_ALLOC_NOEXCEPT throw()
+#endif
 #endif
 
 // Three virtual slots observed at vtable offsets 8, 16, and 24 on ProDG.
