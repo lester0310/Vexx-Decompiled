@@ -221,6 +221,7 @@ struct CParticle {
     char unknown28[8];
     Vec3 velocity;              // 36
     Vec3 Position() const { return position; }
+    const Vec3& Velocity() const { return velocity; }
 };
 
 struct MaterialManagerData { char unknown0[12496]; int defaultMaterial; char unknown12500[120]; };
@@ -1548,13 +1549,12 @@ void fn_8008004C(CSoundsData* self, const CActor* microphone, const CParticle* p
                     sym_CSoundManager_StopAudioObject(_g_Game->soundManager, sound->audio, -1.0f);
                     sound->state = CSoundList::StateWaiting;
                 }
-                Vec3 position = particle->Position();
-                source.position.x = position.x + sound->offset.x;
-                source.position.y = position.y + sound->offset.y;
-                source.position.z = position.z + sound->offset.z;
-                source.velocity.x = particle->velocity.x;
-                source.velocity.y = particle->velocity.y;
-                source.velocity.z = particle->velocity.z;
+                source.position.x = particle->Position().x + sound->offset.x;
+                source.position.y = particle->Position().y + sound->offset.y;
+                source.position.z = particle->Position().z + sound->offset.z;
+                source.velocity.x = particle->Velocity().x;
+                source.velocity.y = particle->Velocity().y;
+                source.velocity.z = particle->Velocity().z;
                 AAA_Set3DParameterModulatorValue(sound->audio, 0, &source.position);
                 AAA_Set3DParameterModulatorValue(sound->audio, 1, &source.velocity);
                 ++sound;
