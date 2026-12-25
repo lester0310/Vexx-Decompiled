@@ -1,4 +1,5 @@
 // Vexx (GJXP51) - link events, last part of scene_particles_link_events_suite: 0x8006AFA8 - 0x8006C578.
+// Owns .rodata 0x8026068C-0x802606B4.
 // The original source file continues into the next suite (its other inline functions are there).
 
 #include "game/particles_tail_types.hpp"

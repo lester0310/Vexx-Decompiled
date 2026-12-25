@@ -694,6 +694,7 @@ game/scene_particles_link_events_suite.cpp:
 
 game/link_events_tail.cpp:
 	.text       start:0x8006AFA8 end:0x8006C578
+	.rodata     start:0x8026068C end:0x802606B4
 
 game/link_events_part2.cpp:
 	.text       start:0x8006C578 end:0x800708D8
