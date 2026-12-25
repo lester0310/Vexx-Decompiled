@@ -35,6 +35,12 @@ stubs first; 4 functions verified exact, the rest near-matches pending.
   different saved registers), `fn_8024335C` (removal of a value from a list; the comparison of iterators in retail goes through a 0/1 value in `cr7`), and
   `Reduce`, which has the same comparison. Not written: resizing with an element that holds strings (`fn_8023F1C8`, `fn_80241CFC`), `fn_80243278`,
   `fn_8024342C`, `fn_802438DC`, `fn_802458C8`, `fn_80245BF4` (bit reader) and the longer ones.
+- 2026-12-24 (constants): the unit cannot own `.rodata`: its functions are shared copies, and their constants stand with earlier files in four places. The double and 255.0f of `fn_8023F274` go to 0x80267CD0
+  with a `"rodata"` entry in `tools/sym_fixups.json`; the others are read by their labels (0x80269234, 0x8026A9C4-0x8026A9D0, 0x8026A9E0). `lbl_80269234` must be declared as an array, or its load moves up in `fn_80243AEC`.
+  The two sections `.gnu.linkonce.t` are gone (declared specialization of `~vector<int>`, another assembler name for `safe_ptr<CActor>::operator CActor*`). Still 197 of 198.
+  **What blocks it:** `fn_80245BF4`, and the *order of the functions*, which `check.py` does not show because it compares by name. Our object has the functions in the order in which the compiler makes the
+  templates, retail in the order of the linker, and ours has 8 functions more (`Next`/`Prev` of the inline lists and others): `verify_unit.py` stops with "symbol count target=198 compiled=206".
+  The unit must be split into small units, or its functions put in the order of retail, before it can be linked.
 
 ## Blockers
 

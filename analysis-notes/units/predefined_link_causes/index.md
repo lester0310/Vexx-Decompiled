@@ -16,6 +16,8 @@ Conditions such as the time of day.
 ## Attempts
 
 - 2026-12-24: no change (3/4).
+- 2026-12-24 (constants): the unit owns `.rodata` 0x8025C738-0x8025C918 in `splits.txt`; every word equals retail and `verify_unit.py` gives 3/4. The property lists of the cause classes and the table
+  of time range changes are defined here; `link_event_parameters` reads them. Only `fn_8005B898` (time of day range) blocks it.
 
 ## Blockers
 

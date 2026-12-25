@@ -660,9 +660,11 @@ game/level_fragments.cpp:
 
 game/particle_container.cpp:
 	.text       start:0x80052FE8 end:0x80053C28
+	.rodata     start:0x8025A768 end:0x8025A8A8
 
 game/pre_cache_manager.cpp:
 	.text       start:0x80053C28 end:0x80056184
+	.rodata     start:0x8025A918 end:0x8025B0DC
 
 game/link.cpp:
 	.text       start:0x80056184 end:0x80057438
@@ -689,6 +691,7 @@ game/post_effect_link_events.cpp:
 
 game/predefined_link_causes.cpp:
 	.text       start:0x8005B6F0 end:0x8005BD80
+	.rodata     start:0x8025C738 end:0x8025C918
 
 game/link_event_parameters.cpp:
 	.text       start:0x8005BD80 end:0x80063790
@@ -710,6 +713,7 @@ game/scene_materials_navigation_suite.cpp:
 
 game/material_manager.cpp:
 	.text       start:0x800711DC end:0x800756FC
+	.rodata     start:0x80260B10 end:0x80260C68
 
 game/nav_data.cpp:
 	.text       start:0x800756FC end:0x800769AC
@@ -885,9 +889,12 @@ game/bit_array.cpp:
 
 game/text_file.cpp:
 	.text       start:0x800AFA60 end:0x800B17C8
+	.rodata     start:0x80266B38 end:0x80266CA0
 
 game/font.cpp:
 	.text       start:0x800B17F8 end:0x800B2C2C
+	.rodata     start:0x80266E70 end:0x80266F58
+	.bss        start:0x80309C20 end:0x80309DD8
 
 game/general_clock.cpp:
 	.text       start:0x800B2C2C end:0x800B3150
