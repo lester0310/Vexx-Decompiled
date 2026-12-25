@@ -421,6 +421,7 @@ config.libs = [
             Object(Matching, "game/schizo_rotation.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/text_file_parser.cpp"),
             Object(Matching, "game/compiled_text_file_parser.cpp"),
+            Object(Matching, "game/trajectory.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/actor_collision_response.cpp", extra_cflags=["-mps-float"]),
             Object(NonMatching, "game/actor_hierarchy_behavior_suite.cpp", extra_cflags=["-mps-float"]),
             Object(Matching, "game/actor_grid_and_links.cpp", extra_cflags=["-mps-float"]),
