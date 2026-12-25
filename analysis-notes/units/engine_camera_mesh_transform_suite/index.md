@@ -51,3 +51,12 @@ stubs first; 4 functions verified exact, the rest near-matches pending.
   because the file has its own `x_std::vector`. `String`, `StringPair`, `StringRecord` and `MeshRecord` are INFERRED names.
   Open: `fn_80243AEC` (11, order of two loads in the list links), `fn_80242AE8` (15, registers), `fn_80243278` (40, a copy constructor), `fn_80242C60` (153, `insertRange` of 48-byte
   items), `Reduce` and `erase` of the nearby actor list (inline list calls in retail), the vector of `CPartInfo` (not written), `fn_802438DC` and `fn_80245BF4` (no body yet).
+- 2026-12-24 (later): 197 of 198 exact (188 before). Written: the vector of `CPartInfo`, `Reduce` and `erase` of the nearby actor list, `fn_802438DC` (find_if over connections),
+  `fn_80242AE8`, `fn_80242C60`, `fn_80243278`, `fn_80243AEC`. The six byte views and offset casts that `lint_fakes.py` reported are struct members now.
+  - `fn_80242AE8`: two saved registers were swapped because their priorities are nearly equal (14/44 against 27/85). A separate `newSpace` variable adds one instruction
+    before register allocation and turns the order.
+  - `fn_80242C60`: `self->last - 1` instead of the local `oldLast - 1` in the backward copies.
+  - `fn_80243278` returns `self` (a constructor); the register order depended on it.
+  Open: `fn_80245BF4` (bit reader, 4 of 50 different). Only the place of `stw left` differs: retail stores it last, after `extsh`. Tried without effect: all orders of the three
+  field updates, `int` or `short` results, unsigned fields, an inline `Skip`, `left` in a local. Best idea: something makes the store of `left` later in source order than the
+  conversion to `short`, but every such form also changes the mask registers.
