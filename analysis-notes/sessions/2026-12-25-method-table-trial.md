@@ -1,12 +1,33 @@
 # Trial: a method table that the source makes (2026-12-25)
 
 Step 5b of the [naming phase](2026-12-25-naming-phase.md) asks whether method tables can come from the source. The project owner approved a trial with one table.
-Result: **yes for the source, no for the place in the image.** `CPathNode` now declares its virtual functions and the compiler makes the table; the build compares it with retail and then uses the retail bytes.
+Result: **yes.** Two classes were done, in two ways.
 
-## Why the table cannot be linked from our object
+| Class | File | Table | Bytes in the image come from |
+|---|---|---|---|
+| `CMascotInventory` | `mascot_inventory` | 0x802D0B28, 40 bytes | **our source**: the file owns them in `splits.txt` |
+| `CPathNode` | `path_node` | 0x802A9E90, 32 bytes | retail; our table is only compared with it |
 
-- ProDG puts each table in its own section (`.gnu.linkonce.d._vt.9CPathNode`). The linker script places these sections after all other `.data`, which is where the retail tables are (from 0x802A8190).
-- No unit owns a split in that block yet. A unit that has `.data` before the block and tables inside it needs the block in link order. dtk is expected to report that as a cyclic link order. This was not tried.
+## CMascotInventory: the file owns its table
+
+- The class derives from the real `CInventory` (`history_types.hpp`). Constructor, destructor and `ClearInventory` are plain C++, 3 of 3 exact in the first compile round.
+- The table is 40 bytes: 5 slots of 8 bytes, 3 of them used, no this-offsets. Slot 1 is its own destructor; slots 2 and 3 are `ItemName` and `ItemId` of `CInventory`.
+- `splits.txt` gives the unit `.data 0x802D0B28-0x802D0B50`. No compiler, flag or linker script changed.
+- The compiler puts a table in `.gnu.linkonce.d._vt.<class>`, and the linker places those after the `.data` of all objects. The rest of the block is `.data` of dtk's objects, so our table came out at
+  the end of the block (first full link: checksum wrong). Listing the sections together in the linker script did not help. The pair kind `own_vtable` renames the section to `.data`, after the comparison with retail.
+- Time: about 25 minutes, one compile round for the code, two full links.
+
+## CPathNode: why it cannot own its table
+
+dtk stops with a cyclic link order. `path_node` comes early in the code, but files after it own `.data` that is before the tables. dtk needs one order for both.
+In the original this was no problem, because the tables were a separate section that the linker placed last.
+
+## What decides where a table comes out
+
+- GCC 2.95 emits it in the file that defines the first virtual function that is not inline. If there is none, every file that uses the class emits it.
+- `#pragma interface` in a header stops this for the classes of that header (`history_types.hpp` has it). `CMascotInventory` is declared in its `.cpp`, so its table comes out there.
+- The tables are nearly in the order of the code: 373 of 423 neighbours agree. So the original seems to have made them in the same way, one file after the other.
+- With the table, the compiler also emits separate copies of inline functions of the class that need one. `CPathNode::Orientation()` was such a case.
 
 ## What was built
 
@@ -14,7 +35,7 @@ Result: **yes for the source, no for the place in the image.** `CPathNode` now d
 
 1. It reads the table that the compiler made and replaces each function by its retail address.
 2. It compares the size and every word with the retail image. A difference stops the build and deletes the object.
-3. Then it removes our copy and refers to the retail symbol.
+3. `vtable`: it removes our copy and refers to the retail symbol. `own_vtable`: our table stays, in `.data`. A unit that has other `.data` is refused for now.
 
 Test of the check: with the two virtual functions swapped, the build stopped with `_vt.9CPathNode differs from retail at word 3`. Unit tests: `tests/test_symfix_vtable.py`.
 
@@ -35,7 +56,28 @@ The table showed that `__ct__9CPathNodeFv` was on the wrong function.
 
 In `jinxed_game` the base classes had the same mistake and are corrected. The derived classes `CJinxedPathNode` (a path) and `CJinxedPathNodeLink` (a node) keep their names: those are guesses, and the PS2 names are not known.
 
-## How far this reaches
+## The other tables
 
-308 tables have a name. In 47 of them every function has a real name, and in 19 of those all functions are in one file. Those 19 are the next candidates. The others need names or class declarations first.
-A port gets normal C++ classes from this and does not need the retail table.
+The block 0x802A8190-0x802D3470 has 428 objects: 427 have the form of a method table, and 0x802AA7B0 (64 bytes) has not. None has a this-offset. Counted by script, before this trial; each table is in one group,
+and its file is taken from the first function that no other table has.
+
+| Group | Tables | Bytes |
+|---|---:|---:|
+| Ready to try (`CMascotInventory`, `CPS2Material`, `CMorphTargets` and two that first need their class in a header) | 5 | 288 |
+| All own functions in one file, but a slot has no method name | 36 | 22,752 |
+| The table has no name | 38 | 12,576 |
+| The own functions are in several of our files: needs one shared class | 230 | 105,288 |
+| Blocked by the link order (80 files): only the comparison (`vtable`) works | 115 | 31,688 |
+| No function of its own: the file is not known | 3 | 4,208 |
+
+- dtk confirmed three of the blocked and three of the free ones, plus the two classes above.
+- 309 are free one at a time, but the tables that files own must also follow the order of the code. At most about 164 fit together; the others need a better file or the comparison only.
+- A file that owns a table late in the block could block later `.data` splits of files after it. Do the table block last, or check with dtk.
+
+## Recommendation
+
+Do not move all tables for the sake of it. A port gets its tables from the C++ classes, whoever owns the bytes in this build. Useful order:
+
+1. The four that are ready.
+2. Afterwards, add a table whenever a class becomes a real C++ class anyway. The comparison with retail then proves the order of its virtual functions, also for the 115 blocked ones. It found two wrong names here.
+3. No separate campaign for the large tables (700 to 1,700 bytes) until the shared classes of actors and creatures exist.

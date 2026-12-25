@@ -2,7 +2,7 @@
 #define GAME_ENEMIES_MASCOT_HPP
 // Types of the climbing part of the player, and of the opponent in a mini game with pads (0x801EB928 - 0x801F06C4).
 //
-// CMascotInventory, CPlayerClimb and CWallClimber are names from the game. INFERRED: all other names come from what the code does.
+// CPlayerClimb and CWallClimber are names from the game. INFERRED: all other names come from what the code does.
 #include "game/creature.hpp"
 
 typedef float PairedFloat __attribute__((mode(PS)));
@@ -512,14 +512,5 @@ inline float FlatDistance(const MascotActor* a, const MascotActor* b) {
 inline float FlatDistance(const MascotActor* a, const Vec3& b) { return Square(a->position.x - b.x) + Square(a->position.z - b.z); }
 inline bool IsLow(float y, float limit) { return y < limit; }
 inline float FlatDistance(const Vec3& a, const Vec3& b) { return Square(a.x - b.x) + Square(a.z - b.z); }
-
-// INFERRED: the items that the player has.
-struct CMascotInventory {
-    int word0;
-    char* first;
-    char* last;
-    int word12;
-    const void* table;              // 16
-};
 
 #endif

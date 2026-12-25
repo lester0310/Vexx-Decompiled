@@ -7619,6 +7619,7 @@ game/enemies_wallclimber.cpp:
 
 game/mascot_inventory.cpp:
 	.text       start:0x801EB928 end:0x801EB9D8
+	.data       start:0x802D0B28 end:0x802D0B50
 
 game/player_climb_drift.cpp:
 	.text       start:0x801EB9D8 end:0x801EC214

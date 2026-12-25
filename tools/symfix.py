@@ -16,7 +16,8 @@ dropped (it would add a section to the DOL, and this ngcld crashes on /DISCARD/)
 "dtor" does the same for a _GLOBAL_.D.* stub and the object's .dtors entry.
 
 A pair ["_vt.6CActor", "__vt__6CActor", "vtable"] is for a method table that the compiler
-makes from a class. It is compared with the retail table and then replaced by it.
+makes from a class. It is compared with the retail table and then replaced by it. "own_vtable" instead: the table
+is compared and stays, because the unit owns its bytes in splits.txt.
 
 A pair [".rodata", "<retail address>", "rodata"] is for a shared inline copy whose
 constants sit with an earlier file: its code and constants then need opposite link
@@ -173,11 +174,14 @@ def table_words(data: bytes, relocations, addresses):
     return words
 
 
-def redirect_table(obj: Path, source: str, target: str):
+def redirect_table(obj: Path, source: str, target: str, own: bool = False):
     """Compare the method table `source` that the compiler made with the retail one, drop it and use `target`.
 
     The compiler puts each table in a section of its own, and the linker places these after all other data. No unit owns
-    a part of that block in splits.txt, so the retail bytes stay in use."""
+    a part of that block in splits.txt, so the retail bytes stay in use.
+
+    With `own` the unit has the table in splits.txt: the table stays, and its section becomes .data. The linker places
+    .gnu.linkonce.d after the .data of all objects, so without this the table would be at the end of the block."""
     section = ".gnu.linkonce.d." + source
     elf = bytearray(obj.read_bytes())
     shoff, = struct.unpack_from(">I", elf, 0x20)
@@ -216,6 +220,12 @@ def redirect_table(obj: Path, source: str, target: str):
     for i, (ours, theirs) in enumerate(zip(table_words(data, relocations, addresses), retail)):
         if ours != theirs:
             raise ValueError("%s differs from retail at word %d: 0x%08X, retail 0x%08X" % (source, i, ours, theirs))
+    if own:
+        if ".data" in names:
+            raise ValueError("a unit with other .data cannot own a method table yet")
+        subprocess.run([str(OBJCOPY), "--rename-section", section + "=.data", "--globalize-symbol", source,
+                        "--redefine-sym", "%s=%s" % (source, target), str(obj)], check=True)
+        return
     for i in range(symtab[5] // 16):  # the symbol becomes a reference to another object
         name, _, _, _, other, where = symbol(i)
         if cstr(symtab[6], name) == source:
@@ -275,7 +285,7 @@ def main() -> int:
         return 2
     obj = Path(sys.argv[1])
     entries = renames_for(obj)
-    pairs = [e for e in entries if not {"rodata", "stripped", "vtable"} & set(e[2:])]
+    pairs = [e for e in entries if not {"rodata", "stripped", "vtable", "own_vtable"} & set(e[2:])]
     status = rename(obj, pairs) if pairs else 0
     for _, address, *_ in (e for e in entries if "rodata" in e[2:]):
         if status == 0:
@@ -285,10 +295,10 @@ def main() -> int:
                 sys.stderr.write("symfix: %s: %s\n" % (obj, error))
                 obj.unlink()  # ninja must not take the unchecked object as built
                 status = 1
-    for source, target, *_ in (e for e in entries if "vtable" in e[2:]):  # after the renames: the table names functions
+    for source, target, flag in (e for e in entries if {"vtable", "own_vtable"} & set(e[2:])):  # after the renames: the table names functions
         if status == 0:
             try:
-                redirect_table(obj, source, target)
+                redirect_table(obj, source, target, own=flag == "own_vtable")
             except (ValueError, subprocess.CalledProcessError) as error:
                 sys.stderr.write("symfix: %s: %s\n" % (obj, error))
                 obj.unlink()  # ninja must not take the unchecked object as built

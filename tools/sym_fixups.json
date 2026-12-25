@@ -20462,8 +20462,41 @@
  ],
  "mascot_inventory.o": [
   [
-   "sym_ct__16CMascotInventoryFv",
+   "ClearInventory__16CMascotInventory",
+   "ClearInventory__16CMascotInventoryFv"
+  ],
+  [
+   "Clear__10CInventoryii",
+   "Clear__10CInventoryFii"
+  ],
+  [
+   "ItemId__C10CInventoryPCc",
+   "ItemId__10CInventoryCFPCc"
+  ],
+  [
+   "ItemName__C10CInventoryi",
+   "ItemName__10CInventoryCFi"
+  ],
+  [
+   "_._10CInventory",
+   "__dt__10CInventoryFv"
+  ],
+  [
+   "_._16CMascotInventory",
+   "__dt__16CMascotInventoryFv"
+  ],
+  [
+   "__10CInventoryi",
+   "__ct__10CInventoryFi"
+  ],
+  [
+   "__16CMascotInventory",
    "__ct__16CMascotInventoryFv"
+  ],
+  [
+   "_vt.16CMascotInventory",
+   "__vt__16CMascotInventory",
+   "own_vtable"
   ]
  ],
  "player_climb.o": [
