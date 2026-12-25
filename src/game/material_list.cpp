@@ -2,7 +2,7 @@
 // Address: 0x801275B8 - 0x80127848, 5 functions.
 
 extern "C" {
-void fn_80248F2C(void*, void*);
+void reserve__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__FUi(void*, void*);
 void reserve__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FUi(void*, void*);
 extern void* __nw__FUi(unsigned int);
 extern void __builtin_delete(void*);
@@ -62,17 +62,17 @@ int AddMaterial__13CMaterialListFPCci(void* self, const char* name, int arg3) {
     push_back__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__FRCQ213CMaterialList15CImplementation(&table->slots, &entry);
     return table->slots.Count() - 1;
 }
-extern void fn_0x80223C28(void*, void*);
-extern void fn_802490F0(void*, void*);
+extern void __ct__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FRCQ25x_std27allocator_PQ25x_std6string_(void*, void*);
+extern void __ct__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__FRCQ25x_std45allocator_Q213CMaterialList15CImplementation_(void*, void*);
 
 // 0x801276D4 (64 bytes): CMaterialList::__ct — same two-call shape as
-// CActorInstanceValues::__ct (fn_0x80223C28 at +0, fn_802490F0 at +0x10,
+// CActorInstanceValues::__ct (__ct__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FRCQ25x_std27allocator_PQ25x_std6string_ at +0, __ct__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__FRCQ25x_std45allocator_Q213CMaterialList15CImplementation_ at +0x10,
 // stack allocator refs at r1+8/r1+9); returns this.
 void* safe_material_list_ctor(void* self) {
     char a;
     char b;
-    fn_0x80223C28(self, &a);
-    fn_802490F0((char*)self + 0x10, &b);
+    __ct__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FRCQ25x_std27allocator_PQ25x_std6string_(self, &a);
+    __ct__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__FRCQ25x_std45allocator_Q213CMaterialList15CImplementation_((char*)self + 0x10, &b);
     return self;
 }
  extern void fn_80249118(void*, int);
@@ -88,11 +88,11 @@ void fn_80127714(void* self, int flag) {
 }
 
 // 0x80127768 (60 bytes): fn_80127768 — two-call wrapper: reserve__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FUi(this,
-// arg2) then fn_80248F2C(this+0x10, arg2). Same stmw r29-r31 shape as
+// arg2) then reserve__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__FUi(this+0x10, arg2). Same stmw r29-r31 shape as
 // Reserve__20CActorInstanceValuesFii.
 void fn_80127768(void* self, void* arg2) {
     reserve__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FUi(self, arg2);
-    fn_80248F2C((char*)self + 0x10, arg2);
+    reserve__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__FUi((char*)self + 0x10, arg2);
 }
 extern void* _g_pMaterialManager;
 extern void safe_delete_material(void*, void*);

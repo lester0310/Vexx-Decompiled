@@ -113,9 +113,9 @@ BaseCreatureTable* fn_801C3840(BaseCreatureTable* self, int type, int name, int 
     self->depthTask = 0;
     self->heightTask = 0;
     self->overlay = 0;
-    fn_801D3410(&self->target1312);
-    fn_801D3410(&self->target);
-    fn_801D3410(&self->target1368);
+    __ct__Q210CGeneralAi7CTargetFv(&self->target1312);
+    __ct__Q210CGeneralAi7CTargetFv(&self->target);
+    __ct__Q210CGeneralAi7CTargetFv(&self->target1368);
     lbl_802A7D0C++;
     fn_801C35DC(reinterpret_cast<BaseCreature*>(self));
     return self;
@@ -213,14 +213,14 @@ void Setup__9CCreatureFv(BaseCreature* self) {
         SetTask(self->depthTask, constructTask(__nw__FUi(196)));
         Vec3 from(0.0f, self->probeHeight, 0.0f);
         Vec3 to(0.0f, self->probeHeight, -self->probeDepth);
-        fn_80219054(self->depthTask, self->level, self, from, self, to, self->probeRadius, 3);
+        Set__18CCollisionTestTaskFP6CLevelP6CActorRC7vector3P6CActorRC7vector3fi(self->depthTask, self->level, self, from, self, to, self->probeRadius, 3);
         self->depthTask->Start();
     }
     if (self->headRoom != 0.0f) {
         SetTask(self->heightTask, constructTask(__nw__FUi(196)));
         Vec3 from(0.0f, 0.0f, 0.0f);
         Vec3 to(0.0f, -(self->headRoom + self->probeRadius), 0.0f);
-        fn_80219054(self->heightTask, self->level, self, from, self, to, self->probeRadius, 3);
+        Set__18CCollisionTestTaskFP6CLevelP6CActorRC7vector3P6CActorRC7vector3fi(self->heightTask, self->level, self, from, self, to, self->probeRadius, 3);
         self->heightTask->Start();
     }
     float none = 0.0f;

@@ -39,8 +39,8 @@ int DoesDamageTo__16CDamageBehaviourCFRC6CActor(const CDamageBehaviour*, const C
 void Apply__16CDamageBehaviourFR6CActorR6CActorf(CDamageBehaviour*, CActor&, CActor&, float);
 const float& fn_0x8022DBB4(const float&, const float&);
 void* __nw__FUi(unsigned);
-RegionVector* fn_80244C1C(RegionVector*, const RegionAllocator&);
-void fn_80244840(RegionVector*, int);
+RegionVector* __ct__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FRCQ25x_std20allocator_P7CRegion_(RegionVector*, const RegionAllocator&);
+void __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(RegionVector*, int);
 void push_back__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FRCP7CRegion(RegionVector*, CRegion* const&);
 extern void* _g_Game;
 extern RegionStatistics lbl_8030A4B8;
@@ -69,8 +69,8 @@ RegionCount lbl_8030A0A0;
 static inline void ConstructRegion(CRegion* self, const char* name, const char* a, const char* b) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, a, b);
     self->methods = lbl_802AD9C8;
-    fn_80244C1C(&self->negative, RegionAllocator());
-    fn_80244C1C(&self->positive, RegionAllocator());
+    __ct__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FRCQ25x_std20allocator_P7CRegion_(&self->negative, RegionAllocator());
+    __ct__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FRCQ25x_std20allocator_P7CRegion_(&self->positive, RegionAllocator());
     __ct__Q27CRegion20CRegionSpatialEffectFv(&self->linear);
     __ct__Q27CRegion19CRegionScalarEffectFv(&self->point);
     __ct__Q27CRegion20CRegionSpatialEffectFv(&self->axial);
@@ -97,8 +97,8 @@ inline CRegion* fn_800EB1CC(const char* name, const char* a) { return fn_800EB8F
 inline void __dt__7CRegionFv(CRegion* self, int flags) {
     self->methods = lbl_802AD9C8;
     lbl_8030A0A0.Decrement();
-    fn_80244840(&self->positive, 2);
-    fn_80244840(&self->negative, 2);
+    __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->positive, 2);
+    __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(&self->negative, 2);
     __dt__6CActorFv(self, flags);
 }
 

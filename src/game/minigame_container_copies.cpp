@@ -33,7 +33,7 @@ x_std::vector<int>* fn_80252150(IntVector* self) { return self->init(); }
 
 void fn_80252178(LinkedVector* self) { fn_80251EA8(self, 0, self->size()); }
 
-void fn_802521B8(LinkedVector* self, int flags) {
+void __dt__Q25x_std92vector_Q214CRecentVictims11CVictimInfo_Q25x_std42allocator_Q214CRecentVictims11CVictimInfo__Fv(LinkedVector* self, int flags) {
     fn_80251EA8(self, 0, self->size());
     x_std::deallocate(self->first);
     if (flags & 1)
@@ -49,7 +49,7 @@ void fn_80252244(IntVector* self, int flags) {
 
 void fn_802522E0(IntVector* self, unsigned int count) { self->reserve(count); }
 
-void fn_80252404(IntVector* self, unsigned int count, const IntVector::Item& value) {
+void assign__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__FUiRCPQ213CStateMachine6CState(IntVector* self, unsigned int count, const IntVector::Item& value) {
     self->clear();
     fn_802522E0(self, count);
     for (; count != 0; --count) {
@@ -69,9 +69,9 @@ void fn_802524F0(ItemVector* self, const ItemVector::Item& value) {
     self->append(value);
 }
 
-IntVector* fn_80252578(IntVector* self, unsigned int count, const IntVector::Item& value) {
+IntVector* __ct__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__FUiRCPQ213CStateMachine6CStateRCQ25x_std36allocator_PQ213CStateMachine6CState_(IntVector* self, unsigned int count, const IntVector::Item& value) {
     self->init();
-    fn_80252404(self, count, value);
+    assign__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__FUiRCPQ213CStateMachine6CState(self, count, value);
     return self;
 }
 
@@ -94,17 +94,17 @@ void fn_802526CC(int* first, int* last, const int& value) { Fill(first, last, va
 
 void fn_802526EC(NumberListVector* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
-void fn_802527DC(NumberListVector* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_Q25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform__FUi(NumberListVector* self, unsigned int count) { self->reserve(count); }
 
-x_std::vector<int>* fn_80252968(IntVector* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_Q25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform__FRCQ25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_(IntVector* self) { return self->init(); }
 
 void push_back__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_Q25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform__FRCQ48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform(NumberListVector* self, const NumberListVector::Item& value) {
     if (self->capacity <= self->last)
-        fn_802527DC(self, self->size() + 1);
+        reserve__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_Q25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform__FUi(self, self->size() + 1);
     self->append(value);
 }
 
-void fn_80252A60(NumberListVector* self, int flags) {
+void __dt__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_Q25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform__Fv(NumberListVector* self, int flags) {
     fn_802526EC(self, 0, self->size());
     x_std::deallocate(self->first);
     if (flags & 1)
@@ -275,7 +275,7 @@ void fn_80253248(int* first, int* last, const int& value) { Fill(first, last, va
 
 void fn_80253268(RouteActor* self, int flags) {
     self->table = lbl_802B76C0;
-    fn_0x8022445C(self->route, 2);
+    __dt__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__Fv(self->route, 2);
     __dt__6CActorFv(self, flags);
 }
 
@@ -307,37 +307,37 @@ void PushBackMessage(IntVector* self, const IntVector::Item& value) {
 
 void fn_802535F4(TableActor* self, int flags) {
     self->table = lbl_802B8968;
-    fn_80208A4C(self, flags);
+    __dt__9CBackdropFv(self, flags);
 }
 
 void fn_80253624(TableActor* self, int flags) {
     self->table = lbl_802B8968;
-    fn_80208A4C(self, flags);
+    __dt__9CBackdropFv(self, flags);
 }
 
 void fn_80253654(TableActor* self, int flags) {
     self->table = lbl_802B8968;
-    fn_80208A4C(self, flags);
+    __dt__9CBackdropFv(self, flags);
 }
 
 void fn_80253684(TableActor* self, int flags) {
     self->table = lbl_802B8968;
-    fn_80208A4C(self, flags);
+    __dt__9CBackdropFv(self, flags);
 }
 
 void fn_802536B4(TableActor* self, int flags) {
     self->table = lbl_802B8968;
-    fn_80208A4C(self, flags);
+    __dt__9CBackdropFv(self, flags);
 }
 
 void fn_802536E4(TableActor* self, int flags) {
     self->table = lbl_802B8968;
-    fn_80208A4C(self, flags);
+    __dt__9CBackdropFv(self, flags);
 }
 
 void fn_80253714(TableActor* self, int flags) {
     self->table = lbl_802B92C8;
-    fn_80208A4C(self, flags);
+    __dt__9CBackdropFv(self, flags);
 }
 
 void fn_80253744(x_std::vector<Item16>* self) { self->clear(); }
@@ -442,7 +442,7 @@ void fn_80253ECC(Controls* self, Bindable* object, float seconds) {
         fn_80253C18(self, object);
 }
 
-void fn_80254108(ItemVector* self, int flags) {
+void __dt__Q25x_std182vector_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus_Q25x_std87allocator_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus__Fv(ItemVector* self, int flags) {
     fn_80253744(self);
     x_std::deallocate(self->first);
     if (flags & 1)
@@ -451,7 +451,7 @@ void fn_80254108(ItemVector* self, int flags) {
 
 Controls* __ct__57CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_Fv(Controls* self) { return new (reinterpret_cast<InPlace*>(self)) Controls; }
 
-void fn_802541C4(Controls* self, const Binding* bindings, int count) {
+void SetActions__57CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_FPCQ257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_7CActioni(Controls* self, const Binding* bindings, int count) {
     self->oldBindings = self->bindings;
     self->oldCount = self->count;
     self->bindings = bindings;

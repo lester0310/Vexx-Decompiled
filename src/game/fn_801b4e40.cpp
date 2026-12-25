@@ -7,7 +7,7 @@ extern const float lbl_80281F04;
 extern const float lbl_80281F08;
 
 void* __cl__Ct8safe_ptr1Z6CActor(void*);
-void fn_801D3550(void*, void*);
+void Set__Q210CGeneralAi7CTargetFRC7vector3(void*, void*);
 void fn_801D3518(void*, int);
 
 void fn_801B4E40(char* self) {
@@ -15,7 +15,7 @@ void fn_801B4E40(char* self) {
     *(float*)(self + 900) = lbl_80281F04;
 
     void* p = __cl__Ct8safe_ptr1Z6CActor(self + 1408);
-    fn_801D3550(dest, (char*)p + 72);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(dest, (char*)p + 72);
     fn_801D3518(self + 1340, 0);
     fn_801D3518(self + 1312, 0);
 

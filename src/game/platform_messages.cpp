@@ -4,7 +4,7 @@
 #include "game/platform_game_varargs.hpp"
 
 extern "C" {
-void fn_801FC040(const char* format, ...) {
+void Log__FPCce(const char* format, ...) {
     char text[4096];
     PlatformVaList arguments;
     platform_va_start(arguments, format);

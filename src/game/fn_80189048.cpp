@@ -9,7 +9,7 @@ extern const float lbl_8027C308;
 extern const float lbl_802A7AA0;
 
 void CalculateAirborneMovement__13CPlayerObjectFfi(void*, int);
-int fn_80251790(void*, int);
+int IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(void*, int);
 int AttemptCliffGrab__13CPlayerObjectFv(void*);
 void Fall__13CPlayerObjectFi(void*, int);
 int LeapFindAndHugWall__13CPlayerObjectFv(void*);
@@ -26,7 +26,7 @@ static inline void CallUpdate(char* self, int mode) {
 void ClimbLeapFallAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
     CalculateAirborneMovement__13CPlayerObjectFfi(self, 1);
 
-    if (fn_80251790(self + 0x530, 0) == 0) {
+    if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(self + 0x530, 0) == 0) {
         float zero = lbl_8027C304;
         *(float*)(self + 0x894) = zero;
         if (AttemptCliffGrab__13CPlayerObjectFv(self) == 0) {

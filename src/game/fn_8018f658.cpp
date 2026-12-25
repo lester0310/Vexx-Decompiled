@@ -14,7 +14,7 @@ extern const float lbl_8027C4F8;
 extern const float lbl_8027C4FC;
 
 void* Refresh__6CActorCFv(const void* obj);
-void fn_802187CC(void* matMgr, Vec3 pos);
+void SetShadowLightSourcePosition__14CShadowManagerF7vector3(void* matMgr, Vec3 pos);
 
 static inline int ReadMode(int* m) {
     int isNull = m == 0;
@@ -72,7 +72,7 @@ void SetupPlayerShadowLightPosition__13CPlayerObjectFv(char* self) {
         world.x = mat->m[0][0] * x + mat->m[1][0] * y + mat->m[2][0] * z + mat->m[3][0];
         world.y = mat->m[0][1] * x + mat->m[1][1] * y + mat->m[2][1] * z + mat->m[3][1];
         world.z = mat->m[0][2] * x + mat->m[1][2] * y + mat->m[2][2] * z + mat->m[3][2];
-        fn_802187CC(*(void**)(_g_pMaterialManager + 4), *w);
+        SetShadowLightSourcePosition__14CShadowManagerF7vector3(*(void**)(_g_pMaterialManager + 4), *w);
     }
 }
 }

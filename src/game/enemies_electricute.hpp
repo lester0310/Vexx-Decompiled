@@ -105,11 +105,11 @@ void CommonStunSetup__9CCreatureFv(Creature*);
 void fn_801CD790(Creature*, int);
 int IsOutsideLeashRange__9CCreatureCFv(Creature*);
 bool PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(Creature*, int animation, float blend, int flags);
-float fn_801D3288(PlayerAngle*);
+float ComputeAngleBetween__13CAngleBetweenCFv(PlayerAngle*);
 void __dt__16CSimpleAnimationFv(Overlay*, int);
-int fn_80254E8C(WordList*);
+int empty__Q25x_std102list_Q25x_std27pair_17safe_ptr_6CActor__f__Q25x_std48allocator_Q25x_std27pair_17safe_ptr_6CActor__f___CFv(WordList*);
 void fn_80254F64(PointerRange*, int);
-void removeActor(ActorList*, ActorBase*) __asm__("fn_80255000");
+void removeActor(ActorList*, ActorBase*) __asm__("Erase__22CActorList_9CCreature_FPC9CCreature");
 void addActor(ActorList*, ActorBase*) __asm__("fn_802550EC");
 
 void AttemptToFormCircuit__9CBlastBugFv(Electricute*);
@@ -135,7 +135,7 @@ inline bool HasMore(const PointerRange& range) { return static_cast<unsigned>(ra
 inline Vec3 CopyOf(const Vec3& v) { return v; }
 
 // The angle is worked out only when it is needed.
-inline float AngleOf(PlayerAngle& view) { return view.angle < 0.0f ? fn_801D3288(&view) : view.angle; }
+inline float AngleOf(PlayerAngle& view) { return view.angle < 0.0f ? ComputeAngleBetween__13CAngleBetweenCFv(&view) : view.angle; }
 
 inline void StopOverlay(Creature* self) {
     if (self->overlay)

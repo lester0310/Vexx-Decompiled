@@ -354,7 +354,7 @@ CActor* Make__13CShadowMinionFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801DB7DC(const char*, const char*, const char*);
 CActor* Make__6CSharkFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__6CSliphFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801E2F9C(const char*, const char*, const char*);
+CActor* Make__8CSnickerFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801E0E24(const char*, const char*, const char*);
 CActor* Make__7CTikTokFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801E2D14(const char*, const char*, const char*);
@@ -383,8 +383,8 @@ CActor* fn_801E5B70(const char*, const char*, const char*);
 CActor* Make__13CTextIteratorFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801E64FC(const char*, const char*, const char*);
 CActor* Make__12CAccentLightFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801E6690(const char*, const char*, const char*);
-CActor* fn_801E6CC4(const char*, const char*, const char*);
+CActor* Make__9CWindShipFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__6CWingsFPCcPCcPCc(const char*, const char*, const char*);
 // Strings of the inline functions in x_debug.hpp, x_file.hpp and x_memory.hpp, emitted by this file.
 extern const char lbl_80272D78[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp\0OS HALTED in DebugHalt()\n";
 extern const char lbl_80272DC0[] = "Filename not saved in release builds.";
@@ -1311,7 +1311,7 @@ CActor* Make__13CShadowMinionFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801DB7DC(const char*, const char*, const char*);
 CActor* Make__6CSharkFPCcPCcPCc(const char*, const char*, const char*);
 CActor* Make__6CSliphFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801E2F9C(const char*, const char*, const char*);
+CActor* Make__8CSnickerFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801E0E24(const char*, const char*, const char*);
 CActor* Make__7CTikTokFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801E2D14(const char*, const char*, const char*);
@@ -1340,8 +1340,8 @@ CActor* fn_801E5B70(const char*, const char*, const char*);
 CActor* Make__13CTextIteratorFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801E64FC(const char*, const char*, const char*);
 CActor* Make__12CAccentLightFPCcPCcPCc(const char*, const char*, const char*);
-CActor* fn_801E6690(const char*, const char*, const char*);
-CActor* fn_801E6CC4(const char*, const char*, const char*);
+CActor* Make__9CWindShipFPCcPCcPCc(const char*, const char*, const char*);
+CActor* Make__6CWingsFPCcPCcPCc(const char*, const char*, const char*);
 extern const CreationInfo lbl_802734BC[] = {
     {"Astani text", Make__22CAstaniTranslatingTextPCc},
     {"AsteroidBelt", fn_8024EFB4},
@@ -1383,7 +1383,7 @@ extern const CreationInfo lbl_802734BC[] = {
     {"Creature: ShadowWraith", fn_801DB7DC},
     {"Creature: Shark", Make__6CSharkFPCcPCcPCc},
     {"Creature: Sliph", Make__6CSliphFPCcPCcPCc},
-    {"Creature: Snicker", fn_801E2F9C},
+    {"Creature: Snicker", Make__8CSnickerFPCcPCcPCc},
     {"Creature: Snuffle", fn_801E0E24},
     {"Creature: TikTok", Make__7CTikTokFPCcPCcPCc},
     {"Creature: Whisper", fn_801E2D14},
@@ -1412,8 +1412,8 @@ extern const CreationInfo lbl_802734BC[] = {
     {"Text Iterator", Make__13CTextIteratorFPCcPCcPCc},
     {"Tracker", fn_801E64FC},
     {"Vexx Camera Accent Light", Make__12CAccentLightFPCcPCcPCc},
-    {"WindShip", fn_801E6690},
-    {"Wings", fn_801E6CC4},
+    {"WindShip", Make__9CWindShipFPCcPCcPCc},
+    {"Wings", Make__6CWingsFPCcPCcPCc},
 };
 extern const int lbl_802736F4[10] = {0, 10, 9, 9, 9, 10, 9, 8, 9, 8};
 extern const int lbl_8027371C[11] = {0, 0, 10, 19, 28, 37, 47, 56, 64, 73, 0};

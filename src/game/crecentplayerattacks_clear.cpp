@@ -1,6 +1,6 @@
 extern "C" {
-void fn_80250444(void*);
-void fn_8022599C(void*);
+void clear__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__Fv(void*);
+void clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(void*);
 }
 
 class CRecentPlayerAttacks {
@@ -12,6 +12,6 @@ public:
 };
 
 void CRecentPlayerAttacks::Clear() {
-    fn_80250444(this);
-    fn_8022599C(m_vector);
+    clear__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__Fv(this);
+    clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(m_vector);
 }

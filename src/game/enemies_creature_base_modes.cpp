@@ -281,7 +281,7 @@ void AdvanceRetreatMode__9CCreatureFf(Creature* self) {
 // Goes back to its home.
 void AdvanceReturnMode__9CCreatureFf(Creature* self) {
     if (self->hasHome) {
-        fn_801D3550(&self->target, self->home);
+        Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target, self->home);
         if (HasReachedMoveTarget__10CGeneralAiCFf(self, 0.5f)) {
             SetModeFinished(self, 0);
             self->V100();

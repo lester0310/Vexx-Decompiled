@@ -87,7 +87,7 @@ int CheckHandsAreNotTooFarApartReleaseIfTheyAre__12CPlayerClimbFv(ClimbHands*);
 int DoClimbingLeap__12CPlayerClimbFv(ClimbHands*);
 int CanIGrabAWall__12CPlayerClimbFv(ClimbHands*);
 void LimitArmMovement__12CPlayerClimbFR7vector3(ClimbHands*, Vec3& move);
-int fn_801EB8A4(int*);
+int GrabTest__12CShimmyProbeFv(int*);
 int CheckForDropFromWall__13CPlayerObjectFv(ClimbingPlayer*);
 void GetClimbState__13CPlayerObjectFv(ClimbingPlayer*);
 void GetTrue2DDistanceBetweenHandsIntoClimbState__13CPlayerObjectFv(ClimbingPlayer*);
@@ -185,7 +185,7 @@ void CommonClimbAdvance__13CPlayerObjectFR7vector3(ClimbingPlayer* self, Vec3& m
         if (!isHolding) {
             bool collides = Collides(self);
             SetCollides__6CActorFi(self, 0);
-            if (self->grabDelay > 0.0f || !fn_801EB8A4(&self->held)) {
+            if (self->grabDelay > 0.0f || !GrabTest__12CShimmyProbeFv(&self->held)) {
                 isHanging = 0;
             } else {
                 // INFERRED: nothing uses this. Retail keeps 104 bytes of the stack here for something that left no code.

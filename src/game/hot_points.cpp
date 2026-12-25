@@ -4,7 +4,7 @@
 #include "game/x_vector.hpp"
 
 extern "C" {
-void fn_80248E4C(void*, void*);
+void __ct__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__FRCQ25x_std22allocator_P9CHotPoint_(void*, void*);
 extern void Print__7CDebugIFiPCce(void*, int, const char*, ...);
 extern int m_EmptyData__Q25x_std6string;
 extern void Delete__Q25x_std6stringFv(void*);
@@ -100,21 +100,21 @@ void* __ct__9CHotPointFiRC7vector3(void* self, int arg2, int* vec) {
     return self;
 }
 
-// 0x801272C8 (52 bytes): __ct__10CHotPointsFv — call fn_80248E4C(self, &stack slot)
+// 0x801272C8 (52 bytes): __ct__10CHotPointsFv — call __ct__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__FRCQ25x_std22allocator_P9CHotPoint_(self, &stack slot)
 // with an uninitialized local; ProDG keeps self in r30 and returns it.
 void* __ct__10CHotPointsFv(void* self) {
     char slot[8];
-    fn_80248E4C(self, slot);
+    __ct__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__FRCQ25x_std22allocator_P9CHotPoint_(self, slot);
     return self;
 }
-extern void fn_80248C8C(void*, int);
+extern void __dt__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__Fv(void*, int);
 extern void Clear__10CHotPointsFv(void*);
 
 // 0x801272FC (76 bytes): __dt__10CHotPointsFv — init via Clear__10CHotPointsFv(self), attach via
-// fn_80248C8C(self, 2), then delete self if the low bit of flags is set.
+// __dt__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__Fv(self, 2), then delete self if the low bit of flags is set.
 void __dt__10CHotPointsFv(void* self, int flags) {
     Clear__10CHotPointsFv(self);
-    fn_80248C8C(self, 2);
+    __dt__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__Fv(self, 2);
     if (flags & 1) {
         __builtin_delete(self);
     }
@@ -140,11 +140,11 @@ void Clear__10CHotPointsFv(void* self) {
     }
 }
 // 0x801273CC (32 bytes): Reserve__10CHotPointsFUi
-extern "C" int fn_80248D28();
+extern "C" int reserve__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__FUi();
 
 // Name INFERRED (not recovered): class and method from the PS2 build, argument types are ours.
 int Reserve__10CHotPointsFUi() {
-    return fn_80248D28();
+    return reserve__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__FUi();
 }
 extern void push_back__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__FRCP9CHotPoint(void*, void*);
 

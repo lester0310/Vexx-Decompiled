@@ -1,16 +1,16 @@
 // Mesh, 0x800FADE0 - 0x800FB89C.
 struct Geometry;
 extern "C" {
-void fn_80229D70(int, int);
-void fn_0x80229CF8(int, int);
-void fn_80229EBC(int, int);
-void fn_0x80229E44(int, int);
+void AddReference__38TResourceManager_18CGeometryResources_FUi(int, int);
+void DelReference__38TResourceManager_18CGeometryResources_FUi(int, int);
+void AddReference__42TResourceManager_Q24Anim15CSkeletonStream_FUi(int, int);
+void DelReference__42TResourceManager_Q24Anim15CSkeletonStream_FUi(int, int);
 }
 // Counted handles of a loaded resource.
 struct FileToken {
     int file, reference;
-    FileToken(const FileToken& other) : file(other.file), reference(other.reference) { fn_80229D70(reference, file); }
-    void release() { fn_0x80229CF8(reference, file); }
+    FileToken(const FileToken& other) : file(other.file), reference(other.reference) { AddReference__38TResourceManager_18CGeometryResources_FUi(reference, file); }
+    void release() { DelReference__38TResourceManager_18CGeometryResources_FUi(reference, file); }
     inline int isLoaded() const;
     inline void* get() const;
     ~FileToken() { release(); }
@@ -18,8 +18,8 @@ struct FileToken {
 struct StreamToken {
     int file, reference;
     StreamToken() {}
-    StreamToken(const StreamToken& other) : file(other.file), reference(other.reference) { fn_80229EBC(reference, file); }
-    ~StreamToken() { fn_0x80229E44(reference, file); }
+    StreamToken(const StreamToken& other) : file(other.file), reference(other.reference) { AddReference__42TResourceManager_Q24Anim15CSkeletonStream_FUi(reference, file); }
+    ~StreamToken() { DelReference__42TResourceManager_Q24Anim15CSkeletonStream_FUi(reference, file); }
 };
 struct StreamRequest { void* owner; StreamToken token; };
 // The animation timer.
@@ -98,12 +98,12 @@ int fn_80246160(int manager, int file);
 void fn_800FA840(Geometry* self);
 void Initialize__5CMeshFv(MeshState* self);
 void fn_800FB45C(int* self);
-void fn_0x80229F10(void* vector, int flags);
-void fn_0x8022A05C(void* vector, int flags);
+void __dt__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___Fv(void* vector, int flags);
+void __dt__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___Fv(void* vector, int flags);
 void fn_80245B58(void* vector, int flags);
 void __dt__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(void* vector, int flags);
-void fn_0x8022A4AC(void* vector, const Allocator&);
-void fn_0x8022A4D4(void* vector, const Allocator&);
+void __ct__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FRCQ25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream__(void* vector, const Allocator&);
+void __ct__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRCQ25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream__(void* vector, const Allocator&);
 void fn_80245D2C(void* vector, const Allocator&);
 void pop_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(void* vector);
 void reserve__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FUi(void* vector, unsigned count);
@@ -119,14 +119,14 @@ struct StreamVector {
     int field0;
     StreamToken *first, *last;
     int limit;
-    StreamVector() { fn_0x8022A4AC(this, Allocator()); }
-    ~StreamVector() { fn_0x80229F10(this, 2); }
+    StreamVector() { __ct__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FRCQ25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream__(this, Allocator()); }
+    ~StreamVector() { __dt__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___Fv(this, 2); }
     int size() const { return last - first; }
     const StreamToken& operator[](unsigned i) const { return first[i]; }
     const StreamHandle& at(int i) const { return ((const StreamHandle*)first)[i]; }
 };
 struct MorphToken;
-struct MorphVector { int field0; MorphToken *first, *last; int limit; inline int size() const; inline const MorphToken& back() const; MorphVector() { fn_0x8022A4D4(this, Allocator()); } ~MorphVector() { fn_0x8022A05C(this, 2); } };
+struct MorphVector { int field0; MorphToken *first, *last; int limit; inline int size() const; inline const MorphToken& back() const; MorphVector() { __ct__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRCQ25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream__(this, Allocator()); } ~MorphVector() { __dt__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___Fv(this, 2); } };
 struct IndexVector { int fields[4]; IndexVector() { fn_80245D2C(this, Allocator()); } ~IndexVector() { fn_80245B58(this, 2); } };
 struct MeshAnimations {
     StreamVector streams;
@@ -144,13 +144,13 @@ struct MeshAnimations {
 struct StreamName { const char* skeleton; const char* morph; int hasMorph() const { return ((const int*)morph)[-2]; } const char* morphName() const { return *morph ? morph : 0; } };
 struct StreamNames { int field0; const StreamName *first, *last; int size() const { return last - first; } const StreamName& operator[](unsigned i) const { return first[i]; } };
 extern "C" {
-void fn_0x80229F90(int, int);
-void fn_8022A008(int, int);
+void DelReference__40TResourceManager_Q25Morph12CMorphStream_FUi(int, int);
+void AddReference__40TResourceManager_Q25Morph12CMorphStream_FUi(int, int);
 }
 struct MorphToken {
     int file, reference;
-    MorphToken(const MorphToken& other) : file(other.file), reference(other.reference) { fn_8022A008(reference, file); }
-    ~MorphToken() { fn_0x80229F90(reference, file); }
+    MorphToken(const MorphToken& other) : file(other.file), reference(other.reference) { AddReference__40TResourceManager_Q25Morph12CMorphStream_FUi(reference, file); }
+    ~MorphToken() { DelReference__40TResourceManager_Q25Morph12CMorphStream_FUi(reference, file); }
 };
 struct AnimationRequest {
     MeshState* mesh;
@@ -164,16 +164,16 @@ void fn_800FB650(StreamRequest* self);
 void fn_800FB78C(FileToken* self);
 extern int lbl_802A6288;
 extern int (*_STDIO_FileExists)(const char*);
-void fn_802291C0(StreamVector* self, int count);
-void fn_80245A34(IndexVector* self, int count);
+void reserve__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUi(StreamVector* self, int count);
+void reserve__Q25x_std32vector_s_Q25x_std12allocator_s__FUi(IndexVector* self, int count);
 StreamToken LoadResource__42TResourceManager_Q24Anim15CSkeletonStream_FPCc(AnimResourceManager* manager, const char* name);
 void push_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FRC41TResourceHandle_Q24Anim15CSkeletonStream_(StreamVector* self, const StreamToken& token);
-void fn_80245EBC(AnimResourceManager* manager, StreamToken token, void (*loaded)(StreamRequest*), void* context);
+void SetResourceCallback__42TResourceManager_Q24Anim15CSkeletonStream_F41TResourceHandle_Q24Anim15CSkeletonStream_PFPv_vPv(AnimResourceManager* manager, StreamToken token, void (*loaded)(StreamRequest*), void* context);
 int FindResource__40TResourceManager_Q25Morph12CMorphStream_CFPCc(int manager, const char* name);
-MorphToken fn_80229600(int manager, const char* name);
+MorphToken LoadResource__40TResourceManager_Q25Morph12CMorphStream_FPCc(int manager, const char* name);
 void push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(MorphVector* self, const MorphToken& token);
 void push_back__Q25x_std32vector_s_Q25x_std12allocator_s__FRCs(IndexVector* self, const short& index);
-void fn_80245FC0(int manager, MorphToken token, void (*loaded)(FileToken*), void* context);
+void SetResourceCallback__40TResourceManager_Q25Morph12CMorphStream_F39TResourceHandle_Q25Morph12CMorphStream_PFPv_vPv(int manager, MorphToken token, void (*loaded)(FileToken*), void* context);
 void fn_800FB7C8(int, int reference);
 }
 
@@ -185,11 +185,11 @@ static inline bool same(const StreamToken& a, const StreamToken& b) { return a.r
 int Load__Q25CMesh11CAnimationsFPC20CStreamFileNamesListP5CMesh(MeshAnimations* self, const StreamNames* names, MeshState* mesh) {
     if (names && names->size()) {
         self->count = names->size();
-        fn_802291C0(&self->streams, self->count);
-        fn_80245A34(&self->morphIndex, self->count);
+        reserve__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUi(&self->streams, self->count);
+        reserve__Q25x_std32vector_s_Q25x_std12allocator_s__FUi(&self->morphIndex, self->count);
         int i;
         for (i = 0; i < self->count; ++i) {}
-        fn_802291C0(&self->streams, self->count);
+        reserve__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUi(&self->streams, self->count);
         for (i = 0; i < self->count; ++i) {
             char path[264];
             const char* file = DataFileName__5CGameCFPCc(_g_Game, (*names)[i].skeleton);
@@ -203,16 +203,16 @@ int Load__Q25CMesh11CAnimationsFPC20CStreamFileNamesListP5CMesh(MeshAnimations* 
             }
             if (!found) {
                 AnimationRequest* request = new AnimationRequest(mesh, self->streams.last[-1]);
-                fn_80245EBC(_gAnimResourceManager, self->streams.last[-1], fn_800FB650, request);
+                SetResourceCallback__42TResourceManager_Q24Anim15CSkeletonStream_F41TResourceHandle_Q24Anim15CSkeletonStream_PFPv_vPv(_gAnimResourceManager, self->streams.last[-1], fn_800FB650, request);
             }
             if ((*names)[i].hasMorph()) {
                 const char* morph = DataFileName__5CGameCFPCc(_g_Game, (*names)[i].morphName());
                 GetDataFileName__5CGameCFPCcPc(_g_Game, morph, path);
                 if (FindResource__40TResourceManager_Q25Morph12CMorphStream_CFPCc(lbl_802A6288, path) || fileExists(path)) {
-                    push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(&self->morphs, fn_80229600(lbl_802A6288, path));
+                    push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(&self->morphs, LoadResource__40TResourceManager_Q25Morph12CMorphStream_FPCc(lbl_802A6288, path));
                     push_back__Q25x_std32vector_s_Q25x_std12allocator_s__FRCs(&self->morphIndex, self->morphs.size() - 1);
                     MorphRequest* request = new MorphRequest(mesh, i);
-                    fn_80245FC0(lbl_802A6288, self->morphs.back(), fn_800FB78C, request);
+                    SetResourceCallback__40TResourceManager_Q25Morph12CMorphStream_F39TResourceHandle_Q25Morph12CMorphStream_PFPv_vPv(lbl_802A6288, self->morphs.back(), fn_800FB78C, request);
                 } else {
                     LogWarning__5CGameFPCce(_g_Game, "Could not load MorphStream: '%s' [%d]\n", path, i);
                     push_back__Q25x_std32vector_s_Q25x_std12allocator_s__FRCs(&self->morphIndex, -1);

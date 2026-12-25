@@ -133,28 +133,28 @@ void takeHit(Creature*, Creature*, int) __asm__("fn_801C84A0");
 void takeDamage(Creature*, Hit*, int) __asm__("HandleDamage__9CCreatureFR11CDamageInfoi");
 PredatorTable* __ct__9CCreatureFPCcPCcPCc(PredatorTable*, int, int, int);
 void fn_801CF850(PredatorTable*, int);
-void fn_8020EA20(BoneChain*, Creature*, int, Reach, int);
+void Initialize__16CInterestManagerFP6CActori7vector2i(BoneChain*, Creature*, int, Reach, int);
 void Update__16CInterestManagerFf(BoneChain*, float);
 void __ct__16CInterestManagerFv(BoneChain*);
-void fn_8020F08C(BoneChain*, int);
-void fn_801DA270(Predator*, float);
+void __dt__16CInterestManagerFv(BoneChain*, int);
+void GuardRoom__4CRexFf(Predator*, float);
 
 void fn_801D7314(int, int);
 CreatureTable* __ct__8CPodlingFPCcPCcPCc(CreatureTable*, int, int, int);
 void fn_801D76D4();
 void fn_801D76D8(Creature*);
 void fn_801D771C();
-void fn_801D796C(Creature*);
-void fn_801D7A58(Creature*);
-void fn_801D7C98(Creature*);
-void fn_801D80A8(Creature*);
+void EnterChargeMode__7CPuggleFv(Creature*);
+void AdvanceChargeMode__7CPuggleFf(Creature*);
+void AdvanceMissedMode__7CPuggleFf(Creature*);
+void EnterMissedMode__7CPuggleFv(Creature*);
 PredatorTable* __ct__4CRexFPCcPCcPCc(PredatorTable*, int, int, int);
 const Matrix4* HeadTrackCallBack__4CRexFPC7matrix4PC7matrix4RC7vector3iPv(const Matrix4*, const Matrix4*, const Vec3&, int bone, void* actor);
-void fn_801D9224(Predator*, float);
-void fn_801D9364(Predator*, float);
-void fn_801D957C(Predator*, float);
+void TurnToGrowl__4CRexFf(Predator*, float);
+void ApproachPlayer__4CRexFf(Predator*, float);
+void JumpAtPlayer__4CRexFf(Predator*, float);
 void fn_801D96C4(Predator*);
-void fn_801D9C6C(Creature*, float x, float z);
+void TurnTowardsPos__4CRexFff(Creature*, float x, float z);
 }
 
 inline void RotateZ(Matrix4& matrix, float angle) {
@@ -193,7 +193,7 @@ inline float FlatDistanceSquared(const ActorBase* a, const Vec3& point) {
     float x = a->position.x - point.x, z = a->position.z - point.z;
     return x * x + z * z;
 }
-inline void TurnTo(Creature* self, NavNode* node) { fn_801D9C6C(self, CNavNode_Position(node)->x, CNavNode_Position(node)->z); }
+inline void TurnTo(Creature* self, NavNode* node) { TurnTowardsPos__4CRexFff(self, CNavNode_Position(node)->x, CNavNode_Position(node)->z); }
 
 // INFERRED: what the flag in settings620 means.
 inline bool HasTurnSetting(const Creature* self) {

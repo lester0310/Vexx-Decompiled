@@ -14,7 +14,7 @@ int DetectPlayer__9CCreatureFv(CreatureCore* self) {
             seen = fn_801C7760(self) > 0.0f;
     }
     if (!seen && self->Setting(8) && self->ModeId() != 15) {
-        fn_801D3550(&self->target, self->origin);
+        Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target, self->origin);
         if (!HasReachedMoveTarget__10CGeneralAiCFf(self, 0.5f))
             self->V140();
         else

@@ -8,7 +8,7 @@ extern const float lbl_802829FC;
 
 void* Player__6CLevelCFi(void* level, int index);
 void fn_801D3518(void* sub, void* player);
-float fn_801D3288(void* sub);
+float ComputeAngleBetween__13CAngleBetweenCFv(void* sub);
 void AttemptAttack__Q26Bosses12CMonsterYabuFv(void* self);
 
 void fn_801BA418(char* self) {
@@ -32,7 +32,7 @@ void fn_801BA418(char* self) {
         if (distSq < lbl_8031EB64) {
             char* sub = self + 0x680;
             float val = *(float*)(sub + 0xC);
-            val = (val < lbl_802829F8) ? fn_801D3288(sub) : val;
+            val = (val < lbl_802829F8) ? ComputeAngleBetween__13CAngleBetweenCFv(sub) : val;
             if (val < lbl_802829FC) {
                 typedef void (*VFn)(void*, int);
                 char* vt = *(char**)(self + 0x260);

@@ -2,7 +2,7 @@
 extern "C" {
 extern const float lbl_8027CE24;
 
-int fn_80251790(void*, int);
+int IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(void*, int);
 void* fn_802519C4(void*, void*);
 void fn_801978E4(void*, unsigned int);
 
@@ -13,7 +13,7 @@ void fn_80196814(void* actor)
     char* p = static_cast<char*>(actor);
     unsigned int selector = 0;
 
-    if (fn_80251790(p + 0x530, 7) != 0)
+    if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(p + 0x530, 7) != 0)
     {
         if (*reinterpret_cast<int*>(p + 0x84C) == 0)
         {

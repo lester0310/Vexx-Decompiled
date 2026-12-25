@@ -4,7 +4,7 @@
 #include "game/platform_game_varargs.hpp"
 
 extern "C" {
-void* fn_801F787C(Iff* iff, int argument1, int argument2, int* sizeOut) {
+void* LoadResource__11CMeshLoaderFP3IffiScPUi(Iff* iff, int argument1, int argument2, int* sizeOut) {
     int type = -1;
     CacheManager* manager;
     StaticMeshResource* resource = 0;
@@ -42,13 +42,13 @@ void CreateWater__11CMeshLoaderFv() {
     *reinterpret_cast<int*>(__ct__10CWaterMeshFv(operator new(360))) = 3;
 }
 
-void fn_801F7AD8(Argument0_fn_801F7AD8* argument0) {
+void Unload__11CMeshLoaderFP5CMesh(Argument0_fn_801F7AD8* argument0) {
     if (argument0 != 0) {
         argument0->Slot1(3);
     }
 }
 
-int fn_801F7B18(Argument0_fn_801F7B18* argument0) {
+int CreateFromResource__11CMeshLoaderFP13CMeshResource(Argument0_fn_801F7B18* argument0) {
     int value74r3 = 0;
     switch (argument0->field32) {
         case 1: {

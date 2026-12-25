@@ -14,7 +14,7 @@ void fn_80244CB4(PointerVector* self, int flags) {
 
 extern "C" {
 // 0x80244D50 (292 bytes)
-void fn_80244D50(PointerVector* self, unsigned int count) { self->reserveItems(count); }
+void reserve__Q25x_std70vector_P17CSquareRenderGrid_Q25x_std31allocator_P17CSquareRenderGrid__FUi(PointerVector* self, unsigned int count) { self->reserveItems(count); }
 }
 
 extern "C" {
@@ -31,7 +31,7 @@ extern "C" {
 // 0x80244EAC (112 bytes)
 void push_back__Q25x_std70vector_P17CSquareRenderGrid_Q25x_std31allocator_P17CSquareRenderGrid__FRCP17CSquareRenderGrid(PointerVector* self, void* const& value) {
     if (self->capacity <= self->last)
-        fn_80244D50(self, self->size() + 1);
+        reserve__Q25x_std70vector_P17CSquareRenderGrid_Q25x_std31allocator_P17CSquareRenderGrid__FUi(self, self->size() + 1);
     new (reinterpret_cast<x_std_PlacementNewDummy*>(self->last)) Pointer(value);
     ++self->last;
 }

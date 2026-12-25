@@ -32,7 +32,7 @@ struct Mesh {
     virtual int material();
 };
 extern "C" {
-void fn_801F7AD8(Mesh*);
+void Unload__11CMeshLoaderFP5CMesh(Mesh*);
 }
 struct Vector3 { float x, y, z; Vector3() {} Vector3(float a, float b, float c) : x(a), y(b), z(c) {} void set(float a, float b, float c) { x = a; y = b; z = c; } void clear() { x = y = z = 0.0f; } void add(const Vector3& v, float s) { set(x + v.x * s, y + v.y * s, z + v.z * s); } void add(const Vector3& v) { set(x + v.x, y + v.y, z + v.z); } };
 struct Parser;
@@ -204,7 +204,7 @@ Actor* __ct__11CWaterActorFPCcPCcPCc(WaterActor* self, const char* name, const c
 void __dt__11CWaterActorFv(WaterActor* self, int flags) {
     self->methods = lbl_802AECD0;
     if (self->mesh) {
-        fn_801F7AD8(self->geometry->mesh);
+        Unload__11CMeshLoaderFP5CMesh(self->geometry->mesh);
         ReplaceMesh__9CGeometryFP5CMesh((Geometry*)self->geometry, self->mesh);
     }
     __dt__6CActorFv(self, flags);

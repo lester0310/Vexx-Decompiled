@@ -6,7 +6,7 @@
 extern "C" {
 void fn_801C84A0(Creature*, Attacker*);
 // 0x801D6128 (536 bytes)
-void fn_801D6128(Creature* self, Attacker* player) {
+void HandleCollisionWithPlayer__6CKrunkFR6CActorRC10CCollision(Creature* self, Attacker* player) {
     if (self->ModeId() != 5) {
         fn_801C84A0(self, player);
     } else if (player->bounceKind == 2) {

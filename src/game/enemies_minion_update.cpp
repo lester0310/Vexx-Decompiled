@@ -16,7 +16,7 @@ void Begin__13CShadowMinionFv(Minion* self) {
     self->alertTime = 7.0f;
     int kind = WeaponKind(self);
     self->reach864 = kind == 5 ? 7.0f : kind == 3 ? 2.0f : 2.5f;
-    fn_801DD3D8(self);
+    DisableWeaponPlayerCollision__13CShadowMinionFv(self);
 }
 
 // 0x801DC514 (220 bytes)

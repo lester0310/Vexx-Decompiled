@@ -23,10 +23,10 @@ template <> x_std::list<CActor::CParticleOwnedByActor, x_std::allocator<CActor::
 
 extern "C" {
 // 0x8023EF0C (112 bytes)
-void fn_8023E034(Vector4* self, unsigned int count);
+void reserve__Q25x_std72vector_P18CMachineConnection_Q25x_std32allocator_P18CMachineConnection__FUi(Vector4* self, unsigned int count);
 void push_back__Q25x_std72vector_P18CMachineConnection_Q25x_std32allocator_P18CMachineConnection__FRCP18CMachineConnection(Vector4* self, const Item4& value) {
     if (!(self->capacity > self->last))
-        fn_8023E034(self, self->size() + 1);
+        reserve__Q25x_std72vector_P18CMachineConnection_Q25x_std32allocator_P18CMachineConnection__FUi(self, self->size() + 1);
     new (reinterpret_cast<x_std_PlacementNewDummy*>(self->last)) Item4(value);
     ++self->last;
 }

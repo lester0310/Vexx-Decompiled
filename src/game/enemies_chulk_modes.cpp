@@ -60,12 +60,12 @@ int ParseProperty__5CHulkFR15CTextFileParser(Creature* self, TextFileParser* par
 }
 
 // 0x801D5ED8 (8 bytes)
-int fn_801D5ED8() {
+int BounceAndDamagePlayerOnCollision__5CHulkCFv() {
     return 0;
 }
 
 // 0x801D5EE0 (160 bytes)
-int fn_801D5EE0(Creature* self) {
+int EnterApproachOrNextBestMode__5CHulkFv(Creature* self) {
     Creature* player = Player(self);
     if (!IgnoreThisTarget__9CCreatureCFRC6CActor(self, player) && player->InvulnerableTime() < 0.0001f)
         return EnterFlankOrNextBestMode__9CCreatureFv(self);

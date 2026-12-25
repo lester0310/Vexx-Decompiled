@@ -293,7 +293,7 @@ CSwooshDefinition* GetSwooshDefinition__14CSwooshManagerFPCc(CSwooshManager*, co
 int FindHotPointIndex__14CActorTypeInfoCFPCc(const CActorTypeInfo*, const char*);
 void GetHotPoint__6CActorCFiR7matrix4(const CActor*, int, matrix4&);
 bool fn_800A5828(CRenderSwooshTable*);
-void fn_801FAAC8(CRenderSwooshTable*);
+void RenderSwooshTable__FR18CRenderSwooshTable(CRenderSwooshTable*);
 void PushPoint__7CSwooshFRQ25x_std46list_8CPosType(PointList&, CPosType&);
 void UNREF__FRC8CPosType(const CPosType&);
 void ignore_arena_count__FRCUi(const unsigned int&);
@@ -1181,7 +1181,7 @@ inline void RenderSwooshes__13CSwooshSystemFR7matrix4(CSwooshSystem* self, const
         if (swoosh->started)
             Render__7CSwooshFv(swoosh);
     }
-    fn_801FAAC8(self->table);
+    RenderSwooshTable__FR18CRenderSwooshTable(self->table);
 }
 
 // 0x800A9B98 (340 bytes): RenderSegment__7CSwooshFiR8CPosTypeR8CPosTypefUi

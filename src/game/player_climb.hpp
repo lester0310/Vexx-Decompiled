@@ -77,7 +77,7 @@ extern const JoystickState lbl_8031FB30[];
 extern CDebugI lbl_80309C01;
 void printValueAt(CDebugI&, const char*, float x, float y, ...) __asm__("sym_CDebugI_PrintToScreen_802269B0");
 
-int isPressed(const void* actions, int action) __asm__("fn_80251BB4");
+int isPressed(const void* actions, int action) __asm__("JustStarted__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction");
 ModeAnimation* fn_800D00AC(ClimbingPlayer*, PlayerMode mode);
 Mesh* Mesh__6CActorCFv(ClimbingPlayer*);
 float GetAnimationDuration__5CMeshCFi(Mesh*, int animation);
@@ -88,12 +88,12 @@ void fn_80198F9C(ClimbingPlayer*);
 int AttemptCliffGrab__13CPlayerObjectFv(ClimbingPlayer*);
 int MovePlayerWhileShimmyingOrClimbing__13CPlayerObjectF7vector3f(ClimbingPlayer*, Vec3 place, float distance);
 
-int fn_801EB9D8(CPlayerClimb*);
+int ShimmyNotClimbing__12CPlayerClimbFv(CPlayerClimb*);
 Vec3 GetClimbingHandPosition__12CPlayerClimbF26ePlayerCurrentlyMovingHand(CPlayerClimb*, int hand);
 int IsClimbingHandStarted__12CPlayerClimbF26ePlayerCurrentlyMovingHand(CPlayerClimb*, int hand);
 void LimitArmsForClimbRight__12CPlayerClimbFR7vector3(CPlayerClimb*, Vec3& move);
 void LimitArmsForClimbUp__12CPlayerClimbFR7vector3(CPlayerClimb*, Vec3& move);
-void fn_801ED980(CPlayerClimb*, PlayerMode mode);
+void InitializeAClimbAnimationHandPositionsSlotForIK__12CPlayerClimbF13eMascotAIMode(CPlayerClimb*, PlayerMode mode);
 void UpdateArmTrackingStatus__12CPlayerClimbFv(CPlayerClimb*);
 void SetMonkeyBarClimbingMode__12CPlayerClimbFv(CPlayerClimb*);
 int DoClimbingLeap__12CPlayerClimbFv(CPlayerClimb*);

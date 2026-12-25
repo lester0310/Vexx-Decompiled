@@ -627,10 +627,10 @@ void CParticleSystem::Render(Matrix4& matrix, int stage) {
     }
 }
 
-extern "C" void fn_801F7DBC(CRenderParticleTable* table, int, int, int);
+extern "C" void RenderParticleTable__FR20CRenderParticleTableiiP8x_bitmap(CRenderParticleTable* table, int, int, int);
 
 inline void CParticleSystem::RenderOneTable() {
-    fn_801F7DBC(renderTable, renderArgument92, renderArgument96, renderArgument100);
+    RenderParticleTable__FR20CRenderParticleTableiiP8x_bitmap(renderTable, renderArgument92, renderArgument96, renderArgument100);
     renderTable->Render3DParticles();
 }
 

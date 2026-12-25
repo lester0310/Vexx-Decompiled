@@ -9,7 +9,7 @@ const unsigned int& maximum_unsigned__FRCUiRCUi(const unsigned int& a, const uns
 
 const unsigned int& fn_80221504(const unsigned int& a, const unsigned int& b) { return a <= b ? a : b; }
 
-void fn_0x8022151C(x_std::vector<int>* self, int flags) {
+void __dt__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -17,7 +17,7 @@ void fn_0x8022151C(x_std::vector<int>* self, int flags) {
 
 void reserve__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_802216DC(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std52vector_P9CMaterial_Q25x_std22allocator_P9CMaterial__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
 DEFINE_RESOURCE_WAIT(fn_80221800, lbl_802592AC)
 
@@ -41,7 +41,7 @@ void reserve__Q25x_std64vector_P14CCollisionPart_Q25x_std28allocator_P14CCollisi
 
 void reserve__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_802220E4(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
 void __dt__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
@@ -55,5 +55,5 @@ void fn_80222320(x_std::vector<LinkRecord>* self, unsigned int index, unsigned i
 
 void reserve__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_80222530(x_std::vector<FlaggedName>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__FUi(x_std::vector<FlaggedName>* self, unsigned int count) { self->reserve(count); }
 }

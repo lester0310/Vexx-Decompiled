@@ -21,7 +21,7 @@ template <> unsigned int x_std::list<CSpringManager::CRegisteredActor*, x_std::a
 
 extern "C" {
 // 0x80244FA8 (56 bytes)
-ListHeader* fn_80244FA8(ListHeader* self) { return self->init(); }
+ListHeader* __ct__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__FRCQ25x_std48allocator_PQ214CSpringManager16CRegisteredActor_(ListHeader* self) { return self->init(); }
 }
 
 // 0x80244FE0 (16 bytes)

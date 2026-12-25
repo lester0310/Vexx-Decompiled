@@ -6,17 +6,17 @@ struct vector3 {
 };
 
 extern "C" {
-MiniCamIterator fn_802545F8(void* list);
-MiniCamIterator fn_80254608(void* list);
-void* fn_80254614(void* iterator);
+MiniCamIterator begin__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___Fv(void* list);
+MiniCamIterator end__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___Fv(void* list);
+void* Actor__70CActorInfoList_6CActor_Q223CMiniGameCameraBehavior17ActorToFollowInfo_FRCQ35x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___8iterator(void* iterator);
 
 void AABBAroundActorsToKeepInView__23CMiniGameCameraBehaviorFR7vector3R7vector3(char* self, vector3* minVec, vector3* maxVec);
 }
 
 extern "C" void AABBAroundActorsToKeepInView__23CMiniGameCameraBehaviorFR7vector3R7vector3(char* self, vector3* minVec, vector3* maxVec)
 {
-    MiniCamIterator it = fn_802545F8(self + 0x2F8);
-    vector3* pos = (vector3*)((char*)fn_80254614(&it) + 0x48);
+    MiniCamIterator it = begin__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___Fv(self + 0x2F8);
+    vector3* pos = (vector3*)((char*)Actor__70CActorInfoList_6CActor_Q223CMiniGameCameraBehavior17ActorToFollowInfo_FRCQ35x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___8iterator(&it) + 0x48);
     
     minVec->x = pos->x;
     minVec->z = pos->z;
@@ -28,12 +28,12 @@ extern "C" void AABBAroundActorsToKeepInView__23CMiniGameCameraBehaviorFR7vector
 
     for (;;)
     {
-        MiniCamIterator end = fn_80254608(self + 0x2F8);
+        MiniCamIterator end = end__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___Fv(self + 0x2F8);
         bool more = (it.node != end.node);
         if (!more)
             break;
 
-        pos = (vector3*)((char*)fn_80254614(&it) + 0x48);
+        pos = (vector3*)((char*)Actor__70CActorInfoList_6CActor_Q223CMiniGameCameraBehavior17ActorToFollowInfo_FRCQ35x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___8iterator(&it) + 0x48);
 
         minVec->x = (minVec->x <= pos->x) ? minVec->x : pos->x;
         minVec->z = (minVec->z <= pos->z) ? minVec->z : pos->z;

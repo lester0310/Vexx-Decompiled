@@ -21,7 +21,7 @@ extern const float lbl_802820E4;
 float fn_801CC9C4(void*);
 float x_frand__Fff(float, float);
 void x_sincos__FfRfRf(float, float&, float&);
-void fn_801D3550(void*, vector3*);
+void Set__Q210CGeneralAi7CTargetFRC7vector3(void*, vector3*);
 }
 
 extern "C" void PickNewPatrolTarget__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFPC7vector3(void* self) {
@@ -49,6 +49,6 @@ extern "C" void PickNewPatrolTarget__Q36Bosses15CBaseNormalYabu17CYabuShadowWrai
     pos.x += act_pos.x;
     p_pos->y += act_pos.y;
     p_pos->z += act_pos.z;
-    fn_801D3550((char*)s + 1340, p_pos);
-    fn_801D3550((char*)s + 1368, p_pos);
+    Set__Q210CGeneralAi7CTargetFRC7vector3((char*)s + 1340, p_pos);
+    Set__Q210CGeneralAi7CTargetFRC7vector3((char*)s + 1368, p_pos);
 }

@@ -45,7 +45,7 @@ void Display__30CMotionBlurFullscreenEffectPS2Fv(MotionBlurEffect* self) {
                     v0 = y0;
                     u1 = x1;
                     v1 = y1;
-                    fn_801F16C8(self, u0 * scaleX, v0 * scaleY, u1 * scaleX, v1 * scaleY, width, height, x0, y0);
+                    Display__30CMotionBlurFullscreenEffectPS2Fffffffff(self, u0 * scaleX, v0 * scaleY, u1 * scaleX, v1 * scaleY, width, height, x0, y0);
                 }
             }
         } else {
@@ -53,7 +53,7 @@ void Display__30CMotionBlurFullscreenEffectPS2Fv(MotionBlurEffect* self) {
             float height = target->Height();
             u0 = v0 = 0.0f;
             u1 = v1 = 1.0f;
-            fn_801F16C8(self, u0, v0, u1, v1, width, height, 0.0f, 0.0f);
+            Display__30CMotionBlurFullscreenEffectPS2Fffffffff(self, u0, v0, u1, v1, width, height, 0.0f, 0.0f);
         }
         fn_8002EB50(1, 3, 1);
         fn_8002E9CC(1, 4, 5, 0);
@@ -66,7 +66,7 @@ void Display__30CMotionBlurFullscreenEffectPS2Fv(MotionBlurEffect* self) {
 }
 
 // 0x801F16C8 (452 bytes)
-void fn_801F16C8(MotionBlurEffect* self, float u0, float v0, float u1, float v1, float width, float height, float x, float y) {
+void Display__30CMotionBlurFullscreenEffectPS2Fffffffff(MotionBlurEffect* self, float u0, float v0, float u1, float v1, float width, float height, float x, float y) {
     Vertex positions[6];
     TexCoord uvs[6];
     VertexColor colors[6];
@@ -140,7 +140,7 @@ void fn_801F16C8(MotionBlurEffect* self, float u0, float v0, float u1, float v1,
 // 0x801F188C (40 bytes)
 int Alloc__27CMotionBlurFullscreenEffectFv() {
     Result___nw__FUi* value10 = static_cast<Result___nw__FUi*>(operator new(52));
-    return fn_801F18B4(reinterpret_cast<Argument0_fn_801F18B4*>(value10));
+    return __ct__30CMotionBlurFullscreenEffectPS2Fv(reinterpret_cast<Argument0_fn_801F18B4*>(value10));
 }
 
 // INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.

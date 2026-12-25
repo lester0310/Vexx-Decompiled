@@ -18,7 +18,7 @@ float x_sqrt__Ff(float);
 float x_1oversqrt__Ff(float);
 float x_atan2__Fff(float, float);
 void SetRotations__6CActorFfff(void*, float, float, float);
-void fn_80208AD0(void*, vector3*);
+void GetCurrentCameraPosition__9CBackdropFR7vector3(void*, vector3*);
 void SetScale__6CActorFfff(void*, float, float, float);
 void SetPosition__6CActorFRC7vector3(void*, const vector3&);
 
@@ -70,7 +70,7 @@ void UpdatePosition__4CSunFv(char* self) {
             SetRotations__6CActorFfff(self, pitch - lbl_80280D44, yaw, lbl_80280D38);
         }
     } while (0);
-    fn_80208AD0(self, &pos);
+    GetCurrentCameraPosition__9CBackdropFR7vector3(self, &pos);
 
     vector3* dir2 = (vector3*)(self + 644);
     float lSq = dir2->x * dir2->x + dir2->y * dir2->y + dir2->z * dir2->z;

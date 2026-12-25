@@ -143,17 +143,17 @@ int __ct__10CWaterMeshFv(void* memory) {
     return reinterpret_cast<int>(self);
 }
 
-void fn_801FBD8C(Argument0_fn_801FBD8C* argument0, int argument1) {
+void __dt__10CWaterMeshFv(Argument0_fn_801FBD8C* argument0, int argument1) {
     argument0->field88 = reinterpret_cast<int>(&lbl_802D1D80);
     __dt__14CWaterMeshBaseFv(argument0, argument1);
 }
 
 void Load__10CWaterMeshFP3IffSc(WaterMesh* self, int argument1, int argument2) {
-    self->resource = fn_801FBE14(static_cast<WaterResource*>(operator new(336)), argument1, self, argument2);
+    self->resource = __ct__18CWaterMeshResourceFP3IffP10CWaterMeshSc(static_cast<WaterResource*>(operator new(336)), argument1, self, argument2);
     self->resource->references++;
 }
 
-WaterResource* fn_801FBE14(WaterResource* self, int argument1, void* mesh, int argument3) {
+WaterResource* __ct__18CWaterMeshResourceFP3IffP10CWaterMeshSc(WaterResource* self, int argument1, void* mesh, int argument3) {
     __ct__22CWaterMeshBaseResourceFP3IffP14CWaterMeshBase(self, argument1, mesh, argument3);
     *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 312) = &lbl_802D1F38;
     self->flags = 0x100001;

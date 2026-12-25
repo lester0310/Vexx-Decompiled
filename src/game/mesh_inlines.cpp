@@ -5,10 +5,10 @@
 
 extern "C" {
 // 0x80245CBC (112 bytes)
-void fn_80245A34(ShortVector* self, unsigned int count);
+void reserve__Q25x_std32vector_s_Q25x_std12allocator_s__FUi(ShortVector* self, unsigned int count);
 void push_back__Q25x_std32vector_s_Q25x_std12allocator_s__FRCs(ShortVector* self, const unsigned short& value) {
     if (self->capacity <= self->last)
-        fn_80245A34(self, self->size() + 1);
+        reserve__Q25x_std32vector_s_Q25x_std12allocator_s__FUi(self, self->size() + 1);
     new (reinterpret_cast<x_std_PlacementNewDummy*>(self->last)) unsigned short(value);
     ++self->last;
 }
@@ -21,8 +21,8 @@ PointerVector* fn_80245D2C(PointerVector* self) { return self->init(); }
 
 extern "C" {
 // 0x80245D54 (260 bytes)
-void fn_0x80229CF8(void* data, unsigned int index);
-void fn_80245D54(ModeTable* self, const ModeHandle* handle, void (*function)(void*), void* argument) {
+void DelReference__38TResourceManager_18CGeometryResources_FUi(void* data, unsigned int index);
+void SetResourceCallback__38TResourceManager_18CGeometryResources_F37TResourceHandle_18CGeometryResources_PFPv_vPv(ModeTable* self, const ModeHandle* handle, void (*function)(void*), void* argument) {
     const ModeTable::Entry& entry = self->at(handle->index);
     if (entry.isNone() && !entry.isEmpty()) {
         ModeTable::Waiting call;
@@ -32,7 +32,7 @@ void fn_80245D54(ModeTable* self, const ModeHandle* handle, void (*function)(voi
         reinterpret_cast<x_std::inline_list<ModeTable::Waiting>*>(&self->waiting)->push_back(call);
     } else
         function(argument);
-    fn_0x80229CF8(handle->data, handle->index);
+    DelReference__38TResourceManager_18CGeometryResources_FUi(handle->data, handle->index);
 }
 }
 
@@ -48,8 +48,8 @@ int fn_80245E58(const ModeTable* self, unsigned int index) {
 
 extern "C" {
 // 0x80245EBC (260 bytes)
-void fn_0x80229E44(void* data, unsigned int index);
-void fn_80245EBC(ModeTable* self, const ModeHandle* handle, void (*function)(void*), void* argument) {
+void DelReference__42TResourceManager_Q24Anim15CSkeletonStream_FUi(void* data, unsigned int index);
+void SetResourceCallback__42TResourceManager_Q24Anim15CSkeletonStream_F41TResourceHandle_Q24Anim15CSkeletonStream_PFPv_vPv(ModeTable* self, const ModeHandle* handle, void (*function)(void*), void* argument) {
     const ModeTable::Entry& entry = self->at(handle->index);
     if (entry.isNone() && !entry.isEmpty()) {
         ModeTable::Waiting call;
@@ -59,14 +59,14 @@ void fn_80245EBC(ModeTable* self, const ModeHandle* handle, void (*function)(voi
         reinterpret_cast<x_std::inline_list<ModeTable::Waiting>*>(&self->waiting)->push_back(call);
     } else
         function(argument);
-    fn_0x80229E44(handle->data, handle->index);
+    DelReference__42TResourceManager_Q24Anim15CSkeletonStream_FUi(handle->data, handle->index);
 }
 }
 
 extern "C" {
 // 0x80245FC0 (260 bytes)
-void fn_0x80229F90(void* data, unsigned int index);
-void fn_80245FC0(ModeTable* self, const ModeHandle* handle, void (*function)(void*), void* argument) {
+void DelReference__40TResourceManager_Q25Morph12CMorphStream_FUi(void* data, unsigned int index);
+void SetResourceCallback__40TResourceManager_Q25Morph12CMorphStream_F39TResourceHandle_Q25Morph12CMorphStream_PFPv_vPv(ModeTable* self, const ModeHandle* handle, void (*function)(void*), void* argument) {
     const ModeTable::Entry& entry = self->at(handle->index);
     if (entry.isNone() && !entry.isEmpty()) {
         ModeTable::Waiting call;
@@ -76,7 +76,7 @@ void fn_80245FC0(ModeTable* self, const ModeHandle* handle, void (*function)(voi
         reinterpret_cast<x_std::inline_list<ModeTable::Waiting>*>(&self->waiting)->push_back(call);
     } else
         function(argument);
-    fn_0x80229F90(handle->data, handle->index);
+    DelReference__40TResourceManager_Q25Morph12CMorphStream_FUi(handle->data, handle->index);
 }
 }
 

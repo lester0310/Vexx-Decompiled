@@ -5,11 +5,11 @@ extern const float lbl_8027A1E0;  // 0.0f
 extern const int lbl_802A7A14;
 
 extern "C" {
-int fn_80251790(void*, int);
+int IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(void*, int);
 }
 
 extern "C" void fn_8016EE08(char* self) {
-    if (fn_80251790(self + 0x530, 1) == 0) {
+    if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(self + 0x530, 1) == 0) {
         char* ptr = *(char**)(self + 0x144);
         float value = ptr ? *(float*)(ptr + 0x10) : lbl_8027A1E0;
         if (value < *(float*)(self + 0x378)) {

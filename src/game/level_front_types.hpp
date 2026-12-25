@@ -36,7 +36,7 @@ struct string_vector {
     string** first;
     string** last;
     string** capacity;
-    string_vector(const allocator& source = allocator()) __asm__("fn_0x80223C28");
+    string_vector(const allocator& source = allocator()) __asm__("__ct__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FRCQ25x_std27allocator_PQ25x_std6string_");
 };
 // A vector that owns its strings.
 struct strings : string_vector {

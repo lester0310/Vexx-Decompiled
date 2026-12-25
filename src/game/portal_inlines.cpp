@@ -167,12 +167,12 @@ Vector8* fn_802444DC(Vector8* self, unsigned int count, const Item8& value) {
 
 extern "C" {
 // 0x80244524 (40 bytes)
-PointerVector* fn_80244524(PointerVector* self) { return self->init(); }
+PointerVector* __ct__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FRCQ25x_std30allocator_17safe_ptr_6CActor__(PointerVector* self) { return self->init(); }
 }
 
 extern "C" {
 // 0x8024454C (56 bytes)
-ListHeader* fn_8024454C(ListHeader* self) { return self->init(); }
+ListHeader* __ct__Q25x_std156list_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal16CNearbyActorInfo__Q25x_std75allocator_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal16CNearbyActorInfo___FRCQ25x_std75allocator_Q25x_std54pair_17safe_ptr_6CActor__Q27CPortal16CNearbyActorInfo__(ListHeader* self) { return self->init(); }
 }
 
 extern "C" {

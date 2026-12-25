@@ -72,7 +72,7 @@ void ignore_arena_count__FRCUi(const unsigned int&);
 void UNREF__FRCUi(const void*);
 float x_sqrt__Ff(float);
 void fn_80226AF0(ResourceTable*, unsigned int);
-void fn_0x80229BAC(ResourceTable*, unsigned int);
+void DelReference__27TResourceManager_8x_bitmap_FUi(ResourceTable*, unsigned int);
 int ResourceSystem_FindFilename__FPCcRCQ25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__(const char*, const void*);
 void __builtin_delete(void*);
 void reserve__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FUi(x_std::vector<int>*, unsigned int);
@@ -80,7 +80,7 @@ void fn_0x8022F440(x_std::vector<int>*, unsigned int);
 void fn_8022F564(x_std::vector<int>*, unsigned int);
 void reserve__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FUi(x_std::vector<int>*, unsigned int);
 
-int* fn_0x8022DBA8(char* self) { return reinterpret_cast<int*>(*reinterpret_cast<char**>(self + 8) + 8); }
+int* front__Q25x_std72list_Q210CLightning7CBranch_Q25x_std33allocator_Q210CLightning7CBranch__Fv(char* self) { return reinterpret_cast<int*>(*reinterpret_cast<char**>(self + 8) + 8); }
 
 const float& fn_0x8022DBB4(const float& a, const float& b) { return b < a ? b : a; }
 
@@ -90,7 +90,7 @@ void end__Q25x_std54list_P10CLightning_Q25x_std24allocator_P10CLightning__Fv(int
 
 void fn_0x8022DBF0() {}
 
-void fn_8022DBF4(x_std::vector<int>* self, int flags) {
+void __dt__Q25x_std52vector_P9CMaterial_Q25x_std22allocator_P9CMaterial__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -98,7 +98,7 @@ void fn_8022DBF4(x_std::vector<int>* self, int flags) {
 
 x_std::vector<int>* __ct__Q25x_std52vector_P9CMaterial_Q25x_std22allocator_P9CMaterial__FRCQ25x_std22allocator_P9CMaterial_(x_std::vector<int>* self) { return self->init(); }
 
-void fn_8022DCB8(x_std::vector<int>* self) { self->pop_back(); }
+void pop_back__Q25x_std52vector_P9CMaterial_Q25x_std22allocator_P9CMaterial__Fv(x_std::vector<int>* self) { self->pop_back(); }
 
 // 0x8022DCC8: resource of an entry, loading it on first use
 void* fn_8022DCC8(ResourceTable* self, unsigned int index) {
@@ -115,7 +115,7 @@ void* fn_8022DCC8(ResourceTable* self, unsigned int index) {
 }
 
 // 0x8022DD98: calls back now, or queues the call until the resource is loaded
-void fn_8022DD98(ResourceTable* self, ResourceHandle* handle, void (*callback)(void*), void* data) {
+void SetResourceCallback__27TResourceManager_8x_bitmap_F26TResourceHandle_8x_bitmap_PFPv_vPv(ResourceTable* self, ResourceHandle* handle, void (*callback)(void*), void* data) {
     const ResourceEntry& entry = self->entries[handle->index];
     if (entry.IsPending() && !entry.Is(kResourceFailed)) {
         ResourceRequest request;
@@ -125,10 +125,10 @@ void fn_8022DD98(ResourceTable* self, ResourceHandle* handle, void (*callback)(v
         self->requests.push_back(request);
     } else
         callback(data);
-    fn_0x80229BAC(handle->table, handle->index);
+    DelReference__27TResourceManager_8x_bitmap_FUi(handle->table, handle->index);
 }
 
-void fn_8022DE9C(x_std::vector<int>* self, int flags) {
+void __dt__Q25x_std58vector_P11CBaseShader_Q25x_std25allocator_P11CBaseShader__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -136,16 +136,16 @@ void fn_8022DE9C(x_std::vector<int>* self, int flags) {
 
 void fn_8022DF38(x_std::vector<Item64>* self) { self->clear(); }
 
-void fn_8022DF70(x_std::vector<Item88>* self) { self->clear(); }
+void deallocate__Q25x_std28allocator_15CDeferredClient_FP15CDeferredClientUi(x_std::vector<Item88>* self) { self->clear(); }
 
 void fn_8022DFB4(x_std::vector<Item88>* self, unsigned int index, unsigned int count, const Item88& value) {
     self->insert(index, count, value);
 }
 
-void fn_8022E6BC(x_std::vector<Item88>* self, unsigned int count, const Item88& value) {
+void resize__Q25x_std64vector_15CDeferredClient_Q25x_std28allocator_15CDeferredClient__FUi15CDeferredClient(x_std::vector<Item88>* self, unsigned int count, const Item88& value) {
     unsigned int length = self->size();
     if (count == 0)
-        fn_8022DF70(self);
+        deallocate__Q25x_std28allocator_15CDeferredClient_FP15CDeferredClientUi(self);
     else if (count > length)
         fn_8022DFB4(self, length, count - length, value);
     else if (count < length)
@@ -158,7 +158,7 @@ void fn_8022E868(x_std::vector<Item64>* self, unsigned int index, unsigned int c
     self->insert(index, count, value);
 }
 
-void fn_8022EF60(x_std::vector<Item64>* self, unsigned int count, const Item64& value) {
+void resize__Q25x_std46vector_7matrix4_Q25x_std19allocator_7matrix4__FUi7matrix4(x_std::vector<Item64>* self, unsigned int count, const Item64& value) {
     unsigned int length = self->size();
     if (count == 0)
         fn_8022DF38(self);
@@ -168,11 +168,11 @@ void fn_8022EF60(x_std::vector<Item64>* self, unsigned int count, const Item64& 
         self->erase(count, length - count);
 }
 
-bool fn_8022EFDC(ResourceTable* self, unsigned int index) {
+bool IsLoaded__27TResourceManager_8x_bitmap_CFUi(ResourceTable* self, unsigned int index) {
     return !self->Entry(index).IsPending();
 }
 
-bool fn_8022F040(const void* self, const char* name) { return ResourceSystem_FindFilename__FPCcRCQ25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__(name, self) != -1; }
+bool FindResource__27TResourceManager_8x_bitmap_CFPCc(const void* self, const char* name) { return ResourceSystem_FindFilename__FPCcRCQ25x_std84vector_25CReferenceCountedResource_Q25x_std38allocator_25CReferenceCountedResource__(name, self) != -1; }
 
 Item60* fn_8022F07C(const Item60* from, const Item60* end, Item60* to) {
     for (; from != end; ++to, ++from)
@@ -201,27 +201,27 @@ void fn_8022F210(int* from, int* end, const int& value) {
         *from = value;
 }
 
-void fn_8022F230(x_std::vector<Item64>* self, int flags) {
+void __dt__Q25x_std46vector_7matrix4_Q25x_std19allocator_7matrix4__Fv(x_std::vector<Item64>* self, int flags) {
     fn_8022DF38(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
 }
 
-void fn_8022F29C(x_std::vector<Item88>* self, int flags) {
-    fn_8022DF70(self);
+void __dt__Q25x_std64vector_15CDeferredClient_Q25x_std28allocator_15CDeferredClient__Fv(x_std::vector<Item88>* self, int flags) {
+    deallocate__Q25x_std28allocator_15CDeferredClient_FP15CDeferredClientUi(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
 }
 
-void fn_8022F308(x_std::vector<int>* self, int flags) {
+void __dt__Q25x_std50vector_P8CNavNode_Q25x_std21allocator_P8CNavNode__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
 }
 
-void fn_8022F3A4(x_std::vector<int>* self, int flags) {
+void __dt__Q25x_std50vector_P8CNavLink_Q25x_std21allocator_P8CNavLink__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -243,9 +243,9 @@ void fn_8022F6F8(x_std::vector<int>* self, const int& value) {
     self->append(value);
 }
 
-x_std::vector<int>* fn_8022F768(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std50vector_P8CNavNode_Q25x_std21allocator_P8CNavNode__FRCQ25x_std21allocator_P8CNavNode_(x_std::vector<int>* self) { return self->init(); }
 
-x_std::vector<int>* fn_8022F790(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std50vector_P8CNavLink_Q25x_std21allocator_P8CNavLink__FRCQ25x_std21allocator_P8CNavLink_(x_std::vector<int>* self) { return self->init(); }
 
 void fn_8022F7B8(x_std::vector<float>* self) { self->clear(); }
 
@@ -255,7 +255,7 @@ void fn_8022F7F0(x_std::vector<int>* self, int flags) {
         __builtin_delete(self);
 }
 
-void fn_0x8022F88C(x_std::vector<int>* self, int flags) {
+void __dt__Q25x_std32vector_f_Q25x_std12allocator_f__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -265,7 +265,7 @@ void fn_8022F928(x_std::vector<float>* self, unsigned int index, unsigned int co
     self->insert(index, count, value);
 }
 
-void fn_8022FC70(x_std::vector<float>* self, unsigned int count, float value) {
+void resize__Q25x_std32vector_f_Q25x_std12allocator_f__FUif(x_std::vector<float>* self, unsigned int count, float value) {
     unsigned int length = self->size();
     if (count == 0)
         self->erase(0, length);
@@ -275,7 +275,7 @@ void fn_8022FC70(x_std::vector<float>* self, unsigned int count, float value) {
         self->erase(count, length - count);
 }
 
-void fn_0x8022FD14(x_std::vector<int>* self, int flags) {
+void __dt__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -287,15 +287,15 @@ void push_back__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FR
     self->append(value);
 }
 
-x_std::vector<int>* fn_0x8022FE20(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std32vector_f_Q25x_std12allocator_f__FRCQ25x_std12allocator_f_(x_std::vector<int>* self) { return self->init(); }
 
 x_std::vector<int>* fn_8022FE48(x_std::vector<int>* self) { return self->init(); }
 
 void fn_8022FE70(x_std::vector<int>* self) { self->pop_back(); }
 
-x_std::vector<int>* fn_0x8022FE80(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__FRCQ25x_std18allocator_P5CPath_(x_std::vector<int>* self) { return self->init(); }
 
-void fn_0x8022FEA8(x_std::vector<int>* self) { self->pop_back(); }
+void pop_back__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__Fv(x_std::vector<int>* self) { self->pop_back(); }
 
 float Length__10quaternionCFv(const Quat* self) {
     return x_sqrt__Ff(self->x * self->x + self->y * self->y + self->z * self->z + self->w * self->w);

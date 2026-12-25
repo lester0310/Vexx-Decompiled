@@ -6,13 +6,13 @@ extern "C" {
 extern const float lbl_80282D1C;
 extern const float lbl_80282D20;
 
-void fn_801DB530(void* self);
+void Update__17CBaseShadowWraithFf(void* self);
 void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(void* self, int type);
 void SetHealth__6CActorFfii(void* self, int a, int b, float value);
 
 void Update__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFf(void* self)
 {
-    fn_801DB530(self);
+    Update__17CBaseShadowWraithFf(self);
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType(self, 0x80000);
 
     if (*(float*)((char*)self + 76) < lbl_80282D1C) {

@@ -7,7 +7,7 @@ extern "C" {
 extern const float lbl_8027A648;
 extern const float lbl_8027A64C;
 
-int fn_80251790(void* p, int arg);
+int IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(void* p, int arg);
 
 static inline void CallUpdate(char* self, char* vt, int arg) {
     typedef void (*VFn)(void*, int);
@@ -47,7 +47,7 @@ int fn_8017A524(char* self) {
         int flag;
         int pressed = 0;
         if (*(int*)(self + 0x8AC) != 2)
-            pressed = fn_80251790(self + 0x530, 7);
+            pressed = IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(self + 0x530, 7);
 
         if (pressed != 0) {
             table = *(char**)(self + 0x260);

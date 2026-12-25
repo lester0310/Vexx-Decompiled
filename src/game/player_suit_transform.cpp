@@ -119,7 +119,7 @@ int CheckHandsAreNotTooFarApartReleaseIfTheyAre__12CPlayerClimbFv(void* timer);
 CPlayerSounds* Mesh__6CActorFv(CPlayerObject*);
 void PlayAnyModeAnimationFrom__6CActorFi(CPlayerObject*, int sound);
 int JinxCanStandHere__13CPlayerObjectFv(CPlayerObject*, float);
-int fn_801E9E6C(CTwoActorGrip*);
+int Validate__12CShimmyProbeFv(CTwoActorGrip*);
 void fn_801966B8(CPlayerObject*);
 void fn_80174920(CPlayerObject*); // face away from the ledge
 vector3 ForwardInWorld__6CActorCFv(const CActor*);
@@ -131,7 +131,7 @@ int GrabCliff__13CPlayerObjectFP6CActorRC10CCollision(CPlayerObject*, CActor*, c
 
 static inline bool HasGrip(CTwoActorGrip* grip) {
     bool holding = true;
-    if (!fn_801E9E6C(grip)) {
+    if (!Validate__12CShimmyProbeFv(grip)) {
         holding = false;
     }
     return holding;

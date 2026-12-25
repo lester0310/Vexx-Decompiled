@@ -55,7 +55,7 @@ CCountdownDisplay* Find__17CCountdownDisplayFPCcPC6CLevel(const char* name, cons
     return found;
 }
 
-void fn_801E8638(CCountdownDisplay*);
+void RemoveFromGlobalList__17CCountdownDisplayFP17CCountdownDisplay(CCountdownDisplay*);
 // 0x801E855C (220 bytes)
 void Kill__17CCountdownDisplayFPCcPC6CLevel(const char* name, const CLevel* level) {
     if (lbl_802A7E28) {
@@ -73,12 +73,12 @@ void Kill__17CCountdownDisplayFPCcPC6CLevel(const char* name, const CLevel* leve
                 ++item;
             }
         }
-        fn_801E8638(0);
+        RemoveFromGlobalList__17CCountdownDisplayFP17CCountdownDisplay(0);
     }
 }
 
 // 0x801E8638 (140 bytes)
-void fn_801E8638(CCountdownDisplay* self) {
+void RemoveFromGlobalList__17CCountdownDisplayFP17CCountdownDisplay(CCountdownDisplay* self) {
     RemoveFromList(self);
 }
 

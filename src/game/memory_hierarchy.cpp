@@ -58,9 +58,9 @@ void fn_8023AFB4(AgeHeap* self, int flags);
 void fn_8023B7A4(MemoryBlockList* self);
 void fn_8023B7BC(MemoryBlockList* self, MemoryBlock* block);
 void fn_8023B7F0(MemoryBlockList* self, MemoryBlock* block);
-void fn_8023B628(void* self, const x_std::allocator& alloc);
+void __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(void* self, const x_std::allocator& alloc);
 void fn_8023B660(void* self);
-void fn_8023B580(void* self, int flags);
+void __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(void* self, int flags);
 int x_printf__FPCce(const char*, ...);
 extern const char lbl_802664A4[];   // file name
 extern const char lbl_802664EC[];   // ""
@@ -219,7 +219,7 @@ int fn_800AB3CC(CMemoryHierarchy* self) { return self->auxUsed; }
 // 0x800AB3D4 (176 bytes): constructor
 CMemoryHierarchy* fn_800AB3D4(CMemoryHierarchy* self, CMemoryManager* main, CMemoryManager* aux, int auxLimit) {
     self->table = lbl_802AA8E0;
-    fn_8023B628(self, x_std::allocator());
+    __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(self, x_std::allocator());
     fn_8023B660(self);
     self->table = lbl_802AA758;
     self->age = 0;
@@ -243,7 +243,7 @@ void fn_800AB484(CMemoryHierarchy* self, int flags) {
     delete self->heap;
     self->table = lbl_802AA8E0;
     fn_8023B660(self);
-    fn_8023B580(self, 2);
+    __dt__Q25x_std32list_Ui_Q25x_std13allocator_Ui__Fv(self, 2);
     if (flags & 1)
         __builtin_delete(self);
 }

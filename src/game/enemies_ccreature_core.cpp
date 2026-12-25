@@ -382,7 +382,7 @@ void ExitStunFuryMode__9CCreatureFv(Creature* self) {
 }
 
 void fn_801D3518(ActorTarget*, ActorBase*);
-void fn_801D3550(ActorTarget*, const Vec3*);
+void Set__Q210CGeneralAi7CTargetFRC7vector3(ActorTarget*, const Vec3*);
 
 void EnterRecoverMode__9CCreatureFv(Creature* self) {
     self->StartCountdown(self->recoverTime.Pick());
@@ -424,11 +424,11 @@ inline void setModeFinished(Creature* self, int finished) {
 void CCreature_EnterReturnMode(Creature* self) {
     if (self->hasHome) {
         setModeFinished(self, 1);
-        fn_801D3550(&self->target, &self->home);
-        fn_801D3550(&self->target1368, &self->home);
+        Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target, &self->home);
+        Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target1368, &self->home);
     } else {
-        fn_801D3550(&self->target, &self->origin);
-        fn_801D3550(&self->target1368, &self->origin);
+        Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target, &self->origin);
+        Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target1368, &self->origin);
     }
     self->word824 = 0;
     self->word828 = 0;
@@ -459,8 +459,8 @@ void EnterTurnAwayFromObstacleMode__9CCreatureFv(Creature*) {}
 
 void AdvanceTurnAwayFromObstacleMode__9CCreatureFf(Creature* self) {
     const Vec3* point = &self->point1228;
-    fn_801D3550(&self->target1368, point);
-    fn_801D3550(&self->target, point);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target1368, point);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target, point);
     if (self->ModeTime() > 0.5f) {
         Level* level = self->level;
         ActorTarget* target = &self->target1312;
@@ -498,7 +498,7 @@ void SetAnimationOverlayPlayListNext__9CCreatureFPCQ226CCreatureAnimationOverlay
 
 void* __nw__FUi(unsigned int size);
 Overlay* __ct__16CSimpleAnimationFv(void*);
-Overlay* fn_801CFAA4(int, Overlay*, int, float, int);
+Overlay* Start__26CCreatureAnimationOverlaysFR16CSimpleAnimationQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(int, Overlay*, int, float, int);
 extern int lbl_802A7D08;
 
 bool PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(Creature* self, int animation, float blend, int flags) {
@@ -509,7 +509,7 @@ bool PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24A
     } else {
         if (!self->overlay)
             setOverlay(self, __ct__16CSimpleAnimationFv(__nw__FUi(100)));
-        Overlay* overlay = fn_801CFAA4(lbl_802A7D08, self->overlay, animation, blend, flags);
+        Overlay* overlay = Start__26CCreatureAnimationOverlaysFR16CSimpleAnimationQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(lbl_802A7D08, self->overlay, animation, blend, flags);
         if (overlay)
             playing = true;
         else
@@ -597,9 +597,9 @@ ActorBase* fn_801CF880(const Creature* self) { return get__17safe_ptrCFv(&self->
 void fn_801CF8A4(Creature* self, ActorBase* actor) { link__t8safe_ptr1Z6CActorP6CActor(&self->actor1196, actor); }
 
 void SetTargets__10CGeneralAiFRC7vector3(Creature* self, const Vec3* point) {
-    fn_801D3550(&self->target1312, point);
-    fn_801D3550(&self->target1368, point);
-    fn_801D3550(&self->target, point);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target1312, point);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target1368, point);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target, point);
 }
 
 void SetTargets__10CGeneralAiFP6CActor(Creature* self, ActorBase* actor) {

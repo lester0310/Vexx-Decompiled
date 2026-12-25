@@ -12,12 +12,12 @@ struct CActorTree {
 };
 
 extern "C" {
-void fn_8022599C(void*);
+void clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(void*);
 void push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(void*, void*);
 void fn_802256C0(void*);
 
 void InitializePoleActorList__13CPlayerObjectFv(char* player) {
-    fn_8022599C(player + 0xA80);
+    clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(player + 0xA80);
 
     char* level = *(char**)(player + 0x58);
     char* tree = *(char**)(level + 0xAC);

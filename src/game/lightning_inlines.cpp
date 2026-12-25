@@ -93,7 +93,7 @@ ItemGroup* fn_80243278(ItemGroup* self, const ItemGroup* other) {
 
 extern "C" {
 // 0x8024335C (192 bytes)
-void fn_8024335C(NodeList* self, const int& value) { reinterpret_cast<x_std::inline_list<int>*>(self)->remove(value); }
+void remove__Q25x_std54list_P10CLightning_Q25x_std24allocator_P10CLightning__FRCP10CLightning(NodeList* self, const int& value) { reinterpret_cast<x_std::inline_list<int>*>(self)->remove(value); }
 }
 
 // 0x8024341C (16 bytes)
@@ -122,7 +122,7 @@ template <> x_std::vector<CLightning::CBranch::CBranchNode, x_std::allocator<CLi
 
 extern "C" {
 // 0x8024359C (56 bytes)
-ListHeader* fn_8024359C(ListHeader* self) { return self->init(); }
+ListHeader* __ct__Q25x_std100vector_Q310CLightning7CBranch11CBranchNode_Q25x_std46allocator_Q310CLightning7CBranch11CBranchNode__FUiRCQ310CLightning7CBranch11CBranchNodeRCQ25x_std46allocator_Q310CLightning7CBranch11CBranchNode_(ListHeader* self) { return self->init(); }
 }
 
 // 0x802435D4 (16 bytes)
@@ -142,7 +142,7 @@ void push_back__Q25x_std54list_P10CLightning_Q25x_std24allocator_P10CLightning__
 
 extern "C" {
 // 0x80243674 (144 bytes)
-void fn_80243674(x_std::inline_list<ItemGroup>* self, const ItemGroup& value) {
+void push_back__Q25x_std72list_Q210CLightning7CBranch_Q25x_std33allocator_Q210CLightning7CBranch__FRCQ210CLightning7CBranch(x_std::inline_list<ItemGroup>* self, const ItemGroup& value) {
     x_std::inline_list<ItemGroup>::node* node = x_std::inline_list<ItemGroup>::newNode();
     fn_80243278(static_cast<ItemGroup*>(operator new(sizeof(ItemGroup), reinterpret_cast<x_std_PlacementNewDummy*>(&node->value))), &value);
     ListNode* entry = reinterpret_cast<ListNode*>(node);

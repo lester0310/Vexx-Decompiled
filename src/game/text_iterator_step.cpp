@@ -6,7 +6,7 @@ struct Span {
 
 extern "C" {
 extern void* _g_Game;
-void fn_8023D040(void*);
+void clear__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__Fv(void*);
 void* Group__11CTextGroupsCFs(void*, int);
 int LastNumber__10CTextGroupCFv(void*);
 void reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(void*, int);
@@ -16,7 +16,7 @@ void fn_802532F8(void*, void*, void*);
 
 void BuildTextIdList__13CTextIteratorFv(void* self) {
     char* p = (char*)self;
-    fn_8023D040(p + 0x27C);
+    clear__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__Fv(p + 0x27C);
     char* p26c = p + 0x26C;
     short id = *(short*)(p26c + 4);
     void* c4 = *(void**)((char*)_g_Game + 0xC4);

@@ -38,7 +38,7 @@ static inline void *pop_slot(BucketPage *page)
     }
     return result;
 }
-extern "C" void *fn_80207BE0(MemoryBucket *bucket)
+extern "C" void *New__13CMemoryBucketFv(MemoryBucket *bucket)
 {
     void *result;
     if (BucketPage *page = bucket->partial.head) {
@@ -61,7 +61,7 @@ extern "C" void *fn_80207BE0(MemoryBucket *bucket)
     return result;
 }
 
-extern "C" void fn_80207DF8(MemoryBucket *bucket, void *pointer)
+extern "C" void Delete__13CMemoryBucketFPv(MemoryBucket *bucket, void *pointer)
 {
     if (pointer) {
         BucketSlot *slot = reinterpret_cast<BucketSlot *>(static_cast<char *>(pointer) - bucket_slot_prefix);

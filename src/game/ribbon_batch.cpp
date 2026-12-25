@@ -14,7 +14,7 @@ void fn_801FA9A0() {
     fn_8002F0B8(18);
 }
 
-void fn_801FAAC8(RibbonBatches* self) {
+void RenderSwooshTable__FR18CRenderSwooshTable(RibbonBatches* self) {
     fn_800297F8();
     fn_80028DE8(9, 1);
     fn_80028DE8(11, 1);

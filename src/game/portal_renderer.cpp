@@ -100,7 +100,7 @@ void fn_801F7658() {
 void fn_801F765C() {
 }
 
-int fn_801F7660(Argument0_fn_801F7660* argument0, int argument1, int argument2) {
+int __ct__23CPS2PortalManagerHelperFP14CPortalManagerP6CLevel(Argument0_fn_801F7660* argument0, int argument1, int argument2) {
     __ct__20CPortalManagerHelperFP14CPortalManagerP6CLevel(argument0, argument1, argument2);
     argument0->field56 = 0;
     argument0->field96 = 0;
@@ -109,7 +109,7 @@ int fn_801F7660(Argument0_fn_801F7660* argument0, int argument1, int argument2) 
     return reinterpret_cast<int>(argument0);
 }
 
-void fn_801F76AC(Argument0_fn_801F76AC* argument0, int argument1) {
+void __dt__23CPS2PortalManagerHelperFv(Argument0_fn_801F76AC* argument0, int argument1) {
     argument0->field16 = reinterpret_cast<int>(&lbl_802D1B90);
     __dt__20CPortalManagerHelperFv(argument0, 0);
     if ((argument1 & 1) != 0) {

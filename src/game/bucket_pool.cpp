@@ -13,25 +13,25 @@ extern "C" void *fn_8024F6EC(void *opaque, unsigned int size)
         if (!fn_802083C8(pool->buckets[index])) {
             unsigned int candidate = index + 1;
             for (; candidate < pool->bucket_count && candidate <= index + 5 && !result; ++candidate) {
-                if (fn_802083C8(pool->buckets[candidate])) result = fn_80207BE0(pool->buckets[candidate]);
+                if (fn_802083C8(pool->buckets[candidate])) result = New__13CMemoryBucketFv(pool->buckets[candidate]);
             }
-            if (!result) result = fn_80207BE0(pool->buckets[index]);
+            if (!result) result = New__13CMemoryBucketFv(pool->buckets[index]);
         } else {
-            result = fn_80207BE0(pool->buckets[index]);
+            result = New__13CMemoryBucketFv(pool->buckets[index]);
         }
     }
     return result;
 }
-extern "C" void fn_8024F7DC(void *opaque, void *pointer)
+extern "C" void Delete__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FPv(void *opaque, void *pointer)
 {
     MemoryBucketPool *pool = static_cast<MemoryBucketPool *>(opaque);
     if (pointer) {
         BucketPage *page = *reinterpret_cast<BucketPage **>(static_cast<char *>(pointer) - bucket_slot_prefix);
         unsigned int index = (page->payload_bytes - 1) >> 3;
-        fn_80207DF8(pool->buckets[index], pointer);
+        Delete__13CMemoryBucketFPv(pool->buckets[index], pointer);
     }
 }
-extern "C" void fn_8024F81C(MemoryBucketPool *pool)
+extern "C" void Flush__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_Fv(MemoryBucketPool *pool)
 {
     for (unsigned int i = 0; i < pool->bucket_count; ++i) fn_8020858C(pool->buckets[i]);
 }

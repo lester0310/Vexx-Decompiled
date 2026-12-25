@@ -3,7 +3,7 @@
 #ifdef TARGET_GC
 extern void *legacy_new_object(game_size_t) __asm__("__nw__FUi");
 extern char lbl_802B21A0[];
-extern "C" void *fn_8024F5F8(void *, unsigned int, unsigned int, unsigned int,
+extern "C" void *__ct__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FUiUiUi23CVexxPoolAllocatorIndexUiUi(void *, unsigned int, unsigned int, unsigned int,
     const void *, unsigned int, unsigned int, unsigned int);
 #endif
 extern "C" void BuildGameAllocator__Fv()
@@ -14,7 +14,7 @@ extern "C" void BuildGameAllocator__Fv()
         index = 0;
         void *pool = legacy_new_object(sizeof(MemoryBucketPool));
         void **alloc_slot = &_vexx_allocator;
-        lbl_802A79D8 = fn_8024F5F8(pool, 256, 32, 0, &index, 0, 0, 1030);
+        lbl_802A79D8 = __ct__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FUiUiUi23CVexxPoolAllocatorIndexUiUi(pool, 256, 32, 0, &index, 0, 0, 1030);
         void *backend = legacy_new_object(4);
         *alloc_slot = backend;
         *static_cast<void **>(backend) = lbl_802B21A0;
@@ -22,7 +22,7 @@ extern "C" void BuildGameAllocator__Fv()
     if (!lbl_802A79DC) {
         index = 0;
         void *pool = legacy_new_object(sizeof(MemoryBucketPool));
-        lbl_802A79DC = fn_8024F5F8(pool, 256, 32, 0, &index, 0, 0, 225);
+        lbl_802A79DC = __ct__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FUiUiUi23CVexxPoolAllocatorIndexUiUi(pool, 256, 32, 0, &index, 0, 0, 225);
     }
 #else
     initialize_native_pool_objects();

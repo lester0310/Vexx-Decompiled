@@ -64,7 +64,7 @@ void HandleCollisionToActor__6CGhostFR6CActorR10CCollisionR18CCollisionResponse(
 }
 
 // 0x801E281C (160 bytes)
-void fn_801E281C(Creature* self, Attacker* player) {
+void HandleCollisionWithPlayer__6CGhostFR6CActorRC10CCollision(Creature* self, Attacker* player) {
     if (player->bounceKind == 2) {
         self->dying = 1;
         SetHealth__6CActorFfii(self, 1, 1, 0.0f);
@@ -75,7 +75,7 @@ void fn_801E281C(Creature* self, Attacker* player) {
 }
 
 // 0x801E28BC (124 bytes)
-bool fn_801E28BC(Creature* self) {
+bool BounceAndDamagePlayerOnCollision__6CGhostCFv(Creature* self) {
     return IsDangerous(self);
 }
 
@@ -141,7 +141,7 @@ void AdvanceFadeAwayMode__6CGhostFf(Creature* self) {
 }
 
 // 0x801E2B7C (148 bytes)
-void fn_801E2B7C(Creature* self) {
+void ExitFadeAwayMode__6CGhostFv(Creature* self) {
     ResetTargets__10CGeneralAiFv(self);
     self->value1308 = self->attackTime.Pick();
 }
@@ -160,12 +160,12 @@ void AdvanceDieMode__6CGhostFf(Creature* self) {
 }
 
 // 0x801E2CCC (12 bytes)
-const char* fn_801E2CCC() {
+const char* ModeTable__8CWhisperCFv() {
     return lbl_80286508;
 }
 
 // 0x801E2CD8 (12 bytes)
-const char* fn_801E2CD8() {
+const char* ModeHierarchy__8CWhisperCFv() {
     return lbl_80286500;
 }
 
@@ -231,12 +231,12 @@ void fn_801E2F0C(Creature* self) {
 
 // 0x801E2F2C (32 bytes)
 void fn_801E2F2C(Creature* self) {
-    fn_801E30E4(self);
+    AdvanceSwoopAttackMode__8CSnickerFf(self);
 }
 
 // 0x801E2F4C (32 bytes)
 void fn_801E2F4C(Creature* self) {
-    fn_801E312C(self);
+    ExitSwoopAttackMode__8CSnickerFv(self);
 }
 
 // 0x801E2F6C (48 bytes)
@@ -246,7 +246,7 @@ void __dt__8CSnickerFv(CreatureTable* self) {
 }
 
 // 0x801E2F9C (104 bytes)
-LungerTable* fn_801E2F9C(int type, int name, int file) {
+LungerTable* Make__8CSnickerFPCcPCcPCc(int type, int name, int file) {
     LungerTable* enemy = static_cast<LungerTable*>(operator new(1416));
     fn_801C3840(reinterpret_cast<CreatureTable*>(enemy), type, name, file);
     enemy->word1400 = 0;
@@ -276,13 +276,13 @@ void EnterSwoopAttackMode__8CSnickerFv(Creature* self) {
 }
 
 // 0x801E30E4 (72 bytes)
-void fn_801E30E4(Creature* self) {
+void AdvanceSwoopAttackMode__8CSnickerFf(Creature* self) {
     if (self->animationDone)
         self->V76(5);
 }
 
 // 0x801E312C (4 bytes)
-void fn_801E312C(Creature*) {
+void ExitSwoopAttackMode__8CSnickerFv(Creature*) {
 }
 
 // 0x801E3130 (188 bytes)

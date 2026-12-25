@@ -32,7 +32,7 @@ void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3*, const vecto
 void AddPhysics__6CActorFv(void*);
 void ResetTargets__10CGeneralAiFv(void*);
 void* Player__6CLevelCFi(void*, int);
-void fn_801D3550(void*, const vector3&);
+void Set__Q210CGeneralAi7CTargetFRC7vector3(void*, const vector3&);
 void UseGroundInfo__6CActorFi(void*, int);
 
 void EnterJumpTurnMode__Q26Bosses12CMonsterYabuFv(char* self) {
@@ -104,7 +104,7 @@ void EnterJumpTurnMode__Q26Bosses12CMonsterYabuFv(char* self) {
     ResetTargets__10CGeneralAiFv(self);
     char* sub = self + 1368;
     char* player = (char*)Player__6CLevelCFi(*(char**)(self + 88), 0);
-    fn_801D3550(sub, *(vector3*)(player + 72));
+    Set__Q210CGeneralAi7CTargetFRC7vector3(sub, *(vector3*)(player + 72));
     UseGroundInfo__6CActorFi(self, 1);
 
     char* vtbl = *(char**)(self + 608);

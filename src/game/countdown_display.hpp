@@ -259,7 +259,7 @@ struct CCountdownList {
     CCountdownDisplay** first;      // 4
     CCountdownDisplay** last;       // 8
     CCountdownDisplay** capacity;   // 12
-    CCountdownList(const Allocator& allocator) __asm__("fn_80255B10");
+    CCountdownList(const Allocator& allocator) __asm__("__ct__Q25x_std70vector_P17CCountdownDisplay_Q25x_std31allocator_P17CCountdownDisplay__FRCQ25x_std31allocator_P17CCountdownDisplay_");
     void* operator new(unsigned int size) { return __nw__FUi(size); }
     void Add(CCountdownDisplay* const& item) __asm__("push_back__Q25x_std70vector_P17CCountdownDisplay_Q25x_std31allocator_P17CCountdownDisplay__FRCP17CCountdownDisplay");
     CCountdownDisplay** Erase(CCountdownDisplay** item) __asm__("fn_80255A48");
@@ -287,7 +287,7 @@ int SetSoundDistance__7CSoundsFRC10CSoundInfoii(void* sounds, CSoundInfo*, int, 
 int PlayASound__7CSoundsFRC10CSoundInfoP6CLevel(void* sounds, CSoundInfo*, int);
 
 void Update__Q217CCountdownDisplay17CSlideInBehaviourFf(CSlide*, float dt);
-void fn_801E7350(CCountdownDisplay*, float dt);
+void UpdateState__17CCountdownDisplayFf(CCountdownDisplay*, float dt);
 int sym_CCountdownDisplay_BuildText(CCountdownDisplay*, char* text);
 void RenderText__17CCountdownDisplayFPCc(CCountdownDisplay*, const char* text);
 void RenderSprite__17CCountdownDisplayFv(CCountdownDisplay*);

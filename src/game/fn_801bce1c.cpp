@@ -10,12 +10,12 @@ extern void* lbl_802BF988;
 extern const float lbl_80282D10;
 
 void* __nw__FUi(size_t);
-void fn_801DB47C(void*, void*, void*, void*);
+void __ct__17CBaseShadowWraithFPCcPCcPCc(void*, void*, void*, void*);
 void __ct__17safe_ptr_6CActor_FP6CActor(void*, void*);
 
 void* fn_801BCE1C(void* arg1, void* arg2, void* arg3) {
     char* obj = (char*)__nw__FUi(1448);
-    fn_801DB47C(obj, arg1, arg2, arg3);
+    __ct__17CBaseShadowWraithFPCcPCcPCc(obj, arg1, arg2, arg3);
     *(void**)(obj + 608) = &lbl_802C0038;
     __ct__17safe_ptr_6CActor_FP6CActor(obj + 1432, 0);
     *(void**)(obj + 608) = &lbl_802BF988;

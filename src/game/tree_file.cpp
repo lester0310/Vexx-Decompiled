@@ -8,8 +8,8 @@ extern int (*lbl_802A6738)(void*, void*, int);
 extern void (*_STDIO_Close)(void*);
 extern const char lbl_8026ED68[];
 extern void UNREF__FRCi(const int*);
-extern void fn_80248A38(void*, void*);
-extern void fn_802489BC(void*, unsigned int, void*);
+extern void __ct__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FRCQ25x_std23allocator_10CFileEntry_(void*, void*);
+extern void resize__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FUi10CFileEntry(void*, unsigned int, void*);
 
 struct TreeFileEntry {
     int field0;
@@ -29,7 +29,7 @@ void* __ct__9CTreeFileFPCc(void* self, const char* filename) {
     char* vec = (char*)self + 4;
     TreeFileEntry entry;
     char alloc;
-    fn_80248A38(vec, &alloc);
+    __ct__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FRCQ25x_std23allocator_10CFileEntry_(vec, &alloc);
     typedef void* (*OpenFn)(const char*, const char*);
     OpenFn open = (OpenFn)_STDIO_Open;
     *(void**)((char*)self + 20) = 0;
@@ -42,7 +42,7 @@ void* __ct__9CTreeFileFPCc(void* self, const char* filename) {
     p->field4 = 0;
     p->crc = 0;
     p->fieldC = 0;
-    fn_802489BC(vec, count, p);
+    resize__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FUi10CFileEntry(vec, count, p);
     int r2 = file_read_items(fp, *(void**)(vec + 4), 16, count);
     UNREF__FRCi(&r2);
     _STDIO_Close(fp);
@@ -62,7 +62,7 @@ void* __ct__9CTreeFileFPCv(void* self, const void* data) {
     __ct__Q25x_std6stringFPCc(self, lbl_8026ED6C);
     TreeFileEntry entry;
     char alloc;
-    fn_80248A38(vec, &alloc);
+    __ct__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FRCQ25x_std23allocator_10CFileEntry_(vec, &alloc);
     *(const void**)((char*)self + 20) = data;
     unsigned int count = *(const unsigned int*)data;
     TreeFileEntry* p = &entry;
@@ -70,7 +70,7 @@ void* __ct__9CTreeFileFPCv(void* self, const void* data) {
     p->field4 = 0;
     p->crc = 0;
     p->fieldC = 0;
-    fn_802489BC(vec, count, p);
+    resize__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FUi10CFileEntry(vec, count, p);
     x_memcpy_pointer(*(void**)(vec + 4), (char*)data + 4, count << 4);
     unsigned int n = (*(char**)(vec + 8) - *(char**)(vec + 4)) >> 4;
     unsigned int i;

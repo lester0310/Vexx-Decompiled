@@ -187,7 +187,7 @@ extern const float lbl_80267DA0 = 0.5f;
 void __builtin_delete(void*);
 void __builtin_vec_delete(void*);
 void fn_8023F99C(GridSet*, const GridAllocator&);
-void fn_8023F57C(GridSet*, int);
+void __dt__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__Fv(GridSet*, int);
 void fn_8023F9C4(GridSet*);
 void fn_8023F74C(GridSet*, ActorGrid* const&);  // push_back
 void getWorldLimits(const Level*, Sphere*, Sphere*);
@@ -487,7 +487,7 @@ static inline void clear(GridSet* grids) {
 // CActorGridSet::~CActorGridSet
 void __dt__13CActorGridSetFv(GridSet* grids, int flags) {
     Clear__13CActorGridSetFv(grids);
-    fn_8023F57C(grids, 2);
+    __dt__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__Fv(grids, 2);
     if (flags & 1) __builtin_delete(grids);
 }
 

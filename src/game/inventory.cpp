@@ -21,9 +21,9 @@ struct CItem {
 // x_std::vector of items
 class ItemList {
 public:
-    ItemList(const Allocator& allocator = Allocator()) __asm__("fn_802471B0");
+    ItemList(const Allocator& allocator = Allocator()) __asm__("__ct__Q25x_std62vector_14CInventoryItem_Q25x_std27allocator_14CInventoryItem__FRCQ25x_std27allocator_14CInventoryItem_");
     ~ItemList();
-    void resize(unsigned int count, CItem value) __asm__("fn_80247100");
+    void resize(unsigned int count, CItem value) __asm__("resize__Q25x_std62vector_14CInventoryItem_Q25x_std27allocator_14CInventoryItem__FUi14CInventoryItem");
     int size() const { return m_last - m_first; }
     CItem& operator[](int index) { return m_first[index]; }
 

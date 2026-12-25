@@ -72,13 +72,13 @@ public:
 };
 
 struct NodeList : List<CNavNode*> {
-    NodeList(const ListAllocator& a = ListAllocator()) __asm__("fn_8022F768");
+    NodeList(const ListAllocator& a = ListAllocator()) __asm__("__ct__Q25x_std50vector_P8CNavNode_Q25x_std21allocator_P8CNavNode__FRCQ25x_std21allocator_P8CNavNode_");
     ~NodeList();
     void push_back(CNavNode* const& node) __asm__("fn_8022F6F8");
 };
 
 struct LinkList : List<CNavLink*> {
-    LinkList(const ListAllocator& a = ListAllocator()) __asm__("fn_8022F790");
+    LinkList(const ListAllocator& a = ListAllocator()) __asm__("__ct__Q25x_std50vector_P8CNavLink_Q25x_std21allocator_P8CNavLink__FRCQ25x_std21allocator_P8CNavLink_");
     ~LinkList();
     void push_back(CNavLink* const& link) __asm__("AddLink__8CNavDataFP8CNavLink");
 };

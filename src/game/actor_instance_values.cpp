@@ -12,7 +12,7 @@ extern void LogWarning__5CGameFPCce(void*, const char*, ...);
 extern void* fn_8003C3E8(void*, int, int, ...);
 extern void push_back__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FRCQ220CActorInstanceValues12CLevelLookup(void*, void*);
 extern int LastActorId__6CLevelCFv(void*);
-extern void fn_80248324(void*, unsigned int, int);
+extern void resize__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUiUc(void*, unsigned int, int);
 
 // 0x8012658C (292 bytes): AddLevel__20CActorInstanceValuesFRC6CLevel — append actor definition entry to
 // CActorInstanceValues and resize byte value buffer.
@@ -38,30 +38,30 @@ void* AddLevel__20CActorInstanceValuesFRC6CLevel(void* self, void* def) {
     if ((unsigned int)(*(char**)(bufVec + 12) - *(char**)(bufVec + 4)) < needed) {
         LogWarning__5CGameFPCce(_g_Game, lbl_8026EC9C, needed);
     }
-    fn_80248324(bufVec, needed, 0);
+    resize__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FUiUc(bufVec, needed, 0);
     return item;
 }
-extern void fn_80248448(void*, void*);
-extern void fn_802484DC(void*, void*);
+extern void __ct__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FRCQ25x_std49allocator_Q220CActorInstanceValues12CLevelLookup_(void*, void*);
+extern void __ct__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FRCQ25x_std13allocator_Uc_(void*, void*);
 
 // 0x801266B0 (64 bytes): CActorInstanceValues::__ct — constructs the two
-// member vectors (fn_80248448 at +0, fn_802484DC at +0x10) with stack
+// member vectors (__ct__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FRCQ25x_std49allocator_Q220CActorInstanceValues12CLevelLookup_ at +0, __ct__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FRCQ25x_std13allocator_Uc_ at +0x10) with stack
 // allocator refs (adjacent byte slots r1+8/r1+9); returns this (the caller
 // chains on r3 after __nw).
 void* safe_actor_instance_values_ctor(void* self) {
     char a;
     char b;
-    fn_80248448(self, &a);
-    fn_802484DC((char*)self + 0x10, &b);
+    __ct__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FRCQ25x_std49allocator_Q220CActorInstanceValues12CLevelLookup_(self, &a);
+    __ct__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__FRCQ25x_std13allocator_Uc_((char*)self + 0x10, &b);
     return self;
 }
- extern void fn_80247D2C(void*, int);
- extern void fn_80248470(void*, int);
+ extern void __dt__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__Fv(void*, int);
+ extern void __dt__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__Fv(void*, int);
 
 // 0x801266F0 (84 bytes): __dt__20CActorInstanceValuesFv — tear down sub-objects, delete if flag&1.
 void __dt__20CActorInstanceValuesFv(void* self, int flag) {
-    fn_80247D2C((char*)self + 16, 2);
-    fn_80248470(self, 2);
+    __dt__Q25x_std34vector_Uc_Q25x_std13allocator_Uc__Fv((char*)self + 16, 2);
+    __dt__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__Fv(self, 2);
     if (flag & 1) {
         __builtin_delete(self);
     }
@@ -129,14 +129,14 @@ void SetValue__20CActorInstanceValuesFUiRC6CLevelUc(void* self, int offset, void
         }
     }
 }
-extern void fn_80247CE8(void*);
+extern void clear__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__Fv(void*);
 extern void fn_80248504(void*);
 
 // 0x8012692C (52 bytes): CActorInstanceValues::ResetValues — clears both
-// member vectors: fn_80247CE8(self) then fn_80248504(self+0x10); self is
+// member vectors: clear__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__Fv(self) then fn_80248504(self+0x10); self is
 // preserved in callee-saved r30 across the calls (stmw frame).
 void safe_actor_instance_values_reset(void* self) {
-    fn_80247CE8(self);
+    clear__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__Fv(self);
     fn_80248504((char*)self + 0x10);
 }
 }

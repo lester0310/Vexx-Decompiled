@@ -61,7 +61,7 @@ extern unsigned char lbl_802A6308;                              // the number of
 
 void* __nw__FUi(unsigned int);
 void* __nw__19CGameClassAllocatorUi(unsigned int);
-CPortalManagerHelper* fn_801F7660(void*, CPortalManager*, CLevel*);     // constructor of the GameCube helper
+CPortalManagerHelper* __ct__23CPS2PortalManagerHelperFP14CPortalManagerP6CLevel(void*, CPortalManager*, CLevel*);     // constructor of the GameCube helper
 void __dl__19CGameClassAllocatorPv(void*);
 void __builtin_delete(void*);
 int x_printf__FPCce(const char*, ...);
@@ -1408,7 +1408,7 @@ inline CPortalManager::CPortalManager(CLevel* newLevel) : crossActors(Allocator(
     setupManager(this);
     level = newLevel;
     x_printf__FPCce("PORTAL: Creating GameCube Portal Manager\n");
-    helper = fn_801F7660(__nw__19CGameClassAllocatorUi(144), this, newLevel);
+    helper = __ct__23CPS2PortalManagerHelperFP14CPortalManagerP6CLevel(__nw__19CGameClassAllocatorUi(144), this, newLevel);
 }
 
 inline CPortalManager::~CPortalManager() {

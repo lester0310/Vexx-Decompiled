@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x8023F57C (156 bytes)
-void fn_8023F57C(PointerVector* self, int flags) {
+void __dt__Q25x_std56vector_P10CActorGrid_Q25x_std24allocator_P10CActorGrid__Fv(PointerVector* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);

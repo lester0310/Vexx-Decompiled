@@ -9,7 +9,7 @@ extern "C" void fn_801599E0(void *, void *pointer)
         unsigned int *header = static_cast<unsigned int *>(pointer);
         block -= allocator_header_size;
         if (header[-1] <= 256) {
-            fn_8024F7DC(lbl_802A79D8, block);
+            Delete__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_FPv(lbl_802A79D8, block);
         } else if (block) {
             delete[] block;
         }

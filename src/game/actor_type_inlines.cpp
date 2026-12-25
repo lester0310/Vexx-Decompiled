@@ -92,7 +92,7 @@ template <> void x_std::vector<CActorTypeInfo::CModeInformation*, x_std::allocat
 
 extern "C" {
 // 0x80240654 (360 bytes)
-void fn_80240654(StringPairs* self, unsigned int count) {
+void reserve__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUi(StringPairs* self, unsigned int count) {
     self->reserve(count);
 }
 }
@@ -247,7 +247,7 @@ extern "C" {
 // 0x80241BCC (128 bytes)
 void push_back__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FRC25CAnimationStreamFileNames(StringPairs* self, const StringPair& value) {
     if (!(self->capacity > self->last))
-        fn_80240654(self, self->size() + 1);
+        reserve__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FUi(self, self->size() + 1);
     self->append(value);
 }
 }
@@ -270,7 +270,7 @@ PointerVector* __ct__Q25x_std110vector_Q314CActorTypeInfo11CTransition8CBlendTo_
 
 extern "C" {
 // 0x80241CFC (184 bytes)
-void fn_80241CFC(StringRecords* self, unsigned int count, StringRecord value) {
+void resize__Q25x_std110vector_Q314CActorTypeInfo11CTransition8CBlendTo_Q25x_std51allocator_Q314CActorTypeInfo11CTransition8CBlendTo__FUiQ314CActorTypeInfo11CTransition8CBlendTo(StringRecords* self, unsigned int count, StringRecord value) {
     unsigned int length = self->size();
     if (count == 0)
         fn_8023FD28(reinterpret_cast<Vector28*>(self), 0, length);

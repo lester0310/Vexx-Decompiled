@@ -14,7 +14,7 @@ void EndGameAllocators();
 void *MakeGameAllocator();
 void TestGameAllocator();
 void TerminateGameAllocator();
-void fn_8024F95C(void *pool, int flags);
+void __dt__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_Fv(void *pool, int flags);
 }
 extern void legacy_delete_object(void *) __asm__("__builtin_delete");
 #ifndef TARGET_GC

@@ -3696,10 +3696,10 @@ CLightning* Make__10CLightningFPCcPCcPCc(const char* name, const char* type, con
 void SetActors__10CLightningFP6CActorP6CActor(CLightning*, CActor* from, CActor* to);                 // CLightning::SetActors
 void SetSpawnedBranchLifetimeRange__10CLightningFii(CLightning*, int low, int high);                        // CLightning::SetSpawnedBranchLifetimeRange
 void CLightning_SetSpawnedBranchNumSegmentRange(CLightning*, int low, int high);
-LightningBranch* fn_0x8022DBA8(void* branches);                          // x_std::list::front
+LightningBranch* front__Q25x_std72list_Q210CLightning7CBranch_Q25x_std33allocator_Q210CLightning7CBranch__Fv(void* branches);                          // x_std::list::front
 void SpawnActor__6CLevelFP6CActorP6CActor(CLevel*, CActor*, CActor*);
 
-inline void CLightning::SetLifetime(int lifetime) { fn_0x8022DBA8(branches)->lifetime = lifetime; }
+inline void CLightning::SetLifetime(int lifetime) { front__Q25x_std72list_Q210CLightning7CBranch_Q25x_std33allocator_Q210CLightning7CBranch__Fv(branches)->lifetime = lifetime; }
 
 void Apply__25CLinkEventLightningStrikeCFP6CActorP6CActorP6CActor(const CLightningLinkEvent* self, CActor*, CActor* source, CActor* target) {
     if (source && target) {

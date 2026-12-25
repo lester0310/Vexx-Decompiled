@@ -15,7 +15,7 @@ void Update__15CLevelFragmentsFv(FragmentList* self) {
 
 extern "C" {
 extern char* m_EmptyData__Q25x_std6string;
-void fn_0x80226890(FragmentList* self, unsigned int size, LevelFragment* value);
+void resize__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFragment__FUiP14CLevelFragment(FragmentList* self, unsigned int size, LevelFragment* value);
 }
 
 
@@ -42,7 +42,7 @@ extern "C" {
 // 0x80052CA8 (160 bytes): Add__15CLevelFragmentsFi
 LevelFragment* Add__15CLevelFragmentsFi(FragmentList* self, int number) {
     if (number > self->size())
-        fn_0x80226890(self, number, 0);
+        resize__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFragment__FUiP14CLevelFragment(self, number, 0);
     LevelFragment* fragment = self->at(number - 1);
     if (fragment == 0) {
         fragment = reinterpret_cast<LevelFragment*>(new NewLevelFragment);

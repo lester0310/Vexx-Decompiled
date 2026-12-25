@@ -723,7 +723,7 @@ void __dt__14CWaterMeshBaseFv(CWaterMeshBase* self, int inCharge) {
 }
 
 // 0x8020E554: SetProperties
-void fn_8020E554(CWaterMeshBase* self, CWaterActor* actor, int width, int height) {
+void SetProperties__14CWaterMeshBaseFPC6CActorii(CWaterMeshBase* self, CWaterActor* actor, int width, int height) {
     self->resource->SetProperties(actor->amplitude, actor->speed, actor->scale, width, height);
     self->resource->CreateWaterSurfaces(*actor->level, actor->World(), actor->detail, actor->scale);
 }
@@ -863,7 +863,7 @@ void ProcessMasterList__16CInterestManagerFv(CInterestManager*);
 float EvaluateInterestLevel__16CInterestManagerFP6CActorf(CInterestManager*, CActor*, float);
 
 // 0x8020EA20: Initialize
-void fn_8020EA20(CInterestManager* self, CActor* actor, int unknown68, vector2 limits, int unknown84) {
+void Initialize__16CInterestManagerFP6CActori7vector2i(CInterestManager* self, CActor* actor, int unknown68, vector2 limits, int unknown84) {
     self->unknown68 = unknown68;
     self->actor = actor;
     self->limits.Set(limits.x * 0.0174532924f, limits.y * 0.0174532924f);
@@ -975,7 +975,7 @@ CInterestManager::CInterestManager() {
 
 extern "C" {
 // 0x8020F08C: destructor of CInterestManager
-void fn_8020F08C(CInterestManager* self, int inCharge) {
+void __dt__16CInterestManagerFv(CInterestManager* self, int inCharge) {
     _dt_safe_ptr(&self->previous, 2);
     _dt_safe_ptr(&self->current, 2);
     _dt_InterestList(self, 0);
@@ -1248,9 +1248,9 @@ void AddSphereParts__18CCollisionGeometryFif(CCollisionGeometry*, float, int);  
 void AddPhysics__6CActorFv(CActor*);
 void SetMass__13CBasicPhysicsFf(CBasicPhysics*, float);
 void SetCollides__6CActorFi(CActor*, int);
-void fn_80256644(void*, unsigned int);              // reserve
-void fn_80256784(void*, unsigned int);              // reserve
-CActor* fn_80256B88(const FollowMap::iterator&);    // Actor
+void reserve__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FUi(void*, unsigned int);              // reserve
+void reserve__Q25x_std32vector_f_Q25x_std12allocator_f__FUi(void*, unsigned int);              // reserve
+CActor* Actor__72CActorInfoList_6CActor_Q225CFreeFollowCameraBehavior17ActorToFollowInfo_FRCQ35x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___8iterator(const FollowMap::iterator&);    // Actor
 ActorToFollowInfo* FollowInfo(const FollowMap::iterator&);
 
 extern int lbl_8031F4A4[];                          // directions of the dome
@@ -1261,8 +1261,8 @@ extern int lbl_802A80F8;                            // collision mask of the occ
 extern const char lbl_802D2FD0[];
 
 float ActorWeight__25CFreeFollowCameraBehaviorFPC6CActor(const CFreeFollowCameraBehavior*, const CActor*);
-float fn_8020FC24(const CFreeFollowCameraBehavior*);
-float fn_8020FD30(const CFreeFollowCameraBehavior*);
+float Radius2__25CFreeFollowCameraBehaviorCFv(const CFreeFollowCameraBehavior*);
+float Radius3__25CFreeFollowCameraBehaviorCFv(const CFreeFollowCameraBehavior*);
 vector3 AdjustMovementForOccludingGeometry__25CFreeFollowCameraBehaviorF7vector3(const CFreeFollowCameraBehavior*, const vector3 movement);
 }
 
@@ -1273,19 +1273,19 @@ inline const CActor* CFreeFollowCameraBehavior::CameraFocusActor() const {
     return focus;
 }
 inline float CFreeFollowCameraBehavior::DesiredDistanceFromFollowPoint(float distance) const {
-    if (distance < fn_8020FC24(this))
-        return fn_8020FC24(this);
-    if (distance < fn_8020FD30(this))
+    if (distance < Radius2__25CFreeFollowCameraBehaviorCFv(this))
+        return Radius2__25CFreeFollowCameraBehaviorCFv(this);
+    if (distance < Radius3__25CFreeFollowCameraBehaviorCFv(this))
         return distance;
-    return fn_8020FD30(this);
+    return Radius3__25CFreeFollowCameraBehaviorCFv(this);
 }
 
 
-extern "C" void fn_8020F154(CFreeFollowCameraBehavior*);
+extern "C" void Initialize__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior*);
 
 // 0x8020F0EC
 CFreeFollowCameraBehavior::CFreeFollowCameraBehavior(const char* a, const char* b, const char* c) : CCameraBehavior(a, b, c) {
-    fn_8020F154(this);
+    Initialize__25CFreeFollowCameraBehaviorFv(this);
 }
 
 extern "C" {
@@ -1294,7 +1294,7 @@ extern const char lbl_8028A664[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_8028A680[] = "Filename not saved in release builds.";
 
 // 0x8020F154: Initialize
-void fn_8020F154(CFreeFollowCameraBehavior* self) {
+void Initialize__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* self) {
     self->unknown1656[0] = 0;
     self->unknown768 = 0.0f;
     self->heightOffset = 0.0f;
@@ -1371,8 +1371,8 @@ void fn_8020F154(CFreeFollowCameraBehavior* self) {
     self->ClearFlags(0x10);
     self->collisionMask = lbl_802A80F8;
     self->unknown115 = 1;
-    fn_80256644(lbl_8031F4A4, 1000);
-    fn_80256784(lbl_8031F4B4, 1000);
+    reserve__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FUi(lbl_8031F4A4, 1000);
+    reserve__Q25x_std32vector_f_Q25x_std12allocator_f__FUi(lbl_8031F4B4, 1000);
 }
 
 extern const float lbl_8028A6C0 = 0.0f;
@@ -1381,7 +1381,7 @@ extern const float lbl_8028A6C0 = 0.0f;
 void fn_8020F4F4(CFreeFollowCameraBehavior* self) {
     for (FollowMap::iterator it = self->followed.begin(); it != self->followed.end();) {
         int remove = 0;
-        if (fn_80256B88(it)) {
+        if (Actor__72CActorInfoList_6CActor_Q225CFreeFollowCameraBehavior17ActorToFollowInfo_FRCQ35x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___8iterator(it)) {
             ActorToFollowInfo info = *FollowInfo(it);
             if (!info.temporary)
                 remove = 1;
@@ -1421,7 +1421,7 @@ void UpdateActorsToKeepInViewWeights__25CFreeFollowCameraBehaviorFv(CFreeFollowC
         float weight = 0.0f;
         float rate = 0.03f;
         if (!info->removed) {
-            const CActor* actor = fn_80256B88(it);
+            const CActor* actor = Actor__72CActorInfoList_6CActor_Q225CFreeFollowCameraBehavior17ActorToFollowInfo_FRCQ35x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___8iterator(it);
             if (!info->attenuated)
                 weight = 1.0f;
             else if (actor)
@@ -1434,7 +1434,7 @@ void UpdateActorsToKeepInViewWeights__25CFreeFollowCameraBehaviorFv(CFreeFollowC
 }
 
 // 0x8020F860: CalculateActorsToKeepInViewPull
-void fn_8020F860(CFreeFollowCameraBehavior* self) {
+void CalculateActorsToKeepInViewPull__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* self) {
     vector3 total(0.0f, 0.0f, 0.0f);
     vector3 pull(0.0f, 0.0f, 0.0f);
     int count = 0;
@@ -1468,7 +1468,7 @@ void ActorsToKeepInViewDebugInfo__25CFreeFollowCameraBehaviorFv(CFreeFollowCamer
     FollowMap::iterator it;
     for (it = self->followed.begin(); it != self->followed.end(); ++it) {
         ActorToFollowInfo* info = FollowInfo(it);
-        const CActor* actor = fn_80256B88(it);
+        const CActor* actor = Actor__72CActorInfoList_6CActor_Q225CFreeFollowCameraBehavior17ActorToFollowInfo_FRCQ35x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___8iterator(it);
         if (actor)
             x_sprintf__FPcPCce(text, "%s wt:%6.3f %s", actor->name, info->weight, info->attenuated ? "" : "NA");
         else
@@ -1477,7 +1477,7 @@ void ActorsToKeepInViewDebugInfo__25CFreeFollowCameraBehaviorFv(CFreeFollowCamer
 }
 
 // 0x8020FC24: Radius2
-float fn_8020FC24(const CFreeFollowCameraBehavior* self) {
+float Radius2__25CFreeFollowCameraBehaviorCFv(const CFreeFollowCameraBehavior* self) {
     float radius = self->radius2;
     const CActor* focus = self->CameraFocusActor();
     if (focus && !self->followed.size()) {
@@ -1491,7 +1491,7 @@ float fn_8020FC24(const CFreeFollowCameraBehavior* self) {
 }
 
 // 0x8020FD30: Radius3
-float fn_8020FD30(const CFreeFollowCameraBehavior* self) {
+float Radius3__25CFreeFollowCameraBehaviorCFv(const CFreeFollowCameraBehavior* self) {
     float radius = self->radius3;
     const CActor* focus = self->CameraFocusActor();
     if (focus && !self->followed.size()) {
@@ -1542,7 +1542,7 @@ vector3 GetTAConeApex__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* 
 }
 
 // 0x80210090: TAConeBaseRadius
-float fn_80210090(const CFreeFollowCameraBehavior* self) {
+float TAConeBaseRadius__25CFreeFollowCameraBehaviorCFv(const CFreeFollowCameraBehavior* self) {
     float radius = 0.85f;
     if (self->CameraFocusActor()) {
         float speed = Lesser(1.0f, self->CameraFocusActor()->Velocity().Length() / 6.0f);
@@ -1561,7 +1561,7 @@ int CalculateTerrainAvoidanceHintVector__25CFreeFollowCameraBehaviorFR7vector3RC
     fn_802164CC(&self->cone, 0.75f, 1, 5, 0);
     vector3 apex = GetTAConeApex__25CFreeFollowCameraBehaviorFv(self);
     self->cone.SetAxis(apex, position);
-    float radius = fn_80210090(self);
+    float radius = TAConeBaseRadius__25CFreeFollowCameraBehaviorCFv(self);
     SetBaseRadius__21CTerrainAvoidanceConeFf(&self->cone, radius);
     SetApexRadius__21CTerrainAvoidanceConeFf(&self->cone, radius * 0.35f);
     vector3 point;
@@ -1591,7 +1591,7 @@ int CalculateTerrainAvoidanceHintVector__25CFreeFollowCameraBehaviorFR7vector3RC
 extern const float lbl_8028A760 = 0.0f;
 
 // 0x802103DC: TestForOcclusion
-int fn_802103DC(const CFreeFollowCameraBehavior* self) {
+int TestForOcclusion__25CFreeFollowCameraBehaviorCFv(const CFreeFollowCameraBehavior* self) {
     if (self->CameraFocusActor() && !GetThirdPersonCamera__15CCameraBehaviorCFv(self)->IsLocked() && self->CameraFocusActor()->IsCollidable() &&
         Camera__15CCameraBehaviorCFv(self)->IsCollidable()) {
         CCollision collision;
@@ -1612,7 +1612,7 @@ int fn_802103DC(const CFreeFollowCameraBehavior* self) {
 }
 
 // 0x80210670: PointToFollow
-vector3 fn_80210670(CFreeFollowCameraBehavior* self) {
+vector3 PointToFollow__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* self) {
     const CActor* focus = self->CameraFocusActor();
     vector3 point = Camera__15CCameraBehaviorCFv(self)->LookatPoint();
     if (self->followed.size())
@@ -1629,7 +1629,7 @@ vector3 CalculateDesiredPosition__25CFreeFollowCameraBehaviorFf(CFreeFollowCamer
     vector3 desired;
     vector3 offset;
     vector3 position;
-    vector3 follow = fn_80210670(self);
+    vector3 follow = PointToFollow__25CFreeFollowCameraBehaviorFv(self);
     position = self->position;
     offset = self->position;
     offset.x -= follow.x;
@@ -1667,7 +1667,7 @@ float DesiredPositionVerticalBlendSpeed__25CFreeFollowCameraBehaviorCFf(const CF
     float speed = lbl_8030A0DC.unknown28;
     if (self->unknown752 != 0.0f) {
         speed = 0.1f;
-    } else if (self->Distance() < fn_8020FC24(self)) {
+    } else if (self->Distance() < Radius2__25CFreeFollowCameraBehaviorCFv(self)) {
         speed = 0.1f;
     } else if (GetThirdPersonCamera__15CCameraBehaviorCFv(self)->focusActor) {
         if (static_cast<CActor*>(GetThirdPersonCamera__15CCameraBehaviorCFv(self)->focusActor)->Velocity().LengthSquared() > 0.01f) {
@@ -1691,17 +1691,17 @@ float DesiredPositionVerticalBlendSpeed__25CFreeFollowCameraBehaviorCFf(const CF
 float CalculatePosBlendFromActorCameraDistance__25CFreeFollowCameraBehaviorCFf(const CFreeFollowCameraBehavior* self, float distance) {
     if (distance < self->Radius1())
         return 1.0f;
-    if (distance < fn_8020FC24(self)) {
+    if (distance < Radius2__25CFreeFollowCameraBehaviorCFv(self)) {
         float blend = lbl_8030A0DC.unknown16;
-        float slope = blend / (self->Radius1() - fn_8020FC24(self));
+        float slope = blend / (self->Radius1() - Radius2__25CFreeFollowCameraBehaviorCFv(self));
         return (distance - self->Radius1()) * slope + lbl_8030A0DC.unknown16;
     }
-    if (distance < fn_8020FD30(self))
+    if (distance < Radius3__25CFreeFollowCameraBehaviorCFv(self))
         return 0.0f;
     if (distance < self->Radius4()) {
         float blend = lbl_8030A0DC.unknown16;
-        float slope = blend / (self->Radius4() - fn_8020FD30(self));
-        return (distance - fn_8020FD30(self)) * slope;
+        float slope = blend / (self->Radius4() - Radius3__25CFreeFollowCameraBehaviorCFv(self));
+        return (distance - Radius3__25CFreeFollowCameraBehaviorCFv(self)) * slope;
     }
     return lbl_8030A0DC.unknown16;
 }
@@ -1724,7 +1724,7 @@ vector3 PivotPointForSpin__25CFreeFollowCameraBehaviorCFv(const CFreeFollowCamer
 }
 
 // 0x80210E54: TestForSpinBlocked
-int fn_80210E54(const CFreeFollowCameraBehavior* self, float angle) {
+int TestForSpinBlocked__25CFreeFollowCameraBehaviorCFf(const CFreeFollowCameraBehavior* self, float angle) {
     int blocked = 0;
     vector3 pivot = self->CameraFocusActor()->position;
     vector3 target = RotateAboutPosition__15CCameraBehaviorCFRC7vector3RC7vector3RCf(self, self->position, pivot, angle);
@@ -2023,14 +2023,14 @@ void UpdateYawSpeed__25CFreeFollowCameraBehaviorFff(CFreeFollowCameraBehavior* s
         if (difference < 0.0f)
             speed = -speed;
         FloatBlend__FffRffi(self->yawSpeed, speed, self->yawSpeed, turning ? 0.15f : 1.0f, static_cast<int>(time / lbl_8026D6B8));
-        if ((self->yawFlags & 1) && fn_80210E54(self, speed * 0.25f))
+        if ((self->yawFlags & 1) && TestForSpinBlocked__25CFreeFollowCameraBehaviorCFf(self, speed * 0.25f))
             self->yawWanted = 0;
     } else {
         if (Camera__15CCameraBehaviorCFv(self)->CanTurn() && self->CameraFocusActor() && !self->maintainingRelativeVector)
             speed = self->unknown748 * input;
         else
             speed = 0.0f;
-        if (speed != 0.0f && fn_80210E54(self, speed * 0.15f))
+        if (speed != 0.0f && TestForSpinBlocked__25CFreeFollowCameraBehaviorCFf(self, speed * 0.15f))
             speed = 0.0f;
         if (speed != 0.0f && self->yawSpeed == 0.0f)
             Camera__15CCameraBehaviorCFv(self)->TurnedByUser();
@@ -2054,7 +2054,7 @@ void fn_80215500(CFreeFollowCameraBehavior*);
 int fn_80215428(const CFreeFollowCameraBehavior*);  // JustFinishedUserInducedSpin
 vector3 DesiredLookatMaintainingRelativeVector__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior*);    // DesiredLookatMaintainingRelativeVector
 void fn_80213328(CFreeFollowCameraBehavior*);
-void fn_802134AC(CFreeFollowCameraBehavior*, float time);
+void CalculateUserDesiredYOffset__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior*, float time);
 extern float lbl_802A6438;                          // degrees that the user can turn in a second
 }
 
@@ -2067,7 +2067,7 @@ inline void CFreeFollowCameraBehavior::CalculateCommonDeltas() {
 }
 inline void CFreeFollowCameraBehavior::UpdatePositionVerticalBlendSpeed() {
     const vector3& place = position;
-    vector3 follow = fn_80210670(this);
+    vector3 follow = PointToFollow__25CFreeFollowCameraBehaviorFv(this);
     desiredVerticalBlend = DesiredPositionVerticalBlendSpeed__25CFreeFollowCameraBehaviorCFf(this, place.y - follow.y);
     FloatBlend__FffRffi(verticalBlend, desiredVerticalBlend, verticalBlend, 0.1f, 1);
 }
@@ -2075,7 +2075,7 @@ inline void CFreeFollowCameraBehavior::MarkActorsToBeEnded() {
     if (followed.size()) {
         for (FollowMap::iterator it = followed.begin(); it != followed.end(); ++it) {
             ActorToFollowInfo* info = FollowInfo(it);
-            if (!fn_80256B88(it))
+            if (!Actor__72CActorInfoList_6CActor_Q225CFreeFollowCameraBehavior17ActorToFollowInfo_FRCQ35x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___8iterator(it))
                 info->removed = 1;
         }
     }
@@ -2096,7 +2096,7 @@ inline void CFreeFollowCameraBehavior::UpdateActorsToKeepInViewPositions() {
     for (FollowMap::iterator it = followed.begin(); it != followed.end(); ++it) {
         ActorToFollowInfo* info = FollowInfo(it);
         if (!info->removed) {
-            CActor* actor = fn_80256B88(it);
+            CActor* actor = Actor__72CActorInfoList_6CActor_Q225CFreeFollowCameraBehavior17ActorToFollowInfo_FRCQ35x_std196list_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo__Q25x_std95allocator_Q25x_std74pair_17safe_ptr_6CActor__Q225CFreeFollowCameraBehavior17ActorToFollowInfo___8iterator(it);
             if (actor)
                 info->position = actor->FollowPosition();
         }
@@ -2123,7 +2123,7 @@ inline void CFreeFollowCameraBehavior::CalculateCurrentFinalLookatPosition() {
 
 extern "C" {
 // 0x80212A38: Update
-void fn_80212A38(CFreeFollowCameraBehavior* self, float time) {
+void Update__25CFreeFollowCameraBehaviorFf(CFreeFollowCameraBehavior* self, float time) {
     float extra = self->unknown756 != 0.0f ? time - self->unknown756 : 0.0f;
     if (extra > 0.005f)
         time = self->unknown756 + extra * 0.05f;
@@ -2145,7 +2145,7 @@ void fn_80212A38(CFreeFollowCameraBehavior* self, float time) {
         fs__FPCce("User Add. Rad. : %6.3f", self->unknown1816);
     UpdateLookatYBlend__25CFreeFollowCameraBehaviorFf(self, time);
     CalculateCurrentDefaultLookatPosition__25CFreeFollowCameraBehaviorFv(self);
-    fn_8020F860(self);
+    CalculateActorsToKeepInViewPull__25CFreeFollowCameraBehaviorFv(self);
     self->CalculateDesiredAdditionalRadius();
     self->CalculateCurrentFinalLookatPosition();
     if (GetThirdPersonCamera__15CCameraBehaviorCFv(self)->unknown1812 & 2) {
@@ -2153,7 +2153,7 @@ void fn_80212A38(CFreeFollowCameraBehavior* self, float time) {
         vector3 offset = FocusActorPosition__18CThirdPersonCameraCFv(GetThirdPersonCamera__15CCameraBehaviorCFv(self)) - self->position;
         int close = offset.LengthSquared() < near;
         if (time != 0.0f) {
-            int occluded = fn_802103DC(self);
+            int occluded = TestForOcclusion__25CFreeFollowCameraBehaviorCFv(self);
             if (self->unknown1688 <= 0.0f && (occluded || close)) {
                 self->occludedTime += time;
                 PrintToScreen(lbl_80309C0C, 10.0f, 320.0f, "Occluded time:%6.3f", self->occludedTime);
@@ -2167,7 +2167,7 @@ void fn_80212A38(CFreeFollowCameraBehavior* self, float time) {
                     self->unknown1656[0] = 0;
             }
             UpdateYawSpeed__25CFreeFollowCameraBehaviorFff(self, time, lbl_802A6438 * 0.0174532924f);
-            fn_802134AC(self, time);
+            CalculateUserDesiredYOffset__25CFreeFollowCameraBehaviorFv(self, time);
         }
         if (self->TimeScale() * self->unknown652 != 0.0f)
             DoNextPosition__25CFreeFollowCameraBehaviorFf(self, time);
@@ -2210,7 +2210,7 @@ void fn_80213328(CFreeFollowCameraBehavior* self) {
 }
 
 // 0x802134AC: CalculateUserDesiredYOffset
-void fn_802134AC(CFreeFollowCameraBehavior* self, float time) {
+void CalculateUserDesiredYOffset__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* self, float time) {
     const float highest = 5.0f;
     const float lowest = -3.3f;
     const float speed = 10.0f;

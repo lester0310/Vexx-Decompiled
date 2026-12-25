@@ -9,7 +9,7 @@ int sym_CPerformanceGroup_Load(PerformanceGroup* self, const char* name) {
         Performance* performance = self->Back();
         if (performance)
             __dt__12CPerformanceFv(performance, 3);
-        fn_80230620(self);
+        pop_back__Q25x_std60vector_P12CPerformance_Q25x_std26allocator_P12CPerformance__Fv(self);
     }
     CompiledParser parser;
     self->file = DataFileName__5CGameCFPCc(_g_Game, name);
@@ -74,7 +74,7 @@ int LoadIndex__18CPerformanceGroupsFPCc(PerformanceGroups* self, const char* fil
     Clear(self);
     if (file && *file) {
         count = ReadKeyValuePairs__13TextKeyValuesFPCcRQ25x_std7stringsRQ25x_std7stringsi(file, &self->names, &self->files, 0);
-        fn_80230554(self, count, 0);
+        resize__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__FUiP17CPerformanceGroup(self, count, 0);
         for (int i = 0; i < self->files.size(); ++i) {
             String& name = *self->files[i];
             name = DataFileName__5CGameCFPCc(_g_Game, name.data);
@@ -105,25 +105,25 @@ void Clear__17CPerformanceGroupFv(PerformanceGroup* self) {
         Performance* performance = self->Back();
         if (performance)
             __dt__12CPerformanceFv(performance, 3);
-        fn_80230620(self);
+        pop_back__Q25x_std60vector_P12CPerformance_Q25x_std26allocator_P12CPerformance__Fv(self);
     }
 }
 
 PerformanceGroups* sym_CPerformanceGroups___ct(PerformanceGroups* self) {
     Empty empty0;
-    fn_802306E4(self, empty0);
+    __ct__Q25x_std70vector_P17CPerformanceGroup_Q25x_std31allocator_P17CPerformanceGroup__FRCQ25x_std31allocator_P17CPerformanceGroup_(self, empty0);
     Empty empty1;
-    fn_0x80223C28(&self->names, empty1);
+    __ct__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FRCQ25x_std27allocator_PQ25x_std6string_(&self->names, empty1);
     Empty empty2;
-    fn_0x80223C28(&self->files, empty2);
+    __ct__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FRCQ25x_std27allocator_PQ25x_std6string_(&self->files, empty2);
     Empty empty3;
-    fn_0x80223C50(&self->active, empty3);
+    __ct__Q25x_std32vector_i_Q25x_std12allocator_i__FRCQ25x_std12allocator_i_(&self->active, empty3);
     return self;
 }
 
 void fn_8007A440(int argument0, int argument1) {
     fn_8007A4B0(reinterpret_cast<PerformanceGroups*>(argument0));
-    fn_0x802235C0(argument0 + 48, 2);
+    __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(argument0 + 48, 2);
     sym_dt__Q25x_std7stringsFv(argument0 + 32, 2);
     sym_dt__Q25x_std7stringsFv(argument0 + 16, 2);
     fn_80230170(argument0, 2);

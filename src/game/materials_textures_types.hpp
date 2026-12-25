@@ -198,12 +198,12 @@ public:
     virtual void unused3();
     virtual x_bitmap* GetResource(uint id);         // 4
 
-    TResourceHandle<x_bitmap> LoadResource(const char* path) __asm__("fn_80228A98");
-    int FindResource(const char* path) const __asm__("fn_8022F040");
-    int IsLoaded(uint id) const __asm__("fn_8022EFDC");
-    void AddReference(uint id) __asm__("fn_80229C24");
-    void RemoveReference(uint id) __asm__("fn_0x80229BAC");
-    void SetResourceCallback(TResourceHandle<x_bitmap> handle, void (*callback)(void*), void* data) __asm__("fn_8022DD98");
+    TResourceHandle<x_bitmap> LoadResource(const char* path) __asm__("LoadResource__27TResourceManager_8x_bitmap_FPCc");
+    int FindResource(const char* path) const __asm__("FindResource__27TResourceManager_8x_bitmap_CFPCc");
+    int IsLoaded(uint id) const __asm__("IsLoaded__27TResourceManager_8x_bitmap_CFUi");
+    void AddReference(uint id) __asm__("AddReference__27TResourceManager_8x_bitmap_FUi");
+    void RemoveReference(uint id) __asm__("DelReference__27TResourceManager_8x_bitmap_FUi");
+    void SetResourceCallback(TResourceHandle<x_bitmap> handle, void (*callback)(void*), void* data) __asm__("SetResourceCallback__27TResourceManager_8x_bitmap_F26TResourceHandle_8x_bitmap_PFPv_vPv");
 };
 extern "C" CTextureResourceManager* _gTextureResourceManager;
 
@@ -229,9 +229,9 @@ public:
 typedef TResourceHandle<x_bitmap> BitmapHandle;
 class BitmapHandles : public x_std::vector_base<BitmapHandle> {
 public:
-    BitmapHandles(const x_std::allocator& a = x_std::allocator()) __asm__("fn_0x8022A45C");
+    BitmapHandles(const x_std::allocator& a = x_std::allocator()) __asm__("__ct__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FRCQ25x_std39allocator_26TResourceHandle_8x_bitmap__");
     ~BitmapHandles();
-    void reserve(uint count) __asm__("fn_80228B6C");
+    void reserve(uint count) __asm__("reserve__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FUi");
     void push_back(const BitmapHandle&) __asm__("push_back__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FRC26TResourceHandle_8x_bitmap_");
 };
 
@@ -501,7 +501,7 @@ class CMatrices : public x_std::vector_base<matrix4> {
 public:
     CMatrices(const x_std::allocator& a = x_std::allocator()) __asm__("fn_8022F128");
     ~CMatrices();
-    void resize(uint count, const matrix4& value) __asm__("fn_8022EF60");
+    void resize(uint count, const matrix4& value) __asm__("resize__Q25x_std46vector_7matrix4_Q25x_std19allocator_7matrix4__FUi7matrix4");
 };
 
 class CDeferredRenderBase;
@@ -554,7 +554,7 @@ class CDeferredClients : public x_std::vector_base<CDeferredClient> {
 public:
     CDeferredClients(const x_std::allocator& a = x_std::allocator()) __asm__("fn_8022F150");
     ~CDeferredClients();
-    void resize(uint count, const CDeferredClient& value) __asm__("fn_8022E6BC");
+    void resize(uint count, const CDeferredClient& value) __asm__("resize__Q25x_std64vector_15CDeferredClient_Q25x_std28allocator_15CDeferredClient__FUi15CDeferredClient");
 };
 
 class CAnimTimers : public x_std::vector_base<CAnimTimer*> {

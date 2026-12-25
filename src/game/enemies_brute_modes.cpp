@@ -99,7 +99,7 @@ void fn_801D6C3C(Creature* self) {
 }
 
 // 0x801D6CA8 (56 bytes)
-void fn_801D6CA8(Creature* self) {
+void ExitAlertMode__6CKrunkFv(Creature* self) {
     ExitAlertMode__9CCreatureFv(self);
     self->speed = 1.0f;
 }

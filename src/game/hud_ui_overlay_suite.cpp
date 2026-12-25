@@ -278,28 +278,28 @@ void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
 void fn_800D6450(CActor*, int);
 void Render__6CActorFv(CActor*);
 void SetGlobalRenderFlags__5CGameFUi(CGame*, unsigned int);
-void fn_80208A94(CActor*);
+void Initialize__9CBackdropFv(CActor*);
 }
 inline void SetTable(CActor* self, void** table) { *reinterpret_cast<void***>(&self->unknown116[492]) = table; }
 
 extern "C" {
 // 0x80208A08: constructor of CBackdrop
-CActor* fn_80208A08(CActor* self, const char* name, const char* type, const char* path) {
+CActor* __ct__9CBackdropFPCcPCcPCc(CActor* self, const char* name, const char* type, const char* path) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, type, path);
     SetTable(self, lbl_802D2448);
-    fn_80208A94(self);
+    Initialize__9CBackdropFv(self);
     return self;
 }
 
 // 0x80208A4C: destructor
-void fn_80208A4C(CActor* self, int flags) {
+void __dt__9CBackdropFv(CActor* self, int flags) {
     SetTable(self, lbl_802D2448);
-    fn_80208A94(self);
+    Initialize__9CBackdropFv(self);
     __dt__6CActorFv(self, flags);
 }
 
 // 0x80208A94: Initialize
-void fn_80208A94(CActor* self) {
+void Initialize__9CBackdropFv(CActor* self) {
     fn_800D6450(self, -100);
     self->renderFlags |= 0x2000;
 }
@@ -321,7 +321,7 @@ template <class ZeroSource> inline void CameraPosition(const CActor* self, vecto
 
 extern "C" {
 // 0x80208AD0: GetCurrentCameraPosition
-void fn_80208AD0(const CActor* self, vector3& out) { CameraPosition<EarlierZero>(self, out); }
+void GetCurrentCameraPosition__9CBackdropFR7vector3(const CActor* self, vector3& out) { CameraPosition<EarlierZero>(self, out); }
 
 // 0x80208B54: keeps the backdrop around the camera
 void fn_80208B54(CActor* self) {
@@ -331,7 +331,7 @@ void fn_80208B54(CActor* self) {
 }
 
 // 0x80208BE8: Render
-void fn_80208BE8(CActor* self) {
+void Render__9CBackdropFv(CActor* self) {
     self->PlaceAtCamera();
     unsigned int flags = _g_Game->renderFlags;
     SetGlobalRenderFlags__5CGameFUi(_g_Game, 0x35000000);
@@ -371,11 +371,11 @@ struct DebugOptions {
 };
 extern "C" {
 extern DebugOptions lbl_8030A908;
-SpriteIterator fn_80255E10(SpriteList*);
-SpriteIterator fn_80255E20(SpriteList*);
-SpriteIterator fn_80255E2C(SpriteList*, SpriteIterator);
-void fn_80255EB8(SpriteList*, const x_std::allocator&);
-void fn_80255EF0(SpriteList*, int);
+SpriteIterator begin__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(SpriteList*);
+SpriteIterator end__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(SpriteList*);
+SpriteIterator erase__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__FQ35x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__8iterator(SpriteList*, SpriteIterator);
+void __ct__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__FRCQ25x_std27allocator_P13CScreenSprite_(SpriteList*, const x_std::allocator&);
+void __dt__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(SpriteList*, int);
 void push_back__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__FRCP13CScreenSprite(SpriteList*, CScreenSprite* const&);
 }
 
@@ -404,7 +404,7 @@ void fn_80208EF4(CHUD*);
 void Render__4CHUDFv(CHUD* self) {
     if (self->IsVisible() && lbl_8030A908.showHud && (!self->camera || self->level->camera == self->camera)) {
         SpriteIterator it;
-        for (it = fn_80255E10(self->Sprites()); it != fn_80255E20(self->Sprites()); ++it)
+        for (it = begin__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(self->Sprites()); it != end__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(self->Sprites()); ++it)
             (*it)->Render();
     }
 }
@@ -414,10 +414,10 @@ bool RemoveSprite__4CHUDFPC13CScreenSprite(CHUD* self, const CScreenSprite* spri
     CScreenSprite* found = 0;
     SpriteIterator position;
     if (sprite) {
-        for (SpriteList::link* it = fn_80255E10(self->Sprites()).position; Differs(it, fn_80255E20(self->Sprites()).position) && !found; it = it->next) {
+        for (SpriteList::link* it = begin__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(self->Sprites()).position; Differs(it, end__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(self->Sprites()).position) && !found; it = it->next) {
             if (reinterpret_cast<SpriteList::node*>(it)->value == sprite) {
                 position.position = it;
-                fn_80255E2C(self->Sprites(), position);
+                erase__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__FQ35x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__8iterator(self->Sprites(), position);
                 found = reinterpret_cast<SpriteList::node*>(it)->value;
             }
         }
@@ -429,7 +429,7 @@ bool RemoveSprite__4CHUDFPC13CScreenSprite(CHUD* self, const CScreenSprite* spri
 CHUD* __ct__4CHUDFPC7CCamera(CHUD* self, CCamera* camera) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, "[Hud]", 0, 0);
     SetTable(self, lbl_802D2768);
-    fn_80255EB8(self->Sprites(), x_std::allocator());
+    __ct__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__FRCQ25x_std27allocator_P13CScreenSprite_(self->Sprites(), x_std::allocator());
     fn_80208EF4(self);
     self->camera = camera;
     fn_800D6450(self, 113);
@@ -440,7 +440,7 @@ CHUD* __ct__4CHUDFPC7CCamera(CHUD* self, CCamera* camera) {
 void __dt__4CHUDFv(CHUD* self, int flags) {
     SetTable(self, lbl_802D2768);
     fn_80208EF4(self);
-    fn_80255EF0(self->Sprites(), 2);
+    __dt__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(self->Sprites(), 2);
     __dt__6CActorFv(self, flags);
 }
 
@@ -456,7 +456,7 @@ void fn_80208EF4(CHUD* self) {
 void CHUD::Update(float time) {
     if (active) {
         SpriteIterator it;
-        for (it = fn_80255E10(Sprites()); it != fn_80255E20(Sprites()); ++it)
+        for (it = begin__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(Sprites()); it != end__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(Sprites()); ++it)
             (*it)->Update(time);
     }
 }
@@ -672,7 +672,7 @@ public:
 
 class CDynamicMeshBase : public CMesh {
 public:
-    virtual ~CDynamicMeshBase();    // fn_802091D4; keeps the table of virtual functions out of this file
+    virtual ~CDynamicMeshBase();    // __dt__16CDynamicMeshBaseFv; keeps the table of virtual functions out of this file
     MeshResource* resource;         // 92
     int options;                    // 96, 1: always visible, 2: stays at the origin
     // Queue of animations and the one that is playing, for each of the two channels.
@@ -767,30 +767,30 @@ void UpdateKeys__Q25Morph12CMorphStreamCFRQ24Anim11CStreamDataf(void* stream, Mo
 void Evaluate__Q25Morph12CMorphStreamCFRQ25Morph11CMorphTableRCQ25Morph17CMorphTargetsBaseRCQ24Anim11CStreamDatai(void* stream, MorphTable*, void* targets, MorphData*, int layer);
 void Evaluate__Q25Morph12CMorphStreamCFRQ25Morph11CMorphTableRCQ25Morph17CMorphTargetsBasefi(void* stream, MorphTable*, void* targets, float weight, int layer);
 matrix4 fn_802213BC(const matrix4&, const matrix4&);
-void fn_802296D4(x_std::vector<HandleD>*, unsigned int);
-HandleD fn_80229600(ResourceTable*, const char*);
+void reserve__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FUi(x_std::vector<HandleD>*, unsigned int);
+HandleD LoadResource__40TResourceManager_Q25Morph12CMorphStream_FPCc(ResourceTable*, const char*);
 void push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(x_std::vector<HandleD>*, const HandleD&);
 int FindResource__40TResourceManager_Q25Morph12CMorphStream_CFPCc(ResourceTable*, const char*);
-void fn_802092D4(CDynamicMeshBase*);
+void Initialize__16CDynamicMeshBaseFv(CDynamicMeshBase*);
 void SetInitialAnim__16CDynamicMeshBaseFv(CDynamicMeshBase*);
 void SetupNextAnim__16CDynamicMeshBaseFf(CDynamicMeshBase*, float);
 void UpdateMorphs__16CDynamicMeshBaseFf(CDynamicMeshBase*, float);
 void GetTranslationMasks__16CDynamicMeshBaseFUiR7vector3R7vector3(CDynamicMeshBase*, unsigned int masks, vector3& keep, vector3& remove);
 void EvaluateHotPoints__16CDynamicMeshBaseFRC7matrix4PC7matrix4(CDynamicMeshBase*, const matrix4& root, const matrix4* bones);
-BlendCurve fn_8020C63C(const CDynamicMeshBase*, int type);
-float fn_8020C688(float);
+BlendCurve GetBlendEval__16CDynamicMeshBaseCFQ25CMesh10eBlendType(const CDynamicMeshBase*, int type);
+float BlendEvalLinear__16CDynamicMeshBaseFf(float);
 }
 
 // 0x80209018
 CDynamicMeshBase::CDynamicMeshBase(MeshResource* resource_) : CMesh(resource_), resource(resource_) {
-    fn_802092D4(this);
+    Initialize__16CDynamicMeshBaseFv(this);
     if (resource)
-        fn_802296D4(&resource->morphs, 30);
+        reserve__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FUi(&resource->morphs, 30);
 }
 
 extern "C" {
 // 0x802091D4: destructor
-void fn_802091D4(CDynamicMeshBase* self, int flags) {
+void __dt__16CDynamicMeshBaseFv(CDynamicMeshBase* self, int flags) {
     *reinterpret_cast<void***>(&self->unknown40[48]) = lbl_802D2A80;
     delete[] self->poses[0];
     self->poses[1] = 0;
@@ -808,12 +808,12 @@ void fn_802091D4(CDynamicMeshBase* self, int flags) {
     self->morphData = 0;
     delete[] self->morphLayers;
     self->morphLayers = 0;
-    fn_802092D4(self);
+    Initialize__16CDynamicMeshBaseFv(self);
     __dt__5CMeshFv(self, flags);
 }
 
 // 0x802092D4: Initialize
-void fn_802092D4(CDynamicMeshBase* self) {
+void Initialize__16CDynamicMeshBaseFv(CDynamicMeshBase* self) {
     self->options = 0;
     self->current = -1;
     self->count = 0;
@@ -865,7 +865,7 @@ void fn_802092D4(CDynamicMeshBase* self) {
     self->startTimes[1] = 0.0f;
     self->secondCurrent = -1;
     self->secondCount = 0;
-    self->curve = fn_8020C688;
+    self->curve = BlendEvalLinear__16CDynamicMeshBaseFf;
     self->overrides = 0;
     self->unknown528.Set(0.0f, 0.0f, 0.0f);
     self->speedRange[0] = 1.0f;
@@ -881,7 +881,7 @@ void fn_802092D4(CDynamicMeshBase* self) {
 }
 
 // 0x802094A4: InitBlendStream
-void fn_802094A4(CDynamicMeshBase* self) {
+void InitBlendStream__16CDynamicMeshBaseFv(CDynamicMeshBase* self) {
     int count = self->resource->boneCount;
     BonePose* poses = new BonePose[count * 2];
     self->poses[0] = poses;
@@ -1164,7 +1164,7 @@ void SetupNextAnim__16CDynamicMeshBaseFf(CDynamicMeshBase* self, float) {
     self->control.speed = request.speed;
     self->blendLength = request.blendTime;
     self->blendTime = 0.0f;
-    self->curve = fn_8020C63C(self, request.blendCurve);
+    self->curve = GetBlendEval__16CDynamicMeshBaseCFQ25CMesh10eBlendType(self, request.blendCurve);
     self->loops[0] = 0;
     self->control.blend = 0.0f;
     self->blending = 0;
@@ -1179,7 +1179,7 @@ void SetupNextAnim__16CDynamicMeshBaseFf(CDynamicMeshBase* self, float) {
         self->secondControl.speed = other.speed;
         self->blendLength = other.blendTime;
         self->blendTime = 0.0f;
-        self->curve = fn_8020C63C(self, other.blendCurve);
+        self->curve = GetBlendEval__16CDynamicMeshBaseCFQ25CMesh10eBlendType(self, other.blendCurve);
         self->loops[1] = 0;
         self->secondControl.blend = 1.0f - self->control.blend;
         self->speedRange[0] = 1.0f;
@@ -1390,13 +1390,13 @@ void LoadMorphExpressionStreams__16CDynamicMeshBaseFPC20CStreamFileNamesList(CDy
     int count = files->size();
     if (!count)
         return;
-    fn_802296D4(&self->resource->morphs, self->resource->morphs.size() + count);
+    reserve__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FUi(&self->resource->morphs, self->resource->morphs.size() + count);
     Iff file(0);
     for (int i = 0; i < count; ++i) {
         char path[260];
         GetDataFileName__5CGameCFPCcPc(_g_Game, FileAt(*files, i).name, path);
         if (FindResource__40TResourceManager_Q25Morph12CMorphStream_CFPCc(lbl_802A6288, path) || _STDIO_FileExists(path))
-            push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(&self->resource->morphs, fn_80229600(lbl_802A6288, path));
+            push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(&self->resource->morphs, LoadResource__40TResourceManager_Q25Morph12CMorphStream_FPCc(lbl_802A6288, path));
         else
             LogWarning__5CGameFPCce(_g_Game, "Could not load MorphExpression: '%s' [%d]\n", path, i);
     }

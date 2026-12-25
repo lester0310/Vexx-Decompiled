@@ -96,7 +96,7 @@ const Matrix4* HeadTrackCallBack__6CSliphFPC7matrix4PC7matrix4RC7vector3iPv(cons
 }
 
 // 0x801DF53C (288 bytes)
-void fn_801DF53C(Creature* self) {
+void DetectAndTargetPlayer__6CSliphFv(Creature* self) {
     if (ModeNumber(self) != 5 && ModeNumber(self) != 23 && ModeNumber(self) != 24 && ModeNumber(self) != 25
         && ModeNumber(self) != 26 && ModeNumber(self) != 27 && ModeNumber(self) != 28 && ModeNumber(self) != 29 && ModeNumber(self) != 30 && PreviousMode(self) != 30) {
         self->scale908 = 1.0f;
@@ -172,57 +172,57 @@ void fn_801DF96C(int argument0) {
 
 // 0x801DF98C (32 bytes)
 void fn_801DF98C(int argument0, float number1) {
-    fn_801E0244(argument0, number1);
+    AdvanceHideMode__6CSliphFf(argument0, number1);
 }
 
 // 0x801DF9AC (32 bytes)
 void fn_801DF9AC(int argument0) {
-    fn_801E0304(argument0);
+    ExitHideMode__6CSliphFv(argument0);
 }
 
 // 0x801DF9CC (32 bytes)
 void fn_801DF9CC() {
-    fn_801E0384();
+    EnterPeekMode__6CSliphFv();
 }
 
 // 0x801DF9EC (32 bytes)
 void fn_801DF9EC(int argument0) {
-    fn_801E0388(argument0);
+    AdvancePeekMode__6CSliphFf(argument0);
 }
 
 // 0x801DFA0C (32 bytes)
 void fn_801DFA0C() {
-    fn_801E03E0();
+    ExitPeekMode__6CSliphFv();
 }
 
 // 0x801DFA2C (32 bytes)
 void fn_801DFA2C() {
-    fn_801E03E4();
+    EnterEnterHoleMode__6CSliphFv();
 }
 
 // 0x801DFA4C (32 bytes)
 void fn_801DFA4C(int argument0) {
-    fn_801E03E8(argument0);
+    AdvanceEnterHoleMode__6CSliphFf(argument0);
 }
 
 // 0x801DFA6C (32 bytes)
 void fn_801DFA6C() {
-    fn_801E0430();
+    ExitEnterHoleMode__6CSliphFv();
 }
 
 // 0x801DFA8C (32 bytes)
 void fn_801DFA8C() {
-    fn_801E0434();
+    EnterExitHoleMode__6CSliphFv();
 }
 
 // 0x801DFAAC (32 bytes)
 void fn_801DFAAC(int argument0) {
-    fn_801E0438(argument0);
+    AdvanceExitHoleMode__6CSliphFf(argument0);
 }
 
 // 0x801DFACC (32 bytes)
 void fn_801DFACC() {
-    fn_801E0490();
+    ExitExitHoleMode__6CSliphFv();
 }
 
 // 0x801DFAEC (32 bytes)

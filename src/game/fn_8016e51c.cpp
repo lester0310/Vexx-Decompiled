@@ -8,7 +8,7 @@ extern const float lbl_8027A198; // 0.2f
 
 void AddPhysics__6CActorFv(void* self);
 void ForwardInWorld__6CActorCFv(Vec3* out, const void* self);
-int fn_80251790(void* sub, int arg);
+int IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(void* sub, int arg);
 
 void fn_8016E51C(char* self) {
     Vec3 v;
@@ -41,7 +41,7 @@ void fn_8016E51C(char* self) {
             AddPhysics__6CActorFv(self);
         *(Vec3*)(*(char**)(self + 0x114) + 0x1C) = v;
     } else if (*(int*)(self + 0xA34) != 0) {
-        if (fn_80251790(self + 0x530, 7) != 0) {
+        if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(self + 0x530, 7) != 0) {
             char* vt = *(char**)(self + 0x260);
             ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 24);
         } else {

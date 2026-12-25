@@ -15,7 +15,7 @@ extern CStreamingVideoManager* lbl_802A4B48;
 CMaterialManager* CreateMaterialManager__7CSystemFv();
 CAlphaManager* fn_80202000();
 CFogManager* CreateFogManager__7CSystemFv();
-CStreamingVideoManager* fn_80202074();
+CStreamingVideoManager* CreateStreamingVideoManager__7CSystemFv();
 void InstallSkinFifo(uint, uint);
 void KillSkinFifo();
 
@@ -27,7 +27,7 @@ void sym_CSystem_Install() {
     lbl_8030A0B4 = faces;
     CFogManager* fog = CreateFogManager__7CSystemFv();
     _g_pFogManager = fog;
-    CStreamingVideoManager* movies = fn_80202074();
+    CStreamingVideoManager* movies = CreateStreamingVideoManager__7CSystemFv();
     lbl_802A4B48 = movies;
     InstallSkinFifo(0, 0);
 }
@@ -55,7 +55,7 @@ CAlphaManager* fn_80202000() { return new CPS2AlphaManager; }
 CFogManager* CreateFogManager__7CSystemFv() { return new CPS2FogManager; }
 
 // 0x80202074 (88 bytes): CreateStreamingVideoManager
-CStreamingVideoManager* fn_80202074() {
+CStreamingVideoManager* CreateStreamingVideoManager__7CSystemFv() {
     CStreamingVideoManager* manager = new CPS2StreamingVideoManager;
     if (manager)
         manager->SetPresentMode(0);

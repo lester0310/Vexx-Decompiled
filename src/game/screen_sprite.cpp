@@ -232,8 +232,8 @@ void fn_8012F884(void* selfPtr, int align, float x, float y, int index, float al
 }
 extern char lbl_802B16E8[];
 extern void Initialize__13CScreenSpriteFv(void*);
-extern void fn_8024B4D8(void*, void*);
-extern void fn_8024B450(void*, int, void*);
+extern void __ct__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__FRCQ25x_std36allocator_Q213CScreenSprite7Texture_(void*, void*);
+extern void resize__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__FUiQ213CScreenSprite7Texture(void*, int, void*);
 
 struct SpriteMaterial {
     int handle, width, height;
@@ -253,18 +253,18 @@ void* __ct__13CScreenSpriteFi(void* self, int count) {
     *(void**)((char*)self + 76) = lbl_802B16E8;
     SpriteMaterial empty;
     char allocator;
-    fn_8024B4D8(self, &allocator);
+    __ct__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__FRCQ25x_std36allocator_Q213CScreenSprite7Texture_(self, &allocator);
     int i = 1;
     do {
     } while (i-- != 0);
     SpriteMaterial* initial = &empty;
     Initialize__13CScreenSpriteFv(self);
     empty.handle = i;
-    fn_8024B450(self, count, initial);
+    resize__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__FUiQ213CScreenSprite7Texture(self, count, initial);
     return self;
 }
-extern void fn_8024B034(void*);
-extern void fn_8024B500(void*, int);
+extern void clear__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__Fv(void*);
+extern void __dt__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__Fv(void*, int);
 
 // 0x8012FFD8 (212 bytes): __dt__13CScreenSpriteFv — dtor: restore vtable lbl_802B16E8 at
 // +76, delete valid materials in 12-byte vector, clear/reset/destroy vector,
@@ -279,9 +279,9 @@ void __dt__13CScreenSpriteFv(void* self, int flags) {
             safe_delete_material(_g_pMaterialManager, (void*)mat);
         }
     }
-    fn_8024B034(self);
+    clear__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__Fv(self);
     Initialize__13CScreenSpriteFv(self);
-    fn_8024B500(self, 2);
+    __dt__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__Fv(self, 2);
     if (flags & 1) {
         __builtin_delete(self);
     }

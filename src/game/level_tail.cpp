@@ -76,11 +76,11 @@ void push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLe
 Camera** fn_8022617C(Camera**, Camera**, Camera* const&);
 void fn_802261B0(Vector<Camera*>*, Camera* const&);
 void eraseCamera(Vector<Camera*>*, Camera**);
-void fn_802258DC(Vector<Camera*>*);
+void clear__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__Fv(Vector<Camera*>*);
 Microphone** fn_80225C54(Microphone**, Microphone**, Microphone* const&);
 void fn_80225C88(Vector<Microphone*>*, Microphone* const&);
 void eraseMicrophone(Vector<Microphone*>*, Microphone**);
-void fn_8022593C(Vector<Microphone*>*);
+void clear__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone__Fv(Vector<Microphone*>*);
 void Print__7CDebugIFiPCce(void*, int, const char*, ...);
 ActorTypeInfo* AddTypeInfoFromFile__14CActorTypeListFPCc(ActorTypeList*, const char*);
 CActor* CreateActor__6CLevelCFPCcPCc(Level*, const char*, const char*);
@@ -93,7 +93,7 @@ void AddReference__14CActorTypeInfoCFPC6CLevel(ActorTypeInfo*, const Level*);
 Prop* __ct__5CPropFPC14CActorTypeInfo(void*, const ActorTypeInfo*);
 void SetupProp__14CActorTypeInfoCFP5CProp(ActorTypeInfo*, Prop*);
 void push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(Vector<CActor*>*, CActor* const&);
-void fn_8022599C(Vector<CActor*>*);         // clear
+void clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(Vector<CActor*>*);         // clear
 void Update__7CSoundsFP6CLevel(Sounds*, Level*);          // CSounds::Update
 void Update__4CFogFf(void*);
 void Update__18CPerformanceGroupsFf(PerformanceGroups*, float);    // CPerformanceGroups::Update
@@ -291,7 +291,7 @@ int RemoveCamera__6CLevelPv(Level* level, Camera* camera) {
 
 // CLevel::SetCamera by its PS2 position; the symbol table has another name
 void CLevel_AddMicrophone(Level* level, Camera* camera) {
-    fn_802258DC(&level->cameras);
+    clear__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__Fv(&level->cameras);
     AddOneCamera(level, camera);
 }
 
@@ -317,7 +317,7 @@ int fn_80050BD4(Level* level, Microphone* microphone) {
 
 // CLevel::SetMicrophone
 void SetMicrophone__6CLevelFP11CMicrophone(Level* level, Microphone* microphone) {
-    fn_8022593C(&level->microphones);
+    clear__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone__Fv(&level->microphones);
     AddOneMicrophone(level, microphone);
 }
 
@@ -415,8 +415,8 @@ void fn_80051134(Level* level) {
         RemoveActor__6CLevelFP6CActor(level, actor);
         delete actor;
     }
-    fn_8022599C(&level->endingActors);
-    fn_8022599C(&level->lateActors);
+    clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(&level->endingActors);
+    clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(&level->lateActors);
 }
 
 // CLevel::RenderProps

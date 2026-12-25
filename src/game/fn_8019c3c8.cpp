@@ -32,11 +32,11 @@ extern "C" {
 extern const char* lbl_802A7B38;
 extern const float lbl_8027D65C; // 4.01f
 
-void fn_80252968(void* vec, void* alloc);
+void __ct__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_Q25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform__FRCQ25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_(void* vec, void* alloc);
 int x_strcmp__FPCcT0(const char* a, const char* b);
-void fn_0x80223C50(void* vec, void* alloc);
+void __ct__Q25x_std32vector_i_Q25x_std12allocator_i__FRCQ25x_std12allocator_i_(void* vec, void* alloc);
 void push_back__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_Q25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform__FRCQ48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform(void* vec, const Node24* elem);
-void fn_0x802235C0(void* vec, int flag);
+void __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(void* vec, int flag);
 void fn_802256C0(void* it);
 void push_back__Q25x_std32vector_i_Q25x_std12allocator_i__FRCi(void* vec, const int* val);
 }
@@ -53,13 +53,13 @@ struct NodeT {
     int other;
     IntVec neighbors;
     NodeT(char* a, int o, const Alloc& al = Alloc()) : actor(a), other(o) {
-        fn_0x80223C50(&neighbors, (void*)&al);
+        __ct__Q25x_std32vector_i_Q25x_std12allocator_i__FRCQ25x_std12allocator_i_(&neighbors, (void*)&al);
     }
-    ~NodeT() { fn_0x802235C0(&neighbors, 2); }
+    ~NodeT() { __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(&neighbors, 2); }
 };
 
 static inline void initVec(void* v, const Alloc& al = Alloc()) {
-    fn_80252968(v, (void*)&al);
+    __ct__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_Q25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform__FRCQ25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_(v, (void*)&al);
 }
 
 static inline void pushNode(void* v, const NodeT& n) {

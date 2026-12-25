@@ -15,7 +15,7 @@ void* Player__6CLevelCFi(void* level, int index);
 float x_1oversqrt__Ff(float x);
 float x_frand__Fff(float lo, float hi);
 void x_sincos__FfRfRf(float angle, float& s, float& c);
-void fn_801D3550(void* sub, const Vec3* vec);
+void Set__Q210CGeneralAi7CTargetFRC7vector3(void* sub, const Vec3* vec);
 
 void EnterFlankMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFv(char* self) {
     char* player = (char*)Player__6CLevelCFi(*(void**)(self + 0x58), 0);
@@ -87,8 +87,8 @@ void EnterFlankMode__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFv(char* self)
     ((volatile Vec3*)d2)->z = pz;
     *(volatile float*)&dir.x = px;
     ((volatile Vec3*)d2)->y = py;
-    fn_801D3550(self + 0x53C, &dir);
-    fn_801D3550(self + 0x558, &dir);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(self + 0x53C, &dir);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(self + 0x558, &dir);
     *(unsigned char*)(self + 0x3AF) = 0;
 }
 }

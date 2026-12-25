@@ -16,8 +16,8 @@ struct CCounter {
 // x_std::vector of counters
 class CounterList {
 public:
-    CounterList(const Allocator& allocator = Allocator()) __asm__("fn_80246CAC");
-    void resize(unsigned int count, CCounter value) __asm__("fn_80246BFC");
+    CounterList(const Allocator& allocator = Allocator()) __asm__("__ct__Q25x_std72vector_Q29CCounters8CCounter_Q25x_std32allocator_Q29CCounters8CCounter__FRCQ25x_std32allocator_Q29CCounters8CCounter_");
+    void resize(unsigned int count, CCounter value) __asm__("resize__Q25x_std72vector_Q29CCounters8CCounter_Q25x_std32allocator_Q29CCounters8CCounter__FUiQ29CCounters8CCounter");
     int size() const { return m_last - m_first; }
     CCounter& operator[](int index) { return m_first[index]; }
 

@@ -79,7 +79,7 @@ struct MaterialChangeStorage {
     struct Allocator {
         Allocator() {}
     };
-    MaterialChangeStorage(const Allocator& allocator) __asm__("fn_80246548");
+    MaterialChangeStorage(const Allocator& allocator) __asm__("__ct__Q25x_std64vector_15CMaterialChange_Q25x_std28allocator_15CMaterialChange__FRCQ25x_std28allocator_15CMaterialChange_");
 };
 class CMaterialChanges : public MaterialChangeStorage {
 public:
@@ -184,7 +184,7 @@ public:
         Allocator() {}
     };
     struct Timers {
-        Timers(const Allocator& allocator = Allocator()) __asm__("fn_0x8022FE20");
+        Timers(const Allocator& allocator = Allocator()) __asm__("__ct__Q25x_std32vector_f_Q25x_std12allocator_f__FRCQ25x_std12allocator_f_");
         bool IsEmpty() const { return m_last <= m_first; }
         Allocator m_allocator;
         int* m_first;

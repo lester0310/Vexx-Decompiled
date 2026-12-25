@@ -57,7 +57,7 @@ int ShouldIgnoreObstacleHandling__8CFlopperCFv() {
 }
 
 // 0x801D1738 (84 bytes)
-void fn_801D1738(Creature* self, int kind, int number, float* damage) {
+void HandleAttackFromPlayer__8CFlopperFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(Creature* self, int kind, int number, float* damage) {
     int mode = self->ModeId();
     if (!(mode >= 19 && mode <= 22) && mode != 10)
         *damage = 0.0f;

@@ -48,7 +48,7 @@ void EnterHideMode__6CSliphFv(Sliph* self) {
 }
 
 // 0x801E0244 (192 bytes)
-void fn_801E0244(Sliph* self, float time) {
+void AdvanceHideMode__6CSliphFf(Sliph* self, float time) {
     if (self->hidden.Advance(time))
         self->V76(20);
     void* target = TargetActor(self->target1312);
@@ -57,48 +57,48 @@ void fn_801E0244(Sliph* self, float time) {
 }
 
 // 0x801E0304 (128 bytes)
-void fn_801E0304(Sliph* self) {
+void ExitHideMode__6CSliphFv(Sliph* self) {
     self->hidden.Start();
     self->settings548 &= ~8;
 }
 
 // 0x801E0384 (4 bytes)
-void fn_801E0384() {}
+void EnterPeekMode__6CSliphFv() {}
 
 // 0x801E0388 (88 bytes)
-void fn_801E0388(Creature* self) {
+void AdvancePeekMode__6CSliphFf(Creature* self) {
     SetRendered__6CActorFi(self, 1);
     if (self->animationDone)
         self->V76(21);
 }
 
 // 0x801E03E0 (4 bytes)
-void fn_801E03E0() {}
+void ExitPeekMode__6CSliphFv() {}
 
 // 0x801E03E4 (4 bytes)
-void fn_801E03E4() {}
+void EnterEnterHoleMode__6CSliphFv() {}
 
 // 0x801E03E8 (72 bytes)
-void fn_801E03E8(Creature* self) {
+void AdvanceEnterHoleMode__6CSliphFf(Creature* self) {
     if (self->animationDone)
         self->V76(19);
 }
 
 // 0x801E0430 (4 bytes)
-void fn_801E0430() {}
+void ExitEnterHoleMode__6CSliphFv() {}
 
 // 0x801E0434 (4 bytes)
-void fn_801E0434() {}
+void EnterExitHoleMode__6CSliphFv() {}
 
 // 0x801E0438 (88 bytes)
-void fn_801E0438(Creature* self) {
+void AdvanceExitHoleMode__6CSliphFf(Creature* self) {
     SetRendered__6CActorFi(self, 1);
     if (self->animationDone)
         self->V76(1);
 }
 
 // 0x801E0490 (4 bytes)
-void fn_801E0490() {}
+void ExitExitHoleMode__6CSliphFv() {}
 
 // 0x801E0494 (96 bytes)
 int DoIdle__6CSliphFv(Creature* self) {

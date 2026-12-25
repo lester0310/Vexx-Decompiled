@@ -5,7 +5,7 @@
 extern "C" {
 void ContactWithInhibitor__13CPlayerObjectFP6CActor(void*);
 void __ct__17safe_ptr_6CActor_FP6CActor(void*, void*);
-void fn_8025134C(void*, void*);
+void remove__Q25x_std66list_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FRC17safe_ptr_6CActor_(void*, void*);
 void __dt_t8safe_ptr1Z6CActor(void*, int);
 // `short` (rather than `void`) is required to reproduce the retail scheduling;
 // the value is ignored. Resolved by the existing
@@ -24,7 +24,7 @@ extern "C" int HandleMessage__13CPlayerObjectFP6CActoriPCvPCv(char* self, void* 
     case 7: {
         char tmp[16];
         __ct__17safe_ptr_6CActor_FP6CActor(tmp, arg2);
-        fn_8025134C(self + 0xAC4, tmp);
+        remove__Q25x_std66list_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FRC17safe_ptr_6CActor_(self + 0xAC4, tmp);
         __dt_t8safe_ptr1Z6CActor(tmp, 2);
         break;
     }

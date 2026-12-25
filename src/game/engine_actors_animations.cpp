@@ -64,13 +64,13 @@ struct AnimationHandle {
     unsigned int index;
     ResourceTable* table;
     AnimationHandle() {}
-    ~AnimationHandle() { fn_0x80229E44(table, index); }
+    ~AnimationHandle() { DelReference__42TResourceManager_Q24Anim15CSkeletonStream_FUi(table, index); }
     AnimationHandle& operator=(const AnimationHandle& other) {
         if (&other != this) {
-            fn_0x80229E44(table, index);
+            DelReference__42TResourceManager_Q24Anim15CSkeletonStream_FUi(table, index);
             table = other.table;
             index = other.index;
-            fn_80229EBC(table, index);
+            AddReference__42TResourceManager_Q24Anim15CSkeletonStream_FUi(table, index);
         }
         return *this;
     }
@@ -318,41 +318,41 @@ void EvaluateHotPoints__16CDynamicMeshBaseFRC7matrix4PC7matrix4(CDynamicMeshBase
 }
 
 typedef float (*BlendCurve)(float);
-float fn_8020C688(float);
-float fn_8020C68C(float);
+float BlendEvalLinear__16CDynamicMeshBaseFf(float);
+float BlendEvalAccel__16CDynamicMeshBaseFf(float);
 float fn_8020C6C4(float);
-float fn_8020C6F0(float);
+float BlendEvalSlowInOut__16CDynamicMeshBaseFf(float);
 
 // 0x8020C63C: GetBlendEval
-BlendCurve fn_8020C63C(const CDynamicMeshBase*, int type) {
-    BlendCurve curve = fn_8020C688;
+BlendCurve GetBlendEval__16CDynamicMeshBaseCFQ25CMesh10eBlendType(const CDynamicMeshBase*, int type) {
+    BlendCurve curve = BlendEvalLinear__16CDynamicMeshBaseFf;
     switch (type) {
     case 1:
         break;
     case 2:
-        curve = fn_8020C68C;
+        curve = BlendEvalAccel__16CDynamicMeshBaseFf;
         break;
     case 3:
         curve = fn_8020C6C4;
         break;
     case 4:
-        curve = fn_8020C6F0;
+        curve = BlendEvalSlowInOut__16CDynamicMeshBaseFf;
         break;
     }
     return curve;
 }
 
 // 0x8020C688: the four blend curves: straight, slow start, slow end, slow at both ends
-float fn_8020C688(float value) { return value; }
+float BlendEvalLinear__16CDynamicMeshBaseFf(float value) { return value; }
 
 // 0x8020C68C
-float fn_8020C68C(float value) { return 1.0f - x_cos__Ff(value * 1.5707964f); }
+float BlendEvalAccel__16CDynamicMeshBaseFf(float value) { return 1.0f - x_cos__Ff(value * 1.5707964f); }
 
 // 0x8020C6C4
 float fn_8020C6C4(float value) { return x_sin__Ff(value * 1.5707964f); }
 
 // 0x8020C6F0
-float fn_8020C6F0(float value) { return (x_cos__Ff((1.0f - value) * 3.1415927f) + 1.0f) * 0.5f; }
+float BlendEvalSlowInOut__16CDynamicMeshBaseFf(float value) { return (x_cos__Ff((1.0f - value) * 3.1415927f) + 1.0f) * 0.5f; }
 
 // 0x8020C740
 void InitializeBoneOverride__16CDynamicMeshBaseCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(CDynamicMeshBase* self, int index, int unknown12, int unknown8, int enabled) {
@@ -550,11 +550,11 @@ const char* DataFileName__5CGameCFPCc(const void* game, const char* name);
 void __builtin_delete(void*);
 void BuildDummySkeleton__Q24Anim9CSkeletonFRC10quaternion(DummySkeleton*, const quaternion&);
 void __dt__Q24Anim9CSkeletonFv(DummySkeleton*, int);
-void fn_802565FC(AnimationInfos*);
-void fn_80256028(AnimationInfos*, int);
-void fn_8025640C(AnimationInfos*, unsigned int, CAnimationInfo*);
+void pop_back__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49allocator_PQ217CSimpleAnimations14CAnimationInfo__Fv(AnimationInfos*);
+void __dt__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49allocator_PQ217CSimpleAnimations14CAnimationInfo__Fv(AnimationInfos*, int);
+void resize__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49allocator_PQ217CSimpleAnimations14CAnimationInfo__FUiPQ217CSimpleAnimations14CAnimationInfo(AnimationInfos*, unsigned int, CAnimationInfo*);
 void fn_802564B0(AnimationInfos*, unsigned int);
-CAnimationInfo* fn_8020D270(CAnimationInfo* self, const char* name);
+CAnimationInfo* __ct__Q217CSimpleAnimations14CAnimationInfoFPCc(CAnimationInfo* self, const char* name);
 
 // 0x8020CEB0: Start
 int Start__17CSimpleAnimationsFiR16CSimpleAnimationfQ24Anim9ePlayMode(CSimpleAnimations* self, int index, CSimpleAnimation& animation, float speed, int mode) {
@@ -604,9 +604,9 @@ extern "C" {
 void __dt__17CSimpleAnimationsFv(CSimpleAnimations* self, int flags) {
     while (!IsEmpty(self->animations)) {
         delete Back(self->animations);
-        fn_802565FC(&self->animations);
+        pop_back__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49allocator_PQ217CSimpleAnimations14CAnimationInfo__Fv(&self->animations);
     }
-    fn_80256028(&self->animations, 2);
+    __dt__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49allocator_PQ217CSimpleAnimations14CAnimationInfo__Fv(&self->animations, 2);
     __dt__Q24Anim9CSkeletonFv(&self->skeleton, 2);
     if (flags & 1)
         __builtin_delete(self);
@@ -618,9 +618,9 @@ void Add__17CSimpleAnimationsFiPCc(CSimpleAnimations* self, unsigned int index, 
     path.Assign(DataFileName__5CGameCFPCc(_g_Game, name));
     AnimationInfos& list = self->animations;
     if (index >= list.size())
-        fn_8025640C(&list, index + 1, 0);
+        resize__Q25x_std106vector_PQ217CSimpleAnimations14CAnimationInfo_Q25x_std49allocator_PQ217CSimpleAnimations14CAnimationInfo__FUiPQ217CSimpleAnimations14CAnimationInfo(&list, index + 1, 0);
     if (!Item(list, index)) {
-        CAnimationInfo* info = fn_8020D270(static_cast<CAnimationInfo*>(::operator new(sizeof(CAnimationInfo))), path.data);
+        CAnimationInfo* info = __ct__Q217CSimpleAnimations14CAnimationInfoFPCc(static_cast<CAnimationInfo*>(::operator new(sizeof(CAnimationInfo))), path.data);
         Item(list, index) = info;
         info->name = path;
     }
@@ -630,7 +630,7 @@ void Add__17CSimpleAnimationsFiPCc(CSimpleAnimations* self, unsigned int index, 
 void fn_8020D248(CSimpleAnimations* self, int count) { fn_802564B0(&self->animations, count + 1); }
 
 // 0x8020D270: constructor of CAnimationInfo
-CAnimationInfo* fn_8020D270(CAnimationInfo* self, const char* name) {
+CAnimationInfo* __ct__Q217CSimpleAnimations14CAnimationInfoFPCc(CAnimationInfo* self, const char* name) {
     LoadResource__42TResourceManager_Q24Anim15CSkeletonStream_FPCc(&self->handle, _gAnimResourceManager, name);
     self->name.data = static_cast<char*>(m_EmptyData);
     return self;

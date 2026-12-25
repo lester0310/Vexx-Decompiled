@@ -107,7 +107,7 @@ struct CSumo {
 extern "C" {
 void ResetTargets__10CGeneralAiFv(CSumo*);
 CSumo* __rf__17safe_ptrCFv(const safe_ptr*);
-void fn_801D3550(CTracker*, const vector3&);
+void Set__Q210CGeneralAi7CTargetFRC7vector3(CTracker*, const vector3&);
 void AddPhysics__6CActorFv(CSumo*);
 void SetGravityEffect__6CActorf(CSumo*, float);
 }
@@ -135,7 +135,7 @@ extern "C" void EnterStunnedMode(CSumo* self) {
     goal *= distance;
     const float turnRate = 10.0f;
     goal += __rf__17safe_ptrCFv(&self->m_target)->Position();
-    fn_801D3550(&self->m_tracker, goal);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(&self->m_tracker, goal);
     self->m_turnRate = turnRate;
     self->Velocity().Zero();
     self->m_move.Zero();

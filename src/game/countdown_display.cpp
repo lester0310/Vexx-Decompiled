@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801E7350 (516 bytes)
-void fn_801E7350(CCountdownDisplay* self, float dt) {
+void UpdateState__17CCountdownDisplayFf(CCountdownDisplay* self, float dt) {
     switch (self->state) {
     case 0:
         if (self->HasSprite() && self->slide.state <= 0)

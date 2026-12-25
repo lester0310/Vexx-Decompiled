@@ -5,13 +5,13 @@
 
 
 extern "C" {
-int fn_80251790(void *subobject, int mode);
+int IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(void *subobject, int mode);
 int CanStandFromCrouch__13CPlayerObjectFv(void *self);
 void Fall__13CPlayerObjectFi(void *self, int enabled);
 void ReduceVelocity__13CPlayerObjectFf(void *self, float elapsed);
 
 void SkidAdvance__13CPlayerObjectFR6CActorf(void *self, float elapsed) {
-    if (fn_80251790((char *)self + 0x530, 7) == 0 &&
+    if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction((char *)self + 0x530, 7) == 0 &&
         CanStandFromCrouch__13CPlayerObjectFv(self) != 0) {
         void *callback = *(void **)((char *)self + 0x260);
         short thisOffset = *(short *)((char *)callback + 0x260);

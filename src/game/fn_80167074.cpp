@@ -6,13 +6,13 @@
 
 extern "C" {
 void fn_8025077C(void*, void*);
-void fn_80225974(void*, void*);
+void __ct__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FRCQ25x_std19allocator_P6CActor_(void*, void*);
 void reserve__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUi(void*, int);
 
 void* __ct__20CRecentPlayerAttacksFv(char* self) {
     char buf[4];
     fn_8025077C(self, buf);
-    fn_80225974(self + 16, buf + 1);
+    __ct__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FRCQ25x_std19allocator_P6CActor_(self + 16, buf + 1);
     reserve__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUi(self + 16, 20);
     return self;
 }

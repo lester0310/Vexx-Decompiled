@@ -55,7 +55,7 @@ public:
     void push_back(const unsigned int& value) __asm__("push_back__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCUi");
     void resize(unsigned int count, unsigned int value);
     void swap(vector& other);
-    void clear() __asm__("fn_8023D040");
+    void clear() __asm__("clear__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__Fv");
 };
 }
 

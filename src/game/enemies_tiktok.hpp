@@ -167,7 +167,7 @@ ActorBase* __rf__17safe_ptrCFv(const ActorPtr*);
 int FindsTarget(const ActorTarget*) __asm__("sym_CGeneralAi_CTarget_operator");
 const Vec3& Position__Q210CGeneralAi7CTargetCFv(ActorTarget*);
 void fn_801D3518(ActorTarget*, ActorBase*);
-void fn_801D3550(ActorTarget*, const Vec3&);
+void Set__Q210CGeneralAi7CTargetFRC7vector3(ActorTarget*, const Vec3&);
 int HasReachedMoveTarget__10CGeneralAiCFf(CreatureCore*, float);
 float fn_801CC9C4(CreatureCore*);
 float PitchingSpeed__9CCreatureCFv(CreatureCore*);

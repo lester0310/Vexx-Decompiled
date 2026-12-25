@@ -59,7 +59,7 @@ struct Visibility {
 // The vector that the list of strings is made of. (INFERRED name)
 struct StringPointers {
     char pad0[16];
-    StringPointers(const Allocator& allocator = Allocator()) __asm__("fn_0x80223C28");
+    StringPointers(const Allocator& allocator = Allocator()) __asm__("__ct__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FRCQ25x_std27allocator_PQ25x_std6string_");
 };
 struct Strings : StringPointers {
     Strings() {}
@@ -365,7 +365,7 @@ void ReduceMemory__6CActorFv(CActor*);
 void reserve__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUi(Vector<CActor*>*, int);
 void fn_80224BCC(Vector<CActor*>*, unsigned int);                       // reserve
 void fn_80225038(Vector<CActor*>*, unsigned int, ActorSlot);             // resize
-void fn_8022599C(Vector<CActor*>*);                                     // clear
+void clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(Vector<CActor*>*);                                     // clear
 void fn_80225EB8(Vector<CActor*>*, CActor**);                           // erase
 void fn_80225FB4(Vector<CActor*>*, CActor**, CActor* const&);           // insert
 void push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(Vector<CActor*>*, CActor* const&);
@@ -463,7 +463,7 @@ void ListNearPortalRenderingActors__17CActorRenderGridsCFR22CQuickVector_P6CActo
 void ListFarPortalRenderingActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_R22CQuickVector_P6CActor_RC7vector3(ActorGrid*, QuickVector<CActor*>* normal, QuickVector<CActor*>* special, const Vector3&);
 void ListOverlayActors__17CActorRenderGridsCFR22CQuickVector_P6CActor_(ActorGrid*, QuickVector<CActor*>*);
 int ContainsPoint__7CRegionCFRC7vector3(const Region*, const Vector3&);
-int fn_80226034(RegionList*, Region*);
+int Has__20CActorList_7CRegion_FPC7CRegion(RegionList*, Region*);
 void fn_80225428(RegionList*, Region*);
 int FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3f(CActor*, Collision*, const Vector3&, const Vector3&, float);
 int FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3fUi(CActor*, Collision*, const Vector3&, const Vector3&, float, int);
@@ -480,7 +480,7 @@ float x_atan__Ff(float);
 int CGame_ScreenWidth(Game*);
 int CGame_ScreenHeight(Game*);
 Microphone* __ct__11CMicrophoneFPCcPCcPCc(void*, const char*, const char*, const char*);
-void fn_8022593C(Vector<Microphone*>*);     // clear
+void clear__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone__Fv(Vector<Microphone*>*);     // clear
 void fn_80225C88(Vector<Microphone*>*, Microphone* const&);     // push_back
 Microphone** fn_80225C54(Microphone** first, Microphone** last, Microphone* const&);    // find
 void SetPosition__6CActorFRC7vector3(CActor*, const Vector3&);
@@ -664,7 +664,7 @@ inline void UpdateSortedActors(Level* level, Vector<CActor*>& actors, const floa
             else if (IsUpdating(actor))
                 UpdateActor(level, actor, times[actor->timeKind]);
         }
-        fn_8022599C(&actors);
+        clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(&actors);
     }
 }
 
@@ -1692,7 +1692,7 @@ void ListUpdatingActors__6CLevelCFv(Level* level, const float* times) {
     else if (!level->settings.flags)
         ListAllUpdatingActors__6CLevelCFR22CQuickVector_P6CActor_(level, lbl_80303A38);
     const QuickVector<CActor*>& actors = lbl_80303A38;
-    fn_8022599C(&level->updatingActors);
+    clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(&level->updatingActors);
     push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(&level->updatingActors, 0);
     UpdateFirstActors__6CLevelFPf(level, times);
     UpdateRegularActors__6CLevelFPfRC22CQuickVector_P6CActor_(level, times, actors);
@@ -1834,7 +1834,7 @@ void fn_8004B92C(Level* level, Camera* camera) {
     int pass = IsPortalPass(camera);
     if (!pass) {
         RenderLists lists = Collect(level, camera, 0);
-        fn_8022599C(&level->renderingActors);
+        clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(&level->renderingActors);
         push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(&level->renderingActors, 0);
         CActor** next = lists.special->first;
         int pending = 0;
@@ -2156,11 +2156,11 @@ int FindRegions__6CLevelCFR20CActorList_7CRegion_RC7vector3PC18CCollisionSubspac
                 ++lbl_8030A5D0.count;
                 Region* parent = region->group;
                 if (!parent) {
-                    if (ContainsPoint__7CRegionCFRC7vector3(region, point) && !fn_80226034(regions, region)) {
+                    if (ContainsPoint__7CRegionCFRC7vector3(region, point) && !Has__20CActorList_7CRegion_FPC7CRegion(regions, region)) {
                         ++count;
                         fn_80225428(regions, region);
                     }
-                } else if (parent->isRegion && parent->active && !fn_80226034(regions, parent) &&
+                } else if (parent->isRegion && parent->active && !Has__20CActorList_7CRegion_FPC7CRegion(regions, parent) &&
                            ContainsPoint__7CRegionCFRC7vector3(parent, point)) {
                     ++count;
                     fn_80225428(regions, parent);
@@ -2538,7 +2538,7 @@ Camera* AddMenuCamera__6CLevelFv(Level* level) {
 
 Microphone* AddMenuMicrophone__6CLevelFv(Level* level) {
     Microphone* microphone = __ct__11CMicrophoneFPCcPCcPCc(__nw__FUi(624), "[Microphone]", 0, 0);
-    fn_8022593C(&level->microphones);
+    clear__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone__Fv(&level->microphones);
     AddMicrophone(level->microphones, microphone);
     SpawnNow(level, microphone, 0);
     CActor* proxy = level->screenProxy;

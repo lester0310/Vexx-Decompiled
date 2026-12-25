@@ -57,10 +57,10 @@ struct PartList {
     CCollisionPart** m_end;    // 8
     CCollisionPart** m_limit;  // 12
 
-    PartList(const PartAllocator& allocator = PartAllocator()) __asm__("fn_8024765C");
+    PartList(const PartAllocator& allocator = PartAllocator()) __asm__("__ct__Q25x_std64vector_P14CCollisionPart_Q25x_std28allocator_P14CCollisionPart__FRCQ25x_std28allocator_P14CCollisionPart_");
     ~PartList();
     void push_back(CCollisionPart* const& part) __asm__("push_back__Q25x_std64vector_P14CCollisionPart_Q25x_std28allocator_P14CCollisionPart__FRCP14CCollisionPart");
-    void pop_back() __asm__("fn_80247684");
+    void pop_back() __asm__("pop_back__Q25x_std64vector_P14CCollisionPart_Q25x_std28allocator_P14CCollisionPart__Fv");
     void erase(CCollisionPart** part) __asm__("fn_80247694");
     void reserve(int count) __asm__("reserve__Q25x_std64vector_P14CCollisionPart_Q25x_std28allocator_P14CCollisionPart__FUi");
     int size() const { return m_end - m_begin; }

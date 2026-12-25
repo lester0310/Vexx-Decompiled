@@ -3,7 +3,7 @@
 
 extern "C" {
 int __cl__Ct8safe_ptr1Z6CActor(void*);
-float fn_801D3288(void*, float);
+float ComputeAngleBetween__13CAngleBetweenCFv(void*, float);
 void* Player__6CLevelCFi(void*, int);
 extern const float lbl_802819C0;
 extern const float lbl_802819C4;
@@ -47,7 +47,7 @@ extern "C" void fn_801B128C(char* self, int arg)
         float* v = reinterpret_cast<float*>(self + 1508);
         float t;
         if (v[3] < lbl_802819C0)
-            t = fn_801D3288(v, v[3]);
+            t = ComputeAngleBetween__13CAngleBetweenCFv(v, v[3]);
         else
             t = v[3];
         if (t < lbl_802819C4) {

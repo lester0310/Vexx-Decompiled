@@ -19,7 +19,7 @@ void Update__17CCountdownDisplayFf(CCountdownDisplay* self, float dt) {
     }
     if (self->HasSprite())
         Update__Q217CCountdownDisplay17CSlideInBehaviourFf(&self->slide, dt);
-    fn_801E7350(self, dt);
+    UpdateState__17CCountdownDisplayFf(self, dt);
 }
 
 // 0x801E8234 (212 bytes)

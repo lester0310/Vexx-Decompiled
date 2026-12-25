@@ -169,7 +169,7 @@ Matrix44* ClimbingArmIKResolve__12CPlayerClimbFPC7matrix4i26ePlayerCurrentlyMovi
 }
 
 // 0x801ED980 (772 bytes)
-void fn_801ED980(CPlayerClimb* self, PlayerMode mode) {
+void InitializeAClimbAnimationHandPositionsSlotForIK__12CPlayerClimbF13eMascotAIMode(CPlayerClimb* self, PlayerMode mode) {
     ModeAnimation* found = fn_800D00AC(self->player, mode);
     if (found) {
         int index = found->index;

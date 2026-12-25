@@ -6,7 +6,7 @@
 
 extern "C" {
 // 0x801EB9D8 (92 bytes)
-int fn_801EB9D8(CPlayerClimb* self) {
+int ShimmyNotClimbing__12CPlayerClimbFv(CPlayerClimb* self) {
     return self->player->ModeId() == kHang39 || self->player->ModeId() == kHang40 || self->player->ModeId() == kHang38;
 }
 
@@ -14,7 +14,7 @@ int fn_801EB9D8(CPlayerClimb* self) {
 Vec3 GetClimbingHandPosition__12CPlayerClimbF26ePlayerCurrentlyMovingHand(CPlayerClimb* self, int hand) {
     if (self->player->ModeId() == kMonkeyBarIdleRight || self->player->ModeId() == kMonkeyBarIdleLeft || self->player->ModeId() == kMonkeyBarMove)
         return self->probes[hand].Hold();
-    if (fn_801EB9D8(self) == 1) {
+    if (ShimmyNotClimbing__12CPlayerClimbFv(self) == 1) {
         return self->player->held.Place(hand);
     }
     return self->player->Climber(hand)->Position();
@@ -22,7 +22,7 @@ Vec3 GetClimbingHandPosition__12CPlayerClimbF26ePlayerCurrentlyMovingHand(CPlaye
 
 // 0x801EBBF4 (168 bytes)
 int IsClimbingHandStarted__12CPlayerClimbF26ePlayerCurrentlyMovingHand(CPlayerClimb* self, int hand) {
-    if (self->player->ModeId() != kMonkeyBarIdleRight && self->player->ModeId() != kMonkeyBarIdleLeft && self->player->ModeId() != kMonkeyBarMove && !fn_801EB9D8(self))
+    if (self->player->ModeId() != kMonkeyBarIdleRight && self->player->ModeId() != kMonkeyBarIdleLeft && self->player->ModeId() != kMonkeyBarMove && !ShimmyNotClimbing__12CPlayerClimbFv(self))
         return self->player->Climber(hand)->isHolding;
     return 1;
 }

@@ -9,12 +9,12 @@ struct CVector {
     float x, y, z;
 };
 
-int fn_80251BB4(void*, int);
+int JustStarted__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(void*, int);
 CVector BackwardInWorld__6CActorCFv(const void*);
 void AddPhysics__6CActorFv(void*);
 
 int CheckForDropFromWall__13CPlayerObjectFv(char* self) {
-    if (fn_80251BB4(self + 0x530, 1)) {
+    if (JustStarted__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(self + 0x530, 1)) {
         float f = *(float*)(self + 0x328);
         *(float*)(self + 0x3800) = f;
         *(float*)(self + 0x284) = lbl_8027C4C4;

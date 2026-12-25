@@ -16,7 +16,7 @@ extern const char lbl_80289AD0[];  // " ----- ----- ----- \n"
 extern const char lbl_80289AE8[];  // " %5i %5i %5i\n"
 int fn_8003C0AC(char* buffer, const char* format, PlatformVaState* arguments);
 
-void fn_80207F7C(const char* format, ...) {
+void Print__FPCce(const char* format, ...) {
     char text[4000];
     PlatformVaList arguments;
     platform_va_start(arguments, format);
@@ -53,7 +53,7 @@ void CMemoryBucket::ShowStats(int detailed, PrintFunction print) const {
         }
     }
     if (!detailed) {
-        fn_80207F7C(lbl_80289A74, itemSize, chunks, capacity, used, total - used, total, 0, 0, memory);
+        Print__FPCce(lbl_80289A74, itemSize, chunks, capacity, used, total - used, total, 0, 0, memory);
     } else {
         char picture[1000];
         char* p = picture;
@@ -85,14 +85,14 @@ void CMemoryBucket::ShowStats(int detailed, PrintFunction print) const {
             }
         }
         *p = 0;
-        fn_80207F7C(lbl_80289A9C, size, picture);
-        fn_80207F7C(lbl_80289AD0);
+        Print__FPCce(lbl_80289A9C, size, picture);
+        Print__FPCce(lbl_80289AD0);
         for (const ChunkList* const* list = lists; *list; ++list) {
             const BucketPage* first = (*list)->head;
             const BucketPage* page = first;
             if (first) {
                 do {
-                    fn_80207F7C(lbl_80289AE8, page->used, page->capacity - page->used, page->capacity);
+                    Print__FPCce(lbl_80289AE8, page->used, page->capacity - page->used, page->capacity);
                     page = page->next;
                 } while (page != first);
             }

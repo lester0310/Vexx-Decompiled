@@ -21,16 +21,16 @@ struct GeometryIterator {
 float x_sqrt(float value);
 
 extern "C" {
-void fn_802377EC(x_std::vector<IndexEntry>* self, unsigned int count, const IndexEntry& value);
+void resize__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__FUiQ220CRenderParticleTable14IndexTableType(x_std::vector<IndexEntry>* self, unsigned int count, const IndexEntry& value);
 void fn_80237904(IntList* self);
-ListIterator fn_80237998(IntList* self);
-ListIterator fn_802379A8(IntList* self);
-void fn_802379B4(x_std::vector<RenderEntry>* self, const x_std::allocator& source);
-void fn_80237A48(IntList* self, const x_std::allocator& source);
-void fn_80237B28(x_std::vector<IndexEntry>* self, const x_std::allocator& source);
-void fn_802379DC(x_std::vector<RenderEntry>* self, int flags);
-void fn_80237A80(IntList* self, int flags);
-void fn_80236C20(x_std::vector<IndexEntry>* self, int flags);
+ListIterator begin__Q25x_std30list_i_Q25x_std12allocator_i__Fv(IntList* self);
+ListIterator end__Q25x_std30list_i_Q25x_std12allocator_i__Fv(IntList* self);
+void __ct__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__FRCQ25x_std28allocator_15CRenderParticle_(x_std::vector<RenderEntry>* self, const x_std::allocator& source);
+void __ct__Q25x_std30list_i_Q25x_std12allocator_i__FRCQ25x_std12allocator_i_(IntList* self, const x_std::allocator& source);
+void __ct__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__FRCQ25x_std51allocator_Q220CRenderParticleTable14IndexTableType_(x_std::vector<IndexEntry>* self, const x_std::allocator& source);
+void __dt__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__Fv(x_std::vector<RenderEntry>* self, int flags);
+void __dt__Q25x_std30list_i_Q25x_std12allocator_i__Fv(IntList* self, int flags);
+void __dt__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__Fv(x_std::vector<IndexEntry>* self, int flags);
 void fn_802372A8(x_std::vector<RenderEntry>* self, unsigned int count, const RenderEntry& value);
 void fn_80237330(x_std::vector<IndexEntry>* self, unsigned int count);
 void __as__11CStringHashFPCc(StringHash* self, const char* text);
@@ -61,7 +61,7 @@ void Clear__20CRenderParticleTableFv(CRenderParticleTable* self) {
     if (system) {
         if (self->index.size() < system->loader->textures.size()) {
             IndexEntry empty = {0, 0};
-            fn_802377EC(&self->index, system->loader->textures.size() + 10, empty);
+            resize__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__FUiQ220CRenderParticleTable14IndexTableType(&self->index, system->loader->textures.size() + 10, empty);
             item = &self->index[0];
             last = &self->index[self->index.size() - 1];
             for (; item <= last; ++item)
@@ -245,8 +245,8 @@ inline void SetGeometry(CPartDef* definition, Geometry* geometry) { definition->
 // Render3DParticles
 void Render3DParticles__20CRenderParticleTableFv(CRenderParticleTable* self) {
     ListIterator it;
-    it = fn_80237998(&self->models);
-    for (; it != fn_802379A8(&self->models); ++it) {
+    it = begin__Q25x_std30list_i_Q25x_std12allocator_i__Fv(&self->models);
+    for (; it != end__Q25x_std30list_i_Q25x_std12allocator_i__Fv(&self->models); ++it) {
         RenderEntry& entry = EntryOf(self, *it);
         Geometry* geometry = GeometryOf(DefinitionOf(ParticleOf(entry)));
         if (!geometry) {
@@ -306,9 +306,9 @@ void Render3DDisplay__20CRenderParticleTableFR15CRenderParticleP9CGeometry(CRend
 extern const char lbl_80265AB4[] = "Blocking on an async load for CRC=%x.\n";
 
 CRenderParticleTable* RenderParticleTable_ctor(CRenderParticleTable* self) {
-    fn_802379B4(&self->entries, x_std::allocator());
-    fn_80237A48(&self->models, x_std::allocator());
-    fn_80237B28(&self->index, x_std::allocator());
+    __ct__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__FRCQ25x_std28allocator_15CRenderParticle_(&self->entries, x_std::allocator());
+    __ct__Q25x_std30list_i_Q25x_std12allocator_i__FRCQ25x_std12allocator_i_(&self->models, x_std::allocator());
+    __ct__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__FRCQ25x_std51allocator_Q220CRenderParticleTable14IndexTableType_(&self->index, x_std::allocator());
     self->system = 0;
     self->sortArray = 0;
     self->scale = -1.0f;
@@ -319,9 +319,9 @@ CRenderParticleTable* RenderParticleTable_ctor(CRenderParticleTable* self) {
 
 void __dt__20CRenderParticleTableFv(CRenderParticleTable* self, int flags) {
     FreeSortArray__20CRenderParticleTableFv(self);
-    fn_80236C20(&self->index, 2);
-    fn_80237A80(&self->models, 2);
-    fn_802379DC(&self->entries, 2);
+    __dt__Q25x_std110vector_Q220CRenderParticleTable14IndexTableType_Q25x_std51allocator_Q220CRenderParticleTable14IndexTableType__Fv(&self->index, 2);
+    __dt__Q25x_std30list_i_Q25x_std12allocator_i__Fv(&self->models, 2);
+    __dt__Q25x_std64vector_15CRenderParticle_Q25x_std28allocator_15CRenderParticle__Fv(&self->entries, 2);
     if (flags & 1)
         __builtin_delete(self);
 }

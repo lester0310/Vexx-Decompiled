@@ -29,7 +29,7 @@ public:
     string** m_Last;
     string** m_End;
 
-    string_vector(const allocator& a = allocator()) __asm__("fn_0x80223C28");
+    string_vector(const allocator& a = allocator()) __asm__("__ct__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FRCQ25x_std27allocator_PQ25x_std6string_");
     ~string_vector();
     int size() const { return m_Last - m_First; }
     bool empty() const { return !(m_Last > m_First); }
@@ -39,9 +39,9 @@ public:
     string*& back() { return m_Last[-1]; }
     void reserve(int count) __asm__("reserve__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FUi");
     void push_back(string* const& text) __asm__("push_back__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FRCPQ25x_std6string");
-    void pop_back() __asm__("fn_8024BEA4");
+    void pop_back() __asm__("pop_back__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__Fv");
     void insert(string** position, string* const& text) __asm__("insert__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FPPQ25x_std6stringRCPQ25x_std6string");
-    void erase(string** position) __asm__("fn_8024BF04");
+    void erase(string** position) __asm__("erase__Q25x_std7stringsFi");
 };
 
 class strings {

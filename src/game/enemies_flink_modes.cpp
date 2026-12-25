@@ -120,7 +120,7 @@ void DoAttack__10CYabuGuardFv(Flink* self) {
 }
 
 // 0x801E3B30 (116 bytes)
-void fn_801E3B30(Creature* self, Attacker* player) {
+void HandleCollisionWithPlayer__10CYabuGuardFR6CActorRC10CCollision(Creature* self, Attacker* player) {
     if (self->ModeId() != 6) {
         fn_801C84A0(self, player);
     } else if (player->bounceKind == 2) {
@@ -130,7 +130,7 @@ void fn_801E3B30(Creature* self, Attacker* player) {
 }
 
 // 0x801E3BA4 (8 bytes)
-int fn_801E3BA4() {
+int BounceAndDamagePlayerOnCollision__10CYabuGuardCFv() {
     return 0;
 }
 

@@ -102,7 +102,7 @@ struct MeshResult {
 
 struct NumberMap : HashTree<NumberNode> {
     NumberMap(const TreeLess& = TreeLess(), const TreeAllocator& = TreeAllocator()) __asm__("fn_802365C8");
-    ~NumberMap();                   // fn_8023502C
+    ~NumberMap();                   // __dt__Q213x_std_private197x_tree_11CStringHash_Q25x_std22pair_C11CStringHash_i__Q35x_std73map_11CStringHash_i_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std12allocator_i__Fv
     NumberIterator treeFind(const CStringHash& key) __asm__("fn_802360C8");
     NumberIterator find(const CStringHash& key) { return treeFind(key); }
     NumberIterator treeEnd() __asm__("fn_80236594");
@@ -113,7 +113,7 @@ struct NumberMap : HashTree<NumberNode> {
 };
 struct MeshMap : HashTree<MeshNode> {
     MeshMap(const TreeLess& = TreeLess(), const TreeAllocator& = TreeAllocator()) __asm__("fn_80236660");
-    ~MeshMap();                     // fn_8023586C
+    ~MeshMap();                     // __dt__Q213x_std_private237x_tree_11CStringHash_Q25x_std32pair_C11CStringHash_P9CGeometry__Q35x_std93map_11CStringHash_P9CGeometry_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std22allocator_P9CGeometry__Fv
     MeshIterator treeFind(const CStringHash& key) __asm__("fn_802363E4");
     MeshIterator find(const CStringHash& key) { return treeFind(key); }
     MeshIterator treeBegin() __asm__("GetPhyRandVelocity__8CPartDef");
@@ -132,9 +132,9 @@ struct NumberVector {
     int* first;                     // 4
     int* last;                      // 8
     int* limit;                     // 12
-    NumberVector(const TreeAllocator& = TreeAllocator()) __asm__("fn_0x80223C50");
-    ~NumberVector();                // fn_0x802235C0
-    void reserve(unsigned int count) __asm__("fn_0x80229814");
+    NumberVector(const TreeAllocator& = TreeAllocator()) __asm__("__ct__Q25x_std32vector_i_Q25x_std12allocator_i__FRCQ25x_std12allocator_i_");
+    ~NumberVector();                // __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv
+    void reserve(unsigned int count) __asm__("reserve__Q25x_std32vector_i_Q25x_std12allocator_i__FUi");
     void push_back(const int& value) __asm__("push_back__Q25x_std32vector_i_Q25x_std12allocator_i__FRCi");
     int* begin() { return first; }
     int* end() { return last; }

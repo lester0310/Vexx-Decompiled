@@ -907,7 +907,7 @@ extern void* lbl_802AD9C8[];
 extern void* lbl_802AC338[];
 struct ObjectCount { int value; };
 extern ObjectCount lbl_8030A0A0;  // number of live objects. INFERRED
-void fn_80244840(void* vector, int flags);
+void __dt__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__Fv(void* vector, int flags);
 }
 struct VecPtr { void* first; void* last; void* capacity; };
 // The same with the allocator in front.

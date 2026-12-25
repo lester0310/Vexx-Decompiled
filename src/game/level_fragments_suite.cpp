@@ -160,8 +160,8 @@ void SetNeverUpdates__6CActorFi(Actor*, int);
 void SetRendered__6CActorFi(Actor*, int);
 void UnloadGeometry__6CActorFv(Actor*);
 void UnloadActorResources__FP6CActor(Actor*);
-void fn_80226934(FragmentNames*, const char*);
-void fn_80226424(FragmentNames*, int);
+void __ct__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFragment__FRCQ25x_std28allocator_P14CLevelFragment_(FragmentNames*, const char*);
+void reserve__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFragment__FUi(FragmentNames*, int);
 void fn_8022695C(FragmentNames*);
 void fn_80226388(FragmentNames*, int);
 
@@ -356,8 +356,8 @@ void Unload__14CLevelFragmentFv(Fragment* self) {
 
 FragmentNames* __ct__15CLevelFragmentsFv(FragmentNames* self) {
     char allocator;
-    fn_80226934(self, &allocator);
-    fn_80226424(self, 10);
+    __ct__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFragment__FRCQ25x_std28allocator_P14CLevelFragment_(self, &allocator);
+    reserve__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFragment__FUi(self, 10);
     return self;
 }
 

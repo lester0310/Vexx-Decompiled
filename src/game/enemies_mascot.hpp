@@ -487,7 +487,7 @@ void MoveTo__11CBaseVexxAIFRC7vector3(PadOpponent*, const Vec3& place);
 float fn_800D5650(const MascotActor*, const MascotActor*);
 int fn_8019ED20(void* player, ClimbingPlayer*);
 IntList* createList(IntList*, unsigned count, const int& value, const ListAllocator& allocator) __asm__("fn_80255CBC");
-void destroyList(IntList*, int) __asm__("fn_0x802235C0");
+void destroyList(IntList*, int) __asm__("__dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv");
 ActorPtr* link__t8safe_ptr1Z6CActorP6CActor(ActorPtr*, void*);
 void fn_801F06D0(PadOpponent*, int);
 void AddState__13CStateMachineFUiPQ213CStateMachine6CState(PadOpponent*, int, PadWait*);

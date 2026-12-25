@@ -6,7 +6,7 @@ extern const float lbl_802829EC;
 extern const float lbl_802829F0;
 
 void* Player__6CLevelCFi(void* level, int index);
-float fn_801D3288(void*);
+float ComputeAngleBetween__13CAngleBetweenCFv(void*);
 
 void DetectPlayerAttack__Q26Bosses12CMonsterYabuFv(char* self) {
     if (lbl_8031EB14 == 0) {
@@ -36,7 +36,7 @@ void DetectPlayerAttack__Q26Bosses12CMonsterYabuFv(char* self) {
     if (dx * dx + dz * dz <= lbl_8031EB10) {
         char* sub = self + 0x680;
         float val = *(float*)(sub + 0xC);
-        val = (val < lbl_802829EC) ? fn_801D3288(sub) : val;
+        val = (val < lbl_802829EC) ? ComputeAngleBetween__13CAngleBetweenCFv(sub) : val;
         if (val < lbl_802829F0) {
             typedef void (*VFn)(void*, int);
             char* vt = *(char**)(self + 0x260);

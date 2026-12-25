@@ -4,7 +4,7 @@ void fn_800D6328(void*, int);
 void Update__6CActorFf(void*, float);
 void fn_800D62F0(void*, int);
 void* Player__6CLevelCFi(void*, int);
-float fn_801D3288(void*);
+float ComputeAngleBetween__13CAngleBetweenCFv(void*);
 int x_rand2__Fii(int, int);
 void MoveTowardsTarget__9CCreatureFf(void*, float);
 void Update__9CCreatureFf(void*, float);
@@ -88,7 +88,7 @@ player:
                 float dx = sx - tx;
                 if (dx*dx + dz*dz <= lbl_8031EB70) {
                     float value = *(float*)(timer + 12);
-                    value = value < lbl_80282938 ? fn_801D3288(timer) : value;
+                    value = value < lbl_80282938 ? ComputeAngleBetween__13CAngleBetweenCFv(timer) : value;
                     if (value > lbl_80282940) {
                         if (*(int*)(self + 1704) <= 0) {
                             int* obj = *(int**)(self + 324);

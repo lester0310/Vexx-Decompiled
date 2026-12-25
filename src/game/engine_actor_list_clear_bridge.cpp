@@ -147,8 +147,8 @@ void fn_0x8023EB94(ParticleList* self) {
 }
 
 extern "C" {
-// 0x8023EC28 (168 bytes): fn_8023EC28
-void fn_8023EC28(ParticleList* self, int flags) {
+// 0x8023EC28 (168 bytes): __dt__Q25x_std92list_Q26CActor21CParticleOwnedByActor_Q25x_std43allocator_Q26CActor21CParticleOwnedByActor__Fv
+void __dt__Q25x_std92list_Q26CActor21CParticleOwnedByActor_Q25x_std43allocator_Q26CActor21CParticleOwnedByActor__Fv(ParticleList* self, int flags) {
     clear_particles(self);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);

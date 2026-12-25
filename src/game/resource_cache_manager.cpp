@@ -9,27 +9,27 @@ template <ResourceCount add, ResourceCount release> struct CachedHandle {
     CachedHandle(unsigned int index_, ResourceTable* table_) : index(index_), table(table_) { add(table, index); }
     ~CachedHandle() { release(table, index); }
 };
-typedef CachedHandle<fn_80229C24, fn_0x80229BAC> TextureHandle;
-typedef CachedHandle<fn_80229D70, fn_0x80229CF8> MeshHandle;
-typedef CachedHandle<fn_80229EBC, fn_0x80229E44> AnimHandle;
+typedef CachedHandle<AddReference__27TResourceManager_8x_bitmap_FUi, DelReference__27TResourceManager_8x_bitmap_FUi> TextureHandle;
+typedef CachedHandle<AddReference__38TResourceManager_18CGeometryResources_FUi, DelReference__38TResourceManager_18CGeometryResources_FUi> MeshHandle;
+typedef CachedHandle<AddReference__42TResourceManager_Q24Anim15CSkeletonStream_FUi, DelReference__42TResourceManager_Q24Anim15CSkeletonStream_FUi> AnimHandle;
 
 struct EmptyAllocator {
     EmptyAllocator() {}
 };
 template <class Handle> struct HandleVector;
 extern "C" {
-void fn_0x8022A45C(HandleVector<TextureHandle>*, const EmptyAllocator&);
-void fn_0x8022A484(HandleVector<MeshHandle>*, const EmptyAllocator&);
-void fn_0x8022A4AC(HandleVector<AnimHandle>*, const EmptyAllocator&);
-void fn_0x80229C78(HandleVector<TextureHandle>*, int);
-void fn_0x80229DC4(HandleVector<MeshHandle>*, int);
-void fn_0x80229F10(HandleVector<AnimHandle>*, int);
+void __ct__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FRCQ25x_std39allocator_26TResourceHandle_8x_bitmap__(HandleVector<TextureHandle>*, const EmptyAllocator&);
+void __ct__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FRCQ25x_std50allocator_37TResourceHandle_18CGeometryResources__(HandleVector<MeshHandle>*, const EmptyAllocator&);
+void __ct__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FRCQ25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream__(HandleVector<AnimHandle>*, const EmptyAllocator&);
+void __dt__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___Fv(HandleVector<TextureHandle>*, int);
+void __dt__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___Fv(HandleVector<MeshHandle>*, int);
+void __dt__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___Fv(HandleVector<AnimHandle>*, int);
 void push_back__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FRC26TResourceHandle_8x_bitmap_(HandleVector<TextureHandle>*, const TextureHandle&);
 void push_back__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FRC37TResourceHandle_18CGeometryResources_(HandleVector<MeshHandle>*, const MeshHandle&);
 void push_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FRC41TResourceHandle_Q24Anim15CSkeletonStream_(HandleVector<AnimHandle>*, const AnimHandle&);
-void fn_0x8022A524(HandleVector<TextureHandle>*);
-void fn_0x8022A558(HandleVector<MeshHandle>*);
-void fn_0x8022A58C(HandleVector<AnimHandle>*);
+void pop_back__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___Fv(HandleVector<TextureHandle>*);
+void pop_back__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___Fv(HandleVector<MeshHandle>*);
+void pop_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___Fv(HandleVector<AnimHandle>*);
 void erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FP26TResourceHandle_8x_bitmap_(HandleVector<TextureHandle>*, TextureHandle*);
 void erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FP37TResourceHandle_18CGeometryResources_(HandleVector<MeshHandle>*, MeshHandle*);
 void EraseAnim(HandleVector<AnimHandle>*, AnimHandle*);
@@ -37,15 +37,15 @@ const ResourceEntry& GetTextureEntry(const ResourceTable*, unsigned int);
 const ResourceEntry& GetMeshEntry(const ResourceTable*, unsigned int);
 const ResourceEntry& GetAnimEntry(const ResourceTable*, unsigned int);
 }
-inline void Construct(HandleVector<TextureHandle>* v, const EmptyAllocator& a) { fn_0x8022A45C(v, a); }
-inline void Construct(HandleVector<MeshHandle>* v, const EmptyAllocator& a) { fn_0x8022A484(v, a); }
-inline void Construct(HandleVector<AnimHandle>* v, const EmptyAllocator& a) { fn_0x8022A4AC(v, a); }
-inline void Destroy(HandleVector<TextureHandle>* v) { fn_0x80229C78(v, 2); }
-inline void Destroy(HandleVector<MeshHandle>* v) { fn_0x80229DC4(v, 2); }
-inline void Destroy(HandleVector<AnimHandle>* v) { fn_0x80229F10(v, 2); }
-inline void PopBack(HandleVector<TextureHandle>* v) { fn_0x8022A524(v); }
-inline void PopBack(HandleVector<MeshHandle>* v) { fn_0x8022A558(v); }
-inline void PopBack(HandleVector<AnimHandle>* v) { fn_0x8022A58C(v); }
+inline void Construct(HandleVector<TextureHandle>* v, const EmptyAllocator& a) { __ct__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FRCQ25x_std39allocator_26TResourceHandle_8x_bitmap__(v, a); }
+inline void Construct(HandleVector<MeshHandle>* v, const EmptyAllocator& a) { __ct__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FRCQ25x_std50allocator_37TResourceHandle_18CGeometryResources__(v, a); }
+inline void Construct(HandleVector<AnimHandle>* v, const EmptyAllocator& a) { __ct__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FRCQ25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream__(v, a); }
+inline void Destroy(HandleVector<TextureHandle>* v) { __dt__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___Fv(v, 2); }
+inline void Destroy(HandleVector<MeshHandle>* v) { __dt__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___Fv(v, 2); }
+inline void Destroy(HandleVector<AnimHandle>* v) { __dt__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___Fv(v, 2); }
+inline void PopBack(HandleVector<TextureHandle>* v) { pop_back__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___Fv(v); }
+inline void PopBack(HandleVector<MeshHandle>* v) { pop_back__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___Fv(v); }
+inline void PopBack(HandleVector<AnimHandle>* v) { pop_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___Fv(v); }
 
 // The part of x_std::vector that this file uses.
 template <class Handle> struct HandleVector {
@@ -98,7 +98,7 @@ void* __nw__FUi(unsigned int);
 int DoesFileExistInAPreCacheList__16CPreCacheManagerFUi(CPreCacheManager*, unsigned int hash);
 void Print__7CDebugIFiPCce(void*, int, const char*, ...);
 void CleanFileName__16CTreeFileManagerFPCcPc(const char*, char*);
-void fn_8023B628(void*, const EmptyAllocator&);
+void __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(void*, const EmptyAllocator&);
 void fn_8023B660(void*);
 int fn_800AB7F8(CMemoryManager*, int);
 extern CResourceCacheManager* _gResourceCacheManager;
@@ -208,7 +208,7 @@ struct CacheMemoryBase {
     void* table;  // 20
     CacheMemoryBase() {
         table = lbl_802AA8E0;
-        fn_8023B628(this, EmptyAllocator());
+        __ct__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___FRCQ25x_std13allocator_Ui_(this, EmptyAllocator());
         fn_8023B660(this);
     }
 };

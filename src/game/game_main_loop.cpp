@@ -360,12 +360,12 @@ extern char lbl_802A8190[];
 extern char* m_EmptyData__Q25x_std6string;
 void PopLevels__5CGameFv(RecoveryGameLevels*);
 void RemoveDeadLevels__5CGameFv(RecoveryGameLevels*);
-void fn_0x802229A8(void*);
+void pop_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__Fv(void*);
 void fn_8007EB88(void*);
 void Delete__Q25x_std6stringFv(void*);
 void __builtin_delete(void*);
-void fn_80222928(void*, int);
-void fn_80222894(void*, int);
+void __dt__Q25x_std96vector_Q25CGame23CActorAwaitingLevelLoad_Q25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad__Fv(void*, int);
+void __dt__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__Fv(void*, int);
 void __dt__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__Fv(void*, int);
 void* __ct__9CHostInfoFv(void*);
 void* __ct__16CGameControllersFv(void*);
@@ -378,12 +378,12 @@ void* __ct__13CSoundManagerFv(void*);
 void* __ct__14CActorTypeListFPCc(void*, int);
 void* platform_actor_values_ctor(void*);
 void __ct__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCQ25x_std19allocator_P6CLevel_(void*, void*);
-void fn_8022286C(void*, void*);
-void fn_80222900(void*, void*);
+void __ct__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__FRCQ25x_std34allocator_Q25CGame13CPendingLevel_(void*, void*);
+void __ct__Q25x_std96vector_Q25CGame23CActorAwaitingLevelLoad_Q25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad__FRCQ25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad_(void*, void*);
 LevelCreationInfo* __ct__Q25CGame18CLevelCreationInfoFv(LevelCreationInfo*);
 void reserve__Q25x_std6stringFUi(void*, unsigned);
 void reserve__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FUi(void*, int);
-void fn_80222530(void*, int);
+void reserve__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__FUi(void*, int);
 void fn_80222684(void*, int);
 extern const unsigned lbl_802593A0;
 extern const float lbl_802593A4, lbl_802593A8;
@@ -403,8 +403,8 @@ GameLayout* __ct__5CGameFPCc(GameLayout* self, const char* title) {
     __ct__Q25CGame18CLevelCreationInfoFv(&self->creation);
     new (&self->filename) x_std::string;
     new (&self->title) x_std::string;
-    fn_8022286C(self->names, allocators + 2);
-    fn_80222900(self->listeners, allocators + 3);
+    __ct__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__FRCQ25x_std34allocator_Q25CGame13CPendingLevel_(self->names, allocators + 2);
+    __ct__Q25x_std96vector_Q25CGame23CActorAwaitingLevelLoad_Q25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad__FRCQ25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad_(self->listeners, allocators + 3);
     self->host = 0;
     self->config = 0;
     void** valuesSlot = &self->values;
@@ -476,7 +476,7 @@ GameLayout* __ct__5CGameFPCc(GameLayout* self, const char* title) {
     reserve__Q25x_std6stringFUi(&self->filename, 500);
     reserve__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FUi(self->active, 10);
     reserve__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FUi(self->pending, 10);
-    fn_80222530(self->names, 10);
+    reserve__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__FUi(self->names, 10);
     fn_80222684(self->listeners, 10);
     reserve__Q25x_std6stringFUi(&self->message, 100);
     return self;
@@ -499,7 +499,7 @@ void __dt__5CGameFv(char* self, int flags) {
     RecoveryGamePending* game = (RecoveryGamePending*)self;
     while (game->levels()->end > game->levels()->begin) {
         char* level = game->levels()->end[-1];
-        fn_0x802229A8(game->levels());
+        pop_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__Fv(game->levels());
         fn_80043048(self, level, 0, 0, 0);
     }
     fn_8007EB88(((GameLayout*)self)->sound);
@@ -523,8 +523,8 @@ void __dt__5CGameFv(char* self, int flags) {
         table[1].call(manager + table[1].offset, 3);
     }
     if (((GameLayout*)self)->host) __dt__9CHostInfoFv(((GameLayout*)self)->host, 3);
-    fn_80222928(self + 116, 2);
-    fn_80222894(self + 100, 2);
+    __dt__Q25x_std96vector_Q25CGame23CActorAwaitingLevelLoad_Q25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad__Fv(self + 116, 2);
+    __dt__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__Fv(self + 100, 2);
     disposeString(&((GameLayout*)self)->title);
     disposeString(&((GameLayout*)self)->filename);
     disposeCreationInfo(self + 44);

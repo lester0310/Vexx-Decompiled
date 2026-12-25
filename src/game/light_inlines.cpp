@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x8024227C (156 bytes)
-void fn_8024227C(PointerVector* self, int flags) {
+void __dt__Q25x_std46vector_P6CLight_Q25x_std19allocator_P6CLight__Fv(PointerVector* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -14,7 +14,7 @@ void fn_8024227C(PointerVector* self, int flags) {
 
 extern "C" {
 // 0x80242318 (156 bytes)
-void fn_80242318(PointerVector* self, int flags) {
+void __dt__Q25x_std32vector_b_Q25x_std12allocator_b__Fv(PointerVector* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -31,7 +31,7 @@ void fn_802424D8(PointerVector* self, unsigned int index, unsigned int count, vo
 
 extern "C" {
 // 0x80242820 (164 bytes)
-void fn_80242820(PointerVector* self, unsigned int count, void* value) {
+void resize__Q25x_std32vector_i_Q25x_std12allocator_i__FUii(PointerVector* self, unsigned int count, void* value) {
     unsigned int length = self->size();
     if (count == 0)
         self->clearItems();
@@ -54,17 +54,17 @@ void fn_802428C4(int* dst, int* end, const int* src) {
 
 extern "C" {
 // 0x802428E4 (40 bytes)
-PointerVector* fn_802428E4(PointerVector* self) { return self->init(); }
+PointerVector* __ct__Q25x_std46vector_P6CLight_Q25x_std19allocator_P6CLight__FRCQ25x_std19allocator_P6CLight_(PointerVector* self) { return self->init(); }
 }
 
 extern "C" {
 // 0x8024290C (40 bytes)
-PointerVector* fn_8024290C(PointerVector* self) { return self->init(); }
+PointerVector* __ct__Q25x_std32vector_b_Q25x_std12allocator_b__FRCQ25x_std12allocator_b_(PointerVector* self) { return self->init(); }
 }
 
 extern "C" {
 // 0x80242934 (56 bytes)
-void fn_80242934(Vector4* self) { self->clearItems(); }
+void clear__Q25x_std32vector_f_Q25x_std12allocator_f__Fv(Vector4* self) { self->clearItems(); }
 }
 
 // 0x8024296C (52 bytes)

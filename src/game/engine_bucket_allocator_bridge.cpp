@@ -63,7 +63,7 @@ void ShowStats__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_CFiPFPCc_v(const B
     }
 }
 
-void fn_8024F95C(BucketPool* self, int flags) {
+void __dt__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_Fv(BucketPool* self, int flags) {
     if (self->small) {
         void* block = self->small->block;
         __dt__20CSmallBlockAllocator(self->small, 3);
@@ -94,7 +94,7 @@ void fn_8024FA30(char* self, int flags) {
 
 bool empty__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_CFv(const x_std::list<int>* self) { return self->count == 0; }
 
-int* fn_8024FADC(x_std::list<int>* self) { return &*self->begin(); }
+int* front__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(x_std::list<int>* self) { return &*self->begin(); }
 
 void pop_front__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(x_std::list<int>* self) { self->pop_front(); }
 
@@ -281,5 +281,5 @@ void fn_80250400(char* self, int flags) {
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_80250444(x_std::vector<Item40>* self) { self->clear(); }
+void clear__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__Fv(x_std::vector<Item40>* self) { self->clear(); }
 }

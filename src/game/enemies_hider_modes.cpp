@@ -29,7 +29,7 @@ HiderTable* Make__6CSliphFPCcPCcPCc(int type, int name, int file) {
 }
 
 // 0x801DFFD8 (104 bytes)
-int fn_801DFFD8(Creature* self, TextFileParser* parser) {
+int ParseProperty__6CSliphFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80285FA4))
         parsed = 1;
@@ -39,7 +39,7 @@ int fn_801DFFD8(Creature* self, TextFileParser* parser) {
 }
 
 // 0x801E0040 (8 bytes)
-int fn_801E0040() {
+int BounceAndDamagePlayerOnCollision__6CSliphCFv() {
     return 0;
 }
 

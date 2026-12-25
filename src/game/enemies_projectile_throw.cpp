@@ -42,7 +42,7 @@ void __dt__26CCreatureAnimationOverlaysFv(CSimpleAnimations** self, int flags) {
 }
 
 // 0x801CFAA4 (196 bytes)
-int fn_801CFAA4(CSimpleAnimations** self, int actor, int animation, float speed, int flags) {
+int Start__26CCreatureAnimationOverlaysFR16CSimpleAnimationQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(CSimpleAnimations** self, int actor, int animation, float speed, int flags) {
     if (!*self) {
         CSimpleAnimations* animations = __ct__17CSimpleAnimationsFv(operator new(32));
         if (*self)
@@ -74,7 +74,7 @@ void HandleSpawnedActor__13CFlemblossom1FR6CActor(Creature* self, Projectile* pr
 }
 
 // 0x801CFCC0 (276 bytes)
-int fn_801CFCC0(Creature* self) {
+int EnterAttackOrNextBestMode__13CFlemblossom1Fv(Creature* self) {
     if (TargetActor(self->target1312) && Player(self)->InvulnerableTime() < 0.0001f) {
         const float height = 5.0f;
         if (Player(self)->position.y - self->position.y < height && self->V144(1.0f)) {

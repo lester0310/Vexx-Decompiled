@@ -16,13 +16,13 @@ struct Vec3 {
 };
 
 extern "C" {
-void fn_80208AD0(void* self, Vec3* out);
+void GetCurrentCameraPosition__9CBackdropFR7vector3(void* self, Vec3* out);
 void SetPosition__6CActorFRC7vector3(void* self, const Vec3* position);
 
 void UpdatePosition(void* self) {
     char* bytes = (char*)self;
     Vec3 position;
-    fn_80208AD0(self, &position);
+    GetCurrentCameraPosition__9CBackdropFR7vector3(self, &position);
     Vec3 offset = position;
     offset += *(Vec3*)(bytes + 0x268);
     SetPosition__6CActorFRC7vector3(self, &offset);

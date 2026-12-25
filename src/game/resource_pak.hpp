@@ -34,7 +34,7 @@ struct ActorOwner {
 };
 
 extern "C" {
-void fn_80225534(x_std::vector<ActorRecord>*, unsigned int);
+void reserve__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FUi(x_std::vector<ActorRecord>*, unsigned int);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
 void __dt__8x_bitmapFv(void*, int);
 void __dt__18CGeometryResourcesFv(void*, int);
@@ -45,7 +45,7 @@ void fn_80221BA0(ResourceTable*, unsigned int);
 void fn_80224860(x_std::vector<int>*, unsigned int);
 void reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(x_std::vector<int>*, unsigned int);
 void __builtin_delete(void*);
-void fn_80227ECC(x_std::list<ResourcePak*>* self, ResourcePak* const& value);
+void remove__Q25x_std58list_P12CPAKFileData_Q25x_std26allocator_P12CPAKFileData__FRCP12CPAKFileData(x_std::list<ResourcePak*>* self, ResourcePak* const& value);
 }
 
 #endif

@@ -63,7 +63,7 @@ void SetMass__13CBasicPhysicsFf(CPhysics* self, float mass);
 int Move__6CActorFRC7vector3P18CCollisionSubspacei(CActor* self, const vector3& step, void* subspace, int a);
 void AddSphereParts__18CCollisionGeometryFif(CActorCollision* self, int a, float b);
 void Render__6CActorFv(CActor* self);
-void fn_80247410(CCameraPoints* self, int flags); // destructor
+void __dt__Q25x_std108vector_Q214CBlendedCamera19CCameraBlendedPoint_Q25x_std50allocator_Q214CBlendedCamera19CCameraBlendedPoint__Fv(CCameraPoints* self, int flags); // destructor
 int Setup__20CCosineInterpolationFfff(CCosineInterpolation* self, float from, float to, float duration);
 vector3 LinearVector3Blend__FRC7vector3RC7vector3fi(float part, const vector3& from, const vector3& to, int steps); // blend of two vectors
 vector3 LocalPosition__6CActorCFRC7vector3(const CActor* self, const vector3& position);
@@ -499,8 +499,8 @@ void fn_80115478(CBlendedCamera* self, const vector3& position) { SetPosition__6
 
 void __dt__14CBlendedCameraFv(CBlendedCamera* self, int flags) {
     SetVirtualFunctions(self, lbl_802AF8F8);
-    fn_80247410(&self->m_lookAts, 2);
-    fn_80247410(&self->m_positions, 2);
+    __dt__Q25x_std108vector_Q214CBlendedCamera19CCameraBlendedPoint_Q25x_std50allocator_Q214CBlendedCamera19CCameraBlendedPoint__Fv(&self->m_lookAts, 2);
+    __dt__Q25x_std108vector_Q214CBlendedCamera19CCameraBlendedPoint_Q25x_std50allocator_Q214CBlendedCamera19CCameraBlendedPoint__Fv(&self->m_positions, 2);
     __dt__7CCameraFv(self, flags);
 }
 

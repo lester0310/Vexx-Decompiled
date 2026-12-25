@@ -5,7 +5,7 @@
 extern "C" {
 void UseStep__6CActorFi(void*, int);
 void* __rf__17safe_ptrCFv(void*);
-void fn_801D3550(void*, void*);
+void Set__Q210CGeneralAi7CTargetFRC7vector3(void*, void*);
 
 void AdvanceStunnedMode__Q26Bosses5CSumoFf(void* self) {
     UseStep__6CActorFi(self, 0);
@@ -14,7 +14,7 @@ void AdvanceStunnedMode__Q26Bosses5CSumoFf(void* self) {
         *(int*)((char*)self + 0x638) = 1;
         void* dest = (char*)self + 0x558;
         void* sp_target = __rf__17safe_ptrCFv((char*)self + 0x580);
-        fn_801D3550(dest, (char*)sp_target + 0x48);
+        Set__Q210CGeneralAi7CTargetFRC7vector3(dest, (char*)sp_target + 0x48);
 
         char* vtable = *(char**)((char*)self + 0x260);
         short offset = *(short*)(vtable + 0x260);

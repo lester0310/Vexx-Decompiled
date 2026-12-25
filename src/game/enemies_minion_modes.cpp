@@ -58,7 +58,7 @@ void HandleAttackFromPlayer__13CShadowMinionFR13CPlayerObjectQ213CPlayerAttack16
 }
 
 // 0x801DCE34 (8 bytes)
-int fn_801DCE34() {
+int BounceAndDamagePlayerOnCollision__13CShadowMinionCFv() {
     return 0;
 }
 
@@ -110,7 +110,7 @@ void fn_801DD0B8() {
 
 // 0x801DD0BC (32 bytes)
 void fn_801DD0BC(Creature* self) {
-    fn_801DD378(self);
+    EnableWeaponPlayerCollision__13CShadowMinionFv(self);
 }
 
 // 0x801DD0DC (172 bytes)
@@ -126,12 +126,12 @@ void fn_801DD0DC(Creature* self) {
 
 // 0x801DD188 (32 bytes)
 void fn_801DD188(Creature* self) {
-    fn_801DD3D8(self);
+    DisableWeaponPlayerCollision__13CShadowMinionFv(self);
 }
 
 // 0x801DD1A8 (32 bytes)
 void fn_801DD1A8(Creature* self) {
-    fn_801DD378(self);
+    EnableWeaponPlayerCollision__13CShadowMinionFv(self);
 }
 
 // 0x801DD1C8 (172 bytes)
@@ -147,12 +147,12 @@ void fn_801DD1C8(Creature* self) {
 
 // 0x801DD274 (32 bytes)
 void fn_801DD274(Creature* self) {
-    fn_801DD3D8(self);
+    DisableWeaponPlayerCollision__13CShadowMinionFv(self);
 }
 
 // 0x801DD294 (32 bytes)
 void fn_801DD294(Creature* self) {
-    fn_801DD378(self);
+    EnableWeaponPlayerCollision__13CShadowMinionFv(self);
 }
 
 // 0x801DD2B4 (192 bytes)
@@ -171,14 +171,14 @@ void fn_801DD374() {
 }
 
 // 0x801DD378 (96 bytes)
-void fn_801DD378(Creature* self) {
+void EnableWeaponPlayerCollision__13CShadowMinionFv(Creature* self) {
     int count = DrivenMachinePartCount__6CActorCFv(self);
     for (int i = 0; i < count; i++)
         DrivenMachinePart__6CActorCFi(self, i)->settings548 &= ~8;
 }
 
 // 0x801DD3D8 (96 bytes)
-void fn_801DD3D8(Creature* self) {
+void DisableWeaponPlayerCollision__13CShadowMinionFv(Creature* self) {
     int count = DrivenMachinePartCount__6CActorCFv(self);
     for (int i = 0; i < count; i++)
         DrivenMachinePart__6CActorCFi(self, i)->settings548 |= 8;

@@ -186,7 +186,7 @@ struct SpawnPlayCall {
 
 extern "C" {
     extern SpawnIter spawn_items_begin(void*, ...) __asm__("safe_list_effect_item_begin");
-    extern SpawnIter spawn_items_end(void*, ...) __asm__("fn_8024918C");
+    extern SpawnIter spawn_items_end(void*, ...) __asm__("end__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__Fv");
     extern int fn_802269FC(void*, int);
     extern int fn_80234880(void*, unsigned int);
     extern void* find_effect(void*, SpawnName) __asm__("FindEffect__10CEffectSysF11CStringHash");
@@ -278,16 +278,16 @@ SpawnedParticle* Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18
     }
     return result;
 }
-extern void* fn_80249198(void*, void*);
+extern void* __ct__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRCQ25x_std24allocator_11CEffectItem_(void*, void*);
 extern void Clear__7CEffectFv(void*);
 
 // 0x8012ADE0 (72 bytes): __ct__7CEffectFv — CEffect ctor: zero self[0], init
-// the list at self+8 via fn_80249198 (stack slot at r1+8 passed as the
+// the list at self+8 via __ct__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRCQ25x_std24allocator_11CEffectItem_ (stack slot at r1+8 passed as the
 // allocator ref), then Clear__7CEffectFv(self); returns self.
 void* __ct__7CEffectFv(void* self) {
     ((int*)self)[0] = 0;
     char a;
-    fn_80249198((char*)self + 8, &a);
+    __ct__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRCQ25x_std24allocator_11CEffectItem_((char*)self + 8, &a);
     Clear__7CEffectFv(self);
     return self;
 }

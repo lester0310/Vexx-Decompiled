@@ -20,7 +20,7 @@ struct IThing : public BaseData {
 extern "C" {
 extern void* lbl_802B30B8[];
 
-void* fn_8024FADC(void* list);
+void* front__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(void* list);
 void pop_front__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(void* list);
 void DefaultMemberData__14CLoadingScreenFv(void* self);
 void __dt__4viewFv(void* member, int flag);
@@ -30,7 +30,7 @@ void __dt__14CLoadingScreenFv(void* self, int flag) {
     *(void***)((char*)self + 0x260) = lbl_802B30B8;
     x_std::list<CScreenSprite*>* list = (x_std::list<CScreenSprite*>*)((char*)self + 0x268);
     while (!list->empty()) {
-        IThing* sprite = *(IThing**)fn_8024FADC(list);
+        IThing* sprite = *(IThing**)front__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(list);
         if (sprite) {
             delete sprite;
         }

@@ -6,7 +6,7 @@
 extern "C" {
 // 0x801F43CC (44 bytes)
 void fn_801F43CC(SnapshotEffect* self) {
-    fn_80218A28(self);
+    PreRender__14CShimmerEffectFv(self);
     // INFERRED: nothing reads this. Retail keeps self after the call, so something here used it and was compiled away. fn_801F4508 makes the
     // same choice (Onto).
     ScreenLevel* level = self->level ? self->level : screenEffects->level;

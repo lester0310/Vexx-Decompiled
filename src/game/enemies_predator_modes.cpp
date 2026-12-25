@@ -102,7 +102,7 @@ const Matrix4* HeadTrackCallBack__4CRexFPC7matrix4PC7matrix4RC7vector3iPv(const 
 }
 
 // 0x801D9224 (320 bytes)
-void fn_801D9224(Predator* self, float time) {
+void TurnToGrowl__4CRexFf(Predator* self, float time) {
     const float enough = 0.5235988f;
     Creature* player = Player(self);
     Vec3 way(player->position.x - self->position.x, 0.0f, player->position.z - self->position.z);
@@ -118,7 +118,7 @@ void fn_801D9224(Predator* self, float time) {
 
 // 0x801D9364 (536 bytes)
 // Goes to the node of the player.
-void fn_801D9364(Predator* self, float time) {
+void ApproachPlayer__4CRexFf(Predator* self, float time) {
     self->nextNode = self->PlayerNode();
     NavNode* node = CNavData_GetNode(self->nav, self->nextNode);
     float reach = Square(node->radius);
@@ -150,7 +150,7 @@ void fn_801D9364(Predator* self, float time) {
 }
 
 // 0x801D957C (328 bytes)
-void fn_801D957C(Predator* self, float time) {
+void JumpAtPlayer__4CRexFf(Predator* self, float time) {
     self->idleTimer.Advance(time);
     if (self->OwnNode() != self->PlayerNode()) {
         self->chasing = 1;
@@ -213,7 +213,7 @@ void Patrol__4CRexFv(Predator* self) {
 }
 
 // 0x801D99F0 (356 bytes)
-void fn_801D99F0(Predator* self, float time) {
+void ChasePlayer__4CRexFf(Predator* self, float time) {
     Creature* player = Player(self);
     if (!self->held) {
         if (self->ModeId() != 19)
@@ -251,7 +251,7 @@ void AdvanceAttackMode__4CRexFf(Predator* self, float time) {
 
 // 0x801D9C6C (280 bytes)
 // Turns a part of the way to a point.
-void fn_801D9C6C(Creature* self, float x, float z) {
+void TurnTowardsPos__4CRexFff(Creature* self, float x, float z) {
     const float part = 0.4f;
     Vec3 way(x - self->position.x, 0.0f, z - self->position.z);
     float angle = Heading(way) + 3.1415927f;

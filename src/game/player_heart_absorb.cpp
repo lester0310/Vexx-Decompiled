@@ -10,7 +10,7 @@ extern const float lbl_8027C2D4; // 0.01f
 int CheckHandsAreNotTooFarApartReleaseIfTheyAre__12CPlayerClimbFv(void* sub);
 void fn_801EA1A4(void* sub, int idx, float val);
 int JinxCanStandHere__13CPlayerObjectFv(void* self, float arg);
-int fn_801E9E6C(void* sub);
+int Validate__12CShimmyProbeFv(void* sub);
 void fn_801966B8(void* self);
 void fn_80174920(void* self);
 Vec3 ForwardInWorld__6CActorCFv(const void* self);
@@ -42,7 +42,7 @@ void LedgeShimmyCommonAdvance__13CPlayerObjectFR7vector3(char* self, const float
 
     if (JinxCanStandHere__13CPlayerObjectFv(self, zero) == 0) {
         int ok = 1;
-        if (fn_801E9E6C(sub) == 0) ok = 0;
+        if (Validate__12CShimmyProbeFv(sub) == 0) ok = 0;
         if (ok) {
             fn_801966B8(self);
             fn_80174920(self);

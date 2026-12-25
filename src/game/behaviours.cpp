@@ -9,11 +9,11 @@ struct Allocator {
 // x_std::vector of behaviours
 class BehaviourList {
 public:
-    BehaviourList(const Allocator& allocator = Allocator()) __asm__("fn_80246730");
+    BehaviourList(const Allocator& allocator = Allocator()) __asm__("__ct__Q25x_std56vector_P10CBehaviour_Q25x_std24allocator_P10CBehaviour__FRCQ25x_std24allocator_P10CBehaviour_");
     ~BehaviourList();
     void push_back(CBehaviour* const& behaviour) __asm__("push_back__Q25x_std56vector_P10CBehaviour_Q25x_std24allocator_P10CBehaviour__FRCP10CBehaviour");
     CBehaviour** erase(CBehaviour** position) __asm__("fn_802467C8");
-    void pop_back() __asm__("fn_8024685C");
+    void pop_back() __asm__("pop_back__Q25x_std56vector_P10CBehaviour_Q25x_std24allocator_P10CBehaviour__Fv");
     bool empty() const { return !(m_last > m_first); }
     CBehaviour*& back() { return m_last[-1]; }
     CBehaviour** begin() { return m_first; }

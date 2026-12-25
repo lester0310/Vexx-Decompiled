@@ -22,7 +22,7 @@ int x_rand2__Fii(int, int);
 int DoFireballAttack__Q26Bosses12CMonsterYabuFv(char*);
 int AttemptSlapAttack__Q26Bosses12CMonsterYabuFf(void*, float);
 int AttemptStabAttack__Q26Bosses12CMonsterYabuFv(void*);
-float fn_801D3288(void*);
+float ComputeAngleBetween__13CAngleBetweenCFv(void*);
 float x_1oversqrt__Ff(float);
 void* __cl__Ct8safe_ptr1Z6CActor(void*);
 int ContainsPoint__7CRegionCFRC7vector3(void*, const vector3*);
@@ -107,7 +107,7 @@ int AttemptAttack__Q26Bosses12CMonsterYabuFv(void* self) {
         float time = ((volatile float*)p1664)[3];
         float timeZero = *(volatile const float*)&lbl_802829C4;
         if (time < timeZero) {
-            time = fn_801D3288(p1664);
+            time = ComputeAngleBetween__13CAngleBetweenCFv(p1664);
         }
         if (!(time < lbl_802829DC)) {
             goto fail;

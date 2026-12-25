@@ -45,19 +45,19 @@ Vector* __ct__Q25x_std44vector_P5CProp_Q25x_std18allocator_P5CProp__FRCQ25x_std1
 
 Vector* __ct__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__FRCQ25x_std32allocator_Q26CLevel10CActorInfo_(Vector* self) { return self->init(); }
 
-void fn_8022587C(Vector* self) { self->clear(); }
+void clear__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__Fv(Vector* self) { self->clear(); }
 
 Vector* ConstructCameras(Vector* self) { return self->init(); }
 
-void fn_802258DC(Vector* self) { self->clear(); }
+void clear__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__Fv(Vector* self) { self->clear(); }
 
-Vector* fn_80225914(Vector* self) { return self->init(); }
+Vector* __ct__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone__FRCQ25x_std25allocator_P11CMicrophone_(Vector* self) { return self->init(); }
 
-void fn_8022593C(Vector* self) { self->clear(); }
+void clear__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone__Fv(Vector* self) { self->clear(); }
 
-Vector* fn_80225974(Vector* self) { return self->init(); }
+Vector* __ct__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FRCQ25x_std19allocator_P6CActor_(Vector* self) { return self->init(); }
 
-void fn_8022599C(Vector* self) { self->clear(); }
+void clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(Vector* self) { self->clear(); }
 
 void fn_802259D4(Vector* self) { self->clear(); }
 
@@ -135,7 +135,7 @@ void fn_80226014(float* first, float* last, const float& value) {
 }
 
 // CActorList<CRegion>::Has
-bool fn_80226034(RegionList* self, const void* region) {
+bool Has__20CActorList_7CRegion_FPC7CRegion(RegionList* self, const void* region) {
     bool found = false;
     if (region) {
         for (RegionList::iterator it = self->begin(); !found && it != self->end(); ++it)

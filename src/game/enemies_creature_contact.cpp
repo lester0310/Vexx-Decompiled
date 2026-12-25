@@ -303,8 +303,8 @@ void HandleObstacle__9CCreatureFR6CActorRC10CCollision(Creature* self, Creature*
             self->V76(18);
             way *= 1.4f;
             way += self->Position();
-            fn_801D3550(&self->target, way);
-            fn_801D3550(&self->target1368, way);
+            Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target, way);
+            Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target1368, way);
             self->point1228 = way;
             self->value1308 = 0.5f;
         } else if (self->ModeId() != 1) {

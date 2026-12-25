@@ -374,18 +374,18 @@ extern "C" {
 CThirdPersonCamera* GetThirdPersonCamera__15CCameraBehaviorCFv(const CActor*);     // GetThirdPersonCamera__15CCameraBehaviorCFv
 CThirdPersonCamera* Camera__15CCameraBehaviorCFv(const CActor*);     // Camera__15CCameraBehaviorCFv
 vector3 FocusActorPosition__18CThirdPersonCameraCFv(const CActor*);                 // FocusActorPosition__18CThirdPersonCameraCFv
-float fn_8020FD30(const CActor*);                   // Radius3__25CFreeFollowCameraBehaviorCFv
+float Radius3__25CFreeFollowCameraBehaviorCFv(const CActor*);                   // Radius3__25CFreeFollowCameraBehaviorCFv
 void TurnOn__15CCameraBehaviorFv(CActor*);
 void Setup__15CCameraBehaviorFv(CActor*);
 void FloatBlend__FffRffi(float current, float target, float& result, float rate, int ticks);    // FloatBlend__FffRffi
 
 void push_back__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRC7vector3(PointList*, const vector3&);       // push_back
-void fn_80256644(PointList*, unsigned int);         // reserve
-void fn_8024F284(PointList*);
+void reserve__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FUi(PointList*, unsigned int);         // reserve
+void clear__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__Fv(PointList*);
 void push_back__Q25x_std32vector_f_Q25x_std12allocator_f__FRCf(DistanceList*, const float&);      // push_back
-void fn_80256784(DistanceList*, unsigned int);      // reserve
-void fn_80242934(DistanceList*);                    // clear
-void fn_8022F88C(DistanceList*, int) __asm__("fn_0x8022F88C");
+void reserve__Q25x_std32vector_f_Q25x_std12allocator_f__FUi(DistanceList*, unsigned int);      // reserve
+void clear__Q25x_std32vector_f_Q25x_std12allocator_f__Fv(DistanceList*);                    // clear
+void fn_8022F88C(DistanceList*, int) __asm__("__dt__Q25x_std32vector_f_Q25x_std12allocator_f__Fv");
 
 void fn_8020860C(BlockPool*, int size, int count);
 void fn_80208640(BlockPool*, int);
@@ -413,7 +413,7 @@ extern const float lbl_8028A8F4;
 inline void SetFunctionTable(CActor* self, const char* table) { *reinterpret_cast<const char**>(reinterpret_cast<char*>(self) + 608) = table; }
 
 inline void DestroyPoints(PointList& points) {
-    fn_8024F284(&points);
+    clear__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__Fv(&points);
     x_std::deallocate(points.first);
 }
 
@@ -491,7 +491,7 @@ void GenerateGeodesicFacePoints__FRC7vector3RC7vector3RC7vector3RQ25x_std46vecto
 PointList& GenerateGeodesicDomePoints__Fv() {
     if (!lbl_802A80FC) {
         LocalPointList points;
-        fn_80256644(&points, 1000);
+        reserve__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FUi(&points, 1000);
         quaternion turn(vector3(0.0f, 1.0f, 0.0f), 2.09439516f);
         vector3 a(0.0f, 0.0f, 1.0f / x_cos__Ff(2.09439516f * 0.5f));
         vector3 b = turn * a;
@@ -502,7 +502,7 @@ PointList& GenerateGeodesicDomePoints__Fv() {
         GenerateGeodesicFacePoints__FRC7vector3RC7vector3RC7vector3RQ25x_std46vector_7vector3_Q25x_std19allocator_7vector3__i(a, b, c, points, 2);
         float limit = x_cos__Ff(0.52359879f);
         vector3 up(0.0f, 1.0f, 0.0f);
-        fn_80256644(&lbl_8031F4A4, points.size());
+        reserve__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FUi(&lbl_8031F4A4, points.size());
         for (unsigned int i = 0; i < points.size(); ++i) {
             float square = points[i].LengthSquared();
             if (square <= 1.0f) {
@@ -519,7 +519,7 @@ PointList& GenerateGeodesicDomePoints__Fv() {
 // 0x802148B0: NewBruteForceOcclusionResolution
 vector3 NewBruteForceOcclusionResolution__25CFreeFollowCameraBehaviorFv(CFreeFollowCameraBehavior* self) {
     vector3 focus = FocusActorPosition__18CThirdPersonCameraCFv(GetThirdPersonCamera__15CCameraBehaviorCFv(self));
-    float radius = fn_8020FD30(self);
+    float radius = Radius3__25CFreeFollowCameraBehaviorCFv(self);
     CCollisionSubspace space;
     space.Box().Set(focus, radius);
     SetActors__18CCollisionSubspaceFRC6CLeveli(space, *self->level, lbl_802A80F8);
@@ -527,8 +527,8 @@ vector3 NewBruteForceOcclusionResolution__25CFreeFollowCameraBehaviorFv(CFreeFol
     vector3 camera = GetThirdPersonCamera__15CCameraBehaviorCFv(self)->position;
     PointList& points = GenerateGeodesicDomePoints__Fv();
     int casts = 0;
-    fn_80242934(&lbl_8031F4B4);
-    fn_80256784(&lbl_8031F4B4, points.size());
+    clear__Q25x_std32vector_f_Q25x_std12allocator_f__Fv(&lbl_8031F4B4);
+    reserve__Q25x_std32vector_f_Q25x_std12allocator_f__FUi(&lbl_8031F4B4, points.size());
     {
         vector3 offset = focus - camera;
         for (unsigned int i = 0; i < points.size(); ++i)
@@ -929,18 +929,18 @@ public:
 };
 extern CGame* _g_Game;
 
-void fn_80216450(CTerrainAvoidanceCone* self);
+void Initialize__21CTerrainAvoidanceConeFv(CTerrainAvoidanceCone* self);
 
 }
 
 extern const char lbl_8028AAAC[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x80216410
-CTerrainAvoidanceCone::CTerrainAvoidanceCone() { fn_80216450(this); }
+CTerrainAvoidanceCone::CTerrainAvoidanceCone() { Initialize__21CTerrainAvoidanceConeFv(this); }
 
 extern "C" {
 // 0x80216450
-void fn_80216450(CTerrainAvoidanceCone* self) {
+void Initialize__21CTerrainAvoidanceConeFv(CTerrainAvoidanceCone* self) {
     self->baseRadius = 1.0f;
     self->apexRadius = 0.0f;
     self->unshifted = 1;
@@ -1051,7 +1051,7 @@ CSpaceProbe::CSpaceProbe(const CLevel* level_, float radius_, int mask_, const v
 
 extern "C" {
 // 0x802169AC: WarpBy. Moves without a look at what is in the way.
-void fn_802169AC(CSpaceProbe* self, float x, float y, float z) {
+void WarpBy__11CSpaceProbeFfff(CSpaceProbe* self, float x, float y, float z) {
     self->position += self->axes[0] * x;
     self->position += self->axes[1] * y;
     self->position += self->axes[2] * z;

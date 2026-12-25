@@ -24,14 +24,14 @@ extern void* m_EmptyData__Q25x_std6string;
 void* __rf__17safe_ptrCFv(void*);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
 void DeleteWallClimbers__13CPlayerObjectFv(void*);
-void fn_8020F08C(void*, int);
+void __dt__16CInterestManagerFv(void*, int);
 void __dt__17CVexxFireBallModeFv(void*, int);
-void fn_802243C0(void*, int);
-void fn_80250924(void*, int);
+void __dt__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(void*, int);
+void __dt__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__Fv(void*, int);
 void Delete__Q25x_std6stringFv(void*);
 void __dt__14CRecentVictimsFv(void*, int);
 void __dt__20CRecentPlayerAttacksFv(void*, int);
-void fn_8025180C(void*, int);
+void __dt__Q25x_std204vector_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus_Q25x_std98allocator_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus__Fv(void*, int);
 void __dt__6CActorFv(void*, int);
 
 void __dt__13CPlayerObjectFv(void* thisPtr, int flag) {
@@ -54,14 +54,14 @@ void __dt__13CPlayerObjectFv(void* thisPtr, int flag) {
     }
 
     DeleteWallClimbers__13CPlayerObjectFv(self);
-    fn_8020F08C(self + 0xEF8, 2);
+    __dt__16CInterestManagerFv(self + 0xEF8, 2);
     __dt__17CVexxFireBallModeFv(self + 0xDA0, 2);
     ((safe_ptr<CActor>*)(self + 0xD90))->~safe_ptr();
     ((safe_ptr<CActor>*)r30)->~safe_ptr();
     ((safe_ptr<CActor>*)(self + 0xAE4))->~safe_ptr();
     ((x_std::list<safe_ptr<CActor> >*)(self + 0xAC4))->~list();
-    fn_802243C0(self + 0xA80, 2);
-    fn_80250924(self + 0xA4C, 2);
+    __dt__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(self + 0xA80, 2);
+    __dt__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__Fv(self + 0xA4C, 2);
     ((safe_ptr<CActor>*)(self + 0x864))->~safe_ptr();
 
     void* str = self + 0x820;
@@ -72,7 +72,7 @@ void __dt__13CPlayerObjectFv(void* thisPtr, int flag) {
     __dt__14CRecentVictimsFv(self + 0x7E8, 2);
     __dt__20CRecentPlayerAttacksFv(self + 0x7C8, 2);
     ((safe_ptr<CActor>*)(self + 0x578))->~safe_ptr();
-    fn_8025180C(self + 0x544, 2);
+    __dt__Q25x_std204vector_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus_Q25x_std98allocator_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus__Fv(self + 0x544, 2);
     __dt__6CActorFv(self, flag);
 }
 }

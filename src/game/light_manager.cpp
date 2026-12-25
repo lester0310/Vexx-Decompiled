@@ -115,9 +115,9 @@ float x_sqrt__Ff(float);
 float x_1oversqrt__Ff(float);
 int x_printf__FPCce(const char*, ...);
 void fn_802428C4(bool* first, bool* last, const bool& value);
-void fn_80242820(Array<bool>*, unsigned, bool);
+void resize__Q25x_std32vector_i_Q25x_std12allocator_i__FUii(Array<bool>*, unsigned, bool);
 void fn_802239A4(Array<int>*, unsigned, int);
-void fn_8022FC70(Array<float>*, unsigned, float);
+void resize__Q25x_std32vector_f_Q25x_std12allocator_f__FUif(Array<float>*, unsigned, float);
 }
 // Array in the stack memory of SMEM.
 struct StackArray {
@@ -405,14 +405,14 @@ int CLightManager::GetPointLightsNearPoint(unsigned mode, const Vector3& point, 
         return 0;
     }
     fn_802428C4(field18.first(), field18.last(), false);
-    fn_80242820(&field18, count, false);
+    resize__Q25x_std32vector_i_Q25x_std12allocator_i__FUii(&field18, count, false);
     // INFERRED, NOT RECOVERED CODE: nothing reads this counter, and a port can drop it. Retail keeps two traces of a deleted
     // variable: a zero of its own before `count = 0`, and the registers of `weighted` and `sum`. Its name and purpose are guesses.
     int pairs = 0;
     if ((unsigned)nearest.size() > 4) {
         unsigned extra = found - 4;
         fn_802239A4(&tree, capacity * 4, 0);
-        fn_8022FC70(&this->weights, capacity, 0.0f);
+        resize__Q25x_std32vector_f_Q25x_std12allocator_f__FUif(&this->weights, capacity, 0.0f);
         this->count = 0;
         for (n = 0; n < nearest.size() - 1; ++n) {
             for (unsigned b = n + 1; b < nearest.size(); ++b) {
@@ -821,34 +821,34 @@ void SetColor__6CLightFRC7fcolor3(Light* self, const Vector3& color) {
     self->calculateColors();
 }
 
-void fn_802428E4(Array<Light*>*, const Allocator&);
-void fn_8024290C(Array<bool>*, const Allocator&);
-void fn_0x80223C50(Array<int>*, const Allocator&);
-void fn_0x8022FE20(Array<float>*, const Allocator&);
-void fn_0x8022F88C(Array<float>*, int);
-void fn_0x802235C0(Array<int>*, int);
-void fn_80242318(Array<bool>*, int);
-void fn_8024227C(Array<Light*>*, int);
+void __ct__Q25x_std46vector_P6CLight_Q25x_std19allocator_P6CLight__FRCQ25x_std19allocator_P6CLight_(Array<Light*>*, const Allocator&);
+void __ct__Q25x_std32vector_b_Q25x_std12allocator_b__FRCQ25x_std12allocator_b_(Array<bool>*, const Allocator&);
+void __ct__Q25x_std32vector_i_Q25x_std12allocator_i__FRCQ25x_std12allocator_i_(Array<int>*, const Allocator&);
+void __ct__Q25x_std32vector_f_Q25x_std12allocator_f__FRCQ25x_std12allocator_f_(Array<float>*, const Allocator&);
+void __dt__Q25x_std32vector_f_Q25x_std12allocator_f__Fv(Array<float>*, int);
+void __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(Array<int>*, int);
+void __dt__Q25x_std32vector_b_Q25x_std12allocator_b__Fv(Array<bool>*, int);
+void __dt__Q25x_std46vector_P6CLight_Q25x_std19allocator_P6CLight__Fv(Array<Light*>*, int);
 Light** find_light(Light**, Light**, Light* const&);
 void push_back_light(Array<Light*>*, Light* const&);
 void erase_light(Array<Light*>*, Light**);
 
 CLightManager* lightManagerConstruct(CLightManager* self) {
     self->search = lbl_8026895C[0];
-    fn_802428E4(&self->lights, Allocator());
-    fn_8024290C(&self->field18, Allocator());
-    fn_0x80223C50(&self->tree, Allocator());
-    fn_0x8022FE20(&self->weights, Allocator());
+    __ct__Q25x_std46vector_P6CLight_Q25x_std19allocator_P6CLight__FRCQ25x_std19allocator_P6CLight_(&self->lights, Allocator());
+    __ct__Q25x_std32vector_b_Q25x_std12allocator_b__FRCQ25x_std12allocator_b_(&self->field18, Allocator());
+    __ct__Q25x_std32vector_i_Q25x_std12allocator_i__FRCQ25x_std12allocator_i_(&self->tree, Allocator());
+    __ct__Q25x_std32vector_f_Q25x_std12allocator_f__FRCQ25x_std12allocator_f_(&self->weights, Allocator());
     return self;
 }
 
 int RemoveLight__13CLightManagerFP6CLight(CLightManager* self, Light* light);
 void __dt__13CLightManagerFv(CLightManager* self, int flags) {
     while (self->lights.size() != 0) RemoveLight__13CLightManagerFP6CLight(self, self->lights.back());
-    fn_0x8022F88C(&self->weights, 2);
-    fn_0x802235C0(&self->tree, 2);
-    fn_80242318(&self->field18, 2);
-    fn_8024227C(&self->lights, 2);
+    __dt__Q25x_std32vector_f_Q25x_std12allocator_f__Fv(&self->weights, 2);
+    __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(&self->tree, 2);
+    __dt__Q25x_std32vector_b_Q25x_std12allocator_b__Fv(&self->field18, 2);
+    __dt__Q25x_std46vector_P6CLight_Q25x_std19allocator_P6CLight__Fv(&self->lights, 2);
     if (flags & 1) __builtin_delete(self);
 }
 

@@ -172,10 +172,10 @@ void fn_801F4F64(WaterWarp* self, float u0, float v0, float u1, float v1, float 
 
 int Alloc__26CWaterWarpFullscreenEffectFv() {
     Result___nw__FUi* value10 = static_cast<Result___nw__FUi*>(operator new(112));
-    return fn_801F5804(reinterpret_cast<Argument0_fn_801F5804*>(value10));
+    return __ct__29CWaterWarpFullscreenEffectPS2Fv(reinterpret_cast<Argument0_fn_801F5804*>(value10));
 }
 
-int fn_801F5804(Argument0_fn_801F5804* argument0) {
+int __ct__29CWaterWarpFullscreenEffectPS2Fv(Argument0_fn_801F5804* argument0) {
     __ct__26CWaterWarpFullscreenEffectFv(argument0);
     argument0->field32 = reinterpret_cast<int>(&lbl_802D17E0);
     x_printf__FPCce(&lbl_80288168[0]);

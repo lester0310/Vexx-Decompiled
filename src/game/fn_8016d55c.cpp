@@ -21,7 +21,7 @@ extern const float lbl_8027A154; // 1.0f
 
 vector3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion*);
 void SetRotations__6CActorFRC7radian3(void*, const radian3*);
-int fn_80251790(void*, int);
+int IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(void*, int);
 void AddPhysics__6CActorFv(void*);
 float CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(void*);
 extern vector3 m_ZeroVector__6CActor;
@@ -92,21 +92,21 @@ void FlyAdvance__13CPlayerObjectFR6CActorf(void* self) {
         SetRotations__6CActorFRC7radian3(self, (const radian3*)&angles);
     }
 
-    if (fn_80251790((char*)self + 1328, 5) != 0) {
+    if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction((char*)self + 1328, 5) != 0) {
         vector3* vel = EnsureVel(self);
         float speed = *(float*)((char*)self + 1052);
         float vy;
-        if (fn_80251790((char*)self + 1328, 1) != 0) {
+        if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction((char*)self + 1328, 1) != 0) {
             vy = speed * lbl_8027A150;
         } else {
             vy = speed;
         }
         vel->y = vy;
-    } else if (fn_80251790((char*)self + 1328, 6) != 0) {
+    } else if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction((char*)self + 1328, 6) != 0) {
         vector3* vel = EnsureVel(self);
         float speed = -*(float*)((char*)self + 1052);
         float vy;
-        if (fn_80251790((char*)self + 1328, 1) != 0) {
+        if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction((char*)self + 1328, 1) != 0) {
             vy = speed * lbl_8027A150;
         } else {
             vy = speed;
@@ -118,7 +118,7 @@ void FlyAdvance__13CPlayerObjectFR6CActorf(void* self) {
 
     float f1 = CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(self);
     float f31 = f1 * *(float*)((char*)self + 1056);
-    if (fn_80251790((char*)self + 1328, 1) != 0) {
+    if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction((char*)self + 1328, 1) != 0) {
         f31 *= lbl_8027A150;
     }
 
@@ -126,7 +126,7 @@ void FlyAdvance__13CPlayerObjectFR6CActorf(void* self) {
     EnsureVel(self)->z = lbl_8027A14C;
 
     vector3 tmp;
-    if (fn_80251790((char*)self + 1328, 0) != 0) {
+    if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction((char*)self + 1328, 0) != 0) {
         *(char*)((char*)self + 50) |= 2;
         vector3* rot = (vector3*)((char*)self + 264);
         if (*(int*)((char*)self + 244) != 0) {
@@ -138,7 +138,7 @@ void FlyAdvance__13CPlayerObjectFR6CActorf(void* self) {
         float f0 = *(float*)((char*)self + 1056);
         float f13 = *(float*)((char*)self + 1444) * f0;
         float f12 = *(float*)((char*)self + 1448) * f0;
-        if (fn_80251790((char*)self + 1328, 1) != 0) {
+        if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction((char*)self + 1328, 1) != 0) {
             f13 *= lbl_8027A150;
             f12 *= lbl_8027A150;
         }

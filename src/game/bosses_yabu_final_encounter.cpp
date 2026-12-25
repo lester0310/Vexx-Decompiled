@@ -639,7 +639,7 @@ float* sym_WraithsInfo(const WraithPosition&);
 float x_frand__Fff(float, float);
 void SetPosition__6CActorFRC7vector3(Enemy*, const Vector&);
 void* __nw__FUi(unsigned int);
-Enemy* fn_801DB47C(void*, int, int, int);
+Enemy* __ct__17CBaseShadowWraithFPCcPCcPCc(void*, int, int, int);
 void __ct__17safe_ptr_6CActor_FP6CActor(void*, int);
 float Alpha__6CActorCFv(Enemy*);
 void AdvanceAttackMode__17CBaseShadowWraithFf(Enemy*, float);
@@ -748,12 +748,12 @@ void EnterDieMode__9CCreatureFv(Enemy*);
 void PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(Enemy*, int, int, float);
 void SetTargets__10CGeneralAiFP6CActor(Enemy*, int);
 void ResetTargets__10CGeneralAiFv(Argument0_fn_801BFFBC*);
-float fn_801D3288(EnemyIn1664*);
+float ComputeAngleBetween__13CAngleBetweenCFv(EnemyIn1664*);
 void fn_801D3518(void*, Result_Player__6CLevelCFi*);
-void fn_801D3550(void*, int);
+void Set__Q210CGeneralAi7CTargetFRC7vector3(void*, int);
 int AttemptToAttackActor__17CBaseShadowWraithFP6CActor(Enemy*, int);
 void __dt__16CSimpleAnimationFv(int, int);
-int fn_80254E8C(void*);
+int empty__Q25x_std102list_Q25x_std27pair_17safe_ptr_6CActor__f__Q25x_std48allocator_Q25x_std27pair_17safe_ptr_6CActor__f___CFv(void*);
 void link__t8safe_ptr1Z6CActorP6CActor(Data_lbl_8031EB58*, int);
 }
 
@@ -801,7 +801,7 @@ void fn_801BD884(Enemy* self, int kind, int value, float* damage) {
 }
 
 int AllYabuSpawnDead__Q26Bosses15CBaseNormalYabuCFv(Enemy* self) {
-    return (fn_80254E8C(&self->field1492) != 0) && self->field1512 <= 0;
+    return (empty__Q25x_std102list_Q25x_std27pair_17safe_ptr_6CActor__f__Q25x_std48allocator_Q25x_std27pair_17safe_ptr_6CActor__f___CFv(&self->field1492) != 0) && self->field1512 <= 0;
 }
 
 void StartSpawnApproachTimers__Q26Bosses15CBaseNormalYabuFv(Enemy* self) {
@@ -901,7 +901,7 @@ void ExitVictoryMode__Q26Bosses15CBaseNormalYabuFv() {
 }
 
 void EnterSummonWraithsMode__Q26Bosses15CBaseNormalYabuFv(Enemy* self) {
-    fn_801D3550(&self->field1368, reinterpret_cast<int>(__cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48)) + 72);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(&self->field1368, reinterpret_cast<int>(__cl__Ct8safe_ptr1Z6CActor(&lbl_8031EB48)) + 72);
     if (self->field1512 < 0) {
         self->field1512 = self->field1528;
     }
@@ -1002,7 +1002,7 @@ void __dt__Q36Bosses12CNormalYabu118CYabuShadowWraith2Fv(Enemy* self, int flags)
 
 Enemy* fn_801BE168(int type, int name, int level) {
     Enemy* self = static_cast<Enemy*>(__nw__FUi(1448));
-    fn_801DB47C(self, type, name, level);
+    __ct__17CBaseShadowWraithFPCcPCcPCc(self, type, name, level);
     *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802C0038;
     __ct__17safe_ptr_6CActor_FP6CActor(self->field1432, 0);
     *reinterpret_cast<int*>(reinterpret_cast<char*>(self) + 1444) = 1;
@@ -1570,7 +1570,7 @@ int IsAbleToLeaveStunModeToEnter__Q26Bosses12CMonsterYabuCFi(int argument0, int 
     return (argument1 == 31) || (argument1 == 34);
 }
 
-inline float DistanceTo(EnemyIn1664& target) { return target.field12 < 0.0f ? fn_801D3288(&target) : target.field12; }
+inline float DistanceTo(EnemyIn1664& target) { return target.field12 < 0.0f ? ComputeAngleBetween__13CAngleBetweenCFv(&target) : target.field12; }
 int AttemptSlapAttack__Q26Bosses12CMonsterYabuFf(Enemy* self, float range) {
     if (DistanceTo(self->field1664) < range) {
         Result_Player__6CLevelCFi* player = Player__6CLevelCFi(self->field88, 0);
@@ -1587,7 +1587,7 @@ int AttemptStabAttack__Q26Bosses12CMonsterYabuFv(Enemy* self) {
     float value20 = self->field1664.DoEnemyIn16640();
     float value30f1 = value20;
     if (value20 < 0.0f) {
-        value30f1 = fn_801D3288(&self->field1664);
+        value30f1 = ComputeAngleBetween__13CAngleBetweenCFv(&self->field1664);
     }
     if (value30f1 < 1.0471976f) {
         int value40 = self->field88;

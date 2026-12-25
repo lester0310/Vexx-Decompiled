@@ -194,6 +194,7 @@ address	name	date	reason
 0x801A04C4	KnockPlayerBack__Q28MiniGame16CMiniGameRefereeCFP13CPlayerObjectPC6CActori	2026-12-25	read: not supported by the code
 0x801A0C3C	SetMessage__13CTextIteratorFP6CActori	2026-12-25	read: not supported by the code
 0x801A0D74	__dt__Q25x_std68vector<P16CVexxTextMessage,Q25x_std30allocator<P16CVexxTextMessage>>Fv	2026-12-25	small container function: element type or operation not proved
+0x801A7418	Formula_35TB1SB1DB10TtA1CCC__Fv	2026-12-25	the code has other constants
 0x801AB980	HandleJoystickCameraControlAxes__13CJinxedCameraFff	2026-12-25	read: not supported by the code
 0x801ABF44	Set__11CGroundInfoFRC10CCollision	2026-12-25	read: not supported by the code
 0x801ACC84	Reset__57CJoystickHandler<13CJinxedCamera,19eJinxedCameraAction,i>Fv	2026-12-25	read: not supported by the code

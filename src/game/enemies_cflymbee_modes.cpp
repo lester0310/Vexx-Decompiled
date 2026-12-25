@@ -91,12 +91,12 @@ int ParseProperty__8CFlymbeeFR15CTextFileParser(Creature* self, TextFileParser* 
 }
 
 // 0x801D2D38 (8 bytes)
-int fn_801D2D38() {
+int EnterFlankOrNextBestMode__8CFlymbeeFv() {
     return 0;
 }
 
 // 0x801D2D40 (72 bytes)
-int fn_801D2D40(Creature* self) {
+int EnterApproachOrNextBestMode__8CFlymbeeFv(Creature* self) {
     int mode = self->ModeId();
     int result = 0;
     if (mode != 7)
@@ -105,7 +105,7 @@ int fn_801D2D40(Creature* self) {
 }
 
 // 0x801D2D88 (4 bytes)
-void fn_801D2D88() {
+void EnterModeAfterCollisionWithPlayer__8CFlymbeeFR6CActor() {
 }
 
 // 0x801D2D8C (72 bytes)

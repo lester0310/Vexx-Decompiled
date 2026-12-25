@@ -341,14 +341,14 @@ public:
 extern "C" {
 extern CGeometryManager* lbl_802A6280;
 void LoadResources__24CGeometryResourceManagerFPCciScb(void* handle, CGeometryManager*, const char* name, int, int, int);
-void fn_0x80229CF8(CGeometryManager*, void*);
-void* fn_801F7B18(CGeometry*);
-void fn_801F7AD8(void*);
+void DelReference__38TResourceManager_18CGeometryResources_FUi(CGeometryManager*, void*);
+void* CreateFromResource__11CMeshLoaderFP13CMeshResource(CGeometry*);
+void Unload__11CMeshLoaderFP5CMesh(void*);
 }
 class CGeometryHandle {
 public:
     CGeometryHandle(const char* name) { LoadResources__24CGeometryResourceManagerFPCciScb(this, lbl_802A6280, name, 0, 0, 0); }
-    ~CGeometryHandle() { fn_0x80229CF8(manager, resource); }
+    ~CGeometryHandle() { DelReference__38TResourceManager_18CGeometryResources_FUi(manager, resource); }
     CGeometry* Get() const { return *manager->Get(resource); }
 private:
     void* resource;
@@ -584,7 +584,7 @@ CActorTypeInfo::~CActorTypeInfo() {
     delete levels;
     levels = 0;
     if (geometry) {
-        fn_801F7AD8(geometry);
+        Unload__11CMeshLoaderFP5CMesh(geometry);
         geometry = 0;
     }
     delete geometryHandle;
@@ -812,7 +812,7 @@ void CActorTypeInfo::LoadGeometry() {
         if (files.end() > files.begin())
             _g_Game->LogWarning("Ignoring animations for prop actor %s", name.c_str());
     }
-    if (!geometry && geometryHandle) geometry = fn_801F7B18(geometryHandle->Get());
+    if (!geometry && geometryHandle) geometry = CreateFromResource__11CMeshLoaderFP13CMeshResource(geometryHandle->Get());
 }
 
 void CActorTypeInfo::ParseVariables(CTextFileParser& parser) {

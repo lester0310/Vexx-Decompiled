@@ -215,9 +215,9 @@ public:
     CEntry* last;
     CEntry* limit;
 
-    CEntryVector(const CEntryAllocator& allocator = CEntryAllocator()) __asm__("fn_8023D85C");
+    CEntryVector(const CEntryAllocator& allocator = CEntryAllocator()) __asm__("__ct__Q25x_std60vector_Q25CFont6CEntry_Q25x_std26allocator_Q25CFont6CEntry__FRCQ25x_std26allocator_Q25CFont6CEntry_");
     ~CEntryVector();
-    void resize(unsigned int count, const CEntry& value = CEntry()) __asm__("fn_8023D7D4");
+    void resize(unsigned int count, const CEntry& value = CEntry()) __asm__("resize__Q25x_std60vector_Q25CFont6CEntry_Q25x_std26allocator_Q25CFont6CEntry__FUiQ25CFont6CEntry");
     unsigned int size() const { return last - first; }
     CEntry& operator[](int index) { return first[index]; }
 };

@@ -77,7 +77,7 @@ void fn_801DBAA8() {
 
 // 0x801DBAC8 (32 bytes)
 void fn_801DBAC8(Rex* self) {
-    fn_801DBFC4(self);
+    AdvanceHideMode__12CShadowCreepFf(self);
 }
 
 // 0x801DBAE8 (32 bytes)

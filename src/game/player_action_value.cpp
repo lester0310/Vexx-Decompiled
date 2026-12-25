@@ -24,7 +24,7 @@ struct ActionHandler {
     ActionState* states;
 };
 
-float fn_80251A60(const ActionHandler* handler, int action)
+float Measure__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(const ActionHandler* handler, int action)
 {
     int idx = -1;
     int i = 0;

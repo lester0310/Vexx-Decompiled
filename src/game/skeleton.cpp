@@ -28,7 +28,7 @@ void SMEM_StackPushMarker__Fv();
 void* SMEM_StackAlloc__Fi(int);
 void SMEM_StackPopToMarker__Fv();
 void fn_80143AA4(void*, const void*, int);
-void fn_801FC040(const char*, ...);
+void Log__FPCce(const char*, ...);
 int x_printf__FPCce(const char*, ...);
 void x_memcpy_pointer(void*, const void*, int);
 }
@@ -149,7 +149,7 @@ void readS32__3IffFPii(IffChunk&, void*, int);
 void readU32__3IffFPUii(IffChunk&, unsigned*, int);
 void readS16__3IffFPsi(IffChunk&, short*, int);
 int CPrecisePathFollower__IsEmpty(const MemoryPool*);
-unsigned* fn_80239EFC(MemoryPool*);
+unsigned* top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(MemoryPool*);
 void* fn_80143708(int size, int, const char* name, int);
 void fn_801439DC(const void* from, void* to, int size, int);
 BitInStream* __ct__12CBitInStreamFPCUci(BitInStream*, const void*, int bits);
@@ -173,7 +173,7 @@ inline void destroyPointers(MemoryPool* pool, void* handle, unsigned count) {
 template<class T> inline void* createArray(MemoryPool* pool, unsigned count, const char* file, int line) {
     unsigned size = count * sizeof(T);
     void* handle = pool->allocate(size, file, line);
-    if (!CPrecisePathFollower__IsEmpty(pool)) *fn_80239EFC(pool) += size;
+    if (!CPrecisePathFollower__IsEmpty(pool)) *top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(pool) += size;
     T* items = (T*)pool->resolve(handle);
     for (unsigned i = 0; i < count; ++i) new (&items[i]) T;
     return handle;
@@ -760,7 +760,7 @@ int LoadHeaderInformation__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, 
         if (!LoadPackedDOF__Q24Anim15CSkeletonStreamFR3Iff(self, file)) return 0;
         break;
     default:
-        fn_801FC040("Skeleton Stream (%s) has unknown compression type %d\n", file.name, self->format);
+        Log__FPCce("Skeleton Stream (%s) has unknown compression type %d\n", file.name, self->format);
         return 0;
     }
     self->duration = (float)(self->frames - 1) / (float)self->rate;
@@ -1143,7 +1143,7 @@ int Load__Q24Anim15CSkeletonStreamFR3Iff(SkeletonStream* self, IffChunk& file) {
         case 0: return LoadUncompressed__Q24Anim15CSkeletonStreamFR3Iff(self, file);
         case 1: return LoadDeltaCompressed__Q24Anim15CSkeletonStreamFR3Iff(self, file);
         default:
-            fn_801FC040("Skeleton Stream (%s) has unknown compression type %d\n", file.name, self->format);
+            Log__FPCce("Skeleton Stream (%s) has unknown compression type %d\n", file.name, self->format);
             return 0;
         }
     }

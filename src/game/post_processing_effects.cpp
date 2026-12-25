@@ -272,7 +272,7 @@ void GarnerZBounds__14CShadowManagerFP6CActor() {}
 void fn_802187AC() { fn_80006164(); }
 
 // 0x802187CC
-void fn_802187CC(CShadowManager* self, const Vec3& light) {
+void SetShadowLightSourcePosition__14CShadowManagerF7vector3(CShadowManager* self, const Vec3& light) {
     self->light = light;
     self->hasLight = 1;
 }

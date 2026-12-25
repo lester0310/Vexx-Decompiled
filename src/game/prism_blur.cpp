@@ -7,11 +7,11 @@ extern "C" {
 // 0x801F2440 (40 bytes)
 int Alloc__31CPrismEdgedBlurFullscreenEffectFv() {
     Result___nw__FUi* value10 = static_cast<Result___nw__FUi*>(operator new(60));
-    return fn_801F2468(reinterpret_cast<Argument0_fn_801F2468*>(value10));
+    return __ct__34CPrismEdgedBlurFullscreenEffectPS2Fv(reinterpret_cast<Argument0_fn_801F2468*>(value10));
 }
 
 // 0x801F2468 (120 bytes)
-int fn_801F2468(Argument0_fn_801F2468* argument0) {
+int __ct__34CPrismEdgedBlurFullscreenEffectPS2Fv(Argument0_fn_801F2468* argument0) {
     __ct__31CPrismEdgedBlurFullscreenEffectFv(argument0);
     argument0->field56 = 0;
     argument0->field32 = reinterpret_cast<int>(&lbl_802D1638);

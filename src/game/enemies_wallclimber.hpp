@@ -255,7 +255,7 @@ struct CSpaceProbe {
     int mask;                       // 172
     CSpaceProbe(const CLevel* level, float radius, int mask, const vector3& x, const vector3& y, const vector3& z) __asm__("__ct__11CSpaceProbeFPC6CLevelfiRC7vector3RC7vector3RC7vector3");
     int MoveBy(float x, float y, float z) __asm__("MoveBy__11CSpaceProbeFfff");
-    void WarpBy(float x, float y, float z) __asm__("fn_802169AC");
+    void WarpBy(float x, float y, float z) __asm__("WarpBy__11CSpaceProbeFfff");
     int MoveBy(const vector3& v) { return MoveBy(v.x, v.y, v.z); }
     void WarpBy(const vector3& v) { WarpBy(v.x, v.y, v.z); }
     int MoveAlong(const vector3& way, float distance) { return MoveBy(way.x * distance, way.y * distance, way.z * distance); }
@@ -370,10 +370,10 @@ void sym_CWallClimber_SetCollision(CWallClimber*, const CCollision&);
 int CanGrab__12CWallClimberCFRC10CCollisionPC7vector3PC7vector3(const CWallClimber*, const CCollision&, const vector3* normal, const vector3* direction);
 int CanGrabNearby__12CWallClimberCFR10CCollisionRC7vector3RC7vector3RC7vector3(const CWallClimber*, CCollision& found, const vector3& position, const vector3& normal, const vector3& direction);
 void fn_801E92B8(int, int);
-int fn_801E9984(LedgeHands*, int side);
+int DoProbe__12CShimmyProbeFi(LedgeHands*, int side);
 int TestThisPosition__12CShimmyProbeFi7vector37vector3(LedgeHands*, int side, vector3 start, vector3 step);
 void fn_801EB87C(int, int);
-int fn_801EB168(LedgeHands*, int side);
+int Reestablish__12CShimmyProbeFi(LedgeHands*, int side);
 }
 
 #endif

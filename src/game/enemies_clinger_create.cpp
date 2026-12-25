@@ -17,7 +17,7 @@ ClingerTable* Make__11CHobbleTrodFPCcPCcPCc(int type, int name, int file) {
 }
 
 // 0x801D5658 (4 bytes)
-void fn_801D5658() {
+void DetectAndTargetPlayer__11CHobbleTrodFv() {
 }
 
 // 0x801D565C (272 bytes)
@@ -44,7 +44,7 @@ int HandleMessage__11CHobbleTrodFP6CActoriPCvPCv(Clinger* self, int a, int event
 
 // 0x801D576C (232 bytes)
 // Lets go of the player.
-void fn_801D576C(Clinger* self) {
+void BreakHoldOnPlayer__11CHobbleTrodFv(Clinger* self) {
     Player(self)->V54(self, 7, 0, 0);
     __rf__17safe_ptrCFv(&self->joint)->V55();
     linkPointer(&self->joint, 0);

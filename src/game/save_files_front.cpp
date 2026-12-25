@@ -168,11 +168,11 @@ struct TreeFiles {
     ListNode<CTreeFile*>* first;
     ListNode<CTreeFile*>* last;
     int count;
-    TreeFiles(const x_std::allocator& a = x_std::allocator()) __asm__("fn_80222ED8");
+    TreeFiles(const x_std::allocator& a = x_std::allocator()) __asm__("__ct__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__FRCQ25x_std21allocator_9CTreeFile_");
     ~TreeFiles();
-    iterator begin() __asm__("fn_0x8022315C");
-    iterator end() __asm__("fn_0x802231F8");
-    int size() const __asm__("fn_0x802230DC");
+    iterator begin() __asm__("begin__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__Fv");
+    iterator end() __asm__("end__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__Fv");
+    int size() const __asm__("size__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__CFv");
     CTreeFile*& front() __asm__("fn_802230E4");
     iterator erase(iterator position) __asm__("erase__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__FQ35x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__8iterator");
     iterator insert(iterator position, CTreeFile* const& file) __asm__("insert__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__FQ35x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__8iteratorRC9CTreeFile");
@@ -185,13 +185,13 @@ struct OpenFiles {
     ListNode<CTreeFileHandle>* first;
     ListNode<CTreeFileHandle>* last;
     int count;
-    OpenFiles(const x_std::allocator& a = x_std::allocator()) __asm__("fn_80222FB8");
+    OpenFiles(const x_std::allocator& a = x_std::allocator()) __asm__("__ct__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__FRCQ25x_std19allocator_7TF_FILE_");
     ~OpenFiles();
-    iterator begin() __asm__("fn_802230CC");
-    iterator end() __asm__("fn_802234EC");
+    iterator begin() __asm__("begin__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__Fv");
+    iterator end() __asm__("end__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__Fv");
     iterator last_position() __asm__("fn_8022339C");
     int size() const __asm__("sym_CGame_PreviousLevelName");
-    iterator erase(iterator position) __asm__("fn_802234F8");
+    iterator erase(iterator position) __asm__("erase__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__FQ35x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__8iterator");
     void push_back(const CTreeFileHandle& file) __asm__("fn_802232CC");
 };
 
@@ -200,7 +200,7 @@ struct LookAheadBuffers {
     CLookAheadBuffer* first;
     CLookAheadBuffer* last;
     CLookAheadBuffer* capacity;
-    LookAheadBuffers(const x_std::allocator& a = x_std::allocator()) __asm__("fn_80223030");
+    LookAheadBuffers(const x_std::allocator& a = x_std::allocator()) __asm__("__ct__Q25x_std66vector_16CLookAheadBuffer_Q25x_std29allocator_16CLookAheadBuffer__FRCQ25x_std29allocator_16CLookAheadBuffer_");
     ~LookAheadBuffers();
     unsigned int size() const { return last - first; }
     CLookAheadBuffer* begin() { return first; }

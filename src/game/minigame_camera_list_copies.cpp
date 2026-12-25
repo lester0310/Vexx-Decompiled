@@ -25,7 +25,7 @@ bool fn_8025442C(LinkList* self, const ActorLink* actor) {
     return found;
 }
 
-void fn_80254518(LinkList* self) {
+void Reduce__70CActorInfoList_6CActor_Q223CMiniGameCameraBehavior17ActorToFollowInfo_Fv(LinkList* self) {
     for (LinkList::iterator it = self->begin(); it != self->end();) {
         if (!(*it).target)
             it = self->erase(it);
@@ -36,11 +36,11 @@ void fn_80254518(LinkList* self) {
 
 unsigned int CountMiniGameActors(const ActorFloatList* self) { return self->count; }
 
-ActorFloatList::iterator fn_802545F8(ActorFloatList* self) { return self->begin(); }
+ActorFloatList::iterator begin__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___Fv(ActorFloatList* self) { return self->begin(); }
 
-ActorFloatList::iterator fn_80254608(ActorFloatList* self) { return self->end(); }
+ActorFloatList::iterator end__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___Fv(ActorFloatList* self) { return self->end(); }
 
-ActorLink* fn_80254614(const ActorFloatList::iterator& position) { return (*position).actor.target; }
+ActorLink* Actor__70CActorInfoList_6CActor_Q223CMiniGameCameraBehavior17ActorToFollowInfo_FRCQ35x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___8iterator(const ActorFloatList::iterator& position) { return (*position).actor.target; }
 
 float* GetMiniGameInfo(const ActorFloatList::iterator& position) { return &(*position).info; }
 

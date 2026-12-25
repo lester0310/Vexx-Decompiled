@@ -340,7 +340,7 @@ void __as__Q25x_std6stringFPCc(CString*, const char*);
 CActorIterator FirstActorByName__10CActorTreeCFPCc(const CActorTree*, const char*, ...);
 void LogWarning__5CGameFPCce(CGame*, const char*, ...);
 CActor* GetJinxedCamera__13CPlayerObjectFv(CPlayerObject*);
-void fn_8020EA20(void*, CPlayerObject*, int, CRange, int);
+void Initialize__16CInterestManagerFP6CActori7vector2i(void*, CPlayerObject*, int, CRange, int);
 void InitializeInventory__13CPlayerObject(CPlayerObject*);
 void fn_801683AC(CPlayerObject*, CLevel*);
 int fn_8015936C(CModeStack*);
@@ -406,7 +406,7 @@ extern "C" void Setup__13CPlayerObjectFv(CPlayerObject* self) {
     sight.m_owner = self;
     sight.m_angle = self->m_parameters.m_sightAngle * 0.017453292f;
     sight.m_rangeSquared = self->m_parameters.m_sightRange * self->m_parameters.m_sightRange;
-    fn_8020EA20(self->m_3832, self, 1, lbl_8031E3A0, 0);
+    Initialize__16CInterestManagerFP6CActori7vector2i(self->m_3832, self, 1, lbl_8031E3A0, 0);
     self->m_14404 = 0;
     self->m_14412 = 0;
     self->m_14408 = 1;

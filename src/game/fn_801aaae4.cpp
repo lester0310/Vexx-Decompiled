@@ -6,12 +6,12 @@
 
 extern "C" {
 void fn_801AAB2C(void* object);
-void fn_80208A4C(void* object, int flags);
+void __dt__9CBackdropFv(void* object, int flags);
 extern unsigned char lbl_802B95E8[];
 
 void __dt__10CStarFieldFv(void* object, int flags) {
     *(void**)((char*)object + 0x260) = (void*)lbl_802B95E8;
     fn_801AAB2C(object);
-    fn_80208A4C(object, flags);
+    __dt__9CBackdropFv(object, flags);
 }
 }

@@ -22,7 +22,7 @@ extern float lbl_80281A30; // 1e-25f
 void UseStep__6CActorFi(void* self, int arg);
 void* Player__6CLevelCFi(void* level, int index);
 float x_1oversqrt__Ff(float x);
-void fn_801D3550(void* sub, const Vec3* vec);
+void Set__Q210CGeneralAi7CTargetFRC7vector3(void* sub, const Vec3* vec);
 
 static inline int HasPtr(const void* p) {
     int v = 1;
@@ -65,7 +65,7 @@ void EnterAttackMode__Q26Bosses5CSumoFv(char* self) {
     dir->z *= scale;
     *dir += *pos;
 
-    fn_801D3550(self + 0x53C, dir);
-    fn_801D3550(self + 0x558, dir);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(self + 0x53C, dir);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(self + 0x558, dir);
 }
 }

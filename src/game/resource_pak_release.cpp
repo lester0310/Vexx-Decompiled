@@ -17,7 +17,7 @@ void UnLoadResourcePakFile__27TResourceManager_8x_bitmap_FUi(ResourceTable* self
             if (self->At(i).pak == pak)
                 self->Release(i);
         }
-        fn_80227ECC(&self->paks, pak);
+        remove__Q25x_std58list_P12CPAKFileData_Q25x_std26allocator_P12CPAKFileData__FRCP12CPAKFileData(&self->paks, pak);
     }
 }
 
@@ -35,7 +35,7 @@ void UnLoadResourcePakFile__42TResourceManager_Q24Anim15CSkeletonStream_FUi(Reso
             if (self->At(i).pak == pak)
                 self->Release(i);
         }
-        fn_80227ECC(&self->paks, pak);
+        remove__Q25x_std58list_P12CPAKFileData_Q25x_std26allocator_P12CPAKFileData__FRCP12CPAKFileData(&self->paks, pak);
     }
 }
 }

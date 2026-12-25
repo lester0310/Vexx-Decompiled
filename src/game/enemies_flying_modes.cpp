@@ -67,7 +67,7 @@ void AdvanceAttackMode__8CFlopperFf(Creature* self) {
 }
 
 // 0x801D0B28 (480 bytes)
-void fn_801D0B28(FlyingEnemy* self) {
+void EnterDiveMode__8CFlopperFv(FlyingEnemy* self) {
     const float time = 0.75f;
     ResetTargets__10CGeneralAiFv(self);
     self->V116();

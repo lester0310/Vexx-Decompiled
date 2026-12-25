@@ -14,45 +14,45 @@ void ExitRun__4CRexFR6CActor() {
 }
 
 // 0x801D9E0C (4 bytes)
-void fn_801D9E0C() {
+void EnterJump__4CRexFR6CActor() {
 }
 
 // 0x801D9E10 (72 bytes)
-void fn_801D9E10(Creature* self) {
+void AdvanceJump__4CRexFR6CActorf(Creature* self) {
     if (self->animationDone)
         self->V76(1);
 }
 
 // 0x801D9E58 (4 bytes)
-void fn_801D9E58() {
+void ExitJump__4CRexFR6CActor() {
 }
 
 // 0x801D9E5C (4 bytes)
-void fn_801D9E5C() {
+void EnterBark__4CRexFR6CActor() {
 }
 
 // 0x801D9E60 (72 bytes)
-void fn_801D9E60(Creature* self) {
+void AdvanceBark__4CRexFR6CActorf(Creature* self) {
     if (self->animationDone)
         self->V76(1);
 }
 
 // 0x801D9EA8 (4 bytes)
-void fn_801D9EA8() {
+void ExitBark__4CRexFR6CActor() {
 }
 
 // 0x801D9EAC (4 bytes)
-void fn_801D9EAC() {
+void EnterGrowl__4CRexFR6CActor() {
 }
 
 // 0x801D9EB0 (72 bytes)
-void fn_801D9EB0(Creature* self) {
+void AdvanceGrowl__4CRexFR6CActorf(Creature* self) {
     if (self->animationDone)
         self->V76(19);
 }
 
 // 0x801D9EF8 (4 bytes)
-void fn_801D9EF8() {
+void ExitGrowl__4CRexFR6CActor() {
 }
 
 // 0x801D9EFC (12 bytes)
@@ -68,7 +68,7 @@ const char* ModeHierarchy__4CRexCFv() {
 // 0x801D9F14 (80 bytes)
 void __dt__4CRexFv(PredatorTable* self, int flags) {
     self->table = lbl_802C8C08;
-    fn_8020F08C(&self->chain, 2);
+    __dt__16CInterestManagerFv(&self->chain, 2);
     fn_801CF850(self, flags);
 }
 
@@ -79,7 +79,7 @@ void Setup__4CRexFv(Predator* self) {
     reach.nearest = 90.0f;
     reach.farthest = 140.0f;
     self->byte943 = 0;
-    fn_8020EA20(&self->chain, self, 1, reach, 1);
+    Initialize__16CInterestManagerFP6CActori7vector2i(&self->chain, self, 1, reach, 1);
     self->nav = reinterpret_cast<NavLevel*>(self->level)->nav;
     self->value1192 = -1.0f;
     self->byte944 = 1;
@@ -103,7 +103,7 @@ void HandleAllResourcesLoaded__4CRexFP9CGeometry(Creature* self, int geometry) {
 }
 
 // 0x801DA0AC (168 bytes)
-void fn_801DA0AC(Predator* self, Creature* other, int kind) {
+void HandleCollisionWithPlayer__4CRexFR6CActorRC10CCollision(Predator* self, Creature* other, int kind) {
     if ((ModeNumber(other) == 30 || PreviousMode(other) == 30) && self->waiting) {
         self->V76(8);
         self->waiting = 0;

@@ -76,25 +76,25 @@ void AddListedFonts__6CFontsFPCc(void* self, const char* filename) {
     }
     __dt__20CPlainTextFileParserFv(parser, 2);
 }
-extern void fn_80247CB0(void*, void*);
+extern void __ct__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__FRCQ25x_std18allocator_P5CFont_(void*, void*);
 
 // 0x8012457C (72 bytes): CFonts::__ct — two container helpers with stack-slot
 // arguments (slot 1 at r1+8 passed uninitialized, slot 2 at r1+12 zeroed);
 // returns self. Retail :: name via safe-name wrapper + sym_fixups rename.
 void* safe_cfonts_ctor(void* self) {
     char a;
-    fn_80247CB0(self, &a);
+    __ct__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__FRCQ25x_std18allocator_P5CFont_(self, &a);
     int b = 0;
     push_back__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__FRCP5CFont(self, &b);
     return self;
 }
-extern void fn_80247CD8(void*);
-extern void fn_80247A80(void*, int);
+extern void pop_back__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__Fv(void*);
+extern void __dt__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__Fv(void*, int);
 extern void __builtin_delete(void*);
 
 // 0x801245C4 (144 bytes): __dt__6CFontsFv — CFonts dtor: delete each element via
-// virtual dtor at +28 (vtable +8/+12, arg 3), pop via fn_80247CD8, destroy
-// vector via fn_80247A80(self, 2), and conditionally __builtin_delete(self).
+// virtual dtor at +28 (vtable +8/+12, arg 3), pop via pop_back__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__Fv, destroy
+// vector via __dt__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__Fv(self, 2), and conditionally __builtin_delete(self).
 void __dt__6CFontsFv(void* self, int flags) {
     x_std::vector<void*>* fonts = (x_std::vector<void*>*)self;
     while (fonts->end() > fonts->begin()) {
@@ -105,9 +105,9 @@ void __dt__6CFontsFv(void* self, int flags) {
             void (*fn)(void*, int) = *(void (**)(void*, int))(vt + 12);
             fn((char*)item + delta, 3);
         }
-        fn_80247CD8(self);
+        pop_back__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__Fv(self);
     }
-    fn_80247A80(self, 2);
+    __dt__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__Fv(self, 2);
     if (flags & 1) {
         __builtin_delete(self);
     }

@@ -11,7 +11,7 @@ void SetTargets__10CGeneralAiFP6CActor(void* self, void* player);
 int x_rand2__Fii(int lo, int hi);
 void* __cl__Ct8safe_ptr1Z6CActor(void* sp);
 float SignedDistanceToBoundary__7CRegionCFRC7vector3(void* actor, const void* pos);
-float fn_801D3288(void* sub);
+float ComputeAngleBetween__13CAngleBetweenCFv(void* sub);
 int DoBellyBounce__Q26Bosses5CSumoFv(void* self);
 
 static inline bool IsExpired(const float* timer) {
@@ -30,7 +30,7 @@ void AdvanceApproachMode__Q26Bosses5CSumoFf(char* self) {
         if (dist > *pLim) {
             char* sub = self + 0x5E4;
             float val = *(float*)(sub + 0xC);
-            val = (val < lbl_80281A10) ? fn_801D3288(sub) : val;
+            val = (val < lbl_80281A10) ? ComputeAngleBetween__13CAngleBetweenCFv(sub) : val;
             if (val > lbl_80281A14 && val < lbl_80281A18) {
                 *(int*)(self + 0x638) = 1;
                 char* vt = *(char**)(self + 0x260);
@@ -52,7 +52,7 @@ void AdvanceApproachMode__Q26Bosses5CSumoFf(char* self) {
     } else if (IsExpired((const float*)(self + 0x614))) {
         char* sub = self + 0x5E4;
         float val = *(float*)(sub + 0xC);
-        val = (val < lbl_80281A10) ? fn_801D3288(sub) : val;
+        val = (val < lbl_80281A10) ? ComputeAngleBetween__13CAngleBetweenCFv(sub) : val;
         if (val < lbl_80281A1C) {
             char* vt = *(char**)(self + 0x260);
             ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 20);

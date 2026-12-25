@@ -4,7 +4,7 @@
 #include "game/platform_game_varargs.hpp"
 
 extern "C" {
-void fn_801F7DBC(QuadRenderer* self) {
+void RenderParticleTable__FR20CRenderParticleTableiiP8x_bitmap(QuadRenderer* self) {
     SetMaterialAlpha__19CPS2MaterialManagerFif(MATERIALS, 0, 1.0f);
     if (lbl_802A7E54) lbl_802A7E54 = 0;
     if (self->count) {

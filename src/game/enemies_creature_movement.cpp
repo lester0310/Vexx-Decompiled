@@ -175,8 +175,8 @@ void PickNewPatrolTarget__9CCreatureFPC7vector3(CreatureCore* self) {
             point = origin;
     }
     const Vec3& goal = point;
-    fn_801D3550(&self->target, goal);
-    fn_801D3550(&self->target1368, goal);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target, goal);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target1368, goal);
     // The original drew the point here in debug builds.
     if (lbl_8030A908.IsOn())
         Color color(255, 255, 255, 255);

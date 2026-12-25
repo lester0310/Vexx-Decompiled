@@ -86,8 +86,8 @@ void fn_801DBFC0() {
 }
 
 // 0x801DBFC4 (172 bytes)
-void fn_801DBFC4(Rex* self) {
-    if (fn_801DC20C(self))
+void AdvanceHideMode__12CShadowCreepFf(Rex* self) {
+    if (ShouldHide__12CShadowCreepCFv(self))
         self->V76(21);
     else if (!self->V120())
         self->V76(22);
@@ -120,14 +120,14 @@ void AdvanceRecoverMode__12CShadowCreepFf(Creature* self) {
 }
 
 // 0x801DC158 (180 bytes)
-void fn_801DC158(Rex* self) {
+void HandleSuccessfulAttack__12CShadowCreepFv(Rex* self) {
     self->hidden = 0;
     self->value1308 = self->attackTime.Pick();
     self->V76(1);
 }
 
 // 0x801DC20C (148 bytes)
-int fn_801DC20C(Rex* self) {
+int ShouldHide__12CShadowCreepCFv(Rex* self) {
     return ShouldComeOut(self);
 }
 

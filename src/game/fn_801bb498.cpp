@@ -123,7 +123,7 @@ extern const char* lbl_802A7C9C;
 CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const safe_ptr*);
 void link__t8safe_ptr1Z6CActorP6CActor(safe_ptr*, CActor*);
 CActor* __cl__Ct8safe_ptr1Z6CActor(const safe_ptr*);
-void fn_801D3550(CTracker*, const vector3&);
+void Set__Q210CGeneralAi7CTargetFRC7vector3(CTracker*, const vector3&);
 void MoveTowardsTarget__9CCreatureFf(CActor*, float);
 void Update__9CCreatureFf(CActor*, float);
 }
@@ -158,17 +158,17 @@ extern "C" void Update__Q36Bosses12CNormalYabu216CYabuBigFireballFf(CActor* self
                     self->m_goal *= 1000.0f;
                     self->m_goal += self->m_target->Position();
                 }
-                fn_801D3550(&self->m_tracker, self->m_goal);
+                Set__Q210CGeneralAi7CTargetFRC7vector3(&self->m_tracker, self->m_goal);
             } else {
                 vector3 goal = self->m_target->Position();
                 if (!__cl__Ct8safe_ptr1Z6CActor(&self->m_leader)->m_path.IsEmpty()) {
                     float dy = self->Position().y - self->m_target->Position().y;
                     goal.y = self->Position().y - dy * dy * dy * 0.2f;
                 }
-                fn_801D3550(&self->m_tracker, goal);
+                Set__Q210CGeneralAi7CTargetFRC7vector3(&self->m_tracker, goal);
             }
         } else {
-            fn_801D3550(&self->m_tracker, self->m_goal);
+            Set__Q210CGeneralAi7CTargetFRC7vector3(&self->m_tracker, self->m_goal);
         }
         MoveTowardsTarget__9CCreatureFf(self, elapsed);
     }

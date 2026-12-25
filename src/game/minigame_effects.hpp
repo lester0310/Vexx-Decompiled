@@ -247,7 +247,7 @@ void fn_8002E50C(int, int, int, int);
 void fn_8002E6E8(int);
 void fn_8002E9CC(int, int, int, int);
 void fn_8002EB50(int, int, int);
-void fn_80218A28(SnapshotEffect*);
+void PreRender__14CShimmerEffectFv(SnapshotEffect*);
 int Camera__6CLevelCFi(const ScreenLevel*, int);
 void beginRender(ScreenLevel*, ScreenCamera*) __asm__("fn_8004C7D0");
 void endRender(ScreenLevel*, ScreenCamera*) __asm__("EndRender__6CLevelFP7CCamera");

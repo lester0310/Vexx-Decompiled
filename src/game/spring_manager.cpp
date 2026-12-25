@@ -114,7 +114,7 @@ void Setup__6CActorFv(Actor*);
 int ParseProperty__6CActorFR15CTextFileParser(Actor*, Parser*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const void*);
 void* __nw__FUi(unsigned);
-void* fn_80244FA8(void*, const Allocator&);
+void* __ct__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__FRCQ25x_std48allocator_PQ214CSpringManager16CRegisteredActor_(void*, const Allocator&);
 extern const char lbl_802AE000[], lbl_802AE318[], lbl_802AE9B8[], lbl_802AECD0[];
 }
 struct RegisteredActor { void* operator new(unsigned size) { return __nw__FUi(size); }
@@ -280,7 +280,7 @@ Actor* __ct__14CSpringManagerFPCcPCcPCc(SpringManager* self, const char* name, c
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, a, b);
     self->methods = lbl_802AE318;
     __ct__13CSpringSystemFv(&self->system);
-    fn_80244FA8(self->list, Allocator());
+    __ct__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__FRCQ25x_std48allocator_PQ214CSpringManager16CRegisteredActor_(self->list, Allocator());
     Initialize__14CSpringManagerFv(self);
     return self;
 }

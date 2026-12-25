@@ -8,7 +8,7 @@ extern const float lbl_80281130;
 
 char* Camera__15CCameraBehaviorCFv(void* self);
 void CalculateLineOfSight__23CMiniGameCameraBehaviorFv(void* self);
-void fn_80254518(void*);
+void Reduce__70CActorInfoList_6CActor_Q223CMiniGameCameraBehavior17ActorToFollowInfo_Fv(void*);
 void CalculateActorsToKeepInViewAvePosition__23CMiniGameCameraBehaviorFv(void* self);
 void AddLookAtPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPCc(void*, void*, float, int, int, int);
 int size__Q25x_std192list(void*);
@@ -38,7 +38,7 @@ void Update__23CMiniGameCameraBehaviorFf(char* self, float dt) {
 
     char* target = Camera__15CCameraBehaviorCFv(self);
     *(unsigned int*)(target + 0x5C4) |= 4;
-    fn_80254518(targetList);
+    Reduce__70CActorInfoList_6CActor_Q223CMiniGameCameraBehavior17ActorToFollowInfo_Fv(targetList);
     CalculateActorsToKeepInViewAvePosition__23CMiniGameCameraBehaviorFv(self);
 
     AddLookAtPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPCc(Camera__15CCameraBehaviorCFv(self), self + 0x30C, lbl_8028112C, 1, 0, 0);

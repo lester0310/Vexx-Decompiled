@@ -46,7 +46,7 @@ extern float lbl_8031EB74; // squared close range
 
 void AddPhysics__6CActorFv(void*);
 int x_rand2__Fii(int, int);
-float fn_801D3288(CTracker*);
+float ComputeAngleBetween__13CAngleBetweenCFv(CTracker*);
 CBoss* Player__6CLevelCFi(void*, int);
 }
 
@@ -126,7 +126,7 @@ struct CBoss : CActor {
     float PlayerAngle() {
         CTracker* t = &m_tracker;
         float angle = t->m_angle;
-        return (angle < 0.0f) ? fn_801D3288(t) : angle;
+        return (angle < 0.0f) ? ComputeAngleBetween__13CAngleBetweenCFv(t) : angle;
     }
     float PlayerDistSq() {
         CBoss* player = Player__6CLevelCFi(m_level, 0);

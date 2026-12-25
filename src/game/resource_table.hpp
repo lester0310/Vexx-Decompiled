@@ -105,19 +105,19 @@ template <ResourceCount add, ResourceCount release> struct ResourceHandle {
 struct Pair { int first, second; };
 
 extern "C" {
-void fn_80229C24(ResourceTable*, unsigned int);
-void fn_0x80229BAC(ResourceTable*, unsigned int);
-void fn_80229D70(ResourceTable*, unsigned int);
-void fn_0x80229CF8(ResourceTable*, unsigned int);
-void fn_80229EBC(ResourceTable*, unsigned int);
-void fn_0x80229E44(ResourceTable*, unsigned int);
-void fn_8022A008(ResourceTable*, unsigned int);
-void fn_0x80229F90(ResourceTable*, unsigned int);
+void AddReference__27TResourceManager_8x_bitmap_FUi(ResourceTable*, unsigned int);
+void DelReference__27TResourceManager_8x_bitmap_FUi(ResourceTable*, unsigned int);
+void AddReference__38TResourceManager_18CGeometryResources_FUi(ResourceTable*, unsigned int);
+void DelReference__38TResourceManager_18CGeometryResources_FUi(ResourceTable*, unsigned int);
+void AddReference__42TResourceManager_Q24Anim15CSkeletonStream_FUi(ResourceTable*, unsigned int);
+void DelReference__42TResourceManager_Q24Anim15CSkeletonStream_FUi(ResourceTable*, unsigned int);
+void AddReference__40TResourceManager_Q25Morph12CMorphStream_FUi(ResourceTable*, unsigned int);
+void DelReference__40TResourceManager_Q25Morph12CMorphStream_FUi(ResourceTable*, unsigned int);
 }
-typedef ResourceHandle<fn_80229C24, fn_0x80229BAC> HandleA;
-typedef ResourceHandle<fn_80229D70, fn_0x80229CF8> HandleB;
-typedef ResourceHandle<fn_80229EBC, fn_0x80229E44> HandleC;
-typedef ResourceHandle<fn_8022A008, fn_0x80229F90> HandleD;
+typedef ResourceHandle<AddReference__27TResourceManager_8x_bitmap_FUi, DelReference__27TResourceManager_8x_bitmap_FUi> HandleA;
+typedef ResourceHandle<AddReference__38TResourceManager_18CGeometryResources_FUi, DelReference__38TResourceManager_18CGeometryResources_FUi> HandleB;
+typedef ResourceHandle<AddReference__42TResourceManager_Q24Anim15CSkeletonStream_FUi, DelReference__42TResourceManager_Q24Anim15CSkeletonStream_FUi> HandleC;
+typedef ResourceHandle<AddReference__40TResourceManager_Q25Morph12CMorphStream_FUi, DelReference__40TResourceManager_Q25Morph12CMorphStream_FUi> HandleD;
 
 struct SharedBuffer {
     int size;
@@ -161,8 +161,8 @@ struct LoadBuffer {
 
 struct NamedLists;
 extern "C" void __ct__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__FRCQ25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__(NamedLists*, const NamedLists&);
-extern "C" void fn_0x802235C0(void*, int);
-extern "C" void fn_0x8022A26C(x_std::vector<Pair>*, int);
+extern "C" void __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(void*, int);
+extern "C" void __dt__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__Fv(x_std::vector<Pair>*, int);
 extern "C" void* fn_80138710(unsigned int, const char*, int);
 extern "C" void __dt__8CPosTypeFv(void*);
 
@@ -174,8 +174,8 @@ struct NamedLists {
     int second[4];                  // 36, a vector of pairs
     NamedLists(const NamedLists& other) { __ct__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__FRCQ25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__(this, other); }
     ~NamedLists() {
-        fn_0x8022A26C(reinterpret_cast<x_std::vector<Pair>*>(second), 2);
-        fn_0x802235C0(first, 2);
+        __dt__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__Fv(reinterpret_cast<x_std::vector<Pair>*>(second), 2);
+        __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(first, 2);
         name.Free();
     }
 };

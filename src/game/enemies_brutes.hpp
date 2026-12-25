@@ -48,8 +48,8 @@ inline bool IsAttackable(const Creature* actor) { return (actor->flags & 0x40000
 
 // Both targets go to one point.
 inline void AimAt(Creature* self, const Vec3& point) {
-    fn_801D3550(&self->target, point);
-    fn_801D3550(&self->target1368, point);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target, point);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target1368, point);
 }
 
 // Makes the direction one unit long. Scales a very short one up before the second try.

@@ -1,5 +1,5 @@
 extern "C" {
-void fn_801D3550(void*, void*);
+void Set__Q210CGeneralAi7CTargetFRC7vector3(void*, void*);
 }
 
 namespace Bosses {
@@ -14,7 +14,7 @@ public:
 };
 
 void CSumo::AdvanceAttackMode() {
-    fn_801D3550(m_part1, m_target);
-    fn_801D3550(m_part2, m_target);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(m_part1, m_target);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(m_part2, m_target);
 }
 }

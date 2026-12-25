@@ -5,12 +5,12 @@
 
 
 extern "C" {
-void fn_80208A08(void* object);
+void __ct__9CBackdropFPCcPCcPCc(void* object);
 void fn_801AAA34(void* object);
 extern unsigned char lbl_802B92C8[];
 
 void* fn_801AA9F0(void* object, void*, void*, void*) {
-    fn_80208A08(object);
+    __ct__9CBackdropFPCcPCcPCc(object);
     *(void**)((char*)object + 0x260) = (void*)lbl_802B92C8;
     fn_801AAA34(object);
     return object;

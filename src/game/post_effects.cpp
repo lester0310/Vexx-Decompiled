@@ -32,7 +32,7 @@ struct CPostEffects {
 };
 
 extern "C" {
-CFullscreenEffect** fn_80230A9C(CFullscreenEffect** from, CFullscreenEffect** to, CFullscreenEffect* const& value);
+CFullscreenEffect** destroy_up_n__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__FPPQ215CPostProcessing17CFullscreenEffectUi(CFullscreenEffect** from, CFullscreenEffect** to, CFullscreenEffect* const& value);
 CFullscreenEffect** fn_80230AD0(CFullscreenEffect** from, CFullscreenEffect** to, CFullscreenEffect* const& value);
 int fn_8007B628(CPostEffects* self, CFullscreenEffect* effect);
 int fn_8007B67C(CPostEffects* self, CFullscreenEffect* effect);
@@ -93,7 +93,7 @@ void DeleteAllEffectsExcept__12CPostEffectsFPQ215CPostProcessing17CFullscreenEff
 
 // 0x8007B628: whether the effect is in the list
 int fn_8007B628(CPostEffects* self, CFullscreenEffect* effect) {
-    return fn_80230A9C(self->effects.begin(), self->effects.end(), effect) != self->effects.end();
+    return destroy_up_n__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__FPPQ215CPostProcessing17CFullscreenEffectUi(self->effects.begin(), self->effects.end(), effect) != self->effects.end();
 }
 
 // 0x8007B67C: takes an effect from the list without deleting it

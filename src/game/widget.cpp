@@ -319,9 +319,9 @@ struct Widget {
     WidgetMethods* call() { return (WidgetMethods*)this; }
 };
 extern "C" {
-void fn_80245328(void*, int);
+void __dt__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__Fv(void*, int);
 int push_back__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__FRCP17CTextSubstitution(void*, Substitution* const*);
-void fn_80245598(SubstitutionList*);
+void pop_back__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__Fv(SubstitutionList*);
 void fn_800D6450(Widget*, int);
 void End__6CActorFv(Widget*);
 void ChangeFocus__7CWidgetFP7CWidget(Widget*, Widget*);
@@ -331,7 +331,7 @@ extern char lbl_802A633C[];
 }
 // A color counts as unset while its red, green and blue are zero.
 inline int unset(ByteColor color) { return color.r == 0 && color.g == 0 && color.b == 0; }
-inline void SubstitutionList::pop() { fn_80245598(this); }
+inline void SubstitutionList::pop() { pop_back__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__Fv(this); }
 struct Layer { char field0[172]; WidgetChildren* actors; char fieldB0[256]; float brightness; char field1B4[8]; Widget* root; };
 struct JoystickState { char field0[24]; unsigned held; char field1C[4]; unsigned pressed, released; char field28[44]; };
 struct Joystick { int field0, index; Joystick() {} Joystick(int i) : index(i) {}
@@ -1284,7 +1284,7 @@ inline void __dt__7CWidgetFv(Widget* self, int flags) {
     ClearSubstitutions__7CWidgetFv(self);
     self->spriteName.destroy();
     if (self->sprite) self->sprite->destroy(3);
-    fn_80245328(&self->substitutions, 2);
+    __dt__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__Fv(&self->substitutions, 2);
     self->text.destroy();
     __dt__6CActorFv((Actor*)self, flags);
 }

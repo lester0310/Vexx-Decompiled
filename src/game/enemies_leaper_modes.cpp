@@ -32,7 +32,7 @@ void EnterAttackMode__14CBoulderDasherFv(Creature* self) {
     EnterAttackMode__9CCreatureFv(self);
     const Vec3& to = Player(self)->Position();
     ResetTargets__10CGeneralAiFv(self);
-    fn_801D3550(&self->target1368, to);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target1368, to);
     self->speed = 4.0f;
     self->byte943 = 0;
     float gravity = -Gravity(self) * self->level->gravity;

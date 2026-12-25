@@ -27,7 +27,7 @@ void Update__11CHobbleTrodFf(Clinger* self, float time) {
         }
     } else if (player->ModeId() != 41) {
         if (!IsAttackable(player) || IsOnWaterSurface__13CPlayerObjectCFv(player) || player->IsDead() || distanceSquared(self->Position(), player->Position()) > lbl_8031EC10) {
-            fn_801D576C(self);
+            BreakHoldOnPlayer__11CHobbleTrodFv(self);
         } else {
             self->clingTime += time;
             if (self->clingTime > 1.0f) {
@@ -37,7 +37,7 @@ void Update__11CHobbleTrodFf(Clinger* self, float time) {
                 from.y += 0.5f;
                 Collision collision;
                 if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(self->level, collision, self, 2, from, way, 0.0f))
-                    fn_801D576C(self);
+                    BreakHoldOnPlayer__11CHobbleTrodFv(self);
             }
         }
     }

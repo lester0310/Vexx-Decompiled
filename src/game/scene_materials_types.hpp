@@ -230,7 +230,7 @@ public:
 
     materials_base(const allocator& a = allocator());
     ~materials_base();
-    void pop_back() __asm__("fn_8022DCB8");
+    void pop_back() __asm__("pop_back__Q25x_std52vector_P9CMaterial_Q25x_std22allocator_P9CMaterial__Fv");
     bool empty() const { return !(last > first); }
     CMaterial*& back() { return *(last - 1); }
 };

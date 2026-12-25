@@ -24,7 +24,7 @@ const char* ModeHierarchy__17CBaseShadowWraithCFv() {
 }
 
 // 0x801DB47C (132 bytes)
-RexTable* fn_801DB47C(RexTable* self, int type, int name, int file) {
+RexTable* __ct__17CBaseShadowWraithFPCcPCcPCc(RexTable* self, int type, int name, int file) {
     fn_801C3840(reinterpret_cast<CreatureTable*>(self), type, name, file);
     self->table = lbl_802CA010;
     self->lastVelocity.Set(0.0f, 0.0f, 0.0f);
@@ -43,7 +43,7 @@ void __dt__17CBaseShadowWraithFv(CreatureTable* self) {
 }
 
 // 0x801DB530 (132 bytes)
-void fn_801DB530(Creature* self, float time) {
+void Update__17CBaseShadowWraithFf(Creature* self, float time) {
     if (HasTurnSetting(self))
         MoveTowardsTarget__9CCreatureFf(self, time);
     self->V122(time);
@@ -61,7 +61,7 @@ int ParseProperty__17CBaseShadowWraithFR15CTextFileParser(Creature* self, TextFi
 }
 
 // 0x801DB61C (144 bytes)
-void fn_801DB61C(Creature* self, Attacker* attacker) {
+void HandleCollisionWithPlayer__17CBaseShadowWraithFR6CActorRC10CCollision(Creature* self, Attacker* attacker) {
     if (reinterpret_cast<Attacker*>(Player(self))->bounceKind == 2) {
         self->dying = 1;
         SetHealth__6CActorFfii(self, 1, 1, 0.0f);
@@ -75,7 +75,7 @@ void TargetPlayer__17CBaseShadowWraithFP6CActor() {
 }
 
 // 0x801DB6B0 (8 bytes)
-int fn_801DB6B0() {
+int EnterAttackOrNextBestMode__17CBaseShadowWraithFv() {
     return 0;
 }
 

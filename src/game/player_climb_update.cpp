@@ -145,7 +145,7 @@ int CheckHandsAreNotTooFarApartReleaseIfTheyAre__12CPlayerClimbFv(CPlayerClimb* 
         left = self->probes[0].found;
         right = self->probes[1].found;
         longest = 1.3f;
-    } else if (fn_801EB9D8(self) == 1) {
+    } else if (ShimmyNotClimbing__12CPlayerClimbFv(self) == 1) {
         left = self->player->held.Place(0);
         right = self->player->held.Place(1);
     } else {

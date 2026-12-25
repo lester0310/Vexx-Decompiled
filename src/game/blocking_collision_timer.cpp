@@ -57,7 +57,7 @@ void BlockingTimer::Advance(float) {
 
 extern "C" {
 // 0x80219054
-void fn_80219054(BlockingTimer* self, CLevel* level, CActor* fromActor_, const Vec3& from_, CActor* toActor_, const Vec3& to_,
+void Set__18CCollisionTestTaskFP6CLevelP6CActorRC7vector3P6CActorRC7vector3fi(BlockingTimer* self, CLevel* level, CActor* fromActor_, const Vec3& from_, CActor* toActor_, const Vec3& to_,
         float radius, int flags) {
     self->level = level;
     self->from.Set(fromActor_, from_);

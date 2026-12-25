@@ -32,7 +32,7 @@ void fn_801D3518(ActorTarget* target, Creature* actor) {
 }
 
 // 0x801D3550 (92 bytes)
-void fn_801D3550(ActorTarget* target, const Vec3& point) {
+void Set__Q210CGeneralAi7CTargetFRC7vector3(ActorTarget* target, const Vec3& point) {
     target->kind = 2;
     link__t8safe_ptr1Z6CActorP6CActor(&target->actor, 0);
     target->point = point;

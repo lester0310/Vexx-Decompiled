@@ -15,7 +15,7 @@ struct Allocator {
 // x_std::vector of machine connections
 class ConnectionList {
 public:
-    ConnectionList(const Allocator& allocator = Allocator()) __asm__("fn_8024640C");
+    ConnectionList(const Allocator& allocator = Allocator()) __asm__("__ct__Q25x_std72vector_P18CMachineConnection_Q25x_std32allocator_P18CMachineConnection__FRCQ25x_std32allocator_P18CMachineConnection_");
     ~ConnectionList();
     void pop_back();
     bool empty() const { return !(m_last > m_first); }
@@ -31,7 +31,7 @@ private:
 // x_std::vector of actors
 class ActorList {
 public:
-    ActorList(const Allocator& allocator = Allocator()) __asm__("fn_80244524");
+    ActorList(const Allocator& allocator = Allocator()) __asm__("__ct__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FRCQ25x_std30allocator_17safe_ptr_6CActor__");
     ~ActorList();
 
 private:

@@ -10,7 +10,7 @@ void fn_801E4174() {
 }
 
 // 0x801E41A0 (128 bytes)
-void fn_801E41A0(ActorBase* self) {
+void Render__11CAttachmentFv(ActorBase* self) {
     Matrix place;
     GuardedActor* owner = DrivingMachinePart__6CActorCFv(self);
     if (owner) {

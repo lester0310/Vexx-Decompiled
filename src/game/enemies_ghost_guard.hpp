@@ -104,13 +104,13 @@ void AdvanceRecoverMode__9CCreatureFf(Creature*);
 void SetTargets__10CGeneralAiFRC7vector3(Creature*, const Vec3&);
 void SetTargets__10CGeneralAiFP6CActor(Creature*, Creature*);
 const Vec3& Position__Q210CGeneralAi7CTargetCFv(ActorTarget*);
-void fn_801D3550(ActorTarget*, const Vec3&);
+void Set__Q210CGeneralAi7CTargetFRC7vector3(ActorTarget*, const Vec3&);
 
 void fn_801E25F4(int, unsigned short);
 void fn_801E3794(int, unsigned short);
 void EnterSwoopAttackMode__8CSnickerFv(Creature*);
-void fn_801E30E4(Creature*);
-void fn_801E312C(Creature*);
+void AdvanceSwoopAttackMode__8CSnickerFf(Creature*);
+void ExitSwoopAttackMode__8CSnickerFv(Creature*);
 void fn_801E3C94(Flink*);
 void fn_801E3D08(Flink*, float);
 void fn_801E3DD4(Creature*);
@@ -195,8 +195,8 @@ inline void AimBeyondPlayer(Creature* self, float factor) {
     Vec3 toPlayer = player->position;
     toPlayer -= self->Position();
     Vec3 point(toPlayer.x * factor + player->Position().x, player->Position().y, toPlayer.z * factor + player->Position().z);
-    fn_801D3550(&self->target1368, point);
-    fn_801D3550(&self->target, point);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target1368, point);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target, point);
 }
 
 // Makes the direction one unit long in the X-Z plane; false when it is too short.

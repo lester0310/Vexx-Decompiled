@@ -73,7 +73,7 @@ void AdvanceAttackMode__13CFlemblossom2Ff(FacingEnemy* self, float time) {
 }
 
 // 0x801D0538 (100 bytes)
-int fn_801D0538(Creature* self) {
+int EnterAlertOrNextBestMode__13CFlemblossom2Fv(Creature* self) {
     int result = self->V106();
     if (!result)
         result = self->V76(1);
@@ -81,7 +81,7 @@ int fn_801D0538(Creature* self) {
 }
 
 // 0x801D059C (76 bytes)
-int fn_801D059C(FacingEnemy* self) {
+int EnterAttackOrNextBestMode__13CFlemblossom2Fv(FacingEnemy* self) {
     int result;
     if (self->attacks == 0)
         result = 0;

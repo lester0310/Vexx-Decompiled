@@ -36,9 +36,9 @@ struct TimedValue {
 // List of numbers with its members out of line.
 struct NumberVector;
 extern "C" {
-void fn_0x80229814(void* self, unsigned int count);
+void reserve__Q25x_std32vector_i_Q25x_std12allocator_i__FUi(void* self, unsigned int count);
 void assign__Q25x_std32vector_i_Q25x_std12allocator_i__FPCiPCi(void* self, const int* first, const int* last);
-void fn_0x802235C0(void* self, int flags);
+void __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(void* self, int flags);
 }
 struct NumberVector {
     int alloc;
@@ -46,7 +46,7 @@ struct NumberVector {
     int* last;
     int* capacity;
     NumberVector(const NumberVector& other) : alloc(other.alloc), first(0), last(0), capacity(0) {
-        fn_0x80229814(this, other.last - other.first);
+        reserve__Q25x_std32vector_i_Q25x_std12allocator_i__FUi(this, other.last - other.first);
         assign__Q25x_std32vector_i_Q25x_std12allocator_i__FPCiPCi(this, other.first, other.last);
     }
     NumberVector& operator=(const NumberVector& other) {
@@ -54,7 +54,7 @@ struct NumberVector {
             assign__Q25x_std32vector_i_Q25x_std12allocator_i__FPCiPCi(this, other.first, other.last);
         return *this;
     }
-    ~NumberVector() { fn_0x802235C0(this, 2); }
+    ~NumberVector() { __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(this, 2); }
 };
 struct NumberListItem {
     int word0, word4;
@@ -514,9 +514,9 @@ void DestroyActorList(void* self, int flags) __asm__("_._Q25x_stdt4list2Zt8safe_
 extern char* m_EmptyData__Q25x_std6string;
 
 void SetState__13CStateMachineFPQ213CStateMachine6CState(void* self, int state);
-void fn_80208A4C(void* self, int flags);
-void fn_0x8022445C(void* self, int flags);
-void fn_0x8022A05C(void* self, int flags);
+void __dt__9CBackdropFv(void* self, int flags);
+void __dt__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__Fv(void* self, int flags);
+void __dt__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___Fv(void* self, int flags);
 void __dt__Q24Anim9CSkeletonFv(void* self, int flags);
 void __dt__13CMeshResourceFv(void* self, int flags);
 void fn_800F3E3C(void* self);

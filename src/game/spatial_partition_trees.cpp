@@ -111,7 +111,7 @@ void fn_8022C7F8(char* self, int flags) {
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_8022C85C(x_std::vector<Pair>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std64vector_15CMaterialChange_Q25x_std28allocator_15CMaterialChange__FUi(x_std::vector<Pair>* self, unsigned int count) { self->reserve(count); }
 
 void fn_8022C988(char* self, int flags) {
     __dt__10CLinkEventFv(self, 0);

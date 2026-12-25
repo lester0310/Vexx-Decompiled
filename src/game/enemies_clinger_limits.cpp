@@ -29,7 +29,7 @@ void __dt__11CHobbleTrodFv(ClingerTable* self, int mode) {
 }
 
 // 0x801D5570 (104 bytes)
-int fn_801D5570(Creature* self, TextFileParser* parser) {
+int ParseProperty__11CHobbleTrodFR15CTextFileParser(Creature* self, TextFileParser* parser) {
     int parsed = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_80284DEC))
         parsed = 1;

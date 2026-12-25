@@ -11,7 +11,7 @@ void SlideIn__17CDialogBackground(CDialogBackground* self) {
 }
 
 // 0x801E6E48 (16 bytes)
-void fn_801E6E48(CDialogBackground* self) {
+void SlideOut__17CDialogBackgroundFv(CDialogBackground* self) {
     self->time = 0.0f;
 }
 }

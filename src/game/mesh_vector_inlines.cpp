@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x80245A34 (292 bytes)
-void fn_80245A34(ShortVector* self, unsigned int count) { self->reserveItems(count); }
+void reserve__Q25x_std32vector_s_Q25x_std12allocator_s__FUi(ShortVector* self, unsigned int count) { self->reserveItems(count); }
 }
 
 extern "C" {

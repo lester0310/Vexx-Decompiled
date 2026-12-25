@@ -55,15 +55,15 @@ void Update__4CRexFf(Predator* self, float time) {
             return;
         }
         if (self->mustTurn) {
-            fn_801D9224(self, time);
+            TurnToGrowl__4CRexFf(self, time);
             return;
         }
     }
     if (!self->chaseAsked && !self->restAsked)
-        fn_801DA270(self, time);
+        GuardRoom__4CRexFf(self, time);
     else if (self->chasing || self->chaseAsked)
-        fn_801D9364(self, time);
+        ApproachPlayer__4CRexFf(self, time);
     else if (self->resting)
-        fn_801D957C(self, time);
+        JumpAtPlayer__4CRexFf(self, time);
 }
 }

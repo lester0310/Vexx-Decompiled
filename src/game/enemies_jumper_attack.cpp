@@ -32,7 +32,7 @@ const char* ModeHierarchy__8CFlopperCFv() {
 
 // 0x801D1308 (32 bytes)
 void fn_801D1308(FlyingEnemy* self) {
-    fn_801D0B28(self);
+    EnterDiveMode__8CFlopperFv(self);
 }
 
 // 0x801D1328 (32 bytes)

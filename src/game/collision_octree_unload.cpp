@@ -10,7 +10,7 @@ struct COctreeNode {
     char m_data[68];
 
     void DeleteChildren() __asm__("fn_80247928");
-    ~COctreeNode(); // fn_8024783C
+    ~COctreeNode(); // __dt__37COneWayOctree_20CCollisionOctreeNode_Fv
 };
 
 struct CMaterialList {

@@ -81,7 +81,7 @@ int x_strcmp__FPCcT0(const char*, const char*);
 void fn_802381BC(SwooshPointVector*, unsigned int count, const SwooshPointData& value);
 
 TextureIndexMap* fn_80238E84(TextureIndexMap*, const LevelLess&, const LevelAllocator&);
-void fn_802389D8(TextureIndexMap*, int flags);
+void __dt__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__Fv(TextureIndexMap*, int flags);
 TextureIndexIterator fn_80238FC8(TextureIndexMap*, CLevel* const& level);
 TextureIndexIterator fn_8023903C(TextureIndexMap*);
 TextureIndexIterator fn_80239054(TextureIndexMap*, CLevel* const& level, bool& exists);
@@ -89,14 +89,14 @@ void* fn_80236358(char* allocator, unsigned int size);
 void fn_80238A84(TextureIndexMap*, TextureIndexNode* entry, TextureIndexNode* above);
 InsertResult fn_80239130(const TextureIndexIterator&, const bool& added);
 
-void fn_80239150(DefinitionList*, const char& allocator);
-void fn_8023920C(DefinitionList*, int flags);
+void __ct__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__FRCQ25x_std31allocator_P17CSwooshDefinition_(DefinitionList*, const char& allocator);
+void __dt__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(DefinitionList*, int flags);
 bool IsEmptyDefinitions(const DefinitionList*);
 CSwooshDefinition** fn_802392B4(DefinitionList*);
 void pop_front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(DefinitionList*);
 void fn_80238F38(DefinitionList*, CSwooshDefinition* const&);
-DefinitionList::iterator fn_80238F1C(DefinitionList*);
-DefinitionList::iterator fn_80238F2C(DefinitionList*);
+DefinitionList::iterator begin__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(DefinitionList*);
+DefinitionList::iterator end__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(DefinitionList*);
 
 int GetToken__9CTextFileFPQ29CTextFile9tokentypei(CTextFile*, CTextFile::tokentype*, int);
 int __eq__Q29CTextFile9tokentypeCFPCc(const CTextFile::tokentype*, const char*);
@@ -306,7 +306,7 @@ int CSwooshManager::LoadSwooshDefinitions(CTextFile& file) {
         }
     }
     DefinitionList::iterator it;
-    for (it = fn_80238F1C(&definitions); it != fn_80238F2C(&definitions); ++it) {
+    for (it = begin__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(&definitions); it != end__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(&definitions); ++it) {
         CSwooshDefinition*& swoosh = *it;
         for (int i = 0; i < 8; ++i) {
             swoosh->endRed[i] = swoosh->sideColorEnd[i] >> 16 & 255;
@@ -328,7 +328,7 @@ void DeleteAll__14CSwooshManagerFv(CSwooshManager* self);
 // 0x800A5F54 (64 bytes): __ct__14CSwooshManagerFv
 CSwooshManager* __ct__14CSwooshManagerFv(CSwooshManager* self) {
     char allocator;
-    fn_80239150(&self->definitions, allocator);
+    __ct__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__FRCQ25x_std31allocator_P17CSwooshDefinition_(&self->definitions, allocator);
     self->count = 0;
     return self;
 }
@@ -336,14 +336,14 @@ CSwooshManager* __ct__14CSwooshManagerFv(CSwooshManager* self) {
 // 0x800A5F94 (76 bytes): __dt__14CSwooshManagerFv
 void __dt__14CSwooshManagerFv(CSwooshManager* self, int flags) {
     DeleteAll__14CSwooshManagerFv(self);
-    fn_8023920C(&self->definitions, 2);
+    __dt__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(&self->definitions, 2);
     if (flags & 1)
         __builtin_delete(self);
 }
 
 static inline void destroyDefinition(CSwooshDefinition* self) {
     if (self) {
-        fn_802389D8(&self->textures, 2);
+        __dt__Q213x_std_private172x_tree_P6CLevel_Q25x_std17pair_CP6CLevel_i__Q35x_std63map_P6CLevel_i_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__5x_Kfn_Q25x_std14less_P6CLevel__Q25x_std12allocator_i__Fv(&self->textures, 2);
         __builtin_delete(self);
     }
 }
@@ -359,7 +359,7 @@ void DeleteAll__14CSwooshManagerFv(CSwooshManager* self) {
 // 0x800A604C (168 bytes): GetSwooshDefinition__14CSwooshManagerFPCc
 CSwooshDefinition* GetSwooshDefinition__14CSwooshManagerFPCc(CSwooshManager* self, const char* name) {
     DefinitionList::iterator it;
-    for (it = fn_80238F1C(&self->definitions); it != fn_80238F2C(&self->definitions); ++it) {
+    for (it = begin__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(&self->definitions); it != end__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(&self->definitions); ++it) {
         CSwooshDefinition*& swoosh = *it;
         if (x_strcmp__FPCcT0(swoosh->name, name) == 0)
             return swoosh;

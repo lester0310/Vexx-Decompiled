@@ -6,7 +6,7 @@ typedef void (*PrintFunction)(const char* text);
 
 extern "C" {
 extern PrintFunction lbl_8031F480;                 // where the statistics go; 0 is the debug output
-void fn_80207F7C(const char* format, ...);         // prints one line of the statistics
+void Print__FPCce(const char* format, ...);         // prints one line of the statistics
 }
 
 void operator delete[](void* memory);

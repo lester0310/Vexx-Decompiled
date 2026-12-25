@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801F18B4 (120 bytes)
-int fn_801F18B4(Argument0_fn_801F18B4* argument0) {
+int __ct__30CMotionBlurFullscreenEffectPS2Fv(Argument0_fn_801F18B4* argument0) {
     __ct__27CMotionBlurFullscreenEffectFv(argument0);
     argument0->field48 = 0;
     argument0->field32 = reinterpret_cast<int>(&lbl_802D15E8);

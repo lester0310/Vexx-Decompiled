@@ -22,7 +22,7 @@ void WorldPosition__6CActorCFRC7vector3(void*, void*, const Vector3&);
 const float* fn_0x8022DBB4(const float*, const float*);
 int BBoxInView__4viewFRC7vector3RC7vector3(void*, const void*, void*);
 void* Camera__6CLevelCFi(int, int);
-void fn_80255460(void*);
+void Reduce__19CActorList_6CActor_Fv(void*);
 void* Refresh__6CActorCFv(void*);
 void UnscaledWorldDirection__6CActorCFRC7vector3(void*, void*, const Vector3*);
 void* SpawnActor__6CActorFPCcPCcPC7vector3PC7vector3(void*, const char*, void*, int, Vector3*);
@@ -34,12 +34,12 @@ void* fn_801E4518(void*, void*);
 void* ParseProperty__6CActorFR15CTextFileParser(void*, void*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, const void*);
 float x_frand__Fff(float, float);
-void* fn_801E4B2C(void*);
-int fn_801E4740(char*);
+void* __ct__Q210CGenerator11CSpawnedSetFv(void*);
+int Generate__10CGeneratorFv(char*);
 int fn_802557C0(void*, void*);
 void fn_80255644(void*, void*);
 void fn_80255538(void*, void*);
-void fn_801E4C5C(void*, int);
+void StartCountdown__10CGeneratorFi(void*, int);
 void Initialize__8CTracker(void*);
 void Initialize__12CPlayerProxy(void*);
 void SetCollides__6CActorFi(void*, int);
@@ -229,8 +229,8 @@ int fn_801E461C(void* self, void* arg2) {
     return BBoxInView__4viewFRC7vector3RC7vector3(arg2, &b, &c);
 }
 
-// 0x801E4740: fn_801E4740
-int fn_801E4740(char* self) {
+// 0x801E4740: Generate__10CGeneratorFv
+int Generate__10CGeneratorFv(char* self) {
     void* camera;
     char* list;
     char* hdr;
@@ -243,7 +243,7 @@ int fn_801E4740(char* self) {
     camera = Camera__6CLevelCFi(*(int*)(self + 88), 0);
     list = self + 632;
     hdr = self + 616;
-    fn_80255460(list);
+    Reduce__19CActorList_6CActor_Fv(list);
     lo = lbl_80286AF4;
     ok = 1;
     if (*(float*)(hdr + 4) != lo)
@@ -374,8 +374,8 @@ int fn_801E4AC4(void* self, void* parser) {
     return result;
 }
 
-// 0x801E4B2C: fn_801E4B2C
-void* fn_801E4B2C(void* self) {
+// 0x801E4B2C: __ct__Q210CGenerator11CSpawnedSetFv
+void* __ct__Q210CGenerator11CSpawnedSetFv(void* self) {
     char* s = (char*)self;
     *(void**)s = m_EmptyData__Q25x_std6string;
     *(float*)(s + 4) = lbl_80286B2C;
@@ -396,7 +396,7 @@ void Update__10CGeneratorFf(void* self, float dt) {
         float t = *(float*)(s + 676) - dt;
         *(float*)(s + 676) = t;
         if (t <= lbl_80286B30) {
-            fn_801E4C5C(self, fn_801E4740((char*)self));
+            StartCountdown__10CGeneratorFi(self, Generate__10CGeneratorFv((char*)self));
         }
     }
 }
@@ -408,11 +408,11 @@ void Setup__10CGeneratorFv(void* self) {
     if (*(float*)(s + 656) == lbl_80286B34) {
         *(float*)(s + 656) = lbl_80286B38;
     }
-    fn_801E4C5C(self, 0);
+    StartCountdown__10CGeneratorFi(self, 0);
 }
 
-// 0x801E4C5C: fn_801E4C5C
-void fn_801E4C5C(void* self, int flag) {
+// 0x801E4C5C: StartCountdown__10CGeneratorFi
+void StartCountdown__10CGeneratorFi(void* self, int flag) {
     char* s = (char*)self;
     if (flag != 0) {
         *(float*)(s + 676) = *(float*)(s + 656);
@@ -435,7 +435,7 @@ void* fn_801E4CEC(const char* a, const char* b, const char* c) {
     char* p = obj + 616;
     int n = 0;
     do {
-        fn_801E4B2C(p);
+        __ct__Q210CGenerator11CSpawnedSetFv(p);
         p += 40;
     } while (n-- != 0);
     fn_801E4A8C(obj);
@@ -615,7 +615,7 @@ void HandleTriggeredLinkEvent__18CPlayerLineMonitorFUcP6CActor(char* self, int i
         *(void**)(self + 616) = value;
 }
 
-void fn_801E546C(char* self, float dt) {
+void Update__18CPlayerLineMonitorFf(char* self, float dt) {
     if (self[49]) {
         ComputeScale__18CPlayerLineMonitorFv(self);
         char* actor = *(char**)(self + 616);
@@ -635,7 +635,7 @@ void fn_801E5524() {
 }
 
 // Radial falloff can ignore height or invert the resulting weight.
-void fn_801E5550(void* actor) {
+void ComputeScale__23CPlayerProximityMonitorFv(void* actor) {
     char* self = (char*)actor;
     char* player = (char*)Player__11CJinxedGameCFv(_g_JinxedGame);
     *(float*)(self + 624) = lbl_80286CDC;
@@ -659,7 +659,7 @@ void fn_801E5550(void* actor) {
     }
 }
 
-void fn_801E5698(char* self) {
+void TurnOn__23CPlayerProximityMonitorFv(char* self) {
     TurnOn__6CActorFv(self);
     Vector3& scale = *(Vector3*)(self + 148);
     if (scale.x != scale.y || scale.x != scale.z) {
@@ -682,7 +682,7 @@ void fn_801E5810(int initialize, int priority) {
         lbl_8031ECE8 = 0;
 }
 
-void fn_801E58F4(char*);
+void Init__23CPlayerProximityMonitorFv(char*);
 void* __ct__23CPlayerProximityMonitorFPCcPCcPCc(char*, const char* a, const char* b, const char* c);
 
 void* fn_801E5838(const char* a, const char* b, const char* c) {
@@ -693,7 +693,7 @@ void* fn_801E5838(const char* a, const char* b, const char* c) {
 void* __ct__23CPlayerProximityMonitorFPCcPCcPCc(char* self, const char* a, const char* b, const char* c) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, a, b, c);
     *(void**)(self + 608) = lbl_802CEF50;
-    fn_801E58F4(self);
+    Init__23CPlayerProximityMonitorFv(self);
     return self;
 }
 
@@ -702,7 +702,7 @@ void __dt__23CPlayerProximityMonitorFv(char* self, void* flags) {
     __dt__6CActorFv(self, flags);
 }
 
-void fn_801E58F4(char* self) {
+void Init__23CPlayerProximityMonitorFv(char* self) {
     *(int*)(self + 628) = 0;
     *(int*)(self + 632) = 0;
     *(float*)(self + 620) = lbl_80286F44;
@@ -717,7 +717,7 @@ void fn_801E58F4(char* self) {
 
 void Update__23CPlayerProximityMonitorFf(char* self, float dt) {
     if (self[49]) {
-        fn_801E5550(self);
+        ComputeScale__23CPlayerProximityMonitorFv(self);
         char* actor = *(char**)(self + 616);
         if (actor) {
             char* table = *(char**)(actor + 608);
@@ -1062,7 +1062,7 @@ void Update__9CWindShipFf(char* self, float dt) {
     Update__6CActorFf(self, dt);
 }
 
-void* fn_801E6690(const char* a, const char* b, const char* c) {
+void* Make__9CWindShipFPCcPCcPCc(const char* a, const char* b, const char* c) {
     char* self = (char*)__nw__FUi(616);
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, a, b, c);
     *(void**)(self + 608) = lbl_802CFEC8;
@@ -1108,7 +1108,7 @@ static inline void setPair(char* effect, float x, float y) {
     (*(EffectPair*)(table + 44))(effect + *(short*)(table + 40), x, y);
 }
 
-FadeActor* fn_801E6718(FadeActor* self, const char* name, const char* asset, const char* texture) {
+FadeActor* __ct__17CDialogBackgroundFPCcPCcPCc(FadeActor* self, const char* name, const char* asset, const char* texture) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, asset, 0);
     *(void**)((char*)self + 608) = lbl_802D01E0;
     *(char**)((char*)self + 656) = 0;
@@ -1167,7 +1167,7 @@ char* DialogBackground__17CDialogBackgroundFR6CLevel(char* level) {
     FirstActorByName__10CActorTreeCFPCc(&found, *(void**)(level + 172), name);
     char* actor = found;
     if (!actor) {
-        actor = (char*)fn_801E6718((FadeActor*)__nw__FUi(664), name, 0, lbl_80274374);
+        actor = (char*)__ct__17CDialogBackgroundFPCcPCcPCc((FadeActor*)__nw__FUi(664), name, 0, lbl_80274374);
         SpawnActor__6CLevelFP6CActorP6CActor(level, actor, 0);
     }
     return asFadeActor(actor);
@@ -1234,7 +1234,7 @@ void* fn_801E6C38() {
     return lbl_802A7E20;
 }
 
-void fn_801E6C44(void* self) {
+void Render__6CWingsFv(void* self) {
     void* parent = DrivingMachinePart__6CActorCFv(self);
     if (parent) {
         char* link = (char*)FindMachineConnection__6CActorCFP6CActor(parent, self);
@@ -1247,7 +1247,7 @@ void fn_801E6C44(void* self) {
     Render__6CActorFv(self);
 }
 
-void* fn_801E6CC4(const char* a, const char* b, const char* c) {
+void* Make__6CWingsFPCcPCcPCc(const char* a, const char* b, const char* c) {
     char* self = (char*)__nw__FUi(616);
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, a, b, c);
     *(void**)(self + 608) = lbl_802D04F8;

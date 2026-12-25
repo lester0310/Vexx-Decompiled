@@ -82,7 +82,7 @@ void HandleDeath__9CCreatureFv(Creature*);
 int CliffCheckSphereCast__9CCreatureCFRC7vector3ffff(Creature*, const Vec3& direction, float, float, float, float);
 const Matrix4* HeadTrackCallBack__13CBaseGooBeastFPC7matrix4PC7matrix4RC7vector3iPv(const Matrix4*, const Matrix4*, const Vec3&, int bone, void* actor);
 int CheckForBackToCliff__11CHobbleTrodCFv(Creature*);
-void fn_801D576C(Clinger*);
+void BreakHoldOnPlayer__11CHobbleTrodFv(Clinger*);
 }
 
 inline int LacksTracking(const Creature* self) { return self->visibility == 0; }

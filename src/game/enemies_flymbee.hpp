@@ -79,7 +79,7 @@ void ExitEvadeMode__9CCreatureFv(Creature*);
 void ExitFlankMode__9CCreatureFv(Creature*);
 void ExitAttackMode__9CCreatureFv(Creature*);
 void ExitStunHighMode__9CCreatureFv(Creature*);
-void fn_801D0B28(FlyingEnemy*);
+void EnterDiveMode__8CFlopperFv(FlyingEnemy*);
 void fn_801D0D08(FlyingEnemy*, float);
 void fn_801D0F24(Creature*);
 void fn_801D1068(Creature*);

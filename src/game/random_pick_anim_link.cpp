@@ -107,7 +107,7 @@ void CancelLink__14CAnimLinkTokenFv(void* self) {
     }
     *(void**)self = 0;
 }
-extern void* fn_8024B72C(void*, void*);
+extern void* __ct__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__FRCQ25x_std28allocator_P14CAnimLinkToken_(void*, void*);
 
 struct AnimLink {
     int field0;
@@ -118,31 +118,31 @@ struct AnimLink {
 
 // 0x8013058C (72 bytes): __ct__9CAnimLinkFv — CAnimLink ctor (suggested name): zero
 // self[0], self[4] and self[8], then construct the container at self+12 with
-// fn_8024B72C (a constructor, so it returns its object); returns self.
+// __ct__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__FRCQ25x_std28allocator_P14CAnimLinkToken_ (a constructor, so it returns its object); returns self.
 void* __ct__9CAnimLinkFv(void* self) {
     AnimLink* link = (AnimLink*)self;
     char allocator;
     link->field0 = 0;
     link->field4 = 0;
     link->field8 = 0;
-    fn_8024B72C(link->list, &allocator);
+    __ct__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__FRCQ25x_std28allocator_P14CAnimLinkToken_(link->list, &allocator);
     return self;
 }
-extern void fn_8024B56C(void*, int);
+extern void __dt__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__Fv(void*, int);
 extern void RemoveLinks__9CAnimLinkFv(void*);
 
 // 0x801305D4 (76 bytes): __dt__9CAnimLinkFv — CAnimLink dtor (suggested name):
-// RemoveLinks__9CAnimLinkFv(self), release the container at self+12 via fn_8024B56C(self+12,
+// RemoveLinks__9CAnimLinkFv(self), release the container at self+12 via __dt__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__Fv(self+12,
 // 2), then delete self when the low bit of the flag argument is set.
 void __dt__9CAnimLinkFv(void* self, int flags) {
     RemoveLinks__9CAnimLinkFv(self);
-    fn_8024B56C((char*)self + 12, 2);
+    __dt__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__Fv((char*)self + 12, 2);
     if (flags & 1) {
         __builtin_delete(self);
     }
 }
 extern void ClearCircularLinks__9CAnimLinkFv(void*);
-extern void fn_8024B754(void*);
+extern void pop_back__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__Fv(void*);
 
 struct VecHdr {
     int dummy;
@@ -173,7 +173,7 @@ void RemoveLinks__9CAnimLinkFv(void* self) {
             void (*fn)(void*, int) = *(void (**)(void*, int))(vt + 12);
             fn(item + delta, 3);
         }
-        fn_8024B754(&((GraphNodeHeader*)self)->edges);
+        pop_back__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__Fv(&((GraphNodeHeader*)self)->edges);
     }
 }
 extern void CheckForCircularLinks__9CAnimLinkFv(void*);

@@ -10,7 +10,7 @@ public:
 };
 
 extern "C" {
-void fn_801D3550(void* dst, void* src);
+void Set__Q210CGeneralAi7CTargetFRC7vector3(void* dst, void* src);
 }
 
 namespace Bosses {
@@ -27,8 +27,8 @@ public:
 
 void CSumo::EnterReturnMode()
 {
-    fn_801D3550(m_field53c, (char*)m_actor() + 0x48);
-    fn_801D3550(m_field558, (char*)m_actor() + 0x48);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(m_field53c, (char*)m_actor() + 0x48);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(m_field558, (char*)m_actor() + 0x48);
 }
 
 }

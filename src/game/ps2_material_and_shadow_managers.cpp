@@ -496,7 +496,7 @@ int CPS2MaterialManager::CreateNewMaterial() {
 }
 
 // 0x80200958 (220 bytes): NewMaterialFromBitmap
-extern "C" int fn_80200958(CPS2MaterialManager* self, x_bitmap* bitmap) {
+extern "C" int NewMaterialFromBitmap__19CPS2MaterialManagerFP8x_bitmapP8x_bitmap22MaterialFromBitmapType(CPS2MaterialManager* self, x_bitmap* bitmap) {
     int texture = self->FindTextureSlot();
     if (texture != -1) {
         self->textures[texture] = new CPS2Texture(bitmap);

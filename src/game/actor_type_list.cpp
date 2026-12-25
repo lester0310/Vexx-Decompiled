@@ -151,8 +151,8 @@ void ParseBounds__14CActorTypeInfoFR15CTextFileParser(CActorTypeInfo*, Parser*);
 void push_back__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__FRCP14CActorTypeInfo(TypeArray*, CActorTypeInfo* const&);
 void __ct__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__FRCQ25x_std28allocator_P14CActorTypeInfo_(TypeArray*, const Allocator&);
 void reserve__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__FUi(TypeArray*, unsigned);
-void fn_80241EE4(TypeArray*, int);
-void fn_8024213C(TypeArray*);
+void __dt__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__Fv(TypeArray*, int);
+void pop_back__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__Fv(TypeArray*);
 CActorTypeInfo** fn_8024214C(TypeArray*, CActorTypeInfo**);
 extern void* _g_Game;
 extern const char lbl_80309C00[], lbl_80309C16[];
@@ -280,10 +280,10 @@ inline CActorTypeList::CActorTypeList(const char* fileName) {
 inline CActorTypeList::~CActorTypeList() {
     while (types.end() > types.begin()) {
         CActorTypeInfo* info = types.back();
-        fn_8024213C(&types);
+        pop_back__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__Fv(&types);
         if (info) __dt__14CActorTypeInfoFv(info, 3);
     }
-    fn_80241EE4(&types, 2);
+    __dt__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__Fv(&types, 2);
 }
 
 inline CActorTypeInfo* CActorTypeList::FindType(const char* name) const {

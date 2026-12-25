@@ -78,7 +78,7 @@ void HandleCollisionWithPlayer__6CSharkFR6CActorRC10CCollision(Creature* self) {
 }
 
 // 0x801DE690 (8 bytes)
-int fn_801DE690() {
+int EnterRecoverOrNextBestMode__6CSharkFv() {
     return 0;
 }
 

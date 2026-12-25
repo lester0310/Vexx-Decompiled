@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801D603C (236 bytes)
-void fn_801D603C(Creature* self, float time) {
+void Update__6CKrunkFf(Creature* self, float time) {
     if (fn_801CD7E8(self)) {
         if (Mode(self) != 3 && Mode(self) != 4 && Mode(self) != 5)
             self->bodyScale = 0.0f;

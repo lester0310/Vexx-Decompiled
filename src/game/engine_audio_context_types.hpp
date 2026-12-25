@@ -86,7 +86,7 @@ struct OctreeNode : OctreeBase {
     int childCount;           // 32
     OctreeNode* children[8];  // 36
     OctreeNode();  // fn_802477E8
-    ~OctreeNode();  // fn_8024783C
+    ~OctreeNode();  // __dt__37COneWayOctree_20CCollisionOctreeNode_Fv
     void DeleteChildren();  // fn_80247928
     // Takes a child out of the node and gives it to the caller.
     OctreeNode* Detach(int octant) {
@@ -356,9 +356,9 @@ void fn_801AA428(void*, int, int, int);
 void fn_801AA490(void*, int, int, int);
 void fn_801AA608(void*, int, int, int);
 void fn_801AA670(void*, int, int, int);
-void fn_80208A08(void*, int, int, int);
+void __ct__9CBackdropFPCcPCcPCc(void*, int, int, int);
 void fn_80248C64();
-void fn_8024DEBC(x_std::vector<Item8>*, unsigned int index, unsigned int count, const Item8& value);
+void insert__Q25x_std56vector_11DiskRequest_Q25x_std24allocator_11DiskRequest__FUiUiRC11DiskRequest(x_std::vector<Item8>*, unsigned int index, unsigned int count, const Item8& value);
 void sym_dt__Q220CNamedItemSearchTree5CNodeFv(Argument0___dt__Q220CNamedItemSearchTree5CNodeFv*, int);
 }
 

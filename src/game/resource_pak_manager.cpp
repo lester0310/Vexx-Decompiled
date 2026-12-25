@@ -19,7 +19,7 @@ void fn_802261B0(x_std::vector<int>* self, const int& value) {
 
 void push_back__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FRCQ26CLevel9CTaskInfo(x_std::vector<ActorRecord>* self, const ActorRecord& value) {
     if (self->capacity <= self->last)
-        fn_80225534(self, self->size() + 1);
+        reserve__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FUi(self, self->size() + 1);
     self->append(value);
 }
 
@@ -43,13 +43,13 @@ void fn_80226388(x_std::vector<int>* self, int flags) {
         __builtin_delete(self);
 }
 
-void fn_80226424(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFragment__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
 void fn_0x80226548(x_std::vector<int>* self, unsigned int index, unsigned int count, const int& value) {
     self->insert(index, count, value);
 }
 
-void fn_0x80226890(x_std::vector<int>* self, unsigned int count, int value) {
+void resize__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFragment__FUiP14CLevelFragment(x_std::vector<int>* self, unsigned int count, int value) {
     unsigned int length = self->size();
     if (count == 0)
         self->erase(0, length);
@@ -59,7 +59,7 @@ void fn_0x80226890(x_std::vector<int>* self, unsigned int count, int value) {
         self->erase(count, length - count);
 }
 
-x_std::vector<int>* fn_80226934(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std64vector_P14CLevelFragment_Q25x_std28allocator_P14CLevelFragment__FRCQ25x_std28allocator_P14CLevelFragment_(x_std::vector<int>* self) { return self->init(); }
 
 void fn_8022695C(x_std::vector<int>* self) { self->pop_back(); }
 
@@ -96,7 +96,7 @@ DEFINE_RESOURCE_UNLOAD(fn_80226BF0, fn_80226AF0, __dt__8x_bitmapFv)
 
 void erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FUiUi(x_std::vector<HandleA>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
-DEFINE_RESOURCE_UNLOAD(fn_80226F2C, fn_80221BA0, __dt__18CGeometryResourcesFv)
+DEFINE_RESOURCE_UNLOAD(Unload__38TResourceManager_18CGeometryResources_FUi, fn_80221BA0, __dt__18CGeometryResourcesFv)
 
 void erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FUiUi(x_std::vector<HandleB>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
@@ -104,7 +104,7 @@ DEFINE_RESOURCE_UNLOAD(fn_80227268, fn_80221800, __dt__Q24Anim15CSkeletonStreamF
 
 void erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUiUi(x_std::vector<HandleC>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
-void fn_0x802275A4(x_std::vector<int>* self, int flags) {
+void __dt__Q25x_std34vector_Pv_Q25x_std13allocator_Pv__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);

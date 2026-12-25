@@ -31,7 +31,7 @@ struct ActionHandler {
     StateVector states;
 };
 
-int fn_80251BB4(const ActionHandler* handler, int action) {
+int JustStarted__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(const ActionHandler* handler, int action) {
     int i = 0;
     int idx = -1;
     if (i < handler->count) {

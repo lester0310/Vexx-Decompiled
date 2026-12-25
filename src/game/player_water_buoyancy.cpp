@@ -134,7 +134,7 @@ void LoseCurrentPowerup__13CPlayerObjectFv(CPlayerObject*);
 void ZeroPitchAndRoll__13CPlayerObjectFv(CPlayerObject*);
 int InGroundWalkingMode__13CPlayerObjectCFv(const CPlayerObject*);
 int fn_80196C74(CPlayerObject*);
-int fn_80251790(void*, int);
+int IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(void*, int);
 void DropCarriedActor__13CPlayerObjectFv(CPlayerObject*);
 }
 
@@ -162,7 +162,7 @@ extern "C" int EnterWater__13CPlayerObjectFv(CPlayerObject* self) {
         state = 119;
         self->m_drowned = 1;
     } else if (!InGroundWalkingMode__13CPlayerObjectCFv(self) || !fn_80196C74(self)) {
-        if (fn_80251790(self->m_floor, 1)) {
+        if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(self->m_floor, 1)) {
             state = self->m_surface == 3 ? 216 : 66;
         } else {
             state = self->m_surface == 3 ? 219 : 65;

@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x80245328 (156 bytes)
-void fn_80245328(PointerVector* self, int flags) {
+void __dt__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__Fv(PointerVector* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -50,5 +50,5 @@ void push_back__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTe
 
 extern "C" {
 // 0x80245598 (16 bytes)
-void fn_80245598(PointerVector* self) { self->popItem(); }
+void pop_back__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__Fv(PointerVector* self) { self->popItem(); }
 }

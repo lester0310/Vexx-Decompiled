@@ -12,7 +12,7 @@ extern const float lbl_8027A5AC;
 extern const float lbl_8027A5B0;
 extern const float lbl_8027A5B4;
 
-float fn_80251A60(const void*, int);
+float Measure__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(const void*, int);
 
 // 0x80178A20
 float UpdateSwimForce__13CPlayerObjectFv(void* player)
@@ -21,7 +21,7 @@ float UpdateSwimForce__13CPlayerObjectFv(void* player)
     float maximum;
     float desired = lbl_8027A5A0;
     const float* pk = &lbl_8027A5A4;
-    float input = fn_80251A60(p + 0x530, 11);
+    float input = Measure__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(p + 0x530, 11);
 
     if (input > *pk)
     {

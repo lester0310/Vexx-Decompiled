@@ -15,7 +15,7 @@ void readS32_pointer(void*, int*, int);
 void readU16__3IffFPUsi(void*, void*, int);
 int readS32__3IffFPii(void*, void*, int);
 int CPrecisePathFollower__IsEmpty(CacheManager*);
-unsigned* fn_80239EFC(CacheManager*);
+unsigned* top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(CacheManager*);
 
 static inline void* allocateTargets(unsigned count) {
     CacheManager* manager = lbl_802A6280->manager;
@@ -23,7 +23,7 @@ static inline void* allocateTargets(unsigned count) {
     CacheManagerTable* table = manager->table;
     void* handle = table->allocate(reinterpret_cast<char*>(manager) + table->allocateOffset,
                                    size, lbl_8026AE00, 157);
-    if (!CPrecisePathFollower__IsEmpty(manager)) *fn_80239EFC(manager) += size;
+    if (!CPrecisePathFollower__IsEmpty(manager)) *top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(manager) += size;
     short* offsets = reinterpret_cast<short*>(manager->resolve(handle));
     for (unsigned i = 0; i < count; ++i) offsets[i] = -1;
     return handle;

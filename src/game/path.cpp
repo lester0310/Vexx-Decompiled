@@ -346,7 +346,7 @@ extern const float lbl_80261098[] = {0.0f, -1.0f, 1e12f, 1.0f, 0.0f};
 void NormalizeByDistance__9CBasePathFv(Path* self) {
     int count = self->nodes.size();
     Floats distances;
-    fn_8022FC70(&distances, count, 0.0f);
+    resize__Q25x_std32vector_f_Q25x_std12allocator_f__FUif(&distances, count, 0.0f);
     SetTime__9CPathNodeFf(self->nodes[0], 0.0f);
     SetStopTime__9CPathNodeFf(self->nodes[0], 0.0f);
     for (int i = 1; i < count; ++i) {
@@ -367,7 +367,7 @@ void NormalizeByDistance__9CBasePathFv(Path* self) {
 void NormalizeBySpeed__9CBasePathFv(Path* self) {
     int count = self->nodes.size();
     Floats distances;
-    fn_8022FC70(&distances, count, 0.0f);
+    resize__Q25x_std32vector_f_Q25x_std12allocator_f__FUif(&distances, count, 0.0f);
     SetTime__9CPathNodeFf(self->nodes[0], 0.0f);
     for (int i = 1; i < count; ++i)
         distances[i] = ApproximateSplineDistanceToNextNode__9CBasePathCFii(self, i - 1, 512);
@@ -550,16 +550,16 @@ int ParseProperty__5CPathFR15CTextFileParser(Path* self, Parser* parser) {
 
 int sym_ct__6CPathsFv(int argument0) {
     Local8___ct__6CPathsFv local8;
-    fn_0x8022FE80(argument0, &local8);
+    __ct__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__FRCQ25x_std18allocator_P5CPath_(argument0, &local8);
     return argument0;
 }
 
 void sym_dt__6CPathsFv(Items<Path*>* self, int flags) {
     while (!self->IsEmpty()) {
         delete self->Back();
-        fn_0x8022FEA8(self);
+        pop_back__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__Fv(self);
     }
-    fn_0x8022FD14(self, 2);
+    __dt__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__Fv(self, 2);
     if (flags & 1)
         operator delete(self);
 }

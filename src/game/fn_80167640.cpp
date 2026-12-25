@@ -25,7 +25,7 @@ void __t8safe_ptr1Z6CActor(void*);
 void __ct__20CRecentPlayerAttacksFv(void*);
 void fn_8019A480(void*);
 void Initialize__10CGeneratorFv(void*, const Alloc&);
-void fn_80225974(void*, const Alloc&);
+void __ct__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FRCQ25x_std19allocator_P6CActor_(void*, const Alloc&);
 void __Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorRCQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(void*, const Alloc&);
 void fn_8016673C(void*);
 void __ct__16CInterestManagerFv(void*);
@@ -61,7 +61,7 @@ struct Gen {
     char pad2[8];
     Gen() { Initialize__10CGeneratorFv(this, Alloc()); }
 };
-struct M80225974 { char pad[44]; M80225974() { fn_80225974(this, Alloc()); } };
+struct M80225974 { char pad[44]; M80225974() { __ct__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FRCQ25x_std19allocator_P6CActor_(this, Alloc()); } };
 struct List { char pad[32]; List() { __Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorRCQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(this, Alloc()); } };
 struct F2840 { int a; int b; float c; float d; F2840() { b = 0; c = 0.0f; d = 0.0f; } };
 struct F2856 { int a; float b; float c; F2856() : a(0), b(0.0f), c(9999999.0f) {} };

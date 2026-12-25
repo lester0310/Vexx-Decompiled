@@ -503,7 +503,7 @@ public:
 
     CPS2MaterialManager();
     virtual ~CPS2MaterialManager();
-    virtual void unused4() __asm__("fn_80200958");          // NewMaterialFromBitmap: the .cpp file has the real arguments
+    virtual void unused4() __asm__("NewMaterialFromBitmap__19CPS2MaterialManagerFP8x_bitmapP8x_bitmap22MaterialFromBitmapType");          // NewMaterialFromBitmap: the .cpp file has the real arguments
     virtual void ActivateMaterial(int material, int stage, float time, const CAnimTimer*);
     virtual void DeferredRender();   // the .cpp file has the real arguments
     virtual int CreateNewMaterial();
@@ -1056,7 +1056,7 @@ public:
 };
 struct MorphHandles {
     int words[4];
-    MorphHandles(const x_std::allocator& a = x_std::allocator()) __asm__("fn_0x8022A4D4");
+    MorphHandles(const x_std::allocator& a = x_std::allocator()) __asm__("__ct__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRCQ25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream__");
     ~MorphHandles();
 };
 class CMeshResourceBase {
@@ -1185,8 +1185,8 @@ extern "C" {
 extern char* lbl_802A7F90;                  // work memory of the skinning code
 extern int lbl_802A7F94, lbl_802A7F98;
 void __ct__16CDynamicMeshBaseFP13CMeshResource(CDynamicMesh*);
-void fn_802091D4(CDynamicMesh*, int);
-void fn_802094A4(CDynamicMesh*);
+void __dt__16CDynamicMeshBaseFv(CDynamicMesh*, int);
+void InitBlendStream__16CDynamicMeshBaseFv(CDynamicMesh*);
 void Update__16CDynamicMeshBaseFf(CDynamicMesh*);
 void EvaluateSkeleton__16CDynamicMeshBaseFP7matrix4RC7matrix4(CDynamicMesh*, Matrix*, const Matrix*);
 void DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(CPS2MaterialManager*, const void* renderer, int material);     // DeferredBegin

@@ -19,7 +19,7 @@ float CalculateDesiredHorizontalVelocityScale__13CPlayerObjectCFv(void*);
 float CurrentRateOfDeceleration__13CPlayerObjectCFv(void*);
 void AddPhysics__6CActorFv(void*);
 int FollowBehavior__13CJinxedCameraCFv(void*);
-int fn_80251790(void*, int);
+int IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(void*, int);
 void* GetJinxedCamera__13CPlayerObjectFv(void*);
 void PlayerLanded__13CJinxedCameraFv(void*);
 
@@ -84,7 +84,7 @@ void LandFromFallMode__13CPlayerObjectFv(void* self) {
     if (state == 1) {
         if (((FlagHelper*)((char*)self + 3376))->IsNonZero()) {
             state = 8;
-        } else if (fn_80251790((char*)self + 1328, 7) != 0) {
+        } else if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction((char*)self + 1328, 7) != 0) {
             void* obj = *(void**)((char*)self + 324);
             int val = obj ? *(int*)((char*)obj + 4) : 0;
             if (val == 37) {

@@ -68,7 +68,7 @@ PairVector* fn_80254E00(PairVector* self, unsigned int count, const PairVector::
 
 IntPair* fn_80254E48(IntPair* first, IntPair* last, const IntPair& value) { return Find(first, last, value); }
 
-bool fn_80254E8C(const LinkList* self) { return self->count == 0; }
+bool empty__Q25x_std102list_Q25x_std27pair_17safe_ptr_6CActor__f__Q25x_std48allocator_Q25x_std27pair_17safe_ptr_6CActor__f___CFv(const LinkList* self) { return self->count == 0; }
 
 void fn_80254E9C(LinkList* self, int flags) {
     self->clear();

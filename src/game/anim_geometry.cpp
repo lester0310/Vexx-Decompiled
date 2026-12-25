@@ -32,14 +32,14 @@ struct Mesh {
     virtual int material();
 };
 extern "C" {
-void fn_80229D70(int, int);
-void fn_0x80229CF8(int, int);
+void AddReference__38TResourceManager_18CGeometryResources_FUi(int, int);
+void DelReference__38TResourceManager_18CGeometryResources_FUi(int, int);
 }
 // Counted handles of a loaded resource.
 struct FileToken {
     int file, reference;
-    FileToken(const FileToken& other) : file(other.file), reference(other.reference) { fn_80229D70(reference, file); }
-    void release() { fn_0x80229CF8(reference, file); }
+    FileToken(const FileToken& other) : file(other.file), reference(other.reference) { AddReference__38TResourceManager_18CGeometryResources_FUi(reference, file); }
+    void release() { DelReference__38TResourceManager_18CGeometryResources_FUi(reference, file); }
     inline int isLoaded() const;
     inline void* get() const;
     ~FileToken() { release(); }
@@ -84,9 +84,9 @@ extern void* lbl_802A6280;
 extern "C" {
 void __dl__19CGameClassAllocatorPv(void*);
 void __builtin_delete(void*);
-void fn_801F7AD8(Mesh*);
+void Unload__11CMeshLoaderFP5CMesh(Mesh*);
 void LoadResources__24CGeometryResourceManagerFPCciScb(FileToken*, void*, const char*, int, int, int);
-void fn_80245D54(void*, FileToken, void (*)(void*), void*);
+void SetResourceCallback__38TResourceManager_18CGeometryResources_F37TResourceHandle_18CGeometryResources_PFPv_vPv(void*, FileToken, void (*)(void*), void*);
 const float* max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 }
 struct DeletableMesh { char field0[76]; virtual void destroy(int flags); };
@@ -114,7 +114,7 @@ void fn_800FD150(void*, int);
 struct FileManager { char field0[72]; virtual void a(); virtual void b(); virtual void c(); virtual void** resource(int file); };
 extern "C" {
 int fn_80245E58(int manager, int file);
-Mesh* fn_801F7B18(void* model);
+Mesh* CreateFromResource__11CMeshLoaderFP13CMeshResource(void* model);
 void fn_800FB7F0(MeshState* self, Geometry* geometry);
 }
 inline int FileToken::isLoaded() const { return fn_80245E58(reference, file); }
@@ -144,7 +144,7 @@ static inline void finish(Geometry* self) {
 void fn_800FA318(void* geometry) {
     Geometry* self = (Geometry*)geometry;
     if (self->file.isLoaded() && self->file.get() && !self->mesh) {
-        self->mesh = fn_801F7B18(self->file.get());
+        self->mesh = CreateFromResource__11CMeshLoaderFP13CMeshResource(self->file.get());
         if (self->actor) self->actor->geometryLoaded(self);
         const StreamNames* names = (const StreamNames*)self->streamFiles;
         if (names && names->size()) {
@@ -175,7 +175,7 @@ Geometry* __ct__9CGeometryFPCciScPC20CStreamFileNamesList(Geometry* self, const 
     self->streamFiles = streams;
     self->actor = 0;
     Initialize__9CGeometryFv(self);
-    fn_80245D54(lbl_802A6280, self->file, fn_800FA820, self);
+    SetResourceCallback__38TResourceManager_18CGeometryResources_F37TResourceHandle_18CGeometryResources_PFPv_vPv(lbl_802A6280, self->file, fn_800FA820, self);
     return self;
 }
 
@@ -190,14 +190,14 @@ Geometry* __ct__9CGeometryFP6CActorPCcPC20CStreamFileNamesList(Geometry* self, G
     self->streamFiles = streams;
     self->actor = actor;
     Initialize__9CGeometryFv(self);
-    fn_80245D54(lbl_802A6280, self->file, fn_800FA820, self);
+    SetResourceCallback__38TResourceManager_18CGeometryResources_F37TResourceHandle_18CGeometryResources_PFPv_vPv(lbl_802A6280, self->file, fn_800FA820, self);
     return self;
 }
 
 // 0x800FA784 CGeometry::~CGeometry
 void __dt__9CGeometryFv(Geometry* self, int flags) {
     self->methods = lbl_802AF3B8;
-    fn_801F7AD8(self->mesh);
+    Unload__11CMeshLoaderFP5CMesh(self->mesh);
     Initialize__9CGeometryFv(self);
     self->file.release();
     if (flags & 1) __dl__19CGameClassAllocatorPv(self);

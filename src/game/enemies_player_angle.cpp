@@ -10,7 +10,7 @@ void fn_801D325C() {
 }
 
 // 0x801D3288 (392 bytes)
-void fn_801D3288(PlayerAngle* self) {
+void ComputeAngleBetween__13CAngleBetweenCFv(PlayerAngle* self) {
     Vec3 way = Player(__rf__17safe_ptrCFv(&self->actor))->position;
     way -= __rf__17safe_ptrCFv(&self->actor)->Position();
     Vec3 forward = ForwardInWorld__6CActorCFv(__rf__17safe_ptrCFv(&self->actor));
@@ -20,7 +20,7 @@ void fn_801D3288(PlayerAngle* self) {
 }
 
 // 0x801D3410 (76 bytes)
-ActorTarget* fn_801D3410(ActorTarget* self) {
+ActorTarget* __ct__Q210CGeneralAi7CTargetFv(ActorTarget* self) {
     __t8safe_ptr1Z6CActor(&self->actor);
     self->kind = 0;
     link__t8safe_ptr1Z6CActorP6CActor(&self->actor, 0);

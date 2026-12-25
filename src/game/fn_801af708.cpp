@@ -19,7 +19,7 @@ extern vector3 m_ZeroVector__6CActor;
 float SignedDistanceToBoundary__7CRegionCFRC7vector3(void*, const vector3*);
 void SetActive__6CActorFi(void*, int);
 void SetPosition__6CActorFRC7vector3(void*, const vector3*);
-void fn_801D3550(void*, const vector3*);
+void Set__Q210CGeneralAi7CTargetFRC7vector3(void*, const vector3*);
 int FindLaunchForPath__10TrajectoryFR7vector3RC7vector3fff(vector3*, const vector3*, float, float, float);
 void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3*, const vector3*, float, float);
 void AddPhysics__6CActorFv(void*);
@@ -65,7 +65,7 @@ void EnterBounceMode__Q26Bosses10CMummyBallFv(char* self) {
     vel = pos;
     vel.y += lbl_8028157C;
     SetPosition__6CActorFRC7vector3(*(void**)(self + 1420), &vel);
-    fn_801D3550(self + 1368, &pos);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(self + 1368, &pos);
     pos -= *center;
     char* phys = *(char**)(self + 276);
     float gravity = phys ? *(float*)(phys + 12) : lbl_80281580;

@@ -302,9 +302,9 @@ void AddEffectItem__7CEffectFRC11CEffectItem(CEffect*, const CEffectItem*);
 void* fn_80234544(PartDefTree*, const unsigned char*, const unsigned char*);
 void* fn_802345DC(EmitDefTree*, const unsigned char*, const unsigned char*);
 void* fn_80234674(EffectTree*, const unsigned char*, const unsigned char*);
-void fn_80233008(EffectTree*, int);
-void fn_802327A0(EmitDefTree*, int);
-void fn_80231F60(PartDefTree*, int);
+void __dt__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__Fv(EffectTree*, int);
+void __dt__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__Fv(EmitDefTree*, int);
+void __dt__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv(PartDefTree*, int);
 void __builtin_delete(void*);
 
 int Spawn__7CEffectFP15CParticleSystemfiRC7matrix4P9CParticleUiPC18CSpawnParticleVars(
@@ -449,9 +449,9 @@ CEffectSysData* CEffectSys_ctor(CEffectSysData* self) {
 
 void __dt__10CEffectSysFv(CEffectSysData* self, int flags) {
     EmptyAllLists__10CEffectSysFv(self);
-    fn_80233008(&self->effects, 2);
-    fn_802327A0(&self->emitDefs, 2);
-    fn_80231F60(&self->partDefs, 2);
+    __dt__Q213x_std_private225x_tree_11CStringHash_Q25x_std29pair_C11CStringHash_7CEffect__Q35x_std87map_11CStringHash_7CEffect_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std19allocator_7CEffect__Fv(&self->effects, 2);
+    __dt__Q213x_std_private229x_tree_11CStringHash_Q25x_std30pair_C11CStringHash_8CEmitDef__Q35x_std89map_11CStringHash_8CEmitDef_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std20allocator_8CEmitDef__Fv(&self->emitDefs, 2);
+    __dt__Q213x_std_private233x_tree_11CStringHash_Q25x_std31pair_C11CStringHash_P8CPartDef__Q35x_std91map_11CStringHash_P8CPartDef_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__5x_Kfn_Q25x_std19less_11CStringHash__Q25x_std21allocator_P8CPartDef__Fv(&self->partDefs, 2);
     if (flags & 1)
         __builtin_delete(self);
 }

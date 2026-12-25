@@ -7,5 +7,5 @@ void insert__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6strin
 
 void fn_80227E2C(x_std::vector<NamedLists>* self) { self->clear(); }
 
-void fn_80227ECC(x_std::list<ResourcePak*>* self, ResourcePak* const& value) { self->remove(value); }
+void remove__Q25x_std58list_P12CPAKFileData_Q25x_std26allocator_P12CPAKFileData__FRCP12CPAKFileData(x_std::list<ResourcePak*>* self, ResourcePak* const& value) { self->remove(value); }
 }

@@ -155,7 +155,7 @@ extern "C" {
 CDynamicMesh* __ct__12CDynamicMeshFP13CMeshResource(CDynamicMesh* self) {
     __ct__16CDynamicMeshBaseFP13CMeshResource(self);
     self->methods = lbl_802D2178;
-    fn_802094A4(self);
+    InitBlendStream__16CDynamicMeshBaseFv(self);
     int count = self->resource->skeleton.count;
     self->matrices = new Matrix[count];
     for (int i = 0; i < count; ++i)
@@ -938,7 +938,7 @@ void fn_80203EA0(CDynamicMesh* self, int flags) {
     self->methods = lbl_802D2178;
     delete[] (char*)self->clients;
     self->clients = 0;
-    fn_802091D4(self, flags);
+    __dt__16CDynamicMeshBaseFv(self, flags);
 }
 
 // 0x80203EFC (76 bytes)

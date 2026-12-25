@@ -21,7 +21,7 @@ int Probe__13CClimberProbeFv(CClimberProbe* self) {
 }
 
 // 0x801E9984 (384 bytes)
-int fn_801E9984(LedgeHands* self, int side) {
+int DoProbe__12CShimmyProbeFi(LedgeHands* self, int side) {
     const float reach = 0.3f;
     vector3 point = self->player->Position();
     vector3 way;
@@ -64,7 +64,7 @@ int TestThisPosition__12CShimmyProbeFi7vector37vector3(LedgeHands* self, int sid
 }
 
 // 0x801E9E6C (824 bytes)
-int fn_801E9E6C(LedgeHands* self) {
+int Validate__12CShimmyProbeFv(LedgeHands* self) {
     int result = 0;
     const float below = -0.4f;
     const float flat = 0.2f;
@@ -111,7 +111,7 @@ int fn_801EA1A4(LedgeHands* self, int side, float distance) {
     }
     vector3 toPlayer = self->player->Position() - self->WorldPoint(side);
     if (toPlayer.Length() < 1.0f) {
-        if (fn_801EB168(self, side)) {
+        if (Reestablish__12CShimmyProbeFi(self, side)) {
             if (Absolute(x_MinAngleDiff__Fff(angle, self->WorldAngle(side))) < turnLimit || oldLength < shortest || isCloser)
                 result = 1;
             else
@@ -120,7 +120,7 @@ int fn_801EA1A4(LedgeHands* self, int side, float distance) {
     } else {
         vector3 before = self->player->Position() - point;
         if (before.Length() > toPlayer.Length()) {
-            if (fn_801EB168(self, side)) {
+            if (Reestablish__12CShimmyProbeFi(self, side)) {
                 if (Absolute(x_MinAngleDiff__Fff(angle, self->WorldAngle(side))) < turnLimit || oldLength < shortest || isCloser)
                     result = 1;
                 else
@@ -159,11 +159,11 @@ int fn_801EAE7C(LedgeHands* self, const vector3& left, const vector3& right) {
     self->angles[1] = self->angles[0];
     self->SetWorldPoint(0, left);
     self->SetWorldPoint(1, right);
-    return fn_801EB168(self, 0) && fn_801EB168(self, 1);
+    return Reestablish__12CShimmyProbeFi(self, 0) && Reestablish__12CShimmyProbeFi(self, 1);
 }
 
 // 0x801EB168 (1812 bytes)
-int fn_801EB168(LedgeHands* self, int side) {
+int Reestablish__12CShimmyProbeFi(LedgeHands* self, int side) {
     int result = 1;
     const float below = -0.1f;
     const float back = -0.15f;
@@ -204,8 +204,8 @@ void fn_801EB87C(int isStart, int priority) {
 }
 
 // 0x801EB8A4 (88 bytes)
-int fn_801EB8A4(LedgeHands* self) {
-    return fn_801E9984(self, 0) && fn_801E9984(self, 1);
+int GrabTest__12CShimmyProbeFv(LedgeHands* self) {
+    return DoProbe__12CShimmyProbeFi(self, 0) && DoProbe__12CShimmyProbeFi(self, 1);
 }
 
 // 0x801EB8FC (32 bytes)

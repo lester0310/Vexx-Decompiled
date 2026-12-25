@@ -5,25 +5,25 @@ void Print__7CDebugIFiPCce(int, const char*, ...) {}
 
 x_std::vector<int>* __ct__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCQ25x_std19allocator_P6CLevel_(x_std::vector<int>* self) { return self->init(); }
 
-x_std::vector<int>* fn_8022286C(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__FRCQ25x_std34allocator_Q25CGame13CPendingLevel_(x_std::vector<int>* self) { return self->init(); }
 
-void fn_80222894(x_std::vector<FlaggedName>* self, int flags) {
+void __dt__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__Fv(x_std::vector<FlaggedName>* self, int flags) {
     fn_802222A4(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
 }
 
-x_std::vector<int>* fn_80222900(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std96vector_Q25CGame23CActorAwaitingLevelLoad_Q25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad__FRCQ25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad_(x_std::vector<int>* self) { return self->init(); }
 
-void fn_80222928(x_std::vector<LinkRecord>* self, int flags) {
+void __dt__Q25x_std96vector_Q25CGame23CActorAwaitingLevelLoad_Q25x_std44allocator_Q25CGame23CActorAwaitingLevelLoad__Fv(x_std::vector<LinkRecord>* self, int flags) {
     fn_80222320(self, 0, self->size());
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
 }
 
-void fn_0x802229A8(x_std::vector<int>* self) { self->pop_back(); }
+void pop_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__Fv(x_std::vector<int>* self) { self->pop_back(); }
 
 void push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLevel(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
@@ -54,7 +54,7 @@ void pop_back__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25C
 
 void push_back__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__FRCQ25CGame13CPendingLevel(x_std::vector<FlaggedName>* self, const FlaggedName& value) {
     if (self->capacity <= self->last)
-        fn_80222530(self, self->size() + 1);
+        reserve__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__FUi(self, self->size() + 1);
     self->append(value);
 }
 
@@ -69,27 +69,27 @@ void fn_80222D0C(x_std::vector<ResourceEntry>* self) { self->clear(); }
 
 void fn_0x80222D50(x_std::vector<Item16>* self) { self->clear(); }
 
-void fn_80222D88(x_std::vector<ResourceEntry>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std66vector_16CLookAheadBuffer_Q25x_std29allocator_16CLookAheadBuffer__FUi(x_std::vector<ResourceEntry>* self, unsigned int count) { self->reserve(count); }
 
-ListHeader* fn_80222ED8(ListHeader* self) { return self->init(); }
+ListHeader* __ct__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__FRCQ25x_std21allocator_9CTreeFile_(ListHeader* self) { return self->init(); }
 
-void fn_80222F10(x_std::list<int >* self, int flags) {
+void __dt__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__Fv(x_std::list<int >* self, int flags) {
     self->clear();
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-ListHeader* fn_80222FB8(ListHeader* self) { return self->init(); }
+ListHeader* __ct__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__FRCQ25x_std19allocator_7TF_FILE_(ListHeader* self) { return self->init(); }
 
-void fn_80222FF0(x_std::list<Owned<NameObject> >* self, int flags) {
+void __dt__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__Fv(x_std::list<Owned<NameObject> >* self, int flags) {
     fn_80222C40(self);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-x_std::vector<int>* fn_80223030(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std66vector_16CLookAheadBuffer_Q25x_std29allocator_16CLookAheadBuffer__FRCQ25x_std29allocator_16CLookAheadBuffer_(x_std::vector<int>* self) { return self->init(); }
 
-void fn_80223058(x_std::vector<ResourceEntry>* self, int flags) {
+void __dt__Q25x_std66vector_16CLookAheadBuffer_Q25x_std29allocator_16CLookAheadBuffer__Fv(x_std::vector<ResourceEntry>* self, int flags) {
     fn_80222D0C(self);
     x_std::deallocate(self->first);
     if (flags & 1)
@@ -98,9 +98,9 @@ void fn_80223058(x_std::vector<ResourceEntry>* self, int flags) {
 
 int CGame__PreviousLevelName(const int* self) { return self[4]; }
 
-x_std::list<int>::iterator fn_802230CC(x_std::list<int>* self) { return self->begin(); }
+x_std::list<int>::iterator begin__Q25x_std44list_7TF_FILE_Q25x_std19allocator_7TF_FILE__Fv(x_std::list<int>* self) { return self->begin(); }
 
-unsigned int fn_0x802230DC(const x_std::list<int>* self) { return self->count; }
+unsigned int size__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__CFv(const x_std::list<int>* self) { return self->count; }
 
 int* fn_802230E4(x_std::list<int>* self) { return &*self->begin(); }
 
@@ -111,13 +111,13 @@ void fn_0x802230F0(x_std::vector<Item16>* self, int flags) {
         __builtin_delete(self);
 }
 
-x_std::list<int>::iterator fn_0x8022315C(x_std::list<int>* self) { return self->begin(); }
+x_std::list<int>::iterator begin__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__Fv(x_std::list<int>* self) { return self->begin(); }
 
 x_std::list<int >::iterator erase__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__FQ35x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__8iterator(x_std::list<int >* self, x_std::list<int >::iterator position) {
     return self->eraseLink(position.position);
 }
 
-x_std::list<int>::iterator fn_0x802231F8(x_std::list<int>* self) { return self->end(); }
+x_std::list<int>::iterator end__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__Fv(x_std::list<int>* self) { return self->end(); }
 
 ResourceEntry* fn_0x80223204(x_std::vector<ResourceEntry>* self, ResourceEntry* position) { return self->erase(position); }
 

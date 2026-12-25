@@ -13,7 +13,7 @@ int fn_801C0B60(Burrower* self) {
     int ready = 0;
     if (self->word1600) {
         bool done = false;
-        if (fn_80254E8C(&self->followers) && self->followers.words[5] <= 0)
+        if (empty__Q25x_std102list_Q25x_std27pair_17safe_ptr_6CActor__f__Q25x_std48allocator_Q25x_std27pair_17safe_ptr_6CActor__f___CFv(&self->followers) && self->followers.words[5] <= 0)
             done = true;
         if (done)
             ready = 1;

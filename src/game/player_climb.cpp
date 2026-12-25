@@ -46,10 +46,10 @@ int GetClimbHandPosSlotFromMode__12CPlayerClimbF13eMascotAIMode(CPlayerClimb*, P
 
 // 0x801EF570 (84 bytes)
 void InitializeClimbAnimationHandPositionsSlotsForIK__12CPlayerClimbFv(CPlayerClimb* self) {
-    fn_801ED980(self, kClimbUp);
-    fn_801ED980(self, kClimbLeft);
-    fn_801ED980(self, kClimbRight);
-    fn_801ED980(self, kMonkeyBarMove);
+    InitializeAClimbAnimationHandPositionsSlotForIK__12CPlayerClimbF13eMascotAIMode(self, kClimbUp);
+    InitializeAClimbAnimationHandPositionsSlotForIK__12CPlayerClimbF13eMascotAIMode(self, kClimbLeft);
+    InitializeAClimbAnimationHandPositionsSlotForIK__12CPlayerClimbF13eMascotAIMode(self, kClimbRight);
+    InitializeAClimbAnimationHandPositionsSlotForIK__12CPlayerClimbF13eMascotAIMode(self, kMonkeyBarMove);
 }
 
 // 0x801EF5C4 (220 bytes)

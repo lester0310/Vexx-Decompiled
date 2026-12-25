@@ -12,7 +12,7 @@ extern char lbl_802B51C0;
 extern char lbl_802B5510;
 
 void __ct__6CActorFv_800BA1C4(void *object);
-void fn_80252578(void *vector, unsigned int count, const void *value,
+void __ct__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__FUiRCPQ213CStateMachine6CStateRCQ25x_std36allocator_PQ213CStateMachine6CState_(void *vector, unsigned int count, const void *value,
                  const void *allocator);
 void *__ct__17safe_ptr_6CActor_FP6CActor(void *safePointer, void *actor);
 void fn_802525C0(void *vector, void *allocator);
@@ -31,7 +31,7 @@ void *__ct__11CBaseVexxAIFUi(void *object, unsigned int count) {
     *(unsigned int *)((char *)object + 0x26C) = 0;
     *(unsigned int *)((char *)object + 0x270) = 0;
     frame.initialValue = 0;
-    fn_80252578((char *)object + 0x274, count, &frame.initialValue, &frame.allocatorStorage);
+    __ct__Q25x_std80vector_PQ213CStateMachine6CState_Q25x_std36allocator_PQ213CStateMachine6CState__FUiRCPQ213CStateMachine6CStateRCQ25x_std36allocator_PQ213CStateMachine6CState_((char *)object + 0x274, count, &frame.initialValue, &frame.allocatorStorage);
 
     *(void **)((char *)object + 0x260) = &lbl_802B51C0;
     float *fvec = (float *)((char *)object + 0x288);

@@ -6,7 +6,7 @@ extern const float lbl_802819F0;
 extern const float lbl_802819F4;
 extern const float lbl_802819F8;
 
-float fn_801D3288(void* sub);
+float ComputeAngleBetween__13CAngleBetweenCFv(void* sub);
 void* Player__6CLevelCFi(void* level, int index);
 int IsCloseToEdgeAndFacingAwayFromCenter__Q26Bosses5CSumoCFf(void* self, float arg);
 
@@ -35,7 +35,7 @@ int DoBellyBounce__Q26Bosses5CSumoFv(char* self) {
         if (((VFn1)*(void**)(vtbl + 0x6DC))(self + *(short*)(vtbl + 0x6D8)) == 0) {
             char* sub = self + 0x5E4;
             float dist = *(float*)(sub + 12);
-            dist = (dist < lbl_802819EC) ? fn_801D3288(sub) : dist;
+            dist = (dist < lbl_802819EC) ? ComputeAngleBetween__13CAngleBetweenCFv(sub) : dist;
             if (dist < lbl_802819F0) {
                 if (lbl_8031EAE0 == 0) {
                     float limit = lbl_802819F4;

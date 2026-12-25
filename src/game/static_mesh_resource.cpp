@@ -500,18 +500,18 @@ void fn_801FA53C(MeshNode* self) {
 int __ct__19CStaticMeshResourceFv(Argument0_fn_801FA5A4* argument0) {
     sym_CMeshResource___ct(argument0);
     argument0->field76 = reinterpret_cast<int>(&lbl_802D1D58);
-    fn_801FA638(reinterpret_cast<Argument0_fn_801FA638*>(argument0));
+    Initialize__19CStaticMeshResourceFv(reinterpret_cast<Argument0_fn_801FA638*>(argument0));
     return reinterpret_cast<int>(argument0);
 }
 
 void __dt__19CStaticMeshResourceFv(Argument0_fn_801FA5E8* argument0, int argument1) {
     argument0->field76 = reinterpret_cast<int>(&lbl_802D1D58);
     fn_801F86B4(argument0);
-    fn_801FA638(reinterpret_cast<Argument0_fn_801FA638*>(argument0));
+    Initialize__19CStaticMeshResourceFv(reinterpret_cast<Argument0_fn_801FA638*>(argument0));
     __dt__13CMeshResourceFv(argument0, argument1);
 }
 
-void fn_801FA638(Argument0_fn_801FA638* argument0) {
+void Initialize__19CStaticMeshResourceFv(Argument0_fn_801FA638* argument0) {
     argument0->field104 = 0;
     argument0->field188 = 0;
     argument0->field100 = 0;
@@ -562,7 +562,7 @@ int fn_801FA7B8(Argument0_fn_801FA7B8* argument0, Argument0_fn_801F7B18* argumen
     return reinterpret_cast<int>(argument0);
 }
 
-void fn_801FA7FC(Argument0_fn_801FA7FC* argument0, int argument1) {
+void __dt__11CStaticMeshFv(Argument0_fn_801FA7FC* argument0, int argument1) {
     argument0->field88 = reinterpret_cast<int>(&lbl_802D1BD0);
     fn_801FA850();
     fn_801FA84C(argument0);

@@ -6,7 +6,7 @@ extern "C" {
 extern void* lbl_802B9C28;
 void EndBehaviors__13CJinxedCameraFv(void*);
 void destroy_safe_actor_pointer(void*, int) __asm__("_._t8safe_ptr1Z6CActor");
-void fn_80254108(void*, int);
+void __dt__Q25x_std182vector_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus_Q25x_std87allocator_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus__Fv(void*, int);
 void __dt__18CThirdPersonCameraFv(void*, int);
 void fn_801ACCFC(void*);
 
@@ -16,7 +16,7 @@ void __dt__13CJinxedCameraFv(char* self, int flag) {
     destroy_safe_actor_pointer(self + 0x7D4, 2);
     destroy_safe_actor_pointer(self + 0x7B0, 2);
     destroy_safe_actor_pointer(self + 0x7A4, 2);
-    fn_80254108(self + 0x778, 2);
+    __dt__Q25x_std182vector_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus_Q25x_std87allocator_Q257CJoystickHandler_13CJinxedCamera_19eJinxedCameraAction_i_13CActionStatus__Fv(self + 0x778, 2);
     __dt__18CThirdPersonCameraFv(self, 0);
     if (flag & 1) {
         fn_801ACCFC(self);

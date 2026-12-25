@@ -20,35 +20,35 @@ struct ObjectCount {
 extern "C" {
 extern const void* const lbl_802A8470[];
 extern ObjectCount lbl_803078DC;
-void fn_0x8022AA88(x_std::vector<int>*, unsigned int, unsigned int, const int&);
-void fn_8022A95C(x_std::vector<Pair>*, unsigned int);
-void fn_0x8022ADD0(x_std::vector<int>*, unsigned int);
+void insert__Q25x_std44vector_P5CLink_Q25x_std18allocator_P5CLink__FUiUiRCP5CLink(x_std::vector<int>*, unsigned int, unsigned int, const int&);
+void reserve__Q25x_std66vector_16CRechargingCause_Q25x_std29allocator_16CRechargingCause__FUi(x_std::vector<Pair>*, unsigned int);
+void reserve__Q25x_std44vector_P5CLink_Q25x_std18allocator_P5CLink__FUi(x_std::vector<int>*, unsigned int);
 void __dl__19CGameClassAllocatorPv(void*);
 void __builtin_delete(void*);
-void fn_8022B240(x_std::vector<int>*, unsigned int);
-void fn_8022B544(x_std::vector<int>*, unsigned int);
+void reserve__Q25x_std68vector_P16CLinkConditional_Q25x_std30allocator_P16CLinkConditional__FUi(x_std::vector<int>*, unsigned int);
+void reserve__Q25x_std66vector_P15CLinkEventState_Q25x_std29allocator_P15CLinkEventState__FUi(x_std::vector<int>*, unsigned int);
 void reserve__Q25x_std56vector_P10CLinkEvent_Q25x_std24allocator_P10CLinkEvent__FUi(x_std::vector<int>*, unsigned int);
 
 x_std::vector<int>* __ct__Q25x_std66vector_16CRechargingCause_Q25x_std29allocator_16CRechargingCause__FRCQ25x_std29allocator_16CRechargingCause_(x_std::vector<int>* self) { return self->init(); }
 
 void push_back__Q25x_std66vector_16CRechargingCause_Q25x_std29allocator_16CRechargingCause__FRC16CRechargingCause(x_std::vector<Pair>* self, const Pair& value) {
     if (self->capacity <= self->last)
-        fn_8022A95C(self, self->size() + 1);
+        reserve__Q25x_std66vector_16CRechargingCause_Q25x_std29allocator_16CRechargingCause__FUi(self, self->size() + 1);
     self->append(value);
 }
 
-x_std::vector<int>* fn_0x8022AFA4(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std44vector_P5CLink_Q25x_std18allocator_P5CLink__FRCQ25x_std18allocator_P5CLink_(x_std::vector<int>* self) { return self->init(); }
 
 // 0x8022AFCC: insert one value before a position
 int* insert__Q25x_std44vector_P5CLink_Q25x_std18allocator_P5CLink__FPP5CLinkRCP5CLink(x_std::vector<int>* self, int* position, const int& value) {
     unsigned int index = position - self->first;
-    fn_0x8022AA88(self, index, 1, value);
+    insert__Q25x_std44vector_P5CLink_Q25x_std18allocator_P5CLink__FUiUiRCP5CLink(self, index, 1, value);
     return self->first + index;
 }
 
 void push_back__Q25x_std44vector_P5CLink_Q25x_std18allocator_P5CLink__FRCP5CLink(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
-        fn_0x8022ADD0(self, self->size() + 1);
+        reserve__Q25x_std44vector_P5CLink_Q25x_std18allocator_P5CLink__FUi(self, self->size() + 1);
     self->append(value);
 }
 
@@ -65,43 +65,43 @@ int fn_8022B100() { return 1; }
 
 Pair* erase__Q25x_std66vector_16CRechargingCause_Q25x_std29allocator_16CRechargingCause__FP16CRechargingCause(x_std::vector<Pair>* self, Pair* position) { return self->erase(position); }
 
-void fn_0x8022B1A4(x_std::vector<int>* self, int flags) {
+void __dt__Q25x_std68vector_P16CLinkConditional_Q25x_std30allocator_P16CLinkConditional__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
 }
 
-void fn_8022B240(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std68vector_P16CLinkConditional_Q25x_std30allocator_P16CLinkConditional__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
 x_std::vector<int>* __ct__Q25x_std68vector_P16CLinkConditional_Q25x_std30allocator_P16CLinkConditional__FRCQ25x_std30allocator_P16CLinkConditional_(x_std::vector<int>* self) { return self->init(); }
 
-void fn_0x8022B38C(x_std::vector<int>* self) { self->pop_back(); }
+void pop_back__Q25x_std68vector_P16CLinkConditional_Q25x_std30allocator_P16CLinkConditional__Fv(x_std::vector<int>* self) { self->pop_back(); }
 
 void push_back__Q25x_std68vector_P16CLinkConditional_Q25x_std30allocator_P16CLinkConditional__FRCP16CLinkConditional(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
-        fn_8022B240(self, self->size() + 1);
+        reserve__Q25x_std68vector_P16CLinkConditional_Q25x_std30allocator_P16CLinkConditional__FUi(self, self->size() + 1);
     self->append(value);
 }
 
-void fn_0x8022B40C(x_std::vector<int>* self, int flags) {
+void __dt__Q25x_std56vector_P10CLinkEvent_Q25x_std24allocator_P10CLinkEvent__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
 }
 
-void fn_0x8022B4A8(x_std::vector<int>* self, int flags) {
+void __dt__Q25x_std66vector_P15CLinkEventState_Q25x_std29allocator_P15CLinkEventState__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
 }
 
-void fn_8022B544(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std66vector_P15CLinkEventState_Q25x_std29allocator_P15CLinkEventState__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
 x_std::vector<int>* __ct__Q25x_std66vector_P15CLinkEventState_Q25x_std29allocator_P15CLinkEventState__FRCQ25x_std29allocator_P15CLinkEventState_(x_std::vector<int>* self) { return self->init(); }
 
 void push_back__Q25x_std66vector_P15CLinkEventState_Q25x_std29allocator_P15CLinkEventState__FRCP15CLinkEventState(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
-        fn_8022B544(self, self->size() + 1);
+        reserve__Q25x_std66vector_P15CLinkEventState_Q25x_std29allocator_P15CLinkEventState__FUi(self, self->size() + 1);
     self->append(value);
 }
 
@@ -109,11 +109,11 @@ int* erase__Q25x_std56vector_P10CLinkEvent_Q25x_std24allocator_P10CLinkEvent__FP
 
 x_std::vector<int>* __ct__Q25x_std56vector_P10CLinkEvent_Q25x_std24allocator_P10CLinkEvent__FRCQ25x_std24allocator_P10CLinkEvent_(x_std::vector<int>* self) { return self->init(); }
 
-void fn_0x8022B7BC(x_std::vector<int>* self) { self->pop_back(); }
+void pop_back__Q25x_std56vector_P10CLinkEvent_Q25x_std24allocator_P10CLinkEvent__Fv(x_std::vector<int>* self) { self->pop_back(); }
 
 int* erase__Q25x_std66vector_P15CLinkEventState_Q25x_std29allocator_P15CLinkEventState__FPP15CLinkEventState(x_std::vector<int>* self, int* position) { return self->erase(position); }
 
-void fn_0x8022B860(x_std::vector<int>* self) { self->pop_back(); }
+void pop_back__Q25x_std66vector_P15CLinkEventState_Q25x_std29allocator_P15CLinkEventState__Fv(x_std::vector<int>* self) { self->pop_back(); }
 
 void push_back__Q25x_std56vector_P10CLinkEvent_Q25x_std24allocator_P10CLinkEvent__FRCP10CLinkEvent(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)

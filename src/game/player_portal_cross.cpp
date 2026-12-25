@@ -33,7 +33,7 @@ void SetGridPlacements__6CActorFv(CActor*);
 CMicrophone* Microphone__6CLevelCFi(const CLevel*, int);
 void fn_80050BD4(CLevel*, CMicrophone*);
 void SetupMicrophone__12CJinxedLevelFv(CLevel*);                       // CJinxedLevel::SetupMicrophone
-void fn_8020EA20(void*, CPlayerObject*, int, CRange, int);  // CInterestManager::Initialize
+void Initialize__16CInterestManagerFP6CActori7vector2i(void*, CPlayerObject*, int, CRange, int);  // CInterestManager::Initialize
 const char* x_strstr__FPCcT0(const char*, const char*);
 vector3 UnscaledWorldPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
 CCinemaAI* MakeAI__13CVexxCinemaAIFP13CPlayerObjectRC7vector3(CPlayerObject*, const vector3&);     // CVexxCinemaAI::MakeAI
@@ -98,7 +98,7 @@ extern "C" void HandlePortalCrossed__13CPlayerObjectFP7CPortalP6CActor(CPlayerOb
         if (microphone) fn_80050BD4(portalLevel, microphone);
         if (!Microphone__6CLevelCFi(newLevel, 0)) SetupMicrophone__12CJinxedLevelFv(newLevel);
     }
-    fn_8020EA20(self->interest, self, 1, lbl_8031E3A0, 0);
+    Initialize__16CInterestManagerFP6CActori7vector2i(self->interest, self, 1, lbl_8031E3A0, 0);
     self->Physics()->velocity.x *= 0.4f;
     vector3& velocity = self->Physics()->velocity;
     velocity.z *= 0.4f;

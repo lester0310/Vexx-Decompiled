@@ -94,8 +94,8 @@ class CTextureResourceManager {
 public:
     typedef CResourceHandle<CTextureResourceManager> Handle;
 
-    Handle Get(const char* name) __asm__("fn_80228A98");
-    void Release(void* resource) __asm__("fn_0x80229BAC");
+    Handle Get(const char* name) __asm__("LoadResource__27TResourceManager_8x_bitmap_FPCc");
+    void Release(void* resource) __asm__("DelReference__27TResourceManager_8x_bitmap_FUi");
     unsigned int LoadPak(const char* name, CLevel* level) __asm__("LoadResourcePakFile__27TResourceManager_8x_bitmap_FPcUi");
     void UnloadPak(unsigned int pak) __asm__("UnLoadResourcePakFile__27TResourceManager_8x_bitmap_FUi");
 };
@@ -105,7 +105,7 @@ public:
     typedef CResourceHandle<CMeshResourceManager> Handle;
 
     Handle Get(const char* name, int, int, int) __asm__("LoadResources__24CGeometryResourceManagerFPCciScb");
-    void Release(void* resource) __asm__("fn_0x80229CF8");
+    void Release(void* resource) __asm__("DelReference__38TResourceManager_18CGeometryResources_FUi");
 };
 
 class CAnimResourceManager {
@@ -113,7 +113,7 @@ public:
     typedef CResourceHandle<CAnimResourceManager> Handle;
 
     Handle Get(const char* name) __asm__("LoadResource__42TResourceManager_Q24Anim15CSkeletonStream_FPCc");
-    void Release(void* resource) __asm__("fn_0x80229E44");
+    void Release(void* resource) __asm__("DelReference__42TResourceManager_Q24Anim15CSkeletonStream_FUi");
     unsigned int LoadPak(const char* name, CLevel* level) __asm__("LoadResourcePakFile__42TResourceManager_Q24Anim15CSkeletonStream_FPcUi");
     void UnloadPak(unsigned int pak) __asm__("UnLoadResourcePakFile__42TResourceManager_Q24Anim15CSkeletonStream_FUi");
 };
@@ -122,8 +122,8 @@ class CSkeletonResourceManager {
 public:
     typedef CResourceHandle<CSkeletonResourceManager> Handle;
 
-    Handle Get(const char* name) __asm__("fn_80229600");
-    void Release(void* resource) __asm__("fn_0x80229F90");
+    Handle Get(const char* name) __asm__("LoadResource__40TResourceManager_Q25Morph12CMorphStream_FPCc");
+    void Release(void* resource) __asm__("DelReference__40TResourceManager_Q25Morph12CMorphStream_FUi");
 };
 
 class CResourceCacheManager {

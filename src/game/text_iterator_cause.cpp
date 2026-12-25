@@ -28,7 +28,7 @@ extern const void* lbl_802A633C;
 int x_stricmp__FPCcT0(const char*, const char*);
 int x_strnicmp__FPCcT0i(const char*, const char*, int);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const void*, void*);
-void fn_0x8022A12C(void*);
+void pop_back__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__Fv(void*);
 int Text__10CTextGroupCFUs(void*, int);
 void SetTextId__7CTextIdFUi(void*, int);
 void* Find__11CTextGroupsCFPCc(void*, const char*);
@@ -90,7 +90,7 @@ void CTextIterator::HandleCause(int cause, void* actor, const char* name) {
                     found = 1;
                 } else {
                     *(int*)(self + 0x28C) = *(int*)((char*)end - 4);
-                    fn_0x8022A12C(self + 0x27C);
+                    pop_back__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__Fv(self + 0x27C);
                     if (Text__10CTextGroupCFUs(*(void**)((char*)_g_Game + 0xC4), *(int*)(self + 0x28C)) != 0) {
                         char* vtable = *(char**)(a + 0x260);
                         short offset = *(short*)(vtable + 0x68);

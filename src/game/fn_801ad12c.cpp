@@ -10,8 +10,8 @@ extern "C" {
 extern const float lbl_802810B8;
 
 int list_size_safe(void* list);
-MiniCamIterator fn_802545F8(void* list);
-MiniCamIterator fn_80254608(void* list);
+MiniCamIterator begin__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___Fv(void* list);
+MiniCamIterator end__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___Fv(void* list);
 void* Info_safe(void* iterator);
 
 float MaxActorScreenCoord__23CMiniGameCameraBehaviorFv(char* self);
@@ -27,12 +27,12 @@ extern "C" float MaxActorScreenCoord__23CMiniGameCameraBehaviorFv(char* self)
     {
         IteratorFrame frame;
         MiniCamIterator* current;
-        do { current = new (&frame.it) MiniCamIterator(fn_802545F8(list)); } while (0);
+        do { current = new (&frame.it) MiniCamIterator(begin__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___Fv(list)); } while (0);
         do { endList = list; } while (0);
 
         for (;;)
         {
-            MiniCamIterator* finish = new (&frame.end) MiniCamIterator(fn_80254608(endList));
+            MiniCamIterator* finish = new (&frame.end) MiniCamIterator(end__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___Fv(endList));
             bool more = (frame.it.node != frame.end.node);
             if (!more)
                 break;

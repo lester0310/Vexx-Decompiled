@@ -12,7 +12,7 @@ void sym_CRex_EnterReturnMode(Creature* self) {
 }
 
 // 0x801DA270 (244 bytes)
-void fn_801DA270(Watcher* self, float time) {
+void GuardRoom__4CRexFf(Watcher* self, float time) {
     Creature* player = Player(self);
     if (self->mustClear) {
         self->mustClear = 0;
@@ -23,7 +23,7 @@ void fn_801DA270(Watcher* self, float time) {
     if (self->active && !player->IsDead()) {
         if (self->waiting)
             self->waiting = reinterpret_cast<PlayerState*>(player)->word2124 == 0;
-        fn_801D99F0(self, time);
+        ChasePlayer__4CRexFf(self, time);
     } else {
         self->waiting = 1;
         Patrol__4CRexFv(self);

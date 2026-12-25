@@ -23,7 +23,7 @@ void AdvanceAttackMode__7CPuggleFf(Creature* self, float time) {
 
 // 0x801D796C (236 bytes)
 // Aims beyond the player.
-void fn_801D796C(Creature* self) {
+void EnterChargeMode__7CPuggleFv(Creature* self) {
     const float beyond = 1.5f;
     Vec3 way = Player(self)->Position() - self->Position();
     Vec3 point(way.x * beyond + Player(self)->position.x, Player(self)->Position().y, way.z * beyond + Player(self)->position.z);
@@ -31,7 +31,7 @@ void fn_801D796C(Creature* self) {
 }
 
 // 0x801D7A58 (576 bytes)
-void fn_801D7A58(Creature* self) {
+void AdvanceChargeMode__7CPuggleFf(Creature* self) {
     if (!IsAttackable(Player(self))) {
         self->V76(1);
         return;
@@ -50,7 +50,7 @@ void fn_801D7A58(Creature* self) {
 }
 
 // 0x801D7C98 (452 bytes)
-void fn_801D7C98(Creature* self) {
+void AdvanceMissedMode__7CPuggleFf(Creature* self) {
     static float minimumCosine = x_cos__Ff(0.2617994f);
     Vec3 forward = ForwardInWorld__6CActorCFv(self);
     Vec3 way = Player(self)->position;
@@ -73,12 +73,12 @@ const char* ModeHierarchy__7CPuggleCFv() {
 
 // 0x801D7E74 (32 bytes)
 void fn_801D7E74(Creature* self) {
-    fn_801D80A8(self);
+    EnterMissedMode__7CPuggleFv(self);
 }
 
 // 0x801D7E94 (32 bytes)
 void fn_801D7E94(Creature* self) {
-    fn_801D7C98(self);
+    AdvanceMissedMode__7CPuggleFf(self);
 }
 
 // 0x801D7EB4 (4 bytes)
@@ -87,12 +87,12 @@ void fn_801D7EB4() {
 
 // 0x801D7EB8 (32 bytes)
 void fn_801D7EB8(Creature* self) {
-    fn_801D796C(self);
+    EnterChargeMode__7CPuggleFv(self);
 }
 
 // 0x801D7ED8 (32 bytes)
 void fn_801D7ED8(Creature* self) {
-    fn_801D7A58(self);
+    AdvanceChargeMode__7CPuggleFf(self);
 }
 
 // 0x801D7EF8 (4 bytes)
@@ -125,7 +125,7 @@ int ParseProperty__7CPuggleFR15CTextFileParser(Creature* self, TextFileParser* p
 }
 
 // 0x801D8008 (68 bytes)
-int fn_801D8008(Creature* self) {
+int BounceAndDamagePlayerOnCollision__7CPuggleCFv(Creature* self) {
     return ModeNumber(self) == 19 || ModeNumber(self) == 5;
 }
 
@@ -138,7 +138,7 @@ CreatureTable* Make__7CPuggleFPCcPCcPCc(int type, int name, int file) {
 }
 
 // 0x801D80A8 (72 bytes)
-void fn_801D80A8(Creature* self) {
+void EnterMissedMode__7CPuggleFv(Creature* self) {
     ResetTargets__10CGeneralAiFv(self);
     fn_801D3518(&self->target1368, Player(self));
 }

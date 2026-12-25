@@ -474,13 +474,13 @@ void __dt__20CPortalManagerHelperFv(Argument0_fn_801F76AC*, int);
 void __dt__5CMeshFv(Argument0_fn_801FA7FC*, int);
 void __dt__13CMeshResourceFv(void*, int);
 int __ct__28CSuckHoleFullscreenEffectPS2Fff(Argument0_fn_801F47F0*, float, float);
-int fn_801F5804(Argument0_fn_801F5804*);
+int __ct__29CWaterWarpFullscreenEffectPS2Fv(Argument0_fn_801F5804*);
 int fn_801F5930(Result___nw__FUi*);
 void fn_801F6D08();
 void fn_801F6D4C(Argument0_fn_801F6D4C*);
 void fn_801F86B4(Argument0_fn_801FA5E8*);
 
-void fn_801FA638(Argument0_fn_801FA638*);
+void Initialize__19CStaticMeshResourceFv(Argument0_fn_801FA638*);
 int fn_801FA7B8(Argument0_fn_801FA7B8*, Argument0_fn_801F7B18*);
 void fn_801FA84C(void*);
 void fn_801FA850();
@@ -1400,7 +1400,7 @@ extern const float lbl_8028A100;
 extern const float lbl_8028A104;
 extern const float lbl_8028A108[256];
 int sym_CPrecisePathFollower_IsEmpty(CacheManager*);
-int* fn_80239EFC(CacheManager*);
+int* top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(CacheManager*);
 int sym_CMesh_GetShadowType(StaticMesh*);
 void sym_CMaterialManager_DeferredPreRender(MaterialManagerBase*);
 int sym_CLoadParticle_FindTexSetNumList(void*, const x_std::string&);
@@ -1472,7 +1472,7 @@ int __ct__14CWaterMeshBaseFv(void*);
 int __ct__22CWaterMeshBaseResourceFP3IffP14CWaterMeshBase(void*, int, void*, int);
 int __ct__22CWaterMeshBaseResourceFP14CWaterMeshBase(void*, void*);
 void __dt__22CWaterMeshBaseResourceFv(void*, int);
-WaterResource* fn_801FBE14(WaterResource*, int, void*, int);
+WaterResource* __ct__18CWaterMeshResourceFP3IffP10CWaterMeshSc(WaterResource*, int, void*, int);
 WaterResource* __ct__18CWaterMeshResourceFP10CWaterMesh(WaterResource*, void*);
 void Load__18CWaterMeshResourceFP3IffSc(WaterResource*, int, int);
 int fn_8003C0AC(char*, const char*, struct PlatformVaState*);
@@ -1512,7 +1512,7 @@ inline MeshLod::~MeshLod() {
 
 inline void* CacheManager::AllocateCounted(int size, const char* file, int line) {
     void* handle = Allocate(size, file, line);
-    if (!sym_CPrecisePathFollower_IsEmpty(this)) *fn_80239EFC(this) += size;
+    if (!sym_CPrecisePathFollower_IsEmpty(this)) *top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(this) += size;
     return handle;
 }
 

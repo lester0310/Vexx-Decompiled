@@ -21,8 +21,8 @@ void EnterAttackMode__6CFlinkFv(Carrier* self) {
     self->offset -= self->Position();
     Vec3 point = DropPoint(self)->position;
     point.y += distance(self->offset.y) + 3.0f;
-    fn_801D3550(&self->target, point);
-    fn_801D3550(&self->target1368, point);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target, point);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(&self->target1368, point);
     BeginDangling__13CPlayerObjectFP6CActori(Player(self), self, 1);
     RemovePublicSetting__6CActorFQ26CActor17PublicSettingType(Player(self), 0x40000);
     self->liftTime = -1.0f;

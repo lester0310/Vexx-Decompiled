@@ -16,7 +16,7 @@ void readS32__3IffFPii(Iff*, void*, int);
 int x_memcpy_pointer(void*, const void*, unsigned int); // returning int gives the argument order
 void Load__20CCollisionOctreeNodeFRCQ220CCollisionFileFormat17COctreeNodeFormatPCQ215CollisionOctree5CFacePPCQ215CollisionOctree5CFace(COctreeNode*, const COctreeNodeFormat&, CFace**); // loads the node's faces
 int fn_8024772C();                                                 // packed size of the flags
-void fn_802478B8(COctreeNode*, int octant, COctreeNode* child);    // changes a child
+void ChangeChild__37COneWayOctree_20CCollisionOctreeNode_F7COctantP37COneWayOctree_20CCollisionOctreeNode_(COctreeNode*, int octant, COctreeNode* child);    // changes a child
 }
 
 struct ZeroPair {
@@ -79,7 +79,7 @@ struct COctreeNode {
     char m_data[68];
 
     COctreeNode() __asm__("fn_802477E8");
-    ~COctreeNode(); // fn_8024783C
+    ~COctreeNode(); // __dt__37COneWayOctree_20CCollisionOctreeNode_Fv
 };
 
 struct CCollisionOctree {
@@ -130,7 +130,7 @@ extern "C" void LoadOctreeNodes__16CCollisionOctreeFP3Iff(CCollisionOctree* self
                         index = Read16(child);
                         child += 2;
                     }
-                    fn_802478B8(node, octant, &self->m_nodes[index]);
+                    ChangeChild__37COneWayOctree_20CCollisionOctreeNode_F7COctantP37COneWayOctree_20CCollisionOctreeNode_(node, octant, &self->m_nodes[index]);
                 }
             }
         }

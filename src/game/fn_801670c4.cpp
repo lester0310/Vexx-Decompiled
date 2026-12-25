@@ -1,12 +1,12 @@
 // Vexx (GJXP51)
 extern "C" {
-void fn_802243C0(void*, int);
-void fn_802507A4(void*, int);
+void __dt__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(void*, int);
+void __dt__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__Fv(void*, int);
 void __builtin_delete(void*);
 
 void __dt__20CRecentPlayerAttacksFv(char* self, int flags) {
-    fn_802243C0(self + 0x10, 2);
-    fn_802507A4(self, 2);
+    __dt__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv(self + 0x10, 2);
+    __dt__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__Fv(self, 2);
     if (flags & 1) {
         __builtin_delete(self);
     }

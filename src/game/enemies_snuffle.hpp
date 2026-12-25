@@ -298,7 +298,7 @@ void sym_CActor_SetAnimationMultiplier(ActorBase*, int, float);
 const char* actorIdText(ActorBase*);
 int updateAnimation(SimpleAnimation*, Vec3&, Turning&, float) __asm__("sym_CSimpleAnimation_Update");
 CreatureAnimations* constructAnimations(void*) __asm__("sym_CTestPathFollower_Stop");
-BlockingTask* constructTask(void*) __asm__("fn_80218D2C");
+BlockingTask* constructTask(void*) __asm__("__ct__18CCollisionTestTaskFv");
 
 int FindRegions__6CLevelCFR23CQuickVector_P7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(const Level*, QuickVector<Region*>&, const Vec3&, const void*, const ActorBase*);
 void AddExpensiveTask__6CLevelFP11CSimpleTaskiP6CActor(Level*, Task*, int, ActorBase*);
@@ -323,9 +323,9 @@ void setOverlayList(ActorBase*, OverlayItem*) __asm__("CCreature_SetAnimationOve
 void PlayAnimationOverlay__9CCreatureFQ226CCreatureAnimationOverlays6IdTypefQ24Anim9ePlayMode(ActorBase*, int animation, float speed, int flags);
 unsigned char MakeNextInfrequentUpdateMask__9CCreatureFv();
 void __dt__26CCreatureAnimationOverlaysFv(CreatureAnimations*, int);
-ActorTarget* fn_801D3410(ActorTarget*);
+ActorTarget* __ct__Q210CGeneralAi7CTargetFv(ActorTarget*);
 void __dt__16CSimpleAnimationFv(SimpleAnimation*, int);
-void fn_80219054(BlockingTask*, Level*, ActorBase* from, const Vec3&, ActorBase* to, const Vec3&, float radius, int flags);
+void Set__18CCollisionTestTaskFP6CLevelP6CActorRC7vector3P6CActorRC7vector3fi(BlockingTask*, Level*, ActorBase* from, const Vec3&, ActorBase* to, const Vec3&, float radius, int flags);
 void fn_80226014(float* first, float* last, const float& value);
 void fn_802553F0(int* first, int* last, const int& value);
 ModeTimeRanges* fn_801C356C(ModeTimeRanges*);

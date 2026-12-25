@@ -23,7 +23,7 @@ void readS16__3IffFPsi(void*, short*, int);
 void readU32__3IffFPUii(void*, unsigned*, int);
 void readS32__3IffFPii(void*, void*, int);
 void x_printf__FPCce(const char*, ...);
-void fn_801FC040(const char*, ...);
+void Log__FPCce(const char*, ...);
 void ReportSeriousError__5CGameFPCce(void*, const char*, ...);
 unsigned fn_800FDF5C(AnimationCache*);
 
@@ -106,7 +106,7 @@ int Load__Q25Morph12CMorphStreamFR3Iff(MorphStream* stream, MorphIff* iff) {
         exitChunk__3IffFv(iff);
         stream->key = reinterpret_cast<void*>(fn_800FDF5C(lbl_802A6348));
     } else {
-        fn_801FC040(lbl_8026AF90, iff->file, stream->encoding);
+        Log__FPCce(lbl_8026AF90, iff->file, stream->encoding);
         return 0;
     }
     exitForm__3IffPointer(iff);

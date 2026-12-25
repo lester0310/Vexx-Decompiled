@@ -14,7 +14,7 @@ extern const float lbl_802819D0; // 2.0944f
 extern const float lbl_802819D4; // 4.18879f
 
 float x_frand__Fff(float lo, float hi);
-float fn_801D3288(void* sub);
+float ComputeAngleBetween__13CAngleBetweenCFv(void* sub);
 void DoBellyBounce__Q26Bosses5CSumoFv(void* self);
 void fn_801CE574(void* self, void* arg1, int arg2, void* arg3);
 
@@ -33,7 +33,7 @@ static inline int AngleInRange(char* self, float zero) {
     char* sub = self + 0x5E4;
     float ang = *(float*)(sub + 0x0C);
     if (ang < zero)
-        ang = fn_801D3288(sub);
+        ang = ComputeAngleBetween__13CAngleBetweenCFv(sub);
     int ok = 0;
     if (ang > lbl_802819D0 && ang < lbl_802819D4)
         ok = 1;

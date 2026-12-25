@@ -14,7 +14,7 @@ void CalculateAirborneMovement__13CPlayerObjectFfi(void*, int);
 void CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv(void*);
 float x_1oversqrt__Ff(float);
 void fn_8017A108(void*, float);
-int fn_80251790(void*, int);
+int IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(void*, int);
 void AddPhysics__6CActorFv(void*);
 extern vector3 m_ZeroVector__6CActor;
 void PlayAnyModeAnimationFrom__6CActorFi(void*, int);
@@ -106,7 +106,7 @@ void fn_8016D960(char* self, float dt) {
 
     {
         if ((*(int*)(self + 2668) & 2) != 0) {
-            if (fn_80251790(self + 1328, 0) == 0) {
+            if (IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(self + 1328, 0) == 0) {
                 if (*(void**)(self + 276) == 0) {
                     AddPhysics__6CActorFv(self);
                 }

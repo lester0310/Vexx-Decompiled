@@ -10,7 +10,7 @@ extern const float lbl_80281574; // 100.0f
 
 void* Player__6CLevelCFi(void* level, int index);
 float x_1oversqrt__Ff(float x);
-void fn_801D3550(void* sub, const Vec3* vec);
+void Set__Q210CGeneralAi7CTargetFRC7vector3(void* sub, const Vec3* vec);
 
 void EnterLockedOnMode__Q26Bosses10CMummyBallFv(char* self) {
     Vec3 dst;
@@ -68,7 +68,7 @@ void EnterLockedOnMode__Q26Bosses10CMummyBallFv(char* self) {
     }
 
     Vec3* result = &dst;
-    fn_801D3550(self + 0x53C, result);
-    fn_801D3550(self + 0x558, result);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(self + 0x53C, result);
+    Set__Q210CGeneralAi7CTargetFRC7vector3(self + 0x558, result);
 }
 }

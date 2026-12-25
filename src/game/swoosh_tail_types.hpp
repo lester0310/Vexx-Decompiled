@@ -8,7 +8,7 @@ class CMemoryManager;
 extern "C" {
 void fn_80239E6C(CMemoryManager*, const int&);
 int IsEmptySizes(CMemoryManager*);                  // CPrecisePathFollower::IsEmpty, the same code
-int* fn_80239EFC(CMemoryManager*);
+int* top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(CMemoryManager*);
 void fn_80239DF8(CMemoryManager*);
 }
 
@@ -25,14 +25,14 @@ public:
     virtual void Slot56();          // purpose unknown
     void BeginCount() { fn_80239E6C(this, 0); }
     int EndCount() {
-        int bytes = *fn_80239EFC(this);
+        int bytes = *top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(this);
         fn_80239DF8(this);
         return bytes;
     }
     void* Allocate(unsigned int size) {
         void* handle = AllocateMemory(size, 0, 0);
         if (!IsEmptySizes(this))
-            *fn_80239EFC(this) += size;
+            *top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv(this) += size;
         return handle;
     }
 };

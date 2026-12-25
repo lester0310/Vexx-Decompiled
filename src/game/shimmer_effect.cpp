@@ -27,7 +27,7 @@ int sym_ct__17CShimmerEffectPS2FP6CLevelP8x_bitmap(Argument0___ct__17CShimmerEff
 }
 
 // 0x801F4344 (136 bytes)
-void fn_801F4344(Argument0_fn_801F4344* argument0, int argument1) {
+void __dt__17CShimmerEffectPS2Fv(Argument0_fn_801F4344* argument0, int argument1) {
     argument0->field32 = reinterpret_cast<int>(&lbl_802D16D8);
     if (lbl_802A7E40 == 0) {
         fn_801F6D08();

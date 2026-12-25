@@ -136,7 +136,7 @@ void fn_8019A14C(char*);
 void fn_80199CE0(char*);
 float x_1oversqrt__Ff(float);
 void __builtin_delete(void*);
-void fn_80250444(x_std::vector<Item40>*);
+void clear__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__Fv(x_std::vector<Item40>*);
 
 void fn_802505B0(x_std::vector<Item40>* self, unsigned int count) { self->reserve(count); }
 
@@ -150,8 +150,8 @@ int* fn_80250748(int* first, int* last, const int& value) {
 
 x_std::vector<int>* fn_8025077C(x_std::vector<int>* self) { return self->init(); }
 
-void fn_802507A4(x_std::vector<Item40>* self, int flags) {
-    fn_80250444(self);
+void __dt__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__Fv(x_std::vector<Item40>* self, int flags) {
+    clear__Q25x_std80vector_23CPlayerAttackDamageInfo_Q25x_std36allocator_23CPlayerAttackDamageInfo__Fv(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -165,7 +165,7 @@ void fn_80250810(x_std::vector<Item40>* self, const Item40& value) {
 
 void fn_802508EC(x_std::vector<InputState>* self) { self->clear(); }
 
-void fn_80250924(x_std::vector<Pair>* self, int flags) {
+void __dt__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__Fv(x_std::vector<Pair>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -186,7 +186,7 @@ void fn_80250DE0(x_std::vector<InputState>* self, unsigned int count, const Inpu
 }
 
 // 0x80250E5C: reports every event to the target; a handler can stop the round
-void fn_80250E5C(InputMap* self, InputTarget* target) {
+void UpdateObject__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFP13CPlayerObject(InputMap* self, InputTarget* target) {
     self->stopped = 0;
     if (target) {
         int i;
@@ -270,10 +270,10 @@ void Update__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction
         }
     }
     if (target)
-        fn_80250E5C(self, target);
+        UpdateObject__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFP13CPlayerObject(self, target);
 }
 
-void fn_8025134C(x_std::list<ActorLink>* self, const ActorLink& value) { self->remove(value); }
+void remove__Q25x_std66list_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FRC17safe_ptr_6CActor_(x_std::list<ActorLink>* self, const ActorLink& value) { self->remove(value); }
 
 void reserve__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FUi(x_std::vector<Pair>* self, unsigned int count) { self->reserve(count); }
 
@@ -320,7 +320,7 @@ Vec3 fn_802516EC(const Vec3& value) {
     return Vec3(lbl_8027CC6C, lbl_8027CC70, lbl_8027CC70);
 }
 
-int fn_80251790(InputMap* self, int id) {
+int IsActive__68CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_CFQ213CPlayerObject13ePlayerAction(InputMap* self, int id) {
     int found = -1;
     for (int i = 0; found < 0 && i < self->count; ++i) {
         if (self->events[i].id == id)
@@ -333,7 +333,7 @@ bool empty__Q25x_std66list_17safe_ptr_Q25x_std30allocator_17safe_ptr__CFv(const 
 
 void UNREF_5color___FRC5color() {}
 
-void fn_8025180C(x_std::vector<InputState>* self, int flags) {
+void __dt__Q25x_std204vector_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus_Q25x_std98allocator_Q268CJoystickHandler_13CPlayerObject_Q213CPlayerObject13ePlayerAction_i_13CActionStatus__Fv(x_std::vector<InputState>* self, int flags) {
     fn_802508EC(self);
     x_std::deallocate(self->first);
     if (flags & 1)
