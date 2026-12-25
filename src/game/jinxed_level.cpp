@@ -13,14 +13,7 @@
 enum LevelFlag { LEVEL_WORLD = 1, LEVEL_FRONT_END = 2, LEVEL_FREE_CAMERA = 16, LEVEL_KEEP = 256 };
 enum LevelState { STATE_STANDBY = 1, STATE_BIG = 16, STATE_TRAINING = 32 };
 
-struct CLevelProperties {
-    char unknown0[20];
-    int flags;  // 20
-    int state;  // 24
-    char unknown28[80];
-    int maxParticles;     // 108
-    int maxSwooshPoints;  // 112
-};
+
 struct CActorTree {
     CActor* first;
     int unknown4;
@@ -45,11 +38,11 @@ struct Color {
     }
     void Set(const RgbaColor& c) { Set(c.R(), c.G(), c.B(), c.A()); }
 };
-struct FlashSettings {
+struct CDeity {
     char unknown0[736];
     RgbaColor color;  // 736
 };
-struct ParticleManager {
+struct CParticleContainer {
     int unknown0;
     void* unknown4;
 };
@@ -70,56 +63,20 @@ public:
     CMicrophone(const char* name, const char*, const char*);
 };
 
-class CLevel {
-public:
-    char unknown0[44];
-    const char* fileName;         // 44
-    int id;                       // 48
-    CLevelProperties properties;  // 52
-    char unknown168[4];
-    CActorTree* actors;  // 172
-    char unknown176[216];
-    unsigned int updates;  // 392
-    char unknown396[20];
-    FlashSettings* flash;  // 416
-    CGeneralClock* clock;  // 420
-    char unknown424[68];
-    ParticleManager* particles;  // 492
-    char unknown496[324];
-    int parentLevel;  // 820
-    char unknown824[24];
-    unsigned char hasOwnCamera;  // 848
-    char unknown849[11];
-    // 860: virtual table
-    CLevel(const char* name);
-    virtual void Reload(int);
-    virtual ~CLevel();
-    virtual void Setup();
-    virtual void InitializeParticleSystem();
-    virtual void EnableParticleSystem();
-    virtual void Update(float dt);
-    virtual void SetStandby(int);
-    virtual void PrepareForLoad(int, const char* name);
-    virtual void Render();
+#include "game/level.hpp"
 
-    int Flags() const;            // out of line
-    void SetState(int state);     // out of line
-    void SetClock(CGeneralClock*);
-    void SetCamera(CJinxedCamera*);
-    void SetIsPortalTarget(int);
-    int IsActive() const {
-        if (properties.state & STATE_STANDBY) return false;
-        return true;
-    }
-    int CanMoveToStandby() const {
-        int flags = properties.flags;
-        int state = properties.state;
-        if ((flags & LEVEL_WORLD) == 0) return false;
-        if ((flags & LEVEL_KEEP) != 0) return false;
-        if (state & STATE_STANDBY) return false;
-        return true;
-    }
-};
+inline int IsActive(const CLevel* level) {
+    if (level->m_properties.m_state & STATE_STANDBY) return false;
+    return true;
+}
+inline int CanMoveToStandby(const CLevel* level) {
+    int flags = level->m_properties.m_flags;
+    int state = level->m_properties.m_state;
+    if ((flags & LEVEL_WORLD) == 0) return false;
+    if ((flags & LEVEL_KEEP) != 0) return false;
+    if (state & STATE_STANDBY) return false;
+    return true;
+}
 
 struct ListAllocator { ListAllocator() {} };
 // x_std::list<safe_ptr<CActor> > and x_std::vector<vector3>. Their members are out of line, in the container units.
@@ -248,7 +205,7 @@ static inline void SetupClock(CLevel* self) {
 }
 static inline void SetupCamera(CLevel* self) {
     int players = PlayerCount__6CLevelCFv(self);
-    if (players > 0 && !self->hasOwnCamera) {
+    if (players > 0 && !self->m_isPortalTarget) {
         CJinxedCamera* camera = new CJinxedCamera("JinxedCamera", 0, 0);
         SpawnActor__6CLevelFP6CActorP6CActor(self, camera, 0);
         self->SetCamera(camera);
@@ -261,7 +218,7 @@ static inline void SetupCamera(CLevel* self) {
 }
 static inline void SetupMicrophone(CLevel* self) {
     const char* name = "Microphone";
-    CActor* microphone = FirstActorByName__10CActorTreeCFPCc(self->actors, name).actor;
+    CActor* microphone = FirstActorByName__10CActorTreeCFPCc(self->m_actors, name).actor;
     if (!microphone) {
         microphone = new CMicrophone(name, 0, 0);
         SpawnActor__6CLevelFP6CActorP6CActor(self, microphone, 0);
@@ -362,53 +319,53 @@ extern "C" {
 // CJinxedLevel::EnableParticleSystem: sets the particle limits for the game mode and the size of the level.
 void EnableParticleSystem__12CJinxedLevelFv(CJinxedLevel* self) {
     const ModeParticleLimits& row = lbl_802739B0[_g_Game->mode->mode];
-    CLevelProperties& properties = self->properties;
+    CLevelProperties& properties = self->m_properties;
     bool big = false;
     int world;
-    if ((world = self->Flags() & LEVEL_WORLD) && IsBigLevel(self->fileName)) big = true;
+    if ((world = self->Flags() & LEVEL_WORLD) && IsBigLevel(self->m_name)) big = true;
     ParticleLimits limits = !world ? row.other : (big ? row.big : row.world);
-    if (properties.maxParticles <= 0) properties.maxParticles = limits.particles;
-    if (properties.maxSwooshPoints <= 0) properties.maxSwooshPoints = limits.swooshPoints;
+    if (properties.m_particleLimit <= 0) properties.m_particleLimit = limits.particles;
+    if (properties.m_swooshLimit <= 0) properties.m_swooshLimit = limits.swooshPoints;
     if (world) {
-        properties.maxParticles = fn_80225DFC(properties.maxParticles, limits.particles);
-        properties.maxSwooshPoints = fn_80225DFC(properties.maxSwooshPoints, limits.swooshPoints);
+        properties.m_particleLimit = fn_80225DFC(properties.m_particleLimit, limits.particles);
+        properties.m_swooshLimit = fn_80225DFC(properties.m_swooshLimit, limits.swooshPoints);
     }
-    x_printf__FPCce("Particle limits: %i particles, %i swoosh points\n", properties.maxParticles, properties.maxSwooshPoints);
+    x_printf__FPCce("Particle limits: %i particles, %i swoosh points\n", properties.m_particleLimit, properties.m_swooshLimit);
     EnableParticleSystem__6CLevelFv(self);
-    SetMemory__15CParticleSystemFP21CParticleSystemMemory(self->particles->unknown4, _g_JinxedGame->slot52());
+    SetMemory__15CParticleSystemFP21CParticleSystemMemory(self->m_particles->unknown4, _g_JinxedGame->slot52());
 }
 
 // 0x8015705C
 void Setup__12CJinxedLevelFv(CJinxedLevel* self) {
     CJinxedGame* game = _g_JinxedGame;
-    bool standby = self->properties.state & STATE_STANDBY;
-    if (IsWorldLevel(self->fileName))
-        self->SetState(self->properties.state | STATE_BIG);
-    else if (IsTrainingLevel(self->fileName))
-        self->SetState(self->properties.state | STATE_TRAINING);
+    bool standby = self->m_properties.m_state & STATE_STANDBY;
+    if (IsWorldLevel(self->m_name))
+        self->SetState(self->m_properties.m_state | STATE_BIG);
+    else if (IsTrainingLevel(self->m_name))
+        self->SetState(self->m_properties.m_state | STATE_TRAINING);
     if (standby) {
         char path[260];
         GetDataFileName__5CGameCFPCcPc(_g_Game, lbl_80274118, path);
         void* info = AddTypeInfoFromFile__14CActorTypeListFPCc(game->actorTypes, path);
         if (info) AddReference__14CActorTypeInfoCFPC6CLevel(info, self);
     }
-    if (self->parentLevel) {
+    if (self->m_parentId) {
         const bool world = (self->Flags() & LEVEL_WORLD) && !standby;
-        const bool popup = !world && x_strstr(self->fileName, "darbypopuphead.atr");
+        const bool popup = !world && x_strstr(self->m_name, "darbypopuphead.atr");
         if (world || popup) {
-            CLevel* parent = FindLevelById__5CGameFi(game, self->parentLevel);
+            CLevel* parent = FindLevelById__5CGameFi(game, self->m_parentId);
             bool parentActive = false;
-            if (parent && (parent->Flags() & LEVEL_WORLD)) parentActive = parent->IsActive();
-            if (parentActive || popup) fn_800525D8(parent, self->id);
+            if (parent && (parent->Flags() & LEVEL_WORLD)) parentActive = IsActive(parent);
+            if (parentActive || popup) fn_800525D8(parent, self->m_id);
         }
     }
     x_srand(x_rand2(0, 0x7FFFFFFF) ^ game->frame);
     SetupClock(self);
     SetupCamera(self);
     SetupMicrophone(self);
-    if (self->properties.flags & LEVEL_WORLD) {
+    if (self->m_properties.m_flags & LEVEL_WORLD) {
         Color color(0.0f, 0.0f, 0.0f, 1.0f);
-        if (self->flash) color.Set(self->flash->color);
+        if (self->m_deity) color.Set(self->m_deity->color);
         ActivateScreenFlash__6CLevelFffffffffRC7vector3PC7CCamera(self, color.r, color.g, color.b, 1.0f, 0.0f, 0.0f, 1.0f, 0.0f,
                     vector3(0.0f, 0.0f, 0.0f), 0);
         CActor* administrator = CreateActor__6CLevelCFPCcPCc(self, "Admin", lbl_80273E14);
@@ -421,7 +378,7 @@ void Setup__12CJinxedLevelFv(CJinxedLevel* self) {
     Setup__6CLevelFv(self);
     if (game->levelEntryTasks) CLevelEntryTask__Execute(game->levelEntryTasks, self);
     if (self->Flags() & LEVEL_FRONT_END) {
-        CConstDeepIterator actor(self->actors->count ? self->actors->first : 0);
+        CConstDeepIterator actor(self->m_actors->count ? self->m_actors->first : 0);
         for (; !actor.AtEnd(); __pp__Q210CActorTree18CConstDeepIteratorFv(&actor))
             AddPublicSetting__6CActorFQ26CActor17PublicSettingType(actor.actor, 0x80000);
     }
@@ -436,20 +393,20 @@ void Update__12CJinxedLevelFf(CJinxedLevel* self, float dt) {
         CJinxedLevel__PrepareForPlayerEntry(self);
     }
     if (!self->playerEntered) {
-        int world = WorldNumber(self->fileName);
+        int world = WorldNumber(self->m_name);
         if (world) {
             struct History { char unknown0[20]; short id; };
             int item = (static_cast<History*>(GameHistory__11CJinxedGameCFv(_g_JinxedGame))->id << 16) | 52;
             SetHistoryItem__5CGameFUiiiiiP6CLevel(_g_JinxedGame, item, world, 0, 0, 1, self);
         }
-        if (self->updates > 1 && Player__6CLevelCFi(self, 0)) {
+        if (self->m_frame > 1 && Player__6CLevelCFi(self, 0)) {
             int trigger = 512;
             TriggerLinks__6CLevelFsP6CActorPCv(self, 28, 0, &trigger);
             self->playerEntered = 1;
             if ((self->Flags() & LEVEL_WORLD) && !(self->Flags() & LEVEL_FREE_CAMERA))
                 fn_801591F0(_g_JinxedGame->worldActor, self);
         }
-    } else if (!self->cameraEntered && self->updates > 2 && Player__6CLevelCFi(self, 0) && Camera__6CLevelCFi(self, 0)) {
+    } else if (!self->cameraEntered && self->m_frame > 2 && Player__6CLevelCFi(self, 0) && Camera__6CLevelCFi(self, 0)) {
         int trigger = 1024;
         TriggerLinks__6CLevelFsP6CActorPCv(self, 28, 0, &trigger);
         if (!Microphone__6CLevelCFi(self, 0)) SetupMicrophone(self);
@@ -457,10 +414,10 @@ void Update__12CJinxedLevelFf(CJinxedLevel* self, float dt) {
     }
     switch (lbl_8030A8B0) {
     case 0: break;
-    case 1: Set__13CGeneralClockFfiii(self->clock, 0.0f, 0, 12, 0); break;
-    case 2: Set__13CGeneralClockFfiii(self->clock, 0.0f, 0, 18, 0); break;
-    case 3: Set__13CGeneralClockFfiii(self->clock, 0.0f, 0, 0, 0); break;
-    case 4: Set__13CGeneralClockFfiii(self->clock, 0.0f, 0, 6, 0); break;
+    case 1: Set__13CGeneralClockFfiii(self->m_clock, 0.0f, 0, 12, 0); break;
+    case 2: Set__13CGeneralClockFfiii(self->m_clock, 0.0f, 0, 18, 0); break;
+    case 3: Set__13CGeneralClockFfiii(self->m_clock, 0.0f, 0, 0, 0); break;
+    case 4: Set__13CGeneralClockFfiii(self->m_clock, 0.0f, 0, 6, 0); break;
     }
     Update__6CLevelFf(self, dt);
 }
@@ -491,11 +448,11 @@ void fn_80157B64(CJinxedLevel* self, int, const char* fileName) {
                 fn_80080DC0(reinterpret_cast<PlayerFields*>(Player__6CLevelCFi(self, 0))->unknown504);
             for (int i = 0; i < int(game->activeLevels.size()); ++i) {
                 CLevel* level = game->activeLevels[i];
-                if (level->CanMoveToStandby()) fn_80050268(level, 1);
+                if (CanMoveToStandby(level)) fn_80050268(level, 1);
             }
             for (int i = 0; i < int(game->standbyLevels.size()); ++i) {
                 CLevel* level = game->standbyLevels[i];
-                if (level->CanMoveToStandby()) fn_80050268(level, 1);
+                if (CanMoveToStandby(level)) fn_80050268(level, 1);
             }
         }
     }
@@ -567,7 +524,7 @@ void SetupMicrophone__12CJinxedLevelFv(CJinxedLevel* self) { SetupMicrophone(sel
 
 // CJinxedLevel::Render
 void Render__12CJinxedLevelFv(CJinxedLevel* self) {
-    if (self->updates > 1) {
+    if (self->m_frame > 1) {
         if (_g_pMaterialManager->shadows && (self->Flags() & LEVEL_WORLD)) {
             _g_pMaterialManager->shadows->enabled = 0;
             fn_80218088(_g_pMaterialManager->shadows, 0);

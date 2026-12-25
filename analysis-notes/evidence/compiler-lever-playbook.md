@@ -290,6 +290,7 @@ Authoritative success is always `tools/verify_unit.py <unit> --all`
 | A class stores the address of its method table by hand, or the emitted `_vt.<class>` has no place in the image | the table is in `.gnu.linkonce.d`, which the linker places after all `.data` | declare the virtual functions; pair `own_vtable` with a `.data` split, or `vtable` (comparison only) if dtk reports a cyclic link order | `mascot_inventory`, `path_node`, [`2026-12-25-method-table-trial.md`](../sessions/2026-12-25-method-table-trial.md) |
 | wibo: "the compiler reported success but wrote no" object, for a class whose functions are in the file | a function that is defined with an `__asm__` name gets the invalid label `.L_f*name_s` | declare it without the name and use a pair in `sym_fixups.json` | `collision`, [`2026-12-25-collision-classes.md`](../sessions/2026-12-25-collision-classes.md) |
 | A field is read from the address of the object in a register, ours reads it from the stack pointer | an inline accessor keeps `this` as the base | read it through an accessor of the class | `enemies_wallclimber`, [`2026-12-25-collision-classes.md`](../sessions/2026-12-25-collision-classes.md) |
+| `stwx r0,index,base` against `stwx r0,base,index`, everything else equal | the store goes through `pointer[index]` or through an inline `operator[]` that returns a reference | write it in the other form | `level_fragments_suite`, [`2026-12-25-level-class.md`](../sessions/2026-12-25-level-class.md) |
 
 ---
 

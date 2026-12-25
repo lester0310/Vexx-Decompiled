@@ -12,36 +12,53 @@
 #include "game/fog.hpp"
 
 class CActor;
+struct CActorGrids;
 class CActorTree;
 class CCalculator;
 class CCamera;
 class CCollision;
 class CCollisionOctree;
 class CCollisionSubspace;
+class CDeity;
 class CGeneralClock;
 class CLevel;
+class CLevelFragments;
+struct CLevelPostEffects;
 class CLightManager;
 class CMicrophone;
 class CNavData;
 class CParticleContainer;
 class CPaths;
+class CPerformanceGroups;
 class CPortalManager;
 class CPreCacheManager;
+class CProp;
+class CPropTree;
 class CSounds;
 class CTextFileParser;
+class CVisibility;
+struct CExpensiveTask;
 struct CLevelTuning;
 struct matrix4;
 
-// A vector of the game. The files use their own templates for the functions of it.
+// A vector of the game. The files use their own templates for the functions of it that are not inline.
 template <class T>
 struct CLevelList {
     int allocator;
     T* first;
     T* last;
-    T* limit;
-    int size() const { return last - first; }
-    T& operator[](unsigned int index) const { return first[index]; }
+    T* capacity;
+    int Size() const { return last - first; }
+    unsigned int Count() const { return last - first; }
+    bool IsEmpty() const { return last <= first; }
+    T& operator[](int index) const { return first[index]; }
+    T* Begin() const { return first; }
+    T* End() const { return last; }
+    T& Front() const { return *first; }
+    T& Back() const { return *(last - 1); }
+    unsigned int Reserved() const { return capacity - first; }
 };
+typedef CActor* (*ActorMaker)();
 
 // The part that comes from the level file
 struct CLevelProperties {
@@ -68,17 +85,17 @@ struct CLevelActorPointer {
 class CLevel {
 public:
     float m_timeWarp, m_timeWarpDuration, m_timeWarpRamp;   // 0
-    CLevelList<void*> m_actorMakers;                        // 12
-    void* m_collisionGrids;                                 // 28: CActorCollisionGrids
-    void* m_updateGrids;                                    // 32: CActorUpdateGrids
-    void* m_renderGrids;                                    // 36: CActorRenderGrids
-    void* m_propTree;                                       // 40
+    CLevelList<ActorMaker> m_actorMakers;                   // 12
+    CActorGrids* m_collisionGrids;                           // 28: CActorCollisionGrids
+    CActorGrids* m_updateGrids;                              // 32: CActorUpdateGrids
+    CActorGrids* m_renderGrids;                              // 36: CActorRenderGrids
+    CPropTree* m_propTree;                                  // 40
     const char* m_name;                                     // 44: an x_std::string, the file name
     int m_id;                                               // 48: HashedId of the name
     CLevelProperties m_properties;                          // 52
     const char* m_entrance;                                 // 168: an x_std::string
     CActorTree* m_actors;                                   // 172
-    CLevelList<void*> m_props;                              // 176
+    CLevelList<CProp*> m_props;                            // 176
     CLevelList<CActor*> m_actorsByNumber;                   // 192
     CPaths* m_paths;                                        // 208
     CLevelList<CCamera*> m_cameras;                         // 212
@@ -99,10 +116,10 @@ public:
     unsigned int m_frame;                                   // 392: counts the updates
     float m_time;                                           // 396: the sum of the updates
     float m_updateTime;                                     // 400
-    void* m_performances;                                   // 404: CPerformanceGroups
+    CPerformanceGroups* m_performances;                     // 404
     CActor* m_worldActor;                                   // 408: its geometry is the scene
     const CCollisionOctree* m_worldOctree;                  // 412
-    CActor* m_deity;                                        // 416: CDeity
+    CDeity* m_deity;                                        // 416
     CGeneralClock* m_clock;                                 // 420
     CCalculator* m_calculator;                              // 424: the values that events and machines share
     float m_clockRate;                                      // 428
@@ -114,12 +131,12 @@ public:
     CLightManager* m_lightManager;                          // 464
     CPortalManager* m_portalManager;                        // 468
     CLevelTuning* m_tuning;                                 // 472: values that machines set
-    void* m_visibility;                                     // 476
+    CVisibility* m_visibility;                              // 476
     CSounds* m_sounds;                                      // 480
-    void* m_fragments;                                      // 484: CLevelFragments
+    CLevelFragments* m_fragments;                           // 484
     CPreCacheManager* m_preCache;                           // 488
     CParticleContainer* m_particles;                        // 492
-    void* m_postEffects;                                    // 496
+    CLevelPostEffects* m_postEffects;                       // 496
     int m_fragmentNumber;                                   // 500
     CActor* m_fragment;                                     // 504
     CLevelActorPointer m_focus[9];                          // 508: the widget with the focus, for all and for each controller
@@ -130,14 +147,18 @@ public:
     CLevelList<int> m_standbyChildren;                      // 804
     int m_parentId;                                         // 820
     int unknown824;
-    CLevelList<void*> m_expensiveTasks;                     // 828: the entries are larger than a pointer
-    unsigned char unknown844, unknown845, unknown846, unknown847;
-    unsigned char m_hasOwnCamera;                           // 848
+    CLevelList<CExpensiveTask> m_expensiveTasks;            // 828
+    unsigned char m_isUpdated;                              // 844: the names of these come from the functions that set them
+    unsigned char m_isReloadPending;                        // 845
+    unsigned char m_allowsOthersToUpdate;                   // 846
+    unsigned char m_isDead;                                 // 847
+    unsigned char m_isPortalTarget;                         // 848
     unsigned char m_isStandby;                              // 849
-    unsigned char unknown850;
-    unsigned char m_isStandbyPending;                       // 851
+    unsigned char m_isStandbyPending;                       // 850
+    unsigned char m_isRendered;                             // 851
     unsigned char m_wasJustMovedOffStandby;                 // 852
-    unsigned char unknown853, unknown854;
+    unsigned char unknown853;
+    unsigned char m_wasJustLoaded;                          // 854
     unsigned char m_hasNoParticles;                         // 855
     unsigned char m_areParticlesEnabled;                    // 856
     unsigned char m_areParticlesInitialized;                // 857
@@ -177,6 +198,11 @@ public:
     void SetUpdated(int isUpdated);
     void EndRender(CCamera* camera);
     void RemoveCamera(void* camera);
+    void SetCamera(void* camera);
+    void SetClock(CGeneralClock* clock);
+    void SetPendingStandby(int isPending);
+    void SetState(int state);           // m_properties.m_state. INFERRED: the name
+    void SetIsPortalTarget(int isTarget);
     int GetCurrentCameraMatrix(matrix4* matrix) __asm__("CLevel_GetCurrentCameraMatrix");
     int Flags() const;                  // m_properties.m_flags
     void SetClockFractionOfDay(float fraction);

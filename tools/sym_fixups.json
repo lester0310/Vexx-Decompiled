@@ -1110,10 +1110,6 @@
    "CParticleContainer::Render"
   ],
   [
-   "CLevel_GetWorldLimits",
-   "CLevel::GetWorldLimits"
-  ],
-  [
    "CLevel_GetCurrentCameraMatrix",
    "CLevel::GetCurrentCameraMatrix"
   ],
@@ -1154,10 +1150,6 @@
    "find<PP11CMicrophone,P6CActor>__5x_stdFPP11CMicrophonePP11CMicrophoneRCP6CActor"
   ],
   [
-   "_._10Visibility",
-   "__dt__11CVisibilityFv"
-  ],
-  [
    "_._11PlainParser",
    "__dt__20CPlainTextFileParserFv"
   ],
@@ -1166,20 +1158,12 @@
    "__dt__23CCompiledTextFileParserFv"
   ],
   [
-   "_._15PreCacheManager",
-   "__dt__16CPreCacheManagerFv"
-  ],
-  [
    "_._4View",
    "__dt__4viewFv"
   ],
   [
    "_._7Strings",
    "__dt__Q25x_std7stringsFv"
-  ],
-  [
-   "_._9Particles",
-   "__dt__18CParticleContainerFv"
   ],
   [
    "__builtin_new",
@@ -1242,20 +1226,12 @@
    "__dt__13CLightManagerFv"
   ],
   [
-   "__11LightObjectP5Level",
-   "CLightManager::__ct"
-  ],
-  [
    "_._11SoundObject",
    "__dt__7CSoundsFv"
   ],
   [
    "_._12PortalObject",
    "__dt__14CPortalManagerFv"
-  ],
-  [
-   "__12PortalObjectP5Level",
-   "__ct__14CPortalManagerFP6CLevel"
   ],
   [
    "_._13NavigationMap",
@@ -1272,10 +1248,6 @@
   [
    "__14FragmentObject",
    "__ct__15CLevelFragmentsFv"
-  ],
-  [
-   "__9ParticlesP5Level",
-   "__ct__18CParticleContainerFP6CLevel"
   ],
   [
    "_._14PropTreeObject",
@@ -1322,10 +1294,6 @@
    "fn_800D8A10"
   ],
   [
-   "__13RenderingGridP5Level",
-   "__ct__17CActorRenderGridsFP6CLevel"
-  ],
-  [
    "_._5Paths",
    "__dt__6CPathsFv"
   ],
@@ -1336,14 +1304,6 @@
   [
    "__11ClockObjectfiii",
    "__ct__13CGeneralClockFiiif"
-  ],
-  [
-   "_._t4List1Z13ExpensiveTask",
-   "fn_80225A5C"
-  ],
-  [
-   "__t4List1Z13ExpensiveTaskRC9Allocator",
-   "fn_80225A34"
   ],
   [
    "_._t4List1Z9ActorSlot",
@@ -1358,38 +1318,6 @@
    "clear__Q25x_std72vector<Q26CLevel10CActorInfo,Q25x_std32allocator<Q26CLevel10CActorInfo>>Fv"
   ],
   [
-   "_._t4List1ZP10Microphone",
-   "__dt__Q25x_std58vector<P11CMicrophone,Q25x_std25allocator<P11CMicrophone>>Fv"
-  ],
-  [
-   "__t4List1ZP10MicrophoneRC9Allocator",
-   "__ct__Q25x_std58vector<P11CMicrophone,Q25x_std25allocator<P11CMicrophone>>FRCQ25x_std25allocator<P11CMicrophone>"
-  ],
-  [
-   "clear__t4List1ZP10Microphone",
-   "clear__Q25x_std58vector<P11CMicrophone,Q25x_std25allocator<P11CMicrophone>>Fv"
-  ],
-  [
-   "_._t4List1ZP4Prop",
-   "__dt__Q25x_std44vector<P5CProp,Q25x_std18allocator<P5CProp>>Fv"
-  ],
-  [
-   "__t4List1ZP4PropRC9Allocator",
-   "__ct__Q25x_std44vector<P5CProp,Q25x_std18allocator<P5CProp>>FRCQ25x_std18allocator<P5CProp>"
-  ],
-  [
-   "_._t4List1ZP5Level",
-   "__dt__Q25x_std46vector<P6CLevel,Q25x_std19allocator<P6CLevel>>Fv"
-  ],
-  [
-   "__t4List1ZP5LevelRC9Allocator",
-   "__ct__Q25x_std46vector<P6CLevel,Q25x_std19allocator<P6CLevel>>FRCQ25x_std19allocator<P6CLevel>"
-  ],
-  [
-   "clear__t4List1ZP5Level",
-   "fn_802259D4"
-  ],
-  [
    "_._t4List1ZP6CActor",
    "__dt__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>Fv"
   ],
@@ -1400,18 +1328,6 @@
   [
    "clear__t4List1ZP6CActor",
    "clear__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>Fv"
-  ],
-  [
-   "_._t4List1ZP6Camera",
-   "__dt__Q25x_std48vector<P7CCamera,Q25x_std20allocator<P7CCamera>>Fv"
-  ],
-  [
-   "__t4List1ZP6CameraRC9Allocator",
-   "__ct__Q25x_std48vector<P7CCamera,Q25x_std20allocator<P7CCamera>>FRCQ25x_std20allocator<P7CCamera>"
-  ],
-  [
-   "clear__t4List1ZP6Camera",
-   "clear__Q25x_std48vector<P7CCamera,Q25x_std20allocator<P7CCamera>>Fv"
   ],
   [
    "_._t4List1ZPFv_P6CActor",
@@ -1428,18 +1344,6 @@
   [
    "__t4List1ZiRC9Allocator",
    "__ct__Q25x_std34vector<Ui,Q25x_std13allocator<Ui>>FRCQ25x_std13allocator<Ui>"
-  ],
-  [
-   "pop_back__t4List1Z13ExpensiveTask",
-   "fn_80225AE8"
-  ],
-  [
-   "pop_back__t4List1ZP5Level",
-   "pop_back__Q25x_std46vector<P6CLevel,Q25x_std19allocator<P6CLevel>>Fv"
-  ],
-  [
-   "pop_back__t4List1ZP4Prop",
-   "pop_back__Q25x_std44vector<P5CProp,Q25x_std18allocator>Fv"
   ],
   [
    "CLevel_Flags",
@@ -1460,26 +1364,6 @@
   [
    "__static_initialization_and_destruction_0",
    "fn_80050530"
-  ],
-  [
-   "__dt__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__Fv",
-   "__dt__Q25x_std46vector<P6CLevel,Q25x_std19allocator<P6CLevel>>Fv"
-  ],
-  [
-   "__ct__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCQ25x_std19allocator_P6CLevel_",
-   "__ct__Q25x_std46vector<P6CLevel,Q25x_std19allocator<P6CLevel>>FRCQ25x_std19allocator<P6CLevel>"
-  ],
-  [
-   "__ct__Q25x_std68vector_Q26CLevel9CMenuInfo_Q25x_std30allocator_Q26CLevel9CMenuInfo__FRCQ25x_std30allocator_Q26CLevel9CMenuInfo_",
-   "__ct__Q25x_std68vector<Q26CLevel9CMenuInfo,Q25x_std30allocator<Q26CLevel9CMenuInfo>>FRCQ25x_std30allocator<Q26CLevel9CMenuInfo>"
-  ],
-  [
-   "__ct__Q25x_std44vector_P5CProp_Q25x_std18allocator_P5CProp__FRCQ25x_std18allocator_P5CProp_",
-   "__ct__Q25x_std44vector<P5CProp,Q25x_std18allocator<P5CProp>>FRCQ25x_std18allocator<P5CProp>"
-  ],
-  [
-   "__ct__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__FRCQ25x_std32allocator_Q26CLevel10CActorInfo_",
-   "__ct__Q25x_std72vector<Q26CLevel10CActorInfo,Q25x_std32allocator<Q26CLevel10CActorInfo>>FRCQ25x_std32allocator<Q26CLevel10CActorInfo>"
   ],
   [
    "ListAllUpdatingActors__6CLevelCFR22CQuickVector_P6CActor_",
@@ -1508,10 +1392,6 @@
   [
    "HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_PC6CActor",
    "HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector<P6CActor>PC6CActor"
-  ],
-  [
-   "reserve__Q25x_std44vector_P5CProp_Q25x_std18allocator_P5CProp__FUi",
-   "reserve__Q25x_std44vector<P5CProp,Q25x_std18allocator<P5CProp>>FUi"
   ],
   [
    "push_back__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__FRCP5CPath",
@@ -1554,60 +1434,12 @@
    "ListFarPortalRenderingActors__17CActorRenderGridsCFR22CQuickVector<P6CActor>R22CQuickVector<P6CActor>RC7vector3"
   ],
   [
-   "pop_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__Fv",
-   "pop_back__Q25x_std46vector<P6CLevel,Q25x_std19allocator<P6CLevel>>Fv"
-  ],
-  [
    "__ct__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FRCQ25x_std27allocator_PQ25x_std6string_",
    "__ct__Q25x_std62vector<PQ25x_std6string,Q25x_std27allocator<PQ25x_std6string>>FRCQ25x_std27allocator<PQ25x_std6string>"
   ],
   [
-   "__dt__Q25x_std68vector_Q26CLevel9CMenuInfo_Q25x_std30allocator_Q26CLevel9CMenuInfo__Fv",
-   "__dt__Q25x_std68vector<Q26CLevel9CMenuInfo,Q25x_std30allocator<Q26CLevel9CMenuInfo>>Fv"
-  ],
-  [
-   "__dt__Q25x_std44vector_P5CProp_Q25x_std18allocator_P5CProp__Fv",
-   "__dt__Q25x_std44vector<P5CProp,Q25x_std18allocator<P5CProp>>Fv"
-  ],
-  [
-   "__dt__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__Fv",
-   "__dt__Q25x_std72vector<Q26CLevel10CActorInfo,Q25x_std32allocator<Q26CLevel10CActorInfo>>Fv"
-  ],
-  [
-   "__dt__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__Fv",
-   "__dt__Q25x_std48vector<P7CCamera,Q25x_std20allocator<P7CCamera>>Fv"
-  ],
-  [
-   "__dt__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone__Fv",
-   "__dt__Q25x_std58vector<P11CMicrophone,Q25x_std25allocator<P11CMicrophone>>Fv"
-  ],
-  [
-   "__dt__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv",
-   "__dt__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>Fv"
-  ],
-  [
-   "__dt__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__Fv",
-   "__dt__Q25x_std34vector<Ui,Q25x_std13allocator<Ui>>Fv"
-  ],
-  [
-   "clear__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__Fv",
-   "clear__Q25x_std72vector<Q26CLevel10CActorInfo,Q25x_std32allocator<Q26CLevel10CActorInfo>>Fv"
-  ],
-  [
-   "clear__Q25x_std48vector_P7CCamera_Q25x_std20allocator_P7CCamera__Fv",
-   "clear__Q25x_std48vector<P7CCamera,Q25x_std20allocator<P7CCamera>>Fv"
-  ],
-  [
-   "__ct__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone__FRCQ25x_std25allocator_P11CMicrophone_",
-   "__ct__Q25x_std58vector<P11CMicrophone,Q25x_std25allocator<P11CMicrophone>>FRCQ25x_std25allocator<P11CMicrophone>"
-  ],
-  [
    "clear__Q25x_std58vector_P11CMicrophone_Q25x_std25allocator_P11CMicrophone__Fv",
    "clear__Q25x_std58vector<P11CMicrophone,Q25x_std25allocator<P11CMicrophone>>Fv"
-  ],
-  [
-   "__ct__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FRCQ25x_std19allocator_P6CActor_",
-   "__ct__Q25x_std46vector<P6CActor,Q25x_std19allocator<P6CActor>>FRCQ25x_std19allocator<P6CActor>"
   ],
   [
    "clear__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__Fv",
@@ -1620,6 +1452,98 @@
   [
    "ENG_WaitForGraphicsSynch",
    "ENG_WaitForGraphicsSynch__Fv"
+  ],
+  [
+   "_._11CVisibility",
+   "__dt__11CVisibilityFv"
+  ],
+  [
+   "_._16CPreCacheManager",
+   "__dt__16CPreCacheManagerFv"
+  ],
+  [
+   "_._18CParticleContainer",
+   "__dt__18CParticleContainerFv"
+  ],
+  [
+   "__18CParticleContainerP6CLevel",
+   "__ct__18CParticleContainerFP6CLevel"
+  ],
+  [
+   "__11LightObjectP6CLevel",
+   "CLightManager::__ct"
+  ],
+  [
+   "__12PortalObjectP6CLevel",
+   "__ct__14CPortalManagerFP6CLevel"
+  ],
+  [
+   "__13RenderingGridP6CLevel",
+   "__ct__17CActorRenderGridsFP6CLevel"
+  ],
+  [
+   "_._t4List1Z14CExpensiveTask",
+   "fn_80225A5C"
+  ],
+  [
+   "__t4List1Z14CExpensiveTaskRC9Allocator",
+   "fn_80225A34"
+  ],
+  [
+   "_._t4List1ZP11CMicrophone",
+   "__dt__Q25x_std58vector<P11CMicrophone,Q25x_std25allocator<P11CMicrophone>>Fv"
+  ],
+  [
+   "__t4List1ZP11CMicrophoneRC9Allocator",
+   "__ct__Q25x_std58vector<P11CMicrophone,Q25x_std25allocator<P11CMicrophone>>FRCQ25x_std25allocator<P11CMicrophone>"
+  ],
+  [
+   "clear__t4List1ZP11CMicrophone",
+   "clear__Q25x_std58vector<P11CMicrophone,Q25x_std25allocator<P11CMicrophone>>Fv"
+  ],
+  [
+   "_._t4List1ZP5CProp",
+   "__dt__Q25x_std44vector<P5CProp,Q25x_std18allocator<P5CProp>>Fv"
+  ],
+  [
+   "__t4List1ZP5CPropRC9Allocator",
+   "__ct__Q25x_std44vector<P5CProp,Q25x_std18allocator<P5CProp>>FRCQ25x_std18allocator<P5CProp>"
+  ],
+  [
+   "_._t4List1ZP6CLevel",
+   "__dt__Q25x_std46vector<P6CLevel,Q25x_std19allocator<P6CLevel>>Fv"
+  ],
+  [
+   "__t4List1ZP6CLevelRC9Allocator",
+   "__ct__Q25x_std46vector<P6CLevel,Q25x_std19allocator<P6CLevel>>FRCQ25x_std19allocator<P6CLevel>"
+  ],
+  [
+   "clear__t4List1ZP6CLevel",
+   "fn_802259D4"
+  ],
+  [
+   "_._t4List1ZP7CCamera",
+   "__dt__Q25x_std48vector<P7CCamera,Q25x_std20allocator<P7CCamera>>Fv"
+  ],
+  [
+   "__t4List1ZP7CCameraRC9Allocator",
+   "__ct__Q25x_std48vector<P7CCamera,Q25x_std20allocator<P7CCamera>>FRCQ25x_std20allocator<P7CCamera>"
+  ],
+  [
+   "clear__t4List1ZP7CCamera",
+   "clear__Q25x_std48vector<P7CCamera,Q25x_std20allocator<P7CCamera>>Fv"
+  ],
+  [
+   "pop_back__t4List1Z14CExpensiveTask",
+   "fn_80225AE8"
+  ],
+  [
+   "pop_back__t4List1ZP6CLevel",
+   "pop_back__Q25x_std46vector<P6CLevel,Q25x_std19allocator<P6CLevel>>Fv"
+  ],
+  [
+   "pop_back__t4List1ZP5CProp",
+   "pop_back__Q25x_std44vector<P5CProp,Q25x_std18allocator>Fv"
   ]
  ],
  "ps2_material_and_shadow_managers.o": [
@@ -5136,10 +5060,6 @@
    "__ct__17safe_ptr<6CActor>FP6CActor"
   ],
   [
-   "__dt__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__Fv",
-   "__dt__Q25x_std84vector<25CAnimationStreamFileNames,Q25x_std38allocator<25CAnimationStreamFileNames>>Fv"
-  ],
-  [
    "__ct__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FRCQ25x_std38allocator_25CAnimationStreamFileNames_",
    "__ct__Q25x_std84vector<25CAnimationStreamFileNames,Q25x_std38allocator<25CAnimationStreamFileNames>>FRCQ25x_std38allocator<25CAnimationStreamFileNames>"
   ],
@@ -5150,10 +5070,6 @@
   [
    "push_back__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FRC17safe_ptr_6CActor_",
    "push_back__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>FRC17safe_ptr<6CActor>"
-  ],
-  [
-   "__dt__Q25x_std32vector_f_Q25x_std12allocator_f__Fv",
-   "__dt__Q25x_std32vector<f,Q25x_std12allocator<f>>Fv"
   ]
  ],
  "actor_update_callbacks.o": [
@@ -11739,10 +11655,6 @@
    "CLevel::Render"
   ],
   [
-   "SetCamera__6CLevelP13CJinxedCamera",
-   "CLevel::AddMicrophone"
-  ],
-  [
    "SetClock__6CLevelP13CGeneralClock",
    "CLevel::SetClock"
   ],
@@ -11815,16 +11727,8 @@
    "__vt__12CJinxedLevel"
   ],
   [
-   "__ct__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRCQ25x_std19allocator_7vector3_",
-   "__ct__Q25x_std46vector<7vector3,Q25x_std19allocator<7vector3>>FRCQ25x_std19allocator<7vector3>"
-  ],
-  [
-   "__dt__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__Fv",
-   "__dt__Q25x_std46vector<7vector3,Q25x_std19allocator<7vector3>>Fv"
-  ],
-  [
-   "clear__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__Fv",
-   "clear__Q25x_std46vector<7vector3,Q25x_std19allocator<7vector3>>Fv"
+   "SetCamera__6CLevelPv",
+   "CLevel::AddMicrophone"
   ]
  ],
  "jinxed_game.o": [

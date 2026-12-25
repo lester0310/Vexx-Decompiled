@@ -5,10 +5,10 @@
 #include "game/actor_grid_and_links_types.hpp"
 
 extern "C" {
-extern const Vector3 m_ZeroVector__6CActor;
-extern Vector3 m_XAxis__6CActor, m_YAxis__6CActor, m_ZAxis__6CActor;  // the axes
-extern Vector3 m_Forward__6CActor, m_Backward__6CActor, m_Rightward__6CActor, m_Leftward__6CActor, m_Upward__6CActor, m_Downward__6CActor;  // forward, backward, right, left, up, down
-extern Vector3 lbl_8030A008;
+extern const vector3 m_ZeroVector__6CActor;
+extern vector3 m_XAxis__6CActor, m_YAxis__6CActor, m_ZAxis__6CActor;  // the axes
+extern vector3 m_Forward__6CActor, m_Backward__6CActor, m_Rightward__6CActor, m_Leftward__6CActor, m_Upward__6CActor, m_Downward__6CActor;  // forward, backward, right, left, up, down
+extern vector3 lbl_8030A008;
 extern struct Cosine {
     float value;
     Cosine(float v) : value(v) {}
@@ -30,7 +30,7 @@ void fn_8008646C(int player, int motor, float intensity);  // CInputManager::Rum
 ParticleIterator beginParticles(const ParticleList&, ...);
 ParticleIterator endParticles(const ParticleList&, ...);
 void clearParticles(ParticleList&);
-void Trigger__6CLinksFsR6CLevelP6CActorP6CActorPCvPP18CPendingLinkEventsPP21CRechargingLinkCauses(CLinks* links, int cause, Level* level, Actor* from, Actor* actor, const void* data, void*, void*);
+void Trigger__6CLinksFsR6CLevelP6CActorP6CActorPCvPP18CPendingLinkEventsPP21CRechargingLinkCauses(CLinks* links, int cause, CLevel* level, Actor* from, Actor* actor, const void* data, void*, void*);
 void fn_8023EDA0(void*);
 int x_stricmp__FPCcT0(const char*, const char*);
 float x_frand__Fff(float low, float high);
@@ -55,21 +55,21 @@ void RemoveActor__17CActorUpdateGridsFR6CActorRPCv(void* grids, Actor&, const vo
 
 inline void Actor::PlaceInCollisionGrid() {
     if (level && HasCollision())
-        AddActor__20CActorCollisionGridsFR6CActorRPCv(level->collisionGrids, *this, collisionPlace);
+        AddActor__20CActorCollisionGridsFR6CActorRPCv(level->m_collisionGrids, *this, collisionPlace);
     else if (collisionPlace)
-        RemoveActor__20CActorCollisionGridsFR6CActorRPCv(level->collisionGrids, *this, collisionPlace);
+        RemoveActor__20CActorCollisionGridsFR6CActorRPCv(level->m_collisionGrids, *this, collisionPlace);
 }
 inline void Actor::RefreshCollisionGrid() {
     if (level && IsCollidable())
-        AddActor__20CActorCollisionGridsFR6CActorRPCv(level->collisionGrids, *this, collisionPlace);
+        AddActor__20CActorCollisionGridsFR6CActorRPCv(level->m_collisionGrids, *this, collisionPlace);
     else if (collisionPlace)
-        RemoveActor__20CActorCollisionGridsFR6CActorRPCv(level->collisionGrids, *this, collisionPlace);
+        RemoveActor__20CActorCollisionGridsFR6CActorRPCv(level->m_collisionGrids, *this, collisionPlace);
 }
 inline void Actor::PlaceInRenderGrid() {
     if (level && IsRendered() && !parent && !administrativeParent)
-        AddActor__17CActorRenderGridsFR6CActorRPCv(level->renderGrids, *this, renderPlace);
+        AddActor__17CActorRenderGridsFR6CActorRPCv(level->m_renderGrids, *this, renderPlace);
     else if (renderPlace)
-        RemoveActor__17CActorRenderGridsFR6CActorRPCv(level->renderGrids, *this, renderPlace);
+        RemoveActor__17CActorRenderGridsFR6CActorRPCv(level->m_renderGrids, *this, renderPlace);
 }
 inline void Actor::DriveByMachine() {
     if (!IsPrivate(0x800000)) {
@@ -79,7 +79,7 @@ inline void Actor::DriveByMachine() {
 }
 inline void Actor::ShowJoystickChange() {
     JoystickChange change;
-    int frame = level ? level->frame : 0;
+    int frame = level ? level->m_frame : 0;
     joystick->frame = frame;
     joystick->active = 1;
     change.Set(1);
@@ -95,13 +95,13 @@ inline int IsCloser(const Collision& a, const Collision& b) {
 
 // 0x800CAB80 (1448 bytes): FindPartCollisionToActor__6CActorCFR10CCollisioniiiRC6CActorRC7vector3
 int FindPartCollisionToActor__6CActorCFR10CCollisioniiiRC6CActorRC7vector3(const Actor* self, Collision& collision, int partIndex, int group,
-                                                                          int withoutGroup, const Actor& other, const Vector3& step) {
+                                                                          int withoutGroup, const Actor& other, const vector3& step) {
     int result = 0;
     const CollisionPart* part = self->collision->parts[partIndex];
     if (part->enabled && other.collision && (other.IsKind(2) ? part->Has(8) : part->Has(16)) && part->disabled < 0) {
-        Vector3 offset = self->WorldDirection(part->centre);
-        Vector3 start = self->position + offset;
-        Vector3 movement = step;
+        vector3 offset = self->WorldDirection(part->centre);
+        vector3 start = self->position + offset;
+        vector3 movement = step;
         switch (part->kind) {
         case 4: {
             int closest = -1;
@@ -118,11 +118,11 @@ int FindPartCollisionToActor__6CActorCFR10CCollisioniiiRC6CActorRC7vector3(const
                     case 1:
                     case 2:
                     case 3: {
-                        const Vector3& from = self->position;
-                        Vector3 offset = start - from;
-                        Vector3 centre = other.WorldPosition(otherPart->centre);
+                        const vector3& from = self->position;
+                        vector3 offset = start - from;
+                        vector3 centre = other.WorldPosition(otherPart->centre);
                         centre -= offset;
-                        Vector3 back = movement;
+                        vector3 back = movement;
                         back.Reverse();
                         Collision found;
                         int isFound = self->FindSphereCollision(found, centre, back, otherPart->radius * other.scale.x);
@@ -160,10 +160,10 @@ int FindPartCollisionToActor__6CActorCFR10CCollisioniiiRC6CActorRC7vector3(const
 
 // 0x800CB128 (612 bytes): FindClosestBlockingPartCollisionToActor__6CActorCFR10CCollisionRC6CActorRC7vector3
 int FindClosestBlockingPartCollisionToActor__6CActorCFR10CCollisionRC6CActorRC7vector3(const Actor* self, Collision& collision,
-                                                                                        const Actor& other, const Vector3& movement) {
+                                                                                        const Actor& other, const vector3& movement) {
     int isFound = 0;
     if (self->Collides() && self->HasCollision() && other.Collides() && other.HasCollision()) {
-        Vector3 step = movement;
+        vector3 step = movement;
         int closest = -1;
         int count = self->collision->parts.size();
         for (int part = 0; part < count; ++part) {
@@ -661,8 +661,8 @@ void RemoveFollowingParticle__6CActorFP5CEmit(Actor* self, Particle* particle);
 
 // 0x800CD864 (2632 bytes): SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7vector3RC7radian3iUi
 Particle* SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7vector3RC7radian3iUi(
-    Actor* self, const char* name, int type, int follows, int endsWithMode, int hasOffset, int isInWorld, const Vector3& position,
-    const Vector3& angles, const int hotPoint, unsigned seed) {
+    Actor* self, const char* name, int type, int follows, int endsWithMode, int hasOffset, int isInWorld, const vector3& position,
+    const vector3& angles, const int hotPoint, unsigned seed) {
     Matrix matrix;
     matrix.SetIdentity();
     if (hasOffset) {
@@ -683,13 +683,13 @@ Particle* SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7ve
         } else if (isInWorld) {
             matrix = self->CurrentMatrix();
             matrix.Turn(angles);
-            const Vector3& base = self->position;
-            Vector3 start = base + self->WorldDirection(position);
+            const vector3& base = self->position;
+            vector3 start = base + self->WorldDirection(position);
             matrix.SetPosition(start);
         } else if (hotPoint == -1) {
             matrix.SetAngles(angles);
-            const Vector3& base = self->position;
-            Vector3 start(base.x + position.x, base.y + position.y, base.z + position.z);
+            const vector3& base = self->position;
+            vector3 start(base.x + position.x, base.y + position.y, base.z + position.z);
             matrix.SetPosition(start);
         } else {
             GetHotPoint__6CActorCFiR7matrix4(self, hotPoint, matrix);
@@ -713,7 +713,7 @@ Particle* SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7ve
     vars.isLocal = isInWorld == 0;
     vars.colours = self->ParticleColours();
     vars.seed = seed;
-    Particle* particle = self->level->particles->Spawn(name, 1, matrix, &vars);
+    Particle* particle = self->level->m_particles->Spawn(name, 1, matrix, &vars);
     if (particle) {
         if (self->field71 && type != 1 && particle->Has(1)) particle->Suppress(1);
         int found = 0;
@@ -760,10 +760,10 @@ void GetHotPoint__6CActorCFiR7matrix4(const Actor* self, int number, Matrix& mat
                     self->geometry->GetHotPoint(number, matrix);
                     const Matrix& toWorld = self->CurrentMatrix();
                     matrix = toWorld.Times(matrix);
-                    matrix.Move(toWorld.Turned(Vector3(0.0f, self->height, 0.0f)));
+                    matrix.Move(toWorld.Turned(vector3(0.0f, self->height, 0.0f)));
                 }
             } else {
-                Vector3 position = self->position;
+                vector3 position = self->position;
                 matrix.Move(point->position);
                 if (self->HasChanged(DirtyScale)) matrix.Scale(self->scale);
                 if (self->HasChanged(DirtyRotation)) {
@@ -788,10 +788,10 @@ void GetCollisionHotPoint__6CActorCFiR7matrix4(const Actor* self, int number, Ma
                     self->geometry->GetCollisionHotPoint(number, matrix);
                     const Matrix& toWorld = self->CurrentMatrix();
                     matrix = toWorld.Times(matrix);
-                    matrix.Move(toWorld.Turned(Vector3(0.0f, self->height, 0.0f)));
+                    matrix.Move(toWorld.Turned(vector3(0.0f, self->height, 0.0f)));
                 }
             } else {
-                Vector3 position = self->position;
+                vector3 position = self->position;
                 matrix.Move(point->position);
                 if (self->HasChanged(DirtyScale)) matrix.Scale(self->scale);
                 if (self->HasChanged(DirtyRotation)) {
@@ -1056,9 +1056,9 @@ void fn_800D0878(Actor* self) {
 }
 
 // 0x800D09F8 (344 bytes): HandleRootTranslate__6CActorFRC7vector3
-void HandleRootTranslate__6CActorFRC7vector3(Actor* self, const Vector3& step) {
+void HandleRootTranslate__6CActorFRC7vector3(Actor* self, const vector3& step) {
     if (self->FindMesh()) {
-        Vector3 worldStep = step;
+        vector3 worldStep = step;
         self->TurnToWorld(worldStep);
         self->movement.Add(worldStep);
     }
@@ -1084,9 +1084,9 @@ void SetUpdateGridPlacement__6CActorFv(Actor* self) {
         float radius;
         if (self->HasSetting(0x80000)) radius = 9.999999e+27f;
         else radius = self->updateRadius;
-        AddActor__17CActorUpdateGridsFR6CActorfRPCv(self->level->updateGrids, *self, radius, self->updatePlace);
+        AddActor__17CActorUpdateGridsFR6CActorfRPCv(self->level->m_updateGrids, *self, radius, self->updatePlace);
     } else if (self->updatePlace) {
-        RemoveActor__17CActorUpdateGridsFR6CActorRPCv(self->level->updateGrids, *self, self->updatePlace);
+        RemoveActor__17CActorUpdateGridsFR6CActorRPCv(self->level->m_updateGrids, *self, self->updatePlace);
     }
 }
 
@@ -1146,7 +1146,7 @@ void RefreshCollisionGeometry__6CActorFv(Actor* self) {
         self->collision->Refresh();
         if (self->IsPrivate(0x100000) && self->type) {
             const Bounds& bounds = self->type->bounds;
-            const Vector3& low = bounds.low;
+            const vector3& low = bounds.low;
             float highSquare = (bounds.high.x * bounds.high.x + bounds.high.y * bounds.high.y + bounds.high.z * bounds.high.z) * 0.25f;
             float lowSquare = low.x * low.x + low.y * low.y + low.z * low.z;
             float lowLength = x_sqrt__Ff(lowSquare);
@@ -1158,11 +1158,11 @@ void RefreshCollisionGeometry__6CActorFv(Actor* self) {
 }
 
 // 0x800D12E8 (348 bytes): CActor::SetMovementTowards(const vector3&)
-void SetMovementTowards__6CActorFRC7vector3(Actor* self, const Vector3& target) {
+void SetMovementTowards__6CActorFRC7vector3(Actor* self, const vector3& target) {
     if (self->active && !self->IsHeld()) {
         if (self->Collides()) {
-            const Vector3& from = self->position;
-            Vector3& movement = self->movement;
+            const vector3& from = self->position;
+            vector3& movement = self->movement;
             movement.Add(target - from);
         }
         else self->SetPosition(target);
@@ -1176,10 +1176,10 @@ inline int CanTurn(const Actor* self) {
 }
 
 // 0x800D1444 (496 bytes): CActor::TurnTo(const radian3&)
-void TurnTo__6CActorFRC7radian3(Actor* self, const Vector3& angles) {
+void TurnTo__6CActorFRC7radian3(Actor* self, const vector3& angles) {
     if (self->active && CanTurn(self)) {
         if (self->Collides()) {
-            Vector3 change = angles;
+            vector3 change = angles;
             change -= self->GetAngles();
             self->Turn(0, &change, 0, 1, 0, 0);
         } else {
@@ -1258,8 +1258,8 @@ void SetActorTypeInfo__6CActorFPC14CActorTypeInfo(Actor* self, const ActorTypeIn
 }
 
 // 0x800D1C28 (476 bytes): CActor::HandleForceEvent(int, CActor*, const vector3&)
-inline const Vector3& Velocity(const Actor* actor) { return actor->physics ? actor->physics->velocity : m_ZeroVector__6CActor; }
-void HandleForceEvent__6CActorFiP6CActorRC7vector3(Actor* self, int kind, Actor*, const Vector3& force) {
+inline const vector3& Velocity(const Actor* actor) { return actor->physics ? actor->physics->velocity : m_ZeroVector__6CActor; }
+void HandleForceEvent__6CActorFiP6CActorRC7vector3(Actor* self, int kind, Actor*, const vector3& force) {
     switch (kind) {
     case 0: {
         self->EditVelocity() = Velocity(self) + force;
@@ -1313,7 +1313,7 @@ void fn_800D20B0(int isStart, int priority) {
         m_Leftward__6CActor.Set(-1.0f, 0.0f, 0.0f);
         m_Upward__6CActor.Set(0.0f, 1.0f, 0.0f);
         m_Downward__6CActor.Set(0.0f, -1.0f, 0.0f);
-        const_cast<Vector3&>(m_ZeroVector__6CActor).Set(0.0f, 0.0f, 0.0f);
+        const_cast<vector3&>(m_ZeroVector__6CActor).Set(0.0f, 0.0f, 0.0f);
         m_TotalCount__6CActor.Clear();
         lbl_8030A008.Set(0.0f, 0.0f, 0.0f);
         new (&lbl_8030A040) Cosine(x_cos__Ff(1.0471976f));

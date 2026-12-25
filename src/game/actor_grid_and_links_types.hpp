@@ -8,49 +8,49 @@ typedef __SIZE_TYPE__ Size;
 
 struct Actor;
 
-struct Vector3 {
+struct vector3 {
     float x, y, z;
     void Reverse() {
         x = -x;
         y = -y;
         z = -z;
     }
-    void Add(const Vector3& other) {
+    void Add(const vector3& other) {
         x += other.x;
         float newY = y + other.y;
         float newZ = z + other.z;
         y = newY;
         z = newZ;
     }
-    Vector3() {}
-    Vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
+    vector3() {}
+    vector3(float x_, float y_, float z_) : x(x_), y(y_), z(z_) {}
     void Set(float newX, float newY, float newZ) {
         x = newX;
         y = newY;
         z = newZ;
     }
     void SetAll(float value) { x = y = z = value; }
-    Vector3& operator+=(const Vector3& other) {
+    vector3& operator+=(const vector3& other) {
         x += other.x;
         y += other.y;
         z += other.z;
         return *this;
     }
-    Vector3& operator-=(const Vector3& other) {
+    vector3& operator-=(const vector3& other) {
         x -= other.x;
         y -= other.y;
         z -= other.z;
         return *this;
     }
 };
-inline Vector3 operator+(const Vector3& a, const Vector3& b) {
-    return Vector3(a.x + b.x, a.y + b.y, a.z + b.z);
+inline vector3 operator+(const vector3& a, const vector3& b) {
+    return vector3(a.x + b.x, a.y + b.y, a.z + b.z);
 }
-inline Vector3 operator-(const Vector3& a, const Vector3& b) {
-    return Vector3(a.x - b.x, a.y - b.y, a.z - b.z);
+inline vector3 operator-(const vector3& a, const vector3& b) {
+    return vector3(a.x - b.x, a.y - b.y, a.z - b.z);
 }
-inline Vector3 operator*(const Vector3& a, float scale) {
-    return Vector3(a.x * scale, a.y * scale, a.z * scale);
+inline vector3 operator*(const vector3& a, float scale) {
+    return vector3(a.x * scale, a.y * scale, a.z * scale);
 }
 
 struct Quaternion {
@@ -60,10 +60,10 @@ struct Quaternion {
         x = y = z = 0.0f;
         w = 1.0f;
     }
-    Quaternion(const Vector3& angles) : x(0.0f), y(0.0f), z(0.0f), w(1.0f) { SetAngles(angles); }
-    void SetAngles(const Vector3& angles) __asm__("__ct__10quaternionFRC7radian3");
+    Quaternion(const vector3& angles) : x(0.0f), y(0.0f), z(0.0f), w(1.0f) { SetAngles(angles); }
+    void SetAngles(const vector3& angles) __asm__("__ct__10quaternionFRC7radian3");
 };
-Vector3 BuildAngles(const Quaternion& rotation) __asm__("BuildAngles__15CSchizoRotationFRC10quaternion");
+vector3 BuildAngles(const Quaternion& rotation) __asm__("BuildAngles__15CSchizoRotationFRC10quaternion");
 
 typedef float FloatPair __attribute__((mode(PS)));
 extern "C" void x_sincos__FfRfRf(float angle, float& sine, float& cosine);
@@ -87,7 +87,7 @@ struct Matrix {
         m[1] = m[2] = m[3] = m[4] = m[6] = m[7] = m[8] = m[9] = m[11] = m[12] = m[13] = m[14] = 0.0f;
         m[0] = m[5] = m[10] = m[15] = 1.0f;
     }
-    void SetAngles(const Vector3& angles) {
+    void SetAngles(const vector3& angles) {
         float sx, cx, sy, cy, sz, cz;
         x_sincos__FfRfRf(angles.x, sx, cx);
         x_sincos__FfRfRf(angles.y, sy, cy);
@@ -123,7 +123,7 @@ struct Matrix {
         m[12] = m[13] = m[14] = m[3] = m[7] = m[11] = 0.0f;
         m[15] = 1.0f;
     }
-    void Scale(const Vector3& scale) {
+    void Scale(const vector3& scale) {
         m[0] *= scale.x;
         m[1] *= scale.y;
         m[2] *= scale.z;
@@ -137,28 +137,28 @@ struct Matrix {
         m[13] *= scale.y;
         m[14] *= scale.z;
     }
-    Vector3 Position() const { return Vector3(m[12], m[13], m[14]); }
-    void SetPosition(const Vector3& position) {
+    vector3 Position() const { return vector3(m[12], m[13], m[14]); }
+    void SetPosition(const vector3& position) {
         m[12] = position.x;
         m[13] = position.y;
         m[14] = position.z;
     }
-    void Place(const Vector3& position) {
+    void Place(const vector3& position) {
         float x = position.x, y = position.y, z = position.z;
         m[12] = x;
         m[13] = y;
         m[14] = z;
     }
-    void Move(const Vector3& step) {
+    void Move(const vector3& step) {
         m[12] += step.x;
         m[13] += step.y;
         m[14] += step.z;
     }
-    void TurnVector(Vector3& v) const {
+    void TurnVector(vector3& v) const {
         v.Set(m[0] * v.x + m[4] * v.y + m[8] * v.z, m[1] * v.x + m[5] * v.y + m[9] * v.z, m[2] * v.x + m[6] * v.y + m[10] * v.z);
     }
-    Vector3 Turned(const Vector3& v) const {
-        return Vector3(m[0] * v.x + m[4] * v.y + m[8] * v.z, m[1] * v.x + m[5] * v.y + m[9] * v.z,
+    vector3 Turned(const vector3& v) const {
+        return vector3(m[0] * v.x + m[4] * v.y + m[8] * v.z, m[1] * v.x + m[5] * v.y + m[9] * v.z,
                        m[2] * v.x + m[6] * v.y + m[10] * v.z);
     }
     // The product of two matrices without a projection.
@@ -173,11 +173,11 @@ struct Matrix {
             __builtin_ps_madds0(pairs[4], b.pairs[7], __builtin_ps_madds1(pairs[2], b.pairs[6], __builtin_ps_madds0(pairs[0], b.pairs[6], pairs[6]))),
             __builtin_ps_madds0(pairs[5], b.pairs[7], __builtin_ps_madds1(pairs[3], b.pairs[6], __builtin_ps_madds0(pairs[1], b.pairs[6], pairs[7]))));
     }
-    inline void Turn(const Vector3& angles);
+    inline void Turn(const vector3& angles);
     inline void TurnFirst(const Quaternion& rotation);
 };
 Matrix operator*(const Matrix& a, const Matrix& b) __asm__("fn_802213BC");
-inline void Matrix::Turn(const Vector3& angles) {
+inline void Matrix::Turn(const vector3& angles) {
     Matrix turn;
     turn.SetAngles(angles);
     *this = turn * *this;
@@ -255,7 +255,7 @@ struct ParticleBase {
     int field0, field4;
     int flags;
     char fieldC[24];
-    Vector3 velocity;
+    vector3 velocity;
     char field30[404];
     virtual ~ParticleBase();
     virtual void field2();
@@ -373,8 +373,8 @@ struct Physics {
     int field8;
     float gravity;  // 12
     char field10[12];
-    Vector3 velocity;      // 28
-    Vector3 acceleration;  // 40
+    vector3 velocity;      // 28
+    vector3 acceleration;  // 40
     void SetMass(float newMass) __asm__("SetMass__13CBasicPhysicsFf");
     int HasFiniteMass() const {
         int result = 0;
@@ -384,8 +384,8 @@ struct Physics {
 };
 struct Tumbling {
     char field0[64];
-    Vector3 spin;    // 64
-    Vector3 torque;  // 76
+    vector3 spin;    // 64
+    vector3 torque;  // 76
 };
 
 struct ModeAnimation {
@@ -460,12 +460,12 @@ struct Expression {
     String name;
 };
 struct Bounds {
-    Vector3 low, high;
+    vector3 low, high;
 };
 struct HotPoint {
     int field0, field4;
     int bone;          // 8
-    Vector3 position;  // 12
+    vector3 position;  // 12
 };
 struct ActorTypeInfo {
     char field0[20];
@@ -553,10 +553,10 @@ struct Inventory : GameClass {
 struct Mover {
     int isHeld;
     int field4;
-    Vector3 start;     // 8
+    vector3 start;     // 8
     char field14[44];
-    Vector3 position;  // 64
-    void SetPosition(const Vector3& newPosition) { position = newPosition; }
+    vector3 position;  // 64
+    void SetPosition(const vector3& newPosition) { position = newPosition; }
 };
 struct Specialties {
     char field0[16];
@@ -595,18 +595,18 @@ struct Constraint {
     char field3C[8];
     int IsBroken() const { return field24 < 0.0f; }
     void Update(float time) __asm__("Update__19CMachinePartFormulaFf");
-    void Read(Actor& actor, const Vector3& position, const Vector3& angles) __asm__("Value__19CMachinePartFormulaCFRC6CActorRC7vector3RC7radian3f");
-    void Write(Actor* actor, const Vector3& position) __asm__("ApplyValue__19CMachinePartFormulaCFfR6CActorRC7vector3");
+    void Read(Actor& actor, const vector3& position, const vector3& angles) __asm__("Value__19CMachinePartFormulaCFRC6CActorRC7vector3RC7radian3f");
+    void Write(Actor* actor, const vector3& position) __asm__("ApplyValue__19CMachinePartFormulaCFfR6CActorRC7vector3");
 };
 struct CMachineConnection : GameClass {
-    Vector3 position;       // 4
-    Vector3 angles;         // 16
-    Vector3 otherPosition;  // 28
+    vector3 position;       // 4
+    vector3 angles;         // 16
+    vector3 otherPosition;  // 28
     char field28[28];
     Constraint constraint;  // 68
     char field88[72];
     ActorRef other;         // 208
-    void SetAngles(const Vector3& newAngles) { angles = newAngles; }
+    void SetAngles(const vector3& newAngles) { angles = newAngles; }
     ~CMachineConnection();
 };
 struct ConnectionVector : Range<CMachineConnection*> {
@@ -629,14 +629,14 @@ struct Collision {
     int words[24];
     int part;       // 96
     int otherPart;  // 100
-    void SetSourceAndTargetInfo(const Actor* source, const Actor* target, const Vector3& start, const Vector3& step)
+    void SetSourceAndTargetInfo(const Actor* source, const Actor* target, const vector3& start, const vector3& step)
         __asm__("SetSourceAndTargetInfo__10CCollisionFPC6CActorPC6CActorRC7vector3RC7vector3");
-    void Reverse(const Vector3& start) __asm__("reverseCollision");
+    void Reverse(const vector3& start) __asm__("reverseCollision");
 };
 
 struct CollisionPart {
     int field0;
-    Vector3 centre;  // 4
+    vector3 centre;  // 4
     char field10[12];
     short disabled;  // 28
     short field1E;
@@ -656,9 +656,9 @@ struct CollisionGeometry {
     float radius;                 // 4
     Range<CollisionPart*> parts;  // 8
     void Refresh() __asm__("SetRadius__18CCollisionGeometryFv");
-    int FindClosestBlocking(Collision& collision, const Actor& actor, const Vector3& start, const Vector3& step, float radius) const
+    int FindClosestBlocking(Collision& collision, const Actor& actor, const vector3& start, const vector3& step, float radius) const
         __asm__("FindClosestBlockingCollisionFromSphere__18CCollisionGeometryCFR10CCollisionRC6CActorRC7vector3RC7vector3f");
-    int FindAny(Collision& collision, const Actor& actor, const Vector3& start, const Vector3& step, float radius, int mask) const
+    int FindAny(Collision& collision, const Actor& actor, const vector3& start, const vector3& step, float radius, int mask) const
         __asm__("FindClosestBlockingCollisionFromSphere__18CCollisionGeometryCFR10CCollisionRC6CActorRC7vector3RC7vector3fUi");
 };
 
@@ -759,21 +759,12 @@ struct SpawnVars {
     void Clear() __asm__("fn_80226AA8");
     SpawnVars() { Clear(); }
 };
-struct ParticleContainer {
+struct CParticleContainer {
     Particle* Spawn(const char* name, int, const Matrix& matrix, const SpawnVars* vars)
         __asm__("SpawnParticle__18CParticleContainerFPCciRC7matrix4PC18CSpawnParticleVars");
 };
 
-struct Level {
-    char field0[28];
-    void* collisionGrids;  // 28
-    void* updateGrids;     // 32
-    void* renderGrids;     // 36
-    char field28[352];
-    int frame;             // 392
-    char field18C[96];
-    ParticleContainer* particles;  // 492
-};
+#include "game/level.hpp"
 
 struct Joystick {
     int field0;
@@ -839,9 +830,9 @@ struct Actor : ActorPrefix, SiblingLinks {
     char field38[8];
     int settings;          // 64: the public settings
     int privateSettings;   // 68
-    Vector3 position;      // 72
+    vector3 position;      // 72
     float worldRadius;     // 84
-    Level* level;          // 88
+    CLevel* level;          // 88
     float updateRadius;    // 92
     char field60[10];
     unsigned char changed;      // 106: parts of the transform that are not the default
@@ -857,20 +848,20 @@ struct Actor : ActorPrefix, SiblingLinks {
     Actor* administrativeParent;  // 128
     ChildList children;    // 132
     Geometry* geometry;    // 144
-    Vector3 scale;         // 148
+    vector3 scale;         // 148
     String className;      // 160
     CollisionGeometry* collision;  // 164
-    Vector3 startPosition;         // 168
-    Vector3 startAngles;           // 180
+    vector3 startPosition;         // 168
+    vector3 startAngles;           // 180
     float height;                  // 192
     char fieldC4[36];
-    Vector3 orientation;           // 232
+    vector3 orientation;           // 232
     int usesQuaternion;            // 244
     Quaternion rotation;           // 248
-    Vector3 angles;                // 264
+    vector3 angles;                // 264
     Physics* physics;              // 276
     int field118;
-    Vector3 movement;              // 284
+    vector3 movement;              // 284
     char field128[24];
     Tumbling* tumbling;            // 320
     Owned<Mode> mode;              // 324
@@ -937,7 +928,7 @@ struct Actor : ActorPrefix, SiblingLinks {
     void SetModeDetails(int details) __asm__("SetModeTaskList__6CActorFPCPFR6CActor_i");
     void DriveChannel(CMachineConnection* connection, float time) __asm__("fn_800D5490");
     void GetTransition(int* blend, float* duration, int* first, int* second) const __asm__("GetTransitionDataBasedOnModeChange__6CActorCFRQ25CMesh10eBlendTypeRfRiRi");
-    int Turn(const Quaternion* rotation, const Vector3* angles, void* subspace, int, void* collision, int*)
+    int Turn(const Quaternion* rotation, const vector3* angles, void* subspace, int, void* collision, int*)
         __asm__("Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi");
 
     // Defined in this file.
@@ -1090,7 +1081,7 @@ struct Actor : ActorPrefix, SiblingLinks {
         else result = 0;
         return result;
     }
-    Vector3& EditVelocity() { return EditPhysics()->velocity; }
+    vector3& EditVelocity() { return EditPhysics()->velocity; }
     int LacksJoystick() const { return joystick == 0; }
     int JoystickNumber() const { return joystick ? joystick->lastId : 8; }
     int J1() const { if (!LacksJoystick()) return joystick->lastId; return 8; }
@@ -1106,7 +1097,7 @@ struct Actor : ActorPrefix, SiblingLinks {
         }
         return reinterpret_cast<const Matrix&>(matrix);
     }
-    void TurnToWorld(Vector3& direction) const {
+    void TurnToWorld(vector3& direction) const {
         const Matrix& m = CurrentMatrix();
         if (changed != 8) m.TurnVector(direction);
     }
@@ -1165,9 +1156,9 @@ struct Actor : ActorPrefix, SiblingLinks {
     }
     const void* ParticleColours() const { return specialties ? specialties->particleColours : 0; }
     int IsKind(int mask) const { return (kinds & mask) ? 1 : 0; }
-    Vector3 WorldDirection(const Vector3& direction) const __asm__("WorldDirection__6CActorCFRC7vector3");
-    Vector3 WorldPosition(const Vector3& position) const __asm__("WorldPosition__6CActorCFRC7vector3");
-    int FindSphereCollision(Collision& collision, const Vector3& start, const Vector3& step, float radius) const {
+    vector3 WorldDirection(const vector3& direction) const __asm__("WorldDirection__6CActorCFRC7vector3");
+    vector3 WorldPosition(const vector3& position) const __asm__("WorldPosition__6CActorCFRC7vector3");
+    int FindSphereCollision(Collision& collision, const vector3& start, const vector3& step, float radius) const {
         int isFound = 0;
         if (Collides() && HasCollision()) {
             isFound = this->collision->FindClosestBlocking(collision, *this, start, step, ToLocal(radius));
@@ -1175,7 +1166,7 @@ struct Actor : ActorPrefix, SiblingLinks {
         }
         return isFound;
     }
-    int FindAnySphereCollision(Collision& collision, const Vector3& start, const Vector3& step, float radius, int mask) const {
+    int FindAnySphereCollision(Collision& collision, const vector3& start, const vector3& step, float radius, int mask) const {
         int isFound = 0;
         if (Collides() && HasCollision()) {
             isFound = this->collision->FindAny(collision, *this, start, step, ToLocal(radius), mask);
@@ -1195,22 +1186,22 @@ struct Actor : ActorPrefix, SiblingLinks {
         return 0;
     }
 
-    Vector3 GetAngles() const {
+    vector3 GetAngles() const {
         if (usesQuaternion) return BuildAngles(rotation);
         return angles;
     }
-    Vector3& EditAngles() {
+    vector3& EditAngles() {
         if (usesQuaternion) {
             usesQuaternion = 0;
             angles = BuildAngles(rotation);
         }
         return angles;
     }
-    void SetAngles(const Vector3& newAngles) {
+    void SetAngles(const vector3& newAngles) {
         EditAngles() = newAngles;
         dirty |= DirtyRotation;
     }
-    void SetPosition(const Vector3& newPosition) {
+    void SetPosition(const vector3& newPosition) {
         dirty |= DirtyPosition;
         position = newPosition;
         SetGridPlacements();
