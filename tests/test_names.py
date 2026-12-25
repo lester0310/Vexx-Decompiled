@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools/names"))
 import mangle  # noqa: E402
+import match_ps2_gc_functions as matcher  # noqa: E402
 import rename  # noqa: E402
 import verify_names  # noqa: E402
 
@@ -40,6 +41,12 @@ class Mangle(unittest.TestCase):
                 "push_back__Q25x_std48vector<PC6CLevel,Q25x_std20allocator<PC6CLevel>>FRCPC6CLevel",
         }.items():
             self.assertEqual(mangle.convert(gcc), ps2)
+
+    def test_class_and_method(self):
+        self.assertEqual(mangle.split("Info__Q25CGame9CMenuInfoFv"), ("Q25CGame9CMenuInfo", "Info"))
+        self.assertEqual(mangle.split("ParseMin__FR13CParsingState"), ("", "ParseMin"))
+        self.assertEqual(mangle.split("memset"), (None, "memset"))
+        self.assertEqual(mangle.readable("Q25CGame9CMenuInfo"), "CGame::CMenuInfo")
 
     def test_unknown_forms_are_refused(self):
         for name in ("memset", "__main", "fill__H1ZP4Face_PX01T0RCX01_v", "Broken__9CActor"):
@@ -163,6 +170,37 @@ class Verify(unittest.TestCase):
         self.assertEqual(self.grade(dict(callees=["a", "b"]), dict(callees=["c", "d"])), "differs")
         self.assertEqual(self.grade(dict(size=20), dict(size=100)), "differs")
         self.assertEqual(self.grade(dict(constants=numbers), dict(constants=collections.Counter("stuvwxyz"))), "differs")
+
+
+class Side:
+    """The parts of matcher.Side that the table pass needs."""
+
+    def __init__(self, names, methods, size=40):
+        self.f = [(i * 64, size, n) for i, n in enumerate(names)]
+        self.methods = methods
+
+
+class MethodTables(unittest.TestCase):
+    def test_unknown_slots_between_known_ones(self):
+        gc = Side(["fn_%08X" % i for i in range(6)], [[0, 1, 2, 3, 4]])
+        ps2 = Side("abcdef", [[0, 1, 2, 3, 4], [5, 5, 5]])
+        self.assertEqual(matcher.table_pass(gc, ps2, {0: 0, 2: 2, 4: 4}), {1: 1, 3: 3})
+
+    def test_a_gap_of_another_length_gives_nothing(self):
+        gc = Side(["fn_%08X" % i for i in range(6)], [[0, 1, 2]])
+        ps2 = Side("abcdef", [[0, 1, 3, 2]])
+        self.assertEqual(matcher.table_pass(gc, ps2, {0: 0, 2: 2}), {})
+
+    def test_a_contradiction_or_one_known_method_gives_nothing(self):
+        gc = Side(["fn_%08X" % i for i in range(6)], [[0, 1, 2, 3]])
+        ps2 = Side("abcdef", [[0, 1, 2, 5]])
+        self.assertEqual(matcher.table_pass(gc, ps2, {0: 0, 2: 2, 3: 4}), {})
+        self.assertEqual(matcher.table_pass(gc, ps2, {0: 0}), {})
+
+    def test_other_spellings_are_known_names(self):
+        ps2 = Side(["Stop__6CActorFv", "Go__6CActorFf", "Go__6CActorFi", "Reset__5TimerFv"], [])
+        gc = Side(["CActor::Stop", "CActor::Go", "Reset__5Timer", "fn_0x80001234"], [])
+        self.assertEqual(matcher.known_names(gc, ps2), {0: 0, 2: 3})
 
 
 class Table(unittest.TestCase):

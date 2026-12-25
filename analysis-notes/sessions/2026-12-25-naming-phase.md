@@ -53,6 +53,31 @@ and the other the real class (`CLevel`, `CCalculator`, `CPortalManager`), which 
 3. More evidence for the matcher: classes, field offsets and the order inside a file. That is needed for the `x_std::vector` copies above.
 4. No other session may change sources while a batch goes in.
 
+## Result of step 3 (2026-12-25)
+
+The matcher now suggests a name for **4,163** functions without one, up from 3,082 with the names of step 2 alone. Two additions made the difference:
+
+- **More fixed points (2,135, was 1,734).** Older names are written `CActor::SetMode` or in the GCC spelling. The matcher now uses them when exactly one PS2 function fits.
+- **Method tables.** The PS2 build names its 449 tables. A GameCube table is paired with the PS2 table that has the same known methods in the same order; the unknown
+  slots between them are read across. This gives 884 names and also corrected swapped classes (`CGame` and `CJinxedGame`).
+
+Accuracy on hidden names, three runs, scored only on names that do not come from this matcher:
+
+| Method | Right |
+|---|---|
+| string, table, vtable, global | 98-100% |
+| caller | 97% |
+| callee | 94% |
+| order | 92% |
+| caller-order | 80% |
+| order-aligned, fingerprint | about 29% each (17 and 7 cases): `low`, not used without other proof |
+
+All rows of `names.tsv` were hidden once as a test: the reliable methods found 717 of the `PS2` rows again and gave the same name for 703. They also showed one wrong name
+(0x80111150 is `IgnorePath`, not `Pause`) and real names for about 20 `INFERRED` rows. Step 4 corrects these first.
+
+**A correction of the counts:** 86 functions are called `fn_0x8022B1A4` and so on. The plan and the table above count them as named. Without them, the numbers are 1,495 before
+step 2 and 2,522 after it.
+
 ## Where we are (measured on 2026-12-24)
 
 | What | Count |
