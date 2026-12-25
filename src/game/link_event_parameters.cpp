@@ -1348,13 +1348,19 @@ struct TwoNameCause {
     char* second;                   // 0x18
 };
 
-void* fn_8005E694(void* memory) {
+// The class derives from the one that fn_8005E550 constructs. Its constructor is expanded here; the last line replaces the virtual table.
+static inline TwoNameCause* ConstructTwoNames(void* memory) {
     TwoNameCause* self = static_cast<TwoNameCause*>(memory);
     fn_80057594(static_cast<char*>(memory));
-    char* empty = m_EmptyData__Q25x_std6string;
-    self->first = empty;
+    self->vtable = lbl_802A8A68;
+    self->first = m_EmptyData__Q25x_std6string;
+    self->second = m_EmptyData__Q25x_std6string;
+    return self;
+}
+
+void* fn_8005E694(void* memory) {
+    TwoNameCause* self = ConstructTwoNames(memory);
     self->vtable = lbl_802A8A38;
-    self->second = empty;
     return self;
 }
 }
