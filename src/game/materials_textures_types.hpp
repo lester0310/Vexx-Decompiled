@@ -291,7 +291,8 @@ public:
     void CreateTimer(float rate, int flags);
     static void LoadedCallback(void* data);
 
-    x_bitmap* BitmapPointer(int index) {
+    // The bitmap, after it is registered in video memory. Keep this as one function: split into helpers, the compiler tests the pointer again.
+    x_bitmap* ReadyBitmap(int index) {
         x_bitmap* bitmap = 0;
         if (index >= 0 && index < bitmapCount) {
             if (bitmaps)
@@ -299,15 +300,10 @@ public:
             else
                 bitmap = handles[index].Get();
         }
-        return bitmap;
-    }
-    // The bitmap, after it is registered in video memory.
-    static x_bitmap* Ready(x_bitmap* bitmap) {
         if (bitmap && bitmap->textureId == -1 && !lbl_802A4AD4)
             fn_8000D15C(bitmap);
         return bitmap;
     }
-    x_bitmap* ReadyBitmap(int index) { return Ready(BitmapPointer(index)); }
     bool IsLoaded() const {
         if (bitmaps)
             return true;
