@@ -91,13 +91,13 @@ void CUVModifier::Update() {
                 value.y = (x_sin(value.y * 6.283185f) + 1.0f) * 0.5f * amplitude - offset;
                 break;
             default:
-                value.Set(0.0f, 0.0f);
+                value.x = value.y = 0.0f;
                 break;
             }
             break;
         }
     case 2:
-        value.Set(0.0f, 0.0f);
+        value.x = value.y = 0.0f;
         break;
     }
 }
