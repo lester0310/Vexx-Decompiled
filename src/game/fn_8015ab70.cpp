@@ -21,7 +21,7 @@ extern "C" {
 extern void* lbl_802B2EA8;
 void* __ct__13CScreenSpriteFi(void*, int);
 void fn_8015ABE8(void*);
-void fn_8015AE28(void*);
+void LoadTextures__12CHealthMeterFv(void*);
 
 void* fn_8015AB70(void* self) {
     __ct__13CScreenSpriteFi(self, 1);
@@ -30,7 +30,7 @@ void* fn_8015AB70(void* self) {
     new ((char*)self + 0x9C) Dummy;
     *(int*)((char*)self + 0x2D8) = 0;
     fn_8015ABE8(self);
-    fn_8015AE28(self);
+    LoadTextures__12CHealthMeterFv(self);
     return self;
 }
 }

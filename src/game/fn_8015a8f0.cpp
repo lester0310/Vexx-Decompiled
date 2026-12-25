@@ -4,7 +4,7 @@ extern "C" {
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const void*, void*);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void* safePtr);
 
-void fn_8015A8F0(char* self) {
+void Render__9CHudProxyFv(char* self) {
     void* actor = __opP6CActor__Ct8safe_ptr1Z6CActor(self + 0x268);
     void* target;
     if (actor != 0) {

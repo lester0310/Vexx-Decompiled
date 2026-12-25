@@ -4,16 +4,16 @@
 
 
 extern "C" {
-void fn_0x80228524(x_std::vector<int>*, unsigned int);
+void reserve__Q25x_std34vector_Pv_Q25x_std13allocator_Pv__FUi(x_std::vector<int>*, unsigned int);
 void reserve__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__FUi(x_std::vector<NameText>*, unsigned int);
 void fn_0x80229814(x_std::vector<int>*, unsigned int);
 void fn_80228B6C(x_std::vector<HandleA>*, unsigned int);
 void fn_80228CAC(x_std::vector<HandleB>*, unsigned int);
 void fn_802291C0(x_std::vector<HandleC>*, unsigned int);
 void fn_802296D4(x_std::vector<HandleD>*, unsigned int);
-void fn_0x80226DE0(x_std::vector<HandleA>*, unsigned int, unsigned int);
-void fn_0x8022711C(x_std::vector<HandleB>*, unsigned int, unsigned int);
-void fn_0x80227458(x_std::vector<HandleC>*, unsigned int, unsigned int);
+void erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FUiUi(x_std::vector<HandleA>*, unsigned int, unsigned int);
+void erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FUiUi(x_std::vector<HandleB>*, unsigned int, unsigned int);
+void erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUiUi(x_std::vector<HandleC>*, unsigned int, unsigned int);
 void fn_0x80223F20(x_std::vector<HandleD>*, unsigned int, unsigned int);
 void clear__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__Fv(x_std::vector<Pair>*);
 void* fn_80138710(unsigned int, const char*, int);
@@ -41,7 +41,7 @@ void fn_0x80229BAC(ResourceTable* self, unsigned int index) { self->Release(inde
 void fn_80229C24(ResourceTable* self, unsigned int index) { self->AddReference(index); }
 
 void fn_0x80229C78(x_std::vector<HandleA>* self, int flags) {
-    fn_0x80226DE0(self, 0, self->size());
+    erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FUiUi(self, 0, self->size());
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -52,7 +52,7 @@ void fn_0x80229CF8(ResourceTable* self, unsigned int index) { self->Release(inde
 void fn_80229D70(ResourceTable* self, unsigned int index) { self->AddReference(index); }
 
 void fn_0x80229DC4(x_std::vector<HandleB>* self, int flags) {
-    fn_0x8022711C(self, 0, self->size());
+    erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FUiUi(self, 0, self->size());
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -63,7 +63,7 @@ void fn_0x80229E44(ResourceTable* self, unsigned int index) { self->Release(inde
 void fn_80229EBC(ResourceTable* self, unsigned int index) { self->AddReference(index); }
 
 void fn_0x80229F10(x_std::vector<HandleC>* self, int flags) {
-    fn_0x80227458(self, 0, self->size());
+    erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUiUi(self, 0, self->size());
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -100,9 +100,9 @@ ResourceEntry* GetResourceEntry__42TResourceManagerCFUi(const ResourceTable* sel
 
 ResourceEntry* GetResourceEntry__27TResourceManagerCFUi(const ResourceTable* self, unsigned int index) { return &self->entries.first[index]; }
 
-void fn_0x8022A1FC(x_std::vector<int>* self, const int& value) {
+void push_back__Q25x_std34vector_Pv_Q25x_std13allocator_Pv__FRCPv(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
-        fn_0x80228524(self, self->size() + 1);
+        reserve__Q25x_std34vector_Pv_Q25x_std13allocator_Pv__FUi(self, self->size() + 1);
     self->append(value);
 }
 
@@ -115,19 +115,19 @@ void fn_0x8022A26C(x_std::vector<Pair>* self, int flags) {
 
 x_std::vector<int>* fn_0x8022A2D8(x_std::vector<int>* self) { return self->init(); }
 
-void fn_0x8022A300(NamedListsVector* self, const NamedLists& value) {
+void push_back__Q25x_std102vector_Q216CPreCacheManager14t_PreCacheItem_Q25x_std47allocator_Q216CPreCacheManager14t_PreCacheItem__FRCQ216CPreCacheManager14t_PreCacheItem(NamedListsVector* self, const NamedLists& value) {
     if (self->capacity <= self->last)
         fn_0x80229A78(self, self->size() + 1);
     self->append(value);
 }
 
-void fn_0x8022A37C(x_std::vector<NameText>* self, const NameText& value) {
+void push_back__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__FRCQ25x_std6string(x_std::vector<NameText>* self, const NameText& value) {
     if (self->capacity <= self->last)
         reserve__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__FUi(self, self->size() + 1);
     self->append(value);
 }
 
-void fn_0x8022A3EC(x_std::vector<int>* self, const int& value) {
+void push_back__Q25x_std32vector_i_Q25x_std12allocator_i__FRCi(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
         fn_0x80229814(self, self->size() + 1);
     self->append(value);

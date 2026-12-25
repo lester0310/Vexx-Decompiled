@@ -20,7 +20,7 @@ void SetHistoryItem__12CHistoryItemFUi(void*, int);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 void fn_8015832C(void*, int);
 void NarrateLink__5CGameFP6CActorPCce(void*, CActor*, const char*, ...);
-void* fn_80156CCC(void*);
+void* SetLevelEntryTasks__11CJinxedGameFv(void*);
 void Add__15CLevelEntryTasksFP15CLevelEntryTask(void*, void*);
 }
 
@@ -83,6 +83,6 @@ void CSpawnOnLevelReloadLinkEvent::Apply(CActor* a, CActor* b, CActor* target) c
         }
     } else {
         NarrateLink__5CGameFP6CActorPCce(game, target, lbl_80276944, name);
-        Add__15CLevelEntryTasksFP15CLevelEntryTask(fn_80156CCC(game), task);
+        Add__15CLevelEntryTasksFP15CLevelEntryTask(SetLevelEntryTasks__11CJinxedGameFv(game), task);
     }
 }

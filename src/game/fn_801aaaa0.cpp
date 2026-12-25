@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801aaaa0
 // Address: 0x801AAAA0 - 0x801AAAE4 (size 0x44)
-// Symbol: fn_801AAAA0 (fn_801AAAA0)
+// Symbol: __ct__10CStarFieldFPCcPCcPCc (__ct__10CStarFieldFPCcPCcPCc)
 
 
 
@@ -9,7 +9,7 @@ void fn_80208A08(void* object);
 void fn_801AAB2C(void* object);
 extern unsigned char lbl_802B95E8[];
 
-void* fn_801AAAA0(void* object, void*, void*, void*) {
+void* __ct__10CStarFieldFPCcPCcPCc(void* object, void*, void*, void*) {
     fn_80208A08(object);
     *(void**)((char*)object + 0x260) = (void*)lbl_802B95E8;
     fn_801AAB2C(object);

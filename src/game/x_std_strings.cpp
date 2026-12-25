@@ -37,10 +37,10 @@ public:
     string*& operator[](int index) { return m_First[index]; }
     string* const& operator[](int index) const { return m_First[index]; }
     string*& back() { return m_Last[-1]; }
-    void reserve(int count) __asm__("fn_0x802215B8");
-    void push_back(string* const& text) __asm__("fn_8024BF98");
+    void reserve(int count) __asm__("reserve__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FUi");
+    void push_back(string* const& text) __asm__("push_back__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FRCPQ25x_std6string");
     void pop_back() __asm__("fn_8024BEA4");
-    void insert(string** position, string* const& text) __asm__("fn_8024BEB4");
+    void insert(string** position, string* const& text) __asm__("insert__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FPPQ25x_std6stringRCPQ25x_std6string");
     void erase(string** position) __asm__("fn_8024BF04");
 };
 

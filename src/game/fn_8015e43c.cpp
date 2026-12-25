@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - fn_8015e43c
 // Address: 0x8015E43C - 0x8015E98C (size 0x550)
-// Symbol: fn_8015E43C
+// Symbol: Render__9CPowerBarFv
 //
 // PS2 name: CPowerBar::Render (high). Built with -mps-float.
 // Owns .rodata 0x802757D0-0x80275848, so the constants must stay literals. "+%i" at 0x802757CC stays
@@ -91,7 +91,7 @@ static inline bool IsVisible() {
 }
 
 // Draws the power bars, the gains that float up from them, and the total. Each bar holds 100 points.
-extern "C" void fn_8015E43C(CPowerBar* self) {
+extern "C" void Render__9CPowerBarFv(CPowerBar* self) {
     if (!IsVisible() || !self->m_isActive) {
         return;
     }

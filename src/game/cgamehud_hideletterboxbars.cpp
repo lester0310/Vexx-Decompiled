@@ -1,4 +1,4 @@
-extern "C" void fn_8015D5C4(void*);
+extern "C" void Hide__14CLetterBoxBarsFv(void*);
 
 class CGameHUD {
 public:
@@ -10,6 +10,6 @@ public:
 
 void CGameHUD::HideLetterBoxBars() {
     if (m_letterbox != 0) {
-        fn_8015D5C4(m_letterbox);
+        Hide__14CLetterBoxBarsFv(m_letterbox);
     }
 }

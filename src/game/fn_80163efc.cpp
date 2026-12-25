@@ -10,7 +10,7 @@ struct Base {
     float val;
 };
 
-void* fn_80163EFC(Base* self) {
+void* __ct__13CGameMaterialFPCc(Base* self) {
     __ct__9CMaterialFPCc(self);
     void* vt = &lbl_802B3E90;
     const float* pf = &lbl_80276C78;

@@ -34,7 +34,7 @@ void fn_801F192C(Argument0_fn_801F192C* argument0, int argument1) {
 }
 
 // 0x801F19B4 (80 bytes)
-void fn_801F19B4(Argument0_fn_801F19B4* argument0, int argument1) {
+void Set__30CMotionBlurFullscreenEffectPS2FQ315CPostProcessing7CEffect11EffectState(Argument0_fn_801F19B4* argument0, int argument1) {
     argument0->field8 = argument1;
     if (argument1 == 0) {
         if (lbl_802A7E40 == 0) {
@@ -45,7 +45,7 @@ void fn_801F19B4(Argument0_fn_801F19B4* argument0, int argument1) {
 }
 
 // 0x801F1A04 (60 bytes)
-void fn_801F1A04(Argument0_fn_801F1A04* argument0) {
+void PreRender__30CMotionBlurFullscreenEffectPS2Fv(Argument0_fn_801F1A04* argument0) {
     if (static_cast<unsigned int>(argument0->field8 - 1) > 1) {
         return;
     }
@@ -56,7 +56,7 @@ void fn_801F1A04(Argument0_fn_801F1A04* argument0) {
 }
 
 // 0x801F1A40 (40 bytes)
-void fn_801F1A40(Argument0_fn_801F1A40* argument0) {
+void PostRender__30CMotionBlurFullscreenEffectPS2Fv(Argument0_fn_801F1A40* argument0) {
     if (static_cast<unsigned int>(argument0->field8 - 1) > 1) {
         return;
     }
@@ -67,6 +67,6 @@ void fn_801F1A40(Argument0_fn_801F1A40* argument0) {
 }
 
 // 0x801F1A68 (4 bytes)
-void fn_801F1A68() {
+void Clear__30CMotionBlurFullscreenEffectPS2Fv() {
 }
 }

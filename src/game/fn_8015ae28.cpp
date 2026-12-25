@@ -22,7 +22,7 @@ static inline void VCall08(void* obj, int arg1) {
     func((char*)obj + offset, arg1);
 }
 
-void fn_8015AE28(void* self) {
+void LoadTextures__12CHealthMeterFv(void* self) {
     char* p = (char*)self;
     VCall20(self, 0, lbl_802743A4);
     *(int*)(p + 0x10) = 0;

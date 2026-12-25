@@ -7,13 +7,13 @@ void UNREF__FRCPCc() {}
 
 void fn_802233B0() {}
 
-void fn_802233B4(x_std::vector<ResourceEntry>* self, const ResourceEntry& value) {
+void push_back__Q25x_std66vector_16CLookAheadBuffer_Q25x_std29allocator_16CLookAheadBuffer__FRC16CLookAheadBuffer(x_std::vector<ResourceEntry>* self, const ResourceEntry& value) {
     if (self->capacity <= self->last)
         fn_80222D88(self, self->size() + 1);
     self->append(value);
 }
 
-x_std::list<int>::iterator fn_80223450(x_std::list<int>* self, x_std::list<int>::iterator position, const int& value) {
+x_std::list<int>::iterator insert__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__FQ35x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__8iteratorRC9CTreeFile(x_std::list<int>* self, x_std::list<int>::iterator position, const int& value) {
     return self->insert(position, value);
 }
 
@@ -123,17 +123,17 @@ void fn_0x8022445C(x_std::vector<int>* self, int flags) {
         __builtin_delete(self);
 }
 
-void fn_802244F8(x_std::vector<ActorRecord>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
+void erase__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FUiUi(x_std::vector<ActorRecord>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
-void fn_0x80224618(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_0x8022473C(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
 void fn_80224860(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
 void fn_80224984(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_0x80224AA8(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std44vector_P5CProp_Q25x_std18allocator_P5CProp__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
 void fn_80224BCC(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
@@ -179,7 +179,7 @@ void fn_802256D4(VirtualHolder* self) {
     }
 }
 
-void fn_80225738(x_std::vector<int>* self, const int& value) {
+void push_back__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__FRCP5CPath(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
         fn_802220E4(self, self->size() + 1);
     self->append(value);

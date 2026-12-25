@@ -25,9 +25,9 @@ void fn_80222928(x_std::vector<LinkRecord>* self, int flags) {
 
 void fn_0x802229A8(x_std::vector<int>* self) { self->pop_back(); }
 
-void fn_802229B8(x_std::vector<int>* self, const int& value) {
+void push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLevel(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
-        fn_8022240C(self, self->size() + 1);
+        reserve__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FUi(self, self->size() + 1);
     self->append(value);
 }
 
@@ -50,9 +50,9 @@ LinkRecord* fn_80222B18(x_std::vector<LinkRecord>* self, LinkRecord* position) {
     return position;
 }
 
-void fn_80222B58(x_std::vector<FlaggedName>* self) { self->pop_back(); }
+void pop_back__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__Fv(x_std::vector<FlaggedName>* self) { self->pop_back(); }
 
-void fn_80222B9C(x_std::vector<FlaggedName>* self, const FlaggedName& value) {
+void push_back__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__FRCQ25CGame13CPendingLevel(x_std::vector<FlaggedName>* self, const FlaggedName& value) {
     if (self->capacity <= self->last)
         fn_80222530(self, self->size() + 1);
     self->append(value);
@@ -113,7 +113,7 @@ void fn_0x802230F0(x_std::vector<Item16>* self, int flags) {
 
 x_std::list<int>::iterator fn_0x8022315C(x_std::list<int>* self) { return self->begin(); }
 
-x_std::list<int >::iterator fn_8022316C(x_std::list<int >* self, x_std::list<int >::iterator position) {
+x_std::list<int >::iterator erase__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__FQ35x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__8iterator(x_std::list<int >* self, x_std::list<int >::iterator position) {
     return self->eraseLink(position.position);
 }
 

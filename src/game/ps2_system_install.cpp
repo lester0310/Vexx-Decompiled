@@ -12,20 +12,20 @@ extern const char lbl_80288FC4[] = "Blocking on an async load for CRC=%x.\n";
 
 extern CAlphaManager* lbl_8030A0B4;
 extern CStreamingVideoManager* lbl_802A4B48;
-CMaterialManager* fn_80201FD8();
+CMaterialManager* CreateMaterialManager__7CSystemFv();
 CAlphaManager* fn_80202000();
-CFogManager* fn_8020204C();
+CFogManager* CreateFogManager__7CSystemFv();
 CStreamingVideoManager* fn_80202074();
 void InstallSkinFifo(uint, uint);
 void KillSkinFifo();
 
 // 0x80201EE8 (88 bytes)
 void sym_CSystem_Install() {
-    CMaterialManager* materials = fn_80201FD8();
+    CMaterialManager* materials = CreateMaterialManager__7CSystemFv();
     _g_pMaterialManager = materials;
     CAlphaManager* faces = fn_80202000();
     lbl_8030A0B4 = faces;
-    CFogManager* fog = fn_8020204C();
+    CFogManager* fog = CreateFogManager__7CSystemFv();
     _g_pFogManager = fog;
     CStreamingVideoManager* movies = fn_80202074();
     lbl_802A4B48 = movies;
@@ -46,13 +46,13 @@ void fn_80201F9C() {
 }
 
 // 0x80201FD8 (40 bytes): CreateMaterialManager
-CMaterialManager* fn_80201FD8() { return new CPS2MaterialManager; }
+CMaterialManager* CreateMaterialManager__7CSystemFv() { return new CPS2MaterialManager; }
 
 // 0x80202000 (76 bytes): CreateAlphaManager
 CAlphaManager* fn_80202000() { return new CPS2AlphaManager; }
 
 // 0x8020204C (40 bytes): CreateFogManager
-CFogManager* fn_8020204C() { return new CPS2FogManager; }
+CFogManager* CreateFogManager__7CSystemFv() { return new CPS2FogManager; }
 
 // 0x80202074 (88 bytes): CreateStreamingVideoManager
 CStreamingVideoManager* fn_80202074() {

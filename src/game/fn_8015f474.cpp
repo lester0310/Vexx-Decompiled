@@ -9,7 +9,7 @@ extern "C" {
 void fn_800D61AC(void* actor, short id, CLinkCauseIterator* it);
 void FindNextCause__6CActorCFR18CLinkCauseIterator(void* actor, CLinkCauseIterator* it);
 
-int fn_8015F474(char* self, void* actor, void* unused, const int* ctx) {
+int ConditionIsTrue__15CHitByVexxCauseCFPC6CActorPC6CActorPCv(char* self, void* actor, void* unused, const int* ctx) {
     // Separate setup pointers keep the two iterator lifetimes independent.
     CLinkCauseIterator* p;
     CLinkCauseIterator* p2;

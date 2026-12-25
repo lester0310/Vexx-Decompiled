@@ -43,7 +43,7 @@ void fn_800ACD74(const char*, char*);
 void fn_80221800(ResourceTable*, unsigned int);
 void fn_80221BA0(ResourceTable*, unsigned int);
 void fn_80224860(x_std::vector<int>*, unsigned int);
-void fn_0x8022473C(x_std::vector<int>*, unsigned int);
+void reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(x_std::vector<int>*, unsigned int);
 void __builtin_delete(void*);
 void fn_80227ECC(x_std::list<ResourcePak*>* self, ResourcePak* const& value);
 }

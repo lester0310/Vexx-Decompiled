@@ -75,10 +75,10 @@ void fn_80226AF0(ResourceTable*, unsigned int);
 void fn_0x80229BAC(ResourceTable*, unsigned int);
 int fn_800ACD94(const char*, const void*);
 void __builtin_delete(void*);
-void fn_8022E744(x_std::vector<int>*, unsigned int);
+void reserve__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FUi(x_std::vector<int>*, unsigned int);
 void fn_0x8022F440(x_std::vector<int>*, unsigned int);
 void fn_8022F564(x_std::vector<int>*, unsigned int);
-void fn_80221FC0(x_std::vector<int>*, unsigned int);
+void reserve__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FUi(x_std::vector<int>*, unsigned int);
 
 int* fn_0x8022DBA8(char* self) { return reinterpret_cast<int*>(*reinterpret_cast<char**>(self + 8) + 8); }
 
@@ -152,7 +152,7 @@ void fn_8022E6BC(x_std::vector<Item88>* self, unsigned int count, const Item88& 
         self->erase(count, length - count);
 }
 
-void fn_8022E744(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
 void fn_8022E868(x_std::vector<Item64>* self, unsigned int index, unsigned int count, const Item64& value) {
     self->insert(index, count, value);
@@ -188,9 +188,9 @@ x_std::vector<int>* fn_8022F150(x_std::vector<int>* self) { return self->init();
 
 void fn_8022F178(x_std::vector<int>* self) { self->pop_back(); }
 
-void fn_8022F188(x_std::vector<int>* self, const int& value) {
+void push_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FRCP10CAnimTimer(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
-        fn_8022E744(self, self->size() + 1);
+        reserve__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FUi(self, self->size() + 1);
     self->append(value);
 }
 
@@ -281,9 +281,9 @@ void fn_0x8022FD14(x_std::vector<int>* self, int flags) {
         __builtin_delete(self);
 }
 
-void fn_8022FDB0(x_std::vector<int>* self, const int& value) {
+void push_back__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FRCP9CPathNode(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
-        fn_80221FC0(self, self->size() + 1);
+        reserve__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FUi(self, self->size() + 1);
     self->append(value);
 }
 

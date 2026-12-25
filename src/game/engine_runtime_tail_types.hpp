@@ -491,7 +491,7 @@ static inline void Reverse(int* first, int* last) {
 }
 
 extern "C" {
-void fn_8025142C(PairVector* self, unsigned int count);
+void reserve__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FUi(PairVector* self, unsigned int count);
 void fn_8024EAC8(ItemVector* self, unsigned int count);
 void fn_8024EC04(ItemVector* self);
 void fn_801F068C(void* self);

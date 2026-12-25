@@ -93,7 +93,7 @@ extern char lbl_802A6330[];
 struct MatrixData { float rows[4][4]; };
 extern "C" {
 Mesh* fn_800D2ACC(void*);
-Mesh* fn_801F7AA8();
+Mesh* CreateWater__11CMeshLoaderFv();
 void fn_800FADD8(Geometry*, Mesh*);
 const MatrixData* Refresh__6CActorCFv(void*);
 }
@@ -136,7 +136,7 @@ extern const CProperty lbl_8026A270[] = {
 void fn_800EF35C(WaterActor* self) {
     Setup__6CActorFv(self);
     if (fn_800D2ACC(self)) {
-        Mesh* water = fn_801F7AA8();
+        Mesh* water = CreateWater__11CMeshLoaderFv();
         if (water) {
             if (self->size.z > self->size.x) ((WaterMesh*)water)->create(self, (int)(self->field27C * self->size.x / self->size.z + 0.5f), self->field27C);
             else ((WaterMesh*)water)->create(self, self->field27C, (int)(self->field27C * self->size.z / self->size.x + 0.5f));

@@ -31,7 +31,7 @@ char* Player__6CLevelCFi(const void* level, int index);
 ActorIterator begin_list_safe(void* list);
 ActorIterator end_list_safe(void* list);
 CActor* Actor_safe(void* iterator);
-ActorIterator fn_80254D28(void* list, ActorIterator it);
+ActorIterator erase__Q25x_std102list_Q25x_std27pair_17safe_ptr_6CActor__f__Q25x_std48allocator_Q25x_std27pair_17safe_ptr_6CActor__f___FQ35x_std102list_Q25x_std27pair_17safe_ptr_6CActor__f__Q25x_std48allocator_Q25x_std27pair_17safe_ptr_6CActor__f___8iterator(void* list, ActorIterator it);
 float* Info_safe(void* iterator);
 float x_frand__Fff(float min, float max);
 int safe_list_empty(const void* list);
@@ -81,7 +81,7 @@ void Bosses::CBaseNormalYabu::Update(float dt) {
 
         CActor* actor = Actor_safe(&it);
         if (actor == 0) {
-            it = fn_80254D28(self + 0x5D4, it);
+            it = erase__Q25x_std102list_Q25x_std27pair_17safe_ptr_6CActor__f__Q25x_std48allocator_Q25x_std27pair_17safe_ptr_6CActor__f___FQ35x_std102list_Q25x_std27pair_17safe_ptr_6CActor__f__Q25x_std48allocator_Q25x_std27pair_17safe_ptr_6CActor__f___8iterator(self + 0x5D4, it);
         } else {
             if (*Info_safe(&it) >= lbl_802822CC) {
                 *Info_safe(&it) += dt;

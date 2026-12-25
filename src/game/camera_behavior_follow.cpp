@@ -379,10 +379,10 @@ void fn_80116BB0(CActor*);
 void Setup__15CCameraBehaviorFv(CActor*);
 void fn_80117414(float current, float target, float& result, float rate, int ticks);    // FloatBlend__FffRffi
 
-void fn_80256C4C(PointList*, const vector3&);       // push_back
+void push_back__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRC7vector3(PointList*, const vector3&);       // push_back
 void fn_80256644(PointList*, unsigned int);         // reserve
 void fn_8024F284(PointList*);
-void fn_80256CD8(DistanceList*, const float&);      // push_back
+void push_back__Q25x_std32vector_f_Q25x_std12allocator_f__FRCf(DistanceList*, const float&);      // push_back
 void fn_80256784(DistanceList*, unsigned int);      // reserve
 void fn_80242934(DistanceList*);                    // clear
 void fn_8022F88C(DistanceList*, int) __asm__("fn_0x8022F88C");
@@ -459,7 +459,7 @@ vector3 fn_80213E78(const CFreeFollowCameraBehavior* self) {
 }
 
 // 0x80214008: GenerateGeodesicFacePoints
-void fn_80214008(const vector3& a, const vector3& b, const vector3& c, PointList& points, int depth) {
+void GenerateGeodesicFacePoints__FRC7vector3RC7vector3RC7vector3RQ25x_std46vector_7vector3_Q25x_std19allocator_7vector3__i(const vector3& a, const vector3& b, const vector3& c, PointList& points, int depth) {
     vector3 ab1 = (b - a) / 3.0f + a;
     vector3 ab2 = (b - a) / 3.0f + ab1;
     vector3 bc1 = (c - b) / 3.0f + b;
@@ -467,28 +467,28 @@ void fn_80214008(const vector3& a, const vector3& b, const vector3& c, PointList
     vector3 ac1 = (c - a) / 3.0f + a;
     vector3 ac2 = (c - a) / 3.0f + ac1;
     vector3 center = (a + b + c) / 3.0f;
-    fn_80256C4C(&points, ab1);
-    fn_80256C4C(&points, ab2);
-    fn_80256C4C(&points, bc1);
-    fn_80256C4C(&points, bc2);
-    fn_80256C4C(&points, ac1);
-    fn_80256C4C(&points, ac2);
-    fn_80256C4C(&points, center);
+    push_back__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRC7vector3(&points, ab1);
+    push_back__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRC7vector3(&points, ab2);
+    push_back__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRC7vector3(&points, bc1);
+    push_back__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRC7vector3(&points, bc2);
+    push_back__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRC7vector3(&points, ac1);
+    push_back__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRC7vector3(&points, ac2);
+    push_back__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRC7vector3(&points, center);
     if (depth > 0) {
-        fn_80214008(a, ab1, ac1, points, depth - 1);
-        fn_80214008(b, bc1, ab2, points, depth - 1);
-        fn_80214008(c, ac2, bc2, points, depth - 1);
-        fn_80214008(center, ab1, ab2, points, depth - 1);
-        fn_80214008(center, ab2, bc1, points, depth - 1);
-        fn_80214008(center, bc1, bc2, points, depth - 1);
-        fn_80214008(center, bc2, ac2, points, depth - 1);
-        fn_80214008(center, ac2, ac1, points, depth - 1);
-        fn_80214008(center, ac1, ab1, points, depth - 1);
+        GenerateGeodesicFacePoints__FRC7vector3RC7vector3RC7vector3RQ25x_std46vector_7vector3_Q25x_std19allocator_7vector3__i(a, ab1, ac1, points, depth - 1);
+        GenerateGeodesicFacePoints__FRC7vector3RC7vector3RC7vector3RQ25x_std46vector_7vector3_Q25x_std19allocator_7vector3__i(b, bc1, ab2, points, depth - 1);
+        GenerateGeodesicFacePoints__FRC7vector3RC7vector3RC7vector3RQ25x_std46vector_7vector3_Q25x_std19allocator_7vector3__i(c, ac2, bc2, points, depth - 1);
+        GenerateGeodesicFacePoints__FRC7vector3RC7vector3RC7vector3RQ25x_std46vector_7vector3_Q25x_std19allocator_7vector3__i(center, ab1, ab2, points, depth - 1);
+        GenerateGeodesicFacePoints__FRC7vector3RC7vector3RC7vector3RQ25x_std46vector_7vector3_Q25x_std19allocator_7vector3__i(center, ab2, bc1, points, depth - 1);
+        GenerateGeodesicFacePoints__FRC7vector3RC7vector3RC7vector3RQ25x_std46vector_7vector3_Q25x_std19allocator_7vector3__i(center, bc1, bc2, points, depth - 1);
+        GenerateGeodesicFacePoints__FRC7vector3RC7vector3RC7vector3RQ25x_std46vector_7vector3_Q25x_std19allocator_7vector3__i(center, bc2, ac2, points, depth - 1);
+        GenerateGeodesicFacePoints__FRC7vector3RC7vector3RC7vector3RQ25x_std46vector_7vector3_Q25x_std19allocator_7vector3__i(center, ac2, ac1, points, depth - 1);
+        GenerateGeodesicFacePoints__FRC7vector3RC7vector3RC7vector3RQ25x_std46vector_7vector3_Q25x_std19allocator_7vector3__i(center, ac1, ab1, points, depth - 1);
     }
 }
 
 // 0x8021439C: GenerateGeodesicDomePoints
-PointList& fn_8021439C() {
+PointList& GenerateGeodesicDomePoints__Fv() {
     if (!lbl_802A80FC) {
         LocalPointList points;
         fn_80256644(&points, 1000);
@@ -496,10 +496,10 @@ PointList& fn_8021439C() {
         vector3 a(0.0f, 0.0f, 1.0f / x_cos__Ff(2.09439516f * 0.5f));
         vector3 b = turn * a;
         vector3 c = turn * b;
-        fn_80256C4C(&points, a);
-        fn_80256C4C(&points, b);
-        fn_80256C4C(&points, c);
-        fn_80214008(a, b, c, points, 2);
+        push_back__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRC7vector3(&points, a);
+        push_back__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRC7vector3(&points, b);
+        push_back__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRC7vector3(&points, c);
+        GenerateGeodesicFacePoints__FRC7vector3RC7vector3RC7vector3RQ25x_std46vector_7vector3_Q25x_std19allocator_7vector3__i(a, b, c, points, 2);
         float limit = x_cos__Ff(0.52359879f);
         vector3 up(0.0f, 1.0f, 0.0f);
         fn_80256644(&lbl_8031F4A4, points.size());
@@ -508,7 +508,7 @@ PointList& fn_8021439C() {
             if (square <= 1.0f) {
                 vector3 direction(points[i].x, x_sqrt__Ff(1.0f - square), points[i].z);
                 if (direction.Dot(up) < limit)
-                    fn_80256C4C(&lbl_8031F4A4, direction);
+                    push_back__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRC7vector3(&lbl_8031F4A4, direction);
             }
         }
         lbl_802A80FC = 1;
@@ -525,14 +525,14 @@ vector3 fn_802148B0(CFreeFollowCameraBehavior* self) {
     SetActors__18CCollisionSubspaceFRC6CLeveli(space, *self->level, lbl_802A80F8);
     CCollision collision;
     vector3 camera = fn_80115E50(self)->position;
-    PointList& points = fn_8021439C();
+    PointList& points = GenerateGeodesicDomePoints__Fv();
     int casts = 0;
     fn_80242934(&lbl_8031F4B4);
     fn_80256784(&lbl_8031F4B4, points.size());
     {
         vector3 offset = focus - camera;
         for (unsigned int i = 0; i < points.size(); ++i)
-            fn_80256CD8(&lbl_8031F4B4, (points[i] * radius + offset).LengthSquared());
+            push_back__Q25x_std32vector_f_Q25x_std12allocator_f__FRCf(&lbl_8031F4B4, (points[i] * radius + offset).LengthSquared());
         for (unsigned int i = 0; i < points.size() - 1; ++i) {
             float nearest = lbl_8031F4B4[i];
             for (unsigned int j = i + 1; j < points.size(); ++j) {
@@ -804,7 +804,7 @@ void fn_802155AC() { fn_80214F74(1, 65535); }
 void fn_802155D8() { fn_80214F74(0, 65535); }
 
 // 0x80215604: GenerateLocalBasePoints
-void fn_80215604(CTerrainAvoidanceCone* self) {
+void GenerateLocalBasePoints__21CTerrainAvoidanceConeFv(CTerrainAvoidanceCone* self) {
     vector3 up(0.0f, 1.0f, 0.0f);
     quaternion turn;
     vector3 axis = self->apex;
@@ -832,7 +832,7 @@ void fn_80215604(CTerrainAvoidanceCone* self) {
 }
 
 // 0x80215CB8: BasePointsToWorldCoords
-void fn_80215CB8(CTerrainAvoidanceCone* self) {
+void BasePointsToWorldCoords__21CTerrainAvoidanceConeFv(CTerrainAvoidanceCone* self) {
     int i;
     if (self->againstTerrain) {
         CCollision collision;
@@ -860,7 +860,7 @@ void fn_80215CB8(CTerrainAvoidanceCone* self) {
 const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 
 // 0x80215F30: SideCasts. Returns the number of rays that hit nothing.
-int fn_80215F30(CTerrainAvoidanceCone* self, vector3& average) {
+int SideCasts__21CTerrainAvoidanceConeFR7vector3(CTerrainAvoidanceCone* self, vector3& average) {
     average.SetZero();
     int misses = 0;
     CCollision collision;
@@ -959,10 +959,10 @@ extern const char lbl_8028AB28[40] = "Filename not saved in release builds.";
 extern const int lbl_8028AB50 = 7;
 
 // 0x802164BC: SetBaseRadius
-void fn_802164BC(CTerrainAvoidanceCone* self, float radius) { self->baseRadius = radius; }
+void SetBaseRadius__21CTerrainAvoidanceConeFf(CTerrainAvoidanceCone* self, float radius) { self->baseRadius = radius; }
 
 // 0x802164C4: SetApexRadius
-void fn_802164C4(CTerrainAvoidanceCone* self, float radius) { self->apexRadius = radius; }
+void SetApexRadius__21CTerrainAvoidanceConeFf(CTerrainAvoidanceCone* self, float radius) { self->apexRadius = radius; }
 
 // 0x802164CC
 void fn_802164CC(CTerrainAvoidanceCone* self, float radius, int unshifted, int count, int againstTerrain) {
@@ -973,10 +973,10 @@ void fn_802164CC(CTerrainAvoidanceCone* self, float radius, int unshifted, int c
 }
 
 // 0x802164E0: GetAverageBasePoint. Returns 0 when nothing is in the way, 1 when something is, 2 when all rays hit.
-int fn_802164E0(CTerrainAvoidanceCone* self, vector3& average) {
-    fn_80215604(self);
-    fn_80215CB8(self);
-    int misses = fn_80215F30(self, average);
+int GetAverageBasePoint__21CTerrainAvoidanceConeFR7vector3(CTerrainAvoidanceCone* self, vector3& average) {
+    GenerateLocalBasePoints__21CTerrainAvoidanceConeFv(self);
+    BasePointsToWorldCoords__21CTerrainAvoidanceConeFv(self);
+    int misses = SideCasts__21CTerrainAvoidanceConeFR7vector3(self, average);
     int result;
     if (misses == 0)
         result = 2;
@@ -1170,7 +1170,7 @@ extern int lbl_8030A8BC[];
 extern const char lbl_802D3318[];
 
 // 0x80216BA4: SetupFrustumShadowCamera
-void fn_80216BA4(CShadowManager* self, CLightManager* lights, CCamera* camera) {
+void SetupFrustumShadowCamera__14CShadowManagerFP13CLightManagerP7CCamera(CShadowManager* self, CLightManager* lights, CCamera* camera) {
     const view& from = camera->View();
     vector3 focus;
     vector3 direction;
@@ -1272,7 +1272,7 @@ void fn_80216BA4(CShadowManager* self, CLightManager* lights, CCamera* camera) {
 }
 
 // 0x802176C8: SetupShadowCamera
-void fn_802176C8(CShadowManager* self, CLightManager* lights, const CActor* actor, CCamera* camera, int fromCamera) {
+void SetupShadowCamera__14CShadowManagerFP13CLightManagerP6CActorP7CCamerai(CShadowManager* self, CLightManager* lights, const CActor* actor, CCamera* camera, int fromCamera) {
     vector3 target = actor->position;
     vector3 direction;
     vector3 axis, back;

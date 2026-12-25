@@ -177,15 +177,15 @@ void fn_80130620(void* self) {
     }
 }
 extern void fn_80130710(void*);
-extern void fn_8024B764(void*, void*);
+extern void push_back__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__FRCP14CAnimLinkToken(void*, void*);
 
 // 0x801306B4 (92 bytes): fn_801306B4 — when arg is non-null, insert it
-// into the vector at self+12 via fn_8024B764, then fn_80130710 and
+// into the vector at self+12 via push_back__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__FRCP14CAnimLinkToken, then fn_80130710 and
 // return (end - start) >> 2.
 int fn_801306B4(void* self, void* arg, int count) {
     void* tmp = arg;
     if (arg != 0) {
-        fn_8024B764((char*)self + 12, &tmp);
+        push_back__Q25x_std64vector_P14CAnimLinkToken_Q25x_std28allocator_P14CAnimLinkToken__FRCP14CAnimLinkToken((char*)self + 12, &tmp);
     }
     fn_80130710(self);
     char* base = (char*)self + 12;

@@ -4,7 +4,7 @@ extern void* lbl_802B9908;
 void fn_80208A08(void* self);
 void fn_801AB274(void* self);
 
-void* fn_801AB1E8(char* self) {
+void* __ct__4CSunFPCcPCcPCc(char* self) {
     fn_80208A08(self);
     *(void**)(self + 0x260) = &lbl_802B9908;
     fn_801AB274(self);

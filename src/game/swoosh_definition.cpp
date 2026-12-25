@@ -93,7 +93,7 @@ void fn_80239150(DefinitionList*, const char& allocator);
 void fn_8023920C(DefinitionList*, int flags);
 bool IsEmptyDefinitions(const DefinitionList*);
 CSwooshDefinition** fn_802392B4(DefinitionList*);
-void fn_80239198(DefinitionList*);
+void pop_front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(DefinitionList*);
 void fn_80238F38(DefinitionList*, CSwooshDefinition* const&);
 DefinitionList::iterator fn_80238F1C(DefinitionList*);
 DefinitionList::iterator fn_80238F2C(DefinitionList*);
@@ -352,7 +352,7 @@ static inline void destroyDefinition(CSwooshDefinition* self) {
 void DeleteAll__14CSwooshManagerFv(CSwooshManager* self) {
     while (!IsEmptyDefinitions(&self->definitions)) {
         destroyDefinition(*fn_802392B4(&self->definitions));
-        fn_80239198(&self->definitions);
+        pop_front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(&self->definitions);
     }
 }
 

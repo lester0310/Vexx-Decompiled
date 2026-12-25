@@ -95,7 +95,7 @@ int PlayGroup__18CPerformanceGroupsFiR6CLevel(PerformanceGroups* self, int index
         if (!group->isPlaying && group->Start(argument))
             isStarted = 1;
         if (isStarted)
-            fn_0x8022A3EC(&self->active, index);
+            push_back__Q25x_std32vector_i_Q25x_std12allocator_i__FRCi(&self->active, index);
     }
     return isStarted;
 }

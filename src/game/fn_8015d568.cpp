@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8015d568
 // Address: 0x8015D568 - 0x8015D5C4 (size 0x5C)
-// Symbol: fn_8015D568 (fn_8015D568)
+// Symbol: Show__14CLetterBoxBarsFv (Show__14CLetterBoxBarsFv)
 
 
 
@@ -9,7 +9,7 @@ extern const float lbl_802755CC;
 extern "C" {
 void fn_8015D624(void* object, int mode);
 
-void fn_8015D568(void* object) {
+void Show__14CLetterBoxBarsFv(void* object) {
     char* bytes = (char*)object;
     int mode = *(int*)(bytes + 0x50);
     switch (mode) {

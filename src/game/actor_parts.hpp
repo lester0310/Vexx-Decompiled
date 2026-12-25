@@ -85,7 +85,7 @@ class CMaterialChanges : public MaterialChangeStorage {
 public:
     CMaterialChanges(const Allocator& allocator = Allocator()) : MaterialChangeStorage(allocator) {}
     ~CMaterialChanges();
-    void Add(const CMaterialChange& change) __asm__("fn_802464D0");
+    void Add(const CMaterialChange& change) __asm__("push_back__Q25x_std64vector_15CMaterialChange_Q25x_std28allocator_15CMaterialChange__FRC15CMaterialChange");
     int words[3];
 };
 

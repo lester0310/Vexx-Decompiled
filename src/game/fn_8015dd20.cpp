@@ -21,12 +21,12 @@ extern "C" {
 extern void* lbl_802B30B8[];
 
 void* fn_8024FADC(void* list);
-void fn_8024FAE8(void* list);
+void pop_front__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(void* list);
 void fn_8015DDC8(void* self);
 void __dt__4viewFv(void* member, int flag);
 void fn_80208EA0(void* self, int flag);
 
-void fn_8015DD20(void* self, int flag) {
+void __dt__14CLoadingScreenFv(void* self, int flag) {
     *(void***)((char*)self + 0x260) = lbl_802B30B8;
     x_std::list<CScreenSprite*>* list = (x_std::list<CScreenSprite*>*)((char*)self + 0x268);
     while (!list->empty()) {
@@ -34,7 +34,7 @@ void fn_8015DD20(void* self, int flag) {
         if (sprite) {
             delete sprite;
         }
-        fn_8024FAE8(list);
+        pop_front__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(list);
     }
     fn_8015DDC8(self);
     __dt__4viewFv((char*)self + 0x2a8, 2);

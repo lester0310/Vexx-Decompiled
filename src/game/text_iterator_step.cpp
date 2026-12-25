@@ -9,8 +9,8 @@ extern void* _g_Game;
 void fn_8023D040(void*);
 void* fn_80083148(void*, int);
 int fn_80082FB4(void*);
-void fn_0x8022473C(void*, int);
-void fn_0x80226318(void*, const void*);
+void reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(void*, int);
+void push_back__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCUi(void*, const void*);
 void fn_802532B8(void*, void*);
 void fn_802532F8(void*, void*, void*);
 
@@ -41,12 +41,12 @@ void fn_801A0998(void* self) {
     }
 
     if ((unsigned int)end >= (unsigned int)start) {
-        fn_0x8022473C(p + 0x27C, end - start + 1);
+        reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(p + 0x27C, end - start + 1);
     }
 
     for (int cur = start; cur <= end; cur += *(int*)(p + 0x278)) {
         unsigned int val = ((unsigned int)(unsigned short)id << 16) | (unsigned short)cur;
-        fn_0x80226318(p + 0x27C, &val);
+        push_back__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCUi(p + 0x27C, &val);
     }
 
     switch (*(int*)(p + 0x268)) {

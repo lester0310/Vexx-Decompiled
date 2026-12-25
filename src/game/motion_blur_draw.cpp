@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801F10D4 (1524 bytes)
-void fn_801F10D4(MotionBlurEffect* self) {
+void Display__30CMotionBlurFullscreenEffectPS2Fv(MotionBlurEffect* self) {
     if (!self->IsActive())
         return;
     beginMaterials();
@@ -138,7 +138,7 @@ void fn_801F16C8(MotionBlurEffect* self, float u0, float v0, float u1, float v1,
 }
 
 // 0x801F188C (40 bytes)
-int fn_801F188C() {
+int Alloc__27CMotionBlurFullscreenEffectFv() {
     Result___nw__FUi* value10 = static_cast<Result___nw__FUi*>(operator new(52));
     return fn_801F18B4(reinterpret_cast<Argument0_fn_801F18B4*>(value10));
 }

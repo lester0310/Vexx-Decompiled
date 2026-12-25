@@ -18,7 +18,7 @@ void* fn_801F787C(Iff* iff, int argument1, int argument2, int* sizeOut) {
             size = 200;
             manager = lbl_802A7E48;
             handle = manager->AllocateCounted(200, "C:/Projects/NewTech/Shared/System/GC/Render/MeshLoader.cpp", 67);
-            fn_801FA5A4(static_cast<Argument0_fn_801FA5A4*>(manager->Resolve(handle)));
+            __ct__19CStaticMeshResourceFv(static_cast<Argument0_fn_801FA5A4*>(manager->Resolve(handle)));
             resource = static_cast<StaticMeshResource*>(lbl_802A7E48->Resolve(handle));
             resource->Slot2(iff, argument1, argument2);
             break;
@@ -38,8 +38,8 @@ void* fn_801F787C(Iff* iff, int argument1, int argument2, int* sizeOut) {
     return handle;
 }
 
-void fn_801F7AA8() {
-    *reinterpret_cast<int*>(fn_801FBD2C(operator new(360))) = 3;
+void CreateWater__11CMeshLoaderFv() {
+    *reinterpret_cast<int*>(__ct__10CWaterMeshFv(operator new(360))) = 3;
 }
 
 void fn_801F7AD8(Argument0_fn_801F7AD8* argument0) {
@@ -60,7 +60,7 @@ int fn_801F7B18(Argument0_fn_801F7B18* argument0) {
             break;
         }
         case 3: {
-            value74r3 = fn_801FBD2C(operator new(360));
+            value74r3 = __ct__10CWaterMeshFv(operator new(360));
             break;
         }
     }

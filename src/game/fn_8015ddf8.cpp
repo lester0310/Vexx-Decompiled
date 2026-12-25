@@ -84,7 +84,7 @@ void* __nw__FUi(unsigned int size);
 void SetPosition__13CScreenSpriteFff(void* obj, float a, float b);
 float Width__5CFontCFPCc(void* mgr, const char* name);
 
-void* fn_8015DDF8(CHudCounter* self, const char* name1, const char* name2) {
+void* __ct__9CPowerBarFPCcPCc(CHudCounter* self, const char* name1, const char* name2) {
     __ct__13CScreenSpriteFi(self, 1);
     self->m_Sub = 0;
     self->m_Vtbl = &lbl_802B33D0;

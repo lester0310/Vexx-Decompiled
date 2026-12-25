@@ -219,7 +219,7 @@ struct CSnapshotEffect : Effect {
 
 extern "C" {
 // 0x80218608
-void fn_80218608(CShadowManager* self) { self->active = 1; }
+void InitRenderToTexture__14CShadowManagerFv(CShadowManager* self) { self->active = 1; }
 
 // 0x80218614: keeps the far plane in front of the near plane
 void fn_80218614(CShadowManager* self) {
@@ -237,7 +237,7 @@ void fn_80218614(CShadowManager* self) {
 int fn_80218690(CShadowManager* self) { return self->active; }
 
 // 0x80218698
-void fn_80218698(CShadowManager* self) {
+void InitShadowRenderTarget__14CShadowManagerFv(CShadowManager* self) {
     self->bitmap = new x_bitmap;
     SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(self->bitmap, VRAM_GetRenderTargetBitmapFormat__Fv(),
         self->width, self->height);
@@ -245,7 +245,7 @@ void fn_80218698(CShadowManager* self) {
 }
 
 // 0x802186F8
-void fn_802186F8(CShadowManager* self) {
+void ReleaseShadowRenderTarget__14CShadowManagerFv(CShadowManager* self) {
     VRAM_UnRegisterRenderTarget(self->bitmap);
     delete self->bitmap;
     self->bitmap = 0;
@@ -263,10 +263,10 @@ extern "C" {
 void fn_8021877C(CShadowManager* self) { ENG_SetRenderTarget__FP8x_bitmap(self->lastTarget); }
 
 // 0x802187A0
-int fn_802187A0() { return 1; }
+int WasVisible__14CShadowManagerFP5CMeshP6CActor() { return 1; }
 
 // 0x802187A8
-void fn_802187A8() {}
+void GarnerZBounds__14CShadowManagerFP6CActor() {}
 
 // 0x802187AC
 void fn_802187AC() { fn_80006164(); }

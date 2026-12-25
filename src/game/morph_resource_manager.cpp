@@ -55,7 +55,7 @@ extern char lbl_802AA960[];  // virtual table of CMorphPAKFileData
 extern char lbl_802AA6B0[];  // and of its base class
 extern char lbl_802AA920[];  // virtual table of CMorphResourceManager
 extern CResourceManager* lbl_802A6288;  // the only CMorphResourceManager
-void fn_8023BEF4(CResourceManager*, unsigned int index, void* handle, int bytes);
+void SetLoadedStatus__40TResourceManager_Q25Morph12CMorphStream_FUiUiUi(CResourceManager*, unsigned int index, void* handle, int bytes);
 }
 void Unused(char* const& value) __asm__("UNREF__FRCPc");
 void Unused(const unsigned int& value) __asm__("ignore_arena_count__FRCUi");
@@ -91,7 +91,7 @@ void fn_800ABAD4(const char* data, int size, int index) {
     morph->Load(&iff);
     close__3IffFv(&iff);
     int bytes = memory->EndCount();
-    fn_8023BEF4(lbl_802A6288, index, handle, bytes);
+    SetLoadedStatus__40TResourceManager_Q25Morph12CMorphStream_FUiUiUi(lbl_802A6288, index, handle, bytes);
 }
 
 // Destructor of CMorphPAKFileData

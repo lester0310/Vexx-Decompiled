@@ -83,7 +83,7 @@ void fn_801D0B28(FlyingEnemy*);
 void fn_801D0D08(FlyingEnemy*, float);
 void fn_801D0F24(Creature*);
 void fn_801D1068(Creature*);
-void fn_80208828(Vec3& point, const Vec3& center, float radius, float time);
+void ConstantBlend__8BlendingFR7vector3RC7vector3ff(Vec3& point, const Vec3& center, float radius, float time);
 
 void fn_801D11C0(Creature*);
 void fn_801D12C8(int, int);

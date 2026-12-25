@@ -19,9 +19,9 @@ extern char lbl_802B76C0[];
 extern char lbl_802B8968[];
 extern char lbl_802B92C8[];
 
-void fn_80251E30(PairVector* self, const PairVector::Item& value) {
+void push_back__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FRCQ213CPlayerObject18PendingButtonPress(PairVector* self, const PairVector::Item& value) {
     if (self->capacity <= self->last)
-        fn_8025142C(self, self->size() + 1);
+        reserve__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FUi(self, self->size() + 1);
     self->append(value);
 }
 
@@ -98,7 +98,7 @@ void fn_802527DC(NumberListVector* self, unsigned int count) { self->reserve(cou
 
 x_std::vector<int>* fn_80252968(IntVector* self) { return self->init(); }
 
-void fn_80252990(NumberListVector* self, const NumberListVector::Item& value) {
+void push_back__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_Q25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform__FRCQ48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform(NumberListVector* self, const NumberListVector::Item& value) {
     if (self->capacity <= self->last)
         fn_802527DC(self, self->size() + 1);
     self->append(value);

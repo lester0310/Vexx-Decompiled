@@ -111,7 +111,7 @@ void fn_801FB750(WaterRenderer* self) {
     }
 }
 
-void fn_801FBA90(WaterResource* self, const WorldMatrix& world, const AnimTimers* timers, float alpha) {
+void Render__18CWaterMeshResourceFPC7matrix4fPCQ25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__(WaterResource* self, const WorldMatrix& world, const AnimTimers* timers, float alpha) {
     void* timer = 0;
     if (timers && timers->last > timers->first) timer = timers->first[0];
     const void* renderer = self->Renderer();
@@ -134,21 +134,21 @@ void fn_801FBA90(WaterResource* self, const WorldMatrix& world, const AnimTimers
     }
 }
 
-int fn_801FBD2C(void* memory) {
+int __ct__10CWaterMeshFv(void* memory) {
     WaterMesh* self = static_cast<WaterMesh*>(memory);
-    fn_8020E47C(self);
+    __ct__14CWaterMeshBaseFv(self);
     self->table = &lbl_802D1D80;
-    self->resource = fn_801FBE7C(static_cast<WaterResource*>(operator new(336)), self);
+    self->resource = __ct__18CWaterMeshResourceFP10CWaterMesh(static_cast<WaterResource*>(operator new(336)), self);
     self->resource->references++;
     return reinterpret_cast<int>(self);
 }
 
 void fn_801FBD8C(Argument0_fn_801FBD8C* argument0, int argument1) {
     argument0->field88 = reinterpret_cast<int>(&lbl_802D1D80);
-    fn_8020E4C0(argument0, argument1);
+    __dt__14CWaterMeshBaseFv(argument0, argument1);
 }
 
-void fn_801FBDBC(WaterMesh* self, int argument1, int argument2) {
+void Load__10CWaterMeshFP3IffSc(WaterMesh* self, int argument1, int argument2) {
     self->resource = fn_801FBE14(static_cast<WaterResource*>(operator new(336)), argument1, self, argument2);
     self->resource->references++;
 }
@@ -158,11 +158,11 @@ WaterResource* fn_801FBE14(WaterResource* self, int argument1, void* mesh, int a
     *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 312) = &lbl_802D1F38;
     self->flags = 0x100001;
     self->current = self->vertices;
-    fn_801FBF48(self, argument1, argument3);
+    Load__18CWaterMeshResourceFP3IffSc(self, argument1, argument3);
     return self;
 }
 
-WaterResource* fn_801FBE7C(WaterResource* self, void* mesh) {
+WaterResource* __ct__18CWaterMeshResourceFP10CWaterMesh(WaterResource* self, void* mesh) {
     __ct__22CWaterMeshBaseResourceFP14CWaterMeshBase(self, mesh);
     *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 312) = &lbl_802D1F38;
     self->flags = 0x100001;
@@ -177,11 +177,11 @@ void fn_801FBECC(WaterResource* self, int flags) {
     __dt__22CWaterMeshBaseResourceFv(self, flags);
 }
 
-void fn_801FBF28(int argument0) {
-    fn_8020E984(argument0);
+void Destroy__18CWaterMeshResourceFv(int argument0) {
+    Destroy__22CWaterMeshBaseResourceFv(argument0);
 }
 
-void fn_801FBF48(WaterResource*, int, int) {
+void Load__18CWaterMeshResourceFP3IffSc(WaterResource*, int, int) {
 }
 
 void fn_801FBF4C(WaterResource* self, const FloatVector* source) {
@@ -194,10 +194,10 @@ void fn_801FBF4C(WaterResource* self, const FloatVector* source) {
     }
 }
 
-void fn_801FBFB0() {
+void PerturbSurface__18CWaterMeshResourceFRC7vector3f() {
 }
 
-int fn_801FBFB4(int argument0) {
+int GetDeferredRender__18CWaterMeshResourceFv(int argument0) {
     return argument0 + 320;
 }
 

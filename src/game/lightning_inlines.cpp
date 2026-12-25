@@ -133,7 +133,7 @@ template <> x_std::list<CLightning::CBranch, x_std::allocator<CLightning::CBranc
 
 extern "C" {
 // 0x802435E4 (144 bytes)
-void fn_802435E4(NodeList* self, const int& value) {
+void push_back__Q25x_std54list_P10CLightning_Q25x_std24allocator_P10CLightning__FRCP10CLightning(NodeList* self, const int& value) {
     IntNode* node = static_cast<IntNode*>(Allocate(sizeof(IntNode)));
     new (reinterpret_cast<x_std_PlacementNewDummy*>(&node->value)) int(value);
     self->pushBack(node);

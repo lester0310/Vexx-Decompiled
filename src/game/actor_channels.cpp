@@ -33,7 +33,7 @@ void* __nw__19CGameClassAllocatorUi(unsigned);
 ActorChannels* __ct__24CActorChannelConnectionsFv(void*);
 void __dt__24CActorChannelConnectionsFv(ActorChannels*, int);
 void __dt__18CMachineConnectionFv(MachineConnection*, int);
-void fn_8023EF0C(ConnectionList<MachineConnection*>*, MachineConnection* const&);
+void push_back__Q25x_std72vector_P18CMachineConnection_Q25x_std32allocator_P18CMachineConnection__FRCP18CMachineConnection(ConnectionList<MachineConnection*>*, MachineConnection* const&);
 MachineConnection** eraseConnection(ConnectionList<MachineConnection*>*, MachineConnection**);
 DriverRef* findDriver(DriverRef*, DriverRef*, const ChannelActor* const&);
 DriverRef* eraseDriver(ConnectionList<DriverRef>*, DriverRef*);
@@ -58,7 +58,7 @@ void fn_800D4D5C(ChannelActor* a, MachineConnection* part) {
             if (a->connections) __dt__24CActorChannelConnectionsFv(a->connections, 3);
             a->connections = list;
         }
-        fn_8023EF0C(&a->connections->parts, part);
+        push_back__Q25x_std72vector_P18CMachineConnection_Q25x_std32allocator_P18CMachineConnection__FRCP18CMachineConnection(&a->connections->parts, part);
     }
 }
 

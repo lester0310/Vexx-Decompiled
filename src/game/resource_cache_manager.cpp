@@ -30,8 +30,8 @@ void push_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q2
 void fn_0x8022A524(HandleVector<TextureHandle>*);
 void fn_0x8022A558(HandleVector<MeshHandle>*);
 void fn_0x8022A58C(HandleVector<AnimHandle>*);
-void fn_8023C054(HandleVector<TextureHandle>*, TextureHandle*);
-void fn_8023C094(HandleVector<MeshHandle>*, MeshHandle*);
+void erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FP26TResourceHandle_8x_bitmap_(HandleVector<TextureHandle>*, TextureHandle*);
+void erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FP37TResourceHandle_18CGeometryResources_(HandleVector<MeshHandle>*, MeshHandle*);
 void EraseAnim(HandleVector<AnimHandle>*, AnimHandle*);
 const ResourceEntry& GetTextureEntry(const ResourceTable*, unsigned int);
 const ResourceEntry& GetMeshEntry(const ResourceTable*, unsigned int);
@@ -174,7 +174,7 @@ void FlushAnyResourcesNotInThePreCacheLists__21CResourceCacheManagerFP6CLevel(CR
     for (i = 0; i < _gResourceCacheManager->meshes.size(); i++) {
         ResourceEntry entry = GetMeshEntry(lbl_802A6280, self->meshes[i].index);
         if (!IsPreCached(level, entry)) {
-            fn_8023C094(&self->meshes, self->meshes.begin() + i);
+            erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FP37TResourceHandle_18CGeometryResources_(&self->meshes, self->meshes.begin() + i);
             flushed++;
             i--;
         }
@@ -182,7 +182,7 @@ void FlushAnyResourcesNotInThePreCacheLists__21CResourceCacheManagerFP6CLevel(CR
     for (i = 0; i < _gResourceCacheManager->textures.size(); i++) {
         ResourceEntry entry = GetTextureEntry(_gTextureResourceManager, self->textures[i].index);
         if (!IsPreCached(level, entry)) {
-            fn_8023C054(&self->textures, self->textures.begin() + i);
+            erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FP26TResourceHandle_8x_bitmap_(&self->textures, self->textures.begin() + i);
             flushed++;
             i--;
         }
@@ -289,7 +289,7 @@ int FreeFirstBigEnoughTextureResource__21CResourceCacheManagerFUiUi(CResourceCac
         TextureHandle& handle = self->textures[i];
         if (_gTextureResourceManager->At(handle.index).references == 1)
             if (GetTextureEntry(handle.table, handle.index).word8 + used > size) {
-                fn_8023C054(&self->textures, self->textures.begin() + i);
+                erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FP26TResourceHandle_8x_bitmap_(&self->textures, self->textures.begin() + i);
                 return 1;
             }
     }
@@ -301,7 +301,7 @@ int FreeFirstBigEnoughGeometryResource__21CResourceCacheManagerFUiUi(CResourceCa
         MeshHandle& handle = self->meshes[i];
         if (lbl_802A6280->At(handle.index).references == 1)
             if (GetMeshEntry(handle.table, handle.index).word8 + used > size) {
-                fn_8023C094(&self->meshes, self->meshes.begin() + i);
+                erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FP37TResourceHandle_18CGeometryResources_(&self->meshes, self->meshes.begin() + i);
                 return 1;
             }
     }
@@ -334,7 +334,7 @@ int FreeUnreferencedResourcesUntilDone__21CResourceCacheManagerFUiUi(CResourceCa
 int fn_800ACAE8(CResourceCacheManager* self, unsigned int size, unsigned int used) {
     for (unsigned int i = 0; i < self->textures.size(); i++) {
         if (_gTextureResourceManager->At(self->textures[i].index).references == 1) {
-            fn_8023C054(&self->textures, self->textures.begin() + i);
+            erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FP26TResourceHandle_8x_bitmap_(&self->textures, self->textures.begin() + i);
             i--;
             if (MemoryInUse() - used > size)
                 return 1;
@@ -346,7 +346,7 @@ int fn_800ACAE8(CResourceCacheManager* self, unsigned int size, unsigned int use
 int fn_800ACBB4(CResourceCacheManager* self, unsigned int size, unsigned int used) {
     for (unsigned int i = 0; i < self->meshes.size(); i++) {
         if (lbl_802A6280->At(_gResourceCacheManager->meshes[i].index).references == 1) {
-            fn_8023C094(&self->meshes, self->meshes.begin() + i);
+            erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FP37TResourceHandle_18CGeometryResources_(&self->meshes, self->meshes.begin() + i);
             i--;
             if (MemoryInUse() - used > size)
                 return 1;

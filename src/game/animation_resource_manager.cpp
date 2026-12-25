@@ -60,7 +60,7 @@ struct PakWords {
 };
 extern "C" {
 extern CAnimationResourceManager* _gAnimResourceManager;
-void fn_80239F08(CAnimationResourceManager*, unsigned int index, void* handle, int bytes);
+void SetLoadedStatus__42TResourceManager_Q24Anim15CSkeletonStream_FUiUiUi(CAnimationResourceManager*, unsigned int index, void* handle, int bytes);
 void fn_80239FC4(CAnimationResourceManager*, unsigned int hash, CSkeletonStream*, CAnimationPAKFileData*);
 
 // 0x800A9EDC (336 bytes): AsyncCallback__25CAnimationResourceManagerFPCvUiPv
@@ -78,7 +78,7 @@ void fn_800A9EDC(const char* data, int size, int index) {
     fn_800F9274(stream, &iff);
     close__3IffFv(&iff);
     int bytes = memory->EndCount();
-    fn_80239F08(_gAnimResourceManager, index, handle, bytes);
+    SetLoadedStatus__42TResourceManager_Q24Anim15CSkeletonStream_FUiUiUi(_gAnimResourceManager, index, handle, bytes);
 }
 
 int fn_800AA5E8(CAnimationPAKFileData* self, int count);

@@ -14,7 +14,7 @@ void WorldDirection__6CActorCFRC7vector3(Vec3* out, const void* actor, const Vec
 void SetPosition__6CActorFRC7vector3(void* actor, const Vec3* pos);
 void Update__6CLightFf(void*, float);
 
-void fn_8015EFA4(char* self, float f) {
+void Update__12CAccentLightFf(char* self, float f) {
     void* camera = Camera__6CLevelCFi(*(void**)(self + 0x58), 0);
     if (camera == 0)
         return;

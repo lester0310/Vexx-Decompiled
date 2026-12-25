@@ -1187,8 +1187,8 @@ extern int lbl_802A7F94, lbl_802A7F98;
 void __ct__16CDynamicMeshBaseFP13CMeshResource(CDynamicMesh*);
 void fn_802091D4(CDynamicMesh*, int);
 void fn_802094A4(CDynamicMesh*);
-void fn_80209F10(CDynamicMesh*);
-void fn_8020B34C(CDynamicMesh*, Matrix*, const Matrix*);
+void Update__16CDynamicMeshBaseFf(CDynamicMesh*);
+void EvaluateSkeleton__16CDynamicMeshBaseFP7matrix4RC7matrix4(CDynamicMesh*, Matrix*, const Matrix*);
 void DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(CPS2MaterialManager*, const void* renderer, int material);     // DeferredBegin
 void DeferredEnd__16CMaterialManagerFv(CPS2MaterialManager*);                                         // DeferredEnd
 void fn_801FEF00(CPS2MaterialManager*, LightSet* lights, const Matrix* world, int type);
@@ -1202,8 +1202,8 @@ extern uint lbl_802A7F58;                       // the number of the texture mat
 void fn_80204090(CDynamicMesh*, void* to);
 void fn_80201000(CPS2ShadowManager*, const Matrix* world);
 void fn_802013F8(CPS2ShadowManager*);
-int fn_8020B668(CDynamicMesh*, const Matrix*, int);
-void fn_8020BCF0(CDynamicMesh*, int);
+int GetFrustumClipTest__16CDynamicMeshBaseFRC7matrix4P4view(CDynamicMesh*, const Matrix*, int);
+void EvaluateMorphs__16CDynamicMeshBaseFi(CDynamicMesh*, int);
 void fn_80203208(CDynamicMesh*);
 void fn_80203244(CDynamicMesh*, int);
 void fn_802034D8(CDynamicMesh*, int);

@@ -6,10 +6,10 @@
 
 extern "C" {
 void* __nw__FUi(unsigned int size);
-void* fn_801AAAA0(void* object, void* first, void* second, void* third);
+void* __ct__10CStarFieldFPCcPCcPCc(void* object, void* first, void* second, void* third);
 
 void* fn_801AAA58(void* first, void* second, void* third) {
     void* object = __nw__FUi(0x268);
-    return fn_801AAAA0(object, first, second, third);
+    return __ct__10CStarFieldFPCcPCcPCc(object, first, second, third);
 }
 }

@@ -4,7 +4,7 @@ void UpdateEffectiveTime__9CParticleFv(void*);
 float x_ModAngle__Ff(float);
 float x_cos__Ff(float);
 
-float fn_801A9DE4(void) {
+float Formula_BtT3CTcosBeirT360C__Fv(void) {
     char stack_pad[6];
     (void)stack_pad;
     char* p1 = (char*)_m_pParticle__23CParticleFormulaHandler;

@@ -216,23 +216,23 @@ public:
 
 extern "C" {
 // 0x8020C050: mode of the animation that is playing or waiting
-int fn_8020C050(const CDynamicMeshBase* self) {
+int GetCurrentAnimationPlayMode__16CDynamicMeshBaseCFv(const CDynamicMeshBase* self) {
     if (self->channels[0].Waiting())
         return self->channels[0].requests[self->channels[0].current].mode;
     return self->PlayingMode();
 }
 
 // 0x8020C0AC
-void fn_8020C0AC(const CDynamicMeshBase* self, vector4& out) { out = self->unknown492; }
+void GetAbsoluteRootRotate__16CDynamicMeshBaseCFR10quaternion(const CDynamicMeshBase* self, vector4& out) { out = self->unknown492; }
 
 // 0x8020C0D4
-void fn_8020C0D4(const CDynamicMeshBase* self, vector3& out) { out = self->unknown456; }
+void GetAbsoluteRootTranslate__16CDynamicMeshBaseCFR7vector3(const CDynamicMeshBase* self, vector3& out) { out = self->unknown456; }
 
 // 0x8020C0F4
-void fn_8020C0F4(const CDynamicMeshBase* self, vector3& out) { out = self->unknown480; }
+void GetRelativeRootTranslate__16CDynamicMeshBaseCFR7vector3(const CDynamicMeshBase* self, vector3& out) { out = self->unknown480; }
 
 // 0x8020C114
-bool fn_8020C114(CDynamicMeshBase* self) {
+bool GetAnimReachedEnd__16CDynamicMeshBaseCFv(CDynamicMeshBase* self) {
     if (self->channels[0].Waiting())
         return false;
     bool finished = false;
@@ -242,10 +242,10 @@ bool fn_8020C114(CDynamicMeshBase* self) {
 }
 
 // 0x8020C1A4
-bool fn_8020C1A4(const CDynamicMeshBase* self) { return self->state == 1 || self->state == 2; }
+bool GetAnimLooped__16CDynamicMeshBaseCFv(const CDynamicMeshBase* self) { return self->state == 1 || self->state == 2; }
 
 // 0x8020C1BC
-void fn_8020C1BC(CDynamicMeshBase* self, HotPoint* points, int count) {
+void SetHotPoints__16CDynamicMeshBaseFPC17CHotPointResourcei(CDynamicMeshBase* self, HotPoint* points, int count) {
     if (count) {
         self->hotPointCount = count;
         self->hotPoints = points;
@@ -258,10 +258,10 @@ void fn_8020C1BC(CDynamicMeshBase* self, HotPoint* points, int count) {
 }
 
 // 0x8020C2A4
-int fn_8020C2A4(CDynamicMeshBase* self, int bone, matrix4& out) { return fn_800F4260(self->resource->skeleton, bone, out); }
+int GetBindMatrix__16CDynamicMeshBaseCFiR7matrix4(CDynamicMeshBase* self, int bone, matrix4& out) { return fn_800F4260(self->resource->skeleton, bone, out); }
 
 // 0x8020C2CC: starts one animation on each channel
-void fn_8020C2CC(CDynamicMeshBase* self, const AnimationRequest& first, const AnimationRequest& second) {
+void SetAnimationPair__16CDynamicMeshBaseFRC9CAnimDataRC9CAnimData(CDynamicMeshBase* self, const AnimationRequest& first, const AnimationRequest& second) {
     if (!self->Skeleton())
         return;
     self->channels[0].current = 0;
@@ -301,13 +301,13 @@ void fn_8020C3A4(CDynamicMeshBase* self, float blend) {
 }
 
 // 0x8020C4B4: GetTranslationMasks
-void fn_8020C4B4(CDynamicMeshBase*, unsigned int flags, vector3& keep, vector3& remove) {
+void GetTranslationMasks__16CDynamicMeshBaseFUiR7vector3R7vector3(CDynamicMeshBase*, unsigned int flags, vector3& keep, vector3& remove) {
     keep.Set(flags & 1 ? 0.0f : 1.0f, flags & 2 ? 0.0f : 1.0f, flags & 4 ? 0.0f : 1.0f);
     remove.Set(flags & 8 ? 1.0f : 0.0f, flags & 16 ? 1.0f : 0.0f, flags & 32 ? 1.0f : 0.0f);
 }
 
 // 0x8020C578: EvaluateHotPoints
-void fn_8020C578(CDynamicMeshBase* self, const matrix4&, const matrix4* bones) {
+void EvaluateHotPoints__16CDynamicMeshBaseFRC7matrix4PC7matrix4(CDynamicMeshBase* self, const matrix4&, const matrix4* bones) {
     if (self->hotPoints) {
         const HotPoint* point = self->hotPoints;
         for (int i = 0; i < self->hotPointCount; ++i, ++point) {
@@ -355,7 +355,7 @@ float fn_8020C6C4(float value) { return x_sin__Ff(value * 1.5707964f); }
 float fn_8020C6F0(float value) { return (x_cos__Ff((1.0f - value) * 3.1415927f) + 1.0f) * 0.5f; }
 
 // 0x8020C740
-void fn_8020C740(CDynamicMeshBase* self, int index, int unknown12, int unknown8, int enabled) {
+void InitializeBoneOverride__16CDynamicMeshBaseCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(CDynamicMeshBase* self, int index, int unknown12, int unknown8, int enabled) {
     if (!self->overrides)
         self->AllocateOverrides();
     self->overrides[index].unknown12 = unknown12;
@@ -365,13 +365,13 @@ void fn_8020C740(CDynamicMeshBase* self, int index, int unknown12, int unknown8,
 }
 
 // 0x8020C7CC
-void fn_8020C7CC(CDynamicMeshBase* self, int index) { self->overrides[index].enabled = 0; }
+void DeactivateOverrideBone__16CDynamicMeshBaseCFi(CDynamicMeshBase* self, int index) { self->overrides[index].enabled = 0; }
 
 // 0x8020C7E0
-void fn_8020C7E0(CDynamicMeshBase* self, int index) { self->overrides[index].enabled = 1; }
+void ActivateOverrideBone__16CDynamicMeshBaseCFi(CDynamicMeshBase* self, int index) { self->overrides[index].enabled = 1; }
 
 // 0x8020C7F4
-int fn_8020C7F4(const CDynamicMeshBase* self, int index) { return self->overrides[index].enabled; }
+int IsOverrideBoneActive__16CDynamicMeshBaseCFi(const CDynamicMeshBase* self, int index) { return self->overrides[index].enabled; }
 
 // 0x8020C804
 int fn_8020C804(CDynamicMeshBase* self, const char* name) {
@@ -382,7 +382,7 @@ int fn_8020C804(CDynamicMeshBase* self, const char* name) {
 extern const float lbl_80289F2C[2] = {0.0f, 0.0f};
 
 // 0x8020C82C: takes a free effect and returns its number
-int fn_8020C82C(CDynamicMeshBase* self, const MeshEffectInfo& info) {
+int SetMorphLayerAnimation__16CDynamicMeshBaseFRC20CMorphExpressionData(CDynamicMeshBase* self, const MeshEffectInfo& info) {
     int result = -1;
     if (self->effects) {
         const MeshEffect* free = self->effects;
@@ -400,7 +400,7 @@ int fn_8020C82C(CDynamicMeshBase* self, const MeshEffectInfo& info) {
 }
 
 // 0x8020C8C0: frame rate of an animation
-int fn_8020C8C0(const CDynamicMeshBase* self, int index) {
+int GetMorphSampleRate__16CDynamicMeshBaseCFi(const CDynamicMeshBase* self, int index) {
     int rate = 30;
     const AnimationData* animation = self->resource->Animation(index);
     if (animation)
@@ -438,7 +438,7 @@ extern quaternion lbl_8031F484;
 extern ResourceTable* _gAnimResourceManager;
 int fn_800F8548(const void* stream, StreamControl& control, float time);
 void fn_800F8DA0(const void* stream, quaternion& rotation, vector3& translation, const StreamControl& control);
-void fn_802290EC(AnimationHandle*, ResourceTable*, const char*);
+void LoadResource__42TResourceManager_Q24Anim15CSkeletonStream_FPCc(AnimationHandle*, ResourceTable*, const char*);
 }
 
 class CSimpleAnimation {
@@ -564,7 +564,7 @@ int fn_8020CEB0(CSimpleAnimations* self, int index, CSimpleAnimation& animation,
         if (info->name.Length()) {
             {
                 AnimationHandle loaded;
-                fn_802290EC(&loaded, _gAnimResourceManager, info->name.data);
+                LoadResource__42TResourceManager_Q24Anim15CSkeletonStream_FPCc(&loaded, _gAnimResourceManager, info->name.data);
                 info->handle = loaded;
             }
             fn_8020C9EC(&animation, self, info->handle.Get(), speed, mode);
@@ -631,7 +631,7 @@ void fn_8020D248(CSimpleAnimations* self, int count) { fn_802564B0(&self->animat
 
 // 0x8020D270: constructor of CAnimationInfo
 CAnimationInfo* fn_8020D270(CAnimationInfo* self, const char* name) {
-    fn_802290EC(&self->handle, _gAnimResourceManager, name);
+    LoadResource__42TResourceManager_Q24Anim15CSkeletonStream_FPCc(&self->handle, _gAnimResourceManager, name);
     self->name.data = static_cast<char*>(m_EmptyData);
     return self;
 }
@@ -691,7 +691,7 @@ extern void* lbl_802D2C08[];
 void __ct__5CMeshFP13CMeshResource(CStaticMeshBase*, StaticMeshResource*);
 
 // 0x8020D2E4: turns the glow of a chain of parts on or off
-void fn_8020D2E4(CStaticMeshBase* self, int part, float amount) {
+void SetMaterialVisibility__15CStaticMeshBaseFif(CStaticMeshBase* self, int part, float amount) {
     if (part < 0)
         return;
     StaticMeshResource* resource = self->resource;
@@ -707,7 +707,7 @@ void fn_8020D2E4(CStaticMeshBase* self, int part, float amount) {
 }
 
 // 0x8020D410: constructor
-CStaticMeshBase* fn_8020D410(CStaticMeshBase* self, StaticMeshResource* resource) {
+CStaticMeshBase* __ct__15CStaticMeshBaseFP13CMeshResource(CStaticMeshBase* self, StaticMeshResource* resource) {
     __ct__5CMeshFP13CMeshResource(self, resource);
     self->resource = resource;
     *reinterpret_cast<void***>(&self->unknown8[80]) = lbl_802D2C08;
@@ -715,7 +715,7 @@ CStaticMeshBase* fn_8020D410(CStaticMeshBase* self, StaticMeshResource* resource
 }
 
 // 0x8020D454
-int fn_8020D454(CStaticMeshBase* self, const char* name) {
+int GetLocalMaterialIndexByName__15CStaticMeshBaseCFPCc(CStaticMeshBase* self, const char* name) {
     return self->resource ? find__Q25x_std7stringsCFPCci(self->resource, name, 0) : -1;
 }
 }
@@ -790,7 +790,7 @@ void* x_memcpy_pointer(void*, const void*, int);
 float x_1oversqrt__Ff(float);
 
 // 0x8020D48C: UpdateWaterPosition. The grid is 17 by 17; its last row and column repeat the first ones.
-void fn_8020D48C(CWaterMeshBaseResource* self, float time) {
+void UpdateWaterPosition__22CWaterMeshBaseResourceFf(CWaterMeshBaseResource* self, float time) {
     unsigned char step = fn_8025662C(1, static_cast<unsigned char>(time * self->speed * 256.0f));
     WaterVertex grid[17 * 17];
     int row, column;

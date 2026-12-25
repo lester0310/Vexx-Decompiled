@@ -23,7 +23,7 @@ extern "C" {
 extern void* lbl_802B2B90[];
 
 void* fn_8024FADC(void* list);
-void fn_8024FAE8(void* list);
+void pop_front__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(void* list);
 void Initialize__8CGameHUD(void* self);
 void fn_80208EA0(void* self, int flag);
 
@@ -35,7 +35,7 @@ void __dt__8CGameHUD(void* self, int flag) {
         if (sprite) {
             delete sprite;
         }
-        fn_8024FAE8(list);
+        pop_front__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(list);
     }
     *(int*)((char*)self + 0x280) = 0;
     Initialize__8CGameHUD(self);

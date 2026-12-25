@@ -145,13 +145,13 @@ extern "C" int fn_80248D28();
 int Reserve__10CHotPointsFUi() {
     return fn_80248D28();
 }
-extern void fn_80248E84(void*, void*);
+extern void push_back__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__FRCP9CHotPoint(void*, void*);
 
 // 0x801273EC (40 bytes): Add__10CHotPointsFP9CHotPoint — CHotPoints::Add: store the point in a
 // stack slot and pass its address (retail: stw r4,8(r1); addi r4,r1,8; bl).
 void Add__10CHotPointsFP9CHotPoint(void* self, void* point) {
     void* tmp = point;
-    fn_80248E84(self, &tmp);
+    push_back__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__FRCP9CHotPoint(self, &tmp);
 }
 
 // 0x80127414 (168 bytes): FindIndex__10CHotPointsCFPCc — linear scan of
@@ -192,7 +192,7 @@ int AddByParsing__10CHotPointsFR15CTextFileParser(void* self, void* parser) {
         void* hp = CreateByParsing__9CHotPointFR15CTextFileParser(parser);
         if (hp != 0) {
             void* slot = hp;
-            fn_80248E84(self, &slot);
+            push_back__Q25x_std52vector_P9CHotPoint_Q25x_std22allocator_P9CHotPoint__FRCP9CHotPoint(self, &slot);
             count++;
         }
     }

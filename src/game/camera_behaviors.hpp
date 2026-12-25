@@ -352,7 +352,7 @@ struct CCameraPoints {
     CCameraPoints(const Allocator& allocator) __asm__("fn_802473E8");
     void reserve(int size) __asm__("fn_80247258");
     void clear() __asm__("fn_80247214");
-    void push_back(const CCameraPoint& point) __asm__("fn_8024747C");
+    void push_back(const CCameraPoint& point) __asm__("push_back__Q25x_std108vector_Q214CBlendedCamera19CCameraBlendedPoint_Q25x_std50allocator_Q214CBlendedCamera19CCameraBlendedPoint__FRCQ214CBlendedCamera19CCameraBlendedPoint");
     int size() const { return m_last - m_first; }
     CCameraPoint& operator[](unsigned int i) { return m_first[i]; }
     const CCameraPoint& operator[](unsigned int i) const { return m_first[i]; }

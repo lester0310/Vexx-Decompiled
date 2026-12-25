@@ -233,7 +233,7 @@ void fn_801FF7B8(CPS2MaterialManager*, const Matrix* world, Matrix* result) {
 }
 
 // 0x801FF9EC (516 bytes): DeferredRender
-void fn_801FF9EC(CPS2MaterialManager* self, int opaque, int transparent) {
+void DeferredRender__19CPS2MaterialManagerFv(CPS2MaterialManager* self, int opaque, int transparent) {
     ++lbl_802A7E60;
     if (!self->opaqueMaterials && !self->transparentMaterials)
         return;
@@ -643,7 +643,7 @@ void fn_80201000(CPS2ShadowManager* self, const Matrix* world) {
 }
 
 // 0x802011EC (524 bytes): Begin
-void fn_802011EC(CPS2ShadowManager* self) {
+void InitRenderToTexture__17CPS2ShadowManagerFv(CPS2ShadowManager* self) {
     fn_80006318(1, 1);
     if (!self->disabled) {
         self->active = 1;

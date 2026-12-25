@@ -544,7 +544,7 @@ struct RenderedVertex {
 
 extern "C" {
 // 0x8020D980: the same for the vertices below a limit
-bool fn_8020D980(const CWaterMeshBaseResource* self, const short* grid, int x, int z, int limit) {
+bool IsRealVertex__22CWaterMeshBaseResourceCFPCsiii(const CWaterMeshBaseResource* self, const short* grid, int x, int z, int limit) {
     int w = self->width;
     int h = self->height;
     RenderedVertex rendered;
@@ -569,7 +569,7 @@ bool fn_8020D980(const CWaterMeshBaseResource* self, const short* grid, int x, i
 }
 
 // 0x8020DB9C: CreateWaterSurfaces
-void fn_8020DB9C(CWaterMeshBaseResource* self, const CLevel& level, const matrix4& world, int, float) {
+void CreateWaterSurfaces__22CWaterMeshBaseResourceFRC6CLevelRC7matrix4if(CWaterMeshBaseResource* self, const CLevel& level, const matrix4& world, int, float) {
     int index;
     short x, z;
     int width = self->width;
@@ -644,7 +644,7 @@ void fn_8020DB9C(CWaterMeshBaseResource* self, const CLevel& level, const matrix
     index = 0;
     for (z = 0; z < height; ++z) {
         for (x = 0; x < width; ++x) {
-            if ((grid[index] == -1 || grid[index] == -2) && fn_8020D980(self, grid, x, z, self->renderCount)) {
+            if ((grid[index] == -1 || grid[index] == -2) && IsRealVertex__22CWaterMeshBaseResourceCFPCsiii(self, grid, x, z, self->renderCount)) {
                 grid[index] = self->count;
                 ++self->count;
             }
@@ -676,7 +676,7 @@ void fn_8020DB9C(CWaterMeshBaseResource* self, const CLevel& level, const matrix
 extern const char lbl_8028A530[] = "Blocking on an async load for CRC=%x.\n";
 
 // 0x8020E1F0: Render
-void fn_8020E1F0(CWaterMeshBaseResource* self, const matrix4& world, const TimerList* timers, float alpha) {
+void Render__22CWaterMeshBaseResourceFPC7matrix4fPCQ25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__(CWaterMeshBaseResource* self, const matrix4& world, const TimerList* timers, float alpha) {
     int flags = (_g_Game->renderFlags & 0x30000) == 0x30000 ? 4 : 0;
     CAnimTimer* timer = 0;
     if (timers && timers->last > timers->first)
@@ -704,7 +704,7 @@ void fn_8020E1F0(CWaterMeshBaseResource* self, const matrix4& world, const Timer
 }
 
 // 0x8020E47C: constructor of CWaterMeshBase
-CWaterMeshBase* fn_8020E47C(CWaterMeshBase* self) {
+CWaterMeshBase* __ct__14CWaterMeshBaseFv(CWaterMeshBase* self) {
     __ct__5CMeshFv(self);
     self->functions = lbl_802D2D90;
     self->resource = 0;
@@ -712,7 +712,7 @@ CWaterMeshBase* fn_8020E47C(CWaterMeshBase* self) {
 }
 
 // 0x8020E4C0: destructor of CWaterMeshBase
-void fn_8020E4C0(CWaterMeshBase* self, int inCharge) {
+void __dt__14CWaterMeshBaseFv(CWaterMeshBase* self, int inCharge) {
     self->functions = lbl_802D2D90;
     if (self->resource) {
         if (--self->resource->references == 0)
@@ -784,7 +784,7 @@ CWaterMeshBaseResource::CWaterMeshBaseResource(void* mesh_)
 }
 
 extern "C" {
-void fn_8020E984(CWaterMeshBaseResource*);
+void Destroy__22CWaterMeshBaseResourceFv(CWaterMeshBaseResource*);
 
 extern const float lbl_8028A570[] = {0.0f, -10000.0f};
 extern const char lbl_8028A578[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
@@ -794,11 +794,11 @@ extern const char lbl_8028A5C0[] = "Filename not saved in release builds.";
 }
 
 // 0x8020E8A0
-CWaterMeshBaseResource::~CWaterMeshBaseResource() { fn_8020E984(this); }
+CWaterMeshBaseResource::~CWaterMeshBaseResource() { Destroy__22CWaterMeshBaseResourceFv(this); }
 
 extern "C" {
 // 0x8020E8EC: SetProperties
-void fn_8020E8EC(CWaterMeshBaseResource* self, float a, float b, float c, int width, int height) {
+void SetProperties__22CWaterMeshBaseResourceFfffii(CWaterMeshBaseResource* self, float a, float b, float c, int width, int height) {
     self->unknown288 = a;
     self->unknown292 = b;
     self->unknown296 = c;
@@ -807,7 +807,7 @@ void fn_8020E8EC(CWaterMeshBaseResource* self, float a, float b, float c, int wi
 }
 
 // 0x8020E984: Destroy
-void fn_8020E984(CWaterMeshBaseResource* self) {
+void Destroy__22CWaterMeshBaseResourceFv(CWaterMeshBaseResource* self) {
     delete[] self->rows;
     self->rows = 0;
     delete[] self->vertices;
@@ -815,13 +815,13 @@ void fn_8020E984(CWaterMeshBaseResource* self) {
 }
 
 // 0x8020E9D8: Initialize
-void fn_8020E9D8(CWaterMeshBaseResource* self) {
+void Initialize__22CWaterMeshBaseResourceFv(CWaterMeshBaseResource* self) {
     self->references = 0;
     self->material = -1;
 }
 
 // 0x8020E9EC: Update
-void fn_8020E9EC(CWaterMeshBaseResource* self) { self->Slot4(); }
+void Update__22CWaterMeshBaseResourceFf(CWaterMeshBaseResource* self) { self->Slot4(); }
 }
 
 // ---- Interest manager ----
@@ -1507,9 +1507,9 @@ float fn_8020FD30(const CFreeFollowCameraBehavior* self) {
 
 extern "C" {
 void fn_802164CC(CTerrainAvoidanceCone*, float, int, int, int);     // SetParameters
-void fn_802164BC(CTerrainAvoidanceCone*, float);    // SetBaseRadius
-void fn_802164C4(CTerrainAvoidanceCone*, float);    // SetApexRadius
-int fn_802164E0(CTerrainAvoidanceCone*, vector3&);  // GetAverageBasePoint
+void SetBaseRadius__21CTerrainAvoidanceConeFf(CTerrainAvoidanceCone*, float);    // SetBaseRadius
+void SetApexRadius__21CTerrainAvoidanceConeFf(CTerrainAvoidanceCone*, float);    // SetApexRadius
+int GetAverageBasePoint__21CTerrainAvoidanceConeFR7vector3(CTerrainAvoidanceCone*, vector3&);  // GetAverageBasePoint
 vector3 ForwardInWorld__6CActorCFv(const CActor*);
 vector3 ZAxisInWorld__6CActorCFv(const CActor*);
 const vector3& fn_800D22FC(const CActor*);
@@ -1562,10 +1562,10 @@ int fn_80210194(CFreeFollowCameraBehavior* self, vector3& hint, const vector3& p
     vector3 apex = fn_8020FE3C(self);
     self->cone.SetAxis(apex, position);
     float radius = fn_80210090(self);
-    fn_802164BC(&self->cone, radius);
-    fn_802164C4(&self->cone, radius * 0.35f);
+    SetBaseRadius__21CTerrainAvoidanceConeFf(&self->cone, radius);
+    SetApexRadius__21CTerrainAvoidanceConeFf(&self->cone, radius * 0.35f);
     vector3 point;
-    switch (fn_802164E0(&self->cone, point)) {
+    switch (GetAverageBasePoint__21CTerrainAvoidanceConeFR7vector3(&self->cone, point)) {
     case 1:
         found = 1;
         hint = point;

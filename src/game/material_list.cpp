@@ -3,14 +3,14 @@
 
 extern "C" {
 void fn_80248F2C(void*, void*);
-void fn_0x802215B8(void*, void*);
+void reserve__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FUi(void*, void*);
 extern void* __nw__FUi(unsigned int);
 extern void __builtin_delete(void*);
 extern const char lbl_8026F0F8[];
 extern float lbl_8026F100;
 extern int find__Q25x_std7stringsCFPCci(void*, const char*, int);
 extern void push_back__Q25x_std7stringsFPQ25x_std6string(void*, void*);
-extern void fn_80249068(void*, void*);
+extern void push_back__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__FRCQ213CMaterialList15CImplementation(void*, void*);
 
 struct MaterialSlot {
     float value;
@@ -59,7 +59,7 @@ int AddMaterial__13CMaterialListFPCci(void* self, const char* name, int arg3) {
         table->slots[idx].next = table->slots.Count();
     }
     push_back__Q25x_std7stringsFPQ25x_std6string(self, construct_string(__nw__FUi(4), str));
-    fn_80249068(&table->slots, &entry);
+    push_back__Q25x_std98vector_Q213CMaterialList15CImplementation_Q25x_std45allocator_Q213CMaterialList15CImplementation__FRCQ213CMaterialList15CImplementation(&table->slots, &entry);
     return table->slots.Count() - 1;
 }
 extern void fn_0x80223C28(void*, void*);
@@ -87,11 +87,11 @@ void fn_80127714(void* self, int flag) {
     }
 }
 
-// 0x80127768 (60 bytes): fn_80127768 — two-call wrapper: fn_0x802215B8(this,
+// 0x80127768 (60 bytes): fn_80127768 — two-call wrapper: reserve__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FUi(this,
 // arg2) then fn_80248F2C(this+0x10, arg2). Same stmw r29-r31 shape as
 // fn_80126744.
 void fn_80127768(void* self, void* arg2) {
-    fn_0x802215B8(self, arg2);
+    reserve__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FUi(self, arg2);
     fn_80248F2C((char*)self + 0x10, arg2);
 }
 extern void* _g_pMaterialManager;

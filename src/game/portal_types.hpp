@@ -327,7 +327,7 @@ struct CSnapshotTexture {                                       // an x_bitmap
 };
 
 void clearTargets(Vector<ActorPtr>* targets) __asm__("clear__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___Fv");
-void addTarget(Vector<ActorPtr>* targets, const ActorPtr& target) __asm__("fn_8023F078");
+void addTarget(Vector<ActorPtr>* targets, const ActorPtr& target) __asm__("push_back__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FRC17safe_ptr_6CActor_");
 
 struct CPortal : CActor {
     virtual void PreProcess(const matrix4& matrix, unsigned char pass);     // 98

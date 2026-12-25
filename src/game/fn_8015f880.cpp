@@ -11,7 +11,7 @@ struct Base {
     int c;
 };
 
-void* fn_8015F880(Base* self) {
+void* __ct__15CHitByVexxCauseFv(Base* self) {
     __ct__10CLinkCauseFv(self);
     self->a = 0;
     self->b = 0;

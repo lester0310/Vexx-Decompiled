@@ -7,8 +7,8 @@ extern const char lbl_80275AE8[];
 extern "C" {
 int x_stricmp__FPCcT0(const char*, const char*);
 void* __nw__19CGameClassAllocatorUi(unsigned int);
-void* fn_8015F880(void*);
-void* fn_8015F928(void*);
+void* __ct__15CHitByVexxCauseFv(void*);
+void* __ct__19CHitByCreatureCauseFv(void*);
 void* fn_8015F9D0(void*);
 void* fn_8015FAC4(void*);
 void* fn_8015FB74(void*);
@@ -22,10 +22,10 @@ public:
 CGameCause* CGameCause::CreateCause(const char* name) {
     CGameCause* cause = 0;
     if (x_stricmp__FPCcT0(name, lbl_80275AC8) == 0) {
-        cause = (CGameCause*)fn_8015F880(__nw__19CGameClassAllocatorUi(0x20));
+        cause = (CGameCause*)__ct__15CHitByVexxCauseFv(__nw__19CGameClassAllocatorUi(0x20));
         *(short*)((char*)cause + 0xC) = 0x2F;
     } else if (x_stricmp__FPCcT0(name, lbl_80275AD0) == 0) {
-        cause = (CGameCause*)fn_8015F928(__nw__19CGameClassAllocatorUi(0x20));
+        cause = (CGameCause*)__ct__19CHitByCreatureCauseFv(__nw__19CGameClassAllocatorUi(0x20));
         *(short*)((char*)cause + 0xC) = 0x30;
     } else if (x_stricmp__FPCcT0(name, lbl_80275AD8) == 0) {
         cause = (CGameCause*)fn_8015F9D0(__nw__19CGameClassAllocatorUi(0x18));

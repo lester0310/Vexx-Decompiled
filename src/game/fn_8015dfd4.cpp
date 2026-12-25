@@ -20,7 +20,7 @@ void fn_8015ECD8(void* self, float dt);
 const int& fn_8022F1F8(const int& a, const int& b);
 float* fn_0x8022DBB4(float* a, const float* b);
 
-void fn_8015DFD4(char* self, float dt) {
+void Update__9CPowerBarFf(char* self, float dt) {
     struct { int v1, l1, v2, l2; float add, lim; int pad[6]; } fr;
     void* game = _g_JinxedGame;
     void* r26 = fn_800438AC(game, 1, 0, 0);

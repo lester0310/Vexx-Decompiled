@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801F1A6C (1436 bytes)
-void fn_801F1A6C(TintedBlurEffect* self) {
+void Display__34CPrismEdgedBlurFullscreenEffectPS2Fv(TintedBlurEffect* self) {
     if (!self->IsActive() && self->cameras.empty())
         return;
     ScreenBitmap* target = getRenderTarget();
@@ -46,7 +46,7 @@ void fn_801F1A6C(TintedBlurEffect* self) {
                     v0 = y0;
                     u1 = x1;
                     v1 = y1;
-                    fn_801F2008(self, u0 * scaleX, v0 * scaleY, u1 * scaleX, v1 * scaleY, width, height, x0, y0);
+                    Display__34CPrismEdgedBlurFullscreenEffectPS2Fffffffff(self, u0 * scaleX, v0 * scaleY, u1 * scaleX, v1 * scaleY, width, height, x0, y0);
                 }
             }
         } else {
@@ -55,7 +55,7 @@ void fn_801F1A6C(TintedBlurEffect* self) {
             self->camera = screenEffects->camera;
             u0 = v0 = 0.0f;
             u1 = v1 = 1.0f;
-            fn_801F2008(self, u0, v0, u1, v1, width, height, 0.0f, 0.0f);
+            Display__34CPrismEdgedBlurFullscreenEffectPS2Fffffffff(self, u0, v0, u1, v1, width, height, 0.0f, 0.0f);
         }
         fn_8002EB50(1, 3, 1);
         fn_8002E9CC(1, 4, 5, 0);
@@ -71,7 +71,7 @@ struct BlurColor {
 void DrawScreen(BlurColor, float x, float y, float z, float width, float height, float u0, float v0, float u1, float v1) __asm__("fn_80012AD8");
 
 // 0x801F2008 (1080 bytes)
-void fn_801F2008(TintedBlurEffect* self, float u0, float v0, float u1, float v1, float width, float height, float x, float y) {
+void Display__34CPrismEdgedBlurFullscreenEffectPS2Fffffffff(TintedBlurEffect* self, float u0, float v0, float u1, float v1, float width, float height, float x, float y) {
     unsigned char red = static_cast<unsigned char>(self->red * 255.0f);
     unsigned char green = static_cast<unsigned char>(self->green * 255.0f);
     unsigned char blue = static_cast<unsigned char>(self->blue * 255.0f);

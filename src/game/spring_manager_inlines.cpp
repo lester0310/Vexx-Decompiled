@@ -38,7 +38,7 @@ void fn_80244FF0(NodeList* self, int flags) {
 
 extern "C" {
 // 0x80245098 (144 bytes)
-void fn_80245098(NodeList* self, const int& value) {
+void push_front__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__FRCPQ214CSpringManager16CRegisteredActor(NodeList* self, const int& value) {
     IntNode* node = static_cast<IntNode*>(Allocate(sizeof(IntNode)));
     new (reinterpret_cast<x_std_PlacementNewDummy*>(&node->value)) int(value);
     self->pushFront(node);
@@ -47,7 +47,7 @@ void fn_80245098(NodeList* self, const int& value) {
 
 extern "C" {
 // 0x80245128 (156 bytes)
-NodeIterator fn_80245128(NodeList* self, NodeIterator position, const int& value) {
+NodeIterator insert__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__FQ35x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__8iteratorRCPQ214CSpringManager16CRegisteredActor(NodeList* self, NodeIterator position, const int& value) {
     ListNode* place = position.position;
     IntNode* node = static_cast<IntNode*>(Allocate(sizeof(IntNode)));
     new (reinterpret_cast<x_std_PlacementNewDummy*>(&node->value)) int(value);

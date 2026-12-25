@@ -68,7 +68,7 @@ CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const safe_ptr*);
 const CTextGroup* fn_800830D0(const CTextGroups*, const char*);       // Find
 void fn_80082E68(CTextId*, unsigned short);                           // SetNumber
 void fn_80082E50(CTextId*, short);                                    // SetGroupId
-void fn_80161050(CLevel*, const char*, const char*, int, int, float); // NotifyHeartActors
+void NotifyHeartActors__FR6CLevelPCcPCciif(CLevel*, const char*, const char*, int, int, float); // NotifyHeartActors
 void fn_80052204(CLevel*, int, CActor*);                              // SetFingeredActor
 }
 
@@ -251,7 +251,7 @@ extern "C" void DeterminePauseMenuHintText(void*, CActor* player, CActor* target
         x_sprintf__FPcPCce(black, lbl_802763D4, i);
         bool exists = i <= HeartsInWorld(worldNumber);
         bool collected = exists && HeartWasPickedUp(game, worldNumber, i);
-        fn_80161050(level, name, black, exists, collected, x);
+        NotifyHeartActors__FR6CLevelPCcPCciif(level, name, black, exists, collected, x);
         x += step;
     }
     PointAt(level, heart + 1);

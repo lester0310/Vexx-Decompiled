@@ -153,7 +153,7 @@ Actor* __rf__17safe_ptrCFv(const ActorPtr*);
 Actor* __opP6CActor__Ct8safe_ptr1Z6CActor(const ActorPtr*);
 void __as__11CStringHashFPCc(StringHash*, const char*);
 Actor** fn_802262E4(Actor** first, Actor** last, Actor* const* value);
-void fn_0x80226318(ActorList*, Actor* const*);
+void push_back__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCUi(ActorList*, Actor* const*);
 void fn_80050530(int, int);
 int ResourcesAreLoaded__6CActorCFv(const Actor*);
 void SetNeverUpdates__6CActorFi(Actor*, int);
@@ -249,7 +249,7 @@ void fn_800525D0(Level* self, int value) { self->word820 = value; }
 void fn_800525D8(Level* self, Actor* actor) {
     ActorList& list = self->reserved;
     if (fn_802262E4(list.first, list.last, &actor) == list.last)
-        fn_0x80226318(&list, &actor);
+        push_back__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCUi(&list, &actor);
 }
 
 void view_SetMatrixLocked(char* self, int locked) { *reinterpret_cast<int*>(self + 76) = locked; }

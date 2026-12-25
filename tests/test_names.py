@@ -48,6 +48,11 @@ class Mangle(unittest.TestCase):
         self.assertEqual(mangle.split("memset"), (None, "memset"))
         self.assertEqual(mangle.readable("Q25CGame9CMenuInfo"), "CGame::CMenuInfo")
 
+    def test_parameters(self):
+        for name, count in {"Reset__5TimerFv": 1, "Get__5TimerCFfPCc": 3, "x_sincos__FfRfRf": 3, "memset": None,
+                            "Set__Q25x_std34vector<Ui,Q25x_std13allocator<Ui>>FRCQ25x_std6stringUi": 3}.items():
+            self.assertEqual(mangle.parameters(name), count, name)
+
     def test_unknown_forms_are_refused(self):
         for name in ("memset", "__main", "fill__H1ZP4Face_PX01T0RCX01_v", "Broken__9CActor"):
             with self.assertRaises(mangle.Unsupported):
@@ -191,6 +196,7 @@ class Judge(unittest.TestCase):
         self.assertEqual(verify_names.judge("callee", a, a), "strong")
         self.assertEqual(verify_names.judge("callee", a, a, "other"), "weak")
         self.assertEqual(verify_names.judge("callee", a, far), "weak")
+        self.assertEqual(verify_names.judge("callee", a, a, "none", True), "weak")
         self.assertEqual(verify_names.judge("table", Verify.side(), Verify.side()), "strong")
         self.assertEqual(verify_names.judge("callee", Verify.side(), Verify.side()), "weak")
 

@@ -13,12 +13,12 @@ public:
 
 extern "C" {
 void* __nw__FUi(unsigned int);
-IThing* fn_8015D128(void*, void*);
+IThing* __ct__14CLetterBoxBarsFPCc(void*, void*);
 void fn_80208D58(void*, void*);
-void fn_8015D568(void*);
+void Show__14CLetterBoxBarsFv(void*);
 
 void fn_8015A668(CHUD* self, void* arg) {
-    IThing* sprite = fn_8015D128(__nw__FUi(0x64), arg);
+    IThing* sprite = __ct__14CLetterBoxBarsFPCc(__nw__FUi(0x64), arg);
     IThing* old = *(IThing**)((char*)self + 0x280);
     if (old != 0) {
         fn_80208D58(self, old);
@@ -29,7 +29,7 @@ void fn_8015A668(CHUD* self, void* arg) {
         *(IThing**)((char*)self + 0x280) = 0;
     }
     *(IThing**)((char*)self + 0x280) = sprite;
-    fn_8015D568(sprite);
+    Show__14CLetterBoxBarsFv(sprite);
     self->AddSprite(*(void**)((char*)self + 0x280));
 }
 }

@@ -14,7 +14,7 @@ float x_1oversqrt__Ff(float x);
 void fn_800D2FEC(void* actor, float a, float b, float c);
 void Setup__6CActorFv(void* actor);
 
-void fn_8015F0BC(char* self) {
+void Setup__12CAccentLightFv(char* self) {
     Vec3* pDir = (Vec3*)(self + 728);
     float x = *(float*)(self + 728);
     float y = pDir->y;

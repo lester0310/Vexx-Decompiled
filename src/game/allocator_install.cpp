@@ -12,7 +12,7 @@ extern "C" void fn_8015971C()
     if (!fn_8021920C()) fn_802191EC(debug_print);
     fn_800445E0();
 #endif
-    fn_80159658();
+    BuildGameAllocator__Fv();
     set_string_allocator(fn_80159860, fn_801598C0);
     x_std::x_std_allocator_function = fn_801597B0;
     x_std::x_std_deallocator_function = fn_80159810;

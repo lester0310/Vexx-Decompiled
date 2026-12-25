@@ -222,7 +222,7 @@ void fn_800D0570(CActor*, const ControllerMessage&);
 void fn_80218088(ShadowManager*, int);
 void CJinxedLevel__PrepareForPlayerEntry(CJinxedLevel*);
 void fn_80157D98(int, int);
-void fn_80157EEC(CJinxedLevel*);
+void Initialize__12CJinxedLevelFv(CJinxedLevel*);
 void fn_80157F1C(CJinxedLevel*);
 extern MaterialManager* _g_pMaterialManager;
 extern int lbl_8030A8B0;  // the time of day chosen in the options
@@ -360,7 +360,7 @@ static inline int WorldNumber(const char* path) {
 extern "C" {
 
 // CJinxedLevel::EnableParticleSystem: sets the particle limits for the game mode and the size of the level.
-void fn_80156E84(CJinxedLevel* self) {
+void EnableParticleSystem__12CJinxedLevelFv(CJinxedLevel* self) {
     const ModeParticleLimits& row = lbl_802739B0[_g_Game->mode->mode];
     CLevelProperties& properties = self->properties;
     bool big = false;
@@ -508,7 +508,7 @@ void fn_80157D98(int initialize, int priority) {
 }
 
 // 0x80157DC0
-CJinxedLevel::CJinxedLevel(const char* name) : CLevel(name) { fn_80157EEC(this); }
+CJinxedLevel::CJinxedLevel(const char* name) : CLevel(name) { Initialize__12CJinxedLevelFv(this); }
 
 // 0x80157E3C
 CJinxedLevel::~CJinxedLevel() {
@@ -519,7 +519,7 @@ CJinxedLevel::~CJinxedLevel() {
 extern "C" {
 
 // CJinxedLevel::Initialize
-void fn_80157EEC(CJinxedLevel* self) {
+void Initialize__12CJinxedLevelFv(CJinxedLevel* self) {
     fn_80157F1C(self);
     fn_80044980(_g_JinxedGame->controllers);
 }

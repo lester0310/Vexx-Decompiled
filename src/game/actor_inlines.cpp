@@ -24,7 +24,7 @@ template <> x_std::list<CActor::CParticleOwnedByActor, x_std::allocator<CActor::
 extern "C" {
 // 0x8023EF0C (112 bytes)
 void fn_8023E034(Vector4* self, unsigned int count);
-void fn_8023EF0C(Vector4* self, const Item4& value) {
+void push_back__Q25x_std72vector_P18CMachineConnection_Q25x_std32allocator_P18CMachineConnection__FRCP18CMachineConnection(Vector4* self, const Item4& value) {
     if (!(self->capacity > self->last))
         fn_8023E034(self, self->size() + 1);
     new (reinterpret_cast<x_std_PlacementNewDummy*>(self->last)) Item4(value);
@@ -63,7 +63,7 @@ void __ct__17safe_ptr_6CActor_FP6CActor(LinkNode* self, LinkNode* arg) {
 extern "C" {
 // 0x8023F078 (168 bytes)
 void fn_8023E158(WeakVector* self, unsigned int count);
-void fn_8023F078(WeakVector* self, const WeakLink& value) {
+void push_back__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FRC17safe_ptr_6CActor_(WeakVector* self, const WeakLink& value) {
     if (!(self->capacity > self->last))
         fn_8023E158(self, self->size() + 1);
     new (reinterpret_cast<x_std_PlacementNewDummy*>(self->last)) WeakLink(value);

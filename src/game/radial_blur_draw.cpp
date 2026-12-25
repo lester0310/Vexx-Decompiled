@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801F259C (1552 bytes)
-void fn_801F259C(TintedBlurEffect* self) {
+void Display__30CRadialBlurFullscreenEffectPS2Fv(TintedBlurEffect* self) {
     int users = 0;
     if (!self->cameras.empty()) {
         for (ScreenCamera** item = self->cameras.begin(); item != self->cameras.end(); ++item) {

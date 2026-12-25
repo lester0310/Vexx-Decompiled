@@ -133,10 +133,10 @@ struct RegisteredIt { RegisteredNode* node;
     RegisteredActor*& operator*() const { return node->value; }
     RegisteredIt& operator++() { node = node->next; return *this; } };
 extern "C" {
-void fn_80245098(void*, RegisteredActor* const*);
+void push_front__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__FRCPQ214CSpringManager16CRegisteredActor(void*, RegisteredActor* const*);
 RegisteredIt begin__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv(void*, ...);
 RegisteredIt fn_80244F94(void*, ...);
-RegisteredIt fn_80245128(void*, RegisteredIt, RegisteredActor* const*, ...);
+RegisteredIt insert__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__FQ35x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__8iteratorRCPQ214CSpringManager16CRegisteredActor(void*, RegisteredIt, RegisteredActor* const*, ...);
 void fn_80244FF0(void*, int);
 void fn_800EEA08(SpringSystem*, int);
 float x_atan2__Fff(float, float);
@@ -336,12 +336,12 @@ void fn_800EE098(SpringManager* self) {
 void fn_800EE0E0(SpringManager* self, Actor* actor, int point, float x, float y) {
     if (self->field2AC) {
         RegisteredActor* added = new RegisteredActor(actor, point, x, y);
-        if (empty__Q25x_std102list(self->list)) fn_80245098(self->list, &added);
+        if (empty__Q25x_std102list(self->list)) push_front__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__FRCPQ214CSpringManager16CRegisteredActor(self->list, &added);
         else {
             RegisteredIt it;
             for (it = begin__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv(self->list); it != fn_80244F94(self->list); ++it)
                 if ((*it)->point > added->point) break;
-            fn_80245128(self->list, it, &added);
+            insert__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__FQ35x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__8iteratorRCPQ214CSpringManager16CRegisteredActor(self->list, it, &added);
         }
     }
 }

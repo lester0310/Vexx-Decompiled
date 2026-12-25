@@ -5,7 +5,7 @@
 extern void *_vexx_allocator;
 extern void (*lbl_802A6674)();
 extern "C" {
-void fn_80159658();
+void BuildGameAllocator__Fv();
 void fn_8015971C();
 void fn_80159A3C();
 void fn_80159AB4();

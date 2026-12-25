@@ -174,8 +174,8 @@ struct TreeFiles {
     iterator end() __asm__("fn_0x802231F8");
     int size() const __asm__("fn_0x802230DC");
     CTreeFile*& front() __asm__("fn_802230E4");
-    iterator erase(iterator position) __asm__("fn_8022316C");
-    iterator insert(iterator position, CTreeFile* const& file) __asm__("fn_80223450");
+    iterator erase(iterator position) __asm__("erase__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__FQ35x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__8iterator");
+    iterator insert(iterator position, CTreeFile* const& file) __asm__("insert__Q25x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__FQ35x_std48list_9CTreeFile_Q25x_std21allocator_9CTreeFile__8iteratorRC9CTreeFile");
 };
 
 struct OpenFiles {
@@ -206,7 +206,7 @@ struct LookAheadBuffers {
     CLookAheadBuffer* begin() { return first; }
     CLookAheadBuffer* end() { return last; }
     CLookAheadBuffer& operator[](unsigned int index) { return first[index]; }
-    void push_back(const CLookAheadBuffer& buffer) __asm__("fn_802233B4");
+    void push_back(const CLookAheadBuffer& buffer) __asm__("push_back__Q25x_std66vector_16CLookAheadBuffer_Q25x_std29allocator_16CLookAheadBuffer__FRC16CLookAheadBuffer");
     void erase(CLookAheadBuffer* position) __asm__("fn_0x80223204");
 };
 

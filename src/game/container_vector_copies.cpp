@@ -33,10 +33,10 @@ template <class T> static inline void Swap(T& a, T& b) {
 }
 
 extern "C" {
-void fn_802244F8(x_std::vector<ActorRecord>* self, unsigned int index, unsigned int count);
+void erase__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FUiUi(x_std::vector<ActorRecord>* self, unsigned int index, unsigned int count);
 void fn_80224984(Vector* self, unsigned int count);
-void fn_0x80224AA8(Vector* self, unsigned int count);
-void fn_0x80224618(Vector* self, unsigned int count);
+void reserve__Q25x_std44vector_P5CProp_Q25x_std18allocator_P5CProp__FUi(Vector* self, unsigned int count);
+void reserve__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUi(Vector* self, unsigned int count);
 void fn_802250E0(Vector* self, unsigned int index, unsigned int count, const int& value);
 
 Vector* __ct__Q25x_std68vector_Q26CLevel9CMenuInfo_Q25x_std30allocator_Q26CLevel9CMenuInfo__FRCQ25x_std30allocator_Q26CLevel9CMenuInfo_(Vector* self) { return self->init(); }
@@ -66,7 +66,7 @@ Vector* ConstructUnsigned(Vector* self) { return self->init(); }
 Vector* fn_80225A34(Vector* self) { return self->init(); }
 
 void fn_80225A5C(x_std::vector<ActorRecord>* self, int flags) {
-    fn_802244F8(self, 0, self->size());
+    erase__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FUiUi(self, 0, self->size());
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -101,7 +101,7 @@ int* EraseMicrophone(Vector* self, int* position) { return self->erase(position)
 
 void PushBackProp(Vector* self, const int& value) {
     if (self->capacity <= self->last)
-        fn_0x80224AA8(self, self->size() + 1);
+        reserve__Q25x_std44vector_P5CProp_Q25x_std18allocator_P5CProp__FUi(self, self->size() + 1);
     self->append(value);
 }
 
@@ -109,7 +109,7 @@ const int& fn_80225DFC(const int& a, const int& b) { return a < b ? b : a; }
 
 void PushBackActor(Vector* self, const int& value) {
     if (self->capacity <= self->last)
-        fn_0x80224618(self, self->size() + 1);
+        reserve__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUi(self, self->size() + 1);
     self->append(value);
 }
 
@@ -144,8 +144,8 @@ bool fn_80226034(RegionList* self, const void* region) {
     return found;
 }
 
-ActorRecord* fn_8022609C(x_std::vector<ActorRecord>* self, ActorRecord* position) {
-    fn_802244F8(self, position - self->first, 1);
+ActorRecord* erase__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FPQ26CLevel9CTaskInfo(x_std::vector<ActorRecord>* self, ActorRecord* position) {
+    erase__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FUiUi(self, position - self->first, 1);
     return position;
 }
 }

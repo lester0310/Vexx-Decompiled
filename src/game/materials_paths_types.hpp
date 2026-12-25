@@ -219,7 +219,7 @@ template <class T> struct List {
 struct IntList : List<int> {
     IntList(const ListAllocator& a = ListAllocator()) __asm__("fn_0x80223C50");
     ~IntList();
-    void push_back(const int& value) __asm__("fn_0x8022A3EC");
+    void push_back(const int& value) __asm__("push_back__Q25x_std32vector_i_Q25x_std12allocator_i__FRCi");
 };
 
 #endif

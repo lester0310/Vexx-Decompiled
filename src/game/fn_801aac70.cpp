@@ -132,6 +132,6 @@ inline void COrbitActor::Update(float elapsed) {
     rotation.Transform(&m_offset, 1);
 }
 
-extern "C" void fn_801AAC70(COrbitActor* self, float elapsed) {
+extern "C" void Update__4CSunFf(COrbitActor* self, float elapsed) {
     self->Update(elapsed);
 }

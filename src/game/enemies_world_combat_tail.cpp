@@ -174,10 +174,10 @@ CDynamicMesh* fn_802028C4(CDynamicMesh* self) {
 
 // 0x80202AD8 (420 bytes): moves the bones. The offset keeps the vertices of a mesh that is far from its origin exact.
 void fn_80202AD8(CDynamicMesh* self) {
-    fn_80209F10(self);
+    Update__16CDynamicMeshBaseFf(self);
     Matrix identity;
     identity.Identity();
-    fn_8020B34C(self, self->matrices, &identity);
+    EvaluateSkeleton__16CDynamicMeshBaseFP7matrix4RC7matrix4(self, self->matrices, &identity);
     self->flags &= ~4;
     vector3 position(self->matrices[0].m[3][0], self->matrices[0].m[3][1], self->matrices[0].m[3][2]);
     if (position.IsLonger(3.0f)) {
@@ -215,10 +215,10 @@ void fn_80202C7C(CDynamicMesh* self, const Matrix* world, float time) {
         vector3 move = Rotate(*world, self->offset);
         m.Move(move);
     }
-    if (!fn_8020B668(self, &m, 0))
+    if (!GetFrustumClipTest__16CDynamicMeshBaseFRC7matrix4P4view(self, &m, 0))
         return;
     if (self->morphWeights)
-        fn_8020BCF0(self, 0);
+        EvaluateMorphs__16CDynamicMeshBaseFi(self, 0);
     int size = (resource->vertexCount * 12 + 62) & ~31;
     u8* vertices = (u8*)(((int)SMEM_StackAlloc(size) + 31) & ~31);
     if (!vertices)

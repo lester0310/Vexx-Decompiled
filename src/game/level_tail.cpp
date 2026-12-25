@@ -59,8 +59,8 @@ extern void* lbl_8030A0B4;                  // the alpha manager, defined in alp
 extern Level* lbl_802A4A60;                 // the level that waits for the end of a video
 extern VideoPlayer* lbl_802A4B48;
 
-void fn_0x80224618(Vector<CActor*>*, int);
-void fn_0x8022473C(Vector<int>*, int);
+void reserve__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUi(Vector<CActor*>*, int);
+void reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(Vector<int>*, int);
 Sounds* fn_80080D24(void*);
 void __dt__7CSoundsFv(Sounds*, int);
 int Reset__6CLevelFv(Level*);
@@ -72,7 +72,7 @@ void fn_800EC3FC(PropTree*, Level*);
 void CProp_SetRenderPlacement(Prop*, Level*);
 void CProp_RemoveRenderPlacement(Prop*, Level*);
 void popProp(Vector<Prop*>*);
-void fn_802229B8(Vector<Level*>*, Level* const&);
+void push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLevel(Vector<Level*>*, Level* const&);
 Camera** fn_8022617C(Camera**, Camera**, Camera* const&);
 void fn_802261B0(Vector<Camera*>*, Camera* const&);
 void eraseCamera(Vector<Camera*>*, Camera**);
@@ -127,7 +127,7 @@ void __as__Q25x_std6stringFPCc(void*, const char*);
 void NormalizePath__5CGameFRQ25x_std6string(String*);
 int FindFileName__18CPerformanceGroupsCFPCc(PerformanceGroups*, const char*);   // CPerformanceGroups::FindFileName
 void fn_8007A600(PerformanceGroups*, int);          // CPerformanceGroups::StopPlaying
-void fn_80226220(void*, const ExpensiveTask&);
+void push_back__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FRCQ26CLevel9CTaskInfo(void*, const ExpensiveTask&);
 int FindNumberByNickName__15CLevelFragmentsCFPCc(FragmentList*, const char*);
 Fragment* Add__15CLevelFragmentsFi(FragmentList*, int);
 CActor* __ct__6CActorFv_800BA1C4(void*);
@@ -186,8 +186,8 @@ Vector3* YAxis__6CLevelFv() { return &YAxis; }
 Vector3* ZAxis__6CLevelFv() { return &ZAxis; }
 
 void fn_80050654(Level* level) {
-    fn_0x80224618(&level->endingActors, 15);
-    fn_0x8022473C(&level->standbyChildren, 10);
+    reserve__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUi(&level->endingActors, 15);
+    reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(&level->standbyChildren, 10);
     level->noParticles = 0;
     level->particlesEnabled = 0;
     level->particlesInitialized = 0;
@@ -264,7 +264,7 @@ int CLevel_GetWorldLimits(const Level* level, Vector3& low, Vector3& high) {
 void fn_80050998(Level* level, const char* fileName) {
     Level* child = _g_Game->CreateLevel(0);
     Load__6CLevelFPCc(child, fileName);
-    fn_802229B8(&level->childLevels, child);
+    push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLevel(&level->childLevels, child);
 }
 
 // CLevel::CameraCount
@@ -686,7 +686,7 @@ void CLevel_SetClock(Level* level, GeneralClock* clock) {
 
 // CLevel::AddExpensiveTask
 void AddExpensiveTask__6CLevelFP11CSimpleTaskiP6CActor(Level* level, SimpleTask* task, int ownsTask, CActor* owner) {
-    fn_80226220(&level->expensiveTasks, ExpensiveTask(task, ownsTask, owner));
+    push_back__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FRCQ26CLevel9CTaskInfo(&level->expensiveTasks, ExpensiveTask(task, ownsTask, owner));
 }
 
 // HandleEndOfVideoStream

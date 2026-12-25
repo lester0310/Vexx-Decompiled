@@ -11,7 +11,7 @@ void* GetBaseTextureStageFromMaterial__16CMaterialManagerCFiii(void*, int, int, 
 void* GetBaseRenderStageFromMaterial__16CMaterialManagerCFii(void*, int, int);
 float x_ceil__Ff(float);
 
-void fn_801AA780(char* self) {
+void Update__15CSkyColorSphereFf(char* self) {
     void* obj = fn_800D2ACC(self);
     if (obj == 0) return;
 

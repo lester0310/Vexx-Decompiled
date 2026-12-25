@@ -291,14 +291,14 @@ void* __ct__7CEffectFv(void* self) {
     Clear__7CEffectFv(self);
     return self;
 }
-extern void fn_80249264(void*, void*);
+extern void push_back__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRC11CEffectItem(void*, void*);
 
 // 0x8012AE28 (60 bytes): AddEffectItem — CEffect::AddEffectItem(const
 // CEffectItem&): push_back into the list at self+8 via the x_std
-// instantiation fn_80249264 (list<CEffectItem>::push_back), then increment
+// instantiation push_back__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRC11CEffectItem (list<CEffectItem>::push_back), then increment
 // the effect's item count at self[1].
 void AddEffectItem__7CEffectFRC11CEffectItem(void* self, void* item) {
-    fn_80249264((char*)self + 8, item);
+    push_back__Q25x_std54list_11CEffectItem_Q25x_std24allocator_11CEffectItem__FRC11CEffectItem((char*)self + 8, item);
     ((unsigned int*)self)[1] = ((unsigned int*)self)[1] + 1;
 }
 extern void fn_802491D0(void*);

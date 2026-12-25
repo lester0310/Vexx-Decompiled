@@ -15,7 +15,7 @@ void fn_0x8022151C(x_std::vector<int>* self, int flags) {
         __builtin_delete(self);
 }
 
-void fn_0x802215B8(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std62vector_PQ25x_std6string_Q25x_std27allocator_PQ25x_std6string__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
 void fn_802216DC(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
@@ -29,7 +29,7 @@ DEFINE_RESOURCE_DATA(fn_80221AD0, fn_802219D0)
 
 DEFINE_RESOURCE_WAIT(fn_80221BA0, lbl_802592AC)
 
-DEFINE_RESOURCE_DATA(fn_80221CA0, fn_80221BA0)
+DEFINE_RESOURCE_DATA(LookUp__38TResourceManager_18CGeometryResources_FUi, fn_80221BA0)
 
 void ignore_arena_count__FRCUi() {}
 
@@ -37,9 +37,9 @@ void UNREF__FRCUi() {}
 
 void reserve__Q25x_std56vector_P10CLinkEvent_Q25x_std24allocator_P10CLinkEvent__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_80221E9C(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std64vector_P14CCollisionPart_Q25x_std28allocator_P14CCollisionPart__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_80221FC0(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
 void fn_802220E4(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
@@ -53,7 +53,7 @@ void fn_802222A4(x_std::vector<FlaggedName>* self) { self->clear(); }
 
 void fn_80222320(x_std::vector<LinkRecord>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
-void fn_8022240C(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
 void fn_80222530(x_std::vector<FlaggedName>* self, unsigned int count) { self->reserve(count); }
 }

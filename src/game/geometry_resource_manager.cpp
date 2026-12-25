@@ -57,8 +57,8 @@ CMeshResource* fn_800FA544(void*);
 void SetReadyCallback__13CMeshResourceFPFUiUiUi_vUiUiUi(CMesh*, void (*)(unsigned int, void*, int), unsigned int, void*, int);
 void fn_8023A1E4(CGeometryResourceManager*, CMemoryManager*, int, void (*)(const char*, int, unsigned int));
 void fn_8023A378(CGeometryResourceManager*, int);
-HandleB fn_8023A6A4(CGeometryResourceManager*, const char*);
-void fn_8023A9A4(CGeometryResourceManager*, unsigned int index, void* handle, int bytes);
+HandleB ReserveResource__38TResourceManager_18CGeometryResources_FPCc(CGeometryResourceManager*, const char*);
+void SetLoadedStatus__38TResourceManager_18CGeometryResources_FUiUiUi(CGeometryResourceManager*, unsigned int index, void* handle, int bytes);
 void fn_8023AA68(ArgsList*, const char&);
 void fn_8023AAA0(ArgsList*);
 void fn_8023AB34(ArgsList*, int);
@@ -128,7 +128,7 @@ void CGeometryResourceManager::AsyncCallback(const char* data, int size, unsigne
     close__3IffFv(&iff);
     int bytes = memory->EndCount();
     if (resource->mesh == 0)
-        fn_8023A9A4(lbl_802A6280, index, handle, bytes);
+        SetLoadedStatus__38TResourceManager_18CGeometryResources_FUiUiUi(lbl_802A6280, index, handle, bytes);
     else
         SetReadyCallback__13CMeshResourceFPFUiUiUi_vUiUiUi(resource->mesh, fn_800AA970, index, handle, bytes);
 }
@@ -161,7 +161,7 @@ void fn_800AA918() {
 
 // 0x800AA970 (60 bytes): the mesh of an entry is ready
 void fn_800AA970(unsigned int index, void* handle, int bytes) {
-    fn_8023A9A4(lbl_802A6280, index, handle, bytes);
+    SetLoadedStatus__38TResourceManager_18CGeometryResources_FUiUiUi(lbl_802A6280, index, handle, bytes);
 }
 
 // 0x800AA9AC (120 bytes): __ct__24CGeometryResourceManagerFR14CMemoryManager
@@ -191,7 +191,7 @@ void _PreserveArgs__24CGeometryResourceManagerFUiiSc(CGeometryResourceManager* s
 
 // 0x800AAA80 (292 bytes): LoadResources__24CGeometryResourceManagerFPCciScb
 HandleB LoadResources__24CGeometryResourceManagerFPCciScb(CGeometryResourceManager* self, const char* name, int argument, signed char flag, bool async) {
-    HandleB handle = fn_8023A6A4(self, DataFileName__5CGameCFPCc(_g_Game, name));
+    HandleB handle = ReserveResource__38TResourceManager_18CGeometryResources_FPCc(self, DataFileName__5CGameCFPCc(_g_Game, name));
     unsigned int index = handle.index;
     if (GetResourceEntry__38TResourceManagerCFUi(self, index)->Is(kResourceNone)) {
         _PreserveArgs__24CGeometryResourceManagerFUiiSc(self, index, argument, flag);

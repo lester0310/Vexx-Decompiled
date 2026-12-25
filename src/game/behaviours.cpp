@@ -11,7 +11,7 @@ class BehaviourList {
 public:
     BehaviourList(const Allocator& allocator = Allocator()) __asm__("fn_80246730");
     ~BehaviourList();
-    void push_back(CBehaviour* const& behaviour) __asm__("fn_80246758");
+    void push_back(CBehaviour* const& behaviour) __asm__("push_back__Q25x_std56vector_P10CBehaviour_Q25x_std24allocator_P10CBehaviour__FRCP10CBehaviour");
     CBehaviour** erase(CBehaviour** position) __asm__("fn_802467C8");
     void pop_back() __asm__("fn_8024685C");
     bool empty() const { return !(m_last > m_first); }

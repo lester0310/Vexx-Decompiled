@@ -180,7 +180,7 @@ struct PartList {
     CCollisionPart** m_end;    // 8
     CCollisionPart** m_limit;  // 12
 
-    void push_back(CCollisionPart* const& part) __asm__("fn_802475EC");
+    void push_back(CCollisionPart* const& part) __asm__("push_back__Q25x_std64vector_P14CCollisionPart_Q25x_std28allocator_P14CCollisionPart__FRCP14CCollisionPart");
     int size() const { return m_end - m_begin; }
     CCollisionPart* const& operator[](uint i) const { return m_begin[i]; }
 };

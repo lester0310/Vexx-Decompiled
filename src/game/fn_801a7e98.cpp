@@ -9,7 +9,7 @@ void UpdateEffectiveTime__9CParticleFv(void*);
 float x_ModAngle__Ff(float);
 float x_sin__Ff(float);
 
-float fn_801A7E98(void) {
+float Formula_1TsinB100TtAeirT0C__Fv(void) {
     char* p = (char*)_m_pParticle__23CParticleFormulaHandler;
     float thresh = lbl_80280244;
     if (*(float*)(p + 0x108) < thresh) {

@@ -135,7 +135,7 @@ struct NumberVector {
     NumberVector(const TreeAllocator& = TreeAllocator()) __asm__("fn_0x80223C50");
     ~NumberVector();                // fn_0x802235C0
     void reserve(unsigned int count) __asm__("fn_0x80229814");
-    void push_back(const int& value) __asm__("fn_0x8022A3EC");
+    void push_back(const int& value) __asm__("push_back__Q25x_std32vector_i_Q25x_std12allocator_i__FRCi");
     int* begin() { return first; }
     int* end() { return last; }
     unsigned int size() const { return last - first; }

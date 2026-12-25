@@ -19,7 +19,7 @@ extern const char lbl_8028999C[];  // three lines with the names of the columns
 extern const char lbl_802899E4[];
 extern const char lbl_80289A2C[];
 
-void fn_80208410(int detailed, PrintFunction print) {
+void ShowIntro__13CMemoryBucketFiPFPCc_v(int detailed, PrintFunction print) {
     lbl_8031F480 = print;
     if (detailed) {
         fn_80207F7C(lbl_8028979C);

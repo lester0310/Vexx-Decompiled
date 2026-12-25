@@ -106,7 +106,7 @@ int GetNext__20CPlainTextFileParserFv(CPlainTextFileParser* parser);
 CMaterial* CreateByParsing__9CMaterialFR15CTextFileParser(CPlainTextFileParser* parser);
 void* __nw__FUi(unsigned int size);
 void* __ct__10CMaterialsFv(void* mem);
-void fn_80247758(void* vec, CMaterial** pMat);
+void push_back__Q25x_std52vector_P9CMaterial_Q25x_std22allocator_P9CMaterial__FRCP9CMaterial(void* vec, CMaterial** pMat);
 
 void LoadFaces__16CCollisionOctreeFP3Iff(CCollisionOctree* self, void* pIff);
 void fn_8011E6D8(CCollisionOctree* self, void* pIff);
@@ -115,7 +115,7 @@ void fn_8011E8DC(CCollisionOctree* self, void* pIff);
 
 static inline void PushMaterial(void* vec, CMaterial* mat)
 {
-    fn_80247758(vec, &mat);
+    push_back__Q25x_std52vector_P9CMaterial_Q25x_std22allocator_P9CMaterial__FRCP9CMaterial(vec, &mat);
 }
 
 /**

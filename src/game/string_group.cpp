@@ -52,7 +52,7 @@ public:
     unsigned int capacity() const { return limit - first; }
     unsigned int& operator[](unsigned int i) { return first[i]; }
     unsigned int& back() { return *(last - 1); }
-    void push_back(const unsigned int& value) __asm__("fn_0x80226318");
+    void push_back(const unsigned int& value) __asm__("push_back__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCUi");
     void resize(unsigned int count, unsigned int value);
     void swap(vector& other);
     void clear() __asm__("fn_8023D040");

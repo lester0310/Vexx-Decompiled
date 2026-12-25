@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_801a4778
 // Address: 0x801A4778 - 0x801A4808 (size 0x90)
-// Symbol: fn_801A4778 (fn_801A4778)
+// Symbol: Formula_5TsinBtT300C__Fv (Formula_5TsinBtT300C__Fv)
 
 extern "C" {
 extern void* _m_pParticle__23CParticleFormulaHandler;
@@ -13,7 +13,7 @@ void UpdateEffectiveTime__9CParticleFv(void*);
 float x_ModAngle__Ff(float);
 float x_sin__Ff(float);
 
-float fn_801A4778(void) {
+float Formula_5TsinBtT300C__Fv(void) {
     char stack_pad[6];
     (void)stack_pad;
     char* p1 = (char*)_m_pParticle__23CParticleFormulaHandler;

@@ -3,7 +3,7 @@ extern char lbl_802A79F0;
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(void*);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(void*, void*);
 
-void fn_8015A830(void* self, float arg) {
+void Update__9CHudProxyFf(void* self, float arg) {
     char* s = (char*)self;
     void* p = __opP6CActor__Ct8safe_ptr1Z6CActor(s + 616);
     void* cast;

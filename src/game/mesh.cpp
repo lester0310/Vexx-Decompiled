@@ -106,14 +106,14 @@ void fn_0x8022A4AC(void* vector, const Allocator&);
 void fn_0x8022A4D4(void* vector, const Allocator&);
 void fn_80245D2C(void* vector, const Allocator&);
 void pop_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(void* vector);
-void fn_8022E744(void* vector, unsigned count);
-void fn_8022F188(void* vector, AnimTimer* const& timer);
+void reserve__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FUi(void* vector, unsigned count);
+void push_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FRCP10CAnimTimer(void* vector, AnimTimer* const& timer);
 AnimTimer* fn_800F9FE8(AnimTimer* self, const AnimTimer* other);
 }
 inline MeshBuilder::~MeshBuilder() { __dt__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(this, 2); }
 inline void MeshBuilder::popBack() { pop_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(this); }
-inline void MeshBuilder::reserve(unsigned count) { fn_8022E744(this, count); }
-inline void MeshBuilder::pushBack(AnimTimer* const& timer) { fn_8022F188(this, timer); }
+inline void MeshBuilder::reserve(unsigned count) { reserve__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FUi(this, count); }
+inline void MeshBuilder::pushBack(AnimTimer* const& timer) { push_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FRCP10CAnimTimer(this, timer); }
 struct StreamHandle { int file, reference; int isLoaded() const { return fn_80246160(reference, file); } };
 struct StreamVector {
     int field0;
@@ -166,10 +166,10 @@ extern int lbl_802A6288;
 extern int (*_STDIO_FileExists)(const char*);
 void fn_802291C0(StreamVector* self, int count);
 void fn_80245A34(IndexVector* self, int count);
-StreamToken fn_802290EC(AnimResourceManager* manager, const char* name);
+StreamToken LoadResource__42TResourceManager_Q24Anim15CSkeletonStream_FPCc(AnimResourceManager* manager, const char* name);
 void push_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FRC41TResourceHandle_Q24Anim15CSkeletonStream_(StreamVector* self, const StreamToken& token);
 void fn_80245EBC(AnimResourceManager* manager, StreamToken token, void (*loaded)(StreamRequest*), void* context);
-int fn_802461C4(int manager, const char* name);
+int FindResource__40TResourceManager_Q25Morph12CMorphStream_CFPCc(int manager, const char* name);
 MorphToken fn_80229600(int manager, const char* name);
 void push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(MorphVector* self, const MorphToken& token);
 void push_back__Q25x_std32vector_s_Q25x_std12allocator_s__FRCs(IndexVector* self, const short& index);
@@ -193,7 +193,7 @@ int fn_800FADE0(MeshAnimations* self, const StreamNames* names, MeshState* mesh)
         for (i = 0; i < self->count; ++i) {
             char path[264];
             const char* file = DataFileName__5CGameCFPCc(_g_Game, (*names)[i].skeleton);
-            push_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FRC41TResourceHandle_Q24Anim15CSkeletonStream_(&self->streams, fn_802290EC(_gAnimResourceManager, file));
+            push_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FRC41TResourceHandle_Q24Anim15CSkeletonStream_(&self->streams, LoadResource__42TResourceManager_Q24Anim15CSkeletonStream_FPCc(_gAnimResourceManager, file));
             bool found = false;
             for (unsigned j = 0; j < (unsigned)(self->streams.size() - 1); ++j) {
                 if (same(self->streams[j], self->streams[self->streams.size() - 1])) {
@@ -208,7 +208,7 @@ int fn_800FADE0(MeshAnimations* self, const StreamNames* names, MeshState* mesh)
             if ((*names)[i].hasMorph()) {
                 const char* morph = DataFileName__5CGameCFPCc(_g_Game, (*names)[i].morphName());
                 GetDataFileName__5CGameCFPCcPc(_g_Game, morph, path);
-                if (fn_802461C4(lbl_802A6288, path) || fileExists(path)) {
+                if (FindResource__40TResourceManager_Q25Morph12CMorphStream_CFPCc(lbl_802A6288, path) || fileExists(path)) {
                     push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(&self->morphs, fn_80229600(lbl_802A6288, path));
                     push_back__Q25x_std32vector_s_Q25x_std12allocator_s__FRCs(&self->morphIndex, self->morphs.size() - 1);
                     MorphRequest* request = new MorphRequest(mesh, i);

@@ -3,7 +3,7 @@
 extern "C" {
 // TResourceManager<T>::UnLoadResourcePakFile(unsigned int): one copy per resource type.
 // The handle is the address of the pack.
-void fn_0x80227F8C(ResourceTable* self, unsigned int handle) {
+void UnLoadResourcePakFile__27TResourceManager_8x_bitmap_FUi(ResourceTable* self, unsigned int handle) {
     ResourcePak* pak = reinterpret_cast<ResourcePak*>(handle);
     bool found = false;
     for (x_std::list<ResourcePak*>::iterator it = self->paks.begin(); it != self->paks.end(); ++it) {
@@ -21,7 +21,7 @@ void fn_0x80227F8C(ResourceTable* self, unsigned int handle) {
     }
 }
 
-void fn_0x802280EC(ResourceTable* self, unsigned int handle) {
+void UnLoadResourcePakFile__42TResourceManager_Q24Anim15CSkeletonStream_FUi(ResourceTable* self, unsigned int handle) {
     ResourcePak* pak = reinterpret_cast<ResourcePak*>(handle);
     bool found = false;
     for (x_std::list<ResourcePak*>::iterator it = self->paks.begin(); it != self->paks.end(); ++it) {

@@ -287,8 +287,8 @@ struct DefragManager {
 extern "C" {
     extern DefragListIter defrag_begin(void*, ...) __asm__("fn_8024ADA8");
     extern DefragListIter defrag_end(void*, ...) __asm__("fn_8024ADB8");
-    extern DefragListIter defrag_erase(void*, DefragListIter, ...) __asm__("fn_8024AE60");
-    extern void defrag_push(void*, DefragBlock* const&) __asm__("fn_8024AF40");
+    extern DefragListIter defrag_erase(void*, DefragListIter, ...) __asm__("CombineNodes__24CDefraggingMemoryManagerFQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iteratorQ35x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__8iterator");
+    extern void defrag_push(void*, DefragBlock* const&) __asm__("push_back__Q25x_std54list_P10CAllocNode_Q25x_std24allocator_P10CAllocNode__FRCP10CAllocNode");
     extern void defrag_check(void*) __asm__("fn_8024ACFC");
     extern DefragListIter defrag_merge_a(void*, DefragListIter, ...) __asm__("fn_8012C6D0");
     extern void defrag_list_ctor(void*, DefragTag*) __asm__("fn_8024AF08");

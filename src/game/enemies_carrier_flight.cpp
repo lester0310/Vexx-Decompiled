@@ -44,7 +44,7 @@ void fn_801D259C(Carrier* self, float time) {
             point += self->offset;
             Vec3 center = self->position;
             center.y -= 3.0f;
-            fn_80208828(point, center, 3.0f, time);
+            ConstantBlend__8BlendingFR7vector3RC7vector3ff(point, center, 3.0f, time);
             SetPosition__6CActorFRC7vector3(Player(self), point);
             self->offset = point;
             self->offset -= self->Position();
@@ -65,7 +65,7 @@ void fn_801D259C(Carrier* self, float time) {
         move *= longest;
         center.x += move.x;
         center.z += move.z;
-        fn_80208828(point, center, radius, time);
+        ConstantBlend__8BlendingFR7vector3RC7vector3ff(point, center, radius, time);
         SetPosition__6CActorFRC7vector3(Player(self), point);
         self->offset = point;
         self->offset -= self->Position();

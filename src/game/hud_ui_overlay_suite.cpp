@@ -192,7 +192,7 @@ inline float StepTowards(float current, float target, float limit) {
 
 extern "C" {
 // 0x80208828: moves each component towards the target
-void fn_80208828(vector3* current, const vector3* target, float rate, float time) {
+void ConstantBlend__8BlendingFR7vector3RC7vector3ff(vector3* current, const vector3* target, float rate, float time) {
     current->x = StepTowards(current->x, target->x, rate * time);
     current->y = StepTowards(current->y, target->y, rate * time);
     current->z = StepTowards(current->z, target->z, rate * time);
@@ -376,7 +376,7 @@ SpriteIterator fn_80255E20(SpriteList*);
 SpriteIterator fn_80255E2C(SpriteList*, SpriteIterator);
 void fn_80255EB8(SpriteList*, const x_std::allocator&);
 void fn_80255EF0(SpriteList*, int);
-void fn_80255F98(SpriteList*, CScreenSprite* const&);
+void push_back__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__FRCP13CScreenSprite(SpriteList*, CScreenSprite* const&);
 }
 
 class CHUD : public CActor {
@@ -465,7 +465,7 @@ void CHUD::Update(float time) {
 void CHUD::AddSprite(void* sprite) {
     CScreenSprite* added = static_cast<CScreenSprite*>(sprite);
     if (added)
-        fn_80255F98(Sprites(), added);
+        push_back__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__FRCP13CScreenSprite(Sprites(), added);
 }
 
 // 44 bytes: the constants of the next original source file start on an 8-byte boundary.
@@ -770,13 +770,13 @@ matrix4 fn_802213BC(const matrix4&, const matrix4&);
 void fn_802296D4(x_std::vector<HandleD>*, unsigned int);
 HandleD fn_80229600(ResourceTable*, const char*);
 void push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(x_std::vector<HandleD>*, const HandleD&);
-int fn_802461C4(ResourceTable*, const char*);
+int FindResource__40TResourceManager_Q25Morph12CMorphStream_CFPCc(ResourceTable*, const char*);
 void fn_802092D4(CDynamicMeshBase*);
 void fn_80209D04(CDynamicMeshBase*);
-void fn_8020A77C(CDynamicMeshBase*, float);
-void fn_8020BBEC(CDynamicMeshBase*, float);
-void fn_8020C4B4(CDynamicMeshBase*, unsigned int masks, vector3& keep, vector3& remove);
-void fn_8020C578(CDynamicMeshBase*, const matrix4& root, const matrix4* bones);
+void SetupNextAnim__16CDynamicMeshBaseFf(CDynamicMeshBase*, float);
+void UpdateMorphs__16CDynamicMeshBaseFf(CDynamicMeshBase*, float);
+void GetTranslationMasks__16CDynamicMeshBaseFUiR7vector3R7vector3(CDynamicMeshBase*, unsigned int masks, vector3& keep, vector3& remove);
+void EvaluateHotPoints__16CDynamicMeshBaseFRC7matrix4PC7matrix4(CDynamicMeshBase*, const matrix4& root, const matrix4* bones);
 BlendCurve fn_8020C63C(const CDynamicMeshBase*, int type);
 float fn_8020C688(float);
 }
@@ -895,7 +895,7 @@ void fn_802094A4(CDynamicMeshBase* self) {
 }
 
 // 0x802095D0: GetHotPoint
-void fn_802095D0(const CDynamicMeshBase* self, int index, matrix4& out) {
+void GetHotPoint__16CDynamicMeshBaseCFiR7matrix4(const CDynamicMeshBase* self, int index, matrix4& out) {
     const HotPoint& point = self->hotPoints[index];
     if (point.bone != -1) {
         out = self->hotPointMatrices[index];
@@ -909,7 +909,7 @@ void fn_802095D0(const CDynamicMeshBase* self, int index, matrix4& out) {
 inline void MoveInto(matrix4& matrix, const matrix4& parent) { matrix = fn_802213BC(parent, matrix); }
 extern "C" {
 // 0x802097B8: GetCollisionHotPoint
-void fn_802097B8(const CDynamicMeshBase* self, int index, matrix4& out) {
+void GetCollisionHotPoint__16CDynamicMeshBaseCFiR7matrix4(const CDynamicMeshBase* self, int index, matrix4& out) {
     const HotPoint& point = self->hotPoints[index];
     if (point.bone != -1) {
         fn_800F4260(self->resource->Skeleton(), point.bone, out);
@@ -921,7 +921,7 @@ void fn_802097B8(const CDynamicMeshBase* self, int index, matrix4& out) {
 }
 
 // 0x802099C8: SetAnimation
-void fn_802099C8(CDynamicMeshBase* self, const AnimationRequest& request) {
+void SetAnimation__16CDynamicMeshBaseFRC9CAnimData(CDynamicMeshBase* self, const AnimationRequest& request) {
     if (!self->AnimationCount())
         return;
     self->current = 0;
@@ -950,7 +950,7 @@ void fn_802099C8(CDynamicMeshBase* self, const AnimationRequest& request) {
 }
 
 // 0x80209B54: SetAnimation with a list. All but the last one wait for their end.
-void fn_80209B54(CDynamicMeshBase* self, const x_std::vector<AnimationRequest>& list) {
+void SetAnimation__16CDynamicMeshBaseFRCQ25x_std50vector_9CAnimData_Q25x_std21allocator_9CAnimData__(CDynamicMeshBase* self, const x_std::vector<AnimationRequest>& list) {
     if (!self->AnimationCount())
         return;
     for (unsigned int i = 0; i < list.size(); ++i) {
@@ -1005,13 +1005,13 @@ void fn_80209D04(CDynamicMeshBase* self) {
     }
     self->rootRotation = self->poses[0][0].rotation;
     self->started = 1;
-    fn_8020A77C(self, 0.0f);
+    SetupNextAnim__16CDynamicMeshBaseFf(self, 0.0f);
 }
 }
 
 extern "C" {
 // 0x80209F10: Update. Gives the times of the playing animation before and after.
-void fn_80209F10(CDynamicMeshBase* self, float time, float& before, float& after) {
+void Update__16CDynamicMeshBaseFf(CDynamicMeshBase* self, float time, float& before, float& after) {
     if (!self->AnimationCount() || (self->control.index == -1 && self->current == -1)) {
         before = after = 0.0f;
         return;
@@ -1028,12 +1028,12 @@ void fn_80209F10(CDynamicMeshBase* self, float time, float& before, float& after
         switch (self->started) {
         case 0:
             changed = true;
-            fn_8020A77C(self, 0.0f);
+            SetupNextAnim__16CDynamicMeshBaseFf(self, 0.0f);
             self->poseBlend = 1.0f;
             break;
         case 1:
         case 2:
-            fn_8020A77C(self, 0.0f);
+            SetupNextAnim__16CDynamicMeshBaseFf(self, 0.0f);
             changed = true;
             break;
         }
@@ -1138,7 +1138,7 @@ void fn_80209F10(CDynamicMeshBase* self, float time, float& before, float& after
     if (self->state)
         self->waitForEnd = 0;
     if (self->morphTable)
-        fn_8020BBEC(self, time);
+        UpdateMorphs__16CDynamicMeshBaseFf(self, time);
     if (!self->blending) {
         before = self->lastTime;
         after = self->time;
@@ -1152,7 +1152,7 @@ void fn_80209F10(CDynamicMeshBase* self, float time, float& before, float& after
 }
 
 // 0x8020A77C: SetupNextAnim
-void fn_8020A77C(CDynamicMeshBase* self, float) {
+void SetupNextAnim__16CDynamicMeshBaseFf(CDynamicMeshBase* self, float) {
     const AnimationRequest& request = self->requests[self->current];
     int oldIndex = self->control.index;
     float oldTime = self->control.time;
@@ -1160,7 +1160,7 @@ void fn_8020A77C(CDynamicMeshBase* self, float) {
     self->control.time = self->startTimes[0];
     self->startTimes[0] = 0.0f;
     self->control.mode = request.mode;
-    fn_8020C4B4(self, request.masks, self->control.keep, self->control.remove);
+    GetTranslationMasks__16CDynamicMeshBaseFUiR7vector3R7vector3(self, request.masks, self->control.keep, self->control.remove);
     self->control.speed = request.speed;
     self->blendLength = request.blendTime;
     self->blendTime = 0.0f;
@@ -1175,7 +1175,7 @@ void fn_8020A77C(CDynamicMeshBase* self, float) {
         self->secondControl.time = self->startTimes[1];
         self->startTimes[1] = 0.0f;
         self->secondControl.mode = other.mode;
-        fn_8020C4B4(self, other.masks, self->secondControl.keep, self->secondControl.remove);
+        GetTranslationMasks__16CDynamicMeshBaseFUiR7vector3R7vector3(self, other.masks, self->secondControl.keep, self->secondControl.remove);
         self->secondControl.speed = other.speed;
         self->blendLength = other.blendTime;
         self->blendTime = 0.0f;
@@ -1239,7 +1239,7 @@ inline void Blend(const quaternion& a, const quaternion& b, float t, quaternion&
 
 extern "C" {
 // 0x8020ABB4: GetBoneMatrixAtGivenTime
-void fn_8020ABB4(CDynamicMeshBase* self, matrix4& out, int bone, float time, int animation) {
+void GetBoneMatrixAtGivenTime__16CDynamicMeshBaseCFR7matrix4ifi(CDynamicMeshBase* self, matrix4& out, int bone, float time, int animation) {
     if (self->AnimationCount() <= 0)
         ReportSeriousError__5CGameFPCce(_g_Game, "Animation missing");
     StreamControl control;
@@ -1288,7 +1288,7 @@ void fn_8020ABB4(CDynamicMeshBase* self, matrix4& out, int bone, float time, int
 }
 
 // 0x8020B34C: EvaluateSkeleton
-void fn_8020B34C(CDynamicMeshBase* self, matrix4* bones) {
+void EvaluateSkeleton__16CDynamicMeshBaseFP7matrix4RC7matrix4(CDynamicMeshBase* self, matrix4* bones) {
     self->root.SetIdentity();
     if (!(self->options & 2))
         self->root.Translate(self->offset);
@@ -1320,11 +1320,11 @@ void fn_8020B34C(CDynamicMeshBase* self, matrix4* bones) {
         ReportSeriousError__5CGameFPCce(_g_Game, "Animation missing");
         fn_800F6FA8(self->resource->Skeleton(), bones, self->root);
     }
-    fn_8020C578(self, self->root, bones);
+    EvaluateHotPoints__16CDynamicMeshBaseFRC7matrix4PC7matrix4(self, self->root, bones);
 }
 
 // 0x8020B668: GetFrustumClipTest. 0: outside, 1: cut by the edge, 2: inside
-int fn_8020B668(const CDynamicMeshBase* self, const matrix4& matrix, view* camera) {
+int GetFrustumClipTest__16CDynamicMeshBaseFRC7matrix4P4view(const CDynamicMeshBase* self, const matrix4& matrix, view* camera) {
     if (self->options & 1)
         return 2;
     float radius;
@@ -1345,7 +1345,7 @@ int fn_8020B668(const CDynamicMeshBase* self, const matrix4& matrix, view* camer
 }
 
 // 0x8020B820: InitializeBoneOverrideTable
-void fn_8020B820(CDynamicMeshBase* self) {
+void InitializeBoneOverrideTable__16CDynamicMeshBaseCFv(CDynamicMeshBase* self) {
     if (!self->overrides) {
         self->overrides = new MeshOverride[self->resource->boneCount];
         for (int i = 0; i < self->resource->boneCount; ++i) {
@@ -1356,7 +1356,7 @@ void fn_8020B820(CDynamicMeshBase* self) {
 }
 
 // 0x8020B8FC: SetMaterialVisibility
-void fn_8020B8FC(CDynamicMeshBase* self, int part, float amount) {
+void SetMaterialVisibility__16CDynamicMeshBaseFif(CDynamicMeshBase* self, int part, float amount) {
     if (part < 0)
         return;
     MeshResource* resource = self->resource;
@@ -1384,7 +1384,7 @@ inline const StreamFileName& FileAt(const x_std::vector<StreamFileName>& files, 
 
 extern "C" {
 // 0x8020BA30: LoadMorphExpressionStreams
-void fn_8020BA30(CDynamicMeshBase* self, const x_std::vector<StreamFileName>* files) {
+void LoadMorphExpressionStreams__16CDynamicMeshBaseFPC20CStreamFileNamesList(CDynamicMeshBase* self, const x_std::vector<StreamFileName>* files) {
     if (!files)
         return;
     int count = files->size();
@@ -1395,7 +1395,7 @@ void fn_8020BA30(CDynamicMeshBase* self, const x_std::vector<StreamFileName>* fi
     for (int i = 0; i < count; ++i) {
         char path[260];
         GetDataFileName__5CGameCFPCcPc(_g_Game, FileAt(*files, i).name, path);
-        if (fn_802461C4(lbl_802A6288, path) || _STDIO_FileExists(path))
+        if (FindResource__40TResourceManager_Q25Morph12CMorphStream_CFPCc(lbl_802A6288, path) || _STDIO_FileExists(path))
             push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(&self->resource->morphs, fn_80229600(lbl_802A6288, path));
         else
             LogWarning__5CGameFPCce(_g_Game, "Could not load MorphExpression: '%s' [%d]\n", path, i);
@@ -1405,7 +1405,7 @@ void fn_8020BA30(CDynamicMeshBase* self, const x_std::vector<StreamFileName>* fi
 }
 
 // 0x8020BBEC: UpdateMorphs
-void fn_8020BBEC(CDynamicMeshBase* self, float time) {
+void UpdateMorphs__16CDynamicMeshBaseFf(CDynamicMeshBase* self, float time) {
     void* stream = self->MorphOf(self->control.index);
     if (stream && self->morphData->weight > 0.0f)
         fn_800FC968(stream, self->morphData, self->control.time);
@@ -1422,7 +1422,7 @@ void fn_8020BBEC(CDynamicMeshBase* self, float time) {
 }
 
 // 0x8020BCF0: EvaluateMorphs
-void fn_8020BCF0(CDynamicMeshBase* self, int target) {
+void EvaluateMorphs__16CDynamicMeshBaseFi(CDynamicMeshBase* self, int target) {
     MeshResource* resource = self->resource;
     fn_800FC904(self->morphTable);
     void* stream = self->MorphOf(self->control.index);
@@ -1442,7 +1442,7 @@ extern const char lbl_80289EB4[] = "Blocking on an async load for CRC=%x.\n";
 extern const char lbl_80289EDC[] = "rb";
 
 // 0x8020BE70: GetCurrentAnimation
-int fn_8020BE70(const CDynamicMeshBase* self) {
+int GetCurrentAnimation__16CDynamicMeshBaseCFv(const CDynamicMeshBase* self) {
     if (self->Waiting())
         return self->requests[self->current].index;
     if (!self->blending)
@@ -1453,7 +1453,7 @@ int fn_8020BE70(const CDynamicMeshBase* self) {
 }
 
 // 0x8020BED4: GetCurrentAnimationTime
-float fn_8020BED4(const CDynamicMeshBase* self) {
+float GetCurrentAnimationTime__16CDynamicMeshBaseCFv(const CDynamicMeshBase* self) {
     if (!self->AnimationCount())
         return 0.0f;
     if (self->Waiting())
@@ -1466,7 +1466,7 @@ float fn_8020BED4(const CDynamicMeshBase* self) {
 }
 
 // 0x8020BF58: SetCurrentAnimationTime
-void fn_8020BF58(CDynamicMeshBase* self, float time) {
+void SetCurrentAnimationTime__16CDynamicMeshBaseFf(CDynamicMeshBase* self, float time) {
     float duration = GetAnimationDuration__5CMeshCFi(self, self->control.index);
     while (time >= duration)
         time -= duration;
@@ -1477,5 +1477,5 @@ void fn_8020BF58(CDynamicMeshBase* self, float time) {
 }
 
 // 0x8020BFD8: GetCurrentAnimationDuration
-float fn_8020BFD8(const CDynamicMeshBase* self) { return GetAnimationDuration__5CMeshCFi(self, self->CurrentAnimation()); }
+float GetCurrentAnimationDuration__16CDynamicMeshBaseCFv(const CDynamicMeshBase* self) { return GetAnimationDuration__5CMeshCFi(self, self->CurrentAnimation()); }
 }

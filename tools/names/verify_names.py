@@ -47,18 +47,22 @@ def near(a, b):
     return len(places) < 3 or good >= (len(places) - 1) / 2
 
 
-def judge(method, gc, ps2, klass="none"):
+def judge(method, gc, ps2, klass="none", more_parameters=False, makes_object=False):
     """How far to trust a suggestion of the matcher: strong, fair or weak.
 
     `method` is the pass that made it, `klass` says whether the source calls the class of `self`
-    the "same", an "other" one, or "none" is known. Measured on 2026-12-25 with hidden names (8 runs):
+    the "same", an "other" one, or "none" is known. `more_parameters`: our function takes more than the
+    name allows. The GameCube version can have a new one, so methods with other proof stay. Measured on 2026-12-25 with hidden names (8 runs):
     strong 99.3% right, fair 99.0%, weak 87%. Only strong and fair ones are good enough to use.
     """
     texts = set(gc["strings"]) & set(ps2["strings"])
     ratio = gc["size"] / max(1, ps2["size"])
-    if klass == "other" or gc["strings"] and ps2["strings"] and not texts:
+    if klass == "other" or more_parameters and method not in ("table", "vtable", "string"):
         return "weak"
-    if method in ("table", "vtable", "global", "string-list"):
+    if gc["strings"] and ps2["strings"] and not texts:
+        return "weak"
+    # A shared global is good proof for a constructor or destructor (`makes_object`): it is their method table.
+    if method in ("table", "vtable", "string-list") or method == "global" and makes_object:
         return "strong" if 0.4 <= ratio <= 2.5 else "fair"
     if not 0.55 <= ratio <= 1.8:
         return "weak"
@@ -86,6 +90,18 @@ def source_classes(root):
         text = re.sub(r"//[^\n]*|/\*.*?\*/", " ", path.read_text(errors="replace"), flags=re.S)
         for m in head.finditer(text):
             found.setdefault(m[1], m[2].split("::")[-1])
+    return found
+
+
+def source_parameters(root):
+    """Map a function to the number of parameters in our sources."""
+    head = re.compile(r"(?:^|\n)[^\n;/#=]*?\b(\w+)\s*\(([^;{}]*?)\)\s*(?:const\s*)?\{")
+    found = {}
+    for path in sorted((root / "src").rglob("*.cpp")):
+        text = re.sub(r"//[^\n]*|/\*.*?\*/", " ", path.read_text(errors="replace"), flags=re.S)
+        for m in head.finditer(text):
+            inside = re.sub(r"<[^<>]*>|\([^()]*\)", "", m[2]).strip()
+            found.setdefault(m[1], 0 if inside in ("", "void") else inside.count(",") + 1)
     return found
 
 
@@ -144,6 +160,7 @@ def suggestions():
     ps2.methods = matcher.ps2_method_tables(elf, matcher.load_elf(elf), ps2)
     pairs = matcher.match(gc, ps2, seeds=matcher.known_names(gc, ps2).items())
     classes = source_classes(ROOT)
+    parameters = source_parameters(ROOT)
     ours = set()
     for _, _, name in ps2.f:
         klass, _ = mangle.split(name)
@@ -162,8 +179,11 @@ def suggestions():
         relation = "none"
         if klass and self_class in ours:
             relation = "same" if mangle.readable(klass).split("::")[-1] == self_class else "other"
+        # GCC gives a destructor a hidden parameter; the count of a name is None when it is not mangled.
+        allowed = mangle.parameters(name)
+        extra = allowed is not None and parameters.get(old, 0) > allowed + name.startswith("__dt__")
         a, b = describe(gc, g, label_gc), describe(ps2, p, label_ps2)
-        yield address, old, name, method, judge(method, a, b, relation), compare(a, b)[1]
+        yield address, old, name, method, judge(method, a, b, relation, extra, name.startswith(("__ct__", "__dt__"))), compare(a, b)[1]
 
 
 def describe(side, i, labels):

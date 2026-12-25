@@ -261,7 +261,7 @@ struct CCountdownList {
     CCountdownDisplay** capacity;   // 12
     CCountdownList(const Allocator& allocator) __asm__("fn_80255B10");
     void* operator new(unsigned int size) { return __nw__FUi(size); }
-    void Add(CCountdownDisplay* const& item) __asm__("fn_80255B38");
+    void Add(CCountdownDisplay* const& item) __asm__("push_back__Q25x_std70vector_P17CCountdownDisplay_Q25x_std31allocator_P17CCountdownDisplay__FRCP17CCountdownDisplay");
     CCountdownDisplay** Erase(CCountdownDisplay** item) __asm__("fn_80255A48");
     bool IsEmpty() const { return last <= first; }
 };

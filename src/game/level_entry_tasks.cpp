@@ -67,7 +67,7 @@ struct CLevelFields { char unknown0[48]; int id; };
 inline void* operator new(unsigned int, void* place) { return place; }
 
 extern "C" {
-void fn_801584DC(CLevelEntryTasks*);
+void Clear__16CLevelEntryTasksFv(CLevelEntryTasks*);
 
 // 0x801582EC (64 bytes): CLevelEntryTask::CLevelEntryTask
 CLevelEntryTask* __ct__15CLevelEntryTaskFv(CLevelEntryTask* self) { return new (self) CLevelEntryTask; }
@@ -83,7 +83,7 @@ CLevelEntryTasks* __ct__16CLevelEntryTasksFv(CLevelEntryTasks* self) { return ne
 
 // 0x801583B8 (76 bytes): CLevelEntryTasks::~CLevelEntryTasks
 void __dt__16CLevelEntryTasksFv(CLevelEntryTasks* self, int flags) {
-    fn_801584DC(self);
+    Clear__16CLevelEntryTasksFv(self);
     self->~CLevelEntryTasks();
     if (flags & 1) operator delete(self);
 }
@@ -108,7 +108,7 @@ void CLevelEntryTask__Execute(CLevelEntryTasks* self, CLevel* level) {
 }
 
 // 0x801584DC (172 bytes): CLevelEntryTasks::Clear
-void fn_801584DC(CLevelEntryTasks* self) {
+void Clear__16CLevelEntryTasksFv(CLevelEntryTasks* self) {
     while (self->end() > self->begin()) {
         delete self->back();
         self->pop_back();

@@ -34,7 +34,7 @@ struct BucketPool {
 };
 
 extern "C" {
-void fn_80208410(int, void (*)(const char*));
+void ShowIntro__13CMemoryBucketFiPFPCc_v(int, void (*)(const char*));
 void CMemoryBucket_ShowStats(CMemoryBucket*, int, void (*)(const char*));
 void __dt__20CSmallBlockAllocator(CSmallBlockAllocator*, int);
 void __dt__8CPosTypeFv(void*);
@@ -53,11 +53,11 @@ void __builtin_delete(void*);
 void ShowStats__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_CFiPFPCc_v(const BucketPool* self, int details, void (*print)(const char*)) {
     if (self->count == 0)
         return;
-    fn_80208410(0, print);
+    ShowIntro__13CMemoryBucketFiPFPCc_v(0, print);
     for (unsigned int i = 0; i < self->count; ++i)
         CMemoryBucket_ShowStats(self->buckets[i], 0, print);
     if (details) {
-        fn_80208410(1, print);
+        ShowIntro__13CMemoryBucketFiPFPCc_v(1, print);
         for (unsigned int i = 0; i < self->count; ++i)
             CMemoryBucket_ShowStats(self->buckets[i], 1, print);
     }
@@ -96,7 +96,7 @@ bool empty__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_CFv(const x_std:
 
 int* fn_8024FADC(x_std::list<int>* self) { return &*self->begin(); }
 
-void fn_8024FAE8(x_std::list<int>* self) { self->pop_front(); }
+void pop_front__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(x_std::list<int>* self) { self->pop_front(); }
 
 Pair* fn_8024FB5C(const Pair* first, const Pair* last, Pair* to) {
     while (first != last) {

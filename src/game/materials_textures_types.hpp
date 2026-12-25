@@ -559,8 +559,8 @@ public:
 
 class CAnimTimers : public x_std::vector_base<CAnimTimer*> {
 public:
-    void reserve(uint count) __asm__("fn_8022E744");
-    void push_back(CAnimTimer* const&) __asm__("fn_8022F188");
+    void reserve(uint count) __asm__("reserve__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FUi");
+    void push_back(CAnimTimer* const&) __asm__("push_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FRCP10CAnimTimer");
 };
 
 // Names and material numbers of a mesh.

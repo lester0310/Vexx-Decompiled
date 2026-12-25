@@ -117,7 +117,7 @@ int* fn_80255ADC(int* first, int* last, const int& value) { return Find(first, l
 
 x_std::vector<int>* fn_80255B10(IntVector* self) { return self->init(); }
 
-void fn_80255B38(IntVector* self, const IntVector::Item& value) {
+void push_back__Q25x_std70vector_P17CCountdownDisplay_Q25x_std31allocator_P17CCountdownDisplay__FRCP17CCountdownDisplay(IntVector* self, const IntVector::Item& value) {
     if (self->capacity <= self->last)
         fn_80255888(self, self->size() + 1);
     self->append(value);
@@ -173,7 +173,7 @@ void fn_80255EF0(NumberList* self, int flags) {
         __dl__19CGameClassAllocatorPv(self);
 }
 
-void fn_80255F98(NumberList* self, const int& value) { self->push_back(value); }
+void push_back__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__FRCP13CScreenSprite(NumberList* self, const int& value) { self->push_back(value); }
 
 void fn_80256028(IntVector* self, int flags) {
     self->clear();
@@ -233,13 +233,13 @@ float* GetFollowInfo(const ActorFloatList::iterator& position) { return &(*posit
 
 LinkList::iterator fn_80256BA0(LinkList* self, const LinkList::iterator& position) { return self->erase(position); }
 
-void fn_80256C4C(VectorVector* self, const VectorVector::Item& value) {
+void push_back__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRC7vector3(VectorVector* self, const VectorVector::Item& value) {
     if (self->capacity <= self->last)
         fn_80256644(self, self->size() + 1);
     self->append(value);
 }
 
-void fn_80256CD8(FloatVector* self, const FloatVector::Item& value) {
+void push_back__Q25x_std32vector_f_Q25x_std12allocator_f__FRCf(FloatVector* self, const FloatVector::Item& value) {
     if (self->capacity <= self->last)
         fn_80256784(self, self->size() + 1);
     self->append(value);

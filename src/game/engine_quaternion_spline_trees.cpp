@@ -385,10 +385,10 @@ void fn_80235918(WordTree*, WordTree::node*, WordTree::node*);
 void fn_80235CF0(WordTree*, WordTree::node*, WordTree::node*);
 void fn_80238A84(WordTree*, WordTree::node*, WordTree::node*);
 void fn_8022696C(x_std::vector<Bytes392>*);
-void fn_0x80226DE0(x_std::vector<Pair>*, unsigned int, unsigned int);
-void fn_0x8022711C(x_std::vector<Pair>*, unsigned int, unsigned int);
-void fn_0x80227458(x_std::vector<Pair>*, unsigned int, unsigned int);
-void fn_0x8022473C(x_std::vector<int>*, unsigned int);
+void erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FUiUi(x_std::vector<Pair>*, unsigned int, unsigned int);
+void erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FUiUi(x_std::vector<Pair>*, unsigned int, unsigned int);
+void erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUiUi(x_std::vector<Pair>*, unsigned int, unsigned int);
+void reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(x_std::vector<int>*, unsigned int);
 extern const char lbl_802AA670[];
 extern const char lbl_802AA718[];
 extern const char lbl_802AA988[];
@@ -423,7 +423,7 @@ void fn_0x80230BA0(x_std::vector<int>* self, unsigned int count);
 void fn_80230CC4(x_std::vector<float>* self);
 x_std::vector<int>* fn_80230CFC(x_std::vector<int>* self);
 void fn_80230D24(x_std::vector<float>* self);
-void fn_0x80230D5C(x_std::vector<int>* self, const int& value);
+void push_back__Q25x_std86vector_PQ215CPostProcessing7CEffect_Q25x_std39allocator_PQ215CPostProcessing7CEffect__FRCPQ215CPostProcessing7CEffect(x_std::vector<int>* self, const int& value);
 int* fn_80230DCC(x_std::vector<int>* self, int* position);
 void fn_80230E60(x_std::vector<Bytes52>* self);
 void fn_80230EA4(x_std::vector<Bytes52>* self, unsigned int count);
@@ -537,7 +537,7 @@ WordTree::node* fn_80239104(WordTree::node* self, const WordEntry& value);
 InsertResult* fn_80239130(InsertResult* self, const WordTree::iterator& where, const bool& added);
 ListHeader* fn_80239150(ListHeader* self);
 bool empty__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__CFv(const x_std::list<int>* self);
-void fn_80239198(x_std::list<int>* self);
+void pop_front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(x_std::list<int>* self);
 void fn_8023920C(x_std::list<int>* self, int flags);
 int* fn_802392B4(x_std::list<int>* self);
 void __dt__Q25x_std46list_8CPosType_Q25x_std20allocator_8CPosType__Fv(x_std::list<SwooshPoint>* self, int flags);
@@ -567,7 +567,7 @@ bool CPrecisePathFollower__IsEmpty(const x_std::list<int>* self);
 void fn_80239DF8(x_std::list<int>* self);
 void fn_80239E6C(x_std::list<int>* self, const int& value);
 int* fn_80239EFC(x_std::list<int>* self);
-void fn_80239F08(ResourceTable* self, unsigned int index, unsigned int state, int word8);
+void SetLoadedStatus__42TResourceManager_Q24Anim15CSkeletonStream_FUiUiUi(ResourceTable* self, unsigned int index, unsigned int state, int word8);
 void fn_80239FC0();
 void fn_80239FC4(ResourceTable* self, unsigned int hash, unsigned int state, ResourcePak* pak);
 int fn_8023A0D4();
@@ -575,7 +575,7 @@ void fn_8023A0DC(const void** self, int flags);
 bool fn_8023A110(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data);
 TableParts* fn_8023A1E4(TableParts* self, void* loader, unsigned int count, void* receive);
 void fn_8023A378(TableParts* self, int flags);
-void fn_8023A9A4(ResourceTable* self, unsigned int index, unsigned int state, int word8);
+void SetLoadedStatus__38TResourceManager_18CGeometryResources_FUiUiUi(ResourceTable* self, unsigned int index, unsigned int state, int word8);
 void fn_8023AA5C();
 int fn_8023AA60();
 ListHeader* fn_8023AA68(ListHeader* self);
@@ -626,14 +626,14 @@ void fn_8023BAE4(TableParts* self, int flags);
 void fn_8023BE10(SlotOwner* self, int flags);
 int* fn_8023BEDC(int* self);
 int* fn_8023BEE8(int* self);
-void fn_8023BEF4(ResourceTable* self, unsigned int index, unsigned int state, int word8);
+void SetLoadedStatus__40TResourceManager_Q25Morph12CMorphStream_FUiUiUi(ResourceTable* self, unsigned int index, unsigned int state, int word8);
 void fn_8023BFAC();
 int fn_8023BFB0();
 void fn_8023BFB8(char** self, int flags);
 void fn_8023C004(char** self, int flags);
 void UNREF__FRCPc();
-Pair* fn_8023C054(x_std::vector<Pair>* self, Pair* position);
-Pair* fn_8023C094(x_std::vector<Pair>* self, Pair* position);
+Pair* erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FP26TResourceHandle_8x_bitmap_(x_std::vector<Pair>* self, Pair* position);
+Pair* erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FP37TResourceHandle_18CGeometryResources_(x_std::vector<Pair>* self, Pair* position);
 Pair* erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FP41TResourceHandle_Q24Anim15CSkeletonStream_(x_std::vector<Pair>* self, Pair* position);
 bool fn_8023C114(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data);
 TableParts* fn_8023C1E8(TableParts* self, void* loader, unsigned int count, void* receive);
@@ -773,7 +773,7 @@ x_std::vector<int>* fn_80230CFC(x_std::vector<int>* self) { return self->init();
 
 void fn_80230D24(x_std::vector<float>* self) { self->clear(); }
 
-void fn_0x80230D5C(x_std::vector<int>* self, const int& value) {
+void push_back__Q25x_std86vector_PQ215CPostProcessing7CEffect_Q25x_std39allocator_PQ215CPostProcessing7CEffect__FRCPQ215CPostProcessing7CEffect(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
         fn_0x80230BA0(self, self->size() + 1);
     self->append(value);
@@ -1341,7 +1341,7 @@ bool empty__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDe
     return self->count == 0;
 }
 
-void fn_80239198(x_std::list<int>* self) { self->pop_front(); }
+void pop_front__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDefinition__Fv(x_std::list<int>* self) { self->pop_front(); }
 
 void fn_8023920C(x_std::list<int>* self, int flags) {
     self->clear();
@@ -1470,7 +1470,7 @@ int* fn_80239EFC(x_std::list<int>* self) {
     return &static_cast<x_std::list<int>::node*>(static_cast<void*>(self->root.previous))->value;
 }
 
-void fn_80239F08(ResourceTable* self, unsigned int index, unsigned int state, int word8) {
+void SetLoadedStatus__42TResourceManager_Q24Anim15CSkeletonStream_FUiUiUi(ResourceTable* self, unsigned int index, unsigned int state, int word8) {
     ResourceEntry& entry = self->Entry(index);
     entry.state = state;
     entry.word8 = word8;
@@ -1556,11 +1556,11 @@ void fn_8023A378(TableParts* self, int flags) {
         __builtin_delete(self);
 }
 
-DEFINE_RESOURCE_NAMED(EntryHandle, fn_8023A6A4)
+DEFINE_RESOURCE_NAMED(EntryHandle, ReserveResource__38TResourceManager_18CGeometryResources_FPCc)
 
 DEFINE_RESOURCE_READ(fn_8023A888, lbl_80266400)
 
-void fn_8023A9A4(ResourceTable* self, unsigned int index, unsigned int state, int word8) {
+void SetLoadedStatus__38TResourceManager_18CGeometryResources_FUiUiUi(ResourceTable* self, unsigned int index, unsigned int state, int word8) {
     ResourceEntry& entry = self->Entry(index);
     entry.state = state;
     entry.word8 = word8;
@@ -1866,7 +1866,7 @@ int* fn_8023BEE8(int* self) {
     return self;
 }
 
-void fn_8023BEF4(ResourceTable* self, unsigned int index, unsigned int state, int word8) {
+void SetLoadedStatus__40TResourceManager_Q25Morph12CMorphStream_FUiUiUi(ResourceTable* self, unsigned int index, unsigned int state, int word8) {
     ResourceEntry& entry = self->Entry(index);
     entry.state = state;
     entry.word8 = word8;
@@ -1896,18 +1896,18 @@ void fn_8023C004(char** self, int flags) {
 
 void UNREF__FRCPc() {}
 
-Pair* fn_8023C054(x_std::vector<Pair>* self, Pair* position) {
-    fn_0x80226DE0(self, position - self->first, 1);
+Pair* erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FP26TResourceHandle_8x_bitmap_(x_std::vector<Pair>* self, Pair* position) {
+    erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FUiUi(self, position - self->first, 1);
     return position;
 }
 
-Pair* fn_8023C094(x_std::vector<Pair>* self, Pair* position) {
-    fn_0x8022711C(self, position - self->first, 1);
+Pair* erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FP37TResourceHandle_18CGeometryResources_(x_std::vector<Pair>* self, Pair* position) {
+    erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FUiUi(self, position - self->first, 1);
     return position;
 }
 
 Pair* erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FP41TResourceHandle_Q24Anim15CSkeletonStream_(x_std::vector<Pair>* self, Pair* position) {
-    fn_0x80227458(self, position - self->first, 1);
+    erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUiUi(self, position - self->first, 1);
     return position;
 }
 
@@ -2024,7 +2024,7 @@ WordVector* __ct__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCQ25x_std34vecto
     self->first = 0;
     self->last = 0;
     self->capacity = 0;
-    fn_0x8022473C(reinterpret_cast<x_std::vector<int>*>(self), other.last - other.first);
+    reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(reinterpret_cast<x_std::vector<int>*>(self), other.last - other.first);
     assign__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FPCUiPCUi(reinterpret_cast<x_std::vector<int>*>(self),
             other.first, other.last);
     return self;

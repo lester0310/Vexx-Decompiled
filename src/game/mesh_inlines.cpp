@@ -102,7 +102,7 @@ int fn_80246160(const ModeTable* self, unsigned int index) {
 extern "C" {
 // 0x802461C4 (60 bytes)
 int fn_800ACD94(const char*, const void*);
-int fn_802461C4(const void* self, const char* name) {
+int FindResource__40TResourceManager_Q25Morph12CMorphStream_CFPCc(const void* self, const char* name) {
     if (fn_800ACD94(name, self) != -1)
         return 1;
     return 0;
@@ -116,9 +116,9 @@ PointerVector* __ct__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnim
 
 extern "C" {
 // 0x80246228 (56 bytes)
-void fn_0x80227458(VecPtr*, unsigned int, unsigned int);
+void erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUiUi(VecPtr*, unsigned int, unsigned int);
 void fn_80246228(AllocatorVecPtr* self) {
-    fn_0x80227458(reinterpret_cast<VecPtr*>(self), 0, static_cast<unsigned int>(((char*)self->last - (char*)self->first) >> 3));
+    erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUiUi(reinterpret_cast<VecPtr*>(self), 0, static_cast<unsigned int>(((char*)self->last - (char*)self->first) >> 3));
 }
 }
 

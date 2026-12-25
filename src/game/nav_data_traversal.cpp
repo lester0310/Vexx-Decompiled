@@ -40,13 +40,13 @@ void push_back__Q25x_std66vector_16CRechargingCause_Q25x_std29allocator_16CRecha
 x_std::vector<int>* fn_0x8022AFA4(x_std::vector<int>* self) { return self->init(); }
 
 // 0x8022AFCC: insert one value before a position
-int* fn_0x8022AFCC(x_std::vector<int>* self, int* position, const int& value) {
+int* insert__Q25x_std44vector_P5CLink_Q25x_std18allocator_P5CLink__FPP5CLinkRCP5CLink(x_std::vector<int>* self, int* position, const int& value) {
     unsigned int index = position - self->first;
     fn_0x8022AA88(self, index, 1, value);
     return self->first + index;
 }
 
-void fn_0x8022B01C(x_std::vector<int>* self, const int& value) {
+void push_back__Q25x_std44vector_P5CLink_Q25x_std18allocator_P5CLink__FRCP5CLink(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
         fn_0x8022ADD0(self, self->size() + 1);
     self->append(value);

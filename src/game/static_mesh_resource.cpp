@@ -194,7 +194,7 @@ void fn_801F9028(StaticMeshResource* self, Iff* iff, MeshBucket* bucket) {
     }
 }
 
-void fn_801F9264(StaticMeshResource* self, Iff* iff, MeshNode* node) {
+void LoadNode__19CStaticMeshResourceFP3IffPQ219CStaticMeshResource11OctTreeNode(StaticMeshResource* self, Iff* iff, MeshNode* node) {
     if (iff) {
         seekChunk__3IffFPCci(iff, "BBOX", 1);
         readF32_pointer(iff, &node->low.x, 1);
@@ -219,7 +219,7 @@ void fn_801F9264(StaticMeshResource* self, Iff* iff, MeshNode* node) {
             for (int isFound = seekFirstForm__3IffFPCci(iff, "NODE", 0); isFound; isFound = seekNextForm__3IffFPCci(iff, "NODE", 0)) {
                 if (i <= 8) {
                     node->children[i] = new MeshNode;
-                    fn_801F9264(self, iff, node->children[i]);
+                    LoadNode__19CStaticMeshResourceFP3IffPQ219CStaticMeshResource11OctTreeNode(self, iff, node->children[i]);
                 }
                 i++;
                 exitForm__3IffPointer(iff);
@@ -302,7 +302,7 @@ void fn_801F9740(StaticMeshResource* self, Iff* iff, int isSkybox, int argument3
         if (seekForm__3IffFPCci(iff, "NODE", 0)) {
             MeshNode* node = new MeshNode;
             self->root = node;
-            fn_801F9264(self, iff, node);
+            LoadNode__19CStaticMeshResourceFP3IffPQ219CStaticMeshResource11OctTreeNode(self, iff, node);
             exitForm__3IffPointer(iff);
         }
         if (seekForm__3IffFPCci(iff, "LOD", 0)) {
@@ -318,7 +318,7 @@ void fn_801F9740(StaticMeshResource* self, Iff* iff, int isSkybox, int argument3
                 exitChunk__3IffFv(iff);
                 if (seekNextForm__3IffFPCci(iff, "NODE", 0)) {
                     self->details[self->numDetails].node = new MeshNode;
-                    fn_801F9264(self, iff, self->details[self->numDetails].node);
+                    LoadNode__19CStaticMeshResourceFP3IffPQ219CStaticMeshResource11OctTreeNode(self, iff, self->details[self->numDetails].node);
                     exitForm__3IffPointer(iff);
                 }
                 self->numDetails++;
@@ -497,7 +497,7 @@ void fn_801FA53C(MeshNode* self) {
     self->numSubsets = 0;
 }
 
-int fn_801FA5A4(Argument0_fn_801FA5A4* argument0) {
+int __ct__19CStaticMeshResourceFv(Argument0_fn_801FA5A4* argument0) {
     sym_CMeshResource___ct(argument0);
     argument0->field76 = reinterpret_cast<int>(&lbl_802D1D58);
     fn_801FA638(reinterpret_cast<Argument0_fn_801FA638*>(argument0));
@@ -556,7 +556,7 @@ int fn_801FA79C(Argument0_fn_801FA79C* argument0) {
 }
 
 int fn_801FA7B8(Argument0_fn_801FA7B8* argument0, Argument0_fn_801F7B18* argument1) {
-    fn_8020D410(argument0, argument1);
+    __ct__15CStaticMeshBaseFP13CMeshResource(argument0, argument1);
     argument0->field88 = reinterpret_cast<int>(&lbl_802D1BD0);
     fn_801FA84C(argument0);
     return reinterpret_cast<int>(argument0);

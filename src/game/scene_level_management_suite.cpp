@@ -334,7 +334,7 @@ void SetUpdateGridPlacement__6CActorFv(CActor*);
 void SetRenderGridPlacement__6CActorFv(CActor*);
 Path* CreateByParsing__5CPathFR15CTextFileParser(Parser&);
 Navigation* CreateByParsing__8CNavDataFR15CTextFileParser(Parser&);
-void fn_80225738(void* paths, Path* const&);    // push_back
+void push_back__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__FRCP5CPath(void* paths, Path* const&);    // push_back
 Prop* CreateProp__6CLevelCFPCc(const Level*, const char*);
 void AddLinks__6CActorFv(CActor*);
 void ParseAndAddLinks__6CLinksFR15CTextFileParserQ25CLink18ParsingContextType(Links*, Parser&, int);
@@ -362,7 +362,7 @@ void SetupActor__14CActorTypeInfoCFP6CActor(ActorInfo*, CActor*);
 CActor* CreateActor__6CLevelCFPCcPCcPCc(const Level*, const char* type, const char* name, const char* values);
 void ReduceMemory__6CActorFv(CActor*);
 
-void fn_0x80224618(Vector<CActor*>*, int);
+void reserve__Q25x_std46vector_P6CActor_Q25x_std19allocator_P6CActor__FUi(Vector<CActor*>*, int);
 void fn_80224BCC(Vector<CActor*>*, unsigned int);                       // reserve
 void fn_80225038(Vector<CActor*>*, unsigned int, ActorSlot);             // resize
 void fn_8022599C(Vector<CActor*>*);                                     // clear
@@ -379,7 +379,7 @@ void eraseMicrophone(Vector<Microphone*>*, Microphone**);
 CActor** findActor(CActor** first, CActor** last, CActor* const&);
 Camera** findCamera(Camera** first, Camera** last, CActor* const&);
 Microphone** findMicrophone(Microphone** first, Microphone** last, CActor* const&);
-void fn_8022609C(Vector<ExpensiveTask>*, ExpensiveTask*);               // erase
+void erase__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FPQ26CLevel9CTaskInfo(Vector<ExpensiveTask>*, ExpensiveTask*);               // erase
 
 void AddActorNames__10CActorTreeFP6CActor(ActorTree*, CActor*);
 void RemoveActorNames__10CActorTreeFP6CActor(ActorTree*, CActor*);
@@ -594,7 +594,7 @@ inline void SetFogFlags(Fog* fog, int flags) {
     Apply__4CFogCFv(fog);
 }
 
-inline void AddPath(Level* level, Path* path) { fn_80225738(level->paths, path); }
+inline void AddPath(Level* level, Path* path) { push_back__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__FRCP5CPath(level->paths, path); }
 
 inline void RemoveFrom(Vector<CActor*>& actors, CActor* const& actor) {
     CActor** found = findActor(actors.first, actors.last, actor);
@@ -2508,7 +2508,7 @@ void UpdateExpensiveTasks__6CLevelFf(Level* level, float) {
                 delete first.task;
                 first.task = 0;
             }
-            fn_8022609C(&level->expensiveTasks, level->expensiveTasks.Begin());
+            erase__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FPQ26CLevel9CTaskInfo(&level->expensiveTasks, level->expensiveTasks.Begin());
         }
     }
 }

@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8015d128
 // Address: 0x8015D128 - 0x8015D264 (size 0x13C)
-// Symbol: fn_8015D128 (fn_8015D128)
+// Symbol: __ct__14CLetterBoxBarsFPCc (__ct__14CLetterBoxBarsFPCc)
 // MATCHING: 79/79 instructions (0x13C bytes)
 
 extern "C" {
@@ -14,7 +14,7 @@ void __ct__13CScreenSpriteFi(void* self, int arg);
 void SetScale__13CScreenSpriteFff(void* self, float a, float b);
 int Load__13CScreenSpriteFiPCc(void* self, int arg, const char* name);
 
-void* fn_8015D128(void* self, const char* name) {
+void* __ct__14CLetterBoxBarsFPCc(void* self, const char* name) {
     char* p = static_cast<char*>(self);
 
     __ct__13CScreenSpriteFi(self, 1);

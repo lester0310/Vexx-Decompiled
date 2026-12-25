@@ -283,7 +283,7 @@ int fn_8013B870(int, int);  // sets the speaker configuration
 void CSoundManager__PauseAll(CSoundManager*);
 void TriggerLinks__6CLevelFsP6CActorPCv(CLevel*, short, CActor*, const void*);  // CLevel::TriggerLinks
 void fn_80050484(CLevel*);
-void fn_801584DC(CLevelEntryTasks*);              // CLevelEntryTasks::Clear
+void Clear__16CLevelEntryTasksFv(CLevelEntryTasks*);              // CLevelEntryTasks::Clear
 void fn_80158E78(CMascotSavedGame*);              // CMascotSavedGame::FillSavedGameBuffer
 void fn_80158EE0(CMascotSavedGame*);              // CMascotSavedGame::ProcessSavedGameBuffer
 void fn_80158D24(CMascotSavedGame*);              // CMascotSavedGame::FillOptionsSaveBuffer
@@ -360,7 +360,7 @@ CActor* fn_801E1480(const char*, const char*, const char*);
 CActor* fn_801E2D14(const char*, const char*, const char*);
 CActor* fn_801E38C4(const char*, const char*, const char*);
 CActor* fn_801E4CEC(const char*, const char*, const char*);
-CActor* fn_8015AA14(const char*, const char*, const char*);
+CActor* __ct__9CHudProxyFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_800E1C88(const char*, const char*, const char*);
 CActor* fn_801E524C(const char*, const char*, const char*);
 CActor* fn_8024F08C(const char*, const char*, const char*);
@@ -374,7 +374,7 @@ CActor* fn_8024F11C(const char*, const char*, const char*);
 CActor* fn_8019319C(const char*, const char*, const char*);
 CActor* fn_8019A2C8(const char*, const char*, const char*);
 CActor* fn_801E5838(const char*, const char*, const char*);
-CActor* fn_8015EF48(const char*, const char*, const char*);
+CActor* __ct__12CScreenSlashFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_80164074(const char*, const char*, const char*);
 CActor* fn_801AA9A8(const char*, const char*, const char*);
 CActor* fn_801AAA58(const char*, const char*, const char*);
@@ -382,7 +382,7 @@ CActor* fn_801AB1A0(const char*, const char*, const char*);
 CActor* fn_801E5B70(const char*, const char*, const char*);
 CActor* fn_801A0BC4(const char*, const char*, const char*);
 CActor* fn_801E64FC(const char*, const char*, const char*);
-CActor* fn_8015F284(const char*, const char*, const char*);
+CActor* __ct__12CAccentLightFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801E6690(const char*, const char*, const char*);
 CActor* fn_801E6CC4(const char*, const char*, const char*);
 // Strings of the inline functions in x_debug.hpp, x_file.hpp and x_memory.hpp, emitted by this file.
@@ -421,7 +421,7 @@ void fn_80155BC8(void);
 void fn_80155D18(int, int);
 void fn_80155F54(CJinxedGame*);
 void fn_80155F58();
-void fn_80156D98(CJinxedGame*);
+void ExecutePreUpdateTasks__11CJinxedGameFv(CJinxedGame*);
 CHistory* fn_8015637C(CJinxedGame*);
 CHistory* fn_801563F4(CJinxedGame*);
 CHistory* fn_8015646C(CJinxedGame*);
@@ -984,7 +984,7 @@ int DefaultSoundUpdateDistance__11CJinxedGameCFv() { return 20; }
 // 0x80155EBC: CJinxedGame::Update
 void Update__11CJinxedGameFf(CJinxedGame* self, float dt) {
     fn_80155F58();
-    fn_80156D98(self);
+    ExecutePreUpdateTasks__11CJinxedGameFv(self);
     CheckForAndHandleControllersBeingUnplugged__11CJinxedGameFv(self);
     Update__5CGameFf(self, dt);
     CLevel* top = fn_800438AC(self, 1, 0, 0);
@@ -1162,7 +1162,7 @@ void fn_80156978() {}
 // 0x8015697C
 void CJinxedGame__ResetHistories(CJinxedGame* self, int all) {
     CActorInstanceValues__ResetValues(self->actorValues);
-    if (self->levelEntryTasks.Exists()) fn_801584DC(self->levelEntryTasks);
+    if (self->levelEntryTasks.Exists()) Clear__16CLevelEntryTasksFv(self->levelEntryTasks);
     CGame__ResetHistories(self, all);
 }
 
@@ -1223,7 +1223,7 @@ void CJinxedGame__RenderLoadingScreen(CJinxedGame* self) {
 }
 
 // 0x80156C88
-void fn_80156C88(CJinxedGame* self) {
+void DestroyLoadingScreen__11CJinxedGameFv(CJinxedGame* self) {
     if (self->showsLoadingScreen) {
         self->showsLoadingScreen = 0;
         DestroyLoadingScreen__5CGameFv(self);
@@ -1237,13 +1237,13 @@ int fn_80156CC0(CJinxedGame*, int value) { return value; }
 void fn_80156CC8() {}
 
 // 0x80156CCC: CJinxedGame::SetLevelEntryTasks
-CLevelEntryTasks* fn_80156CCC(CJinxedGame* self) {
+CLevelEntryTasks* SetLevelEntryTasks__11CJinxedGameFv(CJinxedGame* self) {
     if (!self->levelEntryTasks) self->levelEntryTasks = new CLevelEntryTasks;
     return self->levelEntryTasks;
 }
 
 // 0x80156D2C: CJinxedGame::CreateDeity
-void* fn_80156D2C(CJinxedGame*, const char* name, const char* type) { return new CVexxDeity(name, type); }
+void* CreateDeity__11CJinxedGameFPCcPCcPCc(CJinxedGame*, const char* name, const char* type) { return new CVexxDeity(name, type); }
 
 // 0x80156D6C
 int CJinxedGame__HeartsInWorld(int world) { return lbl_802736F4[world]; }
@@ -1252,7 +1252,7 @@ int CJinxedGame__HeartsInWorld(int world) { return lbl_802736F4[world]; }
 int CJinxedGame__AbsoluteHeartNumber(int world, int heart) { return lbl_8027371C[world] + heart; }
 
 // 0x80156D98: CJinxedGame::ExecutePreUpdateTasks
-void fn_80156D98(CJinxedGame* self) {
+void ExecutePreUpdateTasks__11CJinxedGameFv(CJinxedGame* self) {
     if (self->preUpdateTasks.end() > self->preUpdateTasks.begin()) {
         PreUpdateTasks tasks;
         tasks.swap(self->preUpdateTasks);
@@ -1317,7 +1317,7 @@ CActor* fn_801E1480(const char*, const char*, const char*);
 CActor* fn_801E2D14(const char*, const char*, const char*);
 CActor* fn_801E38C4(const char*, const char*, const char*);
 CActor* fn_801E4CEC(const char*, const char*, const char*);
-CActor* fn_8015AA14(const char*, const char*, const char*);
+CActor* __ct__9CHudProxyFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_800E1C88(const char*, const char*, const char*);
 CActor* fn_801E524C(const char*, const char*, const char*);
 CActor* fn_8024F08C(const char*, const char*, const char*);
@@ -1331,7 +1331,7 @@ CActor* fn_8024F11C(const char*, const char*, const char*);
 CActor* fn_8019319C(const char*, const char*, const char*);
 CActor* fn_8019A2C8(const char*, const char*, const char*);
 CActor* fn_801E5838(const char*, const char*, const char*);
-CActor* fn_8015EF48(const char*, const char*, const char*);
+CActor* __ct__12CScreenSlashFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_80164074(const char*, const char*, const char*);
 CActor* fn_801AA9A8(const char*, const char*, const char*);
 CActor* fn_801AAA58(const char*, const char*, const char*);
@@ -1339,7 +1339,7 @@ CActor* fn_801AB1A0(const char*, const char*, const char*);
 CActor* fn_801E5B70(const char*, const char*, const char*);
 CActor* fn_801A0BC4(const char*, const char*, const char*);
 CActor* fn_801E64FC(const char*, const char*, const char*);
-CActor* fn_8015F284(const char*, const char*, const char*);
+CActor* __ct__12CAccentLightFPCcPCcPCc(const char*, const char*, const char*);
 CActor* fn_801E6690(const char*, const char*, const char*);
 CActor* fn_801E6CC4(const char*, const char*, const char*);
 extern const CreationInfo lbl_802734BC[] = {
@@ -1389,7 +1389,7 @@ extern const CreationInfo lbl_802734BC[] = {
     {"Creature: Whisper", fn_801E2D14},
     {"Creature: YabuGuard", fn_801E38C4},
     {"Generator", fn_801E4CEC},
-    {"Hud proxy", fn_8015AA14},
+    {"Hud proxy", __ct__9CHudProxyFPCcPCcPCc},
     {"Lightning", fn_800E1C88},
     {"LineMonitor", fn_801E524C},
     {"Meteor", fn_8024F08C},
@@ -1403,7 +1403,7 @@ extern const CreationInfo lbl_802734BC[] = {
     {"PLAYER", fn_8019319C},
     {"PlayerProxy", fn_8019A2C8},
     {"ProximityMonitor", fn_801E5838},
-    {"Screen slash", fn_8015EF48},
+    {"Screen slash", __ct__12CScreenSlashFPCcPCcPCc},
     {"ShardPickup", fn_80164074},
     {"SkyColorSphere", fn_801AA9A8},
     {"StarField", fn_801AAA58},
@@ -1411,7 +1411,7 @@ extern const CreationInfo lbl_802734BC[] = {
     {"Synchronized", fn_801E5B70},
     {"Text Iterator", fn_801A0BC4},
     {"Tracker", fn_801E64FC},
-    {"Vexx Camera Accent Light", fn_8015F284},
+    {"Vexx Camera Accent Light", __ct__12CAccentLightFPCcPCcPCc},
     {"WindShip", fn_801E6690},
     {"Wings", fn_801E6CC4},
 };

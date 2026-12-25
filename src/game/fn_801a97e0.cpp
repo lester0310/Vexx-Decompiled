@@ -1,13 +1,13 @@
 // Vexx (GJXP51) - Span Area 1: fn_801a97e0
 // Address: 0x801A97E0 - 0x801A9850 (size 0x70)
-// Symbol: fn_801A97E0 (fn_801A97E0)
+// Symbol: Formula_ttdDtmax__Fv (Formula_ttdDtmax__Fv)
 
 extern "C" {
 extern void* _m_pParticle__23CParticleFormulaHandler;
 extern const float lbl_80280530;
 void UpdateEffectiveTime__9CParticleFv(void*);
 
-float fn_801A97E0() {
+float Formula_ttdDtmax__Fv() {
     char stack_pad[6];
     (void)stack_pad;
     char* p = (char*)_m_pParticle__23CParticleFormulaHandler;

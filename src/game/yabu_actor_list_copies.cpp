@@ -52,7 +52,7 @@ ActorFloatList::iterator EndActorFloats(ActorFloatList* self) { return self->end
 
 ActorLink* GetActorOfFloat(const ActorFloatList::iterator& position) { return (*position).actor.target; }
 
-LinkList::iterator fn_80254D28(LinkList* self, const LinkList::iterator& position) { return self->erase(position); }
+LinkList::iterator erase__Q25x_std102list_Q25x_std27pair_17safe_ptr_6CActor__f__Q25x_std48allocator_Q25x_std27pair_17safe_ptr_6CActor__f___FQ35x_std102list_Q25x_std27pair_17safe_ptr_6CActor__f__Q25x_std48allocator_Q25x_std27pair_17safe_ptr_6CActor__f___8iterator(LinkList* self, const LinkList::iterator& position) { return self->erase(position); }
 
 float* GetActorFloat(const ActorFloatList::iterator& position) { return &(*position).info; }
 

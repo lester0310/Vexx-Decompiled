@@ -173,7 +173,7 @@ void fn_80222D0C(x_std::vector<ResourceEntry>*);
 void fn_0x80222D50(x_std::vector<Item16>*);
 void fn_80225534(x_std::vector<ActorRecord>*, unsigned int);
 void __builtin_delete(void*);
-void fn_8022240C(x_std::vector<int>*, unsigned int);
+void reserve__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FUi(x_std::vector<int>*, unsigned int);
 void fn_80222530(x_std::vector<FlaggedName>*, unsigned int);
 void fn_80223AE4(x_std::vector<int>*, unsigned int);
 void fn_802220E4(x_std::vector<int>*, unsigned int);

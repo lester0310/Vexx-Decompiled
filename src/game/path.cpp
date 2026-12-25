@@ -398,7 +398,7 @@ Path* CreateByParsing__5CPathFR15CTextFileParser(Parser* parser) {
     parser->Next();
     while (!parser->IsAtEnd() && parser->Depth() >= depth + 1) {
         if (parser->Is("Nodes")) {
-            fn_80221FC0(&path->nodes, parser->IntValue());
+            reserve__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FUi(&path->nodes, parser->IntValue());
             parser->Next();
         } else if (parser->Is("Node")) {
             PathNode* node = fn_800799C4(parser);

@@ -6,7 +6,7 @@ extern char lbl_802B21A0[];
 extern "C" void *fn_8024F5F8(void *, unsigned int, unsigned int, unsigned int,
     const void *, unsigned int, unsigned int, unsigned int);
 #endif
-extern "C" void fn_80159658()
+extern "C" void BuildGameAllocator__Fv()
 {
 #ifdef TARGET_GC
     char index;

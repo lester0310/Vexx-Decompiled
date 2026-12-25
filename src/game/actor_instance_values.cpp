@@ -2,7 +2,7 @@
 // Address: 0x8012658C - 0x80126960, 8 functions.
 
 extern "C" {
-void fn_80247DC0(void*, void*, void*);
+void reserve__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FUi(void*, void*, void*);
 void fn_80247F00(void*, void*);
 extern void* _g_Game;
 extern void __builtin_delete(void*);
@@ -10,7 +10,7 @@ extern const char lbl_8026EC34[];
 extern const char lbl_8026EC9C[];
 extern void LogWarning__5CGameFPCce(void*, const char*, ...);
 extern void* fn_8003C3E8(void*, int, int, ...);
-extern void fn_802483BC(void*, void*);
+extern void push_back__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FRCQ220CActorInstanceValues12CLevelLookup(void*, void*);
 extern int fn_800524D4(void*);
 extern void fn_80248324(void*, unsigned int, int);
 
@@ -28,7 +28,7 @@ void* fn_8012658C(void* self, void* def) {
     ValueEntry* p = &entry;
     fn_8003C3E8(p, 0, sizeof(entry));
     char* bufVec = s + 16;
-    fn_802483BC(self, p);
+    push_back__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FRCQ220CActorInstanceValues12CLevelLookup(self, p);
     ValueEntry* item = *(ValueEntry**)(s + 8) - 1;
     item->begin = *(char**)(bufVec + 8) - *(char**)(bufVec + 4);
     int n = fn_800524D4(def);
@@ -67,11 +67,11 @@ void fn_801266F0(void* self, int flag) {
     }
 }
 
-// 0x80126744 (60 bytes): fn_80126744 — two-call wrapper: fn_80247DC0(this,
+// 0x80126744 (60 bytes): fn_80126744 — two-call wrapper: reserve__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FUi(this,
 // arg2, arg3) then fn_80247F00(this+0x10, arg3). ProDG saves arg3 in r29 and
 // self in r30 across the calls (stmw r29-r31 frame).
 void fn_80126744(void* self, void* arg2, void* arg3) {
-    fn_80247DC0(self, arg2, arg3);
+    reserve__Q25x_std106vector_Q220CActorInstanceValues12CLevelLookup_Q25x_std49allocator_Q220CActorInstanceValues12CLevelLookup__FUi(self, arg2, arg3);
     fn_80247F00((char*)self + 0x10, arg3);
 }
 extern void* fn_80248534(void*, void*, int*);

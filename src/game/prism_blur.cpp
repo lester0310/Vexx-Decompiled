@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x801F2440 (40 bytes)
-int fn_801F2440() {
+int Alloc__31CPrismEdgedBlurFullscreenEffectFv() {
     Result___nw__FUi* value10 = static_cast<Result___nw__FUi*>(operator new(60));
     return fn_801F2468(reinterpret_cast<Argument0_fn_801F2468*>(value10));
 }
@@ -36,7 +36,7 @@ void fn_801F24E0(Argument0_fn_801F24E0* argument0, int argument1) {
 }
 
 // 0x801F2550 (32 bytes)
-void fn_801F2550(Argument0_fn_801F2550* argument0) {
+void PreRender__34CPrismEdgedBlurFullscreenEffectPS2Fv(Argument0_fn_801F2550* argument0) {
     if (static_cast<unsigned int>(argument0->field8 - 1) > 1) {
         return;
     }
@@ -44,7 +44,7 @@ void fn_801F2550(Argument0_fn_801F2550* argument0) {
 }
 
 // 0x801F2570 (40 bytes)
-void fn_801F2570(Argument0_fn_801F2570* argument0) {
+void PostRender__34CPrismEdgedBlurFullscreenEffectPS2Fv(Argument0_fn_801F2570* argument0) {
     if (static_cast<unsigned int>(argument0->field8 - 1) > 1) {
         return;
     }

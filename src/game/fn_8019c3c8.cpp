@@ -35,10 +35,10 @@ extern const float lbl_8027D65C; // 4.01f
 void fn_80252968(void* vec, void* alloc);
 int x_strcmp__FPCcT0(const char* a, const char* b);
 void fn_0x80223C50(void* vec, void* alloc);
-void fn_80252990(void* vec, const Node24* elem);
+void push_back__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_Q25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform__FRCQ48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform(void* vec, const Node24* elem);
 void fn_0x802235C0(void* vec, int flag);
 void fn_802256C0(void* it);
-void fn_0x8022A3EC(void* vec, const int* val);
+void push_back__Q25x_std32vector_i_Q25x_std12allocator_i__FRCi(void* vec, const int* val);
 }
 
 // Empty STL-style allocator; default-argument temporaries become the
@@ -63,7 +63,7 @@ static inline void initVec(void* v, const Alloc& al = Alloc()) {
 }
 
 static inline void pushNode(void* v, const NodeT& n) {
-    fn_80252990(v, (const Node24*)&n);
+    push_back__Q25x_std158vector_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform_Q25x_std75allocator_Q48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform__FRCQ48MiniGame20CFallAwayGameReferee14CFallAwayArena13ArenaPlatform(v, (const Node24*)&n);
 }
 
 extern "C" {
@@ -110,7 +110,7 @@ void* fn_8019C3C8(char* self, char* level) {
                 float dz = *(float*)(a + 0x50) - *(float*)(b + 0x50);
                 float dx = *(float*)(a + 0x48) - *(float*)(b + 0x48);
                 if (dx * dx + dz * dz <= lbl_8027D65C) {
-                    fn_0x8022A3EC(&((NodeVec*)nodes)->at(i).neighbors, &j);
+                    push_back__Q25x_std32vector_i_Q25x_std12allocator_i__FRCi(&((NodeVec*)nodes)->at(i).neighbors, &j);
                 }
             }
         }

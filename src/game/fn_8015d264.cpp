@@ -15,7 +15,7 @@ static inline float CosLerp(float a, float b, float t) {
     return f * (b - a) + a;
 }
 
-void fn_8015D264(char* self) {
+void Render__14CLetterBoxBarsFv(char* self) {
     int state = *(int*)(self + 80);
     if (state == 3) {
         return;

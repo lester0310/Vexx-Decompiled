@@ -8,7 +8,7 @@ void* fn_8015D024(void*);
 void* fn_8015CF2C(void*);
 void* fn_8015CE34(void*);
 void* fn_8015AB70(void*);
-void* fn_8015DDF8(void*, int, int);
+void* __ct__9CPowerBarFPCcPCc(void*, int, int);
 }
 
 class CHUD {
@@ -37,7 +37,7 @@ void* fn_8015A148(void* self) {
     *(void**)(p + 0x290) = fn_8015AB70(m4);
 
     void* m5 = __nw__FUi(0xD0);
-    void* s5 = fn_8015DDF8(m5, 0, 0);
+    void* s5 = __ct__9CPowerBarFPCcPCc(m5, 0, 0);
     *(int*)(p + 0x280) = 0;
     *(void**)(p + 0x294) = s5;
 

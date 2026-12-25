@@ -211,6 +211,36 @@ def split(name):
         return None, name
 
 
+class Ps2Reader(Reader):
+    """In a PS2 name a template is part of the text of the class, so the length says where it ends."""
+
+    def klass(self):
+        parts = 1
+        if self.peek() == "Q":
+            self.take()
+            parts = self.count()
+        for _ in range(parts):
+            size = self.number()  # moves self.at, so read it first
+            self.at += size
+        return "x"
+
+
+def parameters(name):
+    """Number of parameters of a PS2 name, with `this`. None when the name does not say it."""
+    klass, method = split(name)
+    if klass is None:
+        return None
+    rest = name[len(method) + 2 + len(klass):]
+    rest = rest[1:] if rest.startswith("CF") else rest
+    reader, count = Ps2Reader(rest[1:]), 1 if klass else 0
+    try:
+        while reader.peek():
+            count += reader.type() != "v"
+    except Unsupported:
+        return None
+    return count
+
+
 def readable(klass):
     """6CActor -> CActor, Q25CGame18CLevelCreationInfo -> CGame::CLevelCreationInfo."""
     reader, out = Reader(klass), []

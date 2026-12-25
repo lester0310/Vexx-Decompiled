@@ -610,11 +610,11 @@ struct CMachineConnection : GameClass {
     ~CMachineConnection();
 };
 struct ConnectionVector : Range<CMachineConnection*> {
-    void push_back(CMachineConnection* const& connection) __asm__("fn_8023EF0C");
+    void push_back(CMachineConnection* const& connection) __asm__("push_back__Q25x_std72vector_P18CMachineConnection_Q25x_std32allocator_P18CMachineConnection__FRCP18CMachineConnection");
     CMachineConnection** erase(CMachineConnection** position) __asm__("eraseConnection");
 };
 struct ActorRefVector : Range<ActorRef> {
-    void push_back(const ActorRef& actor) __asm__("fn_8023F078");
+    void push_back(const ActorRef& actor) __asm__("push_back__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___FRC17safe_ptr_6CActor_");
 };
 struct CActorChannelConnections : GameClass {
     ActorRef driver;            // 4

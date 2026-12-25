@@ -275,7 +275,7 @@ void fn_80251110(InputMap* self, InputTarget* target, float seconds) {
 
 void fn_8025134C(x_std::list<ActorLink>* self, const ActorLink& value) { self->remove(value); }
 
-void fn_8025142C(x_std::vector<Pair>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FUi(x_std::vector<Pair>* self, unsigned int count) { self->reserve(count); }
 
 // 0x80251558: default settings, one group after another
 char* fn_80251558(char* self) {

@@ -96,8 +96,8 @@ public:
 
     Handle Get(const char* name) __asm__("fn_80228A98");
     void Release(void* resource) __asm__("fn_0x80229BAC");
-    unsigned int LoadPak(const char* name, CLevel* level) __asm__("fn_8022824C");
-    void UnloadPak(unsigned int pak) __asm__("fn_0x80227F8C");
+    unsigned int LoadPak(const char* name, CLevel* level) __asm__("LoadResourcePakFile__27TResourceManager_8x_bitmap_FPcUi");
+    void UnloadPak(unsigned int pak) __asm__("UnLoadResourcePakFile__27TResourceManager_8x_bitmap_FUi");
 };
 
 class CMeshResourceManager {
@@ -112,10 +112,10 @@ class CAnimResourceManager {
 public:
     typedef CResourceHandle<CAnimResourceManager> Handle;
 
-    Handle Get(const char* name) __asm__("fn_802290EC");
+    Handle Get(const char* name) __asm__("LoadResource__42TResourceManager_Q24Anim15CSkeletonStream_FPCc");
     void Release(void* resource) __asm__("fn_0x80229E44");
-    unsigned int LoadPak(const char* name, CLevel* level) __asm__("fn_802283B8");
-    void UnloadPak(unsigned int pak) __asm__("fn_0x802280EC");
+    unsigned int LoadPak(const char* name, CLevel* level) __asm__("LoadResourcePakFile__42TResourceManager_Q24Anim15CSkeletonStream_FPcUi");
+    void UnloadPak(unsigned int pak) __asm__("UnLoadResourcePakFile__42TResourceManager_Q24Anim15CSkeletonStream_FUi");
 };
 
 class CSkeletonResourceManager {

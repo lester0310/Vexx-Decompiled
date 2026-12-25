@@ -42,7 +42,7 @@ struct LevelCreationInfo {
         flags = 0;
     }
 };
-extern "C" { void fn_802229B8(void*, void*); void platform_level_set_dead(void*, int); void SetAllowsOthersToUpdate__6CLevelFi(void*, int); }
+extern "C" { void push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLevel(void*, void*); void platform_level_set_dead(void*, int); void SetAllowsOthersToUpdate__6CLevelFi(void*, int); }
 extern "C" { void fn_8005E3D4(void*); }
 extern "C" { int x_strcmp__FPCcT0(const char*, const char*); void Update__13CSoundManagerFP5CGameP6CLevel(void*, void*, void*); }
 extern "C" { char** fn_80222A28(void*, char**); void fn_80043048(void*, void*, int, int, int); }
@@ -382,7 +382,7 @@ void fn_8022286C(void*, void*);
 void fn_80222900(void*, void*);
 LevelCreationInfo* __ct__Q25CGame18CLevelCreationInfoFv(LevelCreationInfo*);
 void reserve__Q25x_std6stringFUi(void*, unsigned);
-void fn_8022240C(void*, int);
+void reserve__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FUi(void*, int);
 void fn_80222530(void*, int);
 void fn_80222684(void*, int);
 extern const unsigned lbl_802593A0;
@@ -474,8 +474,8 @@ GameLayout* __ct__5CGameFPCc(GameLayout* self, const char* title) {
     self->counters.b = 0;
     self->counters.c = 0;
     reserve__Q25x_std6stringFUi(&self->filename, 500);
-    fn_8022240C(self->active, 10);
-    fn_8022240C(self->pending, 10);
+    reserve__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FUi(self->active, 10);
+    reserve__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FUi(self->pending, 10);
     fn_80222530(self->names, 10);
     fn_80222684(self->listeners, 10);
     reserve__Q25x_std6stringFUi(&self->message, 100);
@@ -576,7 +576,7 @@ char* fn_80040440(char* self, const char* name, int, int callbacks, char* actor,
                 table[9].call(self + table[9].offset);
             }
             Load__6CLevelFPCc(level, name);
-            fn_802229B8(self + 24, &level);
+            push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLevel(self + 24, &level);
             if (callbacks) {
                 Slot* table = (Slot*)((GameLayout*)self)->vtable;
                 table[12].call(self + table[12].offset);
@@ -727,7 +727,7 @@ char* fn_80040870(char* self, const LevelCreationInfo* info) {
             char** it = fn_80222ABC(active->begin, active->end, &level);
             if (it != active->end) {
                 fn_80222A28(active, it);
-                fn_802229B8(active, &level);
+                push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLevel(active, &level);
                 if (info->rendered) platform_level_set_rendered(level, 1);
             }
         }
@@ -986,7 +986,7 @@ void fn_800414CC(RecoveryGameLevels* self) {
         if (level[850]) {
             platform_level_standby(level, 0);
             it = fn_80222A28(self->levels(), it);
-            fn_802229B8(((RecoveryGamePending*)self)->levels(), &level);
+            push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLevel(((RecoveryGamePending*)self)->levels(), &level);
             fn_80050484(level);
             if ((FollowBehavior__13CJinxedCameraCFv(level) & 2) &&
                 !level[849] && !(((LevelLayout*)level)->flags & 2048)) {
@@ -1434,13 +1434,13 @@ char* FindLevelByFileName__5CGameCFPCc(RecoveryGameLevels* self, const char* nam
 extern "C" {
 // 0x800427FC (436 bytes): fn_800427FC
 void __ct__Q25x_std6stringFRCQ25x_std6string(void*, const void*);
-void fn_80222B58(void*);
+void pop_back__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__Fv(void*);
 int fn_800427FC(char* self, unsigned flags) {
     int pending = ((CGame*)self)->HasPendingLevels();
     if (pending) {
         PendingLevelNames* names = (PendingLevelNames*)((GameLayout*)self)->names;
         PendingLevelName entry(names->end[-1]);
-        fn_80222B58(names);
+        pop_back__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__Fv(names);
         LevelCreationInfo info;
         info.file = entry.file;
         info.dead = entry.dead;
@@ -1635,7 +1635,7 @@ void ChangeToDataFileName__5CGameCFRQ25x_std6string(void* self, char** str) { ch
 }
 
 // 0x8004332C (172 bytes): CGame::PushLevel
-void* CGame::PushLevel(void* level, int dead, int others) { char* self=(char*)this; if (!level) { struct VSlot { short offset; short pad; void* (*call)(void*,int); }; VSlot* table=(VSlot*)((GameLayout*)self)->vtable; level=table[20].call(self+table[20].offset,0); } fn_802229B8(self+8,&level); platform_level_set_dead(level,dead); SetAllowsOthersToUpdate__6CLevelFi(level,others); fn_80050268(level,0); platform_level_standby(level,0); GameLayout::Timer empty={0,0}; ((GameLayout*)self)->timer=empty; return level; }
+void* CGame::PushLevel(void* level, int dead, int others) { char* self=(char*)this; if (!level) { struct VSlot { short offset; short pad; void* (*call)(void*,int); }; VSlot* table=(VSlot*)((GameLayout*)self)->vtable; level=table[20].call(self+table[20].offset,0); } push_back__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCP6CLevel(self+8,&level); platform_level_set_dead(level,dead); SetAllowsOthersToUpdate__6CLevelFi(level,others); fn_80050268(level,0); platform_level_standby(level,0); GameLayout::Timer empty={0,0}; ((GameLayout*)self)->timer=empty; return level; }
 
 extern "C" {
 // 0x800433D8 (4 bytes): HandleNewLevel__5CGameFR6CLeveli
@@ -1913,7 +1913,7 @@ int ShouldActorUpdate__5CGameFP6CLevelP6CActor() {
 
 extern "C" {
 // 0x80043FEC (216 bytes): fn_80043FEC
-void fn_80222B9C(void*, void*);
+void push_back__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__FRCQ25CGame13CPendingLevel(void*, void*);
 inline void resolveFilename(void* self, const char* name, char* path) {
     GetDataFileName__5CGameCFPCcPc(self, name, path);
 }
@@ -1922,7 +1922,7 @@ void fn_80043FEC(char* self, const char* name, int a, int b) {
         PendingLevelNames* names = (PendingLevelNames*)((GameLayout*)self)->names;
         {
             PendingLevelName empty;
-            fn_80222B9C(names, &empty);
+            push_back__Q25x_std76vector_Q25CGame13CPendingLevel_Q25x_std34allocator_Q25CGame13CPendingLevel__FRCQ25CGame13CPendingLevel(names, &empty);
         }
         PendingLevelName* entry = names->end - 1;
         __as__Q25x_std6stringFPCc(entry, name);

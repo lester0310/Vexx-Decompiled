@@ -10,7 +10,7 @@ extern void NormalizePath__5CGameFRQ25x_std6string(void*);
 extern void* __nw__FUi(unsigned int);
 extern int fn_80124654(void*, const char*);
 extern void* safe_cfont_ctor(void*, void*);
-extern void fn_80247C40(void*, void*);
+extern void push_back__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__FRCP5CFont(void*, void*);
 extern void Print__7CDebugIFiPCce(void*, int, const char*, ...);
 extern int m_EmptyData__Q25x_std6string;
 extern void Delete__Q25x_std6stringFv(void*);
@@ -35,7 +35,7 @@ int fn_80124384(void* self, const char* name) {
             idx = (*(void***)((char*)self + 8) - *(void***)((char*)self + 4));
             void* font = safe_cfont_ctor(__nw__FUi(0x20), (void*)str[0]);
             void* pFont = font;
-            fn_80247C40(self, &pFont);
+            push_back__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__FRCP5CFont(self, &pFont);
             Print__7CDebugIFiPCce(lbl_80309C00, 0, lbl_8026E954, (void*)str[0]);
         }
         if (str[0] != m_EmptyData__Q25x_std6string) {
@@ -85,7 +85,7 @@ void* safe_cfonts_ctor(void* self) {
     char a;
     fn_80247CB0(self, &a);
     int b = 0;
-    fn_80247C40(self, &b);
+    push_back__Q25x_std44vector_P5CFont_Q25x_std18allocator_P5CFont__FRCP5CFont(self, &b);
     return self;
 }
 extern void fn_80247CD8(void*);

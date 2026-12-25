@@ -458,8 +458,8 @@ extern Game* _g_Game;
 extern int sym_Limiter;
 extern char lbl_80309C16[];
 float x_fmod__Fff(float, float);
-void fn_80221FC0(PathNodes*, int);
-void fn_8022FDB0(PathNodes*, PathNode* const&);
+void reserve__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FUi(PathNodes*, int);
+void push_back__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FRCP9CPathNode(PathNodes*, PathNode* const&);
 void CalculateSplineCoefficients__9CBasePathCFv(const Path*);
 void fn_80078CB0(Path*);
 PathNode* fn_800799C4(Parser*);
@@ -506,7 +506,7 @@ void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void*);
 void fn_8005E254(PerformanceGroup*, void* actor);
 int* fn_8023070C(Items<int>*, int*);
 int* fn_802306B0(int*, int*, const int&);
-void fn_0x8022A3EC(Items<int>*, const int&);
+void push_back__Q25x_std32vector_i_Q25x_std12allocator_i__FRCi(Items<int>*, const int&);
 void fn_802305F8(Items<Performance*>*, const Empty&);
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 void Update__17CPerformanceGroupFf(PerformanceGroup*, float);
@@ -532,7 +532,7 @@ inline int PerformanceGroup::Start(void* argument) {
 }
 inline vector3 Path::NodePosition(int index) const { return *Position__9CPathNodeCFv(nodes[index]); }
 inline int* Find(const Items<int>& items, const int& value) { return fn_802306B0(items.Begin(), items.End(), value); }
-inline void Path::AddNode(PathNode* node) { fn_8022FDB0(&nodes, node); }
+inline void Path::AddNode(PathNode* node) { push_back__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FRCP9CPathNode(&nodes, node); }
 inline vector3 Path::NodeScale(int index) const { return *GetPhyVelocity__15CSimpleParticle(nodes[index]); }
 inline float Distance(const vector3& a, const vector3& b) {
     float x = a.x - b.x;

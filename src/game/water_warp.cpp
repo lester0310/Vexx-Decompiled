@@ -7,7 +7,7 @@ extern "C" {
 extern const char lbl_80288168[] = "Post: Waterwarp created\n";
 extern const char lbl_80288184[] = "Post: Waterwarp destroyed\n";
 
-void fn_801F4860(WaterWarp* self) {
+void Display__29CWaterWarpFullscreenEffectPS2Fv(WaterWarp* self) {
     int count = 0;
     if (!self->cameras.empty()) {
         for (SceneActor** it = self->cameras.begin(); it != self->cameras.end(); ++it) {
@@ -170,7 +170,7 @@ void fn_801F4F64(WaterWarp* self, float u0, float v0, float u1, float v1, float 
     fn_8000601C(clipLeft, clipTop, clipRight, clipBottom);
 }
 
-int fn_801F57DC() {
+int Alloc__26CWaterWarpFullscreenEffectFv() {
     Result___nw__FUi* value10 = static_cast<Result___nw__FUi*>(operator new(112));
     return fn_801F5804(reinterpret_cast<Argument0_fn_801F5804*>(value10));
 }
@@ -197,14 +197,14 @@ void fn_801F5874(Argument0_fn_801F5804* argument0, int argument1) {
     __dt__26CWaterWarpFullscreenEffectFv(argument0, argument1);
 }
 
-void fn_801F58E4(Argument0_fn_801F58E4* argument0) {
+void PreRender__29CWaterWarpFullscreenEffectPS2Fv(Argument0_fn_801F58E4* argument0) {
     if (static_cast<unsigned int>(argument0->field8 - 1) > 1) {
         return;
     }
     argument0->field68 = argument0->field68 + 1;
 }
 
-void fn_801F5904(Argument0_fn_801F5904* argument0) {
+void PostRender__29CWaterWarpFullscreenEffectPS2Fv(Argument0_fn_801F5904* argument0) {
     if (static_cast<unsigned int>(argument0->field8 - 1) > 1) {
         return;
     }

@@ -20,7 +20,7 @@ void fn_80167990(CPlayerObject*);                      // InitializeCollisionSph
 void* x_memset__FPvii(void*, int, int);
 void SetRadius__18CCollisionGeometryFv(void*);                               // CCollisionGeometry::SetRadius
 int link__t8safe_ptr1Z6CActorP6CActor(safe_ptr*, CActor*);
-void fn_8025142C(void*, unsigned);                     // vector<PendingButtonPress>::reserve
+void reserve__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FUi(void*, unsigned);                     // vector<PendingButtonPress>::reserve
 void fn_800C2D8C(CActor*, int);                        // CActor::UseStep
 int fn_800449D4(CGameControllers*);                    // CGameControllers::FindController
 void fn_800D0570(CActor*, const CJoystick&);           // CActor::SetJoystick
@@ -139,7 +139,7 @@ extern "C" void fn_80182988(CPlayerObject* self) {
     self->field1496 = 0.0f;
     self->field2816 = 0.0f;
     self->field2824 = 0.0f;
-    fn_8025142C(self->pendingButtons, 10);
+    reserve__Q25x_std104vector_Q213CPlayerObject18PendingButtonPress_Q25x_std48allocator_Q213CPlayerObject18PendingButtonPress__FUi(self->pendingButtons, 10);
     self->field2220 = 0;
     self->direction.Clear();
     self->field2180 = self->Position().y;

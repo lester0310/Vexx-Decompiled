@@ -17,7 +17,7 @@ void fn_802261B0(x_std::vector<int>* self, const int& value) {
     self->append(value);
 }
 
-void fn_80226220(x_std::vector<ActorRecord>* self, const ActorRecord& value) {
+void push_back__Q25x_std68vector_Q26CLevel9CTaskInfo_Q25x_std30allocator_Q26CLevel9CTaskInfo__FRCQ26CLevel9CTaskInfo(x_std::vector<ActorRecord>* self, const ActorRecord& value) {
     if (self->capacity <= self->last)
         fn_80225534(self, self->size() + 1);
     self->append(value);
@@ -31,9 +31,9 @@ int* fn_802262E4(int* first, int* last, const int& value) {
     return first;
 }
 
-void fn_0x80226318(x_std::vector<int>* self, const int& value) {
+void push_back__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FRCUi(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
-        fn_0x8022473C(self, self->size() + 1);
+        reserve__Q25x_std34vector_Ui_Q25x_std13allocator_Ui__FUi(self, self->size() + 1);
     self->append(value);
 }
 
@@ -94,15 +94,15 @@ DEFINE_RESOURCE_WAIT(fn_80226AF0, lbl_8025B0AC)
 
 DEFINE_RESOURCE_UNLOAD(fn_80226BF0, fn_80226AF0, __dt__8x_bitmapFv)
 
-void fn_0x80226DE0(x_std::vector<HandleA>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
+void erase__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FUiUi(x_std::vector<HandleA>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
 DEFINE_RESOURCE_UNLOAD(fn_80226F2C, fn_80221BA0, fn_800FA55C)
 
-void fn_0x8022711C(x_std::vector<HandleB>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
+void erase__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FUiUi(x_std::vector<HandleB>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
 DEFINE_RESOURCE_UNLOAD(fn_80227268, fn_80221800, fn_800F90F4)
 
-void fn_0x80227458(x_std::vector<HandleC>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
+void erase__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FUiUi(x_std::vector<HandleC>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
 void fn_0x802275A4(x_std::vector<int>* self, int flags) {
     self->destroy();

@@ -34,7 +34,7 @@ static inline void* vat(Vec* v, int i) { return v->b[i]; }
 struct VecM { int a; void** b; void** e;
   int size() { return e - b; }
   void*& operator[](int i) { return b[i]; } };
-void fn_8015A394(void* thisPtr) {
+void TurnOn__9CHudProxyFv(void* thisPtr) {
     char* self = (char*)thisPtr;
     void* found = 0;
     link__t8safe_ptr1Z6CActorP6CActor(self + 0x268, 0);

@@ -8,7 +8,7 @@ extern const float lbl_8027FF60;
 
 void UpdateEffectiveTime__9CParticleFv(void*);
 
-float fn_801A66D4(void) {
+float Formula_2o5TB1SB1DB12TtA1CCC__Fv(void) {
     char* p = (char*)_m_pParticle__23CParticleFormulaHandler;
     if (*(float*)(p + 0x108) < lbl_8027FF54) {
         UpdateEffectiveTime__9CParticleFv(p);

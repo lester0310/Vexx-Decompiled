@@ -156,11 +156,11 @@ public:
 };
 
 extern "C" {
-FullScreenEffect* fn_801F30B4();
-FullScreenEffect* fn_801F2440();
-FullScreenEffect* fn_801F57DC();
-FullScreenEffect* fn_801F188C();
-FullScreenEffect* fn_801F47A8(float, float);
+FullScreenEffect* Alloc__27CRadialBlurFullscreenEffectFv();
+FullScreenEffect* Alloc__31CPrismEdgedBlurFullscreenEffectFv();
+FullScreenEffect* Alloc__26CWaterWarpFullscreenEffectFv();
+FullScreenEffect* Alloc__27CMotionBlurFullscreenEffectFv();
+FullScreenEffect* Alloc__25CSuckHoleFullscreenEffectFff(float, float);
 void SetCoordinateTarget__25CSuckHoleFullscreenEffectFffi(FullScreenEffect*, int, float, float);
 void fn_8007B340(void*, FullScreenEffect*);
 void fn_8007B568(void*, FullScreenEffect*);
@@ -170,7 +170,7 @@ const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float&, const float&);
 
 static inline FullScreenEffect* SuckHoleEffect(const float& strength) {
     float least = 0.01f;
-    return fn_801F47A8(max__H1Zf_5x_stdRCX01T1_RCX01(strength, least), 5.0f);
+    return Alloc__25CSuckHoleFullscreenEffectFff(max__H1Zf_5x_stdRCX01T1_RCX01(strength, least), 5.0f);
 }
 static inline CPostProcessing* PostProcessing() {
     return static_cast<CPostProcessing*>(_s_pPostProcessing__15CPostProcessing);
@@ -199,7 +199,7 @@ void fn_8005A3BC(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Post effect: start radial blur");
     FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
     if (!effect) {
-        effect = fn_801F30B4();
+        effect = Alloc__27CRadialBlurFullscreenEffectFv();
         PostProcessing()->AddFullscreenEffect(effect);
     }
     EffectVector tint = fn_8022B8E0(self->color);
@@ -224,7 +224,7 @@ void fn_8005A4A0(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Post effect: start prism edged blur");
     FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
     if (!effect) {
-        effect = fn_801F2440();
+        effect = Alloc__31CPrismEdgedBlurFullscreenEffectFv();
         PostProcessing()->AddFullscreenEffect(effect);
     }
     EffectVector tint = fn_8022B8E0(self->color);
@@ -262,7 +262,7 @@ void fn_8005A584(CColorPostEffectLinkEvent* self, PostEffectLevel* level) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, "Post effect: start water warp");
     FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
     if (!effect) {
-        effect = fn_801F57DC();
+        effect = Alloc__26CWaterWarpFullscreenEffectFv();
         PostProcessing()->AddFullscreenEffect(effect);
     }
     EffectVector tint = fn_8022B8E0(self->color);
@@ -611,7 +611,7 @@ void fn_8005B020(CMotionBlurPostEffectLinkEvent* self, PostEffectLevel* level) {
     NarrateLink__5CGameFP6CActorPCce(_g_Game, 0, lbl_8025C520);
     FullScreenEffect* effect = ExistingFullScreenEffect(self->EffectClassName());
     if (!effect) {
-        effect = fn_801F188C();
+        effect = Alloc__27CMotionBlurFullscreenEffectFv();
         PostProcessing()->AddFullscreenEffect(effect);
     }
     reinterpret_cast<BlurEffect*>(effect)->amount = self->amount;

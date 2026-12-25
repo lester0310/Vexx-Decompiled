@@ -13,7 +13,7 @@ void FirstActorByName__10CActorTreeCFPCc(void** out, void* tree, const char* nam
 void LogWarning__5CGameFPCce(void* game, const char* fmt, ...);
 void SetPosition__6CActorFRC7vector3(void* actor, const Vec3* pos);
 
-void fn_80161050(char* level, const char* name1, const char* name2, int flag1, int flag2, float newX) {
+void NotifyHeartActors__FR6CLevelPCcPCciif(char* level, const char* name1, const char* name2, int flag1, int flag2, float newX) {
     struct {
         Vec3 pos;
         int pad0;
