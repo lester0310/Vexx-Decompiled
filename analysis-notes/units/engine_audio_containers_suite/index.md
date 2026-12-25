@@ -9,3 +9,4 @@
   after the length test instead of before it. With `count` declared before the test the registers swap back. Best idea: a form that keeps the 1 in a second variable until the test.
 - 2026-12-24 (match/sounds2): **202 of 202**, 0 of 9 constants differ, 0 wrong calls. `fn_8024CB50`, `fn_8024E92C`: `erase` in `x_vector.hpp` has no `tail` variable; it writes `length - index` twice. The 47 units that include the header keep their counts.
   `fn_8024CE78`, `fn_8024EDFC` and `fn_8024F230` called the wrong function and are corrected.
+- 2026-12-24 (match/linkup): **complete**, `Object(Matching, ...)`, 202/202, main.dol SHA-1 OK. The nine floats of `fn_8024CF68`-`fn_8024CFF4` (0x802727D4-0x802727F8) stand with an earlier file, so the unit reads them by label.

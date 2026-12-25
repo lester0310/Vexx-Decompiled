@@ -505,6 +505,17 @@ void fn_8024CF58() {
 }
 
 extern "C" {
+// The constants belong to the file that these copies come from: all 0, only lbl_802727EC is 1.
+extern const float lbl_802727D4;
+extern const float lbl_802727D8;
+extern const float lbl_802727DC;
+extern const float lbl_802727E0;
+extern const float lbl_802727E4;
+extern const float lbl_802727E8;
+extern const float lbl_802727EC;
+extern const float lbl_802727F0;
+extern const float lbl_802727F4;
+
 // 0x8024CF5C (8 bytes): fn_8024CF5C
 int fn_8024CF5C() { return 0; }
 }
@@ -517,7 +528,7 @@ void fn_8024CF64() {
 
 extern "C" {
 // 0x8024CF68 (12 bytes): fn_8024CF68
-float fn_8024CF68() { return 0.0f; }
+float fn_8024CF68() { return lbl_802727D4; }
 }
 
 extern "C" {
@@ -528,7 +539,7 @@ void fn_8024CF74() {
 
 extern "C" {
 // 0x8024CF78 (12 bytes): fn_8024CF78
-float fn_8024CF78() { return 0.0f; }
+float fn_8024CF78() { return lbl_802727D8; }
 }
 
 extern "C" {
@@ -539,7 +550,7 @@ void fn_8024CF84() {
 
 extern "C" {
 // 0x8024CF88 (12 bytes): fn_8024CF88
-float fn_8024CF88() { return 0.0f; }
+float fn_8024CF88() { return lbl_802727DC; }
 }
 
 extern "C" {
@@ -550,7 +561,7 @@ void fn_8024CF94() {
 
 extern "C" {
 // 0x8024CF98 (12 bytes): fn_8024CF98
-float fn_8024CF98() { return 0.0f; }
+float fn_8024CF98() { return lbl_802727E0; }
 }
 
 extern "C" {
@@ -572,7 +583,7 @@ void fn_8024CFB0() {
 
 extern "C" {
 // 0x8024CFB4 (12 bytes): fn_8024CFB4
-float fn_8024CFB4() { return 0.0f; }
+float fn_8024CFB4() { return lbl_802727E4; }
 }
 
 extern "C" {
@@ -583,7 +594,7 @@ void fn_8024CFC0() {
 
 extern "C" {
 // 0x8024CFC4 (12 bytes): fn_8024CFC4
-float fn_8024CFC4() { return 0.0f; }
+float fn_8024CFC4() { return lbl_802727E8; }
 }
 
 extern "C" {
@@ -594,7 +605,7 @@ void fn_8024CFD0() {
 
 extern "C" {
 // 0x8024CFD4 (12 bytes): fn_8024CFD4
-float fn_8024CFD4() { return 1.0f; }
+float fn_8024CFD4() { return lbl_802727EC; }
 }
 
 extern "C" {
@@ -605,7 +616,7 @@ void fn_8024CFE0() {
 
 extern "C" {
 // 0x8024CFE4 (12 bytes): fn_8024CFE4
-float fn_8024CFE4() { return 0.0f; }
+float fn_8024CFE4() { return lbl_802727F0; }
 }
 
 extern "C" {
@@ -616,7 +627,7 @@ void fn_8024CFF0() {
 
 extern "C" {
 // 0x8024CFF4 (12 bytes): fn_8024CFF4
-float fn_8024CFF4() { return 0.0f; }
+float fn_8024CFF4() { return lbl_802727F4; }
 }
 
 extern "C" {

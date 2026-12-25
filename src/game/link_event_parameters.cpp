@@ -27,6 +27,15 @@ struct CControllerButtonLinkCause {
     unsigned int heldButtons;       // 0x20
     unsigned int upButtons;         // 0x24
 };
+// The constants of this file lie between the property tables, which are still data of the game image.
+extern const char lbl_8025C9F8[];  // "B"
+extern const char lbl_8025C9FC[];  // "Any"
+extern const char lbl_8025CA00[];  // "APs"
+extern const char lbl_8025CA04[];  // "AGc"
+extern const char lbl_8025CA08[];  // "Up"
+extern const char lbl_8025CA0C[];  // "Down"
+extern const char lbl_8025CA14[];  // "Link cause: controller button %s\n"
+extern const float lbl_8025CC0C;   // 0
 extern const unsigned int lbl_8025CE88[];   // the button of each number that a designer can write
 
 static inline unsigned int ButtonBit(int number) { return number ? 1 << (number - 1) : 0; }
@@ -47,22 +56,22 @@ int fn_8005BD80(CControllerButtonLinkCause* self, CTextFileParser* parser) {
     int value = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C9D8)) {
         result = 1;
-    } else if (parser->GetInteger("B", &value)) {
+    } else if (parser->GetInteger(lbl_8025C9F8, &value)) {
         result = 1;
         self->buttons = lbl_8025CE88[value + 1];
-    } else if (parser->GetInteger("Any", &value)) {
+    } else if (parser->GetInteger(lbl_8025C9FC, &value)) {
         result = 1;
         self->anyButtons = ButtonMask(value);
-    } else if (parser->GetInteger("APs", &value)) {
+    } else if (parser->GetInteger(lbl_8025CA00, &value)) {
         result = 1;
-    } else if (parser->GetInteger("AGc", &value)) {
+    } else if (parser->GetInteger(lbl_8025CA04, &value)) {
         result = 1;
         if (value)
             self->anyButtons = ButtonMask(value);
-    } else if (parser->GetInteger("Up", &value)) {
+    } else if (parser->GetInteger(lbl_8025CA08, &value)) {
         result = 1;
         self->upButtons = ButtonMask(value);
-    } else if (parser->GetInteger("Down", &value)) {
+    } else if (parser->GetInteger(lbl_8025CA0C, &value)) {
         result = 1;
         self->heldButtons = ButtonMask(value);
     } else if (fn_80057698(self, parser)) {
@@ -162,7 +171,7 @@ int fn_8005C248(const CControllerButtonLinkCause* self, void*, const CauseTarget
         }
     }
     if (result)
-        Print__7CDebugIFiPCce(lbl_80309C17, 0, "Link cause: controller button %s\n",
+        Print__7CDebugIFiPCce(lbl_80309C17, 0, lbl_8025CA14,
                               CActor_IdText(reinterpret_cast<const CActor*>(actor)));
     return result;
 }
@@ -302,7 +311,7 @@ int fn_8005CD28(const CHealthLinkCause* self, const CauseTarget* source, const C
     if (accepted && self->excludedKinds)
         accepted = (self->excludedKinds & (1 << damage->kind)) == 0;
     if (accepted) {
-        float health = actor->health ? actor->health->value : 0.0f;
+        float health = actor->health ? actor->health->value : lbl_8025CC0C;
         switch (self->condition) {
         case 0:
             result = 1;

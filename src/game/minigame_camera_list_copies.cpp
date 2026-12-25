@@ -8,7 +8,7 @@ extern "C" {
 PlaceInfo* fn_80254298(ActorPlaceList* self, ActorLink* actor) {
     PlaceInfo* info = 0;
     if (actor) {
-        self->push_back(ActorPlaceList::Item(ActorLink(actor), PlaceInfo()));
+        Append(self, ActorPlaceList::Item(ActorLink(actor), PlaceInfo()));
         info = &self->back().info;
     }
     return info;

@@ -11,3 +11,4 @@
   - Open `fn_801BEA80` (15): order of the copied words and of the load of the constant 3. `PlaceOf(self)` (returns the vector by value) gave 33 to 15. Tried reference, by-value helpers, field copies, a `Lift` helper, four forms of the time test.
 - 2026-12-24 (match/sounds2): **184 of 184**, 0 of 47 constants differ, 0 wrong calls. `fn_801BE168`: the byte at 943 is set through an inline function with an `int` parameter. `fn_801BEA80`: the whole body is an inline function
   (`SinkAway`, INFERRED name); its constants are then loaded after the stores before them.
+- 2026-12-24 (match/linkup): **complete**, 184/184, .rodata 0x80282D2C-0x80282DD4, main.dol SHA-1 OK. Two pairs of constants were in the wrong order: `fn_801BDE3C` names its limit first (`const float limit = 1.25f`), `fn_801BF99C` is `== 7 ? 3.5f : 5.5f` (an `if` with two returns gives the other branch or the other order).

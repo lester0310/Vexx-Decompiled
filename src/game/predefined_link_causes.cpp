@@ -151,12 +151,17 @@ public:
 extern "C" {
 // The constants stand in the order of the retail file. The parsing functions that use the property lists are in link_event_parameters.
 extern const char lbl_8025C738[] = "";
+// These names have a label of their own because the property lists of link_event_parameters use them too.
+extern const char lbl_8025C73C[] = "N";
+extern const char lbl_8025C740[] = "V";
+extern const char lbl_8025C744[] = "C";
 // CCounterValueLinkCause
 extern const CProperty lbl_8025C750[6] = {
-    {"N", 1, 20, 0}, {"V", 1, 28, 0}, {"C", 14, 24, 0}, {"OV", 1, 36, 0}, {"OC", 14, 32, 0}, {0, 0, 0, 0},
+    {lbl_8025C73C, 1, 20, 0}, {lbl_8025C740, 1, 28, 0}, {lbl_8025C744, 14, 24, 0}, {"OV", 1, 36, 0}, {"OC", 14, 32, 0}, {0, 0, 0, 0},
 };
+extern const char lbl_8025C7B0[] = "Types";
 extern const CProperty lbl_8025C7B8[2] = {
-    {"Types", 1, 20, 0}, {0, 0, 0, 0},
+    {lbl_8025C7B0, 1, 20, 0}, {0, 0, 0, 0},
 };
 extern const CProperty lbl_8025C7E0[2] = {
     {"Time", 13, 20, 0}, {0, 0, 0, 0},
@@ -166,7 +171,7 @@ extern const CProperty lbl_8025C80C[4] = {
 };
 // CTimeOfDayRangeLinkCause
 extern const CProperty lbl_8025C858[8] = {
-    {"C", 4, 20, 0}, {"D", 4, 24, 0}, {"H", 4, 28, 0}, {"M", 4, 32, 0}, {"DC", 4, 36, 0}, {"HC", 4, 40, 0}, {"MC", 4, 44, 0}, {0, 0, 0, 0},
+    {lbl_8025C744, 4, 20, 0}, {"D", 4, 24, 0}, {"H", 4, 28, 0}, {"M", 4, 32, 0}, {"DC", 4, 36, 0}, {"HC", 4, 40, 0}, {"MC", 4, 44, 0}, {0, 0, 0, 0},
 };
 
 // Which changes of a time range are wanted. Index: first test, the day went back, was inside before, is inside now.

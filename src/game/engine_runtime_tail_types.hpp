@@ -75,9 +75,10 @@ template <class T> struct ActorInfo {
     T info;                         // 12
     ActorInfo(const ActorLink& a, const T& i) : actor(a), info(i) {}
 };
+extern "C" const float lbl_8028115C[];    // 0.0f; it stands with the file of the minigame camera
 struct PlaceInfo {
     float x, y;
-    PlaceInfo() : x(0.0f), y(0.0f) {}
+    PlaceInfo() : x(*lbl_8028115C), y(*lbl_8028115C) {}
 };
 extern "C" const float lbl_8027D93C;     // 0.0f; it stands with the file of the first caller
 extern "C" const float lbl_8028A974[];    // 0.0f; it stands with the file of the follow camera
@@ -93,6 +94,19 @@ struct ActorFloatList : x_std::list<ActorInfo<float> > { typedef ActorInfo<float
 struct ActorPlaceList : x_std::list<ActorInfo<PlaceInfo> > { typedef ActorInfo<PlaceInfo> Item; };
 struct ActorFollowList : x_std::list<ActorInfo<FollowInfo> > { typedef ActorInfo<FollowInfo> Item; };
 struct LinkList : x_std::list<ActorLink> {};
+
+// push_back with the linking code written in place: retail reads the old last link before it stores the information of the new item.
+template <class List> inline void Append(List* self, const typename List::Item& value) {
+    typename List::node* entry = self->newNode();
+    ::new (reinterpret_cast<x_std_PlacementNewDummy*>(&entry->value)) typename List::Item(value);
+    typename List::link* position = &self->root;
+    typename List::link* previous = position->previous;
+    previous->next = &entry->links;
+    entry->links.previous = previous;
+    position->previous = &entry->links;
+    entry->links.next = position;
+    ++self->count;
+}
 struct NumberList : x_std::list<int> {};
 
 // Weak pointer to an actor, only read.

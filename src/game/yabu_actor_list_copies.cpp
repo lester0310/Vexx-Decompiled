@@ -5,10 +5,14 @@
 #include "game/engine_runtime_tail_types.hpp"
 
 extern "C" {
+// 0.0f; they stand with the files of the first callers.
+extern const float lbl_80282CE4, lbl_80282CF8;
+
 float* AddActorFloat(ActorFloatList* self, ActorLink* actor) {
     float* info = 0;
     if (actor) {
-        self->push_back(ActorFloatList::Item(ActorLink(actor), float()));
+        const float info0 = lbl_80282CE4;
+        Append(self, ActorFloatList::Item(ActorLink(actor), info0));
         info = &self->back().info;
     }
     return info;
@@ -35,8 +39,9 @@ void fn_80254BBC(PairVector* self, int flags) {
 
 void fn_80254C58(RandomTimer* self) {
     self->left = self->base + x_frand(-self->spread, self->spread);
-    self->left = x_std::max(self->left, 0.0f);
-    self->elapsed = 0.0f;
+    const float least = lbl_80282CF8;
+    self->left = x_std::max(self->left, least);
+    self->elapsed = lbl_80282CF8;
 }
 
 ListHeader* fn_80254CC8(ListHeader* self) { return self->init(); }

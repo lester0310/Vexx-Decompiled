@@ -921,13 +921,14 @@ void fn_801BDDC4(Argument0_fn_801BDDC4* argument0) {
 }
 
 void fn_801BDE3C(Enemy* self) {
+    const float limit = 1.25f;
     float value2cf13;
     if (self->field324 != 0) {
         value2cf13 = self->field324->field16;
     } else {
         value2cf13 = 0.0f;
     }
-    if (value2cf13 > 1.25f) {
+    if (value2cf13 > limit) {
         self->Slot76(24);
     }
 }
@@ -1604,10 +1605,7 @@ float fn_801BF958(Enemy* self) {
 }
 
 float fn_801BF99C(Enemy* self) {
-    if (self->Get324_0Of() != 7) {
-        return 5.5f;
-    }
-    return 3.5f;
+    return self->Get324_0Of() == 7 ? 3.5f : 5.5f;
 }
 
 void fn_801BF9D0(int argument0) {

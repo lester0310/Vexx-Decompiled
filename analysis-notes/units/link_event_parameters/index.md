@@ -1,8 +1,8 @@
 ---
 unit: game/link_event_parameters
 symbol: link_event_parameters
-status: pending
-score: 168/171
+status: matched
+score: 112/112
 updated: 2026-12-24
 levers: [own-variable-copy, flag-type, inline-range-form]
 ---
@@ -22,6 +22,8 @@ so `verify_unit.py` still reports their relocations. Float constants were compar
 - 2026-12-24 (second pass): 168 to 171 of 171 by `tools/match/check.py`, branch targets and 78 constants also right.
   `fn_80062240`: the camera position goes through an inline getter that returns a reference. `fn_80061228`: getter of the video mode with an early return, the modes in a local, but case 0
   reads the member again. `fn_8005E694`: its class derives from the class of `fn_8005E550`; the expanded base constructor writes the base virtual table first, and that dead store changes the schedule.
+- 2026-12-24 (match/linkup): **complete**, 112/112, main.dol SHA-1 OK, without a .rodata range: its strings and floats lie between the property tables (0x8025C918-0x8025CEF0), which are still data of the image, so it reads them by label. A port needs those tables written out, as in `predefined_link_conditionals`; they share the literals "N", "C" and "Types" with `predefined_link_causes`, so the two units were one original file (INFERRED).
+
 ## Blockers
 
 | Function | Different / total | What differs | Tried | Best idea |
