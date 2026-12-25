@@ -227,7 +227,7 @@ bool fn_8005B898(const CTimeOfDayRangeLinkCause* self, const CauseActor*, const 
                 wasInside = old >= start && old < end;
             }
         }
-    } else if (!everyHour) {
+    } else if (everyDay || !everyHour) {
         int start = self->minute + clock->minutesPerHour * (self->hour + clock->hoursPerDay * self->day);
         int end = start + self->minutes + clock->minutesPerHour * (self->hours + clock->hoursPerDay * self->days);
         isInside = now >= start && now < end;
