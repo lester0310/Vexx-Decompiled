@@ -349,7 +349,7 @@ int CLinkEvent::ParseEvents(CQuickVector<CLinkEvent*>& events, CTextFileParser& 
 
 #pragma implementation
 #pragma interface
-// 0x80059CCC (136 bytes): fn_80059CCC
+// 0x80059CCC (136 bytes): __ct__10CLinkEventFv
 inline CLinkEvent::CLinkEvent() {
     target = 0;
     delay = 0.0f;
@@ -538,18 +538,18 @@ void fn_80059C9C(int initialize, int priority) {
 }
 }
 
-// 0x80059D54 (164 bytes): fn_80059D54
+// 0x80059D54 (164 bytes): __dt__10CLinkEventFv
 inline CLinkEvent::~CLinkEvent() {
     lbl_803078EC.Remove();
 }
 
-// 0x80059DF8 (4 bytes): fn_80059DF8
+// 0x80059DF8 (4 bytes): Apply__10CLinkEventCFP6CActorP6CActorP6CActor
 inline void CLinkEvent::Apply(CActor*, CActor*, CActor*) const {}
 
-// 0x80059DFC (4 bytes): fn_80059DFC
+// 0x80059DFC (4 bytes): Apply__10CLinkEventCFP9CParticle
 inline void CLinkEvent::Apply(CParticle*) const {}
 
-// 0x80059E00 (52 bytes): fn_80059E00
+// 0x80059E00 (52 bytes): __ct__11CLinkEventsFv
 inline CLinkEvents::CLinkEvents() {}
 
 // 0x80059E34 (144 bytes): __dt__11CLinkEventsFv
@@ -593,7 +593,7 @@ inline void CPendingLinkEvents::clear() {
     }
 }
 
-// 0x8005A0BC (40 bytes): fn_8005A0BC
+// 0x8005A0BC (40 bytes): Add__11CLinkEventsFP10CLinkEvent
 inline void CLinkEvents::Add(CLinkEvent* event) {
     items.push_back(event);
 }

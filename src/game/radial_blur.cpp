@@ -12,7 +12,7 @@ int fn_801F30B4() {
 
 // 0x801F30DC (112 bytes)
 int fn_801F30DC(Argument0_fn_801F30DC* argument0) {
-    fn_8007D124(argument0);
+    __ct__27CRadialBlurFullscreenEffectFv(argument0);
     argument0->field32 = reinterpret_cast<int>(&lbl_802D1688);
     x_printf__FPCce(lbl_80287E08);
     argument0->field40 = fn_8000630C();
@@ -31,7 +31,7 @@ void fn_801F314C(Argument0_fn_801F314C* argument0, int argument1) {
     }
     fn_801F59DC(lbl_802A7E40);
     x_printf__FPCce(lbl_80287E24);
-    fn_8007D188(argument0, argument1);
+    __dt__27CRadialBlurFullscreenEffectFv(argument0, argument1);
 }
 
 // 0x801F31BC (32 bytes)

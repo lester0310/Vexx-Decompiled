@@ -336,7 +336,7 @@ void fn_8013011C(void* self) {
     }
 }
 extern void GetDataFileName__5CGameCFPCcPc(void*, const char*, char*);
-extern int fn_80074E94(void*, char*, void*, void*);
+extern int LoadImageFile__16CMaterialManagerFPCcPiPi(void*, char*, void*, void*);
 
 // 0x80130168 (188 bytes): fn_80130168 — load/replace material at 12-byte
 // vector slot index; returns 1 if loaded != -1.
@@ -347,7 +347,7 @@ int fn_80130168(void* self, int index, const char* path) {
         char buf[260];
         GetDataFileName__5CGameCFPCcPc(_g_Game, path, buf);
         SpriteMaterial& entry = entries->At(index);
-        int newMat = fn_80074E94(_g_pMaterialManager, buf, &entry.width, &entry.height);
+        int newMat = LoadImageFile__16CMaterialManagerFPCcPiPi(_g_pMaterialManager, buf, &entry.width, &entry.height);
         if (entry.handle != -1) {
             safe_delete_material(_g_pMaterialManager, (void*)entry.handle);
         }

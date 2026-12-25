@@ -1,6 +1,6 @@
 extern "C" {
 extern const float lbl_80276C7C;
-void fn_80071038(void* mat, void* player, void* p3);
+void Apply2__9CMaterialCFR6CActorR6CActor(void* mat, void* player, void* p3);
 void addnoise_safe(void* player, float noise);
 
 void apply2_safe(void* self, void* player, void* p3)
@@ -15,6 +15,6 @@ void apply2_safe(void* self, void* player, void* p3)
             addnoise_safe(player, val);
         }
     }
-    fn_80071038(self, player, p3);
+    Apply2__9CMaterialCFR6CActorR6CActor(self, player, p3);
 }
 }

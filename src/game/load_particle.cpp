@@ -196,15 +196,15 @@ struct CGame;
 struct CDebug;
 // The keyword functions of the definition.
 extern "C" {
-int fn_80095188(const char* name);
-int fn_800951EC(const char* name);
-int fn_80095250(const char* name);
-int fn_800952B4(const char* name);
-int fn_80095318(const char* name);
-int fn_8009537C(const char* name);
-int fn_800953E0(const char* name);
-int fn_80095444(const char* name);
-void fn_800954A8(CPartDef* definition, int frames);
+int GetAlignType__8CPartDefFPc(const char* name);
+int GetPlayType__8CPartDefFPc(const char* name);
+int GetTexAlignType__8CPartDefFPc(const char* name);
+int GetTexBlendType__8CPartDefFPc(const char* name);
+int GetColorPickType__8CPartDefFPc(const char* name);
+int GetColorRampType__8CPartDefFPc(const char* name);
+int GetPulsePlayType__8CPartDefFPc(const char* name);
+int GetDrawOrderType__8CPartDefFPc(const char* name);
+void SetFramesPerTexture__8CPartDefFi(CPartDef* definition, int frames);
 }
 
 struct CTextFilePosition {
@@ -954,7 +954,7 @@ int CLoadParticle::LoadPartDefData(CEffectSys& system, char* text, int size, x_s
         LogWarning__5CGameFPCce(_g_Game, "load partdef align name invalid [%s]", name.c_str());
         return 0;
     }
-    definition->align = fn_80095188(word);
+    definition->align = GetAlignType__8CPartDefFPc(word);
     if (!file.Get(word)) {
         LogWarning__5CGameFPCce(_g_Game, "load partdef texture set invalid [%s]", name.c_str());
         return 0;
@@ -964,7 +964,7 @@ int CLoadParticle::LoadPartDefData(CEffectSys& system, char* text, int size, x_s
         LogWarning__5CGameFPCce(_g_Game, "load partdef playback type invalid [%s]", name.c_str());
         return 0;
     }
-    definition->playType = fn_800951EC(word);
+    definition->playType = GetPlayType__8CPartDefFPc(word);
     if (!file.Get(&value)) {
         LogWarning__5CGameFPCce(_g_Game, "load partdef texture playback count invalid [%s]", name.c_str());
         return 0;
@@ -1011,12 +1011,12 @@ int CLoadParticle::LoadPartDefData(CEffectSys& system, char* text, int size, x_s
         LogWarning__5CGameFPCce(_g_Game, "load partdef Tex align name invalid [%s]", name.c_str());
         return 0;
     }
-    definition->textureAlign = fn_80095250(word);
+    definition->textureAlign = GetTexAlignType__8CPartDefFPc(word);
     if (!file.Get(word)) {
         LogWarning__5CGameFPCce(_g_Game, "load partdef Tex blend name invalid [%s]", name.c_str());
         return 0;
     }
-    definition->textureBlend = fn_800952B4(word);
+    definition->textureBlend = GetTexBlendType__8CPartDefFPc(word);
     if (!READ_BOOL(file, word)) {
         LogWarning__5CGameFPCce(_g_Game, "load partdef physics particle invalid [%s]", name.c_str());
         return 0;
@@ -1260,17 +1260,17 @@ int CLoadParticle::LoadPartDefData(CEffectSys& system, char* text, int size, x_s
         LogWarning__5CGameFPCce(_g_Game, "load partdef color pick invalid [%s]", name.c_str());
         return 0;
     }
-    definition->colorPick = fn_80095318(word);
+    definition->colorPick = GetColorPickType__8CPartDefFPc(word);
     if (!file.Get(word)) {
         LogWarning__5CGameFPCce(_g_Game, "load partdef color ramp invalid [%s]", name.c_str());
         return 0;
     }
-    definition->colorRamp = fn_8009537C(word);
+    definition->colorRamp = GetColorRampType__8CPartDefFPc(word);
     if (!file.Get(word)) {
         LogWarning__5CGameFPCce(_g_Game, "load partdef pulse play invalid [%s]", name.c_str());
         return 0;
     }
-    definition->pulsePlay = fn_800953E0(word);
+    definition->pulsePlay = GetPulsePlayType__8CPartDefFPc(word);
     if (!file.Get(&value) || value < 0.0f) {
         LogWarning__5CGameFPCce(_g_Game, "load partdef pulse per sec invalid [%s]", name.c_str());
         return 0;
@@ -1312,7 +1312,7 @@ int CLoadParticle::LoadPartDefData(CEffectSys& system, char* text, int size, x_s
         isOld = 1;
         x_strcpy__FPcPCc(word, "DRAWORDER_MIDDLE");
     }
-    definition->drawOrder = fn_80095444(word);
+    definition->drawOrder = GetDrawOrderType__8CPartDefFPc(word);
     if (!isOld) {
         if (!file.Get(&value)) {
             LogWarning__5CGameFPCce(_g_Game, "load partdef scale near invalid [%s]", name.c_str());
@@ -1449,9 +1449,9 @@ int CLoadParticle::LoadPartDefData(CEffectSys& system, char* text, int size, x_s
         if (!isOld)
             LogWarning__5CGameFPCce(_g_Game, "load Frames Per Texture invalid [%s]", name.c_str());
         isOld = 1;
-        fn_800954A8(definition, 1);
+        SetFramesPerTexture__8CPartDefFi(definition, 1);
     } else {
-        fn_800954A8(definition, number);
+        SetFramesPerTexture__8CPartDefFi(definition, number);
     }
     if (isOld || !file.Get(&value)) {
         if (!isOld)

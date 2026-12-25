@@ -276,7 +276,7 @@ int fn_80060020(TimeOfDayConditional* self, CTextFileParser* parser) {
                 self->second = self->first;
             }
         }
-    } else if (fn_80057F30(self, parser)) {
+    } else if (ParseProperty__16CLinkConditionalFR15CTextFileParser(self, parser)) {
         result = 1;
     }
     return result;
@@ -518,7 +518,7 @@ extern "C" {
 // 0x800609AC (80 bytes): fn_800609AC
 void* fn_800609AC(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057E68(object);
+    __ct__16CLinkConditionalFv(object);
     char* emptyName1 = m_EmptyData__Q25x_std6string;
     *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8E90;
     *reinterpret_cast<char**>(object + 0x20) = emptyName1;
@@ -533,7 +533,7 @@ int fn_800609FC(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025CF6C) != 0) {
         result = 1;
-    } else if (fn_80057F30(self, parser) != 0) {
+    } else if (ParseProperty__16CLinkConditionalFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -574,7 +574,7 @@ extern "C" {
 // 0x80060AF4 (76 bytes): fn_80060AF4
 void* fn_80060AF4(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057E68(object);
+    __ct__16CLinkConditionalFv(object);
     *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8E68;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
     *reinterpret_cast<int*>(object + 0x20) = 0;
@@ -589,7 +589,7 @@ int fn_80060B40(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025CFA8) != 0) {
         result = 1;
-    } else if (fn_80057F30(self, parser) != 0) {
+    } else if (ParseProperty__16CLinkConditionalFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -632,7 +632,7 @@ extern "C" {
 // 0x80060C98 (88 bytes): fn_80060C98
 void* fn_80060C98(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057E68(object);
+    __ct__16CLinkConditionalFv(object);
     float defaultValue1 = 0.0f;
     *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8E40;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
@@ -649,7 +649,7 @@ int fn_80060CF0(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025CFF4) != 0) {
         result = 1;
-    } else if (fn_80057F30(self, parser) != 0) {
+    } else if (ParseProperty__16CLinkConditionalFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -660,7 +660,7 @@ extern "C" {
 // 0x80060D58 (84 bytes): fn_80060D58
 void* fn_80060D58(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057E68(object);
+    __ct__16CLinkConditionalFv(object);
     *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8E18;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
     *reinterpret_cast<int*>(object + 0x20) = 0;
@@ -676,7 +676,7 @@ int fn_80060DAC(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D048) != 0) {
         result = 1;
-    } else if (fn_80057F30(self, parser) != 0) {
+    } else if (ParseProperty__16CLinkConditionalFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -687,7 +687,7 @@ extern "C" {
 // 0x80060E14 (88 bytes): fn_80060E14
 void* fn_80060E14(void* memory) {
     char* self = static_cast<char*>(memory);
-    fn_80057E68(self);
+    __ct__16CLinkConditionalFv(self);
     *reinterpret_cast<const void**>(self + 0x18) = lbl_802A8DC8;
     __ct__12CHistoryItemFv(self + 0x2C);
     *reinterpret_cast<int*>(self + 0x1C) = 0;
@@ -704,7 +704,7 @@ int fn_80060E6C(char* self, char* parser) {
     int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D0DC);
     int result = 0;
     if (found != 0 || fn_80045EFC(self + 0x2C, parser, lbl_8025D12C, "N") != 0 ||
-        fn_80057F30(self, parser) != 0) {
+        ParseProperty__16CLinkConditionalFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -715,7 +715,7 @@ extern "C" {
 // 0x80060EF8 (84 bytes): fn_80060EF8
 void* fn_80060EF8(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057E68(object);
+    __ct__16CLinkConditionalFv(object);
     *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8DA0;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
     *reinterpret_cast<int*>(object + 0x20) = 0;
@@ -731,7 +731,7 @@ int fn_80060F4C(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D1BC) != 0) {
         result = 1;
-    } else if (fn_80057F30(self, parser) != 0) {
+    } else if (ParseProperty__16CLinkConditionalFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -742,7 +742,7 @@ extern "C" {
 // 0x80060FB4 (88 bytes): fn_80060FB4
 void* fn_80060FB4(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057E68(object);
+    __ct__16CLinkConditionalFv(object);
     float defaultValue1 = 0.0f;
     *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8D78;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
@@ -759,7 +759,7 @@ int fn_8006100C(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D210) != 0) {
         result = 1;
-    } else if (fn_80057F30(self, parser) != 0) {
+    } else if (ParseProperty__16CLinkConditionalFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -770,7 +770,7 @@ extern "C" {
 // 0x80061074 (72 bytes): fn_80061074
 void* fn_80061074(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057E68(object);
+    __ct__16CLinkConditionalFv(object);
     *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8D50;
     *reinterpret_cast<unsigned char*>(object + 0x1C) = 0;
     *reinterpret_cast<unsigned char*>(object + 0x1D) = 0;
@@ -784,7 +784,7 @@ int fn_800610BC(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D270) != 0) {
         result = 1;
-    } else if (fn_80057F30(self, parser) != 0) {
+    } else if (ParseProperty__16CLinkConditionalFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -795,7 +795,7 @@ extern "C" {
 // 0x80061124 (76 bytes): fn_80061124
 void* fn_80061124(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057E68(object);
+    __ct__16CLinkConditionalFv(object);
     *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8D28;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
     *reinterpret_cast<int*>(object + 0x20) = 0;
@@ -808,7 +808,7 @@ extern "C" {
 // 0x80061170 (80 bytes): fn_80061170
 void* fn_80061170(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057E68(object);
+    __ct__16CLinkConditionalFv(object);
     *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8D00;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
     *reinterpret_cast<int*>(object + 0x20) = 0;
@@ -823,7 +823,7 @@ int fn_800611C0(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D338) != 0) {
         result = 1;
-    } else if (fn_80057F30(self, parser) != 0) {
+    } else if (ParseProperty__16CLinkConditionalFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -877,7 +877,7 @@ extern "C" {
 // 0x8006130C (76 bytes): fn_8006130C
 void* fn_8006130C(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057E68(object);
+    __ct__16CLinkConditionalFv(object);
     *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8DF0;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
     *reinterpret_cast<int*>(object + 0x20) = 0;
@@ -892,7 +892,7 @@ int fn_80061358(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025D378) != 0) {
         result = 1;
-    } else if (fn_80057F30(self, parser) != 0) {
+    } else if (ParseProperty__16CLinkConditionalFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -903,7 +903,7 @@ extern "C" {
 // 0x800613C0 (80 bytes): fn_800613C0
 void* fn_800613C0(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057E68(object);
+    __ct__16CLinkConditionalFv(object);
     char* emptyName1 = m_EmptyData__Q25x_std6string;
     *reinterpret_cast<const void**>(object + 0x18) = lbl_802A8CD8;
     *reinterpret_cast<char**>(object + 0x20) = emptyName1;
@@ -920,7 +920,7 @@ int fn_80061410(LevelConditional* self, CTextFileParser* parser) {
         result = 1;
         if (parser->IsProperty("LN"))
             ChangeToDataFileName__5CGameCFRQ25x_std6string(_g_Game, &self->name);
-    } else if (fn_80057F30(self, parser)) {
+    } else if (ParseProperty__16CLinkConditionalFR15CTextFileParser(self, parser)) {
         result = 1;
     }
     return result;

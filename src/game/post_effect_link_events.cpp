@@ -161,7 +161,7 @@ FullScreenEffect* fn_801F2440();
 FullScreenEffect* fn_801F57DC();
 FullScreenEffect* fn_801F188C();
 FullScreenEffect* fn_801F47A8(float, float);
-void fn_8007DDB0(FullScreenEffect*, int, float, float);
+void SetCoordinateTarget__25CSuckHoleFullscreenEffectFffi(FullScreenEffect*, int, float, float);
 void fn_8007B340(void*, FullScreenEffect*);
 void fn_8007B568(void*, FullScreenEffect*);
 EffectVector fn_8022B8E0(EffectColor);
@@ -299,7 +299,7 @@ void fn_8005A6B4(CSuckHolePostEffectLinkEvent* self, PostEffectLevel* level) {
     }
     float x = self->x * _g_Game->ScreenWidth();
     float y = self->y * _g_Game->ScreenHeight();
-    fn_8007DDB0(effect, self->inward == 0, x, y);
+    SetCoordinateTarget__25CSuckHoleFullscreenEffectFffi(effect, self->inward == 0, x, y);
     effect->positioned = 1;
     if (self->behind & 1)
         fn_8007B340(level->postEffects, effect);
@@ -383,7 +383,7 @@ int fn_8005A990(void* self, void* parser) {
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464) != 0) {
         result = 1;
     } else {
-        result = fn_800588B4(self, parser);
+        result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
     }
     return result;
 }
@@ -473,7 +473,7 @@ static inline void SceneClearFlagBytes(char* flags, char value) {
 
 void* fn_8005AC08(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80059CCC(object);
+    __ct__10CLinkEventFv(object);
     *reinterpret_cast<int*>(object + 0x2C) = 1;
     object[0x30] = 0;
     *reinterpret_cast<const void**>(object + 0x28) = lbl_802A86D8;
@@ -515,7 +515,7 @@ int fn_8005AD04(CColorPostEffectLinkEvent* self, CPostEffectParser* parser) {
     } else if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464)) {
         result = 1;
     } else {
-        result = fn_800588B4(self, parser);
+        result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
     }
     return result;
 }
@@ -535,7 +535,7 @@ extern const char lbl_802A8678[];
 
 void* fn_8005ADE8(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80059CCC(object);
+    __ct__10CLinkEventFv(object);
     *reinterpret_cast<int*>(object + 0x2C) = 1;
     object[0x30] = 0;
     *reinterpret_cast<const void**>(object + 0x28) = lbl_802A8678;
@@ -577,7 +577,7 @@ int fn_8005AEE4(CColorPostEffectLinkEvent* self, CPostEffectParser* parser) {
     } else if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464)) {
         result = 1;
     } else {
-        result = fn_800588B4(self, parser);
+        result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
     }
     return result;
 }
@@ -595,7 +595,7 @@ extern "C" {
 // 0x8005AFC8 (88 bytes): fn_8005AFC8
 void* fn_8005AFC8(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80059CCC(object);
+    __ct__10CLinkEventFv(object);
     float defaultValue1 = lbl_8025C6B4;
     *reinterpret_cast<int*>(object + 0x2C) = 1;
     *reinterpret_cast<unsigned char*>(object + 0x30) = 0;
@@ -650,7 +650,7 @@ int fn_8005B178(void* self, void* parser) {
         GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464) != 0) {
         result = 1;
     } else {
-        result = fn_800588B4(self, parser);
+        result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
     }
     return result;
 }
@@ -667,7 +667,7 @@ extern "C" {
 // 0x8005B1FC (100 bytes): fn_8005B1FC
 void* fn_8005B1FC(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80059CCC(object);
+    __ct__10CLinkEventFv(object);
     float defaultValue1 = lbl_8025C6B8;
     *reinterpret_cast<int*>(object + 0x38) = 0x40;
     *reinterpret_cast<int*>(object + 0x2C) = 1;
@@ -713,7 +713,7 @@ int fn_8005B2FC(void* self, void* parser) {
         GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464) != 0) {
         result = 1;
     } else {
-        result = fn_800588B4(self, parser);
+        result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
     }
     return result;
 }
@@ -734,7 +734,7 @@ extern const float lbl_8025C6BC;
 
 void* fn_8005B380(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80059CCC(object);
+    __ct__10CLinkEventFv(object);
     *reinterpret_cast<int*>(object + 0x2C) = 1;
     object[0x30] = 0;
     *reinterpret_cast<const void**>(object + 0x28) = lbl_802A8558;
@@ -778,7 +778,7 @@ int fn_8005B48C(CColorPostEffectLinkEvent* self, CPostEffectParser* parser) {
     } else if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464)) {
         result = 1;
     } else {
-        result = fn_800588B4(self, parser);
+        result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
     }
     return result;
 }
@@ -800,7 +800,7 @@ extern const float lbl_8025C6C4;
 
 void* fn_8005B570(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80059CCC(object);
+    __ct__10CLinkEventFv(object);
     *reinterpret_cast<int*>(object + 0x2C) = 1;
     object[0x30] = 0;
     *reinterpret_cast<const void**>(object + 0x28) = lbl_802A84F8;
@@ -840,7 +840,7 @@ int fn_8005B678(void* self, void* parser) {
         GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, lbl_8025C464) != 0) {
         result = 1;
     } else {
-        result = fn_800588B4(self, parser);
+        result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
     }
     return result;
 }

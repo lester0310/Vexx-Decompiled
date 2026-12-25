@@ -128,7 +128,7 @@ static inline void SetVector(LinkVector3& v, float x, float y, float z) {
 
 void* fn_8006165C(void* memory) {
     CSoundLinkEvent* self = static_cast<CSoundLinkEvent*>(memory);
-    fn_80059CCC(static_cast<char*>(memory));
+    __ct__10CLinkEventFv(static_cast<char*>(memory));
     char* empty = m_EmptyData__Q25x_std6string;
     self->vtable = lbl_802A9998;
     self->hotPoint.data = empty;
@@ -687,7 +687,7 @@ int fn_80062D04(CSoundLinkEvent* self, CTextFileParser* parser) {
         if (CSoundInfo_Parse(&self->sound, parser->Value()))
             result = 1;
     } else {
-        result = fn_800588B4(self, parser);
+        result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
     }
     return result;
 }

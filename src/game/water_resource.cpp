@@ -116,11 +116,11 @@ void fn_801FBA90(WaterResource* self, const WorldMatrix& world, const AnimTimers
     if (timers && timers->last > timers->first) timer = timers->first[0];
     const void* renderer = self->Renderer();
     for (unsigned int i = 0; i < self->renderCount; i++) {
-        int index = fn_800750FC(MATERIALS, 1);
+        int index = DeferredAllocMatrices__16CMaterialManagerFi(MATERIALS, 1);
         WorldMatrix& matrix = MATERIALS->matrices[index];
         matrix = world;
         matrix.Translate(self->cells[i]);
-        fn_80073B48(MATERIALS, renderer, self->material);
+        DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(MATERIALS, renderer, self->material);
         MATERIALS->SetDeferredLight(&self->mesh->field96, 0, 0, 0);
         MATERIALS->client->alpha = alpha;
         MATERIALS->client->timer = timer;
@@ -130,7 +130,7 @@ void fn_801FBA90(WaterResource* self, const WorldMatrix& world, const AnimTimers
         MATERIALS->client->unknown20 = 0;
         void* mesh = self->mesh;
         MATERIALS->client->mesh = mesh;
-        fn_80073C78(MATERIALS);
+        DeferredEnd__16CMaterialManagerFv(MATERIALS);
     }
 }
 

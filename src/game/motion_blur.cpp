@@ -6,7 +6,7 @@
 extern "C" {
 // 0x801F18B4 (120 bytes)
 int fn_801F18B4(Argument0_fn_801F18B4* argument0) {
-    fn_8007B214(argument0);
+    __ct__27CMotionBlurFullscreenEffectFv(argument0);
     argument0->field48 = 0;
     argument0->field32 = reinterpret_cast<int>(&lbl_802D15E8);
     x_printf__FPCce(lbl_80287BF8);
@@ -30,7 +30,7 @@ void fn_801F192C(Argument0_fn_801F192C* argument0, int argument1) {
     }
     fn_801F59DC(lbl_802A7E40);
     x_printf__FPCce(lbl_80287C14);
-    fn_8007B270(argument0, argument1);
+    __dt__27CMotionBlurFullscreenEffectFv(argument0, argument1);
 }
 
 // 0x801F19B4 (80 bytes)

@@ -40,7 +40,7 @@ void fn_801E427C(Respawner* self, float time) {
     } else if (camera) {
         SetPosition__6CActorFRC7vector3(reinterpret_cast<Creature*>(self), self->subject->Position());
         CameraView& view = camera->View();
-        if (self->age >= self->delay && !fn_80010508(view, 0, self->Position(), self->subject->radius84 * 2.0f)
+        if (self->age >= self->delay && !SphereInView__4viewFQ24view6systemRC7vector3f(view, 0, self->Position(), self->subject->radius84 * 2.0f)
             && FlatDistanceSquared(camera, self) >= Square(30.0f)) {
             float fadeIn = self->subject->fadeIn;
             float fadeOut = self->subject->fadeOut;

@@ -54,7 +54,7 @@ extern void safe_list_effect_item_begin(void*, void*, ...);
 extern void KillSimpleParticle(void*, void*, void*, void*);
 extern void fn_8012BC1C(void*, void*);
 extern int fn_8008D96C(int*);
-extern void fn_8009DC18(void*, int);
+extern void __dt__9CParticleFv(void*, int);
 
 struct SimpleParticleHeader {
     unsigned int pad[2];
@@ -99,9 +99,9 @@ void fn_8012B0B4(void* self, int flags) {
     void* allocation = (void*)fn_8008D96C((int*)self);
     __dl__19CGameClassAllocatorPv(allocation);
     safe_safe_ptr_actor_dtor(s + 464, 2);
-    fn_8009DC18(self, flags);
+    __dt__9CParticleFv(self, flags);
 }
-extern void fn_80095534(void*, void*, float);
+extern void ConsiderPossibleOldestParticle__8CPartDefFP9CParticlef(void*, void*, float);
 
 // 0x8012B1D0 (292 bytes): fn_8012B1D0 — update counters, count active
 // particles across 6-slot chunks at self+0x21c, and invoke virtual +0x28 on
@@ -112,7 +112,7 @@ void fn_8012B1D0(void* self) {
     char* eff = *(char**)(s + 0x1e8);
     safe_list_effect_item_begin(&it, *(char**)(eff + 0x3c) + 8);
     char* item = *(char**)((char*)it + 8);
-    fn_80095534(*(void**)(s + 0x44), self, *(float*)(*(char**)(s + 0x48) + 4) - *(float*)(s + 0xc));
+    ConsiderPossibleOldestParticle__8CPartDefFP9CParticlef(*(void**)(s + 0x44), self, *(float*)(*(char**)(s + 0x48) + 4) - *(float*)(s + 0xc));
     (*(int*)(*(char**)(s + 0x44) + 0xe8))++;
     (*(int*)(*(char**)(s + 0x48) + 0xae0))++;
     (*(int*)(*(char**)(s + 0x1e8) + 0x28))++;
@@ -174,7 +174,7 @@ void Spawn__11CEmitSimpleFRC14CSpawnParticle(void* self, void* spawn) {
 }
 extern int x_rand__Fv();
 extern void* fn_800A3898(void*);
-extern int fn_800A2130(void*, int, int, int);
+extern int KillForPriority__15CParticleSystemFiii(void*, int, int, int);
 extern void* __nw__FUiP23x_std_PlacementNewDummy(unsigned int, void*);
 extern void __ct__15CSimpleParticleFv(void*);
 
@@ -239,7 +239,7 @@ void* fn_8012B560(void* self, int priority) {
         char* pool = *(char**)(*(char**)(s + 72) + 17472);
         char* chunk = (char*)fn_800A3898(pool);
         if (chunk == 0) {
-            if (priority != 4 && fn_800A2130(*(void**)(s + 72), priority, 1, 1) != 0) {
+            if (priority != 4 && KillForPriority__15CParticleSystemFiii(*(void**)(s + 72), priority, 1, 1) != 0) {
                 fn_800A3898(*(void**)(*(char**)(s + 72) + 17472));
             }
             result = 0;
@@ -280,7 +280,7 @@ void* fn_8012B560(void* self, int priority) {
     return slot;
 }
 extern float x_frand__Fff(float, float);
-extern int fn_800A3148(void*, int, int);
+extern int CheckPriorityBlockSpawning__15CParticleSystemFii(void*, int, int);
 extern void fn_80249334(void*, void*, void*, float, void*, void*);
 extern const float lbl_8026F950;
 extern const float lbl_8026F954;
@@ -298,14 +298,14 @@ int fn_8012B6A8(void* self, void* a2, void* a3, float dt) {
             return 1;
         }
     }
-    if (fn_800A3148(*(void**)(s + 0x48), *(int*)(item + 8), 1) != 0) {
+    if (CheckPriorityBlockSpawning__15CParticleSystemFii(*(void**)(s + 0x48), *(int*)(item + 8), 1) != 0) {
         return 1;
     }
     char* mgr = *(char**)(s + 0x48);
     if (*(int*)(mgr + 0x20) + *(int*)(mgr + 0x28) >= *(int*)(mgr + 0x14)) {
         int prio = *(int*)(item + 8);
         if (prio != 4) {
-            if (fn_800A2130(mgr, prio, 0, 1) == 0) {
+            if (KillForPriority__15CParticleSystemFiii(mgr, prio, 0, 1) == 0) {
                 return 1;
             }
         }
@@ -319,7 +319,7 @@ int fn_8012B6A8(void* self, void* a2, void* a3, float dt) {
 }
 extern void fn_80087348(void*, float);
 extern void fn_80249F18(void*, void*, void*, float, void*);
-extern void fn_800A5874(void*, int);
+extern void __dt__15CSimpleParticleFv(void*, int);
 extern void fn_800A4184(void*, void*);
 
 // 0x8012B7C8 (404 bytes): fn_8012B7C8 — CEmitSimple::Update(float time).
@@ -363,7 +363,7 @@ void fn_8012B7C8(void* self, float time) {
                 char* p = toFree + 8;
                 char* pend = toFree + 0x1A0;
                 while (p < pend) {
-                    fn_800A5874(p, 2);
+                    __dt__15CSimpleParticleFv(p, 2);
                     p += 0x44;
                 }
                 fn_800A4184(*(void**)(*(char**)(s + 0x48) + 0x4440), toFree);
@@ -374,7 +374,7 @@ void fn_8012B7C8(void* self, float time) {
         *(float*)(s + 0x220) = time;
     }
 }
-extern void fn_8009D4D0(void*);
+extern void Render__9CParticleFv(void*);
 extern void safe_attach_entry(void*, int, int);
 
 struct SimpleRenderEntry {
@@ -407,7 +407,7 @@ void safe_cemit_simple_render(void* self) {
     safe_list_effect_item_begin(&it, *(char**)(eff + 60) + 8);
     char* item = *(char**)(it + 8);
     char* table = *(char**)(*(char**)(s + 72) + 112);
-    fn_8009D4D0(self);
+    Render__9CParticleFv(self);
     int hidden = 1;
     if ((*(unsigned int*)(s + 8) & 0x00010000u) == 0) {
         hidden = 0;
@@ -484,13 +484,13 @@ void fn_8012BB34(void* self, int* outCount, void* a3, void* a4, int* outEmitters
 }
 
 // 0x8012BC1C (100 bytes): fn_8012BC1C — walk 68-byte records from arr+8
-// to arr+416 calling fn_800A5874(p, 2), then call fn_800A4184 through
+// to arr+416 calling __dt__15CSimpleParticleFv(p, 2), then call fn_800A4184 through
 // the object at self+72's field at +17472 with arr.
 void fn_8012BC1C(void* self, void* arr) {
     char* p = (char*)arr + 8;
     char* end = (char*)arr + 416;
     while (p < end) {
-        fn_800A5874(p, 2);
+        __dt__15CSimpleParticleFv(p, 2);
         p += 68;
     }
     fn_800A4184(*(void**)((char*)*(void**)((char*)self + 72) + 17472), arr);

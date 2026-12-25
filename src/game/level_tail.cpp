@@ -67,7 +67,7 @@ int fn_80047188(Level*);
 ActorType* FindType__14CActorTypeListCFPCc(ActorTypeList*, const char*);
 int AddActorInstances__6CLevelFPCcPC6CActor(Level*, const char*, const CActor*);
 void CParticleContainer_EnableParticleSystem(Particles*);
-void fn_80053408(Particles*);               // CParticleContainer::InitializeParticleSystem
+void InitializeParticleSystem__18CParticleContainerFv(Particles*);               // CParticleContainer::InitializeParticleSystem
 void fn_800EC3FC(PropTree*, Level*);
 void CProp_SetRenderPlacement(Prop*, Level*);
 void CProp_RemoveRenderPlacement(Prop*, Level*);
@@ -220,7 +220,7 @@ void fn_80050780(Level* level) {
 // CLevel::InitializeParticleSystem
 void fn_800507D0(Level* level) {
     if (!level->noParticles && !level->particlesInitialized) {
-        fn_80053408(level->particles);
+        InitializeParticleSystem__18CParticleContainerFv(level->particles);
         level->particlesInitialized = 1;
     }
 }

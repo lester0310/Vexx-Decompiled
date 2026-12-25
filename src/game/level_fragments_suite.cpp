@@ -361,7 +361,7 @@ FragmentNames* fn_80052B60(FragmentNames* self) {
     return self;
 }
 
-void fn_80052BA0(FragmentNames* self, int flags) {
+void __dt__15CLevelFragmentsFv(FragmentNames* self, int flags) {
     if (self->last > self->first) {
         do {
             delete self->Back();

@@ -6,7 +6,7 @@ extern const char lbl_80276074[];
 
 extern "C" {
 int GetProperty__15CTextFileParserFPvPC9CProperty(void* parser, void* obj, const void* prop);
-int fn_800588B4(void* obj, void* parser);
+int ParseProperty__10CLinkEventFR15CTextFileParser(void* obj, void* parser);
 int fn_800827C4(void* m38, void* parser, const char* s1, const char* s2);
 
 static inline int ParserMatch(void* parser, const char* str) {
@@ -61,7 +61,7 @@ int fn_801609DC(void* thisPtr, void* parser) {
         ParserReadVal(parser, &raw);
         UnpackColour((Colour*)(self + 0x34), raw);
         *(unsigned char*)(self + 0x37) = 0xFF;
-    } else if (fn_800588B4(thisPtr, parser) != 0) {
+    } else if (ParseProperty__10CLinkEventFR15CTextFileParser(thisPtr, parser) != 0) {
         ret = 1;
     } else if (fn_800827C4(self + 0x38, parser, lbl_8027606C, lbl_80276074) != 0) {
         ret = 1;

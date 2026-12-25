@@ -460,9 +460,9 @@ void sym_dl__19CGameClassAllocatorPv(void*);
 int fn_8000630C(...);
 void fn_8002A8BC();
 void fn_8002E9CC(int, int, int, int);
-void fn_8007D2EC(Argument0_fn_801F47F0*, float);
-void fn_8007D890(Argument0_fn_801F482C*, int);
-float fn_8007DE70(Argument0_fn_801F5804*);
+void __ct__25CSuckHoleFullscreenEffectFff(Argument0_fn_801F47F0*, float);
+void __dt__25CSuckHoleFullscreenEffectFv(Argument0_fn_801F482C*, int);
+float __ct__26CWaterWarpFullscreenEffectFv(Argument0_fn_801F5804*);
 void fn_800E25E4(Enemy*, int);
 void fn_800E7198(Result___nw__FUi*, int, int, int, int);
 void fn_800E73B8(int, int, int);
@@ -1288,7 +1288,7 @@ void fn_8002CB38(void*, int, int, float, float, float, unsigned char, unsigned c
 void fn_800137F8(int, int, int, float, float, int, int, int, int, int, int);
 void fn_8002F03C(const void*, int);
 void fn_8002F0B8(int);
-void fn_8007E70C(void*, int);
+void __dt__26CWaterWarpFullscreenEffectFv(void*, int);
 void fn_801F59DC(FrameStore*);
 void fn_801F5AEC(FrameStore*);
 void fn_801F5BC8(FrameStore*);
@@ -1353,7 +1353,7 @@ int fn_800E3998(SceneActor*, SceneActor*);
 void fn_800E3468(SceneActor*, SceneActor*, int);
 void fn_800E35E8(SceneActor*, SceneActor*, int);
 void fn_800E7464(SceneActor*, SceneActor*, int);
-void fn_8007E588(struct WaterWarp*);
+void Update__26CWaterWarpFullscreenEffectFv(struct WaterWarp*);
 void fn_8002E6E8(unsigned char);
 void fn_8002CE7C(const void*, int);
 void fn_8002A56C(unsigned char);
@@ -1373,7 +1373,7 @@ void fn_80255D04(SubsetTriangle*);
 void fn_800B3FC0(struct Iff*, short*, int);
 void sceSifLoadStartModule(struct Iff*, char*, int);
 void fn_8000D220(void*, int);
-void* fn_80074678(struct AnimatedTexture*, int);
+void* Bitmap__12CBaseTextureFi(struct AnimatedTexture*, int);
 float fn_800F9D24(const struct TextureTimer*, float);
 float fn_800FA2F0(const struct TextureTimer*, float);
 double fn_801363D8(double);
@@ -1404,14 +1404,14 @@ int* fn_80239EFC(CacheManager*);
 int sym_CMesh_GetShadowType(StaticMesh*);
 void sym_CMaterialManager_DeferredPreRender(MaterialManagerBase*);
 int sym_CLoadParticle_FindTexSetNumList(void*, const x_std::string&);
-int fn_800750FC(MaterialManagerBase*, int);
-void fn_80073B48(MaterialManagerBase*, const void*, int);
-void fn_80073C78(MaterialManagerBase*);
+int DeferredAllocMatrices__16CMaterialManagerFi(MaterialManagerBase*, int);
+void DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(MaterialManagerBase*, const void*, int);
+void DeferredEnd__16CMaterialManagerFv(MaterialManagerBase*);
 void fn_801FF7B8(MaterialManagerBase*, const WorldMatrix&, WorldMatrix&);
 int fn_800F3FD4(void*, const WorldMatrix&);
 void fn_800F3EC0(void*, void*, int, int, int, float);
 void fn_802088D4(const WorldMatrix&, Vector3&, Vector3&);
-int fn_80010FAC(const void*, const Vector3&, const Vector3&);
+int BBoxInView__4viewFRC7vector3RC7vector3(const void*, const Vector3&, const Vector3&);
 void GetXFOV__C4viewRf(const view*, float&);
 float x_tan__Ff(float);
 void SetRendered__6CActorFi(void*, int);
@@ -1441,7 +1441,7 @@ void fn_800B3FE4(Iff*, void*, int);
 void fn_800B402C(Iff*, int*, int);
 void fn_80031814(void*, int);
 void fn_8012BC80(void*);
-void fn_80099D20(void*);
+void UpdateAnimation__9CParticleFv(void*);
 void fn_801F7BA0(const WorldMatrix&, int);
 void fn_801F8138(struct PortalQuad*);
 void fn_801F9E04(StaticMeshResource*, MeshBucket*, const WorldMatrix&, float, const AnimTimers*, int);
@@ -1532,7 +1532,7 @@ inline void MakeViewRotation(float* out, const WorldMatrix& m) {
     out[11] = -m.m[3][2];
 }
 
-inline bool IsBoxVisible(const view* v, const Vector3& low, const Vector3& high) { return fn_80010FAC(v, low, high) != 0; }
+inline bool IsBoxVisible(const view* v, const Vector3& low, const Vector3& high) { return BBoxInView__4viewFRC7vector3RC7vector3(v, low, high) != 0; }
 
 // The square of the distance from a point to a line, and where on the line it is closest.
 inline float LineDistance(const Vector3& point, const Vector3& start, const Vector3& direction, float* time) {

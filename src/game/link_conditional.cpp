@@ -4,7 +4,7 @@
 
 #pragma implementation
 #pragma interface
-// 0x80057E68 (84 bytes): fn_80057E68
+// 0x80057E68 (84 bytes): __ct__16CLinkConditionalFv
 inline CLinkConditional::CLinkConditional() {
     type = 0;
     target = 0;
@@ -12,7 +12,7 @@ inline CLinkConditional::CLinkConditional() {
     targetNumber = 0;
     lbl_803078E4.Add();
 }
-// 0x80057EBC (116 bytes): fn_80057EBC
+// 0x80057EBC (116 bytes): __dt__16CLinkConditionalFv
 inline CLinkConditional::~CLinkConditional() {
     lbl_803078E4.Remove();
 }
@@ -26,7 +26,7 @@ extern const CProperty lbl_8025B7B0[4] = {
 };
 }
 
-// 0x80057F30 (80 bytes): fn_80057F30
+// 0x80057F30 (80 bytes): ParseProperty__16CLinkConditionalFR15CTextFileParser
 inline int CLinkConditional::ParseProperty(CTextFileParser& parser) {
     int result = 0;
     if (parser.GetProperty(this, lbl_8025B7B0))
@@ -194,7 +194,7 @@ inline int CLinkConditional::IsTrue(CActor*, CActor*, CActor*) const {
     return 1;
 }
 
-// 0x80057F88 (56 bytes): fn_80057F88
+// 0x80057F88 (56 bytes): __ct__17CLinkConditionalsFv
 inline CLinkConditionals::CLinkConditionals() {}
 
 // 0x80057FC0 (164 bytes): __dt__17CLinkConditionalsFv
@@ -205,12 +205,12 @@ inline CLinkConditionals::~CLinkConditionals() {
     }
 }
 
-// 0x80058064 (44 bytes): fn_80058064
+// 0x80058064 (44 bytes): Add__17CLinkConditionalsFP16CLinkConditional
 inline void CLinkConditionals::Add(CLinkConditional* conditional) {
     items.push_back(conditional);
 }
 
-// 0x80058090 (120 bytes): fn_80058090
+// 0x80058090 (120 bytes): IsTrue__17CLinkConditionalsCFR6CLevelQ210CLinkCause22ConditionalFormulaTypeP6CActorP6CActor
 inline int CLinkConditionals::IsTrue(CLevel& level, int formula, CActor* first, CActor* second) const {
     int result = 1;
     switch (formula) {

@@ -13,7 +13,7 @@ extern "C" {
     void fn_80087210(CEmit*);
 extern const float lbl_80263148; // -1.0f
 extern const float lbl_8026314C; // 0.0f
-void fn_8009C000(CEmit*, float);
+void Advance__9CParticleFf(CEmit*, float);
 void fn_80087610(CEmit*, float);
 void fn_80087348(CEmit*, float);
 
@@ -214,7 +214,7 @@ void fn_80087348(CEmit* self, float dt) {
             }
         }
     }
-    fn_8009C000(self, dt);
+    Advance__9CParticleFf(self, dt);
     self->flags |= 0x00400000;
     CParticle* p = self->unk208;
     while (p != 0) {

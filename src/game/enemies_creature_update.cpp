@@ -257,7 +257,7 @@ void fn_801C42D0(BaseCreature* self) {
     if (self->Setting(0x40)) {
         NavData* nav = LevelOf(self)->nav;
         if (nav)
-            self->node = fn_800767E4(nav, self->position);
+            self->node = GetClosestNode__8CNavDataCFRC7vector3(nav, self->position);
     }
 }
 

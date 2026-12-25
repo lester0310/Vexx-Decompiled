@@ -274,7 +274,7 @@ extern "C" {
 extern const float lbl_802630A0; // 1.0f
 extern const float lbl_802630A4; // 0.0f
 
-void fn_80094B5C(CPartDef*, int);
+void __dt__8CPartDefFv(CPartDef*, int);
 PartDefIter fn_80233F8C(PartDefTree*);
 PartDefIter fn_0x80233FA4(PartDefTree*);
 void fn_80233F00(EffectTree*);
@@ -328,7 +328,7 @@ void fn_800865E4(CEffectSysData* self) {
     while (IterNotEq(MapEnd(&self->partDefs).node, it.node)) {
         CPartDef* pd = it.node->value.second;
         if (pd != 0)
-            fn_80094B5C(pd, 3);
+            __dt__8CPartDefFv(pd, 3);
         it.next();
     }
     fn_80233F00(&self->effects);
@@ -447,7 +447,7 @@ CEffectSysData* CEffectSys_ctor(CEffectSysData* self) {
     return self;
 }
 
-void fn_80086E88(CEffectSysData* self, int flags) {
+void __dt__10CEffectSysFv(CEffectSysData* self, int flags) {
     fn_800865E4(self);
     fn_80233008(&self->effects, 2);
     fn_802327A0(&self->emitDefs, 2);

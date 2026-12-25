@@ -2,7 +2,7 @@ extern "C" {
 extern const float lbl_8027D4E8;
 extern const float lbl_8027D4EC;
 
-int fn_800767E4(void*);
+int GetClosestNode__8CNavDataCFRC7vector3(void*);
 void fn_8019A790(void*, void*);
 float x_1oversqrt__Ff(float);
 
@@ -19,7 +19,7 @@ int fn_8019A6A0(char* self, Vector3* position)
     if (handle != 0)
     {
         *(int*)(self + 720) = *(int*)(self + 716);
-        int id = fn_800767E4(handle);
+        int id = GetClosestNode__8CNavDataCFRC7vector3(handle);
         *(int*)(self + 716) = id;
         if (id != -1)
             fn_8019A790(self, position);

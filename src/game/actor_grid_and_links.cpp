@@ -30,7 +30,7 @@ void fn_8008646C(int player, int motor, float intensity);  // CInputManager::Rum
 ParticleIterator beginParticles(const ParticleList&, ...);
 ParticleIterator endParticles(const ParticleList&, ...);
 void clearParticles(ParticleList&);
-void fn_80056EB0(CLinks* links, int cause, Level* level, Actor* from, Actor* actor, const void* data, void*, void*);
+void Trigger__6CLinksFsR6CLevelP6CActorP6CActorPCvPP18CPendingLinkEventsPP21CRechargingLinkCauses(CLinks* links, int cause, Level* level, Actor* from, Actor* actor, const void* data, void*, void*);
 void fn_8023EDA0(void*);
 int x_stricmp__FPCcT0(const char*, const char*);
 float x_frand__Fff(float low, float high);
@@ -236,10 +236,10 @@ void fn_800CB534(Actor* self, Actor& other) {
 // 0x800CB61C (260 bytes): CActor::HandleCause(short, CActor*, const void*)
 void fn_800CB61C(Actor* self, short cause, Actor* from, const void* data) {
     if (self->HasLinks() && self->links->Handles(cause))
-        fn_80056EB0(self->links, cause, self->level, from, self, data, self->field1DC, &self->pendingLinks);
+        Trigger__6CLinksFsR6CLevelP6CActorP6CActorPCvPP18CPendingLinkEventsPP21CRechargingLinkCauses(self->links, cause, self->level, from, self, data, self->field1DC, &self->pendingLinks);
     CLinks* links;
     if (self->type && (links = self->type->GetLinks()) != 0 && links->Handles(cause))
-        fn_80056EB0(links, cause, self->level, from, self, data, self->field1DC, &self->pendingLinks);
+        Trigger__6CLinksFsR6CLevelP6CActorP6CActorPCvPP18CPendingLinkEventsPP21CRechargingLinkCauses(links, cause, self->level, from, self, data, self->field1DC, &self->pendingLinks);
 }
 
 // 0x800CB720 (324 bytes): SetAnimationLinksList__6CActorFP19CAnimationLinksList

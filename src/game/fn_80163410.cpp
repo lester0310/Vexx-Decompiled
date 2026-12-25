@@ -2,7 +2,7 @@
 extern "C" {
 extern void* lbl_802B3D40;
 extern const float lbl_80276A5C;
-void* fn_80059CCC(void*);
+void* __ct__10CLinkEventFv(void*);
 
 struct Target {
     char pad[0x28];
@@ -13,7 +13,7 @@ struct Target {
 };
 
 void* fn_80163410(Target* self) {
-    fn_80059CCC(self);
+    __ct__10CLinkEventFv(self);
     self->b = 0;
     self->vtable = &lbl_802B3D40;
     self->a = 0;

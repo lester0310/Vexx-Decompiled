@@ -155,7 +155,7 @@ ASM_EXCEPTIONS = {
     # SN library code that is one assembly file in the original, approved on 2026-12-22
     "src/game/sn_runtime_helpers.cpp": {
         "__cvt_fp2unsigned": 18,
-        "fn_800048E8": 1,
+        "__shr2u": 1,
         "thunk_FUN_8003e414": 1,
         "thunk_FUN_8003e394": 1,
         "fn_800048F4": 1,

@@ -45,11 +45,11 @@ asm(
 
 // 0x800048E8, __shr2u: unsigned 64-bit value >> shift (libgcc __lshrdi3)
 asm(
-    ".globl fn_800048E8\n"
-    ".type fn_800048E8,@function\n"
-    "fn_800048E8:\n"
+    ".globl __shr2u\n"
+    ".type __shr2u,@function\n"
+    "__shr2u:\n"
     "b fn_8003EA00\n"
-    ".size fn_800048E8,.-fn_800048E8\n"
+    ".size __shr2u,.-__shr2u\n"
 );
 
 // 0x800048EC, __div2i: signed 64-bit a / b (libgcc __divdi3)
@@ -93,7 +93,7 @@ asm(
     ".globl fn_800048FC\n"
     ".type fn_800048FC,@function\n"
     "fn_800048FC:\n"
-    "b fn_8003EF84\n"
+    "b __udivdi3\n"
     ".size fn_800048FC,.-fn_800048FC\n"
 );
 
@@ -102,6 +102,6 @@ asm(
     ".globl fn_80004900\n"
     ".type fn_80004900,@function\n"
     "fn_80004900:\n"
-    "b fn_8003F49C\n"
+    "b __umoddi3\n"
     ".size fn_80004900,.-fn_80004900\n"
 );

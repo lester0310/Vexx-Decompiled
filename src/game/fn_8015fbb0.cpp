@@ -5,9 +5,9 @@
 
 
 extern "C" {
-void fn_80057698(void *arg0, void *arg1);
+void ParseProperty__10CLinkCauseFR15CTextFileParser(void *arg0, void *arg1);
 
 void fn_8015FBB0(void *arg0, void *arg1) {
-    fn_80057698(arg0, arg1);
+    ParseProperty__10CLinkCauseFR15CTextFileParser(arg0, arg1);
 }
 }

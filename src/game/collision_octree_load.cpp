@@ -103,9 +103,9 @@ void __dt__20CPlainTextFileParserFv(CPlainTextFileParser* parser, int flags);
 int Load__20CPlainTextFileParserFPCci(CPlainTextFileParser* parser, const char* data, int len);
 int GetNext__20CPlainTextFileParserFv(CPlainTextFileParser* parser);
 
-CMaterial* fn_80070C98(CPlainTextFileParser* parser);
+CMaterial* CreateByParsing__9CMaterialFR15CTextFileParser(CPlainTextFileParser* parser);
 void* __nw__FUi(unsigned int size);
-void* fn_80071118(void* mem);
+void* __ct__10CMaterialsFv(void* mem);
 void fn_80247758(void* vec, CMaterial** pMat);
 
 void fn_8011E4E4(CCollisionOctree* self, void* pIff);
@@ -151,13 +151,13 @@ void CCollisionOctree::Load(Iff* pIff)
 
         while (parser.IsKey(lbl_8026E01C) != 0)
         {
-            CMaterial* mat = fn_80070C98(&parser);
+            CMaterial* mat = CreateByParsing__9CMaterialFR15CTextFileParser(&parser);
             if (mat != 0)
             {
                 m_MemoryUsage.m_VertexBytes += 0x30;
                 if (m_Materials == 0)
                 {
-                    m_Materials = fn_80071118(__nw__FUi(16));
+                    m_Materials = __ct__10CMaterialsFv(__nw__FUi(16));
                 }
                 PushMaterial(m_Materials, mat);
             }

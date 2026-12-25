@@ -5,7 +5,7 @@ extern const f32 lbl_80258AD8 __asm__("lbl_80258AD8");
 extern const f32 lbl_80258AEC __asm__("lbl_80258AEC");
 extern const f32 lbl_80258AF0 __asm__("lbl_80258AF0");
 extern const f32 lbl_80258AF4 __asm__("lbl_80258AF4");
-extern "C" void GetProjection(view*, f32&, f32&, f32&, f32&) __asm__("fn_8000F944");
+extern "C" void GetProjection(view*, f32&, f32&, f32&, f32&) __asm__("GetProjection__4viewFRfRfRfRf");
 #else
 static const f32 lbl_80258AD8 = 0.01745329238474369f;
 static const f32 lbl_80258AEC = 0.01f;

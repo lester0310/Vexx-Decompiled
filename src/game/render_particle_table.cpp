@@ -317,7 +317,7 @@ CRenderParticleTable* RenderParticleTable_ctor(CRenderParticleTable* self) {
     return self;
 }
 
-void fn_800A5584(CRenderParticleTable* self, int flags) {
+void __dt__20CRenderParticleTableFv(CRenderParticleTable* self, int flags) {
     fn_800A5668(self);
     fn_80236C20(&self->index, 2);
     fn_80237A80(&self->models, 2);

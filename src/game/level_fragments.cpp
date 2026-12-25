@@ -160,7 +160,7 @@ public:
     }
 };
 
-// 0x80052EBC (152 bytes): fn_80052EBC
+// 0x80052EBC (152 bytes): __ct__16CLevelPropertiesFv
 // INFERRED: the name. Retail negates the loaded value.
 static inline float StandardGravity() { return 9.8f; }
 

@@ -101,7 +101,7 @@ public:
     virtual void Virtual72();
     virtual void Use(int material, int, int, float);  // INFERRED name
     void DeleteMaterial(int material);
-    int Load(const char* name, int, int) __asm__("fn_80074E94");
+    int Load(const char* name, int, int) __asm__("LoadImageFile__16CMaterialManagerFPCcPiPi");
 };
 
 class CGame {

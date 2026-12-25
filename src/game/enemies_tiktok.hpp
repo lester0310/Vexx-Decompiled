@@ -188,13 +188,13 @@ void AddPhysics__6CActorFv(ActorBase*);
 void NoHeightTuningOnJump__13CPlayerObject(PlayerActor*);
 const Vec3& XAxis__6CLevelFv();
 int ContainsPoint__7CRegionCFRC7vector3(Region*, const Vec3&);
-int fn_800767E4(NavData*, const Vec3&);
+int GetClosestNode__8CNavDataCFRC7vector3(NavData*, const Vec3&);
 NavNode* GetNode(NavData*, int) __asm__("sym_CNavData_GetNode");
 const Vec3& NodePosition(NavNode*) __asm__("sym_CNavNode_Position");
-void fn_80076654(NavData*);
-void fn_80076604(NavData*, int);
-int fn_800756FC(NavData*, int, CreatureCore*);
-void fn_80075C0C(NavData*, int*, int);
+void ClearPathfindData__8CNavDataFv(NavData*);
+void AddGoalNode__8CNavDataFi(NavData*, int);
+int DoAStarPathfind__8CNavDataFiP6CActor(NavData*, int, CreatureCore*);
+void FillPathfindList__8CNavDataFPii(NavData*, int*, int);
 
 void fn_800CB864(ActorBase*, int, int, float);
 float fn_80196D34(PlayerActor*);

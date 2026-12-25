@@ -42,12 +42,12 @@ void fn_80207A90(CMemoryBucket*, int);
 void fn_80126214(void*, int);
 void __dt__6CActorFv(void*, int);
 extern char lbl_802AB6D8[];
-void fn_800575F4(char*, int);
+void __dt__10CLinkCauseFv(char*, int);
 void __dl__19CGameClassAllocatorPv(void*);
-void fn_80057EBC(char*, int);
-void fn_80059D54(char*, int);
-void fn_80070EEC(char*, int);
-void fn_80076B88(char*, int);
+void __dt__16CLinkConditionalFv(char*, int);
+void __dt__10CLinkEventFv(char*, int);
+void __dt__9CMaterialFv(char*, int);
+void __dt__8CNavLinkFv(char*, int);
 void __builtin_delete(void*);
 
 void ShowStats__44TMemoryBucketPool_23CVexxPoolAllocatorIndex_CFiPFPCc_v(const BucketPool* self, int details, void (*print)(const char*)) {
@@ -114,38 +114,38 @@ Pair* fn_8024FB8C(const Pair* first, const Pair* last, Pair* to) {
 }
 
 void fn_8024FBB8(char* self, int flags) {
-    fn_800575F4(self, 0);
+    __dt__10CLinkCauseFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_8024FBFC(char* self, int flags) {
-    fn_800575F4(self, 0);
+    __dt__10CLinkCauseFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_8024FC40(char* self, int flags) {
     textAt(self, 20).Free();
-    fn_800575F4(self, 0);
+    __dt__10CLinkCauseFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_8024FCA4(char* self, int flags) {
-    fn_800575F4(self, 0);
+    __dt__10CLinkCauseFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_8024FCE8(char* self, int flags) {
-    fn_800575F4(self, 0);
+    __dt__10CLinkCauseFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_8024FD2C(char* self, int flags) {
-    fn_80057EBC(self, 0);
+    __dt__16CLinkConditionalFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
@@ -160,56 +160,56 @@ void fn_8024FD70(x_std::list<ActorLink>* self) {
 }
 
 void fn_8024FE48(char* self, int flags) {
-    fn_80059D54(self, 0);
+    __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_8024FE8C(char* self, int flags) {
-    fn_80059D54(self, 0);
+    __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_8024FED0(char* self, int flags) {
     textAt(self, 44).Free();
-    fn_80059D54(self, 0);
+    __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_8024FF34(char* self, int flags) {
-    fn_80059D54(self, 0);
+    __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_8024FF78(char* self, int flags) {
-    fn_80059D54(self, 0);
+    __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_8024FFBC(char* self, int flags) {
-    fn_80059D54(self, 0);
+    __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_80250000(char* self, int flags) {
-    fn_80059D54(self, 0);
+    __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_80250044(char* self, int flags) {
-    fn_80059D54(self, 0);
+    __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_80250088(char* self, int flags) {
-    fn_80059D54(self, 0);
+    __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
@@ -217,7 +217,7 @@ void fn_80250088(char* self, int flags) {
 void fn_802500CC(char* self, int flags) {
     textAt(self, 80).Free();
     textAt(self, 60).Free();
-    fn_80059D54(self, 0);
+    __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
@@ -225,58 +225,58 @@ void fn_802500CC(char* self, int flags) {
 void fn_80250148(char* self, int flags) {
     textAt(self, 52).Free();
     textAt(self, 48).Free();
-    fn_80059D54(self, 0);
+    __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_802501C4(char* self, int flags) {
     textAt(self, 48).Free();
-    fn_80059D54(self, 0);
+    __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_80250228(char* self, int flags) {
-    fn_80059D54(self, 0);
+    __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_8025026C(char* self, int flags) {
     textAt(self, 44).Free();
-    fn_80059D54(self, 0);
+    __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_802502D0(char* self, int flags) {
-    fn_80059D54(self, 0);
+    __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_80250314(char* self, int flags) {
     textAt(self, 48).Free();
-    fn_80059D54(self, 0);
+    __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_80250378(char* self, int flags) {
-    fn_80059D54(self, 0);
+    __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_802503BC(char* self, int flags) {
-    fn_80070EEC(self, 0);
+    __dt__9CMaterialFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
 void fn_80250400(char* self, int flags) {
-    fn_80076B88(self, 0);
+    __dt__8CNavLinkFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }

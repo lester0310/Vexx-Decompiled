@@ -49,9 +49,9 @@ void fn_80043C28(CGame*, unsigned int id, int value, int notify, CLevel*);      
 CLevel* FindLevelByFileName__5CGameCFPCc(CGame*, const char*);
 
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const CProperty*);
-int fn_800588B4(void* event, CTextFileParser*); // CLinkEvent::ParseProperty
-void fn_80059CCC(void* event);                  // CLinkEvent::CLinkEvent
-void fn_80059D54(void* event, int flags);       // CLinkEvent::~CLinkEvent
+int ParseProperty__10CLinkEventFR15CTextFileParser(void* event, CTextFileParser*); // CLinkEvent::ParseProperty
+void __ct__10CLinkEventFv(void* event);                  // CLinkEvent::CLinkEvent
+void __dt__10CLinkEventFv(void* event, int flags);       // CLinkEvent::~CLinkEvent
 int fn_80045EFC(void* item, CTextFileParser*, const char* fileKey, const char* itemKey); // CHistoryItem::ParseProperty
 
 void SetActive__6CActorFi(CActor*, int);
@@ -69,7 +69,7 @@ void SetRendered__14CLevelFragmentFi(void* fragment, int);
 void fn_80052A14(void* fragment);
 void fn_80052AB8(void* fragment); // CLevelFragment::Unload
 void SetIsAlive__9CParticleFi(void*, int);
-void fn_8009D1A0(void*);
+void KillButWaitForChildren__9CParticleFv(void*);
 extern const CProperty lbl_8025D530, lbl_8025D5FC, lbl_8025D6B4;
 extern const char lbl_802A9368[], lbl_802A9998[], lbl_802A99C8[], lbl_802A99F8[], lbl_802A9A28[], lbl_802A9A58[], lbl_802A9A88[],
     lbl_802A9AB8[], lbl_802A9AE8[], lbl_802A9B48[], lbl_802A9B78[], lbl_802A9BA8[], lbl_802A9BD8[], lbl_802A8FD8[];
@@ -170,7 +170,7 @@ extern "C" {
 // 0x8006AFD8 (68 bytes): fn_8006AFD8
 void* fn_8006AFD8() {
     char* event = static_cast<char*>(__nw__19CGameClassAllocatorUi(0x30));
-    fn_80059CCC(event);
+    __ct__10CLinkEventFv(event);
     *reinterpret_cast<const void**>(event + 0x28) = lbl_802A9BA8;
     return event;
 }
@@ -180,7 +180,7 @@ extern "C" {
 // 0x8006B01C (68 bytes): fn_8006B01C
 void* fn_8006B01C() {
     char* event = static_cast<char*>(__nw__19CGameClassAllocatorUi(0x2C));
-    fn_80059CCC(event);
+    __ct__10CLinkEventFv(event);
     *reinterpret_cast<const void**>(event + 0x28) = lbl_802A9B78;
     return event;
 }
@@ -627,7 +627,7 @@ void fn_8006BA98(CLinkEventToCallFunction* self);
 
 // 0x8006B9F0 (84 bytes): CLinkEventToCallFunction::CLinkEventToCallFunction(call)
 CLinkEventToCallFunction* fn_8006B9F0(CLinkEventToCallFunction* self, ActorCall call) {
-    fn_80059CCC(self);
+    __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A9BD8;
     fn_8006BA98(self);
     self->call = call;
@@ -638,7 +638,7 @@ CLinkEventToCallFunction* fn_8006B9F0(CLinkEventToCallFunction* self, ActorCall 
 extern "C" {
 // 0x8006BA44 (84 bytes): CLinkEventToCallFunction::CLinkEventToCallFunction(callWithValue)
 CLinkEventToCallFunction* fn_8006BA44(CLinkEventToCallFunction* self, ActorCallWithValue call) {
-    fn_80059CCC(self);
+    __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A9BD8;
     fn_8006BA98(self);
     self->callWithValue = call;
@@ -662,7 +662,7 @@ int fn_8006BAB4(void* self, CTextFileParser* parser) {
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025D530) != 0) {
         result = 1;
     } else {
-        result = fn_800588B4(self, parser);
+        result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
     }
     return result;
 }
@@ -698,7 +698,7 @@ void fn_8006BC8C(const char* self, void* particle) {
     if (*reinterpret_cast<const unsigned int*>(self + 0x2C) & 1) {
         SetIsAlive__9CParticleFi(particle, 0);
     } else {
-        fn_8009D1A0(particle);
+        KillButWaitForChildren__9CParticleFv(particle);
     }
 }
 }
@@ -719,7 +719,7 @@ struct CLinkEventToStartOrStopTimer : CLinkEvent {
 extern "C" {
 // 0x8006BD2C (80 bytes): CLinkEventToStartOrStopTimer::CLinkEventToStartOrStopTimer
 CLinkEventToStartOrStopTimer* fn_8006BD2C(CLinkEventToStartOrStopTimer* self, int start) {
-    fn_80059CCC(self);
+    __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A9B48;
     self->start = start;
     self->seconds = 0.0f;
@@ -747,7 +747,7 @@ extern "C" {
 // 0x8006BE34 (92 bytes): CLinkEventToStartOrStopTimer::ParseProperty
 int fn_8006BE34(CLinkEventToStartOrStopTimer* self, CTextFileParser* parser) {
     int parsed = 0;
-    if (fn_800588B4(self, parser)) {
+    if (ParseProperty__10CLinkEventFR15CTextFileParser(self, parser)) {
         parsed = 1;
         // The base class reads the time as the delay of the event.
         if (self->delay != 0.0f) {
@@ -767,7 +767,7 @@ struct CTimerLinkEvent : CLinkEvent {
 extern "C" {
 // 0x8006BE90 (80 bytes): CTimerLinkEvent::CTimerLinkEvent
 CTimerLinkEvent* fn_8006BE90(CTimerLinkEvent* self) {
-    fn_80059CCC(self);
+    __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A9AE8;
     self->action = 0;
     self->seconds = 0.0f;
@@ -783,7 +783,7 @@ int fn_8006BEE0(void* self, CTextFileParser* parser) {
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025D5FC) != 0) {
         result = 1;
     } else {
-        result = fn_800588B4(self, parser);
+        result = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
     }
     return result;
 }
@@ -798,7 +798,7 @@ struct CLinkEventToActivate : CLinkEvent {
 extern "C" {
 // 0x8006BF3C (88 bytes): CLinkEventToActivate::CLinkEventToActivate
 CLinkEventToActivate* fn_8006BF3C(CLinkEventToActivate* self, int activate) {
-    fn_80059CCC(self);
+    __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A9AB8;
     self->activate = activate;
     self->seconds = 0.0f;
@@ -818,7 +818,7 @@ int fn_8006BF94(CLinkEventToActivate* self, CTextFileParser* parser) {
                 lbl_8025D6E4);
         }
     } else {
-        parsed = fn_800588B4(self, parser);
+        parsed = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
     }
     return parsed;
 }
@@ -848,7 +848,7 @@ struct CLinkEventToChangeVisibilityData : CLinkEvent {
 extern "C" {
 // 0x8006C0F4 (68 bytes): CLinkEventToChangeVisibilityData::CLinkEventToChangeVisibilityData
 CLinkEventToChangeVisibilityData* fn_8006C0F4(CLinkEventToChangeVisibilityData* self, int visible) {
-    fn_80059CCC(self);
+    __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A9A88;
     self->visible = visible;
     return self;
@@ -875,7 +875,7 @@ struct CLinkEventToChangeCollisionData : CLinkEvent {
 extern "C" {
 // 0x8006C1A4 (68 bytes): CLinkEventToChangeCollisionData::CLinkEventToChangeCollisionData
 CLinkEventToChangeCollisionData* fn_8006C1A4(CLinkEventToChangeCollisionData* self, int collides) {
-    fn_80059CCC(self);
+    __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A9A58;
     self->collides = collides;
     return self;
@@ -902,7 +902,7 @@ struct CLinkEventToTurnOnOrOff : CLinkEvent {
 extern "C" {
 // 0x8006C254 (68 bytes): CLinkEventToTurnOnOrOff::CLinkEventToTurnOnOrOff
 CLinkEventToTurnOnOrOff* fn_8006C254(CLinkEventToTurnOnOrOff* self, int on) {
-    fn_80059CCC(self);
+    __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A9A28;
     self->on = on;
     return self;
@@ -925,7 +925,7 @@ void fn_8006C298(const CLinkEventToTurnOnOrOff* self, CActor*, CActor*, CActor* 
 extern "C" {
 // 0x8006C338 (60 bytes): CLinkEventToReset::CLinkEventToReset
 CLinkEvent* fn_8006C338(CLinkEvent* self) {
-    fn_80059CCC(self);
+    __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A99F8;
     return self;
 }
@@ -946,7 +946,7 @@ struct CLinkEventToPlayAnimation : CLinkEvent {
 extern "C" {
 // 0x8006C3D0 (68 bytes): CLinkEventToPlayAnimation::CLinkEventToPlayAnimation
 CLinkEventToPlayAnimation* fn_8006C3D0(CLinkEventToPlayAnimation* self, int animation) {
-    fn_80059CCC(self);
+    __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A99C8;
     self->animation = animation;
     return self;
@@ -968,7 +968,7 @@ int fn_8006C48C(CLinkEventToPlayAnimation* self, CTextFileParser* parser) {
     if (parser->GetInteger(lbl_8025D7A4, &self->animation)) {
         parsed = 1;
     } else {
-        parsed = fn_800588B4(self, parser);
+        parsed = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
     }
     return parsed;
 }
@@ -991,7 +991,7 @@ void fn_8006C4F8(CLinkEventToPlaySound* self, int flags) {
     self->vtable = lbl_802A9998;
     --lbl_803078F4[0];
     DestroyString(&self->soundName);
-    fn_80059D54(self, 0);
+    __dt__10CLinkEventFv(self, 0);
     if (flags & 1) {
         __dl__19CGameClassAllocatorPv(self);
     }

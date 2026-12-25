@@ -53,7 +53,7 @@ struct AnimatedMesh {
 extern void* _g_pMaterialManager;
 void fn_800D2888(Creature*);
 AnimatedMesh* fn_800D2ACC(Creature*);
-Material* fn_80075280(void*, int, int);
+Material* GetBaseRenderStageFromMaterial__16CMaterialManagerCFii(void*, int, int);
 
 // 0x801CD598: leave idle mode and remember the last frame of the skin material.
 void fn_801CD598(Creature* self) {
@@ -62,7 +62,7 @@ void fn_801CD598(Creature* self) {
         self->V100();
     int index = fn_800D2ACC(self)->MaterialIndex(0);
     if (index != -1)
-        self->lastAnimation = fn_80075280(_g_pMaterialManager, index, 0)->frameCount - 1;
+        self->lastAnimation = GetBaseRenderStageFromMaterial__16CMaterialManagerCFii(_g_pMaterialManager, index, 0)->frameCount - 1;
     else
         self->lastAnimation = 0;
 }

@@ -35,8 +35,8 @@ Boston, MA 02111-1307, USA.  */
 #define __divdi3              fn_8003E414
 #define __lshrdi3             fn_8003EA00
 #define __moddi3              fn_8003EA40
-#define __udivdi3             fn_8003EF84
-#define __umoddi3             fn_8003F49C
+#define __udivdi3             __udivdi3
+#define __umoddi3             __umoddi3
 #define __do_global_ctors     fn_8003E2D0
 #define __main                __main
 

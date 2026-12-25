@@ -27,7 +27,7 @@ int fn_801C7148(CreatureCore* self, float time) {
             NavData* nav = *(NavData**)((char*)self->level + 260);
             if (nav) {
                 self->lastNode = self->node;
-                self->node = fn_800767E4(nav, point);
+                self->node = GetClosestNode__8CNavDataCFRC7vector3(nav, point);
                 if (self->node != -1) {
                     fn_801C75D8(self);
                     point = self->pathPoint;
@@ -76,7 +76,7 @@ int fn_801C7148(CreatureCore* self, float time) {
 // Picks the point to walk to: the target itself, or the next node of a path to it.
 void fn_801C75D8(CreatureCore* self) {
     NavData* nav = *(NavData**)((char*)self->level + 260);
-    int node = fn_800767E4(nav, self->position);
+    int node = GetClosestNode__8CNavDataCFRC7vector3(nav, self->position);
     if (node == self->node)
         self->pathPoint = fn_801D345C(&self->target);
     else if (self->path[0] != -1 && self->lastNode == self->node) {
@@ -89,10 +89,10 @@ void fn_801C75D8(CreatureCore* self) {
             self->path[3] = -1;
         }
     } else if (node != -1) {
-        fn_80076654(nav);
-        fn_80076604(nav, self->node);
-        fn_800756FC(nav, node, self);
-        fn_80075C0C(nav, self->path, 4);
+        ClearPathfindData__8CNavDataFv(nav);
+        AddGoalNode__8CNavDataFi(nav, self->node);
+        DoAStarPathfind__8CNavDataFiP6CActor(nav, node, self);
+        FillPathfindList__8CNavDataFPii(nav, self->path, 4);
         self->lastNode = self->node;
         self->pathPoint = NodePosition(GetNode(nav, self->path[0]));
     } else

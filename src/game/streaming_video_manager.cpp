@@ -56,7 +56,7 @@ static inline int VideoStopInline(CStreamingVideoManagerData* self) {
 
 extern "C" {
 
-CStreamingVideoManagerData* fn_800842C8(CStreamingVideoManagerData* self) {
+CStreamingVideoManagerData* __ct__22CStreamingVideoManagerFv(CStreamingVideoManagerData* self) {
     self->vtable = lbl_802AA408;
     self->volume = lbl_80262A08;
     self->unk00 = 0;
@@ -71,7 +71,7 @@ CStreamingVideoManagerData* fn_800842C8(CStreamingVideoManagerData* self) {
     return self;
 }
 
-void fn_80084310(CStreamingVideoManagerData* self, int flags) {
+void __dt__22CStreamingVideoManagerFv(CStreamingVideoManagerData* self, int flags) {
     self->vtable = lbl_802AA408;
     if (flags & 1)
         __builtin_delete(self);
@@ -116,8 +116,8 @@ void fn_80084580(CStreamingVideoManagerData* self, int val) {
 }
 
 void CStreamingVideoManager_SetPresentMode(CStreamingVideoManagerData* self, int mode) { self->presentMode = mode; }
-void fn_80084590() {}
-void fn_80084594() {}
+void PreRender__22CStreamingVideoManagerFv() {}
+void PostRender__22CStreamingVideoManagerFv() {}
 void fn_80084598() {}
 
 }

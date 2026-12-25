@@ -264,8 +264,8 @@ public:
     virtual int ParseProperty(CTextFileParser& parser);
     virtual int ConditionIsTrue(const CActor* first, const CActor* second, const void* data) const;
     virtual int ConditionIsTrue(const CParticle* particle, const void* data) const;
-    int IsTriggeredOnThisHost() const;  // fn_80057668
-    int ModeMatches(const CActor& actor) const;  // fn_800577A8
+    int IsTriggeredOnThisHost() const;  // IsTriggeredOnThisHost__10CLinkCauseCFv
+    int ModeMatches(const CActor& actor) const;  // ModeMatches__10CLinkCauseCFRC6CActor
     int ModeLength() const { return reinterpret_cast<const int*>(mode.data)[-2]; }
     int IsForActor(const CActor* actor) const {
         int result = 0;
@@ -294,8 +294,8 @@ struct CRechargingCause {
 };
 class CRechargingLinkCauses : public x_std::vector<CRechargingCause> {
 public:
-    void Update(float time);  // fn_800577F0
-    int HasCause(const CLinkCause* cause) const;  // fn_80057884
+    void Update(float time);  // Update__21CRechargingLinkCausesFf
+    int HasCause(const CLinkCause* cause) const;  // HasCause__21CRechargingLinkCausesCFPC10CLinkCause
 };
 
 class CLinkConditional : public CGameClassAllocator {
@@ -310,7 +310,7 @@ public:
     virtual ~CLinkConditional();
     virtual int ParseProperty(CTextFileParser& parser);
     virtual int IsTrue(CActor* target, CActor* first, CActor* second) const;
-    static CLinkConditional* CreateByParsing(CTextFileParser& parser);  // fn_800579F8
+    static CLinkConditional* CreateByParsing(CTextFileParser& parser);  // CreateByParsing__16CLinkConditionalFR15CTextFileParser
 };
 
 class CLinkConditionals : public CGameClassAllocator {
@@ -319,9 +319,9 @@ public:
 
     CLinkConditionals();
     ~CLinkConditionals();
-    void Add(CLinkConditional* conditional);  // fn_80058064
-    int IsTrue(CLevel& level, int formula, CActor* first, CActor* second) const;  // fn_80058090
-    int IsTrue(CLevel& level, int formula, int source, CActor* first, CActor* second) const;  // fn_80057C00
+    void Add(CLinkConditional* conditional);  // Add__17CLinkConditionalsFP16CLinkConditional
+    int IsTrue(CLevel& level, int formula, CActor* first, CActor* second) const;  // IsTrue__17CLinkConditionalsCFR6CLevelQ210CLinkCause22ConditionalFormulaTypeP6CActorP6CActor
+    int IsTrue(CLevel& level, int formula, int source, CActor* first, CActor* second) const;  // IsTrue__17CLinkConditionalsCFR6CLevelQ210CLinkCause22ConditionalFormulaTypeiP6CActorP6CActor
 };
 
 class CLinkEvent : public CGameClassAllocator {
@@ -349,9 +349,9 @@ public:
     void SetType(int value) { type = value; }
     int IsForState(int current) const { return state > 0 ? current == state : current <= -state; }
     bool Happens() const { return chance >= 0.0f || -chance >= x_frand__Fff(0.0f, 100.0f); }
-    static CActor* FindSource(int type, CLevel& level, CActor* first, CActor* second, CActor* target);  // fn_80058250
-    static CActor* FindTarget(int type, unsigned int number, CLevel& level, CActor* first, CActor* second);  // fn_80058470
-    static int ParseEvents(CQuickVector<CLinkEvent*>& events, CTextFileParser& parser);  // fn_80058B94
+    static CActor* FindSource(int type, CLevel& level, CActor* first, CActor* second, CActor* target);  // FindSource__10CLinkEventFQ210CLinkEvent17SpecialSourceTypeR6CLevelP6CActorP6CActorP6CActor
+    static CActor* FindTarget(int type, unsigned int number, CLevel& level, CActor* first, CActor* second);  // FindTarget__10CLinkEventFQ210CLinkEvent17SpecialTargetTypeUiR6CLevelP6CActorP6CActor
+    static int ParseEvents(CQuickVector<CLinkEvent*>& events, CTextFileParser& parser);  // ParseEvents__10CLinkEventFR27CQuickVector_P10CLinkEvent_R15CTextFileParser
     int IsUsedOnThisHost() const {
         int result = 0;
         if (hosts == 0 || ((_g_Game->host->mask & (hosts >> 1)) && (hosts & 1) == 0))
@@ -376,7 +376,7 @@ public:
         if (event_->delayRange > 0.0f)
             time += x_frand__Fff(-event_->delayRange, event_->delayRange);
     }
-    int Update(float time, CLevel& level, CActor* second);  // fn_80059170
+    int Update(float time, CLevel& level, CActor* second);  // Update__15CLinkEventStateFfR6CLevelP6CActor
 };
 
 class CPendingLinkEvents : public x_std::vector<CLinkEventState*>, public CGameClassAllocator {
@@ -384,7 +384,7 @@ public:
     CPendingLinkEvents() {}
     ~CPendingLinkEvents();
     void Add(CLinkEventState* state) { push_back(state); }
-    void Update(float time, CLevel& level, CActor* actor);  // fn_80059F50
+    void Update(float time, CLevel& level, CActor* actor);  // Update__18CPendingLinkEventsFfR6CLevelP6CActor
     void clear();  // clear__18CPendingLinkEventsFv
 };
 
@@ -395,8 +395,8 @@ public:
     CLinkEvents();
     ~CLinkEvents();
     void RemoveUnusedEvents();  // RemoveUnsedEvents__11CLinkEventsFv
-    void Add(CLinkEvent* event);  // fn_8005A0BC
-    void Start(CLevel& level, CActor* first, CActor* second, CPendingLinkEvents** pending) const;  // fn_800595BC
+    void Add(CLinkEvent* event);  // Add__11CLinkEventsFP10CLinkEvent
+    void Start(CLevel& level, CActor* first, CActor* second, CPendingLinkEvents** pending) const;  // Start__11CLinkEventsFR6CLevelP6CActorP6CActorPP18CPendingLinkEvents
     void Trigger(CLevel& level, CParticle* particle) const;  // Trigger__5CLinkFR6CLevelP9CParticle
 };
 
@@ -437,8 +437,8 @@ public:
         conditionals = 0;
         _m_TotalCount__5CLink.Remove();
     }
-    static int ParseAndCreateLinks(CQuickVector<CLink*>& links, CTextFileParser& parser, int context);  // fn_80056184
-    void AddConditionals();  // fn_80057178
+    static int ParseAndCreateLinks(CQuickVector<CLink*>& links, CTextFileParser& parser, int context);  // ParseAndCreateLinks__5CLinkFR21CQuickVector_P5CLink_R15CTextFileParserQ25CLink18ParsingContextType
+    void AddConditionals();  // AddConditionals__5CLinkFv
 };
 
 class CLinks : public CGameClassAllocator {
@@ -451,9 +451,9 @@ public:
     void Add(CLink* link);  // Add__6CLinksFP5CLink
     void ParseAndAddLinks(CTextFileParser& parser, int context);
     void Trigger(short type, CLevel& level, CActor* first, CActor* second, const void* data, CPendingLinkEvents** pending,
-                 CRechargingLinkCauses** recharging) const;  // fn_80056EB0
+                 CRechargingLinkCauses** recharging) const;  // Trigger__6CLinksFsR6CLevelP6CActorP6CActorPCvPP18CPendingLinkEventsPP21CRechargingLinkCauses
     void Trigger(short type, CLevel& level, CParticle* particle, const void* data) const;
-    int HasCause(short type) const;  // fn_80057360
+    int HasCause(short type) const;  // HasCause__6CLinksCFs
 };
 
 // Visits the links with one type of cause, or all of them for type 0.

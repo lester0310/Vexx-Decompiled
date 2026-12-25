@@ -5,8 +5,8 @@
 
 extern "C" {
 void fn_80122740(void* self, int argument);
-void fn_80044B24(void* self, int flags);  // destructor of a class with its table at 108
-void fn_8007626C(void* self, int flags);  // CNavData::~CNavData, name from the PS2 version
+void __dt__13CGameSettingsFv(void* self, int flags);  // destructor of a class with its table at 108
+void __dt__8CNavDataFv(void* self, int flags);  // CNavData::~CNavData, name from the PS2 version
 }
 
 extern "C" {
@@ -1195,7 +1195,7 @@ void fn_8024ECD8(x_std::vector<Item4>* self, unsigned int count) {
 
 extern "C" {
 // 0x8024EDFC (32 bytes): fn_8024EDFC, destructor of a class that adds nothing to its base
-void fn_8024EDFC(void* self, int flags) { fn_80044B24(self, flags); }
+void fn_8024EDFC(void* self, int flags) { __dt__13CGameSettingsFv(self, flags); }
 }
 
 extern "C" {
@@ -1328,9 +1328,9 @@ void fn_8024F1A8(void* self, int flags) {
 
 extern "C" {
 // 0x8024F1EC (68 bytes): fn_8024F1EC
-void fn_80076ED4(void* self, int argument);
+void __dt__8CNavNodeFv(void* self, int argument);
 void fn_8024F1EC(void* self, int flags) {
-    fn_80076ED4(self, 0);
+    __dt__8CNavNodeFv(self, 0);
     if (flags & 1)
         CGameClassAllocator::operator delete(self);
 }
@@ -1338,7 +1338,7 @@ void fn_8024F1EC(void* self, int flags) {
 
 extern "C" {
 // 0x8024F230 (32 bytes): fn_8024F230, destructor of a class that adds nothing to CNavData
-void fn_8024F230(void* self, int flags) { fn_8007626C(self, flags); }
+void fn_8024F230(void* self, int flags) { __dt__8CNavDataFv(self, flags); }
 }
 
 extern "C" {

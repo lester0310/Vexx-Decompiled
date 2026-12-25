@@ -192,7 +192,7 @@ approved these eight functions on 2026-12-22. Every function is assembly in full
 | Function | Name | Asm instructions | Evidence in the retail code |
 |---|---|---:|---|
 | `__cvt_fp2unsigned` | `__cvt_fp2unsigned` | 18 | separate `addi` for the constant's address; six SN compilers all fold it into the `lfd` |
-| `fn_800048E8` | `__shr2u` | 1 | a lone jump into libgcc; the compilers make a call with a frame |
+| `__shr2u` | `__shr2u` | 1 | a lone jump into libgcc; the compilers make a call with a frame |
 | `thunk_FUN_8003e414` | `__div2i` | 1 | the same |
 | `thunk_FUN_8003e394` | `__shl2i` | 1 | the same |
 | `fn_800048F4` | `__mod2i` | 1 | the same |

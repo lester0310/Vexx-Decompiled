@@ -39,9 +39,9 @@ extern "C" {
 extern const float lbl_8026B170;
 void __dt__18CPendingLinkEventsFv(void*, int);
 void __dl__19CGameClassAllocatorPv(void*);
-void fn_80059F50(void*, void*, EventActor*);
+void Update__18CPendingLinkEventsFfR6CLevelP6CActor(void*, void*, EventActor*);
 int fn_800D4048(EventActor*);
-void fn_80056EB0(void*, int, void*, EventActor*, EventActor*, int, void**, int);
+void Trigger__6CLinksFsR6CLevelP6CActorP6CActorPCvPP18CPendingLinkEventsPP21CRechargingLinkCauses(void*, int, void*, EventActor*, EventActor*, int, void**, int);
 void SetTimeLinksListPtr__11CTimeEventsFv(CTimeEvents*);
 void fn_800FD460(CTimeEvents*, int);
 
@@ -68,7 +68,7 @@ void __dt__11CTimeEventsFv(CTimeEvents* self, int flags) {
 }
 
 void CTimeEvents::UpdateTimeEvents(EventActor* actor, float delta) {
-    if (pending) fn_80059F50(pending, actor->context, actor);
+    if (pending) Update__18CPendingLinkEventsFfR6CLevelP6CActor(pending, actor->context, actor);
     int active = timeLinks ? 1 : 0;
     if (active) {
         current += delta;
@@ -118,7 +118,7 @@ void CTimeEvents::TriggerActorTimeLinks(EventActor* actor) {
     int active = timeLinks ? 1 : 0;
     if (active) {
         mode = 1;
-        fn_80056EB0(timeLinks, 43, actor->context, actor, actor, 0, &pending, 0);
+        Trigger__6CLinksFsR6CLevelP6CActorP6CActorPCvPP18CPendingLinkEventsPP21CRechargingLinkCauses(timeLinks, 43, actor->context, actor, actor, 0, &pending, 0);
     }
 }
 
@@ -126,6 +126,6 @@ void CTimeEvents::TriggerAnimationLinks(EventActor* actor) {
     int active = animationLinks ? 1 : 0;
     if (active) {
         mode = 2;
-        fn_80056EB0(animationLinks, 43, actor->context, actor, actor, 0, &pending, 0);
+        Trigger__6CLinksFsR6CLevelP6CActorP6CActorPCvPP18CPendingLinkEventsPP21CRechargingLinkCauses(animationLinks, 43, actor->context, actor, actor, 0, &pending, 0);
     }
 }

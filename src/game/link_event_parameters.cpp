@@ -74,7 +74,7 @@ int fn_8005BD80(CControllerButtonLinkCause* self, CTextFileParser* parser) {
     } else if (parser->GetInteger(lbl_8025CA0C, &value)) {
         result = 1;
         self->heldButtons = ButtonMask(value);
-    } else if (fn_80057698(self, parser)) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser)) {
         result = 1;
     }
     return result;
@@ -620,7 +620,7 @@ extern "C" {
 // 0x8005DA60 (80 bytes): fn_8005DA60
 void* fn_8005DA60(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8CA8;
     *reinterpret_cast<int*>(object + 0x18) = 5;
     *reinterpret_cast<int*>(object + 0x14) = 0;
@@ -635,7 +635,7 @@ int fn_8005DAB0(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C750) != 0) {
         result = 1;
-    } else if (fn_80057698(self, parser) != 0) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -648,7 +648,7 @@ int fn_8005DB18(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C7B8) != 0) {
         result = 1;
-    } else if (fn_80057698(self, parser) != 0) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -677,7 +677,7 @@ extern "C" {
 // 0x8005DBC0 (72 bytes): fn_8005DBC0
 void* fn_8005DBC0(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     float defaultValue1 = lbl_8025CE80;
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8C48;
     *reinterpret_cast<float*>(object + 0x14) = defaultValue1;
@@ -691,7 +691,7 @@ int fn_8005DC08(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C7E0) != 0) {
         result = 1;
-    } else if (fn_80057698(self, parser) != 0) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -735,7 +735,7 @@ extern "C" {
 // 0x8005DD2C (76 bytes): fn_8005DD2C
 void* fn_8005DD2C(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8C18;
     *reinterpret_cast<int*>(object + 0x14) = 0;
     *reinterpret_cast<int*>(object + 0x18) = 0;
@@ -750,7 +750,7 @@ int fn_8005DD78(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C80C) != 0) {
         result = 1;
-    } else if (fn_80057698(self, parser) != 0) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -781,7 +781,7 @@ extern "C" {
 // 0x8005DE44 (96 bytes): fn_8005DE44
 void* fn_8005DE44(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     *reinterpret_cast<int*>(object + 0x18) = 0;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
     *reinterpret_cast<int*>(object + 0x20) = 0;
@@ -805,7 +805,7 @@ int fn_8005DEA4(char* self, char* parser) {
         if (count == 0) {
             count = 20;
         }
-    } else if (fn_80057698(self, parser) != 0) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -816,7 +816,7 @@ extern "C" {
 // 0x8005DF28 (88 bytes): fn_8005DF28
 void* fn_8005DF28(void* memory) {
     char* self = static_cast<char*>(memory);
-    fn_80057594(self);
+    __ct__10CLinkCauseFv(self);
     *reinterpret_cast<const void**>(self + 0x10) = lbl_802A8BB8;
     __ct__12CHistoryItemFv(self + 0x14);
     *reinterpret_cast<int*>(self + 0x1C) = 0;
@@ -832,7 +832,7 @@ int fn_8005DF80(char* self, char* parser) {
     int found = GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C928);
     int result = 0;
     if (found != 0 || fn_80045EFC(self + 0x14, parser, lbl_8025C968, lbl_8025C970) != 0 ||
-        fn_80057698(self, parser) != 0) {
+        ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -843,7 +843,7 @@ extern "C" {
 // 0x8005E00C (88 bytes): fn_8005E00C
 void* fn_8005E00C(void* memory, int option) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     char* emptyName1 = m_EmptyData__Q25x_std6string;
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8B88;
     *reinterpret_cast<char**>(object + 0x1C) = emptyName1;
@@ -859,7 +859,7 @@ int fn_8005E064(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025C980) != 0) {
         result = 1;
-    } else if (fn_80057698(self, parser) != 0) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -870,7 +870,7 @@ extern "C" {
 // 0x8005E0CC (72 bytes): fn_8005E0CC
 void* fn_8005E0CC(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     char* emptyName1 = m_EmptyData__Q25x_std6string;
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8B58;
     *reinterpret_cast<char**>(object + 0x14) = emptyName1;
@@ -894,7 +894,7 @@ int fn_8005E114(char* self, char* parser) {
                 NormalizePath__5CGameFRQ25x_std6string(&path);
             }
         }
-    } else if (fn_80057698(self, parser) != 0) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -946,7 +946,7 @@ extern "C" {
 // 0x8005E2B0 (84 bytes): fn_8005E2B0
 void* fn_8005E2B0(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8B28;
     *reinterpret_cast<int*>(object + 0x14) = 0;
     *reinterpret_cast<int*>(object + 0x18) = 0;
@@ -961,7 +961,7 @@ extern "C" {
 // 0x8005E304 (72 bytes): fn_8005E304
 void* fn_8005E304(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8AF8;
     *reinterpret_cast<int*>(object + 0x14) = 0;
     *reinterpret_cast<int*>(object + 0x18) = 0;
@@ -975,7 +975,7 @@ int fn_8005E34C(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CA3C) != 0) {
         result = 1;
-    } else if (fn_80057698(self, parser) != 0) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -1012,7 +1012,7 @@ extern const char lbl_802A8AC8[];
 
 void* fn_8005E3E4(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     char* emptyName = m_EmptyData__Q25x_std6string;
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8AC8;
     *reinterpret_cast<char**>(object + 0x18) = emptyName;
@@ -1029,7 +1029,7 @@ extern "C" {
 // 0x8005E444 (72 bytes): fn_8005E444
 void* fn_8005E444(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8A98;
     *reinterpret_cast<int*>(object + 0x14) = 0;
     *reinterpret_cast<int*>(object + 0x18) = 0;
@@ -1043,7 +1043,7 @@ int fn_8005E48C(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CB00) != 0) {
         result = 1;
-    } else if (fn_80057698(self, parser) != 0) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -1077,7 +1077,7 @@ extern const char lbl_802A8A68[];
 
 void* fn_8005E550(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     char* emptyName = m_EmptyData__Q25x_std6string;
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8A68;
     *reinterpret_cast<char**>(object + 0x14) = emptyName;
@@ -1092,7 +1092,7 @@ int fn_8005E59C(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CB38) != 0) {
         result = 1;
-    } else if (fn_80057698(self, parser) != 0) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -1132,7 +1132,7 @@ struct TwoNameCause {
 // The class derives from the one that fn_8005E550 constructs. Its constructor is expanded here; the last line replaces the virtual table.
 static inline TwoNameCause* ConstructTwoNames(void* memory) {
     TwoNameCause* self = static_cast<TwoNameCause*>(memory);
-    fn_80057594(static_cast<char*>(memory));
+    __ct__10CLinkCauseFv(static_cast<char*>(memory));
     self->vtable = lbl_802A8A68;
     self->first = m_EmptyData__Q25x_std6string;
     self->second = m_EmptyData__Q25x_std6string;
@@ -1173,7 +1173,7 @@ extern "C" {
 // 0x8005E774 (72 bytes): fn_8005E774
 void* fn_8005E774(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     char* emptyName1 = m_EmptyData__Q25x_std6string;
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8A08;
     *reinterpret_cast<char**>(object + 0x14) = emptyName1;
@@ -1187,7 +1187,7 @@ int fn_8005E7BC(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CB68) != 0) {
         result = 1;
-    } else if (fn_80057698(self, parser) != 0) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -1205,7 +1205,7 @@ extern "C" {
 // 0x8005E854 (92 bytes): fn_8005E854
 void* fn_8005E854(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     float defaultValue1 = lbl_8025CE84;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
     *reinterpret_cast<int*>(object + 0x14) = 0;
@@ -1223,7 +1223,7 @@ int fn_8005E8B0(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CBAC) != 0) {
         result = 1;
-    } else if (fn_80057698(self, parser) != 0) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -1234,7 +1234,7 @@ extern "C" {
 // 0x8005E918 (84 bytes): fn_8005E918
 void* fn_8005E918(void* memory) {
     char* self = static_cast<char*>(memory);
-    fn_80057594(self);
+    __ct__10CLinkCauseFv(self);
     char* empty = m_EmptyData__Q25x_std6string;
     *reinterpret_cast<const void**>(self + 0x10) = lbl_802A89A8;
     *reinterpret_cast<char**>(self + 0x18) = empty;
@@ -1248,7 +1248,7 @@ extern "C" {
 // 0x8005E96C (84 bytes): fn_8005E96C
 void* fn_8005E96C(void* memory) {
     char* self = static_cast<char*>(memory);
-    fn_80057594(self);
+    __ct__10CLinkCauseFv(self);
     char* empty = m_EmptyData__Q25x_std6string;
     *reinterpret_cast<const void**>(self + 0x10) = lbl_802A8978;
     *reinterpret_cast<char**>(self + 0x18) = empty;
@@ -1262,7 +1262,7 @@ extern "C" {
 // 0x8005E9C0 (68 bytes): fn_8005E9C0
 void* fn_8005E9C0(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     *reinterpret_cast<int*>(object + 0x14) = 0;
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8948;
     return memory;
@@ -1275,7 +1275,7 @@ int fn_8005EA04(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CC90) != 0) {
         result = 1;
-    } else if (fn_80057698(self, parser) != 0) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -1304,7 +1304,7 @@ extern "C" {
 // 0x8005EAC4 (84 bytes): fn_8005EAC4
 void* fn_8005EAC4(void* memory) {
     char* self = static_cast<char*>(memory);
-    fn_80057594(self);
+    __ct__10CLinkCauseFv(self);
     char* empty = m_EmptyData__Q25x_std6string;
     *reinterpret_cast<const void**>(self + 0x10) = lbl_802A8918;
     *reinterpret_cast<char**>(self + 0x18) = empty;
@@ -1320,7 +1320,7 @@ extern const char lbl_802A88E8[];
 
 void* fn_8005EB18(void* memory, int option) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     char* emptyName = m_EmptyData__Q25x_std6string;
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A88E8;
     *reinterpret_cast<char**>(object + 0x1C) = emptyName;
@@ -1335,7 +1335,7 @@ extern "C" {
 // 0x8005EB74 (68 bytes): fn_8005EB74
 void* fn_8005EB74(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     *reinterpret_cast<int*>(object + 0x14) = 0;
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A88B8;
     return memory;
@@ -1353,7 +1353,7 @@ int fn_8005EBB8(char* self, char* parser) {
         if (count == 0) {
             count = 1;
         }
-    } else if (fn_80057698(self, parser) != 0) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -1371,7 +1371,7 @@ extern "C" {
 // 0x8005EC40 (68 bytes): fn_8005EC40
 void* fn_8005EC40(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     *reinterpret_cast<int*>(object + 0x14) = 0;
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8888;
     return memory;
@@ -1384,7 +1384,7 @@ int fn_8005EC84(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CD54) != 0) {
         result = 1;
-    } else if (fn_80057698(self, parser) != 0) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -1408,7 +1408,7 @@ extern "C" {
 // 0x8005ED0C (80 bytes): fn_8005ED0C
 void* fn_8005ED0C(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8858;
     *reinterpret_cast<int*>(object + 0x18) = 1;
     *reinterpret_cast<int*>(object + 0x14) = 0;
@@ -1428,7 +1428,7 @@ int fn_8005ED5C(char* self, char* parser) {
         if (entry.hasProperty(parser + entry.adjustment, lbl_8025CD78) != 0) {
             ++*reinterpret_cast<int*>(self + 0x18);
         }
-    } else if (fn_80057698(self, parser) != 0) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -1450,7 +1450,7 @@ extern "C" {
 // 0x8005EE48 (72 bytes): fn_8005EE48
 void* fn_8005EE48(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     char* emptyName1 = m_EmptyData__Q25x_std6string;
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8828;
     *reinterpret_cast<char**>(object + 0x14) = emptyName1;
@@ -1474,7 +1474,7 @@ int fn_8005EE90(char* self, char* parser) {
                 NormalizePath__5CGameFRQ25x_std6string(&path);
             }
         }
-    } else if (fn_80057698(self, parser) != 0) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -1500,7 +1500,7 @@ extern "C" {
 // 0x8005EFBC (72 bytes): fn_8005EFBC
 void* fn_8005EFBC(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A87F8;
     *reinterpret_cast<int*>(object + 0x14) = 1;
     *reinterpret_cast<int*>(object + 0x18) = 1;
@@ -1514,7 +1514,7 @@ int fn_8005F004(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CDE4) != 0) {
         result = 1;
-    } else if (fn_80057698(self, parser) != 0) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -1552,7 +1552,7 @@ extern "C" {
 // 0x8005F0C8 (68 bytes): fn_8005F0C8
 void* fn_8005F0C8(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     *reinterpret_cast<int*>(object + 0x14) = 0;
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A87C8;
     return memory;
@@ -1565,7 +1565,7 @@ int fn_8005F10C(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CE14) != 0) {
         result = 1;
-    } else if (fn_80057698(self, parser) != 0) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;
@@ -1589,7 +1589,7 @@ extern "C" {
 // 0x8005F194 (72 bytes): fn_8005F194
 void* fn_8005F194(void* memory) {
     char* object = static_cast<char*>(memory);
-    fn_80057594(object);
+    __ct__10CLinkCauseFv(object);
     char* emptyName1 = m_EmptyData__Q25x_std6string;
     *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8798;
     *reinterpret_cast<char**>(object + 0x14) = emptyName1;
@@ -1603,7 +1603,7 @@ int fn_8005F1DC(void* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025CE38) != 0) {
         result = 1;
-    } else if (fn_80057698(self, parser) != 0) {
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser) != 0) {
         result = 1;
     }
     return result;

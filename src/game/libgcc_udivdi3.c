@@ -1,4 +1,4 @@
-/* fn_8003EF84: __udivdi3. From GCC 2.95.3, libgcc2.c (L_udivdi3); licence in libgcc.h. */
+/* __udivdi3: __udivdi3. From GCC 2.95.3, libgcc2.c (L_udivdi3); licence in libgcc.h. */
 
 #include "libgcc_divide.h"
 

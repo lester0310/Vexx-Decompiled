@@ -20,7 +20,7 @@ void  GC_CheckForReset(void);
 void  fn_80220E60(const s32 &);
 s32   DVDGetDriveStatus(void);
 void  DVDInit(void) __asm__("fn_80021CF4");
-xbool fn_800219BC(DVDFileInfo *pFileInfo);
+xbool DVDClose(DVDFileInfo *pFileInfo);
 s32   fn_80021C04(DVDFileInfo *pFileInfo, void *addr, s32 length, s32 offset, DVDCallback callback, s32 prio);
 xbool fn_800218F4(const char *fileName, DVDFileInfo *fileInfo);
 u32   DVDGetLength(DVDFileInfo *fileInfo);
@@ -213,7 +213,7 @@ void GAMECUBE_Synchronize(void)
         }
         s_pAsyncBuffer = 0;
 
-        fn_800219BC(&s_AsyncFileInfo);
+        DVDClose(&s_AsyncFileInfo);
         s_bAsyncBusy = 0;
         s_bAsyncComplete = 0;
 
@@ -253,7 +253,7 @@ s32 InitAsyncLoad(CAsyncRequest *pReq)
         pReq->m_Callback(0, 0, pReq->m_UserData);
         if (opened == 1)
         {
-            fn_800219BC(&s_AsyncFileInfo);
+            DVDClose(&s_AsyncFileInfo);
         }
         return 0;
     }

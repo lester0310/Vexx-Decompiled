@@ -156,7 +156,7 @@ void AddPublicSetting__6CActorFQ26CActor17PublicSettingType(CActor*, int);
 vector3 WorldDirection__6CActorCFRC7vector3(const CActor*, const vector3&);
 vector3 BuildAngles__15CSchizoRotationFRC10quaternion(const quaternion&);
 view* __ct__4viewFv(view*);
-void fn_8001166C(view*, int);
+void __dt__4viewFv(view*, int);
 void SetZLimits__4viewff(view*, float nearZ, float farZ);
 void SetXFOV__4viewf(view*, float angle);
 void GetMatrix__C4viewP7matrix4(const view*, matrix4*);
@@ -255,7 +255,7 @@ CCamera* fn_800DD924(CCamera* self, const char* name, const char* type, const ch
 // 0x800DD970 (80 bytes): __dt__7CCameraFv
 void fn_800DD970(CCamera* self, int flags) {
     self->methods = lbl_802AB3A8;
-    fn_8001166C(&self->cameraView, 2);
+    __dt__4viewFv(&self->cameraView, 2);
     __dt__6CActorFv(self, flags);
 }
 

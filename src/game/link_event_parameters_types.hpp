@@ -219,7 +219,7 @@ inline CauseGame* Game() { return reinterpret_cast<CauseGame*>(_g_Game); }
         result = 1; \
         if (parser->IsProperty(lbl_8025CA6C) && !field.IsEmpty()) \
             __as__Q25x_std6stringFRCQ25x_std6string(&field, MakeDataFileName__5CGameCFPCc(_g_Game, field.data)); \
-    } else if (fn_80057698(self, parser)) { \
+    } else if (ParseProperty__10CLinkCauseFR15CTextFileParser(self, parser)) { \
         result = 1; \
     } \
     return result;

@@ -247,9 +247,9 @@ void fn_80202C7C(CDynamicMesh* self, const Matrix* world, float time) {
         self->clients[i].resource = resource;
         self->clients[i].vertices = vertices;
         if (self->unknown84 >= 0)
-            fn_80073B48(g_Materials, &self->clients[i], self->unknown84);
+            DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(g_Materials, &self->clients[i], self->unknown84);
         else
-            fn_80073B48(g_Materials, &self->clients[i], material);
+            DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(g_Materials, &self->clients[i], material);
         g_Materials->SetClientLights(0, &self->lights, 0, 0);
         g_Materials->client->unknown28 = time;
         g_Materials->client->unknown32 = (int)timer;
@@ -260,7 +260,7 @@ void fn_80202C7C(CDynamicMesh* self, const Matrix* world, float time) {
         g_Materials->client->alpha = g_Game->alpha;
         g_Materials->client->unknown72 = index;
         g_Materials->client->unknown74 = 1;
-        fn_80073C78(g_Materials);
+        DeferredEnd__16CMaterialManagerFv(g_Materials);
     }
 }
 

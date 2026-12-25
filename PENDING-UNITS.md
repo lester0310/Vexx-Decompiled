@@ -16,6 +16,6 @@ analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 - [ ] scene_level_management_suite | 100.0% | 64/66 fn | 37.7 KB | next: `fn_8004AEA4` 99.6% (1004 B) | PS2 name: `CLevel::UpdateRegularActors` (low)
 - [ ] particle_container | 100.0% | 8/9 fn | 3.1 KB | next: `SpawnParticle__18CParticleContainerFPCciRC7matrix4PC18CSpawnParticleVars` 99.9% (980 B)
 - [ ] actor_collision_response | 99.9% | 39/40 fn | 32.5 KB | next: `Update__6CActorFf` 99.7% (6.2 KB)
-- [ ] scene_post_processing_sounds_suite | 99.4% | 57/58 fn | 16.2 KB | next: `fn_8007DE70` 87.6% (792 B) | PS2 name: `CWaterWarpFullscreenEffect::CWaterWarpFullscreenEffect` (high)
+- [ ] scene_post_processing_sounds_suite | 99.4% | 57/58 fn | 16.2 KB | next: `__ct__26CWaterWarpFullscreenEffectFv` 87.6% (792 B)
 - [ ] actor_hierarchy_behavior_suite | 99.3% | 21/25 fn | 33.9 KB | next: `Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace` 99.0% (2.4 KB)
 - [ ] shimmer_effect_draw | 97.0% | 0/2 fn | 4.1 KB | next: `fn_801F3A50` 97.5% (2.1 KB)

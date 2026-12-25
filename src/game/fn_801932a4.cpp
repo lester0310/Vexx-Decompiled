@@ -8,7 +8,7 @@ extern void* _g_pMaterialManager;
 void fn_800D2888(void*);
 void fn_801847CC(void*);
 void* fn_800D2ACC(void*);
-void* fn_80075280(void*, void*, int);
+void* GetBaseRenderStageFromMaterial__16CMaterialManagerCFii(void*, void*, int);
 
 void fn_801932A4(void* self) {
     fn_800D2888(self);
@@ -21,7 +21,7 @@ void fn_801932A4(void* self) {
     VFunc vf = *(VFunc*)(vtable + 0x44);
     void* ret = vf((char*)res + offset, 0);
 
-    void* mat = fn_80075280(_g_pMaterialManager, ret, 0);
+    void* mat = GetBaseRenderStageFromMaterial__16CMaterialManagerCFii(_g_pMaterialManager, ret, 0);
     short val = *(short*)((char*)mat + 8);
     *(int*)((char*)self + 0x274) = val - 1;
 }

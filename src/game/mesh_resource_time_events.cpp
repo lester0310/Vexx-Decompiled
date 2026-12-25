@@ -30,7 +30,7 @@ void fn_80246260(MeshObjectList*);
 void fn_802460C4(MeshObjectList*, int);
 void fn_80127714(void*, int);
 void __builtin_delete(void*);
-int fn_800743EC(void*, CMeshResource*);
+int AllTexturesLoaded__16CMaterialManagerFP13CMaterialList(void*, CMeshResource*);
 
 }
 
@@ -59,7 +59,7 @@ void fn_800FBBE4(CMeshResource* self, int flags) {
 }
 
 void fn_800FBCA4(CMeshResource* self) {
-    if (fn_800743EC(_g_pMaterialManager, self)) {
+    if (AllTexturesLoaded__16CMaterialManagerFP13CMaterialList(_g_pMaterialManager, self)) {
         self->ready = 1;
         if (self->callback) {
             self->callback(self->arg1, self->arg2, self->arg3);
@@ -69,7 +69,7 @@ void fn_800FBCA4(CMeshResource* self) {
 }
 
 void fn_800FBD14(CMeshResource* self, ReadyCallback callback, unsigned a, unsigned b, unsigned c) {
-    if (fn_800743EC(_g_pMaterialManager, self)) self->ready = 1;
+    if (AllTexturesLoaded__16CMaterialManagerFP13CMaterialList(_g_pMaterialManager, self)) self->ready = 1;
     if (self->ready != 1) {
         self->callback = callback;
         self->arg1 = a;

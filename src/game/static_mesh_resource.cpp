@@ -383,9 +383,9 @@ void fn_801F9E04(StaticMeshResource* self, MeshBucket* bucket, const WorldMatrix
         }
         if (sym_CMesh_GetShadowType(self->mesh) && isShadowed) flags |= 8;
         if (self->mesh->material >= 0)
-            fn_80073B48(MATERIALS, &bucket->field36, self->mesh->material);
+            DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(MATERIALS, &bucket->field36, self->mesh->material);
         else
-            fn_80073B48(MATERIALS, &bucket->field36, material);
+            DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(MATERIALS, &bucket->field36, material);
         MATERIALS->SetDeferredLight(&self->mesh->field96, 0, 0, 0);
         MATERIALS->client->alpha = alpha;
         MATERIALS->SetDeferredState(flags, 0, FOG->isActive != 0, MATERIALS->unknown12568);
@@ -394,7 +394,7 @@ void fn_801F9E04(StaticMeshResource* self, MeshBucket* bucket, const WorldMatrix
         void* mesh = self->mesh;
         MATERIALS->client->mesh = mesh;
         MATERIALS->SetDeferredMatrix(self->matrix, 2);
-        fn_80073C78(MATERIALS);
+        DeferredEnd__16CMaterialManagerFv(MATERIALS);
     }
 }
 
@@ -404,7 +404,7 @@ void fn_801F9FFC(StaticMeshResource* self, MeshNode* node, const WorldMatrix& wo
     Vector3 high(node->high.x, node->high.y, node->high.z);
     fn_802088D4(world, low, high);
     if (IsBoxVisible(active, low, high)) {
-        int isShadowed = fn_80010FAC(MATERIALS->shadowView + 16, low, high);
+        int isShadowed = BBoxInView__4viewFRC7vector3RC7vector3(MATERIALS->shadowView + 16, low, high);
         for (unsigned int i = 0; i < node->numBuckets; i++) {
             fn_801F9E04(self, &node->buckets[i], world, alpha, timers, isShadowed);
         }
@@ -418,7 +418,7 @@ void fn_801F9FFC(StaticMeshResource* self, MeshNode* node, const WorldMatrix& wo
 }
 
 void fn_801FA1DC(StaticMeshResource* self, const WorldMatrix& world, const AnimTimers* timers, float alpha) {
-    self->matrix = fn_800750FC(MATERIALS, 2);
+    self->matrix = DeferredAllocMatrices__16CMaterialManagerFi(MATERIALS, 2);
     WorldMatrix* matrices = &MATERIALS->matrices[self->matrix];
     matrices[0] = world;
     fn_801FF7B8(MATERIALS, world, matrices[1]);

@@ -127,7 +127,7 @@ CVisibilityData* __ct__11CVisibilityFPCc(CVisibilityData* self, const char* file
     return self;
 }
 
-void fn_80083EE8(CVisibilityData* self, int flags) {
+void __dt__11CVisibilityFv(CVisibilityData* self, int flags) {
     COctreeNode* root = self->m_root;
     if (root != 0) {
         CBitArrayStub* bits = &root->bits;

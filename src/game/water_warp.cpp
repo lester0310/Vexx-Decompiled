@@ -16,7 +16,7 @@ void fn_801F4860(WaterWarp* self) {
         }
     }
     if (self->state - 1 <= 1 || (!self->cameras.empty() && count > 0)) {
-        fn_8007E588(self);
+        Update__26CWaterWarpFullscreenEffectFv(self);
         const ScreenBitmap* bitmap = reinterpret_cast<const ScreenBitmap*>(fn_8000630C());
         MATERIALS->ActivateMaterial(MATERIALS->defaultMaterial, 0, 0, 0.0f);
         fn_80011F2C(0x5333333);
@@ -176,7 +176,7 @@ int fn_801F57DC() {
 }
 
 int fn_801F5804(Argument0_fn_801F5804* argument0) {
-    fn_8007DE70(argument0);
+    __ct__26CWaterWarpFullscreenEffectFv(argument0);
     argument0->field32 = reinterpret_cast<int>(&lbl_802D17E0);
     x_printf__FPCce(&lbl_80288168[0]);
     argument0->field72 = fn_8000630C();
@@ -194,7 +194,7 @@ void fn_801F5874(Argument0_fn_801F5804* argument0, int argument1) {
     }
     fn_801F59DC(reinterpret_cast<FrameStore*>(lbl_802A7E40));
     x_printf__FPCce(&lbl_80288184[0]);
-    fn_8007E70C(argument0, argument1);
+    __dt__26CWaterWarpFullscreenEffectFv(argument0, argument1);
 }
 
 void fn_801F58E4(Argument0_fn_801F58E4* argument0) {

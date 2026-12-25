@@ -272,7 +272,7 @@ void CActorInstanceValues__ResetValues(void*);
 CHistory* fn_80046D78(CHistories*, const char*);  // CHistories::FindHistory
 unsigned int FindHistoryItem__10CHistoriesCFPCcUs(const CHistories*, const char*, unsigned short);
 void fn_80044A14(CControllers*, float);           // CGameControllers::SetRumbleIntensity
-int fn_80074E94(CMaterialManager*, const char*, int, int);
+int LoadImageFile__16CMaterialManagerFPCcPiPi(CMaterialManager*, const char*, int, int);
 void CMaterialManager__DeleteMaterial(CMaterialManager*, int);
 void fn_80085678(void*, const char*);
 void fn_801A0F64();
@@ -589,7 +589,7 @@ void fn_80154448(CJinxedGame* self, CGameSettings* settings) {
     for (int i = 0; i < 2; ++i) {
         const char* name = lbl_802A78E4[i];
         if (name)
-            lbl_80320834[i] = fn_80074E94(_g_pMaterialManager, DataFileName__5CGameCFPCc(_g_Game, name), 0, 0);
+            lbl_80320834[i] = LoadImageFile__16CMaterialManagerFPCcPiPi(_g_pMaterialManager, DataFileName__5CGameCFPCc(_g_Game, name), 0, 0);
         else
             lbl_80320834[i] = -1;
     }

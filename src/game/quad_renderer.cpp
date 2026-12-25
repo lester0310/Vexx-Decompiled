@@ -74,7 +74,7 @@ void fn_801F8138(PortalQuad* first) {
                 fn_8002AC4C(128, 7, 4);
                 QuadTexture* texture = static_cast<QuadTexture*>(quad->texture);
                 FrameSheet* sheet = texture->sheet;
-                if (!texture->IsSet(0x100000)) fn_80099D20(texture);
+                if (!texture->IsSet(0x100000)) UpdateAnimation__9CParticleFv(texture);
                 FrameRect& rect = sheet->frames[texture->frame & (sheet->size * sheet->size - 1)];
                 Vector2 topLeft, bottomRight;
                 topLeft.Set(rect.left, rect.top);

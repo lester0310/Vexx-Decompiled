@@ -21,6 +21,9 @@ A template name (`begin__Q25x_std46list<...>Fv`) is not a C identifier. The sour
 the name with `_` for each other character, and tools/sym_fixups.json gets a pair for every
 object that uses it. The build must be up to date for this, because the objects are read.
 
+After --write, build and look at `git diff config/GJXP51/symbols.txt`: dtk knows some SDK
+functions by name and then renames their data and callees itself, but not in the sources.
+
 Everything is checked before the first file is written. Without --write nothing changes.
 
     python3 tools/names/rename.py                 # dry run
@@ -177,6 +180,9 @@ def rename_text(text, mapping, spell=safe):
 
 def rename_fixups(fixups, mapping, uses):
     """Return the new table: pairs point to the new names, and template names get their pairs."""
+    unseen = sorted(old for old, name in mapping.items() if safe(name) != name and not uses.get(old))
+    if unseen:
+        raise NameErrors("no compiled object contains %s: build first" % ", ".join(unseen))
     table = {}
     for obj, entries in fixups.items():
         table[obj] = []

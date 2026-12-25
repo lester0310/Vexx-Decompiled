@@ -252,8 +252,8 @@ float x_sin__Ff(float);
 void NarrateLink__5CGameFP6CActorPCce(CGame*, CActor*, const char*, ...);
 void LogWarning__5CGameFPCce(CGame*, const char*, ...);
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser*, void*, const CProperty*);
-int fn_800588B4(void* event, CTextFileParser*);                          // CLinkEvent::ParseProperty
-void fn_80059CCC(void* event);                                           // CLinkEvent::CLinkEvent
+int ParseProperty__10CLinkEventFR15CTextFileParser(void* event, CTextFileParser*);                          // CLinkEvent::ParseProperty
+void __ct__10CLinkEventFv(void* event);                                           // CLinkEvent::CLinkEvent
 const char* CActor_IdText(const CActor*);
 const char* CShadowManager_IsCollectingShadows(CGame*);
 CLevel* FindLevelByFileName__5CGameCFPCc(const CGame*, const char*);
@@ -696,7 +696,7 @@ void fn_80064184(const CSpawnLinkEvent* self, CActor*, CActor* source, CActor* t
 extern "C" {
 // 0x800644D0 (676 bytes): fn_800644D0
 const void* GetTrackingId__9CParticleCFv(const CParticle*);
-int fn_8009D2F8(const CParticle*, LinkVector3* normal);
+int Direction__9CParticleFR7vector3(const CParticle*, LinkVector3* normal);
 
 static inline void SetAngles(CActor* actor, float x, float y, float z) {
     LinkVector3& angles = EditAngles(actor);
@@ -734,7 +734,7 @@ void fn_800644D0(const CSpawnLinkEvent* self, CParticle* particle) {
         fn_80063C30(self, spawned, 0, 0);
         if (self->options & 2) {
             LinkVector3 normal;
-            if (fn_8009D2F8(particle, &normal)) {
+            if (Direction__9CParticleFR7vector3(particle, &normal)) {
                 float zero = 0.0f;
                 float length = x_sqrt__Ff(normal.x * normal.x + normal.z * normal.z);
                 float pitch = x_atan2__Fff(normal.y, length);
@@ -801,7 +801,7 @@ static inline void SetVector(LinkVector3& v, float x, float y, float z) {
 static inline void Clear(LinkVector3& v) { v.x = v.y = v.z = 0.0f; }
 void* fn_80064774(void* memory) {
     CParticleSpawnLinkEvent* self = static_cast<CParticleSpawnLinkEvent*>(memory);
-    fn_80059CCC(self);
+    __ct__10CLinkEventFv(self);
     char* empty = m_EmptyData__Q25x_std6string;
     self->vtable = lbl_802A9698;
     self->particle.data = empty;
@@ -825,12 +825,12 @@ void* fn_80064774(void* memory) {
 
 extern "C" {
 // 0x80064820 (724 bytes): fn_80064820
-void fn_80053ACC(void* particles, const void* type, const char* name, const LinkVector3* position);
+void SpawnParticle__18CParticleContainerFPCvPCcRC7vector3(void* particles, const void* type, const char* name, const LinkVector3* position);
 CParticle* SpawnParticle__6CActorFPCcQ26CActor24ParticleRelationshipTypeiiiiRC7vector3RC7radian3iUi(
     CActor*, const char* name, int relationship, int, int, int, int, const LinkVector3& offset, const LinkVector3& angles, int hotPoint,
     unsigned int);
 void fn_8008DB54(CParticle*, const LinkVector3& position, const LinkVector3& angles, float scale);
-void fn_8009AB04(CParticle*, const LinkVector3& position, const LinkVector3& angles, float scale);
+void Place__9CParticleFRC7vector3RC7radian3f(CParticle*, const LinkVector3& position, const LinkVector3& angles, float scale);
 void fn_8008DB00(CParticle*, const LinkVector3& velocity);
 void CParticle_AddVelocity(CParticle*, const LinkVector3& velocity);
 
@@ -850,7 +850,7 @@ void fn_80064820(CParticleSpawnLinkEvent* self, CActor*, CActor* source, CActor*
         if (!camera)
             return;
         LinkVector3 position = camera->position;
-        fn_80053ACC(level->particles, SpawnedType(target), self->particle.data, &position);
+        SpawnParticle__18CParticleContainerFPCvPCcRC7vector3(level->particles, SpawnedType(target), self->particle.data, &position);
     } else {
         int second = (self->options & 2) != 0;
         if (self->hotPoint == -1 && !self->hotPointName.IsEmpty())
@@ -866,7 +866,7 @@ void fn_80064820(CParticleSpawnLinkEvent* self, CActor*, CActor* source, CActor*
                 if (IsLoose(particle))
                     fn_8008DB54(particle, source->position, Angles(source), source->scaleFactor);
                 else
-                    fn_8009AB04(particle, source->position, Angles(source), source->scaleFactor);
+                    Place__9CParticleFRC7vector3RC7radian3f(particle, source->position, Angles(source), source->scaleFactor);
             }
             if (self->addSourceVelocity) {
                 if (IsLoose(particle))
@@ -1007,7 +1007,7 @@ void fn_80064AF4(const CParticleSpawnLinkEvent* self, CParticle* particle) {
             if (IsLoose(spawned))
                 fn_8008DB54(spawned, particle->startPosition, particle->startAngles, particle->scaleFactor);
             else
-                fn_8009AB04(spawned, particle->startPosition, particle->startAngles, particle->scaleFactor);
+                Place__9CParticleFRC7vector3RC7radian3f(spawned, particle->startPosition, particle->startAngles, particle->scaleFactor);
         }
         if (self->addSourceVelocity) {
             if (IsLoose(spawned))
@@ -1819,7 +1819,7 @@ struct CLinkEventToChangeCamera : CLinkEvent {
 
 // CLinkEventToChangeCamera::CLinkEventToChangeCamera
 CLinkEventToChangeCamera* fn_80066FB8(CLinkEventToChangeCamera* self) {
-    fn_80059CCC(self);
+    __ct__10CLinkEventFv(self);
     self->field2C = 0;
     self->field30 = 0;
     self->field34 = 1.0f;
@@ -3253,7 +3253,7 @@ int fn_80069B3C(CCalculatorLinkEvent* self, CTextFileParser* parser) {
     } else if (fn_80045EFC(&self->history, parser, &lbl_8025FF14[0], &lbl_8025FF18[0])) {
         parsed = 1;
     } else {
-        parsed = fn_800588B4(self, parser);
+        parsed = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
     }
     return parsed;
 }
@@ -3277,7 +3277,7 @@ extern const char lbl_802A8FD8[];
 void* fn_80082E20(LinkTextId*);
 
 void* fn_80069C5C(CWidgetLinkEvent* self) {
-    fn_80059CCC(self);
+    __ct__10CLinkEventFv(self);
     self->vtable = lbl_802A8FD8;
     self->text.data = m_EmptyData__Q25x_std6string;
     fn_80082E20(&self->textId);
@@ -3405,7 +3405,7 @@ int fn_80069FCC(CWidgetLinkEvent* self, CTextFileParser* parser) {
         ReadColor(parser, self->background);
         parsed = 1;
     } else {
-        parsed = fn_800588B4(self, parser);
+        parsed = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
     }
     return parsed;
 }
@@ -3861,7 +3861,7 @@ int fn_8006ABC8(CMorphLinkEvent* self, CTextFileParser* parser) {
         } else if (parser->GetInteger("R", &frames)) {
             self->times[2] = frames;
         } else {
-            parsed = fn_800588B4(self, parser);
+            parsed = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
         }
     }
     return parsed;

@@ -3,7 +3,7 @@ extern void* m_EmptyData__Q25x_std6string;
 extern void* lbl_802B3E00;
 extern const float lbl_80276A50;
 
-void fn_80059CCC(void*);
+void __ct__10CLinkEventFv(void*);
 void fn_80082E20(void*);
 
 struct TargetClass {
@@ -21,7 +21,7 @@ struct TargetClass {
 };
 
 TargetClass* fn_801630B4(TargetClass* self) {
-    fn_80059CCC(self);
+    __ct__10CLinkEventFv(self);
     self->vtable = &lbl_802B3E00;
     self->str_data = m_EmptyData__Q25x_std6string;
     fn_80082E20(&self->sub_38);

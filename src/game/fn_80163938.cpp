@@ -4,7 +4,7 @@ extern void* lbl_802767C0;
 extern void* _g_Game;
 
 int GetProperty__15CTextFileParserFPvPC9CProperty(void*, void*, void*);
-int fn_800588B4(void*, void*);
+int ParseProperty__10CLinkEventFR15CTextFileParser(void*, void*);
 const char* DataFileName__5CGameCFPCc(void*, const char*);
 void __as__Q25x_std6stringFPCc(void*, const char*);
 void fn_800437CC(void*);
@@ -25,7 +25,7 @@ int fn_80163938(char* self, char* parser) {
             fn_800437CC(str);
         }
     } else {
-        ret = fn_800588B4(self, parser);
+        ret = ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
     }
     return ret;
 }

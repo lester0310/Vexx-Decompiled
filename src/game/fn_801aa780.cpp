@@ -7,8 +7,8 @@ extern const float lbl_80280B20;
 extern const Curve lbl_80280AAC;
 
 void* fn_800D2ACC(void*);
-void* fn_80075208(void*, int, int, int);
-void* fn_80075280(void*, int, int);
+void* GetBaseTextureStageFromMaterial__16CMaterialManagerCFiii(void*, int, int, int);
+void* GetBaseRenderStageFromMaterial__16CMaterialManagerCFii(void*, int, int);
 float x_ceil__Ff(float);
 
 void fn_801AA780(char* self) {
@@ -40,7 +40,7 @@ void fn_801AA780(char* self) {
     float den = (float)(ticksPerUnit * unitsPerCycle * cycleCount);
     float phase = (ticks + num) / den;
 
-    char* mat = (char*)fn_80075208(_g_pMaterialManager, materialId, 0, 0);
+    char* mat = (char*)GetBaseTextureStageFromMaterial__16CMaterialManagerCFiii(_g_pMaterialManager, materialId, 0, 0);
 
     float offset = phase + 0.5f;
     *(short*)(mat + 20) = 1;
@@ -63,7 +63,7 @@ void fn_801AA780(char* self) {
     float v2 = curve.samples[(idx + 1) % 24];
     float finalVal = frac * (v2 - v1) + v1;
 
-    char* matInfo = (char*)fn_80075280(_g_pMaterialManager, materialId, 0);
+    char* matInfo = (char*)GetBaseRenderStageFromMaterial__16CMaterialManagerCFii(_g_pMaterialManager, materialId, 0);
     if (*(short*)(matInfo + 8) > 1) {
         char* sub = *(char**)(matInfo + 12);
         if (sub != 0) {

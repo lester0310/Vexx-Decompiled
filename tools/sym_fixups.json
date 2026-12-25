@@ -439,7 +439,7 @@
   ],
   [
    "_._10Visibility",
-   "fn_80083EE8"
+   "__dt__11CVisibilityFv"
   ],
   [
    "_._11PlainParser",
@@ -455,7 +455,7 @@
   ],
   [
    "_._4View",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "_._7Strings",
@@ -463,7 +463,7 @@
   ],
   [
    "_._9Particles",
-   "fn_80052FE8"
+   "__dt__18CParticleContainerFv"
   ],
   [
    "__builtin_new",
@@ -503,11 +503,11 @@
   ],
   [
    "__11LevelObjectPCc",
-   "fn_80046F80"
+   "__ct__6CLevelFPCc"
   ],
   [
    "_._11LevelObject",
-   "fn_80048D54"
+   "__dt__6CLevelFv"
   ],
   [
    "_vt.11LevelObject",
@@ -551,7 +551,7 @@
   ],
   [
    "_._14FragmentObject",
-   "fn_80052BA0"
+   "__dt__15CLevelFragmentsFv"
   ],
   [
    "__14FragmentObject",
@@ -559,7 +559,7 @@
   ],
   [
    "__9ParticlesP5Level",
-   "fn_80053A0C"
+   "__ct__18CParticleContainerFP6CLevel"
   ],
   [
    "_._14PropTreeObject",
@@ -579,11 +579,11 @@
   ],
   [
    "_._16PostEffectObject",
-   "fn_8007B490"
+   "__dt__12CPostEffectsFv"
   ],
   [
    "__16PostEffectObject",
-   "fn_8007B45C"
+   "__ct__12CPostEffectsFv"
   ],
   [
    "_._17PerformanceObject",
@@ -853,47 +853,47 @@
   ],
   [
    "ActivateMaterial__16CMaterialManageriifPC10CAnimTimer",
-   "fn_80074EC0"
+   "ActivateMaterial__16CMaterialManagerFiifPC10CAnimTimer"
   ],
   [
    "AllocRenderTargetTexture__16CMaterialManager",
-   "fn_800740E4"
+   "AllocRenderTargetTexture__16CMaterialManagerFv"
   ],
   [
    "ComputeSortKey__13CBaseMaterial",
-   "fn_80074C94"
+   "ComputeSortKey__13CBaseMaterialFv"
   ],
   [
    "DeleteTexture__16CMaterialManageri",
-   "fn_800755B4"
+   "DeleteTexture__16CMaterialManagerFi"
   ],
   [
    "FindTextureSlot__16CMaterialManager",
-   "fn_800753E0"
+   "FindTextureSlot__16CMaterialManagerFv"
   ],
   [
    "FlushMaterialsMarkedAsKilled__16CMaterialManageri",
-   "fn_80072A70"
+   "FlushMaterialsMarkedAsKilled__16CMaterialManagerFi"
   ],
   [
    "HandleEndOfFrame__16CMaterialManager",
-   "fn_800756F8"
+   "HandleEndOfFrame__16CMaterialManagerFv"
   ],
   [
    "Light__16CMaterialManagerPC7matrix49mesh_type",
-   "fn_800756DC"
+   "Light__16CMaterialManagerFPC7matrix49mesh_type"
   ],
   [
    "LoadCasterShader__16CMaterialManagerUx9mesh_type",
-   "fn_800756CC"
+   "LoadCasterShader__16CMaterialManagerFUl9mesh_type"
   ],
   [
    "LoadShader__16CMaterialManagerUx9mesh_type",
-   "fn_800756C0"
+   "LoadShader__16CMaterialManagerFUl9mesh_type"
   ],
   [
    "LoadShadowedShader__16CMaterialManagerUx9mesh_type",
-   "fn_800756D4"
+   "LoadShadowedShader__16CMaterialManagerFUl9mesh_type"
   ],
   [
    "Load__12CBaseTexturePCci",
@@ -901,7 +901,7 @@
   ],
   [
    "Load__13CBaseMaterialR3IffiiPCi9mesh_type",
-   "fn_80072678"
+   "Load__13CBaseMaterialFR3IffiiPCi9mesh_type"
   ],
   [
    "Load__16CBaseRenderStageR3IffiiPCi9mesh_type",
@@ -909,39 +909,39 @@
   ],
   [
    "OverrideShaderOnSkybox__16CMaterialManageri",
-   "fn_800756C8"
+   "OverrideShaderOnSkybox__16CMaterialManagerFi"
   ],
   [
    "PostActivate__16CMaterialManager",
-   "fn_800756E8"
+   "PostActivate__16CMaterialManagerFv"
   ],
   [
    "PreActivate__16CMaterialManager",
-   "fn_800756E4"
+   "PreActivate__16CMaterialManagerFv"
   ],
   [
    "ReferenceTexture__16CMaterialManageri",
-   "fn_80075698"
+   "ReferenceTexture__16CMaterialManagerFi"
   ],
   [
    "SetDefault__13CBaseMaterial",
-   "fn_8007283C"
+   "SetDefault__13CBaseMaterialFv"
   ],
   [
    "SetTextureIndex__13CBaseMaterialiii",
-   "fn_80074BBC"
+   "SetTextureIndex__13CBaseMaterialFiii"
   ],
   [
    "UpdateMaterial__16CMaterialManageriifPC10CAnimTimer",
-   "fn_80074FD0"
+   "UpdateMaterial__16CMaterialManagerFiifPC10CAnimTimer"
   ],
   [
    "_._12CBaseTexture",
-   "fn_80071464"
+   "__dt__12CBaseTextureFv"
   ],
   [
    "_._13CBaseMaterial",
-   "fn_80074A20"
+   "__dt__13CBaseMaterialFv"
   ],
   [
    "_._14CShadowManager",
@@ -949,11 +949,11 @@
   ],
   [
    "_._16CBaseRenderStage",
-   "fn_80074838"
+   "__dt__16CBaseRenderStageFv"
   ],
   [
    "_._16CMaterialManager",
-   "fn_80074CA0"
+   "__dt__16CMaterialManagerFv"
   ],
   [
    "_._8x_bitmap",
@@ -961,15 +961,15 @@
   ],
   [
    "__12CBaseTextureP13CMeshResource",
-   "fn_80074588"
+   "__ct__12CBaseTextureFP13CMeshResource"
   ],
   [
    "__12CBaseTextureP8x_bitmap",
-   "fn_800745F4"
+   "__ct__12CBaseTextureFP8x_bitmap"
   ],
   [
    "__13CBaseMateriali",
-   "fn_800749A0"
+   "__ct__13CBaseMaterialFi"
   ],
   [
    "__14CShadowManager",
@@ -977,11 +977,11 @@
   ],
   [
    "__16CBaseRenderStage",
-   "fn_80074804"
+   "__ct__16CBaseRenderStageFv"
   ],
   [
    "__16CMaterialManager",
-   "fn_80072914"
+   "__ct__16CMaterialManagerFv"
   ],
   [
    "__builtin_new",
@@ -993,11 +993,11 @@
   ],
   [
    "__eq__C13CBaseMaterialRC13CBaseMaterial",
-   "fn_80074AF4"
+   "__eq__13CBaseMaterialCFRC13CBaseMaterial"
   ],
   [
    "__eq__C16CBaseRenderStageRC16CBaseRenderStage",
-   "fn_800748F8"
+   "__eq__16CBaseRenderStageCFRC16CBaseRenderStage"
   ],
   [
    "_vt.11CPS2Texture",
@@ -1085,7 +1085,7 @@
   ],
   [
    "DeferredAllocMatrices__16CMaterialManageri",
-   "fn_800750FC"
+   "DeferredAllocMatrices__16CMaterialManagerFi"
   ],
   [
    "_._12MorphHandles",
@@ -1337,19 +1337,19 @@
   ],
   [
    "PostRender__22CStreamingVideoManager",
-   "fn_80084594"
+   "PostRender__22CStreamingVideoManagerFv"
   ],
   [
    "PreRender__22CStreamingVideoManager",
-   "fn_80084590"
+   "PreRender__22CStreamingVideoManagerFv"
   ],
   [
    "_._22CStreamingVideoManager",
-   "fn_80084310"
+   "__dt__22CStreamingVideoManagerFv"
   ],
   [
    "__22CStreamingVideoManager",
-   "fn_800842C8"
+   "__ct__22CStreamingVideoManagerFv"
   ],
   [
    "__builtin_vec_new",
@@ -1507,15 +1507,15 @@
   ],
   [
    "_._17CFullscreenEffect",
-   "fn_8007BCE4"
+   "__dt__Q215CPostProcessing17CFullscreenEffectFv"
   ],
   [
    "__31CPrismEdgedBlurFullscreenEffect",
-   "fn_8007CA94"
+   "__ct__31CPrismEdgedBlurFullscreenEffectFv"
   ],
   [
    "_._31CPrismEdgedBlurFullscreenEffect",
-   "fn_8007CAF8"
+   "__dt__31CPrismEdgedBlurFullscreenEffectFv"
   ],
   [
    "_vt.31CPrismEdgedBlurFullscreenEffect",
@@ -1523,27 +1523,27 @@
   ],
   [
    "PreRender__31CPrismEdgedBlurFullscreenEffect",
-   "fn_8007CB28"
+   "PreRender__31CPrismEdgedBlurFullscreenEffectFv"
   ],
   [
    "PostRender__31CPrismEdgedBlurFullscreenEffect",
-   "fn_8007CBA0"
+   "PostRender__31CPrismEdgedBlurFullscreenEffectFv"
   ],
   [
    "Clear__31CPrismEdgedBlurFullscreenEffect",
-   "fn_8007CC04"
+   "Clear__31CPrismEdgedBlurFullscreenEffectFv"
   ],
   [
    "Display__31CPrismEdgedBlurFullscreenEffect",
-   "fn_8007C52C"
+   "Display__31CPrismEdgedBlurFullscreenEffectFv"
   ],
   [
    "__27CRadialBlurFullscreenEffect",
-   "fn_8007D124"
+   "__ct__27CRadialBlurFullscreenEffectFv"
   ],
   [
    "_._27CRadialBlurFullscreenEffect",
-   "fn_8007D188"
+   "__dt__27CRadialBlurFullscreenEffectFv"
   ],
   [
    "_vt.27CRadialBlurFullscreenEffect",
@@ -1551,27 +1551,27 @@
   ],
   [
    "PreRender__27CRadialBlurFullscreenEffect",
-   "fn_8007D1B8"
+   "PreRender__27CRadialBlurFullscreenEffectFv"
   ],
   [
    "PostRender__27CRadialBlurFullscreenEffect",
-   "fn_8007D230"
+   "PostRender__27CRadialBlurFullscreenEffectFv"
   ],
   [
    "Clear__27CRadialBlurFullscreenEffect",
-   "fn_8007D294"
+   "Clear__27CRadialBlurFullscreenEffectFv"
   ],
   [
    "Display__27CRadialBlurFullscreenEffect",
-   "fn_8007CC5C"
+   "Display__27CRadialBlurFullscreenEffectFv"
   ],
   [
    "__25CSuckHoleFullscreenEffectf",
-   "fn_8007D2EC"
+   "__ct__25CSuckHoleFullscreenEffectFff"
   ],
   [
    "_._25CSuckHoleFullscreenEffect",
-   "fn_8007D890"
+   "__dt__25CSuckHoleFullscreenEffectFv"
   ],
   [
    "_vt.25CSuckHoleFullscreenEffect",
@@ -1579,39 +1579,39 @@
   ],
   [
    "PreRender__25CSuckHoleFullscreenEffect",
-   "fn_8007D990"
+   "PreRender__25CSuckHoleFullscreenEffectFv"
   ],
   [
    "PostRender__25CSuckHoleFullscreenEffect",
-   "fn_8007DB9C"
+   "PostRender__25CSuckHoleFullscreenEffectFv"
   ],
   [
    "Set__25CSuckHoleFullscreenEffecti",
-   "fn_8007DDA8"
+   "Set__25CSuckHoleFullscreenEffectFQ315CPostProcessing7CEffect11EffectState"
   ],
   [
    "Clear__25CSuckHoleFullscreenEffect",
-   "fn_8007DE6C"
+   "Clear__25CSuckHoleFullscreenEffectFv"
   ],
   [
    "Display__25CSuckHoleFullscreenEffect",
-   "fn_8007DE68"
+   "Display__25CSuckHoleFullscreenEffectFv"
   ],
   [
    "Reset__25CSuckHoleFullscreenEffect",
-   "fn_8007D648"
+   "Reset__25CSuckHoleFullscreenEffectFv"
   ],
   [
    "SetCoordinateTarget__25CSuckHoleFullscreenEffectffi",
-   "fn_8007DDB0"
+   "SetCoordinateTarget__25CSuckHoleFullscreenEffectFffi"
   ],
   [
    "__26CWaterWarpFullscreenEffect",
-   "fn_8007DE70"
+   "__ct__26CWaterWarpFullscreenEffectFv"
   ],
   [
    "_._26CWaterWarpFullscreenEffect",
-   "fn_8007E70C"
+   "__dt__26CWaterWarpFullscreenEffectFv"
   ],
   [
    "_vt.26CWaterWarpFullscreenEffect",
@@ -1619,23 +1619,23 @@
   ],
   [
    "PreRender__26CWaterWarpFullscreenEffect",
-   "fn_8007E188"
+   "PreRender__26CWaterWarpFullscreenEffectFv"
   ],
   [
    "PostRender__26CWaterWarpFullscreenEffect",
-   "fn_8007E390"
+   "PostRender__26CWaterWarpFullscreenEffectFv"
   ],
   [
    "Clear__26CWaterWarpFullscreenEffect",
-   "fn_8007E7E4"
+   "Clear__26CWaterWarpFullscreenEffectFv"
   ],
   [
    "Update__26CWaterWarpFullscreenEffect",
-   "fn_8007E588"
+   "Update__26CWaterWarpFullscreenEffectFv"
   ],
   [
    "_._4view",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ]
  ],
  "path.o": [
@@ -1847,15 +1847,15 @@
   ],
   [
    "__13CLightManager",
-   "fn_800708D8"
+   "__ct__21CAmbientVolumeManagerFv"
   ],
   [
    "Reset__13CLightManager",
-   "fn_800709E0"
+   "DefaultVolume__21CAmbientVolumeManagerFv"
   ],
   [
    "_._13CLightManager",
-   "fn_80070AF8"
+   "__dt__21CAmbientVolumeManagerFv"
   ],
   [
    "SetPosition__13CLightManager",
@@ -1887,35 +1887,35 @@
   ],
   [
    "CreateByParsing__9CMaterialR15CTextFileParser",
-   "fn_80070C98"
+   "CreateByParsing__9CMaterialFR15CTextFileParser"
   ],
   [
    "_._9CMaterial",
-   "fn_80070EEC"
+   "__dt__9CMaterialFv"
   ],
   [
    "__9CMaterialPCc",
-   "fn_80070F60"
+   "__ct__9CMaterialFPCc"
   ],
   [
    "ParseProperty__9CMaterialR15CTextFileParser",
-   "fn_80070FE4"
+   "ParseProperty__9CMaterialFR15CTextFileParser"
   ],
   [
    "Apply__9CMaterialR6CActorT1",
-   "fn_80071034"
+   "Apply__9CMaterialFR6CActorR6CActor"
   ],
   [
    "Apply2__9CMaterialRC6CActorR6CActor",
-   "fn_80071038"
+   "Apply2__9CMaterialCFR6CActorR6CActor"
   ],
   [
    "__10CMaterials",
-   "fn_80071118"
+   "__ct__10CMaterialsFv"
   ],
   [
    "_._10CMaterials",
-   "fn_8007114C"
+   "__dt__10CMaterialsFv"
   ],
   [
    "__Q25x_std14materials_baseRCQ25x_std9allocator",
@@ -1941,15 +1941,15 @@
   ],
   [
    "__13CLightManager",
-   "fn_800708D8"
+   "__ct__21CAmbientVolumeManagerFv"
   ],
   [
    "Reset__13CLightManager",
-   "fn_800709E0"
+   "DefaultVolume__21CAmbientVolumeManagerFv"
   ],
   [
    "_._13CLightManager",
-   "fn_80070AF8"
+   "__dt__21CAmbientVolumeManagerFv"
   ],
   [
    "SetPosition__13CLightManager",
@@ -1981,35 +1981,35 @@
   ],
   [
    "CreateByParsing__9CMaterialR15CTextFileParser",
-   "fn_80070C98"
+   "CreateByParsing__9CMaterialFR15CTextFileParser"
   ],
   [
    "_._9CMaterial",
-   "fn_80070EEC"
+   "__dt__9CMaterialFv"
   ],
   [
    "__9CMaterialPCc",
-   "fn_80070F60"
+   "__ct__9CMaterialFPCc"
   ],
   [
    "ParseProperty__9CMaterialR15CTextFileParser",
-   "fn_80070FE4"
+   "ParseProperty__9CMaterialFR15CTextFileParser"
   ],
   [
    "Apply__9CMaterialR6CActorT1",
-   "fn_80071034"
+   "Apply__9CMaterialFR6CActorR6CActor"
   ],
   [
    "Apply2__9CMaterialRC6CActorR6CActor",
-   "fn_80071038"
+   "Apply2__9CMaterialCFR6CActorR6CActor"
   ],
   [
    "__10CMaterials",
-   "fn_80071118"
+   "__ct__10CMaterialsFv"
   ],
   [
    "_._10CMaterials",
-   "fn_8007114C"
+   "__dt__10CMaterialsFv"
   ],
   [
    "__Q25x_std14materials_baseRCQ25x_std9allocator",
@@ -2537,7 +2537,7 @@
   ],
   [
    "_._4view",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "_._3Iff",
@@ -3927,7 +3927,7 @@
   ],
   [
    "_._6Effect",
-   "fn_8007BC2C"
+   "__dt__Q215CPostProcessing7CEffectFv"
   ],
   [
    "_._14CShimmerEffect",
@@ -3967,7 +3967,7 @@
   ],
   [
    "End__6Effect",
-   "fn_8007BCAC"
+   "PostRenderAfterOverlays__Q215CPostProcessing7CEffectFv"
   ],
   [
    "GetOpaque__15CSnapshotEffect",
@@ -4399,7 +4399,7 @@
  "screen_sprite.o": [
   [
    "_._4view",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "platform_render_counter_plus_equal",
@@ -4440,14 +4440,6 @@
   [
    "platform_ctype_offset",
    "_ctype_[1]"
-  ],
-  [
-   "__umoddi3",
-   "fn_8003F49C"
-  ],
-  [
-   "__udivdi3",
-   "fn_8003EF84"
   ]
  ],
  "game_main_loop.o": [
@@ -4799,7 +4791,7 @@
  "view_math_suite.o": [
   [
    "Pivot__4viewQ24view6systemQ24view4axisf",
-   "fn_8000EAD0"
+   "Pivot__4viewFQ24view6systemQ24view4axisf"
   ],
   [
    "Clean__4view",
@@ -4817,19 +4809,19 @@
   ],
   [
    "GetProjection__4viewRfN31",
-   "fn_8000F944"
+   "GetProjection__4viewFRfRfRfRf"
   ],
   [
    "GetViewPlanes__4viewQ24view6systemR7vector3RfT2T3T2T3T2T3T2T3T2T3",
-   "fn_8000FAF0"
+   "GetViewPlanes__4viewFQ24view6systemR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3Rf"
   ],
   [
    "GetScreenRay__4viewQ24view6systemffR7vector3",
-   "fn_80010060"
+   "GetScreenRay__4viewFQ24view6systemffR7vector3"
   ],
   [
    "GetViewEdges__4viewQ24view6systemR7vector3N32",
-   "fn_8001020C"
+   "GetViewEdges__4viewFQ24view6systemR7vector3R7vector3R7vector3R7vector3"
   ]
  ],
  "view_box_tests.o": [
@@ -4843,23 +4835,23 @@
   ],
   [
    "GetProjection__4viewRfN31",
-   "fn_8000F944"
+   "GetProjection__4viewFRfRfRfRf"
   ],
   [
    "GetViewPlanes__4viewQ24view6systemR7vector3RfT2T3T2T3T2T3T2T3T2T3",
-   "fn_8000FAF0"
+   "GetViewPlanes__4viewFQ24view6systemR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7vector3Rf"
   ],
   [
    "GetScreenRay__4viewQ24view6systemffR7vector3",
-   "fn_80010060"
+   "GetScreenRay__4viewFQ24view6systemffR7vector3"
   ],
   [
    "GetViewEdges__4viewQ24view6systemR7vector3N32",
-   "fn_8001020C"
+   "GetViewEdges__4viewFQ24view6systemR7vector3R7vector3R7vector3R7vector3"
   ],
   [
    "OrientedBBoxInView__4viewR7vector3P7vector3",
-   "fn_800106A0"
+   "OrientedBBoxInView__4viewFR7vector3P7vector3"
   ]
  ],
  "view_horizontal_look.o": [
@@ -4875,11 +4867,11 @@
  "view_orientation_matrices.o": [
   [
    "LookAt__4viewRC7vector3N21i",
-   "fn_8000F160"
+   "LookAt__4viewFRC7vector3RC7vector3RC7vector3i"
   ],
   [
    "SetMatrix__4viewRC7matrix4",
-   "fn_8000F3B8"
+   "SetMatrix__4viewFRC7matrix4"
   ],
   [
    "GetW2VMatrix__4viewR7matrix4",
@@ -4895,7 +4887,7 @@
   ],
   [
    "GetProjection__4viewRfN31",
-   "fn_8000F944"
+   "GetProjection__4viewFRfRfRfRf"
   ]
  ],
  "view_screen_ray_and_edges.o": [
@@ -4909,37 +4901,37 @@
   ],
   [
    "GetProjection__4viewRfN31",
-   "fn_8000F944"
+   "GetProjection__4viewFRfRfRfRf"
   ],
   [
    "GetScreenRay__4viewQ24view6systemffR7vector3",
-   "fn_80010060"
+   "GetScreenRay__4viewFQ24view6systemffR7vector3"
   ],
   [
    "GetViewEdges__4viewQ24view6systemR7vector3N32",
-   "fn_8001020C"
+   "GetViewEdges__4viewFQ24view6systemR7vector3R7vector3R7vector3R7vector3"
   ],
   [
    "SphereInView__4viewQ24view6systemRC7vector3f",
-   "fn_80010508"
+   "SphereInView__4viewFQ24view6systemRC7vector3f"
   ]
  ],
  "view_bbox_in_view.o": [
   [
    "GetProjection__4viewRfN31",
-   "fn_8000F944"
+   "GetProjection__4viewFRfRfRfRf"
   ],
   [
    "GetScreenRay__4viewQ24view6systemffR7vector3",
-   "fn_80010060"
+   "GetScreenRay__4viewFQ24view6systemffR7vector3"
   ],
   [
    "OrientedBBoxInView__4viewR7vector3P7vector3",
-   "fn_800106A0"
+   "OrientedBBoxInView__4viewFR7vector3P7vector3"
   ],
   [
    "BBoxInView__4viewRC7vector3T1",
-   "fn_80010FAC"
+   "BBoxInView__4viewFRC7vector3RC7vector3"
   ]
  ],
  "fn_801ad038.o": [
@@ -5371,15 +5363,15 @@
   ],
   [
    "Clear__11accum_timer",
-   "fn_8000D3E8"
+   "Clear__11accum_timerFv"
   ],
   [
    "StartTiming__11accum_timer",
-   "fn_8000D42C"
+   "StartTiming__11accum_timerFv"
   ],
   [
    "EndTiming__11accum_timer",
-   "fn_8000D460"
+   "EndTiming__11accum_timerFv"
   ]
  ],
  "platform_gc_dvd_subsystem_suite.o": [
@@ -5398,10 +5390,6 @@
   [
    "x_printf",
    "x_printf__FPCce"
-  ],
-  [
-   "DVDClose",
-   "fn_800219BC"
   ],
   [
    "fn_8022108C",
@@ -5967,7 +5955,7 @@
   ],
   [
    "_._4view",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ]
  ],
  "cvexxtextmessage_assignandformattext.o": [
@@ -6882,7 +6870,7 @@
   ],
   [
    "_._13CMaterialList",
-   "fn_8007114C"
+   "__dt__10CMaterialsFv"
   ]
  ],
  "camera_behavior_follow.o": [
@@ -6912,7 +6900,7 @@
   ],
   [
    "_._4view",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "__14LocalPointListRCQ25x_std9allocator",
@@ -7266,10 +7254,6 @@
   [
    "__shl2i",
    "thunk_FUN_8003e394"
-  ],
-  [
-   "__shr2u",
-   "fn_800048E8"
   ]
  ],
  "sdk_thp_audio.o": [
@@ -7473,7 +7457,7 @@
   ],
   [
    "_._4view",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "__static_initialization_and_destruction_0",
@@ -7690,11 +7674,11 @@
   ],
   [
    "_._6CLevel",
-   "fn_80048D54"
+   "__dt__6CLevelFv"
   ],
   [
    "__6CLevelPCc",
-   "fn_80046F80"
+   "__ct__6CLevelFPCc"
   ],
   [
    "_._9ActorList",
@@ -7780,7 +7764,7 @@
   ],
   [
    "_._21CParticleSystemMemory",
-   "fn_800A4638"
+   "__dt__21CParticleSystemMemoryFv"
   ],
   [
    "__21CParticleSystemMemory",
@@ -7788,11 +7772,11 @@
   ],
   [
    "_._5CGame",
-   "fn_800401C4"
+   "__dt__5CGameFv"
   ],
   [
    "__5CGamePCc",
-   "fn_8003FE5C"
+   "__ct__5CGameFPCc"
   ],
   [
    "__10CVexxDeityPCcT1",
@@ -7804,11 +7788,11 @@
   ],
   [
    "__13CGameSettings",
-   "fn_80044A4C"
+   "__ct__13CGameSettingsFv"
   ],
   [
    "__9CPathNode",
-   "fn_8007934C"
+   "__ct__9CPathNodeFv"
   ],
   [
    "__13CPathNodeLink",
@@ -7832,7 +7816,7 @@
   ],
   [
    "__8CNavData",
-   "fn_80076200"
+   "__ct__8CNavDataFv"
   ],
   [
    "__8CNavLink",
@@ -7840,7 +7824,7 @@
   ],
   [
    "__8CNavNode",
-   "fn_80076E98"
+   "__ct__8CNavNodeFv"
   ],
   [
    "__9CGeometryPCciScPCv",
@@ -7852,7 +7836,7 @@
   ],
   [
    "substr__CQ25x_std6stringUiUi",
-   "fn_80015058"
+   "substr__Q25x_std6stringCFUiUi"
   ],
   [
    "__apl__Q25x_std6stringPCc",
@@ -7868,7 +7852,7 @@
   ],
   [
    "compare__CQ25x_std6stringUiUiPCc",
-   "fn_80015294"
+   "compare__Q25x_std6stringCFUiUiPCc"
   ],
   [
    "find__CQ25x_std6stringPCcUi",
@@ -9733,27 +9717,27 @@
   ],
   [
    "Load__16CMaterialManagerR3IffP13CMaterialListPCQ25x_std7stringsP13CMeshResource9mesh_typeP11CAnimTimers",
-   "fn_80072F58"
+   "Load__16CMaterialManagerFR3IffP13CMaterialListPCQ25x_std7stringsP13CMeshResource9mesh_typePQ25x_std56vector<P10CAnimTimer,Q25x_std24allocator<P10CAnimTimer>>"
   ],
   [
    "DeferredBegin__16CMaterialManagerPC19CDeferredRenderBasei",
-   "fn_80073B48"
+   "DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei"
   ],
   [
    "DeferredEnd__16CMaterialManager",
-   "fn_80073C78"
+   "DeferredEnd__16CMaterialManagerFv"
   ],
   [
    "GetTextureFromMaterial__C16CMaterialManageriii",
-   "fn_80073E90"
+   "GetTextureFromMaterial__16CMaterialManagerCFiii"
   ],
   [
    "LoadTexture__16CMaterialManagerPCcP13CMeshResourcei",
-   "fn_80073FB4"
+   "LoadTexture__16CMaterialManagerFPCcP13CMeshResourcei"
   ],
   [
    "Load__16CMaterialManagerR3IffPPiPiPCQ25x_std7stringsP13CMeshResource9mesh_type",
-   "fn_80072B88"
+   "Load__16CMaterialManagerFR3IffPPiPiPCQ25x_std7stringsP13CMeshResource9mesh_type"
   ],
   [
    "Update__11CUVModifier",
@@ -9761,15 +9745,15 @@
   ],
   [
    "_._12CBaseTexture",
-   "fn_80071464"
+   "__dt__12CBaseTextureFv"
   ],
   [
    "GetFrameInfo__C12CBaseTexturefPC10CAnimTimerRiT3Rf",
-   "fn_800715D4"
+   "GetFrameInfo__12CBaseTextureCFfPC10CAnimTimerRiRiRf"
   ],
   [
    "Load__12CBaseTexturePPCci",
-   "fn_800717C0"
+   "Load__12CBaseTextureFPPci"
   ],
   [
    "Load__12CBaseTexturePCci",
@@ -9777,19 +9761,19 @@
   ],
   [
    "LoadedCallback__12CBaseTexturePv",
-   "fn_80071C70"
+   "LoadedCallback__12CBaseTextureFPv"
   ],
   [
    "Activate__12CBaseTextureifPC10CAnimTimeri",
-   "fn_80071D64"
+   "Activate__12CBaseTextureFifPC10CAnimTimeri"
   ],
   [
    "__17CBaseTextureStage",
-   "fn_80071FCC"
+   "__ct__17CBaseTextureStageFv"
   ],
   [
    "__eq__C17CBaseTextureStageRC17CBaseTextureStage",
-   "fn_80072040"
+   "__eq__17CBaseTextureStageCFRC17CBaseTextureStage"
   ],
   [
    "Load__17CBaseTextureStageR3IffiiPCi",
@@ -9801,103 +9785,103 @@
   ],
   [
    "Load__13CBaseMaterialR3IffiiPCi9mesh_type",
-   "fn_80072678"
+   "Load__13CBaseMaterialFR3IffiiPCi9mesh_type"
   ],
   [
    "SetDefault__13CBaseMaterial",
-   "fn_8007283C"
+   "SetDefault__13CBaseMaterialFv"
   ],
   [
    "__16CMaterialManager",
-   "fn_80072914"
+   "__ct__16CMaterialManagerFv"
   ],
   [
    "FlushMaterialsMarkedAsKilled__16CMaterialManageri",
-   "fn_80072A70"
+   "FlushMaterialsMarkedAsKilled__16CMaterialManagerFi"
   ],
   [
    "AllocRenderTargetTexture__16CMaterialManager",
-   "fn_800740E4"
+   "AllocRenderTargetTexture__16CMaterialManagerFv"
   ],
   [
    "DeleteShader__16CMaterialManageri",
-   "fn_800741C4"
+   "DeleteShader__16CMaterialManagerFi"
   ],
   [
    "DeleteShadowedShader__16CMaterialManageri",
-   "fn_8007427C"
+   "DeleteShadowedShader__16CMaterialManagerFi"
   ],
   [
    "DeleteCasterShader__16CMaterialManageri",
-   "fn_80074334"
+   "DeleteCasterShader__16CMaterialManagerFi"
   ],
   [
    "AllTexturesLoaded__16CMaterialManagerP13CMaterialList",
-   "fn_800743EC"
+   "AllTexturesLoaded__16CMaterialManagerFP13CMaterialList"
   ],
   [
    "__12CBaseTextureP13CMeshResource",
-   "fn_80074588"
+   "__ct__12CBaseTextureFP13CMeshResource"
   ],
   [
    "__12CBaseTextureP8x_bitmap",
-   "fn_800745F4"
+   "__ct__12CBaseTextureFP8x_bitmap"
   ],
   [
    "Bitmap__12CBaseTexturei",
-   "fn_80074678"
+   "Bitmap__12CBaseTextureFi"
   ],
   [
    "CreateTimer__12CBaseTexturefi",
-   "fn_80074730"
+   "CreateTimer__12CBaseTextureFfi"
   ],
   [
    "_._20CRenderTargetTexture",
-   "fn_800747A0"
+   "__dt__20CRenderTargetTextureFv"
   ],
   [
    "__16CBaseRenderStage",
-   "fn_80074804"
+   "__ct__16CBaseRenderStageFv"
   ],
   [
    "_._16CBaseRenderStage",
-   "fn_80074838"
+   "__dt__16CBaseRenderStageFv"
   ],
   [
    "__eq__C16CBaseRenderStageRC16CBaseRenderStage",
-   "fn_800748F8"
+   "__eq__16CBaseRenderStageCFRC16CBaseRenderStage"
   ],
   [
    "__13CBaseMateriali",
-   "fn_800749A0"
+   "__ct__13CBaseMaterialFi"
   ],
   [
    "_._13CBaseMaterial",
-   "fn_80074A20"
+   "__dt__13CBaseMaterialFv"
   ],
   [
    "Initialize__13CBaseMaterial",
-   "fn_80074AB8"
+   "Initialize__13CBaseMaterialFv"
   ],
   [
    "__eq__C13CBaseMaterialRC13CBaseMaterial",
-   "fn_80074AF4"
+   "__eq__13CBaseMaterialCFRC13CBaseMaterial"
   ],
   [
    "SetTextureIndex__13CBaseMaterialiii",
-   "fn_80074BBC"
+   "SetTextureIndex__13CBaseMaterialFiii"
   ],
   [
    "ComputeSortKey__13CBaseMaterial",
-   "fn_80074C94"
+   "ComputeSortKey__13CBaseMaterialFv"
   ],
   [
    "_._16CMaterialManager",
-   "fn_80074CA0"
+   "__dt__16CMaterialManagerFv"
   ],
   [
    "FinishInitialization__16CMaterialManager",
-   "fn_80074D74"
+   "FinishInitialization__16CMaterialManagerFv"
   ],
   [
    "SetupDefaultMaterial__16CMaterialManager",
@@ -9905,19 +9889,19 @@
   ],
   [
    "Update__16CMaterialManager",
-   "fn_80074E70"
+   "Update__16CMaterialManagerFv"
   ],
   [
    "LoadImageFile__16CMaterialManagerPCcPiT2",
-   "fn_80074E94"
+   "LoadImageFile__16CMaterialManagerFPCcPiPi"
   ],
   [
    "ActivateMaterial__16CMaterialManageriifPC10CAnimTimer",
-   "fn_80074EC0"
+   "ActivateMaterial__16CMaterialManagerFiifPC10CAnimTimer"
   ],
   [
    "UpdateMaterial__16CMaterialManageriifPC10CAnimTimer",
-   "fn_80074FD0"
+   "UpdateMaterial__16CMaterialManagerFiifPC10CAnimTimer"
   ],
   [
    "DeferredPreRender__16CMaterialManager",
@@ -9925,39 +9909,39 @@
   ],
   [
    "DeferredAllocMatrices__16CMaterialManageri",
-   "fn_800750FC"
+   "DeferredAllocMatrices__16CMaterialManagerFi"
   ],
   [
    "DeferredRender__16CMaterialManager",
-   "fn_80075168"
+   "DeferredRender__16CMaterialManagerFv"
   ],
   [
    "GetBaseTextureFromMaterial__C16CMaterialManageriii",
-   "fn_8007516C"
+   "GetBaseTextureFromMaterial__16CMaterialManagerCFiii"
   ],
   [
    "GetBaseTextureStageFromMaterial__C16CMaterialManageriii",
-   "fn_80075208"
+   "GetBaseTextureStageFromMaterial__16CMaterialManagerCFiii"
   ],
   [
    "GetBaseRenderStageFromMaterial__C16CMaterialManagerii",
-   "fn_80075280"
+   "GetBaseRenderStageFromMaterial__16CMaterialManagerCFii"
   ],
   [
    "CreateNewTexture__16CMaterialManagerP13CMeshResource",
-   "fn_800752C8"
+   "CreateNewTexture__16CMaterialManagerFP13CMeshResource"
   ],
   [
    "FindTextureSlot__16CMaterialManagerPCc",
-   "fn_8007533C"
+   "FindTextureSlot__16CMaterialManagerFPCc"
   ],
   [
    "FindTextureSlot__16CMaterialManager",
-   "fn_800753E0"
+   "FindTextureSlot__16CMaterialManagerFv"
   ],
   [
    "ActivateTexture__16CMaterialManageriifPC10CAnimTimeri",
-   "fn_80075428"
+   "ActivateTexture__16CMaterialManagerFiifPC10CAnimTimeri"
   ],
   [
    "DeleteMaterial__16CMaterialManageri",
@@ -9965,47 +9949,47 @@
   ],
   [
    "DeleteTexture__16CMaterialManageri",
-   "fn_800755B4"
+   "DeleteTexture__16CMaterialManagerFi"
   ],
   [
    "ReferenceTexture__16CMaterialManageri",
-   "fn_80075698"
+   "ReferenceTexture__16CMaterialManagerFi"
   ],
   [
    "LoadShader__16CMaterialManagerUx9mesh_type",
-   "fn_800756C0"
+   "LoadShader__16CMaterialManagerFUl9mesh_type"
   ],
   [
    "OverrideShaderOnSkybox__16CMaterialManageri",
-   "fn_800756C8"
+   "OverrideShaderOnSkybox__16CMaterialManagerFi"
   ],
   [
    "LoadCasterShader__16CMaterialManagerUx9mesh_type",
-   "fn_800756CC"
+   "LoadCasterShader__16CMaterialManagerFUl9mesh_type"
   ],
   [
    "LoadShadowedShader__16CMaterialManagerUx9mesh_type",
-   "fn_800756D4"
+   "LoadShadowedShader__16CMaterialManagerFUl9mesh_type"
   ],
   [
    "Light__16CMaterialManagerPC7matrix49mesh_type",
-   "fn_800756DC"
+   "Light__16CMaterialManagerFPC7matrix49mesh_type"
   ],
   [
    "PreActivate__16CMaterialManager",
-   "fn_800756E4"
+   "PreActivate__16CMaterialManagerFv"
   ],
   [
    "PostActivate__16CMaterialManager",
-   "fn_800756E8"
+   "PostActivate__16CMaterialManagerFv"
   ],
   [
    "GetStaticDistortionWaterSUID__16CMaterialManager",
-   "fn_800756EC"
+   "GetStaticDistortionWaterSUID__16CMaterialManagerFv"
   ],
   [
    "HandleEndOfFrame__16CMaterialManager",
-   "fn_800756F8"
+   "HandleEndOfFrame__16CMaterialManagerFv"
   ],
   [
    "_vt.12CBaseTexture",
@@ -10057,11 +10041,15 @@
   ],
   [
    "__vd__19CGameClassAllocatorPv",
-   "fn_80044584"
+   "__vd__19CGameClassAllocatorFPv"
   ],
   [
    "LoadImageFile__16CMaterialManagerPCciPiT3",
    "CMaterialManager::LoadImageFile"
+  ],
+  [
+   "Load__16CMaterialManagerFR3IffP13CMaterialListPCQ25x_std7stringsP13CMeshResource9mesh_typePQ25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__",
+   "Load__16CMaterialManagerFR3IffP13CMaterialListPCQ25x_std7stringsP13CMeshResource9mesh_typePQ25x_std56vector<P10CAnimTimer,Q25x_std24allocator<P10CAnimTimer>>"
   ]
  ],
  "render_grids.o": [
@@ -10213,31 +10201,31 @@
  "nav_data.o": [
   [
    "AddGoalNode__8CNavDatai",
-   "fn_80076604"
+   "AddGoalNode__8CNavDataFi"
   ],
   [
    "AnyNodesInOpen__8CNavData",
-   "fn_80076790"
+   "AnyNodesInOpen__8CNavDataFv"
   ],
   [
    "CanPathfindThruLink__8CNavDataiii",
-   "fn_80075ACC"
+   "CanPathfindThruLink__8CNavDataFiii"
   ],
   [
    "ClearGoalNodes__8CNavData",
-   "fn_80076594"
+   "ClearGoalNodes__8CNavDataFv"
   ],
   [
    "ClearNodesAndLinks__8CNavData",
-   "fn_800764C8"
+   "ClearNodesAndLinks__8CNavDataFv"
   ],
   [
    "ClearPathfindData__8CNavData",
-   "fn_80076654"
+   "ClearPathfindData__8CNavDataFv"
   ],
   [
    "ClearPathfindData__8CNavNode",
-   "fn_80076F94"
+   "ClearPathfindData__8CNavNodeFv"
   ],
   [
    "CreateByParsing__8CNavDataR15CTextFileParser",
@@ -10253,19 +10241,19 @@
   ],
   [
    "DoAStarPathfind__8CNavDataiP6CActor",
-   "fn_800756FC"
+   "DoAStarPathfind__8CNavDataFiP6CActor"
   ],
   [
    "FillPathfindList__8CNavDataPii",
-   "fn_80075C0C"
+   "FillPathfindList__8CNavDataFPii"
   ],
   [
    "GetClosest2DNode__C8CNavDataRC7vector3",
-   "fn_800768B0"
+   "GetClosest2DNode__8CNavDataCFRC7vector3"
   ],
   [
    "GetClosestNode__C8CNavDataRC7vector3",
-   "fn_800767E4"
+   "GetClosestNode__8CNavDataCFRC7vector3"
   ],
   [
    "GetConnection__C8CNavNodei",
@@ -10273,7 +10261,7 @@
   ],
   [
    "GetLinkCount__C8CNavData",
-   "fn_800765CC"
+   "GetLinkCount__8CNavDataCFv"
   ],
   [
    "GetLink__C8CNavDatai",
@@ -10281,7 +10269,7 @@
   ],
   [
    "GetNodeCount__C8CNavData",
-   "fn_800765B8"
+   "GetNodeCount__8CNavDataCFv"
   ],
   [
    "GetNode__C8CNavDatai",
@@ -10289,11 +10277,11 @@
   ],
   [
    "GoalDistEstimate__8CNavDataP8CNavNode",
-   "fn_800759C8"
+   "GoalDistEstimate__8CNavDataFP8CNavNode"
   ],
   [
    "Init__8CNavData",
-   "fn_800762F0"
+   "Init__8CNavDataFv"
   ],
   [
    "IsGoal__C8CNavNode",
@@ -10301,7 +10289,7 @@
   ],
   [
    "PopNodeFromOpen__8CNavData",
-   "fn_800766F0"
+   "PopNodeFromOpen__8CNavDataFv"
   ],
   [
    "Position__C8CNavNode",
@@ -10309,7 +10297,7 @@
   ],
   [
    "PushNodeOnClosed__8CNavDataP8CNavNode",
-   "fn_80076778"
+   "PushNodeOnClosed__8CNavDataFP8CNavNode"
   ],
   [
    "PushNodeOnOpen__8CNavDataP8CNavNode",
@@ -10317,7 +10305,7 @@
   ],
   [
    "RemoveNodeFromClosed__8CNavDataP8CNavNode",
-   "fn_80076784"
+   "RemoveNodeFromClosed__8CNavDataFP8CNavNode"
   ],
   [
    "SetGoal__8CNavNodei",
@@ -10325,19 +10313,19 @@
   ],
   [
    "SetupNegotiatedLink__C8CNavDataP8CNavLinkP6CLevel",
-   "fn_80075FF0"
+   "SetupNegotiatedLink__8CNavDataCFP8CNavLinkP6CLevel"
   ],
   [
    "Setup__8CNavDataP6CLevel",
-   "fn_8007633C"
+   "Setup__8CNavDataFP6CLevel"
   ],
   [
    "TestLinkObstruction__C8CNavDataP8CNavLinkP6CLevel",
-   "fn_80075EE0"
+   "TestLinkObstruction__8CNavDataCFP8CNavLinkP6CLevel"
   ],
   [
    "Update__8CNavDatafP6CLevel",
-   "fn_800763F8"
+   "Update__8CNavDataFfP6CLevel"
   ],
   [
    "_._7IntList",
@@ -10345,7 +10333,7 @@
   ],
   [
    "_._8CNavData",
-   "fn_8007626C"
+   "__dt__8CNavDataFv"
   ],
   [
    "_._8LinkList",
@@ -10357,7 +10345,7 @@
   ],
   [
    "__8CNavData",
-   "fn_80076200"
+   "__ct__8CNavDataFv"
   ],
   [
    "_vt.8CNavData",
@@ -10384,7 +10372,7 @@
   ],
   [
    "ParseProperty__8CNavLinkR15CTextFileParser",
-   "fn_80076C30"
+   "ParseProperty__8CNavLinkFR15CTextFileParser"
   ],
   [
    "SetNodes__8CNavLinkii",
@@ -10416,7 +10404,7 @@
   ],
   [
    "_._8CNavLink",
-   "fn_80076B88"
+   "__dt__8CNavLinkFv"
   ],
   [
    "__8CNavLink",
@@ -10430,7 +10418,7 @@
  "nav_node.o": [
   [
    "ClearPathfindData__8CNavNode",
-   "fn_80076F94"
+   "ClearPathfindData__8CNavNodeFv"
   ],
   [
    "CreateByParsing__8CNavNodeR15CTextFileParser",
@@ -10442,7 +10430,7 @@
   ],
   [
    "Init__8CNavNode",
-   "fn_80076F08"
+   "Init__8CNavNodeFv"
   ],
   [
    "IsGoal__C8CNavNode",
@@ -10462,15 +10450,15 @@
   ],
   [
    "SetPosition__8CNavNodefff",
-   "fn_80076F7C"
+   "SetPosition__8CNavNodeFfff"
   ],
   [
    "_._8CNavNode",
-   "fn_80076ED4"
+   "__dt__8CNavNodeFv"
   ],
   [
    "__8CNavNode",
-   "fn_80076E98"
+   "__ct__8CNavNodeFv"
   ],
   [
    "_vt.8CNavNode",
@@ -10502,7 +10490,7 @@
   ],
   [
    "CreateResources__18CParticleContainer",
-   "fn_80053408"
+   "InitializeParticleSystem__18CParticleContainerFv"
   ],
   [
    "Initialise__13CSwooshSystemP18CRenderSwooshTable",
@@ -10510,7 +10498,7 @@
   ],
   [
    "Shimmer__18CParticleContainer",
-   "fn_80053BAC"
+   "Shimmer__18CParticleContainerFv"
   ],
   [
    "SpawnParticle__18CParticleContainerPCciRC7matrix4PC18CSpawnParticleVars",
@@ -10518,15 +10506,15 @@
   ],
   [
    "SpawnParticle__18CParticleContaineriPCcRC7vector3",
-   "fn_80053ACC"
+   "SpawnParticle__18CParticleContainerFPCvPCcRC7vector3"
   ],
   [
    "_._10CEffectSys",
-   "fn_80086E88"
+   "__dt__10CEffectSysFv"
   ],
   [
    "_._13CLoadParticle",
-   "fn_8008E0C0"
+   "__dt__13CLoadParticleFv"
   ],
   [
    "_._13CSwooshSystem",
@@ -10534,15 +10522,15 @@
   ],
   [
    "_._14CSwooshManager",
-   "fn_800A5F94"
+   "__dt__14CSwooshManagerFv"
   ],
   [
    "_._18CParticleContainer",
-   "fn_80052FE8"
+   "__dt__18CParticleContainerFv"
   ],
   [
    "_._20CRenderParticleTable",
-   "fn_800A5584"
+   "__dt__20CRenderParticleTableFv"
   ],
   [
    "_._Q25x_stdt6vector2ZP12CSwooshPointZQ25x_stdt9allocator1ZP12CSwooshPoint",
@@ -10554,7 +10542,7 @@
   ],
   [
    "__13CLoadParticle",
-   "fn_800941D0"
+   "__ct__13CLoadParticleFv"
   ],
   [
    "__13CSwooshSystemUiP14CSwooshManagerP13CLoadParticlef",
@@ -10562,7 +10550,7 @@
   ],
   [
    "__14CSwooshManager",
-   "fn_800A5F54"
+   "__ct__14CSwooshManagerFv"
   ],
   [
    "__15CParticleSystem",
@@ -10570,7 +10558,7 @@
   ],
   [
    "__18CParticleContainerP6CLevel",
-   "fn_80053A0C"
+   "__ct__18CParticleContainerFP6CLevel"
   ],
   [
    "__20CRenderParticleTable",
@@ -10620,15 +10608,15 @@
  "link_conditional.o": [
   [
    "Add__17CLinkConditionalsP16CLinkConditional",
-   "fn_80058064"
+   "Add__17CLinkConditionalsFP16CLinkConditional"
   ],
   [
    "CreateByParsing__16CLinkConditionalR15CTextFileParser",
-   "fn_800579F8"
+   "CreateByParsing__16CLinkConditionalFR15CTextFileParser"
   ],
   [
    "FindTarget__10CLinkEventiUiR6CLevelP6CActorT4",
-   "fn_80058470"
+   "FindTarget__10CLinkEventFQ210CLinkEvent17SpecialTargetTypeUiR6CLevelP6CActorP6CActor"
   ],
   [
    "GetProperty__15CTextFileParserPvPC9CProperty",
@@ -10640,19 +10628,19 @@
   ],
   [
    "IsTrue__C17CLinkConditionalsR6CLeveliP6CActorT3",
-   "fn_80058090"
+   "IsTrue__17CLinkConditionalsCFR6CLevelQ210CLinkCause22ConditionalFormulaTypeP6CActorP6CActor"
   ],
   [
    "IsTrue__C17CLinkConditionalsR6CLeveliiP6CActorT4",
-   "fn_80057C00"
+   "IsTrue__17CLinkConditionalsCFR6CLevelQ210CLinkCause22ConditionalFormulaTypeiP6CActorP6CActor"
   ],
   [
    "ParseProperty__16CLinkConditionalR15CTextFileParser",
-   "fn_80057F30"
+   "ParseProperty__16CLinkConditionalFR15CTextFileParser"
   ],
   [
    "_._16CLinkConditional",
-   "fn_80057EBC"
+   "__dt__16CLinkConditionalFv"
   ],
   [
    "_._17CLinkConditionals",
@@ -10664,11 +10652,11 @@
   ],
   [
    "__16CLinkConditional",
-   "fn_80057E68"
+   "__ct__16CLinkConditionalFv"
   ],
   [
    "__17CLinkConditionals",
-   "fn_80057F88"
+   "__ct__17CLinkConditionalsFv"
   ],
   [
    "__Q25x_stdt6vector2ZP16CLinkConditionalZQ25x_stdt9allocator1ZP16CLinkConditionalRCQ25x_stdt9allocator1ZP16CLinkConditional",
@@ -10784,43 +10772,43 @@
   ],
   [
    "InitializeItemFlags__8CHistory",
-   "fn_800460EC"
+   "InitializeItemFlags__8CHistoryFv"
   ],
   [
    "_._8CHistory",
-   "fn_800469B0"
+   "__dt__8CHistoryFv"
   ],
   [
    "ClearHistory__8CHistory",
-   "fn_80046A5C"
+   "ClearHistory__8CHistoryFv"
   ],
   [
    "ItemName__C8CHistoryi",
-   "fn_80046A94"
+   "ItemName__8CHistoryCFi"
   ],
   [
    "SetItemSaveFlag__8CHistoryi",
-   "fn_80046ACC"
+   "SetItemSaveFlag__8CHistoryFi"
   ],
   [
    "SetItemPersistentFlag__8CHistoryi",
-   "fn_80046B60"
+   "SetItemPersistentFlag__8CHistoryFi"
   ],
   [
    "SetItemDefaultValue__8CHistoryii",
-   "fn_80046BB4"
+   "SetItemDefaultValue__8CHistoryFii"
   ],
   [
    "__10CHistoriesPCc",
-   "fn_80046BCC"
+   "__ct__10CHistoriesFPCc"
   ],
   [
    "_._10CHistories",
-   "fn_80046C28"
+   "__dt__10CHistoriesFv"
   ],
   [
    "Clear__10CHistories",
-   "fn_80046C74"
+   "Clear__10CHistoriesFv"
   ],
   [
    "StoreLastChangedHistoryDetails__10CHistoriesUi",
@@ -10908,7 +10896,7 @@
   ],
   [
    "__Q25x_std6stringRCQ25x_std6stringUiUi",
-   "fn_80015058"
+   "substr__Q25x_std6stringCFUiUi"
   ],
   [
    "x_to_lower__Q25x_std6string",
@@ -10990,23 +10978,23 @@
   ],
   [
    "_._17CFullscreenEffect",
-   "fn_8007BCE4"
+   "__dt__Q215CPostProcessing17CFullscreenEffectFv"
   ],
   [
    "__27CMotionBlurFullscreenEffect",
-   "fn_8007B214"
+   "__ct__27CMotionBlurFullscreenEffectFv"
   ],
   [
    "_._27CMotionBlurFullscreenEffect",
-   "fn_8007B270"
+   "__dt__27CMotionBlurFullscreenEffectFv"
   ],
   [
    "Set__27CMotionBlurFullscreenEffecti",
-   "fn_8007B2A0"
+   "Set__27CMotionBlurFullscreenEffectFQ315CPostProcessing7CEffect11EffectState"
   ],
   [
    "PreRender__27CMotionBlurFullscreenEffect",
-   "fn_8007B2F0"
+   "PreRender__27CMotionBlurFullscreenEffectFv"
   ],
   [
    "PostRender__27CMotionBlurFullscreenEffect",
@@ -11014,11 +11002,11 @@
   ],
   [
    "Display__27CMotionBlurFullscreenEffect",
-   "fn_8007B338"
+   "Display__27CMotionBlurFullscreenEffectFv"
   ],
   [
    "Clear__27CMotionBlurFullscreenEffect",
-   "fn_8007B33C"
+   "Clear__27CMotionBlurFullscreenEffectFv"
   ],
   [
    "_vt.27CMotionBlurFullscreenEffect",
@@ -11048,11 +11036,11 @@
   ],
   [
    "__12CPostEffects",
-   "fn_8007B45C"
+   "__ct__12CPostEffectsFv"
   ],
   [
    "_._12CPostEffects",
-   "fn_8007B490"
+   "__dt__12CPostEffectsFv"
   ],
   [
    "DeleteAllEffects__12CPostEffects",
@@ -11150,27 +11138,27 @@
   ],
   [
    "PreRender__7CEffect",
-   "fn_8007BCA4"
+   "PreRender__Q215CPostProcessing7CEffectFv"
   ],
   [
    "PostRender__7CEffect",
-   "fn_8007BCA8"
+   "PostRender__Q215CPostProcessing7CEffectFv"
   ],
   [
    "PostRenderAfterOverlays__7CEffect",
-   "fn_8007BCAC"
+   "PostRenderAfterOverlays__Q215CPostProcessing7CEffectFv"
   ],
   [
    "Display__17CFullscreenEffect",
-   "fn_8007BDB0"
+   "Display__Q215CPostProcessing17CFullscreenEffectFv"
   ],
   [
    "DisplayAfterOverlays__17CFullscreenEffect",
-   "fn_8007BDB4"
+   "DisplayAfterOverlays__Q215CPostProcessing17CFullscreenEffectFv"
   ],
   [
    "Clear__17CFullscreenEffect",
-   "fn_8007BDB8"
+   "Clear__Q215CPostProcessing17CFullscreenEffectFv"
   ],
   [
    "CPostProcessing__Remove",
@@ -12123,7 +12111,7 @@
   ],
   [
    "Delete__9CParticle",
-   "fn_8009562C"
+   "Delete__9CParticleFv"
   ],
   [
    "ClipToCollisionSurface__9CParticle",
@@ -12135,55 +12123,55 @@
   ],
   [
    "UpdateAlpha__9CParticle",
-   "fn_80095C9C"
+   "UpdateAlpha__9CParticleFv"
   ],
   [
    "UpdateColor__9CParticle",
-   "fn_80095FD0"
+   "UpdateColor__9CParticleFv"
   ],
   [
    "AdvanceColorSingle__9CParticlefiii",
-   "fn_800965C8"
+   "AdvanceColorSingle__9CParticleFfiii"
   ],
   [
    "UpdateScale__9CParticle",
-   "fn_80096924"
+   "UpdateScale__9CParticleFv"
   ],
   [
    "AdvancePhysics__9CParticlefPC7matrix4PC7vector3",
-   "fn_80096CF0"
+   "AdvancePhysics__9CParticleFfPC7matrix4PC7vector3"
   ],
   [
    "SetNewPhyPos__9CParticlef",
-   "fn_80097CEC"
+   "SetNewPhyPos__9CParticleFf"
   ],
   [
    "BounceEvent__9CParticlePC10CCollisionff",
-   "fn_8009819C"
+   "BounceEvent__9CParticleFPC10CCollisionff"
   ],
   [
    "BouncePhysics__9CParticlePC10CCollisionffRf",
-   "fn_8009829C"
+   "BouncePhysics__9CParticleFPC10CCollisionffRf"
   ],
   [
    "AdvanceBaseNotFollow__9CParticleRi",
-   "fn_80098CD0"
+   "AdvanceBaseNotFollow__9CParticleFRi"
   ],
   [
    "AdvanceBaseFollow__9CParticleRiRC7matrix4",
-   "fn_80099170"
+   "AdvanceBaseFollow__9CParticleFRiRC7matrix4"
   ],
   [
    "AdvanceBaseFollowActor__9CParticleRi",
-   "fn_8009958C"
+   "AdvanceBaseFollowActor__9CParticleFRi"
   ],
   [
    "SetupAnimation__9CParticle",
-   "fn_80099A58"
+   "SetupAnimation__9CParticleFv"
   ],
   [
    "UpdateAnimation__9CParticle",
-   "fn_80099D20"
+   "UpdateAnimation__9CParticleFv"
   ],
   [
    "Spawn__9CParticleRC14CSpawnParticle",
@@ -12199,43 +12187,43 @@
   ],
   [
    "AlignDirection__9CParticle",
-   "fn_8009B9AC"
+   "AlignDirection__9CParticleFv"
   ],
   [
    "Advance__9CParticlef",
-   "fn_8009C000"
+   "Advance__9CParticleFf"
   ],
   [
    "CollideNonBounce__9CParticle",
-   "fn_8009CF40"
+   "CollideNonBounce__9CParticleFv"
   ],
   [
    "KillButWaitForChildren__9CParticle",
-   "fn_8009D1A0"
+   "KillButWaitForChildren__9CParticleFv"
   ],
   [
    "Direction__9CParticleR7vector3",
-   "fn_8009D2F8"
+   "Direction__9CParticleFR7vector3"
   ],
   [
    "Render__9CParticle",
-   "fn_8009D4D0"
+   "Render__9CParticleFv"
   ],
   [
    "SetGameSpecificData__9CParticleUi",
-   "fn_8009DBC4"
+   "SetGameSpecificData__9CParticleFUi"
   ],
   [
    "SetRenderDisabled__9CParticlei",
-   "fn_8009DBCC"
+   "SetRenderDisabled__9CParticleFi"
   ],
   [
    "TellActorWeDied__9CParticle",
-   "fn_8009DBF4"
+   "TellActorWeDied__9CParticleFv"
   ],
   [
    "ChildCount__9CParticle",
-   "fn_8009DBF8"
+   "ChildCount__9CParticleFv"
   ],
   [
    "Virtual128__9CParticle",
@@ -12251,7 +12239,7 @@
   ],
   [
    "_._9CParticle",
-   "fn_8009DC18"
+   "__dt__9CParticleFv"
   ],
   [
    "RemoveParticleReferences__9CParticle",
@@ -12259,11 +12247,11 @@
   ],
   [
    "DePro_UpdateDebugAndProfileInfo__9CParticle",
-   "fn_8009DD84"
+   "DePro_UpdateDebugAndProfileInfo__9CParticleFv"
   ],
   [
    "DePro_GetTypeOfParticle__9CParticle",
-   "fn_8009DD88"
+   "DePro_GetTypeOfParticle__9CParticleFv"
   ],
   [
    "Virtual64__9CParticlePvPi",
@@ -12275,15 +12263,15 @@
   ],
   [
    "ApplyFormulas__9CParticleP8CPartDefR7matrix4",
-   "fn_8009DDA4"
+   "ApplyFormulas__9CParticleFP8CPartDefR7matrix4"
   ],
   [
    "Remove__9CParticle",
-   "fn_8009E264"
+   "Remove__9CParticleFv"
   ],
   [
    "CheckRemove__9CParticle",
-   "fn_8009E298"
+   "CheckRemove__9CParticleFv"
   ],
   [
    "SetEmitIndex__9CParticleUi",
@@ -12303,55 +12291,55 @@
   ],
   [
    "Align__9CParticleR7matrix4RC7matrix4",
-   "fn_8009E4C0"
+   "Align__9CParticleFR7matrix4RC7matrix4"
   ],
   [
    "AlignCamera__9CParticleR7matrix4RC7matrix4",
-   "fn_8009E588"
+   "AlignCamera__9CParticleFR7matrix4RC7matrix4"
   ],
   [
    "AlignCameraUp__9CParticleR7matrix4RC7matrix4",
-   "fn_8009E7A4"
+   "AlignCameraUp__9CParticleFR7matrix4RC7matrix4"
   ],
   [
    "AlignAxis__9CParticleR7matrix4RC7matrix4",
-   "fn_8009EB8C"
+   "AlignAxis__9CParticleFR7matrix4RC7matrix4"
   ],
   [
    "AlignFlat__9CParticleR7matrix4RC7matrix4",
-   "fn_8009ED3C"
+   "AlignFlat__9CParticleFR7matrix4RC7matrix4"
   ],
   [
    "AlignFlatDown__9CParticleR7matrix4RC7matrix4",
-   "fn_8009EF50"
+   "AlignFlatDown__9CParticleFR7matrix4RC7matrix4"
   ],
   [
    "AlignBase__9CParticleR7matrix4RC7matrix4",
-   "fn_8009F164"
+   "AlignBase__9CParticleFR7matrix4RC7matrix4"
   ],
   [
    "AlignParent1__9CParticleR7matrix4RC7matrix4",
-   "fn_8009F1CC"
+   "AlignParent1__9CParticleFR7matrix4RC7matrix4"
   ],
   [
    "AlignParent2__9CParticleR7matrix4RC7matrix4",
-   "fn_8009F23C"
+   "AlignParent2__9CParticleFR7matrix4RC7matrix4"
   ],
   [
    "AlignWorld__9CParticleR7matrix4RC7matrix4",
-   "fn_8009F2AC"
+   "AlignWorld__9CParticleFR7matrix4RC7matrix4"
   ],
   [
    "AlignDefault__9CParticleR7matrix4RC7matrix4",
-   "fn_8009F338"
+   "AlignDefault__9CParticleFR7matrix4RC7matrix4"
   ],
   [
    "CameraPosition__C9CParticle",
-   "fn_8009F3A0"
+   "CameraPosition__9CParticleCFv"
   ],
   [
    "GetActorFromRoot__C9CParticle",
-   "fn_8009F3C8"
+   "GetActorFromRoot__9CParticleCFv"
   ],
   [
    "Level__C9CParticle",
@@ -12359,11 +12347,11 @@
   ],
   [
    "RotateZ__9CParticleR7matrix4f",
-   "fn_8009F41C"
+   "RotateZ__9CParticleFR7matrix4f"
   ],
   [
    "RotateY__9CParticleR7matrix4f",
-   "fn_8009F4BC"
+   "RotateY__9CParticleFR7matrix4f"
   ],
   [
    "GetTrackingId__C9CParticle",
@@ -12379,15 +12367,15 @@
   ],
   [
    "RenderOne__9CParticleR7matrix4",
-   "fn_8009F5E8"
+   "RenderOne__9CParticleFR7matrix4"
   ],
   [
    "LoadSound__9CParticlePCvi",
-   "fn_8009FEF4"
+   "LoadSound__9CParticleFPCvi"
   ],
   [
    "SetSounds__9CParticleP7CSounds",
-   "fn_8009FF6C"
+   "SetSounds__9CParticleFP7CSounds"
   ],
   [
    "_vt.9CParticle",
@@ -12399,7 +12387,7 @@
   ],
   [
    "_._15CSimpleParticle",
-   "fn_800A5874"
+   "__dt__15CSimpleParticleFv"
   ],
   [
    "_._7CSounds",
@@ -12411,7 +12399,7 @@
   ],
   [
    "Rotate2D__9CParticleffff",
-   "fn_8009E4A0"
+   "Rotate2D__9CParticleFffff"
   ],
   [
    "AttachEntry__20CRenderParticleTableii",
@@ -12423,7 +12411,7 @@
   ],
   [
    "Place__9CParticleRC7vector3RC8radian3ff",
-   "fn_8009AB04"
+   "Place__9CParticleFRC7vector3RC7radian3f"
   ],
   [
    "_6CActor.m_ZeroVector",
@@ -12513,7 +12501,7 @@
   ],
   [
    "_._8CPartDef",
-   "fn_80094B5C"
+   "__dt__8CPartDefFv"
   ],
   [
    "_._6CLinks",
@@ -12521,47 +12509,47 @@
   ],
   [
    "__8CPartDef",
-   "fn_800946F4"
+   "__ct__8CPartDefFv"
   ],
   [
    "GetAlignType__8CPartDefPCc",
-   "fn_80095188"
+   "GetAlignType__8CPartDefFPc"
   ],
   [
    "GetPlayType__8CPartDefPCc",
-   "fn_800951EC"
+   "GetPlayType__8CPartDefFPc"
   ],
   [
    "GetTexAlignType__8CPartDefPCc",
-   "fn_80095250"
+   "GetTexAlignType__8CPartDefFPc"
   ],
   [
    "GetTexBlendType__8CPartDefPCc",
-   "fn_800952B4"
+   "GetTexBlendType__8CPartDefFPc"
   ],
   [
    "GetColorPickType__8CPartDefPCc",
-   "fn_80095318"
+   "GetColorPickType__8CPartDefFPc"
   ],
   [
    "GetColorRampType__8CPartDefPCc",
-   "fn_8009537C"
+   "GetColorRampType__8CPartDefFPc"
   ],
   [
    "GetPulsePlayType__8CPartDefPCc",
-   "fn_800953E0"
+   "GetPulsePlayType__8CPartDefFPc"
   ],
   [
    "GetDrawOrderType__8CPartDefPCc",
-   "fn_80095444"
+   "GetDrawOrderType__8CPartDefFPc"
   ],
   [
    "SetFramesPerTexture__8CPartDefi",
-   "fn_800954A8"
+   "SetFramesPerTexture__8CPartDefFi"
   ],
   [
    "ConsiderPossibleOldestParticle__8CPartDefPvf",
-   "fn_80095534"
+   "ConsiderPossibleOldestParticle__8CPartDefFP9CParticlef"
   ],
   [
    "__static_initialization_and_destruction_0",
@@ -12661,7 +12649,7 @@
   ],
   [
    "_._21CParticleSystemMemory",
-   "fn_800A4638"
+   "__dt__21CParticleSystemMemoryFv"
   ],
   [
    "_vt.15CParticleSystem",
@@ -12677,7 +12665,7 @@
   ],
   [
    "_._15CParticleSystem",
-   "fn_800A1430"
+   "__dt__15CParticleSystemFv"
   ],
   [
    "Initialise__15CParticleSystemP10CEffectSysP13CSwooshSystemP12LoadParticleP20CRenderParticleTableP6CLevelfUiUi",
@@ -12685,7 +12673,7 @@
   ],
   [
    "Advance__15CParticleSystem",
-   "fn_800A1848"
+   "Advance__15CParticleSystemFv"
   ],
   [
    "Spawn__15CParticleSystemRC14CSpawnParticle",
@@ -12693,31 +12681,31 @@
   ],
   [
    "KillForPriority__15CParticleSystemiii",
-   "fn_800A2130"
+   "KillForPriority__15CParticleSystemFiii"
   ],
   [
    "GetLeftRightCullPlanes__15CParticleSystemfR7Vector4T2",
-   "fn_800A2314"
+   "GetLeftRightCullPlanes__15CParticleSystemFfR7vector4R7vector4"
   ],
   [
    "GetTopBottomCullPlanes__15CParticleSystemfR7Vector4T2",
-   "fn_800A2504"
+   "GetTopBottomCullPlanes__15CParticleSystemFfR7vector4R7vector4"
   ],
   [
    "GetNearCullPlane__15CParticleSystemfR7Vector4",
-   "fn_800A26F4"
+   "GetNearCullPlane__15CParticleSystemFfR7vector4"
   ],
   [
    "GetFarCullPlane__15CParticleSystemfR7Vector4",
-   "fn_800A289C"
+   "GetFarCullPlane__15CParticleSystemFfR7vector4"
   ],
   [
    "SetCullingPlaneToCurrentCamera__15CParticleSystem",
-   "fn_800A2A44"
+   "SetCullingPlaneToCurrentCamera__15CParticleSystemFv"
   ],
   [
    "UpdateFrameRateCulling__15CParticleSystem",
-   "fn_800A2D68"
+   "UpdateFrameRateCulling__15CParticleSystemFv"
   ],
   [
    "Render__15CParticleSystemR7Matrix4i",
@@ -12729,15 +12717,15 @@
   ],
   [
    "CheckPriorityBlockSpawning__15CParticleSystemii",
-   "fn_800A3148"
+   "CheckPriorityBlockSpawning__15CParticleSystemFii"
   ],
   [
    "SetMemory__15CParticleSystemP21CParticleSystemMemory",
-   "fn_800A31E0"
+   "SetMemory__15CParticleSystemFP21CParticleSystemMemory"
   ],
   [
    "KillAll__15CParticleSystem",
-   "fn_800A3280"
+   "KillAll__15CParticleSystemFv"
   ],
   [
    "AddToRootList__15CParticleSystemP9CParticle",
@@ -12765,7 +12753,7 @@
   ],
   [
    "DetermineFrameRateCullDistance__15CParticleSystem",
-   "fn_800A3534"
+   "DetermineFrameRateCullDistance__15CParticleSystemFv"
   ],
   [
    "RenderOneTable__15CParticleSystem",
@@ -12799,11 +12787,11 @@
   ],
   [
    "_._13CLoadParticle",
-   "fn_8008E0C0"
+   "__dt__13CLoadParticleFv"
   ],
   [
    "__13CLoadParticle",
-   "fn_800941D0"
+   "__ct__13CLoadParticleFv"
   ],
   [
    "FindTexSet__13CLoadParticleRCQ25x_std6string",
@@ -12835,43 +12823,43 @@
   ],
   [
    "GetTexOffDisk__13CLoadParticleRCQ25x_std6stringRi",
-   "fn_80094664"
+   "GetTexOffDisk__13CLoadParticleFRCQ25x_std6stringRi"
   ],
   [
    "LoadEffectData__13CLoadParticleR10CEffectSysPciRQ25x_std6string",
-   "fn_8008E3C4"
+   "LoadEffectData__13CLoadParticleFR10CEffectSysPciRQ25x_std6string"
   ],
   [
    "LoadEffect__13CLoadParticleR10CEffectSysPciRQ25x_std6string",
-   "fn_80094444"
+   "LoadEffect__13CLoadParticleFR10CEffectSysPciRQ25x_std6string"
   ],
   [
    "LoadEffect__13CLoadParticleR10CEffectSysRQ25x_std6stringT2",
-   "fn_800943AC"
+   "LoadEffect__13CLoadParticleFR10CEffectSysRQ25x_std6stringRQ25x_std6string"
   ],
   [
    "LoadEmitDefData__13CLoadParticleR10CEffectSysPciRQ25x_std6string",
-   "fn_8008ED88"
+   "LoadEmitDefData__13CLoadParticleFR10CEffectSysPciRQ25x_std6string"
   ],
   [
    "LoadEmitDef__13CLoadParticleR10CEffectSysPciRQ25x_std6string",
-   "fn_80094304"
+   "LoadEmitDef__13CLoadParticleFR10CEffectSysPciRQ25x_std6string"
   ],
   [
    "LoadEmitDef__13CLoadParticleR10CEffectSysRQ25x_std6stringT2",
-   "fn_8009426C"
+   "LoadEmitDef__13CLoadParticleFR10CEffectSysRQ25x_std6stringRQ25x_std6string"
   ],
   [
    "LoadMesh__13CLoadParticleRCQ25x_std6stringRP9CGeometry",
-   "fn_80093DFC"
+   "LoadMesh__13CLoadParticleFRCQ25x_std6stringRP9CGeometry"
   ],
   [
    "LoadPartDefData__13CLoadParticleR10CEffectSysPciRQ25x_std6string",
-   "fn_8008FCF4"
+   "LoadPartDefData__13CLoadParticleFR10CEffectSysPciRQ25x_std6string"
   ],
   [
    "LoadPartDefTextures__13CLoadParticleRCQ25x_std6stringRiP8CPartDef",
-   "fn_80093150"
+   "LoadPartDefTextures__13CLoadParticleFRCQ25x_std6stringRiP8CPartDef"
   ],
   [
    "LoadPartDef__13CLoadParticleR10CEffectSysPciRQ25x_std6string",
@@ -12887,11 +12875,11 @@
   ],
   [
    "LoadParticleTextures__13CLoadParticleP8CPartDef",
-   "fn_80092E4C"
+   "LoadParticleTextures__13CLoadParticleFP8CPartDef"
   ],
   [
    "LoadSwooshTextures__13CLoadParticleRCQ25x_std6stringRiP17CSwooshDefinition",
-   "fn_80093748"
+   "LoadSwooshTextures__13CLoadParticleFRCQ25x_std6stringRiP17CSwooshDefinition"
   ],
   [
    "_._15CEffectItemList",
@@ -12919,7 +12907,7 @@
   ],
   [
    "__8CPartDef",
-   "fn_800946F4"
+   "__ct__8CPartDefFv"
   ]
  ],
  "swoosh.o": [
@@ -13056,7 +13044,7 @@
  "particle_formula.o": [
   [
    "GetFunctionAddress__23CParticleFormulaHandlerPCc",
-   "fn_8009FFDC"
+   "GetFunctionAddress__23CParticleFormulaHandlerFPCc"
   ],
   [
    "Evaluate__23CParticleFormulaHandlerPCcPi",
@@ -13884,7 +13872,7 @@
   ],
   [
    "_._5CView",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "__5CView",
@@ -14490,7 +14478,7 @@
   ],
   [
    "_._4view",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "__4view",
@@ -14504,7 +14492,7 @@
   ],
   [
    "_._4view",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "__4view",
@@ -14514,7 +14502,7 @@
  "prism_blur_draw.o": [
   [
    "_._4view",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "__4view",
@@ -14524,7 +14512,7 @@
  "radial_blur_draw.o": [
   [
    "_._4view",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "__4view",
@@ -14716,11 +14704,11 @@
   ],
   [
    "__13CGameSettings",
-   "fn_80044A4C"
+   "__ct__13CGameSettingsFv"
   ],
   [
    "_._13CGameSettings",
-   "fn_80044B24"
+   "__dt__13CGameSettingsFv"
   ],
   [
    "_vt.13CGameSettings",
@@ -14728,11 +14716,11 @@
   ],
   [
    "__9CHostInfo",
-   "fn_80044B68"
+   "__ct__9CHostInfoFv"
   ],
   [
    "_._9CHostInfo",
-   "fn_80044BD0"
+   "__dt__9CHostInfoFv"
   ],
   [
    "FileNameForInitialGameLoad__9CHostInfo",
@@ -14740,15 +14728,15 @@
   ],
   [
    "DetermineHostName__9CHostInfo",
-   "fn_80044C64"
+   "DetermineHostName__9CHostInfoFv"
   ],
   [
    "DetermineLanguage__9CHostInfo",
-   "fn_80044C7C"
+   "DetermineLanguage__9CHostInfoFv"
   ],
   [
    "_._16CTreeFileManager",
-   "fn_80044EA0"
+   "__dt__16CTreeFileManagerFv"
   ],
   [
    "sym_CGame_PreviousLevelName",
@@ -14794,7 +14782,7 @@
   ],
   [
    "_._4View",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "_._11SortObjects",
@@ -14812,7 +14800,7 @@
   ],
   [
    "_._4View",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "_._11SortObjects",
@@ -14830,7 +14818,7 @@
   ],
   [
    "_._4View",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "_._11SortObjects",
@@ -14848,7 +14836,7 @@
   ],
   [
    "_._4View",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "_._11SortObjects",
@@ -14866,7 +14854,7 @@
   ],
   [
    "_._4View",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "_._11SortObjects",
@@ -14896,7 +14884,7 @@
   ],
   [
    "_._4View",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "_._11SortObjects",
@@ -14914,7 +14902,7 @@
   ],
   [
    "_._4View",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "_._11SortObjects",
@@ -14932,7 +14920,7 @@
   ],
   [
    "_._4View",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "_._11SortObjects",
@@ -14958,7 +14946,7 @@
   ],
   [
    "_._4View",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "_._11SortObjects",
@@ -14980,7 +14968,7 @@
   ],
   [
    "_._4View",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "_._11SortObjects",
@@ -14998,7 +14986,7 @@
   ],
   [
    "_._4View",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "_._11SortObjects",
@@ -15020,7 +15008,7 @@
   ],
   [
    "_._4View",
-   "fn_8001166C"
+   "__dt__4viewFv"
   ],
   [
    "_._11SortObjects",
@@ -15180,23 +15168,23 @@
   ],
   [
    "Add__11CLinkEventsP10CLinkEvent",
-   "fn_8005A0BC"
+   "Add__11CLinkEventsFP10CLinkEvent"
   ],
   [
    "Apply__C10CLinkEventP6CActorN21",
-   "fn_80059DF8"
+   "Apply__10CLinkEventCFP6CActorP6CActorP6CActor"
   ],
   [
    "Apply__C10CLinkEventP9CParticle",
-   "fn_80059DFC"
+   "Apply__10CLinkEventCFP9CParticle"
   ],
   [
    "FindSource__10CLinkEventiR6CLevelP6CActorN23",
-   "fn_80058250"
+   "FindSource__10CLinkEventFQ210CLinkEvent17SpecialSourceTypeR6CLevelP6CActorP6CActorP6CActor"
   ],
   [
    "FindTarget__10CLinkEventiUiR6CLevelP6CActorT4",
-   "fn_80058470"
+   "FindTarget__10CLinkEventFQ210CLinkEvent17SpecialTargetTypeUiR6CLevelP6CActorP6CActor"
   ],
   [
    "GetProperty__15CTextFileParserPvPC9CProperty",
@@ -15204,11 +15192,11 @@
   ],
   [
    "ParseEvents__10CLinkEventRt12CQuickVector1ZP10CLinkEventR15CTextFileParser",
-   "fn_80058B94"
+   "ParseEvents__10CLinkEventFR27CQuickVector<P10CLinkEvent>R15CTextFileParser"
   ],
   [
    "ParseProperty__10CLinkEventR15CTextFileParser",
-   "fn_800588B4"
+   "ParseProperty__10CLinkEventFR15CTextFileParser"
   ],
   [
    "RemoveUnusedEvents__11CLinkEvents",
@@ -15216,7 +15204,7 @@
   ],
   [
    "Start__C11CLinkEventsR6CLevelP6CActorT2PP18CPendingLinkEvents",
-   "fn_800595BC"
+   "Start__11CLinkEventsFR6CLevelP6CActorP6CActorPP18CPendingLinkEvents"
   ],
   [
    "Trigger__C11CLinkEventsR6CLevelP9CParticle",
@@ -15224,15 +15212,15 @@
   ],
   [
    "Update__15CLinkEventStatefR6CLevelP6CActor",
-   "fn_80059170"
+   "Update__15CLinkEventStateFfR6CLevelP6CActor"
   ],
   [
    "Update__18CPendingLinkEventsfR6CLevelP6CActor",
-   "fn_80059F50"
+   "Update__18CPendingLinkEventsFfR6CLevelP6CActor"
   ],
   [
    "_._10CLinkEvent",
-   "fn_80059D54"
+   "__dt__10CLinkEventFv"
   ],
   [
    "_._11CLinkEvents",
@@ -15256,11 +15244,11 @@
   ],
   [
    "__10CLinkEvent",
-   "fn_80059CCC"
+   "__ct__10CLinkEventFv"
   ],
   [
    "__11CLinkEvents",
-   "fn_80059E00"
+   "__ct__11CLinkEventsFv"
   ],
   [
    "__Q25x_stdt6vector2ZP10CLinkEventZQ25x_stdt9allocator1ZP10CLinkEventRCQ25x_stdt9allocator1ZP10CLinkEvent",
@@ -15309,40 +15297,44 @@
   [
    "push_back__Q25x_stdt6vector2ZP15CLinkEventStateZQ25x_stdt9allocator1ZP15CLinkEventStateRCP15CLinkEventState",
    "fn_8022B690"
+  ],
+  [
+   "ParseEvents__10CLinkEventFR27CQuickVector_P10CLinkEvent_R15CTextFileParser",
+   "ParseEvents__10CLinkEventFR27CQuickVector<P10CLinkEvent>R15CTextFileParser"
   ]
  ],
  "link_cause.o": [
   [
    "ConditionIsTrue__C10CLinkCausePC9CParticlePCv",
-   "fn_800577E8"
+   "ConditionIsTrue__10CLinkCauseCFPC9CParticlePCv"
   ],
   [
    "HasCause__C21CRechargingLinkCausesPC10CLinkCause",
-   "fn_80057884"
+   "HasCause__21CRechargingLinkCausesCFPC10CLinkCause"
   ],
   [
    "IsTriggeredOnThisHost__C10CLinkCause",
-   "fn_80057668"
+   "IsTriggeredOnThisHost__10CLinkCauseCFv"
   ],
   [
    "ModeMatches__C10CLinkCauseRC6CActor",
-   "fn_800577A8"
+   "ModeMatches__10CLinkCauseCFRC6CActor"
   ],
   [
    "ParseProperty__10CLinkCauseR15CTextFileParser",
-   "fn_80057698"
+   "ParseProperty__10CLinkCauseFR15CTextFileParser"
   ],
   [
    "Update__21CRechargingLinkCausesf",
-   "fn_800577F0"
+   "Update__21CRechargingLinkCausesFf"
   ],
   [
    "_._10CLinkCause",
-   "fn_800575F4"
+   "__dt__10CLinkCauseFv"
   ],
   [
    "__10CLinkCause",
-   "fn_80057594"
+   "__ct__10CLinkCauseFv"
   ],
   [
    "_vt.10CLinkCause",
@@ -15364,21 +15356,21 @@
   ],
   [
    "__16CLevelProperties",
-   "fn_80052EBC"
+   "__ct__16CLevelPropertiesFv"
   ]
  ],
  "link.o": [
   [
    "AddConditionals__5CLink",
-   "fn_80057178"
+   "AddConditionals__5CLinkFv"
   ],
   [
    "Add__11CLinkEventsP10CLinkEvent",
-   "fn_8005A0BC"
+   "Add__11CLinkEventsFP10CLinkEvent"
   ],
   [
    "Add__17CLinkConditionalsP16CLinkConditional",
-   "fn_80058064"
+   "Add__17CLinkConditionalsFP16CLinkConditional"
   ],
   [
    "Add__6CLinksP5CLink",
@@ -15390,27 +15382,27 @@
   ],
   [
    "CreateByParsing__16CLinkConditionalR15CTextFileParser",
-   "fn_800579F8"
+   "CreateByParsing__16CLinkConditionalFR15CTextFileParser"
   ],
   [
    "HasCause__C21CRechargingLinkCausesPC10CLinkCause",
-   "fn_80057884"
+   "HasCause__21CRechargingLinkCausesCFPC10CLinkCause"
   ],
   [
    "HasCause__C6CLinkss",
-   "fn_80057360"
+   "HasCause__6CLinksCFs"
   ],
   [
    "IsTriggeredOnThisHost__C10CLinkCause",
-   "fn_80057668"
+   "IsTriggeredOnThisHost__10CLinkCauseCFv"
   ],
   [
    "IsTrue__C17CLinkConditionalsR6CLeveliP6CActorT3",
-   "fn_80058090"
+   "IsTrue__17CLinkConditionalsCFR6CLevelQ210CLinkCause22ConditionalFormulaTypeP6CActorP6CActor"
   ],
   [
    "ModeMatches__C10CLinkCauseRC6CActor",
-   "fn_800577A8"
+   "ModeMatches__10CLinkCauseCFRC6CActor"
   ],
   [
    "ParseAndAddLinks__6CLinksR15CTextFileParseri",
@@ -15418,11 +15410,11 @@
   ],
   [
    "ParseAndCreateLinks__5CLinkRt12CQuickVector1ZP5CLinkR15CTextFileParseri",
-   "fn_80056184"
+   "ParseAndCreateLinks__5CLinkFR21CQuickVector<P5CLink>R15CTextFileParserQ25CLink18ParsingContextType"
   ],
   [
    "ParseEvents__10CLinkEventRt12CQuickVector1ZP10CLinkEventR15CTextFileParser",
-   "fn_80058B94"
+   "ParseEvents__10CLinkEventFR27CQuickVector<P10CLinkEvent>R15CTextFileParser"
   ],
   [
    "RemoveUnusedEvents__11CLinkEvents",
@@ -15430,7 +15422,7 @@
   ],
   [
    "Start__C11CLinkEventsR6CLevelP6CActorT2PP18CPendingLinkEvents",
-   "fn_800595BC"
+   "Start__11CLinkEventsFR6CLevelP6CActorP6CActorPP18CPendingLinkEvents"
   ],
   [
    "Trigger__C11CLinkEventsR6CLevelP9CParticle",
@@ -15438,7 +15430,7 @@
   ],
   [
    "Trigger__C6CLinkssR6CLevelP6CActorT3PCvPP18CPendingLinkEventsPP21CRechargingLinkCauses",
-   "fn_80056EB0"
+   "Trigger__6CLinksFsR6CLevelP6CActorP6CActorPCvPP18CPendingLinkEventsPP21CRechargingLinkCauses"
   ],
   [
    "Trigger__C6CLinkssR6CLevelP9CParticlePCv",
@@ -15466,11 +15458,11 @@
   ],
   [
    "__11CLinkEvents",
-   "fn_80059E00"
+   "__ct__11CLinkEventsFv"
   ],
   [
    "__17CLinkConditionals",
-   "fn_80057F88"
+   "__ct__17CLinkConditionalsFv"
   ],
   [
    "__6CLinks",
@@ -15515,6 +15507,14 @@
   [
    "reserve__Q25x_stdt6vector2ZP10CLinkEventZQ25x_stdt9allocator1ZP10CLinkEventUi",
    "fn_80221D78"
+  ],
+  [
+   "ParseAndCreateLinks__5CLinkFR21CQuickVector_P5CLink_R15CTextFileParserQ25CLink18ParsingContextType",
+   "ParseAndCreateLinks__5CLinkFR21CQuickVector<P5CLink>R15CTextFileParserQ25CLink18ParsingContextType"
+  ],
+  [
+   "ParseEvents__10CLinkEventFR27CQuickVector_P10CLinkEvent_R15CTextFileParser",
+   "ParseEvents__10CLinkEventFR27CQuickVector<P10CLinkEvent>R15CTextFileParser"
   ]
  ],
  "pre_cache_manager.o": [
@@ -15552,27 +15552,27 @@
   ],
   [
    "LoadActorType__16CPreCacheManagerRCQ25x_std6string",
-   "fn_80055E04"
+   "LoadActorResource__16CPreCacheManagerFRCQ25x_std6string"
   ],
   [
    "LoadAnim__16CPreCacheManagerRCQ25x_std6string",
-   "fn_80055D44"
+   "LoadAnimationResource__16CPreCacheManagerFRCQ25x_std6string"
   ],
   [
    "LoadEffect__16CPreCacheManagerRQ25x_std6string",
-   "fn_80054CA8"
+   "LoadEffectResource__16CPreCacheManagerFRQ25x_std6string"
   ],
   [
    "LoadEmitDef__16CPreCacheManagerRQ25x_std6string",
-   "fn_80054BF4"
+   "LoadEmmiterResource__16CPreCacheManagerFRQ25x_std6string"
   ],
   [
    "LoadMesh__16CPreCacheManagerRCQ25x_std6string",
-   "fn_80055CD8"
+   "LoadGeometryResource__16CPreCacheManagerFRCQ25x_std6string"
   ],
   [
    "LoadPartDef__16CPreCacheManagerRQ25x_std6string",
-   "fn_80054B40"
+   "LoadParticleResource__16CPreCacheManagerFRQ25x_std6string"
   ],
   [
    "LoadParticlePak__16CPreCacheManagerRCQ25x_std6stringRCQ25x_stdt6vector2ZQ25x_std6stringZQ25x_stdt9allocator1ZQ25x_std6string",
@@ -15584,7 +15584,7 @@
   ],
   [
    "LoadSkeleton__16CPreCacheManagerRCQ25x_std6string",
-   "fn_80055DA4"
+   "LoadMorphResource__16CPreCacheManagerFRCQ25x_std6string"
   ],
   [
    "LoadSoundResource__16CPreCacheManagerRCQ25x_std6string",
@@ -15592,7 +15592,7 @@
   ],
   [
    "LoadTexture__16CPreCacheManagerRCQ25x_std6string",
-   "fn_80055C78"
+   "LoadTextureResource__16CPreCacheManagerFRCQ25x_std6string"
   ],
   [
    "ParseInputPCL__16CPreCacheManagerR20CPlainTextFileParser",
@@ -15660,7 +15660,7 @@
   ],
   [
    "__14CPreCacheEntryRC14CPreCacheEntry",
-   "fn_80055960"
+   "__ct__Q25x_std60vector<Q25x_std6string,Q25x_std26allocator<Q25x_std6string>>FRCQ25x_std60vector<Q25x_std6string,Q25x_std26allocator<Q25x_std6string>>"
   ],
   [
    "__16CPreCacheManagerP6CLevel",
@@ -15821,6 +15821,10 @@
   [
    "size__CQ25x_std6string",
    "fn_80229BA0"
+  ],
+  [
+   "__ct__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__FRCQ25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__",
+   "__ct__Q25x_std60vector<Q25x_std6string,Q25x_std26allocator<Q25x_std6string>>FRCQ25x_std60vector<Q25x_std6string,Q25x_std26allocator<Q25x_std6string>>"
   ]
  ],
  "actor_skeletal_anim_tail_suite.o": [
@@ -15833,6 +15837,10 @@
   [
    "push_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FRC41TResourceHandle_Q24Anim15CSkeletonStream_",
    "push_back__Q25x_std116vector<41TResourceHandle<Q24Anim15CSkeletonStream>,Q25x_std54allocator<41TResourceHandle<Q24Anim15CSkeletonStream>>>FRC41TResourceHandle<Q24Anim15CSkeletonStream>"
+  ],
+  [
+   "__ct__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__FRCQ25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__",
+   "__ct__Q25x_std60vector<Q25x_std6string,Q25x_std26allocator<Q25x_std6string>>FRCQ25x_std60vector<Q25x_std6string,Q25x_std26allocator<Q25x_std6string>>"
   ]
  ],
  "engine_camera_mesh_transform_suite.o": [

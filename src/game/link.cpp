@@ -228,7 +228,7 @@ void fn_80057148(int initialize, int priority) {
 
 #pragma implementation
 #pragma interface
-// 0x80057178 (68 bytes): fn_80057178
+// 0x80057178 (68 bytes): AddConditionals__5CLinkFv
 inline void CLink::AddConditionals() {
     if (conditionals == 0)
         conditionals = new CLinkConditionals;
@@ -271,7 +271,7 @@ inline void CLinks::Add(CLink* link) {
         items.push_back(link);
 }
 
-// 0x80057360 (92 bytes): fn_80057360
+// 0x80057360 (92 bytes): HasCause__6CLinksCFs
 inline int CLinks::HasCause(short type) const {
     int found = 0;
     int count = items.size();

@@ -123,7 +123,7 @@ CEffect* __ct__Q215CPostProcessing7CEffectFPCc(void* place, const char* name) {
 }
 
 // 0x8007BC2C
-void fn_8007BC2C(CEffect* self, int flags) {
+void __dt__Q215CPostProcessing7CEffectFv(CEffect* self, int flags) {
     self->CEffect::~CEffect();
     if (flags & 1)
         __builtin_delete(self);
@@ -144,7 +144,7 @@ CEffectUser::~CEffectUser() {}
 
 extern "C" {
 // 0x8007BCE4
-void fn_8007BCE4(CFullscreenEffect* self, int flags) {
+void __dt__Q215CPostProcessing17CFullscreenEffectFv(CFullscreenEffect* self, int flags) {
     self->CFullscreenEffect::~CFullscreenEffect();
     if (flags & 1)
         __builtin_delete(self);

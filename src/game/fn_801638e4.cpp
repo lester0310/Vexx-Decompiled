@@ -2,7 +2,7 @@
 extern "C" {
 extern void* lbl_802B3C80;
 extern void* m_EmptyData__Q25x_std6string;
-void* fn_80059CCC(void*);
+void* __ct__10CLinkEventFv(void*);
 
 struct Target {
     char pad[0x28];
@@ -13,7 +13,7 @@ struct Target {
 };
 
 void* fn_801638E4(Target* self) {
-    fn_80059CCC(self);
+    __ct__10CLinkEventFv(self);
     self->vtable = &lbl_802B3C80;
     self->s2 = m_EmptyData__Q25x_std6string;
     self->s1 = m_EmptyData__Q25x_std6string;

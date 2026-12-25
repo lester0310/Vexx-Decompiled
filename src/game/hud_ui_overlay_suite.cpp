@@ -747,7 +747,7 @@ void ReportSeriousError__5CGameFPCce(CGame*, const char*, ...);
 void LogWarning__5CGameFPCce(CGame*, const char*, ...);
 void GetDataFileName__5CGameCFPCcPc(const CGame*, const char*, char*);
 view* ENG_GetActiveView__Fv();
-int fn_80010508(view*, int, const vector3&, float);
+int SphereInView__4viewFQ24view6systemRC7vector3f(view*, int, const vector3&, float);
 int fn_800111B4(view*, int, const vector3&, float);
 void fn_800F4260(void* skeleton, int bone, matrix4& out);
 void fn_800F4B08(void* skeleton, vector3& position, quaternion& rotation, int count, AnimationStream** streams, StreamControl** controls,
@@ -1337,7 +1337,7 @@ int fn_8020B668(const CDynamicMeshBase* self, const matrix4& matrix, view* camer
     vector3 point = matrix.Transform(self->center);
     if (!camera)
         camera = ENG_GetActiveView__Fv();
-    if (!fn_80010508(camera, 0, point, radius))
+    if (!SphereInView__4viewFQ24view6systemRC7vector3f(camera, 0, point, radius))
         return 0;
     if (fn_800111B4(camera, 0, point, radius))
         return 2;

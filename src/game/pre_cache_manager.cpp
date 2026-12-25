@@ -209,12 +209,12 @@ public:
 
     int LoadPartDef(CEffectSys& effects, const x_std::string& file, x_std::string& name)
         __asm__("LoadPartDef__13CLoadParticleFR10CEffectSysRQ25x_std6stringRQ25x_std6string");
-    int LoadEmitDef(CEffectSys& effects, const x_std::string& file, x_std::string& name) __asm__("fn_8009426C");
-    int LoadEffect(CEffectSys& effects, const x_std::string& file, x_std::string& name) __asm__("fn_800943AC");
+    int LoadEmitDef(CEffectSys& effects, const x_std::string& file, x_std::string& name) __asm__("LoadEmitDef__13CLoadParticleFR10CEffectSysRQ25x_std6stringRQ25x_std6string");
+    int LoadEffect(CEffectSys& effects, const x_std::string& file, x_std::string& name) __asm__("LoadEffect__13CLoadParticleFR10CEffectSysRQ25x_std6stringRQ25x_std6string");
     int LoadPartDef(CEffectSys& effects, char* text, int length, x_std::string& name)
         __asm__("LoadPartDef__13CLoadParticleFR10CEffectSysPciRQ25x_std6string");
-    int LoadEmitDef(CEffectSys& effects, char* text, int length, x_std::string& name) __asm__("fn_80094304");
-    int LoadEffect(CEffectSys& effects, char* text, int length, x_std::string& name) __asm__("fn_80094444");
+    int LoadEmitDef(CEffectSys& effects, char* text, int length, x_std::string& name) __asm__("LoadEmitDef__13CLoadParticleFR10CEffectSysPciRQ25x_std6string");
+    int LoadEffect(CEffectSys& effects, char* text, int length, x_std::string& name) __asm__("LoadEffect__13CLoadParticleFR10CEffectSysPciRQ25x_std6string");
 };
 
 struct CParticleContainer {
@@ -550,7 +550,7 @@ void CPreCacheManager::LoadSoundResource(const x_std::string& name) {
 // memory counter that is empty in the release build. The name and the exact expression are guesses. It adds 0, so a port can drop it.
 inline int MemoryNow() { return 0; }
 
-// 0x80054B40 (180 bytes): fn_80054B40
+// 0x80054B40 (180 bytes): LoadParticleResource__16CPreCacheManagerFRQ25x_std6string
 void CPreCacheManager::LoadPartDef(x_std::string& file) {
     CEffectSys* effects = level->particles->effects;
     x_std::string name = GetParticleName(file);
@@ -560,7 +560,7 @@ void CPreCacheManager::LoadPartDef(x_std::string& file) {
     ++loaded[kParticle];
 }
 
-// 0x80054BF4 (180 bytes): fn_80054BF4
+// 0x80054BF4 (180 bytes): LoadEmmiterResource__16CPreCacheManagerFRQ25x_std6string
 void CPreCacheManager::LoadEmitDef(x_std::string& file) {
     CEffectSys* effects = level->particles->effects;
     x_std::string name = GetParticleName(file);
@@ -570,7 +570,7 @@ void CPreCacheManager::LoadEmitDef(x_std::string& file) {
     ++loaded[kEmitter];
 }
 
-// 0x80054CA8 (180 bytes): fn_80054CA8
+// 0x80054CA8 (180 bytes): LoadEffectResource__16CPreCacheManagerFRQ25x_std6string
 void CPreCacheManager::LoadEffect(x_std::string& file) {
     CEffectSys* effects = level->particles->effects;
     x_std::string name = GetParticleName(file);
@@ -637,7 +637,7 @@ void CPreCacheManager::LoadParticlePak(const x_std::string& file, const x_std::v
 #pragma implementation
 #pragma interface
 
-// 0x80055960 (264 bytes): fn_80055960
+// 0x80055960 (264 bytes): __ct__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__FRCQ25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__
 inline CPreCacheEntry::CPreCacheEntry(const CPreCacheEntry& other)
     : isPak(other.isPak), isSound(other.isSound), isTemporary(other.isTemporary), isInCommonList(other.isInCommonList),
       file(other.file), temporary(other.temporary), names(other.names) {}
@@ -666,35 +666,35 @@ inline void CPreCacheManager::FreeSoundResources() {
         sounds.pop_back();
 }
 
-// 0x80055C78 (96 bytes): fn_80055C78
+// 0x80055C78 (96 bytes): LoadTextureResource__16CPreCacheManagerFRCQ25x_std6string
 inline void CPreCacheManager::LoadTexture(const x_std::string& name) {
     CTextureResourceManager::Handle handle = _gTextureResourceManager->Get(name.data);
     textures.push_back(handle);
     ++loaded[kTexture];
 }
 
-// 0x80055CD8 (108 bytes): fn_80055CD8
+// 0x80055CD8 (108 bytes): LoadGeometryResource__16CPreCacheManagerFRCQ25x_std6string
 inline void CPreCacheManager::LoadMesh(const x_std::string& name) {
     CMeshResourceManager::Handle handle = lbl_802A6280->Get(name.data, 0, 0, 0);
     meshes.push_back(handle);
     ++loaded[kMesh];
 }
 
-// 0x80055D44 (96 bytes): fn_80055D44
+// 0x80055D44 (96 bytes): LoadAnimationResource__16CPreCacheManagerFRCQ25x_std6string
 inline void CPreCacheManager::LoadAnim(const x_std::string& name) {
     CAnimResourceManager::Handle handle = _gAnimResourceManager->Get(name.data);
     anims.push_back(handle);
     ++loaded[kAnim];
 }
 
-// 0x80055DA4 (96 bytes): fn_80055DA4
+// 0x80055DA4 (96 bytes): LoadMorphResource__16CPreCacheManagerFRCQ25x_std6string
 inline void CPreCacheManager::LoadSkeleton(const x_std::string& name) {
     CSkeletonResourceManager::Handle handle = lbl_802A6288->Get(name.data);
     skeletons.push_back(handle);
     ++loaded[kSkeleton];
 }
 
-// 0x80055E04 (144 bytes): fn_80055E04
+// 0x80055E04 (144 bytes): LoadActorResource__16CPreCacheManagerFRCQ25x_std6string
 inline void CPreCacheManager::LoadActorType(const x_std::string& name) {
     if (!_g_Game->actorTypes->FindType(name.data)) {
         CActorTypeInfo* info = _g_Game->actorTypes->AddTypeInfoFromFile(name.data);

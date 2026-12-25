@@ -258,7 +258,7 @@ struct DVDFileInfo {
 };
 typedef void (*DVDCallback)(int result, DVDFileInfo* file);
 int DVDOpen(const char*, DVDFileInfo*) __asm__("fn_800218F4");
-int DVDClose(DVDFileInfo*) __asm__("fn_800219BC");
+int DVDClose(DVDFileInfo*) __asm__("DVDClose");
 int DVDReadAsyncPrio(DVDFileInfo*, void*, int, int, DVDCallback, int) __asm__("fn_80021C04");
 int DVDCancel(DVDFileInfo*) __asm__("fn_80023E54");
 void* memset_(void*, int, uint) __asm__("fn_8003C3E8");
@@ -328,7 +328,7 @@ public:
     void GetPosition(vector3&) const __asm__("GetPosition__C4viewR7vector3");
     void SetPosition(system, const vector3&) __asm__("SetPosition__4viewQ24view6systemRC7vector3");
     void HorizLookAt(system, const vector3&) __asm__("HorizLookAt__4viewFQ24view6systemRC7vector3");
-    void GetViewEdges(system, vector3&, vector3&, vector3&, vector3&) const __asm__("fn_8001020C");
+    void GetViewEdges(system, vector3&, vector3&, vector3&, vector3&) const __asm__("GetViewEdges__4viewFQ24view6systemR7vector3R7vector3R7vector3R7vector3");
     void GetW2VMatrix(Matrix&) __asm__("GetW2VMatrix__4viewFR7matrix4");
     void ConvertPoint(system, vector3&, system, const vector3&) __asm__("ConvertPoint__4viewQ24view6systemR7vector3T1RC7vector3");
 };
@@ -443,7 +443,7 @@ public:
 class CGameLightManager : public CPS2LightManager {
 public:
     int unknown172;
-    CGameLightManager() __asm__("fn_800708D8");
+    CGameLightManager() __asm__("__ct__21CAmbientVolumeManagerFv");
 };
 class CPS2ShadowManager;
 struct LightSet {
@@ -1189,8 +1189,8 @@ void fn_802091D4(CDynamicMesh*, int);
 void fn_802094A4(CDynamicMesh*);
 void fn_80209F10(CDynamicMesh*);
 void fn_8020B34C(CDynamicMesh*, Matrix*, const Matrix*);
-void fn_80073B48(CPS2MaterialManager*, const void* renderer, int material);     // DeferredBegin
-void fn_80073C78(CPS2MaterialManager*);                                         // DeferredEnd
+void DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(CPS2MaterialManager*, const void* renderer, int material);     // DeferredBegin
+void DeferredEnd__16CMaterialManagerFv(CPS2MaterialManager*);                                         // DeferredEnd
 void fn_801FEF00(CPS2MaterialManager*, LightSet* lights, const Matrix* world, int type);
 void fn_801FF44C(CPS2MaterialManager*, int unused, LightSet* lights, int, int type);
 void fn_801FF7B8(CPS2MaterialManager*, const Matrix* world, Matrix* result);

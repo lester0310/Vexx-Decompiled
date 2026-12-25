@@ -775,7 +775,7 @@ extern "C" {
 extern CFogManager* _g_pFogManager;
 int CSnapshotEffect_InTextureRender();
 void* fn_800FAC78(CGeometry*);                                  // CGeometry::GetMaterial
-CSnapshotTexture* fn_80073E90(CMaterialManager*, void* material, int, int);     // INFERRED: the texture of a material
+CSnapshotTexture* GetTextureFromMaterial__16CMaterialManagerCFiii(CMaterialManager*, void* material, int, int);     // INFERRED: the texture of a material
 void fn_801F467C(int* width, int* height);
 int VRAM_GetRenderTargetBitmapFormat__Fv();
 void SetupRenderTargetBitmap__8x_bitmapFQ28x_bitmap6formatii(CSnapshotTexture*, int format, int width, int height);
@@ -850,7 +850,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
             if (!self->snapshot && self->targets.size()) {
                 x_printf__FPCce("Portal: *****************************************************\n");
                 if (CSnapshotEffect_InTextureRender() == 1 && geometry->material) {
-                    CSnapshotTexture* texture = fn_80073E90(_g_pMaterialManager, fn_800FAC78(geometry), 0, 0);
+                    CSnapshotTexture* texture = GetTextureFromMaterial__16CMaterialManagerCFiii(_g_pMaterialManager, fn_800FAC78(geometry), 0, 0);
                     if (texture) {
                         self->XResolution = texture->Width();
                         self->YResolution = texture->Height();
@@ -872,7 +872,7 @@ extern "C" void Render__7CPortalFR7CCamera(CPortal* self, CCamera& camera) {
                     CMaterial* material = geometry->material;
                     if (material) {
                         if (CSnapshotEffect_InTextureRender() == 1) {
-                            CSnapshotTexture* texture = fn_80073E90(_g_pMaterialManager, fn_800FAC78(geometry), 0, 0);
+                            CSnapshotTexture* texture = GetTextureFromMaterial__16CMaterialManagerCFiii(_g_pMaterialManager, fn_800FAC78(geometry), 0, 0);
                             self->snapshot->SetBaseTexture(texture);
                         }
                         if (material->kind == 2) {

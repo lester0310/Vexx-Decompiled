@@ -246,8 +246,8 @@ struct CPartDef {
     float collisionRadius;              // 624
     int word628;                        // 628
 
-    CPartDef();                         // fn_800946F4
-    ~CPartDef();                        // fn_80094B5C
+    CPartDef();                         // __ct__8CPartDefFv
+    ~CPartDef();                        // __dt__8CPartDefFv
     Vector3 Rotation() const { return rotation; }
     void SetFormulaTime(const char* text) { formulaTime = x_std::string(text); }
     void SetFormulaX(const char* text) { formulaX = x_std::string(text); }
@@ -287,16 +287,16 @@ struct CPartDef {
     void StreamlineData();
     int LinkAllFormulae();
     // Numbers of the names in the text files. An unknown name gives the first number.
-    static int GetAlignType(const char* name);  // fn_80095188
-    static int GetPlayType(const char* name);  // fn_800951EC
-    static int GetTexAlignType(const char* name);  // fn_80095250
-    static int GetTexBlendType(const char* name);  // fn_800952B4
-    static int GetColorPickType(const char* name);  // fn_80095318
-    static int GetColorRampType(const char* name);  // fn_8009537C
-    static int GetPulsePlayType(const char* name);  // fn_800953E0
-    static int GetDrawOrderType(const char* name);  // fn_80095444
-    void SetFramesPerTexture(int frames);  // fn_800954A8
-    void ConsiderPossibleOldestParticle(void* particle, float age);  // fn_80095534
+    static int GetAlignType(const char* name);  // GetAlignType__8CPartDefFPc
+    static int GetPlayType(const char* name);  // GetPlayType__8CPartDefFPc
+    static int GetTexAlignType(const char* name);  // GetTexAlignType__8CPartDefFPc
+    static int GetTexBlendType(const char* name);  // GetTexBlendType__8CPartDefFPc
+    static int GetColorPickType(const char* name);  // GetColorPickType__8CPartDefFPc
+    static int GetColorRampType(const char* name);  // GetColorRampType__8CPartDefFPc
+    static int GetPulsePlayType(const char* name);  // GetPulsePlayType__8CPartDefFPc
+    static int GetDrawOrderType(const char* name);  // GetDrawOrderType__8CPartDefFPc
+    void SetFramesPerTexture(int frames);  // SetFramesPerTexture__8CPartDefFi
+    void ConsiderPossibleOldestParticle(void* particle, float age);  // ConsiderPossibleOldestParticle__8CPartDefFP9CParticlef
 };
 
 extern "C" {

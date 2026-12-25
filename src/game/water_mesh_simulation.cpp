@@ -302,9 +302,9 @@ extern CMaterialManager* _g_pMaterialManager;
 extern "C" {
 const void* Refresh__6CActorCFv(const CActor*);
 int FindCollisionFromRay__C16CCollisionOctreeR10CCollisionRC7vector3T2(const CCollisionOctree*, CCollision&, const vector3&, const vector3&);
-int fn_800750FC(CMaterialManager*, int count);              // DeferredAllocMatrices
-void fn_80073B48(CMaterialManager*, const void* renderer, int material);  // DeferredBegin
-void fn_80073C78(CMaterialManager*);                        // DeferredEnd
+int DeferredAllocMatrices__16CMaterialManagerFi(CMaterialManager*, int count);              // DeferredAllocMatrices
+void DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(CMaterialManager*, const void* renderer, int material);  // DeferredBegin
+void DeferredEnd__16CMaterialManagerFv(CMaterialManager*);                        // DeferredEnd
 void fn_800FB484(void*);                                    // __ct__5CMeshFv
 void fn_800FB4DC(void*, int);                               // __dt__5CMeshFv
 const int& fn_80225DFC(const int&, const int&);             // x_max
@@ -683,11 +683,11 @@ void fn_8020E1F0(CWaterMeshBaseResource* self, const matrix4& world, const Timer
         timer = timers->first[0];
     const void* renderer = self->Renderer();
     for (unsigned int i = 0; i < self->renderCount; ++i) {
-        int index = fn_800750FC(_g_pMaterialManager, 1);
+        int index = DeferredAllocMatrices__16CMaterialManagerFi(_g_pMaterialManager, 1);
         matrix4& matrix = _g_pMaterialManager->matrices[index];
         matrix = world;
         matrix.Translate(self->vertices[i]);
-        fn_80073B48(_g_pMaterialManager, renderer, self->material);
+        DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(_g_pMaterialManager, renderer, self->material);
         _g_pMaterialManager->deferred->alpha = alpha;
         _g_pMaterialManager->deferred->timer = timer;
         _g_pMaterialManager->deferred->flags = flags;
@@ -699,7 +699,7 @@ void fn_8020E1F0(CWaterMeshBaseResource* self, const matrix4& world, const Timer
         _g_pMaterialManager->deferred->unknown20 = 0;
         void* mesh = self->mesh;
         _g_pMaterialManager->deferred->mesh = mesh;
-        fn_80073C78(_g_pMaterialManager);
+        DeferredEnd__16CMaterialManagerFv(_g_pMaterialManager);
     }
 }
 

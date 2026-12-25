@@ -210,7 +210,7 @@ struct CView {
     CView();
     ~CView();
     void GetMatrix(matrix4* matrix) const __asm__("GetMatrix__C4viewP7matrix4");
-    void SetMatrix(const matrix4& matrix) __asm__("fn_8000F3B8");
+    void SetMatrix(const matrix4& matrix) __asm__("SetMatrix__4viewFRC7matrix4");
     void SetMatrixLocked(int locked) __asm__("SetMatrixLocked__4viewi");
     void SetViewport(int left, int top, int right, int bottom) __asm__("SetViewport__4viewiiii");
     void SetXFOV(float angle) __asm__("SetXFOV__4viewf");

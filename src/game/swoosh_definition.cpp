@@ -131,7 +131,7 @@ CSimpleParticle* __ct__15CSimpleParticleFv(CSimpleParticle* self) {
 }
 
 // 0x800A5874 (40 bytes): __dt__15CSimpleParticleFv
-void fn_800A5874(CSimpleParticle* self, int flags) {
+void __dt__15CSimpleParticleFv(CSimpleParticle* self, int flags) {
     if (flags & 1)
         __builtin_delete(self);
 }
@@ -326,7 +326,7 @@ extern "C" {
 void fn_800A5FE0(CSwooshManager* self);
 
 // 0x800A5F54 (64 bytes): __ct__14CSwooshManagerFv
-CSwooshManager* fn_800A5F54(CSwooshManager* self) {
+CSwooshManager* __ct__14CSwooshManagerFv(CSwooshManager* self) {
     char allocator;
     fn_80239150(&self->definitions, allocator);
     self->count = 0;
@@ -334,7 +334,7 @@ CSwooshManager* fn_800A5F54(CSwooshManager* self) {
 }
 
 // 0x800A5F94 (76 bytes): __dt__14CSwooshManagerFv
-void fn_800A5F94(CSwooshManager* self, int flags) {
+void __dt__14CSwooshManagerFv(CSwooshManager* self, int flags) {
     fn_800A5FE0(self);
     fn_8023920C(&self->definitions, 2);
     if (flags & 1)

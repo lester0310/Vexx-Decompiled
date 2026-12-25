@@ -121,11 +121,11 @@ NavNode* CNavData_GetNode(NavData*, int);
 NavLink* CNavData_GetLink(NavData*, int);
 const Vec3* CNavNode_Position(NavNode*);
 int CNavNode_GetConnection(NavNode*, int);
-int fn_800756FC(NavData*, int start, Creature*);
-void fn_80075C0C(NavData*, int* path, int count);
-void fn_80076604(NavData*, int goal);
-void fn_80076654(NavData*);
-int fn_800768B0(NavData*, const Vec3&);
+int DoAStarPathfind__8CNavDataFiP6CActor(NavData*, int start, Creature*);
+void FillPathfindList__8CNavDataFPii(NavData*, int* path, int count);
+void AddGoalNode__8CNavDataFi(NavData*, int goal);
+void ClearPathfindData__8CNavDataFv(NavData*);
+int GetClosest2DNode__8CNavDataCFRC7vector3(NavData*, const Vec3&);
 int fn_801C64B8(Creature*);
 void fn_801C7020(Creature*, float);
 int fn_801C8264(Creature*, Creature*);
@@ -184,9 +184,9 @@ inline void PreRotateY(Matrix4& matrix, float angle) {
     multiplyBy(&matrix, T);
 }
 
-inline int Predator::OwnNode() const { return ownNode != -1 ? ownNode : fn_800768B0(nav, position); }
+inline int Predator::OwnNode() const { return ownNode != -1 ? ownNode : GetClosest2DNode__8CNavDataCFRC7vector3(nav, position); }
 inline int Predator::PlayerNode() const {
-    return playerNode != -1 ? playerNode : fn_800768B0(nav, Player__6CLevelCFi(level, 0)->position);
+    return playerNode != -1 ? playerNode : GetClosest2DNode__8CNavDataCFRC7vector3(nav, Player__6CLevelCFi(level, 0)->position);
 }
 
 inline float FlatDistanceSquared(const ActorBase* a, const Vec3& point) {

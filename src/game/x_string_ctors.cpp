@@ -114,7 +114,7 @@ struct String {
 extern "C" {
 
 // 0x80015058: substr
-String fn_80015058(const String& self, unsigned int position, unsigned int length) {
+String substr__Q25x_std6stringCFUiUi(const String& self, unsigned int position, unsigned int length) {
     if (length == npos)
         length = 1000000000;
     else if (length && position + length >= self.Length())
@@ -131,7 +131,7 @@ String fn_80015058(const String& self, unsigned int position, unsigned int lengt
 }
 
 // 0x80015294: compare part of the string with a C string
-int fn_80015294(const String& self, unsigned int position, unsigned int length, const char* text) {
+int compare__Q25x_std6stringCFUiUiPCc(const String& self, unsigned int position, unsigned int length, const char* text) {
     if (length && position + length >= self.Length())
         length = self.Length() - position;
     if (length == 0)

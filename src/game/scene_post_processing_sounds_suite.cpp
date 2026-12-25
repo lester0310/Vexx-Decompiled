@@ -940,7 +940,7 @@ struct String {
     String& operator=(const char* text) __asm__("__as__Q25x_std6stringFPCc");
     String& operator=(const String& other) __asm__("__as__Q25x_std6stringFRCQ25x_std6string");
     unsigned int find(const char* text, unsigned int from) const __asm__("find__Q25x_std6stringCFPCcUi");
-    String substr(unsigned int from, unsigned int count = npos__Q25x_std6string) const __asm__("fn_80015058");
+    String substr(unsigned int from, unsigned int count = npos__Q25x_std6string) const __asm__("substr__Q25x_std6stringCFUiUi");
     const char* c_str() const { return data; }
 };
 

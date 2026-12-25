@@ -86,7 +86,7 @@ const char* fn_800D4518(const CActor* actor);
 
 #pragma implementation
 #pragma interface
-// 0x80057594 (96 bytes): fn_80057594
+// 0x80057594 (96 bytes): __ct__10CLinkCauseFv
 inline CLinkCause::CLinkCause() {
     hosts = 0;
     type = 0;
@@ -95,18 +95,18 @@ inline CLinkCause::CLinkCause() {
     lbl_803078DC.Add();
 }
 
-// 0x800575F4 (116 bytes): fn_800575F4
+// 0x800575F4 (116 bytes): __dt__10CLinkCauseFv
 inline CLinkCause::~CLinkCause() {
     lbl_803078DC.Remove();
 }
 
-// 0x80057668 (48 bytes): fn_80057668
+// 0x80057668 (48 bytes): IsTriggeredOnThisHost__10CLinkCauseCFv
 inline int CLinkCause::IsTriggeredOnThisHost() const {
     int mask = hosts;
     return mask == 0 || (mask & _g_Game->host->mask) != 0;
 }
 
-// 0x80057698 (272 bytes): fn_80057698
+// 0x80057698 (272 bytes): ParseProperty__10CLinkCauseFR15CTextFileParser
 inline int CLinkCause::ParseProperty(CTextFileParser& parser) {
     int result = 0;
     int value = result;
@@ -166,17 +166,17 @@ void fn_80057564(int initialize, int priority) {
 extern const char lbl_8025B318[] = "Blocking on an async load for CRC=%x.\n";
 }
 
-// 0x800577A8 (64 bytes): fn_800577A8
+// 0x800577A8 (64 bytes): ModeMatches__10CLinkCauseCFRC6CActor
 inline int CLinkCause::ModeMatches(const CActor& actor) const {
     return x_stricmp(fn_800D4518(&actor), mode.data) == 0;
 }
 
-// 0x800577E8 (8 bytes): fn_800577E8
+// 0x800577E8 (8 bytes): ConditionIsTrue__10CLinkCauseCFPC9CParticlePCv
 inline int CLinkCause::ConditionIsTrue(const CParticle*, const void*) const {
     return 1;
 }
 
-// 0x800577F0 (148 bytes): fn_800577F0
+// 0x800577F0 (148 bytes): Update__21CRechargingLinkCausesFf
 inline void CRechargingLinkCauses::Update(float time) {
     for (iterator it = begin(); it != end();) {
         if (!(it->time < 0.0f)) {
@@ -190,7 +190,7 @@ inline void CRechargingLinkCauses::Update(float time) {
     }
 }
 
-// 0x80057884 (56 bytes): fn_80057884
+// 0x80057884 (56 bytes): HasCause__21CRechargingLinkCausesCFPC10CLinkCause
 inline int CRechargingLinkCauses::HasCause(const CLinkCause* cause) const {
     int found = 0;
     const_iterator it = begin();

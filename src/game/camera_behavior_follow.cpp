@@ -1148,10 +1148,10 @@ extern "C" {
 void GetPosition__C4viewR7vector3(const view*, vector3&);
 void GetXFOV__C4viewRf(const view*, float&);
 void GetZLimits__C4viewRfT1(const view*, float&, float&);
-void fn_8001020C(const view*, int system, vector3&, vector3&, vector3&, vector3&);    // GetViewEdges
+void GetViewEdges__4viewFQ24view6systemR7vector3R7vector3R7vector3R7vector3(const view*, int system, vector3&, vector3&, vector3&, vector3&);    // GetViewEdges
 void GetViewport__C4viewRiN31(const view*, int&, int&, int&, int&);
 void SetPosition__4viewQ24view6systemRC7vector3(view*, int system, const vector3&);
-void fn_8000F160(view*, const vector3& from, const vector3& to, const vector3& up, int);
+void LookAt__4viewFRC7vector3RC7vector3RC7vector3i(view*, const vector3& from, const vector3& to, const vector3& up, int);
 void HorizLookAt__4viewFQ24view6systemRC7vector3(view*, int system, const vector3&);
 void SetXFOV__4viewf(view*, float);
 void SetZLimits__4viewff(view*, float, float);
@@ -1184,7 +1184,7 @@ void fn_80216BA4(CShadowManager* self, CLightManager* lights, CCamera* camera) {
     GetPosition__C4viewR7vector3(&from, position);
     GetXFOV__C4viewRf(&from, fov);
     GetZLimits__C4viewRfT1(&from, nearZ, farZ);
-    fn_8001020C(&from, 0, edges[1], edges[2], edges[3], edges[4]);
+    GetViewEdges__4viewFQ24view6systemR7vector3R7vector3R7vector3R7vector3(&from, 0, edges[1], edges[2], edges[3], edges[4]);
     GetViewport__C4viewRiN31(&from, left, top, right, bottom);
     edges[0].Set(0.0f, 0.0f, 0.0f);
     for (unsigned int i = 1; i < 5; ++i)
@@ -1263,7 +1263,7 @@ void fn_80216BA4(CShadowManager* self, CLightManager* lights, CCamera* camera) {
     float farthest = distance + 400.0f;
     self->target = focus;
     SetPosition__4viewQ24view6systemRC7vector3(&self->light, 0, self->lightPosition);
-    fn_8000F160(&self->light, self->lightPosition, self->target, up, 0);
+    LookAt__4viewFRC7vector3RC7vector3RC7vector3i(&self->light, self->lightPosition, self->target, up, 0);
     SetXFOV__4viewf(&self->light, angle);
     SetZLimits__4viewff(&self->light, nearest, farthest);
     SetPixelSize__4viewf(&self->light, 1.0f);
@@ -1480,13 +1480,13 @@ void fn_80218088(CShadowManager* self, int fromCamera) {
     }
 }
 
-void fn_8001166C(view*, int);
+void __dt__4viewFv(view*, int);
 
 // 0x802185A8: destructor
 void fn_802185A8(CShadowManager* self, int flags) {
     *reinterpret_cast<const char**>(reinterpret_cast<char*>(self) + 1092) = lbl_802D3318;
-    fn_8001166C(&self->cameraView, 2);
-    fn_8001166C(&self->light, 2);
+    __dt__4viewFv(&self->cameraView, 2);
+    __dt__4viewFv(&self->light, 2);
     if (flags & 1)
         __builtin_delete(self);
 }

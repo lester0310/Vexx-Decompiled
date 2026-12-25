@@ -1,7 +1,7 @@
 // Vexx (GJXP51)
 extern "C" {
 extern void* lbl_802B3D10;
-void* fn_80059CCC(void*);
+void* __ct__10CLinkEventFv(void*);
 
 struct Base {
     char pad[0x28];
@@ -11,7 +11,7 @@ struct Base {
 };
 
 void* fn_80163644(Base* self) {
-    fn_80059CCC(self);
+    __ct__10CLinkEventFv(self);
     self->b = 0;
     self->vtable = &lbl_802B3D10;
     self->a = 0;

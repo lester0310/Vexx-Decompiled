@@ -190,7 +190,7 @@ extern "C" {
 int x_printf__FPCce(const char*, ...);
 const int& fn_80225DFC(const int&, const int&);  // x_min
 void fn_80050780(CLevel*);                       // CLevel::EnableParticleSystem
-void fn_800A31E0(void*, int);
+void SetMemory__15CParticleSystemFP21CParticleSystemMemory(void*, int);
 void fn_800488C0(CLevel*);         // CLevel::Setup
 void fn_8004A414(CLevel*, float);  // CLevel::Update
 void fn_80047F90(CLevel*, int);    // CLevel::Reload
@@ -375,7 +375,7 @@ void fn_80156E84(CJinxedLevel* self) {
     }
     x_printf__FPCce("Particle limits: %i particles, %i swoosh points\n", properties.maxParticles, properties.maxSwooshPoints);
     fn_80050780(self);
-    fn_800A31E0(self->particles->unknown4, _g_JinxedGame->slot52());
+    SetMemory__15CParticleSystemFP21CParticleSystemMemory(self->particles->unknown4, _g_JinxedGame->slot52());
 }
 
 // 0x8015705C

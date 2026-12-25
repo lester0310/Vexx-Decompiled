@@ -56,14 +56,14 @@ void fn_801FC1FC(AnimatedTexture* self, int stage, float time, const TextureTime
                 first = frame;
                 second = next;
             }
-            if (first > self->bitmapCount || first < 0) fn_8000D220(fn_80074678(self, 0), stage);
-            else fn_8000D220(fn_80074678(self, first), stage);
-            if (second > self->bitmapCount || second < 0) fn_8000D220(fn_80074678(self, 0), stage);
-            else fn_8000D220(fn_80074678(self, second), stage + 1);
+            if (first > self->bitmapCount || first < 0) fn_8000D220(Bitmap__12CBaseTextureFi(self, 0), stage);
+            else fn_8000D220(Bitmap__12CBaseTextureFi(self, first), stage);
+            if (second > self->bitmapCount || second < 0) fn_8000D220(Bitmap__12CBaseTextureFi(self, 0), stage);
+            else fn_8000D220(Bitmap__12CBaseTextureFi(self, second), stage + 1);
             lbl_802A7E68 = fraction;
         } else {
-            if (frame > self->bitmapCount || frame < 0) fn_8000D220(fn_80074678(self, 0), stage);
-            else fn_8000D220(fn_80074678(self, frame), stage);
+            if (frame > self->bitmapCount || frame < 0) fn_8000D220(Bitmap__12CBaseTextureFi(self, 0), stage);
+            else fn_8000D220(Bitmap__12CBaseTextureFi(self, frame), stage);
         }
     }
 }

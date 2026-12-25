@@ -169,7 +169,7 @@ int fn_800218F4(const char* name, DvdFile* file) {
 }
 
 // 0x800219BC
-int fn_800219BC(DvdFile* file) {
+int DVDClose(DvdFile* file) {
     fn_80023E54(&file->command);
     return 1;
 }

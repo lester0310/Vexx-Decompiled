@@ -1,10 +1,10 @@
 extern "C" {
 extern void* lbl_802B3B38;
 extern const float lbl_80275E04;
-void* fn_80057E68(void*);
+void* __ct__16CLinkConditionalFv(void*);
 
 void* fn_80160020(void* self) {
-    fn_80057E68(self);
+    __ct__16CLinkConditionalFv(self);
     ((void**)self)[6] = &lbl_802B3B38;
     ((int*)self)[8] = 0;
     ((int*)self)[7] = 0;

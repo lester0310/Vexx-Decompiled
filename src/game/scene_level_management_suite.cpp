@@ -327,7 +327,7 @@ void SetMass__13CBasicPhysicsFf(void*, float);
 void ClearCrossPortalActors__14CPortalManagerFv(Portals*);
 int CActorTypeList_BytesReadFromAtrFiles(ActorTypeList*);
 int fn_800DCC4C(ActorTypeList*);            // CActorTypeList::BytesSaved
-void fn_800A3280(void*);
+void KillAll__15CParticleSystemFv(void*);
 void fn_800A98D4(void*);
 void SetCollisionGridPlacement__6CActorFv(CActor*);
 void SetUpdateGridPlacement__6CActorFv(CActor*);
@@ -1112,7 +1112,7 @@ void fn_80047F90(Level* level, int load) {
     level->particles = 0;
     if (particles) {
         if (Exists(particles->systems))
-            fn_800A3280(particles->systems);
+            KillAll__15CParticleSystemFv(particles->systems);
         if (Exists(particles->swooshes))
             fn_800A98D4(particles->swooshes);
     }

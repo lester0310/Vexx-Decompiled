@@ -3,7 +3,7 @@
 #include "game/scene_level_management_decls.hpp"
 
 extern "C" {
-void fn_80044584(int argument0) {
+void __vd__19CGameClassAllocatorFPv(int argument0) {
     if (_g_GameAllocator == 0) {
         if (argument0 != 0) {
             operator delete[](reinterpret_cast<void*>(argument0));

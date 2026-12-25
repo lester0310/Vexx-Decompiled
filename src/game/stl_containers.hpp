@@ -4,7 +4,7 @@
 // Types and declarations shared by the units cut from stl_containers_debug_tail.
 #include "game/resource_table.hpp"
 
-extern "C" void fn_800219BC(void*);
+extern "C" void DVDClose(void*);
 extern "C" void __builtin_delete(void*);
 extern "C" void _DT_safe_ptr_CActor(void*, int);
 
@@ -12,7 +12,7 @@ extern "C" void _DT_safe_ptr_CActor(void*, int);
 struct Holder {
     int words[2];
     int member[1];                  // 8
-    ~Holder() { fn_800219BC(member); }
+    ~Holder() { DVDClose(member); }
 };
 template <class T> struct Owned {
     T* object;

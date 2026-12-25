@@ -39,8 +39,8 @@ void fn_80006164();
 void ENG_SetRenderTarget__FP8x_bitmap(x_bitmap*);
 void GetZLimits__C4viewRfT1(const view*, float& nearest, float& farthest);
 void SetZLimits__4viewff(view*, float nearest, float farthest);
-void fn_800A31E0(void*, void*);
-void fn_800A3280(void*);
+void SetMemory__15CParticleSystemFP21CParticleSystemMemory(void*, void*);
+void KillAll__15CParticleSystemFv(void*);
 void DeleteMaterial(void*, x_material*) __asm__("CMaterialManager__DeleteMaterial");
 extern const char* lbl_802A8100;
 extern const char* lbl_802A8108;
@@ -293,7 +293,7 @@ CShimmerEffect::CShimmerEffect(CLevel* level_, x_bitmap* bitmap_) : Effect(lbl_8
         Initialise__15CParticleSystemFP10CEffectSysP13CSwooshSystemP13CLoadParticleP20CRenderParticleTableP6CLevelfUiUi(
             particles, effects->effects, effects->swooshes, effects->particleTable, effects->unknown16, level_, lbl_8028ADD8, 25, 64);
         if (VIRTUAL_CALL(GetCall, _g_Game, _g_Game->table, 52)))
-            fn_800A31E0(particles, VIRTUAL_CALL(GetCall, _g_Game, _g_Game->table, 52)));
+            SetMemory__15CParticleSystemFP21CParticleSystemMemory(particles, VIRTUAL_CALL(GetCall, _g_Game, _g_Game->table, 52)));
         particles->bitmap = bitmap;
         particles->drawsToBitmap = 1;
         particles->unknown68 = 0;
@@ -304,7 +304,7 @@ CShimmerEffect::CShimmerEffect(CLevel* level_, x_bitmap* bitmap_) : Effect(lbl_8
 CShimmerEffect::~CShimmerEffect() {
     freeBitmap(bitmap, ownsBitmap);
     if (particles) {
-        fn_800A3280(particles);
+        KillAll__15CParticleSystemFv(particles);
         delete particles;
         particles = 0;
     }

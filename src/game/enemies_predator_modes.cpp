@@ -176,10 +176,10 @@ void fn_801D96C4(Predator* self) {
             self->path[3] = -1;
         }
     } else {
-        fn_80076654(self->nav);
-        fn_80076604(self->nav, self->nextNode);
-        fn_800756FC(self->nav, self->OwnNode(), self);
-        fn_80075C0C(self->nav, self->path, 4);
+        ClearPathfindData__8CNavDataFv(self->nav);
+        AddGoalNode__8CNavDataFi(self->nav, self->nextNode);
+        DoAStarPathfind__8CNavDataFiP6CActor(self->nav, self->OwnNode(), self);
+        FillPathfindList__8CNavDataFPii(self->nav, self->path, 4);
         self->lastNode = self->nextNode;
     }
 }

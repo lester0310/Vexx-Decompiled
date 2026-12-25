@@ -11,7 +11,7 @@ void* __ct__11CEmitSimpleFv(void* self);
 void __dl__19CGameClassAllocatorPv(void* memory);
 void __dt_t8safe_ptr1Z6CActor(void* self, int flags);
 void* fn_8008D96C(void* self);
-void fn_8009DC18(void* self, int flags);
+void __dt__9CParticleFv(void* self, int flags);
 void fn_8012B0B4(void* self, int flags);
 void* UpdateHighestBitUsed__24CParticleSystemMemoryMapFi(CParticleSystemMemory* self);
 extern const float lbl_80265A24;
@@ -224,7 +224,7 @@ void fn_800A42B4(CParticleSystemMemory* self, CParticle* particle) {
         delete particle;
         return;
     }
-    fn_8009DC18(particle, 2);
+    __dt__9CParticleFv(particle, 2);
     int slot = self->LowSlot(particle);
     if (slot > self->low.highest) {
         self->high.Clear(self->HighSlot(particle), 1);
@@ -246,7 +246,7 @@ void fn_800A4420(CParticleSystemMemory* self, CParticle* particle) {
     *reinterpret_cast<const char**>(reinterpret_cast<char*>(particle) + 452) = _5CEmit_virtual_table;
     __dl__19CGameClassAllocatorPv(fn_8008D96C(particle));
     __dt_t8safe_ptr1Z6CActor(reinterpret_cast<char*>(particle) + 464, 2);
-    fn_8009DC18(particle, 2);
+    __dt__9CParticleFv(particle, 2);
     self->high.Clear(self->HighSlot(particle), 1);
     --self->emitterCount;
 }
@@ -297,7 +297,7 @@ CParticleSystemMemory* __ct__21CParticleSystemMemoryFv(CParticleSystemMemory* se
     return self;
 }
 
-void fn_800A4638(CParticleSystemMemory* self, int flags) {
+void __dt__21CParticleSystemMemoryFv(CParticleSystemMemory* self, int flags) {
     if (flags & 1)
         __builtin_delete(self);
 }

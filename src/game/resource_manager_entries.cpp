@@ -19,7 +19,7 @@ void fn_80227A18(x_std::vector<Pair>*);
 void* fn_80138710(unsigned int, const char*, int);
 void __dt__8CPosTypeFv(void*);
 void fn_80227E2C(NamedListsVector*);
-void fn_80055960(NamedLists*, const NamedLists&);
+void __ct__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__FRCQ25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__(NamedLists*, const NamedLists&);
 void fn_0x802235C0(void*, int);
 void fn_0x8022A26C(x_std::vector<Pair>*, int);
 void __builtin_delete(void*);

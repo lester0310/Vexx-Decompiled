@@ -516,7 +516,7 @@ int IsReturning__9CBasePathCFf(const Path* self, float time) {
     return isReturning;
 }
 
-Path* fn_8007934C(Path* self) {
+Path* __ct__9CPathNodeFv(Path* self) {
     Empty empty;
     fn_8022FE48(&self->nodes, empty);
     fn_80079110(self);

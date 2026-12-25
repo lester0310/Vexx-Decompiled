@@ -8,8 +8,8 @@ struct NameValue {
 };
 
 extern "C" {
-void* fn_8009FFDC(const char* formula);         // finds a formula by its text
-int fn_80057360(CLinks* links, int);
+void* GetFunctionAddress__23CParticleFormulaHandlerFPCc(const char* formula);         // finds a formula by its text
+int HasCause__6CLinksCFs(CLinks* links, int);
 }
 
 // The inline functions belong to this file: normal globals in .text after the static initializer, not linkonce copies.
@@ -203,7 +203,7 @@ void CPartDef::StreamlineData() {
     color2Percent *= 0.01f;
     if (flags.Get(0x20000))
         frameCount = 0;
-    flags.Set(0x800000, fn_80057360(&links, 1) != 0);
+    flags.Set(0x800000, HasCause__6CLinksCFs(&links, 1) != 0);
     LinkAllFormulae();
     if (frameCount == 1) {
         switch (playType) {
@@ -217,18 +217,18 @@ void CPartDef::StreamlineData() {
 }
 
 int CPartDef::LinkAllFormulae() {
-    linkedTime = fn_8009FFDC(formulaTime.c_str());
-    linkedScaleX = fn_8009FFDC(formulaScaleX.c_str());
-    linkedScaleY = fn_8009FFDC(formulaScaleY.c_str());
-    linkedScaleZ = fn_8009FFDC(formulaScaleZ.c_str());
-    linked564 = fn_8009FFDC(formulaAlpha.c_str());
+    linkedTime = GetFunctionAddress__23CParticleFormulaHandlerFPCc(formulaTime.c_str());
+    linkedScaleX = GetFunctionAddress__23CParticleFormulaHandlerFPCc(formulaScaleX.c_str());
+    linkedScaleY = GetFunctionAddress__23CParticleFormulaHandlerFPCc(formulaScaleY.c_str());
+    linkedScaleZ = GetFunctionAddress__23CParticleFormulaHandlerFPCc(formulaScaleZ.c_str());
+    linked564 = GetFunctionAddress__23CParticleFormulaHandlerFPCc(formulaAlpha.c_str());
     if (!flags.Get(0x1000)) {
-        linkedX = fn_8009FFDC(formulaX.c_str());
-        linkedY = fn_8009FFDC(formulaY.c_str());
-        linkedZ = fn_8009FFDC(formulaZ.c_str());
-        linkedRotationX = fn_8009FFDC(formulaRotationX.c_str());
-        linkedRotationY = fn_8009FFDC(formulaRotationY.c_str());
-        linkedRotationZ = fn_8009FFDC(formulaRotationZ.c_str());
+        linkedX = GetFunctionAddress__23CParticleFormulaHandlerFPCc(formulaX.c_str());
+        linkedY = GetFunctionAddress__23CParticleFormulaHandlerFPCc(formulaY.c_str());
+        linkedZ = GetFunctionAddress__23CParticleFormulaHandlerFPCc(formulaZ.c_str());
+        linkedRotationX = GetFunctionAddress__23CParticleFormulaHandlerFPCc(formulaRotationX.c_str());
+        linkedRotationY = GetFunctionAddress__23CParticleFormulaHandlerFPCc(formulaRotationY.c_str());
+        linkedRotationZ = GetFunctionAddress__23CParticleFormulaHandlerFPCc(formulaRotationZ.c_str());
     }
     return 1;
 }

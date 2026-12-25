@@ -605,7 +605,7 @@ struct LevelSettings {
     Fog fog;                        // 48
     float unknown100, unknown104;
     int unknown108, unknown112;
-    LevelSettings() __asm__("fn_80052EBC");
+    LevelSettings() __asm__("__ct__16CLevelPropertiesFv");
 };
 struct ActorGrid {
     Vector<void*> cells;

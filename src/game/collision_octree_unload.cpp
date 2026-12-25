@@ -14,7 +14,7 @@ struct COctreeNode {
 };
 
 struct CMaterialList {
-    ~CMaterialList(); // fn_8007114C
+    ~CMaterialList(); // __dt__10CMaterialsFv
 };
 
 struct CMemoryUsage {

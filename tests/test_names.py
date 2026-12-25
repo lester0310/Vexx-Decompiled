@@ -100,6 +100,10 @@ class Texts(unittest.TestCase):
             "user.o": [["f_i___Fv", "f<i>__Fv"]],  # only a template name needs a pair
         })
 
+    def test_a_template_name_needs_an_object(self):
+        with self.assertRaisesRegex(rename.NameErrors, "build first"):
+            rename.rename_fixups({}, self.MAP, {})
+
 
 class Tree(unittest.TestCase):
     """A dry run changes nothing, --write changes everything once."""

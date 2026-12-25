@@ -689,7 +689,7 @@ class CLevel;
 class CPendingLinkEvents {
 public:
     ~CPendingLinkEvents();
-    void Update(CLevel* level, float time, CActor* actor) __asm__("fn_80059F50");
+    void Update(CLevel* level, float time, CActor* actor) __asm__("Update__18CPendingLinkEventsFfR6CLevelP6CActor");
     bool IsEmpty() const { return m_last <= m_first; }
 
     int m_word0;
@@ -699,7 +699,7 @@ public:
 class CPendingObject480 {
 public:
     ~CPendingObject480();
-    void Update(float time) __asm__("fn_800577F0");
+    void Update(float time) __asm__("Update__21CRechargingLinkCausesFf");
     bool IsEmpty() const { return m_last <= m_first; }
 
     int m_word0;

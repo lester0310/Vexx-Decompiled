@@ -20,7 +20,7 @@ void Setup__6CActorFv(void*);
 void Update__6CActorFf(void*, float);
 void WorldPosition__6CActorCFRC7vector3(void*, void*, const Vector3&);
 const float* fn_0x8022DBB4(const float*, const float*);
-int fn_80010FAC(void*, const void*, void*);
+int BBoxInView__4viewFRC7vector3RC7vector3(void*, const void*, void*);
 void* Camera__6CLevelCFi(int, int);
 void fn_80255460(void*);
 void* Refresh__6CActorCFv(void*);
@@ -226,7 +226,7 @@ int fn_801E461C(void* self, void* arg2) {
     const float* rz = &max__H1Zf_5x_stdRCX01T1_RCX01(wp1.z, a.z);
     float cx = *rx; float cy = *ry; float cz = *rz;
     c.x = cx; c.y = cy; c.z = cz;
-    return fn_80010FAC(arg2, &b, &c);
+    return BBoxInView__4viewFRC7vector3RC7vector3(arg2, &b, &c);
 }
 
 // 0x801E4740: fn_801E4740

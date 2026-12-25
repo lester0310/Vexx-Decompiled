@@ -160,7 +160,7 @@ struct LoadBuffer {
 };
 
 struct NamedLists;
-extern "C" void fn_80055960(NamedLists*, const NamedLists&);
+extern "C" void __ct__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__FRCQ25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__(NamedLists*, const NamedLists&);
 extern "C" void fn_0x802235C0(void*, int);
 extern "C" void fn_0x8022A26C(x_std::vector<Pair>*, int);
 extern "C" void* fn_80138710(unsigned int, const char*, int);
@@ -172,7 +172,7 @@ struct NamedLists {
     Text name;                      // 16
     int first[4];                   // 20
     int second[4];                  // 36, a vector of pairs
-    NamedLists(const NamedLists& other) { fn_80055960(this, other); }
+    NamedLists(const NamedLists& other) { __ct__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__FRCQ25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__(this, other); }
     ~NamedLists() {
         fn_0x8022A26C(reinterpret_cast<x_std::vector<Pair>*>(second), 2);
         fn_0x802235C0(first, 2);

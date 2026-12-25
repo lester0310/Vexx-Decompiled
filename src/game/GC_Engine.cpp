@@ -67,9 +67,9 @@ struct accum_timer {
 
     accum_timer();
     ~accum_timer();
-    void Clear() __asm__("fn_8000D3E8");
-    void StartTiming() __asm__("fn_8000D42C");
-    void EndTiming() __asm__("fn_8000D460");
+    void Clear() __asm__("Clear__11accum_timerFv");
+    void StartTiming() __asm__("StartTiming__11accum_timerFv");
+    void EndTiming() __asm__("EndTiming__11accum_timerFv");
 };
 
 struct view {

@@ -56,7 +56,7 @@ struct ScreenBitmap {
 struct view {
     int words[110];
     view();
-    ~view();                        // link name __dt__4viewFv: fn_8001166C
+    ~view();                        // link name __dt__4viewFv: __dt__4viewFv
     void GetViewport(int& left, int& top, int& right, int& bottom) const;
 };
 

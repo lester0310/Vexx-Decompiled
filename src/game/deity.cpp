@@ -10,7 +10,7 @@ extern const char lbl_80268790[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_802687AC[] = "Filename not saved in release builds.";
 
 Actor* __ct__6CActorFPCcPCcPCc_800BA2D4(Actor*, const char*, const char*, const char*);
-void fn_80052EBC(int*);
+void __ct__16CLevelPropertiesFv(int*);
 int fn_80052F54(int*, Parser*);
 int fn_800C9194(Actor*, Parser*);
 void SetRendered__6CActorFi(Actor*, int);
@@ -23,7 +23,7 @@ const char* fn_800DDBA4() { return lbl_802A6300; }
 Deity* fn_800DDBB0(Deity* self, const char* name, const char* type) {
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, name, type, 0);
     self->methods = lbl_802AB6D8;
-    fn_80052EBC(self->state);
+    __ct__16CLevelPropertiesFv(self->state);
     SetRendered__6CActorFi(self, 0);
     return self;
 }

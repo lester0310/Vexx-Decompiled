@@ -196,9 +196,9 @@ static inline unsigned int RingCount(unsigned int points, float arc) {
 
 extern "C" {
 int fn_80234880(CEmitDef*, unsigned int);
-void fn_8009AB04(CParticle*, const vector3&, const radian3f&, float);
-void fn_8009DC18(CEmit*, int);
-void fn_8009E264(CEmit*);
+void Place__9CParticleFRC7vector3RC7radian3f(CParticle*, const vector3&, const radian3f&, float);
+void __dt__9CParticleFv(CEmit*, int);
+void Remove__9CParticleFv(CEmit*);
 void fn_800A4420(void* memory, CEmit* emitter);
 void __dl__19CGameClassAllocatorPv(void*);
 void ParticleTellActorWeDied(CEmit*, CActor*);
@@ -346,7 +346,7 @@ void fn_8008D904(CEmit* self, int flags) {
     *reinterpret_cast<char**>(reinterpret_cast<char*>(self) + 452) = _5CEmit_virtual_table;
     __dl__19CGameClassAllocatorPv(fn_8008D96C(self));
     self->owner.Release();
-    fn_8009DC18(self, flags);
+    __dt__9CParticleFv(self, flags);
 }
 int fn_8008D95C(CEmit* self) { return self->level; }
 int fn_8008D964(CEmit* self) { return self->unk1F8; }
@@ -392,9 +392,9 @@ void fn_8008DB00(CEmit* self, const vector3& velocity) {
 }
 // Place
 void fn_8008DB54(CEmit* self, const vector3& position, const radian3f& rotation, float scale) {
-    fn_8009AB04(self, position, rotation, scale);
+    Place__9CParticleFRC7vector3RC7radian3f(self, position, rotation, scale);
     for (CParticle* child = self->children; child; child = child->next)
-        fn_8009AB04(child, position, rotation, scale);
+        Place__9CParticleFRC7vector3RC7radian3f(child, position, rotation, scale);
 }
 // SetTrackingId
 void fn_8008DBC0(CEmit* self, int id) {
@@ -414,7 +414,7 @@ void fn_8008DC94() {
 void fn_8008DCC4(CEmit* self) {
     while (self->children)
         self->children->Remove();
-    fn_8009E264(self);
+    Remove__9CParticleFv(self);
 }
 // RemoveChildren
 void fn_8008DD20(CEmit* self) {

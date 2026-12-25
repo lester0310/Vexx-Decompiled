@@ -197,7 +197,7 @@ public:
     ~CLoadParticle();
     int LoadPartDef(CEffectSys& effects, x_std::string& file, x_std::string& name)
         __asm__("LoadPartDef__13CLoadParticleFR10CEffectSysRQ25x_std6stringRQ25x_std6string");
-    int LoadEffect(CEffectSys& effects, x_std::string& file, x_std::string& name) __asm__("fn_800943AC");
+    int LoadEffect(CEffectSys& effects, x_std::string& file, x_std::string& name) __asm__("LoadEffect__13CLoadParticleFR10CEffectSysRQ25x_std6stringRQ25x_std6string");
 };
 
 class CRenderParticleTable {
@@ -234,7 +234,7 @@ public:
     void Initialise(CEffectSys* effects, CSwooshSystem* swooshes, CLoadParticle* loader, CRenderParticleTable* table,
                     CLevel* level, float rate, unsigned int count, unsigned int limit)
         __asm__("Initialise__15CParticleSystemFP10CEffectSysP13CSwooshSystemP13CLoadParticleP20CRenderParticleTableP6CLevelfUiUi");
-    void KillAll() __asm__("fn_800A3280");
+    void KillAll() __asm__("KillAll__15CParticleSystemFv");
     void Render(const matrix4* camera, int stage) __asm__("CParticleSystem_Render");
 
     virtual ~CParticleSystem();
@@ -315,7 +315,7 @@ public:
     CShimmerEffect* Shimmer();
 };
 
-// 0x80052FE8 (396 bytes): fn_80052FE8
+// 0x80052FE8 (396 bytes): __dt__18CParticleContainerFv
 CParticleContainer::~CParticleContainer() {
     if (system.IsSet())
         system->KillAll();
@@ -370,7 +370,7 @@ void CParticleContainer::EnableParticleSystem() {
     Shimmer();
 }
 
-// 0x80053408 (296 bytes): fn_80053408
+// 0x80053408 (296 bytes): InitializeParticleSystem__18CParticleContainerFv
 void CParticleContainer::CreateResources() {
     effects.reset();
     effects.reset(new CEffectSys);
@@ -475,7 +475,7 @@ extern "C" {
 extern const char lbl_8025A878[] = "Blocking on an async load for CRC=%x.\n";
 }
 
-// 0x80053A0C (44 bytes): fn_80053A0C
+// 0x80053A0C (44 bytes): __ct__18CParticleContainerFP6CLevel
 CParticleContainer::CParticleContainer(CLevel* level_) : level(level_), shimmer(0) {
     system.Clear();
     swooshes.Clear();
@@ -490,7 +490,7 @@ void CParticleContainer::Update() {
     }
 }
 
-// 0x80053ACC (224 bytes): fn_80053ACC
+// 0x80053ACC (224 bytes): SpawnParticle__18CParticleContainerFPCvPCcRC7vector3
 CParticle* CParticleContainer::SpawnParticle(int argument, const char* name, const vector3& position) {
     CSpawnParticleVars vars;
     vars.hotPoint = -1;
@@ -498,7 +498,7 @@ CParticle* CParticleContainer::SpawnParticle(int argument, const char* name, con
     return SpawnParticle(name, 1, matrix4(position), &vars);
 }
 
-// 0x80053BAC (124 bytes): fn_80053BAC
+// 0x80053BAC (124 bytes): Shimmer__18CParticleContainerFv
 CShimmerEffect* CParticleContainer::Shimmer() {
     if (!shimmer) {
         shimmer = CShimmerEffect::Alloc(level, 0);

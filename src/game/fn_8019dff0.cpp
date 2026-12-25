@@ -33,7 +33,7 @@ void* Refresh__6CActorCFv(void*);
 void PointToScreen__4viewQ24view6systemRC7vector3R7vector3(void*, int, const vector3&, vector3&);
 void fn_800B2A6C(void*, const char*, float*, float*);
 void fn_800B2334(void*, const char*, TextRenderParams*);
-void fn_8001166C(void*, int);
+void __dt__4viewFv(void*, int);
 
 void fn_8019DFF0(char* self, char* targetActor, const char* text) {
     char* vtbl = *(char**)(self + 608);
@@ -82,6 +82,6 @@ void fn_8019DFF0(char* self, char* targetActor, const char* text) {
     params.level = *(void**)(self + 88);
 
     fn_800B2334(fontMgr, text, &params);
-    fn_8001166C(&view, 2);
+    __dt__4viewFv(&view, 2);
 }
 }

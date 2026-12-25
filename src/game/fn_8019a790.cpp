@@ -90,20 +90,20 @@ struct CRex {
 };
 
 extern "C" {
-int fn_800767E4(CNavData*, const vector3&);
+int GetClosestNode__8CNavDataCFRC7vector3(CNavData*, const vector3&);
 CNavNode* CNavData_GetNode(CNavData*, int);
 const vector3& CNavNode_Position(const CNavNode*);
-void fn_80076654(CNavData*);
-void fn_80076604(CNavData*, int);
-int fn_800756FC(CNavData*, int, CRex*);
-void fn_80075C0C(CNavData*, int*, int);
+void ClearPathfindData__8CNavDataFv(CNavData*);
+void AddGoalNode__8CNavDataFi(CNavData*, int);
+int DoAStarPathfind__8CNavDataFiP6CActor(CNavData*, int, CRex*);
+void FillPathfindList__8CNavDataFPii(CNavData*, int*, int);
 }
 
 static inline float Square(float v) { return v * v; }
 
 extern "C" void fn_8019A790(CRex* self, const vector3& target) {
     CNavData* nav = self->m_level->m_navData;
-    int node = fn_800767E4(nav, self->m_actor->Position());
+    int node = GetClosestNode__8CNavDataCFRC7vector3(nav, self->m_actor->Position());
     if (node == self->m_targetNode) {
         self->Face(target);
     } else if (self->m_path[0] != -1 && self->m_pathTarget == self->m_targetNode) {
@@ -118,10 +118,10 @@ extern "C" void fn_8019A790(CRex* self, const vector3& target) {
             self->m_path[3] = -1;
         }
     } else {
-        fn_80076654(nav);
-        fn_80076604(nav, self->m_targetNode);
-        fn_800756FC(nav, node, self);
-        fn_80075C0C(nav, self->m_path, 4);
+        ClearPathfindData__8CNavDataFv(nav);
+        AddGoalNode__8CNavDataFi(nav, self->m_targetNode);
+        DoAStarPathfind__8CNavDataFiP6CActor(nav, node, self);
+        FillPathfindList__8CNavDataFPii(nav, self->m_path, 4);
         self->m_pathTarget = self->m_targetNode;
         self->Face(CNavNode_Position(CNavData_GetNode(nav, self->m_path[0])));
     }

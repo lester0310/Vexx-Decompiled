@@ -49,7 +49,7 @@ char* x_strcpy__FPcPCc(char* to, const char* from);
 void ENG_GetResolution__FRiRi(int& width, int& height);
 void GetXFOV__C4viewRf(const void* view, float& angle);
 void SetXFOV__4viewf(void* view, float angle);
-void fn_8000EAD0(void* view, int a, int b);
+void Pivot__4viewFQ24view6systemQ24view4axisf(void* view, int a, int b);
 void fn_800DD924(CActor* self, const char* a, const char* b, const char* c); // CCamera::CCamera
 void fn_800DD970(CActor* self, int flags);                                   // CCamera::~CCamera
 void fn_800DDB84(CActor* self, float dt);                                    // CCamera::Update
@@ -564,7 +564,7 @@ void fn_80115850(CBlendedCamera* self) {
     if (!self->IsLookAtFrozen()) {
         void* view = self->View();
         self->Slot101();
-        fn_8000EAD0(view, 1, 2);
+        Pivot__4viewFQ24view6systemQ24view4axisf(view, 1, 2);
     }
 }
 

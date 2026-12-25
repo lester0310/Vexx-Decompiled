@@ -23,7 +23,7 @@ extern void* lbl_802B30B8[];
 void* fn_8024FADC(void* list);
 void fn_8024FAE8(void* list);
 void fn_8015DDC8(void* self);
-void fn_8001166C(void* member, int flag);
+void __dt__4viewFv(void* member, int flag);
 void fn_80208EA0(void* self, int flag);
 
 void fn_8015DD20(void* self, int flag) {
@@ -37,7 +37,7 @@ void fn_8015DD20(void* self, int flag) {
         fn_8024FAE8(list);
     }
     fn_8015DDC8(self);
-    fn_8001166C((char*)self + 0x2a8, 2);
+    __dt__4viewFv((char*)self + 0x2a8, 2);
     fn_80208EA0(self, flag);
 }
 }
