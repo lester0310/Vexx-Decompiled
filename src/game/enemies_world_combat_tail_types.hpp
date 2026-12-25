@@ -134,7 +134,7 @@ float x_sqrt(float) __asm__("x_sqrt__Ff");
 float x_asin(float) __asm__("x_asin__Ff");
 double x_GetTime() __asm__("x_GetTime__Fv");
 char* x_strrchr(const char*, int) __asm__("x_strrchr__FPCci");
-extern "C" void x_printf__FPCce(const char*, ...);
+extern "C" int x_printf__FPCce(const char*, ...);
 #define x_printf x_printf__FPCce
 
 inline bool vector3::Normalize() {
