@@ -49,6 +49,9 @@ public:
     float unknown64, unknown68, unknown72;
     int values[8];                  // 76
     CGameSettings();
+    // INFERRED: two inline functions of the constructor. Their constants load later than those of the constructor itself.
+    void SetDefaults();
+    void SetDefaultRanges();
     virtual ~CGameSettings();       // 108: table of virtual functions
 };
 
@@ -304,7 +307,7 @@ inline int Resolve(const char* name, const char** path, int* length, int* offset
     return inTree;
 }
 
-CGameSettings::CGameSettings() {
+inline void CGameSettings::SetDefaults() {
     unknown0 = 1.0f;
     unknown4 = 15;
     unknown8 = 0;
@@ -313,12 +316,22 @@ CGameSettings::CGameSettings() {
     unknown20 = 0;
     unknown24 = 0;
     unknown28 = 0;
-    unknown32 = unknown36 = unknown40 = 1e28f;
+    unknown32 = 1e28f;
+    unknown36 = 1e28f;
+    unknown40 = 1e28f;
+}
+
+inline void CGameSettings::SetDefaultRanges() {
     unknown44.low = 15.0f;
     unknown44.high = 25.0f;
     unknown52.low = 20.0f;
     unknown52.high = 25.0f;
     unknown60 = 0;
+}
+
+CGameSettings::CGameSettings() {
+    SetDefaults();
+    SetDefaultRanges();
     unknown64 = 40.0f;
     unknown68 = 8.94f;
     unknown72 = 1.0f;
