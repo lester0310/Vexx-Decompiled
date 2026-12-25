@@ -119,6 +119,7 @@ struct CSoundList {
     AudioInstance* audio;       // 20
     CSoundInfo info;            // 24
     CSoundList();
+    bool isLooped() const { return looped == 1; }
 };
 struct SoundVector {
     allocator alloc;
@@ -136,11 +137,15 @@ struct CSoundsData {
     int suppressed;             // 20
 };
 
-struct SoundMessage {
+// The data of a message to an actor. INFERRED: the base class; the loops of CSounds::Update need its nested constructor.
+struct Message {
     int type;
+    Message(int type_) : type(type_) {}
+};
+struct SoundMessage : Message {
     int slot;
     int kind;
-    SoundMessage(int slot_, int kind_) : type(0), slot(slot_), kind(kind_) {}
+    SoundMessage(int type_, int slot_, int kind_) : Message(type_), slot(slot_), kind(kind_) {}
 };
 
 struct CActorPhysics {
@@ -1296,20 +1301,20 @@ void Update__7CSoundsFP5CGameP6CLevel(CSoundsData* self, CGame*, CLevel* level) 
             AAA_OBJECTSTATUS status;
             AAA_GetAudioObjectStatus(sound->audio, &status);
             if (status.isStopped) {
-                if (sound->looped == 1) {
+                if (sound->isLooped()) {
                     sound->state = CSoundList::StateWaiting;
                     ++sound;
                 } else {
                     int slot = sound->slot;
                     fn_800822C8(self, sound);
                     if (slot) {
-                        SoundMessage message(slot, 2);
+                        SoundMessage message(0, slot, 2);
                         for (ActorIterator it(level->actors); it.valid(); ++it)
                             (*it)->HandleMessage(40, 0, &message);
                     }
                 }
             } else {
-                if (sound->looped == 1 && _g_Game->soundManager->frame == 0
+                if (sound->isLooped() && _g_Game->soundManager->frame == 0
                     && IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level) == 0) {
                     sym_CSoundManager_StopAudioObject(_g_Game->soundManager, sound->audio, -1.0f);
                     sound->state = CSoundList::StateWaiting;
@@ -1331,7 +1336,7 @@ void Update__7CSoundsFP5CGameP6CLevel(CSoundsData* self, CGame*, CLevel* level) 
             break;
         }
         case CSoundList::StateWaiting:
-            if (sound->looped == 1 && _g_Game->soundManager->frame == 0
+            if (sound->isLooped() && _g_Game->soundManager->frame == 0
                 && IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level) == 1)
                 PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level);
             ++sound;
@@ -1365,20 +1370,20 @@ void fn_8007F9A8(CSoundsData* self, CLevel* level) {
             AAA_OBJECTSTATUS status;
             AAA_GetAudioObjectStatus(sound->audio, &status);
             if (status.isStopped) {
-                if (sound->looped == 1) {
+                if (sound->isLooped()) {
                     sound->state = CSoundList::StateWaiting;
                     ++sound;
                 } else {
                     int slot = sound->slot;
                     fn_800822C8(self, sound);
                     if (slot) {
-                        SoundMessage message(slot, 1);
+                        SoundMessage message(0, slot, 1);
                         for (ActorIterator it(level->actors); it.valid(); ++it)
                             (*it)->HandleMessage(40, 0, &message);
                     }
                 }
             } else {
-                if (sound->looped == 1 && _g_Game->soundManager->frame == 0
+                if (sound->isLooped() && _g_Game->soundManager->frame == 0
                     && IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level) == 0) {
                     sym_CSoundManager_StopAudioObject(_g_Game->soundManager, sound->audio, 1.0f);
                     sound->state = CSoundList::StateWaiting;
@@ -1400,7 +1405,7 @@ void fn_8007F9A8(CSoundsData* self, CLevel* level) {
             break;
         }
         case CSoundList::StateWaiting:
-            if (sound->looped == 1 && _g_Game->soundManager->frame == 0
+            if (sound->isLooped() && _g_Game->soundManager->frame == 0
                 && IsSoundWithinDistance__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level) == 1)
                 PlayASound__7CSoundsFRPQ27CSounds10CSoundListP6CLevel(self, sound, level);
             ++sound;
@@ -1444,7 +1449,7 @@ void Update__7CSoundsFPC11CMicrophoneP6CActor(CSoundsData* self, const CMicropho
                     int slot = sound->slot;
                     fn_800822C8(self, sound);
                     if (slot) {
-                        SoundMessage message(slot, 0);
+                        SoundMessage message(0, slot, 0);
                         actor->HandleMessage(40, 0, &message);
                     }
                 }
