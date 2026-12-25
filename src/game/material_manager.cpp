@@ -32,7 +32,7 @@ public:
     void LoadedATexture() __asm__("fn_800FBCA4");
 };
 
-// The inline functions after this point belong to this file: normal functions in the order of their definitions.
+// The compiler writes each inline member after this point as a normal function, in the order of the definitions.
 #pragma implementation
 #pragma interface
 
@@ -87,17 +87,17 @@ void CUVModifier::Update() {
                 value.y = (value.y + value.y) * amplitude - offset;
                 break;
             case 4:
-                value.x = (x_sin(value.x * 6.283185f) + 1.0f) * 0.5f * amplitude - offset;
-                value.y = (x_sin(value.y * 6.283185f) + 1.0f) * 0.5f * amplitude - offset;
+                value.x = (x_sin(value.x * 6.2831853f) + 1.0f) * 0.5f * amplitude - offset;
+                value.y = (x_sin(value.y * 6.2831853f) + 1.0f) * 0.5f * amplitude - offset;
                 break;
             default:
-                value.Set(0.0f, 0.0f);
+                value.x = value.y = 0.0f;
                 break;
             }
             break;
         }
     case 2:
-        value.Set(0.0f, 0.0f);
+        value.x = value.y = 0.0f;
         break;
     }
 }
@@ -263,12 +263,10 @@ void CBaseTexture::Activate(int stage, float time, const CAnimTimer* animation, 
         if (frame >= 0) {
             fn_8000D1FC(ReadyBitmap(frame), stage);
             if (blend) {
-                x_bitmap* bitmap;
                 if (next >= 0 && next < bitmapCount)
-                    bitmap = BitmapPointer(next);
+                    fn_8000D1FC(ReadyBitmap(next), stage + 1);
                 else
-                    bitmap = BitmapPointer(0);
-                fn_8000D1FC(Ready(bitmap), stage + 1);
+                    fn_8000D1FC(ReadyBitmap(0), stage + 1);
             }
         }
     } else if (bitmapCount == 1) {
