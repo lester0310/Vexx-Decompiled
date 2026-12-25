@@ -14,8 +14,6 @@ struct Entry {
 };
 
 void CPlayerObject::HandleNudge(unsigned int flags, float f) {
-    char stack_pad[6];
-    (void)stack_pad;
     CActor::HandleNudge(flags, f);
 
     char* vtable;

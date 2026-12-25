@@ -61,11 +61,9 @@ void CPlayerObject::LiftActorAdvance(CActor& actor, float dt) {
     self->m_carried->SetRotations(angles);
 
     if (self->unknown2612 != 0) {
-        // The trailing pad reproduces retail's 200-byte frame.
         struct {
             matrix4 hot;
-            float pad[4];
-        } fr;
+            } fr;
         GetHotPoint__6CActorCFiR7matrix4(self, self->m_carryPoint, &fr.hot);
         self->m_liftPosition = self->LocalPosition(vector3(fr.hot.M[3][0], fr.hot.M[3][1], fr.hot.M[3][2]));
         Zero(self->unknown3396);

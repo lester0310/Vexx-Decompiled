@@ -10,8 +10,6 @@ void UseStep__6CActorFi(void *self, int flag);
 }
 
 void * CPlayerObject::SetStepping(int enabled, float first, float second) {
-    // Unused 16-byte local: forces the retail 0x30 frame (stfd f30/f31 + stmw r30).
-    float stack_pad[4];
 
     // A single `tmp` is reused by all three diamonds.  Keeping one pseudo live
     // across the body stops cse1 from renaming the load destination and deleting
@@ -23,7 +21,6 @@ void * CPlayerObject::SetStepping(int enabled, float first, float second) {
     void *v2;
     void *v3;
 
-    (void)stack_pad;
 
     // The enabled flag is passed through in r4; cse folds both argument copies,
     // which lets the scheduler emit `mr r30,r4` before `mr r31,r3`.

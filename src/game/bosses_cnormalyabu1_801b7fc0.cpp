@@ -36,8 +36,6 @@ void HandleHey__Q26Bosses12CNormalYabu1FR6CActorP6CActorPCcf(
 {
     if (name != 0) {
         if (x_strcmp__FPCcT0(name, lbl_802A7C7C) == 0) {
-            long long spacer;
-            int acc = 0, acc2 = 0;
             YIter it;
             YIter end;
             begin_yabu_list(&it, self + 1492);
@@ -51,8 +49,6 @@ void HandleHey__Q26Bosses12CNormalYabu1FR6CActorP6CActorPCcf(
                 fn((char*)a + adj);
                 it.node = *(void**)it.node;
             }
-            acc = acc2 + ((char*)&spacer)[4];
-            acc2 = acc;
             void* level = *(void**)(self + 88);
             void* player = Player__6CLevelCFi(level, 0);
             void* sub = *(void**)((char*)player + 648);

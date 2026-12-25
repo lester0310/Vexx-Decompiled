@@ -40,7 +40,6 @@ void AdvanceAttackMode__Q26Bosses10CMummyBallFf(char* self) {
         Vec3 fwd;
         int pad0;
         Vec3 diff;
-        int pad1[4];
     } loc;
 
     ForwardInWorld__6CActorCFv(&loc.fwd, self);

@@ -26,9 +26,7 @@ struct Timer {
 };
 
 extern "C" void InitializeData__Q26Bosses5CSumoFv(char* self) {
-
-    // Three address-taken arguments and two words of frame padding.
-    float storage[5];
+    float limits[3];
     Timer* t0 = (Timer*)(self + 0x5F4);
     link__t8safe_ptr1Z6CActorP6CActor(self + 0x580, 0);
     Timer* t1 = (Timer*)(self + 0x604);
@@ -51,18 +49,18 @@ extern "C" void InitializeData__Q26Bosses5CSumoFv(char* self) {
     link__t8safe_ptr1Z6CActorP6CActor(self + 0x5E4, self);
 
     *(volatile float*)&t0->duration = t0->base + x_frand__Fff(-t0->jitter, t0->jitter);
-    *(volatile float*)&storage[0] = zero;
-    t0->duration = max__H1Zf_5x_stdRCX01T1_RCX01(t0->duration, storage[0]);
+    *(volatile float*)&limits[0] = zero;
+    t0->duration = max__H1Zf_5x_stdRCX01T1_RCX01(t0->duration, limits[0]);
     t0->elapsed = zero;
 
     *(volatile float*)&t1->duration = t1->base + x_frand__Fff(-t1->jitter, t1->jitter);
-    *(volatile float*)&storage[1] = zero;
-    t1->duration = max__H1Zf_5x_stdRCX01T1_RCX01(t1->duration, storage[1]);
+    *(volatile float*)&limits[1] = zero;
+    t1->duration = max__H1Zf_5x_stdRCX01T1_RCX01(t1->duration, limits[1]);
     t1->elapsed = zero;
 
     *(volatile float*)&t2->duration = t2->base + x_frand__Fff(-t2->jitter, t2->jitter);
-    *(volatile float*)&storage[2] = zero;
-    t2->duration = max__H1Zf_5x_stdRCX01T1_RCX01(t2->duration, storage[2]);
+    *(volatile float*)&limits[2] = zero;
+    t2->duration = max__H1Zf_5x_stdRCX01T1_RCX01(t2->duration, limits[2]);
     t2->elapsed = zero;
 
     typedef void (*VFn0)(void*);

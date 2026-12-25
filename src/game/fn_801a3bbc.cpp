@@ -17,8 +17,6 @@ float Formula_BtLE1CTtT1o6ABtG1CT1o6__Fv(void);
 // 0x801A3BBC
 extern "C" float Formula_BtLE1CTtT1o6ABtG1CT1o6__Fv(void)
 {
-    float stack_pad[4];
-    (void)stack_pad;
 
     CParticle* p = _m_pParticle__23CParticleFormulaHandler;
     if (p->m_time < lbl_8027F998)

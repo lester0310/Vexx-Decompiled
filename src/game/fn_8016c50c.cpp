@@ -20,8 +20,6 @@ float CurrentRateOfDeceleration__13CPlayerObjectCFv(void*);
 void AccelerateToDesiredHorizontalVelocity__13CPlayerObjectFff(void*, float, float);
 
 void StoneRunAdvance__13CPlayerObjectFR6CActorf(char* self, float dt) {
-    float stack_pad[4];
-    (void)stack_pad;
 
     if (*(int*)(self + 0x84C) == 0) {
         Fall__13CPlayerObjectFi(self, 1);

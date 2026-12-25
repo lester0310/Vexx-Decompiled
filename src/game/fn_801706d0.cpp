@@ -18,12 +18,6 @@ static inline float AbsF(float x) {
     return x < 0.0f ? -x : x;
 }
 
-// Retail has 8 more bytes of stack than the record needs.
-struct ProbeHit {
-    CCollision collision;
-    char unused[8];
-};
-
 void CPlayerObject::PoleIdleAdvance(CActor& actor, float dt) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     int res = (self->KeepOnPoleWhileClimbingIt(dt) == 0);
@@ -83,9 +77,9 @@ void CPlayerObject::PoleIdleAdvance(CActor& actor, float dt) {
     if (AbsF(self->m_stickY) > 0.3f && res == 0) {
         vector3 start = self->m_position;
         vector3 dir(0.0f, 0.7f, 0.0f);
-        ProbeHit hit;
+        CCollision hit;
         if (FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
-                self->m_level, hit.collision, self, 3, start, dir, 0.1f) == 0) {
+                self->m_level, hit, self, 3, start, dir, 0.1f) == 0) {
             self->SetMode(73);
         }
     }

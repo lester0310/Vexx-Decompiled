@@ -14,8 +14,6 @@ void UpdateEffectiveTime__9CParticleFv(void* particle);
 
 float Formula_BtL3o4CTBtsecT5CABtGE3o4CTBttdT5C__Fv(void)
 {
-    float stack_pad[8];
-    (void)stack_pad;
     CParticle* p = _m_pParticle__23CParticleFormulaHandler;
     float duration = *(float*)(*(char**)(p->m_pad + 0x44) + 0x7C);
     if (p->m_time < lbl_8027F970)

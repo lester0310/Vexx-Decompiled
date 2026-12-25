@@ -11,8 +11,6 @@ float x_ModAngle__Ff(float);
 float x_sin__Ff(float);
 
 float Formula_BtT6CTsinB120TtAeirT360C__Fv(void) {
-    float stack_pad[4];
-    (void)stack_pad;
 
     char *p1 = (char *)_m_pParticle__23CParticleFormulaHandler;
     if (*(float *)(p1 + 0x108) < lbl_8027F9A4)

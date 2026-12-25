@@ -62,7 +62,6 @@ void CPlayerObject::DeathAdvance(CActor& actor, float dt) {
     union {
         struct {
             float vec[3];
-            int pad[2];
         } f;
         char str_buf[4];
         float move[3];

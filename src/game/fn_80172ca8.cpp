@@ -11,8 +11,6 @@ void SetStepping__13CPlayerObjectFiff(void*, int, float, float);
 void AddPhysics__6CActorFv(void*);
 
 void InhibitorShakeSetup__13CPlayerObjectFR6CActor(void* self) {
-    char pad[3];
-    (void)pad;
 
     char* p = (char*)self;
     float rate = fPLAYER_MAX_STEP_HEIGHT;

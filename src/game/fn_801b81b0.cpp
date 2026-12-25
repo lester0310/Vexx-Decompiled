@@ -22,7 +22,6 @@ void TransformIntoMonsterYabu__Q26Bosses12CNormalYabu1Fv(char* self) {
         Vec3 diff;
         int pad1;
         Vec3 ang;
-        int pad2[2];
     } loc;
 
     char* sp = self + 0x61C;

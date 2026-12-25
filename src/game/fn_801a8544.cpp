@@ -8,7 +8,6 @@ extern void* _m_pParticle__23CParticleFormulaHandler;
 void UpdateEffectiveTime__9CParticleFv(void*);
 
 float Formula_tTt__Fv() {
-    char pad[16];
     void** pp = &_m_pParticle__23CParticleFormulaHandler;
     void* p1 = *pp;
     if (*(float*)((char*)p1 + 0x108) < 0.0f) {

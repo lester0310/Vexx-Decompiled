@@ -44,7 +44,7 @@ void fn_8015CB8C(char* self) {
         px += 0.01f;
     }
 
-    char buf[80];
+    char buf[16];
     x_sprintf__FPcPCce(buf, lbl_80275480, *(int*)(self + 0x50));
     fn_8015C890(self, buf, *_g_Game, scaleX, scaleY, px, py, alpha);
 }

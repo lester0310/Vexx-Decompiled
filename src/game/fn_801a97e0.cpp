@@ -8,8 +8,6 @@ extern const float lbl_80280530;
 void UpdateEffectiveTime__9CParticleFv(void*);
 
 float Formula_ttdDtmax__Fv() {
-    char stack_pad[6];
-    (void)stack_pad;
     char* p = (char*)_m_pParticle__23CParticleFormulaHandler;
     char* r = *(char**)(p + 0x44);
     float f31 = *(float*)(r + 0x7c);

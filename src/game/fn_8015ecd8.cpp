@@ -14,8 +14,6 @@ struct Entry {
 };
 
 void fn_8015ECD8(char* self, float dt) {
-    char stack_pad[16];
-    (void)stack_pad;
 
     Entry* cur = (Entry*)(self + 0xB0);
     int offset = *(int*)(self + 0xC8) * 8 + 0xB0;

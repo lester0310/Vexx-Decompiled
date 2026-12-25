@@ -40,7 +40,7 @@ void CPlayerObject::SetDrowningTimer(float arg) {
         } else {
             unknown2096 = arg;
         }
-        float tmp[3];
+        float tmp[1];
         tmp[0] = lbl_8027C140;
         float v = max__H1Zf_5x_stdRCX01T1_RCX01(m_drowningTimer, tmp[0]);
         m_drowningTimer = v;

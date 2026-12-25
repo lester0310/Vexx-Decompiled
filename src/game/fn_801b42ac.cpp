@@ -14,13 +14,13 @@ const float& max__H1Zf_5x_stdRCX01T1_RCX01(const float& a, const float& b);
 
 void ExitComeOnMode__Q26Bosses5CSumoFv(char *self) {
     float *field = (float *)(self + 0x614);
-    float tmp[3];
+    float limit;
     float rand_val = x_frand__Fff(-field[1], field[1]);
     field[2] = field[0] + rand_val;
     const float* pZero = &lbl_80281EE0;
     float zero = *pZero;
-    tmp[0] = zero;
-    field[2] = max__H1Zf_5x_stdRCX01T1_RCX01(field[2], tmp[0]);
+    limit = zero;
+    field[2] = max__H1Zf_5x_stdRCX01T1_RCX01(field[2], limit);
     field[3] = zero;
 }
 }

@@ -11,8 +11,6 @@ float x_sqrt__Ff(float);
 
 void CPlayerObject::SkidAdvance(CActor& actor, float time) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
-    char stack_pad[5];
-    (void)stack_pad;
 
     if (self->m_timeSinceLanding < lbl_802A7A50)
         self->m_physics->m_friction =

@@ -13,8 +13,6 @@ int MoveTowardsTarget__9CCreatureFf(void*, float);
 void Update__9CCreatureFf(void*, float);
 
 void Update__Q26Bosses10CBaseMummyFf(void* self, float dt) {
-    char pad[3];
-    (void)pad;
 
     char* p = (char*)self;
     void* level = *(void**)(p + 0x58);

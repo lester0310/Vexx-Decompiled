@@ -6,8 +6,6 @@ extern const float lbl_8027CEB0;
 }
 
 void CPlayerObject::UpdateInhibitorBreakValue(float step, int) {
-    char pad[5];
-    (void)pad;
     if (m_carried == 0 && TestForJoystickDirectionSnap() != 0) {
         float z = lbl_8027CEB0;
         m_inhibitorBreakValue = m_inhibitorBreakValue + m_parameters.fBreakIncrease;

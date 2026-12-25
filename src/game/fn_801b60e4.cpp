@@ -38,17 +38,15 @@ void HandleAttackFromPlayer__Q36Bosses15CBaseNormalYabu17CYabuShadowWraithFR13CP
         vfunc(s + offset, 9);
 
         // Keep the two reference arguments in the retail temporary layout.
-        struct Frame {
-            float local, difference;
-            char reservation[4];
-        } frame;
-        float* ref31 = &frame.local;
+        float frame_local;
+        float frame_difference;
+        float* ref31 = &frame_local;
         *ref31 = f31;
         float* p1 = *(float**)(s + 0x200);
         float f13 = (p1 != 0) ? p1[1] : lbl_802820E8;
         float* p2 = *(float**)(s + 0x200);
         float f0 = (p2 != 0) ? p2[2] : lbl_802820E8;
-        float& diff = frame.difference;
+        float& diff = frame_difference;
         diff = f13 - f0;
         SetHealth__6CActorFfii(s, 1, 1, max__H1Zf_5x_stdRCX01T1_RCX01(*ref31, diff));
     }

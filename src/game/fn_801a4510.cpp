@@ -9,8 +9,6 @@ float x_sin__Ff(float);
 void UpdateEffectiveTime__9CParticleFv(void*);
 
 float Formula_sinBeirT360CTBtT2C__Fv() {
-    char stack_pad[6];
-    (void)stack_pad;
     char* p1 = (char*)_m_pParticle__23CParticleFormulaHandler;
     float angle = *(float*)(p1 + 0x58) * lbl_8027FB0C * lbl_8027FB10;
     float s = x_sin__Ff(x_ModAngle__Ff(angle));

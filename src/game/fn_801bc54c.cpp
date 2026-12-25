@@ -47,7 +47,6 @@ void fn_801BC54C(char* self) {
     float thr = lbl_8031EB38;
     if (distSq < thr) {
         Vec3 dir = *(Vec3*)(player + 0x48);
-        Vec3 unused;
         dir -= *(Vec3*)(target + 0x48);
         dir.y = lbl_80282CB0;
 

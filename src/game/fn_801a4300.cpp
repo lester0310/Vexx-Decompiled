@@ -10,8 +10,6 @@ extern const float lbl_8027FAC4;
 void UpdateEffectiveTime__9CParticleFv(void*);
 
 float Formula_eirT200ABtT300C__Fv() {
-    char stack_pad[6];
-    (void)stack_pad;
     char* p = (char*)_m_pParticle__23CParticleFormulaHandler;
     float val58 = *(float*)(p + 0x58);
     if (*(float*)(p + 0x108) < lbl_8027FABC) {

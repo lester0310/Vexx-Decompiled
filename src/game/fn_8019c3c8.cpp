@@ -70,10 +70,6 @@ extern "C" {
 void* __ct__Q38MiniGame20CFallAwayGameReferee14CFallAwayArenaFP6CLevel(char* self, char* level) {
     CActorTree::CIterator it; // 36(r1)
     int j;                    // 40(r1)
-    // Frame spacer: an 8-byte local whose address escapes only after j's,
-    // so purge_addressof gives it 48(r1); flow then deletes the dead cycle.
-    long long spacer;
-    int acc = 0, acc2 = 0;
 
     *(char**)(self + 0) = level;
     char* vec = self + 4;
@@ -114,8 +110,6 @@ void* __ct__Q38MiniGame20CFallAwayGameReferee14CFallAwayArenaFP6CLevel(char* sel
                 }
             }
         }
-        acc = acc2 + ((char*)&spacer)[4];
-        acc2 = acc;
     }
 
     return self;

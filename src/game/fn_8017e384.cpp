@@ -19,7 +19,7 @@ void SetObjectToWorld__6CActorFRC7matrix4(void* actor, const Mat4* mat);
 
 void SetCarriedActorPositionRotation__13CPlayerObjectFv(const char* self) {
     // Locals in one struct: frame layout mat@8 scale@72 rot@88 s/c@152, 192-byte frame.
-    struct { Mat4 mat; Vec3 scale; float p0; Mat4 rot; float s, c; float pad[1]; } L;
+    struct { Mat4 mat; Vec3 scale; float p0; Mat4 rot; float s, c; } L;
     L.scale = *(const Vec3*)(*(const char* const*)(self + 0xD30) + 0x94);
     GetHotPoint__6CActorCFiR7matrix4(self, *(const int*)(self + 0xD34), &L.mat);
     Mat4* pm = &L.mat;

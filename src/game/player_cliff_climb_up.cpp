@@ -1,7 +1,7 @@
 // player_cliff_climb_up (`UpdateDrowningTimersAndApplyAnyDamage__13CPlayerObjectFf`)
 // The clamp helper is inlined while initializing `damage`, so `damage` gets
-// the first frame slot (+8) and the helper's explicit max-argument frame
-// (a, b, pad) follows it at +32..+56, which reproduces the retail 80-byte frame.
+// the first frame slot (+8) and the helper's two
+// arguments of max follow it.
 
 #include "game/CDamageInfo.hpp"
 
@@ -22,15 +22,11 @@ void* fn_80178218(CPlayerObject*);
 void* fn_800D231C(void*);
 
 static inline float ApplyClimbClamp(CPlayerObject* p, float current, float k) {
-    struct
-    {
-        float a;
-        float b;
-        float pad[4];
-    } fr;
-    fr.a = current * lbl_80279F68;
-    fr.b = k;
-    float clamped = x_std::max(fr.a, fr.b);
+    float fr_a;
+    float fr_b;
+    fr_a = current * lbl_80279F68;
+    fr_b = k;
+    float clamped = x_std::max(fr_a, fr_b);
     p->m_drowningTimer = clamped;
     p->unknown2096 = clamped;
 

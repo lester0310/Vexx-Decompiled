@@ -1,6 +1,5 @@
 inline void* operator new(unsigned int, void* p) { return p; }
 struct MiniCamIterator { void* node; };
-struct IteratorFrame { MiniCamIterator it; MiniCamIterator end; char padding[8]; };
 
 template <class T> static inline T vmax(T a, T b) {
     return (a < b) ? b : a;
@@ -25,15 +24,16 @@ extern "C" float MaxActorScreenCoord__23CMiniGameCameraBehaviorFv(char* self)
     void* endList = 0;
     if (list_size_safe(list) > 0)
     {
-        IteratorFrame frame;
+        MiniCamIterator it;
+        MiniCamIterator end;
         MiniCamIterator* current;
-        do { current = new (&frame.it) MiniCamIterator(begin__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___Fv(list)); } while (0);
+        do { current = new (&it) MiniCamIterator(begin__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___Fv(list)); } while (0);
         do { endList = list; } while (0);
 
         for (;;)
         {
-            MiniCamIterator* finish = new (&frame.end) MiniCamIterator(end__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___Fv(endList));
-            bool more = (frame.it.node != frame.end.node);
+            MiniCamIterator* finish = new (&end) MiniCamIterator(end__Q25x_std192list_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo__Q25x_std93allocator_Q25x_std72pair_17safe_ptr_6CActor__Q223CMiniGameCameraBehavior17ActorToFollowInfo___Fv(endList));
+            bool more = (it.node != end.node);
             if (!more)
                 break;
 
@@ -50,7 +50,7 @@ extern "C" float MaxActorScreenCoord__23CMiniGameCameraBehaviorFv(char* self)
             result = (result >= v) ? result : v;
 
             list = info;
-            frame.it.node = *static_cast<void**>(frame.it.node);
+            it.node = *static_cast<void**>(it.node);
         }
     }
 

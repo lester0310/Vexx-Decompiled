@@ -30,7 +30,7 @@ void Apply__19CVexxTimerLinkEventCFP6CActorP6CActorP6CActor(char* self, void* a1
     if (player == 0 || HasFlag8(player) == 0)
         return;
 
-    struct Locals { float a, b, curVal; float pad[2]; } loc;
+    struct Locals { float a, b, curVal; } loc;
     
     switch (*(int*)(self + 0x2C)) {
     case 0:

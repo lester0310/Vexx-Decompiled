@@ -1,7 +1,6 @@
 // MATCHED: 63/63 instructions (252 bytes)
 // NOTES: retail emits `cror so,eq,gt; bns` for the final ladder, so the
 // result must be written through one float variable with the `>=` arm first.
-// The retail frame is 0x30; `stack_pad[4]` forces it without emitting code.
 // `UpdateEffectiveTime__9CParticleFv` is the retail symbol spelling (the
 // class-method form mangles without the trailing `Fv`).
 
@@ -25,8 +24,6 @@ float Formula_BtL5CTtT3ABtGE5CT15__Fv(void);
 // 0x801A37A0
 extern "C" float Formula_BtL5CTtT3ABtGE5CT15__Fv(void)
 {
-    float stack_pad[4];
-    (void)stack_pad;
 
     CParticle* p = m_pParticle;
     if (p->m_time < lbl_8027F960)

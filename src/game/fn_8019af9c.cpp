@@ -23,7 +23,6 @@ struct FrameStorage {
     unsigned int initialValue;
     char allocatorStorage;
     char secondAllocatorStorage;
-    char pad[6];
 };
 
 void *fn_8019AF9C(void *object) {

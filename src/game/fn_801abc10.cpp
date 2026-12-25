@@ -23,7 +23,6 @@ void Update__13CJinxedCameraFf(char *self, float dt)
   struct
   {
     struct Pair pair;
-    int pad[2];
   } fr;
   if ((*((int *) (self + 2016))) == 0)
   {

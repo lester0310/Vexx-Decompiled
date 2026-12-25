@@ -54,7 +54,6 @@ static inline void CallSetMode(char* self, int mode) {
 }
 
 void Bosses::CBaseNormalYabu::Update(float dt) {
-    long long spacer; int _a = 0, _b = 0;
     char* self = (char*)this;
     char* tmp = self;
 
@@ -141,6 +140,5 @@ void Bosses::CBaseNormalYabu::Update(float dt) {
         char* vtbl = *(char**)(self + 0x260);
         ((VFnUpdate)*(void**)(vtbl + 0x3D4))(self + *(short*)(vtbl + 0x3D0), dt);
     }
-    _a = _b + ((char*)&spacer)[4]; _b = _a;
     Update__9CCreatureFf(self, dt);
 }

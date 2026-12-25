@@ -20,7 +20,6 @@ static inline int ReadMode(const int* m, int isNull) {
 void Update__Q26Bosses12CNormalYabu1Ff(char* self, float dt) {
     struct {
         float tmp;
-        float pad[2];
     } loc;
 
     ((Bosses::CBaseNormalYabu*)self)->Update(dt);

@@ -39,7 +39,7 @@ void AdvanceFlankMode__Q26Bosses12CMonsterYabuFf(char* self, float dt) {
         timer->duration = timer->base + r;
 
         float zero = *(volatile float*)&lbl_80282A04;
-        struct { float tmp, pad[2]; } local;
+        struct { float tmp; } local;
         local.tmp = zero;
         float m = max__H1Zf_5x_stdRCX01T1_RCX01(timer->duration, local.tmp);
         timer->elapsed = zero;

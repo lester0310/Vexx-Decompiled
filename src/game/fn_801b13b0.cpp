@@ -18,13 +18,13 @@ float ComputeAngleBetween__13CAngleBetweenCFv(void* sub);
 void DoBellyBounce__Q26Bosses5CSumoFv(void* self);
 void HandleAttackFromPlayer__9CCreatureFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(void* self, void* arg1, int arg2, void* arg3);
 
-static inline void ResetTimer(Timer16* t, float& tmp) {
+static inline void ResetTimer(Timer16* t) {
     float j = t->jitter;
     float delta = x_frand__Fff(-j, j);
     t->duration = t->base + delta;
     const float* pk = &lbl_802819CC;
     float zero = *pk;
-    tmp = zero;
+    float tmp = zero;
     t->duration = x_std::max(t->duration, tmp);
     t->elapsed = zero;
 }
@@ -41,11 +41,7 @@ static inline int AngleInRange(char* self, float zero) {
 }
 
 void HandleAttackFromPlayer__Q26Bosses5CSumoFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf(char* self, void* arg1, int arg2, void* arg3) {
-    struct {
-        float t0;
-        float t1;
-        float pad;
-    } loc;
+    float limit;
 
     Timer16* t0 = (Timer16*)(self + 0x614);
     float j0 = t0->jitter;
@@ -53,8 +49,8 @@ void HandleAttackFromPlayer__Q26Bosses5CSumoFR13CPlayerObjectQ213CPlayerAttack16
     const float* pk = &lbl_802819CC;
     t0->duration = t0->base + d0;
     float zero = *pk;
-    loc.t0 = zero;
-    t0->duration = x_std::max(t0->duration, loc.t0);
+    limit = zero;
+    t0->duration = x_std::max(t0->duration, limit);
     t0->elapsed = zero;
 
     int* mode = *(int**)(self + 0x144);
@@ -80,7 +76,7 @@ void HandleAttackFromPlayer__Q26Bosses5CSumoFR13CPlayerObjectQ213CPlayerAttack16
             if (AngleInRange(self, zero) != 0) {
                 if (*(int*)(self + 0x628) != 0) {
                     if (curState == 22)
-                        ResetTimer((Timer16*)(self + 0x604), loc.t1);
+                        ResetTimer((Timer16*)(self + 0x604));
                     typedef int (*VFn0)(void*);
                     char* vt2 = *(char**)(self + 0x260);
                     if (((VFn0)*(void**)(vt2 + 0x6DC))(self + *(short*)(vt2 + 0x6D8)) == 0) {

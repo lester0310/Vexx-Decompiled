@@ -2,9 +2,6 @@
 // Address: 0x80171BEC - 0x80171CB0 (size 0xC4, 49 insns)
 // Matching ISO C++98
 
-struct Pad {
-    char bytes[3];
-};
 
 struct Vector3 {
     float x;
@@ -27,8 +24,6 @@ void StartAttack__13CPlayerObjectFQ213CPlayerAttack16PlayerAttackType(void* self
 
 void FlareKickSetup__13CPlayerObjectFR6CActor(char* self) {
     Vector3 vec;
-    Pad p;
-    (void)p;
 
     int mode = 0;
     int* sub = *reinterpret_cast<int**>(self + 0x144);

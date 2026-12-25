@@ -46,23 +46,22 @@ void CSun::Setup() {
     roll = roll * lbl_80280D18;
     yaw = yaw * lbl_80280D18;
     scale = scale * lbl_80280D18;
-
-    // Leading locals struct: q at 8, r at 24, 8 bytes of pad (frame 64).
-    struct { quaternion q; radian3 r; float pad[2]; } loc;
+    quaternion q;
+    radian3 r;
     // Constants read through hoisted pointers: the loads are no longer
     // fixed-address scalars, so they stay after the member stores (retail).
     const float* pz = &lbl_80280D14;
     const float* po = &lbl_80280D20;
     float zero = *pz;
-    quaternion* pq = &loc.q;
+    quaternion* pq = &q;
     pq->z = zero;
     pq->y = zero;
-    loc.q.x = zero;
+    q.x = zero;
     pq->w = *po;
     CActor_SetRotation(this, pq);
 
-    radian3* pr = &loc.r;
-    loc.r.x = zero;
+    radian3* pr = &r;
+    r.x = zero;
     pr->y = zero;
     pr->z = zero;
     CActor_SetRotations(this, pr);

@@ -14,8 +14,6 @@ float x_ModAngle__Ff(float);
 float x_cos__Ff(float);
 
 float Formula_6TtTcosB300TBtTtAeirCC__Fv(void) {
-    char stack_pad[20];
-    (void)stack_pad;
 
     char* p = (char*)_m_pParticle__23CParticleFormulaHandler;
     if (*(float*)(p + 0x108) < lbl_8027F948) {

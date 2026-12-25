@@ -5,8 +5,7 @@
 // Every duration()/effectiveTime() reads the particle pointer afresh; CSE
 // merges the loads between calls. The empty do/while emits a loop note that
 // ends cse's extended-block path before the last effectiveTime(), which gives
-// retail's second `lis` of the particle address (r28/r29). stack_pad
-// reproduces the retail 88-byte frame.
+// retail's second `lis` of the particle address (r28/r29).
 
 extern "C" {
 extern void* _m_pParticle__23CParticleFormulaHandler;
@@ -31,7 +30,6 @@ static inline float effectiveTime(float k) {
 }
 
 float Formula_BtL0o3CTB1o2SttdDtmaxCABtGE0o3CTBttdDtmaxA0o1C__Fv(void) {
-    float stack_pad[8];
     float k = lbl_8027F988;
     float a = (duration() - effectiveTime(k)) / duration() + lbl_8027F98C;
     float b = lbl_8027F990 - (duration() - effectiveTime(k)) / duration();

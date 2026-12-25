@@ -20,11 +20,11 @@ void ExitAttackMode__Q26Bosses5CSumoFv(char* self) {
     float f = p[1];
     float r = x_frand__Fff(-f, f);
     p[2] = p[0] + r;
-    Vector3 lim;
+    float lim;
     const float* pZero = &lbl_80281EC8;
     float c = *pZero;
-    lim.x = c;
-    p[2] = max__H1Zf_5x_stdRCX01T1_RCX01(p[2], lim.x);
+    lim = c;
+    p[2] = max__H1Zf_5x_stdRCX01T1_RCX01(p[2], lim);
     p[3] = c;
 }
 }
