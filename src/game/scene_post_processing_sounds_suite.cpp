@@ -924,7 +924,7 @@ struct String {
     char* data;
     allocator memory;
     String() { data = static_cast<char*>(m_EmptyData__Q25x_std6string); }
-    String(const String& other, unsigned int from, unsigned int count) __asm__("fn_80015058");
+    String(const String&);
     ~String() {
         if (data != m_EmptyData__Q25x_std6string)
             Delete();
@@ -933,7 +933,7 @@ struct String {
     String& operator=(const char* text) __asm__("__as__Q25x_std6stringFPCc");
     String& operator=(const String& other) __asm__("__as__Q25x_std6stringFRCQ25x_std6string");
     unsigned int find(const char* text, unsigned int from) const __asm__("find__Q25x_std6stringCFPCcUi");
-    String substr(unsigned int from, unsigned int count = npos__Q25x_std6string) const { return String(*this, from, count); }
+    String substr(unsigned int from, unsigned int count = npos__Q25x_std6string) const __asm__("fn_80015058");
     const char* c_str() const { return data; }
 };
 
@@ -950,27 +950,26 @@ int sym_CSoundInfo_Parse(CSoundInfo* self, const char* text) {
         read = 1;
     } else {
         int id, variance, value;
-        char unused[5];     // INFERRED: third argument of retail's sscanf calls; its purpose is unknown
-        if (fn_801393D8(text, "S=%d", &id, unused) > 0) {
+        char junk;      // the third argument of the sscanf calls; the formats do not use it
+        if (fn_801393D8(text, "S=%d", &id, &junk) > 0) {
             self->id = id;
-            String rest;
-            int from = 0;
-            rest = text;
             read = 1;
-            for (;;) {
-                int at = rest.find("V=", from);
+            int from = 0;
+            String rest;
+            rest = text;
+            int at;
+            do {
+                at = rest.find("V=", from);
                 if (at != -1) {
                     rest = rest.substr(at);
-                    if (fn_801393D8(rest.c_str(), "V=%d,%d", &variance, &value, unused) > 0) {
+                    if (fn_801393D8(rest.c_str(), "V=%d,%d", &variance, &value, &junk) > 0) {
                         ++from;
                         self->variances[self->varianceCount].id = variance;
                         self->variances[self->varianceCount].value = value;
                         ++self->varianceCount;
                     }
-                } else {
-                    break;
                 }
-            }
+            } while (at != -1);
         }
     }
     return read;
