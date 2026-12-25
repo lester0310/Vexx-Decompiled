@@ -47,9 +47,13 @@ struct Visibility {
     ~Visibility();
     int isValid() __asm__("isValid__11CVisibilityFv");
 };
-struct Strings {
+// The vector that the list of strings is made of. (INFERRED name)
+struct StringPointers {
     char pad0[16];
-    Strings(const Allocator& allocator = Allocator()) __asm__("fn_0x80223C28");
+    StringPointers(const Allocator& allocator = Allocator()) __asm__("fn_0x80223C28");
+};
+struct Strings : StringPointers {
+    Strings() {}
     ~Strings();
     void push_back(String*) __asm__("push_back__Q25x_std7stringsFPQ25x_std6string");
     void Add(const char* text) { push_back(new String(text)); }
@@ -1014,7 +1018,7 @@ void LoadPreCacheFiles__6CLevelFv(Level* level) {
             char name[256];
             if (CLevel_GetPreCacheFileName(level, name)) {
                 Strings files;
-                files.push_back(new String(&name[0]));
+                files.Add(name);
                 PreCacheManager* manager = new PreCacheManager(level);
                 delete level->preCache;
                 level->preCache = manager;
