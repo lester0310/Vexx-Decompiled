@@ -15,6 +15,9 @@ another object, so the stub is made global and the object's own .ctors entry is
 dropped (it would add a section to the DOL, and this ngcld crashes on /DISCARD/).
 "dtor" does the same for a _GLOBAL_.D.* stub and the object's .dtors entry.
 
+A pair ["_vt.6CActor", "__vt__6CActor", "vtable"] is for a method table that the compiler
+makes from a class. It is compared with the retail table and then replaced by it.
+
 A pair [".rodata", "<retail address>", "rodata"] is for a shared inline copy whose
 constants sit with an earlier file: its code and constants then need opposite link
 orders, so the object cannot own the range. The object's .rodata is compared with the
@@ -159,6 +162,69 @@ def redirect_rodata(obj: Path, address: int):
     subprocess.run([str(OBJCOPY), "--remove-section", ".rodata", str(obj)], check=True)
 
 
+def table_words(data: bytes, relocations, addresses):
+    """The words of a method table. `relocations` are (offset, symbol, addend), `addresses` maps a symbol to its retail address."""
+    words = list(struct.unpack(">%dI" % (len(data) // 4), data))
+    for offset, name, addend in relocations:
+        address = addresses.get(name)
+        if address is None:
+            raise ValueError("%s of the method table is no retail symbol" % name)
+        words[offset // 4] = address + addend
+    return words
+
+
+def redirect_table(obj: Path, source: str, target: str):
+    """Compare the method table `source` that the compiler made with the retail one, drop it and use `target`.
+
+    The compiler puts each table in a section of its own, and the linker places these after all other data. No unit owns
+    a part of that block in splits.txt, so the retail bytes stay in use."""
+    section = ".gnu.linkonce.d." + source
+    elf = bytearray(obj.read_bytes())
+    shoff, = struct.unpack_from(">I", elf, 0x20)
+    shnum, shstrndx = struct.unpack_from(">HH", elf, 0x30)
+    headers = [struct.unpack_from(">10I", elf, shoff + 40 * i) for i in range(shnum)]
+
+    def cstr(table, at):
+        start = headers[table][4] + at
+        return elf[start:elf.index(b"\0", start)].decode()
+
+    names = [cstr(shstrndx, h[0]) for h in headers]
+    if section not in names:
+        raise ValueError("the object has no table " + source)
+    index = names.index(section)
+    symtab = next(h for h in headers if h[1] == 2)
+    symbol = lambda i: struct.unpack_from(">IIIBBH", elf, symtab[4] + 16 * i)
+    relocations = []
+    for h in headers:
+        if h[1] == 4 and h[7] == index:
+            for at in range(h[4], h[4] + h[5], 12):
+                offset, info, addend = struct.unpack_from(">IIi", elf, at)
+                if info & 0xFF != 1:
+                    raise ValueError("unexpected relocation in the table " + source)
+                relocations.append((offset, cstr(symtab[6], symbol(info >> 8)[0]), addend))
+    text = SYMBOLS.read_text()
+    found = {m[1]: (int(m[2], 16), m[3]) for m in re.finditer(r"^(\S+) = \.\w+:0x([0-9A-Fa-f]{8});(.*)$", text, re.M)}
+    addresses = {name: address for name, (address, _) in found.items()}
+    addresses.update({"%s_%08X" % (name, address): address for name, (address, _) in found.items()})  # local symbols
+    if target not in found:
+        raise ValueError(target + " is not in symbols.txt")
+    address, rest = found[target]
+    data = bytes(elf[headers[index][4]:headers[index][4] + headers[index][5]])
+    if int(re.search(r"size:0x([0-9A-Fa-f]+)", rest)[1], 16) != len(data):
+        raise ValueError("%s has another size than the retail table" % source)
+    retail = struct.unpack(">%dI" % (len(data) // 4), dol_bytes(DOL.read_bytes(), address, len(data)))
+    for i, (ours, theirs) in enumerate(zip(table_words(data, relocations, addresses), retail)):
+        if ours != theirs:
+            raise ValueError("%s differs from retail at word %d: 0x%08X, retail 0x%08X" % (source, i, ours, theirs))
+    for i in range(symtab[5] // 16):  # the symbol becomes a reference to another object
+        name, _, _, _, other, where = symbol(i)
+        if cstr(symtab[6], name) == source:
+            struct.pack_into(">IIIBBH", elf, symtab[4] + 16 * i, name, 0, 0, 0x10, other, 0)
+    obj.write_bytes(elf)
+    subprocess.run([str(OBJCOPY), "--remove-section", section, "--remove-section", ".rela" + section,
+                    "--redefine-sym", "%s=%s" % (source, target), str(obj)], check=True)
+
+
 def section_symbols(listing: str, section: str):
     """Names of the symbols that an `objdump -t` listing defines in the section."""
     names = []
@@ -209,13 +275,21 @@ def main() -> int:
         return 2
     obj = Path(sys.argv[1])
     entries = renames_for(obj)
-    pairs = [e for e in entries if "rodata" not in e[2:] and "stripped" not in e[2:]]
+    pairs = [e for e in entries if not {"rodata", "stripped", "vtable"} & set(e[2:])]
     status = rename(obj, pairs) if pairs else 0
     for _, address, *_ in (e for e in entries if "rodata" in e[2:]):
         if status == 0:
             try:
                 redirect_rodata(obj, int(address, 16))
             except ValueError as error:
+                sys.stderr.write("symfix: %s: %s\n" % (obj, error))
+                obj.unlink()  # ninja must not take the unchecked object as built
+                status = 1
+    for source, target, *_ in (e for e in entries if "vtable" in e[2:]):  # after the renames: the table names functions
+        if status == 0:
+            try:
+                redirect_table(obj, source, target)
+            except (ValueError, subprocess.CalledProcessError) as error:
                 sys.stderr.write("symfix: %s: %s\n" % (obj, error))
                 obj.unlink()  # ninja must not take the unchecked object as built
                 status = 1

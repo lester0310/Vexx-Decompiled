@@ -140,7 +140,7 @@ struct Argument0_fn_800796C4 {
 
 extern "C" {
 extern Data_lbl_802A9E90 __vt__9CPathNode;
-void sym_dl__19CGameClassAllocatorPv(Argument0_fn_80079B6C*);
+void sym_dl__19CGameClassAllocatorPv(void*);
 void sym_dt__Q25x_std7stringsFv(int, int);
 void __dt__Q25x_std32vector_i_Q25x_std12allocator_i__Fv(int, int);
 void __ct__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__FRCQ25x_std18allocator_P5CPath_(int, Local8___ct__6CPathsFv*);
@@ -247,8 +247,15 @@ struct quaternion {
     // The turns are in radians: first around z, then x, then y.
     void SetAngles(const vector3& angles);
 };
-struct PathNode {
-    int word0;
+class CTextFileParser;
+// Gives its classes their own new and delete.
+class CGameClassAllocator {
+public:
+    void operator delete(void* object);
+
+    int unknown0;
+};
+struct CPathNode : public CGameClassAllocator {
     vector3 position;  // 4
     vector3 rotation;  // 16: in degrees
     vector3 scale;     // 28
@@ -271,11 +278,15 @@ struct PathNode {
     vector3 linear;     // 140
     vector3 constant;   // 152
     float distance;          // 164: from the node before
-    quaternion Orientation() const { return orientation; }
-    virtual ~PathNode();  // the virtual table pointer is at 168
-    virtual int ParseProperty(struct Parser* parser);
+
+    CPathNode();
+
+    // 168: the table of virtual functions (0x802A9E90)
+    virtual ~CPathNode();                                // 1
+    virtual int ParseProperty(CTextFileParser& parser);  // 2
 };
-typedef Items<PathNode*> PathNodes;
+static inline quaternion Orientation(const CPathNode* node) { return node->orientation; }
+typedef Items<CPathNode*> PathNodes;
 struct Path {
     int word0;
     int type;         // 4: 1 once, 2 loop, 3 there and back
@@ -287,11 +298,11 @@ struct Path {
     int id;           // 56
     int isAbsolute;   // 60
     int word64;
-    void AddNode(PathNode* node);
+    void AddNode(CPathNode* node);
     int NodeCount() const { return nodes.size(); }
     vector3 NodePosition(int index) const;
     vector3 NodeScale(int index) const;
-    quaternion NodeOrientation(int index) const { return nodes[index]->Orientation(); }
+    quaternion NodeOrientation(int index) const { return ::Orientation(nodes[index]); }
     virtual ~Path();  // the virtual table pointer is at 68
     virtual int ParseProperty(struct Parser* parser);
 };
@@ -427,7 +438,7 @@ struct Game {
     virtual void Slot27();
     virtual void Slot28();
     virtual Path* CreatePath();
-    virtual PathNode* CreatePathNode();
+    virtual CPathNode* CreatePathNode();
 };
 // A parser that owns its file.
 struct CompiledParser : Parser {
@@ -459,18 +470,18 @@ extern int sym_Limiter;
 extern char lbl_80309C16[];
 float x_fmod__Fff(float, float);
 void reserve__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FUi(PathNodes*, int);
-void push_back__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FRCP9CPathNode(PathNodes*, PathNode* const&);
+void push_back__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FRCP9CPathNode(PathNodes*, CPathNode* const&);
 void CalculateSplineCoefficients__9CBasePathCFv(const Path*);
 void NormalizeBySpeed__9CBasePathFv(Path*);
-PathNode* CreateByParsing__9CPathNodeFR15CTextFileParser(Parser*);
+CPathNode* CreateByParsing__9CPathNodeFR15CTextFileParser(Parser*);
 float x_sqrt__Ff(float);
 void x_sincos__FfRfRf(float, float&, float&);
 float Length__10quaternionCFv(const quaternion*);
 quaternion fn_8022FEF8(const quaternion&, const quaternion&);
 int GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(const Path*, float, vector3*, quaternion*, vector3*);
-void SetTime__9CPathNodeFf(PathNode*, float);
-void SetStopTime__9CPathNodeFf(PathNode*, float);
-void GetPosition__9CPathNodeCFP7vector3(const PathNode*, vector3*);
+void SetTime__9CPathNodeFf(CPathNode*, float);
+void SetStopTime__9CPathNodeFf(CPathNode*, float);
+void GetPosition__9CPathNodeCFP7vector3(const CPathNode*, vector3*);
 void CalculateTimes__9CBasePathFv(Path*);
 float ApproximateSplineDistanceToNextNode__9CBasePathCFii(const Path*, int, int);
 void resize__Q25x_std32vector_f_Q25x_std12allocator_f__FUif(Items<float>*, unsigned int, float);
@@ -483,9 +494,8 @@ void __dt__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__Fv(Items<Path*>
 void fn_8022FE48(PathNodes*, const Empty&);
 void fn_80079110(Path*);
 void fn_8022F7F0(PathNodes*, int);
-void __dl__19CGameClassAllocatorPv(void*);
-const vector3* Position__9CPathNodeCFv(const PathNode*);
-const vector3* GetPhyVelocity__15CSimpleParticle(const PathNode*) __asm__("sym_CSimpleParticle_GetPhyVelocity");
+const vector3* Position__9CPathNodeCFv(const CPathNode*);
+const vector3* GetPhyVelocity__15CSimpleParticle(const CPathNode*) __asm__("sym_CSimpleParticle_GetPhyVelocity");
 float x_atan2__Fff(float, float);
 float x_sin__Ff(float);
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const void*);
@@ -532,7 +542,7 @@ inline int PerformanceGroup::Start(void* argument) {
 }
 inline vector3 Path::NodePosition(int index) const { return *Position__9CPathNodeCFv(nodes[index]); }
 inline int* Find(const Items<int>& items, const int& value) { return fn_802306B0(items.Begin(), items.End(), value); }
-inline void Path::AddNode(PathNode* node) { push_back__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FRCP9CPathNode(&nodes, node); }
+inline void Path::AddNode(CPathNode* node) { push_back__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FRCP9CPathNode(&nodes, node); }
 inline vector3 Path::NodeScale(int index) const { return *GetPhyVelocity__15CSimpleParticle(nodes[index]); }
 inline float Distance(const vector3& a, const vector3& b) {
     float x = a.x - b.x;

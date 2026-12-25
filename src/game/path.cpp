@@ -8,8 +8,8 @@ inline void PropertyFound(Parser* parser) { parser->Message456(""); }
 void CalculateSplineCoefficients__9CBasePathCFv(const Path* self) {
     int count = self->nodes.size();
     for (int i = 0; i < count; ++i) {
-        PathNode* node = self->nodes[i];
-        PathNode* next;
+        CPathNode* node = self->nodes[i];
+        CPathNode* next;
         if (i + 1 < count)
             next = self->nodes[i + 1];
         else if (self->type == 2)
@@ -51,7 +51,7 @@ void CalculateSplineCoefficients__9CBasePathCFv(const Path* self) {
 }
 
 void CalculateTimes__9CBasePathFv(Path* self) {
-    PathNode* node = 0;
+    CPathNode* node = 0;
     int count = self->nodes.size();
     if (count == 0)
         return;
@@ -105,8 +105,8 @@ int GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(const Path* self, floa
     int i = 0;
     if (count > 0) {
         do {
-            PathNode* node = self->nodes[i];
-            PathNode* next;
+            CPathNode* node = self->nodes[i];
+            CPathNode* next;
             int nextIndex;
             start = node->leaveTime;
             if (i < count - 1) {
@@ -187,9 +187,9 @@ int GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(const Path* self, floa
             return index;
         }
     }
-    PathNode* node = self->nodes[index];
-    PathNode* next = self->nodes[nextIndex];
-    PathNode* first = node;
+    CPathNode* node = self->nodes[index];
+    CPathNode* next = self->nodes[nextIndex];
+    CPathNode* first = node;
     float part = (time - start) / (end - start);
     if (self->type == 3 && nextIndex < index) {
         node = next;
@@ -200,7 +200,7 @@ int GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(const Path* self, floa
         CurvePoint(position, part, node->cubic, node->square, node->linear, node->constant);
     if (rotation && self->hasTurns) {
         quaternion from = node->orientation;
-        quaternion to = next->Orientation();
+        quaternion to = Orientation(next);
         *rotation = Blend(from, to, part);
     }
     if (scale && self->hasScales) {
@@ -212,7 +212,7 @@ int GetPosition__5CPathCFfP7vector3P10quaternionP7vector3(const Path* self, floa
 }
 
 vector3 UnitTangent__9CBasePathCFf(const Path* self, float time) {
-    PathNode* node = 0;
+    CPathNode* node = 0;
     if (self->type == 1)
         time = Clamp(time, 0.0f, self->length);
     else {
@@ -222,10 +222,10 @@ vector3 UnitTangent__9CBasePathCFf(const Path* self, float time) {
     }
     int count = self->nodes.size();
     int isReturning = 0;
-    PathNode* previous = 0;
+    CPathNode* previous = 0;
     float part = 0.0f;
     for (int i = 0; node == 0 && i < count; ++i) {
-        PathNode* current = self->nodes[i];
+        CPathNode* current = self->nodes[i];
         int isLast = i == count - 1;
         if (time < current->arriveTime) {
             node = previous;
@@ -282,7 +282,7 @@ void NormalizeToUnitySeparation__9CBasePathFv(Path* self) {
     direction *= 1.0f / length;
     float previous = 0.0f;
     for (int i = 0; i < self->nodes.size(); ++i) {
-        PathNode* node = self->nodes[i];
+        CPathNode* node = self->nodes[i];
         vector3 place = *Position__9CPathNodeCFv(node) - start;
         float time = Clamp(place.Dot(direction) / length, 0.0f, 1.0f);
         SetTime__9CPathNodeFf(node, Clamp(time - previous, 0.0f, 1.0f));
@@ -297,8 +297,8 @@ void Unitize__9CBasePathFv(Path* self) {
     self->nodes[0]->distance = 0.0f;
     float total = 0.0f;
     for (i = 0; i < count - 1; ++i) {
-        PathNode* node = self->nodes[i];
-        PathNode* next = self->nodes[i + 1];
+        CPathNode* node = self->nodes[i];
+        CPathNode* next = self->nodes[i + 1];
         float distance = 0.0f;
         vector3 position = *Position__9CPathNodeCFv(node);
         for (int step = 1; step <= 4; ++step) {
@@ -317,11 +317,11 @@ void Unitize__9CBasePathFv(Path* self) {
 }
 
 float ApproximateSplineDistanceToNextNode__9CBasePathCFii(const Path* self, int index, int steps) {
-    PathNode* node = self->nodes[index];
+    CPathNode* node = self->nodes[index];
     int nextIndex = 0;
     if (index != self->nodes.size() - 1)
         nextIndex = index + 1;
-    PathNode* next = self->nodes[nextIndex];
+    CPathNode* next = self->nodes[nextIndex];
     vector3 position = *Position__9CPathNodeCFv(node);
     float distance = 0.0f;
     float step = next->duration / steps;
@@ -373,7 +373,7 @@ void NormalizeBySpeed__9CBasePathFv(Path* self) {
         distances[i] = ApproximateSplineDistanceToNextNode__9CBasePathCFii(self, i - 1, 512);
     for (int i = 0; i < count; ++i) {
         float distance = distances[i];
-        PathNode* node = self->nodes[i];
+        CPathNode* node = self->nodes[i];
         if (node->duration != 0.0f)
             SetTime__9CPathNodeFf(node, distance / node->duration);
         else
@@ -401,7 +401,7 @@ Path* CreateByParsing__5CPathFR15CTextFileParser(Parser* parser) {
             reserve__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FUi(&path->nodes, parser->IntValue());
             parser->Next();
         } else if (parser->Is("Node")) {
-            PathNode* node = CreateByParsing__9CPathNodeFR15CTextFileParser(parser);
+            CPathNode* node = CreateByParsing__9CPathNodeFR15CTextFileParser(parser);
             if (node)
                 path->AddNode(node);
         } else if (path->ParseProperty(parser)) {
@@ -479,7 +479,7 @@ int GetCount__9CBasePathCFv(int argument0) {
     return reinterpret_cast<Argument0_fn_800791A8*>(argument0)->field8.DoArgument0_fn_800791A8_In80();
 }
 
-PathNode* sym_CBasePath_GetPoint(const Path* self, int index) {
+CPathNode* sym_CBasePath_GetPoint(const Path* self, int index) {
     return self->nodes[index];
 }
 
@@ -516,7 +516,7 @@ int IsReturning__9CBasePathCFf(const Path* self, float time) {
     return isReturning;
 }
 
-Path* __ct__9CPathNodeFv(Path* self) {
+Path* __ct__5CPathFv(Path* self) {
     Empty empty;
     fn_8022FE48(&self->nodes, empty);
     fn_80079110(self);
@@ -537,7 +537,7 @@ void fn_800793BC(PathFields* self, int flags) {
     fn_80079128(reinterpret_cast<Path*>(self));
     fn_8022F7F0(&self->nodes, 2);
     if (flags & 1)
-        __dl__19CGameClassAllocatorPv(self);
+        CGameClassAllocator::operator delete(self);
 }
 
 int GetNextPosition__13CPathFollowerCFfP7vector3P10quaternionP7vector3(const Path* self, float time, vector3* position, quaternion* rotation, vector3* scale) {

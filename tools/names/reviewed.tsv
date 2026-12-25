@@ -180,3 +180,5 @@
 0x801B34A8	wrong name corrected by the mode tables, see names.tsv
 0x801B4320	wrong name corrected by the mode tables, see names.tsv
 0x801DBFC4	wrong name corrected by the mode tables, see names.tsv
+0x8007934C	wrong name corrected: it is the constructor of CPath, see names.tsv
+0x80079B30	the sources used this name for the constructor of CPath until 2026-12-25

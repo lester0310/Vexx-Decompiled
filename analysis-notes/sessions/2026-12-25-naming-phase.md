@@ -190,6 +190,8 @@ Step 5 was split into 5a and 5b on 2026-12-25, by the owner's wish, because a po
 - **Creatures, 2026-12-25:** 37 files use `CCreature`; 22 of the list have no creature code. Results and wanted additions to `actor.hpp`: [`2026-12-25-creature-classes.md`](2026-12-25-creature-classes.md).
 - **`CPlayerObject` and two hard files, 2026-12-25:** 58 player files, `region` and `portal` exact; 16 files went back. Results and new estimate: [`2026-12-25-cplayerobject.md`](2026-12-25-cplayerobject.md). The rest still needs the go-ahead.
 
+Trial for 5b with one method table (`CPathNode`), 2026-12-25: [`2026-12-25-method-table-trial.md`](2026-12-25-method-table-trial.md). The rest of 5b has no go-ahead yet.
+
 **5b. Data values.** Write the data of `main.dol` in the source, with its type, its name and in the file that owns it. Until now the source mostly points to an address (`lbl_8025C6B4`), and the build takes the value
 from the owner's own copy.
 - **Names:** static members, method tables and globals from the 8,285 PS2 data symbols. Constants and strings that only one function uses need no name.

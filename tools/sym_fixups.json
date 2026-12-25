@@ -2352,10 +2352,6 @@
    "__dt__Q25x_std32vector<f,Q25x_std12allocator<f>>Fv"
   ],
   [
-   "__16PerformanceItemsRC5Empty",
-   "fn_802305F8"
-  ],
-  [
    "sym_CBasePath_GetPoint",
    "CBasePath::GetPoint"
   ],
@@ -2370,38 +2366,6 @@
   [
    "sym_CSimpleParticle_GetPhyVelocity",
    "CSimpleParticle::GetPhyVelocity"
-  ],
-  [
-   "sym_CPerformanceGroup_Load",
-   "CPerformanceGroup::Load"
-  ],
-  [
-   "sym_CPerformanceGroups___ct",
-   "CPerformanceGroups::__ct"
-  ],
-  [
-   "sym_dt__Q25x_std7stringsFv",
-   "__dt__Q25x_std7stringsFv"
-  ],
-  [
-   "sym_dl__19CGameClassAllocatorPv",
-   "__dl__19CGameClassAllocatorPv"
-  ],
-  [
-   "__14CompiledParser",
-   "__ct__23CCompiledTextFileParserFv"
-  ],
-  [
-   "_._14CompiledParser",
-   "__dt__23CCompiledTextFileParserFv"
-  ],
-  [
-   "sym_OpenFile",
-   "CCompiledTextFileParser::OpenFile"
-  ],
-  [
-   "sym_CreatePerformance",
-   "CPerformance::CreateByParsing"
   ],
   [
    "sym_Limiter",
@@ -2416,20 +2380,12 @@
    "push_back__Q25x_std52vector<P9CPathNode,Q25x_std22allocator<P9CPathNode>>FRCP9CPathNode"
   ],
   [
-   "__dt__Q25x_std32vector_f_Q25x_std12allocator_f__Fv",
-   "__dt__Q25x_std32vector<f,Q25x_std12allocator<f>>Fv"
-  ],
-  [
    "resize__Q25x_std32vector_f_Q25x_std12allocator_f__FUif",
    "resize__Q25x_std32vector<f,Q25x_std12allocator<f>>FUif"
   ],
   [
    "__dt__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__Fv",
    "__dt__Q25x_std44vector<P5CPath,Q25x_std18allocator<P5CPath>>Fv"
-  ],
-  [
-   "__ct__Q25x_std32vector_f_Q25x_std12allocator_f__FRCQ25x_std12allocator_f_",
-   "__ct__Q25x_std32vector<f,Q25x_std12allocator<f>>FRCQ25x_std12allocator<f>"
   ],
   [
    "__ct__Q25x_std44vector_P5CPath_Q25x_std18allocator_P5CPath__FRCQ25x_std18allocator_P5CPath_",
@@ -2442,68 +2398,25 @@
  ],
  "path_node.o": [
   [
-   "__6FloatsRC5Empty",
-   "__ct__Q25x_std32vector<f,Q25x_std12allocator<f>>FRCQ25x_std12allocator<f>"
-  ],
-  [
-   "_._6Floats",
-   "__dt__Q25x_std32vector<f,Q25x_std12allocator<f>>Fv"
-  ],
-  [
-   "__16PerformanceItemsRC5Empty",
-   "fn_802305F8"
-  ],
-  [
-   "sym_CBasePath_GetPoint",
-   "CBasePath::GetPoint"
-  ],
-  [
-   "sym_ct__6CPathsFv",
-   "__ct__6CPathsFv"
-  ],
-  [
-   "sym_dt__6CPathsFv",
-   "__dt__6CPathsFv"
-  ],
-  [
    "sym_CSimpleParticle_GetPhyVelocity",
    "CSimpleParticle::GetPhyVelocity"
   ],
   [
-   "sym_CPerformanceGroup_Load",
-   "CPerformanceGroup::Load"
+   "ParseProperty__9CPathNodeR15CTextFileParser",
+   "ParseProperty__9CPathNodeFR15CTextFileParser"
   ],
   [
-   "sym_CPerformanceGroups___ct",
-   "CPerformanceGroups::__ct"
+   "_._9CPathNode",
+   "__dt__9CPathNodeFv"
   ],
   [
-   "sym_dt__Q25x_std7stringsFv",
-   "__dt__Q25x_std7stringsFv"
+   "__9CPathNode",
+   "__ct__9CPathNodeFv"
   ],
   [
-   "sym_dl__19CGameClassAllocatorPv",
-   "__dl__19CGameClassAllocatorPv"
-  ],
-  [
-   "__14CompiledParser",
-   "__ct__23CCompiledTextFileParserFv"
-  ],
-  [
-   "_._14CompiledParser",
-   "__dt__23CCompiledTextFileParserFv"
-  ],
-  [
-   "sym_OpenFile",
-   "CCompiledTextFileParser::OpenFile"
-  ],
-  [
-   "sym_CreatePerformance",
-   "CPerformance::CreateByParsing"
-  ],
-  [
-   "sym_Limiter",
-   "_Limiter$1107"
+   "_vt.9CPathNode",
+   "__vt__9CPathNode",
+   "vtable"
   ]
  ],
  "performance_group.o": [
@@ -2512,32 +2425,8 @@
    "__nw__FUi"
   ],
   [
-   "__6FloatsRC5Empty",
-   "__ct__Q25x_std32vector<f,Q25x_std12allocator<f>>FRCQ25x_std12allocator<f>"
-  ],
-  [
-   "_._6Floats",
-   "__dt__Q25x_std32vector<f,Q25x_std12allocator<f>>Fv"
-  ],
-  [
    "__16PerformanceItemsRC5Empty",
    "fn_802305F8"
-  ],
-  [
-   "sym_CBasePath_GetPoint",
-   "CBasePath::GetPoint"
-  ],
-  [
-   "sym_ct__6CPathsFv",
-   "__ct__6CPathsFv"
-  ],
-  [
-   "sym_dt__6CPathsFv",
-   "__dt__6CPathsFv"
-  ],
-  [
-   "sym_CSimpleParticle_GetPhyVelocity",
-   "CSimpleParticle::GetPhyVelocity"
   ],
   [
    "sym_CPerformanceGroup_Load",
@@ -2550,10 +2439,6 @@
   [
    "sym_dt__Q25x_std7stringsFv",
    "__dt__Q25x_std7stringsFv"
-  ],
-  [
-   "sym_dl__19CGameClassAllocatorPv",
-   "__dl__19CGameClassAllocatorPv"
   ],
   [
    "__14CompiledParser",
@@ -2570,10 +2455,6 @@
   [
    "sym_CreatePerformance",
    "CPerformance::CreateByParsing"
-  ],
-  [
-   "sym_Limiter",
-   "_Limiter$1107"
   ],
   [
    "push_back__Q25x_std32vector_i_Q25x_std12allocator_i__FRCi",
@@ -12155,12 +12036,12 @@
    "__ct__13CGameSettingsFv"
   ],
   [
-   "__9CPathNode",
-   "__ct__9CPathNodeFv"
+   "__5CPath",
+   "__ct__5CPathFv"
   ],
   [
-   "__13CPathNodeLink",
-   "fn_80079B30"
+   "__9CPathNode",
+   "__ct__9CPathNodeFv"
   ],
   [
    "__14CLoadingScreen",

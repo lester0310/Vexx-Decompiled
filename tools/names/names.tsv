@@ -1651,11 +1651,12 @@ address	name	evidence	confidence	date	note
 0x80079078	PathWithName__6CPathsCFPCc	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 2 of 2 callers, 25% of 4 constants
 0x800791A8	GetCount__9CBasePathCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers
 0x800791D8	ClosestNodeIndex__9CBasePathCFRC7vector3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees, 1 of 1 callers, 63% of 11 constants
-0x8007934C	__ct__9CPathNodeFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x8007934C	__ct__5CPathFv	PS2	medium	2026-12-25	corrected: 2 of 2 callers agree, the caller allocates 72 bytes (CPathNode has 172) and it stores the table 0x802A9E70
 0x80079484	ParseProperty__5CPathFR15CTextFileParser	PS2	high	2026-12-25	matcher (string), strong; code: 4 texts, 1 of 1 callees, 46% of 13 constants
 0x800796C4	Initialize__9CPathNodeFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 6 of 6 callees, 14% of 28 constants
 0x800797D4	SetRotation__9CPathNodeFfff	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callees, 1 of 1 callers, 21% of 33 constants
 0x800799C4	CreateByParsing__9CPathNodeFR15CTextFileParser	PS2	high	2026-12-25	matcher (string), strong; code: 2 texts, 1 of 1 callers, 42% of 21 constants
+0x80079B30	__ct__9CPathNodeFv	PS2	high	2026-12-25	stores the method table of CPathNode; 1 of 1 callees and 2 of 2 callers agree; the caller allocates 172 bytes
 0x80079B6C	__dt__9CPathNodeFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 of 1 callees
 0x80079BA0	SetPosition__9CPathNodeFfff	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 66% of 3 constants
 0x80079BB0	GetPosition__9CPathNodeCFP7vector3	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order): 1 of 1 callers, 0% of 6 constants

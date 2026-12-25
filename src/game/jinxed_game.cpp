@@ -168,10 +168,10 @@ public:
 };
 
 // The classes of the navigation system. The game has its own class for each of them.
-class CPathNode : public CGameClassAllocator { public: int unknown0[16]; virtual ~CPathNode(); CPathNode(); };
-class CJinxedPathNode : public CPathNode { public: virtual ~CJinxedPathNode(); CJinxedPathNode() {} };
-class CPathNodeLink : public CGameClassAllocator { public: int unknown0[41]; virtual ~CPathNodeLink(); CPathNodeLink(); };
-class CJinxedPathNodeLink : public CPathNodeLink { public: virtual ~CJinxedPathNodeLink(); CJinxedPathNodeLink() {} };
+class CPath : public CGameClassAllocator { public: int unknown0[16]; virtual ~CPath(); CPath(); };
+class CJinxedPathNode : public CPath { public: virtual ~CJinxedPathNode(); CJinxedPathNode() {} };
+class CPathNode : public CGameClassAllocator { public: int unknown0[41]; virtual ~CPathNode(); CPathNode(); };
+class CJinxedPathNodeLink : public CPathNode { public: virtual ~CJinxedPathNodeLink(); CJinxedPathNodeLink() {} };
 class CNavNode : public CGameClassAllocator { public: int unknown0[26]; virtual ~CNavNode(); CNavNode(); };
 class CJinxedNavNode : public CNavNode { public: virtual ~CJinxedNavNode(); CJinxedNavNode() {} };
 class CNavLink : public CGameClassAllocator { public: int unknown0[7]; virtual ~CNavLink(); CNavLink(); };

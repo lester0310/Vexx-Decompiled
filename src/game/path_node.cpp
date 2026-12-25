@@ -34,7 +34,7 @@ void Initialize__9CPathNodeFv(Argument0_fn_800796C4* argument0) {
 extern const float lbl_80261280[] = {0.0174532925f, 0.0f, 1.0f, 0.5f};
 
 void SetRotation__9CPathNodeFfff(Argument0_fn_800796C4* argument0, float x, float y, float z) {
-    PathNode* self = reinterpret_cast<PathNode*>(argument0);
+    CPathNode* self = reinterpret_cast<CPathNode*>(argument0);
     self->rotation.Set(x, y, z);
     vector3 angles;
     angles.x = x * 0.0174532925f;
@@ -43,13 +43,13 @@ void SetRotation__9CPathNodeFfff(Argument0_fn_800796C4* argument0, float x, floa
     self->orientation.SetAngles(angles);
 }
 
-PathNode* CreateByParsing__9CPathNodeFR15CTextFileParser(Parser* parser) {
-    PathNode* node = _g_Game->CreatePathNode();
+CPathNode* CreateByParsing__9CPathNodeFR15CTextFileParser(Parser* parser) {
+    CPathNode* node = _g_Game->CreatePathNode();
     Print__7CDebugIFiPCce(lbl_80309C16, 0, "Loading path node...\n");
     int depth = parser->Depth();
     parser->Next();
     while (!parser->IsAtEnd() && parser->Depth() >= depth + 1) {
-        if (node->ParseProperty(parser)) {
+        if (node->ParseProperty(*reinterpret_cast<CTextFileParser*>(parser))) {
             parser->Message456(lbl_80261268);
             parser->Next();
         } else {
@@ -60,28 +60,24 @@ PathNode* CreateByParsing__9CPathNodeFR15CTextFileParser(Parser* parser) {
     return node;
 }
 
-int fn_80079B30(Argument0_fn_80079B30* argument0) {
-    argument0->field168 = reinterpret_cast<int>(&__vt__9CPathNode);
-    Initialize__9CPathNodeFv(reinterpret_cast<Argument0_fn_800796C4*>(argument0));
-    return reinterpret_cast<int>(argument0);
 }
 
-void __dt__9CPathNodeFv(Argument0_fn_80079B6C* argument0, int argument1) {
-    argument0->field168 = reinterpret_cast<int>(&__vt__9CPathNode);
-    if ((argument1 & 1) != 0) {
-        sym_dl__19CGameClassAllocatorPv(argument0);
-    }
+CPathNode::CPathNode() {
+    Initialize__9CPathNodeFv(reinterpret_cast<Argument0_fn_800796C4*>(this));
 }
 
+CPathNode::~CPathNode() {}
+
+extern "C" {
 void SetPosition__9CPathNodeFfff(Argument0_fn_800796C4* self, float x, float y, float z) {
-    reinterpret_cast<PathNode*>(self)->position.Set(x, y, z);
+    reinterpret_cast<CPathNode*>(self)->position.Set(x, y, z);
 }
 
-void GetPosition__9CPathNodeCFP7vector3(const PathNode* self, vector3* position) {
+void GetPosition__9CPathNodeCFP7vector3(const CPathNode* self, vector3* position) {
     *position = self->position;
 }
 
-const vector3* Position__9CPathNodeCFv(const PathNode* self) {
+const vector3* Position__9CPathNodeCFv(const CPathNode* self) {
     return &self->position;
 }
 
@@ -90,7 +86,7 @@ void SetUseRotation__9CPathNodeFi(Argument0_fn_80079BD8* argument0, int argument
 }
 
 void SetScale__9CPathNodeFfff(Argument0_fn_800796C4* self, float x, float y, float z) {
-    reinterpret_cast<PathNode*>(self)->scale.Set(x, y, z);
+    reinterpret_cast<CPathNode*>(self)->scale.Set(x, y, z);
 }
 
 int sym_CSimpleParticle_GetPhyVelocity(int argument0) {
@@ -135,23 +131,25 @@ void SetArrivalRadius__9CPathNodeFf(Argument0_fn_80079C04* argument0, float numb
     argument0->field56 = 0.25f;
 }
 
-void SetStopTime__9CPathNodeFf(PathNode* argument0, float number1) {
+void SetStopTime__9CPathNodeFf(CPathNode* argument0, float number1) {
     argument0->pause = number1;
 }
 
-void SetTime__9CPathNodeFf(PathNode* argument0, float number1) {
+void SetTime__9CPathNodeFf(CPathNode* argument0, float number1) {
     argument0->duration = number1;
 }
 
-int ParseProperty__9CPathNodeFR15CTextFileParser(PathNode* self, Parser* parser) {
+}
+
+int CPathNode::ParseProperty(CTextFileParser& textParser) {
+    Parser* parser = reinterpret_cast<Parser*>(&textParser);
     int isUsed = 0;
-    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, MemberProperties__9CPathNode)) {
+    if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, this, MemberProperties__9CPathNode)) {
         isUsed = 1;
         if (parser->Is("QRot"))
-            self->isTurn = 1;
+            isTurn = 1;
         else if (parser->Is("Scale"))
-            self->isJump = 1;
+            isJump = 1;
     }
     return isUsed;
-}
 }

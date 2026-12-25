@@ -73,8 +73,8 @@ extern "C" { void* __ct__6CDeityFPCcPCc(void*, void*, void*); }
 extern "C" { void* __as__Q25x_std6stringFPCc(void*, const char*); }
 extern "C" { void* __nw__19CGameClassAllocatorUi(unsigned int); }
 extern "C" { void* __nw__FUi(unsigned int); }
+extern "C" { void* __ct__5CPathFv(void*); }
 extern "C" { void* __ct__9CPathNodeFv(void*); }
-extern "C" { void* fn_80079B30(void*); }
 extern "C" { void* __ct__8CNavNodeFv(void*); }
 extern "C" { void* __ct__8CNavDataFv(void*); }
 extern "C" { void* __ct__9CMaterialFPCc(void*, void*); }
@@ -1787,14 +1787,14 @@ void* FindLevelById__5CGameFi(char* self, int id) { RecoveryLevelArray* active =
 extern "C" {
 // 0x80043A28 (40 bytes): CreatePath__5CGameCFv
 void* CreatePath__5CGameCFv() {
-    return __ct__9CPathNodeFv(__nw__19CGameClassAllocatorUi(72));
+    return __ct__5CPathFv(__nw__19CGameClassAllocatorUi(72));
 }
 }
 
 extern "C" {
 // 0x80043A50 (40 bytes): CreatePathNode__5CGameCFv
 void* CreatePathNode__5CGameCFv() {
-    return fn_80079B30(__nw__19CGameClassAllocatorUi(172));
+    return __ct__9CPathNodeFv(__nw__19CGameClassAllocatorUi(172));
 }
 }
 
