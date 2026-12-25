@@ -1,48 +1,39 @@
-struct Vec3 {
-    float x, y, z;
-    inline void Zero(float f) {
-        z = f;
-        y = f;
-        x = f;
-    }
-};
+
+
+#include "game/player.hpp"
 
 extern "C" {
 extern const float lbl_8027A2F8;
 
-float PoleTopExtent__13CPlayerObjectFP6CActor(void*, void*);
-float DistanceFromRootToBottomOfFeet__13CPlayerObjectCFv(void*);
-void SetPosition__6CActorFRC7vector3(void*, const Vec3&);
-void AddPhysics__6CActorFv(void*);
-float ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor(void*, void*);
-
-void PoleSitSetup__13CPlayerObjectFR6CActor(char* p) {
-    Vec3 pos;
-    char* target = *(char**)(p + 0xA90);
-    Vec3 temp;
-    const int* src = (const int*)(target + 0x48);
-    int tx = src[0];
-    int ty = src[1];
-    int tz = src[2];
-    *(int*)&temp.x = tx;
-    *(int*)&temp.y = ty;
-    *(int*)&temp.z = tz;
-    temp.y = PoleTopExtent__13CPlayerObjectFP6CActor(p, target);
-    temp.y += DistanceFromRootToBottomOfFeet__13CPlayerObjectCFv(p);
-    int px = *(int*)&temp.x;
-    int py = *(int*)&temp.y;
-    int pz = *(int*)&temp.z;
-    *(int*)&pos.x = px;
-    *(int*)&pos.y = py;
-    *(int*)&pos.z = pz;
-    SetPosition__6CActorFRC7vector3(p, pos);
-
-    if (*(void**)(p + 0x114) == 0)
-        AddPhysics__6CActorFv(p);
-    float zero = lbl_8027A2F8;
-    ((Vec3*)(*(char**)(p + 0x114) + 0x1C))->Zero(zero);
-    ((Vec3*)(p + 0x11C))->Zero(zero);
-
-    *(float*)(p + 0xABC) = ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor(p, *(void**)(p + 0xA90));
+static inline void Zero(vector3& v, float f) {
+    v.z = f;
+    v.y = f;
+    v.x = f;
 }
+
+}
+
+static inline vector3 TopOf(CPlayerObject* player, CActor* pole) {
+    vector3 top = pole->m_position;
+    top.y = player->PoleTopExtent(pole);
+    top.y += player->DistanceFromRootToBottomOfFeet();
+    return top;
+}
+
+static inline void Place(CPlayerObject* player, vector3 position) { player->SetPosition(position); }
+
+void CPlayerObject::PoleSitSetup(CActor& actor) {
+    CPlayerObject* p = static_cast<CPlayerObject*>(&actor);
+    Place(p, TopOf(p, p->m_pole));
+
+    if (p->m_physics == 0)
+        p->AddPhysics();
+    float zero = lbl_8027A2F8;
+    Zero(*(&p->m_physics->m_velocity), zero);
+    Zero(*(&p->m_movement), zero);
+
+    p->m_poleYaw = p->ComputeRelativeToPoleYaw(p->m_pole);
+}
+
+extern "C" {
 }

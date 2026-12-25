@@ -1,21 +1,24 @@
 // Vexx (GJXP51)
+
+#include "game/player.hpp"
+
 extern "C" {
 extern const float lbl_8027CE78;
 
-void fn_80178398(void*, const void*, float);
+void fn_80178398(CPlayerObject*, const void*, float);
 
-void UpdateSwimStrokes__13CPlayerObjectFf(void* player, float strength) {
-    char* p = static_cast<char*>(player);
+}
+
+void CPlayerObject::UpdateSwimStrokes(float strength) {
     float pad[4];
     float sum = lbl_8027CE78;
-    float* value = reinterpret_cast<float*>(p + 0xC58);
-    char* current = p + 0xC4C;
+    float* value = (float*)(reinterpret_cast<char*>(this) + 0xC58);
+    char* current = reinterpret_cast<char*>(this) + 0xC4C;
     for (int i = 5; i != 0; i--) {
-        fn_80178398(player, current, strength);
+        fn_80178398(this, current, strength);
         sum += *value;
         value += 4;
         current += 0x10;
     }
-    *reinterpret_cast<float*>(p + 0xCA4) = sum;
-}
+    m_swimForce = sum;
 }

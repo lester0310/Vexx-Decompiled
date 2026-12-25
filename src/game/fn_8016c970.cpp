@@ -35,7 +35,7 @@ void CPlayerObject::FirstPersonSetup(CActor& actor) {
     self->m_bodyIsTurning = 0;
     self->m_firstPersonIsOff = 0;
     self->m_firstPersonYaw = yaw;
-    self->m_headLimits.m_min.x = x_ModAngle2__Ff(lbl_8027A0EC);
+    self->m_bones[0].m_min.x = x_ModAngle2__Ff(lbl_8027A0EC);
 
     CJinxedCamera* camera = self->GetBlendedCamera();
     if (camera != 0) {

@@ -215,15 +215,11 @@ struct CSwing {
     vector3 unknown4;
 };
 // How far the player can bend a part of the body. INFERRED: the name.
-struct CBoneLimits {
-    vector3 m_max;
-    vector3 m_min;
-};
-
+// How far a bone may turn from the animation, and how far it is turned now
 struct CBoneOverride {
-    vector3 m_angles;
-    vector3 m_max;
-    vector3 m_min;
+    vector3 m_max;     // 0
+    vector3 m_min;     // 12
+    vector3 m_angles;  // 24
 };
 class CInterestManager {
 public:
@@ -232,7 +228,8 @@ public:
     int m_hasLookAt;      // 36
     char unknown40[52];
     int m_isActive;       // 92
-    char unknown96[16];
+    float m_blend;        // 96: HeadTrackCallBack: 0 to 1
+    char unknown100[12];
 };
 // The two actors that the player holds, one with each hand. INFERRED: the name.
 struct CTwoActorGrip {
@@ -1055,9 +1052,9 @@ public:
     float unknown3484;
     char m_gauntlets[128];                   // 3488: CVexxFireBallMode
     int unknown3616;
-    CBoneLimits m_headLimits;                // 3620: InitializeBoneOverrides
-    CBoneOverride m_bones[4];                // 3644: InitializeBoneOverrides
-    int unknown3788[11];
+    CBoneOverride m_bones[4];                // 3620: InitializeBoneOverrides, HeadTrackCallBack: 0 is the head
+    int unknown3764;
+    matrix4 m_boneMatrix;                    // 3768: the bone callbacks return it
     CInterestManager m_interests;            // 3832
     CPlayerClimb m_climb;                    // 3944
     CCollision unknown13768;

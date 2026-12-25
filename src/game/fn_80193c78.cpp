@@ -19,5 +19,5 @@ void CPlayerObject::FirstPersonWaterExit(CActor& actor) {
 
     fn_801AB574(camera);
     self->m_yawStep = lbl_8027CD00;
-    self->m_headLimits.m_min.x = x_ModAngle2__Ff(lbl_8027CD04);
+    self->m_bones[0].m_min.x = x_ModAngle2__Ff(lbl_8027CD04);
 }

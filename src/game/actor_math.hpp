@@ -66,9 +66,11 @@ struct quaternion {
     void SetAngles(const radian3& angles) __asm__("__ct__10quaternionFRC7radian3");  // the constructor of the PS2 build
 };
 
+#ifndef GAME_PAIRED_MATRIX_HPP  // it has matrix4 with the paired-single product
 struct matrix4 {
     float M[4][4];
 };
+#endif
 
 // A rotation, kept as angles or as a quaternion
 class CSchizoRotation {

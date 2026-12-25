@@ -58,16 +58,16 @@ void CPlayerObject::InitializeBoneOverrides() {
     for (int i = 0; i < 4; i++) {
         Zero(m_bones[i].m_angles);
     }
-    m_headLimits.m_max.x = x_ModAngle2__Ff(1.3962634f);
-    m_headLimits.m_max.y = x_ModAngle2__Ff(1.0471976f);
-    m_headLimits.m_min.x = x_ModAngle2__Ff(-0.5235988f);
-    m_headLimits.m_min.y = x_ModAngle2__Ff(-1.0471976f);
-    m_bones[0].m_max.Set(1.2217305f, 0.5235988f, 0.0f);
-    m_bones[0].m_min.Set(-0.87266463f, -0.5235988f, 0.0f);
-    m_bones[1].m_max.Set(1.0471976f, 0.5235988f, 0.0f);
-    m_bones[1].m_min.Set(-0.6981317f, -0.5235988f, 0.0f);
-    m_bones[2].m_max.Set(lbl_8027C200, 0.5235988f, 0.0f);
-    m_bones[2].m_min.Set(lbl_8027C204, -0.5235988f, 0.0f);
+    m_bones[0].m_max.x = x_ModAngle2__Ff(1.3962634f);
+    m_bones[0].m_max.y = x_ModAngle2__Ff(1.0471976f);
+    m_bones[0].m_min.x = x_ModAngle2__Ff(-0.5235988f);
+    m_bones[0].m_min.y = x_ModAngle2__Ff(-1.0471976f);
+    m_bones[1].m_max.Set(1.2217305f, 0.5235988f, 0.0f);
+    m_bones[1].m_min.Set(-0.87266463f, -0.5235988f, 0.0f);
+    m_bones[2].m_max.Set(1.0471976f, 0.5235988f, 0.0f);
+    m_bones[2].m_min.Set(-0.6981317f, -0.5235988f, 0.0f);
+    m_bones[3].m_max.Set(lbl_8027C200, 0.5235988f, 0.0f);
+    m_bones[3].m_min.Set(lbl_8027C204, -0.5235988f, 0.0f);
 
     SetHandPositionSlot(&m_climb, 5);
     unknown14424.Set(0.0f, lbl_8027C208, 0.0f);

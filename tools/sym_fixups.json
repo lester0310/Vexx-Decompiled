@@ -8142,6 +8142,34 @@
   [
    "fn_80193DE4",
    "CPlayerObject::JumpExit"
+  ],
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "CalculateDesiredChangeInYawScreenRelative__13CPlayerObject",
+   "CalculateDesiredChangeInYawScreenRelative__13CPlayerObjectFv"
+  ],
+  [
+   "DoubleJumpSetup__13CPlayerObjectR6CActor",
+   "DoubleJumpSetup__13CPlayerObjectFR6CActor"
+  ],
+  [
+   "FallExit__13CPlayerObjectR6CActor",
+   "FallExit__13CPlayerObjectFR6CActor"
+  ],
+  [
+   "FallSetup__13CPlayerObjectR6CActor",
+   "FallSetup__13CPlayerObjectFR6CActor"
+  ],
+  [
+   "JumpSetup__13CPlayerObjectR6CActor",
+   "JumpSetup__13CPlayerObjectFR6CActor"
+  ],
+  [
+   "ZeroPitchAndRoll__13CPlayerObject",
+   "ZeroPitchAndRoll__13CPlayerObjectFv"
   ]
  ],
  "fn_801bae68.o": [
@@ -9617,16 +9645,12 @@
  ],
  "player_health_drain.o": [
   [
-   "FindClosestBlockingCollisionFromSphere__C6CLevelR10CCollisionPC6CActoriRC7vector3T4f",
-   "FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f"
-  ],
-  [
    "Refresh__C6CActor",
    "Refresh__6CActorCFv"
   ],
   [
-   "SourcePosition__C10CCollision",
-   "SourcePosition__10CCollisionCFv"
+   "ClimbingLegsBoneCallBack__13CPlayerObjectPC7matrix4T1RC7vector3iPv",
+   "ClimbingLegsBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv"
   ]
  ],
  "fn_8018b1a8.o": [
@@ -9635,28 +9659,32 @@
    "FaceNormal__10CCollisionCFv"
   ],
   [
-   "FindClosestBlockingCollisionFromSphere__C6CLevelR10CCollisionPC6CActoriRC7vector3T4f",
-   "FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f"
-  ],
-  [
    "HasAnyModeFlags__C6CActori",
    "HasAnyModeFlags__6CActorCFi"
   ],
   [
    "Refresh__C6CActor",
    "Refresh__6CActorCFv"
+  ],
+  [
+   "ActualLeaningRootBoneCallBack__13CPlayerObjectPC7matrix4T1i",
+   "ActualLeaningRootBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4i"
   ]
  ],
  "fn_8018ca1c.o": [
   [
    "Refresh__C6CActor",
    "Refresh__6CActorCFv"
+  ],
+  [
+   "ActualLeaningSpineBoneCallBack__13CPlayerObjectPC7matrix4T1i",
+   "ActualLeaningSpineBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4i"
   ]
  ],
  "player_damage_hazard.o": [
   [
-   "x_sincos__FfRfT1",
-   "x_sincos__FfRfRf"
+   "ActualArmTrackEnemyCallBack__13CPlayerObjectPC7matrix4T1RC7vector3i26ePlayerCurrentlyMovingHand",
+   "ActualArmTrackEnemyCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3i26ePlayerCurrentlyMovingHand"
   ]
  ],
  "fn_80160b68.o": [
@@ -29081,6 +29109,380 @@
   [
    "Refresh__C6CActor",
    "Refresh__6CActorCFv"
+  ]
+ ],
+ "fn_8018afb4.o": [
+  [
+   "ActualLeaningRootBoneCallBack__13CPlayerObjectPC7matrix4T1i",
+   "ActualLeaningRootBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4i"
+  ],
+  [
+   "LeaningRootBoneCallBack__13CPlayerObjectPC7matrix4T1RC7vector3iPv",
+   "LeaningRootBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv"
+  ]
+ ],
+ "fn_8018c828.o": [
+  [
+   "ActualLeaningSpineBoneCallBack__13CPlayerObjectPC7matrix4T1i",
+   "ActualLeaningSpineBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4i"
+  ],
+  [
+   "LeaningSpineBoneCallBack__13CPlayerObjectPC7matrix4T1RC7vector3iPv",
+   "LeaningSpineBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv"
+  ]
+ ],
+ "player_damage_burn.o": [
+  [
+   "ActualArmTrackEnemyCallBack__13CPlayerObjectPC7matrix4T1RC7vector3i26ePlayerCurrentlyMovingHand",
+   "ActualArmTrackEnemyCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3i26ePlayerCurrentlyMovingHand"
+  ],
+  [
+   "ClimbingArmIKResolve__12CPlayerClimbPC7matrix4i26ePlayerCurrentlyMovingHand",
+   "ClimbingArmIKResolve__12CPlayerClimbFPC7matrix4i26ePlayerCurrentlyMovingHand"
+  ],
+  [
+   "ClimbingRightHandBoneCallBack__13CPlayerObjectPC7matrix4T1RC7vector3iPv",
+   "ClimbingRightHandBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv"
+  ]
+ ],
+ "player_damage_electric.o": [
+  [
+   "ActualArmTrackEnemyCallBack__13CPlayerObjectPC7matrix4T1RC7vector3i26ePlayerCurrentlyMovingHand",
+   "ActualArmTrackEnemyCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3i26ePlayerCurrentlyMovingHand"
+  ],
+  [
+   "ClimbingArmIKResolve__12CPlayerClimbPC7matrix4i26ePlayerCurrentlyMovingHand",
+   "ClimbingArmIKResolve__12CPlayerClimbFPC7matrix4i26ePlayerCurrentlyMovingHand"
+  ],
+  [
+   "ClimbingLeftHandBoneCallBack__13CPlayerObjectPC7matrix4T1RC7vector3iPv",
+   "ClimbingLeftHandBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv"
+  ]
+ ],
+ "player_damage_flinch.o": [
+  [
+   "IdentityBoneCallBack__13CPlayerObjectPC7matrix4T1RC7vector3iPv",
+   "IdentityBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv"
+  ]
+ ],
+ "fn_8017ff0c.o": [
+  [
+   "AttemptToHandleActionButtonPress__13CPlayerObject",
+   "AttemptToHandleActionButtonPress__13CPlayerObjectFv"
+  ],
+  [
+   "AttemptToHandleButtonPress__13CPlayerObjecti",
+   "AttemptToHandleButtonPress__13CPlayerObjectFi"
+  ],
+  [
+   "AttemptToHandleCrouchButtonPress__13CPlayerObject",
+   "AttemptToHandleCrouchButtonPress__13CPlayerObjectFv"
+  ],
+  [
+   "AttemptToHandleFlareKick__13CPlayerObject",
+   "AttemptToHandleFlareKick__13CPlayerObjectFv"
+  ],
+  [
+   "AttemptToHandleJumpButtonPress__13CPlayerObject",
+   "AttemptToHandleJumpButtonPress__13CPlayerObjectFv"
+  ],
+  [
+   "AttemptToHandlePulseJump__13CPlayerObject",
+   "AttemptToHandlePulseJump__13CPlayerObjectFv"
+  ],
+  [
+   "AttemptToHandleSwanDive__13CPlayerObject",
+   "AttemptToHandleSwanDive__13CPlayerObjectFv"
+  ],
+  [
+   "AttemptToHandleUppercut__13CPlayerObject",
+   "AttemptToHandleUppercut__13CPlayerObjectFv"
+  ]
+ ],
+ "fn_80196b8c.o": [
+  [
+   "UpdateSwimStrokes__13CPlayerObjectf",
+   "UpdateSwimStrokes__13CPlayerObjectFf"
+  ]
+ ],
+ "fn_8017ad40.o": [
+  [
+   "HandleFeetHangingOverEdge__13CPlayerObjectRC10CCollision",
+   "HandleFeetHangingOverEdge__13CPlayerObjectFRC10CCollision"
+  ]
+ ],
+ "player_cliff_recovery.o": [
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "ForwardInWorld__C6CActor",
+   "ForwardInWorld__6CActorCFv"
+  ],
+  [
+   "HasAnyModeFlags__C6CActori",
+   "HasAnyModeFlags__6CActorCFi"
+  ],
+  [
+   "SurfaceIsWall__C13CPlayerObjectG7vector3",
+   "SurfaceIsWall__13CPlayerObjectCF7vector3"
+  ],
+  [
+   "UpdateBattleCamTargets__13CPlayerObject",
+   "UpdateBattleCamTargets__13CPlayerObjectFv"
+  ]
+ ],
+ "player_ledge_hop.o": [
+  [
+   "CalculateUnitForwardAlongGround__13CPlayerObjectiRC7vector3",
+   "CalculateUnitForwardAlongGround__13CPlayerObjectFiRC7vector3"
+  ],
+  [
+   "RightwardInWorld__C6CActor",
+   "RightwardInWorld__6CActorCFv"
+  ]
+ ],
+ "player_spin_cutoff.o": [
+  [
+   "BackwardInWorld__C6CActor",
+   "BackwardInWorld__6CActorCFv"
+  ],
+  [
+   "CanStandFromCrouch__13CPlayerObject",
+   "CanStandFromCrouch__13CPlayerObjectFv"
+  ],
+  [
+   "SetVelocityOverride__13CPlayerObjectRC7vector3fi",
+   "SetVelocityOverride__13CPlayerObjectFRC7vector3fi"
+  ]
+ ],
+ "player_suit_revert.o": [
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "AttemptCliffGrab__13CPlayerObject",
+   "AttemptCliffGrab__13CPlayerObjectFv"
+  ],
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "CheckForDropFromWall__13CPlayerObject",
+   "CheckForDropFromWall__13CPlayerObjectFv"
+  ],
+  [
+   "ClimbDownAdvance__13CPlayerObjectR6CActorf",
+   "ClimbDownAdvance__13CPlayerObjectFR6CActorf"
+  ],
+  [
+   "Fall__13CPlayerObjecti",
+   "Fall__13CPlayerObjectFi"
+  ],
+  [
+   "LeapFindAndHugWall__13CPlayerObject",
+   "LeapFindAndHugWall__13CPlayerObjectFv"
+  ],
+  [
+   "JinxCanStandHere__13CPlayerObjectf",
+   "JinxCanStandHere__13CPlayerObjectFv"
+  ]
+ ],
+ "player_swim_dive.o": [
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "HandleDeath__13CPlayerObject",
+   "HandleDeath__13CPlayerObjectFv"
+  ],
+  [
+   "HandleDeath__6CActor",
+   "HandleDeath__6CActorFv"
+  ]
+ ],
+ "fn_8017c76c.o": [
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "ForwardInWorld__C6CActor",
+   "ForwardInWorld__6CActorCFv"
+  ],
+  [
+   "GrabWall__13CPlayerObjectRC10CCollision",
+   "GrabWall__13CPlayerObjectFRC10CCollision"
+  ],
+  [
+   "SetRotations__6CActorRC7radian3",
+   "SetRotations__6CActorFRC7radian3"
+  ]
+ ],
+ "fn_801715cc.o": [
+  [
+   "AddPhysics__6CActor",
+   "AddPhysics__6CActorFv"
+  ],
+  [
+   "ComputeRelativeToPoleYaw__C13CPlayerObjectPC6CActor",
+   "ComputeRelativeToPoleYaw__13CPlayerObjectCFPC6CActor"
+  ],
+  [
+   "DistanceFromRootToBottomOfFeet__C13CPlayerObject",
+   "DistanceFromRootToBottomOfFeet__13CPlayerObjectCFv"
+  ],
+  [
+   "PoleSitSetup__13CPlayerObjectR6CActor",
+   "PoleSitSetup__13CPlayerObjectFR6CActor"
+  ],
+  [
+   "PoleTopExtent__13CPlayerObjectP6CActor",
+   "PoleTopExtent__13CPlayerObjectFP6CActor"
+  ],
+  [
+   "SetPosition__6CActorRC7vector3",
+   "SetPosition__6CActorFRC7vector3"
+  ]
+ ],
+ "fn_8016cabc.o": [
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "PlayAnyModeAnimationFrom__6CActori",
+   "PlayAnyModeAnimationFrom__6CActorFi"
+  ],
+  [
+   "SetRotations__6CActorRC7radian3",
+   "SetRotations__6CActorFRC7radian3"
+  ],
+  [
+   "TurnBodyInFirstPersonMode__13CPlayerObjectf",
+   "TurnBodyInFirstPersonMode__13CPlayerObjectFf"
+  ]
+ ],
+ "fn_80177104.o": [
+  [
+   "HandleCollisionFromActor__13CPlayerObjectR6CActorRC10CCollision",
+   "HandleCollisionFromActor__13CPlayerObjectFR6CActorRC10CCollision"
+  ],
+  [
+   "HandleCollisionFromActor__6CActorR6CActorRC10CCollision",
+   "HandleCollisionFromActor__6CActorFR6CActorRC10CCollision"
+  ],
+  [
+   "SurfaceIsWall__C13CPlayerObjectG7vector3",
+   "SurfaceIsWall__13CPlayerObjectCF7vector3"
+  ]
+ ],
+ "player_glide_landing.o": [
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "LandFromGlide__13CPlayerObject",
+   "LandFromGlide__13CPlayerObjectFv"
+  ],
+  [
+   "ZeroPitchAndRoll__13CPlayerObject",
+   "ZeroPitchAndRoll__13CPlayerObjectFv"
+  ],
+  [
+   "_6CActor.m_ZeroVector",
+   "m_ZeroVector__6CActor"
+  ]
+ ],
+ "player_swim_paddle.o": [
+  [
+   "BackwardInWorld__C6CActor",
+   "BackwardInWorld__6CActorCFv"
+  ],
+  [
+   "CheckForLeapingFromWaterToShore__13CPlayerObjectRC10CCollision",
+   "CheckForLeapingFromWaterToShore__13CPlayerObjectFRC10CCollision"
+  ]
+ ],
+ "fn_801956ec.o": [
+  [
+   "OnFireSetup__13CPlayerObjectR6CActor",
+   "OnFireSetup__13CPlayerObjectFR6CActor"
+  ],
+  [
+   "SetupFireBounce__13CPlayerObject",
+   "SetupFireBounce__13CPlayerObjectFv"
+  ],
+  [
+   "fn_800D231C__6CActor",
+   "fn_800D231C"
+  ]
+ ],
+ "fn_80175bfc.o": [
+  [
+   "DropCarriedActor__13CPlayerObject",
+   "DropCarriedActor__13CPlayerObjectFv"
+  ],
+  [
+   "HandleDamage__13CPlayerObjectR11CDamageInfoi",
+   "HandleDamage__13CPlayerObjectFR11CDamageInfoi"
+  ],
+  [
+   "HandleDamage__6CActorR11CDamageInfoi",
+   "HandleDamage__6CActorFR11CDamageInfoi"
+  ],
+  [
+   "IsOnWaterSurface__C13CPlayerObject",
+   "IsOnWaterSurface__13CPlayerObjectCFv"
+  ],
+  [
+   "RemovePublicSetting__6CActorQ26CActor17PublicSettingType",
+   "RemovePublicSetting__6CActorFQ26CActor17PublicSettingType"
+  ],
+  [
+   "SetSuggestedDeathMode__13CPlayerObject13eMascotAIMode",
+   "SetSuggestedDeathMode__13CPlayerObjectF13eMascotAIMode"
+  ],
+  [
+   "dynamic_cast_type_is_in_hierarchy__6CActorPCQ26CActor22dynamic_cast_info_typeT1",
+   "dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type"
+  ],
+  [
+   "fn_800D231C__6CActor",
+   "fn_800D231C"
+  ]
+ ],
+ "fn_8018f2d0.o": [
+  [
+   "RenderMatrix__C13CPlayerObjectR7matrix4",
+   "RenderMatrix__13CPlayerObjectCFR7matrix4"
+  ],
+  [
+   "RenderMatrix__C6CActorR7matrix4",
+   "RenderMatrix__6CActorCFR7matrix4"
+  ]
+ ],
+ "fn_8018d5ec.o": [
+  [
+   "BuildAngles__15CSchizoRotationRC10quaternion",
+   "BuildAngles__15CSchizoRotationFRC10quaternion"
+  ],
+  [
+   "FaceNormal__C10CCollision",
+   "FaceNormal__10CCollisionCFv"
+  ],
+  [
+   "FootTrackingBoneCallBack__13CPlayerObjectPC7matrix4T1RC7vector3iPv",
+   "FootTrackingBoneCallBack__13CPlayerObjectFPC7matrix4PC7matrix4RC7vector3iPv"
   ]
  ]
 }

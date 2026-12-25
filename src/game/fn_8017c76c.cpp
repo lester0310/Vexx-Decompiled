@@ -1,59 +1,45 @@
-struct Vec3 {
-    float x, y, z;
-    inline void Zero(float f) {
-        z = f;
-        y = f;
-        x = f;
-    }
-};
+
+
+#include "game/player.hpp"
 
 extern "C" {
 extern const float lbl_8027A6D4; // 0.0f
 extern const float lbl_8027A6D8; // 1e-7f
 extern const float lbl_8027A6DC; // 1e6f
 
-void BuildAngles__15CSchizoRotationFRC10quaternion(Vec3* out, const void* quat);
-void AddPhysics__6CActorFv(void* self);
-void ForwardInWorld__6CActorCFv(Vec3* out, const void* self);
 float x_atan2__Fff(float y, float x);
 float x_sqrt__Ff(float x);
-void SetRotations__6CActorFRC7radian3(void* self, const Vec3* rot);
 float x_1oversqrt__Ff(float x);
 
-void GrabWall__13CPlayerObjectFRC10CCollision(char* self, const char* col) {
-    Vec3 rot; // 8(r1)
-    Vec3 fwd; // 24(r1)
-    if (*(int*)(self + 0xF4) != 0) {
-        BuildAngles__15CSchizoRotationFRC10quaternion(&rot, self + 0xF8);
-    } else {
-        const Vec3* src = (const Vec3*)(self + 0x108);
-        int x = *(const int*)&src->x;
-        int y = *(const int*)&src->y;
-        int z = *(const int*)&src->z;
-        *(int*)&rot.x = x;
-        *(int*)&rot.y = y;
-        *(int*)&rot.z = z;
-    }
+static inline void Zero(vector3& v, float f) {
+    v.z = f;
+    v.y = f;
+    v.x = f;
+}
 
-    if (*(void**)(self + 0x114) == 0)
-        AddPhysics__6CActorFv(self);
+}
+
+void CPlayerObject::GrabWall(const CCollision& col) {
+    radian3 rot = m_rotation.Angles();
+
+    if (m_physics == 0)
+        AddPhysics();
     float zero = lbl_8027A6D4;
-    ((Vec3*)(*(char**)(self + 0x114) + 0x1C))->Zero(zero);
+    Zero(*(&m_physics->m_velocity), zero);
 
-    ForwardInWorld__6CActorCFv(&fwd, self);
-    *(Vec3*)(self + 0xA18) = fwd;
-    *(float*)(self + 0xA1C) = zero;
+    unknown2584 = ForwardInWorld();
+    unknown2584.y = zero;
 
-    Vec3* normal = (Vec3*)(self + 0xA24);
-    const Vec3* colNorm = (const Vec3*)(col + 0x24);
+    vector3* normal = &unknown2596;
+    const vector3* colNorm = &col.m_normal;
     *normal = *colNorm;
 
     rot.y = x_atan2__Fff(colNorm->x, colNorm->z);
     float len = x_sqrt__Ff(normal->x * normal->x + normal->z * normal->z);
     rot.x = -x_atan2__Fff(normal->y, len);
-    SetRotations__6CActorFRC7radian3(self, &rot);
+    SetRotations(rot);
 
-    *(float*)(self + 0xA28) = zero;
+    unknown2596.y = zero;
 
     float inv = 0.0f;
     float x = normal->x;
@@ -82,8 +68,5 @@ void GrabWall__13CPlayerObjectFRC10CCollision(char* self, const char* col) {
         }
     }
 
-    typedef void (*VFn)(void*, int);
-    char* vt = *(char**)(self + 0x260);
-    ((VFn)*(void**)(vt + 0x264))(self + *(short*)(vt + 0x260), 82);
-}
+    SetMode(82);
 }

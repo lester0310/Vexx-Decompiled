@@ -70,16 +70,27 @@ These use `player.hpp` in place of `void*` and raw offsets. 286 files in this gr
 | 1 | 95 | landed (ff458976) |
 | 2 | 42 | landed with this note. 9 of them still have some casts to `char*`, for places with no known member yet |
 | 3 | 100 | landed. Most were rewritten by hand: the method names from the mode tables gave the real signatures |
-| Left | 49 | being tried one by one |
+| 4 | 28 | landed: 10 bone functions with the real `matrix4` (`paired_matrix.hpp`), and 18 files by hand |
+| Back | 21 | see below |
 
 Batch 2 also changed shared headers: `SetAnimationMultiplier` of `CActor` takes a second `int` that it ignores, `CJinxedCamera` has its virtual functions 98-115, and `MiniGame::CMiniGameReferee` is new (functions 98-108).
 Both lists come from the method tables 0x802B9C28 and 0x802B68B8. `minigame_ai_class.hpp` has its own `CMiniGameReferee` with members and without these functions: join the two when a file needs both.
 
-Files left:
+### The 21 files that went back
 
-`fn_80167840`, `fn_8016cabc`, `fn_8016cd20`, `fn_8016d41c`, `fn_8016f340`, `fn_801715cc`, `fn_801744cc`, `fn_80175bfc`, `fn_80176ff4`, `fn_80177104`, `fn_80179684`,
-`fn_80179a58`, `fn_8017ad40`, `fn_8017c76c`, `fn_8017e210`, `fn_8017e384`, `fn_8017f180`, `fn_8017ff0c`, `fn_8018a40c`, `fn_8018afb4`, `fn_8018b1a8`, `fn_8018c828`,
-`fn_8018ca1c`, `fn_8018d5ec`, `fn_8018f2d0`, `fn_801956ec`, `fn_801965b8`, `fn_80196b8c`, `fn_8019a564`, `performance`, `player_cliff_recovery`, `player_climb_update`,
-`player_damage_burn`, `player_damage_electric`, `player_damage_flinch`, `player_damage_hazard`, `player_glide_landing`, `player_glide_turning`, `player_health_drain`,
-`player_interact_switch`, `player_invuln_timer`, `player_jump_transitions`, `player_ledge_grab`, `player_ledge_hop`, `player_respawn_point`, `player_spin_cutoff`,
-`player_suit_revert`, `player_swim_dive`, `player_swim_paddle`
+Their old form is unchanged. Each had at least one honest try.
+
+| Reason | Files |
+|---|---|
+| A few instructions or the stack differ | `fn_8016cd20` (5 of 174), `fn_8016d41c` (8 of 80), `fn_801965b8` (2 of 34), `fn_80176ff4` (6 of 68), `fn_80179a58` (4 of 148), `player_invuln_timer` (stack), `player_glide_turning` (1 instruction), `fn_8016f340`, `fn_8017e210`, `fn_8017e384`, `fn_8017f180`, `fn_801744cc`, `fn_80179684` |
+| 75 of 1,111 differ, all in the inline inverse of a matrix | `player_interact_switch` (head tracking) |
+| Needs classes that are not shared yet (mini game opponent, climber probes, performance stream, destructor of the player) | `fn_8019a564`, `player_climb_update`, `performance`, `fn_80167840` |
+| Large, with their own actor classes | `fn_8018a40c`, `player_ledge_grab`, `player_respawn_point` |
+
+### Forms that decided a match
+
+- **The natural form is usually the right one.** `unknown14316 = unknown14316 + (unknown14304 - unknown14316) * rate;` is the whole function that was 25 lines of single loads.
+- A store that retail does before the load of a constant: store through a reference (`float& step = self->m_yawStep; step = angle;`). A store to a member lets the compiler move the load up.
+- A copy of a returned vector with direct stack offsets: hand it to an inline function that takes the vector **by value**.
+- `SetMode(NextMode())` in one line, not with a local variable: retail reads the method table before the call in the argument.
+- `verify_unit.py` reports 1580 of 1581 for `fn_8018d5ec`, before and after this change: the splitter shows one address as a number there. The report and the image are exact.

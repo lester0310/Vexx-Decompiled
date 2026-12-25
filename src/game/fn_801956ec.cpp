@@ -1,28 +1,27 @@
-// NONMATCHING: 164/160 instructions (-16 bytes)
-// BLOCKER: frame-size
-// NOTES: ### fn_801956ec — 0/40 (best 39/40, size 156/160; array form 164/160)
+
+#include "game/player.hpp"
 
 extern "C" {
 extern const float lbl_8027CDB4;
 extern const float lbl_8027CDB0;
 
-void SetupFireBounce__13CPlayerObjectFv(void *self);
 float *fn_8022DBB4(float *a, float *b) __asm__("fn_0x8022DBB4");
-void *fn_800D231C(void *self);
 
-void OnFireSetup__13CPlayerObjectFR6CActor(void *object) {
-    char *self = (char *)object;
+}
+
+void CPlayerObject::OnFireSetup(CActor& actor) {
+    CPlayerObject* object = static_cast<CPlayerObject*>(&actor);
     struct {
         float arg0;
         float arg1;
         int pad[4];
     } frame;
-    *(unsigned char *)(self + 0x70) = 1;
-    SetupFireBounce__13CPlayerObjectFv(self);
+    object->unknown112 = 1;
+    object->SetupFireBounce();
 
-    void *physics = *(void **)(self + 0x200);
+    CActorHealth* physics = object->m_health.Get();
     float first = physics != 0
-        ? *(float *)((char *)physics + 0x18)
+        ? physics->m_hitStunLeft
         : lbl_8027CDB4;
     float second = lbl_8027CDB0;
 
@@ -31,11 +30,10 @@ void OnFireSetup__13CPlayerObjectFR6CActor(void *object) {
     float *result = fn_8022DBB4(&frame.arg0, &frame.arg1);
     float value = *result;
 
-    void *linked = fn_800D231C(self);
+    void *linked = object->fn_800D231C();
     *(float *)((char *)linked + 0x18) = value;
 
-    *(int *)(self + 0x268) = 1;
-    *(int *)(self + 0xA90) = 0;
-    *(float *)(self + 0xA94) = second;
-}
+    object->m_fireCount = 1;
+    reinterpret_cast<int&>(object->m_pole) = 0;
+    object->unknown2708 = second;
 }

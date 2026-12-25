@@ -32,7 +32,7 @@ void CPlayerObject::FirstPersonWaterSetup(CActor& actor) {
     self->m_lookYaw = self->m_rotation.Angles().y;
     self->m_bodyIsTurning = 0;
     self->m_firstPersonIsOff = 0;
-    self->m_headLimits.m_min.x = x_ModAngle2__Ff(lbl_8027A11C);
+    self->m_bones[0].m_min.x = x_ModAngle2__Ff(lbl_8027A11C);
 
     CJinxedCamera* camera = self->GetBlendedCamera();
     if (camera != 0) {

@@ -23,5 +23,5 @@ void CPlayerObject::FirstPersonExit(CActor& actor) {
     camera = self->GetJinxedCamera();
     fn_801AB574(camera);
     self->m_yawStep = lbl_8027CCF8;
-    self->m_headLimits.m_min.x = x_ModAngle2__Ff(lbl_8027CCFC);
+    self->m_bones[0].m_min.x = x_ModAngle2__Ff(lbl_8027CCFC);
 }
