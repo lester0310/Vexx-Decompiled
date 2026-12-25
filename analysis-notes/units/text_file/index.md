@@ -1,7 +1,7 @@
 ---
 unit: text_file
-status: near-match
-score: 28/29
+status: matched-instructions
+score: 29/29
 updated: 2026-12-24
 ---
 
@@ -12,8 +12,6 @@ Compiled with `-mps-float` (`StrToFloat`: frame 32 bytes larger for 4 saved regi
 
 ## Open
 
-- `fn_800B0C98` (`ZS_GetString`): 6 instructions. At the first test of the loop that skips separators, retail tests `;` on its own (`beq` to the comment, `mcrf cr6,cr0`, branch to the other tests); ours jumps into the
-  loop test. About 40 forms tried: `while`, `for`, `do` with `if`, an inline helper, a separate flag, nested loops, `goto`. The best is a `goto` into the loop test (3), not used.
 - The constants (0x80266B38-0x80266E78) hold strings of removed print functions ("wt", "at", "%c%s = %d", "%f, "...), so the unit does not own the range; `verify_unit.py` counts functions with constants as different.
 - `fn_800B17C8` and `fn_800B17CC` after the class are the empty static initializer of another file.
 
@@ -29,3 +27,5 @@ Compiled with `-mps-float` (`StrToFloat`: frame 32 bytes larger for 4 saved regi
 - 2026-12-24 (constants): the unit owns `.rodata` 0x80266B38-0x80266CA0 in `splits.txt`; every word equals retail and `verify_unit.py` gives 28/29.
   The `Get` functions are defined after `ReadTokenElement` (their format strings stand there), the formats of the removed print functions are named constants, and `Delimiters` is a `static const` array,
   which the compiler writes last. `IsDelimiter` needs `while (Delimiters[i])`: with `if (Delimiters[0])` the compiler computes the test. Only `fn_800B0C98` (ZS_GetString, 3 instructions of `cr6`) blocks it.
+- 2026-12-24 (PS2-first pass): 29/29. `fn_800B0C98` 6 to 0. The PS2 code has a block after the loop that skips separators: `if (c == ';')` with a loop over line ends and tabs. It is never true there, so retail has no instructions
+  for it, but it changes the tests of the loop before it.

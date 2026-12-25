@@ -28,3 +28,5 @@ Compiled with `-mps-float`. Types stand before `#pragma implementation`, or thei
 - 2026-12-24 (constants): the unit owns `.rodata` 0x80266E70-0x80266F58 and `.bss` 0x80309C20-0x80309DD8 in `splits.txt`; every word equals retail and `verify_unit.py` gives 19/20.
   Constants that nothing reads are named constants. The last three (0x80266F68, 0x80266F6C, 0x80266F78) come after two doubles that the compiler cannot place, so they are read by their labels.
   The method table is no longer written: `#pragma interface` stands before the class. Only `fn_800B1CA0` (ActualPrint, one `fmr`) blocks `Object(Matching, ...)`.
+- 2026-12-24 (PS2-first pass): `fn_800B1CA0` still 3 of 294. PS2 has no `nextX`: it tests `x + width`, computes it again in the drawing block and ends with `x += width`; the letter is an `unsigned char`. 13 of 36 combinations were
+  measured before the search was stopped: 62 to 64, not used. Not measured: `x + width` written out at each vertex. Next idea: that form, with one RTL instruction less in the letter loop (see the attempt above).

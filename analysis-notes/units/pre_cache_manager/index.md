@@ -22,6 +22,7 @@ Loads the files that a level needs before it starts.
   or 3 of `file`, or a `file` that lives 3 instructions longer. `++loaded[...]` in both branches gives 8 uses and the right registers, but the count then stands before the branch of the destructor in another order (14).
   Also tried: `file` and `name` as objects through `...` (22), a warning in an inline function, an inline counter with a reference (15), references for `level` and `effects`, the name as a value parameter of an inline function (20), other order of `effects` (20).
   The PS2 function (`LoadParticleResource`) shows the same calls in the same order and nothing more. Best idea: a use of `this` that is removed after flow analysis.
+- 2026-12-24 (PS2-first pass): the three open functions (19/22): PS2 has the same calls in the same order, so no hint. Next idea: one more use of `this`, or a shorter life.
 
 ## Blockers
 

@@ -19,6 +19,8 @@ Particle systems of a level.
 - 2026-12-24 (constants): the unit owns `.rodata` 0x8025A768-0x8025A8A8 in `splits.txt`; every word equals retail and `verify_unit.py` gives 8/9. Strings are literals now.
   `EnableParticleSystem` needs its two factors as `const float` before the conversion. Retail has "data\\particle\\" twice: `x_strlen` takes a named array, `find` a literal.
   With two literals `SpawnParticle` gets 38 different instructions. Only `SpawnParticle` (`r22`/`r23`) blocks it.
+- 2026-12-24 (PS2-first pass): `SpawnParticle` still 4 of 245. PS2 shows `start = find + strlen - 1` and `data + (start + 1)`; 11 forms gave 4 to 68. `flags` and `matrix` have equal priority (2 uses, 147 instructions). PS2 gives no
+  other hint. Next idea: something that makes the life of `flags` one instruction shorter.
 
 ## Blockers
 

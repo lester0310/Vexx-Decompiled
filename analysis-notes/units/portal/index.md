@@ -71,6 +71,7 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
   About 35 forms without effect: assignment through reference, pointer, inline function (either order), returned reference, by value, `const vector3&` first, order of the declarations, place of `plane = 0`;
   for the product also a `PsMatrix` or reference for the result, `operator*`, `PreMultiply`. Worse: `mirrored` initialised at its declaration (207), `Translate` first (137).
   Best idea: something that adds a use of the destination address and is combined away later, the same in both places (perhaps a member `operator=` with its own body).
+- 2026-12-24 (PS2-first pass): `Render` still 40 of 1797, no form compiled. The PS2 version has no mirror branch, and its first position copies are in our order, so it gives no hint. Next idea unchanged (see 2026-12-24 (2)).
 
 ## Blockers
 
