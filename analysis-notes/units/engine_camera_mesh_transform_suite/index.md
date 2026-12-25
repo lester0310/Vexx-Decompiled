@@ -1,8 +1,8 @@
 ---
 unit: game/engine_camera_mesh_transform_suite
 symbol: engine_camera_mesh_transform_suite
-status: in-progress
-score: 4 exact of 198 retail symbols (session batch; unit not promoted)
+status: matched instructions; not linked by this pass
+score: 198/198
 updated: 2026-12-23
 levers: []
 ---
@@ -41,6 +41,7 @@ stubs first; 4 functions verified exact, the rest near-matches pending.
   **What blocks it:** `fn_80245BF4`, and the *order of the functions*, which `check.py` does not show because it compares by name. Our object has the functions in the order in which the compiler makes the
   templates, retail in the order of the linker, and ours has 8 functions more (`Next`/`Prev` of the inline lists and others): `verify_unit.py` stops with "symbol count target=198 compiled=206".
   The unit must be split into small units, or its functions put in the order of retail, before it can be linked.
+- 2026-12-24 (match/sounds2): **198 of 198**, 0 of 12 constants differ, 0 wrong calls. `fn_80245BF4`: the masked result is one `int` expression before the updates, and the updates are in the order data, left, bit.
 
 ## Blockers
 

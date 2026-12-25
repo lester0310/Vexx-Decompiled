@@ -9,3 +9,5 @@
   - `fn_801BE014`: `const float spread = 0.5f` before the store of `field1544`. `fn_801BFD4C`, `fn_801BFE6C`: inline methods `Swing::Random` and `Restart`. `fn_801BEB98`: inline `AnglesOf` that returns a reference.
   - Open `fn_801BE168` (2): the byte store at 943 comes before the store at 1428 in ours. About 16 orders of the four stores. Idea: real constructors of the class and its members.
   - Open `fn_801BEA80` (15): order of the copied words and of the load of the constant 3. `PlaceOf(self)` (returns the vector by value) gave 33 to 15. Tried reference, by-value helpers, field copies, a `Lift` helper, four forms of the time test.
+- 2026-12-24 (match/sounds2): **184 of 184**, 0 of 47 constants differ, 0 wrong calls. `fn_801BE168`: the byte at 943 is set through an inline function with an `int` parameter. `fn_801BEA80`: the whole body is an inline function
+  (`SinkAway`, INFERRED name); its constants are then loaded after the stores before them.

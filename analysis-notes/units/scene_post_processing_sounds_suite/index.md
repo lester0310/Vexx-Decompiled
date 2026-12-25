@@ -1,8 +1,8 @@
 ---
 unit: game/scene_post_processing_sounds_suite
 symbol: scene_post_processing_sounds_suite
-status: pending
-score: 46/58
+status: near-match
+score: 52/58
 updated: 2026-12-24
 levers: []
 ---
@@ -33,6 +33,17 @@ Further full-screen effects and the sound manager. Range 0x8007C52C-0x80080610. 
   - `fn_8008004C` (48): retail computes the next particle at the end of each case (PRE) and keeps only `&particle->velocity` as loop pointer. Tried a `Position()` getter and a velocity reference.
   - `fn_8007C52C` prism blur Display (130): frame 16 larger than retail, 0.0f loaded before the material call in retail (f31, then copied), alpha branches. `Color` by value is better than by reference (130 against 144).
     Its function statics `lastPosition` and `lastRotation` are retail `.bss` 0x80307900 and 0x80307910 and need names or a range on promotion.
+- 2026-12-24 (match/sounds2): **46 to 52 of 58**. Exact now: `fn_8007CC5C`, `fn_8007D2EC`, `fn_8007D648`, `fn_8007F0F4`, `fn_8007F598`, `CSoundInfo::Parse`. The levers are in the playbook (section "2026-12-24: sounds suite").
+- 2026-12-24: open `fn_8007F9A8` (8 of 203, was 12). Retail keeps `sound` in `r11` over the loop end (`lwz r0,144(r1); lwz r9,8(r24); mr r11,r0; cmpw r0,r9`): gcse inserts the load at the end of both blocks before the loop test. Ours loads again.
+  About 45 forms (loop kinds, iterator helpers, a local copy = 9, address taken early or used after the loop). Next: a loop condition with a second part, or a nested loop, as in the exact `fn_80072F58` of `material_manager`.
+- 2026-12-24: open `Update(CGame, CLevel)` (41 of 208, was 47): the same missing gcse insertion of `sound`; the frame and one saved register follow from it. Solve `fn_8007F9A8` first.
+- 2026-12-24: open `Update(CMicrophone, CActor)` (9 of 222, was 29). Before `StopAudioObject` retail loads `_g_Game` before `sound`; `addi r5,r1,8` comes before `li r4,0` at the first modulator call. 13 forms of Stop, 7 of the
+  modulator, 10 of the pointer. `AudioInstance* audio = sound->audio;` gives 8, not applied. Next: a Stop helper that is a member of the game class.
+- 2026-12-24: open `fn_8008004C` (37 of 207, was 48): the velocity is read through `particle->velocity` member by member. Retail also has `self + 4` in `r31` recomputed at the case ends, and `addi r9,r28,16` for the position. About 35 forms of
+  position, velocity and loop. Next: the position read through a pointer that is used once more after the copy.
+- 2026-12-24: open `fn_8007DE70` (36 of 198). Members set in an inline `Init()` called from the constructor give 26, a search over the store order 21; not applied, the order was found by search only. Retail stores columns to quadCount and loads 0.03
+  before the table store. Best with a table store placed by hand: 18. Next: two nested inline constructors, base part first. The PS2 order is columns, rows, pointColumns, pointRows, pointCount, amount, quadCount, depth, oldTarget, red, green, blue, speedScaleX, speedScaleY.
+- 2026-12-24: open `fn_8007C52C` (130 of 346): not worked on in this pass.
 
 ## Blockers
 
