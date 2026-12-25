@@ -11,14 +11,12 @@ nearest unfinished function | suggested PS2 name for an unnamed function
 (confidence high/medium/low; confirm before use, full name in
 analysis-notes/runs/ps2-gc-function-matches.tsv) | blocker class.
 
-- [x] ps2_material_and_shadow_managers | 100.0% | 36/36 fn | 12.0 KB | ready to promote
 - [x] fn_8018f87c | 100.0% | 1/1 fn | 14.3 KB | ready to promote
 - [ ] scene_level_management_suite | 100.0% | 63/66 fn | 37.7 KB | next: `fn_8004F94C` 99.9% (184 B) | PS2 name: `CLevel::TriggerClockEvents` (high)
 - [ ] particle_container | 100.0% | 8/9 fn | 3.1 KB | next: `SpawnParticle__18CParticleContainerFPCciRC7matrix4PC18CSpawnParticleVars` 99.9% (980 B)
 - [ ] portal | 100.0% | 70/71 fn | 22.7 KB | next: `Render__7CPortalFR7CCamera` 99.9% (7.0 KB)
+- [ ] actor_collision_response | 99.9% | 39/40 fn | 32.5 KB | next: `Update__6CActorFf` 99.7% (6.2 KB)
 - [ ] pre_cache_manager | 99.9% | 19/22 fn | 9.3 KB | next: `fn_80054B40` 98.9% (180 B) | PS2 name: `CPreCacheManager::LoadParticleResource` (high)
-- [ ] actor_collision_response | 99.9% | 39/40 fn | 32.5 KB | next: `Update__6CActorFf` 99.6% (6.2 KB)
-- [ ] font | 99.9% | 19/20 fn | 5.1 KB | next: `fn_800B1CA0` 99.6% (1.1 KB) | PS2 name: `CFont::ActualPrint` (high)
 - [ ] scene_post_processing_sounds_suite | 99.4% | 57/58 fn | 16.2 KB | next: `fn_8007DE70` 87.6% (792 B) | PS2 name: `CWaterWarpFullscreenEffect::CWaterWarpFullscreenEffect` (high)
 - [ ] actor_hierarchy_behavior_suite | 99.3% | 21/25 fn | 33.9 KB | next: `Move__6CActorFRC7vector3R10CCollisionR18CCollisionResponseP18CCollisionSubspace` 99.0% (2.4 KB)
 - [ ] shimmer_effect_draw | 97.0% | 0/2 fn | 4.1 KB | next: `fn_801F3A50` 97.5% (2.1 KB)
