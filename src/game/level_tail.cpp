@@ -590,9 +590,9 @@ int fn_8005191C(Level* level, const CActor* attacker, const float& amount, const
         CActor* actor = *it;
         if (except != actor && actor->IsAlive() && ((actor != attacker && damageOthers) || (actor == attacker && damageAttacker)) &&
             (kinds == 0 || actor->IsDamagedBy(kinds))) {
-            damaged = 1;
             DamageInfo damage(amount, damageKind, attacker, 0);
             actor->TakeDamage(damage, 1);
+            damaged = 1;
         }
     }
     return damaged;
