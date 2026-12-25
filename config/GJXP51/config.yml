@@ -11,6 +11,18 @@ splits: config/GJXP51/splits.txt
 # Addresses that dtk does not see in the hand-written SN debugger stub: the command table and
 # three lis/ori pairs in the copied exception vector.
 add_relocations:
+  - source: .text:0x8004ACB8
+    type: ha
+    target: lbl_8025A348
+  - source: .text:0x8004ACC8
+    type: ha
+    target: lbl_8025A348
+  - source: .text:0x8004B2F4
+    type: ha
+    target: lbl_8025A358
+  - source: .text:0x8004B304
+    type: ha
+    target: lbl_8025A358
   - source: .text:0x801E6EDC
     type: ha
     target: lbl_80287308

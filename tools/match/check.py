@@ -26,6 +26,9 @@ for f,q in a.items():
     if n and (n<=mx or f in sys.argv[3:]):
         print('##',f,len(q),len(x),n)
         for t,i,j,k,l in o[:40]: print(' R',i,'; '.join(q[i:j])[:260],'\n O','; '.join(x[k:l])[:260])
-print(len(a)-len(bad),'of',len(a),'exact');print(' '.join(bad))
 r=subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'branches.py'),u],capture_output=True,text=True).stdout.strip()
+# a function with a wrong branch target is not exact
+wrong={l.split(' 0x')[0] for l in r.split('\n')[:-1]}-{x.rsplit(':',2)[0] for x in bad}
+bad+=[f'{f}:{len(a.get(f,[]))}:branch' for f in sorted(wrong)]
+print(len(a)-len(bad),'of',len(a),'exact');print(' '.join(bad))
 if r: print('WRONG BRANCH TARGETS (branches.py):',r[:1500])

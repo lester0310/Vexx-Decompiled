@@ -614,14 +614,20 @@ inline void AddUpdating(Vector<CActor*>& actors, CActor* actor) {
     Append(actors, actor);
 }
 
+// Retail tests a copy of the index here. INFERRED: the function and its name.
+inline void EndUpdating(Level* level, CActor* actor, int updateIndex) {
+    int index = updateIndex;
+    if (index) {
+        actor->SetUpdateIndex(0);
+        level->updatedActors[index] = 0;
+    }
+}
+
 inline void UpdateActor(Level* level, CActor* actor, float seconds) {
     if (actor->level == level) {
         int index = actor->updateIndex;
         int starts = actor->Has(0x200000) && !index;
-        if (index) {
-            actor->SetUpdateIndex(0);
-            level->updatedActors[index] = 0;
-        }
+        EndUpdating(level, actor, index);
         Vector3 before = actor->position;
         actor->motion = actor->attachment ? actor->attachment->motion : m_ZeroVector__6CActor;
         actor->Update(seconds);
@@ -668,14 +674,20 @@ inline void SetActorId(Level* level, CActor* actor) {
     }
 }
 
+// Retail tests a copy of the index here. INFERRED: the function and its name.
+inline void EndRendering(Level* level, CActor* actor, int renderIndex) {
+    int index = renderIndex;
+    if (index) {
+        actor->SetRenderIndex(0);
+        level->renderedActors[index] = 0;
+    }
+}
+
 inline void RenderActor(Level* level, CActor* actor) {
     if (actor->level == level) {
         int index = actor->renderIndex;
         int starts = actor->Has(0x400000) && !index;
-        if (index) {
-            actor->SetRenderIndex(0);
-            level->renderedActors[index] = 0;
-        }
+        EndRendering(level, actor, index);
         actor->Render();
         if (starts)
             actor->SetRendering(1);

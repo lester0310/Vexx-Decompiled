@@ -29,7 +29,7 @@ def cmpr(path):
         a,b=A[f],B.get(f,[])
         if len(a)!=len(b): continue
         for x,y in zip(a,b):
-            if x[1][0]=='b' and x[3]!=y[3] and x[3] is not None and x[1] not in('bl',): r.append((f[:24],hex(x[0]),x[1],x[3] and hex(x[3]),y[3] and hex(y[3])))
+            if x[1][0]=='b' and x[3]!=y[3] and x[3] is not None and x[1] not in('bl',): r.append((f,hex(x[0]),x[1],x[3] and hex(x[3]),y[3] and hex(y[3])))
     return r
 if __name__=='__main__':
     r=cmpr(R+'build/GJXP51/src/game/'+UNIT+'.o')

@@ -48,3 +48,5 @@ Not written: 0x80046F80-0x80050268 (`CLevel`), and the gaps listed in the notes.
   `abs` and `if` (`abs` is right). With a reference in `Now()` and `time` in both copies: 30 different, and the frame is right. Best idea: a reference in `Now()`, but `clock->time` in both copies without an extra saved register.
 - `CLevel::Render` (194, 25): retail reserves 880 more bytes of the stack, twice the size of a `View`. With `char unused[880]` 7 differences are left: r31 holds the 0 for `currentCamera`, and the iterator gets a 0 before its first value.
   Two real `View` locals add constructor calls (78 different). Not committed, it needs an approval; first find the last 7.
+- 2026-12-24: 59 of 66, now also with exact branch targets. Six functions that were counted as exact had one branch 4 bytes too far (`RenderActor`, `UpdateActor`): retail tests a copy of the index
+  (`int index = renderIndex;` in a small inline function), so the compiler does not join the two tests. Without the copy the jump skips the second test. Four `ha` relocations in `config.yml` for the two update functions.
