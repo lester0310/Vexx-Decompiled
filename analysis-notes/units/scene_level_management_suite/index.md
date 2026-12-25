@@ -39,7 +39,6 @@ Not written: 0x80046F80-0x80050268 (`CLevel`), and the gaps listed in the notes.
 
 - `fn_80047188` Reset (544, 4): only two stack slots of saved addresses are swapped: retail keeps `&performances` (404) at 184(r1) and the third zero for `fill` at 188(r1). Tried: a named object for `new`, other places of
   `word360`, a reference for the member, a `Fill` template, return types. Best idea: one more or one fewer use of the address of `performances` changes the priority.
-- `fn_8005191C`-like `fn_8004EDAC` (158, 2): `li r6,0; mr r3,r29` before the constructor of `DamageInfo`; see `level_tail`.
 - `fn_8004AEA4` (251, 3): `extsb r0,r0; cmpwi r0,0`, ours `extsb.`; the first `push_back` is not merged with the other one. About 30 forms of the test and the insertion tried. Best idea: the order goes through an `int` parameter.
 - `LoadPreCacheFiles` (87, 6): retail computes `&files` for each call (`addi r3,r1,264`) and keeps `&name` in r30; ours keeps `&files`. Tried: `Add`/`Append` inlines, named pointers, return types. Best idea: `files` is filled by an
   inline function that has its own local, or the string is created by a helper.
@@ -50,5 +49,6 @@ Not written: 0x80046F80-0x80050268 (`CLevel`), and the gaps listed in the notes.
   Two real `View` locals add constructor calls (78 different). Not committed, it needs an approval; first find the last 7.
 - 2026-12-24: 59 of 66, now also with exact branch targets. Six functions that were counted as exact had one branch 4 bytes too far (`RenderActor`, `UpdateActor`): retail tests a copy of the index
   (`int index = renderIndex;` in a small inline function), so the compiler does not join the two tests. Without the copy the jump skips the second test. Four `ha` relocations in `config.yml` for the two update functions.
+- 2026-12-24: `fn_8004EDAC` 2 to 0 with `damaged = 1;` after `TakeDamage` (PS2 order). 60 of 66 (`check.py`).
 - 2026-12-24: .rodata range is 0x80259E00-0x8025A498 (shared with `level_tail`; joining plan in `level_tail/index.md`). The order of our constants now equals retail, except for those that belong to `level_tail`
   (0x8025A210, A37C, A38C) and the unread 1e30 and 0.0 at 0x8025A48C. Levers: `CreateLevelActor` and `ReportAtrBytes` are inline functions, `lbl_802A4A64 = "\001ati"` is defined after `fn_80047188`.

@@ -2330,8 +2330,8 @@ int fn_8004EDAC(Level* level, CActor* attacker, const float& radius, const float
                         amount = (farDamage - amount) * (squared / squaredRadius) + amount;
                 }
                 DamageInfo damage = DamageInfo(amount, damageKind, attacker, 0);
-                damaged = 1;
                 actor->TakeDamage(damage, 1);
+                damaged = 1;
             }
         }
     }

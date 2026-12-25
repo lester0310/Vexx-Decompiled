@@ -2358,3 +2358,15 @@ Lever: the constructor call stands in an inline function whose result sets the f
 | A flag is compared twice with `cmpwi r8,0`; ours keeps the comparison in cr7 | The flag comes from an inline function that returns `bool` | `fn_80253ECC` 143/143 |
 | `beq; cmpwi rA,0; b L; cmpwi rB,0; L: beq` for a test with two sources; ours has one more branch | `if (a && b) X; else if (!a && c) X; else Y;` with X written twice, not `a ? b : c` | `fn_80253ECC` 143/143 |
 | Two boolean results have each other's register in a function with several ranges | Leave out a test that the earlier branches have already decided (`else if (!everyHour)`), and try the order of the flags | `fn_8005B898` 31 to 5 |
+
+## Read the PS2 code first for the order of statements (`level_tail`, `material_manager`, 2026-12-24)
+
+`python3 tools/names/ps2_disasm.py NAME` prints the PS2 function (name from `ps2-gc-function-matches.tsv`). Its compiler moves far less, so repeated stores and the order of statements are still visible. It solved three functions that had resisted 20 or more forms each.
+
+| Symptom | Lever | Example |
+|---|---|---|
+| `li r6,0; addi r3,r1,8` before a constructor, ours the reverse, and a result flag is set nearby | The flag is set **after** the next call (`TakeDamage(damage, 1); damaged = 1;`). The scheduler moves it up, but the order of the arguments keeps the trace | `fn_8005191C`, `fn_8004EDAC` 2 to 0 |
+| Order of the stores in an initialiser, and no order of single stores matches (all 362,880 tried) | One member is set twice. The PS2 code shows which one and where; many other repeated stores match too, so do not choose one by search alone | `CBaseMaterial::Initialize` 10 to 0 |
+| Retail saves a null test in a register (`mfcr r30`, later `mtcrf 128,r30`), ours compares again | The first test and the later ones must use the same variable. `gcse` replaces a copy of the pointer only outside the block of the copy, so a helper `Ready(bitmap)` breaks it: put the test in the same inline function that sets the local | `CBaseTexture::ReadyBitmap` in `LoadImageFile` 3 to 0 |
+| `mr r3,r10; mr r10,r3; mr r3,r10` at the end, and the saved registers of reference parameters are rotated | Repeat the assignments in each branch of nested `if`s and put the value in a separate result variable. The compiler joins the branches after register allocation, but each store counts for the priority | `CBaseTexture::GetFrameInfo` 29 to 0 |
+| A constructor loads float constants one by one, right before their stores | Groups of members are set by inline functions **without parameters** that contain the constants. The group whose constants load last is a second function | `CGameSettings` 49 to 0 |
