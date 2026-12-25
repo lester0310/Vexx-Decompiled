@@ -265,7 +265,7 @@ int AAA_IsNotPrecacheCandidate(int number);
 void AAA_FreeAudioObject(AudioInstance* sound);
 extern const char lbl_8025A918[] = "";
 // Nothing reads this one: it belongs to a function that the original linker removed.
-extern const char lbl_8025A91C[] = "***** Heap report requested, but not supported with Main Heap Memory Manager. *****.\n";
+extern const char lbl_8025A91C[] = "***** Heap report requested, but not supported with Main Heap Memory Manager. *****\n";
 }
 
 inline int FileExists(const char* name) { return _STDIO_FileExists(name); }
