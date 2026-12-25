@@ -578,10 +578,10 @@ inline quaternion Blend(const quaternion& from, const quaternion& to, float part
         cosine = a.x * b.x + a.y * b.y + a.z * b.z + a.w * b.w;
     }
     float sine = 1.0f - cosine * cosine;
-    if (sine < 0.0f)
+    if (sine < 0.001 && sine > -0.001)
         sine = -sine;
     sine = x_sqrt__Ff(sine);
-    if (sine < 0.814 && sine > -0.814)
+    if (sine < 0.001 && sine > -0.001)
         return a;
     float angle = x_atan2__Fff(sine, cosine);
     float turn = part * angle;
