@@ -108,7 +108,7 @@ void* __nw__FUi(unsigned int size);
 void* __ct__10CMaterialsFv(void* mem);
 void fn_80247758(void* vec, CMaterial** pMat);
 
-void fn_8011E4E4(CCollisionOctree* self, void* pIff);
+void LoadFaces__16CCollisionOctreeFP3Iff(CCollisionOctree* self, void* pIff);
 void fn_8011E6D8(CCollisionOctree* self, void* pIff);
 void fn_8011E8DC(CCollisionOctree* self, void* pIff);
 }
@@ -212,7 +212,7 @@ void CCollisionOctree::Load(Iff* pIff)
 
     if (seekNextChunk__3IffFPCci(pIff, lbl_8026E060, 0) != 0)
     {
-        fn_8011E4E4(this, (void*)pIff);
+        LoadFaces__16CCollisionOctreeFP3Iff(this, (void*)pIff);
         hasFaces = true;
         exitChunk__3IffFv(pIff);
 

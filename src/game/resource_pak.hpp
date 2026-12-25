@@ -36,7 +36,7 @@ struct ActorOwner {
 extern "C" {
 void fn_80225534(x_std::vector<ActorRecord>*, unsigned int);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
-void fn_80134084(void*, int);
+void __dt__8x_bitmapFv(void*, int);
 void fn_800FA55C(void*, int);
 void fn_800F90F4(void*, int);
 void fn_800ACD74(const char*, char*);

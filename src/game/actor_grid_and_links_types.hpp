@@ -243,7 +243,7 @@ inline String EmptyString() {
 struct ActorRef {
     int words[3];
     ActorRef();
-    ActorRef(Actor* actor) __asm__("fn_8023F044");
+    ActorRef(Actor* actor) __asm__("__ct__17safe_ptr_6CActor_FP6CActor");
     ~ActorRef();
     void operator=(Actor* actor) { Link(actor); }
     void Link(Actor* actor) __asm__("link__t8safe_ptr1Z6CActorP6CActor");
@@ -543,7 +543,7 @@ struct PathFollower : GameClass {
 };
 struct DefaultPathFollower : PathFollower {
     char field38[44];
-    DefaultPathFollower() __asm__("fn_80111260");
+    DefaultPathFollower() __asm__("__ct__20CPrecisePathFollowerFv");
 };
 struct Inventory : GameClass {
     char field4[12];
@@ -655,11 +655,11 @@ struct CollisionGeometry {
     int field0;
     float radius;                 // 4
     Range<CollisionPart*> parts;  // 8
-    void Refresh() __asm__("fn_8011D050");
+    void Refresh() __asm__("SetRadius__18CCollisionGeometryFv");
     int FindClosestBlocking(Collision& collision, const Actor& actor, const Vector3& start, const Vector3& step, float radius) const
         __asm__("FindClosestBlockingCollisionFromSphere__18CCollisionGeometryCFR10CCollisionRC6CActorRC7vector3RC7vector3f");
     int FindAny(Collision& collision, const Actor& actor, const Vector3& start, const Vector3& step, float radius, int mask) const
-        __asm__("fn_8011BE30");
+        __asm__("FindClosestBlockingCollisionFromSphere__18CCollisionGeometryCFR10CCollisionRC6CActorRC7vector3RC7vector3fUi");
 };
 
 struct AnimationResource {
@@ -681,7 +681,7 @@ struct StringAllocator {
 struct Strings {
     int allocator;
     MorphName *first, *last, *capacity;
-    void Construct(const StringAllocator& allocator) __asm__("fn_8023F1A0");
+    void Construct(const StringAllocator& allocator) __asm__("__ct__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FRCQ25x_std38allocator_25CAnimationStreamFileNames_");
     void Resize(unsigned size, const MorphName& value) __asm__("fn_8023F1C8");
     void resize(unsigned size) { Resize(size, MorphName()); }
     Strings(unsigned size) {

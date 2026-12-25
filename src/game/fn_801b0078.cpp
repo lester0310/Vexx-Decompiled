@@ -3,11 +3,11 @@ extern const float lbl_802815D8;
 extern void* lbl_802BA9B8;
 
 void* __nw__FUi(unsigned int);
-void fn_801CF80C(void*, void*, void*, void*);
+void __ct__9CCreatureFPCcPCcPCc(void*, void*, void*, void*);
 
 void* fn_801B0078(void* arg1, void* arg2, void* arg3) {
     char* obj = (char*)__nw__FUi(1440);
-    fn_801CF80C(obj, arg1, arg2, arg3);
+    __ct__9CCreatureFPCcPCcPCc(obj, arg1, arg2, arg3);
 
     obj[947] = 1;
     *(void**)(obj + 608) = &lbl_802BA9B8;

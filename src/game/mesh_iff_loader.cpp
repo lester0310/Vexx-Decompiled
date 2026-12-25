@@ -26,7 +26,7 @@ void* fn_801F787C(Iff* iff, int argument1, int argument2, int* sizeOut) {
             size = 164;
             manager = lbl_802A7E48;
             handle = manager->AllocateCounted(164, "C:/Projects/NewTech/Shared/System/GC/Render/MeshLoader.cpp", 75);
-            fn_80203DF0(manager->Resolve(handle));
+            __ct__20CDynamicMeshResourceFv(manager->Resolve(handle));
             resource = static_cast<StaticMeshResource*>(lbl_802A7E48->Resolve(handle));
             resource->Slot2(iff, argument1, argument2);
             break;

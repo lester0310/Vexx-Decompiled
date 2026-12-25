@@ -326,7 +326,7 @@ struct CSnapshotTexture {                                       // an x_bitmap
     int Height() const { return hasInfo ? info->height : height; }
 };
 
-void clearTargets(Vector<ActorPtr>* targets) __asm__("fn_802439AC");
+void clearTargets(Vector<ActorPtr>* targets) __asm__("clear__Q25x_std68vector_17safe_ptr_6CActor__Q25x_std30allocator_17safe_ptr_6CActor___Fv");
 void addTarget(Vector<ActorPtr>* targets, const ActorPtr& target) __asm__("fn_8023F078");
 
 struct CPortal : CActor {

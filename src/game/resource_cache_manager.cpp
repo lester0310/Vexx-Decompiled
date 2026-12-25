@@ -24,8 +24,8 @@ void fn_0x8022A4AC(HandleVector<AnimHandle>*, const EmptyAllocator&);
 void fn_0x80229C78(HandleVector<TextureHandle>*, int);
 void fn_0x80229DC4(HandleVector<MeshHandle>*, int);
 void fn_0x80229F10(HandleVector<AnimHandle>*, int);
-void fn_8022A604(HandleVector<TextureHandle>*, const TextureHandle&);
-void fn_8022A68C(HandleVector<MeshHandle>*, const MeshHandle&);
+void push_back__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FRC26TResourceHandle_8x_bitmap_(HandleVector<TextureHandle>*, const TextureHandle&);
+void push_back__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FRC37TResourceHandle_18CGeometryResources_(HandleVector<MeshHandle>*, const MeshHandle&);
 void push_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q25x_std54allocator_41TResourceHandle_Q24Anim15CSkeletonStream___FRC41TResourceHandle_Q24Anim15CSkeletonStream_(HandleVector<AnimHandle>*, const AnimHandle&);
 void fn_0x8022A524(HandleVector<TextureHandle>*);
 void fn_0x8022A558(HandleVector<MeshHandle>*);
@@ -133,7 +133,7 @@ void fn_800ABF2C(unsigned int index) {
         for (unsigned int i = 0; i < _gResourceCacheManager->textures.size(); i++)
             if (_gResourceCacheManager->textures[i].index == index)
                 return;
-        fn_8022A604(&_gResourceCacheManager->textures, handle);
+        push_back__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FRC26TResourceHandle_8x_bitmap_(&_gResourceCacheManager->textures, handle);
     }
 }
 
@@ -144,7 +144,7 @@ void fn_800AC014(unsigned int index) {
         for (unsigned int i = 0; i < _gResourceCacheManager->meshes.size(); i++)
             if (_gResourceCacheManager->meshes[i].index == index)
                 return;
-        fn_8022A68C(&_gResourceCacheManager->meshes, handle);
+        push_back__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FRC37TResourceHandle_18CGeometryResources_(&_gResourceCacheManager->meshes, handle);
     }
 }
 

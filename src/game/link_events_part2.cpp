@@ -90,18 +90,18 @@ CActor* __opP6CActor__Ct8safe_ptr1Z6CActor(const void* pointer);
 void fn_80051F88(CLevel* level, float duration, float change, float offset);
 void __ct__Q214CMoveBehaviour9CMoveInfoFv(char* move);
 int fn_8010F338(char* move, CTextFileParser* parser);
-void fn_801132D8(CTurnInfo* turn);
+void __ct__Q214CTurnBehaviour9CTurnInfoFv(CTurnInfo* turn);
 int fn_80113490(CTurnInfo* turn, CTextFileParser* parser);
-void fn_80112BD8(const CTurnInfo* turn, CActor** actor, CActor** towards, CActor* sender, CActor* source, CActor* target);
-void fn_80113324(const CTurnInfo* turn, CActor* actor, CActor* towards);
-CBehaviour* fn_80112D7C(void* memory, const CTurnInfo* turn, CActor* actor, CActor* towards);
+void GetActors__Q214CTurnBehaviour9CTurnInfoCFRP6CActorRP6CActorP6CActorP6CActorP6CActor(const CTurnInfo* turn, CActor** actor, CActor** towards, CActor* sender, CActor* source, CActor* target);
+void Turn__Q214CTurnBehaviour9CTurnInfoCFR6CActorPC6CActor(const CTurnInfo* turn, CActor* actor, CActor* towards);
+CBehaviour* __ct__14CTurnBehaviourFRCQ214CTurnBehaviour9CTurnInfoP6CActorP6CActor(void* memory, const CTurnInfo* turn, CActor* actor, CActor* towards);
 void AddBehaviour__6CActorFP10CBehaviouri(CActor* actor, CBehaviour* behaviour, int option);
 void fn_800D1EE8(CActor* actor, unsigned int settings);
 int fn_800D6610(CActor* actor, const char* materialName);
 void fn_800D6668(CActor* actor, int material, float visibility);
 void fn_800D6730(CActor* actor, int material, int frame);
-void fn_80126170(char* fog);
-int fn_80125C18(char* fog, CTextFileParser* parser);
+void __ct__4CFogFv(char* fog);
+int ParseProperty__4CFogFR15CTextFileParser(char* fog, CTextFileParser* parser);
 void* AAA_GetDefaultAudioInstance(int soundId);
 int fn_8013B4D0(void* instance, int variable, int value);
 void fn_800EE0E0(CActor* actor, CActor* source, int springId, float damping, float mass);
@@ -1304,7 +1304,7 @@ int fn_8006F2D4(CVelocityLinkEvent* self, CTextFileParser* parser) {
 CLinkEventToTurn* fn_8006F36C(CLinkEventToTurn* self) {
     __ct__10CLinkEventFv(self);
     self->virtualTable = lbl_802A91E8;
-    fn_801132D8(&self->turn);
+    __ct__Q214CTurnBehaviour9CTurnInfoFv(&self->turn);
     return self;
 }
 
@@ -1321,12 +1321,12 @@ void fn_8006F400(const CLinkEventToTurn* self, CActor* sender, CActor* source, C
     CActor* actor;
     CActor* towards;
     NarrateLink__5CGameFP6CActorPCce(_g_Game, target, lbl_8025FB30);
-    fn_80112BD8(&self->turn, &actor, &towards, sender, source, target);
+    GetActors__Q214CTurnBehaviour9CTurnInfoCFRP6CActorRP6CActorP6CActorP6CActorP6CActor(&self->turn, &actor, &towards, sender, source, target);
     if (actor) {
         if (self->turn.time <= 0.0f) {
-            fn_80113324(&self->turn, actor, towards);
+            Turn__Q214CTurnBehaviour9CTurnInfoCFR6CActorPC6CActor(&self->turn, actor, towards);
         } else {
-            CBehaviour* behaviour = fn_80112D7C(__nw__19CGameClassAllocatorUi(0x84), &self->turn, actor, towards);
+            CBehaviour* behaviour = __ct__14CTurnBehaviourFRCQ214CTurnBehaviour9CTurnInfoP6CActorP6CActor(__nw__19CGameClassAllocatorUi(0x84), &self->turn, actor, towards);
             AddBehaviour__6CActorFP10CBehaviouri(actor, behaviour, 1);
         }
     }
@@ -1416,7 +1416,7 @@ int fn_8006F7AC(CMaterialLinkEvent* self, CTextFileParser* parser) {
 CLinkEventToChangeFog* fn_8006F808(CLinkEventToChangeFog* self) {
     __ct__10CLinkEventFv(self);
     self->virtualTable = lbl_802A9158;
-    fn_80126170(self->fog);
+    __ct__4CFogFv(self->fog);
     self->action = 0;
     return self;
 }
@@ -1424,7 +1424,7 @@ CLinkEventToChangeFog* fn_8006F808(CLinkEventToChangeFog* self) {
 // CLinkEventToChangeFog::ParseProperty
 int fn_8006F854(CLinkEventToChangeFog* self, CTextFileParser* parser) {
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025FC10)
-        || fn_80125C18(self->fog, parser))
+        || ParseProperty__4CFogFR15CTextFileParser(self->fog, parser))
         return 1;
     return ParseProperty__10CLinkEventFR15CTextFileParser(self, parser);
 }

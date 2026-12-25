@@ -131,11 +131,11 @@ void fn_801C7020(Creature*, float);
 int fn_801C8264(Creature*, Creature*);
 void takeHit(Creature*, Creature*, int) __asm__("fn_801C84A0");
 void takeDamage(Creature*, Hit*, int) __asm__("fn_801C9754");
-PredatorTable* fn_801CF80C(PredatorTable*, int, int, int);
+PredatorTable* __ct__9CCreatureFPCcPCcPCc(PredatorTable*, int, int, int);
 void fn_801CF850(PredatorTable*, int);
 void fn_8020EA20(BoneChain*, Creature*, int, Reach, int);
 void fn_8020EB00(BoneChain*, float);
-void fn_8020F000(BoneChain*);
+void __ct__16CInterestManagerFv(BoneChain*);
 void fn_8020F08C(BoneChain*, int);
 void fn_801DA270(Predator*, float);
 

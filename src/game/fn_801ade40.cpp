@@ -22,7 +22,7 @@ extern "C" {
 extern char lbl_802B9FD0;
 extern const float lbl_80281168;
 extern float lbl_8028116C;
-void* fn_80116A0C(void* self);
+void* __ct__15CCameraBehaviorFPCcPCcPCc(void* self);
 void* fn_802547A8(void* member, void* arg);
 void fn_801ADEB0(void* self);
 
@@ -33,7 +33,7 @@ struct VtableSlot {
 
 void* fn_801ADE40(char* self) {
     char alloc;
-    fn_80116A0C(self);
+    __ct__15CCameraBehaviorFPCcPCcPCc(self);
     float v = lbl_80281168;
     float* pw = &lbl_8028116C;
     do {

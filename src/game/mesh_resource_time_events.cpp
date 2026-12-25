@@ -24,10 +24,10 @@ extern "C" {
 void safe_material_list_ctor(CMaterialList*);
 extern char lbl_802AF5B8[];
 extern void* _g_pMaterialManager;
-void fn_80246200(MeshObjectList*, const x_std::allocator*);
+void __ct__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FRCQ25x_std24allocator_P10CAnimTimer_(MeshObjectList*, const x_std::allocator*);
 void fn_801277A4(void*);
-void fn_80246260(MeshObjectList*);
-void fn_802460C4(MeshObjectList*, int);
+void pop_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(MeshObjectList*);
+void __dt__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(MeshObjectList*, int);
 void fn_80127714(void*, int);
 void __builtin_delete(void*);
 int AllTexturesLoaded__16CMaterialManagerFP13CMaterialList(void*, CMeshResource*);
@@ -41,7 +41,7 @@ CMeshResource* CMeshResource::__ct() {
     self->ready = 0;
     self->callback = 0;
     x_std::allocator allocator;
-    fn_80246200(&self->objects, &allocator);
+    __ct__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FRCQ25x_std24allocator_P10CAnimTimer_(&self->objects, &allocator);
     return self;
 }
 
@@ -51,9 +51,9 @@ void fn_800FBBE4(CMeshResource* self, int flags) {
     fn_801277A4(self);
     while (self->objects.end() > self->objects.begin()) {
         delete self->objects.back();
-        fn_80246260(&self->objects);
+        pop_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(&self->objects);
     }
-    fn_802460C4(&self->objects, 2);
+    __dt__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(&self->objects, 2);
     fn_80127714(self, 2);
     if (flags & 1) __builtin_delete(self);
 }

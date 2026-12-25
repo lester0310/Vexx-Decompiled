@@ -58,7 +58,7 @@ float fn_800D56A0(const ActorBase*, float x, float z);
 void fn_801CB4E0(Creature*, float);
 void fn_801CC948(int, unsigned short);
 void fn_801CF280(Creature*);
-CSimpleAnimations* fn_8020D034(void*);
+CSimpleAnimations* __ct__17CSimpleAnimationsFv(void*);
 void fn_8020D0B0(CSimpleAnimations*, int);
 void fn_8020D174(CSimpleAnimations*, int, int);
 int fn_8020CEB0(CSimpleAnimations*, int, int, float, int);

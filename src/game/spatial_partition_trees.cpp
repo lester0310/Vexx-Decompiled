@@ -9,7 +9,7 @@ void __dt__10CLinkCauseFv(char*, int);
 void __dl__19CGameClassAllocatorPv(void*);
 void __dt__16CLinkConditionalFv(char*, int);
 void __dt__10CLinkEventFv(char*, int);
-void fn_80126214(char*, int);
+void __dt__4CFogFv(char*, int);
 
 void fn_8022C39C(char* self, int flags) {
     textAt(self, 20).Free();
@@ -391,7 +391,7 @@ void fn_8022D6B0(char* self, int flags) {
 }
 
 void fn_8022D714(char* self, int flags) {
-    fn_80126214(self + 48, 2);
+    __dt__4CFogFv(self + 48, 2);
     __dt__10CLinkEventFv(self, 0);
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);

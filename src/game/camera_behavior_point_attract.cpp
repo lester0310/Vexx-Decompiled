@@ -56,7 +56,7 @@ int fn_801190A8() { return 1; }
 void CCameraPointAttractBehavior_Initialize(CCameraPointAttractBehavior* self);
 
 void* CCameraPointAttractBehavior_ct(CCameraPointAttractBehavior* self, const char* a, const char* b, const char* c) {
-    fn_80116A0C(self, a, b, c);
+    __ct__15CCameraBehaviorFPCcPCcPCc(self, a, b, c);
     SetVirtualFunctions(self, lbl_802B0600);
     CCameraPointAttractBehavior_Initialize(self);
     return self;

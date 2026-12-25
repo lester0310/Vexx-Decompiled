@@ -39,13 +39,13 @@ inline vector3& SetLength(vector3& v, float length) {
 
 class CCameraCircleBehavior : public CCameraBehavior {
 public:
-    float Radius() const __asm__("fn_801181D4");
+    float Radius() const __asm__("Radius__21CCameraCircleBehaviorCFv");
     float YawTo(const vector3& point) const __asm__("fn_8011843C");
-    vector3 PositionAt(float yaw) const __asm__("fn_80117864");
+    vector3 PositionAt(float yaw) const __asm__("PositionBasedOnYaw__21CCameraCircleBehaviorCFf");
     void SetStartPosition() __asm__("fn_80117748");
     float MaxYawDifference() const __asm__("fn_80117A20");
-    float TargetYaw() const __asm__("fn_80117B8C");
-    vector3 NextPosition(float dt) __asm__("fn_80117D7C");
+    float TargetYaw() const __asm__("CurrentlyDesiredYaw__21CCameraCircleBehaviorCFv");
+    vector3 NextPosition(float dt) __asm__("CalculateCurrentPosition__21CCameraCircleBehaviorFf");
 
     float YawOf(const vector3& point) const {
         vector3 offset = point;
@@ -257,7 +257,7 @@ int fn_80118368() { return 1; }
 void fn_801183B4(CCameraCircleBehavior* self);
 
 void* fn_80118370(CCameraCircleBehavior* self, const char* a, const char* b, const char* c) {
-    fn_80116A0C(self, a, b, c);
+    __ct__15CCameraBehaviorFPCcPCcPCc(self, a, b, c);
     SetVirtualFunctions(self, lbl_802AFF80);
     fn_801183B4(self);
     return self;

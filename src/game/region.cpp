@@ -28,10 +28,10 @@ const vector3& XAxis__6CLevelFv();
 const vector3& YAxis__6CLevelFv();
 const vector3& ZAxis__6CLevelFv();
 int ContainsPoint__18CCollisionGeometryCFRC7vector3(const CCollisionGeometry*, const vector3&);
-void fn_8011B3A8(CCollisionGeometry*, const vector3&);
-void fn_8011D410(CCollisionGeometry*, const vector3&);
-void fn_8011D4B0(CCollisionGeometry*, const vector3&);
-float fn_8011C7CC(const CCollisionGeometry*, const vector3&);
+void AddBoxPart__18CCollisionGeometryFRC7vector3(CCollisionGeometry*, const vector3&);
+void AddEllipsoidPart__18CCollisionGeometryFRC7vector3(CCollisionGeometry*, const vector3&);
+void AddCylinderPart__18CCollisionGeometryFRC7vector3(CCollisionGeometry*, const vector3&);
+float SignedDistanceToBoundary__18CCollisionGeometryCFRC7vector3(const CCollisionGeometry*, const vector3&);
 const vector3& Position__9CPathNodeCFv(const CPathNode*);
 vector3 UnitTangent__9CBasePathCFf(const CPath*, float);
 int GetNextPosition__13CPathFollowerCFfP7vector3P10quaternionP7vector3(const CPath*, float, vector3*, quaternion*, vector3*);
@@ -41,7 +41,7 @@ const float& fn_0x8022DBB4(const float&, const float&);
 void* __nw__FUi(unsigned);
 RegionVector* fn_80244C1C(RegionVector*, const RegionAllocator&);
 void fn_80244840(RegionVector*, int);
-void fn_80244C44(RegionVector*, CRegion* const&);
+void push_back__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FRCP7CRegion(RegionVector*, CRegion* const&);
 extern void* _g_Game;
 extern RegionStatistics lbl_8030A4B8;
 extern const char lbl_802AD9C8[], lbl_802AD6A8[], lbl_802AD388[], lbl_802AD068[], lbl_802ACD48[], lbl_802ACA28[];
@@ -256,14 +256,14 @@ inline int fn_800EB584(CRegion* self, CActor& actor, int negative) {
     if (actor.HasOptions(128)) {
         merged = 1;
         static_cast<CRegion&>(actor).mergedInto = self;
-        fn_80244C44(negative ? &self->negative : &self->positive, static_cast<CRegion*>(&actor));
+        push_back__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FRCP7CRegion(negative ? &self->negative : &self->positive, static_cast<CRegion*>(&actor));
     }
     return merged;
 }
 
 // CRegion::SignedDistanceToBoundary
 inline float fn_800EB5F4(const CRegion* self, const vector3& point) {
-    return fn_8011C7CC(self->collision, LocalPosition__6CActorCFRC7vector3(self, point));
+    return SignedDistanceToBoundary__18CCollisionGeometryCFRC7vector3(self->collision, LocalPosition__6CActorCFRC7vector3(self, point));
 }
 
 // CRegion::FirstFluidRegion
@@ -627,7 +627,7 @@ void fn_800EAF24(CRegion* self) {
     if (self->Size().x == self->Size().y && self->Size().x == self->Size().z) SetCollision__6CActorFfi(self, self->Size().x * 0.5f, 1);
     else {
         SetCollision__6CActorFfi(self, Max(Max(self->Size().x, self->Size().y), self->Size().z) * 0.5f, 0);
-        fn_8011D410(self->collision, vector3(self->Size().x * 0.5f, self->Size().y * 0.5f, self->Size().z * 0.5f));
+        AddEllipsoidPart__18CCollisionGeometryFRC7vector3(self->collision, vector3(self->Size().x * 0.5f, self->Size().y * 0.5f, self->Size().z * 0.5f));
     }
     fn_800D2FEC(self, 1.0f, 1.0f, 1.0f);
     SetCollides__6CActorFi(self, 0);
@@ -655,7 +655,7 @@ inline void fn_800EB820(CRegion* self) {
     CRegion_Setup(self);
     SetCollision__6CActorFfi(self, 0.0f, 0);
     float x = self->Size().x, y = self->Size().y, z = self->Size().z;
-    fn_8011B3A8(self->collision, vector3(x, y, z));
+    AddBoxPart__18CCollisionGeometryFRC7vector3(self->collision, vector3(x, y, z));
     fn_800D2FEC(self, 1.0f, 1.0f, 1.0f);
     SetCollides__6CActorFi(self, 0);
 }
@@ -684,7 +684,7 @@ inline void fn_800EBB44(CRegion* self) {
     CRegion_Setup(self);
     SetCollision__6CActorFfi(self, 0.0f, 0);
     float x = self->Size().x, y = self->Size().y, z = self->Size().z;
-    fn_8011D4B0(self->collision, vector3(x, y, z));
+    AddCylinderPart__18CCollisionGeometryFRC7vector3(self->collision, vector3(x, y, z));
     fn_800D2FEC(self, 1.0f, 1.0f, 1.0f);
     SetCollides__6CActorFi(self, 0);
 }

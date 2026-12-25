@@ -134,7 +134,7 @@ struct RegisteredIt { RegisteredNode* node;
     RegisteredIt& operator++() { node = node->next; return *this; } };
 extern "C" {
 void fn_80245098(void*, RegisteredActor* const*);
-RegisteredIt fn_80244F84(void*, ...);
+RegisteredIt begin__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv(void*, ...);
 RegisteredIt fn_80244F94(void*, ...);
 RegisteredIt fn_80245128(void*, RegisteredIt, RegisteredActor* const*, ...);
 void fn_80244FF0(void*, int);
@@ -180,7 +180,7 @@ void fn_800ED4F4(SpringManager* self) {
     self->field2AC = 0;
     fn_800EE790(&self->system, size__Q25x_std102list(self->list));
     RegisteredIt it;
-    for (it = fn_80244F84(self->list); it != fn_80244F94(self->list); ++it) {
+    for (it = begin__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv(self->list); it != fn_80244F94(self->list); ++it) {
         RegisteredActor* registered = *it;
         float mass = registered->fieldC;
         if (mass == -1.0f) mass = self->field2A4;
@@ -200,7 +200,7 @@ void fn_800ED4F4(SpringManager* self) {
 static inline float pitchOf(const Vector3& v) { float flat = x_sqrt__Ff(v.x * v.x + v.z * v.z); return -x_atan2__Fff(v.y, flat); }
 void fn_800ED738(SpringManager* self) {
     RegisteredIt it;
-    for (it = fn_80244F84(self->list); it != fn_80244F94(self->list); ++it) {
+    for (it = begin__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv(self->list); it != fn_80244F94(self->list); ++it) {
         Vector3 before, position, after, along;
         float pitch = 0.0f, yaw = 0.0f, flat;
         int neighbours = 0;
@@ -248,7 +248,7 @@ void fn_800ED738(SpringManager* self) {
 // 0x800EDB64 CSpringManager::ApplyPassengerForcesToSprings
 void fn_800EDB64(SpringManager* self) {
     RegisteredIt it;
-    for (it = fn_80244F84(self->list); it != fn_80244F94(self->list); ++it) {
+    for (it = begin__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv(self->list); it != fn_80244F94(self->list); ++it) {
         Actor* actor = (*it)->actor;
         Vector3 force;
         force.clear();
@@ -289,7 +289,7 @@ Actor* fn_800EDE84(SpringManager* self, const char* name, const char* a, const c
 void fn_800EDEDC(SpringManager* self, int flags) {
     self->methods = lbl_802AE318;
     RegisteredIt it;
-    for (it = fn_80244F84(self->list); it != fn_80244F94(self->list); ++it) __builtin_delete(*it);
+    for (it = begin__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv(self->list); it != fn_80244F94(self->list); ++it) __builtin_delete(*it);
     fn_80244FF0(self->list, 2);
     fn_800EEA08(&self->system, 2);
     __dt__6CActorFv(self, flags);
@@ -339,7 +339,7 @@ void fn_800EE0E0(SpringManager* self, Actor* actor, int point, float x, float y)
         if (empty__Q25x_std102list(self->list)) fn_80245098(self->list, &added);
         else {
             RegisteredIt it;
-            for (it = fn_80244F84(self->list); it != fn_80244F94(self->list); ++it)
+            for (it = begin__Q25x_std102list_PQ214CSpringManager16CRegisteredActor_Q25x_std48allocator_PQ214CSpringManager16CRegisteredActor__Fv(self->list); it != fn_80244F94(self->list); ++it)
                 if ((*it)->point > added->point) break;
             fn_80245128(self->list, it, &added);
         }

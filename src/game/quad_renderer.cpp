@@ -5,7 +5,7 @@
 
 extern "C" {
 void fn_801F7DBC(QuadRenderer* self) {
-    fn_80200B78(MATERIALS, 0, 1.0f);
+    SetMaterialAlpha__19CPS2MaterialManagerFif(MATERIALS, 0, 1.0f);
     if (lbl_802A7E54) lbl_802A7E54 = 0;
     if (self->count) {
         Color grey;

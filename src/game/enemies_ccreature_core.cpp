@@ -497,7 +497,7 @@ void fn_801CF4F0(Creature* self, int* list) {
 }
 
 void* __nw__FUi(unsigned int size);
-Overlay* fn_8020C94C(void*);
+Overlay* __ct__16CSimpleAnimationFv(void*);
 Overlay* fn_801CFAA4(int, Overlay*, int, float, int);
 extern int lbl_802A7D08;
 
@@ -508,7 +508,7 @@ bool fn_801CF50C(Creature* self, int animation, float blend, int flags) {
         playing = true;
     } else {
         if (!self->overlay)
-            setOverlay(self, fn_8020C94C(__nw__FUi(100)));
+            setOverlay(self, __ct__16CSimpleAnimationFv(__nw__FUi(100)));
         Overlay* overlay = fn_801CFAA4(lbl_802A7D08, self->overlay, animation, blend, flags);
         if (overlay)
             playing = true;
@@ -578,7 +578,7 @@ void fn_801CF7DC(PlainCreature* self, int flags) {
     fn_801C3900(self, flags);
 }
 
-PlainCreature* fn_801CF80C(PlainCreature* self, const char* name, const char* geometry, const char* animation) {
+PlainCreature* __ct__9CCreatureFPCcPCcPCc(PlainCreature* self, const char* name, const char* geometry, const char* animation) {
     fn_801C3840(self, name, geometry, animation);
     self->word1400 = 1;
     self->modes = lbl_802C1AE0;

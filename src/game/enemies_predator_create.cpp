@@ -13,12 +13,12 @@ inline void SetLookLimits(Look& look) {
 extern "C" {
 // 0x801D80F0 (496 bytes)
 PredatorTable* fn_801D80F0(PredatorTable* self, int type, int name, int file) {
-    fn_801CF80C(self, type, name, file);
+    __ct__9CCreatureFPCcPCcPCc(self, type, name, file);
     self->table = lbl_802C8C08;
     self->messageTime = -1.0f;
     self->mouth.Set(0.0f, 0.0f, 0.0f);
     SetLookLimits(self->look);
-    fn_8020F000(&self->chain);
+    __ct__16CInterestManagerFv(&self->chain);
     self->nav = 0;
     self->nextNode = -1;
     self->lastNode = -1;

@@ -13,7 +13,7 @@ extern const char lbl_80280F50[];
 extern const float lbl_80280F5C;
 extern const float lbl_80280F60;
 
-void fn_80117300(void* sub, float dt);
+void Interpolate__20CCosineInterpolationFf(void* sub, float dt);
 void* Player__6CLevelCFi(void* level, int index);
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(
     const void* target, const void* base);
@@ -42,7 +42,7 @@ static inline char* DynamicCastPlayer(char* actor) {
 }
 
 void fn_801AB75C(char* self, float dt) {
-    fn_80117300(self + 0x7C0, dt);
+    Interpolate__20CCosineInterpolationFf(self + 0x7C0, dt);
     if (*(float*)(self + 0x7C0) == lbl_80280F5C)
         return;
     if ((*(int*)(self + 0x584) | *(int*)(self + 0x588)) != 0)

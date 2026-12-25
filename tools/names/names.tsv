@@ -692,9 +692,337 @@ address	name	evidence	confidence	date	note
 0x8010F6D8	NextNode__13CPathFollowerCFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callees, 1 of 1 callers, 42% of 7 constants
 0x8010F884	GetSurroundingNodes__13CPathFollowerCFRiRi	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 2 of 2 callers, 76% of 30 constants
 0x8010FA6C	Advance__13CPathFollowerFf	PS2	medium	2026-12-25	matcher (caller-order); code agrees: 2 of 2 callees, 1 of 1 callers, 16% of 18 constants; the source calls it AdvanceTime__13CPathFollowerFf
+0x8010FC04	TimeUntilStoppedByTarget__13CPathFollowerCFf	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 2 of 2 callers, 36% of 11 constants
+0x8010FCFC	CheckAdvanceTime__13CPathFollowerFf	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 40% of 10 constants
+0x80110108	Advance__20CPrecisePathFollowerFf	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 33% of 12 constants
+0x80110EE4	SetTime__13CPathFollowerFf	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80110F04	__dt__13CPathFollowerFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x80110F38	ParseProperty__13CPathFollowerFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x80110F88	SetPath__13CPathFollowerFPCcRC6CLevel	PS2	high	2026-12-25	matcher (string); code agrees: 1 texts, 1 of 1 callees, 0% of 3 constants; the source calls it SetPathByName__13CPathFollowerFPCcRC6CLevel
+0x80111024	Reset__13CPathFollowerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x8011107C	SetPath__13CPathFollowerFP9CBasePath	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x801110BC	SetStopNode__13CPathFollowerFi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x801110CC	Stop__13CPathFollowerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x801110F0	ToggleStop__13CPathFollowerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80111150	Pause__13CPathFollowerFv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x8011115C	ClearPath__13CPathFollowerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80111168	Resume__13CPathFollowerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80111174	Reverse__13CPathFollowerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x801111B4	SetDirection__13CPathFollowerFi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x801111BC	GoToNode__13CPathFollowerFi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80111260	__ct__20CPrecisePathFollowerFv	PS2	medium	2026-12-25	source name, read; code differs: size 2.7
+0x80111300	SetDefaults__20CPrecisePathFollowerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80111340	SetTime__20CPrecisePathFollowerFf	PS2	high	2026-12-25	source name; code agrees: 60% of 10 constants
+0x801113C0	IsEmpty__20CPrecisePathFollowerCFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x80111408	ParseProperty__20CPrecisePathFollowerFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x80111488	SetPath__20CPrecisePathFollowerFPC5CPath	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code unclear: nothing to compare
+0x80111BE0	__ct__18CPlatformBehaviourFv	PS2	medium	2026-12-25	source name; code unclear: 36% of 19 constants
+0x80111D00	ParseProperty__18CPlatformBehaviourFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code agrees: 6 texts, 1 of 1 callees, 81% of 38 constants
+0x80112974	DoesSomething__18CPlatformBehaviourCFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callers, 100% of 5 constants
+0x80112A78	PositionToTurnTowards__Q214CTurnBehaviour9CTurnInfoCFRC6CActorPC6CActor	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 3 of 3 callers, 15% of 26 constants; the source calls it PositionToTurnTowards__9CTurnInfoCFRC6CActorPC6CActor
+0x80112BD8	GetActors__Q214CTurnBehaviour9CTurnInfoCFRP6CActorRP6CActorP6CActorP6CActorP6CActor	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 69% of 26 constants; the source calls it GetActors__9CTurnInfoCFRP6CActorRP6CActorP6CActorP6CActorP6CActor
+0x80112D7C	__ct__14CTurnBehaviourFRCQ214CTurnBehaviour9CTurnInfoP6CActorP6CActor	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code agrees: 4 of 4 callees, 40% of 35 constants
+0x80112F90	Update__14CTurnBehaviourFf	PS2	high	2026-12-25	source and matcher agree; code agrees: 5 of 5 callees, 31% of 45 constants
+0x801132D8	__ct__Q214CTurnBehaviour9CTurnInfoFv	PS2	high	2026-12-25	matcher (callee); code agrees: 60% of 10 constants; the source calls it __ct__9CTurnInfoFv
+0x80113324	Turn__Q214CTurnBehaviour9CTurnInfoCFR6CActorPC6CActor	PS2	high	2026-12-25	matcher (callee); code agrees: 3 of 3 callees, 0% of 4 constants; the source calls it Turn__9CTurnInfoCFR6CActorPC6CActor
+0x801133C4	__dt__14CTurnBehaviourFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x80113430	Start__14CTurnBehaviourFv	PS2	low	2026-12-25	source name, not read again; code differs: size 4.0
+0x80113450	Stop__14CTurnBehaviourFv	PS2	low	2026-12-25	source name, not read again; code differs: size 4.0
+0x80113470	End__14CTurnBehaviourFv	PS2	low	2026-12-25	source name, not read again; code differs: size 4.0
+0x80116A0C	__ct__15CCameraBehaviorFPCcPCcPCc	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers, 16% of 6 constants
+0x80117300	Interpolate__20CCosineInterpolationFf	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 100% of 14 constants; the source calls it Update__20CCosineInterpolationFf
+0x801173FC	MapLinear__Ffffff	INFERRED	medium	2026-12-25	name from our source
+0x80117864	PositionBasedOnYaw__21CCameraCircleBehaviorCFf	PS2	medium	2026-12-25	matcher; the source describes the same with CirclePositionAt
+0x80117B8C	CurrentlyDesiredYaw__21CCameraCircleBehaviorCFv	PS2	medium	2026-12-25	matcher; the source describes the same with CircleTargetYaw
+0x80117D7C	CalculateCurrentPosition__21CCameraCircleBehaviorFf	PS2	medium	2026-12-25	matcher; the source describes the same with CircleNextPosition
+0x801181D4	Radius__21CCameraCircleBehaviorCFv	PS2	medium	2026-12-25	matcher; the source describes the same with CircleRadius
+0x8011A9FC	BouncedMovement__10CCollisionCFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 30% of 13 constants
+0x8011B008	Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace	PS2	high	2026-12-25	source and matcher agree; code unclear: 40% of 30 constants
+0x8011B180	TargetEdge__10CCollisionCFi	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 71% of 14 constants
+0x8011B3A8	AddBoxPart__18CCollisionGeometryFRC7vector3	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 2 callees, 37% of 16 constants
+0x8011BE30	FindClosestBlockingCollisionFromSphere__18CCollisionGeometryCFR10CCollisionRC6CActorRC7vector3RC7vector3fUi	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 52% of 159 constants
+0x8011C7CC	SignedDistanceToBoundary__18CCollisionGeometryCFRC7vector3	PS2	high	2026-12-25	source and matcher agree; code unclear: 57% of 14 constants
+0x8011C8E4	ClosestPartWhichIntersectsSphere__18CCollisionGeometryCFR7vector3RC7vector3fRC6CActorUi	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callees, 78% of 41 constants
+0x8011D050	SetRadius__18CCollisionGeometryFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 45% of 11 constants
+0x8011D194	RemovePart__18CCollisionGeometryFi	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
 0x8011D320	AddSphereParts__18CCollisionGeometryFif	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x8011D410	AddEllipsoidPart__18CCollisionGeometryFRC7vector3	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 2 callees
+0x8011D4B0	AddCylinderPart__18CCollisionGeometryFRC7vector3	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x8011D4EC	AddCylinderPart__18CCollisionGeometryFRC7vector3RC7vector3	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers, 33% of 9 constants
+0x8011D6C8	SetAllActive__18CCollisionGeometryFi	PS2	high	2026-12-25	source and matcher agree; code unclear: 75% of 4 constants
+0x8011D854	Load__Q215CollisionOctree5CFaceFRCQ220CCollisionFileFormat11CFaceFormatPC7vector3	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 1 of 1 callers, 57% of 35 constants; the source calls it Load__4FaceFRC10PackedFacePC6Vertex
+0x8011E4E4	LoadFaces__16CCollisionOctreeFP3Iff	PS2	high	2026-12-25	matcher (string); code agrees: 1 texts, 4 of 5 callees, 60% of 15 constants; the source calls it LoadFaces__15CollisionOctreeFR7IffFile
+0x80125B3C	ColorFromRGB__4CFogCFv	PS2	high	2026-12-25	source name; code agrees: 2 of 2 callers, 78% of 14 constants
+0x80125C18	ParseProperty__4CFogFR15CTextFileParser	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 36% of 19 constants
+0x80125E54	Update__4CFogFf	PS2	high	2026-12-25	source name; code agrees: 67% of 40 constants
+0x80126170	__ct__4CFogFv	PS2	high	2026-12-25	source name; code agrees: 1 of 1 callees, 1 of 1 callers, 40% of 15 constants
+0x80126214	__dt__4CFogFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
+0x80126244	SetThickness__4CFogFf	PS2	high	2026-12-25	source and matcher agree; code agrees: 4 of 4 callers
+0x80126250	SetDesiredThickness__4CFogFf	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x80126258	SetDistances__4CFogFff	PS2	high	2026-12-25	source and matcher agree; code agrees: 4 of 4 callers, 100% of 4 constants
+0x8012626C	SetDesiredDistances__4CFogFff	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x80126278	SetColor__4CFogFfff	PS2	high	2026-12-25	source name; code agrees: 1 of 1 callees, 4 of 4 callers, 20% of 5 constants, size 0.3
+0x801262D4	SetDesiredColor__4CFogF5color	PS2	low	2026-12-25	source name, not read again; code differs: size 0.2
+0x801262E0	SetRed__4CFogFf	PS2	high	2026-12-25	source name; code agrees: 4 of 4 callers, size 8.3
+0x80126344	SetGreen__4CFogFf	PS2	high	2026-12-25	source name; code agrees: 4 of 4 callers, size 5.8
+0x801263A0	SetBlue__4CFogFf	PS2	high	2026-12-25	source name; code agrees: 4 of 4 callers, size 5.8
+0x80126488	__ct__11CFogManagerFv	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callers, 31% of 19 constants
+0x80126510	SetRange__11CFogManagerFfff	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80126548	SetColor__11CFogManagerF5color	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80126554	Post__11CFogManagerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80126558	__dt__11CFogManagerFv	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callers
+0x80126EAC	__ct__10CActorTreeFv	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 100% of 7 constants; the source calls it __ct__15ActorTreeObjectFv
+0x80127294	__ct__9CHotPointFiRC7vector3	PS2	high	2026-12-25	source and matcher agree; code unclear: 25% of 8 constants
+0x801272C8	__ct__10CHotPointsFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
+0x801272FC	__dt__10CHotPointsFv	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callers
+0x801273CC	Reserve__10CHotPointsFUi	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x801273EC	Add__10CHotPointsFP9CHotPoint	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x80134084	__dt__8x_bitmapFv	PS2	high	2026-12-25	source name; code agrees: 1 of 1 callees, 3 of 3 callers, 100% of 5 constants
+0x8013AEF0	insert__Q25x_std7stringsFiPQ25x_std6string	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
+0x8013AF34	erase__Q25x_std7stringsFii	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
+0x8013B008	find__Q25x_std7stringsCFPCci	PS2	medium	2026-12-25	source name, not read again; the matcher suggested FindTextureSlot__16CMaterialManagerFPCc
+0x80143C74	__dt__23ItemInstancePairManagerFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 1 of 1 callers, 50% of 12 constants
+0x80143D34	InsertItem__23ItemInstancePairManagerFP16ItemInstancePair	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callees, 2 of 2 callers, 88% of 9 constants
+0x80143F6C	FindItemOccurrenceIndex__23ItemInstancePairManagerFi	PS2	high	2026-12-25	source and matcher agree; code agrees: 5 of 5 callers, 25% of 4 constants
+0x8014401C	PreInsertTest__23ItemInstancePairManagerFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 texts, 2 of 2 callers, 50% of 4 constants
+0x80144F0C	QueueChildrenForObjectLoad__10ItemObjectFb	PS2	high	2026-12-25	source and matcher agree; code agrees: 5 of 5 callees, 3 of 3 callers, 51% of 56 constants
+0x801458A0	__dt__11AudioDriverFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 5 of 5 callees, 2 of 2 callers
+0x801459E4	Abort__11AudioDriverFf	PS2	high	2026-12-25	source and matcher agree; code agrees: 6 of 6 callees, 53% of 13 constants
+0x80145BAC	CategorySetModulatorValue__11AudioDriverFi13AAA_PARM_NAMEf	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 43% of 16 constants
+0x801470FC	Set3dListenerValue__11AudioDriverFUiP20AAA_THREE_D_LISTENER	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callers, 68% of 19 constants
+0x801473E8	PauseAll__11AudioDriverFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers, 25% of 4 constants
+0x8014744C	ResumeAll__11AudioDriverFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers, 25% of 4 constants
+0x801474D8	CategoryGetModulatorValue__11AudioDriverFi13AAA_PARM_NAMEPf	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers, 53% of 13 constants
+0x80147570	PurgeAudioDriver__11AudioDriverFb	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 1 of 1 callers, 20% of 5 constants
+0x80147648	KickStartQueue__11AudioDriverFi	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callees, 1 of 1 callers
+0x801476B0	AddInstanceToGlobalList__11AudioDriverFPv	PS2	high	2026-12-25	source and matcher agree; code unclear: 40% of 5 constants
+0x80147734	GIL_PreInsert__11AudioDriverFv	PS2	high	2026-12-25	source and matcher agree; code differs in 20% of 5 constants
+0x80147818	AddInstanceToChannelQueue__11AudioDriverFP13AudioInstancei	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 1 of 1 callers, 0% of 3 constants
+0x80147878	IsChannelOpen__11AudioDriverFi	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers
+0x80147904	CallBack_Started__11AudioDriverFP13AudioInstance	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers, 25% of 4 constants
+0x80147950	CallBack_Stopped__11AudioDriverFP13AudioInstance	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers, 40% of 5 constants
+0x80147A80	SetFileName__11AudioDriverFPCc	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80147B4C	ReserveStreamBuffers__11AudioDriverFi	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x80147BA4	SetSpeakers__11AudioDriverFi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80147C84	GetFlagsFromCache__11AudioDriverFi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80147CBC	CheckStream__11AudioDriverFi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x8014E178	InsertSample__13SampleManagerFiPv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees, 100% of 3 constants
+0x8014E29C	LockSample__13SampleManagerFi	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 66% of 3 constants
+0x8014E2F4	FindSamplePointer__13SampleManagerFi	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x8014E3F0	PreInsertTest__13SampleManagerFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 texts, 50% of 4 constants
+0x8015402C	__ct__11CJinxedGameFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 texts, 2 of 2 callees, 58% of 36 constants
+0x801541E0	__dt__11CJinxedGameFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 4 of 4 callees, 22% of 9 constants
+0x80157DC0	__ct__12CJinxedLevelFPCc	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees
+0x80157E3C	__dt__12CJinxedLevelFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees
+0x80158384	__ct__16CLevelEntryTasksFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x801583B8	__dt__16CLevelEntryTasksFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers
+0x80158CA0	__dt__16CMascotSavedGameFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callers, 71% of 7 constants
+0x80159D08	__ct__10CVexxDeityFPCcPCc	PS2	high	2026-12-25	source and matcher agree; code differs in 0% of 5 constants
+0x8015D670	__ct__14CLoadingScreenFv	PS2	high	2026-12-25	source and matcher agree; code agrees: other texts, 3 of 3 callees, 27% of 18 constants
+0x801AC0F8	__ct__13CJinxedCameraFPCcPCcPCc	PS2	high	2026-12-25	source and matcher agree; code differs in 0% of 3 constants
+0x801ACCD4	__nw__13CJinxedCameraFUi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x801B8430	__ct__Q26Bosses12CMonsterYabuFPCcPCcPCc	PS2	low	2026-12-25	source name, not read again; code differs: 1 of 2 callees, 21% of 71 constants
+0x801CF80C	__ct__9CCreatureFPCcPCcPCc	PS2	medium	2026-12-25	source name, not read again; the matcher suggested AdvanceStunnedMode__Q26Bosses6CMummyFf
+0x802003B0	__dt__11CPS2TextureFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80200400	__dt__15CPS2RenderStageFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x80200454	CreateRenderStage__12CPS2MaterialFv	PS2	medium	2026-12-25	source name, read; the matcher suggested __ct__15CPS2RenderStageFv
+0x802004A0	Load__12CPS2MaterialFR3IffiiPCi9mesh_type	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x802005BC	__dt__12CPS2MaterialFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x8020060C	Activate__12CPS2MaterialFifPC10CAnimTimer	PS2	medium	2026-12-25	source name, read; code differs: 33% of 3 constants, size 3.6
+0x8020069C	SetAlphaTest__12CPS2MaterialFUc	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x8020072C	__ct__19CPS2MaterialManagerFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callees, 30% of 10 constants
+0x802007AC	__dt__19CPS2MaterialManagerFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees, 44% of 9 constants
+0x8020084C	CreateNewTexture__19CPS2MaterialManagerFP13CMeshResource	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x802008A0	CreateNewMaterial__19CPS2MaterialManagerFv	PS2	high	2026-12-25	source and matcher agree; code differs in 1 of 1 callees, 16% of 6 constants
+0x80200A9C	ActivateMaterial__19CPS2MaterialManagerFiifPC10CAnimTimer	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x80200B18	SetupLights__19CPS2MaterialManagerFPC6Matrixi	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80200B78	SetMaterialAlpha__19CPS2MaterialManagerFif	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80200C80	__ct__17CPS2ShadowManagerFv	PS2	medium	2026-12-25	source name, read; the matcher suggested PS2_RegisterMicroCode__FPCcPvPvPv
+0x80201714	SetTarget__17CPS2ShadowManagerFiP12ShadowTarget	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80201C18	__dt__17CPS2ShadowManagerFv	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callees
+0x80201C60	End__17CPS2ShadowManagerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80201D24	CreateBitmap__17CPS2ShadowManagerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80201DDC	DestroyBitmap__17CPS2ShadowManagerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80201E54	WasVisible__17CPS2ShadowManagerFP5CMeshP6CActor	PS2	medium	2026-12-25	class and method from the source, argument types from the matcher; code differs in 16% of 6 constants
+0x802020CC	__dt__20CDynamicMeshResourceFv	PS2	high	2026-12-25	source name; code agrees: 2 of 2 callees, 46% of 26 constants
+0x80203DF0	__ct__20CDynamicMeshResourceFv	INFERRED	medium	2026-12-25	name from our source; class is in the PS2 build
+0x80203EFC	InstallSkinFifo__12CDynamicMeshFUiUi	PS2	medium	2026-12-25	function name from the source, class from the matcher
+0x80204170	__ct__14CPS2FogManagerFv	PS2	high	2026-12-25	source name; code agrees: 1 of 1 callees, 60% of 5 constants, size 3.5
+0x802042F8	SetColor__14CPS2FogManagerF5color	PS2	medium	2026-12-25	source name, read; code differs: 0% of 9 constants, size 3.2
+0x80204468	__dt__14CPS2FogManagerFv	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callees
+0x80204498	Enable__14CPS2FogManagerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80204508	Disable__14CPS2FogManagerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80204540	SetRange__14CPS2FogManagerFfff	PS2	high	2026-12-25	source name; code agrees: 69% of 13 constants
+0x8020465C	SetVector__14CPS2FogManagerFiffff	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x8020467C	SetVector__14CPS2FogManagerFiRC7vector4	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x802046AC	LoadTargetData__13CMorphTargetsFR3Iff	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 texts, 2 of 2 callees, 58% of 17 constants
+0x802048A8	__dt__13CMorphTargetsFv	PS2	medium	2026-12-25	source name; code unclear: 85% of 7 constants
+0x80205198	__ct__25CPS2StreamingVideoManagerFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 75% of 4 constants
+0x802051E8	__dt__25CPS2StreamingVideoManagerFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callees
+0x80205218	PreRender__25CPS2StreamingVideoManagerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80205244	PostRender__25CPS2StreamingVideoManagerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x802052C4	PlatformUpdate__25CPS2StreamingVideoManagerFv	PS2	medium	2026-12-25	source name; code unclear: 33% of 6 constants
+0x8020537C	PlatformPause__25CPS2StreamingVideoManagerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x8020538C	PlatformResume__25CPS2StreamingVideoManagerFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x8020539C	PreGameRender__25CPS2StreamingVideoManagerFv	PS2	medium	2026-12-25	source name, read; code differs: 20% of 5 constants
+0x8020542C	MPEG_Init__Fv	INFERRED	medium	2026-12-25	name from our source
+0x802054EC	MPEG_Load__FPCc	INFERRED	medium	2026-12-25	name from our source
+0x802056B8	MPEG_Frame__Fv	INFERRED	medium	2026-12-25	name from our source
+0x80205804	MPEG_Remove__Fv	INFERRED	medium	2026-12-25	name from our source
+0x80205870	MPEG_Unload__Fv	INFERRED	medium	2026-12-25	name from our source
+0x8020590C	MPEG_GetSize__FPiPi	INFERRED	medium	2026-12-25	name from our source
+0x80205948	MPEG_SetPosition__Fii	INFERRED	medium	2026-12-25	name from our source
+0x8020596C	MPEG_SetVolume__Fi	INFERRED	medium	2026-12-25	name from our source
 0x802059C8	THPPlayerInit__Fi	INFERRED	medium	2026-12-25	name from our source
+0x80205AFC	THPPlayerOpen__FPCc	INFERRED	medium	2026-12-25	name from our source
+0x80205F44	THPPlayerClose__Fv	INFERRED	medium	2026-12-25	name from our source
+0x80205FF0	THPPlayerMemorySize__Fv	INFERRED	medium	2026-12-25	name from our source
+0x80206078	THPPlayerSetBuffer__FPUc	INFERRED	medium	2026-12-25	name from our source
+0x802061C8	THPPlayerReadNext__Fv	INFERRED	medium	2026-12-25	name from our source
+0x80206280	THPPlayerReadDone__FiP11DVDFileInfo	INFERRED	medium	2026-12-25	name from our source
+0x80206354	THPPlayerPreload__Fi	INFERRED	medium	2026-12-25	name from our source
+0x80206508	THPPlayerStop__Fv	INFERRED	medium	2026-12-25	name from our source
+0x80206600	THPPlayerDecode__Fi	INFERRED	medium	2026-12-25	name from our source
+0x80206868	THPPlayerMix__FPsPsUi	INFERRED	medium	2026-12-25	name from our source
+0x80206BEC	THPPlayerSoundCallback__Fv	INFERRED	medium	2026-12-25	name from our source
+0x80206D98	THPPlayerSetVolume__Fii	INFERRED	medium	2026-12-25	name from our source
+0x80206EB4	THPPlayerQuit__Fv	INFERRED	medium	2026-12-25	name from our source
+0x80206F0C	THPPlayerStartSound__Fv	INFERRED	medium	2026-12-25	name from our source
+0x80206F1C	THPPlayerStopSound__Fv	INFERRED	medium	2026-12-25	name from our source
+0x80206F2C	THPPlayerDecodeVideo__FPv	INFERRED	medium	2026-12-25	name from our source
+0x80206F94	THPPlayerDraw__FP15GXRenderModeObjiiii	INFERRED	medium	2026-12-25	name from our source
+0x80207028	THPPlayerGetVideoInfo__FP12THPVideoInfo	INFERRED	medium	2026-12-25	name from our source
+0x8020706C	THPPlayerGetAudioInfo__FP12THPAudioInfo	INFERRED	medium	2026-12-25	name from our source
+0x802070B8	THPPlayerGetFrameRate__Fv	INFERRED	medium	2026-12-25	name from our source
+0x802070E0	THPPlayerGetFrameCount__Fv	INFERRED	medium	2026-12-25	name from our source
+0x80207100	THPDrawEnd__Fv	INFERRED	medium	2026-12-25	name from our source
+0x802072B0	THPDrawBegin__FPC15GXRenderModeObj	INFERRED	medium	2026-12-25	name from our source
+0x8020779C	THPDrawFrame__FPvPvPvssssss	INFERRED	medium	2026-12-25	name from our source
+0x80207A90	__dt__13CMemoryBucketFv	PS2	medium	2026-12-25	source name, read; code differs: size 3.0
+0x802082D0	__ct__13CMemoryBucketFUiUiiUiP20CSmallBlockAllocator	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x80209018	__ct__16CDynamicMeshBaseFP13CMeshResource	PS2	high	2026-12-25	class and method from the source, argument types from the matcher; code unclear: 1 of 1 callees, 37% of 40 constants
+0x8020C94C	__ct__16CSimpleAnimationFv	PS2	medium	2026-12-25	source name, read; code differs: 16% of 25 constants
+0x8020D034	__ct__17CSimpleAnimationsFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x8020E7C0	__ct__22CWaterMeshBaseResourceFP3IffP14CWaterMeshBase	PS2	medium	2026-12-25	class and method from the source, argument types from the matcher; code differs in 0% of 3 constants
+0x8020E830	__ct__22CWaterMeshBaseResourceFP14CWaterMeshBase	PS2	medium	2026-12-25	class and method from the source, argument types from the matcher; code differs in 0% of 3 constants
+0x8020E8A0	__dt__22CWaterMeshBaseResourceFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x8020F000	__ct__16CInterestManagerFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 28% of 7 constants
+0x8020F0EC	__ct__25CFreeFollowCameraBehaviorFPCcPCcPCc	PS2	high	2026-12-25	source name; code agrees: 2 of 2 callees
+0x80216410	__ct__21CTerrainAvoidanceConeFv	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callers
+0x80216924	__ct__11CSpaceProbeFPC6CLevelfiRC7vector3RC7vector3RC7vector3	PS2	high	2026-12-25	source and matcher agree; code differs in 14% of 21 constants
+0x80216AD0	__ct__14CShadowManagerFv	PS2	high	2026-12-25	source name; code agrees: 1 of 1 callees, 1 of 1 callers, 43% of 23 constants
+0x802185A8	__dt__14CShadowManagerFv	PS2	high	2026-12-25	source name; code agrees: 1 of 1 callees, 1 of 1 callers
+0x80218968	__dt__14CShimmerEffectFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callees, 27% of 11 constants
+0x80218AA0	__ct__15CSnapshotEffectFP8x_bitmap	PS2	high	2026-12-25	source and matcher agree; code agrees: 7 of 7 callees, 38% of 18 constants
+0x80218BB0	__dt__15CSnapshotEffectFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 3 callees, 42% of 7 constants
+0x80218C4C	GetOpaque__15CSnapshotEffectFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80218C54	GetBlended__15CSnapshotEffectFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80218C64	Update__15CSnapshotEffectFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80218D24	Begin__15CSnapshotEffectFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80221D78	reserve__Q25x_std56vector<P10CLinkEvent,Q25x_std24allocator<P10CLinkEvent>>FUi	PS2	high	2026-12-25	source name; code agrees: 2 of 2 callers, 71% of 7 constants
+0x80222208	__dt__Q25x_std46vector<P6CLevel,Q25x_std19allocator<P6CLevel>>Fv	PS2	high	2026-12-25	matcher (callee); code agrees: 2 of 2 callers; the source calls it __dt__13List<P5Level>Fv
+0x80222844	__ct__Q25x_std46vector<P6CLevel,Q25x_std19allocator<P6CLevel>>FRCQ25x_std19allocator<P6CLevel>	PS2	high	2026-12-25	matcher (callee); code agrees: 2 of 2 callers, 66% of 3 constants; the source calls it __ct__13List<P5Level>FRC9Allocator
+0x80223CE8	__ct__Q25x_std50vector<P8CHistory,Q25x_std21allocator<P8CHistory>>FRCQ25x_std21allocator<P8CHistory>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it __ct__13HistoryVectorFRCQ25x_std9allocator
+0x80225804	__ct__Q25x_std68vector<Q26CLevel9CMenuInfo,Q25x_std30allocator<Q26CLevel9CMenuInfo>>FRCQ25x_std30allocator<Q26CLevel9CMenuInfo>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it __ct__18List<PFv_P6CActor>FRC9Allocator
+0x8022582C	__ct__Q25x_std44vector<P5CProp,Q25x_std18allocator<P5CProp>>FRCQ25x_std18allocator<P5CProp>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it __ct__12List<P4Prop>FRC9Allocator
+0x80225854	__ct__Q25x_std72vector<Q26CLevel10CActorInfo,Q25x_std32allocator<Q26CLevel10CActorInfo>>FRCQ25x_std32allocator<Q26CLevel10CActorInfo>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it __ct__16List<9ActorSlot>FRC9Allocator
+0x802279AC	assign__Q25x_std32vector<i,Q25x_std12allocator<i>>FPCiPCi	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x80227A18	clear__Q25x_std60vector<Q25x_std6string,Q25x_std26allocator<Q25x_std6string>>Fv	PS2	low	2026-12-25	source name, not read again; code differs: size 3.4
+0x80227A94	insert__Q25x_std60vector<Q25x_std6string,Q25x_std26allocator<Q25x_std6string>>FUiUiPCQ25x_std6string	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callees, 38% of 13 constants
+0x80229938	reserve__Q25x_std60vector<Q25x_std6string,Q25x_std26allocator<Q25x_std6string>>FUi	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers, 57% of 7 constants
+0x80229BA0	size__Q25x_std6stringCFv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x8022A604	push_back__Q25x_std86vector<26TResourceHandle<8x_bitmap>,Q25x_std39allocator<26TResourceHandle<8x_bitmap>>>FRC26TResourceHandle<8x_bitmap>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 2 of 2 callers, 63% of 11 constants; the source calls it a stand-in
+0x8022A68C	push_back__Q25x_std108vector<37TResourceHandle<18CGeometryResources>,Q25x_std50allocator<37TResourceHandle<18CGeometryResources>>>FRC37TResourceHandle<18CGeometryResources>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 1 of 1 callers, 63% of 11 constants; the source calls it a stand-in
 0x8022A714	push_back__Q25x_std116vector<41TResourceHandle<Q24Anim15CSkeletonStream>,Q25x_std54allocator<41TResourceHandle<Q24Anim15CSkeletonStream>>>FRC41TResourceHandle<Q24Anim15CSkeletonStream>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 1 of 1 callers, 63% of 11 constants; the source calls it a stand-in
+0x8022A79C	push_back__Q25x_std112vector<39TResourceHandle<Q25Morph12CMorphStream>,Q25x_std52allocator<39TResourceHandle<Q25Morph12CMorphStream>>>FRC39TResourceHandle<Q25Morph12CMorphStream>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 1 of 1 callers, 63% of 11 constants; the source calls it a stand-in
+0x8022AF04	__ct__Q25x_std66vector<16CRechargingCause,Q25x_std29allocator<16CRechargingCause>>FRCQ25x_std29allocator<16CRechargingCause>	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callers, 66% of 3 constants
+0x8022AF2C	push_back__Q25x_std66vector<16CRechargingCause,Q25x_std29allocator<16CRechargingCause>>FRC16CRechargingCause	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers, 54% of 11 constants
+0x8022B108	erase__Q25x_std66vector<16CRechargingCause,Q25x_std29allocator<16CRechargingCause>>FP16CRechargingCause	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callers
+0x8022B364	__ct__Q25x_std68vector<P16CLinkConditional,Q25x_std30allocator<P16CLinkConditional>>FRCQ25x_std30allocator<P16CLinkConditional>	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callers, 66% of 3 constants
+0x8022B39C	push_back__Q25x_std68vector<P16CLinkConditional,Q25x_std30allocator<P16CLinkConditional>>FRCP16CLinkConditional	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers, 55% of 9 constants
+0x8022B668	__ct__Q25x_std66vector<P15CLinkEventState,Q25x_std29allocator<P15CLinkEventState>>FRCQ25x_std29allocator<P15CLinkEventState>	PS2	high	2026-12-25	source name; code agrees: 1 of 1 callers, 66% of 3 constants
+0x8022B690	push_back__Q25x_std66vector<P15CLinkEventState,Q25x_std29allocator<P15CLinkEventState>>FRCP15CLinkEventState	PS2	high	2026-12-25	source name; code agrees: 1 of 1 callees, 1 of 1 callers, 55% of 9 constants
+0x8022B700	erase__Q25x_std56vector<P10CLinkEvent,Q25x_std24allocator<P10CLinkEvent>>FPP10CLinkEvent	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callers
+0x8022B794	__ct__Q25x_std56vector<P10CLinkEvent,Q25x_std24allocator<P10CLinkEvent>>FRCQ25x_std24allocator<P10CLinkEvent>	PS2	high	2026-12-25	source name; code agrees: 1 of 1 callers, 66% of 3 constants
+0x8022B7CC	erase__Q25x_std66vector<P15CLinkEventState,Q25x_std29allocator<P15CLinkEventState>>FPP15CLinkEventState	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callers
+0x8022B870	push_back__Q25x_std56vector<P10CLinkEvent,Q25x_std24allocator<P10CLinkEvent>>FRCP10CLinkEvent	PS2	high	2026-12-25	source name; code agrees: 2 of 2 callees, 1 of 1 callers, 55% of 9 constants
+0x8022DBD4	begin__Q25x_std54list<P10CLightning,Q25x_std24allocator<P10CLightning>>Fv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code unclear: nothing to compare
+0x8022DBE4	end__Q25x_std54list<P10CLightning,Q25x_std24allocator<P10CLightning>>Fv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code unclear: nothing to compare
+0x8022DC90	__ct__Q25x_std52vector<P9CMaterial,Q25x_std22allocator<P9CMaterial>>FRCQ25x_std22allocator<P9CMaterial>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it __ct__Q25x_std14materials_baseFRCQ25x_std9allocator
+0x8023083C	reserve__Q25x_std108vector<PQ215CPostProcessing17CFullscreenEffect,Q25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>>FUi	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 71% of 7 constants; the source calls it reserve__16FullscreenVectorFUi
+0x80230960	push_back__Q25x_std108vector<PQ215CPostProcessing17CFullscreenEffect,Q25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>>FRCPQ215CPostProcessing17CFullscreenEffect	PS2	high	2026-12-25	matcher (callee); code agrees: 2 of 2 callees, 55% of 9 constants; the source calls it push_back__16FullscreenVectorFRCP17CFullscreenEffect
 0x802309D0	__ct__Q25x_std108vector<PQ215CPostProcessing17CFullscreenEffect,Q25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>>FRCQ25x_std50allocator<PQ215CPostProcessing17CFullscreenEffect>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it __ct__16FullscreenVectorFRC9allocator
+0x802392C0	__dt__Q25x_std46list<8CPosType,Q25x_std20allocator<8CPosType>>Fv	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
+0x802393A8	erase__Q25x_std46list<P7CSwoosh,Q25x_std20allocator<P7CSwoosh>>FQ35x_std46list<P7CSwoosh,Q25x_std20allocator<P7CSwoosh>>8iterator	PS2	high	2026-12-25	source and matcher agree; code unclear: 62% of 8 constants
+0x80239434	__ct__Q25x_std46list<8CPosType,Q25x_std20allocator<8CPosType>>FRCQ25x_std20allocator<8CPosType>	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers, 40% of 5 constants
+0x8023946C	end__Q25x_std46list<8CPosType,Q25x_std20allocator<8CPosType>>Fv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x80239554	begin__Q25x_std46list<8CPosType,Q25x_std20allocator<8CPosType>>Fv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x80239564	erase__Q25x_std46list<8CPosType,Q25x_std20allocator<8CPosType>>FQ35x_std46list<8CPosType,Q25x_std20allocator<8CPosType>>8iterator	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 62% of 8 constants
+0x80239610	__ct__Q25x_std46list<P7CSwoosh,Q25x_std20allocator<P7CSwoosh>>FRCQ25x_std20allocator<P7CSwoosh>	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers, 40% of 5 constants
+0x80239648	empty__Q25x_std46list<P7CSwoosh,Q25x_std20allocator<P7CSwoosh>>CFv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x80239658	pop_front__Q25x_std46list<P7CSwoosh,Q25x_std20allocator<P7CSwoosh>>Fv	PS2	high	2026-12-25	source and matcher agree; code unclear: 71% of 7 constants
+0x802396CC	__dt__Q25x_std46list<P7CSwoosh,Q25x_std20allocator<P7CSwoosh>>Fv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers
+0x80239774	front__Q25x_std46list<P7CSwoosh,Q25x_std20allocator<P7CSwoosh>>Fv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x80239780	push_back__Q25x_std46list<P7CSwoosh,Q25x_std20allocator<P7CSwoosh>>FRCP7CSwoosh	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 72% of 11 constants
+0x8023EAEC	__dt__22safe_ptr_base<6CActor>Fv	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 100% of 3 constants; the source calls it __dt__13SafePtrTargetFv
+0x8023F044	__ct__17safe_ptr<6CActor>FP6CActor	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callers
+0x8023F120	__dt__Q25x_std84vector<25CAnimationStreamFileNames,Q25x_std38allocator<25CAnimationStreamFileNames>>Fv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code unclear: 1 of 1 callers
+0x8023F1A0	__ct__Q25x_std84vector<25CAnimationStreamFileNames,Q25x_std38allocator<25CAnimationStreamFileNames>>FRCQ25x_std38allocator<25CAnimationStreamFileNames>	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 1 of 1 callers, 66% of 3 constants
+0x8023F9D4	__dt__Q25x_std104vector<PQ214CActorTypeInfo16CModeInformation,Q25x_std48allocator<PQ214CActorTypeInfo16CModeInformation>>Fv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code unclear: 1 of 1 callers
+0x8023FA70	__dt__Q25x_std94vector<PQ214CActorTypeInfo11CTransition,Q25x_std43allocator<PQ214CActorTypeInfo11CTransition>>Fv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code unclear: 1 of 1 callers
+0x8023FB0C	__dt__Q25x_std82vector<PQ214CActorTypeInfo6CMorph,Q25x_std37allocator<PQ214CActorTypeInfo6CMorph>>Fv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code unclear: 1 of 1 callers
+0x802408F8	insert__Q25x_std94vector<PQ214CActorTypeInfo11CTransition,Q25x_std43allocator<PQ214CActorTypeInfo11CTransition>>FUiUiRCPQ214CActorTypeInfo11CTransition	PS2	high	2026-12-25	source name; code agrees: 1 of 1 callers, 100% of 19 constants
+0x80241274	insert__Q25x_std82vector<PQ214CActorTypeInfo6CMorph,Q25x_std37allocator<PQ214CActorTypeInfo6CMorph>>FUiUiRCPQ214CActorTypeInfo6CMorph	PS2	high	2026-12-25	source name; code agrees: 1 of 1 callers, 100% of 19 constants
+0x80241824	__dt__Q25x_std86vector<Q214CCollisionPart9CPartInfo,Q25x_std39allocator<Q214CCollisionPart9CPartInfo>>Fv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code unclear: 1 of 1 callers, 33% of 3 constants
+0x80241BCC	push_back__Q25x_std84vector<25CAnimationStreamFileNames,Q25x_std38allocator<25CAnimationStreamFileNames>>FRC25CAnimationStreamFileNames	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 2 of 2 callees, 1 of 1 callers, 42% of 7 constants
+0x80241CD4	__ct__Q25x_std110vector<Q314CActorTypeInfo11CTransition8CBlendTo,Q25x_std51allocator<Q314CActorTypeInfo11CTransition8CBlendTo>>FRCQ25x_std51allocator<Q314CActorTypeInfo11CTransition8CBlendTo>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it a stand-in
+0x80241DB4	__ct__Q25x_std66vector<P15CAnimationLinks,Q25x_std29allocator<P15CAnimationLinks>>FRCQ25x_std29allocator<P15CAnimationLinks>	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 1 of 1 callers, 66% of 3 constants
+0x80241F80	reserve__Q25x_std64vector<P14CActorTypeInfo,Q25x_std28allocator<P14CActorTypeInfo>>FUi	PS2	high	2026-12-25	matcher (callee); code agrees: 2 of 2 callers, 71% of 7 constants; the source calls it a stand-in
+0x802420A4	push_back__Q25x_std64vector<P14CActorTypeInfo,Q25x_std28allocator<P14CActorTypeInfo>>FRCP14CActorTypeInfo	PS2	high	2026-12-25	matcher (callee); code agrees: 2 of 2 callees, 1 of 1 callers, 55% of 9 constants; the source calls it a stand-in
+0x80242114	__ct__Q25x_std64vector<P14CActorTypeInfo,Q25x_std28allocator<P14CActorTypeInfo>>FRCQ25x_std28allocator<P14CActorTypeInfo>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it a stand-in
+0x80242AA4	clear__Q25x_std100vector<Q310CLightning7CBranch11CBranchNode,Q25x_std46allocator<Q310CLightning7CBranch11CBranchNode>>Fv	PS2	high	2026-12-25	source and matcher agree; code unclear: 1 of 1 callers, 33% of 3 constants
+0x802439AC	clear__Q25x_std68vector<17safe_ptr<6CActor>,Q25x_std30allocator<17safe_ptr<6CActor>>>Fv	PS2	high	2026-12-25	source name; code agrees: 1 of 1 callers, 66% of 3 constants, size 2.6
+0x80244638	__ct__Q25x_std48vector<P7CPortal,Q25x_std20allocator<P7CPortal>>FRCQ25x_std20allocator<P7CPortal>	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 1 of 1 callers, 66% of 3 constants
+0x802448DC	reserve__Q25x_std48vector<P7CRegion,Q25x_std20allocator<P7CRegion>>FUi	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 71% of 7 constants; the source calls it a stand-in
+0x80244C44	push_back__Q25x_std48vector<P7CRegion,Q25x_std20allocator<P7CRegion>>FRCP7CRegion	PS2	high	2026-12-25	matcher (callee); code agrees: 2 of 2 callees, 55% of 9 constants; the source calls it a stand-in
+0x80244E84	__ct__Q25x_std70vector<P17CSquareRenderGrid,Q25x_std31allocator<P17CSquareRenderGrid>>FRCQ25x_std31allocator<P17CSquareRenderGrid>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it a stand-in
 0x80244F1C	pop_back__Q25x_std48vector<P7CPortal,Q25x_std20allocator<P7CPortal>>Fv	INFERRED	medium	2026-12-25	class is in the PS2 build, the method name is ours
+0x80244F84	begin__Q25x_std102list<PQ214CSpringManager16CRegisteredActor,Q25x_std48allocator<PQ214CSpringManager16CRegisteredActor>>Fv	PS2	high	2026-12-25	source and matcher agree; code unclear: nothing to compare
+0x802453C4	reserve__Q25x_std70vector<P17CTextSubstitution,Q25x_std31allocator<P17CTextSubstitution>>FUi	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 71% of 7 constants; the source calls it a stand-in
+0x80245500	__ct__Q25x_std70vector<P17CTextSubstitution,Q25x_std31allocator<P17CTextSubstitution>>FRCQ25x_std31allocator<P17CTextSubstitution>	PS2	high	2026-12-25	matcher (callee); code agrees: 2 of 2 callers, 66% of 3 constants; the source calls it a stand-in
+0x80245528	push_back__Q25x_std70vector<P17CTextSubstitution,Q25x_std31allocator<P17CTextSubstitution>>FRCP17CTextSubstitution	PS2	high	2026-12-25	matcher (callee); code agrees: 2 of 2 callees, 55% of 9 constants; the source calls it a stand-in
+0x80245CBC	push_back__Q25x_std32vector<s,Q25x_std12allocator<s>>FRCs	PS2	high	2026-12-25	matcher (callee); code agrees: 2 of 2 callees, 55% of 9 constants; the source calls it push_back__Q25x_std34vector<Us,Q25x_std13allocator<Us>>FRCUs
+0x802460C4	__dt__Q25x_std56vector<P10CAnimTimer,Q25x_std24allocator<P10CAnimTimer>>Fv	PS2	high	2026-12-25	matcher (callee); code agrees: 2 of 2 callers; the source calls it a stand-in
+0x80246200	__ct__Q25x_std56vector<P10CAnimTimer,Q25x_std24allocator<P10CAnimTimer>>FRCQ25x_std24allocator<P10CAnimTimer>	PS2	high	2026-12-25	matcher (callee); code agrees: 2 of 2 callers, 66% of 3 constants; the source calls it a stand-in
+0x80246260	pop_back__Q25x_std56vector<P10CAnimTimer,Q25x_std24allocator<P10CAnimTimer>>Fv	PS2	high	2026-12-25	matcher (callee); code agrees: 2 of 2 callers; the source calls it a stand-in
+0x80246434	__dt__Q25x_std64vector<15CMaterialChange,Q25x_std28allocator<15CMaterialChange>>Fv	PS2	high	2026-12-25	matcher (callee); code agrees: 2 of 2 callers; the source calls it __dt__16CMaterialChangesFv
+0x8024C04C	reserve__Q25x_std54vector<10SampleInfo,Q25x_std23allocator<10SampleInfo>>FUi	PS2	high	2026-12-25	matcher (callee); code agrees: 2 of 2 callers, 77% of 9 constants; the source calls it reserve__20AudioVector<6Sample>FUi
+0x8024C1D0	reserve__Q25x_std66vector<16ItemInstancePair,Q25x_std29allocator<16ItemInstancePair>>FUi	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 2 of 2 callers, 77% of 9 constants
+0x8024C310	reserve__Q25x_std56vector<11DiskRequest,Q25x_std24allocator<11DiskRequest>>FUi	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 2 of 2 callers, 85% of 7 constants
+0x8024C43C	push_back__Q25x_std56vector<11DiskRequest,Q25x_std24allocator<11DiskRequest>>FRC11DiskRequest	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 2 of 2 callees, 7 of 7 callers, 63% of 11 constants
+0x8024C4B4	empty__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>CFv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 16 of 16 callers
+0x8024C558	__dt__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 6 of 6 callers
+0x8024C600	begin__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 16 of 16 callers
+0x8024C610	end__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 11 of 11 callers
 0x8024C61C	__ct__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>FRCQ25x_std27allocator<P13AudioInstance>	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 4 of 4 callers, 40% of 5 constants
+0x8024C654	push_back__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>FRCP13AudioInstance	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 1 of 1 callees, 4 of 4 callers, 72% of 11 constants
+0x8024C6E4	erase__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>FQ35x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>8iterator	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 6 of 6 callers, 62% of 8 constants
+0x8024C770	size__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>CFv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 3 of 3 callers
+0x8024CC04	__dt__Q25x_std66vector<16ItemInstancePair,Q25x_std29allocator<16ItemInstancePair>>Fv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code unclear: 1 of 1 callers
+0x8024CC70	push_back__Q25x_std66vector<16ItemInstancePair,Q25x_std29allocator<16ItemInstancePair>>FRC16ItemInstancePair	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 2 of 2 callees, 1 of 1 callers, 69% of 13 constants
+0x8024CCFC	insert__Q25x_std66vector<16ItemInstancePair,Q25x_std29allocator<16ItemInstancePair>>FP16ItemInstancePairRC16ItemInstancePair	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code unclear: 1 of 1 callers
+0x8024DE18	resize__Q25x_std34vector<Pv,Q25x_std13allocator<Pv>>FUiPv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code unclear: 1 of 1 callers
+0x8024E24C	__ct__Q25x_std54vector<10SampleInfo,Q25x_std23allocator<10SampleInfo>>FRCQ25x_std23allocator<10SampleInfo>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it __ct__20AudioVector<6Sample>FRC14AudioAllocator
+0x8024E2E0	__ct__Q25x_std66vector<16ItemInstancePair,Q25x_std29allocator<16ItemInstancePair>>FRCQ25x_std29allocator<16ItemInstancePair>	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 1 of 1 callers, 66% of 3 constants
+0x8024E308	__ct__Q25x_std56vector<11DiskRequest,Q25x_std24allocator<11DiskRequest>>FRCQ25x_std24allocator<11DiskRequest>	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code agrees: 1 of 1 callers, 66% of 3 constants
+0x8024E330	__dt__Q25x_std56vector<11DiskRequest,Q25x_std24allocator<11DiskRequest>>Fv	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code unclear: 1 of 1 callers
+0x8024E39C	__ct__Q25x_std66vector<16CategorySettings,Q25x_std29allocator<16CategorySettings>>FRCQ25x_std29allocator<16CategorySettings>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it __ct__22AudioVector<8Category>FRC14AudioAllocator
+0x8024E430	__ct__Q25x_std54vector<10PausedInfo,Q25x_std23allocator<10PausedInfo>>FRCQ25x_std23allocator<10PausedInfo>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it __ct__14AudioVector<i>FRC14AudioAllocator
+0x8024E4F4	insert__Q25x_std56vector<11DiskRequest,Q25x_std24allocator<11DiskRequest>>FP11DiskRequestRC11DiskRequest	PS2	high	2026-12-25	method and element type from the source, class from the matcher; code unclear: 1 of 1 callers
+0x8024E9E0	push_back__Q25x_std54vector<10SampleInfo,Q25x_std23allocator<10SampleInfo>>FRC10SampleInfo	PS2	high	2026-12-25	matcher (caller); code agrees: 2 of 2 callees, 1 of 1 callers, 69% of 13 constants; the source calls it push_back__20AudioVector<6Sample>FRC6Sample
+0x8024EEDC	__ct__Q25x_std40vector<PFv_v,Q25x_std16allocator<PFv_v>>FRCQ25x_std16allocator<PFv_v>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it __ct__14PreUpdateTasksFRC17TaskListAllocator
+0x8024F250	swap__Q25x_std40vector<PFv_v,Q25x_std16allocator<PFv_v>>FRQ25x_std40vector<PFv_v,Q25x_std16allocator<PFv_v>>	PS2	high	2026-12-25	matcher (callee); code agrees: 66% of 12 constants; the source calls it swap__14PreUpdateTasksFR14PreUpdateTasks
+0x8024F2C8	__ct__Q25x_std46vector<7vector3,Q25x_std19allocator<7vector3>>FRCQ25x_std19allocator<7vector3>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it __ct__14LocalPointListFRCQ25x_std9allocator
+0x8024F2F0	__dt__Q25x_std46vector<7vector3,Q25x_std19allocator<7vector3>>Fv	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callees, 1 of 1 callers; the source calls it __dt__14LocalPointListFv
+0x8024F51C	__ct__Q25x_std66vector<P15CLevelEntryTask,Q25x_std29allocator<P15CLevelEntryTask>>FRCQ25x_std29allocator<P15CLevelEntryTask>	PS2	high	2026-12-25	matcher (callee); code agrees: 1 of 1 callers, 66% of 3 constants; the source calls it __ct__10TaskVectorFRC13TaskAllocator
+0x8024F5C4	swap__Q25x_std66vector<P15CLevelEntryTask,Q25x_std29allocator<P15CLevelEntryTask>>FRQ25x_std66vector<P15CLevelEntryTask,Q25x_std29allocator<P15CLevelEntryTask>>	PS2	high	2026-12-25	matcher (callee); code agrees: 66% of 12 constants; the source calls it swap__10TaskVectorFR10TaskVector

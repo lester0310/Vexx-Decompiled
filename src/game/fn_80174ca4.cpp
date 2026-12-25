@@ -114,7 +114,7 @@ vector3 FaceNormal__10CCollisionCFv(const CCollision*);
 void UNREF_color(const color&); // UNREF<color>, renamed by tools/sym_fixups.json
 int fn_80199054(CPlayerObject*, const CCollision&);
 void SetCollides__6CActorFi(CActor*, int);
-vector3 fn_8011B180(const CCollision*, int edge); // direction of an edge
+vector3 TargetEdge__10CCollisionCFi(const CCollision*, int edge); // direction of an edge
 int fn_801EAE7C(void*, const vector3& from, const vector3& to);
 int fn_80188234(CPlayerObject*, float);
 void fn_80174920(CPlayerObject*);
@@ -264,7 +264,7 @@ extern "C" int fn_80174CA4(CPlayerObject* self, CActor*, const CCollision& hit) 
     }
     SetCollides__6CActorFi(self, 0);
     if (hit.m_hasEdge || hit.m_edge >= 0) {
-        vector3 raw = fn_8011B180(&hit, hit.m_edge);
+        vector3 raw = TargetEdge__10CCollisionCFi(&hit, hit.m_edge);
         vector3 edge = raw;
         if (edge.Normalize()) {
             vector3 side = hit.Position() - self->m_position;

@@ -37,7 +37,7 @@ struct TimedValue {
 struct NumberVector;
 extern "C" {
 void fn_0x80229814(void* self, unsigned int count);
-void fn_802279AC(void* self, const int* first, const int* last);
+void assign__Q25x_std32vector_i_Q25x_std12allocator_i__FPCiPCi(void* self, const int* first, const int* last);
 void fn_0x802235C0(void* self, int flags);
 }
 struct NumberVector {
@@ -47,11 +47,11 @@ struct NumberVector {
     int* capacity;
     NumberVector(const NumberVector& other) : alloc(other.alloc), first(0), last(0), capacity(0) {
         fn_0x80229814(this, other.last - other.first);
-        fn_802279AC(this, other.first, other.last);
+        assign__Q25x_std32vector_i_Q25x_std12allocator_i__FPCiPCi(this, other.first, other.last);
     }
     NumberVector& operator=(const NumberVector& other) {
         if (this != &other)
-            fn_802279AC(this, other.first, other.last);
+            assign__Q25x_std32vector_i_Q25x_std12allocator_i__FPCiPCi(this, other.first, other.last);
         return *this;
     }
     ~NumberVector() { fn_0x802235C0(this, 2); }

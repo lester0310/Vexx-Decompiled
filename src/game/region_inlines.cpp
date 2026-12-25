@@ -15,7 +15,7 @@ void fn_80244840(void* vector, int flags) {
 
 extern "C" {
 // 0x802448DC (292 bytes)
-void fn_802448DC(PointerVector* self, unsigned int count) { self->reserveItems(count); }
+void reserve__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FUi(PointerVector* self, unsigned int count) { self->reserveItems(count); }
 }
 
 extern "C" {
@@ -80,9 +80,9 @@ PointerVector* fn_80244C1C(PointerVector* self) { return self->init(); }
 
 extern "C" {
 // 0x80244C44 (112 bytes)
-void fn_80244C44(PointerVector* self, void* const& value) {
+void push_back__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FRCP7CRegion(PointerVector* self, void* const& value) {
     if (self->capacity <= self->last)
-        fn_802448DC(self, self->size() + 1);
+        reserve__Q25x_std48vector_P7CRegion_Q25x_std20allocator_P7CRegion__FUi(self, self->size() + 1);
     new (reinterpret_cast<x_std_PlacementNewDummy*>(self->last)) Pointer(value);
     ++self->last;
 }

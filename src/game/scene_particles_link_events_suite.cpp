@@ -2917,9 +2917,9 @@ public:
 };
 
 void SetFlags__4CFogFUi(CFogState*, unsigned int);
-void fn_8012626C(CFogState*, float nearDistance, float farDistance); // CFog::SetDesiredDistances
-void fn_80126250(CFogState*, float thickness);                       // CFog::SetDesiredThickness
-void fn_801262D4(CFogState*, LinkColor color);                       // CFog::SetDesiredColor
+void SetDesiredDistances__4CFogFff(CFogState*, float nearDistance, float farDistance); // CFog::SetDesiredDistances
+void SetDesiredThickness__4CFogFf(CFogState*, float thickness);                       // CFog::SetDesiredThickness
+void SetDesiredColor__4CFogF5color(CFogState*, LinkColor color);                       // CFog::SetDesiredColor
 
 // CLinkEventToChangeFog::Apply
 void CLinkEventToChangeFog::Apply(CActor*, CActor*, CActor* target) const {
@@ -2936,16 +2936,16 @@ void CLinkEventToChangeFog::Apply(CActor*, CActor*, CActor* target) const {
         SetFlags__4CFogFUi(fog, fog->flags & ~flags);
     }
     if (changes & 8) {
-        fn_8012626C(fog, nearDistance, fog->farDistance);
+        SetDesiredDistances__4CFogFff(fog, nearDistance, fog->farDistance);
     }
     if (changes & 0x10) {
-        fn_8012626C(fog, fog->nearDistance, farDistance);
+        SetDesiredDistances__4CFogFff(fog, fog->nearDistance, farDistance);
     }
     if (changes & 0x20) {
-        fn_80126250(fog, thickness);
+        SetDesiredThickness__4CFogFf(fog, thickness);
     }
     if (changes & 0x40) {
-        fn_801262D4(fog, color);
+        SetDesiredColor__4CFogF5color(fog, color);
     }
 }
 }
@@ -3690,8 +3690,8 @@ struct LightningIterator {
     void operator++() { node = node->next; }
 };
 extern char lbl_8030A060[];                                              // CLightning::instances
-void fn_8022DBD4(LightningIterator*, ...);                               // x_std::list::begin
-void fn_8022DBE4(LightningIterator*, ...);                               // x_std::list::end
+void begin__Q25x_std54list_P10CLightning_Q25x_std24allocator_P10CLightning__Fv(LightningIterator*, ...);                               // x_std::list::begin
+void end__Q25x_std54list_P10CLightning_Q25x_std24allocator_P10CLightning__Fv(LightningIterator*, ...);                               // x_std::list::end
 CLightning* fn_800E1C88(const char* name, const char* type, const char* tag);
 void fn_800E1E9C(CLightning*, CActor* from, CActor* to);                 // CLightning::SetActors
 void fn_800E1EDC(CLightning*, int low, int high);                        // CLightning::SetSpawnedBranchLifetimeRange
@@ -3706,8 +3706,8 @@ void fn_8006A884(const CLightningLinkEvent* self, CActor*, CActor* source, CActo
         if (!self->start) {
             LightningIterator it, end;
             char* instances = lbl_8030A060;
-            fn_8022DBD4(&it, instances);
-            fn_8022DBE4(&end, instances);
+            begin__Q25x_std54list_P10CLightning_Q25x_std24allocator_P10CLightning__Fv(&it, instances);
+            end__Q25x_std54list_P10CLightning_Q25x_std24allocator_P10CLightning__Fv(&end, instances);
             while (it != end) {
                 CLightning* lightning = *it;
                 if (target == __opP6CActor__Ct8safe_ptr1Z6CActor(&lightning->from)) {

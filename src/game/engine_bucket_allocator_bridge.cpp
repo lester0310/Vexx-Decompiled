@@ -38,8 +38,8 @@ void fn_80208410(int, void (*)(const char*));
 void CMemoryBucket_ShowStats(CMemoryBucket*, int, void (*)(const char*));
 void __dt__20CSmallBlockAllocator(CSmallBlockAllocator*, int);
 void __dt__8CPosTypeFv(void*);
-void fn_80207A90(CMemoryBucket*, int);
-void fn_80126214(void*, int);
+void __dt__13CMemoryBucketFv(CMemoryBucket*, int);
+void __dt__4CFogFv(void*, int);
 void __dt__6CActorFv(void*, int);
 extern char lbl_802AB6D8[];
 void __dt__10CLinkCauseFv(char*, int);
@@ -73,7 +73,7 @@ void fn_8024F95C(BucketPool* self, int flags) {
     }
     for (unsigned int i = 0; i < self->count; ++i) {
         if (self->buckets[i])
-            fn_80207A90(self->buckets[i], 3);
+            __dt__13CMemoryBucketFv(self->buckets[i], 3);
         self->buckets[i] = 0;
     }
     if (self->buckets)
@@ -85,7 +85,7 @@ void fn_8024F95C(BucketPool* self, int flags) {
 
 void fn_8024FA30(char* self, int flags) {
     *reinterpret_cast<char**>(self + 608) = lbl_802AB6D8;
-    fn_80126214(self + 664, 2);
+    __dt__4CFogFv(self + 664, 2);
     textAt(self, 660).Free();
     textAt(self, 648).Free();
     textAt(self, 644).Free();

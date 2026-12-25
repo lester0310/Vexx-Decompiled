@@ -365,7 +365,7 @@ static inline PerfVec operator-(const PerfVec& a, const PerfVec& b) {
 
 extern "C" {
     extern PerfVec perf_build_angles(const void*) __asm__("BuildAngles__15CSchizoRotationFRC10quaternion");
-    extern PerfVec perf_collision_slide(const void*) __asm__("fn_8011A9FC");
+    extern PerfVec perf_collision_slide(const void*) __asm__("BouncedMovement__10CCollisionCFv");
     extern void AddPhysics__6CActorFv(void*);
 }
 

@@ -38,6 +38,6 @@ void fn_801F4344(Argument0_fn_801F4344* argument0, int argument1) {
     }
     fn_801F5AEC(lbl_802A7E40);
     x_printf__FPCce(lbl_80287F30);
-    fn_80218968(argument0, argument1);
+    __dt__14CShimmerEffectFv(argument0, argument1);
 }
 }

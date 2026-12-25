@@ -79,10 +79,10 @@ void fn_8015832C(CLevelEntryTask* self, int flags) {
 }
 
 // 0x80158384 (52 bytes): CLevelEntryTasks::CLevelEntryTasks
-CLevelEntryTasks* fn_80158384(CLevelEntryTasks* self) { return new (self) CLevelEntryTasks; }
+CLevelEntryTasks* __ct__16CLevelEntryTasksFv(CLevelEntryTasks* self) { return new (self) CLevelEntryTasks; }
 
 // 0x801583B8 (76 bytes): CLevelEntryTasks::~CLevelEntryTasks
-void fn_801583B8(CLevelEntryTasks* self, int flags) {
+void __dt__16CLevelEntryTasksFv(CLevelEntryTasks* self, int flags) {
     fn_801584DC(self);
     self->~CLevelEntryTasks();
     if (flags & 1) operator delete(self);

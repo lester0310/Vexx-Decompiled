@@ -75,7 +75,7 @@ int fn_8011A7EC() { return 1; }
 void fn_8011A838(CCameraVectorBehavior* self);
 
 void* fn_8011A7F4(CCameraVectorBehavior* self, const char* a, const char* b, const char* c) {
-    fn_80116A0C(self, a, b, c);
+    __ct__15CCameraBehaviorFPCcPCcPCc(self, a, b, c);
     SetVirtualFunctions(self, lbl_802B0CE8);
     fn_8011A838(self);
     return self;

@@ -294,7 +294,7 @@ float fn_801F5AEC(Data_lbl_802A7E40*);
 void fn_801F6D08();
 void fn_801F6D4C(Data_lbl_802A7E40*);
 void fn_801F6D5C(Data_lbl_802A7E40*);
-void fn_80218968(Argument0_fn_801F4344*, int);
+void __dt__14CShimmerEffectFv(Argument0_fn_801F4344*, int);
 void x_printf__FPCce(const char*, ...);
 int fn_801F070C(MinigameAi* self);
 int fn_801F08D8(AiChaseMode* self, MinigameAi* ai);

@@ -44,7 +44,7 @@ void fn_801CFA54(CSimpleAnimations** self, int flags) {
 // 0x801CFAA4 (196 bytes)
 int fn_801CFAA4(CSimpleAnimations** self, int actor, int animation, float speed, int flags) {
     if (!*self) {
-        CSimpleAnimations* animations = fn_8020D034(operator new(32));
+        CSimpleAnimations* animations = __ct__17CSimpleAnimationsFv(operator new(32));
         if (*self)
             fn_8020D0B0(*self, 3);
         *self = animations;

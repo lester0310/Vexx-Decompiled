@@ -18,8 +18,8 @@ IntVector* fn_8024640C(IntVector* self) { return self->init(); }
 }
 
 extern "C" {
-// 0x80246434 (156 bytes): fn_80246434
-void fn_80246434(x_std::vector<Item8>* self, int flags) {
+// 0x80246434 (156 bytes): __dt__Q25x_std64vector_15CMaterialChange_Q25x_std28allocator_15CMaterialChange__Fv
+void __dt__Q25x_std64vector_15CMaterialChange_Q25x_std28allocator_15CMaterialChange__Fv(x_std::vector<Item8>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);

@@ -5,7 +5,7 @@ extern "C" {
 int FollowBehavior__13CJinxedCameraCFv(void*);
 void fn_8011A208(void*);
 void* fn_80215558(unsigned int);
-void* fn_8020F0EC(void*, const char*, int, int);
+void* __ct__25CFreeFollowCameraBehaviorFPCcPCcPCc(void*, const char*, int, int);
 void link__t8safe_ptr1Z6CActorP6CActor(void*, void*);
 void* __opP6CActor__Ct8safe_ptr1Z6CActor(const void*);
 void SpawnActor__6CLevelFP6CActorP6CActor(void*, void*, void*);
@@ -38,7 +38,7 @@ void fn_801AB340(void* self) {
     if ((FollowBehavior__13CJinxedCameraCFv(*(void**)(p + 0x58)) & 0x10) == 0) {
         char* sp = p + 0x7A4;
         void* mem = fn_80215558(0x720);
-        void* actor = fn_8020F0EC(mem, lbl_80280EF0, 0, 0);
+        void* actor = __ct__25CFreeFollowCameraBehaviorFPCcPCcPCc(mem, lbl_80280EF0, 0, 0);
         link__t8safe_ptr1Z6CActorP6CActor(sp, actor);
         void* level = *(void**)(p + 0x58);
         void* spawned = __opP6CActor__Ct8safe_ptr1Z6CActor(sp);

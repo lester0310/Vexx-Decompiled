@@ -323,7 +323,7 @@ extern float lbl_802A7A40;        // 2.85f
 extern CRange lbl_8031E3A0;
 extern vector3 lbl_8031E410;      // the origin
 
-void fn_8011B008(CCollision*, int, int);
+void Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(CCollision*, int, int);
 void SetRotations__6CActorFfff(CActor*, float, float, float);
 void SetRotations__6CActorFRC7radian3(CActor*, const radian3&);
 void SetPosition__6CActorFRC7vector3(CActor*, const vector3&);
@@ -361,7 +361,7 @@ void SetHealthInHistory__13CPlayerObjecti(CPlayerObject*, int);
 // Prepares the player for a level: history items, entrance point, physics, inventory and health.
 extern "C" void Setup__13CPlayerObjectFv(CPlayerObject* self) {
     CGame* game = _g_JinxedGame;
-    fn_8011B008(&self->m_ground, 0, 0);
+    Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(&self->m_ground, 0, 0);
     self->m_14384 = self;
     float heading = self->Rotations().y;
     SetRotations__6CActorFfff(self, lbl_80279E9C, heading, lbl_80279E9C);

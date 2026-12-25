@@ -84,9 +84,9 @@ int* fn_0x8022DBA8(char* self) { return reinterpret_cast<int*>(*reinterpret_cast
 
 const float& fn_0x8022DBB4(const float& a, const float& b) { return b < a ? b : a; }
 
-Handle fn_8022DBD4(const Link* source) { return Handle(source->next); }
+Handle begin__Q25x_std54list_P10CLightning_Q25x_std24allocator_P10CLightning__Fv(const Link* source) { return Handle(source->next); }
 
-void fn_8022DBE4(int** self, char* list) { *self = reinterpret_cast<int*>(list + 8); }
+void end__Q25x_std54list_P10CLightning_Q25x_std24allocator_P10CLightning__Fv(int** self, char* list) { *self = reinterpret_cast<int*>(list + 8); }
 
 void fn_0x8022DBF0() {}
 
@@ -96,7 +96,7 @@ void fn_8022DBF4(x_std::vector<int>* self, int flags) {
         __builtin_delete(self);
 }
 
-x_std::vector<int>* fn_8022DC90(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std52vector_P9CMaterial_Q25x_std22allocator_P9CMaterial__FRCQ25x_std22allocator_P9CMaterial_(x_std::vector<int>* self) { return self->init(); }
 
 void fn_8022DCB8(x_std::vector<int>* self) { self->pop_back(); }
 

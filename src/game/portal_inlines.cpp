@@ -184,7 +184,7 @@ void fn_80244584(NodeList* self) {
 
 extern "C" {
 // 0x80244638 (40 bytes)
-PointerVector* fn_80244638(PointerVector* self) { return self->init(); }
+PointerVector* __ct__Q25x_std48vector_P7CPortal_Q25x_std20allocator_P7CPortal__FRCQ25x_std20allocator_P7CPortal_(PointerVector* self) { return self->init(); }
 }
 
 // 0x80244660 (52 bytes)

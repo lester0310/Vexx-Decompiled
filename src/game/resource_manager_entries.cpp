@@ -5,7 +5,7 @@
 
 extern "C" {
 void fn_0x80228524(x_std::vector<int>*, unsigned int);
-void fn_80229938(x_std::vector<NameText>*, unsigned int);
+void reserve__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__FUi(x_std::vector<NameText>*, unsigned int);
 void fn_0x80229814(x_std::vector<int>*, unsigned int);
 void fn_80228B6C(x_std::vector<HandleA>*, unsigned int);
 void fn_80228CAC(x_std::vector<HandleB>*, unsigned int);
@@ -15,7 +15,7 @@ void fn_0x80226DE0(x_std::vector<HandleA>*, unsigned int, unsigned int);
 void fn_0x8022711C(x_std::vector<HandleB>*, unsigned int, unsigned int);
 void fn_0x80227458(x_std::vector<HandleC>*, unsigned int, unsigned int);
 void fn_0x80223F20(x_std::vector<HandleD>*, unsigned int, unsigned int);
-void fn_80227A18(x_std::vector<Pair>*);
+void clear__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__Fv(x_std::vector<Pair>*);
 void* fn_80138710(unsigned int, const char*, int);
 void __dt__8CPosTypeFv(void*);
 void fn_80227E2C(NamedListsVector*);
@@ -30,11 +30,11 @@ void fn_802296D4(x_std::vector<HandleD>* self, unsigned int count) { self->reser
 
 void fn_0x80229814(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_80229938(x_std::vector<NameText>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__FUi(x_std::vector<NameText>* self, unsigned int count) { self->reserve(count); }
 
 void fn_0x80229A78(NamedListsVector* self, unsigned int count) { self->reserve(count); }
 
-int fn_80229BA0(int** self) { return (*self)[-2]; }
+int size__Q25x_std6stringCFv(int** self) { return (*self)[-2]; }
 
 void fn_0x80229BAC(ResourceTable* self, unsigned int index) { self->Release(index); }
 
@@ -107,7 +107,7 @@ void fn_0x8022A1FC(x_std::vector<int>* self, const int& value) {
 }
 
 void fn_0x8022A26C(x_std::vector<Pair>* self, int flags) {
-    fn_80227A18(self);
+    clear__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__Fv(self);
     x_std::deallocate(self->first);
     if (flags & 1)
         __builtin_delete(self);
@@ -123,7 +123,7 @@ void fn_0x8022A300(NamedListsVector* self, const NamedLists& value) {
 
 void fn_0x8022A37C(x_std::vector<NameText>* self, const NameText& value) {
     if (self->capacity <= self->last)
-        fn_80229938(self, self->size() + 1);
+        reserve__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__FUi(self, self->size() + 1);
     self->append(value);
 }
 
@@ -153,13 +153,13 @@ void fn_0x8022A5C0(x_std::vector<HandleD>* self) { self->pop_back(); }
 
 void fn_0x8022A5F4(x_std::vector<int>* self) { self->pop_back(); }
 
-void fn_8022A604(x_std::vector<HandleA>* self, const HandleA& value) {
+void push_back__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FRC26TResourceHandle_8x_bitmap_(x_std::vector<HandleA>* self, const HandleA& value) {
     if (self->capacity <= self->last)
         fn_80228B6C(self, self->size() + 1);
     self->append(value);
 }
 
-void fn_8022A68C(x_std::vector<HandleB>* self, const HandleB& value) {
+void push_back__Q25x_std108vector_37TResourceHandle_18CGeometryResources__Q25x_std50allocator_37TResourceHandle_18CGeometryResources___FRC37TResourceHandle_18CGeometryResources_(x_std::vector<HandleB>* self, const HandleB& value) {
     if (self->capacity <= self->last)
         fn_80228CAC(self, self->size() + 1);
     self->append(value);
@@ -171,7 +171,7 @@ void push_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q2
     self->append(value);
 }
 
-void fn_8022A79C(x_std::vector<HandleD>* self, const HandleD& value) {
+void push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(x_std::vector<HandleD>* self, const HandleD& value) {
     if (self->capacity <= self->last)
         fn_802296D4(self, self->size() + 1);
     self->append(value);

@@ -73,7 +73,7 @@ void fn_80223C78(x_std::vector<int>* self, const int& value) {
     self->append(value);
 }
 
-x_std::vector<int>* fn_80223CE8(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std50vector_P8CHistory_Q25x_std21allocator_P8CHistory__FRCQ25x_std21allocator_P8CHistory_(x_std::vector<int>* self) { return self->init(); }
 
 void fn_80223D10(x_std::vector<int>* self) { self->pop_back(); }
 

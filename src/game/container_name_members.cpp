@@ -35,7 +35,7 @@ void ignore_arena_count__FRCUi() {}
 
 void UNREF__FRCUi() {}
 
-void fn_80221D78(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std56vector_P10CLinkEvent_Q25x_std24allocator_P10CLinkEvent__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
 void fn_80221E9C(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
@@ -43,7 +43,7 @@ void fn_80221FC0(x_std::vector<int>* self, unsigned int count) { self->reserve(c
 
 void fn_802220E4(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_80222208(x_std::vector<int>* self, int flags) {
+void __dt__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__Fv(x_std::vector<int>* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);

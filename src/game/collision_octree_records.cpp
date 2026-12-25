@@ -117,7 +117,7 @@ void Build__Q215CollisionOctree7CBoundsRCQ215CollisionOctree7CBounds7COctant(Bou
 }
 
 // 0x8011D854
-void fn_8011D854(Face* self, const PackedFace& packed, const vector3* vertices) {
+void Load__Q215CollisionOctree5CFaceFRCQ220CCollisionFileFormat11CFaceFormatPC7vector3(Face* self, const PackedFace& packed, const vector3* vertices) {
     for (int i = 0; i < 3; ++i)
         self->m_vertices[i] = &vertices[packed.VertexIndex(i)];
     vector3 a = *self->m_vertices[1] - *self->m_vertices[0];

@@ -2,7 +2,7 @@ extern "C" {
 extern void* lbl_802B21D8;
 void* fn_800DDBB0(void* self);
 
-void* fn_80159D08(void* self)
+void* __ct__10CVexxDeityFPCcPCc(void* self)
 {
     fn_800DDBB0(self);
     *(void**)((char*)self + 0x260) = &lbl_802B21D8;

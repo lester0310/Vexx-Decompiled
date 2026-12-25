@@ -482,7 +482,7 @@ extern "C" {
 extern const void* const lbl_802AFC40[]; // virtual functions of CCameraBehavior
 void* __nw__FUi(unsigned int size);
 void __dt__6CActorFv(void* self, int flags);
-void* fn_80116A0C(void* self, const char* a, const char* b, const char* c); // CCameraBehavior::CCameraBehavior
+void* __ct__15CCameraBehaviorFPCcPCcPCc(void* self, const char* a, const char* b, const char* c); // CCameraBehavior::CCameraBehavior
 int fn_80116B48(void* self, CTextFileParser* parser);                      // CCameraBehavior::ParseProperty
 int GetProperty__15CTextFileParserFPvPC9CProperty(CTextFileParser* parser, void* object, const void* properties);
 }

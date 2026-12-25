@@ -117,7 +117,7 @@ float Radius__C16CCollisionOctree(Octree*);
 float SignedDistanceToBoundary__C16CCollisionOctreeRC7vector3(Octree*, const Vec3*);
 void Render__C16CCollisionOctreeG5color(Octree*, Color);
 int fn_800B5188(SphereHit*, const Vec3*, const Vec3*, const Vec3*, float);
-void fn_8011B008(Collision*, const void*, int);
+void Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(Collision*, const void*, int);
 void fn_80124E74(const Vec3&, const Vec3&, Color, float);
 float x_sqrt__Ff(float);
 
@@ -277,10 +277,10 @@ int fn_801231F8(CollisionPart* self, Collision* collision, const Vec3* start, co
     Vec3 center(0.0f, 0.0f, 0.0f);
     int found = fn_800B5188(&hit, start, motion, &center, self->radius + radius);
     if (found) {
-        fn_8011B008(collision, &hit, 0);
+        Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(collision, &hit, 0);
         bool into = isMovingInto(*start, *motion, center);
         if (into)
-            fn_8011B008(collision, collision->source, 0);
+            Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(collision, collision->source, 0);
         found = into;
     }
     return found;

@@ -11,10 +11,10 @@ extern char lbl_802BCBD8[];
 extern char lbl_802BF200[];
 extern char lbl_802C06E8[];
 
-void fn_801CF80C(void*);
+void __ct__9CCreatureFPCcPCcPCc(void*);
 void fn_80254CC8(void*, void*);
 int fn_80254E00(void*, int, void*, void*);
-void fn_8023F044(void*, void*);
+void __ct__17safe_ptr_6CActor_FP6CActor(void*, void*);
 
 void* fn_801BC018(void* self, void* arg2, void* arg3, void* arg4) {
     (void)arg2;
@@ -24,7 +24,7 @@ void* fn_801BC018(void* self, void* arg2, void* arg3, void* arg4) {
     int buf[6];
     int* pp0 = buf + 2;
 
-    fn_801CF80C(self);
+    __ct__9CCreatureFPCcPCcPCc(self);
     do { } while (0);
     *reinterpret_cast<void**>(p + 0x260) = lbl_802C06E8;
 
@@ -63,7 +63,7 @@ void* fn_801BC018(void* self, void* arg2, void* arg3, void* arg4) {
 
     *reinterpret_cast<int*>(p + 0x620) = 0;
     *reinterpret_cast<int*>(p + 0x624) = 0;
-    fn_8023F044(p + 0x628, 0);
+    __ct__17safe_ptr_6CActor_FP6CActor(p + 0x628, 0);
     *reinterpret_cast<int*>(p + 0x634) = 1;
     *reinterpret_cast<int*>(p + 0x638) = 1;
     *reinterpret_cast<int*>(p + 0x63C) = 0;

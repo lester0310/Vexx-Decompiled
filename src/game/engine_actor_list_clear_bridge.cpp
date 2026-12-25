@@ -109,8 +109,8 @@ static inline void clear_particles(ParticleList* list) {
 }
 
 extern "C" {
-// 0x8023EAEC (72 bytes): fn_8023EAEC
-void fn_8023EAEC(ActorLinkNode* self, int deleteFlags) {
+// 0x8023EAEC (72 bytes): __dt__22safe_ptr_base_6CActor_Fv
+void __dt__22safe_ptr_base_6CActor_Fv(ActorLinkNode* self, int deleteFlags) {
     ActorLinkNode* node = self->next;
     while (node != self) {
         node->owner = 0;

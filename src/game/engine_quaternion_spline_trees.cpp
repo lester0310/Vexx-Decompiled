@@ -411,8 +411,8 @@ int* fn_802306B0(int* first, int* last, const int& value);
 x_std::vector<int>* fn_802306E4(x_std::vector<int>* self);
 int* fn_8023070C(x_std::vector<int>* self, int* position);
 void fn_802307A0(x_std::vector<int>* self, int flags);
-void fn_8023083C(x_std::vector<int>* self, unsigned int count);
-void fn_80230960(x_std::vector<int>* self, const int& value);
+void reserve__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__FUi(x_std::vector<int>* self, unsigned int count);
+void push_back__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__FRCPQ215CPostProcessing17CFullscreenEffect(x_std::vector<int>* self, const int& value);
 x_std::vector<int>* __ct__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__FRCQ25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect_(x_std::vector<int>* self);
 void fn_0x802309F8(x_std::vector<int>* self);
 int* fn_80230A08(x_std::vector<int>* self, int* position);
@@ -540,25 +540,25 @@ bool empty__Q25x_std68list_P17CSwooshDefinition_Q25x_std31allocator_P17CSwooshDe
 void fn_80239198(x_std::list<int>* self);
 void fn_8023920C(x_std::list<int>* self, int flags);
 int* fn_802392B4(x_std::list<int>* self);
-void fn_802392C0(x_std::list<SwooshPoint>* self, int flags);
+void __dt__Q25x_std46list_8CPosType_Q25x_std20allocator_8CPosType__Fv(x_std::list<SwooshPoint>* self, int flags);
 x_std::list<int>::iterator begin__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__Fv(x_std::list<int>* self);
 x_std::list<int>::iterator end__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__Fv(x_std::list<int>* self);
 unsigned int size__Q25x_std46list_8CPosType_Q25x_std20allocator_CFv(const x_std::list<int>* self);
-x_std::list<int>::iterator fn_802393A8(x_std::list<int>* self, x_std::list<int>::iterator position);
-ListHeader* fn_80239434(ListHeader* self);
-x_std::list<int>::iterator fn_8023946C(x_std::list<int>* self);
+x_std::list<int>::iterator erase__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__FQ35x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__8iterator(x_std::list<int>* self, x_std::list<int>::iterator position);
+ListHeader* __ct__Q25x_std46list_8CPosType_Q25x_std20allocator_8CPosType__FRCQ25x_std20allocator_8CPosType_(ListHeader* self);
+x_std::list<int>::iterator end__Q25x_std46list_8CPosType_Q25x_std20allocator_8CPosType__Fv(x_std::list<int>* self);
 int* back__Q25x_std46list_8CPosType_Q25x_std20allocator_8CPosType__Fv(x_std::list<int>* self);
 void PushPoint__7CSwooshFRQ25x_std46list_8CPosType_Q25x_std20allocator_8CPosType__R8CPosType(x_std::list<Bytes120>* self, const Bytes120& value);
-x_std::list<int>::iterator fn_80239554(x_std::list<int>* self);
-x_std::list<SwooshPoint>::iterator fn_80239564(x_std::list<SwooshPoint>* self,
+x_std::list<int>::iterator begin__Q25x_std46list_8CPosType_Q25x_std20allocator_8CPosType__Fv(x_std::list<int>* self);
+x_std::list<SwooshPoint>::iterator erase__Q25x_std46list_8CPosType_Q25x_std20allocator_8CPosType__FQ35x_std46list_8CPosType_Q25x_std20allocator_8CPosType__8iterator(x_std::list<SwooshPoint>* self,
         x_std::list<SwooshPoint>::iterator position);
 void UNREF__FRC8CPosType();
-ListHeader* fn_80239610(ListHeader* self);
-bool fn_80239648(const x_std::list<int>* self);
-void fn_80239658(x_std::list<int>* self);
-void fn_802396CC(x_std::list<int>* self, int flags);
-int* fn_80239774(x_std::list<int>* self);
-void fn_80239780(x_std::list<int>* self, const int& value);
+ListHeader* __ct__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__FRCQ25x_std20allocator_P7CSwoosh_(ListHeader* self);
+bool empty__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__CFv(const x_std::list<int>* self);
+void pop_front__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__Fv(x_std::list<int>* self);
+void __dt__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__Fv(x_std::list<int>* self, int flags);
+int* front__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__Fv(x_std::list<int>* self);
+void push_back__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__FRCP7CSwoosh(x_std::list<int>* self, const int& value);
 bool fn_80239810(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data);
 void fn_802398E4(x_std::vector<ResourceEntry>* self);
 TableParts* fn_80239928(TableParts* self, void* loader, unsigned int count, void* receive);
@@ -729,11 +729,11 @@ void fn_802307A0(x_std::vector<int>* self, int flags) {
         __builtin_delete(self);
 }
 
-void fn_8023083C(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
+void reserve__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__FUi(x_std::vector<int>* self, unsigned int count) { self->reserve(count); }
 
-void fn_80230960(x_std::vector<int>* self, const int& value) {
+void push_back__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__FRCPQ215CPostProcessing17CFullscreenEffect(x_std::vector<int>* self, const int& value) {
     if (self->capacity <= self->last)
-        fn_8023083C(self, self->size() + 1);
+        reserve__Q25x_std108vector_PQ215CPostProcessing17CFullscreenEffect_Q25x_std50allocator_PQ215CPostProcessing17CFullscreenEffect__FUi(self, self->size() + 1);
     self->append(value);
 }
 
@@ -1353,7 +1353,7 @@ int* fn_802392B4(x_std::list<int>* self) {
     return &static_cast<x_std::list<int>::node*>(static_cast<void*>(self->root.next))->value;
 }
 
-void fn_802392C0(x_std::list<SwooshPoint>* self, int flags) {
+void __dt__Q25x_std46list_8CPosType_Q25x_std20allocator_8CPosType__Fv(x_std::list<SwooshPoint>* self, int flags) {
     self->clear();
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
@@ -1371,13 +1371,13 @@ unsigned int size__Q25x_std46list_8CPosType_Q25x_std20allocator_CFv(const x_std:
     return self->count;
 }
 
-x_std::list<int>::iterator fn_802393A8(x_std::list<int>* self, x_std::list<int>::iterator position) {
+x_std::list<int>::iterator erase__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__FQ35x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__8iterator(x_std::list<int>* self, x_std::list<int>::iterator position) {
     return self->eraseLink(position.position);
 }
 
-ListHeader* fn_80239434(ListHeader* self) { return self->init(); }
+ListHeader* __ct__Q25x_std46list_8CPosType_Q25x_std20allocator_8CPosType__FRCQ25x_std20allocator_8CPosType_(ListHeader* self) { return self->init(); }
 
-x_std::list<int>::iterator fn_8023946C(x_std::list<int>* self) { return self->end(); }
+x_std::list<int>::iterator end__Q25x_std46list_8CPosType_Q25x_std20allocator_8CPosType__Fv(x_std::list<int>* self) { return self->end(); }
 
 int* back__Q25x_std46list_8CPosType_Q25x_std20allocator_8CPosType__Fv(x_std::list<int>* self) {
     return &static_cast<x_std::list<int>::node*>(static_cast<void*>(self->root.previous))->value;
@@ -1387,32 +1387,32 @@ void PushPoint__7CSwooshFRQ25x_std46list_8CPosType_Q25x_std20allocator_8CPosType
     self->push_back(value);
 }
 
-x_std::list<int>::iterator fn_80239554(x_std::list<int>* self) { return self->begin(); }
+x_std::list<int>::iterator begin__Q25x_std46list_8CPosType_Q25x_std20allocator_8CPosType__Fv(x_std::list<int>* self) { return self->begin(); }
 
-x_std::list<SwooshPoint>::iterator fn_80239564(x_std::list<SwooshPoint>* self,
+x_std::list<SwooshPoint>::iterator erase__Q25x_std46list_8CPosType_Q25x_std20allocator_8CPosType__FQ35x_std46list_8CPosType_Q25x_std20allocator_8CPosType__8iterator(x_std::list<SwooshPoint>* self,
         x_std::list<SwooshPoint>::iterator position) {
     return self->eraseLink(position.position);
 }
 
 void UNREF__FRC8CPosType() {}
 
-ListHeader* fn_80239610(ListHeader* self) { return self->init(); }
+ListHeader* __ct__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__FRCQ25x_std20allocator_P7CSwoosh_(ListHeader* self) { return self->init(); }
 
-bool fn_80239648(const x_std::list<int>* self) { return self->count == 0; }
+bool empty__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__CFv(const x_std::list<int>* self) { return self->count == 0; }
 
-void fn_80239658(x_std::list<int>* self) { self->pop_front(); }
+void pop_front__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__Fv(x_std::list<int>* self) { self->pop_front(); }
 
-void fn_802396CC(x_std::list<int>* self, int flags) {
+void __dt__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__Fv(x_std::list<int>* self, int flags) {
     self->clear();
     if (flags & 1)
         __dl__19CGameClassAllocatorPv(self);
 }
 
-int* fn_80239774(x_std::list<int>* self) {
+int* front__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__Fv(x_std::list<int>* self) {
     return &static_cast<x_std::list<int>::node*>(static_cast<void*>(self->root.next))->value;
 }
 
-void fn_80239780(x_std::list<int>* self, const int& value) { self->push_back(value); }
+void push_back__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__FRCP7CSwoosh(x_std::list<int>* self, const int& value) { self->push_back(value); }
 
 bool fn_80239810(ResourceTable* self, unsigned int index, void (**callback)(void*), void** data) {
     RequestIterator it = findRequest(self->requests.root.next, &self->requests.root, index);

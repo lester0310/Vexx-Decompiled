@@ -769,7 +769,7 @@ void fn_800FCB20(void* stream, MorphTable*, void* targets, float weight, int lay
 matrix4 fn_802213BC(const matrix4&, const matrix4&);
 void fn_802296D4(x_std::vector<HandleD>*, unsigned int);
 HandleD fn_80229600(ResourceTable*, const char*);
-void fn_8022A79C(x_std::vector<HandleD>*, const HandleD&);
+void push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(x_std::vector<HandleD>*, const HandleD&);
 int fn_802461C4(ResourceTable*, const char*);
 void fn_802092D4(CDynamicMeshBase*);
 void fn_80209D04(CDynamicMeshBase*);
@@ -1396,7 +1396,7 @@ void fn_8020BA30(CDynamicMeshBase* self, const x_std::vector<StreamFileName>* fi
         char path[260];
         GetDataFileName__5CGameCFPCcPc(_g_Game, FileAt(*files, i).name, path);
         if (fn_802461C4(lbl_802A6288, path) || _STDIO_FileExists(path))
-            fn_8022A79C(&self->resource->morphs, fn_80229600(lbl_802A6288, path));
+            push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(&self->resource->morphs, fn_80229600(lbl_802A6288, path));
         else
             LogWarning__5CGameFPCce(_g_Game, "Could not load MorphExpression: '%s' [%d]\n", path, i);
     }

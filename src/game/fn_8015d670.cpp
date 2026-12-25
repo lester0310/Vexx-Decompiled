@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - Span Area 1: fn_8015d670
 // Address: 0x8015D670 - 0x8015D888 (size 0x218)
-// Symbol: fn_8015D670 (PS2 suggestion: CLoadingScreen::CLoadingScreen())
+// Symbol: __ct__14CLoadingScreenFv (PS2 suggestion: CLoadingScreen::CLoadingScreen())
 
 struct VFn {
     short adj;
@@ -51,7 +51,7 @@ void ENG_GetResolution__FRiRi(int&, int&);
 void SetZLimits__4viewff(void*, float, float);
 void SetViewport__4viewiiii(void*, int, int, int, int);
 
-LoadingScreen* fn_8015D670(LoadingScreen* self) {
+LoadingScreen* __ct__14CLoadingScreenFv(LoadingScreen* self) {
     fn_80208E2C(self, 0);
     self->vtbl = &lbl_802B30B8;
     __ct__4viewFv(self->view);

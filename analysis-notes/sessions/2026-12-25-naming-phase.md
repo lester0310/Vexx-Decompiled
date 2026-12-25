@@ -3,6 +3,56 @@
 Status: **approved by the project owner on 2026-12-24**, including renames in batches under the rules below. This lifts the rule "do not rename symbols in bulk" of `AGENTS.md`
 for this plan only; the first commit of the naming phase changes that sentence. Starts after the Fable run on the last open functions has ended and its work is in `main`.
 
+## Result of steps 0 to 2 (2026-12-25)
+
+This is the approved plan `2026-12-24-naming-plan.md`, committed under a new name because an uncommitted copy of that file is in the owner's checkout.
+
+| | Before | After |
+|---|---|---|
+| Functions with a real name | 1,581 of 10,715 | 2,608 of 10,715 |
+| Functions called `fn_XXXXXXXX` | 9,134 | 8,107 |
+| Exact functions | 10,698 | 10,698 |
+
+`main.dol` equals retail after every batch. The five functions gained that day come from the exceptions approved on `main`, not from the naming.
+
+**Names added: 1,027** of the 1,281 functions that the source named (the plan counted 1,278). 868 are `PS2` (691 high, 150 medium, 27 low) and 159 are `INFERRED`:
+the class or the library is known, but the method name or the argument types are ours. Low means: our source gives a name that the PS2 build has, but the code looks different and nobody read it again.
+
+**Tools** (`tools/names/`, tests in `tests/test_names.py`)
+
+- `mangle.py` converts the GCC spelling to the PS2 one. Checked against the pairs that existed before.
+- `rename.py` applies `names.tsv`. It does not touch `splits.txt` and `configure.py`: those hold unit names, which belong to step 6.
+- `verify_names.py` compares a name with the PS2 code. `--measure` before the renames, on 864 known pairs: "agrees" for 70.3% of the right partners
+  and for 0.8% of wrong partners of the same size. "unclear" means: read it.
+- `symfix.py` now accepts two spellings of one function in one object.
+
+**The 51 functions with more than one name:** 32 resolved, 19 open. In most cases one name used a stand-in class of one file (`LevelObject`, `ClockEvents`, `PortalObject`)
+and the other the real class (`CLevel`, `CCalculator`, `CPortalManager`), which the PS2 build and the matcher confirm. The open ones are nearly all small copies of
+`x_std::vector` functions, whose code is the same for every element type.
+
+**Found on the way**
+
+- dtk knows some SDK functions by name. After `DVDGetDriveStatus` got its name, dtk renamed `OSDisableInterrupts`, `OSRestoreInterrupts` and four data objects in `symbols.txt`
+  itself, and the link failed with code 99. So check `git diff config/GJXP51/symbols.txt` after each build. For the SDK functions this is useful evidence.
+- The class that our source calls `CLightManager` at 0x800708D8-0x80070C20 is `CAmbientVolumeManager`. The real `CLightManager` is at 0x800DE324-0x800E0CF4. The source still has to follow.
+
+### Functions of step 2 that keep their address (254)
+
+- **The class in our source is a stand-in, or a template name is not complete (no allocator) (195):** 80052B60, 80070C20, 800711DC, 80079B30, 8007A440, 8007B84C, 8007BCB0, 8008459C, 80084628, 800AAA80, 800AD76C, 800B3BB0, 800D8A10, 800D8EB8, 800E8090, 800EC2D4, 800EC828, 800EC8A8, 800F3958, 800FB484, 80101CFC, 80101E18, 8010E164, 8010F338, 80113490, 80123B10, 80123F84, 80123FA0, 80123FC0, 8012595C, 80125990, 80126F20, 801592F0, 80159328, 80163EFC, 8019B670, 8019E768, 801A001C, 80203F88, 8020860C, 80216ABC, 80218D2C, 80218DE8, 80219124, 8021914C, 8021917C, 802191B0, 802191B4, 802191C0, 802191DC, 80222F10, 80222FF0, 80223058, 802239A4, 80223A48, 80223C78, 80223D10, 802240B4, 80224150, 802241EC, 80224288, 80224324, 802243C0, 8022587C, 802258DC, 80225914, 8022593C, 80225974, 8022599C, 802259D4, 80225A34, 80225A5C, 80225AE8, 80226A14, 80226A3C, 802290EC, 80229600, 8022A0DC, 8022A13C, 8022A8C0, 8022DBF4, 8022DE9C, 8022F230, 8022F29C, 8022F308, 8022F3A4, 802305F8, 802307A0, 80230A08, 80230B04, 80230CC4, 80230CFC, 80230D24, 80230DCC, 802315B8, 80233D40, 80233DF4, 802340C4, 80234200, 8023502C, 8023586C, 8023619C, 802361C4, 80238E5C, 80239104, 8023D884, 8023DA40, 8023EC28, 8023EEE4, 8023F57C, 8023F618, 8023F74C, 8023F99C, 8023F9C4, 8023FE54, 8023FEF0, 80241784, 802417AC, 802417D4, 802417FC, 802418D8, 80241944, 80241954, 80241964, 802419F0, 80241A00, 80241B38, 80241C4C, 80241CFC, 80241EE4, 8024213C, 8024227C, 80242318, 802424D8, 80242820, 802428E4, 8024290C, 8024335C, 8024342C, 8024359C, 802435E4, 80243674, 802437B4, 80243D6C, 80243F2C, 80244230, 8024443C, 802444DC, 8024454C, 80244840, 80244C1C, 80244CB4, 80244D50, 80244EAC, 802451C4, 80245328, 802454F4, 80245598, 80245A34, 80245B58, 80245D2C, 80246370, 80246570, 80246CD4, 80247550, 80247728, 802477E8, 8024783C, 80247928, 80247998, 8024BAB4, 8024C4C4, 8024CB50, 8024D4F0, 8024DA48, 8024E274, 8024E3C4, 8024E458, 8024E92C, 8024EA6C, 8024EC3C, 8024EF44, 8024F284, 8024F35C, 8024F544, 8024F5B4, 80252244, 802524CC, 80255730, 802565D4, 80256B34, 80256B6C, 80256B7C, 80256BA0, 80256EDC
+- **Our name says nothing (`Slot2`, `Virtual64`) or disagrees with the matcher (28):** 80076B18, 80076B20, 80076B28, 80076B30, 80076B38, 8009DC00, 8009DC08, 8009DC10, 8009DD90, 8009DDA0, 80110ED8, 80110EE0, 80110EF4, 80110EFC, 80143180, 80147D2C, 80147D58, 80200450, 80200C74, 80201E30, 80201E34, 80204658, 80204678, 80218C5C, 80218C60, 80218C68, 80218C6C, 80218D28
+- **Plain names or function templates that `mangle.py` does not convert (14):** 8000511C, 80117748, 80117A20, 8011843C, 8011A498, 80203F48, 8023F010, 80243870, 802438DC, 80243FC8, 80244404, 80244464, 802477C8, 802525E8
+- **Single cases: contradicting evidence (6):** 80008508, 8003C3E8, 8007BB98, 800FBBE4, 8015A148, 80244524
+- **Empty functions of `CAmbientVolumeManager`; which is which is not proved (5):** 80070B74, 80070B78, 80070B7C, 80070B80, 80070B84
+- **Source and matcher disagree (5):** 801171C0, 801474B0, 80218A28, 8023F85C, 8023F8B8
+- **`DVDGetDriveStatus`: right name, but dtk then renames more by itself (see above) (1):** 80023B28
+
+### What step 3 needs
+
+1. The owner's go-ahead.
+2. A new run of `match_ps2_gc_functions.py`: the new names are fixed points for it. Measure its accuracy again with hidden names. `INFERRED` names do not count as evidence.
+3. More evidence for the matcher: classes, field offsets and the order inside a file. That is needed for the `x_std::vector` copies above.
+4. No other session may change sources while a batch goes in.
+
 ## Where we are (measured on 2026-12-24)
 
 | What | Count |

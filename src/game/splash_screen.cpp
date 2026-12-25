@@ -18,7 +18,7 @@ void fn_8000D1D4(void*);
 struct Color { unsigned char r, g, b, a; };
 void fn_80013E24(const Color&, float, float, float, float, float);
 void fn_80006174();
-void fn_80134084(void*, int);
+void __dt__8x_bitmapFv(void*, int);
 inline void setWhite(Color* color, int channel) {
     color->a = channel;
     color->r = channel;
@@ -56,6 +56,6 @@ void fn_8003F964() {
         _STDIO_Close(file);
     }
     if (bitmap)
-        fn_80134084(bitmap, 3);
+        __dt__8x_bitmapFv(bitmap, 3);
 }
 }

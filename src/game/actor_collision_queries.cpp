@@ -29,7 +29,7 @@ extern "C" {
 extern const float lbl_80267C78, lbl_80267C7C;
 int FindClosestBlockingCollisionFromSphere__18CCollisionGeometryCFR10CCollisionRC6CActorRC7vector3RC7vector3f(
     void*, void*, const QueryActor*, const QueryVector&, const QueryVector&, float);
-int fn_8011BE30(void*, void*, const QueryActor*, const QueryVector&, const QueryVector&, float, int);
+int FindClosestBlockingCollisionFromSphere__18CCollisionGeometryCFR10CCollisionRC6CActorRC7vector3RC7vector3fUi(void*, void*, const QueryActor*, const QueryVector&, const QueryVector&, float, int);
 void SetSourceAndTargetInfo__10CCollisionFPC6CActorPC6CActorRC7vector3RC7vector3(
     void*, const QueryActor*, const QueryActor*, const QueryVector&, const QueryVector&);
 int FindClosestBlockingCollisionFromSphere__6CActorCFR10CCollisionRC7vector3RC7vector3f(
@@ -48,7 +48,7 @@ int fn_800D3C0C(const QueryActor* a, void* hit, const QueryVector& from, const Q
     int found = 0;
     if (a->collidable() && a->hasGeometry()) {
         if (a->scaled & 1) radius *= lbl_80267C7C / a->scale.x;
-        found = fn_8011BE30(a->geometry, hit, a, from, to, radius, option);
+        found = FindClosestBlockingCollisionFromSphere__18CCollisionGeometryCFR10CCollisionRC6CActorRC7vector3RC7vector3fUi(a->geometry, hit, a, from, to, radius, option);
         if (found) SetSourceAndTargetInfo__10CCollisionFPC6CActorPC6CActorRC7vector3RC7vector3(hit, 0, a, from, to);
     }
     return found;
@@ -62,12 +62,12 @@ void HandleScaleCollisions__6CActorFRC7vector3iPC6CActor(QueryActor* a, const Qu
 
 QueryVector LocalPosition__6CActorCFRC7vector3(const QueryActor*, const QueryVector&);
 QueryVector WorldPosition__6CActorCFRC7vector3(const QueryActor*, const QueryVector&);
-int fn_8011C8E4(void*, QueryVector&, const QueryVector&, const QueryActor*, float, int);
+int ClosestPartWhichIntersectsSphere__18CCollisionGeometryCFR7vector3RC7vector3fRC6CActorUi(void*, QueryVector&, const QueryVector&, const QueryActor*, float, int);
 int fn_800D3DC0(const QueryActor* a, QueryVector& out, const QueryVector& point, float radius, int option) {
     int result = -1;
     if (a->collidable() && a->geometry) {
         QueryVector local = LocalPosition__6CActorCFRC7vector3(a, point);
-        result = fn_8011C8E4(a->geometry, out, local, a, radius / a->scale.x, option);
+        result = ClosestPartWhichIntersectsSphere__18CCollisionGeometryCFR7vector3RC7vector3fRC6CActorUi(a->geometry, out, local, a, radius / a->scale.x, option);
     }
     if (result >= 0) out = WorldPosition__6CActorCFRC7vector3(a, out);
     return result;

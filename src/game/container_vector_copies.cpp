@@ -39,11 +39,11 @@ void fn_0x80224AA8(Vector* self, unsigned int count);
 void fn_0x80224618(Vector* self, unsigned int count);
 void fn_802250E0(Vector* self, unsigned int index, unsigned int count, const int& value);
 
-Vector* fn_80225804(Vector* self) { return self->init(); }
+Vector* __ct__Q25x_std68vector_Q26CLevel9CMenuInfo_Q25x_std30allocator_Q26CLevel9CMenuInfo__FRCQ25x_std30allocator_Q26CLevel9CMenuInfo_(Vector* self) { return self->init(); }
 
-Vector* fn_8022582C(Vector* self) { return self->init(); }
+Vector* __ct__Q25x_std44vector_P5CProp_Q25x_std18allocator_P5CProp__FRCQ25x_std18allocator_P5CProp_(Vector* self) { return self->init(); }
 
-Vector* fn_80225854(Vector* self) { return self->init(); }
+Vector* __ct__Q25x_std72vector_Q26CLevel10CActorInfo_Q25x_std32allocator_Q26CLevel10CActorInfo__FRCQ25x_std32allocator_Q26CLevel10CActorInfo_(Vector* self) { return self->init(); }
 
 void fn_8022587C(Vector* self) { self->clear(); }
 

@@ -10,16 +10,16 @@ extern char lbl_802BE0B0[];
 extern char lbl_802BF200[];
 extern char lbl_802C06E8[];
 
-void fn_801CF80C(void* self);
+void __ct__9CCreatureFPCcPCcPCc(void* self);
 void fn_80254CC8(void* self, void* scratch);
-void fn_8023F044(void* self, void* arg);
+void __ct__17safe_ptr_6CActor_FP6CActor(void* self, void* arg);
 void fn_80254C58(void* self);
 void __t8safe_ptr1Z6CActor(void* self);
 
 void* fn_801B7C10(void* self) {
     char* p = static_cast<char*>(self);
 
-    fn_801CF80C(self);
+    __ct__9CCreatureFPCcPCcPCc(self);
     *(void**)(p + 0x260) = lbl_802C06E8;
 
     short buf[6];
@@ -53,7 +53,7 @@ void* fn_801B7C10(void* self) {
     *(int*)(p + 0x44) = flags;
     *(void**)(p + 0x260) = lbl_802BE0B0;
 
-    fn_8023F044(p + 0x610, 0);
+    __ct__17safe_ptr_6CActor_FP6CActor(p + 0x610, 0);
     __t8safe_ptr1Z6CActor(p + 0x61C);
     __t8safe_ptr1Z6CActor(p + 0x628);
 

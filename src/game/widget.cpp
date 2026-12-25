@@ -320,7 +320,7 @@ struct Widget {
 };
 extern "C" {
 void fn_80245328(void*, int);
-int fn_80245528(void*, Substitution* const*);
+int push_back__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__FRCP17CTextSubstitution(void*, Substitution* const*);
 void fn_80245598(SubstitutionList*);
 void fn_800D6450(Widget*, int);
 void End__6CActorFv(Widget*);
@@ -339,7 +339,7 @@ struct Joystick { int field0, index; Joystick() {} Joystick(int i) : index(i) {}
 extern "C" {
 void* fn_80082E20(void*);
 void* __ct__12CHistoryItemFv(void*);
-void* fn_80245500(void*, const Allocator&);
+void* __ct__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__FRCQ25x_std31allocator_P17CTextSubstitution_(void*, const Allocator&);
 void fn_800D2FEC(void*, float, float, float);
 void Begin__6CActorFv(void*);
 void Update__6CActorFf(void*, float);
@@ -358,7 +358,7 @@ struct ActorPart { char field0[608];
 struct OwnedString { const char* data; OwnedString() : data(m_EmptyData__Q25x_std6string) {} };
 struct TextId { int fields[2]; TextId() { fn_80082E20(this); } };
 struct HistoryItem { int fields[2]; HistoryItem() { __ct__12CHistoryItemFv(this); } };
-struct OwnedList { int fields[4]; OwnedList() { fn_80245500(this, Allocator()); } };
+struct OwnedList { int fields[4]; OwnedList() { __ct__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__FRCQ25x_std31allocator_P17CTextSubstitution_(this, Allocator()); } };
 struct OwnedSprite { void* sprite; OwnedSprite() : sprite(0) {} };
 struct WidgetObject : ActorPart {
     const void* methods;
@@ -1181,7 +1181,7 @@ bool CWidget::ParseProperty(Parser* parser) {
         if (fn_80083AB0(parser)) {
             SubstitutionList& list = self->substitutions;
             Substitution* substitution = fn_80083A3C(__nw__FUi(16));
-            fn_80245528(&list, &substitution);
+            push_back__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__FRCP17CTextSubstitution(&list, &substitution);
             fn_80083A60(list.back(), parser);
         } else { SubstitutionList& list = self->substitutions; if (list.any()) fn_80083A60(list.back(), parser); }
         parsed = true;
@@ -1431,7 +1431,7 @@ inline void fn_800F3820(Widget* self, const char* name) {
 
 // 0x800F3858 CWidget::AddTextSubstitution
 inline void CWidget::AddTextSubstitution(Substitution* substitution) {
-    if (substitution) fn_80245528(&((Widget*)this)->substitutions, &substitution);
+    if (substitution) push_back__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__FRCP17CTextSubstitution(&((Widget*)this)->substitutions, &substitution);
 }
 extern "C" {
 

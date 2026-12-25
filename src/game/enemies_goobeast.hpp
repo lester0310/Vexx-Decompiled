@@ -73,7 +73,7 @@ void SetTrackingId__6CActorFPCv(ActorBase*, int);
 int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(Level*, Collision&, ActorBase*, int, const Vec3&, const Vec3&, float);
 // Returns a value; the order of the instructions around the calls depends on it.
 ActorPtr* linkPointer(ActorPtr*, ActorBase*) __asm__("link__t8safe_ptr1Z6CActorP6CActor");
-void* constructPointer(ActorPtr*, ActorBase*) __asm__("fn_8023F044");
+void* constructPointer(ActorPtr*, ActorBase*) __asm__("__ct__17safe_ptr_6CActor_FP6CActor");
 void destroyPointer(ActorPtr*, int) __asm__("_._t8safe_ptr1Z6CActor");
 void destroyCreature(void*, int) __asm__("fn_801C3900");
 ActorBase* fn_800E1DFC(ActorBase*);

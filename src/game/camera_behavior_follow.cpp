@@ -364,7 +364,7 @@ struct BlockPool {
 };
 typedef x_std::vector<vector3> PointList;
 typedef x_std::vector<float> DistanceList;
-// A list whose constructor and destructor are calls: fn_8024F2C8 and fn_8024F2F0.
+// A list whose constructor and destructor are calls: __ct__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__FRCQ25x_std19allocator_7vector3_ and __dt__Q25x_std46vector_7vector3_Q25x_std19allocator_7vector3__Fv.
 struct LocalPointList : PointList {
     LocalPointList(const x_std::allocator& allocator = x_std::allocator());
     ~LocalPointList();
@@ -1483,7 +1483,7 @@ void fn_80218088(CShadowManager* self, int fromCamera) {
 void __dt__4viewFv(view*, int);
 
 // 0x802185A8: destructor
-void fn_802185A8(CShadowManager* self, int flags) {
+void __dt__14CShadowManagerFv(CShadowManager* self, int flags) {
     *reinterpret_cast<const char**>(reinterpret_cast<char*>(self) + 1092) = lbl_802D3318;
     __dt__4viewFv(&self->cameraView, 2);
     __dt__4viewFv(&self->light, 2);

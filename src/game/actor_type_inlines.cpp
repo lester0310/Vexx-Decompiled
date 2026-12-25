@@ -5,7 +5,7 @@
 
 extern "C" {
 // 0x8023F9D4 (156 bytes)
-void fn_8023F9D4(PointerVector* self, int flags) {
+void __dt__Q25x_std104vector_PQ214CActorTypeInfo16CModeInformation_Q25x_std48allocator_PQ214CActorTypeInfo16CModeInformation__Fv(PointerVector* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -14,7 +14,7 @@ void fn_8023F9D4(PointerVector* self, int flags) {
 
 extern "C" {
 // 0x8023FA70 (156 bytes)
-void fn_8023FA70(PointerVector* self, int flags) {
+void __dt__Q25x_std94vector_PQ214CActorTypeInfo11CTransition_Q25x_std43allocator_PQ214CActorTypeInfo11CTransition__Fv(PointerVector* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -23,7 +23,7 @@ void fn_8023FA70(PointerVector* self, int flags) {
 
 extern "C" {
 // 0x8023FB0C (156 bytes)
-void fn_8023FB0C(PointerVector* self, int flags) {
+void __dt__Q25x_std82vector_PQ214CActorTypeInfo6CMorph_Q25x_std37allocator_PQ214CActorTypeInfo6CMorph__Fv(PointerVector* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -165,7 +165,7 @@ PointerVector* fn_802417FC(PointerVector* self) { return self->init(); }
 extern "C" {
 // 0x80241824 (140 bytes)
 void fn_8023FBA8(Vector40* self, unsigned int index, unsigned int count);
-void fn_80241824(Vector40* self, int flags) {
+void __dt__Q25x_std86vector_Q214CCollisionPart9CPartInfo_Q25x_std39allocator_Q214CCollisionPart9CPartInfo__Fv(Vector40* self, int flags) {
     fn_8023FBA8(self, 0, self->size());
     Deallocate(self->first);
     if (flags & 1)
@@ -245,7 +245,7 @@ Item4* fn_80241B38(Vector4* self, Item4* position) {
 
 extern "C" {
 // 0x80241BCC (128 bytes)
-void fn_80241BCC(StringPairs* self, const StringPair& value) {
+void push_back__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FRC25CAnimationStreamFileNames(StringPairs* self, const StringPair& value) {
     if (!(self->capacity > self->last))
         fn_80240654(self, self->size() + 1);
     self->append(value);
@@ -265,7 +265,7 @@ void fn_80241C4C(Vector16* self, const Item16& value) {
 
 extern "C" {
 // 0x80241CD4 (40 bytes)
-PointerVector* fn_80241CD4(PointerVector* self) { return self->init(); }
+PointerVector* __ct__Q25x_std110vector_Q314CActorTypeInfo11CTransition8CBlendTo_Q25x_std51allocator_Q314CActorTypeInfo11CTransition8CBlendTo__FRCQ25x_std51allocator_Q314CActorTypeInfo11CTransition8CBlendTo_(PointerVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -283,7 +283,7 @@ void fn_80241CFC(StringRecords* self, unsigned int count, StringRecord value) {
 
 extern "C" {
 // 0x80241DB4 (40 bytes)
-PointerVector* fn_80241DB4(PointerVector* self) { return self->init(); }
+PointerVector* __ct__Q25x_std66vector_P15CAnimationLinks_Q25x_std29allocator_P15CAnimationLinks__FRCQ25x_std29allocator_P15CAnimationLinks_(PointerVector* self) { return self->init(); }
 }
 
 // 0x80241DDC (112 bytes)

@@ -18,7 +18,7 @@ void fn_8016A2E8(CPlayerObject*, int, const vector3&);  // CalculateUnitForwardA
 void SetCollision__6CActorFfi(CActor*, float, int);
 void fn_80167990(CPlayerObject*);                      // InitializeCollisionSpheres
 void* x_memset__FPvii(void*, int, int);
-void fn_8011D050(void*);                               // CCollisionGeometry::SetRadius
+void SetRadius__18CCollisionGeometryFv(void*);                               // CCollisionGeometry::SetRadius
 int link__t8safe_ptr1Z6CActorP6CActor(safe_ptr*, CActor*);
 void fn_8025142C(void*, unsigned);                     // vector<PendingButtonPress>::reserve
 void fn_800C2D8C(CActor*, int);                        // CActor::UseStep
@@ -111,7 +111,7 @@ extern "C" void fn_80182988(CPlayerObject* self) {
     x_memset__FPvii(self->field2472, 0, 12);
     self->field3004 = 0;
     self->field3008 = 0;
-    fn_8011D050(self->collision);
+    SetRadius__18CCollisionGeometryFv(self->collision);
     self->field2672 = 1;
     self->field2668 = 15;
     self->field2200 = 0.0f;

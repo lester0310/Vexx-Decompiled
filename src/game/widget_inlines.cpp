@@ -14,7 +14,7 @@ void fn_80245328(PointerVector* self, int flags) {
 
 extern "C" {
 // 0x802453C4 (292 bytes)
-void fn_802453C4(PointerVector* self, unsigned int count) { self->reserveItems(count); }
+void reserve__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__FUi(PointerVector* self, unsigned int count) { self->reserveItems(count); }
 }
 
 extern "C" {
@@ -35,14 +35,14 @@ void fn_802454F4(FloatPair* self, float a, float b) {
 
 extern "C" {
 // 0x80245500 (40 bytes)
-PointerVector* fn_80245500(PointerVector* self) { return self->init(); }
+PointerVector* __ct__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__FRCQ25x_std31allocator_P17CTextSubstitution_(PointerVector* self) { return self->init(); }
 }
 
 extern "C" {
 // 0x80245528 (112 bytes)
-void fn_80245528(PointerVector* self, void* const& value) {
+void push_back__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__FRCP17CTextSubstitution(PointerVector* self, void* const& value) {
     if (self->capacity <= self->last)
-        fn_802453C4(self, self->size() + 1);
+        reserve__Q25x_std70vector_P17CTextSubstitution_Q25x_std31allocator_P17CTextSubstitution__FUi(self, self->size() + 1);
     new (reinterpret_cast<x_std_PlacementNewDummy*>(self->last)) Pointer(value);
     ++self->last;
 }

@@ -111,13 +111,13 @@ void fn_80052E90(int initialize, int priority) {
 }
 
 extern "C" {
-void fn_80126170(void* self);
+void __ct__4CFogFv(void* self);
 }
 
 struct PropertiesPart {
     char field0[60];
 
-    PropertiesPart() { fn_80126170(this); }
+    PropertiesPart() { __ct__4CFogFv(this); }
 };
 
 struct FloatVector {
@@ -173,13 +173,13 @@ CLevelProperties::CLevelProperties() {
 
 extern "C" {
 // 0x80052F54 (104 bytes): fn_80052F54
-int fn_80125C18(void*, void*);
+int ParseProperty__4CFogFR15CTextFileParser(void*, void*);
 
 int fn_80052F54(char* self, void* parser) {
     int result = 0;
     if (GetProperty__15CTextFileParserFPvPC9CProperty(parser, self, &lbl_8025A5D4) != 0) {
         result = 1;
-    } else if (fn_80125C18(self + 0x30, parser) != 0) {
+    } else if (ParseProperty__4CFogFR15CTextFileParser(self + 0x30, parser) != 0) {
         result = 1;
     }
     return result;

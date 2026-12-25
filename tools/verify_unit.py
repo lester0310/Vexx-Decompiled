@@ -32,15 +32,15 @@ ALIASES = {
     # AudioInstance: x_std::list<AudioInstance*> member instantiations live at
     # fn_8024Cxxx in symbols.txt; the retail objects keep the mangled names.
     "__ct__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>FRCQ25x_std27allocator<P13AudioInstance>": "__ct__Q25x_std60list_P13AudioInstance_Q25x_std27allocator_P13AudioInstance__FRCQ25x_std27allocator_P13AudioInstance_",
-    "__dt__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv": "fn_8024C558",
-    "begin__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv": "fn_8024C600",
+    "__dt__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv": "__dt__Q25x_std60list_P13AudioInstance_Q25x_std27allocator_P13AudioInstance__Fv",
+    "begin__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv": "begin__Q25x_std60list_P13AudioInstance_Q25x_std27allocator_P13AudioInstance__Fv",
     "clear__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv": "fn_8024C4C4",
-    "empty__Q25x_std60list<P13AudioInstance,Q25x_std27allocator>CFv": "fn_8024C4B4",
-    "end__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv": "fn_8024C610",
-    "erase__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>FQ35x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>8iterator": "fn_8024C6E4",
-    "push_back__Q25x_std56vector<11DiskRequest,Q25x_std24allocator<11DiskRequest>>FRC11DiskRequest": "fn_8024C43C",
-    "push_back__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>FRCP13AudioInstance": "fn_8024C654",
-    "size__Q25x_std60list<P13AudioInstance,Q25x_std27allocator>CFv": "fn_8024C770",
+    "empty__Q25x_std60list<P13AudioInstance,Q25x_std27allocator>CFv": "empty__Q25x_std60list_P13AudioInstance_Q25x_std27allocator_P13AudioInstance__CFv",
+    "end__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>Fv": "end__Q25x_std60list_P13AudioInstance_Q25x_std27allocator_P13AudioInstance__Fv",
+    "erase__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>FQ35x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>8iterator": "erase__Q25x_std60list_P13AudioInstance_Q25x_std27allocator_P13AudioInstance__FQ35x_std60list_P13AudioInstance_Q25x_std27allocator_P13AudioInstance__8iterator",
+    "push_back__Q25x_std56vector<11DiskRequest,Q25x_std24allocator<11DiskRequest>>FRC11DiskRequest": "push_back__Q25x_std56vector_11DiskRequest_Q25x_std24allocator_11DiskRequest__FRC11DiskRequest",
+    "push_back__Q25x_std60list<P13AudioInstance,Q25x_std27allocator<P13AudioInstance>>FRCP13AudioInstance": "push_back__Q25x_std60list_P13AudioInstance_Q25x_std27allocator_P13AudioInstance__FRCP13AudioInstance",
+    "size__Q25x_std60list<P13AudioInstance,Q25x_std27allocator>CFv": "size__Q25x_std60list_P13AudioInstance_Q25x_std27allocator_P13AudioInstance__CFv",
     "__ct__Q25x_std34vector<Ui,Q25x_std13allocator<Ui>>FRCQ25x_std13allocator<Ui>":
         "__ct__vector_uint_ui",
     # fn_801ad038 list / camera / info external symbol aliases

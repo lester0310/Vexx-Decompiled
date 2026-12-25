@@ -3,17 +3,17 @@ extern void* lbl_802BC4E8;
 extern const float lbl_80281990;
 extern const float lbl_80281994;
 
-void* fn_801CF80C(void*, void*, void*, void*);
+void* __ct__9CCreatureFPCcPCcPCc(void*, void*, void*, void*);
 void __t8safe_ptr1Z6CActor(void*);
-void fn_8023F044(void*, void*);
+void __ct__17safe_ptr_6CActor_FP6CActor(void*, void*);
 
 void* fn_801B0C6C(char* self, void* a, void* b, void* c) {
     char* p29 = self + 0x5e4;
-    fn_801CF80C(self, a, b, c);
+    __ct__9CCreatureFPCcPCcPCc(self, a, b, c);
 
     *(void**)(self + 0x260) = &lbl_802BC4E8;
     __t8safe_ptr1Z6CActor(self + 0x580);
-    fn_8023F044(p29, 0);
+    __ct__17safe_ptr_6CActor_FP6CActor(p29, 0);
 
     float neg1 = lbl_80281990;
     volatile float* p5f4 = (volatile float*)(self + 0x5f4);

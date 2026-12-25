@@ -154,7 +154,7 @@ void fn_801FBDBC(WaterMesh* self, int argument1, int argument2) {
 }
 
 WaterResource* fn_801FBE14(WaterResource* self, int argument1, void* mesh, int argument3) {
-    fn_8020E7C0(self, argument1, mesh, argument3);
+    __ct__22CWaterMeshBaseResourceFP3IffP14CWaterMeshBase(self, argument1, mesh, argument3);
     *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 312) = &lbl_802D1F38;
     self->flags = 0x100001;
     self->current = self->vertices;
@@ -163,7 +163,7 @@ WaterResource* fn_801FBE14(WaterResource* self, int argument1, void* mesh, int a
 }
 
 WaterResource* fn_801FBE7C(WaterResource* self, void* mesh) {
-    fn_8020E830(self, mesh);
+    __ct__22CWaterMeshBaseResourceFP14CWaterMeshBase(self, mesh);
     *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 312) = &lbl_802D1F38;
     self->flags = 0x100001;
     self->current = self->vertices;
@@ -174,7 +174,7 @@ void fn_801FBECC(WaterResource* self, int flags) {
     *reinterpret_cast<void**>(reinterpret_cast<char*>(self) + 312) = &lbl_802D1F38;
     if (self->vertices) __builtin_vec_delete(self->vertices);
     self->vertices = 0;
-    fn_8020E8A0(self, flags);
+    __dt__22CWaterMeshBaseResourceFv(self, flags);
 }
 
 void fn_801FBF28(int argument0) {

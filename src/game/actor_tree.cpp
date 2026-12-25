@@ -168,7 +168,7 @@ struct ActorList {
 // 0x80126EAC (116 bytes): CActorTree::CActorTree — clear the actor list, allocate two
 // 16-byte sub-objects via __nw__FUi and initialize each with fn_80248B94;
 // store them at +12 and +16; return self.
-void* fn_80126EAC(void* self) {
+void* __ct__10CActorTreeFv(void* self) {
     char* s = (char*)self;
     ActorList* list = (ActorList*)self;
     list->head = 0;

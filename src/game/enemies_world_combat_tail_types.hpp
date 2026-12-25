@@ -1184,7 +1184,7 @@ public:
 extern "C" {
 extern char* lbl_802A7F90;                  // work memory of the skinning code
 extern int lbl_802A7F94, lbl_802A7F98;
-void fn_80209018(CDynamicMesh*);
+void __ct__16CDynamicMeshBaseFP13CMeshResource(CDynamicMesh*);
 void fn_802091D4(CDynamicMesh*, int);
 void fn_802094A4(CDynamicMesh*);
 void fn_80209F10(CDynamicMesh*);

@@ -156,7 +156,7 @@ struct MeshResource {
 
 extern "C" {
 int fn_800F4260(void* skeleton, int bone, matrix4& out);
-int fn_8013B008(void* mesh, const char* name, int start);
+int find__Q25x_std7stringsCFPCci(void* mesh, const char* name, int start);
 }
 
 class CMesh {
@@ -375,7 +375,7 @@ int fn_8020C7F4(const CDynamicMeshBase* self, int index) { return self->override
 
 // 0x8020C804
 int fn_8020C804(CDynamicMeshBase* self, const char* name) {
-    return fn_8013B008(self->resource, name, 0);
+    return find__Q25x_std7stringsCFPCci(self->resource, name, 0);
 }
 
 // Two constants that no code of the game reads.
@@ -716,7 +716,7 @@ CStaticMeshBase* fn_8020D410(CStaticMeshBase* self, StaticMeshResource* resource
 
 // 0x8020D454
 int fn_8020D454(CStaticMeshBase* self, const char* name) {
-    return self->resource ? fn_8013B008(self->resource, name, 0) : -1;
+    return self->resource ? find__Q25x_std7stringsCFPCci(self->resource, name, 0) : -1;
 }
 }
 

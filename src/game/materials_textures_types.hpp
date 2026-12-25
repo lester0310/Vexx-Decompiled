@@ -232,7 +232,7 @@ public:
     BitmapHandles(const x_std::allocator& a = x_std::allocator()) __asm__("fn_0x8022A45C");
     ~BitmapHandles();
     void reserve(uint count) __asm__("fn_80228B6C");
-    void push_back(const BitmapHandle&) __asm__("fn_8022A604");
+    void push_back(const BitmapHandle&) __asm__("push_back__Q25x_std86vector_26TResourceHandle_8x_bitmap__Q25x_std39allocator_26TResourceHandle_8x_bitmap___FRC26TResourceHandle_8x_bitmap_");
 };
 
 class CAnimTimerBase : public CGameClassAllocator {

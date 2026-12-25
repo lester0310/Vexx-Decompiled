@@ -52,7 +52,7 @@ ActorGeometry* fn_800FA6AC(void*, GeometryActor*, const char*, void*);
 void fn_800D18A0(GeometryActor*, ActorGeometry*);
 int ResourcesAreLoaded__6CActorCFv(GeometryActor*);
 const char* GeometryFileName__6CActorCFv(GeometryActor*);
-void fn_8011D194(CollisionGeometry*, int);
+void RemovePart__18CCollisionGeometryFi(CollisionGeometry*, int);
 void fn_800D11F8(GeometryActor*);
 void RefreshWorldSphere__6CActorFv(GeometryActor*);
 void* fn_800D2ACC(GeometryActor*);
@@ -115,7 +115,7 @@ void fn_800D2724(GeometryActor* self) {
     int hasCollision = self->collision ? 1 : 0;
     if (hasCollision) {
         for (int i = self->collision->parts.size() - 1; i >= 0; --i)
-            if (self->collision->parts.at(i)->type == 4) fn_8011D194(self->collision, i);
+            if (self->collision->parts.at(i)->type == 4) RemovePart__18CCollisionGeometryFi(self->collision, i);
         fn_800D11F8(self);
         RefreshWorldSphere__6CActorFv(self);
     }

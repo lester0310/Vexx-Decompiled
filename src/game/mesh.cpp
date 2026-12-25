@@ -38,7 +38,7 @@ extern "C" {
 void* __nw__19CGameClassAllocatorUi(unsigned);
 void __builtin_delete(void*);
 void fn_80246228(void*);
-void fn_80246200(void*, const struct Allocator&);
+void __ct__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FRCQ25x_std24allocator_P10CAnimTimer_(void*, const struct Allocator&);
 void UNREF__FRCi(const int&);
 }
 struct Vector3 { float x, y, z; Vector3() {} Vector3(float a, float b, float c) : x(a), y(b), z(c) {} void set(float a, float b, float c) { x = a; y = b; z = c; } void clear() { x = y = z = 0.0f; } void add(const Vector3& v, float s) { set(x + v.x * s, y + v.y * s, z + v.z * s); } void add(const Vector3& v) { set(x + v.x, y + v.y, z + v.z); } };
@@ -63,7 +63,7 @@ void LogWarning__5CGameFPCce(void*, const char*, ...);
 extern void* _g_Game;
 }
 struct ByteColor { unsigned char r, g, b, a; ByteColor() {} ByteColor(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } ByteColor(unsigned char x, unsigned char y, unsigned char z, unsigned char w) { a = w; b = z; g = y; r = x; } void set(int x, int y, int z, int w) { a = w; r = x; g = y; b = z; } void setRgba(unsigned char x, unsigned char y, unsigned char z, unsigned char w) { r = x; g = y; b = z; a = w; } void fromFloats(float x, float y, float z, float w) { r = (int)(x * 255.0f); g = (int)(y * 255.0f); b = (int)(z * 255.0f); a = (int)(w * 255.0f); } ByteColor(unsigned char x, unsigned char y, unsigned char z, unsigned char w, void*) { r = x; g = y; b = z; a = w; } };
-struct MeshBuilder { int field0; AnimTimer **first, **last; int limit; MeshBuilder() { fn_80246200(this, Allocator()); } inline ~MeshBuilder();
+struct MeshBuilder { int field0; AnimTimer **first, **last; int limit; MeshBuilder() { __ct__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FRCQ25x_std24allocator_P10CAnimTimer_(this, Allocator()); } inline ~MeshBuilder();
     AnimTimer** begin() const { return first; }
     AnimTimer** end() const { return last; }
     AnimTimer* back() const { return last[-1]; }
@@ -101,17 +101,17 @@ void fn_800FB45C(int* self);
 void fn_0x80229F10(void* vector, int flags);
 void fn_0x8022A05C(void* vector, int flags);
 void fn_80245B58(void* vector, int flags);
-void fn_802460C4(void* vector, int flags);
+void __dt__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(void* vector, int flags);
 void fn_0x8022A4AC(void* vector, const Allocator&);
 void fn_0x8022A4D4(void* vector, const Allocator&);
 void fn_80245D2C(void* vector, const Allocator&);
-void fn_80246260(void* vector);
+void pop_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(void* vector);
 void fn_8022E744(void* vector, unsigned count);
 void fn_8022F188(void* vector, AnimTimer* const& timer);
 AnimTimer* fn_800F9FE8(AnimTimer* self, const AnimTimer* other);
 }
-inline MeshBuilder::~MeshBuilder() { fn_802460C4(this, 2); }
-inline void MeshBuilder::popBack() { fn_80246260(this); }
+inline MeshBuilder::~MeshBuilder() { __dt__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(this, 2); }
+inline void MeshBuilder::popBack() { pop_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(this); }
 inline void MeshBuilder::reserve(unsigned count) { fn_8022E744(this, count); }
 inline void MeshBuilder::pushBack(AnimTimer* const& timer) { fn_8022F188(this, timer); }
 struct StreamHandle { int file, reference; int isLoaded() const { return fn_80246160(reference, file); } };
@@ -171,8 +171,8 @@ void push_back__Q25x_std116vector_41TResourceHandle_Q24Anim15CSkeletonStream__Q2
 void fn_80245EBC(AnimResourceManager* manager, StreamToken token, void (*loaded)(StreamRequest*), void* context);
 int fn_802461C4(int manager, const char* name);
 MorphToken fn_80229600(int manager, const char* name);
-void fn_8022A79C(MorphVector* self, const MorphToken& token);
-void fn_80245CBC(IndexVector* self, const short& index);
+void push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(MorphVector* self, const MorphToken& token);
+void push_back__Q25x_std32vector_s_Q25x_std12allocator_s__FRCs(IndexVector* self, const short& index);
 void fn_80245FC0(int manager, MorphToken token, void (*loaded)(FileToken*), void* context);
 void fn_800FB7C8(int, int reference);
 }
@@ -209,15 +209,15 @@ int fn_800FADE0(MeshAnimations* self, const StreamNames* names, MeshState* mesh)
                 const char* morph = DataFileName__5CGameCFPCc(_g_Game, (*names)[i].morphName());
                 GetDataFileName__5CGameCFPCcPc(_g_Game, morph, path);
                 if (fn_802461C4(lbl_802A6288, path) || fileExists(path)) {
-                    fn_8022A79C(&self->morphs, fn_80229600(lbl_802A6288, path));
-                    fn_80245CBC(&self->morphIndex, self->morphs.size() - 1);
+                    push_back__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRC39TResourceHandle_Q25Morph12CMorphStream_(&self->morphs, fn_80229600(lbl_802A6288, path));
+                    push_back__Q25x_std32vector_s_Q25x_std12allocator_s__FRCs(&self->morphIndex, self->morphs.size() - 1);
                     MorphRequest* request = new MorphRequest(mesh, i);
                     fn_80245FC0(lbl_802A6288, self->morphs.back(), fn_800FB78C, request);
                 } else {
                     LogWarning__5CGameFPCce(_g_Game, "Could not load MorphStream: '%s' [%d]\n", path, i);
-                    fn_80245CBC(&self->morphIndex, -1);
+                    push_back__Q25x_std32vector_s_Q25x_std12allocator_s__FRCs(&self->morphIndex, -1);
                 }
-            } else fn_80245CBC(&self->morphIndex, -1);
+            } else push_back__Q25x_std32vector_s_Q25x_std12allocator_s__FRCs(&self->morphIndex, -1);
         }
     }
     return 1;

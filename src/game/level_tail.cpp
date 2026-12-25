@@ -95,7 +95,7 @@ void SetupProp__14CActorTypeInfoCFP5CProp(ActorTypeInfo*, Prop*);
 void push_back__Q25x_stdt6vector2ZP6CActorZQ25x_stdt9allocator1ZP6CActorRCP6CActor(Vector<CActor*>*, CActor* const&);
 void fn_8022599C(Vector<CActor*>*);         // clear
 void fn_8007F9A8(Sounds*, Level*);          // CSounds::Update
-void fn_80125E54(void*);
+void Update__4CFogFf(void*);
 void fn_8007A690(PerformanceGroups*, float);    // CPerformanceGroups::Update
 int Update__13CGeneralClockFf(GeneralClock*, float);      // CGeneralClock::Update
 void fn_8004F94C(Level*, const ClockTime*); // CLevel::TriggerClockEvents
@@ -396,7 +396,7 @@ void fn_80051024(Level* level, float) {
 }
 
 // CLevel::UpdateFog
-void fn_80051078(Level* level, float) { fn_80125E54(&level->settings.fog); }
+void fn_80051078(Level* level, float) { Update__4CFogFf(&level->settings.fog); }
 
 // CLevel::UpdatePerformanceGroups
 void fn_8005109C(Level* level, float seconds) { fn_8007A690(level->performances, seconds); }

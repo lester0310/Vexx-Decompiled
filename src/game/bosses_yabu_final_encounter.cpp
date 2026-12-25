@@ -640,7 +640,7 @@ float x_frand__Fff(float, float);
 void SetPosition__6CActorFRC7vector3(Enemy*, const Vector&);
 void* __nw__FUi(unsigned int);
 Enemy* fn_801DB47C(void*, int, int, int);
-void fn_8023F044(void*, int);
+void __ct__17safe_ptr_6CActor_FP6CActor(void*, int);
 float fn_800D6A94(Enemy*);
 void fn_801DA93C(Enemy*, float);
 int sym_empty_safe_ptr_list(void*);
@@ -682,7 +682,7 @@ void Update__6CActorFf(int, float);
 Result_cl__Ct8safe_ptr1Z6CActor* __cl__Ct8safe_ptr1Z6CActor(void*);
 void sym_ct__6CActorFPCcPCcPCc_800BA2D4(Result___nw__FUi*, int, int, int);
 int fn_801B7C10(Result___nw__FUi*, int, int, int);
-void fn_801B8430(void*, int, int, int);
+void __ct__Q26Bosses12CMonsterYabuFPCcPCcPCc(void*, int, int, int);
 void fn_801BA744(int);
 void fn_801BA86C(int);
 void fn_801BA9F4(int, float);
@@ -1004,7 +1004,7 @@ Enemy* fn_801BE168(int type, int name, int level) {
     Enemy* self = static_cast<Enemy*>(__nw__FUi(1448));
     fn_801DB47C(self, type, name, level);
     *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802C0038;
-    fn_8023F044(self->field1432, 0);
+    __ct__17safe_ptr_6CActor_FP6CActor(self->field1432, 0);
     *reinterpret_cast<int*>(reinterpret_cast<char*>(self) + 1444) = 1;
     *reinterpret_cast<const Table**>(reinterpret_cast<char*>(self) + 608) = &lbl_802BEB50;
     SetByte943(self, 0);
@@ -1523,7 +1523,7 @@ void fn_801BF514(Enemy* self, int flags) {
 }
 
 void fn_801BF570(int argument0, int argument1, int argument2) {
-    fn_801B8430(operator new(1888), argument0, argument1, argument2);
+    __ct__Q26Bosses12CMonsterYabuFPCcPCcPCc(operator new(1888), argument0, argument1, argument2);
 }
 
 int fn_801BF5B8(Enemy* self, Parser* parser) {

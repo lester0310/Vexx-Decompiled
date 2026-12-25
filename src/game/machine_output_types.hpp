@@ -69,16 +69,16 @@ public:
 
 class CFog {
 public:
-    void SetThickness(float thickness) __asm__("fn_80126244");
-    void SetDistances(float nearest, float farthest) __asm__("fn_80126258");
+    void SetThickness(float thickness) __asm__("SetThickness__4CFogFf");
+    void SetDistances(float nearest, float farthest) __asm__("SetDistances__4CFogFff");
     void SetNearest(float nearest) { SetDistances(nearest, m_farthest); }
     void SetFarthest(float farthest) { SetDistances(m_nearest, farthest); }
-    void SetColor(float red, float green, float blue) __asm__("fn_80126278");
+    void SetColor(float red, float green, float blue) __asm__("SetColor__4CFogFfff");
     void SetGray(float gray) { SetColor(gray, gray, gray); }
     float Gray() const { return m_color.r; }
-    void SetRed(float red) __asm__("fn_801262E0");
-    void SetGreen(float green) __asm__("fn_80126344");
-    void SetBlue(float blue) __asm__("fn_801263A0");
+    void SetRed(float red) __asm__("SetRed__4CFogFf");
+    void SetGreen(float green) __asm__("SetGreen__4CFogFf");
+    void SetBlue(float blue) __asm__("SetBlue__4CFogFf");
 
     int m_flags;       // 0
     float m_thickness; // 4

@@ -72,9 +72,9 @@ public:
     strings(const strings& other);
     ~strings();
     void clear();
-    void insert(int index, string* text) __asm__("fn_8013AEF0");
+    void insert(int index, string* text) __asm__("insert__Q25x_std7stringsFiPQ25x_std6string");
     void insert(int index, const char* text) { insert(index, new string(text)); }
-    void erase(int index, int count) __asm__("fn_8013AF34");
+    void erase(int index, int count) __asm__("erase__Q25x_std7stringsFii");
     void push_back(string* text);
     void push_back(const char* text) { push_back(new string(text)); }
 };

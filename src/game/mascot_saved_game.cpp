@@ -176,7 +176,7 @@ CMascotSavedGame* CMascotSavedGame____ct(CMascotSavedGame* self) {
 }
 
 // 0x80158CA0 (132 bytes): CMascotSavedGame::~CMascotSavedGame
-void fn_80158CA0(CMascotSavedGame* self, int flags) {
+void __dt__16CMascotSavedGameFv(CMascotSavedGame* self, int flags) {
     CMascotSavedGame__Initialize(self);
     __dt__8CPosTypeFv(self->savedGame);
     self->savedGame = 0;

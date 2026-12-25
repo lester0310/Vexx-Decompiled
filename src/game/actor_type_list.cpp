@@ -148,9 +148,9 @@ void ParseEventList__14CActorTypeInfoFR15CTextFileParser(CActorTypeInfo*, Parser
 void ParseGeneralLinks__14CActorTypeInfoFR15CTextFileParser(CActorTypeInfo*, Parser*);
 void AddHotPoints__14CActorTypeInfoFR15CTextFileParser(CActorTypeInfo*, Parser*);
 void ParseBounds__14CActorTypeInfoFR15CTextFileParser(CActorTypeInfo*, Parser*);
-void fn_802420A4(TypeArray*, CActorTypeInfo* const&);
-void fn_80242114(TypeArray*, const Allocator&);
-void fn_80241F80(TypeArray*, unsigned);
+void push_back__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__FRCP14CActorTypeInfo(TypeArray*, CActorTypeInfo* const&);
+void __ct__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__FRCQ25x_std28allocator_P14CActorTypeInfo_(TypeArray*, const Allocator&);
+void reserve__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__FUi(TypeArray*, unsigned);
 void fn_80241EE4(TypeArray*, int);
 void fn_8024213C(TypeArray*);
 CActorTypeInfo** fn_8024214C(TypeArray*, CActorTypeInfo**);
@@ -255,7 +255,7 @@ CActorTypeInfo* CActorTypeList::AddTypeInfo(Parser& parser) {
         }
         info->Setup();
         bool fits = types.capacity() <= 1000;
-        fn_802420A4(&types, info);
+        push_back__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__FRCP14CActorTypeInfo(&types, info);
         bool exceeded = types.capacity() > 1000;
         if (fits && exceeded) LogWarning__5CGameFPCce(_g_Game, "Actor type list exceeded expected limit of %i", 1000);
         Print__7CDebugIFiPCce(lbl_80309C16, 0, "Added actor type: '%s'\n", info->name.data);
@@ -269,11 +269,11 @@ CActorTypeInfo* CActorTypeList::AddTypeInfo(Parser& parser) {
 #pragma interface
 
 inline CActorTypeList::CActorTypeList(const char* fileName) {
-    fn_80242114(&types, Allocator());
+    __ct__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__FRCQ25x_std28allocator_P14CActorTypeInfo_(&types, Allocator());
     bytesRead = 0;
     bytesSaved = 0;
     field18 = 0;
-    fn_80241F80(&types, 1000);
+    reserve__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__FUi(&types, 1000);
     if (fileName) AddTypeInfoFromFile(fileName);
 }
 

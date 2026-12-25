@@ -929,8 +929,8 @@ void fn_80133EB8(void* self, const unsigned int* src, int srcW, int srcH, unsign
 extern void __dt__8CPosTypeFv(void*);
 extern void Reset__8x_bitmapFv(void*);
 
-// 0x80134084 (120 bytes): fn_80134084
-void fn_80134084(void* self, int flag) {
+// 0x80134084 (120 bytes): __dt__8x_bitmapFv
+void __dt__8x_bitmapFv(void* self, int flag) {
     if ((*(unsigned short*)((char*)self + 26) & 1) != 0) {
         __dt__8CPosTypeFv(*(void**)((char*)self + 4));
     }

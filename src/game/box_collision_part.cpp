@@ -78,7 +78,7 @@ void fn_80130958(void* centerArg, void* sizeArg, void* color) {
 extern int fn_800B5E50(void*, const void*, const void*, const void*, float);
 extern int fn_800B59F4(void*, const void*, const void*, const void*, float);
 extern int fn_800B5540(void*, const void*, const void*, const void*, float);
-extern void fn_8011B008(void*, void*, int);
+extern void Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(void*, void*, int);
 
 struct SweepVec {
     float x, y, z;
@@ -180,7 +180,7 @@ int fn_80130C54(SweepBox* self, SweepCollision* col, const SweepVec* pos, const 
         }
     }
     if (found) {
-        fn_8011B008(col, &hit, 0);
+        Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(col, &hit, 0);
         col->normal = normal;
     }
     return found;

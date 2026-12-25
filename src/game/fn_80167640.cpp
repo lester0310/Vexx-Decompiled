@@ -28,7 +28,7 @@ void Initialize__10CGeneratorFv(void*, const Alloc&);
 void fn_80225974(void*, const Alloc&);
 void __Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_ptr1Z6CActorRCQ25x_stdt9allocator1Zt8safe_ptr1Z6CActor(void*, const Alloc&);
 void fn_8016673C(void*);
-void fn_8020F000(void*);
+void __ct__16CInterestManagerFv(void*);
 void fn_80251670(void*);
 void fn_80182988(void*);
 void fn_800D2B60(void*, float, float, float);
@@ -74,7 +74,7 @@ struct M8020F000 {
     int pad1;
     int m_68;             // 3936
     char pad2[4];
-    M8020F000() { fn_8020F000(this); }
+    M8020F000() { __ct__16CInterestManagerFv(this); }
 };
 struct M80251670 { char pad[16]; M80251670() { fn_80251670(this); } };
 

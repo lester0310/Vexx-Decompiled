@@ -236,7 +236,7 @@ extern const char lbl_8026D600[] = "Blocking on an async load for CRC=%x.\n";
 extern const float lbl_8026D628 = 0.0f;
 extern const float lbl_8026D62C = 0.0f;
 
-void* fn_80116A0C(void* object, const char* a, const char* b, const char* c) {
+void* __ct__15CCameraBehaviorFPCcPCcPCc(void* object, const char* a, const char* b, const char* c) {
     CCameraBehavior* self = static_cast<CCameraBehavior*>(object);
     __ct__6CActorFPCcPCcPCc_800BA2D4(self, a, b, c);
     SetVirtualFunctions(self, lbl_802AFC40);

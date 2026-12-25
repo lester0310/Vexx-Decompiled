@@ -3,7 +3,7 @@
 extern "C" {
 void Print__7CDebugIFiPCce(int, const char*, ...) {}
 
-x_std::vector<int>* fn_80222844(x_std::vector<int>* self) { return self->init(); }
+x_std::vector<int>* __ct__Q25x_std46vector_P6CLevel_Q25x_std19allocator_P6CLevel__FRCQ25x_std19allocator_P6CLevel_(x_std::vector<int>* self) { return self->init(); }
 
 x_std::vector<int>* fn_8022286C(x_std::vector<int>* self) { return self->init(); }
 

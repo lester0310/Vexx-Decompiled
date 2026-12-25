@@ -134,7 +134,7 @@ int fn_80118B6C() { return 1; }
 void fn_80118BB8(CCameraPathBehavior* self);
 
 void* fn_80118B74(CCameraPathBehavior* self, const char* a, const char* b, const char* c) {
-    fn_80116A0C(self, a, b, c);
+    __ct__15CCameraBehaviorFPCcPCcPCc(self, a, b, c);
     SetVirtualFunctions(self, lbl_802B02C0);
     fn_80118BB8(self);
     return self;

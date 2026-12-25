@@ -45,13 +45,13 @@ struct CPlayerObject {
 extern "C" {
 extern float lbl_802A7A28; // hand radius
 
-void fn_8011D6C8(CCollisionSet*, int);
+void SetAllActive__18CCollisionGeometryFi(CCollisionSet*, int);
 void fn_80168524(CPlayerObject*, int, int);
 int HasAnyModeFlags__6CActorCFi(const CPlayerObject*, int);
 }
 
 extern "C" void fn_8017FA6C(CPlayerObject* self) {
-    fn_8011D6C8(self->m_collision, 0);
+    SetAllActive__18CCollisionGeometryFi(self->m_collision, 0);
     switch (self->Mode()) {
     case 63:
     case 64:

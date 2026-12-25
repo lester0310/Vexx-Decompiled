@@ -83,9 +83,9 @@ void* CreateByParsing__9CHotPointFR15CTextFileParser(void* parser) {
     return hp;
 }
 
-// 0x80127294 (52 bytes): fn_80127294 — CHotPoint ctor: init string to empty,
+// 0x80127294 (52 bytes): __ct__9CHotPointFiRC7vector3 — CHotPoint ctor: init string to empty,
 // store arg2 at +8, copy 3-word vector from arg3 to +12..+20; return self.
-void* fn_80127294(void* self, int arg2, int* vec) {
+void* __ct__9CHotPointFiRC7vector3(void* self, int arg2, int* vec) {
     int* p = (int*)self;
     int* dst = p + 3;
     p[2] = arg2;
@@ -100,9 +100,9 @@ void* fn_80127294(void* self, int arg2, int* vec) {
     return self;
 }
 
-// 0x801272C8 (52 bytes): fn_801272C8 — call fn_80248E4C(self, &stack slot)
+// 0x801272C8 (52 bytes): __ct__10CHotPointsFv — call fn_80248E4C(self, &stack slot)
 // with an uninitialized local; ProDG keeps self in r30 and returns it.
-void* fn_801272C8(void* self) {
+void* __ct__10CHotPointsFv(void* self) {
     char slot[8];
     fn_80248E4C(self, slot);
     return self;
@@ -110,9 +110,9 @@ void* fn_801272C8(void* self) {
 extern void fn_80248C8C(void*, int);
 extern void fn_80127348(void*);
 
-// 0x801272FC (76 bytes): fn_801272FC — init via fn_80127348(self), attach via
+// 0x801272FC (76 bytes): __dt__10CHotPointsFv — init via fn_80127348(self), attach via
 // fn_80248C8C(self, 2), then delete self if the low bit of flags is set.
-void fn_801272FC(void* self, int flags) {
+void __dt__10CHotPointsFv(void* self, int flags) {
     fn_80127348(self);
     fn_80248C8C(self, 2);
     if (flags & 1) {
@@ -139,17 +139,17 @@ void fn_80127348(void* self) {
         fn_80248E74(self);
     }
 }
-// 0x801273CC (32 bytes): fn_801273CC
+// 0x801273CC (32 bytes): Reserve__10CHotPointsFUi
 extern "C" int fn_80248D28();
 
-int fn_801273CC() {
+int Reserve__10CHotPointsFUi() {
     return fn_80248D28();
 }
 extern void fn_80248E84(void*, void*);
 
-// 0x801273EC (40 bytes): fn_801273EC — CHotPoints::Add: store the point in a
+// 0x801273EC (40 bytes): Add__10CHotPointsFP9CHotPoint — CHotPoints::Add: store the point in a
 // stack slot and pass its address (retail: stw r4,8(r1); addi r4,r1,8; bl).
-void fn_801273EC(void* self, void* point) {
+void Add__10CHotPointsFP9CHotPoint(void* self, void* point) {
     void* tmp = point;
     fn_80248E84(self, &tmp);
 }

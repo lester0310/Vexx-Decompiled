@@ -92,7 +92,7 @@ void fn_80226AA8(ActorOwner* self) {
 
 DEFINE_RESOURCE_WAIT(fn_80226AF0, lbl_8025B0AC)
 
-DEFINE_RESOURCE_UNLOAD(fn_80226BF0, fn_80226AF0, fn_80134084)
+DEFINE_RESOURCE_UNLOAD(fn_80226BF0, fn_80226AF0, __dt__8x_bitmapFv)
 
 void fn_0x80226DE0(x_std::vector<HandleA>* self, unsigned int index, unsigned int count) { self->erase(index, count); }
 
@@ -114,11 +114,11 @@ void fn_80227640(x_std::vector<int>* self, unsigned int index, unsigned int coun
     self->insertRange(index, count, values);
 }
 
-void fn_802279AC(x_std::vector<int>* self, const int* first, const int* last) {
+void assign__Q25x_std32vector_i_Q25x_std12allocator_i__FPCiPCi(x_std::vector<int>* self, const int* first, const int* last) {
     self->clear();
     if (last > first)
         fn_80227640(self, 0, last - first, first);
 }
 
-void fn_80227A18(x_std::vector<NameText>* self) { self->clear(); }
+void clear__Q25x_std60vector_Q25x_std6string_Q25x_std26allocator_Q25x_std6string__Fv(x_std::vector<NameText>* self) { self->clear(); }
 }

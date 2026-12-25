@@ -10,7 +10,7 @@ void push_back__Q25x_stdt4list2Zt8safe_ptr1Z6CActorZQ25x_stdt9allocator1Zt8safe_
 
 struct safe_ptr {
     char data[12];
-    safe_ptr(void* actor) __asm__("fn_8023F044");
+    safe_ptr(void* actor) __asm__("__ct__17safe_ptr_6CActor_FP6CActor");
     ~safe_ptr() __asm__("_._t8safe_ptr1Z6CActor");
 };
 

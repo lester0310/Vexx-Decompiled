@@ -45,7 +45,7 @@ template <> safe_ptr<CActor>* find<safe_ptr<CActor>*, CActor*>(safe_ptr<CActor>*
 
 extern "C" {
 // 0x8023F044 (52 bytes)
-void fn_8023F044(LinkNode* self, LinkNode* arg) {
+void __ct__17safe_ptr_6CActor_FP6CActor(LinkNode* self, LinkNode* arg) {
     self->extra = arg;
     self->next = 0;
     self->prev = 0;
@@ -74,7 +74,7 @@ void fn_8023F078(WeakVector* self, const WeakLink& value) {
 extern "C" {
 // 0x8023F120 (128 bytes)
 void fn_8023E3D4(Vector8* self, unsigned int index, unsigned int count);
-void fn_8023F120(Vector8* self, int flags) {
+void __dt__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__Fv(Vector8* self, int flags) {
     fn_8023E3D4(self, 0, self->size());
     Deallocate(self->first);
     if (flags & 1)
@@ -84,7 +84,7 @@ void fn_8023F120(Vector8* self, int flags) {
 
 extern "C" {
 // 0x8023F1A0 (40 bytes)
-PointerVector* fn_8023F1A0(PointerVector* self) { return self->init(); }
+PointerVector* __ct__Q25x_std84vector_25CAnimationStreamFileNames_Q25x_std38allocator_25CAnimationStreamFileNames__FRCQ25x_std38allocator_25CAnimationStreamFileNames_(PointerVector* self) { return self->init(); }
 }
 
 extern "C" {

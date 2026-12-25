@@ -294,7 +294,7 @@ vector3 FaceNormal__10CCollisionCFv(const CCollision*);
 int fn_80197078(CPlayerObject*, const vector3&);
 int fn_8017DA74(CPlayerObject*, CCollision&, CActor*);
 void HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse(CActor*, CActor&, CCollision&, CCollisionResponse&);
-vector3 fn_8011A9FC(const CCollision*);
+vector3 BouncedMovement__10CCollisionCFv(const CCollision*);
 void fn_80176224(CPlayerObject*, CActor&, CCollision&, CCollisionResponse&);
 int fn_80178C30(CPlayerObject*, CCollision&);
 int fn_80176FF4(CPlayerObject*, CCollision&);
@@ -367,7 +367,7 @@ extern "C" void fn_801766C0(CPlayerObject* self, CActor& other, CCollision& coll
     }
     HandleCollisionToActor__6CActorFR6CActorR10CCollisionR18CCollisionResponse(self, other, collision, response);
     if (slides) {
-        vector3 velocity = fn_8011A9FC(&collision);
+        vector3 velocity = BouncedMovement__10CCollisionCFv(&collision);
         velocity.Flatten(collision.m_normal);
         response.m_hasVelocity = 1;
         response.m_velocity = velocity;

@@ -26,7 +26,7 @@ struct Collision {
     int m_vertex;         // 88
     int m_edge;           // 92
 
-    void Reset(const void* contact, const Face* face) __asm__("fn_8011B008");
+    void Reset(const void* contact, const Face* face) __asm__("Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace");
 };
 
 extern "C" {

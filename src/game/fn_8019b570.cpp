@@ -14,7 +14,7 @@ extern char lbl_802B5510;
 void __ct__6CActorFv_800BA1C4(void *object);
 unsigned short fn_80252578(void *vector, unsigned int count, const void *value,
                  const void *allocator);
-void *fn_8023F044(void *safePointer, void *actor);
+void *__ct__17safe_ptr_6CActor_FP6CActor(void *safePointer, void *actor);
 void fn_802525C0(void *vector, void *allocator);
 
 struct FrameStorage {
@@ -41,7 +41,7 @@ void *fn_8019B570(void *object) {
     fvec[1] = v;
     fvec[2] = w;
     *(float *)((char *)object + 0x2A0) = v;
-    fn_8023F044((char *)object + 0x2A4, 0);
+    __ct__17safe_ptr_6CActor_FP6CActor((char *)object + 0x2A4, 0);
     fn_802525C0((char *)object + 0x2B0, &frame.secondAllocatorStorage);
     *(unsigned int *)((char *)object + 0x2CC) = 0xFFFFFFFF;
     *(unsigned int *)((char *)object + 0x2D0) = 0xFFFFFFFF;

@@ -69,7 +69,7 @@ void fn_80242C60(Items48* self, unsigned int index, unsigned int count, const It
 
 extern "C" {
 // 0x80243278 (228 bytes)
-void fn_80242AA4(Items48* self);
+void clear__Q25x_std100vector_Q310CLightning7CBranch11CBranchNode_Q25x_std46allocator_Q310CLightning7CBranch11CBranchNode__Fv(Items48* self);
 ItemGroup* fn_80243278(ItemGroup* self, const ItemGroup* other) {
     *reinterpret_cast<int*>(&self->items) = *reinterpret_cast<const int*>(&other->items);  // the allocator, as one word
     self->items.first = 0;
@@ -78,7 +78,7 @@ ItemGroup* fn_80243278(ItemGroup* self, const ItemGroup* other) {
     fn_80242AE8(&self->items, other->items.size());
     const Item48* first = other->items.first;
     const Item48* last = other->items.last;
-    fn_80242AA4(&self->items);
+    clear__Q25x_std100vector_Q310CLightning7CBranch11CBranchNode_Q25x_std46allocator_Q310CLightning7CBranch11CBranchNode__Fv(&self->items);
     if (last > first)
         fn_80242C60(&self->items, 0, last - first, first);
     self->center = other->center;
@@ -103,7 +103,7 @@ extern "C" {
 // 0x8024342C (260 bytes)
 Items48* fn_8024342C(Items48* self, unsigned int count, const Item48& value) {
     self->init();
-    fn_80242AA4(self);
+    clear__Q25x_std100vector_Q310CLightning7CBranch11CBranchNode_Q25x_std46allocator_Q310CLightning7CBranch11CBranchNode__Fv(self);
     fn_80242AE8(self, count);
     for (; count != 0; --count) {
         if (!(self->capacity > self->last))

@@ -5,14 +5,14 @@
 
 extern "C" {
 int fn_801F4698(Argument0_fn_801F4698* argument0, int argument1) {
-    fn_80218AA0(argument0, argument1);
+    __ct__15CSnapshotEffectFP8x_bitmap(argument0, argument1);
     argument0->field32 = reinterpret_cast<int>(&lbl_802D1710);
     return reinterpret_cast<int>(argument0);
 }
 
 void fn_801F46D4(Argument0_fn_801F46D4* argument0, int argument1) {
     argument0->field32 = reinterpret_cast<int>(&lbl_802D1710);
-    fn_80218BB0(argument0, argument1);
+    __dt__15CSnapshotEffectFv(argument0, argument1);
 }
 
 void fn_801F4704() {

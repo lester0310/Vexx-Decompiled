@@ -153,7 +153,7 @@ void CDynamicMeshResource::Load(Iff& iff) {
 extern "C" {
 // 0x802028C4 (532 bytes): CDynamicMesh::CDynamicMesh
 CDynamicMesh* fn_802028C4(CDynamicMesh* self) {
-    fn_80209018(self);
+    __ct__16CDynamicMeshBaseFP13CMeshResource(self);
     self->methods = lbl_802D2178;
     fn_802094A4(self);
     int count = self->resource->skeleton.count;

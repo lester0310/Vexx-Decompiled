@@ -37,9 +37,9 @@ struct string {
 
 struct CPlatformBehaviour {
     int words[62];
-    CPlatformBehaviour() __asm__("fn_80111BE0");
-    int ParseProperty(CTextFileParser&) __asm__("fn_80111D00");
-    int DoesSomething() const __asm__("fn_80112974");
+    CPlatformBehaviour() __asm__("__ct__18CPlatformBehaviourFv");
+    int ParseProperty(CTextFileParser&) __asm__("ParseProperty__18CPlatformBehaviourFR15CTextFileParser");
+    int DoesSomething() const __asm__("DoesSomething__18CPlatformBehaviourCFv");
     static int IsProperty(const CTextFileParser&) __asm__("fn_801127C8");
 };
 struct CActorMotion : CGameClassAllocator {
@@ -86,10 +86,10 @@ struct CPrecisePathFollower : CPathFollower, CGameClassAllocator {
     float bounce;           // 76
     float release1Speed, release2Speed, friction, push;
     int doesWarpBack;       // 96
-    CPrecisePathFollower() __asm__("fn_80111260");
+    CPrecisePathFollower() __asm__("__ct__20CPrecisePathFollowerFv");
     ~CPrecisePathFollower() {}
-    virtual int ParseProperty(CTextFileParser&) __asm__("fn_80111408");
-    int IsEmpty() const __asm__("fn_801113C0");
+    virtual int ParseProperty(CTextFileParser&) __asm__("ParseProperty__20CPrecisePathFollowerFR15CTextFileParser");
+    int IsEmpty() const __asm__("IsEmpty__20CPrecisePathFollowerCFv");
     static int IsProperty(const CTextFileParser&) __asm__("fn_801113D0");
 };
 struct CBounceBehaviour {

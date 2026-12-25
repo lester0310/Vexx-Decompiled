@@ -50,7 +50,7 @@ public:
     int words[6];
 };
 struct CPlatformBehaviour {
-    int DoesSomething() const __asm__("fn_80112974");
+    int DoesSomething() const __asm__("DoesSomething__18CPlatformBehaviourCFv");
     int words[61];
 };
 struct CPlainPart : public CGameClassAllocator {

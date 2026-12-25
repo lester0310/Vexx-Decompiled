@@ -119,7 +119,7 @@ extern "C" {
 extern DebugFlag lbl_8030A908;
 
 int fn_800D3DC0(CActor*, vector3*, void*, float, int);
-void fn_8011B008(CCollision*, int, int);
+void Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(CCollision*, int, int);
 void fn_80165884(CMelee*, CActor*, CActor*, void*);
 
 void fn_80165618(CMelee* self, void* segment, CActor* attacker, CActor* target) {
@@ -142,7 +142,7 @@ void fn_80165618(CMelee* self, void* segment, CActor* attacker, CActor* target) 
     float before = target->Health();
     CCollision* previous = level->m_collision;
     CCollision collision;
-    fn_8011B008(&collision, 0, 0);
+    Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(&collision, 0, 0);
     collision.m_bone = bone;
     collision.m_actor = target;
     collision.m_position = position;

@@ -6,7 +6,7 @@
 extern "C" {
 // 0x80245CBC (112 bytes)
 void fn_80245A34(ShortVector* self, unsigned int count);
-void fn_80245CBC(ShortVector* self, const unsigned short& value) {
+void push_back__Q25x_std32vector_s_Q25x_std12allocator_s__FRCs(ShortVector* self, const unsigned short& value) {
     if (self->capacity <= self->last)
         fn_80245A34(self, self->size() + 1);
     new (reinterpret_cast<x_std_PlacementNewDummy*>(self->last)) unsigned short(value);
@@ -82,7 +82,7 @@ void fn_80245FC0(ModeTable* self, const ModeHandle* handle, void (*function)(voi
 
 extern "C" {
 // 0x802460C4 (156 bytes)
-void fn_802460C4(PointerVector* self, int flags) {
+void __dt__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(PointerVector* self, int flags) {
     self->destroy();
     if (flags & 1)
         __builtin_delete(self);
@@ -111,7 +111,7 @@ int fn_802461C4(const void* self, const char* name) {
 
 extern "C" {
 // 0x80246200 (40 bytes)
-PointerVector* fn_80246200(PointerVector* self) { return self->init(); }
+PointerVector* __ct__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__FRCQ25x_std24allocator_P10CAnimTimer_(PointerVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -124,5 +124,5 @@ void fn_80246228(AllocatorVecPtr* self) {
 
 extern "C" {
 // 0x80246260 (16 bytes)
-void fn_80246260(PointerVector* self) { self->popItem(); }
+void pop_back__Q25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__Fv(PointerVector* self) { self->popItem(); }
 }

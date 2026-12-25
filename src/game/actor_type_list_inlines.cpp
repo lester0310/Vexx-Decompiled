@@ -14,14 +14,14 @@ void fn_80241EE4(PointerVector* self, int flags) {
 
 extern "C" {
 // 0x80241F80 (292 bytes)
-void fn_80241F80(PointerVector* self, unsigned int count) { self->reserveItems(count); }
+void reserve__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__FUi(PointerVector* self, unsigned int count) { self->reserveItems(count); }
 }
 
 extern "C" {
 // 0x802420A4 (112 bytes)
-void fn_802420A4(PointerVector* self, void* const& value) {
+void push_back__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__FRCP14CActorTypeInfo(PointerVector* self, void* const& value) {
     if (self->capacity <= self->last)
-        fn_80241F80(self, self->size() + 1);
+        reserve__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__FUi(self, self->size() + 1);
     new (reinterpret_cast<x_std_PlacementNewDummy*>(self->last)) Pointer(value);
     ++self->last;
 }
@@ -29,7 +29,7 @@ void fn_802420A4(PointerVector* self, void* const& value) {
 
 extern "C" {
 // 0x80242114 (40 bytes)
-PointerVector* fn_80242114(PointerVector* self) { return self->init(); }
+PointerVector* __ct__Q25x_std64vector_P14CActorTypeInfo_Q25x_std28allocator_P14CActorTypeInfo__FRCQ25x_std28allocator_P14CActorTypeInfo_(PointerVector* self) { return self->init(); }
 }
 
 extern "C" {
@@ -48,7 +48,7 @@ Item4* fn_8024214C(Vector4* self, Item4* position) {
 extern "C" {
 // 0x802421E0 (156 bytes)
 extern const char lbl_802AB6D8[];
-void fn_80126214(void* self, int flags);
+void __dt__4CFogFv(void* self, int flags);
 // An actor type with three texts and a list at its end. INFERRED
 struct TextActor {
     char base[608];
@@ -62,7 +62,7 @@ struct TextActor {
 };
 void fn_802421E0(TextActor* self, int flags) {
     self->table = lbl_802AB6D8;
-    fn_80126214(self->list664, 2);
+    __dt__4CFogFv(self->list664, 2);
     self->text660.~String();
     self->text648.~String();
     self->text644.~String();

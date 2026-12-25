@@ -147,7 +147,7 @@ extern const float lbl_80282DF8;
 const float lbl_80282DF8 = 0.0f;
 
 void __dt_t8safe_ptr1Z6CActor(ActorPtr*, int);
-void fn_8023F044(ActorPtr*, void*);
+void __ct__17safe_ptr_6CActor_FP6CActor(ActorPtr*, void*);
 Creature* __cl__Ct8safe_ptr1Z6CActor(const ActorPtr*);
 extern void* const lbl_802BD360[];
 extern const char lbl_80282BC8[], lbl_80282B84[];
@@ -183,7 +183,7 @@ Follower* fn_801C05CC(const char* name, const char* geometry, const char* animat
     self->modes = lbl_802BD360;
     self->player = 0;
     self->lastPosition.Set(0.0f, 0.0f, 0.0f);
-    fn_8023F044(&self->owner, 0);
+    __ct__17safe_ptr_6CActor_FP6CActor(&self->owner, 0);
     self->flag1428 = false;
     self->flag1429 = false;
     self->flag1430 = false;

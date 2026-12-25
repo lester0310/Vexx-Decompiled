@@ -12,7 +12,7 @@ struct vector3 {
 struct CActor;
 
 struct CCollision;
-extern "C" void fn_8011B008(CCollision*, int, int);
+extern "C" void Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(CCollision*, int, int);
 
 struct CCollision {
     char pad0[24];
@@ -21,7 +21,7 @@ struct CCollision {
     CActor* m_actor;    // 52
     char pad38[100 - 56];
     int m_bone;         // 100
-    CCollision() { fn_8011B008(this, 0, 0); }
+    CCollision() { Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(this, 0, 0); }
     void SetHit(CActor* actor, const vector3& position, int bone) {
         m_actor = actor;
         m_bone = bone;
@@ -153,7 +153,7 @@ extern const TypeInfo lbl_802A7D00;
 int dynamic_cast_type_is_in_hierarchy__6CActorFPCQ26CActor22dynamic_cast_info_typePCQ26CActor22dynamic_cast_info_type(const TypeInfo*, const TypeInfo*);
 int HasRecentVictim__20CRecentPlayerAttacksP6CActor(CRecentPlayerAttacks*, CActor*);
 void AddRecentVictim__20CRecentPlayerAttacksP6CActor(CRecentPlayerAttacks*, CActor*);
-void fn_8011B008(CCollision*, int, int);
+void Reset__10CCollisionFPCQ212Intersection8CContactPCQ210CCollision5CFace(CCollision*, int, int);
 CActor* Next__6CActorCFv(const CActor*);
 void fn_801268A8(CActorInstanceValues*, CActor*, CLevel*, int);
 void CActorInstanceValues_SetValue(CActorInstanceValues*, CActor*, int);

@@ -24,7 +24,7 @@ void* fn_80244E74(StrideIndex* self, char* base, int index) { return reinterpret
 
 extern "C" {
 // 0x80244E84 (40 bytes)
-PointerVector* fn_80244E84(PointerVector* self) { return self->init(); }
+PointerVector* __ct__Q25x_std70vector_P17CSquareRenderGrid_Q25x_std31allocator_P17CSquareRenderGrid__FRCQ25x_std31allocator_P17CSquareRenderGrid_(PointerVector* self) { return self->init(); }
 }
 
 extern "C" {

@@ -8,7 +8,7 @@ extern void* __nw__FUi(unsigned int);
 extern void __builtin_delete(void*);
 extern const char lbl_8026F0F8[];
 extern float lbl_8026F100;
-extern int fn_8013B008(void*, const char*, int);
+extern int find__Q25x_std7stringsCFPCci(void*, const char*, int);
 extern void push_back__Q25x_std7stringsFPQ25x_std6string(void*, void*);
 extern void fn_80249068(void*, void*);
 
@@ -51,7 +51,7 @@ int fn_801275B8(void* self, const char* name, int arg3) {
     entry.id = arg3;
     entry.unused = 0;
     entry.next = -1;
-    int idx = fn_8013B008(self, str, 0);
+    int idx = find__Q25x_std7stringsCFPCci(self, str, 0);
     if (idx != -1) {
         while (table->slots[idx].next != -1) {
             idx = table->slots[idx].next;

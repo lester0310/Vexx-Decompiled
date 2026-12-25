@@ -4,7 +4,7 @@
 
 extern "C" {
 void fn_80197574(void*);
-void fn_8023F044(void*, void*);
+void __ct__17safe_ptr_6CActor_FP6CActor(void*, void*);
 void fn_8025134C(void*, void*);
 void __dt_t8safe_ptr1Z6CActor(void*, int);
 // `short` (rather than `void`) is required to reproduce the retail scheduling;
@@ -23,7 +23,7 @@ extern "C" int fn_80197484(char* self, void* arg2, int arg3) {
         break;
     case 7: {
         char tmp[16];
-        fn_8023F044(tmp, arg2);
+        __ct__17safe_ptr_6CActor_FP6CActor(tmp, arg2);
         fn_8025134C(self + 0xAC4, tmp);
         __dt_t8safe_ptr1Z6CActor(tmp, 2);
         break;
