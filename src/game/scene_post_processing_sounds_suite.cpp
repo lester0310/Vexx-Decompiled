@@ -428,6 +428,7 @@ inline void Turn(Vec3& point, const float& sine, const float& cosine) {
 inline float Absolute(float value) { return value < 0.0f ? -value : value; }
 
 // 0x8007C52C
+inline void UseDefault(float time = 0.0f) { _g_pMaterialManager->ActivateMaterial(_g_pMaterialManager->defaultMaterial, 0, time, 0); }
 void CPrismEdgedBlurFullscreenEffect::Display() {
     if (!isActive())
         return;
@@ -438,17 +439,18 @@ void CPrismEdgedBlurFullscreenEffect::Display() {
     unsigned char r = static_cast<unsigned char>(red * 255.0f);
     unsigned char g = static_cast<unsigned char>(green * 255.0f);
     unsigned char b = static_cast<unsigned char>(blue * 255.0f);
-    _g_pMaterialManager->ActivateMaterial(_g_pMaterialManager->defaultMaterial, 0, 0.0f, 0);
+    UseDefault();
     fn_80011F2C(0x05555333);
     if (_g_pFogManager)
         _g_pFogManager->Disable();
     ENG_SetFogLocked__Fi(lbl_802A4AF8);
+    int steps = 16;
     float w = static_cast<float>(width);
     float h = static_cast<float>(height);
-    float endW = w * 0.6f;
-    float endH = h * 0.6f;
     float u0 = 0.0f, v0 = 0.0f, u1 = 1.0f, v1 = 1.0f;
     float endU = 0.9f;
+    float endW = w * 0.6f;
+    float endH = h * 0.6f;
     ScreenCamera* camera = _s_pPostProcessing__15CPostProcessing->camera;
     if (camera) {
         static Vec3 lastPosition;
@@ -475,7 +477,6 @@ void CPrismEdgedBlurFullscreenEffect::Display() {
     } else {
         lbl_802A4B08 = 0;
     }
-    int steps = 16;
     float stepW = (endW - w) / static_cast<float>(steps);
     float stepH = (endH - h) / static_cast<float>(steps);
     float stepU = (1.0f - endU) / static_cast<float>(steps);
