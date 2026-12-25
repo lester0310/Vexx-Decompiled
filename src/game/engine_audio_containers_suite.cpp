@@ -5,7 +5,8 @@
 
 extern "C" {
 void fn_80122740(void* self, int argument);
-void* Find__20CNamedItemSearchTreeFPCc(void* self, const char* name);
+void fn_80044B24(void* self, int flags);  // destructor of a class with its table at 108
+void fn_8007626C(void* self, int flags);  // CNavData::~CNavData, name from the PS2 version
 }
 
 extern "C" {
@@ -443,7 +444,7 @@ extern void* lbl_802B1EB0[];
 void fn_8024CE78(Object52* self, int flags) {
     self->table = lbl_802B1EB0;
     if (flags & 1)
-        CGameClassAllocator::operator delete(self);
+        __builtin_delete(self);
 }
 }
 
@@ -1182,8 +1183,8 @@ void fn_8024ECD8(x_std::vector<Item4>* self, unsigned int count) {
 }
 
 extern "C" {
-// 0x8024EDFC (32 bytes): fn_8024EDFC
-void* fn_8024EDFC(void* self, const char* name) { return Find__20CNamedItemSearchTreeFPCc(self, name); }
+// 0x8024EDFC (32 bytes): fn_8024EDFC, destructor of a class that adds nothing to its base
+void fn_8024EDFC(void* self, int flags) { fn_80044B24(self, flags); }
 }
 
 extern "C" {
@@ -1325,8 +1326,8 @@ void fn_8024F1EC(void* self, int flags) {
 }
 
 extern "C" {
-// 0x8024F230 (32 bytes): fn_8024F230
-void* fn_8024F230(void* self, const char* name) { return Find__20CNamedItemSearchTreeFPCc(self, name); }
+// 0x8024F230 (32 bytes): fn_8024F230, destructor of a class that adds nothing to CNavData
+void fn_8024F230(void* self, int flags) { fn_8007626C(self, flags); }
 }
 
 extern "C" {

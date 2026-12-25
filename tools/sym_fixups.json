@@ -265,6 +265,18 @@
  ],
  "engine_audio_containers_suite.o": [
   [
+   "__builtin_new",
+   "__nw__FUi"
+  ],
+  [
+   "__builtin_vec_new",
+   "__nwa__FUiPCci"
+  ],
+  [
+   "SetupBitmap__8x_bitmapiiiiiiiPviiT8ii",
+   "x_bitmap::SetupBitmap"
+  ],
+  [
    "sym_CPlayerObject_SpeedUsedToDetermineWalkingMode",
    "CPlayerObject::SpeedUsedToDetermineWalkingMode"
   ],
@@ -295,10 +307,6 @@
   [
    "DeleteChildren__10OctreeNode",
    "fn_80247928"
-  ],
-  [
-   "SetupBitmap__8x_bitmapiiiiiiiPviiPvii",
-   "x_bitmap::SetupBitmap"
   ]
  ],
  "scene_level_management_suite.o": [
