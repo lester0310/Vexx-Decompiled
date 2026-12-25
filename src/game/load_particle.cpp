@@ -1201,7 +1201,7 @@ int CLoadParticle::LoadPartDefData(CEffectSys& system, char* text, int size, x_s
         LogWarning__5CGameFPCce(_g_Game, "load partdef swoosh name invalid [%s]", name.c_str());
         return 0;
     }
-    definition->swooshName = x_std::string(word);
+    definition->SetSwooshName(word);
     if (!file.Get(&value)) {
         LogWarning__5CGameFPCce(_g_Game, "load partdef fade time invalid [%s]", name.c_str());
         return 0;

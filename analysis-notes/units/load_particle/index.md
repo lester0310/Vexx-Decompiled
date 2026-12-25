@@ -2,7 +2,7 @@
 unit: game/load_particle
 symbol: load_particle
 status: pending
-score: 11/19
+score: 19/19
 updated: 2026-12-23
 levers: []
 ---
@@ -22,6 +22,10 @@ levers: []
   this file's end, so its `.rodata` would be 0x802633B8-0x80264D58; `symbols.txt` is already cut there. For `fn_8008FCF4` try branches that fold away (see `part_def`).
 
 - 2026-12-24: `fn_8008FCF4` not changed, 32 of 3158 differ. Untested idea: 20 `flags.Set(mask, x_strcmp(...))` calls stand between the first color and color4. One instruction less in each gives 20, which is inside the needed range of 1 to 22.
+
+- 2026-12-24 (match/leftovers): **`fn_8008FCF4` 3158/3158**, 19 of 19 exact, constants and branches equal. The missing step was the assignment of the swoosh name: `definition->SetSwooshName(word)` with an inline setter that takes
+  `const x_std::string&` (as `SetTextureName` does), not `swooshName = x_std::string(word)`. It leaves no trace in the code but makes the life of the four color addresses shorter. Found by compiling about 45 single changes at once.
+  Left for promotion: the `.rodata` split and the unused string at 0x80264CF4.
 
 ## Blockers
 

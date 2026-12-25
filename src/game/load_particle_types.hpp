@@ -264,6 +264,7 @@ struct CPartDef {
     void SetFormulaBlue(const char* text) { formulaBlue = x_std::string(text); }
     void SetFormulaAlpha(const char* text) { formulaAlpha = x_std::string(text); }
     void SetTextureName(const x_std::string& text) { textureName = text; }
+    void SetSwooshName(const x_std::string& text) { swooshName = text; }
     void SetFirstScale(const Vector3& vector) { firstScale = vector; }
     void SetFirstRotate(const Vector3& vector) { firstRotate = vector; }
     void SetFirstTranslate(const Vector3& vector) { firstTranslate = vector; }
