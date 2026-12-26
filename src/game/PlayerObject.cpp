@@ -4,6 +4,7 @@
 //
 // Order: the large functions with their constants, the static initializer (0x8018F87C), then the small functions, which are inline in the class.
 // The constants of the small functions are in player_object_constants.cpp, because constants that nothing reads stand between them.
+#pragma implementation "player_object_class"
 #include "game/CDamageInfo.hpp"
 #include "game/paired_matrix.hpp"
 #include "game/player.hpp"

@@ -12,7 +12,6 @@
 #include "game/method_table.hpp"
 #include "game/player_attack.hpp"
 #include "game/property_parser.hpp"
-// The method table (__vt__9CCreature) is linked from the retail data section.
 #pragma interface
 
 class CCreature;
@@ -169,7 +168,10 @@ public:
     };
 };
 
+// Creature.cpp writes the method table. The second line keeps it from writing copies of the small functions in the class too.
+#pragma interface "creature_object_class"
 class CCreature : public CActor {
+#pragma interface
 public:
     typedef CGeneralAi::CTarget CTarget;
 

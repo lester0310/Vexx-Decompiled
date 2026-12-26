@@ -29,6 +29,7 @@ The notes of the old units stay in their own folders (`units/fn_8016...` to `uni
 
 - 2026-12-25: joined. `verify_unit.py` 572/572, `main.dol` identical, 0 asm instructions, all tests. 48 of the 56 raw offsets that the lint reported are now members or method calls. `UpdateHeadTracking` became
   exact in its natural form (`DetailsOf(this) && HasFlags(DetailsOf(this), 8) && ...`).
+- 2026-12-26: The compiler writes the method table of CPlayerObject (0x802B4220, 808 bytes, unit PlayerObject_table). Only declarations changed: the class pragma in player.hpp, LoadGeometry in slot 45, and #pragma implementation. .text, .rodata and .data keep their sizes and all functions stay exact.
 
 ## Exceptions
 

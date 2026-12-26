@@ -14,6 +14,7 @@
   - `m_savedElasticity` was called friction before: the field is 24 of `CBasicPhysics`.
   - 0x801CC9C4 is called through its C name in `IsOutsideLeashRange`: retail does not expand it there, but writes it before that function.
 - 2026-12-26: `-finline-functions` tried, not used: many functions change their group; not looked into further.
+- 2026-12-26: The compiler writes the method table of CCreature (0x802C2830, 1704 bytes, unit Creature_table). Only pragmas changed. The pragma for the class stands before it, and #pragma interface after its opening brace: without the second one the compiler also writes 15 separate copies of the small functions in the class.
 
 ## Request for an exception, 2026-12-26 (kind: separate copies of inline functions that the original linker removed)
 

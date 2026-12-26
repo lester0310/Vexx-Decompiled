@@ -2250,6 +2250,9 @@ game/GameEvents_LinkEventToApplyJinxAttackDamage_table.cpp:
 game/ShardPickup_table.cpp:
 	.data       start:0x802B3F08 end:0x802B4220
 
+game/PlayerObject_table.cpp:
+	.data       start:0x802B4220 end:0x802B4548
+
 game/PlayerProxy_table.cpp:
 	.data       start:0x802B4548 end:0x802B4860
 
@@ -2381,6 +2384,9 @@ game/Creature_BossCreature_table.cpp:
 
 game/Creature_SimpleCreature_table.cpp:
 	.data       start:0x802C2188 end:0x802C2830
+
+game/Creature_table.cpp:
+	.data       start:0x802C2830 end:0x802C2ED8
 
 game/Flemblossom_Flemblossom2_table.cpp:
 	.data       start:0x802C2ED8 end:0x802C3580

@@ -220,7 +220,9 @@ public:
 
 #include "game/minigame_referee.hpp"
 
+#pragma interface "player_object_class"  // PlayerObject.cpp writes the method table
 class CPlayerObject : public CActor {
+#pragma interface
 public:
     enum ePlayerAction { kNoAction };
     enum PlayerPowerupType { kGlidePowerup };
@@ -247,6 +249,7 @@ public:
     virtual void HandleExitFromRegion(CRegion&);  // 37
     virtual void HandleNudge(unsigned int, float);  // 41
     virtual float BounceBack(CActor&, const CCollision&);  // 44
+    virtual void LoadGeometry(const char*, int);  // 45: LoadGeometry__13CPlayerObjectFPCci
     virtual int ParseProperty(CTextFileParser&);  // 46
     virtual void Setup();  // 49
     virtual void Begin();  // 50

@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - CCreature: every enemy and every boss, and CSimpleCreature and CBossCreature
 // Range: 0x801C3410 - 0x801CFA48 (50744 bytes, 256 functions)
 // Built with -mps-float. Owns .rodata 0x80283108-0x80284430, so the constants must stay literals.
+#pragma implementation "creature_object_class"
 #include "game/creature_species.hpp"
 #include "game/CDamageInfo.hpp"
 
