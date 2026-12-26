@@ -440,7 +440,7 @@ struct Language { char field0[8]; const char* name; };
 const Language* Info__9LanguagesFQ29Languages12LanguageType(void*);
 const char* DataFileName__5CGameCFPCc(void*, const char*);
 extern int (*_STDIO_FileExists)(const char*);
-extern int lbl_8030A908;
+extern int Show__13DebugSettings;
 }
 struct PrintParameters {
     int flags; float x, y; int count; ByteColor color; float scaleX, scaleY; int field1C[5]; const void* layer; ByteColor shade; int field38[2];
@@ -688,7 +688,7 @@ void Render__7CWidgetFv(Widget* self) {
                 PrintString__5CFontCFffPCcffiiii(GAME->fontManager->find(leaf->font), x, y, ">", leaf->scale.x, leaf->scale.y, 0, 0, 0, 0);
             }
         }
-        if (lbl_8030A908 && lbl_802A6338) {
+        if (Show__13DebugSettings && lbl_802A6338) {
             DRAW_SetMode__FUi(0x05555553);
             fn_80013184(lbl_8030A0A8, lbl_8030A0A8, lbl_8030A0A8, lbl_8030A0A8, self->x, self->y, 0.0f, self->width, self->height);
         }

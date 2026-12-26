@@ -235,9 +235,9 @@ extern "C" {
 extern void* (*_STDIO_Open)(const char*, const char*);
 extern int (*_STDIO_Close)(void*);
 extern int (*_STDIO_Seek)(void*, int, int);
-extern int (*lbl_802A6738)(void*, void*, int);                                              // read
+extern int (*_STDIO_Read)(void*, void*, int);                                              // read
 extern int (*_STDIO_Tell)(void*);                                                          // tell
-extern int (*lbl_802A6754)(const char*, int (*)(void*, int, int), int, unsigned int, unsigned int);  // starts a read
+extern int (*_STDIO_AsyncLoad)(const char*, int (*)(void*, int, int), int, unsigned int, unsigned int);  // starts a read
 extern int (*_STDIO_Synchronize)();                                                               // services the reads
 
 extern int lbl_802A6890;             // the number of the last asynchronous read
@@ -1272,7 +1272,7 @@ int PlatformGetStreamHeader__FP13AudioInstancePvi(AudioInstance* instance, const
 inline void fn_8014D598(void* file, AAAIOP_ReadReply* reply, unsigned int size, unsigned int offset, int origin) {
     reply->done = 1;
     _STDIO_Seek(file, offset, origin);
-    reply->size = lbl_802A6738(file, reply->data, size);
+    reply->size = _STDIO_Read(file, reply->data, size);
 }
 
 // 0x8014D608
@@ -1283,7 +1283,7 @@ inline int PlatformAsyncReadFileBlock__FiPcP10ItemObjectP16AAAIOP_ReadReplyUiUiU
         int (*callback)(void*, int, int) = fn_8014D3A4;
         reply->done = 0;
         reply->size = 0;
-        lbl_802A6754(fileName, callback, ++lbl_802A6890, offset, size);
+        _STDIO_AsyncLoad(fileName, callback, ++lbl_802A6890, offset, size);
         return 0;
     }
     void* file = object->file;
@@ -1292,7 +1292,7 @@ inline int PlatformAsyncReadFileBlock__FiPcP10ItemObjectP16AAAIOP_ReadReplyUiUiU
     object->file = file;
     object->fileOffset = base;
     _STDIO_Seek(file, offset + base, origin);
-    int read = lbl_802A6738(file, reply->data, size);
+    int read = _STDIO_Read(file, reply->data, size);
     reply->done = 1;
     reply->size = read;
     return read;
@@ -2349,7 +2349,7 @@ char* PlatformReadFile__FPCc(const char* name) {
         data = static_cast<char*>(GameAllocate(size));
         if (data) {
             _STDIO_Seek(file, 0, 0);
-            lbl_802A6738(file, data, size);
+            _STDIO_Read(file, data, size);
         }
         _STDIO_Close(file);
     }

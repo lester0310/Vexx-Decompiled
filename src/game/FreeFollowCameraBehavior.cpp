@@ -44,9 +44,9 @@ extern DistanceList lbl_8031F4B4;   // distances of the dome points
 extern BlockPool lbl_8031F4C4;      // memory of the behaviors
 extern int kCollisionAvoidanceTypes;        // the kinds of actors that block the view
 extern int lbl_802A80FC;            // the dome is made
-extern float lbl_802A63D4;          // radius of the camera in tests
+extern float fCAMERA_VIRTUAL_COLL_RADIUS;          // radius of the camera in tests
 extern float fMAX_OCCLUSION_TIME_ALLOWED;  // time that the view may stay blocked
-extern float lbl_802A6438;          // degrees that the user can turn in a second
+extern float fCAMERA_INPUT_DRIVEN_SPIN_YAW_DELTA_PER_SECOND;          // degrees that the user can turn in a second
 extern const float lbl_8026D6B8;    // time of one frame
 extern CDebugI lbl_80309C0C;
 
@@ -343,10 +343,10 @@ void CFreeFollowCameraBehavior::Initialize() {
     m_followDistance = 10.0f;
     m_timeToReachMaxStrength = 0.0f;
     m_timeToTurnOff = 0.0f;
-    SetCollision(lbl_802A63D4, 0);
+    SetCollision(fCAMERA_VIRTUAL_COLL_RADIUS, 0);
     m_collision->AddSphereParts(1, 0.0f);
     CCollisionPart* part = m_collision->m_parts[0];
-    part->SetRadius(lbl_802A63D4);
+    part->SetRadius(fCAMERA_VIRTUAL_COLL_RADIUS);
     part->m_info.m_position = vector3(0.0f, 0.0f, 0.0f);
     part->m_isSolid = 1;
     part->m_isActive = 1;
@@ -815,7 +815,7 @@ vector3 CFreeFollowCameraBehavior::AdjustMovementForOccludingGeometry(const vect
     move += adjusted;
     move -= from;
     CCollision collision;
-    if (m_level->FindClosestBlockingCollisionFromSphere(collision, 0, kCollisionAvoidanceTypes, from, move, lbl_802A63D4)) {
+    if (m_level->FindClosestBlockingCollisionFromSphere(collision, 0, kCollisionAvoidanceTypes, from, move, fCAMERA_VIRTUAL_COLL_RADIUS)) {
         adjusted = collision.SourcePosition();
         if ((adjusted - camera->LookAtPosition()).Length() < Radius1())
             return movement;
@@ -1017,7 +1017,7 @@ void CFreeFollowCameraBehavior::Update(float time) {
                 else
                     m_testsFromFocus = 0;
             }
-            UpdateYawSpeed(time, lbl_802A6438 * 0.0174532924f);
+            UpdateYawSpeed(time, fCAMERA_INPUT_DRIVEN_SPIN_YAW_DELTA_PER_SECOND * 0.0174532924f);
             CalculateUserDesiredYOffset(time);
         }
         if (Weight() != 0.0f)
@@ -1241,7 +1241,7 @@ vector3 CFreeFollowCameraBehavior::NewBruteForceOcclusionResolution() {
         vector3 target = offset + focus;
         float square = radius * radius;
         ++casts;
-        if (m_level->FindClosestBlockingCollisionFromSphere(collision, space, 0, kCollisionAvoidanceTypes, focus, offset, lbl_802A63D4)) {
+        if (m_level->FindClosestBlockingCollisionFromSphere(collision, space, 0, kCollisionAvoidanceTypes, focus, offset, fCAMERA_VIRTUAL_COLL_RADIUS)) {
             target = collision.SourcePosition();
             square = (target - focus).LengthSquared();
             if (m_isShown) {
@@ -1256,7 +1256,7 @@ vector3 CFreeFollowCameraBehavior::NewBruteForceOcclusionResolution() {
                 xcolor lineColor(0, 255, 255);
             }
             ++casts;
-            clear = !m_level->FindClosestBlockingCollisionFromSphere(collision, space, 0, kCollisionAvoidanceTypes, camera, target - camera, lbl_802A63D4);
+            clear = !m_level->FindClosestBlockingCollisionFromSphere(collision, space, 0, kCollisionAvoidanceTypes, camera, target - camera, fCAMERA_VIRTUAL_COLL_RADIUS);
             if (square > bestSquare || clear) {
                 bestSquare = square;
                 best = target;

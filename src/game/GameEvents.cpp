@@ -98,7 +98,7 @@ public:
 };
 
 extern "C" {
-extern CDebugFlags lbl_8030A908;
+extern CDebugFlags Show__13DebugSettings;
 extern const TypeInfo m_dynamic_cast_info__9CCreature;
 extern const TypeInfo m_dynamic_cast_info__13CPlayerObject;
 extern const TypeInfo m_dynamic_cast_info__7CWidget;
@@ -168,7 +168,7 @@ static inline CWidget* WidgetCast(CActor* actor) { return ActorCast<CWidget, &m_
 
 static inline int LengthOf(const char* text) { return reinterpret_cast<const int*>(text)[-2]; }  // of an x_std::string
 static inline bool IsEmpty(const char* text) { return LengthOf(text) == 0; }
-static inline bool IsDebugOn() { return lbl_8030A908.m_isEnabled && lbl_8030A908.m_isOn; }
+static inline bool IsDebugOn() { return Show__13DebugSettings.m_isEnabled && Show__13DebugSettings.m_isOn; }
 static inline int IsFromCreature(const CPlayerAttack& attack) {
     int isFromCreature = 1;
     if (attack.m_creatureType == 0) isFromCreature = 0;

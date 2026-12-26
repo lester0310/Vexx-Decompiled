@@ -530,7 +530,7 @@ Path* __ct__5CPathFv(Path* self) {
     fn_8022FE48(&self->nodes, empty);
     fn_80079110(self);
     PathFields* fields = reinterpret_cast<PathFields*>(self);
-    fields->table = lbl_802A9E70;
+    fields->table = __vt__5CPath;
     fields->name.data = static_cast<char*>(m_EmptyData__Q25x_std6string);
     fields->id = 0;
     fields->hasScales = 0;
@@ -541,7 +541,7 @@ Path* __ct__5CPathFv(Path* self) {
 }
 
 void fn_800793BC(PathFields* self, int flags) {
-    self->table = lbl_802A9E70;
+    self->table = __vt__5CPath;
     self->name.~String();
     fn_80079128(reinterpret_cast<Path*>(self));
     fn_8022F7F0(&self->nodes, 2);

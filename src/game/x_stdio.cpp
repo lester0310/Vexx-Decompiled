@@ -110,27 +110,27 @@ void DUMMY_PrintAt(const char*, int, int);
 int DUMMY_FileLength(FileHandle file);
 
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
-unsigned int lbl_802A6720 __attribute__((aligned(8))) = 0x12345678;
-unsigned int lbl_802A6724 = 0x12345678;
+unsigned int s_Safety1 __attribute__((aligned(8))) = 0x12345678;
+unsigned int s_Safety2 = 0x12345678;
 PrintFunc _STDIO_Print = DUMMY_Print;
 PrintAtFunc _STDIO_PrintAt = DUMMY_PrintAt;
 OpenFunc _STDIO_Open = fn_8013AA2C;
 CloseFunc _STDIO_Close = DUMMY_Close__FPUi;
-ReadFunc lbl_802A6738 = DUMMY_Read__FPUiPUci;
-WriteFunc lbl_802A673C = DUMMY_Write__FPUiPCUci;
-FlushFunc lbl_802A6740 = DUMMY_Flush__FPUi;
+ReadFunc _STDIO_Read = DUMMY_Read__FPUiPUci;
+WriteFunc _STDIO_Write = DUMMY_Write__FPUiPCUci;
+FlushFunc _STDIO_Flush = DUMMY_Flush__FPUi;
 SeekFunc _STDIO_Seek = fn_8013AA44;
 TellFunc _STDIO_Tell = DUMMY_Tell__FPUi;
-EofFunc lbl_802A674C = fn_8013AA54;
+EofFunc _STDIO_FnEOF = fn_8013AA54;
 FileLengthFunc _STDIO_FileLength = DUMMY_FileLength;
-ReadAsyncFunc lbl_802A6754 = DUMMY_AsyncLoad__FPCcPFPCvUiPv_vPvii;
+ReadAsyncFunc _STDIO_AsyncLoad = DUMMY_AsyncLoad__FPCcPFPCvUiPv_vPvii;
 SynchronizeFunc _STDIO_Synchronize = DUMMY_Synchronize;
 ResolveFileFunc _STDIO_ResolveFile = DUMMY_ResolveFile;
 FileExistsFunc _STDIO_FileExists = DUMMY_FileExists;
 
 StaticPendingReads lbl_8030AEF0;
 char s_Buf1[512];
-char lbl_8030B100[28];
+char s_SafetyPadding[28];
 char s_Buf2[512];
 
 extern "C" {
@@ -169,7 +169,7 @@ int x_fprintf(FileHandle file, const char* format, ...) {
     platform_va_start(arguments, format);
     int count = vsprintf(s_Buf1, format, arguments);
     platform_va_end(arguments);
-    return lbl_802A673C(file, s_Buf1, count);
+    return _STDIO_Write(file, s_Buf1, count);
 }
 
 extern "C" {
@@ -199,7 +199,7 @@ void DUMMY_AsyncLoad__FPCcPFPCvUiPv_vPvii(const char* name, ReadCallback callbac
     read.data = data;
     read.user = user;
     read.size = count;
-    ignore_arena_count(lbl_802A6738(file, read.data, count) / count);
+    ignore_arena_count(_STDIO_Read(file, read.data, count) / count);
     lbl_8030AEF0.push_back(read);
     _STDIO_Close(file);
 }
@@ -225,14 +225,14 @@ void x_SetIOHandlers(OpenFunc open, CloseFunc close, ReadFunc read, WriteFunc wr
                      FileExistsFunc fileExists) {
     _STDIO_Open = open;
     _STDIO_Close = close;
-    lbl_802A6738 = read;
-    lbl_802A673C = write;
-    lbl_802A6740 = flush;
+    _STDIO_Read = read;
+    _STDIO_Write = write;
+    _STDIO_Flush = flush;
     _STDIO_Seek = seek;
     _STDIO_Tell = tell;
-    lbl_802A674C = eof;
+    _STDIO_FnEOF = eof;
     _STDIO_FileLength = fileLength;
-    lbl_802A6754 = readAsync;
+    _STDIO_AsyncLoad = readAsync;
     _STDIO_Synchronize = synchronize;
     _STDIO_ResolveFile = resolveFile;
     _STDIO_FileExists = fileExists;
@@ -240,22 +240,22 @@ void x_SetIOHandlers(OpenFunc open, CloseFunc close, ReadFunc read, WriteFunc wr
         _STDIO_Open = fn_8013AA2C;
     if (!_STDIO_Close)
         _STDIO_Close = DUMMY_Close__FPUi;
-    if (!lbl_802A6738)
-        lbl_802A6738 = DUMMY_Read__FPUiPUci;
-    if (!lbl_802A673C)
-        lbl_802A673C = DUMMY_Write__FPUiPCUci;
-    if (!lbl_802A6740)
-        lbl_802A6740 = DUMMY_Flush__FPUi;
+    if (!_STDIO_Read)
+        _STDIO_Read = DUMMY_Read__FPUiPUci;
+    if (!_STDIO_Write)
+        _STDIO_Write = DUMMY_Write__FPUiPCUci;
+    if (!_STDIO_Flush)
+        _STDIO_Flush = DUMMY_Flush__FPUi;
     if (!_STDIO_Seek)
         _STDIO_Seek = fn_8013AA44;
     if (!_STDIO_Tell)
         _STDIO_Tell = DUMMY_Tell__FPUi;
-    if (!lbl_802A674C)
-        lbl_802A674C = fn_8013AA54;
+    if (!_STDIO_FnEOF)
+        _STDIO_FnEOF = fn_8013AA54;
     if (!_STDIO_FileLength)
         _STDIO_FileLength = DUMMY_FileLength;
-    if (!lbl_802A6754)
-        lbl_802A6754 = DUMMY_AsyncLoad__FPCcPFPCvUiPv_vPvii;
+    if (!_STDIO_AsyncLoad)
+        _STDIO_AsyncLoad = DUMMY_AsyncLoad__FPCcPFPCvUiPv_vPvii;
     if (!_STDIO_Synchronize)
         _STDIO_Synchronize = DUMMY_Synchronize;
     if (!_STDIO_ResolveFile)
@@ -269,10 +269,10 @@ void x_SetIOHandlers(OpenFunc open, CloseFunc close, ReadFunc read, WriteFunc wr
 #pragma implementation
 #pragma interface
 inline void x_InitSTDIO() {
-    lbl_802A6720 = 0x12345678;
-    lbl_802A6724 = 0x12345678;
-    for (unsigned int i = 0; i < sizeof(lbl_8030B100); i++)
-        lbl_8030B100[i] = i;
+    s_Safety1 = 0x12345678;
+    s_Safety2 = 0x12345678;
+    for (unsigned int i = 0; i < sizeof(s_SafetyPadding); i++)
+        s_SafetyPadding[i] = i;
 }
 }
 
@@ -330,14 +330,14 @@ extern "C" inline void x_GetIOHandlers(OpenFunc* open, CloseFunc* close, ReadFun
                                 FileExistsFunc* fileExists) {
     *open = _STDIO_Open;
     *close = _STDIO_Close;
-    *read = lbl_802A6738;
-    *write = lbl_802A673C;
-    *flush = lbl_802A6740;
+    *read = _STDIO_Read;
+    *write = _STDIO_Write;
+    *flush = _STDIO_Flush;
     *seek = _STDIO_Seek;
     *tell = _STDIO_Tell;
-    *eof = lbl_802A674C;
+    *eof = _STDIO_FnEOF;
     *fileLength = _STDIO_FileLength;
-    *readAsync = lbl_802A6754;
+    *readAsync = _STDIO_AsyncLoad;
     *synchronize = _STDIO_Synchronize;
     *resolveFile = _STDIO_ResolveFile;
     *fileExists = _STDIO_FileExists;

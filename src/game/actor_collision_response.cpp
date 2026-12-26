@@ -613,7 +613,7 @@ struct UpdateCounters {
 extern UpdateState s_update __asm__("lbl_8030A014");
 extern const vector3 s_noTurn __asm__("lbl_8030A008");
 extern "C" int _IsDoingBaseUpdate;
-extern "C" UpdateCounters lbl_8030A620;
+extern "C" UpdateCounters ActorUpdates__18DebugEventCounters;
 
 inline void ClearGravityStep() { s_update.m_gravityStep.SetAll(0.0f); }
 
@@ -632,7 +632,7 @@ inline vector3 TurnIn(const vector3& times, float time) {
 void CActor::Update(float time) {
     _IsDoingBaseUpdate = 1;
     m_value464 += time;
-    ++lbl_8030A620.m_actors;
+    ++ActorUpdates__18DebugEventCounters.m_actors;
     m_byte112 = 0;
     m_byte111 = m_byte110;
     m_byte110 = 0;

@@ -42,7 +42,7 @@ typedef void (GCMemoryUnitManager::*CommandHandler)(void);
 extern "C" {
 extern s32 (*_STDIO_Open)(const char* pName, const char* pMode);
 extern void (*_STDIO_Close)(s32 file);
-extern s32 (*lbl_802A6738)(s32 file, void* pBuffer, s32 size);    // read
+extern s32 (*_STDIO_Read)(s32 file, void* pBuffer, s32 size);    // read
 extern s32 (*_STDIO_Seek)(s32 file, s32 offset, s32 origin);
 
 void* fn_801386E4(s32 size, const char* pFile, s32 line);
@@ -507,7 +507,7 @@ GCMemoryUnitManager::GCMemoryUnitManager(char* pName)
 
 static inline s32 ReadFile(void* pBuffer, s32 size, s32 count, s32 file)
 {
-    return lbl_802A6738(file, pBuffer, size * count) / size;
+    return _STDIO_Read(file, pBuffer, size * count) / size;
 }
 
 extern "C" {

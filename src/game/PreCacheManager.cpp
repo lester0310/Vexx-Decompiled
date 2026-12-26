@@ -258,7 +258,7 @@ extern CDebugIF lbl_80309C00;
 extern CDebugIF lbl_80309C01;
 extern void* (*_STDIO_Open)(const char* name, const char* mode);
 extern int (*_STDIO_FileLength)(void* file);
-extern void (*lbl_802A6738)(void* file, void* data, int length);
+extern void (*_STDIO_Read)(void* file, void* data, int length);
 extern void (*_STDIO_Close)(void* file);
 extern int (*_STDIO_FileExists)(const char* name);
 extern void (*_STDIO_Synchronize)();
@@ -589,7 +589,7 @@ void CPreCacheManager::LoadParticlePak(const x_std::string& file, const x_std::v
     if (stream) {
         int length = _STDIO_FileLength(stream);
         char* data = static_cast<char*>(Allocate(length, &lbl_8025A918[0], 0));
-        lbl_802A6738(stream, data, length);
+        _STDIO_Read(stream, data, length);
         _STDIO_Close(stream);
         {
             CTreeFile tree(data);

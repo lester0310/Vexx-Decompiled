@@ -259,3 +259,12 @@ asm void DecrementerExceptionHandler(unsigned char exception, SchedulerContext* 
     b DecrementerExceptionCallback
 }
 }
+
+// Texts of a function that the original linker removed. Nothing reads them, and a port can drop them.
+extern "C" {
+char lbl_802A2170[] = "OSCheckAlarmQueue: Failed AlarmQueue.head == NULL && AlarmQueue.tail == NULL || AlarmQueue.head != NULL && AlarmQueue.tail != NULL in %d";
+char lbl_802A21FC[] = "OSCheckAlarmQueue: Failed AlarmQueue.head == NULL || AlarmQueue.head->prev == NULL in %d";
+char lbl_802A2258[] = "OSCheckAlarmQueue: Failed AlarmQueue.tail == NULL || AlarmQueue.tail->next == NULL in %d";
+char lbl_802A22B4[] = "OSCheckAlarmQueue: Failed alarm->next == NULL || alarm->next->prev == alarm in %d";
+char lbl_802A2308[] = "OSCheckAlarmQueue: Failed alarm->next != NULL || AlarmQueue.tail == alarm in %d";
+}

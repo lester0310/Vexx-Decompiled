@@ -463,7 +463,7 @@ struct CProperty {
     int offset;
     const float* scale;
 };
-extern const char lbl_802A9E70[];
+extern const char __vt__5CPath[];
 extern char lbl_80309C00[];
 extern Game* _g_Game;
 extern char lbl_80309C16[];

@@ -7,7 +7,7 @@ extern "C" int x_vsprintf_pointer(char*, const char*, void*);
 extern "C" { extern const unsigned char platform_ctype_offset[]; }
 struct RecoveryFormatBuffer { char* cursor; int unused1; int limit1; unsigned short flags; short descriptor; char* begin; int limit2; char unused3[68]; char** state; };
 extern "C" { extern char** _impure_ptr __attribute__((section(".sdata"))); }
-extern "C" { extern const char lbl_802A46E4[]; }
+extern "C" { char lbl_802A46E4[] = "0123456789abcdefghijklmnopqrstuvwxyz"; }
 extern "C" { int x_vsprintf__FPcPCcPc(char*, void*, const char*, void*); }
 extern "C" { extern char lconv[]; }
 extern "C" {

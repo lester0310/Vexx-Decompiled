@@ -122,7 +122,7 @@ asm void RealMode(void (*)()) {
     rfi
 }
 
-extern ResetFunction lbl_802A3A28;
+static ResetFunction resetFunction = {OnReset_80033298, 127};
 
 static inline void* physicalToCached(u32 address) { return (void*)(address + 0x80000000); }
 
@@ -154,7 +154,7 @@ void __OSInitMemoryProtection() {
     __OSSetInterruptHandler(2, MEMIntrruptHandler);
     __OSSetInterruptHandler(3, MEMIntrruptHandler);
     __OSSetInterruptHandler(4, MEMIntrruptHandler);
-    OSRegisterResetFunction(&lbl_802A3A28);
+    OSRegisterResetFunction(&resetFunction);
     if (getSimulatedSize() < getPhysicalSize() && getSimulatedSize() == 0x1800000)
         memoryInterface[20] = 2;
     __OSUnmaskInterrupts(0x08000000);

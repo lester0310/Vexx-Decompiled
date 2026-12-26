@@ -102,7 +102,7 @@ int x_printf__FPCce(const char*, ...);
 extern "C" {
 extern float lbl_80259B80;
 struct TimeSettings { int field0; float timeScale; int field8; };
-extern TimeSettings lbl_8030A8B0;
+extern TimeSettings Time__13DebugSettings;
 }
 extern "C" {
 void* __ct__10CHistoriesFPCc(void*, char*);
@@ -1291,7 +1291,7 @@ void DoUpdate__5CGameFv(char* self) {
     float seconds = elapsed * g_sOneOverTimerTicksPerSecond;
     float minimum = 0.0f;
     frame->delta = seconds;
-    float speed = lbl_8030A8B0.timeScale;
+    float speed = Time__13DebugSettings.timeScale;
     frame->last = now;
     frame->delta = seconds * speed;
     frame->delta = *max__H1Zf_5x_stdRCX01T1_RCX01(&frame->delta, &minimum);
@@ -1699,7 +1699,7 @@ extern const char lbl_802596DC[] = "Blocking on an async load for CRC=%x.\n";
 }
 
 // 0x80043160 (76 bytes): AdjustedUpdateTime__5CGameCFf
-float AdjustedUpdateTime__5CGameCFf(float x) { float upper = lbl_80259B80 * lbl_8030A8B0.timeScale; float lower = 0.0f; float result; if (x <= lower) result = lower; else if (x >= upper) result = upper; else result = x; return result; }
+float AdjustedUpdateTime__5CGameCFf(float x) { float upper = lbl_80259B80 * Time__13DebugSettings.timeScale; float lower = 0.0f; float result; if (x <= lower) result = lower; else if (x >= upper) result = upper; else result = x; return result; }
 }
 
 // 0x800431AC (4 bytes): CGame::UpdateFakeJoystickInputs

@@ -672,7 +672,7 @@ void CNormalYabu1::CYabuSmallFireball::Begin() {
     SetHideTime__6CActorFf(this, x_frand__Fff(shortest, longest));
 }
 
-extern "C" const CProperty lbl_80282410[] = {
+extern "C" const CProperty MemberProperties__Q26Bosses12CNormalYabu1[] = {
     {0, 0, 0, 0},
 };
 
@@ -805,7 +805,7 @@ struct CCauseName {
 };
 extern "C" const CCauseName lbl_802825AC = {"transform1"};
 
-extern "C" const CProperty lbl_802825B8[] = {
+extern "C" const CProperty MemberProperties__Q26Bosses12CMonsterYabu[] = {
     {0, 0, 0, 0},
 };
 
@@ -1463,7 +1463,7 @@ static const char* PILLAR_POINT5 = "PillarPoint5";
 static const char* PILLAR_POINT6 = "PillarPoint6";
 static const char* PILLAR_POINT = "pillarpoint";
 
-extern "C" const CProperty lbl_80282B74[] = {
+extern "C" const CProperty MemberProperties__Q26Bosses12CNormalYabu2[] = {
     {0, 0, 0, 0},
 };
 
@@ -2387,7 +2387,7 @@ CActor* CNormalYabu1::Make(const char* name, const char* className, const char* 
 // 0x801BE73C (192 bytes)
 int CNormalYabu1::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
-    if (parser.GetProperty(this, lbl_80282410) != 0)
+    if (parser.GetProperty(this, MemberProperties__Q26Bosses12CNormalYabu1) != 0)
         parsed = 1;
     else if (ParseNormalYabuProperty(parser) != 0)
         parsed = 1;
@@ -2794,7 +2794,7 @@ CActor* CMonsterYabu::Make(const char* name, const char* className, const char* 
 // 0x801BF5B8 (148 bytes)
 int CMonsterYabu::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
-    if (parser.GetProperty(this, lbl_802825B8) != 0)
+    if (parser.GetProperty(this, MemberProperties__Q26Bosses12CMonsterYabu) != 0)
         parsed = 1;
     else if (ParseBaseYabuProperty(parser) != 0)
         parsed = 1;
@@ -3266,7 +3266,7 @@ CActor* CNormalYabu2::Make(const char* name, const char* className, const char* 
 // 0x801C09F0 (192 bytes)
 int CNormalYabu2::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
-    if (parser.GetProperty(this, lbl_80282B74) != 0)
+    if (parser.GetProperty(this, MemberProperties__Q26Bosses12CNormalYabu2) != 0)
         parsed = 1;
     else if (ParseNormalYabuProperty(parser) != 0)
         parsed = 1;

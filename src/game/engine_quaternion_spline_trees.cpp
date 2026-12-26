@@ -368,7 +368,7 @@ void __builtin_delete(void*);
 extern const char lbl_80267218[], lbl_80267238[], lbl_8026644C[];
 extern const char lbl_802AA0F0[], lbl_802AA6B0[], lbl_802AA8E0[], lbl_802AA7B0[], lbl_802AA7F0[], lbl_802AA9C8[];
 extern const float lbl_80262B14, lbl_80262B18, lbl_80267B9C, lbl_80267BA0;
-extern void (*lbl_802A6754)(const char*, int, unsigned int, int, int);
+extern void (*_STDIO_AsyncLoad)(const char*, int, unsigned int, int, int);
 void __dt__6CActorFv(void*, int);
 int fn_801386E4(int, const char*, int);
 void x_memcpy_pointer(void*, const void*, int);
@@ -1604,7 +1604,7 @@ void Preload__38TResourceManager_18CGeometryResources_FUiPCcb(ResourceTable* sel
     if (!async)
         self->Load(index, source);
     else
-        lbl_802A6754(source, self->words44[0], index, 0, -1);
+        _STDIO_AsyncLoad(source, self->words44[0], index, 0, -1);
 }
 
 x_std::list<int>::iterator fn_8023AE1C(x_std::list<int>* self) { return self->begin(); }

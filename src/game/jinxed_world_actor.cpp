@@ -36,8 +36,8 @@ extern const char text_80274E4C[] __asm__("lbl_80274E4C");
 extern const char text_80274E80[] __asm__("lbl_80274E80");
 extern const char text_80274E88[] __asm__("lbl_80274E88");
 extern const char lbl_80274E14[], lbl_80274E28[];
-const char* lbl_802A79D0 = lbl_80274E14;   // the version text with its placeholders
-const char* lbl_802A79D4 = lbl_80274E28;   // the debug version text
+const char* VersionText = lbl_80274E14;   // the version text with its placeholders
+const char* TracerText = lbl_80274E28;   // the debug version text
 extern char lbl_8031D018[];        // "mmdd"
 extern char lbl_8031D020[];        // "hh:mm"
 extern char lbl_8031D02C[];        // the finished version text
@@ -136,8 +136,8 @@ extern const char lbl_80274E88[] = "16:36:07";
 
 // 0x8015944C: the version text, with the build date and time filled in.
 extern "C" const char* CJinxedGame__Version(CJinxedGame*) {
-    if (*lbl_802A79D4 == 0) return lbl_802A79D4;
-    x_strcpy(lbl_8031D02C, lbl_802A79D0);
+    if (*TracerText == 0) return TracerText;
+    x_strcpy(lbl_8031D02C, VersionText);
     Replace(lbl_8031D02C, "<mmdd>", BuildDate());
     Replace(lbl_8031D02C, "<hh:mm>", BuildTime());
     return lbl_8031D02C;

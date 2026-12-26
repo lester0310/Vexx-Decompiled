@@ -108,3 +108,29 @@ int __DVDDequeueWaitingQueue(DvdCommand* command) {
     return 1;
 }
 }
+
+// The names of the commands and three texts of a function that the original linker removed. Nothing reads them, and a port can drop them.
+extern "C" {
+const char* lbl_802A0EC4[] = {
+    "",
+    "READ",
+    "SEEK",
+    "CHANGE_DISK",
+    "BSREAD",
+    "READID",
+    "INITSTREAM",
+    "CANCELSTREAM",
+    "STOP_STREAM_AT_END",
+    "REQUEST_AUDIO_ERROR",
+    "REQUEST_PLAY_ADDR",
+    "REQUEST_START_ADDR",
+    "REQUEST_LENGTH",
+    "AUDIO_BUFFER_CONFIG",
+    "INQUIRY",
+    "BS_CHANGE_DISK",
+};
+char lbl_802A0F04[] = "==== DVD Waiting Queue Status ====\n";
+char lbl_802A0F28[] = "< Queue #%d > ";
+char lbl_802A0F38[] = "0x%08x: Command: %s ";
+char lbl_802A0F50[] = "Disk offset: %d, Length: %d, Addr: 0x%08x\n";
+}

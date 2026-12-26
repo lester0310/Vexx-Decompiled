@@ -260,3 +260,10 @@ void __GXPEInit() {
     __peReg[5] = (u16)value;
 }
 }
+
+// Texts of a function that the original linker removed. Nothing reads them, and a port can drop them.
+extern "C" {
+char lbl_802A1338[] = "GXMisc.c";
+char lbl_802A1344[] = "GXCompressZ16: Invalid Z format\n";
+char lbl_802A1368[] = "GXDecompressZ16: Invalid Z format\n";
+}

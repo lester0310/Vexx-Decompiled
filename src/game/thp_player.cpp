@@ -41,7 +41,7 @@ int THPPlayerInit(int audioSystem) {
 
 static inline int SeekFile(int file, int offset, int origin) { return _STDIO_Seek(file, offset, origin); }
 static inline int ReadFile(void* to, int size, int count, int file) {
-    return lbl_802A6738(file, to, size * count) / size;
+    return _STDIO_Read(file, to, size * count) / size;
 }
 
 // 0x80205AFC (1096 bytes)

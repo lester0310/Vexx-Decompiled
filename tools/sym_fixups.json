@@ -3289,12 +3289,12 @@
    "fn_8013A7EC"
   ],
   [
-   "_GLOBAL_.I.lbl_802A6720",
+   "_GLOBAL_.I.s_Safety1",
    "fn_8013ABF8",
    "ctor"
   ],
   [
-   "_GLOBAL_.D.lbl_802A6720",
+   "_GLOBAL_.D.s_Safety1",
    "fn_8013AC24",
    "dtor"
   ],
@@ -4801,6 +4801,10 @@
   [
    "kB_351",
    "kB$351"
+  ],
+  [
+   "SignArray_750",
+   "SignArray$750"
   ]
  ],
  "x_memory_heap.o": [
@@ -5469,6 +5473,14 @@
   [
    "SymbolEntities__18_unnamed_Text_cpp_",
    "SymbolEntities__18@unnamed@Text_cpp@"
+  ],
+  [
+   "StaticBuffer_398",
+   "StaticBuffer$398"
+  ],
+  [
+   "StaticBuffer_512",
+   "StaticBuffer$512"
   ]
  ],
  "Visibility.o": [
@@ -7635,7 +7647,7 @@
   ],
   [
    "_vt.14CJinxedNavLink",
-   "lbl_802B3EC0"
+   "__vt__12CGameNavLink"
   ],
   [
    "_vt.14CJinxedNavNode",
@@ -19733,6 +19745,10 @@
   [
    "kB_351",
    "kB$351"
+  ],
+  [
+   "SignArray_750",
+   "SignArray$750"
   ]
  ],
  "world_effects_front.o": [
@@ -20256,7 +20272,7 @@
    "ENG_WaitForGraphicsSynch__Fv"
   ],
   [
-   "s_FrameBeginTime_920",
+   "s_FrameBeginTime.18",
    "s_FrameBeginTime$920"
   ]
  ],
@@ -31854,10 +31870,6 @@
    "Begin__Q28MiniGame20CFallAwayGameRefereeFv"
   ],
   [
-   "HasActorFallenOutOfArena__CQ28MiniGame20CFallAwayGameRefereeP6CActor",
-   "HasActorFallenOutOfArena__Q28MiniGame20CFallAwayGameRefereeCFP6CActor"
-  ],
-  [
    "SpawnAI__CQ28MiniGame20CFallAwayGameReferee",
    "SpawnAI__Q28MiniGame20CFallAwayGameRefereeCFv"
   ],
@@ -31918,11 +31930,11 @@
   ],
   [
    "PLATFORM_NAME",
-   "lbl_802A7B38"
+   "FALL_AWAY_PLATFORM_ACTOR_NAME__Q38MiniGame20CFallAwayGameReferee14CFallAwayArena"
   ],
   [
    "TRIGGER_NAME",
-   "lbl_802A7B3C"
+   "TRIGGERED_PLATFORM_ACTOR_NAME__Q38MiniGame20CFallAwayGameReferee14CFallAwayArena"
   ],
   [
    "Update__Q28MiniGame16CMiniGameRefereef",
@@ -32439,6 +32451,10 @@
   [
    "dynamic_cast_info__C6CActor",
    "dynamic_cast_info__6CActorCFv"
+  ],
+  [
+   "HasActorFallenOutOfArena__CQ28MiniGame20CFallAwayGameRefereeP6CActor",
+   "HasActorFallenOutOfArena__Q28MiniGame20CFallAwayGameRefereeCFP6CActor"
   ],
   [
    "HandleBeingRemovedFromLevel__Q28MiniGame16CMiniGameReferee",
@@ -54999,12 +55015,12 @@
    "dtor"
   ],
   [
-   "_GLOBAL_.I.lbl_8030A468",
+   "_GLOBAL_.I.PerFrameCounts__18DebugEventCounters",
    "fn_80123AB8",
    "ctor"
   ],
   [
-   "_GLOBAL_.D.lbl_8030A468",
+   "_GLOBAL_.D.PerFrameCounts__18DebugEventCounters",
    "fn_80123AE4",
    "dtor"
   ]
@@ -60516,6 +60532,58 @@
   [
    "SetModulatorValues__7CSoundsRC10CSoundInfo",
    "SetModulatorValues__7CSoundsFRC10CSoundInfoPUi"
+  ]
+ ],
+ "view_box_tests.o": [
+  [
+   "DstV0_1085",
+   "DstV0$1085"
+  ]
+ ],
+ "fn_801b5380.o": [
+  [
+   "END_ROUND2_CAUSE_NAME_2918",
+   "END_ROUND2_CAUSE_NAME$2918"
+  ]
+ ],
+ "fn_801b5d88.o": [
+  [
+   "REAPPEAR_POINT1_902",
+   "REAPPEAR_POINT1$902"
+  ],
+  [
+   "REAPPEAR_POINT2_905",
+   "REAPPEAR_POINT2$905"
+  ],
+  [
+   "REAPPEAR_POINT3_908",
+   "REAPPEAR_POINT3$908"
+  ],
+  [
+   "REAPPEAR_POINT4_911",
+   "REAPPEAR_POINT4$911"
+  ],
+  [
+   "REAPPEAR_POINT5_914",
+   "REAPPEAR_POINT5$914"
+  ],
+  [
+   "REAPPEAR_POINT6_917",
+   "REAPPEAR_POINT6$917"
+  ],
+  [
+   "CITADEL_REGION_920",
+   "CITADEL_REGION$920"
+  ]
+ ],
+ "text_group.o": [
+  [
+   "StaticBuffer_398",
+   "StaticBuffer$398"
+  ],
+  [
+   "StaticBuffer_512",
+   "StaticBuffer$512"
   ]
  ],
  "snapshot_filter_reset.o": [],

@@ -40,7 +40,7 @@ struct IffStub {
 };
 
 extern "C" {
-extern int lbl_8030A908[];  // options object, 10 fields
+extern int Show__13DebugSettings[];  // options object, 10 fields
 int lbl_802A4B3C = 0;
 
 int seekChunk__3IffFPCci(IffStub*, const char*, int);
@@ -169,7 +169,7 @@ int LoadData__11CVisibilityFPCc(CVisibilityData* self, const char* filename) {
 }
 
 void CVisibility_DrawPVSStats(CVisibilityData* self) {
-    if (lbl_8030A908[8] != 0) {
+    if (Show__13DebugSettings[8] != 0) {
         int y = 13;
         fn_8013A210(2, y++, "(%3.2f,%3.2f,%3.2f)", self->m_camX, self->m_camY, self->m_camZ);
         fn_8013A210(2, y++, "Camera position is %s", self->m_camValid ? "valid" : "invalid");

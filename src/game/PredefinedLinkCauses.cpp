@@ -1182,7 +1182,7 @@ extern "C" {
 void* __ct__20CControllerLinkCauseFv(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
-    *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8AF8;
+    *reinterpret_cast<const void**>(object + 0x10) = __vt__20CControllerLinkCause;
     *reinterpret_cast<int*>(object + 0x14) = 0;
     *reinterpret_cast<int*>(object + 0x18) = 0;
     return memory;
@@ -1430,7 +1430,7 @@ void* fn_8005E854(void* memory) {
     *reinterpret_cast<int*>(object + 0x1C) = 0;
     *reinterpret_cast<int*>(object + 0x14) = 0;
     *reinterpret_cast<int*>(object + 0x20) = 0;
-    *reinterpret_cast<const void**>(object + 0x10) = lbl_802A89D8;
+    *reinterpret_cast<const void**>(object + 0x10) = __vt__17CDamagedLinkCause;
     *reinterpret_cast<float*>(object + 0x18) = defaultValue1;
     *reinterpret_cast<int*>(object + 0x24) = 0;
     return memory;
@@ -1484,7 +1484,7 @@ void* fn_8005E9C0(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     *reinterpret_cast<int*>(object + 0x14) = 0;
-    *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8948;
+    *reinterpret_cast<const void**>(object + 0x10) = __vt__15CFocusLinkCause;
     return memory;
 }
 }
@@ -1557,7 +1557,7 @@ void* fn_8005EB74(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     *reinterpret_cast<int*>(object + 0x14) = 0;
-    *reinterpret_cast<const void**>(object + 0x10) = lbl_802A88B8;
+    *reinterpret_cast<const void**>(object + 0x10) = __vt__21CKeySequenceLinkCause;
     return memory;
 }
 }
@@ -1593,7 +1593,7 @@ void* fn_8005EC40(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     *reinterpret_cast<int*>(object + 0x14) = 0;
-    *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8888;
+    *reinterpret_cast<const void**>(object + 0x10) = __vt__18CPlatformLinkCause;
     return memory;
 }
 }
@@ -1629,7 +1629,7 @@ extern "C" {
 void* fn_8005ED0C(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
-    *reinterpret_cast<const void**>(object + 0x10) = lbl_802A8858;
+    *reinterpret_cast<const void**>(object + 0x10) = __vt__15CSoundLinkCause;
     *reinterpret_cast<int*>(object + 0x18) = 1;
     *reinterpret_cast<int*>(object + 0x14) = 0;
     *reinterpret_cast<int*>(object + 0x1C) = 0;
@@ -1721,7 +1721,7 @@ extern "C" {
 void* fn_8005EFBC(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
-    *reinterpret_cast<const void**>(object + 0x10) = lbl_802A87F8;
+    *reinterpret_cast<const void**>(object + 0x10) = __vt__16CMemoryUnitCause;
     *reinterpret_cast<int*>(object + 0x14) = 1;
     *reinterpret_cast<int*>(object + 0x18) = 1;
     return memory;
@@ -1774,7 +1774,7 @@ void* fn_8005F0C8(void* memory) {
     char* object = static_cast<char*>(memory);
     __ct__10CLinkCauseFv(object);
     *reinterpret_cast<int*>(object + 0x14) = 0;
-    *reinterpret_cast<const void**>(object + 0x10) = lbl_802A87C8;
+    *reinterpret_cast<const void**>(object + 0x10) = __vt__22CStatusChangeLinkCause;
     return memory;
 }
 }

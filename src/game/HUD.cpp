@@ -12,7 +12,7 @@ struct DebugOptions {
     int unknown0[4];
     int m_showsHud;  // 16
 };
-extern DebugOptions lbl_8030A908;
+extern DebugOptions Show__13DebugSettings;
 
 inline bool IsShown(const CHUD& hud) {
     bool shown = true;
@@ -25,7 +25,7 @@ inline bool Differs(const CSpriteList::link* a, const CSpriteList::link* b) { re
 
 // 0x80208C54
 void CHUD::Render() {
-    if (IsVisible(*this) && lbl_8030A908.m_showsHud && (!m_camera || m_level->m_renderCamera == m_camera)) {
+    if (IsVisible(*this) && Show__13DebugSettings.m_showsHud && (!m_camera || m_level->m_renderCamera == m_camera)) {
         CSpriteList::iterator it;
         for (it = m_sprites.begin(); it != m_sprites.end(); ++it)
             (*it)->Render();

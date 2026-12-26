@@ -13,7 +13,11 @@ extern InterruptHandler* lbl_80320520;          // handler table
 extern volatile u32 lbl_80320524;               // address the last interrupt stopped
 extern volatile s16 lbl_80320528;               // last interrupt
 extern volatile s64 lbl_80320530;               // time of the last interrupt
-extern u32 lbl_802A39A8[];                      // interrupt masks by priority
+// interrupt masks by priority
+u32 lbl_802A39A8[] = {
+    0x00000100, 0x00000040, 0xF8000000, 0x00000200, 0x00000080, 0x00003000,
+    0x00000020, 0x03FF8C00, 0x04000000, 0x00004000, 0xFFFFFFFF
+};
 
 #define BIT(n) (0x80000000ul >> (n))
 

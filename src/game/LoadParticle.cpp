@@ -313,7 +313,7 @@ extern CMaterialManager* _g_pMaterialManager;
 extern CDebug lbl_80309C00;
 extern const unsigned long long lbl_80260B00[2];     // number of the default shader
 extern int (*_STDIO_FileExists)(const char* name);
-extern const char* lbl_802A65E0;    // folder of the textures
+extern const char* TEX_DIR;    // folder of the textures
 extern const char* MESH_DIR;    // folder of the meshes
 extern const char* lbl_802A65EC;    // folder and extension of the particles
 extern const char* lbl_802A65FC;
@@ -1482,7 +1482,7 @@ int CLoadParticle::LoadPartDefTextures(const x_std::string& name, int& count, CP
         definition->firstTexture = number;
         return 1;
     }
-    x_std::string path(lbl_802A65E0);
+    x_std::string path(TEX_DIR);
     int loaded = 0;
     int isFirst = 1;
     path.append(name, 0, dot);
@@ -1543,7 +1543,7 @@ int CLoadParticle::LoadSwooshTextures(const x_std::string& name, int& count, CSw
         fn_800A59DC(definition, word224, number);
         return 1;
     }
-    x_std::string path(lbl_802A65E0);
+    x_std::string path(TEX_DIR);
     int loaded = 0;
     int isFirst = 1;
     path.append(name, 0, dot);

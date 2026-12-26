@@ -16,16 +16,16 @@ extern void x_MemoryInit();
 extern void x_MemoryKill__Fv();
 // Free-list heads and end markers: [0] = next, [1] = previous.
 extern void* active_head[2] __asm__("HeapHead");
-extern void* active_tail[2] __asm__("lbl_8030AEB0");
+extern void* active_tail[2] __asm__("HeapTail");
 extern void* bucket_heads[21][2] __asm__("lbl_8030AD58");
 extern void* bucket_tails[21][2] __asm__("lbl_8030AE00");
 extern void* global_head __asm__("_GlobalHead");
 extern void* arena_blocks[] __asm__("lbl_802A6694");
 // The Dolphin SDK declares its current heap as volatile (__OSCurrHeap).
 extern volatile int main_heap __asm__("lbl_8031FF80");
-extern int arena_free __asm__("lbl_8030AEB8");
+extern int arena_free __asm__("HeapBudget");
 extern int init_done __asm__("lbl_8030AEDC");
-extern int lbl_8030AEBC, lbl_8030AEC4, MinUsefulBlockSize;
+extern int HeapAmount, NumFrees, MinUsefulBlockSize;
 extern int high_mem_head __asm__("lbl_8030AD50");
 extern int low_mem_tail __asm__("lbl_8030AD54");
 extern int _NumAllocs;
@@ -41,7 +41,7 @@ extern void x_DonateBlock__FPUci(unsigned int, int);
 // Retail traps with an illegal instruction (.long 1) when nothing fits.
 void x_MemoryInit() {
     arena_free = 0;
-    lbl_8030AEBC = 0;
+    HeapAmount = 0;
     active_head[1] = 0;
     active_head[0] = active_tail;
     active_tail[0] = 0;
@@ -58,7 +58,7 @@ void x_MemoryInit() {
     high_mem_head = 0;
     low_mem_tail = 0;
     _NumAllocs = 0;
-    lbl_8030AEC4 = 0;
+    NumFrees = 0;
     _TinyBlockOverflows = 0;
     _SmallBlockOverflows = 0;
     _MediumBlockOverflows = 0;
@@ -344,7 +344,7 @@ void x_DumpHeapInfo__FPCci(const char*, int) {
     PrintLine(file, x_format("Current large  blocks allocated = %ld\n\n", BlocksInUse(largeBlocks)));
     if (file != 0) _STDIO_Close(file);
 }
-extern int lbl_8030AEBC;
+extern int HeapAmount;
 
 struct s_mem_block_hdr {
     s_mem_block_hdr* nextFree;
@@ -457,13 +457,13 @@ s_mem_block_hdr* AllocateBlock__FP11s_mem_blockPUciPCci(s_mem_block_hdr* block, 
         alloc->nextGlobal = tail;
         tail->Push(&s_mem_bins[mem_bin_index(tail->size)].nextFree);
     }
-    lbl_8030AEBC += alloc->size;
+    HeapAmount += alloc->size;
     return alloc;
 }
 extern unsigned int lbl_8030AEDC;
 extern unsigned int lbl_8030AD50;
 extern unsigned int lbl_8030AD54;
-extern int lbl_8030AEC4;
+extern int NumFrees;
 
 // 0x801378C4 (812 bytes): fn_801378C4 — free and coalesce s_mem_block.
 void fn_801378C4(void* blkVoid) {
@@ -486,7 +486,7 @@ void fn_801378C4(void* blkVoid) {
             walk = walk->prevGlobal;
         }
     }
-    lbl_8030AEBC -= blk->size;
+    HeapAmount -= blk->size;
     blk->isFree = 1;
     blk->prevFree->nextFree = blk->nextFree;
     blk->nextFree->prevFree = blk->prevFree;
@@ -507,7 +507,7 @@ void fn_801378C4(void* blkVoid) {
     } else {
         _GlobalHead = blk;
     }
-    lbl_8030AEC4++;
+    NumFrees++;
     s_mem_block_hdr* cur = blk;
     s_mem_block_hdr* prev = cur->prevGlobal;
     s_mem_block_hdr* next = cur->nextGlobal;

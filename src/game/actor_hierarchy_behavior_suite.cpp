@@ -84,7 +84,7 @@ void RenderShadow__6CActorFf(CActor*, float);
 void RenderChildren__6CActorFv(CActor*);
 }
 struct RenderStatistics { char field0[24]; int checks; };
-extern "C" RenderStatistics lbl_8030A670;
+extern "C" RenderStatistics ActorRenders__18DebugEventCounters;
 struct RenderCounter { void Add(int) __asm__("sym_addCount"); int field0[5]; };
 extern "C" RenderCounter lbl_8030AB20, lbl_8030AB34;
 struct RenderOptions { int field0[9]; int shadows; };
@@ -986,7 +986,7 @@ void Render__6CActorFv(CActor* self) {
         return;
     }
     if (!camera) {
-        ++lbl_8030A670.checks;
+        ++ActorRenders__18DebugEventCounters.checks;
         self->RefreshIfDirty();
         matrix4 buffer;
         const matrix4& matrix = self->RenderMatrix(buffer);
@@ -1017,7 +1017,7 @@ void Render__6CActorFv(CActor* self) {
         alpha *= (self->drawRadius - distance) / (self->drawRadius - self->fadeStart);
     }
     if (hasAlpha && alpha < 0.00390625f) return;
-    ++lbl_8030A670.checks;
+    ++ActorRenders__18DebugEventCounters.checks;
     self->RefreshIfDirty();
     if (renderFlags) {
         int flags = 0;

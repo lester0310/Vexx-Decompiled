@@ -14,19 +14,19 @@ enum { SCROLL_LINES = 8 };
 int lbl_8029CB28 = 0;                    // times initialised
 extern char* s_SmallText[2];
 extern char* s_LargeText[2];
-extern char* lbl_802E798C;                  // scrolling text
+extern char* s_ScrollText;                  // scrolling text
 extern int lbl_802E7990;                    // cursor
-extern char* lbl_802E7994;                  // last scrolling line
+extern char* s_ScrollTextLine;                  // last scrolling line
 extern int _s_Width;
 extern int _s_Height;
-extern int lbl_802E79A0;                    // character width
-extern int lbl_802E79A4;                    // character height
-extern int lbl_802E79A8;                    // left margin
-extern int lbl_802E79AC;                    // top margin
+extern int s_FontSizeX;                    // character width
+extern int s_FontSizeY;                    // character height
+extern int s_XPixelsIndented;                    // left margin
+extern int s_YPixelsIndented;                    // top margin
 extern int _s_InputBuf;
 extern int s_OutputBuf;                    // output buffer
 extern int _s_LargeTextMode;
-extern RenderStringFunction lbl_802E79BC;
+extern RenderStringFunction s_RenderString;
 
 extern "C" void* fn_801386E4(unsigned int size, const char* file, int line);  // operator new[]
 void* x_memset(void* destination, int value, int count);
@@ -36,32 +36,32 @@ static inline char* allocate(int size) { return static_cast<char*>(fn_801386E4(s
 extern "C" void TEXT_InitModule__FiiiiiiPFiiPCci_v(int screenWidth, int screenHeight, int characterWidth, int characterHeight,
                             int marginX, int marginY, RenderStringFunction render) {
     if (++lbl_8029CB28 == 1) {
-        lbl_802E79A0 = characterWidth;
-        lbl_802E79A4 = characterHeight;
-        lbl_802E79A8 = marginX;
-        lbl_802E79AC = marginY;
-        _s_Width = (screenWidth - 2 * lbl_802E79A8) / lbl_802E79A0;
-        _s_Height = (screenHeight - 2 * lbl_802E79AC) / lbl_802E79A4;
+        s_FontSizeX = characterWidth;
+        s_FontSizeY = characterHeight;
+        s_XPixelsIndented = marginX;
+        s_YPixelsIndented = marginY;
+        _s_Width = (screenWidth - 2 * s_XPixelsIndented) / s_FontSizeX;
+        _s_Height = (screenHeight - 2 * s_YPixelsIndented) / s_FontSizeY;
 
         s_SmallText[0] = allocate((_s_Width + 1) * _s_Height);
         s_SmallText[1] = allocate((_s_Width + 1) * _s_Height);
         s_LargeText[0] = allocate((_s_Width / 2 + 1) * (_s_Height / 2));
         s_LargeText[1] = allocate((_s_Width / 2 + 1) * (_s_Height / 2));
         int scrollSize = (_s_Width + 1) * SCROLL_LINES;
-        lbl_802E798C = allocate(scrollSize);
+        s_ScrollText = allocate(scrollSize);
 
         x_memset(s_SmallText[0], 0, (_s_Width + 1) * _s_Height);
         x_memset(s_SmallText[1], 0, (_s_Width + 1) * _s_Height);
         x_memset(s_LargeText[0], 0, (_s_Width / 2 + 1) * (_s_Height / 2));
         x_memset(s_LargeText[1], 0, (_s_Width / 2 + 1) * (_s_Height / 2));
-        x_memset(lbl_802E798C, 0, (_s_Width + 1) * SCROLL_LINES);
+        x_memset(s_ScrollText, 0, (_s_Width + 1) * SCROLL_LINES);
 
         _s_LargeTextMode = 0;
         lbl_802E7990 = 0;
-        lbl_802E7994 = lbl_802E798C + (_s_Width + 1) * (SCROLL_LINES - 1);
+        s_ScrollTextLine = s_ScrollText + (_s_Width + 1) * (SCROLL_LINES - 1);
         _s_InputBuf = 0;
         s_OutputBuf = 1;
-        lbl_802E79BC = render;
+        s_RenderString = render;
     }
 }
 
@@ -74,17 +74,17 @@ extern "C" void TEXT_SwitchBuffers__Fv() {
 }
 
 static inline void renderBuffer(char* buffer, int columns, int lines, int large) {
-    int stepX = large ? lbl_802E79A0 * 2 : lbl_802E79A0;
-    int stepY = large ? lbl_802E79A4 * 2 : lbl_802E79A4;
-    int y = lbl_802E79AC;
+    int stepX = large ? s_FontSizeX * 2 : s_FontSizeX;
+    int stepY = large ? s_FontSizeY * 2 : s_FontSizeY;
+    int y = s_YPixelsIndented;
     for (int line = 0; line < lines; line++) {
-        int x = lbl_802E79A8;
+        int x = s_XPixelsIndented;
         int inString = 0;
         char* text = buffer + line * (columns + 1);
         for (int column = 0; column < columns; column++) {
             if (*text != 0) {
                 if (!inString) {
-                    lbl_802E79BC(x, y, text, large);
+                    s_RenderString(x, y, text, large);
                     inString = 1;
                 }
             } else if (inString) {
@@ -100,7 +100,7 @@ static inline void renderBuffer(char* buffer, int columns, int lines, int large)
 extern "C" void fn_8000DFA0() {
     int offset = (_s_Width + 1) * (_s_Height - SCROLL_LINES);
     int characters = (_s_Width + 1) * SCROLL_LINES;
-    char* source = lbl_802E798C;
+    char* source = s_ScrollText;
     char* destination = s_SmallText[s_OutputBuf] + offset;
     while (characters) {
         if (*source)

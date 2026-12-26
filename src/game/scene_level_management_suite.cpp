@@ -285,7 +285,7 @@ CActor* lbl_80303A50[3000];
 CActor* lbl_80306930[1000];
 extern AlphaManager* g_pAlphaManager;
 extern DebugWatch Rendering__13DebugSettings;
-extern Counter lbl_8030A4E0, lbl_8030A508, ActorRegionTests__18DebugEventCounters;    // of the debug statistics
+extern Counter ActorCollisionTestsToActor__18DebugEventCounters, ActorQuickCollisionTestsToActor__18DebugEventCounters, ActorRegionTests__18DebugEventCounters;    // of the debug statistics
 extern int lbl_802A4A68;                    // set while the actors update
 extern CLevel* LevelThatLastInstalledHandlerForEndOfVideoStream;                 // the level that waits for the end of a video
 extern VideoPlayer* g_pStreamingVideoManager;
@@ -2018,7 +2018,7 @@ int FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3(const C
         ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(level, actors, box, actor.solidKinds);
         for (CActor** it = actors.first; it != actors.last; ++it) {
             CActor* other = *it;
-            ++lbl_8030A4E0.count;
+            ++ActorCollisionTestsToActor__18DebugEventCounters.count;
             if (other->collisionTest != level->m_collisionTest && other != &actor && actor.IsStoppedBy(*other) && box.Touches(other->Bounds())) {
                 Collision collision;
                 other->collisionTest = level->m_collisionTest;
@@ -2030,7 +2030,7 @@ int FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3(const C
                     found = 1;
                 }
             } else {
-                ++lbl_8030A508.count;
+                ++ActorQuickCollisionTestsToActor__18DebugEventCounters.count;
             }
         }
     }
@@ -2047,11 +2047,11 @@ int FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3RC22CQui
         Enclose__Q212Intersection4CBoxFRC6sphereRC7vector3(&box, actor.Bounds(), motion);
         for (CActor** it = actors.first; it != actors.last; ++it) {
             CActor* other = *it;
-            ++lbl_8030A4E0.count;
+            ++ActorCollisionTestsToActor__18DebugEventCounters.count;
             if (other->collisionTest == level->m_collisionTest || other == &actor) {
-                ++lbl_8030A508.count;
+                ++ActorQuickCollisionTestsToActor__18DebugEventCounters.count;
             } else if (!actor.IsStoppedBy(*other)) {
-                ++lbl_8030A508.count;
+                ++ActorQuickCollisionTestsToActor__18DebugEventCounters.count;
             } else if (box.Touches(other->Bounds())) {
                 Collision collision;
                 other->collisionTest = level->m_collisionTest;
@@ -2063,7 +2063,7 @@ int FindClosestSolidCollision__6CLevelCFR10CCollisionRC6CActorRC7vector3RC22CQui
                     found = 1;
                 }
             } else {
-                ++lbl_8030A508.count;
+                ++ActorQuickCollisionTestsToActor__18DebugEventCounters.count;
             }
         }
     }
@@ -2079,7 +2079,7 @@ int FindClosestSolidCollisionOnTurn__6CLevelCFR10CCollisionR7vector3PC6CActorRC1
         Box box(bounds);
         for (CActor** it = actors.first; it != actors.last; ++it) {
             CActor* other = *it;
-            ++lbl_8030A4E0.count;
+            ++ActorCollisionTestsToActor__18DebugEventCounters.count;
             if (other->collisionTest != level->m_collisionTest && other != actor && actor->IsStoppedBy(*other) && bounds.Touches(other->Bounds())) {
                 Collision collision;
                 other->collisionTest = level->m_collisionTest;
@@ -2094,7 +2094,7 @@ int FindClosestSolidCollisionOnTurn__6CLevelCFR10CCollisionR7vector3PC6CActorRC1
                     movement = motion;
                 }
             } else {
-                ++lbl_8030A508.count;
+                ++ActorQuickCollisionTestsToActor__18DebugEventCounters.count;
             }
         }
     }
@@ -2182,7 +2182,7 @@ void HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_
         Enclose__Q212Intersection4CBoxFRC6sphereRC7vector3(&box, actor.Bounds(), motion);
         for (CActor** it = actors.first; it != actors.last; ++it) {
             CActor* other = *it;
-            ++lbl_8030A4E0.count;
+            ++ActorCollisionTestsToActor__18DebugEventCounters.count;
             if (other->collisionTest != level->m_collisionTest && other != &actor && (other != blocker || touchesAll) &&
                 (actor.PassesThrough(*other) || touchesAll) && actor.Notices(*other) && box.Touches(other->Bounds())) {
                 other->collisionTest = level->m_collisionTest;
@@ -2199,7 +2199,7 @@ void HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_
                     }
                 }
             } else {
-                ++lbl_8030A508.count;
+                ++ActorQuickCollisionTestsToActor__18DebugEventCounters.count;
             }
         }
     }
@@ -2227,7 +2227,7 @@ int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7v
         ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(level, actors, box, kinds);
         for (CActor** it = actors.first; it != actors.last; ++it) {
             CActor* actor = *it;
-            ++lbl_8030A4E0.count;
+            ++ActorCollisionTestsToActor__18DebugEventCounters.count;
             if (actor->collisionTest != level->m_collisionTest && actor != except && actor->IsSolid() && actor->IsDamagedBy(kinds) &&
                 box.Touches(actor->Bounds())) {
                 Collision collision;
@@ -2238,7 +2238,7 @@ int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7v
                     found = 1;
                 }
             } else {
-                ++lbl_8030A508.count;
+                ++ActorQuickCollisionTestsToActor__18DebugEventCounters.count;
             }
         }
     }
@@ -2255,7 +2255,7 @@ int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionRC18CCollision
         const QuickVector<CActor*>& actors = contacts->actors;
         for (CActor** it = actors.first; it != actors.last; it++) {
             CActor* actor = *it;
-            ++lbl_8030A4E0.count;
+            ++ActorCollisionTestsToActor__18DebugEventCounters.count;
             if (actor->collisionTest != level->m_collisionTest && actor != except && actor->IsSolid() && actor->IsDamagedBy(kinds)) {
                 Collision collision;
                 Collision& result = collision;
@@ -2266,7 +2266,7 @@ int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionRC18CCollision
                     found = 1;
                 }
             } else {
-                ++lbl_8030A508.count;
+                ++ActorQuickCollisionTestsToActor__18DebugEventCounters.count;
             }
         }
     }
@@ -2285,7 +2285,7 @@ int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7v
         ListCollidingActors__6CLevelCFR22CQuickVector_P6CActor_RCQ212Intersection4CBoxi(level, actors, box, kinds);
         for (CActor** it = actors.first; it != actors.last; ++it) {
             CActor* actor = *it;
-            ++lbl_8030A4E0.count;
+            ++ActorCollisionTestsToActor__18DebugEventCounters.count;
             if (actor->collisionTest != level->m_collisionTest && actor != except && actor->IsSolid() && actor->IsDamagedBy(kinds) &&
                 box.Touches(actor->Bounds())) {
                 Collision collision;
@@ -2295,7 +2295,7 @@ int FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7v
                     found = 1;
                 }
             } else {
-                ++lbl_8030A508.count;
+                ++ActorQuickCollisionTestsToActor__18DebugEventCounters.count;
             }
         }
     }

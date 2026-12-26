@@ -246,7 +246,7 @@ void ListCollidingActors__10CActorGridCFR22CQuickVector_P6CActor_RC7vector3i(con
 
 // CActorGrid::ListUpdatingActors
 struct ActorStatistics { char field0[24]; int updateChecks; };
-extern ActorStatistics lbl_8030A5F8;
+extern ActorStatistics ActorUpdateChecks__18DebugEventCounters;
 extern void* _g_Game;
 void LogWarning__5CGameFPCce(void*, const char*, ...);
 void ListUpdatingActors__10CActorGridCFR22CQuickVector_P6CActor_RC7vector3(const ActorGrid* grid, GridResults* results, const Vector3* point) {
@@ -261,7 +261,7 @@ void ListUpdatingActors__10CActorGridCFR22CQuickVector_P6CActor_RC7vector3(const
         GridActor** stop = row + span;
         for (GridActor** it = row; it <= stop; ++it) {
             for (GridActor* actor = *it; actor; actor = *actor->updateLink()) {
-                ++lbl_8030A5F8.updateChecks;
+                ++ActorUpdateChecks__18DebugEventCounters.updateChecks;
                 if ((actor->isLive() || actor->timeLeft() > 0.0f) && actor->inUpdateRange(*point)) {
                     if (results->last < results->limit) {
                         *results->last = actor;

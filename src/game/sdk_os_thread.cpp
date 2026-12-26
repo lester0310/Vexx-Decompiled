@@ -418,3 +418,32 @@ void OSWakeupThread(ThreadQueue* queue) {
     OSRestoreInterrupts(enabled);
 }
 }
+
+// Texts of a function that the original linker removed. Nothing reads them, and a port can drop them.
+extern "C" {
+char lbl_802A3A38[] = "OSCheckActiveThreads: Failed RunQueue[prio].head != NULL && RunQueue[prio].tail != NULL in %d\n";
+char lbl_802A3A98[] = "OSThread.c";
+char lbl_802A3AA4[] = "OSCheckActiveThreads: Failed RunQueue[prio].head == NULL && RunQueue[prio].tail == NULL in %d\n";
+char lbl_802A3B04[] = "OSCheckActiveThreads: Failed CheckThreadQueue(&RunQueue[prio]) in %d\n";
+char lbl_802A3B4C[] = "OSCheckActiveThreads: Failed __OSActiveThreadQueue.head == NULL || __OSActiveThreadQueue.head->linkActive.prev == NULL in %d\n";
+char lbl_802A3BCC[] = "OSCheckActiveThreads: Failed __OSActiveThreadQueue.tail == NULL || __OSActiveThreadQueue.tail->linkActive.next == NULL in %d\n";
+char lbl_802A3C4C[] = "OSCheckActiveThreads: Failed thread->linkActive.next == NULL || thread == thread->linkActive.next->linkActive.prev in %d\n";
+char lbl_802A3CC8[] = "OSCheckActiveThreads: Failed thread->linkActive.prev == NULL || thread == thread->linkActive.prev->linkActive.next in %d\n";
+char lbl_802A3D44[] = "OSCheckActiveThreads: Failed *(thread->stackEnd) == OS_THREAD_STACK_MAGIC in %d\n";
+char lbl_802A3D98[] = "OSCheckActiveThreads: Failed OS_PRIORITY_MIN <= thread->priority && thread->priority <= OS_PRIORITY_MAX+1 in %d\n";
+char lbl_802A3E0C[] = "OSCheckActiveThreads: Failed 0 <= thread->suspend in %d\n";
+char lbl_802A3E48[] = "OSCheckActiveThreads: Failed CheckThreadQueue(&thread->queueJoin) in %d\n";
+char lbl_802A3E94[] = "OSCheckActiveThreads: Failed thread->queue == &RunQueue[thread->priority] in %d\n";
+char lbl_802A3EE8[] = "OSCheckActiveThreads: Failed IsMember(&RunQueue[thread->priority], thread) in %d\n";
+char lbl_802A3F3C[] = "OSCheckActiveThreads: Failed thread->priority == __OSGetEffectivePriority(thread) in %d\n";
+char lbl_802A3F98[] = "OSCheckActiveThreads: Failed !IsSuspended(thread->suspend) in %d\n";
+char lbl_802A3FDC[] = "OSCheckActiveThreads: Failed thread->queue == NULL in %d\n";
+char lbl_802A4018[] = "OSCheckActiveThreads: Failed thread->queue != NULL in %d\n";
+char lbl_802A4054[] = "OSCheckActiveThreads: Failed CheckThreadQueue(thread->queue) in %d\n";
+char lbl_802A4098[] = "OSCheckActiveThreads: Failed IsMember(thread->queue, thread) in %d\n";
+char lbl_802A40DC[] = "OSCheckActiveThreads: Failed thread->priority == 32 in %d\n";
+char lbl_802A4118[] = "OSCheckActiveThreads: Failed !__OSCheckDeadLock(thread) in %d\n";
+char lbl_802A4158[] = "OSCheckActiveThreads: Failed thread->queueMutex.head == NULL && thread->queueMutex.tail == NULL in %d\n";
+char lbl_802A41C0[] = "OSCheckActiveThreads: Failed. unkown thread state (%d) of thread %p\n";
+char lbl_802A4208[] = "OSCheckActiveThreads: Failed __OSCheckMutexes(thread) in %d\n";
+}
