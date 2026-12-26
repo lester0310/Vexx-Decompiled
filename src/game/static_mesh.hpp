@@ -14,7 +14,7 @@ class CStaticMeshResource : public CMeshResource {
 public:
     CStaticMeshResource();
     virtual ~CStaticMeshResource();                                                          // 1
-    virtual int Load(Iff* iff, int isSkybox, signed char deferred);                          // 2
+    virtual void Load(Iff* iff, int isSkybox, signed char deferred);                          // 2
     virtual void Render(const matrix4& matrix, float alpha, const CMesh::CTimers* timers);   // 3
     void Destroy();
     void Initialize();

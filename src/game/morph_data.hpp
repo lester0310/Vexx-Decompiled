@@ -62,11 +62,14 @@ class CMorphTargetsBase;
 class CMorphTable {
 public:
     struct CEntry {
+        CEntry() : m_count(0) {}
+
         int m_count;
         int m_ids[4];            // -1 for none
         float m_weights[4];
     };
 
+    CMorphTable(int count) : m_count(count), m_entries(new CEntry[count]) {}
     ~CMorphTable() {
         delete[] m_entries;
         m_entries = 0;

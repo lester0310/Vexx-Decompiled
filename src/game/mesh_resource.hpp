@@ -34,7 +34,7 @@ public:
 
     // 76: the virtual functions, in the order of the method table (0x802AF5B8)
     virtual ~CMeshResource();
-    virtual int Load(Iff* iff, int unknown, signed char deferred) = 0;
+    virtual void Load(Iff* iff, int unknown, signed char deferred) = 0;
 };
 
 #endif

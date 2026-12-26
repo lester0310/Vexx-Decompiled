@@ -133,7 +133,7 @@ inline int CurrentAnimation(const CDynamicMeshBase& mesh) {
 }
 
 // 0x80209018
-CDynamicMeshBase::CDynamicMeshBase(CMeshResource* resource) : CMesh(resource), m_resource(static_cast<CSkinnedMeshResource*>(resource)) {
+CDynamicMeshBase::CDynamicMeshBase(CMeshResource* resource) : CMesh(resource), m_resource(static_cast<CDynamicMeshResourceBase*>(resource)) {
     Initialize();
     if (m_resource)
         reserve__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FUi(&m_resource->m_morphs, 30);
@@ -687,7 +687,7 @@ void CDynamicMeshBase::InitializeBoneOverrideTable() const {
 void CDynamicMeshBase::SetMaterialVisibility(int part, float amount) {
     if (part < 0)
         return;
-    CSkinnedMeshResource* resource = m_resource;
+    CDynamicMeshResourceBase* resource = m_resource;
     EntryAt(resource->Entries(), part).m_visibility = amount;
     if (amount > 0.0f) {
         for (; part != -1; part = resource->NextOf(part))
@@ -738,7 +738,7 @@ void CDynamicMeshBase::UpdateMorphs(float time) {
 
 // 0x8020BCF0: EvaluateMorphs
 void CDynamicMeshBase::EvaluateMorphs(int layerNumber) {
-    CSkinnedMeshResource* resource = m_resource;
+    CDynamicMeshResourceBase* resource = m_resource;
     m_morphTable->Reset();
     const Morph::CMorphStream* stream = MorphStream(m_data.m_animation);
     if (stream && m_morphData->m_weight > 0.0f)

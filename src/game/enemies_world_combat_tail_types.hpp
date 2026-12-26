@@ -906,209 +906,15 @@ void MPEG_SetOrigin(int x, int y);
 // ---------------------------------------------------------------- Dynamic meshes
 void readU32(Iff&, uint*, int) __asm__("readU32__3IffFPUii");
 void readU16(Iff&, u16*, int) __asm__("readU16__3IffFPUsi");
-int readS32(Iff&, void*, int) __asm__("readS32__3IffFPii");
+int readS32(Iff&, void*, int) __asm__("readMisc__3IffFPvi");
 extern "C" {
 void ReportSeriousError__5CGameFPCce(void*, const char*, ...);
 }
-struct SkinIndex {                          // vertices that one bone moves
-    u16 bone;
-    u16 count;                              // 2
-    int vertices;                           // 4: an index in the file, then a pointer
-    SkinIndex() : bone(0), count(0), vertices(0) {}
-};
-struct SkinIndex2 {                         // vertices that two bones move
-    u16 bones[2];
-    u16 count[2];                           // 4
-    int vertices;                           // 8
-    SkinIndex2() {
-        bones[0] = 0;
-        bones[1] = 0;
-        count[0] = 0;
-        count[1] = 0;
-        vertices = 0;
-    }
-};
-struct SkinIndex3 {                         // vertices that three bones move
-    u16 bones[3];
-    u16 count[3];                           // 6
-    int vertices;                           // 12
-    SkinIndex3() {
-        bones[0] = 0;
-        bones[1] = 0;
-        bones[2] = 0;
-        count[0] = 0;
-        count[1] = 0;
-        count[2] = 0;
-        vertices = 0;
-    }
-};
-struct SkinVertex {
-    int words[6];
-    SkinVertex() {}
-};
-struct SkinVertex2 {
-    int words[8];
-    SkinVertex2() {}
-};
-struct TexturePoint {
-    float u, v;
-    TexturePoint() {}
-};
-struct MeshChunk {
-    int material;
-    int size;                               // 4
-    int list;                               // 8: an offset in the file, then a pointer
-    MeshChunk() : material(-1), size(0), list(0) {}
-};
-
-struct MorphPoints {
-    u16 count;
-    u16 unknown2;
-    int points;                             // 4
-    MorphPoints() : count(0), unknown2(0), points(0) {}
-};
-struct MorphPoint {
-    int words[4];
-};
-class CMorphTargetsBase {
-public:
-    int unknown0, unknown4;
-    int targetCount;                        // 8
-    int unknown12;
-    // 16: table of virtual functions
-    CMorphTargetsBase() : unknown0(0), unknown4(0), targetCount(0), unknown12(0) {}
-    virtual ~CMorphTargetsBase();
-    virtual int LoadTargetData(Iff& iff) = 0;
-    int Load(Iff& iff) __asm__("Load__Q25Morph17CMorphTargetsBaseFR3Iff");
-};
-#include "game/morph_targets.hpp"
-class CSkeleton {
-public:
-    int count;
-    int unknown4, unknown8, unknown12;
-    CSkeleton() {
-        count = 0;
-        unknown4 = 0;
-        unknown8 = 0;
-        unknown12 = 0;
-    }
-    ~CSkeleton();
-    void Load(Iff& iff) __asm__("Load__Q24Anim9CSkeletonFR3Iff");
-};
-struct MorphHandles {
-    int words[4];
-    MorphHandles(const x_std::allocator& a = x_std::allocator()) __asm__("__ct__Q25x_std112vector_39TResourceHandle_Q25Morph12CMorphStream__Q25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream___FRCQ25x_std52allocator_39TResourceHandle_Q25Morph12CMorphStream__");
-    ~MorphHandles();
-};
-class CMeshResourceBase {
-public:
-    CMaterialList materials;
-    char unknown32[24];
-    CAnimTimers timers;                     // 56
-    int unknown72;
-    // 76: table of virtual functions
-    CMeshResourceBase() __asm__("sym_CMeshResource___ct");
-    virtual ~CMeshResourceBase();
-    virtual void Load(Iff& iff) = 0;
-    void ReleaseMaterials() __asm__("DeleteAllMaterials__13CMaterialListFv");
-};
-class CSkinnedMeshResource : public CMeshResourceBase {
-public:
-    CSkeleton skeleton;                     // 80
-    CMorphTargetsBase* morphTargets;        // 96
-    MorphHandles morphs;                    // 100
-
-    CSkinnedMeshResource() : morphTargets(0) {}
-    virtual ~CSkinnedMeshResource() {
-        delete morphTargets;
-        morphTargets = 0;
-    }
-};
-#include "game/dynamic_mesh_resource.hpp"
-
-struct MorphWeights {
-    int count;
-    int target[4];                          // 4
-    float weight[4];                        // 20
-    MorphWeights() : count(0) {}
-};
-struct MorphWeightList {
-    int count;
-    MorphWeights* weights;                  // 4
-    MorphWeightList(int n) : count(n), weights(new MorphWeights[n]) {}
-};
-struct MorphChannel {
-    int animation;
-    float time;                             // 4
-    float rate, scale;                      // 8, 12
-    int unknown16;
-    short unknown20, unknown22, unknown24;
-    float unknown28, unknown32, unknown36, unknown40, unknown44;
-    vector3 unknown48;
-    MorphChannel() {
-        animation = -1;
-        time = 0.0f;
-        rate = 1.0f;
-        scale = 1.0f;
-        unknown16 = 0;
-        unknown20 = 1;
-        unknown22 = 0;
-        unknown24 = 0;
-        unknown28 = 0.0f;
-        unknown32 = 1.0f;
-        unknown36 = 1.0f;
-        unknown40 = 1.0f;
-        unknown44 = 1.0f;
-        unknown48.Set(0.0f, 0.0f, 0.0f);
-    }
-};
-// What the deferred renderer draws: one chunk of a mesh.
+// What the deferred renderer draws of a dynamic mesh. dynamic_mesh.hpp has its fields.
 struct DynamicMeshClient {
-    int type;
-    CDynamicMeshResource* resource;         // 4
-    u8* vertices;                           // 8
     void Render(int chunk) const;
 };
-inline int GetListedMaterial(const CMaterialList& list, int i) {
-    if (i < 0)
-        return -1;
-    return list.entries[i].material;
-}
-class MeshTimers : public CAnimTimers {
-public:
-    CAnimTimer* Get(int i) const { 
-        CAnimTimer* timer = 0;
-        if (i < size() && i >= 0)
-            timer = (*this)[i];
-        return timer;
-    }
-};
-class CDynamicMesh {
-public:
-    char unknown0[68];
-    MeshTimers timers;                      // 68
-    int unknown84;
-    void* methods;                          // 88
-    CDynamicMeshResource* resource;         // 92
-    int flags;                              // 96
-    char unknown100[424];
-    Matrix* matrices;                       // 524
-    char unknown528[136];
-    MorphWeightList* morphWeights;          // 664
-    MorphChannel* morphChannels;            // 668
-    char unknown672[48];
-    LightSet lights;                        // 720
-    DynamicMeshClient* clients;             // 984
-    vector3 offset;                         // 988
-};
 extern "C" {
-extern char* s_pSkinFifo__12CDynamicMesh;                  // work memory of the skinning code
-extern int lbl_802A7F94, lbl_802A7F98;
-void __ct__16CDynamicMeshBaseFP13CMeshResource(CDynamicMesh*);
-void __dt__16CDynamicMeshBaseFv(CDynamicMesh*, int);
-void InitBlendStream__16CDynamicMeshBaseFv(CDynamicMesh*);
-void Update__16CDynamicMeshBaseFf(CDynamicMesh*);
-void EvaluateSkeleton__16CDynamicMeshBaseFP7matrix4RC7matrix4(CDynamicMesh*, Matrix*, const Matrix*);
 void DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(CPS2MaterialManager*, const void* renderer, int material);     // DeferredBegin
 void DeferredEnd__16CMaterialManagerFv(CPS2MaterialManager*);                                         // DeferredEnd
 void fn_801FEF00(CPS2MaterialManager*, LightSet* lights, const Matrix* world, int type);
@@ -1119,15 +925,7 @@ void fn_801F9B74(const void* mesh);
 void fn_801FB750(const void* mesh);
 extern uint lbl_80288E08;                 // the number of the position matrix: the first of kPositionMatrices
 extern uint lbl_802A7F58;                       // the number of the texture matrix of the shadow
-void fn_80204090(CDynamicMesh*, void* to);
 void fn_80201000(CPS2ShadowManager*, const Matrix* world);
 void fn_802013F8(CPS2ShadowManager*);
-int GetFrustumClipTest__16CDynamicMeshBaseFRC7matrix4P4view(CDynamicMesh*, const Matrix*, int);
-void EvaluateMorphs__16CDynamicMeshBaseFi(CDynamicMesh*, int);
-void fn_80203208(CDynamicMesh*);
-void fn_80203244(CDynamicMesh*, int);
-void fn_802034D8(CDynamicMesh*, int);
-void fn_802038C4(CDynamicMesh*, int);
-extern int __vt__12CDynamicMesh[];
 }
 #endif

@@ -2,7 +2,7 @@
 #define GAME_MORPH_HPP
 
 // Morph targets: shapes of a mesh, such as an expression of a face, that animations blend in. Namespace, class and function names are from the PS2 build.
-// Member names are descriptive. enemies_world_combat_tail_types.hpp has an older form of CMorphTargetsBase.
+// Member names are descriptive.
 #pragma interface
 
 #include "game/iff.hpp"
@@ -18,6 +18,7 @@ public:
         short m_first;
     };
 
+    inline CMorphTargetsBase();           // defined in morph_targets.hpp, because the compiler would write it out in Morph.cpp
     virtual ~CMorphTargetsBase();         // 1
     virtual int LoadTargetData(Iff& iff) = 0;  // 2
     int Load(Iff& iff);

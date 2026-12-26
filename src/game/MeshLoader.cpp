@@ -18,7 +18,7 @@ void* LoadResource__11CMeshLoaderFP3IffiScPUi(Iff* iff, int argument1, int argum
     int size = 0;
     void* handle = 0;
     seekChunk__3IffFPCci(iff, "TYPE", 1);
-    readS32_pointer(iff, &type, 1);
+    readS32__3IffFPii(iff, &type, 1);
     exitChunk__3IffFv(iff);
     switch (type) {
         case 1:

@@ -2179,7 +2179,7 @@ game/System.cpp:
 game/DynamicMesh.cpp:
 	.text       start:0x802020CC end:0x80204170
 	.rodata     start:0x80288FF0 end:0x802891E0
-	.data       start:0x802D2300 end:0x802D2320
+	.data       start:0x802D2178 end:0x802D2320
 
 game/ps2_fog_manager.cpp:
 	.text       start:0x80204170 end:0x802046AC

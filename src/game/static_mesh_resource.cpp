@@ -46,16 +46,16 @@ void fn_801FA71C(CStaticMeshResource*, MeshNode*);
 }
 
 inline void LoadSubset(Iff* iff, MeshSubset* subset) {
-    if (seekChunk__3IffFPCci(iff, "SIZE", 1)) readS32_pointer(iff, &subset->numTriangles, 1);
+    if (seekChunk__3IffFPCci(iff, "SIZE", 1)) readS32__3IffFPii(iff, &subset->numTriangles, 1);
     subset->triangles = new SubsetTriangle[subset->numTriangles];
-    if (seekChunk__3IffFPCci(iff, "MTRL", 1)) readS32_pointer(iff, &subset->materialIndex, 1);
+    if (seekChunk__3IffFPCci(iff, "MTRL", 1)) readS32__3IffFPii(iff, &subset->materialIndex, 1);
     if (seekChunk__3IffFPCci(iff, "SUBS", 0)) {
-        readS32_pointer(iff, &subset->material, 1);
+        readS32__3IffFPii(iff, &subset->material, 1);
         exitChunk__3IffFv(iff);
     }
     if (seekChunk__3IffFPCci(iff, "TRIS", 1)) {
         for (int i = 0; i < subset->numTriangles; i++) {
-            readF32_pointer(iff, subset->triangles[i].values, 39);
+            readF32__3IffFPfi(iff, subset->triangles[i].values, 39);
         }
     }
     subset->hidden = 0;
@@ -106,12 +106,12 @@ void fn_801F88FC(CStaticMeshResource* self, Iff* iff, MeshLod* lod) {
         exitChunk__3IffFv(iff);
     }
     if (seekChunk__3IffFPCci(iff, "MTID", 1)) {
-        readS32_pointer(iff, &lod->field4, 1);
+        readS32__3IffFPii(iff, &lod->field4, 1);
         exitChunk__3IffFv(iff);
     }
     if (seekChunk__3IffFPCci(iff, "ALEN", 0)) {
         int length;
-        readS32_pointer(iff, &length, 1);
+        readS32__3IffFPii(iff, &length, 1);
         lod->field12 = length;
         lod->field24 = length;
         lod->field36 = length;
@@ -121,36 +121,36 @@ void fn_801F88FC(CStaticMeshResource* self, Iff* iff, MeshLod* lod) {
         exitChunk__3IffFv(iff);
     }
     if (seekChunk__3IffFPCci(iff, "POS", 1)) {
-        readS32_pointer(iff, &lod->isShortPosition, 1);
-        if (!isShared) readS32_pointer(iff, &lod->field12, 1);
+        readS32__3IffFPii(iff, &lod->isShortPosition, 1);
+        if (!isShared) readS32__3IffFPii(iff, &lod->field12, 1);
         if (lod->isShortPosition) {
             lod->positions = new short[lod->field12 * 3];
             readS16__3IffFPsi(iff, static_cast<short*>(lod->positions), lod->field12 * 3);
             DCFlushRange(lod->positions, lod->field12 * 6);
         } else {
             lod->positions = new float[lod->field12 * 3];
-            readF32_pointer(iff, static_cast<float*>(lod->positions), lod->field12 * 3);
+            readF32__3IffFPfi(iff, static_cast<float*>(lod->positions), lod->field12 * 3);
             DCFlushRange(lod->positions, lod->field12 * 12);
         }
         exitChunk__3IffFv(iff);
     }
     if (seekChunk__3IffFPCci(iff, "UV0", 1)) {
-        readS32_pointer(iff, &lod->isShortTexture, 1);
-        if (!isShared) readS32_pointer(iff, &lod->field24, 1);
+        readS32__3IffFPii(iff, &lod->isShortTexture, 1);
+        if (!isShared) readS32__3IffFPii(iff, &lod->field24, 1);
         if (lod->isShortTexture) {
             lod->textures = new short[lod->field24 * 2];
             readS16__3IffFPsi(iff, static_cast<short*>(lod->textures), lod->field24 * 2);
             DCFlushRange(lod->textures, lod->field24 * 4);
         } else {
             lod->textures = new float[lod->field24 * 2];
-            readF32_pointer(iff, static_cast<float*>(lod->textures), lod->field24 * 2);
+            readF32__3IffFPfi(iff, static_cast<float*>(lod->textures), lod->field24 * 2);
             DCFlushRange(lod->textures, lod->field24 * 8);
         }
         exitChunk__3IffFv(iff);
     }
     if (seekChunk__3IffFPCci(iff, "UV1", 0)) {
-        readS32_pointer(iff, &lod->isShortTexture2, 1);
-        if (!isShared) readS32_pointer(iff, &lod->field36, 1);
+        readS32__3IffFPii(iff, &lod->isShortTexture2, 1);
+        if (!isShared) readS32__3IffFPii(iff, &lod->field36, 1);
         if (lod->isShortTexture2) {
             lod->textures2 = new short[lod->field36 * 2];
             readS16__3IffFPsi(iff, static_cast<short*>(lod->textures2), lod->field36 * 2);
@@ -158,13 +158,13 @@ void fn_801F88FC(CStaticMeshResource* self, Iff* iff, MeshLod* lod) {
             DCFlushRange(lod->textures2, lod->field36 * 4);
         } else {
             lod->textures2 = new float[lod->field36 * 2];
-            readF32_pointer(iff, static_cast<float*>(lod->textures2), lod->field36 * 2);
+            readF32__3IffFPfi(iff, static_cast<float*>(lod->textures2), lod->field36 * 2);
             exitChunk__3IffFv(iff);
             DCFlushRange(lod->textures2, lod->field36 * 8);
         }
     }
     if (seekChunk__3IffFPCci(iff, "RGBA", 1)) {
-        if (!isShared) readS32_pointer(iff, &lod->numColors, 1);
+        if (!isShared) readS32__3IffFPii(iff, &lod->numColors, 1);
         lod->colors = new int[lod->numColors];
         readU32__3IffFPUii(iff, static_cast<int*>(lod->colors), lod->numColors);
         exitChunk__3IffFv(iff);
@@ -191,9 +191,9 @@ void fn_801F88FC(CStaticMeshResource* self, Iff* iff, MeshLod* lod) {
     }
     DCFlushRange(lod->colors, lod->numColors * 4);
     if (seekChunk__3IffFPCci(iff, "NORM", 1)) {
-        if (!isShared) readS32_pointer(iff, &lod->numNormals, 1);
+        if (!isShared) readS32__3IffFPii(iff, &lod->numNormals, 1);
         lod->normals = new char[lod->numNormals * 3];
-        sceSifLoadStartModule(iff, static_cast<char*>(lod->normals), lod->numNormals * 3);
+        readS8__3IffFPSci(iff, static_cast<char*>(lod->normals), lod->numNormals * 3);
         exitChunk__3IffFv(iff);
         DCFlushRange(lod->normals, lod->numNormals * 3);
     }
@@ -211,7 +211,7 @@ void fn_801F9028(CStaticMeshResource* self, Iff* iff, MeshBucket* bucket) {
         if (id == self->lods[i].id) bucket->lod = &self->lods[i];
     }
     if (seekChunk__3IffFPCci(iff, "SUBS", 0)) {
-        readS32_pointer(iff, &bucket->material, 1);
+        readS32__3IffFPii(iff, &bucket->material, 1);
         exitChunk__3IffFv(iff);
     }
     if (seekChunk__3IffFPCci(iff, "STRP", 0)) {
@@ -238,12 +238,12 @@ void fn_801F9028(CStaticMeshResource* self, Iff* iff, MeshBucket* bucket) {
 void LoadNode__19CStaticMeshResourceFP3IffPQ219CStaticMeshResource11OctTreeNode(CStaticMeshResource* self, Iff* iff, MeshNode* node) {
     if (iff) {
         seekChunk__3IffFPCci(iff, "BBOX", 1);
-        readF32_pointer(iff, &node->low.x, 1);
-        readF32_pointer(iff, &node->low.y, 1);
-        readF32_pointer(iff, &node->low.z, 1);
-        readF32_pointer(iff, &node->high.x, 1);
-        readF32_pointer(iff, &node->high.y, 1);
-        readF32_pointer(iff, &node->high.z, 1);
+        readF32__3IffFPfi(iff, &node->low.x, 1);
+        readF32__3IffFPfi(iff, &node->low.y, 1);
+        readF32__3IffFPfi(iff, &node->low.z, 1);
+        readF32__3IffFPfi(iff, &node->high.x, 1);
+        readF32__3IffFPfi(iff, &node->high.y, 1);
+        readF32__3IffFPfi(iff, &node->high.z, 1);
         exitChunk__3IffFv(iff);
         Vector3 center;
         center.x = (node->low.x + node->high.x) * 0.5f;
@@ -302,7 +302,7 @@ void LoadNode__19CStaticMeshResourceFP3IffPQ219CStaticMeshResource11OctTreeNode(
     }
 }
 
-int CStaticMeshResource::Load(Iff* iff, int isSkybox, signed char argument3) {
+void CStaticMeshResource::Load(Iff* iff, int isSkybox, signed char argument3) {
     CStaticMeshResource* self = this;
     x_printf__FPCce("Attempting CStaticMeshResource::load\n");
     if (iff) {
@@ -310,7 +310,7 @@ int CStaticMeshResource::Load(Iff* iff, int isSkybox, signed char argument3) {
         char date[1024];
         float version;
         seekChunk__3IffFPCci(iff, "VERS", 1);
-        readF32_pointer(iff, &version, 1);
+        readF32__3IffFPfi(iff, &version, 1);
         exitChunk__3IffFv(iff);
         if (version != 1.6f) {
             seekChunk__3IffFPCci(iff, "DATE", 1);
@@ -353,7 +353,7 @@ int CStaticMeshResource::Load(Iff* iff, int isSkybox, signed char argument3) {
             int limit = 10;
             while (seekNextChunk__3IffFPCci(iff, "HDR", 0) && self->numDetails < 10 && self->numDetails < limit) {
                 x_printf__FPCce("*********************\nLOADING LOD %i\n********************* \n", self->numDetails);
-                readF32_pointer(iff, &self->details[self->numDetails].size, 1);
+                readF32__3IffFPfi(iff, &self->details[self->numDetails].size, 1);
                 readU32__3IffFPUii(iff, &limit, 1);
                 if (self->details[self->numDetails].size < last) break;
                 last = self->details[self->numDetails].size;

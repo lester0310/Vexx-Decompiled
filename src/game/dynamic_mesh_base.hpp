@@ -57,6 +57,14 @@ public:
 
 class CSkeleton {
 public:
+    CSkeleton() {
+        m_boneCount = 0;
+        unknown4[0] = 0;
+        unknown4[1] = 0;
+        unknown4[2] = 0;
+    }
+    ~CSkeleton();
+    void Load(Iff& iff);
     void EvaluateLocalRoot(vector3& translation, quaternion& rotation, int count, const CSkeletonStream* const* streams, const CStreamData* const* data,
                            CEvaluatedStream* from, CEvaluatedStream* to, float blend) const;
     void Evaluate(matrix4* bones, const matrix4& root, int count, const CSkeletonStream* const* streams, const CStreamData* const* data,
@@ -144,23 +152,7 @@ struct MaterialEntry {
 inline MaterialEntry& EntryAt(x_std::vector<MaterialEntry>& entries, unsigned int index) { return entries.first[index]; }
 inline const MaterialEntry& EntryAt(const x_std::vector<MaterialEntry>& entries, unsigned int index) { return entries.first[index]; }
 
-class CSkinnedMeshResource : public CMeshResource {
-public:
-    x_std::vector<MaterialEntry>& Entries() { return reinterpret_cast<x_std::vector<MaterialEntry>&>(m_materials.m_entries); }
-    const x_std::vector<MaterialEntry>& Entries() const { return reinterpret_cast<const x_std::vector<MaterialEntry>&>(m_materials.m_entries); }
-    int MaterialOf(int part) const { return part >= 0 ? EntryAt(Entries(), part).m_material : -1; }
-    int NextOf(int part) const { return EntryAt(Entries(), part).m_next; }
-    const Morph::CMorphStream* MorphStream(int morph) const {
-        void* stream = 0;
-        if (morph >= 0 && morph < static_cast<int>(m_morphs.size()))
-            stream = DataOf(HandleAt(m_morphs, morph));
-        return static_cast<Morph::CMorphStream*>(stream);
-    }
-
-    Anim::CSkeleton m_skeleton;                // 80
-    Morph::CMorphTargetsBase* m_morphTargets;  // 96
-    x_std::vector<MorphHandle> m_morphs;       // 100: the expressions
-};
+#include "game/dynamic_mesh_resource_base.hpp"
 
 class CDynamicMeshBase : public CMesh {
 public:
@@ -216,7 +208,7 @@ public:
     virtual void ActivateOverrideBone(int bone) const;
     virtual int IsOverrideBoneActive(int bone) const;
 
-    CSkinnedMeshResource* m_resource;         // 92
+    CDynamicMeshResourceBase* m_resource;         // 92
     int m_options;                            // 96
     // The animations that wait and the one that plays, for each of the two channels. The second one is for the other animation of a pair.
     int m_current;                            // 100: -1: none waits

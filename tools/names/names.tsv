@@ -2183,14 +2183,19 @@ address	name	evidence	confidence	date	note
 0x800B3400	open__3IffFPCcPCv	PS2	high	2026-12-25	source and matcher agree; code agrees: 3 of 4 callees, 94% of 19 constants
 0x800B383C	seekFirstChunk__3IffFPCci	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 texts, 1 of 1 callees, 4 of 4 callers, 86% of 15 constants
 0x800B396C	seekNextChunk__3IffFPCci	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 texts, 1 of 1 callees, 4 of 4 callers, 92% of 14 constants
+0x800B3A78	readMisc__3IffFPvi	PS2	high	2026-12-26	takes a size in bytes and has the texts "Iff::readMisc"; the other read functions call it
 0x800B3C04	__ct__3IffFPCc	PS2	high	2026-12-25	source and matcher agree; code agrees: 2 of 2 callees
 0x800B3C48	__dt__3IffFv	PS2	high	2026-12-25	source and matcher agree; code agrees: 1 of 1 callees, 1 of 1 callers
 0x800B3CE8	close__3IffFv	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callers, size 4.0
 0x800B3D08	fileLength__3IffFv	PS2	high	2026-12-25	source and matcher agree; code unclear: 100% of 4 constants
+0x800B3F80	readS8__3IffFPSci	INFERRED	medium	2026-12-26	reads bytes through readMisc; its caller reads the normals of a mesh, which have a sign; the PS2 build has no such function
+0x800B3FA0	readU8__3IffFPUci	PS2	high	2026-12-26	its callers read packed data and bits; directly before readS16 as in the PS2 build
 0x800B3FC0	readS16__3IffFPsi	PS2	medium	2026-12-25	source name, read; code differs: size 4.5
 0x800B3FE4	readU16__3IffFPUsi	PS2	medium	2026-12-25	source name; code unclear: 1 of 1 callers, size 4.5
+0x800B4008	readS32__3IffFPii	PS2	high	2026-12-26	source name; reads count * 4 bytes through readMisc; between readU16 and readU32 as in the PS2 build
 0x800B402C	readU32__3IffFPUii	PS2	high	2026-12-25	source name; code agrees: 3 of 3 callers, size 4.5
 0x800B4050	readU64__3IffFPUxi	INFERRED	medium	2026-12-25	class and method are in the PS2 build, the argument types are ours
+0x800B4074	readF32__3IffFPfi	PS2	high	2026-12-26	source name; reads count * 4 bytes; between readU64 and readString as in the PS2 build
 0x800B4098	readString__3IffFPci	PS2	high	2026-12-25	source name; code agrees: 2 of 2 callers, size 4.0
 0x800B4134	u32ToString__3IffFUi	PS2	medium	2026-12-25	source name; code unclear: nothing to compare
 0x800B4184	MovingSphereCollidesWithPoint__12IntersectionFRQ212Intersection8CContactRC7vector3RC7vector3fRC7vector3	PS2	high	2026-12-25	matcher (callee), strong; code: 1 of 1 callees, 4 of 4 callers, 61% of 52 constants
@@ -6452,12 +6457,14 @@ address	name	evidence	confidence	date	note
 0x8020204C	CreateFogManager__7CSystemFv	PS2	high	2026-12-25	matcher (caller), strong; code: 2 of 2 callees, 1 of 1 callers
 0x80202074	CreateStreamingVideoManager__7CSystemFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (caller): 2 of 2 callees, 1 of 1 callers
 0x802020CC	__dt__20CDynamicMeshResourceFv	PS2	high	2026-12-25	source name; code agrees: 2 of 2 callees, 46% of 26 constants
+0x80202220	Load__20CDynamicMeshResourceFP3IffiSc	PS2	high	2026-12-26	slot 2 of the method table; the texts name CDynamicMeshResource::Load
 0x802028C4	__ct__12CDynamicMeshFP13CMeshResource	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 4 callees, 1 of 1 callers, 16% of 25 constants
 0x80202AD8	Update__12CDynamicMeshFfPfPf	PS2	high	2026-12-26	slot 2 of the method table; Update of CMesh
 0x80202C7C	Render__12CDynamicMeshFPC7matrix4f	PS2	high	2026-12-26	slot 3 of the method table; Render of CMesh
 0x80203DF0	__ct__20CDynamicMeshResourceFv	INFERRED	medium	2026-12-25	name from our source; class is in the PS2 build
 0x80203EA0	__dt__12CDynamicMeshFv	INFERRED	high	2026-12-26	slot 1 of the table that the constructor of CDynamicMesh stores
 0x80203EFC	InstallSkinFifo__12CDynamicMeshFUiUi	PS2	medium	2026-12-25	function name from the source, class from the matcher
+0x80203F48	RemoveSkinFifo__12CDynamicMeshFv	PS2	high	2026-12-26	frees the buffer of InstallSkinFifo and follows it, as in the PS2 build
 0x8020411C	GetMaterialCount__12CDynamicMeshCFv	INFERRED	high	2026-12-26	slot 6 of the method table; GetMaterialCount of CMesh
 0x80204128	GetMaterial__12CDynamicMeshCFi	INFERRED	high	2026-12-26	slot 7 of the method table; GetMaterial of CMesh
 0x80204170	__ct__14CPS2FogManagerFv	PS2	high	2026-12-25	source name; code agrees: 1 of 1 callees, 60% of 5 constants, size 3.5

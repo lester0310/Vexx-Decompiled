@@ -17,8 +17,8 @@ CMaterialManager* CreateMaterialManager__7CSystemFv();
 CAlphaManager* fn_80202000();
 CFogManager* CreateFogManager__7CSystemFv();
 CStreamingVideoManager* CreateStreamingVideoManager__7CSystemFv();
-void InstallSkinFifo(uint, uint);
-void KillSkinFifo();
+void InstallSkinFifo__12CDynamicMeshFUiUi(uint, uint);
+void RemoveSkinFifo__12CDynamicMeshFv();
 
 // 0x80201EE8 (88 bytes)
 void sym_CSystem_Install() {
@@ -30,14 +30,14 @@ void sym_CSystem_Install() {
     _g_pFogManager = fog;
     CStreamingVideoManager* movies = CreateStreamingVideoManager__7CSystemFv();
     g_pStreamingVideoManager = movies;
-    InstallSkinFifo(0, 0);
+    InstallSkinFifo__12CDynamicMeshFUiUi(0, 0);
 }
 
 // 0x80201F40 (92 bytes)
 void fn_80201F40() {
     delete _g_pFogManager;
     _g_pFogManager = 0;
-    KillSkinFifo();
+    RemoveSkinFifo__12CDynamicMeshFv();
 }
 
 // 0x80201F9C (60 bytes)

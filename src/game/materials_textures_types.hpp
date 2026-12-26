@@ -126,9 +126,9 @@ public:
     void exitForm() __asm__("exitForm__3IffPointer");
     void exitChunk() __asm__("exitChunk__3IffFv");
     int chunkLength() __asm__("chunkLength__3IffFv");
-    void read(int* values, int count) __asm__("readS32_pointer");
+    void read(int* values, int count) __asm__("readS32__3IffFPii");
     void read(uint* values, int count) __asm__("readU32__3IffFPUii");
-    void read(float* values, int count) __asm__("readF32_pointer");
+    void read(float* values, int count) __asm__("readF32__3IffFPfi");
     void read(uint64* values, int count) __asm__("readU64__3IffFPUxi");
     void read(char* text, int count) __asm__("readString__3IffFPci");
 

@@ -357,6 +357,12 @@
 0x800447DC	the PS2 build names the method; the PS2 type of its first argument does not exist here
 0x80044830	the PS2 build names the method; the PS2 type of its first argument does not exist here
 0x80044868	the PS2 build names the method; the PS2 type of its first argument does not exist here
+0x800B3A78	corrected: it reads any data of a size in bytes; readS32 is the small function at 0x800B4008
+0x800B3F80	corrected: the old name belongs to the PS2 SDK; the code reads bytes with a sign through Iff::readMisc
+0x80202220	the C++ spelling is replaced by the mangled name of the PS2 build
+0x800B3FA0	the marker _pointer is replaced by the real name
+0x800B4074	the marker _pointer is replaced by the real name
+0x800B4008	corrected: the name was at 0x800B3A78, which is readMisc
 0x8013829C	the earlier name __dt__8CPosTypeFv was wrong: the table MemoryHandlers of the PS2 build has x_free at this place
 0x800863AC	the PS2 build names the method; the PS2 types of its arguments do not exist here
 0x8008646C	the PS2 build names the method; the PS2 types of its arguments do not exist here
