@@ -1,0 +1,795 @@
+address	name	evidence	confidence	date	note
+0x8025C7E0	m_MemberProperties__14CTimeLinkCause	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x8025C9B8	m_MemberProperties__26CPerformanceEndedLinkCause	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x8025C9D8	m_MemberProperties__26CControllerButtonLinkCause	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x8025CB68	m_MemberProperties__14CNameLinkCause	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x8025CC10	m_MemberProperties__27CRegionEntryOrExitLinkCause	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x8025CC50	m_MemberProperties__21CEmbarkationLinkCause	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x8025CC90	m_MemberProperties__15CFocusLinkCause	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x8025CCB0	m_MemberProperties__22CActorSpawnedLinkCause	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x8025CD34	m_MemberProperties__21CKeySequenceLinkCause	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x8025CD54	m_MemberProperties__18CPlatformLinkCause	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x8025CE14	m_MemberProperties__22CStatusChangeLinkCause	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x80260B00	PARTICLE_SHADER_SUID	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there); size 16 here, 8 on PS2: GameCube keeps a second number, 0xDEADBEEF, behind it
+0x80264DC8	MAX_TEXTURES__8CPartDef	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x80268ADC	DEFAULT_MIN_BLEND_FRAMES__10CLightning	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x80268AE0	DEFAULT_SPAWNED_BRANCH_MIN_LIFETIME__10CLightning	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x80268AE4	DEFAULT_SPAWNED_BRANCH_MAX_LIFETIME__10CLightning	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x80268AE8	DEFAULT_SPAWNED_BRANCH_MIN_SEGMENTS__10CLightning	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x80268AEC	DEFAULT_SPAWNED_BRANCH_MAX_SEGMENTS__10CLightning	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x80268D2C	MemberProperties__7CPickup	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there); size 56 here, 16 on PS2: GameCube has more properties
+0x8026C3AC	m_IsAngle__19CMachinePartFormula	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there); size 276 here, 252 on PS2: GameCube has 6 more channels
+0x8026EE14	LanguageInfo	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there); size 208 here, 96 on PS2: GameCube has more languages
+0x80271140	kA$350	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 6 there)
+0x802711A8	kAinv$352	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x802736F4	HeartsInWorld	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 1 of 3 runs, 8 uses here, 8 there)
+0x802751F0	m_stages__12CHealthMeter	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 3 uses here, 2 there); size 52 here, 48 on PS2: 52 bytes with the padding
+0x80275C0C	MemberProperties__23CVexxCountdownLinkCause	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x80276A64	HeartHintLocations	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there); size 332 here, 328 on PS2: 332 bytes with the padding
+0x80276D18	LinkInfo	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x80279B6C	m_PlayerJoystickActions__13CPlayerObject	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there); size 704 here, 880 on PS2: GameCube has 16 entries, PS2 20
+0x8027D638	MemberProperties__Q28MiniGame20CFallAwayGameReferee	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there); size 16 here, 48 on PS2: GameCube has only the end entry
+0x80281FC4	MemberProperties__Q26Bosses9CBaseYabu	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 5 uses here, 1 there)
+0x8028206C	MemberProperties__Q36Bosses15CBaseNormalYabu21CBaseYabuShadowWraith	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 3 uses here, 1 there)
+0x8028213C	MemberProperties__Q26Bosses15CBaseNormalYabu	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 3 uses here, 1 there)
+0x802841A8	m_ModeHierarchy__15CSimpleCreature	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x802841B0	m_ModeTable__15CSimpleCreature	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x802841D8	m_MemberProperties__15CSimpleCreature	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x80284400	EvadeTasks__22@unnamed@Creature_cpp@	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x802852A0	FlankAnimationOverlays__21@unnamed@Podling_cpp@	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 1 uses here, 1 there)
+0x8028B3E4	s_ScratchSize	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B3E8	s_FirstFrame	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B3EC	s_ResetPressed	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B3F4	s_pGameName	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B3F8	s_EnglishDiscCover	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B3FC	s_EnglishWrongDisc	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B400	s_EnglishNoDisc	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B404	s_EnglishReadError	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B408	s_EnglishFatalError	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B40C	s_EnglishYes	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B410	s_EnglishNo	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B414	s_EnglishProgressiveAsk	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B418	s_EnglishProgressiveOn	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B41C	s_EnglishProgressiveOff	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B420	s_FrenchDiscCover	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B424	s_FrenchWrongDisc	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B428	s_FrenchNoDisc	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B42C	s_FrenchReadError	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B430	s_FrenchFatalError	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B434	s_FrenchYes	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B438	s_FrenchNo	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B43C	s_FrenchProgressiveAsk	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B440	s_FrenchProgressiveOn	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B444	s_FrenchProgressiveOff	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B448	s_SpanishDiscCover	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B44C	s_SpanishWrongDisc	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B450	s_SpanishNoDisc	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B454	s_SpanishReadError	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B458	s_SpanishFatalError	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B45C	s_SpanishYes	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B460	s_SpanishNo	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B464	s_SpanishProgressiveAsk	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B468	s_SpanishProgressiveOn	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B46C	s_SpanishProgressiveOff	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B470	s_ItalianDiscCover	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B474	s_ItalianWrongDisc	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B478	s_ItalianNoDisc	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B47C	s_ItalianReadError	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B480	s_ItalianFatalError	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B484	s_ItalianYes	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B488	s_ItalianNo	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B48C	s_ItalianProgressiveAsk	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B490	s_ItalianProgressiveOn	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B494	s_ItalianProgressiveOff	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B498	s_GermanDiscCover	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B49C	s_GermanWrongDisc	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B4A0	s_GermanNoDisc	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B4A4	s_GermanReadError	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B4A8	s_GermanFatalError	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B4AC	s_GermanYes	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B4B0	s_GermanNo	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B4B4	s_GermanProgressiveAsk	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B4B8	s_GermanProgressiveOn	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B4BC	s_GermanProgressiveOff	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B4C0	s_pErrorCallback	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B4D0	s_FlipCount	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8028B4D4	s_ShowLogo	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x8029CA28	s_DeadZone	INFERRED	high	2026-12-26	the source declares it by this name
+0x8029CA2C	s_Saturation	INFERRED	high	2026-12-26	the source declares it by this name
+0x8029CA30	s_CommandNames	INFERRED	high	2026-12-26	the texts GCMU_CMD_NONE to GCMU_CMD_DELETE; one function returns an entry
+0x8029CA48	s_UnknownCommandName	INFERRED	high	2026-12-26	the text UNKNOWN_CMD for a command without a name
+0x8029CA50	s_SyncReadCallback	INFERRED	high	2026-12-26	the source declares it by this name
+0x8029CA54	s_bAsyncComplete	INFERRED	high	2026-12-26	the source declares it by this name
+0x8029CA58	s_bAsyncBusy	INFERRED	high	2026-12-26	the source declares it by this name
+0x8029CA5C	s_AsyncLength	INFERRED	high	2026-12-26	the source declares it by this name
+0x8029CA60	s_pAsyncBuffer	INFERRED	high	2026-12-26	the source declares it by this name
+0x8029CA64	s_pAsyncAlignedBuf	INFERRED	high	2026-12-26	the source declares it by this name
+0x8029CA68	s_pActiveRequest	INFERRED	high	2026-12-26	the source declares it by this name
+0x8029CA70	s_GlobalAlpha	INFERRED	high	2026-12-26	the source declares it by this name
+0x8029CA74	s_MaxRasterTime	INFERRED	high	2026-12-26	the source declares it by this name
+0x8029CA7C	s_pVideoAllocation	INFERRED	high	2026-12-26	the source declares it by this name
+0x8029CA80	s_pEngineFrameBuffer1	INFERRED	high	2026-12-26	the source declares it by this name
+0x8029CA88	s_pEngineCurrentBuffer	INFERRED	high	2026-12-26	the source declares it by this name
+0x8029CA8C	s_pDefaultFifo	INFERRED	high	2026-12-26	the source declares it by this name
+0x8029CA90	s_pDefaultFifoObj	INFERRED	high	2026-12-26	the source declares it by this name
+0x8029CAE8	s_pVRAM	INFERRED	high	2026-12-26	the source declares it by this name
+0x8029CAEC	s_LODBias	INFERRED	high	2026-12-26	the source declares it by this name
+0x8029CB28	s_Initialized	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8029CB78	__AXSrcCycles	INFERRED	high	2026-12-26	AXVPB.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree; the label also covers the objects after it
+0x802A05D0	SectorSizeTable	INFERRED	high	2026-12-26	CARDMount.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x802A05F0	LatencyTable	INFERRED	high	2026-12-26	CARDMount.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x802A0620	CardData	INFERRED	high	2026-12-26	CARDUnlock.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x802A0EC4	CommandNames	INFERRED	high	2026-12-26	dvdqueue.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x802A0F80	ErrorTable	INFERRED	high	2026-12-26	dvderror.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x802A1480	GXNtsc480IntDf	INFERRED	high	2026-12-26	GXFrameBuf.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree; the label also covers the objects after it
+0x802A169C	GXMpal480IntDf	INFERRED	high	2026-12-26	GXFrameBuf.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree; the label also covers the objects after it
+0x802A1840	GXPal528IntDf	INFERRED	high	2026-12-26	GXFrameBuf.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree; the label also covers the objects after it
+0x802A19E4	GXEurgb60Hz480IntDf	INFERRED	high	2026-12-26	GXFrameBuf.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree; the label also covers the objects after it
+0x802A26F0	DSPInitCode	INFERRED	high	2026-12-26	OSAudioSystem.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x802A39A8	InterruptPrioTable	INFERRED	high	2026-12-26	OSInterrupt.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x802A4248	YearDays	INFERRED	high	2026-12-26	OSTime.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x802A4278	LeapYearDays	INFERRED	high	2026-12-26	OSTime.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x802A42B8	Si	INFERRED	high	2026-12-26	SIBios.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x802A4388	XYNTSC	INFERRED	high	2026-12-26	SISamplingRate.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree; the label also covers the objects after it
+0x802A4A30	startTime	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 1 uses here, 1 there)
+0x802A4A38	s_BytesRead	INFERRED	high	2026-12-26	TreeFileManager adds the length of each read
+0x802A4A3C	s_ReadCalls	INFERRED	high	2026-12-26	TreeFileManager counts the calls of Read
+0x802A4A40	s_LargeReads	INFERRED	high	2026-12-26	TreeFileManager counts the reads that are larger than the buffer
+0x802A4A44	s_BufferFills	INFERRED	high	2026-12-26	TreeFileManager counts how often a buffer is filled
+0x802A4A50	HISTORY_ITEM_SAVE_STRING	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there, the same text "(save")
+0x802A4A54	HISTORY_ITEM_PERSISTENT_STRING	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there, the same text "(persistent)")
+0x802A4A58	HISTORY_ITEM_DEFAULT_OPEN_PARENTHESIS	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there, the same text "<")
+0x802A4A5C	HISTORY_ITEM_DEFAULT_CLOSE_PARENTHESIS	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there, the same text ">")
+0x802A4A64	CompiledAtiPrefix	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x802A4A68	UpdatingActors$3503	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 4 uses here, 2 there)
+0x802A4A78	Limiter$1124	PS2	high	2026-12-26	countdown of a warning in the same function, in the same order
+0x802A4A7C	Limiter$1132	PS2	high	2026-12-26	countdown of a warning in the same function, in the same order
+0x802A4A80	numberOfNULLParticlesToDisplay$1144	PS2	high	2026-12-26	countdown of a warning in the same function, in the same order
+0x802A4AC0	NumberOfTimesToGiveWarning$2675	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 3 there)
+0x802A4AC4	NumberOfTimesToGiveWarning$2681	PS2	high	2026-12-26	countdown of a warning, in the same order as the three of PS2
+0x802A4AC8	NumberOfTimesToGiveWarning$2687	PS2	high	2026-12-26	countdown of a warning, in the same order as the three of PS2
+0x802A4AD4	g_bDontDoThatStupidRegisterDammit	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 5 uses here, 1 there)
+0x802A4AF0	s_nextID__Q215CPostProcessing7CEffect	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 4 uses here, 2 there)
+0x802A4AF4	s_installed__Q215CPostProcessing17CFullscreenEffect	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 12 uses here, 12 there)
+0x802A4B04	moveAlpha$703	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 6 uses here, 7 there)
+0x802A4B08	doMoveAlpha$706	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 5 uses here, 6 there)
+0x802A4B28	s_FailedSoundReportsLeft	INFERRED	high	2026-12-26	counts down from 3 when a sound fails
+0x802A4B30	s_NormalCharactersReady	INFERRED	high	2026-12-26	NormalizeCharacter sets it after it fills NormalCharacters
+0x802A62C8	m_DebugPrinter__15CTextFileParser	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 4 uses here, 4 there)
+0x802A62D4	s_IsFirstReduce	INFERRED	high	2026-12-26	CActor::ReduceMemory clears it at the first call
+0x802A62D8	s_ReleasedAngularPhysics	INFERRED	high	2026-12-26	angular physics parts that were deleted because one was in reserve
+0x802A62DC	s_ReleasedDrawInfos	INFERRED	high	2026-12-26	draw informations that were deleted because one was in reserve
+0x802A6320	m_total_memory_size__16CRenderOptimizer	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 2 uses here, 2 there)
+0x802A6330	m_dynamic_cast_info__11CWaterActor	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x802A6338	m_DebugDrawOutlines__7CWidget	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x802A6340	s_nAnimsLoaded$1612	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 3 there)
+0x802A6348	gUncompressedAnimationCache	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 9 uses here, 6 there)
+0x802A6350	s_pReserveSpin	INFERRED	high	2026-12-26	the spin part that ActorSpecialties keeps for the next actor
+0x802A6354	s_pReserveBounce	INFERRED	high	2026-12-26	the bounce part that ActorSpecialties keeps for the next actor
+0x802A6358	s_pReserveDamage	INFERRED	high	2026-12-26	the damage part that ActorSpecialties keeps for the next actor
+0x802A635C	s_pReservePlatform	INFERRED	high	2026-12-26	the platform part that ActorSpecialties keeps for the next actor
+0x802A6360	s_pReserveAngularPhysics	INFERRED	high	2026-12-26	the angular physics part that ReduceMemory keeps for the next actor
+0x802A6364	s_pReserveDrawInfo	INFERRED	high	2026-12-26	the draw information that ReduceMemory keeps for the next actor
+0x802A636C	s_ReleasedSpins	INFERRED	high	2026-12-26	spin parts that were deleted because one was in reserve
+0x802A6370	s_ReleasedBounces	INFERRED	high	2026-12-26	bounce parts that were deleted because one was in reserve
+0x802A6374	s_ReleasedDamages	INFERRED	high	2026-12-26	damage parts that were deleted because one was in reserve
+0x802A63A4	m_OldNonCollidingFlags__14CBlendedCamera	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x802A63C4	m_OldNonCollidingFlags__15CCameraBehavior	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x802A6478	m_NonCollidingFaceFlags__15CollisionOctree	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x802A6480	m_DebugCountForRayOctreeCast__15CollisionOctree	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 8 uses here, 6 there)
+0x802A6488	m_DebugCountForRayFaceCast__15CollisionOctree	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x802A648C	m_DebugCountForEarlyOutRayCast__15CollisionOctree	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 4 there)
+0x802A6490	m_DebugCountForSphereFaceCast__15CollisionOctree	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x802A6494	m_DebugCountForEarlyOutSphereCast__15CollisionOctree	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 6 there)
+0x802A6498	m_DebugCountForSphereEdgeCheck__15CollisionOctree	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x802A649C	m_DebugCountForSphereVertexCheck__15CollisionOctree	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x802A64B8	NumberOfFacesWithoutProperNormal	PS2	high	2026-12-26	the same functions and value
+0x802A64C0	s_LanguageNames	INFERRED	high	2026-12-26	the names of the languages, compared with the option
+0x802A64E0	m_Messages__18CTimedDebugMessage	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 5 uses here, 5 there)
+0x802A64F0	SizeKey	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there, the same text "Size")
+0x802A64F4	StartKey	PS2	high	2026-12-26	the same text and the same order in the file as on PS2
+0x802A64F8	TimeKey	PS2	high	2026-12-26	the same text and the same order in the file as on PS2
+0x802A64FC	SampleKey	PS2	high	2026-12-26	the same text and the same order in the file as on PS2
+0x802A6500	RateKey	PS2	high	2026-12-26	the same text and the same order in the file as on PS2
+0x802A6504	StreamKey	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 1 of 3 runs, 1 uses here, 1 there, the same text "Stream")
+0x802A6508	BeginWithKey	PS2	high	2026-12-26	the same text and the same order in the file as on PS2
+0x802A650C	EndWithKey	PS2	high	2026-12-26	the same text and the same order in the file as on PS2
+0x802A6510	AbortWithKey	PS2	high	2026-12-26	the same text and the same order in the file as on PS2
+0x802A6514	BeginModeKey	PS2	high	2026-12-26	the same text and the same order in the file as on PS2
+0x802A6518	EndModeKey	PS2	high	2026-12-26	the same text and the same order in the file as on PS2
+0x802A651C	AbortModeKey	PS2	high	2026-12-26	the same text and the same order in the file as on PS2
+0x802A6520	DegreeKey	PS2	high	2026-12-26	the same text and the same order in the file as on PS2
+0x802A6524	MeterKey	PS2	high	2026-12-26	the same text and the same order in the file as on PS2
+0x802A6528	FallBehindKey	PS2	high	2026-12-26	the same text and the same order in the file as on PS2
+0x802A6668	s_pDebugAllocateFunction	INFERRED	high	2026-12-26	x_debug_malloc calls it; its first value is DefaultDebugAllocateFunction
+0x802A6670	s_pDumpFunction	INFERRED	high	2026-12-26	the dump of the heap calls it when it is set
+0x802A6674	s_pTerminateFunction	INFERRED	high	2026-12-26	the end of the heap calls it; VexxAllocator stores TerminateGameAllocator
+0x802A667C	AllowGrowth	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there)
+0x802A6690	NDonations	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 4 there)
+0x802A6768	g_sTimerTicksPerSecond	INFERRED	high	2026-12-26	bus clock / 4; its reciprocal is g_sOneOverTimerTicksPerSecond
+0x802A6778	s_SPUMemoryInitialized	INFERRED	high	2026-12-26	set after the first initialisation of the sound memory
+0x802A677C	s_TransfersToARAM	INFERRED	high	2026-12-26	number of transfers to the sound memory that run
+0x802A6780	s_TransfersFromARAM	INFERRED	high	2026-12-26	number of transfers from the sound memory that run
+0x802A678C	m_IRXPath__11AudioDriver	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 3 there); size 256 here, 255 on PS2: one byte of padding
+0x802A6894	pFilePtr$1117	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 8 uses here, 11 there)
+0x802A6898	BaseFileOffset$1120	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 8 uses here, 11 there)
+0x802A68A0	s_pStereoStreamBuffers	INFERRED	high	2026-12-26	memory of the stereo stream buffers
+0x802A68A4	s_pMonoStreamBuffers	INFERRED	high	2026-12-26	memory of the mono stream buffers
+0x802A68A8	s_StereoBuffersInUse	INFERRED	high	2026-12-26	one bit for each stereo stream buffer
+0x802A68AC	s_MonoBuffersInUse	INFERRED	high	2026-12-26	one bit for each mono stream buffer
+0x802A68B0	s_StereoBufferCount	INFERRED	high	2026-12-26	2: number of stereo stream buffers
+0x802A68B4	s_MonoBufferCount	INFERRED	high	2026-12-26	3: number of mono stream buffers
+0x802A68B8	gbHWInitialized	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 1 of 3 runs, 4 uses here, 4 there); size 4 here, 1 on PS2: bool has 4 bytes here
+0x802A68C0	s_MaxHardwarePan	INFERRED	high	2026-12-26	125: largest pan value of the hardware
+0x802A68C4	s_MinHardwarePan	INFERRED	high	2026-12-26	2: smallest pan value of the hardware
+0x802A68E8	__MIXVolumeTable	INFERRED	high	2026-12-26	mix.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree; the label also covers the objects after it
+0x802A74A8	__malloc_av_	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 16 uses here, 31 there)
+0x802A78B0	__malloc_current_mallinfo	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 9 uses here, 2 there)
+0x802A78D8	SuperTreeFileName	PS2	high	2026-12-26	the name of the super tree files, before the same neighbors; the text is "supertree%d.tre" here and "stree%d.tre" on PS2
+0x802A78E0	s_pLoadingScreen	INFERRED	high	2026-12-26	the loading screen object, made and deleted by CJinxedGame
+0x802A7904	TurokProportionalFontName$2953	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 3 there, the same text "Proportional.fnt")
+0x802A7908	OnScreenFontName$2959	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 3 there, the same text "onscreen.fnt")
+0x802A790C	TurokRegularFontName$2965	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 3 there, the same text "turokfont_regular.fnt")
+0x802A7938	BigLevelFileNames	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 1 uses here, 1 there); size 52 here, 48 on PS2: GameCube has one level more
+0x802A79B8	m_FlashMaterialNames__11CJinxedGame	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there); size 12 here, 8 on PS2: GameCube has 3 entries, PS2 2
+0x802A79C4	m_FlashMaterialIndices__11CJinxedGame	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there); size 12 here, 8 on PS2: GameCube has 3 entries, PS2 2
+0x802A79D8	vexx_memory_pool	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 9 uses here, 9 there)
+0x802A7A04	m_bPlayerCanUseFlyMode__13CPlayerObject	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x802A7B90	s_ButtonPicturesLoaded	INFERRED	high	2026-12-26	1 when the pictures of the buttons are loaded
+0x802A7BB0	ENTERED_RING$733	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there, the same text "Entered")
+0x802A7BB4	EXITED_RING$736	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there, the same text "Exited")
+0x802A7BB8	START_MUMMYBALL_FADEIN$947	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "StartFadeIn")
+0x802A7BC0	FADE_IN$1102	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "FadeIn")
+0x802A7BC4	FADE_OUT$1105	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "FadeOut")
+0x802A7BC8	FADE_IN$1624	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "FadeIn")
+0x802A7BCC	FADE_OUT$1627	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "FadeOut")
+0x802A7BD0	PLAY_HITGROUND_SOUNDS_CAUSE_NAME$1969	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "hitg")
+0x802A7BDC	ENTERED_RING$1303	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 3 there, the same text "Entered")
+0x802A7BE0	EXITED_RING$1306	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 3 there, the same text "Exited")
+0x802A7C04	PUNCHED_PLAYER$2461	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "PunchedPlayer")
+0x802A7C08	RELEASE_PLAYER$2464	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "ReleasePlayer")
+0x802A7C10	PLAYER_THROW_VELOCITY_CAUSE_NAME$2474	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "GivePlayerThrowVelocity")
+0x802A7C14	THROW_PLAYER_CAUSE_NAME$2477	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "ThrowPlayer")
+0x802A7C18	RESTORE_USER_CONTROL_CAUSE_NAME$2483	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "RestoreUserControl")
+0x802A7C1C	REMOVE_USER_CONTROL_CAUSE_NAME$2490	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "RemoveUserControl")
+0x802A7C6C	MONSTERYABU_NAME$2576	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "MONSTERYABU")
+0x802A7C70	DARKYABU2_NAME$2579	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "DarkYabu2")
+0x802A7C74	YABU_MEDALLION_NAME$2582	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "YabuMedallion")
+0x802A7C7C	USER_SKIPPED_PAST_CUTSCENE2$2673	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "skipcut2")
+0x802A7C88	FIREBALL_HOTPOINT_NAME$3408	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "inhale")
+0x802A7C8C	VEXX_HIT_MEDALLION$3900	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "VexxHitMedallion")
+0x802A7C90	LAUNCH_FIREBALL$3903	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "LaunchFireball")
+0x802A7C94	LAUNCH_FIREBALL_CAUSE_NAME$3921	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "throw")
+0x802A7C98	HEAD_COLLISION_SPHERE$4054	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "Head")
+0x802A7CA0	YABU_KILLED_CAUSE_NAME$5387	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "YabuKilled")
+0x802A7CA4	PILLAR1_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there, the same text "pillar1")
+0x802A7CA8	PILLAR2_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there, the same text "pillar2")
+0x802A7CAC	PILLAR3_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there, the same text "pillar3")
+0x802A7CB0	PILLAR4_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there, the same text "pillar4")
+0x802A7CB4	PILLAR5_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there, the same text "pillar5")
+0x802A7CB8	PILLAR6_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there, the same text "pillar6")
+0x802A7CBC	PILLAR_POINT1_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there, the same text "PillarPoint1")
+0x802A7CC0	PILLAR_POINT2_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there, the same text "PillarPoint2")
+0x802A7CC4	PILLAR_POINT3_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there, the same text "PillarPoint3")
+0x802A7CC8	PILLAR_POINT4_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there, the same text "PillarPoint4")
+0x802A7CCC	PILLAR_POINT5_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there, the same text "PillarPoint5")
+0x802A7CD0	PILLAR_POINT6_ACTOR_NAME__Q26Bosses18@unnamed@Yabu_cpp@	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there, the same text "PillarPoint6")
+0x802A7CD4	TARGET_PILLAR_POINT__Q26Bosses18@unnamed@Yabu_cpp@	PS2	high	2026-12-26	the only PS2 object with the text "pillarpoint"; the same function
+0x802A7CE8	BIGFIREBALL_ACTOR_NAME$5866	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "big1"); size 8 here, 4 on PS2: with the padding
+0x802A7CF0	LIGHTNING_CAUSE_NAME$1274	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "Electricute")
+0x802A7DC8	SPAWN_MINIGOOBEAST_CAUSE$1008	PS2	high	2026-12-26	the only PS2 object with the text "SpawnMiniGooBeast"
+0x802A7DD4	INHIBIT_PLAYER_CAUSE_NAME$791	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "AttachToPlayer")
+0x802A7DDC	PLAYER_ON_FLOOR$1173	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "Floor")
+0x802A7DE0	APPROACH_REGION_ENTERED$1176	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "Approach: Entered")
+0x802A7DE4	APPROACH_REGION_EXITED$1179	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "Approach: Exited")
+0x802A7DE8	JUMP_REGION_ENTERED$1182	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "Jump: Entered")
+0x802A7DEC	JUMP_REGION_EXITED$1185	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "Jump: Exited")
+0x802A7DF0	CUTSCENE_STARTED$1188	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "intro_cinema")
+0x802A7E04	GRABBED_PLAYER$1138	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "GrabbedPlayer")
+0x802A7E08	THROW_PLAYER$1141	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 2 there, the same text "ThrowPlayer")
+0x802A7E10	FADEOUT_NORMAL_CAUSE_NAME__21@unnamed@Whisper_cpp@	PS2	high	2026-12-26	the only PS2 object with the text "Vanish"; between its neighbors
+0x802A7E14	FADEOUT_FAST_CAUSE_NAME__21@unnamed@Whisper_cpp@	PS2	high	2026-12-26	the only PS2 object with the text "VanishFast"; between its neighbors
+0x802A7E30	moveAlpha$906	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 6 uses here, 7 there)
+0x802A7E34	doMoveAlpha$909	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 5 uses here, 6 there)
+0x802A7E40	s_pFrameStore	INFERRED	high	2026-12-26	the frame store that all effects share
+0x802A7E50	s_QuadCount	INFERRED	high	2026-12-26	counts the quads that RenderParticleList draws, set to 0 after a frame
+0x802A7E60	s_DeferredRenderCalls	INFERRED	high	2026-12-26	counts the calls of DeferredRender
+0x802A7E70	s_IndirectStageActive	INFERRED	high	2026-12-26	1 while an indirect texture stage is set
+0x802A7E74	s_StageModes	INFERRED	high	2026-12-26	the mode of each of the 16 texture stages
+0x802A7EB4	s_TevStageNumbers	INFERRED	high	2026-12-26	the numbers of GX_TEVSTAGE0 to GX_TEVSTAGE15
+0x802A7EF4	s_TexMapNumbers	INFERRED	high	2026-12-26	the numbers of GX_TEXMAP0 to GX_TEXMAP7
+0x802A7F14	s_TexCoordNumbers	INFERRED	high	2026-12-26	the numbers of GX_TEXCOORD0 to GX_TEXCOORD7
+0x802A7F34	s_TexMatrixNumbers	INFERRED	high	2026-12-26	the numbers of GX_TEXMTX0 to GX_TEXMTX9
+0x802A7F5C	s_PostTexMatrixNumbers	INFERRED	high	2026-12-26	the numbers of GX_DTTMTX0 to GX_DTTMTX9
+0x802A7FA0	s_MPEGInitialized	INFERRED	high	2026-12-26	1 after MPEG_Init
+0x802A7FA4	s_MovieLoaded	INFERRED	high	2026-12-26	1 between MPEG_Load and MPEG_Unload
+0x802A7FA8	s_MovieX	INFERRED	high	2026-12-26	left edge that MPEG_Frame gives to THPPlayerDraw
+0x802A7FAC	s_MovieY	INFERRED	high	2026-12-26	top edge that MPEG_Frame gives to THPPlayerDraw
+0x802A7FB0	s_MovieBufferSize	INFERRED	high	2026-12-26	the result of THPPlayerMemorySize
+0x802A7FB4	s_pMovieBuffer	INFERRED	high	2026-12-26	the memory that THPPlayerSetBuffer gets
+0x802A7FB8	s_DrawResult	INFERRED	high	2026-12-26	the result of THPPlayerDraw
+0x802A7FBC	s_StartMovieSound	INFERRED	high	2026-12-26	1 until MPEG_Frame starts the sound
+0x802A7FC0	s_FrameRetrace	INFERRED	high	2026-12-26	the retrace count at the start of MPEG_Frame
+0x802A7FC8	s_MovieVolume	INFERRED	high	2026-12-26	the volume that MPEG_SetVolume got
+0x802A7FCC	s_SetVolumePending	INFERRED	high	2026-12-26	1 until MPEG_Frame sets the volume again
+0x802A7FD0	s_MovieWidth	INFERRED	high	2026-12-26	drawn width; 0 means the width of the movie
+0x802A7FD4	s_MovieHeight	INFERRED	high	2026-12-26	drawn height
+0x802A80D8	s_THPInitialized	INFERRED	high	2026-12-26	1 after THPPlayerInit
+0x802A80DC	s_pOldAIDCallback	INFERRED	high	2026-12-26	the sound callback before the movie player
+0x802A80FC	hasGeneratedPoints$3400	PS2	high	2026-12-26	set to 1 after the points of the dome are made, in the same function; size 4 here, 1 on PS2: bool has 4 bytes here
+0x802A8108	s_pClassname__15CSnapshotEffect	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there, the same text "SnapshotEffect")
+0x802D5E10	s_BackColor	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x802D5E9C	s_FrameBuffer	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x802D5EBC	s_English	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x802D5EE4	s_French	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x802D5F0C	s_Spanish	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x802D5F34	s_Italian	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x802D5F5C	s_German	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x802D5F8C	s_Mode	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x802D5F90	s_2DClipL	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 3 uses here, 1 there)
+0x802D5F94	s_2DClipT	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 3 uses here, 1 there)
+0x802D5F98	s_2DClipR	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 3 uses here, 1 there)
+0x802D5F9C	s_2DClipB	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 3 uses here, 1 there)
+0x802D5FD0	s_Line	INFERRED	high	2026-12-26	static of GC_Engine.cpp; the source defines it by this name
+0x802D60D0	s_FontBMP	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 4 uses here, 5 there)
+0x802D6168	s_PadStatus	INFERRED	high	2026-12-26	the source declares it by this name
+0x802D6198	s_PadState	INFERRED	high	2026-12-26	the source declares it by this name
+0x802E64C0	s_pFileList	INFERRED	high	2026-12-26	the source declares it by this name
+0x802E64C4	s_pAsyncRequestList	INFERRED	high	2026-12-26	the source declares it by this name
+0x802E64C8	s_AsyncFileInfo	INFERRED	high	2026-12-26	the source declares it by this name
+0x802E6508	s_PS2FrameTiming	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 7 uses here, 8 there)
+0x802E7928	s_StorageSize	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 4 uses here, 4 there)
+0x802E7AE8	s_WorldMatrix1	INFERRED	high	2026-12-26	the first matrix that DRAW sets, multiplied into the product
+0x802E7B28	s_WorldMatrix2	INFERRED	high	2026-12-26	the second matrix that DRAW sets
+0x802E7B68	s_DrawColor	INFERRED	high	2026-12-26	the color of the drawn objects, white at first
+0x802E7B74	s_SavedViewportL	INFERRED	high	2026-12-26	the viewport, kept while a rectangle is drawn
+0x802E7B78	s_SavedViewportT	INFERRED	high	2026-12-26	the viewport, kept while a rectangle is drawn
+0x802E7B7C	s_SavedViewportW	INFERRED	high	2026-12-26	the viewport, kept while a rectangle is drawn
+0x802E7B80	s_SavedViewportH	INFERRED	high	2026-12-26	the viewport, kept while a rectangle is drawn
+0x802E7B90	QStackZEnable	PS2	high	2026-12-26	the same place among 18 state stacks of both builds; the sizes agree (44 bytes, 16 for the alpha reference)
+0x802E7BBC	QStackZWriteEnable	PS2	high	2026-12-26	the same place among 18 state stacks of both builds; the sizes agree (44 bytes, 16 for the alpha reference)
+0x802E7BE8	QStackZFunc	PS2	high	2026-12-26	the same place among 18 state stacks of both builds; the sizes agree (44 bytes, 16 for the alpha reference)
+0x802E7C14	QStackAlphaTestFunc	PS2	high	2026-12-26	the same place among 18 state stacks of both builds; the sizes agree (44 bytes, 16 for the alpha reference)
+0x802E7C40	QStackAlphaTestEnable	PS2	high	2026-12-26	the same place among 18 state stacks of both builds; the sizes agree (44 bytes, 16 for the alpha reference)
+0x802E7C6C	QStackAlphaTestRef	PS2	high	2026-12-26	the same place among 18 state stacks of both builds; the sizes agree (44 bytes, 16 for the alpha reference)
+0x802E7C7C	QStackAlphaBlendEnable	PS2	high	2026-12-26	the same place among 18 state stacks of both builds; the sizes agree (44 bytes, 16 for the alpha reference)
+0x802E7CA8	QStackAlphaBlendFunc	PS2	high	2026-12-26	the same place among 18 state stacks of both builds; the sizes agree (44 bytes, 16 for the alpha reference)
+0x802E7CD4	QStackCullMode	PS2	high	2026-12-26	the same place among 18 state stacks of both builds; the sizes agree (44 bytes, 16 for the alpha reference)
+0x802E7D00	QStackBackfaceWinding	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x802E7D2C	QStackDitherEnable	PS2	high	2026-12-26	the same place among 18 state stacks of both builds; the sizes agree (44 bytes, 16 for the alpha reference)
+0x802E7D58	QStackShadeMode	PS2	high	2026-12-26	the same place among 18 state stacks of both builds; the sizes agree (44 bytes, 16 for the alpha reference)
+0x802E7D84	QStackFogEnable	PS2	high	2026-12-26	the same place among 18 state stacks of both builds; the sizes agree (44 bytes, 16 for the alpha reference)
+0x802E7DB0	QStackFogType	PS2	high	2026-12-26	the same place among 18 state stacks of both builds; the sizes agree (44 bytes, 16 for the alpha reference)
+0x802E7DDC	QStackFogColor	PS2	high	2026-12-26	the same place among 18 state stacks of both builds; the sizes agree (44 bytes, 16 for the alpha reference)
+0x802E7E08	QStackFogStart	PS2	high	2026-12-26	the same place among 18 state stacks of both builds; the sizes agree (44 bytes, 16 for the alpha reference)
+0x802E7E34	QStackFogEnd	PS2	high	2026-12-26	the same place among 18 state stacks of both builds; the sizes agree (44 bytes, 16 for the alpha reference)
+0x802E7E60	QStackGlobalAlpha	PS2	high	2026-12-26	the same place among 18 state stacks of both builds; the sizes agree (44 bytes, 16 for the alpha reference)
+0x802E7E90	__AXStackHead	INFERRED	high	2026-12-26	AXAlloc.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x802E7F10	__AXStackTail	INFERRED	high	2026-12-26	AXAlloc.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x802E7FA0	__AXBufferAuxA	INFERRED	high	2026-12-26	AXAux.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x802E9620	__AXBufferAuxB	INFERRED	high	2026-12-26	AXAux.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x802EACA0	__AXCommandList	INFERRED	high	2026-12-26	AXCL.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x802EB2A0	__AXOutBuffer	INFERRED	high	2026-12-26	AXOut.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree; the label also covers the objects after it
+0x802EBA58	__AXDSPTask	INFERRED	high	2026-12-26	AXOut.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree; the label also covers the objects after it
+0x802EFAC0	__AXStudio	INFERRED	high	2026-12-26	AXSPB.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x802EFB00	__AXPB	INFERRED	high	2026-12-26	AXVPB.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree; the label also covers the objects after it
+0x80300F00	__CARDBlock	INFERRED	high	2026-12-26	CARDBios.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80301120	__CARDDiskNone	INFERRED	high	2026-12-26	CARDBios.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80302140	tmpBuffer	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803021C0	DummyCommandBlock	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree; the label also covers the objects after it
+0x80302218	WaitingQueue	INFERRED	high	2026-12-26	dvdqueue.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80302238	bb2Buf	INFERRED	high	2026-12-26	fstload.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803022A8	CommandList	INFERRED	high	2026-12-26	dvdlow.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree; the label also covers the objects after it
+0x80302310	AlarmForTimeout	INFERRED	high	2026-12-26	dvdlow.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree; the label also covers the objects after it
+0x80302378	Ecb	INFERRED	high	2026-12-26	EXIBios.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803029C0	DriveInfo	INFERRED	high	2026-12-26	OS.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree; the label also covers the objects after it
+0x80302A10	__OSErrorTable	INFERRED	high	2026-12-26	OSError.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80302A60	Scb	INFERRED	high	2026-12-26	OSRtc.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80302AB8	RunQueue	STRING	high	2026-12-26	a check text of the same file names it: "Failed RunQueue[prio].head != NULL"; OSThread.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree; the label also covers the objects after it
+0x803034D0	Origin	INFERRED	high	2026-12-26	Pad.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree; the label also covers the objects after it
+0x80303630	TypeTime	INFERRED	high	2026-12-26	SIBios.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80303650	XferTime	INFERRED	high	2026-12-26	SIBios.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803036B0	RDSTHandler	INFERRED	high	2026-12-26	SIBios.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree; the label also covers the objects after it
+0x80303710	regs	INFERRED	high	2026-12-26	vi.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80303788	shdwRegs	INFERRED	high	2026-12-26	vi.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80303800	HorVer	INFERRED	high	2026-12-26	vi.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80303A34	CompiledAtiPrefixLength	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x80303A38	SharedStaticActorList	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 12 uses here, 5 there)
+0x80303A44	SharedStaticSpecialActorList	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 8 uses here, 10 there)
+0x80303A50	s_SharedStaticActorStorage	INFERRED	high	2026-12-26	room for 3000 pointers of SharedStaticActorList
+0x80306930	s_SharedStaticSpecialActorStorage	INFERRED	high	2026-12-26	room for 1000 pointers of SharedStaticSpecialActorList
+0x80307900	lastCamPos$711	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 3 uses here, 6 there)
+0x8030790C	init$712	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x80307910	lastCamRot$714	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 3 there)
+0x8030791C	init$715	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x803081FC	SpawnVars$1470	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 3 there)
+0x8030821C	init$1472	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x80308248	g_v3Zero	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 3 there)
+0x80308254	g_spParticleMoving	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 5 uses here, 4 there)
+0x80309C01	Neil	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 13 uses here, 13 there); size 8 here, 1 on PS2: the label also covers the unread bytes after it
+0x80309C09	Steve	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 2 uses here, 2 there); size 3 here, 1 on PS2: the label also covers the unread bytes after it
+0x80309C0C	Bruce	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 10 uses here, 10 there); size 10 here, 1 on PS2: the label also covers the unread bytes after it
+0x80309C17	DebugGameLinks	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there); size 9 here, 1 on PS2: the label also covers the unread bytes after it
+0x80309DE0	g_RealTimeProfiler	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 3 uses here, 5 there)
+0x80309E58	init$12676	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x80309E90	init$12691	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x80309E94	Default$12723	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there); size 64 here, 60 on PS2: the class is 4 bytes larger here
+0x80309ED4	init$12724	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x80309ED8	Default$12765	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there); size 28 here, 24 on PS2: the class is 4 bytes larger here
+0x80309EF4	init$12766	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x80309EF8	NoAngularPhysics$12779	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there); size 124 here, 120 on PS2: the class is 4 bytes larger here
+0x80309F74	init$12780	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x80309F78	Color$20045	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 3 uses here, 6 there)
+0x80309F84	init$20046	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8030A008	ZeroRotations	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 3 there)
+0x8030A014	UpdateState	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 19 uses here, 62 there)
+0x8030A040	Cosine_SlopeToConsiderWall	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 1 there)
+0x8030A044	Cosine_SlopeToConsiderCeiling	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 1 there)
+0x8030A058	MAX_DELTA_VARIANCE_PER_FRAME$995	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8030A05C	init$996	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8030A060	m_LightningManager__10CLightning	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 4 uses here, 6 there); size 20 here, 12 on PS2: the list class is larger here
+0x8030A074	PARTICLE_SCALE__27@unnamed@LightningBolt_cpp@	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8030A080	PARTICLE_OFFSET__27@unnamed@LightningBolt_cpp@	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x8030A08C	PARTICLE_ROTATION__27@unnamed@LightningBolt_cpp@	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x8030A0A8	m_DebugOutlineColor__7CWidget	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there); size 1 here, 4 on PS2: dtk splits the color after its first byte
+0x8030A0AC	White	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 8 there); size 1 here, 4 on PS2: dtk splits the color after its first byte
+0x8030A0B0	NoColor	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there); size 1 here, 4 on PS2: dtk splits the color after its first byte
+0x8030A0C4	vCHASE_CAMERA_TARGET_PLAYER_RELATIVE	PS2	high	2026-12-26	12 bytes, directly before the next object and the parameters object, as on PS2
+0x8030A0D0	vCAMERA_FIRSTPERSON_OFFSET_FROM_PLAYER_ROOT	PS2	high	2026-12-26	12 bytes, directly before the parameters object, as on PS2
+0x8030A0DC	FreeFollowCamBehParameters	PS2	high	2026-12-26	the parameters object of 56 bytes that the constructor fills; symbols.txt splits it into several labels up to 0x8030A113
+0x8030A114	m_MemoryUsedByAll__16CCollisionOctree	PS2	medium	2026-12-26	the only object of the class that sums the memory of all octrees; 32 bytes here with the padding, 28 on PS2
+0x8030A974	SingleStep__13DebugSettings	PS2	high	2026-12-26	the same place in the row of DebugSettings objects; the same size
+0x8030A980	Players__13DebugSettings	PS2	high	2026-12-26	the same place in the row of DebugSettings objects; the same size
+0x8030A984	ScreenCapture__13DebugSettings	PS2	high	2026-12-26	the same place in the row of DebugSettings objects; the same size
+0x8030A998	Narrative__13DebugSettings	PS2	high	2026-12-26	the same place in the row of DebugSettings objects; the same size
+0x8030A9B4	Miscellaneous__13DebugSettings	PS2	medium	2026-12-26	the same place in the row of DebugSettings objects; 32 bytes here, 24 on PS2 (more switches)
+0x8030A9D4	ActorCostProfile__13DebugSettings	PS2	high	2026-12-26	the same place in the row of DebugSettings objects; the same size
+0x8030A9E8	MaterialCostProfile__13DebugSettings	PS2	high	2026-12-26	the same place in the row of DebugSettings objects; the same size
+0x8030AA00	SoundProfileSettings__13DebugSettings	PS2	high	2026-12-26	the same place in the row of DebugSettings objects; the same size
+0x8030AA04	ParticleProfileSettings__13DebugSettings	PS2	medium	2026-12-26	the same place in the row of DebugSettings objects; 52 bytes here, 32 on PS2 (more switches)
+0x8030AABC	StaticMeshCounter__13GameProfiling	PS2	high	2026-12-26	the same place in the row of GameProfiling counters; the same size
+0x8030AAD0	StaticMeshCulledCounter__13GameProfiling	PS2	high	2026-12-26	the same place in the row of GameProfiling counters; the same size
+0x8030AAE4	DynamicMeshCounter__13GameProfiling	PS2	high	2026-12-26	the same place in the row of GameProfiling counters; the same size
+0x8030AAF8	PolygonCounter__13GameProfiling	PS2	high	2026-12-26	the same place in the row of GameProfiling counters; the same size
+0x8030AB0C	QuagmireDrawCounter__13GameProfiling	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x8030AB20	SimpleShadowsRenderedCounter__13GameProfiling	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x8030AB34	SimpleShadowsCulledCounter__13GameProfiling	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x8030AB48	MemberProperties__12CPerformance	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x8030AD54	LowMemTail	STRING	high	2026-12-26	DumpInfo prints it as "LowMemTail  = %lu"
+0x8030AEF0	sAsyncReads	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 4 there); size 16 here, 12 on PS2: the list class is larger here
+0x8030B334	s_FirstFreeARAM	INFERRED	high	2026-12-26	first free address of the sound memory
+0x8030B338	s_FreeARAMBytes	INFERRED	high	2026-12-26	free bytes of the sound memory
+0x8030B3D8	init$948	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031B790	__MIXChannel	INFERRED	high	2026-12-26	mix.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031CFA0	TurokProportionalFontNameLength$2956	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 2 uses here, 2 there)
+0x8031CFA4	init$2957	PS2	high	2026-12-26	flag of TurokProportionalFontNameLength$2956
+0x8031CFA8	OnScreenFontNameLength$2962	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 2 uses here, 2 there)
+0x8031CFAC	init$2963	PS2	high	2026-12-26	flag of OnScreenFontNameLength$2962
+0x8031CFB0	TurokRegularFontNameLength$2968	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 2 uses here, 2 there)
+0x8031CFB4	init$2969	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031CFC0	s_FlashMaterials	INFERRED	high	2026-12-26	3 materials, made from m_FlashMaterialNames
+0x8031CFD8	s_FlashMaterialIndices	INFERRED	high	2026-12-26	3 materials, made from m_FlashMaterialIndices
+0x8031CFF0	s_LoadingScreenTime	INFERRED	high	2026-12-26	time since the last frame of the loading screen
+0x8031CFF8	s_LastLoadingScreenUpdate	INFERRED	high	2026-12-26	time of the last update of the loading screen
+0x8031D000	s_LoadingScreenFrame	INFERRED	high	2026-12-26	counts the frames of the loading screen
+0x8031D018	s_VersionDate	INFERRED	high	2026-12-26	the text "mmdd" of the build
+0x8031D020	s_VersionTime	INFERRED	high	2026-12-26	the text "hh:mm" of the build
+0x8031D02C	s_VersionText	INFERRED	high	2026-12-26	the finished version text
+0x8031D094	DefaultSound$2138	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 3 uses here, 3 there); size 28 here, 24 on PS2: the class is 4 bytes larger here
+0x8031D0B0	init$2139	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 3 there)
+0x8031D0D8	vP1StartOffset$17436	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 3 there)
+0x8031D0E4	init$17437	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031D0E8	vP1EndOffset$17439	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 3 uses here, 4 there)
+0x8031D0F4	init$17440	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031D0F8	vP2StartOffset$17442	PS2	high	2026-12-26	static of CanPullupFromLedge, between its neighbors that are paired by code
+0x8031D104	init$17443	PS2	high	2026-12-26	static of CanPullupFromLedge, between its neighbors that are paired by code
+0x8031D108	vP2EndOffset$17445	PS2	high	2026-12-26	static of CanPullupFromLedge, between its neighbors that are paired by code
+0x8031D114	init$17446	PS2	high	2026-12-26	static of CanPullupFromLedge, between its neighbors that are paired by code
+0x8031D118	vP3StartOffset$17448	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 4 uses here, 6 there)
+0x8031D124	init$17449	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031D128	vP3EndOffset$17451	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 4 uses here, 6 there)
+0x8031D134	init$17452	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031E748	ARRIVAL_DISTANCE_SQUARED$1007	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031E74C	init$1008	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EAB0	s_CameraPool	INFERRED	high	2026-12-26	the block pool that CJinxedCamera::operator new uses
+0x8031EAC4	MIN_DISTANCE_SQUARED_FOR_LOCKON$1675	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EAC8	init$1676	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EACC	MAX_PLAYER_FACING$1680	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EAD0	init$1681	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EADC	CLOSE_RANGE_ATTACK_DIST_SQRD$1526	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EAE0	init$1527	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 1 of 3 runs, 2 uses here, 2 there)
+0x8031EAE4	ANGLE_FACING_AWAY_FROM_CENTER$1610	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EAE8	init$1611	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 2 uses here, 2 there)
+0x8031EAF0	init$2842	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EB08	MIN_DISTANCE_SQUARED_FOR_CUTOFF$4150	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EB0C	init$4151	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EB10	EVADE_DISTANCE_SQUARED$4343	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EB14	init$4344	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EB20	MAX_DISTANCE_SQUARED_FROM_CITADEL$5215	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EB24	init$5216	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EB28	MAX_COSINE_FOR_SLASH_HITBACK$5367	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EB2C	init$5368	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EB30	MIN_COSINE_FOR_SLASH_HITBACK$5372	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EB34	init$5373	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EB54	DISAPPEAR_DISTANCE_SQRD__Q26Bosses18@unnamed@Yabu_cpp@	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x8031EB78	MIN_DISTANCE_SQUARED_TO_BUDDY$820	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EB7C	init$821	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EB8C	LIGHTNING_PLAYER_DAMAGE_RADIUS_SQRD__22@unnamed@BlastBug_cpp@	PS2	medium	2026-12-26	directly after LIGHTNING_DAMAGE_RADIUS_SQRD, and no function but the initializer uses it, in both builds
+0x8031EB94	MAX_ELECTRICAL_ACTIVATION_DISTANCE_SQUARED__22@unnamed@BlastBug_cpp@	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x8031EB9C	ATTACK_DISTANCE_SQRD$876	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EBA0	init$877	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EBA4	MaxVelocityAdjustmentMagnitude$2202	PS2	high	2026-12-26	static of the same function, the same value
+0x8031EBA8	init$2203	PS2	high	2026-12-26	flag of MaxVelocityAdjustmentMagnitude$2202
+0x8031EBB4	MAX_JUMP_DIST_SQRD$872	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 3 uses here, 3 there)
+0x8031EBB8	init$873	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EBBC	MIN_DIST_SQRD_FOR_JUMP$875	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EBC0	init$876	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EBC4	MIN_PLAYER_MOVING_VELOCITY$892	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EBC8	init$893	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EBCC	RESUME_ATTACK_DIST_SQRD$1382	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EBD0	init$1383	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EBE8	DistanceAheadToStart$987	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EBEC	init$988	PS2	high	2026-12-26	flag of DistanceAheadToStart$987
+0x8031EBF0	DistanceDownToCheck$991	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EBF4	init$992	PS2	high	2026-12-26	flag of DistanceDownToCheck$991
+0x8031EC00	ATTACK_DISTANCE_SQRD__24@unnamed@HobbleTrod_cpp@	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x8031EC10	DETACH_DISTANCE_SQRD__24@unnamed@HobbleTrod_cpp@	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there)
+0x8031EC14	MAX_ATTACK_COSINE_ANGLE$718	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC18	init$719	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC1C	MIN_FACING_ANGLE_COSINE$912	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC20	init$913	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC34	MIN_COSINE_FOR_CHARGE$755	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC38	init$756	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC3C	MIN_COSINE_FOR_MISS$870	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC40	init$871	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC44	ATTACK_AGAIN_ANGLE$921	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC48	init$922	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC5C	MAX_JUMP_DIST_SQRD$900	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC60	init$901	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC64	MIN_FACING$903	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC68	init$904	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC6C	HIDE_DISTANCE_SQUARED$1428	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC70	init$1429	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC74	MIN_SAFE_DISTANCE_TO_PLAYER_SQRD$1569	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC78	init$1570	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC7C	MAX_FACING$1641	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC80	init$1642	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC94	MAX_ATTACK_COSINE_ANGLE$983	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC98	init$984	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EC9C	MAX_ATTACK_RANGE$1487	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031ECA0	init$1488	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031ECAC	RadiusSquared$877	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 4 uses here, 4 there)
+0x8031ECB0	init$878	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031ECB4	RampUpDuration$893	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031ECB8	init$894	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031ECCC	MAX_ATTACK_COSINE_ANGLE$1110	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031ECD0	init$1111	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031ECF4	m_YAxis__12CWallClimber	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 4 uses here, 3 there)
+0x8031ED34	lastCamPos$914	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 3 uses here, 6 there)
+0x8031ED40	init$907	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031ED44	lastCamRot$917	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 3 there)
+0x8031ED50	init$910	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031ED70	s_pCurrentSwoosh	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 2 there)
+0x8031EF20	s_THPReadBuffer	INFERRED	high	2026-12-26	the last bytes that were read from the movie
+0x8031EF60	s_THPSoundBuffers	INFERRED	high	2026-12-26	two sound buffers of the movie player
+0x8031F460	s_THPSoundBufferIndex	INFERRED	high	2026-12-26	the sound buffer in use
+0x8031F484	BindRotation	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 2 uses here, 4 there)
+0x8031F494	way_down$1011	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 3 uses here, 4 there)
+0x8031F4A0	init$1012	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 2 uses here, 2 there)
+0x8031F4A4	points$3396	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 4 uses here, 4 there); size 16 here, 12 on PS2: 16 bytes with the padding
+0x8031F4B4	distanceToCamera$3559	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 6 uses here, 7 there); size 16 here, 12 on PS2: 16 bytes with the padding
+0x8031F4C4	s_FreeFollowCameraPool	INFERRED	high	2026-12-26	the block pool of the behaviors of the free camera
+0x8031FE60	__CARDVendorID	INFERRED	high	2026-12-26	CARDMount.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031FE80	autoInvalidation	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031FED0	FirstRead	INFERRED	high	2026-12-26	dvdlow.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031FF30	GXTexMode0Ids	INFERRED	high	2026-12-26	GXTexture.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031FF38	GXTexMode1Ids	INFERRED	high	2026-12-26	GXTexture.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031FF40	GXTexImage0Ids	INFERRED	high	2026-12-26	GXTexture.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031FF48	GXTexImage1Ids	INFERRED	high	2026-12-26	GXTexture.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031FF50	GXTexImage2Ids	INFERRED	high	2026-12-26	GXTexture.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031FF58	GXTexImage3Ids	INFERRED	high	2026-12-26	GXTexture.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031FF60	GXTexTlutIds	INFERRED	high	2026-12-26	GXTexture.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031FF68	GX2HWFiltConv	INFERRED	high	2026-12-26	GXTexture.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031FF78	Unit01	INFERRED	high	2026-12-26	mtx.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031FF80	__OSCurrHeap	INFERRED	high	2026-12-26	OSAlloc.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031FF88	__OSArenaLo	INFERRED	high	2026-12-26	OSArena.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031FF98	FontEncode	INFERRED	high	2026-12-26	OSFont.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031FFA8	ResettingChan	INFERRED	high	2026-12-26	Pad.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031FFAC	XPatchBits	INFERRED	high	2026-12-26	Pad.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031FFB0	AnalogMode	INFERRED	high	2026-12-26	Pad.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031FFB4	Spec	INFERRED	high	2026-12-26	Pad.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031FFBC	CmdReadOrigin	INFERRED	high	2026-12-26	Pad.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8031FFC0	CmdCalibrate	INFERRED	high	2026-12-26	Pad.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803201C0	__malloc_trim_threshold	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 1 uses here, 1 there); size 4 here, 8 on PS2: PS2 long has 8 bytes
+0x803201C4	__malloc_top_pad	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 1 of 3 runs, 2 uses here, 1 there); size 4 here, 8 on PS2: PS2 long has 8 bytes
+0x803201C8	__malloc_sbrk_base	PS2	high	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 3 of 3 runs, 4 uses here, 1 there)
+0x803201CC	__malloc_max_sbrked_mem	INFERRED	high	2026-12-26	name of newlib; the malloc of the C library keeps the largest heap size here
+0x803201D0	__malloc_max_total_mem	INFERRED	high	2026-12-26	name of newlib; the malloc of the C library keeps the largest total size here
+0x80320298	__AXCallbackStack	INFERRED	high	2026-12-26	AXAlloc.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202A0	__AXCallbackAuxA	INFERRED	high	2026-12-26	AXAux.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202A4	__AXCallbackAuxB	INFERRED	high	2026-12-26	AXAux.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202A8	__AXContextAuxA	INFERRED	high	2026-12-26	AXAux.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202AC	__AXContextAuxB	INFERRED	high	2026-12-26	AXAux.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202B0	__AXAuxADspWrite	INFERRED	high	2026-12-26	AXAux.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202B4	__AXAuxADspRead	INFERRED	high	2026-12-26	AXAux.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202B8	__AXAuxBDspWrite	INFERRED	high	2026-12-26	AXAux.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202BC	__AXAuxBDspRead	INFERRED	high	2026-12-26	AXAux.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202C0	__AXAuxDspWritePosition	INFERRED	high	2026-12-26	AXAux.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202C4	__AXAuxDspReadPosition	INFERRED	high	2026-12-26	AXAux.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202C8	__AXAuxDspWritePositionDpl2	INFERRED	high	2026-12-26	AXAux.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202CC	__AXAuxDspReadPositionDpl2	INFERRED	high	2026-12-26	AXAux.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202D0	__AXAuxCpuReadWritePosition	INFERRED	high	2026-12-26	AXAux.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202D8	__AXCommandListPosition	INFERRED	high	2026-12-26	AXCL.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202DC	__AXClWrite	INFERRED	high	2026-12-26	AXCL.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202E0	__AXCommandListCycles	INFERRED	high	2026-12-26	AXCL.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202E4	__AXCompressor	INFERRED	high	2026-12-26	AXCL.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202E8	__AXClMode	INFERRED	high	2026-12-26	AXCL.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202F0	__AXOutFrame	INFERRED	high	2026-12-26	AXOut.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202F4	__AXOutDspReady	INFERRED	high	2026-12-26	AXOut.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803202F8	__AXOsTime	INFERRED	high	2026-12-26	AXOut.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320300	__AXUserFrameCallback	INFERRED	high	2026-12-26	AXOut.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320304	__AXDSPInitFlag	INFERRED	high	2026-12-26	AXOut.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320308	__AXDSPDoneFlag	INFERRED	high	2026-12-26	AXOut.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032030C	__AXDebugSteppingMode	INFERRED	high	2026-12-26	AXOut.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320310	__AXSpbAL	INFERRED	high	2026-12-26	AXSPB.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320314	__AXSpbAR	INFERRED	high	2026-12-26	AXSPB.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320318	__AXSpbAS	INFERRED	high	2026-12-26	AXSPB.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032031C	__AXSpbAAL	INFERRED	high	2026-12-26	AXSPB.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320320	__AXSpbAAR	INFERRED	high	2026-12-26	AXSPB.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320324	__AXSpbAAS	INFERRED	high	2026-12-26	AXSPB.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320328	__AXSpbABL	INFERRED	high	2026-12-26	AXSPB.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032032C	__AXSpbABR	INFERRED	high	2026-12-26	AXSPB.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320330	__AXSpbABS	INFERRED	high	2026-12-26	AXSPB.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320338	__AXMaxDspCycles	INFERRED	high	2026-12-26	AXVPB.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032033C	__AXRecDspCycles	INFERRED	high	2026-12-26	AXVPB.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320340	__AXNumVoices	INFERRED	high	2026-12-26	AXVPB.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320348	__AXProfile	INFERRED	high	2026-12-26	AXProf.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032034C	__AXMaxProfiles	INFERRED	high	2026-12-26	AXProf.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320350	__AXCurrentProfile	INFERRED	high	2026-12-26	AXProf.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320354	__AXProfileInitialized	INFERRED	high	2026-12-26	AXProf.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320358	__DBInterface	INFERRED	high	2026-12-26	db.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032035C	DBVerbose	INFERRED	high	2026-12-26	db.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320360	__DSP_init_flag	INFERRED	high	2026-12-26	dsp.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320374	__DSP_rude_task_pending	INFERRED	high	2026-12-26	dsp_task.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320378	__DSP_rude_task	INFERRED	high	2026-12-26	dsp_task.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032037C	__DSP_tmp_task	INFERRED	high	2026-12-26	dsp_task.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320380	__DSP_last_task	INFERRED	high	2026-12-26	dsp_task.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320384	__DSP_first_task	INFERRED	high	2026-12-26	dsp_task.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320388	__DSP_curr_task	INFERRED	high	2026-12-26	dsp_task.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320394	FstStart	INFERRED	high	2026-12-26	dvdfs.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320398	FstStringStart	INFERRED	high	2026-12-26	dvdfs.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032039C	MaxEntryNum	INFERRED	high	2026-12-26	dvdfs.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803203A0	currentDirectory	INFERRED	high	2026-12-26	dvdfs.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803203A4	__DVDLongFileNameFlag	INFERRED	high	2026-12-26	dvdfs.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803203A8	__DVDThreadQueue	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803203B0	executing	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803203B8	IDShouldBe	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803203BC	bootInfo	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803203C0	PauseFlag	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803203C4	PausingFlag	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803203C8	AutoFinishing	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803203CC	FatalErrorFlag	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803203D0	CurrCommand	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803203D4	Canceling	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803203D8	CancelCallback	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803203DC	ResumeFromHere	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803203E0	CancelLastError	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803203E4	LastError	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803203E8	NumInternalRetry	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803203EC	ResetRequired	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803203F8	FirstTimeInBootrom	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803203FC	DVDInitialized	INFERRED	high	2026-12-26	dvd.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032040C	bb2	INFERRED	high	2026-12-26	fstload.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320410	idTmp	INFERRED	high	2026-12-26	fstload.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320418	StopAtNextInt	INFERRED	high	2026-12-26	dvdlow.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032041C	LastLength	INFERRED	high	2026-12-26	dvdlow.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320420	Callback	INFERRED	high	2026-12-26	dvdlow.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320424	ResetCoverCallback	INFERRED	high	2026-12-26	dvdlow.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320428	LastResetEnd	INFERRED	high	2026-12-26	dvdlow.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320430	ResetOccurred	INFERRED	high	2026-12-26	dvdlow.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320434	WaitingCoverClose	INFERRED	high	2026-12-26	dvdlow.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320438	Breaking	INFERRED	high	2026-12-26	dvdlow.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032043C	WorkAroundType	INFERRED	high	2026-12-26	dvdlow.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320440	WorkAroundSeekLocation	INFERRED	high	2026-12-26	dvdlow.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320448	LastReadFinished	INFERRED	high	2026-12-26	dvdlow.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320450	LastReadIssued	INFERRED	high	2026-12-26	dvdlow.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320458	LastCommandWasRead	INFERRED	high	2026-12-26	dvdlow.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032045C	NextCommandNumber	INFERRED	high	2026-12-26	dvdlow.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320460	Chan	INFERRED	high	2026-12-26	EXIUart.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320464	Dev	INFERRED	high	2026-12-26	EXIUart.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320468	Enabled	INFERRED	high	2026-12-26	EXIUart.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032046C	BarnacleEnabled	INFERRED	high	2026-12-26	EXIUart.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320480	CPUFifo	INFERRED	high	2026-12-26	GXFifo.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320484	GPFifo	INFERRED	high	2026-12-26	GXFifo.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320488	__GXCurrentThread	INFERRED	high	2026-12-26	GXFifo.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032048C	CPGPLinked	INFERRED	high	2026-12-26	GXFifo.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320490	GXOverflowSuspendInProgress	INFERRED	high	2026-12-26	GXFifo.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320494	BreakPointCB	INFERRED	high	2026-12-26	GXFifo.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320498	__GXOverflowCount	INFERRED	high	2026-12-26	GXFifo.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032049C	__GXCurrentBP	INFERRED	high	2026-12-26	GXFifo.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803204A0	TokenCB	INFERRED	high	2026-12-26	GXMisc.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803204A4	DrawDoneCB	INFERRED	high	2026-12-26	GXMisc.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803204A8	DrawDone	INFERRED	high	2026-12-26	GXMisc.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803204AC	FinishQueue	INFERRED	high	2026-12-26	GXMisc.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803204BC	BI2DebugFlag	INFERRED	high	2026-12-26	OS.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803204C0	BI2DebugFlagHolder	INFERRED	high	2026-12-26	OS.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803204C4	__OSIsGcam	INFERRED	high	2026-12-26	OS.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803204D0	AreWeInitialized	INFERRED	high	2026-12-26	OS.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803204D4	OSExceptionTable	INFERRED	high	2026-12-26	OS.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803204E0	__OSInIPL	INFERRED	high	2026-12-26	OS.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803204E8	__OSStartTime	INFERRED	high	2026-12-26	OS.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803204F8	HeapArray	STRING	high	2026-12-26	a check text of the same file names it: "Failed HeapArray"; OSAlloc.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803204FC	NumHeaps	STRING	high	2026-12-26	a check text of the same file names it: "heap < NumHeaps"; OSAlloc.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320500	ArenaStart	STRING	high	2026-12-26	a check text of the same file names it: "InRange(cell, ArenaStart, ArenaEnd)"; OSAlloc.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320504	ArenaEnd	STRING	high	2026-12-26	a check text of the same file names it: "InRange(cell, ArenaStart, ArenaEnd)"; OSAlloc.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320508	__OSArenaHi	INFERRED	high	2026-12-26	OSArena.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320520	InterruptHandlerTable	INFERRED	high	2026-12-26	OSInterrupt.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320524	__OSLastInterruptSrr0	INFERRED	high	2026-12-26	OSInterrupt.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320528	__OSLastInterrupt	INFERRED	high	2026-12-26	OSInterrupt.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320530	__OSLastInterruptTime	INFERRED	high	2026-12-26	OSInterrupt.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320538	ResetFunctionQueue	INFERRED	high	2026-12-26	OSReset.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320544	Down	INFERRED	high	2026-12-26	OSResetSW.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320550	HoldUp	INFERRED	high	2026-12-26	OSResetSW.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320558	HoldDown	INFERRED	high	2026-12-26	OSResetSW.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320560	RunQueueBits	INFERRED	high	2026-12-26	OSThread.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320564	RunQueueHint	INFERRED	high	2026-12-26	OSThread.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320568	Reschedule	INFERRED	high	2026-12-26	OSThread.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320570	SaveStart	INFERRED	high	2026-12-26	OSReboot.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320574	SaveEnd	INFERRED	high	2026-12-26	OSReboot.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320578	Prepared	INFERRED	high	2026-12-26	OSReboot.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320584	EnabledBits	INFERRED	high	2026-12-26	Pad.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320588	ResettingBits	INFERRED	high	2026-12-26	Pad.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032058C	RecalibrateBits	INFERRED	high	2026-12-26	Pad.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320590	WaitingBits	INFERRED	high	2026-12-26	Pad.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320594	CheckingBits	INFERRED	high	2026-12-26	Pad.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320598	PendingBits	INFERRED	high	2026-12-26	Pad.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803205A8	__PADSpec	INFERRED	high	2026-12-26	Pad.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803205B8	__PADFixBits	INFERRED	high	2026-12-26	SIBios.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803205C0	SamplingRate	INFERRED	high	2026-12-26	SISamplingRate.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803205C8	retraceCount	INFERRED	high	2026-12-26	vi.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803205CC	flushFlag	INFERRED	high	2026-12-26	vi.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803205D0	retraceQueue	INFERRED	high	2026-12-26	vi.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803205D8	PreCB	INFERRED	high	2026-12-26	vi.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803205DC	PostCB	INFERRED	high	2026-12-26	vi.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803205E0	encoderType	INFERRED	high	2026-12-26	vi.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803205E4	displayOffsetH	INFERRED	high	2026-12-26	vi.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803205E6	displayOffsetV	INFERRED	high	2026-12-26	vi.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803205E8	changeMode	INFERRED	high	2026-12-26	vi.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803205F0	changed	INFERRED	high	2026-12-26	vi.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803205F8	shdwChangeMode	INFERRED	high	2026-12-26	vi.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320600	shdwChanged	INFERRED	high	2026-12-26	vi.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320608	CurrTiming	INFERRED	high	2026-12-26	vi.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032060C	CurrTvMode	INFERRED	high	2026-12-26	vi.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320610	FBSet	INFERRED	high	2026-12-26	vi.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320620	__AIS_Callback	INFERRED	high	2026-12-26	ai.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320624	__AID_Callback	INFERRED	high	2026-12-26	ai.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320628	__CallbackStack	INFERRED	high	2026-12-26	ai.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032062C	__OldStack	INFERRED	high	2026-12-26	ai.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320630	__AI_init_flag	INFERRED	high	2026-12-26	ai.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320638	bound_32KHz	INFERRED	high	2026-12-26	ai.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320640	bound_48KHz	INFERRED	high	2026-12-26	ai.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320648	min_wait	INFERRED	high	2026-12-26	ai.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320650	max_wait	INFERRED	high	2026-12-26	ai.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320658	buffer	INFERRED	high	2026-12-26	ai.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320670	__AR_Callback	INFERRED	high	2026-12-26	ar.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320674	__AR_Size	INFERRED	high	2026-12-26	ar.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320678	__AR_InternalSize	INFERRED	high	2026-12-26	ar.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032067C	__AR_ExpansionSize	INFERRED	high	2026-12-26	ar.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320680	__AR_StackPointer	INFERRED	high	2026-12-26	ar.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320684	__AR_FreeBlocks	INFERRED	high	2026-12-26	ar.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320688	__AR_BlockLength	INFERRED	high	2026-12-26	ar.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032068C	__AR_init_flag	INFERRED	high	2026-12-26	ar.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320690	__ARQRequestQueueHi	INFERRED	high	2026-12-26	arq.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320694	__ARQRequestTailHi	INFERRED	high	2026-12-26	arq.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320698	__ARQRequestQueueLo	INFERRED	high	2026-12-26	arq.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x8032069C	__ARQRequestTailLo	INFERRED	high	2026-12-26	arq.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803206A8	__ARQRequestPendingHi	INFERRED	high	2026-12-26	arq.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803206AC	__ARQRequestPendingLo	INFERRED	high	2026-12-26	arq.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803206B0	__ARQCallbackHi	INFERRED	high	2026-12-26	arq.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803206B4	__ARQCallbackLo	INFERRED	high	2026-12-26	arq.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803206B8	__ARQChunkSize	INFERRED	high	2026-12-26	arq.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803206BC	__ARQ_init_flag	INFERRED	high	2026-12-26	arq.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803206C0	__MIXDvdStreamAttenCurrent	INFERRED	high	2026-12-26	mix.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803206C4	__MIXDvdStreamAttenUser	INFERRED	high	2026-12-26	mix.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x803206C8	__MIXSoundMode	INFERRED	high	2026-12-26	mix.c: variable of the Dolphin SDK, named by its use and its place in the file; the functions and the sizes agree
+0x80320830	errno	PS2	medium	2026-12-26	read: the same place in the same functions of both builds (aligned uses, 2 of 3 runs, 2 uses here, 1 there)
