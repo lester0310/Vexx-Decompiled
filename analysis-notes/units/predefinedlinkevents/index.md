@@ -16,3 +16,6 @@
 ## Attempts
 
 - 2026-12-26: read `link_events_front`; it is plain code already, only its types are its own. Nothing changed yet.
+- 2026-12-26: `link_events_front` is on real classes, 10/10 exact, `main.dol` equal. Findings: the slot after "no new mode" is `PlayAnyModeAnimation` (85), not `Reset`; `LinkCarrier` was `CGroundInfo`; the channel of a connection is
+  `m_formula.m_channel` (52 in the formula); `CountersOf` must read `m_counters` directly (through `Counters()` 9 instructions differ). Two functions had a name of the wrong function: `RemoveChannelConnections(...)` at 0x80063530 is
+  `CLinkEventToDisconnectChannels::Apply`.

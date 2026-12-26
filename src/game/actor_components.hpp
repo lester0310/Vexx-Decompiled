@@ -394,13 +394,47 @@ public:
     float unknown0[4];
 };
 
+class CSoundInfo;
+class CLevel;
 class CSounds : public CGameClassAllocator {
 public:
-    enum eSoundSuppressState { kSuppressedByUpdate = 2 };  // INFERRED: the name of the value
+    enum eSoundSuppressState { kSuppressedByEvent = 1, kSuppressedByUpdate = 2 };  // INFERRED: the names of the values
 
     CSounds();
     ~CSounds();
     void SuppressSound(eSoundSuppressState state);
+    void UnSuppressSound();
+    // A sound is chosen by its slot, by its description or by its handle (which LoadSound returns).
+    unsigned int* LoadSound(const CSoundInfo& sound, int slot, int);
+    int PlayASound(const CSoundInfo& sound, CLevel* level);
+    int PlayASound(int slot, CLevel* level);
+    int StopSound(const CSoundInfo& sound, float fadeOut);
+    int StopSound(int slot, float fadeOut);
+    int PauseSound(const CSoundInfo& sound);
+    int PauseSound(int slot);
+    int ResumeSound(const CSoundInfo& sound);
+    int ResumeSound(int slot);
+    int RemoveSound(const CSoundInfo& sound, float fadeOut);
+    int RemoveSound(int slot, float fadeOut);
+    int ChangeVolume(const CSoundInfo& sound, float volume, float seconds, int isAbsolute);
+    int ChangeVolume(int slot, float volume, float seconds, int isAbsolute);
+    int ChangePan(const CSoundInfo& sound, float pan, float seconds, int isAbsolute);
+    int ChangePan(int slot, float pan, float seconds, int isAbsolute);
+    int ChangePitch(const CSoundInfo& sound, int isAbsolute, float pitch, float seconds);
+    int ChangePitch(int slot, int isAbsolute, float pitch, float seconds);
+    int SetMaterialType(unsigned int* handle, unsigned int type);
+    int SetMaterialType(const CSoundInfo& sound, unsigned int type);
+    int SetMaterialType(int slot, unsigned int type);
+    int SetHotPoint(const CSoundInfo& sound, int hotPoint);
+    int SetHotPoint(int slot, int hotPoint);
+    int SetOffset(unsigned int* handle, const vector3& offset);
+    int SetOffset(const CSoundInfo& sound, const vector3& offset);
+    int SetOffset(int slot, const vector3& offset);
+    int SetPosition(unsigned int* handle, const vector3& position);
+    int SetPosition(const CSoundInfo& sound, const vector3& position);
+    int SetPosition(int slot, const vector3& position);
+    int SetSoundDistance(const CSoundInfo& sound, int distance, int isSpecial);
+    int SetSoundDistance(int slot, int distance, int isSpecial);
     int unknown4[5];
 };
 
@@ -577,7 +611,8 @@ public:
 
     char unknown0[36];
     float m_timeLeft;  // 36: below 0 the connection ends
-    char unknown40[16];
+    char unknown40[12];
+    int m_channel;     // 52: the output channel that drives the part
     int m_kind;        // 56
     char unknown60[8];
 };
