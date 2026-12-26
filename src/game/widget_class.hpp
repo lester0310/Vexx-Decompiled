@@ -7,10 +7,13 @@
 #pragma interface
 
 #include "game/actor.hpp"
+#include "game/color.hpp"
 #include "game/text_id.hpp"
 
 class CWidget : public CActor {
 public:
+    static const dynamic_cast_info_type m_dynamic_cast_info;
+
     CWidget(const char* name, const char* className, const char* geometryFileName);
     CWidget(unsigned int state, const char* text);
     virtual const dynamic_cast_info_type* dynamic_cast_info() const;                 // 1
@@ -37,6 +40,11 @@ public:
     virtual void Finalize();                                                         // 111: computes the places and sizes
 
     const char* FinalText() const;
+    CWidget* FindFocusAbove(float tolerance, int wraps, int controller) const;
+    CWidget* FindFocusBelow(float tolerance, int wraps, int controller) const;
+    CWidget* FindFocusLeft(float tolerance, int wraps, int controller) const;
+    CWidget* FindFocusRight(float tolerance, int wraps, int controller) const;
+    void SetSprite(const char* name);
 
     char unknown616[16];
     unsigned int m_state;     // 632
@@ -52,7 +60,10 @@ public:
     float m_shownX, m_shownY; // 736: the part of the text that is shown
     float m_margins[4];       // 744: properties "w_u1", "w_v1", "w_u2" and "w_v2"
     int m_font;               // 760
-    char unknown764[68];
+    color m_background;       // 764
+    color m_color;            // 768: property "w_fc"
+    color m_shadowColor;      // 772: property "w_fbc"
+    char unknown776[56];
 };
 
 #endif

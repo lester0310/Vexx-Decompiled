@@ -27,6 +27,7 @@ struct CLevelPostEffects;
 class CLightManager;
 class CMicrophone;
 class CNavData;
+class CParticle;
 class CParticleContainer;
 class CPaths;
 class CPerformanceGroups;
@@ -211,6 +212,31 @@ public:
     void SetPendingStandby(int isPending);
     void SetState(int state);           // m_properties.m_state. INFERRED: the name
     void SetIsPortalTarget(int isTarget);
+    void SetDead(int isDead) __asm__("CLevel_SetDead");
+    void SetPendingReload(int isPending) __asm__("CLevel_SetPendingReload");
+    void SetRendered(int isRendered) __asm__("CLevel_SetRendered");
+    void AddChild(const char* level);
+    void SetFocus(CActor* actor, int isReported);
+    void SetFocus(int controller, CActor* actor, int isReported);
+    void SetFingeredActor(int number, CActor* actor);
+    void SetHandlerForEndOfVideoStream();
+    void SuppressSounds(int isSuppressed);
+    void TriggerClockEvents(const struct CGeneralClockTime* before);
+    void PlayPerformanceGroup(const char* name);
+    void StopPerformanceGroup(const char* name);
+    void ActivateTimeWarp(float duration, float change, float offset);
+    void ActivateScreenShake(float time, unsigned int kind, unsigned int directions, float magnitude, float edgeMagnitude, float radius,
+                             const vector3& position, float frequency, float inTime, float outTime);
+    void ActivateScreenFlash(float red, float green, float blue, float alpha, float time, float inTime, float outTime, float radius,
+                             const vector3& position, const CCamera* camera);
+    void ActivateRumble(const CActor* source, float intensity, float time, float radius, float edgeFactor) __asm__("fn_80051CA0");
+    void ActivateRumble(float intensity, float time, float radius, float edgeFactor, const vector3& position);
+    void ActivateRumble(int player, float intensity, float time) __asm__("fn_80051CC4");
+    void DamageActors(const CActor* source, const float& damage, const int& types, int skipsSource, int skipsTarget, int kind, const CActor* only);
+    void DamageActorsWithinRadiusOfActor(const CActor* source, const float& radius, const float& damage, const float& edgeDamage, const int& types,
+                                         int skipsSource, int skipsTarget, int hotPoint, int kind, const CActor* only);
+    void DamageActorsWithinRadiusOfParticle(const CParticle* source, const float& radius, const float& damage, const float& edgeDamage,
+                                            const int& types, int skipsSource, int skipsTarget, int kind, const CActor* only);
     int GetCurrentCameraMatrix(matrix4* matrix) __asm__("CLevel_GetCurrentCameraMatrix");
     int FindRegions(CQuickVector<CRegion*>& regions, const vector3& position, const CCollisionSubspace* subspace, const CActor* actor) const;
     void AddExpensiveTask(CSimpleTask* task, int priority, CActor* actor);

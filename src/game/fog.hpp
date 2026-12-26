@@ -19,6 +19,10 @@ public:
     float m_desiredThickness;       // 44
     unsigned int m_desiredColor;    // 48
 
+    void SetFlags(unsigned int flags);
+    void SetDesiredDistances(float nearest, float farthest);
+    void SetDesiredThickness(float thickness);
+    void SetDesiredColor(struct color color);
     void SetThickness(float thickness);
     void SetDistances(float nearest, float farthest);
     void SetNearest(float nearest) { SetDistances(nearest, m_farthest); }

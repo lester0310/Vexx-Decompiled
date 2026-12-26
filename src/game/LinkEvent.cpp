@@ -366,7 +366,7 @@ inline CLinkEvent::CLinkEvent() {
     targetNumber = 0;
     type = 0;
     hosts = 0;
-    field20 = -1;
+    hotPoint = -1;
     chance = 0.0f;
     source = 0;
     m_TotalCount__10CLinkEvent.Add();

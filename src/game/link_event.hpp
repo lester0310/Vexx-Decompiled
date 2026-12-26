@@ -19,7 +19,7 @@ public:
     x_std::string field14;                      // 20
     float chance;                               // 24: percent; below 0 for each repetition by itself
     x_std::string targetName;                   // 28
-    short field20;                              // 32
+    mutable short hotPoint;                     // 32: -1 for none
     unsigned char type;                         // 34
     signed char repeat;                         // 35
     signed char state;                          // 36

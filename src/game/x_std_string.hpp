@@ -34,6 +34,7 @@ private:
     Header& Head() const { return reinterpret_cast<Header*>(data)[-1]; }
 public:
     uint length() const { return Head().length; }
+    bool empty() const { return length() == 0; }
 
 private:
     void SetLength(uint count) { Head().length = count; }

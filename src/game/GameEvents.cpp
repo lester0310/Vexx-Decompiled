@@ -221,10 +221,10 @@ void CLinkEventToApplyJinxAttackDamage::Apply(CActor*, CActor* source, CActor*) 
     if (source == 0) return;
     CLevel* level = source->m_level;
     vector3 position = source->m_position;
-    if (field20 >= 0) {
-        if (field20 != -1) {  // always true here; probably the check of an inline function
+    if (hotPoint >= 0) {
+        if (hotPoint != -1) {  // always true here; probably the check of an inline function
             matrix4 matrix;
-            GetHotPoint__6CActorCFiR7matrix4(source, field20, matrix);
+            GetHotPoint__6CActorCFiR7matrix4(source, hotPoint, matrix);
             vector3 hotPoint;
             hotPoint.x = matrix.M[3][0];
             hotPoint.y = matrix.M[3][1];
@@ -237,7 +237,7 @@ void CLinkEventToApplyJinxAttackDamage::Apply(CActor*, CActor* source, CActor*) 
     if (player) {
         CPlayerAttack::PlayerAttackType previous = m_LatestPlayerAttack;
         m_LatestPlayerAttack = PlayerTypeOf(m_attack);
-        m_attack.ApplyPlayerAttack(position, *player, field20);
+        m_attack.ApplyPlayerAttack(position, *player, hotPoint);
         m_LatestPlayerAttack = previous;
     } else if (IsFromCreature(m_attack)) {
         CPlayerObject* victim = PlayerCast(level->Player(0));

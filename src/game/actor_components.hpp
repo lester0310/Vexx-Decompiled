@@ -223,6 +223,8 @@ public:
 
     int AddReference() const;
     int RemoveReference() const;
+    int HasHotPoints() const;
+    int FindHotPointIndex(const char* name) const;  // below 0 when there is none
     int HotPointCount() const;
     const CHotPoint* HotPoint(int index) const;
     int GetMorphIndex(const char* name) const;
@@ -399,6 +401,7 @@ class CLevel;
 class CSounds : public CGameClassAllocator {
 public:
     enum eSoundSuppressState { kSuppressedByEvent = 1, kSuppressedByUpdate = 2 };  // INFERRED: the names of the values
+    enum eCategoryIndex { kFirstCategory };
 
     CSounds();
     ~CSounds();
@@ -435,6 +438,7 @@ public:
     int SetPosition(int slot, const vector3& position);
     int SetSoundDistance(const CSoundInfo& sound, int distance, int isSpecial);
     int SetSoundDistance(int slot, int distance, int isSpecial);
+    void SetCategoryValue(eCategoryIndex category, const struct AAA_PARM_NAME& parameter, float value);
     int unknown4[5];
 };
 
@@ -605,6 +609,16 @@ public:
 
 class CMachinePartFormula {
 public:
+    enum InputChannelType { kNoInput };    // INFERRED: the names of the values
+    enum OutputChannelType { kNoOutput };
+
+    CMachinePartFormula();
+    static void SetChannel(CActor& actor, OutputChannelType channel, float value);
+    static void AddToChannel(CActor& actor, OutputChannelType channel, float value);
+    static void AddToChannel(CActor& actor, OutputChannelType channel, float value, float minimum, float maximum);
+    static float ChannelValue(const CActor& actor, OutputChannelType channel);
+    static float ChannelValue(const CActor& actor, InputChannelType channel);
+    int ParseProperty(CTextFileParser& parser);
     float Update(float time);  // returns the part of the time that was left
     float Value(const CActor& actor, const vector3& position, const radian3& angles, float time) const;
     void ApplyValue(float value, CActor& actor, const vector3& position) const;
@@ -614,10 +628,14 @@ public:
     char unknown40[12];
     int m_channel;     // 52: the output channel that drives the part
     int m_kind;        // 56
-    char unknown60[8];
+    char unknown60[80];
 };
 class CMachineConnection : public CGameClassAllocator {
 public:
+    enum ConnectionType { kChannels };  // INFERRED: the name of the value
+
+    static void ConnectMachineParts(CActor& driver, CActor& driven, int driverHotPoint, int drivenHotPoint, ConnectionType type,
+                                    const CMachinePartFormula& formula);
     ~CMachineConnection();
     int Update();
 
@@ -626,7 +644,6 @@ public:
     vector3 m_drivenPosition;       // 28
     char unknown40[28];
     CMachinePartFormula m_formula;  // 68
-    char unknown136[72];
     ActorRef m_actor;    // 208: the other actor
     char unknown220[12];
     int m_hotPoint;      // 232: Render of the player
