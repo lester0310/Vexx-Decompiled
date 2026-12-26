@@ -43,3 +43,20 @@ copies that the linker removed. There is a better form, which leaves nothing by 
 Creature and boss files with the trace of a removed constructor: `BlastBug`, `Flemblossom`, `Flopper`, `GooBeast`, `HobbleTrod`, `Mummy`, `ShadowCreep`, `ShadowMinion`, `Shark`, `Sliph`, `Snuffle`, `Sumo`, `TikTok`, `Yabu`, `YabuGuard`.
 Without a trace (their constructors may have no constants): `BoulderDasher`, `Flymbee`, `Hulk`, `Krunk`, `Moddax`, `Podling`, `Puggle`, `Rex`, `Whisper`.
 
+## Trial of way 1: a unit for the table (2026-12-26, branch `trial/table-units`, not on `main`)
+
+**It works.** `TikTok_table` owns 0x802CC160-0x802CC808 in `splits.txt`, and dtk accepts the order. The compiler still writes the table with `TikTok.cpp`. `symfix.py` compares it with retail as before, and then writes it to a second
+object, `TikTok_table.o`, instead of dropping it. Both objects come from the same compile step. main.dol is identical, 10,699 functions match, `TikTok` 23/23, `complete_data` 534,292 -> 535,996 (+1,704, the size of the table).
+
+Changes: `symfix.py` (flag `unit_vtable`, `write_table_unit`), `project.py` (options `table_units` and `is_table`), one more `Object` in `configure.py`, the entry in `sym_fixups.json`, two tests. No compiler flag changes.
+
+| Check | Result |
+|---|---|
+| The linker reads our object | `ninja -t inputs` lists `build/GJXP51/src/game/TikTok_table.o` |
+| One entry of that object changed by hand | main.dol differs, so the bytes are ours |
+| The object deleted | it is made again |
+| Another retail table as partner | the build stops, and neither object stays |
+| 211 relocations | the same number as in the retail object |
+
+**For other files:** an `Object(..., source="<file>", is_table=True)`, `table_units=[...]` at the file, one range in `splits.txt`, and `"unit_vtable", "<name>.o"` in `sym_fixups.json`. A file with several tables gets one unit for each.
+A file needs its real class first, so that the compiler makes the table without extra copies. That is the work that remains; the link order no longer blocks it.
