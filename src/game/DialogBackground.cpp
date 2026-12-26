@@ -1,7 +1,7 @@
 // Vexx (GJXP51) - CDialogBackground: the box behind the texts; and CWings
 // INFERRED: the file name, from the class.
 // Range: 0x801E6718 - 0x801E6E58 (1856 bytes, 11 functions).
-// Built with -mps-float. Owns .rodata 0x80287290-0x80287298, so these constants must stay literals.
+// Built with -mps-float. Owns .rodata 0x80287194-0x80287298, so these constants must stay literals.
 #include "game/creature_helper_types.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build

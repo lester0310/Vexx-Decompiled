@@ -122,7 +122,7 @@ void ENG_SetGlobalAlpha__Ff(float);
 void __ml__FRC7matrix4RC7matrix4(Matrix*, const Matrix*);
 int GetProperty__15CTextFileParserFPvPC9CProperty(Parser*, void*, const CProperty*);
 extern Game* _g_Game;
-extern PropCount m_TotalCount__5CProp;
+PropCount m_TotalCount__5CProp;
 extern const char __vt__5CProp[];
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 const void* lbl_802A6318 __attribute__((aligned(8))) = 0;  // the type information: it names no base class

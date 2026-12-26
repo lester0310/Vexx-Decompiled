@@ -50,3 +50,4 @@ It runs once for each such camera. Nothing in the exception changes the result. 
   - `fn_801ade40.cpp` has nested `do { } while (0)` blocks, and `lint_fakes.py` reports 5 blocking findings for it. It has no exception in `AGENTS.md`. It needs a real form or a decision.
   - Not tried: reading the scheduler dumps (`-dS`) of the 21/28 form, to see why the second `lis` gets a lower priority than the method table.
 - 2026-12-26 (later): the project owner approved the exception. The three files are one, 18/18. The constructor uses the real fields now, not byte offsets, and one constant fewer by label.
+- 2026-12-26: the file owns more of its data: .rodata 0x80281028-0x80281198 (was 0x80281028-0x80281180). `verify_unit.py` -> 18/18 functions, `main.dol` identical.

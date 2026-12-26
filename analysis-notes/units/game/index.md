@@ -21,6 +21,7 @@ levers: [mps-float, split, real copy assignment, stl-style reverse loop, float l
   - `volatile` store in `fn_80041BB0` -> the time scale is a member of an 8-byte object, not a lone `float`.
   - one-pass `do { } while (false)` in `fn_800417F8` -> a `0.0f` literal instead of an extern constant.
   - shared `zero` in `fn_8003FE5C` -> `resetResource(self, 0)`, the same free-and-replace every member uses.
+- 2026-12-26: the file owns more of its data: .rodata 0x802592A4-0x8025999C (was 0x80259634-0x8025999C); .bss 0x803038D8-0x803039FC. `verify_unit.py` -> 126/126 functions, `main.dol` identical.
 
 ## Quirks kept
 

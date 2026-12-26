@@ -28,6 +28,15 @@ void set_print_function(PrintFunction function) { the_print_function = function;
 PrintFunction print_function() { return the_print_function; }
 }
 
+extern "C" {
+static int s_emptyText __asm__("lbl_8029CB68") = 0;  // the text of every string without characters
+}
+char* x_std::string::m_EmptyData = reinterpret_cast<char*>(&s_emptyText);
+extern "C" {
+void* (*lbl_8029CB70)(uint) = 0;
+void (*_deallocator_function)(void*) = 0;
+}
+
 // The compiler writes inline functions behind the others, in the order of the source. These four stand here, because functions below expand them.
 #pragma implementation
 #pragma interface

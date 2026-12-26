@@ -27,6 +27,8 @@ struct CStreamingVideoManagerData {
 };
 
 extern "C" {
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+CStreamingVideoManagerData* g_pStreamingVideoManager __attribute__((aligned(8))) = 0;  // the only one; 0 while no movie plays
 extern void* _g_Game;
 extern VideoVTableSlot __vt__22CStreamingVideoManager[];
 

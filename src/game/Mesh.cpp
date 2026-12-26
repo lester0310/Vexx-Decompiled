@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - CMesh: a model with its animations, and CMeshResource: its loaded data
 // Range: 0x800FADE0 - 0x800FBDA0 (4032 bytes, 66 functions). INFERRED: the file name, from the class.
-// Built with -mps-float. Owns .rodata 0x8026AC24-0x8026AD14, so the constants must stay literals. The build compares the two method
+// Built with -mps-float. Owns .rodata 0x8026AC24-0x8026AD88, so the constants must stay literals. The build compares the two method
 // tables that the classes make with the retail ones (0x802AF430 and 0x802AF5B8). The virtual functions of CMesh are empty here: the classes made from it replace the ones that they need.
 #include "game/mesh_resource.hpp"
 #include "game/x_string_field.hpp"

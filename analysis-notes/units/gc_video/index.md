@@ -22,3 +22,4 @@ GameCube video: display setup, page flip, frame timing.
   binary; the source keeps it as an uncalled `static inline` function (the function name is a guess).
 - The two draw-sync polls use `while (...) ;`. `lint_fakes.py` flagged the `{}` spelling as an empty block; they are
   real busy-waits (retail repeats the call with no body), so this was a false positive, not a missing macro.
+- 2026-12-26: the file owns more of its data: .rodata 0x80258620-0x802586F8 (was 0x80258668-0x802586F8). `verify_unit.py` -> 14/14 functions, `main.dol` identical.

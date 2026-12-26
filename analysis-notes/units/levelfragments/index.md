@@ -17,6 +17,7 @@ Breakable pieces of a level.
 
 - 2026-12-24: 7/9 to 8/9. The real `operator new` (not an inline wrapper) tells the compiler that the memory is fresh: loads move before the stores of the new object (`Add__15CLevelFragmentsFi`).
 - 2026-12-24 (match/linkup): **complete**, 9/9, .rodata 0x8025A6E8-0x8025A6F4 (1, 9.8, 0), main.dol SHA-1 OK. `lbl_8025A6F0` was 0x78 bytes in `symbols.txt`; it is a float of 4, followed by unused debug strings (`lbl_8025A6F8`). These constants come after those of Level.cpp and its debug strings, so this is a file of its own.
+- 2026-12-26: the file owns more of its data: .rodata 0x8025A530-0x8025A6F8 (was 0x8025A530-0x8025A6F4). `verify_unit.py` -> 19/19 functions, `main.dol` identical.
 
 ## Blockers
 

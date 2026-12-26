@@ -16,3 +16,4 @@ Static vectors and the default CFollowCameraParameters. Split from `collision_ch
 
 - 2026-12-23: matched, 3/3 (DOL SHA-1 OK). exact, 3 of 3, first form. `camera_behavior_follow` and `third_person_camera` now read
   the members of the shared class instead of one label per field, and stay exact.
+- 2026-12-26: 0x8026D6F4-0x8026D720 (11 floats that nothing reads) defined at the end of the file: the compiler writes them in front of the literals of the constructor, 37 of 65 instructions of `fn_80117064` equal. Put back.

@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - ambient light volume
 // INFERRED: the file name, from the class.
-// Range: 0x800708D8 - 0x80070C98. Owns .rodata 0x802607C0 - 0x802607D0.
+// Range: 0x800708D8 - 0x80070C98. Owns .rodata 0x80260750 - 0x802608D8.
 
 #include "game/scene_materials_types.hpp"
 

@@ -189,7 +189,7 @@ void Initialize__12CJinxedLevelFv(CJinxedLevel*);
 void Reset__12CJinxedLevelFv(CJinxedLevel*);
 extern MaterialManager* _g_pMaterialManager;
 extern int Time__13DebugSettings;  // the time of day chosen in the options
-extern int lbl_8031D00C;
+int lbl_8031D00C;
 
 extern const ModeParticleLimits lbl_802739B0[5];
 extern const char AdministratorAtr__13ResourceNames[];  // "$\\Data\\Actors\\Devices\\AutoSpawnAdministrator\\AutoSpawnAdministrator.atr"

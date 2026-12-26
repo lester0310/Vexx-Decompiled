@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - x_math
-// Range: 0x80134800 - 0x801368EC, 31 functions. Owns .rodata 0x80271028-0x802715A8.
+// Range: 0x80134800 - 0x801368EC, 31 functions. Owns .rodata 0x80271028-0x802715C8.
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {

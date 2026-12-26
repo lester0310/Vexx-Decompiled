@@ -1,5 +1,5 @@
 // Vexx (GJXP51) - link_conditional
-// Range: 0x800578E8 - 0x80058134. Owns .rodata 0x8025B79C-0x8025B964.
+// Range: 0x800578E8 - 0x80058134. Owns .rodata 0x8025B728-0x8025B964.
 #include "game/link_types.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build

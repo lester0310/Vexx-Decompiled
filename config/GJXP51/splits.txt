@@ -110,6 +110,7 @@ game/snapshot_effect.cpp:
 game/x_std_string.cpp:
 	.text       start:0x80014AC8 end:0x80016A84
 	.rodata     start:0x80258D64 end:0x80258DE0
+	.data       start:0x8029CB68 end:0x8029CB78
 	.bss        start:0x802E7E8C end:0x802E7E90
 
 game/x_strings.cpp:
@@ -778,6 +779,7 @@ game/SoundManager.cpp:
 game/Sounds.cpp:
 	.text       start:0x8007F0F4 end:0x80082434
 	.rodata     start:0x80261DE0 end:0x80262148
+	.data       start:0x802A4B28 end:0x802A4B30
 
 game/TextGroups.cpp:
 	.text       start:0x80082434 end:0x80083C48
@@ -798,6 +800,7 @@ game/actor_8008417c.cpp:
 game/StreamingVideoManager.cpp:
 	.text       start:0x800842C8 end:0x8008459C
 	.rodata     start:0x802629C0 end:0x80262A0C
+	.data       start:0x802A4B48 end:0x802A4B50
 
 game/material_params_8008459c.cpp:
 	.text       start:0x8008459C end:0x800846D0
@@ -1052,6 +1055,7 @@ game/Prop.cpp:
 	.text       start:0x800E80A4 end:0x800E8A5C
 	.rodata     start:0x80269264 end:0x80269390
 	.data       start:0x802A6318 end:0x802A6320
+	.bss        start:0x8030A098 end:0x8030A0A0
 
 game/Region.cpp:
 	.text       start:0x800E8A5C end:0x800EBD7C
@@ -1143,6 +1147,7 @@ game/TimeEvents.cpp:
 game/UncompressedAnimation.cpp:
 	.text       start:0x800FD594 end:0x800FDF70
 	.rodata     start:0x8026B174 end:0x8026B1BC
+	.data       start:0x802A6348 end:0x802A6350
 
 game/CActorAssociates.cpp:
 	.text       start:0x800FDF70 end:0x800FDFD4
@@ -1614,6 +1619,7 @@ game/JinxedLevel.cpp:
 	.text       start:0x80156E84 end:0x801582EC
 	.rodata     start:0x80273748 end:0x802739F8
 	.data       start:0x802A7910 end:0x802A796C
+	.bss        start:0x8031D00C end:0x8031D010
 
 game/LevelEntryTasks.cpp:
 	.text       start:0x801582EC end:0x80158588

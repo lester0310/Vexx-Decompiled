@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - CLevelFragment and CLevelFragments: parts of a level that are loaded when they are needed; CLevelProperties
 // Range: 0x80052670 - 0x80052FE8 (2424 bytes, 18 functions). INFERRED: the file name, from the class.
-// Built with -mps-float. Owns .rodata 0x8025A530-0x8025A6F4.
+// Built with -mps-float. Owns .rodata 0x8025A530-0x8025A6F8.
 #include "game/actor.hpp"
 #include "game/property_parser.hpp"
 

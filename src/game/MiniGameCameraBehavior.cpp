@@ -1,7 +1,7 @@
 // Vexx (GJXP51) - CMiniGameCameraBehavior: keeps all players of a mini game in view
 // Range: 0x801ACDBC - 0x801AE064 (4776 bytes, 18 functions). Built with -mps-float.
 //
-// INFERRED: the file name, from the class. Owns .rodata 0x80281028-0x80281180, so all constants must stay literals.
+// INFERRED: the file name, from the class. Owns .rodata 0x80281028-0x80281198, so all constants must stay literals.
 #pragma implementation "mini_game_camera.hpp"
 #include "game/camera_math.hpp"
 #include "game/mini_game_camera.hpp"

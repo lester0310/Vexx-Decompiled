@@ -1,6 +1,6 @@
 // Intersection (0x800B4184-0x800B680C): moving spheres against points, lines, edges and boxes.
 // INFERRED: the file name, from the class.
-// Owns .rodata 0x802672A4-0x80267340.
+// Owns .rodata 0x8026725C-0x80267388.
 // Function names follow the PS2 release; field and parameter names are guesses.
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
