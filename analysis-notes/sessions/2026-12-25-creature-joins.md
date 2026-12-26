@@ -15,6 +15,8 @@ Method: [`2026-12-25-join-trial-sliph.md`](2026-12-25-join-trial-sliph.md). The 
 | `Flemblossom.cpp` | 5 | 24 |
 | `ShadowMinion.cpp` | 3 | 54 |
 | `Shark.cpp` | 3 | 17 |
+| `Whisper.cpp` | 5 | 53 |
+| `BlastBug.cpp` | 6 | 27 |
 
 All functions exact, no exception. Each file owns its whole range of constants, without a gap.
 
@@ -29,6 +31,8 @@ All functions exact, no exception. Each file owns its whole range of constants, 
 
 **Pieces with private structs** (`enemies_flymbee.hpp`, `enemies_electricute.hpp`): map each field by its offset to `CCreature` and each `V<n>` to the virtual function of slot n. 106 of 134 functions were exact in the first compile.
 The distance of two actors needs the helper with two actors: `DistanceSquared(a, b)`, which reads both through `PositionOf`.
+
+**File names:** static variables of the PS2 build carry the name of their file (`..@unnamed@Whisper_cpp@`). Search `symbols.txt` for them before a name is guessed from the class.
 
 **Trap:** four spare bytes between two files are not always zero. Read them from the image: before `Flopper` they are pi / 180, the scale of a property of `Flemblossom2`.
 

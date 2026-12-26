@@ -199,7 +199,7 @@ MiniGameCameraBehavior.cpp	class	0x1037c0	0x801acdbc	0x801ae064	3	18	join	12 eit
 Mummy.cpp	class	0x1050a0	0x801ae064	0x801b0c6c	1	84	done	1 needs	Mummy.cpp
 Sumo.cpp	PS2	0x107c80	0x801b0c6c	0x801b5d30	179	179	join	160 either, 13 needs, 6 refuses	fn_801b0c6c.cpp fn_801b0d64.cpp fn_801b0edc.cpp fn_801b118c.cpp fn_801b128c.cpp fn_801b13b0.cpp ...
 Yabu.cpp	PS2	0x10c330	0x801b5d88	0x801c11b0	112	365	join	74 either, 23 needs, 15 refuses	fn_801b5d88.cpp fn_801b5fe0.cpp fn_801b60e4.cpp fn_801b6234.cpp fn_801b630c.cpp fn_801b63fc.cpp ...
-BlastBug.cpp	PS2	0x117330	0x801c11b0	0x801c27f4	6	27	join	6 needs	enemies_electricute_update.cpp enemies_electricute_join.cpp enemies_electricute_discharge.cpp enemies_electricute_attack.cpp enemies_electricute_constants.cpp enemies_electricute_modes.cpp
+BlastBug.cpp	PS2	0x117330	0x801c11b0	0x801c27f4	1	27	done	1 needs	BlastBug.cpp
 BoulderDasher.cpp	class	0x118b90	0x801c27f4	0x801c3410	1	42	done	1 needs	BoulderDasher.cpp
 Creature.cpp	PS2	0x119820	0x801c3410	0x801cf960	13	253	join	11 needs, 1 refuses, 1 either	enemies_creature_mode_speeds.cpp enemies_creature_mode_times.cpp enemies_creature_update.cpp enemies_creature_mode_choice.cpp enemies_creature_turning.cpp enemies_creature_movement.cpp ...
 CreatureAnimationOverlays.cpp	class	0x125d30	0x801cf960	0x801cfb68	1	6	split first	1 needs	enemies_projectile_throw.cpp
@@ -220,7 +220,7 @@ Shark.cpp	class	0x1341f0	0x801dd5fc	0x801de720	1	17	done	1 needs	Shark.cpp
 Sliph.cpp	PS2	0x135580	0x801de720	0x801e0944	1	93	done	1 needs	Sliph.cpp
 Snuffle.cpp	class	0x1378b0	0x801e0944	0x801e10d0	1	21	done	1 needs	Snuffle.cpp
 TikTok.cpp	class	0x138100	0x801e10d0	0x801e17c4	1	23	done	1 needs	TikTok.cpp
-Ghost.cpp	class	0x138830	0x801e17c4	0x801e3218	5	53	join	5 needs	enemies_cghost_reappear.cpp enemies_cghost_fade_away.cpp enemies_lunge_target.cpp enemies_lunger_modes.cpp enemies_cghost_modes.cpp
+Whisper.cpp	PS2	0x138830	0x801e17c4	0x801e3218	1	53	done	1 needs	Whisper.cpp
 YabuGuard.cpp	PS2	0x13a140	0x801e3218	0x801e41a0	1	41	done	1 needs	YabuGuard.cpp
 Attachment.cpp	class	0x13cee0	0x801e41a0	0x801e4414	1	3	rename	1 needs	enemies_respawner_update.cpp
 PlayerProximityMonitor.cpp	PS2	0x13e7b0	0x801e4414	0x801e6e30	1	73	split first	1 needs	enemies_respawner_tracker_proxy.cpp

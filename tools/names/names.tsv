@@ -5121,6 +5121,7 @@ address	name	evidence	confidence	date	note
 0x801C2370	ModeTable__9CBlastBugCFv	PS2	medium	2026-12-25	matcher, strong; matcher (table): nothing to compare
 0x801C237C	ModeHierarchy__9CBlastBugCFv	PS2	medium	2026-12-25	matcher, strong; matcher (table): nothing to compare
 0x801C2388	IsOutsideLeashRange__9CBlastBugCFv	PS2	medium	2026-12-25	matcher (caller), fair; code: 3 of 3 callees, 0% of 3 constants
+0x801C2424	HandleEndOfAnimationOverlay__9CBlastBugFv	INFERRED	medium	2026-12-25	slot 149 of the method table of CBlastBug; the PS2 build does not override it
 0x801C24D4	HandleAttackFromPlayer__9CBlastBugFR13CPlayerObjectQ213CPlayerAttack16PlayerAttackTypeRf	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees, 60% of 5 constants
 0x801C255C	BounceAndDamagePlayerOnCollision__9CBlastBugCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 1 of 1 callees, 75% of 8 constants
 0x801C25F0	ShouldIgnoreObstacleHandling__9CBlastBugCFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (order-aligned): 50% of 4 constants
@@ -5924,6 +5925,7 @@ address	name	evidence	confidence	date	note
 0x801E1D64	Update__8CSnickerFf	PS2	high	2026-12-25	matcher (table), strong; code: 6 of 8 callees, 25% of 68 constants
 0x801E2198	BounceAndDamagePlayerOnCollision__8CSnickerCFv	PS2	high	2026-12-25	slot of the method table: the same slot is BounceAndDamagePlayerOnCollision in related classes; class from the tables that hold the function; this PS2 function exists
 0x801E223C	AdvanceAttackMode__8CSnickerFf	PS2	high	2026-12-25	matcher (table), strong; code: 6 of 6 callees, 34% of 26 constants
+0x801E250C	ExitFadeAwayMode__8CSnickerFv	PS2	high	2026-12-25	slot 214 of the method table of CSnicker in both builds
 0x801E261C	ModeTable__6CGhostCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801E2628	ModeHierarchy__6CGhostCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare
 0x801E2634	EnterFadeAway__6CGhostFR6CActor	PS2	high	2026-12-25	table of names and functions: same text in both builds (row "FadeAway", place 1)
@@ -5952,6 +5954,7 @@ address	name	evidence	confidence	date	note
 0x801E2CE4	__dt__8CWhisperFv	PS2	high	2026-12-25	method from the slot in the method table (dt), class from the tables that share it; this PS2 function exists
 0x801E2D14	Make__8CWhisperFPCcPCcPCc	PS2	medium	2026-12-25	read: the code fits, and the neighbours are the other functions of this class; matcher (order): 1 of 1 callees
 0x801E2D78	ParseProperty__8CWhisperFR15CTextFileParser	PS2	high	2026-12-25	slot of the method table: the same slot is ParseProperty in related classes; class from the tables that hold the function; this PS2 function exists
+0x801E2DE0	Update__8CWhisperFf	PS2	high	2026-12-25	slot 2 of the method table of CWhisper in both builds
 0x801E2E54	DoAttack__8CWhisperFv	PS2	medium	2026-12-25	matcher, fair; matcher (table): 33% of 3 constants, size 2.8
 0x801E2E8C	AdvanceAttackMode__8CWhisperFf	PS2	medium	2026-12-25	matcher, strong; matcher (table): 1 of 1 callees, 16% of 6 constants
 0x801E2EF4	ModeTable__8CSnickerCFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare

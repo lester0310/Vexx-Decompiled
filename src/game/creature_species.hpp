@@ -193,6 +193,64 @@ public:
 };
 
 // Flies along a curve and leans into it.
+// A reference to an actor that is linked when it is made
+class CLinkedActorRef : public ActorRef {
+public:
+    CLinkedActorRef(CActor* actor) __asm__("__ct__17safe_ptr_6CActor_FP6CActor");
+    CActor& operator*() const __asm__("__ml__17safe_ptrCFv");
+};
+
+// The angle between the view of an actor and the direction from it to the player. Measures it when it is asked for the first time.
+class CAngleBetween {
+public:
+    CAngleBetween() : m_actor(0), m_angle(-1.0f) {}
+    float ComputeAngleBetween() const;
+    float Angle() const { return m_angle < 0.0f ? ComputeAngleBetween() : m_angle; }
+
+    CLinkedActorRef m_actor;
+    float m_angle;  // 12: negative until it is computed
+};
+
+// Joins another one of its kind; the two attack the player together.
+class CBlastBug : public CCreature {
+public:
+    CBlastBug(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CBlastBug();
+    virtual void Update(float time);
+    virtual void DetectAndTargetPlayer();
+    virtual void AdvanceApproachMode(float time);
+    virtual void EnterFlankMode();
+    virtual void AdvanceAttackMode(float time);
+    virtual void Setup();
+    virtual void HandleChangeInUpdateStatus(int isUpdated);
+    virtual void End();
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual int IsOutsideLeashRange() const;
+    virtual void HandleEndOfAnimationOverlay();
+    virtual void HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage);
+    virtual int BounceAndDamagePlayerOnCollision() const;
+    virtual int ShouldIgnoreObstacleHandling() const;
+    virtual int EnterFlankOrNextBestMode();
+    virtual int EnterAttackOrNextBestMode();
+    virtual void AdvanceFlankMode(float time);
+    virtual void EnterDieMode();
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    void AttemptToFormCircuit();
+    int LightningCollidedWithPlayer() const;
+    void BreakFromBuddy();
+
+    CAngleBetween m_view;       // 1400
+    CLinkedActorRef m_partner;    // 1416
+    CLinkedActorRef m_lightning;  // 1428: between the two
+    int m_chargeAnimation;      // 1440
+    float m_chargeTime;         // 1444: negative when it does not count
+    int m_leads;                // 1448: this one started the pair
+};
+
 class CFlopper : public CCreature {
 public:
     CFlopper(const char* name, const char* className, const char* geometryFileName);
@@ -370,32 +428,79 @@ public:
     CGhost(const char* name, const char* className, const char* geometryFileName);
     virtual ~CGhost();
     virtual void AdvancePatrolMode(float time);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual void Setup();
+    virtual void Update(float time);
+    virtual void HandleCollisionToActor(CActor& other, CCollision& collision, CCollisionResponse& response);
+    virtual void HandleCollisionWithPlayer(CActor& player, const CCollision& collision);
+    virtual int BounceAndDamagePlayerOnCollision() const;
+    virtual void HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage);
+    virtual void HandleBeingHurt();
+    virtual void EnterModeAfterCollisionWithPlayer(CActor& player);
+    virtual void DetectAndTargetPlayer();
+    virtual void TurnOnCollisionWithPlayer();
+    virtual void TurnOffCollisionWithPlayer(float time);
+    virtual void EnterAlertMode();
+    virtual void AdvanceAlertMode(float time);
+    virtual void ExitAttackMode();
+    virtual void EnterDieMode();
+    virtual void AdvanceDieMode(float time);
 
-    void EnterFadeAwayMode();
+    // The slots after those of CCreature
+    virtual void EnterFadeAwayMode();        // 212
+    virtual void AdvanceFadeAwayMode(float time);        // 213
+    virtual void ExitFadeAwayMode();        // 214
+
+    // The functions of the mode table
+    static void EnterFadeAway(CActor& actor);
+    static void AdvanceFadeAway(CActor& actor, float time);
+    static void ExitFadeAway(CActor& actor);
 
     int m_wasHit;  // 1400: while it was visible
 };
 
-class CWhisper : public CCreature {
+class CWhisper : public CGhost {
 public:
     CWhisper(const char* name, const char* className, const char* geometryFileName);
     virtual ~CWhisper();
     virtual void EnterAttackMode();
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual void Update(float time);
+    virtual int DoAttack();
+    virtual void AdvanceAttackMode(float time);
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
 };
 
 // Jumps to a point behind the player.
-class CSnicker : public CCreature {
+class CSnicker : public CGhost {
 public:
     CSnicker(const char* name, const char* className, const char* geometryFileName);
     virtual ~CSnicker();
     virtual void Update(float time);
     virtual int BounceAndDamagePlayerOnCollision() const;
     virtual void AdvanceAttackMode(float time);
+    virtual void ExitFadeAwayMode();
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual int DoAttack();
+    virtual void EnterAttackMode();
 
-    void fn_801E250C();  // PS2: ExitFadeAwayMode
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
 
-    int unknown1400;
-    int unknown1404;
+    // The functions of the mode table
+    static void EnterSwoopAttack(CActor& actor);
+    static void AdvanceSwoopAttack(CActor& actor, float time);
+    static void ExitSwoopAttack(CActor& actor);
+
+    void EnterSwoopAttackMode();
+    void AdvanceSwoopAttackMode(float time);
+    void ExitSwoopAttackMode();
+
     int m_isLunging;  // 1408
 };
 

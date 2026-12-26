@@ -502,7 +502,8 @@ struct ActorList {
 };
 class CJinxedLevel : public CLevel {
 public:
-    char unknown864[36];
+    char unknown864[16];
+    ActorList m_blastBugs;   // 880
     ActorList m_chasers;     // 900: INFERRED
     ActorList m_targets;     // 920: INFERRED
     CActor* m_referee;       // 940: CMiniGameReferee
