@@ -86,6 +86,15 @@ Many files were on real classes already, but `#pragma interface` kept the compil
 
 `PredefinedLinkCauses` (28 tables), `Region` (6), `PredefinedLinkConditionals` (12), `GameConditionals` (1) and `PostEffectLinkEvents` (7) followed later the same day, on real classes.
 
-Still to do. The file writes its table by hand (`__vt__...` stored in a constructor): `Game`, `Light`, `LoadingScreen`,
-`SpringManager`, `StarField`, `StaticMeshBase`, `Widget`, `AlphaManager`. A private copy of a class: `LightningBolt`, `Portal`, the three behaviours. Missing methods in the class: `CAnimLinkToken` (`Init`, `AddLink`).
+## The world classes (same day, in parallel)
+
+`Deity`, `Light`, `LightningBolt`, `Microphone`, `VexxDeity`, `VexxAllocator`, the four collision parts, the three behaviours, `Prop`, `Portal` (two tables), `PlayerObject` and `Creature`: 8,128 bytes, no exception.
+
+- **A class in a big header with many small functions** (`CCreature`, `CPlayerObject`): `#pragma implementation` of the whole header writes a copy of each small function. Give only the class a name:
+  `#pragma interface "creature_object_class"` directly before the class, a plain `#pragma interface` in the line after its opening brace, and `#pragma implementation "creature_object_class"` at the top of the `.cpp`. Only the table is added.
+  With the second pragma behind the class, 15 copies appear.
+- `Portal_table` is a matching unit although `Portal.cpp` has an open function: the table does not depend on it.
+
+Still to do. The file writes its table by hand (`__vt__...` stored in a constructor): `Game`, `LoadingScreen`,
+`SpringManager`, `StarField`, `StaticMeshBase`, `Widget`, `AlphaManager`. Missing methods in the class: `CAnimLinkToken` (`Init`, `AddLink`).
 Extra copies: `ItemObject`, `PostProcessing`, `Material`, `NavLink`, `DynamicMesh`.
