@@ -3,7 +3,7 @@
 //
 // Owns .rodata 0x8026D910-0x8026D950, so the constants of those functions must stay literals. The other constants are external: the
 // property table and a string that no function here reads come in between.
-#include "game/camera.hpp"
+#include "game/camera_math.hpp"
 
 extern "C" {
 extern const char MemberProperties__21CCameraCircleBehavior[];        // properties
@@ -38,9 +38,9 @@ inline vector3& SetLengthOf(vector3& v, float length) {
 class CCameraCircleBehavior : public CCameraBehavior {
 public:
     float Radius() const;
-    float YawTo(const vector3& point) const;            // INFERRED: the name
+    float YawFromPosition(const vector3& point) const;
     vector3 PositionBasedOnYaw(float yaw) const;
-    void SetStartPosition();                            // INFERRED: the name
+    void CalculateCurrentlyDesiredPosition();
     float MinYawOffset() const;
     float CurrentlyDesiredYaw() const;
     vector3 CalculateCurrentPosition(float time);
@@ -75,17 +75,11 @@ static inline float YawOf(const CCameraCircleBehavior* self, const vector3& poin
     return -Heading(offset);
 }
 
-// The camera as a CThirdPersonCamera, or 0
-template <class T, const CActor::dynamic_cast_info_type* Type>
-inline T* ActorCast(CActor* actor) {
-    return actor && IsKindOf<Type>(actor) ? static_cast<T*>(actor) : 0;
-}
-
 void CCameraCircleBehavior::TurnOn() {
     CCameraBehavior::TurnOn();
-    SetStartPosition();
+    CalculateCurrentlyDesiredPosition();
     if (Camera()) {
-        m_current = PositionBasedOnYaw(YawTo(Camera()->m_position));
+        m_current = PositionBasedOnYaw(YawFromPosition(Camera()->m_position));
     } else {
         m_current = ForwardInWorld();
         SetLengthOf(m_current, Radius());
@@ -93,11 +87,11 @@ void CCameraCircleBehavior::TurnOn() {
     }
 }
 
-void CCameraCircleBehavior::SetStartPosition() {
+void CCameraCircleBehavior::CalculateCurrentlyDesiredPosition() {
     CThirdPersonCamera* camera = ActorCast<CThirdPersonCamera, &CThirdPersonCamera::m_dynamic_cast_info>(Camera());
     if (camera) {
         vector3 focus = camera->m_focusActor.Get()->m_position;
-        m_start = PositionBasedOnYaw(YawTo(focus));
+        m_start = PositionBasedOnYaw(YawFromPosition(focus));
     } else {
         m_start = m_position;
     }
@@ -268,7 +262,7 @@ void CCameraCircleBehavior::Setup() {
     m_updateOrder = 126;
 }
 
-float CCameraCircleBehavior::YawTo(const vector3& point) const {
+float CCameraCircleBehavior::YawFromPosition(const vector3& point) const {
     vector3 offset = point;
     offset -= Position(this);
     offset.z = -offset.z;

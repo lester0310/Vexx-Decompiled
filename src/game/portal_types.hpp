@@ -135,17 +135,10 @@ struct CView {
     void SetPixelSize(float size) __asm__("SetPixelSize__4viewf");
     float CalculatePixelSizeForYFOV(float angle) const __asm__("CalculatePixelSizeForYFOV__C4viewf");
 };
-class CCamera : public CActor {
-public:
-    CCamera(const char* type, const char* name, const char* values);
-    virtual void V98(); virtual void V99();
-    virtual void ActorCrossedPortal(CActor* actor, CPortal* portal, CActor* target);    // 100
-    CView view;                                                 // 616
-    char pad1056[16];
-    int renderKind;                                             // 1072, INFERRED: 1 through a portal, 2 mirror, 3 snapshot
-    vector3 portalPosition;                                     // 1076, INFERRED
-    void SetPortalPosition(vector3 position) { portalPosition = position; }
-};
+#include "game/camera.hpp"
+inline CView& ViewOf(CCamera& camera) { return reinterpret_cast<CView&>(camera.m_view); }
+inline void SetPortalPosition(CCamera& camera, vector3 position) { camera.m_portalPosition = position; }
+
 
 struct CPortalManagerHelper;
 class CPortalManager {

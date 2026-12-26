@@ -2019,11 +2019,11 @@ extern const float lbl_8028A85C = 0.1f;
 }
 extern "C" {
 void EnableNoCameraCollisionFaceFlags(CCameraBehavior*);
-void fn_8011701C(CCameraBehavior*);                 // DisableNoCameraCollisionFaceFlags
+void DisableNoCameraCollisionFaceFlags__15CCameraBehaviorFv(CCameraBehavior*);                 // DisableNoCameraCollisionFaceFlags
 void Update__15CCameraBehaviorFf(CCameraBehavior*, float time);     // Update__15CCameraBehaviorFf
 void AddPositionToCamera__15CCameraBehaviorFRC7vector3Q214CBlendedCamera17ePositionPriorityiPc(CCameraBehavior*, const vector3& position, int priority, int, const char* name);   // AddPositionToCamera
 void AddLookAtPosition__14CBlendedCameraFRC7vector3fQ214CBlendedCamera17ePositionPriorityiPCc(CActor* camera, const vector3& point, float weight, int priority, int, const char* name);
-void fn_8011531C(CActor* camera);                   // HandleUserInducedMovementEnding__14CBlendedCameraFv
+void HandleUserInducedMovementEnding__14CBlendedCameraFv(CActor* camera);                   // HandleUserInducedMovementEnding__14CBlendedCameraFv
 const char* fs__FPCce(const char* format, ...);
 void fn_80215500(CFreeFollowCameraBehavior*);
 int fn_80215428(const CFreeFollowCameraBehavior*);  // JustFinishedUserInducedSpin
@@ -2150,9 +2150,9 @@ void Update__25CFreeFollowCameraBehaviorFf(CFreeFollowCameraBehavior* self, floa
         self->AdvanceVerticalDifferenceRangeExtents();
         AddPositionToCamera__15CCameraBehaviorFRC7vector3Q214CBlendedCamera17ePositionPriorityiPc(self, self->position, 1, 0, "FFollow");
         if (fn_80215428(self))
-            fn_8011531C(Camera__15CCameraBehaviorCFv(self));
+            HandleUserInducedMovementEnding__14CBlendedCameraFv(Camera__15CCameraBehaviorCFv(self));
     }
-    fn_8011701C(self);
+    DisableNoCameraCollisionFaceFlags__15CCameraBehaviorFv(self);
     self->unknown1780 = LinearVector3Blend__FRC7vector3RC7vector3fi(self->unknown1780, self->unknown1792, 0.1f, 1);
     self->unknown1792.SetZero();
     self->unknown756 = time;

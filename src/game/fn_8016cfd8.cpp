@@ -14,7 +14,7 @@ static inline void Zero(vector3& v, float f) {
     v.x = f;
 }
 
-static inline vector3 LookPosition(const CJinxedCamera* camera) { return camera->m_lookPosition; }
+static inline vector3 LookPosition(const CJinxedCamera* camera) { return camera->m_lookAt; }
 
 }
 

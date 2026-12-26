@@ -2,7 +2,7 @@
 // Range: 0x8011852C - 0x80118D9C (2160 bytes, 13 functions). Built with -mps-float.
 //
 // Owns .rodata 0x8026DA1C-0x8026DA48, so the constants of those functions must stay literals.
-#include "game/camera.hpp"
+#include "game/camera_math.hpp"
 #include "game/path_followers.hpp"
 
 struct FollowSpeed {

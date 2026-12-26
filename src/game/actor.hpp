@@ -190,6 +190,7 @@ public:
 
     // Place, rotation and scale
     vector3 WorldPosition(const vector3& position) const;
+    vector3 UnscaledWorldPosition(const vector3& position) const;
     vector3 UnscaledWorldDirection(const vector3& direction) const;
     void GetUnscaledWorldDirection(vector3& direction) const;
     vector3 WorldDirection(const vector3& direction) const;

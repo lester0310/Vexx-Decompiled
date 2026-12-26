@@ -114,7 +114,7 @@ void StopRenderAfterOverlays__15CPostProcessingFv(PostProcessing*);          // 
 void Display__15CPostProcessingFv(PostProcessing*);          // CPostProcessing::Display
 void DisplayAfterOverlays__15CPostProcessingFv(PostProcessing*);          // CPostProcessing::DisplayAfterOverlays
 void Clear__15CPostProcessingFv(PostProcessing*);          // CPostProcessing::Clear
-void fn_800DDB60(CCamera*, Matrix4*);
+void GetViewToWorldMatrix__7CCameraCFR7matrix4(CCamera*, Matrix4*);
 int FindRegions__6CLevelCFR23CQuickVector_P7CRegion_RC7vector3PC18CCollisionSubspacePC6CActor(const CLevel*, QuickVector<Region*>&, const vector3&, const void*, const CActor*);   // CLevel::FindRegions
 Region* FirstFluidRegion__7CRegionFRC23CQuickVector_P7CRegion_(const QuickVector<Region*>&);   // CRegion::FirstFluidRegion
 CActor* __ct__12CScreenShakeFfUiUiffffff(void*, float, unsigned int, unsigned int, float, float, float, float, float, float);
@@ -556,7 +556,7 @@ int CLevel_GetCurrentCameraMatrix(const CLevel* level, Matrix4* matrix) {
     CCamera* camera = level->m_renderCamera;
     int found = Exists(camera);
     if (found)
-        fn_800DDB60(camera, matrix);
+        GetViewToWorldMatrix__7CCameraCFR7matrix4(camera, matrix);
     return found;
 }
 

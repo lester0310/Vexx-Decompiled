@@ -7,7 +7,7 @@ extern "C" {
 extern void *_g_JinxedGame;
 void fn_801ABF44();
 void *fn_801ACA04(void *self);
-void fn_80115C74(void *self, void *arg);
+void SetIgnoreInfluencers__14CBlendedCameraFi(void *self, void *arg);
 void UpdateMicrophone__13CJinxedCameraFv(void *self);
 int FollowBehavior__13CJinxedCameraCFv(void *cam);
 void *__opP6CActor__Ct8safe_ptr1Z6CActor(void *sp);
@@ -40,7 +40,7 @@ void Update__13CJinxedCameraFf(char *self, float dt)
   char *game = *((char **) (&_g_JinxedGame));
   *((void **) (self + 1368)) = *((void **) (game + 312));
   *((void **) (self + 1424)) = *((void **) (game + 316));
-  fn_80115C74(self, *((void **) (game + 320)));
+  SetIgnoreInfluencers__14CBlendedCameraFi(self, *((void **) (game + 320)));
   UpdateMicrophone__13CJinxedCameraFv(self);
   if ((FollowBehavior__13CJinxedCameraCFv(*new_var) & 16) == 0)
   {

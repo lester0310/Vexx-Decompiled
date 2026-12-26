@@ -35,7 +35,7 @@ void CPlayerObject::ManageCamera(float elapsed) {
     if (HasState(this, 0x80000)) {
         CJinxedCamera* camera = GetBlendedCamera();
         if (camera) {
-            camera->m_blendTime = 0.07f;
+            camera->m_softLookAtTime = 0.07f;
         }
     }
     if (m_slowTrackingTime > 0.0f || HasAnyModeFlags(0x200000)) {
