@@ -24742,7 +24742,8 @@
   [
    "_vt.7CTikTok",
    "__vt__7CTikTok",
-   "vtable"
+   "unit_vtable",
+   "TikTok_table.o"
   ],
   [
    "dynamic_cast_info__C9CCreature",
