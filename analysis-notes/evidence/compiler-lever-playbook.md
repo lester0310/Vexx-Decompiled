@@ -2579,6 +2579,13 @@ test is in block 0, together with the parameter copies, nothing can be placed th
 | `fmr` in a late branch | `float none = lbl_X; float& r = none; return r;` in an inline helper |
 | Loads stay in the order of the source | declare the label without `const` (`extern "C" float lbl_X;`) |
 
+- **`lis` loads of several constants in the order of the arguments, a zero included:** make every argument of the call a named `const float`, the zero too. Example: `CMonsterYabu::AdvanceFlankMode`.
+- **Two groups of constant loads, one before and one after a call:** define the second `const float` after the call. Example: `CBaseNormalYabu::EnterScreamMode`.
+- **Temporary objects at swapped stack places in a constructor call:** pass the class argument by value instead of by reference. Example: the constructor of `CNormalYabu2` (`Pillar value`).
+- **A byte member set from a shared zero register:** an inline setter that takes `int`. Example: `SetTouchesPlayer`.
+- **The address of a table comes first in retail:** give the table to the inline helper as a reference. Example: `CMonsterYabu::ValueNow`.
+- **A `const char` array that is used by name gives a second copy of the text:** put the text in a structure with one array. Example: `lbl_802825AC` of `Yabu.cpp`.
+- **The first constant of a file:** a file with an integer-to-float bias has 8-byte alignment in `.rodata`. If all offsets are 4 off, the constant before the assumed border belongs to the file. Example: 0x80281F48.
 - **Unread `int` in `.bss`:** a global `int` comes last; an object with an empty constructor keeps its place in the source.
 - **`lis rN,-32728` without a relocation in the retail object:** dtk did not find it. Add it under `add_relocations` in `config.yml`; do not search for a source form.
 - **The linker stops with code 99 and no message:** an undefined name. Compare `nm` of our object with the retail object and look for `U` names that `symbols.txt` knows under another name.

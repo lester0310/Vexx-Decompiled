@@ -97,7 +97,7 @@ void destroyPointer(ActorPtr*, int) __asm__("_._t8safe_ptr1Z6CActor");
 void destroyCreature(void*, int) __asm__("__dt__9CCreatureFv");
 AssociatedActors* AddAssociatesIntermediate(ActorBase*);
 void End__6CActorFv(ActorBase*);
-void fn_801BC54C(Creature*);
+void PushPlayerFromPillar__Q26Bosses12CNormalYabu2Fv(Creature*);
 void fn_801BCA50(int, int);
 ActorBase* FindFirstInstance__10CLightningFPC6CActor(ActorBase*);
 int EnterAttackOrNextBestMode__9CCreatureFv(Creature*);
