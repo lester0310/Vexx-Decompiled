@@ -4,7 +4,6 @@
 #pragma once
 struct Data_lbl_802D1710;
 struct Data_lbl_802D1790;
-struct Data_lbl_802D17E0;
 struct Data_lbl_802D1830;
 struct Data_lbl_802D1B90;
 struct Data_lbl_802D1BD0;
@@ -67,9 +66,6 @@ struct Data_lbl_802D1BD0 {
     int field0;
 };
 struct Data_lbl_802D1D58 {
-    int field0;
-};
-struct Data_lbl_802D17E0 {
     int field0;
 };
 struct Data_lbl_802D1710 {
@@ -437,9 +433,8 @@ struct SceneActor : Argument0_fn_801F7768_140Base {
     inline const ViewCopy& View();
 };
 extern "C" {
-extern Data_lbl_802D1710 lbl_802D1710;
+extern Data_lbl_802D1710 __vt__18CSnapshotEffectPS2;
 extern Data_lbl_802D1790 __vt__28CSuckHoleFullscreenEffectPS2;
-extern Data_lbl_802D17E0 __vt__29CWaterWarpFullscreenEffectPS2;
 extern Data_lbl_802D1830 __vt__10CPS2Portal;
 extern Data_lbl_802D1B90 lbl_802D1B90;
 extern Data_lbl_802D1BD0 __vt__11CStaticMesh;
@@ -462,7 +457,6 @@ void GXTexModeSync();
 void GXSetBlendMode(int, int, int, int);
 void __ct__25CSuckHoleFullscreenEffectFff(Argument0_fn_801F47F0*, float);
 void __dt__25CSuckHoleFullscreenEffectFv(Argument0_fn_801F482C*, int);
-float __ct__26CWaterWarpFullscreenEffectFv(Argument0_fn_801F5804*);
 void __dt__7CPortalFv(Enemy*, int);
 void __ct__7CPortalFPCcPCcPCcP14CPortalManager(Result___nw__FUi*, int, int, int, int);
 void fn_800E73B8(int, int, int);
@@ -474,7 +468,6 @@ void __dt__20CPortalManagerHelperFv(Argument0_fn_801F76AC*, int);
 void __dt__5CMeshFv(Argument0_fn_801FA7FC*, int);
 void __dt__13CMeshResourceFv(void*, int);
 int __ct__28CSuckHoleFullscreenEffectPS2Fff(Argument0_fn_801F47F0*, float, float);
-int __ct__29CWaterWarpFullscreenEffectPS2Fv(Argument0_fn_801F5804*);
 int fn_801F5930(Result___nw__FUi*);
 void fn_801F6D08();
 void fn_801F6D4C(Argument0_fn_801F6D4C*);
@@ -1157,30 +1150,6 @@ struct WarpWave {
 struct WarpColor { unsigned char r, g, b, a; };
 struct TexCoord { float u, v; };
 // Draws the frame again on a grid that moves like water.
-struct WaterWarp {
-    int unknown0[2];
-    unsigned int state;
-    Portals cameras;
-    int unknown24;
-    CameraFilter* filter;
-    int unknown32;
-    int columns;
-    int rows;
-    int pointColumns;
-    int pointRows;
-    int unknown52;
-    float margin;
-    int numTriangles;
-    WarpWave* waves;
-    int unknown68[2];
-    Vector3* points;
-    TexCoord* uvs;
-    WarpColor* colors;
-    Vector3* vertices;
-    TexCoord* vertexUvs;
-    WarpColor* vertexColors;
-    unsigned char r, g, b;
-};
 struct ScreenBitmap {
     int unknown0;
     struct { int unknown0; short width, height; }* image;
@@ -1288,7 +1257,6 @@ void GXInitTexObjLOD(void*, int, int, float, float, float, unsigned char, unsign
 void fn_800137F8(int, int, int, float, float, int, int, int, int, int, int);
 void GXLoadPosMtxImm(const void*, int);
 void GXSetCurrentMtx(int);
-void __dt__26CWaterWarpFullscreenEffectFv(void*, int);
 void fn_801F59DC(FrameStore*);
 void fn_801F5AEC(FrameStore*);
 void fn_801F5BC8(FrameStore*);
@@ -1353,14 +1321,12 @@ int fn_800E3998(SceneActor*, SceneActor*);
 void fn_800E3468(SceneActor*, SceneActor*, int);
 void fn_800E35E8(SceneActor*, SceneActor*, int);
 void fn_800E7464(SceneActor*, SceneActor*, int);
-void Simulation__26CWaterWarpFullscreenEffectFv(struct WaterWarp*);
 void GXSetNumTevStages(unsigned char);
 void GXLoadTexObj(const void*, int);
 void GXSetNumTexGens(unsigned char);
 void GXSetTexCoordGen2(int, int, int, int, int, int);
 void GXSetTevOrder(int, int, int, int);
 void GXSetTevOp(int, int);
-void fn_801F4F64(struct WaterWarp*, float, float, float, float, float, float, float, float);
 void x_sincos__FfRfRf(float, float&, float&);
 void ENG_Get2DClipArea(int&, int&, int&, int&);
 void ENG_Set2DClipArea__Fiiii(int, int, int, int);

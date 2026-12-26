@@ -260,6 +260,19 @@ class Tree(unittest.TestCase):
         self.assertEqual(json.loads(after[self.root / rename.FIXUPS]), {"a.o": [["Reset__5Timer", "Reset__5TimerFv"]]})
         self.assertEqual(rename.run(self.root, rows, write=True)[0], {})
 
+    def test_a_wrong_template_name_is_taken_back(self):
+        table, source, symbols = self.root / rename.FIXUPS, self.root / "src/game/a.cpp", self.root / rename.SYMBOLS
+        source.write_text('void f() asm("Setup__6CAI_5Rings_Fv");')
+        symbols.write_text(symbols.read_text().replace("fn_80000010 =", "Setup__6CAI<5Rings>Fv ="))
+        table.write_text(json.dumps({"a.o": [["Setup__6CAI_5Rings_Fv", "Setup__6CAI<5Rings>Fv"], ["Setup__3Own", "Setup__6CAI<5Rings>Fv"]]}))
+        right = [row("0x80000010", "Setup__5CRealFv")]
+        self.assertEqual(rename.retract(self.root, right, {}, write=True), ({}, {}))  # nobody has reviewed it
+        back, _ = rename.retract(self.root, right, {"0x80000010": "read"}, write=True)
+        self.assertEqual(back, {"Setup__6CAI<5Rings>Fv": "fn_80000010"})
+        self.assertIn(b'asm("fn_80000010")', source.read_bytes())
+        self.assertEqual(json.loads(table.read_text()), {"a.o": [["Setup__3Own", "fn_80000010"]]})
+        self.assertEqual(rename.retract(self.root, right, {"0x80000010": "read"}), ({}, {}))
+
 
 class Verify(unittest.TestCase):
     @staticmethod

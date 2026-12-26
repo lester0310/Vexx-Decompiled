@@ -301,3 +301,41 @@
 0x801E6E30	wrong name corrected, see names.tsv
 0x801E4414	wrong name corrected, see names.tsv
 0x802518C8	wrong name corrected, see names.tsv
+0x801F0C50	wrong name corrected: it had the name of the template of CFallAwayGameReferee, but it belongs to CRingsGameAI (its constructor stores the table)
+0x801F0EA0	wrong name corrected: it had the name of the template of CFallAwayGameReferee, but it belongs to CRingsGameAI (its constructor stores the table)
+0x801F0ED0	wrong name corrected: it had the name of the template of CFallAwayGameReferee, but it belongs to CRingsGameAI (its constructor stores the table)
+0x801F1018	wrong name corrected: it had the name of the template of CFallAwayGameReferee, but it belongs to CRingsGameAI (its constructor stores the table)
+0x801F1048	wrong name corrected: it had the name of the template of CFallAwayGameReferee, but it belongs to CRingsGameAI (its constructor stores the table)
+0x801F10A4	wrong name corrected: it had the name of the template of CFallAwayGameReferee, but it belongs to CRingsGameAI (its constructor stores the table)
+0x802D1230	wrong name corrected: it had the name of the template of CFallAwayGameReferee, but it belongs to CRingsGameAI (its constructor stores the table)
+0x802D12C0	wrong name corrected: it had the name of the template of CFallAwayGameReferee, but it belongs to CRingsGameAI (its constructor stores the table)
+0x80252FA4	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80252FF4	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80253024	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x8025302C	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80253054	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80253084	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80253114	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80253244	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80252B9C	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80252BEC	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80252C1C	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80252C24	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80252C4C	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80252C7C	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80252C80	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80252CEC	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80252AEC	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80252B3C	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80252B6C	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80252B74	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80252CF0	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80252D20	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80252DE4	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x80252FA0	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x802B6CC0	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x802B6FE8	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x802B6500	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x802B6C30	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x802B61D8	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv
+0x802B6C78	wrong name corrected: the three copies of CTakeAwayUserControlAI, CRingsGameAI and CRumbleGameAI had each other's names; see the note in names.tsv

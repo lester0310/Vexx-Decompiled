@@ -8,6 +8,8 @@ extern "C" {
 extern const char lbl_80287AAC[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_80287AD8[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80287AF4[] = "Filename not saved in release builds.";
+
+void fn_801F0E10(int initialize, int priority);
 }
 
 static inline unsigned int CountOf(const VectorOf<CBaseVexxAI::CStep>& steps) { return steps.m_last - steps.m_first; }
@@ -20,7 +22,8 @@ static inline void ClearIfAny(VectorOf<CBaseVexxAI::CStep>& steps) {
 namespace MiniGame {
 
 // 0x801F08D8 (620 bytes)
-CState* CChaseState::fn_801F08D8(float, CRingsGameAI* ai) {
+CState* CRingsGameAI::CStateCollect::Update(float, CStateMachine* machine) {
+    CRingsGameAI* ai = static_cast<CRingsGameAI*>(machine);
     CRingsGameReferee* game = aiGetMinigame(ai);
     if (HasSteps(ai->m_steps))
         return 0;
@@ -50,9 +53,9 @@ CState* CChaseState::fn_801F08D8(float, CRingsGameAI* ai) {
                 }
             }
         }
-        if (fn_801F0B44(ai))
+        if (CheckForAttackingNearbyPlayer(ai))
             return ai->m_states[1];
-        fn_801F0F94(ai);
+        UpdateRingTarget(ai);
         if (target) {
             ai->fn_8019A6A0(target->m_position);
             ai->m_speed = lbl_8027D4E4;
@@ -62,7 +65,7 @@ CState* CChaseState::fn_801F08D8(float, CRingsGameAI* ai) {
 }
 
 // 0x801F0B44 (268 bytes)
-int CChaseState::fn_801F0B44(CRingsGameAI* ai) {
+int CRingsGameAI::CStateCollect::CheckForAttackingNearbyPlayer(CJinxedMiniGameAI* ai) {
     CRingsGameReferee* game = aiGetMinigame(ai);
     CActor* body = ai->m_body;
     CActor* chased = game->m_vexx;
@@ -84,9 +87,10 @@ int CChaseState::fn_801F0B44(CRingsGameAI* ai) {
     return 0;
 }
 
-extern "C" {
 // 0x801F0C50 (448 bytes)
-CState* Update__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFfP13CStateMachine(CHoldState*, CRingsGameAI* ai) {
+// Name INFERRED (not recovered): describes what the code does.
+CState* CRingsGameAI::CStateAttack::Update(float, CStateMachine* machine) {
+    CRingsGameAI* ai = static_cast<CRingsGameAI*>(machine);
     CActor* chased = aiGetMinigame(ai)->m_vexx;
     CActor* body = ai->m_body;
     if (!IsIt(chased) || !IsIt(body)) {
@@ -108,6 +112,7 @@ CState* Update__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameR
     return ai->m_states[0];
 }
 
+extern "C" {
 // 0x801F0E10 (40 bytes)
 void fn_801F0E10(int initialize, int priority) {
     if (priority != 65535) {
@@ -120,25 +125,15 @@ void fn_801F0E10(int initialize, int priority) {
 }
 }
 
-// 0x801F0E38 (40 bytes): starts with the first state.
-void CRingsGameAI::fn_801F0E38() {
-    SetState__13CStateMachineFPQ213CStateMachine6CState(this, m_states[0]);
-}
+// 0x801F0E38 (40 bytes)
+// Name INFERRED (not recovered): describes what the code does.
+void CRingsGameAI::StartAI() { SetState(m_states[0]); }
 
-extern "C" {
 // 0x801F0E60 (64 bytes)
-CRingsGameAI* __ct__Q28MiniGame12CRingsGameAIFv(CRingsGameAI* self) {
-    __ct__Q28MiniGame17CJinxedMiniGameAIFUi(self, 2);
-    SetMethodTable(self, __vt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_);
-    return self;
-}
+CRingsGameAI::CRingsGameAI() : CJinxedMiniGameAI(2) {}
 
-// 0x801F0EA0 (48 bytes): the destructor of CRingsGameAI
-void __dt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_Fv(CRingsGameAI* self, int flags) {
-    SetMethodTable(self, __vt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_);
-    __dt__Q28MiniGame17CJinxedMiniGameAIFv(self, flags);
-}
-}
+// 0x801F0EA0 (48 bytes)
+CRingsGameAI::~CRingsGameAI() {}
 
 extern "C" {
 // String of the inline functions that wait for a resource, not used in this build
@@ -148,38 +143,27 @@ extern const float lbl_80287B78 = 0.0f;
 extern const float lbl_80287B7C = 0.0f;
 }
 
-
-extern "C" {
 // 0x801F0ED0 (124 bytes)
-void Setup__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_Fv(CRingsGameAI* self) {
-    fn_801F068C(self);
-    CChaseState* chase = static_cast<CChaseState*>(operator new(4));
-    AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 0, fn_801F0F4C(chase));
-    CHoldState* hold = static_cast<CHoldState*>(operator new(8));
-    hold->m_methodTable = __vt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHold;
-    hold->m_elapsed = 0.0f;
-    AddState__13CStateMachineFUiPQ213CStateMachine6CState(self, 1, hold);
+// Port: give CStateAttack a constructor that sets its member. Here it would leave a copy of itself, which the original linker removed.
+void CRingsGameAI::Setup() {
+    CJinxedMiniGameAI::Setup();
+    AddState(0, new CStateCollect);
+    CStateAttack* attack = new CStateAttack;
+    attack->m_elapsed = 0.0f;
+    AddState(1, attack);
 }
 
-// 0x801F0F4C (20 bytes): the constructor of CChaseState
-CChaseState* fn_801F0F4C(CChaseState* self) {
-    self->m_methodTable = lbl_802D1278;
-    return self;
-}
+// 0x801F0F4C (20 bytes)
+CRingsGameAI::CStateCollect::CStateCollect() {}
 
-// 0x801F0F60 (48 bytes): its destructor
-void fn_801F0F60(CChaseState* self, int flags) {
-    self->m_methodTable = lbl_802D1278;
-    __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(self, flags);
-}
+// 0x801F0F60 (48 bytes)
+CRingsGameAI::CStateCollect::~CStateCollect() {}
 
-// 0x801F0F90 (4 bytes): Setup of CChaseState
-void fn_801F0F90() {
-}
-}
+// 0x801F0F90 (4 bytes)
+void CRingsGameAI::CStateCollect::Setup(CStateMachine*) {}
 
 // 0x801F0F94 (128 bytes)
-void CChaseState::fn_801F0F94(CRingsGameAI* ai) {
+void CRingsGameAI::CStateCollect::UpdateRingTarget(CJinxedMiniGameAI* ai) {
     CActor* body = ai->m_body;
     CRingsGameReferee* game = aiGetMinigame(ai);
     CActor* found = game->fn_801A043C(body);
@@ -192,33 +176,28 @@ void CChaseState::fn_801F0F94(CRingsGameAI* ai) {
     }
 }
 
-extern "C" {
-// 0x801F1014 (4 bytes): Exit of CChaseState
-void fn_801F1014() {
-}
+// 0x801F1014 (4 bytes)
+void CRingsGameAI::CStateCollect::Exit(CStateMachine*) {}
 
-// 0x801F1018 (48 bytes): the destructor of CHoldState
-void __dt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFv(CHoldState* self, int flags) {
-    self->m_methodTable = __vt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHold;
-    __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(self, flags);
-}
+// 0x801F1018 (48 bytes)
+// Name INFERRED (not recovered): describes what the code does.
+CRingsGameAI::CStateAttack::~CStateAttack() {}
 
 // 0x801F1048 (92 bytes)
-void Setup__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFP13CStateMachine(CHoldState* self, CRingsGameAI* ai) {
+// Name INFERRED (not recovered): describes what the code does.
+void CRingsGameAI::CStateAttack::Setup(CStateMachine* machine) {
+    CRingsGameAI* ai = static_cast<CRingsGameAI*>(machine);
     CActor* chased = aiGetMinigame(ai)->m_vexx;
     ai->m_target.Link(chased);
     ai->MoveTo(chased->m_position);
-    self->m_elapsed = 0.0f;
+    m_elapsed = 0.0f;
 }
 
 // 0x801F10A4 (4 bytes)
-void Exit__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHoldFP13CStateMachine() {
+// Name INFERRED (not recovered): describes what the code does.
+void CRingsGameAI::CStateAttack::Exit(CStateMachine*) {}
+
 }
 
 // 0x801F10A8 (44 bytes)
-void fn_801F10A8() {
-    fn_801F0E10(1, 65535);
-}
-}
-
-}
+extern "C" void fn_801F10A8() { fn_801F0E10(1, 65535); }

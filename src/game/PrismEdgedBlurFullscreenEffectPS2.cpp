@@ -3,6 +3,24 @@
 // may have had another ending.
 // Built with -mps-float. Owns .rodata 0x80287C78-0x80287D98 and .bss 0x8031ED34-0x8031ED54, so the constants must stay literals.
 #include "game/minigame_decls.hpp"
+typedef ScreenCamera EffectCamera;
+typedef CameraVector EffectCameras;
+typedef EffectUser EffectFilter;
+typedef ScreenBitmap EffectBitmap;
+#include "game/fullscreen_effect_classes.hpp"
+
+class CPrismEdgedBlurFullscreenEffectPS2 : public CPrismEdgedBlurFullscreenEffect {
+public:
+    CPrismEdgedBlurFullscreenEffectPS2();
+    virtual ~CPrismEdgedBlurFullscreenEffectPS2();
+    virtual void PreRender();
+    virtual void PostRender();
+    virtual void Display();
+    virtual void Clear();
+    void Display(float u0, float v0, float u1, float v1, float width, float height, float x, float y);
+
+    ScreenCamera* m_camera;  // 56: that it draws for now
+};
 
 extern "C" {
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -15,10 +33,9 @@ extern const char lbl_80287CE8[] = "Post: Prismedgedblur created\n";
 extern const char lbl_80287D08[] = "Post: Prismedgedblur destroyed\n";
 }
 
-extern "C" {
 // 0x801F1A6C (1436 bytes)
-void Display__34CPrismEdgedBlurFullscreenEffectPS2Fv(TintedBlurEffect* self) {
-    if (!self->IsActive() && self->cameras.empty())
+void CPrismEdgedBlurFullscreenEffectPS2::Display() {
+    if (!IsActive() && m_cameras.empty())
         return;
     ScreenBitmap* target = getRenderTarget();
     beginMaterials();
@@ -37,10 +54,10 @@ void Display__34CPrismEdgedBlurFullscreenEffectPS2Fv(TintedBlurEffect* self) {
         GXSetBlendMode(1, 1, 0, 3);
         GXSetCullMode(0);
         float u0, v0, u1, v1;
-        if (!self->cameras.empty()) {
-            for (ScreenCamera** item = self->cameras.begin(); item != self->cameras.end(); ++item) {
+        if (!m_cameras.empty()) {
+            for (ScreenCamera** item = m_cameras.begin(); item != m_cameras.end(); ++item) {
                 ScreenCamera* camera = *item;
-                if (!self->user || self->user->Uses(camera)) {
+                if (!m_filter || m_filter->Uses(camera)) {
                     view seen;
                     seen = camera->View();
                     int left, top, right, bottom;
@@ -53,21 +70,21 @@ void Display__34CPrismEdgedBlurFullscreenEffectPS2Fv(TintedBlurEffect* self) {
                     float height = y1 - y0;
                     float scaleX = 1.0f / target->Width();
                     float scaleY = 1.0f / target->Height();
-                    self->camera = *item;
+                    m_camera = *item;
                     u0 = x0;
                     v0 = y0;
                     u1 = x1;
                     v1 = y1;
-                    Display__34CPrismEdgedBlurFullscreenEffectPS2Fffffffff(self, u0 * scaleX, v0 * scaleY, u1 * scaleX, v1 * scaleY, width, height, x0, y0);
+                    Display(u0 * scaleX, v0 * scaleY, u1 * scaleX, v1 * scaleY, width, height, x0, y0);
                 }
             }
         } else {
             float width = target->Width();
             float height = target->Height();
-            self->camera = screenEffects->camera;
+            m_camera = screenEffects->camera;
             u0 = v0 = 0.0f;
             u1 = v1 = 1.0f;
-            Display__34CPrismEdgedBlurFullscreenEffectPS2Fffffffff(self, u0, v0, u1, v1, width, height, 0.0f, 0.0f);
+            Display(u0, v0, u1, v1, width, height, 0.0f, 0.0f);
         }
         GXSetZMode(1, 3, 1);
         GXSetBlendMode(1, 4, 5, 0);
@@ -83,10 +100,10 @@ struct BlurColor {
 void DrawScreen(BlurColor, float x, float y, float z, float width, float height, float u0, float v0, float u1, float v1) __asm__("fn_80012AD8");
 
 // 0x801F2008 (1080 bytes)
-void Display__34CPrismEdgedBlurFullscreenEffectPS2Fffffffff(TintedBlurEffect* self, float u0, float v0, float u1, float v1, float width, float height, float x, float y) {
-    unsigned char red = static_cast<unsigned char>(self->red * 255.0f);
-    unsigned char green = static_cast<unsigned char>(self->green * 255.0f);
-    unsigned char blue = static_cast<unsigned char>(self->blue * 255.0f);
+void CPrismEdgedBlurFullscreenEffectPS2::Display(float u0, float v0, float u1, float v1, float width, float height, float x, float y) {
+    unsigned char red = static_cast<unsigned char>(m_red * 255.0f);
+    unsigned char green = static_cast<unsigned char>(m_green * 255.0f);
+    unsigned char blue = static_cast<unsigned char>(m_blue * 255.0f);
     float strength = 1.0f;
     float drawnWidth = width;
     float drawnHeight = height;
@@ -98,7 +115,7 @@ void Display__34CPrismEdgedBlurFullscreenEffectPS2Fffffffff(TintedBlurEffect* se
     float bottom = v1;
     float lastWidth = drawnWidth * 0.6f;
     float lastHeight = drawnHeight * 0.6f;
-    ScreenCamera* camera = self->camera;
+    ScreenCamera* camera = m_camera;
     if (camera) {
         static AiVec3 lastPosition;
         static AiVec3 lastRotation;
@@ -149,65 +166,41 @@ void Display__34CPrismEdgedBlurFullscreenEffectPS2Fffffffff(TintedBlurEffect* se
         bottom -= stepV;
     }
 }
-}
 
-extern "C" {
+// 0x801F2440 (40 bytes)
+CPrismEdgedBlurFullscreenEffect* CPrismEdgedBlurFullscreenEffect::Alloc() { return new CPrismEdgedBlurFullscreenEffectPS2; }
+
 // INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
 extern const char lbl_80287D70[] = "Blocking on an async load for CRC=%x.\n";
-}
-
-extern "C" {
-// 0x801F2440 (40 bytes)
-int Alloc__31CPrismEdgedBlurFullscreenEffectFv() {
-    Result___nw__FUi* value10 = static_cast<Result___nw__FUi*>(operator new(60));
-    return __ct__34CPrismEdgedBlurFullscreenEffectPS2Fv(reinterpret_cast<Argument0_fn_801F2468*>(value10));
-}
 
 // 0x801F2468 (120 bytes)
-int __ct__34CPrismEdgedBlurFullscreenEffectPS2Fv(Argument0_fn_801F2468* argument0) {
-    __ct__31CPrismEdgedBlurFullscreenEffectFv(argument0);
-    argument0->field56 = 0;
-    argument0->field32 = reinterpret_cast<int>(&__vt__34CPrismEdgedBlurFullscreenEffectPS2);
+CPrismEdgedBlurFullscreenEffectPS2::CPrismEdgedBlurFullscreenEffectPS2() : m_camera(0) {
     x_printf__FPCce(lbl_80287CE8);
-    argument0->field40 = ENG_GetRenderTarget__Fv();
-    if (lbl_802A7E40 == 0) {
-        fn_801F6D08();
-    }
-    fn_801F6D4C(lbl_802A7E40);
-    return reinterpret_cast<int>(argument0);
+    m_target = getRenderTarget();
+    fn_801F6D4C(ScreenCopies::Get());
 }
 
 // 0x801F24E0 (112 bytes)
-void __dt__34CPrismEdgedBlurFullscreenEffectPS2Fv(Argument0_fn_801F24E0* argument0, int argument1) {
-    argument0->field32 = reinterpret_cast<int>(&__vt__34CPrismEdgedBlurFullscreenEffectPS2);
-    if (lbl_802A7E40 == 0) {
-        fn_801F6D08();
-    }
-    fn_801F59DC(lbl_802A7E40);
+CPrismEdgedBlurFullscreenEffectPS2::~CPrismEdgedBlurFullscreenEffectPS2() {
+    fn_801F59DC(ScreenCopies::Get());
     x_printf__FPCce(lbl_80287D08);
-    __dt__31CPrismEdgedBlurFullscreenEffectFv(argument0, argument1);
 }
 
 // 0x801F2550 (32 bytes)
-void PreRender__34CPrismEdgedBlurFullscreenEffectPS2Fv(Argument0_fn_801F2550* argument0) {
-    if (static_cast<unsigned int>(argument0->field8 - 1) > 1) {
+void CPrismEdgedBlurFullscreenEffectPS2::PreRender() {
+    if (!IsActive())
         return;
-    }
-    argument0->field36 = argument0->field36 + 1;
+    ++m_users;
 }
 
 // 0x801F2570 (40 bytes)
-void PostRender__34CPrismEdgedBlurFullscreenEffectPS2Fv(Argument0_fn_801F2570* argument0) {
-    if (static_cast<unsigned int>(argument0->field8 - 1) > 1) {
+void CPrismEdgedBlurFullscreenEffectPS2::PostRender() {
+    if (!IsActive())
         return;
-    }
-    if (argument0->field36 <= 0) {
+    if (m_users <= 0)
         return;
-    }
-    argument0->field36 = argument0->field36 - 1;
+    --m_users;
 }
 
 // 0x801F2598 (4 bytes)
-void fn_801F2598() {
-}
-}
+void CPrismEdgedBlurFullscreenEffectPS2::Clear() {}

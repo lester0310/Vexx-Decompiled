@@ -3,6 +3,22 @@
 // may have had another ending.
 // Built with -mps-float. Owns .rodata 0x80287D98-0x80287EA8, so the constants must stay literals.
 #include "game/minigame_decls.hpp"
+typedef ScreenCamera EffectCamera;
+typedef CameraVector EffectCameras;
+typedef EffectUser EffectFilter;
+typedef ScreenBitmap EffectBitmap;
+#include "game/fullscreen_effect_classes.hpp"
+
+class CRadialBlurFullscreenEffectPS2 : public CRadialBlurFullscreenEffect {
+public:
+    CRadialBlurFullscreenEffectPS2();
+    virtual ~CRadialBlurFullscreenEffectPS2();
+    virtual void PreRender();
+    virtual void PostRender();
+    virtual void Display();
+    virtual void Clear();
+    void Display(float u0, float v0, float u1, float v1, float width, float height, float x, float y);
+};
 
 extern "C" {
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -15,22 +31,21 @@ extern const char lbl_80287E08[] = "Post: Radialblur created\n";
 extern const char lbl_80287E24[] = "Post: Radialblur destroyed\n";
 }
 
-extern "C" {
 // 0x801F259C (1552 bytes)
-void Display__30CRadialBlurFullscreenEffectPS2Fv(TintedBlurEffect* self) {
+void CRadialBlurFullscreenEffectPS2::Display() {
     int users = 0;
-    if (!self->cameras.empty()) {
-        for (ScreenCamera** item = self->cameras.begin(); item != self->cameras.end(); ++item) {
+    if (!m_cameras.empty()) {
+        for (ScreenCamera** item = m_cameras.begin(); item != m_cameras.end(); ++item) {
             ScreenCamera* camera = *item;
-            if (!self->user || self->user->Uses(camera) == 1)
+            if (!m_filter || m_filter->Uses(camera) == 1)
                 ++users;
         }
     }
-    if (!self->IsActive() && (self->cameras.empty() || users <= 0))
+    if (!IsActive() && (m_cameras.empty() || users <= 0))
         return;
     beginMaterials();
     DRAW_SetMode__FUi(0x05555335);
-    if (!self->cameras.empty()) {
+    if (!m_cameras.empty()) {
         if (!fn_801F6988(ScreenCopies::Get(), 1, 0, 0, 0, 0))
             return;
     } else {
@@ -50,10 +65,10 @@ void Display__30CRadialBlurFullscreenEffectPS2Fv(TintedBlurEffect* self) {
     GXSetCullMode(0);
     ScreenBitmap* target = getRenderTarget();
     float u0, v0, u1, v1;
-    if (!self->cameras.empty()) {
-        for (ScreenCamera** item = self->cameras.begin(); item != self->cameras.end(); ++item) {
+    if (!m_cameras.empty()) {
+        for (ScreenCamera** item = m_cameras.begin(); item != m_cameras.end(); ++item) {
             ScreenCamera* camera = *item;
-            if (!self->user || self->user->Uses(camera)) {
+            if (!m_filter || m_filter->Uses(camera)) {
                 view seen;
                 seen = camera->View();
                 int left, top, right, bottom;
@@ -70,7 +85,7 @@ void Display__30CRadialBlurFullscreenEffectPS2Fv(TintedBlurEffect* self) {
                 v0 = y0;
                 u1 = x1;
                 v1 = y1;
-                fn_801F2BAC(self, u0 * scaleX, v0 * scaleY, u1 * scaleX, v1 * scaleY, width, height, x0, y0);
+                Display(u0 * scaleX, v0 * scaleY, u1 * scaleX, v1 * scaleY, width, height, x0, y0);
             }
         }
     } else {
@@ -78,7 +93,7 @@ void Display__30CRadialBlurFullscreenEffectPS2Fv(TintedBlurEffect* self) {
         float height = target->Height();
         u0 = v0 = 0.0f;
         u1 = v1 = 1.0f;
-        fn_801F2BAC(self, u0, v0, u1, v1, width, height, 0.0f, 0.0f);
+        Display(u0, v0, u1, v1, width, height, 0.0f, 0.0f);
     }
     GXSetZMode(1, 3, 1);
     GXSetBlendMode(1, 4, 5, 0);
@@ -87,10 +102,10 @@ void Display__30CRadialBlurFullscreenEffectPS2Fv(TintedBlurEffect* self) {
 }
 
 // 0x801F2BAC (1288 bytes)
-void fn_801F2BAC(TintedBlurEffect* self, float u0, float v0, float u1, float v1, float width, float height, float x, float y) {
-    unsigned char red = static_cast<unsigned char>(self->red * 255.0f);
-    unsigned char green = static_cast<unsigned char>(self->green * 255.0f);
-    unsigned char blue = static_cast<unsigned char>(self->blue * 255.0f);
+void CRadialBlurFullscreenEffectPS2::Display(float u0, float v0, float u1, float v1, float width, float height, float x, float y) {
+    unsigned char red = static_cast<unsigned char>(m_red * 255.0f);
+    unsigned char green = static_cast<unsigned char>(m_green * 255.0f);
+    unsigned char blue = static_cast<unsigned char>(m_blue * 255.0f);
     int halfWidth = static_cast<int>(width) / 2;
     int halfHeight = static_cast<int>(height) / 2;
     float centerU = (u1 - u0) * 0.5f;
@@ -158,61 +173,40 @@ void fn_801F2BAC(TintedBlurEffect* self, float u0, float v0, float u1, float v1,
     ENG_Set2DClipArea__Fiiii(left, top, right, bottom);
 }
 
+// 0x801F30B4 (40 bytes)
+CRadialBlurFullscreenEffect* CRadialBlurFullscreenEffect::Alloc() { return new CRadialBlurFullscreenEffectPS2; }
+
 // INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
 extern const char lbl_80287E7C[] = "Blocking on an async load for CRC=%x.\n";
-}
-
-extern "C" {
-// 0x801F30B4 (40 bytes)
-int Alloc__27CRadialBlurFullscreenEffectFv() {
-    Result___nw__FUi* value10 = static_cast<Result___nw__FUi*>(operator new(56));
-    return __ct__30CRadialBlurFullscreenEffectPS2Fv(reinterpret_cast<Argument0_fn_801F30DC*>(value10));
-}
 
 // 0x801F30DC (112 bytes)
-int __ct__30CRadialBlurFullscreenEffectPS2Fv(Argument0_fn_801F30DC* argument0) {
-    __ct__27CRadialBlurFullscreenEffectFv(argument0);
-    argument0->field32 = reinterpret_cast<int>(&__vt__30CRadialBlurFullscreenEffectPS2);
+CRadialBlurFullscreenEffectPS2::CRadialBlurFullscreenEffectPS2() {
     x_printf__FPCce(lbl_80287E08);
-    argument0->field40 = ENG_GetRenderTarget__Fv();
-    if (lbl_802A7E40 == 0) {
-        fn_801F6D08();
-    }
-    fn_801F6D4C(lbl_802A7E40);
-    return reinterpret_cast<int>(argument0);
+    m_target = getRenderTarget();
+    fn_801F6D4C(ScreenCopies::Get());
 }
 
 // 0x801F314C (112 bytes)
-void __dt__30CRadialBlurFullscreenEffectPS2Fv(Argument0_fn_801F314C* argument0, int argument1) {
-    argument0->field32 = reinterpret_cast<int>(&__vt__30CRadialBlurFullscreenEffectPS2);
-    if (lbl_802A7E40 == 0) {
-        fn_801F6D08();
-    }
-    fn_801F59DC(lbl_802A7E40);
+CRadialBlurFullscreenEffectPS2::~CRadialBlurFullscreenEffectPS2() {
+    fn_801F59DC(ScreenCopies::Get());
     x_printf__FPCce(lbl_80287E24);
-    __dt__27CRadialBlurFullscreenEffectFv(argument0, argument1);
 }
 
 // 0x801F31BC (32 bytes)
-void PreRender__30CRadialBlurFullscreenEffectPS2Fv(Argument0_fn_801F31BC* argument0) {
-    if (static_cast<unsigned int>(argument0->field8 - 1) > 1) {
+void CRadialBlurFullscreenEffectPS2::PreRender() {
+    if (!IsActive())
         return;
-    }
-    argument0->field36 = argument0->field36 + 1;
+    ++m_users;
 }
 
 // 0x801F31DC (40 bytes)
-void PostRender__30CRadialBlurFullscreenEffectPS2Fv(Argument0_fn_801F31DC* argument0) {
-    if (static_cast<unsigned int>(argument0->field8 - 1) > 1) {
+void CRadialBlurFullscreenEffectPS2::PostRender() {
+    if (!IsActive())
         return;
-    }
-    if (argument0->field36 <= 0) {
+    if (m_users <= 0)
         return;
-    }
-    argument0->field36 = argument0->field36 - 1;
+    --m_users;
 }
 
 // 0x801F3204 (4 bytes)
-void fn_801F3204() {
-}
-}
+void CRadialBlurFullscreenEffectPS2::Clear() {}

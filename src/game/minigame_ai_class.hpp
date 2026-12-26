@@ -1,36 +1,45 @@
 #ifndef GAME_MINIGAME_AI_CLASS_HPP
 #define GAME_MINIGAME_AI_CLASS_HPP
 
-// The opponents of the mini games. Class names: the symbols of the PS2 build. The method table __vt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_ belongs to CRingsGameAI
-// (its constructor has that name). Fields: the functions of the class; the names are INFERRED.
+// CRingsGameAI: the opponent in the rings game. Class and function names are from the PS2 build. INFERRED: the names of the fields, and what is marked.
+// In a header without #pragma interface: so the compiler makes the method tables in RingsGameAI.cpp.
 #include "game/rings_game_referee.hpp"
-
-// One state of a state machine
-class CState {
-public:
-    // 0: table of virtual functions: destructor, Setup, Update, Exit, and three reactions of the mini games
-    const void* m_methodTable;
-};
+#include "game/minigame_state.hpp"
 
 namespace MiniGame {
 
+// Method table: 0x802D12C0
 class CRingsGameAI : public CJinxedMiniGameAI {
 public:
+    class CStateCollect;
+    class CStateAttack;
+
     CRingsGameAI();
-    void fn_801F0E38();  // slot 99 of the method table
+    virtual void Setup();              // 49
+    virtual ~CRingsGameAI();           // 91
+    virtual void StartAI();            // 99
 };
 
-// The first state of CRingsGameAI (table lbl_802D1278). INFERRED: the name
-class CChaseState : public CState {
+// The first state: goes to its target. Method table: 0x802D1278
+class CRingsGameAI::CStateCollect : public CMiniGameState {
 public:
-    CState* fn_801F08D8(float time, CRingsGameAI* ai);  // slot 3, Update
-    int fn_801F0B44(CRingsGameAI* ai);                  // does it hold the player?
-    void fn_801F0F94(CRingsGameAI* ai);                 // chooses a target
+    CStateCollect();
+    virtual ~CStateCollect();                                    // 1
+    virtual void Setup(CStateMachine* machine);                  // 2
+    virtual CState* Update(float time, CStateMachine* machine);  // 3
+    virtual void Exit(CStateMachine* machine);                   // 4
+    int CheckForAttackingNearbyPlayer(CJinxedMiniGameAI* ai);
+    void UpdateRingTarget(CJinxedMiniGameAI* ai);
 };
 
-// The second state (table __vt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHold). The PS2 build calls it CStateHold.
-class CHoldState : public CState {
+// The second state: hits a player that is near. INFERRED: the name; the PS2 build has CStateRings, which does nothing. Method table: 0x802D1230
+class CRingsGameAI::CStateAttack : public CMiniGameState {
 public:
+    virtual ~CStateAttack();
+    virtual void Setup(CStateMachine* machine);
+    virtual CState* Update(float time, CStateMachine* machine);
+    virtual void Exit(CStateMachine* machine);
+
     float m_elapsed;  // 4
 };
 
@@ -58,22 +67,12 @@ inline bool IsTarget(const CActor* actor) {
 extern "C" {
 extern const float lbl_8027D4E0;  // 0.0f
 extern const float lbl_8027D4E4;  // 0.95f
-extern const void* const __vt__Q38MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_10CStateHold[];
-extern const void* const lbl_802D1278[];
-extern const void* const __vt__Q28MiniGame144CTakeAwayUserControlAI_Q38MiniGame20CFallAwayGameReferee29NoControlWhileFallingBehavior_Q38MiniGame20CFallAwayGameReferee20RestorePlayerControl_[];
 extern int lbl_8031ED30;
 MiniGame::CRingsGameReferee* aiGetMinigame(const MiniGame::CJinxedMiniGameAI*) __asm__("sym_MiniGame_CJinxedMiniGameAI_GetMiniGameRef");
 void AddStep(VectorOf<CBaseVexxAI::CStep>*, const CBaseVexxAI::CStep&) __asm__("fn_802524F0");
 void ClearSteps(VectorOf<CBaseVexxAI::CStep>*) __asm__("fn_8024EC04");
 int fn_80198354(CActor*);
 int x_rand2__Fii(int low, int high);
-void SetState__13CStateMachineFPQ213CStateMachine6CState(CStateMachine*, CState*);
-void AddState__13CStateMachineFUiPQ213CStateMachine6CState(CStateMachine*, unsigned int number, CState*);
-void __ct__Q28MiniGame17CJinxedMiniGameAIFUi(MiniGame::CJinxedMiniGameAI*, unsigned int states);
-void __dt__Q28MiniGame17CJinxedMiniGameAIFv(MiniGame::CJinxedMiniGameAI*, int flags);
-void __dt__Q38MiniGame17CJinxedMiniGameAI14CMiniGameStateFv(CState*, int flags);
-void fn_801F068C(MiniGame::CJinxedMiniGameAI*);
-MiniGame::CChaseState* fn_801F0F4C(MiniGame::CChaseState*);
 }
 
 inline void AddThreeSteps(VectorOf<CBaseVexxAI::CStep>& steps, int kind, float seconds) {

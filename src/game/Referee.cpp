@@ -126,9 +126,10 @@ public:
     virtual void Exit(CStateMachine* machine);
 };
 
-// The opponents that take over a player. Two empty policy classes say what the player does and what happens after it. In the PS2 build they
-// are CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy>, CRingsGameAI and CRumbleGameAI. The compiler copies the empty
-// policy as one byte.
+// The opponents that take over a player. Two empty policy classes say what the player does and what happens after it: they are copies of the
+// template CTakeAwayUserControlAI<WaitForRoundStartBehavior, DefaultOnReleasePolicy> of the PS2 build, of the one of CFallAwayGameReferee
+// <NoControlWhileFallingBehavior, RestorePlayerControl>, and of a third one that only this version has (INFERRED: WaitForRespawnBehavior).
+// The compiler copies the empty policy as one byte.
 struct Behavior {};
 struct ReleasePolicy {};
 #define TAKE_AWAY_CONTROL(name) \
@@ -138,13 +139,13 @@ struct ReleasePolicy {};
         virtual void Setup(); \
         virtual ~name(); \
         virtual int ShouldUpdate() const; \
-        virtual void Activate(); \
+        virtual void StartAI(); \
         Behavior m_behavior;     /* 744 */ \
         ReleasePolicy m_policy;  /* 745 */ \
     };
+TAKE_AWAY_CONTROL(CWaitForRespawnAI)
 TAKE_AWAY_CONTROL(CWaitForRoundStartAI)
-TAKE_AWAY_CONTROL(CRingsGameAI)
-TAKE_AWAY_CONTROL(CRumbleGameAI)
+TAKE_AWAY_CONTROL(CNoControlWhileFallingAI)
 #undef TAKE_AWAY_CONTROL
 
 static inline CMiniGameReferee* RefereeOf(CLevel* level) { return static_cast<CMiniGameReferee*>(static_cast<CJinxedLevel*>(level)->m_referee); }
@@ -293,9 +294,9 @@ void CMiniGameReferee::Setup() {
         CPlayerObject* player = PlayerOf(m_level, i);
         if (!HasOpponent(player)) {
             fn_801933F0(player, number);
-            CRingsGameAI* ai = new CRingsGameAI(player);
+            CWaitForRoundStartAI* ai = new CWaitForRoundStartAI(player);
             m_level->SpawnActor(ai, 0);
-            ai->Activate();
+            ai->StartAI();
             fn_801936B4(player, ai);
             ai->MoveTo(m_position);
             player->m_oldParts |= 2;
@@ -322,7 +323,7 @@ void CMiniGameReferee::Begin() {
             m_joysticks[player->m_playerIndex] = IdLookupTbl[number];
         }
         if (HasOpponent(player))
-            OpponentOf(player)->Activate();
+            OpponentOf(player)->StartAI();
     }
     for (i = 0; i < m_lastPlayer + 1; i++) {
         if (m_joysticks[i] == -1)
@@ -352,9 +353,9 @@ void CMiniGameReferee::Update(float time) {
             if (m_outTime[number] >= 1.0f) {
                 m_outTime[number] = -1.0f;
                 CActor* previous = player->GetMiniGameAI();
-                CWaitForRoundStartAI* ai = new CWaitForRoundStartAI(player);
+                CWaitForRespawnAI* ai = new CWaitForRespawnAI(player);
                 m_level->SpawnActor(ai, 0);
-                ai->Activate();
+                ai->StartAI();
                 fn_801936B4(player, ai);
                 if (previous) {
                     int number = player->m_playerIndex;
@@ -610,9 +611,9 @@ void CRoundOverState::Setup(CStateMachine* machine) {
     for (int i = 0; i < count; i++) {
         CPlayerObject* player = referee->m_players[i];
         CActor* previous = player->GetMiniGameAI();
-        CWaitForRoundStartAI* ai = new CWaitForRoundStartAI(player);
+        CWaitForRespawnAI* ai = new CWaitForRespawnAI(player);
         referee->m_level->SpawnActor(ai, 0);
-        ai->Activate();
+        ai->StartAI();
         fn_801936B4(player, ai);
         if (previous) {
             int number = player->m_playerIndex;
@@ -758,9 +759,9 @@ float CMiniGameReferee::DamageMultiplier(const CActor*) const { return 0.0f; }
 
 // 0x8019EC60 (144 bytes)
 void* CMiniGameReferee::fn_8019EC60(CPlayerObject* player) {
-    CRumbleGameAI* ai = new CRumbleGameAI(player);
+    CNoControlWhileFallingAI* ai = new CNoControlWhileFallingAI(player);
     m_level->SpawnActor(ai, 0);
-    ai->Activate();
+    ai->StartAI();
     fn_801936B4(player, ai);
     return ai;
 }

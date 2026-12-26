@@ -65,7 +65,7 @@ public:
     virtual void Setup();                                 // 49: fn_801F068C
     virtual ~CJinxedMiniGameAI();                         // 91
     virtual int ShouldUpdate() const;                     // 98: ShouldUpdate__Q28MiniGame17CJinxedMiniGameAICFv
-    virtual void Activate() = 0;                          // 99. INFERRED: the name. Called when it gets its player, and at the start
+    virtual void StartAI() = 0;                          // 99. Called when it gets its player, and at the start
 
     CMiniGameReferee* GetMiniGameRef() const;
     int fn_801F0538();                                    // a player who is stunned gets up again
