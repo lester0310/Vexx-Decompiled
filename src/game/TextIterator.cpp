@@ -2,6 +2,7 @@
 // Range: 0x801A0618 - 0x801A0C3C (1572 bytes, 7 functions). INFERRED: the file name, from the class.
 // Owns .rodata 0x8027DC10-0x8027DDC8. Class and function names are from the PS2 build. Member names are descriptive.
 #include "game/widget_class.hpp"
+#include "game/text_id.hpp"
 
 extern "C" {
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -38,22 +39,6 @@ class CGame {
 public:
     char unknown0[196];
     CTextGroups* m_textGroups;  // 196
-};
-
-// The number of a text: the group in the high half, the place in the group in the low half
-class CTextId {
-public:
-    CTextId();
-    void SetTextId(unsigned int id);
-    void SetGroupId(short id);
-    int ParseProperty(CTextFileParser& parser, const char* fileProperty, const char* textProperty);
-
-    short Group() const { return m_group; }
-    unsigned short Number() const { return m_number; }
-
-    int unknown0;
-    short m_group;            // 4
-    unsigned short m_number;  // 6: the first one; 0 for 1
 };
 
 struct Allocator {

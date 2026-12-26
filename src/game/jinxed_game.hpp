@@ -42,6 +42,7 @@ struct CHistories {
     int NumberOfHistories() const { return histories.last - histories.first; }
 };
 
+#ifndef GAME_LINK_EVENT_HPP
 // A link event with virtual functions: the destructor, then Apply.
 class CLinkEvent {
 public:
@@ -49,6 +50,7 @@ public:
     virtual ~CLinkEvent();
     virtual void Apply(CActor*, CActor*, CActor*);
 };
+#endif
 
 struct GameMode { int mode; };
 

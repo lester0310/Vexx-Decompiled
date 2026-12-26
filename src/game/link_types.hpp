@@ -330,41 +330,15 @@ public:
     int IsTrue(CLevel& level, int formula, int source, CActor* first, CActor* second) const;  // IsTrue__17CLinkConditionalsCFR6CLevelQ210CLinkCause22ConditionalFormulaTypeiP6CActorP6CActor
 };
 
-class CLinkEvent : public CGameClassAllocator {
-public:
-    float delay;                                // 4
-    float delayRange;                           // 8
-    unsigned int targetNumber;                  // 12
-    x_std::string mode;                         // 16
-    x_std::string field14;                      // 20
-    float chance;                               // 24: percent; below 0 for each repetition by itself
-    x_std::string targetName;                   // 28
-    short field20;                              // 32
-    unsigned char type;                         // 34
-    signed char repeat;                         // 35
-    signed char state;                          // 36
-    unsigned char target;                       // 37
-    unsigned char hosts;                        // 38
-    unsigned char source;                       // 39
+#include "game/link_event.hpp"
+#pragma interface
 
-    CLinkEvent();
-    virtual ~CLinkEvent();
-    virtual void Apply(CActor* first, CActor* source, CActor* target) const;
-    virtual void Apply(CParticle* particle) const;
-    virtual int ParseProperty(CTextFileParser& parser);
-    void SetType(int value) { type = value; }
-    int IsForState(int current) const { return state > 0 ? current == state : current <= -state; }
-    bool Happens() const { return chance >= 0.0f || -chance >= x_frand__Fff(0.0f, 100.0f); }
-    static CActor* FindSource(int type, CLevel& level, CActor* first, CActor* second, CActor* target);  // FindSource__10CLinkEventFQ210CLinkEvent17SpecialSourceTypeR6CLevelP6CActorP6CActorP6CActor
-    static CActor* FindTarget(int type, unsigned int number, CLevel& level, CActor* first, CActor* second);  // FindTarget__10CLinkEventFQ210CLinkEvent17SpecialTargetTypeUiR6CLevelP6CActorP6CActor
-    static int ParseEvents(CQuickVector<CLinkEvent*>& events, CTextFileParser& parser);  // ParseEvents__10CLinkEventFR27CQuickVector_P10CLinkEvent_R15CTextFileParser
-    int IsUsedOnThisHost() const {
-        int result = 0;
-        if (hosts == 0 || ((_g_Game->host->mask & (hosts >> 1)) && (hosts & 1) == 0))
-            result = 1;
-        return result;
-    }
-};
+inline int CLinkEvent::IsUsedOnThisHost() const {
+    int result = 0;
+    if (hosts == 0 || ((_g_Game->host->mask & (hosts >> 1)) && (hosts & 1) == 0))
+        result = 1;
+    return result;
+}
 
 // An event that waits.
 class CLinkEventState : public CGameClassAllocator {
