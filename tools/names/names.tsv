@@ -6329,18 +6329,26 @@ address	name	evidence	confidence	date	note
 0x801F7AD8	Unload__11CMeshLoaderFP5CMesh	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 3 of 3 callers
 0x801F7B18	CreateFromResource__11CMeshLoaderFP13CMeshResource	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callees, 1 of 1 callers, 40% of 5 constants
 0x801F7DBC	RenderParticleTable__FR20CRenderParticleTableiiP8x_bitmap	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): other callees, 1 of 1 callers, 24% of 25 constants
+0x801F86B4	Destroy__19CStaticMeshResourceFv	PS2	high	2026-12-26	the destructor calls it before Initialize; frees the levels of detail and the tree
 0x801F9264	LoadNode__19CStaticMeshResourceFP3IffPQ219CStaticMeshResource11OctTreeNode	PS2	high	2026-12-25	matcher (string), strong; code: 4 texts, 8 of 11 callees, 1 of 2 callers, 65% of 23 constants
 0x801F9740	Load__19CStaticMeshResourceFP3IffiSc	PS2	high	2026-12-26	slot 2 of the method table; reads the file, Load of CMeshResource
+0x801F9FFC	RenderNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodePC7matrix4fPCQ25x_std56vector<P10CAnimTimer,Q25x_std24allocator<P10CAnimTimer>>	PS2	medium	2026-12-26	draws one box of the tree and goes on to its eight children
 0x801FA1DC	Render__19CStaticMeshResourceFPC7matrix4fPCQ25x_std56vector<P10CAnimTimer,Q25x_std24allocator<P10CAnimTimer>>	PS2	high	2026-12-26	slot 3 of the method table; draws the nodes; Render of CStaticMesh calls it
+0x801FA388	AccumulateRenderForSubspaceIDs__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodeiiPCi	PS2	high	2026-12-26	goes through the tree and counts how often each part is hidden
 0x801FA5A4	__ct__19CStaticMeshResourceFv	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callees
 0x801FA5E8	__dt__19CStaticMeshResourceFv	PS2	high	2026-12-25	matcher (global), strong; code: 2 of 2 callees
 0x801FA638	Initialize__19CStaticMeshResourceFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 2 of 2 callers, 40% of 5 constants
+0x801FA658	SetOctTreeDeferred__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodeSc	PS2	high	2026-12-26	sets the renderer of every part in the tree
 0x801FA774	GetMaterial__11CStaticMeshCFi	PS2	high	2026-12-26	slot 7 of the method table
 0x801FA79C	GetMaterialCount__11CStaticMeshCFv	PS2	high	2026-12-26	slot 6 of the method table
+0x801FA7B8	__ct__11CStaticMeshFP13CMeshResource	PS2	high	2026-12-26	stores the method table of the class
 0x801FA7FC	__dt__11CStaticMeshFv	PS2	medium	2026-12-25	read: the code does what the name says; matcher (fingerprint): 1 of 1 callees
+0x801FA84C	Initialize__11CStaticMeshFv	PS2	high	2026-12-26	the constructor and the destructor call it; empty in both builds
 0x801FA854	Render__11CStaticMeshFPC7matrix4f	PS2	high	2026-12-26	slot 3 of the method table; Render of CMesh
 0x801FA8F8	ShowSubspaces__11CStaticMeshFiPCi	PS2	high	2026-12-25	slot of the method table: the same slot is ShowSubspaces in related classes; class from the tables that hold the function; this PS2 function exists
 0x801FA91C	HideSubspaces__11CStaticMeshFiPCi	PS2	high	2026-12-25	slot of the method table: the same slot is HideSubspaces in related classes; class from the tables that hold the function; this PS2 function exists
+0x801FA940	ShowSubspaces__19CStaticMeshResourceFiPCi	PS2	high	2026-12-26	ShowSubspaces of CStaticMesh only calls it
+0x801FA970	HideSubspaces__19CStaticMeshResourceFiPCi	PS2	high	2026-12-26	HideSubspaces of CStaticMesh only calls it
 0x801FAAC8	RenderSwooshTable__FR18CRenderSwooshTable	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 100% of 4 constants
 0x801FB080	CreatePlatformWaterSurfaces__18CWaterMeshResourceFPCs	PS2	high	2026-12-26	slot 14 of the method table; makes the 289 vertices
 0x801FB1E8	CollideVertex__18CWaterMeshResourceCFRiRQ212Intersection8CContactRC7vector3RC7vector3f	PS2	high	2026-12-26	slot 10 of the method table

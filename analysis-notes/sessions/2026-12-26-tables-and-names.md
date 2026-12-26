@@ -11,11 +11,12 @@ The project owner is out and told this session to follow the coordinating sessio
 | adca3c11, e564a254 | Tables of the three blur effects, the water warp, the snapshot effect and `RingsGameAI` (3). The names of `CRingsGameAI`, `CRumbleGameAI` and the three copies of `CTakeAwayUserControlAI` were mixed up; corrected. `rename.py --retract` |
 | 803b8b3b | `Backdrop` and `HUD` on the shared `CActor`, own tables |
 | f718d680 | 115 names from the slots of the method tables |
-| (next) | `portal_renderer`: two tables, four names one slot off corrected |
+| b3e5e82a | `portal_renderer`: two tables, names one slot off corrected |
+| (next) | `static_mesh_resource`: two tables, eight names |
 
 ## Open tables, with what each needs
 
-- `static_mesh_resource` (0x802D1BD0, 0x802D1D58), `WaterMeshResource` (0x802D1D80, 0x802D1F38), `WaterMeshBaseResource` (0x802D2D90, 0x802D2F48): on the real `CMesh` of `mesh.hpp`, as `DynamicMeshBase`. Their shared types are in `world_effects_front.hpp`.
+- `WaterMeshResource` (0x802D1D80, 0x802D1F38), `WaterMeshBaseResource` (0x802D2D90, 0x802D2F48): on the real `CMesh` of `mesh.hpp`, as `DynamicMeshBase` and `static_mesh.hpp`. Their shared types are in `world_effects_front.hpp`.
 - `DynamicMesh` (0x802D2178): derive it from `CDynamicMeshBase` (`dynamic_mesh_base.hpp`).
 - `GC_MaterialManager` (4 tables), `ps2_alpha_manager` (0x802D23C0), `shimmer_effect` (left alone by agreement).
 - `FreeFollowCameraBehavior` (0x802D2FD0): the inline members of the class would be written out. Not without an exception.

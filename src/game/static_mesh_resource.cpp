@@ -1,5 +1,7 @@
 // Vexx (GJXP51) - CStaticMeshResource: loading and drawing
 // Range: 0x801F856C - 0x801FA9A0 (9268 bytes, 31 functions). Owns .rodata 0x80288870-0x80288A18.
+#include "game/paired_matrix.hpp"
+#include "game/static_mesh.hpp"
 #include "game/world_effects_front.hpp"
 #include "game/platform_game_varargs.hpp"
 
@@ -12,7 +14,37 @@ extern const char lbl_8028882C[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80288848[] = "Filename not saved in release builds.";
 }
 
+// The materials of the parts, an x_std::vector in the first bytes of CMaterialList
+inline MeshMaterials& MaterialsOf(CStaticMeshResource* resource) { return reinterpret_cast<MeshMaterials&>(resource->m_materials.m_entries); }
+inline int MaterialAt(CStaticMeshResource* resource, int index) {
+    int material;
+    if (index < 0)
+        material = -1;
+    else
+        material = MaterialsOf(resource).At(index).id;
+    return material;
+}
+inline void RenderSubset(CStaticMeshResource* self, MeshSubset* subset) {
+    MeshMaterials& materials = MaterialsOf(self);
+    if (subset && subset->hidden >= 0) {
+        int material = materials.GetMaterial(subset->materialIndex);
+        AddAlphaTris__13CAlphaManagerFP8AlphaTriiiif(g_pAlphaManager, subset->triangles, self->shadow, subset->numTriangles, material, _g_Game->time);
+    }
+}
+
+
 extern "C" {
+void fn_801F88FC(CStaticMeshResource*, struct Iff*, MeshLod*);
+void fn_801F9028(CStaticMeshResource*, struct Iff*, MeshBucket*);
+void LoadNode__19CStaticMeshResourceFP3IffPQ219CStaticMeshResource11OctTreeNode(CStaticMeshResource*, struct Iff*, MeshNode*);
+void fn_801F9E04(CStaticMeshResource*, MeshBucket*, const WorldMatrix&, float, const AnimTimers*, int);
+void RenderNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodePC7matrix4fPCQ25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__(CStaticMeshResource*, MeshNode*, const WorldMatrix&, float, const AnimTimers*);
+void fn_801F8798(CStaticMeshResource*, MeshNode*);
+void AccumulateRenderForSubspaceIDs__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodeiiPCi(void*, MeshNode*, int, int, const int*);
+void SetOctTreeDeferred__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodeSc(CStaticMeshResource*, MeshNode*, int);
+void fn_801FA71C(CStaticMeshResource*, MeshNode*);
+}
+
 inline void LoadSubset(Iff* iff, MeshSubset* subset) {
     if (seekChunk__3IffFPCci(iff, "SIZE", 1)) readS32_pointer(iff, &subset->numTriangles, 1);
     subset->triangles = new SubsetTriangle[subset->numTriangles];
@@ -41,8 +73,8 @@ void fn_801F856C(MeshNode* self, int flags) {
     if (flags & 1) __builtin_delete(self);
 }
 
-void fn_801F86B4(Argument0_fn_801FA5E8* argument0) {
-    StaticMeshResource* self = reinterpret_cast<StaticMeshResource*>(argument0);
+void CStaticMeshResource::Destroy() {
+    CStaticMeshResource* self = this;
     fn_801FA71C(self, self->root);
     if (self->lods) delete[] self->lods;
     fn_801F8798(self, self->root);
@@ -53,7 +85,7 @@ void fn_801F86B4(Argument0_fn_801FA5E8* argument0) {
     self->lods = 0;
 }
 
-void fn_801F8798(StaticMeshResource* self, MeshNode* node) {
+void fn_801F8798(CStaticMeshResource* self, MeshNode* node) {
     if (node) {
         if (node->buckets) delete[] node->buckets;
         if (node->subsets) delete[] node->subsets;
@@ -67,7 +99,7 @@ void fn_801F8798(StaticMeshResource* self, MeshNode* node) {
     }
 }
 
-void fn_801F88FC(StaticMeshResource* self, Iff* iff, MeshLod* lod) {
+void fn_801F88FC(CStaticMeshResource* self, Iff* iff, MeshLod* lod) {
     int isShared = 0;
     if (seekChunk__3IffFPCci(iff, "ID", 1)) {
         readU32__3IffFPUii(iff, &lod->id, 1);
@@ -167,7 +199,7 @@ void fn_801F88FC(StaticMeshResource* self, Iff* iff, MeshLod* lod) {
     }
 }
 
-void fn_801F9028(StaticMeshResource* self, Iff* iff, MeshBucket* bucket) {
+void fn_801F9028(CStaticMeshResource* self, Iff* iff, MeshBucket* bucket) {
     int id = 0;
     if (seekChunk__3IffFPCci(iff, "MTRL", 1)) {
         readU32__3IffFPUii(iff, &bucket->materialIndex, 1);
@@ -203,7 +235,7 @@ void fn_801F9028(StaticMeshResource* self, Iff* iff, MeshBucket* bucket) {
     }
 }
 
-void LoadNode__19CStaticMeshResourceFP3IffPQ219CStaticMeshResource11OctTreeNode(StaticMeshResource* self, Iff* iff, MeshNode* node) {
+void LoadNode__19CStaticMeshResourceFP3IffPQ219CStaticMeshResource11OctTreeNode(CStaticMeshResource* self, Iff* iff, MeshNode* node) {
     if (iff) {
         seekChunk__3IffFPCci(iff, "BBOX", 1);
         readF32_pointer(iff, &node->low.x, 1);
@@ -270,7 +302,8 @@ void LoadNode__19CStaticMeshResourceFP3IffPQ219CStaticMeshResource11OctTreeNode(
     }
 }
 
-void Load__19CStaticMeshResourceFP3IffiSc(StaticMeshResource* self, Iff* iff, int isSkybox, int argument3) {
+int CStaticMeshResource::Load(Iff* iff, int isSkybox, signed char argument3) {
+    CStaticMeshResource* self = this;
     x_printf__FPCce("Attempting CStaticMeshResource::load\n");
     if (iff) {
         char message[1024];
@@ -286,11 +319,11 @@ void Load__19CStaticMeshResourceFP3IffiSc(StaticMeshResource* self, Iff* iff, in
             x_sprintf__FPcPCce(message, "This static mesh is out of date: %s (version: %5.2f != %5.2f)", iff->name, version, 1.6f);
         }
         if (isSkybox)
-            self->field196 = lbl_8031ED6C = 4;
+            self->m_meshType = lbl_8031ED6C = 4;
         else
-            self->field196 = lbl_8031ED6C = 1;
+            self->m_meshType = lbl_8031ED6C = 1;
         if (seekForm__3IffFPCci(iff, "MTRL", 0)) {
-            MATERIALS->LoadMaterials(iff, self, 0, self, self->field196, reinterpret_cast<char*>(self) + 56);
+            MATERIALS->LoadMaterials(iff, self, 0, self, self->m_meshType, reinterpret_cast<char*>(self) + 56);
             exitForm__3IffPointer(iff);
         }
         int count = 0;
@@ -337,7 +370,7 @@ void Load__19CStaticMeshResourceFP3IffiSc(StaticMeshResource* self, Iff* iff, in
             self->numDetails = 0;
         }
     }
-    fn_801FA658(self, self->root, argument3);
+    SetOctTreeDeferred__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodeSc(self, self->root, argument3);
 }
 
 void fn_801F9B74(BucketRenderer* self) {
@@ -380,9 +413,9 @@ void fn_801F9B74(BucketRenderer* self) {
     }
 }
 
-void fn_801F9E04(StaticMeshResource* self, MeshBucket* bucket, const WorldMatrix&, float alpha, const AnimTimers* timers, int isShadowed) {
+void fn_801F9E04(CStaticMeshResource* self, MeshBucket* bucket, const WorldMatrix&, float alpha, const AnimTimers* timers, int isShadowed) {
     if (bucket && bucket->hidden >= 0) {
-        int material = self->MaterialAt(bucket->materialIndex);
+        int material = MaterialAt(self, bucket->materialIndex);
         int index = bucket->materialIndex;
         void* timer = 0;
         if (index < timers->Count() && index >= 0) timer = timers->At(index);
@@ -390,12 +423,12 @@ void fn_801F9E04(StaticMeshResource* self, MeshBucket* bucket, const WorldMatrix
         if ((_g_Game->renderFlags & 0x50000) == 0x50000) {
             if ((_g_Game->renderFlags & 0x50000000) == 0x50000000) flags |= 32;
         }
-        if (sym_CMesh_GetShadowType(self->mesh) && isShadowed) flags |= 8;
-        if (self->mesh->material >= 0)
-            DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(MATERIALS, &bucket->field36, self->mesh->material);
+        if (self->mesh->GetShadowType() && isShadowed) flags |= 8;
+        if (self->mesh->m_forcedMaterial >= 0)
+            DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(MATERIALS, &bucket->field36, self->mesh->m_forcedMaterial);
         else
             DeferredBegin__16CMaterialManagerFPC19CDeferredRenderBasei(MATERIALS, &bucket->field36, material);
-        MATERIALS->SetDeferredLight(&self->mesh->field96, 0, 0, 0);
+        MATERIALS->SetDeferredLight(&self->mesh->m_lights, 0, 0, 0);
         MATERIALS->client->alpha = alpha;
         MATERIALS->SetDeferredState(flags, 0, FOG->isActive != 0, MATERIALS->unknown12568);
         MATERIALS->client->timer = timer;
@@ -407,7 +440,7 @@ void fn_801F9E04(StaticMeshResource* self, MeshBucket* bucket, const WorldMatrix
     }
 }
 
-void fn_801F9FFC(StaticMeshResource* self, MeshNode* node, const WorldMatrix& world, float alpha, const AnimTimers* timers) {
+void RenderNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodePC7matrix4fPCQ25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__(CStaticMeshResource* self, MeshNode* node, const WorldMatrix& world, float alpha, const AnimTimers* timers) {
     view* active = ENG_GetActiveView__Fv();
     Vector3 low(node->low.x, node->low.y, node->low.z);
     Vector3 high(node->high.x, node->high.y, node->high.z);
@@ -421,12 +454,15 @@ void fn_801F9FFC(StaticMeshResource* self, MeshNode* node, const WorldMatrix& wo
             RenderSubset(self, &node->subsets[i]);
         }
         for (unsigned int i = 0; i < 8; i++) {
-            if (node->children[i]) fn_801F9FFC(self, node->children[i], world, alpha, timers);
+            if (node->children[i]) RenderNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodePC7matrix4fPCQ25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__(self, node->children[i], world, alpha, timers);
         }
     }
 }
 
-void Render__19CStaticMeshResourceFPC7matrix4fPCQ25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__(StaticMeshResource* self, const WorldMatrix& world, const AnimTimers* timers, float alpha) {
+void CStaticMeshResource::Render(const matrix4& matrix_, float alpha, const CMesh::CTimers* timers_) {
+    CStaticMeshResource* self = this;
+    const WorldMatrix& world = reinterpret_cast<const WorldMatrix&>(matrix_);
+    const AnimTimers* timers = reinterpret_cast<const AnimTimers*>(timers_);
     self->matrix = DeferredAllocMatrices__16CMaterialManagerFi(MATERIALS, 2);
     WorldMatrix* matrices = &MATERIALS->matrices[self->matrix];
     matrices[0] = world;
@@ -438,17 +474,17 @@ void Render__19CStaticMeshResourceFPC7matrix4fPCQ25x_std56vector_P10CAnimTimer_Q
     if (self->numDetails && self->details[0].size < size) {
         int i = 0;
         while (i + 2 <= self->numDetails && self->details[i + 1].size < size) i++;
-        fn_801F9FFC(self, self->details[i].node, world, alpha, timers);
+        RenderNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodePC7matrix4fPCQ25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__(self, self->details[i].node, world, alpha, timers);
     } else {
-        fn_801F9FFC(self, self->root, world, alpha, timers);
+        RenderNode__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodePC7matrix4fPCQ25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__(self, self->root, world, alpha, timers);
     }
 }
 
-void fn_801FA388(void* self, MeshNode* node, int isHidden, int count, const int* materials) {
+void AccumulateRenderForSubspaceIDs__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodeiiPCi(void* self, MeshNode* node, int isHidden, int count, const int* materials) {
     int hasChildren = 0;
     for (int i = 0; i < 8; i++) {
         if (node->children[i]) {
-            fn_801FA388(self, node->children[i], isHidden, count, materials);
+            AccumulateRenderForSubspaceIDs__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodeiiPCi(self, node->children[i], isHidden, count, materials);
             hasChildren = 1;
         }
     }
@@ -506,40 +542,36 @@ void fn_801FA53C(MeshNode* self) {
     self->numSubsets = 0;
 }
 
-int __ct__19CStaticMeshResourceFv(Argument0_fn_801FA5A4* argument0) {
-    sym_CMeshResource___ct(argument0);
-    argument0->field76 = reinterpret_cast<int>(&__vt__19CStaticMeshResource);
-    Initialize__19CStaticMeshResourceFv(reinterpret_cast<Argument0_fn_801FA638*>(argument0));
-    return reinterpret_cast<int>(argument0);
+// 0x801FA5A4
+CStaticMeshResource::CStaticMeshResource() { Initialize(); }
+
+// 0x801FA5E8
+CStaticMeshResource::~CStaticMeshResource() {
+    Destroy();
+    Initialize();
 }
 
-void __dt__19CStaticMeshResourceFv(Argument0_fn_801FA5E8* argument0, int argument1) {
-    argument0->field76 = reinterpret_cast<int>(&__vt__19CStaticMeshResource);
-    fn_801F86B4(argument0);
-    Initialize__19CStaticMeshResourceFv(reinterpret_cast<Argument0_fn_801FA638*>(argument0));
-    __dt__13CMeshResourceFv(argument0, argument1);
+// 0x801FA638
+void CStaticMeshResource::Initialize() {
+    numDetails = 0;
+    field188 = 0;
+    root = 0;
+    lods = 0;
+    matrix = -1;
 }
 
-void Initialize__19CStaticMeshResourceFv(Argument0_fn_801FA638* argument0) {
-    argument0->field104 = 0;
-    argument0->field188 = 0;
-    argument0->field100 = 0;
-    argument0->field84 = 0;
-    argument0->field88 = -1;
-}
-
-void fn_801FA658(StaticMeshResource* self, MeshNode* node, int value) {
+void SetOctTreeDeferred__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodeSc(CStaticMeshResource* self, MeshNode* node, int value) {
     if (node) {
         int hasChildren = 0;
         for (int i = 0; i < 8; i++) {
             if (node->children[i]) {
-                fn_801FA658(self, node->children[i], value);
+                SetOctTreeDeferred__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodeSc(self, node->children[i], value);
                 hasChildren = 1;
             }
         }
         if (!hasChildren) {
             for (int i = 0; i < node->numBuckets; i++) {
-                node->buckets[i].field36 = self->field196;
+                node->buckets[i].field36 = self->m_meshType;
                 node->buckets[i].field40 = &node->buckets[i];
                 node->buckets[i].field44 = 0;
             }
@@ -547,7 +579,7 @@ void fn_801FA658(StaticMeshResource* self, MeshNode* node, int value) {
     }
 }
 
-void fn_801FA71C(StaticMeshResource* self, MeshNode* node) {
+void fn_801FA71C(CStaticMeshResource* self, MeshNode* node) {
     if (node) {
         for (int i = 0; i < 8; i++) {
             if (node->children[i]) fn_801FA71C(self, node->children[i]);
@@ -555,61 +587,50 @@ void fn_801FA71C(StaticMeshResource* self, MeshNode* node) {
     }
 }
 
-int GetMaterial__11CStaticMeshCFi(StaticMesh* self, int index) {
-    StaticMeshResource* resource = self->resource;
-    return index < 0 ? -1 : resource->materials.At(index).id;
+// 0x801FA774
+int CStaticMesh::GetMaterial(int part) const {
+    CStaticMeshResource* resource = m_resource;
+    return part < 0 ? -1 : MaterialsOf(resource).At(part).id;
 }
 
-int GetMaterialCount__11CStaticMeshCFv(Argument0_fn_801FA79C* argument0) {
-    return reinterpret_cast<Argument0_fn_801FA79C_92*>(argument0->field92)->field16.DoArgument0_fn_801FA79C_92In160();
-}
+// 0x801FA79C
+int CStaticMesh::GetMaterialCount() const { return MaterialsOf(m_resource).last - MaterialsOf(m_resource).first; }
 
-int fn_801FA7B8(Argument0_fn_801FA7B8* argument0, Argument0_fn_801F7B18* argument1) {
-    __ct__15CStaticMeshBaseFP13CMeshResource(argument0, argument1);
-    argument0->field88 = reinterpret_cast<int>(&__vt__11CStaticMesh);
-    fn_801FA84C(argument0);
-    return reinterpret_cast<int>(argument0);
-}
+// 0x801FA7B8
+CStaticMesh::CStaticMesh(CMeshResource* resource) : CStaticMeshBase(resource) { Initialize(); }
 
-void __dt__11CStaticMeshFv(Argument0_fn_801FA7FC* argument0, int argument1) {
-    argument0->field88 = reinterpret_cast<int>(&__vt__11CStaticMesh);
+// 0x801FA7FC
+CStaticMesh::~CStaticMesh() {
     fn_801FA850();
-    fn_801FA84C(argument0);
-    __dt__5CMeshFv(argument0, argument1);
+    Initialize();
 }
 
-void fn_801FA84C(void* argument0) {
-}
+// 0x801FA84C, 0x801FA850
+void CStaticMesh::Initialize() {}
+void CStaticMesh::fn_801FA850() {}
 
-void fn_801FA850() {
-}
-
-void Render__11CStaticMeshFPC7matrix4f(StaticMesh* self, int argument1, float argument2) {
-    if (self->resource && reinterpret_cast<RenderFlags*>(&lbl_8030AA38)->isMeshEnabled) {
-        fn_801FEF00(reinterpret_cast<Enemy*>(_g_pMaterialManager), reinterpret_cast<Local8_fn_80200B18*>(self->field96), argument1, self->resource->field196);
-        if (self->resource) {
-            self->resource->mesh = self;
-            self->resource->Slot3(argument1, argument2, self->field68);
+// 0x801FA854
+void CStaticMesh::Render(const matrix4& matrix, float alpha) {
+    if (m_resource && reinterpret_cast<RenderFlags*>(&lbl_8030AA38)->isMeshEnabled) {
+        fn_801FEF00(reinterpret_cast<Enemy*>(_g_pMaterialManager), reinterpret_cast<Local8_fn_80200B18*>(m_lights), reinterpret_cast<int>(&matrix), m_resource->m_meshType);
+        if (m_resource) {
+            m_resource->mesh = this;
+            m_resource->Render(matrix, alpha, &m_timers);
         }
     }
 }
 
-void ShowSubspaces__11CStaticMeshFiPCi(Argument0_fn_801FA8F8* argument0, int argument1, int argument2) {
-    fn_801FA940(reinterpret_cast<Argument0_fn_801FA940*>(argument0->field92), argument1, argument2);
-}
+// 0x801FA8F8
+void CStaticMesh::ShowSubspaces(int count, const int* subspaces) { m_resource->ShowSubspaces(count, subspaces); }
 
-void HideSubspaces__11CStaticMeshFiPCi(Argument0_fn_801FA91C* argument0, int argument1, int argument2) {
-    fn_801FA970(reinterpret_cast<Argument0_fn_801FA970*>(argument0->field92), argument1, argument2);
-}
+// 0x801FA91C
+void CStaticMesh::HideSubspaces(int count, const int* subspaces) { m_resource->HideSubspaces(count, subspaces); }
 
-void fn_801FA940(Argument0_fn_801FA940* argument0, int argument1, int argument2) {
-    fn_801FA388(argument0, reinterpret_cast<MeshNode*>(argument0->field100), 1, argument1, reinterpret_cast<const int*>(argument2));
-}
+// 0x801FA940
+void CStaticMeshResource::ShowSubspaces(int count, const int* subspaces) { AccumulateRenderForSubspaceIDs__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodeiiPCi(this, root, 1, count, subspaces); }
 
-void fn_801FA970(Argument0_fn_801FA970* argument0, int argument1, int argument2) {
-    fn_801FA388(argument0, reinterpret_cast<MeshNode*>(argument0->field100), 0, argument1, reinterpret_cast<const int*>(argument2));
-}
+// 0x801FA970
+void CStaticMeshResource::HideSubspaces(int count, const int* subspaces) { AccumulateRenderForSubspaceIDs__19CStaticMeshResourceFPQ219CStaticMeshResource11OctTreeNodeiiPCi(this, root, 0, count, subspaces); }
 
 // INFERRED: a debug string of a shared header. The code that used it is gone, but retail keeps one copy for each source file.
 extern const char lbl_802889F0[] = "Blocking on an async load for CRC=%x.\n";
-}

@@ -59,7 +59,7 @@ int CreateFromResource__11CMeshLoaderFP13CMeshResource(Argument0_fn_801F7B18* ar
     int value74r3 = 0;
     switch (argument0->field32) {
         case 1: {
-            value74r3 = fn_801FA7B8(static_cast<Argument0_fn_801FA7B8*>(operator new(360)), argument0);
+            value74r3 = __ct__11CStaticMeshFP13CMeshResource(static_cast<Argument0_fn_801FA7B8*>(operator new(360)), argument0);
             break;
         }
         case 2: {
