@@ -46,12 +46,11 @@ void LogWarning__5CGameFPCce(CJinxedGame*, const char* format, ...);
 float x_1oversqrt__Ff(float);
 }
 
-// The method table is linked from the retail data section. Otherwise GCC would also keep a separate copy of the inline constructor, and retail has none.
-#pragma interface
-
 class CAccentLight : public CLight {
 public:
-    CAccentLight(const char* name, const char* className, const char* geometryFileName) : CLight(name, className, geometryFileName) {
+    // A template, because GCC would keep a separate copy of a plain inline constructor next to the method table, and retail has none.
+    template <class Name>
+    CAccentLight(Name name, Name className, Name geometryFileName) : CLight(name, className, geometryFileName) {
         fn_8015F238();
         m_flags = kStatic | kAccent;
     }

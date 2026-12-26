@@ -24,7 +24,6 @@ PROVIDE (__ArenaHi = 0x81780000);
 PROVIDE (AttemptToHandleMightyGauntlets__13CPlayerObject = 0x80180578);
 PROVIDE (Parse__10CSoundInfoPv = 0x8007E83C);
 PROVIDE (__dt_t8safe_ptr1Z6CActor = 0x802257C0);
-PROVIDE (__ct__vector_uint_ui = 0x80225A0C);
 SECTIONS
 {
 	.comment :{ *(.comment)}

@@ -12,12 +12,11 @@ extern const char lbl_802758F0[] = "Filename not saved in release builds.";
 extern const char lbl_80275918[] = "Blocking on an async load for CRC=%x.\n";
 }
 
-// The method table is linked from the retail data section. Otherwise GCC would also keep a separate copy of the inline constructor, and retail has none.
-#pragma interface
-
 class CScreenSlash : public CActor {
 public:
-    CScreenSlash(const char* name, const char* className, const char* geometryFileName) : CActor(name, className, geometryFileName) {}
+    // A template, because GCC would keep a separate copy of a plain inline constructor next to the method table, and retail has none.
+    template <class Name>
+    CScreenSlash(Name name, Name className, Name geometryFileName) : CActor(name, className, geometryFileName) {}
     virtual void Update(float time);
     virtual void Render();
     virtual const matrix4& RenderMatrix(matrix4& matrix) const;

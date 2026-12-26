@@ -9,3 +9,4 @@
 - 2026-12-25: joined from 6 units (`fn_8015ee80` to `fn_8015ef48`). No exception.
   - `#pragma interface` stands before the class. Without it GCC emits the method table and a separate copy of the inline constructor, and retail has no such copy.
     So the build does not compare the table. Compared by hand (`vtab.py`): the slots 2, 5, 6, 49 and 91 are the overrides, as in the class.
+- 2026-12-25 (later): the constructor is a template now and the `#pragma interface` is gone, as in `GameHUD`. So the build compares the method table with retail. 6/6.
