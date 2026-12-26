@@ -20,13 +20,17 @@ CActor* CShardPickup::Make(const char* name, const char* className, const char* 
 }
 
 // 0x801640BC (60 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 CShardPickup::CShardPickup(const char* name, const char* className, const char* geometryFileName) : CPickup(name, className, geometryFileName) {}
 
 // 0x801640F8 (48 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 CShardPickup::~CShardPickup() {}
 
 // 0x80164128 (32 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 void CShardPickup::Update(float time) { CActor::Update(time); }
 
 // 0x80164148 (32 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 int CShardPickup::HandleCollisionFromActor(CActor& other, const CCollision& collision) { return CActor::HandleCollisionFromActor(other, collision); }

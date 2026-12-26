@@ -612,6 +612,7 @@ inline int CPerformance::Update(float time) {
 }
 
 // 0x80129B0C (152 bytes)
+// Name INFERRED (not recovered): describes what the code does.
 inline int CPerformance::ParseProperty(CTextFileParser& parser) {
     int isKnown = 0;
     int size = 0;

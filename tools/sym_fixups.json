@@ -4252,7 +4252,7 @@
   ],
   [
    "ParseProperty__12CPerformanceR15CTextFileParser",
-   "fn_80129B0C"
+   "ParseProperty__12CPerformanceFR15CTextFileParser"
   ],
   [
    "GetProperty__15CTextFileParserPvPC9CProperty",
@@ -48633,7 +48633,7 @@
  "SkyBackdrops.o": [
   [
    "__13CAsteroidBeltPCcN21",
-   "fn_801AA3C0"
+   "__ct__13CAsteroidBeltFPCcPCcPCc"
   ],
   [
    "_vt.13CAsteroidBelt",
@@ -48641,7 +48641,7 @@
   ],
   [
    "Initialize__13CAsteroidBelt",
-   "fn_801AA404"
+   "Initialize__13CAsteroidBeltFv"
   ],
   [
    "SetRenderOrder__6CActorSc",
@@ -48649,7 +48649,7 @@
   ],
   [
    "__14CCentralIslandPCcN21",
-   "fn_801AA428"
+   "__ct__14CCentralIslandFPCcPCcPCc"
   ],
   [
    "_vt.14CCentralIsland",
@@ -48657,11 +48657,11 @@
   ],
   [
    "Initialize__14CCentralIsland",
-   "fn_801AA46C"
+   "Initialize__14CCentralIslandFv"
   ],
   [
    "__7CCloudsPCcN21",
-   "fn_801AA490"
+   "__ct__7CCloudsFPCcPCcPCc"
   ],
   [
    "_vt.7CClouds",
@@ -48669,11 +48669,11 @@
   ],
   [
    "Initialize__7CClouds",
-   "fn_801AA4D4"
+   "Initialize__7CCloudsFv"
   ],
   [
    "__24CInitialPositionBackdropPCcN21",
-   "fn_801AA4F8"
+   "__ct__24CInitialPositionBackdropFPCcPCcPCc"
   ],
   [
    "__9CBackdropPCcN21",
@@ -48685,7 +48685,7 @@
   ],
   [
    "Setup__24CInitialPositionBackdrop",
-   "fn_801AA534"
+   "Setup__24CInitialPositionBackdropFv"
   ],
   [
    "Setup__6CActor",
@@ -48697,7 +48697,7 @@
   ],
   [
    "__7CMeteorPCcN21",
-   "fn_801AA608"
+   "__ct__7CMeteorFPCcPCcPCc"
   ],
   [
    "_vt.7CMeteor",
@@ -48705,11 +48705,11 @@
   ],
   [
    "Initialize__7CMeteor",
-   "fn_801AA64C"
+   "Initialize__7CMeteorFv"
   ],
   [
    "__12COuterIslandPCcN21",
-   "fn_801AA670"
+   "__ct__12COuterIslandFPCcPCcPCc"
   ],
   [
    "_vt.12COuterIsland",
@@ -48717,7 +48717,7 @@
   ],
   [
    "Initialize__12COuterIsland",
-   "fn_801AA6B4"
+   "Initialize__12COuterIslandFv"
   ],
   [
    "GetCurrentCameraPosition__9CBackdropR7vector3",
@@ -48792,11 +48792,11 @@
   ],
   [
    "__12CShardPickupPCcN21",
-   "fn_801640BC"
+   "__ct__12CShardPickupFPCcPCcPCc"
   ],
   [
    "__7CPickupPCcN21",
-   "fn_800E2520"
+   "__ct__7CPickupFPCcPCcPCc"
   ],
   [
    "_vt.12CShardPickup",
@@ -48804,7 +48804,7 @@
   ],
   [
    "_._12CShardPickup",
-   "fn_801640F8"
+   "__dt__12CShardPickupFv"
   ],
   [
    "_vt.7CPickup",
@@ -48816,7 +48816,7 @@
   ],
   [
    "Update__12CShardPickupf",
-   "fn_80164128"
+   "Update__12CShardPickupFf"
   ],
   [
    "Update__6CActorf",
@@ -48824,7 +48824,7 @@
   ],
   [
    "HandleCollisionFromActor__12CShardPickupR6CActorRC10CCollision",
-   "fn_80164148"
+   "HandleCollisionFromActor__12CShardPickupFR6CActorRC10CCollision"
   ],
   [
    "HandleCollisionFromActor__6CActorR6CActorRC10CCollision",
@@ -48842,7 +48842,7 @@
   ],
   [
    "__7CPickupPCcN21",
-   "fn_800E2520"
+   "__ct__7CPickupFPCcPCcPCc"
   ],
   [
    "__6CActorPCcN21",
@@ -48854,11 +48854,11 @@
   ],
   [
    "Initialize__7CPickup",
-   "fn_800E2564"
+   "Initialize__7CPickupFv"
   ],
   [
    "ParseProperty__7CPickupR15CTextFileParser",
-   "fn_800E257C"
+   "ParseProperty__7CPickupFR15CTextFileParser"
   ],
   [
    "GetProperty__15CTextFileParserPvPC9CProperty",

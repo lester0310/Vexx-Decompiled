@@ -13,8 +13,10 @@ extern const char lbl_80268D28[] = "";
 
 CActor* CPickup::Make(const char* name, const char* className, const char* geometryFileName) { return new CPickup(name, className, geometryFileName); }
 
+// Name INFERRED (not recovered): describes what the code does.
 CPickup::CPickup(const char* name, const char* className, const char* geometryFileName) : CActor(name, className, geometryFileName) { Initialize(); }
 
+// Name INFERRED (not recovered): describes what the code does.
 void CPickup::Initialize() {
     m_kinds |= kCanBePickedUp;
     m_ignores = kCanPickUp;
@@ -25,6 +27,7 @@ extern "C" const CProperty lbl_80268D2C[] = {
     {0, 0, 0, 0},
 };
 
+// Name INFERRED (not recovered): describes what the code does.
 int CPickup::ParseProperty(CTextFileParser& parser) {
     int isKnown = 0;
     if (parser.GetProperty(this, lbl_80268D2C))

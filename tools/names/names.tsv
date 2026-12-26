@@ -7171,3 +7171,23 @@ address	name	evidence	confidence	date	note
 0x80250378	__dt__15CVexxLevelEventFv	INFERRED	high	2026-12-26	destructor slot of the method table of the class, which the build compares with retail; the class and its table are in the PS2 build, a symbol for the destructor is not
 0x801A0C3C	__ct__19CTextMessageHandlerFv	PS2	high	2026-12-26	sets the method table and all fields; stands before the destructor in both builds
 0x801A0E30	Reset__19CTextMessageHandlerFv	INFERRED	high	2026-12-26	slot 66 of the method table, which the build compares with retail; the PS2 build has no symbol for it
+0x801AA3C0	__ct__13CAsteroidBeltFPCcPCcPCc	INFERRED	high	2026-12-26	the table of actor types makes the class with the function that calls this constructor
+0x801AA404	Initialize__13CAsteroidBeltFv	INFERRED	medium	2026-12-26	called at the end of the constructor of the class; the same function of CBackdrop has this name in the PS2 build
+0x801AA428	__ct__14CCentralIslandFPCcPCcPCc	INFERRED	high	2026-12-26	the table of actor types makes the class with the function that calls this constructor
+0x801AA46C	Initialize__14CCentralIslandFv	INFERRED	medium	2026-12-26	called at the end of the constructor of the class; the same function of CBackdrop has this name in the PS2 build
+0x801AA490	__ct__7CCloudsFPCcPCcPCc	INFERRED	high	2026-12-26	the table of actor types makes the class with the function that calls this constructor
+0x801AA4D4	Initialize__7CCloudsFv	INFERRED	medium	2026-12-26	called at the end of the constructor of the class; the same function of CBackdrop has this name in the PS2 build
+0x801AA608	__ct__7CMeteorFPCcPCcPCc	INFERRED	high	2026-12-26	the table of actor types makes the class with the function that calls this constructor
+0x801AA64C	Initialize__7CMeteorFv	INFERRED	medium	2026-12-26	called at the end of the constructor of the class; the same function of CBackdrop has this name in the PS2 build
+0x801AA670	__ct__12COuterIslandFPCcPCcPCc	INFERRED	high	2026-12-26	the table of actor types makes the class with the function that calls this constructor
+0x801AA6B4	Initialize__12COuterIslandFv	INFERRED	medium	2026-12-26	called at the end of the constructor of the class; the same function of CBackdrop has this name in the PS2 build
+0x801AA4F8	__ct__24CInitialPositionBackdropFPCcPCcPCc	INFERRED	high	2026-12-26	base constructor of the five sky classes; it sets the method table that has UpdatePosition of this class
+0x801AA534	Setup__24CInitialPositionBackdropFv	INFERRED	high	2026-12-26	slot 49 of the method table of the class
+0x801640BC	__ct__12CShardPickupFPCcPCcPCc	INFERRED	high	2026-12-26	called by Make__12CShardPickup, sets the method table of the class
+0x801640F8	__dt__12CShardPickupFv	INFERRED	high	2026-12-26	slot 91 of the method table of the class
+0x80164128	Update__12CShardPickupFf	INFERRED	high	2026-12-26	slot 2 of the method table of the class
+0x80164148	HandleCollisionFromActor__12CShardPickupFR6CActorRC10CCollision	INFERRED	high	2026-12-26	slot 34 of the method table of the class
+0x800E2520	__ct__7CPickupFPCcPCcPCc	INFERRED	high	2026-12-26	called by Make__7CPickup, sets the method table of the class
+0x800E2564	Initialize__7CPickupFv	INFERRED	medium	2026-12-26	called at the end of the constructor of the class
+0x800E257C	ParseProperty__7CPickupFR15CTextFileParser	INFERRED	high	2026-12-26	slot 46 of the method table of the class
+0x80129B0C	ParseProperty__12CPerformanceFR15CTextFileParser	INFERRED	high	2026-12-26	reads one line of the file into the property table of the class; called by CreateByParsing
