@@ -99,12 +99,6 @@ template <class T> inline bool CActorList<T>::Contains(const T& value) const {
     return fn_80250748(begin(), end(), &value) != end();
 }
 
-struct CRecentPlayerAttacks {
-    int pad;
-    CRecentAttack* m_pFirst;
-    CRecentAttack* m_pLast;
-};
-
 inline bool IsDebugOn() { return lbl_8030A908.Enabled && lbl_8030A908.On; }
 
 extern "C" void Update__20CRecentPlayerAttacksFfR6CLevel(CRecentPlayerAttacks* self, float dt, CLevel* level) {
@@ -161,7 +155,7 @@ extern "C" void Update__20CRecentPlayerAttacksFfR6CLevel(CRecentPlayerAttacks* s
                     continue;
 
                 CActor* victim = actor;
-                if (reinterpret_cast<CActorList<CActor*>&>(it->m_pOwner->m_recentAttacks[4]).Contains(victim))
+                if (reinterpret_cast<CActorList<CActor*>&>(it->m_pOwner->m_recentAttacks.m_victims).Contains(victim))
                     continue;
 
                 if (IsDebugOn()) {

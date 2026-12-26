@@ -98,13 +98,7 @@ struct CRecentAttack {
     float m_Time;                     // 0x24
 };
 
-struct CRecentPlayerAttacks {
-    int pad00;
-    CRecentAttack* m_pFirst;          // 0x04
-    CRecentAttack* m_pLast;           // 0x08
-};
-
-static inline CRecentPlayerAttacks& RecentAttacksOf(CPlayerObject* player) { return *reinterpret_cast<CRecentPlayerAttacks*>(player->m_recentAttacks); }
+static inline CRecentPlayerAttacks& RecentAttacksOf(CPlayerObject* player) { return player->m_recentAttacks; }
 
 struct CDebugFlags {
     int On;

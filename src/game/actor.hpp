@@ -305,6 +305,7 @@ public:
     void SetTimer(float time);
     void fn_800D41E4();  // sends the event 26 (Hold)
     void HandleRelease();
+    void Release();
     int LoadSound(const CSoundInfo& sound, int option);
     void fn_800D6F80();  // deletes m_sounds
 

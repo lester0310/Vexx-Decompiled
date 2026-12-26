@@ -37,10 +37,6 @@ struct CCreature : public CActor {
     int m_lastAttack; // 1292
 };
 
-struct CRecentPlayerAttacks {
-    int m_0;
-};
-
 struct CActorInstanceValues;
 struct CJinxedGame {
     char pad0[160];
@@ -87,7 +83,7 @@ static inline bool IsKindOf(const CActor* actor) {
 
 void CPlayerAttack::ApplyPlayerAttack(CActor& victim, const vector3& position, int bone, CPlayerObject& player) const {
     CCreature* creature = &victim && IsKindOf<&m_dynamic_cast_info__9CCreature>(&victim) ? (CCreature*)&victim : 0;
-    CRecentPlayerAttacks* recent = reinterpret_cast<CRecentPlayerAttacks*>(player.m_recentAttacks);
+    CRecentPlayerAttacks* recent = &player.m_recentAttacks;
     bool isNew = !HasRecentVictim__20CRecentPlayerAttacksP6CActor(recent, &victim)
         && (!creature || creature->m_lastAttack != player.unknown1984);
     float before = HealthOf(&victim);

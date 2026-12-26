@@ -12,6 +12,7 @@ aliases normalized.  This is the authoritative unit check; raw fdiff
 under-reports branches that carry R_PPC_REL14/REL24 in the source object.
 """
 import argparse
+import functools
 import re
 import subprocess
 import sys
@@ -131,6 +132,7 @@ def symbols(obj):
     return out
 
 
+@functools.lru_cache(maxsize=None)
 def text_symbols(obj):
     return [(v, n) for v, t, n in symbols(obj)
             if t in ("T", "t") and not n.startswith("gcc2_compiled")]

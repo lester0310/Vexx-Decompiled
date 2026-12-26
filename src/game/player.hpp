@@ -254,12 +254,19 @@ public:
     int unknown0[5];
     CStatuses m_statuses;  // 20
 };
+struct CRecentAttack;
 // The last attacks and the last victims, so that one attack does not hit twice
 class CRecentPlayerAttacks {
 public:
     CRecentPlayerAttacks() __asm__("__ct__20CRecentPlayerAttacksFv");
     ~CRecentPlayerAttacks();
-    int words[8];
+
+    // An x_std::vector of attacks
+    int unknown0;
+    CRecentAttack* m_pFirst;  // 4
+    CRecentAttack* m_pLast;   // 8
+    int unknown12;
+    int m_victims[4];         // 16: an x_std::vector of actors
 };
 class CRecentVictims {
 public:
@@ -425,6 +432,10 @@ public:
     enum ePlayerAction { kNoAction };
     enum PlayerPowerupType { kGlidePowerup };
 
+    static int m_bPlayerIsInvincible;
+    static dynamic_cast_info_type m_dynamic_cast_info;
+
+    int MoveActiveHandClimbing(const vector3& move);
     CPlayerObject(const char* name, const char* className, const char* geometryFileName);
 
     virtual const dynamic_cast_info_type* dynamic_cast_info() const;  // 1: fn_80193190
@@ -671,7 +682,6 @@ public:
     void AddNoise(float noise);
     void OrientPlayerOnCliff();
     void CalculateGlidingVelocity(float time);
-    int JinxCanStandHere();
 
     // The functions of the modes and of the bones. They have no object of their own: the player is the first argument, or behind the last.
     static void IdleAdvance(CActor&, float);
