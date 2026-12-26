@@ -4504,10 +4504,6 @@
  ],
  "ScreenSprite.o": [
   [
-   "_._4view",
-   "__dt__4viewFv"
-  ],
-  [
    "platform_render_counter_plus_equal",
    "CRenderCounter::operatorplusequal"
   ],
@@ -4536,8 +4532,80 @@
    "__ct__Q25x_std80vector<Q213CScreenSprite7Texture,Q25x_std36allocator<Q213CScreenSprite7Texture>>FRCQ25x_std36allocator<Q213CScreenSprite7Texture>"
   ],
   [
-   "__dt__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__Fv",
+   "ComputeHotPointOffset__13CScreenSpriteQ213CScreenSprite8HotPointP7vector2",
+   "ComputeHotPointOffset__13CScreenSpriteFQ213CScreenSprite8HotPointP7vector2"
+  ],
+  [
+   "Draw__13CScreenSpriteQ213CScreenSprite8HotPointffifffi",
+   "fn_8012F884"
+  ],
+  [
+   "Refresh__C6CActor",
+   "Refresh__6CActorCFv"
+  ],
+  [
+   "_._11CCameraView",
+   "__dt__4viewFv"
+  ],
+  [
+   "__13CScreenSpritei",
+   "__ct__13CScreenSpriteFi"
+  ],
+  [
+   "_._13CScreenSprite",
+   "__dt__13CScreenSpriteFv"
+  ],
+  [
+   "_vt.13CScreenSprite",
+   "__vt__13CScreenSprite"
+  ],
+  [
+   "_._Q213CScreenSprite9CTextures",
    "__dt__Q25x_std80vector<Q213CScreenSprite7Texture,Q25x_std36allocator<Q213CScreenSprite7Texture>>Fv"
+  ],
+  [
+   "Initialize__13CScreenSprite",
+   "Initialize__13CScreenSpriteFv"
+  ],
+  [
+   "Update__13CScreenSpritef",
+   "Update__13CScreenSpriteFf"
+  ],
+  [
+   "Render__13CScreenSprite",
+   "Render__13CScreenSpriteFv"
+  ],
+  [
+   "Load__13CScreenSpriteiPCc",
+   "Load__13CScreenSpriteFiPCc"
+  ],
+  [
+   "DrawTexture__13CScreenSpritef",
+   "DrawTexture__13CScreenSpriteFf"
+  ],
+  [
+   "SetPosition__13CScreenSpriteff",
+   "SetPosition__13CScreenSpriteFff"
+  ],
+  [
+   "SetScale__13CScreenSpriteff",
+   "SetScale__13CScreenSpriteFff"
+  ],
+  [
+   "SetRectangle__13CScreenSpriteffff",
+   "SetRectangle__13CScreenSpriteFffff"
+  ],
+  [
+   "SetUV__13CScreenSpriteffff",
+   "SetUV__13CScreenSpriteFffff"
+  ],
+  [
+   "SetAlpha__13CScreenSpritef",
+   "SetAlpha__13CScreenSpriteFf"
+  ],
+  [
+   "SetColor__13CScreenSpriteG5Color",
+   "fn_80130310"
   ]
  ],
  "x_bitmap.o": [

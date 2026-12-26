@@ -1288,7 +1288,7 @@ game/NamedItemSearchTree.cpp:
 
 game/ScreenSprite.cpp:
 	.text       start:0x8012F758 end:0x8013031C
-	.rodata     start:0x802702B8 end:0x802702C8
+	.rodata     start:0x80270270 end:0x80270340
 
 game/AnimLink.cpp:
 	.text       start:0x8013031C end:0x80130958

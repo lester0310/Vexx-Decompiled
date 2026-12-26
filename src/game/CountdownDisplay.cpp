@@ -146,7 +146,7 @@ CCountdownDisplay::CCountdownDisplay(float startTime, const char* name, CActor* 
         if (sprite->Load(0, fileName)) {
             m_sprite->m_index = 0;
             m_sprite->m_alignment = 0;
-            m_sprite->unknown64 = 0;
+            m_sprite->m_isInCamera = 0;
             m_sprite->SetScale(1.25f, 1.2f);
             int width, height;
             m_sprite->GetCurrentSize(width, height);

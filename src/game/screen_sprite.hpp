@@ -6,6 +6,7 @@
 #pragma interface
 
 struct Color;
+struct CCameraView;
 
 struct vector2 {
     float x, y;
@@ -21,9 +22,47 @@ struct vector2 {
 class CScreenSprite {
 public:
     struct CTexture {
-        int m_material;       // -1 for none
-        int m_width;
-        int m_height;
+        // INFERRED: that the two sizes are an array of objects. Retail has the loop that makes such an array.
+        struct CSide {
+            CSide() {}
+            int m_pixels;
+        };
+        CTexture() {}
+
+        int m_material;       // 0: -1 for none
+        CSide m_sides[2];     // 4: width and height
+        int Width() const { return m_sides[0].m_pixels; }
+        int Height() const { return m_sides[1].m_pixels; }
+    };
+
+    // x_std::vector<CTexture>. The library has its functions.
+    struct CTextures {
+        struct Allocator {
+            Allocator() {}
+        };
+        CTextures(const Allocator& allocator = Allocator()) __asm__(
+            "__ct__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__FRCQ25x_std36allocator_Q213CScreenSprite7Texture_");
+        ~CTextures();
+        void clear() __asm__("clear__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__Fv");
+        void resize(unsigned int count, const CTexture& value) __asm__(
+            "resize__Q25x_std80vector_Q213CScreenSprite7Texture_Q25x_std36allocator_Q213CScreenSprite7Texture__FUiQ213CScreenSprite7Texture");
+        int size() const { return m_last - m_first; }
+        CTexture& operator[](int index) { return m_first[index]; }
+        const CTexture& operator[](int index) const { return m_first[index]; }
+
+        int m_allocator;
+        CTexture* m_first;    // 4
+        CTexture* m_last;     // 8
+        CTexture* m_end;      // 12
+    };
+    struct CColor {
+        unsigned char r, g, b, a;
+        void Fill(int value) {
+            a = value;
+            r = value;
+            g = value;
+            b = value;
+        }
     };
 
     CScreenSprite(int count);
@@ -35,6 +74,16 @@ public:
     virtual void SetScale(float x, float y);                                     // 6
     virtual void SetRectangle(float left, float top, float right, float bottom); // 7
 
+    enum HotPoint {
+        kTopLeft, kTop, kTopRight, kLeft, kCentre, kRight, kBottomLeft, kBottom, kBottomRight  // INFERRED: the names
+    };
+
+    // How far the picture moves so that this point of it stands at its position, in parts of its size
+    void ComputeHotPointOffset(HotPoint point, vector2* offset);
+    // INFERRED: the name
+    void Draw(HotPoint point, float x, float y, int index, float alpha, float scaleX, float scaleY, int usesActiveView);
+    void Initialize();
+    void SetUV(float left, float top, float right, float bottom);
     void SetAlpha(float alpha);
     void SetColor(Color color);  // fn_80130310. INFERRED: the name
     void DrawTexture(float alpha);
@@ -46,8 +95,8 @@ public:
         width = 1;
         height = 1;
         if (isLoaded) {
-            width = m_textures[0].m_width;
-            height = m_textures[0].m_height;
+            width = m_textures[0].Width();
+            height = m_textures[0].Height();
         }
     }
 
@@ -63,22 +112,22 @@ public:
         width = 1;
         height = 1;
         if (isLoaded) {
-            width = Current().m_width;
-            height = Current().m_height;
+            width = Current().Width();
+            height = Current().Height();
         }
     }
 
-    int m_allocator;
-    CTexture* m_textures;     // 4
-    CTexture* m_lastTexture;  // 8
-    CTexture* m_endTexture;   // 12
+    CTextures m_textures;     // 0
     int m_index;              // 16: of the texture
     int m_alignment;          // 20. INFERRED
-    char unknown24[16];
+    vector2 m_position;       // 24: in parts of the screen
+    vector2 m_scale;          // 32
     int m_isVisible;          // 40: Render draws only when it is set
-    char unknown44[20];
-    int unknown64;
-    char unknown68[8];
+    float m_left, m_top, m_right, m_bottom;  // 44: the part of the texture that is drawn (SetUV)
+    float m_alpha;            // 60
+    int m_isInCamera;         // 64: the screen is that of the active camera. If not, it is the whole screen. INFERRED: the name
+    CColor m_color;           // 68
+    int m_isClamped;          // 72: the texture is not repeated. INFERRED: the name
     // 76: the method table
 };
 

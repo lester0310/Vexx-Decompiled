@@ -226,8 +226,8 @@ void CTextMessageHandler::LoadButtons() {
         lbl_8031FDE0[i] = new CScreenSprite(1);
         lbl_8031FDE0[i]->m_alignment = 4;
         lbl_8031FDE0[i]->Load(0, ButtonGraphics__13ResourceNames[i]);
-        lbl_8031FDE0[i]->unknown64 = 0;
-        lbl_8031FDE0[i]->unknown64 = 1;
+        lbl_8031FDE0[i]->m_isInCamera = 0;
+        lbl_8031FDE0[i]->m_isInCamera = 1;
         lbl_8031FDE0[i]->m_index = 0;
     }
     lbl_802A7B90 = 1;
