@@ -2640,3 +2640,34 @@ Found with `PredefinedLinkEvents` (308 functions) and the small actors. Use it t
 | A file has its own short form of a list, and every field behind it is 4 bytes off | Compare the sizes first (`Portals` has 12 bytes, the real list 16) before you look at the code | `CWaterWarpFullscreenEffectPS2` |
 | A class must write its method table, but `#pragma implementation "x.hpp"` also gives copies of inline helpers that retail does not have | Move the bodies behind the class, after `#pragma interface "x_inlines"` (a name that no file implements); end with `#pragma interface`. In a `.cpp` one such line after the last include is enough | cameras, `PathFollower`, `ScreenSprite`, `CFreeFollowCameraBehavior` |
 | The same, for one class of a big header with many small functions in its body | `#pragma interface "some_name"` before the class, a plain `#pragma interface` right after its opening brace, `#pragma implementation "some_name"` in the `.cpp`: only the table is added | `CCreature`, `CPlayerObject` |
+
+## Two parameters have each other's saved register, and their priorities are equal (2026-12-26)
+
+Evidence: `SpawnParticle` of [ParticleContainer](../units/particlecontainer/index.md), 4 different to 0.
+
+| Symptom | Verified source lever | Evidence |
+| --- | --- | --- |
+| `mr r22,r5; mr r23,r6` in retail, `mr r23,r5; mr r22,r6` in ours, nothing else. `-dl`: the priorities (`refs * log2(refs) * 10000 / live length`, as an integer) are equal | Take the address of the parameters that must lose: `const int& f = flags;`, or pass them to an inline function by `const&`. `gen_mem_addressof` moves such a parameter to a **new pseudo with a higher number**, and in a tie the lowest number goes first. Do it for every parameter that must come after the winner (`flags` alone or `vars` alone changes nothing). A parameter that is a reference itself cannot move: `&matrix` is its value | 4 to 0 |
+
+The code does not change: the address is resolved again before `gcse`. It works only for ties; it does not change references or live lengths.
+
+## The two address registers of a struct copy are swapped (2026-12-26)
+
+Evidence: `Render__7CPortalFR7CCamera` of [Portal](../units/portal/index.md), 26 different to 0 of 1797.
+
+| Symptom | Verified source lever | Evidence |
+| --- | --- | --- |
+| The copy loop of a large struct (`m = Product(a, m);`) has source and destination in each other's register (`r6`/`r7`), the rest is equal | Assign through an inline function that takes the **pointer to the destination by reference**: `static inline void AssignTo(matrix4* const& to, const matrix4& from) { *to = from; }`, called with `&m`. A plain reference, a plain pointer or `operator=` changes nothing | 26 to 0 |
+
+The pointer is then an address-taken temporary until after `cse`, so the address is one instruction and one register more when the first scheduler and the allocator count. It is the lever of `PositionOf(const CActor* const&)`
+and of "Two parameters have each other's saved register": **pass an address or a parameter to an inline function by `const&`** when only registers differ. It is cheap to try with `tools/search/variants.py`: one variant for each argument.
+
+## A constructor stores its members in an order that no order of the source gives (2026-12-26)
+
+Evidence: the constructor of [WaterWarpFullscreenEffect](../units/waterwarpfullscreeneffect/index.md), 36 different to 0 of 198, after more than 4,000 forms that only changed the order.
+
+| Symptom | Verified source lever | Evidence |
+| --- | --- | --- |
+| A constructor sets many members to constants. Retail stores some of them (the sizes and limits that nothing changes later) first, before it loads the next constants and before the method table store; ours has another order of stores and loads | Make the members that never change **`const`** and set them in the initializer list. Look for members that only the constructor writes; try whole groups, because one member too many or too few gives 23 to 27 | 36 to 0 |
+
+A store to a `const` member and a load of a constant carry the "unchanging" flag, so the scheduler sees other dependences between them than between ordinary stores and loads. Before you search over store orders, list the members that only the constructor writes.

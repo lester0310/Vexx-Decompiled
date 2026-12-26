@@ -1,9 +1,9 @@
 ---
 unit: game/particle_container
 symbol: particle_container
-status: near-match
-score: 8/9
-updated: 2026-12-24
+status: matched
+score: 9/9
+updated: 2026-12-26
 levers: []
 ---
 
@@ -23,7 +23,7 @@ Particle systems of a level.
   other hint. Next idea: something that makes the life of `flags` one instruction shorter.
 - 2026-12-26: the file owns more of its data: .rodata 0x8025A6F8-0x8025A8A8 (was 0x8025A768-0x8025A8A8). `verify_unit.py` -> 8/9 functions (`SpawnParticle` 241/245, open before this change too). The section is equal to retail, but the unit is still `NonMatching`, so the game links the retail copy.
 
-## Blockers
+## Blockers (solved on 2026-12-26, see the last attempt)
 
 - `SpawnParticle`: 4 of 245 instructions differ, only `r22` and `r23` (flags and matrix) are swapped. The register priorities are equal. About 20 forms were tried. Best idea: "Find the missing instruction" in the playbook.
 - 2026-12-24 (match/leftovers): 8 of 9 exact, `SpawnParticle` 4 of 245 differ: `flags` and `matrix` have each other's register (r22, r23). Cause (`-dl`): both have 2 uses and live 146 and 147 instructions, which is the
@@ -49,5 +49,8 @@ Particle systems of a level.
   - Fact for later: retail joins the two error paths (`b` from the `LoadPartDef` failure into the warning and the three `Delete` calls of the other), so the cross-jump after reload runs here. A use of `matrix` that only it removes
     (a second identical `Spawn` call) would count as a third reference at allocation, but then `flags` and `vars` get one too, and no natural second call was found.
   - Left: the third reference of pass 1 is still the only measured way (never-entered block, a guess, 6 to 10 differ). Nothing in PS2 or in retail says what it was.
+- 2026-12-26 (work/open2): **`SpawnParticle` 245/245, 9/9, `Matching`.** `flags` and `vars` are passed on through references (`const int& spawnFlags = flags;`). Taking the address of a parameter gives it a new pseudo register with a higher
+  number (`gen_mem_addressof` in `function.c`); the priorities stay equal (136), so `matrix` now has the lowest number and gets `r23`. Measured: only `flags` 4, only `vars` 4, both 0; `*&flags` with `*&vars` 0; a pointer to each 0;
+  an inline function that returns its reference parameter 0; `Spawn` through an inline wrapper with reference parameters 40. That both addresses were taken is certain from the numbers, how is a guess (INFERRED).
 
 The source file was `particle_container.cpp` until 2026-12-26; it is `ParticleContainer.cpp` now.

@@ -4,6 +4,10 @@
 #include "game/post_effect_and_sound_types.hpp"
 
 extern "C" {
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern const char lbl_80261C48[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80261C74[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80261C90[] = "Filename not saved in release builds.";
 // The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
 const char* s_pClassname__26CWaterWarpFullscreenEffect __attribute__((aligned(8))) = "WaterWarpFullscreenEffect";  // the name of the effect
 }
@@ -12,26 +16,14 @@ const char* s_pClassname__26CWaterWarpFullscreenEffect __attribute__((aligned(8)
 
 // 0x8007DE70
 CWaterWarpFullscreenEffect::CWaterWarpFullscreenEffect()
-    : CFullscreenEffect(s_pClassname__26CWaterWarpFullscreenEffect) {
-    rows = 3;
-    pointRows = 4;
-    pointCount = 16;
-    columns = 3;
-    pointColumns = 4;
-    quadCount = 9;
-    amount = 0.03f;
-    oldTarget = 0;
-    red = 64;
-    speedScaleY = 0.5f;
-    speedScaleX = 0.5f;
-    green = 128;
-    blue = 255;
-    depth = 0;
+    : CFullscreenEffect(s_pClassname__26CWaterWarpFullscreenEffect),
+      columns(3), rows(3), pointColumns(4), pointRows(4), pointCount(16), amount(0.03f), quadCount(9),
+      oldTarget(0), depth(0), red(64), green(128), blue(255), speedScaleX(0.5f), speedScaleY(0.5f) {
     x_srand(static_cast<unsigned int>(x_GetTime__Fv()));
     int count = pointColumns * pointRows;
     ripples = new Ripple[count];
     while (count--) {
-        ripples[count].limitX = x_frand__Fff(0.0f, 3.141593f);
+        ripples[count].limitX = x_frand__Fff(0.0f, 3.1415927f);
         ripples[count].limitY = x_frand__Fff(amount * 0.5f, amount);
         ripples[count].x = x_frand__Fff(-ripples[count].limitX, ripples[count].limitX);
         ripples[count].y = x_frand__Fff(-ripples[count].limitY, ripples[count].limitY);
@@ -127,4 +119,10 @@ CWaterWarpFullscreenEffect::~CWaterWarpFullscreenEffect() {
 void CWaterWarpFullscreenEffect::Clear() {
     if (isActive() && depth > 0 && users.empty())
         ENG_ClearRenderTarget__Fii(0, 1);
+}
+
+extern "C" {
+// Constants of inline functions that wait for a resource or make a color, not used in this build
+extern const char lbl_80261D00[] = "Blocking on an async load for CRC=%x.\n";
+extern const float lbl_80261D28 = 255.0f;
 }

@@ -73,3 +73,6 @@ After the parser split, actor code begins at 0x800BA00C. Unnamed leaf functions 
     with the `empty()` test and shows nothing else.
   - Not added to the source: every form that works is a guess. The request for an exception above stands; new for it: the stand-in must be a zero-trip loop before the first statement, and for the two
     `MoveWith...` functions it probably has to read `space`.
+- 2026-12-26 (work/open2): `check.py` 21 of 25, unchanged. `ResolveCollisionFromSpinningObject`, `BounceBack` and `HandleFailedStep` fail in `verify_unit.py` only by references to constants, because the unit owns no `.rodata` range yet; their code is exact.
+  `MoveWithoutStepping`: 21 more forms, base 121. `self` with its address taken or by `const&` 144; `space` by `const&` 121; the test in an inline function with two returns, reversed, with a loop that returns at once, with iterators or by `const&` 121 to 122;
+  `size() <= 0` 96 and a clamped size 97, but both with 443 or 444 instructions instead of 439, so they are not the original. Not kept. The unit needs the decision on the request of 2026-12-24 first (`Scale`, `Move` and both `MoveWith...` functions).

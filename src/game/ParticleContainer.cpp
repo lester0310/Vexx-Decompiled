@@ -457,7 +457,11 @@ CParticle* CParticleContainer::SpawnParticle(const char* name, int flags, const 
             }
             particles = shimmer->particles;
         }
-        particle = effectSystem->Spawn(spawned, particles, level->m_time, flags, matrix, 0, 0, vars);
+        // INFERRED: the two references. Only the register numbers of retail show that the addresses of both parameters were
+        // taken somewhere; how the original wrote it is not known. They change nothing.
+        const int& spawnFlags = flags;
+        const CSpawnParticleVars* const& spawnVars = vars;
+        particle = effectSystem->Spawn(spawned, particles, level->m_time, spawnFlags, matrix, 0, 0, spawnVars);
     }
     if (!particle) {
         if (lbl_802A4A80 > 0) {

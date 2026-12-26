@@ -10,11 +10,12 @@ struct Color;
 struct TexCoord;
 
 struct CWaterWarpFullscreenEffect : CFullscreenEffect {
-    int columns, rows;          // 36: squares
-    int pointColumns, pointRows; // 44
-    int pointCount;             // 52
-    float amount;               // 56
-    int quadCount;              // 60
+    // INFERRED: const. The grid never changes, and only const members give retail's order in the constructor.
+    const int columns, rows;            // 36: squares
+    const int pointColumns, pointRows;  // 44
+    const int pointCount;               // 52
+    const float amount;                 // 56
+    const int quadCount;                // 60
     Ripple* ripples;            // 64
     int depth;                  // 68
     x_bitmap* oldTarget;        // 72

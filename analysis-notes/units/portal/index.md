@@ -2,8 +2,8 @@
 unit: game/portal
 symbol: CPortal, CPortalManager, CPortalManagerHelper
 status: pending
-score: 65/71
-updated: 2026-12-24
+score: 71/71 (one word of .rodata missing)
+updated: 2026-12-26
 levers: [pragma-implementation-inlines, real-constructors, front-back-accessors]
 ---
 
@@ -12,7 +12,7 @@ levers: [pragma-implementation-inlines, real-constructors, front-back-accessors]
 ## Summary
 
 Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `range_check.py` (46 EXACT, 19 CONST),
-3 are near, 3 are not written. The unit is NonMatching.
+3 are near, 3 are not written. (State of 2026-12-23; all 71 are exact since 2026-12-26.) The unit is NonMatching.
 
 ## Attempts
 
@@ -114,12 +114,27 @@ Portal.cpp (0x800E25E4 - 0x800E80A4, 71 functions). 65 functions are equal by `r
       (`rank_for_schedule`, `priority`); `debug_dependencies` is not printed by this compiler. A form that changes the users of `&mirrored` (the copy inside `SetPortalPosition(mirrored)`) or of the temporary at
       `fp+1160` after the loop is the place to look.
 - 2026-12-26: CPortal and CPortalManagerHelper are real classes (portal.hpp); the compiler writes both method tables (0x802AC650, 928 bytes, unit Portal_table), which are linked although this unit is not. Render__7CPortalFR7CCamera stays at 26 of 1797 different. Slot 99 is PreProcess, not slot 98; the names of the slots 98, 100 and 103 are not known.
+- 2026-12-26 (work/open2): **`Render` 1797/1797; 71 of 71 functions exact.** `matrix = Product(mirror, matrix);` is `AssignTo(&matrix, Product(mirror, matrix));`, an inline function that takes the **pointer by reference**
+  (`matrix4* const& to`), as `PositionOf` of the first place does. 27 single changes of the six statements around it were measured: only the two forms with `matrix4* const&` for the target give 0 (the source by reference or by pointer to const
+  pointer: both 0). The same with a plain reference or pointer 26, both operands by pointer reference 72, `Transform` by pointer reference 98, `Id(position)` 66, `Translate` by pointer reference 86 to 89. A pointer variable shared by both branches: 42 to 99.
+  The scheduler dump explains the 26: the copy of `&mirrored` is a "birthing" instruction (`adjust_priority`: set once and live at the end of the block), so it takes the slot of the source pointer.
+- 2026-12-26: the data is in retail's order now: the property table before `BuildThroughMatrices`, the message of the manager before `CPortalManagerHelper::Render`, the string of `x_debug.hpp` and four constants that nothing reads after it,
+  no line end after "Retrying level load ... %s", and `const float limit = 0.5f` in `IsNearPortalPlane` (0.5 before 0; `0.5f >= x` and a separate `d` do not do it). The other FAIL lines of `verify_unit.py` (24 functions) have the right code; they all come
+  from one missing word: the `.rodata` is 1,276 of 1,280 bytes. Retail has a 0 at 0x8026924C, between the constant of `Update` and those of `PreRenderEnd`, that no code reads.
+- 2026-12-26, **request for an exception, not decided, not in the source** (kind: the unused separate copy of an inline function in `.stripped`).
+  1. *Levers.* The constants there belong to inline functions, which the compiler writes at the end of the file in the order of their definition; a constant of the file itself always comes before all of them, so an `extern const float` cannot stand
+     there. Names for all constants from `Update` on do not work either: the constructor is expanded in `CreatePortalActor`, which reads its own 90 (0x80269260), and a named constant gives 0x80269244 there. None of the functions between
+     `Update` and `PreRenderEnd` (`fn_800E72B8`, `TurnOff`, `HandleFingeredActor`, five empty ones) has a float, here or on PS2. Without the exception: 1,276 of 1,280 bytes. With `inline bool CPortal::HasAutomaticDistance() const
+     { return automaticDistance != 0.0f; }` after `Update`, its copy in `.stripped`: `.rodata` 1,280/1,280, `verify_unit.py` 71/71, `main.dol: OK`, 1,296 bytes more of complete data (tested, then taken out).
+  2. *Earlier approvals.* `Particle`, `Creature`, `PlayerLineMonitor`, `TikTok` and the creature files. Alike: a constant that nothing reads shows the removed copy. Weaker than most: the PS2 build has no function of this name; `HasAutomaticDistance`
+     and its body are guesses (the test stands in `Setup`, `Update` and `MoveActorThroughPortal`). It is like `ValueNow` and `RangeNow` of `Yabu`.
+  3. *Effect.* The function would say whether the portal opens by distance. Nothing calls it and it does not run. A port can keep or drop it.
+  To apply: `STRIPPED_BY_LINKER` as in `PlayerLineMonitor.cpp`, the declaration in `portal.hpp`, the definition after `CPortal::Update`, `[".stripped", "", "stripped"]` for `Portal.o` in `tools/sym_fixups.json`, and `Matching` with
+  `-DMATCHING_BUILD` in `configure.py`.
 
 ## Blockers
 
-- `Render__7CPortalFR7CCamera`: 1797/1797 instructions, 26 differ, only the two address registers of the matrix copy at 0xC64. No wrong branch target. See the Fable pass of 2026-12-24.
-- `.rodata`: the strings "Portal closes while opening" and "Portal closes while waiting" have no code. They are arrays, as in `prop`.
-  The order of `.rodata` is not checked.
+- One word of `.rodata` (0x8026924C), see the request of 2026-12-26.
 
 ## Sources
 
