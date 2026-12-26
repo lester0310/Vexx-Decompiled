@@ -100,16 +100,16 @@ CAnimationPAKFileData* LoadAndParsePAKFile__25CAnimationResourceManagerFPcUiUi(C
     if (file) {
         unsigned int headerSize;
         unsigned int count;
-        lbl_802A6738(file, &headerSize, 4);
-        lbl_802A6738(file, &count, 4);
+        _STDIO_Read(file, &headerSize, 4);
+        _STDIO_Read(file, &count, 4);
         int size = _STDIO_FileLength(file) - headerSize;
         pak = new CAnimationPAKFileData(argument, hash);
         pak->AllocateMemory(size);
         fn_800AA5E8(pak, count);
         unsigned int* header = static_cast<unsigned int*>(__nwa__FUiPCci(headerSize));
-        lbl_802A6738(file, header, headerSize - 8);
+        _STDIO_Read(file, header, headerSize - 8);
         char* data = static_cast<char*>(__nwa__FUiPCci(size));
-        lbl_802A6738(file, data, size);
+        _STDIO_Read(file, data, size);
         fn_801439DC(data, pak->data, (size + 31) & ~31, 0);
         if (data)
             __builtin_vec_delete(data);
@@ -192,7 +192,7 @@ void fn_800AA434(CAnimationResourceManager* self, int index, const char* path) {
     const char* data = path;
     if (length <= 40960) {
         data = self->buffer;
-        size = lbl_802A6738(file, data, length);
+        size = _STDIO_Read(file, data, length);
     }
     _STDIO_Close(file);
     AsyncCallback__25CAnimationResourceManagerFPCvUiPv(data, size, index);

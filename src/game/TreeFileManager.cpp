@@ -220,7 +220,7 @@ void MountTreeInternal__16CTreeFileManagerFPCcUi(CTreeFileManager* self, const c
         }
         if (buffer) {
             void* file = _STDIO_Open(name, "rb");
-            lbl_802A6738(file, buffer, size);
+            _STDIO_Read(file, buffer, size);
             _STDIO_Close(file);
             self->buffers.push_back(CLookAheadBuffer(buffer, size, crc, owns));
         }

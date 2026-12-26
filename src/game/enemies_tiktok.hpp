@@ -159,7 +159,7 @@ extern "C" {
 extern int m_AllCreaturesAreBrainDead__9CCreature;            // stops the thinking of all creatures
 extern int ModeSelectionRecursion;            // depth of nested mode changes
 extern void* lbl_802A7D14;
-extern DebugFlag lbl_8030A908;
+extern DebugFlag Show__13DebugSettings;
 
 PlayerActor* FindPlayer(Level*, int) __asm__("Player__6CLevelCFi");
 ActorBase* __cl__Ct8safe_ptr1Z6CActor(const ActorPtr*);

@@ -5,7 +5,7 @@
 
 extern "C" {
 extern void* (*_STDIO_Open)(const char* name, const char* mode);
-extern int (*lbl_802A6738)(void* file, void* to, int size);  // _STDIO_Read
+extern int (*_STDIO_Read)(void* file, void* to, int size);  // _STDIO_Read
 extern void (*_STDIO_Close)(void* file);
 void UNREF__FRCi(const int&);  // for a result that is not used
 unsigned int x_crc32__FPCUcUiUi(const char* data, unsigned int length, unsigned int start);
@@ -13,7 +13,7 @@ void resize__Q25x_std54vector_10CFileEntry_Q25x_std23allocator_10CFileEntry__FUi
 }
 
 // Reads `count` items and returns how many there were. INFERRED: the name.
-static inline int ReadItems(void* file, void* to, int size, int count) { return lbl_802A6738(file, to, size * count) / size; }
+static inline int ReadItems(void* file, void* to, int size, int count) { return _STDIO_Read(file, to, size * count) / size; }
 
 // The loop that stood here checked something that left no code: the order of the entries, most likely.
 static inline void CheckOrder(const CFileEntries& entries) {

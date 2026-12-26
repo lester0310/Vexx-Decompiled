@@ -21,7 +21,7 @@ extern "C" {
 extern void* (*_STDIO_Open)(const char* name, const char* mode);
 extern int (*_STDIO_FileLength)(void* file);
 extern int (*_STDIO_Close)(void* file);
-extern int (*lbl_802A6738)(void* file, void* to, int size);  // read
+extern int (*_STDIO_Read)(void* file, void* to, int size);  // read
 void* fn_80138710(int size, const char* file, int line);     // allocates
 void Free(void* memory) __asm__("__dt__8CPosTypeFv");
 }
@@ -294,7 +294,7 @@ int CTextFile::LoadTextFile(const char* name, char* space) {
         borrowed = 1;
     }
     int size = length;
-    if (size && lbl_802A6738(source, data, size) / size != 1) {
+    if (size && _STDIO_Read(source, data, size) / size != 1) {
         if (borrowed)
             borrowed = 0;
         else

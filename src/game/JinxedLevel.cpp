@@ -182,7 +182,7 @@ void fn_80157D98(int, int);
 void Initialize__12CJinxedLevelFv(CJinxedLevel*);
 void Reset__12CJinxedLevelFv(CJinxedLevel*);
 extern MaterialManager* _g_pMaterialManager;
-extern int lbl_8030A8B0;  // the time of day chosen in the options
+extern int Time__13DebugSettings;  // the time of day chosen in the options
 extern int lbl_8031D00C;
 
 extern const ModeParticleLimits lbl_802739B0[5];
@@ -412,7 +412,7 @@ void Update__12CJinxedLevelFf(CJinxedLevel* self, float dt) {
         if (!Microphone__6CLevelCFi(self, 0)) SetupMicrophone(self);
         self->cameraEntered = 1;
     }
-    switch (lbl_8030A8B0) {
+    switch (Time__13DebugSettings) {
     case 0: break;
     case 1: Set__13CGeneralClockFfiii(self->m_clock, 0.0f, 0, 12, 0); break;
     case 2: Set__13CGeneralClockFfiii(self->m_clock, 0.0f, 0, 18, 0); break;

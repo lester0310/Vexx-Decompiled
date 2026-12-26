@@ -657,8 +657,8 @@ int CPlayerClimb::GetRelativeHandPositionForAnim(Vec3& place, int hand) {
 
 // 0x801EF6A0 (60 bytes)
 void CPlayerClimb::SetupClimbers() {
-    m_probes[0].Setup(m_player, 0.2f, lbl_802A7AAC);
-    m_probes[1].Setup(m_player, 0.2f, lbl_802A7AAC);
+    m_probes[0].Setup(m_player, 0.2f, fPLAYER_MONKEYBAR_GRAB_LENGTH);
+    m_probes[1].Setup(m_player, 0.2f, fPLAYER_MONKEYBAR_GRAB_LENGTH);
 }
 
 // 0x801EF6DC (100 bytes)

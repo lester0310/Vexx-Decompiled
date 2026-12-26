@@ -44,6 +44,7 @@ address	name	evidence	confidence	date	note
 0x8025D6B4	m_MemberProperties__20CLinkEventToActivate	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
 0x8025D890	m_MemberProperties__21CLinkEventToPlaySound	PS2	high	2026-12-25	pairing by content: 17 texts and functions the same, 0 missing, 17 here, 17 there
 0x8025DAB8	m_MemberProperties__22CLinkEventToChangeMode	PS2	high	2026-12-25	pairing by content: 5 texts and functions the same, 0 missing, 5 here, 5 there
+0x8025DB2C	m_MemberProperties__23CLinkEventToTriggerName	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
 0x8025DB94	m_MemberProperties__31CLinkEventToSetShadowParameters	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x8025DC5C	m_MemberProperties__26CLinkEventToDisplayMessage	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 7 here, 7 there
 0x8025DDF0	m_MemberProperties__25CLinkEventToChangeCounter	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
@@ -65,6 +66,7 @@ address	name	evidence	confidence	date	note
 0x8025E9F8	m_MemberProperties__25CLinkEventToChangeTexture	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x8025EA38	m_MemberProperties__29CLinkEventToChangeHistoryItem	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x8025ECA8	m_MemberProperties__21CCopyHistoryLinkEvent	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
+0x8025ECF8	m_MemberProperties__30CLinkEventToGotoAnimationFrame	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
 0x8025ED48	m_MemberProperties__26CPerformanceGroupLinkEvent	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
 0x8025EE48	m_MemberProperties__18CLinkEventToFinger	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
 0x8025EEA0	m_MemberProperties__18CLinkEventToNotify	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
@@ -81,6 +83,7 @@ address	name	evidence	confidence	date	note
 0x8025FB38	m_MemberProperties__16CLinkEventToTurn	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x8025FB54	m_MemberProperties__24CPublicSettingsLinkEvent	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
 0x8025FB90	m_MemberProperties__18CMaterialLinkEvent	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x8025FC10	m_MemberProperties__21CLinkEventToChangeFog	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
 0x8025FC30	m_MemberProperties__24CLinkEventToProcessSound	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x8025FC80	m_MemberProperties__33CLinkEventToChangeSoundProperties	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x8025FD60	m_MemberProperties__29CLinkEventToChangeKeySequence	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
@@ -89,11 +92,14 @@ address	name	evidence	confidence	date	note
 0x8025FEB4	m_MemberProperties__20CCalculatorLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x8025FF94	m_MemberProperties__16CWidgetLinkEvent	PS2	high	2026-12-25	pairing by content: 5 texts and functions the same, 0 missing, 5 here, 5 there
 0x80260054	m_MemberProperties__20CMemoryUnitLinkEvent	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x802600F0	m_MemberProperties__28CWidgetSubstitutionLinkEvent	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
 0x80260168	m_MemberProperties__25CLinkEventLightningStrike	PS2	high	2026-12-25	pairing by content: 15 texts and functions the same, 0 missing, 15 here, 15 there
 0x802602A0	m_MemberProperties__18CLanguageLinkEvent	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
 0x80260338	m_MemberProperties__23CInstanceValueLinkEvent	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
 0x8026036C	m_MemberProperties__24CLinkEventToSetSoundMode	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x802603AC	m_MemberProperties__25CLinkEventMorphExpression	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
+0x80260624	m_MemberProperties__14CTextLinkEvent	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
+0x80260644	m_MemberProperties__28CFollowingParticlesLinkEvent	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
 0x802609BC	MemberProperties__9CMaterial	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 8 here, 8 there
 0x80260E70	MemberProperties__8CNavLink	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x80260F6C	MemberProperties__8CNavNode	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
@@ -145,6 +151,62 @@ address	name	evidence	confidence	date	note
 0x8026F62C	m_MemberProperties__16CFloatingPhysics	PS2	high	2026-12-25	pairing by content: 5 texts and functions the same, 0 missing, 5 here, 5 there
 0x80270420	s_Format__8x_bitmap	PS2	medium	2026-12-25	read: the code uses it as the name says; read by 1 named functions of both builds (overlap 100%), value same
 0x80271184	kB$351	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
+0x80273BF4	GameHistory__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80273C0C	OptionsHistory__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80273C28	FrontEndHistory__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80273C44	MultiringsHistory__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80273C64	MemoryUnitHistory__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80273C84	MinigameHistory__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80273D4C	CheatHistory__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80273D68	InventoryHistory__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80273DA8	HeartHistory__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80273DC4	World1Text__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80273DDC	HeartHintsText__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80273DF8	AddendumText__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80273E14	AdministratorAtr__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80273E5C	ShadowWraithAtr__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80273EB4	ShadowWraith2Atr__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80273F10	ShadowYabuAtr__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80273F64	MonsterYabuFireballAtr__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80273FD0	MummyBallAtr__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x802740C8	PlayerAtr__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x802740E4	VexxFireBallAtr__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274150	DefaultTimerBackground__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274180	CircleShadow__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x802741B0	SquareShadow__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x802741E0	CreatureShadow__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x802742A8	LetterBoxPane__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x802742DC	RedShardCounter__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274310	RedSoulJarCounter__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274340	HeartCounter__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274374	DialogBox__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x802743A4	HealthMeterFrame__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x802743E0	HealthMeterGem__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274454	PowerBarSegment__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274878	StartupLevelName__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x802748AC	PauseLevelName__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x802748E4	ControllerLevelName__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274928	AstaranFont__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274948	DefaultFont__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274964	FlymbeeApproachAnimation1__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x802749A4	FlymbeeFlankAnimation1__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x802749E0	FlymbeeFlankAnimation2__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274A1C	FlymbeeFlankAnimation3__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274A58	PodlingEvadeAnimation1__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274A94	PodlingEvadeAnimation2__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274AD0	PodlingEvadeAnimation3__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274B0C	EvadeAnimation1__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274B40	EvadeAnimation2__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274B74	FlankAnimation1__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274BA8	FlankAnimation2__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274BDC	FlankAnimation3__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274C10	FlankAnimation4__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274C44	FlankAnimation5__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274C78	FlankAnimation6__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274CAC	SineWingAnimation__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274CE4	SineZeroStartAnimation__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274D20	WideSineSwingAnimation__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
+0x80274D64	CirclingApproachAnimation__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
 0x80274F90	m_MemberProperties__10CVexxDeity	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value zero
 0x80275A14	MemberProperties__12CAccentLight	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x80275B7C	MemberProperties__15CHitByVexxCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
@@ -358,6 +420,8 @@ address	name	evidence	confidence	date	note
 0x802A6384	AlreadyWarned$10216	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802A6388	m_dynamic_cast_info__14CBlendedCamera	PS2	high	2026-12-25	dynamic_cast_info of the class returns its address
 0x802A63C0	m_dynamic_cast_info__15CCameraBehavior	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x802A63D4	fCAMERA_VIRTUAL_COLL_RADIUS	PS2	high	2026-12-26	same order between named neighbours in both builds, same size and same value
+0x802A6438	fCAMERA_INPUT_DRIVEN_SPIN_YAW_DELTA_PER_SECOND	PS2	high	2026-12-26	same order between named neighbours in both builds, same size and same value
 0x802A6448	m_dynamic_cast_info__21CCameraCircleBehavior	PS2	high	2026-12-25	dynamic_cast_info of the class returns its address
 0x802A6450	m_dynamic_cast_info__19CCameraPathBehavior	PS2	high	2026-12-25	dynamic_cast_info of the class returns its address
 0x802A6458	m_dynamic_cast_info__27CCameraPointAttractBehavior	PS2	high	2026-12-25	dynamic_cast_info of the class returns its address
@@ -365,11 +429,22 @@ address	name	evidence	confidence	date	note
 0x802A6468	m_dynamic_cast_info__21CCameraVectorBehavior	PS2	high	2026-12-25	dynamic_cast_info of the class returns its address
 0x802A6484	m_DebugCountForSphereOctreeCast__15CollisionOctree	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802A6534	shapeList__8CEmitDef	PS2	high	2026-12-25	pairing by content: 21 texts and functions the same, 0 missing, 21 here, 22 there
+0x802A65E0	TEX_DIR	PS2	high	2026-12-26	the folders and file types of the particle files stand in the same order in both builds
 0x802A65E4	MESH_DIR	PS2	medium	2026-12-25	read: points to the same text in both builds; read by 1 named functions of both builds (overlap 100%), value -
 0x802A6608	m_GlobalList__13CEventCounter	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 2 named functions of both builds (overlap 100%), value -
 0x802A6610	mipTints	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
+0x802A6630	s_PosInf64Bits	PS2	high	2026-12-26	same order between named neighbours in both builds, same size and same value
+0x802A6638	s_PosInf32Bits	PS2	high	2026-12-26	same order between named neighbours in both builds, same size and same value
+0x802A663C	SignArray$750	PS2	high	2026-12-26	same order between named neighbours in both builds, same size and same value
 0x802A6714	PrinterFile	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x802A6720	s_Safety1	PS2	high	2026-12-26	same order between named neighbours in both builds, same size and same value
+0x802A6724	s_Safety2	PS2	high	2026-12-26	same order between named neighbours in both builds, same size and same value
+0x802A6738	_STDIO_Read	PS2	high	2026-12-26	the function pointers of x_stdio stand in the same order in both builds, between named neighbours
+0x802A673C	_STDIO_Write	PS2	high	2026-12-26	the function pointers of x_stdio stand in the same order in both builds, between named neighbours
+0x802A6740	_STDIO_Flush	PS2	high	2026-12-26	the function pointers of x_stdio stand in the same order in both builds, between named neighbours
 0x802A6748	_STDIO_Tell	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 2 named functions of both builds (overlap 67%), value -
+0x802A674C	_STDIO_FnEOF	PS2	high	2026-12-26	the function pointers of x_stdio stand in the same order in both builds, between named neighbours
+0x802A6754	_STDIO_AsyncLoad	PS2	high	2026-12-26	the function pointers of x_stdio stand in the same order in both builds, between named neighbours
 0x802A6758	_STDIO_Synchronize	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 5 named functions of both builds (overlap 71%), value -
 0x802A78E4	m_ShadowBitmapFileNames__11CJinxedGame	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
 0x802A78EC	m_ShadowMeshFileNames__11CJinxedGame	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
@@ -388,17 +463,37 @@ address	name	evidence	confidence	date	note
 0x802A7A20	fPLAYER_COLL_SPHERE_FEET_RADIUS	PS2	high	2026-12-25	pairing by code: read by 5 named functions of both builds (overlap 62%), value same
 0x802A7A24	fPLAYER_COLL_SPHERE_MIDDLE_RADIUS	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value same
 0x802A7A28	fPLAYER_COLL_SPHERE_HEAD_RADIUS	PS2	medium	2026-12-25	read: the code uses it as the name says; read by 3 of the 7 known functions that read this address (overlap 0.43); size equal; content equal
+0x802A7A2C	fPLAYER_COLL_SPHERE_GRABTEST_RADIUS	PS2	high	2026-12-26	the settings of the player stand in the same order in both builds, between neighbours that were named before; the value is the same (0.75)
+0x802A7A38	fPLAYER_COLL_SPHERE_CROUCHEDMID_RADIUS	PS2	high	2026-12-26	InitializeCollisionSpheres of both builds gives it to the same sphere of the player
 0x802A7A3C	fPLAYER_MAX_STEP_HEIGHT	PS2	high	2026-12-25	pairing by code: read by 59 named functions of both builds (overlap 62%), value same
+0x802A7A40	fPLAYER_GRAVITY_EFFECT	PS2	high	2026-12-26	the settings of the player stand in the same order in both builds, between neighbours that were named before; the value is the same (2.85)
+0x802A7A44	fPLAYER_MIN_WALL_SLOPE	PS2	high	2026-12-26	the settings of the player stand in the same order in both builds, between neighbours that were named before; the value is the same (0.785398)
+0x802A7A48	fPLAYER_MIN_GRAB_WALL_SLOPE	PS2	high	2026-12-26	the settings of the player stand in the same order in both builds, between neighbours that were named before; the value is the same (80)
+0x802A7A50	fPLAYER_TIME_AFTER_LANDING_INCREASED_DECELERATION	PS2	high	2026-12-26	the settings of the player stand in the same order in both builds, between neighbours that were named before; the value is the same (0.25)
+0x802A7A54	fPLAYER_DECELERATION_AFTER_LANDING	PS2	high	2026-12-26	the settings of the player stand in the same order in both builds, between neighbours that were named before; the value is the same (0.075)
+0x802A7A78	fPLAYER_MIN_USEFUL_HAND_SEPARATION_ON_LEDGE	PS2	high	2026-12-26	the settings of the player stand in the same order in both builds, between neighbours that were named before; the value is the same (0.1)
+0x802A7A7C	fPLAYER_SHIMMY_INITIAL_HAND_SEPARATION	PS2	high	2026-12-26	the settings of the player stand in the same order in both builds, between neighbours that were named before; the value is the same (0.5)
+0x802A7A84	fPLAYER_HAND_COLLRADIUS	PS2	high	2026-12-26	the settings of the player stand in the same order in both builds, between neighbours that were named before; the value is the same (0.1)
+0x802A7A9C	fPLAYER_SHIMMY_MOVE_TEST_WALL_CLEARANCE	PS2	high	2026-12-26	the settings of the player stand in the same order in both builds, between neighbours that were named before; the value is the same (0.25)
 0x802A7AA0	fPLAYER_CLIMBING_LEAP_FALL_DELAY	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
 0x802A7AA4	fPLAYER_RELATIVE_MIDPOINT_BLEND_RATE	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
 0x802A7AA8	fPLAYER_CLIMB_DOWN_VELOCITY	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value same
+0x802A7AAC	fPLAYER_MONKEYBAR_GRAB_LENGTH	PS2	high	2026-12-26	the settings of the player stand in the same order in both builds, between neighbours that were named before; the value is the same (0.8)
 0x802A7AB0	fPLAYER_MONKEYBAR_PROBE_LENGTH	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 3 named functions of both builds (overlap 100%), value same
 0x802A7AB8	fPLAYER_MONKEYBAR_Y_DANGLE_OFFSET	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
 0x802A7ABC	fPLAYER_MONKEYBAR_FORWARD_VELOCITY	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 50%), value same
 0x802A7AC0	fPLAYER_CLIMBING_REGRAB_DELAY	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 2 named functions of both builds (overlap 100%), value same
+0x802A7AC8	fPLAYER_CLIMB_MIN_WALL_SLOPE_DEG	PS2	high	2026-12-26	the settings of the player stand in the same order in both builds, between neighbours that were named before; the value is the same (85)
+0x802A7ACC	fPLAYER_CLIMB_MAX_WALL_SLOPE_DEG	PS2	high	2026-12-26	the settings of the player stand in the same order in both builds, between neighbours that were named before; the value is the same (185)
+0x802A7AD0	fPLAYER_CLIMB_MIN_INSIDE_CORNER_DEG	PS2	high	2026-12-26	the settings of the player stand in the same order in both builds, between neighbours that were named before; the value is the same (70)
+0x802A7AD4	fPLAYER_CLIMB_MAX_OUTSIDE_CORNER_DEG	PS2	high	2026-12-26	the settings of the player stand in the same order in both builds, between neighbours that were named before; the value is the same (330)
+0x802A7AD8	fPLAYER_CLIMB_MOVE_TEST_WALL_CLEARANCE	PS2	high	2026-12-26	the settings of the player stand in the same order in both builds, between neighbours that were named before; the value is the same (0.4)
 0x802A7AF8	fPLAYER_TO_POLE_COLLISION_RADIUS	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
 0x802A7AFC	fPLAYER_POLE_CLIMB_HAND_SPEED_PER_SECOND	PS2	medium	2026-12-25	read: the code uses it as the name says; read by 1 named functions of both builds (overlap 100%), value same
 0x802A7B04	fPLAYER_POLE_CLIMB_TURN_DEGS_PER_SECOND	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 3 named functions of both builds (overlap 100%), value same
+0x802A7B0C	fPLAYER_CROUCHED_SKID_DECELERATE_TIME	PS2	high	2026-12-26	the settings of the player stand in the same order in both builds, between neighbours that were named before; the value is the same (1)
+0x802A7B10	fPLAYER_MAX_ACTOR_ACTIVATE_DISTANCE	PS2	high	2026-12-26	the settings of the player stand in the same order in both builds, between neighbours that were named before; the value is the same (3)
+0x802A7B14	rPLAYER_MAX_ACTOR_ACTIVATE_YAW_DIFFERENCE	PS2	high	2026-12-26	the settings of the player stand in the same order in both builds, between neighbours that were named before; the value is the same (0.785398)
 0x802A7B54	IdLookupTbl$1056	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
 0x802A7B6C	RING_PICKUP_ACTOR_NAME__30@unnamed@RingsGameReferee_cpp@	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 50%), value -
 0x802A7BA8	m_dynamic_cast_info__23CMiniGameCameraBehavior	PS2	high	2026-12-25	dynamic_cast_info of the class returns its address
@@ -421,6 +516,7 @@ address	name	evidence	confidence	date	note
 0x802A7E00	ATTACH_PLAYER_CAUSE_NAME$967	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802A7E18	FADEOUT_STUNNED_CAUSE_NAME__21@unnamed@Whisper_cpp@	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
 0x802A7E1C	FADEIN_CAUSE_NAME__21@unnamed@Whisper_cpp@	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x802A7E20	m_dynamic_cast_info__17CDialogBackground	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
 0x802A7E28	m_AllCountdowns__17CCountdownDisplay	PS2	medium	2026-12-25	read: the code uses it as the name says; read by 4 named functions of both builds (overlap 80%), value -
 0x802A7E48	m_MemoryManager__11CMeshLoader	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 7 named functions of both builds (overlap 100%), value -
 0x802A7E54	g_ParticleRenderHelper	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
@@ -435,6 +531,7 @@ address	name	evidence	confidence	date	note
 0x802A83C0	__vt__6CLevel	PS2	medium	2026-12-25	read: table with methods of its own class; 9 texts and functions the same, 2 missing, 14 here, 13 there
 0x802A8440	__vt__16CSimpleLinkCause	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A8470	__vt__10CLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 3 there
+0x802A84A0	__vt__16CLinkConditional	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
 0x802A84C8	__vt__10CLinkEvent	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A84F8	__vt__28CSuckHolePostEffectLinkEvent	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 10 here, 10 there
 0x802A8558	__vt__29CWaterWarpPostEffectLinkEvent	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 10 here, 10 there
@@ -473,10 +570,12 @@ address	name	evidence	confidence	date	note
 0x802A8E40	__vt__28CActorChannelLinkConditional	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 3 here, 3 there
 0x802A8E68	__vt__27CActorGroundLinkConditional	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 3 here, 3 there
 0x802A8E90	__vt__25CActorModeLinkConditional	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 3 here, 3 there
+0x802A8EB8	__vt__28CFollowingParticlesLinkEvent	INFERRED	high	2026-12-26	the constructor of the class stores it
 0x802A8EE8	__vt__25CLinkEventMorphExpression	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A8F18	__vt__24CLinkEventToSetSoundMode	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A8F48	__vt__18CLanguageLinkEvent	PS2	medium	2026-12-25	read: table with methods of its own class; 3 texts and functions the same, 1 missing, 4 here, 4 there
 0x802A8F78	__vt__20CMemoryUnitLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A8FA8	__vt__28CWidgetSubstitutionLinkEvent	INFERRED	high	2026-12-26	the constructor of the class stores it
 0x802A8FD8	__vt__16CWidgetLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A9008	__vt__18CVelocityLinkEvent	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A9038	__vt__20CCalculatorLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
@@ -485,6 +584,7 @@ address	name	evidence	confidence	date	note
 0x802A90C8	__vt__29CLinkEventToChangeKeySequence	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A90F8	__vt__33CLinkEventToChangeSoundProperties	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A9128	__vt__24CLinkEventToProcessSound	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9158	__vt__21CLinkEventToChangeFog	INFERRED	high	2026-12-26	the constructor of the class stores it
 0x802A9188	__vt__18CMaterialLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A91B8	__vt__24CPublicSettingsLinkEvent	PS2	medium	2026-12-25	read: table with methods of its own class; 3 texts and functions the same, 1 missing, 4 here, 4 there
 0x802A91E8	__vt__16CLinkEventToTurn	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
@@ -500,12 +600,15 @@ address	name	evidence	confidence	date	note
 0x802A93C8	__vt__18CLinkEventToNotify	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A93F8	__vt__18CLinkEventToFinger	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A9428	__vt__26CPerformanceGroupLinkEvent	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9458	__vt__30CLinkEventToGotoAnimationFrame	INFERRED	high	2026-12-26	the constructor of the class stores it
 0x802A9488	__vt__21CCopyHistoryLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A94B8	__vt__29CLinkEventToChangeHistoryItem	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A94E8	__vt__25CLinkEventToChangeTexture	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A9518	__vt__23CLinkEventToSetHotPoint	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9548	__vt__24CLinkEventToForceImpulse	INFERRED	high	2026-12-26	the constructor of the class stores it
 0x802A9578	__vt__23CLinkEventToFlashScreen	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A95A8	__vt__18CLinkEventToDamage	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A95D8	__vt__27CLinkEventToActivateRumbles	INFERRED	high	2026-12-26	the constructor of the class stores it
 0x802A9608	__vt__18CLinkEventToRumble	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A9638	__vt__23CLinkEventToShakeScreen	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A9668	__vt__26CLinkEventToBounceParticle	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
@@ -513,10 +616,15 @@ address	name	evidence	confidence	date	note
 0x802A96C8	__vt__22CLinkEventToSpawnActor	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A96F8	__vt__25CLinkEventToChangeChannel	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A9728	__vt__25CLinkEventLightningStrike	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9758	__vt__18CLinkEventToAttach	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x802A9788	__vt__30CLinkEventToDisconnectChannels	INFERRED	high	2026-12-26	the constructor of the class stores it
 0x802A97B8	__vt__27CLinkEventToConnectChannels	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A97E8	__vt__17CLinkEventToMerge	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9818	__vt__27CLinkEventToChangeTimeOfDay	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x802A9848	__vt__23CInstanceValueLinkEvent	INFERRED	high	2026-12-26	the constructor of the class stores it
 0x802A9878	__vt__25CLinkEventToChangeCounter	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A98A8	__vt__22CLinkEventToChangeMesh	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A98D8	__vt__26CLinkEventToDisplayMessage	INFERRED	high	2026-12-26	the constructor of the class stores it
 0x802A9908	__vt__31CLinkEventToSetShadowParameters	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A9938	__vt__23CLinkEventToTriggerName	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A9968	__vt__22CLinkEventToChangeMode	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
@@ -524,17 +632,22 @@ address	name	evidence	confidence	date	note
 0x802A99C8	__vt__25CLinkEventToPlayAnimation	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A99F8	__vt__17CLinkEventToReset	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A9A28	__vt__23CLinkEventToTurnOnOrOff	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9A58	__vt__27CLinkEventToChangeCollision	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x802A9A88	__vt__28CLinkEventToChangeVisibility	INFERRED	high	2026-12-26	the constructor of the class stores it
 0x802A9AB8	__vt__20CLinkEventToActivate	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A9AE8	__vt__15CTimerLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A9B18	__vt__14CTextLinkEvent	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A9B48	__vt__28CLinkEventToStartOrStopTimer	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A9B78	__vt__21CLinkEventToIntroduce	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A9BA8	__vt__19CLinkEventToDestroy	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802A9BD8	__vt__24CLinkEventToCallFunction	INFERRED	high	2026-12-26	the constructor of the class stores it
 0x802A9C08	__vt__21CAmbientVolumeManager	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 7 here, 7 there
 0x802A9C50	__vt__9CMaterial	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 4 here, 4 there
 0x802A9C80	__vt__16CMaterialManager	PS2	high	2026-12-25	pairing by content: 17 texts and functions the same, 0 missing, 19 here, 17 there
 0x802A9D28	__vt__13CBaseMaterial	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 6 here, 4 there
 0x802A9D68	__vt__16CBaseRenderStage	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 3 there
+0x802A9D98	__vt__20CRenderTargetTexture	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802A9DC0	__vt__12CBaseTexture	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
 0x802A9DE8	__vt__8CNavData	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
 0x802A9E10	__vt__8CNavLink	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 7 here, 7 there
 0x802A9E58	__vt__8CNavNode	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
@@ -554,6 +667,7 @@ address	name	evidence	confidence	date	note
 0x802AA9E0	__vt__23CTextureResourceManager	PS2	high	2026-12-25	pairing by content: 4 texts and functions the same, 0 missing, 6 here, 5 there
 0x802AAA48	__vt__27TResourceManager<8x_bitmap>	PS2	high	2026-12-25	data survey: class from the slots only; slots hold 1 methods of the class; also the PS2 table with the same methods
 0x802AAA88	__vt__5CFont	PS2	high	2026-12-25	pairing by content: 1 texts and functions the same, 0 missing, 1 here, 1 there
+0x802AAAA0	__vt__23CCompiledTextFileParser	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
 0x802AAC90	__vt__20CPlainTextFileParser	PS2	medium	2026-12-25	read: table with methods of its own class; 55 texts and functions the same, 5 missing, 60 here, 60 there
 0x802AAE80	__vt__15CTextFileParser	PS2	high	2026-12-25	data survey: class from the slots only; slots hold 16 methods of the class; also the PS2 table with the same methods
 0x802AB388	__vt__17CActorModeDetails	PS2	medium	2026-12-25	read: table with methods of its own class; 1 texts and functions the same, 0 missing, 2 here, 2 there
@@ -561,6 +675,8 @@ address	name	evidence	confidence	date	note
 0x802AB6D8	__vt__6CDeity	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 2 missing, 97 here, 96 there
 0x802AB9F0	__vt__6CLight	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 97 here, 96 there
 0x802ABD08	__vt__10CLightning	PS2	medium	2026-12-25	read: table with methods of its own class; 88 texts and functions the same, 4 missing, 97 here, 96 there
+0x802AC338	__vt__7CPickup	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802AC650	__vt__20CPortalManagerHelper	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
 0x802AC690	__vt__7CPortal	PS2	medium	2026-12-25	read: table with methods of its own class; 92 texts and functions the same, 3 missing, 106 here, 102 there
 0x802AC9F0	__vt__5CProp	PS2	medium	2026-12-25	read: table with methods of its own class; 3 texts and functions the same, 1 missing, 5 here, 5 there
 0x802AD068	__vt__15CCylinderRegion	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 3 missing, 98 here, 97 there
@@ -587,6 +703,7 @@ address	name	evidence	confidence	date	note
 0x802AF710	__vt__20CPrecisePathFollower	PS2	medium	2026-12-25	read: table with methods of its own class; 19 texts and functions the same, 1 missing, 23 here, 23 there
 0x802AF7D8	__vt__13CPathFollower	PS2	high	2026-12-25	pairing by content: 18 texts and functions the same, 0 missing, 23 here, 20 there
 0x802AF8A0	__vt__14CTurnBehaviour	PS2	high	2026-12-25	pairing by content: 6 texts and functions the same, 0 missing, 6 here, 6 there
+0x802AF8E0	__vt__Q214CTurnBehaviour9CTurnInfo	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
 0x802AF8F8	__vt__14CBlendedCamera	PS2	medium	2026-12-25	read: table with methods of its own class; 93 texts and functions the same, 2 missing, 103 here, 102 there
 0x802AFC40	__vt__15CCameraBehavior	PS2	medium	2026-12-25	read: table with methods of its own class; 92 texts and functions the same, 2 missing, 102 here, 101 there
 0x802AFF80	__vt__21CCameraCircleBehavior	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 4 missing, 102 here, 101 there
@@ -610,11 +727,18 @@ address	name	evidence	confidence	date	note
 0x802B21D8	__vt__10CVexxDeity	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 2 missing, 97 here, 96 there
 0x802B24F0	__vt__22CAstaniTranslatingText	PS2	medium	2026-12-25	read: table with methods of its own class; 100 texts and functions the same, 6 missing, 111 here, 110 there
 0x802B2878	__vt__9CHudProxy	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 97 here, 96 there
+0x802B2B90	__vt__8CGameHUD	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
+0x802B2EA8	__vt__12CHealthMeter	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
+0x802B2EF0	__vt__13CHeartCounter	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
+0x802B2F50	__vt__16CFragmentCounter	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
+0x802B2FB0	__vt__13CShardCounter	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
+0x802B3010	__vt__17CInventoryCounter	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
 0x802B3070	__vt__14CLetterBoxBars	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 7 here, 7 there
 0x802B30B8	__vt__14CLoadingScreen	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 3 missing, 97 here, 96 there
 0x802B33D0	__vt__9CPowerBar	PS2	high	2026-12-25	pairing by content: 7 texts and functions the same, 0 missing, 7 here, 7 there
 0x802B3418	__vt__12CScreenSlash	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 97 here, 96 there
 0x802B3730	__vt__12CAccentLight	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 97 here, 96 there
+0x802B3A48	__vt__19CVexxKilledCreature	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
 0x802B3A78	__vt__29CVexxMessageStateChangedCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802B3AA8	__vt__23CVexxCountdownLinkCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802B3AD8	__vt__19CHitByCreatureCause	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
@@ -637,8 +761,11 @@ address	name	evidence	confidence	date	note
 0x802B3E00	__vt__30CLinkEventToDisplayJinxMessage	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802B3E30	__vt__28CLinkEventToApplyJinxImpulse	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
 0x802B3E60	__vt__33CLinkEventToApplyJinxAttackDamage	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 4 here, 4 there
+0x802B3E90	__vt__13CGameMaterial	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802B3F08	__vt__12CShardPickup	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
 0x802B4220	__vt__13CPlayerObject	PS2	medium	2026-12-25	read: table with methods of its own class; 94 texts and functions the same, 1 missing, 99 here, 98 there
 0x802B4548	__vt__12CPlayerProxy	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 3 missing, 97 here, 96 there
+0x802B4EA0	__vt__13CVexxCinemaAI	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
 0x802B51C0	__vt__11CBaseVexxAI	PS2	high	2026-12-26	read: the constructor and the destructor of CBaseVexxAI store it, and it lies directly before the table of CStateMachine
 0x802B54E0	__vt__Q213CStateMachine6CState	PS2	high	2026-12-25	data survey: class of the constructor, destructor or Make function that stores the table; slots hold 1 methods of the class; also the PS2 table with the same methods
 0x802B5510	__vt__13CStateMachine	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 98 here, 96 there
@@ -653,6 +780,11 @@ address	name	evidence	confidence	date	note
 0x802B76C0	__vt__13CTextIterator	PS2	medium	2026-12-25	read: table with methods of its own class; 87 texts and functions the same, 5 missing, 97 here, 96 there
 0x802B79D8	__vt__16CVexxTextMessage	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 4 missing, 97 here, 96 there
 0x802B7CF0	__vt__19CTextMessageHandler	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 2 missing, 97 here, 96 there
+0x802B8008	__vt__13CAsteroidBelt	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802B8328	__vt__14CCentralIsland	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802B8648	__vt__7CClouds	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802B8C88	__vt__7CMeteor	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802B8FA8	__vt__12COuterIsland	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
 0x802B92C8	__vt__15CSkyColorSphere	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 3 missing, 98 here, 97 there
 0x802B95E8	__vt__10CStarField	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 98 here, 97 there
 0x802B9908	__vt__4CSun	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 3 missing, 98 here, 97 there
@@ -668,6 +800,7 @@ address	name	evidence	confidence	date	note
 0x802BD360	__vt__Q36Bosses12CNormalYabu216CYabuBigFireball	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 11 missing, 211 here, 210 there
 0x802BDA08	__vt__Q26Bosses12CMonsterYabu	PS2	medium	2026-12-25	read: table with methods of its own class; 190 texts and functions the same, 13 missing, 211 here, 210 there
 0x802BE0B0	__vt__Q26Bosses12CNormalYabu1	PS2	medium	2026-12-25	read: table with methods of its own class; 214 texts and functions the same, 14 missing, 239 here, 238 there
+0x802BE838	__vt__Q36Bosses12CNormalYabu118CYabuSmallFireball	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
 0x802BEB50	__vt__Q36Bosses12CNormalYabu118CYabuShadowWraith2	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 11 missing, 212 here, 211 there
 0x802BF200	__vt__Q26Bosses15CBaseNormalYabu	PS2	medium	2026-12-25	read: table with methods of its own class; 209 texts and functions the same, 13 missing, 239 here, 232 there
 0x802BF988	__vt__Q36Bosses15CBaseNormalYabu17CYabuShadowWraith	PS2	medium	2026-12-25	read: table with methods of its own class; 192 texts and functions the same, 11 missing, 212 here, 211 there
@@ -675,6 +808,9 @@ address	name	evidence	confidence	date	note
 0x802C06E8	__vt__Q26Bosses9CBaseYabu	PS2	medium	2026-12-25	read: table with methods of its own class; 188 texts and functions the same, 12 missing, 211 here, 209 there
 0x802C0D90	__vt__9CBlastBug	PS2	medium	2026-12-25	read: table with methods of its own class; 192 texts and functions the same, 11 missing, 211 here, 210 there
 0x802C1438	__vt__14CBoulderDasher	PS2	medium	2026-12-25	read: table with methods of its own class; 194 texts and functions the same, 10 missing, 211 here, 210 there
+0x802C1AE0	__vt__13CBossCreature	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x802C2188	__vt__15CSimpleCreature	INFERRED	high	2026-12-26	the constructor of the class stores it
+0x802C2830	__vt__9CCreature	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
 0x802C2ED8	__vt__13CFlemblossom2	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 11 missing, 211 here, 210 there
 0x802C3580	__vt__13CFlemblossom1	PS2	medium	2026-12-25	read: table with methods of its own class; 191 texts and functions the same, 12 missing, 211 here, 210 there
 0x802C3C28	__vt__8CFlopper	PS2	medium	2026-12-25	read: table with methods of its own class; 194 texts and functions the same, 10 missing, 211 here, 210 there
@@ -703,10 +839,16 @@ address	name	evidence	confidence	date	note
 0x802CD588	__vt__6CGhost	PS2	medium	2026-12-25	read: table with methods of its own class; 194 texts and functions the same, 12 missing, 214 here, 212 there
 0x802CDC48	__vt__10CYabuGuard	PS2	medium	2026-12-25	read: table with methods of its own class; 193 texts and functions the same, 11 missing, 211 here, 210 there
 0x802CE2F0	__vt__11CAttachment	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 2 missing, 97 here, 96 there
+0x802CE608	__vt__18CCreatureRespawner	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
 0x802CE920	__vt__10CGenerator	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 2 missing, 97 here, 96 there
 0x802CEC38	__vt__18CPlayerLineMonitor	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 2 missing, 97 here, 96 there
 0x802CEF50	__vt__23CPlayerProximityMonitor	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 97 here, 96 there
+0x802CF268	__vt__10CAutoAdmin	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
+0x802CF580	__vt__12CCinemaDarby	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
+0x802CF898	__vt__13CSynchronized	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
+0x802CFBB0	__vt__8CTracker	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
 0x802CFEC8	__vt__9CWindShip	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 2 missing, 97 here, 96 there
+0x802D01E0	__vt__17CDialogBackground	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
 0x802D04F8	__vt__6CWings	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 2 missing, 97 here, 96 there
 0x802D0810	__vt__17CCountdownDisplay	PS2	medium	2026-12-25	read: table with methods of its own class; 89 texts and functions the same, 3 missing, 97 here, 96 there
 0x802D0B28	__vt__16CMascotInventory	PS2	high	2026-12-25	pairing by content: 3 texts and functions the same, 0 missing, 3 here, 3 there
@@ -729,12 +871,18 @@ address	name	evidence	confidence	date	note
 0x802D1F38	__vt__18CWaterMeshResource	PS2	high	2026-12-25	pairing by content: 11 texts and functions the same, 0 missing, 15 here, 15 there
 0x802D1FC0	__vt__19CPS2MaterialManager	PS2	medium	2026-12-25	read: table with methods of its own class; 14 texts and functions the same, 4 missing, 19 here, 19 there
 0x802D2068	__vt__12CPS2Material	PS2	medium	2026-12-25	read: table with methods of its own class; 5 texts and functions the same, 1 missing, 6 here, 6 there
+0x802D20A8	__vt__15CPS2RenderStage	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
 0x802D20E0	__vt__11CPS2Texture	PS2	high	2026-12-25	data survey: class of the constructor, destructor or Make function that stores the table; slots hold 1 methods of the class; also the PS2 table with the same methods
+0x802D2108	__vt__17CPS2ShadowManager	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
 0x802D2300	__vt__20CDynamicMeshResource	PS2	high	2026-12-25	data survey: class of the constructor, destructor or Make function that stores the table; slots hold 1 methods of the class; also the PS2 table with the same methods
 0x802D2320	__vt__24CDynamicMeshResourceBase	PS2	high	2026-12-25	data survey: method table: 0 of 0 known methods are in the PS2 table, 1 constructors/destructors use both
+0x802D2340	__vt__14CPS2FogManager	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
 0x802D23A0	__vt__13CMorphTargets	PS2	high	2026-12-25	pairing by content: 2 texts and functions the same, 0 missing, 2 here, 2 there
+0x802D23C0	__vt__16CPS2AlphaManager	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
+0x802D23E0	__vt__25CPS2StreamingVideoManager	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
 0x802D2448	__vt__9CBackdrop	PS2	medium	2026-12-25	read: table with methods of its own class; 91 texts and functions the same, 2 missing, 98 here, 97 there
 0x802D2768	__vt__4CHUD	PS2	medium	2026-12-25	read: table with methods of its own class; 90 texts and functions the same, 3 missing, 97 here, 96 there
+0x802D2A80	__vt__16CDynamicMeshBase	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
 0x802D2C08	__vt__15CStaticMeshBase	PS2	medium	2026-12-25	read: table with methods of its own class; 39 texts and functions the same, 1 missing, 47 here, 45 there
 0x802D2D90	__vt__14CWaterMeshBase	PS2	medium	2026-12-25	read: table with methods of its own class; 41 texts and functions the same, 1 missing, 53 here, 51 there
 0x802D2F48	__vt__22CWaterMeshBaseResource	PS2	high	2026-12-25	pairing by content: 8 texts and functions the same, 0 missing, 15 here, 8 there
@@ -748,7 +896,15 @@ address	name	evidence	confidence	date	note
 0x802D5FB8	s_StartRunTime	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802D5FC0	s_Frame	PS2	high	2026-12-25	pairing by code: read by 3 named functions of both builds (overlap 100%), value -
 0x802E792C	s_DesiredStorageSize	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x802E798C	s_ScrollText	PS2	high	2026-12-26	the text variables stand in the same order in both builds, same sizes, between named neighbours
+0x802E7994	s_ScrollTextLine	PS2	high	2026-12-26	the text variables stand in the same order in both builds, same sizes, between named neighbours
+0x802E79A0	s_FontSizeX	PS2	high	2026-12-26	the text variables stand in the same order in both builds, same sizes, between named neighbours
+0x802E79A4	s_FontSizeY	PS2	high	2026-12-26	the text variables stand in the same order in both builds, same sizes, between named neighbours
+0x802E79A8	s_XPixelsIndented	PS2	high	2026-12-26	the text variables stand in the same order in both builds, same sizes, between named neighbours
+0x802E79AC	s_YPixelsIndented	PS2	high	2026-12-26	the text variables stand in the same order in both builds, same sizes, between named neighbours
 0x802E79B4	s_OutputBuf	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x802E79BC	s_RenderString	PS2	high	2026-12-26	the text variables stand in the same order in both builds, same sizes, between named neighbours
+0x802E79C0	DstV0$1085	PS2	high	2026-12-26	the text variables stand in the same order in both builds, same sizes, between named neighbours
 0x802E7B6C	s_DrawMode	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802E7E8C	the_print_function__13x_std_private	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x803039FC	s_Instance	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 5 named functions of both builds (overlap 100%), value -
@@ -775,33 +931,80 @@ address	name	evidence	confidence	date	note
 0x80309FE8	m_Downward__6CActor	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
 0x8030A0A0	m_TotalCount__7CRegion	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x8030A0B4	g_pAlphaManager	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x8030A468	PerFrameCounts__18DebugEventCounters	PS2	high	2026-12-26	the counters stand in the same order in both builds, 40 bytes each; its text is "Per frame"
+0x8030A490	CollisionCounts__18DebugEventCounters	PS2	high	2026-12-26	the counters stand in the same order in both builds, 40 bytes each; its text is "Collision"
 0x8030A4B8	RegionPointTests__18DebugEventCounters	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x8030A4E0	ActorCollisionTestsToActor__18DebugEventCounters	PS2	high	2026-12-26	the counters stand in the same order in both builds, 40 bytes each; its text is "Actor->Actor"
+0x8030A508	ActorQuickCollisionTestsToActor__18DebugEventCounters	PS2	high	2026-12-26	the counters stand in the same order in both builds, 40 bytes each; its text is "Actor->Actor (quick)"
+0x8030A530	OctreeActorListings__18DebugEventCounters	PS2	high	2026-12-26	the counters stand in the same order in both builds, 40 bytes each; its text is "Octree listings"
+0x8030A558	RayCollisionTestsToFace__18DebugEventCounters	PS2	high	2026-12-26	the counters stand in the same order in both builds, 40 bytes each; its text is "Ray->Face"
+0x8030A580	RayQuickCollisionTestsToFace__18DebugEventCounters	PS2	high	2026-12-26	the counters stand in the same order in both builds, 40 bytes each; its text is "Ray->Face (quick)"
+0x8030A5A8	ActorCounts__18DebugEventCounters	PS2	high	2026-12-26	the counters stand in the same order in both builds, 40 bytes each; its text is "Actor"
 0x8030A5D0	ActorRegionTests__18DebugEventCounters	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x8030A5F8	ActorUpdateChecks__18DebugEventCounters	PS2	high	2026-12-26	the counters stand in the same order in both builds, 40 bytes each; its text is "Actor update checks"
+0x8030A620	ActorUpdates__18DebugEventCounters	PS2	high	2026-12-26	the counters stand in the same order in both builds, 40 bytes each; its text is "Actor updates"
 0x8030A648	ActorRenderChecks__18DebugEventCounters	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x8030A670	ActorRenders__18DebugEventCounters	PS2	high	2026-12-26	the counters stand in the same order in both builds, 40 bytes each; its text is "Actor renders"
+0x8030A698	ActorWastedRenders__18DebugEventCounters	PS2	high	2026-12-26	the counters stand in the same order in both builds, 40 bytes each; its text is "Actor wasted renders"
+0x8030A6C0	PropRenderChecks__18DebugEventCounters	PS2	high	2026-12-26	the counters stand in the same order in both builds, 40 bytes each; its text is "Prop render checks"
+0x8030A6E8	PropRenders__18DebugEventCounters	PS2	high	2026-12-26	the counters stand in the same order in both builds, 40 bytes each; its text is "Prop renders"
+0x8030A710	ParticleCounts__18DebugEventCounters	PS2	high	2026-12-26	the counters stand in the same order in both builds, 40 bytes each; its text is "Particle"
 0x8030A738	ParticleSystems__18DebugEventCounters	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x8030A760	ParticlePriority0__18DebugEventCounters	PS2	high	2026-12-26	the counters stand in the same order in both builds, 40 bytes each; its text is "Particle Always"
+0x8030A788	ParticlePriority1__18DebugEventCounters	PS2	high	2026-12-26	the counters stand in the same order in both builds, 40 bytes each; its text is "Particle High"
+0x8030A7B0	ParticlePriority2__18DebugEventCounters	PS2	high	2026-12-26	the counters stand in the same order in both builds, 40 bytes each; its text is "Particle Avg"
+0x8030A7D8	ParticlePriority3__18DebugEventCounters	PS2	high	2026-12-26	the counters stand in the same order in both builds, 40 bytes each; its text is "Particle Low"
+0x8030A800	ParticlePriority4__18DebugEventCounters	PS2	high	2026-12-26	the counters stand in the same order in both builds, 40 bytes each
+0x8030A828	ActorSummary__13DebugSettings	PS2	high	2026-12-26	the debug settings stand in the same order in both builds, with the same sizes
+0x8030A850	CollisionRendering__13DebugSettings	PS2	high	2026-12-26	the debug settings stand in the same order in both builds, with the same sizes
+0x8030A884	Grids__13DebugSettings	PS2	medium	2026-12-26	the debug settings stand in the same order in both builds; the size is 4 bytes larger here
+0x8030A8A0	Camera__13DebugSettings	PS2	high	2026-12-26	the debug settings stand in the same order in both builds, with the same sizes
+0x8030A8B0	Time__13DebugSettings	PS2	medium	2026-12-26	the debug settings stand in the same order in both builds; the size is 4 bytes larger here
 0x8030A8BC	Rendering__13DebugSettings	PS2	high	2026-12-25	pairing by code: read by 4 named functions of both builds (overlap 100%), value -
+0x8030A908	Show__13DebugSettings	PS2	medium	2026-12-26	the debug settings stand in the same order in both builds; the size is 4 bytes larger here
+0x8030A930	Fps__13DebugSettings	PS2	medium	2026-12-26	the debug settings stand in the same order in both builds; the size is 4 bytes larger here
+0x8030A938	Performance__13DebugSettings	PS2	high	2026-12-26	the debug settings stand in the same order in both builds, with the same sizes
 0x8030A96C	SubsystemControl__13DebugSettings	PS2	high	2026-12-25	pairing by code: read by 6 named functions of both builds (overlap 86%), value -
 0x8030AC28	g_CalculatingAutoBounds	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
 0x8030AEA8	HeapHead	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
+0x8030AEB0	HeapTail	PS2	high	2026-12-26	the heap variables stand in the same order in both builds, same sizes
+0x8030AEB8	HeapBudget	PS2	high	2026-12-26	the heap variables stand in the same order in both builds, same sizes
+0x8030AEBC	HeapAmount	PS2	high	2026-12-26	the heap variables stand in the same order in both builds, same sizes
+0x8030AEC4	NumFrees	PS2	high	2026-12-26	the heap variables stand in the same order in both builds, same sizes
 0x8030AEC8	MinUsefulBlockSize	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 3 named functions of both builds (overlap 75%), value -
+0x8030AEDC	NDonations	PS2	high	2026-12-26	the heap variables stand in the same order in both builds, same sizes
+0x8030AEE0	MemoryResourceLock	PS2	high	2026-12-26	the heap variables stand in the same order in both builds, same sizes
 0x8030AF00	s_Buf1	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 50%), value -
+0x8030B100	s_SafetyPadding	PS2	high	2026-12-26	the heap variables stand in the same order in both builds, same sizes
 0x8030B11C	s_Buf2	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
 0x8030B330	NUM_BLOCKS	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x8030B580	gLXFMatrix	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x8031D0CC	ArbitraryHorizontalUnitVector__26@unnamed@PlayerAttack_cpp@	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x8031E3A0	fPLAYER_INTEREST_FOV	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x8031E3A8	vPLAYER_COLL_SPHERE_FEET_POS	PS2	high	2026-12-26	the positions of the player stand in the same order in both builds, 12 bytes each, between named neighbours
 0x8031E3B4	vPLAYER_COLL_SPHERE_MIDDLE_POS	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x8031E3C0	vPLAYER_COLL_SPHERE_HEAD_POS	PS2	high	2026-12-26	the positions of the player stand in the same order in both builds, 12 bytes each, between named neighbours
 0x8031E3CC	vPLAYER_COLL_SPHERE_GRABTEST_POS	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x8031E3D8	vPLAYER_COLL_SPHERE_LEDGETEST_POS	PS2	high	2026-12-26	the positions of the player stand in the same order in both builds, 12 bytes each, between named neighbours
+0x8031E3E4	vPLAYER_COLL_SPHERE_CROUCHEDMID_POS	PS2	high	2026-12-26	InitializeCollisionSpheres of both builds gives it to the same sphere of the player
+0x8031E3F0	fPLAYER_COLL_SPHERE_KNOCKEDBACK_RADIUS	PS2	high	2026-12-26	InitializeCollisionSpheres of both builds gives it to the same sphere of the player
+0x8031E3F4	vPLAYER_COLL_SPHERE_KNOCKEDBACK_POS	PS2	high	2026-12-26	the positions of the player stand in the same order in both builds, 12 bytes each, between named neighbours
 0x8031E400	fPLAYER_MIN_WALL_SLOPE_NORMAL_Y	PS2	medium	2026-12-25	read: the code uses it as the name says; read by 3 of the 7 known functions that read this address (overlap 0.43); size equal
 0x8031E404	fPLAYER_MIN_GRAB_WALL_SLOPE_NORMAL_Y	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x8031E408	fPLAYER_MAX_HAND_EXTENSION_DISTANCE_SQR	PS2	high	2026-12-26	the positions of the player stand in the same order in both builds, 12 bytes each, between named neighbours
+0x8031E40C	fPLAYER_MIN_HAND_CLOSURE_DISTANCE_SQR	PS2	high	2026-12-26	the positions of the player stand in the same order in both builds, 12 bytes each, between named neighbours
 0x8031E410	fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT	PS2	high	2026-12-25	pairing by code: read by 10 named functions of both builds (overlap 100%), value -
 0x8031E41C	fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_SHIMMY	PS2	high	2026-12-25	pairing by code: read by 3 named functions of both builds (overlap 100%), value -
 0x8031E428	fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_LR	PS2	high	2026-12-25	pairing by code: read by 4 named functions of both builds (overlap 100%), value -
 0x8031E434	fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_UP	PS2	high	2026-12-25	pairing by code: read by 3 named functions of both builds (overlap 100%), value -
 0x8031E440	fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_MONKEYBAR	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
+0x8031E44C	fPLAYER_POS_RELATIVE_TO_HAND_DANGLING	PS2	high	2026-12-26	the positions of the player stand in the same order in both builds, 12 bytes each, between named neighbours
 0x8031E458	vPLAYER_OFFSET_FROM_HAND_MIDPT_WHEN_ON_POLE	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x8031E464	vPLAYER_CARRIED_ACTOR_RELATIVE_POSITION	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x8031E470	vPLAYER_CARRIED_ACTOR_INITIAL_THROW_VELOCITY	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
+0x8031E47C	vPLAYER_MINIGAME_CARRIED_ACTOR_INITIAL_THROW_VELOCITY	PS2	high	2026-12-26	the positions of the player stand in the same order in both builds, 12 bytes each, between named neighbours
+0x8031E488	vACTOR_RELATIVE_TO_PLAYER_WHEN_GRASPED	PS2	high	2026-12-26	the positions of the player stand in the same order in both builds, 12 bytes each, between named neighbours
+0x8031E494	vACTOR_VELOCITY_WHEN_TOSSED	PS2	high	2026-12-26	the positions of the player stand in the same order in both builds, 12 bytes each, between named neighbours
 0x8031EAEC	PICKUP_DIST_SQRD$2841	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x8031EAFC	m_pSumo__Q26Bosses6CSumo1	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x8031EB48	m_pCitadelRegion__Q26Bosses9CBaseYabu	PS2	high	2026-12-25	pairing by code: read by 12 named functions of both builds (overlap 80%), value -
@@ -826,118 +1029,3 @@ address	name	evidence	confidence	date	note
 0x80320834	m_ShadowMaterials__11CJinxedGame	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 3 named functions of both builds (overlap 75%), value -
 0x8032083C	m_ShadowMeshes__11CJinxedGame	PS2	high	2026-12-25	pairing by code: read by 4 named functions of both builds (overlap 100%), value -
 0x80320854	m_EnglishFontId__19CTextMessageHandler	PS2	high	2026-12-25	data survey: read by 2 of the 2 known functions that read this address (overlap 1.00); size equal
-0x80273BF4	GameHistory__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80273C0C	OptionsHistory__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80273C28	FrontEndHistory__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80273C44	MultiringsHistory__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80273C64	MemoryUnitHistory__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80273C84	MinigameHistory__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80273D4C	CheatHistory__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80273D68	InventoryHistory__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80273DA8	HeartHistory__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80273DC4	World1Text__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80273DDC	HeartHintsText__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80273DF8	AddendumText__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80273E14	AdministratorAtr__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80273E5C	ShadowWraithAtr__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80273EB4	ShadowWraith2Atr__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80273F10	ShadowYabuAtr__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80273F64	MonsterYabuFireballAtr__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80273FD0	MummyBallAtr__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x802740C8	PlayerAtr__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x802740E4	VexxFireBallAtr__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274150	DefaultTimerBackground__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274180	CircleShadow__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x802741B0	SquareShadow__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x802741E0	CreatureShadow__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x802742A8	LetterBoxPane__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x802742DC	RedShardCounter__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274310	RedSoulJarCounter__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274340	HeartCounter__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274374	DialogBox__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x802743A4	HealthMeterFrame__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x802743E0	HealthMeterGem__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274454	PowerBarSegment__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274878	StartupLevelName__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x802748AC	PauseLevelName__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x802748E4	ControllerLevelName__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274928	AstaranFont__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274948	DefaultFont__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274964	FlymbeeApproachAnimation1__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x802749A4	FlymbeeFlankAnimation1__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x802749E0	FlymbeeFlankAnimation2__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274A1C	FlymbeeFlankAnimation3__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274A58	PodlingEvadeAnimation1__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274A94	PodlingEvadeAnimation2__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274AD0	PodlingEvadeAnimation3__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274B0C	EvadeAnimation1__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274B40	EvadeAnimation2__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274B74	FlankAnimation1__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274BA8	FlankAnimation2__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274BDC	FlankAnimation3__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274C10	FlankAnimation4__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274C44	FlankAnimation5__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274C78	FlankAnimation6__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274CAC	SineWingAnimation__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274CE4	SineZeroStartAnimation__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274D20	WideSineSwingAnimation__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x80274D64	CirclingApproachAnimation__13ResourceNames	PS2	high	2026-12-26	the text is the same as that of the PS2 symbol, only this one has it, and all 57 stand in the same order
-0x802A9BD8	__vt__24CLinkEventToCallFunction	INFERRED	high	2026-12-26	the constructor of the class stores it
-0x802A9A88	__vt__28CLinkEventToChangeVisibility	INFERRED	high	2026-12-26	the constructor of the class stores it
-0x802A9A58	__vt__27CLinkEventToChangeCollision	INFERRED	high	2026-12-26	the constructor of the class stores it
-0x802A98D8	__vt__26CLinkEventToDisplayMessage	INFERRED	high	2026-12-26	the constructor of the class stores it
-0x802A9818	__vt__27CLinkEventToChangeTimeOfDay	INFERRED	high	2026-12-26	the constructor of the class stores it
-0x802A9788	__vt__30CLinkEventToDisconnectChannels	INFERRED	high	2026-12-26	the constructor of the class stores it
-0x802A9758	__vt__18CLinkEventToAttach	INFERRED	high	2026-12-26	the constructor of the class stores it
-0x802A95D8	__vt__27CLinkEventToActivateRumbles	INFERRED	high	2026-12-26	the constructor of the class stores it
-0x802A9548	__vt__24CLinkEventToForceImpulse	INFERRED	high	2026-12-26	the constructor of the class stores it
-0x802A9458	__vt__30CLinkEventToGotoAnimationFrame	INFERRED	high	2026-12-26	the constructor of the class stores it
-0x802A9158	__vt__21CLinkEventToChangeFog	INFERRED	high	2026-12-26	the constructor of the class stores it
-0x802A8FA8	__vt__28CWidgetSubstitutionLinkEvent	INFERRED	high	2026-12-26	the constructor of the class stores it
-0x802A9848	__vt__23CInstanceValueLinkEvent	INFERRED	high	2026-12-26	the constructor of the class stores it
-0x802A8EB8	__vt__28CFollowingParticlesLinkEvent	INFERRED	high	2026-12-26	the constructor of the class stores it
-0x8025DB2C	m_MemberProperties__23CLinkEventToTriggerName	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
-0x8025ECF8	m_MemberProperties__30CLinkEventToGotoAnimationFrame	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
-0x8025FC10	m_MemberProperties__21CLinkEventToChangeFog	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
-0x802600F0	m_MemberProperties__28CWidgetSubstitutionLinkEvent	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
-0x80260624	m_MemberProperties__14CTextLinkEvent	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
-0x80260644	m_MemberProperties__28CFollowingParticlesLinkEvent	INFERRED	high	2026-12-26	property table that ParseProperty of the class reads
-0x802C1AE0	__vt__13CBossCreature	INFERRED	high	2026-12-26	the constructor of the class stores it
-0x802C2188	__vt__15CSimpleCreature	INFERRED	high	2026-12-26	the constructor of the class stores it
-0x802CF898	__vt__13CSynchronized	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
-0x802CF580	__vt__12CCinemaDarby	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
-0x802CF268	__vt__10CAutoAdmin	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
-0x802CFBB0	__vt__8CTracker	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
-0x802D01E0	__vt__17CDialogBackground	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
-0x802CE608	__vt__18CCreatureRespawner	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
-0x802A7E20	m_dynamic_cast_info__17CDialogBackground	INFERRED	high	2026-12-26	the maker or constructor of the class stores it, or its first slot returns it
-0x802D23C0	__vt__16CPS2AlphaManager	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
-0x802D2340	__vt__14CPS2FogManager	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
-0x802D23E0	__vt__25CPS2StreamingVideoManager	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
-0x802A9DC0	__vt__12CBaseTexture	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
-0x802A9D98	__vt__20CRenderTargetTexture	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
-0x802A84A0	__vt__16CLinkConditional	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
-0x802AF8E0	__vt__Q214CTurnBehaviour9CTurnInfo	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
-0x802AC650	__vt__20CPortalManagerHelper	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
-0x802AAAA0	__vt__23CCompiledTextFileParser	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
-0x802B4EA0	__vt__13CVexxCinemaAI	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
-0x802B2EA8	__vt__12CHealthMeter	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
-0x802B3010	__vt__17CInventoryCounter	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
-0x802B2FB0	__vt__13CShardCounter	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
-0x802B2F50	__vt__16CFragmentCounter	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
-0x802B2EF0	__vt__13CHeartCounter	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
-0x802B2B90	__vt__8CGameHUD	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
-0x802B3A48	__vt__19CVexxKilledCreature	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
-0x802BE838	__vt__Q36Bosses12CNormalYabu118CYabuSmallFireball	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
-0x802C2830	__vt__9CCreature	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
-0x802D2A80	__vt__16CDynamicMeshBase	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
-0x802D20A8	__vt__15CPS2RenderStage	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
-0x802D2108	__vt__17CPS2ShadowManager	INFERRED	high	2026-12-26	the compiler makes this table from the class in the source, equal word by word; the class is in the PS2 build
-0x802B8008	__vt__13CAsteroidBelt	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
-0x802B8328	__vt__14CCentralIsland	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
-0x802B8648	__vt__7CClouds	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
-0x802B8C88	__vt__7CMeteor	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
-0x802B8FA8	__vt__12COuterIsland	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
-0x802B3E90	__vt__13CGameMaterial	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
-0x802B3F08	__vt__12CShardPickup	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build
-0x802AC338	__vt__7CPickup	INFERRED	high	2026-12-26	the constructor or destructor of the class stores it; the class is in the PS2 build

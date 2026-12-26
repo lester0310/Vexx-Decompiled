@@ -17,7 +17,6 @@ typedef struct malloc_chunk* mbinptr;
 struct mallinfo { int arena, ordblks, smblks, hblks, hblkhd, usmblks, fsmblks, uordblks, fordblks, keepcost; };
 extern _reent* _impure_ptr SDATA;  // _impure_ptr
 extern mbinptr lbl_802A74A8[];  // __malloc_av_
-extern struct mallinfo lbl_802A78B0;  // __malloc_current_mallinfo
 extern unsigned long lbl_803201C0 SDATA;  // __malloc_trim_threshold
 extern unsigned long lbl_803201C4 SDATA;  // __malloc_top_pad
 extern char* lbl_803201C8 SDATA;  // __malloc_sbrk_base
@@ -60,6 +59,7 @@ char* sbrk(int);  // _sbrk
 #define IAV8(i) IAV(i), IAV(i + 1), IAV(i + 2), IAV(i + 3), IAV(i + 4), IAV(i + 5), IAV(i + 6), IAV(i + 7)
 #define IAV32(i) IAV8(i), IAV8(i + 8), IAV8(i + 16), IAV8(i + 24)
 mbinptr av_[258] = {0, 0, IAV32(0), IAV32(32), IAV32(64), IAV32(96)};
+struct mallinfo lbl_802A78B0 = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0};  // __malloc_current_mallinfo
 #define next_bin(b) chunk_at_offset(b, 2*SIZE_SZ)
 #define prev_bin(b) chunk_at_offset(b, -2*SIZE_SZ)
 #define top (bin_at(0)->fd)

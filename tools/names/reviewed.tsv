@@ -301,3 +301,4 @@
 0x801E6E30	wrong name corrected, see names.tsv
 0x801E4414	wrong name corrected, see names.tsv
 0x802518C8	wrong name corrected, see names.tsv
+0x802A7A38	named for the wrong sphere on the same day; InitializeCollisionSpheres of the PS2 build shows the right one

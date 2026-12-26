@@ -127,7 +127,7 @@ void fn_800ACF5C(CResourceManager* self, int index, const char* path) {
     void* handle = memory->Allocate(size);
     x_bitmap* bitmap = static_cast<x_bitmap*>(memory->LookUp(handle));
     Reset__8x_bitmapFv(bitmap);
-    lbl_802A6738(file, bitmap, size);
+    _STDIO_Read(file, bitmap, size);
     Load__8x_bitmapFPv(bitmap, bitmap);
     VRAM_Register__FR8x_bitmap(bitmap);
     int bytes = memory->EndCount();
@@ -144,7 +144,7 @@ CPAKFileData* LoadAndParsePAKFile__23CTextureResourceManagerFPcUiUi(CResourceMan
         int size = _STDIO_FileLength(file);
         pak = new CTexturePAKFileData(argument, hash);
         Unused(pak->AllocateMemory(size));
-        lbl_802A6738(file, pak->data, size);
+        _STDIO_Read(file, pak->data, size);
         _STDIO_Close(file);
         CTreeFile tree(pak->data);
         unsigned int count = tree.Entries().size();

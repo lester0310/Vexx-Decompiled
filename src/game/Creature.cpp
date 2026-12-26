@@ -119,7 +119,7 @@ extern const char lbl_80284014[];
 const char* lbl_802A7D14 = lbl_80284014;         // "vexxbounce", the name of a cause
 unsigned char lbl_802A7D18 = 0;       // MakeNextInfrequentUpdateMask
 extern const SkinTexture lbl_8031CFC0[];
-extern DebugFlag lbl_8030A908;
+extern DebugFlag Show__13DebugSettings;
 extern int Rendering__13DebugSettings[];  // options, 19 numbers
 extern CCounter lbl_8030AB20, lbl_8030AB34;
 extern int m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage;
@@ -1580,7 +1580,7 @@ void CCreature::PickNewPatrolTarget(const vector3*) {
     m_moveTarget.Set(goal);
     m_turnTarget.Set(goal);
     // The original drew the point here in debug builds.
-    if (lbl_8030A908.IsOn())
+    if (Show__13DebugSettings.IsOn())
         CDebugColor color(255, 255, 255, 255);
 }
 

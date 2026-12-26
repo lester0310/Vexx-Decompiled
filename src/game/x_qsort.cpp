@@ -6,7 +6,7 @@ extern void (*PTR_x_free_00384f48)(void* memory);
 
 typedef int (*Compare)(const void* a, const void* b);
 
-int lbl_8030AEE0;      // size of an element
+int MemoryResourceLock;      // size of an element
 int lbl_8030AEE4;      // 4 elements: the smallest part to partition
 int lbl_8030AEE8;      // 6 elements: the smallest part with a median of three
 Compare lbl_8030AEEC;
@@ -28,11 +28,11 @@ void x_qsort__FPCviiPFPCvPCv_i(void* data, int count, int size, Compare compare)
 
     if (count <= 1)
         return;
-    lbl_8030AEE0 = size;
+    MemoryResourceLock = size;
     lbl_8030AEEC = compare;
-    lbl_8030AEE4 = lbl_8030AEE0 * 4;
-    lbl_8030AEE8 = lbl_8030AEE0 * 6;
-    max = base + count * lbl_8030AEE0;
+    lbl_8030AEE4 = MemoryResourceLock * 4;
+    lbl_8030AEE8 = MemoryResourceLock * 6;
+    max = base + count * MemoryResourceLock;
     if (count >= 4) {
         PseudoQuickSort__FPUcPUc(base, max);
         hi = base + lbl_8030AEE4;
@@ -40,24 +40,24 @@ void x_qsort__FPCviiPFPCvPCv_i(void* data, int count, int size, Compare compare)
         hi = max;
     }
     // The smallest element goes first, as a guard for the insertion sort.
-    for (j = lo = base; (lo += lbl_8030AEE0) < hi;)
+    for (j = lo = base; (lo += MemoryResourceLock) < hi;)
         if (lbl_8030AEEC(j, lo) > 0)
             j = lo;
     if (j != base) {
-        for (i = base, hi = base + lbl_8030AEE0; i < hi;) {
+        for (i = base, hi = base + MemoryResourceLock; i < hi;) {
             c = *j;
             *j++ = *i;
             *i++ = c;
         }
     }
-    for (min = base; (hi = min += lbl_8030AEE0) < max;) {
+    for (min = base; (hi = min += MemoryResourceLock) < max;) {
         do {
-            hi -= lbl_8030AEE0;
+            hi -= MemoryResourceLock;
         } while (lbl_8030AEEC(hi, min) > 0);
-        if ((hi += lbl_8030AEE0) != min) {
-            for (lo = min + lbl_8030AEE0; --lo >= min;) {
+        if ((hi += MemoryResourceLock) != min) {
+            for (lo = min + MemoryResourceLock; --lo >= min;) {
                 c = *lo;
-                for (i = j = lo; (j -= lbl_8030AEE0) >= hi; i = j)
+                for (i = j = lo; (j -= MemoryResourceLock) >= hi; i = j)
                     *i = *j;
                 *i = c;
             }
@@ -74,16 +74,16 @@ void PseudoQuickSort__FPUcPUc(char* base, char* max) {
 
     lo = max - base;
     do {
-        mid = i = base + lbl_8030AEE0 * (static_cast<unsigned int>(lo / lbl_8030AEE0) >> 1);
+        mid = i = base + MemoryResourceLock * (static_cast<unsigned int>(lo / MemoryResourceLock) >> 1);
         if (lo >= lbl_8030AEE8) {
             j = lbl_8030AEEC((jj = base), i) > 0 ? jj : i;
-            if (lbl_8030AEEC(j, (tmp = max - lbl_8030AEE0)) > 0) {
+            if (lbl_8030AEEC(j, (tmp = max - MemoryResourceLock)) > 0) {
                 j = j == jj ? i : jj;
                 if (lbl_8030AEEC(j, tmp) < 0)
                     j = tmp;
             }
             if (j != i) {
-                ii = lbl_8030AEE0;
+                ii = MemoryResourceLock;
                 do {
                     c = *i;
                     *i++ = *j;
@@ -91,20 +91,20 @@ void PseudoQuickSort__FPUcPUc(char* base, char* max) {
                 } while (--ii);
             }
         }
-        for (i = base, j = max - lbl_8030AEE0;;) {
+        for (i = base, j = max - MemoryResourceLock;;) {
             while (i < mid && lbl_8030AEEC(i, mid) <= 0)
-                i += lbl_8030AEE0;
+                i += MemoryResourceLock;
             while (j > mid) {
                 if (lbl_8030AEEC(mid, j) <= 0) {
-                    j -= lbl_8030AEE0;
+                    j -= MemoryResourceLock;
                     continue;
                 }
-                tmp = i + lbl_8030AEE0;
+                tmp = i + MemoryResourceLock;
                 if (i == mid) {
                     mid = jj = j;
                 } else {
                     jj = j;
-                    j -= lbl_8030AEE0;
+                    j -= MemoryResourceLock;
                 }
                 goto swap;
             }
@@ -113,10 +113,10 @@ void PseudoQuickSort__FPUcPUc(char* base, char* max) {
             } else {
                 jj = mid;
                 tmp = mid = i;
-                j -= lbl_8030AEE0;
+                j -= MemoryResourceLock;
             }
         swap:
-            ii = lbl_8030AEE0;
+            ii = MemoryResourceLock;
             do {
                 c = *i;
                 *i++ = *jj;
@@ -124,7 +124,7 @@ void PseudoQuickSort__FPUcPUc(char* base, char* max) {
             } while (--ii);
             i = tmp;
         }
-        i = (j = mid) + lbl_8030AEE0;
+        i = (j = mid) + MemoryResourceLock;
         if ((lo = j - base) <= (hi = max - i)) {
             if (lo >= lbl_8030AEE4)
                 PseudoQuickSort__FPUcPUc(base, j);

@@ -134,7 +134,7 @@ extern LoadBuffer* lbl_802A7E40;
 void fn_801F6D08();
 extern void* (*_STDIO_Open)(const char*, const char*);
 extern int (*_STDIO_FileLength)(void*);
-extern int (*lbl_802A6738)(void*, const void*, int);
+extern int (*_STDIO_Read)(void*, const void*, int);
 extern void (*_STDIO_Close)(void*);
 // Strings shared with resource_pak_manager, which owns them.
 extern const char lbl_8025B0D4[];   // "rb"
@@ -268,7 +268,7 @@ void readFile(ResourceReceiver* self, void* data, const char* name) { \
     int length = _STDIO_FileLength(file); \
     const char* buffer = LoadBuffer::Data(); \
     if (LoadBuffer::Size() - 0x4000 >= length) \
-        read = lbl_802A6738(file, buffer, length); \
+        read = _STDIO_Read(file, buffer, length); \
     else \
         buffer = name; \
     _STDIO_Close(file); \

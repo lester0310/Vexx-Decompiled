@@ -3181,12 +3181,12 @@
    "fn_8013A7EC"
   ],
   [
-   "_GLOBAL_.I.lbl_802A6720",
+   "_GLOBAL_.I.s_Safety1",
    "fn_8013ABF8",
    "ctor"
   ],
   [
-   "_GLOBAL_.D.lbl_802A6720",
+   "_GLOBAL_.D.s_Safety1",
    "fn_8013AC24",
    "dtor"
   ],
@@ -4693,6 +4693,10 @@
   [
    "kB_351",
    "kB$351"
+  ],
+  [
+   "SignArray_750",
+   "SignArray$750"
   ]
  ],
  "x_memory_heap.o": [
@@ -18510,6 +18514,10 @@
   [
    "kB_351",
    "kB$351"
+  ],
+  [
+   "SignArray_750",
+   "SignArray$750"
   ]
  ],
  "world_effects_front.o": [
@@ -19066,7 +19074,7 @@
    "ENG_WaitForGraphicsSynch__Fv"
   ],
   [
-   "s_FrameBeginTime_920",
+   "s_FrameBeginTime.18",
    "s_FrameBeginTime$920"
   ]
  ],
@@ -51925,12 +51933,12 @@
    "dtor"
   ],
   [
-   "_GLOBAL_.I.lbl_8030A468",
+   "_GLOBAL_.I.PerFrameCounts__18DebugEventCounters",
    "fn_80123AB8",
    "ctor"
   ],
   [
-   "_GLOBAL_.D.lbl_8030A468",
+   "_GLOBAL_.D.PerFrameCounts__18DebugEventCounters",
    "fn_80123AE4",
    "dtor"
   ]
@@ -57442,6 +57450,12 @@
   [
    "SetModulatorValues__7CSoundsRC10CSoundInfo",
    "SetModulatorValues__7CSoundsFRC10CSoundInfoPUi"
+  ]
+ ],
+ "view_box_tests.o": [
+  [
+   "DstV0_1085",
+   "DstV0$1085"
   ]
  ]
 }

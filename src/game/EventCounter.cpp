@@ -5,6 +5,9 @@
 #include "game/property_parser.hpp"
 #include "game/x_string.hpp"
 
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+CEventCounter* CEventCounter::m_GlobalList __attribute__((aligned(8))) = 0;
+
 // 0x8012E68C (88 bytes)
 CEventCounter::CEventCounter(const char* name, CEventCounter* parent) {
     CEventCounter* next = m_GlobalList;

@@ -54,7 +54,6 @@ extern GXRenderModeObj *s_pEngineRenderMode __asm__("lbl_8029CA94");
 extern GXRenderModeObj s_EngineRenderMode __asm__("lbl_8029CA98");
 extern xbool s_bTextureCopyFiltering __asm__("lbl_8029CAD4");
 extern xbool s_bClearEFB __asm__("lbl_8029CAD8");
-extern f64 s_LastFlipTime __asm__("s_FrameBeginTime_920");
 
 // Observed timing pair; descriptive field names remain provisional.
 struct VideoFrameTiming

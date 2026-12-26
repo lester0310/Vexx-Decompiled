@@ -45,7 +45,7 @@ extern const Vec3 m_ZeroVector__6CActor;
 extern const int __vt__13CFlemblossom2[], __vt__13CFlemblossom1[];
 extern char m_ModeHierarchy__13CFlemblossom1[], m_ModeTable__13CFlemblossom1[], m_ModeHierarchy__13CFlemblossom2[], m_ModeTable__13CFlemblossom2[];
 extern const Property MemberProperties__13CFlemblossom1, MemberProperties__13CFlemblossom2;
-extern const AnimationPair OverlayInfo[20];
+extern AnimationPair OverlayInfo[20];
 extern void* HIT_GROUND_PARTICLE_SPAWN__21_unnamed_Flopper_cpp_;
 
 int x_strcmp__FPCcT0(const char*, const char*);

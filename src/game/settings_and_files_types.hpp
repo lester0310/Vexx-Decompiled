@@ -202,7 +202,7 @@ public:
 
 extern "C" {
 extern void* (*_STDIO_Open)(const char* name, const char* mode);
-extern int (*lbl_802A6738)(void* file, void* buffer, int size);     // read
+extern int (*_STDIO_Read)(void* file, void* buffer, int size);     // read
 unsigned int x_strlen__FPCc(const char*);
 unsigned int x_crc32__FPCUcUiUi(const char*, unsigned int length, unsigned int start);
 void fn_80222C20(int* first, int* last, const int& value);          // fill

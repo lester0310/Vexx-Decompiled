@@ -143,7 +143,7 @@ public:
 
 extern "C" {
 extern CJinxedGame* _g_JinxedGame;
-extern CDebugFlags lbl_8030A908;
+extern CDebugFlags Show__13DebugSettings;
 extern const TypeInfo m_dynamic_cast_info__9CCreature;
 int lbl_8031D0C8;  // INFERRED: of a static object that many files have
 // The direction when there is no other one. The type has no constructor, because the static initializer of this file is written out below.
@@ -202,7 +202,7 @@ static inline bool CanCollide(CActor* a, CActor* b) {
 }
 
 static inline CRecentPlayerAttacks& RecentAttacksOf(CPlayerObject* player) { return player->m_recentAttacks; }
-static inline bool IsDebugOn() { return lbl_8030A908.m_isEnabled && lbl_8030A908.m_isOn; }
+static inline bool IsDebugOn() { return Show__13DebugSettings.m_isEnabled && Show__13DebugSettings.m_isOn; }
 
 template <const TypeInfo* Type>
 static inline bool IsKindOf(const CActor* actor) {

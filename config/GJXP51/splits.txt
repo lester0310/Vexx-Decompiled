@@ -53,6 +53,7 @@ game/platform_gc_dvd_subsystem_suite.cpp:
 game/GC_Video.cpp:
 	.text       start:0x8000C14C end:0x8000CAA4
 	.rodata     start:0x80258668 end:0x802586F8
+	.data       start:0x8029CA70 end:0x8029CAE8
 
 game/GC_VRAM.cpp:
 	.text       start:0x8000CAA4 end:0x8000D390
@@ -1362,6 +1363,7 @@ game/CompiledTextPart.cpp:
 
 game/EventCounter.cpp:
 	.text       start:0x8012E68C end:0x8012E87C
+	.data       start:0x802A6608 end:0x802A6610
 
 game/Parser.cpp:
 	.text       start:0x8012E87C end:0x8012ECAC
@@ -1500,7 +1502,7 @@ game/sdk_mix.cpp:
 
 game/crt_malloc.cpp:
 	.text       start:0x80152B44 end:0x80153704
-	.data       start:0x802A74A8 end:0x802A78B0
+	.data       start:0x802A74A8 end:0x802A78D8
 
 game/libm_powf.c:
 	.text       start:0x80153704 end:0x80153E34
@@ -1691,7 +1693,7 @@ game/PlayerAttack.cpp:
 game/PlayerObject.cpp:
 	.text       start:0x80167640 end:0x80199674
 	.rodata     start:0x80277078 end:0x8027CC30
-	.data       start:0x802A7A00 end:0x802A7A20
+	.data       start:0x802A7A00 end:0x802A7B38
 	.bss        start:0x8031D0D8 end:0x8031E398
 
 game/player_object_constants.cpp:
@@ -1813,11 +1815,12 @@ game/BoulderDasher.cpp:
 game/Creature.cpp:
 	.text       start:0x801C3410 end:0x801CFA48
 	.rodata     start:0x80283108 end:0x80284430
-	.data       start:0x802A7D00 end:0x802A7D1C
+	.data       start:0x802A7D00 end:0x802A7D20
 	.bss        start:0x8031EBA4 end:0x8031EBB4
 
 game/CreatureAnimationOverlays.cpp:
 	.text       start:0x801CFA48 end:0x801CFB68
+	.data       start:0x802A7D20 end:0x802A7DC0
 
 game/Flemblossom.cpp:
 	.text       start:0x801CFB68 end:0x801D0618

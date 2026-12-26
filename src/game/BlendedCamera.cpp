@@ -32,7 +32,7 @@ inline void* operator new[](unsigned int, void* place) { return place; }
 
 extern "C" {
 extern unsigned char lbl_802A63A4;       // face flags of the octree before EnableNoCameraCollisionFaceFlags()
-extern float lbl_802A63D4;               // radius of the camera
+extern float fCAMERA_VIRTUAL_COLL_RADIUS;               // radius of the camera
 
 float x_1oversqrt__Ff(float);
 float x_acos__Ff(float);
@@ -122,10 +122,10 @@ void CBlendedCamera::Initialize() {
     ResetMotion(this);
     SetAll(m_velocity, 0.0f);
     m_lastTarget = Position(this);
-    SetCollision(lbl_802A63D4, 0);
+    SetCollision(fCAMERA_VIRTUAL_COLL_RADIUS, 0);
     m_collision->AddSphereParts(1, 0.0f);
     CCollisionPart* part = m_collision->m_parts[0];
-    part->SetRadius(lbl_802A63D4);
+    part->SetRadius(fCAMERA_VIRTUAL_COLL_RADIUS);
     part->m_info.m_position = vector3(0.0f, 0.0f, 0.0f);
     part->m_isSolid = 1;
     part->m_isActive = 1;

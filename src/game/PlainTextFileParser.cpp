@@ -25,7 +25,7 @@ void (*lbl_802A62C8)(const char* format, ...) __attribute__((aligned(8))) = 0;  
 extern void* (*_STDIO_Open)(const char* name, const char* mode);
 extern int (*_STDIO_FileLength)(void* stream);
 extern int (*_STDIO_Seek)(void* stream, int offset, int origin);
-extern int (*lbl_802A6738)(void* stream, void* to, int size);  // read
+extern int (*_STDIO_Read)(void* stream, void* to, int size);  // read
 extern int (*_STDIO_Close)(void* stream);
 void __builtin_delete(void* memory);
 char* x_strcpy__FPcPCc(char* to, const char* from);
@@ -173,7 +173,7 @@ int CCompiledTextFileParser::OpenFile(const char* name, int offset) {
         data = fileName.data;
         char* to = fileName.Data();
         int size = dataLength;
-        if (lbl_802A6738(stream, to, size) / size != 1)
+        if (_STDIO_Read(stream, to, size) / size != 1)
             Close();
         _STDIO_Close(stream);
     }

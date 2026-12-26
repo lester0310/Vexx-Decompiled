@@ -276,15 +276,15 @@ CameraOptions::CameraOptions()
 
 // 0x80123C10 (884 bytes) is __static_initialization_and_destruction_0 for these
 // objects, and 0x8012400C (44 bytes) is its _GLOBAL_.I stub.
-Options828 lbl_8030A828;
-Options850 lbl_8030A850;
-Options884 lbl_8030A884;
-Options8A0 lbl_8030A8A0;
-TimeOptions lbl_8030A8B0;  // Time settings; game_main_loop reads timeScale.
+Options828 ActorSummary__13DebugSettings;
+Options850 CollisionRendering__13DebugSettings;
+Options884 Grids__13DebugSettings;
+Options8A0 Camera__13DebugSettings;
+TimeOptions Time__13DebugSettings;  // Time settings; game_main_loop reads timeScale.
 Options8BC Rendering__13DebugSettings;
-Options908 lbl_8030A908;
-Options930 lbl_8030A930;
-Options938 lbl_8030A938;
+Options908 Show__13DebugSettings;
+Options930 Fps__13DebugSettings;
+Options938 Performance__13DebugSettings;
 Options96C SubsystemControl__13DebugSettings;
 Options974 lbl_8030A974;
 Options980 lbl_8030A980;

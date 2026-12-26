@@ -11,8 +11,8 @@ extern const char lbl_8027CFF4[] = "OS HALTED in DebugHalt()\n";
 
 extern "C" {
 float x_sin__Ff(float);
-extern float lbl_802A7A44;  // the steepest slopes, as angles
-extern float lbl_802A7A48;
+extern float fPLAYER_MIN_WALL_SLOPE;  // the steepest slopes, as angles
+extern float fPLAYER_MIN_GRAB_WALL_SLOPE;
 }
 
 struct vector2 {
@@ -117,30 +117,30 @@ CEmptyOwner lbl_8031E39C;
 
 // The names with a prefix are from the PS2 build.
 vector2 fPLAYER_INTEREST_FOV(90.0f, 100.0f);
-vector3 lbl_8031E3A8(0.0f, -0.32f, 0.0f);
+vector3 vPLAYER_COLL_SPHERE_FEET_POS(0.0f, -0.32f, 0.0f);
 vector3 vPLAYER_COLL_SPHERE_MIDDLE_POS(0.0f, -0.02f, 0.0f);
-vector3 lbl_8031E3C0(0.0f, 0.26f, 0.0f);
+vector3 vPLAYER_COLL_SPHERE_HEAD_POS(0.0f, 0.26f, 0.0f);
 vector3 vPLAYER_COLL_SPHERE_GRABTEST_POS(0.0f, 0.51f, 0.0f);
-vector3 lbl_8031E3D8(0.0f, 0.16f, 0.16f);
-vector3 lbl_8031E3E4(0.0f, -0.14f, 0.0f);
-float lbl_8031E3F0 = -lbl_8031E3A8.y + 0.3f;
-vector3 lbl_8031E3F4(0.0f, 0.0f, 0.0f);
-float fPLAYER_MIN_WALL_SLOPE_NORMAL_Y = Cos(lbl_802A7A44);
-float fPLAYER_MIN_GRAB_WALL_SLOPE_NORMAL_Y = Cos(lbl_802A7A48);
-float lbl_8031E408 = Square(1.1f);
-float lbl_8031E40C = Square(0.4f);
+vector3 vPLAYER_COLL_SPHERE_LEDGETEST_POS(0.0f, 0.16f, 0.16f);
+vector3 vPLAYER_COLL_SPHERE_CROUCHEDMID_POS(0.0f, -0.14f, 0.0f);
+float fPLAYER_COLL_SPHERE_KNOCKEDBACK_RADIUS = -vPLAYER_COLL_SPHERE_FEET_POS.y + 0.3f;
+vector3 vPLAYER_COLL_SPHERE_KNOCKEDBACK_POS(0.0f, 0.0f, 0.0f);
+float fPLAYER_MIN_WALL_SLOPE_NORMAL_Y = Cos(fPLAYER_MIN_WALL_SLOPE);
+float fPLAYER_MIN_GRAB_WALL_SLOPE_NORMAL_Y = Cos(fPLAYER_MIN_GRAB_WALL_SLOPE);
+float fPLAYER_MAX_HAND_EXTENSION_DISTANCE_SQR = Square(1.1f);
+float fPLAYER_MIN_HAND_CLOSURE_DISTANCE_SQR = Square(0.4f);
 vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT(0.0f, -0.85f, 0.4f);
 vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_SHIMMY(0.0f, -0.5f, 0.25f);
 vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_LR(0.0f, -0.5f, 0.2f);
 vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_UP(0.0f, -0.35f, 0.2f);
 vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_MONKEYBAR(0.0f, -0.35f, 0.0f);
-vector3 lbl_8031E44C(0.0f, -0.95f, 0.0f);
+vector3 fPLAYER_POS_RELATIVE_TO_HAND_DANGLING(0.0f, -0.95f, 0.0f);
 vector3 vPLAYER_OFFSET_FROM_HAND_MIDPT_WHEN_ON_POLE(0.0f, -0.3f, 0.07f);
 vector3 vPLAYER_CARRIED_ACTOR_RELATIVE_POSITION(0.0f, 0.901352f, -0.219518f);
 vector3 vPLAYER_CARRIED_ACTOR_INITIAL_THROW_VELOCITY(0.0f, 3.0f, -6.0f);
-vector3 lbl_8031E47C(0.0f, 3.0f, -16.0f);
-vector3 lbl_8031E488(0.0f, 0.5f, -0.5f);
-vector3 lbl_8031E494(0.0f, 8.0f, -8.0f);
+vector3 vPLAYER_MINIGAME_CARRIED_ACTOR_INITIAL_THROW_VELOCITY(0.0f, 3.0f, -16.0f);
+vector3 vACTOR_RELATIVE_TO_PLAYER_WHEN_GRASPED(0.0f, 0.5f, -0.5f);
+vector3 vACTOR_VELOCITY_WHEN_TOSSED(0.0f, 8.0f, -8.0f);
 CPlayerParameters g_PlayerParameters;
 
 // The other groups are inline functions, which retail emits after the static initializer.

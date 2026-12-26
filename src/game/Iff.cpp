@@ -27,7 +27,7 @@ void* x_memset__FPvii(void* to, int value, int size);
 unsigned int fn_8023DA3C(unsigned int value);
 extern void* (*_STDIO_Open)(const char* name, const char* mode);
 extern int (*_STDIO_Seek)(void* stream, int offset, int origin);
-extern int (*lbl_802A6738)(void* stream, void* to, int size);  // read
+extern int (*_STDIO_Read)(void* stream, void* to, int size);  // read
 extern int (*_STDIO_Close)(void* stream);
 char str_428[8];  // text of u32ToString. INFERRED: the length; it uses 5
 }
@@ -82,7 +82,7 @@ int Iff::open(const char* name, int report) {
             Fatal__FPCce("Iff::Iff open '%s' = %d", fileName, stream);
     } else {
         result = 1;
-        if (lbl_802A6738(stream, &count, sizeof(count)) != sizeof(count)) {
+        if (_STDIO_Read(stream, &count, sizeof(count)) != sizeof(count)) {
             if (report)
                 Fatal__FPCce("Iff::Iff(char *) read m_numberOfArrayElements (%s)", fileName);
             else
@@ -90,11 +90,11 @@ int Iff::open(const char* name, int report) {
         }
         if (result) {
             if (count == kSwapped) {
-                if (lbl_802A6738(stream, &count, sizeof(count)) != sizeof(count))
+                if (_STDIO_Read(stream, &count, sizeof(count)) != sizeof(count))
                     Fatal__FPCce("Iff::Iff(char *) read m_numberOfArrayElements (%s)", fileName);
             }
             nodes = new IffNode[count];
-            if (lbl_802A6738(stream, nodes, count * sizeof(IffNode)) != static_cast<int>(count * sizeof(IffNode)))
+            if (_STDIO_Read(stream, nodes, count * sizeof(IffNode)) != static_cast<int>(count * sizeof(IffNode)))
                 Fatal__FPCce("Iff::Iff(char *) read iff table for file '%s'", fileName);
             position = 0;
         }
@@ -346,7 +346,7 @@ int Iff::readMisc(void* to, int size) {
         if (position + size > nodes[current].offset + nodes[current].length)
             Fatal__FPCce("Iff::readMisc attempt to read past bounds (%s - chunk '%s')", fileName, u32ToString(nodes[current].id));
         if (stream) {
-            int got = lbl_802A6738(stream, to, size);
+            int got = _STDIO_Read(stream, to, size);
             if (got != size)
                 Fatal__FPCce("Iff::Iff(char *) only read %d / %d bytes (%s - chunk '%s')", got, size, fileName, u32ToString(nodes[current].id));
         } else {

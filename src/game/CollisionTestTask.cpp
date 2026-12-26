@@ -16,7 +16,7 @@ struct DebugLines {
     int unknown8;                   // 8
     bool Active() const { return unknown8 && enabled; }
 };
-extern DebugLines lbl_8030A908;
+extern DebugLines Show__13DebugSettings;
 
 extern "C" {
 vector3 WorldPosition__6CActorCFRC7vector3(const CActor*, const vector3&);
@@ -48,7 +48,7 @@ void CCollisionTestTask::Update(float) {
         vector3 finish = to.actor.IsNull() ? to.offset : WorldPosition__6CActorCFRC7vector3(to.actor.operator->(), to.offset);
         hit = FindClosestBlockingCollisionFromSphere__6CLevelCFR10CCollisionPC6CActoriRC7vector3RC7vector3f(
             level, unknown84, from.actor.Get(), flags, start, finish - start, radius);
-        if (lbl_8030A908.Active()) {
+        if (Show__13DebugSettings.Active()) {
             vector3 end = hit ? start + (finish - start) * hitTime : finish;
             Color white(255, 255, 255, 255);
         }

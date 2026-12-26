@@ -152,7 +152,7 @@ struct CDebugLines {
     bool IsOn() const { return m_isReady && m_isEnabled; }
 };
 
-extern "C" CDebugLines lbl_8030A908;
+extern "C" CDebugLines Show__13DebugSettings;
 
 static inline bool HasAny(unsigned int bits, unsigned int mask) { return (bits & mask) != 0; }
 
@@ -2329,7 +2329,7 @@ void CLinkEventToDamage::Apply(CActor*, CActor* source, CActor* target) const {
                 info.SetCollision(collision);
                 player->HandleDamage(info, 1);
                 // The original drew the damage here in debug builds.
-                if (lbl_8030A908.IsOn())
+                if (Show__13DebugSettings.IsOn())
                     color white(255, 255, 255, 255);
             }
             if (m_who == 4 || m_who == 5)
@@ -2348,11 +2348,11 @@ void CLinkEventToDamage::Apply(CActor*, CActor* source, CActor* target) const {
             }
             int hotPoint = index == -1 ? this->hotPoint : index;
             level->DamageActorsWithinRadiusOfActor(attacker, m_radius, m_damage, m_edgeDamage, m_types, m_who != 1, m_who != 0, hotPoint, m_kind, only);
-            if (lbl_8030A908.IsOn())
+            if (Show__13DebugSettings.IsOn())
                 color white(255, 255, 255, 255);
         } else {
             level->DamageActors(attacker, m_damage, m_types, m_who != 1, m_who != 0, m_kind, only);
-            if (lbl_8030A908.IsOn())
+            if (Show__13DebugSettings.IsOn())
                 color white(255, 255, 255, 255);
         }
     }
@@ -2392,7 +2392,7 @@ void CLinkEventToDamage::Apply(CParticle* particle) const {
                 CDamageInfo info(m_damage, m_kind, owner, particle);
                 info.SetCollision(collision);
                 player->HandleDamage(info, 1);
-                if (lbl_8030A908.IsOn())
+                if (Show__13DebugSettings.IsOn())
                     color white(255, 255, 255, 255);
             }
             if (m_who == 4 || m_who == 5)
@@ -2404,13 +2404,13 @@ void CLinkEventToDamage::Apply(CParticle* particle) const {
             only = owner;
         if (m_radius > 0.0f) {
             level->DamageActorsWithinRadiusOfParticle(particle, m_radius, m_damage, m_edgeDamage, m_types, m_who != 1, m_who != 0, m_kind, only);
-            if (lbl_8030A908.IsOn()) {
+            if (Show__13DebugSettings.IsOn()) {
                 vector3 center = particle->Position();
                 color white(255, 255, 255, 255);
             }
         } else {
             level->DamageActors(owner, m_damage, m_types, m_who != 1, m_who != 0, m_kind, only);
-            if (lbl_8030A908.IsOn()) {
+            if (Show__13DebugSettings.IsOn()) {
                 vector3 center = particle->Position();
                 color white(255, 255, 255, 255);
             }

@@ -600,7 +600,7 @@ float x_asin__Ff(float x) {
     return sign * p;
 }
 // The angles for x == 0 and for y == 0
-extern float lbl_802A663C[];
+extern float SignArray_750[];
 
 // 0x80135C2C (464 bytes): x_atan2__Fff
 float x_atan2__Fff(float y, float x) {
@@ -635,7 +635,7 @@ float x_atan2__Fff(float y, float x) {
     float q = y / x;
     float aq = (quad == 0 || quad == 3) ? q : -q;
     if (aq < 1e-06f) {
-        return lbl_802A663C[quad];
+        return SignArray_750[quad];
     }
     float s;
     if (q < 0.0f) {
@@ -654,7 +654,7 @@ float x_atan2__Fff(float y, float x) {
     r = r * z2 - 0.33329856f;
     r = r * z2 + 0.99999934f;
     r = r * z + 0.7853982f;
-    return r * s + lbl_802A663C[quad];
+    return r * s + SignArray_750[quad];
 }
 
 // 0x80135DFC (328 bytes): x_sincos__FfRfRf
@@ -780,18 +780,18 @@ int PolyInView__4viewFP7vector3iR7vector3RfR7vector3RfR7vector3RfR7vector3RfR7ve
     return clipped;
 }
 extern "C" {
-double lbl_802A6630 = 1e999;  // infinity
-float lbl_802A6638 = 1e39f;   // infinity
-float lbl_802A663C[] = {0.0f, 3.1415927f, 0.0f, -3.1415927f};
+double s_PosInf64Bits = 1e999;  // infinity
+float s_PosInf32Bits = 1e39f;   // infinity
+float SignArray_750[] = {0.0f, 3.1415927f, 0.0f, -3.1415927f};
 }
 
 // 0x8013624C (60 bytes): fn_8013624C — static initializer guarded by a2==0xFFFF
-// and a1!=0: copy lbl_802A6630 (double) and lbl_802A6638 (float) to .bss.
+// and a1!=0: copy s_PosInf64Bits (double) and s_PosInf32Bits (float) to .bss.
 void fn_8013624C(int a1, int a2) {
     if (a2 == 0xFFFF) {
         if (a1 != 0) {
-            double d = lbl_802A6630;
-            float f = lbl_802A6638;
+            double d = s_PosInf64Bits;
+            float f = s_PosInf32Bits;
             lbl_8030AD28 = d;
             lbl_8030AD30 = f;
         }

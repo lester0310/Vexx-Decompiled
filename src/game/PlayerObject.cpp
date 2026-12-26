@@ -1,6 +1,6 @@
 // Vexx (GJXP51) - CPlayerObject: Vexx himself, with all his modes, moves, climbing, swimming, carrying and fighting
 // Range: 0x80167640 - 0x80199674 (204852 bytes, 558 functions with the static initializer). The original file is PlayerObject.cpp; its name and the class are from the PS2 build.
-// Built with -mps-float. Owns .rodata 0x80277078-0x8027CC30, .data 0x802A7A00-0x802A7A20 and .bss 0x8031D0D8-0x8031E39C.
+// Built with -mps-float. Owns .rodata 0x80277078-0x8027CC30, .data 0x802A7A00-0x802A7B38 and .bss 0x8031D0D8-0x8031E39C.
 //
 // Order: the large functions with their constants, the static initializer (0x8018F87C), then the small functions, which are inline in the class.
 // The constants of the small functions are in player_object_constants.cpp, because constants that nothing reads stand between them.
@@ -149,42 +149,56 @@ extern const vector3 m_Upward__6CActor;
 extern const vector3 m_Downward__6CActor;
 extern const CActorModeInfo m_ModeTable__13CPlayerObject[];
 
-extern float fPLAYER_CLIMBING_LEAP_FALL_DELAY;
-extern float fPLAYER_CLIMB_DOWN_VELOCITY;
-extern float fPLAYER_COLL_SPHERE_FEET_RADIUS;
-extern float fPLAYER_COLL_SPHERE_HEAD_RADIUS;
-extern float fPLAYER_COLL_SPHERE_MIDDLE_RADIUS;
-extern float fPLAYER_MAX_STEP_HEIGHT;
 extern float fPLAYER_MIN_GRAB_WALL_SLOPE_NORMAL_Y;
 extern float fPLAYER_MIN_WALL_SLOPE_NORMAL_Y;
+extern float fPLAYER_COLL_SPHERE_FEET_RADIUS;
+extern float fPLAYER_COLL_SPHERE_MIDDLE_RADIUS;
+extern float fPLAYER_COLL_SPHERE_HEAD_RADIUS;
+extern float fPLAYER_COLL_SPHERE_GRABTEST_RADIUS;
+extern float fPLAYER_COLL_SPHERE_CROUCHEDMID_RADIUS;
+extern float fPLAYER_MAX_STEP_HEIGHT;
+extern float fPLAYER_GRAVITY_EFFECT;
+extern float fPLAYER_MIN_WALL_SLOPE;
+extern float fPLAYER_MIN_GRAB_WALL_SLOPE;
+extern float fPLAYER_TIME_AFTER_LANDING_INCREASED_DECELERATION;
+extern float fPLAYER_DECELERATION_AFTER_LANDING;
+extern float fPLAYER_MIN_USEFUL_HAND_SEPARATION_ON_LEDGE;
+extern float fPLAYER_SHIMMY_INITIAL_HAND_SEPARATION;
+extern float fPLAYER_HAND_COLLRADIUS;
+extern float fPLAYER_SHIMMY_MOVE_TEST_WALL_CLEARANCE;
+extern float fPLAYER_CLIMBING_LEAP_FALL_DELAY;
+extern float fPLAYER_RELATIVE_MIDPOINT_BLEND_RATE;
+extern float fPLAYER_CLIMB_DOWN_VELOCITY;
+extern float fPLAYER_MONKEYBAR_GRAB_LENGTH;
 extern float fPLAYER_MONKEYBAR_PROBE_LENGTH;
+extern float fPLAYER_MONKEYBAR_Y_DANGLE_OFFSET;
+extern float fPLAYER_MONKEYBAR_FORWARD_VELOCITY;
+extern float fPLAYER_CLIMBING_REGRAB_DELAY;
+extern float fPLAYER_CLIMB_MIN_WALL_SLOPE_DEG;
+extern float fPLAYER_CLIMB_MAX_WALL_SLOPE_DEG;
+extern float fPLAYER_CLIMB_MIN_INSIDE_CORNER_DEG;
+extern float fPLAYER_CLIMB_MAX_OUTSIDE_CORNER_DEG;
+extern float fPLAYER_CLIMB_MOVE_TEST_WALL_CLEARANCE;
+extern float fPLAYER_TO_POLE_COLLISION_RADIUS;
 extern float fPLAYER_POLE_CLIMB_HAND_SPEED_PER_SECOND;
 extern float fPLAYER_POLE_CLIMB_TURN_DEGS_PER_SECOND;
+extern float fPLAYER_CROUCHED_SKID_DECELERATE_TIME;
+extern float fPLAYER_MAX_ACTOR_ACTIVATE_DISTANCE;
+extern float rPLAYER_MAX_ACTOR_ACTIVATE_YAW_DIFFERENCE;
 extern vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_LR;
 extern vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_SHIMMY;
 extern vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_CLIMB_UP;
 extern vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_DEFAULT;
 extern vector3 fPLAYER_POS_RELATIVE_TO_HAND_MIDPOINT_MONKEYBAR;
-extern float fPLAYER_RELATIVE_MIDPOINT_BLEND_RATE;
 extern const float fPLAYER_SKID_TO_LONGJUMP_VELOCITY_THRESHOLD;
-extern float fPLAYER_TO_POLE_COLLISION_RADIUS;
 extern vector3 vPLAYER_CARRIED_ACTOR_INITIAL_THROW_VELOCITY;
 extern vector3 vPLAYER_CARRIED_ACTOR_RELATIVE_POSITION;
 extern vector3 vPLAYER_COLL_SPHERE_GRABTEST_POS;
 extern vector3 vPLAYER_COLL_SPHERE_MIDDLE_POS;
 extern vector3 vPLAYER_OFFSET_FROM_HAND_MIDPT_WHEN_ON_POLE;
 extern const float lbl_8026D6B8;
-extern float lbl_802A7A84;
-extern float lbl_802A7AC8;
-extern float lbl_802A7ACC;
-extern float lbl_802A7AD0;
-extern float lbl_802A7AD4;
-extern vector3 lbl_8031E3A8;
-extern vector3 lbl_8031E3C0;
-extern float lbl_802A7A40;
-extern float lbl_802A7A50;
-extern float lbl_802A7A9C;
-extern float lbl_802A7AD8;
+extern vector3 vPLAYER_COLL_SPHERE_FEET_POS;
+extern vector3 vPLAYER_COLL_SPHERE_HEAD_POS;
 extern char lbl_80309C0C[];
 }
 namespace x_std {
@@ -612,13 +626,11 @@ CPlayerObject::~CPlayerObject() {
     }
     DeleteWallClimbers();
 }
-extern "C" { extern float lbl_802A7A2C; }
-extern "C" { extern float lbl_802A7A38; }
 extern "C" void AddSphereParts__18CCollisionGeometryFif(void*, int, float);
 extern "C" void SetPlayer__17CVexxFireBallModeFP13CPlayerObject(void*, void*);
-extern "C" { extern vector3 lbl_8031E3E4; }
-extern "C" { extern float lbl_8031E3F0; }
-extern "C" { extern vector3 lbl_8031E3F4; }
+extern "C" { extern vector3 vPLAYER_COLL_SPHERE_CROUCHEDMID_POS; }
+extern "C" { extern float fPLAYER_COLL_SPHERE_KNOCKEDBACK_RADIUS; }
+extern "C" { extern vector3 vPLAYER_COLL_SPHERE_KNOCKEDBACK_POS; }
 
 // 0x80167990 (936 bytes)
 void CPlayerObject::InitializeCollisionSpheres() {
@@ -634,7 +646,7 @@ void CPlayerObject::InitializeCollisionSpheres() {
     CCollisionPart* o4 = arr[4];
 
     o0->SetRadius(fPLAYER_COLL_SPHERE_FEET_RADIUS);
-    o0->m_info.m_position = lbl_8031E3A8;
+    o0->m_info.m_position = vPLAYER_COLL_SPHERE_FEET_POS;
     o0->m_isSolid = 1;
     o0->m_isActive = 1;
 
@@ -644,17 +656,17 @@ void CPlayerObject::InitializeCollisionSpheres() {
     o1->m_isActive = 1;
 
     o2->SetRadius(fPLAYER_COLL_SPHERE_HEAD_RADIUS);
-    o2->m_info.m_position = lbl_8031E3C0;
+    o2->m_info.m_position = vPLAYER_COLL_SPHERE_HEAD_POS;
     o2->m_isSolid = 1;
     o2->m_isActive = 1;
 
-    o3->SetRadius(lbl_802A7A2C);
+    o3->SetRadius(fPLAYER_COLL_SPHERE_GRABTEST_RADIUS);
     o3->m_info.m_position = vPLAYER_COLL_SPHERE_GRABTEST_POS;
     o3->m_isActive = 1;
     o3->m_isSolid = 0;
 
-    o4->SetRadius(lbl_802A7A38);
-    o4->m_info.m_position = lbl_8031E3E4;
+    o4->SetRadius(fPLAYER_COLL_SPHERE_CROUCHEDMID_RADIUS);
+    o4->m_info.m_position = vPLAYER_COLL_SPHERE_CROUCHEDMID_POS;
     o4->m_isSolid = 0;
     o4->m_isActive = 0;
 
@@ -666,7 +678,7 @@ void CPlayerObject::InitializeCollisionSpheres() {
     o5->SetRadius(fPLAYER_COLL_SPHERE_FEET_RADIUS);
     o5->m_isSolid = 0;
     o5->m_isActive = 0;
-    temp = lbl_8031E3A8;
+    temp = vPLAYER_COLL_SPHERE_FEET_POS;
     {
         float y = temp.y;
         temp.y = temp.z;
@@ -688,7 +700,7 @@ void CPlayerObject::InitializeCollisionSpheres() {
     o7->SetRadius(fPLAYER_COLL_SPHERE_HEAD_RADIUS);
     o7->m_isSolid = 0;
     o7->m_isActive = 0;
-    temp = lbl_8031E3C0;
+    temp = vPLAYER_COLL_SPHERE_HEAD_POS;
     {
         float z = temp.z;
         temp.z = -temp.y;
@@ -697,8 +709,8 @@ void CPlayerObject::InitializeCollisionSpheres() {
     o7->m_info.m_position = temp;
 
     CCollisionPart* o8 = m_collision.Get()->m_parts.m_first[8];
-    o8->SetRadius(lbl_8031E3F0);
-    o8->m_info.m_position = lbl_8031E3F4;
+    o8->SetRadius(fPLAYER_COLL_SPHERE_KNOCKEDBACK_RADIUS);
+    o8->m_info.m_position = vPLAYER_COLL_SPHERE_KNOCKEDBACK_POS;
     o8->m_isSolid = 0;
     o8->m_isActive = 0;
     unknown14460 = 0.0f;
@@ -815,7 +827,7 @@ void CPlayerObject::Setup() {
     InitializeInventory();
     float mass = Flags__6CLevelCFv(m_level) & 16 ? 12.0f : 40.0f;
     m_physics->m_maximumSpeed = mass;
-    m_physics->m_gravity = lbl_802A7A40;
+    m_physics->m_gravity = fPLAYER_GRAVITY_EFFECT;
     m_physics->m_friction = 1.0f;
     m_physics->m_elasticity = 0.0f;
     fn_801683AC(this, level);
@@ -898,8 +910,8 @@ void CPlayerObject::InitializePoleActorList() {
 extern "C" const char lbl_80279EC0[] = "JINX_MODEL.ATF";
   // of fn_8019331C, at the end of the file
 static inline CWallClimber* NewClimber(CLevel* level) {
-    return new CWallClimber(level, lbl_802A7A84, x_cos__Ff(lbl_802A7AC8 * 0.017453292f), 7, x_cos__Ff(lbl_802A7ACC * 0.017453292f), 1, x_cos__Ff(lbl_802A7AD0 * 0.017453292f), 4,
-                            x_cos__Ff(lbl_802A7AD4 * 0.017453292f));
+    return new CWallClimber(level, fPLAYER_HAND_COLLRADIUS, x_cos__Ff(fPLAYER_CLIMB_MIN_WALL_SLOPE_DEG * 0.017453292f), 7, x_cos__Ff(fPLAYER_CLIMB_MAX_WALL_SLOPE_DEG * 0.017453292f), 1, x_cos__Ff(fPLAYER_CLIMB_MIN_INSIDE_CORNER_DEG * 0.017453292f), 4,
+                            x_cos__Ff(fPLAYER_CLIMB_MAX_OUTSIDE_CORNER_DEG * 0.017453292f));
 }
 
 // 0x801683AC (376 bytes)
@@ -1503,8 +1515,6 @@ void CPlayerObject::AccelerateToDesiredHorizontalVelocity(float elapsed, float s
         SetComponent(EditVelocity(this), m_moveDirection, current - step);
     }
 }
-extern "C" { extern const float lbl_802A7A54; }
-extern "C" { extern const float lbl_802A7B0C; }
 
 // 0x80169F58 (268 bytes)
 float CPlayerObject::CurrentMaxHorizontalVelocity() const {
@@ -1525,13 +1535,13 @@ float CPlayerObject::CurrentMaxHorizontalVelocity() const {
     }
 
     float result = m_parameters.m_run.fDecelerateFromFullRunTime;
-    if (m_timeSinceLanding < lbl_802A7A50)
+    if (m_timeSinceLanding < fPLAYER_TIME_AFTER_LANDING_INCREASED_DECELERATION)
     {
         bool bothZero =
             m_stickX == 0.0f
             && m_stickY == 0.0f;
         if (!bothZero)
-            result = lbl_802A7A54;
+            result = fPLAYER_DECELERATION_AFTER_LANDING;
     }
 
     CActorMode* region2 = m_mode.Get();
@@ -1541,7 +1551,7 @@ float CPlayerObject::CurrentMaxHorizontalVelocity() const {
     if (regionId2 == 25)
     {
         float limit = m_horizontalSpeed;
-        result = lbl_802A7B0C;
+        result = fPLAYER_CROUCHED_SKID_DECELERATE_TIME;
         float speed = m_parameters.m_run.fMaxHVelocityRun;
         if (limit > speed)
             result = result * 0.25f;
@@ -2306,7 +2316,7 @@ extern "C" void fn_801986F0(CPlayerObject* self, float elapsed);
 void CPlayerObject::SkidAdvance(CActor& actor, float time) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
 
-    if (self->m_timeSinceLanding < lbl_802A7A50)
+    if (self->m_timeSinceLanding < fPLAYER_TIME_AFTER_LANDING_INCREASED_DECELERATION)
         self->m_physics->m_friction =
             1.0f;
 
@@ -2537,7 +2547,7 @@ void CPlayerObject::FirstPersonWaterAdvance(CActor& actor, float elapsed) {
     vector3 eye(0.0f, 0.0f, forward);
     RotateX(eye, self->m_lookPitch);
     RotateY(eye, rotations.y);
-    eye += lbl_8031E3C0;
+    eye += vPLAYER_COLL_SPHERE_HEAD_POS;
     eye += PositionOf(self);
     SetEye(self, eye);
     if (_g_JinxedGame->unknown304) {
@@ -4631,7 +4641,7 @@ void CPlayerObject::WallSneakIdleAdvance(CActor& actor, float) {
         }
     }
     vector3 position = self->m_position;
-    position.y += lbl_8031E3C0.y;
+    position.y += vPLAYER_COLL_SPHERE_HEAD_POS.y;
     vector3 movement = self->BackwardInWorld();
     SetLength(movement, 0.75f);
     CCollision hit;
@@ -4657,7 +4667,7 @@ void CPlayerObject::WallSneakMoveAdvance(CActor& actor, float elapsed) {
         direction = Cross(normal, up);
     }
     vector3 start = PositionOf(self);
-    start.y += lbl_8031E3C0.y;
+    start.y += vPLAYER_COLL_SPHERE_HEAD_POS.y;
     vector3 backward = self->BackwardInWorld();
     Resize(backward, 2.0f);
     vector3 step = direction;
@@ -4668,7 +4678,7 @@ void CPlayerObject::WallSneakMoveAdvance(CActor& actor, float elapsed) {
         return;
     }
     vector3 ahead = PositionOf(self);
-    ahead.y += lbl_8031E3C0.y;
+    ahead.y += vPLAYER_COLL_SPHERE_HEAD_POS.y;
     backward = direction;
     Resize(backward, 0.5f);
     CCollision hit;
@@ -4708,7 +4718,7 @@ void CPlayerObject::WallSneakMoveAdvance(CActor& actor, float elapsed) {
 void CPlayerObject::WallSneakPeekAdvance(CActor& actor, float) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     vector3 position = self->m_position;
-    position.y += lbl_8031E3C0.y;
+    position.y += vPLAYER_COLL_SPHERE_HEAD_POS.y;
     vector3 movement = self->BackwardInWorld();
     Resize(movement, 1.5f);
     if (!fn_80197160(self, position, movement, self->m_wall)) {
@@ -4778,14 +4788,13 @@ int CPlayerObject::MovePlayerWhileShimmyingOrClimbing(vector3 target, float dist
     SetPosition(start);
     return 0;
 }
-extern "C" { extern const float lbl_802A7A78; }
 
 // 0x80174920 (656 bytes)
 extern "C" void fn_80174920(CPlayerObject* self) {
     radian3 rotations;
     vector3 edge = Right(&Grip(self)) - Left(&Grip(self));
     float angle;
-    if (edge.LengthSquared() < lbl_802A7A78 * lbl_802A7A78) {
+    if (edge.LengthSquared() < fPLAYER_MIN_USEFUL_HAND_SEPARATION_ON_LEDGE * fPLAYER_MIN_USEFUL_HAND_SEPARATION_ON_LEDGE) {
         angle = Rotations(self).y;
     } else {
         angle = x_atan2__Fff(edge.x, edge.z);
@@ -4959,7 +4968,6 @@ void CPlayerObject::GetClimbState() {
     unknown2564 = diff.Length();
 }
 extern "C" const float lbl_8027A49C[] = {0.0f, 0.01f, 0.05f};
-extern "C" { extern const float lbl_802A7A7C; }
 extern "C" { extern const vector3 lbl_8031ECF4; }
 extern "C" int Start__12CWallClimberFRC10CCollision(void*, const void*);
 extern "C" int Move__12CWallClimberFffRC7vector3(void*, float, float, const vector3&);
@@ -5001,7 +5009,7 @@ int CPlayerObject::GrabCliff(CActor* actor, const CCollision& collision, float h
     }
 
     int grabbed = 1;
-    float spread = lbl_802A7A7C * 0.5f;
+    float spread = fPLAYER_SHIMMY_INITIAL_HAND_SEPARATION * 0.5f;
     Move__12CWallClimberFffRC7vector3(m_leftClimber, -spread, 0.0f, lbl_8031ECF4);
     Move__12CWallClimberFffRC7vector3(m_rightClimber, spread, 0.0f, lbl_8031ECF4);
 
@@ -6106,7 +6114,7 @@ extern "C" vector3 SourcePosition__10CCollisionCFv(const CCollision*);
 int CPlayerObject::GoFromSwimmingToStanding() {
     int result = 0;
     vector3 dir;
-    const vector3* g = &lbl_8031E3A8;
+    const vector3* g = &vPLAYER_COLL_SPHERE_FEET_POS;
     vector3* d = &dir;
     float ny = g->y + 0.05f;
     dir.x = 0.0f;
@@ -6322,7 +6330,7 @@ static inline int GrabHit(CPlayerObject* self, const CSpaceProbe& probe) { retur
 // 0x80179684 (396 bytes)
 int CPlayerObject::AttemptCliffGrab() {
     if (!JinxCanStandHere(0.0f)) {
-        vector3 start = m_position + lbl_8031E3C0;
+        vector3 start = m_position + vPLAYER_COLL_SPHERE_HEAD_POS;
         vector3 movement = WorldDirection(vector3(0.0f, 0.0f, -(fPLAYER_COLL_SPHERE_HEAD_RADIUS * 2.0f)));
         CSpaceProbe probe(m_level, 0.1f, 3, vector3(1.0f, 0.0f, 0.0f), vector3(0.0f, 1.0f, 0.0f), vector3(0.0f, 0.0f, 1.0f));
         probe.PutAt(start);
@@ -6589,7 +6597,7 @@ int CPlayerObject::GroundClearanceToGlide() {
     a.x = zero;
     a.y = -m_parameters.m_stoneAndGlide.fGlidingMinGroundClearance;
     vector3* pa = &a;
-        float f12 = lbl_8031E3A8.y;
+        float f12 = vPLAYER_COLL_SPHERE_FEET_POS.y;
     const float* pDir = &m_position.x;
     CCollision* pCol = &col;
     pa->z = zero;
@@ -6762,7 +6770,7 @@ static inline const vector3& PositionOf(const CCollision* part) { return part->m
 int CPlayerObject::CheckForFeetHangingOverEdge(const CCollision& collision) const {
     float height = PositionOf(this).y - PositionOf(&collision).y;
     if (collision.m_targetEdge >= 0) {
-        if (height > Abs(lbl_8031E3A8.y)) {
+        if (height > Abs(vPLAYER_COLL_SPHERE_FEET_POS.y)) {
             vector3 difference = collision.m_contact.m_touchPoint;
             difference -= m_position;
             difference.y = 0.0f;
@@ -6860,7 +6868,7 @@ int CPlayerObject::CheckForGroundJustBelowFeet(CCollision& collision) {
             bool steep = IsSteep(ground.FaceNormal());
             if (!steep) {
                 vector3 position = SourcePosition__10CCollisionCFv(&ground);
-                position.y += Abs(lbl_8031E3A8.y);
+                position.y += Abs(vPLAYER_COLL_SPHERE_FEET_POS.y);
                 SetPosition(position);
                 collision = ground;
                 found = 1;
@@ -6890,7 +6898,7 @@ int CPlayerObject::WallInFrontOfPlayer(const CCollision& col) const {
     CCollision hit;
     const vector3& pos = m_position;
     vector3 start = pos;
-    float val = Abs(lbl_8031E3A8.y);
+    float val = Abs(vPLAYER_COLL_SPHERE_FEET_POS.y);
     float radius = fPLAYER_COLL_SPHERE_FEET_RADIUS;
     start.y = (start.y - (val + radius)) + (fPLAYER_MAX_STEP_HEIGHT + 0.05f);
 
@@ -7008,7 +7016,7 @@ int CPlayerObject::HandleFootSphereCollision(const CCollision& collision, float 
     if (ModeOf(this) == 33 || ModeOf(this) == 34 || ModeOf(this) == 35) {
         ZeroPitchAndRoll();
         vector3 position = collision.m_contact.m_touchPoint;
-        position.y += Abs(lbl_8031E3A8.y) + fPLAYER_COLL_SPHERE_FEET_RADIUS;
+        position.y += Abs(vPLAYER_COLL_SPHERE_FEET_POS.y) + fPLAYER_COLL_SPHERE_FEET_RADIUS;
         SetPosition(position);
         SetMode(129);
         m_powerup = 0;
@@ -7236,7 +7244,7 @@ int CPlayerObject::FeelAboutForWallGrabSuitability(const CCollision& collision) 
     Negate(direction);
     Resize(direction, 0.75f);
     float radius = 0.0f;
-    start = lbl_8031E3C0;
+    start = vPLAYER_COLL_SPHERE_HEAD_POS;
     start += PositionOf(this);
     if (!m_level->FindClosestBlockingCollisionFromSphere(hit, this, 3, start, direction, radius)) {
         return 0;
@@ -7253,7 +7261,7 @@ int CPlayerObject::FeelAboutForWallGrabSuitability(const CCollision& collision) 
     if (!m_level->FindClosestBlockingCollisionFromSphere(hit, this, 3, start, direction, radius)) {
         return 0;
     }
-    start = lbl_8031E3A8;
+    start = vPLAYER_COLL_SPHERE_FEET_POS;
     start += PositionOf(this);
     if (!m_level->FindClosestBlockingCollisionFromSphere(hit, this, 3, start, direction, radius)) {
         return 0;
@@ -7349,7 +7357,7 @@ int CPlayerObject::ShouldGoToWallSneak(CCollision& collision, const CActor& othe
         (HasCategory(&other, 2) || HasCategory(&other, 256)) && !HasOtherKind(&other, 4) && unknown1980 == 0) {
         if (PlayerFacingWall(Normal(&collision), 0.17453292f)) {
             vector3 start = PositionOf(this);
-            start.y += lbl_8031E3C0.y;
+            start.y += vPLAYER_COLL_SPHERE_HEAD_POS.y;
             vector3 forward = ForwardInWorld();
             Resize(forward, 0.75f);
             if (FindWall(this, collision, start, forward, 0.0f)) {
@@ -8956,7 +8964,7 @@ void CPlayerObject::UpdateWalkAnimPair() {
 // 0x80181D9C (304 bytes)
 int CPlayerObject::CanStandFromCrouch() {
     CCollision hit;
-    vector3 delta = lbl_8031E3C0 - vPLAYER_COLL_SPHERE_MIDDLE_POS;
+    vector3 delta = vPLAYER_COLL_SPHERE_HEAD_POS - vPLAYER_COLL_SPHERE_MIDDLE_POS;
     int blocked = m_level->FindClosestBlockingCollisionFromSphere(hit, this, 2, m_position, delta, fPLAYER_COLL_SPHERE_HEAD_RADIUS);
     if (blocked) {
         vector3 back = BackwardInWorld();
@@ -9547,7 +9555,7 @@ int CPlayerObject::GetRandomIdleTwitchAnimMode() {
 
     return result;
 }
-static inline float BottomOffset() { return Abs(lbl_8031E3A8.y) + fPLAYER_COLL_SPHERE_FEET_RADIUS; }
+static inline float BottomOffset() { return Abs(vPLAYER_COLL_SPHERE_FEET_POS.y) + fPLAYER_COLL_SPHERE_FEET_RADIUS; }
 static inline bool MayTouch(const CActor* a, const CActor* b) {
     return IsCollidable(a) && IsCollidable(b) && (HasCategory(a, b->m_ignores) || HasCategory(b, a->m_ignores)) && !HasCategory(a, b->m_alsoIgnores) && !HasCategory(b, a->m_alsoIgnores);
 }
@@ -9760,7 +9768,7 @@ void CPlayerObject::SnapToNearbyGround() {
     CLevel* level = m_level;
     if (level->FindClosestBlockingCollisionFromSphere(*col, this, 3, m_position, *pDir, radius) != 0) {
         posFrame.pos = col->m_contact.m_touchPoint;
-        const float* pA = &lbl_8031E3A8.y;
+        const float* pA = &vPLAYER_COLL_SPHERE_FEET_POS.y;
         float a = *pA;
         if (a < radius) {
             a = -a;
@@ -9794,8 +9802,8 @@ void CPlayerObject::ManageSinkingIntoGroundState() {
             FloatBlend__FffRffi(height, -0.05f, blended, 0.08f, 1);
             part->m_info.m_position.y = blended;
         }
-    } else if (height > lbl_8031E3A8.y) {
-        part->m_info.m_position = lbl_8031E3A8;
+    } else if (height > vPLAYER_COLL_SPHERE_FEET_POS.y) {
+        part->m_info.m_position = vPLAYER_COLL_SPHERE_FEET_POS;
     }
 }
 
@@ -10219,7 +10227,7 @@ const matrix4* CPlayerObject::ClimbingLegsBoneCallBack(const matrix4*, const mat
     player->m_boneMatrix = MultiplyAffine(*b, player->m_boneMatrix);
     return &player->m_boneMatrix;
 }
-static inline void MoveTo(CPlayerObject* self, vector3 position) { self->MovePlayerWhileShimmyingOrClimbing(position, lbl_802A7AD8); }
+static inline void MoveTo(CPlayerObject* self, vector3 position) { self->MovePlayerWhileShimmyingOrClimbing(position, fPLAYER_CLIMB_MOVE_TEST_WALL_CLEARANCE); }
 
 // 0x80187820 (364 bytes)
 void CPlayerObject::ClimbIdleAdvance(CActor& actor, float) {
@@ -10334,7 +10342,7 @@ static inline CWallClimber*& ClimberOf(CPlayerObject* self) {
 static inline void Hang(CPlayerObject* self) { self->SetPosition(fn_8017416C(self)); }
 static inline int MovesToGrip(CPlayerObject* self) {
     vector3 place = self->GetPositionBetweenClimbers();
-    return self->MovePlayerWhileShimmyingOrClimbing(place, lbl_802A7AD8);
+    return self->MovePlayerWhileShimmyingOrClimbing(place, fPLAYER_CLIMB_MOVE_TEST_WALL_CLEARANCE);
 }
 
 // 0x80187A78 (1980 bytes)
@@ -10956,7 +10964,7 @@ extern "C" void fn_8018988C(CPlayerObject* self, float elapsed) {
     vector3 eye(0.0f, 0.0f, forward);
     RotateX(eye, self->m_lookPitch);
     RotateY(eye, rotations.y);
-    eye += lbl_8031E3C0;
+    eye += vPLAYER_COLL_SPHERE_HEAD_POS;
     eye += PositionOf(self);
     if (_g_JinxedGame->unknown304) {
         color color(255, 0, 255, 255);
@@ -11711,7 +11719,7 @@ Unread lbl_8031D140;
 Counter lbl_8031D144;
 LineSet lbl_8031D148;
 // The mode, the gravity, the friction, an unknown value, and the setting with the highest speed
-#define Gravity lbl_802A7A40
+#define Gravity fPLAYER_GRAVITY_EFFECT
 #define SPEED(setting) &g_PlayerParameters.setting
 PlayerModeDataStruct lbl_8031D470[194] = {
     { 1, Gravity, 1.0f, 0.0f, SPEED(m_run.fMaxHVelocityRun) },
@@ -12843,7 +12851,7 @@ inline void CPlayerObject::FlareKickAdvance(CActor& actor, float elapsed) {
     CPlayerObject* self = static_cast<CPlayerObject*>(&actor);
     self->CalculateAirborneMovement(elapsed, 0);
     if (VelocityOf(self).y <= lbl_8027CD88) {
-        self->m_physics->m_gravity = lbl_802A7A40;
+        self->m_physics->m_gravity = fPLAYER_GRAVITY_EFFECT;
     }
     if (self->unknown2612) {
         if (self->unknown2124) {
@@ -13670,7 +13678,7 @@ inline void CPlayerObject::SmartBombExit(CActor& actor) {
 // 0x801966B8 (104 bytes)
 extern "C" inline void fn_801966B8(CPlayerObject* self) {
     vector3 movement = fn_8017416C(self);
-    self->MovePlayerWhileShimmyingOrClimbing(movement, lbl_802A7A9C);
+    self->MovePlayerWhileShimmyingOrClimbing(movement, fPLAYER_SHIMMY_MOVE_TEST_WALL_CLEARANCE);
 }
 
 // 0x80196720 (68 bytes)
@@ -13948,7 +13956,7 @@ extern "C" const float lbl_8027CE9C;
 // 0x80196D34 (44 bytes)
   // 0
 inline float CPlayerObject::DistanceFromRootToBottomOfFeet() const {
-    float f = lbl_8031E3A8.y;
+    float f = vPLAYER_COLL_SPHERE_FEET_POS.y;
     if (f < lbl_8027CE9C) {
         f = -f;
     }
@@ -13995,7 +14003,7 @@ inline const PlayerModeDataStruct* CPlayerObject::GetModeData(eMascotAIMode id) 
 // 0x80196F14 (104 bytes)
 inline void CPlayerObject::SetModeData(const PlayerModeDataStruct* param) {
     if (m_powerup == 2) {
-        fn_80197548(this, lbl_802A7A40 * m_parameters.m_stoneAndGlide.fStoneGravityScale);
+        fn_80197548(this, fPLAYER_GRAVITY_EFFECT * m_parameters.m_stoneAndGlide.fStoneGravityScale);
     } else {
         fn_80197548(this, param->m_gravity);
     }
@@ -14140,8 +14148,6 @@ inline void CPlayerObject::SetNoise(float noise) {
 inline void CPlayerObject::AddNoise(float noise) {
     unknown2216 = x_std::max(noise, unknown2216);
 }
-extern "C" { extern float lbl_802A7B10; }
-extern "C" { extern float lbl_802A7B14; }
 
 // 0x801972C8 (112 bytes)
 inline int CPlayerObject::CheckForCarriedActorDisappearing() {
@@ -14165,8 +14171,8 @@ inline int CPlayerObject::ActorProximityAllowsActivation(const CActor& actor) co
     d->x -= base->x;
     d->y -= base->y;
     d->z -= base->z;
-    if (x_sqrt__Ff(d->x * d->x + d->y * d->y + d->z * d->z) < lbl_802A7B10)
-        if (YawTo(actor) < lbl_802A7B14) return 1;
+    if (x_sqrt__Ff(d->x * d->x + d->y * d->y + d->z * d->z) < fPLAYER_MAX_ACTOR_ACTIVATE_DISTANCE)
+        if (YawTo(actor) < rPLAYER_MAX_ACTOR_ACTIVATE_YAW_DIFFERENCE) return 1;
     return 0;
 }
 
@@ -15343,4 +15349,78 @@ inline int CPlayerObject::CanPickUp(const CActor& other) const {
         }
     }
     return ret;
+}
+
+// The settings of the player. The names are from the PS2 build; it has them in the same order. Nothing reads those with an address for a name.
+extern "C" {
+float fPLAYER_COLL_SPHERE_FEET_RADIUS = 0.3f;
+float fPLAYER_COLL_SPHERE_MIDDLE_RADIUS = 0.3f;
+float fPLAYER_COLL_SPHERE_HEAD_RADIUS = 0.3f;
+float fPLAYER_COLL_SPHERE_GRABTEST_RADIUS = 0.75f;
+float lbl_802A7A30 = 0.4f;  // unread
+float lbl_802A7A34 = 0.72f;  // unread
+float fPLAYER_COLL_SPHERE_CROUCHEDMID_RADIUS = 0.3f;
+float fPLAYER_MAX_STEP_HEIGHT = 0.36f;
+float fPLAYER_GRAVITY_EFFECT = 2.85f;
+float fPLAYER_MIN_WALL_SLOPE = 0.7853982f;
+float fPLAYER_MIN_GRAB_WALL_SLOPE = 80.0f;
+float lbl_802A7A4C = 1.0f;  // unread
+float fPLAYER_TIME_AFTER_LANDING_INCREASED_DECELERATION = 0.25f;
+float fPLAYER_DECELERATION_AFTER_LANDING = 0.075f;
+float lbl_802A7A58 = 25.0f;  // unread
+float lbl_802A7A5C = 0.7853982f;  // unread
+float lbl_802A7A60 = 3.0f;  // unread
+int lbl_802A7A64 = 150;  // unread
+int lbl_802A7A68 = 15;  // unread
+float lbl_802A7A6C = 0.5f;  // unread
+float lbl_802A7A70 = 0.005f;  // unread
+float lbl_802A7A74 = 3.0f;  // unread
+float fPLAYER_MIN_USEFUL_HAND_SEPARATION_ON_LEDGE = 0.1f;
+float fPLAYER_SHIMMY_INITIAL_HAND_SEPARATION = 0.5f;
+float lbl_802A7A80 = 4.0f;  // unread
+float fPLAYER_HAND_COLLRADIUS = 0.1f;
+float lbl_802A7A88 = 30.0f;  // unread
+float lbl_802A7A8C = 45.0f;  // unread
+float lbl_802A7A90 = 275.0f;  // unread
+float lbl_802A7A94 = 30.0f;  // unread
+float lbl_802A7A98 = 1.8f;  // unread
+float fPLAYER_SHIMMY_MOVE_TEST_WALL_CLEARANCE = 0.25f;
+float fPLAYER_CLIMBING_LEAP_FALL_DELAY = 0.3f;
+float fPLAYER_RELATIVE_MIDPOINT_BLEND_RATE = 0.1f;
+float fPLAYER_CLIMB_DOWN_VELOCITY = -3.7f;
+float fPLAYER_MONKEYBAR_GRAB_LENGTH = 0.8f;
+float fPLAYER_MONKEYBAR_PROBE_LENGTH = 2.5f;
+float lbl_802A7AB4 = -0.85f;  // unread
+float fPLAYER_MONKEYBAR_Y_DANGLE_OFFSET = 0.8f;
+float fPLAYER_MONKEYBAR_FORWARD_VELOCITY = -5.0f;
+float fPLAYER_CLIMBING_REGRAB_DELAY = 0.5f;
+float lbl_802A7AC4 = 1.0f;  // unread
+float fPLAYER_CLIMB_MIN_WALL_SLOPE_DEG = 85.0f;
+float fPLAYER_CLIMB_MAX_WALL_SLOPE_DEG = 185.0f;
+float fPLAYER_CLIMB_MIN_INSIDE_CORNER_DEG = 70.0f;
+float fPLAYER_CLIMB_MAX_OUTSIDE_CORNER_DEG = 330.0f;
+float fPLAYER_CLIMB_MOVE_TEST_WALL_CLEARANCE = 0.4f;
+float lbl_802A7ADC = 3.0f;  // unread
+float lbl_802A7AE0 = 0.0f;  // unread
+float lbl_802A7AE4 = 45.0f;  // unread
+float lbl_802A7AE8 = 45.0f;  // unread
+float lbl_802A7AEC = 225.0f;  // unread
+float lbl_802A7AF0 = 0.5f;  // unread
+float lbl_802A7AF4 = 30.0f;  // unread
+float fPLAYER_TO_POLE_COLLISION_RADIUS = 0.75f;
+float fPLAYER_POLE_CLIMB_HAND_SPEED_PER_SECOND = 3.0f;
+float lbl_802A7B00 = 1.0f;  // unread
+float fPLAYER_POLE_CLIMB_TURN_DEGS_PER_SECOND = 360.0f;
+float lbl_802A7B08 = 3.0f;  // unread
+float fPLAYER_CROUCHED_SKID_DECELERATE_TIME = 1.0f;
+float fPLAYER_MAX_ACTOR_ACTIVATE_DISTANCE = 3.0f;
+float rPLAYER_MAX_ACTOR_ACTIVATE_YAW_DIFFERENCE = 0.7853982f;
+float lbl_802A7B18 = -16.0f;  // unread
+float lbl_802A7B1C = 0.2617994f;  // unread
+float lbl_802A7B20 = 90.0f;  // unread
+float lbl_802A7B24 = 60.0f;  // unread
+float lbl_802A7B28 = 80.0f;  // unread
+float lbl_802A7B2C = 100.0f;  // unread
+float lbl_802A7B30 = 90.0f;  // unread
+float lbl_802A7B34 = 200.0f;  // unread
 }

@@ -27,7 +27,7 @@ struct DebugOptions {
 };
 
 extern "C" {
-extern DebugOptions lbl_8030A908;
+extern DebugOptions Show__13DebugSettings;
 SpriteIterator begin__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(SpriteList*);
 SpriteIterator end__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(SpriteList*);
 SpriteIterator erase__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__FQ35x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__8iterator(SpriteList*, SpriteIterator);
@@ -39,7 +39,7 @@ void fn_80208EF4(CHUD*);
 
 // 0x80208C54: Render
 void Render__4CHUDFv(CHUD* self) {
-    if (self->IsVisible() && lbl_8030A908.showHud && (!self->camera || self->level->m_renderCamera == self->camera)) {
+    if (self->IsVisible() && Show__13DebugSettings.showHud && (!self->camera || self->level->m_renderCamera == self->camera)) {
         SpriteIterator it;
         for (it = begin__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(self->Sprites()); it != end__Q25x_std60list_P13CScreenSprite_Q25x_std27allocator_P13CScreenSprite__Fv(self->Sprites()); ++it)
             (*it)->Render();

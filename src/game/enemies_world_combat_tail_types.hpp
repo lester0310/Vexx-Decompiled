@@ -287,7 +287,7 @@ void* __nwa__FUiPCci(uint);
 void ignore_arena_count__FRCUi(const uint&);
 extern int (*_STDIO_Open)(const char* name, const char* mode);
 extern int (*_STDIO_Seek)(int file, int offset, int origin);
-extern int (*lbl_802A6738)(int file, void* to, int size);       // _STDIO_Read
+extern int (*_STDIO_Read)(int file, void* to, int size);       // _STDIO_Read
 extern int (*_STDIO_Close)(int file);
 extern void (*_STDIO_Synchronize)();                                  // called before each movie frame
 void fn_80013FC4(int, float);

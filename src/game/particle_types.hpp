@@ -691,11 +691,11 @@ struct CStatCounter {
 
     void Add() { ++m_Count; }
 };
-extern CStatCounter g_AdvancedPriority0 __asm__("lbl_8030A760");
-extern CStatCounter g_AdvancedPriority1 __asm__("lbl_8030A788");
-extern CStatCounter g_AdvancedPriority2 __asm__("lbl_8030A7B0");
-extern CStatCounter g_AdvancedPriority3 __asm__("lbl_8030A7D8");
-extern CStatCounter g_AdvancedPriority4 __asm__("lbl_8030A800");
+extern CStatCounter g_AdvancedPriority0 __asm__("ParticlePriority0__18DebugEventCounters");
+extern CStatCounter g_AdvancedPriority1 __asm__("ParticlePriority1__18DebugEventCounters");
+extern CStatCounter g_AdvancedPriority2 __asm__("ParticlePriority2__18DebugEventCounters");
+extern CStatCounter g_AdvancedPriority3 __asm__("ParticlePriority3__18DebugEventCounters");
+extern CStatCounter g_AdvancedPriority4 __asm__("ParticlePriority4__18DebugEventCounters");
 extern int g_SwooshesDisabled __asm__("g_CalculatingAutoBounds");
 extern CParticle* g_pLastBounced __asm__("lbl_80308254");
 inline float NoBounceTime() { return -1.0f; }

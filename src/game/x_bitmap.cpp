@@ -78,7 +78,7 @@ extern const PixelFormatInfo s_Format__8x_bitmap[] = {
 
 extern "C" {
 extern void __builtin_delete(void*);
-extern int (*lbl_802A6738)(void*, void*, int);
+extern int (*_STDIO_Read)(void*, void*, int);
 extern void* x_memcpy_pointer(void*, void*, int);
 extern void x_memset__FPvii(void*, int, int);
 }
@@ -1235,14 +1235,14 @@ static inline void* bitmap_alloc(int size) {
 }
 
 // 0x801346F8 (184 bytes): fn_801346F8 — x_bitmap::Load: read 32-byte header
-// via lbl_802A6738, allocate and read pixel buffer (+4/+8) and optional clut
+// via _STDIO_Read, allocate and read pixel buffer (+4/+8) and optional clut
 // buffer (+0/+12).
 int fn_801346F8(void* self, void* file) {
     BitmapFile* bitmap = (BitmapFile*)self;
-    lbl_802A6738(file, bitmap, 32);
-    lbl_802A6738(file, bitmap->pixels = bitmap_alloc(bitmap->pixelSize), bitmap->pixelSize);
+    _STDIO_Read(file, bitmap, 32);
+    _STDIO_Read(file, bitmap->pixels = bitmap_alloc(bitmap->pixelSize), bitmap->pixelSize);
     if (bitmap->clutSize > 0) {
-        lbl_802A6738(file, bitmap->clut = bitmap_alloc(bitmap->clutSize), bitmap->clutSize);
+        _STDIO_Read(file, bitmap->clut = bitmap_alloc(bitmap->clutSize), bitmap->clutSize);
     }
     return 1;
 }

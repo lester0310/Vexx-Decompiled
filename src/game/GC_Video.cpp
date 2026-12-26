@@ -2,6 +2,28 @@
 
 #include "game/GC_Video.hpp"
 
+extern "C" {
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+f32 s_GlobalAlpha __attribute__((aligned(8))) = 1.3f;
+s32 s_MaxRasterTime = 0;
+s32 _g_GCN_ENG_SetAlphaBlendEnable = 0;
+void* s_pVideoAllocation = 0;
+void* s_pEngineFrameBuffer1 = 0;
+void* s_pEngineFrameBuffer2 = 0;
+void* s_pEngineCurrentBuffer = 0;
+void* s_pDefaultFifo = 0;
+GXFifoObj* s_pDefaultFifoObj = 0;
+GXRenderModeObj* s_pEngineRenderMode = 0;
+// PAL, 640 by 480, interlaced
+GXRenderModeObj s_EngineRenderMode = {
+    4, 640, 480, 480, 40, 47, 640, 480, 0, 1, 0, 0,
+    {{6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}, {6, 6}},
+    {4, 8, 12, 16, 12, 8, 4}
+};
+xbool s_bTextureCopyFiltering = 1;
+xbool s_bClearEFB = 0;
+}
+
 struct GXColor {
     u8 r, g, b, a;
 };
@@ -140,34 +162,35 @@ static inline void ShowSkipText(void)
 // waits for the interval, unless frames have been short for three seconds.
 void VIDEO_DampenFrameRate__Fv(void)
 {
-    if (s_LastFlipTime != -1.0)
+    static f64 s_FrameBeginTime = -1.0;
+    if (s_FrameBeginTime != -1.0)
     {
         f64 now = x_GetTime();
-        f64 elapsed = now - s_LastFlipTime;
+        f64 elapsed = now - s_FrameBeginTime;
         if (elapsed > s_FrameTiming.frameInterval + 0.008 && elapsed < 0.042)
         {
             s_FrameTiming.frameInterval = elapsed;
-            s_FrameTiming.lastAdjustmentTime = s_LastFlipTime;
+            s_FrameTiming.lastAdjustmentTime = s_FrameBeginTime;
         }
         else if (elapsed < s_FrameTiming.frameInterval - 0.008)
         {
             if (now - s_FrameTiming.lastAdjustmentTime >= 3.0)
             {
                 s_FrameTiming.frameInterval = elapsed;
-                s_FrameTiming.lastAdjustmentTime = s_LastFlipTime;
+                s_FrameTiming.lastAdjustmentTime = s_FrameBeginTime;
             }
             else
             {
-                while (x_GetTime() - s_LastFlipTime < s_FrameTiming.frameInterval - 0.008)
+                while (x_GetTime() - s_FrameBeginTime < s_FrameTiming.frameInterval - 0.008)
                     VIWaitForRetrace();
             }
         }
         else
         {
-            s_FrameTiming.lastAdjustmentTime = s_LastFlipTime;
+            s_FrameTiming.lastAdjustmentTime = s_FrameBeginTime;
         }
     }
-    s_LastFlipTime = x_GetTime();
+    s_FrameBeginTime = x_GetTime();
 }
 
 // 0x8000C5B8: copy the frame out, show it and start the next one
