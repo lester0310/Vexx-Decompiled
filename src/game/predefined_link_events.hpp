@@ -337,7 +337,7 @@ public:
     virtual void Apply(CParticle* particle) const;
     virtual int ParseProperty(CTextFileParser& parser);
     void DoApply(CSounds* sounds, CLevel* level, CActor* actor) const;
-    static int m_TotalSoundEvents[2];  // now, and the highest number
+    static CActor::CTotalCount m_TotalSoundEvents;
 
     unsigned int m_placement;  // 44: property "F"
     unsigned int m_actions;    // 48: property "A"

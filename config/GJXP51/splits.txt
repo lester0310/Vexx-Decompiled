@@ -609,21 +609,10 @@ game/PredefinedLinkConditionals.cpp:
 	.text       start:0x8005F2A0 end:0x800614B8
 	.rodata     start:0x8025CEF0 end:0x8025D470
 
-game/link_events_front.cpp:
-	.text       start:0x800614B8 end:0x80063790
-	.rodata     start:0x8025D470 end:0x8025DFB8
-
-game/scene_particles_link_events_suite.cpp:
-	.text       start:0x80063790 end:0x8006AFA8
-	.rodata     start:0x8025DFB8 end:0x80260620
-
-game/link_events_tail.cpp:
-	.text       start:0x8006AFA8 end:0x8006C578
-	.rodata     start:0x8026068C end:0x802606B4
-
-game/link_events_part2.cpp:
-	.text       start:0x8006C578 end:0x800708D8
-	.rodata     start:0x802606B4 end:0x8026073C
+game/PredefinedLinkEvents.cpp:
+	.text       start:0x800614B8 end:0x800708D8
+	.rodata     start:0x8025D470 end:0x80260750
+	.bss        start:0x803078F4 end:0x803078FC
 
 game/AmbientVolumeManager.cpp:
 	.text       start:0x800708D8 end:0x80070C98

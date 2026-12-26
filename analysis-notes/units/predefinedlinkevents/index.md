@@ -1,7 +1,8 @@
-# PredefinedLinkEvents (plan)
+# PredefinedLinkEvents
 
-- **Now:** `link_events_front` (10 functions), `scene_particles_link_events_suite` (44), `link_events_tail` (92), `link_events_part2` (162); 0x800614B8-0x800708D8, `.rodata` 0x8025D470-0x8026073C
-- **Goal:** one file, as in the PS2 build, on the real classes
+- **State:** one file since 2026-12-26, 308/308 exact; 0x800614B8-0x800708D8, `.rodata` 0x8025D470-0x80260750, `.bss` 0x803078F4 (8 bytes)
+- **Open:** the texts are labels in the order of retail, each with a second name for the functions. In the original they were literals in the functions of the classes; a
+  form with the inline functions at their first place would need no labels
 
 ## How to do it
 
@@ -24,3 +25,5 @@
   `bool` helper; `iterator it = list.begin()` with its declaration. Original bug: `CLinkEventToChangeHistoryItem::Apply(CParticle*)` (0x8006697C) passes an `x_std::string` object to `%s`; it works because the object is only the pointer.
 - 2026-12-26: `link_events_tail` (92/92) and `link_events_part2` (162/162) are on the same classes, `main.dol` equal. Constructors are plain C++ now (the compiler makes the strings and the method table). `CLinkEventToSpawnActor` clears its
   vectors with `x = y = z = 0` in one function, not through a value argument. `RemoveMemoryUnitCallbacks` compares a level, not an event.
+- 2026-12-26: joined with `runs/joins-tools/ple_join.py`. `.text` and `.rodata` had the size of retail at once, except for texts that the compiler copied (known value, used in a function: second name with `__asm__`). `"<finger>"` and the degrees
+  factor are `static const` values of the file (the compiler puts them last). `m_TotalSoundEvents` is a `CActor::CTotalCount`; its constructor gives fn_8006AFA8 and fn_800708AC.
