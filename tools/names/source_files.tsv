@@ -202,8 +202,8 @@ Yabu.cpp	PS2	0x10c330	0x801b5d88	0x801c11b0	112	365	join	74 either, 23 needs, 15
 BlastBug.cpp	PS2	0x117330	0x801c11b0	0x801c27f4	6	27	join	6 needs	enemies_electricute_update.cpp enemies_electricute_join.cpp enemies_electricute_discharge.cpp enemies_electricute_attack.cpp enemies_electricute_constants.cpp enemies_electricute_modes.cpp
 BoulderDasher.cpp	class	0x118b90	0x801c27f4	0x801c3410	1	42	done	1 needs	BoulderDasher.cpp
 Creature.cpp	PS2	0x119820	0x801c3410	0x801cf960	13	253	join	11 needs, 1 refuses, 1 either	enemies_creature_mode_speeds.cpp enemies_creature_mode_times.cpp enemies_creature_update.cpp enemies_creature_mode_choice.cpp enemies_creature_turning.cpp enemies_creature_movement.cpp ...
-CreatureAnimationOverlays.cpp	class	0x125d30	0x801cf960	0x801cfdd4	1	8	split first	1 needs	enemies_projectile_throw.cpp
-Flemblossom2.cpp	class	0x125ed0	0x801cfdd4	0x801d0618	4	22	join	4 needs	enemies_facing_attack.cpp enemies_straight_projectile.cpp enemies_projectile_step.cpp enemies_facing_modes.cpp
+CreatureAnimationOverlays.cpp	class	0x125d30	0x801cf960	0x801cfb68	1	6	split first	1 needs	enemies_projectile_throw.cpp
+Flemblossom.cpp	class	0x125ed0	0x801cfb68	0x801d0618	1	24	done	1 needs	Flemblossom.cpp
 Flopper.cpp	class	0x126a10	0x801d0618	0x801d1b88	1	51	done	1 needs	Flopper.cpp
 Flymbee.cpp	PS2	0x127e20	0x801d1b88	0x801d3288	1	41	done	1 needs	Flymbee.cpp
 GeneralAi.cpp	read	0x1294d0	0x801d3288	0x801d3f34	2	7	join	2 needs	enemies_player_angle.cpp enemies_goobeast_head.cpp
@@ -214,9 +214,9 @@ Krunk.cpp	class	0x12c7d0	0x801d603c	0x801d6dd8	1	22	done	1 needs	Krunk.cpp
 Podling.cpp	PS2	0x12dc80	0x801d6f94	0x801d774c	2	26	join	2 needs	enemies_predator_types.cpp enemies_predator_path_start.cpp
 Puggle.cpp	class	0x12e320	0x801d774c	0x801d80f0	1	18	rename	1 needs	enemies_predator_path.cpp
 Rex.cpp	PS2	0x12ebe0	0x801d80f0	0x801da364	5	40	join	5 needs	enemies_predator_create.cpp enemies_predator_update.cpp enemies_predator_modes.cpp enemies_predator_path_choice.cpp enemies_watcher_update.cpp
-ShadowCreep.cpp	PS2	0x131430	0x801da364	0x801dc458	6	78	join	6 needs	enemies_rex_jump.cpp enemies_rex_search.cpp enemies_rex_attack.cpp enemies_rex_modes.cpp enemies_rex_waiting.cpp enemies_rex_hidden.cpp
-ShadowMinion.cpp	class	0x1331d0	0x801dc458	0x801dd5fc	3	55	join	3 needs	enemies_minion_update.cpp enemies_minion_attack.cpp enemies_minion_modes.cpp
-Shark.cpp	class	0x1341f0	0x801dd5fc	0x801de720	3	17	join	3 needs	enemies_looker_create.cpp enemies_looker_head.cpp enemies_looker_modes.cpp
+ShadowCreep.cpp	PS2	0x131430	0x801da364	0x801dc484	6	79	join	6 needs	enemies_rex_jump.cpp enemies_rex_search.cpp enemies_rex_attack.cpp enemies_rex_modes.cpp enemies_rex_waiting.cpp enemies_rex_hidden.cpp
+ShadowMinion.cpp	class	0x1331d0	0x801dc484	0x801dd5fc	1	54	done	1 needs	ShadowMinion.cpp
+Shark.cpp	class	0x1341f0	0x801dd5fc	0x801de720	1	17	done	1 needs	Shark.cpp
 Sliph.cpp	PS2	0x135580	0x801de720	0x801e0944	1	93	done	1 needs	Sliph.cpp
 Snuffle.cpp	class	0x1378b0	0x801e0944	0x801e10d0	1	21	done	1 needs	Snuffle.cpp
 TikTok.cpp	class	0x138100	0x801e10d0	0x801e17c4	1	23	done	1 needs	TikTok.cpp

@@ -1,0 +1,11 @@
+# Flemblossom
+
+- **Source:** `src/game/Flemblossom.cpp`. INFERRED: the file name, from the two classes.
+- **Range:** 0x801CFB68-0x801D0618, 24 functions; `.rodata` 0x802844A0-0x80284630
+- **Status:** Matching, 24/24
+
+## Attempts
+
+- 2026-12-25: joined from `enemies_facing_attack`, `enemies_straight_projectile`, `enemies_projectile_step`, `enemies_facing_modes` and the end of `enemies_projectile_throw` on the shared class of `creature_species.hpp`. No exception.
+  - One file for two classes. The large functions of `CFlemblossom1` and `CFlemblossom2` stand first, then the small ones of both, and there is only one set of header strings (0x802844A0).
+  - `CFlemblossom1::Update` is INFERRED from slot 2 of the method table; the PS2 build does not override it.

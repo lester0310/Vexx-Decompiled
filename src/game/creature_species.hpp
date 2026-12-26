@@ -157,15 +157,16 @@ class CFlemblossom1 : public CCreature {
 public:
     CFlemblossom1(const char* name, const char* className, const char* geometryFileName);
     virtual ~CFlemblossom1();
-    virtual int ParseProperty(CTextFileParser& parser);
-    virtual const CActorModeInfo* ModeTable() const;
-    virtual const CActorModeInfoList* ModeHierarchy() const;
     virtual void HandleSpawnedActor(CActor& projectile);
     virtual int EnterAttackOrNextBestMode();
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual void Update(float time);
     virtual void AdvanceAttackMode(float time);
     virtual void EnterDieMode();
 
-    void fn_801D0184(float time);  // slot 2, PS2: Update
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
 };
 
 // Attacks when it faces the player well enough.
@@ -174,16 +175,18 @@ public:
     CFlemblossom2(const char* name, const char* className, const char* geometryFileName);
     virtual ~CFlemblossom2();
     virtual void Update(float time);
-    virtual int ParseProperty(CTextFileParser& parser);
-    virtual void Setup();
+    virtual void HandleSpawnedActor(CActor& projectile);
     virtual const CActorModeInfo* ModeTable() const;
     virtual const CActorModeInfoList* ModeHierarchy() const;
-    virtual void HandleSpawnedActor(CActor& projectile);
-    virtual int EnterAlertOrNextBestMode();
-    virtual int EnterAttackOrNextBestMode();
+    virtual void Setup();
+    virtual int ParseProperty(CTextFileParser& parser);
     virtual int DoAttack();
     virtual void AdvanceAttackMode(float time);
+    virtual int EnterAlertOrNextBestMode();
+    virtual int EnterAttackOrNextBestMode();
     virtual void EnterDieMode();
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
 
     float m_maximumAngle;  // 1400: property "cfb2yaw"
     int m_canAttackNow;    // 1404
@@ -424,6 +427,109 @@ public:
     void EnterIgniteMode();
     void AdvanceIgniteMode(float time);
     void ExitIgniteMode();
+};
+
+class CShadowMinion : public CCreature {
+public:
+    CShadowMinion(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CShadowMinion();
+    virtual void Begin();
+    virtual void Update(float time);
+    virtual int TargetIsWithinAttackRange(float factor) const;
+    virtual int DoAttack();
+    virtual void EnterEvadeMode();
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual void End();
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual void HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage);
+    virtual void HandleBeingHurt();
+    virtual int BounceAndDamagePlayerOnCollision() const;
+    virtual int ShouldIgnoreObstacleHandling() const;
+    virtual int EnterRecoverOrNextBestMode();
+    virtual int DoIdle();
+    virtual void AdvanceIdleMode(float time);
+    virtual void EnterApproachMode();
+    virtual void AdvanceEvadeMode(float time);
+    virtual void ExitEvadeMode();
+    virtual int EnterAttackOrNextBestMode();
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    // The functions of the mode table
+    static void EnterIdleLook(CActor& actor);
+    static void AdvanceIdleLook(CActor& actor, float time);
+    static void ExitIdleLook(CActor& actor);
+    static void EnterSwingLow(CActor& actor);
+    static void AdvanceSwingLow(CActor& actor, float time);
+    static void ExitSwingLow(CActor& actor);
+    static void EnterSwingHigh(CActor& actor);
+    static void AdvanceSwingHigh(CActor& actor, float time);
+    static void ExitSwingHigh(CActor& actor);
+    static void EnterThrow(CActor& actor);
+    static void AdvanceThrow(CActor& actor, float time);
+    static void ExitThrow(CActor& actor);
+    static void EnterIdleAttack(CActor& actor);
+    static void AdvanceIdleAttack(CActor& actor, float time);
+    static void ExitIdleAttack(CActor& actor);
+
+    void EnterIdleLookMode();
+    void AdvanceIdleLookMode(float time);
+    void ExitIdleLookMode();
+    void EnterSwingLowMode();
+    void AdvanceSwingLowMode(float time);
+    void ExitSwingLowMode();
+    void EnterSwingHighMode();
+    void AdvanceSwingHighMode(float time);
+    void ExitSwingHighMode();
+    void EnterThrowMode();
+    void AdvanceThrowMode(float time);
+    void ExitThrowMode();
+    void EnableWeaponPlayerCollision();
+    void DisableWeaponPlayerCollision();
+    void EnterIdleAttackMode();
+    void AdvanceIdleAttackMode(float time);
+    void ExitIdleAttackMode();
+
+    float m_throwAlertTime;  // 1400: property "tad". INFERRED: the name
+};
+
+// The limits and the present angles of a head. INFERRED: the names
+struct CLookAngles {
+    float m_pitch, m_yaw, m_roll;
+    CLookAngles() {}
+    CLookAngles(float pitch, float yaw, float roll) : m_pitch(pitch), m_yaw(yaw), m_roll(roll) {}
+    void Set(float pitch, float yaw, float roll) { m_pitch = pitch; m_yaw = yaw; m_roll = roll; }
+};
+struct CLook {
+    CLookAngles m_lowest, m_highest, m_current;
+};
+
+class CShark : public CCreature {
+public:
+    CShark(const char* name, const char* className, const char* geometryFileName);
+    virtual ~CShark();
+    virtual void EnterRecoverMode();
+    virtual void AdvancePatrolMode(float time);
+    virtual const CActorModeInfo* ModeTable() const;
+    virtual const CActorModeInfoList* ModeHierarchy() const;
+    virtual void Update(float time);
+    virtual int ParseProperty(CTextFileParser& parser);
+    virtual void HandleAllResourcesLoaded(CGeometry* geometry);
+    virtual void HandleCollisionWithPlayer(CActor& player, const CCollision& collision);
+    virtual void TurnOnCollisionWithPlayer();
+    virtual void TurnOffCollisionWithPlayer(float time);
+    virtual void EnterModeAfterCollisionWithPlayer(CActor& player);
+    virtual int EnterRecoverOrNextBestMode();
+    virtual void AdvanceRecoverMode(float time);
+    virtual void AdvanceDieMode(float time);
+
+    static CActor* Make(const char* name, const char* className, const char* geometryFileName);
+
+    static const matrix4* HeadTrackCallBack(const matrix4* m1, const matrix4* m2, const vector3& unused, int bone, void* actor);
+
+    matrix4 m_headMatrix;  // 1400
+    CLook m_look;          // 1464
 };
 
 class CYabuGuard : public CCreature {

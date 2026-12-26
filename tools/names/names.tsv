@@ -5395,6 +5395,7 @@ address	name	evidence	confidence	date	note
 0x801D00A8	__ct__13CFlemblossom1FPCcPCcPCc	PS2	high	2026-12-25	matcher (global), strong; code: nothing to compare
 0x801D00EC	__dt__13CFlemblossom1Fv	PS2	high	2026-12-25	matcher (table), strong; code: 1 of 1 callees
 0x801D011C	ParseProperty__13CFlemblossom1FR15CTextFileParser	PS2	medium	2026-12-25	matcher, fair; matcher (order): 2 of 2 callees
+0x801D0184	Update__13CFlemblossom1Ff	INFERRED	medium	2026-12-25	slot 2 of the method table of CFlemblossom1; the PS2 build uses CCreature::Update there
 0x801D01D0	AdvanceAttackMode__13CFlemblossom1Ff	PS2	high	2026-12-25	matcher (table), strong; code: 2 of 2 callees, 50% of 6 constants
 0x801D0268	EnterDieMode__13CFlemblossom1Fv	PS2	medium	2026-12-25	matcher (table), fair; code: size 3.0
 0x801D0298	ModeTable__13CFlemblossom2CFv	PS2	high	2026-12-25	matcher (table), strong; code: nothing to compare

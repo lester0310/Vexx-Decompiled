@@ -1,9 +1,10 @@
 // Vexx (GJXP51) - Third variant of the Rex, which hides: creation and modes
-// Range: 0x801DBC28 - 0x801DC458 (2096 bytes, 27 functions)
+// Range: 0x801DBC28 - 0x801DC484 (2140 bytes, 28 functions)
 // Built with -mps-float. Owns .rodata 0x8028595C-0x80285980, so the constants must stay literals.
 #include "game/enemies_rex.hpp"
 
 extern "C" {
+void fn_801DB414(int construct, int priority);
 // 0x801DBC28 (48 bytes)
 void __dt__12CShadowCreepFv(CreatureTable* self) {
     self->table = __vt__17CBaseShadowWraith;
@@ -166,5 +167,10 @@ void AdvanceRise2Mode__12CShadowCreepFf(Rex* self) {
 
 // 0x801DC454 (4 bytes)
 void ExitRise2Mode__12CShadowCreepFv() {
+}
+
+// 0x801DC458 (44 bytes)
+void fn_801DC458() {
+    fn_801DB414(1, 0xFFFF);
 }
 }

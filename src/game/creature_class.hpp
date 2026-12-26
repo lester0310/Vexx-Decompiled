@@ -308,7 +308,7 @@ public:
     float fn_801C7760();
     void HandleEntryIntoWater();
     int MoveTowardsTarget(float time);
-    void PitchTowardsTarget(float time);
+    int PitchTowardsTarget(float time);
     float PitchingSpeed() const;
     void FlankTarget();
     int IsOutsidePatrolRange(const vector3& position) const;
