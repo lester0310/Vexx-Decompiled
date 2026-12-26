@@ -2019,6 +2019,12 @@ game/MotionBlurFullscreenEffect_table.cpp:
 game/SuckHoleFullscreenEffect_table.cpp:
 	.data       start:0x802AA050 end:0x802AA0A0
 
+game/actor_8008417c_table.cpp:
+	.data       start:0x802AA0F0 end:0x802AA408
+
+game/StreamingVideoManager_table.cpp:
+	.data       start:0x802AA408 end:0x802AA470
+
 game/Emit_table.cpp:
 	.data       start:0x802AA470 end:0x802AA530
 
@@ -2055,8 +2061,35 @@ game/Prop_table.cpp:
 game/Region_table.cpp:
 	.data       start:0x802ACA28 end:0x802ADCE8
 
+game/ScreenFlash_table.cpp:
+	.data       start:0x802ADCE8 end:0x802AE000
+
+game/ScreenShake_table.cpp:
+	.data       start:0x802AE000 end:0x802AE318
+
+game/SpringManager_table.cpp:
+	.data       start:0x802AE318 end:0x802AE630
+
+game/CommonSelectMenu_table.cpp:
+	.data       start:0x802AE630 end:0x802AE9B8
+
+game/VideoActor_table.cpp:
+	.data       start:0x802AE9B8 end:0x802AECD0
+
 game/WaterActor_table.cpp:
 	.data       start:0x802AECD0 end:0x802AEFE8
+
+game/Widget_table.cpp:
+	.data       start:0x802AEFE8 end:0x802AF370
+
+game/AlphaManager_table.cpp:
+	.data       start:0x802AF370 end:0x802AF390
+
+game/AnimTimer_table.cpp:
+	.data       start:0x802AF390 end:0x802AF3B8
+
+game/Geometry_table.cpp:
+	.data       start:0x802AF3B8 end:0x802AF430
 
 game/Mesh_Mesh_table.cpp:
 	.data       start:0x802AF430 end:0x802AF5B8
@@ -2168,6 +2201,9 @@ game/InventoryCounters_InventoryCounter_table.cpp:
 
 game/LetterBoxBars_table.cpp:
 	.data       start:0x802B3070 end:0x802B30B8
+
+game/LoadingScreen_table.cpp:
+	.data       start:0x802B30B8 end:0x802B33D0
 
 game/PowerBar_table.cpp:
 	.data       start:0x802B33D0 end:0x802B3418
@@ -2315,6 +2351,12 @@ game/VexxTextMessage_TextMessageHandler_table.cpp:
 
 game/SkyBackdrops_table.cpp:
 	.data       start:0x802B8008 end:0x802B92C8
+
+game/SkyColorSphere_table.cpp:
+	.data       start:0x802B92C8 end:0x802B95E8
+
+game/StarField_table.cpp:
+	.data       start:0x802B95E8 end:0x802B9908
 
 game/Sun_table.cpp:
 	.data       start:0x802B9908 end:0x802B9C28
@@ -2708,6 +2750,9 @@ game/DynamicMeshBase.cpp:
 	.text       start:0x80209018 end:0x8020C94C
 	.rodata     start:0x80289D80 end:0x80289F38
 	.data       start:0x802D2A80 end:0x802D2C08
+
+game/StaticMeshBase_table.cpp:
+	.data       start:0x802D2C08 end:0x802D2D90
 
 game/SimpleAnimations.cpp:
 	.text       start:0x8020C94C end:0x8020D2E4

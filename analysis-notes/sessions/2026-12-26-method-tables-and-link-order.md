@@ -95,6 +95,17 @@ Many files were on real classes already, but `#pragma interface` kept the compil
   With the second pragma behind the class, 15 copies appear.
 - `Portal_table` is a matching unit although `Portal.cpp` has an open function: the table does not depend on it.
 
-Still to do. The file writes its table by hand (`__vt__...` stored in a constructor): `Game`, `LoadingScreen`,
-`SpringManager`, `StarField`, `StaticMeshBase`, `Widget`, `AlphaManager`. Missing methods in the class: `CAnimLinkToken` (`Init`, `AddLink`).
+## The user interface, screen effects, video and geometry (same day, in parallel)
+
+17 classes, 8,848 bytes, no exception: `StarField`, `SkyBackdrops` parts, `LoadingScreen`, `ScreenFlash`, `ScreenShake`, `SpringManager`, `CTextMessage`, `VideoActor`, `StreamingVideoManager`, `ScreenProxy`, `AlphaManager`, `AnimTimer`,
+`Geometry`, `StaticMeshBase` and `Widget`.
+
+- A function that returns a handle by value must be called in the initializer list (`m_file(manager->LoadResources(...))`); a handle constructor that calls it costs 8 bytes of stack.
+- A small inline function that needs a second class goes in a small header of its own with `#pragma interface`, or the implementing file writes a copy.
+- A class in a header without `#pragma interface` also writes its in-class inline functions into the file with its table.
+- A list or vector passed by reference to a helper keeps retail's `addi`; read through the object, the address is folded.
+- **A destructor that the compiler makes** and that retail keeps elsewhere (`CStaticMeshBase`): only the file with the table declares it (`STATIC_MESH_BASE_SOURCE`). It adds no code. An empty inline destructor is not the same: the derived
+  class then sets the table of the base (tried: `static_mesh_resource` refers to the table). A named `#pragma interface` around the class does not stop the copy either.
+
+Still to do. The file writes its table by hand (`__vt__...` stored in a constructor): `Game`. Missing methods in the class: `CAnimLinkToken` (`Init`, `AddLink`).
 Extra copies: `ItemObject`, `PostProcessing`, `Material`, `NavLink`, `DynamicMesh`.

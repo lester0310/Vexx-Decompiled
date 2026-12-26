@@ -4491,7 +4491,7 @@ void CWidgetLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
     }
     _g_Game->NarrateLink(target, "Widget");
     if (!m_text.empty())
-        reinterpret_cast<x_std::string&>(widget->m_text) = m_text;
+        widget->m_text = m_text;
     if (m_textId.m_id)
         widget->m_textId = m_textId;
     if (m_letterWidth >= 0.0f) {
@@ -4505,7 +4505,7 @@ void CWidgetLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
     if (!IsUnset(m_color))
         widget->m_color = m_color;
     if (!IsUnset(m_shadowColor))
-        widget->m_shadowColor = m_shadowColor;
+        widget->m_edgeColor = m_shadowColor;
     if (m_alpha >= 0.0f) {
         color background = widget->m_background;
         background.a = static_cast<int>(m_alpha * 255.999f);

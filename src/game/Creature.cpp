@@ -968,7 +968,7 @@ void CCreature::Update(float time) {
             m_showsSkinFrames = 0;
             m_skinTime = -1.0f;
             if (m_geometry)
-                m_geometry->Mesh()->ForceMaterial(-1);
+                m_geometry->m_mesh->ForceMaterial(-1);
         }
     }
 }
@@ -1037,7 +1037,7 @@ void CCreature::Render() {
     if (!Player(this))
         return;
     if (!PauseScreenActive__11CJinxedGameFv(_g_JinxedGame) && m_skinTime >= 0.0f && m_geometry) {
-        CMesh* mesh = m_geometry->Mesh();
+        CMesh* mesh = m_geometry->m_mesh;
         if (m_showsSkinFrames)
             mesh->ForceMaterial((lbl_8031CFC0 + m_lastSkinFrame)->m_id);
         else

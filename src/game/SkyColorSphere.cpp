@@ -1,7 +1,8 @@
 // Vexx (GJXP51) - CSkyColorSphere: the sphere with the colours of the sky; its picture moves with the time of the day
 // Range: 0x801AA6D8 - 0x801AAA58 (896 bytes, 5 functions). INFERRED: the file name, from the class.
 // Owns .rodata 0x80280A38-0x80280B50, so the constants must stay literals.
-#include "game/backdrop.hpp"
+#pragma implementation "sky_color_sphere.hpp"
+#include "game/sky_color_sphere.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern "C" {
@@ -45,7 +46,9 @@ struct GameTime {
     int m_hour;
     int m_day;
 };
-struct GameClock {
+// The part of the clock that this file uses
+class CGeneralClock {
+public:
     int m_hoursPerDay;
     int m_minutesPerHour;
     int m_secondsPerMinute;
@@ -54,11 +57,6 @@ struct GameClock {
 
     int SecondsPerDay() const { return m_secondsPerMinute * m_minutesPerHour * m_hoursPerDay; }
 };
-struct CLevel {
-    char unknown0[420];
-    GameClock* m_clock;    // 420
-};
-
 struct MaterialSlot {
     float value;
     int id;                // 4: the number of the material in the manager
@@ -72,16 +70,14 @@ struct MaterialSlots {
 
     unsigned int Count() const { return m_last - m_first; }
 };
+// The parts of a mesh without a skeleton that this file uses. static_mesh.hpp has the whole classes.
 struct CStaticMeshResource {
     int m_names[4];
     MaterialSlots m_slots; // 16
 };
-struct CMesh {
-    int m_kind;            // 1 for a mesh without a skeleton
-    char unknown4[88];
+class CStaticMeshBase : public CMesh {
+public:
     CStaticMeshResource* m_resource;  // 92
-
-    void SetShadowType(int type);
 };
 
 struct CTextureStage {
@@ -113,16 +109,8 @@ public:
     virtual void OverrideShaderOnSkybox(int material);
 };
 
-struct CSkyColorSphere : CBackdrop {
-    void Setup();
-    CLevel* Level() const { return m_level; }
-};
-
 extern "C" {
 extern CMaterialManager* _g_pMaterialManager;
-void Setup__6CActorFv(CBackdrop* self);
-CMesh* Mesh__6CActorFv(CBackdrop* self);
-void SetScale__6CActorFfff(CBackdrop* self, float x, float y, float z);
 CTextureStage* GetBaseTextureStageFromMaterial__16CMaterialManagerCFiii(CMaterialManager*, int material, int stage, int number);
 CRenderStage* GetBaseRenderStageFromMaterial__16CMaterialManagerCFii(CMaterialManager*, int material, int stage);
 float x_ceil__Ff(float);
@@ -130,18 +118,18 @@ float x_ceil__Ff(float);
 
 // 0x801AA6D8 (168 bytes)
 void CSkyColorSphere::Setup() {
-    Setup__6CActorFv(this);
-    CMesh* mesh = Mesh__6CActorFv(this);
+    CActor::Setup();
+    CMesh* mesh = Mesh();
     if (mesh != 0) {
         mesh->SetShadowType(0);
-        CStaticMeshResource* resource = mesh->m_resource;
+        CStaticMeshResource* resource = static_cast<CStaticMeshBase*>(mesh)->m_resource;
         if (resource != 0) {
             MaterialSlots& slots = resource->m_slots;
             if (slots.Count() != 0)
                 _g_pMaterialManager->OverrideShaderOnSkybox(slots.m_first->id);
         }
     }
-    SetScale__6CActorFfff(this, 195.0f, 195.0f, 195.0f);
+    SetScale(195.0f, 195.0f, 195.0f);
 }
 
 // One value for each hour of the day
@@ -150,20 +138,18 @@ struct Curve { float samples[24]; };
 extern "C" {
 extern const Curve lbl_80280AAC = {{1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 0.5f, 0.2f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.2f, 0.5f, 1.0f, 1.0f}};
 
-extern const char __vt__15CSkyColorSphere[];
-CSkyColorSphere* __ct__15CSkyColorSphereFPCcPCcPCc(CSkyColorSphere* self, const char* name, const char* geometry, const char* parent);
-void Initialize__15CSkyColorSphereFv(CSkyColorSphere* self);
+}
 
 // 0x801AA780 (552 bytes): moves the picture of the sky, and blends the night in, with the time of the day.
-void Update__15CSkyColorSphereFf(CSkyColorSphere* self) {
-    CMesh* mesh = Mesh__6CActorFv(self);
+void CSkyColorSphere::Update(float) {
+    CMesh* mesh = Mesh();
     if (mesh == 0) return;
-    if (Mesh__6CActorFv(self)->m_kind != 1) return;
+    if (Mesh()->m_kind != 1) return;
 
-    MaterialSlots& slots = mesh->m_resource->m_slots;
+    MaterialSlots& slots = static_cast<CStaticMeshBase*>(mesh)->m_resource->m_slots;
     if (slots.Count() == 0) return;
 
-    GameClock* clock = self->Level()->m_clock;
+    CGeneralClock* clock = m_level->m_clock;
     int material = slots.m_first->id;
     const GameTime& time = clock->m_time;
     float seconds = time.m_second;
@@ -198,21 +184,17 @@ void Update__15CSkyColorSphereFf(CSkyColorSphere* self) {
 }
 
 // 0x801AA9A8 (72 bytes)
-CSkyColorSphere* Make__15CSkyColorSphereFPCcPCcPCc(const char* name, const char* geometry, const char* parent) {
-    return __ct__15CSkyColorSphereFPCcPCcPCc(static_cast<CSkyColorSphere*>(__nw__FUi(sizeof(CSkyColorSphere))), name, geometry, parent);
+CActor* CSkyColorSphere::Make(const char* name, const char* className, const char* geometryFileName) {
+    return new CSkyColorSphere(name, className, geometryFileName);
 }
 
 // 0x801AA9F0 (68 bytes)
-CSkyColorSphere* __ct__15CSkyColorSphereFPCcPCcPCc(CSkyColorSphere* self, const char* name, const char* geometry, const char* parent) {
-    __ct__9CBackdropFPCcPCcPCc(self, name, geometry, parent);
-    self->m_table = __vt__15CSkyColorSphere;
-    Initialize__15CSkyColorSphereFv(self);
-    return self;
+CSkyColorSphere::CSkyColorSphere(const char* name, const char* className, const char* geometryFileName) : CBackdrop(name, className, geometryFileName) {
+    Initialize();
 }
 
 // 0x801AAA34 (36 bytes)
-void Initialize__15CSkyColorSphereFv(CSkyColorSphere* self) { SetRenderOrder__6CActorFSc(self, 2); }
+void CSkyColorSphere::Initialize() { SetRenderOrder(2); }
 
 // String of the inline functions that wait for a resource, not used in this build
-extern const char lbl_80280B24[] = "Blocking on an async load for CRC=%x.\n";
-}
+extern "C" const char lbl_80280B24[] = "Blocking on an async load for CRC=%x.\n";

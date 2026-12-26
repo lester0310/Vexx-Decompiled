@@ -5,6 +5,7 @@
 //
 // The order is the order of the original: the classes one after the other. GCC writes the inline functions behind the static initializer (0x80162F40).
 #pragma implementation "game_events.hpp"
+#include "game/x_std_string.hpp"
 #include "game/creature_respawner.hpp"
 #include "game/player.hpp"
 #include "game/game_events.hpp"
@@ -109,8 +110,6 @@ extern const char DefaultTimerBackground__13ResourceNames[];  // "$\Data\Texture
 extern const char lbl_80289D44[];  // "[Hud]"
 extern const char DefaultTimerSound__13ResourceNames[];
 
-int x_stricmp__FPCcT0(const char*, const char*);
-int x_strlen__FPCc(const char*);
 int x_sprintf__FPcPCce(char* text, const char* format, ...);
 void OSResetSystem(int reset, unsigned long code, int forcesMenu);
 
@@ -766,7 +765,7 @@ void CSpecialCaseLinkEvent::AdjustCreditTextTimer(CActor& timer, CActor& text) c
         return;
     }
     float time = TimerOf(timer);
-    int length = x_strlen__FPCc(widget->FinalText());
+    int length = x_strlen(widget->FinalText());
     const float charactersPerSecond = 20.0f;
     time += length / charactersPerSecond;
     timer.SetTimer(time);
@@ -1104,7 +1103,7 @@ void CRespawnGameLinkEvent::Apply(CActor*, CActor*, CActor* target) const {
         LogWarning__5CGameFPCce(_g_JinxedGame, "Cannot determine type of actor to respawn as");
         return;
     }
-    if ((m_flags & kOnlyOtherType) && target->m_typeInfo != 0 && x_stricmp__FPCcT0(TypeNameOf(target->m_typeInfo), m_fileName) == 0) return;
+    if ((m_flags & kOnlyOtherType) && target->m_typeInfo != 0 && x_stricmp(TypeNameOf(target->m_typeInfo), m_fileName) == 0) return;
 
     CActor* actor = CreateActor__6CLevelCFPCcPCc(level, lbl_80275F58, type);
     if (actor) {

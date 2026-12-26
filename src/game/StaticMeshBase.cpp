@@ -1,78 +1,80 @@
-// Vexx (GJXP51) - StaticMeshBase
+// CStaticMeshBase: the part of a mesh without a skeleton that is the same on all consoles
 // Range: 0x8020D2E4 - 0x8020D48C.
-#include "game/mesh_base_types.hpp"
+#pragma implementation "static_mesh_base.hpp"
+#define STATIC_MESH_BASE_SOURCE
+#include "game/static_mesh_base.hpp"
 
+extern "C" {
 extern const char lbl_80289FF4[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_8028A020[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_8028A03C[40] = "Filename not saved in release builds.";
+int find__Q25x_std7stringsCFPCci(const void* names, const char* name, int start);
+}
 
-struct MeshMaterial {
-    int unknown0[5];
-    unsigned int flags;             // 20
+struct Material {
+    char unknown0[20];
+    unsigned int m_flags;           // 20
 };
-struct MaterialManager {
-    char unknown0[5136];
-    MeshMaterial* materials[1];     // 5136
-    void SetFlags(int index, unsigned int flags) {
-        if (index >= 0) {
-            MeshMaterial* material = materials[index];
-            if (material)
-                material->flags |= flags;
-        }
-    }
-    void ClearFlags(int index, unsigned int flags) {
-        if (index >= 0) {
-            MeshMaterial* material = materials[index];
-            if (material)
-                material->flags &= ~flags;
-        }
-    }
-};
-
-struct StaticMeshResource {
-    int unknown0[4];
-    x_std::vector<SubMesh> parts;   // 16
-    int MaterialOf(int index) const { return index >= 0 ? Part(parts, index).material : -1; }
-    int NextOf(int index) const { return Part(parts, index).next; }
-};
-class CStaticMeshBase : public CMesh {
+class CMaterialManager {
 public:
-    StaticMeshResource* resource;   // 92
+    void AddFlags(int number, unsigned int flags) {
+        if (number >= 0) {
+            Material* material = m_materials[number];
+            if (material) material->m_flags |= flags;
+        }
+    }
+    void RemoveFlags(int number, unsigned int flags) {
+        if (number >= 0) {
+            Material* material = m_materials[number];
+            if (material) material->m_flags &= ~flags;
+        }
+    }
+
+    char unknown0[5136];
+    Material* m_materials[1];       // 5136
 };
+extern CMaterialManager* _g_pMaterialManager;
 
-extern "C" {
-extern MaterialManager* _g_pMaterialManager;
-extern void* __vt__15CStaticMeshBase[];
-void __ct__5CMeshFP13CMeshResource(CStaticMeshBase*, StaticMeshResource*);
+// An entry of CMaterialList
+struct MeshMaterial {
+    int unknown0;
+    int m_number;                   // 4: in the material manager
+    int unknown8;
+    int m_next;                     // 12: -1 for the last one of a chain
+};
+// x_std::vector<MeshMaterial>
+struct MeshMaterials {
+    const MeshMaterial& operator[](unsigned int index) const { return m_first[index]; }
 
-// 0x8020D2E4: turns the glow of a chain of parts on or off
-void SetMaterialVisibility__15CStaticMeshBaseFif(CStaticMeshBase* self, int part, float amount) {
-    if (part < 0)
-        return;
-    StaticMeshResource* resource = self->resource;
-    if (!resource)
-        return;
-    if (amount > 0.0f) {
-        for (; part != -1; part = resource->NextOf(part))
-            _g_pMaterialManager->SetFlags(resource->MaterialOf(part), 0x800);
+    int m_allocator;
+    MeshMaterial* m_first;
+    MeshMaterial* m_last;
+    MeshMaterial* m_end;
+};
+static inline const MeshMaterials& MaterialsOf(const CMeshResource* resource) {
+    return reinterpret_cast<const MeshMaterials&>(resource->m_materials.m_entries);
+}
+static inline int NumberOf(const CMeshResource* resource, int index) { return index >= 0 ? MaterialsOf(resource)[index].m_number : -1; }
+static inline int NextOf(const CMeshResource* resource, int index) { return MaterialsOf(resource)[index].m_next; }
+
+// 0x8020D2E4: turns a chain of materials on or off. INFERRED: 0x800 is the flag of a visible material.
+void CStaticMeshBase::SetMaterialVisibility(int material, float visibility) {
+    if (material < 0) return;
+    const CMeshResource* resource = reinterpret_cast<const CMeshResource*>(m_resource);
+    if (!resource) return;
+    if (visibility > 0.0f) {
+        for (; material != -1; material = NextOf(resource, material)) _g_pMaterialManager->AddFlags(NumberOf(resource, material), 0x800);
     } else {
-        for (; part != -1; part = resource->NextOf(part))
-            _g_pMaterialManager->ClearFlags(resource->MaterialOf(part), 0x800);
+        for (; material != -1; material = NextOf(resource, material)) _g_pMaterialManager->RemoveFlags(NumberOf(resource, material), 0x800);
     }
 }
 
-// 0x8020D410: constructor
-CStaticMeshBase* __ct__15CStaticMeshBaseFP13CMeshResource(CStaticMeshBase* self, StaticMeshResource* resource) {
-    __ct__5CMeshFP13CMeshResource(self, resource);
-    self->resource = resource;
-    *reinterpret_cast<void***>(&self->unknown8[80]) = __vt__15CStaticMeshBase;
-    return self;
-}
+// 0x8020D410
+CStaticMeshBase::CStaticMeshBase(CMeshResource* resource) : CMesh(resource) { m_resource = reinterpret_cast<CStaticMeshResource*>(resource); }
 
 // 0x8020D454
-int GetLocalMaterialIndexByName__15CStaticMeshBaseCFPCc(CStaticMeshBase* self, const char* name) {
-    return self->resource ? find__Q25x_std7stringsCFPCci(self->resource, name, 0) : -1;
-}
-}
+int CStaticMeshBase::GetLocalMaterialIndexByName(const char* name) const { return m_resource ? find__Q25x_std7stringsCFPCci(m_resource, name, 0) : -1; }
 
+extern "C" {
 extern const char lbl_8028A068[] = "Blocking on an async load for CRC=%x.\n";
+}

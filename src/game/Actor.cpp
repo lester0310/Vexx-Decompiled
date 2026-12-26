@@ -1745,7 +1745,8 @@ void CActor::SetInUseJoysticks() {
     ReportJoystick(this);
 }
 
-static inline CMesh* FindMesh(const CActor* actor) { return actor->m_geometry ? actor->m_geometry->Mesh() : 0; }
+static inline CMesh* MeshOf(const CGeometry* geometry) { return geometry->m_mesh; }  // INFERRED: probably a member
+static inline CMesh* FindMesh(const CActor* actor) { return actor->m_geometry ? MeshOf(actor->m_geometry) : 0; }
 static inline void TurnToWorld(const CActor* actor, vector3& direction) {
     const matrix4& matrix = ObjectToWorld(actor);
     if (actor->m_matrixParts != CActor::kMoved) Rotate(matrix, direction);
@@ -2377,7 +2378,7 @@ inline void CActor::AddLinks() {
 }
 
 static inline CMesh* MeshOf(const CActor* actor) {
-    if (actor->m_geometry) return actor->m_geometry->Mesh();
+    if (actor->m_geometry) return MeshOf(actor->m_geometry);
     return 0;
 }
 
