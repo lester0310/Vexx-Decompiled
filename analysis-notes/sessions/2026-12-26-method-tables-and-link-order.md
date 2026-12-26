@@ -1,0 +1,36 @@
+# Method tables of the creatures: the C++ works, the link order does not (2026-12-26)
+
+Question of the coordinating session: can the 318 method tables without an owner (140,592 bytes in 135 files) come from the compiler, starting with one species?
+
+## Trial: `TikTok` (table 0x802CC160, 0x6A8 bytes)
+
+| Step | Functions | Copies beside the table | Retail has them there |
+|---|---|---|---|
+| Destructor defined as `CTikTok::~CTikTok() {}` | 23/23 | 1: the constructor, 96 bytes | no: the file ends at that place |
+| also: constructor as a template in the class (`template <class Name> CTikTok(Name name, Name className, Name geometryFileName)`) | 23/23 | 0 | - |
+
+The table is byte-exact: with the pair `["_vt.7CTikTok", "__vt__7CTikTok", "vtable"]` the build compares it with retail, and all gates pass. Constants stay as they are. The other species files have the same form.
+
+## What blocks it
+
+`splits.txt` with `.data start:0x802CC160 end:0x802CC808` for `TikTok` stops dtk:
+
+    Cyclic dependency encountered while resolving link order: game/TikTok.cpp -> game/Whisper.cpp -> auto_04_802A7E20_data
+
+`Whisper` comes after `TikTok` in `.text`, but owns 16 bytes of early `.data` (0x802A7E10), which must come before all tables. In the original the tables were in `.gnu.linkonce.d` sections behind all other `.data`; we call them `.data`.
+So **no file can own a table while a file at or after its place in `.text` owns early `.data`**. 144 files own early `.data`; the last one is `Whisper` (0x801E17C4). That is why this worked only from `YabuGuard` on.
+
+Tested: another section name (`rename:.tables`) and `skip` in `splits.txt` give the same error. Without the 16 bytes of `Whisper` dtk accepts the table (the split was tested, not a full build).
+
+## The same problem in `.text`: `StaticMeshBase`
+
+3/3 exact on the real class, table exact. But the implicit destructor is a shared copy (`.gnu.linkonce.t`, 32 bytes) that retail has at 0x8025660C, in the block of such copies, and our build would add it at the end of the code.
+
+## Ways on
+
+1. **A unit of its own for each table** (best fit to the original): `splits.txt` gives the table range to a unit such as `TikTok_table`, and a build step takes the section `.gnu.linkonce.d._vt.7CTikTok` out of `TikTok.o` for it.
+   The bytes come from our compiler and nothing is given up. It needs a change of the build chain (`configure.py`, `tools/`), so it needs a decision first. Not built yet.
+2. **Give up early `.data`:** the nine files from `BlastBug` to `Whisper` own 284 bytes of it; without them their tables (0x802C0D90-0x802CDC48, 52,920 bytes) can have owners. The settings in those 284 bytes would no longer be defined in our sources.
+3. **Compare only:** the classes make their tables and the build checks them against retail, as in the trial, but the linked bytes stay the retail ones. No change of the build; the owned data does not grow.
+
+`own2.py` in `analysis-notes/runs/joins-tools` lists the tables without an owner by file, and which are blocked.
