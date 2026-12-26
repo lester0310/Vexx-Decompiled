@@ -10,3 +10,4 @@
   - The actor in field 1400 is the lightning between it and the player (`CLightning::FindFirstInstance`).
   - It has its own mode table but no mode hierarchy: that function is not overridden.
   - The five squares of distances stay `extern`, as in `BlastBug`.
+- 2026-12-26: the form of `TikTok` (approved by the project owner): the compiler makes the method table, the destructor and the inline functions, and the spare copy of the constructor goes to `.stripped`. The squares of distances are constants of an unnamed namespace, and the compiler makes the initializer. All functions, `.text` and `.rodata` exact; the table is compared with retail.

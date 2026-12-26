@@ -106,13 +106,7 @@ inline void CTikTok::ExitIgnite(CActor& actor) {
 // 0x801E1450 (48 bytes)
 CTikTok::~CTikTok() {}
 
-// The original linker removed the separate copy of the constructor, which nothing calls, but kept its constants (-1 and 0 at 0x802863E0). symfix.py
-// removes ours. The game runs the copy that is expanded in Make. A port leaves MATCHING_BUILD undefined and has an ordinary constructor.
-#ifdef MATCHING_BUILD
-#define STRIPPED_BY_LINKER __attribute__((section(".stripped")))
-#else
-#define STRIPPED_BY_LINKER
-#endif
+// The original linker removed the separate copy of the constructor, but kept its constants (-1 and 0 at 0x802863E0). The game runs the copy that is expanded in Make.
 inline STRIPPED_BY_LINKER CTikTok::CTikTok(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
     unknown1192 = -1.0f;
     m_nudgeScale = 0.0f;

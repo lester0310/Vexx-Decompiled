@@ -5,9 +5,18 @@
 //
 // A comment "PS2: X" gives the PS2 name of a function that still has its address as its name; class, order and code agree.
 // Each class declares its destructor first and no file defines it: the compiler puts the method table into the file that defines the
-// first virtual function, and retail has the tables in another place (step 5b). CTikTok is the exception: TikTok.cpp makes its table, and the build compares it.
+// first virtual function, and retail has the tables in another place (step 5b). The classes with an inline destructor are the exception: their files
+// make the table, and the build compares it.
 #include "game/creature_class.hpp"
 #include "game/recent_player_attacks.hpp"
+
+// For a constructor whose separate copy, which nothing calls, was removed by the original linker. The compiler writes that copy next to the method table, and
+// symfix.py removes it. Exception in AGENTS.md, for the creature files. A port leaves MATCHING_BUILD undefined and has ordinary constructors.
+#ifdef MATCHING_BUILD
+#define STRIPPED_BY_LINKER __attribute__((section(".stripped")))
+#else
+#define STRIPPED_BY_LINKER
+#endif
 
 // The enemies react to the attacks of the player. These are the only fields of CPlayerObject that they read. The shared class of the
 // player can replace this one.
@@ -64,7 +73,7 @@ public:
 class CSnuffle : public CCreature {
 public:
     CSnuffle(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CSnuffle();
+    virtual inline ~CSnuffle();
 
     virtual void Update(float time);
     virtual int ParseProperty(CTextFileParser& parser);
@@ -104,6 +113,7 @@ public:
 class CLinkedActorRef : public ActorRef {
 public:
     CLinkedActorRef(CActor* actor) __asm__("__ct__17safe_ptr_6CActor_FP6CActor");
+    ~CLinkedActorRef() __asm__("_._t8safe_ptr1Z6CActor");
     CActor& operator*() const __asm__("__ml__17safe_ptrCFv");
 };
 
@@ -123,7 +133,7 @@ public:
 class CHobbleTrod : public CCreature {
 public:
     CHobbleTrod(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CHobbleTrod();
+    virtual inline ~CHobbleTrod();
     virtual void Update(float time);
     virtual void AdvanceIdleMode(float time);
     virtual void AdvanceEvadeMode(float time);
@@ -313,7 +323,7 @@ public:
 class CBlastBug : public CCreature {
 public:
     CBlastBug(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CBlastBug();
+    virtual inline ~CBlastBug();
     virtual void Update(float time);
     virtual void DetectAndTargetPlayer();
     virtual void AdvanceApproachMode(float time);
@@ -352,7 +362,7 @@ public:
 class CFlopper : public CCreature {
 public:
     CFlopper(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CFlopper();
+    virtual inline ~CFlopper();
     virtual void HandleCollisionWithPlayer(CActor& player, const CCollision& collision);
     virtual void AdvanceAttackMode(float time);
     virtual const CActorModeInfo* ModeTable() const;
@@ -854,7 +864,7 @@ public:
 class CShadowMinion : public CCreature {
 public:
     CShadowMinion(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CShadowMinion();
+    virtual inline ~CShadowMinion();
     virtual void Begin();
     virtual void Update(float time);
     virtual int TargetIsWithinAttackRange(float factor) const;
@@ -919,7 +929,7 @@ public:
 class CShark : public CCreature {
 public:
     CShark(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CShark();
+    virtual inline ~CShark();
     virtual void EnterRecoverMode();
     virtual void AdvancePatrolMode(float time);
     virtual const CActorModeInfo* ModeTable() const;

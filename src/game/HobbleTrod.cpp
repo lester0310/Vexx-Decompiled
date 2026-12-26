@@ -2,6 +2,7 @@
 // Range: 0x801D4A14 - 0x801D59EC (4056 bytes, 19 functions). The file name is from the PS2 build (names of static variables).
 // Built with -mps-float. Owns .rodata 0x80284D28-0x80284E6C, .data 0x802A7DD0-0x802A7DD8 and .bss 0x8031EBE8-0x8031EC14, so the constants must
 // stay literals.
+// The compiler makes the method table here. The build compares it with retail and links the retail one (link order).
 #include "game/creature_species.hpp"
 #include "game/collision_record.hpp"
 
@@ -12,7 +13,6 @@ extern const char lbl_80284D70[] = "Filename not saved in release builds.";
 extern const char lbl_80284D98[] = "";
 
 extern "C" {
-extern const void* const __vt__11CHobbleTrod[];  // the method table of CHobbleTrod
 extern const CActorModeInfo m_ModeTable__11CHobbleTrod[];
 int IsOnWaterSurface__13CPlayerObjectCFv(const CActor*);
 CActor* FindFirstInstance__10CLightningFPC6CActor(CActor*);
@@ -39,14 +39,21 @@ static inline bool IsEmpty(const ActorRef& actor) { return actor.m_target == 0; 
 
 // An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EBFC).
 struct StaticObject {
+    StaticObject() : m_value(0) {}
+
     int unknown0;
     int m_value;
 };
 static StaticObject staticObject;
-extern "C" {
-// Squares of distances: 4, 3, 4, 5 and 10. fn_801D5494 sets them.
-float lbl_8031EC00, DISTANCE_SQRD_TO_EVADE__24_unnamed_HobbleTrod_cpp_, MIN_SAFE_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_, DISTANCE_SQRD_TO_APPROACH__24_unnamed_HobbleTrod_cpp_, lbl_8031EC10;
-}
+
+namespace {
+// Squares of distances. The compiler makes the two functions that set them: 0x801D5494 and 0x801D59C0. INFERRED: the names of the first and the last.
+const float kFirstDistanceSquared = Square(4.0f);  // 0x8031EC00
+const float DISTANCE_SQRD_TO_EVADE = Square(3.0f);
+const float MIN_SAFE_DISTANCE_SQRD = Square(4.0f);
+const float DISTANCE_SQRD_TO_APPROACH = Square(5.0f);
+const float kLastDistanceSquared = Square(10.0f);  // 0x8031EC10
+}  // namespace
 
 // 0x801D4A14 (1044 bytes): holds on to the player when it is near enough, and lets go when the two get apart
 void CHobbleTrod::Update(float time) {
@@ -59,7 +66,7 @@ void CHobbleTrod::Update(float time) {
         if (IsOnWaterSurface__13CPlayerObjectCFv(player) || !IsAttackable(player)) {
             if (ModeId() != 1)
                 SetMode(1);
-        } else if (!IsDead(player) && ModeId() != 9 && !(m_ignorePlayerTimeLeft > 0.0f) && DistanceSquared(this, player) < m_scale.x * lbl_8031EC00) {
+        } else if (!IsDead(player) && ModeId() != 9 && !(m_ignorePlayerTimeLeft > 0.0f) && DistanceSquared(this, player) < m_scale.x * kFirstDistanceSquared) {
             HandleCause(6, this, ATTACH_CAUSE_NAME);
             player->HandleMessage(this, 5, 0, 0);
             m_lightning.Link(FindFirstInstance__10CLightningFPC6CActor(this));
@@ -68,7 +75,7 @@ void CHobbleTrod::Update(float time) {
             m_holdTime = 0.0f;
         }
     } else if (player->ModeId() != 41) {
-        if (!IsAttackable(player) || IsOnWaterSurface__13CPlayerObjectCFv(player) || IsDead(player) || DistanceSquared(this, player) > lbl_8031EC10) {
+        if (!IsAttackable(player) || IsOnWaterSurface__13CPlayerObjectCFv(player) || IsDead(player) || DistanceSquared(this, player) > kLastDistanceSquared) {
             BreakHoldOnPlayer();
         } else {
             m_holdTime += time;
@@ -110,9 +117,9 @@ void CHobbleTrod::AdvanceIdleMode(float) {
     m_moveTarget.Set(0);
     if (!IgnoreThisTarget(*Player(this)) && !IsDead(player) && (m_lightning.m_target || !IsOutsideLeashRange(player->Position()))) {
         float square = FlatDistanceSquared(this, player);
-        if (square > DISTANCE_SQRD_TO_APPROACH__24_unnamed_HobbleTrod_cpp_) {
+        if (square > DISTANCE_SQRD_TO_APPROACH) {
             SetMode(4);
-        } else if (square < DISTANCE_SQRD_TO_EVADE__24_unnamed_HobbleTrod_cpp_) {
+        } else if (square < DISTANCE_SQRD_TO_EVADE) {
             m_isAtCliff = CheckForBackToCliff();
             if (!m_isAtCliff)
                 SetMode(6);
@@ -131,7 +138,7 @@ static inline vector3 Normalized(const vector3& v) {
 
 // 0x801D503C (780 bytes): backs away from the player
 void CHobbleTrod::AdvanceEvadeMode(float) {
-    if (m_isAtCliff || FlatDistanceSquared(this, Player(this)) > MIN_SAFE_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_) {
+    if (m_isAtCliff || FlatDistanceSquared(this, Player(this)) > MIN_SAFE_DISTANCE_SQRD) {
         if (m_animationHasEnded)
             SetMode(1);
     } else if (m_animationHasEnded) {
@@ -141,7 +148,7 @@ void CHobbleTrod::AdvanceEvadeMode(float) {
         m_isAtCliff = CheckForBackToCliff();
         if (!m_isAtCliff) {
             m_increaseScale = 1.0f;
-            float nearest = DISTANCE_SQRD_TO_EVADE__24_unnamed_HobbleTrod_cpp_;
+            float nearest = DISTANCE_SQRD_TO_EVADE;
             if (DistanceSquared(this, Player(this)) < Square(nearest)) {
                 vector3 away = Position();
                 away -= Player(this)->Position();
@@ -166,7 +173,7 @@ void CHobbleTrod::AdvanceApproachMode(float) {
         mode = 1;
     } else {
         m_increaseScale = 1.0f;
-        if (m_isAtCliff || FlatDistanceSquared(this, Player(this)) < MIN_SAFE_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_)
+        if (m_isAtCliff || FlatDistanceSquared(this, Player(this)) < MIN_SAFE_DISTANCE_SQRD)
             mode = 1;
     }
     if (mode == 4)
@@ -177,34 +184,18 @@ void CHobbleTrod::AdvanceApproachMode(float) {
 // String of the inline functions that wait for a resource; not used in this build.
 extern const char lbl_80284E18[] = "Blocking on an async load for CRC=%x.\n";
 
-// 0x801D5494 (128 bytes): the compiler made it in the original, for the static variables
-extern "C" void fn_801D5494(int initialize, unsigned short priority) {
-    if (priority != 0xFFFF || !initialize)
-        return;
-    staticObject.m_value = 0;
-    lbl_8031EC00 = Square(4.0f);
-    DISTANCE_SQRD_TO_EVADE__24_unnamed_HobbleTrod_cpp_ = Square(3.0f);
-    MIN_SAFE_DISTANCE_SQRD__24_unnamed_HobbleTrod_cpp_ = Square(4.0f);
-    DISTANCE_SQRD_TO_APPROACH__24_unnamed_HobbleTrod_cpp_ = Square(5.0f);
-    lbl_8031EC10 = Square(10.0f);
-}
+// The functions from here on are inline: the compiler writes them out behind the initializer, in the order of their definitions.
 
 // 0x801D5514 (12 bytes)
-const CActorModeInfo* CHobbleTrod::ModeTable() const {
+inline const CActorModeInfo* CHobbleTrod::ModeTable() const {
     return m_ModeTable__11CHobbleTrod;
 }
 
-extern const float lbl_80284E50 = -1.0f;  // of the constructor, whose separate copy the original linker removed
-
-// 0x801D5520 (80 bytes): the destructor
-extern "C" void __dt__11CHobbleTrodFv(CHobbleTrod* self, int flags) {
-    SetMethodTable(self, __vt__11CHobbleTrod);
-    destroyPointer(&self->m_lightning, 2);
-    destroyCreature(self, flags);
-}
+// 0x801D5520 (80 bytes)
+CHobbleTrod::~CHobbleTrod() {}
 
 // 0x801D5570 (104 bytes)
-int CHobbleTrod::ParseProperty(CTextFileParser& parser) {
+inline int CHobbleTrod::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
     if (parser.GetProperty(this, MemberProperties__11CHobbleTrod) != 0)
         parsed = 1;
@@ -213,7 +204,8 @@ int CHobbleTrod::ParseProperty(CTextFileParser& parser) {
     return parsed;
 }
 
-inline CHobbleTrod::CHobbleTrod(const char* name, const char* className, const char* geometryFileName)
+// The original linker removed the separate copy of the constructor, but kept its constants (0x80284E50). The game runs the copy that is expanded in Make.
+inline STRIPPED_BY_LINKER CHobbleTrod::CHobbleTrod(const char* name, const char* className, const char* geometryFileName)
     : CCreature(name, className, geometryFileName), m_lightning(0) {
     m_isAtCliff = 0;
     m_waits = 0;
@@ -221,15 +213,15 @@ inline CHobbleTrod::CHobbleTrod(const char* name, const char* className, const c
 }
 
 // 0x801D55D8 (128 bytes)
-CActor* CHobbleTrod::Make(const char* name, const char* className, const char* geometryFileName) {
+inline CActor* CHobbleTrod::Make(const char* name, const char* className, const char* geometryFileName) {
     return new CHobbleTrod(name, className, geometryFileName);
 }
 
 // 0x801D5658 (4 bytes)
-void CHobbleTrod::DetectAndTargetPlayer() {}
+inline void CHobbleTrod::DetectAndTargetPlayer() {}
 
 // 0x801D565C (272 bytes)
-int CHobbleTrod::HandleMessage(CActor* from, int message, const void* first, const void* second) {
+inline int CHobbleTrod::HandleMessage(CActor* from, int message, const void* first, const void* second) {
     int handled;
     if (message != 6) {
         handled = CActor::HandleMessage(from, message, first, second);
@@ -251,7 +243,7 @@ int CHobbleTrod::HandleMessage(CActor* from, int message, const void* first, con
 }
 
 // 0x801D576C (232 bytes)
-void CHobbleTrod::BreakHoldOnPlayer() {
+inline void CHobbleTrod::BreakHoldOnPlayer() {
     Player(this)->HandleMessage(this, 7, 0, 0);
     m_lightning->End();
     m_lightning.Link(0);
@@ -262,33 +254,28 @@ void CHobbleTrod::BreakHoldOnPlayer() {
 }
 
 // 0x801D5854 (100 bytes)
-void CHobbleTrod::HandleDeath() {
+inline void CHobbleTrod::HandleDeath() {
     Player(this)->HandleMessage(this, 7, 0, 0);
     CCreature::HandleDeath();
 }
 
 // 0x801D58B8 (32 bytes)
-void CHobbleTrod::EnterIdleMode() {
+inline void CHobbleTrod::EnterIdleMode() {
     ResetTargets();
 }
 
 // 0x801D58D8 (4 bytes)
-void CHobbleTrod::EnterEvadeMode() {}
+inline void CHobbleTrod::EnterEvadeMode() {}
 
 // 0x801D58DC (72 bytes)
-void CHobbleTrod::EnterApproachMode() {
+inline void CHobbleTrod::EnterApproachMode() {
     SetTargets(Player(this));
     m_isAtCliff = 0;
 }
 
 // 0x801D5924 (156 bytes)
-void CHobbleTrod::ExitStunFarMode() {
+inline void CHobbleTrod::ExitStunFarMode() {
     CCreature::ExitStunFarMode();
     m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
     m_waits = 1;
-}
-
-// 0x801D59C0 (44 bytes)
-extern "C" void fn_801D59C0() {
-    fn_801D5494(1, 0xFFFF);
 }

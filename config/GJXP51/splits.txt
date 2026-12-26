@@ -1875,7 +1875,7 @@ game/BlastBug.cpp:
 	.text       start:0x801C11B0 end:0x801C27F4
 	.rodata     start:0x80282E28 end:0x80282F7C
 	.data       start:0x802A7CF0 end:0x802A7CF4
-	.bss        start:0x8031EB78 end:0x8031EB94
+	.bss        start:0x8031EB78 end:0x8031EB9C
 
 game/BoulderDasher.cpp:
 	.text       start:0x801C27F4 end:0x801C3410

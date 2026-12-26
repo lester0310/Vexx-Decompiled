@@ -172,6 +172,9 @@ apply the same bar here.
   - Exception, by delegated decision on 2026-12-26, **to be reviewed by the project owner**: `TikTok` alone puts the unused separate copy of the constructor of `CTikTok` in `.stripped`, and `symfix.py` removes it
     (`"stripped"` entry). Retail keeps its constants -1 and 0 at 0x802863E0, which nothing reads, and the PS2 build has the constructor. The game runs the copy expanded in `Make`. It sits behind `MATCHING_BUILD`, and
     a port has an ordinary constructor. Evidence: `analysis-notes/units/tiktok/index.md`. Another unit needs the same evidence and approval.
+  - Exception, by decision of the project owner on 2026-12-26: 14 more creature files may put the unused separate copies of 20 constructors in `.stripped`, in the form of `TikTok`: `BlastBug`, `Flemblossom`, `Flopper`, `GooBeast`,
+    `HobbleTrod`, `Mummy`, `ShadowCreep`, `ShadowMinion`, `Shark`, `Sliph`, `Snuffle`, `Sumo`, `Yabu` and `YabuGuard`. Retail keeps the constants of each, which nothing reads, and the PS2 build has each constructor. A port has
+    ordinary constructors. The list with the addresses: `analysis-notes/units/tiktok/index.md`. Another unit needs the same evidence and approval.
   - Exception, by decision on 2026-12-22: **SN's prebuilt libraries** (libm and libgcc) came from an SN compiler that is in no
     ProDG release we have. `tools/sn_library_cc` builds it from SN's published source, so `GC source code/` must be present.
     Those units use `toolchain_version=library_toolchain` with `cflags_libm` or `cflags_libgcc`, and are C, not C++. Use it only

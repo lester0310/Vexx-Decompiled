@@ -11,3 +11,4 @@
   - The list at offset 880 of the level holds the Blast Bugs (`CJinxedLevel::m_blastBugs`).
   - The five squares of distances stay `extern`: the file has only one `.bss` range, and a gap of four bytes at 0x8031EB80 has no known owner.
   - `HandleEndOfAnimationOverlay` is INFERRED from slot 149 of the method table; the PS2 build does not override it.
+- 2026-12-26: the form of `TikTok` (approved by the project owner): the compiler makes the method table, the destructor and the inline functions, and the spare copy of the constructor goes to `.stripped`. The squares of distances are constants of an unnamed namespace, and the compiler makes the initializer. The last two (0x8031EB94, 0x8031EB98) are defined here now, so `.bss` ends at 0x8031EB9C. All functions, `.text` and `.rodata` exact; the table is compared with retail.

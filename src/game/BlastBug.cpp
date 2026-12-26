@@ -2,6 +2,7 @@
 // Range: 0x801C11B0 - 0x801C27F4 (5700 bytes, 27 functions). The file name is from the PS2 build (names of static variables).
 // Built with -mps-float. Owns .rodata 0x80282E28-0x80282F7C, .data 0x802A7CF0-0x802A7CF4 and .bss 0x8031EB78-0x8031EB94, so the constants must
 // stay literals.
+// The compiler makes the method table here. The build compares it with retail and links the retail one (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -11,7 +12,6 @@ extern const char lbl_80282E70[] = "Filename not saved in release builds.";
 extern const char lbl_80282E98[] = "";
 
 extern "C" {
-extern const void* const __vt__9CBlastBug[];  // the method table of CBlastBug
 extern const CActorModeInfo m_ModeTable__9CBlastBug[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
 extern int m_bPlayerIsInvincible__13CPlayerObject, m_AllCreaturesAreBrainDead__9CCreature;
@@ -67,17 +67,21 @@ extern "C" const CActorModeInfo m_ModeTable__9CBlastBug[] = {
 
 // An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EB84).
 struct StaticObject {
+    StaticObject() : m_value(0) {}
+
     int unknown0;
     int m_value;
 };
 static StaticObject staticObject;
-extern "C" {
-// Squares of distances: 5, 9, 9, 7 and 1.5. fn_801C204C sets them.
-float LIGHTNING_DAMAGE_RADIUS_SQRD__22_unnamed_BlastBug_cpp_, lbl_8031EB8C, lbl_8031EB90;
-// The last two belong to this file too, but it does not define them: AttemptToFormCircuit only matches while lbl_8031EB94 is const (retail reads it
-// once in front of the loop), and a const variable needs its value here, which would make the compiler write a second static initializer.
-extern const float lbl_8031EB94, MAX_ELECTRICAL_ATTACK_RANGE_DISTANCE_SQUARED__22_unnamed_BlastBug_cpp_;
-}
+
+namespace {
+// Squares of distances. The compiler makes the two functions that set them: 0x801C204C and 0x801C27C8. INFERRED: the names with a k.
+const float LIGHTNING_DAMAGE_RADIUS_SQRD = Square(5.0f);
+const float kDistanceSquared8C = Square(9.0f);  // 0x8031EB8C
+const float kDistanceSquared90 = kDistanceSquared8C;  // 0x8031EB90
+const float kDistanceSquared94 = Square(7.0f);  // 0x8031EB94
+const float MAX_ELECTRICAL_ATTACK_RANGE_DISTANCE_SQUARED = Square(1.5f);
+}  // namespace
 
 // 0x801C11B0 (1392 bytes)
 void CBlastBug::Update(float time) {
@@ -92,7 +96,7 @@ void CBlastBug::Update(float time) {
             CCreature* player = Player(this);
             bool joining = ModeNumber(this) == 8 || ModeNumber(this) == 10;
             bool partnerJoining = CreatureOf(m_partner)->ModeId() == 8 || CreatureOf(m_partner)->ModeId() == 10;
-            if (joining || partnerJoining || DistanceSquared(this, &*m_partner) > lbl_8031EB90) {
+            if (joining || partnerJoining || DistanceSquared(this, &*m_partner) > kDistanceSquared90) {
                 if (!joining)
                     SetMode(2);
                 if (!partnerJoining)
@@ -170,7 +174,7 @@ void CBlastBug::AttemptToFormCircuit() {
                                end = SetThickness__4CFogPc(others); it != end; ++it) {
                 CBlastBug* other = static_cast<CBlastBug*>((*it)());
                 if (other && !IsDead(other) && this != other && IsEmpty(other->m_partner) && ModeNumber(other) != 8 && ModeNumber(other) != 10
-                    && DistanceSquared(this, other) < lbl_8031EB94) {
+                    && DistanceSquared(this, other) < kDistanceSquared94) {
                     AddAssociatesIntermediate()->m_fingered.Link(other);
                     HandleCause(6, this, ELECTRICUTE_CAUSE_NAME);
                     m_partner.Link(other);
@@ -198,7 +202,7 @@ int CBlastBug::LightningCollidedWithPlayer() const {
     vector3 middle = Position();
     middle += PositionOf(m_partner.operator->());
     middle *= 0.5f;
-    if (PlainDistanceSquared(middle, Player(this)->Position()) > LIGHTNING_DAMAGE_RADIUS_SQRD__22_unnamed_BlastBug_cpp_)
+    if (PlainDistanceSquared(middle, Player(this)->Position()) > LIGHTNING_DAMAGE_RADIUS_SQRD)
         return 0;
     vector3 way = PositionOf(m_partner.operator->());
     way -= Position();
@@ -214,7 +218,7 @@ void CBlastBug::AdvanceApproachMode(float) {
         EnterReturnOrNextBestMode();
     } else {
         m_increaseScale = 1.0f;
-        if (m_countdown.m_hasExpired || (IsSet(m_partner) && FlatDistanceSquared(this, player) < MAX_ELECTRICAL_ATTACK_RANGE_DISTANCE_SQUARED__22_unnamed_BlastBug_cpp_))
+        if (m_countdown.m_hasExpired || (IsSet(m_partner) && FlatDistanceSquared(this, player) < MAX_ELECTRICAL_ATTACK_RANGE_DISTANCE_SQUARED))
             SetMode(7);
     }
 }
@@ -260,39 +264,22 @@ void CBlastBug::AdvanceAttackMode(float) {
 // String of the inline functions that wait for a resource; not used in this build.
 extern const char lbl_80282F18[] = "Blocking on an async load for CRC=%x.\n";
 
-// 0x801C204C (128 bytes): the compiler made it in the original, for the static variables
-extern "C" void fn_801C204C(int construct, int priority) {
-    if (priority == 0xFFFF && construct != 0) {
-        staticObject.m_value = 0;
-        LIGHTNING_DAMAGE_RADIUS_SQRD__22_unnamed_BlastBug_cpp_ = Square(5.0f);
-        lbl_8031EB8C = Square(9.0f);
-        lbl_8031EB90 = lbl_8031EB8C;
-        const_cast<float&>(lbl_8031EB94) = Square(7.0f);
-        const_cast<float&>(MAX_ELECTRICAL_ATTACK_RANGE_DISTANCE_SQUARED__22_unnamed_BlastBug_cpp_) = Square(1.5f);
-    }
-}
+// The functions from here on are inline: the compiler writes them out behind the initializer, in the order of their definitions.
 
-extern const float lbl_80282F50 = -1.0f;  // of the constructor, whose separate copy the original linker removed
+// 0x801C20CC (104 bytes)
+CBlastBug::~CBlastBug() {}
 
-// 0x801C20CC (104 bytes): the destructor
-extern "C" void __dt__9CBlastBugFv(CBlastBug* self, int flags) {
-    SetMethodTable(self, __vt__9CBlastBug);
-    destroyPointer(&self->m_lightning, 2);
-    destroyPointer(&self->m_partner, 2);
-    destroyPointer(&self->m_view.m_actor, 2);
-    destroyCreature(self, flags);
-}
-
-inline CBlastBug::CBlastBug(const char* name, const char* className, const char* geometryFileName)
+// The original linker removed the separate copy of the constructor, but kept its constants (0x80282F50). The game runs the copy that is expanded in Make.
+inline STRIPPED_BY_LINKER CBlastBug::CBlastBug(const char* name, const char* className, const char* geometryFileName)
     : CCreature(name, className, geometryFileName), m_partner(0), m_lightning(0), m_chargeAnimation(-1), m_chargeTime(-1.0f), m_leads(0) {}
 
 // 0x801C2134 (172 bytes)
-CActor* CBlastBug::Make(const char* name, const char* className, const char* geometryFileName) {
+inline CActor* CBlastBug::Make(const char* name, const char* className, const char* geometryFileName) {
     return new CBlastBug(name, className, geometryFileName);
 }
 
 // 0x801C21E0 (72 bytes)
-void CBlastBug::Setup() {
+inline void CBlastBug::Setup() {
     CCreature::Setup();
     CAngleBetween& view = m_view;
     view.m_actor.Link(this);
@@ -300,7 +287,7 @@ void CBlastBug::Setup() {
 }
 
 // 0x801C2228 (124 bytes)
-void CBlastBug::HandleChangeInUpdateStatus(int isUpdated) {
+inline void CBlastBug::HandleChangeInUpdateStatus(int isUpdated) {
     CCreature::HandleChangeInUpdateStatus(isUpdated);
     CLevel* level = m_level;
     if (!isUpdated) {
@@ -313,7 +300,7 @@ void CBlastBug::HandleChangeInUpdateStatus(int isUpdated) {
 }
 
 // 0x801C22A4 (100 bytes)
-void CBlastBug::End() {
+inline void CBlastBug::End() {
     if (IsSet(m_partner))
         BreakFromBuddy();
     removeActor(BlastBugs(m_level), this);
@@ -321,7 +308,7 @@ void CBlastBug::End() {
 }
 
 // 0x801C2308 (104 bytes)
-int CBlastBug::ParseProperty(CTextFileParser& parser) {
+inline int CBlastBug::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
     if (parser.GetProperty(this, MemberProperties__9CBlastBug) != 0)
         parsed = 1;
@@ -331,17 +318,17 @@ int CBlastBug::ParseProperty(CTextFileParser& parser) {
 }
 
 // 0x801C2370 (12 bytes)
-const CActorModeInfo* CBlastBug::ModeTable() const {
+inline const CActorModeInfo* CBlastBug::ModeTable() const {
     return m_ModeTable__9CBlastBug;
 }
 
 // 0x801C237C (12 bytes)
-const CActorModeInfoList* CBlastBug::ModeHierarchy() const {
+inline const CActorModeInfoList* CBlastBug::ModeHierarchy() const {
     return &m_ModeHierarchy__9CBlastBug;
 }
 
 // 0x801C2388 (156 bytes)
-int CBlastBug::IsOutsideLeashRange() const {
+inline int CBlastBug::IsOutsideLeashRange() const {
     if (CCreature::IsOutsideLeashRange()) {
         const ActorRef& partner = m_partner;
         if (IsSet(partner))
@@ -357,7 +344,7 @@ static inline void StopOverlay(CCreature* creature) {
 
 // 0x801C2424 (176 bytes)
 // Name INFERRED (not recovered): describes what the code does.
-void CBlastBug::HandleEndOfAnimationOverlay() {
+inline void CBlastBug::HandleEndOfAnimationOverlay() {
     if (ModeId() == 7) {
         if (m_chargeTime > 0.5f) {
             StopOverlay(this);
@@ -369,14 +356,14 @@ void CBlastBug::HandleEndOfAnimationOverlay() {
 }
 
 // 0x801C24D4 (136 bytes)
-void CBlastBug::HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage) {
+inline void CBlastBug::HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage) {
     if (attack != 8 && m_view.Angle() < 1.5707964f)
         damage = 0.0f;
     CCreature::HandleAttackFromPlayer(player, attack, damage);
 }
 
 // 0x801C255C (148 bytes)
-int CBlastBug::BounceAndDamagePlayerOnCollision() const {
+inline int CBlastBug::BounceAndDamagePlayerOnCollision() const {
     int isAhead = 0;
     if (ModeNumber(this) != 8 && ModeNumber(this) != 10 && m_view.Angle() < 1.5707964f)
         isAhead = 1;
@@ -384,7 +371,7 @@ int CBlastBug::BounceAndDamagePlayerOnCollision() const {
 }
 
 // 0x801C25F0 (72 bytes)
-int CBlastBug::ShouldIgnoreObstacleHandling() const {
+inline int CBlastBug::ShouldIgnoreObstacleHandling() const {
     int isCharging = 0;
     if (ModeId() == 7 && IsSet(m_partner))
         isCharging = 1;
@@ -392,7 +379,7 @@ int CBlastBug::ShouldIgnoreObstacleHandling() const {
 }
 
 // 0x801C2638 (140 bytes)
-void CBlastBug::BreakFromBuddy() {
+inline void CBlastBug::BreakFromBuddy() {
     m_lightning->End();
     CBlastBug* partner = PartnerOf(this);
     partner->m_lightning.Link(0);
@@ -402,12 +389,12 @@ void CBlastBug::BreakFromBuddy() {
 }
 
 // 0x801C26C4 (8 bytes)
-int CBlastBug::EnterFlankOrNextBestMode() {
+inline int CBlastBug::EnterFlankOrNextBestMode() {
     return 0;
 }
 
 // 0x801C26CC (72 bytes)
-int CBlastBug::EnterAttackOrNextBestMode() {
+inline int CBlastBug::EnterAttackOrNextBestMode() {
     int isPaired = IsSet(m_partner);
     int result = 0;
     if (!isPaired)
@@ -416,7 +403,7 @@ int CBlastBug::EnterAttackOrNextBestMode() {
 }
 
 // 0x801C2714 (120 bytes)
-void CBlastBug::AdvanceFlankMode(float time) {
+inline void CBlastBug::AdvanceFlankMode(float time) {
     m_increaseScale = 1.0f;
     m_chargeTime += time;
     if (m_chargeTime > 0.5f) {
@@ -427,12 +414,7 @@ void CBlastBug::AdvanceFlankMode(float time) {
 }
 
 // 0x801C278C (60 bytes)
-void CBlastBug::EnterDieMode() {
+inline void CBlastBug::EnterDieMode() {
     CCreature::EnterDieMode();
     removeActor(BlastBugs(m_level), this);
-}
-
-// 0x801C27C8 (44 bytes)
-extern "C" void fn_801C27C8() {
-    fn_801C204C(1, 0xFFFF);
 }

@@ -5,6 +5,7 @@
 // The PS2 build has the functions in the order of the source file. Retail has the large ones first; the others follow in that order.
 #include "game/paired_matrix.hpp"
 
+// The compiler makes the method table here. The build compares it with retail and links the retail one (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -43,7 +44,7 @@ struct CNeckPitch {
 class CSliph : public CCreature {
 public:
     CSliph(const char* name, const char* className, const char* geometryFileName);
-    virtual ~CSliph();
+    virtual inline ~CSliph();
     virtual void Update(float time);
     virtual void HandleHey(CActor& caller, CActor* other, const char* message, float range);
     virtual int ParseProperty(CTextFileParser& parser);
@@ -147,14 +148,12 @@ public:
 };
 
 extern "C" {
-extern const void* const __vt__6CSliph[];  // the method table of CSliph
 extern const CActorModeInfo m_ModeTable__6CSliph[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
 
 matrix4 multiply(const matrix4&, const matrix4&) __asm__("fn_802213BC");
 
 void __ct__9CCreatureFPCcPCcPCc(CCreature* self, const char* name, const char* className, const char* geometryFileName);  // the constructor of CCreature
-void __dt__9CCreatureFv(CCreature* self);
 int x_strcmp__FPCcT0(const char*, const char*);
 void BeginDangling__13CPlayerObjectFP6CActori(CActor* player, CActor* from, int);
 void InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(CActor*, int bone, const matrix4* (*function)(const matrix4*, const matrix4*, const vector3&, int, void*), void* context, int);
@@ -210,6 +209,8 @@ inline int PreviousMode(const CActor* actor) { return LacksMode(actor) ? 0 : act
 
 // An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031ECA8).
 struct StaticObject {
+    StaticObject() : m_value(0) {}
+
     int unknown0;
     int m_value;
 };
@@ -388,215 +389,203 @@ void CSliph::AdvanceAttackMode(float time) {
 
 // String of the inline functions that wait for a resource; not used in this build.
 extern const char lbl_8028605C[] = "Blocking on an async load for CRC=%x.\n";
-// The constants of the constructor. The original linker removed its separate copy, but not these.
-extern const float lbl_80286084[] = {-1.0f, 0.0f, -1.0471976f, 1.0471976f, 1.5707964f};
-
-// 0x801DF92C (40 bytes): the compiler made it in the original, for a static variable of a header
-extern "C" void fn_801DF92C(int initialize, int priority) {
-    if (priority != 65535)
-        return;
-    if (initialize == 0)
-        return;
-    staticObject.m_value = 0;
-}
+// The functions from here on are inline: the compiler writes them out in the order of their definitions.
 
 // 0x801DF954 (12 bytes)
-const CActorModeInfo* CSliph::ModeTable() const {
+inline const CActorModeInfo* CSliph::ModeTable() const {
     return m_ModeTable__6CSliph;
 }
 
 // 0x801DF960 (12 bytes)
-const CActorModeInfoList* CSliph::ModeHierarchy() const {
+inline const CActorModeInfoList* CSliph::ModeHierarchy() const {
     return &m_ModeHierarchy__6CSliph;
 }
 
 // 0x801DF96C (32 bytes)
-void CSliph::EnterHide(CActor& actor) {
+inline void CSliph::EnterHide(CActor& actor) {
     static_cast<CSliph&>(actor).EnterHideMode();
 }
 
 // 0x801DF98C (32 bytes)
-void CSliph::AdvanceHide(CActor& actor, float time) {
+inline void CSliph::AdvanceHide(CActor& actor, float time) {
     static_cast<CSliph&>(actor).AdvanceHideMode(time);
 }
 
 // 0x801DF9AC (32 bytes)
-void CSliph::ExitHide(CActor& actor) {
+inline void CSliph::ExitHide(CActor& actor) {
     static_cast<CSliph&>(actor).ExitHideMode();
 }
 
 // 0x801DF9CC (32 bytes)
-void CSliph::EnterPeek(CActor& actor) {
+inline void CSliph::EnterPeek(CActor& actor) {
     static_cast<CSliph&>(actor).EnterPeekMode();
 }
 
 // 0x801DF9EC (32 bytes)
-void CSliph::AdvancePeek(CActor& actor, float time) {
+inline void CSliph::AdvancePeek(CActor& actor, float time) {
     static_cast<CSliph&>(actor).AdvancePeekMode(time);
 }
 
 // 0x801DFA0C (32 bytes)
-void CSliph::ExitPeek(CActor& actor) {
+inline void CSliph::ExitPeek(CActor& actor) {
     static_cast<CSliph&>(actor).ExitPeekMode();
 }
 
 // 0x801DFA2C (32 bytes)
-void CSliph::EnterEnterHole(CActor& actor) {
+inline void CSliph::EnterEnterHole(CActor& actor) {
     static_cast<CSliph&>(actor).EnterEnterHoleMode();
 }
 
 // 0x801DFA4C (32 bytes)
-void CSliph::AdvanceEnterHole(CActor& actor, float time) {
+inline void CSliph::AdvanceEnterHole(CActor& actor, float time) {
     static_cast<CSliph&>(actor).AdvanceEnterHoleMode(time);
 }
 
 // 0x801DFA6C (32 bytes)
-void CSliph::ExitEnterHole(CActor& actor) {
+inline void CSliph::ExitEnterHole(CActor& actor) {
     static_cast<CSliph&>(actor).ExitEnterHoleMode();
 }
 
 // 0x801DFA8C (32 bytes)
-void CSliph::EnterExitHole(CActor& actor) {
+inline void CSliph::EnterExitHole(CActor& actor) {
     static_cast<CSliph&>(actor).EnterExitHoleMode();
 }
 
 // 0x801DFAAC (32 bytes)
-void CSliph::AdvanceExitHole(CActor& actor, float time) {
+inline void CSliph::AdvanceExitHole(CActor& actor, float time) {
     static_cast<CSliph&>(actor).AdvanceExitHoleMode(time);
 }
 
 // 0x801DFACC (32 bytes)
-void CSliph::ExitExitHole(CActor& actor) {
+inline void CSliph::ExitExitHole(CActor& actor) {
     static_cast<CSliph&>(actor).ExitExitHoleMode();
 }
 
 // 0x801DFAEC (32 bytes)
-void CSliph::EnterThrow(CActor& actor) {
+inline void CSliph::EnterThrow(CActor& actor) {
     static_cast<CSliph&>(actor).EnterThrowMode();
 }
 
 // 0x801DFB0C (32 bytes)
-void CSliph::AdvanceThrow(CActor& actor, float time) {
+inline void CSliph::AdvanceThrow(CActor& actor, float time) {
     static_cast<CSliph&>(actor).AdvanceThrowMode(time);
 }
 
 // 0x801DFB2C (32 bytes)
-void CSliph::ExitThrow(CActor& actor) {
+inline void CSliph::ExitThrow(CActor& actor) {
     static_cast<CSliph&>(actor).ExitThrowMode();
 }
 
 // 0x801DFB4C (32 bytes)
-void CSliph::EnterAttack1(CActor& actor) {
+inline void CSliph::EnterAttack1(CActor& actor) {
     static_cast<CSliph&>(actor).EnterAttack1Mode();
 }
 
 // 0x801DFB6C (32 bytes)
-void CSliph::AdvanceAttack1(CActor& actor, float time) {
+inline void CSliph::AdvanceAttack1(CActor& actor, float time) {
     static_cast<CSliph&>(actor).AdvanceAttack1Mode(time);
 }
 
 // 0x801DFB8C (32 bytes)
-void CSliph::ExitAttack1(CActor& actor) {
+inline void CSliph::ExitAttack1(CActor& actor) {
     static_cast<CSliph&>(actor).ExitAttack1Mode();
 }
 
 // 0x801DFBAC (32 bytes)
-void CSliph::EnterAttack2(CActor& actor) {
+inline void CSliph::EnterAttack2(CActor& actor) {
     static_cast<CSliph&>(actor).EnterAttack2Mode();
 }
 
 // 0x801DFBCC (32 bytes)
-void CSliph::AdvanceAttack2(CActor& actor, float time) {
+inline void CSliph::AdvanceAttack2(CActor& actor, float time) {
     static_cast<CSliph&>(actor).AdvanceAttack2Mode(time);
 }
 
 // 0x801DFBEC (32 bytes)
-void CSliph::ExitAttack2(CActor& actor) {
+inline void CSliph::ExitAttack2(CActor& actor) {
     static_cast<CSliph&>(actor).ExitAttack2Mode();
 }
 
 // 0x801DFC0C (32 bytes)
-void CSliph::EnterAttack3(CActor& actor) {
+inline void CSliph::EnterAttack3(CActor& actor) {
     static_cast<CSliph&>(actor).EnterAttack3Mode();
 }
 
 // 0x801DFC2C (32 bytes)
-void CSliph::AdvanceAttack3(CActor& actor, float time) {
+inline void CSliph::AdvanceAttack3(CActor& actor, float time) {
     static_cast<CSliph&>(actor).AdvanceAttack3Mode(time);
 }
 
 // 0x801DFC4C (32 bytes)
-void CSliph::ExitAttack3(CActor& actor) {
+inline void CSliph::ExitAttack3(CActor& actor) {
     static_cast<CSliph&>(actor).ExitAttack3Mode();
 }
 
 // 0x801DFC6C (32 bytes)
-void CSliph::EnterAttack4(CActor& actor) {
+inline void CSliph::EnterAttack4(CActor& actor) {
     static_cast<CSliph&>(actor).EnterAttack4Mode();
 }
 
 // 0x801DFC8C (32 bytes)
-void CSliph::AdvanceAttack4(CActor& actor, float time) {
+inline void CSliph::AdvanceAttack4(CActor& actor, float time) {
     static_cast<CSliph&>(actor).AdvanceAttack4Mode(time);
 }
 
 // 0x801DFCAC (32 bytes)
-void CSliph::ExitAttack4(CActor& actor) {
+inline void CSliph::ExitAttack4(CActor& actor) {
     static_cast<CSliph&>(actor).ExitAttack4Mode();
 }
 
 // 0x801DFCCC (32 bytes)
-void CSliph::EnterAttack5(CActor& actor) {
+inline void CSliph::EnterAttack5(CActor& actor) {
     static_cast<CSliph&>(actor).EnterAttack5Mode();
 }
 
 // 0x801DFCEC (32 bytes)
-void CSliph::AdvanceAttack5(CActor& actor, float time) {
+inline void CSliph::AdvanceAttack5(CActor& actor, float time) {
     static_cast<CSliph&>(actor).AdvanceAttack5Mode(time);
 }
 
 // 0x801DFD0C (32 bytes)
-void CSliph::ExitAttack5(CActor& actor) {
+inline void CSliph::ExitAttack5(CActor& actor) {
     static_cast<CSliph&>(actor).ExitAttack5Mode();
 }
 
 // 0x801DFD2C (32 bytes)
-void CSliph::EnterAttack6(CActor& actor) {
+inline void CSliph::EnterAttack6(CActor& actor) {
     static_cast<CSliph&>(actor).EnterAttack6Mode();
 }
 
 // 0x801DFD4C (32 bytes)
-void CSliph::AdvanceAttack6(CActor& actor, float time) {
+inline void CSliph::AdvanceAttack6(CActor& actor, float time) {
     static_cast<CSliph&>(actor).AdvanceAttack6Mode(time);
 }
 
 // 0x801DFD6C (32 bytes)
-void CSliph::ExitAttack6(CActor& actor) {
+inline void CSliph::ExitAttack6(CActor& actor) {
     static_cast<CSliph&>(actor).ExitAttack6Mode();
 }
 
 // 0x801DFD8C (32 bytes)
-void CSliph::EnterAttack7(CActor& actor) {
+inline void CSliph::EnterAttack7(CActor& actor) {
     static_cast<CSliph&>(actor).EnterAttack7Mode();
 }
 
 // 0x801DFDAC (32 bytes)
-void CSliph::AdvanceAttack7(CActor& actor, float time) {
+inline void CSliph::AdvanceAttack7(CActor& actor, float time) {
     static_cast<CSliph&>(actor).AdvanceAttack7Mode(time);
 }
 
 // 0x801DFDCC (32 bytes)
-void CSliph::ExitAttack7(CActor& actor) {
+inline void CSliph::ExitAttack7(CActor& actor) {
     static_cast<CSliph&>(actor).ExitAttack7Mode();
 }
 
-// 0x801DFDEC (48 bytes): the destructor
-extern "C" void __dt__6CSliphFv(CSliph* self) {
-    SetMethodTable(self, __vt__6CSliph);
-    __dt__9CCreatureFv(self);
-}
+// 0x801DFDEC (48 bytes)
+CSliph::~CSliph() {}
 
-inline CSliph::CSliph(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
+// The original linker removed the separate copy of the constructor, but kept its constants (0x80286084). The game runs the copy that is expanded in Make.
+inline STRIPPED_BY_LINKER CSliph::CSliph(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
     m_hidden.m_base = 0.0f;
     m_hidden.m_variation = 0.0f;
     m_neck.m_lowest = -1.0471976f;
@@ -607,13 +596,13 @@ inline CSliph::CSliph(const char* name, const char* className, const char* geome
 }
 
 // 0x801DFE1C (56 bytes)
-void CSliph::Setup() {
+inline void CSliph::Setup() {
     CCreature::Setup();
     m_privateSettings |= 4096;
 }
 
 // 0x801DFE54 (204 bytes)
-void CSliph::HandleAllResourcesLoaded(CGeometry* geometry) {
+inline void CSliph::HandleAllResourcesLoaded(CGeometry* geometry) {
     CCreature::HandleAllResourcesLoaded(geometry);
     m_privateSettings |= 0x100000;
     CActorTypeInfo* info = const_cast<CActorTypeInfo*>(m_typeInfo);
@@ -626,12 +615,12 @@ void CSliph::HandleAllResourcesLoaded(CGeometry* geometry) {
 }
 
 // 0x801DFF20 (184 bytes)
-CActor* CSliph::Make(const char* name, const char* className, const char* geometryFileName) {
+inline CActor* CSliph::Make(const char* name, const char* className, const char* geometryFileName) {
     return new CSliph(name, className, geometryFileName);
 }
 
 // 0x801DFFD8 (104 bytes)
-int CSliph::ParseProperty(CTextFileParser& parser) {
+inline int CSliph::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
     if (parser.GetProperty(this, MemberProperties__6CSliph))
         parsed = 1;
@@ -641,18 +630,18 @@ int CSliph::ParseProperty(CTextFileParser& parser) {
 }
 
 // 0x801E0040 (8 bytes)
-int CSliph::BounceAndDamagePlayerOnCollision() const {
+inline int CSliph::BounceAndDamagePlayerOnCollision() const {
     return 0;
 }
 
 // 0x801E0048 (96 bytes)
-int CSliph::EnterStunnedOrNextBestMode() {
+inline int CSliph::EnterStunnedOrNextBestMode() {
     SetMode(0);
     return SetMode(21);
 }
 
 // 0x801E00A8 (140 bytes)
-void CSliph::AdvanceIdleMode(float) {
+inline void CSliph::AdvanceIdleMode(float) {
     if (!IgnoreThisTarget(*Player(this))) {
         DoAttack();
     } else if (m_countdown.m_hasExpired) {
@@ -661,7 +650,7 @@ void CSliph::AdvanceIdleMode(float) {
 }
 
 // 0x801E0134 (128 bytes)
-void CSliph::EnterAttackMode() {
+inline void CSliph::EnterAttackMode() {
     CTarget* enemy = &m_enemy;
     CCreature::EnterAttackMode();
     enemy->Set(Player(this));
@@ -670,7 +659,7 @@ void CSliph::EnterAttackMode() {
 }
 
 // 0x801E01B4 (144 bytes)
-void CSliph::EnterHideMode() {
+inline void CSliph::EnterHideMode() {
     SetRendered(0);
     m_alsoIgnores |= 8;
     ResetTargets();
@@ -678,7 +667,7 @@ void CSliph::EnterHideMode() {
 }
 
 // 0x801E0244 (192 bytes)
-void CSliph::AdvanceHideMode(float time) {
+inline void CSliph::AdvanceHideMode(float time) {
     if (m_hidden.Advance(time))
         SetMode(20);
     CActor* enemy = m_enemy.Actor();
@@ -687,51 +676,51 @@ void CSliph::AdvanceHideMode(float time) {
 }
 
 // 0x801E0304 (128 bytes)
-void CSliph::ExitHideMode() {
+inline void CSliph::ExitHideMode() {
     m_hidden.Start();
     m_alsoIgnores &= ~8;
 }
 
 // 0x801E0384 (4 bytes)
-void CSliph::EnterPeekMode() {}
+inline void CSliph::EnterPeekMode() {}
 
 // 0x801E0388 (88 bytes)
-void CSliph::AdvancePeekMode(float) {
+inline void CSliph::AdvancePeekMode(float) {
     SetRendered(1);
     if (m_animationHasEnded)
         SetMode(21);
 }
 
 // 0x801E03E0 (4 bytes)
-void CSliph::ExitPeekMode() {}
+inline void CSliph::ExitPeekMode() {}
 
 // 0x801E03E4 (4 bytes)
-void CSliph::EnterEnterHoleMode() {}
+inline void CSliph::EnterEnterHoleMode() {}
 
 // 0x801E03E8 (72 bytes)
-void CSliph::AdvanceEnterHoleMode(float) {
+inline void CSliph::AdvanceEnterHoleMode(float) {
     if (m_animationHasEnded)
         SetMode(19);
 }
 
 // 0x801E0430 (4 bytes)
-void CSliph::ExitEnterHoleMode() {}
+inline void CSliph::ExitEnterHoleMode() {}
 
 // 0x801E0434 (4 bytes)
-void CSliph::EnterExitHoleMode() {}
+inline void CSliph::EnterExitHoleMode() {}
 
 // 0x801E0438 (88 bytes)
-void CSliph::AdvanceExitHoleMode(float) {
+inline void CSliph::AdvanceExitHoleMode(float) {
     SetRendered(1);
     if (m_animationHasEnded)
         SetMode(1);
 }
 
 // 0x801E0490 (4 bytes)
-void CSliph::ExitExitHoleMode() {}
+inline void CSliph::ExitExitHoleMode() {}
 
 // 0x801E0494 (96 bytes)
-int CSliph::DoIdle() {
+inline int CSliph::DoIdle() {
     int changed;
     if (ModeId() == 22)
         changed = 0;
@@ -741,100 +730,100 @@ int CSliph::DoIdle() {
 }
 
 // 0x801E04F4 (72 bytes)
-void CSliph::AdvanceRecoverMode(float) {
+inline void CSliph::AdvanceRecoverMode(float) {
     if (m_animationHasEnded)
         SetMode(1);
 }
 
 // 0x801E053C (4 bytes)
-void CSliph::EnterAttack1Mode() {}
+inline void CSliph::EnterAttack1Mode() {}
 
 // 0x801E0540 (104 bytes)
-void CSliph::AdvanceAttack1Mode(float) {
+inline void CSliph::AdvanceAttack1Mode(float) {
     if (ModeTime() > 0.5f)
         SetMode(12);
 }
 
 // 0x801E05A8 (4 bytes)
-void CSliph::ExitAttack1Mode() {}
+inline void CSliph::ExitAttack1Mode() {}
 
 // 0x801E05AC (4 bytes)
-void CSliph::EnterAttack2Mode() {}
+inline void CSliph::EnterAttack2Mode() {}
 
 // 0x801E05B0 (104 bytes)
-void CSliph::AdvanceAttack2Mode(float) {
+inline void CSliph::AdvanceAttack2Mode(float) {
     if (ModeTime() > 0.5f)
         SetMode(12);
 }
 
 // 0x801E0618 (4 bytes)
-void CSliph::ExitAttack2Mode() {}
+inline void CSliph::ExitAttack2Mode() {}
 
 // 0x801E061C (4 bytes)
-void CSliph::EnterAttack3Mode() {}
+inline void CSliph::EnterAttack3Mode() {}
 
 // 0x801E0620 (104 bytes)
-void CSliph::AdvanceAttack3Mode(float) {
+inline void CSliph::AdvanceAttack3Mode(float) {
     if (ModeTime() > 0.5f)
         SetMode(12);
 }
 
 // 0x801E0688 (4 bytes)
-void CSliph::ExitAttack3Mode() {}
+inline void CSliph::ExitAttack3Mode() {}
 
 // 0x801E068C (4 bytes)
-void CSliph::EnterAttack4Mode() {}
+inline void CSliph::EnterAttack4Mode() {}
 
 // 0x801E0690 (104 bytes)
-void CSliph::AdvanceAttack4Mode(float) {
+inline void CSliph::AdvanceAttack4Mode(float) {
     if (ModeTime() > 0.5f)
         SetMode(12);
 }
 
 // 0x801E06F8 (4 bytes)
-void CSliph::ExitAttack4Mode() {}
+inline void CSliph::ExitAttack4Mode() {}
 
 // 0x801E06FC (4 bytes)
-void CSliph::EnterAttack5Mode() {}
+inline void CSliph::EnterAttack5Mode() {}
 
 // 0x801E0700 (104 bytes)
-void CSliph::AdvanceAttack5Mode(float) {
+inline void CSliph::AdvanceAttack5Mode(float) {
     if (ModeTime() > 0.5f)
         SetMode(12);
 }
 
 // 0x801E0768 (4 bytes)
-void CSliph::ExitAttack5Mode() {}
+inline void CSliph::ExitAttack5Mode() {}
 
 // 0x801E076C (4 bytes)
-void CSliph::EnterAttack6Mode() {}
+inline void CSliph::EnterAttack6Mode() {}
 
 // 0x801E0770 (104 bytes)
-void CSliph::AdvanceAttack6Mode(float) {
+inline void CSliph::AdvanceAttack6Mode(float) {
     if (ModeTime() > 0.5f)
         SetMode(12);
 }
 
 // 0x801E07D8 (4 bytes)
-void CSliph::ExitAttack6Mode() {}
+inline void CSliph::ExitAttack6Mode() {}
 
 // 0x801E07DC (4 bytes)
-void CSliph::EnterAttack7Mode() {}
+inline void CSliph::EnterAttack7Mode() {}
 
 // 0x801E07E0 (104 bytes)
-void CSliph::AdvanceAttack7Mode(float) {
+inline void CSliph::AdvanceAttack7Mode(float) {
     if (ModeTime() > 0.5f)
         SetMode(12);
 }
 
 // 0x801E0848 (4 bytes)
-void CSliph::ExitAttack7Mode() {}
+inline void CSliph::ExitAttack7Mode() {}
 
 // 0x801E084C (4 bytes)
-void CSliph::EnterThrowMode() {}
+inline void CSliph::EnterThrowMode() {}
 
 // 0x801E0850 (196 bytes)
-void CSliph::AdvanceThrowMode(float) {
+inline void CSliph::AdvanceThrowMode(float) {
     m_turningScale = 0.0f;
     if (m_animationHasEnded) {
         SetMode(21);
@@ -843,9 +832,4 @@ void CSliph::AdvanceThrowMode(float) {
 }
 
 // 0x801E0914 (4 bytes)
-void CSliph::ExitThrowMode() {}
-
-// 0x801E0918 (44 bytes)
-extern "C" void fn_801E0918() {
-    fn_801DF92C(1, 0xFFFF);
-}
+inline void CSliph::ExitThrowMode() {}

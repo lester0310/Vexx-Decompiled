@@ -3,6 +3,7 @@
 // Built with -mps-float. Owns .rodata 0x80285BAC-0x80285CF8, so the constants must stay literals.
 #include "game/paired_matrix.hpp"
 
+// The compiler makes the method table here. The build compares it with retail and links the retail one (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -12,7 +13,6 @@ extern const char lbl_80285BF4[] = "Filename not saved in release builds.";
 extern const char lbl_80285C1C[] = "";
 
 extern "C" {
-extern const void* const __vt__6CShark[];  // the method table of CShark
 extern const CActorModeInfo m_ModeTable__6CShark[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
 extern const float lbl_802831A4;  // 0.5
@@ -21,7 +21,6 @@ matrix4& multiplyBy(matrix4*, const matrix4&) __asm__("__ml__FRC7matrix4RC7matri
 int sym_CGeneralAi_CTarget_operator(const CGeneralAi::CTarget*);
 void InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(CActor*, int bone, const matrix4* (*function)(const matrix4*, const matrix4*, const vector3&, int, void*), void* context, int);
 void ActivateOverrideBone__6CActorCFi(CActor*, int bone);  // starts the function of the bone. INFERRED
-void __dt__9CCreatureFv(CCreature* self);
 }
 
 extern "C" const CActorModeInfoList m_ModeHierarchy__6CShark = {m_ModeTable__6CShark, &m_ModeHierarchy__9CCreature};
@@ -30,7 +29,8 @@ extern "C" const CActorModeInfo m_ModeTable__6CShark[] = {
     {0, 0, 0, 0, 0, 0, 0, 0},
 };
 
-inline CShark::CShark(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
+// The original linker removed the separate copy of the constructor, but kept its constants (0x80285CCC). The game runs the copy that is expanded in Make.
+inline STRIPPED_BY_LINKER CShark::CShark(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
     CLookAngles lowest(-0.17453292f, -0.61086524f, 0.0f);
     CLookAngles highest(0.17453292f, 0.61086524f, 0.0f);
     m_look.m_lowest = lowest;
@@ -157,27 +157,23 @@ void CShark::AdvancePatrolMode(float) {
 
 // String of the inline functions that wait for a resource; not used in this build.
 extern const char lbl_80285CA4[] = "Blocking on an async load for CRC=%x.\n";
-// The constants of the constructor. The original linker removed its separate copy, but not these.
-extern const float lbl_80285CCC[] = {-0.17453292f, -0.61086524f, 0.0f, 0.17453292f, 0.61086524f, -1.0f};
+// The functions from here on are inline: the compiler writes them out in the order of their definitions.
 
 // 0x801DE38C (12 bytes)
-const CActorModeInfo* CShark::ModeTable() const {
+inline const CActorModeInfo* CShark::ModeTable() const {
     return m_ModeTable__6CShark;
 }
 
 // 0x801DE398 (12 bytes)
-const CActorModeInfoList* CShark::ModeHierarchy() const {
+inline const CActorModeInfoList* CShark::ModeHierarchy() const {
     return &m_ModeHierarchy__6CShark;
 }
 
-// 0x801DE3A4 (48 bytes): the destructor
-extern "C" void __dt__6CSharkFv(CShark* self) {
-    SetMethodTable(self, __vt__6CShark);
-    __dt__9CCreatureFv(self);
-}
+// 0x801DE3A4 (48 bytes)
+CShark::~CShark() {}
 
 // 0x801DE3D4 (148 bytes)
-void CShark::Update(float time) {
+inline void CShark::Update(float time) {
     if (!Player(this))
         return;
     ActivateOverrideBone__6CActorCFi(this, 13);
@@ -188,7 +184,7 @@ void CShark::Update(float time) {
 }
 
 // 0x801DE468 (104 bytes)
-int CShark::ParseProperty(CTextFileParser& parser) {
+inline int CShark::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
     if (parser.GetProperty(this, MemberProperties__6CShark) != 0)
         parsed = 1;
@@ -198,34 +194,34 @@ int CShark::ParseProperty(CTextFileParser& parser) {
 }
 
 // 0x801DE4D0 (100 bytes)
-void CShark::HandleAllResourcesLoaded(CGeometry* geometry) {
+inline void CShark::HandleAllResourcesLoaded(CGeometry* geometry) {
     CCreature::HandleAllResourcesLoaded(geometry);
     InitializeBoneOverride__6CActorCFiPFPC7matrix4PC7matrix4RC7vector3iPv_RC7matrix4Pvi(this, 13, HeadTrackCallBack, this, 0);
     SetMode(2);
 }
 
 // 0x801DE534 (76 bytes)
-void CShark::HandleCollisionWithPlayer(CActor& player, const CCollision& collision) {
+inline void CShark::HandleCollisionWithPlayer(CActor& player, const CCollision& collision) {
     CCreature::HandleCollisionWithPlayer(player, collision);
     TurnOffCollisionWithPlayer(1.0f);
 }
 
 // 0x801DE580 (40 bytes)
-void CShark::TurnOnCollisionWithPlayer() {
+inline void CShark::TurnOnCollisionWithPlayer() {
     m_collidesWith |= 8;
     m_alsoIgnores &= ~8;
     unknown928 = 0.0f;
 }
 
 // 0x801DE5A8 (32 bytes)
-void CShark::TurnOffCollisionWithPlayer(float time) {
+inline void CShark::TurnOffCollisionWithPlayer(float time) {
     unknown928 = time;
     m_collidesWith &= ~8;
     m_alsoIgnores |= 8;
 }
 
 // 0x801DE5C8 (200 bytes)
-void CShark::EnterModeAfterCollisionWithPlayer(CActor&) {
+inline void CShark::EnterModeAfterCollisionWithPlayer(CActor&) {
     if (ModeId() == 5) {
         m_ignorePlayerTimeLeft = m_times.m_ignorePlayer.Pick();
         SetMode(12);
@@ -233,18 +229,18 @@ void CShark::EnterModeAfterCollisionWithPlayer(CActor&) {
 }
 
 // 0x801DE690 (8 bytes)
-int CShark::EnterRecoverOrNextBestMode() {
+inline int CShark::EnterRecoverOrNextBestMode() {
     return 0;
 }
 
 // 0x801DE698 (84 bytes)
-void CShark::AdvanceRecoverMode(float) {
+inline void CShark::AdvanceRecoverMode(float) {
     m_increaseScale = 1.0f;
     if (m_countdown.m_hasExpired)
         SetMode(2);
 }
 
 // 0x801DE6EC (52 bytes)
-void CShark::AdvanceDieMode(float) {
+inline void CShark::AdvanceDieMode(float) {
     End();
 }

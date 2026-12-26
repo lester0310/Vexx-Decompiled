@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - Snuffle: blows the player away or sucks the player in
 // Range: 0x801E0944 - 0x801E10D0 (1932 bytes, 21 functions). INFERRED: the file name, from the class.
 // Built with -mps-float. Owns .rodata 0x802860F8-0x802862D4 and .bss 0x8031ECAC-0x8031ECBC, so the constants must stay literals.
+// The compiler makes the method table here. The build compares it with retail and links the retail one (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -10,15 +11,13 @@ extern const char lbl_80286140[] = "Filename not saved in release builds.";
 extern const char lbl_80286168[] = "";
 
 extern "C" {
-extern const void* const __vt__8CSnuffle[];  // the method table of CSnuffle
 extern const CActorModeInfo m_ModeTable__8CSnuffle[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
-void __dt__9CCreatureFv(CCreature* self);
 }
 
-// The scales of the properties. They are at the end of the constants, behind those of the functions.
-extern const float lbl_802862CC;
-extern const float lbl_802862D0;
+// The scales of the properties. The compiler writes them out at the end of the constants (0x802862CC and 0x802862D0).
+static const float kHalfAngleFromDegrees = 0.008726646f;  // to radians
+static const float kFromPercent = 0.01f;
 
 extern "C" const CActorModeInfoList m_ModeHierarchy__8CSnuffle = {m_ModeTable__8CSnuffle, &m_ModeHierarchy__9CCreature};
 
@@ -30,10 +29,10 @@ extern "C" const CActorModeInfo m_ModeTable__8CSnuffle[] = {
 
 extern "C" const CProperty MemberProperties__8CSnuffle[] = {
     {"sbrd", 13, 1404, 0},
-    {"sbcs", 13, 1408, &lbl_802862D0},
-    {"sbes", 13, 1412, &lbl_802862D0},
-    {"sbfr", 13, 1416, &lbl_802862D0},
-    {"sbdg", 13, 1424, &lbl_802862CC},
+    {"sbcs", 13, 1408, &kFromPercent},
+    {"sbes", 13, 1412, &kFromPercent},
+    {"sbfr", 13, 1416, &kFromPercent},
+    {"sbdg", 13, 1424, &kHalfAngleFromDegrees},
     {"sbtm", 13, 1400, 0},
     {0, 0, 0, 0},
 };
@@ -95,55 +94,53 @@ void CSnuffle::ApplySuckBlowForce() {
 
 // String of the inline functions that wait for a resource; not used in this build.
 extern const char lbl_80286294[] = "Blocking on an async load for CRC=%x.\n";
-extern const float lbl_802862BC = 0.0f;  // of the constructor, whose separate copy the original linker removed
+// The functions from here on are inline: the compiler writes them out in the order of their definitions.
 
 // 0x801E0D1C (12 bytes)
-const CActorModeInfo* CSnuffle::ModeTable() const {
+inline const CActorModeInfo* CSnuffle::ModeTable() const {
     return m_ModeTable__8CSnuffle;
 }
 
 // 0x801E0D28 (12 bytes)
-const CActorModeInfoList* CSnuffle::ModeHierarchy() const {
+inline const CActorModeInfoList* CSnuffle::ModeHierarchy() const {
     return &m_ModeHierarchy__8CSnuffle;
 }
 
 // 0x801E0D34 (32 bytes)
-void CSnuffle::EnterSuck(CActor& actor) {
+inline void CSnuffle::EnterSuck(CActor& actor) {
     static_cast<CSnuffle&>(actor).EnterSuckMode();
 }
 
 // 0x801E0D54 (32 bytes)
-void CSnuffle::AdvanceSuck(CActor& actor, float time) {
+inline void CSnuffle::AdvanceSuck(CActor& actor, float time) {
     static_cast<CSnuffle&>(actor).AdvanceSuckMode(time);
 }
 
 // 0x801E0D74 (32 bytes)
-void CSnuffle::ExitSuck(CActor& actor) {
+inline void CSnuffle::ExitSuck(CActor& actor) {
     static_cast<CSnuffle&>(actor).ExitSuckMode();
 }
 
 // 0x801E0D94 (32 bytes)
-void CSnuffle::EnterBlow(CActor& actor) {
+inline void CSnuffle::EnterBlow(CActor& actor) {
     static_cast<CSnuffle&>(actor).EnterBlowMode();
 }
 
 // 0x801E0DB4 (32 bytes)
-void CSnuffle::AdvanceBlow(CActor& actor, float time) {
+inline void CSnuffle::AdvanceBlow(CActor& actor, float time) {
     static_cast<CSnuffle&>(actor).AdvanceBlowMode(time);
 }
 
 // 0x801E0DD4 (32 bytes)
-void CSnuffle::ExitBlow(CActor& actor) {
+inline void CSnuffle::ExitBlow(CActor& actor) {
     static_cast<CSnuffle&>(actor).ExitBlowMode();
 }
 
-// 0x801E0DF4 (48 bytes): the destructor
-extern "C" void __dt__8CSnuffleFv(CSnuffle* self) {
-    SetMethodTable(self, __vt__8CSnuffle);
-    __dt__9CCreatureFv(self);
-}
+// 0x801E0DF4 (48 bytes)
+CSnuffle::~CSnuffle() {}
 
-inline CSnuffle::CSnuffle(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
+// The original linker removed the separate copy of the constructor, but kept its constants (0x802862BC). The game runs the copy that is expanded in Make.
+inline STRIPPED_BY_LINKER CSnuffle::CSnuffle(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
     m_radius = 0.0f;
     m_nearForce = 0.0f;
     m_farForce = 0.0f;
@@ -154,12 +151,12 @@ inline CSnuffle::CSnuffle(const char* name, const char* className, const char* g
 }
 
 // 0x801E0E24 (128 bytes)
-CActor* CSnuffle::Make(const char* name, const char* className, const char* geometryFileName) {
+inline CActor* CSnuffle::Make(const char* name, const char* className, const char* geometryFileName) {
     return new CSnuffle(name, className, geometryFileName);
 }
 
 // 0x801E0EA4 (104 bytes)
-int CSnuffle::ParseProperty(CTextFileParser& parser) {
+inline int CSnuffle::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
     if (parser.GetProperty(this, MemberProperties__8CSnuffle) != 0)
         parsed = 1;
@@ -169,45 +166,42 @@ int CSnuffle::ParseProperty(CTextFileParser& parser) {
 }
 
 // 0x801E0F0C (92 bytes)
-int CSnuffle::BounceAndDamagePlayerOnCollision() const {
+inline int CSnuffle::BounceAndDamagePlayerOnCollision() const {
     return Mode(this) == 5 || Mode(this) == 20 || Mode(this) == 19;
 }
 
 // 0x801E0F68 (92 bytes)
-int CSnuffle::DoAttack() {
+inline int CSnuffle::DoAttack() {
     int mode = x_rand2__Fii(0, 1) == 0 ? 20 : 19;
     return SetMode(mode);
 }
 
 // 0x801E0FC4 (16 bytes)
-void CSnuffle::EnterSuckMode() {
+inline void CSnuffle::EnterSuckMode() {
     m_activeForce = -m_force;
 }
 
 // 0x801E0FD4 (116 bytes)
-void CSnuffle::AdvanceSuckMode(float) {
+inline void CSnuffle::AdvanceSuckMode(float) {
     ApplySuckBlowForce();
     if (ModeTime() >= m_blowTime)
         SetMode(1);
 }
 
 // 0x801E1048 (4 bytes)
-void CSnuffle::ExitSuckMode() {}
+inline void CSnuffle::ExitSuckMode() {}
 
 // 0x801E104C (12 bytes)
-void CSnuffle::EnterBlowMode() {
+inline void CSnuffle::EnterBlowMode() {
     m_activeForce = m_force;
 }
 
 // 0x801E1058 (116 bytes)
-void CSnuffle::AdvanceBlowMode(float) {
+inline void CSnuffle::AdvanceBlowMode(float) {
     ApplySuckBlowForce();
     if (ModeTime() >= m_blowTime)
         SetMode(1);
 }
 
 // 0x801E10CC (4 bytes)
-void CSnuffle::ExitBlowMode() {}
-
-extern const float lbl_802862CC = 0.008726646f;  // from degrees to half an angle in radians
-extern const float lbl_802862D0 = 0.01f;        // from percent
+inline void CSnuffle::ExitBlowMode() {}

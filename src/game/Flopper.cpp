@@ -2,6 +2,7 @@
 // Range: 0x801D0618 - 0x801D1B88 (5488 bytes, 51 functions). INFERRED: the file name, from the class.
 // Built with -mps-float. Owns .rodata 0x80284630-0x80284884, .data 0x802A7DC0-0x802A7DC4 and .bss 0x8031EBB4-0x8031EBDC, so the constants must
 // stay literals.
+// The compiler makes the method table here. The build compares it with retail and links the retail one (link order).
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
@@ -11,12 +12,10 @@ extern const char lbl_80284678[] = "Filename not saved in release builds.";
 extern const char lbl_802846A0[] = "";
 
 extern "C" {
-extern const void* const __vt__8CFlopper[];  // the method table of CFlopper
 extern const CActorModeInfo m_ModeTable__8CFlopper[];
 extern const CActorModeInfoList m_ModeHierarchy__9CCreature;  // the modes of CCreature
 void UseGroundInfo__6CActorFi(CActor*, int);
 void FindLaunchForTime__10TrajectoryFR7vector3RC7vector3ff(vector3* velocity, const vector3& way, float time, float gravity);
-void __dt__9CCreatureFv(CCreature* self);
 }
 
 static const char* HIT_GROUND_PARTICLE_SPAWN = "HitGroundParticleSpawn";
@@ -38,6 +37,8 @@ extern "C" const CProperty MemberProperties__8CFlopper[] = {
 
 // An object with a constructor that many source files have, from a shared header. INFERRED: everything but the 0 in its second word (lbl_8031EBD8).
 struct StaticObject {
+    StaticObject() : m_value(0) {}
+
     int unknown0;
     int m_value;
 };
@@ -161,115 +162,104 @@ void CFlopper::AdvanceHoldPositionMode(float) {
 
 // String of the inline functions that wait for a resource; not used in this build.
 extern const char lbl_8028482C[] = "Blocking on an async load for CRC=%x.\n";
-extern const float lbl_80284854 = 0.0f;  // of the constructor, whose separate copy the original linker removed
-
-// 0x801D12C8 (40 bytes): the compiler made it in the original, for a static variable of a header
-extern "C" void fn_801D12C8(int initialize, int priority) {
-    if (priority != 0xFFFF)
-        return;
-    if (initialize == 0)
-        return;
-    staticObject.m_value = 0;
-}
+// The functions from here on are inline: the compiler writes them out in the order of their definitions.
 
 // 0x801D12F0 (12 bytes)
-const CActorModeInfo* CFlopper::ModeTable() const {
+inline const CActorModeInfo* CFlopper::ModeTable() const {
     return m_ModeTable__8CFlopper;
 }
 
 // 0x801D12FC (12 bytes)
-const CActorModeInfoList* CFlopper::ModeHierarchy() const {
+inline const CActorModeInfoList* CFlopper::ModeHierarchy() const {
     return &m_ModeHierarchy__8CFlopper;
 }
 
 // 0x801D1308 (32 bytes)
-void CFlopper::EnterDive(CActor& actor) {
+inline void CFlopper::EnterDive(CActor& actor) {
     static_cast<CFlopper&>(actor).EnterDiveMode();
 }
 
 // 0x801D1328 (32 bytes)
-void CFlopper::AdvanceDive(CActor& actor, float time) {
+inline void CFlopper::AdvanceDive(CActor& actor, float time) {
     static_cast<CFlopper&>(actor).AdvanceDiveMode(time);
 }
 
 // 0x801D1348 (32 bytes)
-void CFlopper::ExitDive(CActor& actor) {
+inline void CFlopper::ExitDive(CActor& actor) {
     static_cast<CFlopper&>(actor).ExitDiveMode();
 }
 
 // 0x801D1368 (32 bytes)
-void CFlopper::EnterBump(CActor& actor) {
+inline void CFlopper::EnterBump(CActor& actor) {
     static_cast<CFlopper&>(actor).EnterBumpMode();
 }
 
 // 0x801D1388 (32 bytes)
-void CFlopper::AdvanceBump(CActor& actor, float time) {
+inline void CFlopper::AdvanceBump(CActor& actor, float time) {
     static_cast<CFlopper&>(actor).AdvanceBumpMode(time);
 }
 
 // 0x801D13A8 (32 bytes)
-void CFlopper::ExitBump(CActor& actor) {
+inline void CFlopper::ExitBump(CActor& actor) {
     static_cast<CFlopper&>(actor).ExitBumpMode();
 }
 
 // 0x801D13C8 (32 bytes)
-void CFlopper::EnterLookAround(CActor& actor) {
+inline void CFlopper::EnterLookAround(CActor& actor) {
     static_cast<CFlopper&>(actor).EnterLookAroundMode();
 }
 
 // 0x801D13E8 (32 bytes)
-void CFlopper::AdvanceLookAround(CActor& actor, float time) {
+inline void CFlopper::AdvanceLookAround(CActor& actor, float time) {
     static_cast<CFlopper&>(actor).AdvanceLookAroundMode(time);
 }
 
 // 0x801D1408 (32 bytes)
-void CFlopper::ExitLookAround(CActor& actor) {
+inline void CFlopper::ExitLookAround(CActor& actor) {
     static_cast<CFlopper&>(actor).ExitLookAroundMode();
 }
 
 // 0x801D1428 (32 bytes)
-void CFlopper::EnterJump(CActor& actor) {
+inline void CFlopper::EnterJump(CActor& actor) {
     static_cast<CFlopper&>(actor).EnterJumpMode();
 }
 
 // 0x801D1448 (32 bytes)
-void CFlopper::AdvanceJump(CActor& actor, float time) {
+inline void CFlopper::AdvanceJump(CActor& actor, float time) {
     static_cast<CFlopper&>(actor).AdvanceJumpMode(time);
 }
 
 // 0x801D1468 (32 bytes)
-void CFlopper::ExitJump(CActor& actor) {
+inline void CFlopper::ExitJump(CActor& actor) {
     static_cast<CFlopper&>(actor).ExitJumpMode();
 }
 
 // 0x801D1488 (32 bytes)
-void CFlopper::EnterHoldPosition(CActor& actor) {
+inline void CFlopper::EnterHoldPosition(CActor& actor) {
     static_cast<CFlopper&>(actor).EnterHoldPositionMode();
 }
 
 // 0x801D14A8 (32 bytes)
-void CFlopper::AdvanceHoldPosition(CActor& actor, float time) {
+inline void CFlopper::AdvanceHoldPosition(CActor& actor, float time) {
     static_cast<CFlopper&>(actor).AdvanceHoldPositionMode(time);
 }
 
 // 0x801D14C8 (32 bytes)
-void CFlopper::ExitHoldPosition(CActor& actor) {
+inline void CFlopper::ExitHoldPosition(CActor& actor) {
     static_cast<CFlopper&>(actor).ExitHoldPositionMode();
 }
 
-// 0x801D14E8 (48 bytes): the destructor
-extern "C" void __dt__8CFlopperFv(CFlopper* self) {
-    SetMethodTable(self, __vt__8CFlopper);
-    __dt__9CCreatureFv(self);
-}
+// 0x801D14E8 (48 bytes)
+CFlopper::~CFlopper() {}
 
-inline CFlopper::CFlopper(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
+// The original linker removed the separate copy of the constructor, but kept its constants (0x80284854). The game runs the copy that is expanded in Make.
+inline STRIPPED_BY_LINKER CFlopper::CFlopper(const char* name, const char* className, const char* geometryFileName) : CCreature(name, className, geometryFileName) {
     m_lastVelocity.Set(0.0f, 0.0f, 0.0f);
     m_velocity.Set(0.0f, 0.0f, 0.0f);
 }
 
 // 0x801D1518 (180 bytes)
-void CFlopper::Setup() {
+inline void CFlopper::Setup() {
     CCreature::Setup();
     TurnOffCollisionWithPlayer(0.0f);
     SetMode(1);
@@ -283,7 +273,7 @@ void CFlopper::Setup() {
 }
 
 // 0x801D15CC (116 bytes)
-void CFlopper::Update(float time) {
+inline void CFlopper::Update(float time) {
     if (fn_801CD7E8()) {
         MoveTowardsTarget(time);
         TurnTowardsTarget(time);
@@ -292,7 +282,7 @@ void CFlopper::Update(float time) {
 }
 
 // 0x801D1640 (104 bytes)
-int CFlopper::ParseProperty(CTextFileParser& parser) {
+inline int CFlopper::ParseProperty(CTextFileParser& parser) {
     int parsed = 0;
     if (parser.GetProperty(this, MemberProperties__8CFlopper) != 0)
         parsed = 1;
@@ -302,20 +292,20 @@ int CFlopper::ParseProperty(CTextFileParser& parser) {
 }
 
 // 0x801D16A8 (132 bytes)
-CActor* CFlopper::Make(const char* name, const char* className, const char* geometryFileName) {
+inline CActor* CFlopper::Make(const char* name, const char* className, const char* geometryFileName) {
     return new CFlopper(name, className, geometryFileName);
 }
 
 // 0x801D172C (4 bytes)
-void CFlopper::EnterModeAfterCollisionWithPlayer(CActor&) {}
+inline void CFlopper::EnterModeAfterCollisionWithPlayer(CActor&) {}
 
 // 0x801D1730 (8 bytes)
-int CFlopper::ShouldIgnoreObstacleHandling() const {
+inline int CFlopper::ShouldIgnoreObstacleHandling() const {
     return 1;
 }
 
 // 0x801D1738 (84 bytes)
-void CFlopper::HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage) {
+inline void CFlopper::HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::PlayerAttackType attack, float& damage) {
     int mode = ModeId();
     if (!(mode >= 19 && mode <= 22) && mode != 10)
         damage = 0.0f;
@@ -323,35 +313,35 @@ void CFlopper::HandleAttackFromPlayer(CPlayerObject& player, CPlayerAttack::Play
 }
 
 // 0x801D178C (104 bytes)
-int CFlopper::SetMode(int mode) {
+inline int CFlopper::SetMode(int mode) {
     if (mode != 16 && mode != 10 && mode != 23 && mode != 21 && ModeId() == 20)
         return 0;
     return CCreature::SetMode(mode);
 }
 
 // 0x801D17F4 (16 bytes)
-void CFlopper::TurnOnCollisionWithPlayer() {
+inline void CFlopper::TurnOnCollisionWithPlayer() {
     m_alsoIgnores &= ~8;
 }
 
 // 0x801D1804 (16 bytes)
-void CFlopper::TurnOffCollisionWithPlayer(float) {
+inline void CFlopper::TurnOffCollisionWithPlayer(float) {
     m_alsoIgnores |= 8;
 }
 
 // 0x801D1814 (56 bytes)
-int CFlopper::EnterPatrolOrNextBestMode() {
+inline int CFlopper::EnterPatrolOrNextBestMode() {
     return SetMode(1);
 }
 
 // 0x801D184C (56 bytes)
-void CFlopper::ExitAttackMode() {
+inline void CFlopper::ExitAttackMode() {
     CCreature::ExitAttackMode();
     unknown1192 = -1.0f;
 }
 
 // 0x801D1884 (104 bytes)
-void CFlopper::EnterBumpMode() {
+inline void CFlopper::EnterBumpMode() {
     ResetTargets();
     TurnOnCollisionWithPlayer();
     SetRendered(1);
@@ -360,59 +350,59 @@ void CFlopper::EnterBumpMode() {
 }
 
 // 0x801D18EC (72 bytes)
-void CFlopper::AdvanceBumpMode(float) {
+inline void CFlopper::AdvanceBumpMode(float) {
     if (m_animationHasEnded)
         SetMode(21);
 }
 
 // 0x801D1934 (20 bytes)
-void CFlopper::ExitBumpMode() {
+inline void CFlopper::ExitBumpMode() {
     m_playerBounceUpScale = 1.0f;
     m_playerBounceBackScale = 1.0f;
 }
 
 // 0x801D1948 (64 bytes)
-void CFlopper::EnterLookAroundMode() {
+inline void CFlopper::EnterLookAroundMode() {
     m_collidesWith |= 8;
     m_ignores &= ~8;
     AddPublicSetting(static_cast<PublicSettingType>(512));
 }
 
 // 0x801D1988 (72 bytes)
-void CFlopper::AdvanceLookAroundMode(float) {
+inline void CFlopper::AdvanceLookAroundMode(float) {
     if (m_animationHasEnded)
         SetMode(22);
 }
 
 // 0x801D19D0 (64 bytes)
-void CFlopper::ExitLookAroundMode() {
+inline void CFlopper::ExitLookAroundMode() {
     m_collidesWith &= ~8;
     m_ignores |= 8;
     RemovePublicSetting(static_cast<PublicSettingType>(512));
 }
 
 // 0x801D1A10 (12 bytes)
-void CFlopper::EnterJumpMode() {
+inline void CFlopper::EnterJumpMode() {
     m_collidesWithPlayer = 0;
 }
 
 // 0x801D1A1C (92 bytes)
-void CFlopper::ExitJumpMode() {
+inline void CFlopper::ExitJumpMode() {
     TurnOffCollisionWithPlayer(0.0f);
     SetRendered(0);
     m_collidesWithPlayer = 1;
 }
 
 // 0x801D1A78 (32 bytes)
-void CFlopper::EnterHoldPositionMode() {
+inline void CFlopper::EnterHoldPositionMode() {
     ResetTargets();
 }
 
 // 0x801D1A98 (4 bytes)
-void CFlopper::ExitHoldPositionMode() {}
+inline void CFlopper::ExitHoldPositionMode() {}
 
 // 0x801D1A9C (92 bytes)
-void CFlopper::EnterStunHighMode() {
+inline void CFlopper::EnterStunHighMode() {
     CCreature::EnterStunHighMode();
     m_alsoIgnores &= ~8;
     m_ignores |= 8;
@@ -421,14 +411,9 @@ void CFlopper::EnterStunHighMode() {
 }
 
 // 0x801D1AF8 (100 bytes)
-void CFlopper::ExitStunHighMode() {
+inline void CFlopper::ExitStunHighMode() {
     CCreature::ExitStunHighMode();
     TurnOffCollisionWithPlayer(0.0f);
     m_ignores &= ~8;
     SetRendered(0);
-}
-
-// 0x801D1B5C (44 bytes)
-extern "C" void fn_801D1B5C() {
-    fn_801D12C8(1, 0xFFFF);
 }
