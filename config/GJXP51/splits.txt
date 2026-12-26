@@ -2031,6 +2031,12 @@ game/PlainTextFileParser_table.cpp:
 game/Camera_table.cpp:
 	.data       start:0x802AB3A8 end:0x802AB6D8
 
+game/Deity_table.cpp:
+	.data       start:0x802AB6D8 end:0x802AB9F0
+
+game/Microphone_table.cpp:
+	.data       start:0x802AC020 end:0x802AC338
+
 game/pickup_table.cpp:
 	.data       start:0x802AC338 end:0x802AC650
 
@@ -2085,6 +2091,15 @@ game/CollisionOctree_table.cpp:
 game/CollisionPart_table.cpp:
 	.data       start:0x802B1040 end:0x802B1098
 
+game/CylinderCollisionPart_table.cpp:
+	.data       start:0x802B1098 end:0x802B10F0
+
+game/OctreeCollisionPart_table.cpp:
+	.data       start:0x802B10F0 end:0x802B1148
+
+game/SphereCollisionPart_table.cpp:
+	.data       start:0x802B1148 end:0x802B11A0
+
 game/TimedDebugMessage_table.cpp:
 	.data       start:0x802B11A0 end:0x802B1528
 
@@ -2094,8 +2109,14 @@ game/Fog_table.cpp:
 game/ScreenSprite_table.cpp:
 	.data       start:0x802B16E8 end:0x802B1730
 
+game/BoxCollisionPart_table.cpp:
+	.data       start:0x802B1758 end:0x802B17B0
+
 game/JinxedLevel_table.cpp:
 	.data       start:0x802B2120 end:0x802B21A0
+
+game/VexxDeity_table.cpp:
+	.data       start:0x802B21D8 end:0x802B24F0
 
 game/AstaniTranslatingText_table.cpp:
 	.data       start:0x802B24F0 end:0x802B2878

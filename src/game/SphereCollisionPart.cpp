@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - CSphereCollisionPart: a sphere or an ellipsoid around the origin of the part
 // Range: 0x801231F8 - 0x80123678 (1152 bytes, 10 functions). INFERRED: the file name, from the class.
 // Built with -mps-float. Owns .rodata 0x8026E420-0x8026E48C.
+#pragma implementation "sphere_collision_part.hpp"
 #include "game/actor.hpp"
 #include "game/color.hpp"
 #include "game/collision_part_kinds.hpp"

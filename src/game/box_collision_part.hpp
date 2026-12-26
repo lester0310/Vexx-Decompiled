@@ -1,0 +1,23 @@
+#ifndef GAME_BOX_COLLISION_PART_HPP
+#define GAME_BOX_COLLISION_PART_HPP
+// CBoxCollisionPart: the box kind of CCollisionPart. Class and function names are from the PS2 build.
+
+#pragma interface  // BoxCollisionPart.cpp writes the method table
+
+#include "game/collision_part.hpp"
+
+class CBoxCollisionPart : public CCollisionPart {       // 68 bytes
+public:
+    vector3 m_halfSize;                 // 56
+
+    CBoxCollisionPart();
+    virtual ~CBoxCollisionPart();
+    virtual void SetRadius();
+    virtual bool FindCollision(CCollision& collision, const vector3& start, const vector3& movement, float radius) const;
+    virtual float SignedDistanceToBoundary(const vector3& point) const;
+    virtual bool ContainsPoint(const vector3& point) const;
+    virtual bool TestIntersectionWithSphere(const vector3& center, float radius) const;
+    virtual bool FindIntersectionWithSphere(vector3& closest, const vector3& center, float radius) const;
+    virtual void Render(color lines) const;
+};
+#endif

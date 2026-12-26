@@ -29,3 +29,4 @@ Ground info, octree collision part and sphere collision part.
   non-const local or a by-value parameter. The unit owns .rodata 0x8026E3C0-0x8026E48C, with two copies of the x_debug.hpp strings, so the
   original most likely had three source files here.
 - 2026-12-26: the unit was split into its original files, because retail has one block of `x_debug.hpp` strings for each: `GroundInfo`, `OctreeCollisionPart` and `SphereCollisionPart`, now on the shared classes. All functions stay exact.
+- 2026-12-26: the class has a header of its own and the compiler writes its method table, linked as `SphereCollisionPart_table`. `verify_unit.py` → 10/10, main.dol identical.

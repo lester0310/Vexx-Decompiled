@@ -18,6 +18,7 @@ struct vector3 {
     }
 };
 
+#pragma implementation "box_collision_part.hpp"
 #include "game/game_allocator.hpp"
 #include "game/x_string_field.hpp"
 

@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - CCylinderCollisionPart: an upright cylinder around the origin of the part
 // INFERRED: the file name, from the class.
 // Range: 0x801229DC - 0x80122B8C (432 bytes, 8 functions). Function names are from the PS2 build.
+#pragma implementation "cylinder_collision_part.hpp"
 #include "game/Q_Collision.hpp"
 #include "game/game_allocator.hpp"
 #include "game/x_string_field.hpp"

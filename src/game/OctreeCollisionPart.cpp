@@ -1,6 +1,7 @@
 // Vexx (GJXP51) - COctreeCollisionPart: fixed geometry as a part of the collision geometry of an actor
 // Range: 0x80122DA0 - 0x801231F8 (1112 bytes, 9 functions). INFERRED: the file name, from the class.
 // Built with -mps-float. Owns .rodata 0x8026E3C4-0x8026E420.
+#pragma implementation "octree_collision_part.hpp"
 #include "game/actor.hpp"
 #include "game/color.hpp"
 #include "game/collision_part_kinds.hpp"
