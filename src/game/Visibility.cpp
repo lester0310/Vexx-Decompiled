@@ -181,3 +181,8 @@ void CVisibility_DrawPVSStats(CVisibilityData* self) {
 }
 
 }
+
+// Nothing reads it. INFERRED: one of g_NODESAMPLES and g_NODEPTR, which the PS2 build has at this place.
+extern "C" {
+int lbl_803081F8;
+}

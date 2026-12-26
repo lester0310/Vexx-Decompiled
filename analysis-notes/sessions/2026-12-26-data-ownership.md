@@ -90,3 +90,11 @@ the path of the tree file, and the GameCube driver answers "not supported".
 
 **A third wrong name is corrected:** 0x8013829C is `x_free(void*)`, not `CPosType::~CPosType()`. The table `MemoryHandlers` of the PS2 build has `x_free` at the same place, and the code frees a block.
 The second entry of the table, 0x8013838C, is `DefaultDebugAllocateFunction(unsigned int, const char*, int)`.
+
+## Round seven: the data of the C library, text buffers
+
+- Three small C files without code, as in newlib: `crt_locale` (`lconv`, `__mb_cur_max`), `crt_impure` (`impure_data`, 772 bytes, and `_impure_ptr`) and `crt_ctype` (`_ctype_`).
+  That they are separate shows in the alignment: the constants of `crt_format` are padded to a multiple of 8, and these follow at a multiple of 4.
+- 0x80258FE4-0x80259008 stays without an owner. It ends in two `double` values, 2^-32 and 2^31, that nothing reads. They look like constants of libgcc, but no file is proven.
+- `TextGroups` owns `NormalCharacters` and its two text buffers. The next word, 0x803081F8, is given to `Visibility` (INFERRED: `g_NODESAMPLES` or `g_NODEPTR`; the PS2 build has both there).
+- Six functions of `CInputManager` have the name of the PS2 method, marked INFERRED, because their PS2 argument types (`CPs2Joystick`) do not exist here.

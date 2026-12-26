@@ -120,7 +120,7 @@ Region* FirstFluidRegion__7CRegionFRC23CQuickVector_P7CRegion_(const QuickVector
 CActor* __ct__12CScreenShakeFfUiUiffffff(void*, float, unsigned int, unsigned int, float, float, float, float, float, float);
 CActor* __ct__12CScreenFlashFffffffffPC7CCamera(void*, float, float, float, float, float, float, float, float, const CCamera*);
 void ActivateRumble__6CLevelFffffRC7vector3(CLevel*, float, float, float, float, const vector3&);   // CLevel::ActivateRumble
-void fn_8008646C(int, int, float);          // CInputManager::RumblePlay
+void RumblePlay__13CInputManagerFiiff(int, int, float);          // CInputManager::RumblePlay
 int GetProperty__15CTextFileParserFPvPC9CProperty(TextFileParser*, void*, const Property*);
 String* __ct__Q25x_std6stringFPCc(String*, const char*);
 void __as__Q25x_std6stringFPCc(void*, const char*);
@@ -625,7 +625,7 @@ void fn_80051CA0(CLevel* level, CActor* actor, float a, float b, float c, float 
 void fn_80051CC4(CLevel*, int player, float strength) {
     GameClock* clock = _g_Game->clock;
     if (!(clock->stopped & (1 << player)))
-        fn_8008646C(player, 0, clock->scale * clock->seconds * strength);
+        RumblePlay__13CInputManagerFiiff(player, 0, clock->scale * clock->seconds * strength);
 }
 
 // CLevel::TriggerLinks

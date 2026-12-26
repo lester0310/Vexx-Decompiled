@@ -377,6 +377,7 @@ address	name	evidence	confidence	date	note
 0x8029CAE0	s_FrameBeginTime$920	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x8029CAFC	s_Storage	PS2	high	2026-12-25	pairing by code: read by 4 named functions of both builds (overlap 100%), value zero
 0x8029CB1C	StatSMemBufferUsed	PS2	high	2026-12-25	pairing by code: read by 1 named functions of both builds (overlap 100%), value same
+0x802A470C	impure_data	PS2	high	2026-12-26	the PS2 build has it directly before _impure_ptr, and _impure_ptr holds its address in both builds
 0x802A4A1C	HISTORY_FILE_NAME$3372	PS2	medium	2026-12-25	read: the only partner of this size in the functions that read it; read by 1 named functions of both builds (overlap 100%), value -
 0x802A4A60	LevelThatLastInstalledHandlerForEndOfVideoStream	PS2	high	2026-12-25	pairing by code: read by 4 named functions of both builds (overlap 100%), value -
 0x802A4A70	m_SwooshManager__18CParticleContainer	PS2	high	2026-12-25	data survey: read by 3 of the 3 known functions that read this address (overlap 1.00); size equal
@@ -1121,6 +1122,7 @@ address	name	evidence	confidence	date	note
 0x8031EC90	REAPPEAR_DISTANCE_SQRD__25@unnamed@ShadowCreep_cpp@	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 1 named functions of both builds (overlap 100%), value -
 0x8031F480	print_function	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -
 0x8031FB30	m_joystick__13CInputManager	PS2	high	2026-12-26	the same size (672); Reset clears it first in both builds
+0x8031FFD8	__mb_cur_max	PS2	high	2026-12-26	the PS2 build has it directly behind _impure_ptr with the same value, 1; the formatting code passes it to _mbtowc_r
 0x8031FFEC	_impure_ptr	PS2	medium	2026-12-25	read: the only partner in the functions that read it, or the same place in the same order; read by 2 named functions of both builds (overlap 50%), value -
 0x803207F8	m_numberOfJoysticks__13CInputManager	PS2	high	2026-12-25	data survey: read by 2 of the 2 known functions that read this address (overlap 1.00); size equal
 0x803207FC	m_pUpdateCallback__13CInputManager	PS2	high	2026-12-25	pairing by code: read by 2 named functions of both builds (overlap 100%), value -

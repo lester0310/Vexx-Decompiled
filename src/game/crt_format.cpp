@@ -4,16 +4,16 @@
 // platform_game_main_loop_suite.cpp (libm and libgcc) follows.
 #include "game/platform_game_varargs.hpp"
 extern "C" int x_vsprintf_pointer(char*, const char*, void*);
-extern "C" { extern const unsigned char platform_ctype_offset[]; }
+extern "C" { extern const char _ctype_[]; }  // crt_ctype.c
 struct RecoveryFormatBuffer { char* cursor; int unused1; int limit1; unsigned short flags; short descriptor; char* begin; int limit2; char unused3[68]; char** state; };
 extern "C" { extern char** _impure_ptr __attribute__((section(".sdata"))); }
 extern "C" { char lbl_802A46E4[] = "0123456789abcdefghijklmnopqrstuvwxyz"; }
 extern "C" { int x_vsprintf__FPcPCcPc(char*, void*, const char*, void*); }
-extern "C" { extern char lconv[]; }
+extern "C" { extern const char lconv[]; }  // crt_locale.c
 extern "C" {
 // 0x8003A638 (28 bytes): tolower
 // Name from the official library, identified by use; not in the PS2 symbols.
-int tolower(int c) { const unsigned char* p=platform_ctype_offset+c; return (*p & 1) ? c+32 : c; }
+int tolower(int c) { const unsigned char* p=(const unsigned char*)_ctype_+1+c; return (*p & 1) ? c+32 : c; }
 }
 
 extern "C" {
@@ -43,7 +43,7 @@ void itoa(unsigned int number, char* out, int base) { unsigned int negative = nu
 
 extern "C" {
 // 0x8003A850 (1152 bytes): fftoa
-extern char* lbl_80320618 __attribute__((section(".sbss")));
+static char* lbl_80320618 __attribute__((section(".sbss"))) = 0;  // the text that fftoa writes
 double floor(double);
 double fmod(double, double);
 
@@ -176,7 +176,7 @@ int x_vsprintf_pointer(char* p, const char* format, void* args) { return x_vspri
 }
 
 extern "C" {
-extern unsigned lbl_8031FFD8 __attribute__((section(".sdata")));
+extern int __mb_cur_max __attribute__((section(".sdata")));  // __mb_cur_max
 char lbl_80303858[128];
 void* memchr(const void*, int, unsigned);
 // memcpy under another name: retail always calls it, but the compiler expands copies of a few bytes when it knows the name.
@@ -241,7 +241,7 @@ extern "C" int x_vsprintf__FPcPCcPc(char* data, void* stream, const char* fmt0, 
     ret = 0;
     for (;;) {
         cp = fmt;
-        while ((n = _mbtowc_r(_impure_ptr, &wc, (const unsigned char*)fmt, lbl_8031FFD8, &state)) > 0) {
+        while ((n = _mbtowc_r(_impure_ptr, &wc, (const unsigned char*)fmt, __mb_cur_max, &state)) > 0) {
             fmt += n;
             if (wc == '%') { fmt--; break; }
         }
@@ -472,7 +472,7 @@ extern "C" {
 // 0x8003C5B4 (12 bytes): _localeconv_r
 // Name from the official library, identified by use; not in the PS2 symbols.
 char* _localeconv_r(void*) {
-    return lconv;
+    return (char*)lconv;
 }
 }
 

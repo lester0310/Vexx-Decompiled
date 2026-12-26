@@ -462,6 +462,19 @@ game/crt_format.cpp:
 	.rodata     start:0x80258DE0 end:0x80258EA0
 	.data       start:0x802A46E4 end:0x802A470C
 	.bss        start:0x80303858 end:0x803038D8
+	.sbss       start:0x80320618 end:0x8032061C
+
+game/crt_locale.c:
+	.rodata     start:0x80258EA0 end:0x80258EDC
+	.sdata      start:0x8031FFD8 end:0x8031FFEC
+
+game/crt_impure.c:
+	.rodata     start:0x80258EDC end:0x80258EE0
+	.data       start:0x802A470C end:0x802A4A10
+	.sdata      start:0x8031FFEC end:0x8031FFF0
+
+game/crt_ctype.c:
+	.rodata     start:0x80258EE0 end:0x80258FE4
 
 game/libm_fmod.c:
 	.text       start:0x8003C6E0 end:0x8003CA6C
@@ -766,11 +779,13 @@ game/TextGroups.cpp:
 	.text       start:0x80082434 end:0x80083C48
 	.rodata     start:0x80262148 end:0x80262838
 	.data       start:0x802A4B30 end:0x802A4B34
+	.bss        start:0x80307920 end:0x803081F8
 
 game/Visibility.cpp:
 	.text       start:0x80083C48 end:0x8008417C
 	.rodata     start:0x80262838 end:0x80262914
 	.data       start:0x802A4B3C end:0x802A4B40
+	.bss        start:0x803081F8 end:0x803081FC
 
 game/actor_8008417c.cpp:
 	.text       start:0x8008417C end:0x800842C8

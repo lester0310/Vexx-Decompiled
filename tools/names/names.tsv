@@ -1903,6 +1903,12 @@ address	name	evidence	confidence	date	note
 0x8008609C	Update__13CInputManagerFv	PS2	high	2026-12-25	matcher (caller), strong; code: 3 of 3 callees, 1 of 1 callers, 70% of 31 constants
 0x800862C4	Install__13CInputManagerFv	PS2	medium	2026-12-26	only calls Reset, as in the PS2 build; Install, Remove, Reset and the eight functions after them stand in the same order in both builds
 0x800862E4	Remove__13CInputManagerFv	PS2	medium	2026-12-26	only calls Reset, as in the PS2 build; Install, Remove, Reset and the eight functions after them stand in the same order in both builds
+0x800863AC	JoystickButtonValue__13CInputManagerFiUi	INFERRED	high	2026-12-26	the PS2 build has this method at the same place and its code does the same; its argument types are CPs2Joystick types, whose GameCube form is unknown
+0x8008646C	RumblePlay__13CInputManagerFiiff	INFERRED	high	2026-12-26	the PS2 build has this method at the same place and its code does the same; its argument types are CPs2Joystick types, whose GameCube form is unknown
+0x80086518	RumbleStop__13CInputManagerFi	INFERRED	high	2026-12-26	the PS2 build has this method at the same place and its code does the same; its argument types are CPs2Joystick types, whose GameCube form is unknown
+0x80086554	RumblePause__13CInputManagerFi	INFERRED	high	2026-12-26	the PS2 build has this method at the same place and its code does the same; its argument types are CPs2Joystick types, whose GameCube form is unknown
+0x80086590	RumbleResume__13CInputManagerFi	INFERRED	high	2026-12-26	the PS2 build has this method at the same place and its code does the same; its argument types are CPs2Joystick types, whose GameCube form is unknown
+0x800865CC	SetDeviceConnectionCallback__13CInputManagerFPFii_v	INFERRED	high	2026-12-26	the PS2 build has this method at the same place and its code does the same; its argument types are CPs2Joystick types, whose GameCube form is unknown
 0x800865D8	SetUpdateCallback__13CInputManagerFPFv_v	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers
 0x800865E4	EmptyAllLists__10CEffectSysFv	PS2	medium	2026-12-25	matcher (callee), fair; code: 1 of 1 callees, 1 of 1 callers, 100% of 14 constants
 0x8008685C	AddEmitDef__10CEffectSysFRC8CEmitDef	PS2	medium	2026-12-25	read: the code does what the name says; matcher (callee): 1 of 1 callers, 27% of 37 constants

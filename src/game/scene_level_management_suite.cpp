@@ -405,7 +405,7 @@ void ListUpdatingActors__17CActorUpdateGridsCFR22CQuickVector_P6CActor_RC7vector
 void Update__15CLevelFragmentsFv(CLevelFragments*);
 void CParticleContainer_Update(CParticleContainer*);
 void CParticleContainer_Render(CParticleContainer*, int);
-void fn_8008646C(int, int, float, float);   // CInputManager::RumblePlay
+void RumblePlay__13CInputManagerFiiff(int, int, float, float);   // CInputManager::RumblePlay
 void fn_800E7994(CPortalManager*, CCamera*);
 void fn_800E7A5C(CPortalManager*, CCamera*);
 void PostRender__14CPortalManagerFR7CCamera(CPortalManager*, CCamera*);
@@ -2395,7 +2395,7 @@ void ActivateRumble__6CLevelFffffRC7vector3(CLevel* level, float strength, float
             if (isNear) {
                 GameClock* clock = _g_Game->clock;
                 if (!clock->IsStopped(LastJoystickId__6CActorCFv(player)))
-                    fn_8008646C(LastJoystickId__6CActorCFv(player), 0, _g_Game->clock->scale * _g_Game->clock->seconds * scaled, duration);
+                    RumblePlay__13CInputManagerFiiff(LastJoystickId__6CActorCFv(player), 0, _g_Game->clock->scale * _g_Game->clock->seconds * scaled, duration);
             }
         }
     }
