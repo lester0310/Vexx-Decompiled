@@ -3,6 +3,12 @@
 // Range: 0x800711DC - 0x800756FC
 #include "game/materials_textures_types.hpp"
 
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+CMaterialManager* _g_pMaterialManager __attribute__((aligned(8))) = 0;
+extern "C" {
+int lbl_802A4AD4 = 0;  // set while bitmaps must not be sent to video memory
+}
+
 inline int FileExists(const char* path) { return _STDIO_FileExists(path); }
 
 inline float Wrap(float time, const float& period) {

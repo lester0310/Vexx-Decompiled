@@ -17,15 +17,22 @@ extern const char lbl_8027288C[];   // ".DSP"
 extern const float lbl_80272894;    // 0.0
 extern const float lbl_80272898;    // 0.5
 extern const float lbl_8027289C;    // 0.0
-extern const char lbl_802A678C[];   // the file list of the sound hardware
-extern void* lbl_802A6894;          // file handle and offset of the last file that was opened
-extern int lbl_802A6898;
 extern int lbl_8030B3D8;            // is _NewItem constructed?
 extern ItemInstancePair _NewItem;   // static object of LoadAudioObject
-extern int bBlockingRead;           // static object of DiskInterface
 int fn_80152B44(void (*)());        // atexit
 void fn_80147814();
 void fn_801473B8(int, int);
+}
+
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+AudioDriver* AudioDriver::DriverPointer __attribute__((aligned(8))) = 0;
+extern "C" char lbl_802A678C[256] = {0};  // the file list of the sound hardware
+int AudioDriver::m_AudioDriverDebugLevel = 0;
+extern "C" {
+int lbl_802A6890 = 0;        // the number of the last asynchronous read; used in audio_platform
+void* lbl_802A6894 = 0;      // file handle and offset of the last file that was opened
+int lbl_802A6898 = 0;
+int bBlockingRead = 0;       // static object of DiskInterface
 }
 
 enum {

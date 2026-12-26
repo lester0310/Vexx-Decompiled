@@ -7,7 +7,7 @@
 
 class CCameraPointAttractBehavior : public CCameraBehavior {
 public:
-    static const dynamic_cast_info_type m_dynamic_cast_info;
+    static dynamic_cast_info_type m_dynamic_cast_info;
 
     CCameraPointAttractBehavior(const char* name, const char* className, const char* geometryFileName);
     static CActor* Make(const char* name, const char* className, const char* geometryFileName);
@@ -46,6 +46,9 @@ void CCameraPointAttractBehavior::Update(float time) {
             Camera()->m_flags |= 4;
     }
 }
+
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+CActor::dynamic_cast_info_type CCameraPointAttractBehavior::m_dynamic_cast_info __attribute__((aligned(8))) = {&CCameraBehavior::m_dynamic_cast_info};
 
 const CActor::dynamic_cast_info_type* CCameraPointAttractBehavior::dynamic_cast_info() const { return &m_dynamic_cast_info; }
 

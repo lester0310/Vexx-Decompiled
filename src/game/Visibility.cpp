@@ -41,7 +41,7 @@ struct IffStub {
 
 extern "C" {
 extern int lbl_8030A908[];  // options object, 10 fields
-extern int lbl_802A4B3C;
+int lbl_802A4B3C = 0;
 
 int seekChunk__3IffFPCci(IffStub*, const char*, int);
 void readF32_pointer(IffStub*, float*, int);

@@ -15,7 +15,10 @@ extern const unsigned int lbl_8026E66C[] = {
 
 extern "C" {
 extern void fn_80231544(void*);
-extern void* lbl_802A64C0[];
+// The names of the languages
+extern const char lbl_8026E69C[], lbl_8026E6A4[], lbl_8026E6B0[], lbl_8026E6B8[], lbl_8026E6C0[], lbl_8026E6C8[], lbl_8026E6D4[], lbl_8026E6DC[];
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+const char* lbl_802A64C0[] __attribute__((aligned(8))) = {lbl_8026E69C, lbl_8026E6A4, lbl_8026E6B0, lbl_8026E6B8, lbl_8026E6C0, lbl_8026E6C8, lbl_8026E6D4, lbl_8026E6DC};
 }
 
 struct Color {
@@ -233,7 +236,7 @@ struct CameraOptions {
 };
 
 struct LanguageOption {
-    void* name;
+    const char* name;
     unsigned int language;
     unsigned int current;
     LanguageOption() : name(0), language(1), current(0) { Update(); }

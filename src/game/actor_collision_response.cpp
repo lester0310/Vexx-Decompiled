@@ -539,8 +539,14 @@ struct DefaultMotion {
     int m_words8[12];
 };
 extern "C" DefaultMotion lbl_80309DE4;
-extern "C" int lbl_80309E1C, lbl_802A62D4;
-extern "C" int lbl_802A62D8, lbl_802A62DC;
+extern "C" int lbl_80309E1C;
+extern "C" {
+const void* m_dynamic_cast_info__6CActor = 0;  // the type information of CActor: it has no base class
+int lbl_802A62D4 = 1;
+int lbl_802A62D8 = 0;
+int lbl_802A62DC = 0;
+int _IsDoingBaseUpdate = 0;
+}
 extern "C" CAngularPhysics* lbl_802A6360;
 extern "C" CActorDrawInfo* lbl_802A6364;
 extern "C" void __ct__12CActorMotionFv(DefaultMotion*);

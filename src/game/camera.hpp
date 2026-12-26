@@ -34,7 +34,7 @@ public:
     matrix4 m_viewToWorld;              // 1104
     matrix4 m_worldToView;              // 1168
 
-    static const dynamic_cast_info_type m_dynamic_cast_info;
+    static dynamic_cast_info_type m_dynamic_cast_info;
 
     CCamera();
     CCamera(const char* name, const char* className, const char* geometryFileName);
@@ -100,7 +100,7 @@ struct CCameraPoints {
 class CBlendedCamera : public CCamera {
 public:
     enum ePositionPriority { kLowestPriority };
-    static const dynamic_cast_info_type m_dynamic_cast_info;
+    static dynamic_cast_info_type m_dynamic_cast_info;
 
     vector3 m_previousPosition;       // 1232
     vector3 m_previousLookAt;         // 1244
@@ -206,7 +206,7 @@ struct ActorPointer : ActorRef {
 
 class CThirdPersonCamera : public CBlendedCamera {
 public:
-    static const dynamic_cast_info_type m_dynamic_cast_info;
+    static dynamic_cast_info_type m_dynamic_cast_info;
 
     ActorPointer m_focusActor;        // 1784
     float m_height;                   // 1796
@@ -323,7 +323,7 @@ public:
     int m_wasUpdated;                               // 2016
     int unknown2020;
 
-    static const dynamic_cast_info_type m_dynamic_cast_info;
+    static dynamic_cast_info_type m_dynamic_cast_info;
     static const CJinxedCameraAction m_CameraJoystickActions[4];
 
     static void* operator new(unsigned int size);
@@ -399,7 +399,7 @@ public:
     int m_hasCinematicPriority;     // 712
     int m_collidesWhileActive;      // 716
 
-    static const dynamic_cast_info_type m_dynamic_cast_info;
+    static dynamic_cast_info_type m_dynamic_cast_info;
 
     CCameraBehavior(const char* name, const char* className, const char* geometryFileName);
     virtual const dynamic_cast_info_type* dynamic_cast_info() const;      // 1: dynamic_cast_info

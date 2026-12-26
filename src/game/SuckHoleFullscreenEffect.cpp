@@ -10,6 +10,8 @@ extern const char lbl_80261B50[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp"
 extern const char lbl_80261B7C[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_80261B98[] = "Filename not saved in release builds.";
 extern const char lbl_80261BC0[] = "SuckHoleFullscreenEffect";  // s_pClassname points to it
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+const char* s_pClassname__25CSuckHoleFullscreenEffect __attribute__((aligned(8))) = lbl_80261BC0;  // the name of the effect
 
 // 0x8007D2EC
 CSuckHoleFullscreenEffect::CSuckHoleFullscreenEffect(float number, float)

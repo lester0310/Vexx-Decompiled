@@ -466,7 +466,6 @@ struct CProperty {
 extern const char lbl_802A9E70[];
 extern char lbl_80309C00[];
 extern Game* _g_Game;
-extern int sym_Limiter;
 extern char lbl_80309C16[];
 float x_fmod__Fff(float, float);
 void reserve__Q25x_std52vector_P9CPathNode_Q25x_std22allocator_P9CPathNode__FUi(PathNodes*, int);

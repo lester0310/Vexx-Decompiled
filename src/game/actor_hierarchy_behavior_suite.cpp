@@ -44,8 +44,8 @@ void HandleGhostCollisions__6CLevelFR6CActorRC7vector3RC22CQuickVector_P6CActor_
 vector3 LeftOverMovement__10CCollisionCFv(const CCollision*);
 vector3 UnitTangent__10CCollisionCFv(const CCollision*);
 void CheckForSpecialRegionConsiderations__6CActorFRC7vector3PCPC6CActorPCPC6CActor(CActor*, const vector3&, CActor* const*, CActor* const*);
-extern int RecursionCount_9430;  // depth of CActor::Move
-extern int RecursionCount_9988;  // depth of CActor::Turn
+int RecursionCount_9430 = 0;  // depth of CActor::Move
+int RecursionCount_9988 = 0;  // depth of CActor::Turn
 int FindClosestSolidCollisionOnTurn__6CLevelCFR10CCollisionR7vector3PC6CActorRC10quaternionRC22CQuickVector_P6CActor_(const CLevel*, CCollision&, vector3& move, const CActor*, const quaternion&, const CActorArray&);  // FindClosestSolidCollisionOnTurn
 vector3 LocalDirection__6CActorCFRC7vector3(const CActor*, const vector3&);
 vector3 WorldDirection__6CActorCFRC7vector3(const CActor*, const vector3&);
@@ -750,7 +750,7 @@ int Turn__6CActorFPC10quaternionPC7radian3P18CCollisionSubspaceiP10CCollisionPi(
 }
 
 int Scale__6CActorFRC7vector3iP10CCollision(CActor* self, const vector3& scale, int flags, CCollision* result) {
-    static int _RecursionCount;
+    static int _RecursionCount = 0;
     if (_RecursionCount > 5) return 1;
     if (!self->IsCollidable()) {
         self->SetScale(scale);

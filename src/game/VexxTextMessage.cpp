@@ -96,7 +96,7 @@ extern "C" {
 extern CPads lbl_8031FB30;
 extern CGame* _g_Game;
 extern CGame* _g_JinxedGame;
-extern int lbl_802A7B90;                // 1 when the pictures of the buttons are loaded
+int lbl_802A7B90 = 0;                // 1 when the pictures of the buttons are loaded
 extern CScreenSprite* lbl_8031FDE0[];   // the pictures of the buttons
 extern const char* ButtonGraphics__13ResourceNames[];
 extern int lbl_80320858;                // the box on the screen: top

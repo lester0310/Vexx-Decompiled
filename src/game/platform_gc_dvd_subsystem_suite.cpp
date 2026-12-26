@@ -34,13 +34,14 @@ void  x_SetIOHandlers(void *openFn, void *closeFn, void *readFn, void *writeFn,
 
 // Global state lives in the retail .data/.bss splits; this unit only
 // references it, under the retail labels.
-extern QSyncReadCallback s_SyncReadCallback __asm__("lbl_8029CA50");
-extern s32               s_bAsyncComplete   __asm__("lbl_8029CA54");
-extern s32               s_bAsyncBusy       __asm__("lbl_8029CA58");
-extern u32               s_AsyncLength      __asm__("lbl_8029CA5C");
-extern void*             s_pAsyncBuffer     __asm__("lbl_8029CA60");
-extern void*             s_pAsyncAlignedBuf __asm__("lbl_8029CA64");
-extern CAsyncRequest*    s_pActiveRequest   __asm__("lbl_8029CA68");
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+QSyncReadCallback s_SyncReadCallback __asm__("lbl_8029CA50") __attribute__((aligned(8))) = (QSyncReadCallback)GC_CheckDriveStatus;
+s32 s_bAsyncComplete __asm__("lbl_8029CA54") = 0;
+s32 s_bAsyncBusy __asm__("lbl_8029CA58") = 0;
+u32 s_AsyncLength __asm__("lbl_8029CA5C") = 0;
+void *s_pAsyncBuffer __asm__("lbl_8029CA60") = 0;
+void *s_pAsyncAlignedBuf __asm__("lbl_8029CA64") = 0;
+CAsyncRequest *s_pActiveRequest __asm__("lbl_8029CA68") = 0;
 
 // 64 KB bounce buffer; retail labels its 32-byte alignment base (+0x1F).
 extern u8 s_ReadProxyBufferAlign[] __asm__("lbl_802D649B");

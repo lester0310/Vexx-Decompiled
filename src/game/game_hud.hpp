@@ -13,7 +13,7 @@
 
 class CGameHUD : public CHUD {
 public:
-    static const dynamic_cast_info_type m_dynamic_cast_info;
+    static dynamic_cast_info_type m_dynamic_cast_info;
 
     CGameHUD(const CCamera* camera);
     virtual const dynamic_cast_info_type* dynamic_cast_info() const;  // 1: fn_8015A514

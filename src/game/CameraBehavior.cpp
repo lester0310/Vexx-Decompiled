@@ -208,6 +208,9 @@ void CCameraBehavior::Update(float dt) {
     UpdateStandbyState(dt);
 }
 
+extern "C" const CActor::dynamic_cast_info_type m_dynamic_cast_info__6CActor;
+CActor::dynamic_cast_info_type CCameraBehavior::m_dynamic_cast_info = {&m_dynamic_cast_info__6CActor};
+
 const CActor::dynamic_cast_info_type* CCameraBehavior::dynamic_cast_info() const { return &m_dynamic_cast_info; }
 
 // The separate copy of the inline destructor

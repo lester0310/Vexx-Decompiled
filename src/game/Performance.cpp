@@ -27,6 +27,23 @@ extern const char lbl_8026F1E8[] = "AbortMode";
 extern const char lbl_8026F1F4[] = "Degrees";
 extern const char lbl_8026F1FC[] = "Meters";
 extern const char lbl_8026F204[] = "Fall";
+// The names of the properties
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+const char* lbl_802A64F0 __attribute__((aligned(8))) = lbl_8026F184;
+const char* lbl_802A64F4 = lbl_8026F18C;
+const char* lbl_802A64F8 = lbl_8026F194;
+const char* lbl_802A64FC = lbl_8026F19C;
+const char* lbl_802A6500 = lbl_8026F1A4;
+const char* lbl_802A6504 = lbl_8026F1AC;
+const char* lbl_802A6508 = lbl_8026F1B4;
+const char* lbl_802A650C = lbl_8026F1C0;
+const char* lbl_802A6510 = lbl_8026F1C8;
+const char* lbl_802A6514 = lbl_8026F1D4;
+const char* lbl_802A6518 = lbl_8026F1E0;
+const char* lbl_802A651C = lbl_8026F1E8;
+const char* lbl_802A6520 = lbl_8026F1F4;
+const char* lbl_802A6524 = lbl_8026F1FC;
+const char* lbl_802A6528 = lbl_8026F204;
 extern const float lbl_8026F20C = 0.0f;
 }
 
@@ -41,8 +58,6 @@ void LogWarning__5CGameFPCce(CGame*, const char*, ...);
 void* memset(void*, int, int, ...);
 float x_MinAngleDiff__Fff(float, float);
 void FirstActorByName__10CActorTreeCFPCc(CActor** found, CActorTree*, const char* name, ...);
-extern const char* lbl_802A6504;  // "Stream"
-extern const char* lbl_802A64F0;  // "Size"
 }
 const float& LargestFloat(const float& a, const float& b) __asm__("max__H1Zf_5x_stdRCX01T1_RCX01");
 const float& SmallestFloat(const float& a, const float& b) __asm__("fn_0x8022DBB4");
@@ -536,9 +551,6 @@ extern const char lbl_8026F2F4[] = "";
 extern const char lbl_8026F2F8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_8026F324[] = "OS HALTED in DebugHalt()\n";
 
-// The names of the properties
-extern const char *lbl_802A64F4, *lbl_802A64F8, *lbl_802A64FC, *lbl_802A6500, *lbl_802A6508, *lbl_802A650C, *lbl_802A6510;
-extern const char *lbl_802A6514, *lbl_802A6518, *lbl_802A651C, *lbl_802A6520, *lbl_802A6524, *lbl_802A6528;
 }
 
 static inline void ClearProperty(CProperty* entry, const int& size) { memset(entry, 0, size); }

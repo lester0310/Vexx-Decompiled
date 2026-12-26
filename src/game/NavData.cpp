@@ -72,7 +72,7 @@ struct CActorTree {
 extern "C" {
 void* x_memset__FPvii(void* block, int value, int size);
 void fn_8022F7B8(void* list);
-extern float lbl_802A4AD8;
+float lbl_802A4AD8 = 1.5f;
 }
 
 inline float Square(float value) { return value * value; }

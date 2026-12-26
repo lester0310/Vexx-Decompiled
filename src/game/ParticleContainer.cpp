@@ -266,11 +266,12 @@ public:
 extern "C" {
 extern CGame* _g_Game;
 extern CPostProcessing* _s_pPostProcessing__15CPostProcessing;
-extern CSwooshManager* m_SwooshManager__18CParticleContainer;
-extern int m_SwooshManagerReferenceCount__18CParticleContainer;
-extern int lbl_802A4A78;
-extern int lbl_802A4A7C;
-extern int lbl_802A4A80;
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+CSwooshManager* m_SwooshManager__18CParticleContainer __attribute__((aligned(8))) = 0;
+int m_SwooshManagerReferenceCount__18CParticleContainer = 0;
+int lbl_802A4A78 = 5;
+int lbl_802A4A7C = 5;
+int lbl_802A4A80 = 10;
 extern CDebug lbl_80309C09;
 extern int Rendering__13DebugSettings[6];
 

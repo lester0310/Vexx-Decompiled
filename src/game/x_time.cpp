@@ -8,8 +8,8 @@ struct BootInfo {
 
 extern "C" {
 // Timer ticks per second, and the inverse. The first value is a default that x_InitTime replaces.
-extern long long lbl_802A6768;
-extern double g_sOneOverTimerTicksPerSecond;
+long long lbl_802A6768 = 0;
+double g_sOneOverTimerTicksPerSecond = 1.0;
 
 void x_InitTime() {
     // The timer runs at a quarter of the bus clock.

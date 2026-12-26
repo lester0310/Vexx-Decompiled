@@ -448,6 +448,8 @@ float CBlendedCamera::CurrentRoll() const { return m_yaw; }
 
 void CBlendedCamera::UserTakingControlOfCamera() {}
 
+CActor::dynamic_cast_info_type CBlendedCamera::m_dynamic_cast_info = {&CCamera::m_dynamic_cast_info};
+
 const CActor::dynamic_cast_info_type* CBlendedCamera::dynamic_cast_info() const { return &m_dynamic_cast_info; }
 
 void CBlendedCamera::SetCameraPosition(vector3 position) { SetPosition(position); }

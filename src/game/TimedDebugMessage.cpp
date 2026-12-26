@@ -37,7 +37,7 @@ extern const char lbl_8026E880[] = "Filename not saved in release builds.";
 }
 
 extern "C" {
-extern CTimedDebugMessage::CMessages* lbl_802A64E0;  // all messages, or 0
+CTimedDebugMessage::CMessages *lbl_802A64E0 = 0;  // all messages, or 0
 CTimedDebugMessage** fn_80247A4C(CTimedDebugMessage** first, CTimedDebugMessage** last, CTimedDebugMessage* const& message);  // x_std::find
 void fn_80245294(CTimedDebugMessage::CMessages*, CTimedDebugMessage** at);                                                    // erase
 }

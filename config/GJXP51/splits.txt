@@ -39,6 +39,7 @@ game/GC_Font.cpp:
 game/GC_Input.cpp:
 	.text       start:0x80006DD4 end:0x800084BC
 	.rodata     start:0x80257FD8 end:0x80258108
+	.data       start:0x8029CA20 end:0x8029CA30
 
 game/GC_MemoryCard.cpp:
 	.text       start:0x800084BC end:0x8000B318
@@ -47,6 +48,7 @@ game/GC_MemoryCard.cpp:
 
 game/platform_gc_dvd_subsystem_suite.cpp:
 	.text       start:0x8000B318 end:0x8000C14C
+	.data       start:0x8029CA50 end:0x8029CA70
 
 game/GC_Video.cpp:
 	.text       start:0x8000C14C end:0x8000CAA4
@@ -55,6 +57,7 @@ game/GC_Video.cpp:
 game/GC_VRAM.cpp:
 	.text       start:0x8000CAA4 end:0x8000D390
 	.rodata     start:0x802586F8 end:0x802587C0
+	.data       start:0x8029CAE8 end:0x8029CAF0
 
 game/accum_timer.cpp:
 	.text       start:0x8000D390 end:0x8000D4DC
@@ -67,10 +70,12 @@ game/INPUTQ.cpp:
 game/E_SMem.cpp:
 	.text       start:0x8000D6E4 end:0x8000DC6C
 	.rodata     start:0x802587C0 end:0x802588D8
+	.data       start:0x8029CAF8 end:0x8029CB28
 
 game/text_console.cpp:
 	.text       start:0x8000DC6C end:0x8000E384
 	.rodata     start:0x802588E8 end:0x80258938
+	.data       start:0x8029CB28 end:0x8029CB2C
 
 game/view.cpp:
 	.text       start:0x8000E384 end:0x80011A48
@@ -83,6 +88,7 @@ game/GC_Draw.cpp:
 game/engine_states.cpp:
 	.text       start:0x80013D28 end:0x800144D8
 	.rodata     start:0x80258C40 end:0x80258C9C
+	.data       start:0x8029CB30 end:0x8029CB58
 
 game/snapshot_effect.cpp:
 	.text       start:0x800144D8 end:0x80014AC8
@@ -528,6 +534,7 @@ game/splash_screen.cpp:
 game/Game.cpp:
 	.text       start:0x8003FAC8 end:0x8004448C
 	.rodata     start:0x80259634 end:0x8025999C
+	.data       start:0x802A4A18 end:0x802A4A24
 
 game/game_allocator.cpp:
 	.text       start:0x8004448C end:0x80044584
@@ -559,6 +566,7 @@ game/History.cpp:
 
 game/scene_level_management_suite.cpp:
 	.text       start:0x80046F80 end:0x80050620
+	.data       start:0x802A4A60 end:0x802A4A6C
 
 game/level_tail.cpp:
 	.text       start:0x80050620 end:0x80052340
@@ -574,6 +582,7 @@ game/LevelFragments.cpp:
 game/ParticleContainer.cpp:
 	.text       start:0x80052FE8 end:0x80053C28
 	.rodata     start:0x8025A768 end:0x8025A8A8
+	.data       start:0x802A4A70 end:0x802A4A88
 
 game/PreCacheManager.cpp:
 	.text       start:0x80053C28 end:0x80056184
@@ -605,6 +614,7 @@ game/PostEffectLinkEvents.cpp:
 game/PredefinedLinkCauses.cpp:
 	.text       start:0x8005B6F0 end:0x8005F2A0
 	.rodata     start:0x8025C6C8 end:0x8025CEF0
+	.data       start:0x802A4AB0 end:0x802A4AB8
 
 game/PredefinedLinkConditionals.cpp:
 	.text       start:0x8005F2A0 end:0x800614B8
@@ -613,6 +623,7 @@ game/PredefinedLinkConditionals.cpp:
 game/PredefinedLinkEvents.cpp:
 	.text       start:0x800614B8 end:0x800708D8
 	.rodata     start:0x8025D470 end:0x80260750
+	.data       start:0x802A4AC0 end:0x802A4ACC
 	.bss        start:0x803078F4 end:0x803078FC
 
 game/AmbientVolumeManager.cpp:
@@ -626,10 +637,12 @@ game/Material.cpp:
 game/MaterialManager.cpp:
 	.text       start:0x800711DC end:0x800756FC
 	.rodata     start:0x80260B10 end:0x80260C68
+	.data       start:0x802A4AD0 end:0x802A4AD8
 
 game/NavData.cpp:
 	.text       start:0x800756FC end:0x800769AC
 	.rodata     start:0x80260D04 end:0x80260DB8
+	.data       start:0x802A4AD8 end:0x802A4ADC
 	.bss        start:0x803078FC end:0x80307900
 
 game/NavLink.cpp:
@@ -643,6 +656,7 @@ game/NavNode.cpp:
 game/BasePath.cpp:
 	.text       start:0x8007709C end:0x800796C4
 	.rodata     start:0x80260FB0 end:0x80261220
+	.data       start:0x802A4AE0 end:0x802A4AE4
 
 game/PathNode.cpp:
 	.text       start:0x800796C4 end:0x80079CE0
@@ -659,29 +673,35 @@ game/BasicPhysics.cpp:
 game/MotionBlurFullscreenEffect.cpp:
 	.text       start:0x8007B214 end:0x8007B340
 	.rodata     start:0x8026178C end:0x80261844
+	.data       start:0x802A4AE8 end:0x802A4AEC
 
 game/PostEffects.cpp:
 	.text       start:0x8007B340 end:0x8007B84C
 
 game/PostProcessing.cpp:
 	.text       start:0x8007B84C end:0x8007C52C
+	.data       start:0x802A4AF0 end:0x802A4B00
 
 game/PrismEdgedBlurFullscreenEffect.cpp:
 	.text       start:0x8007C52C end:0x8007CC5C
 	.rodata     start:0x80261978 end:0x80261A70
+	.data       start:0x802A4B00 end:0x802A4B0C
 	.bss        start:0x80307900 end:0x80307920
 
 game/RadialBlurFullscreenEffect.cpp:
 	.text       start:0x8007CC5C end:0x8007D2EC
 	.rodata     start:0x80261A70 end:0x80261B50
+	.data       start:0x802A4B10 end:0x802A4B18
 
 game/SuckHoleFullscreenEffect.cpp:
 	.text       start:0x8007D2EC end:0x8007DE70
 	.rodata     start:0x80261B50 end:0x80261C48
+	.data       start:0x802A4B18 end:0x802A4B20
 
 game/WaterWarpFullscreenEffect.cpp:
 	.text       start:0x8007DE70 end:0x8007E83C
 	.rodata     start:0x80261C48 end:0x80261D30
+	.data       start:0x802A4B20 end:0x802A4B28
 
 game/SoundInfo.cpp:
 	.text       start:0x8007E83C end:0x8007EABC
@@ -702,10 +722,12 @@ game/sounds_tail.cpp:
 game/TextGroups.cpp:
 	.text       start:0x80082434 end:0x80083C48
 	.rodata     start:0x80262148 end:0x80262838
+	.data       start:0x802A4B30 end:0x802A4B34
 
 game/Visibility.cpp:
 	.text       start:0x80083C48 end:0x8008417C
 	.rodata     start:0x80262838 end:0x80262914
+	.data       start:0x802A4B3C end:0x802A4B40
 
 game/actor_8008417c.cpp:
 	.text       start:0x8008417C end:0x800842C8
@@ -793,10 +815,12 @@ game/SwooshSystem.cpp:
 game/AnimationResourceManager.cpp:
 	.text       start:0x800A9EDC end:0x800AA664
 	.rodata     start:0x802661D0 end:0x802662E4
+	.data       start:0x802A6278 end:0x802A627C
 
 game/GeometryResourceManager.cpp:
 	.text       start:0x800AA664 end:0x800AADB0
 	.rodata     start:0x802662E4 end:0x802663D8
+	.data       start:0x802A6280 end:0x802A6288
 
 game/memory_hierarchy.cpp:
 	.text       start:0x800AADB0 end:0x800ABACC
@@ -808,6 +832,7 @@ game/SetZLimits.cpp:
 game/MorphResourceManager.cpp:
 	.text       start:0x800ABAD4 end:0x800ABF2C
 	.rodata     start:0x80266664 end:0x802666A8
+	.data       start:0x802A6288 end:0x802A6290
 
 game/ResourceCacheManager.cpp:
 	.text       start:0x800ABF2C end:0x800ACF5C
@@ -816,6 +841,7 @@ game/ResourceCacheManager.cpp:
 game/TextureResourceManager.cpp:
 	.text       start:0x800ACF5C end:0x800AD6C0
 	.rodata     start:0x802667AC end:0x80266910
+	.data       start:0x802A6298 end:0x802A62A4
 
 game/IndexedStringGroup.cpp:
 	.text       start:0x800AD6C0 end:0x800ADB3C
@@ -852,6 +878,7 @@ game/Iff.cpp:
 game/Intersection.cpp:
 	.text       start:0x800B4184 end:0x800B680C
 	.rodata     start:0x802672A4 end:0x80267388
+	.data       start:0x802A62B0 end:0x802A62C4
 
 game/SchizoRotation.cpp:
 	.text       start:0x800B680C end:0x800B69FC
@@ -860,6 +887,7 @@ game/SchizoRotation.cpp:
 game/PlainTextFileParser.cpp:
 	.text       start:0x800B69FC end:0x800BA00C
 	.rodata     start:0x802673E4 end:0x80267524
+	.data       start:0x802A62C8 end:0x802A62D0
 
 game/Trajectory.cpp:
 	.text       start:0x800BA00C end:0x800BA1C4
@@ -868,9 +896,11 @@ game/Trajectory.cpp:
 game/actor_collision_response.cpp:
 	.text       start:0x800BA1C4 end:0x800C23E4
 	.rodata     start:0x80267598 end:0x80267734
+	.data       start:0x802A62D0 end:0x802A62E4
 
 game/actor_hierarchy_behavior_suite.cpp:
 	.text       start:0x800C23E4 end:0x800CAB80
+	.data       start:0x802A62E4 end:0x802A62F0
 
 game/Actor.cpp:
 	.text       start:0x800CAB80 end:0x800D6FF0
@@ -902,15 +932,18 @@ game/ActorTypeInfo.cpp:
 game/ActorTypeList.cpp:
 	.text       start:0x800DC15C end:0x800DCD78
 	.rodata     start:0x802683C8 end:0x80268684
+	.data       start:0x802A62F0 end:0x802A62F4
 	.bss        start:0x8030A054 end:0x8030A058
 
 game/Camera.cpp:
 	.text       start:0x800DCD78 end:0x800DDBA4
 	.rodata     start:0x80268684 end:0x80268764
+	.data       start:0x802A62F8 end:0x802A6300
 
 game/Deity.cpp:
 	.text       start:0x800DDBA4 end:0x800DDCA0
 	.rodata     start:0x80268764 end:0x80268800
+	.data       start:0x802A6300 end:0x802A6308
 
 game/Light.cpp:
 	.text       start:0x800DDCA0 end:0x800E0D24
@@ -936,10 +969,12 @@ game/pickup.cpp:
 game/Portal.cpp:
 	.text       start:0x800E25E4 end:0x800E80A4
 	.rodata     start:0x80268D64 end:0x80269264
+	.data       start:0x802A6308 end:0x802A6318
 
 game/Prop.cpp:
 	.text       start:0x800E80A4 end:0x800E8A5C
 	.rodata     start:0x80269264 end:0x80269390
+	.data       start:0x802A6318 end:0x802A6320
 
 game/Region.cpp:
 	.text       start:0x800E8A5C end:0x800EBD7C
@@ -949,6 +984,7 @@ game/Region.cpp:
 game/RenderOptimizer.cpp:
 	.text       start:0x800EBD7C end:0x800EC998
 	.rodata     start:0x80269AB0 end:0x80269BB8
+	.data       start:0x802A6320 end:0x802A6328
 
 game/ScreenFlash.cpp:
 	.text       start:0x800EC998 end:0x800ECF78
@@ -969,6 +1005,7 @@ game/SpringSystem.cpp:
 game/CommonSelectMenu.cpp:
 	.text       start:0x800EEB20 end:0x800EED68
 	.rodata     start:0x80269F90 end:0x8026A040
+	.data       start:0x802A6328 end:0x802A6330
 
 game/VideoActor.cpp:
 	.text       start:0x800EED68 end:0x800EF35C
@@ -977,10 +1014,12 @@ game/VideoActor.cpp:
 game/WaterActor.cpp:
 	.text       start:0x800EF35C end:0x800EF804
 	.rodata     start:0x8026A1B8 end:0x8026A308
+	.data       start:0x802A6330 end:0x802A6338
 
 game/Widget.cpp:
 	.text       start:0x800EF804 end:0x800F3958
 	.rodata     start:0x8026A308 end:0x8026A690
+	.data       start:0x802A6338 end:0x802A6340
 	.bss        start:0x8030A0A8 end:0x8030A0B4
 
 game/AlphaManager.cpp:
@@ -991,6 +1030,7 @@ game/AlphaManager.cpp:
 game/Anim.cpp:
 	.text       start:0x800F413C end:0x800F9464
 	.rodata     start:0x8026A728 end:0x8026A9E8
+	.data       start:0x802A6340 end:0x802A6344
 
 game/AnimationCompressor.cpp:
 	.text       start:0x800F9464 end:0x800F9D24
@@ -1054,6 +1094,7 @@ game/ActorShadow.cpp:
 
 game/ActorSpecialties.cpp:
 	.text       start:0x800FECCC end:0x800FF850
+	.data       start:0x802A6350 end:0x802A637C
 	.bss        start:0x8030A0B8 end:0x8030A0C4
 
 game/ActorTimers.cpp:
@@ -1122,10 +1163,12 @@ game/TurnBehaviour.cpp:
 game/BlendedCamera.cpp:
 	.text       start:0x80113518 end:0x80115CAC
 	.rodata     start:0x8026D268 end:0x8026D3D0
+	.data       start:0x802A6388 end:0x802A638C
 
 game/CameraBehavior.cpp:
 	.text       start:0x80115CAC end:0x80117064
 	.rodata     start:0x8026D3D0 end:0x8026D6BC
+	.data       start:0x802A63C0 end:0x802A63C4
 
 game/follow_camera_parameters.cpp:
 	.text       start:0x80117064 end:0x801171C0
@@ -1139,22 +1182,27 @@ game/CameraParms.cpp:
 game/CameraCircleBehavior.cpp:
 	.text       start:0x801175EC end:0x8011852C
 	.rodata     start:0x8026D910 end:0x8026D9FC
+	.data       start:0x802A6448 end:0x802A644C
 
 game/CameraPathBehavior.cpp:
 	.text       start:0x8011852C end:0x80118D9C
 	.rodata     start:0x8026DA1C end:0x8026DAF0
+	.data       start:0x802A6450 end:0x802A6458
 
 game/CameraPointAttractBehavior.cpp:
 	.text       start:0x80118D9C end:0x80119140
 	.rodata     start:0x8026DAF0 end:0x8026DB98
+	.data       start:0x802A6458 end:0x802A6460
 
 game/ThirdPersonCamera.cpp:
 	.text       start:0x80119140 end:0x8011A498
 	.rodata     start:0x8026DB98 end:0x8026DCB0
+	.data       start:0x802A6460 end:0x802A6468
 
 game/CameraVectorBehavior.cpp:
 	.text       start:0x8011A498 end:0x8011A958
 	.rodata     start:0x8026DCC0 end:0x8026DD80
+	.data       start:0x802A6468 end:0x802A6470
 
 game/Collision.cpp:
 	.text       start:0x8011A958 end:0x8011B3A8
@@ -1205,6 +1253,7 @@ game/DebugEventCounters.cpp:
 game/game_language_settings.cpp:
 	.text       start:0x80123B10 end:0x80124038
 	.rodata     start:0x8026E624 end:0x8026E704
+	.data       start:0x802A64C0 end:0x802A64E0
 	.bss        start:0x8030A828 end:0x8030AABC
 
 game/DebugRenderCounters.cpp:
@@ -1214,6 +1263,7 @@ game/DebugRenderCounters.cpp:
 game/TimedDebugMessage.cpp:
 	.text       start:0x801240EC end:0x80124384
 	.rodata     start:0x8026E704 end:0x8026E954
+	.data       start:0x802A64E0 end:0x802A64E4
 
 game/Fonts.cpp:
 	.text       start:0x80124384 end:0x80124704
@@ -1226,6 +1276,7 @@ game/Rendering.cpp:
 game/Fog.cpp:
 	.text       start:0x80125B3C end:0x8012658C
 	.rodata     start:0x8026EA70 end:0x8026EBC0
+	.data       start:0x802A64E8 end:0x802A64F0
 
 game/ActorInstanceValues.cpp:
 	.text       start:0x8012658C end:0x80126960
@@ -1254,6 +1305,7 @@ game/Materials.cpp:
 game/Performance.cpp:
 	.text       start:0x80127848 end:0x80129BD0
 	.rodata     start:0x8026F108 end:0x8026F340
+	.data       start:0x802A64F0 end:0x802A6530
 	.bss        start:0x8030AB48 end:0x8030AC28
 
 game/AngularPhysics.cpp:
@@ -1331,6 +1383,7 @@ game/BoxCollisionPart.cpp:
 game/x_bitmap.cpp:
 	.text       start:0x80131610 end:0x801347B0
 	.rodata     start:0x802703D8 end:0x80270FD8
+	.data       start:0x802A6610 end:0x802A6630
 
 game/x_init.cpp:
 	.text       start:0x801347B0 end:0x80134800
@@ -1338,6 +1391,7 @@ game/x_init.cpp:
 game/x_math.cpp:
 	.text       start:0x80134800 end:0x801368EC
 	.rodata     start:0x80271090 end:0x802715A8
+	.data       start:0x802A6630 end:0x802A6650
 
 game/x_memory_heap.cpp:
 	.text       start:0x801368EC end:0x8013890C
@@ -1356,6 +1410,7 @@ game/x_memcpy.cpp:
 game/x_plus.cpp:
 	.text       start:0x80138EE4 end:0x80139F10
 	.rodata     start:0x80271C08 end:0x802722A0
+	.data       start:0x802A6718 end:0x802A671C
 
 game/small_block_init.cpp:
 	.text       start:0x80139F10 end:0x80139F78
@@ -1372,6 +1427,7 @@ game/x_stdio.cpp:
 game/x_time.cpp:
 	.text       start:0x8013AC50 end:0x8013AD14
 	.rodata     start:0x802722F0 end:0x802722F8
+	.data       start:0x802A6768 end:0x802A6778
 
 game/x_std_strings.cpp:
 	.text       start:0x8013AD14 end:0x8013B0B8
@@ -1387,6 +1443,7 @@ game/AudioInstance.cpp:
 game/audio_spu_memory.cpp:
 	.text       start:0x8014358C end:0x80143C74
 	.rodata     start:0x802724A0 end:0x80272700
+	.data       start:0x802A6778 end:0x802A6784
 
 game/ItemInstancePairManager.cpp:
 	.text       start:0x80143C74 end:0x80144098
@@ -1397,10 +1454,12 @@ game/ItemObject.cpp:
 
 game/Layer2.cpp:
 	.text       start:0x80145330 end:0x80147D84
+	.data       start:0x802A6788 end:0x802A68A0
 
 game/audio_platform.cpp:
 	.text       start:0x80147D84 end:0x8014E178
 	.rodata     start:0x802728A0 end:0x80272CE0
+	.data       start:0x802A68A0 end:0x802A68C8
 	.bss        start:0x8030B400 end:0x8030B500
 
 game/audio_sample_manager.cpp:
@@ -1418,6 +1477,7 @@ game/sdk_arq.cpp:
 
 game/sdk_axfx_reverb.cpp:
 	.text       start:0x8014FC68 end:0x80150864
+	.data       start:0x802A68D8 end:0x802A68E8
 	.sdata2     start:0x80321458 end:0x80321498
 
 game/sdk_axfx.cpp:
@@ -1467,13 +1527,16 @@ game/MascotSavedGame.cpp:
 
 game/ResourceNames.cpp:
 	.rodata     start:0x80273B5C end:0x80274DA4
+	.data       start:0x802A7970 end:0x802A79D0
 
 game/jinxed_world_actor.cpp:
 	.text       start:0x801591C4 end:0x80159658
 	.rodata     start:0x80274DA4 end:0x80274ECC
+	.data       start:0x802A79D0 end:0x802A79D8
 
 game/VexxAllocator.cpp:
 	.text       start:0x80159658 end:0x8015971C
+	.data       start:0x802A79D8 end:0x802A79E4
 
 game/allocator_install.cpp:
 	.text       start:0x8015971C end:0x801597B0
@@ -1524,6 +1587,7 @@ game/hud_glyph_render.cpp:
 game/VexxDeity.cpp:
 	.text       start:0x80159BE0 end:0x80159E28
 	.rodata     start:0x80274F1C end:0x80274FD8
+	.data       start:0x802A79E8 end:0x802A79F0
 
 game/AstaniTranslatingText.cpp:
 	.text       start:0x80159E28 end:0x8015A148
@@ -1532,6 +1596,7 @@ game/AstaniTranslatingText.cpp:
 game/GameHUD.cpp:
 	.text       start:0x8015A148 end:0x8015AB70
 	.rodata     start:0x802750BC end:0x80275180
+	.data       start:0x802A79F0 end:0x802A79F8
 	.bss        start:0x8031D064 end:0x8031D06C
 
 game/HealthMeter.cpp:
@@ -1665,6 +1730,7 @@ game/TextIterator.cpp:
 game/VexxTextMessage.cpp:
 	.text       start:0x801A0C3C end:0x801A330C
 	.rodata     start:0x8027DDC8 end:0x8027DFA0
+	.data       start:0x802A7B90 end:0x802A7B94
 
 game/particle_formula_table.cpp:
 	.text       start:0x801A330C end:0x801AA3C0
@@ -1688,6 +1754,7 @@ game/Sun.cpp:
 game/JinxedCamera.cpp:
 	.text       start:0x801AB340 end:0x801ACD80
 	.rodata     start:0x80280D80 end:0x80281014
+	.data       start:0x802A7BA4 end:0x802A7BA8
 
 game/JinxedCameraParameters.cpp:
 	.text       start:0x801ACD80 end:0x801ACDBC
@@ -1696,6 +1763,7 @@ game/JinxedCameraParameters.cpp:
 game/MiniGameCameraBehavior.cpp:
 	.text       start:0x801ACDBC end:0x801AE064
 	.rodata     start:0x80281028 end:0x80281180
+	.data       start:0x802A7BA8 end:0x802A7BAC
 
 game/Mummy.cpp:
 	.text       start:0x801AE064 end:0x801B0C6C
@@ -1729,6 +1797,7 @@ game/BoulderDasher.cpp:
 game/Creature.cpp:
 	.text       start:0x801C3410 end:0x801CFA48
 	.rodata     start:0x80283108 end:0x80284430
+	.data       start:0x802A7D00 end:0x802A7D1C
 	.bss        start:0x8031EBA4 end:0x8031EBB4
 
 game/CreatureAnimationOverlays.cpp:

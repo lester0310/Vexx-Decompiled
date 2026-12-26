@@ -67,7 +67,7 @@ struct PakWords {
     void* table;                    // 20
 };
 extern "C" {
-extern CAnimationResourceManager* _gAnimResourceManager;
+CAnimationResourceManager *_gAnimResourceManager = 0;
 void SetLoadedStatus__42TResourceManager_Q24Anim15CSkeletonStream_FUiUiUi(CAnimationResourceManager*, unsigned int index, void* handle, int bytes);
 void fn_80239FC4(CAnimationResourceManager*, unsigned int hash, CSkeletonStream*, CAnimationPAKFileData*);
 

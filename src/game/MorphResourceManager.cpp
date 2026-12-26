@@ -54,7 +54,8 @@ extern CMemoryManager* gResourceMemoryHeap;
 extern char lbl_802AA960[];  // virtual table of CMorphPAKFileData
 extern char lbl_802AA6B0[];  // and of its base class
 extern char lbl_802AA920[];  // virtual table of CMorphResourceManager
-extern CResourceManager* gMorphResourceManager;  // the only CMorphResourceManager
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+CResourceManager *gMorphResourceManager __attribute__((aligned(8))) = 0;  // the only CMorphResourceManager
 void SetLoadedStatus__40TResourceManager_Q25Morph12CMorphStream_FUiUiUi(CResourceManager*, unsigned int index, void* handle, int bytes);
 }
 void Unused(char* const& value) __asm__("UNREF__FRCPc");

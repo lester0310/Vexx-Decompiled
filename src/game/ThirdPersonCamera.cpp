@@ -191,6 +191,9 @@ float CThirdPersonCamera::InputRotationAdjust() const {
     return yaw + PortalYaw(this);
 }
 
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+CActor::dynamic_cast_info_type CThirdPersonCamera::m_dynamic_cast_info __attribute__((aligned(8))) = {&CBlendedCamera::m_dynamic_cast_info};
+
 const CActor::dynamic_cast_info_type* CThirdPersonCamera::dynamic_cast_info() const { return &m_dynamic_cast_info; }
 
 void CThirdPersonCamera::FocusActorJustCameBackThroughPortal() {}

@@ -44,7 +44,9 @@ public:
 };
 
 extern "C" {
-extern const CActor::dynamic_cast_info_type lbl_802A6330;
+extern CActor::dynamic_cast_info_type m_dynamic_cast_info__6CActor;
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+CActor::dynamic_cast_info_type lbl_802A6330 __attribute__((aligned(8))) = {&m_dynamic_cast_info__6CActor};
 
 // Strings of the inline functions in x_debug.hpp.
 extern const char lbl_8026A1B8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";

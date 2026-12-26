@@ -12,7 +12,7 @@
 
 class CWidget : public CActor {
 public:
-    static const dynamic_cast_info_type m_dynamic_cast_info;
+    static dynamic_cast_info_type m_dynamic_cast_info;
 
     CWidget(const char* name, const char* className, const char* geometryFileName);
     CWidget(unsigned int state, const char* text);

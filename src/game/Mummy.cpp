@@ -63,7 +63,8 @@ inline void CBaseMummy::UpdateInArena(float time) {
 }
 
 // INFERRED: the names of the messages
-static const char* PLAYER_ENTERED = "Entered";
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+static const char* PLAYER_ENTERED __attribute__((aligned(8))) = "Entered";
 static const char* PLAYER_EXITED = "Exited";
 
 extern "C" const CProperty MemberProperties__Q26Bosses6CMummy[] = {

@@ -149,6 +149,10 @@ extern "C" const char lbl_80268728[] = "Blocking on an async load for CRC=%x.\n"
 // Not read by any code. INFERRED: it belongs to a function that the original linker removed.
 extern "C" const float lbl_80268750[] = {0.0f};
 
+extern "C" const CActor::dynamic_cast_info_type m_dynamic_cast_info__6CActor;
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+CActor::dynamic_cast_info_type CCamera::m_dynamic_cast_info __attribute__((aligned(8))) = {&m_dynamic_cast_info__6CActor};
+
 const CActor::dynamic_cast_info_type* CCamera::dynamic_cast_info() const { return &m_dynamic_cast_info; }
 void CCamera::ActorCrossedPortal(CActor*, CPortal*, CActor*) {}
 

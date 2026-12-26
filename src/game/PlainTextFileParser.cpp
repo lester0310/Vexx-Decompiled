@@ -19,7 +19,8 @@ extern const char lbl_802674D4[];  // "true"
 extern const char lbl_802674DC[];  // ",": end of a line
 extern const char lbl_802674E0[];  // "rb": mode for reading
 
-extern void (*lbl_802A62C8)(const char* format, ...);  // output of the messages
+// The original tools aligned each data section to 8 bytes, ours only to 4; the attribute gives the retail address. A port can drop it.
+void (*lbl_802A62C8)(const char* format, ...) __attribute__((aligned(8))) = 0;  // output of the messages
 
 extern void* (*_STDIO_Open)(const char* name, const char* mode);
 extern int (*_STDIO_FileLength)(void* stream);

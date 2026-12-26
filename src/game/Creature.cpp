@@ -109,19 +109,21 @@ extern "C" {
 extern CGame* _g_Game;
 extern CGame* _g_JinxedGame;
 extern CMaterialManager* _g_pMaterialManager;
-extern CCreatureAnimationOverlays* g_overlays __asm__("CreatureAnimationOverlays__22_unnamed_Creature_cpp_");  // shared by all creatures
-extern int g_creatureCount __asm__("NumberOfCreaturesConstructed__22_unnamed_Creature_cpp_");
-extern int m_AllCreaturesAreBrainDead __asm__("m_AllCreaturesAreBrainDead__9CCreature");  // stops the thinking of all creatures
-extern int ModeSelectionRecursion;       // depth of nested mode changes
-extern const char* lbl_802A7D14;         // "vexxbounce", the name of a cause
-extern unsigned char lbl_802A7D18;       // MakeNextInfrequentUpdateMask
+extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__6CActor;
+CActor::dynamic_cast_info_type m_dynamic_cast_info__9CCreature = {&m_dynamic_cast_info__6CActor};
+int m_AllCreaturesAreBrainDead __asm__("m_AllCreaturesAreBrainDead__9CCreature") = 0;  // stops the thinking of all creatures
+CCreatureAnimationOverlays* g_overlays __asm__("CreatureAnimationOverlays__22_unnamed_Creature_cpp_") = 0;  // shared by all creatures
+int g_creatureCount __asm__("NumberOfCreaturesConstructed__22_unnamed_Creature_cpp_") = 0;
+int ModeSelectionRecursion = 0;       // depth of nested mode changes
+extern const char lbl_80284014[];
+const char* lbl_802A7D14 = lbl_80284014;         // "vexxbounce", the name of a cause
+unsigned char lbl_802A7D18 = 0;       // MakeNextInfrequentUpdateMask
 extern const SkinTexture lbl_8031CFC0[];
 extern DebugFlag lbl_8030A908;
 extern int Rendering__13DebugSettings[];  // options, 19 numbers
 extern CCounter lbl_8030AB20, lbl_8030AB34;
 extern int m_LatestPlayerAttack__33CLinkEventToApplyJinxAttackDamage;
 extern int m_bPlayerIsInvincible__13CPlayerObject;
-extern const CActor::dynamic_cast_info_type m_dynamic_cast_info__9CCreature;
 
 int fn_801555B4(CGame* game);
 void fn_80226014(float* first, float* last, const float& value);  // x_std::fill

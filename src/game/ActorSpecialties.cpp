@@ -97,19 +97,19 @@ extern const float lbl_8026B76C; // 0.0
 extern const float lbl_8026B770; // 0.0
 
 // Parts in reserve
-extern vector3* lbl_802A6350;
-extern CBounce* lbl_802A6354;
-extern CDamageBehaviour* lbl_802A6358;
-extern CPlatformBehaviour* lbl_802A635C;
-extern CPlainPart* lbl_802A6360;
-extern CActorDrawInfo* lbl_802A6364;
+vector3 *lbl_802A6350 = 0;
+CBounce *lbl_802A6354 = 0;
+CDamageBehaviour *lbl_802A6358 = 0;
+CPlatformBehaviour *lbl_802A635C = 0;
+CPlainPart *lbl_802A6360 = 0;
+CActorDrawInfo *lbl_802A6364 = 0;
 
 // Number of parts that were deleted because there already was one in reserve
-extern int lbl_802A6368;
-extern int lbl_802A636C;
-extern int lbl_802A6370;
-extern int lbl_802A6374;
-extern int lbl_802A6378;
+int lbl_802A6368 = 0;
+int lbl_802A636C = 0;
+int lbl_802A6370 = 0;
+int lbl_802A6374 = 0;
+int lbl_802A6378 = 0;
 }
 
 vector3 lbl_8030A0B8(lbl_8026B770, lbl_8026B770, lbl_8026B770); // no spin

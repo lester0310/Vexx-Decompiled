@@ -343,6 +343,8 @@ void fn_801AC044(int isStart, unsigned int priority) {
 // 0x801AC0C8 (36 bytes)
 void CJinxedCamera::SetMicrophoneActor(CActor* actor) { m_microphoneActor.Link(actor); }
 
+CActor::dynamic_cast_info_type CJinxedCamera::m_dynamic_cast_info = {&CThirdPersonCamera::m_dynamic_cast_info};
+
 // 0x801AC0EC (12 bytes)
 const CActor::dynamic_cast_info_type* CJinxedCamera::dynamic_cast_info() const { return &m_dynamic_cast_info; }
 

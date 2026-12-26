@@ -1158,9 +1158,9 @@ int CLinkEventToPlaySound::ParseProperty(CTextFileParser& parser) {
 }
 
 extern "C" {
-extern int lbl_802A4AC0;            // how many more times each warning appears
-extern int lbl_802A4AC4;
-extern int lbl_802A4AC8;
+int lbl_802A4AC0 = 2;            // how many more times each warning appears
+int lbl_802A4AC4 = 2;
+int lbl_802A4AC8 = 2;
 }
 
 static inline int ModeOf(const CActor* actor) { return actor->m_mode.Get() ? actor->m_mode->m_current : 0; }

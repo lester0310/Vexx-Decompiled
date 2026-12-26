@@ -10,6 +10,9 @@ extern const char lbl_80261978[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp"
 extern const char lbl_802619A4[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_802619C0[] = "Filename not saved in release builds.";
 extern const char lbl_802619E8[] = "PrismEdgedBlurFullscreenEffect";  // s_pClassname points to it
+const char* s_pClassname__31CPrismEdgedBlurFullscreenEffect = lbl_802619E8;  // the name of the effect
+float lbl_802A4B04 = 0.95f;  // how strong the edges are blurred
+int lbl_802A4B08 = 0;        // set while the camera moves
 
 void CPrismEdgedBlurFullscreenEffect::Display() {
     if (!isActive())

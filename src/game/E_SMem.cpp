@@ -35,11 +35,11 @@ struct Statistic {
     void Add(float amount) { Set(value + amount); }
 };
 
-extern int lbl_8029CAF8;            // set once the module is ready
-extern char* s_Storage[2];       // the two buffers
-extern Statistic StatSMemAvailable;
-extern Statistic StatSMemStackUsed;
-extern Statistic StatSMemBufferUsed;
+int lbl_8029CAF8 = 0;            // set once the module is ready
+char* s_Storage[2] = {0, 0};       // the two buffers
+Statistic StatSMemAvailable = {0.0f, 100000000.0f, -100000000.0f};
+Statistic StatSMemStackUsed = {0.0f, 100000000.0f, -100000000.0f};
+Statistic StatSMemBufferUsed = {0.0f, 100000000.0f, -100000000.0f};
 extern int _s_ActiveSection;
 extern int lbl_802E7928;            // size of each buffer
 extern int s_DesiredStorageSize;            // size wanted from the next toggle on
