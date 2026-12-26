@@ -3,6 +3,14 @@
 // Method names and argument types are from the PS2 release; field names are guesses.
 #include "game/platform_game_varargs.hpp"
 
+// No code of the game reads these
+extern "C" {
+extern const char lbl_80266AE8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80266B14[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80266B30[] = "\\/";
+extern const char lbl_80266B34[] = "\n";
+}
+
 extern "C" {
 extern void* (*_STDIO_Open)(const char* name, const char* mode);
 extern int (*_STDIO_FileLength)(void* file);
@@ -799,7 +807,6 @@ int CTextFile::NextCharIsOpeningBrace() {
         return 0;
     return data[next] == '{';
 }
-
 
 inline int CTextFile::ZS_GetType() {
     while (*format) {

@@ -2,6 +2,14 @@
 // Range: 0x800A9EDC - 0x800AA664. CAnimationResourceManager.
 #include "game/swoosh_tail_types.hpp"
 
+// No code of the game reads these
+extern "C" {
+extern const char lbl_802661D0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802661FC[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80266218[] = "Filename not saved in release builds.";
+extern const char lbl_80266240[] = "***** Heap report requested, but not supported with Main Heap Memory Manager. *****\n";
+}
+
 struct CSkeletonStream { int words[22]; };
 struct VAGMEM;
 void GCNFreeSPUMemory(VAGMEM*);

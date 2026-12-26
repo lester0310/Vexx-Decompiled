@@ -4,6 +4,12 @@
 // The strings of x_debug.hpp at 0x8026BA60 belong to this file too, but are not in it: an unread constant of another file stands directly before them.
 #include "game/behaviour.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026BA60[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026BA8C[] = "OS HALTED in DebugHalt()\n";
+}
+
 CBehaviour::CBehaviour(CActor* actor, int id) : m_id(id), m_actor(actor), m_isActive(0), m_hasEnded(0), m_time(0.0f) {}
 
 CBehaviour::~CBehaviour() {}

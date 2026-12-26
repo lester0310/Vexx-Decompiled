@@ -1,5 +1,11 @@
 // GameCube debug font: draws text from a bitmap of glyphs (0x800063A8 - 0x80006DD4)
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80257F00[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80257F2C[] = "OS HALTED in DebugHalt()\n";
+}
+
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;

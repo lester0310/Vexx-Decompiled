@@ -9,6 +9,14 @@
 #include "game/player.hpp"
 #include "game/state.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8027D3D8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8027D404[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8027D420[] = "Filename not saved in release builds.";
+extern const char lbl_8027D448[] = "Blocking on an async load for CRC=%x.\n";
+}
+
 class CNavNode;
 class CNavData;
 struct Allocator {

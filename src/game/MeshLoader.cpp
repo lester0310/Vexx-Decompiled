@@ -3,6 +3,13 @@
 #include "game/world_effects_front.hpp"
 #include "game/platform_game_varargs.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80288670[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8028869C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_802886B8[] = "Filename not saved in release builds.";
+}
+
 extern "C" {
 void* LoadResource__11CMeshLoaderFP3IffiScPUi(Iff* iff, int argument1, int argument2, int* sizeOut) {
     int type = -1;

@@ -3,6 +3,13 @@
 // Range: 0x80113518 - 0x80115CAC (10132 bytes, 34 functions). Built with -mps-float.
 #include "game/camera_core.hpp"
 
+// No code of the game reads these
+extern "C" {
+extern const char lbl_8026D268[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026D294[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026D2B0[] = "Filename not saved in release builds.";
+extern const char lbl_8026D2D8[] = "BlendedCamera";
+}
 
 // Walks the actors of a level.
 class CActorIterator;

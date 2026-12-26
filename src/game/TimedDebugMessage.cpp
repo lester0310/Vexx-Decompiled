@@ -3,6 +3,13 @@
 // Range: 0x801240EC - 0x80124384 (664 bytes, 4 functions). Built with -mps-float.
 #include "game/timed_debug_message.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026E838[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026E864[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026E880[] = "Filename not saved in release builds.";
+}
+
 extern "C" {
 extern CTimedDebugMessage::CMessages* lbl_802A64E0;  // all messages, or 0
 CTimedDebugMessage** fn_80247A4C(CTimedDebugMessage** first, CTimedDebugMessage** last, CTimedDebugMessage* const& message);  // x_std::find

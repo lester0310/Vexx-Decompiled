@@ -1,5 +1,12 @@
 // Vexx (GJXP51) - Anim::CSkeleton and Anim::CSkeletonStream: 0x800F413C - 0x800F9464
 // Owns .rodata 0x8026A798-0x8026A9E8, so the constants and strings must stay literals.
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026A728[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026A754[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026A770[] = "Filename not saved in release builds.";
+}
 extern int lbl_802A6348;
 extern "C" {
 void __builtin_delete(void*);

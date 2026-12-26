@@ -3,6 +3,13 @@
 // ribbon.
 #include "game/swoosh_types.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80266020[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026604C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80266068[] = "Filename not saved in release builds.";
+}
+
 extern "C" {
 float x_sqrt__Ff(float);
 float x_1oversqrt__Ff(float);
@@ -414,7 +421,6 @@ static inline void GetCurrentHotpoint(CSwoosh* self, SwooshSample& sample) {
 
     }
 }
-
 
 // 0x800A6530 (2908 bytes): AddNewPoints__7CSwooshFf
 void AddNewPoints__7CSwooshFf(CSwoosh* self, float time) {

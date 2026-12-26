@@ -1,6 +1,12 @@
 // Vexx (GJXP51) - debug text screen: two character buffers per text size
 // Range: 0x8000DC6C - 0x8000E384 (1816 bytes, 4 functions)
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_802588E8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80258914[] = "OS HALTED in DebugHalt()\n";
+}
+
 typedef void (*RenderStringFunction)(int x, int y, const char* text, int large);
 
 enum { SCROLL_LINES = 8 };

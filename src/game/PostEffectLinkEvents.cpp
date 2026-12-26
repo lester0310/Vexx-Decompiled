@@ -3,6 +3,13 @@
 // inline functions, one of them shared (fn_8022B8E0), so this file reads them through their labels.
 #include "game/particles_front_types.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8025C3E8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8025C414[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8025C430[] = "Filename not saved in release builds.";
+}
+
 class CProperty {
 public:
     const char* name;

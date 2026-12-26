@@ -1,6 +1,13 @@
 // The C interface of the audio library (AAA, 0x8013B0B8-0x8013B9A8). Every call returns -2 while there is no driver.
 // The names of the functions without a symbol and the meaning of their arguments are unknown.
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8027232C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80272358[] = "OS HALTED in DebugHalt()\n";
+extern const float lbl_80272374 = 0.0f;
+}
+
 struct VECTORBehavior;
 struct AAA_OBJECTSTATUS;
 struct AAA_THREE_D_LISTENER;

@@ -1,6 +1,12 @@
 // CCalculator: compiles and evaluates arithmetic expressions such as "m1 = max(x * 2, 0.5)" (0x800ADB3C-0x800AF8E0).
 // INFERRED: the file name, from the class.
 // The names of the classes and of the public functions are from the PS2 release; all other names are guesses.
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80266A18[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80266A44[] = "OS HALTED in DebugHalt()\n";
+}
 int x_strlen(const char* text) __asm__("x_strlen__FPCc");
 int x_strnicmp(const char* a, const char* b, int length) __asm__("x_strnicmp__FPCcT0i");
 int x_tolower(int c) __asm__("x_tolower__Fi");

@@ -1,3 +1,9 @@
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80258B48[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80258B74[] = "OS HALTED in DebugHalt()\n";
+}
 typedef float ps_pair __attribute__((mode(PS)));
 
 struct vector2 {

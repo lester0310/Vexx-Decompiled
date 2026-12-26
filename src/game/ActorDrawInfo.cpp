@@ -3,6 +3,17 @@
 // Range: 0x800FE158 - 0x800FE340 (488 bytes, 8 functions)
 #include "game/actor_parts.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026B1BC[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026B1E8[] = "OS HALTED in DebugHalt()\n";
+extern const float lbl_8026B204 = 0.0f;
+extern const char lbl_8026B208[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026B234[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026B250[] = "Filename not saved in release builds.";
+extern const char lbl_8026B278[] = "Blocking on an async load for CRC=%x.\n";
+}
+
 extern "C" {
 extern const CProperty m_MemberProperties__14CActorDrawInfo[]; // a_alp, a_rnf
 }

@@ -4,6 +4,32 @@
 #include "game/collision_record.hpp"
 #include "game/property_parser.hpp"
 
+// No code of the game reads these
+extern "C" {
+extern const char lbl_8026F108[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026F134[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026F150[] = "Y";
+extern const char lbl_8026F154[] = "S";
+extern const float lbl_8026F158 = 0.0f;
+extern const char lbl_8026F15C[] = "Filename not saved in release builds.";
+extern const char lbl_8026F184[] = "Size";
+extern const char lbl_8026F18C[] = "Start";
+extern const char lbl_8026F194[] = "Time";
+extern const char lbl_8026F19C[] = "Sample";
+extern const char lbl_8026F1A4[] = "Rate";
+extern const char lbl_8026F1AC[] = "Stream";
+extern const char lbl_8026F1B4[] = "BeginWith";
+extern const char lbl_8026F1C0[] = "EndWith";
+extern const char lbl_8026F1C8[] = "AbortWith";
+extern const char lbl_8026F1D4[] = "BeginMode";
+extern const char lbl_8026F1E0[] = "EndMode";
+extern const char lbl_8026F1E8[] = "AbortMode";
+extern const char lbl_8026F1F4[] = "Degrees";
+extern const char lbl_8026F1FC[] = "Meters";
+extern const char lbl_8026F204[] = "Fall";
+extern const float lbl_8026F20C = 0.0f;
+}
+
 class CDebugIF;
 class CGame;
 

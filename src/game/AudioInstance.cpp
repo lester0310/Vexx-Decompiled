@@ -5,6 +5,12 @@
 
 #include "game/audio_driver.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80272380[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802723AC[] = "OS HALTED in DebugHalt()\n";
+}
+
 // The platform layer (audio_platform.cpp).
 extern "C" {
 int PlatformPauseSound__FP13AudioInstance(AudioInstance*);  // PlatformPauseSound

@@ -2,6 +2,13 @@
 // Address: 0x8012CC34 - 0x8012D97C, 18 functions.
 
 // Empty allocation tag. Retail emits it ahead of the heap report strings.
+
+// No code of the game reads these
+extern "C" {
+extern const char lbl_8026FDB8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026FDE4[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026FE00[] = "***** Heap report requested, but not supported with Main Heap Memory Manager. *****\n";
+}
 extern const char lbl_8026FE58[] = "";
 
 extern "C" {

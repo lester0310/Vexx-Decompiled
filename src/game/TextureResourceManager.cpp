@@ -2,6 +2,14 @@
 // A sister of animation_resource_manager.cpp. Method names follow the PS2 release; field names are guesses.
 #include "game/swoosh_tail_types.hpp"
 
+// No code of the game reads these
+extern "C" {
+extern const char lbl_80266844[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80266870[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026688C[] = "Filename not saved in release builds.";
+extern const char lbl_802668B4[] = "***** Heap report requested, but not supported with Main Heap Memory Manager. *****\n";
+}
+
 struct x_bitmap {
     int word0;
     int size;                // 4

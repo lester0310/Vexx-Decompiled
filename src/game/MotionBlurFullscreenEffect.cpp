@@ -2,6 +2,15 @@
 // INFERRED: the file name, from the class.
 #include "game/materials_effects_types.hpp"
 
+// No code of the game reads these
+extern "C" {
+extern const char lbl_8026178C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802617B8[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_802617D4[] = "Filename not saved in release builds.";
+extern const char lbl_802617FC[] = "MotionBlurFullscreenEffect";
+extern const char lbl_80261818[] = "Blocking on an async load for CRC=%x.\n";
+}
+
 extern "C" {
 void fn_80006328(int, int, int);
 extern const char* s_pClassname__27CMotionBlurFullscreenEffect;    // the name of the effect

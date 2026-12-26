@@ -2,6 +2,12 @@
 // INFERRED: the file name, from the class.
 // Address: 0x8012BDEC - 0x8012CC34, 14 functions.
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026FCB0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026FCDC[] = "OS HALTED in DebugHalt()\n";
+}
+
 extern "C" {
 extern void* __nw__FUi(unsigned int);
 extern void __builtin_delete(void*);

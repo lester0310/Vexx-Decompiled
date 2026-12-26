@@ -1,5 +1,13 @@
 // Text message, 0x800EEB20 - 0x800EED68.
 // INFERRED: the file name, from the class.
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80269F90[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80269FBC[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80269FD8[] = "Filename not saved in release builds.";
+extern const char lbl_8026A000[] = "Blocking on an async load for CRC=%x.\n";
+}
 struct Matrix4;
 struct AnimationData { int id, first, last; float speed; int mode; float blend; int flags; };
 struct Mesh {

@@ -3,6 +3,12 @@
 // Owns .rodata 0x8027D010-0x8027D340 and .bss 0x8031E39C-0x8031E740.
 #include "game/player_parms.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8027CFC8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8027CFF4[] = "OS HALTED in DebugHalt()\n";
+}
+
 extern "C" {
 float x_sin__Ff(float);
 extern float lbl_802A7A44;  // the steepest slopes, as angles

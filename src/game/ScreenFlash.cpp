@@ -355,3 +355,9 @@ void Initialize__12CScreenFlashFffffffff(ScreenFlash* self, float red, float gre
     AddPublicSetting__6CActorFQ26CActor17PublicSettingType((Actor*)self, 0x80000);
 }
 }
+
+// No code of the game reads these
+extern "C" {
+extern const float lbl_80269C80 = 0.0f;
+extern const float lbl_80269C84 = 0.0f;
+}

@@ -1,6 +1,12 @@
 // CRealTimeProfiler and CSchizoRotation (0x800B680C-0x800B69FC).
 // INFERRED: the file name, from the class.
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80267388[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802673B4[] = "OS HALTED in DebugHalt()\n";
+}
+
 extern "C" {
 float x_asin__Ff(float);
 float x_cos__Ff(float);

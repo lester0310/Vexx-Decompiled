@@ -4,6 +4,12 @@
 #include "game/x_std_string.hpp"
 #include "game/compiled_text_part.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026FFE0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8027000C[] = "OS HALTED in DebugHalt()\n";
+}
+
 // The values stand at any address, so each is read byte by byte. The files have the byte order of the GameCube.
 static inline void Read(signed char& value, const unsigned char* from) { reinterpret_cast<unsigned char*>(&value)[0] = from[0]; }
 static inline void Read(unsigned char& value, const unsigned char* from) { value = from[0]; }

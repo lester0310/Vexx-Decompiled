@@ -2,6 +2,12 @@
 // Range: 0x8000D6E4 - 0x8000DC6C (1416 bytes, 7 functions)
 
 // A statistic shown in the debug overlay: current value and the range it has had.
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80258858[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80258884[] = "OS HALTED in DebugHalt()\n";
+}
 struct Statistic {
     float value, lowest, highest;
 

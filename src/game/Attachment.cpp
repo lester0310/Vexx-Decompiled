@@ -4,6 +4,13 @@
 // Built with -mps-float. Owns .rodata 0x8028690C-0x80286910, so the constants must stay literals.
 #include "game/creature_respawner.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8028689C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802868C8[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_802868E4[] = "Filename not saved in release builds.";
+}
+
 extern "C" {
 extern const void* const __vt__11CAttachment[];  // the method table of CAttachment
 void __ct__6CActorFPCcPCcPCc_800BA2D4(CActor* self, const char* name, const char* className, const char* geometryFileName);

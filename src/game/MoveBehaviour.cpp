@@ -5,6 +5,13 @@
 #include "game/actor_ref.hpp"
 #include "game/behaviour.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026C8E8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026C914[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026C930[] = "Filename not saved in release builds.";
+}
+
 extern "C" {
 float x_1oversqrt__Ff(float);
 void SetMovementTowards__6CActorFRC7vector3(CActor* self, const vector3& position); // moves without a change of the height

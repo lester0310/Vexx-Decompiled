@@ -2,6 +2,12 @@
 
 #include "INPUTQ.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80257FD8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80258004[] = "OS HALTED in DebugHalt()\n";
+}
+
 typedef int s32;
 typedef unsigned int u32;
 typedef unsigned short u16;

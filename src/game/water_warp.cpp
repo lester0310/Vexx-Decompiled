@@ -3,6 +3,13 @@
 #include "game/world_effects_front.hpp"
 #include "game/platform_game_varargs.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_802880F8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80288124[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80288140[] = "Filename not saved in release builds.";
+}
+
 extern "C" {
 extern const char lbl_80288168[] = "Post: Waterwarp created\n";
 extern const char lbl_80288184[] = "Post: Waterwarp destroyed\n";

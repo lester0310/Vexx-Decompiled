@@ -4,6 +4,13 @@
 // (wall_climber_move, _vectors and _attach): the double at 0x802875A0 needs the 8-byte alignment of the start of the first one.
 #include "game/dialog_background_slide.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_802874B8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802874E4[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80287500[] = "Filename not saved in release builds.";
+}
+
 extern "C" {
 // 0x801E86D4 (268 bytes)
 void sym_CWallClimber_SetCollision(CWallClimber* self, const CCollision& hit) {

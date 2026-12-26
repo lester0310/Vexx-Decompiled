@@ -3,6 +3,34 @@
 // Owns .rodata 0x80280A38-0x80280B50, so the constants must stay literals.
 #include "game/backdrop.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_802806A8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802806D4[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_802806F0[] = "Filename not saved in release builds.";
+extern const char lbl_80280718[] = "Blocking on an async load for CRC=%x.\n";
+extern const char lbl_80280740[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8028076C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80280788[] = "Filename not saved in release builds.";
+extern const char lbl_802807B0[] = "Blocking on an async load for CRC=%x.\n";
+extern const char lbl_802807D8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80280804[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80280820[] = "Filename not saved in release builds.";
+extern const char lbl_80280848[] = "Blocking on an async load for CRC=%x.\n";
+extern const char lbl_80280870[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8028089C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_802808B8[] = "Filename not saved in release builds.";
+extern const char lbl_802808E0[] = "Blocking on an async load for CRC=%x.\n";
+extern const char lbl_80280908[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80280934[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80280950[] = "Filename not saved in release builds.";
+extern const char lbl_80280978[] = "Blocking on an async load for CRC=%x.\n";
+extern const char lbl_802809A0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802809CC[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_802809E8[] = "Filename not saved in release builds.";
+extern const char lbl_80280A10[] = "Blocking on an async load for CRC=%x.\n";
+}
+
 extern "C" {
 // Strings of the inline functions in x_debug.hpp, not used in this build
 extern const char lbl_80280A38[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";

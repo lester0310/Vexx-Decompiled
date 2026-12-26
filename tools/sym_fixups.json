@@ -2427,6 +2427,20 @@
   [
    "__ct__Q25x_std60vector_Q25CFont6CEntry_Q25x_std26allocator_Q25CFont6CEntry__FRCQ25x_std26allocator_Q25CFont6CEntry_",
    "__ct__Q25x_std60vector<Q25CFont6CEntry,Q25x_std26allocator<Q25CFont6CEntry>>FRCQ25x_std26allocator<Q25CFont6CEntry>"
+  ],
+  [
+   "s_view",
+   "lbl_80309C20"
+  ],
+  [
+   "_GLOBAL_.I.lbl_80266E00",
+   "fn_800B2BD4",
+   "ctor"
+  ],
+  [
+   "_GLOBAL_.D.lbl_80266E00",
+   "fn_800B2C00",
+   "dtor"
   ]
  ],
  "Iff.o": [
@@ -4042,6 +4056,11 @@
   [
    "Update__14LanguageOption",
    "fn_80123FC0"
+  ],
+  [
+   "_GLOBAL_.I.lbl_8026E624",
+   "fn_8012400C",
+   "ctor"
   ]
  ],
  "Performance.o": [
@@ -4230,6 +4249,11 @@
   [
    "GetIsActive__C6CActor",
    "GetIsActive__6CActorCFv"
+  ],
+  [
+   "_GLOBAL_.I.lbl_8026F108",
+   "fn_80129BA4",
+   "ctor"
   ]
  ],
  "Effect.o": [
@@ -7060,6 +7084,84 @@
   ],
   [
    "_GLOBAL_.D.FONT_InitModule__Fv",
+   "fn_80006DA8",
+   "dtor"
+  ],
+  [
+   "s_Bitmap",
+   "lbl_802D60D0"
+  ],
+  [
+   "s_RowHeight",
+   "lbl_802D60F0"
+  ],
+  [
+   "s_BitmapWidth",
+   "lbl_802D60F4"
+  ],
+  [
+   "s_BitmapHeight",
+   "lbl_802D60F8"
+  ],
+  [
+   "s_FirstChar",
+   "lbl_802D60FC"
+  ],
+  [
+   "s_DefaultChar",
+   "lbl_802D60FD"
+  ],
+  [
+   "s_NGlyphs",
+   "lbl_802D6100"
+  ],
+  [
+   "s_pGlyphs",
+   "lbl_802D6104"
+  ],
+  [
+   "s_Projection",
+   "lbl_802D6108"
+  ],
+  [
+   "s_ViewportL",
+   "lbl_802D6148"
+  ],
+  [
+   "s_ViewportT",
+   "lbl_802D614C"
+  ],
+  [
+   "s_ViewportR",
+   "lbl_802D6150"
+  ],
+  [
+   "s_ViewportB",
+   "lbl_802D6154"
+  ],
+  [
+   "s_ClipL",
+   "lbl_802D6158"
+  ],
+  [
+   "s_ClipT",
+   "lbl_802D615C"
+  ],
+  [
+   "s_ClipR",
+   "lbl_802D6160"
+  ],
+  [
+   "s_ClipB",
+   "lbl_802D6164"
+  ],
+  [
+   "_GLOBAL_.I.lbl_80257F00",
+   "fn_80006D7C",
+   "ctor"
+  ],
+  [
+   "_GLOBAL_.D.lbl_80257F00",
    "fn_80006DA8",
    "dtor"
   ]
@@ -15259,6 +15361,11 @@
   [
    "push_back__Q25x_std46list_P7CSwoosh_Q25x_std20allocator_P7CSwoosh__FRCP7CSwoosh",
    "push_back__Q25x_std46list<P7CSwoosh,Q25x_std20allocator<P7CSwoosh>>FRCP7CSwoosh"
+  ],
+  [
+   "_GLOBAL_.I.lbl_80266020",
+   "fn_800A9EB0",
+   "ctor"
   ]
  ],
  "ParticleFormulaHandler.o": [
@@ -16557,16 +16664,8 @@
    "__nw__FUi"
   ],
   [
-   "__builtin_vec_new",
-   "__nwa__FUiPCci"
-  ],
-  [
    "_._4View",
    "__dt__4viewFv"
-  ],
-  [
-   "_._11SortObjects",
-   "fn_80243F2C"
   ]
  ],
  "frame_store.o": [
@@ -16577,28 +16676,12 @@
   [
    "__builtin_vec_new",
    "__nwa__FUiPCci"
-  ],
-  [
-   "_._4View",
-   "__dt__4viewFv"
-  ],
-  [
-   "_._11SortObjects",
-   "fn_80243F2C"
   ]
  ],
  "portal_renderer.o": [
   [
    "__builtin_new",
    "__nw__FUi"
-  ],
-  [
-   "__builtin_vec_new",
-   "__nwa__FUiPCci"
-  ],
-  [
-   "_._4View",
-   "__dt__4viewFv"
   ],
   [
    "_._11SortObjects",
@@ -16623,40 +16706,11 @@
    "__nw__FUi"
   ],
   [
-   "__builtin_vec_new",
-   "__nwa__FUiPCci"
-  ],
-  [
-   "_._4View",
-   "__dt__4viewFv"
-  ],
-  [
-   "_._11SortObjects",
-   "fn_80243F2C"
-  ],
-  [
    "top__Q25x_std52stack_Ui_Q25x_std32list_Ui_Q25x_std13allocator_Ui___Fv",
    "top__Q25x_std52stack<Ui,Q25x_std32list<Ui,Q25x_std13allocator<Ui>>>Fv"
   ]
  ],
- "quad_renderer.o": [
-  [
-   "__builtin_new",
-   "__nw__FUi"
-  ],
-  [
-   "__builtin_vec_new",
-   "__nwa__FUiPCci"
-  ],
-  [
-   "_._4View",
-   "__dt__4viewFv"
-  ],
-  [
-   "_._11SortObjects",
-   "fn_80243F2C"
-  ]
- ],
+ "quad_renderer.o": [],
  "static_mesh_resource.o": [
   [
    "__builtin_new",
@@ -16665,14 +16719,6 @@
   [
    "__builtin_vec_new",
    "__nwa__FUiPCci"
-  ],
-  [
-   "_._4View",
-   "__dt__4viewFv"
-  ],
-  [
-   "_._11SortObjects",
-   "fn_80243F2C"
   ],
   [
    "sym_CMesh_GetShadowType",
@@ -16684,22 +16730,6 @@
   ]
  ],
  "SwooshRender.o": [
-  [
-   "__builtin_new",
-   "__nw__FUi"
-  ],
-  [
-   "__builtin_vec_new",
-   "__nwa__FUiPCci"
-  ],
-  [
-   "_._4View",
-   "__dt__4viewFv"
-  ],
-  [
-   "_._11SortObjects",
-   "fn_80243F2C"
-  ],
   [
    "sym_CLoadParticle_FindTexSetNumList",
    "CLoadParticle::FindTexSetNumList"
@@ -16713,14 +16743,6 @@
   [
    "__builtin_vec_new",
    "__nwa__FUiPCci"
-  ],
-  [
-   "_._4View",
-   "__dt__4viewFv"
-  ],
-  [
-   "_._11SortObjects",
-   "fn_80243F2C"
   ],
   [
    "Render__18CWaterMeshResourceFPC7matrix4fPCQ25x_std56vector_P10CAnimTimer_Q25x_std24allocator_P10CAnimTimer__",
@@ -16747,24 +16769,8 @@
  ],
  "render_stage.o": [
   [
-   "__builtin_new",
-   "__nw__FUi"
-  ],
-  [
-   "__builtin_vec_new",
-   "__nwa__FUiPCci"
-  ],
-  [
    "GetCurrentCameraMatrix",
    "CLevel::GetCurrentCameraMatrix"
-  ],
-  [
-   "_._4View",
-   "__dt__4viewFv"
-  ],
-  [
-   "_._11SortObjects",
-   "fn_80243F2C"
   ]
  ],
  "PredefinedLinkConditionals.o": [
@@ -21637,12 +21643,12 @@
    "fn_801C3840"
   ],
   [
-   "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
+   "_.tmp_0.538",
+   "lbl_8031ECD0"
   ],
   [
-   "Render__13CBossCreature",
-   "fn_801CC6C8"
+   "minimumCosine.537",
+   "lbl_8031ECCC"
   ]
  ],
  "BoulderDasher.o": [
@@ -22659,14 +22665,6 @@
   [
    "__9CCreaturePCcN21",
    "fn_801C3840"
-  ],
-  [
-   "__13CBossCreaturePCcN21",
-   "__ct__9CCreatureFPCcPCcPCc"
-  ],
-  [
-   "Render__13CBossCreature",
-   "fn_801CC6C8"
   ]
  ],
  "ShadowMinion.o": [
@@ -31096,6 +31094,35 @@
   [
    "YawTo__C6CActorRC7vector3",
    "YawTo__6CActorCFRC7vector3"
+  ],
+  [
+   "_.tmp_0.484",
+   "lbl_8031E74C"
+  ],
+  [
+   "reach.483",
+   "lbl_8031E748"
+  ],
+  [
+   "_.tmp_1.495",
+   "lbl_8031E754"
+  ],
+  [
+   "reach.494",
+   "lbl_8031E750"
+  ],
+  [
+   "_.tmp_2.530",
+   "lbl_8031E75C"
+  ],
+  [
+   "reach.529",
+   "lbl_8031E758"
+  ],
+  [
+   "_GLOBAL_.I.lbl_8027D3D8",
+   "fn_8019BFF8",
+   "ctor"
   ]
  ],
  "LetterBoxBars.o": [
@@ -49046,6 +49073,11 @@
    "_GLOBAL_.I.__23CPlayerAttackParameters",
    "fn_8019A194",
    "ctor"
+  ],
+  [
+   "_GLOBAL_.I.lbl_8027CFC8",
+   "fn_8019A194",
+   "ctor"
   ]
  ],
  "cgamecause_createcause.o": [],
@@ -49091,5 +49123,13 @@
    "dtor"
   ]
  ],
- "allocator_debug_print.o": []
+ "allocator_debug_print.o": [],
+ "GC_Input.o": [],
+ "text_console.o": [],
+ "GC_Draw.o": [],
+ "ScreenFlash.o": [],
+ "ScreenShake.o": [],
+ "CommonSelectMenu.o": [],
+ "AnimationCompressor.o": [],
+ "audio_api.o": []
 }

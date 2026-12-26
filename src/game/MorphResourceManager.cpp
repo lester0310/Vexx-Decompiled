@@ -156,3 +156,10 @@ void fn_800ABE8C(CMorphPAKFileData* self) {
     }
 }
 }
+
+// No code of the game reads these
+extern "C" {
+extern const char lbl_80266678[] = "Blocking on an async load for CRC=%x.\n";
+extern const char lbl_802666A0[] = "rb";
+extern const float lbl_802666A4 = 0.0f;
+}

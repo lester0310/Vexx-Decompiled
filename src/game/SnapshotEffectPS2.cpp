@@ -86,3 +86,12 @@ void FinishUsingMaterial__18CSnapshotEffectPS2Fv() {
     GXTexModeSync();
 }
 }
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8028805C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80288088[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_802880A4[] = "Filename not saved in release builds.";
+extern const char lbl_802880CC[] = "Blocking on an async load for CRC=%x.\n";
+extern const float lbl_802880F4 = 0.0f;
+}

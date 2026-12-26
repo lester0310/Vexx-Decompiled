@@ -3,6 +3,13 @@
 #pragma interface
 #include "game/history_types.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80259C80[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80259CAC[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80259CC8[] = "Filename not saved in release builds.";
+}
+
 extern "C" {
 int x_atoi__FPCc(const char*);
 int ParseKeyValuePairs(const char* text, int* count, x_std::strings* pairs) __asm__("ParseKeyValuePairs__13TextKeyValuesFPCcRiPQ25x_std7strings");

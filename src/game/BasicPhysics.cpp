@@ -1,6 +1,13 @@
 // Vexx (GJXP51) - CBasicPhysics: 0x8007A734 - 0x8007B214
 #include "game/materials_effects_types.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80261690[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802616BC[] = "OS HALTED in DebugHalt()\n";
+extern const float lbl_802616D8 = 0.0f;
+}
+
 // One row of a property table. The table ends with a row of zeros.
 struct CProperty {
     const char* name;

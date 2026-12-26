@@ -4,6 +4,15 @@
 // The global option objects at 0x8030A828-0x8030AABC, their constructors, and the
 // static initializer that the compiler generates for them.
 
+// No code of the game reads these
+extern "C" {
+extern const char lbl_8026E624[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026E650[] = "OS HALTED in DebugHalt()\n";
+extern const unsigned int lbl_8026E66C[] = {
+    32, 100, 32, 100
+};
+}
+
 extern "C" {
 extern void fn_80231544(void*);
 extern void* lbl_802A64C0[];

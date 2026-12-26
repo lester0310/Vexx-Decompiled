@@ -67,3 +67,11 @@ void CCameraPointAttractBehavior::Initialize() { m_preventsUserControl = 1; }
 void CCameraPointAttractBehavior::Setup() { CCameraBehavior::Setup(); }
 
 void CCameraPointAttractBehavior::TurnOn() { CCameraBehavior::TurnOn(); }
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026DB00[] = "Blocking on an async load for CRC=%x.\n";
+extern const char lbl_8026DB28[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026DB54[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026DB70[] = "Filename not saved in release builds.";
+}

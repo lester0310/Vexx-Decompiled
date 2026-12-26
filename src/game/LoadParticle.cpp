@@ -5,6 +5,14 @@
 #include "game/load_particle_types.hpp"
 #include "game/emit_def.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_802633B8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802633E4[] = "OS HALTED in DebugHalt()\n";
+extern const float lbl_80263400 = 0.0f;
+extern const char lbl_80263404[] = "Filename not saved in release builds.";
+}
+
 struct x_std_PlacementNewDummy;
 void* operator new(unsigned int, x_std_PlacementNewDummy*);
 inline void* operator new(unsigned int, x_std::string* place) { return place; }

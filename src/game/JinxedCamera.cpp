@@ -7,6 +7,13 @@
 #include "game/free_follow_camera.hpp"
 #include "game/mini_game_camera.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80280D80[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80280DAC[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80280DC8[] = "Filename not saved in release builds.";
+}
+
 // The switches of CJinxedGame that the camera reads
 struct CameraSwitches {
     char unknown0[280];

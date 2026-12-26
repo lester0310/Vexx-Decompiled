@@ -265,3 +265,8 @@ int CAutoSpin::ParseProperty(CTextFileParser& parser) {
 }
 
 bool CAutoSpin::IsProperty(const CTextFileParser& parser) { return parser.IsProperty(m_MemberProperties__9CAutoSpin) != 0; }
+
+// No code of the game reads these
+extern "C" {
+extern const float lbl_8026BA5C = 0.017453292f;
+}

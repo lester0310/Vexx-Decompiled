@@ -1,6 +1,12 @@
 // Vexx (GJXP51) - x_bitmap
 // Address: 0x80131610 - 0x801347B0, 34 functions.
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_802703D8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80270404[] = "OS HALTED in DebugHalt()\n";
+}
+
 struct PixelFormatInfo {
     int id;
     int hasClut;

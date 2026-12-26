@@ -1,6 +1,12 @@
 // Hash of a name without regard to case, and groups of strings in one block of text (0x800AD6C0-0x800ADB3C).
 // INFERRED: the file name, from the class.
 // Class names and the names of Add and Compact are from the PS2 release; other names are guesses.
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_802669CC[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802669F8[] = "OS HALTED in DebugHalt()\n";
+}
 int x_strlen(const char* text) __asm__("x_strlen__FPCc");
 extern "C" char* m_EmptyData__Q25x_std6string;
 

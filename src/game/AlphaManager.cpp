@@ -1,5 +1,11 @@
 // Alpha manager, 0x800F3958 - 0x800F413C.
 // INFERRED: the file name, from the class.
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026A690[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026A6BC[] = "OS HALTED in DebugHalt()\n";
+}
 class CAlphaManager { public: void SetBlinkingStatus(int status); };
 extern "C" {
 void __builtin_delete(void*);

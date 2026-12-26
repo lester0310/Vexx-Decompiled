@@ -2,6 +2,14 @@
 // Range: 0x800AA664 - 0x800AADB0. CGeometryResourceManager.
 #include "game/swoosh_tail_types.hpp"
 
+// No code of the game reads these
+extern "C" {
+extern const char lbl_802662E4[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80266310[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026632C[] = "Filename not saved in release builds.";
+extern const char lbl_80266354[] = "***** Heap report requested, but not supported with Main Heap Memory Manager. *****\n";
+}
+
 struct Game;
 class CGeometryResourceManager;
 struct ListHeader;

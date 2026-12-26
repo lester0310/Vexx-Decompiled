@@ -3,6 +3,15 @@
 // Range: 0x80079CE0 - 0x8007A734. Owns .rodata 0x80261540 - 0x80261684.
 #include "game/scene_paths_physics_types.hpp"
 
+// No code of the game reads these
+extern "C" {
+extern const char lbl_802614EC[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80261518[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80261534[] = "Y";
+extern const char lbl_80261538[] = "S";
+extern const float lbl_8026153C = 0.0f;
+}
+
 extern "C" {
 int sym_CPerformanceGroup_Load(PerformanceGroup* self, const char* name) {
     int isGood = 1;

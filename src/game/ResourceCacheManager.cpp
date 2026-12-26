@@ -82,6 +82,14 @@ public:
 class CPreCacheManager;
 #include "game/vector3_fields.hpp"
 #include "game/level.hpp"
+
+// No code of the game reads these
+extern "C" {
+extern const char lbl_802666A8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802666D4[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_802666F0[] = "Filename not saved in release builds.";
+extern const char lbl_80266718[] = "***** Heap report requested, but not supported with Main Heap Memory Manager. *****\n";
+}
 // The memory of the game with its counters. INFERRED
 struct MainMemory {
     int words0[5];

@@ -1,5 +1,12 @@
 // Animated geometry, 0x800FA318 - 0x800FADE0.
 // INFERRED: the file name, from the class.
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026AB80[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026ABAC[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8026ABC8[] = "Filename not saved in release builds.";
+}
 struct Matrix4;
 struct AnimationData { int id, first, last; float speed; int mode; float blend; int flags; };
 struct Geometry;

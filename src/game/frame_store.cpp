@@ -3,6 +3,13 @@
 #include "game/world_effects_front.hpp"
 #include "game/platform_game_varargs.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_802881F0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8028821C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80288238[] = "Filename not saved in release builds.";
+}
+
 extern "C" {
 int fn_801F5930(Result___nw__FUi* memory) {
     FrameStore* self = reinterpret_cast<FrameStore*>(memory);

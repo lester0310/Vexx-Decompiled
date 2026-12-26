@@ -4,6 +4,13 @@
 #include "game/creature_species.hpp"
 
 // Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80284430[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8028445C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80284478[] = "Filename not saved in release builds.";
+}
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
 extern const char lbl_802844A0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
 extern const char lbl_802844CC[] = "OS HALTED in DebugHalt()\n";
 extern const char lbl_802844E8[] = "Filename not saved in release builds.";

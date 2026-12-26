@@ -1450,3 +1450,34 @@ inline void ClearSubstitutions__7CWidgetFv(Widget* self) {
     }
 }
 }
+
+// No code of the game reads these
+extern "C" {
+extern const char lbl_8026A600[] = "Blocking on an async load for CRC=%x.\n";
+extern const float lbl_8026A628 = 0.0f;
+extern const float lbl_8026A62C = 40.0f;
+extern const float lbl_8026A630 = 400.0f;
+extern const float lbl_8026A634 = 0.5f;
+extern const float lbl_8026A638 = -0.5f;
+extern const float lbl_8026A63C = 0.5f;
+extern const float lbl_8026A640 = -0.5f;
+extern const float lbl_8026A644 = 0.5f;
+extern const float lbl_8026A648 = -0.5f;
+extern const float lbl_8026A64C = 0.0f;
+extern const float lbl_8026A650 = -1.0f;
+extern const float lbl_8026A654 = 1.0f;
+extern const float lbl_8026A658 = 0.0f;
+extern const float lbl_8026A65C = 0.0f;
+extern const float lbl_8026A660 = -1.0f;
+extern const float lbl_8026A664 = 0.0f;
+extern const float lbl_8026A668 = 1.0f;
+extern const float lbl_8026A66C = 0.0f;
+extern const float lbl_8026A670 = 1.0f;
+extern const float lbl_8026A674 = -1.0f;
+extern const float lbl_8026A678 = 0.0f;
+extern const float lbl_8026A67C = 1.0f;
+extern const float lbl_8026A680 = -1.0f;
+extern const float lbl_8026A684 = 0.0f;
+extern const float lbl_8026A688 = 0.0f;
+extern const float lbl_8026A68C = 0.0f;
+}

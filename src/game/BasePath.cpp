@@ -3,6 +3,12 @@
 // Range: 0x8007709C - 0x800796C4. Owns .rodata 0x80260FF8 - 0x80261220.
 #include "game/scene_paths_physics_types.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80260FB0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80260FDC[] = "OS HALTED in DebugHalt()\n";
+}
+
 extern "C" {
 inline void PropertyFound(Parser* parser) { parser->Message456(""); }
 

@@ -3,6 +3,13 @@
 #include "game/world_effects_front.hpp"
 #include "game/platform_game_varargs.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80288C08[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80288C34[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80288C50[] = "Filename not saved in release builds.";
+}
+
 extern "C" {
 extern const float lbl_80288CE0;   // 0.05; outside of the .rodata range of this file, which must end at a multiple of 8
 

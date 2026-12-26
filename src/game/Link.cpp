@@ -2,6 +2,12 @@
 // Range: 0x80056184 - 0x80057438. Owns .rodata 0x8025B124-0x8025B290.
 #include "game/link_types.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8025B0DC[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8025B108[] = "OS HALTED in DebugHalt()\n";
+}
+
 extern "C" {
 extern const char lbl_8025B124[] = "";   // the first string of the file in retail
 int fn_8005605C(x_std::strings& list, const char* text);

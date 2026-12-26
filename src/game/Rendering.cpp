@@ -315,3 +315,23 @@ int fn_80125ACC(int a, void* b, void* c, int d) {
         return fn_80013D48(a, b, c);
     }
 }
+
+// No code of the game reads these
+extern "C" {
+extern const double lbl_8026EA28 = 4503601774854144.0;  // of the conversion from int to float
+extern const float lbl_8026EA30 = 6.2831855f;
+extern const float lbl_8026EA34 = 0.0f;
+extern const float lbl_8026EA38 = 0.0f;
+extern const float lbl_8026EA3C = 0.2617994f;
+extern const float lbl_8026EA40 = 1.0f;
+extern const char lbl_8026EA44[] = "?s33C0";
+extern const unsigned int lbl_8026EA4C = 0x80000000;
+extern const float lbl_8026EA50 = 0.0f;
+extern const float lbl_8026EA54 = 0.5235988f;
+extern const float lbl_8026EA58 = 2.0f;
+extern const float lbl_8026EA5C = 1.0f;
+extern const float lbl_8026EA60 = 0.95f;
+extern const float lbl_8026EA64 = 0.0000001f;
+extern const char lbl_8026EA68[] = "It$";
+extern const float lbl_8026EA6C = 0.0f;
+}

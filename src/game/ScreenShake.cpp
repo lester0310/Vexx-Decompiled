@@ -1,5 +1,12 @@
 // Screen shake, 0x800ECF78 - 0x800ED4F4.
 // INFERRED: the file name, from the class.
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80269C88[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80269CB4[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80269CD0[] = "Filename not saved in release builds.";
+}
 struct Matrix4;
 struct AnimationData { int id, first, last; float speed; int mode; float blend; int flags; };
 struct Mesh {

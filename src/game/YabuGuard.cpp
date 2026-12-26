@@ -351,3 +351,11 @@ extern "C" void fn_801E4174() {
 
 extern "C" const int FlankAnimationOverlays__23_unnamed_YabuGuard_cpp_[2] = {12, 13};
 extern const float lbl_80286800 = 0.01f;  // from percent
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80286804[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80286830[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8028684C[] = "Filename not saved in release builds.";
+extern const char lbl_80286874[] = "Blocking on an async load for CRC=%x.\n";
+}

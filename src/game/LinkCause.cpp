@@ -2,6 +2,14 @@
 // Range: 0x80057438 - 0x800578E8. Owns .rodata 0x8025B304-0x8025B728.
 #include "game/link_types.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8025B290[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8025B2BC[] = "OS HALTED in DebugHalt()\n";
+extern const float lbl_8025B2D8 = 0.0f;
+extern const char lbl_8025B2DC[] = "Filename not saved in release builds.";
+}
+
 extern "C" {
 typedef CPredefined<CLinkCause, short> PredefinedCause;
 CLinkCause* fn_8005D710();

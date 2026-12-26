@@ -3,6 +3,13 @@
 #include "game/world_effects_front.hpp"
 #include "game/platform_game_varargs.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80288A18[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80288A44[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80288A60[] = "Filename not saved in release builds.";
+}
+
 extern "C" {
 void fn_801FA9A0() {
     WorldMatrix viewMatrix, m;

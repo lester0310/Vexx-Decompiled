@@ -3,6 +3,13 @@
 // Built with -mps-float. Owns .rodata 0x80287620-0x8028768C, so the constants must stay literals.
 #include "game/dialog_background_slide.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_802875B0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802875DC[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_802875F8[] = "Filename not saved in release builds.";
+}
+
 extern "C" {
 // 0x801E9718 (620 bytes)
 int Probe__13CClimberProbeFv(CClimberProbe* self) {

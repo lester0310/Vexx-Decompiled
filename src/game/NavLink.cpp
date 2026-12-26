@@ -67,3 +67,8 @@ int CNavLink::ParseProperty(CTextFileParser& parser) {
         parsed = 1;
     return parsed;
 }
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80260EB0[] = "Blocking on an async load for CRC=%x.\n";
+}

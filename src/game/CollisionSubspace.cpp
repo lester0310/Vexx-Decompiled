@@ -1,6 +1,12 @@
 // INFERRED: the file name, from the class.
 #include "game/Q_Collision.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8026E2BC[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026E2E8[] = "OS HALTED in DebugHalt()\n";
+}
+
 class CLevel;
 class CActor;
 

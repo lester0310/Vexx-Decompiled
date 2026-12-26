@@ -1,4 +1,15 @@
 // INFERRED: the file name, from the class.
+
+// No code of the game reads these
+extern "C" {
+extern const char lbl_8026A9E8[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8026AA14[] = "OS HALTED in DebugHalt()\n";
+extern const float lbl_8026AA30 = 0.0f;
+extern const float lbl_8026AA34 = 0.0f;
+extern const double lbl_8026AA38 = 4503601774854144.0;  // of the conversion from int to float
+extern const float lbl_8026AA40 = 1.0f;
+extern const float lbl_8026AA44 = 0.0f;
+}
 struct Vector3 { float x, y, z; Vector3() {} Vector3(float a, float b, float c) : x(a), y(b), z(c) {} void set(float a, float b, float c) { x = a; y = b; z = c; } void clear() { x = y = z = 0.0f; } void add(const Vector3& v, float s) { set(x + v.x * s, y + v.y * s, z + v.z * s); } void add(const Vector3& v) { set(x + v.x, y + v.y, z + v.z); } };
 extern "C" {
 float x_sqrt__Ff(float);

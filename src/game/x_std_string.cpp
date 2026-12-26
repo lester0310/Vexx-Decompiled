@@ -573,3 +573,9 @@ inline void string::x_to_lower() {
     } while (character);
 }
 }
+
+// No code of the game reads these
+extern "C" {
+extern const char lbl_80258DD4[] = " \t\n\v\f\r";
+extern const float lbl_80258DDC = 0.0f;
+}

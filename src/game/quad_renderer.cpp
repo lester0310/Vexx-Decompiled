@@ -3,6 +3,13 @@
 #include "game/world_effects_front.hpp"
 #include "game/platform_game_varargs.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8028874C[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80288778[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80288794[] = "Filename not saved in release builds.";
+}
+
 extern "C" {
 void RenderParticleTable__FR20CRenderParticleTableiiP8x_bitmap(QuadRenderer* self) {
     SetMaterialAlpha__19CPS2MaterialManagerFif(MATERIALS, 0, 1.0f);

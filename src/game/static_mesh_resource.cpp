@@ -3,6 +3,13 @@
 #include "game/world_effects_front.hpp"
 #include "game/platform_game_varargs.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80288800[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8028882C[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_80288848[] = "Filename not saved in release builds.";
+}
+
 extern "C" {
 inline void LoadSubset(Iff* iff, MeshSubset* subset) {
     if (seekChunk__3IffFPCci(iff, "SIZE", 1)) readS32_pointer(iff, &subset->numTriangles, 1);

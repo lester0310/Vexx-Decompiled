@@ -4,6 +4,13 @@
 #include "game/swoosh_particles_types.hpp"
 #include "game/particle_formula.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_802654B0[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_802654DC[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_802654F8[] = "Filename not saved in release builds.";
+}
+
 int x_strlen(const char* text);
 int x_strcmp(const char* a, const char* b);
 int x_printf(const char* format, ...);

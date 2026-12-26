@@ -2,6 +2,13 @@
 // Range: 0x80058134 - 0x8005A3BC. Owns .rodata 0x8025B9D4-0x8025BCBC. Its table of event names is in link_event_names.cpp.
 #include "game/link_types.hpp"
 
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_8025B964[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_8025B990[] = "OS HALTED in DebugHalt()\n";
+extern const char lbl_8025B9AC[] = "Filename not saved in release builds.";
+}
+
 // A pointer to a member function of CActor, as the compiler stores it.
 struct CActorCall {
     short offset;

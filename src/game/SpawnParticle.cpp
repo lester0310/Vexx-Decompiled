@@ -29,3 +29,8 @@ void CSpawnParticle::Clear(float time) {
     m_Vars.m_TrackingId = 0;
     m_Vars.m_GameSpecificData = 0;
 }
+
+// No code of the game reads these
+extern "C" {
+extern const float lbl_8026FCAC = 0.0f;
+}

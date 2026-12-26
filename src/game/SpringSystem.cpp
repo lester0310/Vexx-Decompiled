@@ -1,5 +1,11 @@
 // Spring system, 0x800EE2F4 - 0x800EEB20.
 // INFERRED: the file name, from the class.
+
+// Strings of the inline functions in x_debug.hpp, not used in this build
+extern "C" {
+extern const char lbl_80269F18[] = "C:/Projects/NewTech/TNT/x_files/x_debug.hpp";
+extern const char lbl_80269F44[] = "OS HALTED in DebugHalt()\n";
+}
 extern "C" {
 void __builtin_delete(void*);
 void __builtin_vec_delete(void*);
